@@ -120,6 +120,7 @@ Deferred until after the editorial review: it reworks the water system and plumb
 - **Cage:** 25mm (1") tube (matches `IBC_CAGE_TUBE_D`); mesh 4" × 8" (100 × 200mm) (ibcrecyclingdetroit.com).
 - **Pallet height:** 150–160mm (ibcrecyclingdetroit.com) vs `IBC_PALLET_H` = 168 — check on a supplied tote.
 - **Decided 2026-11-24:** each tote valve connects by a short flex hose led out of the corridor (the design already uses flex jumpers). Brown IBC-3 return: owner reviewing the diagrams (P&ID sheet 1, IBC stacking sheet 5).
+- [ ] **X4 pickup 3D re-route (on hold 2026-11-25 until P&ID sheet 1 is agreed):** cross into the corridor on the FAR side of the Blue trunk riser (Yd ≈ 1,201; Yd1,134 stays free for the IBC-3 line), slimmer Ø24 outlet elbow, then a 45° offset (two 45° elbows, ~33mm c-c) just past SV-01 to step to the spine riser lane Yd1,177.5 before the rear panel. Clearances: Blue trunk 18.5, SV-01 19.5, near bracket 45, carriage 6.5 pipe / 5 elbow.
 
 **Graphic first (helps decide):** draw each tote's **top fill opening + cap** (a circle, DN150 / 6", top center) and a **tap-like outlet** (2" valve, bottom center, `IBC_VALVE_Z`) on the face set by the orientation above, in the 3D tote and on the IBC 2D sheets. Placeholder positions until a tote is measured.
 

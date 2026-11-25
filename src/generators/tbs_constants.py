@@ -953,7 +953,7 @@ IBC_OUTLET_RECESS_W = 240  # D-shaped outlet recess in the walkway (-X) face: wi
 IBC_OUTLET_RECESS_Z0 = 50  # recess flat bottom above the tote base (mm) — PLACEHOLDER
 IBC_OUTLET_RECESS_H = 250  # recess height, flat bottom to the top of the round (mm) — PLACEHOLDER
 IBC_OUTLET_FIT_D   = 90    # DN50 outlet valve/fitting body Ø (mm) — PLACEHOLDER
-IBC_OUTLET_FIT_L   = 60    # fitting projection out of the recess toward the walkway (mm) — PLACEHOLDER
+IBC_OUTLET_RECESS_DEPTH = 60  # recess depth into the bottle (mm) — PLACEHOLDER; the fitting stays inside the cage/pallet face
 
 # Near column (Yd=30–1046mm): Blue #1 on top, Brown on bottom
 BLUE_IBC_Y  = 30     # near column Yd start (mm) — pushed to near wall, 30mm clearance

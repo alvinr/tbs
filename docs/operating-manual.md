@@ -36,7 +36,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 - [ ] 0.1.1 — Check the **master pump switch** (Electrical Panel) is OFF.
 - [ ] 0.1.2 — Check drain-pump switches **S-05** and **S-03** (near-upper side board) are OFF.
-- [ ] 0.1.3 — Check the **outlet valve** on each tote (IBC-1 to IBC-4) is closed and capped. These valves stay closed.
+- [ ] 0.1.3 — Check the **outlet valve** on each tote (IBC-1 to IBC-4) is closed. IBC-1 to IBC-3 stay closed and capped; IBC-4's is opened only to pump out Waste (TU.12).
 - [ ] 0.1.4 — Close **BV-01** and **BV-03** (pump suctions).
 - [ ] 0.1.5 — Close **BV-02** and **BV-07** (drain-pump suctions).
 - [ ] 0.1.6 — Close **BV-04** (TAP-01).
@@ -539,12 +539,14 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] TU.9 — Connect the **hauler's hose**.
 - [ ] TU.10 — Brown (X3): open **BV-02**.
 - [ ] TU.11 — Waste (X4): open **BV-07**.
-- [ ] TU.12 — Switch ON that pump's local switch (**S-05** or **S-03**) — one tote at a time.
-- [ ] TU.13 — When the tote is empty, switch it OFF.
-- [ ] TU.14 — Close **BV-02** / **BV-07**.
-- [ ] TU.15 — Disconnect and re-cap the port.
-- [ ] TU.16 — File the hauler's paperwork (the manifest, for hazardous loads).
-- [ ] TU.17 — Resume from [Phase 2](#5-phase-2-loading-the-image-plane).
+- [ ] TU.12 — Waste (X4): open the **IBC-4 outlet valve** (walkway face).
+- [ ] TU.13 — Switch ON that pump's local switch (**S-05** or **S-03**) — one tote at a time.
+- [ ] TU.14 — When the tote is empty, switch it OFF.
+- [ ] TU.15 — Close **BV-02** / **BV-07**.
+- [ ] TU.16 — Waste: close the **IBC-4 outlet valve**.
+- [ ] TU.17 — Disconnect and re-cap the port.
+- [ ] TU.18 — File the hauler's paperwork (the manifest, for hazardous loads).
+- [ ] TU.19 — Resume from [Phase 2](#5-phase-2-loading-the-image-plane).
 
 > **Before transport:** return the totes to their transport fill states — Blue drained, Waste within its return-haul limit ([§5.5](#55-transport-mode-conversion-packing-up)).
 
@@ -653,7 +655,7 @@ Recurring upkeep between deployments. The design reason for each item is in the 
 |------|-----------|-----------|
 | Flush Brown IBC-3 | Every 5 prints | Rinse with clean water and inspect for sediment. The rinse goes out with the Brown pump-out (X3), on the route for the chemistry in use. |
 | Drain and rinse the Blue IBCs | Annually, or before long storage | Prevents biofilm. |
-| Inspect the IBC-4 valve and cap | Before every transport | Check for leaks. |
+| Inspect the IBC-4 outlet valve, adapter and elbow | Before every transport | Check for leaks. |
 | Tote vents (BV-08 to BV-11) | Monthly | Check each insect screen is clear. Check each vent valve turns freely. |
 
 Wear nitrile gloves and eye protection when handling the wash tray, liner or filter cartridges: the

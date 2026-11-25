@@ -1352,7 +1352,7 @@ def spine_view(side):
                color=C_BROWNB, fs=4.2, ha=_ha("right"), va="center", arrow_style="-|>", font=FB)
         # X4 waste pickup: IBC-4 bottom → up the spine → −X wrap → up past BV-07 → P-03 IN
         run3d("X4 Waste (P-03) pickup", C_WASTEB, zorder=14)
-        note(cwp.SPINE_X_END - 380, 300, "from IBC-4 (bottom pickup)\n→ up the spine → BV-07 → P-03", C_WASTEB)
+        note(cwp.SPINE_X_END - 380, 300, "from the IBC-4 outlet\n→ up the spine → BV-07 → P-03", C_WASTEB)
         # P-05 → X3 tail: through the spine (end-on, toward you) → +X on the −Yd clip lane to X3
         x3z = W["runs"]["P-05 -> X3 end-wall port"][-1][2]
         run3d("P-05 -> X3 end-wall port", C_BROWNB, zorder=12, xmin=cwp.X3_CROSS_X)

@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import C_PIPE_FITTING, IBC_VENT_YD_NEAR, IBC_VENT_YD_FAR, IBC_VENT_Z_TOP, IBC_VENT_Z_BOT, IBC_VENT_OUT, IBC_VENT_DROP, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, IBC_D, IBC_VALVE_Z, IBC_OUTLET_ADAPTER_L, C_PIPE_FITTING, IBC_VENT_YD_NEAR, IBC_VENT_YD_FAR, IBC_VENT_Z_TOP, IBC_VENT_Z_BOT, IBC_VENT_OUT, IBC_VENT_DROP, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -426,6 +426,15 @@ CV_L, CV_R = 48, RP + 7                       # check_valve(): barrel length, ra
 CLIP_SHIM = EQT
 SPINE_FACE_NEAR = 1206                   # drain-riser spine −Yd face
 SPINE_RISER_YD  = SPINE_FACE_NEAR - CLIP_SHIM - RP   # 1177.5 — the three waste risers + the IBC-4 merge
+# X4 Waste pickup = IBC-4's native outlet (walkway face): adapter → 90° GHT elbow → −Yd along the tote face in
+# the slot between the tray rim and the pallet (clear of the film-plane corner carriage, X≤4603, and over the
+# right-walkway center cantilever, top Z115) → +X into the corridor between the near-upright rear-panel
+# bracket (Yd≤1122) and the Blue trunk riser (Yd≥1151) → behind the rear panel → +Yd onto the spine riser.
+X4_OUT_YD    = WASTE_IBC_Y + IBC_D / 2                                 # 1824 — outlet CL (centered on the 1,000mm face)
+X4_OUT_Z     = IBC_VALVE_Z                                             # 140 — bottom-tier outlet CL
+X4_OUT_TIP_X = ib.OUTLET_FACE_X - IBC_OUTLET_ADAPTER_L                 # 4629 — adapter 3/4in GHT tip
+X4_LANE_X    = X4_OUT_TIP_X - 11                                       # 4618 — elbow CL / face-lane X
+X4_CROSS_YD  = 1134                                                    # corridor-entry lane
 X4_WRAP_Z       = 1700   # X4 pickup turns off the spine riser here, −X through panel + shirt in the pump gap (z1520–1740), below BV-07
 BVY_REAR = YD_NEAR + S + CLIP_SHIM + RP  # 1125.3 — Blue #1 return/behind-panel lane, clipped to the rear-near frame upright
 CDK    = "#3A3A42"                       # dark fittings / motor cans
@@ -656,21 +665,6 @@ def _side_entry(p, nm, approach, x, yface, z, into, col, drop=-150, check=True):
     return af
 
 
-def _bottom_pickup(p, nm, x, yface, into, col, riser_path):
-    """Tote BOTTOM pickup: penetrate the corridor face near the base, the 90° bend points DOWN to
-    the FLOOR (dip tube), then back up through the flange and along `riser_path` to the pump inlet
-    — ONE pipe_run (elbows everywhere).  Flange (no foot valve — the pump self-primes and has an
-    integral check valve, so a dedicated check here is redundant)."""
-    z0  = ov.IBC_PALLET_H + 90              # base pickup level (just above the pallet)
-    yin = yface + into * 150                # 150mm penetration into the tote
-    # after the elbow inside the tote the dip tube descends only 50mm (a short standpipe), NOT to the floor
-    wps = [(x, yin, z0 - 50), (x, yin, z0), (x, yface - into * 120, z0)] + list(riser_path)
-    p.append(draw.ruby_pipe_run(nm + " pickup", wps, RP, color=col))
-    p.append(draw.ruby_cylinder(nm + " pickup flange", x, yface - into * 8, z0, 36, 16, color=draw.C_STEEL, axis="y"))
-    # flexible jumper capped inside the corridor-side approach (flange → riser turn)
-    _flex_jumper(p, nm, (x, yface - into * 8, z0), (x, yface - into * 120, z0), col)
-
-
 # Pumps in a SINGLE vertical column (like the filter row) at (PXC, CTR_Y); IN −Yd / OUT +Yd.
 # Order bottom → top: [ACC-01 dead-leg], P-01, P-04, P-05, P-03 (ACC sits BELOW P-01 — swapped to
 # drop the blue ACC knot to the column foot and lift the P-01 suction clear).
@@ -831,6 +825,7 @@ SHIRT_HOLES = [(BVY_REAR, 1210, RPH),    # Blue #1 -> P-01 suction entry
                (DSW_LINE_YD["P-03"], DSW_PANEL_Z["P-03"], CBH),   # Cct-C line -> S-03
                (CTR_Y, 705, CBH)]    # Cct-C pump bus (P-01 elbow tap)
 REAR_HOLES = [(DV01_WASTE_YD, 235, RPH),      # DV-01 -> IBC-4 merge
+              (X4_CROSS_YD, X4_OUT_Z, RPH),   # X4 Waste (P-03) pickup from the IBC-4 outlet
               (ov.RWK_RIBBON_NOTCH_YDS[2], WASTE_PANEL_Z, RPH),   # DV-02 waste -> IBC-4
               (BVY_REAR, 1210, RPH),     # Blue #1 -> P-01 suction entry
               (COL_R, 1502, RPH),     # P-05 -> X3 end-wall port
@@ -1234,15 +1229,22 @@ def drains_ports(sump_on_skid=False):
     spine_yd = SPINE_RISER_YD      # grey-riser lane, one clip block off the spine −Yd face; also the
                                    #   bottom-pickup approach Yd, so the riser rises STRAIGHT up the spine
     grey_x = 5200                  # X4 grey pickup riser X (on the spine)
-    # yface = YD_FAR so the pickup FLANGE sits on the corridor far face / IBC-4 (NOT the spine lane)
-    _bottom_pickup(p, "X4 Waste (P-03)", grey_x, YD_FAR, +1, draw.C_PIPE_WASTE,
-                   [(grey_x, spine_yd, ov.IBC_PALLET_H + 90),       # −Yd on to the spine lane at the pickup level (collinear with the tote exit)
+    elb_y = X4_OUT_YD - 25                                          # elbow's −Yd port
+    p.append(draw.ruby_pipe_run("IBC-4 outlet 90° GHT swivel elbow",
+                                [(X4_OUT_TIP_X + 12, X4_OUT_YD, X4_OUT_Z), (X4_LANE_X, X4_OUT_YD, X4_OUT_Z),
+                                 (X4_LANE_X, elb_y, X4_OUT_Z)], 14, color=C_PIPE_FITTING, elbow_r=14))
+    _flex_jumper(p, "X4 Waste (P-03)", (X4_LANE_X, elb_y, X4_OUT_Z), (X4_LANE_X, X4_CROSS_YD, X4_OUT_Z), draw.C_PIPE_WASTE)
+    p.append(draw.ruby_pipe_run("X4 Waste (P-03) pickup",
+                   [(X4_LANE_X, elb_y, X4_OUT_Z),
+                    (X4_LANE_X, X4_CROSS_YD, X4_OUT_Z),                 # −Yd along the IBC-4 walkway face
+                    (grey_x, X4_CROSS_YD, X4_OUT_Z),                   # +X into the corridor, through the rear panel
+                    (grey_x, spine_yd, X4_OUT_Z),                      # +Yd onto the spine riser lane
                     (grey_x, spine_yd, turn6),                      # ↑ grey spine riser (straight up the spine face) to the wrap level
                     (corr_x, spine_yd, turn6),                      # −X through panel+shirt (pump gap) into the corridor
                     (corr_x, BV02_YD, turn6),                       # −Yd to the BV-07 riser lane (in front of the pumps)
                     (rx6, BV02_YD, turn6),                          # +X back to the BV-07 riser (through the pump gap)
                     (rx6, BV02_YD, z03),                            # ↑ through BV-07 to the IN-port height
-                    (PXC, BV02_YD, z03), p3i])                      # −X + short +Yd stub into the IN port
+                    (PXC, BV02_YD, z03), p3i], RP, color=draw.C_PIPE_WASTE))   # −X + short +Yd stub into the IN port
     port_jumper(p, "P-03 suction jumper", [p3i, (PXC, BV02_YD, z03), (rx6, BV02_YD, z03), (rx6, BV02_YD, turn6)])
     p.append(ball_valve("BV-07 (P-03 suction)", rx6, BV02_YD, z03 - 110, "z", hdir="+y", rot_deg=45))   # whole valve rotated 45° so the handle swings into the corridor on the −X+Yd diagonal, matching BV-01/BV-03
     p.append(draw.ruby_cylinder("X4 Waste drain port (end wall)", ew - 60, COL_R, EXT_DRAIN_4_H, 22, 60, color=draw.C_STEEL, axis="x"))

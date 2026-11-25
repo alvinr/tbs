@@ -303,7 +303,7 @@ Filled via side-entry near the top from the P-04 tray-sump pickup pump (no top-c
 | Waste IBC color code | Black | `C_WASTE_IBC` |
 
 *Components: 1× 1,000L caged composite IBC tote (4th IBC in 2×2 stack, right end zone),
-1" bulkhead through the tote wall at the bottom pickup (the tote's own outlet valve is not used),
+X4 pickup from the tote's own outlet valve (Uline H-12034 adapter + 90° GHT elbow), routed along the walkway face into the corridor,
 2" NPT bulkhead fittings for external drain/fill (X4), reinforcing plates for external ports,
 P-03 waste evacuation pump (mounted in IBC plumbing corridor on X4 drain run). Filled via side-entry near the top from the filter reject line (no top-cap access).*
 

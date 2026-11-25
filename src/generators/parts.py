@@ -253,6 +253,10 @@ PARTS: list[Part] = [
          url="https://www.uline.com/Product/Detail/H-12034/IBC-Tanks/IBC-Adapter-3-4-Male-Garden-Hose-Thread",
          spec="One per tote (IBC-1 to IBC-4), threaded onto the native DN50 outlet valve on the walkway (−X) face so the outlet takes a 3/4in hose. Uline lists no dimensions; modeled ~2in (51mm) long (IBC_OUTLET_ADAPTER_L), estimated.",
          note="price 2026-11-25 (Uline H-12034, $15 ea); dimensions unconfirmed — measure at receipt"),
+    Part("ibc-outlet-elbow", "90° swivel elbow, 3/4in female garden-hose thread × 1in hose barb", "plumbing-fittings",
+         "water", 1, "ea", 8.0, 8.0, "Amazon",
+         spec="The right-angle joint on IBC-4's outlet adapter (X4 Waste pickup): screws onto the 3/4in GHT tip and turns the line −Yd along the tote's walkway face; the X4 flex jumper slips onto its barb.",
+         note="SKU pending — estimate (2026-11-25), source at build"),
     Part("filter-skid-frame", "Big Blue housing mounting bracket kits (×3)", "water-equipment",
          "water", 3, "ea", 11.95, 11.95, "Fresh Water Systems", "Amazon", part_no="FM25W-KIT",
          url="https://www.freshwatersystems.com/products/mounting-bracket-with-hardware-for-10-20-large-diameter-filter-housing?variant=13249745158187",
@@ -332,9 +336,9 @@ PARTS: list[Part] = [
     # flex hose (cut from the tray-suction-hose coil) → ibc-flex-barb-f → pvc-adapter-1in (1"MNPT) → glued 1" PVC.
     # Camlock idea dropped — quick-release not a driver (totes are fixed in place once installed).
     Part("ibc-tote-bulkhead", '1" bulkhead tank fitting through the tote wall (tote connections)', "plumbing-fittings",
-         "water", 8, "ea", 12.62, 12.62, "US Plastic Corp", part_no="32194", url="https://www.usplastic.com/catalog/item.aspx?itemid=32194", spec='One per tote-wall connection (8): X1 fill side-entries into IBC-1 and IBC-2, P-01 suction (IBC-1), IBC-3 bottom tap (P-02/P-05), DV-02 return (IBC-3), waste-merge entry (IBC-4), X4 pickup (IBC-4), + 1 spare. 1" FNPT both sides; the ibc-flex-barb-m threads in. Same fitting as the Blue equalization tie. The totes\' own outlet valves are not used. $12.62 firm (2026-07-28).'),
+         "water", 7, "ea", 12.62, 12.62, "US Plastic Corp", part_no="32194", url="https://www.usplastic.com/catalog/item.aspx?itemid=32194", spec='One per tote-wall connection (7): X1 fill side-entries into IBC-1 and IBC-2, P-01 suction (IBC-1), IBC-3 bottom tap (P-02/P-05), DV-02 return (IBC-3), waste-merge entry (IBC-4), + 1 spare. 1" FNPT both sides; the ibc-flex-barb-m threads in. Same fitting as the Blue equalization tie. The X4 pickup uses IBC-4\'s own outlet valve instead (ibc-outlet-adapter + ibc-outlet-elbow). $12.62 firm (2026-07-28).'),
     Part("ibc-flex-barb-m", '1" MNPT × 1" hose barb (Banjo HB100)', "plumbing-fittings",
-         "water", 10, "ea", 1.79, 1.79, "US Plastic Corp", part_no="31527", url="https://www.usplastic.com/catalog/item.aspx?itemid=135135", spec='Tote-side barb (×10: 8 tote-wall bulkheads + 2 Blue equalization bulkheads) — 1" MNPT threads into the 1" FNPT of the bulkhead; flex hose slips onto the barb. Banjo HB100 glass-reinforced PP, 300 psi. $1.79 firm (2026-07-29).'),
+         "water", 9, "ea", 1.79, 1.79, "US Plastic Corp", part_no="31527", url="https://www.usplastic.com/catalog/item.aspx?itemid=135135", spec='Tote-side barb (×9: 7 tote-wall bulkheads + 2 Blue equalization bulkheads) — 1" MNPT threads into the 1" FNPT of the bulkhead; flex hose slips onto the barb. Banjo HB100 glass-reinforced PP, 300 psi. $1.79 firm (2026-07-29).'),
     Part("ibc-flex-barb-f", '1" FNPT × 1" hose barb (Banjo)', "plumbing-fittings",
          "water", 10, "ea", 3.00, 3.00, "US Plastic Corp", part_no="31544", url="https://www.usplastic.com/catalog/item.aspx?itemid=135154", spec='Run-side barb (×10, one per flex jumper) — flex hose slips on; its 1" FNPT receives the pvc-adapter-1in (1" MNPT) that glues to the run. Banjo glass-reinforced PP. $3.00 firm (2026-07-29).'),
     Part("ibc-flex-clamp", '#20 stainless hose clamp (10-pack)', "fasteners-hardware",

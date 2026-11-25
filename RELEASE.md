@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **X4 Waste pickup from the IBC-4 outlet.** P-03 now draws Waste through IBC-4's own outlet valve instead of a bulkhead in the tote wall: adapter → 90° garden-hose swivel elbow → along the tote's walkway face (clear of the film-plane corner carriage) → into the corridor and up the existing spine riser to BV-07. The bulkhead drops out (7 left) and the operating manual's pump-out steps now open and close the IBC-4 outlet valve.
 - **IBC outlet hose adapters.** Each tote's outlet valve takes a Uline H-12034 adapter (2in coarse thread to 3/4in male garden-hose thread, $15 each, ×4). It is a new part in the parts list and costing, and a new 3D component in water.skp; its ~2in length is an estimate.
 - **IBC native outlet shown on every tote.** Each tote in the 3D models now carries its native outlet on the walkway face: a D-shaped recess in the bottle face with the DN50 fitting set back inside the cage face, centered on the 1,000mm face with the valve CL at 140mm. Recess and fitting sizes are placeholders until a Schütz MX 1000 drawing confirms them.
 - **IBC-4 Waste return enters below the bottle top.** The return leaves the merge tee at Z1230 and now drops to Z1130 before turning into IBC-4; it previously entered at Z1230, through the IBC-2 pallet above the Waste tote.

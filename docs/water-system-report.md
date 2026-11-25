@@ -207,7 +207,7 @@ FROM 3W-DV-02 (wash 1 under the dichromate option; heavily contaminated drain wa
 ```
 
 - The DV-01 and DV-02 waste legs join at a tee just before IBC-4. Each leg carries a check valve below the tee — **CV-2** (DV-01) and **CV-3** (DV-02) — so one leg cannot back-feed the other and the IBC-4 riser cannot drain back through DV-01 into the filter train
-- IBC-4 stays in the stacking frame. It is pumped out by **P-03**, from a bottom pickup through its tote wall, through **X4** into the hauler's tanker, without opening the cargo doors. Brown (IBC-3) leaves the same way through **X3** by **P-05**
+- IBC-4 stays in the stacking frame. It is pumped out by **P-03**, from its own outlet valve on the walkway face, through **X4** into the hauler's tanker, without opening the cargo doors. Brown (IBC-3) leaves the same way through **X3** by **P-05**
 - **Disposal route** follows the chemistry choice (§2.3):
 
 | Chemistry | IBC-4 (Waste, via X4) | IBC-3 (Brown, via X3) |

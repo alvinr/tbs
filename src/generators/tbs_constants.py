@@ -949,6 +949,11 @@ IBC_CAGE_RAIL_W = 25     # cage top rail tube OD (mm)
 IBC_CAGE_INSET  = 15     # cage tube center inset from pallet edge (mm)
 IBC_BOTTLE_INSET = 30    # bottle wall inset from pallet edge (mm)
 IBC_VALVE_Z     = 140    # DN50 outlet valve CL above the floor (mm) — Schütz MX 1000, both pallet types (confirmed 2026-11-25)
+IBC_OUTLET_RECESS_W = 240  # D-shaped outlet recess in the walkway (-X) face: width (mm) — PLACEHOLDER, pending a Schütz MX 1000 drawing
+IBC_OUTLET_RECESS_Z0 = 50  # recess flat bottom above the tote base (mm) — PLACEHOLDER
+IBC_OUTLET_RECESS_H = 250  # recess height, flat bottom to the top of the round (mm) — PLACEHOLDER
+IBC_OUTLET_FIT_D   = 90    # DN50 outlet valve/fitting body Ø (mm) — PLACEHOLDER
+IBC_OUTLET_FIT_L   = 60    # fitting projection out of the recess toward the walkway (mm) — PLACEHOLDER
 
 # Near column (Yd=30–1046mm): Blue #1 on top, Brown on bottom
 BLUE_IBC_Y  = 30     # near column Yd start (mm) — pushed to near wall, 30mm clearance

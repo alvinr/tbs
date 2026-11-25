@@ -31,7 +31,9 @@ import generate_sketchup_model as ov
 import generate_walkway_model as wm   # walkway builders (Phase 1)   # helpers + component builders (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives (adds src/generators to path)
 from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET, IBC_H_1000, BROWN_IBC_Y,
-                           BLUE_IBC_Y, WASTE_IBC_Y, IBC_FAR_Y, IBC_COL_X, IBC_W, IBC_D)
+                           BLUE_IBC_Y, WASTE_IBC_Y, IBC_FAR_Y, IBC_COL_X, IBC_W, IBC_D,
+                           IBC_VALVE_Z, IBC_OUTLET_RECESS_W, IBC_OUTLET_RECESS_Z0,
+                           IBC_OUTLET_RECESS_H, IBC_OUTLET_FIT_D, IBC_OUTLET_FIT_L)
 
 TAGS = ["Context", "IBC Tanks", "IBC Frame", "Plumbing & Panel",
         "Walkway Cantilever", "Labels"]
@@ -184,7 +186,24 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
                               IBC_COL_X + inset, yd + inset, z0 + pal,
                               IBC_W - 2 * inset, IBC_D - 2 * inset, bottle_h,
                               color=draw.mute_hex(col, mute), alpha=alpha))
+        parts.append(_outlet(nm, yd, z0))
     return '\n'.join(parts)
+
+
+def _outlet(nm, yd, z0):
+    """Native outlet on the walkway (-X) face, centered on the 1,000mm face: the D-shaped recess
+    (flat bottom, round top) as a thin plate on the face, and the DN50 fitting in it."""
+    import math
+    r = IBC_OUTLET_RECESS_W / 2
+    yc, zb = yd + IBC_D / 2, z0 + IBC_OUTLET_RECESS_Z0
+    zc = zb + IBC_OUTLET_RECESS_H - r
+    pts = [(yc - r, zb), (yc + r, zb)] + [(yc + r * math.cos(math.radians(a)), zc + r * math.sin(math.radians(a)))
+                                          for a in range(0, 181, 10)]
+    face_x = IBC_COL_X - 3
+    return "\n".join([
+        draw.ruby_prism(f"{nm} outlet recess (D)", pts, face_x, 3, color="#3A3A3A", axis="x"),
+        draw.ruby_cylinder(f"{nm} outlet fitting DN50", face_x - IBC_OUTLET_FIT_L, yc, z0 + IBC_VALVE_Z,
+                           IBC_OUTLET_FIT_D / 2, IBC_OUTLET_FIT_L, color=draw.C_STEEL, axis="x")])
 
 
 def generate_ruby():

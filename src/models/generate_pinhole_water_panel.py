@@ -956,6 +956,10 @@ opts = model.options["UnitsOptions"]; opts["LengthUnit"]=2; opts["LengthFormat"]
 {tags_ruby}{body}
 # remove the FAR walkway deck AND its cantilever brackets (not wanted in this view)
 model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.erase! if g.valid? && g.name =~ /^Walkway Far/ }} }}
+# near / far / left walkway decks + their cantilevers on their own tag, so the plumbing scenes can keep
+# just the right (IBC-end) walkway that the corridor plumbing passes under
+perim = model.layers["Walkway Perimeter"] || model.layers.add("Walkway Perimeter")
+model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.layer = perim if g.valid? && g.name =~ /^(Cantilever (Near|Far)|Left cantilever|Left floor-anchor|Walkway (Near|Left))/ }} }}
 # in-model callout labels on the 'Labels' tag (shown only in the Labeled scene)
 {labels_ruby()}
 v = model.active_view
@@ -970,11 +974,11 @@ def scene(model, name, on)
   pg.use_hidden_layers = true rescue nil
   pg
 end
-scene(model, "Overview", ["Context","Walkway","Film Plane","Processing Tray","Spray Bar","IBC","IBC Frame","Pinhole","Backing","Supply","Kit","Scale","Pinhole Equipment","Corridor Frame","Corridor Panel","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power"])
+scene(model, "Overview", ["Context","Walkway","Walkway Perimeter","Film Plane","Processing Tray","Spray Bar","IBC","IBC Frame","Pinhole","Backing","Supply","Kit","Scale","Pinhole Equipment","Corridor Frame","Corridor Panel","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power"])
 scene(model, "Plumbing", ["Kit","Supply","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","Corridor Panel"])
 scene(model, "Plumbing (labeled)", ["Kit","Supply","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","Labels","Corridor Panel","Backing Solid"])
 scene(model, "Plumbing + IBC", ["Kit","Supply","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","IBC","IBC Frame","Corridor Frame","Corridor Panel","Walkway"])
-scene(model, "Labeled", ["Context","Walkway","Film Plane","Processing Tray","Spray Bar","IBC","IBC Frame","Pinhole","Backing","Supply","Kit","Scale","Pinhole Equipment","Corridor Frame","Corridor Panel","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","Labels","Labels Context"])
+scene(model, "Labeled", ["Context","Walkway","Walkway Perimeter","Film Plane","Processing Tray","Spray Bar","IBC","IBC Frame","Pinhole","Backing","Supply","Kit","Scale","Pinhole Equipment","Corridor Frame","Corridor Panel","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","Labels","Labels Context"])
 model.layers.each {{ |l| l.visible = true }}
 model.commit_operation
 {{ ok: true }}.to_json

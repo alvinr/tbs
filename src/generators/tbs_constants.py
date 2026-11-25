@@ -954,6 +954,10 @@ IBC_OUTLET_RECESS_Z0 = 50  # recess flat bottom above the tote base (mm) — PLA
 IBC_OUTLET_RECESS_H = 250  # recess height, flat bottom to the top of the round (mm) — PLACEHOLDER
 IBC_OUTLET_FIT_D   = 90    # DN50 outlet valve/fitting body Ø (mm) — PLACEHOLDER
 IBC_OUTLET_RECESS_DEPTH = 60  # recess depth into the bottle (mm) — PLACEHOLDER; the fitting stays inside the cage/pallet face
+IBC_OUTLET_ADAPTER_L     = 51  # Uline H-12034 outlet adapter overall length (mm) — ~2in, estimated (Uline lists no dims)
+IBC_OUTLET_ADAPTER_NUT_D = 75  # its 2in coarse-thread female coupling Ø (mm) — estimated
+IBC_OUTLET_ADAPTER_NUT_L = 25  # coupling length along the outlet axis (mm) — estimated
+IBC_OUTLET_ADAPTER_GHT_D = 27  # 3/4in male garden-hose thread OD (mm) — GHT 1.0625in major Ø
 
 # Near column (Yd=30–1046mm): Blue #1 on top, Brown on bottom
 BLUE_IBC_Y  = 30     # near column Yd start (mm) — pushed to near wall, 30mm clearance

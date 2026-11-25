@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $446 | $563 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $3,933 | $4,391 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $7,054 | $8,400 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $7,114 | $8,460 |
 | 6. Electrical — power, circuits, wiring | $3,545 | $3,650 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,230 | $3,040 |
 | 10. Printmaking tools & consumables | $349 | $349 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$28,535** | **~$36,944** |
+| **TOTAL (base build + 50-print run)** | **~$28,595** | **~$37,004** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -374,6 +374,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Banjo V050FP ball valve 1/2" FNPT](https://www.grainger.com/product/803HZ1) (803HZ1) | 2 ea | Grainger | water | $48 |
 | [Banjo V100FP ball valve 1" FNPT](https://www.usplastic.com/catalog/item.aspx?itemid=30653) (30653) | 6 ea | US Plastic Corp | water | $297 |
 | [Bulkhead fitting 2" NPT (polypropylene)](https://www.usplastic.com/catalog/item.aspx?itemid=32200) (32200) | 3 ea | US Plastic Corp | water | $63 |
+| [IBC outlet adapter, 2in coarse thread to 3/4in male garden-hose thread](https://www.uline.com/Product/Detail/H-12034/IBC-Tanks/IBC-Adapter-3-4-Male-Garden-Hose-Thread) (H-12034) | 4 ea | Uline | water | $60 |
 | [pH sample tap (SV-01) — 1/2" PP ball valve + barb spout + branch tee](https://www.usplastic.com/catalog/item.aspx?itemid=36903) (36903) | 1 ea | US Plastic Corp | water | $19 |
 | [pH sample tap (SV-02) — 1/2" PP ball valve + barb spout + branch tee](https://www.usplastic.com/catalog/item.aspx?itemid=36903) (36903) | 1 ea | US Plastic Corp | water | $19 |
 | Tote vent ball valve, 3/4in PVC (BV-08 to BV-11) | 4 ea | US Plastic Corp | water | $32 |
@@ -381,7 +382,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Tote vent insect screen, 3/4in stainless mesh | 4 ea | Amazon | water | $12 |
 | Tote vent outlet, 3/4in 90° elbow + nipple, PVC | 4 ea | Local fab | water | $10 |
 | [½" PVC Sch-40 pipe (tap relocation)](https://www.homedepot.com/p/319692959) (30-05010HD) | 1 stick | Local fab | shelf | $5 |
-| **plumbing-fittings subtotal** | | | | **$1,424–$1,471** |
+| **plumbing-fittings subtotal** | | | | **$1,484–$1,531** |
 
 ### seals-gaskets
 
@@ -563,10 +564,10 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | LED Profiles | 1 | electrical-distribution | $189 |
 | Harbor Freight | 2 | fasteners-hardware | $118–$176 |
 | Eagle Aluminum | 1 | aluminum | $152 |
+| Uline | 2 | plumbing-fittings, seals-gaskets | $100–$140 |
 | Super Bright LEDs | 2 | electrical-distribution | $122 |
 | Lenox Laser | 1 | optics | $60–$120 |
 | HitLights | 1 | electrical-distribution | $75–$85 |
-| Uline | 1 | seals-gaskets | $40–$80 |
 | Pac-Nor Anodizing | 1 | adhesives-finishes | $40–$80 |
 | TAP Plastics | 1 | plastics-sheet | $30–$70 |
 | Fibergrate | 1 | adhesives-finishes | $40–$60 |

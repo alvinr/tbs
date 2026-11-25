@@ -908,6 +908,7 @@ def build():
                          ("Processing tray (ghost)", "Processing Tray", processing_tray),
                          ("Spray Bar", "Spray Bar", sb.spray_bar),
                          ("IBC Tanks (full)", "IBC", lambda: ib.ibc_stack(alpha=MUTE_ALPHA, mute=MUTE_DESAT)),
+                         ("IBC outlet adapters (Uline H-12034)", "IBC Outlet Adapters", ib.outlet_adapters),
                          ("IBC restraint (bars + wall anchors)", "IBC Frame", cp.tote_restraint),
                          ("End wall (context)", "Context", cp.end_wall),
                          ("Pinhole Assembly", "Pinhole", ov.pinhole_assembly),
@@ -974,11 +975,11 @@ def scene(model, name, on)
   pg.use_hidden_layers = true rescue nil
   pg
 end
-scene(model, "Overview", ["Context","Walkway","Walkway Perimeter","Film Plane","Processing Tray","Spray Bar","IBC","IBC Frame","Pinhole","Backing","Supply","Kit","Scale","Pinhole Equipment","Corridor Frame","Corridor Panel","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power"])
+scene(model, "Overview", ["Context","Walkway","Walkway Perimeter","IBC Outlet Adapters","Film Plane","Processing Tray","Spray Bar","IBC","IBC Frame","Pinhole","Backing","Supply","Kit","Scale","Pinhole Equipment","Corridor Frame","Corridor Panel","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power"])
 scene(model, "Plumbing", ["Kit","Supply","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","Corridor Panel"])
 scene(model, "Plumbing (labeled)", ["Kit","Supply","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","Labels","Corridor Panel","Backing Solid"])
-scene(model, "Plumbing + IBC", ["Kit","Supply","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","IBC","IBC Frame","Corridor Frame","Corridor Panel","Walkway"])
-scene(model, "Labeled", ["Context","Walkway","Walkway Perimeter","Film Plane","Processing Tray","Spray Bar","IBC","IBC Frame","Pinhole","Backing","Supply","Kit","Scale","Pinhole Equipment","Corridor Frame","Corridor Panel","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","Labels","Labels Context"])
+scene(model, "Plumbing + IBC", ["IBC Outlet Adapters","Kit","Supply","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","IBC","IBC Frame","Corridor Frame","Corridor Panel","Walkway"])
+scene(model, "Labeled", ["Context","Walkway","Walkway Perimeter","IBC Outlet Adapters","Film Plane","Processing Tray","Spray Bar","IBC","IBC Frame","Pinhole","Backing","Supply","Kit","Scale","Pinhole Equipment","Corridor Frame","Corridor Panel","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","Labels","Labels Context"])
 model.layers.each {{ |l| l.visible = true }}
 model.commit_operation
 {{ ok: true }}.to_json

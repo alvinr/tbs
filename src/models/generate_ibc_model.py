@@ -33,7 +33,16 @@ import tbs_draw as draw                          # shared drawing/material primi
 from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET, IBC_H_1000, BROWN_IBC_Y,
                            BLUE_IBC_Y, WASTE_IBC_Y, IBC_FAR_Y, IBC_COL_X, IBC_W, IBC_D,
                            IBC_VALVE_Z, IBC_OUTLET_RECESS_W, IBC_OUTLET_RECESS_Z0,
-                           IBC_OUTLET_RECESS_H, IBC_OUTLET_FIT_D, IBC_OUTLET_RECESS_DEPTH)
+                           IBC_OUTLET_RECESS_H, IBC_OUTLET_FIT_D, IBC_OUTLET_RECESS_DEPTH,
+                           IBC_OUTLET_ADAPTER_L, IBC_OUTLET_ADAPTER_NUT_D,
+                           IBC_OUTLET_ADAPTER_NUT_L, IBC_OUTLET_ADAPTER_GHT_D)
+
+TOTES = [
+    ("IBC Brown (developer)", BROWN_IBC_Y, 0, draw.C_IBC_BROWN),
+    ("IBC Blue #1", BLUE_IBC_Y, IBC_H_1000, draw.C_IBC_BLUE),
+    ("IBC Waste", WASTE_IBC_Y, 0, draw.C_IBC_WASTE),
+    ("IBC Blue #2", IBC_FAR_Y, IBC_H_1000, draw.C_IBC_BLUE),
+]
 
 TAGS = ["Context", "IBC Tanks", "IBC Frame", "Plumbing & Panel",
         "Walkway Cantilever", "Labels"]
@@ -168,12 +177,7 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
     inset = IBC_BOTTLE_INSET
     bottle_h = IBC_H_1000 - pal - 20   # leave 20mm for the cage top
 
-    totes = [
-        ("IBC Brown (developer)", BROWN_IBC_Y, 0, draw.C_IBC_BROWN),
-        ("IBC Blue #1", BLUE_IBC_Y, IBC_H_1000, draw.C_IBC_BLUE),
-        ("IBC Waste", WASTE_IBC_Y, 0, draw.C_IBC_WASTE),
-        ("IBC Blue #2", IBC_FAR_Y, IBC_H_1000, draw.C_IBC_BLUE),
-    ]
+    totes = list(TOTES)
     if cols == "near":
         totes = totes[:2]     # near / pinhole-wall column (Brown + Blue #1)
     elif cols == "far":
@@ -190,6 +194,24 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
     return '\n'.join(parts)
 
 
+OUTLET_FACE_X = IBC_COL_X + 6     # outlet valve face — inside the cage/pallet vertical face
+
+
+def outlet_adapters():
+    """Uline H-12034 adapter on each tote's outlet valve: the 2in coarse-thread coupling on the valve face,
+    then the 3/4in male garden-hose stub toward the walkway."""
+    parts = []
+    for nm, yd, z0, _ in TOTES:
+        yc, zc = yd + IBC_D / 2, z0 + IBC_VALVE_Z
+        x_nut = OUTLET_FACE_X - IBC_OUTLET_ADAPTER_NUT_L
+        parts.append(draw.ruby_cylinder(f"{nm} outlet adapter coupling (Uline H-12034)", x_nut, yc, zc,
+                                        IBC_OUTLET_ADAPTER_NUT_D / 2, IBC_OUTLET_ADAPTER_NUT_L, color="#2F5D8A", axis="x"))
+        ght_l = IBC_OUTLET_ADAPTER_L - IBC_OUTLET_ADAPTER_NUT_L
+        parts.append(draw.ruby_cylinder(f"{nm} outlet adapter 3/4in GHT", x_nut - ght_l, yc, zc,
+                                        IBC_OUTLET_ADAPTER_GHT_D / 2, ght_l, color="#B08D57", axis="x"))
+    return "\n".join(parts)
+
+
 def _outlet(nm, yd, z0):
     """Native outlet on the walkway (-X) face, centered on the 1,000mm face: the D-shaped recess
     (flat bottom, round top) marked on the bottle face, and the DN50 fitting set back in it."""
@@ -200,7 +222,7 @@ def _outlet(nm, yd, z0):
     pts = [(yc - r, zb), (yc + r, zb)] + [(yc + r * math.cos(math.radians(a)), zc + r * math.sin(math.radians(a)))
                                           for a in range(0, 181, 10)]
     bottle_x = IBC_COL_X + IBC_BOTTLE_INSET
-    fit_x0 = IBC_COL_X + 6          # valve face stays inside the cage/pallet vertical face
+    fit_x0 = OUTLET_FACE_X
     return "\n".join([
         draw.ruby_prism(f"{nm} outlet recess (D)", pts, bottle_x - 2, 2, color="#3A3A3A", axis="x"),
         draw.ruby_cylinder(f"{nm} outlet fitting DN50", fit_x0, yc, z0 + IBC_VALVE_Z,

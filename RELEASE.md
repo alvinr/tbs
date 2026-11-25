@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **IBC outlet hose adapters.** Each tote's outlet valve takes a Uline H-12034 adapter (2in coarse thread to 3/4in male garden-hose thread, $15 each, ×4). It is a new part in the parts list and costing, and a new 3D component in water.skp; its ~2in length is an estimate.
 - **IBC native outlet shown on every tote.** Each tote in the 3D models now carries its native outlet on the walkway face: a D-shaped recess in the bottle face with the DN50 fitting set back inside the cage face, centered on the 1,000mm face with the valve CL at 140mm. Recess and fitting sizes are placeholders until a Schütz MX 1000 drawing confirms them.
 - **IBC-4 Waste return enters below the bottle top.** The return leaves the merge tee at Z1230 and now drops to Z1130 before turning into IBC-4; it previously entered at Z1230, through the IBC-2 pallet above the Waste tote.
 - **IBC outlet valve height 140mm.** The tote outlet valve centerline drops from 185mm to 140mm above the floor, as confirmed by Schütz for the standard MX 1000 DN50 valve on both pallet types. The valve sits centered on the tote's 1,000mm walkway face, not the corridor face; IBC frame Sheets 1–3 draw it there.

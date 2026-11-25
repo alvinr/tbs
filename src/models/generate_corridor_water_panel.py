@@ -443,6 +443,8 @@ PXC     = FACE_X - 120                    # 4984 — pump body center X (upright
 BV_FWD_X = 4770                           # BV-02/BV-07 forward-loop riser X — pulled toward the walkway edge (near the front post inner face 4704.8) for operator reach (#29)
 Z_ACC0  = 1780                            # ACC-01 BOTTOM — raised clear of the pipe runs below it
 MERGE4  = (ov.IBC_COL_X + 730, SPINE_RISER_YD, ov.IBC_PALLET_H + ov.IBC_H_1000 - 106)  # (5404,1177.5,1230)
+WASTE_ENTRY_Z = ov.IBC_H_1000 - 38    # 1130 — IBC-4 side entry: drops off the merge tee to below the Waste bottle
+                                     #   top (z1148); the merge Z (1230) is in the IBC-2 pallet band above it
 MERGE_CV_DZ = 150      # CV-2 / CV-3 sit on each inbound waste riser this far below the merge tee —
                        # each leg is one-way into the tee, so one leg can't back-feed the other and the
                        # IBC-4 riser column can't drain back through DV-01 into the filter train.
@@ -839,7 +841,7 @@ REAR_HOLES = [(DV01_WASTE_YD, 235, RPH),      # DV-01 -> IBC-4 merge
               (SPINE_RISER_YD, 1700, RPH),     # X4 Waste (P-03) pickup
               (CTR_Y, 1030, CBH)]    # Cct-C branch -> P-02
 SPINE_HOLES = [(5500, 1376, 16 + 3),                 # Blue equalization (IBC-1 <-> IBC-2, 1" r16)  (X, Z) — cut along Y
-               (ov.IBC_COL_X + 830, MERGE4[2], RPH),  # IBC-4 (Waste) tote entry (xe4) off the merge tee
+               (ov.IBC_COL_X + 830, WASTE_ENTRY_Z, RPH),  # IBC-4 (Waste) tote entry (xe4) off the merge tee
                (X3_CROSS_X, _piz("P-05"), RPH)]   # P-05 → X3 brown crossing
 
 
@@ -968,7 +970,7 @@ def plumbing(part="all", sump_on_skid=False):
     bz  = ov.IBC_H_1000 - 38                             # 1130 — Brown entry, threaded into the TOP of the brown
     #   bottle (z168–1148): above the P-04 suction approach (tops at z1102) and below the bottle top.
     #   (The old 1276 sat 128mm ABOVE the brown tote, at the Blue #1 pallet level — looked like the blue IBC.)
-    wz  = MERGE4[2]                                       # 1230 — Waste entry
+    wz  = MERGE4[2]                                       # 1230 — Waste merge level
     blz = ov.IBC_H_1000 + ov.IBC_PALLET_H + 64           # 1400 — Blue near top
 
     # P-04 SUCTION ← processing-tray SUMP (near-right corner).  COMPROMISE: this run can't pass under
@@ -1056,7 +1058,8 @@ def plumbing(part="all", sump_on_skid=False):
     # 3-way merge: tote entry on +x (run), DV-02 waste on −x (run), DV-01 waste rises into the z− branch
     p.append(tee("IBC-4 waste merge tee", MERGE4[0], MERGE4[1], MERGE4[2], run="x", branch="z-"))
     xe4 = ov.IBC_COL_X + 830                              # 5504 — entry +130 toward the sealed end
-    _side_entry(p, "IBC-4 (Waste)", [MERGE4, (xe4, MERGE4[1], wz)], xe4, YD_FAR, wz, +1, draw.C_PIPE_WASTE, check=False)   # no CV-4 — P-02/P-04 have integral check valves
+    _side_entry(p, "IBC-4 (Waste)", [MERGE4, (xe4, MERGE4[1], wz), (xe4, MERGE4[1], WASTE_ENTRY_Z)],
+                xe4, YD_FAR, WASTE_ENTRY_Z, +1, draw.C_PIPE_WASTE, check=False)   # no CV-4 — P-02/P-04 have integral check valves
 
     # BLUE #1 → P-01 suction: P-01 IN → front Yd-jog onto its back-lane → penetrate the panel →
     # vertical riser BEHIND the panel (clear of the pump-port stack) → back to the front → near tote.

@@ -958,6 +958,14 @@ IBC_OUTLET_ADAPTER_L     = 51  # Uline H-12034 outlet adapter overall length (mm
 IBC_OUTLET_ADAPTER_NUT_D = 75  # its 2in coarse-thread female coupling Ø (mm) — estimated
 IBC_OUTLET_ADAPTER_NUT_L = 25  # coupling length along the outlet axis (mm) — estimated
 IBC_OUTLET_ADAPTER_GHT_D = 27  # 3/4in male garden-hose thread OD (mm) — GHT 1.0625in major Ø
+# Top cap — Cary 26WA34 6in fill cap with two 2in NPT ports (6in dia × 2in high per Cary). Position and seat height
+# are PLACEHOLDERS until a tote is measured: centered on the tote top, cap top flush with the cage top.
+IBC_CAP_D        = 152   # cap OD (mm) — 6in
+IBC_CAP_H        = 51    # cap height (mm) — 2in
+IBC_CAP_TOP_Z    = IBC_H_1000   # cap top above the tote base (mm) — PLACEHOLDER (flush with the cage top)
+IBC_CAP_PORT_D   = 60    # 2in NPT port plug head OD (mm) — PLACEHOLDER
+IBC_CAP_PORT_OFF = 38    # each port's offset from the cap center, along Yd (mm) — PLACEHOLDER
+IBC_CAP_VENT_H   = 14    # manual-vent plug (Cary 26WA41) head height above the cap (mm) — PLACEHOLDER
 
 # Near column (Yd=30–1046mm): Blue #1 on top, Brown on bottom
 BLUE_IBC_Y  = 30     # near column Yd start (mm) — pushed to near wall, 30mm clearance

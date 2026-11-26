@@ -35,7 +35,9 @@ from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET, IBC_H_1000, BROWN_IBC
                            IBC_VALVE_Z, IBC_OUTLET_RECESS_W, IBC_OUTLET_RECESS_Z0,
                            IBC_OUTLET_RECESS_H, IBC_OUTLET_FIT_D, IBC_OUTLET_RECESS_DEPTH,
                            IBC_OUTLET_ADAPTER_L, IBC_OUTLET_ADAPTER_NUT_D,
-                           IBC_OUTLET_ADAPTER_NUT_L, IBC_OUTLET_ADAPTER_GHT_D)
+                           IBC_OUTLET_ADAPTER_NUT_L, IBC_OUTLET_ADAPTER_GHT_D,
+                           IBC_CAP_D, IBC_CAP_H, IBC_CAP_TOP_Z, IBC_CAP_PORT_D,
+                           IBC_CAP_PORT_OFF, IBC_CAP_VENT_H)
 
 TOTES = [
     ("IBC Brown (developer)", BROWN_IBC_Y, 0, draw.C_IBC_BROWN),
@@ -209,6 +211,29 @@ def outlet_adapters():
         ght_l = IBC_OUTLET_ADAPTER_L - IBC_OUTLET_ADAPTER_NUT_L
         parts.append(draw.ruby_cylinder(f"{nm} outlet adapter 3/4in GHT", x_nut - ght_l, yc, zc,
                                         IBC_OUTLET_ADAPTER_GHT_D / 2, ght_l, color="#B08D57", axis="x"))
+    return "\n".join(parts)
+
+
+def cap_ports(yd, z0):
+    """(inflow-port, vent-port) centers (x, y, z_top) on a tote's top cap. The inflow port faces the corridor
+    (+Yd on the near column, −Yd on the far column), the vent port the outer wall."""
+    xc, yc, zt = IBC_COL_X + IBC_W / 2, yd + IBC_D / 2, z0 + IBC_CAP_TOP_Z
+    to_corr = 1 if yd < IBC_FAR_Y else -1
+    return (xc, yc + to_corr * IBC_CAP_PORT_OFF, zt), (xc, yc - to_corr * IBC_CAP_PORT_OFF, zt)
+
+
+def top_caps():
+    """Cary 26WA34 two-port top cap on every tote: the 6in cap body, a manual-vent plug (Cary 26WA41) in the
+    outer-wall port and a 2in plug in the corridor-side inflow port (each inflow line's fitting replaces it)."""
+    parts = []
+    for nm, yd, z0, _ in TOTES:
+        (ix, iy, zt), (vx, vy, _) = cap_ports(yd, z0)
+        parts.append(draw.ruby_cylinder(f"{nm} top cap (Cary 26WA34)", ix, yd + IBC_D / 2, zt - IBC_CAP_H,
+                                        IBC_CAP_D / 2, IBC_CAP_H, color="#2F6FB5", axis="z"))
+        parts.append(draw.ruby_cylinder(f"{nm} cap vent plug (Cary 26WA41)", vx, vy, zt,
+                                        IBC_CAP_PORT_D / 2, IBC_CAP_VENT_H, color="#3E8E41", axis="z"))
+        parts.append(draw.ruby_cylinder(f"{nm} cap inflow-port plug", ix, iy, zt,
+                                        IBC_CAP_PORT_D / 2, 4, color="#1F4E80", axis="z"))
     return "\n".join(parts)
 
 

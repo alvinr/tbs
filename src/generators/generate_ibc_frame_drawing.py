@@ -42,7 +42,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 
-from tbs_constants import WALL_SLEEVE_OD, WALL_SLEEVE_ID
+from tbs_constants import WALL_SLEEVE_OD, WALL_SLEEVE_ID, IBC_BOTTLE_TOP_Z
 from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, PANEL_FRAME_TOP_Z, WALKWAY_RIGHT_X, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, hatch_rect
@@ -123,7 +123,7 @@ FOOT_BOLT_N  = IBC_FOOT_BOLT_N    # 2 per foot
 
 # ── IBC anatomy derived heights ─────────────────────────────────────────────
 # (base constants imported from tbs_constants.py)
-IBC_BOTTLE_TOP = IBC_H_1000 - IBC_CAGE_RAIL_W    # bottle top (~985mm)
+IBC_BOTTLE_TOP = IBC_BOTTLE_TOP_Z                # bottle top surface (the top cap sits on it, under the rail)
 IBC_BOTTLE_BASE = IBC_PALLET_H                   # bottle starts at pallet top
 
 # Ghost IBC colors
@@ -286,7 +286,7 @@ def _ghost_ibc_elev(ax, yd, z_base, width, *, label="", zo=2.5, valve="face"):
                             zorder=zo + 0.2))
 
     # Cage top rail
-    rail_z = z_base + IBC_BOTTLE_TOP
+    rail_z = z_base + IBC_H_1000 - IBC_CAGE_RAIL_W
     ax.add_patch(Rectangle(((yd), (rail_z)),
                             (width), (IBC_CAGE_RAIL_W),
                             fc=C_CAGE, ec=C_CAGE, lw=0.8, alpha=0.2,
@@ -608,7 +608,7 @@ def sheet1():
     draw_dim_v(ax, (anat_yd), (IBC_PALLET_H), (IBC_BOTTLE_TOP),
                f"{IBC_BOTTLE_TOP - IBC_PALLET_H}mm BOTTLE",
                offset=(42), fs=5, font=FONT)
-    draw_dim_v(ax, (anat_yd), (IBC_BOTTLE_TOP), (IBC_H_1000),
+    draw_dim_v(ax, (anat_yd), (IBC_H_1000 - IBC_CAGE_RAIL_W), (IBC_H_1000),
                f"{IBC_CAGE_RAIL_W}mm RAIL",
                offset=(82), fs=5, font=FONT)
     # Valve height
@@ -691,7 +691,7 @@ def sheet1():
         f"7. IBC anatomy: US 48\"×40\" caged composite tote (1000L, 1168mm) — {IBC_PALLET_H}mm pallet base + HDPE bottle + galvanized wire cage."
         f"   v2 layout: Brown/Waste bottom, Blue on top.",
         f"8. Cage top rail ({IBC_CAGE_TUBE_D}mm Ø tube) is the highest point; lashing straps bear on it.",
-        f"9. Tote outlet valve is centered on the 1,000mm walkway (-X) face, CL Z={IBC_VALVE_Z}mm above each tote base; unused (closed). Connections are 1\" bulkheads through the tote wall.",
+        f"9. Tote outlet (2\" NPS male, own 1\" shutoff BV-12 to BV-15) is centered on the 1,000mm walkway (-X) face, CL Z={IBC_VALVE_Z}mm above each tote base. Inflow enters through the 6\" top cap, which sits on the bottle top below the cage rail.",
         f"10. Total frame weight: ~123 kg (incl. 4 feet + rings + 8 front bars + 8 hangers + 8 exterior plates + rear-panel brackets + 4 friction mats).",
     ]
     draw_notes(ax, notes, (2500), (TOP_Z + 600), spacing=23,

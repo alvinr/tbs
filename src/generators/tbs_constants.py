@@ -966,7 +966,6 @@ IBC_CAP_H        = 51    # cap height (mm) — 2in
 IBC_CAP_RAIL_GAP = 4     # cap top → underside of the cage top rail (mm) — PLACEHOLDER
 IBC_BOTTLE_TOP_Z = IBC_H_1000 - IBC_CAGE_RAIL_W - IBC_CAP_H - IBC_CAP_RAIL_GAP   # 1088 — bottle top surface above the tote base (mm)
 IBC_CAP_TOP_Z    = IBC_BOTTLE_TOP_Z + IBC_CAP_H   # 1139 — cap top above the tote base (mm)
-IBC_CAGE_XBAR_OFF = 250  # top-frame cross bars (run along Yd) at ± this from the tote's X center (mm) — PLACEHOLDER
 IBC_CAP_PORT_D   = 60    # 2in NPT port plug head OD (mm) — PLACEHOLDER
 IBC_CAP_PORT_OFF = 38    # each port's offset from the cap center, along Yd (mm) — PLACEHOLDER
 IBC_CAP_VENT_H   = 14    # manual-vent plug (Cary 26WA41) head height above the cap (mm) — PLACEHOLDER

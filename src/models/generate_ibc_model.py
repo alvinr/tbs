@@ -38,7 +38,7 @@ from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET, IBC_H_1000, BROWN_IBC
                            IBC_OUTLET_ADAPTER_NUT_L, IBC_OUTLET_ADAPTER_GHT_D,
                            IBC_CAP_D, IBC_CAP_H, IBC_CAP_TOP_Z, IBC_CAP_PORT_D,
                            IBC_CAP_PORT_OFF, IBC_CAP_VENT_H, IBC_BOTTLE_TOP_Z,
-                           IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_CAGE_XBAR_OFF)
+                           IBC_CAGE_RAIL_W, IBC_CAGE_INSET)
 
 TOTES = [
     ("IBC Brown (developer)", BROWN_IBC_Y, 0, draw.C_IBC_BROWN),
@@ -199,18 +199,15 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
 
 
 def _cage_top(nm, yd, z0, alpha):
-    """Ghost of the cage's top frame: the perimeter rail (inset IBC_CAGE_INSET from the pallet edges) plus two cross
-    bars along Yd either side of the cap. Only the top frame is drawn, to show the cap sits below the rail."""
+    """Ghost of the cage's top perimeter rail (inset IBC_CAGE_INSET from the pallet edges), as on the Schütz MX — no
+    cross bars. Only the top rail is drawn, to show the cap sits below it."""
     r, ci = IBC_CAGE_RAIL_W / 2, IBC_CAGE_INSET
     zc = z0 + IBC_H_1000 - r
     x0, x1, y0, y1 = IBC_COL_X + ci, IBC_COL_X + IBC_W - ci, yd + ci, yd + IBC_D - ci
-    xc = IBC_COL_X + IBC_W / 2
     a = max(alpha, 0.5)
     cyl = lambda lbl, x, y, L, ax: draw.ruby_cylinder(f"{nm} cage {lbl}", x, y, zc, r, L, color=draw.C_STEEL, alpha=a, n=12, axis=ax)
     return "\n".join([cyl("top rail -Yd", x0, y0, x1 - x0, "x"), cyl("top rail +Yd", x0, y1, x1 - x0, "x"),
-                      cyl("top rail -X", x0, y0, y1 - y0, "y"), cyl("top rail +X", x1, y0, y1 - y0, "y"),
-                      cyl("top cross bar 1", xc - IBC_CAGE_XBAR_OFF, y0, y1 - y0, "y"),
-                      cyl("top cross bar 2", xc + IBC_CAGE_XBAR_OFF, y0, y1 - y0, "y")])
+                      cyl("top rail -X", x0, y0, y1 - y0, "y"), cyl("top rail +X", x1, y0, y1 - y0, "y")])
 
 
 OUTLET_FACE_X = IBC_COL_X + 6     # outlet valve face — inside the cage/pallet vertical face

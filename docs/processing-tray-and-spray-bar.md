@@ -110,7 +110,7 @@ folded around the sump pickup tube ([Operating Manual §0.5](operating-manual.md
 | Film plane carriage blocks | 90mm above tray rim (140 − 50) | Clear |
 | Film plane rails at X=<!-- BEGIN fact:film_plane_left_x_mm -->260<!-- END fact:film_plane_left_x_mm --> and X=<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm --> | 20mm gap between tray edge and rail | Clear |
 | Spray-bar carriage (rides on the raised/sloped tray floor beneath the walkway grating) | ~30mm at the worst (far-left) carriage — Ø32 wheels + 1½in-square SS beam, (see [Walkway Routing Sections](walkway-routing-sections.md) §H-H) | Clear |
-| IBCs (X=4,674+, right end zone) | Tray ends — 45mm gap | Clear |
+| IBCs (X=4,693+, right end zone) | Tray ends — 64mm gap | Clear |
 | Tray-sump suction hose | Routes exterior to the tray basin (up the walkway grate + pinhole wall) | Clear |
 
 ### 2.6 Permanent Installation

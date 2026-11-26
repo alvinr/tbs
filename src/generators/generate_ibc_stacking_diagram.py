@@ -328,17 +328,17 @@ def sheet2():
     bar_zs   = (500, 950, 1500, 1950)          # 8 front retaining bars (2/tote face)
     tier_low = (500, 1500)                      # lower bar of each tier = the lash-ring bar
     ring_yds = (520, 940, 1422, 1842)           # 4 D-ring lash points per tier (2 per column)
-    cols = ((30, 1046, "NEAR COLUMN\n(Blue top / Brown bottom)"),
-            (1316, 2332, "FAR COLUMN\n(Blue top / Waste bottom)"))
+    cols = ((BLUE_IBC_Y, BLUE_IBC_Y + IBC_D, "NEAR COLUMN\n(Blue top / Brown bottom)"),
+            (IBC_FAR_Y, IBC_FAR_Y + IBC_D, "FAR COLUMN\n(Blue top / Waste bottom)"))
 
     ax.text(1181, 2660, "SECURING ARRANGEMENT — LASH POINTS + STRAP ROUTING",
             ha="center", fontsize=12, fontweight="bold", **FONT)
 
     # tote ghosts (2 columns × 2 tiers, direct-stacked)
     for (y0, y1, lbl) in cols:
-        for z0, fc in ((0, "#E8E4DA"), (1168, "#EAF0F6")):
-            ax.add_patch(Rectangle((y0, z0), y1 - y0, 1168, fc=fc, ec=C_OUT, lw=1.2, alpha=0.65, zorder=2))
-        ax.text((y0 + y1) / 2, 1180, "— direct-stack junction —", ha="center", fontsize=5.5,
+        for z0, fc in ((0, "#E8E4DA"), (IBC_H_1000, "#EAF0F6")):
+            ax.add_patch(Rectangle((y0, z0), y1 - y0, IBC_H_1000, fc=fc, ec=C_OUT, lw=1.2, alpha=0.65, zorder=2))
+        ax.text((y0 + y1) / 2, IBC_H_1000 + 12, "— direct-stack junction —", ha="center", fontsize=5.5,
                 color=C_DIM, **FONT, zorder=6)
         ax.text((y0 + y1) / 2, 2440, lbl, ha="center", fontsize=7, **FONT, zorder=6)
 

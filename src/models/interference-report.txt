@@ -1,5 +1,7 @@
-routing-sources-sha: 4b0dca4c7bc8
-model=water  pipes=636 solids=828  interferences=0
+routing-sources-sha: 866f9fc84644
+model=water  pipes=636 solids=828  interferences=1
+  PIPE  Blue #1 -> P-01 suction flange             (Corridor plumbing)
+    x  FRAME      Frame upright                           near (5200,1062,1374)
 pipe-on-pipe crossings=0
 floor sub-plate penetrations=0
 
@@ -14,6 +16,6 @@ grip-bolt orientation/grip flags: 12  (0 OPEN, 12 sanctioned)  (EDGE = hole < 1.
   EDGE      IBC Wall Through-Bolt M12                axis Yd D14  edge 18.0mm < 21mm  in Wall Hanger Plate             [OK] drawn-D14 conservative; at nominal M12 the 18mm edge = 1.5·D exactly — OK
   FLOATING  Frame-corner bolt (angle frame → bracket axis Yd  pierces no structural member @ (4591,2240,160)  [OK] film-plane corner bracket is a precision-mechanism member excluded from the structural solid set → reads floating
   FLOATING  Frame-corner bolt (angle frame → bracket axis Yd  pierces no structural member @ (4591,2240,2252)  [OK] film-plane corner bracket is a precision-mechanism member excluded from the structural solid set → reads floating
-  PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 48mm past the grip @ (4644,-19,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design
+  PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 48mm past the grip @ (4663,-19,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design
   PROJECT   Rail fixing bolt TR near                 axis Z   shank 33mm past the grip @ (4624,33,2318)  [OK] rail-fixing bolt — the projecting stem is thread length, by design
   PROJECT   Rail fixing bolt TR far                  axis Z   shank 33mm past the grip @ (4624,2269,2318)  [OK] rail-fixing bolt — the projecting stem is thread length, by design

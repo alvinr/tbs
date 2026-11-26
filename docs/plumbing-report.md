@@ -204,7 +204,7 @@ ports (Cary 26WA34): X1 feeds IBC-2 (IBC-1 levels from it through the outlet man
 DV-01/DV-02 waste feeds IBC-4. The inflow port takes a 2"×1" NPT reducing bushing and a 1" hose barb.
 The second port takes a 2" NPT manual-vent plug (Cary 26WA41), open in service so the tote lets air
 out as it fills and in as a pump draws it down, and closed for transport, when Blue travels full.
-The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->52<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
+The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
 confirmed on a measured tote.
 
 **Spray selection uses two 1/2″ valves, BV-05 and BV-06,** rather than one 3-way L-port. Both the

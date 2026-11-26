@@ -38,17 +38,18 @@ Plumbing Panel.
 
 | Parameter | Value |
 |-----------|-------|
-| Model | Schütz Ecobulk MX 1000, sold in the US as **<!-- BEGIN fact:ibc_nominal_gal -->275<!-- END fact:ibc_nominal_gal --> gal** (or an equivalent US 48×40 caged composite 275-gal tote) |
+| Model | Basco 275-gal UN-rated caged tote (the reference tote; same envelope as the Schütz Ecobulk MX 1000), sold in the US as **<!-- BEGIN fact:ibc_nominal_gal -->275<!-- END fact:ibc_nominal_gal --> gal** |
 | Capacity | <!-- BEGIN fact:ibc_nominal_gal -->275<!-- END fact:ibc_nominal_gal --> US gal = <!-- BEGIN fact:ibc_nominal_l -->1,041<!-- END fact:ibc_nominal_l --> L brim per tote, about 4% more than the European 1,000 L size. The design caps each fill at <!-- BEGIN fact:ibc_capacity_l -->1,000<!-- END fact:ibc_capacity_l --> L, leaving <!-- BEGIN fact:ibc_capacity_margin_l -->41<!-- END fact:ibc_capacity_margin_l --> L of headspace. All four totes are identical; working fills are set in the [Water System Report](water-system-report.md) §1 |
-| Overall dimensions | 1,219 × 1,016 × 1,168mm (W × D × H) — the US 48 × 40 × 46" format ([ULINE H-3886](https://www.uline.com/Product/Detail/H-3886/)); the metric Schütz MX 1000 is 1,200 × 1,000 × 1,160mm ([Schütz Ecobulk MX datasheet, 08/2023](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)), so the design envelope covers both |
-| Pallet format | US 48" × 40" composite |
-| Pallet base height | 168mm (includes feet/runners) |
+| Overall dimensions | 1,200 × 1,000 × 1,160mm (L × D × H) — Basco 47.24 × 39.37 × 45.67" ([Basco 275-gal tote](https://bascousa.com/275-gallon-hdpe-ibc-tote-2-inch-ball-valve-un-rated.html)), the same as the Schütz MX 1000 ([Schütz Ecobulk MX datasheet, 08/2023](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)). The US 48 × 40 × 46" format ([ULINE H-3886](https://www.uline.com/Product/Detail/H-3886/)) is 19 × 16 × 8mm larger and does not fit this layout without re-fitting the frame |
+| Inner bottle | 1,162 × 965 × 1,010mm (Basco replacement bottle, 45.75 × 38 × 39.75" — [Basco](https://bascousa.com/275-gallon-natural-ibc-replacement-bottle-un-rated.html)); the top cap sits on its top surface, below the cage top rail |
+| Pallet format | Galvanized steel-frame pallet, four-way entry (Basco) |
+| Pallet base height | 150mm, worst-case placeholder (not published); measure on a purchased tote |
 | Cage upright tube | Ø25mm |
 | Cage top rail | 25mm OD |
 | Bottom outlet | Ordered as a 2" NPS male threaded outlet with no factory valve, bottom center of the 1,000mm face (the walkway face here); each takes our own 1" shutoff, BV-12 to BV-15 ([Plumbing Report §3.1](plumbing-report.md)). Factory valve options for reference: S60×6 coarse on the Schütz, 2" NPS male on ULINE H-3886, and Schütz DN80 butterfly, DN150 screw-on butterfly and DN50 ball valves ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)). Outlet height above the base (`IBC_VALVE_Z`) is confirmed by Schütz |
 | Top fill cap | DN150 / 6" opening; fitted with a two-port cap (two 2" NPT ports): one port for the tote's inflow, one for a manual-vent plug ([Plumbing Report §3.1](plumbing-report.md)) |
 | Stacking rating | 2-high in transport for contents up to density 1.5; 4-high static ([Schütz datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)) |
-| Fill | **through the top cap**; the cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->52<!-- END fact:ibc_ceiling_clearance_mm -->mm) and cap-to-pallet gap (bottom tier) are to be confirmed on a supplied tote |
+| Fill | **through the top cap**; the cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm) and cap-to-pallet gap (bottom tier) are to be confirmed on a supplied tote |
 | Tare weight | 65 kg per tote, design value. Published: 56 kg (steel pallet) / 59 kg (plastic pallet) for the Schütz MX 1000 ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)), 128 lb / 58 kg for ULINE H-3886 |
 | Full weight (at the <!-- BEGIN fact:ibc_capacity_l -->1,000<!-- END fact:ibc_capacity_l --> L design ceiling) | ~1,065 kg per tote |
 | Total tare (4 totes) | ~260 kg; water load see [weight-distribution report](weight-distribution-report.md) |
@@ -66,13 +67,13 @@ Plumbing Panel.
 
 | Parameter | Value |
 |-----------|-------|
-| Near column Yd | 30–1,046mm (near/pinhole wall, 30mm clearance) |
-| Far column Yd | 1,316–2,332mm (far wall, 30mm clearance) |
-| Column X range | 4,674–5,893mm (right-justified to sealed end wall) |
+| Near column Yd | 46–1,046mm (46mm off the near/pinhole wall) |
+| Far column Yd | 1,316–2,316mm (46mm off the far wall) |
+| Column X range | 4,693–5,893mm (flush to the sealed end wall) |
 | Plumbing corridor | Yd=1,046–1,316mm (<!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm gap between columns) |
-| Single IBC height | 1,168mm |
-| Stacked height (2 totes, direct-stack cage-on-cage) | <!-- BEGIN fact:ibc_stack_height_mm -->2,336<!-- END fact:ibc_stack_height_mm -->mm (2 × 1,168mm — no deck/mat between tiers) |
-| Ceiling clearance | <!-- BEGIN fact:ibc_ceiling_clearance_mm -->52<!-- END fact:ibc_ceiling_clearance_mm -->mm (<!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm --> − <!-- BEGIN fact:ibc_stack_height_mm -->2,336<!-- END fact:ibc_stack_height_mm -->mm) — tight but transport-validated (see [weight report](weight-distribution-report.md)) |
+| Single IBC height | 1,160mm |
+| Stacked height (2 totes, direct-stack cage-on-cage) | <!-- BEGIN fact:ibc_stack_height_mm -->2,320<!-- END fact:ibc_stack_height_mm -->mm (2 × 1,160mm — no deck/mat between tiers) |
+| Ceiling clearance | <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm (<!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm --> − <!-- BEGIN fact:ibc_stack_height_mm -->2,320<!-- END fact:ibc_stack_height_mm -->mm) — tight but transport-validated (see [weight report](weight-distribution-report.md)) |
 
 ---
 
@@ -81,7 +82,7 @@ Plumbing Panel.
 ### 3.1 General Arrangement
 
 The 1,000L caged totes **direct-stack cage-on-cage** — the upper tote's pallet base
-bears directly on the lower tote's cage top, leaving only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->52<!-- END fact:ibc_ceiling_clearance_mm -->mm of ceiling headroom.
+bears directly on the lower tote's cage top, leaving only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm of ceiling headroom.
 There is no room for (and no need for) a load-bearing platform deck between tiers, so
 the frame is **restraint-only**: it carries no vertical service load, it only keeps the
 totes from moving during transport.
@@ -440,7 +441,7 @@ relevant sections above; the full set is collected here and in the [diagram gall
 
 ### IBC Stacking & Securing (5 sheets)
 
-**Sheet 1 — Cross-section elevation: 2-tier direct-stack, restraint deep 4-leg box, front retaining bars + wall hangers, direct-stack junction, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->52<!-- END fact:ibc_ceiling_clearance_mm -->mm clearance**
+**Sheet 1 — Cross-section elevation: 2-tier direct-stack, restraint deep 4-leg box, front retaining bars + wall hangers, direct-stack junction, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm clearance**
 ![TBS-001 IBC Stacking — Sheet 1](assets/ibc-stacking-sheet1.png)
 
 **Sheet 2 — Securing arrangement: the 8 lash-point locations + strap routing over each stack (rigger's plan; fastening + weld construction details → IBC Support Frame Sheet 4)**

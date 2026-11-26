@@ -65,7 +65,7 @@ GRATING_KG_PER_M2 = 12.7   # 2.60 lb/sf × 4.882 = 12.7 kg/m² (MS-S-100 datashe
 
 # ── IBC empty weight ────────────────────────────────────────────────────────
 # ibc-reconfig-v2: all four positions are 275-gal (≈1000 L) caged composite totes
-# (1219×1016×1168mm) — ~65 kg tare each (HDPE bottle + galvanized cage + steel pallet).
+# (Basco 1200×1000×1160mm) — ~65 kg tare each (HDPE bottle + galvanized cage + steel pallet).
 IBC_EMPTY_KG = 65.0
 # Bottle fillable column: ≈1L per mm of height above the pallet base (a 1000L bottle
 # fills ~1000mm of the 1168mm tote above its 168mm pallet). Used to place water CG.

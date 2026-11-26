@@ -917,37 +917,39 @@ PUMP_PIPE_OD   = 21      # 1/2" nominal HDPE OD (mm)
 PUMP_PIPE_WALL = 3       # pipe wall thickness (mm)
 
 # ���─ Right end zone — 4 IBCs in 2×2 stack (rev 5) ────────────────────────────
-# Right-justified to far end wall: X=4674–5893mm.
+# Flush to the sealed end wall: X=4693–5893mm (Basco reference tote, 2026-11-26).
 # Layout (view from pinhole wall):
 #   TOP    Blue #1 (near)     Blue #2 (far)    ← gravity feeds spray bar
 #   BOTTOM Brown   (near)     Waste   (far)    ← receives water by gravity
 # Weight migrates top→bottom during session (stability improves).
-IBC_COL_X   = ZONE_R_START + 25   # = 4674mm  [right-justified to end wall]
-IBC_W       = 1219   # IBC overall width  (mm) — US 48" pallet format, includes cage
-IBC_D       = 1016   # IBC overall depth  (mm) — US 40" pallet format, includes cage
+IBC_W       = 1200   # IBC overall length along X (mm) — Basco 275-gal tote 47.24in (= Schütz MX 1000), includes cage
+IBC_D       = 1000   # IBC overall depth along Yd (mm) — Basco 39.37in, includes cage
+IBC_COL_X   = C_LEN - IBC_W   # = 4693mm — flush to the sealed end wall
 IBC_H_600   = 1010   # 640L IBC overall height (mm) — includes pallet base + cage + bottle
 IBC_H_STK   = 2020   # 2× stacked height (mm)
 STRAP_ASSY_WLL_LB = 3333                                   # 2" ratchet-strap assembly working load limit (lb) — strap-limited (the 6,600 lb ring is not the governing limit)
 STRAP_ASSY_WLL_KG = round(STRAP_ASSY_WLL_LB * 0.45359237)  # = 1512 kg
 # ibc-reconfig-v2 (2026-06): all four positions standardize on the 275-gal (≈1000 L)
-# caged composite — the only food-grade, 48×40-footprint tote our supplier (Container
-# Exchanger) stocks; a compatible 600 L tote does NOT exist, so "600 L"/"1000 L" are
-# FILL LEVELS, not tote sizes. Caged-composite 275-gal = 48×40×46" = 1219×1016×1168 mm
-# (NOT the taller 53.75-56" square-stackable poly line). The totes' own cage frames
-# DIRECT-STACK cage-on-cage to 2336 mm → only ~52 mm headroom under the 2388 mm ceiling
+# caged composite; a compatible 600 L tote does NOT exist, so "600 L"/"1000 L" are
+# FILL LEVELS, not tote sizes. Reference tote (2026-11-26): Basco 275-gal UN-rated, 47.24×39.37×45.67in =
+# 1200×1000×1160 mm (same envelope as the Schütz MX 1000; was the US 48×40×46in = 1219×1016×1168).
+# The totes' own cage frames DIRECT-STACK cage-on-cage to 2320 mm → ~68 mm headroom under the 2388 mm ceiling
 # (so the support frame is RESTRAINT-ONLY — no load-bearing deck between tiers).
 # Layout is UNCHANGED from main: two Blue on top, Brown + Waste on the bottom.
-IBC_H_1000  = 1168   # 275-gal (≈1000 L) caged composite overall height (mm) = 46"
-IBC_H_STK_1000 = 2 * IBC_H_1000   # 2336 mm 2× stacked
-IBC_CEILING_CLEARANCE_MM = C_HGT - IBC_H_STK_1000   # = 52mm — direct-stack ceiling headroom (was restated raw in ~5 docs) (injected via facts.yml ibc_ceiling_clearance_mm)
+IBC_H_1000  = 1160   # 275-gal (≈1000 L) caged tote overall height (mm) — Basco 45.67in (Schütz MX 1000: 1160)
+IBC_H_STK_1000 = 2 * IBC_H_1000   # 2320 mm 2× stacked
+IBC_CEILING_CLEARANCE_MM = C_HGT - IBC_H_STK_1000   # = 68mm — direct-stack ceiling headroom (was restated raw in ~5 docs) (injected via facts.yml ibc_ceiling_clearance_mm)
 
-# IBC cage/pallet anatomy (US 48"×40" composite tote)
+# IBC cage/pallet anatomy (Basco 275-gal reference tote; sub-dimensions PLACEHOLDERS until a purchased tote is measured)
 # Three parts: steel/plastic pallet base, HDPE blow-molded bottle, galvanized wire cage.
-IBC_PALLET_H    = 168    # pallet base height including feet/runners (mm)
+IBC_PALLET_H    = 150    # pallet base height including feet/runners (mm) — PLACEHOLDER, worst case (Basco doesn't state it)
 IBC_CAGE_TUBE_D = 25     # cage corner upright tube OD (mm)
 IBC_CAGE_RAIL_W = 25     # cage top rail tube OD (mm)
 IBC_CAGE_INSET  = 15     # cage tube center inset from pallet edge (mm)
-IBC_BOTTLE_INSET = 30    # bottle wall inset from pallet edge (mm)
+IBC_BOTTLE_L    = 1162   # inner bottle length along X (mm) — Basco replacement bottle 45.75in
+IBC_BOTTLE_W    = 965    # inner bottle width along Yd (mm) — Basco 38in
+IBC_BOTTLE_INSET_X = (IBC_W - IBC_BOTTLE_L) / 2   # 19 — bottle wall inset from the pallet edge along X (mm)
+IBC_BOTTLE_INSET_Y = (IBC_D - IBC_BOTTLE_W) / 2   # 17.5 — along Yd (mm)
 IBC_VALVE_Z     = 140    # DN50 outlet valve CL above the floor (mm) — Schütz MX 1000, both pallet types (confirmed 2026-11-25)
 IBC_OUTLET_RECESS_W = 240  # D-shaped outlet recess in the walkway (-X) face: width (mm) — PLACEHOLDER, pending a Schütz MX 1000 drawing
 IBC_OUTLET_RECESS_Z0 = 50  # recess flat bottom above the tote base (mm) — PLACEHOLDER
@@ -964,22 +966,22 @@ IBC_OUTLET_ADAPTER_GHT_D = 27  # 3/4in male garden-hose thread OD (mm) — GHT 1
 IBC_CAP_D        = 152   # cap OD (mm) — 6in
 IBC_CAP_H        = 51    # cap height (mm) — 2in
 IBC_CAP_RAIL_GAP = 4     # cap top → underside of the cage top rail (mm) — PLACEHOLDER
-IBC_BOTTLE_TOP_Z = IBC_H_1000 - IBC_CAGE_RAIL_W - IBC_CAP_H - IBC_CAP_RAIL_GAP   # 1088 — bottle top surface above the tote base (mm)
-IBC_CAP_TOP_Z    = IBC_BOTTLE_TOP_Z + IBC_CAP_H   # 1139 — cap top above the tote base (mm)
+IBC_BOTTLE_TOP_Z = IBC_H_1000 - IBC_CAGE_RAIL_W - IBC_CAP_H - IBC_CAP_RAIL_GAP   # 1080 — bottle top surface above the tote base (mm)
+IBC_CAP_TOP_Z    = IBC_BOTTLE_TOP_Z + IBC_CAP_H   # 1131 — cap top above the tote base (mm)
 IBC_CAP_PORT_D   = 60    # 2in NPT port plug head OD (mm) — PLACEHOLDER
 IBC_CAP_PORT_OFF = 38    # each port's offset from the cap center, along Yd (mm) — PLACEHOLDER
 IBC_CAP_VENT_H   = 14    # manual-vent plug (Cary 26WA41) head height above the cap (mm) — PLACEHOLDER
 
-# Near column (Yd=30–1046mm): Blue #1 on top, Brown on bottom
-BLUE_IBC_Y  = 30     # near column Yd start (mm) — pushed to near wall, 30mm clearance
+# Near column (Yd=46–1046mm): Blue #1 on top, Brown on bottom
+BLUE_IBC_Y  = CORRIDOR_YD_NEAR - IBC_D   # 46 — near column Yd start (mm); the 270mm corridor holds, both columns slide inward
 BROWN_IBC_Y = BLUE_IBC_Y   # Brown is directly below Blue #1 (same Y column)
 
-# Far column (Yd=1316–2332mm): Blue #2 on top, Waste on bottom
-IBC_FAR_Y   = 1316   # far column Yd start (mm) — pushed to far wall, 30mm clearance
+# Far column (Yd=1316–2316mm): Blue #2 on top, Waste on bottom
+IBC_FAR_Y   = CORRIDOR_YD_FAR   # 1316 — far column Yd start (mm); 46mm clear of the far wall
 # Central plumbing corridor: Yd=1046–1316 (270mm wide)
 WASTE_IBC_Y = IBC_FAR_Y   # Waste is directly below Blue #2 (same Y column)
 
-# IBC right edge: IBC_COL_X + IBC_W = 4674 + 1219 = 5893mm = C_LEN ✓
+# IBC right edge: IBC_COL_X + IBC_W = 4693 + 1200 = 5893mm = C_LEN ✓
 # Stack height (v2 1000L direct-stack): 2 × 1168 = 2336mm  (ceiling 2388mm → 52mm headroom ✓)
 # (legacy "600L" stack was 2 × 1010 = 2020mm — see IBC_H_600 / IBC_H_STK below)
 

@@ -175,7 +175,7 @@ PARTS: list[Part] = [
          "water", 4, "ea", 150, 150, "SoCal reconditioner", "Repackify",
          url="https://www.repackify.com/buy-ibc-totes/california",
          spec="Reconditioned food-grade (prior-food-contents) 275-gal/1,000L caged composite tote, ordered with a 2in NPS male threaded bottom outlet (no factory valve; our own shutoff fits it through ibc-outlet-adapter) and a 6in top fill opening that takes the vented two-port cap (ibc-top-cap). Inflow enters through the cap, outflow leaves through the outlet; no cuts through the tote wall. ~$150/ea local SoCal (Container Exchanger food-grade lots have a ~12-tote min; buy 4 local). Firm ~$150.",
-         dims="1,219×1,016×1,168", modeled_const="IBC_W/IBC_D/IBC_H_1000", audit_status="✅ FIXED (v2)"),
+         dims="1,200×1,000×1,160", modeled_const="IBC_W/IBC_D/IBC_H_1000", audit_status="✅ FIXED (v2)"),
     Part("bulkhead-2in", 'Bulkhead fitting 2" NPT (polypropylene)', "plumbing-fittings",
          "water", 3, "ea", 21.14, 21.14, "US Plastic Corp", part_no="32200", url="https://www.usplastic.com/catalog/item.aspx?itemid=32200",
          spec="X1/X3/X4 external fill/drain ports — 2\" PP bulkhead tank fitting with EPDM gaskets, clamped through a drilled hole in the container end wall over a flat backing doubler (NOT welded; the corrugation is bridged by the doubler). PP matches the FRPP camlocks it mates. US Plastic 32200 (alt listing itemid 65995), $21.14 firm (2026-07-29) — SS (McMaster 4464K115 $136.70) was over-spec for a plain water port. UV: end wall largely shaded; use brass if long direct-sun exposure.",

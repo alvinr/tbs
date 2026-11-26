@@ -43,7 +43,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 
 from tbs_constants import WALL_SLEEVE_OD, WALL_SLEEVE_ID, IBC_BOTTLE_TOP_Z
-from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, PANEL_FRAME_TOP_Z, WALKWAY_RIGHT_X, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
+from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, PANEL_FRAME_TOP_Z, WALKWAY_RIGHT_X, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, hatch_rect
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
@@ -279,7 +279,7 @@ def _ghost_ibc_elev(ax, yd, z_base, width, *, label="", zo=2.5, valve="face"):
     bottle_z = z_base + IBC_BOTTLE_BASE
     bottle_top = z_base + IBC_BOTTLE_TOP
     bottle_h = bottle_top - bottle_z
-    bi = IBC_BOTTLE_INSET
+    bi = IBC_BOTTLE_INSET_Y if width == IBC_D else IBC_BOTTLE_INSET_X
     ax.add_patch(Rectangle(((yd + bi), (bottle_z)),
                             (width - 2 * bi), (bottle_h),
                             fc=C_BOTTLE, ec=C_CAGE, lw=0.5, alpha=0.12,
@@ -336,9 +336,9 @@ def _ghost_ibc_plan(ax, x, yd, w, d, *, label="", zo=2.5):
                             zorder=zo))
 
     # Bottle outline (inset from pallet)
-    bi = IBC_BOTTLE_INSET
-    ax.add_patch(Rectangle(((x + bi), (yd + bi)),
-                            (w - 2 * bi), (d - 2 * bi),
+    bx, by = IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y
+    ax.add_patch(Rectangle(((x + bx), (yd + by)),
+                            (w - 2 * bx), (d - 2 * by),
                             fc=C_BOTTLE, ec=C_CAGE, lw=0.5, alpha=0.08,
                             zorder=zo + 0.2))
 

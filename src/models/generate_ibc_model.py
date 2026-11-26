@@ -30,7 +30,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov
 import generate_walkway_model as wm   # walkway builders (Phase 1)   # helpers + component builders (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives (adds src/generators to path)
-from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET, IBC_H_1000, BROWN_IBC_Y,
+from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_H_1000, BROWN_IBC_Y,
                            BLUE_IBC_Y, WASTE_IBC_Y, IBC_FAR_Y, IBC_COL_X, IBC_W, IBC_D,
                            IBC_VALVE_Z, IBC_OUTLET_RECESS_W, IBC_OUTLET_RECESS_Z0,
                            IBC_OUTLET_RECESS_H, IBC_OUTLET_FIT_D, IBC_OUTLET_RECESS_DEPTH,
@@ -38,7 +38,7 @@ from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET, IBC_H_1000, BROWN_IBC
                            IBC_OUTLET_ADAPTER_NUT_L, IBC_OUTLET_ADAPTER_GHT_D,
                            IBC_CAP_D, IBC_CAP_H, IBC_CAP_TOP_Z, IBC_CAP_PORT_D,
                            IBC_CAP_PORT_OFF, IBC_CAP_VENT_H, IBC_BOTTLE_TOP_Z,
-                           IBC_CAGE_RAIL_W, IBC_CAGE_INSET)
+                           IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_CAGE_TUBE_D)
 
 TOTES = [
     ("IBC Brown (developer)", BROWN_IBC_Y, 0, draw.C_IBC_BROWN),
@@ -164,7 +164,7 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
     """Four IBC totes in a 2×2 stack: pallet base + translucent bottle each.
 
     Near column (Yd=30): Brown developer below, Blue #1 on top.
-    Far column (Yd=1316): Waste below, Blue #2 on top. X spans 4674–5893.
+    Far column (Yd=1316): Waste below, Blue #2 on top. X spans 4693–5893.
     ibc-reconfig-v2: 1000L caged composite totes (1168mm), direct-stacked to 2336mm.
     `alpha` sets the bottle translucency (lower = more transparent).
     `mute` (0–1) desaturates the bottle/pallet colors toward neutral so the stack
@@ -177,7 +177,6 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
     `ib.ibc_stack(...)` (was `ov.ibc_stack`). Uses only tbs_draw + tbs_constants."""
     parts = []
     pal = IBC_PALLET_H
-    inset = IBC_BOTTLE_INSET
     bottle_h = IBC_BOTTLE_TOP_Z - pal
 
     totes = list(TOTES)
@@ -190,24 +189,27 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
                               IBC_COL_X, yd, z0, IBC_W, IBC_D, pal,
                               color=draw.mute_hex(draw.C_PALLET, mute), alpha=(alpha if mute else None)))
         parts.append(draw.ruby_box(f"{nm} bottle",
-                              IBC_COL_X + inset, yd + inset, z0 + pal,
-                              IBC_W - 2 * inset, IBC_D - 2 * inset, bottle_h,
+                              IBC_COL_X + IBC_BOTTLE_INSET_X, yd + IBC_BOTTLE_INSET_Y, z0 + pal,
+                              IBC_W - 2 * IBC_BOTTLE_INSET_X, IBC_D - 2 * IBC_BOTTLE_INSET_Y, bottle_h,
                               color=draw.mute_hex(col, mute), alpha=alpha))
         parts.append(_outlet(nm, yd, z0))
-        parts.append(_cage_top(nm, yd, z0, alpha))
+        parts.append(_cage(nm, yd, z0, alpha))
     return '\n'.join(parts)
 
 
-def _cage_top(nm, yd, z0, alpha):
-    """Ghost of the cage's top perimeter rail (inset IBC_CAGE_INSET from the pallet edges), as on the Schütz MX — no
-    cross bars. Only the top rail is drawn, to show the cap sits below it."""
+def _cage(nm, yd, z0, alpha):
+    """Ghost of the cage's frame as a cube: the top perimeter rail (inset IBC_CAGE_INSET from the pallet edges, no
+    cross bars, as on the Schütz MX) plus the four vertical corner bars from the pallet top up to the rail."""
     r, ci = IBC_CAGE_RAIL_W / 2, IBC_CAGE_INSET
     zc = z0 + IBC_H_1000 - r
     x0, x1, y0, y1 = IBC_COL_X + ci, IBC_COL_X + IBC_W - ci, yd + ci, yd + IBC_D - ci
     a = max(alpha, 0.5)
     cyl = lambda lbl, x, y, L, ax: draw.ruby_cylinder(f"{nm} cage {lbl}", x, y, zc, r, L, color=draw.C_STEEL, alpha=a, n=12, axis=ax)
     return "\n".join([cyl("top rail -Yd", x0, y0, x1 - x0, "x"), cyl("top rail +Yd", x0, y1, x1 - x0, "x"),
-                      cyl("top rail -X", x0, y0, y1 - y0, "y"), cyl("top rail +X", x1, y0, y1 - y0, "y")])
+                      cyl("top rail -X", x0, y0, y1 - y0, "y"), cyl("top rail +X", x1, y0, y1 - y0, "y")] +
+                     [draw.ruby_cylinder(f"{nm} cage corner bar {i}", cx, cy, z0 + IBC_PALLET_H, IBC_CAGE_TUBE_D / 2,
+                                         IBC_H_1000 - IBC_PALLET_H - r, color=draw.C_STEEL, alpha=a, n=12, axis="z")
+                      for i, (cx, cy) in enumerate(((x0, y0), (x1, y0), (x0, y1), (x1, y1)), 1)])
 
 
 OUTLET_FACE_X = IBC_COL_X + 6     # outlet valve face — inside the cage/pallet vertical face
@@ -260,7 +262,7 @@ def _outlet(nm, yd, z0):
     zc = zb + IBC_OUTLET_RECESS_H - r
     pts = [(yc - r, zb), (yc + r, zb)] + [(yc + r * math.cos(math.radians(a)), zc + r * math.sin(math.radians(a)))
                                           for a in range(0, 181, 10)]
-    bottle_x = IBC_COL_X + IBC_BOTTLE_INSET
+    bottle_x = IBC_COL_X + IBC_BOTTLE_INSET_X
     fit_x0 = OUTLET_FACE_X
     return "\n".join([
         draw.ruby_prism(f"{nm} outlet recess (D)", pts, bottle_x - 2, 2, color="#3A3A3A", axis="x"),

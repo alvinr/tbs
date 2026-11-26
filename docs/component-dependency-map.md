@@ -255,15 +255,15 @@ Mounted on 18mm exterior ply plumbing panel (near IBC column face), in the IBC p
 
 | Parameter | Value | Constant |
 |-----------|-------|----------|
-| IBC column left edge X | <!-- BEGIN cdm:IBC_COL_X -->4,674<!-- END cdm:IBC_COL_X -->mm | `IBC_COL_X` |
-| IBC footprint width | <!-- BEGIN cdm:IBC_W -->1,219<!-- END cdm:IBC_W -->mm | `IBC_W` |
-| IBC footprint depth | <!-- BEGIN cdm:IBC_D -->1,016<!-- END cdm:IBC_D -->mm | `IBC_D` |
-| Single tote height (1,000L caged) | <!-- BEGIN cdm:IBC_H_1000 -->1,168<!-- END cdm:IBC_H_1000 -->mm | `IBC_H_1000` |
-| Stacked height (2× 1,000L, direct-stack) | <!-- BEGIN cdm:IBC_H_STK_1000 -->2,336<!-- END cdm:IBC_H_STK_1000 -->mm | `IBC_H_STK_1000` |
-| Near-column front depth from pinhole wall | <!-- BEGIN cdm:BLUE_IBC_Y -->30<!-- END cdm:BLUE_IBC_Y -->mm | `BLUE_IBC_Y` |
+| IBC column left edge X | <!-- BEGIN cdm:IBC_COL_X -->4,693<!-- END cdm:IBC_COL_X -->mm | `IBC_COL_X` |
+| IBC footprint width | <!-- BEGIN cdm:IBC_W -->1,200<!-- END cdm:IBC_W -->mm | `IBC_W` |
+| IBC footprint depth | <!-- BEGIN cdm:IBC_D -->1,000<!-- END cdm:IBC_D -->mm | `IBC_D` |
+| Single tote height (1,000L caged) | <!-- BEGIN cdm:IBC_H_1000 -->1,160<!-- END cdm:IBC_H_1000 -->mm | `IBC_H_1000` |
+| Stacked height (2× 1,000L, direct-stack) | <!-- BEGIN cdm:IBC_H_STK_1000 -->2,320<!-- END cdm:IBC_H_STK_1000 -->mm | `IBC_H_STK_1000` |
+| Near-column front depth from pinhole wall | <!-- BEGIN cdm:BLUE_IBC_Y -->46<!-- END cdm:BLUE_IBC_Y -->mm | `BLUE_IBC_Y` |
 | Far-column front depth from pinhole wall | <!-- BEGIN cdm:IBC_FAR_Y -->1,316<!-- END cdm:IBC_FAR_Y -->mm | `IBC_FAR_Y` |
 
-*Components: **4× 1,000L caged composite IBC totes** (1,219×1,016×1,168), **direct-stacked**
+*Components: **4× 1,000L caged IBC totes** (Basco reference, 1,200×1,000×1,160), **direct-stacked**
 cage-on-cage in two columns (near: Brown developer + Blue #1; far: Waste + Blue #2) — Blue-on-top layout
 kept. Held by a **restraint DEEP 4-LEG BOX** at the corridor mouth (2×2×0.120in steel SHS front + back upright pairs
 450mm apart tied by rings + 50×20×3 front retaining bars in the 25mm tote↔film-rail gap + Simpson wall
@@ -281,7 +281,7 @@ for the few generators not yet repointed (overview Blue-trunk shelf, walkway/wei
 
 | Parameter | Value | Constant |
 |-----------|-------|----------|
-| Brown IBC front depth | <!-- BEGIN cdm:BROWN_IBC_Y -->30<!-- END cdm:BROWN_IBC_Y -->mm | `BROWN_IBC_Y` |
+| Brown IBC front depth | <!-- BEGIN cdm:BROWN_IBC_Y -->46<!-- END cdm:BROWN_IBC_Y -->mm | `BROWN_IBC_Y` |
 | IBC dimensions | same as Blue | `IBC_W`, `IBC_D`, `IBC_H_600` |
 
 *Components: 1× 1,000L caged composite IBC (Y-stacked behind Blue stack, right end zone),

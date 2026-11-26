@@ -36,15 +36,15 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 - [ ] 0.1.1 — Check the **master pump switch** (Electrical Panel) is OFF.
 - [ ] 0.1.2 — Check drain-pump switches **S-05** and **S-03** (near-upper side board) are OFF.
-- [ ] 0.1.3 — Check the **outlet valve** on each tote (IBC-1 to IBC-4) is closed. IBC-1 to IBC-3 stay closed and capped; IBC-4's is opened only to pump out Waste (TU.12).
-- [ ] 0.1.4 — Close **BV-01** and **BV-03** (pump suctions).
-- [ ] 0.1.5 — Close **BV-02** and **BV-07** (drain-pump suctions).
-- [ ] 0.1.6 — Close **BV-04** (TAP-01).
-- [ ] 0.1.7 — Close **BV-06** (spray off).
-- [ ] 0.1.8 — Check the X3 and X4 **dust caps** are on.
-- [ ] 0.1.9 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
-- [ ] 0.1.10 — Open the Blue tote vents **BV-08** (IBC-1) and **BV-09** (IBC-2), high on the totes' walkway face (step stool).
-- [ ] 0.1.11 — Check all four vent screens are clear.
+- [ ] 0.1.3 — Open the tote outlet shutoffs **BV-12** (IBC-1), **BV-13** (IBC-2) and **BV-14** (IBC-3), on the totes' walkway face.
+- [ ] 0.1.4 — Close **BV-15** (IBC-4 outlet); it opens only to pump out Waste (TU.12).
+- [ ] 0.1.5 — Close **BV-01** and **BV-03** (pump suctions).
+- [ ] 0.1.6 — Close **BV-02** and **BV-07** (drain-pump suctions).
+- [ ] 0.1.7 — Close **BV-04** (TAP-01).
+- [ ] 0.1.8 — Close **BV-06** (spray off).
+- [ ] 0.1.9 — Check the X3 and X4 **dust caps** are on.
+- [ ] 0.1.10 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
+- [ ] 0.1.11 — Open the **vent plugs** on the IBC-1 and IBC-2 top caps.
 
 **Fill — before the container is lifted**
 
@@ -60,7 +60,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.1.18 — Open **BV-03** (P-02 suction).
 - [ ] 0.1.19 — Set **BV-05** to Blue.
 - [ ] 0.1.20 — Set **3W-DV-02** to Brown (IBC-3).
-- [ ] 0.1.21 — Open the Brown and Waste tote vents **BV-10** (IBC-3) and **BV-11** (IBC-4).
+- [ ] 0.1.21 — Open the **vent plugs** on the IBC-3 and IBC-4 top caps.
 
 **Test**
 
@@ -74,7 +74,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.1.29 — Close **BV-06**.
 - [ ] 0.1.30 — Check the P-04 **suction pickup** is seated in the sump well.
 - [ ] 0.1.31 — Check the P-04 **suction hose** is connected over the tray rim.
-- [ ] 0.1.32 — Close all four tote vents (**BV-08** to **BV-11**) before the container is lifted.
+- [ ] 0.1.32 — Close the **vent plugs** on all four top caps before the container is lifted.
 
 ### 0.2 Chemistry — Part A (Ferric Ammonium Oxalate)
 **Lighting: white light.**
@@ -207,7 +207,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 ![Cargo-door end — Transport vs Operational (56° panel swing)](assets/assembly-overview-plan.png)
 
 - [ ] 1.3.1 — Open and secure the **cargo doors**.
-- [ ] 1.3.2 — Open all four tote vents (**BV-08** to **BV-11**).
+- [ ] 1.3.2 — Open the **vent plugs** on all four tote top caps.
 - [ ] 1.3.3 — Slack the bottom **wall-stay turnbuckle**.
 - [ ] 1.3.4 — Pull the **cotter** and clevis pin at the bottom wall-anchor eye.
 - [ ] 1.3.5 — Swing the bottom **stay** clear (or unpin both ends and stow it).
@@ -539,11 +539,11 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] TU.9 — Connect the **hauler's hose**.
 - [ ] TU.10 — Brown (X3): open **BV-02**.
 - [ ] TU.11 — Waste (X4): open **BV-07**.
-- [ ] TU.12 — Waste (X4): open the **IBC-4 outlet valve** (walkway face).
+- [ ] TU.12 — Waste (X4): open **BV-15** (IBC-4 outlet, walkway face).
 - [ ] TU.13 — Switch ON that pump's local switch (**S-05** or **S-03**) — one tote at a time.
 - [ ] TU.14 — When the tote is empty, switch it OFF.
 - [ ] TU.15 — Close **BV-02** / **BV-07**.
-- [ ] TU.16 — Waste: close the **IBC-4 outlet valve**.
+- [ ] TU.16 — Waste: close **BV-15**.
 - [ ] TU.17 — Disconnect and re-cap the port.
 - [ ] TU.18 — File the hauler's paperwork (the manifest, for hazardous loads).
 - [ ] TU.19 — Resume from [Phase 2](#5-phase-2-loading-the-image-plane).
@@ -637,7 +637,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.6). Never discharge a t
 - [ ] 5.5.42 — Switch off all circuits except the safelight standby.
 - [ ] 5.5.43 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
 - [ ] 5.5.44 — Re-check their tension after the first 50 km.
-- [ ] 5.5.45 — Close all four tote vents (**BV-08** to **BV-11**).
+- [ ] 5.5.45 — Close the **vent plugs** on all four tote top caps.
 - [ ] 5.5.46 — Check **dust caps** are on X1, X3 and X4.
 - [ ] 5.5.47 — Check **BV-02** and **BV-07** are closed.
 - [ ] 5.5.48 — Check **S-05** and **S-03** are OFF.
@@ -655,8 +655,8 @@ Recurring upkeep between deployments. The design reason for each item is in the 
 |------|-----------|-----------|
 | Flush Brown IBC-3 | Every 5 prints | Rinse with clean water and inspect for sediment. The rinse goes out with the Brown pump-out (X3), on the route for the chemistry in use. |
 | Drain and rinse the Blue IBCs | Annually, or before long storage | Prevents biofilm. |
-| Inspect the IBC-4 outlet valve, adapter and elbow | Before every transport | Check for leaks. |
-| Tote vents (BV-08 to BV-11) | Monthly | Check each insect screen is clear. Check each vent valve turns freely. |
+| Inspect the tote outlet shutoffs (BV-12 to BV-15) and their flex jumpers | Before every transport | Check for leaks. |
+| Tote top caps and vent plugs | Monthly | Check each cap is tight and each vent plug opens and closes freely. |
 
 Wear nitrile gloves and eye protection when handling the wash tray, liner or filter cartridges: the
 fine Prussian blue particles irritate skin and eyes.
@@ -702,7 +702,7 @@ For deep cleaning or nozzle service, lift out the right walkway grate and extrac
 | Interval | Task |
 |----------|------|
 | Every use | Visually inspect ratchet strap tension before transport |
-| Every 10 prints | Inspect the tote-wall bulkheads and the closed tote outlet valves for drips; tighten or replace the gasket |
+| Every 10 prints | Inspect the tote top caps and outlet shutoffs for drips; tighten or replace the gasket |
 | Every 10 prints | Check external camlock fittings for cross-threading; clean dust caps |
 | Every 6 months | Inspect lashing-ring welds for cracking; load-test straps |
 | Every 6 months | Inspect lashing rings + ratchet straps for wear; re-tension straps |

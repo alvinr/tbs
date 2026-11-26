@@ -627,6 +627,12 @@ def draw_sheet2():
              "IBC-1 BLUE / IBC-3 BROWN", "Top: Blue ~900L clean\nBottom: Brown recycle")
     ibc_plan(ax2, IBC_COL_X, IBC_FAR_Y, "#BBDEFB", C_BLUE_IBC,
              "IBC-2 BLUE / IBC-4 WASTE", "Top: Blue ~900L clean\nBottom: Waste")
+    # Tote outlets: centered on each column's walkway (−X) face; top + bottom tier coincide in plan
+    for yd, tags, dy in ((BLUE_IBC_Y, "BV-12 (IBC-1) · BV-14 (IBC-3)", -220), (IBC_FAR_Y, "BV-13 (IBC-2) · BV-15 (IBC-4)", 160)):
+        oy = yd + IBC_D / 2
+        ax2.add_patch(plt.Circle((IBC_COL_X, oy), 30, fc="white", ec=C_BLUE, lw=1.6, zorder=6))
+        leader(ax2, IBC_COL_X - 30, oy, IBC_COL_X - 420, oy + dy,
+               f"TOTE OUTLETS (walkway face)\n{tags}", color=C_BLUE, fs=5.5, ha="right")
 
     # ── Corridor plumbing panel (between the IBC columns) — the 3D geometry ──────
     ax2.add_patch(plt.Rectangle((cwp.BACK_X, CORRIDOR_YD_NEAR), cwp.EQT, CORRIDOR_W,

@@ -97,8 +97,8 @@ All pumps are identical Shurflo 2088-554-144 units: 12VDC, 3.5 GPM, 45 PSI,
 self-priming diaphragm. Vertical mount, ports at the head, 127mm body width ×
 216mm body height × ~114mm protrusion. Each mounts on a stainless 4-bolt bracket
 through the plywood. They sit in a single vertical column in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor;
-P-01 draws the Blue manifold (both top-tier totes), P-02 and P-05 share the IBC-3 bottom tap (near
-column), and P-03 draws IBC-4 (far column).
+P-01 draws the Blue manifold (both top-tier totes' outlets), P-02 and P-05 share the IBC-3 outlet (near
+column), and P-03 draws the IBC-4 outlet (far column).
 
 #### Pump electrical — Circuit C1 (corridor) / C2 (tray drain)
 
@@ -184,23 +184,27 @@ pump, providing steady flow to the spray bar.
 | BV-05 | 1/2" | supply | Spray Blue/Brown **SELECTOR** — 1/2″ 3-way divert (same valve as DV-01/02) |
 | BV-06 | 1/2" | spray bar | Spray-bar **ON/OFF** — 1/2″ 2-way ball valve |
 | BV-07 | 1/2" | Corridor | P-03 (waste evacuation) suction isolation |
-| BV-08 | 3/4" | IBC-1 | Tote vent (Blue) — open for fill and operation, closed for transport |
-| BV-09 | 3/4" | IBC-2 | Tote vent (Blue) |
-| BV-10 | 3/4" | IBC-3 | Tote vent (Brown) |
-| BV-11 | 3/4" | IBC-4 | Tote vent (Waste) |
+| BV-12 | 1" | IBC-1 | Tote outlet shutoff (Blue) — onto the shared Blue manifold |
+| BV-13 | 1" | IBC-2 | Tote outlet shutoff (Blue) — onto the shared Blue manifold |
+| BV-14 | 1" | IBC-3 | Tote outlet shutoff (Brown) — to P-02 and P-05 |
+| BV-15 | 1" | IBC-4 | Tote outlet shutoff (Waste) — to P-03 |
 
 BV-01/BV-02/BV-03/BV-07 are the Corridor panel pump-suction isolation valves; **BV-04**
 isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" Banjo V050FP quarter-turn
 **2-way** ball valves (Grainger 803HZ1).
 
-**Tote vents (BV-08 to BV-11).** Each tote has a secondary side-entry high on its walkway face, in
-reach from the right walkway: a 3/4" bulkhead, a ball valve, and a down-turned elbow with an insect
-screen. The top-tier (Blue) vents sit above the top retaining bar, so a step stool helps. It
-lets air out while a tote fills (X1, or P-04 / the filter return into IBC-3, the waste legs into IBC-4)
-and lets air in while a pump draws it down, so the tote is never pressurized or pulled into a vacuum.
-The down-turned outlet sends any overfill onto the walkway. The valves close for transport,
-when Blue travels full. A float-type air/vacuum relief valve can replace the elbow later without
-changing the fitting.
+**Tote outlet shutoffs (BV-12 to BV-15).** The totes are ordered with a threaded 2" NPT bottom
+outlet and no factory valve. Each outlet takes a 2"×1" NPT reducing bushing, a 1" close nipple and a
+1" Banjo V100FP ball valve, whose far side takes the 1" hose barb of the tote's flex jumper. The
+outlets sit on the totes' walkway (−X) face, centered on the 1,000mm side.
+
+**Tote top caps.** Every tote's inflow enters through its 6" top cap, a two-port cap with two 2" NPT
+ports (Cary 26WA34): X1's fill tee feeds IBC-1 and IBC-2, DV-01's recycle feeds IBC-3, and the merged
+DV-01/DV-02 waste feeds IBC-4. The inflow port takes a 2"×1" NPT reducing bushing and a 1" hose barb.
+The second port takes a 2" NPT manual-vent plug (Cary 26WA41), open in service so the tote lets air
+out as it fills and in as a pump draws it down, and closed for transport, when Blue travels full.
+The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->52<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
+confirmed on a measured tote.
 
 **Spray selection uses two 1/2″ valves, BV-05 and BV-06,** rather than one 3-way L-port. Both the
 Blue (fresh) and Brown (recycle) lines converge here, and the operator needs three states: Blue →
@@ -376,8 +380,8 @@ IBC-1 + IBC-2 (Blue, in parallel)
    spray bar (4m flex hose)
 ```
 
-P-01 draws from the Blue IBC manifold (the two Blue totes in parallel on the 1"
-PVC manifold, through a 1" bulkhead in the IBC-1 tote wall), pressurizes through ACC-01 (0.75L accumulator),
+P-01 draws from the Blue IBC manifold (the two Blue totes' bottom outlets in parallel on the 1"
+PVC manifold, through BV-12 and BV-13), pressurizes through ACC-01 (0.75L accumulator),
 and delivers through the selector BV-05 and the on/off BV-06 on the pinhole wall. A 4m flexible hose
 connects BV-06 to the spray bar center feed bulkhead.
 

@@ -243,8 +243,8 @@ C — water pumps P-01–P-05 (P-04 on the pinhole-wall filter skid, others in t
 
 *Components: 1" PVC header + isolation valves, 4× 12V pumps on plumbing panel (P-01 Blue spray bar supply,
 P-02 Brown recycle via filter, P-03 waste evacuation, P-04 tray sump pickup),
-two 0.75 L pressure accumulators — ACC-01 (corridor, damps the main filter loop) and ACC-02 (on the filter skid, damps the recycle-spray pump P-02), 1" bulkhead fittings through the tote walls for every tote connection (the totes' own outlet valves are not used),
-manifold ball valves VB1/VB2/VB3, check valves CV1/CV3/CV4 on bulkhead lines X1/X3/X4, X1 fill tee (splits to IBC-1 & IBC-2), Circuit C.
+two 0.75 L pressure accumulators — ACC-01 (corridor, damps the main filter loop) and ACC-02 (on the filter skid, damps the recycle-spray pump P-02), a two-port top cap per tote (inflow + manual-vent plug) and a threaded 2" NPT bottom outlet per tote with its own 1" shutoff (BV-12 to BV-15),
+the shared Blue outlet manifold → BV-01 → P-01, check valve CV-1 on the X1 fill, X1 fill tee (splits to the IBC-1 & IBC-2 top caps), Circuit C.
 Mounted on 18mm exterior ply plumbing panel (near IBC column face), in the IBC plumbing corridor.*
 
 *Reports: [Plumbing](plumbing-report.md) §2.2/§2.3/§3/§6 (corridor pump zone P-01/P-02/P-03/P-05, accumulator ACC-01, valves, panel mounting); [Processing System](water-system-report.md) §7 (equipment layout).*
@@ -269,7 +269,7 @@ kept. Held by a **restraint DEEP 4-LEG BOX** at the corridor mouth (2×2×0.120i
 450mm apart tied by rings + 50×20×3 front retaining bars in the 25mm tote↔film-rail gap + Simpson wall
 joist-hangers + D-ring lashing + 4 floor feet) —
 NOT a load-bearing platform; the totes carry their own stack load. 1" PVC Sch-40 blue supply pipe, spray bar
-(¾" PVC), Blue fill = pressurized-supply **side-entry near the top** (X1, shared T), Brown/Waste drains pumped (X3/X4).
+(¾" PVC), Blue fill = pressurized supply through each tote's **top cap** (X1, shared T), Brown/Waste drains pumped (X3/X4).
 Legacy `IBC_H_600`=1010 / `IBC_H_STK`=2020 constants are the superseded "600L fill-level" values — kept only
 for the few generators not yet repointed (overview Blue-trunk shelf, walkway/weight context imports).*
 
@@ -285,10 +285,10 @@ for the few generators not yet repointed (overview Blue-trunk shelf, walkway/wei
 | IBC dimensions | same as Blue | `IBC_W`, `IBC_D`, `IBC_H_600` |
 
 *Components: 1× 1,000L caged composite IBC (Y-stacked behind Blue stack, right end zone),
-1" bulkhead through the tote wall at the bottom pickup (the tote's own outlet valve is not used),
+bottom outlet with shutoff BV-14 feeding P-02 and P-05,
 3-stage Big Blue filter bank (5μm sediment → KDF-55 → carbon, wall-mounted on the filter skid), Shurflo P-04 (tray drain),
 3-way diverter valves 3W-DV-01 and 3W-DV-02, SV-01 pH sample tap.
-Filled via side-entry near the top from the P-04 tray-sump pickup pump (no top-cap access — <!-- BEGIN fact:ibc_ceiling_clearance_mm -->52<!-- END fact:ibc_ceiling_clearance_mm -->mm headroom).*
+Filled through its top cap by the DV-01 recycle (P-04 tray-sump pickup → filters).*
 
 *Reports: [Processing System](water-system-report.md) §4.2 (Brown used-water recycling); [Plumbing](plumbing-report.md) §2.1/§3.2/§3.4/§5.2 (filter skid + P-02, diverter valves, SV-01 pH sample tap, Brown flow path).*
 
@@ -303,9 +303,9 @@ Filled via side-entry near the top from the P-04 tray-sump pickup pump (no top-c
 | Waste IBC color code | Black | `C_WASTE_IBC` |
 
 *Components: 1× 1,000L caged composite IBC tote (4th IBC in 2×2 stack, right end zone),
-X4 pickup from the tote's own outlet valve (Uline H-12034 adapter + 90° GHT elbow), routed along the walkway face into the corridor,
+X4 pickup from the tote's bottom outlet through shutoff BV-15, routed along the walkway face into the corridor,
 2" NPT bulkhead fittings for external drain/fill (X4), reinforcing plates for external ports,
-P-03 waste evacuation pump (mounted in IBC plumbing corridor on X4 drain run). Filled via side-entry near the top from the filter reject line (no top-cap access).*
+P-03 waste evacuation pump (mounted in IBC plumbing corridor on X4 drain run). Filled through its top cap by the merged DV-01 reject / DV-02 waste line.*
 
 *Reports: [Processing System](water-system-report.md) §4.3 (Black waste containment); [Plumbing](plumbing-report.md) §2.2/§5.3 (P-03 corridor waste pump, Black flow path); [IBC Stacking System](ibc-stacking-report.md) §6 (external bulkhead ports, X4 drain/fill).*
 

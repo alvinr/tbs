@@ -146,12 +146,12 @@ IBC-1 ──┐
 IBC-2 ──┘
 ```
 
-- P-01 draws from IBC-1 through a 1" bulkhead low in its tote wall; BV-01 isolates the P-01 suction. A **1" equalization cross-tie** at the base keeps their levels balanced as P-01 draws and X1 refills. Like every tote connection, the tie lands on each tote through a short 1" flex jumper, so the rigid PVC can't fatigue as the totes settle independently
+- Each Blue tote drains through its threaded 2" NPT bottom outlet and its own shutoff (**BV-12** IBC-1, **BV-13** IBC-2) into a shared manifold; **BV-01** isolates the P-01 suction. With both shutoffs open the two totes form one connected volume, so they stay level as P-01 draws and X1 refills. Each outlet lands on the manifold through a short 1" flex jumper, so the rigid PVC can't fatigue as the totes settle independently
 - **P-01:** Shurflo 2088 12VDC diaphragm pump — 3.5 GPM, 45 PSI, self-priming
 - **ACC-01:** 0.75L pressure accumulator — smooths pump cycling and holds pressure when the pump is off
 - **Check valves:** **CV-1** on the X1 fill — the one flow path with no on-board pump. The Shurflo 2088s carry an **integral check valve** ([2088-554-144 datasheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)), so the pumped supply legs do not need an additional check valve. The two waste legs are the exception (§4.3)
-- **Fill:** one external bulkhead (X1) takes a pressurized supply hose and fills both Blue totes in parallel (§7)
-- **Vents:** every tote has a valved side-entry vent high on its walkway face (BV-08 to BV-11), open while filling and operating, closed for transport ([Plumbing Report §3.1](plumbing-report.md))
+- **Fill:** one external bulkhead (X1) takes a pressurized supply hose; a tee splits it into the top cap of each Blue tote (§7)
+- **Tote caps:** every tote's 6" top cap has two 2" NPT ports — one takes the tote's inflow (X1 fill, DV-01 recycle or the waste merge), the other a manual-vent plug left open in service so the tote breathes on fill and draw-down ([Plumbing Report §3.1](plumbing-report.md))
 
 ### 4.2 Brown System — Used Water Recycling
 
@@ -191,6 +191,8 @@ Processing tray sump (P-04 suction pickup)
 
 **DV-02 — separating the drain.** DV-02 sits ahead of the filters, so any wash can go straight to IBC-4 without passing through the filter train or entering the recycle loop. It serves two cases: wash 1 under the dichromate option, which carries most of the chromium (§2.3), and drain water heavily loaded by a failed coat or a spill.
 
+**IBC-3 connections.** DV-01's recycle enters through IBC-3's top cap, so the returned water mixes in the tote before P-02 draws it again. P-02 and P-05 draw from the tote's bottom outlet through its shutoff **BV-14**.
+
 **pH management:** **SV-02** samples the incoming used water ahead of DV-02, and **SV-01** samples the filtered water before DV-01 returns it to IBC-3. The Brown buffer is held at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> so the ferricyanide stays stable (§2.2). Slightly acidic water is acceptable. A citric-acid **dosing port** at the IBC-3 outlet corrects alkaline drift, and DV-01 sends out-of-range filtered water to IBC-4 instead of the buffer. The sampling and dosing procedure is in the [Operating Manual §4.2](operating-manual.md).
 
 ### 4.3 Black System — Waste Containment
@@ -206,8 +208,9 @@ FROM 3W-DV-02 (wash 1 under the dichromate option; heavily contaminated drain wa
    Disposal route by chemistry (§2.3)
 ```
 
+- The merged waste enters IBC-4 through its top cap; P-03 draws from the bottom outlet through its shutoff **BV-15**
 - The DV-01 and DV-02 waste legs join at a tee just before IBC-4. Each leg carries a check valve below the tee — **CV-2** (DV-01) and **CV-3** (DV-02) — so one leg cannot back-feed the other and the IBC-4 riser cannot drain back through DV-01 into the filter train
-- IBC-4 stays in the stacking frame. It is pumped out by **P-03**, from its own outlet valve on the walkway face, through **X4** into the hauler's tanker, without opening the cargo doors. Brown (IBC-3) leaves the same way through **X3** by **P-05**
+- IBC-4 stays in the stacking frame. It is pumped out by **P-03**, from its bottom outlet (shutoff BV-15) on the walkway face, through **X4** into the hauler's tanker, without opening the cargo doors. Brown (IBC-3) leaves the same way through **X3** by **P-05**
 - **Disposal route** follows the chemistry choice (§2.3):
 
 | Chemistry | IBC-4 (Waste, via X4) | IBC-3 (Brown, via X3) |
@@ -274,7 +277,7 @@ system be filled and drained from a bowser or tanker without opening the cargo d
 
 | Port | Function | Connects to |
 |------|----------|-------------|
-| X1 — Fill Blue | Fresh-water fill (pressurized supply) | Both Blue totes, side-entry near the top |
+| X1 — Fill Blue | Fresh-water fill (pressurized supply) | Both Blue totes, through their top caps |
 | X3 — Drain Brown | Used-water drain (P-05) | IBC-3 |
 | X4 — Drain Waste | Waste drain (P-03) | IBC-4 |
 

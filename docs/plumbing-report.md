@@ -193,8 +193,8 @@ BV-01/BV-02/BV-03/BV-07 are the Corridor panel pump-suction isolation valves; **
 isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" Banjo V050FP quarter-turn
 **2-way** ball valves (Grainger 803HZ1).
 
-**Tote outlet shutoffs (BV-12 to BV-15).** The totes are ordered with a threaded 2" NPT bottom
-outlet and no factory valve. Each outlet takes a 2"×1" NPT reducing bushing, a 1" close nipple and a
+**Tote outlet shutoffs (BV-12 to BV-15).** The totes are ordered with a 2" NPS male threaded bottom
+outlet and no factory valve. Each outlet takes a 2" NPS female × 1" NPT adapter, a 1" close nipple and a
 1" Banjo V100FP ball valve, whose far side takes the 1" hose barb of the tote's flex jumper. The
 outlets sit on the totes' walkway (−X) face, centered on the 1,000mm side.
 

@@ -146,7 +146,7 @@ IBC-1 ──┐
 IBC-2 ──┘
 ```
 
-- Each Blue tote drains through its threaded 2" NPT bottom outlet and its own shutoff (**BV-12** IBC-1, **BV-13** IBC-2) into a shared manifold; **BV-01** isolates the P-01 suction. With both shutoffs open the two totes form one connected volume, so they stay level as P-01 draws and X1 refills. Each outlet lands on the manifold through a short 1" flex jumper, so the rigid PVC can't fatigue as the totes settle independently
+- Each Blue tote drains through its 2" NPS male bottom outlet and its own shutoff (**BV-12** IBC-1, **BV-13** IBC-2) into a shared manifold; **BV-01** isolates the P-01 suction. With both shutoffs open the two totes form one connected volume, so they stay level as P-01 draws and X1 refills. Each outlet lands on the manifold through a short 1" flex jumper, so the rigid PVC can't fatigue as the totes settle independently
 - **P-01:** Shurflo 2088 12VDC diaphragm pump — 3.5 GPM, 45 PSI, self-priming
 - **ACC-01:** 0.75L pressure accumulator — smooths pump cycling and holds pressure when the pump is off
 - **Check valves:** **CV-1** on the X1 fill — the one flow path with no on-board pump. The Shurflo 2088s carry an **integral check valve** ([2088-554-144 datasheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)), so the pumped supply legs do not need an additional check valve. The two waste legs are the exception (§4.3)

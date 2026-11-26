@@ -145,8 +145,8 @@ own pipe runs appear on its own sheet, projected from the 3D model.
 
 **Spine View A — intake face:** the four pump suctions through BV-01/03/02/06
 (IBC-1 Blue, the shared IBC-3 bottom tap, the X4 waste pickup up the spine), the
-DV-01 and DV-02 waste legs into the IBC-4 merge tee through CV-2 / CV-3, the IBC-1
-fill off the X1 fill tee, and the Blue supply trunk.
+DV-01 and DV-02 waste legs into the IBC-4 merge tee through CV-2 / CV-3, the X1 fill rising
+off the spine top to IBC-2's top cap, and the Blue supply trunk.
 ![TBS-001 — Corridor Plumbing Panel Spine View A (−Yd intake face)](assets/panel-spine-view-a.png)
 
 **Spine View B — discharge face (a mirror of A):** the X3 brown (P-05) and X4

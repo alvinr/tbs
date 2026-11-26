@@ -1036,8 +1036,8 @@ SPX1   = cwp.SPINE_X_END                   # drain-riser spine rear
 SPINE_ZB, SPINE_ZT = cwp.SPINE_Z0, cwp.SPINE_Z1    # spine Z extent
 PAN_ZB, PAN_ZT = cwp.S, cwp.S + cwp.PH_CUT  # rear-panel BOARD Z extent (cut height PH_CUT=1845; the opening top is PANEL_TOP_Z 1900)
 WALLX  = C_LEN                    # 5893 — sealed end wall
-X1X    = cwp.X1_TEE_X                # X1 fill TEE X (on the spine face)
-# End-wall port heights (3D drains_ports): X1 fill tee Z; X3 / X4 from the discharge runs' last points
+X1X    = cwp.ib.cap_ports(cwp.IBC_FAR_Y, cwp.ov.IBC_H_1000)[0][0]   # X1 fill rise X (under IBC-2's top cap)
+# End-wall port heights (3D drains_ports): X1 fill run Z; X3 / X4 from the discharge runs' last points
 X1_PORT_Z = cwp.X1_TEE_Z
 # Pump / ACC stack on the shirt front (single column, projected along Yd)
 PUMP_FRONT_X = cwp.PXC - cwp.PVB_R    # pump body front
@@ -1256,19 +1256,16 @@ def spine_view(side):
 
     # ── Fitting landmarks (drawn in BOTH views) ──────────────────────────────
     X1Z = X1_PORT_Z
-    run3d("X1 camlock -> one-way -> tee (straight)", C_BLUEB, zorder=11)
+    run3d("X1 fill -> IBC-2 top cap", C_BLUEB, zorder=11)
     cv1 = W["checks"]["CV-1"]
     valve_check(axb, cv1[0], cv1[2], 15, C_BLUEB, flow="left", zorder=18)
     axb.text(cv1[0], cv1[2] + 22, "CV-1", fontsize=4.2, ha="center", va="bottom", color=C_BLUEB, zorder=15, **FB)
     _rect(5836, X1Z - 16, 34, 32, "white", ec=C_BLUEB, lw=1.0, z0=14)      # 2" DC camlock (X1 fill)
     axb.text(5833, X1Z - 26, "X1 camlock\n(end wall)", fontsize=4.0, ha="center", va="top",
              color=C_BLUEB, zorder=15, **FB)
-    # X1 fill TEE: run along Yd (IBC-1 −Yd · IBC-2 +Yd, both end-on here), branch +X to the camlock.
-    endon(X1X, X1Z, C_BLUEB, toward=True, r=16)
-    axb.text(X1X - 64, X1Z + 36, "X1 FILL TEE\n(X1 in → IBC-1 + IBC-2)", fontsize=5, ha="center",
+    # X1 fill rises at the cap X, then runs +Yd (end-on here) over IBC-2's cage rail into its top cap.
+    axb.text(X1X - 64, cwp.X1_HI_Z + 20, "X1 FILL → IBC-2 TOP CAP\n(over the cage rail, +Yd)", fontsize=5, ha="center",
              va="bottom", color=C_BLUEB, zorder=14, **FB)
-    note(X1X, X1Z - 40, ("→ IBC-1 (−Yd, toward you)" if _NEAR == '-Yd' else "→ IBC-2 (+Yd, toward you)")
-         + "\nflex jumper at the flange", C_BLUEB, ha="center", va="top", fs=4.0)
     # Blue EQUALIZATION tie IBC-1 ↔ IBC-2: 1" pipe straight across in Yd (end-on), a flex jumper at
     # each tote flange.
     beq = W["runs"]["Blue equalization (IBC-1 <-> IBC-2)"][0]

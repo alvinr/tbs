@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, IBC_D, IBC_VALVE_Z, IBC_OUTLET_ADAPTER_L, C_PIPE_FITTING, IBC_VENT_YD_NEAR, IBC_VENT_YD_FAR, IBC_VENT_Z_TOP, IBC_VENT_Z_BOT, IBC_VENT_OUT, IBC_VENT_DROP, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_VALVE_Z, IBC_OUTLET_ADAPTER_L, C_PIPE_FITTING, IBC_VENT_YD_NEAR, IBC_VENT_YD_FAR, IBC_VENT_Z_TOP, IBC_VENT_Z_BOT, IBC_VENT_OUT, IBC_VENT_DROP, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -331,7 +331,7 @@ def tote_restraint():
 # generator derives the same piece sizes (single source; it can't drift from this model).
 SHIRT_Z0    = 325    # pump-shirt bottom Z (raised to clear the brown P-05 inlet elbow at z298-318)
 SPINE_Z0    = 280    # drain-riser spine bottom Z (clears the low waste pickup z247-268)
-X1_TEE_X, X1_TEE_Z = 5500, EXT_FILL_1_H                    # X1 fill tee — ON the spine top, centered in its thickness (X1_TEE_Y below)
+X1_TEE_Z = EXT_FILL_1_H                                     # X1 fill run Z — rides the spine top, centered in its thickness (X1_TEE_Y below)
 SPINE_Z1    = X1_TEE_Z - ov.PUMP_PIPE_OD / 2       # 2239.5 — drain-riser spine top: the X1 fill run + tee REST on its top edge
 SPINE_X_END = 5780   # drain-riser spine far X — extended ~220mm toward the sealed end wall (X5893) so the two end-wall port runs (P-05→X3, P-03→X4) + their X5763 drops get a ply clip surface; still clears the wall
 X3_CROSS_X = SPINE_X_END - 100   # P-05→X3 crosses the spine here (100mm in from its X-edge), then runs the near-face clip lane to X3
@@ -340,16 +340,12 @@ X3_CROSS_X = SPINE_X_END - 100   # P-05→X3 crosses the spine here (100mm in fr
 
 def spine_profile():
     """Spine outline in the X-Z plane: a rectangle whose top edge carries the X1 fill run, NOTCHED for the
-    two fittings fatter than the pipe — the X1 tee (its run body across the spine + its +X branch body and
-    socket cuff along it) and the in-line X1 check valve.  Notch sizes follow tee()/check_valve()."""
+    in-line X1 check valve (fatter than the pipe).  Notch size follows check_valve()."""
     zt, clr = SPINE_Z1, 2
-    br, cr, bl = TEE_BR, TEE_CR, TEE_BL
-    tx0, tx1, tz = X1_TEE_X - br - clr, X1_TEE_X + bl + clr, X1_TEE_Z - cr - clr
     vl, vr = CV_L, CV_R
     vx0, vx1, vz = X1_CV_X - vl / 2 - clr, X1_CV_X + vl / 2 + clr, X1_TEE_Z - vr - clr
     return [(BACK_X, SPINE_Z0), (SPINE_X_END, SPINE_Z0), (SPINE_X_END, zt),
             (vx1, zt), (vx1, vz), (vx0, vz), (vx0, zt),
-            (tx1, zt), (tx1, tz), (tx0, tz), (tx0, zt),
             (BACK_X, zt)]
 
 def rear_panel():
@@ -676,6 +672,9 @@ def _piz(key): return PSTACK[key] + PVB_H - 18                    # port Z for a
 # +X X1 inlet (branch), ±Yd run to both Blue totes (IBC-1/IBC-2).  Blue is fill-only fresh water.
 X1_CV_X  = ov.C_LEN - 200              # X1 in-line check valve, just after the end-wall camlock (seats in the spine top)
 X1_TEE_Y = SPINE_FACE_NEAR + EQT / 2   # 1215 — centered on the spine, so the run rides its top edge
+X1_HI_Z  = IBC_H_STK_1000 + RP + 15  # 2345.5 — the X1 run crosses IBC-2's cage top rail 15mm clear (ceiling 2388)
+CAP_BUSH_H = 12                        # 2in×1in bushing proud of the cap port (mm) — PLACEHOLDER
+CAP_FITTED = ("IBC Blue #2",)          # totes whose cap inflow port carries a line fitting (no plug drawn)
 
 # Shared SURFACE perimeter lane for the two pipes that can't pass under the IBC tote / walkway grate
 # (the tray-sump→P-04 suction and the DV-01 blue recycle): both run ON the walkway surface along the
@@ -1137,17 +1136,19 @@ def drains_ports(sump_on_skid=False):
     def pipe(nm, wp, col): p.append(draw.ruby_pipe_run(nm, wp, RP, color=col))
     ew = ov.C_LEN                                        # 5893 — end wall
 
-    # ── X1 FILL: camlock → in-line one-way valve → STRAIGHT pipe → T-connector → BOTH Blue totes
-    #    (IBC-1 / IBC-2).  ONE check on the inlet; no per-branch checks. ──
-    x1z, tx, ty = X1_TEE_Z, X1_TEE_X, X1_TEE_Y
+    # ── X1 FILL → IBC-2 top cap (IBC-1 levels through the shared outlet manifold).  Camlock → CV-1 along the
+    #    spine top → −X to the cap's X → up over IBC-2's cage top rail → +Yd over the tote top → down a flex
+    #    jumper into the 2in×1in bushing in the cap's corridor-side inflow port. ──
+    x1z, ty = X1_TEE_Z, X1_TEE_Y
+    (cx, cy, ctop), _ = ib.cap_ports(IBC_FAR_Y, ov.IBC_H_1000)
     p.append(draw.ruby_cylinder("X1 fill camlock (end wall)", ew - 60, ty, x1z, 26, 60, color=draw.C_STEEL, axis="x"))
     p.append(check_valve("X1 one-way valve", X1_CV_X, ty, x1z, "x"))   # in-line, just after the camlock
-    pipe("X1 camlock -> one-way -> tee (straight)", [(ew - 60, ty, x1z), (tx, ty, x1z)], draw.C_BLUE)
-    # TEE: +X X1 inlet on the branch, ±Yd run to the two Blue totes (IBC-1/IBC-2).
-    p.append(tee("X1 fill tee", tx, ty, x1z, run="y", branch="x+"))
-    # each outlet runs STRAIGHT ±Yd off the tee's run port into its tote (no −X detour)
-    for yface, into, nm in ((YD_NEAR, -1, "Blue #1 (IBC-1)"), (YD_FAR, +1, "Blue #2 (IBC-2)")):
-        _side_entry(p, f"X1 fill -> {nm}", [(tx, ty, x1z)], tx, yface, x1z, into, draw.C_BLUE, check=False)
+    p.append(draw.ruby_cylinder("IBC-2 cap inflow bushing (2in MNPT x 1in FNPT)", cx, cy, ctop,
+                                IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
+    bz = ctop + CAP_BUSH_H
+    pipe("X1 fill -> IBC-2 top cap", [(ew - 60, ty, x1z), (cx, ty, x1z), (cx, ty, X1_HI_Z), (cx, cy, X1_HI_Z), (cx, cy, bz)],
+         draw.C_BLUE)
+    _flex_jumper(p, "X1 fill (IBC-2 cap)", (cx, cy, bz), (cx, cy, X1_HI_Z), draw.C_BLUE)
 
     # ── Blue EQUALIZATION: a low 1" cross-connect tying the BOTTOMS of the two Blue totes together
     #    so their levels equalize.  Straight across, near the sealed end. ──

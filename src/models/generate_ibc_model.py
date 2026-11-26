@@ -238,7 +238,7 @@ def cap_ports(yd, z0):
     return (xc, yc + to_corr * IBC_CAP_PORT_OFF, zt), (xc, yc - to_corr * IBC_CAP_PORT_OFF, zt)
 
 
-def top_caps():
+def top_caps(fitted=()):
     """Cary 26WA34 two-port top cap on every tote: the 6in cap body, a manual-vent plug (Cary 26WA41) in the
     outer-wall port and a 2in plug in the corridor-side inflow port (each inflow line's fitting replaces it)."""
     parts = []
@@ -248,8 +248,9 @@ def top_caps():
                                         IBC_CAP_D / 2, IBC_CAP_H, color="#2F6FB5", axis="z"))
         parts.append(draw.ruby_cylinder(f"{nm} cap vent plug (Cary 26WA41)", vx, vy, zt,
                                         IBC_CAP_PORT_D / 2, IBC_CAP_VENT_H, color="#3E8E41", axis="z"))
-        parts.append(draw.ruby_cylinder(f"{nm} cap inflow-port plug", ix, iy, zt,
-                                        IBC_CAP_PORT_D / 2, 4, color="#1F4E80", axis="z"))
+        if nm not in fitted:
+            parts.append(draw.ruby_cylinder(f"{nm} cap inflow-port plug", ix, iy, zt,
+                                            IBC_CAP_PORT_D / 2, 4, color="#1F4E80", axis="z"))
     return "\n".join(parts)
 
 

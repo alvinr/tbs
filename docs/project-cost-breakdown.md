@@ -165,7 +165,7 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 | Category | Low† | High† |
 |----------|------|-------|
 | Tote top caps ×4 (6in cap with two 2" NPT ports + manual-vent plug) | $99 | $99 |
-| Water storage (4× IBC totes, 3× bulkhead fittings, X1 fill tee) | $664 | $664 |
+| Water storage (4× IBC totes, 3× end-wall bulkhead fittings) | $664 | $664 |
 | IBC stacking frame (2×2×0.120in restraint deep 4-leg box + 4 floor feet + 50×20 front retaining bars + wall joist hangers through-bolted to exterior backing plates + fabrication, per [Stacking](ibc-stacking-report.md)) | $1,396 | $1,993 |
 | Pumps and accumulator (P-01/P-02/P-03/P-05 IBC corridor + P-04 tray-drain on the filter skid) | $572 | $572 |
 | Corridor plumbing panel structure (23/32" exterior ply backing board + drain-riser spine, 25mm pump-mount shirt, mount brackets + fasteners) | $40 | $40 |

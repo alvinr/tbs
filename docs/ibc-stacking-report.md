@@ -58,7 +58,7 @@ Plumbing Panel.
 | Tote | Position | Circuit | Function |
 |------|----------|---------|----------|
 | IBC-1 | Top tier, near column | Blue (clean supply) | Clean water for the spray bar, level-balanced with IBC-2 through the shared outlet manifold |
-| IBC-2 | Top tier, far column | Blue (clean supply) | Clean water, filled in parallel with IBC-1 through the X1 fill tee into both top caps |
+| IBC-2 | Top tier, far column | Blue (clean supply) | Clean water; X1 fills it through its top cap, and IBC-1 levels from it through the shared outlet manifold |
 | IBC-3 | Bottom tier, near column | Brown (recycled) | Filtered wash-water buffer, reused for the first wash (pumped out through X3) |
 | IBC-4 | Bottom tier, far column | Black (waste) | Contaminated water held for off-site disposal (pumped out through X4) |
 
@@ -394,7 +394,7 @@ from the right walkway.
 Three 2" NPT bulkhead ports penetrate the sealed end wall on the container
 centerline — **X1** (Blue fill), **X3** (Brown drain), and **X4** (Waste drain) —
 so all four totes fill and drain without opening the cargo doors. X1 takes a pressurized supply
-hose into an internal tee that feeds both Blue totes through their top caps, so one external hose
+hose into IBC-2's top cap; IBC-1 levels from IBC-2 through the shared outlet manifold, so one external hose
 fills both. Each bulkhead clamps through the end wall over a flat steel backing doubler that
 bridges the corrugation and spreads its load (clamped, not welded — the same idea as the frame's
 exterior backing plates, [§3.2](#32-frame-specification)). Each port takes a tethered dust cap
@@ -417,7 +417,7 @@ in [§7](#7-internal-plumbing).)
 All internal supply and return lines route through the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor
 between the near and far IBC columns, reaching each tote through its top cap (inflow) and its bottom outlet on the walkway face
 (outflow), each with a short flex jumper. The pipe specification, the per-circuit routing
-(X1 Blue pressurized fill teed to both top totes, X3 Brown and X4 Waste pumped drains,
+(X1 Blue pressurized fill into IBC-2, levelling IBC-1 through the outlet manifold, X3 Brown and X4 Waste pumped drains,
 and the recycle returns), and the valve schedule are specified in the
 [Water System Report](water-system-report.md) §4 and §7. The corridor pumps on the
 **Corridor Plumbing Panel** (plywood, at the cargo-door mouth of the corridor, bolted to the

@@ -150,7 +150,7 @@ IBC-2 ──┘
 - **P-01:** Shurflo 2088 12VDC diaphragm pump — 3.5 GPM, 45 PSI, self-priming
 - **ACC-01:** 0.75L pressure accumulator — smooths pump cycling and holds pressure when the pump is off
 - **Check valves:** **CV-1** on the X1 fill — the one flow path with no on-board pump. The Shurflo 2088s carry an **integral check valve** ([2088-554-144 datasheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)), so the pumped supply legs do not need an additional check valve. The two waste legs are the exception (§4.3)
-- **Fill:** one external bulkhead (X1) takes a pressurized supply hose; a tee splits it into the top cap of each Blue tote (§7)
+- **Fill:** one external bulkhead (X1) takes a pressurized supply hose into IBC-2's top cap; IBC-1 fills from IBC-2 through the shared outlet manifold (BV-12 and BV-13 open) until the two levels match (§7)
 - **Tote caps:** every tote's 6" top cap has two 2" NPT ports — one takes the tote's inflow (X1 fill, DV-01 recycle or the waste merge), the other a manual-vent plug left open in service so the tote breathes on fill and draw-down ([Plumbing Report §3.1](plumbing-report.md))
 
 ### 4.2 Brown System — Used Water Recycling

@@ -194,12 +194,13 @@ isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" Banjo V050FP 
 **2-way** ball valves (Grainger 803HZ1).
 
 **Tote outlet shutoffs (BV-12 to BV-15).** The totes are ordered with a 2" NPS male threaded bottom
-outlet and no factory valve. Each outlet takes a 2" NPS female × 1" NPT adapter, a 1" close nipple and a
-1" Banjo V100FP ball valve, whose far side takes the 1" hose barb of the tote's flex jumper. The
+outlet and no factory valve. Each outlet takes a CPP Easy Seal 2" NPS female × 1" male NPT adapter (HMFN1020M027, PE gasket,
+no tape) and a 1" Banjo V100FP ball valve threaded straight onto it, whose far side takes the 1" hose
+barb of the tote's flex jumper. The
 outlets sit on the totes' walkway (−X) face, centered on the 1,000mm side.
 
 **Tote top caps.** Every tote's inflow enters through its 6" top cap, a two-port cap with two 2" NPT
-ports (Cary 26WA34): X1's fill tee feeds IBC-1 and IBC-2, DV-01's recycle feeds IBC-3, and the merged
+ports (Cary 26WA34): X1 feeds IBC-2 (IBC-1 levels from it through the outlet manifold, so its cap carries only the vent), DV-01's recycle feeds IBC-3, and the merged
 DV-01/DV-02 waste feeds IBC-4. The inflow port takes a 2"×1" NPT reducing bushing and a 1" hose barb.
 The second port takes a 2" NPT manual-vent plug (Cary 26WA41), open in service so the tote lets air
 out as it fills and in as a pump draws it down, and closed for transport, when Blue travels full.

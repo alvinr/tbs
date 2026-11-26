@@ -293,19 +293,17 @@ def draw_sheet1():
     tank(ax1, 82.5, 187.5, 35, 35, fc="#BBDEFB", ec=C_BLUE_IBC, lw=2, label="IBC-2", sublabel="264 gal (1000L)\nCLEAN B (~900L)")
     caps = [vented_cap(ax1, bx, 205, C_BLUE) for bx in (37.5, 82.5)]
 
-    # X1 → CV-1 → tee → down into each Blue tote's top-cap 2in NPT port (fill only)
-    FILL_Y = 226
-    ext_port(ax1, 35.5, 241.25, color=C_BLUE, label="X1")
-    ax1.text(35.5, 249.5, "EXT. FILL\n2\" NPT\nPRESSURIZED", ha="center", fontsize=5.5, color=C_BLUE, style="italic")
-    pipe(ax1, 35.5, 238.25, 35.5, caps[0], C_BLUE)
-    check_valve(ax1, 35.5, 233, 0, -25, color=C_BLUE)
-    ax1.text(31, 233, "CV-1", ha="right", va="center", fontsize=5.5, color=C_BLUE)
-    pipe(ax1, 35.5, FILL_Y, 80.5, FILL_Y, C_BLUE); ax1.plot([35.5], [FILL_Y], "o", ms=4.5, color=C_BLUE, zorder=6)
-    pipe(ax1, 80.5, FILL_Y, 80.5, caps[1], C_BLUE)
-    for fx, c in ((35.5, caps[0]), (80.5, caps[1])):
-        arrow_pipe(ax1, fx, c + 5, fx, c + 0.5, color=C_BLUE)
-        flex_conn(ax1, fx, c + 10.5, color=C_BLUE, length=5)
-    ax1.text(58, FILL_Y + 4, "X1 FILL TEE → TOP CAPS\n(fill only — no recycle)", ha="center", fontsize=5.2, color=C_BLUE, style="italic")
+    # X1 → CV-1 → down into IBC-2's top-cap 2in NPT port (fill only); IBC-1 levels from it through the
+    # shared outlet manifold (BV-12 + BV-13 open), so its cap carries only the vent
+    FX = 80.5
+    ext_port(ax1, FX, 241.25, color=C_BLUE, label="X1")
+    ax1.text(FX, 249.5, "EXT. FILL\n2\" NPT\nPRESSURIZED", ha="center", fontsize=5.5, color=C_BLUE, style="italic")
+    pipe(ax1, FX, 238.25, FX, caps[1], C_BLUE)
+    check_valve(ax1, FX, 233, 0, -25, color=C_BLUE)
+    ax1.text(FX - 4.5, 233, "CV-1", ha="right", va="center", fontsize=5.5, color=C_BLUE)
+    arrow_pipe(ax1, FX, caps[1] + 5, FX, caps[1] + 0.5, color=C_BLUE)
+    flex_conn(ax1, FX, caps[1] + 10.5, color=C_BLUE, length=5)
+    ax1.text(FX - 4.5, caps[1] + 18, "X1 FILL → IBC-2 TOP CAP\n(IBC-1 levels via the outlet\nmanifold; fill only)", ha="right", va="center", fontsize=5.0, color=C_BLUE, style="italic")
 
     # Both Blue outlets → own shutoff → shared manifold → BV-01 → P-01 (draw only).
     # Same tier + both shutoffs open = one connected volume, so the pair self-levels.

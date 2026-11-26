@@ -971,6 +971,13 @@ IBC_CAP_TOP_Z    = IBC_BOTTLE_TOP_Z + IBC_CAP_H   # 1131 — cap top above the t
 IBC_CAP_PORT_D   = 60    # 2in NPT port plug head OD (mm) — PLACEHOLDER
 IBC_CAP_PORT_OFF = 38    # each port's offset from the cap center, along Yd (mm) — PLACEHOLDER
 IBC_CAP_VENT_H   = 14    # manual-vent plug (Cary 26WA41) head height above the cap (mm) — PLACEHOLDER
+# Stacked clearance: a lower tote's cap top → the upper tote's pallet underside. PLACEHOLDER 50mm (≈2in, the figure IBC
+# double-stack kit vendors require on steel pallets, e.g. willsgarden.com) until a stack is measured. The pallet is drawn as a
+# perimeter runner frame (bearing on the lower cage rail) under a solid deck whose underside sets this gap.
+IBC_STACK_CAP_CLEAR = 50
+IBC_PALLET_DECK_OFF = IBC_CAP_TOP_Z + IBC_STACK_CAP_CLEAR - IBC_H_1000   # 21 — deck underside above the pallet base (mm)
+IBC_PALLET_RUNNER_W = 50   # pallet perimeter runner width (mm) — PLACEHOLDER
+assert 0 < IBC_PALLET_DECK_OFF < IBC_PALLET_H
 
 # Near column (Yd=46–1046mm): Blue #1 on top, Brown on bottom
 BLUE_IBC_Y  = CORRIDOR_YD_NEAR - IBC_D   # 46 — near column Yd start (mm); the 270mm corridor holds, both columns slide inward

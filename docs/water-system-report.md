@@ -277,7 +277,7 @@ system be filled and drained from a bowser or tanker without opening the cargo d
 
 | Port | Function | Connects to |
 |------|----------|-------------|
-| X1 — Fill Blue | Fresh-water fill (pressurized supply) | Both Blue totes, through their top caps |
+| X1 — Fill Blue | Fresh-water fill (pressurized supply) | IBC-2's top cap (IBC-1 levels through the outlet manifold) |
 | X3 — Drain Brown | Used-water drain (P-05) | IBC-3 |
 | X4 — Drain Waste | Waste drain (P-03) | IBC-4 |
 

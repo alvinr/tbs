@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_VALVE_Z, IBC_OUTLET_ADAPTER_L, C_PIPE_FITTING, IBC_VENT_YD_NEAR, IBC_VENT_YD_FAR, IBC_VENT_Z_TOP, IBC_VENT_Z_BOT, IBC_VENT_OUT, IBC_VENT_DROP, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_OUTLET_ADAPTER_L, C_PIPE_FITTING, IBC_VENT_YD_NEAR, IBC_VENT_YD_FAR, IBC_VENT_Z_TOP, IBC_VENT_Z_BOT, IBC_VENT_OUT, IBC_VENT_DROP, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -448,7 +448,11 @@ PXC     = FACE_X - 120                    # 4984 — pump body center X (upright
 BV_FWD_X = 4770                           # BV-02/BV-07 forward-loop riser X — pulled toward the walkway edge (near the front post inner face 4704.8) for operator reach (#29)
 Z_ACC0  = 1780                            # ACC-01 BOTTOM — raised clear of the pipe runs below it
 MERGE4  = (ov.IBC_COL_X + 730, SPINE_RISER_YD, ov.IBC_PALLET_H + ov.IBC_H_1000 - 106)  # (5404,1177.5,1230)
-WASTE_ENTRY_Z = ov.IBC_H_1000 - 38    # 1130 — IBC-4 side entry: drops off the merge tee to below the Waste bottle
+# Bottom-tier cap inflow: in through the cage mesh midway between the bottle top and the cage top rail, then up into
+# the open underside of the upper pallet and down into the cap port (IBC_STACK_CAP_CLEAR over the cap).
+STACK_IN_Z = (IBC_BOTTLE_TOP_Z + IBC_H_1000 - IBC_CAGE_RAIL_W) / 2   # 1107.5
+CAP_HI_Z   = IBC_CAP_TOP_Z + IBC_STACK_CAP_CLEAR - RP - 4            # 1166.5 — 4mm under the upper pallet deck
+WASTE_ENTRY_Z = STACK_IN_Z   # IBC-4 inflow corridor crossing (the spine hole follows it)
                                      #   top (z1148); the merge Z (1230) is in the IBC-2 pallet band above it
 MERGE_CV_DZ = 150      # CV-2 / CV-3 sit on each inbound waste riser this far below the merge tee —
                        # each leg is one-way into the tee, so one leg can't back-feed the other and the
@@ -661,6 +665,21 @@ def _side_entry(p, nm, approach, x, yface, z, into, col, drop=-150, check=True):
     return af
 
 
+def _cap_inflow(p, nm, yd, approach, col):
+    """Bottom-tier top-cap inflow. `approach` ends in the corridor at (x, y, STACK_IN_Z); the line then runs into the
+    tote through the cage mesh under the top rail, along X over the bottle top beside the cap, rises into the upper
+    pallet's open underside and turns down (hard elbow) into the cap's inflow bushing. Flex jumper on the X run."""
+    (cx, cy, ctop), _ = ib.cap_ports(yd, 0)
+    into = -1 if yd < IBC_FAR_Y else 1
+    yr = yd + IBC_D / 2 - into * (IBC_CAP_D / 2 + RP + 10)
+    x, bz = approach[-1][0], ctop + CAP_BUSH_H
+    p.append(draw.ruby_pipe_run(nm, list(approach) + [(x, yr, STACK_IN_Z), (cx, yr, STACK_IN_Z), (cx, yr, CAP_HI_Z),
+                                                      (cx, cy, CAP_HI_Z), (cx, cy, bz)], RP, color=col))
+    p.append(draw.ruby_cylinder(nm + " cap inflow bushing (2in MNPT x 1in FNPT)", cx, cy, ctop, IBC_CAP_PORT_D / 2,
+                                CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
+    _flex_jumper(p, nm, (cx, yr, STACK_IN_Z), (x, yr, STACK_IN_Z), col, start=2 * RP + 6)
+
+
 # Pumps in a SINGLE vertical column (like the filter row) at (PXC, CTR_Y); IN −Yd / OUT +Yd.
 # Order bottom → top: [ACC-01 dead-leg], P-01, P-04, P-05, P-03 (ACC sits BELOW P-01 — swapped to
 # drop the blue ACC knot to the column foot and lift the P-01 suction clear).
@@ -674,7 +693,7 @@ X1_CV_X  = ov.C_LEN - 200              # X1 in-line check valve, just after the 
 X1_TEE_Y = SPINE_FACE_NEAR + EQT / 2   # 1215 — centered on the spine, so the run rides its top edge
 X1_HI_Z  = IBC_H_STK_1000 + RP + 15  # 2345.5 — the X1 run crosses IBC-2's cage top rail 15mm clear (ceiling 2388)
 CAP_BUSH_H = 12                        # 2in×1in bushing proud of the cap port (mm) — PLACEHOLDER
-CAP_FITTED = ("IBC Blue #2",)          # totes whose cap inflow port carries a line fitting (no plug drawn)
+CAP_FITTED = ("IBC Blue #2", "IBC Brown (developer)", "IBC Waste")          # totes whose cap inflow port carries a line fitting (no plug drawn)
 
 # Shared SURFACE perimeter lane for the two pipes that can't pass under the IBC tote / walkway grate
 # (the tray-sump→P-04 suction and the DV-01 blue recycle): both run ON the walkway surface along the
@@ -1052,8 +1071,8 @@ def plumbing(part="all", sump_on_skid=False):
     # 3-way merge: tote entry on +x (run), DV-02 waste on −x (run), DV-01 waste rises into the z− branch
     p.append(tee("IBC-4 waste merge tee", MERGE4[0], MERGE4[1], MERGE4[2], run="x", branch="z-"))
     xe4 = ov.IBC_COL_X + 830                              # 5504 — entry +130 toward the sealed end
-    _side_entry(p, "IBC-4 (Waste)", [MERGE4, (xe4, MERGE4[1], wz), (xe4, MERGE4[1], WASTE_ENTRY_Z)],
-                xe4, YD_FAR, WASTE_ENTRY_Z, +1, draw.C_PIPE_WASTE, check=False)   # no CV-4 — P-02/P-04 have integral check valves
+    _cap_inflow(p, "Waste merge -> IBC-4 top cap", WASTE_IBC_Y,
+                [MERGE4, (xe4, MERGE4[1], wz), (xe4, MERGE4[1], STACK_IN_Z)], draw.C_PIPE_WASTE)   # no CV-4 — P-02/P-04 have integral check valves
 
     # BLUE #1 → P-01 suction: P-01 IN → front Yd-jog onto its back-lane → penetrate the panel →
     # vertical riser BEHIND the panel (clear of the pump-port stack) → back to the front → near tote.

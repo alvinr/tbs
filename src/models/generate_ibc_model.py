@@ -38,6 +38,7 @@ from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y,
                            IBC_OUTLET_ADAPTER_NUT_L, IBC_OUTLET_ADAPTER_GHT_D,
                            IBC_CAP_D, IBC_CAP_H, IBC_CAP_TOP_Z, IBC_CAP_PORT_D,
                            IBC_CAP_PORT_OFF, IBC_CAP_VENT_H, IBC_BOTTLE_TOP_Z,
+                           IBC_PALLET_DECK_OFF, IBC_PALLET_RUNNER_W,
                            IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_CAGE_TUBE_D)
 
 TOTES = [
@@ -185,9 +186,7 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
     elif cols == "far":
         totes = totes[2:]     # far column (Waste + Blue #2)
     for nm, yd, z0, col in totes:
-        parts.append(draw.ruby_box(f"{nm} pallet",
-                              IBC_COL_X, yd, z0, IBC_W, IBC_D, pal,
-                              color=draw.mute_hex(draw.C_PALLET, mute), alpha=(alpha if mute else None)))
+        parts.append(_pallet(nm, yd, z0, draw.mute_hex(draw.C_PALLET, mute), alpha if mute else None))
         parts.append(draw.ruby_box(f"{nm} bottle",
                               IBC_COL_X + IBC_BOTTLE_INSET_X, yd + IBC_BOTTLE_INSET_Y, z0 + pal,
                               IBC_W - 2 * IBC_BOTTLE_INSET_X, IBC_D - 2 * IBC_BOTTLE_INSET_Y, bottle_h,
@@ -195,6 +194,18 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
         parts.append(_outlet(nm, yd, z0))
         parts.append(_cage(nm, yd, z0, alpha))
     return '\n'.join(parts)
+
+
+def _pallet(nm, yd, z0, col, alpha):
+    """Pallet: a solid deck on a perimeter runner frame. The open underside inside the runners is what leaves the
+    lower tote's top cap reachable on a stack (IBC_STACK_CAP_CLEAR above the cap)."""
+    w, dk = IBC_PALLET_RUNNER_W, IBC_PALLET_DECK_OFF
+    box = lambda lbl, x, y, dx, dy, z, dz: draw.ruby_box(f"{nm} pallet {lbl}", x, y, z, dx, dy, dz, color=col, alpha=alpha)
+    return "\n".join([box("deck", IBC_COL_X, yd, IBC_W, IBC_D, z0 + dk, IBC_PALLET_H - dk),
+                      box("runner -Yd", IBC_COL_X, yd, IBC_W, w, z0, dk),
+                      box("runner +Yd", IBC_COL_X, yd + IBC_D - w, IBC_W, w, z0, dk),
+                      box("runner -X", IBC_COL_X, yd + w, w, IBC_D - 2 * w, z0, dk),
+                      box("runner +X", IBC_COL_X + IBC_W - w, yd + w, w, IBC_D - 2 * w, z0, dk)])
 
 
 def _cage(nm, yd, z0, alpha):

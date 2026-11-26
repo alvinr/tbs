@@ -96,18 +96,18 @@ def pump(ax, x, y, color=C_BLUE, zorder=5, r=2.8125):
                       fc=color, ec=color, zorder=zorder + 1)
     ax.add_patch(tri)
 
-def tote_vent(ax, cx, cy, w, h, tag, color, label_left=False):
-    """Tote vent on the P&ID: stub up off the tote top (right), ball valve, down-turned screened outlet."""
-    x, yt = cx + w / 2 - 5, cy + h / 2
-    pipe(ax, x, yt, x, yt + 9, C_PIPE_FITTING, lw=1.2)
-    pipe(ax, x, yt + 9, x + 5, yt + 9, C_PIPE_FITTING, lw=1.2)
-    pipe(ax, x + 5, yt + 9, x + 5, yt + 5.5, C_PIPE_FITTING, lw=1.2)
-    ax.plot([x + 3.8, x + 6.2], [yt + 5.2, yt + 5.2], color="#3A3A3A", lw=1.6, zorder=6)   # insect screen
-    valve(ax, x, yt + 4.5, color=color, size=1.0)
-    if label_left:
-        ax.text(x - 1.5, yt + 9, f"{tag} vent", ha="right", va="center", fontsize=4.6, color=color, zorder=7)
-    else:
-        ax.text(x + 6.5, yt + 9, f"{tag} vent", ha="left", va="center", fontsize=4.6, color=color, zorder=7)
+CAP_W, CAP_H = 8, 2.2
+
+
+def vented_cap(ax, cx, ytop, color):
+    """Tote's 6in top cap with a passive 2in NPT vent: a cap block on the tote top + a mushroom vent hood
+    on its right port. Returns the cap's top Y (where a return line enters through the left port)."""
+    ax.add_patch(plt.Rectangle((cx - CAP_W / 2, ytop), CAP_W, CAP_H, fc="white", ec=color, lw=1.4, zorder=6))
+    vx, vt = cx + 2, ytop + CAP_H
+    pipe(ax, vx, vt, vx, vt + 2, C_PIPE_FITTING, lw=1.2, zorder=6)
+    ax.plot([vx - 1.6, vx - 1.6, vx + 1.6, vx + 1.6], [vt + 1.4, vt + 2.8, vt + 2.8, vt + 1.4],
+            color=C_PIPE_FITTING, lw=1.4, zorder=6)
+    return ytop + CAP_H
 
 
 def valve(ax, x, y, color=C_BLUE, zorder=5, size=1.5, label="V"):
@@ -291,38 +291,50 @@ def draw_sheet1():
     # ═══ BLUE SYSTEM — clean, fully ISOLATED from recycle/waste ═════════════════════
     tank(ax1, 37.5, 187.5, 35, 35, fc="#BBDEFB", ec=C_BLUE_IBC, lw=2, label="IBC-1", sublabel="264 gal (1000L)\nCLEAN A (~900L)")
     tank(ax1, 82.5, 187.5, 35, 35, fc="#BBDEFB", ec=C_BLUE_IBC, lw=2, label="IBC-2", sublabel="264 gal (1000L)\nCLEAN B (~900L)")
-    tote_vent(ax1, 37.5, 187.5, 35, 35, "BV-08", C_BLUE)
-    tote_vent(ax1, 82.5, 187.5, 35, 35, "BV-09", C_BLUE)
+    caps = [vented_cap(ax1, bx, 205, C_BLUE) for bx in (37.5, 82.5)]
 
-    ext_port(ax1, 37.5, 241.25, color=C_BLUE, label="X1")
-    ax1.text(37.5, 249.5, "EXT. FILL\n2\" NPT\nPRESSURIZED", ha="center", fontsize=5.5, color=C_BLUE, style="italic")
-    pipe(ax1, 37.5, 238.25, 37.5, 227, C_BLUE)
-    check_valve(ax1, 37.5, 234.5, 0, -25, color=C_BLUE)
-    ax1.text(32, 234.5, "CV-1", ha="right", va="center", fontsize=5.5, color=C_BLUE)
-    pipe(ax1, 37.5, 227, 72.5, 227, C_BLUE); ax1.plot([37.5], [227], "o", ms=4.5, color=C_BLUE, zorder=6)
-    pipe(ax1, 37.5, 227, 37.5, 205, C_BLUE); arrow_pipe(ax1, 37.5, 210.5, 37.5, 207.5, color=C_BLUE)
-    pipe(ax1, 72.5, 227, 72.5, 205, C_BLUE); arrow_pipe(ax1, 72.5, 210.5, 72.5, 207.5, color=C_BLUE)
-    ax1.text(60, 238, "X1 FILL TEE → IBC-1 & IBC-2\n(fill only — no recycle)", ha="center", fontsize=5.2, color=C_BLUE, style="italic")
+    # X1 → CV-1 → tee → down into each Blue tote's top-cap 2in NPT port (fill only)
+    FILL_Y = 226
+    ext_port(ax1, 35.5, 241.25, color=C_BLUE, label="X1")
+    ax1.text(35.5, 249.5, "EXT. FILL\n2\" NPT\nPRESSURIZED", ha="center", fontsize=5.5, color=C_BLUE, style="italic")
+    pipe(ax1, 35.5, 238.25, 35.5, caps[0], C_BLUE)
+    check_valve(ax1, 35.5, 233, 0, -25, color=C_BLUE)
+    ax1.text(31, 233, "CV-1", ha="right", va="center", fontsize=5.5, color=C_BLUE)
+    pipe(ax1, 35.5, FILL_Y, 80.5, FILL_Y, C_BLUE); ax1.plot([35.5], [FILL_Y], "o", ms=4.5, color=C_BLUE, zorder=6)
+    pipe(ax1, 80.5, FILL_Y, 80.5, caps[1], C_BLUE)
+    for fx, c in ((35.5, caps[0]), (80.5, caps[1])):
+        arrow_pipe(ax1, fx, c + 5, fx, c + 0.5, color=C_BLUE)
+        flex_conn(ax1, fx, c + 10.5, color=C_BLUE, length=5)
+    ax1.text(58, FILL_Y + 4, "X1 FILL TEE → TOP CAPS\n(fill only — no recycle)", ha="center", fontsize=5.2, color=C_BLUE, style="italic")
 
-    pipe(ax1, 55, 178.75, 65, 178.75, C_BLUE); ax1.plot([55, 65], [178.75, 178.75], "o", ms=3.5, color=C_BLUE, zorder=6)
-    pipe(ax1, 37.5, 169.5, 37.5, 166.25, C_BLUE); pipe(ax1, 37.5, 166.25, 60 - VR, 166.25, C_BLUE)
-    pipe(ax1, 82.5, 169.5, 82.5, 166.25, C_BLUE); pipe(ax1, 82.5, 166.25, 60 + VR, 166.25, C_BLUE)
-    ax1.text(60, 175.5, 'IBC-1 & IBC-2 PARALLEL (shared BV-01 · 1" equalization tie)', ha="center", fontsize=5.2, color=C_BLUE, style="italic")
-    valve(ax1, 60, 166.25, color=C_BLUE)
-    ax1.text(64, 164, "BV-01", ha="left", va="center", fontsize=6, color=C_BLUE)
-    pipe(ax1, 60, 166.25 - VR, 60, 153.75 + PR, C_BLUE); arrow_pipe(ax1, 60, 162, 60, 159, color=C_BLUE)
-    pump(ax1, 60, 153.75, color=C_PUMP)
-    ax1.text(65.5, 150, "P-01\n12VDC\n3.5 GPM", ha="left", fontsize=6, color=C_PUMP)
-    pipe(ax1, 60, 153.75 - PR, 60, 140.5 + 5.25, C_BLUE)
-    box(ax1, 60, 140.5, 20, 10.5, fc="#E3F2FD", ec=C_BLUE, lw=1.5); ax1.text(60, 140.5, "ACC-01\n1 GAL", ha="center", va="center", fontsize=6, color=C_BLUE)
+    # Both Blue outlets → own shutoff → shared manifold → BV-01 → P-01 (draw only).
+    # Same tier + both shutoffs open = one connected volume, so the pair self-levels.
+    T_BOT, MAN_Y, P01_Y = 170, 155, 145
+    for bx, tag in ((37.5, "BV-12"), (82.5, "BV-13")):
+        pipe(ax1, bx, T_BOT, bx, MAN_Y, C_BLUE)
+        valve(ax1, bx, 166.5, color=C_BLUE)
+        ax1.text(bx - 3.75, 166.5, tag, ha="right", va="center", fontsize=5.6, color=C_BLUE)
+        flex_conn(ax1, bx, 159.75, color=C_BLUE, length=5)
+    pipe(ax1, 37.5, MAN_Y, 82.5, MAN_Y, C_BLUE); ax1.plot([60], [MAN_Y], "o", ms=4.5, color=C_BLUE, zorder=6)
+    ax1.text(73, MAN_Y - 3, "SHARED MANIFOLD", ha="center", va="center", fontsize=4.6, color=C_BLUE, style="italic")
+    pipe(ax1, 60, MAN_Y, 60, P01_Y, C_BLUE)
+    valve(ax1, 60, 150, color=C_BLUE)
+    ax1.text(56.25, 150, "BV-01", ha="right", va="center", fontsize=6, color=C_BLUE)
 
-    # ACC-01 outlet leaves the BOTTOM edge, drops clear, then dog-legs east onto the fresh-supply run
-    pipe(ax1, 60, 140.5 - 5.25, 60, L_FRESH, C_BLUE); arrow_pipe(ax1, 60, 133.25, 60, 130, color=C_BLUE)
-    pipe(ax1, 60, L_FRESH, SEL_X - 3.5, L_FRESH, C_BLUE)
+    P01_X, ACC1_X = 80, 104
+    pipe(ax1, 60, P01_Y, P01_X - PR, P01_Y, C_BLUE)
+    pump(ax1, P01_X, P01_Y, color=C_PUMP)
+    ax1.text(P01_X, P01_Y - 4, "P-01\n12VDC\n3.5 GPM", ha="center", va="top", fontsize=6, color=C_PUMP)
+    pipe(ax1, P01_X + PR, P01_Y, ACC1_X, P01_Y, C_BLUE)
+    pipe(ax1, ACC1_X, P01_Y, ACC1_X, 138 + 5.25, C_BLUE)
+    box(ax1, ACC1_X, 138, 20, 10.5, fc="#E3F2FD", ec=C_BLUE, lw=1.5); ax1.text(ACC1_X, 138, "ACC-01\n1 GAL", ha="center", va="center", fontsize=6, color=C_BLUE)
+
+    pipe(ax1, ACC1_X, 138 - 5.25, ACC1_X, L_FRESH, C_BLUE)
+    pipe(ax1, ACC1_X, L_FRESH, SEL_X - 3.5, L_FRESH, C_BLUE)
     pipe_bridge(ax1, 160, L_FRESH, color=C_BLUE, lw=LW_PIPE, bg=C_BROWN_L)     # over the P-02/ACC-02 riser
     pipe_bridge(ax1, 242.5, L_FRESH, color=C_BLUE, lw=LW_PIPE, bg=C_BROWN_L)     # over DV-01 recycle riser
     pipe_bridge(ax1, WRX, L_FRESH, color=C_BLUE, lw=LW_PIPE, bg=C_BLACK_L)     # over waste riser
-    ax1.text(76.25, L_FRESH + 5, '1" BLUE — FRESH SUPPLY', ha="left", fontsize=6.8, color=C_BLUE)
+    ax1.text(196, L_FRESH + 4.5, '1" BLUE — FRESH SUPPLY', ha="left", fontsize=6.8, color=C_BLUE)
 
     # TAP-01 chem prep — RAISED to a short drop just below the fresh line, clear of every
     # brown/black horizontal (chem prep needs clean water, so it stays high on the isolated blue line)
@@ -337,16 +349,20 @@ def draw_sheet1():
 
     # ═══ BROWN SYSTEM — buffer + recycled-spray pump ═══════════════════════════════
     tank(ax1, 160, 205, 35, 35, fc="#D7CCC8", ec=C_BROWN_IBC, lw=2, label="IBC-3", sublabel="264 gal (1000L)\nUSED BUFFER")
-    tote_vent(ax1, 160, 205, 35, 35, "BV-10", C_BROWN)
+    cap3 = vented_cap(ax1, 160, 222.5, C_BROWN)
 
-    # IBC-3 inflow = DV-01 recycle ONLY
-    pipe(ax1, IBC3_RISER, L_DVREC, IBC3_RISER, 213.75, C_BROWN, style="--"); arrow_pipe(ax1, IBC3_RISER, 197.5, IBC3_RISER, 205, color=C_BROWN)
-    pipe(ax1, IBC3_RISER, 213.75, 177.5, 213.75, C_BROWN, style="--"); arrow_pipe(ax1, 183.75, 213.75, 179, 213.75, color=C_BROWN)
-    ax1.text(IBC3_RISER + 3.5, 218.5, "RECYCLE IN\n(from DV-01)", ha="left", va="center", fontsize=5.2, color=C_BROWN, style="italic")
+    # IBC-3 inflow = DV-01 recycle ONLY, through the top cap's 2in NPT port (mixes in the tote)
+    RET3_Y = 233
+    pipe(ax1, IBC3_RISER, L_DVREC, IBC3_RISER, RET3_Y, C_BROWN, style="--"); arrow_pipe(ax1, IBC3_RISER, 197.5, IBC3_RISER, 205, color=C_BROWN)
+    pipe(ax1, IBC3_RISER, RET3_Y, 158, RET3_Y, C_BROWN, style="--"); arrow_pipe(ax1, 180, RET3_Y, 172, RET3_Y, color=C_BROWN)
+    pipe(ax1, 158, RET3_Y, 158, cap3, C_BROWN, style="--"); arrow_pipe(ax1, 158, cap3 + 4, 158, cap3 + 0.5, color=C_BROWN)
+    ax1.text(IBC3_RISER + 3.5, 222, "RECYCLE IN\n(from DV-01)\nvia TOP CAP", ha="left", va="center", fontsize=5.2, color=C_BROWN, style="italic")
 
     TAP_Y = 172.5
     pipe(ax1, 160, 187.5, 160, TAP_Y, C_BROWN); ax1.plot([160], [TAP_Y], "o", ms=4.5, color=C_BROWN, zorder=6)
-    ax1.text(165.5, 178.75, "IBC-3 BOTTOM TAP\n→ P-02 + P-05", ha="left", va="center", fontsize=5.0, color=C_BROWN, style="italic")
+    valve(ax1, 160, 183.5, color=C_BROWN)
+    ax1.text(156.25, 183.5, "BV-14", ha="right", va="center", fontsize=5.6, color=C_BROWN)
+    ax1.text(165.5, 179, "IBC-3 OUTLET\n→ P-02 + P-05", ha="left", va="center", fontsize=5.0, color=C_BROWN, style="italic")
 
     # P-02 recycled-spray leg: BV-03 → P-02 → ACC-02 → recycled-spray run → selector
     pipe(ax1, 160, TAP_Y, 160, 157.5 + VR, C_BROWN)
@@ -414,14 +430,23 @@ def draw_sheet1():
 
     # ═══ BLACK SYSTEM — waste ══════════════════════════════════════════════════════
     tank(ax1, W_X, W_Y, W_W, W_H, fc="#D5D5D0", ec=C_WASTE_IBC, lw=2, label="IBC-4", sublabel="264 gal (1000L)\nWASTE")
-    tote_vent(ax1, W_X, W_Y, W_W, W_H, "BV-11", C_BLACK, label_left=True)
-    pipe(ax1, WRX, WASTE_LO, WRX, 187.5, C_BLACK)             # waste riser up the LEFT of IBC-4 (outside; fresh/recycled hump over it)
-    arrow_pipe(ax1, WRX, 167.5, WRX, 175, color=C_BLACK)
-    pipe(ax1, WRX, 187.5, W_X - W_W / 2 + 3, 187.5, C_BLACK) # elbow RIGHT into the IBC-4 left wall near the top
-    arrow_pipe(ax1, W_X - W_W / 2 - 1.5, 187.5, W_X - W_W / 2 + 1.75, 187.5, color=C_BLACK)
+    cap4 = vented_cap(ax1, W_X, W_Y + W_H / 2, C_BLACK)
+    RET4_Y = W_Y + W_H / 2 + 10.5
+    pipe(ax1, WRX, WASTE_LO, WRX, RET4_Y, C_BLACK)            # waste riser up the LEFT of IBC-4 (fresh/recycled hump over it)
+    arrow_pipe(ax1, WRX, 160, WRX, 167.5, color=C_BLACK)
+    pipe(ax1, WRX, RET4_Y, W_X - 2, RET4_Y, C_BLACK)           # over the tote top → down into the top cap's 2in NPT port
+    pipe(ax1, W_X - 2, RET4_Y, W_X - 2, cap4, C_BLACK); arrow_pipe(ax1, W_X - 2, cap4 + 4, W_X - 2, cap4 + 0.5, color=C_BLACK)
+    ax1.text(WRX + 2, RET4_Y + 3, "WASTE IN via TOP CAP", ha="left", fontsize=5.0, color=C_BLACK, style="italic")
 
     WD_X = 323.75
-    pipe(ax1, W_X + W_W / 2, 195, WD_X - VR, 195, C_BLACK)
+    OUT4_Y = 158
+    W_BOT = W_Y - W_H / 2
+    pipe(ax1, W_X, W_BOT, W_X, OUT4_Y, C_BLACK)
+    valve(ax1, W_X, W_BOT - 4, color=C_BLACK)
+    ax1.text(W_X - 3.75, W_BOT - 4, "BV-15", ha="right", va="center", fontsize=5.6, color=C_BLACK)
+    pipe(ax1, W_X, OUT4_Y, WD_X, OUT4_Y, C_BLACK); arrow_pipe(ax1, 300, OUT4_Y, 310, OUT4_Y, color=C_BLACK)
+    ax1.text(W_X + 2.5, OUT4_Y - 4, "IBC-4 OUTLET → P-03", ha="left", fontsize=5.0, color=C_BLACK, style="italic")
+    pipe(ax1, WD_X, OUT4_Y, WD_X, 195 - VR, C_BLACK)
     valve(ax1, WD_X, 195, color=C_BLACK); ax1.text(WD_X + 3.75, 193.75, "BV-07", ha="left", fontsize=6, color=C_BLACK)
     pipe(ax1, WD_X, 195 + VR, WD_X, 217.5 - PR, C_BLACK)
     pump(ax1, WD_X, 217.5, color=C_PUMP); ax1.text(WD_X + 3.75, 216.25, "P-03\n12VDC", ha="left", fontsize=6, color=C_PUMP)
@@ -429,18 +454,15 @@ def draw_sheet1():
     ext_port(ax1, WD_X, 241.25, color=C_BLACK, label="X4")
     ax1.text(WD_X, 249.5, "EXT. DRAIN\n2\" NPT", ha="center", fontsize=5.5, color=C_BLACK, style="italic", va="bottom")
 
-    flex_conn(ax1, 37.5, 215.5, color=C_BLUE); flex_conn(ax1, 72.5, 215.5, color=C_BLUE)
-    flex_conn(ax1, 57.25, 178.75, color=C_BLUE, horiz=True, n=2, amp=0.875, length=3)   # 1" equalization tie — flex jumper at EACH tote
-    flex_conn(ax1, 62.75, 178.75, color=C_BLUE, horiz=True, n=2, amp=0.875, length=3)
-    flex_conn(ax1, 160, 181.25, color=C_BROWN); flex_conn(ax1, IBC3_RISER, 207.5, color=C_BROWN)
-    flex_conn(ax1, WRX, 178.75, color=C_BLACK)                             # waste INFLOW flex — on the riser, OUTSIDE the wall
-    flex_conn(ax1, W_X + W_W / 2 + 4.5, 195, color=C_BLACK, horiz=True)   # waste OUTLET flex — OUTSIDE the right wall
+    flex_conn(ax1, 160, 176.75, color=C_BROWN, length=5); flex_conn(ax1, IBC3_RISER, 215, color=C_BROWN)
+    flex_conn(ax1, WRX, 180, color=C_BLACK)                                 # waste INFLOW flex — on the riser
+    flex_conn(ax1, W_X, W_BOT - 9.75, color=C_BLACK, length=5)              # waste OUTLET flex — below BV-15
 
     # ── #29 — braided flex connector on BOTH ports of every pump (suction + discharge) ──
     #    Vibration isolation: a braided ½" jumper de-couples each pump from the rigid PVC run so the
     #    solvent-weld joints can't fatigue-crack. P-04's suction coil = the existing 1" tray-drain hose.
     _pf = dict(n=3, amp=1.05, length=4)
-    flex_conn(ax1, 60, 160, color=C_BLUE, **_pf);  flex_conn(ax1, 60, 148.75, color=C_BLUE, **_pf)   # P-01 suction / discharge
+    flex_conn(ax1, P01_X - 8, P01_Y, color=C_BLUE, horiz=True, **_pf); flex_conn(ax1, P01_X + 8, P01_Y, color=C_BLUE, horiz=True, **_pf)   # P-01 suction / discharge
     flex_conn(ax1, 160, 151.25, color=C_BROWN, **_pf); flex_conn(ax1, 160, 136.25, color=C_BROWN, **_pf)   # P-02 suction / discharge
     flex_conn(ax1, BD_X, 198.75, color=C_BROWN, **_pf); flex_conn(ax1, BD_X, 218.75, color=C_BROWN, **_pf)  # P-05 suction / discharge
     flex_conn(ax1, WD_X, 207, color=C_BLACK, **_pf); flex_conn(ax1, WD_X, 224.5, color=C_BLACK, **_pf)  # P-03 suction / discharge
@@ -536,12 +558,13 @@ def draw_sheet1():
         (lambda x, y: ext_port(ax1, x, y, color=C_FRAME, label="X", size=2.6, zorder=8), "X1/X3/X4  End-wall bulkhead port"),
         (_sv,                                                                          "SV-xx  Sample tap (valve + open draw)"),
         (lambda x, y: ax1.add_patch(plt.Circle((x, y), 1.3, fc="white", ec=C_BLUE, lw=1.5, zorder=8)), "Open egress / draw point"),
+        (lambda x, y: vented_cap(ax1, x, y - 1.8, C_FRAME),                          "Tote top cap, passive vent (2\" NPT ports)"),
         (_bridge,                                                                      "Pipe crossing (hump = the pipe in front)"),
     ]
     for i, (draw_sym, desc) in enumerate(syms):
-        col, row = divmod(i, 5)
+        col, row = divmod(i, 6)
         gx = SYM_X + 7.5 + col * SYM_W / 2
-        gy = ly - 3 - row * 6.4
+        gy = ly - 3 - row * 5.4
         draw_sym(gx, gy)
         ax1.text(gx + 7, gy, desc, va="center", fontsize=5.4, color=C_TEXT, zorder=8)
 

@@ -1137,8 +1137,9 @@ def drains_ports(sump_on_skid=False):
     ew = ov.C_LEN                                        # 5893 — end wall
 
     # ── X1 FILL → IBC-2 top cap (IBC-1 levels through the shared outlet manifold).  Camlock → CV-1 along the
-    #    spine top → −X to the cap's X → up over IBC-2's cage top rail → +Yd over the tote top → down a flex
-    #    jumper into the 2in×1in bushing in the cap's corridor-side inflow port. ──
+    #    spine top (it rests on the spine's top edge — hold-down clips still to be chosen) → −X to the cap's X →
+    #    up over IBC-2's cage top rail → +Yd over the tote top → a HARD elbow down into the 2in×1in bushing in the
+    #    cap's corridor-side inflow port; the flex jumper sits on the horizontal run just after that elbow. ──
     x1z, ty = X1_TEE_Z, X1_TEE_Y
     (cx, cy, ctop), _ = ib.cap_ports(IBC_FAR_Y, ov.IBC_H_1000)
     p.append(draw.ruby_cylinder("X1 fill camlock (end wall)", ew - 60, ty, x1z, 26, 60, color=draw.C_STEEL, axis="x"))
@@ -1148,7 +1149,7 @@ def drains_ports(sump_on_skid=False):
     bz = ctop + CAP_BUSH_H
     pipe("X1 fill -> IBC-2 top cap", [(ew - 60, ty, x1z), (cx, ty, x1z), (cx, ty, X1_HI_Z), (cx, cy, X1_HI_Z), (cx, cy, bz)],
          draw.C_BLUE)
-    _flex_jumper(p, "X1 fill (IBC-2 cap)", (cx, cy, bz), (cx, cy, X1_HI_Z), draw.C_BLUE)
+    _flex_jumper(p, "X1 fill (IBC-2 cap)", (cx, cy, X1_HI_Z), (cx, ty, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
 
     # ── Blue EQUALIZATION: a low 1" cross-connect tying the BOTTOMS of the two Blue totes together
     #    so their levels equalize.  Straight across, near the sealed end. ──

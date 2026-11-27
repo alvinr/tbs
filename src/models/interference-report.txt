@@ -1,4 +1,4 @@
-routing-sources-sha: 23e5ef1dd08c
+routing-sources-sha: d3a912660538
 model=water  pipes=644 solids=828  interferences=1
   PIPE  Blue #1 -> P-01 suction flange             (Corridor plumbing)
     x  FRAME      Frame upright                           near (5200,1062,1374)

@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $446 | $563 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $3,933 | $4,391 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $7,152 | $8,507 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $7,159 | $8,514 |
 | 6. Electrical — power, circuits, wiring | $3,545 | $3,650 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,230 | $3,040 |
 | 10. Printmaking tools & consumables | $349 | $349 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$28,633** | **~$37,051** |
+| **TOTAL (base build + 50-print run)** | **~$28,640** | **~$37,058** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -376,20 +376,19 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Banjo V050FP ball valve 1/2" FNPT](https://www.grainger.com/product/803HZ1) (803HZ1) | 2 ea | Grainger | water | $48 |
 | [Banjo V100FP ball valve 1" FNPT](https://www.usplastic.com/catalog/item.aspx?itemid=30653) (30653) | 6 ea | US Plastic Corp | water | $297 |
 | [Bulkhead fitting 2" NPT (polypropylene)](https://www.usplastic.com/catalog/item.aspx?itemid=32200) (32200) | 3 ea | US Plastic Corp | water | $63 |
-| [IBC outlet adapter, Easy Seal 2in female NPS × 1in male NPT (CPP HMFN1020M027)](https://www.jmesales.com/easy-seal-2-in-female-nps-x-1-in-male-npt-ibc-adapter/) (CPPHMFN1020M027) | 5 ea | John M. Ellsworth Co. | water | $39 |
+| [IBC outlet adapter, 2in NPS female × ¾in NHR (garden hose) male, with gasket (Cary 26WN2H = CPP HMFNHR/7520M/027)](https://www.thecarycompany.com/2-female-nps-gasket-to-3-4-nhr-garden-hose-adapter) (26WN2H) | 2 ea | The Cary Company | water | $49 |
 | [IBC outlet cap, 2in NPS, PE with EPDM gasket + cable tie (Snyder GEM 34700795)](https://shop.snydernet.com/ibc-accessories/2-inch-nps-gem-cap-with-epdm-gasket-and-cable-tie-snyder-34700795.asp) (34700795) | 2 ea | Snyder Industries | water | $86 |
 | [pH sample tap (SV-01) — 1/2" PP ball valve + barb spout + branch tee](https://www.usplastic.com/catalog/item.aspx?itemid=36903) (36903) | 1 ea | US Plastic Corp | water | $19 |
 | [pH sample tap (SV-02) — 1/2" PP ball valve + barb spout + branch tee](https://www.usplastic.com/catalog/item.aspx?itemid=36903) (36903) | 1 ea | US Plastic Corp | water | $19 |
 | [Tapered vent plug for the ½in Blue-cap vent hole (McMaster 9277K33 high-temperature tapered plug)](https://www.mcmaster.com/9277K33/) (9277K33) | 1 10-pack | McMaster-Carr | water | $16 |
 | [½" PVC Sch-40 pipe (tap relocation)](https://www.homedepot.com/p/319692959) (30-05010HD) | 1 stick | Local fab | shelf | $5 |
-| **plumbing-fittings subtotal** | | | | **$1,528–$1,578** |
+| **plumbing-fittings subtotal** | | | | **$1,538–$1,588** |
 
 ### seals-gaskets
 
 | Item | Qty | Supplier | Systems | Est. cost |
 |------|-----|----------|---------|-----------|
 | [20mm EPDM gasket (per meter, closed-cell)](https://www.amazon.com/dp/B089GJQ96Z) (B089GJQ96Z) | 24 m | Amazon | panel | $27–$59 |
-| 2in NPS female IBC adapter seal gasket, PE | 3 ea | John M. Ellsworth Co. | water | $2 |
 | [Center-channel aluminum holder for 5/16in strip brush (×4 lines)](https://www.mcmaster.com/8813T42-8813T426/) (8813T426) | 4 8ft | McMaster-Carr | lightlock | $141 |
 | [Closed-cell EPDM foam gasket — axle-beam wall-penetration light-seals (×4)](https://www.mcmaster.com/8694K88/) (8694K88) | 1 25 ft roll | McMaster-Carr | lightlock | $29 |
 | [Drum-end light seal, base layer — 1/2in × 1in black closed-cell foam strip, adhesive back](https://www.mcmaster.com/93375K29/) (93375K29) | 1 10ft | McMaster-Carr | lightlock | $87 |
@@ -402,7 +401,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Silicone gasket strip](https://www.countrymax.com/aqueon-silicone-clear-aquarium-sealant-10oz-bottle/) (015952) | 1 ea | CountryMax (Aqueon) | tray | $17–$25 |
 | [Tight-seal nylon strip brush + aluminum holder (~4.7 m, top + bottom)](https://www.mcmaster.com/74405T12-74405T126/) (74405T12) | 1 lot | McMaster-Carr | door | $129 |
 | [Tight-seal strip brush, 5/16in backing, black nylon — running-gap light-seal wiper (×4 lines)](https://www.mcmaster.com/74405T12-74405T126/) (74405T126) | 4 8ft | McMaster-Carr | lightlock | $116 |
-| **seals-gaskets subtotal** | | | | **$819–$935** |
+| **seals-gaskets subtotal** | | | | **$816–$932** |
 
 ### stainless-sheet
 
@@ -565,18 +564,17 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | LED Profiles | 1 | electrical-distribution | $189 |
 | Harbor Freight | 2 | fasteners-hardware | $118–$176 |
 | Eagle Aluminum | 1 | aluminum | $152 |
+| The Cary Company | 3 | plumbing-fittings | $131 |
 | Super Bright LEDs | 2 | electrical-distribution | $122 |
 | Lenox Laser | 1 | optics | $60–$120 |
 | Snyder Industries | 1 | plumbing-fittings | $86 |
 | HitLights | 1 | electrical-distribution | $75–$85 |
-| The Cary Company | 2 | plumbing-fittings | $82 |
 | Uline | 1 | seals-gaskets | $40–$80 |
 | Pac-Nor Anodizing | 1 | adhesives-finishes | $40–$80 |
 | TAP Plastics | 1 | plastics-sheet | $30–$70 |
 | Fibergrate | 1 | adhesives-finishes | $40–$60 |
 | AutomationDirect | 1 | electrical-distribution | $52 |
 | McNichols | 1 | fasteners-hardware | $30–$50 |
-| John M. Ellsworth Co. | 2 | plumbing-fittings, seals-gaskets | $41 |
 | DripDepot | 3 | fasteners-hardware, plumbing-fittings | $37 |
 | Fresh Water Systems | 1 | water-equipment | $36 |
 | Ruland | 1 | fasteners-hardware | $28–$33 |

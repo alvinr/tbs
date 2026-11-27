@@ -197,10 +197,12 @@ isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" Banjo V050FP 
 **2-way** ball valves (Grainger 803HZ1).
 
 **Tote outlet shutoffs (BV-14, BV-15).** The totes are ordered with a 2" NPS male threaded bottom
-outlet and no factory valve. On the bottom tier each outlet takes a CPP Easy Seal 2" NPS female × 1" male NPT adapter (HMFN1020M027, PE gasket,
-no tape) and a 1" Banjo V100FP ball valve threaded straight onto it, whose far side takes the 1" hose
-barb of the tote's flex jumper. The
-outlets sit on the totes' walkway (−X) face, centered on the 1,000mm side. The top-tier outlets (IBC-1, IBC-2)
+outlet and no factory valve. The outlets sit on the totes' walkway (−X) face, centered on the 1,000mm side,
+at Z140 — under the film plane's bottom edge (Z160), where there is no room for a valve. On the bottom tier each
+outlet takes a 2" NPS female × ¾" garden-hose (NHR) male adapter with its own gasket (Cary 26WN2H, made by CPP as
+HMFNHR/7520M/027: Ø76 × 57mm overall, [drawing](https://www.thecarycompany.com/media/pdf/specs/26WN2H.pdf)), then a
+90° garden-hose swivel elbow that turns the line along the tote face, low under the film plane, into the corridor.
+The shutoff, a 1" Banjo V100FP ball valve, sits on that line in the corridor at hand height. The top-tier outlets (IBC-1, IBC-2)
 would sit inside the film plane's travel envelope, so they carry no line: each is closed by a 2" NPS cap
 (Snyder GEM 34700795, EPDM gasket, tethered).
 

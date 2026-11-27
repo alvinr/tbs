@@ -369,7 +369,7 @@ def draw_sheet1():
 
     # ═══ BROWN SYSTEM — buffer + recycled-spray pump ═══════════════════════════════
     tank(ax1, 160, 205, 35, 35, fc="#D7CCC8", ec=C_BROWN_IBC, lw=2, label="IBC-3", sublabel="264 gal (1000L)\nUSED BUFFER")
-    cap3 = vented_cap(ax1, 160, 222.5, C_BROWN)
+    cap3 = drilled_cap(ax1, 160, 222.5, C_BROWN)
 
     # IBC-3 inflow = DV-01 recycle ONLY, through the top cap's 2in NPT port (mixes in the tote)
     RET3_Y = 233
@@ -378,11 +378,23 @@ def draw_sheet1():
     pipe(ax1, 158, RET3_Y, 158, cap3, C_BROWN, style="--"); arrow_pipe(ax1, 158, cap3 + 4, 158, cap3 + 0.5, color=C_BROWN)
     ax1.text(IBC3_RISER + 3.5, 222, "RECYCLE IN\n(from DV-01)\nvia TOP CAP", ha="left", va="center", fontsize=5.2, color=C_BROWN, style="italic")
 
-    TAP_Y = 172.5
-    pipe(ax1, 160, 187.5, 160, TAP_Y, C_BROWN); ax1.plot([160], [TAP_Y], "o", ms=4.5, color=C_BROWN, zorder=6)
-    valve(ax1, 160, 183.5, color=C_BROWN)
-    ax1.text(156.25, 183.5, "BV-14", ha="right", va="center", fontsize=5.6, color=C_BROWN)
-    ax1.text(165.5, 179, "IBC-3 OUTLET\n→ P-02 + P-05", ha="left", va="center", fontsize=5.0, color=C_BROWN, style="italic")
+    # IBC-3 draw = a dip tube in the cap's second port (drilled vent) → BV-14 → shared tee → P-02 + P-05.
+    # The bottom outlet sits under the film plane, so it is capped and kept only as a maintenance clean-out.
+    TAP_Y, D3X, D3_HI = 172.5, 181, 228.5
+    pipe(ax1, 162, 222.5, 162, 190.5, C_BROWN, lw=1.4, style="--")
+    ax1.text(163.5, 191, "DIP\nTUBE", ha="left", va="bottom", fontsize=4.2, color=C_BROWN, style="italic")
+    pipe(ax1, 162, cap3, 162, D3_HI, C_BROWN)
+    pipe(ax1, 162, D3_HI, D3X, D3_HI, C_BROWN)
+    pipe(ax1, D3X, D3_HI, D3X, TAP_Y, C_BROWN)
+    pipe(ax1, D3X, TAP_Y, 160, TAP_Y, C_BROWN); ax1.plot([160], [TAP_Y], "o", ms=4.5, color=C_BROWN, zorder=6)
+    flex_conn(ax1, D3X, 216, color=C_BROWN, length=4)
+    valve(ax1, D3X, 203, color=C_BROWN)
+    ax1.text(D3X + 3, 203, "BV-14", ha="left", va="center", fontsize=4.6, color=C_BROWN)
+    arrow_pipe(ax1, D3X, 185, D3X, 180, color=C_BROWN)
+    pipe(ax1, 160, 187.5, 160, 185, C_PIPE_FITTING, lw=1.6)
+    ax1.plot([158.4, 161.6], [185, 185], color=C_PIPE_FITTING, lw=2.4, zorder=6)
+    ax1.text(160, 183, "CLEAN-OUT\nCAPPED", ha="center", va="top", fontsize=4.4, color=C_BROWN, style="italic")
+    ax1.text(165, 168.5, "→ P-02 + P-05", ha="left", va="center", fontsize=4.6, color=C_BROWN, style="italic")
 
     # P-02 recycled-spray leg: BV-03 → P-02 → ACC-02 → recycled-spray run → selector
     pipe(ax1, 160, TAP_Y, 160, 157.5 + VR, C_BROWN)
@@ -474,7 +486,7 @@ def draw_sheet1():
     ext_port(ax1, WD_X, 241.25, color=C_BLACK, label="X4")
     ax1.text(WD_X, 249.5, "EXT. DRAIN\n2\" NPT", ha="center", fontsize=5.5, color=C_BLACK, style="italic", va="bottom")
 
-    flex_conn(ax1, 160, 176.75, color=C_BROWN, length=5); flex_conn(ax1, IBC3_RISER, 215, color=C_BROWN)
+    flex_conn(ax1, IBC3_RISER, 215, color=C_BROWN)
     flex_conn(ax1, WRX, 180, color=C_BLACK)                                 # waste INFLOW flex — on the riser
     flex_conn(ax1, W_X, W_BOT - 9.75, color=C_BLACK, length=5)              # waste OUTLET flex — below BV-15
 
@@ -649,7 +661,7 @@ def draw_sheet2():
     ibc_plan(ax2, IBC_COL_X, IBC_FAR_Y, "#BBDEFB", C_BLUE_IBC,
              "IBC-2 BLUE / IBC-4 WASTE", "Top: Blue ~900L clean\nBottom: Waste")
     # Tote outlets: centered on each column's walkway (−X) face; top + bottom tier coincide in plan
-    for yd, tags, dy in ((BLUE_IBC_Y, "BV-14 (IBC-3); IBC-1 plugged", -220), (IBC_FAR_Y, "BV-15 (IBC-4); IBC-2 plugged", 160)):
+    for yd, tags, dy in ((BLUE_IBC_Y, "IBC-3 clean-out capped; IBC-1 plugged", -220), (IBC_FAR_Y, "BV-15 (IBC-4); IBC-2 plugged", 160)):
         oy = yd + IBC_D / 2
         ax2.add_patch(plt.Circle((IBC_COL_X, oy), 30, fc="white", ec=C_BLUE, lw=1.6, zorder=6))
         leader(ax2, IBC_COL_X - 30, oy, IBC_COL_X - 420, oy + dy,

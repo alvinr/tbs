@@ -56,9 +56,7 @@ def build_instrumented():
             q = tuple(float(c) for c in p)
             if not V or math.dist(q, V[-1]) > 1e-6:
                 V.append(q)
-        for i in range(1, len(V)):
-            if sum(abs(V[i][k] - V[i - 1][k]) > 0.5 for k in range(3)) > 1:
-                short.add(f"{name} @diagonal leg {i}")
+        diag = [i for i in range(1, len(V)) if sum(abs(V[i][k] - V[i - 1][k]) > 0.5 for k in range(3)) > 1]
         W = [V[0]]                                     # merge collinear points (no elbow there — as ruby_pipe_run does)
         for i in range(1, len(V) - 1):
             u = [V[i][k] - W[-1][k] for k in range(3)]
@@ -67,19 +65,22 @@ def build_instrumented():
             if cr > 1e-6 * (math.hypot(*u) * math.hypot(*w) + 1e-9) or sum(u[k] * w[k] for k in range(3)) < 0:
                 W.append(V[i])
         V = W + [V[-1]] if len(V) > 1 else V
-        for i in range(1, len(V) - 1):
-            a, b, c = V[i - 1], V[i], V[i + 1]
-            u = [b[k] - a[k] for k in range(3)]
-            w = [c[k] - b[k] for k in range(3)]
-            lu, lw = math.hypot(*u), math.hypot(*w)
-            th = math.acos(max(-1.0, min(1.0, sum(u[k] * w[k] for k in range(3)) / (lu * lw))))
-            if th < 1e-3:
-                continue
-            T = R * math.tan(th / 2.0)
-            need_in = T * (1 if i == 1 else 2)
-            need_out = T * (1 if i == len(V) - 2 else 2)
-            if lu < 0.98 * need_in or lw < 0.98 * need_out:
-                short.add(f"{name} @vertex {i}")
+
+        def turn(i):                                   # bend angle at interior vertex i (0 at the ends)
+            if i <= 0 or i >= len(V) - 1:
+                return 0.0
+            u = [V[i][k] - V[i - 1][k] for k in range(3)]
+            w = [V[i + 1][k] - V[i][k] for k in range(3)]
+            return math.acos(max(-1.0, min(1.0, sum(u[k] * w[k] for k in range(3)) / (math.hypot(*u) * math.hypot(*w)))))
+        Tn = [R * math.tan(turn(i) / 2.0) for i in range(len(V))]
+        # A diagonal leg is allowed only as a standard 45° offset: both of its ends turn exactly 45°.
+        for i in range(1, len(V)):
+            if sum(abs(V[i][k] - V[i - 1][k]) > 0.5 for k in range(3)) > 1:
+                if not (abs(math.degrees(turn(i - 1)) - 45) < 1 and abs(math.degrees(turn(i)) - 45) < 1):
+                    short.add(f"{name} @diagonal leg {i}")
+        for i in range(1, len(V)):                     # each leg must hold the elbows at both of its ends
+            if math.dist(V[i], V[i - 1]) < 0.98 * (Tn[i - 1] + Tn[i]):
+                short.add(f"{name} @vertex {i - 1 if Tn[i - 1] >= Tn[i] else i}")
         return orig(name, waypoints, r, color, alpha, elbow_r, n, seg, mute)
 
     d.ruby_pipe_run, d.ruby_pipe, d.ruby_box = wrap, wrap_pipe, wrap_box

@@ -702,7 +702,12 @@ CAP_DRILLED = ("IBC Blue #1", "IBC Blue #2")   # Blue caps vent through a drille
 # top) and DRAW (plane B, clear of the far frame top rail Yd1265 and the pump heads Yd≤1234).
 STN_FILL_YD, STN_DRAW_YD = X1_TEE_Y, 1250
 STN_X = {"draw IBC-1": 4740, "fill IBC-1": 4790, "fill IBC-2": 4840, "X1 drop": 4890, "draw IBC-2": 4940}
+# Each riser's Yd: the front fill riser (BV-16) is staggered onto the draw plane so, seen from the walkway, it sits
+# beside BV-17 rather than in front of it (and stands on a shorter block).
+STN_YD = {"draw IBC-1": STN_DRAW_YD, "fill IBC-1": STN_DRAW_YD, "fill IBC-2": STN_FILL_YD, "X1 drop": STN_FILL_YD,
+          "draw IBC-2": STN_DRAW_YD}
 STN_TEE_Z, STN_VALVE_Z = 1300, 1450
+STN_OFS_Z = STN_TEE_Z + 2 * RP + 10   # 1331 — the BV-16 riser's 45° offset starts here (clear of the tee elbow)
 X1_RISE_X = BACK_X + S + 26          # X1 steps up off the spine top just behind the rear frame top rail (X≤BACK_X+S)
 X1_OVER_Z = 2280 + RP + 10           # 2300.5 — crosses OVER that rail (top Z2280) to reach the station
 STN_CLIP_ZS = (1700, 2100)    # riser clips on the far-upper board, above the valves
@@ -909,7 +914,7 @@ def support_boards(sides=("far", "near", "near-upper", "far-upper")):
     # far-upper board: the Blue valve-station risers, each on its own plane's standoff
     if "far-upper" in sides:
         for lane, rx in STN_X.items():
-            ryd = STN_DRAW_YD if lane.startswith("draw") else STN_FILL_YD
+            ryd = STN_YD[lane]
             if lane.startswith("draw"):
                 continue                                   # draw risers land with the draw lines
             for cz in STN_CLIP_ZS:
@@ -1185,6 +1190,7 @@ def drains_ports(sump_on_skid=False):
     p.append(draw.ruby_cylinder("X1 fill camlock (end wall)", ew - 60, ty, x1z, 26, 60, color=draw.C_STEEL, axis="x"))
     p.append(check_valve("X1 one-way valve", X1_CV_X, ty, x1z, "x"))   # in-line, just after the camlock
     xd, x1r, x2r = STN_X["X1 drop"], STN_X["fill IBC-1"], STN_X["fill IBC-2"]
+    y1r = STN_YD["fill IBC-1"]
     (c1x, c1y, c1t), _ = ib.cap_ports(BLUE_IBC_Y, ov.IBC_H_1000)              # IBC-1 corridor-side port
     _, (c2x, c2y, c2t) = ib.cap_ports(IBC_FAR_Y, ov.IBC_H_1000)               # IBC-2 outer port
     for nm, cx, cy, ctop in (("IBC-1", c1x, c1y, c1t), ("IBC-2", c2x, c2y, c2t)):
@@ -1193,13 +1199,15 @@ def drains_ports(sump_on_skid=False):
     pipe("X1 fill -> IBC-1 top cap",
          [(ew - 60, ty, x1z), (X1_RISE_X, ty, x1z), (X1_RISE_X, ty, X1_OVER_Z), (xd, ty, X1_OVER_Z),
           (xd, ty, STN_TEE_Z), (x1r, ty, STN_TEE_Z),
-          (x1r, ty, X1_HI_Z), (x1r, c1y, X1_HI_Z), (c1x, c1y, X1_HI_Z), (c1x, c1y, c1t + CAP_BUSH_H)], draw.C_BLUE)
+          (x1r, ty, STN_OFS_Z), (x1r, y1r, STN_OFS_Z + (y1r - ty)),     # 45° offset onto the staggered Yd (two 45° elbows)
+          (x1r, y1r, X1_HI_Z), (x1r, c1y, X1_HI_Z), (c1x, c1y, X1_HI_Z), (c1x, c1y, c1t + CAP_BUSH_H)], draw.C_BLUE)
     p.append(tee("X1 fill tee", x2r, ty, STN_TEE_Z, run="x", branch="z+"))
     pipe("Fill tee -> IBC-2 top cap",
          [(x2r, ty, STN_TEE_Z), (x2r, ty, X1_HI_Z), (x2r, c2y, X1_HI_Z), (c2x, c2y, X1_HI_Z), (c2x, c2y, c2t + CAP_BUSH_H)],
          draw.C_BLUE)
-    p.append(ball_valve("BV-16 (IBC-1 fill)", x1r, ty, STN_VALVE_Z, "z", hdir="-y"))
-    p.append(ball_valve("BV-17 (IBC-2 fill)", x2r, ty, STN_VALVE_Z, "z", hdir="-y"))
+    # handles turned 45° toward the operator (−X−Yd diagonal), matching BV-01/02/03/07
+    p.append(ball_valve("BV-16 (IBC-1 fill)", x1r, y1r, STN_VALVE_Z, "z", hdir="-y", rot_deg=-45))
+    p.append(ball_valve("BV-17 (IBC-2 fill)", x2r, ty, STN_VALVE_Z, "z", hdir="-y", rot_deg=-45))
     _flex_jumper(p, "X1 fill (IBC-1 cap)", (c1x, c1y, X1_HI_Z), (x1r, c1y, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
     _flex_jumper(p, "X1 fill (IBC-2 cap)", (c2x, c2y, X1_HI_Z), (x2r, c2y, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
 

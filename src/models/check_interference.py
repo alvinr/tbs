@@ -33,7 +33,7 @@ physically wrong — the class that only ever surfaced when a render was eyeball
             a member edge — the BC-C/BC-W 3mm-edge class), FLOATING (pierces no structural member), and
             PROJECT (shank runs well past the grip — the "bolts projecting past the plates" class).
 """
-import sys, os, json
+import sys, os, json, re
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sketchup_client import send_ruby
@@ -111,6 +111,11 @@ def routing_sources_sha(root):
 PUMP_KEYS = ["P-01", "P-02", "P-03", "P-04", "P-05"]
 
 
+def _is_ply(n):
+    """Plywood part ('ply', 'plywood') — as a word, so 'supply' is not mistaken for a panel."""
+    return re.search(r"\bply", n) is not None
+
+
 def classify(name):
     n = name.lower()
     # SOLID obstacles a pipe must NOT pass through
@@ -144,9 +149,11 @@ def classify(name):
         return ("frame", None)
     if "grate" in n:                   # the walkway GRATE (a surface) — the sump drain may loop
         return ("grate", "sump")       # up THROUGH it and back down (key "sump" excludes the drain)
-    if "walkway near bracket" in n and "gusset" in n:
+    if ("walkway near bracket" in n or "cantilever near" in n) and "gusset" in n:
         return ("skip", None)          # the bracket gusset is a TRIANGLE — its low-outer corner is open
-                                       # (a pipe tucks under it against the tray rim); AABB would over-flag
+                                       # (a pipe tucks under it against the tray rim); AABB would over-flag.
+                                       # Cantilever Near N gussets: same triangle on the pinhole wall; the wall
+                                       # trunk (Yd69, Z48) sits 22.8mm off the hypotenuse, ~12mm clear.
     if any(k in n for k in ("rwk", "cantilever", "long beam", "end beam", "bearer", "upright clamp",
                             "saddle", "gusset", "fp support beam", "walkway near bracket", "walkway bracket")):
         return ("cantilever", None)
@@ -155,8 +162,8 @@ def classify(name):
                                        # exclusion is enforced by a synthetic box (see main)
     # PERMITTED penetrations / not obstacles (skip as obstacles)
     if any(k in n for k in ("ibc ", "tote", "pinhole wall", "floor", "ceiling", "end wall", "deck",
-                            "walkway", "panel", "backing", "ply", "spine", "context", "scale", "person",
-                            "depth ref", "label", " stripe")):
+                            "walkway", "panel", "backing", "spine", "context", "scale", "person",
+                            "depth ref", "label", " stripe")) or _is_ply(n):
         return ("skip", None)          # ' stripe' = the mixed-line color sleeves on a pipe, not a pipe
     # PIPE (a pipe run segment, elbow, or fitting on a line) — arrow-named runs incl. the unicode '→'
     if (" ->" in name or " →" in name or any(k in n for k in (" entry", "pickup", "suction", "equaliz", " tap ",
@@ -272,7 +279,7 @@ def is_junction(name):
     n = name.lower()
     # a structural cross-MEMBER / panel / plate is NOT a pipe cross fitting — don't let " cross",
     # etc. match it, or real crossings near it get wrongly excused as "meeting at a junction".
-    if any(k in n for k in ("member", "panel", "ply", "board", "plate", "backing", "lip")):
+    if any(k in n for k in ("member", "panel", "board", "plate", "backing", "lip")) or _is_ply(n):
         return False
     return any(k in n for k in JUNCTION_KEYS)
 
@@ -526,13 +533,13 @@ def solids_pass(data, min_overlap_mm=2.0, min_vol_mm3=1000.0):
 # Surfaces a pipe is drilled THROUGH (a hole + collar should show); the pipe reads as fused into the
 # slab when it just interpenetrates.  A pipe that ENDS at / stops short of a face butts cleanly — only
 # a pipe crossing the FULL thickness and emerging the far side is the no-seam defect.
-_SURFACE_KEYS = ("panel", "ply", " wall", "plate", "deck", "backing", "grate", "floor", "ceiling",
+_SURFACE_KEYS = ("panel", " wall", "plate", "deck", "backing", "grate", "floor", "ceiling",
                  "bulkhead", "baffle", "board")
 
 
 def is_surface(name):
     n = name.lower()
-    return any(k in n for k in _SURFACE_KEYS) and not is_fastener(name)
+    return (any(k in n for k in _SURFACE_KEYS) or _is_ply(n)) and not is_fastener(name)
 
 
 # SANCTIONED pipe-through-surface penetrations — NOT readability defects.  --pipes tests the surface's
@@ -903,13 +910,55 @@ def main():
             if key not in worst or gap < worst[key][0]:
                 worst[key] = (gap, tuple(round(x) for x in mid), round(d), round(clear))
 
+    corners = butt_corners(pipes, junctions)
+
     print(f"pipe-on-pipe crossings={len(worst)}")
     for key in sorted(worst, key=lambda k: worst[k][0]):
         gap, mid, d, clear = worst[key]
         print(f"  PIPE  {key[0]:44.44s}")
         print(f"    x  PIPE  {key[1]:44.44s}  cross ({mid[0]},{mid[1]},{mid[2]})  centerline {d}mm < {clear}mm")
+    print(f"pipe butt corners (missing elbow)={len(corners)}")
+    for na, nb, pt in corners:
+        print(f"  PIPE  {na:44.44s}")
+        print(f"    +  PIPE  {nb:44.44s}  corner ({pt[0]},{pt[1]},{pt[2]})  no elbow/fitting")
     plate_hits = subplate_pass(data)
-    return 1 if (hits or worst or plate_hits) else 0
+    return 1 if (hits or worst or corners or plate_hits) else 0
+
+
+def butt_corners(pipes, junctions, tol=1.5):
+    """Two STRAIGHT pipe pieces that meet end-to-end at an angle with no elbow or fitting at the corner — a
+    butt corner (two runs handed off at a turn). ruby_pipe_run sweeps an elbow at every turn inside one run,
+    so this only happens where one run ends and another begins at a corner."""
+    segs = []
+    for g in pipes:
+        if "jumper" in g["n"].lower():
+            continue
+        if g["n"].lower().endswith(" elbow"):
+            continue
+        dims = [g["mx"][k] - g["mn"][k] for k in range(3)]
+        o = sorted(range(3), key=lambda k: dims[k])
+        if dims[o[2]] < dims[o[1]] + 3:           # no clear long axis (an elbow/fitting body)
+            continue
+        ax = o[2]
+        mid = [(g["mn"][k] + g["mx"][k]) / 2 for k in range(3)]
+        A = list(mid); B = list(mid); A[ax] = g["mn"][ax]; B[ax] = g["mx"][ax]
+        r = ("seg", tuple(A), tuple(B))
+        segs.append((g, r, ax))
+    hits = []
+    for i in range(len(segs)):
+        gA, rA, axA = segs[i]
+        for j in range(i + 1, len(segs)):
+            gB, rB, axB = segs[j]
+            if axA == axB:
+                continue
+            for ea in (rA[1], rA[2]):
+                for eb in (rB[1], rB[2]):
+                    if _len(_sub(ea, eb)) > tol:
+                        continue
+                    if any(_pt_near_box(ea, J, 5.0) for J in junctions):
+                        continue
+                    hits.append((gA["n"], gB["n"], tuple(round(x) for x in ea)))
+    return hits
 
 
 def subplate_pass(data, tol=1.0):

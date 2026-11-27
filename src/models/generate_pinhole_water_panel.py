@@ -399,9 +399,11 @@ def tap01_supply():
     # the outside-rim strip, where the wall trunk continues.  (Moved from lane 2 → lane 1: the middle two lanes
     # swapped so the blue TAP-01 trunk and the brown tray-sump alternate, and the blue/brown no longer cross.)
     p.append(draw.ruby_pipe_run("Blue trunk: corridor -> ribbon -> outside-rim strip",
-        cp.ribbon_run(1, (cp.BLUE_TRUNK_HANDOFF_X, cp.GAP_CORR_Y, cp.RIBBON_Z), (cp.BLUE_TRUNK_LANE_X, yd, fz), up_yd=cp.RIBBON_YD_DOWN, lane_x=cp.BLUE_TRUNK_LANE_X), pr, color=draw.C_BLUE))  # FLUSH entry; nudged +X toward the brown lane (lane_x) — STRAIGHT back (no U)
-    p.append(draw.ruby_cylinder("Blue Supply Trunk (1/2in HDPE)",   # trunk ends at the ribbon lane (clear of the saddle gusset)
-        ov.TAP_X, yd, fz, pr, cp.BLUE_TRUNK_LANE_X - ov.TAP_X, color=draw.C_BLUE, axis="x"))
+        [(cp.BLUE_TRUNK_HANDOFF_X, cp.GAP_CORR_Y, cp.BLUE_TRUNK_HANDOFF_Z)] +   # picks up the corridor trunk's drop so the corner gets its elbow
+        cp.ribbon_run(1, (cp.BLUE_TRUNK_HANDOFF_X, cp.GAP_CORR_Y, cp.RIBBON_Z), (cp.BLUE_TRUNK_LANE_X, yd, fz), up_yd=cp.RIBBON_YD_DOWN, lane_x=cp.BLUE_TRUNK_LANE_X)
+        + [(cp.BLUE_TRUNK_LANE_X - 50, yd, fz)], pr, color=draw.C_BLUE))   # hands off 50mm along the wall leg so the corner gets its elbow  # FLUSH entry; nudged +X toward the brown lane (lane_x) — STRAIGHT back (no U)
+    p.append(draw.ruby_pipe_run("Blue Supply Trunk (1/2in HDPE)",   # along the wall from the ribbon, elbow up into TAP-01
+        [(cp.BLUE_TRUNK_LANE_X - 50, yd, fz), (ov.TAP_X, yd, fz), (ov.TAP_X, yd, fz + 50)], pr, color=draw.C_BLUE))
     # BV-05 3W SELECTOR (fresh ↔ recycled → spray bar) — relocated FORWARD (Yd) + UP (Z) onto a bracket off
     # the pinhole wall, close to the spray-bar pole-top feed (2420,633,1303) so the delivery coil is short.
     #   run = fresh (−Yd, up from the trunk) ↔ spray (+Yd, to the coil); branch = recycled IN (+X, from ACC-02).
@@ -427,7 +429,7 @@ def tap01_supply():
          (2420, 633, 1303)], r=7, color=draw.C_PIPE_FRESH, color2=draw.C_PIPE_RECYCLE))    # MIXED stripe — UP alongside the pole to the pole-top feed
     # TAP-01 chem branch (3/4in) up over the shelf + BV-04 isolation (overview path)
     p.append(draw.ruby_pipe_run("TAP-01 Branch (3/4in)",
-        [(ov.TAP_X, yd, fz), (ov.TAP_X, yd, ov.SHELF_STOW_TOP_Z),
+        [(ov.TAP_X, yd, fz + 50), (ov.TAP_X, yd, ov.SHELF_STOW_TOP_Z),
          (ov.TAP_X, yd + 100, ov.SHELF_STOW_TOP_Z), (ov.TAP_X, yd + 100, ov.TAP_Z)], tr, color=draw.C_BLUE))
     p.append(cp.ball_valve("BV-04 (chem tap isolation)", ov.TAP_X, yd, 1010, "z"))
     # WALL-STANDOFF P-clips — the blue supply trunk + the TAP-01/BV-05 risers run below the ply panel

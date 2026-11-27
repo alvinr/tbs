@@ -74,6 +74,7 @@ RIBBON_BEAM_X  = (ov.RWK_X_R - 40, ov.RWK_X_R)  # 4589-4629 — outer long beam 
 RIBBON_SLOT_X  = ov.PROC_TRAY_X_R + 12          # 4641 — drop lane in the tray-edge↔upright gap (X4629-4654,
 #   clear Z16-150), PAST the carriage travel (X≤4599); each corridor exit drops here, never over the tray.
 BLUE_TRUNK_HANDOFF_X = RIBBON_SLOT_X + 50        # 4691 — 50mm +X of the slot so the drop clears the X4 pickup (X4637); PAST the tray
+BLUE_TRUNK_HANDOFF_Z = RIBBON_Z + 50            # the corridor trunk hands off 50mm above the ribbon; the ribbon run carries the elbow
 #   edge (4629), like every other ribbon line (never over the open basin; was 4616, which dropped ~13mm
 #   inside the tray footprint).  The drop is at the corridor Yd (GAP_CORR_Y), clear of the film-plane bottom
 #   rail (low Yd).  ribbon_run(1) picks up here.
@@ -1128,7 +1129,7 @@ def plumbing(part="all", sump_on_skid=False):
     pipe("Blue supply trunk -> spray bar / TAP-01 (off-panel)",
          [acc_out(), (PXC, CTR_Y - ACC_R - 50, ACC_PZ), (PXC, CTR_Y - ACC_R - 50, trz),
           (PXC, GAP_CORR_Y, trz), (BLUE_TRUNK_HANDOFF_X, GAP_CORR_Y, trz),
-          (BLUE_TRUNK_HANDOFF_X, GAP_CORR_Y, RIBBON_Z)], draw.C_BLUE)   # drop to the FLUSH ribbon Z — blue runs straight back (the brown P-02 ducks under it)
+          (BLUE_TRUNK_HANDOFF_X, GAP_CORR_Y, BLUE_TRUNK_HANDOFF_Z)], draw.C_BLUE)   # drop to the FLUSH ribbon Z — blue runs straight back (the brown P-02 ducks under it)
     # Frame P-clip on the Blue trunk's vertical drop (X=BLUE_TRUNK_HANDOFF_X, Yd=GAP_CORR_Y), clamped to the
     # front-near frame upright on a short standoff off its +Yd face, above the X4 pickup.  Strap thin-Z (⊥ the drop).
     p.append(clip_on_block("Blue trunk frame P-clip", BLUE_TRUNK_HANDOFF_X, X4_OUT_Z + RP + 3 + 12, YD_NEAR + S, GAP_CORR_Y,

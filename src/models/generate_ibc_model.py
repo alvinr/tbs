@@ -226,11 +226,14 @@ def _cage(nm, yd, z0, alpha):
 OUTLET_FACE_X = IBC_COL_X + 6     # outlet valve face — inside the cage/pallet vertical face
 
 
-def outlet_adapters():
+def outlet_adapters(plugged=()):
     """Uline H-12034 adapter on each tote's outlet valve: the 2in coarse-thread coupling on the valve face,
-    then the 3/4in male garden-hose stub toward the walkway."""
+    then the 3/4in male garden-hose stub toward the walkway. Totes in `plugged` (the Blue top tier, which
+    fill and draw through their caps) carry no outlet fitting — their outlet is plugged."""
     parts = []
     for nm, yd, z0, _ in TOTES:
+        if nm in plugged:
+            continue
         yc, zc = yd + IBC_D / 2, z0 + IBC_VALVE_Z
         x_nut = OUTLET_FACE_X - IBC_OUTLET_ADAPTER_NUT_L
         parts.append(draw.ruby_cylinder(f"{nm} outlet adapter coupling (Uline H-12034)", x_nut, yc, zc,

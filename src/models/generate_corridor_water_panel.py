@@ -433,7 +433,7 @@ X4_OUT_TIP_X = ib.OUTLET_FACE_X - IBC_OUTLET_ADAPTER_L                 # 4629 �
 X4_LANE_X    = X4_OUT_TIP_X - 11                                       # 4618 — elbow CL / face-lane X
 X4_CROSS_YD  = 1134                                                    # corridor-entry lane
 X4_WRAP_Z       = 1700   # X4 pickup turns off the spine riser here, −X through panel + shirt in the pump gap (z1520–1740), below BV-07
-BVY_REAR = YD_NEAR + S + CLIP_SHIM + RP  # 1125.3 — Blue #1 return/behind-panel lane, clipped to the rear-near frame upright
+BVY_REAR = YD_NEAR + S + CLIP_SHIM + RP  # 1125.3 — Blue draw line's step-off lane above BV-01
 CDK    = "#3A3A42"                       # dark fittings / motor cans
 DVB    = 46                              # diverter body cube
 DVL    = 10                              # diverter port socket length — real 1/2" socket 3-way ball valve
@@ -694,14 +694,14 @@ X1_CV_X  = ov.C_LEN - 200              # X1 in-line check valve, just after the 
 X1_TEE_Y = SPINE_FACE_NEAR + EQT / 2   # 1215 — centered on the spine, so the run rides its top edge
 X1_HI_Z  = IBC_H_STK_1000 + RP + 15  # 2345.5 — the X1 run crosses IBC-2's cage top rail 15mm clear (ceiling 2388)
 CAP_BUSH_H = 12                        # 2in×1in bushing proud of the cap port (mm) — PLACEHOLDER
-CAP_FITTED = ("IBC Blue #1", "IBC Brown (developer)", "IBC Waste")          # totes whose cap inflow port carries a line fitting (no plug drawn)
-CAP_FITTED_OUT = ("IBC Blue #2",)       # totes whose OUTER cap port carries a line (IBC-2's fill)
+CAP_FITTED = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)", "IBC Waste")          # totes whose cap inflow port carries a line fitting (no plug drawn)
+CAP_FITTED_OUT = ("IBC Blue #1", "IBC Blue #2")   # totes whose OUTER cap port carries a line (IBC-1 draw, IBC-2 fill)
 CAP_DRILLED = ("IBC Blue #1", "IBC Blue #2")   # Blue caps vent through a drilled hole: both ports carry lines
 # Blue VALVE STATION at the corridor front (X4740–4940, far half), valves at hand height from the walkway.
 # Two Yd planes so valve bodies clear the neighbouring plane's pipes: FILL (plane A, the X1 lane on the spine
 # top) and DRAW (plane B, clear of the far frame top rail Yd1265 and the pump heads Yd≤1234).
 STN_FILL_YD, STN_DRAW_YD = X1_TEE_Y, 1250
-STN_X = {"draw IBC-1": 4740, "fill IBC-1": 4790, "fill IBC-2": 4840, "X1 drop": 4890, "draw IBC-2": 4940}
+STN_X = {"draw IBC-1": 4748, "fill IBC-1": 4790, "fill IBC-2": 4840, "X1 drop": 4890, "draw IBC-2": 4940}
 # Each riser's Yd: the front fill riser (BV-16) is staggered onto the draw plane so, seen from the walkway, it sits
 # beside BV-17 rather than in front of it (and stands on a shorter block).
 STN_YD = {"draw IBC-1": STN_DRAW_YD, "fill IBC-1": STN_DRAW_YD, "fill IBC-2": STN_FILL_YD, "X1 drop": STN_FILL_YD,
@@ -711,7 +711,12 @@ STN_OFS_Z = STN_TEE_Z + 2 * RP + 10   # 1331 — the BV-16 riser's 45° offset s
 X1_RISE_X = BACK_X + S + 26          # X1 steps up off the spine top just behind the rear frame top rail (X≤BACK_X+S)
 X1_OVER_Z = 2280 + RP + 10           # 2300.5 — crosses OVER that rail (top Z2280) to reach the station
 STN_CLIP_ZS = (1700, 2100)    # riser clips on the far-upper board, above the valves
-STN_VALVE_CLIP_ZS = (STN_VALVE_Z - 50, STN_VALVE_Z + 50)   # a clip straddling each BV (below + above its body)
+# Valve heights: the fill pair at STN_VALVE_Z; BV-12 higher (clear of BV-16's clips); BV-13 between the P-05 and
+# P-03 bodies (at Z1450 its body would graze P-05's side).
+STN_VALVE_ZS = {"fill IBC-1": STN_VALVE_Z, "fill IBC-2": STN_VALVE_Z, "draw IBC-1": 1550, "draw IBC-2": 1620}
+STN_DRAW_TEE_X = FRONT_X + 221     # 4875 — the draw tee sits right over BV-01's riser (its line rises straight into it)
+STN_DRAW_TEE_Z = STN_TEE_Z - 45     # 1255 — below the fill tee so the two tee bodies clear
+DIP_FOOT_Z = IBC_H_1000 + ov.IBC_PALLET_H + 30   # dip-tube foot, 30mm above the Blue bottle floor — design choice
 SB_FAR_UP_Z = (1310, 2200)    # UPPER far board — backs the Blue valve-station risers; starts above the IBC-2 pallet top (Z1310) so its lower bracket clears it
 
 # Shared SURFACE perimeter lane for the two pipes that can't pass under the IBC tote / walkway grate
@@ -854,8 +859,7 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
 # Drilled clearance holes through the corridor ply (module-level so the cut sheet counts them).
 HOLE_R_PIPE, HOLE_R_CABLE = RP + 3, 7
 RPH, CBH = HOLE_R_PIPE, HOLE_R_CABLE
-SHIRT_HOLES = [(BVY_REAR, 1210, RPH),    # Blue #1 -> P-01 suction entry
-               (COL_R, 1502, RPH),    # P-05 -> X3 end-wall port
+SHIRT_HOLES = [(COL_R, 1502, RPH),    # P-05 -> X3 end-wall port
                (SPINE_RISER_YD, 1700, RPH),    # X4 Waste (P-03) pickup
                (CTR_Y, 1030, CBH),   # Cct-C branch -> P-02 (power cable)
                (DSW_LINE_YD["P-05"], DSW_PANEL_Z["P-05"], CBH),   # Cct-C line -> S-05
@@ -864,7 +868,6 @@ SHIRT_HOLES = [(BVY_REAR, 1210, RPH),    # Blue #1 -> P-01 suction entry
 REAR_HOLES = [(DV01_WASTE_YD, 235, RPH),      # DV-01 -> IBC-4 merge
               (X4_CROSS_YD, X4_OUT_Z, RPH),   # X4 Waste (P-03) pickup from the IBC-4 outlet
               (ov.RWK_RIBBON_NOTCH_YDS[2], WASTE_PANEL_Z, RPH),   # DV-02 waste -> IBC-4
-              (BVY_REAR, 1210, RPH),     # Blue #1 -> P-01 suction entry
               (COL_R, 1502, RPH),     # P-05 -> X3 end-wall port
               (COL_R, 1902, RPH),     # P-03 -> X4 end-wall port
               (DSW_LINE_YD["P-05"], DSW_PANEL_Z["P-05"], CBH),   # Cct-C line -> S-05
@@ -916,9 +919,9 @@ def support_boards(sides=("far", "near", "near-upper", "far-upper")):
     if "far-upper" in sides:
         for lane, rx in STN_X.items():
             ryd = STN_YD[lane]
-            if lane.startswith("draw"):
-                continue                                   # draw risers land with the draw lines
-            for cz in STN_CLIP_ZS + (STN_VALVE_CLIP_ZS if lane != "X1 drop" else ()):
+            vz = STN_VALVE_ZS.get(lane)
+            zs = (vz - 50, vz + 50) if vz else ()
+            for cz in zs + tuple(z for z in STN_CLIP_ZS if not vz or abs(z - vz) > 100):
                 p.append(clip_on_block(f"Station riser P-clip ({lane})", rx, cz, YD_FAR - EQT, ryd, True))
     # near-upper board also backs two HORIZONTALS: P-05-inlet brown (Z1300) + P-03 grey (Z1902)
     if "near-upper" in sides:
@@ -1011,7 +1014,6 @@ def plumbing(part="all", sump_on_skid=False):
     #   bottle (z168–1148): above the P-04 suction approach (tops at z1102) and below the bottle top.
     #   (The old 1276 sat 128mm ABOVE the brown tote, at the Blue #1 pallet level — looked like the blue IBC.)
     wz  = MERGE4[2]                                       # 1230 — Waste merge level
-    blz = ov.IBC_H_1000 + ov.IBC_PALLET_H + 64           # 1400 — Blue near top
 
     # P-04 SUCTION ← processing-tray SUMP (near-right corner).  COMPROMISE: this run can't pass under
     # the IBC tote (it sits on its pallet on the floor — no room under it) and there isn't room under
@@ -1101,42 +1103,40 @@ def plumbing(part="all", sump_on_skid=False):
     _cap_inflow(p, "Waste merge -> IBC-4 top cap", WASTE_IBC_Y,
                 [MERGE4, (xe4, MERGE4[1], wz), (xe4, MERGE4[1], STACK_IN_Z)], draw.C_PIPE_WASTE)   # no CV-4 — P-02/P-04 have integral check valves
 
-    # BLUE #1 → P-01 suction: P-01 IN → front Yd-jog onto its back-lane → penetrate the panel →
-    # vertical riser BEHIND the panel (clear of the pump-port stack) → back to the front → near tote.
-    # IN approached convention-style (P-04 reference): −Yd stub straight out of the IN port, around
-    # the front of the body, up the threading lane (between body Yd1131+ and the near upright Yd≤1096)
-    # behind the panel, to the tote.
+    # BLUE DRAW: a dip tube in each Blue cap (IBC-1 outer port, IBC-2 corridor-side port) → hard elbow → flex
+    #    jumper on the +X run → over the cage rail at X1_HI_Z → along Yd to the corridor-front valve station →
+    #    down the draw plane through BV-12 (IBC-1) / BV-13 (IBC-2) → draw tee (Z STN_TEE_Z) → down to BV-01 → P-01.
+    #    With both BVs open the fuller tote supplies more, so the pair levels while P-01 runs.
     z01 = _piz("P-01")
-    # BV-01 must be reachable from the −X WALKWAY, so the suction LOOPS forward to a short vertical section in
-    # the corridor front (bvx) — BV-01 at reach height, handle to the walkway — then turns +X BACK through the
-    # shirt + panel (round holes) and rises BEHIND the panel, OFF the operator's front zone, before jogging −Yd
-    # into Blue #1.  Relocating the tall riser to the rear declutters the front for access to the brown valves.
-    bvx, bvy = FRONT_X + 221, SB_RISER_YD_NEAR   # 4875 / 1077 — FRONT vertical ON the near board face (BV-01 + clamps); handle now swings into the corridor
-    bvy_rear = BVY_REAR                           # return/behind-panel lane, one clip block off the rear-near frame upright
-    beh_x = 5200                                 # behind-panel riser X — flange (r36) clears the near upright (x≤5154)
-    #   and the riser/flange sit on the Yd1113/1038 lanes, −Yd-separated from the X4 waste riser's Yd1196 lane
-    loopz = 1210                                 # loop top — above BV-01 (z1000) AND the rear-panel bracket (z≤1178),
-    #   in the P-04↔P-05 gap; where the line turns +X to the rear
-    turnz = 1025                                 # 90° turn off the board face just above the top clamp (z1000) and BELOW the
-    #   brown P-02-suction horizontal (z1098): the front vertical leaves Yd1077 here so it never crosses the brown
-    _side_entry(p, "Blue #1 -> P-01 suction",   # flooded suction + P-01's integral check → no foot valve (check=False)
-                [pin("P-01"), (PXC, PORT_TURN_YD_IN, z01), (bvx, PORT_TURN_YD_IN, z01), (bvx, bvy, z01),
-                 (bvx, bvy, turnz),                          # UP the FRONT vertical to just above the top clamp (BV-01 + clamps below)
-                 (bvx, bvy_rear, turnz),                     # 90° turn +Yd into the corridor, BELOW the brown P-02-suction horizontal — clears the crossing
-                 (bvx, bvy_rear, loopz),                     # rise to the loop top at the return lane (clear of the brown)
-                 (beh_x, bvy_rear, loopz),                   # +X BACK through the shirt + panel (round holes), −Yd of the pumps
-                 (beh_x, bvy_rear, blz)],                    # UP the BEHIND-panel riser to the tote-entry height
-                beh_x, YD_NEAR, blz, -1, draw.C_BLUE, check=False, drop=-50)   # then −Yd into Blue #1 + 50mm dip tube
+    bvx, bvy = FRONT_X + 221, SB_RISER_YD_NEAR   # 4875 / 1077 — FRONT vertical ON the near board face (BV-01 + clamps)
+    bvy_rear = BVY_REAR                          # the line steps +Yd off the board here, below the brown P-02-suction horizontal
+    loopz = 1210                                 # then crosses +Yd to the draw plane, above the P-02 suction and below the tee
+    turnz = 1025                                 # 90° turn off the board face just above the top clamp (z1000)
+    pipe("Draw tee -> P-01 suction",
+         [pin("P-01"), (PXC, PORT_TURN_YD_IN, z01), (bvx, PORT_TURN_YD_IN, z01), (bvx, bvy, z01),
+          (bvx, bvy, turnz), (bvx, bvy_rear, turnz), (bvx, bvy_rear, loopz),
+          (bvx, STN_DRAW_YD, loopz), (bvx, STN_DRAW_YD, STN_DRAW_TEE_Z)], draw.C_BLUE)
+    p.append(tee("Blue draw tee", STN_DRAW_TEE_X, STN_DRAW_YD, STN_DRAW_TEE_Z, run="x", branch="z-"))
+    (_, _, _), (d1x, d1y, d1t) = ib.cap_ports(BLUE_IBC_Y, ov.IBC_H_1000)      # IBC-1 outer port
+    (d2x, d2y, d2t), _ = ib.cap_ports(IBC_FAR_Y, ov.IBC_H_1000)               # IBC-2 corridor-side port
+    for nm, tag, lane, cx, cy, ctop in (("IBC-1", "BV-12", "draw IBC-1", d1x, d1y, d1t),
+                                         ("IBC-2", "BV-13", "draw IBC-2", d2x, d2y, d2t)):
+        rx = STN_X[lane]
+        p.append(draw.ruby_cylinder(f"{nm} cap draw bushing (2in MNPT x 1in FNPT)", cx, cy, ctop,
+                                    IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
+        pipe(f"{nm} dip tube -> draw tee",
+             [(cx, cy, DIP_FOOT_Z), (cx, cy, X1_HI_Z), (rx, cy, X1_HI_Z), (rx, STN_DRAW_YD, X1_HI_Z),
+              (rx, STN_DRAW_YD, STN_DRAW_TEE_Z), (STN_DRAW_TEE_X, STN_DRAW_YD, STN_DRAW_TEE_Z)], draw.C_BLUE)
+        _flex_jumper(p, f"{nm} draw (cap)", (cx, cy, X1_HI_Z), (rx, cy, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
+        # BV-12's handle turns 45° toward the operator like the fill pair; BV-13's points straight at the walkway
+        # (−X) — turned 45° it would hit the X1 drop.
+        p.append(ball_valve(f"{tag} ({nm} draw)", rx, STN_DRAW_YD, STN_VALVE_ZS[lane], "z",
+                            hdir="-y" if tag == "BV-12" else "-x", rot_deg=-45 if tag == "BV-12" else 0))
     port_jumper(p, "P-01 suction jumper", [pin("P-01"), (PXC, PORT_TURN_YD_IN, z01), (bvx, PORT_TURN_YD_IN, z01), (bvx, bvy, turnz)])
-    p.append(ball_valve("BV-01 (P-01 suction)", bvx, bvy, 950, "z", hdir="-x", rot_deg=-45))   # on the near-board riser; dropped 50mm; whole valve rotated 45° CW so the handle swings into the IBC corridor
-    # P-clips on the P-01 suction riser (now pushed onto the near board) — straddle BV-01 (z928-972),
-    # one below + one above, since the valve body sits across the shared near-board clamp rows
+    p.append(ball_valve("BV-01 (P-01 suction)", bvx, bvy, 950, "z", hdir="-x", rot_deg=-45))   # on the near-board riser; whole valve rotated 45° CW so the handle swings into the IBC corridor
+    # P-clips on the P-01 suction riser (on the near board) — straddle BV-01 (z928-972), one below + one above
     for _cz in (850, 1000):
         p.append(clip_on_block("Riser P-clip (near)", bvx, _cz, YD_NEAR + EQT, bvy, True, flush_ok=SB_FLUSH_OK))
-    # Frame P-clip on the behind-panel loop-back (+X run at z=loopz, Yd=bvy_rear): clamp it to the
-    # rear-near frame upright (X=BACK_X, Yd=YD_NEAR) just behind the panel — a positive support on the
-    # steel frame beyond the panel penetration.  Strap thin-X (⊥ the run), standoff off the upright +Yd face.
-    p.append(clip_on_block("Blue suction frame P-clip", BACK_X + S / 2, loopz, YD_NEAR + S, bvy_rear, False))
     # Blue supply IN LINE through ACC-01 (like a filter in the chain): P-01 OUT → ACC IN (+Yd),
     # ACC OUT (−Yd) → trunk out the mouth to the spray bar.
     # The ACC-IN elbow goes OUT HORIZONTALLY (+Yd into the aisle, clear of the P-01 head below) before

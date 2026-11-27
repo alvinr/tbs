@@ -1295,8 +1295,6 @@ def spine_view(side):
         on_b = "discharge" in nm or nm.startswith("DV-01 recycle")
         if a[0] < 4600 or on_b != (_NEAR == '+Yd') or "equalization" in nm or "X1 fill" in nm:
             continue
-        if nm.startswith("Blue #1"):         # follows its riser's display offset (run3d shift, View A)
-            a, b = (a[0] - 35, a[1], a[2]), (b[0] - 35, b[1], b[2])
         if abs(a[0] - b[0]) < 1 and abs(a[2] - b[2]) < 1:
             axb.add_patch(mpatches.Circle((a[0], a[2]), POD / 2 + 6, facecolor="none", edgecolor="#E0A800",
                                           lw=1.8, zorder=15))
@@ -1325,12 +1323,10 @@ def spine_view(side):
         ent = run3d("Waste merge -> IBC-4 top cap", C_WASTEB, zorder=11)
         ex, ez = ent[0][0][-1], ent[0][1][-1]
         note(ex + 20, ez - 60, "→ IBC-4 top cap (+Yd in under\nthe cage rail, flex jumper)", C_WASTEB, va="top", fs=4.4)
-        # P-01 suction: IN → −X → up past BV-01 → +X behind the panel → up → −Yd into Blue #1 (IBC-1)
-        bxt = W["runs"]["Blue #1 -> P-01 suction entry"][-1][0]
-        p1 = run3d("Blue #1 -> P-01 suction entry", C_BLUEB, zorder=10, shift={round(bxt): bxt - 35})
-        bx, bz = p1[-1][0][-1], p1[-1][1][-1]
-        endon(bx, bz, C_BLUEB, toward=True)
-        note(bx + 20, bz + 10, f"from Blue #1 (IBC-1) — behind-panel suction\nriser (true X{bxt:.0f}, drawn 35mm −X\nclear of the X4 riser)", C_BLUEB, va="bottom")
+        # P-01 suction: IN → −X → up through BV-01 → +Yd to the draw plane → the Blue draw tee at the valve station
+        run3d("Draw tee -> P-01 suction", C_BLUEB, zorder=10)
+        note(cwp.STN_DRAW_TEE_X + 15, cwp.STN_DRAW_TEE_Z - 25, "BLUE DRAW TEE\n(BV-12 / BV-13 above)",
+             C_BLUEB, ha="left", va="center", fs=4.4)
         # IBC-3 shared bottom tap (tee along X) → P-02 (−X) / P-05 (+X) suctions
         tx3, _, tz3 = cwp.BROWN_TAP
         run3d("IBC-3 (Brown) bottom tap (shared P-02/P-05)", C_BROWNB, zorder=10)

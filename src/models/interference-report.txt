@@ -1,10 +1,8 @@
-routing-sources-sha: d3a912660538
+routing-sources-sha: 435712e81229
 model=water  pipes=644 solids=828  interferences=1
   PIPE  Blue #1 -> P-01 suction flange             (Corridor plumbing)
     x  FRAME      Frame upright                           near (5200,1062,1374)
-pipe-on-pipe crossings=1
-  PIPE  Blue supply trunk -> spray bar / TAP-01 (off
-    x  PIPE  X4 Waste (P-03) pickup                        cross (4639,1161,140)  centerline 4mm < 21mm
+pipe-on-pipe crossings=0
 floor sub-plate penetrations=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──

@@ -851,6 +851,20 @@ def main():
             if near(L, J, JTOL):
                 abut[rb].add(ji)
     JOINTOL = 25.0        # a near point this close to an endpoint of BOTH leaves = an end-to-end join
+    by_run = defaultdict(list)
+    for L in leaves:
+        by_run[run_base(L["n"])].append(L)
+
+    def free_end_near(L, c):
+        """True when the point c sits at an end of L that its OWN run does not continue from (a true
+        terminus that can land on another line). An end shared with the run's next straight/elbow is a
+        continuation, so an overlap there is a crossing, not a branch landing on a bus."""
+        if "jumper" in L["n"].lower():
+            return True                    # a flex-jumper sleeve rides ON the run it splices, by design
+        e = min(_ends(L["rep"]), key=lambda q: _len(_sub(c, q)))
+        if _len(_sub(c, e)) > JOINTOL:
+            return False
+        return not any(M is not L and _pt_near_box(e, M, 2.0) for M in by_run[run_base(L["n"])])
     worst = {}            # run-base pair -> (gap, midpoint, dist, clearance); keep the deepest overlap
     for i in range(len(leaves)):
         A = leaves[i]; ra = run_base(A["n"]); repA = A["rep"]; rA = _radius(repA)
@@ -867,7 +881,8 @@ def main():
             nearB = min(_len(_sub(cB, e)) for e in _ends(repB))
             if nearA <= JOINTOL and nearB <= JOINTOL:  # end-to-end JOIN, not a crossing
                 continue
-            if (A["arrowless"] or B["arrowless"]) and min(nearA, nearB) <= JOINTOL:   # tee/abutment onto the other line
+            if (A["arrowless"] or B["arrowless"]) and (free_end_near(A, cA) or free_end_near(B, cB)):
+                # tee/abutment: a free end of either line landing on the other (a branch on its bus, a jumper over its run's end)
                 continue
             # Shared junction: two runs that meet at a tee/valve are connected THERE — but only there.
             # Skip the overlap ONLY when the crossing point actually sits at a junction both runs abut;

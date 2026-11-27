@@ -97,7 +97,7 @@ All pumps are identical Shurflo 2088-554-144 units: 12VDC, 3.5 GPM, 45 PSI,
 self-priming diaphragm. Vertical mount, ports at the head, 127mm body width ×
 216mm body height × ~114mm protrusion. Each mounts on a stainless 4-bolt bracket
 through the plywood. They sit in a single vertical column in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor;
-P-01 draws the Blue manifold (both top-tier totes' outlets), P-02 and P-05 share the IBC-3 outlet (near
+P-01 draws both top-tier Blue totes through dip tubes in their top caps, P-02 and P-05 share the IBC-3 outlet (near
 column), and P-03 draws the IBC-4 outlet (far column).
 
 #### Pump electrical — Circuit C1 (corridor) / C2 (tray drain)
@@ -185,30 +185,44 @@ pump, providing steady flow to the spray bar.
 | BV-05 | 1/2" | supply | Spray Blue/Brown **SELECTOR** — 1/2″ 3-way divert (same valve as DV-01/02) |
 | BV-06 | 1/2" | spray bar | Spray-bar **ON/OFF** — 1/2″ 2-way ball valve |
 | BV-07 | 1/2" | Corridor | P-03 (waste evacuation) suction isolation |
-| BV-12 | 1" | IBC-1 | Tote outlet shutoff (Blue) — onto the shared Blue manifold |
-| BV-13 | 1" | IBC-2 | Tote outlet shutoff (Blue) — onto the shared Blue manifold |
+| BV-12 | 1" | Blue valve station | IBC-1 draw (dip tube) — to the draw tee → BV-01 |
+| BV-13 | 1" | Blue valve station | IBC-2 draw (dip tube) — to the draw tee → BV-01 |
 | BV-14 | 1" | IBC-3 | Tote outlet shutoff (Brown) — to P-02 and P-05 |
 | BV-15 | 1" | IBC-4 | Tote outlet shutoff (Waste) — to P-03 |
+| BV-16 | 1" | Blue valve station | IBC-1 fill — from the X1 fill tee |
+| BV-17 | 1" | Blue valve station | IBC-2 fill — from the X1 fill tee |
 
 BV-01/BV-02/BV-03/BV-07 are the Corridor panel pump-suction isolation valves; **BV-04**
 isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" Banjo V050FP quarter-turn
 **2-way** ball valves (Grainger 803HZ1).
 
-**Tote outlet shutoffs (BV-12 to BV-15).** The totes are ordered with a 2" NPS male threaded bottom
-outlet and no factory valve. Each outlet takes a CPP Easy Seal 2" NPS female × 1" male NPT adapter (HMFN1020M027, PE gasket,
+**Tote outlet shutoffs (BV-14, BV-15).** The totes are ordered with a 2" NPS male threaded bottom
+outlet and no factory valve. On the bottom tier each outlet takes a CPP Easy Seal 2" NPS female × 1" male NPT adapter (HMFN1020M027, PE gasket,
 no tape) and a 1" Banjo V100FP ball valve threaded straight onto it, whose far side takes the 1" hose
 barb of the tote's flex jumper. The
-outlets sit on the totes' walkway (−X) face, centered on the 1,000mm side.
+outlets sit on the totes' walkway (−X) face, centered on the 1,000mm side. The top-tier outlets (IBC-1, IBC-2)
+would sit inside the film plane's travel envelope, so they carry no line: each is closed by a 2" NPS cap
+(Snyder GEM 34700795, EPDM gasket, tethered).
 
 **Tote top caps.** Every tote's inflow enters through its 6" top cap, a two-port cap with two 2" NPT
-ports (Cary 26WA34): X1 feeds IBC-2 (IBC-1 levels from it through the outlet manifold, so its cap carries only the vent), DV-01's recycle feeds IBC-3, and the merged
-DV-01/DV-02 waste feeds IBC-4. The inflow port takes a 2"×1" NPT reducing bushing and a 1" hose barb.
+ports (Cary 26WA34): X1 feeds both Blue totes, DV-01's recycle feeds IBC-3, and the merged
+DV-01/DV-02 waste feeds IBC-4. Each line port takes a 2"×1" NPT reducing bushing and a 1" hose barb.
 On the bottom tier (IBC-3, IBC-4) the upper tote's pallet sits on the cage, so each inflow passes in through the
 cage mesh under the top rail, runs over the bottle top beside the cap, rises into the upper pallet's open underside
 (50mm over the cap, to be confirmed on a supplied stack) and turns down into the bushing; the flex jumper sits on the
 run over the bottle top.
-The second port takes a 2" NPT manual-vent plug (Cary 26WA41), open in service so the tote lets air
-out as it fills and in as a pump draws it down, and closed for transport, when Blue travels full.
+On the bottom tier the second port takes a 2" NPT manual-vent plug (Cary 26WA41), open in service so the tote lets air
+out as it fills and in as a pump draws it down, and closed for transport.
+
+**Blue caps and valve station (IBC-1, IBC-2).** Both Blue cap ports carry a line: one takes the fill, the
+other a dip tube that reaches to just above the bottle floor. Each line turns horizontal right above its
+bushing (hard elbow, then the flex jumper), crosses the cage rail and runs to the **Blue valve station** on the
+upper-far support board at the corridor front. X1 rises behind the panel, steps over the rear frame rail and drops
+to the station's fill tee; risers go up from it through **BV-16** (IBC-1) and **BV-17** (IBC-2) to the caps. The dip
+tubes come down through **BV-12** (IBC-1) and **BV-13** (IBC-2) into the draw tee, which drops to BV-01 and P-01.
+The four valves sit side by side at hand height, each held by a P-clip below and above. BV-12, BV-16 and BV-17
+have their handles turned 45° toward the operator. BV-13's handle points straight at the walkway, because a 45°
+turn would hit the X1 drop. With both ports in use, each Blue cap vents through a hole drilled through its top.
 The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
 confirmed on a measured tote.
 
@@ -371,7 +385,7 @@ P-clips (§8).
 ### 5.1 Blue System — Clean Water Supply
 
 ```
-IBC-1 + IBC-2 (Blue, in parallel)
+IBC-1 + IBC-2 (Blue, in parallel: dip tubes → BV-12 / BV-13 → draw tee)
       │
     BV-01  (P-01 suction)
       │
@@ -386,8 +400,8 @@ IBC-1 + IBC-2 (Blue, in parallel)
    spray bar (4m flex hose)
 ```
 
-P-01 draws from the Blue IBC manifold (the two Blue totes' bottom outlets in parallel on the 1"
-PVC manifold, through BV-12 and BV-13), pressurizes through ACC-01 (0.75L accumulator),
+P-01 draws from the two Blue totes in parallel (a dip tube in each top cap, through BV-12 and BV-13
+into the 1" draw tee), pressurizes through ACC-01 (0.75L accumulator),
 and delivers through the selector BV-05 and the on/off BV-06 on the pinhole wall. A 4m flexible hose
 connects BV-06 to the spray bar center feed bulkhead.
 

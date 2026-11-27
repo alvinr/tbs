@@ -22,7 +22,7 @@ Baseline exposure is **30–45 minutes** under direct full sun, ISO equivalent ~
 Decide this **before mixing Part B**. The baseline sensitizer is iron-only. Adding ammonium dichromate
 steepens the print's contrast. It is a creative choice, but it changes how Part B is mixed (§0.3),
 how the sensitizer and the unwashed print are handled (§2.4, §2.5, §4.1), where the first wash drains
-(§4.2) and how the wash water is disposed of (§5.4, TU.6). Each of those steps gives the dichromate
+(§4.2) and how the wash water is disposed of (§5.4, TU.11). Each of those steps gives the dichromate
 variant in place; the basis is in [Wash-Water Classification](wash-water-classification.md).
 
 ## 3. Phase 0 — Pre-Departure
@@ -36,45 +36,53 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 - [ ] 0.1.1 — Check the **master pump switch** (Electrical Panel) is OFF.
 - [ ] 0.1.2 — Check drain-pump switches **S-05** and **S-03** (near-upper side board) are OFF.
-- [ ] 0.1.3 — Open the tote outlet shutoffs **BV-12** (IBC-1), **BV-13** (IBC-2) and **BV-14** (IBC-3), on the totes' walkway face.
-- [ ] 0.1.4 — Close **BV-15** (IBC-4 outlet); it opens only to pump out Waste (TU.12).
-- [ ] 0.1.5 — Close **BV-01** and **BV-03** (pump suctions).
-- [ ] 0.1.6 — Close **BV-02** and **BV-07** (drain-pump suctions).
-- [ ] 0.1.7 — Close **BV-04** (TAP-01).
-- [ ] 0.1.8 — Close **BV-06** (spray off).
-- [ ] 0.1.9 — Check the X3 and X4 **dust caps** are on.
-- [ ] 0.1.10 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
-- [ ] 0.1.11 — Open the **vent plugs** on the IBC-1 and IBC-2 top caps.
+- [ ] 0.1.3 — Open the IBC-3 outlet shutoff **BV-14**, on the tote's walkway face.
+- [ ] 0.1.4 — Close **BV-15** (IBC-4 outlet); it opens only to pump out Waste (TU.17).
+- [ ] 0.1.5 — Close the Blue fill valves **BV-16** (IBC-1) and **BV-17** (IBC-2), on the Blue valve station at the corridor front.
+- [ ] 0.1.6 — Close the Blue draw valves **BV-12** (IBC-1) and **BV-13** (IBC-2), on the Blue valve station.
+- [ ] 0.1.7 — Close **BV-01** and **BV-03** (pump suctions).
+- [ ] 0.1.8 — Close **BV-02** and **BV-07** (drain-pump suctions).
+- [ ] 0.1.9 — Close **BV-04** (TAP-01).
+- [ ] 0.1.10 — Close **BV-06** (spray off).
+- [ ] 0.1.11 — Check the X3 and X4 **dust caps** are on.
+- [ ] 0.1.12 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
+- [ ] 0.1.13 — Check the drilled **vent holes** in the IBC-1 and IBC-2 top caps are clear.
 
 **Fill — before the container is lifted**
 
-- [ ] 0.1.12 — Remove the X1 **dust cap**.
-- [ ] 0.1.13 — Connect the **supply hose** to X1.
-- [ ] 0.1.14 — Fill the Blue totes: <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L in each of IBC-1 and IBC-2 (<!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L, <!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal in all).
-- [ ] 0.1.15 — Disconnect the **hose**.
-- [ ] 0.1.16 — Re-cap X1.
+- [ ] 0.1.14 — Remove the X1 **dust cap**.
+- [ ] 0.1.15 — Connect the **supply hose** to X1.
+- [ ] 0.1.16 — Open **BV-16** (IBC-1 fill).
+- [ ] 0.1.17 — Fill IBC-1 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L on the tote scale.
+- [ ] 0.1.18 — Close **BV-16**.
+- [ ] 0.1.19 — Open **BV-17** (IBC-2 fill).
+- [ ] 0.1.20 — Fill IBC-2 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L (<!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L, <!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal in all).
+- [ ] 0.1.21 — Close **BV-17**.
+- [ ] 0.1.22 — Disconnect the **hose**.
+- [ ] 0.1.23 — Re-cap X1.
 
 **Operating positions**
 
-- [ ] 0.1.17 — Open **BV-01** (P-01 suction).
-- [ ] 0.1.18 — Open **BV-03** (P-02 suction).
-- [ ] 0.1.19 — Set **BV-05** to Blue.
-- [ ] 0.1.20 — Set **3W-DV-02** to Brown (IBC-3).
-- [ ] 0.1.21 — Open the **vent plugs** on the IBC-3 and IBC-4 top caps.
+- [ ] 0.1.24 — Open **BV-12** and **BV-13** (Blue draw); both stay open so P-01 draws the two totes level.
+- [ ] 0.1.25 — Open **BV-01** (P-01 suction).
+- [ ] 0.1.26 — Open **BV-03** (P-02 suction).
+- [ ] 0.1.27 — Set **BV-05** to Blue.
+- [ ] 0.1.28 — Set **3W-DV-02** to Brown (IBC-3).
+- [ ] 0.1.29 — Open the **vent plugs** on the IBC-3 and IBC-4 top caps.
 
 **Test**
 
-- [ ] 0.1.22 — Open **BV-06** (spray on).
-- [ ] 0.1.23 — Switch ON **P-01** (circuit C1).
-- [ ] 0.1.24 — Run the **spray bar** for 60 seconds.
-- [ ] 0.1.25 — Check the spray pattern is even across the full image-plane width.
-- [ ] 0.1.26 — Check all pipe joints for drips.
-- [ ] 0.1.27 — Tighten any weeping **fittings**.
-- [ ] 0.1.28 — Switch **P-01** OFF.
-- [ ] 0.1.29 — Close **BV-06**.
-- [ ] 0.1.30 — Check the P-04 **suction pickup** is seated in the sump well.
-- [ ] 0.1.31 — Check the P-04 **suction hose** is connected over the tray rim.
-- [ ] 0.1.32 — Close the **vent plugs** on all four top caps before the container is lifted.
+- [ ] 0.1.30 — Open **BV-06** (spray on).
+- [ ] 0.1.31 — Switch ON **P-01** (circuit C1).
+- [ ] 0.1.32 — Run the **spray bar** for 60 seconds.
+- [ ] 0.1.33 — Check the spray pattern is even across the full image-plane width.
+- [ ] 0.1.34 — Check all pipe joints for drips.
+- [ ] 0.1.35 — Tighten any weeping **fittings**.
+- [ ] 0.1.36 — Switch **P-01** OFF.
+- [ ] 0.1.37 — Close **BV-06**.
+- [ ] 0.1.38 — Check the P-04 **suction pickup** is seated in the sump well.
+- [ ] 0.1.39 — Check the P-04 **suction hose** is connected over the tray rim.
+- [ ] 0.1.40 — Close the **vent plugs** on the IBC-3 and IBC-4 top caps before the container is lifted.
 
 ### 0.2 Chemistry — Part A (Ferric Ammonium Oxalate)
 **Lighting: white light.**
@@ -207,7 +215,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 ![Cargo-door end — Transport vs Operational (56° panel swing)](assets/assembly-overview-plan.png)
 
 - [ ] 1.3.1 — Open and secure the **cargo doors**.
-- [ ] 1.3.2 — Open the **vent plugs** on all four tote top caps.
+- [ ] 1.3.2 — Open the **vent plugs** on the IBC-3 and IBC-4 top caps.
 - [ ] 1.3.3 — Slack the bottom **wall-stay turnbuckle**.
 - [ ] 1.3.4 — Pull the **cotter** and clevis pin at the bottom wall-anchor eye.
 - [ ] 1.3.5 — Swing the bottom **stay** clear (or unpin both ends and stow it).
@@ -300,7 +308,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.8.7 — Seal any leaks with black silicone or gaffer tape.
 - [ ] 1.8.8 — Repeat the inspection.
 
-**GO/NO-GO checkpoint:** All leaks sealed. Interior below 35°C. Battery above 12.4V. Blue supply flows evenly at the spray bar (§0.1.25).
+**GO/NO-GO checkpoint:** All leaks sealed. Interior below 35°C. Battery above 12.4V. Blue supply flows evenly at the spray bar (§0.1.33).
 
 ### 1.9 Film Plane — Tilt, Swing and Focus
 Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
@@ -322,7 +330,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 
 - [ ] 2.1.1 — Enter through the **drum**.
 - [ ] 2.1.2 — Check IBC-3 and IBC-4 each have room for one print: level at or below 940 L on the tote scale.
-- [ ] 2.1.3 — Either tote above 940 L: **NO-GO**. Pump it out (TU.6 onward) before printing.
+- [ ] 2.1.3 — Either tote above 940 L: **NO-GO**. Pump it out (TU.11 onward) before printing.
 - [ ] 2.1.4 — Check IBC-1 and IBC-2 each hold at least 90 L of Blue on the tote scale.
 - [ ] 2.1.5 — Either below 90 L: **NO-GO**. Top up Blue (TU.1 onward) before printing.
 
@@ -530,23 +538,28 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 
 - [ ] TU.1 — Remove the X1 **dust cap**.
 - [ ] TU.2 — Connect the **bowser/tanker hose** to X1.
-- [ ] TU.3 — Fill (controlled at the bowser) and check the level.
-- [ ] TU.4 — Shut off at the bowser.
-- [ ] TU.5 — Disconnect and re-cap X1.
-- [ ] TU.6 — Book the hauler for the chemistry in use (§5.4.2).
-- [ ] TU.7 — Put on nitrile gloves.
-- [ ] TU.8 — Remove the **dust cap** on **X3** (Brown) or **X4** (Waste).
-- [ ] TU.9 — Connect the **hauler's hose**.
-- [ ] TU.10 — Brown (X3): open **BV-02**.
-- [ ] TU.11 — Waste (X4): open **BV-07**.
-- [ ] TU.12 — Waste (X4): open **BV-15** (IBC-4 outlet, walkway face).
-- [ ] TU.13 — Switch ON that pump's local switch (**S-05** or **S-03**) — one tote at a time.
-- [ ] TU.14 — When the tote is empty, switch it OFF.
-- [ ] TU.15 — Close **BV-02** / **BV-07**.
-- [ ] TU.16 — Waste: close **BV-15**.
-- [ ] TU.17 — Disconnect and re-cap the port.
-- [ ] TU.18 — File the hauler's paperwork (the manifest, for hazardous loads).
-- [ ] TU.19 — Resume from [Phase 2](#5-phase-2-loading-the-image-plane).
+- [ ] TU.3 — Open **BV-16** (IBC-1 fill).
+- [ ] TU.4 — Fill (controlled at the bowser) and check the IBC-1 level.
+- [ ] TU.5 — Close **BV-16**.
+- [ ] TU.6 — Open **BV-17** (IBC-2 fill).
+- [ ] TU.7 — Fill and check the IBC-2 level.
+- [ ] TU.8 — Close **BV-17**.
+- [ ] TU.9 — Shut off at the bowser.
+- [ ] TU.10 — Disconnect and re-cap X1.
+- [ ] TU.11 — Book the hauler for the chemistry in use (§5.4.2).
+- [ ] TU.12 — Put on nitrile gloves.
+- [ ] TU.13 — Remove the **dust cap** on **X3** (Brown) or **X4** (Waste).
+- [ ] TU.14 — Connect the **hauler's hose**.
+- [ ] TU.15 — Brown (X3): open **BV-02**.
+- [ ] TU.16 — Waste (X4): open **BV-07**.
+- [ ] TU.17 — Waste (X4): open **BV-15** (IBC-4 outlet, walkway face).
+- [ ] TU.18 — Switch ON that pump's local switch (**S-05** or **S-03**) — one tote at a time.
+- [ ] TU.19 — When the tote is empty, switch it OFF.
+- [ ] TU.20 — Close **BV-02** / **BV-07**.
+- [ ] TU.21 — Waste: close **BV-15**.
+- [ ] TU.22 — Disconnect and re-cap the port.
+- [ ] TU.23 — File the hauler's paperwork (the manifest, for hazardous loads).
+- [ ] TU.24 — Resume from [Phase 2](#5-phase-2-loading-the-image-plane).
 
 > **Before transport:** return the totes to their transport fill states — Blue drained, Waste within its return-haul limit ([§5.5](#55-transport-mode-conversion-packing-up)).
 
@@ -580,7 +593,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] 5.3.3 — Next session: set up again from §5.6.
 
 ### 5.4 Wash-Water Disposal
-Spent wash water leaves only through the X3/X4 ports (TU.6). Never discharge a tote to a storm drain, soil or waterway.
+Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a tote to a storm drain, soil or waterway.
 
 - [ ] 5.4.1 — Keep the **tote caps and valves** closed between pump-outs.
 - [ ] 5.4.2 — Book disposal by chemistry ([Wash-Water Classification](wash-water-classification.md)):
@@ -637,7 +650,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.6). Never discharge a t
 - [ ] 5.5.42 — Switch off all circuits except the safelight standby.
 - [ ] 5.5.43 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
 - [ ] 5.5.44 — Re-check their tension after the first 50 km.
-- [ ] 5.5.45 — Close the **vent plugs** on all four tote top caps.
+- [ ] 5.5.45 — Close the **vent plugs** on the IBC-3 and IBC-4 top caps.
 - [ ] 5.5.46 — Check **dust caps** are on X1, X3 and X4.
 - [ ] 5.5.47 — Check **BV-02** and **BV-07** are closed.
 - [ ] 5.5.48 — Check **S-05** and **S-03** are OFF.
@@ -655,8 +668,8 @@ Recurring upkeep between deployments. The design reason for each item is in the 
 |------|-----------|-----------|
 | Flush Brown IBC-3 | Every 5 prints | Rinse with clean water and inspect for sediment. The rinse goes out with the Brown pump-out (X3), on the route for the chemistry in use. |
 | Drain and rinse the Blue IBCs | Annually, or before long storage | Prevents biofilm. |
-| Inspect the tote outlet shutoffs (BV-12 to BV-15) and their flex jumpers | Before every transport | Check for leaks. |
-| Tote top caps and vent plugs | Monthly | Check each cap is tight and each vent plug opens and closes freely. |
+| Inspect the outlet shutoffs (BV-14, BV-15), the Blue valve station (BV-12, BV-13, BV-16, BV-17), the Blue outlet caps and every flex jumper | Before every transport | Check for leaks. |
+| Tote top caps, vent plugs and vent holes | Monthly | Check each cap is tight, each vent plug (IBC-3, IBC-4) opens and closes freely, and each Blue cap's vent hole is clear. |
 
 Wear nitrile gloves and eye protection when handling the wash tray, liner or filter cartridges: the
 fine Prussian blue particles irritate skin and eyes.

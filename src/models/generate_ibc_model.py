@@ -263,7 +263,7 @@ def top_caps(fitted=(), fitted_out=(), drilled=()):
                                         IBC_CAP_D / 2, IBC_CAP_H, color="#2F6FB5", axis="z"))
         if nm in drilled:
             parts.append(draw.ruby_cylinder(f"{nm} cap drilled vent hole", ix + IBC_CAP_PORT_OFF, yd + IBC_D / 2, zt,
-                                            IBC_CAP_VENT_HOLE_D / 2, 1, color="#202020", axis="z"))
+                                            IBC_CAP_VENT_HOLE_D / 2, 1, color="#E02020", axis="z"))
             if nm not in fitted_out:
                 parts.append(draw.ruby_cylinder(f"{nm} cap outer-port plug", vx, vy, zt,
                                                 IBC_CAP_PORT_D / 2, 4, color="#1F4E80", axis="z"))

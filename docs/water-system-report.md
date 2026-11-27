@@ -141,17 +141,22 @@ print counts above cover processing water only.
 ### 4.1 Blue System — Clean Water Supply
 
 ```
-IBC-1 ──┐
-        ├──→ Manifold → BV-01 → P-01 → ACC-01 → BV-05 → BV-06 → Spray bar → Processing tray
-IBC-2 ──┘
+IBC-1 dip tube → BV-12 ──┐
+                         ├──→ Draw tee → BV-01 → P-01 → ACC-01 → BV-05 → BV-06 → Spray bar → Processing tray
+IBC-2 dip tube → BV-13 ──┘
+
+X1 → CV-1 → Fill tee ──┬──→ BV-16 → IBC-1 top cap
+                       └──→ BV-17 → IBC-2 top cap
 ```
 
-- Each Blue tote drains through its 2" NPS male bottom outlet and its own shutoff (**BV-12** IBC-1, **BV-13** IBC-2) into a shared manifold; **BV-01** isolates the P-01 suction. With both shutoffs open the two totes form one connected volume, so they stay level as P-01 draws and X1 refills. Each outlet lands on the manifold through a short 1" flex jumper, so the rigid PVC can't fatigue as the totes settle independently
+- **Top-cap plumbing:** the Blue totes sit on the top tier, where a bottom-outlet line would have to cross the film plane's travel envelope on the walkway face. So both Blue totes fill and draw through their 6" top caps, and their bottom outlets are capped (2" NPS cap, Snyder GEM). Both 2" NPT cap ports carry a line, each through a 2" × 1" bushing and a short 1" flex jumper. The lines rise over the cage rail and run to a **Blue valve station** at the corridor front. There the four valves sit at hand height, side by side, handles turned toward the operator
+- **Draw:** a dip tube in each cap reaches to just above the bottle floor. It runs through its draw valve (**BV-12** IBC-1, **BV-13** IBC-2) into the draw tee. **BV-01** isolates the P-01 suction. With both draw valves open, P-01 draws from both totes at once. The fuller tote has more head, so it supplies more, and the two levels converge as the totes empty
+- **Draw lift:** the dip tubes crest the cage rail about 1.0m above their own feet (the lowest level the pump can draw). That is within the Shurflo 2088's 9 ft (2.7m) self-priming lift ([2088-554-144 datasheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf))
 - **P-01:** Shurflo 2088 12VDC diaphragm pump — 3.5 GPM, 45 PSI, self-priming
 - **ACC-01:** 0.75L pressure accumulator — smooths pump cycling and holds pressure when the pump is off
 - **Check valves:** **CV-1** on the X1 fill — the one flow path with no on-board pump. The Shurflo 2088s carry an **integral check valve** ([2088-554-144 datasheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)), so the pumped supply legs do not need an additional check valve. The two waste legs are the exception (§4.3)
-- **Fill:** one external bulkhead (X1) takes a pressurized supply hose into IBC-2's top cap; IBC-1 fills from IBC-2 through the shared outlet manifold (BV-12 and BV-13 open) until the two levels match (§7)
-- **Tote caps:** every tote's 6" top cap has two 2" NPT ports — one takes the tote's inflow (X1 fill, DV-01 recycle or the waste merge), the other a manual-vent plug left open in service so the tote breathes on fill and draw-down ([Plumbing Report §3.1](plumbing-report.md))
+- **Fill:** one external bulkhead (X1) takes a pressurized supply hose through CV-1 to the fill tee. The fill valves (**BV-16** IBC-1, **BV-17** IBC-2) send it into one cap at a time: fill IBC-1, then IBC-2
+- **Venting:** each Blue cap has a hole drilled through its top, so the tote breathes on fill and draw-down with both ports in use. The bottom-tier caps (IBC-3, IBC-4) breathe through a 2" NPT manual-vent plug in their second port ([Plumbing Report §3.1](plumbing-report.md))
 
 ### 4.2 Brown System — Used Water Recycling
 
@@ -277,7 +282,7 @@ system be filled and drained from a bowser or tanker without opening the cargo d
 
 | Port | Function | Connects to |
 |------|----------|-------------|
-| X1 — Fill Blue | Fresh-water fill (pressurized supply) | IBC-2's top cap (IBC-1 levels through the outlet manifold) |
+| X1 — Fill Blue | Fresh-water fill (pressurized supply) | Both Blue top caps, through the fill tee and BV-16 / BV-17 |
 | X3 — Drain Brown | Used-water drain (P-05) | IBC-3 |
 | X4 — Drain Waste | Waste drain (P-03) | IBC-4 |
 
@@ -285,8 +290,8 @@ X3 and X4 sit above the bottom-tier totes, so Brown and Waste cannot drain out b
 only when P-05 / P-03 pump them. CV-1 stops backflow out of X1. Each port takes a tethered camlock dust
 cap whenever no hose is connected.
 
-The fill side-enters each Blue tote because the stacked totes leave only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm
-of ceiling headroom — no top-cap access.
+Every tote fills through its top cap. The stacked totes leave only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm of headroom
+above the top-tier caps, so the cap fittings are low-profile and each line turns horizontal right above its port.
 
 ---
 

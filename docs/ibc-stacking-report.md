@@ -46,8 +46,8 @@ Plumbing Panel.
 | Pallet base height | 150mm, worst-case placeholder (not published); measure on a purchased tote |
 | Cage upright tube | Ø25mm |
 | Cage top rail | 25mm OD |
-| Bottom outlet | Ordered as a 2" NPS male threaded outlet with no factory valve, bottom center of the 1,000mm face (the walkway face here); each takes our own 1" shutoff, BV-12 to BV-15 ([Plumbing Report §3.1](plumbing-report.md)). Factory valve options for reference: S60×6 coarse on the Schütz, 2" NPS male on ULINE H-3886, and Schütz DN80 butterfly, DN150 screw-on butterfly and DN50 ball valves ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)). Outlet height above the base (`IBC_VALVE_Z`) is confirmed by Schütz |
-| Top fill cap | DN150 / 6" opening; fitted with a two-port cap (two 2" NPT ports): one port for the tote's inflow, one for a manual-vent plug ([Plumbing Report §3.1](plumbing-report.md)) |
+| Bottom outlet | Ordered as a 2" NPS male threaded outlet with no factory valve, bottom center of the 1,000mm face (the walkway face here). The bottom tier takes our own 1" shutoff (BV-14, BV-15); the top-tier outlets sit inside the film plane's travel envelope, so they are capped ([Plumbing Report §3.1](plumbing-report.md)). Factory valve options for reference: S60×6 coarse on the Schütz, 2" NPS male on ULINE H-3886, and Schütz DN80 butterfly, DN150 screw-on butterfly and DN50 ball valves ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)). Outlet height above the base (`IBC_VALVE_Z`) is confirmed by Schütz |
+| Top fill cap | DN150 / 6" opening; fitted with a two-port cap (two 2" NPT ports). Bottom tier: one port for the inflow, one for a manual-vent plug. Top tier (Blue): one port for the fill, one for the dip-tube draw, vented by a hole drilled through the cap ([Plumbing Report §3.1](plumbing-report.md)) |
 | Stacking rating | 2-high in transport for contents up to density 1.5; 4-high static ([Schütz datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)) |
 | Fill | **through the top cap**; top tier: the cage top sits <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm under the ceiling; bottom tier: the design takes 50mm from the cap top to the upper tote's pallet underside (the gap IBC double-stack kits require on steel pallets, e.g. [Willsgarden](https://willsgarden.com/ibc-tote-double-stack-kit-standard-flow)). Both to be confirmed on a supplied tote |
 | Tare weight | 65 kg per tote, design value. Published: 56 kg (steel pallet) / 59 kg (plastic pallet) for the Schütz MX 1000 ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)), 128 lb / 58 kg for ULINE H-3886 |
@@ -58,8 +58,8 @@ Plumbing Panel.
 
 | Tote | Position | Circuit | Function |
 |------|----------|---------|----------|
-| IBC-1 | Top tier, near column | Blue (clean supply) | Clean water for the spray bar, level-balanced with IBC-2 through the shared outlet manifold |
-| IBC-2 | Top tier, far column | Blue (clean supply) | Clean water; X1 fills it through its top cap, and IBC-1 levels from it through the shared outlet manifold |
+| IBC-1 | Top tier, near column | Blue (clean supply) | Clean water for the spray bar; filled through BV-16 and drawn by dip tube through BV-12 |
+| IBC-2 | Top tier, far column | Blue (clean supply) | Clean water; filled through BV-17 and drawn by dip tube through BV-13 |
 | IBC-3 | Bottom tier, near column | Brown (recycled) | Filtered wash-water buffer, reused for the first wash (pumped out through X3) |
 | IBC-4 | Bottom tier, far column | Black (waste) | Contaminated water held for off-site disposal (pumped out through X4) |
 
@@ -383,8 +383,8 @@ provide vertical tie-down. Together these restrain both tiers in all six DOF.
 
 ## 5. Drain Valve Access
 
-The tote outlet shutoffs (BV-12 to BV-15) sit on the totes' walkway face, reached from the right
-walkway; the corridor connections are reached directly from the **open corridor front**: the Corridor Plumbing Panel sits at the corridor mouth
+The bottom-tier outlet shutoffs (BV-14, BV-15) sit on the totes' walkway face, reached from the right
+walkway. The Blue fill and draw valves (BV-16, BV-17, BV-12, BV-13) sit at hand height on the Blue valve station at the corridor front; the corridor connections are reached directly from the **open corridor front**: the Corridor Plumbing Panel sits at the corridor mouth
 and there is no load-bearing base frame, so no access gates are needed. The operator reaches in
 from the right walkway.
 
@@ -395,7 +395,7 @@ from the right walkway.
 Three 2" NPT bulkhead ports penetrate the sealed end wall on the container
 centerline — **X1** (Blue fill), **X3** (Brown drain), and **X4** (Waste drain) —
 so all four totes fill and drain without opening the cargo doors. X1 takes a pressurized supply
-hose into IBC-2's top cap; IBC-1 levels from IBC-2 through the shared outlet manifold, so one external hose
+hose to a fill tee at the Blue valve station, whose valves BV-16 and BV-17 fill each Blue tote through its top cap, so one external hose
 fills both. Each bulkhead clamps through the end wall over a flat steel backing doubler that
 bridges the corrugation and spreads its load (clamped, not welded — the same idea as the frame's
 exterior backing plates, [§3.2](#32-frame-specification)). Each port takes a tethered dust cap
@@ -416,9 +416,9 @@ in [§7](#7-internal-plumbing).)
 ## 7. Internal Plumbing
 
 All internal supply and return lines route through the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor
-between the near and far IBC columns, reaching each tote through its top cap (inflow) and its bottom outlet on the walkway face
+between the near and far IBC columns, reaching each tote through its top cap (inflow, and the Blue dip-tube draw) and, on the bottom tier, its bottom outlet on the walkway face
 (outflow), each with a short flex jumper. The pipe specification, the per-circuit routing
-(X1 Blue pressurized fill into IBC-2, levelling IBC-1 through the outlet manifold, X3 Brown and X4 Waste pumped drains,
+(X1 Blue pressurized fill into both Blue top caps, X3 Brown and X4 Waste pumped drains,
 and the recycle returns), and the valve schedule are specified in the
 [Water System Report](water-system-report.md) §4 and §7. The corridor pumps on the
 **Corridor Plumbing Panel** (plywood, at the cargo-door mouth of the corridor, bolted to the

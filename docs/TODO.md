@@ -9,6 +9,10 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ---
 
+## 📑 Parts spec-sheet audit + real-dimension impact (2026-11-27)
+- [ ] **Audit every purchasable part for a spec sheet:** go through `parts.py` and list each part that has no manufacturer datasheet or dimensioned drawing in `eng-specs/` (or a cited public spec page with dimensions). For each gap, record what is missing (overall dims, thread/port positions, weight) and where it might come from (manufacturer, supplier, measure at receipt). Known gaps: CPP HMFN1020M027 outlet adapter (no length published), a 2in NPS female × 1in male NPT 90° adapter (none found with a drawing), IBC tote outlet thread position, cap/vent heights.
+- [ ] **Impact analysis — real dimensions in 2D + 3D:** for each part whose modeled size is a placeholder or estimate, find every model (`dependencies.yml` / `lint.py --cascade`) and 2D sheet that draws it, and what moves when the real dimensions go in (clearances, pipe routes, clip positions, cut sheets). Rank by risk (e.g. anything near the film-plane envelope or the corridor mouth first).
+
 ## 💲 Hand-typed money — worklist (2026-11-20)
 
 - [x] Work the `lint.py` warning *hand-typed $ that equals a cost-model value* (~20 hits): each one

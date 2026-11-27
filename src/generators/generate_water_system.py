@@ -82,8 +82,8 @@ def tank(ax, x, y, w, h, fc="white", ec=C_FRAME, label="", sublabel="",
         ax.text(x - 12.5, y + 13.75, label, ha="center", va="center",
                 fontsize=7.5, fontweight="bold", color=C_TEXT, zorder=zorder + 1)
     if sublabel:
-        ax.text(x, y - 1.5, sublabel, ha="center", va="center",
-                fontsize=6.5, color="#555555", zorder=zorder + 1)
+        ax.text(x, y - 1.5, sublabel, ha="center", va="center", fontsize=6.5, color="#555555",
+                bbox=dict(fc=fc, ec="none", pad=0.8), zorder=zorder + 4)   # breaks a dip tube drawn through it
 
 def pump(ax, x, y, color=C_BLUE, zorder=5, r=2.8125):
     """Draw a centrifugal pump symbol (circle with triangle arrow)."""
@@ -107,6 +107,14 @@ def vented_cap(ax, cx, ytop, color):
     pipe(ax, vx, vt, vx, vt + 2, C_PIPE_FITTING, lw=1.2, zorder=6)
     ax.plot([vx - 1.6, vx - 1.6, vx + 1.6, vx + 1.6], [vt + 1.4, vt + 2.8, vt + 2.8, vt + 1.4],
             color=C_PIPE_FITTING, lw=1.4, zorder=6)
+    return ytop + CAP_H
+
+
+def drilled_cap(ax, cx, ytop, color):
+    """Top cap whose two 2in NPT ports both carry lines (fill + dip tube), vented through a hole drilled in the
+    cap between them: the cap block + a small open vent mark at its center. Returns the cap's top Y."""
+    ax.add_patch(plt.Rectangle((cx - CAP_W / 2, ytop), CAP_W, CAP_H, fc="white", ec=color, lw=1.4, zorder=6))
+    ax.add_patch(plt.Circle((cx, ytop + CAP_H + 0.7), 0.6, fc="white", ec=C_PIPE_FITTING, lw=1.0, zorder=7))
     return ytop + CAP_H
 
 
@@ -291,33 +299,47 @@ def draw_sheet1():
     # ═══ BLUE SYSTEM — clean, fully ISOLATED from recycle/waste ═════════════════════
     tank(ax1, 37.5, 187.5, 35, 35, fc="#BBDEFB", ec=C_BLUE_IBC, lw=2, label="IBC-1", sublabel="264 gal (1000L)\nCLEAN A (~900L)")
     tank(ax1, 82.5, 187.5, 35, 35, fc="#BBDEFB", ec=C_BLUE_IBC, lw=2, label="IBC-2", sublabel="264 gal (1000L)\nCLEAN B (~900L)")
-    caps = [vented_cap(ax1, bx, 205, C_BLUE) for bx in (37.5, 82.5)]
+    caps = [drilled_cap(ax1, bx, 205, C_BLUE) for bx in (37.5, 82.5)]
+    # Top-tier bottom outlets face the film plane's travel envelope, so they are plugged: both Blue totes
+    # fill AND draw through their top caps (outer port = fill, inner port = dip tube, drilled vent).
+    for bx in (37.5, 82.5):
+        pipe(ax1, bx, 170, bx, 167.5, C_PIPE_FITTING, lw=1.6)
+        ax1.plot([bx - 1.6, bx + 1.6], [167.5, 167.5], color=C_PIPE_FITTING, lw=2.4, zorder=6)
+        ax1.text(bx, 165.5, "OUTLET\nPLUGGED", ha="center", va="top", fontsize=4.4, color=C_BLUE, style="italic")
 
-    # X1 → CV-1 → down into IBC-2's top-cap 2in NPT port (fill only); IBC-1 levels from it through the
-    # shared outlet manifold (BV-12 + BV-13 open), so its cap carries only the vent
-    FX = 80.5
+    # X1 → CV-1 → fill tee → BV-16 (IBC-1) / BV-17 (IBC-2) → each cap's outer port (fill one tote, then the other)
+    FX, FILL_Y = 60, 226
     ext_port(ax1, FX, 241.25, color=C_BLUE, label="X1")
     ax1.text(FX, 249.5, "EXT. FILL\n2\" NPT\nPRESSURIZED", ha="center", fontsize=5.5, color=C_BLUE, style="italic")
-    pipe(ax1, FX, 238.25, FX, caps[1], C_BLUE)
+    pipe(ax1, FX, 238.25, FX, FILL_Y, C_BLUE)
     check_valve(ax1, FX, 233, 0, -25, color=C_BLUE)
     ax1.text(FX - 4.5, 233, "CV-1", ha="right", va="center", fontsize=5.5, color=C_BLUE)
-    arrow_pipe(ax1, FX, caps[1] + 5, FX, caps[1] + 0.5, color=C_BLUE)
-    flex_conn(ax1, FX, caps[1] + 10.5, color=C_BLUE, length=5)
-    ax1.text(FX - 4.5, caps[1] + 18, "X1 FILL → IBC-2 TOP CAP\n(IBC-1 levels via the outlet\nmanifold; fill only)", ha="right", va="center", fontsize=5.0, color=C_BLUE, style="italic")
+    ax1.plot([FX], [FILL_Y], "o", ms=4.5, color=C_BLUE, zorder=6)
+    for px, tag, side in ((35.5, "BV-16", "right"), (84.5, "BV-17", "left")):
+        pipe(ax1, FX, FILL_Y, px, FILL_Y, C_BLUE)
+        pipe(ax1, px, FILL_Y, px, caps[0], C_BLUE)
+        valve(ax1, px, 220.5, color=C_BLUE)
+        ax1.text(px + (-3.75 if side == "right" else 3.75), 220.5, tag, ha=side, va="center", fontsize=5.6, color=C_BLUE)
+        flex_conn(ax1, px, 213.5, color=C_BLUE, length=4)
+        arrow_pipe(ax1, px, caps[0] + 3.2, px, caps[0] + 0.5, color=C_BLUE)
+    ax1.text(14, 233, "X1 FILL → BV-16 (IBC-1) /\nBV-17 (IBC-2): fill one tote,\nthen the other", ha="left", va="center", fontsize=5.0, color=C_BLUE, style="italic")
 
-    # Both Blue outlets → own shutoff → shared manifold → BV-01 → P-01 (draw only).
-    # Same tier + both shutoffs open = one connected volume, so the pair self-levels.
-    T_BOT, MAN_Y, P01_Y = 170, 155, 145
-    for bx, tag in ((37.5, "BV-12"), (82.5, "BV-13")):
-        pipe(ax1, bx, T_BOT, bx, MAN_Y, C_BLUE)
-        valve(ax1, bx, 166.5, color=C_BLUE)
-        ax1.text(bx - 3.75, 166.5, tag, ha="right", va="center", fontsize=5.6, color=C_BLUE)
-        flex_conn(ax1, bx, 159.75, color=C_BLUE, length=5)
-    pipe(ax1, 37.5, MAN_Y, 82.5, MAN_Y, C_BLUE); ax1.plot([60], [MAN_Y], "o", ms=4.5, color=C_BLUE, zorder=6)
-    ax1.text(73, MAN_Y - 3, "SHARED MANIFOLD", ha="center", va="center", fontsize=4.6, color=C_BLUE, style="italic")
-    pipe(ax1, 60, MAN_Y, 60, P01_Y, C_BLUE)
-    valve(ax1, 60, 150, color=C_BLUE)
-    ax1.text(56.25, 150, "BV-01", ha="right", va="center", fontsize=6, color=C_BLUE)
+    # Dip tubes (inner ports) → BV-12 / BV-13 → shared suction tee → down between the totes → BV-01 → P-01.
+    # Draw with both open: the fuller tote supplies more, so the pair levels while P-01 runs.
+    DRAW_Y, P01_Y = 213, 145
+    for dx, tag, vx, fx in ((39.5, "BV-12", 50, 44.5), (80.5, "BV-13", 70, 75.5)):
+        pipe(ax1, dx, 205, dx, 173, C_BLUE, lw=1.4, style="--")
+        pipe(ax1, dx, caps[0], dx, DRAW_Y, C_BLUE)
+        pipe(ax1, dx, DRAW_Y, FX, DRAW_Y, C_BLUE)
+        valve(ax1, vx, DRAW_Y, color=C_BLUE)
+        ax1.text(vx, DRAW_Y + 3.6, tag, ha="center", va="bottom", fontsize=5.6, color=C_BLUE)
+        flex_conn(ax1, fx, DRAW_Y, color=C_BLUE, length=4, horiz=True)
+    ax1.text(39.5 + 1.5, 176, "DIP\nTUBE", ha="left", va="bottom", fontsize=4.2, color=C_BLUE, style="italic")
+    ax1.plot([FX], [DRAW_Y], "o", ms=4.5, color=C_BLUE, zorder=6)
+    pipe(ax1, FX, DRAW_Y, FX, P01_Y, C_BLUE)
+    valve(ax1, FX, 150, color=C_BLUE)
+    ax1.text(FX - 3.75, 150, "BV-01", ha="right", va="center", fontsize=6, color=C_BLUE)
+    ax1.text(FX + 1.5, 157, "SHARED\nSUCTION", ha="left", va="center", fontsize=4.4, color=C_BLUE, style="italic")
 
     P01_X, ACC1_X = 80, 104
     pipe(ax1, 60, P01_Y, P01_X - PR, P01_Y, C_BLUE)
@@ -556,7 +578,8 @@ def draw_sheet1():
         (lambda x, y: ext_port(ax1, x, y, color=C_FRAME, label="X", size=2.6, zorder=8), "X1/X3/X4  End-wall bulkhead port"),
         (_sv,                                                                          "SV-xx  Sample tap (valve + open draw)"),
         (lambda x, y: ax1.add_patch(plt.Circle((x, y), 1.3, fc="white", ec=C_BLUE, lw=1.5, zorder=8)), "Open egress / draw point"),
-        (lambda x, y: vented_cap(ax1, x, y - 1.8, C_FRAME),                          "Tote top cap, passive vent (2\" NPT ports)"),
+        (lambda x, y: vented_cap(ax1, x, y - 1.8, C_FRAME),                          "Tote top cap, vent plug (2\" NPT ports)"),
+        (lambda x, y: drilled_cap(ax1, x, y - 1.8, C_FRAME),                         "Tote top cap, drilled vent (both ports used)"),
         (_bridge,                                                                      "Pipe crossing (hump = the pipe in front)"),
     ]
     for i, (draw_sym, desc) in enumerate(syms):
@@ -626,7 +649,7 @@ def draw_sheet2():
     ibc_plan(ax2, IBC_COL_X, IBC_FAR_Y, "#BBDEFB", C_BLUE_IBC,
              "IBC-2 BLUE / IBC-4 WASTE", "Top: Blue ~900L clean\nBottom: Waste")
     # Tote outlets: centered on each column's walkway (−X) face; top + bottom tier coincide in plan
-    for yd, tags, dy in ((BLUE_IBC_Y, "BV-12 (IBC-1) · BV-14 (IBC-3)", -220), (IBC_FAR_Y, "BV-13 (IBC-2) · BV-15 (IBC-4)", 160)):
+    for yd, tags, dy in ((BLUE_IBC_Y, "BV-14 (IBC-3); IBC-1 plugged", -220), (IBC_FAR_Y, "BV-15 (IBC-4); IBC-2 plugged", 160)):
         oy = yd + IBC_D / 2
         ax2.add_patch(plt.Circle((IBC_COL_X, oy), 30, fc="white", ec=C_BLUE, lw=1.6, zorder=6))
         leader(ax2, IBC_COL_X - 30, oy, IBC_COL_X - 420, oy + dy,

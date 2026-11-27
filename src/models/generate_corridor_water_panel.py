@@ -711,6 +711,7 @@ STN_OFS_Z = STN_TEE_Z + 2 * RP + 10   # 1331 — the BV-16 riser's 45° offset s
 X1_RISE_X = BACK_X + S + 26          # X1 steps up off the spine top just behind the rear frame top rail (X≤BACK_X+S)
 X1_OVER_Z = 2280 + RP + 10           # 2300.5 — crosses OVER that rail (top Z2280) to reach the station
 STN_CLIP_ZS = (1700, 2100)    # riser clips on the far-upper board, above the valves
+STN_VALVE_CLIP_ZS = (STN_VALVE_Z - 50, STN_VALVE_Z + 50)   # a clip straddling each BV (below + above its body)
 SB_FAR_UP_Z = (1310, 2200)    # UPPER far board — backs the Blue valve-station risers; starts above the IBC-2 pallet top (Z1310) so its lower bracket clears it
 
 # Shared SURFACE perimeter lane for the two pipes that can't pass under the IBC tote / walkway grate
@@ -917,7 +918,7 @@ def support_boards(sides=("far", "near", "near-upper", "far-upper")):
             ryd = STN_YD[lane]
             if lane.startswith("draw"):
                 continue                                   # draw risers land with the draw lines
-            for cz in STN_CLIP_ZS:
+            for cz in STN_CLIP_ZS + (STN_VALVE_CLIP_ZS if lane != "X1 drop" else ()):
                 p.append(clip_on_block(f"Station riser P-clip ({lane})", rx, cz, YD_FAR - EQT, ryd, True))
     # near-upper board also backs two HORIZONTALS: P-05-inlet brown (Z1300) + P-03 grey (Z1902)
     if "near-upper" in sides:

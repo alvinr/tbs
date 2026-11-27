@@ -38,7 +38,7 @@ from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y,
                            IBC_OUTLET_ADAPTER_NUT_L, IBC_OUTLET_ADAPTER_GHT_D,
                            IBC_CAP_D, IBC_CAP_H, IBC_CAP_TOP_Z, IBC_CAP_PORT_D,
                            IBC_CAP_PORT_OFF, IBC_CAP_VENT_H, IBC_BOTTLE_TOP_Z,
-                           IBC_PALLET_DECK_OFF, IBC_PALLET_RUNNER_W,
+                           IBC_PALLET_DECK_OFF, IBC_PALLET_RUNNER_W, IBC_CAP_VENT_HOLE_D,
                            IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_CAGE_TUBE_D)
 
 TOTES = [
@@ -249,16 +249,24 @@ def cap_ports(yd, z0):
     return (xc, yc + to_corr * IBC_CAP_PORT_OFF, zt), (xc, yc - to_corr * IBC_CAP_PORT_OFF, zt)
 
 
-def top_caps(fitted=()):
-    """Cary 26WA34 two-port top cap on every tote: the 6in cap body, a manual-vent plug (Cary 26WA41) in the
-    outer-wall port and a 2in plug in the corridor-side inflow port (each inflow line's fitting replaces it)."""
+def top_caps(fitted=(), fitted_out=(), drilled=()):
+    """Cary 26WA34 two-port top cap on every tote. Each port carries a line fitting (named in `fitted` for the
+    corridor-side port, `fitted_out` for the outer port) or a plug. A tote in `drilled` vents through a hole drilled
+    in the cap (both ports free for lines); the others take the Cary 26WA41 vent plug in their outer port."""
     parts = []
     for nm, yd, z0, _ in TOTES:
         (ix, iy, zt), (vx, vy, _) = cap_ports(yd, z0)
         parts.append(draw.ruby_cylinder(f"{nm} top cap (Cary 26WA34)", ix, yd + IBC_D / 2, zt - IBC_CAP_H,
                                         IBC_CAP_D / 2, IBC_CAP_H, color="#2F6FB5", axis="z"))
-        parts.append(draw.ruby_cylinder(f"{nm} cap vent plug (Cary 26WA41)", vx, vy, zt,
-                                        IBC_CAP_PORT_D / 2, IBC_CAP_VENT_H, color="#3E8E41", axis="z"))
+        if nm in drilled:
+            parts.append(draw.ruby_cylinder(f"{nm} cap drilled vent hole", ix + IBC_CAP_PORT_OFF, yd + IBC_D / 2, zt,
+                                            IBC_CAP_VENT_HOLE_D / 2, 1, color="#202020", axis="z"))
+            if nm not in fitted_out:
+                parts.append(draw.ruby_cylinder(f"{nm} cap outer-port plug", vx, vy, zt,
+                                                IBC_CAP_PORT_D / 2, 4, color="#1F4E80", axis="z"))
+        else:
+            parts.append(draw.ruby_cylinder(f"{nm} cap vent plug (Cary 26WA41)", vx, vy, zt,
+                                            IBC_CAP_PORT_D / 2, IBC_CAP_VENT_H, color="#3E8E41", axis="z"))
         if nm not in fitted:
             parts.append(draw.ruby_cylinder(f"{nm} cap inflow-port plug", ix, iy, zt,
                                             IBC_CAP_PORT_D / 2, 4, color="#1F4E80", axis="z"))

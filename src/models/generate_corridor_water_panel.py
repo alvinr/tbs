@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_OUTLET_ADAPTER_L, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_OUTLET_ADAPTER_L, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -694,7 +694,19 @@ X1_CV_X  = ov.C_LEN - 200              # X1 in-line check valve, just after the 
 X1_TEE_Y = SPINE_FACE_NEAR + EQT / 2   # 1215 — centered on the spine, so the run rides its top edge
 X1_HI_Z  = IBC_H_STK_1000 + RP + 15  # 2345.5 — the X1 run crosses IBC-2's cage top rail 15mm clear (ceiling 2388)
 CAP_BUSH_H = 12                        # 2in×1in bushing proud of the cap port (mm) — PLACEHOLDER
-CAP_FITTED = ("IBC Blue #2", "IBC Brown (developer)", "IBC Waste")          # totes whose cap inflow port carries a line fitting (no plug drawn)
+CAP_FITTED = ("IBC Blue #1", "IBC Brown (developer)", "IBC Waste")          # totes whose cap inflow port carries a line fitting (no plug drawn)
+CAP_FITTED_OUT = ("IBC Blue #2",)       # totes whose OUTER cap port carries a line (IBC-2's fill)
+CAP_DRILLED = ("IBC Blue #1", "IBC Blue #2")   # Blue caps vent through a drilled hole: both ports carry lines
+# Blue VALVE STATION at the corridor front (X4740–4940, far half), valves at hand height from the walkway.
+# Two Yd planes so valve bodies clear the neighbouring plane's pipes: FILL (plane A, the X1 lane on the spine
+# top) and DRAW (plane B, clear of the far frame top rail Yd1265 and the pump heads Yd≤1234).
+STN_FILL_YD, STN_DRAW_YD = X1_TEE_Y, 1250
+STN_X = {"draw IBC-1": 4740, "fill IBC-1": 4790, "fill IBC-2": 4840, "X1 drop": 4890, "draw IBC-2": 4940}
+STN_TEE_Z, STN_VALVE_Z = 1300, 1450
+X1_RISE_X = BACK_X + S + 26          # X1 steps up off the spine top just behind the rear frame top rail (X≤BACK_X+S)
+X1_OVER_Z = 2280 + RP + 10           # 2300.5 — crosses OVER that rail (top Z2280) to reach the station
+STN_CLIP_ZS = (1700, 2100)    # riser clips on the far-upper board, above the valves
+SB_FAR_UP_Z = (1310, 2200)    # UPPER far board — backs the Blue valve-station risers; starts above the IBC-2 pallet top (Z1310) so its lower bracket clears it
 
 # Shared SURFACE perimeter lane for the two pipes that can't pass under the IBC tote / walkway grate
 # (the tray-sump→P-04 suction and the DV-01 blue recycle): both run ON the walkway surface along the
@@ -854,12 +866,11 @@ REAR_HOLES = [(DV01_WASTE_YD, 235, RPH),      # DV-01 -> IBC-4 merge
               (CTR_Y, 705, CBH),      # Cct-C pump bus (P-01 elbow tap)
               (SPINE_RISER_YD, 1700, RPH),     # X4 Waste (P-03) pickup
               (CTR_Y, 1030, CBH)]    # Cct-C branch -> P-02
-SPINE_HOLES = [(5500, 1376, 16 + 3),                 # Blue equalization (IBC-1 <-> IBC-2, 1" r16)  (X, Z) — cut along Y
-               (ov.IBC_COL_X + 830, WASTE_ENTRY_Z, RPH),  # IBC-4 (Waste) tote entry (xe4) off the merge tee
+SPINE_HOLES = [               (ov.IBC_COL_X + 830, WASTE_ENTRY_Z, RPH),  # IBC-4 (Waste) tote entry (xe4) off the merge tee
                (X3_CROSS_X, _piz("P-05"), RPH)]   # P-05 → X3 brown crossing
 
 
-def support_boards(sides=("far", "near", "near-upper")):
+def support_boards(sides=("far", "near", "near-upper", "far-upper")):
     """The side-wall ply run-support boards + welded L-brackets + riser P-clips (#29).
 
     `sides` selects which boards to emit (far / near / near-upper) so the construction
@@ -871,7 +882,8 @@ def support_boards(sides=("far", "near", "near-upper")):
             ("near", YD_NEAR, +1, SB_NEAR_Z, SB_RISER_YD_NEAR, SB_NEAR_RISERS_X, SB_NEAR_CLAMP_Z),
             # UPPER near board — two X4898 segments: BV-02 (P-05) Z1321-1481 + BV-07 (P-03) Z1721-1881.
             # 2 clip rows land on EACH segment (the 240mm gap between them carries no pipe).
-            ("near-upper", YD_NEAR, +1, SB_NEAR_UP_Z, SB_RISER_YD_NEAR, (BV_FWD_X,), (1370, 1440, 1770, 1840))):
+            ("near-upper", YD_NEAR, +1, SB_NEAR_UP_Z, SB_RISER_YD_NEAR, (BV_FWD_X,), (1370, 1440, 1770, 1840)),
+            ("far-upper", YD_FAR, -1, SB_FAR_UP_Z, None, (), ())):
         if side not in sides:
             continue
         by = wall_yd - EQT if ddir < 0 else wall_yd        # ply origin Yd (flush with the wall-side post face)
@@ -894,6 +906,14 @@ def support_boards(sides=("far", "near", "near-upper")):
             for cz in clamp_z:
                 if z_lo + 25 <= cz <= z_hi - 25:          # a clip lands only where its riser actually runs
                     p.append(clip_on_block(f"Riser P-clip ({side})", rx, cz, face_yd, ryd, True, flush_ok=SB_FLUSH_OK))
+    # far-upper board: the Blue valve-station risers, each on its own plane's standoff
+    if "far-upper" in sides:
+        for lane, rx in STN_X.items():
+            ryd = STN_DRAW_YD if lane.startswith("draw") else STN_FILL_YD
+            if lane.startswith("draw"):
+                continue                                   # draw risers land with the draw lines
+            for cz in STN_CLIP_ZS:
+                p.append(clip_on_block(f"Station riser P-clip ({lane})", rx, cz, YD_FAR - EQT, ryd, True))
     # near-upper board also backs two HORIZONTALS: P-05-inlet brown (Z1300) + P-03 grey (Z1902)
     if "near-upper" in sides:
         for hx, hz in ((PXC - 24, 1300), (PXC + 36, 1300), (PXC - 39, 1902)):
@@ -901,7 +921,7 @@ def support_boards(sides=("far", "near", "near-upper")):
     return "\n".join(p)
 
 
-def equipment(sump_on_skid=False, boards=("far", "near", "near-upper")):
+def equipment(sump_on_skid=False, boards=("far", "near", "near-upper", "far-upper")):
     """The corridor pump panel: P-01 Blue, [P-04 tray-drain], P-05 Brown-drain, P-03 Waste-drain,
     ACC-01, [SV-02 + 3W-DV-02].  (P-02 + the filters live on the pinhole wall.)  Pumps UPRIGHT.
 
@@ -1156,30 +1176,32 @@ def drains_ports(sump_on_skid=False):
     def pipe(nm, wp, col): p.append(draw.ruby_pipe_run(nm, wp, RP, color=col))
     ew = ov.C_LEN                                        # 5893 — end wall
 
-    # ── X1 FILL → IBC-2 top cap (IBC-1 levels through the shared outlet manifold).  Camlock → CV-1 along the
-    #    spine top (it rests on the spine's top edge — hold-down clips still to be chosen) → −X to the cap's X →
-    #    up over IBC-2's cage top rail → +Yd over the tote top → a HARD elbow down into the 2in×1in bushing in the
-    #    cap's corridor-side inflow port; the flex jumper sits on the horizontal run just after that elbow. ──
+    # ── X1 FILL → both Blue top caps through the corridor-front valve station.  Camlock → CV-1 along the spine
+    #    top (it rests on the spine's top edge — hold-down clips still to be chosen) → −X past the spine to the
+    #    station → DOWN to the fill tee (Z STN_TEE_Z) → two risers up through BV-16 (IBC-1) / BV-17 (IBC-2) at
+    #    hand height → over the cage top rails at X1_HI_Z → along Yd, then +X over the tote top → a HARD elbow
+    #    down into each cap's 2in×1in bushing; the flex jumper sits on the +X run just after that elbow. ──
     x1z, ty = X1_TEE_Z, X1_TEE_Y
-    (cx, cy, ctop), _ = ib.cap_ports(IBC_FAR_Y, ov.IBC_H_1000)
     p.append(draw.ruby_cylinder("X1 fill camlock (end wall)", ew - 60, ty, x1z, 26, 60, color=draw.C_STEEL, axis="x"))
     p.append(check_valve("X1 one-way valve", X1_CV_X, ty, x1z, "x"))   # in-line, just after the camlock
-    p.append(draw.ruby_cylinder("IBC-2 cap inflow bushing (2in MNPT x 1in FNPT)", cx, cy, ctop,
-                                IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
-    bz = ctop + CAP_BUSH_H
-    pipe("X1 fill -> IBC-2 top cap", [(ew - 60, ty, x1z), (cx, ty, x1z), (cx, ty, X1_HI_Z), (cx, cy, X1_HI_Z), (cx, cy, bz)],
+    xd, x1r, x2r = STN_X["X1 drop"], STN_X["fill IBC-1"], STN_X["fill IBC-2"]
+    (c1x, c1y, c1t), _ = ib.cap_ports(BLUE_IBC_Y, ov.IBC_H_1000)              # IBC-1 corridor-side port
+    _, (c2x, c2y, c2t) = ib.cap_ports(IBC_FAR_Y, ov.IBC_H_1000)               # IBC-2 outer port
+    for nm, cx, cy, ctop in (("IBC-1", c1x, c1y, c1t), ("IBC-2", c2x, c2y, c2t)):
+        p.append(draw.ruby_cylinder(f"{nm} cap fill bushing (2in MNPT x 1in FNPT)", cx, cy, ctop,
+                                    IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
+    pipe("X1 fill -> IBC-1 top cap",
+         [(ew - 60, ty, x1z), (X1_RISE_X, ty, x1z), (X1_RISE_X, ty, X1_OVER_Z), (xd, ty, X1_OVER_Z),
+          (xd, ty, STN_TEE_Z), (x1r, ty, STN_TEE_Z),
+          (x1r, ty, X1_HI_Z), (x1r, c1y, X1_HI_Z), (c1x, c1y, X1_HI_Z), (c1x, c1y, c1t + CAP_BUSH_H)], draw.C_BLUE)
+    p.append(tee("X1 fill tee", x2r, ty, STN_TEE_Z, run="x", branch="z+"))
+    pipe("Fill tee -> IBC-2 top cap",
+         [(x2r, ty, STN_TEE_Z), (x2r, ty, X1_HI_Z), (x2r, c2y, X1_HI_Z), (c2x, c2y, X1_HI_Z), (c2x, c2y, c2t + CAP_BUSH_H)],
          draw.C_BLUE)
-    _flex_jumper(p, "X1 fill (IBC-2 cap)", (cx, cy, X1_HI_Z), (cx, ty, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
-
-    # ── Blue EQUALIZATION: a low 1" cross-connect tying the BOTTOMS of the two Blue totes together
-    #    so their levels equalize.  Straight across, near the sealed end. ──
-    beqz, beqx = ov.IBC_H_1000 + ov.IBC_PALLET_H + 40, 5500   # ~1376 — just above the Blue tote bottoms
-    p.append(draw.ruby_pipe_run("Blue equalization (IBC-1 <-> IBC-2)",
-        [(beqx, YD_NEAR - 150, beqz), (beqx, YD_FAR + 150, beqz)], 16, color=draw.C_BLUE))   # 1" pipe
-    p.append(draw.ruby_cylinder("Blue eq flange (IBC-1)", beqx, YD_NEAR - 8, beqz, 36, 16, color=draw.C_STEEL, axis="y"))
-    p.append(draw.ruby_cylinder("Blue eq flange (IBC-2)", beqx, YD_FAR - 8, beqz, 36, 16, color=draw.C_STEEL, axis="y"))
-    for yface, into, nm in ((YD_NEAR, -1, "Blue equalization (IBC-1 end)"), (YD_FAR, +1, "Blue equalization (IBC-2 end)")):
-        _flex_jumper(p, nm, (beqx, yface - into * 8, beqz), (beqx, CTR_Y, beqz), None, r=16)   # each tote moves on its own
+    p.append(ball_valve("BV-16 (IBC-1 fill)", x1r, ty, STN_VALVE_Z, "z", hdir="-y"))
+    p.append(ball_valve("BV-17 (IBC-2 fill)", x2r, ty, STN_VALVE_Z, "z", hdir="-y"))
+    _flex_jumper(p, "X1 fill (IBC-1 cap)", (c1x, c1y, X1_HI_Z), (x1r, c1y, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
+    _flex_jumper(p, "X1 fill (IBC-2 cap)", (c2x, c2y, X1_HI_Z), (x2r, c2y, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
 
     # ── IBC-3 BROWN: ONE shared bottom tap (dip tube → floor) → T-junction (cp.BROWN_TAP) that
     #    feeds BOTH P-05 (drain) and P-02 (wall filter loop) — a single tote penetration. ──

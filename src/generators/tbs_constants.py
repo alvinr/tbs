@@ -971,6 +971,7 @@ IBC_CAP_TOP_Z    = IBC_BOTTLE_TOP_Z + IBC_CAP_H   # 1131 — cap top above the t
 IBC_CAP_PORT_D   = 60    # 2in NPT port plug head OD (mm) — PLACEHOLDER
 IBC_CAP_PORT_OFF = 38    # each port's offset from the cap center, along Yd (mm) — PLACEHOLDER
 IBC_CAP_VENT_H   = 14    # manual-vent plug (Cary 26WA41) head height above the cap (mm) — PLACEHOLDER
+IBC_CAP_VENT_HOLE_D = 12  # drilled vent hole in the Blue (IBC-1/2) caps, whose two ports both carry lines (mm) — design choice, size to confirm with the screen/fitting chosen
 # Stacked clearance: a lower tote's cap top → the upper tote's pallet underside. PLACEHOLDER 50mm (≈2in, the figure IBC
 # double-stack kit vendors require on steel pallets, e.g. willsgarden.com) until a stack is measured. The pallet is drawn as a
 # perimeter runner frame (bearing on the lower cage rail) under a solid deck whose underside sets this gap.

@@ -222,7 +222,7 @@ to the station's fill tee; risers go up from it through **BV-16** (IBC-1) and **
 tubes come down through **BV-12** (IBC-1) and **BV-13** (IBC-2) into the draw tee, which drops to BV-01 and P-01.
 The four valves sit side by side at hand height, each held by a P-clip below and above. BV-12, BV-16 and BV-17
 have their handles turned 45° toward the operator. BV-13's handle points straight at the walkway, because a 45°
-turn would hit the X1 drop. With both ports in use, each Blue cap vents through a hole drilled through its top.
+turn would hit the X1 drop. With both ports in use, each Blue cap vents through a ½in hole drilled through its top. A rubber stopper (McMaster 9277K33) closes the hole for transport, when Blue travels full.
 The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
 confirmed on a measured tote.
 

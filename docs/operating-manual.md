@@ -46,7 +46,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.1.10 — Close **BV-06** (spray off).
 - [ ] 0.1.11 — Check the X3 and X4 **dust caps** are on.
 - [ ] 0.1.12 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
-- [ ] 0.1.13 — Check the drilled **vent holes** in the IBC-1 and IBC-2 top caps are clear.
+- [ ] 0.1.13 — Remove the rubber **vent stoppers** from the IBC-1 and IBC-2 top caps.
 
 **Fill — before the container is lifted**
 
@@ -83,6 +83,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.1.38 — Check the P-04 **suction pickup** is seated in the sump well.
 - [ ] 0.1.39 — Check the P-04 **suction hose** is connected over the tray rim.
 - [ ] 0.1.40 — Close the **vent plugs** on the IBC-3 and IBC-4 top caps before the container is lifted.
+- [ ] 0.1.41 — Push the rubber **vent stoppers** into the IBC-1 and IBC-2 top-cap vent holes.
 
 ### 0.2 Chemistry — Part A (Ferric Ammonium Oxalate)
 **Lighting: white light.**
@@ -216,35 +217,36 @@ The container arrives in transport mode: panel swung in and held by the two wall
 
 - [ ] 1.3.1 — Open and secure the **cargo doors**.
 - [ ] 1.3.2 — Open the **vent plugs** on the IBC-3 and IBC-4 top caps.
-- [ ] 1.3.3 — Slack the bottom **wall-stay turnbuckle**.
-- [ ] 1.3.4 — Pull the **cotter** and clevis pin at the bottom wall-anchor eye.
-- [ ] 1.3.5 — Swing the bottom **stay** clear (or unpin both ends and stow it).
-- [ ] 1.3.6 — Release the 2 **ratchet straps** on the evaporative cooler (near-walkway stowage).
-- [ ] 1.3.7 — Carry the **cooler** out through the door opening (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb, one person).
-- [ ] 1.3.8 — Set the **cooler** on the ground beside the pinhole wall, near the Ø200mm duct stub.
-- [ ] 1.3.9 — Remove the **weatherproof cap** from the wall stub.
-- [ ] 1.3.10 — Connect the **flex duct** from the cooler outlet to the wall stub collar.
-- [ ] 1.3.11 — Tighten the **hose clamp**.
-- [ ] 1.3.12 — Fill the **cooler reservoir** (~18 L) from TAP-01 (open **BV-04**, then close it).
-- [ ] 1.3.13 — Carry the three **solar panels** out through the door opening.
-- [ ] 1.3.14 — Carry in all the equipment from the §0.4 checklist.
-- [ ] 1.3.15 — Slack the top **wall-stay turnbuckle**.
-- [ ] 1.3.16 — Pull the **cotter** and clevis pin at the top wall-anchor eye.
-- [ ] 1.3.17 — Swing the top **stay** clear (or unpin both ends and stow it).
-- [ ] 1.3.18 — Swing the **panel** back ~56° to the door plane, assisted.
-- [ ] 1.3.19 — Control its momentum at the stop.
-- [ ] 1.3.20 — Lift and turn both **1619A74 cam latches** to latch the panel to the door frame.
-- [ ] 1.3.21 — Set each **apron strip** (near + far) onto its 45° base chamfer.
-- [ ] 1.3.22 — Butt each **strip** up to the leaf lip.
-- [ ] 1.3.23 — Close the two bottom **1590A13 draw latches** on each strip (from inside).
-- [ ] 1.3.24 — Close the two **span draw latches** on each strip (from the door side).
-- [ ] 1.3.25 — Check the EPDM seals at the chamfer, lip and strip ends are seated.
-- [ ] 1.3.26 — Drop each **left film rail** (TL + BL) into its saddles.
-- [ ] 1.3.27 — Clamp each **rail** down.
-- [ ] 1.3.28 — Check the film plane is square and planar to datum.
-- [ ] 1.3.29 — Refit the **left walkway** and the door-end near-deck lift-out.
-- [ ] 1.3.30 — Un-pin the **revolving drum**.
-- [ ] 1.3.31 — Do the dark-adaptation check (§1.4.5).
+- [ ] 1.3.3 — Remove the rubber **vent stoppers** from the IBC-1 and IBC-2 top caps.
+- [ ] 1.3.4 — Slack the bottom **wall-stay turnbuckle**.
+- [ ] 1.3.5 — Pull the **cotter** and clevis pin at the bottom wall-anchor eye.
+- [ ] 1.3.6 — Swing the bottom **stay** clear (or unpin both ends and stow it).
+- [ ] 1.3.7 — Release the 2 **ratchet straps** on the evaporative cooler (near-walkway stowage).
+- [ ] 1.3.8 — Carry the **cooler** out through the door opening (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb, one person).
+- [ ] 1.3.9 — Set the **cooler** on the ground beside the pinhole wall, near the Ø200mm duct stub.
+- [ ] 1.3.10 — Remove the **weatherproof cap** from the wall stub.
+- [ ] 1.3.11 — Connect the **flex duct** from the cooler outlet to the wall stub collar.
+- [ ] 1.3.12 — Tighten the **hose clamp**.
+- [ ] 1.3.13 — Fill the **cooler reservoir** (~18 L) from TAP-01 (open **BV-04**, then close it).
+- [ ] 1.3.14 — Carry the three **solar panels** out through the door opening.
+- [ ] 1.3.15 — Carry in all the equipment from the §0.4 checklist.
+- [ ] 1.3.16 — Slack the top **wall-stay turnbuckle**.
+- [ ] 1.3.17 — Pull the **cotter** and clevis pin at the top wall-anchor eye.
+- [ ] 1.3.18 — Swing the top **stay** clear (or unpin both ends and stow it).
+- [ ] 1.3.19 — Swing the **panel** back ~56° to the door plane, assisted.
+- [ ] 1.3.20 — Control its momentum at the stop.
+- [ ] 1.3.21 — Lift and turn both **1619A74 cam latches** to latch the panel to the door frame.
+- [ ] 1.3.22 — Set each **apron strip** (near + far) onto its 45° base chamfer.
+- [ ] 1.3.23 — Butt each **strip** up to the leaf lip.
+- [ ] 1.3.24 — Close the two bottom **1590A13 draw latches** on each strip (from inside).
+- [ ] 1.3.25 — Close the two **span draw latches** on each strip (from the door side).
+- [ ] 1.3.26 — Check the EPDM seals at the chamfer, lip and strip ends are seated.
+- [ ] 1.3.27 — Drop each **left film rail** (TL + BL) into its saddles.
+- [ ] 1.3.28 — Clamp each **rail** down.
+- [ ] 1.3.29 — Check the film plane is square and planar to datum.
+- [ ] 1.3.30 — Refit the **left walkway** and the door-end near-deck lift-out.
+- [ ] 1.3.31 — Un-pin the **revolving drum**.
+- [ ] 1.3.32 — Do the dark-adaptation check (§1.4.5).
 
 ### 1.4 Light Trap — Revolving Drum Panel
 - [ ] 1.4.1 — Check the **drum panel** is closed.
@@ -529,7 +531,7 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 - [ ] 4.3.17 — Hang it to dry, horizontal if possible (poles or a rope line).
 - [ ] 4.3.18 — Allow 20–60 minutes to dry.
 - [ ] 4.3.19 — Allow ~30 more minutes after touch-dry for the final color.
-- [ ] 4.3.20 — Before the next print, close the panel again: §1.3.15 to §1.3.31.
+- [ ] 4.3.20 — Before the next print, close the panel again: §1.3.16 to §1.3.32.
 
 ## 8. Extended Deployment — On-Site Water Top-Up (optional)
 **Cargo doors stay closed.**
@@ -651,9 +653,10 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.43 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
 - [ ] 5.5.44 — Re-check their tension after the first 50 km.
 - [ ] 5.5.45 — Close the **vent plugs** on the IBC-3 and IBC-4 top caps.
-- [ ] 5.5.46 — Check **dust caps** are on X1, X3 and X4.
-- [ ] 5.5.47 — Check **BV-02** and **BV-07** are closed.
-- [ ] 5.5.48 — Check **S-05** and **S-03** are OFF.
+- [ ] 5.5.46 — Push the rubber **vent stoppers** into the IBC-1 and IBC-2 top-cap vent holes.
+- [ ] 5.5.47 — Check **dust caps** are on X1, X3 and X4.
+- [ ] 5.5.48 — Check **BV-02** and **BV-07** are closed.
+- [ ] 5.5.49 — Check **S-05** and **S-03** are OFF.
 
 ### 5.6 Operational Mode Conversion (Setting Up)
 Follow [§1.3](#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (§1.7.3) and do the dark-adaptation check (§1.4.5).

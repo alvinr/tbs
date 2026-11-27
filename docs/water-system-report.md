@@ -156,7 +156,7 @@ X1 → CV-1 → Fill tee ──┬──→ BV-16 → IBC-1 top cap
 - **ACC-01:** 0.75L pressure accumulator — smooths pump cycling and holds pressure when the pump is off
 - **Check valves:** **CV-1** on the X1 fill — the one flow path with no on-board pump. The Shurflo 2088s carry an **integral check valve** ([2088-554-144 datasheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)), so the pumped supply legs do not need an additional check valve. The two waste legs are the exception (§4.3)
 - **Fill:** one external bulkhead (X1) takes a pressurized supply hose through CV-1 to the fill tee. The fill valves (**BV-16** IBC-1, **BV-17** IBC-2) send it into one cap at a time: fill IBC-1, then IBC-2
-- **Venting:** each Blue cap has a hole drilled through its top, so the tote breathes on fill and draw-down with both ports in use. The bottom-tier caps (IBC-3, IBC-4) breathe through a 2" NPT manual-vent plug in their second port ([Plumbing Report §3.1](plumbing-report.md))
+- **Venting:** each Blue cap has a ½in hole drilled through its top, so the tote breathes on fill and draw-down with both ports in use. A rubber stopper closes it for transport. The bottom-tier caps (IBC-3, IBC-4) breathe through a 2" NPT manual-vent plug in their second port ([Plumbing Report §3.1](plumbing-report.md))
 
 ### 4.2 Brown System — Used Water Recycling
 

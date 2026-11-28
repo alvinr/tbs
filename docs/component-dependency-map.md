@@ -243,7 +243,7 @@ C — water pumps P-01–P-05 (P-04 on the pinhole-wall filter skid, others in t
 
 *Components: 1" PVC header + isolation valves, 4× 12V pumps on plumbing panel (P-01 Blue spray bar supply,
 P-02 Brown recycle via filter, P-03 waste evacuation, P-04 tray sump pickup),
-two 0.75 L pressure accumulators — ACC-01 (corridor, damps the main filter loop) and ACC-02 (on the filter skid, damps the recycle-spray pump P-02), a two-port top cap per tote, a 2" NPS male bottom outlet per tote — IBC-4's with its own 1" shutoff (BV-15), IBC-1/2/3 capped (IBC-3 drawn by dip tube through BV-14),
+two 0.75 L pressure accumulators — ACC-01 (corridor, damps the main filter loop) and ACC-02 (on the filter skid, damps the recycle-spray pump P-02), a two-port top cap per tote, a 2" NPS male bottom outlet per tote, all four capped (every tote drawn by dip tube through its cap; IBC-3 through BV-14, IBC-4 through BV-15; the IBC-3/IBC-4 outlets double as clean-outs),
 the Blue valve station (X1 → CV-1 → fill tee → BV-16 / BV-17 → both Blue caps; dip tubes → BV-12 / BV-13 → draw tee → BV-01 → P-01; every tote vented by a bottle-top pressure/vacuum breather), Circuit C.
 Mounted on 18mm exterior ply plumbing panel (near IBC column face), in the IBC plumbing corridor.*
 
@@ -303,7 +303,7 @@ Filled through its top cap by the DV-01 recycle (P-04 tray-sump pickup → filte
 | Waste IBC color code | Black | `C_WASTE_IBC` |
 
 *Components: 1× 1,000L caged composite IBC tote (4th IBC in 2×2 stack, right end zone),
-X4 pickup from the tote's bottom outlet through shutoff BV-15, routed along the walkway face into the corridor,
+X4 pump-out drawn by a dip tube in the tote's top cap, through BV-15 on the spine riser to P-03, bottom outlet capped as a clean-out,
 2" NPT bulkhead fittings for external drain/fill (X4), reinforcing plates for external ports,
 P-03 waste evacuation pump (mounted in IBC plumbing corridor on X4 drain run). Filled through its top cap by the merged DV-01 reject / DV-02 waste line.*
 

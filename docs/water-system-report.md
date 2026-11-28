@@ -213,9 +213,9 @@ FROM 3W-DV-02 (wash 1 under the dichromate option; heavily contaminated drain wa
    Disposal route by chemistry (§2.3)
 ```
 
-- The merged waste enters IBC-4 through its top cap; P-03 draws from the bottom outlet through its shutoff **BV-15**
+- The merged waste enters IBC-4 through its top cap; P-03 draws through a dip tube in the second cap port and **BV-15**
 - The DV-01 and DV-02 waste legs join at a tee just before IBC-4. Each leg carries a check valve below the tee — **CV-2** (DV-01) and **CV-3** (DV-02) — so one leg cannot back-feed the other and the IBC-4 riser cannot drain back through DV-01 into the filter train
-- IBC-4 stays in the stacking frame. It is pumped out by **P-03**, from its bottom outlet (shutoff BV-15) on the walkway face, through **X4** into the hauler's tanker, without opening the cargo doors. Brown (IBC-3) leaves the same way through **X3** by **P-05**
+- IBC-4 stays in the stacking frame. It is pumped out by **P-03**, through its dip tube and BV-15, then **X4** into the hauler's tanker, without opening the cargo doors. Brown (IBC-3) leaves the same way through **X3** by **P-05**
 - **Disposal route** follows the chemistry choice (§2.3):
 
 | Chemistry | IBC-4 (Waste, via X4) | IBC-3 (Brown, via X3) |
@@ -317,7 +317,7 @@ The storage side needs little upkeep by design: the totes are closed, opaque ves
 
 3. **Citric-acid dosing.** Dry acid added to iron-rich water can react exothermically and bubble, so the dosing hole takes pre-dissolved solution, not dry acid.
 
-4. **Chromium (dichromate option only).** IBC-4, and IBC-3 until measured, hold chromium(VI)-bearing water (§2.3). The only outlets are the X3/X4 camlocks, so the water is never handled open.
+4. **Chromium (dichromate option only).** IBC-4, and IBC-3 until measured, hold chromium(VI)-bearing water (§2.3). In service the only outlets are the X3/X4 camlocks, so the water is never handled open; the IBC-3/IBC-4 bottom clean-outs open only at maintenance.
 
 Personal protection and handling steps for each hazard are in the [Operating Manual](operating-manual.md).
 

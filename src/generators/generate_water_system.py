@@ -467,14 +467,25 @@ def draw_sheet1():
     pipe(ax1, W_X - 2, RET4_Y, W_X - 2, cap4, C_BLACK); arrow_pipe(ax1, W_X - 2, cap4 + 4, W_X - 2, cap4 + 0.5, color=C_BLACK)
     ax1.text(WRX + 2, RET4_Y + 3, "WASTE IN via TOP CAP", ha="left", fontsize=5.0, color=C_BLACK, style="italic")
 
+    # IBC-4 draw = a dip tube in the cap's second port → BV-15 → BV-07 → P-03 → X4; the bottom outlet is a capped clean-out.
     WD_X = 323.75
     OUT4_Y = 158
     W_BOT = W_Y - W_H / 2
-    pipe(ax1, W_X, W_BOT, W_X, OUT4_Y, C_BLACK)
-    valve(ax1, W_X, W_BOT - 4, color=C_BLACK)
-    ax1.text(W_X - 3.75, W_BOT - 4, "BV-15", ha="right", va="center", fontsize=5.6, color=C_BLACK)
-    pipe(ax1, W_X, OUT4_Y, WD_X, OUT4_Y, C_BLACK); arrow_pipe(ax1, 300, OUT4_Y, 310, OUT4_Y, color=C_BLACK)
-    ax1.text(W_X + 2.5, OUT4_Y - 4, "IBC-4 OUTLET → P-03", ha="left", fontsize=5.0, color=C_BLACK, style="italic")
+    D4X, D4_HI = 314, 211
+    pipe(ax1, W_X + 2, cap4, W_X + 2, W_BOT + 4, C_BLACK, lw=1.4, style="--")
+    ax1.text(W_X + 3.5, W_BOT + 4.5, "DIP\nTUBE", ha="left", va="bottom", fontsize=4.2, color=C_BLACK, style="italic")
+    pipe(ax1, W_X + 2, cap4, W_X + 2, D4_HI, C_BLACK)
+    pipe(ax1, W_X + 2, D4_HI, D4X, D4_HI, C_BLACK)
+    pipe(ax1, D4X, D4_HI, D4X, OUT4_Y, C_BLACK)
+    flex_conn(ax1, D4X, 198, color=C_BLACK, length=4)
+    arrow_pipe(ax1, D4X, 185, D4X, 180, color=C_BLACK)
+    valve(ax1, D4X, 164, color=C_BLACK)
+    ax1.text(D4X - 3.5, 164, "BV-15", ha="right", va="center", fontsize=4.6, color=C_BLACK)
+    pipe(ax1, D4X, OUT4_Y, WD_X, OUT4_Y, C_BLACK)
+    ax1.text(W_X + 2.5, OUT4_Y - 4, "IBC-4 DRAW → P-03", ha="left", fontsize=5.0, color=C_BLACK, style="italic")
+    pipe(ax1, W_X, W_BOT, W_X, W_BOT - 2.5, C_PIPE_FITTING, lw=1.6)
+    ax1.plot([W_X - 1.6, W_X + 1.6], [W_BOT - 2.5, W_BOT - 2.5], color=C_PIPE_FITTING, lw=2.4, zorder=6)
+    ax1.text(W_X - 3, W_BOT - 4.5, "CLEAN-OUT\nCAPPED", ha="right", va="top", fontsize=4.4, color=C_BLACK, style="italic")
     pipe(ax1, WD_X, OUT4_Y, WD_X, 195 - VR, C_BLACK)
     valve(ax1, WD_X, 195, color=C_BLACK); ax1.text(WD_X + 3.75, 193.75, "BV-07", ha="left", fontsize=6, color=C_BLACK)
     pipe(ax1, WD_X, 195 + VR, WD_X, 217.5 - PR, C_BLACK)
@@ -485,7 +496,6 @@ def draw_sheet1():
 
     flex_conn(ax1, IBC3_RISER, 215, color=C_BROWN)
     flex_conn(ax1, WRX, 180, color=C_BLACK)                                 # waste INFLOW flex — on the riser
-    flex_conn(ax1, W_X, W_BOT - 9.75, color=C_BLACK, length=5)              # waste OUTLET flex — below BV-15
 
     # ── #29 — braided flex connector on BOTH ports of every pump (suction + discharge) ──
     #    Vibration isolation: a braided ½" jumper de-couples each pump from the rigid PVC run so the
@@ -658,7 +668,7 @@ def draw_sheet2():
     ibc_plan(ax2, IBC_COL_X, IBC_FAR_Y, "#BBDEFB", C_BLUE_IBC,
              "IBC-2 BLUE / IBC-4 WASTE", "Top: Blue ~900L clean\nBottom: Waste")
     # Tote outlets: centered on each column's walkway (−X) face; top + bottom tier coincide in plan
-    for yd, tags, dy in ((BLUE_IBC_Y, "IBC-3 clean-out capped; IBC-1 plugged", -220), (IBC_FAR_Y, "BV-15 (IBC-4); IBC-2 plugged", 160)):
+    for yd, tags, dy in ((BLUE_IBC_Y, "IBC-3 clean-out capped; IBC-1 plugged", -220), (IBC_FAR_Y, "IBC-4 clean-out capped; IBC-2 plugged", 160)):
         oy = yd + IBC_D / 2
         ax2.add_patch(plt.Circle((IBC_COL_X, oy), 30, fc="white", ec=C_BLUE, lw=1.6, zorder=6))
         leader(ax2, IBC_COL_X - 30, oy, IBC_COL_X - 420, oy + dy,

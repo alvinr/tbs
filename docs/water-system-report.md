@@ -198,7 +198,7 @@ Processing tray sump (P-04 suction pickup)
 
 **IBC-3 connections.** DV-01's recycle enters through IBC-3's top cap, so the returned water mixes in the tote before P-02 draws it again. P-02 and P-05 draw through a dip tube in the cap's second port, down the corridor's near support board through **BV-14**, to a tee at the foot of the P-02 riser. The cap vents through a ½in drilled hole. The bottom outlet sits under the film plane, so it carries no line: it is capped and opened only at maintenance as a clean-out, to drain the residue and settled sediment the dip tube leaves behind.
 
-**pH management:** **SV-02** samples the incoming used water ahead of DV-02, and **SV-01** samples the filtered water before DV-01 returns it to IBC-3. The Brown buffer is held at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> so the ferricyanide stays stable (§2.2). Slightly acidic water is acceptable. A citric-acid **dosing port** at the IBC-3 outlet corrects alkaline drift, and DV-01 sends out-of-range filtered water to IBC-4 instead of the buffer. The sampling and dosing procedure is in the [Operating Manual §4.2](operating-manual.md).
+**pH management:** **SV-02** samples the incoming used water ahead of DV-02, and **SV-01** samples the filtered water before DV-01 returns it to IBC-3. The Brown buffer is held at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> so the ferricyanide stays stable (§2.2). Slightly acidic water is acceptable. A ½in corked citric-acid **dosing hole** in IBC-3's bottle top, at the walkway edge, corrects alkaline drift, and DV-01 sends out-of-range filtered water to IBC-4 instead of the buffer. The sampling and dosing procedure is in the [Operating Manual §4.2](operating-manual.md).
 
 ### 4.3 Black System — Waste Containment
 
@@ -315,7 +315,7 @@ The storage side needs little upkeep by design: the totes are closed, opaque ves
 
 2. **Prussian blue particles.** Prussian blue is non-toxic, but the fine particles irritate skin and eyes. The F-1 sediment stage takes them out of the recycle loop.
 
-3. **Citric-acid dosing.** Dry acid added to iron-rich water can react exothermically and bubble, so the dosing port takes pre-dissolved solution, not dry acid.
+3. **Citric-acid dosing.** Dry acid added to iron-rich water can react exothermically and bubble, so the dosing hole takes pre-dissolved solution, not dry acid.
 
 4. **Chromium (dichromate option only).** IBC-4, and IBC-3 until measured, hold chromium(VI)-bearing water (§2.3). The only outlets are the X3/X4 camlocks, so the water is never handled open.
 

@@ -504,7 +504,7 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 **Correcting the Brown buffer pH** (SV-01 above pH 7.5, DV-01 on Brown):
 
 - [ ] 4.2.19 — Dissolve citric acid in a separate container (10 g per liter of water). Never add dry acid to the tote.
-- [ ] 4.2.20 — Add the solution at the IBC-3 outlet dosing port.
+- [ ] 4.2.20 — From the walkway, pull the cork from the IBC-3 dosing hole (bottle top, walkway edge), pour the solution in through a funnel tube and refit the cork.
 - [ ] 4.2.21 — Stir.
 - [ ] 4.2.22 — Retest at **SV-01**.
 - [ ] 4.2.23 — Still above pH 7.5: set **DV-01** to Waste.

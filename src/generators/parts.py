@@ -252,7 +252,7 @@ PARTS: list[Part] = [
          note="price 2026-11-26 (Cary 26WA41, $8.01 ea at qty 1)"),
     Part("ibc-cap-vent-stopper", "Tapered vent plug for the ½in Blue-cap vent hole (McMaster 9277K33 high-temperature tapered plug)", "plumbing-fittings",
          "water", 1, "10-pack", 15.86, 15.86, "McMaster-Carr", part_no="9277K33", url="https://www.mcmaster.com/9277K33/",
-         spec="Closes the ½in (12.7mm) vent hole drilled through the IBC-1, IBC-2 and IBC-3 caps for transport, when Blue travels full; pulled out on arrival so the totes breathe on fill and draw. Sold only in packs of 10 and used only here, so the whole pack is costed: 3 used, 7 spare. Fits a hole ID of 0.5–0.656in, 1.000in (25.4mm) long — confirmed vs the 9277K33 drawing (eng-specs/9277K33_High-Temperature Tapered Plug.pdf), so the ½in hole seats it at the small end of its range.",
+         spec="Closes the ½in (12.7mm) vent hole drilled through the IBC-1, IBC-2 and IBC-3 caps for transport, when Blue travels full; pulled out on arrival so the totes breathe on fill and draw. A 4th closes IBC-3's ½in citric-acid dosing hole (bottle top, walkway edge), pulled only to dose. Sold only in packs of 10 and used only here, so the whole pack is costed: 4 used, 6 spare. Fits a hole ID of 0.5–0.656in, 1.000in (25.4mm) long — confirmed vs the 9277K33 drawing (eng-specs/9277K33_High-Temperature Tapered Plug.pdf), so the ½in hole seats it at the small end of its range.",
          datasheet="McMaster 9277K33 drawing", dims="Ø0.5–0.656in taper × 1.000in", note="price 2026-11-27 (McMaster 9277K33, $15.86/10, owner-sourced)"),
     Part("ibc-npt-bushing", "2in MNPT × 1in FNPT reducing bushing, PVC Sch-80", "plumbing-fittings",
          "water", 7, "ea", 5.0, 5.0, "US Plastic Corp", "Home Depot",

@@ -695,8 +695,8 @@ X1_TEE_Y = SPINE_FACE_NEAR + EQT / 2   # 1215 — centered on the spine, so the 
 X1_HI_Z  = IBC_H_STK_1000 + RP + 15  # 2345.5 — the X1 run crosses IBC-2's cage top rail 15mm clear (ceiling 2388)
 CAP_BUSH_H = 12                        # 2in×1in bushing proud of the cap port (mm) — PLACEHOLDER
 CAP_FITTED = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)", "IBC Waste")          # totes whose cap inflow port carries a line fitting (no plug drawn)
-CAP_FITTED_OUT = ("IBC Blue #1", "IBC Blue #2")   # totes whose OUTER cap port carries a line (IBC-1 draw, IBC-2 fill)
-CAP_DRILLED = ("IBC Blue #1", "IBC Blue #2")   # Blue caps vent through a drilled hole: both ports carry lines
+CAP_FITTED_OUT = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)")   # totes whose OUTER cap port carries a line (IBC-1/IBC-3 draw, IBC-2 fill)
+CAP_DRILLED = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)")   # caps vented through a drilled hole: both ports carry lines (bottom outlet capped)
 # Blue VALVE STATION at the corridor front (X4740–4940, far half), valves at hand height from the walkway.
 # Two Yd planes so valve bodies clear the neighbouring plane's pipes: FILL (plane A, the X1 lane on the spine
 # top) and DRAW (plane B, clear of the far frame top rail Yd1265 and the pump heads Yd≤1234).
@@ -767,7 +767,7 @@ SHIRT_CLEAT_N = 2 * len(SHIRT_CLEAT_Z)  # 2 Yd edges × 3 stations = 6 blocks, c
 # discharge + P-01→ACC-01.  NEAR: P-02 suction (BV-03 mid) + P-05 inlet.
 SB_X0, SB_X1 = FRONT_X + S, BACK_X           # board X span (front post inner +X face → back post inner −X face)
 SB_FAR_Z  = (400, 1020)                       # far board Z extent (620mm — raised 200mm to back more of the rising pipes; tabs auto-relocate to z0+35 / z1-35)
-SB_NEAR_Z = (480, 1020)                       # near board Z extent (540mm — raised 120mm to back more of the rising pipes; tabs auto-relocate to z0+35 / z1-35)
+SB_NEAR_Z = (480, 1080)                       # near board Z extent (600mm — top raised to back BV-14's upper clip; tabs auto-relocate to z0+35 / z1-35)
 SB_NEAR_UP_Z = (1260, 1950)                   # UPPER near board — backs BV-02 (P-05) + BV-07 (P-03) valves + risers; extended DOWN to the Z1300 P-05-inlet brown horizontal and UP to the Z1902 P-03 grey horizontal
 
 # ── 5mm ply-board CUT sizes (single source for every consumer: this model, the cut sheet, panel_layout).
@@ -790,6 +790,14 @@ SB_RISER_YD_NEAR = PORT_TURN_YD_IN     # near risers, 5.5mm off the near board
 SB_FLUSH_OK = True                     # side-board clips: 5.5mm block (pump-column limit), not 18mm
 SPINE_FAR_FLUSH_OK = True              # spine +Yd face only: COL_R is fixed by the pump-port turn, so its clips get 6.5mm shims, not 18mm
 BV02_YD = PORT_TURN_YD_IN              # BV-02/BV-07 suction risers — also the 3D callout anchor
+# IBC-3 draw: a dip tube in the cap's outer port → under the upper pallet → into the corridor above the near board →
+# down the near-board plane through BV-14 → a 90° jog −X (clear of BV-03) → down → +X into a tee at the foot of the
+# P-02 riser (branch up to P-02, run +X to P-05).  The entry X sits between the DV-01 recycle (X4760) and the
+# P-02 riser (X4825); the lower riser X clears the front upright.
+IBC3_DRAW_X, IBC3_LOW_X, IBC3_JOG_Z = 4790, 4745, 700
+IBC3_DIP_YD = 975                     # the dip drops from under the pallet to the cage-mesh lane before the +Yd runner
+BV14_Z = 1010                         # above BV-03 (Z900); clips at BV14_Z ± 50 on the near board
+IBC3_TEE = (4825, PORT_TURN_YD_IN, ov.IBC_PALLET_H + 140)   # (4825,1080,290) — foot of the P-02 riser
 # Drain-pump switches S-05 (P-05) / S-03 (P-03) — sealed rockers on the near-upper board, each beside its
 # suction valve (they operate together): +X of the BV riser, level with BV-02 / BV-07, clear of the 45° handles.
 DSW_X, DSW_W, DSW_D, DSW_H = 4810, 50, 45, 75          # box −X edge · width (X) · depth off the board (Yd) · height (Z)
@@ -915,6 +923,11 @@ def support_boards(sides=("far", "near", "near-upper", "far-upper")):
             for cz in clamp_z:
                 if z_lo + 25 <= cz <= z_hi - 25:          # a clip lands only where its riser actually runs
                     p.append(clip_on_block(f"Riser P-clip ({side})", rx, cz, face_yd, ryd, True, flush_ok=SB_FLUSH_OK))
+    # near board also backs the IBC-3 draw riser: BV-14 straddled at BV14_Z ± 50, one more row on the upper leg,
+    # one on the lower leg below the −X jog
+    if "near" in sides:
+        for rx, cz in ((IBC3_DRAW_X, 820), (IBC3_DRAW_X, BV14_Z - 50), (IBC3_DRAW_X, BV14_Z + 50), (IBC3_LOW_X, 560)):
+            p.append(clip_on_block("Riser P-clip (near, IBC-3 draw)", rx, cz, YD_NEAR + EQT, SB_RISER_YD_NEAR, True, flush_ok=SB_FLUSH_OK))
     # far-upper board: the Blue valve-station risers, each on its own plane's standoff
     if "far-upper" in sides:
         for lane, rx in STN_X.items():
@@ -1212,30 +1225,38 @@ def drains_ports(sump_on_skid=False):
     _flex_jumper(p, "X1 fill (IBC-1 cap)", (c1x, c1y, X1_HI_Z), (x1r, c1y, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
     _flex_jumper(p, "X1 fill (IBC-2 cap)", (c2x, c2y, X1_HI_Z), (x2r, c2y, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
 
-    # ── IBC-3 BROWN: ONE shared bottom tap (dip tube → floor) → T-junction (cp.BROWN_TAP) that
-    #    feeds BOTH P-05 (drain) and P-02 (wall filter loop) — a single tote penetration. ──
-    tx3, ty3, tz3 = BROWN_TAP
-    yin3 = YD_NEAR - 150                                  # 896 — penetration into the Brown tote
-    p.append(draw.ruby_pipe_run("IBC-3 (Brown) bottom tap (shared P-02/P-05)",
-        [(tx3, yin3, tz3 - 100), (tx3, yin3, tz3), (tx3, ty3 - 36, tz3)], RP, color=draw.C_IBC_BROWN))  # dip tube EXTENDED to tz3-100 (bottom stays z208) — into the tee's −Yd branch end
-    p.append(draw.ruby_cylinder("IBC-3 (Brown) tap flange", tx3, YD_NEAR - 8, tz3, 36, 16, color=draw.C_STEEL, axis="y"))
-    p.append(tee("IBC-3 (Brown) tap T", tx3, ty3, tz3, run="x", branch="y-"))   # dip on −Yd; P-02 −X / P-05 +X
-    # (no check valve at the bottom tap — the shared bottom tap is just the tee feeding P-02/P-05
-    #  through BV-03/BV-02; the pumps have integral checks)
     if sump_on_skid:
-        # IBC-3 (Brown) tap → P-02 (recycle pump) suction: off the tap's −X port → riser → +X into
-        # P-02's −Yd IN port.  P-02 sits in the P-04 column slot; its IN Yd == the tap Yd (both
-        # one adapter length −Yd of the IN tip), so the run is co-planar in Yd — riser then into the port.
+        # ── IBC-3 BROWN: dip tube in the cap's outer port (the bottom outlet is capped as a clean-out) → under the
+        #    upper pallet → corridor → down the near board through BV-14 → tee at the P-02 riser foot → P-02 / P-05 ──
+        (_, _, _), (d3x, d3y, d3t) = ib.cap_ports(ib.BROWN_IBC_Y, 0)
+        tx3, ty3, tz3 = IBC3_TEE
+        p.append(draw.ruby_cylinder("IBC-3 cap draw bushing (2in MNPT x 1in FNPT)", d3x, d3y, d3t,
+                                    IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
+        pipe("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee",
+             [(d3x, d3y, DIP_FOOT_Z - ov.IBC_H_1000), (d3x, d3y, CAP_HI_Z), (IBC3_DRAW_X, d3y, CAP_HI_Z),
+              (IBC3_DRAW_X, IBC3_DIP_YD, CAP_HI_Z), (IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z),
+              (IBC3_DRAW_X, ty3, STACK_IN_Z), (IBC3_DRAW_X, ty3, IBC3_JOG_Z), (IBC3_LOW_X, ty3, IBC3_JOG_Z),
+              (IBC3_LOW_X, ty3, tz3), (tx3, ty3, tz3)], draw.C_IBC_BROWN)
+        _flex_jumper(p, "IBC-3 draw (cap)", (d3x, d3y, CAP_HI_Z), (IBC3_DRAW_X, d3y, CAP_HI_Z), draw.C_IBC_BROWN, start=2 * RP + 6)
+        p.append(ball_valve("BV-14 (IBC-3 draw)", IBC3_DRAW_X, ty3, BV14_Z, "z", hdir="-x", rot_deg=-45))
+        p.append(tee("IBC-3 draw tee (P-02 / P-05)", tx3, ty3, tz3, run="x", branch="z+"))
+        # P-02 (recycle pump) suction: straight up the near-board riser from the tee branch → +X into P-02's IN port.
         p2i = pump_in(PXC, CTR_Y, PSTACK["P-04"], "y", 1)
-        pipe("IBC-3 tap -> P-02 suction",
-             [(tx3 - 19, ty3, tz3),            # off the tap's −X run port (low, z308)
-              (tx3 - 55, ty3, tz3),            # −X nudge (X4825) clear of BV-01 (X4857-4894, the P-01 suction valve on the blue line)
-              (tx3 - 55, SB_RISER_YD_NEAR, tz3),    # −Yd onto the NEAR support-board riser plane (Yd1077, flush on the board)
-              (tx3 - 55, SB_RISER_YD_NEAR, p2i[2]), # UP the riser on the board
-              (PXC, SB_RISER_YD_NEAR, p2i[2]),      # +X to the pump column
-              p2i], draw.C_IBC_BROWN)            # +Yd INTO P-02's −Yd IN port (swept elbow at the +X→+Yd vertex)
-        port_jumper(p, "P-02 suction jumper", [p2i, (PXC, SB_RISER_YD_NEAR, p2i[2]), (tx3 - 55, SB_RISER_YD_NEAR, p2i[2]), (tx3 - 55, SB_RISER_YD_NEAR, tz3)])
-        p.append(ball_valve("BV-03 (P-02 suction)", tx3 - 55, SB_RISER_YD_NEAR, 900, "z", hdir="-x", rot_deg=-45))   # isolation on the P-02 suction riser (near board); dropped 50mm to clear the 3rd clamp row (z960) above it; whole valve rotated 45° CW so the handle swings into the IBC corridor
+        pipe("IBC-3 tee -> P-02 suction",
+             [(tx3, ty3, tz3), (tx3, ty3, p2i[2]), (PXC, ty3, p2i[2]), p2i], draw.C_IBC_BROWN)
+        port_jumper(p, "P-02 suction jumper", [p2i, (PXC, ty3, p2i[2]), (tx3, ty3, p2i[2]), (tx3, ty3, tz3)])
+        p.append(ball_valve("BV-03 (P-02 suction)", tx3, ty3, 900, "z", hdir="-x", rot_deg=-45))   # isolation on the P-02 suction riser (near board); handle swings into the IBC corridor
+    else:
+        # ── IBC-3 BROWN: ONE shared bottom tap (dip tube → floor) → T-junction (cp.BROWN_TAP) that
+        #    feeds BOTH P-05 (drain) and P-02 (wall filter loop) — a single tote penetration. ──
+        tx3, ty3, tz3 = BROWN_TAP
+        yin3 = YD_NEAR - 150                                  # 896 — penetration into the Brown tote
+        p.append(draw.ruby_pipe_run("IBC-3 (Brown) bottom tap (shared P-02/P-05)",
+            [(tx3, yin3, tz3 - 100), (tx3, yin3, tz3), (tx3, ty3 - 36, tz3)], RP, color=draw.C_IBC_BROWN))  # dip tube EXTENDED to tz3-100 (bottom stays z208) — into the tee's −Yd branch end
+        p.append(draw.ruby_cylinder("IBC-3 (Brown) tap flange", tx3, YD_NEAR - 8, tz3, 36, 16, color=draw.C_STEEL, axis="y"))
+        p.append(tee("IBC-3 (Brown) tap T", tx3, ty3, tz3, run="x", branch="y-"))   # dip on −Yd; P-02 −X / P-05 +X
+        # (no check valve at the bottom tap — the shared bottom tap is just the tee feeding P-02/P-05
+        #  through BV-03/BV-02; the pumps have integral checks)
     # P-05 (Brown drain) suction: shared tap T → +X run end → rise to P-05 IN (−Yd manifold)
     p5i = (PXC, PIY, _piz("P-05")); p5o = (PXC, POY, _piz("P-05"))
     z05 = _piz("P-05")

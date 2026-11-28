@@ -243,7 +243,7 @@ C — water pumps P-01–P-05 (P-04 on the pinhole-wall filter skid, others in t
 
 *Components: 1" PVC header + isolation valves, 4× 12V pumps on plumbing panel (P-01 Blue spray bar supply,
 P-02 Brown recycle via filter, P-03 waste evacuation, P-04 tray sump pickup),
-two 0.75 L pressure accumulators — ACC-01 (corridor, damps the main filter loop) and ACC-02 (on the filter skid, damps the recycle-spray pump P-02), a two-port top cap per tote, a 2" NPS male bottom outlet per tote — bottom tier with its own 1" shutoff (BV-14, BV-15), top tier capped,
+two 0.75 L pressure accumulators — ACC-01 (corridor, damps the main filter loop) and ACC-02 (on the filter skid, damps the recycle-spray pump P-02), a two-port top cap per tote, a 2" NPS male bottom outlet per tote — IBC-4's with its own 1" shutoff (BV-15), IBC-1/2/3 capped (IBC-3 drawn by dip tube through BV-14),
 the Blue valve station (X1 → CV-1 → fill tee → BV-16 / BV-17 → both Blue caps; dip tubes → BV-12 / BV-13 → draw tee → BV-01 → P-01; Blue caps vented by a drilled hole), Circuit C.
 Mounted on 18mm exterior ply plumbing panel (near IBC column face), in the IBC plumbing corridor.*
 
@@ -285,7 +285,7 @@ for the few generators not yet repointed (overview Blue-trunk shelf, walkway/wei
 | IBC dimensions | same as Blue | `IBC_W`, `IBC_D`, `IBC_H_600` |
 
 *Components: 1× 1,000L caged composite IBC (Y-stacked behind Blue stack, right end zone),
-bottom outlet with shutoff BV-14 feeding P-02 and P-05,
+dip-tube draw through the top cap and shutoff BV-14 feeding P-02 and P-05 (bottom outlet capped as a clean-out),
 3-stage Big Blue filter bank (5μm sediment → KDF-55 → carbon, wall-mounted on the filter skid), Shurflo P-04 (tray drain),
 3-way diverter valves 3W-DV-01 and 3W-DV-02, SV-01 pH sample tap.
 Filled through its top cap by the DV-01 recycle (P-04 tray-sump pickup → filters).*

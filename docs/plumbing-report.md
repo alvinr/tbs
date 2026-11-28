@@ -97,7 +97,7 @@ All pumps are identical Shurflo 2088-554-144 units: 12VDC, 3.5 GPM, 45 PSI,
 self-priming diaphragm. Vertical mount, ports at the head, 127mm body width ×
 216mm body height × ~114mm protrusion. Each mounts on a stainless 4-bolt bracket
 through the plywood. They sit in a single vertical column in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor;
-P-01 draws both top-tier Blue totes through dip tubes in their top caps, P-02 and P-05 share the IBC-3 outlet (near
+P-01 draws both top-tier Blue totes through dip tubes in their top caps, P-02 and P-05 share IBC-3's dip-tube draw (near
 column), and P-03 draws the IBC-4 outlet (far column).
 
 #### Pump electrical — Circuit C1 (corridor) / C2 (tray drain)
@@ -187,7 +187,7 @@ pump, providing steady flow to the spray bar.
 | BV-07 | 1/2" | Corridor | P-03 (waste evacuation) suction isolation |
 | BV-12 | 1" | Blue valve station | IBC-1 draw (dip tube) — to the draw tee → BV-01 |
 | BV-13 | 1" | Blue valve station | IBC-2 draw (dip tube) — to the draw tee → BV-01 |
-| BV-14 | 1" | IBC-3 | Tote outlet shutoff (Brown) — to P-02 and P-05 |
+| BV-14 | 1" | Near board | IBC-3 draw (dip tube) — to the P-02 / P-05 tee |
 | BV-15 | 1" | IBC-4 | Tote outlet shutoff (Waste) — to P-03 |
 | BV-16 | 1" | Blue valve station | IBC-1 fill — from the X1 fill tee |
 | BV-17 | 1" | Blue valve station | IBC-2 fill — from the X1 fill tee |
@@ -196,25 +196,33 @@ BV-01/BV-02/BV-03/BV-07 are the Corridor panel pump-suction isolation valves; **
 isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" Banjo V050FP quarter-turn
 **2-way** ball valves (Grainger 803HZ1).
 
-**Tote outlet shutoffs (BV-14, BV-15).** The totes are ordered with a 2" NPS male threaded bottom
+**Tote outlets (BV-15).** The totes are ordered with a 2" NPS male threaded bottom
 outlet and no factory valve. The outlets sit on the totes' walkway (−X) face, centered on the 1,000mm side,
-at Z140 — under the film plane's bottom edge (Z160), where there is no room for a valve. On the bottom tier each
+at Z140 — under the film plane's bottom edge (Z160), where there is no room for a valve. IBC-4's
 outlet takes a 2" NPS female × ¾" garden-hose (NHR) male adapter with its own gasket (Cary 26WN2H, made by CPP as
 HMFNHR/7520M/027: Ø76 × 57mm overall, [drawing](https://www.thecarycompany.com/media/pdf/specs/26WN2H.pdf)), then a
 90° garden-hose swivel elbow that turns the line along the tote face, low under the film plane, into the corridor.
-The shutoff, a 1" Banjo V100FP ball valve, sits on that line in the corridor at hand height. The top-tier outlets (IBC-1, IBC-2)
-would sit inside the film plane's travel envelope, so they carry no line: each is closed by a 2" NPS cap
-(Snyder GEM 34700795, EPDM gasket, tethered).
+The shutoff BV-15, a 1" Banjo V100FP ball valve, sits on that line in the corridor. The IBC-1, IBC-2 and IBC-3 outlets
+carry no line (the top tier would sit inside the film plane's travel envelope; IBC-3 draws by dip tube): each is
+closed by a 2" NPS cap (Snyder GEM 34700795, EPDM gasket, tethered). IBC-3's is a maintenance clean-out, opened to
+drain the residue and sediment below the dip tube's foot.
 
 **Tote top caps.** Every tote's inflow enters through its 6" top cap, a two-port cap with two 2" NPT
-ports (Cary 26WA34): X1 feeds both Blue totes, DV-01's recycle feeds IBC-3, and the merged
+ports (Cary 26WA34): X1 feeds both Blue totes, DV-01's recycle feeds IBC-3 (whose second port carries its dip-tube draw), and the merged
 DV-01/DV-02 waste feeds IBC-4. Each line port takes a 2"×1" NPT reducing bushing and a 1" hose barb.
 On the bottom tier (IBC-3, IBC-4) the upper tote's pallet sits on the cage, so each inflow passes in through the
 cage mesh under the top rail, runs over the bottle top beside the cap, rises into the upper pallet's open underside
 (50mm over the cap, to be confirmed on a supplied stack) and turns down into the bushing; the flex jumper sits on the
 run over the bottle top.
-On the bottom tier the second port takes a 2" NPT manual-vent plug (Cary 26WA41), open in service so the tote lets air
+IBC-4's second port takes a 2" NPT manual-vent plug (Cary 26WA41), open in service so the tote lets air
 out as it fills and in as a pump draws it down, and closed for transport.
+
+**IBC-3 draw.** A dip tube in IBC-3's outer cap port reaches to just above the bottle floor. Its line turns
+horizontal above the bushing (flex jumper on that run), runs under the upper pallet, drops to the cage-mesh lane
+beside the DV-01 recycle and enters the corridor above the near support board. It comes down the near board through
+**BV-14** (Z1010, a P-clip below and above, handle turned toward the walkway), jogs −X clear of BV-03, and joins a
+tee at the foot of the P-02 riser: the branch rises through BV-03 to P-02, the run continues +X to the P-05 riser.
+The cap vents through a ½in drilled hole, closed by a rubber stopper for transport.
 
 **Blue caps and valve station (IBC-1, IBC-2).** Both Blue cap ports carry a line: one takes the fill, the
 other a dip tube that reaches to just above the bottle floor. Each line turns horizontal right above its

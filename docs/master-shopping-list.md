@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $446 | $563 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $3,933 | $4,391 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $7,159 | $8,514 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $7,196 | $8,553 |
 | 6. Electrical — power, circuits, wiring | $3,545 | $3,650 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,230 | $3,040 |
 | 10. Printmaking tools & consumables | $349 | $349 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$28,640** | **~$37,058** |
+| **TOTAL (base build + 50-print run)** | **~$28,677** | **~$37,097** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -276,7 +276,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [M6×25 SHCS 18-8 SS, 4× (plate → adapter)](https://www.mcmaster.com/92314A669/) (92314A669) | 4 ea | McMaster-Carr | front-board | $1 |
 | [M6 flat washer, 18-8 SS, 4× (under the mount-bolt heads)](https://www.mcmaster.com/91455a120/) (91455A120) | 4 ea | McMaster-Carr | front-board | $0 |
 | [M6 knurled thumb screws, 4× (retaining ring)](https://www.mcmaster.com/99607A293/) (99607A293) | 4 ea | McMaster-Carr | front-board | $35 |
-| 103× cushioned pipe P-clips (3/4" + 1/2" pipe) | 103 ea | Local fab | water | $57–$98 |
+| 107× cushioned pipe P-clips (3/4" + 1/2" pipe) | 107 ea | Local fab | water | $59–$102 |
 | [1/2"–1 1/4" SS hose clamp (pump flex jumpers)](https://www.homedepot.com/p/Everbilt-1-2-1-1-4-in-Stainless-Steel-Hose-Clamp-10-Pack-671255E/202262870) (202262870) | 2 10-pack | Local fab | water | $36 |
 | 12× steel L-brackets (side-panel pipe-run boards) + 4 skid standoff clamps | 1 lot | (cut from walkway-right-bearer) | water | $0 |
 | [Ratchet straps, 25mm](https://www.homedepot.com/p/312994495) (FH0829) | 1 4-pack | Local fab | ventilation | $10 |
@@ -311,7 +311,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Grating clips | 30 ea | McNichols | walkway | $30–$50 |
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped boss)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | $17 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T62-7767T236/) (7767T62) | 9 ft | McMaster-Carr | walkway | $116 |
-| **fasteners-hardware subtotal** | | | | **$2,596–$2,870** |
+| **fasteners-hardware subtotal** | | | | **$2,598–$2,873** |
 
 ### optics
 
@@ -343,9 +343,9 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [1" FNPT × 1" hose barb (Banjo)](https://www.usplastic.com/catalog/item.aspx?itemid=135154) (31544) | 8 ea | US Plastic Corp | water | $24 |
 | [1" MNPT × 1" hose barb (Banjo HB100)](https://www.usplastic.com/catalog/item.aspx?itemid=135135) (31527) | 8 ea | US Plastic Corp | water | $14 |
 | [1" NPT spring check valve (CV1 — X1 fill)](https://www.usplastic.com/catalog/item.aspx?itemid=31415) (31415) | 1 ea | US Plastic Corp | water | $24 |
-| [1" PVC Sch-40 pressure pipe](https://www.homedepot.com/p/319692953) (22405) | 8 stick | Local fab | water | $69 |
+| [1" PVC Sch-40 pressure pipe](https://www.homedepot.com/p/319692953) (22405) | 9 stick | Local fab | water | $78 |
 | 1" PVC Sch-40 slip 45° elbow | 2 ea | Local fab | water | $3–$6 |
-| [1" PVC Sch-40 slip 90° elbow](https://www.homedepot.com/p/203812125) (PVC023001000HD) | 23 ea | Local fab | water | $35 |
+| [1" PVC Sch-40 slip 90° elbow](https://www.homedepot.com/p/203812125) (PVC023001000HD) | 30 ea | Local fab | water | $46 |
 | [1" PVC Sch-40 slip tee](https://www.homedepot.com/p/203812199) (PVC024001000HD) | 4 ea | Local fab | water | $9 |
 | [1" PVC slip×MNPT male adapter](https://www.homedepot.com/p/203811640) (PVC021091000HD) | 32 ea | Local fab | water | $37 |
 | [1" reinforced PVC suction hose, 25 ft](https://www.homedepot.com/p/310837595) (6213100025) | 1 25ft coil | Local fab | tray | $66 |
@@ -362,8 +362,8 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [1/2"×1" NPT bushing reducer](https://www.homedepot.com/p/204836713) (PVC021121800HD) | 1 ea | Local fab | water | $3 |
 | 2" polypropylene camlock dust cap (fits the 2" male adapter) | 3 ea | US Plastic Corp | water | $18–$45 |
 | [2" polypropylene camlock pairs (M+F)](https://www.usplastic.com/catalog/item.aspx?itemid=30754) (30754) | 4 pair | US Plastic Corp | water | $92 |
-| 2in MNPT × 1in FNPT reducing bushing, PVC Sch-80 | 6 ea | US Plastic Corp | water | $30 |
-| [2in NPT PE bung plug with manual vent, EPDM gasket (Cary 26WA41)](https://www.thecarycompany.com/2-inch-npt-green-pe-drum-plug-manual-vent) (26WA41) | 2 ea | The Cary Company | water | $16 |
+| 2in MNPT × 1in FNPT reducing bushing, PVC Sch-80 | 7 ea | US Plastic Corp | water | $35 |
+| [2in NPT PE bung plug with manual vent, EPDM gasket (Cary 26WA41)](https://www.thecarycompany.com/2-inch-npt-green-pe-drum-plug-manual-vent) (26WA41) | 1 ea | The Cary Company | water | $8 |
 | [3-way diverter valve 1" FNPT](https://www.usplastic.com/catalog/item.aspx?itemid=31268) (31268) | 1 ea | US Plastic Corp | water | $61 |
 | [3-way diverter valve 1/2" FNPT](https://www.usplastic.com/catalog/item.aspx?itemid=22365) (22365) | 2 ea | US Plastic Corp | water | $48 |
 | [3/4 × 3/4 × 1/2in reducing barbed tee (flex hose → manifold center feed)](https://www.dripdepot.com/pvc-barbed-reducing-tee-left-three-quarter-inch-right-three-quarter-inch-center-half-inch) (14683) | 1 ea | DripDepot | spray | $2 |
@@ -376,13 +376,13 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Banjo V050FP ball valve 1/2" FNPT](https://www.grainger.com/product/803HZ1) (803HZ1) | 2 ea | Grainger | water | $48 |
 | [Banjo V100FP ball valve 1" FNPT](https://www.usplastic.com/catalog/item.aspx?itemid=30653) (30653) | 6 ea | US Plastic Corp | water | $297 |
 | [Bulkhead fitting 2" NPT (polypropylene)](https://www.usplastic.com/catalog/item.aspx?itemid=32200) (32200) | 3 ea | US Plastic Corp | water | $63 |
-| [IBC outlet adapter, 2in NPS female × ¾in NHR (garden hose) male, with gasket (Cary 26WN2H = CPP HMFNHR/7520M/027)](https://www.thecarycompany.com/2-female-nps-gasket-to-3-4-nhr-garden-hose-adapter) (26WN2H) | 2 ea | The Cary Company | water | $49 |
-| [IBC outlet cap, 2in NPS, PE with EPDM gasket + cable tie (Snyder GEM 34700795)](https://shop.snydernet.com/ibc-accessories/2-inch-nps-gem-cap-with-epdm-gasket-and-cable-tie-snyder-34700795.asp) (34700795) | 2 ea | Snyder Industries | water | $86 |
+| [IBC outlet adapter, 2in NPS female × ¾in NHR (garden hose) male, with gasket (Cary 26WN2H = CPP HMFNHR/7520M/027)](https://www.thecarycompany.com/2-female-nps-gasket-to-3-4-nhr-garden-hose-adapter) (26WN2H) | 1 ea | The Cary Company | water | $24 |
+| [IBC outlet cap, 2in NPS, PE with EPDM gasket + cable tie (Snyder GEM 34700795)](https://shop.snydernet.com/ibc-accessories/2-inch-nps-gem-cap-with-epdm-gasket-and-cable-tie-snyder-34700795.asp) (34700795) | 3 ea | Snyder Industries | water | $128 |
 | [pH sample tap (SV-01) — 1/2" PP ball valve + barb spout + branch tee](https://www.usplastic.com/catalog/item.aspx?itemid=36903) (36903) | 1 ea | US Plastic Corp | water | $19 |
 | [pH sample tap (SV-02) — 1/2" PP ball valve + barb spout + branch tee](https://www.usplastic.com/catalog/item.aspx?itemid=36903) (36903) | 1 ea | US Plastic Corp | water | $19 |
 | [Tapered vent plug for the ½in Blue-cap vent hole (McMaster 9277K33 high-temperature tapered plug)](https://www.mcmaster.com/9277K33/) (9277K33) | 1 10-pack | McMaster-Carr | water | $16 |
 | [½" PVC Sch-40 pipe (tap relocation)](https://www.homedepot.com/p/319692959) (30-05010HD) | 1 stick | Local fab | shelf | $5 |
-| **plumbing-fittings subtotal** | | | | **$1,538–$1,588** |
+| **plumbing-fittings subtotal** | | | | **$1,573–$1,623** |
 
 ### seals-gaskets
 
@@ -538,11 +538,11 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 91 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,389–$7,758 |
+| Local fab | 91 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,410–$7,781 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 24 | aluminum, ducting-ventilation, steel-structural | $2,325–$3,122 |
 | McMaster-Carr | 101 | adhesives-finishes, aluminum, bearings-motion, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $2,956–$2,964 |
-| US Plastic Corp | 19 | plastics-sheet, plumbing-fittings | $2,708–$2,755 |
+| US Plastic Corp | 19 | plastics-sheet, plumbing-fittings | $2,713–$2,760 |
 | Amazon | 51 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,504–$2,583 |
 | Online Metals | 6 | aluminum, stainless-sheet, steel-structural | $1,229–$1,939 |
 | Grainger | 10 | aluminum, bearings-motion, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $1,682 |
@@ -564,10 +564,10 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | LED Profiles | 1 | electrical-distribution | $189 |
 | Harbor Freight | 2 | fasteners-hardware | $118–$176 |
 | Eagle Aluminum | 1 | aluminum | $152 |
-| The Cary Company | 3 | plumbing-fittings | $131 |
+| Snyder Industries | 1 | plumbing-fittings | $128 |
 | Super Bright LEDs | 2 | electrical-distribution | $122 |
 | Lenox Laser | 1 | optics | $60–$120 |
-| Snyder Industries | 1 | plumbing-fittings | $86 |
+| The Cary Company | 3 | plumbing-fittings | $99 |
 | HitLights | 1 | electrical-distribution | $75–$85 |
 | Uline | 1 | seals-gaskets | $40–$80 |
 | Pac-Nor Anodizing | 1 | adhesives-finishes | $40–$80 |

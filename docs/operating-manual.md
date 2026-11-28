@@ -36,7 +36,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 - [ ] 0.1.1 — Check the **master pump switch** (Electrical Panel) is OFF.
 - [ ] 0.1.2 — Check drain-pump switches **S-05** and **S-03** (near-upper side board) are OFF.
-- [ ] 0.1.3 — Open the IBC-3 outlet shutoff **BV-14**, on the tote's walkway face.
+- [ ] 0.1.3 — Open the IBC-3 draw valve **BV-14**, on the near support board in the corridor.
 - [ ] 0.1.4 — Close **BV-15** (IBC-4 outlet); it opens only to pump out Waste (TU.17).
 - [ ] 0.1.5 — Close the Blue fill valves **BV-16** (IBC-1) and **BV-17** (IBC-2), on the Blue valve station at the corridor front.
 - [ ] 0.1.6 — Close the Blue draw valves **BV-12** (IBC-1) and **BV-13** (IBC-2), on the Blue valve station.
@@ -46,7 +46,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.1.10 — Close **BV-06** (spray off).
 - [ ] 0.1.11 — Check the X3 and X4 **dust caps** are on.
 - [ ] 0.1.12 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
-- [ ] 0.1.13 — Remove the rubber **vent stoppers** from the IBC-1 and IBC-2 top caps.
+- [ ] 0.1.13 — Remove the rubber **vent stoppers** from the IBC-1, IBC-2 and IBC-3 top caps.
 
 **Fill — before the container is lifted**
 
@@ -68,7 +68,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.1.26 — Open **BV-03** (P-02 suction).
 - [ ] 0.1.27 — Set **BV-05** to Blue.
 - [ ] 0.1.28 — Set **3W-DV-02** to Brown (IBC-3).
-- [ ] 0.1.29 — Open the **vent plugs** on the IBC-3 and IBC-4 top caps.
+- [ ] 0.1.29 — Open the **vent plug** on the IBC-4 top cap.
 
 **Test**
 
@@ -82,8 +82,8 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.1.37 — Close **BV-06**.
 - [ ] 0.1.38 — Check the P-04 **suction pickup** is seated in the sump well.
 - [ ] 0.1.39 — Check the P-04 **suction hose** is connected over the tray rim.
-- [ ] 0.1.40 — Close the **vent plugs** on the IBC-3 and IBC-4 top caps before the container is lifted.
-- [ ] 0.1.41 — Push the rubber **vent stoppers** into the IBC-1 and IBC-2 top-cap vent holes.
+- [ ] 0.1.40 — Close the **vent plug** on the IBC-4 top cap before the container is lifted.
+- [ ] 0.1.41 — Push the rubber **vent stoppers** into the IBC-1, IBC-2 and IBC-3 top-cap vent holes.
 
 ### 0.2 Chemistry — Part A (Ferric Ammonium Oxalate)
 **Lighting: white light.**
@@ -216,8 +216,8 @@ The container arrives in transport mode: panel swung in and held by the two wall
 ![Cargo-door end — Transport vs Operational (56° panel swing)](assets/assembly-overview-plan.png)
 
 - [ ] 1.3.1 — Open and secure the **cargo doors**.
-- [ ] 1.3.2 — Open the **vent plugs** on the IBC-3 and IBC-4 top caps.
-- [ ] 1.3.3 — Remove the rubber **vent stoppers** from the IBC-1 and IBC-2 top caps.
+- [ ] 1.3.2 — Open the **vent plug** on the IBC-4 top cap.
+- [ ] 1.3.3 — Remove the rubber **vent stoppers** from the IBC-1, IBC-2 and IBC-3 top caps.
 - [ ] 1.3.4 — Slack the bottom **wall-stay turnbuckle**.
 - [ ] 1.3.5 — Pull the **cotter** and clevis pin at the bottom wall-anchor eye.
 - [ ] 1.3.6 — Swing the bottom **stay** clear (or unpin both ends and stow it).
@@ -652,8 +652,8 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.42 — Switch off all circuits except the safelight standby.
 - [ ] 5.5.43 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
 - [ ] 5.5.44 — Re-check their tension after the first 50 km.
-- [ ] 5.5.45 — Close the **vent plugs** on the IBC-3 and IBC-4 top caps.
-- [ ] 5.5.46 — Push the rubber **vent stoppers** into the IBC-1 and IBC-2 top-cap vent holes.
+- [ ] 5.5.45 — Close the **vent plug** on the IBC-4 top cap.
+- [ ] 5.5.46 — Push the rubber **vent stoppers** into the IBC-1, IBC-2 and IBC-3 top-cap vent holes.
 - [ ] 5.5.47 — Check **dust caps** are on X1, X3 and X4.
 - [ ] 5.5.48 — Check **BV-02** and **BV-07** are closed.
 - [ ] 5.5.49 — Check **S-05** and **S-03** are OFF.
@@ -669,10 +669,10 @@ Recurring upkeep between deployments. The design reason for each item is in the 
 
 | Task | Frequency | Procedure |
 |------|-----------|-----------|
-| Flush Brown IBC-3 | Every 5 prints | Rinse with clean water and inspect for sediment. The rinse goes out with the Brown pump-out (X3), on the route for the chemistry in use. |
+| Flush Brown IBC-3 | Every 5 prints | Rinse with clean water and inspect for sediment. The rinse goes out with the Brown pump-out (X3). The dip tube leaves the bottom ~30mm behind: drain that residue and its sediment through the IBC-3 clean-out (the capped bottom outlet) into a container. Both go out on the route for the chemistry in use. |
 | Drain and rinse the Blue IBCs | Annually, or before long storage | Prevents biofilm. |
-| Inspect the outlet shutoffs (BV-14, BV-15), the Blue valve station (BV-12, BV-13, BV-16, BV-17), the Blue outlet caps and every flex jumper | Before every transport | Check for leaks. |
-| Tote top caps, vent plugs and vent holes | Monthly | Check each cap is tight, each vent plug (IBC-3, IBC-4) opens and closes freely, and each Blue cap's vent hole is clear. |
+| Inspect BV-14 (IBC-3 draw), the IBC-4 outlet shutoff (BV-15), the Blue valve station (BV-12, BV-13, BV-16, BV-17), the IBC-1/2/3 outlet caps and every flex jumper | Before every transport | Check for leaks. |
+| Tote top caps, vent plug and vent holes | Monthly | Check each cap is tight, the IBC-4 vent plug opens and closes freely, and the IBC-1/2/3 vent holes are clear. |
 
 Wear nitrile gloves and eye protection when handling the wash tray, liner or filter cartridges: the
 fine Prussian blue particles irritate skin and eyes.

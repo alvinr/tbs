@@ -447,9 +447,9 @@ def draw_corridor_panel():
 
     stacks = [("P-01", C_BLUE, "FROM IBC-1 (BLUE)\n−X, up past BV-01,\nbehind panel to IBC-1", None,
                "TO ACC-01 IN", None),
-              ("P-04", C_BROWN, "FROM IBC-3 (BROWN)\n−X, down past BV-03\nto the shared tap", None,
+              ("P-04", C_BROWN, "FROM IBC-3 (BROWN)\n−X, down past BV-03\nto the IBC-3 draw tee", None,
                "TO ACC-02 (skid)\n−X, down the far board,\nunder-walkway ribbon", None),
-              ("P-05", C_BROWN, "FROM IBC-3 (BROWN)\n−X, down past BV-02,\nshirt riser to the tap", None,
+              ("P-05", C_BROWN, "FROM IBC-3 (BROWN)\n−X, down past BV-02,\nshirt riser to the draw tee", None,
                "TO X3 PORT\n+X behind the panel", None),
               ("P-03", C_BLACK_SYS, "FROM IBC-4 (WASTE)\n−X, down past BV-07,\nspine pickup riser", None,
                "TO X4 PORT\n+X behind the panel", None)]
@@ -1327,13 +1327,14 @@ def spine_view(side):
         run3d("Draw tee -> P-01 suction", C_BLUEB, zorder=10)
         note(cwp.STN_DRAW_TEE_X + 15, cwp.STN_DRAW_TEE_Z - 25, "BLUE DRAW TEE\n(BV-12 / BV-13 above)",
              C_BLUEB, ha="left", va="center", fs=4.4)
-        # IBC-3 shared bottom tap (tee along X) → P-02 (−X) / P-05 (+X) suctions
-        tx3, _, tz3 = cwp.BROWN_TAP
-        run3d("IBC-3 (Brown) bottom tap (shared P-02/P-05)", C_BROWNB, zorder=10)
+        # IBC-3 draw: dip tube in the top cap → down the near board through BV-14 → tee at the P-02 riser foot
+        #   → P-02 (up the riser) / P-05 (+X, shirt riser)
+        tx3, _, tz3 = cwp.IBC3_TEE
+        run3d("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", C_BROWNB, zorder=10)
         _rect(tx3 - 30, tz3 - 15, 60, 30, "white", ec=C_BROWNB, lw=1.3, z0=13)
-        run3d("IBC-3 tap -> P-02 suction", C_BROWNB, zorder=9)
+        run3d("IBC-3 tee -> P-02 suction", C_BROWNB, zorder=9)
         run3d("Brown tap -> P-05 inlet", C_BROWNB, zorder=12)
-        leader(axb, tx3 - 30, tz3, 4740, 470, "IBC-3 (Brown) shared bottom tap\n→ P-02 (−X) · P-05 (+X, shirt riser)",
+        leader(axb, tx3 - 30, tz3, 4740, 470, "IBC-3 draw tee (dip tube via BV-14)\n→ P-02 (up) · P-05 (+X, shirt riser)",
                color=C_BROWNB, fs=4.2, ha=_ha("right"), va="center", arrow_style="-|>", font=FB)
         # X4 waste pickup: IBC-4 bottom → up the spine → −X wrap → up past BV-07 → P-03 IN
         run3d("X4 Waste (P-03) pickup", C_WASTEB, zorder=14)
@@ -1347,7 +1348,7 @@ def spine_view(side):
         run3d("Blue supply trunk -> spray bar / TAP-01 (off-panel)", C_BLUEB, zorder=16, xmin=GAPX + 1)
         _flowhead(GAPX + 1, 200, "left", C_BLUEB)
         note(GAPX - 10, 250, "Blue supply → spray bar / TAP-01", C_BLUEB, ha="right")
-        for bv, col in (("BV-01", C_BLUEB), ("BV-03", C_BROWNB), ("BV-02", C_BROWNB), ("BV-07", C_WASTEB)):
+        for bv, col in (("BV-01", C_BLUEB), ("BV-03", C_BROWNB), ("BV-14", C_BROWNB), ("BV-02", C_BROWNB), ("BV-07", C_WASTEB)):
             c = W["checks"][bv]
             valve_ball(axb, c[0], c[2], 16, col, vert=True, zorder=18)
             if bv == "BV-01":               # BV-01 sits between the P-02 riser and the pump — label out on a leader

@@ -196,7 +196,7 @@ Processing tray sump (P-04 suction pickup)
 
 **DV-02 — separating the drain.** DV-02 sits ahead of the filters, so any wash can go straight to IBC-4 without passing through the filter train or entering the recycle loop. It serves two cases: wash 1 under the dichromate option, which carries most of the chromium (§2.3), and drain water heavily loaded by a failed coat or a spill.
 
-**IBC-3 connections.** DV-01's recycle enters through IBC-3's top cap, so the returned water mixes in the tote before P-02 draws it again. P-02 and P-05 draw from the tote's bottom outlet through its shutoff **BV-14**.
+**IBC-3 connections.** DV-01's recycle enters through IBC-3's top cap, so the returned water mixes in the tote before P-02 draws it again. P-02 and P-05 draw through a dip tube in the cap's second port, down the corridor's near support board through **BV-14**, to a tee at the foot of the P-02 riser. The cap vents through a ½in drilled hole. The bottom outlet sits under the film plane, so it carries no line: it is capped and opened only at maintenance as a clean-out, to drain the residue and settled sediment the dip tube leaves behind.
 
 **pH management:** **SV-02** samples the incoming used water ahead of DV-02, and **SV-01** samples the filtered water before DV-01 returns it to IBC-3. The Brown buffer is held at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> so the ferricyanide stays stable (§2.2). Slightly acidic water is acceptable. A citric-acid **dosing port** at the IBC-3 outlet corrects alkaline drift, and DV-01 sends out-of-range filtered water to IBC-4 instead of the buffer. The sampling and dosing procedure is in the [Operating Manual §4.2](operating-manual.md).
 

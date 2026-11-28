@@ -795,7 +795,8 @@ BV02_YD = PORT_TURN_YD_IN              # BV-02/BV-07 suction risers — also the
 # P-02 riser (branch up to P-02, run +X to P-05).  The entry X sits between the DV-01 recycle (X4760) and the
 # P-02 riser (X4825); the lower riser X clears the front upright.
 IBC3_DRAW_X, IBC3_LOW_X, IBC3_JOG_Z = 4790, 4745, 700
-IBC3_DIP_YD = 975                     # the dip drops from under the pallet to the cage-mesh lane before the +Yd runner
+IBC3_CAP_EXIT_X = 5400                # the draw leaves the cap +X, clear of the cap rim, so it never crosses the recycle (Yd642)
+IBC3_DIP_YD = 975                     # the draw runs -X at STACK_IN_Z along this lane, inside the corridor face
 BV14_Z = 1010                         # above BV-03 (Z900); clips at BV14_Z ± 50 on the near board
 IBC3_TEE = (4825, PORT_TURN_YD_IN, ov.IBC_PALLET_H + 140)   # (4825,1080,290) — foot of the P-02 riser
 # Drain-pump switches S-05 (P-05) / S-03 (P-03) — sealed rockers on the near-upper board, each beside its
@@ -1233,11 +1234,12 @@ def drains_ports(sump_on_skid=False):
         p.append(draw.ruby_cylinder("IBC-3 cap draw bushing (2in MNPT x 1in FNPT)", d3x, d3y, d3t,
                                     IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
         pipe("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee",
-             [(d3x, d3y, DIP_FOOT_Z - ov.IBC_H_1000), (d3x, d3y, CAP_HI_Z), (IBC3_DRAW_X, d3y, CAP_HI_Z),
-              (IBC3_DRAW_X, IBC3_DIP_YD, CAP_HI_Z), (IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z),
-              (IBC3_DRAW_X, ty3, STACK_IN_Z), (IBC3_DRAW_X, ty3, IBC3_JOG_Z), (IBC3_LOW_X, ty3, IBC3_JOG_Z),
+             [(d3x, d3y, DIP_FOOT_Z - ov.IBC_H_1000), (d3x, d3y, CAP_HI_Z), (IBC3_CAP_EXIT_X, d3y, CAP_HI_Z),
+              (IBC3_CAP_EXIT_X, d3y, STACK_IN_Z), (IBC3_CAP_EXIT_X, IBC3_DIP_YD, STACK_IN_Z),
+              (IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z), (IBC3_DRAW_X, ty3, STACK_IN_Z), (IBC3_DRAW_X, ty3, IBC3_JOG_Z), (IBC3_LOW_X, ty3, IBC3_JOG_Z),
               (IBC3_LOW_X, ty3, tz3), (tx3, ty3, tz3)], draw.C_IBC_BROWN)
-        _flex_jumper(p, "IBC-3 draw (cap)", (d3x, d3y, CAP_HI_Z), (IBC3_DRAW_X, d3y, CAP_HI_Z), draw.C_IBC_BROWN, start=2 * RP + 6)
+        _flex_jumper(p, "IBC-3 draw (cap)", (IBC3_CAP_EXIT_X, IBC3_DIP_YD, STACK_IN_Z), (IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z),
+                     draw.C_IBC_BROWN, start=2 * RP + 6)
         p.append(ball_valve("BV-14 (IBC-3 draw)", IBC3_DRAW_X, ty3, BV14_Z, "z", hdir="-x", rot_deg=-45))
         p.append(tee("IBC-3 draw tee (P-02 / P-05)", tx3, ty3, tz3, run="x", branch="z+"))
         # P-02 (recycle pump) suction: straight up the near-board riser from the tee branch → +X into P-02's IN port.

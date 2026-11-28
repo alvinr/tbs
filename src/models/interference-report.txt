@@ -1,8 +1,6 @@
-routing-sources-sha: 02276e3f8794
-model=water  pipes=683 solids=812  interferences=0
-pipe-on-pipe crossings=1
-  PIPE  Blue supply trunk -> spray bar / TAP-01 (off
-    x  PIPE  Brown tap -> P-05 inlet                       cross (5003,1074,290)  centerline 12mm < 21mm
+routing-sources-sha: 93dc2008d365
+model=water  pipes=689 solids=812  interferences=0
+pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
 

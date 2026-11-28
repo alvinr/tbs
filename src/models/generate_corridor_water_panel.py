@@ -1267,9 +1267,11 @@ def drains_ports(sump_on_skid=False):
     #   the shirt (P-clipped for support) exactly as it did before the b492a2a9 flip; BV-02 then sits on a
     #   FORWARD loop stepped −X off that shirt riser.  (The flip had dropped the shirt run and backtracked the
     #   leg over the tee — this restores the clean tee join AND keeps BV-02 forward.)
+    P05_LIFT_X, P05_CROSS_Z = 4900, 450   # rise before the pump column: the Blue trunk drops at X{PXC} from Z383 to Z200
     zloop = 1300        # loop level (P-04↔P-05 gap): step −X from the shirt riser to the BV-02 riser, below the valve
     pipe("Brown tap -> P-05 inlet",
-         [(tx3 + 30, ty3, tz3), (shirt_rx, ty3, tz3), (shirt_rx, BV02_YD, tz3), (shirt_rx, BV02_YD, zloop),
+         [(tx3 + 30, ty3, tz3), (P05_LIFT_X, ty3, tz3), (P05_LIFT_X, ty3, P05_CROSS_Z), (shirt_rx, ty3, P05_CROSS_Z),
+          (shirt_rx, BV02_YD, P05_CROSS_Z), (shirt_rx, BV02_YD, zloop),
           (rx, BV02_YD, zloop), (rx, BV02_YD, z05), (PXC, BV02_YD, z05), p5i],
          #   tee +X end → +X to SHIRT riser → −Yd → up the shirt → −X (forward) to the BV-02 riser → up through
          #   BV-02 → +X stub into the IN port

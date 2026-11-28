@@ -320,7 +320,7 @@ PARTS: list[Part] = [
     Part("elbow-half", '1/2" PVC Sch-40 slip 90° elbow', "plumbing-fittings",
          "water", 14, "ea", 0.74, 0.74, "Home Depot", part_no="PVC023000600HD", url="https://www.homedepot.com/p/203812033", spec="All pump-driven run bends. Charlotte PVC Sch-40 90° S×S — CONFIRMED slip / solvent-cement (2026-07-28), NOT threaded."),
     Part("elbow-el100", '1" PVC Sch-40 slip 90° elbow', "plumbing-fittings",
-         "water", 30, "ea", 1.52, 1.52, "Home Depot", part_no="PVC023001000HD", url="https://www.homedepot.com/p/203812125", spec='1" PVC slip run bends (joint convention §5.1): IBC bends, filter outlet to DV-01, + 19 on the Blue cap lines (X1 fill → IBC-1 8, fill tee → IBC-2 3, each dip tube 4) + 7 net on the IBC-3 dip-tube draw (8 on the new line, 1 retired with the old wall tap); 3D model count 2026-11-27. 2026-07-27 fork b — was threaded Banjo FRPP $4.59. Charlotte PVC023001000HD 90° S×S.'),
+         "water", 32, "ea", 1.52, 1.52, "Home Depot", part_no="PVC023001000HD", url="https://www.homedepot.com/p/203812125", spec='1" PVC slip run bends (joint convention §5.1): IBC bends, filter outlet to DV-01, + 19 on the Blue cap lines (X1 fill → IBC-1 8, fill tee → IBC-2 3, each dip tube 4) + 7 net on the IBC-3 dip-tube draw (8 on the new line, 1 retired with the old wall tap) + 2 lifting the P-05 lead over the Blue trunk drop; 3D model count 2026-11-28. 2026-07-27 fork b — was threaded Banjo FRPP $4.59. Charlotte PVC023001000HD 90° S×S.'),
     Part("elbow-45-100", '1" PVC Sch-40 slip 45° elbow', "plumbing-fittings",
          "water", 2, "ea", 1.5, 3.0, "Home Depot",
          spec="The two 45° bends of the BV-16 riser's offset onto the draw plane (Blue valve station). SKU pending — price est., confirm at order."),

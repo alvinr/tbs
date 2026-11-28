@@ -383,7 +383,7 @@ provide vertical tie-down. Together these restrain both tiers in all six DOF.
 
 ## 5. Drain Valve Access
 
-IBC-3's draw valve BV-14 sits on the corridor's near support board; IBC-4's draw valve BV-15 sits on the spine riser behind the pump column. The Blue fill and draw valves (BV-16, BV-17, BV-12, BV-13) sit at hand height on the Blue valve station at the corridor front; the corridor connections are reached directly from the **open corridor front**: the Corridor Plumbing Panel sits at the corridor mouth
+IBC-3's draw valve BV-14 sits on the corridor's near support board; IBC-4's draw valve BV-15 sits at the corridor mouth beside BV-07, in the gap between P-05 and P-03. The Blue fill and draw valves (BV-16, BV-17, BV-12, BV-13) sit at hand height on the Blue valve station at the corridor front; the corridor connections are reached directly from the **open corridor front**: the Corridor Plumbing Panel sits at the corridor mouth
 and there is no load-bearing base frame, so no access gates are needed. The operator reaches in
 from the right walkway.
 

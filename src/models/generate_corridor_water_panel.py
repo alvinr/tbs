@@ -447,7 +447,7 @@ STACK_IN_Z = (IBC_BOTTLE_TOP_Z + IBC_H_1000 - IBC_CAGE_RAIL_W) / 2   # 1107.5
 CAP_HI_Z   = IBC_CAP_TOP_Z + IBC_STACK_CAP_CLEAR - RP - 4            # 1166.5 — 4mm under the upper pallet deck
 IBC4_DRAW_X = 5192          # IBC-4 draw lane: between the rear frame upright (X≤5174) + the Cct C drops (X5168) and the cap rim (X5217), −X of the waste inflow (X5293+) so the two never cross;
 #   the line leaves the cap −X, drops to STACK_IN_Z, runs −Yd through the spine and rises up its −Yd face
-BV15_Z = 1300               # BV-15 on the IBC-4 draw riser
+BV15_X = 4900               # BV-15 on the IBC-4 draw's Z1700 run toward the mouth, +X of the drain-pump switch boxes (X4810–4860)
 WASTE_ENTRY_Z = STACK_IN_Z   # IBC-4 inflow corridor crossing (the spine hole follows it)
                                      #   top (z1148); the merge Z (1230) is in the IBC-2 pallet band above it
 MERGE_CV_DZ = 150      # CV-2 / CV-3 sit on each inbound waste riser this far below the merge tee —
@@ -1314,13 +1314,13 @@ def drains_ports(sump_on_skid=False):
                    [(d4x, d4y, DIP_FOOT_Z - ov.IBC_H_1000), (d4x, d4y, CAP_HI_Z),   # dip tube up out of the outer port
                     (IBC4_DRAW_X, d4y, CAP_HI_Z), (IBC4_DRAW_X, d4y, STACK_IN_Z),     # −X off the cap, down beside it
                     (IBC4_DRAW_X, spine_yd, STACK_IN_Z),                             # −Yd over the bottle top, through the spine
-                    (IBC4_DRAW_X, spine_yd, turn6),                                  # ↑ up the spine's −Yd face through BV-15
+                    (IBC4_DRAW_X, spine_yd, turn6),                                  # ↑ up the spine's −Yd face
                     (corr_x, spine_yd, turn6),                      # −X through panel+shirt (pump gap) into the corridor
                     (corr_x, BV02_YD, turn6),                       # −Yd to the BV-07 riser lane (in front of the pumps)
-                    (rx6, BV02_YD, turn6),                          # +X back to the BV-07 riser (through the pump gap)
+                    (rx6, BV02_YD, turn6),                          # −X through BV-15 to the BV-07 riser (through the pump gap)
                     (rx6, BV02_YD, z03),                            # ↑ through BV-07 to the IN-port height
                     (PXC, BV02_YD, z03), p3i], RP, color=draw.C_PIPE_WASTE))   # −X + short +Yd stub into the IN port
-    p.append(ball_valve("BV-15 (IBC-4 draw)", IBC4_DRAW_X, spine_yd, BV15_Z, "z", hdir="-x", rot_deg=-45))
+    p.append(ball_valve("BV-15 (IBC-4 draw)", BV15_X, BV02_YD, turn6, "x"))
     port_jumper(p, "P-03 suction jumper", [p3i, (PXC, BV02_YD, z03), (rx6, BV02_YD, z03), (rx6, BV02_YD, turn6)])
     p.append(ball_valve("BV-07 (P-03 suction)", rx6, BV02_YD, z03 - 110, "z", hdir="+y", rot_deg=45))   # whole valve rotated 45° so the handle swings into the corridor on the −X+Yd diagonal, matching BV-01/BV-03
     p.append(draw.ruby_cylinder("X4 Waste drain port (end wall)", ew - 60, COL_R, EXT_DRAIN_4_H, 22, 60, color=draw.C_STEEL, axis="x"))

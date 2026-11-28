@@ -188,7 +188,7 @@ pump, providing steady flow to the spray bar.
 | BV-12 | 1" | Blue valve station | IBC-1 draw (dip tube) — to the draw tee → BV-01 |
 | BV-13 | 1" | Blue valve station | IBC-2 draw (dip tube) — to the draw tee → BV-01 |
 | BV-14 | 1" | Near board | IBC-3 draw (dip tube) — to the P-02 / P-05 tee |
-| BV-15 | 1" | IBC-4 | Waste dip-tube draw (spine riser, Z1300) — to P-03 |
+| BV-15 | 1" | IBC-4 | Waste dip-tube draw (pump-gap run at the corridor mouth, X4900 Z1700) — to P-03 |
 | BV-16 | 1" | Blue valve station | IBC-1 fill — from the X1 fill tee |
 | BV-17 | 1" | Blue valve station | IBC-2 fill — from the X1 fill tee |
 
@@ -205,8 +205,8 @@ opened to drain the residue and sediment below the dip tube's foot.
 **IBC-4 draw.** A dip tube in IBC-4's outer cap port reaches to just above the bottle floor. Its line leaves the cap
 toward the walkway at X5192 — clear of the cap rim, the rear frame upright and the waste inflow, so the two cap lines
 never cross — drops to Z1107.5 and runs over the bottle top (flex jumper on that run) into the corridor, through the
-spine, and rises up the spine's walkway-side face through **BV-15** (Z1300) to the pump-gap wrap, then through BV-07
-to P-03. P-03 pumps it out through X4. The dip tube leaves about 36 L in the tote at each pump-out.
+spine, and rises up the spine's walkway-side face to the pump-gap wrap. It runs back toward the walkway at Z1700
+through **BV-15** (X4900, at the corridor mouth beside BV-07), then up through BV-07 to P-03. P-03 pumps it out through X4. The dip tube leaves about 36 L in the tote at each pump-out.
 
 **Tote top caps.** Every tote's inflow enters through its 6" top cap, a two-port cap with two 2" NPT
 ports (Cary 26WA34): X1 feeds both Blue totes, DV-01's recycle feeds IBC-3 (whose second port carries its dip-tube draw), and the merged

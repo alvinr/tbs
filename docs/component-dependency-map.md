@@ -303,7 +303,7 @@ Filled through its top cap by the DV-01 recycle (P-04 tray-sump pickup → filte
 | Waste IBC color code | Black | `C_WASTE_IBC` |
 
 *Components: 1× 1,000L caged composite IBC tote (4th IBC in 2×2 stack, right end zone),
-X4 pump-out drawn by a dip tube in the tote's top cap, through BV-15 on the spine riser to P-03, bottom outlet capped as a clean-out,
+X4 pump-out drawn by a dip tube in the tote's top cap, through BV-15 at the corridor mouth to P-03, bottom outlet capped as a clean-out,
 2" NPT bulkhead fittings for external drain/fill (X4), reinforcing plates for external ports,
 P-03 waste evacuation pump (mounted in IBC plumbing corridor on X4 drain run). Filled through its top cap by the merged DV-01 reject / DV-02 waste line.*
 

@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $446 | $563 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $3,933 | $4,391 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $7,199 | $8,556 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $7,417 | $8,794 |
 | 6. Electrical — power, circuits, wiring | $3,545 | $3,650 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,230 | $3,040 |
 | 10. Printmaking tools & consumables | $349 | $349 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$28,680** | **~$37,100** |
+| **TOTAL (base build + 50-print run)** | **~$28,898** | **~$37,338** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -363,7 +363,9 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | 2" polypropylene camlock dust cap (fits the 2" male adapter) | 3 ea | US Plastic Corp | water | $18–$45 |
 | [2" polypropylene camlock pairs (M+F)](https://www.usplastic.com/catalog/item.aspx?itemid=30754) (30754) | 4 pair | US Plastic Corp | water | $92 |
 | 2in MNPT × 1in FNPT reducing bushing, PVC Sch-80 | 7 ea | US Plastic Corp | water | $35 |
+| [2in NPS pressure/vacuum relief vent, 4.0 psi (Cary 26WA46)](https://www.thecarycompany.com/2-inch-nps-vacuum-pressure-relief-vent-4-psi) (26WA46) | 5 ea | The Cary Company | water | $207 |
 | [2in NPT PE bung plug with manual vent, EPDM gasket (Cary 26WA41)](https://www.thecarycompany.com/2-inch-npt-green-pe-drum-plug-manual-vent) (26WA41) | 1 ea | The Cary Company | water | $8 |
+| 2in straight pipe-thread (NPSL) plastic locknut | 4 ea | TBD | water | $12–$32 |
 | [3-way diverter valve 1" FNPT](https://www.usplastic.com/catalog/item.aspx?itemid=31268) (31268) | 1 ea | US Plastic Corp | water | $61 |
 | [3-way diverter valve 1/2" FNPT](https://www.usplastic.com/catalog/item.aspx?itemid=22365) (22365) | 2 ea | US Plastic Corp | water | $48 |
 | [3/4 × 3/4 × 1/2in reducing barbed tee (flex hose → manifold center feed)](https://www.dripdepot.com/pvc-barbed-reducing-tee-left-three-quarter-inch-right-three-quarter-inch-center-half-inch) (14683) | 1 ea | DripDepot | spray | $2 |
@@ -380,9 +382,9 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [IBC outlet cap, 2in NPS, PE with EPDM gasket + cable tie (Snyder GEM 34700795)](https://shop.snydernet.com/ibc-accessories/2-inch-nps-gem-cap-with-epdm-gasket-and-cable-tie-snyder-34700795.asp) (34700795) | 3 ea | Snyder Industries | water | $128 |
 | [pH sample tap (SV-01) — 1/2" PP ball valve + barb spout + branch tee](https://www.usplastic.com/catalog/item.aspx?itemid=36903) (36903) | 1 ea | US Plastic Corp | water | $19 |
 | [pH sample tap (SV-02) — 1/2" PP ball valve + barb spout + branch tee](https://www.usplastic.com/catalog/item.aspx?itemid=36903) (36903) | 1 ea | US Plastic Corp | water | $19 |
-| [Tapered vent plug for the ½in Blue-cap vent hole (McMaster 9277K33 high-temperature tapered plug)](https://www.mcmaster.com/9277K33/) (9277K33) | 1 10-pack | McMaster-Carr | water | $16 |
+| [Tapered rubber plug for the ½in IBC-3 citric-acid dosing hole (McMaster 9277K33 high-temperature tapered plug)](https://www.mcmaster.com/9277K33/) (9277K33) | 1 10-pack | McMaster-Carr | water | $16 |
 | [½" PVC Sch-40 pipe (tap relocation)](https://www.homedepot.com/p/319692959) (30-05010HD) | 1 stick | Local fab | shelf | $5 |
-| **plumbing-fittings subtotal** | | | | **$1,576–$1,626** |
+| **plumbing-fittings subtotal** | | | | **$1,794–$1,864** |
 
 ### seals-gaskets
 
@@ -556,6 +558,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Inverter Supply | 2 | electrical-distribution, electrical-power | $396 |
 | Central Coast Plastics | 1 | plastics-sheet | $380 |
 | Fictiv | 1 | fabrication-labor | $150–$350 |
+| The Cary Company | 4 | plumbing-fittings | $305 |
 | Fabric Direct | 1 | substrate-fabric | $300 |
 | igus | 1 | bearings-motion | $261 |
 | americandoorsupply | 1 | electrical-distribution | $244 |
@@ -567,7 +570,6 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Snyder Industries | 1 | plumbing-fittings | $128 |
 | Super Bright LEDs | 2 | electrical-distribution | $122 |
 | Lenox Laser | 1 | optics | $60–$120 |
-| The Cary Company | 3 | plumbing-fittings | $99 |
 | HitLights | 1 | electrical-distribution | $75–$85 |
 | Uline | 1 | seals-gaskets | $40–$80 |
 | Pac-Nor Anodizing | 1 | adhesives-finishes | $40–$80 |
@@ -578,6 +580,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | DripDepot | 3 | fasteners-hardware, plumbing-fittings | $37 |
 | Fresh Water Systems | 1 | water-equipment | $36 |
 | Ruland | 1 | fasteners-hardware | $28–$33 |
+| TBD | 1 | plumbing-fittings | $12–$32 |
 | Signature Solar | 1 | electrical-distribution | $30 |
 | SK Grimes | 1 | optics | $10–$30 |
 | CountryMax (Aqueon) | 1 | seals-gaskets | $17–$25 |

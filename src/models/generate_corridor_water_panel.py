@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_CAP_VENT_HOLE_D, IBC_OUTLET_ADAPTER_L, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_OUTLET_ADAPTER_L, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -696,7 +696,7 @@ X1_HI_Z  = IBC_H_STK_1000 + RP + 15  # 2345.5 — the X1 run crosses IBC-2's cag
 CAP_BUSH_H = 12                        # 2in×1in bushing proud of the cap port (mm) — PLACEHOLDER
 CAP_FITTED = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)", "IBC Waste")          # totes whose cap inflow port carries a line fitting (no plug drawn)
 CAP_FITTED_OUT = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)")   # totes whose OUTER cap port carries a line (IBC-1/IBC-3 draw, IBC-2 fill)
-CAP_DRILLED = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)")   # caps vented through a drilled hole: both ports carry lines (bottom outlet capped)
+CAP_DRILLED = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)")   # totes drawn through the cap: both cap ports carry lines, bottom outlet capped
 # Blue VALVE STATION at the corridor front (X4740–4940, far half), valves at hand height from the walkway.
 # Two Yd planes so valve bodies clear the neighbouring plane's pipes: FILL (plane A, the X1 lane on the spine
 # top) and DRAW (plane B, clear of the far frame top rail Yd1265 and the pump heads Yd≤1234).
@@ -1243,7 +1243,7 @@ def drains_ports(sump_on_skid=False):
         _flex_jumper(p, "IBC-3 draw (cap)", (IBC3_CAP_EXIT_X, IBC3_DIP_YD, STACK_IN_Z), (IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z),
                      draw.C_IBC_BROWN, start=2 * RP + 6)
         p.append(draw.ruby_cylinder("IBC-3 citric-acid dosing hole (1/2in, corked)", *IBC3_DOSE_HOLE,
-                                    IBC_CAP_VENT_HOLE_D / 2, 1, color="#E02020", axis="z"))
+                                    IBC_DOSE_HOLE_D / 2, 1, color="#E02020", axis="z"))
         p.append(ball_valve("BV-14 (IBC-3 draw)", IBC3_DRAW_X, ty3, BV14_Z, "z", hdir="-x", rot_deg=-45))
         p.append(tee("IBC-3 draw tee (P-02 / P-05)", tx3, ty3, tz3, run="x", branch="z+"))
         # P-02 (recycle pump) suction: straight up the near-board riser from the tee branch → +X into P-02's IN port.

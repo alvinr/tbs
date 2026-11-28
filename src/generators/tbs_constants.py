@@ -971,7 +971,9 @@ IBC_CAP_TOP_Z    = IBC_BOTTLE_TOP_Z + IBC_CAP_H   # 1131 — cap top above the t
 IBC_CAP_PORT_D   = 60    # 2in NPT port plug head OD (mm) — PLACEHOLDER
 IBC_CAP_PORT_OFF = 38    # each port's offset from the cap center, along Yd (mm) — PLACEHOLDER
 IBC_CAP_VENT_H   = 14    # manual-vent plug (Cary 26WA41) head height above the cap (mm) — PLACEHOLDER
-IBC_CAP_VENT_HOLE_D = 12.7  # 1/2in drilled vent hole in the Blue (IBC-1/2) caps, whose two ports both carry lines (mm) — imperial drill (confirmed 2026-11-27); a rubber stopper closes it for transport
+IBC_DOSE_HOLE_D = 12.7  # 1/2in drilled citric-acid dosing hole in the IBC-3 bottle top (mm) — imperial drill; a 9277K33 rubber stopper closes it
+IBC_BREATHER_HOLE_D = 63.5  # 2-1/2in hole-saw cut in each bottle top for the Cary 26WA46 2in NPS breather (2.375in thread major Ø), locknut inside (mm)
+IBC_BREATHER_OFF = 140   # breather hole center from the cap center, toward the outer wall (mm) — clear of the outer-port line and the cap
 # Stacked clearance: a lower tote's cap top → the upper tote's pallet underside. PLACEHOLDER 50mm (≈2in, the figure IBC
 # double-stack kit vendors require on steel pallets, e.g. willsgarden.com) until a stack is measured. The pallet is drawn as a
 # perimeter runner frame (bearing on the lower cage rail) under a solid deck whose underside sets this gap.

@@ -908,7 +908,7 @@ def build():
                          ("Spray Bar", "Spray Bar", sb.spray_bar),
                          ("IBC Tanks (full)", "IBC", lambda: ib.ibc_stack(alpha=MUTE_ALPHA, mute=MUTE_DESAT)),
                          ("IBC outlet adapters (Uline H-12034)", "IBC Outlet Adapters", lambda: ib.outlet_adapters(plugged=cp.CAP_DRILLED)),
-                         ("IBC top caps (Cary 26WA34)", "IBC Top Caps", lambda: ib.top_caps(fitted=cp.CAP_FITTED, fitted_out=cp.CAP_FITTED_OUT, drilled=cp.CAP_DRILLED)),
+                         ("IBC top caps (Cary 26WA34)", "IBC Top Caps", lambda: ib.top_caps(fitted=cp.CAP_FITTED, fitted_out=cp.CAP_FITTED_OUT)),
                          ("IBC restraint (bars + wall anchors)", "IBC Frame", cp.tote_restraint),
                          ("End wall (context)", "Context", cp.end_wall),
                          ("Pinhole Assembly", "Pinhole", ov.pinhole_assembly),

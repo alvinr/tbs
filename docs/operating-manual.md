@@ -46,44 +46,40 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.1.10 — Close **BV-06** (spray off).
 - [ ] 0.1.11 — Check the X3 and X4 **dust caps** are on.
 - [ ] 0.1.12 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
-- [ ] 0.1.13 — Remove the rubber **vent stoppers** from the IBC-1, IBC-2 and IBC-3 top caps.
 
 **Fill — before the container is lifted**
 
-- [ ] 0.1.14 — Remove the X1 **dust cap**.
-- [ ] 0.1.15 — Connect the **supply hose** to X1.
-- [ ] 0.1.16 — Open **BV-16** (IBC-1 fill).
-- [ ] 0.1.17 — Fill IBC-1 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L on the tote scale.
-- [ ] 0.1.18 — Close **BV-16**.
-- [ ] 0.1.19 — Open **BV-17** (IBC-2 fill).
-- [ ] 0.1.20 — Fill IBC-2 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L (<!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L, <!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal in all).
-- [ ] 0.1.21 — Close **BV-17**.
-- [ ] 0.1.22 — Disconnect the **hose**.
-- [ ] 0.1.23 — Re-cap X1.
+- [ ] 0.1.13 — Remove the X1 **dust cap**.
+- [ ] 0.1.14 — Connect the **supply hose** to X1.
+- [ ] 0.1.15 — Open **BV-16** (IBC-1 fill).
+- [ ] 0.1.16 — Fill IBC-1 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L on the tote scale.
+- [ ] 0.1.17 — Close **BV-16**.
+- [ ] 0.1.18 — Open **BV-17** (IBC-2 fill).
+- [ ] 0.1.19 — Fill IBC-2 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L (<!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L, <!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal in all).
+- [ ] 0.1.20 — Close **BV-17**.
+- [ ] 0.1.21 — Disconnect the **hose**.
+- [ ] 0.1.22 — Re-cap X1.
 
 **Operating positions**
 
-- [ ] 0.1.24 — Open **BV-12** and **BV-13** (Blue draw); both stay open so P-01 draws the two totes level.
-- [ ] 0.1.25 — Open **BV-01** (P-01 suction).
-- [ ] 0.1.26 — Open **BV-03** (P-02 suction).
-- [ ] 0.1.27 — Set **BV-05** to Blue.
-- [ ] 0.1.28 — Set **3W-DV-02** to Brown (IBC-3).
-- [ ] 0.1.29 — Open the **vent plug** on the IBC-4 top cap.
+- [ ] 0.1.23 — Open **BV-12** and **BV-13** (Blue draw); both stay open so P-01 draws the two totes level.
+- [ ] 0.1.24 — Open **BV-01** (P-01 suction).
+- [ ] 0.1.25 — Open **BV-03** (P-02 suction).
+- [ ] 0.1.26 — Set **BV-05** to Blue.
+- [ ] 0.1.27 — Set **3W-DV-02** to Brown (IBC-3).
 
 **Test**
 
-- [ ] 0.1.30 — Open **BV-06** (spray on).
-- [ ] 0.1.31 — Switch ON **P-01** (circuit C1).
-- [ ] 0.1.32 — Run the **spray bar** for 60 seconds.
-- [ ] 0.1.33 — Check the spray pattern is even across the full image-plane width.
-- [ ] 0.1.34 — Check all pipe joints for drips.
-- [ ] 0.1.35 — Tighten any weeping **fittings**.
-- [ ] 0.1.36 — Switch **P-01** OFF.
-- [ ] 0.1.37 — Close **BV-06**.
-- [ ] 0.1.38 — Check the P-04 **suction pickup** is seated in the sump well.
-- [ ] 0.1.39 — Check the P-04 **suction hose** is connected over the tray rim.
-- [ ] 0.1.40 — Close the **vent plug** on the IBC-4 top cap before the container is lifted.
-- [ ] 0.1.41 — Push the rubber **vent stoppers** into the IBC-1, IBC-2 and IBC-3 top-cap vent holes.
+- [ ] 0.1.28 — Open **BV-06** (spray on).
+- [ ] 0.1.29 — Switch ON **P-01** (circuit C1).
+- [ ] 0.1.30 — Run the **spray bar** for 60 seconds.
+- [ ] 0.1.31 — Check the spray pattern is even across the full image-plane width.
+- [ ] 0.1.32 — Check all pipe joints for drips.
+- [ ] 0.1.33 — Tighten any weeping **fittings**.
+- [ ] 0.1.34 — Switch **P-01** OFF.
+- [ ] 0.1.35 — Close **BV-06**.
+- [ ] 0.1.36 — Check the P-04 **suction pickup** is seated in the sump well.
+- [ ] 0.1.37 — Check the P-04 **suction hose** is connected over the tray rim.
 
 ### 0.2 Chemistry — Part A (Ferric Ammonium Oxalate)
 **Lighting: white light.**
@@ -216,37 +212,35 @@ The container arrives in transport mode: panel swung in and held by the two wall
 ![Cargo-door end — Transport vs Operational (56° panel swing)](assets/assembly-overview-plan.png)
 
 - [ ] 1.3.1 — Open and secure the **cargo doors**.
-- [ ] 1.3.2 — Open the **vent plug** on the IBC-4 top cap.
-- [ ] 1.3.3 — Remove the rubber **vent stoppers** from the IBC-1, IBC-2 and IBC-3 top caps.
-- [ ] 1.3.4 — Slack the bottom **wall-stay turnbuckle**.
-- [ ] 1.3.5 — Pull the **cotter** and clevis pin at the bottom wall-anchor eye.
-- [ ] 1.3.6 — Swing the bottom **stay** clear (or unpin both ends and stow it).
-- [ ] 1.3.7 — Release the 2 **ratchet straps** on the evaporative cooler (near-walkway stowage).
-- [ ] 1.3.8 — Carry the **cooler** out through the door opening (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb, one person).
-- [ ] 1.3.9 — Set the **cooler** on the ground beside the pinhole wall, near the Ø200mm duct stub.
-- [ ] 1.3.10 — Remove the **weatherproof cap** from the wall stub.
-- [ ] 1.3.11 — Connect the **flex duct** from the cooler outlet to the wall stub collar.
-- [ ] 1.3.12 — Tighten the **hose clamp**.
-- [ ] 1.3.13 — Fill the **cooler reservoir** (~18 L) from TAP-01 (open **BV-04**, then close it).
-- [ ] 1.3.14 — Carry the three **solar panels** out through the door opening.
-- [ ] 1.3.15 — Carry in all the equipment from the §0.4 checklist.
-- [ ] 1.3.16 — Slack the top **wall-stay turnbuckle**.
-- [ ] 1.3.17 — Pull the **cotter** and clevis pin at the top wall-anchor eye.
-- [ ] 1.3.18 — Swing the top **stay** clear (or unpin both ends and stow it).
-- [ ] 1.3.19 — Swing the **panel** back ~56° to the door plane, assisted.
-- [ ] 1.3.20 — Control its momentum at the stop.
-- [ ] 1.3.21 — Lift and turn both **1619A74 cam latches** to latch the panel to the door frame.
-- [ ] 1.3.22 — Set each **apron strip** (near + far) onto its 45° base chamfer.
-- [ ] 1.3.23 — Butt each **strip** up to the leaf lip.
-- [ ] 1.3.24 — Close the two bottom **1590A13 draw latches** on each strip (from inside).
-- [ ] 1.3.25 — Close the two **span draw latches** on each strip (from the door side).
-- [ ] 1.3.26 — Check the EPDM seals at the chamfer, lip and strip ends are seated.
-- [ ] 1.3.27 — Drop each **left film rail** (TL + BL) into its saddles.
-- [ ] 1.3.28 — Clamp each **rail** down.
-- [ ] 1.3.29 — Check the film plane is square and planar to datum.
-- [ ] 1.3.30 — Refit the **left walkway** and the door-end near-deck lift-out.
-- [ ] 1.3.31 — Un-pin the **revolving drum**.
-- [ ] 1.3.32 — Do the dark-adaptation check (§1.4.5).
+- [ ] 1.3.2 — Slack the bottom **wall-stay turnbuckle**.
+- [ ] 1.3.3 — Pull the **cotter** and clevis pin at the bottom wall-anchor eye.
+- [ ] 1.3.4 — Swing the bottom **stay** clear (or unpin both ends and stow it).
+- [ ] 1.3.5 — Release the 2 **ratchet straps** on the evaporative cooler (near-walkway stowage).
+- [ ] 1.3.6 — Carry the **cooler** out through the door opening (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb, one person).
+- [ ] 1.3.7 — Set the **cooler** on the ground beside the pinhole wall, near the Ø200mm duct stub.
+- [ ] 1.3.8 — Remove the **weatherproof cap** from the wall stub.
+- [ ] 1.3.9 — Connect the **flex duct** from the cooler outlet to the wall stub collar.
+- [ ] 1.3.10 — Tighten the **hose clamp**.
+- [ ] 1.3.11 — Fill the **cooler reservoir** (~18 L) from TAP-01 (open **BV-04**, then close it).
+- [ ] 1.3.12 — Carry the three **solar panels** out through the door opening.
+- [ ] 1.3.13 — Carry in all the equipment from the §0.4 checklist.
+- [ ] 1.3.14 — Slack the top **wall-stay turnbuckle**.
+- [ ] 1.3.15 — Pull the **cotter** and clevis pin at the top wall-anchor eye.
+- [ ] 1.3.16 — Swing the top **stay** clear (or unpin both ends and stow it).
+- [ ] 1.3.17 — Swing the **panel** back ~56° to the door plane, assisted.
+- [ ] 1.3.18 — Control its momentum at the stop.
+- [ ] 1.3.19 — Lift and turn both **1619A74 cam latches** to latch the panel to the door frame.
+- [ ] 1.3.20 — Set each **apron strip** (near + far) onto its 45° base chamfer.
+- [ ] 1.3.21 — Butt each **strip** up to the leaf lip.
+- [ ] 1.3.22 — Close the two bottom **1590A13 draw latches** on each strip (from inside).
+- [ ] 1.3.23 — Close the two **span draw latches** on each strip (from the door side).
+- [ ] 1.3.24 — Check the EPDM seals at the chamfer, lip and strip ends are seated.
+- [ ] 1.3.25 — Drop each **left film rail** (TL + BL) into its saddles.
+- [ ] 1.3.26 — Clamp each **rail** down.
+- [ ] 1.3.27 — Check the film plane is square and planar to datum.
+- [ ] 1.3.28 — Refit the **left walkway** and the door-end near-deck lift-out.
+- [ ] 1.3.29 — Un-pin the **revolving drum**.
+- [ ] 1.3.30 — Do the dark-adaptation check (§1.4.5).
 
 ### 1.4 Light Trap — Revolving Drum Panel
 - [ ] 1.4.1 — Check the **drum panel** is closed.
@@ -310,7 +304,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.8.7 — Seal any leaks with black silicone or gaffer tape.
 - [ ] 1.8.8 — Repeat the inspection.
 
-**GO/NO-GO checkpoint:** All leaks sealed. Interior below 35°C. Battery above 12.4V. Blue supply flows evenly at the spray bar (§0.1.33).
+**GO/NO-GO checkpoint:** All leaks sealed. Interior below 35°C. Battery above 12.4V. Blue supply flows evenly at the spray bar (§0.1.31).
 
 ### 1.9 Film Plane — Tilt, Swing and Focus
 Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
@@ -531,7 +525,7 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 - [ ] 4.3.17 — Hang it to dry, horizontal if possible (poles or a rope line).
 - [ ] 4.3.18 — Allow 20–60 minutes to dry.
 - [ ] 4.3.19 — Allow ~30 more minutes after touch-dry for the final color.
-- [ ] 4.3.20 — Before the next print, close the panel again: §1.3.16 to §1.3.32.
+- [ ] 4.3.20 — Before the next print, close the panel again: §1.3.14 to §1.3.30.
 
 ## 8. Extended Deployment — On-Site Water Top-Up (optional)
 **Cargo doors stay closed.**
@@ -652,11 +646,9 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.42 — Switch off all circuits except the safelight standby.
 - [ ] 5.5.43 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
 - [ ] 5.5.44 — Re-check their tension after the first 50 km.
-- [ ] 5.5.45 — Close the **vent plug** on the IBC-4 top cap.
-- [ ] 5.5.46 — Push the rubber **vent stoppers** into the IBC-1, IBC-2 and IBC-3 top-cap vent holes.
-- [ ] 5.5.47 — Check **dust caps** are on X1, X3 and X4.
-- [ ] 5.5.48 — Check **BV-02** and **BV-07** are closed.
-- [ ] 5.5.49 — Check **S-05** and **S-03** are OFF.
+- [ ] 5.5.45 — Check **dust caps** are on X1, X3 and X4.
+- [ ] 5.5.46 — Check **BV-02** and **BV-07** are closed.
+- [ ] 5.5.47 — Check **S-05** and **S-03** are OFF.
 
 ### 5.6 Operational Mode Conversion (Setting Up)
 Follow [§1.3](#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (§1.7.3) and do the dark-adaptation check (§1.4.5).
@@ -672,7 +664,7 @@ Recurring upkeep between deployments. The design reason for each item is in the 
 | Flush Brown IBC-3 | Every 5 prints | Rinse with clean water and inspect for sediment. The rinse goes out with the Brown pump-out (X3). The dip tube leaves the bottom ~30mm behind: drain that residue and its sediment through the IBC-3 clean-out (the capped bottom outlet) into a container. Both go out on the route for the chemistry in use. |
 | Drain and rinse the Blue IBCs | Annually, or before long storage | Prevents biofilm. |
 | Inspect BV-14 (IBC-3 draw), the IBC-4 outlet shutoff (BV-15), the Blue valve station (BV-12, BV-13, BV-16, BV-17), the IBC-1/2/3 outlet caps and every flex jumper | Before every transport | Check for leaks. |
-| Tote top caps, vent plug and vent holes | Monthly | Check each cap is tight, the IBC-4 vent plug opens and closes freely, and the IBC-1/2/3 vent holes are clear. |
+| Tote top caps and breathers | Monthly | Check each cap and breather is tight, and each breather is clean and not stuck shut. |
 
 Wear nitrile gloves and eye protection when handling the wash tray, liner or filter cartridges: the
 fine Prussian blue particles irritate skin and eyes.

@@ -214,15 +214,20 @@ On the bottom tier (IBC-3, IBC-4) the upper tote's pallet sits on the cage, so e
 cage mesh under the top rail, runs over the bottle top beside the cap, rises into the upper pallet's open underside
 (50mm over the cap, to be confirmed on a supplied stack) and turns down into the bushing; the flex jumper sits on the
 run over the bottle top.
-IBC-4's second port takes a 2" NPT manual-vent plug (Cary 26WA41), open in service so the tote lets air
-out as it fills and in as a pump draws it down, and closed for transport.
+IBC-4's second port is plugged (Cary 26WA41, its manual vent kept shut).
+
+**Breathers.** Every tote breathes through a Cary 26WA46 2" NPS pressure/vacuum vent (4.0 psi) in its bottle top,
+140mm from the cap center toward the outer wall. It sits in a 2-1/2in hole-saw cut, its gasket sealing on the outside
+face, held by a 2" straight-thread (NPSL) locknut drawn up inside through the cap opening. It lets air out as the tote
+fills and in as a pump draws it down, and stays shut in transport, so no vent is opened or closed by hand.
 
 **IBC-3 draw.** A dip tube in IBC-3's outer cap port reaches to just above the bottle floor. Its line turns
 horizontal above the bushing (flex jumper on that run), runs under the upper pallet, drops to the cage-mesh lane
 beside the DV-01 recycle and enters the corridor above the near support board. It comes down the near board through
 **BV-14** (Z1010, a P-clip below and above, handle turned toward the walkway), jogs −X clear of BV-03, and joins a
 tee at the foot of the P-02 riser: the branch rises through BV-03 to P-02, the run continues +X to the P-05 riser.
-The cap vents through a ½in drilled hole, closed by a rubber stopper for transport.
+Citric acid for pH correction goes in through a ½in hole in the bottle top at the walkway edge, closed by a rubber
+stopper (McMaster 9277K33).
 
 **Blue caps and valve station (IBC-1, IBC-2).** Both Blue cap ports carry a line: one takes the fill, the
 other a dip tube that reaches to just above the bottle floor. Each line turns horizontal right above its
@@ -232,7 +237,7 @@ to the station's fill tee; risers go up from it through **BV-16** (IBC-1) and **
 tubes come down through **BV-12** (IBC-1) and **BV-13** (IBC-2) into the draw tee, which drops to BV-01 and P-01.
 The four valves sit side by side at hand height, each held by a P-clip below and above. BV-12, BV-16 and BV-17
 have their handles turned 45° toward the operator. BV-13's handle points straight at the walkway, because a 45°
-turn would hit the X1 drop. With both ports in use, each Blue cap vents through a ½in hole drilled through its top. A rubber stopper (McMaster 9277K33) closes the hole for transport, when Blue travels full.
+turn would hit the X1 drop.
 The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
 confirmed on a measured tote.
 

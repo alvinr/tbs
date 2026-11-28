@@ -99,22 +99,19 @@ def pump(ax, x, y, color=C_BLUE, zorder=5, r=2.8125):
 CAP_W, CAP_H = 8, 2.2
 
 
-def vented_cap(ax, cx, ytop, color):
-    """Tote's 6in top cap with a passive 2in NPT vent: a cap block on the tote top + a mushroom vent hood
-    on its right port. Returns the cap's top Y (where a return line enters through the left port)."""
-    ax.add_patch(plt.Rectangle((cx - CAP_W / 2, ytop), CAP_W, CAP_H, fc="white", ec=color, lw=1.4, zorder=6))
-    vx, vt = cx + 2, ytop + CAP_H
-    pipe(ax, vx, vt, vx, vt + 2, C_PIPE_FITTING, lw=1.2, zorder=6)
-    ax.plot([vx - 1.6, vx - 1.6, vx + 1.6, vx + 1.6], [vt + 1.4, vt + 2.8, vt + 2.8, vt + 1.4],
+def breather(ax, vx, ytop):
+    """Passive 2in NPS pressure/vacuum breather on the tote top: a short stem + a mushroom hood."""
+    pipe(ax, vx, ytop, vx, ytop + 2, C_PIPE_FITTING, lw=1.2, zorder=6)
+    ax.plot([vx - 1.6, vx - 1.6, vx + 1.6, vx + 1.6], [ytop + 1.4, ytop + 2.8, ytop + 2.8, ytop + 1.4],
             color=C_PIPE_FITTING, lw=1.4, zorder=6)
-    return ytop + CAP_H
 
 
-def drilled_cap(ax, cx, ytop, color):
-    """Top cap whose two 2in NPT ports both carry lines (fill + dip tube), vented through a hole drilled in the
-    cap between them: the cap block + a small open vent mark at its center. Returns the cap's top Y."""
+def top_cap(ax, cx, ytop, color, vent_dx=-9):
+    """Tote's 6in two-port top cap (2in NPT ports) + the tote's breather on the bottle top beside it, `vent_dx`
+    from the cap center. Returns the cap's top Y."""
     ax.add_patch(plt.Rectangle((cx - CAP_W / 2, ytop), CAP_W, CAP_H, fc="white", ec=color, lw=1.4, zorder=6))
-    ax.add_patch(plt.Circle((cx, ytop + CAP_H + 0.7), 0.6, fc="white", ec=C_PIPE_FITTING, lw=1.0, zorder=7))
+    if vent_dx is not None:
+        breather(ax, cx + vent_dx, ytop)
     return ytop + CAP_H
 
 
@@ -299,9 +296,9 @@ def draw_sheet1():
     # ═══ BLUE SYSTEM — clean, fully ISOLATED from recycle/waste ═════════════════════
     tank(ax1, 37.5, 187.5, 35, 35, fc="#BBDEFB", ec=C_BLUE_IBC, lw=2, label="IBC-1", sublabel="264 gal (1000L)\nCLEAN A (~900L)")
     tank(ax1, 82.5, 187.5, 35, 35, fc="#BBDEFB", ec=C_BLUE_IBC, lw=2, label="IBC-2", sublabel="264 gal (1000L)\nCLEAN B (~900L)")
-    caps = [drilled_cap(ax1, bx, 205, C_BLUE) for bx in (37.5, 82.5)]
+    caps = [top_cap(ax1, bx, 205, C_BLUE) for bx in (37.5, 82.5)]
     # Top-tier bottom outlets face the film plane's travel envelope, so they are plugged: both Blue totes
-    # fill AND draw through their top caps (outer port = fill, inner port = dip tube, drilled vent).
+    # fill AND draw through their top caps (outer port = fill, inner port = dip tube; breather beside the cap).
     for bx in (37.5, 82.5):
         pipe(ax1, bx, 170, bx, 167.5, C_PIPE_FITTING, lw=1.6)
         ax1.plot([bx - 1.6, bx + 1.6], [167.5, 167.5], color=C_PIPE_FITTING, lw=2.4, zorder=6)
@@ -369,7 +366,7 @@ def draw_sheet1():
 
     # ═══ BROWN SYSTEM — buffer + recycled-spray pump ═══════════════════════════════
     tank(ax1, 160, 205, 35, 35, fc="#D7CCC8", ec=C_BROWN_IBC, lw=2, label="IBC-3", sublabel="264 gal (1000L)\nUSED BUFFER")
-    cap3 = drilled_cap(ax1, 160, 222.5, C_BROWN)
+    cap3 = top_cap(ax1, 160, 222.5, C_BROWN)
 
     # IBC-3 inflow = DV-01 recycle ONLY, through the top cap's 2in NPT port (mixes in the tote)
     RET3_Y = 233
@@ -378,7 +375,7 @@ def draw_sheet1():
     pipe(ax1, 158, RET3_Y, 158, cap3, C_BROWN, style="--"); arrow_pipe(ax1, 158, cap3 + 4, 158, cap3 + 0.5, color=C_BROWN)
     ax1.text(IBC3_RISER + 3.5, 222, "RECYCLE IN\n(from DV-01)\nvia TOP CAP", ha="left", va="center", fontsize=5.2, color=C_BROWN, style="italic")
 
-    # IBC-3 draw = a dip tube in the cap's second port (drilled vent) → BV-14 → shared tee → P-02 + P-05.
+    # IBC-3 draw = a dip tube in the cap's second port → BV-14 → shared tee → P-02 + P-05.
     # The bottom outlet sits under the film plane, so it is capped and kept only as a maintenance clean-out.
     TAP_Y, D3X, D3_HI = 172.5, 181, 228.5
     pipe(ax1, 162, 222.5, 162, 190.5, C_BROWN, lw=1.4, style="--")
@@ -462,7 +459,7 @@ def draw_sheet1():
 
     # ═══ BLACK SYSTEM — waste ══════════════════════════════════════════════════════
     tank(ax1, W_X, W_Y, W_W, W_H, fc="#D5D5D0", ec=C_WASTE_IBC, lw=2, label="IBC-4", sublabel="264 gal (1000L)\nWASTE")
-    cap4 = vented_cap(ax1, W_X, W_Y + W_H / 2, C_BLACK)
+    cap4 = top_cap(ax1, W_X, W_Y + W_H / 2, C_BLACK)
     RET4_Y = W_Y + W_H / 2 + 10.5
     pipe(ax1, WRX, WASTE_LO, WRX, RET4_Y, C_BLACK)            # waste riser up the LEFT of IBC-4 (fresh/recycled hump over it)
     arrow_pipe(ax1, WRX, 160, WRX, 167.5, color=C_BLACK)
@@ -590,8 +587,8 @@ def draw_sheet1():
         (lambda x, y: ext_port(ax1, x, y, color=C_FRAME, label="X", size=2.6, zorder=8), "X1/X3/X4  End-wall bulkhead port"),
         (_sv,                                                                          "SV-xx  Sample tap (valve + open draw)"),
         (lambda x, y: ax1.add_patch(plt.Circle((x, y), 1.3, fc="white", ec=C_BLUE, lw=1.5, zorder=8)), "Open egress / draw point"),
-        (lambda x, y: vented_cap(ax1, x, y - 1.8, C_FRAME),                          "Tote top cap, vent plug (2\" NPT ports)"),
-        (lambda x, y: drilled_cap(ax1, x, y - 1.8, C_FRAME),                         "Tote top cap, drilled vent (both ports used)"),
+        (lambda x, y: top_cap(ax1, x + 2, y - 1.8, C_FRAME, vent_dx=None),            "Tote top cap (two 2\" NPT ports)"),
+        (lambda x, y: breather(ax1, x, y - 1.8),                                       "Tote breather (2\" NPS P/V vent, 4 psi)"),
         (_bridge,                                                                      "Pipe crossing (hump = the pipe in front)"),
     ]
     for i, (draw_sym, desc) in enumerate(syms):

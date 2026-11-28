@@ -156,7 +156,7 @@ X1 → CV-1 → Fill tee ──┬──→ BV-16 → IBC-1 top cap
 - **ACC-01:** 0.75L pressure accumulator — smooths pump cycling and holds pressure when the pump is off
 - **Check valves:** **CV-1** on the X1 fill — the one flow path with no on-board pump. The Shurflo 2088s carry an **integral check valve** ([2088-554-144 datasheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)), so the pumped supply legs do not need an additional check valve. The two waste legs are the exception (§4.3)
 - **Fill:** one external bulkhead (X1) takes a pressurized supply hose through CV-1 to the fill tee. The fill valves (**BV-16** IBC-1, **BV-17** IBC-2) send it into one cap at a time: fill IBC-1, then IBC-2
-- **Venting:** each Blue cap has a ½in hole drilled through its top, so the tote breathes on fill and draw-down with both ports in use. A rubber stopper closes it for transport. The bottom-tier caps (IBC-3, IBC-4) breathe through a 2" NPT manual-vent plug in their second port ([Plumbing Report §3.1](plumbing-report.md))
+- **Venting:** every tote breathes through a passive 2" NPS pressure/vacuum vent (Cary 26WA46, 4.0 psi) set in its bottle top beside the cap, so it takes no handling in service or for transport ([Plumbing Report §3.1](plumbing-report.md))
 
 ### 4.2 Brown System — Used Water Recycling
 
@@ -196,7 +196,7 @@ Processing tray sump (P-04 suction pickup)
 
 **DV-02 — separating the drain.** DV-02 sits ahead of the filters, so any wash can go straight to IBC-4 without passing through the filter train or entering the recycle loop. It serves two cases: wash 1 under the dichromate option, which carries most of the chromium (§2.3), and drain water heavily loaded by a failed coat or a spill.
 
-**IBC-3 connections.** DV-01's recycle enters through IBC-3's top cap, so the returned water mixes in the tote before P-02 draws it again. P-02 and P-05 draw through a dip tube in the cap's second port, down the corridor's near support board through **BV-14**, to a tee at the foot of the P-02 riser. The cap vents through a ½in drilled hole. The bottom outlet sits under the film plane, so it carries no line: it is capped and opened only at maintenance as a clean-out, to drain the residue and settled sediment the dip tube leaves behind.
+**IBC-3 connections.** DV-01's recycle enters through IBC-3's top cap, so the returned water mixes in the tote before P-02 draws it again. P-02 and P-05 draw through a dip tube in the cap's second port, down the corridor's near support board through **BV-14**, to a tee at the foot of the P-02 riser. The bottom outlet sits under the film plane, so it carries no line: it is capped and opened only at maintenance as a clean-out, to drain the residue and settled sediment the dip tube leaves behind.
 
 **pH management:** **SV-02** samples the incoming used water ahead of DV-02, and **SV-01** samples the filtered water before DV-01 returns it to IBC-3. The Brown buffer is held at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> so the ferricyanide stays stable (§2.2). Slightly acidic water is acceptable. A ½in corked citric-acid **dosing hole** in IBC-3's bottle top, at the walkway edge, corrects alkaline drift, and DV-01 sends out-of-range filtered water to IBC-4 instead of the buffer. The sampling and dosing procedure is in the [Operating Manual §4.2](operating-manual.md).
 

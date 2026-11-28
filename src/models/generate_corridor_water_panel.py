@@ -695,20 +695,19 @@ CAP_DRILLED = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)", "IBC Waste
 # Blue VALVE STATION at the corridor front (X4740–4940, far half), valves at hand height from the walkway.
 # Two Yd planes so valve bodies clear the neighbouring plane's pipes: FILL (plane A, the X1 lane on the spine
 # top) and DRAW (plane B, clear of the far frame top rail Yd1265 and the pump heads Yd≤1234).
-STN_FILL_YD, STN_DRAW_YD = X1_TEE_Y, 1250
+STN_DRAW_YD = 1250   # one station plane — as close to the far board as the corridor frame's far top rail (Yd≥1265, Z2229–2280) allows the risers to rise past it
+STN_FILL_YD = STN_DRAW_YD
 STN_X = {"draw IBC-1": 4748, "fill IBC-1": 4790, "fill IBC-2": 4840, "X1 drop": 4890, "draw IBC-2": 4940}
-# Each riser's Yd: the front fill riser (BV-16) is staggered onto the draw plane so, seen from the walkway, it sits
-# beside BV-17 rather than in front of it (and stands on a shorter block).
 STN_YD = {"draw IBC-1": STN_DRAW_YD, "fill IBC-1": STN_DRAW_YD, "fill IBC-2": STN_FILL_YD, "X1 drop": STN_FILL_YD,
           "draw IBC-2": STN_DRAW_YD}
 STN_TEE_Z, STN_VALVE_Z = 1300, 1450
-STN_OFS_Z = STN_TEE_Z + 2 * RP + 10   # 1331 — the BV-16 riser's 45° offset starts here (clear of the tee elbow)
 X1_RISE_X = BACK_X + S + 26          # X1 steps up off the spine top just behind the rear frame top rail (X≤BACK_X+S)
 X1_OVER_Z = 2280 + RP + 10           # 2300.5 — crosses OVER that rail (top Z2280) to reach the station
+X1_OFS_Z = X1_OVER_Z - 2 * RP - 10   # 2269.5 — the X1 drop's 45° offset onto the station plane starts here
 STN_CLIP_ZS = (1700, 2100)    # riser clips on the far-upper board, above the valves
-# Valve heights: the fill pair at STN_VALVE_Z; BV-12 higher (clear of BV-16's clips); BV-13 between the P-05 and
+# Valve heights: BV-16 at STN_VALVE_Z, BV-17 70mm above it (one plane — its lever must swing clear of BV-16's body); BV-12 higher (clear of BV-16's clips); BV-13 between the P-05 and
 # P-03 bodies (at Z1450 its body would graze P-05's side).
-STN_VALVE_ZS = {"fill IBC-1": STN_VALVE_Z, "fill IBC-2": STN_VALVE_Z, "draw IBC-1": 1550, "draw IBC-2": 1620}
+STN_VALVE_ZS = {"fill IBC-1": STN_VALVE_Z, "fill IBC-2": STN_VALVE_Z + 70, "draw IBC-1": 1550, "draw IBC-2": 1620}
 STN_DRAW_TEE_X = FRONT_X + 221     # 4875 — the draw tee sits right over BV-01's riser (its line rises straight into it)
 STN_DRAW_TEE_Z = STN_TEE_Z - 45     # 1255 — below the fill tee so the two tee bodies clear
 DIP_FOOT_Z = IBC_H_1000 + ov.IBC_PALLET_H + 30   # dip-tube foot, 30mm above the Blue bottle floor — design choice
@@ -1202,7 +1201,7 @@ def drains_ports(sump_on_skid=False):
     p.append(draw.ruby_cylinder("X1 fill camlock (end wall)", ew - 60, ty, x1z, 26, 60, color=draw.C_STEEL, axis="x"))
     p.append(check_valve("X1 one-way valve", X1_CV_X, ty, x1z, "x"))   # in-line, just after the camlock
     xd, x1r, x2r = STN_X["X1 drop"], STN_X["fill IBC-1"], STN_X["fill IBC-2"]
-    y1r = STN_YD["fill IBC-1"]
+    y1r, fy = STN_YD["fill IBC-1"], STN_FILL_YD
     (c1x, c1y, c1t), _ = ib.cap_ports(BLUE_IBC_Y, ov.IBC_H_1000)              # IBC-1 corridor-side port
     _, (c2x, c2y, c2t) = ib.cap_ports(IBC_FAR_Y, ov.IBC_H_1000)               # IBC-2 outer port
     for nm, cx, cy, ctop in (("IBC-1", c1x, c1y, c1t), ("IBC-2", c2x, c2y, c2t)):
@@ -1210,16 +1209,16 @@ def drains_ports(sump_on_skid=False):
                                     IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
     pipe("X1 fill -> IBC-1 top cap",
          [(ew - 60, ty, x1z), (X1_RISE_X, ty, x1z), (X1_RISE_X, ty, X1_OVER_Z), (xd, ty, X1_OVER_Z),
-          (xd, ty, STN_TEE_Z), (x1r, ty, STN_TEE_Z),
-          (x1r, ty, STN_OFS_Z), (x1r, y1r, STN_OFS_Z + (y1r - ty)),     # 45° offset onto the staggered Yd (two 45° elbows)
+          (xd, ty, X1_OFS_Z), (xd, fy, X1_OFS_Z - (fy - ty)),          # 45° offset off the spine line onto the station plane
+          (xd, fy, STN_TEE_Z), (x1r, fy, STN_TEE_Z),
           (x1r, y1r, X1_HI_Z), (x1r, c1y, X1_HI_Z), (c1x, c1y, X1_HI_Z), (c1x, c1y, c1t + CAP_BUSH_H)], draw.C_BLUE)
-    p.append(tee("X1 fill tee", x2r, ty, STN_TEE_Z, run="x", branch="z+"))
+    p.append(tee("X1 fill tee", x2r, fy, STN_TEE_Z, run="x", branch="z+"))
     pipe("Fill tee -> IBC-2 top cap",
-         [(x2r, ty, STN_TEE_Z), (x2r, ty, X1_HI_Z), (x2r, c2y, X1_HI_Z), (c2x, c2y, X1_HI_Z), (c2x, c2y, c2t + CAP_BUSH_H)],
+         [(x2r, fy, STN_TEE_Z), (x2r, fy, X1_HI_Z), (x2r, c2y, X1_HI_Z), (c2x, c2y, X1_HI_Z), (c2x, c2y, c2t + CAP_BUSH_H)],
          draw.C_BLUE)
     # handles turned 45° toward the operator (−X−Yd diagonal), matching BV-01/02/03/07
     p.append(ball_valve("BV-16 (IBC-1 fill)", x1r, y1r, STN_VALVE_Z, "z", hdir="-y", rot_deg=-45))
-    p.append(ball_valve("BV-17 (IBC-2 fill)", x2r, ty, STN_VALVE_Z, "z", hdir="-y", rot_deg=-45))
+    p.append(ball_valve("BV-17 (IBC-2 fill)", x2r, fy, STN_VALVE_ZS["fill IBC-2"], "z", hdir="-y", rot_deg=-45))
     _flex_jumper(p, "X1 fill (IBC-1 cap)", (c1x, c1y, X1_HI_Z), (x1r, c1y, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
     _flex_jumper(p, "X1 fill (IBC-2 cap)", (c2x, c2y, X1_HI_Z), (x2r, c2y, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
 

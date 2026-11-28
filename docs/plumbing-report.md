@@ -234,7 +234,7 @@ bushing (hard elbow, then the flex jumper), crosses the cage rail and runs to th
 upper-far support board at the corridor front. X1 rises behind the panel, steps over the rear frame rail and drops
 to the station's fill tee; risers go up from it through **BV-16** (IBC-1) and **BV-17** (IBC-2) to the caps. The dip
 tubes come down through **BV-12** (IBC-1) and **BV-13** (IBC-2) into the draw tee, which drops to BV-01 and P-01.
-The four valves sit side by side at hand height, each held by a P-clip below and above. BV-12, BV-16 and BV-17
+All five station risers share one plane, as close to the far board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. X1 takes a 45° offset onto that plane at the top of its drop. The four valves sit side by side at hand height, each held by a P-clip below and above; BV-17 sits 70mm above BV-16 so its lever swings clear of BV-16's body. BV-12, BV-16 and BV-17
 have their handles turned 45° toward the operator. BV-13's handle points straight at the walkway, because a 45°
 turn would hit the X1 drop.
 The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be

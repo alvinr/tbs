@@ -383,7 +383,7 @@ Cyanotype is one of the lowest-hazard photographic chemistries, but it is still 
 - **Who handles what.** The teacher weighs and dissolves the dry powders and mixes the stock solutions; students handle only the **diluted working solution** (and only from middle school up). For elementary classes, the teacher does all chemistry and students coat, expose, and wash.
 - **PPE.** Nitrile gloves and eye protection whenever the powders or solutions are handled; the finished, washed print is inert and safe to touch bare-handed. If you build the glovebox-sleeve alternative (§9.6), its integral gloves are the in-box coating PPE — keep one nitrile pair for the teacher's dry-stock mixing.
 - **Potassium ferricyanide** is low-toxicity but must **never** be mixed with acids (that can release hydrogen cyanide) — keep it away from acidic cleaners and vinegar. It is an eye/skin irritant as a powder.
-- **Omit ammonium dichromate entirely in a school setting** — it is a Category 1A carcinogen (see the note below). The prints work well without it.
+- **No carcinogens.** The formula is iron-only, the same as TBS-001's; neither reagent is classified as a carcinogen ([Chemistry and Toxicology](../chemistry-toxicology-report.md)).
 - **Ventilation and disposal.** Mix in a ventilated area. The blue-green wash water is dilute and non-toxic but should not go down a storm drain in quantity; dilute heavily and dispose per your district's guidance.
 - Keep a printed **Safety Data Sheet** for each chemical on hand, and have students record hazards as part of the lesson.
 
@@ -410,8 +410,6 @@ Dissolve AmFe in warm water (not boiling) with continuous stirring, 3–5 minute
 | Room-temperature water | 100 ml |
 
 Dissolve with stirring until bright orange-red. Store in a dark bottle, away from Part A. Shelf life: 6–8 weeks.
-
-**Omit in schools:** Ammonium dichromate (a contrast enhancer, ~1 g per batch) is used in the full TBS-001 formula but is **left out of the classroom design.** It is a [Category 1A carcinogen](https://www.osha.gov/chemicaldata/616) and has no place in a school setting. The prints work well without it — contrast is slightly lower but more than adequate for classroom work.
 
 ### Working Sensitizer
 

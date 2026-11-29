@@ -17,13 +17,13 @@
 
 Baseline exposure is **30–45 minutes** under direct full sun, ISO equivalent ~2–4. See the [Exposure Adjustment Table](#12-exposure-adjustment-table) for cloud cover and time-of-day corrections.
 
-## 2. Chemistry Choice — With or Without Ammonium Dichromate
+## 2. Chemistry
 
-Decide this **before mixing Part B**. The baseline sensitizer is iron-only. Adding ammonium dichromate
-steepens the print's contrast. It is a creative choice, but it changes how Part B is mixed (§0.3),
-how the sensitizer and the unwashed print are handled (§2.4, §2.5, §4.1), where the first wash drains
-(§4.2) and how the wash water is disposed of (§5.4, TU.11). Each of those steps gives the dichromate
-variant in place; the basis is in [Wash-Water Classification](wash-water-classification.md).
+The sensitizer is iron-only: ferric ammonium oxalate (Part A) and potassium ferricyanide (Part B). No
+compound in the process is classified as a carcinogen
+([Chemistry and Toxicology §4](chemistry-toxicology-report.md)). Mix only these two reagents into the
+sensitizer. The wash water is classified non-hazardous
+([Wash-Water Classification](wash-water-classification.md)).
 
 ## 3. Phase 0 — Pre-Departure
 **Time: ~2 hours. Complete the day before or morning of shoot day at your workshop/home.**
@@ -100,7 +100,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.2.6 — Pour it into a dark bottle and seal it.
 - [ ] 0.2.7 — Label it **PART A — FERRIC AMMONIUM OXALATE (WARE)**.
 
-### 0.3 Chemistry — Part B (Potassium Ferricyanide, + Ammonium Dichromate if chosen)
+### 0.3 Chemistry — Part B (Potassium Ferricyanide)
 **Lighting: white light.**
 
 | Tier (per print) | Potassium ferricyanide | Part B water |
@@ -114,16 +114,6 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.3.3 — Stir until fully dissolved (yellow-orange).
 - [ ] 0.3.4 — Label it **PART B — KFe**.
 
-**Dichromate option only** — 0.1% of the working volume for Ware's baseline contrast, up to 0.4% for more (trial **T3** sets it): <!-- BEGIN fact:dichromate_g_lo -->2.2<!-- END fact:dichromate_g_lo -->–<!-- BEGIN fact:dichromate_g_hi -->8.8<!-- END fact:dichromate_g_hi --> g per print.
-
-> **⚠ Ammonium dichromate** is a Category 1A carcinogen and an oxidizer. Weigh it in a ventilated space. Do not inhale the dust.
-
-- [ ] 0.3.5 — Put on nitrile gloves.
-- [ ] 0.3.6 — Weigh the ammonium dichromate.
-- [ ] 0.3.7 — Add it to the Part B jug.
-- [ ] 0.3.8 — Stir until dissolved (bright orange-red).
-- [ ] 0.3.9 — Relabel the jug **PART B — KFe + AmDichr**.
-
 > **Storage:** Part A and Part B keep 6–8 weeks in sealed dark bottles. Mixed together, the working sensitizer lasts 4–6 hours — mix only what the session needs.
 
 ### 0.4 Equipment Checklist
@@ -131,7 +121,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 
 **Chemistry and coating**
 - [ ] 0.4.1 — Part A bottle, sealed and labeled
-- [ ] 0.4.2 — Part B bottle, sealed and labeled (relabeled if it carries dichromate, §0.3.9)
+- [ ] 0.4.2 — Part B bottle, sealed and labeled
 - [ ] 0.4.3 — 3 × 2-liter graduated mixing jugs
 - [ ] 0.4.4 — Funnel and stirring rod
 - [ ] 0.4.5 — Digital scale (1 g resolution)
@@ -366,7 +356,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 | Part B | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
 | **Working sensitizer** | **~<!-- BEGIN fact:sensitizer_l_per_print -->2.2<!-- END fact:sensitizer_l_per_print --> L** |
 
-- [ ] 2.4.1 — Dichromate option: put on gloves, UV glasses and apron.
+- [ ] 2.4.1 — Put on nitrile gloves, UV-blocking glasses and the apron.
 - [ ] 2.4.2 — Pour equal volumes of Part A and Part B (from the chemistry prep shelf) into the third jug.
 - [ ] 2.4.3 — Stir gently (it turns yellow-green).
 - [ ] 2.4.4 — Pour it into the roller tray.
@@ -376,7 +366,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 ### 2.5 Applying the Sensitizer
 **Aim to finish within 20 minutes.**
 
-- [ ] 2.5.1 — Put on gloves (plus glasses and apron with the dichromate option).
+- [ ] 2.5.1 — Keep the gloves, glasses and apron on through coating.
 - [ ] 2.5.2 — Load the **foam roller**.
 - [ ] 2.5.3 — Roll the excess off on scrap card — evenly loaded, not dripping.
 - [ ] 2.5.4 — **First coat:** roll horizontally, left to right, top to bottom, 50% overlap.
@@ -445,21 +435,20 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 - [ ] 4.2.1 — Attach the **telescoping pole** to the arm tube.
 - [ ] 4.2.2 — Check **BV-01** and **BV-03** are open.
 - [ ] 4.2.3 — Set **BV-05** to Brown.
-- [ ] 4.2.4 — Set **3W-DV-02**: Brown for the baseline, **Waste** for the dichromate option.
+- [ ] 4.2.4 — Set **3W-DV-02** to Brown.
 - [ ] 4.2.5 — Open **BV-06**.
 - [ ] 4.2.6 — Switch ON the **master pump switch** (P-02 and P-04 run).
 - [ ] 4.2.7 — First print after a resupply (IBC-3 empty): use Blue instead — **BV-05** to Blue, run **P-01**, not P-02.
 - [ ] 4.2.8 — **Pass 1:** traverse the **spray bar** across the whole surface with the pole (~50mm/s, ~44s a pass) for **5 minutes**.
 - [ ] 4.2.9 — Switch to **white light** (Circuit F).
-- [ ] 4.2.10 — Baseline: if the drain water is deep yellow, orange or green, set **3W-DV-02** to Waste.
+- [ ] 4.2.10 — If the drain water is deep yellow, orange or green, set **3W-DV-02** to Waste.
 - [ ] 4.2.11 — **Pass 2:** set **BV-05** to Blue.
 - [ ] 4.2.12 — Switch to **P-01** (P-02 off).
-- [ ] 4.2.13 — Dichromate option: set **3W-DV-02** back to Brown.
-- [ ] 4.2.14 — Traverse for ~5 minutes.
-- [ ] 4.2.15 — **Pass 3:** keep **BV-05** on Blue and traverse ~5 more minutes.
-- [ ] 4.2.16 — Close **BV-06**.
-- [ ] 4.2.17 — Let **P-04** run ~30 seconds to clear the sump.
-- [ ] 4.2.18 — Switch OFF the **master pump switch**.
+- [ ] 4.2.13 — Traverse for ~5 minutes.
+- [ ] 4.2.14 — **Pass 3:** keep **BV-05** on Blue and traverse ~5 more minutes.
+- [ ] 4.2.15 — Close **BV-06**.
+- [ ] 4.2.16 — Let **P-04** run ~30 seconds to clear the sump.
+- [ ] 4.2.17 — Switch OFF the **master pump switch**.
 
 > **Visual check after pass 2:** blue shadows against white highlights. A faint image is underexposed — finish washing and drying first (pale prints darken as they dry); if still flat, re-expose at 1.5×.
 
@@ -476,7 +465,7 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 | BV-04 (TAP-01 chemistry tap) | Closed | Closed | Closed | Closed | Closed |
 | BV-02 / BV-07 (P-05 / P-03 drain suctions) | Closed | Closed | Closed | Closed | Closed |
 | S-05 / S-03 (drain-pump switches) | Off | Off | Off | Off | Off |
-| 3W-DV-02 (tray drain) | Brown | **Brown** (baseline) / **Waste** (dichromate) | Brown | Brown | Brown |
+| 3W-DV-02 (tray drain) | Brown | **Brown** | Brown | Brown | Brown |
 | P-01 (Blue supply) | Off | Off | **On** | **On** | Off |
 | P-02 (Brown pump) | Off | **On** | Off | Off | Off |
 | P-04 (tray drain, C2) | Off | **On** | **On** | **On** | Off (after sump clear) |
@@ -486,8 +475,7 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 
 **3W-DV-02 (tray drain)**
 
-- **Brown (default):** baseline washes, and passes 2–3 with the dichromate option.
-- **Waste — dichromate option, pass 1:** always.
+- **Brown (default):** all three passes.
 - **Waste — any time the drain water is deep yellow, orange or green** (unwashed sensitizer), after a spill, or when a failed coat washes off. Clear to pale yellow goes to Brown.
 
 **3W-DV-01 (filter output)** — draw ~50 ml at SV-01 and read the pH:
@@ -497,11 +485,11 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 
 **Correcting the Brown buffer pH** (SV-01 above pH 7.5, DV-01 on Brown):
 
-- [ ] 4.2.19 — Dissolve citric acid in a separate container (10 g per liter of water). Never add dry acid to the tote.
-- [ ] 4.2.20 — From the walkway, pull the cork from the IBC-3 dosing hole (bottle top, walkway edge), pour the solution in through a funnel tube and refit the cork.
-- [ ] 4.2.21 — Stir.
-- [ ] 4.2.22 — Retest at **SV-01**.
-- [ ] 4.2.23 — Still above pH 7.5: set **DV-01** to Waste.
+- [ ] 4.2.18 — Dissolve citric acid in a separate container (10 g per liter of water). Never add dry acid to the tote.
+- [ ] 4.2.19 — From the walkway, pull the cork from the IBC-3 dosing hole (bottle top, walkway edge), pour the solution in through a funnel tube and refit the cork.
+- [ ] 4.2.20 — Stir.
+- [ ] 4.2.21 — Retest at **SV-01**.
+- [ ] 4.2.22 — Still above pH 7.5: set **DV-01** to Waste.
 
 ### 4.3 Drying
 **White light or daylight.**
@@ -542,7 +530,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] TU.8 — Close **BV-17**.
 - [ ] TU.9 — Shut off at the bowser.
 - [ ] TU.10 — Disconnect and re-cap X1.
-- [ ] TU.11 — Book the hauler for the chemistry in use (§5.4.2).
+- [ ] TU.11 — Book the hauler (§5.4.2).
 - [ ] TU.12 — Put on nitrile gloves.
 - [ ] TU.13 — Remove the **dust cap** on **X3** (Brown) or **X4** (Waste).
 - [ ] TU.14 — Connect the **hauler's hose**.
@@ -554,7 +542,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] TU.20 — Close **BV-02** / **BV-07**.
 - [ ] TU.21 — Waste: close **BV-15**.
 - [ ] TU.22 — Disconnect and re-cap the port.
-- [ ] TU.23 — File the hauler's paperwork (the manifest, for hazardous loads).
+- [ ] TU.23 — File the hauler's paperwork.
 - [ ] TU.24 — Resume from [Phase 2](#5-phase-2-loading-the-image-plane).
 
 > **Before transport:** return the totes to their transport fill states — Blue drained, Waste within its return-haul limit ([§5.5](#55-transport-mode-conversion-packing-up)).
@@ -592,12 +580,8 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a tote to a storm drain, soil or waterway.
 
 - [ ] 5.4.1 — Keep the **tote caps and valves** closed between pump-outs.
-- [ ] 5.4.2 — Book disposal by chemistry ([Wash-Water Classification](wash-water-classification.md)):
-  - **Baseline:** a liquid-waste hauler or a wastewater plant that accepts it — after the one-time check ([Sensitizer Trials T6](sensitizer-trials.md)).
-  - **Dichromate option:** IBC-4 always to a **licensed hazardous-waste hauler**, on a manifest. IBC-3 the same until Brown measures below 5 mg/L chromium ([Sensitizer Trials T7](sensitizer-trials.md)).
-  - Once a tote has received dichromate wash water, it stays on the dichromate route until pumped out.
-- [ ] 5.4.3 — Keep each manifest with the disposal record.
-- [ ] 5.4.4 — Log the hazardous kilograms each month (they set the generator category).
+- [ ] 5.4.2 — Book a liquid-waste hauler or a wastewater plant that accepts the water, after the one-time check ([Sensitizer Trials T5](sensitizer-trials.md); [Wash-Water Classification](wash-water-classification.md)).
+- [ ] 5.4.3 — Keep the hauler's paperwork with the disposal record.
 
 ### 5.5 Transport Mode Conversion (Packing Up)
 **Time: ~10 minutes. Single-person operation.**
@@ -661,8 +645,8 @@ Recurring upkeep between deployments. The design reason for each item is in the 
 
 | Task | Frequency | Procedure |
 |------|-----------|-----------|
-| Flush Brown IBC-3 | Every 5 prints | Rinse with clean water and inspect for sediment. The rinse goes out with the Brown pump-out (X3). The dip tube leaves the bottom ~30mm behind: drain that residue and its sediment through the IBC-3 clean-out (the capped bottom outlet) into a container. Both go out on the route for the chemistry in use. |
-| Drain the IBC-4 clean-out | After a hauler pump-out, when sediment builds, or before long storage | Drain the residue below the dip tube's foot through the IBC-4 clean-out (the capped bottom outlet) into a container; it goes out on the route for the chemistry in use. |
+| Flush Brown IBC-3 | Every 5 prints | Rinse with clean water and inspect for sediment. The rinse goes out with the Brown pump-out (X3). The dip tube leaves the bottom ~30mm behind: drain that residue and its sediment through the IBC-3 clean-out (the capped bottom outlet) into a container. Both go out with the hauled wash water (§5.4). |
+| Drain the IBC-4 clean-out | After a hauler pump-out, when sediment builds, or before long storage | Drain the residue below the dip tube's foot through the IBC-4 clean-out (the capped bottom outlet) into a container; it goes out with the hauled wash water (§5.4). |
 | Drain and rinse the Blue IBCs | Annually, or before long storage | Prevents biofilm. |
 | Inspect BV-14 (IBC-3 draw), BV-15 (IBC-4 draw), the Blue valve station (BV-12, BV-13, BV-16, BV-17), the four outlet caps and every flex jumper | Before every transport | Check for leaks. |
 | Tote top caps and breathers | Monthly | Check each cap and breather is tight, and each breather is clean and not stuck shut. |
@@ -676,7 +660,7 @@ fine Prussian blue particles irritate skin and eyes.
 |----------|------|
 | Before each session | Verify all valve positions per §4.2 |
 | Before each session | Run P-04 for 2 minutes to verify filter flow; draw a sample at SV-01 and check pH of filtered output |
-| After each session | Run P-04 to evacuate residual tray water, with 3W-DV-02 set for the chemistry in use |
+| After each session | Run P-04 to evacuate residual tray water, with 3W-DV-02 set per §4.2 |
 | Monthly | Inspect all pipe joints for leaks; tighten compression fittings if needed |
 | Monthly | Check pump mounting bracket bolts for tightness |
 | Monthly | Inspect filter housing clamp bands and mounting machine screws (tee-nut joints) |
@@ -691,7 +675,7 @@ fine Prussian blue particles irritate skin and eyes.
 bowl counter-clockwise with the Big Blue wrench (included with the housing). Remove the spent
 cartridge, inspect the housing interior, insert the new cartridge, re-seat the sump bowl and
 hand-tighten plus ¼ turn. Return 3W-DV-02 to Brown; at the next wash, check the housing for leaks while P-04 runs. Bag spent cartridges
-with the disposal for the chemistry in use.
+for disposal.
 
 ### Processing tray and spray bar ([Processing Tray & Spray Bar §6](processing-tray-and-spray-bar.md))
 
@@ -851,7 +835,6 @@ No tools — finger-operated thumb screws ([Pinhole Disc Holder Report §7](pinh
 | Soft or blurred image | Muslin slack at coating or during exposure | Re-tension: re-seat the nylon clamps and check the bottom-edge securing; check frame is not vibrating in wind |
 | Blue haze (fogging) in shadows | Light leak or sensitizer exposed to UV before loading | Re-inspect light trap; check sensitizer storage |
 | Uneven color — cool/warm zones | Humidity variation across coating | Ensure even pre-misting if in dry climate |
-| Correct exposure but contrast too low | Iron-only sensitizer on a flat scene | Consider the [dichromate option](#2-chemistry-choice-with-or-without-ammonium-dichromate); it changes the wash and disposal steps |
 
 
 ## 14. See Also

@@ -29,11 +29,9 @@ All four totes are identical 1,000L caged IBCs; the fills above are working leve
 
 ## 2. Cyanotype Chemistry, Wash Water and Waste
 
-### 2.1 Sensitizer — baseline and the dichromate option
+### 2.1 Sensitizer
 
-The sensitizer is [Ware's New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html): ammonium iron(III) oxalate and potassium ferricyanide at 3:1 by mass. This iron-only chemistry is the **baseline**.
-
-Ware adds **ammonium dichromate** (0.1 g per 100 ml, raised for more contrast) to steepen the print's contrast. Whether to use it is a **creative choice**, made by the artist for each print or session, not a design parameter. The water system is designed to handle both chemistries. The choice changes three things: what the wash water carries (§2.2), how DV-02 routes the first wash (§4.2), and how the collected water is disposed of (§4.3). The mixing, valve settings and disposal steps for each choice are in the [Operating Manual](operating-manual.md) (§0.3, §4.2, §5.1).
+The sensitizer is [Ware's New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html): ammonium iron(III) oxalate and potassium ferricyanide at 3:1 by mass. The chemistry is iron-only, and no compound in it is classified as a carcinogen ([Chemistry and Toxicology §4](chemistry-toxicology-report.md)).
 
 ### 2.2 What is in the wash water
 
@@ -45,7 +43,6 @@ When a cyanotype print is washed, the water picks up:
 | Potassium ferricyanide | Unexposed sensitizer | Water-soluble, yellow-orange; an iron-cyanide complex, low acute toxicity |
 | Prussian blue particles | Image pigment wash-off | Fine blue solid particles, ~1–10 micron |
 | Iron(III) compounds | Oxidation products | Color the water blue-gray |
-| Ammonium dichromate | **Dichromate option only** (0.1–0.4% of the sensitizer) | Water-soluble, orange; **chromium(VI)**, a Category 1A carcinogen |
 
 **pH:** Wash water starts slightly acidic to neutral (pH 6–7) and may drift alkaline as iron compounds accumulate. Alkaline conditions (pH >8) accelerate the slow breakdown of ferricyanide to ferrocyanide and trace cyanide ions, so the system holds the stored water below pH <!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> (sample taps and a dosing port, §4.2).
 
@@ -56,12 +53,7 @@ The wash-1 bath carries most of the dissolved sensitizer: it is the leaching was
 ### 2.3 Waste classification
 
 The classification of the collected water, and its regulatory basis, is in the
-[Wash-Water Classification](wash-water-classification.md) report. Its results set the design:
-
-- **Baseline (iron-only):** non-hazardous, confirmed once by a bench test and a tote sample ([Sensitizer Trials](sensitizer-trials.md) T6).
-- **Dichromate option:** the chromium puts the collected water at <!-- BEGIN fact:cr_limit_x_lo -->2.2<!-- END fact:cr_limit_x_lo -->–<!-- BEGIN fact:cr_limit_x_hi -->8.7<!-- END fact:cr_limit_x_hi -->× the 5 mg/L federal limit, so IBC-4 is hazardous waste (D007). IBC-3 (Brown) is **hazardous until measured** (T7).
-
-**Separating wash 1.** Because wash 1 carries most of the chromium, DV-02 sends it straight to IBC-4 when the dichromate option is used (§4.2). Washes 2 and 3 go to Brown as usual. This keeps the most concentrated water out of the filter train and the recycle loop, and holds the hazardous fraction to ~<!-- BEGIN fact:wash1_to_waste_l -->46<!-- END fact:wash1_to_waste_l --> L per print. Over a resupply run the collected total is unchanged, but the split shifts toward Waste: ~<!-- BEGIN fact:waste_fill_cr_l -->690<!-- END fact:waste_fill_cr_l -->L in IBC-4 and ~<!-- BEGIN fact:brown_fill_cr_l -->555<!-- END fact:brown_fill_cr_l -->L in IBC-3, both within the 1,000L totes. The disposal route for each chemistry is in §4.3.
+[Wash-Water Classification](wash-water-classification.md) report. The collected water is **non-hazardous**, confirmed once by a bench test and a tote sample ([Sensitizer Trials](sensitizer-trials.md) T5). Both totes therefore leave by the same route (§4.3).
 
 ### 2.4 What filtration can and cannot do
 
@@ -74,7 +66,6 @@ It will **not**:
 - Restore water to fresh-water quality
 - Remove dissolved iron salts fully
 - Make the water safe for discharge to ground
-- Remove chromium: no stage is credited with it, which is why wash 1 bypasses the filters under the dichromate option
 
 **Reuse rule:** Recycled Brown water is used only for the **first wash**, where the unexposed sensitizer leaches out and the bath is dirtiest regardless of what it starts as. Washes 2 and 3 use Blue, so the print finishes in clean water and iron compounds are not re-deposited. After 3 recycle passes, Brown water goes to Black.
 
@@ -167,7 +158,7 @@ Processing tray sump (P-04 suction pickup)
         │
      SV-02 SAMPLE TAP (meter incoming pH → set DV-02 routing)
         │
-   3W-DV-02 ────────────────────────────→ IBC-4 waste (wash 1 under the dichromate option; heavy contamination)
+   3W-DV-02 ────────────────────────────→ IBC-4 waste (heavy contamination)
         │
        F-1 (5-micron MPP sediment)
         │
@@ -194,7 +185,7 @@ Processing tray sump (P-04 suction pickup)
 | F-2 | KDF-55 heavy-metal removal | Dissolved iron compounds from ferricyanide wash water |
 | F-3 | CTO coconut-shell activated carbon block | Residual organics, color |
 
-**DV-02 — separating the drain.** DV-02 sits ahead of the filters, so any wash can go straight to IBC-4 without passing through the filter train or entering the recycle loop. It serves two cases: wash 1 under the dichromate option, which carries most of the chromium (§2.3), and drain water heavily loaded by a failed coat or a spill.
+**DV-02 — separating the drain.** DV-02 sits ahead of the filters, so any wash can go straight to IBC-4 without passing through the filter train or entering the recycle loop. It takes drain water heavily loaded by unwashed sensitizer, a failed coat or a spill.
 
 **IBC-3 connections.** DV-01's recycle enters through IBC-3's top cap, so the returned water mixes in the tote before P-02 draws it again. P-02 and P-05 draw through a dip tube in the cap's second port, down the corridor's near support board through **BV-14**, to a tee at the foot of the P-02 riser. The bottom outlet sits under the film plane, so it carries no line: it is capped and opened only at maintenance as a clean-out, to drain the residue and settled sediment the dip tube leaves behind.
 
@@ -204,24 +195,19 @@ Processing tray sump (P-04 suction pickup)
 
 ```
 FROM 3W-DV-01 (filtered water out of pH range)
-FROM 3W-DV-02 (wash 1 under the dichromate option; heavily contaminated drain water)
+FROM 3W-DV-02 (heavily contaminated drain water)
         │
    IBC-4 (waste)
         │
    P-03 → X4 (end-wall camlock)
         │
-   Disposal route by chemistry (§2.3)
+   Liquid-waste hauler or wastewater plant (§2.3)
 ```
 
 - The merged waste enters IBC-4 through its top cap; P-03 draws through a dip tube in the second cap port and **BV-15**
 - The DV-01 and DV-02 waste legs join at a tee just before IBC-4. Each leg carries a check valve below the tee — **CV-2** (DV-01) and **CV-3** (DV-02) — so one leg cannot back-feed the other and the IBC-4 riser cannot drain back through DV-01 into the filter train
 - IBC-4 stays in the stacking frame. It is pumped out by **P-03**, through its dip tube and BV-15, then **X4** into the hauler's tanker, without opening the cargo doors. Brown (IBC-3) leaves the same way through **X3** by **P-05**
-- **Disposal route** follows the chemistry choice (§2.3):
-
-| Chemistry | IBC-4 (Waste, via X4) | IBC-3 (Brown, via X3) |
-|---|---|---|
-| Baseline (iron-only) | Liquid-waste hauler or wastewater plant (non-hazardous, confirmed once) | Same |
-| Dichromate option | Licensed hazardous-waste hauler, manifested (D007) | Hazardous until measured; non-hazardous route once Brown is measured below 5 mg/L |
+- **Disposal route:** both totes go to a liquid-waste hauler or a wastewater plant that accepts the water (non-hazardous, confirmed once, §2.3)
 
 - Neither tote is ever discharged to a storm drain, soil or waterway. The totes are closed vessels with the only outlets at the X3/X4 camlocks, so all collected water leaves through a hauler's hose
 - The IBC-4 cap and valve stay closed between pump-outs, because evaporation concentrates the waste and UV exposure drives the ferricyanide breakdown (§2.2)
@@ -317,7 +303,7 @@ The storage side needs little upkeep by design: the totes are closed, opaque ves
 
 3. **Citric-acid dosing.** Dry acid added to iron-rich water can react exothermically and bubble, so the dosing hole takes pre-dissolved solution, not dry acid.
 
-4. **Chromium (dichromate option only).** IBC-4, and IBC-3 until measured, hold chromium(VI)-bearing water (§2.3). In service the only outlets are the X3/X4 camlocks, so the water is never handled open; the IBC-3/IBC-4 bottom clean-outs open only at maintenance.
+4. **Closed handling.** In service the only outlets are the X3/X4 camlocks, so the collected water is never handled open; the IBC-3/IBC-4 bottom clean-outs open only at maintenance.
 
 Personal protection and handling steps for each hazard are in the [Operating Manual](operating-manual.md).
 
@@ -328,7 +314,7 @@ Personal protection and handling steps for each hazard are in the [Operating Man
 - [Photrio — Composition of cyanotype wash water](https://www.photrio.com/forum/threads/composition-of-cyanotype-wash-water.126234/)
 - [Ask MetaFilter — Disposing of cyanotyping water](https://ask.metafilter.com/374714/Disposing-of-cyanotyping-water)
 - [Wash-Water Classification](wash-water-classification.md) — regulatory basis for the waste classification
-- [Mike Ware — The New Cyanotype Process](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html) — sensitizer recipe and dichromate dose
+- [Mike Ware — The New Cyanotype Process](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html) — sensitizer recipe
 - [Shurflo 2088-554-144 pump datasheet](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf) — flow, pressure, integral check valve
 
 Suppliers and part links are in the [Master Shopping List](master-shopping-list.md?system=water).

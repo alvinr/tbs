@@ -262,9 +262,8 @@ This keeps everything **1/2″ (no reducers)**, avoids the L-port OFF-detent ris
 | 3W-DV-01 | 1" FNPT | After the filter train + SV-01 sample tap | Routes filtered water to recycle (IBC-3 Brown buffer) or Black (IBC-4 waste) based on the SV-01 pH reading |
 | 3W-DV-02 | 1/2" FNPT | Skid row, after SV-02 | Routes the tray-drain water into the filters (F-01, recycle) or straight to Black (IBC-4 waste), ahead of the filter train |
 
-**3W-DV-02** sits ahead of the filters so any wash can bypass them and the recycle loop
-entirely: wash 1 under the dichromate option, which carries most of the chromium, and
-heavily contaminated drain water ([Water System Report §2.3, §4.2](water-system-report.md)).
+**3W-DV-02** sits ahead of the filters so heavily contaminated drain water can bypass them and
+the recycle loop entirely ([Water System Report §4.2](water-system-report.md)).
 Its settings are in the [Operating Manual §4.2](operating-manual.md).
 
 **3W-DV-01** is the pH-gated valve, set from the **SV-01** sample (below): filtered water at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> routes to
@@ -428,7 +427,7 @@ Tray sump
     │
   SV-02  (pH sample)
     │
- 3W-DV-02 ──────────────→ IBC-4 waste (wash 1 under the dichromate option; heavy contamination)
+ 3W-DV-02 ──────────────→ IBC-4 waste (heavy contamination)
     │
  1/2"→1" reducer
     │

@@ -5,23 +5,26 @@
 ## 1. Purpose
 
 This report covers every compound the process uses: what it is, how it changes from the bottle to the hauled
-waste, and how toxic each form is. Each finding is sourced from a toxicological profile, regulation,
+waste, and how toxic each form is. No compound in the design's chemistry is classified as a carcinogen (§4).
+The report also covers ammonium dichromate, the one carcinogen it documents. It belongs to the
+[Alternative Process](alternative-process.md) (added contrast), which the design leaves out, and every
+section on it is marked **Alternative Process only**. Each finding is sourced from a toxicological profile, regulation,
 safety data sheet or peer-reviewed paper (§10). Values computed here from sourced figures and the project's own
 masses are marked **derived**. Points no fetched source supports are listed in §9 rather than filled in.
 
 The regulatory classification of the collected wash water is in
 [Wash-Water Classification](wash-water-classification.md). The steps an operator takes are in the
-[Operating Manual](operating-manual.md). This report is the hazard basis both of them draw on.
+[Operating Manual](operating-manual.md). This report is the hazard basis both of them draw on, and the Alternative Process draws on it too.
 
 | Compound | Where it is used | Form handled |
 |---|---|---|
 | Ammonium iron(III) oxalate | Sensitizer Part A | Powder; warm solution |
 | Potassium ferricyanide | Sensitizer Part B | Powder; solution |
-| Ammonium dichromate | Optional contrast additive (a creative choice) | Powder; solution |
+| Ammonium dichromate | **Alternative Process only**: contrast additive; not used in the design | Powder; solution |
 | Ferric ammonium citrate | Fallback for Part A (Herschel formula) | Powder; solution |
 | Citric acid | pH correction of the Brown tote | Powder; 10 g/L solution |
 | Acetic acid (vinegar, ~5%) | Soaking the spray nozzles | Solution |
-| Prussian blue, ferrocyanide, oxalate, chromium(III), free cyanide | Formed in the process | In the print, the wash water, the sludge and the filters |
+| Prussian blue, ferrocyanide, oxalate, free cyanide; chromium(III) (Alternative Process only) | Formed in the process | In the print, the wash water, the sludge and the filters |
 | Copper, zinc | Released by the KDF-55 filter stage | In the recycled water |
 
 ---
@@ -44,7 +47,7 @@ The iron(II) reacts with ferricyanide to form Prussian blue, iron(III) hexacyano
 (p80). With a long exposure and excess iron(III), some Prussian blue is reduced further to colorless Prussian
 white, which re-oxidizes to blue in air (pp80–81, 341–342). The pinhole exposures are long, so this applies here.
 
-**Dichromate.** Ware adds ammonium dichromate to the **Part A** iron(III) oxalate solution, before the
+**Dichromate (Alternative Process only).** Ware adds ammonium dichromate to the **Part A** iron(III) oxalate solution, before the
 ferricyanide ([Ware, New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html); Cyanomicon
 p222). It is a strong oxidizer that stops impurities forming Prussian blue in the stored sensitizer, which
 gives a shelf life of years, and it raises the contrast (p226). Dissolved iron(II) reduces chromium(VI) to
@@ -64,7 +67,7 @@ therefore carries:
 - unexposed ammonium iron(III) oxalate and potassium ferricyanide;
 - the reaction products: free oxalate, ferrocyanide, and ammonium and potassium ions (pp334, 339–340);
 - suspended Prussian blue, which accumulates in the baths (p229);
-- with the dichromate option, chromium(VI) and chromium(III);
+- under the Alternative Process only, chromium(VI) and chromium(III);
 - citrate, from the pH correction.
 
 Prussian blue degrades at pH 7 and above ([Doveri et al. 2023](https://pubmed.ncbi.nlm.nih.gov/37257303/)), and
@@ -78,7 +81,7 @@ come from the molecular formulas:
 
 - nitrogen is 9.82% and oxalate 61.7% of (NH₄)₃[Fe(C₂O₄)₃]·3H₂O;
 - cyanide is 47.4% of K₃[Fe(CN)₆];
-- chromium is 41.3% of (NH₄)₂Cr₂O₇.
+- chromium is 41.3% of (NH₄)₂Cr₂O₇ (Alternative Process only).
 
 Each concentration assumes the whole load leaves the print and is spread over the
 ~<!-- BEGIN fact:recovered_per_print_l -->83<!-- END fact:recovered_per_print_l --> L recovered per print. That
@@ -91,7 +94,7 @@ makes them **upper bounds**: some iron and cyanide stays in the image, and some 
 | Ammonium nitrogen → in the recovered water | 22 g → 263 mg/L | 33 g → 395 mg/L | 66 g → 790 mg/L |
 | Oxalate → in the recovered water | 137 g → 1.7 g/L | 206 g → 2.5 g/L | 412 g → 5.0 g/L |
 | Complexed (iron-bound) cyanide → in the recovered water | 35 g → 423 mg/L | 53 g → 640 mg/L | 105 g → 1,268 mg/L |
-| Chromium (dichromate option) → in the recovered water | Wash-Water Classification §4 | | |
+| Chromium (Alternative Process only) → in the recovered water | [Alternative Process §4](alternative-process.md) | | |
 
 Three comparisons put these figures in scale:
 
@@ -152,7 +155,7 @@ about 20 µg of cyanide per gram at pH 5–7, rising to 135 µg/g at pH 1, over 
 ([PubChem 2724251](https://pubchem.ncbi.nlm.nih.gov/compound/2724251)). Heated to around 200°C it gives off
 hydrogen cyanide and cyanogen (Cyanomicon p109).
 
-### 3.3 Chromium
+### 3.3 Chromium (Alternative Process only)
 
 - **Speciation.** At the tote pH, chromium(VI) is the monomer HCrO₄⁻/CrO₄²⁻, which crosses over at pH 6.51.
   Dichromate becomes significant only above 1 mM, and the project's 11–44 mg/L is 0.2–0.8 mM (Palmer & Puls p2).
@@ -187,9 +190,8 @@ hydrogen cyanide and cyanogen (Cyanomicon p109).
 | F-02, KDF-55 (copper-zinc) | Its makers claim "heavy metals" removal; no study of chromium(VI) or iron-cyanide behavior exists. Its rated pH range is 6.5–8.5, and part of the tote target of pH 6–7.5 lies below it | [Kymera technical bulletin](https://kdf.kymerainternational.com/hubfs/Kymera_KDF_POE_TechnicalBulletin.pdf); [Water Technology 2014](https://www.watertechonline.com/process-medium) |
 | F-03, activated carbon | Adsorbs chromium(VI) and reduces it to chromium(III), at about 17–22 mg Cr per gram, with capacity falling at pH 7 as Cr₂O₃ coats the carbon. Granular carbon removed 50–86% of the cyanide from ferrocyanide solutions at pH 6 | [Fang et al. 2021](https://pubmed.ncbi.nlm.nih.gov/34810313/); [Fisher & Vreugdenhil 2022](https://pubmed.ncbi.nlm.nih.gov/36555811/); [Dash et al. 2008](https://pubmed.ncbi.nlm.nih.gov/17706348/) |
 
-The spent carbon and the sediment cartridge therefore carry chromium (mostly chromium(III)) and iron cyanides.
-Under the dichromate option, wash 1 bypasses the filters ([Water System Report §2.3](water-system-report.md)).
-The carbon still sees whatever chromium washes 2 and 3 carry into Brown.
+The spent carbon and the sediment cartridge therefore carry iron cyanides. Under the Alternative Process they
+also carry chromium, mostly chromium(III) ([Alternative Process §5](alternative-process.md)).
 
 ---
 
@@ -197,8 +199,8 @@ The carbon still sees whatever chromium washes 2 and 3 carry into Brown.
 
 | Compound | Classification | Key effects | Limits |
 |---|---|---|---|
-| **Ammonium dichromate** (chromium(VI)) | Danger. H272, H301, H312, H314, H317, H330, H334, H340, H350, H360FD, H372, H410 ([EU CLP via PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/24600)). IARC Group 1, NTP known, ACGIH A1 ([Wako SDS](https://labchem-wako.fujifilm.com/sds/W01W0101-0306JGHEEN.pdf)) | Lung cancer by inhalation; skin and respiratory sensitizer; chrome ulcers; nasal septum perforation; kidney and liver damage; reproductive toxicant. Oral LD50 48 mg/kg (rat) | OSHA PEL 5 µg/m³, action level 2.5 µg/m³ ([29 CFR 1910.1026](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1026); [Cal/OSHA 5206](https://www.dir.ca.gov/title8/5206.html)). NIOSH REL 0.2 µg/m³ ([NPG](https://www.cdc.gov/niosh/npg/npgd0138.html)) |
-| **Chromium(III)** | Much less toxic; an essential nutrient ([ATSDR](https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsDetails.aspx?faqid=61&toxid=17)) | Few of the chromium(VI) effects | OSHA PEL 0.5 mg/m³ ([ATSDR §1.9](https://www.atsdr.cdc.gov/toxprofiles/tp7-c1.pdf)) |
+| **Ammonium dichromate** (chromium(VI); Alternative Process only) | Danger. H272, H301, H312, H314, H317, H330, H334, H340, H350, H360FD, H372, H410 ([EU CLP via PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/24600)). IARC Group 1, NTP known, ACGIH A1 ([Wako SDS](https://labchem-wako.fujifilm.com/sds/W01W0101-0306JGHEEN.pdf)) | Lung cancer by inhalation; skin and respiratory sensitizer; chrome ulcers; nasal septum perforation; kidney and liver damage; reproductive toxicant. Oral LD50 48 mg/kg (rat) | OSHA PEL 5 µg/m³, action level 2.5 µg/m³ ([29 CFR 1910.1026](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1026); [Cal/OSHA 5206](https://www.dir.ca.gov/title8/5206.html)). NIOSH REL 0.2 µg/m³ ([NPG](https://www.cdc.gov/niosh/npg/npgd0138.html)) |
+| **Chromium(III)** (Alternative Process only) | Much less toxic; an essential nutrient ([ATSDR](https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsDetails.aspx?faqid=61&toxid=17)) | Few of the chromium(VI) effects | OSHA PEL 0.5 mg/m³ ([ATSDR §1.9](https://www.atsdr.cdc.gov/toxprofiles/tp7-c1.pdf)) |
 | **Potassium ferricyanide** | Warning. H319, H411, EUH032: "contact with acids liberates very toxic gas" ([Fisher SDS](https://deca.upc.edu/en/laboratories/latem/security/reactius-quimics/potassium-hexacyanoferrate-iii-fisher-scientific.pdf)) | Eye irritant; low toxicity unless heated or strongly acidified. Oral LD50 2,970 mg/kg (mouse) | Cyanide OELs 1–5 mg/m³ applied in EU SDSs |
 | **Potassium ferrocyanide** | Aquatic hazard only (H411/H412) ([PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/9605257)) | Kidney is the target organ; LD50 1,600–3,200 mg/kg (rat) ([EFSA 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC7009536/)) | ADI 0.03 mg/kg/day as ferrocyanide |
 | **Prussian blue** | Most notifiers: not classified ([PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/2724251)) | Not absorbed orally; constipation (FDA label) | None found |
@@ -210,10 +212,11 @@ The carbon still sees whatever chromium washes 2 and 3 carry into Brown.
 | **Acetic acid, 5%** | Below the EU skin and eye concentration limits (≥10%) for acetic acid (Carl Roth SDS 7332); one supplier labels it H314 ([Alliance Chemical](https://docs.alliancechemical.com/sds/5-acetic-acid-food-grade)) | Eye and skin irritant; releases chlorine with bleach | None |
 | **Copper, zinc** (from KDF) | — | Gastrointestinal upset at high intake ([ATSDR copper](https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsDetails.aspx?faqid=205&toxid=37), [zinc](https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsDetails.aspx?faqid=301&toxid=54)) | Secondary drinking-water standards: zinc 5 mg/L, copper 1.0 mg/L ([EPA](https://www.epa.gov/sdwa/secondary-drinking-water-standards-guidance-nuisance-chemicals)); copper action level 1.3 mg/L ([EPA](https://www.epa.gov/dwreginfo/lead-and-copper-rule)) |
 
-### 4.1 Chromium(VI): the controlling hazard
+### 4.1 Chromium(VI): the controlling hazard of the Alternative Process
 
-Chromium(VI) is the only carcinogen in the process, and the only compound whose exposure limits are measured
-in micrograms.
+Chromium(VI) is the only carcinogen this report covers, and the only compound whose exposure limits are measured
+in micrograms. It enters the process only with the [Alternative Process](alternative-process.md). None of the
+design's compounds in the table above carries a carcinogenicity classification.
 
 - **Classification.** IARC, NTP and EPA all class chromium(VI) compounds as human carcinogens
   ([ATSDR](https://wwwn.cdc.gov/TSP/ToxFAQs/ToxFAQsDetails.aspx?faqid=61&toxid=17)). EPA's 2024 IRIS assessment
@@ -260,7 +263,7 @@ swallowed (Fisher SDS §10), and intact ferricyanide is roughly four orders of m
 fish than free cyanide (Fisher SDS §12; EPA 1984). The hazard is the free cyanide that light, heat or strong acid
 releases (§3.1).
 
-Oxalate is the main toxic concern of the iron-only baseline. It is a kidney toxicant if swallowed, and an irritant
+Oxalate is the main toxic concern of the design's chemistry. It is a kidney toxicant if swallowed, and an irritant
 on the skin. The concentrated sensitizer holds well over a lethal oral dose of oxalate per print, while the
 diluted wash water does not (§2.3; Cyanomicon pp250, 255).
 
@@ -270,17 +273,17 @@ diluted wash water does not (§2.3; Cyanomicon pp250, 255).
 
 | Task | Compounds | Route | What the sources require |
 |---|---|---|---|
-| Weighing dichromate powder | Chromium(VI) dust | Inhalation, skin | Local exhaust ventilation (Wako SDS §7). NIOSH and NJDOH call for supplied-air respirators above 0.2 µg/m³. Handling the powder can be avoided by keeping a stock solution (Ware: 20% w/v) |
+| Weighing dichromate powder (Alternative Process only) | Chromium(VI) dust | Inhalation, skin | Local exhaust ventilation (Wako SDS §7). NIOSH and NJDOH call for supplied-air respirators above 0.2 µg/m³. Handling the powder can be avoided by keeping a stock solution (Ware: 20% w/v) |
 | Weighing other powders | Oxalate, ferricyanide, citric acid dusts | Inhalation, eyes | Avoid making dust; eye protection (ICSC via [PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/26250); Wako SDS) |
-| Mixing and coating with roller and brush | Sensitizer solution | Skin, eyes (splash) | Gloves: nitrile, neoprene or natural rubber give more than 8 hours against dichromate solution (NJDOH p6). Goggles, plus a face shield for corrosives (NJDOH) |
+| Mixing and coating with roller and brush | Sensitizer solution | Skin, eyes (splash) | Ware's minimum: safety glasses, a smock and gloves (Cyanomicon p248). Alternative Process: nitrile, neoprene or natural rubber gloves give more than 8 hours against dichromate solution (NJDOH p6); goggles, plus a face shield for corrosives (NJDOH) |
 | Exposure | CO₂; possible hydrogen cyanide | Inhalation | None measured; Ware judges it insignificant for oxalate cyanotype (§3.1) |
-| Spray-bar wash | Wash water as droplets and mist | Inhalation, skin, eyes | OSHA's chromium(VI) standard covers "dusts, fumes, or mists". It exempts an activity only with objective data showing below 0.5 µg/m³ (1910.1026(a)(4)). No such data exists for this wash |
+| Spray-bar wash | Wash water as droplets and mist | Inhalation, skin, eyes | No exposure limit applies to the design's wash water. Alternative Process: OSHA's chromium(VI) standard covers "dusts, fumes, or mists", and exempts an activity only with objective data showing below 0.5 µg/m³ (1910.1026(a)(4)). No such data exists for this wash |
 | Tote sampling, dosing, pump-out | Wash water | Skin, eyes | Gloves and eye protection; eyewash on hand (NIOSH NPG) |
-| Filter changes, clean-out sludge | Chromium-laden carbon and sediment; iron cyanides | Skin; dust when dry | Sealed, impermeable bags or containers for chromium(VI) waste and contaminated PPE (1910.1026(h)(2)(iii), (j)(3)(i)); wet methods or a HEPA vacuum, never dry sweeping (1910.1026(j)(2); NJDOH) |
-| Handling finished fabric prints | Residual chromium (dichromate option) | Skin | Sensitization from stitching treated fabric (HETA 81-171-880) |
+| Filter changes, clean-out sludge | Iron cyanides; chromium-laden carbon and sediment (Alternative Process only) | Skin; dust when dry | Alternative Process: sealed, impermeable bags or containers for chromium(VI) waste and contaminated PPE (1910.1026(h)(2)(iii), (j)(3)(i)); wet methods or a HEPA vacuum, never dry sweeping (1910.1026(j)(2); NJDOH) |
+| Handling finished fabric prints (Alternative Process only) | Residual chromium | Skin | Sensitization from stitching treated fabric (HETA 81-171-880) |
 | Nozzle soak | Acetic acid; iron-cyanide residue | Skin, eyes | Gloves and goggles; never with bleach (Alliance SDS) |
 
-OSHA's standard is written as duties an employer owes employees. Whether it binds an artist working alone, or
+For the Alternative Process, OSHA's standard is written as duties an employer owes employees. Whether it binds an artist working alone, or
 volunteers, is a legal question the text does not answer (1910.1026(a)). It remains the reference for what
 controls chromium(VI) requires.
 
@@ -288,34 +291,30 @@ controls chromium(VI) requires.
 
 ## 6. Findings That Affect the Project
 
-1. **Dichromate goes into Part A.** Ware dissolves it in the iron(III) oxalate solution. The project adds it
-   to Part B, the ferricyanide ([Chemistry Shopping List §2](chemistry-shopping-list.md);
-   [Operating Manual §0.3](operating-manual.md)).
+1. **No carcinogen in the design.** None of the design's compounds carries a carcinogenicity classification
+   (§4). Chromium(VI) is the one carcinogen documented here, and it enters only with the
+   [Alternative Process](alternative-process.md). Its findings (where the dichromate goes, the chromium(VI)
+   spray mist, sensitization through the finished fabric, chromium-bearing filters and sludge) are carried in
+   that report.
 2. **Ware filters off a crystal crop.** His New Cyanotype mixes the hot solutions, cools them for 2 hours or
    more, and filters off about 15 g of potassium ferric oxalate crystals per 100 cc (Cyanomicon pp219–222). The
    project mixes Parts A and B 3:1 with no filtration step.
-3. **The spray wash makes a chromium(VI) mist.** Under the dichromate option, the wash makes mist from water
-   carrying chromium(VI), at estimated concentrations of 11–44 mg/L Cr. No air measurement exists, and NIOSH's
-   limit is 0.2 µg/m³.
-4. **Dichromate on fabric sensitizes through the finished cloth.** The NIOSH case shows sensitization through
-   gloves, persistent surface contamination, and reactions from handling the finished cloth.
-5. **Light is what frees cyanide.** The opaque, closed totes are a chemical control as well as a convenience.
+3. **Light is what frees cyanide.** The opaque, closed totes are a chemical control as well as a convenience.
    Free cyanide forms where the wash water sees light (the wash tray), and leaves as hydrogen cyanide at the
    project's pH.
-6. **The collected water carries hundreds of mg/L of iron-bound cyanide and ammonium nitrogen** (§2.3). Both
+4. **The collected water carries hundreds of mg/L of iron-bound cyanide and ammonium nitrogen** (§2.3). Both
    belong on the hauler's waste profile. The one-time cyanide check ([Sensitizer Trials](sensitizer-trials.md)
-   T6) has to report both total and free cyanide.
-7. **KDF-55 runs below its rated pH.** The tote target of pH 6–7.5 overlaps the bottom of KDF-55's rated range,
+   T5) has to report both total and free cyanide.
+5. **KDF-55 runs below its rated pH.** The tote target of pH 6–7.5 overlaps the bottom of KDF-55's rated range,
    and no data covers its copper and zinc release at that pH.
-8. **Spent filters and sludge are chromium-bearing waste** under the dichromate option, and carry iron
-   cyanides in both chemistries.
+6. **Spent filters and sludge carry iron cyanides** (§3.5).
 
 ---
 
 ## 7. Hazards Not Present
 
 - **Ammonia gas from the totes:** negligible at pH 6–7.5 (§3.4).
-- **Chromium(III) re-oxidizing to chromium(VI) in storage:** no oxidant in the circuit is known to do it (§3.3).
+- **Chromium(III) re-oxidizing to chromium(VI) in storage (Alternative Process):** no oxidant in the circuit is known to do it (§3.3).
 - **Free cyanide from swallowed ferricyanide:** the complex does not break down (Fisher SDS §10).
 
 ---
@@ -350,7 +349,7 @@ These points have no fetched source and are not relied on above:
 
 ## 10. Source References
 
-**Chromium**
+**Chromium (Alternative Process)**
 - [OSHA — 29 CFR 1910.1026, Chromium (VI)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1026) — PEL, action level, PPE, hygiene, waste containers
 - [Cal/OSHA — 8 CCR 5206](https://www.dir.ca.gov/title8/5206.html) — California chromium(VI) standard
 - [NIOSH Pocket Guide — Chromic acid and chromates](https://www.cdc.gov/niosh/npg/npgd0138.html) — REL 0.2 µg/m³, symptoms, respirators

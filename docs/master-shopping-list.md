@@ -22,15 +22,15 @@ All prices USD.
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $1,195 | $1,368 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $268 | $280 |
 | 8. Cooling & ventilation | $788 | $938 |
-| 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,230 | $3,040 |
+| 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $349 | $349 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$28,915** | **~$37,355** |
+| **TOTAL (base build + 50-print run)** | **~$28,885** | **~$37,325** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
 
-*Line 9 (printmaking chemistry) is the **Mike Ware New Cyanotype** recipe (ferric ammonium oxalate sensitizer) with the corrected ~$300 substrate, re-summed into the TOTAL: **Low = Lean ⅓-Ware (~<!-- BEGIN costing:run-lean -->$1,230<!-- END costing:run-lean -->), High = Rich full-Ware (~<!-- BEGIN costing:run-rich -->$3,040<!-- END costing:run-rich -->)**, working default Standard ½-Ware (~<!-- BEGIN costing:run-standard -->$1,680<!-- END costing:run-standard -->). The tier is pinned by the [Sensitizer Trials](sensitizer-trials.md); the TOTAL spans that Lean–Rich range (<!-- BEGIN costing:run-lean -->$1,230<!-- END costing:run-lean -->–<!-- BEGIN costing:run-rich -->$3,040<!-- END costing:run-rich -->), narrowing once a tier is locked.*
+*Line 9 (printmaking chemistry) is the **Mike Ware New Cyanotype** recipe (ferric ammonium oxalate sensitizer) with the corrected ~$300 substrate, re-summed into the TOTAL: **Low = Lean ⅓-Ware (~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean -->), High = Rich full-Ware (~<!-- BEGIN costing:run-rich -->$3,010<!-- END costing:run-rich -->)**, working default Standard ½-Ware (~<!-- BEGIN costing:run-standard -->$1,660<!-- END costing:run-standard -->). The tier is pinned by the [Sensitizer Trials](sensitizer-trials.md); the TOTAL spans that Lean–Rich range (<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean -->–<!-- BEGIN costing:run-rich -->$3,010<!-- END costing:run-rich -->), narrowing once a tier is locked.*
 
 ---
 
@@ -105,10 +105,9 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 
 | Item | Qty | Supplier | Systems | Est. cost |
 |------|-----|----------|---------|-----------|
-| [Ammonium dichromate](https://artcraftchemicals.com/products/ammonium-bi-dichromate-part-1022) | 1 run | Artcraft Chemicals | chemistry | $25 |
 | [Ferric ammonium oxalate](https://artcraftchemicals.com/products/ferric-ammonium-oxalate-part-1684?variant=42896857825527) | 16.7 kg | Artcraft Chemicals | chemistry | $1,072 |
 | [Potassium ferricyanide](https://artcraftchemicals.com/products/potassium-ferricyanide-part-1275) | 5.6 kg | Artcraft Chemicals | chemistry | $286 |
-| **chemistry-reagents subtotal** | | | | **$1,383** |
+| **chemistry-reagents subtotal** | | | | **$1,358** |
 
 ### container
 
@@ -546,7 +545,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Amazon | 51 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,504–$2,583 |
 | Online Metals | 6 | aluminum, stainless-sheet, steel-structural | $1,229–$1,939 |
 | Grainger | 10 | aluminum, bearings-motion, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $1,682 |
-| Artcraft Chemicals | 3 | chemistry-reagents | $1,383 |
+| Artcraft Chemicals | 2 | chemistry-reagents | $1,358 |
 | American Grating | 1 | plastics-sheet | $830–$1,050 |
 | Off Grid Stores | 4 | electrical-distribution, electrical-power | $912 |
 | Commercial tilt-bed hire | 1 | fabrication-labor | $300–$800 |
@@ -601,7 +600,7 @@ its own product page; the **Supplier consolidation** table above gives every sup
 | **[US Plastic Corp](https://www.usplastic.com)** | Ball and diverter valves, bulkheads, HDPE sheet | Online |
 | **[Amazon](https://www.amazon.com)** | Pumps, filters, fittings, electrical, consumables | Online |
 | **[Grainger](https://www.grainger.com)** | Banjo valves, bonding kit, U-joints, industrial supply | SoCal branches |
-| **[Artcraft Chemicals](https://artcraftchemicals.com)** | Ferric ammonium oxalate, potassium ferricyanide, ammonium dichromate | Online |
+| **[Artcraft Chemicals](https://artcraftchemicals.com)** | Ferric ammonium oxalate, potassium ferricyanide | Online |
 | **[Waytek Wire](https://www.waytekwire.com)** | Deutsch DT connectors, marine wire, PV disconnect | Online |
 | **[Online Metals](https://www.onlinemetals.com)** | Stainless sheet, aluminum plate, angle and channel | Online |
 | **[Powerwerx](https://powerwerx.com)** | Anderson Powerpole, Victron MPPT, MC4 passthroughs, ANL fuses | Online |

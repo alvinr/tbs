@@ -196,9 +196,11 @@ tells below (advisory, per-track thresholds) — run it before ticking a doc.
   ("IBC-4's cap stays closed between pump-outs, because UV drives the ferricyanide breakdown"), and
   link to the manual section that holds the steps. If the manual lacks the procedure, add it there
   in the same work (CLAUDE.md: an operation-affecting change updates the manual).
-- **Creative choices are not design parameters.** Where the artist chooses (e.g. the optional
-  ammonium dichromate), the report states the baseline, the option, and what the system does for
-  each. The manual carries the per-choice steps.
+- **Creative choices are not design parameters.** Where the artist chooses (e.g. the sensitizer
+  strength tier), the report states the default, the choices, and what the system does for each.
+  The manual carries the per-choice steps. A process variant the design deliberately leaves out
+  (the added-contrast dichromate process) lives only in `docs/alternative-process.md`,
+  never in the design reports.
 
 ### Track 2 — personal & engaging (Home + Proposal only)
 Outward-facing, for audience-building / fundraising / the MFA proposal. It must *sound like the

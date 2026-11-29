@@ -38,7 +38,7 @@ PER_PRINT_CONSUMABLES = 3 # §7.3 all-in basis: water/citric/pH per print BEYOND
 # ── Unit prices (USD) — each carries its source for traceability ─────────────
 PRICE_AMFE_PER_KG = 64.20 # Artcraft Chemicals — ferric ammonium oxalate (AmFe), $29.12/1 lb (firm 2026-07-26) ÷ 0.4536 kg/lb (bulk alt-process source; was $218.16/kg at the retail 1-lb photo pack — a ~3.4× overcharge)
 PRICE_FERRI_PER_KG = 51.01 # Artcraft Chemicals — potassium ferricyanide, $104.12/4.5 lb (firm 2026-07-26) = $51.01/kg (was $60.80/kg Bostick — consolidated cyanotype chemistry to one supplier, Artcraft)
-DICHROMATE_RUN = 25.00 # ammonium dichromate — OPTIONAL contrast agent (a creative choice; 0.1–0.4% w/v), per-run allowance kept so the option is funded. Artcraft Chemicals $33.66/0.5 lb (firm 2026-07-26; small pack ≈ $148/kg but trace use) — ~one 0.5-lb pack per run.
+DICHROMATE_RUN = 25.00 # ammonium dichromate — Alternative Process ONLY (alternative-process.md), not in the design or its budget. Artcraft Chemicals $33.66/0.5 lb (firm 2026-07-26); ~$25/run allowance at trace use.
 MUSLIN_ROLL_PRICE = 100.00 # Fabric Direct — 60" x 150-yd unbleached muslin roll
 MUSLIN_WASTE = 1.15 # cutting + handling allowance on the run's muslin
 MUSLIN_SQFT_RUN = round(PRINTS * MUSLIN_AREA_SQFT * MUSLIN_WASTE)   # muslin cut to the washable tray area, × waste
@@ -80,10 +80,10 @@ def muslin_cost() -> float:
 def tier_costs(t: Tier) -> dict:
     amfe = t.amfe_kg * PRICE_AMFE_PER_KG
     ferri = t.ferri_kg * PRICE_FERRI_PER_KG
-    chem = amfe + ferri + DICHROMATE_RUN
+    chem = amfe + ferri
     total = chem + muslin_cost()
     return {
-        "amfe": amfe, "ferri": ferri, "dichromate": DICHROMATE_RUN,
+        "amfe": amfe, "ferri": ferri,
         "chem_subtotal": chem, "muslin": muslin_cost(),
         "section_total": total, "per_print": total / PRINTS,
     }
@@ -116,8 +116,6 @@ def emit_cost_breakdown_7_1() -> str:
         f"| Potassium ferricyanide (3:1 ratio) | {TIERS[0].ferri_kg:g} kg / ~{dollars(L['ferri'])} "
         f"| **{TIERS[1].ferri_kg:g} kg / ~{dollars(S['ferri'])}** | {TIERS[2].ferri_kg:g} kg / ~{dollars(R['ferri'])} "
         f"| Artcraft Chemicals (${PRICE_FERRI_PER_KG:.0f}/kg) |",
-        f"| Ammonium dichromate (optional contrast, 0.1–0.4%) | ~{dollars(DICHROMATE_RUN)} | **~{dollars(DICHROMATE_RUN)}** "
-        f"| ~{dollars(DICHROMATE_RUN)} | Artcraft Chemicals |",
         f"| Unbleached cotton muslin, 60″ — {MUSLIN_ROLLS} × 150-yd rolls (~{MUSLIN_YARDS} yd) "
         f"| ~{dollars(muslin_cost())} | **~{dollars(muslin_cost())}** | ~{dollars(muslin_cost())} | Fabric Direct (~$100/roll) |",
         f"| **Cyanotype total — 50 prints** | **~{dollars(L['section_total'],10)}** "
@@ -752,13 +750,13 @@ def emit_licenses_permits() -> str:
 
 def _std_chem_per_print() -> float:
     c = by_key("standard")
-    return (c["amfe"] + c["ferri"] + c["dichromate"]) / PRINTS
+    return (c["amfe"] + c["ferri"]) / PRINTS
 
 
 def emit_running_per_print() -> str:
     water = BLUE_PER_PRINT_GAL * TANKER_PER_GAL
     rows = [("Muslin substrate", muslin_cost() / PRINTS),
-            ("Sensitizer chemistry (Standard tier, incl. the optional dichromate allowance)", _std_chem_per_print()),
+            ("Sensitizer chemistry (Standard tier)", _std_chem_per_print()),
             (f"Water ({BLUE_PER_PRINT_GAL} gal Blue, tanker at ~${TANKER_PER_GAL:.2f}/gal)", water),
             ("Processing consumables (liner, gloves, citric acid, pH)", PER_PRINT_CONSUMABLES),
             ("Filter cartridges, amortized (est.)", FILTER_PER_PRINT),
@@ -982,7 +980,8 @@ def _inline_blocks() -> dict:
         "pcb-amfe-g-range": ("project-cost-breakdown.md", lambda: f"{_amfe_g('lean')}–{_amfe_g('rich')}"),
         "pcb-pp-amfe": ("project-cost-breakdown.md", lambda: f"${by_key('standard')['amfe'] / PRINTS:.0f}"),
         "pcb-pp-ferri": ("project-cost-breakdown.md", lambda: f"${by_key('standard')['ferri'] / PRINTS:.0f}"),
-        "pcb-pp-dichromate": ("project-cost-breakdown.md", lambda: f"${DICHROMATE_RUN / PRINTS:.2f}"),
+        "alt-dichromate-run": ("alternative-process.md", lambda: dollars(DICHROMATE_RUN)),
+        "alt-dichromate-pp": ("alternative-process.md", lambda: f"${DICHROMATE_RUN / PRINTS:.2f}"),
         "pcb-pp-muslin": ("project-cost-breakdown.md", lambda: f"${muslin_cost() / PRINTS:.0f}"),
         "pcb-pp-consumables": ("project-cost-breakdown.md", lambda: f"${PER_PRINT_CONSUMABLES}"),
         "pcb-pp-total": ("project-cost-breakdown.md", lambda: f"${_pp('standard')}"),
@@ -1210,12 +1209,12 @@ def check_blocks() -> list:
 # ── Self-check (regression guard — the canonical numbers, asserted) ──────────
 EXPECTED = { # the figures the docs are reconciled to (this session)
     "muslin": 300,
-    "lean": {"chem": 926, "total": 1230, "per_print": 25}, # 2026-10-22: active plane 9.42→9.19 m² (101→99 sqft); chem tiers now DERIVE from IMAGE_AREA_M2. Artcraft bulk — AmFe $64.20/kg + ferricyanide $51.01/kg
-    "standard": {"chem": 1383, "total": 1680, "per_print": 34}, # 2026-10-22: 9.19 m² derived. Artcraft bulk — AmFe $64.20/kg + ferricyanide $51.01/kg
-    "rich": {"chem": 2735, "total": 3040, "per_print": 61}, # 2026-10-22: 9.19 m² derived. Artcraft bulk — AmFe $64.20/kg + ferricyanide $51.01/kg
+    "lean": {"chem": 901, "total": 1200, "per_print": 24}, # 2026-11-29: −$25 — ammonium dichromate allowance removed (Alternative Process only). 2026-10-22: active plane 9.42→9.19 m² (101→99 sqft); chem tiers now DERIVE from IMAGE_AREA_M2. Artcraft bulk — AmFe $64.20/kg + ferricyanide $51.01/kg
+    "standard": {"chem": 1358, "total": 1660, "per_print": 33}, # 2026-11-29: −$25 — dichromate allowance removed. 2026-10-22: 9.19 m² derived. Artcraft bulk — AmFe $64.20/kg + ferricyanide $51.01/kg
+    "rich": {"chem": 2710, "total": 3010, "per_print": 60}, # 2026-11-29: −$25 — dichromate allowance removed. 2026-10-22: 9.19 m² derived. Artcraft bulk — AmFe $64.20/kg + ferricyanide $51.01/kg
     # 2026-10-22: chem tiers rescaled to the 9.19 m2 (99 sqft) active plane (now derived from IMAGE_AREA_M2) -> grand total -$20/$30/$60.
     # 2026-10-27: +$12/$16/$20 — beam-penetration EPDM foam light-seals (ll-beam-notch-seal, 4 notches).
-    "grand_total": (28714, 33188, 46164), # 2026-11-28c: +$17 — IBC-4 draws through its top cap (dip tube, BV-15 on the spine riser, outlet a capped clean-out). 2026-11-28b: +$218/$227/$238 — Cary 26WA46 breathers on all four totes. 2026-11-28: +$3 — P-05 lead lifts over the Blue trunk (2 elbows). 2026-11-27d: +$37/$38/$39 — IBC-3 draws through its top cap. 2026-11-27c: +$7 — Cary 26WN2H outlet adapters. 2026-11-27b: +$16 — Blue-cap vent stoppers (10-pack). 2026-11-27: +$271/$275/$280 — Blue totes fill and draw through the top cap (C2: BV-16/17, dip tubes, outlet caps, valve-station clips). 2026-11-26c: −$24 — outlet adapter firmed (CPP Easy Seal), X1 fills IBC-2 only. 2026-11-26b: +$28 — NPS outlet adapters. 2026-11-26: −$246 — top-cap fill + threaded-outlet tote connections (vents, outlet adapters, tote-wall bulkheads and the Blue equalization tie removed; caps, bushings, nipples added; 1in valves 6→4). 2026-11-25c: −$6 — X4 pickup to the IBC-4 outlet (bulkhead + barb out, GHT elbow in). 2026-11-25b: +$60 — IBC outlet hose adapters (Uline H-12034, 4×). 2026-11-25: −$23/−$33/−$43 — IBC frame feet → corridor-only (smaller sub-plate, 16→8 foot bolts). 2026-11-24: −$5 — tote-wall bulkheads replace the S60 adapters. 2026-11-24: +$86 — tote vents. 2026-11-23j: +$270 — wall stays re-specified. 2026-11-23i: +$40 — inverter DC protection hardware. 2026-11-23h: +$2 — Big Blue bracket kits FM25W-KIT. 2026-11-23g: filter brackets + center tee. 2026-11-23f: +$4/$4/$3 — spray self-drillers. 2026-11-23e: +$15 — wet-zone connectors (Waytek). 2026-11-23d: +$115/$107/$100 — drum-end foam seal firmed. 2026-11-23c: +$96/$16/−$64 — light-trap wiper brush + holder firmed. 2026-11-23b: +$75/$70/$66 — Powerwerx MRBF/busbar/charger + McMaster 8694K88 beam-notch seal firmed. 2026-11-23: −$29/$30/$30 — pump-mount shirt shares the SYP sheets (3 SYP sheets). 2026-11-22f: stay-anchor sleeve tube firmed (7767T76). 2026-11-22e: +$20/$30/$40 — stay-anchor M16 crush sleeves. 2026-11-22d: crush-sleeve tube firmed (McMaster 7767T62, 2× 8 ft). 2026-11-22c: M12×75 firmed.2026-11-22b: +$30/$47/$65 — film crush sleeves + M12×75. 2026-11-22: +$100/$149/$198 — wall-bolt crush sleeves (walkway + IBC hangers). 2026-11-21c: −$100 blackout poly + tape removed. 2026-11-21b: −$113 film-plane edge seal removed. 2026-11-21: drum-exit GRP grating dropped. 2026-11-20d: walkway angle firm + plywood brackets from it. 2026-11-20c: +$20/$30/$40 — drain-pump switches S-05/S-03. 2026-11-20b:
+    "grand_total": (28684, 33168, 46134), # 2026-11-29: −$30/−$20/−$30 — ammonium dichromate allowance removed from the chemistry (Alternative Process only). 2026-11-28c: +$17 — IBC-4 draws through its top cap (dip tube, BV-15 on the spine riser, outlet a capped clean-out). 2026-11-28b: +$218/$227/$238 — Cary 26WA46 breathers on all four totes. 2026-11-28: +$3 — P-05 lead lifts over the Blue trunk (2 elbows). 2026-11-27d: +$37/$38/$39 — IBC-3 draws through its top cap. 2026-11-27c: +$7 — Cary 26WN2H outlet adapters. 2026-11-27b: +$16 — Blue-cap vent stoppers (10-pack). 2026-11-27: +$271/$275/$280 — Blue totes fill and draw through the top cap (C2: BV-16/17, dip tubes, outlet caps, valve-station clips). 2026-11-26c: −$24 — outlet adapter firmed (CPP Easy Seal), X1 fills IBC-2 only. 2026-11-26b: +$28 — NPS outlet adapters. 2026-11-26: −$246 — top-cap fill + threaded-outlet tote connections (vents, outlet adapters, tote-wall bulkheads and the Blue equalization tie removed; caps, bushings, nipples added; 1in valves 6→4). 2026-11-25c: −$6 — X4 pickup to the IBC-4 outlet (bulkhead + barb out, GHT elbow in). 2026-11-25b: +$60 — IBC outlet hose adapters (Uline H-12034, 4×). 2026-11-25: −$23/−$33/−$43 — IBC frame feet → corridor-only (smaller sub-plate, 16→8 foot bolts). 2026-11-24: −$5 — tote-wall bulkheads replace the S60 adapters. 2026-11-24: +$86 — tote vents. 2026-11-23j: +$270 — wall stays re-specified. 2026-11-23i: +$40 — inverter DC protection hardware. 2026-11-23h: +$2 — Big Blue bracket kits FM25W-KIT. 2026-11-23g: filter brackets + center tee. 2026-11-23f: +$4/$4/$3 — spray self-drillers. 2026-11-23e: +$15 — wet-zone connectors (Waytek). 2026-11-23d: +$115/$107/$100 — drum-end foam seal firmed. 2026-11-23c: +$96/$16/−$64 — light-trap wiper brush + holder firmed. 2026-11-23b: +$75/$70/$66 — Powerwerx MRBF/busbar/charger + McMaster 8694K88 beam-notch seal firmed. 2026-11-23: −$29/$30/$30 — pump-mount shirt shares the SYP sheets (3 SYP sheets). 2026-11-22f: stay-anchor sleeve tube firmed (7767T76). 2026-11-22e: +$20/$30/$40 — stay-anchor M16 crush sleeves. 2026-11-22d: crush-sleeve tube firmed (McMaster 7767T62, 2× 8 ft). 2026-11-22c: M12×75 firmed.2026-11-22b: +$30/$47/$65 — film crush sleeves + M12×75. 2026-11-22: +$100/$149/$198 — wall-bolt crush sleeves (walkway + IBC hangers). 2026-11-21c: −$100 blackout poly + tape removed. 2026-11-21b: −$113 film-plane edge seal removed. 2026-11-21: drum-exit GRP grating dropped. 2026-11-20d: walkway angle firm + plywood brackets from it. 2026-11-20c: +$20/$30/$40 — drain-pump switches S-05/S-03. 2026-11-20b:
     # +$18/$32/$45 — X-port camlock dust caps. 2026-11-20: −$210/−$490/+$5,700 — §9 Licenses & permits computed from its lines (permits; CDL in
     # High only, baseline is commercial hire), was a fixed $220/$790/$1,620. 2026-11-19c: −$8/$14/$20 — IBC-2 float switch dropped. 2026-11-19b:
     # +$19 — flex-jumper SS clamps 2→3 10-packs. 2026-11-19: +$9 — flex jumpers on both ends of the Blue equalization tie (barbs 8→10).

@@ -78,9 +78,8 @@ P04_DRAIN_MIN   = 25    # continuous drain across the wash (concurrent with P-01
 PRINTS_PER_DAY    = 3       # representative daylight field day (2 short / 4 pushed)
 
 # Per-resupply Brown + Waste pump-out (P-05 Brown→X3, P-03 Waste→X4). X3/X4 sit above the
-# bottom-tier totes, so each tote is pumped out entirely — no gravity drain. The run's collected
-# water (RECOVERED_L) is the same with or without the dichromate option; only the IBC-3/IBC-4
-# split moves, so the pump-out energy depends on the total, not the split.
+# bottom-tier totes, so each tote is pumped out entirely — no gravity drain. The pump-out energy
+# depends on the run's collected total (RECOVERED_L), not the IBC-3/IBC-4 split.
 PUMP_LPM          = 13.2    # 3.5 GPM Shurflo 2088
 DRAIN_LIGHT_MIN   = 10      # white light while the operator sets the valves inside
 

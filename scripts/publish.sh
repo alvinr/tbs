@@ -67,6 +67,7 @@ MD_FILES=(
     "water-system-report.md"
     "wash-water-classification.md"
     "chemistry-toxicology-report.md"
+    "alternative-process.md"
     "film-plane-mechanism-report.md"
     "film-plane-mechanism-analysis.md"
     "film-clamp-mechanism-report.md"

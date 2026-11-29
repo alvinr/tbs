@@ -1202,19 +1202,23 @@ RECOVERED_L           = PRINTS_PER_RESUPPLY * RECOVERED_PER_PRINT_L    # = 1245 
 COLLECTION_FILL_L     = RECOVERED_L // 2                              # = 622 L per collection tote (injected via facts.yml collection_fill_l)
 LOST_L                = PRINTS_PER_RESUPPLY * LOSS_PER_PRINT_L         # = 465 L lost over a run (injected via facts.yml lost_l)
 
-# Chromium in the wash water — waste classification basis (water-system-report §2.1).
-# Ware New Cyanotype dichromate is dosed as % w/v of the working sensitizer; the working volume is
-# the sourced muslin coverage (240 ml/m²/print, two coats) over the active plane. The classification
-# is run at the LOW dose (least chromium); evaporation, which would concentrate it, is not credited.
+# Sensitizer volume per print, and — for the Alternative Process ONLY (alternative-process.md; the
+# design itself uses no dichromate) — the chromium it would put in the wash water. Ware dichromate is
+# dosed as % w/v of the working sensitizer; the working volume is the sourced muslin coverage
+# (240 ml/m²/print, two coats) over the active plane. The classification is run at the LOW dose
+# (least chromium); evaporation, which would concentrate it, is not credited.
 SENSITIZER_ML_PER_M2     = 240                                           # two wet-on-wet coats (sensitizer-trials T1)
 SENSITIZER_ML_PER_M2_COAT_LO = 100                                       # plausible muslin coverage range per coat until T1
 SENSITIZER_ML_PER_M2_COAT_HI = 180                                       #   measures it (sensitizer-trials; 120 is the sourced estimate)
 SENSITIZER_L_PER_PRINT   = round(IMAGE_AREA_M2 * SENSITIZER_ML_PER_M2 / 1000, 1)   # = 2.2 L
 SENSITIZER_PART_L        = round(SENSITIZER_L_PER_PRINT / 2, 2)                    # = 1.1 L each of Part A / Part B (mixed 1:1)
 DICHROMATE_PCT_LO        = 0.1                                           # Ware baseline (0.1 g / 100 ml)
-DICHROMATE_PCT_HI        = 0.4                                           # trial T3 upper
+DICHROMATE_PCT_HI        = 0.4                                           # Alternative Process trial A1 upper
 DICHROMATE_G_LO          = round(SENSITIZER_L_PER_PRINT * 10 * DICHROMATE_PCT_LO, 1)  # = 2.2 g/print
 DICHROMATE_G_HI          = round(SENSITIZER_L_PER_PRINT * 10 * DICHROMATE_PCT_HI, 1)  # = 8.8 g/print
+DICHROMATE_STOCK_PCT     = 20                                            # Ware's 20% w/v stock solution (avoids weighing powder per print)
+DICHROMATE_STOCK_ML_LO   = round(DICHROMATE_G_LO * 100 / DICHROMATE_STOCK_PCT)       # = 11 ml stock/print
+DICHROMATE_STOCK_ML_HI   = round(DICHROMATE_G_HI * 100 / DICHROMATE_STOCK_PCT)       # = 44 ml stock/print
 CR_FRAC_DICHROMATE       = 2 * 51.996 / 252.07                           # Cr share of (NH4)2Cr2O7 by mass = 0.413
 CR_G_LO                  = round(DICHROMATE_G_LO * CR_FRAC_DICHROMATE, 2)            # = 0.91 g Cr/print
 CR_G_HI                  = round(DICHROMATE_G_HI * CR_FRAC_DICHROMATE, 2)            # = 3.63 g Cr/print
@@ -1226,19 +1230,19 @@ CR_LIMIT_X_HI            = round(CR_WASTE_MG_L_HI / CR_TC_LIMIT_MG_L, 1)        
 CR_WASHOUT_BREAKEVEN_PCT = round(CR_TC_LIMIT_MG_L / CR_WASTE_MG_L_LO * 100)          # = 45 % washout reaches the limit
 BROWN_PH_LO              = 6      # DV-01 accept band, low — filtered water at or above returns to the Brown buffer
 BROWN_PH_HI              = 7.5    # DV-01 accept band, high — above it, filtered water goes to Waste; ferricyanide breaks down in alkaline water
-WASH_L_PER_M2            = round(TRAY_FLOOD_GAL * L_PER_GAL / IMAGE_AREA_M2, 1)        # = 6.2 L/m² per wash — bench-test bath scale (T6/T7)
+WASH_L_PER_M2            = round(TRAY_FLOOD_GAL * L_PER_GAL / IMAGE_AREA_M2, 1)        # = 6.2 L/m² per wash — bench-test bath scale (sensitizer-trials T5; Alternative Process A2)
 BROWN_IN_L_PER_PRINT     = round(2 * TRAY_FLOOD_GAL * L_PER_GAL - 2 * LOSS_PER_PRINT_L / WASHES_PER_PRINT)  # = 93 L washes 2–3 into Brown
 BROWN_CR_MAX_G           = round(CR_TC_LIMIT_MG_L * BROWN_IN_L_PER_PRINT / 1000, 2)   # = 0.47 g Cr/print washes 2–3 may carry
 BROWN_CR_MAX_PCT_LO      = round(BROWN_CR_MAX_G / CR_G_LO * 100)                       # = 52 % of the chromium at 0.1%
 BROWN_CR_MAX_PCT_HI      = round(BROWN_CR_MAX_G / CR_G_HI * 100)                       # = 13 % at 0.4%
 FIRST_PRINT_RECOVERED_L  = round(WASHES_PER_PRINT * TRAY_FLOOD_GAL * L_PER_GAL) - LOSS_PER_PRINT_L  # = 139 L (all-Blue first print)
 CR_FIRST_PRINT_MG_L      = round(CR_G_LO * 1000 / FIRST_PRINT_RECOVERED_L, 1)        # = 6.5 mg/L
-# With dichromate, DV-02 sends wash 1 straight to IBC-4; washes 2–3 go to Brown. The open-process
+# Alternative Process: DV-02 sends wash 1 straight to IBC-4; washes 2–3 go to Brown. The open-process
 # loss is shared evenly across the three washes.
 WASH1_TO_WASTE_L         = round(TRAY_FLOOD_GAL * L_PER_GAL - LOSS_PER_PRINT_L / WASHES_PER_PRINT)  # = 46 L/print
 WASTE_FILL_CR_L          = PRINTS_PER_RESUPPLY * WASH1_TO_WASTE_L                    # = 690 L IBC-4 over a run
 BROWN_FILL_CR_L          = RECOVERED_L - WASTE_FILL_CR_L                             # = 555 L IBC-3 over a run
-# RCRA generator category by prints processed in one calendar month (waste ≈ 1 kg/L; 40 CFR 262.13).
+# Alternative Process — RCRA generator category by prints processed in one calendar month (waste ≈ 1 kg/L; 40 CFR 262.13).
 # Both totes hazardous (Brown not yet measured) vs. IBC-4 alone (Brown measured below the limit).
 PRINTS_SQG_MONTH         = math.floor(100 / RECOVERED_PER_PRINT_L) + 1               # = 2  (>100 kg)
 PRINTS_LQG_MONTH         = math.ceil(1000 / RECOVERED_PER_PRINT_L)                   # = 13 (≥1,000 kg)

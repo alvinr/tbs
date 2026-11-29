@@ -26,17 +26,16 @@ gradation ([Ware](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html
 |---|---|---|
 | Ferric ammonium oxalate | Part A | dissolves in warm water (50–60°C) |
 | Potassium ferricyanide | Part B | 3:1 ferric ammonium oxalate : ferricyanide by weight |
-| Ammonium dichromate | Optional Part B additive | contrast; a creative choice made per print |
 | Distilled / DI water | solvent | tap water through the DI filter is adequate; warm for Part A |
 
 The per-print masses depend on the strength tier (two wet-on-wet coats at a diluted Ware strength)
 and are set by the [Sensitizer Trials](sensitizer-trials.md). Development is in plain cold water,
 with no fixer and no darkroom.
 
-> **⚠ Ammonium dichromate (optional)** is a Category 1A carcinogen and an oxidizer. The amounts are
-> small (0.1–0.4% of the working volume, <!-- BEGIN fact:dichromate_g_lo -->2.2<!-- END fact:dichromate_g_lo -->–<!-- BEGIN fact:dichromate_g_hi -->8.8<!-- END fact:dichromate_g_hi --> g per print), but using it makes
-> the wash water a hazardous waste ([Wash-Water Classification §4](wash-water-classification.md)).
-> Handling is in the [Operating Manual §0.3](operating-manual.md).
+The two reagents are the whole sensitizer: neither is classified as a carcinogen
+([Chemistry and Toxicology §4](chemistry-toxicology-report.md)), and the wash water is non-hazardous
+([Wash-Water Classification](wash-water-classification.md)). Handling is in the
+[Operating Manual §0.2–0.3](operating-manual.md).
 
 ## 3. Shopping List
 
@@ -45,11 +44,10 @@ with no fixer and no darkroom.
 |---|---|---|---|---|
 | Ferric ammonium oxalate | Artcraft Chemicals | 11.1 kg / $713 | 16.7 kg / $1,072 | 33.4 kg / $2,144 |
 | Potassium ferricyanide | Artcraft Chemicals | 3.7 kg / $189 | 5.6 kg / $286 | 11.1 kg / $566 |
-| Ammonium dichromate | Artcraft Chemicals | $25 | $25 | $25 |
-| **Chemistry subtotal** | | **$926** | **$1,383** | **$2,735** |
+| **Chemistry subtotal** | | **$901** | **$1,358** | **$2,710** |
 | Unbleached muslin (substrate) | Fabric Direct | $300 | $300 | $300 |
-| **Total (50 prints)** | | **$1,226** | **$1,683** | **$3,035** |
-| **Per print** | | **$25** | **$34** | **$61** |
+| **Total (50 prints)** | | **$1,201** | **$1,658** | **$3,010** |
+| **Per print** | | **$24** | **$33** | **$60** |
 <!-- END parts:chemistry -->
 
 ## 4. Substrate — Unbleached Cotton Muslin
@@ -73,8 +71,8 @@ the potassium ferricyanide is unchanged.
 
 ## 6. Source References
 
-1. [Mike Ware — The New Cyanotype Process](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html) — sensitizer formula, the 3:1 ratio and dichromate contrast (also Ware, M., *Cyanotype: The History, Science and Art of Photographic Printing in Prussian Blue*, Science Museum, 1999).
-2. [Artcraft Chemicals](https://artcraftchemicals.com) — ferric ammonium oxalate, potassium ferricyanide, ammonium dichromate.
+1. [Mike Ware — The New Cyanotype Process](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html) — sensitizer formula and the 3:1 ratio (also Ware, M., *Cyanotype: The History, Science and Art of Photographic Printing in Prussian Blue*, Science Museum, 1999).
+2. [Artcraft Chemicals](https://artcraftchemicals.com) — ferric ammonium oxalate, potassium ferricyanide.
 3. Muslin: [Fabric Direct](https://www.fabricdirect.com/shop/craft-fabric/broadcloth-and-muslin-fabric/essence-60-medium-weight-muslin-fabric-unbleached-150-yard-roll/) (150-yd rolls) · [Fabric Wholesale Direct](https://fabricwholesaledirect.com/products/cotton-muslin-fabric-60-inches) (by the yard).
 4. [Photographers' Formulary](https://stores.photoformulary.com/) — ferric ammonium citrate (fallback formula).
 5. [Process Comparison](process-comparison.md) — cost of the alternative processes.

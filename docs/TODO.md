@@ -13,13 +13,13 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 - [ ] **Breather 4 psi vs tote collapse/bulge (2026-11-28):** the Cary 26WA46 breathers only exhale at 4.0 psi, so every fill pressurizes the tote toward 4 psi, and a pump draw-down pulls a vacuum until the (unpublished) vacuum setting opens. Research what a 1000L composite IBC (Schütz MX 1000) tolerates in pressure and vacuum — bottle bulge/collapse limits, the UN hydraulic test pressure — and whether the X1 fill pump can push against 4 psi. Pick a lower-setting vent if the margin is thin.
 - [ ] **Spec sheets: Cary 26WA46 breather + 2in NPSL locknut (2026-11-28):** get the Cary 26WA46 spec sheet (Cary's spec PDF link returns a placeholder — request it from Cary) and a spec sheet for the 2in NPSL plastic locknut (ibc-breather-locknut, SKU pending; e.g. McMaster), and save both to eng-specs. From them confirm body height/Ø, flange/gasket Ø, thread gender and usable thread length (it must pass the bottle wall plus the locknut) and the vacuum setting; check the body fits the ~100mm under the upper pallet deck on IBC-3/IBC-4. Then firm both parts in parts.py and model the vent body (only the 2-1/2in hole is drawn).
 - [x] **Chemistry + toxicology report (2026-11-28):** done — [chemistry-toxicology-report.md](chemistry-toxicology-report.md). Its §9 lists what no source could verify.
-- [ ] **Dichromate goes in Part A, not Part B (2026-11-28):** Ware dissolves the ammonium dichromate in the ammonium iron(III) oxalate solution (Cyanomicon p222); the chemistry shopping list and Operating Manual §0.3 add it to the ferricyanide. Confirm and move it (chemistry-toxicology-report §6.1).
+- [x] **Dichromate goes in Part A, not Part B (2026-11-28):** closed 2026-11-29 — the design no longer uses dichromate; the [Alternative Process](alternative-process.md) §3/§7.3 puts it in Part A, per Ware.
 - [ ] **Ware's crystal filtration step (2026-11-28):** Ware's New Cyanotype cools the mixed solution ≥2 h and filters off ~15 g potassium ferric oxalate per 100 cc (Cyanomicon pp219–222); the project mixes A:B 3:1 with no filtration. Decide whether the recipe and manual adopt it (sensitizer trials).
-- [ ] **Chromium(VI) mist from the spray wash (2026-11-28):** with the dichromate option the spray bar makes mist from water at an estimated 11–44 mg/L Cr. OSHA 1910.1026 covers mists and exempts only with objective data below 0.5 µg/m³; NIOSH REL is 0.2 µg/m³. Decide: air sampling during a dichromate wash, respiratory protection, or drop the option (chemistry-toxicology-report §5, §6.3).
-- [ ] **Manual chromium(VI) controls (2026-11-28):** bring Operating Manual §0.3/§2.4/§4/§5 and the maintenance rows in line with chemistry-toxicology-report §5 — powder via a stock solution or local exhaust, goggles + face shield, glove material (nitrile/neoprene/natural rubber), sealed impermeable bags for filters/sludge/contaminated PPE, wet or HEPA clean-up only, and the finished-fabric sensitization risk.
-- [ ] **Hauler waste profile: total cyanide and ammonium (2026-11-28):** the collected water carries up to hundreds of mg/L iron-bound cyanide and ammonium nitrogen (derived upper bounds, chemistry-toxicology-report §2.3). Make T6 report total + free cyanide and ammonia, and put both on the hauler profile.
-- [ ] **KDF-55 below its rated pH (2026-11-28):** the tote target pH 6–7.5 dips under KDF-55's 6.5–8.5 range, and no data covers its copper/zinc release there or its behavior with iron cyanides/chromium(VI). Decide: raise the Brown low limit to 6.5, or test the effluent for Cu/Zn.
-- [ ] **Dichromate residue at the clean-outs (2026-11-28):** with the dichromate option, the IBC-4 (and IBC-3 until measured) clean-out residue is chromium(VI)-bearing and drained open into a container. Add the PPE/handling and the disposal route for it to the manual's maintenance section.
+- [x] **Chromium(VI) mist from the spray wash (2026-11-28):** closed 2026-11-29 — dichromate dropped from the design. For the Alternative Process it is a stated precondition (objective air data or supplied-air respirators, [alternative-process.md](alternative-process.md) §6.3).
+- [x] **Manual chromium(VI) controls (2026-11-28):** closed 2026-11-29 — the manual carries no chromium steps; every control is in the [Alternative Process](alternative-process.md) §6–§7 procedure.
+- [ ] **Hauler waste profile: total cyanide and ammonium (2026-11-28):** the collected water carries up to hundreds of mg/L iron-bound cyanide and ammonium nitrogen (derived upper bounds, chemistry-toxicology-report §2.3). Make T5 report total + free cyanide and ammonia, and put both on the hauler profile.
+- [ ] **KDF-55 below its rated pH (2026-11-28):** the tote target pH 6–7.5 dips under KDF-55's 6.5–8.5 range, and no data covers its copper/zinc release there or its behavior with iron cyanides. Decide: raise the Brown low limit to 6.5, or test the effluent for Cu/Zn.
+- [x] **Dichromate residue at the clean-outs (2026-11-28):** closed 2026-11-29 — dichromate dropped from the design; the Alternative Process covers the clean-out residue (alternative-process.md AP.41).
 - [ ] **Full-pack pricing audit (2026-11-27):** a part sold only in packs must be costed at the whole pack (round up) unless the same pack is genuinely shared with another system. Likely wrong in many places. A first scan (pack price written as `price / N`, part number used by one system only) found 18 per-unit lines, e.g. bolt-m8-wall 4 of 50 ($1.48 vs $18.51), bolt-m6-tray, shelf-hinge-screws, pdh-mount-bolts, bolt-m4x12, filter-machine-screws, bolt-m12x65-ss (16 of 5-packs, $31.84 vs $39.80); roughly +$250–300. Also sweep lines priced per unit without the `/ N` form, and packs shared under different keys. Fix each in `parts.py`, re-reconcile `costing.py` (lines + EXPECTED), inject.
 - [ ] **Audit every purchasable part for a spec sheet:** go through `parts.py` and list each part that has no manufacturer datasheet or dimensioned drawing in `eng-specs/` (or a cited public spec page with dimensions). For each gap, record what is missing (overall dims, thread/port positions, weight) and where it might come from (manufacturer, supplier, measure at receipt). Known gaps: CPP HMFN1020M027 outlet adapter (no length published), a 2in NPS female × 1in male NPT 90° adapter (none found with a drawing), IBC tote outlet thread position, cap/vent heights.
 - [ ] **Impact analysis — real dimensions in 2D + 3D:** for each part whose modeled size is a placeholder or estimate, find every model (`dependencies.yml` / `lint.py --cascade`) and 2D sheet that draws it, and what moves when the real dimensions go in (clearances, pipe routes, clip positions, cut sheets). Rank by risk (e.g. anything near the film-plane envelope or the corridor mouth first).
@@ -174,18 +174,16 @@ Deferred until after the editorial review: it reworks the water system and plumb
 
 ## 🧪 Wash-water classification — open checks (2026-11-20)
 
-- [ ] **T6 — baseline wash water, one-time check** (fish toxicity + cyanide) before the first
+- [ ] **T5 — wash water, one-time check** (fish toxicity + cyanide) before the first
   disposal ([Sensitizer Trials](sensitizer-trials.md); water-system-report §2.3).
-- [ ] **T7 — Brown chromium under the dichromate option.** Decides whether IBC-3 leaves the
-  hazardous route.
-- [ ] **Lab quotes for T6/T7.** Get quotes from a California ELAP-accredited lab for the fish
-  bioassay, total/free cyanide, Title 22 metals, total chromium and Cr(VI). Confirm the sample volume
-  each test needs, which sets the bench-test area. Once quoted, add the cost to `costing.py`.
-- [ ] **California episodic-generation rule.** 40 CFR 262.232 allows one planned episodic event per
-  year; California's adoption is unconfirmed (DTSC's site blocks automated fetches). Confirm with
-  DTSC or a hauler.
-- [ ] **Full-mass counting.** That the whole collected water counts toward the generator category is
-  an inference (no rule text found for dilute wastewater). Confirm with the hauler or DTSC.
+- [x] **T7 — Brown chromium under the dichromate option.** Closed 2026-11-29: dichromate dropped from
+  the design; it is Alternative Process trial A2 ([alternative-process.md](alternative-process.md) §8).
+- [ ] **Lab quotes for T5.** Get quotes from a California ELAP-accredited lab for the fish
+  bioassay, total/free cyanide and Title 22 metals. Confirm the sample volume each test needs, which
+  sets the bench-test area. Once quoted, add the cost to `costing.py`.
+- [x] **California episodic-generation rule / full-mass counting.** Closed 2026-11-29 for the design:
+  they bear only on a hazardous wash water, i.e. the Alternative Process, where they stay recorded as
+  unconfirmed (alternative-process.md §4.3).
 - [x] **Sensitizer working volume aligned to the computed 2.2 L** (`SENSITIZER_L_PER_PRINT`; Part A/B 1.1 L each) across the manual and master list (2026-11-20).
 
 ## 🚰 X3/X4 drain ports vs gravity drain — energy budget (2026-11-19)

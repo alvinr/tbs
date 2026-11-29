@@ -966,8 +966,8 @@ class BrochurePDF(FPDF):
         self.multi_cell(BODY_W - 8, 5,
             _safe("Cyanotype is among the lowest-hazard photographic chemistries. The teacher weighs "
                   "and dissolves the dry powders wearing nitrile gloves and eye protection; students "
-                  "handle only the diluted working solution, and only from middle school up. Ammonium "
-                  "dichromate — a Category 1A carcinogen — is left out of the school design entirely. "
+                  "handle only the diluted working solution, and only from middle school up. The formula "
+                  "is iron-only, and neither reagent is classified as a carcinogen. "
                   "Never mix potassium ferricyanide with acids. The finished, washed print is inert "
                   "and safe to touch."), align="L")
         y_end = self.get_y() + 2

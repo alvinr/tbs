@@ -972,6 +972,8 @@ IBC_CAP_PORT_D   = 60    # 2in NPT port plug head OD (mm) — PLACEHOLDER
 IBC_CAP_PORT_OFF = 38    # each port's offset from the cap center, along Yd (mm) — PLACEHOLDER
 IBC_CAP_VENT_H   = 14    # manual-vent plug (Cary 26WA41) head height above the cap (mm) — PLACEHOLDER
 IBC_DOSE_HOLE_D = 12.7  # 1/2in drilled citric-acid dosing hole in the IBC-3 bottle top (mm) — imperial drill; a 9277K33 rubber stopper closes it
+IBC_DOSE_PLUG_D_TOP = 16.7  # 9277K33 tapered plug, large end Ø0.656in (McMaster drawing; small end Ø0.5in = the hole)
+IBC_DOSE_PLUG_L     = 25.4  # 9277K33 plug length 1.000in — seated small end in the hole, it stands proud of the bottle top
 IBC_BREATHER_HOLE_D = 63.5  # 2-1/2in hole-saw cut in each bottle top for the Cary 26WA46 2in NPS breather (2.375in thread major Ø), locknut inside (mm)
 IBC_BREATHER_OFF = 140   # breather hole center from the cap center, toward the outer wall (mm) — clear of the outer-port line and the cap
 # Stacked clearance: a lower tote's cap top → the upper tote's pallet underside. PLACEHOLDER 50mm (≈2in, the figure IBC

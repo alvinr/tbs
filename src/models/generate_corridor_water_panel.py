@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -1138,10 +1138,8 @@ def plumbing(part="all", sump_on_skid=False):
              [(cx, cy, DIP_FOOT_Z), (cx, cy, X1_HI_Z), (rx, cy, X1_HI_Z), (rx, STN_DRAW_YD, X1_HI_Z),
               (rx, STN_DRAW_YD, STN_DRAW_TEE_Z), (STN_DRAW_TEE_X, STN_DRAW_YD, STN_DRAW_TEE_Z)], draw.C_BLUE)
         _flex_jumper(p, f"{nm} draw (cap)", (cx, cy, X1_HI_Z), (rx, cy, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
-        # BV-12's handle turns 45° toward the operator like the fill pair; BV-13's points straight at the walkway
-        # (−X) — turned 45° it would hit the X1 drop.
-        p.append(ball_valve(f"{tag} ({nm} draw)", rx, STN_DRAW_YD, STN_VALVE_ZS[lane], "z",
-                            hdir="-y" if tag == "BV-12" else "-x", rot_deg=-45 if tag == "BV-12" else 0))
+        # both draw handles turn 45° toward the operator, like the fill pair
+        p.append(ball_valve(f"{tag} ({nm} draw)", rx, STN_DRAW_YD, STN_VALVE_ZS[lane], "z", hdir="-y", rot_deg=-45))
     port_jumper(p, "P-01 suction jumper", [pin("P-01"), (PXC, PORT_TURN_YD_IN, z01), (bvx, PORT_TURN_YD_IN, z01), (bvx, bvy, turnz)])
     p.append(ball_valve("BV-01 (P-01 suction)", bvx, bvy, 950, "z", hdir="-x", rot_deg=-45))   # on the near-board riser; whole valve rotated 45° CW so the handle swings into the IBC corridor
     # P-clips on the P-01 suction riser (on the near board) — straddle BV-01 (z928-972), one below + one above
@@ -1236,8 +1234,12 @@ def drains_ports(sump_on_skid=False):
               (IBC3_LOW_X, ty3, tz3), (tx3, ty3, tz3)], draw.C_IBC_BROWN)
         _flex_jumper(p, "IBC-3 draw (cap)", (IBC3_CAP_EXIT_X, IBC3_DIP_YD, STACK_IN_Z), (IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z),
                      draw.C_IBC_BROWN, start=2 * RP + 6)
-        p.append(draw.ruby_cylinder("IBC-3 citric-acid dosing hole (1/2in, corked)", *IBC3_DOSE_HOLE,
-                                    IBC_DOSE_HOLE_D / 2, 1, color="#E02020", axis="z"))
+        # 9277K33 tapered plug in the dosing hole, drawn as two steps of its taper (small end in the hole)
+        hx, hy, hz = IBC3_DOSE_HOLE
+        p.append(draw.ruby_cylinder("IBC-3 citric-acid dosing plug (9277K33)", hx, hy, hz,
+                                    (IBC_DOSE_HOLE_D + IBC_DOSE_PLUG_D_TOP) / 4, IBC_DOSE_PLUG_L / 2, color="#E02020", axis="z"))
+        p.append(draw.ruby_cylinder("IBC-3 citric-acid dosing plug (9277K33) top", hx, hy, hz + IBC_DOSE_PLUG_L / 2,
+                                    IBC_DOSE_PLUG_D_TOP / 2, IBC_DOSE_PLUG_L / 2, color="#E02020", axis="z"))
         p.append(ball_valve("BV-14 (IBC-3 draw)", IBC3_DRAW_X, ty3, BV14_Z, "z", hdir="-x", rot_deg=-45))
         p.append(tee("IBC-3 draw tee (P-02 / P-05)", tx3, ty3, tz3, run="x", branch="z+"))
         # P-02 (recycle pump) suction: straight up the near-board riser from the tee branch → +X into P-02's IN port.

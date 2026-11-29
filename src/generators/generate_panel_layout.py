@@ -1336,9 +1336,9 @@ def spine_view(side):
         run3d("Brown tap -> P-05 inlet", C_BROWNB, zorder=12)
         leader(axb, tx3 - 30, tz3, 4740, 470, "IBC-3 draw tee (dip tube via BV-14)\n→ P-02 (up) · P-05 (+X, shirt riser)",
                color=C_BROWNB, fs=4.2, ha=_ha("right"), va="center", arrow_style="-|>", font=FB)
-        # X4 waste pickup: IBC-4 bottom → up the spine → −X wrap → up past BV-07 → P-03 IN
-        run3d("X4 Waste (P-03) pickup", C_WASTEB, zorder=14)
-        note(cwp.SPINE_X_END - 380, 300, "from the IBC-4 outlet\n→ up the spine → BV-07 → P-03", C_WASTEB)
+        # IBC-4 draw: cap dip tube → up the spine → −X wrap through BV-15 → up through BV-07 → P-03 IN
+        run3d("IBC-4 dip tube -> BV-15 -> P-03", C_WASTEB, zorder=14)
+        note(cwp.SPINE_X_END - 380, 300, "from the IBC-4 cap dip tube\n→ up the spine → BV-15 → BV-07 → P-03", C_WASTEB)
         # P-05 → X3 tail: through the spine (end-on, toward you) → +X on the −Yd clip lane to X3
         x3z = W["runs"]["P-05 -> X3 end-wall port"][-1][2]
         run3d("P-05 -> X3 end-wall port", C_BROWNB, zorder=12, xmin=cwp.X3_CROSS_X)
@@ -1348,16 +1348,19 @@ def spine_view(side):
         run3d("Blue supply trunk -> spray bar / TAP-01 (off-panel)", C_BLUEB, zorder=16, xmin=GAPX + 1)
         _flowhead(GAPX + 1, 200, "left", C_BLUEB)
         note(GAPX - 10, 250, "Blue supply → spray bar / TAP-01", C_BLUEB, ha="right")
-        for bv, col in (("BV-01", C_BLUEB), ("BV-03", C_BROWNB), ("BV-14", C_BROWNB), ("BV-02", C_BROWNB), ("BV-07", C_WASTEB)):
+        for bv, col in (("BV-01", C_BLUEB), ("BV-03", C_BROWNB), ("BV-14", C_BROWNB), ("BV-02", C_BROWNB), ("BV-07", C_WASTEB),
+                        ("BV-15", C_WASTEB)):
             c = W["checks"][bv]
-            valve_ball(axb, c[0], c[2], 16, col, vert=True, zorder=18)
+            valve_ball(axb, c[0], c[2], 16, col, vert=(bv != "BV-15"), zorder=18)   # BV-15 sits on the horizontal Z1700 wrap
             if bv == "BV-01":               # BV-01 sits between the P-02 riser and the pump — label out on a leader
                 leader(axb, c[0], c[2], 4620, c[2] + 90, bv, color=col, fs=4.6, ha=_ha("right"), va="center",
                        arrow_style="-|>", font=FB)
+            elif bv == "BV-15":             # on a horizontal run among the risers — label above the body
+                axb.text(c[0], c[2] + 24, bv, fontsize=4.6, ha="center", va="bottom", color=col, zorder=19, bbox=dict(fc="white", ec="none", pad=0.4), **FB)
             else:
                 axb.text(c[0] - 22, c[2], bv, fontsize=4.6, ha=_ha("right"), va="center", color=col, zorder=13, **FB)
         leader(axb, cwp.MERGE4[0], 700, 6050, 880,
-               "FRONT of spine (−Yd face), P-clipped on blocks:\nX4 pickup riser (→ P-03), DV-01 waste\n(CV-2) + DV-02 waste (CV-3) merge risers",
+               "FRONT of spine (−Yd face), P-clipped on blocks:\nIBC-4 draw riser (→ BV-15 → P-03), DV-01 waste\n(CV-2) + DV-02 waste (CV-3) merge risers",
                color="#555", fs=5.2, ha="left", va="top", arrow_style="-|>", font=FB)
 
     gap_breaks() if _NEAR == '-Yd' else None
@@ -1413,11 +1416,11 @@ def spine_view(side):
         f"1. Pumps + ACC-01 mount on the FRONT (−X) of the rear panel, cam-clamped to a {SHIRTX1 - SHIRTX0:.0f}mm pump-mount shirt that backs the bodies (X={SHIRTX0:.0f}–{SHIRTX1:.0f}, Z={SHIRT_ZB:.0f}–{SHIRT_ZT:.0f}).",
         f"2. A ~{PANX - SHIRTX1:.0f}mm chase gap separates the shirt back (X={SHIRTX1:.0f}) and the rear-panel front (X={PANX:.0f}); six ply spacer blocks bridge it.",
         f"3. Rear panel: 18mm ply, X={PANX:.0f}–{PANX1:.0f}, Z={PAN_ZB:.0f}–{PAN_ZT:.0f}. The drain-riser spine is an 18mm ply fin teed perpendicular off it into the rear corridor (X={PANX:.0f}–{SPX1:.0f}, Z={SPINE_ZB:.0f}–{SPINE_ZT:.0f}).",
-        "4. View A (−Yd intake face): the four pump suctions (BV-01/03/02/06), the X4 pickup riser up the spine, DV-01 + DV-02 waste → IBC-4 merge, the IBC-1 fill, the Blue supply trunk, and the P-05 → X3 tail on its spine clip lane.",
+        "4. View A (−Yd intake face): the four pump suctions (BV-01/03/02/06), the IBC-4 draw riser up the spine (BV-15 on its wrap), DV-01 + DV-02 waste → IBC-4 merge, the IBC-1 fill, the Blue supply trunk, and the P-05 → X3 tail on its spine clip lane.",
         f"5. View B (+Yd discharge face): P-05 → X3 (Z={X3_PORT_Z:.0f}) and P-03 → X4 (Z={X4_PORT_Z:.0f}) along the spine to the end-wall ports, P-01 → ACC-01, P-02 → ACC-02 (skid), and the DV-01 recycle → IBC-3 (Brown buffer).",
         f"6. IBC-4 merge tee on the spine: DV-01 waste rises into its branch through CV-2, DV-02 waste (from the skid, under the walkway) joins its run through CV-3 — each check {cv_dz:.0f}mm below the tee, so one leg can't back-feed the other.",
         "7. Circuit C1 (15A, pole 1 of the 2-pole EP master pump switch) feeds the four corridor pumps from the rear-panel distribution block; they run one at a time by valve selection. The tray-drain P-04 (pinhole skid) is on its own fuse, C2 (pole 2).",
-        f"8. Spine riser X-lanes (3D): X4 pickup {W['runs']['X4 Waste (P-03) pickup'][0][0]:.0f}, DV-02 waste / CV-3 {W['checks']['CV-3'][0]:.0f}, DV-01 waste / CV-2 + merge {cwp.MERGE4[0]:.0f}, X1 station drop {X1X:.0f}. End-wall ports: X1 fill Z{X1_PORT_Z:.0f}, X3 Z{X3_PORT_Z:.0f}, X4 Z{X4_PORT_Z:.0f}.",
+        f"8. Spine riser X-lanes (3D): IBC-4 draw {cwp.IBC4_DRAW_X:.0f}, DV-02 waste / CV-3 {W['checks']['CV-3'][0]:.0f}, DV-01 waste / CV-2 + merge {cwp.MERGE4[0]:.0f}, X1 station drop {X1X:.0f}. End-wall ports: X1 fill Z{X1_PORT_Z:.0f}, X3 Z{X3_PORT_Z:.0f}, X4 Z{X4_PORT_Z:.0f}.",
         "9. X1 fill runs 2\" DC camlock → CV-1 → over the rear frame rail → the corridor-front valve station → fill tee → BV-16 (IBC-1) / BV-17 (IBC-2) → both Blue top caps. The DV-01 recycle and the IBC-4 waste merge enter IBC-3 / IBC-4 top caps: in under the cage rail, over the bottle top, up into the upper pallet's open underside and down into the cap.",
         f"10. PIPE: 1\" PVC Sch-40 (IBC fill/drain + recycle) and 1/2\" PVC (pump runs), threaded at components. Risers P-clip to the spine on {cwp.CLIP_SHIM:.0f}mm ply-offcut blocks (pipe {cwp.CLIP_SHIM:.0f}mm off the face). ⊙ = a leg along Yd toward you, ⊗ = away; gold = braided flex jumper.",
     ], mxa(6800), 2440, spacing=34, fs=9.3, ha="left", width=950, wrap=45, font=FB)

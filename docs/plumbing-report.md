@@ -188,14 +188,18 @@ pump, providing steady flow to the spray bar.
 | BV-12 | 1" | Blue valve station | IBC-1 draw (dip tube) — to the draw tee → BV-01 |
 | BV-13 | 1" | Blue valve station | IBC-2 draw (dip tube) — to the draw tee → BV-01 |
 | BV-14 | 1" | Near board | IBC-3 draw (dip tube) — to the P-02 / P-05 tee |
-| BV-15 | 1" | IBC-4 | Waste dip-tube draw (pump-gap run at the corridor mouth, X4900 Z1700) — to P-03 |
+| BV-15 | 1" | IBC-4 | Waste dip-tube draw (pump-gap run at the corridor mouth, X4900 Z1690) — to P-03 |
 | BV-16 | 1" | Blue valve station | IBC-1 fill — from the X1 fill tee |
 | BV-17 | 1" | Blue valve station | IBC-2 fill — from the X1 fill tee |
 
 BV-01/BV-02/BV-03/BV-07 are the Corridor panel pump-suction isolation valves; **BV-04**
 isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" polypropylene three-piece quarter-turn
 **2-way** ball valves ([Grainger 803HZ1](https://www.grainger.com/product/803HZ1)): 79mm long, with a Ø57mm
-union nut and a 44mm handle.
+union nut and a 44mm handle. BV-12 to BV-17 are the 1in member of the same family
+([Grainger 367G78](https://www.grainger.com/product/BANJO-Manual-Two-Way-Ball-Valve-367G78), Banjo UV100FP): 89mm long,
+with a Ø66mm union nut and a 51mm handle. The union nut is wider than the riser standoff on the support boards, so
+each board-backed valve (BV-01, BV-02, BV-03, BV-07, BV-14, BV-15) sits in a through-notch in its board, and no riser
+clip lands on a valve body.
 
 **Tote outlets.** The totes are ordered with a 2" NPS male threaded bottom outlet and no factory valve. The outlets
 sit on the totes' walkway (−X) face, centered on the 1,000mm side, at Z140 — under the film plane's bottom edge (Z160),
@@ -206,7 +210,7 @@ opened to drain the residue and sediment below the dip tube's foot.
 **IBC-4 draw.** A dip tube in IBC-4's outer cap port reaches to just above the bottle floor. Its line leaves the cap
 toward the walkway at X5192 — clear of the cap rim, the rear frame upright and the waste inflow, so the two cap lines
 never cross — drops to Z1107.5 and runs over the bottle top (flex jumper on that run) into the corridor, through the
-spine, and rises up the spine's walkway-side face to the pump-gap wrap. It runs back toward the walkway at Z1700
+spine, and rises up the spine's walkway-side face to the pump-gap wrap. It runs back toward the walkway at Z1690
 through **BV-15** (X4900, at the corridor mouth beside BV-07), then up through BV-07 to P-03. P-03 pumps it out through X4. The dip tube leaves about 36 L in the tote at each pump-out.
 
 **Tote top caps.** Every tote's inflow enters through its 6" top cap, a two-port cap with two 2" NPT
@@ -224,7 +228,7 @@ fills and in as a pump draws it down, and stays shut in transport, so no vent is
 **IBC-3 draw.** A dip tube in IBC-3's outer cap port reaches to just above the bottle floor. Its line turns
 horizontal above the bushing (flex jumper on that run), runs under the upper pallet, drops to the cage-mesh lane
 beside the DV-01 recycle and enters the corridor above the near support board. It comes down the near board through
-**BV-14** (Z1010, a P-clip below and above, handle turned toward the walkway), jogs −X clear of BV-03, and joins a
+**BV-14** (Z995, a P-clip below and above, handle turned toward the walkway), jogs −X clear of BV-03, and joins a
 tee at the foot of the P-02 riser: the branch rises through BV-03 to P-02, the run continues +X to the P-05 riser.
 Citric acid for pH correction goes in through a ½in hole in the bottle top at the walkway edge, closed by a rubber
 stopper (McMaster 9277K33).
@@ -235,9 +239,8 @@ bushing (hard elbow, then the flex jumper), crosses the cage rail and runs to th
 upper-far support board at the corridor front. X1 rises behind the panel, steps over the rear frame rail and drops
 to the station's fill tee; risers go up from it through **BV-16** (IBC-1) and **BV-17** (IBC-2) to the caps. The dip
 tubes come down through **BV-12** (IBC-1) and **BV-13** (IBC-2) into the draw tee, which drops to BV-01 and P-01.
-All five station risers share one plane, as close to the far board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. X1 takes a 45° offset onto that plane at the top of its drop. The four valves sit side by side at hand height, each held by a P-clip below and above; BV-17 sits 70mm above BV-16 so its lever swings clear of BV-16's body. BV-12, BV-16 and BV-17
-have their handles turned 45° toward the operator. BV-13's handle points straight at the walkway, because a 45°
-turn would hit the X1 drop.
+All five station risers share one plane, as close to the far board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. X1 takes a 45° offset onto that plane at the top of its drop. The four valves sit side by side at hand height, each held by a P-clip 70mm below and above, clear of the valve body; the lanes are spaced so each valve's union nut clears the neighboring riser, and BV-17 sits 90mm above BV-16. BV-12 and BV-17 are fitted with the union at the top. All four
+have their handles turned 45° toward the operator.
 The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
 confirmed on a measured tote.
 

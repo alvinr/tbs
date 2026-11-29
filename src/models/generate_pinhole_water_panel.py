@@ -438,7 +438,7 @@ def tap01_supply():
         p.append(wall_clip(tx, int(fz), yd, False, pr))
     for tz in (250, 550, 850, 1150):                         # TAP-01 riser (vertical, X=TAP_X): thin-Z band, ~300mm
         p.append(wall_clip(ov.TAP_X, tz, yd, True, tr))
-    for bz in (250, 500, 850):                               # BV-05 fresh-supply riser (vertical, X=bvx)
+    for bz in (250, 500, ov.BV06_Z - cp.VALVE_CLIP_OFF_H):   # BV-05 fresh-supply riser (vertical, X=bvx); top clip clear of BV-06
         p.append(wall_clip(bvx, bz, yd, True, pr))
     return "\n".join(p)
 

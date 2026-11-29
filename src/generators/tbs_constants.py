@@ -978,6 +978,10 @@ IBC_DOSE_PLUG_L     = 25.4  # 9277K33 plug length 1.000in — seated small end i
 # BV-01..BV-07. Labeled dims: length 3.112, union nut Ø2.250, body Ø1.400, handle reach 1.723 from the stem axis,
 # handle top 3.287 above the nut bottom (= 2.162 above the centerline). NUT_L is scaled from the 0.82-scale drawing.
 BV_803HZ1 = {"L": 79.0, "D_NUT": 57.2, "D_BODY": 35.6, "NUT_L": 31.0, "H_TOP": 54.9, "REACH": 43.8}
+# Grainger 367G78 (Banjo UV100FP) — 1in PP three-piece union ball valve, FNPT x FNPT union (eng-specs/grainger-367G78.pdf).
+# BV-12..BV-17. Labeled: length 3.493, union nut Ø2-19/32, body Ø1-23/32, handle reach 2, handle top 2.602 above the
+# centerline. NUT_L scaled from the 0.35-scale drawing.
+BV_367G78 = {"L": 88.7, "D_NUT": 65.9, "D_BODY": 43.7, "NUT_L": 28.0, "H_TOP": 66.1, "REACH": 50.8}
 IBC_BREATHER_HOLE_D = 63.5  # 2-1/2in hole-saw cut in each bottle top for the Cary 26WA46 2in NPS breather (2.375in thread major Ø), locknut inside (mm)
 IBC_BREATHER_OFF = 140   # breather hole center from the cap center, toward the outer wall (mm) — clear of the outer-port line and the cap
 # Stacked clearance: a lower tote's cap top → the upper tote's pallet underside. PLACEHOLDER 50mm (≈2in, the figure IBC

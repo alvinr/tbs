@@ -193,32 +193,23 @@ passes 2 and 3.
 
 ## 6. Hazards and Controls
 
-The controls below come from OSHA's chromium(VI) standard
-([29 CFR 1910.1026](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1026)), NIOSH, the
-New Jersey fact sheet and the supplier's safety data sheet, as summarized in [Chemistry and Toxicology](chemistry-toxicology-report.md) §5. OSHA's standard is
-written as duties an employer owes employees. Whether it binds an artist working alone, or volunteers, is a
-legal question its text does not answer (1910.1026(a)). It is used here as the reference for what controlling
-chromium(VI) requires.
+The sourced requirements for each task are in [Chemistry and Toxicology](chemistry-toxicology-report.md) §5 (exposure by task) and §4.1 (chromium(VI)). That
+includes the OSHA, NIOSH, New Jersey and supplier sources, and the open question of whether OSHA's standard
+binds an artist working alone. This section lists the controls the procedure (§7) applies.
 
 ### 6.1 Weighing the powder
 
-- Weigh only to make the stock solution (§3), with local exhaust ventilation
-  ([Wako SDS](https://labchem-wako.fujifilm.com/sds/W01W0101-0306JGHEEN.pdf) §7).
-- NIOSH and NJDOH call for a supplied-air respirator wherever the air may exceed 0.2 µg/m³
-  ([NIOSH NPG](https://www.cdc.gov/niosh/npg/npgd0138.html);
-  [NJDOH](https://nj.gov/health/eoh/rtkweb/documents/fs/0097.pdf)). Weighing in a ventilated enclosure keeps
-  the powder from the air in the first place.
-- Clean up with wet methods or a HEPA vacuum, never dry sweeping or compressed air (1910.1026(j)(2); NJDOH).
+- Weigh only to make the stock solution (§3), in a ventilated enclosure, so no powder reaches the air.
+- Clean up with wet methods or a HEPA vacuum only.
 
 ### 6.2 Skin and eyes
 
-- Gloves of nitrile, neoprene or natural rubber; NJDOH gives these more than 8 hours against dichromate
-  solution. Chemical-resistant clothing (Tychem for solutions, Tyvek for the solid) (NJDOH p6).
-- Goggles, plus a face shield for corrosive or toxic liquids (NJDOH).
-- An eyewash and quick drench on hand (NIOSH NPG).
-- Wash hands and face at the end of the work and before eating, drinking or using the toilet; no eating or
-  drinking where skin contact with chromium(VI) can occur (1910.1026(i)(3), (i)(5)).
-- The air limits do not cover skin contact: NJDOH warns of overexposure through the skin even below them.
+- Nitrile, neoprene or natural-rubber gloves, goggles and a face shield.
+- Chemical-resistant clothing: Tychem for solutions, Tyvek for the solid
+  ([NJDOH p6](https://nj.gov/health/eoh/rtkweb/documents/fs/0097.pdf)).
+- An eyewash on hand.
+- Wash hands and face before eating, drinking or using the toilet
+  ([1910.1026(i)(3)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1026)).
 
 ### 6.3 Spray-wash mist — a precondition
 
@@ -246,17 +237,17 @@ in place:**
 ### 6.5 Oxidizer storage
 
 - Keep the dry dichromate, the stock and the Part A bottle sealed, labeled, and away from wood, paper, fabric
-  and other combustibles. It decomposes at 170°C and auto-ignites at 190–225°C (NJDOH p4).
+  and other combustibles ([Chemistry and Toxicology](chemistry-toxicology-report.md) §4.1).
 - Keep the ABC extinguisher in place (Operating Manual §0.4).
 
 ### 6.6 Waste materials and clean-up
 
-- Collect contaminated wipes, gloves, liners, spent cartridges and clean-out sludge in sealed, impermeable
-  bags or containers (1910.1026(h)(2)(iii), (j)(3)(i)).
-- Keep surfaces as free of chromium(VI) as practicable, and clean spills promptly (1910.1026(j)(1)). NJDOH:
-  "DO NOT wash into sewer."
-- How RCRA classifies the spent cartridges and sludge is not established ([Chemistry and Toxicology](chemistry-toxicology-report.md) §9). They are held for a
-  hazardous-waste determination by the transporter or an accredited lab before disposal.
+- Seal contaminated wipes, gloves, liners, spent cartridges and clean-out sludge in impermeable bags or
+  containers ([Chemistry and Toxicology](chemistry-toxicology-report.md) §5).
+- Clean spills promptly, by wet methods; never wash them into a drain
+  ([NJDOH](https://nj.gov/health/eoh/rtkweb/documents/fs/0097.pdf)).
+- How RCRA classifies the spent cartridges and sludge is not established ([Chemistry and Toxicology](chemistry-toxicology-report.md) §9). Hold them for a
+  hazardous-waste determination by the transporter or an accredited lab.
 
 ---
 
@@ -416,10 +407,9 @@ None of these is in the project budget. The design's
 - [Mike Ware — *Cyanomicon* (2020)](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf) — dichromate as preservative and contrast agent (pp222, 226); fabric warning (p110)
 - [Chemistry and Toxicology](chemistry-toxicology-report.md) — the hazard basis: chromium chemistry, toxicology, exposure limits and task controls
 - [NIOSH HETA 81-171-880 — Cyanotype printing in an artist's workshop](https://www.cdc.gov/niosh/hhe/reports/pdfs/81-171-880.pdf) — the fabric-cyanotype sensitization case
-- [OSHA — 29 CFR 1910.1026, Chromium (VI)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1026) — scope and objective-data exemption, monitoring, PPE, hygiene, housekeeping, waste containers
+- [OSHA — 29 CFR 1910.1026, Chromium (VI)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1026) — objective-data exemption, monitoring, hygiene
 - [NIOSH Pocket Guide — Chromic acid and chromates](https://www.cdc.gov/niosh/npg/npgd0138.html) — REL 0.2 µg/m³, respirators, eyewash
-- [NJDOH — Ammonium dichromate fact sheet](https://nj.gov/health/eoh/rtkweb/documents/fs/0097.pdf) — gloves, clothing, eye protection, fire and oxidizer hazards, clean-up
-- [FUJIFILM Wako — Ammonium dichromate SDS](https://labchem-wako.fujifilm.com/sds/W01W0101-0306JGHEEN.pdf) — local exhaust ventilation
+- [NJDOH — Ammonium dichromate fact sheet](https://nj.gov/health/eoh/rtkweb/documents/fs/0097.pdf) — protective clothing, spills
 - [EPA — 40 CFR 261.24, Toxicity Characteristic](https://www.law.cornell.edu/cfr/text/40/261.24) — chromium (D007) 5.0 mg/L; a waste with under 0.5% solids is its own extract
 - [California — 22 CCR 66261.24, Characteristic of Toxicity](https://www.law.cornell.edu/regulations/california/22-CCR-66261.24) — STLC/TTLC for chromium(VI) and total chromium
 - [EPA — 40 CFR 262.13, Generator category determination](https://www.law.cornell.edu/cfr/text/40/262.13) — monthly counting basis and exclusions

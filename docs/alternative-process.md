@@ -308,7 +308,7 @@ Part B (§0.3) is unchanged.
 - [ ] AP.25 — **Replaces 4.1.3:** put on gloves and goggles (the unwashed print carries chromium(VI)).
 - [ ] AP.26 — **Replaces 4.2.4:** set **3W-DV-02** to **Waste**.
 - [ ] AP.27 — **Before 4.2.6:** put the spray-mist control in place (AP.2).
-- [ ] AP.28 — **After 4.2.12:** set **3W-DV-02** back to Brown for passes 2 and 3.
+- [ ] AP.28 — **Replaces 4.2.13:** set **3W-DV-02** back to Brown for passes 2 and 3.
 - [ ] AP.29 — **Replaces 4.3.16:** carry the muslin out wearing gloves.
 - [ ] AP.30 — **After 4.3.17:** hang it where no one will brush against it.
 - [ ] AP.31 — Once dry, label it as made with dichromate (§6.4).

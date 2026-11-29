@@ -444,11 +444,12 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 - [ ] 4.2.10 — If the drain water is deep yellow, orange or green, set **3W-DV-02** to Waste.
 - [ ] 4.2.11 — **Pass 2:** set **BV-05** to Blue.
 - [ ] 4.2.12 — Switch to **P-01** (P-02 off).
-- [ ] 4.2.13 — Traverse for ~5 minutes.
-- [ ] 4.2.14 — **Pass 3:** keep **BV-05** on Blue and traverse ~5 more minutes.
-- [ ] 4.2.15 — Close **BV-06**.
-- [ ] 4.2.16 — Let **P-04** run ~30 seconds to clear the sump.
-- [ ] 4.2.17 — Switch OFF the **master pump switch**.
+- [ ] 4.2.13 — If **3W-DV-02** is on Waste and the drain water now runs clear to pale yellow, set it back to Brown.
+- [ ] 4.2.14 — Traverse for ~5 minutes.
+- [ ] 4.2.15 — **Pass 3:** keep **BV-05** on Blue and traverse ~5 more minutes.
+- [ ] 4.2.16 — Close **BV-06**.
+- [ ] 4.2.17 — Let **P-04** run ~30 seconds to clear the sump.
+- [ ] 4.2.18 — Switch OFF the **master pump switch**.
 
 > **Visual check after pass 2:** blue shadows against white highlights. A faint image is underexposed — finish washing and drying first (pale prints darken as they dry); if still flat, re-expose at 1.5×.
 
@@ -485,11 +486,11 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 
 **Correcting the Brown buffer pH** (SV-01 above pH 7.5, DV-01 on Brown):
 
-- [ ] 4.2.18 — Dissolve citric acid in a separate container (10 g per liter of water). Never add dry acid to the tote.
-- [ ] 4.2.19 — From the walkway, pull the cork from the IBC-3 dosing hole (bottle top, walkway edge), pour the solution in through a funnel tube and refit the cork.
-- [ ] 4.2.20 — Stir.
-- [ ] 4.2.21 — Retest at **SV-01**.
-- [ ] 4.2.22 — Still above pH 7.5: set **DV-01** to Waste.
+- [ ] 4.2.19 — Dissolve citric acid in a separate container (10 g per liter of water). Never add dry acid to the tote.
+- [ ] 4.2.20 — From the walkway, pull the cork from the IBC-3 dosing hole (bottle top, walkway edge), pour the solution in through a funnel tube and refit the cork.
+- [ ] 4.2.21 — Stir.
+- [ ] 4.2.22 — Retest at **SV-01**.
+- [ ] 4.2.23 — Still above pH 7.5: set **DV-01** to Waste.
 
 ### 4.3 Drying
 **White light or daylight.**

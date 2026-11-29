@@ -537,7 +537,6 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
     (cp.STN_X["fill IBC-2"], cp.STN_FILL_YD, cp.STN_VALVE_ZS["fill IBC-2"], "BV-17\n(IBC-2 fill)", -750, 0, -80),
     (cp.STN_X["draw IBC-1"], cp.STN_DRAW_YD, cp.STN_VALVE_ZS["draw IBC-1"], "BV-12\n(IBC-1 draw)", -500, 0, 120),
     (cp.STN_X["draw IBC-2"], cp.STN_DRAW_YD, cp.STN_VALVE_ZS["draw IBC-2"], "BV-13\n(IBC-2 draw)", -850, 0, 300),
-    (cp.IBC3_DOSE_HOLE[0], cp.IBC3_DOSE_HOLE[1], cp.IBC3_DOSE_HOLE[2] + 13, "IBC-3 citric-acid\ndosing plug", -450, -300, 250),
     (cp.DSW_X + cp.DSW_W / 2, cp.YD_NEAR + cp.EQT + cp.DSW_D, cp.DSW_Z0["P-05"] + cp.DSW_H / 2, "S-05\n(P-05 drain sw)", -450, 0, -150),
     (cp.DSW_X + cp.DSW_W / 2, cp.YD_NEAR + cp.EQT + cp.DSW_D, cp.DSW_Z0["P-03"] + cp.DSW_H / 2, "S-03\n(P-03 drain sw)", -450, 0, 150),
     # ── per-tank anti-siphon check valves ──
@@ -554,6 +553,7 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
 LABEL_CONTEXT_POINTS = [
     (ov.TAP_X, 112, ov.TAP_Z, "TAP-01\n(chem tap)", 0, 450, 300),
     (ov.TAP_X, 12, 1010, "BV-04", -450, 0, 250),
+    (cp.IBC3_DOSE_HOLE[0], cp.IBC3_DOSE_HOLE[1], cp.IBC3_DOSE_HOLE[2] + 13, "IBC-3 citric-acid\ndosing plug", -450, -300, 250),
 ]
 LABEL_INSTANCES = [
     ("Pinhole Assembly", "PINHOLE\n(optical ref)", 0, 700, 350),
@@ -917,6 +917,7 @@ def build():
                          ("IBC Tanks (full)", "IBC", lambda: ib.ibc_stack(alpha=MUTE_ALPHA, mute=MUTE_DESAT)),
                          ("IBC outlet adapters (Uline H-12034)", "IBC Outlet Adapters", lambda: ib.outlet_adapters(plugged=cp.CAP_DRILLED)),
                          ("IBC top caps (Cary 26WA34)", "IBC Top Caps", lambda: ib.top_caps(fitted=cp.CAP_FITTED, fitted_out=cp.CAP_FITTED_OUT)),
+                         ("IBC-3 dosing plug (9277K33)", "IBC Top Caps", cp.dosing_plug),
                          ("IBC restraint (bars + wall anchors)", "IBC Frame", cp.tote_restraint),
                          ("End wall (context)", "Context", cp.end_wall),
                          ("Pinhole Assembly", "Pinhole", ov.pinhole_assembly),

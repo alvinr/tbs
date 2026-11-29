@@ -74,7 +74,7 @@ def water_3d():
             return o_flex(name, wps, r, *a, **k)
 
         def cyl(name, cx, cy, cz, rad, h, *a, **k):
-            if (name.startswith(("CV-", "BV-")) or "one-way valve" in name) and "handle" not in name:
+            if (name.startswith(("CV-", "BV-")) or "one-way valve" in name) and "handle" not in name and "union nut" not in name:
                 ax_ = k.get("axis", "z")
                 c = [cx, cy, cz]
                 c["xyz".index(ax_)] += h / 2

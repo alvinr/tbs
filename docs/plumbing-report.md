@@ -193,8 +193,9 @@ pump, providing steady flow to the spray bar.
 | BV-17 | 1" | Blue valve station | IBC-2 fill — from the X1 fill tee |
 
 BV-01/BV-02/BV-03/BV-07 are the Corridor panel pump-suction isolation valves; **BV-04**
-isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" Banjo V050FP quarter-turn
-**2-way** ball valves (Grainger 803HZ1).
+isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" polypropylene three-piece quarter-turn
+**2-way** ball valves ([Grainger 803HZ1](https://www.grainger.com/product/803HZ1)): 79mm long, with a Ø57mm
+union nut and a 44mm handle.
 
 **Tote outlets.** The totes are ordered with a 2" NPS male threaded bottom outlet and no factory valve. The outlets
 sit on the totes' walkway (−X) face, centered on the 1,000mm side, at Z140 — under the film plane's bottom edge (Z160),

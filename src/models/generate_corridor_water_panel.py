@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_803HZ1, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -569,11 +569,40 @@ C_BV = "#7A8088"                              # ball-valve body — chrome/steel
                                               # PURPLE check valves and YELLOW diverters)
 
 
-def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0):
-    """In-line MANUAL ball valve: a short barrel the pipe runs THROUGH (centered on the pipe
-    centerline, oriented ALONG `axis`) plus a clear RED lever handle — a stem out perpendicular
-    to the run with a lever bar at its tip (like the diverter handles) so it reads as a hand
-    valve.  Like a check valve it sits on a STRAIGHT length of pipe, never on an elbow."""
+def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2"):
+    """In-line MANUAL ball valve on a STRAIGHT length of pipe (never an elbow), centered on the pipe centerline
+    and oriented ALONG `axis`, with a clear RED lever handle.
+    size "1/2": the Grainger 803HZ1 at its drawing size (BV_803HZ1) — a Ø body with its union nut at the −axis
+    end, a stem out to the handle, and the handle lying along the pipe (+axis, the OPEN position).
+    size "1": no spec sheet yet — the schematic barrel + lever.
+    On a vertical run the stem points toward `hdir`; on a horizontal run it points up (+Z)."""
+    color = color or C_BV
+    if size == "1/2":
+        d = BV_803HZ1
+        HT, HW, SR = 9, 14, 6                  # handle thickness / width, stem radius (not dimensioned)
+        fi = "xyz".index(axis)
+        if axis == "z":
+            ui, us = {"+y": (1, 1), "-y": (1, -1), "+x": (0, 1), "-x": (0, -1)}[hdir]
+        else:
+            ui, us = 2, 1
+        wi = 3 - fi - ui
+        c = (px, py, pz)
+
+        def at(off):                           # point offset from the center: {axis index: mm}
+            return [c[k] + off.get(k, 0) for k in range(3)]
+        p = [draw.ruby_cylinder(nm, *at({fi: -d["L"] / 2}), d["D_BODY"] / 2, d["L"], color=color, axis=axis),   # full length: center = valve center
+             draw.ruby_cylinder(nm + " union nut", *at({fi: -d["L"] / 2}), d["D_NUT"] / 2, d["NUT_L"], color=color, axis=axis)]
+        s0, s1 = d["D_BODY"] / 2, d["H_TOP"] - HT
+        p.append(draw.ruby_cylinder(nm + " handle stem", *at({ui: us * s0 if us > 0 else -s1}), SR, s1 - s0,
+                                    color=C_HANDLE, axis="xyz"[ui]))
+        lo = at({fi: -HW / 2, ui: (d["H_TOP"] - HT) if us > 0 else -d["H_TOP"], wi: -HW / 2})
+        ext = [0, 0, 0]; ext[fi] = d["REACH"] + HW / 2; ext[ui] = HT; ext[wi] = HW
+        p.append(draw.ruby_box(nm + " handle", *lo, *ext, color=C_HANDLE))
+        if rot_deg:                            # rotate the WHOLE valve (4 groups) about its own Z axis
+            p.append(f"  _rot = Geom::Transformation.rotation([{draw.mm(px)},{draw.mm(py)},{draw.mm(pz)}], [0,0,1], {rot_deg}.degrees)")
+            p.append("  ents.grep(Sketchup::Group)[-4..-1].each { |g| g.transform!(_rot) }")
+            p.append("")
+        return "\n".join(p)
     color = color or C_BV
     L, r = 44, RP + 8                          # barrel length / radius
     HS, HSr, LV = 28, 6, 48                    # handle stem length / radius, lever-bar length
@@ -991,6 +1020,17 @@ def sump_strainer_foot():
                             14, 36, color="#222228", axis="z")
 
 
+def dosing_plug():
+    """The 9277K33 tapered plug in IBC-3's citric-acid dosing hole, drawn as two steps of its taper (small
+    end in the hole). It sits on the tote, so it rides the IBC top-caps tag, not the corridor plumbing."""
+    hx, hy, hz = IBC3_DOSE_HOLE
+    return "\n".join([
+        draw.ruby_cylinder("IBC-3 citric-acid dosing plug (9277K33)", hx, hy, hz,
+                           (IBC_DOSE_HOLE_D + IBC_DOSE_PLUG_D_TOP) / 4, IBC_DOSE_PLUG_L / 2, color="#E02020", axis="z"),
+        draw.ruby_cylinder("IBC-3 citric-acid dosing plug (9277K33) top", hx, hy, hz + IBC_DOSE_PLUG_L / 2,
+                           IBC_DOSE_PLUG_D_TOP / 2, IBC_DOSE_PLUG_L / 2, color="#E02020", axis="z")])
+
+
 def plumbing(part="all", sump_on_skid=False):
     """Stage-A tray-drain chain (P-04 → SV-02 → 3W-DV-02 → IBC-3 Brown / IBC-4 Waste) + the Blue
     supply (Blue #1 → P-01 → ACC-01 → trunk).  Routing rules: every segment is single-axis (no
@@ -1139,7 +1179,7 @@ def plumbing(part="all", sump_on_skid=False):
               (rx, STN_DRAW_YD, STN_DRAW_TEE_Z), (STN_DRAW_TEE_X, STN_DRAW_YD, STN_DRAW_TEE_Z)], draw.C_BLUE)
         _flex_jumper(p, f"{nm} draw (cap)", (cx, cy, X1_HI_Z), (rx, cy, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
         # both draw handles turn 45° toward the operator, like the fill pair
-        p.append(ball_valve(f"{tag} ({nm} draw)", rx, STN_DRAW_YD, STN_VALVE_ZS[lane], "z", hdir="-y", rot_deg=-45))
+        p.append(ball_valve(f"{tag} ({nm} draw)", rx, STN_DRAW_YD, STN_VALVE_ZS[lane], "z", hdir="-y", rot_deg=-45, size="1"))
     port_jumper(p, "P-01 suction jumper", [pin("P-01"), (PXC, PORT_TURN_YD_IN, z01), (bvx, PORT_TURN_YD_IN, z01), (bvx, bvy, turnz)])
     p.append(ball_valve("BV-01 (P-01 suction)", bvx, bvy, 950, "z", hdir="-x", rot_deg=-45))   # on the near-board riser; whole valve rotated 45° CW so the handle swings into the IBC corridor
     # P-clips on the P-01 suction riser (on the near board) — straddle BV-01 (z928-972), one below + one above
@@ -1215,8 +1255,8 @@ def drains_ports(sump_on_skid=False):
          [(x2r, fy, STN_TEE_Z), (x2r, fy, X1_HI_Z), (x2r, c2y, X1_HI_Z), (c2x, c2y, X1_HI_Z), (c2x, c2y, c2t + CAP_BUSH_H)],
          draw.C_BLUE)
     # handles turned 45° toward the operator (−X−Yd diagonal), matching BV-01/02/03/07
-    p.append(ball_valve("BV-16 (IBC-1 fill)", x1r, y1r, STN_VALVE_Z, "z", hdir="-y", rot_deg=-45))
-    p.append(ball_valve("BV-17 (IBC-2 fill)", x2r, fy, STN_VALVE_ZS["fill IBC-2"], "z", hdir="-y", rot_deg=-45))
+    p.append(ball_valve("BV-16 (IBC-1 fill)", x1r, y1r, STN_VALVE_Z, "z", hdir="-y", rot_deg=-45, size="1"))
+    p.append(ball_valve("BV-17 (IBC-2 fill)", x2r, fy, STN_VALVE_ZS["fill IBC-2"], "z", hdir="-y", rot_deg=-45, size="1"))
     _flex_jumper(p, "X1 fill (IBC-1 cap)", (c1x, c1y, X1_HI_Z), (x1r, c1y, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
     _flex_jumper(p, "X1 fill (IBC-2 cap)", (c2x, c2y, X1_HI_Z), (x2r, c2y, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
 
@@ -1234,13 +1274,7 @@ def drains_ports(sump_on_skid=False):
               (IBC3_LOW_X, ty3, tz3), (tx3, ty3, tz3)], draw.C_IBC_BROWN)
         _flex_jumper(p, "IBC-3 draw (cap)", (IBC3_CAP_EXIT_X, IBC3_DIP_YD, STACK_IN_Z), (IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z),
                      draw.C_IBC_BROWN, start=2 * RP + 6)
-        # 9277K33 tapered plug in the dosing hole, drawn as two steps of its taper (small end in the hole)
-        hx, hy, hz = IBC3_DOSE_HOLE
-        p.append(draw.ruby_cylinder("IBC-3 citric-acid dosing plug (9277K33)", hx, hy, hz,
-                                    (IBC_DOSE_HOLE_D + IBC_DOSE_PLUG_D_TOP) / 4, IBC_DOSE_PLUG_L / 2, color="#E02020", axis="z"))
-        p.append(draw.ruby_cylinder("IBC-3 citric-acid dosing plug (9277K33) top", hx, hy, hz + IBC_DOSE_PLUG_L / 2,
-                                    IBC_DOSE_PLUG_D_TOP / 2, IBC_DOSE_PLUG_L / 2, color="#E02020", axis="z"))
-        p.append(ball_valve("BV-14 (IBC-3 draw)", IBC3_DRAW_X, ty3, BV14_Z, "z", hdir="-x", rot_deg=-45))
+        p.append(ball_valve("BV-14 (IBC-3 draw)", IBC3_DRAW_X, ty3, BV14_Z, "z", hdir="-x", rot_deg=-45, size="1"))
         p.append(tee("IBC-3 draw tee (P-02 / P-05)", tx3, ty3, tz3, run="x", branch="z+"))
         # P-02 (recycle pump) suction: straight up the near-board riser from the tee branch → +X into P-02's IN port.
         p2i = pump_in(PXC, CTR_Y, PSTACK["P-04"], "y", 1)
@@ -1321,7 +1355,7 @@ def drains_ports(sump_on_skid=False):
                     (rx6, BV02_YD, turn6),                          # −X through BV-15 to the BV-07 riser (through the pump gap)
                     (rx6, BV02_YD, z03),                            # ↑ through BV-07 to the IN-port height
                     (PXC, BV02_YD, z03), p3i], RP, color=draw.C_PIPE_WASTE))   # −X + short +Yd stub into the IN port
-    p.append(ball_valve("BV-15 (IBC-4 draw)", BV15_X, BV02_YD, turn6, "x"))
+    p.append(ball_valve("BV-15 (IBC-4 draw)", BV15_X, BV02_YD, turn6, "x", size="1"))
     port_jumper(p, "P-03 suction jumper", [p3i, (PXC, BV02_YD, z03), (rx6, BV02_YD, z03), (rx6, BV02_YD, turn6)])
     p.append(ball_valve("BV-07 (P-03 suction)", rx6, BV02_YD, z03 - 110, "z", hdir="+y", rot_deg=45))   # whole valve rotated 45° so the handle swings into the corridor on the −X+Yd diagonal, matching BV-01/BV-03
     p.append(draw.ruby_cylinder("X4 Waste drain port (end wall)", ew - 60, COL_R, EXT_DRAIN_4_H, 22, 60, color=draw.C_STEEL, axis="x"))

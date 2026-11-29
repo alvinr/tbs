@@ -14,7 +14,7 @@ He adds it as a preservative, which gives the sensitizer a shelf life of years, 
 contrast. He notes that it "does introduce a toxic substance into the working environment", and that it may
 be left out to satisfy safety rules, at the cost of contrast and shelf life
 ([Ware, *Cyanomicon* pp222, 226](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)). TBS-001 leaves it out.
-Adding it back is the **Alternative Process**.
+The document deacribes how the full formula cna be used, operating changes and safety required.
 
 The dichromate brings chromium(VI) into the process. The hazard basis is in [Chemistry and Toxicology](chemistry-toxicology-report.md):
 

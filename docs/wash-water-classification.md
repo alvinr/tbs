@@ -8,7 +8,7 @@ The collected wash water leaves the camera through a hauler, so it has to be cla
 disposed of. This report sets out the regulatory basis for that classification, for the baseline iron-only
 chemistry and for the optional ammonium dichromate. The [Water System Report §2](water-system-report.md)
 describes the chemistry and how the design acts on these results (DV-02 separation, the disposal route by
-chemistry). The one-time measurements that confirm them are [Sensitizer Trials](sensitizer-trials.md) T6
+chemistry). The toxicology of each compound and how it transforms is in [Chemistry and Toxicology](chemistry-toxicology-report.md). The one-time measurements that confirm them are [Sensitizer Trials](sensitizer-trials.md) T6
 and T7.
 
 ---

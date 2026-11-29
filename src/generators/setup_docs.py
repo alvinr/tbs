@@ -59,6 +59,7 @@ MD_FILES = [
     ("chemistry-shopping-list.md",       (".",           "Chem Shopping List")),
     ("sensitizer-trials.md",             (".",           "Sensitizer Trials")),
     ("wash-water-classification.md",     (".",           "Wash-Water Classification")),
+    ("chemistry-toxicology-report.md",   (".",           "Chemistry & Toxicology")),
     ("operating-manual.md",             (".",           "Operating Manual")),
     ("electrical-report.md",            (".",           "Electrical & Systems")),
     ("electrical-safety-report.md",     (".",           "Electrical Safety")),
@@ -364,6 +365,7 @@ nav:
     - "Photosensitive Materials": photosensitive-plane-options.md
     - "Sensitizer Trials": sensitizer-trials.md
     - "Wash-Water Classification": wash-water-classification.md
+    - "Chemistry & Toxicology": chemistry-toxicology-report.md
     - "Portrait Photography": portrait-photography.md
     - "Distortion Renders": distortion-renders.md
     - "Film Plane Distortion Analysis": film-plane-mechanism-analysis.md
@@ -473,6 +475,7 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Chem Shopping List](chemistry-shopping-list.md) | 50-print quantities with supplier URLs and confirmed prices |
 | [Sensitizer Trials](sensitizer-trials.md) | OPEN cyanotype coating-solution trials — coverage, concentration, dichromate; impacts the chemistry order/print count |
 | [Wash-Water Classification](wash-water-classification.md) | Regulatory basis for disposing of the wash water — iron-only baseline non-hazardous, dichromate option hazardous (D007), generator category |
+| [Chemistry & Toxicology](chemistry-toxicology-report.md) | Every process compound: how it transforms from coating to waste, its toxicology and exposure limits, and the controls each task needs |
 | [Transportation](container-transport-options.md) | Commercial hire vs. self-haul analysis |
 | [Operating Manual](operating-manual.md) | Single-operator step-by-step workflow — coating, exposure, development, cleanup |
 | [Electrical & Systems](electrical-report.md) | Power architecture, lighting, wiring diagrams |

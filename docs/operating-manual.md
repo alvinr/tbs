@@ -1,5 +1,6 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- © 2026 Alvin Richards -->
+<!-- Sync: alternative-process.md §7 reproduces Phases 0, 2, 4, 5 and the Top-Up in full with its changes merged in; when a step here changes, re-run the merge so the two stay identical. -->
 # Operating Manual — TBS-001
 
 > **Before you begin:** Read this manual end-to-end once before your first deployment. Each phase has a time estimate and a GO/NO-GO checkpoint. Do not proceed past a checkpoint unless all conditions are met.

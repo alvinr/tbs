@@ -253,87 +253,520 @@ in place:**
 
 ## 7. Procedure
 
-Follow the [Operating Manual](operating-manual.md) throughout, with the changes below at the steps named. **Replaces**
-means do this step instead of the manual's; **after** means add it after the manual's step.
+Each phase below is **complete**: it reproduces every Operating Manual step for that phase, in order, with
+the Alternative Process changes merged in, so it is followed on its own from top to bottom. A step marked
+**◆** differs from the manual or is added. Step numbers carry an **A** prefix so they are never confused
+with the manual's. Phases 1 and 3 are unchanged and are followed from the
+[Operating Manual](operating-manual.md) as written.
 
 ### 7.1 Before the first Alternative Process print (once)
 
-- [ ] AP.1 — Complete trials A1 and A2 (§8).
-- [ ] AP.2 — Put the spray-mist control in place: objective air data or respiratory protection (§6.3).
-- [ ] AP.3 — Obtain an EPA ID number (§4.3).
-- [ ] AP.4 — Contract a licensed hazardous-waste transporter.
-- [ ] AP.5 — Give it the waste profile (§4.4).
-- [ ] AP.6 — Buy the dichromate and the added protection in §9.
-- [ ] AP.7 — Set aside a sealed, labeled store for the dichromate, away from combustibles (§6.5).
+- [ ] P.1 — Complete trials A1 and A2 (§8).
+- [ ] P.2 — Put the spray-mist control in place: objective air data or respiratory protection (§6.3).
+- [ ] P.3 — Obtain an EPA ID number (§4.3).
+- [ ] P.4 — Contract a licensed hazardous-waste transporter.
+- [ ] P.5 — Give it the waste profile (§4.4).
+- [ ] P.6 — Buy the dichromate and the added protection in §9.
+- [ ] P.7 — Set aside a sealed, labeled store for the dichromate, away from combustibles (§6.5).
 
-### 7.2 Phase 0 — Stock solution (once per batch)
+### 7.2 Phase 0 — Pre-Departure
 
-- [ ] AP.8 — Put on gloves, goggles, face shield and chemical-resistant clothing (§6.2).
-- [ ] AP.9 — At the ventilated weighing station, weigh 20 g of ammonium dichromate per 100 ml of stock.
-- [ ] AP.10 — Dissolve it in distilled water.
-- [ ] AP.11 — Make it up to the final volume (20% w/v).
-- [ ] AP.12 — Bottle it and label it **AMMONIUM DICHROMATE 20% — CARCINOGEN — OXIDIZER**.
-- [ ] AP.13 — Wet-wipe the scale and bench.
-- [ ] AP.14 — Seal the wipes and gloves in a bag (§6.6).
+**Time: ~2 hours. Complete the day before or morning of shoot day at your workshop/home.**
+**Lighting: normal white light throughout this phase.**
 
-### 7.3 Phase 0 — Part A (Operating Manual §0.2)
+#### A0.1 Water System
+Valve and pump tags are on the panel labels; the layout is in the [Plumbing Report](plumbing-report.md).
 
-- [ ] AP.15 — **Before 0.2.2:** put on gloves, goggles and face shield.
-- [ ] AP.16 — **After 0.2.4:** measure <!-- BEGIN fact:dichromate_stock_ml_lo -->11<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->44<!-- END fact:dichromate_stock_ml_hi --> ml of stock per print (the A1 dose).
-- [ ] AP.17 — Add it to the warm Part A jug.
-- [ ] AP.18 — Stir until dissolved.
-- [ ] AP.19 — **Replaces 0.2.7:** label the bottle **PART A — FERRIC AMMONIUM OXALATE + DICHROMATE — CARCINOGEN**.
-- [ ] AP.20 — **After 0.2.7:** store it per §6.5.
-- [ ] AP.21 — **After 0.4.17:** pack goggles, face shield, chemical-resistant clothing, spare gloves, an eyewash bottle, sealable waste bags and the spray-mist control (AP.2).
+**Starting positions (before filling)**
 
-Part B (§0.3) is unchanged.
+- [ ] A0.1.1 — Check the **master pump switch** (Electrical Panel) is OFF.
+- [ ] A0.1.2 — Check drain-pump switches **S-05** and **S-03** (near-upper side board) are OFF.
+- [ ] A0.1.3 — Open the IBC-3 draw valve **BV-14**, on the near support board in the corridor.
+- [ ] A0.1.4 — Close **BV-15** (IBC-4 draw, at the corridor mouth, beside BV-07); it opens only to pump out Waste (ATU.17).
+- [ ] A0.1.5 — Close the Blue fill valves **BV-16** (IBC-1) and **BV-17** (IBC-2), on the Blue valve station at the corridor front.
+- [ ] A0.1.6 — Close the Blue draw valves **BV-12** (IBC-1) and **BV-13** (IBC-2), on the Blue valve station.
+- [ ] A0.1.7 — Close **BV-01** and **BV-03** (pump suctions).
+- [ ] A0.1.8 — Close **BV-02** and **BV-07** (drain-pump suctions).
+- [ ] A0.1.9 — Close **BV-04** (TAP-01).
+- [ ] A0.1.10 — Close **BV-06** (spray off).
+- [ ] A0.1.11 — Check the X3 and X4 **dust caps** are on.
+- [ ] A0.1.12 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
 
-### 7.4 Phase 2 — Mixing and coating (Operating Manual §2.4–2.5)
+**Fill — before the container is lifted**
 
-- [ ] AP.22 — **Replaces 2.4.1:** put on gloves, goggles, face shield and chemical-resistant clothing.
-- [ ] AP.23 — **After 2.5.8:** wet-wipe any drips on the chemistry prep shelf and walkway.
-- [ ] AP.24 — Seal the wipes in a waste bag.
+- [ ] A0.1.13 — Remove the X1 **dust cap**.
+- [ ] A0.1.14 — Connect the **supply hose** to X1.
+- [ ] A0.1.15 — Open **BV-16** (IBC-1 fill).
+- [ ] A0.1.16 — Fill IBC-1 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L on the tote scale.
+- [ ] A0.1.17 — Close **BV-16**.
+- [ ] A0.1.18 — Open **BV-17** (IBC-2 fill).
+- [ ] A0.1.19 — Fill IBC-2 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L (<!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L, <!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal in all).
+- [ ] A0.1.20 — Close **BV-17**.
+- [ ] A0.1.21 — Disconnect the **hose**.
+- [ ] A0.1.22 — Re-cap X1.
 
-### 7.5 Phase 4 — Development (Operating Manual §4.1–4.3)
+**Operating positions**
 
-- [ ] AP.25 — **Replaces 4.1.3:** put on gloves and goggles (the unwashed print carries chromium(VI)).
-- [ ] AP.26 — **Replaces 4.2.4:** set **3W-DV-02** to **Waste**.
-- [ ] AP.27 — **Before 4.2.6:** put the spray-mist control in place (AP.2).
-- [ ] AP.28 — **Replaces 4.2.13:** set **3W-DV-02** back to Brown for passes 2 and 3.
-- [ ] AP.29 — **Replaces 4.3.16:** carry the muslin out wearing gloves.
-- [ ] AP.30 — **After 4.3.17:** hang it where no one will brush against it.
-- [ ] AP.31 — Once dry, label it as made with dichromate (§6.4).
+- [ ] A0.1.23 — Open **BV-12** and **BV-13** (Blue draw); both stay open so P-01 draws the two totes level.
+- [ ] A0.1.24 — Open **BV-01** (P-01 suction).
+- [ ] A0.1.25 — Open **BV-03** (P-02 suction).
+- [ ] A0.1.26 — Set **BV-05** to Blue.
+- [ ] A0.1.27 — Set **3W-DV-02** to Brown (IBC-3).
 
-The first print after a resupply (4.2.7) runs pass 1 on Blue; it still drains to Waste. In the valve matrix,
-3W-DV-02 reads **Waste** for pass 1 and Brown for passes 2 and 3.
+**Test**
 
-### 7.6 Phase 5 — Cleanup and disposal (Operating Manual §5)
+- [ ] A0.1.28 — Open **BV-06** (spray on).
+- [ ] A0.1.29 — Switch ON **P-01** (circuit C1).
+- [ ] A0.1.30 — Run the **spray bar** for 60 seconds.
+- [ ] A0.1.31 — Check the spray pattern is even across the full image-plane width.
+- [ ] A0.1.32 — Check all pipe joints for drips.
+- [ ] A0.1.33 — Tighten any weeping **fittings**.
+- [ ] A0.1.34 — Switch **P-01** OFF.
+- [ ] A0.1.35 — Close **BV-06**.
+- [ ] A0.1.36 — Check the P-04 **suction pickup** is seated in the sump well.
+- [ ] A0.1.37 — Check the P-04 **suction hose** is connected over the tray rim.
 
-- [ ] AP.32 — **After 5.1.5:** wet-wipe the roller trays, shelf and spray-bar handle.
-- [ ] AP.33 — Seal the wipes, gloves and any spent liner in a waste bag (§6.6).
-- [ ] AP.34 — Wash hands and face (§6.2).
-- [ ] AP.35 — **Replaces 5.4.2:** book the hazardous-waste transporter for IBC-4, and for IBC-3 until A2 clears it (§4.4).
-- [ ] AP.36 — **Replaces 5.4.3:** keep each manifest with the disposal record.
-- [ ] AP.37 — **After 5.4.3:** log the hazardous kilograms each month; they set the generator category (§4.3).
-- [ ] AP.38 — **Replaces TU.11:** book the hazardous-waste transporter (§4.4).
-- [ ] AP.39 — **Replaces TU.23:** sign the manifest and keep a copy.
+#### Stock solution (only when a new batch is needed)
+- [ ] S.1 — Put on gloves, goggles, face shield and chemical-resistant clothing (§6.2). ◆
+- [ ] S.2 — At the ventilated weighing station, weigh 20 g of ammonium dichromate per 100 ml of stock. ◆
+- [ ] S.3 — Dissolve it in distilled water. ◆
+- [ ] S.4 — Make it up to the final volume (20% w/v). ◆
+- [ ] S.5 — Bottle it and label it **AMMONIUM DICHROMATE 20% — CARCINOGEN — OXIDIZER**. ◆
+- [ ] S.6 — Wet-wipe the scale and bench. ◆
+- [ ] S.7 — Seal the wipes and gloves in a bag (§6.6). ◆
 
-### 7.7 Maintenance (Operating Manual §10)
+#### A0.2 Chemistry — Part A (Ferric Ammonium Oxalate)
+**Lighting: white light.**
 
-- [ ] AP.40 — **Filter replacement:** seal each spent cartridge in an impermeable bag and hold it for the hazardous-waste determination (§6.6).
-- [ ] AP.41 — **Tote clean-outs:** collect the IBC-3 and IBC-4 residue in a closed container for the same determination; chromium(III) settles there (§3).
-- [ ] AP.42 — Clean surfaces with wet methods or a HEPA vacuum only (§6.1).
+> **⚠ Recipe not yet locked.** The [Sensitizer Trials](sensitizer-trials.md) set the strength tier; use **Standard (½-Ware)** until they do.
 
-### 7.8 Returning to the iron-only design
+| Tier (per print) | Ferric ammonium oxalate (dry) | Part A water (warm) | mixed strength | For 50 prints |
+|---|---|---|---|---|
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->222<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->11.1<!-- END costing:om-amfe-kg-lean --> kg |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->334<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->16.7<!-- END costing:om-amfe-kg-standard --> kg** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->668<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->33.4<!-- END costing:om-amfe-kg-rich --> kg |
 
-- [ ] AP.43 — Set **3W-DV-02** to Waste.
-- [ ] AP.44 — Wash down the tray, spray bar, chemistry prep shelf and roller trays with hot water (§6.4).
-- [ ] AP.45 — Drain the wash-down to IBC-4 with P-04.
-- [ ] AP.46 — Replace the LDPE liner; seal the old one in a waste bag.
-- [ ] AP.47 — Replace F-01, F-02 and F-03 per AP.40.
-- [ ] AP.48 — Pump out IBC-4 and IBC-3 on the hazardous route (AP.35).
-- [ ] AP.49 — Seal any leftover stock and dichromate Part A for the transporter.
-- [ ] AP.50 — Resume the Operating Manual as written.
+- [ ] A0.2.1 — Heat the water to 50–60°C (a kettle left 2 minutes after boiling).
+- [ ] A0.2.2 — Put on gloves, goggles and face shield (§6.2). ◆
+- [ ] A0.2.3 — Weigh the ferric ammonium oxalate into a mixing jug.
+- [ ] A0.2.4 — Pour the warm water over it.
+- [ ] A0.2.5 — Stir until fully dissolved: clear pale yellow-green, not cloudy (3–5 minutes).
+- [ ] A0.2.6 — Measure <!-- BEGIN fact:dichromate_stock_ml_lo -->11<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->44<!-- END fact:dichromate_stock_ml_hi --> ml of the 20% dichromate stock per print (the A1 dose). ◆
+- [ ] A0.2.7 — Add it to the warm Part A jug. ◆
+- [ ] A0.2.8 — Stir until dissolved. ◆
+- [ ] A0.2.9 — Let it cool to room temperature.
+- [ ] A0.2.10 — Pour it into a dark bottle and seal it.
+- [ ] A0.2.11 — Label it **PART A — FERRIC AMMONIUM OXALATE + DICHROMATE — CARCINOGEN**. ◆
+- [ ] A0.2.12 — Store it sealed, away from combustibles (§6.5). ◆
+
+#### A0.3 Chemistry — Part B (Potassium Ferricyanide)
+**Lighting: white light.**
+
+| Tier (per print) | Potassium ferricyanide | Part B water |
+|---|---|---|
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->74<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->112<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->222<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
+
+- [ ] A0.3.1 — Weigh the potassium ferricyanide into a second jug.
+- [ ] A0.3.2 — Add room-temperature water.
+- [ ] A0.3.3 — Stir until fully dissolved (yellow-orange).
+- [ ] A0.3.4 — Label it **PART B — KFe**.
+
+> **Storage:** Part A and Part B keep 6–8 weeks in sealed dark bottles. Mixed together, the working sensitizer lasts 4–6 hours — mix only what the session needs.
+
+#### A0.4 Equipment Checklist
+Everything below is in the [Master Shopping List](master-shopping-list.md?system=print-tools,safety) (print-tools + safety).
+
+**Chemistry and coating**
+- [ ] A0.4.1 — Part A bottle (with dichromate), sealed and labeled ◆
+- [ ] A0.4.2 — Part B bottle, sealed and labeled
+- [ ] A0.4.3 — 3 × 2-liter graduated mixing jugs
+- [ ] A0.4.4 — Funnel and stirring rod
+- [ ] A0.4.5 — Digital scale (1 g resolution)
+- [ ] A0.4.6 — 18" foam rollers + 2 roller trays (one set per coat)
+- [ ] A0.4.7 — 4" foam brushes (edges)
+- [ ] A0.4.8 — Spray bottle (low-humidity misting, A2.3)
+- [ ] A0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
+- [ ] A0.4.10 — Light-safe bag for the muslin
+
+**Measurement**
+- [ ] A0.4.11 — Digital thermometer-hygrometer
+- [ ] A0.4.12 — pH test strips
+- [ ] A0.4.13 — Timer
+- [ ] A0.4.14 — Spirit level
+
+**PPE and safety**
+- [ ] A0.4.15 — Nitrile gloves (minimum 4 pairs)
+- [ ] A0.4.16 — UV-blocking safety glasses
+- [ ] A0.4.17 — Full-length chemical-resistant apron
+- [ ] A0.4.18 — Goggles and face shield ◆
+- [ ] A0.4.19 — Chemical-resistant clothing (Tychem) ◆
+- [ ] A0.4.20 — Spare nitrile or neoprene gloves ◆
+- [ ] A0.4.21 — Eyewash bottle ◆
+- [ ] A0.4.22 — Sealable waste bags ◆
+- [ ] A0.4.23 — The spray-mist control: air-sampling setup or supplied-air respirator (P.2) ◆
+- [ ] A0.4.24 — Red LED headlamp
+- [ ] A0.4.25 — First aid kit in place
+- [ ] A0.4.26 — ABC fire extinguisher in place
+- [ ] A0.4.27 — Drinking water and sunscreen
+
+**Repair and access**
+- [ ] A0.4.28 — Black silicone sealant
+- [ ] A0.4.29 — Gaffer tape
+- [ ] A0.4.30 — Folding step stool
+- [ ] A0.4.31 — Consumables restock: spare roller covers, brushes and gloves
+
+#### A0.5 Container Pre-Check (if accessible)
+- [ ] A0.5.1 — Check the interior for water ingress.
+- [ ] A0.5.2 — Check the image plane is free of condensation.
+- [ ] A0.5.3 — Check the door perimeter seals are intact.
+- [ ] A0.5.4 — Check the film plane moves freely at all four corners.
+- [ ] A0.5.5 — Fit the near, far and right walkway gratings onto their bracket arms.
+- [ ] A0.5.6 — Secure each **grating** with its clips.
+- [ ] A0.5.7 — Fit the **left walkway lift-out** onto its 5 floor-leg brackets.
+- [ ] A0.5.8 — Lay fresh 6-mil black **LDPE liner** over the tray, lapping 50mm over the rims.
+
+#### A0.6 Transport Booking (when the container moves)
+- [ ] A0.6.1 — Check the route against the state DOT size and weight limits ([Container Report Part 2](container-report.md)).
+- [ ] A0.6.2 — Ask the hauler to put the sealed (rear) end over or near the trailer axle(s) ([Weight Distribution Report §6.3](weight-distribution-report.md)).
+- [ ] A0.6.3 — Give the hauler the loaded haul weight, Blue full ([Transportation Options §1](container-transport-options.md)).
+- [ ] A0.6.4 — Confirm the truck is rated for it.
+- [ ] A0.6.5 — Tilt-bed only: confirm the bed tilt stays under ~25° while loading and unloading ([Transportation Options §3](container-transport-options.md)).
+
+**GO/NO-GO checkpoint:** Water system tested and IBCs filled. Part A and Part B prepared and sealed. All equipment packed. Container interior inspected (if accessible).
+
+### 7.3 Phase 1 — Site Setup
+
+Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-setup).
+
+### 7.4 Phase 2 — Loading the Image Plane
+
+**Time: ~45 minutes. Red safelight only (circuit D) — no white light, no daylight.**
+
+#### A2.1 Water Capacity — GO/NO-GO
+**Before mounting the muslin.**
+
+- [ ] A2.1.1 — Enter through the **drum**.
+- [ ] A2.1.2 — Check IBC-3 and IBC-4 each have room for one print: level at or below 940 L on the tote scale.
+- [ ] A2.1.3 — Either tote above 940 L: **NO-GO**. Pump it out (ATU.11 onward) before printing.
+- [ ] A2.1.4 — Check IBC-1 and IBC-2 each hold at least 90 L of Blue on the tote scale.
+- [ ] A2.1.5 — Either below 90 L: **NO-GO**. Top up Blue (ATU.1 onward) before printing.
+
+#### A2.2 Mounting the Muslin
+![Muslin clamp layout — top + 2 sides at 150mm centers (58 clamps); the bottom edge is left unclamped](assets/film-plane-muslin-clamp-layout.png)
+
+- [ ] A2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
+- [ ] A2.2.2 — Check the **HDPE filler strip** is seated in the frame's L channel on the three clamped edges.
+- [ ] A2.2.3 — Take out the pre-cut muslin.
+- [ ] A2.2.4 — Clamp the **top edge** first: hook each nylon spring clamp over the frame edge at <!-- BEGIN fact:clamp_spacing_mm -->150<!-- END fact:clamp_spacing_mm -->mm centers (30 clamps).
+- [ ] A2.2.5 — Clamp the **left edge** (14 clamps), pulling the fabric taut outward.
+- [ ] A2.2.6 — Clamp the **right edge** (14 clamps), pulling the fabric taut outward.
+- [ ] A2.2.7 — Tension the unclamped bottom edge downward.
+- [ ] A2.2.8 — Secure it flat against the plane so it cannot flap.
+- [ ] A2.2.9 — From 2 meters, check for wrinkles or sags under the safelight.
+
+#### A2.3 Humidity Check — GO/NO-GO
+**Before mixing.**
+
+| Humidity | Action |
+|----------|--------|
+| Below 30% (typical Palm Springs) | Mist the muslin lightly with plain water 5 min before coating |
+| 30–70% | Coat normally |
+| Above 70% | **NO-GO** — do not mix; wait for the humidity to drop (the coat may not dry, risking fog) |
+
+- [ ] A2.3.1 — Read the hygrometer.
+- [ ] A2.3.2 — Above 70%: stop. Do not mix.
+- [ ] A2.3.3 — Below 30%: mist the muslin lightly with plain water.
+
+#### A2.4 Mix the Working Sensitizer
+**At the chemistry prep shelf, under the safelight.**
+
+| For 1 print (<!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
+|------------------------|--------|
+| Part A | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
+| Part B | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
+| **Working sensitizer** | **~<!-- BEGIN fact:sensitizer_l_per_print -->2.2<!-- END fact:sensitizer_l_per_print --> L** |
+
+- [ ] A2.4.1 — Put on gloves, goggles, face shield and chemical-resistant clothing. ◆
+- [ ] A2.4.2 — Pour equal volumes of Part A and Part B (from the chemistry prep shelf) into the third jug.
+- [ ] A2.4.3 — Stir gently (it turns yellow-green).
+- [ ] A2.4.4 — Pour it into the roller tray.
+
+> **Mixed sensitizer:** work quickly; coat straight away.
+
+#### A2.5 Applying the Sensitizer
+**Aim to finish within 20 minutes.**
+
+- [ ] A2.5.1 — Keep the gloves, glasses and apron on through coating.
+- [ ] A2.5.2 — Load the **foam roller**.
+- [ ] A2.5.3 — Roll the excess off on scrap card — evenly loaded, not dripping.
+- [ ] A2.5.4 — **First coat:** roll horizontally, left to right, top to bottom, 50% overlap.
+- [ ] A2.5.5 — **Second coat, while the first is still wet:** roll vertically, top to bottom.
+- [ ] A2.5.6 — Brush the last 50mm of each edge with a foam brush.
+- [ ] A2.5.7 — Lift the **roller** out of the tray (it skins over if left in sensitizer).
+- [ ] A2.5.8 — Set the **tray** and **roller** aside for cleanup (A5.1.5) — never pour leftover sensitizer down a drain.
+- [ ] A2.5.9 — Wet-wipe any drips on the chemistry prep shelf and walkway. ◆
+- [ ] A2.5.10 — Seal the wipes in a waste bag. ◆
+
+#### A2.6 Tack-Drying
+- [ ] A2.6.1 — Check **fans A and B** are running (circuits A and B).
+- [ ] A2.6.2 — Wait **15–20 minutes** until the coat turns from glossy to matte.
+- [ ] A2.6.3 — Touch a corner with a gloved fingertip: nothing transfers.
+
+> **Do not proceed with a wet coat.**
+
+### 7.5 Phase 3 — Exposure
+
+Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-exposure).
+
+### 7.6 Phase 4 — Development
+
+**Time: ~20 minutes.**
+**Lighting: red safelight on entry; white light (Circuit F) once the first wash begins.**
+
+#### A4.1 Entering and Removing the Muslin
+- [ ] A4.1.1 — Enter through the **drum**.
+- [ ] A4.1.2 — Switch ON the **safelight** (circuit D). **Red only.**
+- [ ] A4.1.3 — Put on gloves and goggles (the unwashed print carries chromium(VI)). ◆
+- [ ] A4.1.4 — Open the **clamps** top-down, supporting the fabric as it releases.
+- [ ] A4.1.5 — Roll the **spray-bar gantry** to the **near (pinhole-wall) end** and park it.
+- [ ] A4.1.6 — Feed the muslin face-up through the **far muslin-drop slot**.
+- [ ] A4.1.7 — Draw it across the tray to the parked beam until it lies flat on the liner ([Processing Tray & Spray Bar §2.8 and §3.4](processing-tray-and-spray-bar.md)).
+
+#### A4.2 Development in Water
+- [ ] A4.2.1 — Attach the **telescoping pole** to the arm tube.
+- [ ] A4.2.2 — Check **BV-01** and **BV-03** are open.
+- [ ] A4.2.3 — Set **BV-05** to Brown.
+- [ ] A4.2.4 — Set **3W-DV-02** to **Waste** (pass 1 always drains to IBC-4). ◆
+- [ ] A4.2.5 — Open **BV-06**.
+- [ ] A4.2.6 — Put the spray-mist control in place (P.2). ◆
+- [ ] A4.2.7 — Switch ON the **master pump switch** (P-02 and P-04 run).
+- [ ] A4.2.8 — First print after a resupply (IBC-3 empty): use Blue instead — **BV-05** to Blue, run **P-01**, not P-02.
+- [ ] A4.2.9 — **Pass 1:** traverse the **spray bar** across the whole surface with the pole (~50mm/s, ~44s a pass) for **5 minutes**.
+- [ ] A4.2.10 — Switch to **white light** (Circuit F).
+- [ ] A4.2.11 — If the drain water is deep yellow, orange or green, set **3W-DV-02** to Waste.
+- [ ] A4.2.12 — **Pass 2:** set **BV-05** to Blue.
+- [ ] A4.2.13 — Switch to **P-01** (P-02 off).
+- [ ] A4.2.14 — Set **3W-DV-02** back to Brown for passes 2 and 3. ◆
+- [ ] A4.2.15 — Traverse for ~5 minutes.
+- [ ] A4.2.16 — **Pass 3:** keep **BV-05** on Blue and traverse ~5 more minutes.
+- [ ] A4.2.17 — Close **BV-06**.
+- [ ] A4.2.18 — Let **P-04** run ~30 seconds to clear the sump.
+- [ ] A4.2.19 — Switch OFF the **master pump switch**.
+
+> **Visual check after pass 2:** blue shadows against white highlights. A faint image is underexposed — finish washing and drying first (pale prints darken as they dry); if still flat, re-expose at 1.5×.
+
+**Valve matrix**
+
+**P-04 drains throughout** all three passes:
+
+| Valve / pump | Default | Pass 1 (Brown recycle) | Pass 2 (Blue) | Pass 3 (Blue final) | Stop |
+|---|---|---|---|---|---|
+| BV-01 (P-01 suction) | Open | Open | Open | Open | Open |
+| BV-03 (P-02 suction) | Open | Open | Open | Open | Open |
+| BV-05 (spray selector) | Blue | **Brown** | Blue | Blue | — |
+| BV-06 (spray on/off) | Closed | **Open** | **Open** | **Open** | **Closed** |
+| BV-04 (TAP-01 chemistry tap) | Closed | Closed | Closed | Closed | Closed |
+| BV-02 / BV-07 (P-05 / P-03 drain suctions) | Closed | Closed | Closed | Closed | Closed |
+| S-05 / S-03 (drain-pump switches) | Off | Off | Off | Off | Off |
+| 3W-DV-02 (tray drain) | Brown | **Waste** ◆ | Brown | Brown | Brown |
+| P-01 (Blue supply) | Off | Off | **On** | **On** | Off |
+| P-02 (Brown pump) | Off | **On** | Off | Off | Off |
+| P-04 (tray drain, C2) | Off | **On** | **On** | **On** | Off (after sump clear) |
+| 3W-DV-01 (filter out) | Brown buffer | Brown | Brown | Brown | Brown |
+
+**Diverter decisions**
+
+**3W-DV-02 (tray drain)**
+
+- **Waste — pass 1:** always ◆
+- **Brown:** passes 2 and 3.
+- **Waste — any time the drain water is deep yellow, orange or green** (unwashed sensitizer), after a spill, or when a failed coat washes off. Clear to pale yellow goes to Brown.
+
+**3W-DV-01 (filter output)** — draw ~50 ml at SV-01 and read the pH:
+
+- **Brown buffer (default):** pH 6–7.5 and the water looks clean.
+- **Waste:** pH above 7.5, or visibly discolored after filtering.
+
+**Correcting the Brown buffer pH** (SV-01 above pH 7.5, DV-01 on Brown):
+
+- [ ] A4.2.20 — Dissolve citric acid in a separate container (10 g per liter of water). Never add dry acid to the tote.
+- [ ] A4.2.21 — From the walkway, pull the cork from the IBC-3 dosing hole (bottle top, walkway edge), pour the solution in through a funnel tube and refit the cork.
+- [ ] A4.2.22 — Stir.
+- [ ] A4.2.23 — Retest at **SV-01**.
+- [ ] A4.2.24 — Still above pH 7.5: set **DV-01** to Waste.
+
+#### A4.3 Drying
+**White light or daylight.**
+
+- [ ] A4.3.1 — Park the **drum** in its closed position.
+- [ ] A4.3.2 — Pin its rotation.
+- [ ] A4.3.3 — Lift out the **left walkway** and the door-end near-deck section.
+- [ ] A4.3.4 — Release the **clamp bar** on each left film rail (TL + BL).
+- [ ] A4.3.5 — Lift each **rail** straight up out of its saddles.
+- [ ] A4.3.6 — Stow the **rails** clipped to the near wall.
+- [ ] A4.3.7 — Release the four **1590A13 draw latches** on each apron strip.
+- [ ] A4.3.8 — Lift each **strip** off its chamfer.
+- [ ] A4.3.9 — Stow both **strips** inside.
+- [ ] A4.3.10 — Release both **1619A74 cam latches** on the panel.
+- [ ] A4.3.11 — Swing the **panel** ~56° inboard, assisted.
+- [ ] A4.3.12 — Control its momentum at the stop.
+- [ ] A4.3.13 — Pin the top **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
+- [ ] A4.3.14 — Pin the other jaw to the top wall-anchor eye (spacer washers, cotter in).
+- [ ] A4.3.15 — Tension the top **turnbuckle**.
+- [ ] A4.3.16 — Carry the muslin out through the door opening, wearing gloves. ◆
+- [ ] A4.3.17 — Hang it to dry, horizontal if possible (poles or a rope line).
+- [ ] A4.3.18 — Hang it where no one will brush against it. ◆
+- [ ] A4.3.19 — Once dry, label it as made with dichromate (§6.4). ◆
+- [ ] A4.3.20 — Allow 20–60 minutes to dry.
+- [ ] A4.3.21 — Allow ~30 more minutes after touch-dry for the final color.
+- [ ] A4.3.22 — Before the next print, close the panel again: Operating Manual §1.3.14 to §1.3.30.
+
+### 7.7 Extended Deployment — On-Site Water Top-Up (optional)
+
+**Cargo doors stay closed.**
+
+Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints; ~<!-- BEGIN fact:prints_max_fill -->17<!-- END fact:prints_max_fill --> with the totes topped up), then repeat Phases 2–4.
+
+- [ ] ATU.1 — Remove the X1 **dust cap**.
+- [ ] ATU.2 — Connect the **bowser/tanker hose** to X1.
+- [ ] ATU.3 — Open **BV-16** (IBC-1 fill).
+- [ ] ATU.4 — Fill (controlled at the bowser) and check the IBC-1 level.
+- [ ] ATU.5 — Close **BV-16**.
+- [ ] ATU.6 — Open **BV-17** (IBC-2 fill).
+- [ ] ATU.7 — Fill and check the IBC-2 level.
+- [ ] ATU.8 — Close **BV-17**.
+- [ ] ATU.9 — Shut off at the bowser.
+- [ ] ATU.10 — Disconnect and re-cap X1.
+- [ ] ATU.11 — Book the hazardous-waste transporter (§4.4). ◆
+- [ ] ATU.12 — Put on nitrile gloves and goggles. ◆
+- [ ] ATU.13 — Remove the **dust cap** on **X3** (Brown) or **X4** (Waste).
+- [ ] ATU.14 — Connect the **hauler's hose**.
+- [ ] ATU.15 — Brown (X3): open **BV-02**.
+- [ ] ATU.16 — Waste (X4): open **BV-07**.
+- [ ] ATU.17 — Waste (X4): open **BV-15** (IBC-4 draw, at the corridor mouth, beside BV-07).
+- [ ] ATU.18 — Switch ON that pump's local switch (**S-05** or **S-03**) — one tote at a time.
+- [ ] ATU.19 — When the pump draws air (the dip tube leaves about 36 L in the tote), switch it OFF.
+- [ ] ATU.20 — Close **BV-02** / **BV-07**.
+- [ ] ATU.21 — Waste: close **BV-15**.
+- [ ] ATU.22 — Disconnect and re-cap the port.
+- [ ] ATU.23 — Sign the manifest and keep a copy. ◆
+- [ ] ATU.24 — Resume from Phase 2 (§7.4). ◆
+
+> **Before transport:** return the totes to their transport fill states — Blue drained, Waste within its return-haul limit (A5.5).
+
+### 7.8 Phase 5 — Cleanup and Close-Down
+
+**Time: ~30 minutes. White light.**
+
+#### A5.1 After Each Print
+- [ ] A5.1.1 — Put on nitrile gloves.
+- [ ] A5.1.2 — Set **3W-DV-02** to **Waste**.
+- [ ] A5.1.3 — Pour leftover working sensitizer into the tray.
+- [ ] A5.1.4 — Run **P-04** to drain it.
+- [ ] A5.1.5 — Rinse the **roller trays**, rollers and brushes in the tray right away.
+- [ ] A5.1.6 — Wet-wipe the roller trays, shelf and spray-bar handle. ◆
+- [ ] A5.1.7 — Seal the wipes, gloves and any spent liner in a waste bag (§6.6). ◆
+- [ ] A5.1.8 — Wash hands and face (§6.2). ◆
+- [ ] A5.1.9 — Park the **spray bar** at either end of its travel.
+- [ ] A5.1.10 — Detach the **telescoping pole** and stow it.
+- [ ] A5.1.11 — Check **fans A and B** are running (circuits A and B).
+- [ ] A5.1.12 — Ventilate at least **30 minutes** after development (longer when hot).
+
+#### A5.2 End of Day
+- [ ] A5.2.1 — Seal Part A and Part B in their dark bottles, away from combustibles (§6.5). ◆
+- [ ] A5.2.2 — Switch OFF the **evaporative cooler** (circuit E).
+- [ ] A5.2.3 — Switch OFF the **master pump switch** (circuit C).
+- [ ] A5.2.4 — Switch OFF the **ventilation fans** (circuits A and B).
+- [ ] A5.2.5 — Switch OFF the **safelight** (circuit D).
+- [ ] A5.2.6 — Switch OFF the **white light** (circuit F).
+- [ ] A5.2.7 — Disconnect the **solar inputs** at the MPPT controller.
+- [ ] A5.2.8 — Leave the **shore charger** connected overnight if available.
+
+#### A5.3 Securing the Container Overnight
+- [ ] A5.3.1 — Bring the exterior equipment in: do A5.5.8 to A5.5.36 (cooler, solar panels and shade canopy in; top stay on).
+- [ ] A5.3.2 — Close and latch the **cargo doors**.
+- [ ] A5.3.3 — Next session: set up again from Operating Manual §5.6.
+
+#### A5.4 Wash-Water Disposal
+Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a tote to a storm drain, soil or waterway.
+
+- [ ] A5.4.1 — Keep the **tote caps and valves** closed between pump-outs.
+- [ ] A5.4.2 — Book the licensed hazardous-waste transporter for IBC-4, and for IBC-3 until trial A2 clears it (§4.4). ◆
+- [ ] A5.4.3 — Keep a tote that has received Alternative Process water on the hazardous route until it is pumped out. ◆
+- [ ] A5.4.4 — Keep each manifest with the disposal record. ◆
+- [ ] A5.4.5 — Log the hazardous kilograms each month; they set the generator category (§4.3). ◆
+
+#### A5.5 Transport Mode Conversion (Packing Up)
+**Time: ~10 minutes. Single-person operation.**
+
+- [ ] A5.5.1 — Do the after-print and end-of-day steps (A5.1, A5.2).
+- [ ] A5.5.2 — Stow all interior items.
+- [ ] A5.5.3 — Return the **film-plane cross-slides** to datum.
+- [ ] A5.5.4 — Lock all four corners at matching depth with their cam clamps.
+- [ ] A5.5.5 — Unclamp the muslin screen and stow it rolled.
+- [ ] A5.5.6 — Knock down the **demountable brace cage**.
+- [ ] A5.5.7 — Fold up and latch the **chemistry prep shelf**.
+- [ ] A5.5.8 — Park the **drum** in its closed position.
+- [ ] A5.5.9 — Pin its rotation.
+- [ ] A5.5.10 — Release the **hose clamp** and disconnect the flex duct from the wall stub.
+- [ ] A5.5.11 — Refit the **weatherproof cap** on the stub.
+- [ ] A5.5.12 — Cap the other exterior **ventilation duct stubs**.
+- [ ] A5.5.13 — Drain the **cooler reservoir** completely.
+- [ ] A5.5.14 — Unplug and stow the **cooler's cord**.
+- [ ] A5.5.15 — Open the **Circuit-E disconnect** (Blue Sea 6006).
+- [ ] A5.5.16 — Lift out the **left walkway** and the door-end near-deck section.
+- [ ] A5.5.17 — Release the **clamp bar** on each left film rail (TL + BL).
+- [ ] A5.5.18 — Lift each **rail** straight up out of its saddles.
+- [ ] A5.5.19 — Stow the **rails** clipped to the near wall.
+- [ ] A5.5.20 — Release the four **1590A13 draw latches** on each apron strip.
+- [ ] A5.5.21 — Lift each **strip** off its chamfer.
+- [ ] A5.5.22 — Stow both **strips** strapped inside.
+- [ ] A5.5.23 — Release both **1619A74 cam latches** on the panel.
+- [ ] A5.5.24 — Swing the **panel** ~56° inboard, assisted.
+- [ ] A5.5.25 — Control its momentum at the stop.
+- [ ] A5.5.26 — Pin the top **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
+- [ ] A5.5.27 — Pin the other jaw to the top wall-anchor eye (spacer washers, cotter in).
+- [ ] A5.5.28 — Tension the top **turnbuckle**.
+- [ ] A5.5.29 — Tighten both **jam nuts** on the top turnbuckle.
+- [ ] A5.5.30 — Carry the **cooler** in (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb).
+- [ ] A5.5.31 — Set it on its ply base on the near-walkway wide section.
+- [ ] A5.5.32 — Strap it down with the 2 ratchet straps.
+- [ ] A5.5.33 — Check the anti-slide cleats.
+- [ ] A5.5.34 — Stow the **flex duct** alongside.
+- [ ] A5.5.35 — Carry the three **solar panels** in and stow them.
+- [ ] A5.5.36 — Take down the **shade canopy** and carry it in.
+- [ ] A5.5.37 — Pin the bottom **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
+- [ ] A5.5.38 — Pin the other jaw to the bottom wall-anchor eye (spacer washers, cotter in).
+- [ ] A5.5.39 — Tension the bottom **turnbuckle**.
+- [ ] A5.5.40 — Tighten both **jam nuts** on the bottom turnbuckle.
+- [ ] A5.5.41 — Close and latch the **cargo doors**.
+- [ ] A5.5.42 — Switch off all circuits except the safelight standby.
+- [ ] A5.5.43 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
+- [ ] A5.5.44 — Re-check their tension after the first 50 km.
+- [ ] A5.5.45 — Check **dust caps** are on X1, X3 and X4.
+- [ ] A5.5.46 — Check **BV-02** and **BV-07** are closed.
+- [ ] A5.5.47 — Check **S-05** and **S-03** are OFF.
+
+### 7.9 Maintenance
+
+Follow the [Operating Manual](operating-manual.md#10-maintenance) maintenance tables, with these changes:
+
+- [ ] M.1 — **Filter replacement:** seal each spent cartridge in an impermeable bag and hold it for the hazardous-waste determination (§6.6). ◆
+- [ ] M.2 — **Tote clean-outs:** collect the IBC-3 and IBC-4 residue in a closed container for the same determination; chromium(III) settles there (§3). ◆
+- [ ] M.3 — Clean surfaces with wet methods or a HEPA vacuum only (§6.1). ◆
+
+### 7.10 Returning to the iron-only design
+
+- [ ] R.1 — Set **3W-DV-02** to Waste.
+- [ ] R.2 — Wash down the tray, spray bar, chemistry prep shelf and roller trays with hot water (§6.4).
+- [ ] R.3 — Drain the wash-down to IBC-4 with P-04.
+- [ ] R.4 — Replace the LDPE liner; seal the old one in a waste bag.
+- [ ] R.5 — Replace F-01, F-02 and F-03 per M.1.
+- [ ] R.6 — Pump out IBC-4 and IBC-3 on the hazardous route (A5.4.2).
+- [ ] R.7 — Seal any leftover stock and dichromate Part A for the transporter.
+- [ ] R.8 — Resume the Operating Manual as written.
 
 Replacing the cartridges keeps chromium held on the media out of the non-hazardous route. That is a
 precaution: no source measures what the spent media release.

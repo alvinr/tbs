@@ -199,7 +199,8 @@ union nut and a 44mm handle. BV-12 to BV-17 are the 1in member of the same famil
 ([Grainger 367G78](https://www.grainger.com/product/BANJO-Manual-Two-Way-Ball-Valve-367G78), Banjo UV100FP): 89mm long,
 with a Ø66mm union nut and a 51mm handle. The union nut is wider than the riser standoff on the support boards, so
 each board-backed valve (BV-01, BV-02, BV-03, BV-07, BV-14, BV-15) sits in a through-notch in its board, and no riser
-clip lands on a valve body.
+clip lands on a valve body. Each handle is fitted so its quarter turn to closed swings toward the open side shown in
+the 3D model: turned the other way, most handles would strike a neighboring riser, clip or frame upright.
 
 **Tote outlets.** The totes are ordered with a 2" NPS male threaded bottom outlet and no factory valve. The outlets
 sit on the totes' walkway (−X) face, centered on the 1,000mm side, at Z140 — under the film plane's bottom edge (Z160),

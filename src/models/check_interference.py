@@ -13,6 +13,9 @@ group's world AABB, classifies them, and reports:
      runs meeting at a shared junction fitting (tee/cross/diverter/valve).  Uses true segment-to-
      segment distance, not AABB overlap, so parallel neighbours and Z-staggered over/unders (a clear
      gap) do NOT flag — only pipes actually crossing through each other.
+  3. VALVE CLASHES — every manual valve (BV-xx) at catalog size: body, union nut, stem, handle and the
+     hidden quarter-turn CLOSED-handle sweep, against boards, clips, frame, equipment, other valves and any
+     pipe but its own run (valve boxes from vertices, so a rotated valve isn't inflated).
 
     python3 src/models/check_interference.py          # clash audit (pipe-vs-solid + pipe-on-pipe)
 
@@ -59,9 +62,16 @@ walk = lambda { |ents, t, parent|
       has_sub  = e.entities.any? { |x| x.is_a?(Sketchup::Group) || x.is_a?(Sketchup::ComponentInstance) }
       walk.call(e.entities, t * e.transformation, parent) if has_sub
       if has_geom
-        b = e.bounds
         xs = []; ys = []; zs = []
-        (0..7).each { |i| p = t * b.corner(i); xs << p.x.to_mm; ys << p.y.to_mm; zs << p.z.to_mm }
+        if e.name.to_s =~ /\ABV-\d\d \(/
+          # valves are often rotated about their own axis: a rotated group's local bounds inflate a cylinder
+          # by up to sqrt(2), so take the AABB of the actual vertices
+          tt = t * e.transformation
+          e.entities.grep(Sketchup::Face).each { |f| f.vertices.each { |v| p = tt * v.position; xs << p.x.to_mm; ys << p.y.to_mm; zs << p.z.to_mm } }
+        else
+          b = e.bounds
+          (0..7).each { |i| p = t * b.corner(i); xs << p.x.to_mm; ys << p.y.to_mm; zs << p.z.to_mm }
+        end
         # dominant COLOR — group material, else the first face's material (both_sides helpers
         # set face material only).  Two leaves that render as one fused piece share this RGB.
         mt = e.material
@@ -922,7 +932,8 @@ def main():
         print(f"  PIPE  {na:44.44s}")
         print(f"    +  PIPE  {nb:44.44s}  corner ({pt[0]},{pt[1]},{pt[2]})  no elbow/fitting")
     plate_hits = subplate_pass(data)
-    return 1 if (hits or worst or corners or plate_hits) else 0
+    valve_hits = valves_pass(data)
+    return 1 if (hits or worst or corners or plate_hits or valve_hits) else 0
 
 
 def butt_corners(pipes, junctions, tol=1.5):
@@ -959,6 +970,49 @@ def butt_corners(pipes, junctions, tol=1.5):
                         continue
                     hits.append((gA["n"], gB["n"], tuple(round(x) for x in ea)))
     return hits
+
+
+_VALVE_RE = re.compile(r"^(BV-\d\d) \(")
+# Not obstacles for a valve: annotation/context, the totes (their AABB is the whole cage), and the room shell.
+_VALVE_SKIP = ("label", "context", "scale", "person", "depth ref", "ghost", "ibc ", "tote", "cage", "pallet",
+               "floor", "ceiling", "end wall", "pinhole wall", "tray", "print on", "cantilever types")
+
+
+def valves_pass(data, tol=0.5):
+    """MANUAL VALVES at catalog size — body, union nut, stem, handle and the hidden quarter-turn CLOSED-handle
+    sweep ('... handle swing (closed)') — must not overlap anything: boards, clips, frame, equipment, other
+    valves, or any pipe but the valve's own run (a pipe whose AABB contains the valve center).  The main pass
+    treats valves, clips and ply as non-obstacles, so without this a real-size valve can sit inside a board."""
+    parts = [g for g in data if _VALVE_RE.match(g["n"])]
+    ctr = {}
+    for g in parts:
+        tag = _VALVE_RE.match(g["n"]).group(1)
+        if "handle" in g["n"]:
+            continue
+        mn, mx = ctr.get(tag, (list(g["mn"]), list(g["mx"])))
+        ctr[tag] = ([min(mn[i], g["mn"][i]) for i in range(3)], [max(mx[i], g["mx"][i]) for i in range(3)])
+    ctr = {t: [(a + b) / 2 for a, b in zip(*v)] for t, v in ctr.items()}
+    others = [g for g in data if not _VALVE_RE.match(g["n"]) and not is_fastener(g["n"])
+              and not any(k in g["n"].lower() for k in _VALVE_SKIP)]
+    seen, out = set(), []
+    for V in parts:
+        tag = _VALVE_RE.match(V["n"]).group(1)
+        c = ctr.get(tag)
+        for S in others + [P for P in parts if _VALVE_RE.match(P["n"]).group(1) != tag]:
+            if c and _pt_near_box(c, S, 1.0):
+                continue                     # the valve's own run (and its stripe sleeve) passes through it
+            if not overlap(V, S, tol):
+                continue
+            k = (V["n"], S["n"])
+            if k in seen or (S["n"], V["n"]) in seen:
+                continue
+            seen.add(k)
+            out.append((V, S))
+    print(f"valve clashes (body, union nut, handle, closed-handle sweep)={len(out)}")
+    for V, S in out:
+        print(f"  VALVE {V['n']:44.44s}")
+        print(f"    x  {S['n']:44.44s} ({S['p']})")
+    return len(out)
 
 
 def subplate_pass(data, tol=1.0):

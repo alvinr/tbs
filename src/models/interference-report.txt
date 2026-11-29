@@ -1,8 +1,9 @@
-routing-sources-sha: 7f4ce77d3390
-model=water  pipes=696 solids=812  interferences=0
+routing-sources-sha: e0c9a10d097e
+model=water  pipes=701 solids=812  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
+valve clashes (body, union nut, handle, closed-handle sweep)=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
 grip-bolt orientation/grip flags: 12  (0 OPEN, 12 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)

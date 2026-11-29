@@ -569,7 +569,7 @@ C_BV = "#7A8088"                              # ball-valve body — chrome/steel
                                               # PURPLE check valves and YELLOW diverters)
 
 
-def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2", nut_end=-1):
+def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2", nut_end=-1, close_dir=1):
     """In-line MANUAL ball valve on a STRAIGHT length of pipe (never an elbow), centered on the pipe centerline
     and oriented ALONG `axis`, with a clear RED lever handle.
     size "1/2" = Grainger 803HZ1 (BV_803HZ1), "1" = Grainger 367G78 / Banjo UV100FP (BV_367G78), each at its
@@ -599,10 +599,17 @@ def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2
         lo = at({fi: -HW / 2, ui: (d["H_TOP"] - HT) if us > 0 else -d["H_TOP"], wi: -HW / 2})
         ext = [0, 0, 0]; ext[fi] = d["REACH"] + HW / 2; ext[ui] = HT; ext[wi] = HW
         p.append(draw.ruby_box(nm + " handle", *lo, *ext, color=C_HANDLE))
-        if rot_deg:                            # rotate the WHOLE valve (4 groups) about its own Z axis
+        # Quarter-turn sweep to CLOSED (handle across the pipe, toward close_dir along the third axis): a HIDDEN
+        # envelope box the interference checker tests, so the handle can always be closed.
+        sw_lo = at({fi: -HW / 2, ui: (d["H_TOP"] - HT) if us > 0 else -d["H_TOP"],
+                    wi: -HW / 2 if close_dir > 0 else -d["REACH"]})
+        sw = [0, 0, 0]; sw[fi] = d["REACH"] + HW / 2; sw[ui] = HT; sw[wi] = d["REACH"] + HW / 2
+        p.append(draw.ruby_box(nm + " handle swing (closed)", *sw_lo, *sw, color=C_HANDLE))
+        if rot_deg:                            # rotate the WHOLE valve (5 groups) about its own Z axis
             p.append(f"  _rot = Geom::Transformation.rotation([{draw.mm(px)},{draw.mm(py)},{draw.mm(pz)}], [0,0,1], {rot_deg}.degrees)")
-            p.append("  ents.grep(Sketchup::Group)[-4..-1].each { |g| g.transform!(_rot) }")
+            p.append("  ents.grep(Sketchup::Group)[-5..-1].each { |g| g.transform!(_rot) }")
             p.append("")
+        p.append("  ents.grep(Sketchup::Group)[-1].hidden = true")   # the swing envelope is a check volume, not a part
         return "\n".join(p)
     color = color or C_BV
     L, r = 44, RP + 8                          # barrel length / radius

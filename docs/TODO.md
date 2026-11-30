@@ -101,12 +101,14 @@ Spec'd 2026-11-20, priced as estimates in `parts.py`; rows are in `src/generator
 - [x] `camlock-dust-cap-2in` → McMaster 5535K44 ×3 (2026-11-30). Tether: retaining chain 2084T629 not yet costed.
 - [x] `ibc-npt-bushing` → Charlotte PVC 08200 4400 ×8, `elbow-45-100` → Charlotte PVC023091000HD ×2, `ptfe-tape` → Harvey 178523 5-pack (2026-11-30).
 - [x] water.skp draws every pipe at its true OD; 1in lines, reducers and clips sized (2026-11-30).
-- [ ] **3W-DV-01 and 3W-DV-02 are fed into a SIDE port.** The SMC 639 connects the bottom port to one side or the other, so the feed must enter the bottom port and the two outlets leave the sides. Re-plumb both diverters (and check BV-05, a selector, which is correct as drawn).
-- [ ] ½in pipe count: water.skp draws ~47.5m of 21mm line (incl. the HDPE trunk) against `pvc-half` 8 sticks (~24m) — recount from the model.
-- [ ] ½in elbows are drawn with a 21mm bend; the real Sch40 ½in elbow is 12.7mm center to socket bottom (Charlotte G). Switch the ½in runs to the real size (moves many legs — a separate pass).
+- [x] **3W-DV-01 and 3W-DV-02 are fed into a SIDE port.** The SMC 639 connects the bottom port to one side or the other, so the feed must enter the bottom port and the two outlets leave the sides. Re-plumb both diverters (and check BV-05, a selector, which is correct as drawn). — done 2026-11-30.
+- [x] ½in pipe count: water.skp draws ~47.5m of 21mm line (incl. the HDPE trunk) against `pvc-half` 8 sticks (~24m) — recount from the model. — done 2026-11-30.
+- [x] ½in elbows are drawn with a 21mm bend; the real Sch40 ½in elbow is 12.7mm center to socket bottom (Charlotte G). Switch the ½in runs to the real size (moves many legs — a separate pass). — done 2026-11-30.
 - [ ] `PUMP_PIPE_OD` is 21; true ½in Sch40 OD is 21.3. Change it in the held cascade (it feeds every model).
-- [ ] Two far-board riser clips at X4984 (P-01 → ACC-01) sit 19mm off their pipe (pre-existing).
+- [x] Two far-board riser clips at X4984 (P-01 → ACC-01) sit 19mm off their pipe (pre-existing). — done 2026-11-30.
 - [x] Pipe clips sized per pipe and firmed (McMaster 3225T27 / 3225T34 / 3225T251), 2026-11-30.
+- [ ] Clamp drawings (3225T27, 3225T34, 3225T251) into eng-specs, then draw the clips at their real size.
+- [ ] Tray-sump suction hose (HYDROMAXX 6213100025) is drawn at 21mm; get its OD from a spec sheet and draw it true size.
 - [x] `check-valve-half` — CV-2 / CV-3: SMC Series 685 (US Plastic 22210, $11.07 ea; 2026-11-29; CV-1 → McMaster 4721K15 $81.62).
 - [x] SMC valves modeled at drawing size in water.skp; the clash check covers diverters and check valves (2026-11-29).
 - [x] 3W-DV-01 → the ½in SMC 639 on reducing bushings (2026-11-29).

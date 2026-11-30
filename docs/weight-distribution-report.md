@@ -162,9 +162,9 @@ that heavier load stays well within transport limits:
 | Loaded Transport | Gross mass | Z_cg | Static tip threshold |
 |------------------|-----------:|-----:|---------------------:|
 | Standard Blue fill (1,800L) | <!-- BEGIN weight:wt-fill-std-total -->5,352<!-- END weight:wt-fill-std-total --> kg | <!-- BEGIN weight:wt-fill-std-z -->1,333<!-- END weight:wt-fill-std-z -->mm | <!-- BEGIN weight:wt-fill-std-tip -->41.5<!-- END weight:wt-fill-std-tip -->° |
-| **Max Blue fill (1,900L)** | **<!-- BEGIN weight:wt-fill-max-total -->5,452<!-- END weight:wt-fill-max-total --> kg** | **<!-- BEGIN weight:wt-fill-max-z -->1,349<!-- END weight:wt-fill-max-z -->mm** | **<!-- BEGIN weight:wt-fill-max-tip -->41.2<!-- END weight:wt-fill-max-tip -->°** |
+| **Max Blue fill (1,900L)** | **<!-- BEGIN weight:wt-fill-max-total -->5,452<!-- END weight:wt-fill-max-total --> kg** | **<!-- BEGIN weight:wt-fill-max-z -->1,350<!-- END weight:wt-fill-max-z -->mm** | **<!-- BEGIN weight:wt-fill-max-tip -->41.2<!-- END weight:wt-fill-max-tip -->°** |
 
-The extra ~100 kg sits in the top tier, raising the worst-case vertical CG only <!-- BEGIN weight:wt-fill-dz -->16<!-- END weight:wt-fill-dz -->mm and lowering
+The extra ~100 kg sits in the top tier, raising the worst-case vertical CG only <!-- BEGIN weight:wt-fill-dz -->17<!-- END weight:wt-fill-dz -->mm and lowering
 the static sideways tip threshold to <!-- BEGIN weight:wt-fill-max-tip -->41.2<!-- END weight:wt-fill-max-tip -->° — still far above any rollover concern. Gross
 weight stays far inside the <!-- BEGIN weight:wt-gross-kg -->30,480<!-- END weight:wt-gross-kg --> kg maximum gross. The
 optional max-Blue-fill top-up is therefore transport-validated.

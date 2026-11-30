@@ -422,6 +422,7 @@ CTR_Y  = (YD_NEAR + YD_FAR) / 2          # 1181 — corridor center
 RP     = ov.PUMP_PIPE_OD / 2            # 1/2" pipe radius
 RP1    = PVC40_OD["1"] / 2               # 1" pipe radius (true OD)
 EL1    = PVC40_EL90_G["1"]               # 1" elbow: center to socket bottom
+EL_H   = PVC40_EL90_G["1/2"]             # 1/2" elbow: center to socket bottom
 TEE_BR, TEE_CR, TEE_BL = RP + 5, RP + 9, 36   # tee(): body radius, socket-cuff radius, branch reach
 # CLIP STANDOFF RULE: every pipe P-clip sits on a ply-offcut block and the pipe's surface stands at
 # least CLIP_SHIM (one 18mm ply thickness) off its backing face, so in-line fittings / check valves /
@@ -442,7 +443,7 @@ PVB_R, PVB_H, PCAP_H = 50, 180, 30       # vertical body radius / height, head/c
 PORT_REACH = PUMP_YD_SPAN / 2            # 63.5 — center → port tip (Shurflo 2088-554-144: 5.00in/127mm across the
                                          #   1/2in-14 NPSM male ports) → a 13.5mm port stub off the Ø100 body
 PORT_ADAPTER_L = 16.5                    # 1/2in FNPT×slip adapter threaded onto each port; the turn elbow seats on it
-PXC     = FACE_X - 120                    # 4984 — pump body center X (upright, in front of the panel)
+PXC     = FACE_X - 120                    # pump body center X (upright, in front of the panel)
 BV_FWD_X = 4770                           # BV-02/BV-07 forward-loop riser X — pulled toward the walkway edge (near the front post inner face 4704.8) for operator reach (#29)
 Z_ACC0  = 1780                            # ACC-01 BOTTOM — raised clear of the pipe runs below it
 MERGE4  = (ov.IBC_COL_X + 730, SPINE_RISER_YD, ov.IBC_PALLET_H + ov.IBC_H_1000 - 106)  # (5404,1177.5,1230)
@@ -458,8 +459,7 @@ WASTE_ENTRY_Z = STACK_IN_Z   # IBC-4 inflow corridor crossing (the spine hole fo
 MERGE_CV_DZ = 150      # CV-2 / CV-3 sit on each inbound waste riser this far below the merge tee —
                        # each leg is one-way into the tee, so one leg can't back-feed the other and the
                        # IBC-4 riser column can't drain back through DV-01 into the filter train.
-DV01_WASTE_YD = SPINE_RISER_YD - 42   # DV-01 waste lane across the corridor — 42mm −Yd of the riser plane (room for the
-                                     # branch port's 4880K61 + elbow) so it
+DV01_WASTE_YD = SPINE_RISER_YD - 30   # DV-01 waste lane across the corridor — 30mm −Yd of the riser plane so it
                                      # passes in FRONT of the DV-02 waste riser, then jogs onto the merge riser
 WASTE_PANEL_Z = 90     # DV-02 waste leg's rear-panel crossing Z (hops over the frame's rear ring-rail) — the
                        # pipe (pinhole kit) AND its rear-panel clearance hole read this one value.
@@ -780,7 +780,7 @@ def _side_entry(p, nm, approach, x, yface, z, into, col, drop=-150, check=True):
     (unless `check=False` — e.g. when a single shared check sits upstream of a fill tee)."""
     af  = yface - into * 120                # approach turn, 120mm before the flange
     yin = yface + into * 150                # 150mm penetration into the tote
-    p.append(draw.ruby_pipe_run(nm + " entry", list(approach) + [(x, yin, z), (x, yin, z + drop)], RP, color=col))
+    p.append(pvc_run(nm + " entry", list(approach) + [(x, yin, z), (x, yin, z + drop)], RP, color=col))
     p.append(draw.ruby_cylinder(nm + " flange", x, yface - into * 8, z, 36, 16, color=draw.C_STEEL, axis="y"))
     # flexible jumper — a corrugated section ON the corridor-side approach segment, co-linear
     # with the rigid pipe leaving the flange and CAPPED inside it so it never overshoots the
@@ -805,7 +805,7 @@ def _cap_inflow(p, nm, yd, approach, col, step_up=None):
     if step_up:
         p.append(reduced_run(nm, wp, col, *step_up))
     else:
-        p.append(draw.ruby_pipe_run(nm, wp, RP1, color=col, elbow_r=EL1))
+        p.append(pvc_run(nm, wp, RP1, color=col, elbow_r=EL1))
     p.append(draw.ruby_cylinder(nm + " cap inflow bushing (2in MNPT x 1in FNPT)", cx, cy, ctop, IBC_CAP_PORT_D / 2,
                                 CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
     _flex_jumper(p, nm, (cx, yr, STACK_IN_Z), (x, yr, STACK_IN_Z), col, start=2 * RP1 + 6)
@@ -826,6 +826,14 @@ def male_adapter(nm, tip, u, color=None):
     mouth = list(tip); mouth[k] += sd * (d["L"] - d["THR_ENG"])
     pe = list(mouth); pe[k] -= sd * d["SOCK_DEPTH"]
     return "\n".join(out), tuple(mouth), tuple(pe)
+
+
+def pvc_run(name, waypoints, r, color=None, elbow_r=None, **k):
+    """A PVC run with its Sch40 socket elbows at their real size (PVC40_EL90_G) for a 1/2in or 1in line; HDPE and
+    other lines keep the default bend."""
+    if elbow_r is None and "HDPE" not in name:
+        elbow_r = {RP: EL_H, RP1: EL1}.get(r)
+    return draw.ruby_pipe_run(name, waypoints, r, color=color, elbow_r=elbow_r, **k)
 
 
 def reducer(nm, mouth, u, color=None):
@@ -856,8 +864,8 @@ def reduced_run(nm, wp, col, k, d):
         raise ValueError(f"{nm}: leg {k} is {ln:.0f}mm — too short for the 4880K001 reducer {d}mm from its end")
     m = tuple(b[i] - u[i] * (d + L) for i in range(3))
     rb, ph, p1 = reducer(nm, m, u)
-    return "\n".join([draw.ruby_pipe_run(nm, list(wp[:k + 1]) + [ph], RP, color=col), rb,
-                      draw.ruby_pipe_run(nm + " (1in)", [p1] + list(wp[k + 1:]), RP1, color=col, elbow_r=EL1)])
+    return "\n".join([pvc_run(nm, list(wp[:k + 1]) + [ph], RP, color=col), rb,
+                      pvc_run(nm + " (1in)", [p1] + list(wp[k + 1:]), RP1, color=col, elbow_r=EL1)])
 
 
 # Pumps in a SINGLE vertical column (like the filter row) at (PXC, CTR_Y); IN −Yd / OUT +Yd.
@@ -1021,8 +1029,8 @@ def port_jumper(p, nm, wps):
             return
 DV01_CX = 4775                                 # 3W-DV-01 center X (pinhole module places it)
 DV01_RECYCLE_X = DV01_CX + DV_SMC639["RUN_L"] / 2 + MA_4880K61["L"] - MA_4880K61["THR_ENG"] + 2 * RP + 1   # recycle riser: its elbow clears the +X port's male adapter
-SB_FAR_RISERS_X  = (DV01_RECYCLE_X, 4900, 4984)   # DV-01 recycle · P-02 discharge · P-01→ACC-01
-RISER_Z_SPAN = {4984: (ACC_PZ, PSTACK["P-01"] + PVB_H - 18)}   # P-01→ACC-01 riser runs DOWN from the P-01 OUT to ACC-01 IN
+SB_FAR_RISERS_X  = (DV01_RECYCLE_X, 4900, PXC)   # DV-01 recycle · P-02 discharge · P-01→ACC-01 (rises at the pump column X)
+RISER_Z_SPAN = {PXC: (ACC_PZ, PSTACK["P-01"] + PVB_H - 18)}   # P-01→ACC-01 riser runs DOWN from the P-01 OUT to ACC-01 IN
 #   index 0 is the DV-01 recycle riser (DV01_RECYCLE_X)
 SB_NEAR_RISERS_X = (IBC3_TEE[0], 5070)        # P-02 suction · P-05 inlet
 SB_FAR_CLAMP_Z   = (480, 740, 960)            # 3 clamp rows (far) — 3rd added on the raised board section for more riser support
@@ -1202,7 +1210,7 @@ def equipment(sump_on_skid=False, boards=("far", "near", "near-upper", "far-uppe
         sv_x = PXC - 95
         sv_y = POY + 50                        # the discharge riser's Yd lane (1311) at this height
         p.append(tee("SV-02 tap tee", PXC, sv_y, SV_Z + 25, run="z", branch="x-"))
-        p.append(draw.ruby_pipe_run("SV-02 tap", [(PXC, sv_y, SV_Z + 25), (sv_x + 25, sv_y, SV_Z + 25)], RP, color=draw.C_VALVE))
+        p.append(pvc_run("SV-02 tap", [(PXC, sv_y, SV_Z + 25), (sv_x + 25, sv_y, SV_Z + 25)], RP, color=draw.C_VALVE))
         p.append(sample_valve("SV-02 sample valve", sv_x, sv_y, SV_Z, h=60))
         # 3W-DV-02 — Stage-A diverter above the stack (input underside; run to Brown −Yd / Waste +Yd)
         p.append(diverter("3W-DV-02", DV02X, CTR_Y, DV_Z, run="y", branch="z-", handle="x-", color=draw.C_VALVE))
@@ -1242,12 +1250,12 @@ def plumbing(part="all", sump_on_skid=False):
     byte-identical to the original (the sump line was the first thing emitted, so it stays first)."""
     p = []
     sump = []
-    def pipe(nm, wp, col, r=RP): p.append(draw.ruby_pipe_run(nm, wp, r, color=col, elbow_r=EL1 if r == RP1 else None))
+    def pipe(nm, wp, col, r=RP): p.append(pvc_run(nm, wp, r, color=col, ))
     # gpipe / spipe: GUARDED builders — no-op when the tray-sump chain is relocated to the skid.
     def gpipe(nm, wp, col):
-        if not sump_on_skid: p.append(draw.ruby_pipe_run(nm, wp, RP, color=col))
+        if not sump_on_skid: p.append(pvc_run(nm, wp, RP, color=col))
     def spipe(nm, wp, col):
-        if not sump_on_skid: sump.append(draw.ruby_pipe_run(nm, wp, RP, color=col))
+        if not sump_on_skid: sump.append(pvc_run(nm, wp, RP, color=col))
     def pin(k):  return (PXC, PIY, _piz(k))              # IN  tip (−Yd manifold side)
     def pout(k): return (PXC, POY, _piz(k))             # OUT tip (+Yd manifold side)
     # ── #29 — braided ½" flex jumper on BOTH ports of every corridor pump (vibration isolation, 2026-08-07).
@@ -1427,7 +1435,7 @@ def drains_ports(sump_on_skid=False):
     BOTH Blue totes) and the X3/X4 drains (tote-bottom pickups → panel pumps P-05/P-03 → ports).
     The pumps themselves are on the panel (equipment())."""
     p = []
-    def pipe(nm, wp, col, r=RP): p.append(draw.ruby_pipe_run(nm, wp, r, color=col, elbow_r=EL1 if r == RP1 else None))
+    def pipe(nm, wp, col, r=RP): p.append(pvc_run(nm, wp, r, color=col, ))
     ew = ov.C_LEN                                        # 5893 — end wall
 
     # ── X1 FILL → both Blue top caps through the corridor-front valve station.  Camlock → CV-1 along the spine
@@ -1487,7 +1495,7 @@ def drains_ports(sump_on_skid=False):
         #    feeds BOTH P-05 (drain) and P-02 (wall filter loop) — a single tote penetration. ──
         tx3, ty3, tz3 = BROWN_TAP
         yin3 = YD_NEAR - 150                                  # 896 — penetration into the Brown tote
-        p.append(draw.ruby_pipe_run("IBC-3 (Brown) bottom tap (shared P-02/P-05)",
+        p.append(pvc_run("IBC-3 (Brown) bottom tap (shared P-02/P-05)",
             [(tx3, yin3, tz3 - 100), (tx3, yin3, tz3), (tx3, ty3 - 36, tz3)], RP, color=draw.C_IBC_BROWN))  # dip tube EXTENDED to tz3-100 (bottom stays z208) — into the tee's −Yd branch end
         p.append(draw.ruby_cylinder("IBC-3 (Brown) tap flange", tx3, YD_NEAR - 8, tz3, 36, 16, color=draw.C_STEEL, axis="y"))
         p.append(tee("IBC-3 (Brown) tap T", tx3, ty3, tz3, run="x", branch="y-"))   # dip on −Yd; P-02 −X / P-05 +X

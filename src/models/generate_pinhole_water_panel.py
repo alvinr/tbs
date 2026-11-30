@@ -242,7 +242,7 @@ def kit(part="all", p02_on_corridor=False):
         for tag, sd in (("in", -1), ("out", +1)):
             if nm == "F3" and tag == "out":
                 continue        # F3 OUT stub drawn separately below — it TURNS the collection elbow
-            p.append(draw.ruby_pipe_run(f"Filter {nm} {tag} port",
+            p.append(cp.pvc_run(f"Filter {nm} {tag} port",
                 [(fx + sd * (fr - 6), fcy, cap_z), (fx + sd * (fr + 30), fcy, cap_z)], rp1, color=draw.C_PIPE_FITTING))
         p.append(draw.ruby_cylinder(f"Filter {nm} PR button", fx, fcy, f_bot + BB_H, 6, 9, color=draw.C_STEEL))
 
@@ -271,17 +271,17 @@ def kit(part="all", p02_on_corridor=False):
     #   reachable from the right walkway), shifted +60mm AWAY from the pinhole wall (+Yd) — the practical
     #   max at the mouth before the front-far frame upright (Yd1266+).  The single filtered line turns in
     #   here and splits; blue + waste legs run back across the corridor (low lane, under the ACC)
-    p.append(diverter("3W-DV-01", DCX, DCY, DCZ, run="x", branch="y-", handle="z+", color=draw.C_VALVE))
+    p.append(diverter("3W-DV-01", DCX, DCY, DCZ, run="x", branch="z-", handle="y-", color=draw.C_VALVE))   # filtered line up into the BOTTOM (inlet) port; recycle +X, waste −X
     # each FNPT port takes a 4880K61 male adapter (the filtered line is already 1/2in here — it steps down after SV-01)
     _dv = cp.DV_SMC639
-    ma_in, ma_in_mouth, dv_in_pe = cp.male_adapter("3W-DV-01 inlet male adapter", (DCX - _dv["RUN_L"] / 2, DCY, DCZ), (-1, 0, 0))
+    ma_in, ma_in_mouth, dv_in_pe = cp.male_adapter("3W-DV-01 inlet male adapter", (DCX, DCY, DCZ - _dv["BR_L"]), (0, 0, -1))
     ma_rc, ma_rc_mouth, dv_rc_pe = cp.male_adapter("3W-DV-01 recycle male adapter", (DCX + _dv["RUN_L"] / 2, DCY, DCZ), (1, 0, 0))
-    ma_ws, ma_ws_mouth, dv_ws_pe = cp.male_adapter("3W-DV-01 waste male adapter", (DCX, DCY - _dv["BR_L"], DCZ), (0, -1, 0))
+    ma_ws, ma_ws_mouth, dv_ws_pe = cp.male_adapter("3W-DV-01 waste male adapter", (DCX - _dv["RUN_L"] / 2, DCY, DCZ), (-1, 0, 0))
     p += [ma_in, ma_rc, ma_ws]
-    dv_rise_x = DCX - 100                                      # the rise clears the inlet male adapter's socket by its elbow
+
 
     # ── PLUMBING ──
-    def pipe(nm, wp, col, r=rp): p.append(draw.ruby_pipe_run(nm, wp, r, color=col, elbow_r=cp.EL1 if r == rp1 else None))
+    def pipe(nm, wp, col, r=rp): p.append(cp.pvc_run(nm, wp, r, color=col, ))
     # 1. IBC-3 (Brown) suction → P-02 inlet, drawn FROM the shared bottom tap (cp.BROWN_TAP — a
     #    T also feeding P-05, so IBC-3 has ONE bottom penetration).  Down to the floor, along the
     #    wall base (Yd80, clear of the grey DV-01 waste drop at yW=35), up to P-02's +Yd IN port.
@@ -294,11 +294,11 @@ def kit(part="all", p02_on_corridor=False):
     brown_pre = ([(tx - 30, ty, tz), (4720, ty, tz), (4720, ty, cp.RIBBON_Z)]       # tap → −X → to the FLUSH ribbon Z (no dip)
                  + cp.ribbon_run(0, (4720, ov.RWK_RIBBON_NOTCH_YDS[0], cp.RIBBON_Z), (2960, 55, 25), up_yd=cp.RIBBON_YD_DOWN))  # FLUSH entry: straight through the NOTCHED beam (lane-0 Yd); crest at the SHARED line-1 Yd
     brown_rise_wps = [(2960, 55, p2_in[2]), (2960, p2cy, p2_in[2]), p2_in]         # rise to P-02 IN
-    brown_full_pipe = draw.ruby_pipe_run("IBC-3 (Brown) tap -> P-02 inlet", brown_pre + brown_rise_wps, rp, color=draw.C_IBC_BROWN)
+    brown_full_pipe = cp.pvc_run("IBC-3 (Brown) tap -> P-02 inlet", brown_pre + brown_rise_wps, rp, color=draw.C_IBC_BROWN)
     if not p02_on_corridor:                                      # this wall suction is replaced by a corridor IBC-3→P-02 run
         p.append(brown_full_pipe)
-    brown_ribbon_pipe = draw.ruby_pipe_run("IBC-3 (Brown) tap -> ribbon (under-grate, to P-02)", brown_pre, rp, color=draw.C_IBC_BROWN)
-    brown_rise_pipe = draw.ruby_pipe_run("Brown ribbon -> P-02 inlet (rise)", [brown_pre[-1]] + brown_rise_wps, rp, color=draw.C_IBC_BROWN)
+    brown_ribbon_pipe = cp.pvc_run("IBC-3 (Brown) tap -> ribbon (under-grate, to P-02)", brown_pre, rp, color=draw.C_IBC_BROWN)
+    brown_rise_pipe = cp.pvc_run("Brown ribbon -> P-02 inlet (rise)", [brown_pre[-1]] + brown_rise_wps, rp, color=draw.C_IBC_BROWN)
     # ^ OFF the tee's −X end; descent OFFSET from the blue trunk (Yd1170 not 1150); −Yd at z25 OVER the
     #   corridor foot-plate, then step DOWN to z10 (2 elbows) to pass UNDER the blue trunk; strip z10 to P-02.
     #   At x2960 the riser is nudged back to Yd43 (off the strip's Yd56) so it clears the Yd69 supply trunk
@@ -319,8 +319,8 @@ def kit(part="all", p02_on_corridor=False):
     #    grey extension's end (endpoints get no fitting, so f_out must be an interior vertex).
     yW1 = yW + rp1 - rp        # the 1in filtered line's wall lane: one clip block off the ply at its own radius
     f3_hand = (f_out("F3")[0], yW1 + 25, tie)           # handoff on the -Y exit leg, leaving both elbows (port turn + wall turn) a full leg
-    p.append(draw.ruby_pipe_run("Filter F3 out port",
-             [(FX["F3"] + (fr - 6), fcy, tie), f_out("F3"), f3_hand], rp1, color=draw.C_PIPE_FITTING, elbow_r=cp.EL1))
+    p.append(cp.pvc_run("Filter F3 out port",
+             [(FX["F3"] + (fr - 6), fcy, tie), f_out("F3"), f3_hand], rp1, color=draw.C_PIPE_FITTING))
     # F3 -> SV-01: drop down the wall, then dog-leg IN through SV-01's −X face — the filtered line runs
     # HORIZONTALLY through the valve body (in-line, matching SV-02), box over the through-segment.
     pipe("F3 -> SV-01 (wall-mounted drop)",
@@ -348,9 +348,8 @@ def kit(part="all", p02_on_corridor=False):
           (svx + 50, sv_y, svz),                                               # +X out (dog-leg)
           (blane, sv_y, svz),                                                  # +X at Z1010 OVER the inner beam to the lane X (over the walkway, not under)
           (blane, DROP_YD, svz)]                                                     # −Yd to the ribbon near-rim Yd (still Z1010) — top of the drop
-         + cp.ribbon_run(3, (dv_rise_x, DCY, cp.RIBBON_Z), (blane, DROP_YD, svz), up_yd=cp.RIBBON_YD_DOWN)[::-1][1:]  # FLUSH entry on the corridor end (no dip) + under-walkway ribbon (lane 3)
-         + [(dv_rise_x, DCY, DCZ),                                                      # rise −X of the port to the IN-port height
-            dv_in_pe])[::-1]                                                            # +X 90° turn into the inlet male adapter's socket
+         + cp.ribbon_run(3, (DCX, DCY, cp.RIBBON_Z), (blane, DROP_YD, svz), up_yd=cp.RIBBON_YD_DOWN)[::-1][1:]  # FLUSH entry on the corridor end (no dip) + under-walkway ribbon (lane 3)
+         + [dv_in_pe])[::-1]                                                            # rise straight up into the bottom-port male adapter
     # 1in out of SV-01's adapter, stepping down to 1/2in right after it: the under-walkway ribbon and DV-01 stay 1/2in
     p.append(cp.reduced_run("SV-01 -> DV-01 (single filtered line)", _sv_dv, draw.C_IBC_BROWN, len(_sv_dv) - 3, 2))
     # 5. DV-01 RECYCLE (run+, +X) → IBC-3 BUFFER tote — the recycle loop's buffer; P-02 pulls from IBC-3.
@@ -370,8 +369,9 @@ def kit(part="all", p02_on_corridor=False):
     # 6. DV-01 WASTE (branch, z+) → the shared IBC-4 merge tee's z− branch (DV-02's waste also lands here,
     #    on the tee run, so the two legs make ONE tote entry).
     mx, my, mz = cp.MERGE4
-    waste_pipe = draw.ruby_pipe_run("DV-01 -> IBC-4 merge",
-         [dv_ws_pe, (DCX, cp.DV01_WASTE_YD, DCZ),       # SHORT −Yd exit out of the branch male adapter → 90° elbow
+    waste_pipe = cp.pvc_run("DV-01 -> IBC-4 merge",
+         [dv_ws_pe, (ma_ws_mouth[0] - cp.EL_H - 2, DCY, DCZ),   # −X out of the waste port's male adapter
+          (ma_ws_mouth[0] - cp.EL_H - 2, cp.DV01_WASTE_YD, DCZ),  # −Yd to the waste lane
           (mx, cp.DV01_WASTE_YD, DCZ),                                            # +X across the corridor at Yd1165 — SHIFTED +Yd (toward the
           #   film plane, was 1147) to open a lane for the blue supply trunk; still clears the brown P-02 riser below and
           #   the blue recycle elbow above (−Yd edge 1185)
@@ -412,11 +412,11 @@ def tap01_supply():
     # z60) rises to FLUSH in the tray-edge slot, crosses the notched outer beam, runs −Yd along the ribbon to
     # the outside-rim strip, where the wall trunk continues.  (Moved from lane 2 → lane 1: the middle two lanes
     # swapped so the blue TAP-01 trunk and the brown tray-sump alternate, and the blue/brown no longer cross.)
-    p.append(draw.ruby_pipe_run("Blue trunk: corridor -> ribbon -> outside-rim strip",
+    p.append(cp.pvc_run("Blue trunk: corridor -> ribbon -> outside-rim strip",
         [(cp.BLUE_TRUNK_HANDOFF_X, cp.GAP_CORR_Y, cp.BLUE_TRUNK_HANDOFF_Z)] +   # picks up the corridor trunk's drop so the corner gets its elbow
         cp.ribbon_run(1, (cp.BLUE_TRUNK_HANDOFF_X, cp.GAP_CORR_Y, cp.RIBBON_Z), (cp.BLUE_TRUNK_LANE_X, yd, fz), up_yd=cp.RIBBON_YD_DOWN, lane_x=cp.BLUE_TRUNK_LANE_X)
         + [(cp.BLUE_TRUNK_LANE_X - 50, yd, fz)], pr, color=draw.C_BLUE))   # hands off 50mm along the wall leg so the corner gets its elbow  # FLUSH entry; nudged +X toward the brown lane (lane_x) — STRAIGHT back (no U)
-    p.append(draw.ruby_pipe_run("Blue Supply Trunk (1/2in HDPE)",   # along the wall from the ribbon, elbow up into TAP-01
+    p.append(cp.pvc_run("Blue Supply Trunk (1/2in HDPE)",   # along the wall from the ribbon, elbow up into TAP-01
         [(cp.BLUE_TRUNK_LANE_X - 50, yd, fz), (ov.TAP_X, yd, fz), (ov.TAP_X, yd, fz + 50)], pr, color=draw.C_BLUE))
     # BV-05 3W SELECTOR (fresh ↔ recycled → spray bar) — relocated FORWARD (Yd) + UP (Z) onto a bracket off
     # the pinhole wall, close to the spray-bar pole-top feed (2420,633,1303) so the delivery coil is short.
@@ -425,7 +425,7 @@ def tap01_supply():
     dvt = cp.DV_REACH                          # diverter port-tip reach
     p.append(cp.diverter("3W-BV-05 (Blue/Brown selector)", b5x, b5y, b5z, run="z", branch="x+", handle="y+", color=draw.C_VALVE))
     # Fresh supply: tap the trunk, rise straight into the −Z fresh port
-    p.append(draw.ruby_pipe_run("BV-05 fresh supply (trunk -> selector)",
+    p.append(cp.pvc_run("BV-05 fresh supply (trunk -> selector)",
         [(b5x, b5y, fz),                              # tap the blue trunk (Yd69, Z41)
          (b5x, b5y, b5z - dvt)], pr, color=draw.C_BLUE))  # UP into the −Z fresh port
     # Spray delivery: BV-05 +Z selected port → BV-06 (2-way ON/OFF, WALL-MOUNTED just above the
@@ -442,7 +442,7 @@ def tap01_supply():
          (2410, 660, 440),                             # LONG service loop — droop down for slack (forward of the pinhole)
          (2420, 633, 1303)], r=7, color=draw.C_PIPE_FRESH, color2=draw.C_PIPE_RECYCLE))    # MIXED stripe — UP alongside the pole to the pole-top feed
     # TAP-01 chem branch (3/4in) up over the shelf + BV-04 isolation (overview path)
-    p.append(draw.ruby_pipe_run("TAP-01 Branch (3/4in)",
+    p.append(cp.pvc_run("TAP-01 Branch (3/4in)",
         [(ov.TAP_X, yd, fz + 50), (ov.TAP_X, yd, ov.SHELF_STOW_TOP_Z),
          (ov.TAP_X, yd + 100, ov.SHELF_STOW_TOP_Z), (ov.TAP_X, yd + 100, ov.TAP_Z)], tr, color=draw.C_BLUE))
     p.append(cp.ball_valve("BV-04 (chem tap isolation)", ov.TAP_X, yd, 1010, "z"))
@@ -741,7 +741,7 @@ def skid_row():
     cp._flex_jumper(p, "P-04 discharge jumper", _p4o, (_p4o[0] + 40, _p4o[1], _p4o[2]), draw.C_IBC_BROWN, start=2, maxlen=24)
     p.append(cp.sampling_valve("SV-02 sample valve", ov.PWP_FILTER_X2, SROW_YD, PWP_SV02_Z, run="x", outlet="-z", handle="+y"))   # IN-LINE: row line runs THROUGH the body (center Z1312 = P-04 OUT), spout straight down to the cup, lever toward the operator
     p.append(cp.diverter("3W-DV-02", ov.PWP_FILTER_X3, SROW_YD, SROW_Z0 + 162,
-                         run="x", branch="z+", handle="y+", color=draw.C_VALVE))   # IN −X (P-04) · waste +X (corridor) · feed z+ (F1); center Z1312 = P-04 OUT (straight run)
+                         run="z", branch="x-", handle="y+", color=draw.C_VALVE))   # IN −X into the BOTTOM (inlet) port · feed +Z (F1) · waste −Z (corridor); center Z1312 = P-04 OUT (straight run)
     # SV-02 + DV-02 sit proud of the ply in the filter lane — a ply-offcut MOUNTING BLOCK fills from the panel
     # face to the back of each valve body so it screws to the skid instead of hanging on its pipes.
     # (P-04 has its own integral mounting clip and surface-mounts — no block.)
@@ -778,7 +778,7 @@ def skid_plumbing(part="all"):
     sfoot = (ov.PROC_TRAY_DRAIN_X, SROW_YD, sfz)                         # (2399, 104, 3) — strainer in the well, DIRECTLY under the riser (Yd104 also clears the blue trunk at Yd69)
     riser_top_z = ov.WALKWAY_H                                          # 140 — reach the wall at the walkway deck level (the −Yd turn), then rise up the wall before turning to the panel
     wall_run_z  = ov.SUMP_SUCTION_WALL_RUN_Z                            # along-wall horizontal height — ABOVE the near-walkway cantilever wall-plates (top Z200) so neither the pipe nor its clips foul a cantilever (single-sourced; the pinhole-wall elevation reads the same constant)
-    p.append(draw.ruby_pipe_run("Tray sump -> P-04 suction",
+    p.append(cp.pvc_run("Tray sump -> P-04 suction",
         [sfoot,                                                          # strainer foot at the sump bottom
          (ov.PROC_TRAY_DRAIN_X, SROW_YD, riser_top_z),                   # RISER up through the walkway grate to 150mm above the deck (no tall wall riser)
          (ov.PROC_TRAY_DRAIN_X, SKID_CLIP_YD, riser_top_z),             # 90° TURN toward the pinhole wall (−Yd to the clip plane) at the walkway deck level
@@ -790,19 +790,19 @@ def skid_plumbing(part="all"):
     p.append(cp.sump_strainer_foot())                                  # shared single source (same part in the corridor sump)
     # ── Leg 2: P-04 OUT → (SV-02 tap) → DV-02 IN, along the row at lz ──
     p04_out = cp.pump_out(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)   # (3380,130,1312)
-    dv_in = (ov.PWP_FILTER_X3 - cp.DV_REACH, SROW_YD, lz)     # DV-02 −X run port (3943,130,1250)
+    dv_in = (ov.PWP_FILTER_X3 - cp.DV_REACH, SROW_YD, lz)     # DV-02 −X bottom (inlet) port
     # the line runs THROUGH SV-02's in-line body at X2 on a 4880K81 female adapter each side (straight, lz = P-04 OUT Z)
     sv_th = cp.SV_3525N13["L"] / 2
     fa_m, sv2_in = cp.female_adapter("SV-02 sample valve female adapter -X", (ov.PWP_FILTER_X2 - sv_th, SROW_YD, lz), "x", -1)
     fa_p, sv2_out = cp.female_adapter("SV-02 sample valve female adapter +X", (ov.PWP_FILTER_X2 + sv_th, SROW_YD, lz), "x", +1)
-    p.append("\n".join([fa_m, fa_p, draw.ruby_pipe_run("P-04 -> SV-02", [p04_out, sv2_in], rp, color=draw.C_IBC_BROWN),
-                        draw.ruby_pipe_run("SV-02 -> DV-02", [sv2_out, (dv_in[0], SROW_YD, lz)], rp, color=draw.C_IBC_BROWN)]))
+    p.append("\n".join([fa_m, fa_p, cp.pvc_run("P-04 -> SV-02", [p04_out, sv2_in], rp, color=draw.C_IBC_BROWN),
+                        cp.pvc_run("SV-02 -> DV-02", [sv2_out, (dv_in[0], SROW_YD, lz)], rp, color=draw.C_IBC_BROWN)]))
     # ── Leg 3a: DV-02 feed (z+ branch) → F1 IN — the RECYCLE leg into the filter train ──
     fr = ov.BB_OD / 2
     f1_in = (ov.PWP_FILTER_X1 - (fr + 30), ov.PWP_FILTER_YD, ov.PWP_FILTER_TOP_Z - 39)   # (3178,104,2301) — matches f_in("F1")
-    dv_feed = (ov.PWP_FILTER_X3, SROW_YD, lz + cp.DV_REACH)               # DV-02 z+ branch port (3976,104,1283)
+    dv_feed = (ov.PWP_FILTER_X3, SROW_YD, lz + cp.DV_REACH)               # DV-02 +Z side port (feed to F1)
     edge_x = 2830        # near the panel's low-X (pinhole) edge
-    p.append(draw.ruby_pipe_run("DV-02 feed -> F1 (recycle)",
+    p.append(cp.pvc_run("DV-02 feed -> F1 (recycle)",
         [dv_feed,
          (ov.PWP_FILTER_X3, ov.PWP_FILTER_YD, 1450),      # up just clear of the skid-row tops (~1360)
          (edge_x, ov.PWP_FILTER_YD, 1450),                # −X to the pinhole edge (Yd104)
@@ -818,13 +818,12 @@ def skid_plumbing(part="all"):
     wlx   = cp.RIBBON_LANE_X[2]                           # lane 2 — freed now the sump goes direct to P-04
     gapyd = ov.RWK_RIBBON_NOTCH_YDS[2]                    # 1194 — lane-2 outer-beam notch Yd (single-sourced)
     CLIPY = SKID_CLIP_YD                                  # clip plane — one block off the ply (= the F3→SV-01 filtered-line Yd)
-    dv_waste = (ov.PWP_FILTER_X3 + cp.DV_REACH, SROW_YD, lz)   # DV-02 +X waste port (4054,104,1312)
+    dv_waste = (ov.PWP_FILTER_X3, SROW_YD, lz - cp.DV_REACH)   # DV-02 −Z waste side port
     riseX = cp.MERGE4[0] - 115                            # 5289 — seat-approach X (= old DV-02→IBC-4 drop lane, −x of the tee)
-    p.append(draw.ruby_pipe_run("DV-02 waste -> IBC-4",
+    p.append(cp.pvc_run("DV-02 waste -> IBC-4",
         [dv_waste,
-         (dv_waste[0] + 36, SROW_YD, lz),                 # +X lead-out off the +X waste port
-         (dv_waste[0] + 36, SROW_YD, 1050),               # DROP to the raised panel-bottom grey lane (Z1050 — 100mm above the brown bottom run Z948)
-         (dv_waste[0] + 36, CLIPY, 1050),                 # −Yd onto the clip plane (clamped to the ply)
+         (dv_waste[0], SROW_YD, 1050),                    # straight DOWN off the −Z waste port to the raised panel-bottom grey lane (Z1050 — 100mm above the brown bottom run Z948)
+         (dv_waste[0], CLIPY, 1050),                      # −Yd onto the clip plane (clamped to the ply)
          (wlx, CLIPY, 1050),                              # +X along the ply to lane 2 (clear of the relocated SV-01 at X3976)
          (wlx, DROP_YD, 1050),                                 # +Yd clear of the RWk end beam (Yd0) before dropping
          (wlx, DROP_YD, RZ),                                   # DROP between the walkway beams into the ribbon (past the end beam, in front of the tray box)
@@ -864,13 +863,13 @@ def skid_plumbing(part="all"):
     tail  = [npt, (L0, DROP_YD, acc2_in[2]), (L0, CLIPY, acc2_in[2]),
              (acc2_in[0] + 55, CLIPY, acc2_in[2]),
              (acc2_in[0] + 55, ov.PWP_FILTER_YD, acc2_in[2]), acc2_in]
-    p.append(draw.ruby_pipe_run("P-02 -> ACC-02 (recycle spray)",
+    p.append(cp.pvc_run("P-02 -> ACC-02 (recycle spray)",
         lead[:-1] + cross + tail[1:], rp, color=draw.C_IBC_BROWN))
     # ── Leg 5: ACC-02 OUT (−X) → 3W-BV-05 recycled port — closes the recycle-spray loop ──
     acc2_out = (ACC2_X - cp.ACC_R - 30, ov.PWP_FILTER_YD, ACC2_Z0 + 28)   # ACC-02 −X OUT tip (3583.5,104,948)
     b5rx = ov.BV05_X + cp.DV_REACH                             # BV-05 +X recycled port tip X (2282)
     zb = acc2_out[2]                                        # 948 — panel-bottom run height (= ACC-02 OUT)
-    p.append(draw.ruby_pipe_run("ACC-02 -> BV-05 (recycled spray)",
+    p.append(cp.pvc_run("ACC-02 -> BV-05 (recycled spray)",
         [acc2_out,                                          # off ACC-02's −X OUT port (collinear −X)
          (acc2_out[0] - 55, ov.PWP_FILTER_YD, zb),          # −X lead-out off the OUT port
          (acc2_out[0] - 55, CLIPY, zb),                     # −Yd onto the ply clip plane — CLAMPED to the panel face

@@ -264,13 +264,13 @@ This keeps everything **1/2″ (no reducers)**, avoids the L-port OFF-detent ris
 
 | Valve | Size | Position | Function |
 |-------|------|----------|----------|
-| 3W-DV-01 | 1/2" FNPT on the 1" line | After the filter train + SV-01 sample tap | Routes filtered water to recycle (IBC-3 Brown buffer) or Black (IBC-4 waste) based on the SV-01 pH reading |
+| 3W-DV-01 | 1/2" FNPT | After the filter train + SV-01 sample tap (the line steps down to 1/2" after SV-01) | Routes filtered water to recycle (IBC-3 Brown buffer) or Black (IBC-4 waste) based on the SV-01 pH reading |
 | 3W-DV-02 | 1/2" FNPT | Skid row, after SV-02 | Routes the tray-drain water into the filters (F-01, recycle) or straight to Black (IBC-4 waste), ahead of the filter train |
 
 All three (3W-DV-01, 3W-DV-02 and the BV-05 spray selector) are the same 1/2" panel-mount SMC Series 639 3-way ball valve
 ([US Plastic 22365](https://www.usplastic.com/catalog/item.aspx?itemid=83635); 84mm side port to side port, 52mm lever).
 It has two positions only, bottom port to one side port or to the other, so the two side lines never connect and there is no
-OFF. The filtered line steps down from 1" to 1/2" just after SV-01 (a 1"×1/2" socket reducer,
+OFF. Each diverter is fed through its bottom port and sends the flow out one side or the other (3W-DV-01: recycle or waste; 3W-DV-02: F-01 or waste). The filtered line steps down from 1" to 1/2" just after SV-01 (a 1"×1/2" socket reducer,
 [McMaster 4880K001](https://www.mcmaster.com/4880K001/)), so 3W-DV-01 and its legs are 1/2"; each port takes a 1/2" socket × MNPT male adapter ([McMaster 4880K61](https://www.mcmaster.com/4880K61/)). The line carries only the P-04 drain-pump flow (about 3 gpm), which a 1/2" full-port ball passes easily.
 
 **3W-DV-02** sits ahead of the filters so heavily contaminated drain water can bypass them and

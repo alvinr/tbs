@@ -1074,40 +1074,48 @@ def loop_clamp(rp):
     return LC_3225T27 if rp < 12 else LC_3225T251 if rp < 15 else LC_3225T34
 
 
-def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok=False, tab=1):
+def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok=False, tab=1, face_axis="y"):
     """A pipe loop clamp (loop_clamp(rp), at its drawing size) on a ply-offcut standoff block: the cushioned loop
-    wraps the pipe, its tab lies flat on the block and screws into it; the block fills from the backing face (a Yd
-    plane) to the loop's outside.  The tab runs along X off a vertical pipe (`vertical` = along Z), along Z off a
-    horizontal one (along X), on the `tab` side (+1 / -1).  Refuses a pipe closer than CLIP_SHIM to its face unless `flush_ok` (a documented exception)."""
+    wraps the pipe, its tab lies flat on the block and screws into it; the block fills from the backing face to the
+    loop's outside.  The backing face is a Yd plane (face_axis "y": `cx` = the pipe's X, `face_y`/`pipe_y` = Yd) or an
+    X plane (face_axis "x": `cx` = the pipe's Yd, `face_y`/`pipe_y` = X).  The tab runs along the face off a vertical
+    pipe (`vertical` = along Z), along Z off a horizontal one (running along the face), on the `tab` side (+1 / -1).
+    Refuses a pipe closer than CLIP_SHIM to its face unless `flush_ok` (a documented exception)."""
     if not flush_ok and abs(pipe_y - face_y) - rp < CLIP_SHIM - 0.5:
         raise ValueError(f"{nm}: pipe {abs(pipe_y - face_y) - rp:.1f}mm off its face — "
                          f"the clip standoff rule needs >= {CLIP_SHIM}mm")
+    hx = "x" if face_axis == "y" else "y"          # the in-face horizontal axis
+
+    def w(h, n, z):                                # (in-face horizontal, face normal, Z) -> world (x, y, z)
+        return (h, n, z) if face_axis == "y" else (n, h, z)
+
+    def box(name, h0, n0, z0, dh, dn, dz, color):
+        x0, y0, zz = w(h0, n0, z0); sx, sy, sz = w(dh, dn, dz)
+        return draw.ruby_box(name, x0, y0, zz, sx, sy, sz, color=color)
     c = loop_clamp(rp)
     s = 1 if pipe_y > face_y else -1
     ro = rp + (c["H"] - c["ID"]) / 2               # loop outside radius on this pipe
     mount = pipe_y - s * ro                        # the tab's face (the loop's outside, toward the backing)
     reach = c["HOLE_C"] + c["HOLE"] / 2 + 4        # block runs past the screw hole
     out = []
-    y0, y1 = sorted((face_y, mount))
-    if y1 - y0 > 0.5:
+    n0, n1 = sorted((face_y, mount))
+    if n1 - n0 > 0.5:
         ext = foot / 2 + max(foot / 2, reach)
         lo = -foot / 2 if tab > 0 else foot / 2 - ext
         if vertical:
-            out.append(draw.ruby_box(nm + " shim block (ply offcut)", cx + lo, y0, cz - foot / 2,
-                                     ext, y1 - y0, foot, color=draw.C_PLY))
+            out.append(box(nm + " shim block (ply offcut)", cx + lo, n0, cz - foot / 2, ext, n1 - n0, foot, draw.C_PLY))
         else:
-            out.append(draw.ruby_box(nm + " shim block (ply offcut)", cx - foot / 2, y0, cz + lo,
-                                     foot, y1 - y0, ext, color=draw.C_PLY))
-    ax = "z" if vertical else "x"
-    b = [cx, pipe_y, cz]; b["xyz".index(ax)] -= c["W"] / 2
+            out.append(box(nm + " shim block (ply offcut)", cx - foot / 2, n0, cz + lo, foot, n1 - n0, ext, draw.C_PLY))
+    ax = "z" if vertical else hx
+    b = list(w(cx, pipe_y, cz)); b["xyz".index(ax)] -= c["W"] / 2
     out.append(draw.ruby_cylinder(nm, *b, ro, c["W"], color=C_CLIP, axis=ax))
-    ty0, ty1 = sorted((mount, mount + s * 2 * c["T"]))
+    t0n, t1n = sorted((mount, mount + s * 2 * c["T"]))
     tl = c["L"] - c["H"] / 2                       # tab reach past the loop center
     t0 = 0 if tab > 0 else -tl
     if vertical:
-        out.append(draw.ruby_box(nm + " tab", cx + t0, ty0, cz - c["W"] / 2, tl, ty1 - ty0, c["W"], color=C_CLIP))
+        out.append(box(nm + " tab", cx + t0, t0n, cz - c["W"] / 2, tl, t1n - t0n, c["W"], C_CLIP))
     else:
-        out.append(draw.ruby_box(nm + " tab", cx - c["W"] / 2, ty0, cz + t0, c["W"], ty1 - ty0, tl, color=C_CLIP))
+        out.append(box(nm + " tab", cx - c["W"] / 2, t0n, cz + t0, c["W"], t1n - t0n, tl, C_CLIP))
     return "\n".join(out)
 
 # Drilled clearance holes through the corridor ply (module-level so the cut sheet counts them).
@@ -1470,10 +1478,10 @@ def plumbing(part="all", sump_on_skid=False):
          [acc_out(), (PXC, CTR_Y - ACC_R - 50, ACC_PZ), (PXC, CTR_Y - ACC_R - 50, trz),
           (PXC, GAP_CORR_Y, trz), (BLUE_TRUNK_HANDOFF_X, GAP_CORR_Y, trz),
           (BLUE_TRUNK_HANDOFF_X, GAP_CORR_Y, BLUE_TRUNK_HANDOFF_Z)], draw.C_BLUE)   # drop to the FLUSH ribbon Z — blue runs straight back (the brown P-02 ducks under it)
-    # Frame P-clip on the Blue trunk's vertical drop (X=BLUE_TRUNK_HANDOFF_X, Yd=GAP_CORR_Y), clamped to the
-    # front-near frame upright on a short standoff off its +Yd face, above the X4 pickup.  Strap thin-Z (⊥ the drop).
-    p.append(clip_on_block("Blue trunk frame P-clip", BLUE_TRUNK_HANDOFF_X, X4_OUT_Z + RP + 3 + 12, YD_NEAR + S, GAP_CORR_Y,
-                           True, foot=24))   # 24mm block sits 3mm above the X4 pickup, which passes under it at Z140
+    # Blue trunk clip on ply: the trunk's +Yd hop at the pump column (X=PXC, Z=trz) runs parallel to the rear panel's
+    # front face (X=FACE_X), so it clamps there on a standoff block — no clip on the IBC frame.
+    p.append(clip_on_block("Blue trunk rear-panel P-clip", GAP_CORR_Y - 43, trz, FACE_X, PXC,   # Yd1118: the 40mm block sits inside the panel's −Yd edge (Yd1097)
+                           False, face_axis="x"))
     if part == "sump":
         return "\n".join(sump)
     if part == "corridor":

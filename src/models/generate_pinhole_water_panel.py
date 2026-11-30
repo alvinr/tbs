@@ -1032,8 +1032,8 @@ if __name__ == "__main__":
             f.write(ruby)
         print(f"  {RB_PATH} saved ({len(ruby)} bytes)")
     if a.send:
-        from sketchup_client import send_ruby
-        print(send_ruby(ruby))
+        from sketchup_client import send_model
+        print(send_model(ruby))
         # NEVER Sketchup.active_model.save() the .skp via MCP — single-writer protocol. `--send` only
         # rebuilds the live doc; ALVIN saves the .skp (File>Save) + re-uploads to Sketchfab. A direct
         # save here overwrote water.skp under ALVIN's open doc (2026-08-13, "file on disk changed"

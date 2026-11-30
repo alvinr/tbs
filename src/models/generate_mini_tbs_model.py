@@ -427,9 +427,9 @@ if __name__ == "__main__":
             f.write(ruby)
         print(f"  {out} saved ({len(ruby)} bytes)")
     if args.send:
-        from sketchup_client import send_ruby, SketchupError
+        from sketchup_client import send_model, SketchupError
         try:
-            print(f"  SketchUp: {send_ruby(ruby)}")
+            print(f"  SketchUp: {send_model(ruby)}")
         except SketchupError as e:
             print(f"  error: {e}", file=sys.stderr)
             sys.exit(1)

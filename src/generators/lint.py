@@ -1233,8 +1233,23 @@ def warn_money_should_be_placeholder() -> tuple[bool, list[str]]:
     return (not issues), (issues or [f"no hand-typed $ figure restates a cost-model value ({len(owned)} checked)"])
 
 
+def gate_send_guard() -> tuple[bool, list[str]]:
+    """Every SketchUp model generator's --send goes through sketchup_client.send_model(), which refuses to rebuild
+    the live doc unless it IS that model (its title) — a send can never clobber another open model.  Fails any
+    model generator (src/models/generate_*.py) that passes its model Ruby straight to send_ruby()."""
+    import glob, re
+    msgs = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "src", "models", "generate_*.py"))):
+        for i, line in enumerate(open(f, encoding="utf-8"), 1):
+            if re.search(r"send_ruby\(\s*ruby\b", line):
+                msgs.append(f"{os.path.relpath(f, ROOT)}:{i}  --send calls send_ruby(ruby) — use send_model(ruby) "
+                            "(refuses unless the active SketchUp doc is this model)")
+    return (not msgs), (msgs or ["every model generator's --send goes through the send_model() title guard"])
+
+
 GATES = [
     ("diagrams authored in mm (no canvas scale factor)", gate_diagram_mm_native),
+    ("model --send only into its own SketchUp doc (send_model title guard)", gate_send_guard),
     ("water pipes: fluid colors + clips on standoff blocks", gate_pipe_fluid_colors),
     ("water pipes supported + connected (no floating clip, no collapsed elbow)", gate_pipe_supports),
     ("license headers on every .py/.rb/.md", gate_license_headers),

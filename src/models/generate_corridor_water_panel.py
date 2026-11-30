@@ -1682,8 +1682,8 @@ if __name__ == "__main__":
     a = ap.parse_args()
     ruby = build()
     if a.send:
-        from sketchup_client import send_ruby
-        print(send_ruby(ruby))
+        from sketchup_client import send_model, send_ruby
+        print(send_model(ruby, name="corridor-panel"))
         if a.save:
             print(send_ruby(f'Sketchup.active_model.save({SKP_PATH!r}) ? "saved {SKP_PATH}" : "FAIL"'))
     else:

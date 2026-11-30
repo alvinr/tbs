@@ -21,8 +21,13 @@ The Ruby script's return value (its last expression) is printed.
 Importable:
     from sketchup_client import send_ruby
     print(send_ruby('Sketchup.active_model.entities.length'))
+
+A model generator's --send goes through send_model(), never send_ruby(): it refuses to rebuild the live
+document unless that document IS the model being sent (its title), so a send can never clobber another open
+model.  Building a brand-new model into a blank, untitled doc needs TBS_SEND_INTO_BLANK=1.
 """
 
+import os
 import sys
 import json
 import socket
@@ -105,6 +110,34 @@ def send_ruby(code, host=HOST, port=PORT, timeout=30.0):
         raise SketchupError(f"SketchUp eval error: {text}")
 
     return _result_text(result)
+
+
+def model_for_script(script):
+    """The registered model (dependencies.yml `models:`) that `script` builds, or None."""
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+    rel = os.path.relpath(os.path.abspath(script), root)
+    import re
+    with open(os.path.join(root, "src", "generators", "dependencies.yml")) as f:
+        for line in f:
+            m = re.match(r"^  ([\w-]+): \{script: ([^,]+),", line)
+            if m and m.group(2).strip() == rel:
+                return m.group(1)
+    return None
+
+
+def send_model(ruby, name=None, host=HOST, port=PORT, timeout=30.0):
+    """--send guard: rebuild the live SketchUp doc with `ruby` ONLY if the active doc is model `name` (default: the
+    model the running script builds, from dependencies.yml).  A blank untitled doc is accepted only with
+    TBS_SEND_INTO_BLANK=1.  Anything else raises SketchupError before the doc is touched."""
+    name = name or model_for_script(sys.argv[0])
+    if not name:
+        raise SketchupError(f"send_model: {sys.argv[0]} builds no registered model — pass name=")
+    title = send_ruby("Sketchup.active_model.title", host=host, port=port, timeout=timeout).strip()
+    if title != name and not (title == "" and os.environ.get("TBS_SEND_INTO_BLANK") == "1"):
+        raise SketchupError(f"refusing --send of '{name}': the active SketchUp doc is "
+                            f"'{title or '(untitled)'}'. Open {name}.skp in SketchUp (or a blank doc with "
+                            f"TBS_SEND_INTO_BLANK=1 for a new model) and send again.")
+    return send_ruby(ruby, host=host, port=port, timeout=timeout)
 
 
 def _result_text(result):

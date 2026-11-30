@@ -988,6 +988,12 @@ DV_SMC639 = {"RUN_L": 84.0, "BR_L": 50.0, "HUB_D": 32.6, "BODY": 42.0, "H_TOP": 
 # Labeled: length 2.52, body Ø1.44, 1.12 hex ends (across flats; drawn as round across corners), body 0.84 long
 # starting 0.99 from the inlet end.
 CV_SMC685 = {"L": 64.0, "D": 36.6, "D_HEX": 32.8, "BODY_L": 21.3, "BODY_OFF": 25.1}
+# McMaster 4880K083 — 1in socket x 1/2in FNPT Sch40 PVC reducing adapter (eng-specs/4880K083...pdf). SV-01 each side.
+# Labeled: 1.844in long, 1in socket body, hex 1-5/8in. Scaled from the drawing: socket OD 1.62in, hex 0.26in thick
+# (1.71in in side view), 1/2in end OD 1.12in. THR_ENG = 1/2in NPT hand-tight + wrench make-up (ASME B1.20.1);
+# SOCK_DEPTH = 1in Sch40 socket depth (ASTM D2466).
+RA_4880K083 = {"L": 46.8, "SOCK_L": 25.4, "D_SOCK": 41.2, "HEX_T": 6.5, "D_HEX": 43.5, "D_SMALL": 28.5,
+               "THR_ENG": 13.6, "SOCK_DEPTH": 22.2}
 # McMaster 3525N13 — 1/2in PVC in-line sampling valve, MNPT x MNPT run, 1/4in FNPT sampling outlet (eng-specs/3525N13...pdf).
 # SV-01, SV-02. Labeled: run end to end 2.5, handle top 1.02 above the centerline, outlet face to the far side of the body
 # 2.17. Scaled from the drawing: body block, outlet boss Ø, handle section and length.

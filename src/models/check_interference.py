@@ -974,8 +974,8 @@ def butt_corners(pipes, junctions, tol=1.5):
 
 _VALVE_RE = re.compile(r"^(BV-\d\d(?= \()|3W-[A-Z]{2}-\d\d(?= )|CV-\d(?= \()|SV-\d\d(?= sample valve)|X1 one-way valve)")
 # A diverter's three pipes end inside its port hubs (threaded in), not through its center: a pipe touching a port
-# hub ("run +", "run -", "branch") is that port's connection.
-_PORT_RE = re.compile(r" (run [+-]|branch)$")
+# hub ("run +", "run -", "branch") is that port's connection; a pipe glued into a reducing adapter's "socket" likewise.
+_PORT_RE = re.compile(r" (run [+-]|branch|socket)$")
 # A valve seated in a notch cut for it: the board is one prism, so its box still covers the notch.
 _VALVE_SEATED = {("X1 one-way valve", "Drain-riser backing spine (18mm ply)")}   # spine_profile() top notch
 # Not obstacles for a valve: annotation/context, the totes (their AABB is the whole cage), and the room shell.

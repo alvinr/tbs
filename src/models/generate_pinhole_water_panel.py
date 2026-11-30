@@ -261,6 +261,10 @@ def kit(part="all", p02_on_corridor=False):
     svz = SV01_CZ              # raised: valve center = filtered-line in-line height (Z1145)
     sv_y = yW + 75             # SV-01 projects only 75mm forward of the wall (cup access; was yL=230)
     p.append(cp.sampling_valve("SV-01 sample valve", svx, sv_y, svz, run="x", outlet="+y"))
+    sv_th = cp.SV_3525N13["L"] / 2
+    ra_m, sv_pin = cp.reducing_adapter("SV-01 sample valve reducing adapter -X", (svx - sv_th, sv_y, svz), "x", -1)
+    ra_p, sv_pout = cp.reducing_adapter("SV-01 sample valve reducing adapter +X", (svx + sv_th, sv_y, svz), "x", +1)
+    p += [ra_m, ra_p]
     tipd = cp.DV_REACH                  # 33 — diverter port-stub tip reach
     DCX, DCY, DCZ = DV01_CX, DV01_CY, DV01_CZ   # DV-01 at the CORRIDOR-ENTRY TURN (just inside the mouth,
     #   reachable from the right walkway), shifted +60mm AWAY from the pinhole wall (+Yd) — the practical
@@ -311,10 +315,10 @@ def kit(part="all", p02_on_corridor=False):
     # F3 -> SV-01: drop down the wall, then dog-leg IN through SV-01's −X face — the filtered line runs
     # HORIZONTALLY through the valve body (in-line, matching SV-02), box over the through-segment.
     pipe("F3 -> SV-01 (wall-mounted drop)",
-         [f3_hand, (f_out("F3")[0], yW, tie), (svx - 60, yW, tie),          # −Yd to the wall, +X to just −X of SV-01
-          (svx - 60, yW, svz),                                       # DOWN the wall to the SV-01 in-line height
-          (svx - 60, sv_y, svz),                                     # +Yd forward to the valve lane
-          (svx + cp.SV_3525N13["L"] / 2, sv_y, svz)], draw.C_IBC_BROWN)    # +X THROUGH the valve (in-line) to its +X thread end
+         [f3_hand, (f_out("F3")[0], yW, tie), (svx - SV01_DROP_DX, yW, tie),          # −Yd to the wall, +X to just −X of SV-01
+          (svx - SV01_DROP_DX, yW, svz),                             # DOWN the wall to the SV-01 in-line height
+          (svx - SV01_DROP_DX, sv_y, svz),                           # +Yd forward to the valve lane
+          sv_pin], draw.C_IBC_BROWN)                                 # +X into the −X reducing adapter
     # after SV-01 the run returns to the plywood (yW) BEFORE routing on to DV-01 — keeps the
     # narrow walkway clear (only SV-01's sample spout projects forward to yL)
     # 4b. SV-01 -> DV-01: ONE filtered line follows the shared surface-perimeter route across the
@@ -332,7 +336,7 @@ def kit(part="all", p02_on_corridor=False):
     # north (90° at the bottom) with NO under-walkway crossing.  Ribbon + DV-01 corridor end are unchanged.
     blane = cp.RIBBON_LANE_X[3]
     pipe("SV-01 -> DV-01 (single filtered line)",
-         [(svx + cp.SV_3525N13["L"] / 2, sv_y, svz),                          # leave SV-01's +X thread end (in-line)
+         [sv_pout,                                                             # leave SV-01's +X reducing adapter
           (svx + 50, sv_y, svz),                                               # +X out (dog-leg)
           (blane, sv_y, svz),                                                  # +X at Z1010 OVER the inner beam to the lane X (over the walkway, not under)
           (blane, DROP_YD, svz)]                                                     # −Yd to the ribbon near-rim Yd (still Z1010) — top of the drop
@@ -503,6 +507,7 @@ def wall_clip(x, z, pipe_y, vertical, rp):
     return cp.clip_on_block(kind, x, z, SKID_FACE_YD if on_ply else 0, pipe_y, vertical, rp=rp)
 ACC2_X  = ov.PWP_ACC2_X                          # 3857 — panel center + 180 toward the IBCs (clears SV-02)
 ACC2_Z0 = ov.PWP_ACC2_Z0                         # ACC-02 base on the panel bottom (Z920)
+SV01_DROP_DX = 95                                  # F3 wall drop −X of SV-01: clear of the −X reducing adapter's socket (−65)
 SV01_X  = ov.PWP_SV01_X                            # 4250 — SV-01: 300mm left toward F-3, then 300mm back toward the IBC totes
 SV01_CZ = ov.PWP_SV01_Z                            # 1610 — valve center = filtered-line in-line height (single-sourced)
 SV01_ZB = SV01_CZ - 35                            # 1575 — sample-valve base (valve center − h/2)
@@ -866,7 +871,7 @@ def skid_plumbing(part="all"):
     skid_face = SKID_FACE_YD
     for rx, cz_lo, cz_hi in ((edge_x, 1520, 2120),               # DV-02 feed → F1 riser (X2830)
                              (p04_in[0] - 40, 600, 1080),        # tray sump → P-04 riser (X3180)
-                             (ov.PWP_SV01_X - 60, 1780, 2160)):  # F3 → SV-01 wall drop (X4190)
+                             (ov.PWP_SV01_X - SV01_DROP_DX, 1780, 2160)):  # F3 → SV-01 wall drop
         for cz in (cz_lo, cz_hi):
             p.append(cp.clip_on_block("Skid riser P-clip", rx, cz, skid_face, SKID_CLIP_YD, True, rp=rp))
     # horizontal-run clamps flagged in review — brown ± ACC-02 (on the panel-bottom lane), blue ±

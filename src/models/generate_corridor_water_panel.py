@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, CV_4721K15, SV_3525N13, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, CV_4721K15, SV_3525N13, RA_4880K083, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -694,6 +694,23 @@ def sampling_valve(nm, cx, cy, cz, run="x", outlet="+y", color=None):
     p.append(bx(nm + " handle swing (open)", {ri: -r, oi: -r, 2: hz0}, {ri: 2 * r, oi: 2 * r, 2: d["HT"]}, C_HANDLE))
     p.append("  ents.grep(Sketchup::Group)[-1].hidden = true")
     return "\n".join(p)
+
+
+def reducing_adapter(nm, end, axis, sd, color=None):
+    """McMaster 4880K083 (RA_4880K083) threaded onto a 1/2in male end at `end`, its 1in socket facing `sd` along
+    `axis`.  Returns (ruby, pipe end) — the 1in pipe stops at the socket bottom."""
+    color = color or C_PIPE_FITTING
+    d = RA_4880K083
+    k = "xyz".index(axis)
+    s0 = end[k] - sd * d["THR_ENG"]
+    small = d["L"] - d["SOCK_L"] - d["HEX_T"]
+    out = []
+    for seg, a, ln, dia in (("1/2in end", 0, small, d["D_SMALL"]), ("hex", small, d["HEX_T"], d["D_HEX"]),
+                            ("socket", small + d["HEX_T"], d["SOCK_L"], d["D_SOCK"])):
+        b = list(end); b[k] = s0 + sd * a if sd > 0 else s0 - a - ln
+        out.append(draw.ruby_cylinder(f"{nm} {seg}", *b, dia / 2, ln, color=color, axis=axis))
+    pe = list(end); pe[k] = s0 + sd * (d["L"] - d["SOCK_DEPTH"])
+    return "\n".join(out), tuple(pe)
 
 
 def sample_valve(nm, cx, cy, cz, h=60, color=None, spout="z-"):

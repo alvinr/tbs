@@ -270,8 +270,8 @@ This keeps everything **1/2″ (no reducers)**, avoids the L-port OFF-detent ris
 All three (3W-DV-01, 3W-DV-02 and the BV-05 spray selector) are the same 1/2" panel-mount SMC Series 639 3-way ball valve
 ([US Plastic 22365](https://www.usplastic.com/catalog/item.aspx?itemid=83635); 84mm side port to side port, 52mm lever).
 It has two positions only, bottom port to one side port or to the other, so the two side lines never connect and there is no
-OFF. 3W-DV-01 sits on the 1" filter-output line; at each port a 1"×1/2" socket reducer
-([McMaster 4880K001](https://www.mcmaster.com/4880K001/)), a short 1/2" stub and a 1/2" socket × MNPT male adapter ([McMaster 4880K61](https://www.mcmaster.com/4880K61/)) carry the run into the valve; it carries only the P-04 drain-pump flow (about 3 gpm), which a 1/2" full-port ball passes easily.
+OFF. The filtered line steps down from 1" to 1/2" just after SV-01 (a 1"×1/2" socket reducer,
+[McMaster 4880K001](https://www.mcmaster.com/4880K001/)), so 3W-DV-01 and its legs are 1/2"; each port takes a 1/2" socket × MNPT male adapter ([McMaster 4880K61](https://www.mcmaster.com/4880K61/)). The line carries only the P-04 drain-pump flow (about 3 gpm), which a 1/2" full-port ball passes easily.
 
 **3W-DV-02** sits ahead of the filters so heavily contaminated drain water can bypass them and
 the recycle loop entirely ([Water System Report §4.2](water-system-report.md)).
@@ -324,19 +324,22 @@ procedure is in the [Operating Manual §4.2](operating-manual.md).
 
 | Run | Schedule | Nominal Size | OD (mm) | Material | Notes |
 |-----|----------|-------------|---------|----------|-------|
-| Pump suction/discharge | Sch 40 | 1/2" | 21 | PVC Sch 40 | Matches Shurflo 2088 port thread |
-| DV-02 outputs | Sch 40 | 1/2" | 21 | PVC Sch 40 | To F-01 (recycle) or IBC-4 (waste) |
-| DV-01 outputs | Sch 40 | 1/2" | 21 | PVC Sch 40 | To Brown IBC-3 (recycle) or Black IBC-4 |
-| Filter inter-stage | Sch 40 | 1" | 33 | PVC Sch 40 | Matches Big Blue 1" NPT ports |
-| Filter outlet → DV-01 | Sch 40 | 1" | 33 | PVC Sch 40 | Gravity flow, lower restriction |
-| IBC fill/drain (internal) | Sch 40 | 1" | 33 | PVC Sch 40 | IBC valve to corridor |
+| Pump suction/discharge | Sch 40 | 1/2" | 21.3 | PVC Sch 40 | Matches Shurflo 2088 port thread |
+| DV-02 outputs | Sch 40 | 1/2" | 21.3 | PVC Sch 40 | To F-01 (recycle) or IBC-4 (waste) |
+| SV-01 → DV-01, DV-01 outputs | Sch 40 | 1/2" | 21.3 | PVC Sch 40 | Stepped down after SV-01; to Brown IBC-3 (recycle) or Black IBC-4 |
+| Filter inter-stage | Sch 40 | 1" | 33.4 | PVC Sch 40 | Matches Big Blue 1" NPT ports |
+| Filter outlet → SV-01 | Sch 40 | 1" | 33.4 | PVC Sch 40 | Gravity flow, lower restriction |
+| IBC fill/draw (internal) | Sch 40 | 1" | 33.4 | PVC Sch 40 | Tote cap lines, down to the pump-suction reducers |
 | IBC fill/drain (external bulkhead) | Sch 40 | 2" | — | PP (EPDM gaskets) | Bulkhead unions with camlock |
 | Spray bar flex hose | — | 1/2" | — | Reinforced braided PVC | ~4m coiled, BV-06 to beam center feed |
 
 All pump-driven internal runs use 1/2" pipe, matching the Shurflo 2088 pump
-ports (1/2"-14 male parallel thread). This eliminates reducer fittings at pump
-connections. The only reducer is a single 1/2"→1" bushing at the filter skid
-inlet (DV-02 output to F-01 input).
+ports (1/2"-14 male parallel thread). The tote cap lines are 1", so the line size
+changes at eight points: a 1/2"→1" bushing at the filter skid inlet (DV-02 output to
+F-01 input), and a 1"×1/2" socket reducer ([McMaster 4880K001](https://www.mcmaster.com/4880K001/))
+on each of the four tote draws just before its pump suction (P-01, P-02, P-05, P-03),
+on the filtered line just after SV-01, and where the DV-01 recycle and the IBC-4 waste
+merge step up into their 1" cap lines.
 
 ### 4.1 Joint Convention
 

@@ -994,6 +994,22 @@ CV_SMC685 = {"L": 64.0, "D": 36.6, "D_HEX": 32.8, "BODY_L": 21.3, "BODY_OFF": 25
 # SOCK_DEPTH = 1in Sch40 socket depth (ASTM D2466).
 RA_4880K083 = {"L": 46.8, "SOCK_L": 25.4, "D_SOCK": 41.2, "HEX_T": 6.5, "D_HEX": 43.5, "D_SMALL": 28.5,
                "THR_ENG": 13.6, "SOCK_DEPTH": 22.2}
+# Sch40 PVC pipe OD by nominal size (Charlotte pressure dimensional catalog, eng-specs/charlotte-specs.pdf; ASTM D1785).
+# Every pipe is drawn at its true OD (skill_plumbing_drawing rule 9).
+PVC40_OD = {"1/2": 21.3, "3/4": 26.7, "1": 33.4}
+# Sch40 socket depth (min), Charlotte tapered-socket table (ASTM D2466).
+PVC40_SOCK = {"1/2": 17.5, "3/4": 18.3, "1": 22.2}
+# 1in Sch40 S x S x S tee (Charlotte 401-010): L 3-1/8in overall (run half 39.7), H 1-9/16in center to branch end.
+TEE40_1IN = {"HALF": 39.7, "H": 39.7}
+# Sch40 90° socket elbow, intersection of center lines to socket bottom (Charlotte G: 1/2in 406-005 1/2in, 1in 406-010 11/16in).
+PVC40_EL90_G = {"1/2": 12.7, "1": 17.5}
+# McMaster 4880K001 — 1in socket x 1/2in socket Sch40 PVC reducing coupling (eng-specs/4880K001...pdf). Labeled 2.219in
+# long; scaled: 1in body Ø1.606in x 1.08in, 1/2in end Ø1.096in x 0.75in, shoulder between.
+RC_4880K001 = {"L": 56.4, "L1": 27.4, "D1": 40.8, "LH": 19.05, "DH": 27.8}
+# McMaster 4880K61 — 1/2in Sch40 PVC straight adapter, cement socket female x NPT male (eng-specs/4880K61...pdf). 3W-DV-01
+# ports. Labeled: 1.573in long, socket OD 1.08in, socket depth 0.77in, hex 1.111in. Scaled: socket body 0.655in, hex 0.26in.
+MA_4880K61 = {"L": 40.0, "SOCK_L": 16.6, "D_SOCK": 27.4, "HEX_T": 6.6, "D_HEX": 28.2, "D_THR": 21.3, "SOCK_DEPTH": 19.6,
+              "THR_ENG": 13.6}
 # McMaster 4880K81 — 1/2in Sch40 PVC straight adapter, cement socket female x NPT female (eng-specs/4880K81...pdf). SV-02
 # each side. Labeled: 1.534in long, OD 1.094in, NPT end 0.750in deep; the socket takes the rest (SOCK_DEPTH = L - THR_L).
 # THR_ENG = 1/2in NPT hand-tight + wrench make-up (ASME B1.20.1).

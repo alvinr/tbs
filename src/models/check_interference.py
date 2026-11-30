@@ -298,7 +298,8 @@ def run_base(name):
     """Collapse the leaves of ONE logical line (source→dest) to a single identity.  ruby_pipe_run
     names straights '<run>' and elbows '<run> elbow'; a connection is often modeled in parts that
     are co-located BY DESIGN ('<run> entry', '<run> flex jumper') — strip all such descriptor
-    suffixes so those parts aren't reported as crossing each other."""
+    suffixes so those parts aren't reported as crossing each other.  A run that steps 1/2in -> 1in through a
+    reducer is '<run>' + '<run> (1in)' (reduced_run) — one line."""
     import re
     cm = re.match(r"(Circuit [A-G])\b", name)   # all segments of one circuit (feed/ceiling spine/drop X…) = one run
     if cm:
@@ -307,7 +308,7 @@ def run_base(name):
     changed = True
     while changed:
         changed = False
-        for suf in (" elbow", " flex jumper", " jumper", " entry"):
+        for suf in (" elbow", " flex jumper", " jumper", " entry", " (1in)"):
             if n.endswith(suf):
                 n = n[:-len(suf)]; changed = True
     return n

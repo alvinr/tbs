@@ -100,8 +100,9 @@ Spec'd 2026-11-20, priced as estimates in `parts.py`; rows are in `src/generator
 - [ ] `pump-switches` — master pump switch: 2-pole (DPST) IP67 sealed rocker/disconnect, 12V ≥10A/pole (×1; ~$13 est)
 - [ ] `camlock-dust-cap-2in` — 2" PP camlock dust cap for the 2" male adapter (Banjo 200CAP style), tethered (×3; $6–15 ea est)
 - [x] `check-valve-half` — CV-2 / CV-3: SMC Series 685 (US Plastic 22210, $11.07 ea; 2026-11-29; CV-1 → McMaster 4721K15 $81.62).
-- [ ] Model the SMC valves at drawing size in water.skp (BV-01 to BV-07 PVC250 bracket, 3W-DV-02/BV-05 Series 639, CV-2/CV-3 Series 685, CV-1 4721K15); extend the clash check to DV/CV names.
-- [ ] 3W-DV-01 1in 3-way: source a part with a drawing (the US Plastic 31268 link points at a storage bin, so the current part is unverified).
+- [x] SMC valves modeled at drawing size in water.skp; the clash check covers diverters and check valves (2026-11-29).
+- [x] 3W-DV-01 → the ½in SMC 639 on reducing bushings (2026-11-29).
+- [ ] `dv01-reducing-bushing` — 1in×½in PVC Sch40 reducing bushing, spigot × slip (×3; $1–2 est). The bushings are not drawn in water.skp.
 - [ ] `spray-manifold-clips` — cushioned 3/4" pipe clips for the spray manifold mount (10-pack)
 
 ## 🛢️ Use the totes' own openings — no tote-wall penetrations (2026-11-24) — FEASIBILITY DONE, DECISION PENDING

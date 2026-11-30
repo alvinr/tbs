@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_803HZ1, BV_367G78, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, CV_4721K15, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -145,33 +145,37 @@ def _arm(nm, cx, cy, cz, axis, sd, body, L, r, color):
     return draw.ruby_cylinder(nm, cx, cy, z0, r, L, color=color, axis="z")
 
 
-def diverter(name, cx, cy, cz, run="x", branch="z-", handle="y+", color=None, L=10, r=13):
-    """3-way diverter = a standard T-port valve (3 coplanar ports, handle perpendicular).
-    The 3 pipes lie in a plane (seen face-on as a T); the RED handle projects out of that
-    plane toward the operator.  `run` is the through-run axis (both ways); `branch` is the
-    divert port as axis+sign (default 'z-' = exits the underside); `handle` is the axis+sign
-    the handle projects (default 'y+' for a pinhole-wall mount; use 'x-' on the corridor
-    panel, which faces -X).  Valve body kept yellow (color defaults to C_VALVE)."""
+def diverter(name, cx, cy, cz, run="x", branch="z-", handle="y+", color=None):
+    """3-way diverter = SMC Series 639 panel-mount ball valve (DV_SMC639) at its drawing size: a body block, round hubs
+    out to the two side ports along `run` (both ways) and to the inlet port along `branch` (axis+sign), and a RED
+    lever on a stem out along `handle` (axis+sign), lying along +run (open over that port).  A hidden quarter-turn
+    sweep (lever toward the side away from the inlet) is the check volume for switching ports.  Pipes thread into
+    the ports and end DV_REACH from the center."""
     color = color or draw.C_VALVE
-    body = 46
+    d = DV_SMC639
     ba, bs = branch[0], (+1 if "+" in branch else -1)
     ha, hs = handle[0], (+1 if "+" in handle else -1)
-    p = [draw.ruby_box(f"{name} body", cx - body / 2, cy - body / 2, cz - body / 2, body, body, body, color=color)]
-    p.append(_arm(f"{name} run +", cx, cy, cz, run, +1, body, L, r, color))
-    p.append(_arm(f"{name} run -", cx, cy, cz, run, -1, body, L, r, color))
-    p.append(_arm(f"{name} branch", cx, cy, cz, ba, bs, body, L, r, color))
-    # RED handle: stem out along the `handle` axis, lever bar along the run axis at the tip
-    p.append(_arm(f"{name} handle stem", cx, cy, cz, ha, hs, body, 42, 6, C_HANDLE))
-    tip = {"x": (cx + hs * (body / 2 + 48), cy, cz),
-           "y": (cx, cy + hs * (body / 2 + 48), cz),
-           "z": (cx, cy, cz + hs * (body / 2 + 48))}[ha]
-    lx, ly, lz = tip
-    if run == "x":
-        p.append(draw.ruby_box(f"{name} handle lever", lx - 32, ly - 8, lz - 7, 64, 16, 14, color=C_HANDLE))
-    elif run == "y":
-        p.append(draw.ruby_box(f"{name} handle lever", lx - 8, ly - 32, lz - 7, 16, 64, 14, color=C_HANDLE))
-    else:
-        p.append(draw.ruby_box(f"{name} handle lever", lx - 8, ly - 7, lz - 32, 16, 14, 64, color=C_HANDLE))
+    c = (cx, cy, cz)
+    ri, bi, hi = "xyz".index(run), "xyz".index(ba), "xyz".index(ha)
+
+    def box(nm, lo_off, size):                 # box from per-axis (offset, size) relative to the center
+        lo = [c[k] + lo_off.get(k, 0) for k in range(3)]
+        return draw.ruby_box(nm, *lo, *[size[k] for k in range(3)], color=color if "handle" not in nm else C_HANDLE)
+    b2, hr = d["BODY"] / 2, d["HUB_D"] / 2
+    sz = [0, 0, 0]; sz[ri] = d["BODY"]; sz[bi] = d["BODY"]; sz[hi] = d["HUB_D"]
+    p = [box(f"{name} body", {ri: -b2, bi: -b2, hi: -hr}, sz)]
+    p.append(_arm(f"{name} run +", cx, cy, cz, run, +1, d["BODY"], d["RUN_L"] / 2 - b2, hr, color))
+    p.append(_arm(f"{name} run -", cx, cy, cz, run, -1, d["BODY"], d["RUN_L"] / 2 - b2, hr, color))
+    p.append(_arm(f"{name} branch", cx, cy, cz, ba, bs, d["BODY"], d["BR_L"] - b2, hr, color))
+    s1 = d["H_TOP"] - d["HT"]
+    p.append(_arm(f"{name} handle stem", cx, cy, cz, ha, hs, 2 * hr, s1 - hr, 6, C_HANDLE))
+    hl = {hi: (s1 if hs > 0 else -d["H_TOP"]), ri: -d["HW"] / 2, bi: -d["HW"] / 2}
+    hz = [0, 0, 0]; hz[hi] = d["HT"]; hz[ri] = d["REACH"] + d["HW"] / 2; hz[bi] = d["HW"]
+    p.append(box(f"{name} handle lever", hl, hz))
+    sw = dict(hl); sw[bi] = -d["REACH"] if bs > 0 else -d["HW"] / 2
+    swz = list(hz); swz[bi] = d["REACH"] + d["HW"] / 2
+    p.append(box(f"{name} handle swing (switch)", sw, swz))
+    p.append("  ents.grep(Sketchup::Group)[-1].hidden = true")
     return "\n".join(p)
 
 
@@ -343,7 +347,7 @@ def spine_profile():
     """Spine outline in the X-Z plane: a rectangle whose top edge carries the X1 fill run, NOTCHED for the
     in-line X1 check valve (fatter than the pipe).  Notch size follows check_valve()."""
     zt, clr = SPINE_Z1, 2
-    vl, vr = CV_L, CV_R
+    vl, vr = CV_4721K15["L"], CV_4721K15["D"] / 2
     vx0, vx1, vz = X1_CV_X - vl / 2 - clr, X1_CV_X + vl / 2 + clr, X1_TEE_Z - vr - clr
     return [(BACK_X, SPINE_Z0), (SPINE_X_END, SPINE_Z0), (SPINE_X_END, zt),
             (vx1, zt), (vx1, vz), (vx0, vz), (vx0, zt),
@@ -416,7 +420,6 @@ COL_R  = 1241                            # far-face X-port lane (P-05→X3 Brown
 CTR_Y  = (YD_NEAR + YD_FAR) / 2          # 1181 — corridor center
 RP     = ov.PUMP_PIPE_OD / 2            # 1/2" pipe radius
 TEE_BR, TEE_CR, TEE_BL = RP + 5, RP + 9, 36   # tee(): body radius, socket-cuff radius, branch reach
-CV_L, CV_R = 48, RP + 7                       # check_valve(): barrel length, radius
 # CLIP STANDOFF RULE: every pipe P-clip sits on a ply-offcut block and the pipe's surface stands at
 # least CLIP_SHIM (one 18mm ply thickness) off its backing face, so in-line fittings / check valves /
 # couplings clear the face.  `clip_on_block()` draws block + strap; lanes below are set from it.
@@ -427,9 +430,8 @@ X4_OUT_Z     = IBC_VALVE_Z   # 140 — bottom-tier outlet CL (outlets capped; th
 X4_WRAP_Z       = 1690   # IBC-4 draw riser turns off the spine here (BV-15's handle clears the P-03 cable clips above), −X through panel + shirt in the pump gap (z1520–1740), below BV-07
 BVY_REAR = YD_NEAR + S + CLIP_SHIM + RP  # 1125.3 — Blue draw line's step-off lane above BV-01
 CDK    = "#3A3A42"                       # dark fittings / motor cans
-DVB    = 46                              # diverter body cube
-DVL    = 10                              # diverter port socket length — real 1/2" socket 3-way ball valve
-#   is 2.62"/66.5mm overall (US Plastics #30667), i.e. ports reach only ~33mm from center (DVB/2+DVL)
+DVB    = DV_SMC639["BODY"]               # diverter body block (SMC 639)
+DV_REACH = 33                            # pipe end from the diverter center: 9mm into the side ports, 17mm into the inlet
 C_CHECK = "#8A2BE2"                      # PURPLE — one-way / check valves (vs YELLOW diverters)
 # UPRIGHT pump (filter-style): a vertical body + cap with BOTH ports out the TOP, exiting along
 # ±X (face dir), offset ±26 in Yd (OUT +Yd, IN −Yd).  All pumps (incl. the wall P-02) conform.
@@ -554,15 +556,24 @@ def cross(nm, cx, cy, cz, a1="x", a2="y", color=None):
     return "\n".join(p)
 
 
-def check_valve(nm, px, py, pz, axis, color=None):
-    """In-line one-way / check valve: a short barrel the pipe runs THROUGH, centered on the pipe
-    centerline (px,py,pz) and oriented ALONG the run (`axis`).  Check valves are IN-LINE devices —
-    they sit on a STRAIGHT length of pipe, never straddling an elbow."""
+def check_valve(nm, px, py, pz, axis, color=None, size="1/2"):
+    """In-line one-way / check valve on a STRAIGHT length of pipe, centered on the pipe centerline (px,py,pz) and
+    oriented ALONG the run (`axis`, flow toward +axis).  size "1/2" = SMC Series 685 poppet check (CV_SMC685: hex
+    ends + a fatter body); "1" = McMaster 4721K15 true-union ball check (CV_4721K15, one union-nut envelope)."""
     color = color or C_CHECK
-    L, r = CV_L, CV_R
-    if axis == "x": return draw.ruby_cylinder(nm, px - L / 2, py, pz, r, L, color=color, axis="x")
-    if axis == "y": return draw.ruby_cylinder(nm, px, py - L / 2, pz, r, L, color=color, axis="y")
-    return draw.ruby_cylinder(nm, px, py, pz - L / 2, r, L, color=color, axis="z")
+    fi = "xyz".index(axis)
+
+    def cyl(n, a0, r, ln):
+        o = [px, py, pz]; o[fi] += a0
+        return draw.ruby_cylinder(n, *o, r, ln, color=color, axis=axis)
+    if size == "1":
+        d = CV_4721K15
+        return cyl(nm, -d["L"] / 2, d["D"] / 2, d["L"])
+    d = CV_SMC685
+    a0, b0, b1 = -d["L"] / 2, -d["L"] / 2 + d["BODY_OFF"], -d["L"] / 2 + d["BODY_OFF"] + d["BODY_L"]
+    return "\n".join([cyl(nm, b0, d["D"] / 2, d["BODY_L"]),
+                      cyl(nm + " hex end", a0, d["D_HEX"] / 2, b0 - a0),
+                      cyl(nm + " hex end", b1, d["D_HEX"] / 2, d["L"] / 2 - b1)])
 
 
 C_BV = "#7A8088"                              # ball-valve body — chrome/steel grey (distinct from
@@ -572,14 +583,15 @@ C_BV = "#7A8088"                              # ball-valve body — chrome/steel
 def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2", nut_end=-1, close_dir=1):
     """In-line MANUAL ball valve on a STRAIGHT length of pipe (never an elbow), centered on the pipe centerline
     and oriented ALONG `axis`, with a clear RED lever handle.
-    size "1/2" = Grainger 803HZ1 (BV_803HZ1), "1" = Grainger 367G78 / Banjo UV100FP (BV_367G78), each at its
-    drawing size: a Ø body with its union nut at the `nut_end` (−1/+1 along the axis), a stem out to the handle,
-    and the handle lying along the pipe (+axis, the OPEN position).
+    size "1/2" = SMC PVC250-8F8F-B-BRKT (BV_SMC250): round hubs end to end, a center block carrying the panel
+    bracket (a tab out along −axis under the lever), a stem and the lever; size "1" = Grainger 367G78 / Banjo UV100FP
+    (BV_367G78): a Ø body with its union nut at `nut_end` (−1/+1 along the axis).  Each at its drawing size, the lever
+    lying along +axis (the OPEN position), plus a hidden quarter-turn CLOSED sweep toward `close_dir`.
     On a vertical run the stem points toward `hdir`; on a horizontal run it points up (+Z)."""
     color = color or C_BV
     if size in ("1/2", "1"):
-        d = BV_803HZ1 if size == "1/2" else BV_367G78
-        HT, HW, SR = 9, 14, 6                  # handle thickness / width, stem radius (not dimensioned)
+        d = BV_SMC250 if size == "1/2" else BV_367G78
+        HT, HW, SR = (d["HT"], d["HW"], 6) if size == "1/2" else (9, 14, 6)   # 1in handle section not dimensioned
         fi = "xyz".index(axis)
         if axis == "z":
             ui, us = {"+y": (1, 1), "-y": (1, -1), "+x": (0, 1), "-x": (0, -1)}[hdir]
@@ -590,10 +602,23 @@ def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2
 
         def at(off):                           # point offset from the center: {axis index: mm}
             return [c[k] + off.get(k, 0) for k in range(3)]
-        nut0 = -d["L"] / 2 if nut_end < 0 else d["L"] / 2 - d["NUT_L"]   # the union end is an install choice
-        p = [draw.ruby_cylinder(nm, *at({fi: -d["L"] / 2}), d["D_BODY"] / 2, d["L"], color=color, axis=axis),   # full length: center = valve center
-             draw.ruby_cylinder(nm + " union nut", *at({fi: nut0}), d["D_NUT"] / 2, d["NUT_L"], color=color, axis=axis)]
-        s0, s1 = d["D_BODY"] / 2, d["H_TOP"] - HT
+
+        def span(a, b):                        # [a, b] measured along +stem → (low offset, size) in world terms
+            return (a, b - a) if us > 0 else (-b, b - a)
+        p = [draw.ruby_cylinder(nm, *at({fi: -d["L"] / 2}), d["D_BODY"] / 2, d["L"], color=color, axis=axis)]   # full length: center = valve center
+        if size == "1/2":
+            lo, ln = span(-d["BLK_DN"], d["BLK_UP"])
+            ext = [0, 0, 0]; ext[fi] = d["BLK_L"]; ext[ui] = ln; ext[wi] = d["BLK_W"]
+            p.append(draw.ruby_box(nm + " body block", *at({fi: -d["BLK_L"] / 2, ui: lo, wi: -d["BLK_W"] / 2}), *ext, color=color))
+            lo, ln = span(d["BLK_UP"] - d["TAB_T"], d["BLK_UP"])
+            ext = [0, 0, 0]; ext[fi] = d["TAB_L"]; ext[ui] = ln; ext[wi] = d["BLK_W"]
+            p.append(draw.ruby_box(nm + " panel bracket", *at({fi: -d["TAB_OFF"] - d["TAB_L"], ui: lo, wi: -d["BLK_W"] / 2}), *ext, color=draw.C_STEEL))
+            s0 = d["BLK_UP"]
+        else:
+            nut0 = -d["L"] / 2 if nut_end < 0 else d["L"] / 2 - d["NUT_L"]   # the union end is an install choice
+            p.append(draw.ruby_cylinder(nm + " union nut", *at({fi: nut0}), d["D_NUT"] / 2, d["NUT_L"], color=color, axis=axis))
+            s0 = d["D_BODY"] / 2
+        s1 = d["H_TOP"] - HT
         p.append(draw.ruby_cylinder(nm + " handle stem", *at({ui: us * s0 if us > 0 else -s1}), SR, s1 - s0,
                                     color=C_HANDLE, axis="xyz"[ui]))
         lo = at({fi: -HW / 2, ui: (d["H_TOP"] - HT) if us > 0 else -d["H_TOP"], wi: -HW / 2})
@@ -605,9 +630,10 @@ def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2
                     wi: -HW / 2 if close_dir > 0 else -d["REACH"]})
         sw = [0, 0, 0]; sw[fi] = d["REACH"] + HW / 2; sw[ui] = HT; sw[wi] = d["REACH"] + HW / 2
         p.append(draw.ruby_box(nm + " handle swing (closed)", *sw_lo, *sw, color=C_HANDLE))
-        if rot_deg:                            # rotate the WHOLE valve (5 groups) about its own Z axis
+        if rot_deg:                            # rotate the WHOLE valve about its own Z axis
+            ng = len(p)
             p.append(f"  _rot = Geom::Transformation.rotation([{draw.mm(px)},{draw.mm(py)},{draw.mm(pz)}], [0,0,1], {rot_deg}.degrees)")
-            p.append("  ents.grep(Sketchup::Group)[-5..-1].each { |g| g.transform!(_rot) }")
+            p.append(f"  ents.grep(Sketchup::Group)[-{ng}..-1].each {{ |g| g.transform!(_rot) }}")
             p.append("")
         p.append("  ents.grep(Sketchup::Group)[-1].hidden = true")   # the swing envelope is a check volume, not a part
         return "\n".join(p)
@@ -831,8 +857,8 @@ IBC3_CAP_EXIT_X = 5400                # the draw leaves the cap +X, clear of the
 IBC3_DIP_YD = 975                     # the draw runs -X at STACK_IN_Z along this lane, inside the corridor face
 IBC3_DOSE_HOLE = (4780, ib.BROWN_IBC_Y + 254, IBC_BOTTLE_TOP_Z)   # citric-acid dosing hole: bottle top at the walkway
 #   (−X) edge, wall half (clear of the recycle Yd642 and the draw Yd975); ½in drilled, closed with a 9277K33 cork
-BV01_Z, BV03_Z = 950, 640            # BV-01 (P-01 suction) / BV-03 (P-02 suction, below the IBC-3 draw's Z700 jog) on the near board
-VALVE_CLIP_OFF_H = round(BV_803HZ1["L"] / 2 + 26)   # 66 — riser clips straddling a 1/2in valve clear its body ends
+BV01_Z, BV03_Z = 910, 640            # BV-01 (P-01 suction, lever closes clear of its riser's Z1004 jog) / BV-03 (P-02 suction, below the IBC-3 draw's Z700 jog) on the near board
+VALVE_CLIP_OFF_H = round(BV_SMC250["TAB_OFF"] + BV_SMC250["TAB_L"] + 26)   # 70 — riser clips straddling a 1/2in valve clear its bracket tab
 BV14_Z = 995                          # clips at BV14_Z ± VALVE_CLIP_OFF, both on the near board (top Z1080)
 IBC3_TEE = (4835, PORT_TURN_YD_IN, ov.IBC_PALLET_H + 140)   # (4835,1080,290) — foot of the P-02 riser; X clears BV-14's union nut
 # Drain-pump switches S-05 (P-05) / S-03 (P-03) — sealed rockers on the near-upper board, each beside its
@@ -926,7 +952,7 @@ SPINE_HOLES = [               (ov.IBC_COL_X + 830, WASTE_ENTRY_Z, RPH),  # IBC-4
 
 def board_valves():
     """Valves that sit in front of a side support board: (side, tag, x, z, flow axis, size). Each gets a
-    through-notch in its board (the union nut is wider than the riser's standoff), and no riser clip lands on it."""
+    through-notch in its board (the 1in union nut and the 1/2in bracket block are wider than the riser's standoff), and no riser clip lands on it."""
     return [("near", "BV-01", FRONT_X + 221, BV01_Z, "z", "1/2"), ("near", "BV-03", IBC3_TEE[0], BV03_Z, "z", "1/2"),
             ("near", "BV-14", IBC3_DRAW_X, BV14_Z, "z", "1"),
             ("near-upper", "BV-02", BV_FWD_X, _piz("P-05") - 85, "z", "1/2"),
@@ -935,8 +961,11 @@ def board_valves():
 
 
 def _valve_window(x, z, axis, size, pad=5):
-    d = BV_367G78 if size == "1" else BV_803HZ1
-    a, r = d["L"] / 2 + pad, d["D_NUT"] / 2 + pad
+    if size == "1":
+        a, r = BV_367G78["L"] / 2 + pad, BV_367G78["D_NUT"] / 2 + pad
+    else:
+        d = BV_SMC250
+        a, r = d["TAB_OFF"] + d["TAB_L"] + pad, math.hypot(d["BLK_W"] / 2, d["BLK_UP"]) + pad
     return (x - r, x + r, z - a, z + a) if axis == "z" else (x - a, x + a, z - r, z + r)
 
 
@@ -1102,7 +1131,7 @@ def plumbing(part="all", sump_on_skid=False):
     #    the first segment so it can't overshoot the turn. P-04's suction (1" tray hose) + its discharge
     #    jumper live on the skid (pinhole panel), so only the 4 corridor pumps are jumpered here.
     # (pump flex jumpers are placed per run, AFTER each port turn — see port_jumper())
-    tip = DVB / 2 + DVL                                  # 78 — diverter port-stub tip
+    tip = DV_REACH                                  # 78 — diverter port-stub tip
     dvm, dvp = CTR_Y - tip, CTR_Y + tip                  # 1103 / 1259 — DV-02 run−/run+ Yd
     xe  = ov.IBC_COL_X + 300                             # 4974 — tote side-entry X
     bz  = ov.IBC_H_1000 - 38                             # 1130 — Brown entry, threaded into the TOP of the brown
@@ -1283,7 +1312,7 @@ def drains_ports(sump_on_skid=False):
     #    down into each cap's 2in×1in bushing; the flex jumper sits on the +X run just after that elbow. ──
     x1z, ty = X1_TEE_Z, X1_TEE_Y
     p.append(draw.ruby_cylinder("X1 fill camlock (end wall)", ew - 60, ty, x1z, 26, 60, color=draw.C_STEEL, axis="x"))
-    p.append(check_valve("X1 one-way valve", X1_CV_X, ty, x1z, "x"))   # in-line, just after the camlock
+    p.append(check_valve("X1 one-way valve", X1_CV_X, ty, x1z, "x", size="1"))   # in-line, just after the camlock
     xd, x1r, x2r = STN_X["X1 drop"], STN_X["fill IBC-1"], STN_X["fill IBC-2"]
     y1r, fy = STN_YD["fill IBC-1"], STN_FILL_YD
     (c1x, c1y, c1t), _ = ib.cap_ports(BLUE_IBC_Y, ov.IBC_H_1000)              # IBC-1 corridor-side port

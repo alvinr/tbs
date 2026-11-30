@@ -13,7 +13,7 @@ group's world AABB, classifies them, and reports:
      runs meeting at a shared junction fitting (tee/cross/diverter/valve).  Uses true segment-to-
      segment distance, not AABB overlap, so parallel neighbours and Z-staggered over/unders (a clear
      gap) do NOT flag — only pipes actually crossing through each other.
-  3. VALVE CLASHES — every manual valve (BV-xx) at catalog size: body, union nut, stem, handle and the
+  3. VALVE CLASHES — every manual valve (BV-xx), diverter (3W-xx-xx) and check valve (CV-x, the X1 one-way) at catalog size: body, union nut, stem, handle and the
      hidden quarter-turn CLOSED-handle sweep, against boards, clips, frame, equipment, other valves and any
      pipe but its own run (valve boxes from vertices, so a rotated valve isn't inflated).
 
@@ -63,7 +63,7 @@ walk = lambda { |ents, t, parent|
       walk.call(e.entities, t * e.transformation, parent) if has_sub
       if has_geom
         xs = []; ys = []; zs = []
-        if e.name.to_s =~ /\ABV-\d\d \(/
+        if e.name.to_s =~ /\A(BV-\d\d \(|3W-[A-Z]{2}-\d\d |CV-\d \(|X1 one-way valve)/
           # valves are often rotated about their own axis: a rotated group's local bounds inflate a cylinder
           # by up to sqrt(2), so take the AABB of the actual vertices
           tt = t * e.transformation
@@ -972,7 +972,12 @@ def butt_corners(pipes, junctions, tol=1.5):
     return hits
 
 
-_VALVE_RE = re.compile(r"^(BV-\d\d) \(")
+_VALVE_RE = re.compile(r"^(BV-\d\d(?= \()|3W-[A-Z]{2}-\d\d(?= )|CV-\d(?= \()|X1 one-way valve)")
+# A diverter's three pipes end inside its port hubs (threaded in), not through its center: a pipe touching a port
+# hub ("run +", "run -", "branch") is that port's connection.
+_PORT_RE = re.compile(r" (run [+-]|branch)$")
+# A valve seated in a notch cut for it: the board is one prism, so its box still covers the notch.
+_VALVE_SEATED = {("X1 one-way valve", "Drain-riser backing spine (18mm ply)")}   # spine_profile() top notch
 # Not obstacles for a valve: annotation/context, the totes (their AABB is the whole cage), and the room shell.
 _VALVE_SKIP = ("label", "context", "scale", "person", "depth ref", "ghost", "ibc ", "tote", "cage", "pallet",
                "floor", "ceiling", "end wall", "pinhole wall", "tray", "print on", "cantilever types")
@@ -1001,6 +1006,10 @@ def valves_pass(data, tol=0.5):
         for S in others + [P for P in parts if _VALVE_RE.match(P["n"]).group(1) != tag]:
             if c and _pt_near_box(c, S, 1.0):
                 continue                     # the valve's own run (and its stripe sleeve) passes through it
+            if (V["n"], S["n"]) in _VALVE_SEATED:
+                continue
+            if _PORT_RE.search(V["n"]) and classify(S["n"])[0] == "pipe":
+                continue                     # a pipe threaded into a diverter port
             if not overlap(V, S, tol):
                 continue
             k = (V["n"], S["n"])

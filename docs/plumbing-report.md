@@ -198,8 +198,8 @@ panel-mount bracket ([SMC PVC250-8F8F-B-BRKT](https://www.specialtymfg.com/catal
 sold by [US Plastic as 22136](https://www.usplastic.com/catalog/item.aspx?itemid=36902)): 67mm long, a 41mm-square body
 and a 67mm lever. BV-12 to BV-17 are 1in polypropylene three-piece union valves
 ([Grainger 367G78](https://www.grainger.com/product/BANJO-Manual-Two-Way-Ball-Valve-367G78), Banjo UV100FP): 89mm long,
-with a Ø66mm union nut and a 51mm handle. The 367G78 union nut is wider than the riser standoff on the support boards, so
-each board-backed valve (BV-01, BV-02, BV-03, BV-07, BV-14, BV-15) sits in a through-notch in its board, and no riser
+with a Ø66mm union nut and a 51mm handle. The 367G78 union nut and the SMC valve's bracket block are wider than the riser
+standoff on the support boards, so each board-backed valve (BV-01, BV-02, BV-03, BV-07, BV-14, BV-15) sits in a through-notch in its board, and no riser
 clip lands on a valve body. Each handle is fitted so its quarter turn to closed swings toward the open side shown in
 the 3D model: turned the other way, most handles would strike a neighboring riser, clip or frame upright.
 
@@ -264,13 +264,14 @@ This keeps everything **1/2″ (no reducers)**, avoids the L-port OFF-detent ris
 
 | Valve | Size | Position | Function |
 |-------|------|----------|----------|
-| 3W-DV-01 | 1" FNPT | After the filter train + SV-01 sample tap | Routes filtered water to recycle (IBC-3 Brown buffer) or Black (IBC-4 waste) based on the SV-01 pH reading |
+| 3W-DV-01 | 1/2" FNPT on the 1" line | After the filter train + SV-01 sample tap | Routes filtered water to recycle (IBC-3 Brown buffer) or Black (IBC-4 waste) based on the SV-01 pH reading |
 | 3W-DV-02 | 1/2" FNPT | Skid row, after SV-02 | Routes the tray-drain water into the filters (F-01, recycle) or straight to Black (IBC-4 waste), ahead of the filter train |
 
-3W-DV-02 (and the BV-05 spray selector) is a 1/2" panel-mount SMC Series 639 3-way ball valve
+All three (3W-DV-01, 3W-DV-02 and the BV-05 spray selector) are the same 1/2" panel-mount SMC Series 639 3-way ball valve
 ([US Plastic 22365](https://www.usplastic.com/catalog/item.aspx?itemid=83635); 84mm side port to side port, 52mm lever).
 It has two positions only, bottom port to one side port or to the other, so the two side lines never connect and there is no
-OFF. 3W-DV-01's 1in valve is not yet chosen.
+OFF. 3W-DV-01 sits on the 1" filter-output line through a 1"×1/2" reducing bushing and a 1/2" male adapter at each
+port; it carries only the P-04 drain-pump flow (about 3 gpm), which a 1/2" full-port ball passes easily.
 
 **3W-DV-02** sits ahead of the filters so heavily contaminated drain water can bypass them and
 the recycle loop entirely ([Water System Report §4.2](water-system-report.md)).

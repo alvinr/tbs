@@ -974,10 +974,23 @@ IBC_CAP_VENT_H   = 14    # manual-vent plug (Cary 26WA41) head height above the 
 IBC_DOSE_HOLE_D = 12.7  # 1/2in drilled citric-acid dosing hole in the IBC-3 bottle top (mm) — imperial drill; a 9277K33 rubber stopper closes it
 IBC_DOSE_PLUG_D_TOP = 16.7  # 9277K33 tapered plug, large end Ø0.656in (McMaster drawing; small end Ø0.5in = the hole)
 IBC_DOSE_PLUG_L     = 25.4  # 9277K33 plug length 1.000in — seated small end in the hole, it stands proud of the bottle top
-# Grainger 803HZ1 — 1/2in PP three-piece lever ball valve, FNPT x FNPT (eng-specs/grainger-803HZ1.pdf, inches → mm).
-# BV-01..BV-07. Labeled dims: length 3.112, union nut Ø2.250, body Ø1.400, handle reach 1.723 from the stem axis,
-# handle top 3.287 above the nut bottom (= 2.162 above the centerline). NUT_L is scaled from the 0.82-scale drawing.
-BV_803HZ1 = {"L": 79.0, "D_NUT": 57.2, "D_BODY": 35.6, "NUT_L": 31.0, "H_TOP": 54.9, "REACH": 43.8}
+# SMC PVC250-8F8F-B-BRKT — 1/2in PVC two-way ball valve with panel bracket, FNPT x FNPT (eng-specs/PVC250-8F8F-B-BRKT.pdf,
+# inches -> mm). BV-01..BV-07. Labeled: length 2.63; bracket/center block 1.63 wide x 1.65 tall, 0.88 of it above the
+# centerline; center block 0.88 long; handle reach 2.62 from the stem axis, handle top 1.39 above the centerline.
+# Scaled from the 0.70-scale drawing (not dimensioned): hub Ø, handle section, bracket-tab offset and length.
+BV_SMC250 = {"L": 66.7, "D_BODY": 34.0, "BLK_L": 22.4, "BLK_W": 41.4, "BLK_UP": 22.4, "BLK_DN": 19.6,
+             "H_TOP": 35.3, "REACH": 66.6, "HT": 6.4, "HW": 12.7, "TAB_OFF": 11.7, "TAB_L": 31.8, "TAB_T": 2.0}
+# SMC Series 639 — 1/2in panel-mount 3-way ball valve, FNPT x3 (eng-specs/PVC639-8F8F8F-B_RED_HDL.pdf). 3W-DV-01,
+# 3W-DV-02, BV-05. Labeled: side port to side port 3.31, inlet end to the stem axis 1.97, handle reach 2.06 from the
+# stem axis, handle top 1.51 above the centerline. Scaled from the 0.484-scale drawing: hub Ø, body block, handle section.
+DV_SMC639 = {"RUN_L": 84.0, "BR_L": 50.0, "HUB_D": 32.6, "BODY": 42.0, "H_TOP": 38.5, "REACH": 52.3, "HT": 8.5, "HW": 12.0}
+# SMC Series 685 — 1/2in poppet check valve, FNPT x FNPT (eng-specs/PVDFCHK685-8F8F-B_0_33LB.pdf). CV-2, CV-3.
+# Labeled: length 2.52, body Ø1.44, 1.12 hex ends (across flats; drawn as round across corners), body 0.84 long
+# starting 0.99 from the inlet end.
+CV_SMC685 = {"L": 64.0, "D": 36.6, "D_HEX": 32.8, "BODY_L": 21.3, "BODY_OFF": 25.1}
+# McMaster 4721K15 — 1in PVC true-union ball check, FNPT x FNPT (eng-specs/4721K15...pdf). CV-1 (X1 fill).
+# Labeled: end to end 5.25, union nut Ø3.00 (drawn as one Ø3.00 envelope).
+CV_4721K15 = {"L": 133.4, "D": 76.2}
 # Grainger 367G78 (Banjo UV100FP) — 1in PP three-piece union ball valve, FNPT x FNPT union (eng-specs/grainger-367G78.pdf).
 # BV-12..BV-17. Labeled: length 3.493, union nut Ø2-19/32, body Ø1-23/32, handle reach 2, handle top 2.602 above the
 # centerline. NUT_L scaled from the 0.35-scale drawing.

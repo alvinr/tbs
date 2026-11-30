@@ -242,7 +242,7 @@ upper-far support board at the corridor front. X1 rises behind the panel, steps 
 to the station's fill tee; risers go up from it through **BV-16** (IBC-1) and **BV-17** (IBC-2) to the caps. The dip
 tubes come down through **BV-12** (IBC-1) and **BV-13** (IBC-2) into the draw tee, which drops to BV-01 and P-01.
 All five station risers share one plane, as close to the far board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. X1 takes a 45° offset onto that plane at the top of its drop. The four valves sit side by side at hand height, each held by a P-clip 70mm below and above, clear of the valve body; the lanes are spaced so each valve's union nut clears the neighboring riser, and BV-17 sits 90mm above BV-16. BV-12 and BV-17 are fitted with the union at the top. All four
-have their handles pointing straight at the operator.
+have their handles pointing straight at the operator, closing toward −X (out toward the corridor mouth).
 The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
 confirmed on a measured tote.
 

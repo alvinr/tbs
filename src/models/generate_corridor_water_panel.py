@@ -1022,7 +1022,7 @@ VALVE_CLIP_OFF_H = round(BV_SMC250["L"] / 2 + 26)   # 59 — riser clips straddl
 BV14_Z = 995                          # clips at BV14_Z ± VALVE_CLIP_OFF, both on the near board (top Z1080)
 IBC3_TEE = (4835, PORT_TURN_YD_IN, ov.IBC_PALLET_H + 140)   # (4835,1080,290) — foot of the P-02 riser; X clears BV-14's union nut
 # Drain-pump switches S-05 (P-05) / S-03 (P-03) — sealed rockers on the near-upper board, each beside its
-# suction valve (they operate together): +X of the BV riser, level with BV-02 / BV-07, clear of the 45° handles.
+# suction valve (they operate together): +X of the BV riser, level with BV-02 / BV-07, clear of their handles (which close toward −X).
 DSW_X, DSW_W, DSW_D, DSW_H = 4810, 50, 45, 75          # box −X edge · width (X) · depth off the board (Yd) · height (Z)
 DSW_Z0 = {"P-05": 1380, "P-03": 1765}                  # box bottom Z — level with BV-02 (Z1417) / BV-07 (Z1792); S-03's load lands level with the P-03 tap
 DSW_LINE_DZ, DSW_LOAD_DZ = {"P-05": 65, "P-03": 10}, {"P-05": 10, "P-03": 65}   # cable entry heights in each box
@@ -1447,7 +1447,7 @@ def plumbing(part="all", sump_on_skid=False):
         p.append(ball_valve(f"{tag} ({nm} draw)", rx, STN_DRAW_YD, STN_VALVE_ZS[lane], "z", hdir="-y", size="1",
                             nut_end=1 if tag == "BV-12" else -1))   # BV-12's union up, clear of the BV-16 riser's clip
     port_jumper(p, "P-01 suction jumper", [pin("P-01"), (PXC, PORT_TURN_YD_IN, z01), (bvx, PORT_TURN_YD_IN, z01), (bvx, bvy, turnz)])
-    p.append(ball_valve("BV-01 (P-01 suction)", bvx, bvy, BV01_Z, "z", hdir="-x", rot_deg=-45))   # on the near-board riser; whole valve rotated 45° CW so the handle swings into the IBC corridor
+    p.append(ball_valve("BV-01 (P-01 suction)", bvx, bvy, BV01_Z, "z", hdir="-x"))
     # P-clips on the P-01 suction riser (on the near board) — straddle BV-01 (z928-972), one below + one above
     for _cz in (BV01_Z - VALVE_CLIP_OFF_H, BV01_Z + VALVE_CLIP_OFF_H):
         p.append(clip_on_block("Riser P-clip (near)", bvx, _cz, YD_NEAR + EQT, bvy, True, flush_ok=SB_FLUSH_OK))
@@ -1540,14 +1540,14 @@ def drains_ports(sump_on_skid=False):
               (IBC3_LOW_X, ty3, tz3), (tx3, ty3, tz3)], draw.C_IBC_BROWN, RP1)
         _flex_jumper(p, "IBC-3 draw (cap)", (IBC3_CAP_EXIT_X, IBC3_DIP_YD, STACK_IN_Z), (IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z),
                      draw.C_IBC_BROWN, start=2 * RP1 + 6)
-        p.append(ball_valve("BV-14 (IBC-3 draw)", IBC3_DRAW_X, ty3, BV14_Z, "z", hdir="-x", rot_deg=-45, size="1"))
+        p.append(ball_valve("BV-14 (IBC-3 draw)", IBC3_DRAW_X, ty3, BV14_Z, "z", hdir="-x", size="1"))
         p.append(tee("IBC-3 draw tee (P-02 / P-05)", tx3, ty3, tz3, run="x", branch="z+", r=RP1))
         # P-02 (recycle pump) suction: straight up the near-board riser from the tee branch → +X into P-02's IN port.
         p2i = pump_in(PXC, CTR_Y, PSTACK["P-04"], "y", 1)
         p.append(reduced_run("IBC-3 tee -> P-02 suction",
              [p2i, (PXC, ty3, p2i[2]), (tx3, ty3, p2i[2]), (tx3, ty3, tz3)], draw.C_IBC_BROWN, 2, TEE40_1IN["H"] + 15))
         port_jumper(p, "P-02 suction jumper", [p2i, (PXC, ty3, p2i[2]), (tx3, ty3, p2i[2]), (tx3, ty3, tz3)])
-        p.append(ball_valve("BV-03 (P-02 suction)", tx3, ty3, BV03_Z, "z", hdir="-x", rot_deg=-45))   # isolation on the P-02 suction riser (near board); handle swings into the IBC corridor
+        p.append(ball_valve("BV-03 (P-02 suction)", tx3, ty3, BV03_Z, "z", hdir="-x"))
     else:
         # ── IBC-3 BROWN: ONE shared bottom tap (dip tube → floor) → T-junction (cp.BROWN_TAP) that
         #    feeds BOTH P-05 (drain) and P-02 (wall filter loop) — a single tote penetration. ──
@@ -1576,7 +1576,7 @@ def drains_ports(sump_on_skid=False):
     #   tee +X end → +X to SHIRT riser → −Yd → up the shirt → −X (forward) to the BV-02 riser → up through
     #   BV-02 → +X stub into the IN port; 1in off the tee, stepping down to 1/2in just past it
     port_jumper(p, "P-05 suction jumper", [p5i, (PXC, BV02_YD, z05), (rx, BV02_YD, z05), (rx, BV02_YD, zloop)])
-    p.append(ball_valve("BV-02 (P-05 suction)", rx, BV02_YD, z05 - 85, "z", hdir="+y", rot_deg=45))   # whole valve rotated 45° so the handle swings into the corridor on the −X+Yd diagonal, matching BV-01/BV-03/BV-07
+    p.append(ball_valve("BV-02 (P-05 suction)", rx, BV02_YD, z05 - 85, "z", hdir="+y", close_dir=-1))   # closes toward −X, clear of the S-05 switch
     if abs(p5o[2] - EXT_DRAIN_3_H) > 0.5:
         raise ValueError(f"X3 port Z{EXT_DRAIN_3_H} must equal the P-05 discharge Z{p5o[2]} (the X3 run is straight)")
     p.append(draw.ruby_cylinder("X3 Brown drain port (end wall)", ew - 60, SPINE_RISER_YD, EXT_DRAIN_3_H, 22, 60, color=draw.C_STEEL, axis="x"))
@@ -1623,7 +1623,7 @@ def drains_ports(sump_on_skid=False):
                          corr_x - (rx6 + 2 * RP + 2 + RC_4880K001["L"])))   # 1in through BV-15; steps down just before the BV-07 riser
     p.append(ball_valve("BV-15 (IBC-4 draw)", BV15_X, BV02_YD, turn6, "x", size="1"))
     port_jumper(p, "P-03 suction jumper", [p3i, (PXC, BV02_YD, z03), (rx6, BV02_YD, z03), (rx6, BV02_YD, turn6)])
-    p.append(ball_valve("BV-07 (P-03 suction)", rx6, BV02_YD, z03 - 110, "z", hdir="+y", rot_deg=45))   # whole valve rotated 45° so the handle swings into the corridor on the −X+Yd diagonal, matching BV-01/BV-03
+    p.append(ball_valve("BV-07 (P-03 suction)", rx6, BV02_YD, z03 - 110, "z", hdir="+y", close_dir=-1))   # closes toward −X, clear of the S-03 switch
     p.append(draw.ruby_cylinder("X4 Waste drain port (end wall)", ew - 60, COL_R, EXT_DRAIN_4_H, 22, 60, color=draw.C_STEEL, axis="x"))
     _p03 = [p3o, (PXC, PORT_TURN_YD_OUT, p3o[2]), (BACK_X - 14, PORT_TURN_YD_OUT, p3o[2]), (BACK_X - 14, COL_R, p3o[2]),
             (ew - 130, COL_R, p3o[2]), (ew - 130, COL_R, EXT_DRAIN_4_H), (ew - 60, COL_R, EXT_DRAIN_4_H)]

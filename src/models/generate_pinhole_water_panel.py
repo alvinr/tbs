@@ -998,6 +998,10 @@ model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.era
 # just the right (IBC-end) walkway that the corridor plumbing passes under
 perim = model.layers["Walkway Perimeter"] || model.layers.add("Walkway Perimeter")
 model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.layer = perim if g.valid? && g.name =~ /^(Cantilever (Near|Far)|Left cantilever|Left floor-anchor|Walkway (Near|Left))/ }} }}
+# every plywood part (corridor rear panel, pump shirt, spine, support boards, skid backing, standoff / spacer /
+# mounting blocks) on its own tag, so the "Plumbing" scene can show the routing without the ply in front of it
+ply = model.layers["Plywood"] || model.layers.add("Plywood")
+model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.layer = ply if g.valid? && g.name =~ /\(\d+mm( exterior)? ply|ply offcut|ply shirt|Shirt-to-panel spacer block|Pump-run support board|backing spine/ }} }}
 # in-model callout labels on the 'Labels' tag (shown only in the Labeled scene)
 {labels_ruby()}
 v = model.active_view
@@ -1012,11 +1016,11 @@ def scene(model, name, on)
   pg.use_hidden_layers = true rescue nil
   pg
 end
-scene(model, "Overview", ["Context","Walkway","Walkway Perimeter","IBC Outlet Adapters","IBC Top Caps","Film Plane","Processing Tray","Spray Bar","IBC","IBC Frame","Pinhole","Backing","Supply","Kit","Scale","Pinhole Equipment","Corridor Frame","Corridor Panel","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power"])
+scene(model, "Overview", ["Plywood","Context","Walkway","Walkway Perimeter","IBC Outlet Adapters","IBC Top Caps","Film Plane","Processing Tray","Spray Bar","IBC","IBC Frame","Pinhole","Backing","Supply","Kit","Scale","Pinhole Equipment","Corridor Frame","Corridor Panel","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power"])
 scene(model, "Plumbing", ["Kit","Supply","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","Corridor Panel"])
-scene(model, "Plumbing (labeled)", ["Kit","Supply","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","Labels","Corridor Panel","Backing Solid"])
-scene(model, "Plumbing + IBC", ["IBC Outlet Adapters","IBC Top Caps","Kit","Supply","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","IBC","IBC Frame","Corridor Frame","Corridor Panel","Walkway"])
-scene(model, "Labeled", ["Context","Walkway","Walkway Perimeter","IBC Outlet Adapters","IBC Top Caps","Film Plane","Processing Tray","Spray Bar","IBC","IBC Frame","Pinhole","Backing","Supply","Kit","Scale","Pinhole Equipment","Corridor Frame","Corridor Panel","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","Labels","Labels Context"])
+scene(model, "Plumbing (labeled)", ["Plywood","Kit","Supply","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","Labels","Corridor Panel","Backing Solid"])
+scene(model, "Plumbing + IBC", ["Plywood","IBC Outlet Adapters","IBC Top Caps","Kit","Supply","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","IBC","IBC Frame","Corridor Frame","Corridor Panel","Walkway"])
+scene(model, "Labeled", ["Plywood","Context","Walkway","Walkway Perimeter","IBC Outlet Adapters","IBC Top Caps","Film Plane","Processing Tray","Spray Bar","IBC","IBC Frame","Pinhole","Backing","Supply","Kit","Scale","Pinhole Equipment","Corridor Frame","Corridor Panel","Corridor Equipment","Corridor Plumbing","Corridor Drains","Power","Labels","Labels Context"])
 model.layers.each {{ |l| l.visible = true }}
 model.commit_operation
 {{ ok: true }}.to_json

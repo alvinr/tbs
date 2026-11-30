@@ -936,7 +936,8 @@ def main():
     plate_hits = subplate_pass(data)
     valve_hits = valves_pass(data)
     label_hits = labels_pass()
-    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits) else 0
+    elec_hits = electrical_pass()
+    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits) else 0
 
 
 LABEL_RUBY = r"""
@@ -958,6 +959,37 @@ end
 tx = m.entities.grep(Sketchup::Text).select { |t| t.vector.length > 0 }.map { |t| [t.text, [t.point.x.to_mm, t.point.y.to_mm, t.point.z.to_mm]] }
 { "g" => gs, "t" => tx }.to_json
 """
+
+
+_ELEC_PART = re.compile(r"distribution block|fuse|switch box|rocker|busbar|battery\b|contactor|disconnect|"
+                        r"inverter|mppt|charger|junction box|terminal|breaker|\bEP\b|electrical panel", re.I)
+_ELEC_RUN = re.compile(r"^(Cct |Circuit |Battery|Charge line|PV|Main feed)|cable|conduit|AWG", re.I)
+
+
+def electrical_pass(bite=0.5):
+    """No water pipe may pass through an electrical part (a distribution block, fuse, switch box, battery...).  Tests
+    every straight piece of every water run (a 'src -> dst' run that is not a cable) against every electrical part's
+    box; cables are excluded — they land on their terminals by design.  Elbows are skipped (their box over-reaches
+    the swept bend)."""
+    d = json.loads(send_ruby(LABEL_RUBY))
+    parts = [(n, b) for n, b in d["g"] if _ELEC_PART.search(n) and not _ELEC_RUN.search(n)
+             and not any(k in n.lower() for k in ("label", "ghost", "swing"))]
+    pipes = [(n, b) for n, b in d["g"] if "->" in n and not _ELEC_RUN.search(n) and not _ELEC_PART.search(n)
+             and not n.endswith("elbow")]
+    out = []
+    for pn, pb in pipes:
+        for en, eb in parts:
+            ov_ = [min(pb[i + 3], eb[i + 3]) - max(pb[i], eb[i]) for i in range(3)]
+            if all(o > bite for o in ov_):
+                out.append((pn, en, min(ov_)))
+    seen, uniq = set(), []
+    for pn, en, o in out:
+        if (pn, en) not in seen:
+            seen.add((pn, en)); uniq.append((pn, en, o))
+    print(f"pipes through an electrical part={len(uniq)}")
+    for pn, en, o in uniq:
+        print(f"  PIPE  {pn:44.44s}\n    x  ELEC  {en:44.44s}  overlap {o:.0f}mm")
+    return uniq
 
 
 def labels_pass(tol=1.0):

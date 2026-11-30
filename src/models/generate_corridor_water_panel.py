@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, CV_4721K15, SV_3525N13, RA_4880K083, FA_4880K81, NIP_9173K31, PVC40_OD, PVC40_SOCK, TEE40_1IN, PVC40_EL90_G, RC_4880K001, MA_4880K61, LC_3225T27, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, CV_45275K44, SV_3525N13, RA_4880K083, FA_4880K81, NIP_9173K31, PVC40_OD, PVC40_SOCK, TEE40_1IN, PVC40_EL90_G, RC_4880K001, MA_4880K61, LC_3225T27, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -349,7 +349,7 @@ def spine_profile():
     """Spine outline in the X-Z plane: a rectangle whose top edge carries the X1 fill run, NOTCHED for the
     in-line X1 check valve (fatter than the pipe).  Notch size follows check_valve()."""
     zt, clr = SPINE_Z1, 2
-    vl, vr = CV_4721K15["L"], CV_4721K15["D"] / 2
+    vl, vr = CV_45275K44["L"], CV_45275K44["D"] / 2
     vx0, vx1, vz = X1_CV_X - vl / 2 - clr, X1_CV_X + vl / 2 + clr, X1_TEE_Z - vr - clr
     return [(BACK_X, SPINE_Z0), (SPINE_X_END, SPINE_Z0), (SPINE_X_END, zt),
             (vx1, zt), (vx1, vz), (vx0, vz), (vx0, zt),
@@ -564,8 +564,8 @@ def cross(nm, cx, cy, cz, a1="x", a2="y", color=None):
 def check_valve(nm, px, py, pz, axis, color=None, size="1/2"):
     """In-line one-way / check valve on a STRAIGHT length of pipe, centered on the pipe centerline (px,py,pz) and
     oriented ALONG the run (`axis`, flow toward +axis).  size "1/2" = SMC Series 685 poppet check (CV_SMC685: hex
-    ends + a fatter body); "1" = McMaster 4721K15 true-union ball check (CV_4721K15: end connector, union nut and
-    thread ring each side of the center body, at the drawing size)."""
+    ends + a fatter body); "1" = McMaster 45275K44 swing check (CV_45275K44: a threaded end each side of the body,
+    at the drawing size)."""
     color = color or C_CHECK
     fi = "xyz".index(axis)
 
@@ -573,15 +573,10 @@ def check_valve(nm, px, py, pz, axis, color=None, size="1/2"):
         o = [px, py, pz]; o[fi] += a0
         return draw.ruby_cylinder(n, *o, r, ln, color=color, axis=axis)
     if size == "1":
-        d = CV_4721K15
-        out = [cyl(nm, -d["BODY_L"] / 2, d["BODY_D"] / 2, d["BODY_L"])]
-        for sd in (-1, 1):
-            a = d["BODY_L"] / 2                     # stepping out from the center body
-            for part, ln, dia in (("thread ring", d["RING_L"], d["RING_D"]), ("union nut", d["NUT_L"], d["D"]),
-                                  ("end connector", d["END_L"], d["END_D"])):
-                out.append(cyl(f"{nm} {part}", a if sd > 0 else -a - ln, dia / 2, ln))
-                a += ln
-        return "\n".join(out)
+        d = CV_45275K44
+        return "\n".join([cyl(nm, -d["BODY_L"] / 2, d["D"] / 2, d["BODY_L"]),
+                          cyl(nm + " threaded end", -d["L"] / 2, d["END_D"] / 2, d["END_L"]),
+                          cyl(nm + " threaded end", d["L"] / 2 - d["END_L"], d["END_D"] / 2, d["END_L"])])
     d = CV_SMC685
     a0, b0, b1 = -d["L"] / 2, -d["L"] / 2 + d["BODY_OFF"], -d["L"] / 2 + d["BODY_OFF"] + d["BODY_L"]
     return "\n".join([cyl(nm, b0, d["D"] / 2, d["BODY_L"]),

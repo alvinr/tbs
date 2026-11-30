@@ -293,8 +293,9 @@ The Shurflo 2088 pumps carry integral check valves, but those sit upstream of th
 guards the one non-pumped path, the X1 fresh fill from a pressurized supply. CV-2 and CV-3 make the two waste legs
 one-way where they share the IBC-4 merge tee. All three are in the IBC zone, not on a panel.
 
-CV-1 is a 1in PVC true-union ball check ([McMaster 4721K15](https://www.mcmaster.com/4721K15/); 133mm end to end,
-Ø76 union nuts, 1 psi cracking); the unions let it be lifted out without cutting the riser. CV-2 and CV-3 are 1/2" SMC
+CV-1 is a 1in swing check for drinking water ([McMaster 45275K44](https://www.mcmaster.com/45275K44/); 127mm end to
+end, Ø59 body), threaded 1in FNPT both ends and installed horizontal on the X1 fill; with no unions it unscrews from the
+line to come out. CV-2 and CV-3 are 1/2" SMC
 Series 685 poppet checks ([US Plastic 22210](https://www.usplastic.com/catalog/item.aspx?itemid=36847); 64mm long,
 Ø37, 1/3 psi cracking), threaded straight into the riser.
 

@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $446 | $563 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $3,933 | $4,391 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $7,582 | $8,846 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $7,581 | $8,845 |
 | 6. Electrical — power, circuits, wiring | $3,545 | $3,650 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $349 | $349 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$29,033** | **~$37,360** |
+| **TOTAL (base build + 50-print run)** | **~$29,032** | **~$37,359** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -275,8 +275,8 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [M6×25 SHCS 18-8 SS, 4× (plate → adapter)](https://www.mcmaster.com/92314A669/) (92314A669) | 4 ea | McMaster-Carr | front-board | $1 |
 | [M6 flat washer, 18-8 SS, 4× (under the mount-bolt heads)](https://www.mcmaster.com/91455a120/) (91455A120) | 4 ea | McMaster-Carr | front-board | $0 |
 | [M6 knurled thumb screws, 4× (retaining ring)](https://www.mcmaster.com/99607A293/) (99607A293) | 4 ea | McMaster-Carr | front-board | $35 |
-| [Cushioned loop clamp, 7/8in ID (1/2in pipe), 304 SS / EPDM — 25-pack](https://www.mcmaster.com/3225T27/) (3225T27) | 4 25-pack | McMaster-Carr | water | $62 |
-| [Cushioned loop clamp, 1-1/4in ID (1in pipe), 304 SS / EPDM — 10-pack](https://www.mcmaster.com/3225T34/) (3225T34) | 3 10-pack | McMaster-Carr | water | $45 |
+| [Cushioned loop clamp, 7/8in ID (1/2in pipe), 304 SS / EPDM — 25-pack](https://www.mcmaster.com/3225T27/) (3225T27) | 3 25-pack | McMaster-Carr | water | $47 |
+| [Cushioned loop clamp, 1-1/4in ID (1in pipe), 304 SS / EPDM — 10-pack](https://www.mcmaster.com/3225T34/) (3225T34) | 4 10-pack | McMaster-Carr | water | $61 |
 | [Cushioned loop clamp, 1-1/8in ID (3/4in pipe), 304 SS / EPDM — 5-pack](https://www.mcmaster.com/3225T251/) (3225T251) | 1 5-pack | McMaster-Carr | water | $10 |
 | [1/2"–1 1/4" SS hose clamp (pump flex jumpers)](https://www.homedepot.com/p/Everbilt-1-2-1-1-4-in-Stainless-Steel-Hose-Clamp-10-Pack-671255E/202262870) (202262870) | 2 10-pack | Local fab | water | $36 |
 | 12× steel L-brackets (side-panel pipe-run boards) + 4 skid standoff clamps | 1 lot | (cut from walkway-right-bearer) | water | $0 |
@@ -312,7 +312,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Grating clips | 30 ea | McNichols | walkway | $30–$50 |
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped boss)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | $17 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T62-7767T236/) (7767T62) | 9 ft | McMaster-Carr | walkway | $116 |
-| **fasteners-hardware subtotal** | | | | **$2,657–$2,890** |
+| **fasteners-hardware subtotal** | | | | **$2,657–$2,889** |
 
 ### optics
 
@@ -546,7 +546,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 |----------|-----------|-------|-----------|
 | Local fab | 91 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,480–$7,805 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
-| McMaster-Carr | 114 | adhesives-finishes, aluminum, bearings-motion, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $3,302–$3,310 |
+| McMaster-Carr | 114 | adhesives-finishes, aluminum, bearings-motion, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $3,301–$3,309 |
 | Steel service center | 24 | aluminum, ducting-ventilation, steel-structural | $2,325–$3,122 |
 | Amazon | 51 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,504–$2,583 |
 | US Plastic Corp | 16 | plastics-sheet, plumbing-fittings | $2,395 |

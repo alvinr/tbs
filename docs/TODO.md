@@ -107,8 +107,9 @@ Spec'd 2026-11-20, priced as estimates in `parts.py`; rows are in `src/generator
 - [ ] `PUMP_PIPE_OD` is 21; true ½in Sch40 OD is 21.3. Change it in the held cascade (it feeds every model).
 - [x] Two far-board riser clips at X4984 (P-01 → ACC-01) sit 19mm off their pipe (pre-existing). — done 2026-11-30.
 - [x] Pipe clips sized per pipe and firmed (McMaster 3225T27 / 3225T34 / 3225T251), 2026-11-30.
-- [ ] Clamp drawings (3225T27, 3225T34, 3225T251) into eng-specs, then draw the clips at their real size.
-- [ ] Tray-sump suction hose (HYDROMAXX 6213100025) is drawn at 21mm; get its OD from a spec sheet and draw it true size.
+- [x] Clips drawn at the McMaster clamp drawings' size (3225T27 / 3225T34 / 3225T251), 2026-11-30.
+- [x] Tray-sump suction hose drawn at its 1.29in OD (HYDROMAXX spec), 2026-11-30.
+- [ ] `ibc-flex-clamp`: the hose is 1.29in OD, over the Apollo #12's 1¼in max — pick a larger SS hose clamp (#16/#20) that closes over hose + barb.
 - [x] `check-valve-half` — CV-2 / CV-3: SMC Series 685 (US Plastic 22210, $11.07 ea; 2026-11-29; CV-1 → McMaster 4721K15 $81.62).
 - [x] SMC valves modeled at drawing size in water.skp; the clash check covers diverters and check valves (2026-11-29).
 - [x] 3W-DV-01 → the ½in SMC 639 on reducing bushings (2026-11-29).

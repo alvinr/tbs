@@ -22,7 +22,7 @@ import generate_walkway_model as wm   # walkway builders (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 import generate_corridor_water_panel as cp
 import generate_spraybar_model as sb        # owns spray_bar() (Phase 1)
-from tbs_constants import PRINTS_NO_RECYCLE, PRINTS_PER_RESUPPLY, RECYCLE_SUPPLY_GAIN_PCT, PWP_SV02_Z
+from tbs_constants import PRINTS_NO_RECYCLE, PRINTS_PER_RESUPPLY, RECYCLE_SUPPLY_GAIN_PCT, PWP_SV02_Z, HOSE_HYDROMAXX_OD
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)        # the new corridor plumbing panel (same connected system)
 
 # ── Sketchfab upload metadata (stamped onto the model on every --send) ────────
@@ -774,19 +774,21 @@ def skid_plumbing(part="all"):
     lz = SROW_Z0 + 162                                   # 1312 — row line AT P-04's OUT-port height (straight run, no dog-leg)
     # ── Leg 1: tray sump pickup → P-04 IN  (DIRECT — deletes the long corridor ribbon) ──
     sfz = ov.PROC_TRAY_FLOOR_Z_LOW - ov.PROC_TRAY_SUMP_Z + 3
+    rh = HOSE_HYDROMAXX_OD / 2                           # the 1in suction hose (OD 1.29in)
+    HOSE_YD = SKID_CLIP_YD + rh - rp                     # its wall lane: one clip block off the ply at its own radius
     p04_in = cp.pump_in(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)   # (3220,130,1312)
     sfoot = (ov.PROC_TRAY_DRAIN_X, SROW_YD, sfz)                         # (2399, 104, 3) — strainer in the well, DIRECTLY under the riser (Yd104 also clears the blue trunk at Yd69)
     riser_top_z = ov.WALKWAY_H                                          # 140 — reach the wall at the walkway deck level (the −Yd turn), then rise up the wall before turning to the panel
     wall_run_z  = ov.SUMP_SUCTION_WALL_RUN_Z                            # along-wall horizontal height — ABOVE the near-walkway cantilever wall-plates (top Z200) so neither the pipe nor its clips foul a cantilever (single-sourced; the pinhole-wall elevation reads the same constant)
-    p.append(cp.pvc_run("Tray sump -> P-04 suction",
+    p.append(draw.ruby_pipe_run("Tray sump -> P-04 suction",
         [sfoot,                                                          # strainer foot at the sump bottom
          (ov.PROC_TRAY_DRAIN_X, SROW_YD, riser_top_z),                   # RISER up through the walkway grate to 150mm above the deck (no tall wall riser)
-         (ov.PROC_TRAY_DRAIN_X, SKID_CLIP_YD, riser_top_z),             # 90° TURN toward the pinhole wall (−Yd to the clip plane) at the walkway deck level
-         (ov.PROC_TRAY_DRAIN_X, SKID_CLIP_YD, wall_run_z),              # RISE vertically up the wall to clear the cantilever wall-plates (top Z200) BEFORE turning to the panel
-         (p04_in[0] - 40, SKID_CLIP_YD, wall_run_z),                   # 90° TURN along the pinhole wall: +X above the plates, hugging the ply, toward P-04
-         (p04_in[0] - 40, SKID_CLIP_YD, p04_in[2]),                     # climb the panel face to P-04's IN height
+         (ov.PROC_TRAY_DRAIN_X, HOSE_YD, riser_top_z),             # 90° TURN toward the pinhole wall (−Yd to the clip plane) at the walkway deck level
+         (ov.PROC_TRAY_DRAIN_X, HOSE_YD, wall_run_z),              # RISE vertically up the wall to clear the cantilever wall-plates (top Z200) BEFORE turning to the panel
+         (p04_in[0] - 40, HOSE_YD, wall_run_z),                   # 90° TURN along the pinhole wall: +X above the plates, hugging the ply, toward P-04
+         (p04_in[0] - 40, HOSE_YD, p04_in[2]),                     # climb the panel face to P-04's IN height
          (p04_in[0] - 40, SROW_YD, p04_in[2]),                          # +Yd back to the P-04 IN lane
-         p04_in], rp, color=draw.C_IBC_BROWN))                           # short lead into P-04's IN port
+         p04_in], rh, color=draw.C_IBC_BROWN, elbow_r=rh))                           # short lead into P-04's IN port
     p.append(cp.sump_strainer_foot())                                  # shared single source (same part in the corridor sump)
     # ── Leg 2: P-04 OUT → (SV-02 tap) → DV-02 IN, along the row at lz ──
     p04_out = cp.pump_out(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)   # (3380,130,1312)
@@ -884,7 +886,7 @@ def skid_plumbing(part="all"):
     # ── #29: skid-panel riser P-clips — hold the nudged vertical runs flush to the ply (face Yd18) ──
     skid_face = SKID_FACE_YD
     for rx, cz_lo, cz_hi, r in ((edge_x, 1520, 2120, rp),               # DV-02 feed → F1 riser (X2830)
-                                (p04_in[0] - 40, 600, 1080, rp),        # tray sump → P-04 riser (X3180)
+                                (p04_in[0] - 40, 600, 1080, HOSE_HYDROMAXX_OD / 2),   # tray sump → P-04 hose riser (X3180)
                                 (ov.PWP_SV01_X - SV01_DROP_DX, 1780, 2160, cp.RP1)):  # F3 → SV-01 wall drop (1in)
         for cz in (cz_lo, cz_hi):
             p.append(cp.clip_on_block("Skid riser P-clip", rx, cz, skid_face, SKID_CLIP_YD + r - rp, True, rp=r))
@@ -906,8 +908,8 @@ def skid_plumbing(part="all"):
     # clips sit in the clear gaps BETWEEN the near-walkway cantilevers (Near 5 X2576-2696,
     # Near 6 X3033-3153) so no support bracket lands on a cantilever arm/plate.
     for rx in (2520, 2830, 2980):                         # along-wall horizontal run (at wall_run_z)
-        p.append(wall_clip(rx, wall_run_z, SKID_CLIP_YD, False, rp))
-    p.append(cp.clip_on_block("Skid riser P-clip", p04_in[0] - 40, 340, skid_face, SKID_CLIP_YD, True, rp=rp))   # P-04 climb, low (joins the 600/1080 clips)
+        p.append(wall_clip(rx, wall_run_z, SKID_CLIP_YD + HOSE_HYDROMAXX_OD / 2 - rp, False, HOSE_HYDROMAXX_OD / 2))
+    p.append(cp.clip_on_block("Skid riser P-clip", p04_in[0] - 40, 340, skid_face, SKID_CLIP_YD + HOSE_HYDROMAXX_OD / 2 - rp, True, rp=HOSE_HYDROMAXX_OD / 2))   # P-04 climb, low (joins the 600/1080 clips)
     # Corridor-drop riser clips (SV-01→DV-01, DV-02 waste, P-02→ACC-02) — on the extended skid ply.
     for rx, ryd, r in ((4400, DROP_YD, rp), (4434, DROP_YD, rp), (4503, DROP_YD, rp)):   # SV-01→DV-01, DV-02 waste, P-02→ACC-02 — the 3 corridor-drop risers
         for cz in (300, 550, 800):                    # ~300mm down the drop, all below the panel bottom (Z920)

@@ -176,6 +176,19 @@ def floating_clips(ruby, tol=3.0):
         best = min(min(_dseg(q, a, b) for q in probe) for _, a, b in segs)
         if best > tol:
             out.append(f"{nm} at X{cx:.0f} Z{cz:.0f} — nearest pipe {best:.1f}mm away")
+    # loop clamps (a cylinder): the pipe runs along the loop's own axis
+    for m in re.finditer(r'grp\.name = "([^"]*P-clip)"\n\s*ge = grp\.entities\n\s*circle = ge\.add_circle\(\[([^\]]*)\], '
+                         r'\[([^\]]*)\].*?pushpull\(([-\d.]+)\.mm\)', ruby, re.S):
+        nm = m.group(1)
+        if nm.startswith("Cct"):
+            continue
+        c0 = [float(v) for v in re.findall(_NUM, m.group(2))]
+        nv = [float(v) for v in m.group(3).split(",")]
+        h = float(m.group(4))
+        probe = [tuple(c0[i] + nv[i] * h * k / 10 for i in range(3)) for k in range(11)]
+        best = min(min(_dseg(q, a, b) for q in probe) for _, a, b in segs)
+        if best > tol:
+            out.append(f"{nm} at X{c0[0]:.0f} Z{c0[2]:.0f} — nearest pipe {best:.1f}mm away")
     return out
 
 

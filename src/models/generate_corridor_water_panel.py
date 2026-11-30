@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, CV_4721K15, SV_3525N13, RA_4880K083, FA_4880K81, NIP_9173K31, PVC40_OD, PVC40_SOCK, TEE40_1IN, PVC40_EL90_G, RC_4880K001, MA_4880K61, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, CV_4721K15, SV_3525N13, RA_4880K083, FA_4880K81, NIP_9173K31, PVC40_OD, PVC40_SOCK, TEE40_1IN, PVC40_EL90_G, RC_4880K001, MA_4880K61, LC_3225T27, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -1038,24 +1038,45 @@ SB_NEAR_CLAMP_Z  = (560, 820, 960)            # 3 clamp rows (near) — 3rd adde
 C_CLIP = "#55575e"                            # cushioned P-clip strap
 
 
-def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok=False):
-    """A pipe P-clip on a ply-offcut standoff block: the block fills from the backing face (a Yd plane)
-    to the pipe's back surface; the cushioned strap wraps the pipe and screws through into the block.
-    `vertical` = the pipe runs along Z (band thin in Z), else along X (band thin in X).
-    Refuses a pipe closer than CLIP_SHIM to its face unless `flush_ok` (a documented exception)."""
+def loop_clamp(rp):
+    """The McMaster loop clamp for a line of radius rp: 3225T27 (1/2in pipe), 3225T251 (3/4in), 3225T34 (1in pipe, 1in hose)."""
+    return LC_3225T27 if rp < 12 else LC_3225T251 if rp < 15 else LC_3225T34
+
+
+def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok=False, tab=1):
+    """A pipe loop clamp (loop_clamp(rp), at its drawing size) on a ply-offcut standoff block: the cushioned loop
+    wraps the pipe, its tab lies flat on the block and screws into it; the block fills from the backing face (a Yd
+    plane) to the loop's outside.  The tab runs along X off a vertical pipe (`vertical` = along Z), along Z off a
+    horizontal one (along X), on the `tab` side (+1 / -1).  Refuses a pipe closer than CLIP_SHIM to its face unless `flush_ok` (a documented exception)."""
     if not flush_ok and abs(pipe_y - face_y) - rp < CLIP_SHIM - 0.5:
         raise ValueError(f"{nm}: pipe {abs(pipe_y - face_y) - rp:.1f}mm off its face — "
                          f"the clip standoff rule needs >= {CLIP_SHIM}mm")
+    c = loop_clamp(rp)
     s = 1 if pipe_y > face_y else -1
-    back = pipe_y - s * rp
+    ro = rp + (c["H"] - c["ID"]) / 2               # loop outside radius on this pipe
+    mount = pipe_y - s * ro                        # the tab's face (the loop's outside, toward the backing)
+    reach = c["HOLE_C"] + c["HOLE"] / 2 + 4        # block runs past the screw hole
     out = []
-    y0, y1 = sorted((face_y, back))
+    y0, y1 = sorted((face_y, mount))
     if y1 - y0 > 0.5:
-        out.append(draw.ruby_box(nm + " shim block (ply offcut)", cx - foot / 2, y0, cz - foot / 2,
-                                 foot, y1 - y0, foot, color=draw.C_PLY))
-    sy0, sy1 = sorted((back, pipe_y + s * (rp + 2)))
-    bx, bz = (28, 16) if vertical else (16, 28)
-    out.append(draw.ruby_box(nm, cx - bx / 2, sy0, cz - bz / 2, bx, sy1 - sy0, bz, color=C_CLIP))
+        ext = foot / 2 + max(foot / 2, reach)
+        lo = -foot / 2 if tab > 0 else foot / 2 - ext
+        if vertical:
+            out.append(draw.ruby_box(nm + " shim block (ply offcut)", cx + lo, y0, cz - foot / 2,
+                                     ext, y1 - y0, foot, color=draw.C_PLY))
+        else:
+            out.append(draw.ruby_box(nm + " shim block (ply offcut)", cx - foot / 2, y0, cz + lo,
+                                     foot, y1 - y0, ext, color=draw.C_PLY))
+    ax = "z" if vertical else "x"
+    b = [cx, pipe_y, cz]; b["xyz".index(ax)] -= c["W"] / 2
+    out.append(draw.ruby_cylinder(nm, *b, ro, c["W"], color=C_CLIP, axis=ax))
+    ty0, ty1 = sorted((mount, mount + s * 2 * c["T"]))
+    tl = c["L"] - c["H"] / 2                       # tab reach past the loop center
+    t0 = 0 if tab > 0 else -tl
+    if vertical:
+        out.append(draw.ruby_box(nm + " tab", cx + t0, ty0, cz - c["W"] / 2, tl, ty1 - ty0, c["W"], color=C_CLIP))
+    else:
+        out.append(draw.ruby_box(nm + " tab", cx - c["W"] / 2, ty0, cz + t0, c["W"], ty1 - ty0, tl, color=C_CLIP))
     return "\n".join(out)
 
 # Drilled clearance holes through the corridor ply (module-level so the cut sheet counts them).
@@ -1168,7 +1189,13 @@ def support_boards(sides=("far", "near", "near-upper", "far-upper")):
             vz = STN_VALVE_ZS.get(lane)
             zs = (vz - VALVE_CLIP_OFF, vz + VALVE_CLIP_OFF) if vz else ()
             for cz in zs + tuple(z for z in STN_CLIP_ZS if not vz or abs(z - vz) > 100):
-                p.append(clip_on_block(f"Station riser P-clip ({lane})", rx, cz, YD_FAR - EQT, ryd, True, rp=RP1))
+                # tab away from a neighbor lane's valve at this height (the tab reaches ~35mm along X)
+                near = [(STN_X[o] - rx, oz) for o, oz in STN_VALVE_ZS.items() if o != lane and abs(STN_X[o] - rx) < 80 and abs(oz - cz) < 70]
+                if any(d > 0 for d, _ in near) and any(d < 0 for d, _ in near):   # valves both sides: step past them
+                    cz = (max(oz for _, oz in near) + 70) if cz > (vz or cz) else (min(oz for _, oz in near) - 70)
+                    near = []
+                tb = -1 if any(d > 0 for d, _ in near) else 1
+                p.append(clip_on_block(f"Station riser P-clip ({lane})", rx, cz, YD_FAR - EQT, ryd, True, rp=RP1, tab=tb))
     # near-upper board also backs two HORIZONTALS: P-05-inlet brown (Z1300) + P-03 grey (Z1902)
     if "near-upper" in sides:
         for hx, hz in ((PXC - 24, 1300), (PXC + 36, 1300), (PXC - 39, 1902)):

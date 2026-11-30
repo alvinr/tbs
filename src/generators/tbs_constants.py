@@ -861,7 +861,7 @@ PULL_CORD_BOTTOM_Z = SHELF_H + 105   # 1180 — pull-cord bottom Z (clears the s
 # ── Chemistry prep tap (pinhole wall, tees off blue supply line) ─────────────
 TAP_X          = 1130    # tap X (mm) — relocated LEFT of the shelf (battery bank is to the right) [rev13; was 3729]
 TAP_Z          = 1150    # spout outlet height AFF (mm) — ~75mm above the shelf; the riser tops at SHELF_STOW_TOP_Z
-TAP_PIPE_OD    = 25      # branch pipe OD (mm) — 3/4" PVC Sch-40
+TAP_PIPE_OD    = 26.7    # branch pipe OD (mm) — 3/4" PVC Sch-40 (Charlotte / ASTM D1785)
 TAP_WALL_T     = 3       # branch pipe wall thickness (mm) — reserved (spec; not yet drawn)
 
 
@@ -1006,6 +1006,15 @@ PVC40_EL90_G = {"1/2": 12.7, "1": 17.5}
 # McMaster 4880K001 — 1in socket x 1/2in socket Sch40 PVC reducing coupling (eng-specs/4880K001...pdf). Labeled 2.219in
 # long; scaled: 1in body Ø1.606in x 1.08in, 1/2in end Ø1.096in x 0.75in, shoulder between.
 RC_4880K001 = {"L": 56.4, "L1": 27.4, "D1": 40.8, "LH": 19.05, "DH": 27.8}
+# McMaster vibration-damping loop clamps, 304 SS + EPDM cushion (eng-specs/3225T27, 3225T34, 3225T251 ...pdf). Labeled:
+# ID, loop outside height H (the loop wall = (H - ID) / 2), overall length L, band width W, band thickness T, mounting hole
+# Ø and its distance from the loop center. 3225T27 = 1/2in pipe, 3225T251 = 3/4in pipe, 3225T34 = 1in pipe + the 1in hose.
+LC_3225T27 = {"ID": 22.2, "H": 28.9, "L": 43.1, "W": 12.7, "T": 0.8, "HOLE": 6.8, "HOLE_C": 22.2}
+LC_3225T251 = {"ID": 28.6, "H": 36.2, "L": 53.0, "W": 15.9, "T": 1.3, "HOLE": 10.3, "HOLE_C": 28.6}
+LC_3225T34 = {"ID": 31.75, "H": 38.9, "L": 54.4, "W": 12.7, "T": 1.0, "HOLE": 6.7, "HOLE_C": 28.6}
+# HYDROMAXX 6213100025 1in clear reinforced PVC suction hose (Home Depot spec): ID 1in, OD 1.29in. Tray sump -> P-04 and
+# the IBC flex jumpers.
+HOSE_HYDROMAXX_OD = 32.8
 # McMaster 4880K61 — 1/2in Sch40 PVC straight adapter, cement socket female x NPT male (eng-specs/4880K61...pdf). 3W-DV-01
 # ports. Labeled: 1.573in long, socket OD 1.08in, socket depth 0.77in, hex 1.111in. Scaled: socket body 0.655in, hex 0.26in.
 MA_4880K61 = {"L": 40.0, "SOCK_L": 16.6, "D_SOCK": 27.4, "HEX_T": 6.6, "D_HEX": 28.2, "D_THR": 21.3, "SOCK_DEPTH": 19.6,

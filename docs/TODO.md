@@ -99,7 +99,7 @@ Spec'd 2026-11-20, priced as estimates in `parts.py`; rows are in `src/generator
 - [ ] `drain-pump-switches` — S-05 / S-03: 1-pole (SPST) IP67 sealed rocker, 12V ≥10A, in a ~50×75mm surface box (×2; $10–20 ea est)
 - [ ] `pump-switches` — master pump switch: 2-pole (DPST) IP67 sealed rocker/disconnect, 12V ≥10A/pole (×1; ~$13 est)
 - [ ] `camlock-dust-cap-2in` — 2" PP camlock dust cap for the 2" male adapter (Banjo 200CAP style), tethered (×3; $6–15 ea est)
-- [ ] `check-valve-half` — CV-2 / CV-3: 1/2" PVC spring check valve on the waste legs into the IBC-4 merge (×2)
+- [x] `check-valve-half` — CV-2 / CV-3: McMaster 4721K13 ½in PVC true-union ball check, $57.38 ea (2026-11-29; CV-1 → 4721K15 $81.62). Still to model at drawing size in water.skp.
 - [ ] `spray-manifold-clips` — cushioned 3/4" pipe clips for the spray manifold mount (10-pack)
 
 ## 🛢️ Use the totes' own openings — no tote-wall penetrations (2026-11-24) — FEASIBILITY DONE, DECISION PENDING

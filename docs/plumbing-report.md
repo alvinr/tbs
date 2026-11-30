@@ -287,6 +287,8 @@ The Shurflo 2088 pumps carry integral check valves, but those sit upstream of th
 guards the one non-pumped path, the X1 fresh fill from a pressurized supply. CV-2 and CV-3 make the two waste legs
 one-way where they share the IBC-4 merge tee. All three are in the IBC zone, not on a panel.
 
+All three are PVC true-union ball checks with fluoroelastomer seals (1 psi cracking, horizontal or vertical): McMaster [4721K15](https://www.mcmaster.com/4721K15/) for CV-1 (133mm end to end, Ø76 union nuts) and [4721K13](https://www.mcmaster.com/4721K13/) for CV-2/CV-3 (118mm, Ø57). The unions let each be lifted out without cutting the riser.
+
 ### 3.4 Sample Taps (SV-01, SV-02)
 
 | Valve | Size | Panel | Function |

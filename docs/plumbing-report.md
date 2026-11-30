@@ -307,8 +307,9 @@ Series 685 poppet checks ([US Plastic 22210](https://www.usplastic.com/catalog/i
 
 **SV-01** gives the filter output a sampling point. It is an in-line PVC sampling valve
 ([McMaster 3525N13](https://www.mcmaster.com/3525N13/)): the line runs straight through it and never shuts off, and its
-handle opens a 1/4" side outlet, fitted with a short downturned spout. Its ends are 1/2" male NPT, so each side lands
-on a 1/2" female adapter; on SV-01's 1" filtered line each side is instead a 1" socket × 1/2" FNPT reducing adapter
+handle opens a 1/4" side outlet, fitted with a 2" downturned spout (a 1/4" Sch80 NPT-male pipe adapter,
+[McMaster 9173K31](https://www.mcmaster.com/9173K31/)). Its ends are 1/2" male NPT, so each side lands
+on a 1/2" socket × FNPT female adapter ([McMaster 4880K81](https://www.mcmaster.com/4880K81/)); on SV-01's 1" filtered line each side is instead a 1" socket × 1/2" FNPT reducing adapter
 ([McMaster 4880K083](https://www.mcmaster.com/4880K083/)). It sits on
 the panel face **above the spill line**, spout pointing toward the operator so a cup fits beneath it from the right
 walkway. SV-02 is the same valve on the 1/2" P-04 discharge, ahead of 3W-DV-02.

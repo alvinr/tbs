@@ -36,6 +36,7 @@ physically wrong — the class that only ever surfaced when a render was eyeball
             a member edge — the BC-C/BC-W 3mm-edge class), FLOATING (pierces no structural member), and
             PROJECT (shank runs well past the grip — the "bolts projecting past the plates" class).
 """
+import math
 import sys, os, json, re
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -934,7 +935,55 @@ def main():
         print(f"    +  PIPE  {nb:44.44s}  corner ({pt[0]},{pt[1]},{pt[2]})  no elbow/fitting")
     plate_hits = subplate_pass(data)
     valve_hits = valves_pass(data)
-    return 1 if (hits or worst or corners or plate_hits or valve_hits) else 0
+    label_hits = labels_pass()
+    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits) else 0
+
+
+LABEL_RUBY = r"""
+m = Sketchup.active_model
+gs = []
+st = m.entities.to_a.map { |e| [e, Geom::Transformation.new] }
+while (x = st.pop)
+  e, t = x
+  next unless e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)
+  tt = t * e.transformation
+  ents = e.is_a?(Sketchup::Group) ? e.entities : e.definition.entities
+  unless e.name.to_s.empty? || e.hidden?
+    b = Geom::BoundingBox.new
+    ents.grep(Sketchup::Face).each { |f| f.vertices.each { |v| b.add(tt * v.position) } }
+    gs << [e.name, [b.min.x.to_mm, b.min.y.to_mm, b.min.z.to_mm, b.max.x.to_mm, b.max.y.to_mm, b.max.z.to_mm]] unless b.empty?
+  end
+  ents.each { |c| st << [c, tt] }
+end
+tx = m.entities.grep(Sketchup::Text).select { |t| t.vector.length > 0 }.map { |t| [t.text, [t.point.x.to_mm, t.point.y.to_mm, t.point.z.to_mm]] }
+{ "g" => gs, "t" => tx }.to_json
+"""
+
+
+def labels_pass(tol=1.0):
+    """Every leader label's arrow TIP must land ON the part it names: on a group whose name contains the label's
+    first word (BV-03 -> "BV-03 (P-02 suction)", P-01 -> "Pump P-01 ... body", F1 -> "Filter F1 sump"); a label whose
+    first word names no group (CV-1, IBCs, PINHOLE) must at least land on some part.  Catches a tip left behind
+    when its part moved (a hard-coded label coordinate) or parked on the neighboring pipe."""
+    d = json.loads(send_ruby(LABEL_RUBY))
+    groups = [(n, b) for n, b in d["g"] if not any(k in n.lower() for k in ("swing", "ghost"))]
+
+    def dist(p, b):
+        return math.sqrt(sum(max(b[i] - p[i], p[i] - b[i + 3], 0) ** 2 for i in range(3)))
+    out = []
+    for text, p in d["t"]:
+        first = text.split("\n")[0].strip()
+        key = re.split(r"[ (]", first)[0]
+        own = [b for n, b in groups if key in n]
+        pool = own or [b for _, b in groups]
+        gap = min((dist(p, b) for b in pool), default=1e9)
+        if gap > tol:
+            near = min(groups, key=lambda g: dist(p, g[1]))[0] if groups else "-"
+            out.append((first, gap, near, p))
+    print(f"label tips off their part={len(out)}")
+    for first, gap, near, p in out:
+        print(f"  LABEL {first:30.30s}  tip ({p[0]:.0f},{p[1]:.0f},{p[2]:.0f}) {gap:.0f}mm off it — nearest: {near[:40]}")
+    return out
 
 
 def butt_corners(pipes, junctions, tol=1.5):

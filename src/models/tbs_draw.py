@@ -592,7 +592,7 @@ def ruby_elbow(name, A, O, Rc, normal, d_in, theta, r,
     return '\n'.join(out)
 # 3D label leaders — one rule for every model: each LABEL offset scaled by LEADER_SCALE, capped at LEADER_MAX (mm).
 LEADER_SCALE = 0.6
-LEADER_MAX = 500
+LEADER_MAX = 400
 
 
 def leader_vec(dx, dy, dz):

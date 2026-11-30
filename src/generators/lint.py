@@ -1236,7 +1236,8 @@ def warn_money_should_be_placeholder() -> tuple[bool, list[str]]:
 def gate_send_guard() -> tuple[bool, list[str]]:
     """Every SketchUp model generator's --send goes through sketchup_client.send_model(), which refuses to rebuild
     the live doc unless it IS that model (its title) — a send can never clobber another open model.  Fails any
-    model generator (src/models/generate_*.py) that passes its model Ruby straight to send_ruby()."""
+    model generator (src/models/generate_*.py) that passes its model Ruby straight to send_ruby(), or that
+    scripts a SketchUp model.save (the single-writer rule: the user saves every .skp)."""
     import glob, re
     msgs = []
     for f in sorted(glob.glob(os.path.join(ROOT, "src", "models", "generate_*.py"))):
@@ -1244,12 +1245,15 @@ def gate_send_guard() -> tuple[bool, list[str]]:
             if re.search(r"send_ruby\(\s*ruby\b", line):
                 msgs.append(f"{os.path.relpath(f, ROOT)}:{i}  --send calls send_ruby(ruby) — use send_model(ruby) "
                             "(refuses unless the active SketchUp doc is this model)")
-    return (not msgs), (msgs or ["every model generator's --send goes through the send_model() title guard"])
+            if not line.lstrip().startswith("#") and re.search(r"\.save\s*\(|\bm\.save\b|active_model\.save", line):
+                msgs.append(f"{os.path.relpath(f, ROOT)}:{i}  scripts a SketchUp model.save — the user is the sole saver "
+                            "of every .skp (File>Save); generators only --send")
+    return (not msgs), (msgs or ["every model generator's --send goes through the send_model() title guard; none scripts a .skp save"])
 
 
 GATES = [
     ("diagrams authored in mm (no canvas scale factor)", gate_diagram_mm_native),
-    ("model --send only into its own SketchUp doc (send_model title guard)", gate_send_guard),
+    ("model --send only into its own SketchUp doc; no scripted .skp save", gate_send_guard),
     ("water pipes: fluid colors + clips on standoff blocks", gate_pipe_fluid_colors),
     ("water pipes supported + connected (no floating clip, no collapsed elbow)", gate_pipe_supports),
     ("license headers on every .py/.rb/.md", gate_license_headers),

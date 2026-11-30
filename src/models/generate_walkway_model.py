@@ -31,7 +31,6 @@ Usage
     python3 src/models/generate_walkway_model.py            # print Ruby
     python3 src/models/generate_walkway_model.py --save      # write .rb
     python3 src/models/generate_walkway_model.py --send      # push to SketchUp
-    python3 src/models/generate_walkway_model.py --send --skp # + save models/walkway.skp
 """
 
 import os
@@ -1084,8 +1083,6 @@ if __name__ == "__main__":
                         help="Write Ruby to src/models/walkway.rb")
     parser.add_argument("--send", action="store_true",
                         help="Send the Ruby straight to the running SketchUp")
-    parser.add_argument("--skp", action="store_true",
-                        help="After --send, save models/walkway.skp")
     args = parser.parse_args()
 
     ruby = generate_ruby()
@@ -1103,16 +1100,6 @@ if __name__ == "__main__":
         except SketchupError as e:
             print(f"  error: {e}", file=sys.stderr)
             sys.exit(1)
-
-    if args.skp:
-        if not args.send:
-            print("  --skp requires --send", file=sys.stderr)
-            sys.exit(1)
-        from sketchup_client import send_ruby
-        skp = os.path.abspath(os.path.join(os.path.dirname(__file__),
-                                           "..", "..", "models", "walkway.skp"))
-        print(f"  saving {skp} ...")
-        print("  " + send_ruby('m=Sketchup.active_model; "saved=#{m.save(' + repr(skp) + ')}"'))
 
     if not args.save and not args.send:
         print(ruby)

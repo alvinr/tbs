@@ -604,5 +604,6 @@ fi
 # Note: the 3D-model -> Sketchfab push lives in the model workflow, not here.
 # It needs SketchUp open (to export .dae) and must rewrite the embed UID *before*
 # the site builds, so run it as part of updating the model:
-#   python3 src/models/generate_sketchup_model.py --save --send --sketchfab
+#   python3 src/models/generate_sketchup_model.py --save --send   (then File>Save in SketchUp)
+#   python3 src/models/push_sketchfab.py overview
 # then `bash scripts/publish.sh` deploys the updated embed (project-summary.md).

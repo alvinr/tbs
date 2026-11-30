@@ -193,7 +193,8 @@ ripple into both.
   2. Query the live model (`Sketchup.active_model.title` via `eval_ruby`). **Enforced in code:** every model
      generator's `--send` goes through `sketchup_client.send_model()`, which refuses unless the active doc's title is
      that model (a blank untitled doc only with `TBS_SEND_INTO_BLANK=1`); `lint.py` GATE *model --send only into its
-     own SketchUp doc* fails any generator that calls `send_ruby(ruby)` directly. **If it matches** the model
+     own SketchUp doc; no scripted .skp save* fails any generator that calls `send_ruby(ruby)` directly or scripts a
+     `model.save` (no generator has a save flag). **If it matches** the model
      you're sending → you MAY `--send` WITHOUT asking (rebuilding the same model into its own open doc
      is safe — no clobber), then verify (`eval_ruby` read-only). **If it does NOT match** → do NOT send;
      ASK ALVIN to open the right model and wait for confirmation.

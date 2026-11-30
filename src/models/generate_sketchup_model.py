@@ -839,12 +839,6 @@ if __name__ == "__main__":
                         help="Write Ruby to src/models/overview.rb")
     parser.add_argument("--send", action="store_true",
                         help="Send the Ruby straight to the running SketchUp")
-    parser.add_argument("--sketchfab", nargs="?", const="overview", default=None,
-                        metavar="MODEL",
-                        help="MANUAL/opt-in: after --send, save the .skp and push the "
-                             "live model to Sketchfab as a NEW model (consumes a "
-                             "Sketchfab upload + resets viewer settings), updating the "
-                             "embed + registry. Logical model name, default: overview")
     args = parser.parse_args()
 
     ruby = generate_ruby()
@@ -862,20 +856,6 @@ if __name__ == "__main__":
         except SketchupError as e:
             print(f"  error: {e}", file=sys.stderr)
             sys.exit(1)
-
-    if args.sketchfab:
-        if not args.send:
-            print("  --sketchfab requires --send", file=sys.stderr)
-            sys.exit(1)
-        import subprocess
-        from sketchup_client import send_ruby
-        skp = os.path.abspath(os.path.join(os.path.dirname(__file__),
-                                           "..", "..", "models", f"{args.sketchfab}.skp"))
-        print(f"  saving {skp} ...")
-        send_ruby('m=Sketchup.active_model; "saved=#{m.save(' + repr(skp) + ')}"')
-        subprocess.run([sys.executable,
-                        os.path.join(os.path.dirname(__file__), "push_sketchfab.py"),
-                        args.sketchfab], check=True)
 
     if not args.save and not args.send:
         print(ruby)

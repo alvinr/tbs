@@ -9,7 +9,7 @@ panel is gone (the filters moved to the pinhole wall).  The four returned pumps
 (P-01/P-03/P-04/P-05) + ACC-01 and the Stage-A tray-drain chain (SV-02 + DV-02) will mount
 on the rear panel facing the operator (added next).  Reuses generate_sketchup_model helpers.
 
-    python3 src/models/generate_corridor_water_panel.py --send --save   # build into the ACTIVE (blank) doc, save corridor-panel.skp
+    TBS_SEND_INTO_BLANK=1 python3 src/models/generate_corridor_water_panel.py --send   # build into a blank doc (File>Save it yourself)
 """
 import sys, os, argparse, math
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -1673,18 +1673,14 @@ model.commit_operation
 '''
 
 
-SKP_PATH = os.path.abspath(os.path.join(_ROOT, "models", "corridor-panel.skp"))
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--send", action="store_true", help="build into the ACTIVE SketchUp doc (open a blank doc first!)")
-    ap.add_argument("--save", action="store_true", help="save the active doc as models/corridor-panel.skp")
     a = ap.parse_args()
     ruby = build()
     if a.send:
-        from sketchup_client import send_model, send_ruby
+        from sketchup_client import send_model
         print(send_model(ruby, name="corridor-panel"))
-        if a.save:
-            print(send_ruby(f'Sketchup.active_model.save({SKP_PATH!r}) ? "saved {SKP_PATH}" : "FAIL"'))
     else:
         print(ruby[:300])

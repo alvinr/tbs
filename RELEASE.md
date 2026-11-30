@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **Circuit-C 12V distribution block moved clear of the IBC-4 draw riser.** The block on the back of the corridor panel sat at the pump column's mid-height, where the 1in IBC-4 riser climbs the spine lane through its outer 14mm (it already clipped the old ½in riser). It now sits just below the riser's foot (`DIST_BLOCK_Z`, Z1038, which its label also uses), and no longer reaches into the spine; the feed, bus and switch lines follow it.
 - **CV-1 drawn to its McMaster 4721K15 drawing.** It was one Ø76 × 133mm cylinder; it is now the end connectors (Ø44), union nuts (Ø76), thread rings and center body measured from the side view, same 133mm length. The spine-notch seat exception covers all its parts.
 - **Label tips are checked on every send.** `check_interference.py` has a label pass: each leader's tip must land on a part whose name carries the label's first word (or on some part, for context labels), and the interference report lists any that don't. Leader cap lowered to 400mm.
 - **Every water.skp label lands on its part.** Five label tips were left behind when their part moved or were never on it: BV-01 (7mm off), BV-03 (on the pipe 300mm above its valve), X3 (198mm above the port), BV-04 and TAP-01 (30–37mm off). Each now takes its part's own position constant (`BV01_Z`, `BV03_Z`, `EXT_DRAIN_3_H`, `TAP_YD`, `BV04_Z`), so it follows the part.

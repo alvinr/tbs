@@ -399,6 +399,8 @@ def kit(part="all", p02_on_corridor=False):
     return "\n".join(p)
 
 
+DIST_BLOCK_Z = cp.STACK_IN_Z - 70   # Cct-C 12V dist block center (rear of the corridor panel): just below the IBC-4
+#   draw riser's foot — the 1in riser climbs the spine lane above STACK_IN_Z at X5192, through a mid-column block
 TAP_YD = ov.PROC_TRAY_YD_NEAR - 11     # 69 — blue trunk / TAP-01 / BV-04 lane: butts the tray near rim (Yd80)
 BV04_Z = 1010                          # BV-04 (TAP-01 isolation) center Z
 
@@ -544,7 +546,7 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
     (cp.PXC, cp.CTR_Y, cp.PSTACK["P-05"] + cp.PVB_H / 2, "P-05 (Brown drain)", -900, 0,  150),
     (cp.PXC, cp.CTR_Y, cp.PSTACK["P-03"] + cp.PVB_H / 2, "P-03 (Waste drain)", -1000, 0, 150),
     (cp.PXC, cp.CTR_Y, cp.ACC_Z0 + 87, "ACC-01\n(accumulator)", -700, 0, 250),   # + acc_h/2 (body 174)
-    (cp.BACK_X + cp.EQT + 24, cp.CTR_Y, (cp.PSTACK["P-01"] + cp.PSTACK["P-03"]) / 2 + 90, "12V DIST BLOCK\n(Cct C)", 300, 0, 400),   # rear-of-panel Circuit-C distribution block (behind the pump column; feed lands here, bus fans out to the pumps)
+    (cp.BACK_X + cp.EQT + 24, cp.CTR_Y, DIST_BLOCK_Z, "12V DIST BLOCK\n(Cct C)", 300, 0, 400),   # rear-of-panel Circuit-C distribution block (behind the pump column; feed lands here, bus fans out to the pumps)
     # ── ball valves (in-panel pump-suction isolation; BV-01/02 on the BACK-of-panel risers) ──
     (cp.FRONT_X + 221, cp.SB_RISER_YD_NEAR, cp.BV01_Z, "BV-01", -600, 0, 250),   # tip = BV-01 valve center, on the near-board P-01 suction riser
     (cp.BV_FWD_X, cp.BV02_YD, cp.BV02_Z, "BV-02", -350, 0, 200),   # tip = BV-02 valve center (walkway-edge loop); text on the −X operator side
@@ -635,7 +637,7 @@ def panel_power(include_switch=True, part="all"):
     swx = epx + 200                                  # 2179 — master switch 200mm toward the IBC end (clear of the EP kit)
     z_lo = cp.PSTACK['P-01'] + 90                     # 705  — lowest pump tap
     z_hi = cp.PSTACK['P-03'] + 90                     # 1830 — highest pump tap
-    zc   = (z_lo + z_hi) / 2                          # 1268 — vertical center of the pump column
+    zc   = DIST_BLOCK_Z
     # ── MASTER SWITCH on the ELECTRICAL PANEL — one cutoff upstream of EVERYTHING (avoids a
     #    corridor switch + its through-panel wiring; puts BOTH P-02 and the corridor pumps
     #    downstream of it).  Red disconnect lever like the DV handles. ──
@@ -692,7 +694,7 @@ def panel_power(include_switch=True, part="all"):
         p.append(draw.ruby_pipe_run("Cct C branch P-04 (filter skid)", _p04br, cr, color=PWR))
         p.append(draw.ruby_clip_run("Cct C branch P-04", _p04br, spacing=400))
         # ── 12V DISTRIBUTION BLOCK on the REVERSE of the corridor panel + bus + back-taps to pumps ──
-        p.append(draw.ruby_box("12V distribution block (Cct C, rear)", BKX - 24, by - 30, zc - 45, 48, 60, 90, color="#3A3A42"))
+        p.append(draw.ruby_box("12V distribution block (Cct C, rear)", BKX - 24, by - 35, zc - 45, 48, 60, 90, color="#3A3A42"))   # Yd to the spine face (Yd1206), not into it
         # power bus down the back, with SMOOTH elbows turning into the TOP (P-03) and BOTTOM (P-01)
         # pumps as one continuous run; the two middle pumps tee off the bus.
         xin = cp.PXC + cp.PVB_R - 10                      # 5024 — tap tip, 10mm into each pump back

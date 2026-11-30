@@ -100,12 +100,13 @@ Spec'd 2026-11-20, priced as estimates in `parts.py`; rows are in `src/generator
 - [ ] `pump-switches` — master pump switch: 2-pole (DPST) IP67 sealed rocker/disconnect, 12V ≥10A/pole (×1; ~$13 est)
 - [x] `camlock-dust-cap-2in` → McMaster 5535K44 ×3 (2026-11-30). Tether: retaining chain 2084T629 not yet costed.
 - [x] `ibc-npt-bushing` → Charlotte PVC 08200 4400 ×8, `elbow-45-100` → Charlotte PVC023091000HD ×2, `ptfe-tape` → Harvey 178523 5-pack (2026-11-30).
-- [ ] `pipe-support-clips` (×107) — split by pipe OD (½in PVC 0.84in, 1in PVC 1.315in, ½in HDPE trunk) and pick a cushioned clamp for each; the 2026-11-30 Gardner Bender ½in/¾in candidates are too small for PVC pipe OD.
+- [ ] **water.skp draws every water pipe at the ½in 21mm OD, including the 1in lines (OD 33.4mm: X1 fill and Blue cap lines, dip-tube draws, the filter train and SV-01 line).** Model 1in runs at true OD, then re-check lanes, clip standoffs and clearances, and size the clips per line.
+- [ ] `pipe-support-clips` (×107; the model has 109) — split by pipe OD (½in PVC 0.84in, 1in PVC 1.315in, ½in HDPE trunk) and pick a cushioned clamp for each; the 2026-11-30 Gardner Bender ½in/¾in candidates are too small for PVC pipe OD.
 - [x] `check-valve-half` — CV-2 / CV-3: SMC Series 685 (US Plastic 22210, $11.07 ea; 2026-11-29; CV-1 → McMaster 4721K15 $81.62).
 - [x] SMC valves modeled at drawing size in water.skp; the clash check covers diverters and check valves (2026-11-29).
 - [x] 3W-DV-01 → the ½in SMC 639 on reducing bushings (2026-11-29).
 - [x] 3W-DV-01 / SV-01 reducers firmed (2026-11-30): McMaster 4880K001 ×3 (DV-01 ports, ½in stub + male adapter) and 4880K083 ×2 (SV-01). Not drawn in water.skp.
-- [x] `sv-spout` → McMaster 9173K31 ×2 and `pvc-female-adapter-half` → McMaster 4880K81 ×2 (SV-02), firmed 2026-11-30. Model them once their 2-D CAD PDFs are in eng-specs.
+- [x] `sv-spout` → McMaster 9173K31 ×2 and `pvc-female-adapter-half` → McMaster 4880K81 ×2 (SV-02), firmed 2026-11-30. Modeled at drawing size (2026-11-30).
 - [x] SV-01/SV-02 → McMaster 3525N13 modeled at drawing size; in the valve clash check (2026-11-29).
 - [ ] `spray-manifold-clips` — cushioned 3/4" pipe clips for the spray manifold mount (10-pack)
 

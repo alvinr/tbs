@@ -1,9 +1,13 @@
-routing-sources-sha: f4cba712a231
-model=water  pipes=705 solids=812  interferences=0
+routing-sources-sha: 48afd046a8c9
+model=water  pipes=706 solids=812  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
-valve clashes (body, union nut, handle, closed-handle sweep)=0
+valve clashes (body, union nut, handle, closed-handle sweep)=2
+  VALVE SV-02 sample valve female adapter -X        
+    x  P-04 -> SV-02                                (Skid plumbing)
+  VALVE SV-02 sample valve female adapter +X        
+    x  SV-02 -> DV-02                               (Skid plumbing)
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
 grip-bolt orientation/grip flags: 12  (0 OPEN, 12 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)

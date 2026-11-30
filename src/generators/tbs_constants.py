@@ -994,6 +994,13 @@ CV_SMC685 = {"L": 64.0, "D": 36.6, "D_HEX": 32.8, "BODY_L": 21.3, "BODY_OFF": 25
 # SOCK_DEPTH = 1in Sch40 socket depth (ASTM D2466).
 RA_4880K083 = {"L": 46.8, "SOCK_L": 25.4, "D_SOCK": 41.2, "HEX_T": 6.5, "D_HEX": 43.5, "D_SMALL": 28.5,
                "THR_ENG": 13.6, "SOCK_DEPTH": 22.2}
+# McMaster 4880K81 — 1/2in Sch40 PVC straight adapter, cement socket female x NPT female (eng-specs/4880K81...pdf). SV-02
+# each side. Labeled: 1.534in long, OD 1.094in, NPT end 0.750in deep; the socket takes the rest (SOCK_DEPTH = L - THR_L).
+# THR_ENG = 1/2in NPT hand-tight + wrench make-up (ASME B1.20.1).
+FA_4880K81 = {"L": 39.0, "D": 27.8, "THR_L": 19.05, "SOCK_DEPTH": 19.9, "THR_ENG": 13.6}
+# McMaster 9173K31 — 1/4in Sch80 dark-gray PVC pipe adapter, NPT male x plain end, 2in long (eng-specs/9173K31...pdf).
+# Sample spout in each 3525N13 sampling outlet. Labeled: OD 0.540in, 0.40in thread engagement.
+NIP_9173K31 = {"L": 50.8, "D": 13.7, "THR_ENG": 10.2}
 # McMaster 3525N13 — 1/2in PVC in-line sampling valve, MNPT x MNPT run, 1/4in FNPT sampling outlet (eng-specs/3525N13...pdf).
 # SV-01, SV-02. Labeled: run end to end 2.5, handle top 1.02 above the centerline, outlet face to the far side of the body
 # 2.17. Scaled from the drawing: body block, outlet boss Ø, handle section and length.

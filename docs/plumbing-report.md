@@ -307,7 +307,7 @@ Series 685 poppet checks ([US Plastic 22210](https://www.usplastic.com/catalog/i
 
 **SV-01** gives the filter output a sampling point. It is an in-line PVC sampling valve
 ([McMaster 3525N13](https://www.mcmaster.com/3525N13/)): the line runs straight through it and never shuts off, and its
-handle opens a 1/4" side outlet, fitted with a 2" downturned spout (a 1/4" Sch80 NPT-male pipe adapter,
+handle opens a 1/4" side outlet, fitted with a straight 2" spout (a 1/4" Sch80 NPT-male pipe adapter,
 [McMaster 9173K31](https://www.mcmaster.com/9173K31/)). Its ends are 1/2" male NPT, so each side lands
 on a 1/2" socket × FNPT female adapter ([McMaster 4880K81](https://www.mcmaster.com/4880K81/)); on SV-01's 1" filtered line each side is instead a 1" socket × 1/2" FNPT reducing adapter
 ([McMaster 4880K083](https://www.mcmaster.com/4880K083/)). It sits on

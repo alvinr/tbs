@@ -779,9 +779,12 @@ def skid_plumbing(part="all"):
     # ── Leg 2: P-04 OUT → (SV-02 tap) → DV-02 IN, along the row at lz ──
     p04_out = cp.pump_out(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)   # (3380,130,1312)
     dv_in = (ov.PWP_FILTER_X3 - cp.DV_REACH, SROW_YD, lz)     # DV-02 −X run port (3943,130,1250)
-    # the line runs THROUGH SV-02's in-line body at X2 (so no separate tap tee — the sample spout hangs below)
-    p.append(draw.ruby_pipe_run("P-04 -> SV-02 -> DV-02",
-        [p04_out, (dv_in[0], SROW_YD, lz)], rp, color=draw.C_IBC_BROWN))   # STRAIGHT: lz = P-04 OUT Z (no dog-leg)
+    # the line runs THROUGH SV-02's in-line body at X2 on a 4880K81 female adapter each side (straight, lz = P-04 OUT Z)
+    sv_th = cp.SV_3525N13["L"] / 2
+    fa_m, sv2_in = cp.female_adapter("SV-02 sample valve female adapter -X", (ov.PWP_FILTER_X2 - sv_th, SROW_YD, lz), "x", -1)
+    fa_p, sv2_out = cp.female_adapter("SV-02 sample valve female adapter +X", (ov.PWP_FILTER_X2 + sv_th, SROW_YD, lz), "x", +1)
+    p.append("\n".join([fa_m, fa_p, draw.ruby_pipe_run("P-04 -> SV-02", [p04_out, sv2_in], rp, color=draw.C_IBC_BROWN),
+                        draw.ruby_pipe_run("SV-02 -> DV-02", [sv2_out, (dv_in[0], SROW_YD, lz)], rp, color=draw.C_IBC_BROWN)]))
     # ── Leg 3a: DV-02 feed (z+ branch) → F1 IN — the RECYCLE leg into the filter train ──
     fr = ov.BB_OD / 2
     f1_in = (ov.PWP_FILTER_X1 - (fr + 30), ov.PWP_FILTER_YD, ov.PWP_FILTER_TOP_Z - 39)   # (3178,104,2301) — matches f_in("F1")

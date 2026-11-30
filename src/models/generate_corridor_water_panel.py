@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, CV_4721K15, SV_3525N13, RA_4880K083, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, CV_4721K15, SV_3525N13, RA_4880K083, FA_4880K81, NIP_9173K31, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -41,6 +41,7 @@ FRAME_BASE_Z  = ov.FLOOR_PLATE_T + ov.IBC_FOOT_PLATE_T          # 20 — upright
 FRONT_RAIL_CX = FRONT_X + S - ov.IBC_FRONT_RAIL_W / 2           # 4694.8 — narrowed front-rail center
 C_BOLT  = "#3A3A42"
 C_HANDLE = "#C0202A"                      # red diverter handle
+C_SPOUT = "#3C3F44"                       # dark-gray Sch80 PVC sample spout
 
 # ── Under-walkway pipe RIBBON (rev11) ────────────────────────────────────────
 # The four corridor↔pinhole-wall lines (brown→P-02, blue filter return, brown sump
@@ -683,9 +684,9 @@ def sampling_valve(nm, cx, cy, cz, run="x", outlet="+y", color=None):
     p.append(bx(nm + " body block", {ri: -d["BODY_W"] / 2, oi: lo, 2: -d["BODY_H"] / 2}, {ri: d["BODY_W"], oi: ln, 2: d["BODY_H"]}))
     ob = [cx, cy, cz]; ob[oi] += os_ * d["BODY_H"] / 2 if os_ > 0 else -(d["OUT_FACE"])
     p.append(draw.ruby_cylinder(nm + " sampling outlet", *ob, d["D_OUT"] / 2, d["OUT_FACE"] - d["BODY_H"] / 2, color=color, axis=outlet[-1]))
-    face = list(c); face[oi] += os_ * d["OUT_FACE"]
-    tip = list(face); tip[oi] += os_ * 20
-    p.append(draw.ruby_pipe_run(nm + " spout", [tuple(face), tuple(tip), (tip[0], tip[1], tip[2] - 40)], 6.9, color=color))
+    n = NIP_9173K31
+    sp0 = list(c); sp0[oi] += os_ * (d["OUT_FACE"] - n["THR_ENG"]) if os_ > 0 else -(d["OUT_FACE"] - n["THR_ENG"] + n["L"])
+    p.append(draw.ruby_cylinder(nm + " spout", *sp0, n["D"] / 2, n["L"], color=C_SPOUT, axis=outlet[-1]))
     hz0 = d["H_TOP"] - d["HT"]
     lo, ln = along_out(-d["BACK"], d["HL"] - d["BACK"])
     p.append(draw.ruby_cylinder(nm + " handle stem", cx, cy, cz + d["BODY_H"] / 2, 5, hz0 - d["BODY_H"] / 2, color=C_HANDLE, axis="z"))
@@ -694,6 +695,17 @@ def sampling_valve(nm, cx, cy, cz, run="x", outlet="+y", color=None):
     p.append(bx(nm + " handle swing (open)", {ri: -r, oi: -r, 2: hz0}, {ri: 2 * r, oi: 2 * r, 2: d["HT"]}, C_HANDLE))
     p.append("  ents.grep(Sketchup::Group)[-1].hidden = true")
     return "\n".join(p)
+
+
+def female_adapter(nm, end, axis, sd, color=None):
+    """McMaster 4880K81 (FA_4880K81) threaded onto a 1/2in male end at `end`, its socket facing `sd` along `axis`.
+    Returns (ruby, pipe end) — the 1/2in pipe stops at the socket bottom."""
+    d = FA_4880K81
+    k = "xyz".index(axis)
+    s0 = end[k] - sd * d["THR_ENG"]
+    b = list(end); b[k] = s0 if sd > 0 else s0 - d["L"]
+    pe = list(end); pe[k] = s0 + sd * (d["L"] - d["SOCK_DEPTH"])
+    return draw.ruby_cylinder(nm, *b, d["D"] / 2, d["L"], color=color or C_PIPE_FITTING, axis=axis), tuple(pe)
 
 
 def reducing_adapter(nm, end, axis, sd, color=None):

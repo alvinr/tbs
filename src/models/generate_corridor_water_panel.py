@@ -588,15 +588,15 @@ C_BV = "#7A8088"                              # ball-valve body — chrome/steel
 C_TURN_ARROW = "#E02828"                       # ghost arrow: which way a valve lever turns
 
 
-def turn_arrow(nm, c, ui, us, h, fi, wi, ws, R, double=False):
+def turn_arrow(nm, c, ui, us, h, fi, wi, ws, R, double=False, fs=1):
     """A translucent ghost arrow showing which way a quarter-turn lever swings: an arc of radius R about the stem
-    (axis index ui, pointing us), in the plane `h` along the stem, from the lever's rest direction (+axis fi) a
+    (axis index ui, pointing us), in the plane `h` along the stem, from the lever's rest direction (fs * axis fi) a
     quarter turn toward ws * axis wi.  `double` puts a head on both ends (a diverter swings back and forth)."""
     w, th, head = 3.0, 1.5, 0.32                # band width, thickness, arrowhead angle (rad)
     t0, t1 = (head if double else 0.08), math.pi / 2 - head
 
     def pt(t, r):                               # (fi, wi) coordinates of a point at angle t, radius r
-        return r * math.cos(t), ws * r * math.sin(t)
+        return fs * r * math.cos(t), ws * r * math.sin(t)
     n = 12
     outer = [pt(t0 + (t1 - t0) * k / n, R + w / 2) for k in range(n + 1)]
     inner = [pt(t1 - (t1 - t0) * k / n, R - w / 2) for k in range(n + 1)]
@@ -609,7 +609,7 @@ def turn_arrow(nm, c, ui, us, h, fi, wi, ws, R, double=False):
         q = [0.0, 0.0, 0.0]; q[fi] = c[fi] + a; q[wi] = c[wi] + b
         pts.append((q[plane[0]], q[plane[1]]))
     base = c[ui] + h if us > 0 else c[ui] - h - th
-    return draw.ruby_prism(f"{nm} handle turn arrow (ghost)", pts, base, th, color=C_TURN_ARROW, alpha=0.45, axis="xyz"[ui])
+    return draw.ruby_prism(f"{nm} handle turn arrow (ghost)", pts, base, th, color=C_TURN_ARROW, alpha=0.18, axis="xyz"[ui])
 
 
 def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2", nut_end=-1, close_dir=1):
@@ -728,6 +728,7 @@ def sampling_valve(nm, cx, cy, cz, run="x", outlet="+y", handle="+z", color=None
     olo, oln = span(os_, -d["BACK"], d["HL"] - d["BACK"])
     p.append(bx(nm + " handle", {ri: -d["HW"] / 2, oi: olo, hi: hlo}, {ri: d["HW"], oi: oln, hi: hln}, C_HANDLE))
     r = d["HL"] - d["BACK"]
+    p.append(turn_arrow(nm, c, hi, hs, d["H_TOP"] + 2, oi, ri, 1, 0.8 * r, double=True, fs=os_))   # turn direction not on the drawing: either way
     p.append(bx(nm + " handle swing (open)", {ri: -r, oi: -r, hi: hlo}, {ri: 2 * r, oi: 2 * r, hi: hln}, C_HANDLE))
     p.append("  ents.grep(Sketchup::Group)[-1].hidden = true")
     return "\n".join(p)

@@ -199,7 +199,7 @@ isolates the TAP-01 chemistry tap. These five, BV-06 and BV-12 to BV-17 are 1/2"
 (SMC PVC250-8F8F-B, [SMC 250 Series](https://www.specialtymfg.com/catalog/?page=product&cid=250&id=pvc250_8f8f_b_brkt_32939),
 sold by [US Plastic as 22136](https://www.usplastic.com/catalog/item.aspx?itemid=36902)): 67mm long, a 41mm-square body
 and a 67mm lever. The SMC valve's lugged body is wider than the riser
-standoff on the support boards, so each board-backed valve (BV-01, BV-02, BV-03, BV-07, BV-14, BV-15) sits in a through-notch in its board, and no riser
+standoff on the support boards, so each board-backed valve (BV-02, BV-03, BV-07, BV-14, BV-15) sits in a through-notch in its board, and no riser
 clip lands on a valve body: the clips either side hold each valve, so none needs its own bracket. Each handle is fitted so its quarter turn to closed swings toward the open side shown in
 the 3D model: turned the other way, most handles would strike a neighboring riser, clip or frame upright.
 
@@ -396,8 +396,9 @@ board face by **cushioned P-clips**.
 - **Corridor side walls** — one board per wall, each tall enough to carry a **third clamp row**
   on its risers. The far (film-plane) side backs the DV-01
   recycle, P-02 discharge, and P-01→ACC-01 risers (3 clamp rows); the near-lower board carries the
-  P-02 suction riser (BV-03) **and the P-01 suction riser (BV-01)** — the latter pushed onto the
-  board face with two clamps straddling the valve; the near-upper board carries BV-02 / BV-07
+  P-02 suction riser (BV-03) **and the P-01 suction riser (BV-01)**. The P-01 suction comes along the
+  board face, then steps 69mm off it below BV-01 (two 1/2" elbows back to back), so the valve stands
+  clear of the pipes on the board for hand access; two clamps on deep blocks straddle it. The near-upper board carries BV-02 / BV-07
   (P-05 / P-03 suction). Each riser is pulled flush onto its board plane, and the DV-01 recycle
   line runs down the far board between DV-01 and IBC-3.
 - **Drain-riser spine** — the three gray/brown waste risers clamp to the spine's near face; the

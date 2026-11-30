@@ -431,7 +431,6 @@ SPINE_FACE_NEAR = 1206                   # drain-riser spine −Yd face
 SPINE_RISER_YD  = SPINE_FACE_NEAR - CLIP_SHIM - RP   # 1177.5 — the three waste risers + the IBC-4 merge
 X4_OUT_Z     = IBC_VALVE_Z   # 140 — bottom-tier outlet CL (outlets capped; the Blue trunk clip still sits clear of it)
 X4_WRAP_Z       = 1640   # IBC-4 draw riser turns off the spine here (BV-15's lever has hand room under the P-03 cable clips above), −X through panel + shirt in the pump gap (z1520–1740), below BV-07
-BVY_REAR = YD_NEAR + S + CLIP_SHIM + RP  # 1125.3 — Blue draw line's step-off lane above BV-01
 CDK    = "#3A3A42"                       # dark fittings / motor cans
 DVB    = DV_SMC639["BODY"]               # diverter body block (SMC 639)
 DV_REACH = 33                            # pipe end from the diverter center: 9mm into the side ports, 17mm into the inlet
@@ -971,7 +970,9 @@ IBC3_CAP_EXIT_X = 5400                # the draw leaves the cap +X, clear of the
 IBC3_DIP_YD = 975                     # the draw runs -X at STACK_IN_Z along this lane, inside the corridor face
 IBC3_DOSE_HOLE = (4780, ib.BROWN_IBC_Y + 254, IBC_BOTTLE_TOP_Z)   # citric-acid dosing hole: bottle top at the walkway
 #   (−X) edge, wall half (clear of the recycle Yd642 and the draw Yd975); ½in drilled, closed with a 9277K33 cork
-BV01_Z, BV03_Z = 910, 600            # BV-01 (P-01 suction, lever closes clear of its riser's Z1004 jog) / BV-03 (P-02 suction, lever clear below the 1in IBC-3 draw's Z700 jog elbow) on the near board
+BV01_Z, BV03_Z = 960, 600            # BV-01 (P-01 suction, on its stand-off lane above the board turn) / BV-03 (P-02 suction, lever clear below the 1in IBC-3 draw's Z700 jog elbow) on the near board
+BV01_YD = SB_RISER_YD_NEAR + round(2 * PVC40_EL90_H["1/2"] + 5)   # BV-01's lane off the near board (operator access): two 1/2in elbow hubs + 5mm between
+BV01_TURN_Z = PSTACK["P-01"] + PVB_H - 18 + round(2 * PVC40_EL90_H["1/2"] + 5)   # the step off the board, one elbow-to-elbow gap above the P-01 suction run
 VALVE_CLIP_OFF_H = round(BV_SMC250["L"] / 2 + 26)   # 59 — riser clips straddling a 1/2in valve clear its body ends
 # BV-02 / BV-07 sit as LOW on their riser as the clip below them allows (on straight pipe above the riser-foot elbow),
 # for hand room between the lever and the inlet elbow above.
@@ -1108,11 +1109,11 @@ SPINE_HOLES = [               (ov.IBC_COL_X + 830, WASTE_ENTRY_Z, RPH),  # IBC-4
 def board_valves():
     """Valves that sit in front of a side support board: (side, tag, x, z, flow axis, size). Each gets a
     through-notch in its board (the 1in union nut and the 1/2in valve's lugged center block are wider than the riser's standoff), and no riser clip lands on it."""
-    return [("near", "BV-01", FRONT_X + 221, BV01_Z, "z", "1/2"), ("near", "BV-03", IBC3_TEE[0], BV03_Z, "z", "1/2"),
-            ("near", "BV-14", IBC3_DRAW_X, BV14_Z, "z", "1"),
+    return [("near", "BV-03", IBC3_TEE[0], BV03_Z, "z", "1/2"),
+            ("near", "BV-14", IBC3_DRAW_X, BV14_Z, "z", "1/2"),
             ("near-upper", "BV-02", BV_FWD_X, BV02_Z, "z", "1/2"),
             ("near-upper", "BV-07", BV_FWD_X, BV07_Z, "z", "1/2"),
-            ("near-upper", "BV-15", BV15_X, X4_WRAP_Z, "x", "1")]
+            ("near-upper", "BV-15", BV15_X, X4_WRAP_Z, "x", "1/2")]
 
 
 def _valve_window(x, z, axis, size, pad=5):
@@ -1402,10 +1403,10 @@ def plumbing(part="all", sump_on_skid=False):
     #    down the draw plane through BV-12 (IBC-1) / BV-13 (IBC-2) → draw tee (Z STN_TEE_Z) → down to BV-01 → P-01.
     #    With both BVs open the fuller tote supplies more, so the pair levels while P-01 runs.
     z01 = _piz("P-01")
-    bvx, bvy = FRONT_X + 221, SB_RISER_YD_NEAR   # 4875 / 1077 — FRONT vertical ON the near board face (BV-01 + clamps)
-    bvy_rear = BVY_REAR                          # the line steps +Yd off the board here, below the brown P-02-suction horizontal
+    bvx, bvy = FRONT_X + 221, SB_RISER_YD_NEAR   # the P-01 suction comes along the near board face
+    bvy_rear = BV01_YD                           # and steps +Yd off it BELOW BV-01, so the valve stands clear of the board
     loopz = 1210                                 # then crosses +Yd to the draw plane, above the P-02 suction and below the tee
-    turnz = 1025                                 # 90° turn off the board face just above the top clamp (z1000)
+    turnz = BV01_TURN_Z
     _p01s = ([pin("P-01"), (PXC, PORT_TURN_YD_IN, z01), (bvx, PORT_TURN_YD_IN, z01), (bvx, bvy, z01),
           (bvx, bvy, turnz), (bvx, bvy_rear, turnz), (bvx, bvy_rear, loopz),
           (bvx, STN_DRAW_YD, loopz), (bvx, STN_DRAW_YD, STN_DRAW_TEE_Z)])
@@ -1426,10 +1427,9 @@ def plumbing(part="all", sump_on_skid=False):
         p.append(ball_valve(f"{tag} ({nm} draw)", rx, STN_DRAW_YD, STN_VALVE_ZS[lane], "z", hdir="-y", close_dir=-1,
                             nut_end=1 if tag == "BV-12" else -1))   # BV-12's union up, clear of the BV-16 riser's clip
     port_jumper(p, "P-01 suction jumper", [pin("P-01"), (PXC, PORT_TURN_YD_IN, z01), (bvx, PORT_TURN_YD_IN, z01), (bvx, bvy, turnz)])
-    p.append(ball_valve("BV-01 (P-01 suction)", bvx, bvy, BV01_Z, "z", hdir="-x"))
-    # P-clips on the P-01 suction riser (on the near board) — straddle BV-01 (z928-972), one below + one above
-    for _cz in (BV01_Z - VALVE_CLIP_OFF_H, BV01_Z + VALVE_CLIP_OFF_H):
-        p.append(clip_on_block("Riser P-clip (near)", bvx, _cz, YD_NEAR + EQT, bvy, True, flush_ok=SB_FLUSH_OK))
+    p.append(ball_valve("BV-01 (P-01 suction)", bvx, bvy_rear, BV01_Z, "z", hdir="-x"))
+    for _cz in (BV01_Z - VALVE_CLIP_OFF_H, BV01_Z + VALVE_CLIP_OFF_H):   # straddle BV-01 on deep blocks off the near board
+        p.append(clip_on_block("Riser P-clip (near)", bvx, _cz, YD_NEAR + EQT, bvy_rear, True))
     # Blue supply IN LINE through ACC-01 (like a filter in the chain): P-01 OUT → ACC IN (+Yd),
     # ACC OUT (−Yd) → trunk out the mouth to the spray bar.
     # The ACC-IN elbow goes OUT HORIZONTALLY (+Yd into the aisle, clear of the P-01 head below) before

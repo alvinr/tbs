@@ -193,11 +193,12 @@ pump, providing steady flow to the spray bar.
 | BV-17 | 1" | Blue valve station | IBC-2 fill — from the X1 fill tee |
 
 BV-01/BV-02/BV-03/BV-07 are the Corridor panel pump-suction isolation valves; **BV-04**
-isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" polypropylene three-piece quarter-turn
-**2-way** ball valves ([Grainger 803HZ1](https://www.grainger.com/product/803HZ1)): 79mm long, with a Ø57mm
-union nut and a 44mm handle. BV-12 to BV-17 are the 1in member of the same family
+isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" PVC quarter-turn **2-way** ball valves with a
+panel-mount bracket ([SMC PVC250-8F8F-B-BRKT](https://www.specialtymfg.com/catalog/?page=product&cid=250&id=pvc250_8f8f_b_brkt_32939),
+sold by [US Plastic as 22136](https://www.usplastic.com/catalog/item.aspx?itemid=36902)): 67mm long, a 41mm-square body
+and a 67mm lever. BV-12 to BV-17 are 1in polypropylene three-piece union valves
 ([Grainger 367G78](https://www.grainger.com/product/BANJO-Manual-Two-Way-Ball-Valve-367G78), Banjo UV100FP): 89mm long,
-with a Ø66mm union nut and a 51mm handle. The union nut is wider than the riser standoff on the support boards, so
+with a Ø66mm union nut and a 51mm handle. The 367G78 union nut is wider than the riser standoff on the support boards, so
 each board-backed valve (BV-01, BV-02, BV-03, BV-07, BV-14, BV-15) sits in a through-notch in its board, and no riser
 clip lands on a valve body. Each handle is fitted so its quarter turn to closed swings toward the open side shown in
 the 3D model: turned the other way, most handles would strike a neighboring riser, clip or frame upright.
@@ -252,8 +253,7 @@ as an **L-port in 3/4″** (Banjo V075BL), which needs reducers to the 1/2″ li
 detent, since some L-ports cross-connect the two inlets at the 4th quarter-turn. The design uses
 **two plain 1/2″ valves** instead:
 
-- **BV-05 — Blue/Brown selector:** a 1/2″ 3-way divert valve (the same US Plastic #22365 used for
-  the diverters), plumbed **2 inlets → 1 outlet**, set at the panel to pick Blue or Brown.
+- **BV-05 — Blue/Brown selector:** the same 1/2″ 3-way valve as 3W-DV-02, plumbed **2 inlets → 1 outlet**, set at the panel to pick Blue or Brown.
 - **BV-06 — spray on/off:** a 1/2″ 2-way ball valve at the **spray-bar feed**, where the operator
   controls flow during the wash pass.
 
@@ -266,6 +266,11 @@ This keeps everything **1/2″ (no reducers)**, avoids the L-port OFF-detent ris
 |-------|------|----------|----------|
 | 3W-DV-01 | 1" FNPT | After the filter train + SV-01 sample tap | Routes filtered water to recycle (IBC-3 Brown buffer) or Black (IBC-4 waste) based on the SV-01 pH reading |
 | 3W-DV-02 | 1/2" FNPT | Skid row, after SV-02 | Routes the tray-drain water into the filters (F-01, recycle) or straight to Black (IBC-4 waste), ahead of the filter train |
+
+3W-DV-02 (and the BV-05 spray selector) is a 1/2" panel-mount SMC Series 639 3-way ball valve
+([US Plastic 22365](https://www.usplastic.com/catalog/item.aspx?itemid=83635); 84mm side port to side port, 52mm lever).
+It has two positions only, bottom port to one side port or to the other, so the two side lines never connect and there is no
+OFF. 3W-DV-01's 1in valve is not yet chosen.
 
 **3W-DV-02** sits ahead of the filters so heavily contaminated drain water can bypass them and
 the recycle loop entirely ([Water System Report §4.2](water-system-report.md)).
@@ -287,7 +292,10 @@ The Shurflo 2088 pumps carry integral check valves, but those sit upstream of th
 guards the one non-pumped path, the X1 fresh fill from a pressurized supply. CV-2 and CV-3 make the two waste legs
 one-way where they share the IBC-4 merge tee. All three are in the IBC zone, not on a panel.
 
-All three are PVC true-union ball checks with fluoroelastomer seals (1 psi cracking, horizontal or vertical): McMaster [4721K15](https://www.mcmaster.com/4721K15/) for CV-1 (133mm end to end, Ø76 union nuts) and [4721K13](https://www.mcmaster.com/4721K13/) for CV-2/CV-3 (118mm, Ø57). The unions let each be lifted out without cutting the riser.
+CV-1 is a 1in PVC true-union ball check ([McMaster 4721K15](https://www.mcmaster.com/4721K15/); 133mm end to end,
+Ø76 union nuts, 1 psi cracking); the unions let it be lifted out without cutting the riser. CV-2 and CV-3 are 1/2" SMC
+Series 685 poppet checks ([US Plastic 22210](https://www.usplastic.com/catalog/item.aspx?itemid=36847); 64mm long,
+Ø37, 1/3 psi cracking), threaded straight into the riser.
 
 ### 3.4 Sample Taps (SV-01, SV-02)
 

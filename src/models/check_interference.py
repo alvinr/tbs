@@ -13,7 +13,7 @@ group's world AABB, classifies them, and reports:
      runs meeting at a shared junction fitting (tee/cross/diverter/valve).  Uses true segment-to-
      segment distance, not AABB overlap, so parallel neighbours and Z-staggered over/unders (a clear
      gap) do NOT flag — only pipes actually crossing through each other.
-  3. VALVE CLASHES — every manual valve (BV-xx), diverter (3W-xx-xx) and check valve (CV-x, the X1 one-way) at catalog size: body, union nut, stem, handle and the
+  3. VALVE CLASHES — every manual valve (BV-xx), diverter (3W-xx-xx), check valve (CV-x, the X1 one-way) and sampling valve (SV-xx) at catalog size: body, union nut, stem, handle and the
      hidden quarter-turn CLOSED-handle sweep, against boards, clips, frame, equipment, other valves and any
      pipe but its own run (valve boxes from vertices, so a rotated valve isn't inflated).
 
@@ -63,7 +63,7 @@ walk = lambda { |ents, t, parent|
       walk.call(e.entities, t * e.transformation, parent) if has_sub
       if has_geom
         xs = []; ys = []; zs = []
-        if e.name.to_s =~ /\A(BV-\d\d \(|3W-[A-Z]{2}-\d\d |CV-\d \(|X1 one-way valve)/
+        if e.name.to_s =~ /\A(BV-\d\d \(|3W-[A-Z]{2}-\d\d |CV-\d \(|SV-\d\d |X1 one-way valve)/
           # valves are often rotated about their own axis: a rotated group's local bounds inflate a cylinder
           # by up to sqrt(2), so take the AABB of the actual vertices
           tt = t * e.transformation
@@ -972,7 +972,7 @@ def butt_corners(pipes, junctions, tol=1.5):
     return hits
 
 
-_VALVE_RE = re.compile(r"^(BV-\d\d(?= \()|3W-[A-Z]{2}-\d\d(?= )|CV-\d(?= \()|X1 one-way valve)")
+_VALVE_RE = re.compile(r"^(BV-\d\d(?= \()|3W-[A-Z]{2}-\d\d(?= )|CV-\d(?= \()|SV-\d\d(?= sample valve)|X1 one-way valve)")
 # A diverter's three pipes end inside its port hubs (threaded in), not through its center: a pipe touching a port
 # hub ("run +", "run -", "branch") is that port's connection.
 _PORT_RE = re.compile(r" (run [+-]|branch)$")
@@ -989,14 +989,12 @@ def valves_pass(data, tol=0.5):
     valves, or any pipe but the valve's own run (a pipe whose AABB contains the valve center).  The main pass
     treats valves, clips and ply as non-obstacles, so without this a real-size valve can sit inside a board."""
     parts = [g for g in data if _VALVE_RE.match(g["n"])]
-    ctr = {}
+    prim = {}                                  # each valve's primary group (the shortest name: its in-line body)
     for g in parts:
         tag = _VALVE_RE.match(g["n"]).group(1)
-        if "handle" in g["n"]:
-            continue
-        mn, mx = ctr.get(tag, (list(g["mn"]), list(g["mx"])))
-        ctr[tag] = ([min(mn[i], g["mn"][i]) for i in range(3)], [max(mx[i], g["mx"][i]) for i in range(3)])
-    ctr = {t: [(a + b) / 2 for a, b in zip(*v)] for t, v in ctr.items()}
+        if tag not in prim or len(g["n"]) < len(prim[tag]["n"]):
+            prim[tag] = g
+    ctr = {t: [(a + b) / 2 for a, b in zip(g["mn"], g["mx"])] for t, g in prim.items()}
     others = [g for g in data if not _VALVE_RE.match(g["n"]) and not is_fastener(g["n"])
               and not any(k in g["n"].lower() for k in _VALVE_SKIP)]
     seen, out = set(), []

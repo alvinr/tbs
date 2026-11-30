@@ -104,7 +104,7 @@ Spec'd 2026-11-20, priced as estimates in `parts.py`; rows are in `src/generator
 - [x] 3W-DV-01 → the ½in SMC 639 on reducing bushings (2026-11-29).
 - [ ] `dv01-reducing-bushing` — 1in×½in PVC Sch40 reducing bushing, spigot × slip (×5: 3W-DV-01 ×3, SV-01 ×2; $1–2 est). Not drawn in water.skp.
 - [ ] `sv-spout` (¼in MNPT sample spout ×2) and `pvc-female-adapter-half` (½in slip×FNPT ×4) — SKU pending.
-- [ ] SV-01/SV-02 → McMaster 3525N13: model at drawing size once its 2-D CAD PDF is in eng-specs.
+- [x] SV-01/SV-02 → McMaster 3525N13 modeled at drawing size; in the valve clash check (2026-11-29).
 - [ ] `spray-manifold-clips` — cushioned 3/4" pipe clips for the spray manifold mount (10-pack)
 
 ## 🛢️ Use the totes' own openings — no tote-wall penetrations (2026-11-24) — FEASIBILITY DONE, DECISION PENDING

@@ -988,6 +988,11 @@ DV_SMC639 = {"RUN_L": 84.0, "BR_L": 50.0, "HUB_D": 32.6, "BODY": 42.0, "H_TOP": 
 # Labeled: length 2.52, body Ø1.44, 1.12 hex ends (across flats; drawn as round across corners), body 0.84 long
 # starting 0.99 from the inlet end.
 CV_SMC685 = {"L": 64.0, "D": 36.6, "D_HEX": 32.8, "BODY_L": 21.3, "BODY_OFF": 25.1}
+# McMaster 3525N13 — 1/2in PVC in-line sampling valve, MNPT x MNPT run, 1/4in FNPT sampling outlet (eng-specs/3525N13...pdf).
+# SV-01, SV-02. Labeled: run end to end 2.5, handle top 1.02 above the centerline, outlet face to the far side of the body
+# 2.17. Scaled from the drawing: body block, outlet boss Ø, handle section and length.
+SV_3525N13 = {"L": 63.5, "D_THR": 21.3, "BODY_W": 28.3, "BODY_H": 25.4, "BACK": 12.7, "OUT_FACE": 42.4, "D_OUT": 25.4,
+              "H_TOP": 25.9, "HT": 6.8, "HL": 31.8, "HW": 14.7}
 # McMaster 4721K15 — 1in PVC true-union ball check, FNPT x FNPT (eng-specs/4721K15...pdf). CV-1 (X1 fill).
 # Labeled: end to end 5.25, union nut Ø3.00 (drawn as one Ø3.00 envelope).
 CV_4721K15 = {"L": 133.4, "D": 76.2}

@@ -260,7 +260,7 @@ def kit(part="all", p02_on_corridor=False):
     svx = SV01_X               # relocated: centered under DV-02 (X3976)
     svz = SV01_CZ              # raised: valve center = filtered-line in-line height (Z1145)
     sv_y = yW + 75             # SV-01 projects only 75mm forward of the wall (cup access; was yL=230)
-    p.append(cp.sample_valve("SV-01 sample valve", svx, sv_y, SV01_ZB, h=70))
+    p.append(cp.sampling_valve("SV-01 sample valve", svx, sv_y, svz, run="x", outlet="+y"))
     tipd = cp.DV_REACH                  # 33 — diverter port-stub tip reach
     DCX, DCY, DCZ = DV01_CX, DV01_CY, DV01_CZ   # DV-01 at the CORRIDOR-ENTRY TURN (just inside the mouth,
     #   reachable from the right walkway), shifted +60mm AWAY from the pinhole wall (+Yd) — the practical
@@ -314,7 +314,7 @@ def kit(part="all", p02_on_corridor=False):
          [f3_hand, (f_out("F3")[0], yW, tie), (svx - 60, yW, tie),          # −Yd to the wall, +X to just −X of SV-01
           (svx - 60, yW, svz),                                       # DOWN the wall to the SV-01 in-line height
           (svx - 60, sv_y, svz),                                     # +Yd forward to the valve lane
-          (svx + 25, sv_y, svz)], draw.C_IBC_BROWN)                       # +X THROUGH the body (in-line) to the +X face
+          (svx + cp.SV_3525N13["L"] / 2, sv_y, svz)], draw.C_IBC_BROWN)    # +X THROUGH the valve (in-line) to its +X thread end
     # after SV-01 the run returns to the plywood (yW) BEFORE routing on to DV-01 — keeps the
     # narrow walkway clear (only SV-01's sample spout projects forward to yL)
     # 4b. SV-01 -> DV-01: ONE filtered line follows the shared surface-perimeter route across the
@@ -332,7 +332,7 @@ def kit(part="all", p02_on_corridor=False):
     # north (90° at the bottom) with NO under-walkway crossing.  Ribbon + DV-01 corridor end are unchanged.
     blane = cp.RIBBON_LANE_X[3]
     pipe("SV-01 -> DV-01 (single filtered line)",
-         [(svx + 25, sv_y, svz),                                               # leave SV-01's +X face (in-line)
+         [(svx + cp.SV_3525N13["L"] / 2, sv_y, svz),                          # leave SV-01's +X thread end (in-line)
           (svx + 50, sv_y, svz),                                               # +X out (dog-leg)
           (blane, sv_y, svz),                                                  # +X at Z1010 OVER the inner beam to the lane X (over the walkway, not under)
           (blane, DROP_YD, svz)]                                                     # −Yd to the ribbon near-rim Yd (still Z1010) — top of the drop
@@ -723,14 +723,15 @@ def skid_row():
     #   hose (already a flexible connection), so only the discharge port needs a jumper here.
     _p4o = cp.pump_out(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, axis="x", face=+1)
     cp._flex_jumper(p, "P-04 discharge jumper", _p4o, (_p4o[0] + 40, _p4o[1], _p4o[2]), draw.C_IBC_BROWN, start=2, maxlen=24)
-    p.append(cp.sample_valve("SV-02 sample valve", ov.PWP_FILTER_X2, SROW_YD, PWP_SV02_Z - 30, h=60))   # IN-LINE: row line runs THROUGH the body (center Z1312 = P-04 OUT), red handwheel free above, spout below
+    p.append(cp.sampling_valve("SV-02 sample valve", ov.PWP_FILTER_X2, SROW_YD, PWP_SV02_Z, run="x", outlet="+y"))   # IN-LINE: row line runs THROUGH the body (center Z1312 = P-04 OUT), red handwheel free above, spout below
     p.append(cp.diverter("3W-DV-02", ov.PWP_FILTER_X3, SROW_YD, SROW_Z0 + 162,
                          run="x", branch="z+", handle="y+", color=draw.C_VALVE))   # IN −X (P-04) · waste +X (corridor) · feed z+ (F1); center Z1312 = P-04 OUT (straight run)
     # SV-02 + DV-02 sit proud of the ply in the filter lane — a ply-offcut MOUNTING BLOCK fills from the panel
     # face to the back of each valve body so it screws to the skid instead of hanging on its pipes.
     # (P-04 has its own integral mounting clip and surface-mounts — no block.)
-    p.append(draw.ruby_box("SV-02 mounting block (ply offcut)", ov.PWP_FILTER_X2 - 25, SKID_FACE_YD,
-                           PWP_SV02_Z - 30, 50, (SROW_YD - 25) - SKID_FACE_YD, 60, color=draw.C_PLY))
+    _sv = cp.SV_3525N13
+    p.append(draw.ruby_box("SV-02 mounting block (ply offcut)", ov.PWP_FILTER_X2 - _sv["BODY_W"] / 2, SKID_FACE_YD,
+                           PWP_SV02_Z - _sv["BODY_H"] / 2, _sv["BODY_W"], (SROW_YD - _sv["BACK"]) - SKID_FACE_YD, _sv["BODY_H"], color=draw.C_PLY))
     _dvb, _dvd = cp.DVB, cp.DV_SMC639["HUB_D"]       # diverter body block footprint / depth off the skid
     p.append(draw.ruby_box("3W-DV-02 mounting block (ply offcut)", ov.PWP_FILTER_X3 - _dvb / 2, SKID_FACE_YD,
                            SROW_Z0 + 162 - _dvb / 2, _dvb, (SROW_YD - _dvd / 2) - SKID_FACE_YD, _dvb, color=draw.C_PLY))
@@ -876,7 +877,7 @@ def skid_plumbing(part="all"):
                         (4150, SKID_CLIP_YD, 948), (4380, SKID_CLIP_YD, 948),                     # P-02→ACC-02 recycle run (panel-bottom lane)
                         (4150, SKID_CLIP_YD, 1050), (4350, SKID_CLIP_YD, 1050),                   # DV-02 waste → IBC-4 run (higher lane, Z1050)
                         (3050, 104, 1450), (3350, 104, 1450), (3650, 104, 1450), (3900, 104, 1450),  # DV-02 feed → F1 recycle run (Z1450, filter lane — 1104mm, ~300mm)
-                        (4230, 110, 1610), (4370, 110, 1610),  # blue ± SV-01 (forward valve lane — standoff)
+                        (4370, 110, 1610),  # +X of SV-01 (forward valve lane — standoff); its −X side is the wall-drop elbow 28mm off the valve, held by the riser clips
                         (3560, 104, 1312), (3820, 104, 1312)): # brown row line → DV-02 (kit-row lane — standoff)
         p.append(cp.clip_on_block("Skid pipe P-clip", rx, cz, skid_face, ryd, False, rp=rp))   # horizontal run
     # Tray-sump suction supports (relocated routing): standard P-clips on the new along-wall

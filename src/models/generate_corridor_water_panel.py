@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, CV_4721K15, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, CV_4721K15, SV_3525N13, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -662,6 +662,41 @@ def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2
         p.append(f"  _rot = Geom::Transformation.rotation([{draw.mm(px)},{draw.mm(py)},{draw.mm(pz)}], [0,0,1], {rot_deg}.degrees)")
         p.append("  ents.grep(Sketchup::Group)[-3..-1].each { |g| g.transform!(_rot) }")
         p.append("")
+    return "\n".join(p)
+
+
+def sampling_valve(nm, cx, cy, cz, run="x", outlet="+y", color=None):
+    """In-line sampling valve (McMaster 3525N13, SV_3525N13) at its drawing size, centered on the line it sits in:
+    male-threaded run ends along `run`, a body block, the 1/4in sampling-outlet boss out along `outlet` (axis+sign)
+    with a short downturned spout for the cup, and the RED lever on top (+Z).  The line never shuts off; a quarter
+    turn of the lever opens the outlet (a hidden sweep box is the check volume)."""
+    color = color or draw.C_VALVE
+    d = SV_3525N13
+    ri, oi = "xyz".index(run), "xyz".index(outlet[-1])
+    os_ = -1 if outlet[0] == "-" else 1
+    c = (cx, cy, cz)
+
+    def bx(n, lo, sz, col=None):              # lo/sz as {axis index: value} relative to the center
+        return draw.ruby_box(n, *[c[k] + lo.get(k, 0) for k in range(3)], *[sz.get(k, 0) for k in range(3)], color=col or color)
+
+    def along_out(a, b):                       # [a, b] measured along +outlet → (world low offset, size)
+        return (a, b - a) if os_ > 0 else (-b, b - a)
+    o0 = [cx, cy, cz]; o0[ri] -= d["L"] / 2
+    p = [draw.ruby_cylinder(nm, *o0, d["D_THR"] / 2, d["L"], color=color, axis=run)]
+    lo, ln = along_out(-d["BACK"], d["BACK"] + d["BODY_H"] / 2)
+    p.append(bx(nm + " body block", {ri: -d["BODY_W"] / 2, oi: lo, 2: -d["BODY_H"] / 2}, {ri: d["BODY_W"], oi: ln, 2: d["BODY_H"]}))
+    ob = [cx, cy, cz]; ob[oi] += os_ * d["BODY_H"] / 2 if os_ > 0 else -(d["OUT_FACE"])
+    p.append(draw.ruby_cylinder(nm + " sampling outlet", *ob, d["D_OUT"] / 2, d["OUT_FACE"] - d["BODY_H"] / 2, color=color, axis=outlet[-1]))
+    face = list(c); face[oi] += os_ * d["OUT_FACE"]
+    tip = list(face); tip[oi] += os_ * 20
+    p.append(draw.ruby_pipe_run(nm + " spout", [tuple(face), tuple(tip), (tip[0], tip[1], tip[2] - 40)], 6.9, color=color))
+    hz0 = d["H_TOP"] - d["HT"]
+    lo, ln = along_out(-d["BACK"], d["HL"] - d["BACK"])
+    p.append(draw.ruby_cylinder(nm + " handle stem", cx, cy, cz + d["BODY_H"] / 2, 5, hz0 - d["BODY_H"] / 2, color=C_HANDLE, axis="z"))
+    p.append(bx(nm + " handle", {ri: -d["HW"] / 2, oi: lo, 2: hz0}, {ri: d["HW"], oi: ln, 2: d["HT"]}, C_HANDLE))
+    r = d["HL"] - d["BACK"]
+    p.append(bx(nm + " handle swing (open)", {ri: -r, oi: -r, 2: hz0}, {ri: 2 * r, oi: 2 * r, 2: d["HT"]}, C_HANDLE))
+    p.append("  ents.grep(Sketchup::Group)[-1].hidden = true")
     return "\n".join(p)
 
 

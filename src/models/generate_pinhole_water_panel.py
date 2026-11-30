@@ -225,7 +225,7 @@ def kit(part="all", p02_on_corridor=False):
     cap_z = f_bot + BB_H - cap_h / 2   # 2301 — filter cap port centerline
     tie = cap_z                # ports are STRAIGHT/horizontal (in-line filter) — no down-elbow
     rp = ov.PUMP_PIPE_OD / 2   # 10.5
-    rp1 = cp.RP1               # the filter train and F3 -> SV-01 -> DV-01 are 1in
+    rp1 = cp.PVC40_OD["1"] / 2  # the filter-skid inter-stage (F1 -> F2 -> F3) stays 1in at the Big Blue ports
     yL, yS = 230, 295          # feed lane / suction+exit lane (clear of the bodies, Yd ≤ 196)
     yW = SKID_CLIP_YD          # wall plane — pipes/valves one clip block off the plywood backing
     waist = ov.PWP_WAIST_Z     # SV-01 + DV-01 reach height
@@ -263,8 +263,8 @@ def kit(part="all", p02_on_corridor=False):
     sv_y = SV01_Y              # SV-01 projects only 75mm forward of the wall (cup access; was yL=230)
     p.append(cp.sampling_valve("SV-01 sample valve", svx, sv_y, svz, run="x", outlet="-z", handle="+y"))   # spout straight down to the cup, lever toward the operator
     sv_th = cp.SV_3525N13["L"] / 2
-    ra_m, sv_pin = cp.reducing_adapter("SV-01 sample valve reducing adapter -X", (svx - sv_th, sv_y, svz), "x", -1)
-    ra_p, sv_pout = cp.reducing_adapter("SV-01 sample valve reducing adapter +X", (svx + sv_th, sv_y, svz), "x", +1)
+    ra_m, sv_pin = cp.female_adapter("SV-01 sample valve female adapter -X", (svx - sv_th, sv_y, svz), "x", -1)
+    ra_p, sv_pout = cp.female_adapter("SV-01 sample valve female adapter +X", (svx + sv_th, sv_y, svz), "x", +1)
     p += [ra_m, ra_p]
     tipd = cp.DV_REACH                  # 33 — diverter port-stub tip reach
     DCX, DCY, DCZ = DV01_CX, DV01_CY, DV01_CZ   # DV-01 at the CORRIDOR-ENTRY TURN (just inside the mouth,
@@ -317,17 +317,19 @@ def kit(part="all", p02_on_corridor=False):
     #    so an elbow at f_out always eats ~one radius back into whatever precedes it — keeping that
     #    leg the same fitting-grey means nothing fluid-colored is intruded and the elbow sits at the
     #    grey extension's end (endpoints get no fitting, so f_out must be an interior vertex).
-    yW1 = yW + rp1 - rp        # the 1in filtered line's wall lane: one clip block off the ply at its own radius
+    yW1 = yW                   # the filtered line's wall lane (1/2in from F3's outlet bushing on)
     f3_hand = (f_out("F3")[0], yW1 + 25, tie)           # handoff on the -Y exit leg, leaving both elbows (port turn + wall turn) a full leg
-    p.append(cp.pvc_run("Filter F3 out port",
-             [(FX["F3"] + (fr - 6), fcy, tie), f_out("F3"), f3_hand], rp1, color=draw.C_PIPE_FITTING))
+    p.append(cp.pvc_run("Filter F3 out port",           # 1in port stub; a 1in x 1/2in bushing (bushing-reducer) in it steps the line down
+             [(FX["F3"] + (fr - 6), fcy, tie), (f_out("F3")[0] - 2 * rp, fcy, tie)], rp1, color=draw.C_PIPE_FITTING))
+    p.append(cp.pvc_run("Filter F3 out port (1/2in)",
+             [(f_out("F3")[0] - 2 * rp, fcy, tie), f_out("F3"), f3_hand], rp, color=draw.C_PIPE_FITTING))
     # F3 -> SV-01: drop down the wall, then dog-leg IN through SV-01's −X face — the filtered line runs
     # HORIZONTALLY through the valve body (in-line, matching SV-02), box over the through-segment.
     pipe("F3 -> SV-01 (wall-mounted drop)",
          [f3_hand, (f_out("F3")[0], yW1, tie), (svx - SV01_DROP_DX, yW1, tie),          # −Yd to the wall, +X to just −X of SV-01
           (svx - SV01_DROP_DX, yW1, svz),                            # DOWN the wall to the SV-01 in-line height
           (svx - SV01_DROP_DX, sv_y, svz),                           # +Yd forward to the valve lane
-          sv_pin], draw.C_IBC_BROWN, rp1)                            # +X into the −X reducing adapter
+          sv_pin], draw.C_IBC_BROWN)                                 # +X into the −X female adapter
     # after SV-01 the run returns to the plywood (yW) BEFORE routing on to DV-01 — keeps the
     # narrow walkway clear (only SV-01's sample spout projects forward to yL)
     # 4b. SV-01 -> DV-01: ONE filtered line follows the shared surface-perimeter route across the
@@ -344,14 +346,13 @@ def kit(part="all", p02_on_corridor=False):
     # Z1010 OVER the inner beam to its own lane X, then DROPS straight down into the ribbon lane — turning
     # north (90° at the bottom) with NO under-walkway crossing.  Ribbon + DV-01 corridor end are unchanged.
     blane = cp.RIBBON_LANE_X[3]
-    _sv_dv = ([sv_pout,                                                        # leave SV-01's +X reducing adapter
+    _sv_dv = ([sv_pout,                                                        # leave SV-01's +X female adapter
           (svx + 50, sv_y, svz),                                               # +X out (dog-leg)
           (blane, sv_y, svz),                                                  # +X at Z1010 OVER the inner beam to the lane X (over the walkway, not under)
           (blane, DROP_YD, svz)]                                                     # −Yd to the ribbon near-rim Yd (still Z1010) — top of the drop
          + cp.ribbon_run(3, (DCX, DCY, cp.RIBBON_Z), (blane, DROP_YD, svz), up_yd=cp.RIBBON_YD_DOWN)[::-1][1:]  # FLUSH entry on the corridor end (no dip) + under-walkway ribbon (lane 3)
          + [dv_in_pe])[::-1]                                                            # rise straight up into the bottom-port male adapter
-    # 1in out of SV-01's adapter, stepping down to 1/2in right after it: the under-walkway ribbon and DV-01 stay 1/2in
-    p.append(cp.reduced_run("SV-01 -> DV-01 (single filtered line)", _sv_dv, draw.C_IBC_BROWN, len(_sv_dv) - 3, 2))
+    pipe("SV-01 -> DV-01 (single filtered line)", _sv_dv, draw.C_IBC_BROWN)
     # 5. DV-01 RECYCLE (run+, +X) → IBC-3 BUFFER tote — the recycle loop's buffer; P-02 pulls from IBC-3.
     #    Blue is fill-only fresh water, so the filtered recycle stays isolated in IBC-3.  Brown-circuit color:
     #    it carries filtered USED water, even though it climbs the far board beside IBC-4.
@@ -364,7 +365,7 @@ def kit(part="all", p02_on_corridor=False):
          (rc_x, cp.SB_RISER_YD_FAR, DCZ),                # +Yd onto the FAR support-board riser plane (#29)
          (rc_x, cp.SB_RISER_YD_FAR, cp.STACK_IN_Z),      # RISE up the board face to the cap-inflow crossing level
          (r_ex, cp.SB_RISER_YD_FAR, cp.STACK_IN_Z)],     # −X along the far board, then −Yd across the corridor into IBC-3
-        draw.C_IBC_BROWN, step_up=(2, 2 * rp1 + 6))      # 1/2in up the board, 1in from the top into the cap line
+        draw.C_IBC_BROWN)
     recycle_elems = list(p[_rec0:])                      # the DV-01 recycle→IBC-3 pieces, captured by identity (material names leak across pipes — don't match by substring)
     # 6. DV-01 WASTE (branch, z+) → the shared IBC-4 merge tee's z− branch (DV-02's waste also lands here,
     #    on the tee run, so the two legs make ONE tote entry).
@@ -661,7 +662,7 @@ def panel_power(include_switch=True, part="all"):
     # The X4 waste pickup (P-03 suction) crosses the back of the panel at Z1700 on the spine lane (Yd1167-1188),
     # right through the BKX/by cable drop: the feed + bus jog +Yd around it, between that pipe and the spine face (Yd1206).
     x4z = cp.X4_WRAP_Z
-    jog_yd = cp.IBC4_SPINE_YD - cp.RP1 - 8            # the bus passes the X4 leg on its −Yd side (the S-05 / S-03 lines hold the +Yd side)
+    jog_yd = cp.SPINE_RISER_YD - cp.RP - 8            # the bus passes the X4 leg on its −Yd side (the S-05 / S-03 lines hold the +Yd side)
     def _jog(top, bot):                               # a vertical drop at (BKX, by) from top to bot, dog-legged around the X4 leg
         return [(BKX, by, x4z + 40), (BKX, jog_yd, x4z + 40), (BKX, jog_yd, x4z - 40), (BKX, by, x4z - 40)] if bot < x4z < top else []
     feed = [(fx, fy, fz), (_rx, fy, fz), (_rx, 65, fz), (_rx, 65, TZ), (_rx, TY, TZ), (pwr_edge_x, TY, TZ),   # exit the switch REAR, jog −X clear of the battery − riser (at Yd100), tuck to Yd65 (front of fuses/busbar, behind the MPPT cross member), rise
@@ -893,7 +894,7 @@ def skid_plumbing(part="all"):
     skid_face = SKID_FACE_YD
     for rx, cz_lo, cz_hi, r in ((edge_x, 1520, 2120, rp),               # DV-02 feed → F1 riser (X2830)
                                 (p04_in[0] - 40, 600, 1080, HOSE_HYDROMAXX_OD / 2),   # tray sump → P-04 hose riser (X3180)
-                                (ov.PWP_SV01_X - SV01_DROP_DX, 1780, 2160, cp.RP1)):  # F3 → SV-01 wall drop (1in)
+                                (ov.PWP_SV01_X - SV01_DROP_DX, 1780, 2160, rp)):  # F3 → SV-01 wall drop
         for cz in (cz_lo, cz_hi):
             p.append(cp.clip_on_block("Skid riser P-clip", rx, cz, skid_face, SKID_CLIP_YD + r - rp, True, rp=r))
     # horizontal-run clamps flagged in review — brown ± ACC-02 (on the panel-bottom lane), blue ±

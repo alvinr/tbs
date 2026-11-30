@@ -187,20 +187,18 @@ pump, providing steady flow to the spray bar.
 | BV-05 | 1/2" | supply | Spray Blue/Brown **SELECTOR** — 1/2″ 3-way divert (same valve as DV-01/02) |
 | BV-06 | 1/2" | spray bar | Spray-bar **ON/OFF** — 1/2″ 2-way ball valve |
 | BV-07 | 1/2" | Corridor | P-03 (waste evacuation) suction isolation |
-| BV-12 | 1" | Blue valve station | IBC-1 draw (dip tube) — to the draw tee → BV-01 |
-| BV-13 | 1" | Blue valve station | IBC-2 draw (dip tube) — to the draw tee → BV-01 |
-| BV-14 | 1" | Near board | IBC-3 draw (dip tube) — to the P-02 / P-05 tee |
-| BV-15 | 1" | IBC-4 | Waste dip-tube draw (pump-gap run at the corridor mouth, X4900 Z1690) — to P-03 |
-| BV-16 | 1" | Blue valve station | IBC-1 fill — from the X1 fill tee |
-| BV-17 | 1" | Blue valve station | IBC-2 fill — from the X1 fill tee |
+| BV-12 | 1/2" | Blue valve station | IBC-1 draw (dip tube) — to the draw tee → BV-01 |
+| BV-13 | 1/2" | Blue valve station | IBC-2 draw (dip tube) — to the draw tee → BV-01 |
+| BV-14 | 1/2" | Near board | IBC-3 draw (dip tube) — to the P-02 / P-05 tee |
+| BV-15 | 1/2" | IBC-4 | Waste dip-tube draw (pump-gap run at the corridor mouth, X4900 Z1690) — to P-03 |
+| BV-16 | 1/2" | Blue valve station | IBC-1 fill — from the X1 fill tee |
+| BV-17 | 1/2" | Blue valve station | IBC-2 fill — from the X1 fill tee |
 
 BV-01/BV-02/BV-03/BV-07 are the Corridor panel pump-suction isolation valves; **BV-04**
-isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" PVC quarter-turn **2-way** ball valves
+isolates the TAP-01 chemistry tap. These five, BV-06 and BV-12 to BV-17 are 1/2" PVC quarter-turn **2-way** ball valves
 (SMC PVC250-8F8F-B, [SMC 250 Series](https://www.specialtymfg.com/catalog/?page=product&cid=250&id=pvc250_8f8f_b_brkt_32939),
 sold by [US Plastic as 22136](https://www.usplastic.com/catalog/item.aspx?itemid=36902)): 67mm long, a 41mm-square body
-and a 67mm lever. BV-12 to BV-17 are 1in polypropylene three-piece union valves
-([Grainger 367G78](https://www.grainger.com/product/BANJO-Manual-Two-Way-Ball-Valve-367G78), Banjo UV100FP): 89mm long,
-with a Ø66mm union nut and a 51mm handle. The 367G78 union nut and the SMC valve's lugged body are wider than the riser
+and a 67mm lever. The SMC valve's lugged body is wider than the riser
 standoff on the support boards, so each board-backed valve (BV-01, BV-02, BV-03, BV-07, BV-14, BV-15) sits in a through-notch in its board, and no riser
 clip lands on a valve body: the clips either side hold each valve, so none needs its own bracket. Each handle is fitted so its quarter turn to closed swings toward the open side shown in
 the 3D model: turned the other way, most handles would strike a neighboring riser, clip or frame upright.
@@ -219,7 +217,11 @@ through **BV-15** (X4900, at the corridor mouth beside BV-07), then up through B
 
 **Tote top caps.** Every tote's inflow enters through its 6" top cap, a two-port cap with two 2" NPT
 ports (Cary 26WA34): X1 feeds both Blue totes, DV-01's recycle feeds IBC-3 (whose second port carries its dip-tube draw), and the merged
-DV-01/DV-02 waste feeds IBC-4. Each line port takes a 2"×1" NPT reducing bushing and a 1" hose barb.
+DV-01/DV-02 waste feeds IBC-4. Each line port takes a 2" MNPT × 1/2" FNPT reducing bushing ([McMaster 4596K437](https://www.mcmaster.com/4596K437/))
+and a 1/2" MNPT hose barb ([McMaster 48315K91](https://www.mcmaster.com/48315K91/)); the flex jumper is 1/2" braided PVC hose
+([Kuriyama K3155-08](https://www.usplastic.com/catalog/item.aspx?itemid=23949), OD 0.750", 200 psi) onto a 1/2" FNPT hose barb
+([McMaster 48315K98](https://www.mcmaster.com/48315K98/)) on the run side. The X1, X3 and X4 bulkheads (Banjo TF200, 2" FNPT through)
+take the same 4596K437 bushing on the inside.
 On the bottom tier (IBC-3, IBC-4) the upper tote's pallet sits on the cage, so each inflow passes in through the
 cage mesh under the top rail, runs over the bottle top beside the cap, rises into the upper pallet's open underside
 (50mm over the cap, to be confirmed on a supplied stack) and turns down into the bushing; the flex jumper sits on the
@@ -272,8 +274,7 @@ This keeps everything **1/2″ (no reducers)**, avoids the L-port OFF-detent ris
 All three (3W-DV-01, 3W-DV-02 and the BV-05 spray selector) are the same 1/2" panel-mount SMC Series 639 3-way ball valve
 ([US Plastic 22365](https://www.usplastic.com/catalog/item.aspx?itemid=83635); 84mm side port to side port, 52mm lever).
 It has two positions only, bottom port to one side port or to the other, so the two side lines never connect and there is no
-OFF. Each diverter is fed through its bottom port and sends the flow out one side or the other (3W-DV-01: recycle or waste; 3W-DV-02: F-01 or waste). The filtered line steps down from 1" to 1/2" just after SV-01 (a 1"×1/2" socket reducer,
-[McMaster 4880K001](https://www.mcmaster.com/4880K001/)), so 3W-DV-01 and its legs are 1/2"; each port takes a 1/2" socket × MNPT male adapter ([McMaster 4880K61](https://www.mcmaster.com/4880K61/)). The line carries only the P-04 drain-pump flow (about 3 gpm), which a 1/2" full-port ball passes easily.
+OFF. Each diverter is fed through its bottom port and sends the flow out one side or the other (3W-DV-01: recycle or waste; 3W-DV-02: F-01 or waste). Each port takes a 1/2" socket × MNPT male adapter ([McMaster 4880K61](https://www.mcmaster.com/4880K61/)). The line carries only the P-04 drain-pump flow (about 3 gpm), which a 1/2" full-port ball passes easily.
 
 **3W-DV-02** sits ahead of the filters so heavily contaminated drain water can bypass them and
 the recycle loop entirely ([Water System Report §4.2](water-system-report.md)).
@@ -287,7 +288,7 @@ Its settings are in the [Operating Manual §4.2](operating-manual.md).
 
 | Valve | Size | Position | Function |
 |-------|------|----------|----------|
-| CV-1 | 1" NPT | X1 bulkhead fill line | Prevents backflow from the Blue totes to the external fill port |
+| CV-1 | 1/2" | X1 bulkhead fill line | Prevents backflow from the Blue totes to the external fill port |
 | CV-2 | 1/2" | DV-01 reject riser, just below the IBC-4 merge tee | One-way into the merge — stops the IBC-4 riser draining back through DV-01 into the filter train |
 | CV-3 | 1/2" | DV-02 waste riser, just below the IBC-4 merge tee | One-way into the merge — stops the DV-01 reject leg back-feeding the DV-02 leg |
 
@@ -295,9 +296,7 @@ The Shurflo 2088 pumps carry integral check valves, but those sit upstream of th
 guards the one non-pumped path, the X1 fresh fill from a pressurized supply. CV-2 and CV-3 make the two waste legs
 one-way where they share the IBC-4 merge tee. All three are in the IBC zone, not on a panel.
 
-CV-1 is a 1in swing check for drinking water ([McMaster 45275K44](https://www.mcmaster.com/45275K44/); 127mm end to
-end, Ø59 body), threaded 1in FNPT both ends and installed horizontal on the X1 fill; with no unions it unscrews from the
-line to come out. CV-2 and CV-3 are 1/2" SMC
+CV-1, CV-2 and CV-3 are 1/2" SMC
 Series 685 poppet checks ([US Plastic 22210](https://www.usplastic.com/catalog/item.aspx?itemid=36847); 64mm long,
 Ø37, 1/3 psi cracking), threaded straight into the riser.
 
@@ -313,8 +312,7 @@ Series 685 poppet checks ([US Plastic 22210](https://www.usplastic.com/catalog/i
 handle opens a 1/4" outlet. The valve is turned on its run so the outlet faces down and the lever faces the
 operator; a straight 2" spout (a 1/4" Sch80 NPT-male pipe adapter, [McMaster 9173K31](https://www.mcmaster.com/9173K31/))
 drops the sample into the cup. Its ends are 1/2" male NPT, so each side lands
-on a 1/2" socket × FNPT female adapter ([McMaster 4880K81](https://www.mcmaster.com/4880K81/)); on SV-01's 1" filtered line each side is instead a 1" socket × 1/2" FNPT reducing adapter
-([McMaster 4880K083](https://www.mcmaster.com/4880K083/)). It sits on
+on a 1/2" socket × FNPT female adapter ([McMaster 4880K81](https://www.mcmaster.com/4880K81/)). It sits on
 the panel face **above the spill line**, with room under the spout for a cup held from the right walkway. SV-02 is the same valve on the 1/2" P-04 discharge, ahead of 3W-DV-02.
 
 SV-01 draws while P-04 pressurizes the filtered line; a ~50 ml sample sets 3W-DV-01
@@ -329,20 +327,17 @@ procedure is in the [Operating Manual §4.2](operating-manual.md).
 |-----|----------|-------------|---------|----------|-------|
 | Pump suction/discharge | Sch 40 | 1/2" | 21.3 | PVC Sch 40 | Matches Shurflo 2088 port thread |
 | DV-02 outputs | Sch 40 | 1/2" | 21.3 | PVC Sch 40 | To F-01 (recycle) or IBC-4 (waste) |
-| SV-01 → DV-01, DV-01 outputs | Sch 40 | 1/2" | 21.3 | PVC Sch 40 | Stepped down after SV-01; to Brown IBC-3 (recycle) or Black IBC-4 |
-| Filter inter-stage | Sch 40 | 1" | 33.4 | PVC Sch 40 | Matches Big Blue 1" NPT ports |
-| Filter outlet → SV-01 | Sch 40 | 1" | 33.4 | PVC Sch 40 | Gravity flow, lower restriction |
-| IBC fill/draw (internal) | Sch 40 | 1" | 33.4 | PVC Sch 40 | Tote cap lines, down to the pump-suction reducers |
+| Filter outlet → SV-01 → DV-01, DV-01 outputs | Sch 40 | 1/2" | 21.3 | PVC Sch 40 | To Brown IBC-3 (recycle) or Black IBC-4 |
+| Filter inter-stage | Sch 40 | 1" | 33.4 | PVC Sch 40 | F-01 → F-02 → F-03 only, matching the Big Blue 1" NPT ports |
+| IBC fill/draw (internal) | Sch 40 | 1/2" | 21.3 | PVC Sch 40 | Tote cap lines, dip-tube draws, Blue valve station, X1 fill |
 | IBC fill/drain (external bulkhead) | Sch 40 | 2" | — | PP (EPDM gaskets) | Bulkhead unions with camlock |
 | Spray bar flex hose | — | 1/2" | — | Reinforced braided PVC | ~4m coiled, BV-06 to beam center feed |
 
-All pump-driven internal runs use 1/2" pipe, matching the Shurflo 2088 pump
-ports (1/2"-14 male parallel thread). The tote cap lines are 1", so the line size
-changes at eight points: a 1/2"→1" bushing at the filter skid inlet (DV-02 output to
-F-01 input), and a 1"×1/2" socket reducer ([McMaster 4880K001](https://www.mcmaster.com/4880K001/))
-on each of the four tote draws just before its pump suction (P-01, P-02, P-05, P-03),
-on the filtered line just after SV-01, and where the DV-01 recycle and the IBC-4 waste
-merge step up into their 1" cap lines.
+Every internal run is 1/2" pipe, matching the Shurflo 2088 pump ports (1/2"-14 male
+parallel thread), except the filter-skid inter-stage, which stays 1" between the Big Blue
+1" NPT ports. The line size changes only at the two ends of the skid: a 1"×1/2" reducer
+bushing in the F-01 inlet and another in the F-03 outlet. The 2" tote-cap ports and the
+X1/X3/X4 bulkheads step straight down to 1/2" through a 2" MNPT × 1/2" FNPT bushing.
 
 ### 4.1 Joint Convention
 
@@ -439,7 +434,7 @@ IBC-1 + IBC-2 (Blue, in parallel: dip tubes → BV-12 / BV-13 → draw tee)
 ```
 
 P-01 draws from the two Blue totes in parallel (a dip tube in each top cap, through BV-12 and BV-13
-into the 1" draw tee), pressurizes through ACC-01 (0.75L accumulator),
+into the draw tee), pressurizes through ACC-01 (0.75L accumulator),
 and delivers through the selector BV-05 and the on/off BV-06 on the pinhole wall. A 4m flexible hose
 connects BV-06 to the spray bar center feed bulkhead.
 
@@ -454,7 +449,7 @@ Tray sump
     │
  3W-DV-02 ──────────────→ IBC-4 waste (heavy contamination)
     │
- 1/2"→1" reducer
+ 1/2"→1" bushing
     │
   F-01  (5μm sediment)
     │

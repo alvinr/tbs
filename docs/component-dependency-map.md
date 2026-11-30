@@ -241,7 +241,7 @@ C — water pumps P-01–P-05 (P-04 on the pinhole-wall filter skid, others in t
 | Depth from pinhole wall | 1,046mm | `PUMP_YD` (= `CORRIDOR_YD_NEAR`) |
 | Protrusion from panel | <!-- BEGIN cdm:PUMP_D -->114<!-- END cdm:PUMP_D -->mm | `PUMP_D` |
 
-*Components: 1" PVC header + isolation valves, 4× 12V pumps on plumbing panel (P-01 Blue spray bar supply,
+*Components: 1/2" PVC header + isolation valves, 4× 12V pumps on plumbing panel (P-01 Blue spray bar supply,
 P-02 Brown recycle via filter, P-03 waste evacuation, P-04 tray sump pickup),
 two 0.75 L pressure accumulators — ACC-01 (corridor, damps the main filter loop) and ACC-02 (on the filter skid, damps the recycle-spray pump P-02), a two-port top cap per tote, a 2" NPS male bottom outlet per tote, all four capped (every tote drawn by dip tube through its cap; IBC-3 through BV-14, IBC-4 through BV-15; the IBC-3/IBC-4 outlets double as clean-outs),
 the Blue valve station (X1 → CV-1 → fill tee → BV-16 / BV-17 → both Blue caps; dip tubes → BV-12 / BV-13 → draw tee → BV-01 → P-01; every tote vented by a bottle-top pressure/vacuum breather), Circuit C.
@@ -268,7 +268,7 @@ cage-on-cage in two columns (near: Brown developer + Blue #1; far: Waste + Blue 
 kept. Held by a **restraint DEEP 4-LEG BOX** at the corridor mouth (2×2×0.120in steel SHS front + back upright pairs
 450mm apart tied by rings + 50×20×3 front retaining bars in the 25mm tote↔film-rail gap + Simpson wall
 joist-hangers + D-ring lashing + 4 floor feet) —
-NOT a load-bearing platform; the totes carry their own stack load. 1" PVC Sch-40 blue supply pipe, spray bar
+NOT a load-bearing platform; the totes carry their own stack load. 1/2" PVC Sch-40 blue supply pipe, spray bar
 (¾" PVC), Blue fill = pressurized supply through each tote's **top cap** (X1, shared T), Brown/Waste drains pumped (X3/X4).
 Legacy `IBC_H_600`=1010 / `IBC_H_STK`=2020 constants are the superseded "600L fill-level" values — kept only
 for the few generators not yet repointed (overview Blue-trunk shelf, walkway/weight context imports).*

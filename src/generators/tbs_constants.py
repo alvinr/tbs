@@ -988,12 +988,6 @@ DV_SMC639 = {"RUN_L": 84.0, "BR_L": 50.0, "HUB_D": 32.6, "BODY": 42.0, "H_TOP": 
 # Labeled: length 2.52, body Ø1.44, 1.12 hex ends (across flats; drawn as round across corners), body 0.84 long
 # starting 0.99 from the inlet end.
 CV_SMC685 = {"L": 64.0, "D": 36.6, "D_HEX": 32.8, "BODY_L": 21.3, "BODY_OFF": 25.1}
-# McMaster 4880K083 — 1in socket x 1/2in FNPT Sch40 PVC reducing adapter (eng-specs/4880K083...pdf). SV-01 each side.
-# Labeled: 1.844in long, 1in socket body, hex 1-5/8in. Scaled from the drawing: socket OD 1.62in, hex 0.26in thick
-# (1.71in in side view), 1/2in end OD 1.12in. THR_ENG = 1/2in NPT hand-tight + wrench make-up (ASME B1.20.1);
-# SOCK_DEPTH = 1in Sch40 socket depth (ASTM D2466).
-RA_4880K083 = {"L": 46.8, "SOCK_L": 25.4, "D_SOCK": 41.2, "HEX_T": 6.5, "D_HEX": 43.5, "D_SMALL": 28.5,
-               "THR_ENG": 13.6, "SOCK_DEPTH": 22.2}
 # Sch40 PVC pipe OD by nominal size (Charlotte pressure dimensional catalog, eng-specs/charlotte-specs.pdf; ASTM D1785).
 # Every pipe is drawn at its true OD (skill_plumbing_drawing rule 9).
 PVC40_OD = {"1/2": 21.3, "3/4": 26.7, "1": 33.4}
@@ -1001,11 +995,12 @@ PVC40_OD = {"1/2": 21.3, "3/4": 26.7, "1": 33.4}
 PVC40_SOCK = {"1/2": 17.5, "3/4": 18.3, "1": 22.2}
 # 1in Sch40 S x S x S tee (Charlotte 401-010): L 3-1/8in overall (run half 39.7), H 1-9/16in center to branch end.
 TEE40_1IN = {"HALF": 39.7, "H": 39.7}
+# 1/2in Sch40 S x S x S tee (Charlotte 401-005): L 2-1/2in overall (run half 31.75), H 1-1/4in center to branch end.
+TEE40_HALF = {"HALF": 31.75, "H": 31.75}
 # Sch40 90° socket elbow, intersection of center lines to socket bottom (Charlotte G: 1/2in 406-005 1/2in, 1in 406-010 11/16in).
 PVC40_EL90_G = {"1/2": 12.7, "1": 17.5}
-# McMaster 4880K001 — 1in socket x 1/2in socket Sch40 PVC reducing coupling (eng-specs/4880K001...pdf). Labeled 2.219in
-# long; scaled: 1in body Ø1.606in x 1.08in, 1/2in end Ø1.096in x 0.75in, shoulder between.
-RC_4880K001 = {"L": 56.4, "L1": 27.4, "D1": 40.8, "LH": 19.05, "DH": 27.8}
+# ... and center to hub end (Charlotte H: 1/2in 406-005 1-1/4in, 1in 406-010 1-19/32in): sets how close a fitting can sit to it.
+PVC40_EL90_H = {"1/2": 31.8, "1": 40.5}
 # McMaster vibration-damping loop clamps, 304 SS + EPDM cushion (eng-specs/3225T27, 3225T34, 3225T251 ...pdf). Labeled:
 # ID, loop outside height H (the loop wall = (H - ID) / 2), overall length L, band width W, band thickness T, mounting hole
 # Ø and its distance from the loop center. 3225T27 = 1/2in pipe, 3225T251 = 3/4in pipe, 3225T34 = 1in pipe + the 1in hose.
@@ -1031,10 +1026,6 @@ NIP_9173K31 = {"L": 50.8, "D": 13.7, "THR_ENG": 10.2}
 # 2.17. Scaled from the drawing: body block, outlet boss Ø, handle section and length.
 SV_3525N13 = {"L": 63.5, "D_THR": 21.3, "BODY_W": 28.3, "BODY_H": 25.4, "BACK": 12.7, "OUT_FACE": 42.4, "D_OUT": 25.4,
               "H_TOP": 25.9, "HT": 6.8, "HL": 31.8, "HW": 14.7}
-# McMaster 45275K44 — 1in swing check valve for drinking water, FNPT x FNPT, no unions (eng-specs/45275K44...pdf).
-# CV-1 (X1 fill). Labeled: end to end 5.00, body Ø2.34. Scaled from the side view: the threaded end each side Ø1.75
-# (over its ribs) x 1.02, the body 2.96 long.
-CV_45275K44 = {"L": 127.0, "D": 59.4, "END_L": 25.9, "END_D": 44.5, "BODY_L": 75.2}
 # Grainger 367G78 (Banjo UV100FP) — 1in PP three-piece union ball valve, FNPT x FNPT union (eng-specs/grainger-367G78.pdf).
 # BV-12..BV-17. Labeled: length 3.493, union nut Ø2-19/32, body Ø1-23/32, handle reach 2, handle top 2.602 above the
 # centerline. NUT_L scaled from the 0.35-scale drawing.

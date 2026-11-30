@@ -974,12 +974,12 @@ IBC_CAP_VENT_H   = 14    # manual-vent plug (Cary 26WA41) head height above the 
 IBC_DOSE_HOLE_D = 12.7  # 1/2in drilled citric-acid dosing hole in the IBC-3 bottle top (mm) — imperial drill; a 9277K33 rubber stopper closes it
 IBC_DOSE_PLUG_D_TOP = 16.7  # 9277K33 tapered plug, large end Ø0.656in (McMaster drawing; small end Ø0.5in = the hole)
 IBC_DOSE_PLUG_L     = 25.4  # 9277K33 plug length 1.000in — seated small end in the hole, it stands proud of the bottle top
-# SMC PVC250-8F8F-B-BRKT — 1/2in PVC two-way ball valve with panel bracket, FNPT x FNPT (eng-specs/PVC250-8F8F-B-BRKT.pdf,
-# inches -> mm). BV-01..BV-07. Labeled: length 2.63; bracket/center block 1.63 wide x 1.65 tall, 0.88 of it above the
-# centerline; center block 0.88 long; handle reach 2.62 from the stem axis, handle top 1.39 above the centerline.
-# Scaled from the 0.70-scale drawing (not dimensioned): hub Ø, handle section, bracket-tab offset and length.
+# SMC PVC250-8F8F-B — 1/2in PVC two-way ball valve, FNPT x FNPT (eng-specs/PVC250-8F8F-B.pdf, inches -> mm). BV-01..BV-07.
+# Held by the riser P-clips either side (no panel bracket). Labeled: length 2.63; center block (with the body's assembly
+# lugs) 1.63 wide x 1.65 tall, 0.88 of it above the centerline, 0.88 long; handle reach 2.62 from the stem axis, handle
+# top 1.39 above the centerline. Scaled from the 0.70-scale drawing (not dimensioned): hub Ø, handle section.
 BV_SMC250 = {"L": 66.7, "D_BODY": 34.0, "BLK_L": 22.4, "BLK_W": 41.4, "BLK_UP": 22.4, "BLK_DN": 19.6,
-             "H_TOP": 35.3, "REACH": 66.6, "HT": 6.4, "HW": 12.7, "TAB_OFF": 11.7, "TAB_L": 31.8, "TAB_T": 2.0}
+             "H_TOP": 35.3, "REACH": 66.6, "HT": 6.4, "HW": 12.7}
 # SMC Series 639 — 1/2in panel-mount 3-way ball valve, FNPT x3 (eng-specs/PVC639-8F8F8F-B_RED_HDL.pdf). 3W-DV-01,
 # 3W-DV-02, BV-05. Labeled: side port to side port 3.31, inlet end to the stem axis 1.97, handle reach 2.06 from the
 # stem axis, handle top 1.51 above the centerline. Scaled from the 0.484-scale drawing: hub Ø, body block, handle section.

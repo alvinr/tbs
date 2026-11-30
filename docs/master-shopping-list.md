@@ -375,9 +375,9 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [6in top fill cap with two 2in NPT ports, HDPE (Cary 26WA34)](https://www.thecarycompany.com/6-inch-blue-top-fill-port-cap-two-2-inch-npt-plugs-for-ibc-totes) (26WA34) | 4 ea | The Cary Company | water | $66 |
 | [90° spray jets, barbed](https://www.homedepot.com/p/302581648) (110B) | 5 10-pack | Local fab | spray | $17 |
 | [Ball valve 1" PP three-piece union, FNPT (Grainger 367G78 / Banjo UV100FP)](https://www.grainger.com/product/BANJO-Manual-Two-Way-Ball-Valve-367G78) (367G78) | 6 ea | Grainger | water | $217 |
-| [Ball valve 1/2" PVC two-way lever, FNPT, panel bracket (SMC PVC250-8F8F-B-BRKT)](https://www.usplastic.com/catalog/item.aspx?itemid=36902) (22136) | 3 ea | US Plastic Corp | water | $62 |
-| [Ball valve 1/2" PVC two-way lever, FNPT, panel bracket (SMC PVC250-8F8F-B-BRKT)](https://www.usplastic.com/catalog/item.aspx?itemid=36902) (22136) | 1 ea | US Plastic Corp | water | $21 |
-| [Ball valve 1/2" PVC two-way lever, FNPT, panel bracket (SMC PVC250-8F8F-B-BRKT)](https://www.usplastic.com/catalog/item.aspx?itemid=36902) (22136) | 2 ea | US Plastic Corp | water | $41 |
+| [Ball valve 1/2" PVC two-way lever, FNPT (SMC PVC250-8F8F-B)](https://www.usplastic.com/catalog/item.aspx?itemid=36902) (22136) | 3 ea | US Plastic Corp | water | $62 |
+| [Ball valve 1/2" PVC two-way lever, FNPT (SMC PVC250-8F8F-B)](https://www.usplastic.com/catalog/item.aspx?itemid=36902) (22136) | 1 ea | US Plastic Corp | water | $21 |
+| [Ball valve 1/2" PVC two-way lever, FNPT (SMC PVC250-8F8F-B)](https://www.usplastic.com/catalog/item.aspx?itemid=36902) (22136) | 2 ea | US Plastic Corp | water | $41 |
 | [Bulkhead fitting 2" NPT (polypropylene)](https://www.usplastic.com/catalog/item.aspx?itemid=32200) (32200) | 3 ea | US Plastic Corp | water | $63 |
 | [IBC outlet cap, 2in NPS, PE with EPDM gasket + cable tie (Snyder GEM 34700795)](https://shop.snydernet.com/ibc-accessories/2-inch-nps-gem-cap-with-epdm-gasket-and-cable-tie-snyder-34700795.asp) (34700795) | 4 ea | Snyder Industries | water | $171 |
 | [pH sample valve (SV-01) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | $13 |

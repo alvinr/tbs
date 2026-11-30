@@ -193,14 +193,14 @@ pump, providing steady flow to the spray bar.
 | BV-17 | 1" | Blue valve station | IBC-2 fill — from the X1 fill tee |
 
 BV-01/BV-02/BV-03/BV-07 are the Corridor panel pump-suction isolation valves; **BV-04**
-isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" PVC quarter-turn **2-way** ball valves with a
-panel-mount bracket ([SMC PVC250-8F8F-B-BRKT](https://www.specialtymfg.com/catalog/?page=product&cid=250&id=pvc250_8f8f_b_brkt_32939),
+isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" PVC quarter-turn **2-way** ball valves
+(SMC PVC250-8F8F-B, [SMC 250 Series](https://www.specialtymfg.com/catalog/?page=product&cid=250&id=pvc250_8f8f_b_brkt_32939),
 sold by [US Plastic as 22136](https://www.usplastic.com/catalog/item.aspx?itemid=36902)): 67mm long, a 41mm-square body
 and a 67mm lever. BV-12 to BV-17 are 1in polypropylene three-piece union valves
 ([Grainger 367G78](https://www.grainger.com/product/BANJO-Manual-Two-Way-Ball-Valve-367G78), Banjo UV100FP): 89mm long,
-with a Ø66mm union nut and a 51mm handle. The 367G78 union nut and the SMC valve's bracket block are wider than the riser
+with a Ø66mm union nut and a 51mm handle. The 367G78 union nut and the SMC valve's lugged body are wider than the riser
 standoff on the support boards, so each board-backed valve (BV-01, BV-02, BV-03, BV-07, BV-14, BV-15) sits in a through-notch in its board, and no riser
-clip lands on a valve body. Each handle is fitted so its quarter turn to closed swings toward the open side shown in
+clip lands on a valve body: the clips either side hold each valve, so none needs its own bracket. Each handle is fitted so its quarter turn to closed swings toward the open side shown in
 the 3D model: turned the other way, most handles would strike a neighboring riser, clip or frame upright.
 
 **Tote outlets.** The totes are ordered with a 2" NPS male threaded bottom outlet and no factory valve. The outlets

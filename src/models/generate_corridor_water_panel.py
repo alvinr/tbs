@@ -583,8 +583,7 @@ C_BV = "#7A8088"                              # ball-valve body — chrome/steel
 def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2", nut_end=-1, close_dir=1):
     """In-line MANUAL ball valve on a STRAIGHT length of pipe (never an elbow), centered on the pipe centerline
     and oriented ALONG `axis`, with a clear RED lever handle.
-    size "1/2" = SMC PVC250-8F8F-B-BRKT (BV_SMC250): round hubs end to end, a center block carrying the panel
-    bracket (a tab out along −axis under the lever), a stem and the lever; size "1" = Grainger 367G78 / Banjo UV100FP
+    size "1/2" = SMC PVC250-8F8F-B (BV_SMC250): round hubs end to end, the lugged center block, a stem and the lever; size "1" = Grainger 367G78 / Banjo UV100FP
     (BV_367G78): a Ø body with its union nut at `nut_end` (−1/+1 along the axis).  Each at its drawing size, the lever
     lying along +axis (the OPEN position), plus a hidden quarter-turn CLOSED sweep toward `close_dir`.
     On a vertical run the stem points toward `hdir`; on a horizontal run it points up (+Z)."""
@@ -610,9 +609,6 @@ def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2
             lo, ln = span(-d["BLK_DN"], d["BLK_UP"])
             ext = [0, 0, 0]; ext[fi] = d["BLK_L"]; ext[ui] = ln; ext[wi] = d["BLK_W"]
             p.append(draw.ruby_box(nm + " body block", *at({fi: -d["BLK_L"] / 2, ui: lo, wi: -d["BLK_W"] / 2}), *ext, color=color))
-            lo, ln = span(d["BLK_UP"] - d["TAB_T"], d["BLK_UP"])
-            ext = [0, 0, 0]; ext[fi] = d["TAB_L"]; ext[ui] = ln; ext[wi] = d["BLK_W"]
-            p.append(draw.ruby_box(nm + " panel bracket", *at({fi: -d["TAB_OFF"] - d["TAB_L"], ui: lo, wi: -d["BLK_W"] / 2}), *ext, color=draw.C_STEEL))
             s0 = d["BLK_UP"]
         else:
             nut0 = -d["L"] / 2 if nut_end < 0 else d["L"] / 2 - d["NUT_L"]   # the union end is an install choice
@@ -893,7 +889,7 @@ IBC3_DIP_YD = 975                     # the draw runs -X at STACK_IN_Z along thi
 IBC3_DOSE_HOLE = (4780, ib.BROWN_IBC_Y + 254, IBC_BOTTLE_TOP_Z)   # citric-acid dosing hole: bottle top at the walkway
 #   (−X) edge, wall half (clear of the recycle Yd642 and the draw Yd975); ½in drilled, closed with a 9277K33 cork
 BV01_Z, BV03_Z = 910, 640            # BV-01 (P-01 suction, lever closes clear of its riser's Z1004 jog) / BV-03 (P-02 suction, below the IBC-3 draw's Z700 jog) on the near board
-VALVE_CLIP_OFF_H = round(BV_SMC250["TAB_OFF"] + BV_SMC250["TAB_L"] + 26)   # 70 — riser clips straddling a 1/2in valve clear its bracket tab
+VALVE_CLIP_OFF_H = round(BV_SMC250["L"] / 2 + 26)   # 59 — riser clips straddling a 1/2in valve clear its body ends
 BV14_Z = 995                          # clips at BV14_Z ± VALVE_CLIP_OFF, both on the near board (top Z1080)
 IBC3_TEE = (4835, PORT_TURN_YD_IN, ov.IBC_PALLET_H + 140)   # (4835,1080,290) — foot of the P-02 riser; X clears BV-14's union nut
 # Drain-pump switches S-05 (P-05) / S-03 (P-03) — sealed rockers on the near-upper board, each beside its
@@ -987,7 +983,7 @@ SPINE_HOLES = [               (ov.IBC_COL_X + 830, WASTE_ENTRY_Z, RPH),  # IBC-4
 
 def board_valves():
     """Valves that sit in front of a side support board: (side, tag, x, z, flow axis, size). Each gets a
-    through-notch in its board (the 1in union nut and the 1/2in bracket block are wider than the riser's standoff), and no riser clip lands on it."""
+    through-notch in its board (the 1in union nut and the 1/2in valve's lugged center block are wider than the riser's standoff), and no riser clip lands on it."""
     return [("near", "BV-01", FRONT_X + 221, BV01_Z, "z", "1/2"), ("near", "BV-03", IBC3_TEE[0], BV03_Z, "z", "1/2"),
             ("near", "BV-14", IBC3_DRAW_X, BV14_Z, "z", "1"),
             ("near-upper", "BV-02", BV_FWD_X, _piz("P-05") - 85, "z", "1/2"),
@@ -1000,7 +996,7 @@ def _valve_window(x, z, axis, size, pad=5):
         a, r = BV_367G78["L"] / 2 + pad, BV_367G78["D_NUT"] / 2 + pad
     else:
         d = BV_SMC250
-        a, r = d["TAB_OFF"] + d["TAB_L"] + pad, math.hypot(d["BLK_W"] / 2, d["BLK_UP"]) + pad
+        a, r = d["L"] / 2 + pad, math.hypot(d["BLK_W"] / 2, d["BLK_UP"]) + pad
     return (x - r, x + r, z - a, z + a) if axis == "z" else (x - a, x + a, z - r, z + r)
 
 

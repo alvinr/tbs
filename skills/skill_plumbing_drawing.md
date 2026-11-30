@@ -39,6 +39,12 @@ originSessionId: 54457a84-3dd4-4b25-a419-b2a4e2f11517
    so **black means waste and nothing else**. Enforced in 3D by the `lint.py` GATE *water pipes use the
    fluid color convention*.
 
+9. **Every pipe is drawn at its TRUE outside diameter for its nominal size — 2D and 3D.** Sch40 PVC: ½in = 21.3mm,
+   ¾in = 26.7mm, 1in = 33.4mm OD (Charlotte pressure dimensional catalog, `eng-specs/charlotte-specs.pdf`; ASTM D1785).
+   Never reuse one shared radius (e.g. `RP`) for lines of different sizes: clearances, clip standoffs, ply holes and
+   notches all derive from the real OD, so a placeholder radius hides clashes and makes clip sizing impossible.
+   Fittings are drawn at their catalog/drawing size too.
+
 ## Right-Angle Connections (applies to 2D diagrams AND 3D models)
 
 This is the rule most often gotten wrong — it has had to be fixed repeatedly. Whenever a line (pipe / flex hose / corrugated duct / irrigation tube) terminates at a **box, manifold, fitting, appliance, or wall penetration**, the terminating segment must be a short stub that is **perpendicular to the face it enters**.

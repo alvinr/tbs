@@ -934,7 +934,7 @@ VALVE_CLIP_OFF = round(BV_367G78["L"] / 2 + 26)   # 70 — riser clips straddlin
 STN_CLIP_ZS = (1700, 2100)    # riser clips on the far-upper board, above the valves
 # Valve heights: BV-16 at STN_VALVE_Z, BV-17 90mm above it (one plane — clear of BV-16); BV-12 higher (clear of BV-16's clips); BV-13 between the P-05 and
 # P-03 bodies (at Z1450 its body would graze P-05's side).
-STN_VALVE_ZS = {"fill IBC-1": STN_VALVE_Z, "fill IBC-2": STN_VALVE_Z + 90, "draw IBC-1": 1550, "draw IBC-2": 1620}
+STN_VALVE_ZS = {"fill IBC-1": STN_VALVE_Z, "fill IBC-2": STN_VALVE_Z + 90, "draw IBC-1": 1330, "draw IBC-2": 1620}   # BV-12 (nearest the corridor mouth) below BV-16, so it hides none of the station valves behind it
 STN_DRAW_TEE_X = FRONT_X + 221     # 4875 — the draw tee sits right over BV-01's riser (its line rises straight into it)
 STN_DRAW_TEE_Z = STN_TEE_Z - 45     # 1255 — below the fill tee so the two tee bodies clear
 DIP_FOOT_Z = IBC_H_1000 + ov.IBC_PALLET_H + 30   # dip-tube foot, 30mm above the Blue bottle floor — design choice
@@ -1241,7 +1241,8 @@ def support_boards(sides=("far", "near", "near-upper", "far-upper")):
         for lane, rx in STN_X.items():
             ryd = STN_YD[lane]
             vz = STN_VALVE_ZS.get(lane)
-            zs = (vz - VALVE_CLIP_OFF, vz + VALVE_CLIP_OFF) if vz else ()
+            zs = tuple(z for z in ((vz - VALVE_CLIP_OFF, vz + VALVE_CLIP_OFF) if vz else ())
+                       if z >= SB_FAR_UP_Z[0] + 20)   # a clip below the board's foot is dropped (BV-12 sits low)
             for cz in zs + tuple(z for z in STN_CLIP_ZS if not vz or abs(z - vz) > 100):
                 # tab away from a neighbor lane's valve at this height (the tab reaches ~35mm along X)
                 near = [(STN_X[o] - rx, oz) for o, oz in STN_VALVE_ZS.items() if o != lane and abs(STN_X[o] - rx) < 80 and abs(oz - cz) < 70]

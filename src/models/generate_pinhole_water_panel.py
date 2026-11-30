@@ -692,7 +692,9 @@ def panel_power(include_switch=True, part="all"):
         p.append(draw.ruby_pipe_run("Cct C branch P-04 (filter skid)", _p04br, cr, color=PWR))
         p.append(draw.ruby_clip_run("Cct C branch P-04", _p04br, spacing=400))
         # ── 12V DISTRIBUTION BLOCK on the REVERSE of the corridor panel + bus + back-taps to pumps ──
-        p.append(draw.ruby_box("12V distribution block (Cct C, rear)", DIST_BLOCK_X - 24, by - 35, zc - 45, 48, 60, 90, color="#3A3A42"))   # on the rear panel's front face, facing the corridor
+        _ys = [by] + [cp.DSW_LINE_YD[k] for k in ("P-05", "P-03")]       # every cable lane leaving the busbar's bottom face
+        _y0, _y1 = min(_ys) - 25, max(_ys) + 12
+        p.append(draw.ruby_box("12V distribution block (Cct C, rear)", DIST_BLOCK_X - 24, _y0, zc - 45, 48, _y1 - _y0, 90, color="#3A3A42"))   # on the rear panel's front face, facing the corridor; spans every cable lane
         # power bus down the back, with SMOOTH elbows turning into the TOP (P-03) and BOTTOM (P-01)
         # pumps as one continuous run; the two middle pumps tee off the bus.
         xin = cp.PXC + cp.PVB_R - 10                      # 5024 — tap tip, 10mm into each pump back

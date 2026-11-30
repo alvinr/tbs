@@ -198,14 +198,14 @@ PARTS: list[Part] = [
     # shurflo-bracket RETIRED 2026-07-31 — the mounting bracket ships with the Shurflo 2088-554-144 pump (confirmed); −$50.
     # — corridor plumbing-panel structure (3D-derived exterior ply; previously uncosted) —
     Part("corridor-panel-ply-18", "Corridor plumbing-panel ply (23/32\" exterior)", "timber-ply",
-         "water", 1, "sheet", 29.30, 29.30, "Home Depot", part_no="303564747",
+         "water", 2, "sheet", 29.30, 29.30, "Home Depot", part_no="303564747",
          url="https://www.homedepot.com/p/23-32-in-x-4-ft-x-8-ft-RTD-Southern-Yellow-Pine-Wood-Sheathing-Plywood-129323/303564747",
-         spec='4×8 ft 23/32\" (18mm) RTD Southern Yellow Pine exterior sheathing — rear backing board + drain-riser spine + 3× pump-run side support boards (far ~399×620, near-lower ~399×540, near-upper ~399×690, #29 — raised to back the risers higher for the added clamp rows; cut from the sheet leftover — ~0.74 m² of a 2.97 m² sheet) + spacer offcuts. STANDARD exterior per project rule. Firm $29.30 (Home Depot 2026-07-23). Seal cut edges.',
+         spec='4×8 ft 23/32\" (18mm) RTD Southern Yellow Pine exterior sheathing — rear backing board (165×2,170, up to the rear frame rail so the Cct-C busbar faces the corridor) + drain-riser spine + 4× pump-run side support boards (far, near-lo, near-hi, far-hi — each ONE sheet with its valve windows routed out; Plywood Cut Sheets) + spacer offcuts. 2 sheets: the taller rear board and the far-hi board push the SYP nest from 3 to 4 sheets (2026-11-30). STANDARD exterior per project rule. Firm $29.30 (Home Depot 2026-07-23). Seal cut edges.',
          panel="Corridor"),
     Part("corridor-panel-shirt-ply", "Pump-mount shirt ply (23/32\" exterior)", "timber-ply",
          "water", 1, "cut from the shared SYP sheets", 0.0, 0.0, "shared (Plywood Cut Sheets)", part_no="303564747",
          url="https://www.homedepot.com/p/23-32-in-x-4-ft-x-8-ft-RTD-Southern-Yellow-Pine-Wood-Sheathing-Plywood-129323/303564747",
-         spec='23/32\" (18mm) RTD Southern Yellow Pine exterior sheathing, cut from the shared SYP sheets A–C (the cooler base moved to the UV-white sheet, so all SYP pieces nest on 3 sheets: corridor-panel-ply-18 + pinhole-panel-ply-18 ×2) — pump-mount shirt (~168×1,575 cut, a tall vertical column in the 168mm-clear corridor) behind P-01..P-05 + 6× spacer blocks. Same SKU as ply-18; 5× Shurflo 2088 (2.18 kg each per the 2088-554-144 datasheet, ~10.9 kg total) need no more than 3/4\". STANDARD exterior per project rule. No sheet of its own. Double-layer locally if extra pump-rail stiffness wanted.',
+         spec='23/32\" (18mm) RTD Southern Yellow Pine exterior sheathing, cut from the shared SYP sheets A–C (the cooler base moved to the UV-white sheet, so all SYP pieces nest on 4 sheets: corridor-panel-ply-18 ×2 + pinhole-panel-ply-18 ×2) — pump-mount shirt (~168×1,575 cut, a tall vertical column in the 168mm-clear corridor) behind P-01..P-05 + 6× spacer blocks. Same SKU as ply-18; 5× Shurflo 2088 (2.18 kg each per the 2088-554-144 datasheet, ~10.9 kg total) need no more than 3/4\". STANDARD exterior per project rule. No sheet of its own. Double-layer locally if extra pump-rail stiffness wanted.',
          panel="Corridor"),
     Part("pinhole-panel-ply-18", "Pinhole-wall filter-skid backing ply (23/32\" exterior)", "timber-ply",
          "water", 2, "sheet", 29.30, 29.30, "Home Depot", part_no="303564747",

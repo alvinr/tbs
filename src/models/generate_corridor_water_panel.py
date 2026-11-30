@@ -1169,20 +1169,27 @@ def _valve_window(x, z, axis, size, pad=5):
     return (x - r, x + r, z - a, z + a) if axis == "z" else (x - a, x + a, z - r, z + r)
 
 
-def _board_pieces(name, x0, y, z0, w, t, h, windows):
-    """The board as boxes around rectangular through-notches (x0, x1, z0, z1)."""
-    x1, z1 = x0 + w, z0 + h
-    win = [(max(a, x0), min(b, x1), max(c, z0), min(d, z1)) for a, b, c, d in windows if b > x0 and a < x1 and d > z0 and c < z1]
-    xs = sorted({x0, x1, *[v for wn in win for v in wn[:2]]})
-    out = []
-    for xa, xb in zip(xs, xs[1:]):
-        cuts = sorted((c, d) for a, b, c, d in win if a < xb and b > xa)
-        zc = z0
-        for c, d in cuts + [(z1, z1)]:
-            if c > zc + 0.5:
-                out.append(draw.ruby_box(name, xa, y, zc, xb - xa, t, c - zc, color=draw.C_PLY))
-            zc = max(zc, d)
-    return out
+def board_cutouts(side):
+    """The routed valve windows (x0, x1, z0, z1) in one side board, clipped to it; overlapping windows merge into
+    one opening (a single routed pocket)."""
+    z0, z1 = {"far": SB_FAR_Z, "near": SB_NEAR_Z, "near-upper": SB_NEAR_UP_Z, "far-upper": SB_FAR_UP_Z}[side]
+    x0, x1 = SB_X0, SB_X0 + BW_CUT
+    win = [(max(a, x0), min(b, x1), max(c, z0), min(d, z1)) for a, b, c, d in
+           (_valve_window(vx, vz, ax, sz) for sd, _, vx, vz, ax, sz in board_valves() if sd == side)
+           if b > x0 and a < x1 and d > z0 and c < z1]
+    merged = True
+    while merged:
+        merged = False
+        for i in range(len(win)):
+            for k in range(i + 1, len(win)):
+                a, b = win[i], win[k]
+                if a[0] < b[1] and b[0] < a[1] and a[2] < b[3] and b[2] < a[3]:
+                    win[i] = (min(a[0], b[0]), max(a[1], b[1]), min(a[2], b[2]), max(a[3], b[3]))
+                    del win[k]; merged = True
+                    break
+            if merged:
+                break
+    return win
 
 
 def support_boards(sides=("far", "near", "near-upper", "far-upper")):
@@ -1205,8 +1212,9 @@ def support_boards(sides=("far", "near", "near-upper", "far-upper")):
         by = wall_yd - EQT if ddir < 0 else wall_yd        # ply origin Yd (flush with the wall-side post face)
         back_yd = wall_yd                                   # ply back face = the post wall-side face
         face_yd = wall_yd - EQT if ddir < 0 else wall_yd + EQT   # ply CORRIDOR face (clips attach here)
-        wins = [_valve_window(vx, vz, ax, sz) for sd, _, vx, vz, ax, sz in board_valves() if sd == side]
-        p += _board_pieces(f"Pump-run support board ({side}, 18mm ply)", SB_X0, by, z0, BW_CUT, EQT, z1 - z0, wins)
+        wins = board_cutouts(side)
+        p.append(draw.ruby_box(f"Pump-run support board ({side}, 18mm ply)", SB_X0, by, z0, BW_CUT, EQT, z1 - z0,
+                               color=draw.C_PLY, cutouts=wins, hole_axis="y"))   # ONE sheet, valve windows routed out
         for px, xdir in ((SB_X0, +1), (SB_X1, -1)):        # front / back post inner face
             for bz in (z0 + 35, z1 - 35):
                 # ONE piece of 1×1×3/16 angle: a leg flat on the post inner face (TEK-screwed, SP2) and a

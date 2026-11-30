@@ -36,15 +36,16 @@ shaded pieces are fixed.
 
 | Sheets | Thickness | Grade | Parts |
 |---|---|---|---|
-| A–C | 18mm (23/32") | RTD Southern Yellow Pine exterior sheathing ([Home Depot 303564747](https://www.homedepot.com/p/23-32-in-x-4-ft-x-8-ft-RTD-Southern-Yellow-Pine-Wood-Sheathing-Plywood-129323/303564747)) | corridor plumbing panel, pump-mount shirt, pipe-clip standoff blocks, pinhole-wall backing, pull-out corner apron (fixed base, corner strips, lip battens), Fan-B mount band |
-| D | 18mm | UV-coated white hardwood, Swaner ([Home Depot 302874373](https://www.homedepot.com/p/302874373)) | chem-prep shelf board, EP backboard, cooler stowage base |
-| | | **Total** | **4 sheets** |
+| A–D | 18mm (23/32") | RTD Southern Yellow Pine exterior sheathing ([Home Depot 303564747](https://www.homedepot.com/p/23-32-in-x-4-ft-x-8-ft-RTD-Southern-Yellow-Pine-Wood-Sheathing-Plywood-129323/303564747)) | corridor plumbing panel (rear board, spine, four pump-run side boards — each one sheet with its valve windows routed out), pump-mount shirt, pipe-clip standoff blocks, pinhole-wall backing, pull-out corner apron (fixed base, corner strips, lip battens), Fan-B mount band |
+| E | 18mm | UV-coated white hardwood, Swaner ([Home Depot 302874373](https://www.homedepot.com/p/302874373)) | chem-prep shelf board, EP backboard, cooler stowage base |
+| | | **Total** | **5 sheets** |
 
-Sheets A–C are one SKU, so their parts nest together across subsystems. The pinhole-wall backing is
-wider than a sheet, so it is cut as two butt-jointed halves. Sheet D's UV-white stock yields the
+Sheets A–D are one SKU, so their parts nest together across subsystems. The pinhole-wall backing is
+wider than a sheet, so it is cut as two butt-jointed halves. Sheet E's UV-white stock yields the
 chem-prep work surface, the EP backboard and the cooler stowage base: the backboard and base need
-only a sealed, wipeable face, which the UV coating gives, and moving the base here lets the pine pack
-onto three sheets. Sheet D is a different finish from A–C, so it cannot cross-nest. All plywood is
+only a sealed, wipeable face, which the UV coating gives, and moving the base here keeps it off the pine sheets. The pine needs four sheets: the corridor rear board runs up to the
+rear frame rail (so the Circuit-C busbar mounts on its corridor face) and the Blue valve-station side board is cut here too.
+Sheet E is a different finish from A–D, so it cannot cross-nest. All plywood is
 standard exterior grade; no part carries a water-immersion load, so none is marine or
 pressure-treated.
 

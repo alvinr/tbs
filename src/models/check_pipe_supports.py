@@ -46,7 +46,8 @@ def build_instrumented():
 
     def wrap_box(name, x, y, z, w, dd, h, color=None, *a, **k):
         if color == d.C_PLY and "block" not in name:
-            plies.append((name, (x, y, z), (x + w, y + dd, z + h), k.get("holes") or [], k.get("hole_axis")))
+            plies.append((name, (x, y, z), (x + w, y + dd, z + h), k.get("holes") or [], k.get("hole_axis"),
+                          k.get("cutouts") or []))
         return orig_box(name, x, y, z, w, dd, h, color, *a, **k)
 
     def wrap(name, waypoints, r, color=None, alpha=None, elbow_r=None, n=16, seg=8, mute=0.0):
@@ -107,7 +108,7 @@ def ply_penetrations(segs, plies, bite=1.0):
             continue
         dirv = [(b[i] - a[i]) / L for i in range(3)]
         n = max(2, int(L / 2.0))
-        for pn, lo, hi, holes, hax in plies:
+        for pn, lo, hi, holes, hax, cuts in plies:
             if any(max(a[i], b[i]) + r < lo[i] or min(a[i], b[i]) - r > hi[i] for i in range(3)):
                 continue
             for k in range(n + 1):
@@ -123,7 +124,9 @@ def ply_penetrations(segs, plies, bite=1.0):
                 ok = False
                 if hax and abs(dirv[AX[hax]]) > 0.99:
                     i0, i1 = PLANE[hax]
-                    ok = any(math.hypot(q[i0] - ha, q[i1] - hb) + r <= hr + 0.5 for ha, hb, hr in holes)
+                    ok = any(math.hypot(q[i0] - ha, q[i1] - hb) + r <= hr + 0.5 for ha, hb, hr in holes) or \
+                        any(a0 <= q[i0] - r + 0.5 and q[i0] + r <= a1 + 0.5 and b0 <= q[i1] - r + 0.5 and q[i1] + r <= b1 + 0.5
+                            for a0, a1, b0, b1 in cuts)
                 if not ok:
                     key = (nm, pn)
                     if key not in out:

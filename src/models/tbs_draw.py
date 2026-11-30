@@ -103,7 +103,7 @@ def _mute_ctx(mute, alpha):
         return (_CTX_MUTE, _CTX_ALPHA if _CTX_ALPHA is not None else alpha)
     return (_CTX_MUTE if mute is None else mute, _CTX_ALPHA if alpha is None else alpha)
 def ruby_box(name, x, y, z, w, d, h, color=None, alpha=None, both_sides=False, mute=None,
-             holes=None, hole_axis=None):
+             holes=None, hole_axis=None, cutouts=None):
     """Generate Ruby to create a named box group inside the `ents` context.
 
     Parameters are in mm. x, y, z: origin corner (min X, min Yd, min Z).
@@ -119,6 +119,10 @@ def ruby_box(name, x, y, z, w, d, h, color=None, alpha=None, both_sides=False, m
     ("x"/"y"/"z" — the panel's thin axis): x→(yd,z), y→(x,z), z→(x,yd).  The
     cutter is oversized ±2mm so it cleanly penetrates both faces via
     Group#subtract; material is applied to the resulting solid.
+
+    `cutouts` routes RECTANGULAR openings through the same thin axis: each `(a0, a1, b0, b1)` in the same
+    in-plane world coords as `holes`.  One reaching (or within 5mm of) a panel edge is cut to that edge as a
+    notch, so a single sheet carries every routed window instead of being drawn as strips.
     """
     mute, alpha = _mute_ctx(mute, alpha)
     # Sum in millimeters first, then render each corner with the `.mm` suffix.
@@ -136,6 +140,30 @@ def ruby_box(name, x, y, z, w, d, h, color=None, alpha=None, both_sides=False, m
         f'  face.reverse! if face.normal.z < 0',
         f'  face.pushpull({h_mm})',
     ]
+
+    if cutouts:
+        span = {"x": (x, x + w, w), "y": (y, y + d, d), "z": (z, z + h, h)}[hole_axis]
+        inplane = {"x": ((y, y + d), (z, z + h)),
+                   "y": ((x, x + w), (z, z + h)),
+                   "z": ((x, x + w), (y, y + d))}[hole_axis]
+        near, thick = span[0], span[2]
+
+        def _edge(v, lo, hi):                          # snap within 5mm of an edge (or past it) onto the edge
+            return lo if v < lo + 5.0 else hi if v > hi - 5.0 else v
+
+        def _pt(a, b):
+            q = {"x": (near, a, b), "y": (a, near, b), "z": (a, b, near)}[hole_axis]
+            return "[" + ",".join(mm(c) for c in q) + "]"
+        for a0, a1, b0, b1 in cutouts:
+            (la, ha), (lb, hb) = inplane
+            a0, a1, b0, b1 = _edge(a0, la, ha), _edge(a1, la, ha), _edge(b0, lb, hb), _edge(b1, lb, hb)
+            if a1 - a0 < 1 or b1 - b0 < 1:
+                continue
+            lines += [
+                f'  cface = grp.entities.add_face({_pt(a0, b0)}, {_pt(a1, b0)}, {_pt(a1, b1)}, {_pt(a0, b1)})',
+                f'  cface.reverse! if cface.normal.{hole_axis} < 0',   # normal into the solid
+                f'  cface.pushpull({mm(thick)})',                       # through to the far face → routed opening
+            ]
 
     if holes:
         # Cut real drilled clearance holes by drawing each circle COPLANAR on the panel's NEAR face and

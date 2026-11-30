@@ -1065,6 +1065,19 @@ _VALVE_SKIP = ("label", "context", "scale", "person", "depth ref", "ghost", "ibc
                "floor", "ceiling", "end wall", "pinhole wall", "tray", "print on", "cantilever types")
 
 
+def _in_board_cutout(V, S, tol=0.5):
+    """True when the overlap of valve part V with a single-sheet support board S lies inside one of the board's
+    routed valve windows (cp.board_cutouts) — the board's box spans the window, the board itself does not."""
+    m = re.match(r"Pump-run support board \(([a-z-]+),", S["n"])
+    if not m:
+        return False
+    import generate_corridor_water_panel as cp
+    x0, x1 = max(V["mn"][0], S["mn"][0]), min(V["mx"][0], S["mx"][0])
+    z0, z1 = max(V["mn"][2], S["mn"][2]), min(V["mx"][2], S["mx"][2])
+    return any(a0 - tol <= x0 and x1 <= a1 + tol and b0 - tol <= z0 and z1 <= b1 + tol
+               for a0, a1, b0, b1 in cp.board_cutouts(m.group(1)))
+
+
 def valves_pass(data, tol=0.5):
     """MANUAL VALVES at catalog size — body, union nut, stem, handle and the hidden quarter-turn CLOSED-handle
     sweep ('... handle swing (closed)') — must not overlap anything: boards, clips, frame, equipment, other
@@ -1088,6 +1101,8 @@ def valves_pass(data, tol=0.5):
                 continue                     # the valve's own run (and its stripe sleeve) passes through it
             if any(V["n"].startswith(v) and S["n"] == o for v, o in _VALVE_SEATED):
                 continue                     # a valve (any of its parts) seated in a notch by design
+            if _in_board_cutout(V, S):
+                continue                     # the valve sits in the window routed through that support board
             if _PORT_RE.search(V["n"]) and classify(S["n"])[0] == "pipe":
                 continue                     # a pipe threaded into a diverter port
             if not overlap(V, S, tol):

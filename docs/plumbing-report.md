@@ -305,11 +305,12 @@ Series 685 poppet checks ([US Plastic 22210](https://www.usplastic.com/catalog/i
 | SV-01 | 1/2" | Pinhole Wall | Filtered-Brown line (F-03 outlet → 3W-DV-01) — pH sample before the Blue/Black diversion |
 | SV-02 | 1/2" | Pinhole Wall (skid row) | P-04 tray-drain discharge (→ 3W-DV-02) — pH sample before the recycle/waste diversion |
 
-**SV-01** gives the filter output a sampling point. It is a 1/2" PP quarter-turn ball valve (same Banjo
-family as the BV isolation valves) on a 1"×1/2" reducing branch tee, with a short
-downturned hose-barb spout. It sits on the panel face **above the spill line**,
-spout pointing toward the operator so a cup fits beneath it from the right
-walkway. SV-02 is the same build on the P-04 discharge, ahead of 3W-DV-02.
+**SV-01** gives the filter output a sampling point. It is an in-line PVC sampling valve
+([McMaster 3525N13](https://www.mcmaster.com/3525N13/)): the line runs straight through it and never shuts off, and its
+handle opens a 1/4" side outlet, fitted with a short downturned spout. Its ends are 1/2" male NPT, so each side lands
+on a 1/2" female adapter; on SV-01's 1" filtered line a 1"×1/2" reducing bushing sits under each adapter. It sits on
+the panel face **above the spill line**, spout pointing toward the operator so a cup fits beneath it from the right
+walkway. SV-02 is the same valve on the 1/2" P-04 discharge, ahead of 3W-DV-02.
 
 SV-01 draws while P-04 pressurizes the filtered line; a ~50 ml sample sets 3W-DV-01
 (recycle-return at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi -->, Black-waste above pH <!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> or on discoloration). The sampling

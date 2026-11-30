@@ -543,9 +543,9 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
     (cp.BACK_X + cp.EQT + 24, cp.CTR_Y, (cp.PSTACK["P-01"] + cp.PSTACK["P-03"]) / 2 + 90, "12V DIST BLOCK\n(Cct C)", 300, 0, 400),   # rear-of-panel Circuit-C distribution block (behind the pump column; feed lands here, bus fans out to the pumps)
     # ── ball valves (in-panel pump-suction isolation; BV-01/02 on the BACK-of-panel risers) ──
     (cp.FRONT_X + 221, cp.SB_RISER_YD_NEAR, 950, "BV-01", -600, 0, 250),   # on the near-board P-01 suction riser (dropped 50mm; pushed onto the board face)
-    (cp.BV_FWD_X, cp.BV02_YD, cp._piz("P-05") - 85, "BV-02", -350, 0, 200),   # tip = BV-02 valve center (walkway-edge loop); text on the −X operator side
+    (cp.BV_FWD_X, cp.BV02_YD, cp.BV02_Z, "BV-02", -350, 0, 200),   # tip = BV-02 valve center (walkway-edge loop); text on the −X operator side
     (cp.BROWN_TAP[0] - 55, cp.SB_RISER_YD_NEAR, 900, "BV-03", -600, 0, 250),   # ON the corridor P-02 suction riser (on the near support board; dropped 50mm)
-    (cp.BV_FWD_X, cp.BV02_YD, cp._piz("P-03") - 110, "BV-07", -350, 0, 150),    # tip = BV-07 valve center (walkway-edge loop); text on the −X operator side
+    (cp.BV_FWD_X, cp.BV02_YD, cp.BV07_Z, "BV-07", -350, 0, 150),    # tip = BV-07 valve center (walkway-edge loop); text on the −X operator side
     (cp.IBC3_DRAW_X, cp.IBC3_TEE[1], cp.BV14_Z, "BV-14\n(IBC-3 draw)", -450, 0, -350),
     (cp.BV15_X, cp.BV02_YD, cp.X4_WRAP_Z, "BV-15\n(IBC-4 draw)", -500, 0, 250),
     # ── Blue valve station (one plane, far-upper board) — leaders −X out the mouth, staggered in Z ──

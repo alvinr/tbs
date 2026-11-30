@@ -1019,6 +1019,10 @@ IBC3_DOSE_HOLE = (4780, ib.BROWN_IBC_Y + 254, IBC_BOTTLE_TOP_Z)   # citric-acid 
 #   (−X) edge, wall half (clear of the recycle Yd642 and the draw Yd975); ½in drilled, closed with a 9277K33 cork
 BV01_Z, BV03_Z = 910, 600            # BV-01 (P-01 suction, lever closes clear of its riser's Z1004 jog) / BV-03 (P-02 suction, lever clear below the 1in IBC-3 draw's Z700 jog elbow) on the near board
 VALVE_CLIP_OFF_H = round(BV_SMC250["L"] / 2 + 26)   # 59 — riser clips straddling a 1/2in valve clear its body ends
+# BV-02 / BV-07 sit as LOW on their riser as the clip below them allows (on straight pipe above the riser-foot elbow),
+# for hand room between the lever and the inlet elbow above.
+BV02_Z = _piz("P-05") - 123     # 1379
+BV07_Z = _piz("P-03") - 134     # 1768
 BV14_Z = 995                          # clips at BV14_Z ± VALVE_CLIP_OFF, both on the near board (top Z1080)
 IBC3_TEE = (4835, PORT_TURN_YD_IN, ov.IBC_PALLET_H + 140)   # (4835,1080,290) — foot of the P-02 riser; X clears BV-14's union nut
 # Drain-pump switches S-05 (P-05) / S-03 (P-03) — sealed rockers on the near-upper board, each beside its
@@ -1148,8 +1152,8 @@ def board_valves():
     through-notch in its board (the 1in union nut and the 1/2in valve's lugged center block are wider than the riser's standoff), and no riser clip lands on it."""
     return [("near", "BV-01", FRONT_X + 221, BV01_Z, "z", "1/2"), ("near", "BV-03", IBC3_TEE[0], BV03_Z, "z", "1/2"),
             ("near", "BV-14", IBC3_DRAW_X, BV14_Z, "z", "1"),
-            ("near-upper", "BV-02", BV_FWD_X, _piz("P-05") - 85, "z", "1/2"),
-            ("near-upper", "BV-07", BV_FWD_X, _piz("P-03") - 110, "z", "1/2"),
+            ("near-upper", "BV-02", BV_FWD_X, BV02_Z, "z", "1/2"),
+            ("near-upper", "BV-07", BV_FWD_X, BV07_Z, "z", "1/2"),
             ("near-upper", "BV-15", BV15_X, X4_WRAP_Z, "x", "1")]
 
 
@@ -1191,7 +1195,7 @@ def support_boards(sides=("far", "near", "near-upper", "far-upper")):
             # UPPER near board — two X4898 segments: BV-02 (P-05) Z1321-1481 + BV-07 (P-03) Z1721-1881.
             # 2 clip rows land on EACH segment (the 240mm gap between them carries no pipe).
             ("near-upper", YD_NEAR, +1, SB_NEAR_UP_Z, SB_RISER_YD_NEAR, (BV_FWD_X,),
-             tuple(z + o for z in (_piz("P-05") - 85, _piz("P-03") - 110) for o in (-VALVE_CLIP_OFF_H, VALVE_CLIP_OFF_H))),
+             tuple(z + o for z in (BV02_Z, BV07_Z) for o in (-VALVE_CLIP_OFF_H, VALVE_CLIP_OFF_H))),
             ("far-upper", YD_FAR, -1, SB_FAR_UP_Z, None, (), ())):
         if side not in sides:
             continue
@@ -1585,7 +1589,7 @@ def drains_ports(sump_on_skid=False):
     #   tee +X end → +X to SHIRT riser → −Yd → up the shirt → −X (forward) to the BV-02 riser → up through
     #   BV-02 → +X stub into the IN port; 1in off the tee, stepping down to 1/2in just past it
     port_jumper(p, "P-05 suction jumper", [p5i, (PXC, BV02_YD, z05), (rx, BV02_YD, z05), (rx, BV02_YD, zloop)])
-    p.append(ball_valve("BV-02 (P-05 suction)", rx, BV02_YD, z05 - 85, "z", hdir="+y", close_dir=-1))   # closes toward −X, clear of the S-05 switch
+    p.append(ball_valve("BV-02 (P-05 suction)", rx, BV02_YD, BV02_Z, "z", hdir="+y", close_dir=-1))   # closes toward −X, clear of the S-05 switch
     if abs(p5o[2] - EXT_DRAIN_3_H) > 0.5:
         raise ValueError(f"X3 port Z{EXT_DRAIN_3_H} must equal the P-05 discharge Z{p5o[2]} (the X3 run is straight)")
     p.append(draw.ruby_cylinder("X3 Brown drain port (end wall)", ew - 60, SPINE_RISER_YD, EXT_DRAIN_3_H, 22, 60, color=draw.C_STEEL, axis="x"))
@@ -1632,7 +1636,7 @@ def drains_ports(sump_on_skid=False):
                          corr_x - (rx6 + 2 * RP + 2 + RC_4880K001["L"])))   # 1in through BV-15; steps down just before the BV-07 riser
     p.append(ball_valve("BV-15 (IBC-4 draw)", BV15_X, BV02_YD, turn6, "x", size="1"))
     port_jumper(p, "P-03 suction jumper", [p3i, (PXC, BV02_YD, z03), (rx6, BV02_YD, z03), (rx6, BV02_YD, turn6)])
-    p.append(ball_valve("BV-07 (P-03 suction)", rx6, BV02_YD, z03 - 110, "z", hdir="+y", close_dir=-1))   # closes toward −X, clear of the S-03 switch
+    p.append(ball_valve("BV-07 (P-03 suction)", rx6, BV02_YD, BV07_Z, "z", hdir="+y", close_dir=-1))   # closes toward −X, clear of the S-03 switch
     p.append(draw.ruby_cylinder("X4 Waste drain port (end wall)", ew - 60, COL_R, EXT_DRAIN_4_H, 22, 60, color=draw.C_STEEL, axis="x"))
     _p03 = [p3o, (PXC, PORT_TURN_YD_OUT, p3o[2]), (BACK_X - 14, PORT_TURN_YD_OUT, p3o[2]), (BACK_X - 14, COL_R, p3o[2]),
             (ew - 130, COL_R, p3o[2]), (ew - 130, COL_R, EXT_DRAIN_4_H), (ew - 60, COL_R, EXT_DRAIN_4_H)]

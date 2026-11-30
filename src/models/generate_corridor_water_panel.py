@@ -394,7 +394,7 @@ def rear_panel():
     #  the Yd1245 lane, no longer crossing the rear corridor above the merge, so it needs no shelf.)
     # Spine riser P-clips (#29) — same cushioned-strap method as the side-board clips: hold the three
     # back-of-panel WASTE risers flush to the spine's −Yd face (Yd1206).
-    for rx, zb, zt, r in ((IBC4_DRAW_X, STACK_IN_Z, 1679, RP1),      # IBC-4 draw (P-03) riser — 1in
+    for rx, zb, zt, r in ((IBC4_DRAW_X, STACK_IN_Z, X4_WRAP_Z - 11, RP1),      # IBC-4 draw (P-03) riser — 1in
                           (MERGE4[0] - 115, 65, 1209, RP),   # DV-02 waste → IBC-4 (= the pinhole-panel riseX)
                           (MERGE4[0], 242, 1230, RP)):       # DV-01 → IBC-4 merge
         for frac in (0.30, 0.70):
@@ -432,7 +432,7 @@ CLIP_SHIM = EQT
 SPINE_FACE_NEAR = 1206                   # drain-riser spine −Yd face
 SPINE_RISER_YD  = SPINE_FACE_NEAR - CLIP_SHIM - RP   # 1177.5 — the three waste risers + the IBC-4 merge
 X4_OUT_Z     = IBC_VALVE_Z   # 140 — bottom-tier outlet CL (outlets capped; the Blue trunk clip still sits clear of it)
-X4_WRAP_Z       = 1690   # IBC-4 draw riser turns off the spine here (BV-15's handle clears the P-03 cable clips above), −X through panel + shirt in the pump gap (z1520–1740), below BV-07
+X4_WRAP_Z       = 1640   # IBC-4 draw riser turns off the spine here (BV-15's lever has hand room under the P-03 cable clips above), −X through panel + shirt in the pump gap (z1520–1740), below BV-07
 BVY_REAR = YD_NEAR + S + CLIP_SHIM + RP  # 1125.3 — Blue draw line's step-off lane above BV-01
 CDK    = "#3A3A42"                       # dark fittings / motor cans
 DVB    = DV_SMC639["BODY"]               # diverter body block (SMC 639)
@@ -1022,7 +1022,7 @@ VALVE_CLIP_OFF_H = round(BV_SMC250["L"] / 2 + 26)   # 59 — riser clips straddl
 # BV-02 / BV-07 sit as LOW on their riser as the clip below them allows (on straight pipe above the riser-foot elbow),
 # for hand room between the lever and the inlet elbow above.
 BV02_Z = _piz("P-05") - 123     # 1379
-BV07_Z = _piz("P-03") - 134     # 1768
+BV07_Z = X4_WRAP_Z + 78        # its lower clip on straight pipe above the riser-foot elbow
 BV14_Z = 995                          # clips at BV14_Z ± VALVE_CLIP_OFF, both on the near board (top Z1080)
 IBC3_TEE = (4835, PORT_TURN_YD_IN, ov.IBC_PALLET_H + 140)   # (4835,1080,290) — foot of the P-02 riser; X clears BV-14's union nut
 # Drain-pump switches S-05 (P-05) / S-03 (P-03) — sealed rockers on the near-upper board, each beside its

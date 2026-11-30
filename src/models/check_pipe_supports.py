@@ -173,6 +173,16 @@ def floating_clips(ruby, tol=3.0):
         if nm.startswith("Cct"):
             continue
         P = [[float(v) for v in re.findall(_NUM, p)] for p in re.findall(r"\[([^\]]*)\]", m.group(2))]
+        if len(P) > 4:                                  # a one-piece P-shaped clamp prism: the loop center is the
+            ax = next(k for k in range(3) if max(q[k] for q in P) - min(q[k] for q in P) < 1e-6)   # extrusion axis
+            arc = P[2:]                                  # its arc points (after the 2 tab corners)
+            c0 = [sum(q[k] for q in arc) / len(arc) for k in range(3)]
+            h = float(m.group(3))
+            probe = [tuple(c0[k] + (h * j / 10 if k == ax else 0) for k in range(3)) for j in range(11)]
+            best = min(min(_dseg(q, a, b) for q in probe) for _, a, b in segs)
+            if best > tol:
+                out.append(f"{nm} at X{c0[0]:.0f} Z{c0[2]:.0f} — nearest pipe {best:.1f}mm away")
+            continue
         xs, ys = [p[0] for p in P], [p[1] for p in P]
         cx, cz = (min(xs) + max(xs)) / 2, P[0][2] + float(m.group(3)) / 2
         probe = [(cx, min(ys) + k * (max(ys) - min(ys)) / 20, cz) for k in range(21)]

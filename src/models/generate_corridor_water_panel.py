@@ -1115,16 +1115,24 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
             out.append(box(nm + " shim block (ply offcut)", cx + lo, n0, cz - foot / 2, ext, n1 - n0, foot, draw.C_PLY))
         else:
             out.append(box(nm + " shim block (ply offcut)", cx - foot / 2, n0, cz + lo, foot, n1 - n0, ext, draw.C_PLY))
-    ax = "z" if vertical else hx
-    b = list(w(cx, pipe_y, cz)); b["xyz".index(ax)] -= c["W"] / 2
-    out.append(draw.ruby_cylinder(nm, *b, ro, c["W"], color=C_CLIP, axis=ax))
-    t0n, t1n = sorted((mount, mount + s * 2 * c["T"]))
+    # the clamp as ONE piece: a P-shaped profile (the loop round the pipe + the flat tab on the block) pushed out to
+    # the band width along the pipe.  (u, v): u along the tab (its `tab` side), v along the face normal away from
+    # the backing; the loop's backing-side tangent is the mount face.
     tl = c["L"] - c["H"] / 2                       # tab reach past the loop center
-    t0 = 0 if tab > 0 else -tl
-    if vertical:
-        out.append(box(nm + " tab", cx + t0, t0n, cz - c["W"] / 2, tl, t1n - t0n, c["W"], C_CLIP))
-    else:
-        out.append(box(nm + " tab", cx - c["W"] / 2, t0n, cz + t0, c["W"], t1n - t0n, tl, C_CLIP))
+    vt = -ro + 2 * c["T"]                          # the tab's pipe-side face
+    ui = math.sqrt(max(ro * ro - vt * vt, 0.0))
+    th0, n = math.atan2(vt, ui), 24
+    prof = [(tl, -ro), (tl, vt)] + [(ro * math.cos(th0 + (1.5 * math.pi - th0) * k / n),
+                                     ro * math.sin(th0 + (1.5 * math.pi - th0) * k / n)) for k in range(n + 1)]
+    ax = "z" if vertical else hx                   # extrusion = the pipe axis
+
+    def world(u, v):                               # (u, v) -> world (x, y, z) at the clip center
+        h_, z_ = (cx + tab * u, cz) if vertical else (cx, cz + tab * u)
+        return w(h_, pipe_y + s * v, z_)
+    P = [world(u, v) for u, v in prof]
+    keep = [k for k in range(3) if k != "xyz".index(ax)]    # ruby_prism's profile axes, ascending
+    base = (cz if vertical else cx) - c["W"] / 2
+    out.append(draw.ruby_prism(nm, [(q[keep[0]], q[keep[1]]) for q in P], base, c["W"], color=C_CLIP, axis=ax))
     return "\n".join(out)
 
 # Drilled clearance holes through the corridor ply (module-level so the cut sheet counts them).

@@ -590,6 +590,20 @@ def ruby_elbow(name, A, O, Rc, normal, d_in, theta, r,
         out.append('  grp.material = mat')
     out.append('')
     return '\n'.join(out)
+# 3D label leaders — one rule for every model: each LABEL offset scaled by LEADER_SCALE, capped at LEADER_MAX (mm).
+LEADER_SCALE = 0.6
+LEADER_MAX = 500
+
+
+def leader_vec(dx, dy, dz):
+    """A label leader vector as Ruby mm args: the (dx, dy, dz) offset scaled by LEADER_SCALE, capped at LEADER_MAX."""
+    k = LEADER_SCALE
+    ln = math.sqrt(dx * dx + dy * dy + dz * dz) * k
+    if ln > LEADER_MAX:
+        k *= LEADER_MAX / ln
+    return f"{mm(dx * k)},{mm(dy * k)},{mm(dz * k)}"
+
+
 def ruby_pipe_run(name, waypoints, r, color=None, alpha=None,
                   elbow_r=None, n=16, seg=8, mute=0.0):
     """Pipe run through axis-aligned `waypoints`: straight segments joined by a

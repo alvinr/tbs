@@ -578,30 +578,17 @@ LABEL_INSTANCES = [
 ]
 
 
-LEADER_SCALE = 0.6      # every leader 40% shorter than its LABEL_POINTS offset
-LEADER_MAX = 600        # cap (mm): the longest leader (P-03, 1011mm) shortened 40%
-
-
-def _leader(dx, dy, dz):
-    """A label's leader vector: its offset scaled by LEADER_SCALE, capped at LEADER_MAX."""
-    k = LEADER_SCALE
-    ln = math.sqrt(dx * dx + dy * dy + dz * dz) * k
-    if ln > LEADER_MAX:
-        k *= LEADER_MAX / ln
-    return draw.mm(dx * k), draw.mm(dy * k), draw.mm(dz * k)
-
-
 def labels_ruby():
     rows = []
     for x, y, z, text, dx, dy, dz in LABEL_POINTS:
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)},{draw.mm(y)},{draw.mm(z)})\n'
-            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({",".join(_leader(dx, dy, dz))}))\n'
+            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'txt.layer = model.layers["Labels"] rescue nil')
     for x, y, z, text, dx, dy, dz in LABEL_CONTEXT_POINTS:   # off-panel labels → Labels Context tag
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)},{draw.mm(y)},{draw.mm(z)})\n'
-            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({",".join(_leader(dx, dy, dz))}))\n'
+            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'txt.layer = model.layers["Labels Context"] rescue nil')
     for name, text, dx, dy, dz in LABEL_INSTANCES:
         rows.append(
@@ -609,7 +596,7 @@ def labels_ruby():
             f'if inst\n'
             f'  bb = inst.bounds\n'
             f'  anc = Geom::Point3d.new(bb.center.x, bb.min.y, bb.center.z)\n'
-            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({",".join(_leader(dx, dy, dz))}))\n'
+            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'  txt.layer = model.layers["Labels Context"] rescue nil\n'   # context labels (PINHOLE/ELEC/IBC) — full scene only
             f'end')
     return '\n'.join(rows)

@@ -292,6 +292,7 @@ def draw_sheet1():
     IBC3_RISER = 192.5
     WRX = W_X - W_W / 2 - 7.5       # waste inflow riser X — just LEFT of IBC-4 (outside the wall), so it elbows IN
     SEL_X, SEL_Y = 342.5, L_FRESH    # selector on the fresh line (blue enters straight — no dog-leg)
+    BV06_Y = 185                     # BV-06 on the selector output riser, between the flow arrow and the spray-bar turn
 
     # ═══ BLUE SYSTEM — clean, fully ISOLATED from recycle/waste ═════════════════════
     tank(ax1, 37.5, 187.5, 35, 35, fc="#BBDEFB", ec=C_BLUE_IBC, lw=2, label="IBC-1", sublabel="264 gal (1000L)\nCLEAN A (~900L)")
@@ -551,6 +552,9 @@ def draw_sheet1():
     pipe(ax1, SEL_X, L_RECY, SEL_X, SEL_Y - 3.5, C_BROWN); arrow_pipe(ax1, SEL_X, 116.25, SEL_X, 120, color=C_BROWN)   # recycled brown IN — from below
     draw_mixed_pipe(ax1, [SEL_X, SEL_X, 422.5], [SEL_Y + 3.5, 200, 200], LW_PIPE)              # spray OUT — Blue OR Brown (selector)
     arrow_pipe(ax1, SEL_X, 165, SEL_X, 172.5, color=C_BLUE)
+    valve(ax1, SEL_X, BV06_Y, color="#6A1B9A")                                              # spray ON/OFF, on the selector output
+    ax1.text(SEL_X - 4, BV06_Y + 1, "BV-06", ha="right", va="center", fontsize=6, color="#6A1B9A")
+    ax1.text(SEL_X - 4, BV06_Y - 3.25, "(SPRAY ON/OFF)", ha="right", va="center", fontsize=5.0, color="#6A1B9A", style="italic")
     for xd in [347.5, 362.5, 377.5, 392.5, 407.5, 420]:
         ax1.annotate("", xy=(xd, 192.5), xytext=(xd, 198.75), arrowprops=dict(arrowstyle="-|>", color=C_BLUE, lw=1.5, mutation_scale=10), zorder=5)
     ax1.text(387.5, 205, "FLOOD/SPRAY BAR (3/4\" HDPE)", ha="center", fontsize=6.5, color=C_BLUE)

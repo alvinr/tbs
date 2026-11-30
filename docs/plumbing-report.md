@@ -271,7 +271,7 @@ All three (3W-DV-01, 3W-DV-02 and the BV-05 spray selector) are the same 1/2" pa
 ([US Plastic 22365](https://www.usplastic.com/catalog/item.aspx?itemid=83635); 84mm side port to side port, 52mm lever).
 It has two positions only, bottom port to one side port or to the other, so the two side lines never connect and there is no
 OFF. 3W-DV-01 sits on the 1" filter-output line; at each port a 1"×1/2" socket reducer
-([McMaster 4880K001](https://www.mcmaster.com/4880K001/)), a short 1/2" stub and a 1/2" male adapter carry the run into the valve; it carries only the P-04 drain-pump flow (about 3 gpm), which a 1/2" full-port ball passes easily.
+([McMaster 4880K001](https://www.mcmaster.com/4880K001/)), a short 1/2" stub and a 1/2" socket × MNPT male adapter ([McMaster 4880K61](https://www.mcmaster.com/4880K61/)) carry the run into the valve; it carries only the P-04 drain-pump flow (about 3 gpm), which a 1/2" full-port ball passes easily.
 
 **3W-DV-02** sits ahead of the filters so heavily contaminated drain water can bypass them and
 the recycle loop entirely ([Water System Report §4.2](water-system-report.md)).
@@ -307,12 +307,12 @@ Series 685 poppet checks ([US Plastic 22210](https://www.usplastic.com/catalog/i
 
 **SV-01** gives the filter output a sampling point. It is an in-line PVC sampling valve
 ([McMaster 3525N13](https://www.mcmaster.com/3525N13/)): the line runs straight through it and never shuts off, and its
-handle opens a 1/4" side outlet, fitted with a straight 2" spout (a 1/4" Sch80 NPT-male pipe adapter,
-[McMaster 9173K31](https://www.mcmaster.com/9173K31/)). Its ends are 1/2" male NPT, so each side lands
+handle opens a 1/4" outlet. The valve is turned on its run so the outlet faces down and the lever faces the
+operator; a straight 2" spout (a 1/4" Sch80 NPT-male pipe adapter, [McMaster 9173K31](https://www.mcmaster.com/9173K31/))
+drops the sample into the cup. Its ends are 1/2" male NPT, so each side lands
 on a 1/2" socket × FNPT female adapter ([McMaster 4880K81](https://www.mcmaster.com/4880K81/)); on SV-01's 1" filtered line each side is instead a 1" socket × 1/2" FNPT reducing adapter
 ([McMaster 4880K083](https://www.mcmaster.com/4880K083/)). It sits on
-the panel face **above the spill line**, spout pointing toward the operator so a cup fits beneath it from the right
-walkway. SV-02 is the same valve on the 1/2" P-04 discharge, ahead of 3W-DV-02.
+the panel face **above the spill line**, with room under the spout for a cup held from the right walkway. SV-02 is the same valve on the 1/2" P-04 discharge, ahead of 3W-DV-02.
 
 SV-01 draws while P-04 pressurizes the filtered line; a ~50 ml sample sets 3W-DV-01
 (recycle-return at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi -->, Black-waste above pH <!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> or on discoloration). The sampling

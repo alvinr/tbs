@@ -662,37 +662,41 @@ def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2
     return "\n".join(p)
 
 
-def sampling_valve(nm, cx, cy, cz, run="x", outlet="+y", color=None):
+def sampling_valve(nm, cx, cy, cz, run="x", outlet="+y", handle="+z", color=None):
     """In-line sampling valve (McMaster 3525N13, SV_3525N13) at its drawing size, centered on the line it sits in:
     male-threaded run ends along `run`, a body block, the 1/4in sampling-outlet boss out along `outlet` (axis+sign)
-    with a short downturned spout for the cup, and the RED lever on top (+Z).  The line never shuts off; a quarter
+    with a straight 2in 9173K31 spout, and the RED lever out along `handle`.  The line never shuts off; a quarter
     turn of the lever opens the outlet (a hidden sweep box is the check volume)."""
     color = color or draw.C_VALVE
-    d = SV_3525N13
-    ri, oi = "xyz".index(run), "xyz".index(outlet[-1])
+    d, n = SV_3525N13, NIP_9173K31
+    ri, oi, hi = "xyz".index(run), "xyz".index(outlet[-1]), "xyz".index(handle[-1])
     os_ = -1 if outlet[0] == "-" else 1
+    hs = -1 if handle[0] == "-" else 1
     c = (cx, cy, cz)
 
-    def bx(n, lo, sz, col=None):              # lo/sz as {axis index: value} relative to the center
-        return draw.ruby_box(n, *[c[k] + lo.get(k, 0) for k in range(3)], *[sz.get(k, 0) for k in range(3)], color=col or color)
+    def span(sign, a, b):                      # [a, b] measured along a signed axis → (world low offset, size)
+        return (a, b - a) if sign > 0 else (-b, b - a)
 
-    def along_out(a, b):                       # [a, b] measured along +outlet → (world low offset, size)
-        return (a, b - a) if os_ > 0 else (-b, b - a)
-    o0 = [cx, cy, cz]; o0[ri] -= d["L"] / 2
-    p = [draw.ruby_cylinder(nm, *o0, d["D_THR"] / 2, d["L"], color=color, axis=run)]
-    lo, ln = along_out(-d["BACK"], d["BACK"] + d["BODY_H"] / 2)
-    p.append(bx(nm + " body block", {ri: -d["BODY_W"] / 2, oi: lo, 2: -d["BODY_H"] / 2}, {ri: d["BODY_W"], oi: ln, 2: d["BODY_H"]}))
-    ob = [cx, cy, cz]; ob[oi] += os_ * d["BODY_H"] / 2 if os_ > 0 else -(d["OUT_FACE"])
-    p.append(draw.ruby_cylinder(nm + " sampling outlet", *ob, d["D_OUT"] / 2, d["OUT_FACE"] - d["BODY_H"] / 2, color=color, axis=outlet[-1]))
-    n = NIP_9173K31
-    sp0 = list(c); sp0[oi] += os_ * (d["OUT_FACE"] - n["THR_ENG"]) if os_ > 0 else -(d["OUT_FACE"] - n["THR_ENG"] + n["L"])
-    p.append(draw.ruby_cylinder(nm + " spout", *sp0, n["D"] / 2, n["L"], color=C_SPOUT, axis=outlet[-1]))
-    hz0 = d["H_TOP"] - d["HT"]
-    lo, ln = along_out(-d["BACK"], d["HL"] - d["BACK"])
-    p.append(draw.ruby_cylinder(nm + " handle stem", cx, cy, cz + d["BODY_H"] / 2, 5, hz0 - d["BODY_H"] / 2, color=C_HANDLE, axis="z"))
-    p.append(bx(nm + " handle", {ri: -d["HW"] / 2, oi: lo, 2: hz0}, {ri: d["HW"], oi: ln, 2: d["HT"]}, C_HANDLE))
+    def bx(nm_, lo, sz, col=None):             # lo/sz as {axis index: value} relative to the center
+        return draw.ruby_box(nm_, *[c[k] + lo.get(k, 0) for k in range(3)], *[sz.get(k, 0) for k in range(3)], color=col or color)
+
+    def cyl(nm_, k, sign, a, b, r, col=None):  # cylinder on the center line along axis k, from a to b (signed)
+        o = list(c); lo, ln = span(sign, a, b); o[k] += lo
+        return draw.ruby_cylinder(nm_, *o, r, ln, color=col or color, axis="xyz"[k])
+
+    p = [cyl(nm, ri, 1, -d["L"] / 2, d["L"] / 2, d["D_THR"] / 2)]
+    olo, oln = span(os_, -d["BACK"], d["BACK"] + d["BODY_H"] / 2)
+    p.append(bx(nm + " body block", {ri: -d["BODY_W"] / 2, oi: olo, hi: -d["BODY_H"] / 2},
+                {ri: d["BODY_W"], oi: oln, hi: d["BODY_H"]}))
+    p.append(cyl(nm + " sampling outlet", oi, os_, d["BODY_H"] / 2, d["OUT_FACE"], d["D_OUT"] / 2))
+    p.append(cyl(nm + " spout", oi, os_, d["OUT_FACE"] - n["THR_ENG"], d["OUT_FACE"] - n["THR_ENG"] + n["L"], n["D"] / 2, C_SPOUT))
+    h0 = d["H_TOP"] - d["HT"]
+    p.append(cyl(nm + " handle stem", hi, hs, d["BODY_H"] / 2, h0, 5, C_HANDLE))
+    hlo, hln = span(hs, h0, d["H_TOP"])
+    olo, oln = span(os_, -d["BACK"], d["HL"] - d["BACK"])
+    p.append(bx(nm + " handle", {ri: -d["HW"] / 2, oi: olo, hi: hlo}, {ri: d["HW"], oi: oln, hi: hln}, C_HANDLE))
     r = d["HL"] - d["BACK"]
-    p.append(bx(nm + " handle swing (open)", {ri: -r, oi: -r, 2: hz0}, {ri: 2 * r, oi: 2 * r, 2: d["HT"]}, C_HANDLE))
+    p.append(bx(nm + " handle swing (open)", {ri: -r, oi: -r, hi: hlo}, {ri: 2 * r, oi: 2 * r, hi: hln}, C_HANDLE))
     p.append("  ents.grep(Sketchup::Group)[-1].hidden = true")
     return "\n".join(p)
 
@@ -705,7 +709,7 @@ def female_adapter(nm, end, axis, sd, color=None):
     s0 = end[k] - sd * d["THR_ENG"]
     b = list(end); b[k] = s0 if sd > 0 else s0 - d["L"]
     pe = list(end); pe[k] = s0 + sd * (d["L"] - d["SOCK_DEPTH"])
-    return draw.ruby_cylinder(nm, *b, d["D"] / 2, d["L"], color=color or C_PIPE_FITTING, axis=axis), tuple(pe)
+    return draw.ruby_cylinder(f"{nm} socket", *b, d["D"] / 2, d["L"], color=color or C_PIPE_FITTING, axis=axis), tuple(pe)
 
 
 def reducing_adapter(nm, end, axis, sd, color=None):

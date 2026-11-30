@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **Sample valves turned so the spout drops straight down.** SV-01 and SV-02 rotate a quarter turn on their run: the 9173K31 spout now points down into the cup and the lever faces the operator. 3W-DV-01's three ½in male adapters are McMaster 4880K61 ($0.57, drawing in eng-specs). Water −$1/±$0/±$0.
 - **water.skp draws SV-02's adapters and both sample spouts at drawing size.** SV-02 sits on a McMaster 4880K81 each side (`FA_4880K81`, the ½in pipe ending at each socket bottom), and both sample valves carry a straight 2in 9173K31 spout (`NIP_9173K31`) in place of the placeholder downturned stub. The P-04 → DV-02 row is now two runs that land on the adapters. Zero interferences, crossings and valve clashes.
 - **Tote and port fittings firmed.** The eight 2in × 1in top-cap bushings are Charlotte PVC 08200 4400 Sch80 MPT × FPT ($13.74, was a $5 estimate), the breather locknuts McMaster 3185K117 2in nylon ($10.92), the X1/X3/X4 dust caps McMaster 5535K44 2in polypropylene cam-and-groove caps ($16.53), the two 1in 45° elbows Charlotte PVC023091000HD ($1.83), and the PTFE tape one Harvey 5-pack ($2.36). Water +$129/+$103/+$78.
 - **SV-02 adapters and the sample spouts firmed at McMaster.** SV-02 lands on a 4880K81 ½in socket × ½in FNPT adapter each side ($0.71), and each sample valve's ¼in outlet takes a 9173K31 2in ¼in Sch80 NPT-male spout ($3.48). Water +$4/+$1/−$2.

@@ -260,7 +260,7 @@ def kit(part="all", p02_on_corridor=False):
     svx = SV01_X               # relocated: centered under DV-02 (X3976)
     svz = SV01_CZ              # raised: valve center = filtered-line in-line height (Z1145)
     sv_y = yW + 75             # SV-01 projects only 75mm forward of the wall (cup access; was yL=230)
-    p.append(cp.sampling_valve("SV-01 sample valve", svx, sv_y, svz, run="x", outlet="+y"))
+    p.append(cp.sampling_valve("SV-01 sample valve", svx, sv_y, svz, run="x", outlet="-z", handle="+y"))   # spout straight down to the cup, lever toward the operator
     sv_th = cp.SV_3525N13["L"] / 2
     ra_m, sv_pin = cp.reducing_adapter("SV-01 sample valve reducing adapter -X", (svx - sv_th, sv_y, svz), "x", -1)
     ra_p, sv_pout = cp.reducing_adapter("SV-01 sample valve reducing adapter +X", (svx + sv_th, sv_y, svz), "x", +1)
@@ -728,7 +728,7 @@ def skid_row():
     #   hose (already a flexible connection), so only the discharge port needs a jumper here.
     _p4o = cp.pump_out(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, axis="x", face=+1)
     cp._flex_jumper(p, "P-04 discharge jumper", _p4o, (_p4o[0] + 40, _p4o[1], _p4o[2]), draw.C_IBC_BROWN, start=2, maxlen=24)
-    p.append(cp.sampling_valve("SV-02 sample valve", ov.PWP_FILTER_X2, SROW_YD, PWP_SV02_Z, run="x", outlet="+y"))   # IN-LINE: row line runs THROUGH the body (center Z1312 = P-04 OUT), red handwheel free above, spout below
+    p.append(cp.sampling_valve("SV-02 sample valve", ov.PWP_FILTER_X2, SROW_YD, PWP_SV02_Z, run="x", outlet="-z", handle="+y"))   # IN-LINE: row line runs THROUGH the body (center Z1312 = P-04 OUT), spout straight down to the cup, lever toward the operator
     p.append(cp.diverter("3W-DV-02", ov.PWP_FILTER_X3, SROW_YD, SROW_Z0 + 162,
                          run="x", branch="z+", handle="y+", color=draw.C_VALVE))   # IN −X (P-04) · waste +X (corridor) · feed z+ (F1); center Z1312 = P-04 OUT (straight run)
     # SV-02 + DV-02 sit proud of the ply in the filter lane — a ply-offcut MOUNTING BLOCK fills from the panel
@@ -736,7 +736,8 @@ def skid_row():
     # (P-04 has its own integral mounting clip and surface-mounts — no block.)
     _sv = cp.SV_3525N13
     p.append(draw.ruby_box("SV-02 mounting block (ply offcut)", ov.PWP_FILTER_X2 - _sv["BODY_W"] / 2, SKID_FACE_YD,
-                           PWP_SV02_Z - _sv["BODY_H"] / 2, _sv["BODY_W"], (SROW_YD - _sv["BACK"]) - SKID_FACE_YD, _sv["BODY_H"], color=draw.C_PLY))
+                           PWP_SV02_Z - _sv["BACK"] - _sv["BODY_H"] / 2, _sv["BODY_W"], (SROW_YD - _sv["BODY_H"] / 2) - SKID_FACE_YD,
+                           2 * _sv["BACK"] + _sv["BODY_H"] / 2, color=draw.C_PLY))
     _dvb, _dvd = cp.DVB, cp.DV_SMC639["HUB_D"]       # diverter body block footprint / depth off the skid
     p.append(draw.ruby_box("3W-DV-02 mounting block (ply offcut)", ov.PWP_FILTER_X3 - _dvb / 2, SKID_FACE_YD,
                            SROW_Z0 + 162 - _dvb / 2, _dvb, (SROW_YD - _dvd / 2) - SKID_FACE_YD, _dvb, color=draw.C_PLY))

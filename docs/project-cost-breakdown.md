@@ -17,7 +17,7 @@
 | **2. Interior conversion** | $446 | $505 | $563 |
 | **3. Optics — pinhole wall interface** | $35 | $52 | $70 |
 | **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $3,933 | $4,159 | $4,391 |
-| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $7,492 | $8,142 | $8,798 |
+| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $7,491 | $8,142 | $8,798 |
 | **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $3,545 | $3,597 | $3,650 |
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $788 | $848 | $938 |
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $3,384 | $3,803 | $4,220 |
@@ -28,7 +28,7 @@
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,200 | $1,660 | $3,010 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$28,742** | **$33,191** | **$46,121** |
+| **TOTAL (excl. own transport, lens)** | **$28,741** | **$33,191** | **$46,121** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -174,7 +174,7 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 | Pump-run support boards + L-brackets + P-clips (corridor side boards, spine, skid) | $76 | $118 |
 | Filter skid (3× Big Blue housings + cartridges) | $530 | $532 |
 | Captive tee-nut ply-mount hardware (¼-20 + 5/16 pronged tee-nuts + zinc machine screws) | $37 | $37 |
-| Valves and fittings (BV/V100/3-way valves incl. the 4 tote outlet shutoffs, CV-1/2/3, SV taps, PVC slip fittings + transition adapters, unions, camlock dust caps) | $845 | $844 |
+| Valves and fittings (BV/V100/3-way valves incl. the 4 tote outlet shutoffs, CV-1/2/3, SV taps, PVC slip fittings + transition adapters, unions, camlock dust caps) | $844 | $844 |
 | IBC tote connections (2"×1" NPT top-cap bushings + Cary 26WN2H 2" NPS × ¾" garden-hose outlet adapters + 2" NPS outlet caps + 1" hose barbs + SS clamps) | $356 | $356 |
 | Pump flexible connections (braided flex both ports × 5 pumps + 18 barb couplings + 18 SS clamps) | $55 | $55 |
 | Pipe (PVC Sch-40 — spray bar + 1"/½" runs) | $128 | $128 |
@@ -182,7 +182,7 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 | Spray bar assembly (gantry: beam, LDPE pipe, 43 nozzles, single center feed, 4 wheels, ball joint, arm, hose) | $599 | $617 |
 | Electrical (wiring only — fuse block in Electrical Report) | $31 | $31 |
 | Processing consumables (6-mil poly, pH meter, citric acid) | $257 | $257 |
-| **Water system total** | **$7,492** | **$8,798** |
+| **Water system total** | **$7,491** | **$8,798** |
 <!-- END costing:water -->
 
 *The budget prices used IBC totes, sourced locally (Container Exchanger CA), well below new.*
@@ -473,7 +473,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Interior conversion (minimal) | $446 |
 | Pinhole plate | $35 |
 | Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $3,933 |
-| Water system (incl. processing tray, spray bar, IBC stacking frame) | $7,492 |
+| Water system (incl. processing tray, spray bar, IBC stacking frame) | $7,491 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $3,545 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $788 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $3,384 |
@@ -484,7 +484,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Cyanotype chemistry + substrate (50 prints) | $1,200 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$28,382** |
+| **Scenario A total** | **~$28,381** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment

@@ -999,9 +999,9 @@ model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.era
 perim = model.layers["Walkway Perimeter"] || model.layers.add("Walkway Perimeter")
 model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.layer = perim if g.valid? && g.name =~ /^(Cantilever (Near|Far)|Left cantilever|Left floor-anchor|Walkway (Near|Left))/ }} }}
 # every plywood part (corridor rear panel, pump shirt, spine, support boards, skid backing, standoff / spacer /
-# mounting blocks) on its own tag, so the "Plumbing" scene can show the routing without the ply in front of it
+# mounting blocks) and the angle brackets that fix the ply to the frame on its own tag, so the "Plumbing" scene can show the routing without the ply in front of it
 ply = model.layers["Plywood"] || model.layers.add("Plywood")
-model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.layer = ply if g.valid? && g.name =~ /\(\d+mm( exterior)? ply|ply offcut|ply shirt|Shirt-to-panel spacer block|Pump-run support board|backing spine/ }} }}
+model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.layer = ply if g.valid? && g.name =~ /\(\d+mm( exterior)? ply|ply offcut|ply shirt|Shirt-to-panel spacer block|Pump-run support board|backing spine|Rear-panel bracket|Support L-bracket/ }} }}
 # in-model callout labels on the 'Labels' tag (shown only in the Labeled scene)
 {labels_ruby()}
 v = model.active_view

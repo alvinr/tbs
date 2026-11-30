@@ -26,7 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
-- **water.skp "Plumbing" scene shows the routing without the plywood.** Every ply part (rear panel, pump shirt, spine, support boards, skid backing, standoff / spacer / mounting blocks) is on a new "Plywood" tag, hidden in the Plumbing scene and shown in every other scene.
+- **water.skp "Plumbing" scene shows the routing without the plywood.** Every ply part (rear panel, pump shirt, spine, support boards, skid backing, standoff / spacer / mounting blocks) and the angle brackets that fix the ply to the frame are on a new "Plywood" tag, hidden in the Plumbing scene and shown in every other scene.
 - **CV-1 → McMaster 45275K44 swing check ($26.72, was the $81.62 4721K15 true-union ball check).** 127mm long, Ø59 body, no unions; water.skp draws it to its drawing and the spine notch it sits in shrinks to suit. Water −$55.
 - **The clash check now catches a pipe through an electrical part.** `check_interference.py` tests every straight water-pipe piece against every electrical part (distribution block, fuse, switch box, battery…); cables are excluded, since they land on their terminals.
 - **Circuit-C 12V distribution block moved clear of the IBC-4 draw riser.** The block on the back of the corridor panel sat at the pump column's mid-height, where the 1in IBC-4 riser climbs the spine lane through its outer 14mm (it already clipped the old ½in riser). It now sits just below the riser's foot (`DIST_BLOCK_Z`, Z1038, which its label also uses), and no longer reaches into the spine; the feed, bus and switch lines follow it.

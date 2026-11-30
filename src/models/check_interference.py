@@ -989,7 +989,7 @@ def valves_pass(data, tol=0.5):
     sweep ('... handle swing (closed)') — must not overlap anything: boards, clips, frame, equipment, other
     valves, or any pipe but the valve's own run (a pipe whose AABB contains the valve center).  The main pass
     treats valves, clips and ply as non-obstacles, so without this a real-size valve can sit inside a board."""
-    parts = [g for g in data if _VALVE_RE.match(g["n"])]
+    parts = [g for g in data if _VALVE_RE.match(g["n"]) and "ghost" not in g["n"]]   # a ghost turn arrow is annotation
     prim = {}                                  # each valve's primary group (the shortest name: its in-line body)
     for g in parts:
         tag = _VALVE_RE.match(g["n"]).group(1)

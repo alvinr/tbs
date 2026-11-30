@@ -175,6 +175,7 @@ def diverter(name, cx, cy, cz, run="x", branch="z-", handle="y+", color=None):
     p.append(box(f"{name} handle lever", hl, hz))
     sw = dict(hl); sw[bi] = -d["REACH"] if bs > 0 else -d["HW"] / 2
     swz = list(hz); swz[bi] = d["REACH"] + d["HW"] / 2
+    p.append(turn_arrow(name, c, hi, hs, d["H_TOP"] + 2, ri, bi, -bs, 0.8 * d["REACH"], double=True))
     p.append(box(f"{name} handle swing (switch)", sw, swz))
     p.append("  ents.grep(Sketchup::Group)[-1].hidden = true")
     return "\n".join(p)
@@ -584,6 +585,33 @@ C_BV = "#7A8088"                              # ball-valve body — chrome/steel
                                               # PURPLE check valves and YELLOW diverters)
 
 
+C_TURN_ARROW = "#E02828"                       # ghost arrow: which way a valve lever turns
+
+
+def turn_arrow(nm, c, ui, us, h, fi, wi, ws, R, double=False):
+    """A translucent ghost arrow showing which way a quarter-turn lever swings: an arc of radius R about the stem
+    (axis index ui, pointing us), in the plane `h` along the stem, from the lever's rest direction (+axis fi) a
+    quarter turn toward ws * axis wi.  `double` puts a head on both ends (a diverter swings back and forth)."""
+    w, th, head = 3.0, 1.5, 0.32                # band width, thickness, arrowhead angle (rad)
+    t0, t1 = (head if double else 0.08), math.pi / 2 - head
+
+    def pt(t, r):                               # (fi, wi) coordinates of a point at angle t, radius r
+        return r * math.cos(t), ws * r * math.sin(t)
+    n = 12
+    outer = [pt(t0 + (t1 - t0) * k / n, R + w / 2) for k in range(n + 1)]
+    inner = [pt(t1 - (t1 - t0) * k / n, R - w / 2) for k in range(n + 1)]
+    tip1 = [pt(t1, R + 2.2 * w), pt(math.pi / 2, R), pt(t1, R - 2.2 * w)]
+    tip0 = [pt(t0, R - 2.2 * w), pt(0, R), pt(t0, R + 2.2 * w)] if double else []
+    poly = outer + tip1 + inner + tip0
+    plane = [k for k in range(3) if k != ui]     # ruby_prism profile order: the two non-extrude axes, ascending
+    pts = []
+    for a, b in poly:
+        q = [0.0, 0.0, 0.0]; q[fi] = c[fi] + a; q[wi] = c[wi] + b
+        pts.append((q[plane[0]], q[plane[1]]))
+    base = c[ui] + h if us > 0 else c[ui] - h - th
+    return draw.ruby_prism(f"{nm} handle turn arrow (ghost)", pts, base, th, color=C_TURN_ARROW, alpha=0.45, axis="xyz"[ui])
+
+
 def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2", nut_end=-1, close_dir=1):
     """In-line MANUAL ball valve on a STRAIGHT length of pipe (never an elbow), centered on the pipe centerline
     and oriented ALONG `axis`, with a clear RED lever handle.
@@ -624,6 +652,7 @@ def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2
         lo = at({fi: -HW / 2, ui: (d["H_TOP"] - HT) if us > 0 else -d["H_TOP"], wi: -HW / 2})
         ext = [0, 0, 0]; ext[fi] = d["REACH"] + HW / 2; ext[ui] = HT; ext[wi] = HW
         p.append(draw.ruby_box(nm + " handle", *lo, *ext, color=C_HANDLE))
+        p.append(turn_arrow(nm, c, ui, us, d["H_TOP"] + 2, fi, wi, close_dir, 0.8 * d["REACH"]))
         # Quarter-turn sweep to CLOSED (handle across the pipe, toward close_dir along the third axis): a HIDDEN
         # envelope box the interference checker tests, so the handle can always be closed.
         sw_lo = at({fi: -HW / 2, ui: (d["H_TOP"] - HT) if us > 0 else -d["H_TOP"],

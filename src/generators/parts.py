@@ -323,7 +323,7 @@ PARTS: list[Part] = [
          "water", 3, "ea", 16.53, 16.53, "McMaster-Carr", part_no="5535K44", url="https://www.mcmaster.com/5535K44/",
          spec="Closes X1/X3/X4 whenever no hose is connected (transport, storage, between pump-outs): stops residual line water dripping out and keeps rain, dust and insects out of the ports. McMaster 5535K44: 2in polypropylene female cam-and-groove cap, 2-1/2in socket ID, two 304 SS levers, 200 psi @ 72°F, Fed. Spec. A-A-59326, mates the 2in male adapter on each bulkhead (camlock-2in). Tether each cap to its port. McMaster $16.53 (2026-11-30)."),
     Part("elbow-half", '1/2" PVC Sch-40 slip 90° elbow', "plumbing-fittings",
-         "water", 153, "ea", 0.74, 0.74, "Home Depot", part_no="PVC023000600HD", url="https://www.homedepot.com/p/203812033", spec="All pump-driven run bends. Charlotte PVC Sch-40 90° S×S — CONFIRMED slip / solvent-cement (2026-07-28), NOT threaded."),
+         "water", 157, "ea", 0.74, 0.74, "Home Depot", part_no="PVC023000600HD", url="https://www.homedepot.com/p/203812033", spec="All pump-driven run bends. Charlotte PVC Sch-40 90° S×S — CONFIRMED slip / solvent-cement (2026-07-28), NOT threaded."),
     Part("elbow-45-100", '1/2" PVC Sch-40 slip 45° elbow', "plumbing-fittings",
          "water", 2, "ea", 1.36, 1.36, "Home Depot", part_no="PVC023090600HD", url="https://www.homedepot.com/p/Charlotte-Pipe-1-2-in-PVC-Schedule-40-45-Degree-S-x-S-Elbow-Fitting-PVC023090600HD/203812141",
          spec="The two 45° bends of the X1 drop's offset off the spine line onto the Blue valve-station plane. Charlotte 1/2in PVC Sch40 45° S×S (PVC023090600HD, store SKU 188018). Home Depot $1.36 (checked 2026-11-30)."),

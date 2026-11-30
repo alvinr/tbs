@@ -971,8 +971,10 @@ IBC3_DIP_YD = 975                     # the draw runs -X at STACK_IN_Z along thi
 IBC3_DOSE_HOLE = (4780, ib.BROWN_IBC_Y + 254, IBC_BOTTLE_TOP_Z)   # citric-acid dosing hole: bottle top at the walkway
 #   (−X) edge, wall half (clear of the recycle Yd642 and the draw Yd975); ½in drilled, closed with a 9277K33 cork
 BV01_Z, BV03_Z = 960, 600            # BV-01 (P-01 suction, on its stand-off lane above the board turn) / BV-03 (P-02 suction, lever clear below the 1in IBC-3 draw's Z700 jog elbow) on the near board
-BV01_YD = SB_RISER_YD_NEAR + round(2 * PVC40_EL90_H["1/2"] + 5)   # BV-01's lane off the near board (operator access): two 1/2in elbow hubs + 5mm between
+VALVE_STANDOFF_YD = SB_RISER_YD_NEAR + round(2 * PVC40_EL90_H["1/2"] + 5)   # BV-01 / BV-03 stand off the near board here (operator access): two 1/2in elbow hubs + 5mm between
 BV01_TURN_Z = PSTACK["P-01"] + PVB_H - 18 + round(2 * PVC40_EL90_H["1/2"] + 5)   # the step off the board, one elbow-to-elbow gap above the P-01 suction run
+_VALVE_JOG = round(BV_SMC250["L"] / 2 + PVC40_EL90_H["1/2"] + 5)   # 70 — valve center to the elbow beside it on a riser
+BV03_JOG_Z = (BV03_Z - _VALVE_JOG, BV03_Z + _VALVE_JOG)   # BV-03 stands off on a short jog: off the board below it, back on above
 VALVE_CLIP_OFF_H = round(BV_SMC250["L"] / 2 + 26)   # 59 — riser clips straddling a 1/2in valve clear its body ends
 # BV-02 / BV-07 sit as LOW on their riser as the clip below them allows (on straight pipe above the riser-foot elbow),
 # for hand room between the lever and the inlet elbow above.
@@ -1109,8 +1111,7 @@ SPINE_HOLES = [               (ov.IBC_COL_X + 830, WASTE_ENTRY_Z, RPH),  # IBC-4
 def board_valves():
     """Valves that sit in front of a side support board: (side, tag, x, z, flow axis, size). Each gets a
     through-notch in its board (the 1in union nut and the 1/2in valve's lugged center block are wider than the riser's standoff), and no riser clip lands on it."""
-    return [("near", "BV-03", IBC3_TEE[0], BV03_Z, "z", "1/2"),
-            ("near", "BV-14", IBC3_DRAW_X, BV14_Z, "z", "1/2"),
+    return [("near", "BV-14", IBC3_DRAW_X, BV14_Z, "z", "1/2"),
             ("near-upper", "BV-02", BV_FWD_X, BV02_Z, "z", "1/2"),
             ("near-upper", "BV-07", BV_FWD_X, BV07_Z, "z", "1/2"),
             ("near-upper", "BV-15", BV15_X, X4_WRAP_Z, "x", "1/2")]
@@ -1185,7 +1186,8 @@ def support_boards(sides=("far", "near", "near-upper", "far-upper")):
             z_lo, z_hi = RISER_Z_SPAN.get(rx, (-1e9, 1e9))
             for cz in clamp_z:
                 on_valve = any(wx0 - 20 < rx < wx1 + 20 and wz0 - 12 < cz < wz1 + 12 for wx0, wx1, wz0, wz1 in wins)
-                if z_lo + 25 <= cz <= z_hi - 25 and not on_valve:   # only where the riser runs, never on a valve
+                on_jog = rx == IBC3_TEE[0] and BV03_JOG_Z[0] - 25 <= cz <= BV03_JOG_Z[1] + 25   # off the board there
+                if z_lo + 25 <= cz <= z_hi - 25 and not on_valve and not on_jog:   # only where the riser runs, never on a valve
                     p.append(clip_on_block(f"Riser P-clip ({side})", rx, cz, face_yd, ryd, True, flush_ok=SB_FLUSH_OK))
     # near board also backs the IBC-3 draw riser: BV-14 straddled at BV14_Z ± 50, one more row on the upper leg,
     # one on the lower leg below the −X jog
@@ -1404,7 +1406,7 @@ def plumbing(part="all", sump_on_skid=False):
     #    With both BVs open the fuller tote supplies more, so the pair levels while P-01 runs.
     z01 = _piz("P-01")
     bvx, bvy = FRONT_X + 221, SB_RISER_YD_NEAR   # the P-01 suction comes along the near board face
-    bvy_rear = BV01_YD                           # and steps +Yd off it BELOW BV-01, so the valve stands clear of the board
+    bvy_rear = VALVE_STANDOFF_YD                           # and steps +Yd off it BELOW BV-01, so the valve stands clear of the board
     loopz = 1210                                 # then crosses +Yd to the draw plane, above the P-02 suction and below the tee
     turnz = BV01_TURN_Z
     _p01s = ([pin("P-01"), (PXC, PORT_TURN_YD_IN, z01), (bvx, PORT_TURN_YD_IN, z01), (bvx, bvy, z01),
@@ -1524,10 +1526,12 @@ def drains_ports(sump_on_skid=False):
         p.append(tee("IBC-3 draw tee (P-02 / P-05)", tx3, ty3, tz3, run="x", branch="z+"))
         # P-02 (recycle pump) suction: straight up the near-board riser from the tee branch → +X into P-02's IN port.
         p2i = pump_in(PXC, CTR_Y, PSTACK["P-04"], "y", 1)
-        pipe("IBC-3 tee -> P-02 suction",
-             [p2i, (PXC, ty3, p2i[2]), (tx3, ty3, p2i[2]), (tx3, ty3, tz3)], draw.C_IBC_BROWN)
-        port_jumper(p, "P-02 suction jumper", [p2i, (PXC, ty3, p2i[2]), (tx3, ty3, p2i[2]), (tx3, ty3, tz3)])
-        p.append(ball_valve("BV-03 (P-02 suction)", tx3, ty3, BV03_Z, "z", hdir="-x"))
+        jlo, jhi = BV03_JOG_Z
+        _p02s = [p2i, (PXC, ty3, p2i[2]), (tx3, ty3, p2i[2]), (tx3, ty3, jhi), (tx3, VALVE_STANDOFF_YD, jhi),   # off the board around BV-03
+                 (tx3, VALVE_STANDOFF_YD, jlo), (tx3, ty3, jlo), (tx3, ty3, tz3)]
+        pipe("IBC-3 tee -> P-02 suction", _p02s, draw.C_IBC_BROWN)
+        port_jumper(p, "P-02 suction jumper", _p02s)
+        p.append(ball_valve("BV-03 (P-02 suction)", tx3, VALVE_STANDOFF_YD, BV03_Z, "z", hdir="-x"))
     else:
         # ── IBC-3 BROWN: ONE shared bottom tap (dip tube → floor) → T-junction (cp.BROWN_TAP) that
         #    feeds BOTH P-05 (drain) and P-02 (wall filter loop) — a single tote penetration. ──

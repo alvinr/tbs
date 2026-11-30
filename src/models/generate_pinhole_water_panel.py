@@ -399,12 +399,16 @@ def kit(part="all", p02_on_corridor=False):
     return "\n".join(p)
 
 
+TAP_YD = ov.PROC_TRAY_YD_NEAR - 11     # 69 — blue trunk / TAP-01 / BV-04 lane: butts the tray near rim (Yd80)
+BV04_Z = 1010                          # BV-04 (TAP-01 isolation) center Z
+
+
 def tap01_supply():
     """Blue supply trunk along the pinhole wall → spray-bar tap (BV-05) + TAP-01 chem tap (BV-04).
     Based on overview.skp's spray_bar_plumbing, but the wall trunk runs at the TRAY-RIM edge (Yd69,
     butted to the near rim) so it tucks UNDER the triangular near-walkway cantilever brackets — the
     Yd12-against-the-wall path ran straight through the bracket plates/bolts.  BV-04/BV-05 off-panel."""
-    yd, fz = ov.PROC_TRAY_YD_NEAR - 11, ov.SPRAY_BAR_FEED_Z   # 69 — butt the tray near rim (Yd80), under the triangle
+    yd, fz = TAP_YD, ov.SPRAY_BAR_FEED_Z   # butt the tray near rim (Yd80), under the triangle
     pr, tr = ov.PUMP_PIPE_OD / 2, ov.TAP_PIPE_OD / 2
     bvx = ov.BV05_X         # BV-05 / BV-06 riser — 150mm −X of the pinhole centerline, clear of the tray-sump suction
     p = []
@@ -445,7 +449,7 @@ def tap01_supply():
     p.append(cp.pvc_run("TAP-01 Branch (3/4in)",
         [(ov.TAP_X, yd, fz + 50), (ov.TAP_X, yd, ov.SHELF_STOW_TOP_Z),
          (ov.TAP_X, yd + 100, ov.SHELF_STOW_TOP_Z), (ov.TAP_X, yd + 100, ov.TAP_Z)], tr, color=draw.C_BLUE))
-    p.append(cp.ball_valve("BV-04 (chem tap isolation)", ov.TAP_X, yd, 1010, "z"))
+    p.append(cp.ball_valve("BV-04 (chem tap isolation)", ov.TAP_X, yd, BV04_Z, "z"))
     # WALL-STANDOFF P-clips — the blue supply trunk + the TAP-01/BV-05 risers run below the ply panel
     # (Z<920) along the BARE pinhole wall at Yd69; they clamp to the wall (Yd0) on ~55mm standoff blocks.
     for tx in (1500, 2100, 2700, 3300, 3900, 4400):          # Blue Supply Trunk (horizontal, Z=fz): band ⊥ the pipe, ~600mm
@@ -542,9 +546,9 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
     (cp.PXC, cp.CTR_Y, cp.ACC_Z0 + 87, "ACC-01\n(accumulator)", -700, 0, 250),   # + acc_h/2 (body 174)
     (cp.BACK_X + cp.EQT + 24, cp.CTR_Y, (cp.PSTACK["P-01"] + cp.PSTACK["P-03"]) / 2 + 90, "12V DIST BLOCK\n(Cct C)", 300, 0, 400),   # rear-of-panel Circuit-C distribution block (behind the pump column; feed lands here, bus fans out to the pumps)
     # ── ball valves (in-panel pump-suction isolation; BV-01/02 on the BACK-of-panel risers) ──
-    (cp.FRONT_X + 221, cp.SB_RISER_YD_NEAR, 950, "BV-01", -600, 0, 250),   # on the near-board P-01 suction riser (dropped 50mm; pushed onto the board face)
+    (cp.FRONT_X + 221, cp.SB_RISER_YD_NEAR, cp.BV01_Z, "BV-01", -600, 0, 250),   # tip = BV-01 valve center, on the near-board P-01 suction riser
     (cp.BV_FWD_X, cp.BV02_YD, cp.BV02_Z, "BV-02", -350, 0, 200),   # tip = BV-02 valve center (walkway-edge loop); text on the −X operator side
-    (cp.BROWN_TAP[0] - 55, cp.SB_RISER_YD_NEAR, 900, "BV-03", -600, 0, 250),   # ON the corridor P-02 suction riser (on the near support board; dropped 50mm)
+    (cp.IBC3_TEE[0], cp.IBC3_TEE[1], cp.BV03_Z, "BV-03", -600, 0, 250),   # tip = BV-03 valve center, on the corridor P-02 suction riser
     (cp.BV_FWD_X, cp.BV02_YD, cp.BV07_Z, "BV-07", -350, 0, 150),    # tip = BV-07 valve center (walkway-edge loop); text on the −X operator side
     (cp.IBC3_DRAW_X, cp.IBC3_TEE[1], cp.BV14_Z, "BV-14\n(IBC-3 draw)", -450, 0, -350),
     (cp.BV15_X, cp.BV02_YD, cp.X4_WRAP_Z, "BV-15\n(IBC-4 draw)", -500, 0, 250),
@@ -559,7 +563,7 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
     (ov.C_LEN - 200, cp.X1_TEE_Y, cp.X1_TEE_Z, "CV-1\n(X1 fill)", -600, 300, 0),   # only CV-1 — pumps' integral checks cover the returns
     # ── end-wall bulkhead ports (tip at the port-body center, 30mm in from the wall) ──
     (ov.C_LEN - 30, cp.X1_TEE_Y, cp.X1_TEE_Z, "X1\n(fresh fill)", -550, 250, 0),
-    (ov.C_LEN - 30, cp.COL_L, 1700, "X3\n(brown drain out)", -550, 0, 250),
+    (ov.C_LEN - 30, cp.SPINE_RISER_YD, cp.EXT_DRAIN_3_H, "X3\n(brown drain out)", -550, 0, 250),   # tip = the X3 end-wall port
     (ov.C_LEN - 30, cp.COL_R, 1620, "X4\n(waste drain out)", -550, 0, -250),
     (ov.BV05_X, ov.PROC_TRAY_YD_NEAR - 11, ov.BV05_Z, "3W-BV-05\n(Blue/Brown selector)", 0, 380, 250),   # the wall-mounted spray-bar source selector
     (ov.BV05_X, ov.PROC_TRAY_YD_NEAR - 11, ov.BV06_Z, "BV-06\n(spray on/off)", 0, 300, 200),   # the 2-way on/off, WALL-mounted above the selector
@@ -567,8 +571,8 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
 # Off-panel / context labels — shown ONLY in the full "Labeled" scene (Labels Context tag), kept
 # OUT of the "Plumbing (labeled)" scene so their leaders don't clutter the plumbing view.
 LABEL_CONTEXT_POINTS = [
-    (ov.TAP_X, 112, ov.TAP_Z, "TAP-01\n(chem tap)", 0, 450, 300),
-    (ov.TAP_X, 12, 1010, "BV-04", -450, 0, 250),
+    (ov.TAP_X, TAP_YD + 100, ov.TAP_Z, "TAP-01\n(chem tap)", 0, 450, 300),   # tip = the tap outlet
+    (ov.TAP_X, TAP_YD, BV04_Z, "BV-04", -450, 0, 250),   # tip = BV-04 valve center
     (cp.IBC3_DOSE_HOLE[0], cp.IBC3_DOSE_HOLE[1], cp.IBC3_DOSE_HOLE[2] + 13, "IBC-3 citric-acid\ndosing plug", -450, -300, 250),
 ]
 LABEL_INSTANCES = [

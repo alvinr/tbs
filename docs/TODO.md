@@ -11,7 +11,7 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ## 📑 Parts spec-sheet audit + real-dimension impact (2026-11-27)
 - [ ] **Breather 4 psi vs tote collapse/bulge (2026-11-28):** the Cary 26WA46 breathers only exhale at 4.0 psi, so every fill pressurizes the tote toward 4 psi, and a pump draw-down pulls a vacuum until the (unpublished) vacuum setting opens. Research what a 1000L composite IBC (Schütz MX 1000) tolerates in pressure and vacuum — bottle bulge/collapse limits, the UN hydraulic test pressure — and whether the X1 fill pump can push against 4 psi. Pick a lower-setting vent if the margin is thin.
-- [ ] **Spec sheets: Cary 26WA46 breather + 2in NPSL locknut (2026-11-28):** get the Cary 26WA46 spec sheet (Cary's spec PDF link returns a placeholder — request it from Cary) and a spec sheet for the 2in NPSL plastic locknut (ibc-breather-locknut, SKU pending; e.g. McMaster), and save both to eng-specs. From them confirm body height/Ø, flange/gasket Ø, thread gender and usable thread length (it must pass the bottle wall plus the locknut) and the vacuum setting; check the body fits the ~100mm under the upper pallet deck on IBC-3/IBC-4. Then firm both parts in parts.py and model the vent body (only the 2-1/2in hole is drawn).
+- [ ] **Spec sheets: Cary 26WA46 breather + 2in NPSL locknut (2026-11-28):** get the Cary 26WA46 spec sheet (Cary's spec PDF link returns a placeholder — request it from Cary) and the drawing for the locknut (ibc-breather-locknut, firmed 2026-11-30 as McMaster 3185K117), and save both to eng-specs. From them confirm body height/Ø, flange/gasket Ø, thread gender and usable thread length (it must pass the bottle wall plus the locknut) and the vacuum setting; check the body fits the ~100mm under the upper pallet deck on IBC-3/IBC-4. Then firm both parts in parts.py and model the vent body (only the 2-1/2in hole is drawn).
 - [x] **367G78 / UV100FP media temperature 0–70°F (2026-11-29):** Grainger's product page rates the 1in valve (BV-12 to BV-17) for media at 0–70°F; tote and wash water in a hot container can run above that. Accepted as is (2026-11-29); revisit if water temperatures run well above 70°F in service.
 - [x] **Chemistry + toxicology report (2026-11-28):** done — [chemistry-toxicology-report.md](chemistry-toxicology-report.md). Its §9 lists what no source could verify.
 - [x] **Dichromate goes in Part A, not Part B (2026-11-28):** closed 2026-11-29 — the design no longer uses dichromate; the [Alternative Process](alternative-process.md) §3/§7.3 puts it in Part A, per Ware.
@@ -98,7 +98,9 @@ Spec'd 2026-11-20, priced as estimates in `parts.py`; rows are in `src/generator
 
 - [ ] `drain-pump-switches` — S-05 / S-03: 1-pole (SPST) IP67 sealed rocker, 12V ≥10A, in a ~50×75mm surface box (×2; $10–20 ea est)
 - [ ] `pump-switches` — master pump switch: 2-pole (DPST) IP67 sealed rocker/disconnect, 12V ≥10A/pole (×1; ~$13 est)
-- [ ] `camlock-dust-cap-2in` — 2" PP camlock dust cap for the 2" male adapter (Banjo 200CAP style), tethered (×3; $6–15 ea est)
+- [x] `camlock-dust-cap-2in` → McMaster 5535K44 ×3 (2026-11-30). Tether: retaining chain 2084T629 not yet costed.
+- [x] `ibc-npt-bushing` → Charlotte PVC 08200 4400 ×8, `elbow-45-100` → Charlotte PVC023091000HD ×2, `ptfe-tape` → Harvey 178523 5-pack (2026-11-30).
+- [ ] `pipe-support-clips` (×107) — split by pipe OD (½in PVC 0.84in, 1in PVC 1.315in, ½in HDPE trunk) and pick a cushioned clamp for each; the 2026-11-30 Gardner Bender ½in/¾in candidates are too small for PVC pipe OD.
 - [x] `check-valve-half` — CV-2 / CV-3: SMC Series 685 (US Plastic 22210, $11.07 ea; 2026-11-29; CV-1 → McMaster 4721K15 $81.62).
 - [x] SMC valves modeled at drawing size in water.skp; the clash check covers diverters and check valves (2026-11-29).
 - [x] 3W-DV-01 → the ½in SMC 639 on reducing bushings (2026-11-29).

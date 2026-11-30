@@ -13,7 +13,7 @@ LOW, keeping the torso band clear.  Includes the (widened) near-walkway deck and
     python3 src/models/generate_pinhole_water_panel.py --save          # write src/models/water.rb (offline, verifiable)
     python3 src/models/generate_pinhole_water_panel.py --send --save   # build the live doc + write water.rb (ALVIN saves the .skp)
 """
-import sys, os, argparse, math
+import sys, os, argparse
 _HERE = os.path.dirname(os.path.abspath(__file__))
 _ROOT = os.path.dirname(os.path.dirname(_HERE))   # repo root (src/models -> src -> root)
 sys.path.insert(0, _HERE)

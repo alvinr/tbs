@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **CV-1 drawn to its McMaster 4721K15 drawing.** It was one Ø76 × 133mm cylinder; it is now the end connectors (Ø44), union nuts (Ø76), thread rings and center body measured from the side view, same 133mm length. The spine-notch seat exception covers all its parts.
 - **Label tips are checked on every send.** `check_interference.py` has a label pass: each leader's tip must land on a part whose name carries the label's first word (or on some part, for context labels), and the interference report lists any that don't. Leader cap lowered to 400mm.
 - **Every water.skp label lands on its part.** Five label tips were left behind when their part moved or were never on it: BV-01 (7mm off), BV-03 (on the pipe 300mm above its valve), X3 (198mm above the port), BV-04 and TAP-01 (30–37mm off). Each now takes its part's own position constant (`BV01_Z`, `BV03_Z`, `EXT_DRAIN_3_H`, `TAP_YD`, `BV04_Z`), so it follows the part.
 - **BV-15 hand room and shorter labels.** The IBC-4 draw crossing (`X4_WRAP_Z`) drops 50mm to Z1640 through the P-05/P-03 pump gap, so BV-15's lever has 54mm under the P-03 switch-cable clips (was 4mm); BV-07 now follows it (`BV07_Z = X4_WRAP_Z + 78`), 105mm under its elbow. Every water.skp leader is 40% shorter and capped (now 400mm), through one shared rule (`tbs_draw.leader_vec`, `LEADER_SCALE` / `LEADER_MAX`) that the other models adopt in the held cascade.

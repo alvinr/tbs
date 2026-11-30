@@ -1032,8 +1032,10 @@ NIP_9173K31 = {"L": 50.8, "D": 13.7, "THR_ENG": 10.2}
 SV_3525N13 = {"L": 63.5, "D_THR": 21.3, "BODY_W": 28.3, "BODY_H": 25.4, "BACK": 12.7, "OUT_FACE": 42.4, "D_OUT": 25.4,
               "H_TOP": 25.9, "HT": 6.8, "HL": 31.8, "HW": 14.7}
 # McMaster 4721K15 — 1in PVC true-union ball check, FNPT x FNPT (eng-specs/4721K15...pdf). CV-1 (X1 fill).
-# Labeled: end to end 5.25, union nut Ø3.00 (drawn as one Ø3.00 envelope).
-CV_4721K15 = {"L": 133.4, "D": 76.2}
+# Labeled: end to end 5.25, union nut Ø3.00. Scaled from the side view (normalized to the labeled 5.25): an FNPT end
+# connector each end Ø1.74 x 0.78, a union nut Ø3.00 x 1.08, a thread ring Ø2.50 x 0.21, the center body Ø2.43 x 1.11.
+CV_4721K15 = {"L": 133.4, "D": 76.2, "END_L": 19.8, "END_D": 44.2, "NUT_L": 27.5, "RING_L": 5.3, "RING_D": 63.5,
+              "BODY_L": 28.2, "BODY_D": 61.7}
 # Grainger 367G78 (Banjo UV100FP) — 1in PP three-piece union ball valve, FNPT x FNPT union (eng-specs/grainger-367G78.pdf).
 # BV-12..BV-17. Labeled: length 3.493, union nut Ø2-19/32, body Ø1-23/32, handle reach 2, handle top 2.602 above the
 # centerline. NUT_L scaled from the 0.35-scale drawing.

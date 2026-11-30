@@ -1054,8 +1054,8 @@ def valves_pass(data, tol=0.5):
         for S in others + [P for P in parts if _VALVE_RE.match(P["n"]).group(1) != tag]:
             if c and _pt_near_box(c, S, 1.0):
                 continue                     # the valve's own run (and its stripe sleeve) passes through it
-            if (V["n"], S["n"]) in _VALVE_SEATED:
-                continue
+            if any(V["n"].startswith(v) and S["n"] == o for v, o in _VALVE_SEATED):
+                continue                     # a valve (any of its parts) seated in a notch by design
             if _PORT_RE.search(V["n"]) and classify(S["n"])[0] == "pipe":
                 continue                     # a pipe threaded into a diverter port
             if not overlap(V, S, tol):

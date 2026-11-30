@@ -564,7 +564,8 @@ def cross(nm, cx, cy, cz, a1="x", a2="y", color=None):
 def check_valve(nm, px, py, pz, axis, color=None, size="1/2"):
     """In-line one-way / check valve on a STRAIGHT length of pipe, centered on the pipe centerline (px,py,pz) and
     oriented ALONG the run (`axis`, flow toward +axis).  size "1/2" = SMC Series 685 poppet check (CV_SMC685: hex
-    ends + a fatter body); "1" = McMaster 4721K15 true-union ball check (CV_4721K15, one union-nut envelope)."""
+    ends + a fatter body); "1" = McMaster 4721K15 true-union ball check (CV_4721K15: end connector, union nut and
+    thread ring each side of the center body, at the drawing size)."""
     color = color or C_CHECK
     fi = "xyz".index(axis)
 
@@ -573,7 +574,14 @@ def check_valve(nm, px, py, pz, axis, color=None, size="1/2"):
         return draw.ruby_cylinder(n, *o, r, ln, color=color, axis=axis)
     if size == "1":
         d = CV_4721K15
-        return cyl(nm, -d["L"] / 2, d["D"] / 2, d["L"])
+        out = [cyl(nm, -d["BODY_L"] / 2, d["BODY_D"] / 2, d["BODY_L"])]
+        for sd in (-1, 1):
+            a = d["BODY_L"] / 2                     # stepping out from the center body
+            for part, ln, dia in (("thread ring", d["RING_L"], d["RING_D"]), ("union nut", d["NUT_L"], d["D"]),
+                                  ("end connector", d["END_L"], d["END_D"])):
+                out.append(cyl(f"{nm} {part}", a if sd > 0 else -a - ln, dia / 2, ln))
+                a += ln
+        return "\n".join(out)
     d = CV_SMC685
     a0, b0, b1 = -d["L"] / 2, -d["L"] / 2 + d["BODY_OFF"], -d["L"] / 2 + d["BODY_OFF"] + d["BODY_L"]
     return "\n".join([cyl(nm, b0, d["D"] / 2, d["BODY_L"]),

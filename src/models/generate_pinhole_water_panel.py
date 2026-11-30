@@ -399,8 +399,9 @@ def kit(part="all", p02_on_corridor=False):
     return "\n".join(p)
 
 
-DIST_BLOCK_Z = cp.STACK_IN_Z - 70   # Cct-C 12V dist block center (rear of the corridor panel): just below the IBC-4
-#   draw riser's foot — the 1in riser climbs the spine lane above STACK_IN_Z at X5192, through a mid-column block
+DIST_BLOCK_Z = cp.PANEL_TOP_Z + 150   # Cct-C busbar center: on the rear panel's FRONT face above the pump shirt (top Z1900),
+#   facing the operator; its cables run down the shirt/rear-panel chase
+DIST_BLOCK_X = cp.BACK_X - 24          # busbar center X (48 deep off the rear panel's front face)
 TAP_YD = ov.PROC_TRAY_YD_NEAR - 11     # 69 — blue trunk / TAP-01 / BV-04 lane: butts the tray near rim (Yd80)
 BV04_Z = 1010                          # BV-04 (TAP-01 isolation) center Z
 
@@ -546,7 +547,7 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
     (cp.PXC, cp.CTR_Y, cp.PSTACK["P-05"] + cp.PVB_H / 2, "P-05 (Brown drain)", -900, 0,  150),
     (cp.PXC, cp.CTR_Y, cp.PSTACK["P-03"] + cp.PVB_H / 2, "P-03 (Waste drain)", -1000, 0, 150),
     (cp.PXC, cp.CTR_Y, cp.ACC_Z0 + 87, "ACC-01\n(accumulator)", -700, 0, 250),   # + acc_h/2 (body 174)
-    (cp.BACK_X + cp.EQT + 24, cp.CTR_Y, DIST_BLOCK_Z, "12V DIST BLOCK\n(Cct C)", 300, 0, 400),   # rear-of-panel Circuit-C distribution block (behind the pump column; feed lands here, bus fans out to the pumps)
+    (DIST_BLOCK_X, cp.CTR_Y, DIST_BLOCK_Z, "12V DIST BLOCK\n(Cct C)", 300, 0, 400),   # rear-of-panel Circuit-C distribution block (behind the pump column; feed lands here, bus fans out to the pumps)
     # ── ball valves (in-panel pump-suction isolation; BV-01/02 on the BACK-of-panel risers) ──
     (cp.FRONT_X + 221, cp.SB_RISER_YD_NEAR, cp.BV01_Z, "BV-01", -600, 0, 250),   # tip = BV-01 valve center, on the near-board P-01 suction riser
     (cp.BV_FWD_X, cp.BV02_YD, cp.BV02_Z, "BV-02", -350, 0, 200),   # tip = BV-02 valve center (walkway-edge loop); text on the −X operator side
@@ -628,7 +629,7 @@ def panel_power(include_switch=True, part="all"):
     p = []
     TY, TZ = 20, ov.C_HGT - 13                       # pinhole-wall ceiling trunking line (Yd20), per electrical.skp
     ptop = cp.PSTACK['P-03'] + cp.PVB_H              # 1920 — top of the pump column
-    BKX = cp.BACK_X + cp.EQT + 24                    # ~5146 — dist block + bus on the REVERSE of the panel (clear)
+    BKX = (cp.SHIRT_X + cp.EQT + cp.BACK_X) / 2       # bus lane: the middle of the shirt / rear-panel chase
     by  = cp.CTR_Y                                    # 1181 — corridor center (tote-free, between back uprights)
     fr = ov.BB_OD / 2
     pwr_edge_x = ov.PWP_PANEL_X0 + 20                # pinhole-side plywood edge — P-04's Cct-C drops here, clear of the filters (X3161+); then runs across to the pump
@@ -652,23 +653,20 @@ def panel_power(include_switch=True, part="all"):
     # ── feed: EP master switch → Yd20 ceiling trunk (per electrical.skp, clear of the center
     #    LEDs) → down to the corridor 12V DISTRIBUTION BLOCK.  Split at index 2 = (fx,TY,TZ), the
     #    pinhole-wall ceiling trunk above the EP: corridor side (Phase 1) vs EP drop (Phase 4). ──
-    # The dist block sits BEHIND the rear panel, in the Yd-gap between the two rear frame uprights
-    # (Yd1096.8-1265.2) — and the frame's TOP ring Yd-rail bridges exactly that gap (Z2245-2296).  A
-    # straight drop onto the block would pierce that rail, and a Yd-traverse at the block's X (inside the
-    # upright footprint 5104-5154.8) would pierce an upright.  So drop in the CORRIDOR just −X of the rear
-    # frame, pass UNDER the top rail at the block Yd (in the clear upright gap), then step +X into the pocket.
-    cx_clear = cp.BACK_X - 24                         # 5080 — drop lane −X of the rear uprights (5104+), in the corridor
+    # The busbar sits on the rear panel's FRONT face above the pump shirt, facing the corridor.  The feed crosses at
+    # the ceiling, passes UNDER the frame's top ring rail at the busbar Yd, and drops straight onto the busbar top.
+    cx_clear = DIST_BLOCK_X                           # drop lane: over the busbar, just −X of the rear uprights (5104+)
     urz      = cp.TOP_Z - ov.IBC_FRAME_RHS - 60       # 2185 — under the top ring rail (bottom 2245), above the panel/pumps
     _rx = fx - 19                                                                           # riser X, clear LEFT of the battery − cable (X1958-1980) AND clear of the Cct-D feed at fuse D (X1926)
     # The X4 waste pickup (P-03 suction) crosses the back of the panel at Z1700 on the spine lane (Yd1167-1188),
     # right through the BKX/by cable drop: the feed + bus jog +Yd around it, between that pipe and the spine face (Yd1206).
     x4z = cp.X4_WRAP_Z
-    jog_yd = cp.SPINE_RISER_YD + 20                   # 1197.5 — ~5mm clear of the pipe and of the spine face
+    jog_yd = cp.IBC4_SPINE_YD - cp.RP1 - 8            # the bus passes the X4 leg on its −Yd side (the S-05 / S-03 lines hold the +Yd side)
     def _jog(top, bot):                               # a vertical drop at (BKX, by) from top to bot, dog-legged around the X4 leg
         return [(BKX, by, x4z + 40), (BKX, jog_yd, x4z + 40), (BKX, jog_yd, x4z - 40), (BKX, by, x4z - 40)] if bot < x4z < top else []
     feed = [(fx, fy, fz), (_rx, fy, fz), (_rx, 65, fz), (_rx, 65, TZ), (_rx, TY, TZ), (pwr_edge_x, TY, TZ),   # exit the switch REAR, jog −X clear of the battery − riser (at Yd100), tuck to Yd65 (front of fuses/busbar, behind the MPPT cross member), rise
             (cx_clear, TY, TZ), (cx_clear, by, TZ), (cx_clear, by, urz),   # ceiling to the clear drop lane, +Yd to the block Yd, DROP to under the rail
-            (BKX, by, urz)] + _jog(urz, zc + 48) + [(BKX, by, zc + 48)]    # +X under the rail into the pocket, then down onto the block
+            (cx_clear, by, zc + 45)]                       # straight down the chase onto the busbar top
     if part == "all":
         p.append(draw.ruby_pipe_run("Cct C feed (EP master sw -> corridor dist block)", feed, cr, color=PWR))
     else:
@@ -694,11 +692,11 @@ def panel_power(include_switch=True, part="all"):
         p.append(draw.ruby_pipe_run("Cct C branch P-04 (filter skid)", _p04br, cr, color=PWR))
         p.append(draw.ruby_clip_run("Cct C branch P-04", _p04br, spacing=400))
         # ── 12V DISTRIBUTION BLOCK on the REVERSE of the corridor panel + bus + back-taps to pumps ──
-        p.append(draw.ruby_box("12V distribution block (Cct C, rear)", BKX - 24, by - 35, zc - 45, 48, 60, 90, color="#3A3A42"))   # Yd to the spine face (Yd1206), not into it
+        p.append(draw.ruby_box("12V distribution block (Cct C, rear)", DIST_BLOCK_X - 24, by - 35, zc - 45, 48, 60, 90, color="#3A3A42"))   # on the rear panel's front face, facing the corridor
         # power bus down the back, with SMOOTH elbows turning into the TOP (P-03) and BOTTOM (P-01)
         # pumps as one continuous run; the two middle pumps tee off the bus.
         xin = cp.PXC + cp.PVB_R - 10                      # 5024 — tap tip, 10mm into each pump back
-        bus_pts = [(BKX, by, zc)] + [(BKX, by, z_lo), (xin, by, z_lo)]   # block → down to P-01 (P-02 tees off below)
+        bus_pts = [(BKX, by, zc)] + _jog(zc, z_lo) + [(BKX, by, z_lo), (xin, by, z_lo)]   # block → down the chase (around the X4 crossing) to P-01 (P-02 tees off below)
         p.append(draw.ruby_pipe_run("Cct C bus + P-01 elbow tap (rear)", bus_pts, cr, color=PWR))
         # P-clips carrying the pump-feed bus down the rear of the corridor plumbing panel.
         p.append(draw.ruby_clip_run("Cct C pump bus", bus_pts, spacing=380))
@@ -712,7 +710,7 @@ def panel_power(include_switch=True, part="all"):
             zd = cp.DSW_Z0[pump] + cp.DSW_LOAD_DZ[pump]
             ztap = cp.PSTACK[pump] + 90
             zp = cp.DSW_PANEL_Z[pump]
-            line = [(BKX, ly, zc + 45), (BKX, ly, zp), (cp.DSW_CABLE_X, ly, zp), (cp.DSW_CABLE_X, cp.DSW_CABLE_YD, zp)]
+            line = [(BKX, ly, zc - 45), (BKX, ly, zp), (cp.DSW_CABLE_X, ly, zp), (cp.DSW_CABLE_X, cp.DSW_CABLE_YD, zp)]
             if zl != zp:
                 line.append((cp.DSW_CABLE_X, cp.DSW_CABLE_YD, zl))
             line.append((sw_x, cp.DSW_CABLE_YD, zl))
@@ -1001,7 +999,7 @@ model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.lay
 # every plywood part (corridor rear panel, pump shirt, spine, support boards, skid backing, standoff / spacer /
 # mounting blocks) and the angle brackets that fix the ply to the frame on its own tag, so the "Plumbing" scene can show the routing without the ply in front of it
 ply = model.layers["Plywood"] || model.layers.add("Plywood")
-model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.layer = ply if g.valid? && g.name =~ /\(\d+mm( exterior)? ply|ply offcut|ply shirt|Shirt-to-panel spacer block|Pump-run support board|backing spine|Rear-panel bracket|Support L-bracket/ }} }}
+model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.layer = ply if g.valid? && g.name =~ /\\(\\d+mm( exterior)? ply|ply offcut|ply shirt|Shirt-to-panel spacer block|Pump-run support board|backing spine|Rear-panel bracket|Support L-bracket/ }} }}
 # in-model callout labels on the 'Labels' tag (shown only in the Labeled scene)
 {labels_ruby()}
 v = model.active_view

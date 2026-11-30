@@ -106,8 +106,10 @@ The pump circuit is **dual-fused** off the Blue Sea fuse block, both legs under 
 master pump switch on the Electrical Panel (EP)** ([Electrical Report §7.2–7.3](electrical-report.md)):
 
 - **C1** (15A fuse, 12 AWG dry feed) runs the ceiling trunk to a **12V DC distribution block**
-  (positive + shared negative bus) on the rear of the corridor panel; from it a short 14 AWG
-  marine-duplex branch feeds each of the four corridor pumps.
+  (positive + shared negative bus) on the front face of the corridor panel's rear board, above the
+  pump shirt and facing the corridor, so it can be reached for service; its cables run down the gap
+  between the shirt and the rear board, and a short 14 AWG marine-duplex branch through the shirt
+  feeds each of the four corridor pumps.
 - **C2** (10A fuse, 12 AWG) is P-04's own run to the Pinhole Wall filter skid (§2.1).
 
 | Item | Spec |

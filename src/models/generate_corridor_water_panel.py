@@ -995,7 +995,9 @@ SB_NEAR_UP_Z = (1260, 1950)                   # UPPER near board — backs BV-02
 #    The board shrinks DOWN into its opening (frame/openings unchanged); positions stay on the opening edge.
 def _r5dn(v): v = round(v); return v - v % 5
 YW_CUT = _r5dn((YD_FAR - S) - (YD_NEAR + S))   # 165 — rear-panel + shirt board Yd width (opening 168)
-PH_CUT = _r5dn(PANEL_TOP_Z - S)                # 1845 — rear-panel board height (opening 1849)
+REAR_TOP_Z = 2225                               # rear panel runs up to just under the frame's rear Yd rail (Z2229): the Cct-C
+#   busbar mounts on its front face above the pump shirt (top PANEL_TOP_Z), and P-03 -> X4 (Z1902) gets a full hole
+PH_CUT = _r5dn(REAR_TOP_Z - S)                 # rear-panel board height
 BW_CUT = _r5dn(SB_X1 - SB_X0)                  # 395 — pump-run board X length (opening 399)
 # Riser planes — the pipe back sits ~2.5mm off each board's corridor face (RP + gap), i.e. flush on it.
 # PORT-TURN planes: every run off a corridor pump port turns ONE elbow radius out of the port tip (the
@@ -1140,11 +1142,9 @@ REAR_HOLES = [(DV01_WASTE_YD, 235, RPH),      # DV-01 -> IBC-4 merge
               (ov.RWK_RIBBON_NOTCH_YDS[2], WASTE_PANEL_Z, RPH),   # DV-02 waste -> IBC-4
               (COL_R, 1502, RPH),     # P-05 -> X3 end-wall port
               (COL_R, 1902, RPH),     # P-03 -> X4 end-wall port
-              (DSW_LINE_YD["P-05"], DSW_PANEL_Z["P-05"], CBH),   # Cct-C line -> S-05
-              (DSW_LINE_YD["P-03"], DSW_PANEL_Z["P-03"], CBH),   # Cct-C line -> S-03
-              (CTR_Y, 705, CBH),      # Cct-C pump bus (P-01 elbow tap)
-              (IBC4_SPINE_YD, X4_WRAP_Z, HOLE_R_PIPE1),     # X4 Waste (P-03) pickup
-              (CTR_Y, 1030, CBH)]    # Cct-C branch -> P-02
+              (IBC4_SPINE_YD, X4_WRAP_Z, HOLE_R_PIPE1)]     # X4 Waste (P-03) pickup
+#   (the Cct-C cables run down the shirt/rear-panel chase from the busbar on the rear panel's front face, so they
+#   pass through the shirt only)
 SPINE_HOLES = [               (ov.IBC_COL_X + 830, WASTE_ENTRY_Z, RPH),  # IBC-4 (Waste) tote entry (xe4) off the merge tee
                (IBC4_DRAW_X, STACK_IN_Z, HOLE_R_PIPE1),     # IBC-4 dip-tube draw → spine riser
                (X3_CROSS_X, _piz("P-05"), RPH)]   # P-05 → X3 brown crossing

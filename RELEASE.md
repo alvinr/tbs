@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **Circuit-C busbar moved where it can be serviced.** It sat behind the corridor panel's rear board, out of reach. The rear board now runs up to just under the frame's rear rail (`REAR_TOP_Z` Z2225, was Z1896), and the busbar mounts on its front face above the pump shirt (Z2050), facing the corridor. The feed drops straight onto it; the bus and the S-05 / S-03 switch lines run down the shirt / rear-board gap and branch through the shirt to each pump, so the rear board loses its four cable holes. The taller board also gives the P-03 → X4 line, which rode over the old top edge at Z1902, a full hole.
 - **water.skp "Plumbing" scene shows the routing without the plywood.** Every ply part (rear panel, pump shirt, spine, support boards, skid backing, standoff / spacer / mounting blocks) and the angle brackets that fix the ply to the frame are on a new "Plywood" tag, hidden in the Plumbing scene and shown in every other scene.
 - **CV-1 → McMaster 45275K44 swing check ($26.72, was the $81.62 4721K15 true-union ball check).** 127mm long, Ø59 body, no unions; water.skp draws it to its drawing and the spine notch it sits in shrinks to suit. Water −$55.
 - **The clash check now catches a pipe through an electrical part.** `check_interference.py` tests every straight water-pipe piece against every electrical part (distribution block, fuse, switch box, battery…); cables are excluded, since they land on their terminals.

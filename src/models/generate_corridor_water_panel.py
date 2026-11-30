@@ -175,7 +175,7 @@ def diverter(name, cx, cy, cz, run="x", branch="z-", handle="y+", color=None):
     p.append(box(f"{name} handle lever", hl, hz))
     sw = dict(hl); sw[bi] = -d["REACH"] if bs > 0 else -d["HW"] / 2
     swz = list(hz); swz[bi] = d["REACH"] + d["HW"] / 2
-    p.append(turn_arrow(name, c, hi, hs, d["H_TOP"] + 2, ri, bi, -bs, 0.8 * d["REACH"], double=True))
+    p.append(turn_arrow(name, c, hi, hs, d["H_TOP"] + 2, ri, bi, -bs, TURN_ARROW_R, double=True))
     p.append(box(f"{name} handle swing (switch)", sw, swz))
     p.append("  ents.grep(Sketchup::Group)[-1].hidden = true")
     return "\n".join(p)
@@ -586,9 +586,10 @@ C_BV = "#7A8088"                              # ball-valve body — chrome/steel
 
 
 C_TURN_ARROW = "#E02828"                       # ghost arrow: which way a valve lever turns
+TURN_ARROW_R = 40                              # one arrow size on every valve, whatever its lever length
 
 
-def turn_arrow(nm, c, ui, us, h, fi, wi, ws, R, double=False, fs=1):
+def turn_arrow(nm, c, ui, us, h, fi, wi, ws, R=TURN_ARROW_R, double=False, fs=1):
     """A translucent ghost arrow showing which way a quarter-turn lever swings: an arc of radius R about the stem
     (axis index ui, pointing us), in the plane `h` along the stem, from the lever's rest direction (fs * axis fi) a
     quarter turn toward ws * axis wi.  `double` puts a head on both ends (a diverter swings back and forth)."""
@@ -652,7 +653,7 @@ def ball_valve(nm, px, py, pz, axis, color=None, hdir="+y", rot_deg=0, size="1/2
         lo = at({fi: -HW / 2, ui: (d["H_TOP"] - HT) if us > 0 else -d["H_TOP"], wi: -HW / 2})
         ext = [0, 0, 0]; ext[fi] = d["REACH"] + HW / 2; ext[ui] = HT; ext[wi] = HW
         p.append(draw.ruby_box(nm + " handle", *lo, *ext, color=C_HANDLE))
-        p.append(turn_arrow(nm, c, ui, us, d["H_TOP"] + 2, fi, wi, close_dir, 0.8 * d["REACH"]))
+        p.append(turn_arrow(nm, c, ui, us, d["H_TOP"] + 2, fi, wi, close_dir, TURN_ARROW_R))
         # Quarter-turn sweep to CLOSED (handle across the pipe, toward close_dir along the third axis): a HIDDEN
         # envelope box the interference checker tests, so the handle can always be closed.
         sw_lo = at({fi: -HW / 2, ui: (d["H_TOP"] - HT) if us > 0 else -d["H_TOP"],
@@ -728,7 +729,7 @@ def sampling_valve(nm, cx, cy, cz, run="x", outlet="+y", handle="+z", color=None
     olo, oln = span(os_, -d["BACK"], d["HL"] - d["BACK"])
     p.append(bx(nm + " handle", {ri: -d["HW"] / 2, oi: olo, hi: hlo}, {ri: d["HW"], oi: oln, hi: hln}, C_HANDLE))
     r = d["HL"] - d["BACK"]
-    p.append(turn_arrow(nm, c, hi, hs, d["H_TOP"] + 2, oi, ri, 1, 0.8 * r, double=True, fs=os_))   # turn direction not on the drawing: either way
+    p.append(turn_arrow(nm, c, hi, hs, d["H_TOP"] + 2, oi, ri, 1, TURN_ARROW_R, double=True, fs=os_))   # turn direction not on the drawing: either way
     p.append(bx(nm + " handle swing (open)", {ri: -r, oi: -r, hi: hlo}, {ri: 2 * r, oi: 2 * r, hi: hln}, C_HANDLE))
     p.append("  ents.grep(Sketchup::Group)[-1].hidden = true")
     return "\n".join(p)

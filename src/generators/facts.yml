@@ -99,6 +99,24 @@ f_number:
     - '\| f.number \| f/(\d+)'
     - 'an f.number of f/(\d+)'
 
+# Pinhole resolution at infinity (Young 1972) — INJECTION-ONLY (generic small numbers).
+pinhole_resolution_mm:
+  constant: PH_RES_MM
+  unit: mm
+  owner: pinhole-optics-report.md
+pinhole_resolution_lpmm:
+  constant: PH_RES_LPMM
+  unit: lp/mm
+  owner: pinhole-optics-report.md
+pinhole_sharp_view_m:
+  constant: PH_SHARP_VIEW_M
+  unit: m
+  owner: pinhole-optics-report.md
+pinhole_phi:
+  constant: PH_PHI
+  unit: x
+  owner: pinhole-optics-report.md
+
 # Silver-gelatin RC paper reference exposure at f/PH_FNO (full sun, ISO 6, Schwarzschild p = 0.85) —
 # INJECTION-ONLY: a bare "41 min" is too generic to alias-scan safely.
 paper_exposure_min:

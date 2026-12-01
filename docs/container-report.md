@@ -191,7 +191,7 @@ that chose it.
 | Horizontal field of view (full wall) | **103°** | 2 × arctan(19.3 / (2 × 7.67)) |
 | Vertical field of view (full wall) | **54°** | 2 × arctan(7.83 / (2 × 7.67)) |
 | Field of view, TBS-001 active image | **86° × 48°** | 2 × arctan(half-width / f), 4,389 × 2,094mm at 2,338mm |
-| Resolution (lp/mm) | **0.69 lp/mm** | d / (2 × 1.22 × λ × f) |
+| Resolution | **<!-- BEGIN fact:pinhole_resolution_lpmm -->0.58<!-- END fact:pinhole_resolution_lpmm --> lp/mm** (<!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm two-point limit) | Measured, [Young (1972)](https://doi.org/10.1119/1.1986624); [Pinhole Optics §9](pinhole-optics-report.md) |
 
 #### Exposure Times (Bright Sunlight, Sunny-16 conditions)
 

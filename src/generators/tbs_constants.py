@@ -312,6 +312,13 @@ PH_F   = C_WID - PH_INBOARD                       # focal length = pinhole → f
 PH_D   = round(1.9 * math.sqrt(PH_F * 550e-6), 2) # pinhole Ø (mm) — Rayleigh d = 1.9√(fλ), λ=550nm → 2.15
 PH_FNO = round(PH_F / PH_D)                       # f/1087
 PDH_PINHOLE_D = PH_D                              # standard carrier pinhole Ø
+# Pinhole resolution (Young, "Pinhole Imagery," Am. J. Phys. 40:715, 1972): normalized focal length
+# φ = fλ/s² (s = radius); the measured two-point resolution limit R (in units of s) is ≈0.8 near φ ≈ 1.
+PH_PHI          = round(PH_F * 550e-6 / (PH_D / 2) ** 2, 2)                        # = 1.11
+YOUNG_R_MIN     = 0.8    # measured normalized resolution limit at φ ≈ 1 (Young 1972, Fig. 7)
+PH_RES_MM       = round(YOUNG_R_MIN * PH_D / 2, 2)                                 # = 0.86mm two-point limit at ∞
+PH_SHARP_VIEW_M = round(PH_RES_MM * 3438 / 1000, 1)                                # = 3.0 m — nearer viewers resolve the blur (1 arcmin)
+PH_RES_LPMM     = round(1 / (2 * PH_RES_MM), 2)                                    # = 0.58 lp/mm (line pair = 2 × limit)
 # Silver-gelatin RC paper reference exposure at the pinhole (the comparison baseline the lens/material
 # reports scale from): Sunny-16 ISO 100 film time scaled to paper speed, then Schwarzschild-corrected.
 PAPER_ISO          = 6      # Ilford Multigrade RC effective daylight speed (Stroebel et al. 2009)

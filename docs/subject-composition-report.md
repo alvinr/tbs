@@ -25,65 +25,70 @@ stand — for TBS-001's fixed geometry. The operator applies it at site setup
 ## 2. Why a Pinhole's Depth of Field Is Not Infinite
 
 "Infinite depth of field" is a useful shorthand, but incomplete. A pinhole has no lens and so no plane of
-focus — every subject distance forms an image — but how *sharp* that image is depends on distance.
+focus — every subject distance forms an image — but how *sharp* that image is depends on distance. A point
+does not land as a point but as a small spot, and the nearer the subject, the bigger the spot.
 
-A point at distance u does not land as a point. Its light passes through the whole width of the pinhole,
-so it lands as a disk — the **blur circle** — and the nearer the subject, the more its rays diverge
-across the hole and the bigger that disk.
-
-**Source:** [Young, M., "Pinhole Optics,"](https://doi.org/10.1364/AO.10.002763) *Applied Optics*, Vol. 10, No. 12, 1971.
-DOI: [10.1364/AO.10.002763](https://doi.org/10.1364/AO.10.002763)
+**Source:** [Young, M., "Pinhole Imagery,"](https://doi.org/10.1119/1.1986624) *American Journal of Physics*, Vol. 40, 1972,
+pp. 715–720.
 
 ---
 
-## 3. The Blur Formula
+## 3. The Resolution Limit
 
-By similar triangles, the blur circle at subject distance u is:
+### 3.1 Young's Measured Curve
+
+Young measures sharpness as the **two-point resolution limit** — the smallest separation at which two
+points still read as two — in units of the pinhole radius s, against the normalized focal length
+φ = fλ / s². Two regimes bound it:
+
+- **Large pinhole (ray optics):** each point images as the pinhole's own shadow; resolution limit = 1.5 s.
+- **Small pinhole (far-field diffraction):** resolution limit = 0.61 λf / s.
+
+His measurements follow 1.5 s up to φ ≈ 0.6, then **fall below the pinhole radius to ≈ 0.8 s at
+φ ≈ 1**, where the pinhole acts as a single-zone Fresnel zone plate and focuses the light slightly, then
+rise along the diffraction line. A pinhole within 10–20% of φ = 1 performs near that optimum.
+
+TBS-001: s = 1.075mm, s²/λ = 2,101mm, so **φ = <!-- BEGIN fact:pinhole_phi -->1.11<!-- END fact:pinhole_phi -->** — within Young's tolerance. For a distant subject the
+resolution limit is 0.8 × 1.075 = **<!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm**.
+
+**Source:** [Young (1972)](https://doi.org/10.1119/1.1986624), Fig. 7 and text.
+
+### 3.2 Near Subjects
+
+Young's curve is for a subject at infinity. A subject at distance u is handled by the Fresnel-zone
+substitution f → uf / (u + f) in φ, and the image-plane spot scaled by (1 + f/u):
 
 ```
-B = d × (1 + f / u)
+Resolution limit at u  =  (1 + f/u) × s × R(φ_u)        φ_u = [u·f / (u + f)] × λ / s²
 ```
 
-- `B` = blur circle diameter on the image plane (mm)
-- `d` = pinhole diameter (mm)
-- `f` = focal length, pinhole to image plane (mm)
-- `u` = subject distance, subject to pinhole (mm)
-
-**Source:** [Young (1971)](https://doi.org/10.1364/AO.10.002763).
-
-### 3.1 What It Says
-
-1. **u → ∞:** B → d. The blur never drops below the pinhole diameter — 2.15mm here.
-2. **u → 0:** B → ∞. Very close subjects blur heavily.
-3. **u = f:** B = **2d**, twice the pinhole diameter.
-4. **The pinhole is always soft** by lens standards. A 2.15mm blur would ruin a 4 × 5 in print; on a
-   14 ft print it disappears once the viewer stands back (§5).
-
-### 3.2 Diffraction
-
-Diffraction adds its own spread, which brings the blur at infinity to about **2.6mm** — the camera's
-minimum ([Pinhole Optics §4–5](pinhole-optics-report.md)). At finite distances the geometric term grows
-and dominates, so B = d × (1 + f/u) is a good working estimate beyond ~5 m.
+It reproduces both of Young's limits: the ray-optics shadow grows as (1 + f/u), and the far-field spot does
+not depend on u. As the subject comes closer, φ_u drops below 1, the pinhole leaves its optimum and moves
+toward the shadow regime — so near subjects soften faster than distance alone predicts.
 
 ---
 
-## 4. Blur at Every Distance
+## 4. Resolution at Every Distance
 
-| Subject distance (u) | Blur circle (B) | B / d | Visibility |
+A viewer resolves about 1 arcminute ([Pinhole Optics §9.2](pinhole-optics-report.md)): a feature of
+D / 3,438 at distance D. Any viewer nearer than the last column can see the softness; farther away, the
+image reads sharp.
+
+| Subject distance (u) | Resolution limit | vs ∞ | Sharp to viewers beyond |
 |---|---|---|---|
-| 0.5 m | **12.2mm** | 5.67× | Visible smear from any viewing distance |
-| 1 m | **7.2mm** | 3.34× | Visibly soft from any viewing distance |
-| 2 m | **4.7mm** | 2.17× | Soft; resolvable to a viewer within ~16 m |
-| 3 m | **3.8mm** | 1.78× | Resolvable to a viewer within ~13 m |
-| 5 m | **3.2mm** | 1.47× | Resolvable to a viewer within ~11 m |
-| 10 m | **2.7mm** | 1.23× | Resolvable to a viewer within ~9 m |
-| 20 m | **2.4mm** | 1.12× | Within 10% of the minimum |
-| 50 m | **2.3mm** | 1.05× | Indistinguishable from infinity |
-| 100 m | **2.2mm** | 1.02× | Indistinguishable from infinity |
-| ∞ | **2.15mm** | 1.00× | Geometric minimum |
+| 0.5 m | **9.15mm** | 10.6× | 31.5 m |
+| 1 m | **5.38mm** | 6.3× | 18.5 m |
+| 2 m | **3.50mm** | 4.1× | 12.0 m |
+| 3 m | **2.78mm** | 3.2× | 9.6 m |
+| 5 m | **1.93mm** | 2.2× | 6.6 m |
+| 7 m | **1.56mm** | 1.8× | 5.4 m |
+| 10 m | **1.29mm** | 1.5× | 4.4 m |
+| 20 m | **0.97mm** | 1.1× | 3.3 m |
+| 50 m | **0.90mm** | 1.0× | 3.1 m |
+| 100 m | **0.88mm** | 1.0× | 3.0 m |
+| ∞ | **<!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm** | 1.0× | <!-- BEGIN fact:pinhole_sharp_view_m -->3<!-- END fact:pinhole_sharp_view_m --> m |
 
-*B = 2.15 × (1 + 2337.5 / u), u in mm. "Resolvable" uses 1 arcminute visual acuity (§5): a viewer at D
-resolves a feature of D / 3,438.*
+*Resolution limit per §3.2 with R(φ) from [Young (1972)](https://doi.org/10.1119/1.1986624), Fig. 7; f = 2337.5mm, s = 1.075mm, λ = 550nm.*
 
 ---
 
@@ -92,56 +97,49 @@ resolves a feature of D / 3,438.*
 ### 5.1 Definition for a Pinhole
 
 For a lens, depth of field (DoF) is the range of distances whose blur stays under an acceptable circle of
-confusion, c. A pinhole's blur is never below d, so:
+confusion, c. A pinhole's resolution limit never drops below its value at infinity (<!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm), so:
 
-- **Far limit:** always infinity (B → d)
-- **Near limit:** the nearest distance where B ≤ c
+- **Far limit:** always infinity
+- **Near limit:** the nearest distance whose resolution limit is ≤ c
 
-```
-u_near = d × f / (c − d)        valid only when c > d
-```
-
-If c ≤ d, no distance qualifies.
+If c is below <!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm, no distance qualifies.
 
 ### 5.2 Choosing c: the Viewing Distance
 
-c is set by how far the viewer stands from the print, not by the camera. The eye resolves about
-1 arcminute ([Pinhole Optics §9.2](pinhole-optics-report.md)), so a viewer at distance D resolves
-features of D / 3,438:
+c is set by how far the viewer stands from the print: c = D / 3,438.
 
-| Viewing distance | Smallest resolvable feature = c | Near DoF limit |
+| Viewing distance | c | Nearest sharp subject |
 |---|---|---|
-| 1 m | 0.29mm | c < d — **never sharp to this viewer** |
-| 3 m | 0.87mm | c < d — **never sharp to this viewer** |
-| 5 m | 1.45mm | c < d — **never sharp to this viewer** |
-| 8 m | 2.33mm | u_near = 2.15×2337.5/(2.33−2.15) = **28.4 m** |
-| 10 m | 2.91mm | u_near = 2.15×2337.5/(2.91−2.15) = **6.6 m** |
-| 15 m | 4.36mm | u_near = 2.15×2337.5/(4.36−2.15) = **2.3 m** |
-| 20 m | 5.82mm | u_near = 2.15×2337.5/(5.82−2.15) = **1.4 m** |
+| 2 m | 0.58mm | **never sharp to this viewer** (c < <!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm) |
+| 3 m | 0.87mm | only very distant subjects (beyond ~160 m) |
+| 4 m | 1.16mm | **12.4 m (41 ft)** |
+| 5 m | 1.45mm | **8.0 m (26 ft)** |
+| 8 m | 2.33mm | **3.8 m (13 ft)** |
+| 10 m | 2.91mm | **2.8 m (9 ft)** |
+| 15 m | 4.36mm | **1.4 m (4 ft)** |
+| 20 m | 5.82mm | **0.9 m (3 ft)** |
 
-**Reading this table:** a viewer 10 m from the print resolves 2.91mm. The minimum blur is 2.15mm, so
-subjects at least 6.6 m from the camera look as sharp as infinity to that viewer; nearer ones look
-softer. Closer than ~7.4 m, a viewer can see the pinhole's blur at any subject distance.
+**Reading this table:** from 5 m a viewer resolves 1.45mm, so subjects from ~8 m out read as sharp as
+infinity. Nearer than ~<!-- BEGIN fact:pinhole_sharp_view_m -->3<!-- END fact:pinhole_sharp_view_m --> m, a viewer sees the pinhole's softness at any subject distance.
 
 ### 5.3 Rule of Thumb
 
-Pinhole practice holds that **subjects closer than 3–10× the focal length look noticeably soft.** For
-f = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm:
+Pinhole practice holds that **subjects closer than 3–10× the focal length look noticeably soft**, and Young's
+curve agrees. For f = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm:
 
-- **3 × f = 7.0 m (23 ft):** softness starts to show
-- **10 × f = 23.4 m (77 ft):** indistinguishable from infinity (B within 10% of d)
+- **3 × f = 7.0 m:** resolution limit 1.56mm — 1.8× its best; softness shows
+- **10 × f = 23.4 m:** 0.95mm — within 10% of its best
 
 **Source:** [Stinson Photography, "Pinhole Pro and the Optics of Pinhole Cameras,"](https://stinsonphotography.wordpress.com/2018/07/16/pinhole-pro-and-the-optics-of-pinhole-cameras/) 2018.
-[stinsonphotography.wordpress.com](https://stinsonphotography.wordpress.com/2018/07/16/pinhole-pro-and-the-optics-of-pinhole-cameras/)
 
 ### 5.4 Zones
 
-| Zone | Subject distance | Sharpness |
-|------|------------------|-----------|
-| 1 | 0–2 m | Severe blur; impressionistic |
-| 2 | 2–7 m | Noticeably soft; painterly |
-| 3 | 7–23 m | Slightly soft; detail present |
-| 4 | 23 m–∞ | **Effectively sharp** |
+| Zone | Subject distance | Resolution limit vs ∞ | Sharpness |
+|------|------------------|-----------------------|-----------|
+| 1 | 0–2 m | over 4× | Severe blur; impressionistic |
+| 2 | 2–6 m | 2–4× | Noticeably soft; painterly |
+| 3 | 6–23 m | 1.1–2× | Slightly soft; detail present |
+| 4 | 23 m–∞ | within 10% | **Effectively sharp** |
 
 > **For this project:** a subject beyond ~23 m renders effectively sharp. For a fixed outdoor camera —
 > landscape and architecture — buildings, horizons and skylines all fall in Zone 4, so "infinite depth of
@@ -217,8 +215,8 @@ light.
 
 ### 7.2 Recognizable Image
 
-- **2 m:** B = 4.7mm, M = 1.17×. A soft but recognizable image of a person or object.
-- **1 m:** B = 7.2mm, M = 2.34×. Heavily soft; impressionistic but recognizable.
+- **2 m:** resolution limit 3.5mm, M = 1.17×. A soft but recognizable image of a person or object.
+- **1 m:** 5.4mm, M = 2.34×. Heavily soft; impressionistic but recognizable.
 
 **Practical minimum for a recognizable image: ~1–2 m.**
 
@@ -228,13 +226,11 @@ The DoF near limit (§5.2), set by how close the viewer stands:
 
 | Viewing distance | Max acceptable c | Minimum subject distance |
 |---|---|---|
-| 5 m (gallery) | 1.45mm | c < d — **none qualifies** |
-| 8 m (large gallery) | 2.33mm | **28.4 m (93 ft)** |
-| 10 m (outdoor display) | 2.91mm | **6.6 m (22 ft)** |
-| 15 m (across a plaza) | 4.36mm | **2.3 m (7.5 ft)** |
-
-A print examined from 5 m never looks lens-sharp: the pinhole's blur is always bigger than that viewer can
-resolve. A print seen from 15 m or more looks sharp for any subject from 2.3 m out.
+| 3 m (close inspection) | 0.87mm | only very distant subjects |
+| 5 m (gallery) | 1.45mm | **8.0 m (26 ft)** |
+| 8 m (large gallery) | 2.33mm | **3.8 m (13 ft)** |
+| 10 m (outdoor display) | 2.91mm | **2.8 m (9 ft)** |
+| 15 m (across a plaza) | 4.36mm | **1.4 m (4.5 ft)** |
 
 ### 7.4 Fitting the Frame
 
@@ -255,42 +251,38 @@ A subject of height h fills the <!-- BEGIN fact:film_plane_height_mm -->2,094<!-
 | Physical | ~50mm (2 in) | Subject against the exterior wall |
 | Recognizable image | **~1 m (3.3 ft)** | Heavily soft but identifiable |
 | Person fits in frame (1.8 m) | **2.0 m (6.6 ft)** | Image ≤ active height |
-| Acceptable sharpness, 10 m viewing | **6.6 m (21.7 ft)** | B ≤ 2.91mm |
-| Acceptable sharpness, 8 m viewing | **28.4 m (93.2 ft)** | B ≤ 2.33mm |
-| Sharp by any standard (B ≤ 1.1d) | **~23 m (77 ft)** | Blur within 10% of minimum |
+| Sharp to a viewer at 8 m | **3.8 m (13 ft)** | Resolution limit ≤ 2.33mm |
+| Sharp to a viewer at 5 m | **8.0 m (26 ft)** | Resolution limit ≤ 1.45mm |
+| Sharp by any standard | **~23 m (77 ft)** | Within 10% of the best |
 
-**Operating minimum:** for a primary subject meant to read sharp from a normal 5–10 m viewing distance,
-place it **at least 7–10 m from the pinhole wall**. Nearer subjects are a deliberate soft foreground.
+**Operating minimum:** for a primary subject meant to read sharp from a normal 5 m gallery viewing distance,
+place it **at least 8 m from the pinhole wall** (~4 m if the print is seen from 8 m or more).
+Nearer subjects are a deliberate soft foreground.
 
 ---
 
 ## 9. Visual Summary
 
 ```
-TBS-001 — DEPTH OF FIELD ZONES (f = 2337.5mm, d = 2.15mm)
+TBS-001 — SHARPNESS BY SUBJECT DISTANCE (f = 2337.5mm, d = 2.15mm; resolution limit per §3.2)
 
 Distance from pinhole:
 │
 0 m ──── PHYSICAL MINIMUM (subject at the wall)
-│          Blur: extreme; Magnification: extreme
 │
-1 m ──── Recognizable image
-│          Blur: 7.2mm; Magnification: 2.3×
+1 m ──── Recognizable image              resolution limit 5.4mm
 │
-2.0 m ── Person (1.8 m) fits the frame
-│          Blur: 4.7mm; Magnification: 1.17×
+2.0 m ── Person (1.8 m) fits the frame   3.5mm
 │
-2.34 m ─ 1:1 MAGNIFICATION (life-size)
-│          Blur: 4.3mm; Magnification: 1.0×
+2.34 m ─ 1:1 MAGNIFICATION (life-size)  3.2mm
 │
-6.6 m ── MINIMUM SHARP DISTANCE (10 m viewing, 2.91mm c)
-│          Blur: 2.9mm; Magnification: 0.35×
+3.8 m ── Sharp to a viewer at 8 m       2.33mm
 │
-23 m ─── "EFFECTIVELY SHARP" BEGINS
-│          Blur: 2.4mm (10% above minimum)
+8.0 m ── Sharp to a viewer at 5 m       1.45mm
 │
-∞ ────── Maximum sharpness
-           Blur: 2.15mm (geometric minimum)
+23 m ─── EFFECTIVELY SHARP (within 10%)  0.95mm
+│
+∞ ────── Best                            0.86mm — sharp to viewers beyond 3.0 m
 ```
 
 ---
@@ -299,9 +291,9 @@ Distance from pinhole:
 
 | Source | Application |
 |--------|-------------|
-| Young, M., "Pinhole Optics," *Applied Optics*, Vol. 10, No. 12, 1971. DOI: [10.1364/AO.10.002763](https://doi.org/10.1364/AO.10.002763) | Blur geometry; depth of field in pinhole cameras |
+| [Young, M., "Pinhole Imagery," *American Journal of Physics*, Vol. 40, 1972, pp. 715–720](https://doi.org/10.1119/1.1986624) | Measured resolution limit vs normalized focal length (Fig. 7); the model in §3 |
+| [Young, M., "Pinhole Optics," *Applied Optics*, Vol. 10, No. 12, 1971](https://doi.org/10.1364/AO.10.002763) | The underlying experiments (Young 1972, Ref. 2) |
 | Rayleigh, J.W.S., *Philosophical Magazine* Ser. 5, Vol. 31, 1891. [Taylor & Francis](https://www.tandfonline.com/loi/tphm18) | Pinhole diameter, d = 2.15mm |
-| Born, M. & Wolf, E., *Principles of Optics*, 7th ed., Cambridge UP, 1999. [Library catalog](https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics) | Airy-disk diffraction spread |
 | Stinson Photography, "Pinhole Pro and the Optics of Pinhole Cameras," 2018. [stinsonphotography.wordpress.com](https://stinsonphotography.wordpress.com/2018/07/16/pinhole-pro-and-the-optics-of-pinhole-cameras/) | 3–10 × focal length rule of thumb |
 | [Photrio — circle of confusion and hyperfocal distance of a pinhole camera](https://www.photrio.com/forum/threads/circle-of-confusion-and-hyperfocal-distance-of-a-pinhole-camera.15715/) | Practitioner CoC discussion |
 | [Visual acuity — Wikipedia](https://en.wikipedia.org/wiki/Visual_acuity) | 1 arcminute resolution of normal vision |

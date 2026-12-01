@@ -166,7 +166,7 @@ The following uses:
 
 | System | Blur disk size | Resolution (theoretical) | Notes |
 |---|---|---|---|
-| Pinhole (f/1087) | 1.46mm Airy | ~0.69 lp/mm | Diffraction-limited (per [Optics reference](pinhole-optics-report.md)) |
+| Pinhole (f/1087) | <!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm two-point limit | ~<!-- BEGIN fact:pinhole_resolution_lpmm -->0.58<!-- END fact:pinhole_resolution_lpmm --> lp/mm | Measured near-optimum ([Pinhole Optics §9](pinhole-optics-report.md)) |
 | Lens f/8 | 0.011mm Airy | ~47 lp/mm | Diffraction limit only |
 | Lens f/16 | 0.021mm Airy | ~23 lp/mm | 33× better than pinhole |
 | Lens f/32 | 0.043mm Airy | ~12 lp/mm | 17× better |
@@ -419,7 +419,7 @@ Install multiple lenses (e.g., 6 large magnifying glass elements, 200mm diameter
 | Quality | Pinhole | Process lens | Telescope APO | Fresnel lens |
 |---|---|---|---|---|
 | Coverage of image plane | ~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft (active) | Ø ~400mm circle | Ø ~150–200mm circle | Ø ~600mm circle |
-| Sharpness (within covered area) | 0.69 lp/mm | 15–25 lp/mm | 20–40 lp/mm | 2–8 lp/mm |
+| Sharpness (within covered area) | <!-- BEGIN fact:pinhole_resolution_lpmm -->0.58<!-- END fact:pinhole_resolution_lpmm --> lp/mm | 15–25 lp/mm | 20–40 lp/mm | 2–8 lp/mm |
 | Depth of field | Unlimited (all soft) | f/32: 1.2 m span | f/32: 1.2 m span | Shallow (soft) |
 | Exposure time (Ware cyanotype, ISO ~2–4) | ~30–45 min | ~1.5 sec | ~6 sec | ~0.4 sec |
 | Geometric distortion | Zero | <0.1% | ~0.2% | 1–3% |

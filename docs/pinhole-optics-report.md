@@ -29,7 +29,7 @@ stays shallow, and the wider angle that comes with it is what keeps the exposure
 | Maximum image plane | <!-- BEGIN fact:container_interior_length_mm -->5,893<!-- END fact:container_interior_length_mm --> × <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm | The whole interior long wall |
 | Active image | <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft) | The film plane ([Film Plane Report](film-plane-mechanism-report.md)) |
 | Field of view (active image) | 86° H × 48° V | 2 × arctan(w / 2f) (§10) |
-| Resolution | 0.69 lp/mm — sharp to the eye from 2.5 m | d / (2.44 λ f) (§9) |
+| Resolution limit | <!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm (two-point) — sharp to the eye from <!-- BEGIN fact:pinhole_sharp_view_m -->3<!-- END fact:pinhole_sharp_view_m --> m | Young's measured optimum at φ = fλ/s² = <!-- BEGIN fact:pinhole_phi -->1.11<!-- END fact:pinhole_phi --> (§9) |
 | Exposure, cyanotype on muslin | ~30–45 min, full sun | Ware New Cyanotype; no reciprocity correction (§7, §8) |
 | Exposure, silver-gelatin RC paper (comparison) | ~<!-- BEGIN fact:paper_exposure_calc_min -->12.8<!-- END fact:paper_exposure_calc_min --> min calculated, ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min corrected | Sunny-16 scaled, ISO 6, p = 0.85 (§7, §8) |
 
@@ -107,6 +107,9 @@ B_total = √(d² + (2.44 × λ × f / d)²)      dB/dd = 0  →  d = √(2.44 �
 | Rayleigh | 1.9 | Fresnel-zone analysis | Slightly larger hole, more light |
 | Quadrature minimum | 1.56 | Minimize the combined blur | Slightly smaller hole |
 | Practical range | 1.2–2.0 | Various | All usable |
+
+Young measured the best resolution at f = s²/λ (s = radius), i.e. d = 2√(fλ), and found 10–20% either
+side costs little ([Young (1972)](https://doi.org/10.1119/1.1986624)). The Rayleigh size sits at φ = fλ/s² = 1.11, inside that band.
 
 TBS-001 uses the **Rayleigh value** (<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm), with the quadrature value
 (1.77mm) as the lower bound. The difference is small next to the blur from the muslin weave and the
@@ -245,17 +248,22 @@ With p = 0.85 (a representative RC-paper value), t_corrected = t^1.176, so the m
 
 ## 9. Resolution and Viewing Distance
 
-### 9.1 Diffraction Limit
+### 9.1 Resolution Limit
 
-The finest detail a pinhole can resolve is set by the Airy disk radius:
+For a lens, the finest resolvable separation is the Airy radius, r = 1.22 λf / d. A pinhole is not
+diffraction-limited in that simple sense: near its optimum it sits between the ray-optics shadow (limit
+1.5 × the radius s) and the far-field Airy spot. Young measured it directly, in units of s against the
+normalized focal length φ = fλ / s²:
 
 ```
-r_min = 1.22 × λ × f / d          Resolution (lp/mm) = d / (2.44 × λ × f)
+Measured two-point resolution limit ≈ 0.8 × s     at φ ≈ 1      (1.5 s below φ ≈ 0.6; 0.61 λf/s above φ ≈ 1.3)
 ```
 
-This is the physical limit, however well the pinhole is made.
+Every Rayleigh-sized pinhole (d = 1.9√(fλ)) sits at φ = 1.11, so its resolution limit is ≈ 0.8 × d/2 = 0.4 d —
+for TBS-001, **<!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm**. As line pairs, lp/mm ≈ 1 / (2 × limit) = 1 / (0.8 d) — <!-- BEGIN fact:pinhole_resolution_lpmm -->0.58<!-- END fact:pinhole_resolution_lpmm --> lp/mm.
 
-**Source:** [Born & Wolf (1999)](https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics), §8.5; [Young (1971)](https://doi.org/10.1364/AO.10.002763).
+**Source:** [Young, M., "Pinhole Imagery,"](https://doi.org/10.1119/1.1986624) *American Journal of Physics*, Vol. 40, 1972,
+pp. 715–720, Fig. 7 (measured with 160–760µm pinholes).
 
 ### 9.2 What the Eye Needs
 
@@ -281,15 +289,15 @@ minimum angle of resolution).
 
 | Format | Resolution (lp/mm) | Sharp to the eye from |
 |--------|--------------------|-----------------------|
-| 8 × 10 in | 1.84 | 0.9 m |
-| 16 × 20 in | 1.30 | 1.3 m |
-| 4 × 5 ft | 0.75 | 2.3 m |
-| 10 × 7 ft | 0.54 | 3.2 m |
-| 20 × 7 ft | 0.41 | 4.2 m |
-| 40 × 7 ft | 0.30 | 5.8 m |
-| **TBS-001 (active image)** | **0.69** | **2.5 m** |
+| 8 × 10 in | 1.56 | 1.1 m |
+| 16 × 20 in | 1.10 | 1.6 m |
+| 4 × 5 ft | 0.64 | 2.7 m |
+| 10 × 7 ft | 0.46 | 3.7 m |
+| 20 × 7 ft | 0.35 | 4.9 m |
+| 40 × 7 ft | 0.25 | 6.8 m |
+| **TBS-001 (active image)** | **<!-- BEGIN fact:pinhole_resolution_lpmm -->0.58<!-- END fact:pinhole_resolution_lpmm -->** | **<!-- BEGIN fact:pinhole_sharp_view_m -->3<!-- END fact:pinhole_sharp_view_m --> m** |
 
-The diffraction limit is not the constraint for large-format pinhole work: a mural-sized print is viewed
+The pinhole's resolution is not the constraint for large-format work: a mural-sized print is viewed
 from several meters, where its resolution already exceeds what the eye can see. The practical limits are
 pinhole edge quality, vibration during the exposure, and coating evenness.
 
@@ -326,12 +334,12 @@ each size.
 
 | Format | Dimensions (mm) | Focal length (mm) | Rayleigh d | Quadrature d | f-number | Resolution (lp/mm) |
 |--------|-----------------|-------------------|------------|--------------|----------|--------------------|
-| 8 × 10 in | 203 × 254 | 325 | **0.80mm** | 0.66mm | f/405 | 1.84 |
-| 11 × 14 in | 279 × 356 | 452 | **0.95mm** | 0.78mm | f/477 | 1.56 |
-| 16 × 20 in | 406 × 508 | 650 | **1.14mm** | 0.93mm | f/572 | 1.30 |
-| 20 × 24 in | 508 × 610 | 794 | **1.26mm** | 1.03mm | f/632 | 1.18 |
-| 24 × 30 in | 610 × 762 | 976 | **1.39mm** | 1.14mm | f/701 | 1.06 |
-| 30 × 40 in | 762 × 1,016 | 1,270 | **1.59mm** | 1.30mm | f/800 | 0.93 |
+| 8 × 10 in | 203 × 254 | 325 | **0.80mm** | 0.66mm | f/405 | 1.56 |
+| 11 × 14 in | 279 × 356 | 452 | **0.95mm** | 0.78mm | f/477 | 1.32 |
+| 16 × 20 in | 406 × 508 | 650 | **1.14mm** | 0.93mm | f/572 | 1.10 |
+| 20 × 24 in | 508 × 610 | 794 | **1.26mm** | 1.03mm | f/632 | 0.99 |
+| 24 × 30 in | 610 × 762 | 976 | **1.39mm** | 1.14mm | f/701 | 0.90 |
+| 30 × 40 in | 762 × 1,016 | 1,270 | **1.59mm** | 1.30mm | f/800 | 0.79 |
 
 | Format | f-number | ISO 100 film, bright sun | Paper, calculated | Paper, corrected (p = 0.85) |
 |--------|----------|--------------------------|-------------------|-----------------------------|
@@ -349,10 +357,10 @@ No single sheet covers the image plane: it takes multiple panels or a continuous
 
 | Format | Dimensions (mm) | Focal length (mm) | Rayleigh d | Quadrature d | f-number | Resolution (lp/mm) |
 |--------|-----------------|-------------------|------------|--------------|----------|--------------------|
-| 4 × 5 ft | 1,219 × 1,524 | 1,952 (6.4 ft) | **1.97mm** | 1.62mm | f/991 | 0.75 |
-| 5 × 7 ft | 1,524 × 2,134 | 2,622 (8.6 ft) | **2.28mm** | 1.87mm | f/1149 | 0.65 |
-| 8 × 7 ft | 2,438 × 2,134 | 3,240 (10.6 ft) | **2.54mm** | 2.08mm | f/1277 | 0.58 |
-| 10 × 7 ft | 3,048 × 2,134 | 3,721 (12.2 ft) | **2.72mm** | 2.23mm | f/1369 | 0.54 |
+| 4 × 5 ft | 1,219 × 1,524 | 1,952 (6.4 ft) | **1.97mm** | 1.62mm | f/991 | 0.63 |
+| 5 × 7 ft | 1,524 × 2,134 | 2,622 (8.6 ft) | **2.28mm** | 1.87mm | f/1149 | 0.55 |
+| 8 × 7 ft | 2,438 × 2,134 | 3,240 (10.6 ft) | **2.54mm** | 2.08mm | f/1277 | 0.49 |
+| 10 × 7 ft | 3,048 × 2,134 | 3,721 (12.2 ft) | **2.72mm** | 2.23mm | f/1369 | 0.46 |
 
 | Format | f-number | ISO 100 film, bright sun | Paper, calculated | Paper, corrected (p = 0.85) |
 |--------|----------|--------------------------|-------------------|-----------------------------|
@@ -367,9 +375,9 @@ At this scale a diagonal focal length needs an impractically deep camera (Table 
 
 | Format | Dimensions (mm) | Focal length (mm) | Rayleigh d | Quadrature d | f-number | Resolution (lp/mm) |
 |--------|-----------------|-------------------|------------|--------------|----------|--------------------|
-| 20 × 7 ft | 6,096 × 2,134 | 6,459 (21.2 ft) | **3.58mm** | 2.94mm | f/1804 | 0.41 |
-| 30 × 7 ft | 9,144 × 2,134 | 9,390 (30.8 ft) | **4.32mm** | 3.55mm | f/2175 | 0.34 |
-| 40 × 7 ft | 12,192 × 2,134 | 12,377 (40.6 ft) | **4.96mm** | 4.07mm | f/2497 | 0.30 |
+| 20 × 7 ft | 6,096 × 2,134 | 6,459 (21.2 ft) | **3.58mm** | 2.94mm | f/1804 | 0.35 |
+| 30 × 7 ft | 9,144 × 2,134 | 9,390 (30.8 ft) | **4.32mm** | 3.55mm | f/2175 | 0.29 |
+| 40 × 7 ft | 12,192 × 2,134 | 12,377 (40.6 ft) | **4.96mm** | 4.07mm | f/2497 | 0.25 |
 
 | Format | f-number | ISO 100 film, bright sun | Paper, calculated | Paper, corrected (p = 0.85) |
 |--------|----------|--------------------------|-------------------|-----------------------------|
@@ -405,6 +413,7 @@ The same 20 × 7 ft (6,096 × 2,134mm) image plane at four focal lengths:
 |---|--------|------|
 | 1 | Rayleigh, J.W.S., "On Pin-hole Photography," *Philosophical Magazine*, Ser. 5, Vol. 31, 1891, pp. 87–99 | [tandfonline.com](https://www.tandfonline.com/loi/tphm18) |
 | 2 | Young, M., "Pinhole Optics," *Applied Optics*, Vol. 10, No. 12, 1971, pp. 2763–2767 | [doi.org/10.1364/AO.10.002763](https://doi.org/10.1364/AO.10.002763) |
+| 2a | Young, M., "Pinhole Imagery," *American Journal of Physics*, Vol. 40, 1972, pp. 715–720 — measured resolution limit | [doi.org/10.1119/1.1986624](https://doi.org/10.1119/1.1986624) |
 | 3 | Born, M. & Wolf, E., *Principles of Optics*, 7th ed., Cambridge University Press, 1999 | [catalog](https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics) |
 | 4 | Hecht, E., *Optics*, 5th ed., Pearson Education, 2017 | [catalog](https://openlibrary.org/search?q=Hecht+Optics) |
 | 5 | Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography," *The Astrophysical Journal*, Vol. 11, 1900, pp. 89–91 | [NASA ADS](https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S) |
@@ -427,7 +436,7 @@ The same 20 × 7 ft (6,096 × 2,134mm) image plane at four focal lengths:
 | Exposure, silver-gelatin paper (~ISO 6) | t = above × 16.7 | seconds |
 | Reciprocity-corrected (silver gelatin) | t_corrected = t^(1/0.85) | seconds |
 | Exposure, cyanotype (ISO ~2–4) | t = film time × 25–50, no correction | seconds |
-| Resolution limit | R = d / (2.44 × 0.00055 × f) | lp/mm |
+| Resolution limit, Rayleigh-sized pinhole (Young, measured) | ≈ 0.4 × d (two-point); lp/mm ≈ 1 / (0.8 d) | mm |
 | Resolution the eye needs at distance D | R ≈ 1,719 / D | lp/mm (D in mm) |
 | Airy disk radius | r = 1.22 × 0.00055 × f / d | mm |
 | Angle of view (horizontal) | θ = 2 × arctan(width / (2 × f)) | degrees |

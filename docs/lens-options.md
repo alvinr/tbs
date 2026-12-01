@@ -148,7 +148,7 @@ subject ([Subject Composition §3](subject-composition-report.md)); the lens val
 Real lenses fall short of the diffraction limit through aberrations: a good large-format lens near f/22–f/32
 resolves perhaps 15–25 lp/mm on the image, still far beyond the pinhole's <!-- BEGIN fact:pinhole_resolution_lpmm -->0.58<!-- END fact:pinhole_resolution_lpmm --> lp/mm at infinity. Within its image
 circle a lens renders individual hairs, fabric texture and skin pores; outside the circle there is no image at all
-(§8).
+(§9).
 
 ---
 
@@ -238,16 +238,65 @@ A biconvex or plano-convex crown-glass lens of ~1,400mm focal length can be made
 
 ---
 
-## 8. Coverage and Illumination
+## 8. Materials for the Lens Image
 
-### 8.1 Coverage Is Set by the Lens, Not the Geometry
+The pinhole's <!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft image forces a material that can be coated or tiled at mural scale — hence cyanotype on
+muslin. A lens projects a cone that lands as one circle about 479mm across (Nikkor-T\*ED 1200mm at 3.4 m, §7.1).
+That fits on **a single standard sheet**, so the materials ruled out for the full plane on cost, seams and handling
+come back into play — from silver-gelatin RC paper through X-ray film to sheet film. Their specifications, spectral
+response and costs are in [Photosensitive Plane Options](photosensitive-plane-options.md).
+
+### 8.1 Sheet Sizes Against the Image Circle
+
+| Sheet | Size | Diagonal | Against the ~479mm circle |
+|---|---|---|---|
+| 8 × 10 in | 203 × 254mm | 325mm | **Whole sheet inside the circle** |
+| 11 × 14 in | 279 × 356mm | 452mm | **Whole sheet inside the circle** |
+| 14 × 17 in (X-ray) | 356 × 432mm | 560mm | Circle sits inside the sheet; corners stay blank |
+| 16 × 20 in | 406 × 508mm | 650mm | Circle sits inside the sheet; corners stay blank |
+| 20 × 24 in | 508 × 610mm | 794mm | Circle sits inside the sheet; corners stay blank |
+
+**11 × 14 in** is the largest standard sheet wholly inside the circle; larger sheets record a round image with blank
+corners, which can itself be the composition. The sheet is held at the center of the film plane, on the optical axis.
+
+### 8.2 Exposure at the Lens Aperture
+
+Sunny-16 scaled to the working f-number (×1.55 extension at 3.4 m); reciprocity correction (p = 0.85) on silver
+materials beyond 1 second. Speeds are the materials report's figures.
+
+| Material | ISO | f/18 (working f/28) | f/64 (working f/99) |
+|---|---|---|---|
+| Cyanotype on muslin (the TBS-001 process) | ~2–4 | 1.2–1.8 sec | 15–22 sec |
+| Silver-gelatin RC paper (Ilford Multigrade RC) ([Photosensitive Plane Options §5](photosensitive-plane-options.md)) | ~6 | 0.5 sec | 8.8 sec |
+| Blue-sensitive X-ray film ([Photosensitive Plane Options §7](photosensitive-plane-options.md)) | ~100 | 1/33 sec | 1/3 sec |
+| Orthochromatic X-ray film ([Photosensitive Plane Options §7](photosensitive-plane-options.md)) | ~400 | 1/132 sec | 1/10 sec |
+| Sheet film (e.g. Ilford HP5 Plus, ISO 400) ([Photosensitive Plane Options §8](photosensitive-plane-options.md)) | ~400 | 1/132 sec | 1/10 sec |
+
+Every one of them is a hand-holdable or shutter-timed exposure — the faster materials need the Copal shutter even
+at f/64.
+
+### 8.3 What Changes in Practice
+
+- **Processing:** silver materials need developer, stop and fixer under safelight, not the cyanotype water wash.
+  A single sheet fits standard trays; the container's red safelight ([Electrical Report](electrical-report.md))
+  covers loading. This chemistry is not part of the TBS-001 cyanotype supply list.
+- **Focus:** RC paper and orthochromatic film respond to blue–green and panchromatic film to the full visible
+  spectrum, so focusing by eye on the film plane is close to the working focus — easier than cyanotype's UV (§11).
+- **Tone and detail:** a silver-gelatin print or negative records the lens's full resolution (§6) with a continuous
+  tonal scale; a cyanotype on muslin softens it through the weave.
+
+---
+
+## 9. Coverage and Illumination
+
+### 9.1 Coverage Is Set by the Lens, Not the Geometry
 
 An ideal lens images a flat subject plane onto a flat image plane: a wall at 3.4 m is sharp everywhere on the
 flat muslin. What limits a real lens is its **image circle** and its **off-axis aberrations** (field curvature,
 astigmatism), which grow quickly at this camera's 86° × 48° field. That is why every option above is a central
 medallion.
 
-### 8.2 Illumination Falloff — cos⁴
+### 9.2 Illumination Falloff — cos⁴
 
 Off-axis light falls as cos⁴ of the angle from the axis — longer path, foreshortened aperture and oblique
 incidence ([Young (1972)](https://doi.org/10.1119/1.1986624), Fig. 5). It applies to the pinhole and any lens
@@ -268,7 +317,7 @@ about the pinhole would reduce cos⁴ to cos (Young 1972); the TBS-001 plane is 
 
 ---
 
-## 9. Distortion
+## 10. Distortion
 
 **Pinhole:** none — the pinhole is the only image-forming device with no distortion over a very wide field
 ([Young (1972)](https://doi.org/10.1119/1.1986624)).
@@ -286,7 +335,7 @@ invisible in a portrait.
 
 ---
 
-## 10. Chromatic Aberration
+## 11. Chromatic Aberration
 
 **Pinhole:** some — its optimum depends on wavelength — but Young measured the effect on resolution to be
 small, because a pinhole 10–20% off its optimum loses little ([Young (1972)](https://doi.org/10.1119/1.1986624)).
@@ -305,21 +354,21 @@ across the visible. Find the working focus with a test strip at bracketed film-p
 
 ---
 
-## 11. Hybrid Approaches
+## 12. Hybrid Approaches
 
-### 11.1 Sequential Exposure — Sharp Portrait over a Pinhole Scene
+### 12.1 Sequential Exposure — Sharp Portrait over a Pinhole Scene
 
 Two exposures on the same muslin: the lens for ~2–7 seconds with the subject present, then the pinhole carrier
 (swapped in about 30 seconds) for 30–45 minutes after the subject has left. A sharp portrait sits as a ghost inside
 the soft, long-exposed scene.
 
-### 11.2 Central Lens with a Pinhole Array
+### 12.2 Central Lens with a Pinhole Array
 
 A lens in the center of the pinhole wall plus further pinholes across it (each needs its own light-tight aperture
 in the wall), each projecting a complete soft image of the whole scene. The overlapping offset images surround a
 sharp central medallion — an image no other camera makes.
 
-### 11.3 Grid of Lenses
+### 12.3 Grid of Lenses
 
 Several lenses (e.g. six 200mm elements in a 3 × 2 grid, each focused at a different distance), each covering a
 ~300mm circle. Six circles cover 6 × π × 150² ≈ 424,115mm² — 4.6% of the 9,190,566mm² active image — spread across its width:
@@ -327,9 +376,9 @@ a grid of sharp windows over a dark or pinhole ground.
 
 ---
 
-## 12. Summary and Recommendation
+## 13. Summary and Recommendation
 
-### 12.1 What Changes with a Lens
+### 13.1 What Changes with a Lens
 
 | | Pinhole | Nikkor-T\*ED 1200mm | Telescope objective | Fresnel lens |
 |---|---|---|---|---|
@@ -343,14 +392,14 @@ a grid of sharp windows over a dark or pinhole ground.
 | Shutter | Cap | Built-in Copal 3 | Cap / external | Cap / external |
 | Cost (lens only) | — | $600–$1,500 | $700–$4,500 | $30–$200 |
 
-### 12.2 Recommendation
+### 13.2 Recommendation
 
 **Primary: Nikon Nikkor-T\*ED 1200mm f/18** on the disc holder's Copal 3 lens board.
 
 - Fits the existing carrier with no adapter; its Copal 3 shutter times the exposure
 - Focused at 3.4 m with the film plane ~1,855mm from the lens; f/18 → working f/28 → 1.2–1.8 sec cyanotype
 - Ø ~479mm sharp medallion; flat field and low distortion
-- Focus with a UV test strip, not by eye (§10)
+- Focus with a UV test strip, not by eye (§11)
 
 **Cheapest experiment: a 600 × 600mm acrylic Fresnel at ~1,400mm** ($30–$120), masked to ~f/8 — soft, chromatic,
 glowing; a quick test of the look.
@@ -358,7 +407,7 @@ glowing; a quick test of the look.
 **Finest detail in the smallest area: a 150mm apochromatic telescope objective at 1,200–1,500mm** ($800–$2,000),
 on a custom flange plate.
 
-### 12.3 The Trade-Off
+### 13.3 The Trade-Off
 
 | | Pinhole | Lens |
 |---|---|---|
@@ -367,6 +416,7 @@ on a custom flange plate.
 | Geometry | Perfect perspective, deep focus | Sharp zone, controllable depth |
 | Background | Soft but rendered | Sharp at small apertures, or thrown out of focus |
 | Character | Documentary, impressionistic | Conventional photographic |
+| Materials | Cyanotype on muslin (mural scale) | Cyanotype, RC paper, X-ray film or sheet film — one sheet (§8) |
 | Cost to try | Built | $30 (Fresnel) to $1,500 (Nikkor) |
 
 The pinhole gives the whole image, slowly; a lens gives a sharp central circle, quickly. The
@@ -375,7 +425,7 @@ so the camera is built as a pinhole camera with every lens option left open.
 
 ---
 
-## 13. Source References
+## 14. Source References
 
 | Source | Relevance |
 |---|---|

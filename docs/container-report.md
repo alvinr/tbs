@@ -49,7 +49,7 @@ The following federal limits govern load dimensions on US Interstate highways wi
 
 ## 3. Container Condition Grades
 
-Used containers are sold in four grades. The minimum acceptable grade for a pinhole camera is **WWT** — the container must be fully light-tight before light-sealing modifications can be effective.
+Used containers are sold in four grades. The minimum acceptable grade for a pinhole camera is **Wind & Watertight WWT** — the container will be modified to ensure it is fully light-tight before deployment.
 
 | Grade | Description | Suitability |
 |-------|-------------|-------------|

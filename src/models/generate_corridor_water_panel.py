@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, LC_3225T27, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -1060,7 +1060,15 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
     reach = c["HOLE_C"] + c["HOLE"] / 2 + 4        # block runs past the screw hole
     out = []
     n0, n1 = sorted((face_y, mount))
-    if n1 - n0 > 0.5:
+    if 0.5 < n1 - n0 <= 2 * WASHER_90295A218["T_MAX"]:   # too thin for ply: nylon washers on the screw instead
+        nw = 1 if n1 - n0 <= WASHER_90295A218["T_MAX"] + 0.5 else 2
+        hu = (cx + tab * c["HOLE_C"], cz) if vertical else (cx, cz + tab * c["HOLE_C"])
+        for k in range(nw):
+            x_, y_, z_ = w(hu[0], n0 + k * (n1 - n0) / nw, hu[1])
+            out.append(draw.ruby_cylinder(nm + f" spacer washer {k + 1} (nylon, 90295A218)", x_, y_, z_,
+                                          WASHER_90295A218["OD"] / 2, (n1 - n0) / nw, color="#EDE8DA",
+                                          axis="y" if face_axis == "y" else "x"))
+    elif n1 - n0 > 0.5:
         ext = foot / 2 + max(foot / 2, reach)
         lo = -foot / 2 if tab > 0 else foot / 2 - ext
         if vertical:

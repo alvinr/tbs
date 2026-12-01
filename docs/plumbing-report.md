@@ -403,6 +403,10 @@ board face by **cushioned P-clips**.
   bearing on a ply riser block (18mm offcuts) screwed to the board. The near-upper board carries BV-02 / BV-07
   (P-05 / P-03 suction). Each riser is pulled flush onto its board plane, and the DV-01 recycle
   line runs down the far board between DV-01 and IBC-3.
+- **Clip spacers** — where a pump lane leaves only 1–3mm between a clip tab and its board (the
+  corridor side boards and the spine's far face), the tab sits on nylon washers on its screw
+  ([McMaster 90295A218](https://www.mcmaster.com/90295A218/), 1/4in, 0.375in OD): one on the side
+  boards, two on the spine. Every other clip stands on a ply-offcut block.
 - **Drain-riser spine** — the three gray/brown waste risers clamp to the spine's near face; the
   P-05→X3 and P-03→X4 lines running along the spine's far face toward the end wall clamp to it too.
 - **Filter skid** — the vertical skid runs (DV-02→F1, tray-sump→P-04, F3→SV-01) are pulled onto

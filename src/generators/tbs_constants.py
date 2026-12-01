@@ -1005,6 +1005,9 @@ PVC40_EL90_H = {"1/2": 31.8, "1": 40.5}
 # ID, loop outside height H (the loop wall = (H - ID) / 2), overall length L, band width W, band thickness T, mounting hole
 # Ø and its distance from the loop center. 3225T27 = 1/2in pipe, 3225T251 = 3/4in pipe, 3225T34 = 1in pipe + the 1in hose.
 LC_3225T27 = {"ID": 22.2, "H": 28.9, "L": 43.1, "W": 12.7, "T": 0.8, "HOLE": 6.8, "HOLE_C": 22.2}
+# McMaster 90295A218 nylon flat washer for 1/4in screw: ID 0.281in, OD 0.375in, 0.051-0.080in thick (25-pack).
+# Spaces a loop-clamp tab off its backing where the gap is too thin for a ply block (1 or 2 per clip).
+WASHER_90295A218 = {"ID": 7.14, "OD": 9.53, "T_MIN": 1.30, "T_MAX": 2.03}
 LC_3225T251 = {"ID": 28.6, "H": 36.2, "L": 53.0, "W": 15.9, "T": 1.3, "HOLE": 10.3, "HOLE_C": 28.6}
 LC_3225T34 = {"ID": 31.75, "H": 38.9, "L": 54.4, "W": 12.7, "T": 1.0, "HOLE": 6.7, "HOLE_C": 28.6}
 # HYDROMAXX 6213100025 1in clear reinforced PVC suction hose (Home Depot spec): ID 1in, OD 1.29in. Tray sump -> P-04 and

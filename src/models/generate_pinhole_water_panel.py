@@ -453,7 +453,7 @@ def tap01_supply():
     p.append(cp.pvc_run("TAP-01 Branch (3/4in)",
         [(ov.TAP_X, yd, fz + 50), (ov.TAP_X, yd, ov.SHELF_STOW_TOP_Z),
          (ov.TAP_X, yd + 100, ov.SHELF_STOW_TOP_Z), (ov.TAP_X, yd + 100, ov.TAP_Z)], tr, color=draw.C_BLUE))
-    p.append(cp.ball_valve("BV-04 (chem tap isolation)", ov.TAP_X, yd, BV04_Z, "z"))
+    p.append(cp.ball_valve("BV-04 (chem tap isolation)", ov.TAP_X, yd, BV04_Z, "z", close_dir=-1))   # closes toward −X, away from the deployed chem shelf
     # WALL-STANDOFF P-clips — the blue supply trunk + the TAP-01/BV-05 risers run below the ply panel
     # (Z<920) along the BARE pinhole wall at Yd69; they clamp to the wall (Yd0) on ~55mm standoff blocks.
     for tx in TRUNK_CLIP_XS:                                  # Blue Supply Trunk (horizontal, Z=fz): band ⊥ the pipe

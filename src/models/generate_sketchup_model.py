@@ -37,7 +37,7 @@ import math
 import argparse
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "generators"))
-from tbs_constants import C_LEN, C_WID, C_HGT, WALL_T, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, PROC_TRAY_FLOOR_Z_LOW, tray_floor_z, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_FAR_YD, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_BRACKET_T, WALKWAY_BRACKET_H, CONTAINER_RIB_SPACING, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, PH_X, PH_H, PH_D, FP_X_L, FP_X_R, FP_H, FP_Y, RAIL_X_R, RAIL_OFF_BOT, FP_RAIL_WEB, FP_RAIL_FLANGE, FP_RAIL_BUILD_BOT, FP_RAIL_GUIDE_GAP, FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_FILM_TOP, BAY_FRONT_X, BAY_WALL_T, PANEL_CENTER_T, PANEL_CORNER_T, PANEL_FLOOR_GAP, PANEL_FAN_BAND_Z, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, PIVOT_POST_OD, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, WALKWAY_NEAR_LIFTOUT_X_R, BB_OD, BB_H, EQPANEL_T, IBC_COL_X, IBC_H_1000, IBC_PALLET_H, BLUE_IBC_Y, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, FLOOR_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FRONT_FOOT_DX, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, FP_CORNER_SEAT_PLATE_T, DRUM_CX, DRUM_CY, DRUM_R, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, EP_X, EP_W, EP_H_LO, EP_H_HI, ENCL_SHELL_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_H, SHELF_T, SHELF_DEPTH, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_STOW_TOP_Z, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, FAN_BODY_D, FAN_A_YD, FAN_A_H, FAN_B_YD, FAN_B_H, DUCT_DEPTH, DUCT_HEIGHT, BV05_X, BV05_Z, BV06_Z, TAP_X, TAP_Z, TAP_PIPE_OD, PUMP_PIPE_OD, SPRAY_BAR_FEED_Z, SPRAY_BAR_TRAY_FLOOR, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_YD, PWP_P02_X, PWP_SV01_X, PWP_WAIST_Z, PWP_SV01_Z, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, PWP_SROW_Z0, PWP_ACC2_X, PWP_ACC2_Z0, RWK_X_L, RWK_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_AH, RWK_ARM_W, RWK_BEARER_W, RWK_X_UP, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_RIBBON_NOTCH_YDS, PDH_PLATE_OD, PDH_RING_OD, PDH_PLATE_T, PDH_RING_T, PDH_ADAPT_OD, PDH_ADAPT_T, PDH_MOUNT_BC, PDH_MOUNT_N, PDH_SEAL_D, PDH_SEAL_GROOVE_W, PDH_SEAL_GROOVE_DEP, PH_INBOARD, PDH_MOUNT_BOLT_L, PDH_MOUNT_WASHER_T, PDH_MOUNT_WASHER_OD, PDH_MOUNT_HEAD_D, PDH_MOUNT_HEAD_H
+from tbs_constants import C_LEN, C_WID, C_HGT, WALL_T, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, PROC_TRAY_FLOOR_Z_LOW, tray_floor_z, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_FAR_YD, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_BRACKET_T, WALKWAY_BRACKET_H, CONTAINER_RIB_SPACING, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, PH_X, PH_H, PH_D, FP_X_L, FP_X_R, FP_H, FP_Y, RAIL_X_R, RAIL_OFF_BOT, FP_RAIL_WEB, FP_RAIL_FLANGE, FP_RAIL_BUILD_BOT, FP_RAIL_GUIDE_GAP, FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_FILM_TOP, BAY_FRONT_X, BAY_WALL_T, PANEL_CENTER_T, PANEL_CORNER_T, PANEL_FLOOR_GAP, PANEL_FAN_BAND_Z, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, PIVOT_POST_OD, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, WALKWAY_NEAR_LIFTOUT_X_R, BB_OD, BB_H, EQPANEL_T, IBC_COL_X, IBC_H_1000, IBC_PALLET_H, BLUE_IBC_Y, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, FLOOR_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FRONT_FOOT_DX, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, FP_CORNER_SEAT_PLATE_T, DRUM_CX, DRUM_CY, DRUM_R, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, EP_X, EP_H_HI, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_H, SHELF_T, SHELF_DEPTH, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_STOW_TOP_Z, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, FAN_BODY_D, FAN_A_YD, FAN_A_H, FAN_B_YD, FAN_B_H, DUCT_DEPTH, DUCT_HEIGHT, BV05_X, BV05_Z, BV06_Z, TAP_X, TAP_Z, TAP_PIPE_OD, PUMP_PIPE_OD, SPRAY_BAR_FEED_Z, SPRAY_BAR_TRAY_FLOOR, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_YD, PWP_P02_X, PWP_SV01_X, PWP_WAIST_Z, PWP_SV01_Z, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, PWP_SROW_Z0, PWP_ACC2_X, PWP_ACC2_Z0, RWK_X_L, RWK_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_AH, RWK_ARM_W, RWK_BEARER_W, RWK_X_UP, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_RIBBON_NOTCH_YDS, PDH_PLATE_OD, PDH_RING_OD, PDH_PLATE_T, PDH_RING_T, PDH_ADAPT_OD, PDH_ADAPT_T, PDH_MOUNT_BC, PDH_MOUNT_N, PDH_SEAL_D, PDH_SEAL_GROOVE_W, PDH_SEAL_GROOVE_DEP, PH_INBOARD, PDH_MOUNT_BOLT_L, PDH_MOUNT_WASHER_T, PDH_MOUNT_WASHER_OD, PDH_MOUNT_HEAD_D, PDH_MOUNT_HEAD_H, BA_X, BA_W, BA_D, BA_H_LO, BA_H_HI, EP_DISC_Z, SOLAR_ARRAY_Z, SOLAR_PANEL_W, SOLAR_PANEL_L, SOLAR_GAP, SOLAR_TILT_DEG
 from generate_pinhole_disc_holder_model import ruby_annulus  # noqa: E402
 
 from tbs_draw import *            # shared drawing/material primitives (Phase 0 extraction)
@@ -64,7 +64,6 @@ OVERVIEW_LABELS = [
     ("IBC Stack",             "IBC WATER STORAGE\n4x tote",        600,     0, 1300),
     ("Light-Trap Drum",       "LIGHT-TRAP DRUM\n(entry)",         -650,     0, 1050),
     ("Electrical",            "ELECTRICAL PANEL",                  500,     0,  560),
-    ("Evap Cooler & Duct",    "EVAP COOLER",                       300,     0, 1700),
     # rev13: the fold-down shelf lost its ceiling hanger rods, so a bounds-top anchor
     # now lands on the shelf assembly (not the roof) — anchor on the component so the
     # leader TRACKS the shelf wherever it's positioned (was a stale explicit point).
@@ -78,22 +77,25 @@ OVERVIEW_LABELS = [
 # (x, y, z, text, leader Δx, Δy, Δz mm)
 OVERVIEW_POINT_LABELS = [
     (2399, 2400, 1200, "FILM PLANE\ntilt / swing", 0, 600, 400),  # tip ON the plane; label OUTSIDE far wall (Yd>2410)
-    (PWP_FILTER_X2, PWP_FILTER_YD, 1670, "3-STAGE FILTER SKID", -300, -750, 350),  # ON the middle filter (kit bounds-center missed it)
-    (SOLAR_ARRAY_X + 700, SOLAR_ARRAY_YD - 500, 450, "SOLAR ARRAY\n3× 200W (30° tilt)",
+    (PWP_FILTER_X2, PWP_FILTER_YD, PWP_FILTER_TOP_Z - BB_H, "3-STAGE FILTER SKID", -300, -750, 350),  # ON the middle filter sump
+    (SOLAR_ARRAY_X + SOLAR_PANEL_W + SOLAR_GAP + SOLAR_PANEL_W / 2,         # center of the middle panel's tilted face
+     SOLAR_ARRAY_YD - SOLAR_PANEL_L / 2 * math.cos(math.radians(SOLAR_TILT_DEG)),
+     SOLAR_ARRAY_Z + 120 + SOLAR_PANEL_L / 2 * math.sin(math.radians(SOLAR_TILT_DEG)), "SOLAR ARRAY\n3× 200W (30° tilt)",
      -200, -700, 700),
     (5618, 1181, 2000, "FAN A\n(exhaust, IBC end)",  400,    0,  450),
     (275,   365,  680, "FAN B\n(intake, door end)", -820, -200,   80),  # out the cargo-door end (⊥ door), clear of drum
-    (2060,   60,  600, "BATTERY 1× 100Ah\n(2nd pack ghosted = plug-in)",    -300, -600,  900),
+    (BA_X + BA_W / 2, BA_D, (BA_H_LO + BA_H_HI) / 2, "BATTERY 1× 100Ah\n(2nd pack ghosted = plug-in)",    -300, -600,  900),
     # Cct-E inverter lives inside the "Evap Cooler & Duct" component (interior, on the
     # pinhole wall below the EP), so it needs an explicit-point label. Anchor at its
     # top-centre; fan up-left + pulled toward the viewer, clear of the battery/E-stop.
     (INVERTER_X + INVERTER_W // 2, INVERTER_D // 2, INVERTER_Z + INVERTER_H,
      "CCT-E INVERTER\n12->120V AC (cooler)", -430, -820, 480),
     (1420,  -90, 1950, "EMERGENCY E-STOP\n(external panel — kills all DC)", -550, -450,  350),
-    (EP_X + EP_W // 2, ENCL_SHELL_D + 38, EP_H_LO + 80,
+    (EP_X + 270, 144, EP_DISC_Z + 20,                          # the button's front face (em ies_cx/ies_cz, EP_CTRL_FACE_YD + collar + button)
      "INTERIOR E-STOP\n(EP face — parallel)", 360, -500, -180),
     # Walkways span paired/perimeter parts, so their bounds-centre would land in the
     # empty middle — anchor on the actual NEAR member instead.
+    (EVAP_DUCT_X - EVAP_W / 4, -WALL_T - EVAP_D - 100, EVAP_H * 0.7, "EVAP COOLER", -300, -500, 500),  # cooler front face (the component also holds its cord + duct, so a bounds anchor misses the body)
     (2400,  150,   65, "WALKWAYS",                   -200, -850,  750),  # near walkway strip
     # Spray Bar: the push pole inflates the component bbox up to Z~970, so a bounds
     # top-centre anchor floats the leader tip into mid-air above the beam (reads as the
@@ -101,17 +103,15 @@ OVERVIEW_POINT_LABELS = [
     # gantry Yd=1180, beam top Z=60. Leader is 30% shorter than the prior version.
     (2400, 1180,   60, "SPRAY BAR",                   315, -1890,  910),
     ( 175, 2287, 1700, "PIVOT POST Ø89\n(panel swing axis)", 500, -200, 600),  # the swing pivot
-    (5146, 1181, 1268, "12V DIST BLOCK\n(Cct C)", 300, 0, 450),  # rear-of-corridor-panel Circuit-C distribution block (behind the pump column; center = BACK_X+EQT+24, CTR_Y, pump-column mid Z)
+    (5099, 1190, 2095, "12V DIST BLOCK\n(Cct C)", 300, 0, 450),  # top face of pw "12V distribution block (Cct C, rear)" (X = pw.DIST_BLOCK_X; pw imports ov, so not importable here)
 ]
 
 
 def overview_labels():
     """Ruby that adds an in-model text callout (with leader) for each major system
     component, on the 'Labels' tag. Component labels anchor at the instance's bounds
-    top-centre (tracking the geometry), but if a thin tall outrigger (push pole,
-    hanger rod) has inflated the bbox so that top-centre floats >400mm above the
-    component's actual geometry, a downward raytest snaps the anchor back onto the
-    real top surface (kills the recurring "tip floats in empty space" bug). Point
+    top-centre (tracking the geometry), snapped by a downward raytest onto the
+    component's own first surface below it, so the tip never floats in empty space. Point
     labels anchor at an explicit coordinate (for parts with no single representative
     instance, e.g. paired/perimeter members where even the snap has nothing at centre).
     The leader (Δx,Δy,Δz) fans the text out above/clear of the model."""
@@ -123,14 +123,38 @@ def overview_labels():
             f'  bb = inst.bounds\n'
             f'  cx = bb.center.x; cy = bb.center.y; mz = bb.max.z\n'
             f'  anc = Geom::Point3d.new(cx, cy, mz)\n'
-            f'  # Guard the recurring "leader tip floats in empty space" bug: a thin tall\n'
-            f'  # outrigger (push pole, hanger rod) inflates the bbox so bb.max.z hovers\n'
-            f'  # well above the actual mass at the centre. Cast straight down from the\n'
-            f'  # bbox top; if THIS component\'s own geometry there sits far (>400mm) below,\n'
-            f'  # snap the anchor onto it. Small floats (e.g. a tray rim) stay put.\n'
-            f'  hit = model.raytest([Geom::Point3d.new(cx, cy, mz + 1.mm), Geom::Vector3d.new(0, 0, -1)])\n'
-            f'  if hit && hit[1] && hit[1].include?(inst) && (mz - hit[0].z) > 400.mm\n'
-            f'    anc = hit[0]\n'
+            f'  # The bbox top-centre is usually empty space: cast straight down and land the tip on the\n'
+            f'  # first surface of THIS component, passing through any other component above it.\n'
+            f'  org = Geom::Point3d.new(cx, cy, mz + 1.mm)\n'
+            f'  snapped = false\n'
+            f'  8.times do\n'
+            f'    hit = model.raytest([org, Geom::Vector3d.new(0, 0, -1)])\n'
+            f'    break unless hit\n'
+            f'    if hit[1].include?(inst) then anc = hit[0]; snapped = true; break end\n'
+            f'    org = hit[0].offset(Geom::Vector3d.new(0, 0, -1.mm))\n'
+            f'  end\n'
+            f'  # Nothing of it straight below (a hollow stack/frame): land on the nearest visible part box.\n'
+            f'  unless snapped\n'
+            f'    best = nil\n'
+            f'    walk = lambda do |ents, tr|\n'
+            f'      ents.each do |e|\n'
+            f'        next unless (e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)) && e.visible?\n'
+            f'        t2 = tr * e.transformation\n'
+            f'        kids = e.definition.entities.select {{ |k| k.is_a?(Sketchup::Group) || k.is_a?(Sketchup::ComponentInstance) }}\n'
+            f'        if kids.empty?\n'
+            f'          next if e.name.to_s.downcase =~ /ghost|swing/\n'
+            f'          b = Geom::BoundingBox.new\n'
+            f'          (0..7).each {{ |c| b.add(e.definition.bounds.corner(c).transform(t2)) }}\n'
+            f'          q = Geom::Point3d.new([[anc.x, b.min.x].max, b.max.x].min, [[anc.y, b.min.y].max, b.max.y].min, [[anc.z, b.min.z].max, b.max.z].min)\n'
+            f'          d = q.distance(anc)\n'
+            f'          best = [d, q] if best.nil? || d < best[0]\n'
+            f'        else\n'
+            f'          walk.call(e.definition.entities, t2)\n'
+            f'        end\n'
+            f'      end\n'
+            f'    end\n'
+            f'    walk.call(inst.definition.entities, inst.transformation)\n'
+            f'    anc = best[1] if best\n'
             f'  end\n'
             f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({leader_vec(dx, dy, dz)}))\n'
             f'  txt.layer = model.layers["Labels"] rescue nil\n'

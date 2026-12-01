@@ -1117,7 +1117,7 @@ def butt_corners(pipes, junctions, tol=1.5):
     so this only happens where one run ends and another begins at a corner."""
     segs = []
     for g in pipes:
-        if "jumper" in g["n"].lower():
+        if "jumper" in g["n"].lower() or " cord" in g["n"].lower():    # soft leads bend without a fitting
             continue
         if g["n"].lower().endswith(" elbow"):
             continue

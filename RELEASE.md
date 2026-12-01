@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **pinhole-disc-holder.skp disc label on the disc.** Its tip sat on the retaining-ring face (5mm proud of the disc); it now lands on the disc's front face.
 - **spraybar.skp feed labels on their parts.** FEED POLE + BALL JOINT and CENTER FEED pointed at X2399 (the old feed position); they now take their tips from the ball-joint socket and the feed connector.
 - **lighttrap.skp label tips on their parts; pivot-plate bolt flag cleared.** Hinge panel / tray snap onto their components, walkway / film-plane rails / transport stay onto the named part, cargo doors onto the open near leaf. The bolt check no longer counts a fastener whose name says "sub-plate" as the plate it grips (it had flagged the pivot bolt against itself). 0 open bolt flags.
 - **electrical.skp label tips on their parts.** Seven callouts (solar array, MPPT, external panel, Cct-C distribution, PV disconnect, Fan A/B feeds) take their tip from the named part via a shared `tbs_draw.ruby_part_label` (also used by the film-plane corner labels), or from the circuit's load endpoint.

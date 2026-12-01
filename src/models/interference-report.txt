@@ -1,5 +1,5 @@
 routing-sources-sha: d61ace5dc281
-model=spraybar  pipes=0 solids=25  interferences=0
+model=pinhole-disc-holder  pipes=0 solids=1  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
@@ -9,5 +9,4 @@ pipes through an electrical part=0
 parts inside a walkway cantilever=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 1  (0 OPEN, 1 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
-  EDGE      Flange Self-Tapping Screw                axis Z  D4  edge 3.0mm < 5mm  in Spray Beam 38×38×1.6 304-SS   [OK] self-tapping flange screw into the thin 1.6mm RHS wall — a thread-former, not an edge-distance grip bolt
+grip-bolt orientation/grip flags: 0  (0 OPEN, 0 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)

@@ -221,7 +221,7 @@ def labels_ruby():
     rows = [
         ("ICP-01 FRONT PLATE (Ø180)", (PDH_PLATE_OD / 2 - 15, PLATE_Y0, 0), (55, -20, 40)),
         ("ICP-03 RETAINING RING\n+ 4 thumb screws", (PDH_RING_OD / 2, PLATE_Y1 + PDH_RING_T, 0), (60, 30, 40)),
-        ("ICP-02 DISC — pinhole / lens\n(quick-change)", (0, PLATE_Y1 + PDH_RING_T, PDH_RING_ID / 2 - 4), (0, 45, 70)),
+        ("ICP-02 DISC — pinhole / lens\n(quick-change)", (0, DISC_Y0 + DISC_T, PDH_RING_ID / 2 - 4), (0, 45, 70)),   # disc front face, seen through the ring
         ("Ø72 LIGHT APERTURE", (0, PLATE_Y0, -PDH_APERTURE / 2), (-70, -20, -50)),
         ("O-RING 170 × 2.5 NBR\n(seals the plate to the wall adapter)", (0, PLATE_Y0, -PDH_SEAL_D / 2), (-60, -30, -60)),
     ]

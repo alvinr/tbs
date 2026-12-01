@@ -626,9 +626,9 @@ def axle():
         ruby_box("Pivot roof mount plate", x0, y0, C_HGT - PT, PW, PD, PT, color=c),
         ruby_cylinder("Pivot thrust collar", PIVOT_X, PIVOT_YD, 130, 75, 25, color=c, axis="z"),
     ]
-    for dx in (-BDX, BDX):                           # 4× M12 down into the sub-plate's tapped bosses
+    for dx in (-BDX, BDX):                           # 4× M12 through the mount plate, threaded into the tapped sub-plate
         for dy in (-BDY, BDY):
-            p.append(draw.ruby_bolt("Pivot plate → sub-plate bolt M12", PIVOT_X + dx, PIVOT_YD + dy, z0, PT,
+            p.append(draw.ruby_bolt("Pivot plate → sub-plate bolt M12", PIVOT_X + dx, PIVOT_YD + dy, 0, z0 + PT,
                                     radius=6, axis="z", color="#3A3A42", head="far", nut=None))
     return '\n'.join(p)
 

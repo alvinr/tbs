@@ -660,6 +660,9 @@ _NON_BOLT_FASTENER = ("u-joint", "u joint", "gib", " pad", "shim", "dowel", "was
 _MECH_KEYS = ("axle", "wheel", "skate", "carriage", "cam-brake", "cam brake", "ball-joint", "ball joint",
               "clamp bolt", "clamp csk", "roller", "socket", "manifold", "water in", "bath", "lever",
               "u-joint", "u joint", "gib", "cam ")
+# Floor-level steel the pipe passes skip (a pipe may cross the floor) or misread as a fastener ("floor-anchor"),
+# but which IS what a base bolt grips.
+_BOLT_MEMBER_KEYS = ("mount plate", "sub-plate")
 MAX_BOLT_D = 22.0        # a grip bolt AABB cross-section ≤ ~M20; a plate/lever/arm is wider (filters "…bolted…")
 SLENDER_RATIO = 1.8      # the two cross-section dims must be within this (round shank, not a flat plate)
 
@@ -730,9 +733,10 @@ def bolts_pass(data, edge_factor=1.5, proj_tol=25.0, grace_mm=1.0):
     # nominal-OK.  grace_mm suppresses exact-threshold boundary hits.  This is a TRIAGE list: when a bolt
     # pierces several members the WORST-edge member is named, which may be an incidental notched-beam
     # remnant rather than the primary gripped plate — a human confirms.
-    shanks = [g for g in data if is_grip_bolt(g["n"])]
-    solids = [g for g in data if g.get("co") and is_readable_solid(g["n"])
-              and not is_fastener(g["n"]) and classify(g["n"])[0] not in ("pipe", "skip")
+    shanks = [g for g in data if is_grip_bolt(g["n"]) and g.get("p") != "Cantilever Types"]   # the catalog has no members to grip
+    solids = [g for g in data if g.get("co") and (
+              (is_readable_solid(g["n"]) and not is_fastener(g["n"]) and classify(g["n"])[0] not in ("pipe", "skip"))
+              or any(k in g["n"].lower() for k in _BOLT_MEMBER_KEYS))
               and not any(k in g["n"].lower() for k in _MECH_KEYS)]   # structural members only (no axle/liquid)
     flags = []       # (kind, bolt, member|None, value, D)
     for s in shanks:
@@ -1069,7 +1073,7 @@ def cantilever_pass(bite=0.5):
     The under-arm gussets are triangles (their box over-reaches the open corner), so they are left out."""
     d = json.loads(send_ruby(LABEL_RUBY))
     cants = [(n, b) for n, b in d["g"] if _CANT_PART.search(n) and "gusset" not in n]
-    others = [(n, b) for n, b in d["g"] if not _CANT_PART.search(n)
+    others = [(n, b) for n, b in d["g"] if not _CANT_PART.search(n) and not n.startswith("Type ")   # the bracket catalog has its own scene
               and not any(k in n.lower() for k in _CANT_NOT_OBSTACLE)]
     seen, out = set(), []
     for cn, cb in cants:

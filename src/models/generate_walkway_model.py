@@ -117,16 +117,15 @@ WALKWAY_LABELS = [
 # Point-anchored — the decks, cantilevers and supports are paired/perimeter
 # parts whose bounds-centre lands in the empty middle, so anchor on a real member.
 WALKWAY_POINT_LABELS = [
-    (2400,  150,   73, "NEAR WALKWAY",                    0, -900,  550),
+    (2400,  150, k.WALKWAY_H, "NEAR WALKWAY",                    0, -900,  550),
     ( 710,  150,  140, "NEAR LIFT-OUT\n(removable for transport)", -350, -800, 700),  # amber door-end band
-    (2400, 2212,   73, "FAR WALKWAY",                   300,  500,  900),
-    (4479, 1181,   73, "RIGHT WALKWAY",                 750, -200,  650),
-    ( 320, 1181,   73, "LEFT WALKWAY\n(removable)",    -800, -300,  800),
-    (2298,   30,  150, "NEAR/FAR CANTILEVERS",         -300, -1000, 450),
+    (2400, 2212, k.WALKWAY_H, "FAR WALKWAY",                   300,  500,  900),
+    (4479, 1181, k.WALKWAY_H, "RIGHT WALKWAY",                 750, -200,  650),
+    ( 320, 1181, k.WALKWAY_H, "LEFT WALKWAY\n(removable)",    -800, -300,  800),
     # rev12: the ceiling-hung right hangers are RETIRED — the right walkway is now a
     # cantilever rectangle (Z70–115). Anchor on the inner long beam, not the old ceiling.
-    (k.PROC_TRAY_X_R,  400,   90, "RIGHT CANTILEVER\n(IBC-end support)", 700, -300,  700),
-    ( 140, 1181,  100, "LEFT SUPPORT\n(floor-leg cantilevers)", -850, -200, 600),
+    (k.RWK_X_L + k.RWK_BEARER_W / 2, 400, k.RWK_ARM_TOP, "RIGHT CANTILEVER\n(IBC-end support)", 700, -300,  700),
+    (LC_LEGX, 1181, 100, "LEFT SUPPORT\n(floor-leg cantilevers)", -850, -200, 600),   # on a floor-leg post
 ]
 
 
@@ -136,15 +135,10 @@ def walkway_labels():
     for paired/perimeter parts (decks, cantilevers, hangers, support)."""
     rows = []
     for name, text, dx, dy, dz in WALKWAY_LABELS:
-        rows.append(
-            f'inst = entities.grep(Sketchup::ComponentInstance).find {{ |i| i.name == "{name}" }}\n'
-            f'if inst\n'
-            f'  bb = inst.bounds\n'
-            f'  anc = Geom::Point3d.new(bb.center.x, bb.center.y, bb.max.z)\n'
-            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
-            f'  txt.layer = model.layers["Labels"] rescue nil\n'
-            f'end')
-    for x, y, z, text, dx, dy, dz in WALKWAY_POINT_LABELS:
+        rows.append(draw.ruby_component_label(name, text, dx, dy, dz))
+    near4 = cantilever_stations()[3]                     # on the Near 4 cantilever arm's top
+    for x, y, z, text, dx, dy, dz in WALKWAY_POINT_LABELS + [
+            (near4, 30, k.WALKWAY_H - k.WALKWAY_GRATE_T, "NEAR/FAR CANTILEVERS", -300, -1000, 450)]:
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
             f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'

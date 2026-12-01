@@ -99,6 +99,31 @@ f_number:
     - '\| f.number \| f/(\d+)'
     - 'an f.number of f/(\d+)'
 
+# Silver-gelatin RC paper reference exposure at f/PH_FNO (full sun, ISO 6, Schwarzschild p = 0.85) —
+# INJECTION-ONLY: a bare "41 min" is too generic to alias-scan safely.
+paper_exposure_min:
+  constant: PAPER_EXP_CORR_MIN
+  unit: min
+  owner: pinhole-optics-report.md
+paper_exposure_s:
+  constant: PAPER_EXP_CORR_S
+  unit: s
+  owner: pinhole-optics-report.md
+  display: comma
+paper_exposure_calc_min:
+  constant: PAPER_EXP_CALC_MIN
+  unit: min
+  owner: pinhole-optics-report.md
+paper_exposure_calc_s:
+  constant: PAPER_EXP_CALC_S
+  unit: s
+  owner: pinhole-optics-report.md
+  display: comma
+paper_reciprocity_factor:
+  constant: PAPER_RECIP_X
+  unit: x
+  owner: pinhole-optics-report.md
+
 focal_length_mm:
   constant: PH_F
   unit: mm

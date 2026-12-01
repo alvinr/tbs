@@ -4,16 +4,16 @@
 ## A First-Principles Explanation of Aperture, Light Collection, and Reciprocity
 
 **Camera:** Option B, f = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm, pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->)
-**Baseline:** ISO 6 silver gelatin paper, full sun, Schwarzschild corrected — pinhole exposure ~43 minutes
+**Baseline:** ISO 6 silver gelatin paper, full sun, Schwarzschild corrected — pinhole exposure ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> minutes
 **Lens comparison:** Process lens or telescope objective at f/8–f/128
 
-> **Note:** TBS-001 uses cyanotype on cotton muslin (Ware New Cyanotype formula, ISO ~2–4), not silver gelatin paper. Cyanotype does not exhibit Schwarzschild reciprocity failure, so the pinhole baseline for TBS-001 is 30-45 minutes (Ware New Cyanotype formula; no Schwarzschild correction). The lens-vs-pinhole aperture ratio derived in this document (4,616×) still applies; the total gain is ~4,600× rather than ~5,500× because there is no reciprocity correction to amplify the pinhole exposure. This document uses ISO 6 paper as its worked example because it produces the clearest derivation — the physics is identical for cyanotype.
+> **Note:** TBS-001 uses cyanotype on cotton muslin (Ware New Cyanotype formula, ISO ~2–4), not silver gelatin paper. Cyanotype does not exhibit Schwarzschild reciprocity failure, so the pinhole baseline for TBS-001 is 30-45 minutes (Ware New Cyanotype formula; no Schwarzschild correction). The lens-vs-pinhole aperture ratio derived in this document (4,616×) still applies; the total gain is ~4,600× rather than ~5,300× because there is no reciprocity correction to amplify the pinhole exposure. This document uses ISO 6 paper as its worked example because it produces the clearest derivation — the physics is identical for cyanotype.
 
 ---
 
 ## The Central Claim
 
-Adding a lens at f/16 to this camera reduces the exposure time from 43 minutes to approximately **half a second** — a factor of around 5,500. This is not an approximation or an engineering shortcut. It follows directly from two physical laws: the relationship between aperture area and light collection, and the non-linear response of photographic materials at extreme exposure durations. Both effects push in the same direction, and together they account for the full 5,500× factor.
+Adding a lens at f/16 to this camera reduces the exposure time from <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> minutes to approximately **half a second** — a factor of around 5,300. This is not an approximation or an engineering shortcut. It follows directly from two physical laws: the relationship between aperture area and light collection, and the non-linear response of photographic materials at extreme exposure durations. Both effects push in the same direction, and together they account for the full ~5,300× factor.
 
 This document derives both from first principles and explains why the pinhole is not simply a "very small lens" — it is a fundamentally different kind of optical element with a different relationship to light.
 
@@ -96,17 +96,17 @@ This is the f-number squared law that every photographer encounters when changin
 
 ## Part 2: Why the Practical Factor is Larger Than 4,616
 
-The aperture ratio alone predicts that a lens at f/16 needs 1/4,616 of the pinhole's *calculated* exposure. The pinhole's 43-minute working time, however, is not its calculated time: at f/1087 and ISO 6 the calculated exposure is about **12.7 minutes**, which Schwarzschild reciprocity failure (Part 2.1) inflates to 43 minutes. The lens exposure of **0.47 sec** is far too brief to incur that penalty, so it carries no such inflation.
+The aperture ratio alone predicts that a lens at f/16 needs 1/4,616 of the pinhole's *calculated* exposure. The pinhole's <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min -->-minute working time, however, is not its calculated time: at f/1087 and ISO 6 the calculated exposure is about **<!-- BEGIN fact:paper_exposure_calc_min -->12.8<!-- END fact:paper_exposure_calc_min --> minutes**, which Schwarzschild reciprocity failure (Part 2.1) inflates to <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> minutes. The lens exposure of **0.47 sec** is far too brief to incur that penalty, so it carries no such inflation.
 
 The true comparison is therefore:
 
 | | Calculated (no correction) | Schwarzschild corrected |
 |---|---|---|
-| Pinhole f/1087, ISO 6 | 12.7 min | **43 min** |
+| Pinhole f/1087, ISO 6 | <!-- BEGIN fact:paper_exposure_calc_min -->12.8<!-- END fact:paper_exposure_calc_min --> min | **<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** |
 | Lens f/16, ISO 6 | 0.47 sec | **0.47 sec** (unchanged) |
-| Ratio | 1,621:1 | **5,489:1** |
+| Ratio | 1,637:1 | **5,287:1** |
 
-The lens is not just 4,616× faster. It is ~5,500× faster in practice because it also sidesteps the reciprocity failure that penalizes the pinhole.
+The lens is not just 4,616× faster. It is ~5,300× faster in practice because it also sidesteps the reciprocity failure that penalizes the pinhole.
 
 ### 2.1 Schwarzschild Reciprocity Failure — What It Is
 
@@ -131,8 +131,8 @@ For p = 0.85: t_actual = t_calculated^(1/0.85) = t_calculated^1.176
 Applied to the pinhole case:
 
 ```
-t_calculated = 762 sec (12.7 min)
-t_actual = 762^1.176 = 2,458 sec ≈ 41 min ≈ 43 min ✓
+t_calculated = 769 sec (12.8 min)
+t_actual = 769^1.176 = 2,485 sec ≈ 41 min
 ```
 
 The Schwarzschild correction adds **28 minutes** to the calculated time — more than doubling it. This penalty applies to every exposure over approximately 10 seconds. A lens at f/32 (2.1 sec exposure) just begins to enter the Schwarzschild regime; at f/16 (0.5 sec) it is entirely exempt.
@@ -141,22 +141,22 @@ The Schwarzschild correction adds **28 minutes** to the calculated time — more
 
 ### 2.2 How the Two Factors Combine
 
-The practical 5,489× advantage is the product of two independent factors, each applied exactly once and only to the quantity it governs:
+The practical 5,287× advantage is the product of two independent factors, each applied exactly once and only to the quantity it governs:
 
 | Factor | Pinhole f/1087 | Lens f/16 |
 |--------|---------------|-----------|
-| Calculated exposure (ISO 6, full sun, 3.4 m) | 12.7 min | 0.47 sec |
-| Schwarzschild reciprocity penalty | ×3.39 (long exposure) | none — too brief |
-| Working exposure | **43 min** | **0.47 sec** |
+| Calculated exposure (ISO 6, full sun, 3.4 m) | <!-- BEGIN fact:paper_exposure_calc_min -->12.8<!-- END fact:paper_exposure_calc_min --> min | 0.47 sec |
+| Schwarzschild reciprocity penalty | ×<!-- BEGIN fact:paper_reciprocity_factor -->3.23<!-- END fact:paper_reciprocity_factor --> (long exposure) | none — too brief |
+| Working exposure | **<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** | **0.47 sec** |
 
-**Factor 1 — aperture (light collection).** Comparing the two *calculated* times, the pinhole needs 12.7 min where the lens needs 0.47 sec: a ratio of **1,621×**. This is the f-number area advantage as it lands at the portrait working distance.
+**Factor 1 — aperture (light collection).** Comparing the two *calculated* times, the pinhole needs <!-- BEGIN fact:paper_exposure_calc_min -->12.8<!-- END fact:paper_exposure_calc_min --> min where the lens needs 0.47 sec: a ratio of **1,637×**. This is the f-number area advantage as it lands at the portrait working distance.
 
-**Factor 2 — reciprocity.** The pinhole's 12.7-minute calculated time is long enough to trigger Schwarzschild failure, which inflates it to 43 min — a further **×3.39**. The lens exposure of 0.47 sec is far too brief for any reciprocity penalty.
+**Factor 2 — reciprocity.** The pinhole's <!-- BEGIN fact:paper_exposure_calc_min -->12.8<!-- END fact:paper_exposure_calc_min -->-minute calculated time is long enough to trigger Schwarzschild failure, which inflates it to <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min — a further **×<!-- BEGIN fact:paper_reciprocity_factor -->3.23<!-- END fact:paper_reciprocity_factor -->**. The lens exposure of 0.47 sec is far too brief for any reciprocity penalty.
 
 Because the two factors are independent, they multiply:
 
 ```
-Practical ratio = 1,621 (aperture) × 3.39 (reciprocity) = 5,495 ≈ 43 min ÷ 0.47 sec = 5,489
+Practical ratio = 1,637 (aperture) × 3.23 (reciprocity) = 5,287 = 2,485 sec ÷ 0.47 sec
 ```
 
 The reciprocity factor attaches to the pinhole's own calculated time, not to the f-number area ratio — it is counted once, never compounded onto the aperture term. Only the pinhole pays both penalties; the lens removes the aperture penalty and the reciprocity penalty in a single stroke.
@@ -237,9 +237,9 @@ The following table gives corrected exposure times across all apertures from f/8
 | f/180 | 36× more | 59 sec | **2.0 min** | Challenging; needs stillness aid |
 | f/256 | 18× more | 120 sec | **4.7 min** | Borderline practical |
 | f/512 | 4.5× more | 482 sec | **24 min** | Near-pinhole conditions |
-| **f/1087** | **1× (baseline)** | **2,170 sec** | **~43 min** | **Pinhole — no subject movement possible** |
+| **f/1087** | **1× (baseline)** | **<!-- BEGIN fact:paper_exposure_calc_s -->769<!-- END fact:paper_exposure_calc_s --> sec** | **~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** | **Pinhole — no subject movement possible** |
 
-*All times for ISO 6 paper, Sunny-16 full sun, 3.4 m subject distance (M = 0.688), bellows factor 2.85×. Schwarzschild p = 0.85.*
+*All times for ISO 6 paper, Sunny-16 full sun, 3.4 m subject distance (M = 0.688), bellows factor 2.85× (lens rows; the pinhole's f/1087 is already its working f-number). Schwarzschild p = 0.85.*
 
 ### For faster photosensitive materials
 
@@ -252,18 +252,18 @@ The table scales linearly with ISO. For orthochromatic X-ray film at ISO 400 (67
 | f/64 | ~162 ms | Hand shutter adequate |
 | f/128 | ~820 ms | 1 second — very comfortable |
 | f/256 | ~4.2 sec | Excellent for portraits |
-| f/1087 (pinhole) | ~38 sec | 38 seconds vs 43 minutes — dramatic improvement from speed alone |
+| f/1087 (pinhole) | ~38 sec | 38 seconds vs <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> minutes — dramatic improvement from speed alone |
 
-Even using the pinhole alone with X-ray film (no lens required) reduces the 43-minute paper exposure to 38 seconds — a direct consequence of the 67× ISO advantage.
+Even using the pinhole alone with X-ray film (no lens required) reduces the <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min -->-minute paper exposure to 38 seconds — a direct consequence of the 67× ISO advantage.
 
 ---
 
 ## Part 6: Practical Implications for This Camera
 
-### The 43-minute problem
+### The <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min -->-minute problem
 
-At 43 minutes per exposure, every practical aspect of photography is hard:
-- A subject cannot stand still for 43 minutes
+At <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> minutes per exposure, every practical aspect of photography is hard:
+- A subject cannot stand still for <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> minutes
 - Wind moves foliage, clouds move, shadows rotate
 - Temperature changes affect the photosensitive material
 - The Schwarzschild correction means that if the sun dips behind a cloud for 5 minutes during the exposure, the loss to the image is not proportional — the exposure has to restart or be extended significantly
@@ -284,7 +284,7 @@ The trade-off is that a lens only covers a 300–600mm diameter central circle o
 
 The two modes are not competing solutions to the same problem. They are different cameras sharing the same box:
 
-- **Pinhole mode:** The full <!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft image plane records everything in the field of view, all at the same soft resolution, with 43-minute exposures. Best for scenes that do not move — landscapes, architecture, long-duration light painting.
+- **Pinhole mode:** The full <!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft image plane records everything in the field of view, all at the same soft resolution, with <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min -->-minute exposures. Best for scenes that do not move — landscapes, architecture, long-duration light painting.
 
 - **Lens mode:** A sharp central medallion (Ø 300–600mm) at short exposure (seconds). Best for portraits and any subject that moves. The remainder of the image plane is dark.
 

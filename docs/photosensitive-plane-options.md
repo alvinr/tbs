@@ -16,7 +16,7 @@ Eight photosensitive processes were evaluated for a ~99 sq ft (<!-- BEGIN fact:f
 
 ### The ISO problem
 
-At f/1087, even the fastest non-film material (ISO 6 silver gelatin paper) requires a **corrected exposure of ~43 minutes** in full sun after Schwarzschild reciprocity correction. The slower historic processes extend this to hours or, in the case of gum bichromate, beyond a full day. The ISO spread across these materials is enormous — **3,200:1 from slowest (ISO 0.25) to fastest practical option (ISO 800 orthochromatic X-ray film)**. Material selection is therefore primarily a decision about how long the subject must hold still, and how long the camera must remain vibration-free and weather-stable.
+At f/1087, even the fastest non-film material (ISO 6 silver gelatin paper) requires a **corrected exposure of ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> minutes** in full sun after Schwarzschild reciprocity correction. The slower historic processes extend this to hours or, in the case of gum bichromate, beyond a full day. The ISO spread across these materials is enormous — **3,200:1 from slowest (ISO 0.25) to fastest practical option (ISO 800 orthochromatic X-ray film)**. Material selection is therefore primarily a decision about how long the subject must hold still, and how long the camera must remain vibration-free and weather-stable.
 
 | Process | ISO equiv. | Corrected exposure at f/1087 (full sun) | Per-image cost |
 |---|---|---|---|
@@ -25,8 +25,8 @@ At f/1087, even the fastest non-film material (ISO 6 silver gelatin paper) requi
 | **Cyanotype (Ware formula) ★ selected** | **~2–4** | **~30–45 min** | **~<!-- BEGIN costing:s73-pp-std -->$36<!-- END costing:s73-pp-std -->** |
 | Salt print | **~1–3** | ~1.5–4 hours | $251–323 |
 | Van Dyke Brown | **~2–6** | ~45 min–2 hours | $111–186 |
-| Ilford Multigrade RC paper | **~6** | **~43 min** | $405–480 |
-| Liquid Light emulsion | **~6–12** | ~20–43 min | $630–780 |
+| Ilford Multigrade RC paper | **~6** | **~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** | $405–480 |
+| Liquid Light emulsion | **~6–12** | ~20–<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min | $630–780 |
 | X-ray film (blue-sensitive) | **~50–200** | ~2–10 min | $600–900 |
 | X-ray film (orthochromatic) | **~200–800** | **~20 sec–2 min** | $600–900 |
 | Panchromatic film | ~100–400 | ~1–5 min | $2,000–8,000+ |
@@ -44,7 +44,7 @@ For portraiture, the practical ranking for tonal fidelity is: **Ilford Multigrad
 | Goal | Process | Reason |
 |---|---|---|
 | **TBS-001 selected process** | Cyanotype (Ware formula) | ~<!-- BEGIN costing:s73-pp-std -->$36<!-- END costing:s73-pp-std -->/print (Standard ½-Ware; <!-- BEGIN costing:s73-pp-range -->$27–63<!-- END costing:s73-pp-range --> by tier); ~30–45 min exposure at f/1087; water development only; no silver, no fixer, no darkroom; archival permanence; iron-based — no reciprocity failure |
-| **Best all-round portrait result** | Ilford Multigrade RC paper | ISO 6; ~43 min; best tonal fidelity of non-film options; proven at scale |
+| **Best all-round portrait result** | Ilford Multigrade RC paper | ISO 6; ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min; best tonal fidelity of non-film options; proven at scale |
 | **Lowest cost, repeatable experimentation** | Cyanotype (Ware formula) | ~<!-- BEGIN costing:s73-pp-std -->$36<!-- END costing:s73-pp-std -->/image; no fixer; no darkroom for processing; home chemistry; archival |
 | **Shortest exposures, practical subject movement** | Orthochromatic X-ray film | ISO 200–800; sub-2-minute exposures; operationally complex at scale |
 | **Most distinctive physical artifact** | Liquid Light on reclaimed wood/concrete | Surface texture visible through image; unrepeatable object |
@@ -697,7 +697,7 @@ The image color is warm red-brown (similar to, and named after, Van Dyck paintin
 **Blind to:** Orange (>580 nm) and red.
 **Safelight:** Red/amber (Ilford 902 or equivalent) is safe.
 **ISO equivalent:** ~6.
-**Corrected exposure at f/1087, full sun:** ~43 minutes (Schwarzschild corrected, p = 0.85).
+**Corrected exposure at f/1087, full sun:** ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> minutes (Schwarzschild corrected, p = 0.85).
 
 ISO 6 is the well-established community standard for silver gelatin enlarging paper used in pinhole cameras and is consistent with the exposure calculations in the main body of this report. Ilford does not publish an in-camera ISO for their paper (it is designed for enlarger use), but ISO 6 is reproduced across Renner (2009), and practitioner tests on Photrio and the Large Format Photography Forum. Development time and developer dilution affect effective speed by approximately ±½ stop; Dektol 1:2 at 68°F/20°C for 90 seconds is the reference condition.
 
@@ -739,7 +739,7 @@ Grade 2 in-camera (both emulsion layers exposing together). Good shadow/highligh
 **Blind to:** Green (limited response), yellow, orange, red.
 **Safelight:** Red/amber safelight is safe.
 **ISO equivalent:** ~6–12.
-**Corrected exposure at f/1087, full sun:** ~20–43 minutes.
+**Corrected exposure at f/1087, full sun:** ~20–<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> minutes.
 
 The speed range reflects variation by substrate — porous substrates (wood, unprimed canvas) absorb part of the emulsion layer, effectively reducing silver density and therefore speed. A properly sealed, primed surface achieves the upper end of the range (~ISO 12). Applying two coats increases silver density and pushes speed slightly higher; it also improves maximum black density and shadow detail. The manufacturer specifies comparable speed to photographic paper (ISO 6), which is the conservative baseline.
 
@@ -773,7 +773,7 @@ Equivalent to approximately Grade 3 (manufacturer specification). Higher inheren
 **ISO equivalent:** ~50–200 (blue-sensitive, direct exposure); ~200–800 (orthochromatic/green-sensitive screen-type).
 **Corrected exposure at f/1087, full sun:** ~2–10 min (blue-sensitive); ~20 sec–2 min (orthochromatic).
 
-The speed range within X-ray film is wider than across all the other materials combined. Screen-type orthochromatic X-ray film is designed to expose via the light emitted by a rare-earth intensifying screen (which fluoresces green) and is therefore optimized for that narrow spectral band — but it still responds to broadband daylight. At ISO 200–800, exposures at f/1087 drop below 2 minutes, which transforms the operational challenge entirely: a subject can hold still for 90 seconds far more reliably than for 43 minutes, and camera vibration from wind is not a meaningful concern over that duration.
+The speed range within X-ray film is wider than across all the other materials combined. Screen-type orthochromatic X-ray film is designed to expose via the light emitted by a rare-earth intensifying screen (which fluoresces green) and is therefore optimized for that narrow spectral band — but it still responds to broadband daylight. At ISO 200–800, exposures at f/1087 drop below 2 minutes, which transforms the operational challenge entirely: a subject can hold still for 90 seconds far more reliably than for <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> minutes, and camera vibration from wind is not a meaningful concern over that duration.
 
 The trade-off is product specificity: **not all X-ray film is the same**. Medical green-sensitive film (e.g. Fujifilm HR-T, Agfa Curix Ortho) is orthochromatic and fast. Medical blue-sensitive film (older type, some still available as NDT/industrial film) is slower. Direct-exposure X-ray film (no screen required, used for dental or industrial NDT) is slower still (~ISO 25–100) and better suited to this application because it is designed for direct light exposure rather than screen fluorescence.
 
@@ -798,8 +798,8 @@ The critical additions beyond the earlier analysis:
 | **Cyanotype (Ware) ★** | **~2–4** | **30–45 min** | ✓ | ✓ (short) | ✗ | ✗ | Flat, dark, pallid |
 | Salt print | ~1–3 | 1.5–4 hours | ✓ | ✓ | ✗ | ✗ | Flat, notably darker than expected |
 | Van Dyke Brown | ~2–6 | 45 min–2 hours | ✓ | ✓ | ✗ | ✗ | Flat, slightly better mid-tone scale than salt |
-| **Ilford Multigrade RC** | **~6** | **~43 min** | ✓ | ✓ | **✓** | ✗ | **Best of non-film options — natural mid-tones** |
-| Liquid Light | ~6–12 | 20–43 min | ✓ | ✓ | ✗ (limited) | ✗ | Similar to salt print — graphic, high contrast |
+| **Ilford Multigrade RC** | **~6** | **~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** | ✓ | ✓ | **✓** | ✗ | **Best of non-film options — natural mid-tones** |
+| Liquid Light | ~6–12 | 20–<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min | ✓ | ✓ | ✗ (limited) | ✗ | Similar to salt print — graphic, high contrast |
 | X-ray film (blue-sensitive) | ~50–200 | 2–10 min | ✓ | ✓ | ✗ | ✗ | Flat and pallid, like UV-only processes |
 | X-ray film (orthochromatic) | ~200–800 | **20 sec–2 min** | ✓ | ✓ | ✓ | ✗ | Similar to Ilford paper — natural mid-tones |
 | Panchromatic film | ~100–400 | 1–5 min | ✓ | ✓ | ✓ | ✓ | Full tonal fidelity — cost outlier |
@@ -819,15 +819,15 @@ The critical additions beyond the earlier analysis:
 **By practical operability at f/1087 (shorter exposure = more reliable result):**
 
 1. Orthochromatic X-ray film (ISO 200–800) — 20 sec–2 min; subject can hold still; vibration not an issue
-2. Ilford Multigrade RC paper (ISO 6) — 43 min; borderline for a standing subject in still air
-3. Liquid Light (ISO 6–12) — 20–43 min
+2. Ilford Multigrade RC paper (ISO 6) — <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min; borderline for a standing subject in still air
+3. Liquid Light (ISO 6–12) — 20–<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min
 4. Van Dyke Brown (ISO 2–6) — 45 min–2 hours; requires cooperative conditions
 5. **Cyanotype Ware formula (ISO 2–4) — 30–45 min; viable across most seasons in good sun ★ selected**
 6. Cyanotype Herschel (ISO 1–2) — 2–4 hours; requires exceptional UV conditions
 7. Salt print (ISO 1–3) — 1.5–4 hours; at limit of practical outdoor portraiture
 8. Gum bichromate (ISO 0.25–0.5) — 8–17 hours; **not viable for in-camera portraiture at f/1087**
 
-**Practical recommendation:** The intersection of tonal quality and practical operability points clearly to **Ilford Multigrade RC paper** as the primary medium. At ISO 6, 43-minute exposures are achievable in practice with a cooperative subject and calm conditions. For situations where exposure time is the binding constraint (wind, moving subjects, overcast days reducing available UV), **orthochromatic X-ray film** is the correct solution — the spectral response is equivalent to Ilford paper, the tonal rendering is similar, and the 30:1 speed advantage transforms the operational logistics entirely.
+**Practical recommendation:** The intersection of tonal quality and practical operability points clearly to **Ilford Multigrade RC paper** as the primary medium. At ISO 6, <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min -->-minute exposures are achievable in practice with a cooperative subject and calm conditions. For situations where exposure time is the binding constraint (wind, moving subjects, overcast days reducing available UV), **orthochromatic X-ray film** is the correct solution — the spectral response is equivalent to Ilford paper, the tonal rendering is similar, and the 30:1 speed advantage transforms the operational logistics entirely.
 
 ---
 

@@ -9,11 +9,6 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ---
 
-## 📷 RC-paper reference exposure — reconcile (2026-12-01)
-- [ ] The silver-gelatin comparison exposure at f/1087 computes to ~41 min corrected (Pinhole Optics §2, p = 0.85). `lens-vs-pinhole-exposure.md` (2,170 sec / ~43 min) and `photosensitive-plane-options.md` (~43 min ×4) still restate ~43 — reconcile at their editorial passes; consider a computed constant + fact if it stays restated in ≥3 docs.
-
----
-
 ## 🌀 Ventilation fans → Orion OD172SAP-12HB (2026-11-30)
 The energy model, parts list (Digi-Key), ventilation + electrical reports and diagrams now carry the Orion OD172SAP-12HB (12V DC, 1.9 A / 22.8 W, 230 CFM, 2-lead, no speed control).
 - [x] Datasheet confirmed (eng-specs/OD172SAP.pdf, 2026-11-30): 23.0 W input, 1.90 A, 230 CFM, 0.77in H₂O, 172 × 150 × 51mm, 8× Ø4.3 holes, venturi Ø144.5, 1.8 lb. `FAN_DRAW_W` = 23.0 W. Price still the Digi-Key search figure — confirm at order.

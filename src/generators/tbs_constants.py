@@ -312,6 +312,15 @@ PH_F   = C_WID - PH_INBOARD                       # focal length = pinhole → f
 PH_D   = round(1.9 * math.sqrt(PH_F * 550e-6), 2) # pinhole Ø (mm) — Rayleigh d = 1.9√(fλ), λ=550nm → 2.15
 PH_FNO = round(PH_F / PH_D)                       # f/1087
 PDH_PINHOLE_D = PH_D                              # standard carrier pinhole Ø
+# Silver-gelatin RC paper reference exposure at the pinhole (the comparison baseline the lens/material
+# reports scale from): Sunny-16 ISO 100 film time scaled to paper speed, then Schwarzschild-corrected.
+PAPER_ISO          = 6      # Ilford Multigrade RC effective daylight speed (Stroebel et al. 2009)
+SCHWARZ_P          = 0.85   # Schwarzschild exponent, RC paper at long exposures
+PAPER_EXP_CALC_S   = (PH_FNO / 16) ** 2 / 100 * 100 / PAPER_ISO                    # = 769 s
+PAPER_EXP_CALC_MIN = round(PAPER_EXP_CALC_S / 60, 1)                               # = 12.8 min
+PAPER_EXP_CORR_S   = round(PAPER_EXP_CALC_S ** (1 / SCHWARZ_P))                    # = 2,484 s
+PAPER_EXP_CORR_MIN = round(PAPER_EXP_CORR_S / 60)                                  # = 41 min
+PAPER_RECIP_X      = round(PAPER_EXP_CORR_S / PAPER_EXP_CALC_S, 2)                 # = 3.23× reciprocity penalty
 # Copal/Compur lens-board hole diameters (drilled in the Ø80 carrier for a large-format shutter)
 PDH_LENS_COPAL0   = 34.6  # Copal / Compur 0 board hole
 PDH_LENS_COPAL1   = 41.6  # Copal / Compur 1 board hole

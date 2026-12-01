@@ -32,7 +32,7 @@ stays shallow, and the wider angle that comes with it is what keeps the exposure
 | Field of view (active image) | 86° H × 48° V | 2 × arctan(w / 2f) (§10) |
 | Resolution | 0.69 lp/mm — sharp to the eye from 2.5 m | d / (2.44 λ f) (§9) |
 | Exposure, cyanotype on muslin | ~30–45 min, full sun | Ware New Cyanotype; no reciprocity correction (§7, §8) |
-| Exposure, silver-gelatin RC paper (comparison) | ~13 min calculated, ~41 min corrected | Sunny-16 scaled, ISO 6, p = 0.85 (§7, §8) |
+| Exposure, silver-gelatin RC paper (comparison) | ~<!-- BEGIN fact:paper_exposure_calc_min -->12.8<!-- END fact:paper_exposure_calc_min --> min calculated, ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min corrected | Sunny-16 scaled, ISO 6, p = 0.85 (§7, §8) |
 
 ---
 

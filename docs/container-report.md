@@ -145,7 +145,7 @@ that chose it.
 | Optimal pinhole | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | 4.87mm | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm |
 | F-number | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | f/2467 | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> |
 | Horizontal FOV | 103° | 103°–138° | 11° | 103° |
-| RC paper exp. (Schwarzschild-corrected) | **~41 min** | **~41 min** | ~4 hr 45 min | **~41 min** |
+| RC paper exp. (Schwarzschild-corrected) | **~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** | **~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** | ~4 hr 45 min | **~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** |
 | Cyanotype on muslin exp. (Ware New Cyanotype, no correction) | **~30–45 min** | **~30–45 min** | ~2.5–4 hr | **~30–45 min** |
 | Transport permit | None | None | None | None (2 loads) |
 | Purchase price range | $1,800–$3,800 | $2,200–$5,700 | $2,200–$5,700 | $3,600–$7,600 |
@@ -198,7 +198,7 @@ that chose it.
 | Medium | ISO equiv. | Calculated | Corrected (p=0.85) |
 |--------|-----------|-----------|-------------------|
 | ISO 100 film | 100 | **46 sec** | ~1 min 31 sec |
-| Silver gelatin RC paper | ~6 | **12.8 min** | **~41 min** |
+| Silver gelatin RC paper | ~6 | **<!-- BEGIN fact:paper_exposure_calc_min -->12.8<!-- END fact:paper_exposure_calc_min --> min** | **~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** |
 | Cyanotype on muslin (Ware New Cyanotype) — **selected process** | ~2–4 | **~30–45 min** | no reciprocity failure (iron process) |
 
 > Reciprocity corrections for film and silver-gelatin paper per Schwarzschild law, p = 0.85; actual correction must be verified empirically with the specific lot used. **Cyanotype — the selected TBS-001 process — is iron-based and exhibits no Schwarzschild reciprocity failure, so its ~30–45 min baseline (Mike Ware New Cyanotype on muslin, f/1087, full sun) needs no correction** (see [Pinhole Optics Report](pinhole-optics-report.md)). Sources: Stroebel et al., *Basic Photographic Materials and Processes*, 3rd ed., Focal Press, 2009; Schwarzschild, K., *The Astrophysical Journal*, Vol. 11, 1900.

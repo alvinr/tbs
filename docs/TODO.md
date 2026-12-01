@@ -11,6 +11,7 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ## 🔍 Pinhole resolution — Subject Composition's blur model is too pessimistic (2026-12-01)
 - [ ] Young (1971), via Wikipedia "Pinhole camera" (primary paywalled): the resolution limit is RL ≈ 1.5·s in the geometric regime (normalized f = fλ/s² < 0.65), RL = 0.61λf/s = 1.22λf/d in the far field (> 1), minimum ≈ (2/3)·s at f = s²/λ (s = radius). TBS-001 sits at normalized f = 1.11 → RL ≈ 0.73mm at infinity, so Pinhole Optics §2/§9 (0.69 lp/mm, sharp from ~2.5 m) STANDS. Subject Composition uses the geometric shadow B = d(1+f/u) ≥ 2.15mm — ~3× too coarse for distant subjects, so its 7.4 m viewing threshold, DoF table and manual step 1.1.3 (7–10m) are over-conservative. Rework its sharpness model from Young's RL curve (near subjects move toward the geometric regime) — needs the primary paper (Applied Optics 10(12):2763, DOI 10.1364/AO.10.002763) to source the curve.
+- [ ] **BLOCKED — purchase Young (1971)** (Optica, ~$35: [doi.org/10.1364/AO.10.002763](https://doi.org/10.1364/AO.10.002763)). Once bought (PDF into the gitignored `eng-specs/`): confirm the RL regimes + which optimum diameter Young states; rebuild Subject Composition §3–§5, §7–§9 tables from his curve; correct manual step 1.1.3 (7–10m); re-check Pinhole Optics §2/§9; cite the paper directly in both.
 
 ---
 

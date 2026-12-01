@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
 from tbs_constants import DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_WOOD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_H, PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR, SHELF_W, SHELF_DEPTH, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W, EP_COL_W, EP_H_HI, BA_H_LO
 import generate_corridor_water_panel as cwp                    # noqa: E402  (corridor ply piece dims — single source)
+import generate_electrical_model as em                          # noqa: E402  (EP backboard notches — single source)
 import generate_lighttrap_model as lt                          # noqa: E402  (apron/stub bounding blanks — single source; 3D is authoritative)
 from tbs_drawing import draw_notes, leader                     # noqa: E402
 from tbs_title_block import title_block                        # noqa: E402
@@ -85,7 +86,9 @@ def _cuts_note(cuts):
 
 
 # routed cutouts drawn on their piece in the nest (label -> [(u0, u1, v0, v1)])
-CUTOUTS = {"Pump-run side board (far)": _board_cuts("far"), "Pump-run side board (near-lo)": _board_cuts("near"),
+CUTOUTS = {"EP electrical backboard": [(max(a0, em.EP_PLY_X0) - em.EP_PLY_X0, min(a1, em.EP_PLY_X1) - em.EP_PLY_X0, b0 - em.EP_PLY_Z0,
+                                       b1 - em.EP_PLY_Z0) for a0, a1, b0, b1 in em.ep_backing_notches()],
+           "Pump-run side board (far)": _board_cuts("far"), "Pump-run side board (near-lo)": _board_cuts("near"),
            "Pump-run side board (near-hi)": _board_cuts("near-upper"), "Pump-run side board (far-hi)": _board_cuts("far-upper")}
 
 # ── EP electrical backboard — DERIVED from the electrical model's ply extents (single source: the
@@ -141,7 +144,7 @@ GROUPS = [
             ("Cooler stowage base", 600, 350, 1, "evap-cooler transit stow base — sits on the near walkway at the pinhole wall (X1450), 2× ratchet straps (walkway Sheet 1); on the UV-white sheet so the SYP packs onto 3 sheets"),
         ]),
         dict(key="ep-backing-panel", stock=STOCK_HD, pieces=[
-            ("EP electrical backboard", EP_BACK_W, EP_BACK_H, 1, "interior wall electrical backboard — MPPT / battery / inverter / disconnects / IP65 box (gear-column ply from the electrical model; finish-agnostic → shares the chem-shelf UV-white sheet)"),
+            ("EP electrical backboard", EP_BACK_W, EP_BACK_H, 1, "interior wall electrical backboard — MPPT / battery / inverter / disconnects / IP65 box (gear-column ply from the electrical model; finish-agnostic → shares the chem-shelf UV-white sheet)" + _cuts_note(CUTOUTS["EP electrical backboard"]).replace("valve cutout", "cantilever-plate notch")),
         ]),
     ]),
 ]

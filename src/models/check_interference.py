@@ -937,7 +937,8 @@ def main():
     valve_hits = valves_pass(data)
     label_hits = labels_pass()
     elec_hits = electrical_pass()
-    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits) else 0
+    cant_hits = cantilever_pass()
+    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits) else 0
 
 
 LABEL_RUBY = r"""
@@ -990,6 +991,98 @@ def electrical_pass(bite=0.5):
     for pn, en, o in uniq:
         print(f"  PIPE  {pn:44.44s}\n    x  ELEC  {en:44.44s}  overlap {o:.0f}mm")
     return uniq
+
+
+_CANT_PART = re.compile(r"^(Cantilever (Near|Far) \d|RWk center cantilever)")
+_CANT_NOT_OBSTACLE = ("wall", "container", "grate", "walkway", "deck", "label", "ghost", "swing", "context", "scale",
+                      "person", "depth ref", "floor", "rwk half-lap tek screw")   # the RWk arm's own half-lap screws
+
+
+_INSIDE_RUBY = r"""
+m = Sketchup.active_model
+want = JSON.parse(%q(__PAIRS__))
+def faces_of(e, t, out)
+  tt = t * e.transformation
+  ents = e.is_a?(Sketchup::Group) ? e.entities : e.definition.entities
+  ents.grep(Sketchup::Face).each { |f| out << [f, tt] }
+  ents.each { |c| faces_of(c, tt, out) if c.is_a?(Sketchup::Group) || c.is_a?(Sketchup::ComponentInstance) }
+end
+found = {}
+st = m.entities.to_a.map { |e| [e, Geom::Transformation.new] }
+names = want.flat_map { |w| [w[0], w[2]] }.uniq
+while (x = st.pop)
+  e, t = x
+  next unless e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)
+  tt = t * e.transformation
+  ents = e.is_a?(Sketchup::Group) ? e.entities : e.definition.entities
+  if names.include?(e.name.to_s)
+    b = Geom::BoundingBox.new
+    ents.grep(Sketchup::Face).each { |f| f.vertices.each { |v| b.add(tt * v.position) } }
+    unless b.empty?
+      fs = []; faces_of(e, t, fs)
+      (found[e.name.to_s] ||= []) << [[b.min.x.to_mm, b.min.y.to_mm, b.min.z.to_mm, b.max.x.to_mm, b.max.y.to_mm, b.max.z.to_mm], fs]
+    end
+  end
+  ents.each { |c| st << [c, tt] }
+end
+dir = Geom::Vector3d.new(0.577, 0.611, 0.543)
+inside = lambda do |fs, pt|
+  n = 0
+  fs.each do |f, tt|
+    pl = f.plane.map(&:to_f)
+    nrm = Geom::Vector3d.new(pl[0], pl[1], pl[2]).transform(tt)
+    org = Geom::Point3d.new(0, 0, 0)
+    org = f.vertices[0].position.transform(tt)
+    ip = Geom.intersect_line_plane([pt, dir], [org, nrm])
+    next unless ip && (ip - pt).length > 0 && (ip - pt).dot(dir) > 0
+    n += 1 if [1, 2, 4].include?(f.classify_point(ip.transform(tt.inverse)))
+  end
+  n.odd?
+end
+pick = lambda { |nm, bx| (found[nm] || []).min_by { |b, _| b.zip(bx).map { |a, c| (a - c).abs }.max } }
+res = want.map do |an, ab, bn, bb|
+  a = pick.call(an, ab); b = pick.call(bn, bb)
+  next false unless a && b
+  lo = (0..2).map { |i| [ab[i], bb[i]].max }; hi = (0..2).map { |i| [ab[i + 3], bb[i + 3]].min }
+  hit = false
+  [0.15, 0.5, 0.85].product([0.15, 0.5, 0.85], [0.15, 0.5, 0.85]).each do |u, v, w|
+    p = Geom::Point3d.new((lo[0] + u * (hi[0] - lo[0])).mm, (lo[1] + v * (hi[1] - lo[1])).mm, (lo[2] + w * (hi[2] - lo[2])).mm)
+    if inside.call(a[1], p) && inside.call(b[1], p) then hit = true; break end
+  end
+  hit
+end
+res.to_json
+"""
+
+
+def _solid_overlap(pairs):
+    """Of `pairs` (name_a, box_a, name_b, box_b) whose boxes overlap, which really share material: samples the
+    box overlap and tests each point inside both solids (ray parity), so a routed notch or window clears."""
+    if not pairs:
+        return []
+    return json.loads(send_ruby(_INSIDE_RUBY.replace("__PAIRS__", json.dumps(pairs))))
+
+
+def cantilever_pass(bite=0.5):
+    """Nothing mounted on the walls may sit inside a walkway cantilever (its wall plate, arm, reinforcing plate or
+    through-bolts) — clip blocks, washers, ply lips and boards included, which the pipe passes skip as obstacles.
+    The under-arm gussets are triangles (their box over-reaches the open corner), so they are left out."""
+    d = json.loads(send_ruby(LABEL_RUBY))
+    cants = [(n, b) for n, b in d["g"] if _CANT_PART.search(n) and "gusset" not in n]
+    others = [(n, b) for n, b in d["g"] if not _CANT_PART.search(n)
+              and not any(k in n.lower() for k in _CANT_NOT_OBSTACLE)]
+    seen, out = set(), []
+    for cn, cb in cants:
+        for on, ob in others:
+            ov_ = [min(cb[i + 3], ob[i + 3]) - max(cb[i], ob[i]) for i in range(3)]
+            if all(o > bite for o in ov_) and (cn, on) not in seen:
+                seen.add((cn, on)); out.append((cn, on, min(ov_), cb, ob))
+    real = _solid_overlap([[cn, cb, on, ob] for cn, on, _, cb, ob in out])
+    out = [(cn, on, o) for (cn, on, o, _, _), r in zip(out, real) if r]
+    print(f"parts inside a walkway cantilever={len(out)}")
+    for cn, on, o in out:
+        print(f"  CANT  {cn:44.44s}\n    x  PART  {on:44.44s}  overlap {o:.0f}mm")
+    return out
 
 
 def labels_pass(tol=1.0):

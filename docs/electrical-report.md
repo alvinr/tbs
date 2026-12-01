@@ -194,7 +194,7 @@ The switches are positioned near the electrical panel, accessible from the near 
 ## 7. Wiring Specification
 
 ### 7.1 Main Panel (Plywood Backboard + IP65 Enclosure)
-An **18mm plywood backing panel** on the interior pinhole-wall face is the mounting surface for every component — cut from the chem-shelf UV-white sheet (sealed, wipeable; [Plywood Cut Sheets](plywood-cut-sheets.md) sheet D), not bought separately. The DC-distribution terminals (fuse block + busbars + charge-line fuse) sit in a small **IP65 enclosure** bolted to the plywood (splash/dust seal from the water system); the MPPT, main disconnect, battery, and inverter mount on the plywood outside it. It carries:
+An **18mm plywood backing panel** on the interior pinhole-wall face is the mounting surface for every component — cut from the chem-shelf UV-white sheet (sealed, wipeable; [Plywood Cut Sheets](plywood-cut-sheets.md) sheet D), not bought separately. Its bottom edge (and the right side lip) is notched over the Near 4 walkway cantilever's wall plate, so the plate bolts flat to the wall. The DC-distribution terminals (fuse block + busbars + charge-line fuse) sit in a small **IP65 enclosure** bolted to the plywood (splash/dust seal from the water system); the MPPT, main disconnect, battery, and inverter mount on the plywood outside it. It carries:
 
 - Victron MPPT controller — on its own forward sub-panel, clear of the fuse-stack risers
 - **PV array disconnect** — DC load-break isolator in the PV path (array → MPPT), wired in-line on the panel (NEC 690.13)

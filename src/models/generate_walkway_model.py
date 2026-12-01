@@ -311,6 +311,28 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide):
     return parts
 
 
+def cantilever_stations():
+    """X of every wall-cantilever bracket (near and far walls share them): one per container rib bay
+    between the left walkway's inner edge and the right walkway."""
+    xs, out = WK_LEFT_X + WK_W + RIB // 2, []
+    while xs < WK_RIGHT_X:
+        out.append(xs)
+        xs += RIB
+    return out
+
+
+def near_cantilever_plates():
+    """Footprint of each NEAR-wall interior mounting plate (x0, x1, thickness off the wall, height) — what
+    anything mounted on the near wall face low down must clear."""
+    out = []
+    for x in cantilever_stations():
+        wide = WK_NEAR_WIDE_XL <= x <= WK_NEAR_WIDE_XR
+        w = k.WALKWAY_REINF_W_WIDE if wide else REINF_W
+        out.append((x - w / 2, x + w / 2, k.WALKWAY_WIDE_BRACKET_T if wide else BRK_T,
+                    k.WALKWAY_WIDE_BRACKET_H if wide else BRK_H))
+    return out
+
+
 def cantilevers(which="both"):
     """Near + far wall-cantilevered gusset brackets IN SITU, each shown with its
     full through-wall detail through the ghosted side walls. STANDARD brackets are
@@ -319,13 +341,7 @@ def cantilevers(which="both"):
     500mm arm with 4× M12 (rectangular, matching walkway Sheet 7). `which` = "both"
     (default) / "near" / "far" — this is the SINGLE bracket builder (the overview's
     `walkway_brackets()` delegates here so the two can't diverge)."""
-    near_x_l = WK_LEFT_X + WK_W
-    near_x_r = WK_RIGHT_X
-    stations = []
-    xs = near_x_l + RIB // 2
-    while xs < near_x_r:
-        stations.append(xs)
-        xs += RIB
+    stations = cantilever_stations()
 
     # (label, wall Yd, inward sign, arm reach under that side's grate)
     sides = [("Near", 0, +1, WK_W),

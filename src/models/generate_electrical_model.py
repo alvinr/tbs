@@ -127,6 +127,21 @@ _FUSE_PITCH = FUSEBLK_W / len(FUSE_ORDER)  # blade pitch along the block width
 _FUSE_YD = _FBLK_YD + (FUSEBLK_D - _FUSE_T) / 2
 
 
+EP_PLY_X0, EP_PLY_X1, EP_PLY_Z0 = EP_X - 12, EP_X + EP_COL_W + 12, BA_H_LO - 12   # EP backboard extents (12mm margin)
+
+
+def ep_cantilever_plates():
+    """Near-walkway cantilever wall plates (x0, x1, thickness, height) that reach up behind the EP backboard."""
+    import generate_walkway_model as wk
+    return [(x0, x1, t, h) for x0, x1, t, h in wk.near_cantilever_plates()
+            if x0 < EP_PLY_X1 and x1 > EP_PLY_X0 and h > EP_PLY_Z0]
+
+
+def ep_backing_notches():
+    """Notches (x0, x1, z0, z1, world mm) in the EP backboard's bottom edge, so each cantilever plate sits on the wall."""
+    return [(x0 - 2, x1 + 2, EP_PLY_Z0, h + 2) for x0, x1, t, h in ep_cantilever_plates()]
+
+
 def _fuse_cx(i):
     return _FBLK_X0 + (i + 0.5) * _FUSE_PITCH
 
@@ -301,20 +316,23 @@ def power_core(external_links=True, links_only=False):
     # Plywood backing panel (18mm) — a single tall NARROW board (the panel is now a skinny column in
     # the clear band, right of the external panel, so no step is needed). The DC gear sits inside a
     # ghosted IP65 enclosure (added below) whose back panel is this plywood.
-    _ply_x0 = EP_X - 12
-    _ply_r = EP_X + EP_COL_W + 12
+    _ply_x0, _ply_r = EP_PLY_X0, EP_PLY_X1
     _ply_h = (EP_H_HI + 12) - (BA_H_LO - 12)
     # Cross members (the MPPT mount + the access/control panel) each SPAN the two EP side lips and seat
     # in a 9mm rebate in each lip — the MPPT and the controls surface-mount on these full-width members.
     _xm_reb = 9
     _xm_l = _ply_x0 + 18 - _xm_reb
     _xm_r = (_ply_r - 18) + _xm_reb
+    _cant = ep_cantilever_plates()
     p.append(draw.ruby_box("EP plywood backing panel (18mm)", _ply_x0, -18, BA_H_LO - 12,
-                         _ply_r - _ply_x0, 18, _ply_h, color=draw.C_PLY, alpha=0.3))   # transparent — see the gear mounted on it
+                         _ply_r - _ply_x0, 18, _ply_h, color=draw.C_PLY, alpha=0.3,   # transparent — see the gear mounted on it
+                         cutouts=ep_backing_notches() or None, hole_axis="y"))
     # 100mm wooden LIPS (returns) down both vertical sides — a mounting surface for the switches +
     # stiffens the skinny board.
-    p.append(draw.ruby_box("Plywood side lip (left, 18mm)", _ply_x0, 0, BA_H_LO - 12, 18, 100, _ply_h, color=draw.C_PLY, alpha=0.3))
-    p.append(draw.ruby_box("Plywood side lip (right, 18mm)", _ply_r - 18, 0, BA_H_LO - 12, 18, 100, _ply_h, color=draw.C_PLY, alpha=0.3))
+    for side, lx in (("left", _ply_x0), ("right", _ply_r - 18)):
+        notch = [(0, t + 2, BA_H_LO - 12, h + 2) for x0, x1, t, h in _cant if x0 < lx + 18 and x1 > lx]   # over a cantilever plate
+        p.append(draw.ruby_box(f"Plywood side lip ({side}, 18mm)", lx, 0, BA_H_LO - 12, 18, 100, _ply_h, color=draw.C_PLY,
+                               alpha=0.3, cutouts=notch or None, hole_axis="x"))
     # IP65 enclosure — ghosted weatherproof box over the fuse block + busbars + charge fuse (the DC
     # distribution terminals that need sealing), mounted ON the plywood (its back IS the plywood). The
     # MPPT, main disconnect, battery and inverter mount on the plywood outside it.

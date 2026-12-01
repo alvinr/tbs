@@ -2,6 +2,8 @@
 <!-- © 2026 Alvin Richards -->
 # Sensitizer Trials — Cyanotype Coating Solution
 
+## 1. Purpose
+
 **Status: OPEN — trials required before the chemistry bulk order is finalized.**
 
 The per-print cyanotype sensitizer recipe is **not yet pinned down**, and the unknowns
@@ -11,15 +13,15 @@ yields. This page lists the trials needed to lock the [operating manual](operati
 [cost breakdown](project-cost-breakdown.md) quantities.
 
 **These can be run post-construction at full scale, or — preferably first — on the
-TBS-002 proof-of-concept at small scale** to converge cheaply before
+[TBS-002 proof-of-concept](mini-tbs/mini-tbs-poc.md) at small scale** to converge cheaply before
 mixing kilograms of chemistry.
 
 ---
 
-## Why this matters (not a rounding error)
+## 2. Why It Matters
 
 The active image plane is **<!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm --> mm = <!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m²** and is coated **two wet-on-wet
-coats** (§2.5). The per-print chemistry therefore scales as
+coats** ([Operating Manual §2.5](operating-manual.md)). The per-print chemistry therefore scales as
 `coverage (ml/m²) × 2 coats × <!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m² × concentration`. Two of those terms are estimates:
 
 - **Coverage (muslin absorption):** sourced at **~120 ml/m²/coat** for cotton
@@ -29,13 +31,13 @@ coats** (§2.5). The per-print chemistry therefore scales as
   ~473 ml over ~50 8×10 fabric prints = ~183 ml/m²) — but **not yet measured on our
   actual pre-washed muslin.** Plausible range ~100–180 ml/m²/coat.
 - **Concentration:** [Ware New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html)
-  is **30 g AmFe : 10 g ferricyanide per 100 ml** — but that
+  is **30 g ferric ammonium oxalate : 10 g potassium ferricyanide per 100 ml** — but that
   strength is for **rod-coated paper** (29 ml/m²). Applied at fabric volumes it over-deposits
   ~8× the paper chemistry density, so fabric work runs **Ware's 3:1 ratio at a diluted
   strength.** How dilute (and still give adequate Dmax) is the open question.
 
 **Impact:** these two unknowns set the chemistry order size directly. For the 50-print run the
-AmFe order swings **~3× across the concentration tiers** (Lean ⅓-Ware → Rich full-Ware), and
+ferric ammonium oxalate order swings **~3× across the concentration tiers** (Lean ⅓-Ware → Rich full-Ware), and
 coverage is still unmeasured on our muslin, so the real yield could sit further off still. The
 per-tier masses and their cost band live in the [operating-manual §0.2 table](operating-manual.md)
 and the [cost breakdown](project-cost-breakdown.md); the trials below pin which tier applies
@@ -43,11 +45,11 @@ before the bulk order commits.
 
 ---
 
-## Trials
+## 3. Trials
 
 ### T1 — Muslin absorption / coverage rate
 **Goal:** measure ml/m² per coat on the actual substrate.
-- Pre-wash the production muslin twice (remove sizing, per [chemistry-shopping-list §5](chemistry-shopping-list.md)).
+- Pre-wash the production muslin twice (remove sizing, per [Chemistry Shopping List §4](chemistry-shopping-list.md)).
 - Mount a **1 m² test piece.** Weigh the sensitizer container before and after a single
   controlled brush/roller coat; mass ÷ density (~1.05 g/ml) = ml applied.
 - Repeat for the **second wet-on-wet coat** and record the combined ml/m².
@@ -56,10 +58,10 @@ before the bulk order commits.
 ### T2 — Concentration vs density (the cost driver)
 **Goal:** find the **leanest** strength that still gives full shadow density, to avoid
 wasting chemistry.
-- Mix three strengths at Ware's fixed 3:1 ratio: **Lean ⅓-Ware (10 g AmFe/100 ml),
+- Mix three strengths at Ware's fixed 3:1 ratio: **Lean ⅓-Ware (10 g ferric ammonium oxalate/100 ml),
   Standard ½-Ware (15 g/100 ml), Rich full-Ware (30 g/100 ml).**
 - Coat, expose identically (step wedge), develop, and read **Dmax / tonal separation.**
-- **Output:** the production concentration tier → fixes per-print AmFe/ferricyanide.
+- **Output:** the production concentration tier → fixes the per-print ferric ammonium oxalate and potassium ferricyanide.
 
 ### T3 — Single vs double coat
 **Goal:** confirm two wet-on-wet coats are needed (vs one) for even density on muslin.
@@ -67,7 +69,7 @@ wasting chemistry.
 - **Output:** confirm or revise the ×2 coat assumption (halves/doubles the per-print volume).
 
 ### T4 — Exposure calibration at the locked recipe
-**Goal:** baseline exposure time in full sun once T1–T3 fix the recipe (feeds operating-manual §3.1).
+**Goal:** baseline exposure time in full sun once T1–T3 fix the recipe (feeds [Operating Manual §3.1](operating-manual.md)).
 
 ### T5 — Wash-water check (one-time)
 
@@ -131,24 +133,25 @@ holding times follow [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/tex
 
 ---
 
-## Acceptance / sign-off
+## 4. Acceptance and Sign-Off
 
 A tier is "locked" when T2 shows acceptable Dmax + contrast on the production muslin, T3 confirms the
 coat count, and T1 fixes the coverage. On sign-off, cascade the numbers into
-operating-manual §0.2/§0.3/§2.4, the master shopping list, and the cost breakdown, and
+[Operating Manual](operating-manual.md) §0.2/§0.3/§2.4, the [Master Shopping List](master-shopping-list.md) and the
+[Cost Breakdown](project-cost-breakdown.md), and
 mark this page **CLOSED** with the chosen values recorded.
 
 The wash-water check closes separately. T5 closes on its bench result plus the one-time
 confirmation on the totes. Its result goes into the [Wash-Water Classification](wash-water-classification.md) report
-and the manual's disposal steps (§5.4).
+and the manual's disposal steps ([Operating Manual §5.4](operating-manual.md)).
 
 ---
 
-## Source References
+## 5. Source References
 
 1. [AlternativePhotography — Cyanotypes on Fabric: Preparing the Fabric (Ruth Brown)](https://www.alternativephotography.com/cyanotypes-on-fabric-preparing-the-fabric/) — fabric coverage rate (~123 ml/m² on medium cotton).
 2. [Jacquard Cyanotype Sensitizer Set (Dick Blick)](https://www.dickblick.com/products/jacquard-cyanotype-sensitizer-set/) — coverage cross-check (~183 ml/m² over ~50 8×10 fabric prints).
-3. [Mike Ware — The New Cyanotype Process](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html) — AmFe sensitizer chemistry and the 3:1 ratio.
+3. [Mike Ware — The New Cyanotype Process](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html) — ferric ammonium oxalate sensitizer chemistry and the 3:1 ratio.
 4. [California — 22 CCR 66261.24, Characteristic of Toxicity](https://www.law.cornell.edu/regulations/california/22-CCR-66261.24) — STLC limits and the 96-hour LC50 < 500 mg/L fish-toxicity criterion (T5).
 5. [California — 22 CCR 66260.11, References](https://www.law.cornell.edu/regulations/california/22-CCR-66260.11) — incorporates the Department of Fish and Game *Static Acute Bioassay Procedures for Hazardous Waste Samples* (1988).
 6. [EPA SW-846 Method 1311 (TCLP)](https://www.epa.gov/sites/default/files/2015-12/documents/1311.pdf) — §2.1: a waste under 0.5% solids, filtered through a 0.6–0.8 µm glass-fiber filter, is its own extract.

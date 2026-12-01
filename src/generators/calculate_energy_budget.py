@@ -261,7 +261,7 @@ def worst_month(n):
 
 
 def monthly_table():
-    """Markdown table for the Daily Energy report (§7) — generated, injected as energy-table:monthly."""
+    """Markdown table for the Daily Consumption report (§7) — generated, injected as energy-table:monthly."""
     c = lambda v: f"{round(v):,}"
     out = ["| Month | Avg high | Cooler | Solar (Wh/day) | Draw 2 / 3 / 4 prints | Net 2 / 3 / 4 prints |",
            "|---|--:|:-:|--:|--:|--:|"]
@@ -412,7 +412,7 @@ def generate_markdown():
 import re as _re
 
 _REPO = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
-_ENERGY_DOCS = ["electrical-report.md", "daily-energy-report.md"]
+_ENERGY_DOCS = ["electrical-report.md", "daily-consumption-report.md"]
 
 
 def _energy_values() -> dict:

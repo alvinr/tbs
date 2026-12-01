@@ -92,7 +92,7 @@ nav:
     - "Weight Distribution": weight-distribution-report.md
   - "Operating Manual": operating-manual.md
   - Research:
-    - "Daily Energy Use": daily-energy-report.md
+    - "Daily Consumption": daily-consumption-report.md
     - "Container Basics": container-report.md
     - "Optics Report": pinhole-optics-report.md
     - "Container Optics": pinhole-option-b-optics.md

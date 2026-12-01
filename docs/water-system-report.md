@@ -234,7 +234,7 @@ larger pipe is used only for the gravity fill/drain lines at the bulkhead ports 
 
 All five pumps are Shurflo 2088s drawing <!-- BEGIN fact:pump_current_a -->5.2<!-- END fact:pump_current_a -->A at 12V on Circuit C
 ([Electrical Report §7.3](electrical-report.md)). Per-print pump energy is budgeted in the
-[Daily Energy Report](daily-energy-report.md).
+[Daily Consumption Report](daily-consumption-report.md).
 
 **Continuous flow-through wash.** The supply pump (P-01 Blue or P-02 Brown) and the tray-drain pump P-04
 run **concurrently** at the same 3.5 GPM, so the drain keeps pace with the spray bar and the tray holds a

@@ -173,7 +173,7 @@ The shade canopy is the most effective single mitigation — it eliminates direc
 
 ## 7. Operating Modes
 
-The table sets the fan, cooler and shade duty for each phase of a session. The fans have no speed control, so they are either on or off. A cooling month is one whose average high is above 22°C (see [Daily Energy §7](daily-energy-report.md)); the switching steps are in [Operating Manual §1.6 and §5.1](operating-manual.md).
+The table sets the fan, cooler and shade duty for each phase of a session. The fans have no speed control, so they are either on or off. A cooling month is one whose average high is above 22°C (see [Daily Consumption §7](daily-consumption-report.md)); the switching steps are in [Operating Manual §1.6 and §5.1](operating-manual.md).
 
 | Mode | Intake (Fan B) | Exhaust (Fan A) | Evap cooler | Shade |
 |------|---------------|----------------|-------------|-------|

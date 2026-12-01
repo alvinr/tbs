@@ -811,15 +811,17 @@ def _cap_inflow(p, nm, yd, approach, col, split=False):
     if not split:
         p.append(pvc_run(nm, list(approach) + [(x, yr, STACK_IN_Z)] + tail, RP, color=col))
         cap = []
-    else:    # the cap end as its own run, handed off on the straight at the jumper's tote-side end
-        s0 = (cx + (2 * RP + 6) * (1 if x > cx else -1), yr, STACK_IN_Z)
-        p.append(pvc_run(nm, list(approach) + [(x, yr, STACK_IN_Z), s0], RP, color=col))
-        cap = [pvc_run(nm + " (cap end)", [s0] + tail, RP, color=col)]
+    else:    # the tote side as its own run (it goes in before the upper tote closes over it), handed off at the corridor face
+        s0 = (x, YD_NEAR if yd < IBC_FAR_Y else IBC_FAR_Y, STACK_IN_Z)
+        p.append(pvc_run(nm, list(approach) + [s0], RP, color=col))
+        cap = [pvc_run(nm + " (tote side)", [s0, (x, yr, STACK_IN_Z)] + tail, RP, color=col)]
         p.extend(cap)
     cap.append(draw.ruby_cylinder(nm + " cap inflow bushing (2in MNPT x 1/2in FNPT)", cx, cy, ctop, IBC_CAP_PORT_D / 2,
                                   CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
     p.append(cap[-1])
-    _flex_jumper(p, nm, (cx, yr, STACK_IN_Z), (x, yr, STACK_IN_Z), col, start=2 * RP + 6)
+    n0 = len(p)
+    _flex_jumper(p, nm + (" (tote side)" if split else ""), (cx, yr, STACK_IN_Z), (x, yr, STACK_IN_Z), col, start=2 * RP + 6)
+    cap.extend(p[n0:])
     return cap
 
 
@@ -1548,13 +1550,16 @@ def drains_ports(sump_on_skid=False, ibc3_cap=None):
                    (IBC3_LOW_X, ty3, tz3), (tx3, ty3, tz3)]
         if ibc3_cap is None:
             pipe("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", cap_wp + corr_wp, draw.C_IBC_BROWN)
-        else:    # construction: the cap end goes in with IBC-3 (before Blue #1 stacks on it), handed off at the jumper
-            s3 = (IBC3_CAP_EXIT_X + (2 * RP + 6) * (1 if IBC3_DRAW_X > IBC3_CAP_EXIT_X else -1), IBC3_DIP_YD, STACK_IN_Z)
-            cap3.append(pvc_run("IBC-3 dip tube (cap end) -> draw jumper", cap_wp + [s3], RP, color=draw.C_IBC_BROWN))
+        else:    # construction: the tote side goes in with IBC-3 (before Blue #1 closes over it), handed off at the corridor face
+            s3 = (IBC3_DRAW_X, YD_NEAR, STACK_IN_Z)
+            cap3.append(pvc_run("IBC-3 dip tube (tote side) -> corridor face", cap_wp + corr_wp[:1] + [s3], RP, color=draw.C_IBC_BROWN))
             p.append(cap3[-1])
-            pipe("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", [s3] + corr_wp, draw.C_IBC_BROWN)
+            pipe("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", [s3] + corr_wp[1:], draw.C_IBC_BROWN)
+        n0 = len(p)
         _flex_jumper(p, "IBC-3 draw (cap)", (IBC3_CAP_EXIT_X, IBC3_DIP_YD, STACK_IN_Z), (IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z),
                      draw.C_IBC_BROWN, start=2 * RP + 6)
+        if ibc3_cap is not None:
+            cap3.extend(p[n0:])
         p.append(ball_valve("BV-14 (IBC-3 draw)", IBC3_DRAW_X, ty3, BV14_Z, "z", hdir="-x"))
         p.append(tee("IBC-3 draw tee (P-02 / P-05)", tx3, ty3, tz3, run="x", branch="z+"))
         # P-02 (recycle pump) suction: straight up the near-board riser from the tee branch → +X into P-02's IN port.

@@ -49,9 +49,9 @@ bought or steel is cut.
 | # | Step | Depends on | Status |
 |---|------|-----------|:------:|
 | 1.1 | Install the **IBC frame posts** (upright skeleton + feet, on the IBC-frame floor sub-plate) + **plumbing-panel backing** | — | ☐ |
-| 1.2 | Install **IBC-3** (Brown, near column bottom) and plumb its **top cap** while it is still open above: the **draw dip tube + 2in × ½in bushing**, the **recycle cap inflow** end, and the **citric-acid dosing plug** — *before Blue IBC-1 stacks on and closes over the cap* | 1.1 | ☐ |
+| 1.2 | Install **IBC-3** (Brown, near column bottom) and plumb its **top cap out to the corridor face** while it is still open above: the **draw dip tube + 2in × ½in bushing** and the **recycle cap inflow**, each with its flex jumper, run under where the upper pallet will sit and out to the corridor; plus the **citric-acid dosing plug** — *these runs can't go in once Blue IBC-1 is stacked* | 1.1 | ☐ |
 | 1.3 | Stack **Blue IBC-1** on IBC-3 | 1.2 | ☐ |
-| 1.4 | Install the **panel equipment** (pumps/filters/valves) + **plumb the IBC corridor** (corridor lines only — *sump + supports → 3.2*; they join the IBC-3 cap ends from 1.2 at the flex jumpers) + run the filter skid's **DV-01 recycle → IBC-3** and **waste → IBC-4** return lines + run the **Cct-C corridor pump wiring** to the pinhole wall (*the electrical panel (EP) drop is connected in 4.3*) | 1.3 | ☐ |
+| 1.4 | Install the **panel equipment** (pumps/filters/valves) + **plumb the IBC corridor** (corridor lines only — *sump + supports → 3.2*; they join the IBC-3 runs from 1.2 at the corridor face) + run the filter skid's **DV-01 recycle → IBC-3** and **waste → IBC-4** return lines + run the **Cct-C corridor pump wiring** to the pinhole wall (*the electrical panel (EP) drop is connected in 4.3*) | 1.3 | ☐ |
 | 1.5 | Install **Fan A** (exhaust) + run its **Cct-A cable** along the pinhole-wall trunk and **down to the EP drop** (EP itself lands in Phase 4) — *before the far IBCs bury it* | 1.3 | ☐ |
 | 1.6 | Install 2× IBC totes on the **far wall** (far column), then fit the **frame rails + retaining bars** to trap all totes | 1.5 | ☐ |
 | 1.7 | Survey the floor cross-members, then lay and self-tap the **left-walkway floor-anchor sub-plate** (its size and holes depend on the container; the swing-pivot floor plate and the Phase-3 floor-leg cantilevers bolt to it) | 1.6 | ☐ |

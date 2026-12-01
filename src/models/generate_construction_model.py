@@ -65,7 +65,7 @@ STEPS = [
     # ── Phase 1 — Geometry set-out ──
     (1, "1.1", "P1 IBC Frame",     "IBC frame posts + plumbing-panel backing",   # [1.1] posts only — rails/restraint deferred to 1.6 so the far totes can go in
         lambda: _join(cp.frame(part="posts"), cp.rear_panel())),
-    (1, "1.2", "P1 IBC-3",         "IBC-3 (Brown, near column bottom) + its top-cap plumbing — draw dip tube + bushing, recycle cap inflow, citric-acid dosing plug",   # [1.2] plumbed before Blue #1 stacks on and closes over its cap
+    (1, "1.2", "P1 IBC-3",         "IBC-3 (Brown, near column bottom) + its top-cap plumbing out to the corridor face — draw dip tube + bushing, recycle cap inflow, flex jumpers, citric-acid dosing plug",   # [1.2] the runs under the upper pallet can't go in once Blue #1 is stacked
         lambda: _join(ib.ibc_stack(alpha=0.85, cols="near-bottom"), cp.drains_ports(sump_on_skid=True, ibc3_cap="only"),
                       pw.kit(part="ibc3-cap", p02_on_corridor=True, ibc3_cap_split=True), cp.dosing_plug())),
     (1, "1.3", "P1 Blue IBC-1",    "Blue IBC-1 stacked on IBC-3",       # [1.3]
@@ -91,7 +91,7 @@ STEPS = [
                       wm.right_walkway_cantilever(include_combined=True, include_grate=False))),
     (3, "3.3", "P3 Near Cantilevers",  "Cantilevers — near wall",           # [3.3] near-wall brackets go in before the ribbons/skid so the space is fully framed first
         lambda: wm.walkway_brackets(which="near")),
-    (3, "3.4", "P3 Ribbons + Filter Skid", "Under-grate ribbons (sump + brown suction) + pipe supports + pinhole filter skid (F-1..F-3 + P-04/SV-02/DV-02 + ACC-02) + skid-side plumbing",  # [3.4] the over-walkway plumbing ribbons + supports AND the pinhole-wall filter skid (mounts to the 3.1 backing) — recycle→IBC-3 + waste returns are in 1.4 (the IBC-3 cap end in 1.2); on-panel legs are P-04→DV-02, DV-02 recycle-feed→F1, ACC-02→BV-05
+    (3, "3.4", "P3 Ribbons + Filter Skid", "Under-grate ribbons (sump + brown suction) + pipe supports + pinhole filter skid (F-1..F-3 + P-04/SV-02/DV-02 + ACC-02) + skid-side plumbing",  # [3.4] the over-walkway plumbing ribbons + supports AND the pinhole-wall filter skid (mounts to the 3.1 backing) — recycle→IBC-3 + waste returns are in 1.4 (their IBC-3 tote side in 1.2); on-panel legs are P-04→DV-02, DV-02 recycle-feed→F1, ACC-02→BV-05
         lambda: _join(cp.plumbing(part="sump", sump_on_skid=True), pw.skid_plumbing(part="ribbon"), cp.ribbon_supports(),
                       pw.kit(part="skid", p02_on_corridor=True), pw.skid_row(), pw.skid_plumbing(part="skid"))),
     (3, "3.5", "P3 Pinhole Plumbing",  "Extend plumbing to the pinhole-wall panel",  # [3.5]

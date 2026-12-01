@@ -44,7 +44,7 @@ the Ware cyanotype's field baseline does against its calculated 19–38 min.*
 None of the affordable processes record red. The historic processes (cyanotype, gum, salt, Van Dyke) see only
 UV and blue: warm skin tones record darker than expected and green foliage goes near-black. Silver-gelatin
 paper and orthochromatic film add green, which gives skin more natural represenation; only panchromatic film covers
-the full visible spectrum (§13).
+the full visible spectrum (§2).
 
 ### 1.3 Recommendations
 
@@ -60,19 +60,32 @@ the full visible spectrum (§13).
 
 ## 2. Process Comparison
 
-| Process | Darkroom for processing | Home-made chemistry | Permanence | Development |
-|---|---|---|---|---|
-| **Cyanotype** | No | Yes | Excellent (archival) | Water wash only |
-| Gum bichromate | No | Yes | Good (pigment-dependent) | Water wash only |
-| Salt print | Yes (sensitizing + loading) | Yes | Moderate (gold toning for archival) | Printing-out; thiosulfate fix |
-| Van Dyke Brown | Yes (loading) | Yes | Good | Water + thiosulfate fix |
-| Ilford RC paper (rolls) | Yes — safelight (loading + development) | No — commercial | Excellent | Developer / stop / fixer |
-| Liquid Light | Yes (coating, loading, development) | Partly | Excellent | Developer / stop / fixer |
-| X-ray film | Yes | No | Excellent | Film developer + rapid fixer |
-| Sheet film | Yes | No | Excellent | B&W or C-41 / E-6 |
+| Process | Sees | Skin rendering | Darkroom / light | Home-made chemistry | Permanence | Development |
+|---|---|---|---|---|---|---|
+| **Cyanotype ★** | UV, short blue | Flat, dark | No darkroom; subdued light | Yes | Excellent (archival) | Water wash only |
+| Gum bichromate | UV, short blue | Flat; warm pigment helps | No darkroom; subdued light | Yes | Good (pigment-dependent) | Water wash only |
+| Salt print | UV, blue | Notably dark | Subdued light / red safelight | Yes | Moderate (gold toning for archival) | Printing-out; thiosulfate fix |
+| Van Dyke Brown | UV, blue | Flat; better mid-tones | Subdued light / red safelight | Yes | Good | Water + thiosulfate fix |
+| Ilford RC paper (rolls) | Blue, green | **Best short of film** | Red/amber safelight | No — commercial | Excellent | Developer / stop / fixer |
+| Liquid Light | UV, blue (little green) | Graphic, high contrast | Red/amber safelight | Partly | Excellent | Developer / stop / fixer |
+| X-ray film | Blue (+ green, ortho) | Pallid (blue); natural mid-tones (ortho) | Deep-red safelight | No | Excellent | Film developer + rapid fixer |
+| Sheet film (panchromatic) | Full visible | Full fidelity | Total darkness | No | Excellent | B&W or C-41 / E-6 |
 
 Per-print costs: cyanotype ~<!-- BEGIN costing:s73-pp-std -->$36<!-- END costing:s73-pp-std -->; the alternatives are costed over a 50-print run in
 [Process Comparison](process-comparison.md).
+
+### 2.1 Ranking for Outdoor Portraits
+
+Sunlight is broadband: a material that cannot see red renders warm skin, red objects and autumn foliage dark, and
+one that cannot see green compresses the mid-tones.
+
+**By tonal fidelity:** panchromatic film → Ilford RC paper ≈ orthochromatic X-ray film → Van Dyke Brown → salt
+print → Liquid Light → cyanotype → gum bichromate.
+
+**By operability at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> (shorter is more reliable):** orthochromatic X-ray film → blue-sensitive X-ray film →
+Liquid Light / Ilford RC → **cyanotype (Ware) ★** → Van Dyke Brown → salt print → Herschel cyanotype → gum
+bichromate. (The iron and printing-out processes' calculated times are lower bounds, so they sit below the
+measured cyanotype baseline.)
 
 ---
 
@@ -117,12 +130,32 @@ The Great Picture used at far larger scale. Pre-washed to remove sizing. Alterna
 (heavier, more stable), heavyweight watercolor paper (seams at this size), Japanese tissue on a backing (fine
 tonal range, fragile). Specification: [Chemistry Shopping List §4](chemistry-shopping-list.md).
 
-### 3.5 Constraints
+### 3.5 Spectral Response and Rendering
 
-- **UV only.** Cyanotype needs UV (300–400nm); direct sun supplies it. Its long-exposure, no-reciprocity
-  behavior makes it the **most compatible process** with this camera's exposure times.
-- **Color.** Prussian blue only; tannin toning gives warm olive-black.
-- **Wet handling.** Over-agitation in development can lift sensitizer from poorly prepared fabric.
+**Sees:** UV (300–400nm) and short blue (400–450nm); the iron sensitizer falls to near zero by 500nm.
+**Blind to:** green, yellow, orange, red. **Safelight:** yellow-green or red. **Speed:** ~ISO 2–4 (Ware),
+~1–2 (Herschel) — strongly UV-dependent: haze, low sun or high latitude lengthen the exposure. Direct sun
+supplies the UV, and the process's no-reciprocity response makes it the **most compatible process** with this
+camera's exposure times.
+
+| Subject | Rendered tone |
+|---|---|
+| Blue sky | **Very bright — prone to overexposure** |
+| White clouds | Bright; little separation from sky |
+| Green foliage | **Very dark — near black** |
+| Warm skin | Dark to mid-gray |
+| Red objects | **Black** |
+| Yellow / orange | Near-black |
+| Deep shadow | Black |
+
+**Portraits:** the warm content of skin does not register, so faces render flat and slightly mask-like — the look
+of Anna Atkins-era cyanotypes. Blue sky overexposes; overcast or open shade gives even UV across the face.
+**Contrast:** short scale — strong blues and clean whites, limited mid-tone separation. **Color:** Prussian blue
+only; tannin toning gives warm olive-black. **Wet handling:** over-agitation in development can lift sensitizer
+from poorly prepared fabric.
+
+**Source:** [Ware, M., *Cyanotype*](https://openlibrary.org/search?q=Ware+Cyanotype+Prussian+Blue), 1999, Ch. 3 (spectral sensitivity); ISO figures: Ware (1999) and
+[Renner, E., *Pinhole Photography*](https://openlibrary.org/search?q=Renner+Pinhole+Photography), 4th ed., 2009.
 
 ---
 
@@ -144,7 +177,18 @@ carcinogen ([Alternative Process](alternative-process.md) covers what using it w
 
 **Considerations:** low contrast — a strong image needs 4–8 registered coats, each dried, recoated and
 re-exposed; at 14 ft, registration between coats is an engineering problem. Speed ~ISO 0.25–0.5 (ammonium
-dichromate ~2–3× faster): 2.6–5.1 hr calculated at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> — not viable in-camera (§13.2).
+dichromate ~2–3× faster).
+
+
+**Speed and spectral response:** sees UV and short blue; blind to green and longer. At f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> the calculated
+exposure is 2.6–5.1 hr — longer once the light changes over a day. **Not viable in-camera at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->.** A pinhole for
+f/292 (~8mm, with a much larger blur) would bring ISO 0.5 to ~11 minutes calculated; gum suits contact printing
+from a negative made on a faster material.
+
+**Rendering:** the same UV/blue blindness as cyanotype, but the image color is the chosen pigment — a warm pigment
+restores warmth the exposure did not record. Low contrast per coat; 4–6 registered coats for a strong image.
+
+**Source (speed):** [Crawford (1979)](https://openlibrary.org/search?q=Crawford+Keepers+of+Light); [alternativephotography.com](https://www.alternativephotography.com).
 
 ---
 
@@ -168,6 +212,25 @@ loading are done in subdued light or under a red safelight.
 Yale University Press, 1992; [Reilly, J.M., *The Albumen and Salted Paper Book*](https://openlibrary.org/search?q=Reilly+Albumen+and+Salted+Paper),
 Light Impressions, 1980.
 
+
+**Speed and spectral response:** sees UV and blue to ~480nm (silver chloride's absorption edge); blind to green
+and longer. ~ISO 1–3 — slow because, printing out, it has no development to amplify the image: 26–77 min
+calculated at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->.
+
+| Subject | Rendered tone |
+|---|---|
+| Blue sky | Very bright |
+| Green foliage | Dark gray to near-black |
+| Warm skin | **Noticeably darker and flatter than expected** |
+| Red objects | Black |
+| Blue eyes | Light |
+| Dark brown hair | Black |
+
+**Portraits:** the "ghostly" 1840s look; subjects hold absolutely still for the better part of an hour.
+**Tone:** warm red-brown; gold toning shifts it to purple-black.
+
+**Source (speed, spectrum):** [Reilly (1980)](https://openlibrary.org/search?q=Reilly+Albumen+and+Salted+Paper), Ch. 2; [Renner (2009)](https://openlibrary.org/search?q=Renner+Pinhole+Photography).
+
 ---
 
 ## 6. Van Dyke Brown
@@ -184,6 +247,15 @@ running water 3–5 minutes, fixed in sodium thiosulfate 2–5 minutes, washed 2
 
 **Source:** [Crawford, W., *The Keepers of Light*](https://openlibrary.org/search?q=Crawford+Keepers+of+Light), 1979, pp. 133–141.
 
+
+**Speed and spectral response:** sees UV and blue (300–480nm), as salt print. ~ISO 2–6: 13–38 min calculated
+at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> — the fastest of the iron/silver UV processes.
+
+**Rendering:** the same spectral limits as salt print, but a longer tonal scale with more mid-tone separation —
+somewhat better for outdoor portraits. Warm red-brown image.
+
+**Source (speed):** [Crawford (1979)](https://openlibrary.org/search?q=Crawford+Keepers+of+Light), p. 135; [Photrio](https://www.photrio.com) practitioner tests.
+
 ---
 
 ## 7. Silver-Gelatin Paper — Ilford Multigrade RC Rolls
@@ -198,7 +270,25 @@ running water 3–5 minutes, fixed in sodium thiosulfate 2–5 minutes, washed 2
 | Base | Resin-coated (RC) — waterproof, dimensionally stable |
 | Contrast | Variable; ~Grade 2 unfiltered in-camera |
 
-**Source:** [Ilford photographic paper](https://www.ilfordphoto.com/photographic-paper).
+**Speed and spectral response:** a dual emulsion — one layer blue-sensitive (high contrast), one green-sensitive
+(low contrast); unfiltered in-camera they expose together at ~Grade 2. Sees blue (400–500nm) and green
+(500–565nm); blind to orange and red. ~ISO 6, the practitioner standard for in-camera use (development shifts it
+~±½ stop): ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min corrected (p = 0.85) at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->.
+
+| Subject | Rendered tone |
+|---|---|
+| Blue sky | **Bright — still prone to overexposure** |
+| Green foliage | **Mid to light gray — recorded naturally** |
+| Skin | **Better than UV-only processes; warm reds still absent** |
+| Red objects | Dark gray to near-black |
+| Brown hair | Dark, with some separation |
+
+**Portraits:** markedly better than the UV processes — green gives natural mid-tone modeling. Warm golden-hour
+light flattens, since red does not register. A sky in frame goes white over a <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min -->-minute exposure; a yellow or
+orange filter over the pinhole balances it at the cost of a longer exposure. Long tonal scale — the most
+photographic look short of film.
+
+**Source:** [Ilford photographic paper](https://www.ilfordphoto.com/photographic-paper); ISO: [Renner (2009)](https://openlibrary.org/search?q=Renner+Pinhole+Photography).
 
 **Coverage:** ⌈4,389 / 1,270⌉ = **4 strips** 2,094mm long, with **3 seams**. A 30.5 m roll yields
 ⌊30,500 / 2,094⌋ = 14 strips — **3 images per roll**.
@@ -226,7 +316,7 @@ fabric, concrete, glass.
 |---|---|
 | Coverage | ~1.5 sq ft per fl oz, single coat |
 | Contrast | ~Grade 3 |
-| ISO equivalent | ~6–12 |
+| ISO equivalent | ~6–12 (a sealed substrate reaches the upper end) |
 | Processing | Silver-gelatin developer / stop / fixer |
 
 **Source:** [Rockland Colloid product documentation](https://www.rockaloid.com/); [B&H Photo product page](https://www.bhphotovideo.com) (item ROLLE8).
@@ -238,6 +328,20 @@ reclaimed boards (strong texture), cement board (concrete texture). Porous surfa
 gesso); the emulsion is warmed to 40–50°C, applied under a red/amber safelight in two passes, gelled, and exposed within 24 hours.
 The image on wood or cement board is also an object — the substrate texture merges with the photograph.
 
+
+**Speed and spectral response:** sees UV and blue, little green — a simpler silver bromide/chloride emulsion
+without the dye sensitization that gives modern paper its green response. 18–41 min corrected at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->.
+
+| Subject | Liquid Light | Ilford Multigrade |
+|---|---|---|
+| Green foliage | Dark | Mid-gray |
+| Skin | Flatter, darker | More natural |
+| Blue sky | Very bright | Bright |
+| Red | Near-black | Dark gray |
+
+**Rendering:** graphic and high-contrast (~Grade 3), closer to the UV processes than to Multigrade; a compensating
+developer (Dektol 1:4 or Rodinal 1:50) pulls the contrast down.
+
 ---
 
 ## 9. X-Ray Film
@@ -247,21 +351,35 @@ The image on wood or cement board is also an object — the substrate texture me
 | Spec | Value |
 |---|---|
 | Sizes | 14" × 17" (356 × 432mm) standard medical; industrial film larger |
-| ISO equivalent | ~50–200 (blue-sensitive); ~200–800 (orthochromatic) |
+| ISO equivalent | ~50–200 (blue-sensitive; direct-exposure industrial ~25–100); ~200–800 (orthochromatic) |
 | Base | Polyester; dimensionally stable; blue-gray tint |
 | Emulsion | Double-sided silver halide |
 
-**Coverage:** tiling the active image with 14" × 17" sheets takes **~65 sheets**. **Exposure:** well under a
-minute for orthochromatic film (§1.1) — the operational advantage. **Limitation:** double-coated, delicate wet
+**Coverage:** tiling the active image with 14" × 17" sheets takes **~65 sheets**. **Limitation:** double-coated, delicate wet
 sheets, tiled under a deep-red safelight (check the film's data sheet — orthochromatic film sees green): viable but
 operationally complex. Processed in film developer (D-76, HC-110 or
 X-ray developer) and rapid fixer, in floor trays.
+
+
+**Speed and spectral response:** sees UV and blue (blue-sensitive type), plus green (orthochromatic type); blind
+to red. Not all X-ray film is alike: medical green-sensitive film (e.g. Fujifilm HR-T, Agfa Curix Ortho) is
+orthochromatic and fast; blue-sensitive and direct-exposure industrial film is slower. Corrected exposure at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->:
+40 sec–3 min (blue-sensitive), **8–40 sec (orthochromatic)** — exposures of seconds remove the subject-movement and
+vibration risk, the operational advantage.
+
+**Rendering:** double emulsion causes halation at bright edges; high contrast (gamma ~2.5–3.5) compresses
+highlights, so soft light suits portraits. Orthochromatic film renders mid-tones about as naturally as RC paper.
+
+**Source (speed):** [Renner (2009)](https://openlibrary.org/search?q=Renner+Pinhole+Photography) (X-ray film in pinhole cameras); [Photrio](https://www.photrio.com) practitioner threads.
+Product speeds vary — verify against the data sheet of the film bought.
 
 ---
 
 ## 10. Sheet Film
 
-Included for completeness; not a candidate for the full image. Tiling the active image:
+Panchromatic film sees the full visible spectrum — the only material here with full tonal fidelity — and needs
+total darkness. ~ISO 100–400: 18 sec–2 min corrected at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->. Included for completeness; not a candidate for
+the full image. Tiling the active image:
 
 | Format | Sheets |
 |---|---|
@@ -297,7 +415,7 @@ edges ([Film Clamp Mechanism](film-clamp-mechanism-report.md); [Operating Manual
 **Cyanotype is the selected process** because it is the only option that combines all of: no darkroom for
 processing (develops in water in the [processing tray](processing-tray-and-spray-bar.md)), no silver and no fixer,
 iron-only chemistry, archival permanence, no reciprocity failure — so its 30–45 minute exposure does not inflate —
-and the lowest per-print cost. Its price is a UV/blue-only rendering (§13.1).
+and the lowest per-print cost. Its price is a UV/blue-only rendering (§3.5).
 
 | Goal | Process | Reason |
 |---|---|---|
@@ -309,168 +427,7 @@ and the lowest per-print cost. Its price is a UV/blue-only rendering (§13.1).
 
 ---
 
-## 13. Spectral Response to Natural Light
-
-How each material renders a daylight scene — which wavelengths it sees, how sunlight becomes tone, and what that
-means for outdoor portraits. Sunlight is broadband; a material that cannot see red renders warm skin, red objects
-and autumn foliage dark, and one that cannot see green compresses the mid-tones.
-
-### 13.1 Cyanotype
-
-**Sees:** UV (300–400nm) and short blue (400–450nm). **Blind to:** green, yellow, orange, red.
-**Safelight:** yellow-green or red. **ISO:** ~1–2 (Herschel), ~2–4 (Ware).
-
-**Source:** [Ware, M., *Cyanotype*](https://openlibrary.org/search?q=Ware+Cyanotype+Prussian+Blue), 1999, Ch. 3 — the iron sensitizer absorbs in the UV and
-falls to near zero by 500nm. ISO figures: Ware (1999); [Renner, E., *Pinhole Photography*](https://openlibrary.org/search?q=Renner+Pinhole+Photography),
-4th ed., 2009. Cyanotype speed depends strongly on UV: haze, low sun or high latitude lengthen the exposure.
-
-| Subject | Rendered tone |
-|---|---|
-| Blue sky | **Very bright — prone to overexposure** |
-| White clouds | Bright; little separation from sky |
-| Green foliage | **Very dark — near black** |
-| Warm skin | Dark to mid-gray |
-| Red objects | **Black** |
-| Yellow / orange | Near-black |
-| Deep shadow | Black |
-
-**Portraits:** the warm content of skin does not register, so faces render flat and slightly mask-like — the
-look of Anna Atkins-era cyanotypes. Blue sky overexposes; overcast or open shade gives even UV across the face.
-**Contrast:** short scale — strong blues and clean whites, limited mid-tone separation.
-
-<!-- brochure:skip -->
-
-### 13.2 Gum Bichromate
-
-**Sees:** UV and short blue. **Blind to:** green and longer. **ISO:** ~0.25–0.5 (potassium), ~0.5–1 (ammonium
-dichromate).
-
-At f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> the calculated exposure is 2.6–5.1 hr — longer once the light changes over a
-day. **Not viable in-camera at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->.** A pinhole for f/292 (~8mm, with a much larger blur) would bring ISO 0.5 to
-~11 minutes calculated. Gum is better suited to contact printing from a negative made on a faster material.
-
-**Source:** [Crawford (1979)](https://openlibrary.org/search?q=Crawford+Keepers+of+Light); [alternativephotography.com](https://www.alternativephotography.com).
-
-**Rendering:** the same UV/blue blindness as cyanotype, but the image color is the chosen pigment — a warm
-pigment restores warmth that the exposure did not record. Low contrast per coat; 4–6 registered coats for a strong
-image.
-
-### 13.3 Salt Print
-
-**Sees:** UV and blue (to ~480nm). **Blind to:** green and longer. **ISO:** ~1–3 — slow because, printing out,
-it has no development to amplify the image. **Exposure:** 26–77 min calculated.
-
-**Source:** [Reilly (1980)](https://openlibrary.org/search?q=Reilly+Albumen+and+Salted+Paper), Ch. 2 — silver chloride's absorption edge is ~470–480nm;
-[Renner (2009)](https://openlibrary.org/search?q=Renner+Pinhole+Photography).
-
-| Subject | Rendered tone |
-|---|---|
-| Blue sky | Very bright |
-| Green foliage | Dark gray to near-black |
-| Warm skin | **Noticeably darker and flatter than expected** |
-| Red objects | Black |
-| Blue eyes | Light |
-| Dark brown hair | Black |
-
-**Portraits:** the "ghostly" 1840s look; subjects must hold absolutely still for the better part of an hour.
-**Tone:** warm red-brown; gold toning shifts it to purple-black and improves permanence.
-
-### 13.4 Van Dyke Brown
-
-**Sees:** UV and blue (300–480nm), as salt print. **ISO:** ~2–6. **Exposure:** 13–38 min calculated —
-the fastest of the iron/silver UV processes.
-
-**Source:** [Crawford (1979)](https://openlibrary.org/search?q=Crawford+Keepers+of+Light), p. 135 (mechanism); ISO from Crawford and
-[Photrio](https://www.photrio.com) practitioner tests.
-
-**Rendering:** the same spectral limits as salt print, but a longer tonal scale with more mid-tone separation —
-somewhat better for outdoor portraits. Warm red-brown image.
-
-### 13.5 Ilford Multigrade RC Paper
-
-**Sees:** blue (400–500nm) and green (500–565nm). **Blind to:** orange and red. **Safelight:** red/amber
-(Ilford 902). **ISO:** ~6. **Exposure:** ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min corrected (p = 0.85).
-
-**Source:** [Ilford Multigrade RC data](https://www.ilfordphoto.com/photographic-paper) — a dual emulsion: one blue-sensitive (high contrast), one
-green-sensitive (low contrast); unfiltered in-camera they expose together at ~Grade 2. ISO 6 is the practitioner
-standard for in-camera use ([Renner (2009)](https://openlibrary.org/search?q=Renner+Pinhole+Photography)); development changes it by ~±½ stop.
-
-| Subject | Rendered tone |
-|---|---|
-| Blue sky | **Bright — still prone to overexposure** |
-| Green foliage | **Mid to light gray — recorded naturally** |
-| Skin | **Better than UV-only processes; warm reds still absent** |
-| Red objects | Dark gray to near-black |
-| Brown hair | Dark, with some separation |
-
-**Portraits:** markedly better than the UV processes — green gives natural mid-tone modeling. Warm golden-hour
-light flattens, since red does not register. A sky in frame goes white over a <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min -->-minute exposure; a yellow or
-orange filter over the pinhole balances it at the cost of a longer exposure. **Contrast:** ~Grade 2, long scale —
-the most photographic look short of film.
-
-### 13.6 Liquid Light
-
-**Sees:** UV and blue; little green. **ISO:** ~6–12 (substrate-dependent — a sealed surface reaches the upper end).
-**Exposure:** 18–41 min corrected.
-
-**Source:** [Rockland Colloid](https://www.rockaloid.com/) — a simpler silver bromide/chloride emulsion without the dye sensitization that gives
-modern paper its green response.
-
-| Subject | Liquid Light | Ilford Multigrade |
-|---|---|---|
-| Green foliage | Dark | Mid-gray |
-| Skin | Flatter, darker | More natural |
-| Blue sky | Very bright | Bright |
-| Red | Near-black | Dark gray |
-
-**Rendering:** graphic and high-contrast (~Grade 3), closer to the UV processes than to Multigrade; a compensating
-developer (Dektol 1:4 or Rodinal 1:50) pulls the contrast down.
-
-### 13.7 X-Ray Film
-
-**Sees:** UV and blue (blue-sensitive type), plus green (orthochromatic type). **Blind to:** red. **Safelight:**
-deep red. **ISO:** ~50–200
-(blue-sensitive; direct-exposure industrial film ~25–100), ~200–800 (orthochromatic). **Exposure:** 40 sec–3 min
-(blue-sensitive), 8–40 sec (orthochromatic), corrected.
-
-**Source:** [Renner (2009)](https://openlibrary.org/search?q=Renner+Pinhole+Photography) (X-ray film in pinhole cameras); [Photrio](https://www.photrio.com)
-practitioner threads. Product speeds vary — verify against the data sheet of the film bought.
-
-Not all X-ray film is alike: medical green-sensitive film (e.g. Fujifilm HR-T, Agfa Curix Ortho) is
-orthochromatic and fast; blue-sensitive and direct-exposure industrial film is slower. **Rendering:** double
-emulsion causes halation at bright edges; high contrast (gamma ~2.5–3.5) compresses highlights, so soft light
-suits portraits. The speed outweighs both: exposures of seconds remove the subject-movement and vibration risk.
-
-<!-- brochure:endskip -->
-
-### 13.8 Summary
-
-| Process | ISO | Exposure at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | UV | Blue | Green | Red | Skin rendering |
-|---|---|---|---|---|---|---|---|
-| Gum bichromate | ~0.25–0.5 | 2.6–5.1 hr (calc.) | ✓ | ✓ short | ✗ | ✗ | Flat; warm pigment helps |
-| Cyanotype (Herschel) | ~1–2 | 38–77 min (calc.) | ✓ | ✓ short | ✗ | ✗ | Flat, dark |
-| **Cyanotype (Ware) ★** | **~2–4** | **~30–45 min** | ✓ | ✓ short | ✗ | ✗ | Flat, dark |
-| Salt print | ~1–3 | 26–77 min (calc.) | ✓ | ✓ | ✗ | ✗ | Notably dark |
-| Van Dyke Brown | ~2–6 | 13–38 min (calc.) | ✓ | ✓ | ✗ | ✗ | Flat; better mid-tones |
-| **Ilford Multigrade RC** | **~6** | **~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** | ✓ | ✓ | **✓** | ✗ | **Best short of film** |
-| Liquid Light | ~6–12 | 18–41 min | ✓ | ✓ | limited | ✗ | Graphic, high contrast |
-| X-ray film (blue) | ~50–200 | 40 sec–3 min | ✓ | ✓ | ✗ | ✗ | Flat, pallid |
-| X-ray film (ortho) | ~200–800 | 8–40 sec | ✓ | ✓ | ✓ | ✗ | Natural mid-tones |
-| Panchromatic film | ~100–400 | 18 sec–2 min | ✓ | ✓ | ✓ | ✓ | Full fidelity |
-
-### 13.9 Ranking for Outdoor Portraits
-
-**By tonal fidelity:** panchromatic film → Ilford RC paper ≈ orthochromatic X-ray film → Van Dyke Brown → salt
-print → Liquid Light → cyanotype → gum bichromate.
-
-**By operability at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> (shorter is more reliable):** orthochromatic X-ray film → blue-sensitive X-ray film →
-Liquid Light / Ilford RC → **cyanotype (Ware) ★** → Van Dyke Brown → salt print → Herschel cyanotype → gum
-bichromate. (The iron and printing-out processes' calculated times are lower bounds, so they sit below the
-measured cyanotype baseline.)
-
----
-
-## 14. Source References
+## 13. Source References
 
 | Source | Relevance |
 |---|---|

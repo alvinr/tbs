@@ -67,13 +67,6 @@ IBC_POINT_LABELS = [
     #    pile onto the near column ──
     (5284, 1824,  579, "WASTE IBC",                   1550,  -250,  250),
     (5284, 1824, 1589, "BLUE IBC #2\n(fresh water)",  1550,  -250,  400),
-    # ── Tray sump pickup + Blue spray-bar feed (container side, low front) ──
-    (4550,  155,   20, "SUMP PICKUP\n(tray drain)",   -650,  -900,  950),
-    (4649,   12,   40, "TO SPRAY BAR",               -1250,  -650, -150),
-    # ── Exterior bulkhead ports on the sealed end wall (X = C_LEN) ──
-    (5893, 1181, 2250, "X1 (fresh fill)",            1007, -400,  450),
-    (5893, 1181,  400, "X3 (Brown drain-out)",       1007, -500,  -50),
-    (5893, 1181,  200, "X4 (Waste drain-out)",       1007, -500, -100),
     # NB: the wet-end panel-equipment label anchors (P-01..P-05, F1-F3, ACC-01) were
     # removed with the corridor/pinhole-panel rewire (2026-07-01) — their old positions
     # no longer match cp.equipment()/pw.kit(). Re-anchor to the current part centers if
@@ -85,30 +78,35 @@ def ibc_labels():
     """Ruby that adds an in-model text callout (with leader) for each major part on
     the 'Labels' tag — instance-anchored at bounds top-centre + point-anchored."""
     rows = []
+    import generate_corridor_water_panel as cp
+    import generate_pinhole_water_panel as pw
     for name, text, dx, dy, dz in IBC_LABELS:
-        rows.append(
-            f'inst = entities.grep(Sketchup::ComponentInstance).find {{ |i| i.name == "{name}" }}\n'
-            f'if inst\n'
-            f'  bb = inst.bounds\n'
-            f'  anc = Geom::Point3d.new(bb.center.x, bb.center.y, bb.max.z)\n'
-            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
-            f'  txt.layer = model.layers["Labels"] rescue nil\n'
-            f'end')
-    for x, y, z, text, dx, dy, dz in IBC_POINT_LABELS:
+        rows.append(draw.ruby_component_label(name, text, dx, dy, dz))
+    # Tips on the parts themselves: the tray-sump strainer foot, the Blue trunk's hand-off end toward the spray
+    # bar, and the three end-wall ports (pw's tips, re-leadered out past the end wall for this view).
+    port_tip = {t.split("\n")[0]: (x, y, z) for x, y, z, t, *_ in pw.LABEL_POINTS if t.startswith(("X1", "X3", "X4"))}
+    point_labels = IBC_POINT_LABELS + [
+        (ov.PROC_TRAY_DRAIN_X, pw.SROW_YD, ov.PROC_TRAY_FLOOR_Z_LOW - ov.PROC_TRAY_SUMP_Z + 21,
+         "SUMP PICKUP\n(tray drain)", -650, -900, 950),
+        (cp.BLUE_TRUNK_HANDOFF_X, cp.GAP_CORR_Y, cp.BLUE_TRUNK_HANDOFF_Z, "TO SPRAY BAR", -1250, -650, -150),
+        (*port_tip["X1"], "X1 (fresh fill)", 1007, -400, 450),
+        (*port_tip["X3"], "X3 (Brown drain-out)", 1007, -500, -50),
+        (*port_tip["X4"], "X4 (Waste drain-out)", 1007, -500, -100),
+    ]
+    for x, y, z, text, dx, dy, dz in point_labels:
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
             f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'txt.layer = model.layers["Labels"] rescue nil')
     # Plumbing-panel callouts, single-sourced from pw.LABEL_POINTS (track the shared part/valve centers).
-    # End-wall ports (X1/X3/X4) are skipped — IBC_POINT_LABELS carries them.  The CORRIDOR cluster (pump
+    # End-wall ports (X1/X3/X4) are re-leadered above; the drain switches and 12V block aren't in this model.  The CORRIDOR cluster (pump
     # column at Yd1181 + corridor valves at Yd1077, stacked in Z) is RE-LEADERED for this view: each text is
     # pulled −X into the open aisle and the texts are min-spaced in Z per Yd-column so they fan out instead of
     # stacking (pw's −X leaders, tuned for the water view, overlapped here).  Pinhole-wall labels keep pw's.
-    import generate_pinhole_water_panel as pw
     from collections import defaultdict
     corridor, other = defaultdict(list), []
     for x, y, z, text, dx, dy, dz in pw.LABEL_POINTS:
-        if text.lstrip().startswith(("X1", "X3", "X4")):
+        if text.lstrip().startswith(("X1", "X3", "X4", "S-05", "S-03", "12V DIST")):
             continue
         if 4700 <= x <= 5300:
             corridor[round(y / 60) * 60].append((x, y, z, text))

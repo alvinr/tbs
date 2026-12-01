@@ -632,6 +632,54 @@ def leader_vec(dx, dy, dz):
     return f"{mm(dx * k)},{mm(dy * k)},{mm(dz * k)}"
 
 
+def ruby_component_label(name, text, dx, dy, dz):
+    """Ruby for a leader label on the top-level component instance `name`. The bbox top-centre is usually
+    empty space, so the tip drops onto the component's own first surface below it (passing through any other
+    component above), or failing that onto its nearest visible part box."""
+    return (
+        f'inst = entities.grep(Sketchup::ComponentInstance).find {{ |i| i.name == "{name}" }}\n'
+        f'if inst\n'
+        f'  bb = inst.bounds\n'
+        f'  cx = bb.center.x; cy = bb.center.y; mz = bb.max.z\n'
+        f'  anc = Geom::Point3d.new(cx, cy, mz)\n'
+        f'  # The bbox top-centre is usually empty space: cast straight down and land the tip on the\n'
+        f'  # first surface of THIS component, passing through any other component above it.\n'
+        f'  org = Geom::Point3d.new(cx, cy, mz + 1.mm)\n'
+        f'  snapped = false\n'
+        f'  8.times do\n'
+        f'    hit = model.raytest([org, Geom::Vector3d.new(0, 0, -1)])\n'
+        f'    break unless hit\n'
+        f'    if hit[1].include?(inst) then anc = hit[0]; snapped = true; break end\n'
+        f'    org = hit[0].offset(Geom::Vector3d.new(0, 0, -1.mm))\n'
+        f'  end\n'
+        f'  # Nothing of it straight below (a hollow stack/frame): land on the nearest visible part box.\n'
+        f'  unless snapped\n'
+        f'    best = nil\n'
+        f'    walk = lambda do |ents, tr|\n'
+        f'      ents.each do |e|\n'
+        f'        next unless (e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)) && e.visible?\n'
+        f'        t2 = tr * e.transformation\n'
+        f'        kids = e.definition.entities.select {{ |k| k.is_a?(Sketchup::Group) || k.is_a?(Sketchup::ComponentInstance) }}\n'
+        f'        if kids.empty?\n'
+        f'          next if e.name.to_s.downcase =~ /ghost|swing/\n'
+        f'          b = Geom::BoundingBox.new\n'
+        f'          (0..7).each {{ |c| b.add(e.definition.bounds.corner(c).transform(t2)) }}\n'
+        f'          q = Geom::Point3d.new([[anc.x, b.min.x].max, b.max.x].min, [[anc.y, b.min.y].max, b.max.y].min, [[anc.z, b.min.z].max, b.max.z].min)\n'
+        f'          d = q.distance(anc)\n'
+        f'          best = [d, q] if best.nil? || d < best[0]\n'
+        f'        else\n'
+        f'          walk.call(e.definition.entities, t2)\n'
+        f'        end\n'
+        f'      end\n'
+        f'    end\n'
+        f'    walk.call(inst.definition.entities, inst.transformation)\n'
+        f'    anc = best[1] if best\n'
+        f'  end\n'
+        f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({leader_vec(dx, dy, dz)}))\n'
+        f'  txt.layer = model.layers["Labels"] rescue nil\n'
+        f'end')
+
+
 def ruby_pipe_run(name, waypoints, r, color=None, alpha=None,
                   elbow_r=None, n=16, seg=8, mute=0.0):
     """Pipe run through axis-aligned `waypoints`: straight segments joined by a

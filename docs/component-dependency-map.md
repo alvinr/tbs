@@ -56,7 +56,7 @@ bamboo floor, corner castings, corner posts, structural corrugation ribs.*
 (§1.4 — Ø80 carrier, pinhole board or Copal lens board), which supersedes the retired standard Ø600
 interchangeable pinhole/lens plate.*
 
-*Reports: [Pinhole Report](pinhole-report.md) §3/§4/§5/§7 (wall frame, pinhole plate, lens plate, light sealing); [Optics Report](pinhole-optics-report.md) Part 3/11 (optimal-diameter formulas, as-built f-number).*
+*Reports: [Pinhole Report](pinhole-report.md) §3/§4/§5/§7 (wall frame, pinhole plate, lens plate, light sealing); [Optics Report](pinhole-optics-report.md) §5/§2 (optimal-diameter formulas, as-built f-number).*
 
 *Diagrams: floor plan (FP), line of sight (LOS), assembly overview (AO), assembly fabrication (AF), film plane mechanism (FPM), pinhole disc holder (PDH), plate drawing (PD), schematic (SC).*
 

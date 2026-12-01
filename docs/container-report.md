@@ -145,7 +145,7 @@ that chose it.
 | Optimal pinhole | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | 4.87mm | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm |
 | F-number | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | f/2467 | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> |
 | Horizontal FOV | 103° | 103°–138° | 11° | 103° |
-| RC paper exp. (Schwarzschild-corrected) | **~43 min** | **~43 min** | ~4 hr 52 min | **~43 min** |
+| RC paper exp. (Schwarzschild-corrected) | **~41 min** | **~41 min** | ~4 hr 45 min | **~41 min** |
 | Cyanotype on muslin exp. (Ware New Cyanotype, no correction) | **~30–45 min** | **~30–45 min** | ~2.5–4 hr | **~30–45 min** |
 | Transport permit | None | None | None | None (2 loads) |
 | Purchase price range | $1,800–$3,800 | $2,200–$5,700 | $2,200–$5,700 | $3,600–$7,600 |
@@ -185,7 +185,7 @@ that chose it.
 | TBS-001 active image | <!-- BEGIN fact:film_plane_width_ftin -->14'5"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'10"<!-- END fact:film_plane_height_ftin --> (<!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm) | Inset by the end zones (§5) |
 | Focal length | 7 ft 8 in = **<!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm** | Interior width less the 24.5mm pinhole inset |
 | Rayleigh optimal pinhole | **<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm** | d = 1.9 × √(2338 × 0.00055) |
-| Petzval optimal pinhole | 1.77mm | d = 1.56 × √(2338 × 0.00055) |
+| Quadrature-minimum pinhole | 1.77mm | d = 1.56 × √(2338 × 0.00055) |
 | Design pinhole range | **1.8–2.2mm** | Sweet spot |
 | F-number (at <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm) | **f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->** | f/d |
 | Horizontal field of view (full wall) | **103°** | 2 × arctan(19.3 / (2 × 7.67)) |
@@ -197,8 +197,8 @@ that chose it.
 
 | Medium | ISO equiv. | Calculated | Corrected (p=0.85) |
 |--------|-----------|-----------|-------------------|
-| ISO 100 film | 100 | **46 sec** | ~69 sec |
-| Silver gelatin RC paper | ~6 | **12.8 min** | **~43 min** |
+| ISO 100 film | 100 | **46 sec** | ~1 min 31 sec |
+| Silver gelatin RC paper | ~6 | **12.8 min** | **~41 min** |
 | Cyanotype on muslin (Ware New Cyanotype) — **selected process** | ~2–4 | **~30–45 min** | no reciprocity failure (iron process) |
 
 > Reciprocity corrections for film and silver-gelatin paper per Schwarzschild law, p = 0.85; actual correction must be verified empirically with the specific lot used. **Cyanotype — the selected TBS-001 process — is iron-based and exhibits no Schwarzschild reciprocity failure, so its ~30–45 min baseline (Mike Ware New Cyanotype on muslin, f/1087, full sun) needs no correction** (see [Pinhole Optics Report](pinhole-optics-report.md)). Sources: Stroebel et al., *Basic Photographic Materials and Processes*, 3rd ed., Focal Press, 2009; Schwarzschild, K., *The Astrophysical Journal*, Vol. 11, 1900.
@@ -278,8 +278,8 @@ This is Orientation A: pinhole on one short end, image on the opposite short end
 | Rayleigh optimal pinhole | **4.87mm** |
 | F-number | **f/2467** |
 | Horizontal FOV | **11°** (narrow, telephoto) |
-| Calculated paper exposure (bright sun) | **1 hr 8 min** |
-| Corrected paper exposure (p=0.85) | **~4 hr 52 min** |
+| Calculated paper exposure (bright sun) | **1 hr 6 min** |
+| Corrected paper exposure (p=0.85) | **~4 hr 45 min** |
 | Cyanotype exposure (Ware New Cyanotype, no correction) | **~2.5–4 hr** |
 
 **Verdict:** at f/2467 a corrected paper exposure runs ~5 hours, and a cyanotype ~2.5–4 hours (scaled from the f/1087 baseline). That is not practical in a single outdoor session. It becomes viable with digital capture (CMOS sensor, which has no reciprocity failure) or with very fast emulsions. Noted here for completeness.

@@ -185,8 +185,8 @@ exposure is 2.6–5.1 hr — longer once the light changes over a day. **Not via
 f/292 (~8mm, with a much larger blur) would bring ISO 0.5 to ~11 minutes calculated; gum suits contact printing
 from a negative made on a faster material.
 
-**Rendering:** the same UV/blue blindness as cyanotype, but the image color is the chosen pigment — a warm pigment
-restores warmth the exposure did not record. Low contrast per coat; 4–6 registered coats for a strong image.
+**Rendering:** blue sky bright, foliage dark, warm skin flat — but the image color is the chosen pigment, so a warm
+pigment restores warmth the exposure did not record. Low contrast per coat; 4–6 registered coats for a strong image.
 
 **Source (speed):** [Crawford (1979)](https://openlibrary.org/search?q=Crawford+Keepers+of+Light); [alternativephotography.com](https://www.alternativephotography.com).
 
@@ -248,11 +248,11 @@ running water 3–5 minutes, fixed in sodium thiosulfate 2–5 minutes, washed 2
 **Source:** [Crawford, W., *The Keepers of Light*](https://openlibrary.org/search?q=Crawford+Keepers+of+Light), 1979, pp. 133–141.
 
 
-**Speed and spectral response:** sees UV and blue (300–480nm), as salt print. ~ISO 2–6: 13–38 min calculated
+**Speed and spectral response:** sees UV and blue (300–480nm); blind to green and longer. ~ISO 2–6: 13–38 min calculated
 at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> — the fastest of the iron/silver UV processes.
 
-**Rendering:** the same spectral limits as salt print, but a longer tonal scale with more mid-tone separation —
-somewhat better for outdoor portraits. Warm red-brown image.
+**Rendering:** blue sky bright, foliage dark, warm skin darker and flatter than it looks, red black — with a long
+tonal scale and good mid-tone separation, which helps outdoor portraits. Warm red-brown image.
 
 **Source (speed):** [Crawford (1979)](https://openlibrary.org/search?q=Crawford+Keepers+of+Light), p. 135; [Photrio](https://www.photrio.com) practitioner tests.
 
@@ -279,11 +279,11 @@ somewhat better for outdoor portraits. Warm red-brown image.
 |---|---|
 | Blue sky | **Bright — still prone to overexposure** |
 | Green foliage | **Mid to light gray — recorded naturally** |
-| Skin | **Better than UV-only processes; warm reds still absent** |
+| Skin | **Natural mid-tone modeling; warm reds absent** |
 | Red objects | Dark gray to near-black |
 | Brown hair | Dark, with some separation |
 
-**Portraits:** markedly better than the UV processes — green gives natural mid-tone modeling. Warm golden-hour
+**Portraits:** green sensitivity gives natural mid-tone modeling on faces. Warm golden-hour
 light flattens, since red does not register. A sky in frame goes white over a <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min -->-minute exposure; a yellow or
 orange filter over the pinhole balances it at the cost of a longer exposure. Long tonal scale — the most
 photographic look short of film.
@@ -332,15 +332,14 @@ The image on wood or cement board is also an object — the substrate texture me
 **Speed and spectral response:** sees UV and blue, little green — a simpler silver bromide/chloride emulsion
 without the dye sensitization that gives modern paper its green response. 18–41 min corrected at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->.
 
-| Subject | Liquid Light | Ilford Multigrade |
-|---|---|---|
-| Green foliage | Dark | Mid-gray |
-| Skin | Flatter, darker | More natural |
-| Blue sky | Very bright | Bright |
-| Red | Near-black | Dark gray |
+| Subject | Rendered tone |
+|---|---|
+| Blue sky | Very bright |
+| Green foliage | Dark |
+| Skin | Flat, darker than it looks |
+| Red | Near-black |
 
-**Rendering:** graphic and high-contrast (~Grade 3), closer to the UV processes than to Multigrade; a compensating
-developer (Dektol 1:4 or Rodinal 1:50) pulls the contrast down.
+**Rendering:** graphic and high-contrast (~Grade 3); a compensating developer (Dektol 1:4 or Rodinal 1:50) pulls the contrast down.
 
 ---
 
@@ -368,7 +367,7 @@ orthochromatic and fast; blue-sensitive and direct-exposure industrial film is s
 vibration risk, the operational advantage.
 
 **Rendering:** double emulsion causes halation at bright edges; high contrast (gamma ~2.5–3.5) compresses
-highlights, so soft light suits portraits. Orthochromatic film renders mid-tones about as naturally as RC paper.
+highlights, so soft light suits portraits. Orthochromatic film's green sensitivity gives natural mid-tones.
 
 **Source (speed):** [Renner (2009)](https://openlibrary.org/search?q=Renner+Pinhole+Photography) (X-ray film in pinhole cameras); [Photrio](https://www.photrio.com) practitioner threads.
 Product speeds vary — verify against the data sheet of the film bought.

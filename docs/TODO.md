@@ -9,6 +9,11 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ---
 
+## 🔍 Pinhole resolution — two models disagree (2026-12-01)
+- [ ] Pinhole Optics §2/§9 gives TBS-001 0.69 lp/mm (the lens Airy formula d / 2.44λf — ignores the geometric blur) → "sharp to the eye from 2.5 m". Container Optics §3–5 uses the blur circle (≥ d = 2.15mm, ~2.6mm with diffraction) → a viewer within ~7.4 m always resolves the blur. Settle the pinhole's true resolution from Young (1971) and reconcile both reports (and the §9.3 adequacy table).
+
+---
+
 ## 🌀 Ventilation fans → Orion OD172SAP-12HB (2026-11-30)
 The energy model, parts list (Digi-Key), ventilation + electrical reports and diagrams now carry the Orion OD172SAP-12HB (12V DC, 1.9 A / 22.8 W, 230 CFM, 2-lead, no speed control).
 - [x] Datasheet confirmed (eng-specs/OD172SAP.pdf, 2026-11-30): 23.0 W input, 1.90 A, 230 CFM, 0.77in H₂O, 172 × 150 × 51mm, 8× Ø4.3 holes, venturi Ø144.5, 1.8 lb. `FAN_DRAW_W` = 23.0 W. Price still the Digi-Key search figure — confirm at order.

@@ -244,7 +244,7 @@ The pinhole's <!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft
 muslin. A lens projects a cone that lands as one circle about 479mm across (Nikkor-T\*ED 1200mm at 3.4 m, §7.1).
 That fits on **a single standard sheet**, so the materials ruled out for the full plane on cost, seams and handling
 come back into play — from silver-gelatin RC paper through X-ray film to sheet film. Their specifications, spectral
-response and costs are in [Photosensitive Plane Options](photosensitive-plane-options.md).
+response are in [Photosensitive Plane Options](photosensitive-plane-options.md); their costs in [Process Comparison](process-comparison.md).
 
 ### 8.1 Cut-Sheet Sizes Against the Image Circle
 
@@ -263,7 +263,7 @@ X-ray film is sold in its own cut-sheet sizes.
 **11 × 14 in** is the largest standard size wholly inside the circle, in either RC paper or sheet film. Larger
 sheets record a round image with blank corners, which can itself be the composition. The sheet is held at the
 center of the film plane, on the optical axis. Sizes and sources: [Photosensitive Plane Options
-§5, §7, §8](photosensitive-plane-options.md); [Ilford photographic paper](https://www.ilfordphoto.com/photographic-paper).
+§7, §9, §10](photosensitive-plane-options.md); [Ilford photographic paper](https://www.ilfordphoto.com/photographic-paper).
 
 ### 8.2 Exposure at the Lens Aperture
 
@@ -273,10 +273,10 @@ materials beyond 1 second. Speeds are the materials report's figures.
 | Material | ISO | f/18 (working f/28) | f/64 (working f/99) |
 |---|---|---|---|
 | Cyanotype on muslin (the TBS-001 process) | ~2–4 | 1.2–1.8 sec | 15–22 sec |
-| Silver-gelatin RC paper (Ilford Multigrade RC) ([Photosensitive Plane Options §5](photosensitive-plane-options.md)) | ~6 | 0.5 sec | 8.8 sec |
-| Blue-sensitive X-ray film ([Photosensitive Plane Options §7](photosensitive-plane-options.md)) | ~100 | 1/33 sec | 1/3 sec |
-| Orthochromatic X-ray film ([Photosensitive Plane Options §7](photosensitive-plane-options.md)) | ~400 | 1/132 sec | 1/10 sec |
-| Sheet film (e.g. Ilford HP5 Plus, ISO 400) ([Photosensitive Plane Options §8](photosensitive-plane-options.md)) | ~400 | 1/132 sec | 1/10 sec |
+| Silver-gelatin RC paper (Ilford Multigrade RC) ([Photosensitive Plane Options §7](photosensitive-plane-options.md)) | ~6 | 0.5 sec | 8.8 sec |
+| Blue-sensitive X-ray film ([Photosensitive Plane Options §9](photosensitive-plane-options.md)) | ~100 | 1/33 sec | 1/3 sec |
+| Orthochromatic X-ray film ([Photosensitive Plane Options §9](photosensitive-plane-options.md)) | ~400 | 1/132 sec | 1/10 sec |
+| Sheet film (e.g. Ilford HP5 Plus, ISO 400) ([Photosensitive Plane Options §10](photosensitive-plane-options.md)) | ~400 | 1/132 sec | 1/10 sec |
 
 Every one of them is a hand-holdable or shutter-timed exposure — the faster materials need the Copal shutter even
 at f/64.
@@ -412,22 +412,6 @@ glowing; a quick test of the look.
 
 **Finest detail in the smallest area: a 150mm apochromatic telescope objective at 1,200–1,500mm** ($800–$2,000),
 on a custom flange plate.
-
-### 13.3 The Trade-Off
-
-| | Pinhole | Lens |
-|---|---|---|
-| Image area | ~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft (active) | 0.4–3% of it, as a central circle or square |
-| Subject holds still for | ~30–45 min | ~1–30 seconds (f/18–f/64) |
-| Geometry | Perfect perspective, deep focus | Sharp zone, controllable depth |
-| Background | Soft but rendered | Sharp at small apertures, or thrown out of focus |
-| Character | Documentary, impressionistic | Conventional photographic |
-| Materials | Cyanotype on muslin (mural scale) | Cyanotype, RC paper, X-ray film or sheet film — one sheet (§8) |
-| Cost to try | Built | $30 (Fresnel) to $1,500 (Nikkor) |
-
-The pinhole gives the whole image, slowly; a lens gives a sharp central circle, quickly. The
-[Pinhole Disc Holder](pinhole-disc-holder-report.md) carrier already switches between them in about 30 seconds,
-so the camera is built as a pinhole camera with every lens option left open.
 
 ---
 

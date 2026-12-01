@@ -40,7 +40,14 @@ DOD             = 1.0   # LiFePO4: 100% depth of discharge usable
 # ── Solar array ───────────────────────────────────────────────────────────────
 
 SOLAR_W         = 600   # 3× 200W panels
-PEAK_SUN_HOURS  = 5.5   # Palm Springs annual average
+# Yield from NLR (ex-NREL) PVWatts v8 for THIS array — 0.6 kW, fixed 30° tilt, due south, standard module, 14% system
+# losses (heat, soiling, wiring, mismatch) + 96% conversion — on NSRDB PSM V3 tmy-2020 weather (station 81645, Palm
+# Springs, CA). Queried 2026-11-30 at developer.nlr.gov/api/pvwatts/v8. Annual output + the monthly plane-of-array sun.
+PVWATTS_AC_KWH_YEAR = 1082.37
+PVWATTS_POA_MONTHLY = (5.381, 5.767, 6.812, 7.305, 7.525, 7.547, 7.052, 7.201, 7.082, 6.920, 5.542, 5.024)  # kWh/m²/day
+PVWATTS_POA_ANNUAL  = 6.597
+SOLAR_WH_DAY     = PVWATTS_AC_KWH_YEAR * 1000 / 365                                  # annual-average day
+SOLAR_WH_DAY_MIN = SOLAR_WH_DAY * min(PVWATTS_POA_MONTHLY) / PVWATTS_POA_ANNUAL     # worst month (December), scaled
 
 # ── Phase durations (minutes) ─────────────────────────────────────────────────
 # From operating-manual.md phase table and step-level timings.
@@ -205,7 +212,7 @@ def compute():
 
     battery_wh = BATTERY_AH * BATTERY_V * DOD
     sessions_per_charge = battery_wh / total_wh
-    solar_wh_day = SOLAR_W * PEAK_SUN_HOURS
+    solar_wh_day = SOLAR_WH_DAY
 
     summary = {
         "total_continuous_min": total_min,
@@ -268,7 +275,7 @@ def compute_autonomy(battery_ah, prints_per_day=PRINTS_PER_DAY):
     """Disconnected (no AC charge) endurance: power vs clean-water limited."""
     daily = compute_daily(prints_per_day)["daily_wh"]
     battery_wh = battery_ah * BATTERY_V * DOD
-    solar = SOLAR_W * PEAK_SUN_HOURS
+    solar = SOLAR_WH_DAY
     prints_water = BLUE_SUPPLY_L / BLUE_PER_PRINT_L
     return {
         "battery_ah": battery_ah, "battery_wh": battery_wh,
@@ -349,7 +356,7 @@ def print_report():
     print(f"|-----------|-------|")
     print(f"| Battery capacity | {BATTERY_AH} Ah × {BATTERY_V}V = {s['battery_wh']:.0f} Wh |")
     print(f"| Sessions per full charge | {s['sessions_per_charge']:.1f} |")
-    print(f"| Solar generation | {SOLAR_W}W × {PEAK_SUN_HOURS}h = {s['solar_wh_day']:.0f} Wh/day |")
+    print(f"| Solar generation | {SOLAR_W}W PVWatts = {s['solar_wh_day']:.0f} Wh/day (worst month {SOLAR_WH_DAY_MIN:.0f}) |")
     print(f"| Solar sessions/day | {s['recharge_prints_day']:.1f} |")
 
 
@@ -388,8 +395,8 @@ def generate_markdown():
                  f" = {s['battery_wh']:.0f} Wh (LiFePO4, 100% DoD)"
                  f" → **{s['sessions_per_charge']:.1f} full sessions per charge**.")
 
-    lines.append(f"\n**Solar recharge:** {SOLAR_W}W array × {PEAK_SUN_HOURS} peak sun hours"
-                 f" (Palm Springs) = {s['solar_wh_day']:.0f} Wh/day"
+    lines.append(f"\n**Solar recharge:** {SOLAR_W}W array, PVWatts (Palm Springs, 30° tilt, 14% losses)"
+                 f" = {s['solar_wh_day']:.0f} Wh/day average, {SOLAR_WH_DAY_MIN:.0f} Wh/day in December"
                  f" → supports {s['recharge_prints_day']:.1f} sessions/day from solar alone.")
 
     return "\n".join(lines)
@@ -455,6 +462,10 @@ def _energy_values() -> dict:
         "solar-net-2":        c(s["solar_wh_day"] - d2["daily_wh"]),
         "solar-net-3":        c(a1["solar_net_wh"]),
         "solar-net-4":        c(s["solar_wh_day"] - d4["daily_wh"]),
+        "solar-wh-day-min":   c(SOLAR_WH_DAY_MIN),
+        "solar-net-min-2":    c(SOLAR_WH_DAY_MIN - d2["daily_wh"]),
+        "solar-net-min-3":    c(SOLAR_WH_DAY_MIN - d3["daily_wh"]),
+        "solar-net-min-4":    c(SOLAR_WH_DAY_MIN - d4["daily_wh"]),
         "reserve-1pack-day":  f1(a1["battery_only_days"]),
         "reserve-2pack-day":  f1(a2["battery_only_days"]),
     }

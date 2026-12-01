@@ -284,7 +284,7 @@ def draw_sheet1():
         ("Battery capacity",    f"100Ah × 12V = {ev['battery-wh-1pack']}Wh  (standard, 1 pack; +2nd → {ev['battery-wh-2pack']}Wh)"),
         ("Energy per session",  f"{ev['wh-session']} Wh  — continuous fans/cooler + pumps"),
         ("Sessions per charge", f"{ev['sessions-1pack']} standard  ({ev['sessions-2pack']} with the 2nd pack)"),
-        ("Solar yield",         f"{_eb.SOLAR_W}W × {_eb.PEAK_SUN_HOURS}h = {ev['solar-wh-day']} Wh/day  (Palm Springs)"),
+        ("Solar yield",         f"{_eb.SOLAR_W}W: {ev['solar-wh-day']} Wh/day avg, {ev['solar-wh-day-min']} Dec  (PVWatts)"),
         ("Solar sessions/day",  f"{ev['solar-sessions-day']} prints/day from solar alone"),
         ("Shore recharge",      "~7h standard  (~14h with the 2nd pack)"),
         ("Peak load",           f"{ev['peak-w']}W peak  (all circuits on, not simultaneous)"),

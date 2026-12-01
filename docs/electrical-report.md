@@ -53,9 +53,9 @@ The whole 12V DC system as a traditional symbol-based electrical schematic — e
 
 - **Per session:** ~<!-- BEGIN energy:wh-session -->842<!-- END energy:wh-session --> Wh (0.87 kWh), dominated by the continuous fans + evaporative cooler (the tray drain now runs through the wash — see §7.3).
 - **Battery:** 1 × 100 Ah LiFePO4 = <!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh usable (standard build); busbar provisioned for a 2nd parallel pack (→ 200 Ah, no rewiring).
-- **Solar:** 600 W array ≈ <!-- BEGIN energy:solar-wh-day -->3,300<!-- END energy:solar-wh-day --> Wh/day (Palm Springs) — **solar-positive** at the 3-print design duty.
+- **Solar:** 600 W array ≈ <!-- BEGIN energy:solar-wh-day -->2,965<!-- END energy:solar-wh-day --> Wh/day on an average Palm Springs day, ~<!-- BEGIN energy:solar-wh-day-min -->2,258<!-- END energy:solar-wh-day-min --> Wh/day in December (NLR [PVWatts v8](https://developer.nlr.gov/api/pvwatts/v8.json?api_key=DEMO_KEY&lat=33.83&lon=-116.55&system_capacity=0.6&azimuth=180&tilt=30&array_type=0&module_type=0&losses=14)) — **solar-positive** at the 3-print design duty, about break-even in December.
 
-**Sizing outcome:** a disconnected deployment is **clean-water limited, not power limited** (the fresh Blue supply caps it at ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints ≈ 4.7 days), so **one pack runs it indefinitely on sun**. The 2nd pack is an optional cloudy-day resilience upgrade, not an endurance requirement — see §5.2.
+**Sizing outcome:** a disconnected deployment is **clean-water limited, not power limited** (the fresh Blue supply caps it at ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints ≈ 5 days), so **one pack sustains 3 prints a day on sun**. The 2nd pack is an optional cloudy-day resilience upgrade, not an endurance requirement — see §5.2.
 
 ## 4. Solar Array
 
@@ -400,3 +400,4 @@ The system is built for inspection rather than routine intervention: every conne
 6. [Hinged Panel Report](hinged-panel-report.md) — Panel construction, pivot, latch, and swing-mechanism specification.
 7. [Water System Report](water-system-report.md) — Pump circuits and water system electrical integration.
 8. [Equipment Layout Report](equipment-layout-report.md) — Component positions and shadow-free zone verification.
+9. NLR (formerly NREL) [PVWatts v8](https://developer.nlr.gov/api/pvwatts/v8.json?api_key=DEMO_KEY&lat=33.83&lon=-116.55&system_capacity=0.6&azimuth=180&tilt=30&array_type=0&module_type=0&losses=14) — solar yield of the 600 W array (30° tilt, south, 14% losses) on NSRDB PSM V3 typical-year weather for Palm Springs.

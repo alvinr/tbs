@@ -456,7 +456,7 @@ def tap01_supply():
     p.append(cp.ball_valve("BV-04 (chem tap isolation)", ov.TAP_X, yd, BV04_Z, "z"))
     # WALL-STANDOFF P-clips — the blue supply trunk + the TAP-01/BV-05 risers run below the ply panel
     # (Z<920) along the BARE pinhole wall at Yd69; they clamp to the wall (Yd0) on ~55mm standoff blocks.
-    for tx in (1500, 2100, 2700, 3300, 3900, 4400):          # Blue Supply Trunk (horizontal, Z=fz): band ⊥ the pipe, ~600mm
+    for tx in TRUNK_CLIP_XS:                                  # Blue Supply Trunk (horizontal, Z=fz): band ⊥ the pipe
         p.append(wall_clip(tx, int(fz), yd, False, pr))
     for tz in (250, 550, 850, 1150):                         # TAP-01 riser (vertical, X=TAP_X): thin-Z band, ~300mm
         p.append(wall_clip(ov.TAP_X, tz, yd, True, tr))
@@ -515,6 +515,12 @@ DROP_YD = SKID_CLIP_YD + 2 * cp.RP + 1.5     # 69 — the three corridor drops (
 # ── Panel reorg (2026-08-04): declutter the skid so the lane-1 brown rises up the wall and runs the panel
 #    bottom to ACC-02 (like lanes 3 & 4).  Component X/Z decoupled from the shared filter/pump constants. ──
 PANEL_X0, PANEL_X1, PANEL_Z0 = ov.PWP_PANEL_X0, ov.PWP_PANEL_X1, ov.PWP_PANEL_Z0   # 18mm-ply extents (single-sourced)
+
+
+# Blue-trunk wall clips sit midway between the near-walkway cantilever stations (one per rib bay), so no clip
+# block lands on a cantilever wall plate.
+_CANT_X0 = ov.WALKWAY_LEFT_X + ov.WALKWAY_W                     # stations at _CANT_X0 + RIB/2 + k*RIB
+TRUNK_CLIP_XS = tuple(x for x in (_CANT_X0 + k * ov.CONTAINER_RIB_SPACING for k in range(12)) if ov.TAP_X + 40 <= x <= cp.BLUE_TRUNK_LANE_X - 90)   # off the end elbows
 
 
 def wall_clip(x, z, pipe_y, vertical, rp):

@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **Blue-trunk wall clips clear the near-walkway cantilevers.** Two of the trunk's wall-standoff clips sat on the Near 4 / Near 5 cantilever wall plates; the clips now sit midway between cantilever stations, one per rib bay (7, was 6).
 - **Thin clip shims → nylon washers.** The 1.2–3.2mm ply shims under 32 pipe clips (corridor side boards, spine far face) were too thin to cut; each clip tab now sits on 1 or 2 McMaster 90295A218 nylon washers (41, 2× 25-pack, +$12).
 - **BV-01 and BV-03 stand off the near board.** The P-01 suction now steps off the board below BV-01 instead of above it, and the P-02 riser jogs off the board just around BV-03 (4 more ½in elbows; each valve body bears on a ply riser block off the board), so both valves sit 69mm proud of the board (two ½in elbows back to back) instead of tucked behind the other pipes; their board windows are gone. BV-14 / BV-15 windows re-sized to the ½in valve.
 - **BV-06 drawn on the water schematic.** The spray-bar on/off valve (BV-06) was in the 3D model, the plumbing report and the BOM but missing from water-system-sheet1; it now sits on the 3W-BV-05 selector output, ahead of the spray bar.

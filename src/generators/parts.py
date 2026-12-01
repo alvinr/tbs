@@ -232,7 +232,7 @@ PARTS: list[Part] = [
          panel="Corridor"),
     Part("pipe-support-clips", "Cushioned loop clamp, 7/8in ID (1/2in pipe), 304 SS / EPDM — 25-pack", "fasteners-hardware",
          "water", 4, "25-pack", 15.54, 15.54, "McMaster-Carr", part_no="3225T27", url="https://www.mcmaster.com/3225T27/",
-         spec="Every clip on a 1/2in line (97, 3D model 2026-11-30, all-1/2in): pump risers/runs on the corridor side boards, the spine, the skid panel, the corridor-drop risers and the 1/2in HDPE fresh trunk; each on a ply-offcut standoff block. McMaster 3225T27: 304 stainless loop clamp, EPDM cushion, 7/8in ID (for 1/2in pipe), 1/2in wide, 17/64in mounting hole, outdoor-rated, -40 to 210°F. 3× 25-pack = 75 (2 spare). McMaster $15.54/25 (2026-11-30).",
+         spec="Every clip on a 1/2in line (98, 3D model 2026-11-30, all-1/2in; Blue-trunk wall clips one per cantilever rib bay): pump risers/runs on the corridor side boards, the spine, the skid panel, the corridor-drop risers and the 1/2in HDPE fresh trunk; each on a ply-offcut standoff block. McMaster 3225T27: 304 stainless loop clamp, EPDM cushion, 7/8in ID (for 1/2in pipe), 1/2in wide, 17/64in mounting hole, outdoor-rated, -40 to 210°F. 3× 25-pack = 75 (2 spare). McMaster $15.54/25 (2026-11-30).",
          panel="Corridor"),
     Part("clip-spacer-washer", "Nylon flat washer, 1/4in screw, 0.375in OD — loop-clamp tab spacer (McMaster 90295A218) — 25-pack", "fasteners-hardware",
          "water", 2, "25-pack", 5.88, 5.88, "McMaster-Carr", part_no="90295A218", url="https://www.mcmaster.com/90295A218/",

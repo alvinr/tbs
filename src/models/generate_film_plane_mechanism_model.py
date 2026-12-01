@@ -398,18 +398,34 @@ def labels():
         L.append(f'''
 tt = entities.add_text("{s}", Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)}), Geom::Vector3d.new({draw.leader_vec(vx, vy, vz)}))
 tt.layer = model.layers["Labels"] rescue nil''')
+
+    def txt_on(s, part, vx, vy, vz):
+        """Tip at the bounds centre of the static group named `part` (tracks the part wherever it moves)."""
+        L.append(f'''
+_g = nil
+_find = lambda {{ |ents, tr| ents.each {{ |e|
+  next unless e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)
+  t2 = tr * e.transformation
+  if e.name == "{part}" then _g = [e, t2]; break end
+  _find.call(e.definition.entities, t2); break if _g }} }}
+_find.call(entities, Geom::Transformation.new)
+if _g
+  _b = Geom::BoundingBox.new; (0..7).each {{ |c| _b.add(_g[0].definition.bounds.corner(c).transform(_g[1])) }}
+  tt = entities.add_text("{s}", _b.center, Geom::Vector3d.new({draw.leader_vec(vx, vy, vz)}))
+  tt.layer = model.layers["Labels"] rescue nil
+end''')
     txt("PINHOLE (far wall) — the film plane faces it across the throw", PH_X, 0, PH_Z, 60, -50, 30)
-    txt(f"Film plane {FP_W_CORNER} x {PZ1 - PZ0} (edges seated in the carriers; bottom @Z{PZ0} above walkway, weight on the bottom rail; top = light guide only)", 2400, FP_Y, PH_Z, 60, 45, 20)
-    txt("TOP pair vs BOTTOM pair depth = TILT", X_L, FP_Y, CH, -60, -40, 30)
-    txt("LEFT pair vs RIGHT pair depth = SWING", X_R, FP_Y, PZ0, 60, 40, -20)
+    txt_on(f"Film plane {FP_W_CORNER} x {PZ1 - PZ0} (edges seated in the carriers; bottom @Z{PZ0} above walkway, weight on the bottom rail; top = light guide only)", "Film frame 2x2 6061 Al angle — top (in-plane leg / ACM seat)", 60, 45, 20)
+    txt_on("TOP pair vs BOTTOM pair depth = TILT", "Welded bridge (welded to REMOVABLE, bears on stub, ON TOP) TL", -60, -40, 30)
+    txt_on("LEFT pair vs RIGHT pair depth = SWING", "U-joint (Belden SSNBUJ750x3/8KB, setscrew) BR", 60, 40, -20)
     txt("UPPER rails (ceiling) — TOP corners hang (tension)", 2400, FP_Y - 350, CH, 45, -40, 12)
     txt("LOWER rails (floor) — BOTTOM corners bear (compression)", 2400, FP_Y - 350, 0, 45, -40, -12)
     # one corner (BL) annotated with the three slides + joint
-    txt("DEPTH slide (Y, GREY) — drives tilt + swing", X_L, FP_Y - 300, PZ0 - 40, -55, -40, -10)
-    txt("VERTICAL slide (Z, GREEN) — absorbs TILT", X_L - 30, FP_Y, PZ0 + 20, -60, -40, 10)
+    txt_on("DEPTH slide (Y, GREY) — drives tilt + swing", "U-rail STUB (fixed, parks corner) web BL", -55, -40, -10)
+    txt_on("VERTICAL slide (Z, GREEN) — absorbs TILT", "Vertical Z slide rail (TILT, green) BL", -60, -40, 10)
     txt("HORIZONTAL slide (X, PURPLE) — absorbs SWING", X_L + 120, FP_Y, PZ0 + 10, 55, -40, 5)
-    txt("U-joint (tilt + swing, twist locked)", X_L, FP_Y - 12, PZ0, -55, -45, 15)
-    txt("4040N12 304 shaft support — clamps the input stub to the X (swing) slide", X_L + 40, FP_Y + 8, PZ0 - 8, 55, 45, -14)
+    txt_on("U-joint (tilt + swing, twist locked)", "U-joint (Belden SSNBUJ750x3/8KB, setscrew) BL", -55, -45, 15)
+    txt_on("4040N12 304 shaft support — clamps the input stub to the X (swing) slide", "4040N12 304 shaft support (clamps input stub → X slide) BL", 55, 45, -14)
     return "\n".join(L)
 
 

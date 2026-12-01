@@ -1074,6 +1074,7 @@ def cantilever_pass(bite=0.5):
     d = json.loads(send_ruby(LABEL_RUBY))
     cants = [(n, b) for n, b in d["g"] if _CANT_PART.search(n) and "gusset" not in n]
     others = [(n, b) for n, b in d["g"] if not _CANT_PART.search(n) and not n.startswith("Type ")   # the bracket catalog has its own scene
+              and "(Movement " not in n                     # the film-plane Movement demos never show with the walkway
               and not any(k in n.lower() for k in _CANT_NOT_OBSTACLE)]
     seen, out = set(), []
     for cn, cb in cants:
@@ -1101,6 +1102,8 @@ def labels_pass(tol=1.0):
         return math.sqrt(sum(max(b[i] - p[i], p[i] - b[i + 3], 0) ** 2 for i in range(3)))
     out = []
     for text, p in d["t"]:
+        if text.startswith("CLICK"):
+            continue                    # an instruction for a click-to-animate part, not a part callout
         first = text.split("\n")[0].strip()
         key = re.split(r"[ (]", first)[0]
         own = [b for n, b in groups if key in n]

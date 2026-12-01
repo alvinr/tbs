@@ -9,6 +9,11 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ---
 
+## 🔩 film-plane-mechanism.skp — open bolt flags (2026-11-30)
+The `--bolts` pass on the live film-plane-mechanism model shows 6 open advisory flags (the same before and after the 2026-11-30 checker changes). Triage each: fix, or sanction in `_SANCTIONED_BOLT` with a reason.
+- [ ] 4× Frame-corner bolt (the whole-plane Tilt/Swing demo copies, e.g. "(293,160)"): edge 4.8mm < 9mm in the Output stub 3/8. The stub is a shaft (a mechanism part), not a gripped plate, so this is likely a sanction (or add "stub" to `_MECH_KEYS`).
+- [ ] 2× FP combined beam TEK screw (near/far) at X4553: shank 55mm past the grip. The context here may lack the beam it screws into; check against overview, where it reads clean.
+
 ## 🧭 overview.skp — interference-check findings outside the water panel (2026-11-30) — closed
 The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows overview-only findings that the water-only report never covered. None comes from the cascade; each needs a decision before it is fixed:
 - [x] 7 cable butt corners with no bend: PV− pigtail/feed, both PV cords at the array, and the Circuit D / F ceiling spine → drop corners.

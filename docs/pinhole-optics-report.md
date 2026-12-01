@@ -46,7 +46,7 @@ bend or focus light.
 passes only the one beam from each that points straight through it, and the far wall collects those
 beams into a picture.
 
-**Source:** Young, M., "Pinhole Optics," *Applied Optics*, Vol. 10, No. 12, 1971, pp. 2763–2767.
+**Source:** [Young, M., "Pinhole Optics,"](https://doi.org/10.1364/AO.10.002763) *Applied Optics*, Vol. 10, No. 12, 1971, pp. 2763–2767.
 DOI: [10.1364/AO.10.002763](https://doi.org/10.1364/AO.10.002763). Young describes the pinhole as "a useful
 and practical device which offers freedom from distortion and virtually infinite depth of field."
 
@@ -74,7 +74,7 @@ B_diffraction = 2.44 × λ × f / d
 - `f` = focal length, pinhole to image plane (mm)
 - `d` = pinhole diameter (mm)
 
-**Source:** Born, M. & Wolf, E., *Principles of Optics*, 7th ed., Cambridge University Press, 1999, §8.5
+**Source:** [Born, M. & Wolf, E., *Principles of Optics*](https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics), 7th ed., Cambridge University Press, 1999, §8.5
 (Fraunhofer diffraction at a circular aperture).
 
 ---
@@ -89,7 +89,7 @@ Lord Rayleigh used Fresnel-zone analysis to find the hole size that balances the
 d = 1.9 × √(f × λ)
 ```
 
-**Source:** Lord Rayleigh (J.W. Strutt), "On Pin-hole Photography," *Philosophical Magazine*, Series 5,
+**Source:** [Lord Rayleigh (J.W. Strutt), "On Pin-hole Photography,"](https://www.tandfonline.com/loi/tphm18) *Philosophical Magazine*, Series 5,
 Vol. 31, 1891, pp. 87–99. [Taylor & Francis — Philosophical Magazine, Ser. 5](https://www.tandfonline.com/loi/tphm18).
 
 ### 5.2 Quadrature Minimum
@@ -112,7 +112,7 @@ TBS-001 uses the **Rayleigh value** (<!-- BEGIN fact:pinhole_diameter_mm -->2.15
 (1.77mm) as the lower bound. The difference is small next to the blur from the muslin weave and the
 coating.
 
-**Source:** Renner, E., *Pinhole Photography: Rediscovering a Historic Technique*, 4th ed., Focal Press,
+**Source:** [Renner, E., *Pinhole Photography: Rediscovering a Historic Technique*](https://openlibrary.org/search?q=Renner+Pinhole+Photography), 4th ed., Focal Press,
 2009 — the range of coefficients in use and their practical effect.
 
 ---
@@ -133,7 +133,7 @@ Exposure scales with the square of the f-number (the aperture's area):
 t₂ = t₁ × (f-number₂ / f-number₁)²
 ```
 
-**Source:** Hecht, E., *Optics*, 5th ed., Pearson Education, 2017, Ch. 5 (stops and apertures).
+**Source:** [Hecht, E., *Optics*](https://openlibrary.org/search?q=Hecht+Optics), 5th ed., Pearson Education, 2017, Ch. 5 (stops and apertures).
 
 ---
 
@@ -143,7 +143,7 @@ t₂ = t₁ × (f-number₂ / f-number₁)²
 
 In bright sun, a correct exposure at f/16 is about 1/ISO seconds — 1/100 s for ISO 100 film.
 
-**Source:** Peterson, B., *Understanding Exposure*, 4th ed., Amphoto Books, 2016.
+**Source:** [Peterson, B., *Understanding Exposure*](https://openlibrary.org/search?q=Peterson+Understanding+Exposure), 4th ed., Amphoto Books, 2016.
 
 ### 7.2 Scaling to a Pinhole
 
@@ -168,7 +168,7 @@ t_paper = t_film × (100 / 6) ≈ 39 s × 16.7 ≈ 11 min
 At that length the paper suffers reciprocity failure (§8): the corrected exposure is about
 **34 min** (3.1×).
 
-**Source:** Stroebel, L., Compton, J., Current, I., Zakia, R., *Basic Photographic Materials and Processes*,
+**Source:** [Stroebel, L., Compton, J., Current, I., Zakia, R.](https://openlibrary.org/search?q=Basic+Photographic+Materials+and+Processes), *Basic Photographic Materials and Processes*,
 3rd ed., Focal Press, 2009, Ch. 8.
 
 ### 7.4 Cyanotype (Mike Ware New Cyanotype)
@@ -185,7 +185,7 @@ reflecting real UV and sky below ideal Sunny-16. With no reciprocity penalty, th
 corrected paper exposure despite paper's higher nominal speed — which is what makes a 99 sq ft exposure
 practical in one session.
 
-**Source:** Ware, M., *Cyanotype: the History, Science and Art of Photographic Printing in Prussian Blue*,
+**Source:** [Ware, M., *Cyanotype: the History, Science and Art of Photographic Printing in Prussian Blue*](https://openlibrary.org/search?q=Ware+Cyanotype+Prussian+Blue),
 1999; [New Cyanotype process](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html).
 
 ---
@@ -201,7 +201,7 @@ The reciprocity law says any light intensity × time with the same product gives
 **Plain language:** the longer the exposure, the less efficiently paper collects light. A calculated
 30 minutes can need well over an hour.
 
-**Source:** Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography," *The
+**Source:** [Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography,"](https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S) *The
 Astrophysical Journal*, Vol. 11, 1900, pp. 89–91. [NASA ADS](https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S)
 
 ### 8.2 Schwarzschild Law
@@ -230,7 +230,7 @@ With p = 0.85 (a representative RC-paper value), t_corrected = t^1.176, so the m
 
 > **Caveat:** p varies by product and lot and cannot be predicted reliably. p = 0.85 is a starting
 > estimate; a paper lot must be tested at the working exposure range before a large-format exposure.
-> **Source:** Stroebel et al. (2009), Ch. 8.
+> **Source:** [Stroebel et al. (2009)](https://openlibrary.org/search?q=Basic+Photographic+Materials+and+Processes), Ch. 8.
 
 ### 8.3 By Process
 
@@ -255,7 +255,7 @@ r_min = 1.22 × λ × f / d          Resolution (lp/mm) = d / (2.44 × λ × f)
 
 This is the physical limit, however well the pinhole is made.
 
-**Source:** Born & Wolf (1999), §8.5; Young (1971).
+**Source:** [Born & Wolf (1999)](https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics), §8.5; [Young (1971)](https://doi.org/10.1364/AO.10.002763).
 
 ### 9.2 What the Eye Needs
 

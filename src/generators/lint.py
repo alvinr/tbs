@@ -63,6 +63,13 @@ def gate_registry_reconcile() -> tuple[bool, list[str]]:
     return r.returncode == 0, [(r.stdout + r.stderr).strip()]
 
 
+# ── GATE: report editorial gates — American spelling + every source citation hyperlinked ──
+def gate_editorial() -> tuple[bool, list[str]]:
+    r = subprocess.run([sys.executable, os.path.join(HERE, "editorial_lint.py"), "--gates"],
+                       capture_output=True, text=True)
+    return r.returncode == 0, [(r.stdout + r.stderr).strip()]
+
+
 # ── GATE: energy doc-blocks match calculate_energy_budget.py (the block injector) ──
 def gate_energy_blocks() -> tuple[bool, list[str]]:
     r = subprocess.run([sys.executable, os.path.join(HERE, "calculate_energy_budget.py"), "--check-blocks"],
@@ -1285,6 +1292,7 @@ GATES = [
     ("dependency-map registry (generated == doc)", gate_depmap_blocks),
     ("parts doc-blocks (generated == doc)", gate_parts_blocks),
     ("section totals reconcile with parts registry (source of record)", gate_registry_reconcile),
+    ("report editorial gates (American spelling, sources hyperlinked)", gate_editorial),
     ("plumbing routing change ships a refreshed interference report", gate_interference_report),
     ("no NEW cross-file duplicate geometry emitter (ratchet)", gate_emitter_dups),
     ("overview defines no re-grown owned builder (aggregation ratchet)", gate_overview_aggregation),

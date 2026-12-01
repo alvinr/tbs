@@ -46,7 +46,7 @@
 
 ## 2. Container Purchase & Delivery
 
-**Source document:** `container-report.md`
+**Source document:** [Container](container-report.md)
 
 The 20 ft standard container is the camera body. Minimum acceptable grade is Wind & Watertight (WWT); Cargo Worthy (CW) is recommended.
 
@@ -72,7 +72,7 @@ The 20 ft standard container is the camera body. Minimum acceptable grade is Win
 
 ## 3. Interior Conversion
 
-**Source document:** `container-report.md`
+**Source document:** [Container](container-report.md)
 
 Converting the container interior from cargo hold to pinhole camera. Includes light-sealing, interior painting, and door upgrades. The itemized interior parts, with suppliers and prices, are in the [Master Shopping List](master-shopping-list.md?system=interior). The section roll-up:
 
@@ -92,7 +92,7 @@ Converting the container interior from cargo hold to pinhole camera. Includes li
 
 ## 4. Optics — Pinhole Wall Interface
 
-**Source document:** `pinhole-report.md`, `pinhole-disc-holder-report.md`
+**Source document:** [Pinhole Report](pinhole-report.md), [Pinhole Disc Holder](pinhole-disc-holder-report.md)
 
 The pinhole/lens **mount** is the [pinhole disc holder](pinhole-disc-holder-report.md) in the front-board system. Its Ø80 carrier takes either the pinhole or a lens, and it carries the pinhole element, retaining ring and mount bolts. This section is the **wall interface** the front board bolts to.
 
@@ -108,7 +108,7 @@ The pinhole/lens **mount** is the [pinhole disc holder](pinhole-disc-holder-repo
 
 ### 4.2 Optional large-format lens
 
-**Source document:** `lens-options.md`
+**Source document:** [Lens Options](lens-options.md)
 
 The disc holder takes a Copal/Compur **lens board** (0/1/3) in place of a pinhole board — for portrait or shorter-exposure work. Focus is set at the film plane (depth rail).
 
@@ -120,7 +120,7 @@ Used process lenses that cover the plane run ~<!-- BEGIN costing:pcb-lens-range 
 
 ## 5. Film Plane Mechanism (4-Corner Independent)
 
-**Source document:** `film-plane-mechanism-report.md`
+**Source document:** [Film Plane Mechanism](film-plane-mechanism-report.md)
 
 A view-camera-style movable film plane: a **fixed-size rigid** plane with four independently set corners (TL, TR, BL, BR). Each corner rides an acetal skate in a U-channel depth rail, coupled to a 2-axis cross-slide through one universal joint. That gives tilt (±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->°), swing (±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°) and limited compound movements.
 
@@ -157,7 +157,7 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 
 ## 6. Processing Water System
 
-**Source document:** `water-system-report.md`
+**Source document:** [Processing System](water-system-report.md)
 
 Self-contained three-circuit water system for remote/off-grid cyanotype processing. Provides ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full-size prints (~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft each) between water resupply runs, with Brown wash-1 recycling (~<!-- BEGIN fact:prints_no_recycle -->10<!-- END fact:prints_no_recycle --> on fresh Blue alone).
 
@@ -191,7 +191,7 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 
 ## 7. Housed Revolving-Door Light Lock — Custom Fabrication
 
-**Source document:** `light-trap-selection.md`
+**Source document:** [Light Trap Selection](light-trap-selection.md)
 
 Personnel enter through a **Ø800 fixed housing + single-opening C-shell drum** in the hinged cargo-door panel. It is light-tight by geometry: the housing's two 80° openings sit 180° apart, so the drum opening can never bridge both. The drum turns on two SKF 6215 bearings; housing and drum are HDPE skins (5mm UV-HDPE housing, 1/8" drum). It is custom-built because commercial darkroom doors (~$2,500–$4,500) are not weatherproof, transport-rated, or adaptable to a removable panel.
 
@@ -232,7 +232,7 @@ Personnel enter through a **Ø800 fixed housing + single-opening C-shell drum** 
 
 ## 8. Perimeter Walkway
 
-**Source documents:** `engineering-diagrams.md` §14, `generate_walkway_diagram.py`
+**Source documents:** [Engineering Diagrams §14](engineering-diagrams.md), `generate_walkway_diagram.py`
 
 Four removable grated walkway sections surround the processing tray. The near walkway widens to <!-- BEGIN fact:walkway_near_wide_w_mm -->500<!-- END fact:walkway_near_wide_w_mm -->mm at the EP/battery/slit zone. The 140mm deck clears the tray and spray bar, and no section touches the tray, so its whole interior stays clear for loading the muslin.
 
@@ -267,7 +267,7 @@ Left walkway: removable lift-out grate on 5 floor-leg cantilever brackets bolted
 
 ## 9. Panel Swing Pivot
 
-**Source documents:** `hinged-panel-report.md` §4–5
+**Source documents:** [Hinged Light-Trap Panel §4–5](hinged-panel-report.md)
 
 The panel + drum SWING ~56° about a vertical Ø89×8mm CHS pivot post, carrying the punch-out bay inboard of the door plane so the cargo doors close. See the rotation-hardware detail in [Master Shopping List](master-shopping-list.md?system=swing).
 
@@ -290,7 +290,7 @@ The panel + drum SWING ~56° about a vertical Ø89×8mm CHS pivot post, carrying
 
 ## 10. Printmaking — 50 Prints (Cyanotype)
 
-**Source document:** `chemistry-shopping-list.md`
+**Source document:** [Chem Shopping List](chemistry-shopping-list.md)
 
 Cyanotype is the chosen process: no silver, no DEA registration, no hazmat shipping, processing in plain water. Cost is lowest of all processes evaluated at this scale.
 
@@ -347,7 +347,7 @@ Cyanotype is the chosen process: no silver, no DEA registration, no hazmat shipp
 
 ## 11. Transportation
 
-**Source document:** `container-transport-options.md`
+**Source document:** [Transportation](container-transport-options.md)
 
 Costs are **per deployment** (one move). The container requires no oversize/overweight permit when empty on Interstate highways.
 
@@ -384,7 +384,7 @@ Costs are **per deployment** (one move). The container requires no oversize/over
 
 ## 12. Licenses & Permits
 
-**Source document:** `container-transport-options.md`; location permit costs are estimates not covered by existing research.
+**Source document:** [Transportation](container-transport-options.md); location permit costs are estimates not covered by existing research.
 
 ### 12.1 CDL (if self-hauling)
 

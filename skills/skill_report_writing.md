@@ -160,6 +160,15 @@ manufacturer datasheet, standard, or textbook — and **the link is a hyperlink*
 `[Source Name](URL)`. No bare titles, catalog names, or standard numbers without a
 URL. Reports end with a **Source References** section.
 
+**Every citation is a link — inline too.** An inline `**Source:**` line links the source's
+**direct URL** (DOI, datasheet, standard page, publisher/catalog page), not "see §N"; the same URL
+appears in the Source References table. A short-form repeat (`Young (1971)`) is still linked. A
+citation of another project report links the report — and its section where one applies:
+`[Pinhole Optics §5](pinhole-optics-report.md)`. Books with no publisher page use the Open Library
+catalog search (`https://openlibrary.org/search?q=…`), the established convention. Gated by
+`editorial_lint.py` (*source references are hyperlinked*): inline `**Source…:**` lines, reference
+list items, and reference-table rows with no `[…](…)` fail.
+
 ---
 
 ## F. Voice — two tracks, one mandate
@@ -281,7 +290,7 @@ paragraph with zero contractions in Track 2; a sentence that only restates its t
 
 ## Enforcement
 
-- `editorial_lint.py` (advisory, manual) — American-spelling, bare source links, raw
+- `editorial_lint.py` — GATES in the commit hook (American spelling, every source citation hyperlinked); advisory (manual): raw
   values that should be placeholders, thousands-separators, missing Source References.
 - `style_lint.py` (advisory, manual) — the §F voice pass: robotic tells, word-count/bloat,
   **long sentences** (>40 words — windups to tighten), and **dim-dump parentheticals** (a `(…)`

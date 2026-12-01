@@ -100,22 +100,37 @@ def gate_american_spelling() -> list[str]:
 
 
 def gate_source_links() -> list[str]:
-    """Every list item in a Source References / References / Sources section must carry
-    a markdown link `[...](...)` — no bare titles, catalog names, or standard numbers."""
+    """Every citation carries a markdown link `[...](...)` — no bare titles, catalog names, or
+    standard numbers: (1) each list item and table data row in a Source References / References /
+    Sources / Citations section; (2) each inline `**Source…:**` line in the body, which links the
+    source's direct URL (or, for another project report, the report/section)."""
     issues = []
-    hdr = re.compile(r"^#{2,3}\s.*\b(?:source references|references|sources)\b", re.IGNORECASE)
+    hdr = re.compile(r"^#{2,3}\s.*\b(?:source references|references|sources|citations)\b", re.IGNORECASE)
     item = re.compile(r"^\s*(?:[-*]|\d+\.)\s+(.*\S)")
+    inline = re.compile(r"\*\*Sources?\b[^*]{0,40}:\*\*", re.IGNORECASE)
+    sep = re.compile(r"^\s*\|[\s|:-]+\|\s*$")
     for fn in _published_docs():
         lines = open(os.path.join(ROOT, fn), encoding="utf-8").read().splitlines()
-        in_sec = False
+        in_sec = in_code = False
         for i, ln in enumerate(lines, 1):
+            if ln.lstrip().startswith("```"):
+                in_code = not in_code
+                continue
+            if in_code:
+                continue
             if ln.startswith("#"):
                 in_sec = bool(hdr.match(ln))
+                continue
+            if inline.search(ln) and "](" not in ln:
+                issues.append(f"{fn}:{i}  inline source has no hyperlink → '{ln.strip()[:70]}'")
                 continue
             if in_sec:
                 mi = item.match(ln)
                 if mi and "](" not in mi.group(1):     # a reference item with no hyperlink
                     issues.append(f"{fn}:{i}  reference has no hyperlink → '{mi.group(1)[:70]}'")
+                is_header = i < len(lines) and sep.match(lines[i])
+                if ln.lstrip().startswith("|") and not sep.match(ln) and not is_header and "](" not in ln:
+                    issues.append(f"{fn}:{i}  reference row has no hyperlink → '{ln.strip()[:70]}'")
     return issues
 
 

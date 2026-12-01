@@ -41,7 +41,7 @@ A_pinhole = π × (1.075)² = 3.63mm²
 
 This is the collecting area. Every photon contributing to the image at any point on the <!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft image plane has passed through this 3.63mm² opening. No others.
 
-**Source:** Born, M. & Wolf, E., *Principles of Optics*, 7th ed., Cambridge University Press, 1999, §8.6.1. The treatment of the pinhole as a geometric aperture stop, passing only rays within the solid angle subtended by the opening, is the foundational model for pinhole imaging. The proportionality of image irradiance to aperture area follows directly from basic radiometric principles (see also Hecht, E., *Optics*, 5th ed., Pearson, 2017, §5.1).
+**Source:** [Born, M. & Wolf, E., *Principles of Optics*](https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics), 7th ed., Cambridge University Press, 1999, §8.6.1. The treatment of the pinhole as a geometric aperture stop, passing only rays within the solid angle subtended by the opening, is the foundational model for pinhole imaging. The proportionality of image irradiance to aperture area follows directly from basic radiometric principles (see also Hecht, E., *Optics*, 5th ed., Pearson, 2017, §5.1).
 
 ### 1.2 The Lens — A Concentrating Device
 
@@ -66,7 +66,7 @@ A_lens = π × (73.05)² = 16,764mm²
 
 Every ray intercepted across this 146.1mm diameter disc is redirected toward the correct image point. The pinhole collects 3.63mm². The lens at f/16 collects 16,764mm².
 
-**Source:** Smith, W.J., *Modern Optical Engineering*, 4th ed., McGraw-Hill, 2008, §2.1 (Radiometry and Photometry of Optical Systems). The derivation of image plane irradiance as a function of aperture area and f-number is standard: E = (π/4) × L × (1/N²) × cos⁴θ, where L is scene luminance and θ is the off-axis angle.
+**Source:** [Smith, W.J., *Modern Optical Engineering*](https://openlibrary.org/search?q=Smith+Modern+Optical+Engineering), 4th ed., McGraw-Hill, 2008, §2.1 (Radiometry and Photometry of Optical Systems). The derivation of image plane irradiance as a function of aperture area and f-number is standard: E = (π/4) × L × (1/N²) × cos⁴θ, where L is scene luminance and θ is the off-axis angle.
 
 ### 1.3 The Ratio
 
@@ -90,7 +90,7 @@ t_lens = t_pinhole_base / 4,616
 
 This is the f-number squared law that every photographer encounters when changing aperture. Each full stop (a factor of √2 change in diameter) doubles or halves the exposure time. Moving from f/1087 to f/16 is a shift of log₂(1087/16)² = log₂(4,616) = **12.2 stops**.
 
-**Source:** Stroebel, L., *View Camera Technique*, 7th ed., Focal Press, 1999, Chapter 6 (Exposure Determination). The derivation and application of the f-number squared relationship for exposure time is given in full.
+**Source:** [Stroebel, L., *View Camera Technique*](https://openlibrary.org/search?q=Stroebel+View+Camera+Technique), 7th ed., Focal Press, 1999, Chapter 6 (Exposure Determination). The derivation and application of the f-number squared relationship for exposure time is given in full.
 
 ---
 
@@ -137,7 +137,7 @@ t_actual = 769^1.176 = 2,485 sec ≈ 41 min
 
 The Schwarzschild correction adds **28 minutes** to the calculated time — more than doubling it. This penalty applies to every exposure over approximately 10 seconds. A lens at f/32 (2.1 sec exposure) just begins to enter the Schwarzschild regime; at f/16 (0.5 sec) it is entirely exempt.
 
-**Source:** Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography," *The Astrophysical Journal*, Vol. 11, 1900, pp. 89–91. Applied to modern materials: Stroebel, L., Compton, J., Current, I., Zakia, R., *Basic Photographic Materials and Processes*, 3rd ed., Focal Press, 2009, Chapter 8. The value p ≈ 0.85 for RC paper is the standard practitioner figure; the precise value is emulsion-specific and should be tested.
+**Source:** [Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography,"](https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S) *The Astrophysical Journal*, Vol. 11, 1900, pp. 89–91. Applied to modern materials: [Stroebel, L., Compton, J., Current, I., Zakia, R., *Basic Photographic Materials and Processes*](https://openlibrary.org/search?q=Basic+Photographic+Materials+and+Processes), 3rd ed., Focal Press, 2009, Chapter 8. The value p ≈ 0.85 for RC paper is the standard practitioner figure; the precise value is emulsion-specific and should be tested.
 
 ### 2.2 How the Two Factors Combine
 
@@ -189,7 +189,7 @@ The f/1087 pinhole sits 12.2 stops beyond f/16. Each of those 12.2 stops doubles
 
 (The small discrepancy is rounding in the stop count.)
 
-**Source:** The f-number system was standardized by the British Journal of Photography and the Royal Photographic Society in the 1880s–1900s. The mathematical derivation of the inverse square law relationship to exposure is in every optics textbook; the most accessible photographic treatment is Adams, A., *The Negative*, New York Graphic Society, 1981, Chapter 4.
+**Source:** The f-number system was standardized by the British Journal of Photography and the Royal Photographic Society in the 1880s–1900s. The mathematical derivation of the inverse square law relationship to exposure is in every optics textbook; the most accessible photographic treatment is [Adams, A., *The Negative*](https://openlibrary.org/search?q=Ansel+Adams+The+Negative), New York Graphic Society, 1981, Chapter 4.
 
 ---
 
@@ -215,7 +215,7 @@ The consequences:
 
 The pinhole's immunity to chromatic aberration follows directly from the geometric exclusion model: the pinhole admits any ray that passes through the aperture regardless of wavelength. There are no surfaces to refract, no refractive index variation with wavelength, and therefore no differential bending of blue vs red light. This is not a special property of small apertures — it is a consequence of how the pinhole forms an image at all.
 
-**Source:** Hecht, E., *Optics*, 5th ed., Pearson, 2017, §10.2.8. Young, M., "Pinhole Optics," *Applied Optics*, Vol. 10, No. 12, 1971, pp. 2763–2767 (DOI: 10.1364/AO.10.002763). Young's paper is the primary peer-reviewed analysis of the pinhole as distinct from a lens aperture stop.
+**Source:** [Hecht, E., *Optics*](https://openlibrary.org/search?q=Hecht+Optics), 5th ed., Pearson, 2017, §10.2.8. [Young, M., "Pinhole Optics,"](https://doi.org/10.1364/AO.10.002763) *Applied Optics*, Vol. 10, No. 12, 1971, pp. 2763–2767 (DOI: 10.1364/AO.10.002763). Young's paper is the primary peer-reviewed analysis of the pinhole as distinct from a lens aperture stop.
 
 ---
 

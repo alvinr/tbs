@@ -31,7 +31,7 @@ A point at distance u does not land as a point. Its light passes through the who
 so it lands as a disk — the **blur circle** — and the nearer the subject, the more its rays diverge
 across the hole and the bigger that disk.
 
-**Source:** Young, M., "Pinhole Optics," *Applied Optics*, Vol. 10, No. 12, 1971.
+**Source:** [Young, M., "Pinhole Optics,"](https://doi.org/10.1364/AO.10.002763) *Applied Optics*, Vol. 10, No. 12, 1971.
 DOI: [10.1364/AO.10.002763](https://doi.org/10.1364/AO.10.002763)
 
 ---
@@ -49,7 +49,7 @@ B = d × (1 + f / u)
 - `f` = focal length, pinhole to image plane (mm)
 - `u` = subject distance, subject to pinhole (mm)
 
-**Source:** Young (1971).
+**Source:** [Young (1971)](https://doi.org/10.1364/AO.10.002763).
 
 ### 3.1 What It Says
 
@@ -141,7 +141,7 @@ f = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm:
 - **3 × f = 7.0 m (23 ft):** softness starts to show
 - **10 × f = 23.4 m (77 ft):** indistinguishable from infinity (B within 10% of d)
 
-**Source:** Stinson Photography, "Pinhole Pro and the Optics of Pinhole Cameras," 2018.
+**Source:** [Stinson Photography, "Pinhole Pro and the Optics of Pinhole Cameras,"](https://stinsonphotography.wordpress.com/2018/07/16/pinhole-pro-and-the-optics-of-pinhole-cameras/) 2018.
 [stinsonphotography.wordpress.com](https://stinsonphotography.wordpress.com/2018/07/16/pinhole-pro-and-the-optics-of-pinhole-cameras/)
 
 ### 5.4 Zones

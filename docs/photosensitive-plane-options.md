@@ -89,7 +89,7 @@ Processes are ordered roughly by per-image cost (historic processes first, then 
 
 Invented by Sir John Herschel in 1842 and documented in *Philosophical Transactions of the Royal Society of London* (1842). One of the oldest surviving photographic processes. Used by Anna Atkins to produce the world's first photographically illustrated book (1843). The iron-based chemistry contains no silver, requires no darkroom for processing, and develops in plain water.
 
-**Source:** Herschel, J.F.W., "On the Action of the Rays of the Solar Spectrum on Vegetable Colors," *Philosophical Transactions of the Royal Society of London*, 1842. Modern technical analysis: Getty Conservation Institute, *Atlas of Analytical Signatures of Photographic Processes — Cyanotype*, 2013 (available: getty.edu).
+**Source:** [Herschel, J.F.W., "On the Action of the Rays of the Solar Spectrum on Vegetable Colors,"](https://doi.org/10.1098/rstl.1842.0013) *Philosophical Transactions of the Royal Society of London*, 1842. Modern technical analysis: Getty Conservation Institute, [*Atlas of Analytical Signatures of Photographic Processes — Cyanotype*](https://www.getty.edu/publications-reports/item/2K7KZT), 2013 (available: getty.edu).
 
 ### Chemistry
 
@@ -102,7 +102,7 @@ Invented by Sir John Herschel in 1842 and documented in *Philosophical Transacti
 - No fixer required
 - **4–8× faster than Herschel formula** — baseline exposure ~30–45 min vs 2–3 hr at f/1087
 
-**Source:** Ware, M., *Cyanotype: The History, Science and Art of Photographic Printing in Prussian Blue*, Science Museum, 1999. ISBN: 0901805831. Full formula and technical notes freely available at mikeware.co.uk.
+**Source:** [Ware, M., *Cyanotype: The History, Science and Art of Photographic Printing in Prussian Blue*](https://openlibrary.org/search?q=Ware+Cyanotype+Prussian+Blue), Science Museum, 1999. ISBN: 0901805831. Full formula and technical notes freely available at [mikeware.co.uk](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html).
 
 **Traditional Herschel formula (alternative — simpler preparation, slower):**
 - Solution A: 20 g ferric ammonium citrate (FAC, green grade) dissolved in 100 ml distilled water (room temp)
@@ -122,8 +122,8 @@ Coverage on **muslin (cotton)** is **~120 ml/m²/coat** (sourced: AlternativePho
 
 _Reconciled 2026-07-26 to the cost model (`costing.py` TIERS, Standard ½-Ware = 15 g/100 ml at 120 ml/m²/coat × 2 × 9.19 m² → **334 g AmFe / 111 g ferricyanide per print**, Ware's 3:1 ratio). The prior 179 g / 90 g figures under-counted the fabric coverage._
 
-**Source:** Artcraft Chemicals (artcraftchemicals.com) — cyanotype chemistry consolidated to one supplier. Ferric ammonium oxalate ~$29.12/lb (firm 2026-07-26 = $64.20/kg; Photographers' Formulary is a retail fallback at ~$99/lb).
-**Source for potassium ferricyanide:** Artcraft Chemicals; $104.12/4.5 lb = $51.01/kg (firm 2026-07-26).
+**Source:** [Artcraft Chemicals](https://artcraftchemicals.com/products/ferric-ammonium-oxalate-part-1684?variant=42896857825527) (artcraftchemicals.com) — cyanotype chemistry consolidated to one supplier. Ferric ammonium oxalate ~$29.12/lb (firm 2026-07-26 = $64.20/kg; [Photographers' Formulary](https://stores.photoformulary.com/) is a retail fallback at ~$99/lb).
+**Source for potassium ferricyanide:** [Artcraft Chemicals](https://artcraftchemicals.com/products/potassium-ferricyanide-part-1275); $104.12/4.5 lb = $51.01/kg (firm 2026-07-26).
 
 ### Substrate Options and Costs
 
@@ -174,7 +174,7 @@ _Reconciled 2026-07-26 to the cost model (`costing.py` TIERS, Standard ½-Ware =
 
 Developed in the 1850s–1890s as a pictorialist alternative to silver processes. Uses chromate salts to harden gum arabic (a natural tree resin) in proportion to UV exposure; unexposed gum is washed away with water. Any watercolor pigment can be used, producing images in any hue.
 
-**Source:** Crawford, W., *The Keepers of Light: A History and Working Guide to Early Photographic Processes*, Morgan & Morgan, 1979, pp. 143–167. ISBN: 0871000725. This is the standard practitioner reference for historic processes.
+**Source:** [Crawford, W., *The Keepers of Light: A History and Working Guide to Early Photographic Processes*](https://openlibrary.org/search?q=Crawford+Keepers+of+Light), Morgan & Morgan, 1979, pp. 143–167. ISBN: 0871000725. This is the standard practitioner reference for historic processes.
 
 ### Chemistry
 
@@ -229,7 +229,7 @@ Same options as cyanotype; cotton fabric or heavy watercolor paper. The gum arab
 
 Invented by William Henry Fox Talbot, 1834–1840. The first negative-positive photographic process. One of the most studied historic photographic media.
 
-**Source:** Schaaf, L.J., *Out of the Shadows: Herschel, Talbot and the Invention of Photography*, Yale University Press, 1992. Technical data: Reilly, J.M., *The Albumen and Salted Paper Book*, Light Impressions, 1980.
+**Source:** [Schaaf, L.J., *Out of the Shadows: Herschel, Talbot and the Invention of Photography*](https://openlibrary.org/search?q=Schaaf+Out+of+the+Shadows), Yale University Press, 1992. Technical data: [Reilly, J.M., *The Albumen and Salted Paper Book*](https://openlibrary.org/search?q=Reilly+Albumen+and+Salted+Paper), Light Impressions, 1980.
 
 ### Chemistry
 
@@ -251,7 +251,7 @@ Invented by William Henry Fox Talbot, 1834–1840. The first negative-positive p
 | Sodium thiosulfate (fixer) | 0.9–1.8 kg | ~$5–10/kg (bulk) | ~$9 |
 | **Chemistry total** | | | **~$242–$406** |
 
-**Source for silver nitrate pricing:** Chem-Impex catalog (chem-impex.com); ~$260.69/100g for reagent-grade AgNO₃ (2026). Photographers' Formulary also supplies it via B&H Photo at comparable pricing.
+**Source for silver nitrate pricing:** [Chem-Impex catalog](https://www.chemimpex.com) (chem-impex.com); ~$260.69/100g for reagent-grade AgNO₃ (2026). Photographers' Formulary also supplies it via [B&H Photo](https://www.bhphotovideo.com) at comparable pricing.
 
 **Note:** Silver nitrate pricing makes the salt print process moderately expensive and introduces safety and regulatory considerations — AgNO₃ permanently stains skin, clothing, and surfaces black. Nitrile gloves and good ventilation are required.
 
@@ -285,7 +285,7 @@ Identical to cyanotype in principle. Sensitized sheets/panels must be loaded in 
 
 Developed in the 1890s as a simplified, lower-cost silver process. Named for the warm brown tones resembling Van Dyck paintings. Uses ferric ammonium citrate (same as cyanotype) but adds silver nitrate for a silver-based image.
 
-**Source:** Crawford, W., *The Keepers of Light*, Morgan & Morgan, 1979, pp. 133–141. Formulary: Reilly, J.M., op. cit.
+**Source:** [Crawford, W., *The Keepers of Light*](https://openlibrary.org/search?q=Crawford+Keepers+of+Light), Morgan & Morgan, 1979, pp. 133–141. Formulary: Reilly, J.M., op. cit.
 
 ### Chemistry (Standard Vandyke Formula)
 
@@ -341,7 +341,7 @@ Ilford Multigrade V RC Deluxe is the industry-standard enlarging paper and the m
 | Contrast | Variable (multigrade, but without enlarger filter = approximately Grade 2) |
 | Tone | Neutral-cool (neutral developer) or warm-neutral (dilute developer) |
 
-**Source:** Ilford Photographic product pages (ilfordphoto.com). Adorama listing: 42" × 98' and 50" × 98' roll formats confirmed in stock.
+**Source:** [Ilford Photographic product pages](https://www.ilfordphoto.com/photographic-paper) (ilfordphoto.com). Adorama listing: 42" × 98' and 50" × 98' roll formats confirmed in stock.
 
 ### Coverage Calculation
 
@@ -413,7 +413,7 @@ Rockland Colloid Liquid Light (LLE series) is a liquid silver gelatin emulsion t
 | ISO equivalent | Similar to photographic paper (~ISO 6–12) |
 | Processing | Standard silver gelatin developer/stop/fixer |
 
-**Source:** Rockland Colloid product documentation (rockaloid.com); B&H Photo product page (B&H item # ROLLE8).
+**Source:** [Rockland Colloid product documentation](https://www.rockaloid.com/) (rockaloid.com); [B&H Photo product page](https://www.bhphotovideo.com) (B&H item # ROLLE8).
 
 ### Coverage and Cost
 
@@ -570,9 +570,9 @@ The central variable is the **spectral sensitivity** of each photosensitive mate
 **ISO equivalent:** ~1–2 (Herschel standard formula); ~2–4 (Ware improved formula).
 **Corrected exposure at f/1087, full sun:** ~30–45 min (Ware formula, selected) to ~2–4 hours (Herschel).
 
-**Source for ISO figures:** Practitioner consensus documented across pinhole photography literature, including Renner, E., *Pinhole Photography*, 4th ed., Focal Press, 2009, and Ware, M., *Cyanotype*, 1999. Cyanotype ISO is highly UV-condition-dependent — hazy sky, low sun angle, or high latitude dramatically increases actual exposure time beyond calculated values. ISO figures assume direct overhead summer sun.
+**Source for ISO figures:** Practitioner consensus documented across pinhole photography literature, including [Renner, E., *Pinhole Photography*](https://openlibrary.org/search?q=Renner+Pinhole+Photography), 4th ed., Focal Press, 2009, and [Ware, M., *Cyanotype*](https://openlibrary.org/search?q=Ware+Cyanotype+Prussian+Blue), 1999. Cyanotype ISO is highly UV-condition-dependent — hazy sky, low sun angle, or high latitude dramatically increases actual exposure time beyond calculated values. ISO figures assume direct overhead summer sun.
 
-**Source for spectral sensitivity:** Ware, M., *Cyanotype*, 1999, Chapter 3 ("The Spectral Sensitivity of Cyanotype"). The ferric ammonium citrate / potassium ferricyanide system has its peak absorption in the UV and falls to near-zero by 500 nm.
+**Source for spectral sensitivity:** [Ware, M., *Cyanotype*](https://openlibrary.org/search?q=Ware+Cyanotype+Prussian+Blue), 1999, Chapter 3 ("The Spectral Sensitivity of Cyanotype"). The ferric ammonium citrate / potassium ferricyanide system has its peak absorption in the UV and falls to near-zero by 500 nm.
 
 #### Tonal Rendering in Sunlight
 
@@ -611,7 +611,7 @@ Cyanotype has a relatively compressed tonal range (short scale). It produces str
 
 **Practical implication: gum bichromate is not viable as a primary in-camera process at f/1087.** At 8–17 hours, a single exposure spans daylight, sunset, and astronomical darkness — the illumination changes are uncontrollable and the accumulated exposure across the full period would be chaotic. Gum bichromate is retained in this report because it is an excellent option for contact printing from a negative made on one of the faster materials, and because a larger pinhole (reducing the f-number) could bring exposure times into range. At f/300 (achievable with a ~8mm pinhole), ISO 0.5 gum bichromate would require ~40 minutes — fully workable, though at the cost of a larger blur circle.
 
-**Source for ISO figures:** Crawford, W., *The Keepers of Light*, 1979; practitioner documentation at alternativephotography.com. Ammonium dichromate speed advantage: Ware, M., *Cyanotype*, 1999, Appendix (comparative sensitizer analysis).
+**Source for ISO figures:** [Crawford, W., *The Keepers of Light*](https://openlibrary.org/search?q=Crawford+Keepers+of+Light), 1979; practitioner documentation at [alternativephotography.com](https://www.alternativephotography.com). Ammonium dichromate speed advantage: Ware, M., *Cyanotype*, 1999, Appendix (comparative sensitizer analysis).
 
 #### Tonal Rendering in Sunlight
 
@@ -635,9 +635,9 @@ Lower inherent contrast than most silver processes. A single coat of gum bichrom
 
 Salt print is a printing-out process — the image forms during exposure without a developer. This absence of development amplification keeps the effective speed low despite silver being the active compound. Speed varies with silver nitrate concentration at coating: higher concentration (15% vs. 10%) yields a modest speed increase at the cost of more AgNO₃ consumption.
 
-**Source for ISO figures:** Reilly, J.M., *The Albumen and Salted Paper Book*, Light Impressions, 1980; Renner, E., *Pinhole Photography*, 4th ed., Focal Press, 2009.
+**Source for ISO figures:** [Reilly, J.M., *The Albumen and Salted Paper Book*](https://openlibrary.org/search?q=Reilly+Albumen+and+Salted+Paper), Light Impressions, 1980; [Renner, E., *Pinhole Photography*](https://openlibrary.org/search?q=Renner+Pinhole+Photography), 4th ed., Focal Press, 2009.
 
-**Source:** Reilly, J.M., *The Albumen and Salted Paper Book*, Light Impressions, 1980, Chapter 2. Silver chloride (AgCl) is the active compound. Its absorption edge is approximately 470–480 nm; it responds to UV and blue, not to green or red. This is the characteristic that made early Daguerreotype and Talbotype portraits require subjects to wear specific colors.
+**Source:** [Reilly, J.M., *The Albumen and Salted Paper Book*](https://openlibrary.org/search?q=Reilly+Albumen+and+Salted+Paper), Light Impressions, 1980, Chapter 2. Silver chloride (AgCl) is the active compound. Its absorption edge is approximately 470–480 nm; it responds to UV and blue, not to green or red. This is the characteristic that made early Daguerreotype and Talbotype portraits require subjects to wear specific colors.
 
 #### Tonal Rendering in Sunlight
 
@@ -673,9 +673,9 @@ Salt prints have a characteristic warm red-brown image tone (silver image color 
 
 Van Dyke Brown is the fastest of the iron/silver UV processes. The two-stage mechanism (iron absorbs UV → reduces silver ion to silver metal) benefits from development amplification unlike the printing-out salt print: unexposed areas are washed away in water, so the image is formed by developed-out silver, not just printed-out silver. This gives it a meaningful speed advantage — roughly 2–3× faster than salt print and faster than standard cyanotype, putting it within practical range of the camera at its slower end.
 
-**Source for ISO figures:** Crawford, W., *The Keepers of Light*, 1979; practitioner data from Photrio.com (vandyke brown in-camera tests, multiple contributors). ISO 2–6 is consistent with a developed-out iron-silver process at standard formulation.
+**Source for ISO figures:** [Crawford, W., *The Keepers of Light*](https://openlibrary.org/search?q=Crawford+Keepers+of+Light), 1979; practitioner data from [Photrio.com](https://www.photrio.com) (vandyke brown in-camera tests, multiple contributors). ISO 2–6 is consistent with a developed-out iron-silver process at standard formulation.
 
-**Source:** Crawford, W., *The Keepers of Light*, 1979, p. 135. The sensitization mechanism begins with ferric iron absorbing UV/blue, which reduces to ferrous; ferrous then reduces silver nitrate to metallic silver. The initial UV absorption step is the sensitivity-limiting stage.
+**Source:** [Crawford, W., *The Keepers of Light*](https://openlibrary.org/search?q=Crawford+Keepers+of+Light), 1979, p. 135. The sensitization mechanism begins with ferric iron absorbing UV/blue, which reduces to ferrous; ferrous then reduces silver nitrate to metallic silver. The initial UV absorption step is the sensitivity-limiting stage.
 
 #### Tonal Rendering in Sunlight
 
@@ -701,7 +701,7 @@ The image color is warm red-brown (similar to, and named after, Van Dyck paintin
 
 ISO 6 is the well-established community standard for silver gelatin enlarging paper used in pinhole cameras and is consistent with the exposure calculations in the main body of this report. Ilford does not publish an in-camera ISO for their paper (it is designed for enlarger use), but ISO 6 is reproduced across Renner (2009), and practitioner tests on Photrio and the Large Format Photography Forum. Development time and developer dilution affect effective speed by approximately ±½ stop; Dektol 1:2 at 68°F/20°C for 90 seconds is the reference condition.
 
-**Source:** Ilford Technical Data Sheet, Multigrade V RC Deluxe (available: ilfordphoto.com/downloads). Ilford Multigrade paper uses a dual-emulsion variable contrast system: one emulsion layer is blue-sensitive (responds to Grade 5 type contrast when exposed to blue light) and a second layer is green-sensitive (responds to Grade 0 type contrast when exposed to green light). Used in-camera without filtration, both layers expose together and the result is approximately Grade 2 contrast.
+**Source:** [Ilford Technical Data Sheet, Multigrade V RC Deluxe](https://www.ilfordphoto.com/photographic-paper) (available: ilfordphoto.com/downloads). Ilford Multigrade paper uses a dual-emulsion variable contrast system: one emulsion layer is blue-sensitive (responds to Grade 5 type contrast when exposed to blue light) and a second layer is green-sensitive (responds to Grade 0 type contrast when exposed to green light). Used in-camera without filtration, both layers expose together and the result is approximately Grade 2 contrast.
 
 #### Tonal Rendering in Sunlight
 
@@ -743,7 +743,7 @@ Grade 2 in-camera (both emulsion layers exposing together). Good shadow/highligh
 
 The speed range reflects variation by substrate — porous substrates (wood, unprimed canvas) absorb part of the emulsion layer, effectively reducing silver density and therefore speed. A properly sealed, primed surface achieves the upper end of the range (~ISO 12). Applying two coats increases silver density and pushes speed slightly higher; it also improves maximum black density and shadow detail. The manufacturer specifies comparable speed to photographic paper (ISO 6), which is the conservative baseline.
 
-**Source:** Rockland Colloid product documentation. Liquid Light is a silver halide emulsion of older formulation than modern variable-contrast enlarging papers — it uses a simpler, non-spectrally-sensitized silver bromide/chloride emulsion without the dye-sensitization that gives modern papers their green sensitivity.
+**Source:** [Rockland Colloid product documentation](https://www.rockaloid.com/). Liquid Light is a silver halide emulsion of older formulation than modern variable-contrast enlarging papers — it uses a simpler, non-spectrally-sensitized silver bromide/chloride emulsion without the dye-sensitization that gives modern papers their green sensitivity.
 
 #### Tonal Rendering vs. Ilford RC Paper
 
@@ -777,7 +777,7 @@ The speed range within X-ray film is wider than across all the other materials c
 
 The trade-off is product specificity: **not all X-ray film is the same**. Medical green-sensitive film (e.g. Fujifilm HR-T, Agfa Curix Ortho) is orthochromatic and fast. Medical blue-sensitive film (older type, some still available as NDT/industrial film) is slower. Direct-exposure X-ray film (no screen required, used for dental or industrial NDT) is slower still (~ISO 25–100) and better suited to this application because it is designed for direct light exposure rather than screen fluorescence.
 
-**Source for ISO figures:** Renner, E., *Pinhole Photography*, 4th ed., Focal Press, 2009 (x-ray film in pinhole cameras discussed); practitioner documentation on Photrio.com (multiple threads on x-ray film pinhole photography, 2018–2024). Specific product ISOs vary; verify against the manufacturer data sheet of the specific film procured.
+**Source for ISO figures:** [Renner, E., *Pinhole Photography*](https://openlibrary.org/search?q=Renner+Pinhole+Photography), 4th ed., Focal Press, 2009 (x-ray film in pinhole cameras discussed); practitioner documentation on [Photrio.com](https://www.photrio.com) (multiple threads on x-ray film pinhole photography, 2018–2024). Specific product ISOs vary; verify against the manufacturer data sheet of the specific film procured.
 
 The critical additions beyond the earlier analysis:
 

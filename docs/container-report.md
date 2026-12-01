@@ -433,4 +433,4 @@ The build from there — frame, tanks, plumbing, panel, electrical, film plane �
 | The Great Picture (Wikipedia) | Light-sealing precedent, materials list | [en.wikipedia.org/wiki/The_Great_Picture](https://en.wikipedia.org/wiki/The_Great_Picture) |
 | Lenox Laser | Precision pinhole fabrication | [lenoxlaser.com](https://lenoxlaser.com/blog/pinholes-and-apertures/) |
 | OSHA Table Z-1 | Ventilation requirements for darkroom chemistry | [osha.gov](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1000TableZ1) |
-| All optical formulas | See pinhole-optics-report.md | — |
+| All optical formulas | Pinhole size, f-number, exposure | [Pinhole Optics Report](pinhole-optics-report.md) |

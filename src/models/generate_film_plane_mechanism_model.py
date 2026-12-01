@@ -396,7 +396,7 @@ def labels():
     L = []
     def txt(s, x, y, z, vx, vy, vz):
         L.append(f'''
-tt = entities.add_text("{s}", Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)}), Geom::Vector3d.new({draw.mm(vx)}, {draw.mm(vy)}, {draw.mm(vz)}))
+tt = entities.add_text("{s}", Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)}), Geom::Vector3d.new({draw.leader_vec(vx, vy, vz)}))
 tt.layer = model.layers["Labels"] rescue nil''')
     txt("PINHOLE (far wall) — the film plane faces it across the throw", PH_X, 0, PH_Z, 60, -50, 30)
     txt(f"Film plane {FP_W_CORNER} x {PZ1 - PZ0} (edges seated in the carriers; bottom @Z{PZ0} above walkway, weight on the bottom rail; top = light guide only)", 2400, FP_Y, PH_Z, 60, 45, 20)

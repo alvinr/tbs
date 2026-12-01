@@ -132,13 +132,13 @@ def overview_labels():
             f'  if hit && hit[1] && hit[1].include?(inst) && (mz - hit[0].z) > 400.mm\n'
             f'    anc = hit[0]\n'
             f'  end\n'
-            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({mm(dx)}, {mm(dy)}, {mm(dz)}))\n'
+            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({leader_vec(dx, dy, dz)}))\n'
             f'  txt.layer = model.layers["Labels"] rescue nil\n'
             f'end')
     for x, y, z, text, dx, dy, dz in OVERVIEW_POINT_LABELS:
         rows.append(
             f'anc = Geom::Point3d.new({mm(x)}, {mm(y)}, {mm(z)})\n'
-            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({mm(dx)}, {mm(dy)}, {mm(dz)}))\n'
+            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({leader_vec(dx, dy, dz)}))\n'
             f'txt.layer = model.layers["Labels"] rescue nil')
     return '\n'.join(rows)
 

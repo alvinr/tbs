@@ -216,7 +216,7 @@ def retainer_dc():
 def labels_ruby():
     def lab(text, pt, vec):
         p = f'[{mm(pt[0])},{mm(pt[1])},{mm(pt[2])}]'
-        v = f'[{mm(vec[0])},{mm(vec[1])},{mm(vec[2])}]'
+        v = f'[{draw.leader_vec(*vec)}]'
         return f'  t = entities.add_text("{text}", {p}, {v}); t.layer = model.layers["Labels"]'
     rows = [
         ("ICP-01 FRONT PLATE (Ø180)", (PDH_PLATE_OD / 2 - 15, PLATE_Y0, 0), (55, -20, 40)),

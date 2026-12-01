@@ -106,7 +106,7 @@ Spec'd 2026-11-20, priced as estimates in `parts.py`; rows are in `src/generator
 - [x] ½in pipe count: water.skp draws ~47.5m of 21mm line (incl. the HDPE trunk) against `pvc-half` 8 sticks (~24m) — recount from the model. — done 2026-11-30.
 - [x] ½in elbows are drawn with a 21mm bend; the real Sch40 ½in elbow is 12.7mm center to socket bottom (Charlotte G). Switch the ½in runs to the real size (moves many legs — a separate pass). — done 2026-11-30.
 - [ ] BV-01 / BV-03 rest on their ply riser blocks, held only by the riser clips (no fastener on the valve, 2026-11-30). The SMC 250 panel bracket does not fit (its plate is normal to the −X handle stem, not the board); revisit with a stainless two-hole strap over each body if the valves need positive fixing.
-- [ ] `PUMP_PIPE_OD` is 21; true ½in Sch40 OD is 21.3. Change it in the held cascade (it feeds every model).
+- [x] (2026-11-30, derived from PVC40_OD) `PUMP_PIPE_OD` is 21; true ½in Sch40 OD is 21.3. Change it in the held cascade (it feeds every model).
 - [x] Two far-board riser clips at X4984 (P-01 → ACC-01) sit 19mm off their pipe (pre-existing). — done 2026-11-30.
 - [x] Pipe clips sized per pipe and firmed (McMaster 3225T27 / 3225T34 / 3225T251), 2026-11-30.
 - [x] Clips drawn at the McMaster clamp drawings' size (3225T27 / 3225T34 / 3225T251), 2026-11-30.

@@ -1251,9 +1251,27 @@ def gate_send_guard() -> tuple[bool, list[str]]:
     return (not msgs), (msgs or ["every model generator's --send goes through the send_model() title guard; none scripts a .skp save"])
 
 
+def gate_label_leaders() -> tuple[bool, list[str]]:
+    """Every 3D-model label leader goes through tbs_draw.leader_vec (offset x LEADER_SCALE, capped at LEADER_MAX), so
+    leaders read the same length in every model.  Fails an add_text whose leader vector is built from raw mm()
+    offsets.  CLICK hints (texts that start with CLICK) are on-screen instructions, not leaders, and stay as drawn."""
+    import glob, re
+    msgs = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "src", "models", "generate_*.py"))):
+        lines = open(f, encoding="utf-8").read().splitlines()
+        for i, line in enumerate(lines):
+            if "add_text(" not in line or "CLICK" in line or "click_text" in line or "LICENSE" in line:
+                continue
+            span = " ".join(lines[i:i + 2])
+            if "leader_vec" not in span and re.search(r"Vector3d\.new\(\{(draw\.)?mm\(|v = f'\[\{mm\(", " ".join(lines[max(0, i - 2):i + 2])):
+                msgs.append(f"{os.path.relpath(f, ROOT)}:{i + 1}  label leader built from raw mm() — use draw.leader_vec(dx, dy, dz)")
+    return (not msgs), (msgs or ["every model label leader goes through draw.leader_vec"])
+
+
 GATES = [
     ("diagrams authored in mm (no canvas scale factor)", gate_diagram_mm_native),
     ("model --send only into its own SketchUp doc; no scripted .skp save", gate_send_guard),
+    ("3D model label leaders via draw.leader_vec", gate_label_leaders),
     ("water pipes: fluid colors + clips on standoff blocks", gate_pipe_fluid_colors),
     ("water pipes supported + connected (no floating clip, no collapsed elbow)", gate_pipe_supports),
     ("license headers on every .py/.rb/.md", gate_license_headers),

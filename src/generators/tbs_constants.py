@@ -913,7 +913,10 @@ PWP_ACC2_X        = (PWP_PANEL_X0 + PWP_PANEL_X1) // 2 + 180   # 3857 — ACC-02
 PWP_ACC2_Z0       = 920                           # ACC-02 base Z (was the old panel bottom; the panel now extends below it)
 
 # Pump manifold pipe (1/2" PVC Sch-40)
-PUMP_PIPE_OD   = 21      # 1/2" nominal HDPE OD (mm)
+# Sch40 PVC pipe OD by nominal size (Charlotte pressure dimensional catalog, eng-specs/charlotte-specs.pdf; ASTM D1785).
+# Every pipe is drawn at its true OD (skill_plumbing_drawing rule 9).
+PVC40_OD = {"1/2": 21.3, "3/4": 26.7, "1": 33.4}
+PUMP_PIPE_OD   = PVC40_OD["1/2"]   # 1/2in water line OD (Sch40 PVC; the 1/2in IPS HDPE trunk shares it)
 PUMP_PIPE_WALL = 3       # pipe wall thickness (mm)
 
 # ���─ Right end zone — 4 IBCs in 2×2 stack (rev 5) ────────────────────────────
@@ -988,9 +991,6 @@ DV_SMC639 = {"RUN_L": 84.0, "BR_L": 50.0, "HUB_D": 32.6, "BODY": 42.0, "H_TOP": 
 # Labeled: length 2.52, body Ø1.44, 1.12 hex ends (across flats; drawn as round across corners), body 0.84 long
 # starting 0.99 from the inlet end.
 CV_SMC685 = {"L": 64.0, "D": 36.6, "D_HEX": 32.8, "BODY_L": 21.3, "BODY_OFF": 25.1}
-# Sch40 PVC pipe OD by nominal size (Charlotte pressure dimensional catalog, eng-specs/charlotte-specs.pdf; ASTM D1785).
-# Every pipe is drawn at its true OD (skill_plumbing_drawing rule 9).
-PVC40_OD = {"1/2": 21.3, "3/4": 26.7, "1": 33.4}
 # Sch40 socket depth (min), Charlotte tapered-socket table (ASTM D2466).
 PVC40_SOCK = {"1/2": 17.5, "3/4": 18.3, "1": 22.2}
 # 1in Sch40 S x S x S tee (Charlotte 401-010): L 3-1/8in overall (run half 39.7), H 1-9/16in center to branch end.

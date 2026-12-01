@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **Label leaders the same length in every 3D model; ½in lines at 21.3mm everywhere.** Every model's label leaders now go through the shared `leader_vec` (×0.6, capped at 400mm), as water.skp already did. A new lint gate blocks a raw-offset leader. `PUMP_PIPE_OD` now derives from the Sch40 table (21 → 21.3mm), so every model draws the ½in lines at their true OD.
 - **EP backboard notched over the Near 4 cantilever plate; clash checker covers the cantilevers.** The EP backboard and its right side lip ran down over the Near 4 walkway cantilever's wall plate (the plate would have bolted through the ply). Both are now notched around it, and the cut sheet shows the notch. `check_interference.py` gains a pass for any part inside a walkway cantilever: clip blocks, washers, ply and boards, which the pipe passes skip. Its box hits are confirmed by an inside-the-solid test so a routed notch reads clear.
 - **Blue-trunk wall clips clear the near-walkway cantilevers.** Two of the trunk's wall-standoff clips sat on the Near 4 / Near 5 cantilever wall plates; the clips now sit midway between cantilever stations, one per rib bay (7, was 6).
 - **Thin clip shims → nylon washers.** The 1.2–3.2mm ply shims under 32 pipe clips (corridor side boards, spine far face) were too thin to cut; each clip tab now sits on 1 or 2 McMaster 90295A218 nylon washers (41, 2× 25-pack, +$12).

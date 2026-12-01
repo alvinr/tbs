@@ -43,7 +43,7 @@ the Ware cyanotype's field baseline does against its calculated 19–38 min.*
 
 None of the affordable processes record red. The historic processes (cyanotype, gum, salt, Van Dyke) see only
 UV and blue: warm skin tones record darker than expected and green foliage goes near-black. Silver-gelatin
-paper and orthochromatic film add green, which gives skin more natural modeling; only panchromatic film covers
+paper and orthochromatic film add green, which gives skin more natural represenation; only panchromatic film covers
 the full visible spectrum (§13).
 
 ### 1.3 Recommendations

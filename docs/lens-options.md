@@ -246,18 +246,24 @@ That fits on **a single standard sheet**, so the materials ruled out for the ful
 come back into play — from silver-gelatin RC paper through X-ray film to sheet film. Their specifications, spectral
 response and costs are in [Photosensitive Plane Options](photosensitive-plane-options.md).
 
-### 8.1 Sheet Sizes Against the Image Circle
+### 8.1 Cut-Sheet Sizes Against the Image Circle
 
-| Sheet | Size | Diagonal | Against the ~479mm circle |
-|---|---|---|---|
-| 8 × 10 in | 203 × 254mm | 325mm | **Whole sheet inside the circle** |
-| 11 × 14 in | 279 × 356mm | 452mm | **Whole sheet inside the circle** |
-| 14 × 17 in (X-ray) | 356 × 432mm | 560mm | Circle sits inside the sheet; corners stay blank |
-| 16 × 20 in | 406 × 508mm | 650mm | Circle sits inside the sheet; corners stay blank |
-| 20 × 24 in | 508 × 610mm | 794mm | Circle sits inside the sheet; corners stay blank |
+Each material comes as **cut sheets** — single flat pieces in standard sizes — and the same size can be either
+**RC paper** (a positive print, straight from the camera) or **sheet film** (a negative, printed afterward).
+X-ray film is sold in its own cut-sheet sizes.
 
-**11 × 14 in** is the largest standard sheet wholly inside the circle; larger sheets record a round image with blank
-corners, which can itself be the composition. The sheet is held at the center of the film plane, on the optical axis.
+| Size | Dimensions | Diagonal | Available as | Against the ~479mm circle |
+|---|---|---|---|---|
+| 8 × 10 in | 203 × 254mm | 325mm | RC paper · sheet film | **Whole sheet inside the circle** |
+| 11 × 14 in | 279 × 356mm | 452mm | RC paper · sheet film | **Whole sheet inside the circle** |
+| 14 × 17 in | 356 × 432mm | 560mm | X-ray film | Circle sits inside the sheet; corners stay blank |
+| 16 × 20 in | 406 × 508mm | 650mm | RC paper · sheet film (special order) | Circle sits inside the sheet; corners stay blank |
+| 20 × 24 in | 508 × 610mm | 794mm | RC paper · sheet film (special order) | Circle sits inside the sheet; corners stay blank |
+
+**11 × 14 in** is the largest standard size wholly inside the circle, in either RC paper or sheet film. Larger
+sheets record a round image with blank corners, which can itself be the composition. The sheet is held at the
+center of the film plane, on the optical axis. Sizes and sources: [Photosensitive Plane Options
+§5, §7, §8](photosensitive-plane-options.md); [Ilford photographic paper](https://www.ilfordphoto.com/photographic-paper).
 
 ### 8.2 Exposure at the Lens Aperture
 

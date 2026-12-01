@@ -90,12 +90,13 @@ nav:
   - "Transportation":
     - "Options": container-transport-options.md
     - "Weight Distribution": weight-distribution-report.md
-  - "Operating Manual": operating-manual.md
+  - "Operating Manual":
+    - "Operating Manual": operating-manual.md
+    - "Subject Composition": subject-composition-report.md
   - Research:
     - "Daily Consumption": daily-consumption-report.md
     - "Container Basics": container-report.md
     - "Optics Report": pinhole-optics-report.md
-    - "Container Optics": pinhole-option-b-optics.md
     - "Lens vs Pinhole": lens-vs-pinhole-exposure.md
     - "Lens Options": lens-options.md
     - "Photosensitive Materials": photosensitive-plane-options.md

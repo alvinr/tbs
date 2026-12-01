@@ -1,13 +1,14 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- © 2026 Alvin Richards -->
-# Container Optics — Depth of Field, Magnification & Subject Distance
+# Subject Composition — Depth of Field, Magnification & Subject Distance
 
 ---
 
 ## 1. Purpose
 
-How sharp a subject renders, how large it lands on the image, and how close it can stand — for TBS-001's
-20 ft container in Orientation B. The pinhole formulas and exposure are the
+Where to place a subject: how sharp it renders, how large it lands on the image, and how close it can
+stand — for TBS-001's fixed geometry. The operator applies it at site setup
+([Operating Manual §4, step 1.1.3](operating-manual.md)). The pinhole formulas and exposure are the
 [Pinhole Optics Report](pinhole-optics-report.md); the orientation choice is the
 [Container Report §4](container-report.md).
 
@@ -273,29 +274,7 @@ place it **at least 7–10 m from the pinhole wall**. Nearer subjects are a deli
 
 ---
 
-## 9. The Other Container Proposals
-
-The 20 ft and 40 ft containers share the same width (<!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm), so
-**Proposals 1, 2 and 4 have identical depth of field, magnification and minimum distances.** Only
-Proposal 3 (end-to-end, f = 12,013mm) differs ([Container Report §6](container-report.md)).
-
-| Parameter | Proposals 1, 2, 4 (f = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm) | Proposal 3 (f = 12,013mm) |
-|-----------|-------------------------------|---------------------------|
-| Pinhole diameter | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | 4.87mm |
-| f-number | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | f/2467 |
-| Minimum blur (at ∞) | **2.15mm** | **4.87mm** |
-| 1:1 magnification distance | **2.34 m** | **12.0 m** |
-| Near DoF (c = 3mm) | **5.9 m** | Not achievable (3 < 4.87) |
-| Near DoF (c = 6mm) | **1.3 m** | **51.8 m** |
-| Near DoF (c = 10mm) | **0.64 m** | **11.4 m** |
-| "All sharp" distance (10 × f) | **~23 m** | **~120 m** |
-
-With a 4.87mm minimum blur, Proposal 3's subjects must be beyond ~120 m to come within 10% of
-it: close and mid-range subjects render far softer than in Proposals 1 and 2.
-
----
-
-## 10. Visual Summary
+## 9. Visual Summary
 
 ```
 TBS-001 — DEPTH OF FIELD ZONES (f = 2337.5mm, d = 2.15mm)
@@ -326,7 +305,7 @@ Distance from pinhole:
 
 ---
 
-## 11. Source References
+## 10. Source References
 
 | Source | Application |
 |--------|-------------|

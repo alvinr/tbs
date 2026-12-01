@@ -56,7 +56,7 @@ info "Syncing markdown files to published/..."
 MD_FILES=(
     "container-report.md"
     "pinhole-optics-report.md"
-    "pinhole-option-b-optics.md"
+    "subject-composition-report.md"
     "lens-options.md"
     "lens-vs-pinhole-exposure.md"
     "photosensitive-plane-options.md"

@@ -72,7 +72,7 @@ Getting it there is deliberately unremarkable: a commercial hire truck, no CDL, 
 | Document | Description |
 |----------|-------------|
 | [Pinhole Optics Report](pinhole-optics-report.md) | Lord Rayleigh formula, f-numbers, exposure calculations |
-| [Container Optics](pinhole-option-b-optics.md) | Detailed optics for the shipping container configuration |
+| [Subject Composition](subject-composition-report.md) | Where to place a subject: depth of field, magnification, framing and minimum distance |
 | [Container Selection & Construction](container-report.md) | Container options, US transport compliance, interior conversion, light-sealing |
 | [Lens Options](lens-options.md) | Coverage problem, thin lens equations, DoF, distortion, recommendations |
 | [Lens vs Pinhole](lens-vs-pinhole-exposure.md) | Why the exposure difference is ~5,500× — full derivation |

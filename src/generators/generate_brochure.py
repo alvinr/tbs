@@ -70,12 +70,12 @@ BROCHURE_EXCLUDE = {
     # Phase-1 brochure condensation (2026-07-07): exploratory / superseded / decision-record content
     # stays on the site but is dropped from the prospectus PDF (the live docs are the deep-dive appendix).
     "film-plane-mechanism-analysis.md",                                       # superseded by film-plane-mechanism-report
-    "lens-options.md", "lens-vs-pinhole-exposure.md", "pinhole-option-b-optics.md",  # optics options not chosen
+    "lens-options.md", "lens-vs-pinhole-exposure.md",                               # optics options not chosen
     "container-transport-options.md", "process-comparison.md",                # alternatives not chosen
     "right-walkway-cantilever-study.md",                                      # decision record
     "component-dimension-audit.md",                                           # internal QA audit
     "cost-analysis-report.md",                                                # overlaps project-cost-breakdown
-    "operating-manual.md",                                                    # operator procedure — not needed for funding/validation
+    "operating-manual.md", "subject-composition-report.md",                   # operator procedure — not needed for funding/validation
     "master-shopping-list.md", "chemistry-shopping-list.md",                  # procurement detail (cost-breakdown carries the money story)
     "distortion-renders.md",                                                  # covered in film-plane + tilt-swing reports
     "light-trap-selection.md", "tray-research.md",                            # material-selection research / decision record — web-only

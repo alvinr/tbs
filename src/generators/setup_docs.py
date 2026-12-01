@@ -45,7 +45,6 @@ MD_FILES = [
     ("tray-research.md",                 (".",           "Tray Material Research")),
     ("container-report.md",              (".",           "Container")),
     ("pinhole-optics-report.md",         (".",           "Optics Report")),
-    ("pinhole-option-b-optics.md",       (".",           "Container Optics")),
     ("lens-vs-pinhole-exposure.md",      (".",           "Lens vs Pinhole")),
     ("lens-options.md",                  (".",           "Lens Options")),
     ("container-transport-options.md",   (".",           "Transportation")),
@@ -62,6 +61,7 @@ MD_FILES = [
     ("chemistry-toxicology-report.md",   (".",           "Chemistry & Toxicology")),
     ("alternative-process.md",           (".",           "Alternative Process")),
     ("operating-manual.md",             (".",           "Operating Manual")),
+    ("subject-composition-report.md",   (".",           "Subject Composition")),
     ("electrical-report.md",            (".",           "Electrical & Systems")),
     ("electrical-safety-report.md",     (".",           "Electrical Safety")),
     ("daily-consumption-report.md",          (".",           "Daily Consumption")),
@@ -355,12 +355,13 @@ nav:
   - "Transportation":
     - "Options": container-transport-options.md
     - "Weight Distribution": weight-distribution-report.md
-  - "Operating Manual": operating-manual.md
+  - "Operating Manual":
+    - "Operating Manual": operating-manual.md
+    - "Subject Composition": subject-composition-report.md
   - Research:
     - "Daily Consumption": daily-consumption-report.md
     - "Container Basics": container-report.md
     - "Optics Report": pinhole-optics-report.md
-    - "Container Optics": pinhole-option-b-optics.md
     - "Lens vs Pinhole": lens-vs-pinhole-exposure.md
     - "Lens Options": lens-options.md
     - "Photosensitive Materials": photosensitive-plane-options.md
@@ -459,7 +460,7 @@ The container travels by commercial hire truck. No CDL required for the operator
 |----------|-------------|
 | [Proposal](funding-proposal.md) | Structured pitch outline for arts foundations, MFA boards, residency programs |
 | [Pinhole Optics Report](pinhole-optics-report.md) | Lord Rayleigh formula, f-numbers, exposure calculations |
-| [Container Optics](pinhole-option-b-optics.md) | Detailed optics for the shipping container configuration |
+| [Subject Composition](subject-composition-report.md) | Where to place a subject: depth of field, magnification, framing and minimum distance |
 | [Lens vs Pinhole](lens-vs-pinhole-exposure.md) | Why the exposure difference is ~5,500× — full derivation |
 | [Lens Options](lens-options.md) | Coverage problem, thin lens equations, DoF, distortion, recommendations |
 | [Lens vs Pinhole](lens-vs-pinhole-exposure.md) | Why the exposure difference is ~5,500× — full derivation |

@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **Construction Phase 1: IBC-3 and its top-cap plumbing go in before Blue IBC-1.** Old step 1.2 (both near totes) splits into 1.2 IBC-3 + its cap plumbing (draw dip tube + bushing, recycle cap inflow, citric-acid dosing plug), while the cap is still open above, and 1.3 Blue IBC-1 stacked on it; later Phase-1 steps renumber to 1.4–1.8 (model, construction report, cross-references). The cap ends hand off to the corridor runs on the straight at their flex jumpers (`drains_ports(ibc3_cap=…)`, `kit(ibc3_cap_split=True)`, `_cap_inflow(split=True)` — construction-only; water/overview output unchanged).
 - **construction.skp clears the full interference check.** The Cct C feed's two build phases hand off mid-span on the ceiling instead of at a corner (no butt corner). The crossing pass checks a run's continuation within the same copy only, since construction draws each step twice (built + to-build) and the other copy had made branches read as crossings.
 - **pinhole-disc-holder.skp disc label on the disc.** Its tip sat on the retaining-ring face (5mm proud of the disc); it now lands on the disc's front face.
 - **spraybar.skp feed labels on their parts.** FEED POLE + BALL JOINT and CENTER FEED pointed at X2399 (the old feed position); they now take their tips from the ball-joint socket and the feed connector.

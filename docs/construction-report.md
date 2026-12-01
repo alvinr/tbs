@@ -49,12 +49,13 @@ bought or steel is cut.
 | # | Step | Depends on | Status |
 |---|------|-----------|:------:|
 | 1.1 | Install the **IBC frame posts** (upright skeleton + feet, on the IBC-frame floor sub-plate) + **plumbing-panel backing** | — | ☐ |
-| 1.2 | Install 2× IBC totes on the **pinhole wall** (near column) — dropped into the post skeleton | 1.1 | ☐ |
-| 1.3 | Install the **panel equipment** (pumps/filters/valves) + **plumb the IBC corridor** (corridor lines only — *sump + supports → 3.2*) + run the filter skid's **DV-01 recycle → IBC-3** and **waste → IBC-4** return lines + run the **Cct-C corridor pump wiring** to the pinhole wall (*the electrical panel (EP) drop is connected in 4.3*) | 1.2 | ☐ |
-| 1.4 | Install **Fan A** (exhaust) + run its **Cct-A cable** along the pinhole-wall trunk and **down to the EP drop** (EP itself lands in Phase 4) — *before the far IBCs bury it* | 1.2 | ☐ |
-| 1.5 | Install 2× IBC totes on the **far wall** (far column), then fit the **frame rails + retaining bars** to trap all totes | 1.4 | ☐ |
-| 1.6 | Survey the floor cross-members, then lay and self-tap the **left-walkway floor-anchor sub-plate** (its size and holes depend on the container; the swing-pivot floor plate and the Phase-3 floor-leg cantilevers bolt to it) | 1.5 | ☐ |
-| 1.7 | Install the **hinge panel** (light-trap door — *excluding* the light-trap drum), its swing-pivot floor plate bolted to the 1.6 sub-plate | 1.2, 1.6 | ☐ |
+| 1.2 | Install **IBC-3** (Brown, near column bottom) and plumb its **top cap** while it is still open above: the **draw dip tube + 2in × ½in bushing**, the **recycle cap inflow** end, and the **citric-acid dosing plug** — *before Blue IBC-1 stacks on and closes over the cap* | 1.1 | ☐ |
+| 1.3 | Stack **Blue IBC-1** on IBC-3 | 1.2 | ☐ |
+| 1.4 | Install the **panel equipment** (pumps/filters/valves) + **plumb the IBC corridor** (corridor lines only — *sump + supports → 3.2*; they join the IBC-3 cap ends from 1.2 at the flex jumpers) + run the filter skid's **DV-01 recycle → IBC-3** and **waste → IBC-4** return lines + run the **Cct-C corridor pump wiring** to the pinhole wall (*the electrical panel (EP) drop is connected in 4.3*) | 1.3 | ☐ |
+| 1.5 | Install **Fan A** (exhaust) + run its **Cct-A cable** along the pinhole-wall trunk and **down to the EP drop** (EP itself lands in Phase 4) — *before the far IBCs bury it* | 1.3 | ☐ |
+| 1.6 | Install 2× IBC totes on the **far wall** (far column), then fit the **frame rails + retaining bars** to trap all totes | 1.5 | ☐ |
+| 1.7 | Survey the floor cross-members, then lay and self-tap the **left-walkway floor-anchor sub-plate** (its size and holes depend on the container; the swing-pivot floor plate and the Phase-3 floor-leg cantilevers bolt to it) | 1.6 | ☐ |
+| 1.8 | Install the **hinge panel** (light-trap door — *excluding* the light-trap drum), its swing-pivot floor plate bolted to the 1.7 sub-plate | 1.3, 1.7 | ☐ |
 
 **Exit gate:** frame square, totes restrained, IBC plumbing pressure-checked, left sub-plate fixed.
 
@@ -83,10 +84,10 @@ plumbing, the film-plane support, and the walkway.
 | 3.1 | Install the **pinhole-wall ply backing** (mounts the filter skid) | Phase 2 | ☐ |
 | 3.2 | Install **cantilevers on the far + right walls** | Phase 2 | ☐ |
 | 3.3 | Install **cantilevers on the near wall** | 3.2 | ☐ |
-| 3.4 | Lay the **under-grate ribbons** (sump line + skid ribbon legs — tray-sump→P-04 suction, DV-02 waste, P-02→ACC-02 — + pipe support beams) **and install the pinhole filter skid** (F-1..F-3 + P-04/SV-02/DV-02 + ACC-02 + skid-side plumbing; mounts to the 3.1 backing; connects to the recycle→IBC-3 + waste returns from 1.3) — *span the space, so after the beams and both cantilever sets, before the grate*. Test-fit the walkway before gluing, to locate the grating pass-through holes. | 3.1, 3.2, 3.3 | ☐ |
+| 3.4 | Lay the **under-grate ribbons** (sump line + skid ribbon legs — tray-sump→P-04 suction, DV-02 waste, P-02→ACC-02 — + pipe support beams) **and install the pinhole filter skid** (F-1..F-3 + P-04/SV-02/DV-02 + ACC-02 + skid-side plumbing; mounts to the 3.1 backing; connects to the recycle→IBC-3 + waste returns from 1.4) — *span the space, so after the beams and both cantilever sets, before the grate*. Test-fit the walkway before gluing, to locate the grating pass-through holes. | 3.1, 3.2, 3.3 | ☐ |
 | 3.5 | **Extend plumbing** to the pinhole-wall panel | 3.4 | ☐ |
 | 3.6 | Install the **processing tray** | 3.2 | ☐ |
-| 3.7 | Install the **left-walkway floor-leg cantilevers** (bolt onto the 1.6 sub-plate) | 1.6, 3.4 | ☐ |
+| 3.7 | Install the **left-walkway floor-leg cantilevers** (bolt onto the 1.7 sub-plate) | 1.7, 3.4 | ☐ |
 | 3.8 | Install the **film-plane beams** + **combined corner plates** (FP ↔ right-walkway) | 3.2 | ☐ |
 | 3.9 | Install the **walkway** (grating on all cantilevers) | 3.3, 3.4, 3.7, 3.8 | ☐ |
 
@@ -102,9 +103,9 @@ plumbing, the film-plane support, and the walkway.
 |---|------|-----------|:------:|
 | 4.1 | Mount the **external power panel box** (the flanged wall-penetration box — its **E-stop** device + **PV disconnect** are fitted in 4.2) | Phase 3 | ☐ |
 | 4.2 | Install the **interior electrical panel** (EP core + external links) + **E-stop** + **PV disconnect** + cabling + **batteries** | 4.1 | ☐ |
-| 4.3 | **Connect the Cct-C corridor wiring to the EP** (the corridor run was pre-installed to the pinhole wall in 1.3 — this closes the EP drop) | 4.2 | ☐ |
+| 4.3 | **Connect the Cct-C corridor wiring to the EP** (the corridor run was pre-installed to the pinhole wall in 1.4 — this closes the EP drop) | 4.2 | ☐ |
 | 4.4 | **Hang the lights** | Phase 3 | ☐ |
-| 4.5 | Install **Fan B** + its **Cct-B wiring** + the **chem-prep shelf**; terminate the remaining circuit runs (Fan A + Cct-A were 1.4, pump Cct-C 1.3 + 4.3, lights 4.4) | 4.2, 4.3, 4.4 | ☐ |
+| 4.5 | Install **Fan B** + its **Cct-B wiring** + the **chem-prep shelf**; terminate the remaining circuit runs (Fan A + Cct-A were 1.5, pump Cct-C 1.4 + 4.3, lights 4.4) | 4.2, 4.3, 4.4 | ☐ |
 
 **Exit gate:** every circuit terminated, continuity + insulation tested, E-stops verified.
 

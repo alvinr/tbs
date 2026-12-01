@@ -799,7 +799,7 @@ def _side_entry(p, nm, approach, x, yface, z, into, col, drop=-150, check=True):
     return af
 
 
-def _cap_inflow(p, nm, yd, approach, col):
+def _cap_inflow(p, nm, yd, approach, col, split=False):
     """Bottom-tier top-cap inflow. `approach` ends in the corridor at (x, y, STACK_IN_Z); the line then runs into the
     tote through the cage mesh under the top rail, along X over the bottle top beside the cap, rises into the upper
     pallet's open underside and turns down (hard elbow) into the cap's 2in x 1/2in bushing. Flex jumper on the X run."""
@@ -807,11 +807,20 @@ def _cap_inflow(p, nm, yd, approach, col):
     into = -1 if yd < IBC_FAR_Y else 1
     yr = yd + IBC_D / 2 - into * (IBC_CAP_D / 2 + RP + 10)
     x, bz = approach[-1][0], ctop + CAP_BUSH_H
-    wp = list(approach) + [(x, yr, STACK_IN_Z), (cx, yr, STACK_IN_Z), (cx, yr, CAP_HI_Z), (cx, cy, CAP_HI_Z), (cx, cy, bz)]
-    p.append(pvc_run(nm, wp, RP, color=col))
-    p.append(draw.ruby_cylinder(nm + " cap inflow bushing (2in MNPT x 1/2in FNPT)", cx, cy, ctop, IBC_CAP_PORT_D / 2,
-                                CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
+    tail = [(cx, yr, STACK_IN_Z), (cx, yr, CAP_HI_Z), (cx, cy, CAP_HI_Z), (cx, cy, bz)]
+    if not split:
+        p.append(pvc_run(nm, list(approach) + [(x, yr, STACK_IN_Z)] + tail, RP, color=col))
+        cap = []
+    else:    # the cap end as its own run, handed off on the straight at the jumper's tote-side end
+        s0 = (cx + (2 * RP + 6) * (1 if x > cx else -1), yr, STACK_IN_Z)
+        p.append(pvc_run(nm, list(approach) + [(x, yr, STACK_IN_Z), s0], RP, color=col))
+        cap = [pvc_run(nm + " (cap end)", [s0] + tail, RP, color=col)]
+        p.extend(cap)
+    cap.append(draw.ruby_cylinder(nm + " cap inflow bushing (2in MNPT x 1/2in FNPT)", cx, cy, ctop, IBC_CAP_PORT_D / 2,
+                                  CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
+    p.append(cap[-1])
     _flex_jumper(p, nm, (cx, yr, STACK_IN_Z), (x, yr, STACK_IN_Z), col, start=2 * RP + 6)
+    return cap
 
 
 # Pumps in a SINGLE vertical column (like the filter row) at (PXC, CTR_Y); IN −Yd / OUT +Yd.
@@ -1486,11 +1495,11 @@ def end_wall():
                        color=draw.C_SHELL, alpha=0.12)
 
 
-def drains_ports(sump_on_skid=False):
+def drains_ports(sump_on_skid=False, ibc3_cap=None):
     """The X1/X3/X4 end-wall bulkhead ports + their lines: X1 fresh-fill (single check → tee →
     BOTH Blue totes) and the X3/X4 drains (tote-bottom pickups → panel pumps P-05/P-03 → ports).
     The pumps themselves are on the panel (equipment())."""
-    p = []
+    p, cap3 = [], []                                     # cap3: IBC-3 cap-end pieces (ibc3_cap="only"/"without" split them out)
     def pipe(nm, wp, col, r=RP): p.append(pvc_run(nm, wp, r, color=col, ))
     ew = ov.C_LEN                                        # 5893 — end wall
 
@@ -1530,13 +1539,20 @@ def drains_ports(sump_on_skid=False):
         #    upper pallet → corridor → down the near board through BV-14 → tee at the P-02 riser foot → P-02 / P-05 ──
         (_, _, _), (d3x, d3y, d3t) = ib.cap_ports(ib.BROWN_IBC_Y, 0)
         tx3, ty3, tz3 = IBC3_TEE
-        p.append(draw.ruby_cylinder("IBC-3 cap draw bushing (2in MNPT x 1/2in FNPT)", d3x, d3y, d3t,
-                                    IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
-        pipe("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee",
-             [(d3x, d3y, DIP_FOOT_Z - ov.IBC_H_1000), (d3x, d3y, CAP_HI_Z), (IBC3_CAP_EXIT_X, d3y, CAP_HI_Z),
-              (IBC3_CAP_EXIT_X, d3y, STACK_IN_Z), (IBC3_CAP_EXIT_X, IBC3_DIP_YD, STACK_IN_Z),
-              (IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z), (IBC3_DRAW_X, ty3, STACK_IN_Z), (IBC3_DRAW_X, ty3, IBC3_JOG_Z), (IBC3_LOW_X, ty3, IBC3_JOG_Z),
-              (IBC3_LOW_X, ty3, tz3), (tx3, ty3, tz3)], draw.C_IBC_BROWN)
+        cap3 = [draw.ruby_cylinder("IBC-3 cap draw bushing (2in MNPT x 1/2in FNPT)", d3x, d3y, d3t,
+                                   IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z")]
+        p.append(cap3[0])
+        cap_wp = [(d3x, d3y, DIP_FOOT_Z - ov.IBC_H_1000), (d3x, d3y, CAP_HI_Z), (IBC3_CAP_EXIT_X, d3y, CAP_HI_Z),
+                  (IBC3_CAP_EXIT_X, d3y, STACK_IN_Z), (IBC3_CAP_EXIT_X, IBC3_DIP_YD, STACK_IN_Z)]
+        corr_wp = [(IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z), (IBC3_DRAW_X, ty3, STACK_IN_Z), (IBC3_DRAW_X, ty3, IBC3_JOG_Z), (IBC3_LOW_X, ty3, IBC3_JOG_Z),
+                   (IBC3_LOW_X, ty3, tz3), (tx3, ty3, tz3)]
+        if ibc3_cap is None:
+            pipe("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", cap_wp + corr_wp, draw.C_IBC_BROWN)
+        else:    # construction: the cap end goes in with IBC-3 (before Blue #1 stacks on it), handed off at the jumper
+            s3 = (IBC3_CAP_EXIT_X + (2 * RP + 6) * (1 if IBC3_DRAW_X > IBC3_CAP_EXIT_X else -1), IBC3_DIP_YD, STACK_IN_Z)
+            cap3.append(pvc_run("IBC-3 dip tube (cap end) -> draw jumper", cap_wp + [s3], RP, color=draw.C_IBC_BROWN))
+            p.append(cap3[-1])
+            pipe("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", [s3] + corr_wp, draw.C_IBC_BROWN)
         _flex_jumper(p, "IBC-3 draw (cap)", (IBC3_CAP_EXIT_X, IBC3_DIP_YD, STACK_IN_Z), (IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z),
                      draw.C_IBC_BROWN, start=2 * RP + 6)
         p.append(ball_valve("BV-14 (IBC-3 draw)", IBC3_DRAW_X, ty3, BV14_Z, "z", hdir="-x"))
@@ -1630,6 +1646,10 @@ def drains_ports(sump_on_skid=False):
             (ew - 130, COL_R, p3o[2]), (ew - 130, COL_R, EXT_DRAIN_4_H), (ew - 60, COL_R, EXT_DRAIN_4_H)]
     pipe("P-03 -> X4 end-wall port", _p03, draw.C_PIPE_WASTE)   # OUT turns one elbow out of the port
     port_jumper(p, "P-03 discharge jumper", _p03)
+    if ibc3_cap == "only":
+        return "\n".join(cap3)
+    if ibc3_cap == "without":
+        return "\n".join(x for x in p if all(x is not c for c in cap3))
     return "\n".join(p)
 
 

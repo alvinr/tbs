@@ -202,7 +202,7 @@ diverter = cp.diverter
 DV01_CX, DV01_CY, DV01_CZ = 4775, cp.CTR_Y + 60, 235   # nudged 25mm −X toward the walkway; still +X enough that the port turns run square (DCY drives the filtered-line ribbon notch — don't nudge in Yd without decoupling it)
 
 
-def kit(part="all", p02_on_corridor=False):
+def kit(part="all", p02_on_corridor=False, ibc3_cap_split=False):
     """Pinhole-wall FILTER SKID (Phase-2 topology).  The tray drain feeds the filters:
     tray sump → P-04 → SV-02 (sample) → DV-02 → F1 → F2 → F3 → SV-01 (sample) → DV-01 →
     IBC-3 recycle / IBC-4 waste.  Separately, P-02 (corridor) recirculates the clean IBC-3
@@ -359,13 +359,13 @@ def kit(part="all", p02_on_corridor=False):
     r_ex = 4748                                          # corridor crossing X, just −X of DV-01 (clear of the tap 4880 + pump column 4934) and 1in-clear of the IBC-3 draw riser (X4790)
     rc_x = ma_rc_mouth[0] + 2 * rp + 1                   # recycle riser X: the 1/2in elbow clears the male adapter's socket
     _rec0 = len(p)                                        # capture the recycle-leg elements _cap_inflow is about to append (part='recycle')
-    cp._cap_inflow(p, "DV-01 recycle -> IBC-3 top cap", ib.BROWN_IBC_Y,
+    recycle_cap = cp._cap_inflow(p, "DV-01 recycle -> IBC-3 top cap", ib.BROWN_IBC_Y,
         [dv_rc_pe,                                       # out of the +X recycle port's male adapter (z235)
          (rc_x, DCY, DCZ),                               # +X OUT of the port — 90° #1 clear of the adapter socket
          (rc_x, cp.SB_RISER_YD_FAR, DCZ),                # +Yd onto the FAR support-board riser plane (#29)
          (rc_x, cp.SB_RISER_YD_FAR, cp.STACK_IN_Z),      # RISE up the board face to the cap-inflow crossing level
          (r_ex, cp.SB_RISER_YD_FAR, cp.STACK_IN_Z)],     # −X along the far board, then −Yd across the corridor into IBC-3
-        draw.C_IBC_BROWN)
+        draw.C_IBC_BROWN, split=ibc3_cap_split)
     recycle_elems = list(p[_rec0:])                      # the DV-01 recycle→IBC-3 pieces, captured by identity (material names leak across pipes — don't match by substring)
     # 6. DV-01 WASTE (branch, z+) → the shared IBC-4 merge tee's z− branch (DV-02's waste also lands here,
     #    on the tee run, so the two legs make ONE tote entry).
@@ -387,8 +387,10 @@ def kit(part="all", p02_on_corridor=False):
     # recycle_elems capture above).  recycle+waste+brown_ribbon+skid == all in BOTH P-02 modes:
     #   • P-02 on wall  (Phase-1): brown_full is in `p`; split into brown_ribbon (→3.2) + brown_rise (→skid).
     #   • P-02 on corridor (Phase-2): no wall suction — brown_ribbon is empty, recycle+waste+skid == all.
-    if part == "recycle":
-        return "\n".join(recycle_elems)
+    if part == "recycle":     # with ibc3_cap_split, less the IBC-3 cap end (part="ibc3-cap", installed with the tote)
+        return "\n".join(x for x in recycle_elems if not (ibc3_cap_split and any(x is c for c in recycle_cap)))
+    if part == "ibc3-cap":
+        return "\n".join(recycle_cap)
     if part == "waste":
         return waste_pipe
     if part == "brown_ribbon":

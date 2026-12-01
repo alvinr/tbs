@@ -169,7 +169,8 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
     `mute` (0–1) desaturates the bottle/pallet colors toward neutral so the stack
     reads as quiet CONTEXT (a faint tint) rather than saturated volumes — used where
     the IBC stack is a backdrop to other key systems (e.g. the corridor plumbing view).
-    `cols`: "both" (default), "near" (pinhole-wall column only), or "far" (far column only)
+    `cols`: "both" (default), "near" (pinhole-wall column only), "far" (far column only), or one near tote
+    ("near-bottom" = IBC-3 Brown, "near-top" = Blue #1)
     — used by the construction model to install the two columns as separate build steps.
 
     OWNER: this model. Overview + the water/construction models draw it as context via
@@ -183,6 +184,10 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
         totes = totes[:2]     # near / pinhole-wall column (Brown + Blue #1)
     elif cols == "far":
         totes = totes[2:]     # far column (Waste + Blue #2)
+    elif cols == "near-bottom":
+        totes = totes[:1]     # IBC-3 Brown alone (its cap is plumbed before Blue #1 stacks on it)
+    elif cols == "near-top":
+        totes = totes[1:2]    # Blue #1, stacked on IBC-3
     for nm, yd, z0, col in totes:
         parts.append(_pallet(nm, yd, z0, draw.mute_hex(draw.C_PALLET, mute), alpha if mute else None))
         parts.append(draw.ruby_box(f"{nm} bottle",

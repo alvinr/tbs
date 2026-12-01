@@ -246,6 +246,7 @@ CORNER_PLATE_CUT = 152.4   # L-gusset overall span along each frame member (mm) 
 CORNER_PLATE_T   = 6.35    # plate thickness (mm) = 1/4"
 CORNER_PLATE_HOLE_EDGE = 25.4  # J5 bolt edge distance from the arm edge (mm, 1") — >2xM6 dia
 CORNER_PLATE_HOLE_SP   = 38     # J5 bolt pair spacing along each arm (mm)
+CORNER_PLATE_HOLE_P0   = 96     # J5 first bolt of each pair, from the frame corner along its arm (mm); 2nd at +HOLE_SP
 
 # ── Pinhole disc holder (front board) — replaces the retired tilt-swing mechanism ─────────────
 # The interchangeable Ø80 carrier is clamped against a neoprene light-seal washer by a circular

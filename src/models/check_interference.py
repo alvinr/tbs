@@ -733,7 +733,8 @@ def bolts_pass(data, edge_factor=1.5, proj_tol=25.0, grace_mm=1.0):
     # nominal-OK.  grace_mm suppresses exact-threshold boundary hits.  This is a TRIAGE list: when a bolt
     # pierces several members the WORST-edge member is named, which may be an incidental notched-beam
     # remnant rather than the primary gripped plate — a human confirms.
-    shanks = [g for g in data if is_grip_bolt(g["n"]) and g.get("p") != "Cantilever Types"]   # the catalog has no members to grip
+    shanks = [g for g in data if is_grip_bolt(g["n"]) and g.get("p") != "Cantilever Types"   # the catalog has no members to grip
+              and "(Movement " not in g["n"]]   # Movement demos re-draw the Corners hardware, displaced, in a scene of their own
     solids = [g for g in data if g.get("co") and (
               (is_readable_solid(g["n"]) and not is_fastener(g["n"]) and classify(g["n"])[0] not in ("pipe", "skip"))
               or any(k in g["n"].lower() for k in _BOLT_MEMBER_KEYS))

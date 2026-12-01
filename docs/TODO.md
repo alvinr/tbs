@@ -9,6 +9,12 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ---
 
+## 🌀 Ventilation fans → Orion OD172SAP-12HB (2026-11-30)
+The energy model, parts list (Digi-Key), ventilation + electrical reports and diagrams now carry the Orion OD172SAP-12HB (12V DC, 1.9 A / 22.8 W, 230 CFM, 2-lead, no speed control).
+- [ ] Confirm the rated current, airflow and price against the Orion datasheet (owner pulling it); `FAN_DRAW_A` in `tbs_constants.py` and the `axial-fan-150` part carry the element14 / Digi-Key listing values until then.
+- [ ] Geometry: the fan frame is 172 × 150 × 51mm, not the modeled 150 × 150 × 50 (`FAN_DIAM` / `FAN_BODY_D`). Update the fan bodies, mounting cut-outs and the 150mm round-duct adapter in the 3D models (overview, lighttrap, electrical, construction) and the ventilation / hinged-panel / cut-sheet 2D — a model cascade, held for a separate pass.
+- [ ] The ventilation report's ~14 air changes per hour rests on ~200 CFM through-flow; re-check against the datasheet's fan curve at the duct + baffle pressure drop.
+
 ## 🔩 film-plane-mechanism.skp — open bolt flags (2026-11-30) — closed
 The `--bolts` pass on the live film-plane-mechanism model shows 6 open advisory flags (the same before and after the 2026-11-30 checker changes). Triage each: fix, or sanction in `_SANCTIONED_BOLT` with a reason.
 - [x] 4× Frame-corner bolt (the whole-plane Tilt/Swing demo copies, e.g. "(293,160)"): edge 4.8mm < 9mm in the Output stub 3/8. The stub is a shaft (a mechanism part), not a gripped plate, so this is likely a sanction (or add "stub" to `_MECH_KEYS`).

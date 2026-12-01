@@ -111,9 +111,10 @@ TYPES = [
 #     is an optional humidity upgrade. `filter-machine-screws` stay zinc (dry, behind the housings).
 PARTS: list[Part] = [
     # ═══ ventilation (§5b) — proves the schema; sums to EXPECTED['ventilation'] = 824 ═══
-    Part("axial-fan-150", "150×150×50mm axial fans (12V DC)", "ducting-ventilation",
-         "ventilation", 2, "ea", 25, 25, "Amazon", part_no="B091BTFBD9", url="https://www.amazon.com/dp/B091BTFBD9",
-         spec="12V DC, ~150–200 CFM each — DA15050B12H (B091BTFBD9), 150×150×50mm, 12V 1.80A, dual-ball. ⚠ NOT the GDSTIME/Wathai '15050' Amazon fans (those are 110/120V AC) — this is the 12V DC part. Price est — confirm.",
+    Part("axial-fan-150", "Orion Fans OD172SAP-12HB 12V DC axial fan, 172×150×51mm", "ducting-ventilation",
+         "ventilation", 2, "ea", 116.88, 116.88, "Digi-Key", part_no="OD172SAP-12HB",
+         url="https://www.digikey.com/en/products/detail/orion-fans/OD172SAP-12HB/2621080",
+         spec="Fan A (exhaust) + Fan B (intake). 12V DC, 1.9A (22.8W), 230 CFM free air, 52 dBA, 3,200 rpm, ball bearing, 2 leads (no speed control). 172×150×51mm (the standard 6in DC frame). Datasheet: Orion OD172SAP series (Mouser-hosted). Specs from the element14 listing; Digi-Key $116.88 from its search listing (2026-11-30) — confirm price and current against the datasheet.",
          dims="150×150×50", modeled_const="FAN_DIAM/FAN_BODY_D", audit_status="✅ FIXED"),
     Part("evap-cooler-mc18m", "Evaporative cooler", "ducting-ventilation",
          "ventilation", 1, "ea", 109, 109, "Home Depot", part_no="MC18MT", url="https://www.homedepot.com/p/321429692",

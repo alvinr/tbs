@@ -24,7 +24,7 @@ from tbs_constants import (
 )
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_rect, leader, draw_notes
 from tbs_title_block import title_block
-from tbs_constants import DIAGRAM_DPI, RAIL_X_L
+from tbs_constants import DIAGRAM_DPI, RAIL_X_L, FAN_DRAW_W
 
 # ── Local palette (not in tbs_constants — specific to this diagram) ──────────
 C_SOLAR = "#D4EDDA"   # evap cooler fill
@@ -198,7 +198,7 @@ def draw_sheet1():
                 xytext=(pf_a_x0 + PF_T + 16.25, FA_Y),
                 arrowprops=dict(arrowstyle="-|>", color="#D32F2F", lw=1.2, alpha=0.6), zorder=6)
 
-    ann(ax, f"Cct A  |  {FAN_DIAM}mm compact axial panel fan\n5A / 16AWG / 60W / 150+ CFM\n~50mm body depth",
+    ann(ax, f"Cct A  |  {FAN_DIAM}mm compact axial panel fan\n5A / 16AWG / {FAN_DRAW_W:g}W / 230 CFM\n~50mm body depth",
         (FA_X, FA_Y - R_PF), (FA_X + 35, FA_Y - 55), size=7.5)
     ann(ax, "HIGH POSITION\n~2000mm AFF",
         (FA_X, FA_Y - R_PF), (FA_X + 30, FA_Y - 25), size=7.5)
@@ -247,7 +247,7 @@ def draw_sheet1():
                 xytext=(pf_x0 - 1.25, FB_Y),
                 arrowprops=dict(arrowstyle="-|>", color=C_CL, lw=1.2, alpha=0.6), zorder=6)
 
-    ann(ax, f"Cct B  |  {FAN_DIAM}mm compact axial panel fan\n5A / 16AWG / 60W / 150+ CFM\n~50mm body depth  ·  275mm cone margin",
+    ann(ax, f"Cct B  |  {FAN_DIAM}mm compact axial panel fan\n5A / 16AWG / {FAN_DRAW_W:g}W / 230 CFM\n~50mm body depth  ·  275mm cone margin",
         (FB_X, FB_Y + R_PF), (FB_X - 50, FB_Y + 55), size=7.5)
     ann(ax, "LOW POSITION\n~600mm AFF",
         (FB_X, FB_Y + R_PF), (FB_X - 30, FB_Y + 25), size=7.5)
@@ -616,7 +616,7 @@ def draw_sheet2():
 
     ax.text(520, FCZ + PF_R - 20,
             f"{FAN_DIAM}mm COMPACT AXIAL PANEL FAN  ·  Fan A (exhaust, this sheet) — wall-mounted (L-bracket wraps the hole edge + Tek screws)\n"
-            "SAME fan body as Fan B; Fan B mounts to the plywood panel via tee-nuts — see SHEET 3  ·  Cct A/B · 60W · 150+ CFM",
+            f"SAME fan body as Fan B; Fan B mounts to the plywood panel via tee-nuts — see SHEET 3  ·  Cct A/B · {FAN_DRAW_W:g}W · 230 CFM",
             ha="center", va="top", fontsize=8.0, fontweight="bold", color=C_OUT, zorder=10)
 
     # ── Airflow arrows ────────────────────────────────────────────────────────
@@ -787,7 +787,7 @@ def draw_sheet3():
             xb = fanx0 + PF_BD * bxo
             ax.plot([xb - 5, xb + 5], [FCZ + sgn * hub_d / 2, FCZ + sgn * (PF_R - 6)],
                     color=C_DIM, lw=1.3, alpha=0.55, zorder=7)
-    ann(ax, f"{FAN_DIAM}mm COMPACT AXIAL PANEL FAN — Fan B (intake)\nSAME fan body as Fan A · Cct B · 60W · 150+ CFM",
+    ann(ax, f"{FAN_DIAM}mm COMPACT AXIAL PANEL FAN — Fan B (intake)\nSAME fan body as Fan A · Cct B · {FAN_DRAW_W:g}W · 230 CFM",
         (fanx0 + PF_BD / 2, FCZ - PF_R - 8), (fanx0 + PF_BD / 2 - 20, FCZ - PF_R - 60))
 
     # ── Baffle duct (interior of the ply) — light-trap, same as Fan A ──

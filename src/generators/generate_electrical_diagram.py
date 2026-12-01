@@ -24,7 +24,7 @@ from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, draw_pipe_path, LBL_BG
 from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
                               draw_wr_duplex_outlet, draw_estop_22mm)
-from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W
+from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W, FAN_DRAW_W
 from tbs_constants import PH_FNO  # noqa: E402
 from tbs_constants import DIAGRAM_DPI, FONT, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WALL
 
@@ -300,9 +300,9 @@ def draw_sheet1():
     # ── CIRCUITS — right column ───────────────────────────────────────────────
     circuits = [
         # letter, name, fuse, wire, load, note, color
-        ("A", f"VENTILATION FAN\nEXHAUST  (Ø{FAN_DIAM}mm)",  "5A",  "12 AWG", "60W",
+        ("A", f"VENTILATION FAN\nEXHAUST  (Ø{FAN_DIAM}mm)",  "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
          "Sealed end wall (X=5893mm)  |  below X1, in corridor  |  Yd=1181mm", C_ALUM),
-        ("B", f"VENTILATION FAN\nINTAKE  (Ø{FAN_DIAM}mm)",   "5A",  "12 AWG", "60W",
+        ("B", f"VENTILATION FAN\nINTAKE  (Ø{FAN_DIAM}mm)",   "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
          "Cargo door panel (X=0)  |  low position  |  Yd=365mm", C_ALUM),
         ("C1", "WATER PUMPS\n(corridor)",       "15A", "12 AWG", f"{PUMP_DRAW_W}W",
          "P-01/02/03/05, corridor panel (Yd=1046–1316)  |  one at a time  |  P-03/05 local sw S-03/05", C_PUMP_TINT),
@@ -846,12 +846,12 @@ def draw_sheet2():
     # Fan A — Exhaust (far end wall)
     leader(ax, FA_X + 50, FA_Y + 50,
            FA_X + 600, FA_Y + 250,
-           "Exhaust fan (A)\n6\" DC  60W",
+           f"Exhaust fan (A)\n6\" DC  {FAN_DRAW_W:g}W",
            fs=6.5, ha="right")
     # Fan B — Intake (cargo door panel)
     leader(ax, FB_X - 50, FB_Y + 50,
            FB_X - 480, FB_Y + 350,
-           "Intake fan (B)\n6\" DC  60W",
+           f"Intake fan (B)\n6\" DC  {FAN_DRAW_W:g}W",
            fs=6.5)
     # Pump — Cct C1 (corridor pumps on the plumbing panel)
     leader(ax, PUMP_CX, OY + wt + (CORRIDOR_YD_NEAR + CORRIDOR_W/2) * S_yd,
@@ -1570,8 +1570,8 @@ def draw_sheet5():
     R = mpatches.Rectangle
     # letter, circuit name, fuse, wire, load, color (= 3D model CCT color)
     CIRCUITS5 = [
-        ("A", "Vent fan — exhaust",  "5A",  "12 AWG", "60 W",   "#C0392B"),
-        ("B", "Vent fan — intake",   "5A",  "12 AWG", "60 W",   "#E67E22"),
+        ("A", "Vent fan — exhaust",  "5A",  "12 AWG", f"{FAN_DRAW_W:g} W",   "#C0392B"),
+        ("B", "Vent fan — intake",   "5A",  "12 AWG", f"{FAN_DRAW_W:g} W",   "#E67E22"),
         ("C1", "Corridor pumps",     "15A", "12 AWG", f"{PUMP_DRAW_W} W",   "#2980B9"),
         ("C2", "Tray-drain P-04",    "10A", "12 AWG", f"{PUMP_DRAW_W} W",   "#2980B9"),
         ("D", "Safelight",           "5A",  "12 AWG", "15 W",   "#8E44AD"),

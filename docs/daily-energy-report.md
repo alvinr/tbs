@@ -14,7 +14,7 @@ separately (§6): it is a per-resupply servicing event, *not* a daily one.
 
 ## 2. The Operating Day
 
-A pinhole exposure uses one film plane at a time, so prints are **sequential**: load →
+A pinhole exposes one print at a time, so prints are **sequential**: load →
 expose → develop & wash → cleanup, then the next. One cycle is ~182 min (~3 h), of which
 the **exposure is 37.5 min**. A realistic daylight field day is therefore **~3 prints**
 (≈ 9 h of cycles + setup/teardown); 4 is achievable when pushing, 2 on a short/poor-light
@@ -155,7 +155,7 @@ pack** extend it? Two limits compete: **power** and **clean water**.
 ### 8.1 Power is not the limit (with sun)
 
 Every month makes more than a 3-print day draws — at least +<!-- BEGIN energy:worst-net-3 -->1,196<!-- END energy:worst-net-3 --> Wh/day (§7) — so with sun the battery does
-not run down over a deployment. The battery rides out *cloudy* days, and the pack count sets that reserve:
+not run down over a deployment. The battery runs out *cloudy* days, and the pack count sets that reserve:
 
 | Battery | Usable | No-sun reserve (at ~<!-- BEGIN energy:daily-wh-3 -->1,295<!-- END energy:daily-wh-3 --> Wh/day) | With sun, 3 prints/day |
 |---|--:|--:|---|

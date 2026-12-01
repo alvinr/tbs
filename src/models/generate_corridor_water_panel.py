@@ -1108,6 +1108,14 @@ SPINE_HOLES = [               (ov.IBC_COL_X + 830, WASTE_ENTRY_Z, RPH),  # IBC-4
                (X3_CROSS_X, _piz("P-05"), RPH)]   # P-05 → X3 brown crossing
 
 
+def valve_riser(tag, x, z):
+    """Ply riser block (18mm offcuts) from the near board face out to a stand-off valve's lugged body (SMC 250,
+    handle −X), so the valve bears on the board."""
+    b, y0 = BV_SMC250, YD_NEAR + EQT
+    return draw.ruby_box(f"{tag} ply riser block (18mm ply offcuts)", x - b["BLK_UP"], y0, z - b["L"] / 2,
+                         b["BLK_UP"] + b["BLK_DN"], VALVE_STANDOFF_YD - b["BLK_W"] / 2 - y0, b["L"], color=draw.C_PLY)
+
+
 def board_valves():
     """Valves that sit in front of a side support board: (side, tag, x, z, flow axis, size). Each gets a
     through-notch in its board (the 1in union nut and the 1/2in valve's lugged center block are wider than the riser's standoff), and no riser clip lands on it."""
@@ -1430,6 +1438,7 @@ def plumbing(part="all", sump_on_skid=False):
                             nut_end=1 if tag == "BV-12" else -1))   # BV-12's union up, clear of the BV-16 riser's clip
     port_jumper(p, "P-01 suction jumper", [pin("P-01"), (PXC, PORT_TURN_YD_IN, z01), (bvx, PORT_TURN_YD_IN, z01), (bvx, bvy, turnz)])
     p.append(ball_valve("BV-01 (P-01 suction)", bvx, bvy_rear, BV01_Z, "z", hdir="-x"))
+    p.append(valve_riser("BV-01", bvx, BV01_Z))
     for _cz in (BV01_Z - VALVE_CLIP_OFF_H, BV01_Z + VALVE_CLIP_OFF_H):   # straddle BV-01 on deep blocks off the near board
         p.append(clip_on_block("Riser P-clip (near)", bvx, _cz, YD_NEAR + EQT, bvy_rear, True))
     # Blue supply IN LINE through ACC-01 (like a filter in the chain): P-01 OUT → ACC IN (+Yd),
@@ -1532,10 +1541,7 @@ def drains_ports(sump_on_skid=False):
         pipe("IBC-3 tee -> P-02 suction", _p02s, draw.C_IBC_BROWN)
         port_jumper(p, "P-02 suction jumper", _p02s)
         p.append(ball_valve("BV-03 (P-02 suction)", tx3, VALVE_STANDOFF_YD, BV03_Z, "z", hdir="-x"))
-        b = BV_SMC250                                  # ply riser: the near board face out to the valve's lugged block
-        rb_y0 = YD_NEAR + EQT
-        p.append(draw.ruby_box("BV-03 ply riser block (18mm ply offcuts)", tx3 - b["BLK_UP"], rb_y0, BV03_Z - b["L"] / 2,
-                               b["BLK_UP"] + b["BLK_DN"], VALVE_STANDOFF_YD - b["BLK_W"] / 2 - rb_y0, b["L"], color=draw.C_PLY))
+        p.append(valve_riser("BV-03", tx3, BV03_Z))
     else:
         # ── IBC-3 BROWN: ONE shared bottom tap (dip tube → floor) → T-junction (cp.BROWN_TAP) that
         #    feeds BOTH P-05 (drain) and P-02 (wall filter loop) — a single tote penetration. ──

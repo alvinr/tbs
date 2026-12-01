@@ -1,4 +1,4 @@
-routing-sources-sha: ce8e9a3d78bc
+routing-sources-sha: 6d8a73ece265
 model=water  pipes=716 solids=813  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0

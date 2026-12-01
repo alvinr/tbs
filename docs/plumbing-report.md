@@ -399,7 +399,7 @@ board face by **cushioned P-clips**.
   P-02 suction riser (BV-03) **and the P-01 suction riser (BV-01)**. Both valves stand 69mm off the
   board (two 1/2" elbows back to back) so they sit clear of the pipes on the board for hand access:
   the P-01 suction steps off below BV-01 and stays off up to the draw tee, with two clamps on deep
-  blocks straddling the valve; the P-02 riser jogs off just around BV-03 and back onto the board above it, the valve's lugged body
+  blocks straddling the valve and its body bearing on a ply riser block; the P-02 riser jogs off just around BV-03 and back onto the board above it, the valve's lugged body
   bearing on a ply riser block (18mm offcuts) screwed to the board. The near-upper board carries BV-02 / BV-07
   (P-05 / P-03 suction). Each riser is pulled flush onto its board plane, and the DV-01 recycle
   line runs down the far board between DV-01 and IBC-3.

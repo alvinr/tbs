@@ -9,6 +9,34 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ---
 
+## 🔩 film-plane-mechanism.skp — open bolt flags (2026-11-30) — closed
+The `--bolts` pass on the live film-plane-mechanism model shows 6 open advisory flags (the same before and after the 2026-11-30 checker changes). Triage each: fix, or sanction in `_SANCTIONED_BOLT` with a reason.
+- [x] 4× Frame-corner bolt (the whole-plane Tilt/Swing demo copies, e.g. "(293,160)"): edge 4.8mm < 9mm in the Output stub 3/8. The stub is a shaft (a mechanism part), not a gripped plate, so this is likely a sanction (or add "stub" to `_MECH_KEYS`).
+- [x] 2× FP combined beam TEK screw (near/far) at X4553: shank 55mm past the grip. The context here may lack the beam it screws into; check against overview, where it reads clean.
+
+## 🧭 overview.skp — interference-check findings outside the water panel (2026-11-30) — closed
+The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows overview-only findings that the water-only report never covered. None comes from the cascade; each needs a decision before it is fixed:
+- [x] 7 cable butt corners with no bend: PV− pigtail/feed, both PV cords at the array, and the Circuit D / F ceiling spine → drop corners.
+- [x] BV-04 (chem tap isolation) closed-handle sweep hits the deployed Chem Shelf board and its end lip.
+- [x] The E-stop parallel link passes through the EP box shroud (right) and the E-stop trip line (8mm).
+- [x] 11 overview label tips sit off their part (12V DIST BLOCK 737mm off, CHEMISTRY SHELF 110mm, 3-STAGE FILTER SKID 76mm, IBC WATER STORAGE 64mm, …).
+
+## 📑 Parts spec-sheet audit + real-dimension impact (2026-11-27)
+- [ ] **Breather 4 psi vs tote collapse/bulge (2026-11-28):** the Cary 26WA46 breathers only exhale at 4.0 psi, so every fill pressurizes the tote toward 4 psi, and a pump draw-down pulls a vacuum until the (unpublished) vacuum setting opens. Research what a 1000L composite IBC (Schütz MX 1000) tolerates in pressure and vacuum — bottle bulge/collapse limits, the UN hydraulic test pressure — and whether the X1 fill pump can push against 4 psi. Pick a lower-setting vent if the margin is thin.
+- [ ] **Spec sheets: Cary 26WA46 breather + 2in NPSL locknut (2026-11-28):** get the Cary 26WA46 spec sheet (Cary's spec PDF link returns a placeholder — request it from Cary) and the drawing for the locknut (ibc-breather-locknut, firmed 2026-11-30 as McMaster 3185K117), and save both to eng-specs. From them confirm body height/Ø, flange/gasket Ø, thread gender and usable thread length (it must pass the bottle wall plus the locknut) and the vacuum setting; check the body fits the ~100mm under the upper pallet deck on IBC-3/IBC-4. Then firm both parts in parts.py and model the vent body (only the 2-1/2in hole is drawn).
+- [x] **367G78 / UV100FP media temperature 0–70°F (2026-11-29):** Grainger's product page rates the 1in valve (BV-12 to BV-17) for media at 0–70°F; tote and wash water in a hot container can run above that. Accepted as is (2026-11-29); revisit if water temperatures run well above 70°F in service.
+- [x] **Chemistry + toxicology report (2026-11-28):** done — [chemistry-toxicology-report.md](chemistry-toxicology-report.md). Its §9 lists what no source could verify.
+- [x] **Dichromate goes in Part A, not Part B (2026-11-28):** closed 2026-11-29 — the design no longer uses dichromate; the [Alternative Process](alternative-process.md) §3/§7.3 puts it in Part A, per Ware.
+- [ ] **Ware's crystal filtration step (2026-11-28):** Ware's New Cyanotype cools the mixed solution ≥2 h and filters off ~15 g potassium ferric oxalate per 100 cc (Cyanomicon pp219–222); the project mixes A:B 3:1 with no filtration. Decide whether the recipe and manual adopt it (sensitizer trials).
+- [x] **Chromium(VI) mist from the spray wash (2026-11-28):** closed 2026-11-29 — dichromate dropped from the design. For the Alternative Process it is a stated precondition (objective air data or supplied-air respirators, [alternative-process.md](alternative-process.md) §6.3).
+- [x] **Manual chromium(VI) controls (2026-11-28):** closed 2026-11-29 — the manual carries no chromium steps; every control is in the [Alternative Process](alternative-process.md) §6–§7 procedure.
+- [ ] **Hauler waste profile: total cyanide and ammonium (2026-11-28):** the collected water carries up to hundreds of mg/L iron-bound cyanide and ammonium nitrogen (derived upper bounds, chemistry-toxicology-report §2.3). Make T5 report total + free cyanide and ammonia, and put both on the hauler profile.
+- [ ] **KDF-55 below its rated pH (2026-11-28):** the tote target pH 6–7.5 dips under KDF-55's 6.5–8.5 range, and no data covers its copper/zinc release there or its behavior with iron cyanides. Decide: raise the Brown low limit to 6.5, or test the effluent for Cu/Zn.
+- [x] **Dichromate residue at the clean-outs (2026-11-28):** closed 2026-11-29 — dichromate dropped from the design; the Alternative Process covers the clean-out residue (alternative-process.md §7.9, M.2).
+- [ ] **Full-pack pricing audit (2026-11-27):** a part sold only in packs must be costed at the whole pack (round up) unless the same pack is genuinely shared with another system. Likely wrong in many places. A first scan (pack price written as `price / N`, part number used by one system only) found 18 per-unit lines, e.g. bolt-m8-wall 4 of 50 ($1.48 vs $18.51), bolt-m6-tray, shelf-hinge-screws, pdh-mount-bolts, bolt-m4x12, filter-machine-screws, bolt-m12x65-ss (16 of 5-packs, $31.84 vs $39.80); roughly +$250–300. Also sweep lines priced per unit without the `/ N` form, and packs shared under different keys. Fix each in `parts.py`, re-reconcile `costing.py` (lines + EXPECTED), inject.
+- [ ] **Audit every purchasable part for a spec sheet:** go through `parts.py` and list each part that has no manufacturer datasheet or dimensioned drawing in `eng-specs/` (or a cited public spec page with dimensions). For each gap, record what is missing (overall dims, thread/port positions, weight) and where it might come from (manufacturer, supplier, measure at receipt). Known gaps: CPP HMFN1020M027 outlet adapter (no length published), a 2in NPS female × 1in male NPT 90° adapter (none found with a drawing), IBC tote outlet thread position, cap/vent heights.
+- [ ] **Impact analysis — real dimensions in 2D + 3D:** for each part whose modeled size is a placeholder or estimate, find every model (`dependencies.yml` / `lint.py --cascade`) and 2D sheet that draws it, and what moves when the real dimensions go in (clearances, pipe routes, clip positions, cut sheets). Rank by risk (e.g. anything near the film-plane envelope or the corridor mouth first).
+
 ## 💲 Hand-typed money — worklist (2026-11-20)
 
 - [x] Work the `lint.py` warning *hand-typed $ that equals a cost-model value* (~20 hits): each one
@@ -33,15 +61,16 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ## 🔩 Light-trap pivot plate — clashes (2026-11-24)
 
-- [ ] **Pivot plate → sub-plate bolt (M12) sits inside the processing-tray exclusion zone** near (245, 2242), shank and head; overview clash check reports it.
-- [ ] **Pivot plate runs under the hinged-panel pull-out apron** — check and resolve the overlap.
-- [ ] **Pivot plate to processing tray distance** — confirm the clearance and fix it.
-- Default fix direction: alter the plate / bracket to suit, not the tray.
+- [x] **Pivot plate → sub-plate bolt (M12) inside the tray exclusion zone** — false alarm: the checker's tray box was the stale X170; now from `PROC_TRAY_*` (2026-11-24).
+- [x] **Apron vs floor sub-plate** — the sub-plate (X0, anchored on the door sill) ran through the apron base; the base is now notched 8mm to sit on it (2026-11-25).
+- [x] **Pivot plate → sub-plate bolt (M12) pierces no structural member** — the overview `--bolts` pass flags it FLOATING at (115, 2,242, 18) (2026-11-30). **Done 2026-11-30:** the bolts run through the 20mm plate into the tapped 8mm sub-plate (kept, confirmed), and the checker now counts both plates as gripped members.
+- [x] **Pivot plate to processing tray distance** — plate 200→170mm, 20mm off the tray (2026-11-24).
+- [x] **Bottom IBC pallets sit on the corridor-frame feet** — the new floor sub-plate check flags it: the frame's sub-plate (Yd 966–1,396) and foot plates (Yd 996–1,146 / 1,216–1,366, bolt heads to Z29) reach 80mm / 50mm under the IBC-3 and IBC-4 pallets (Yd ≤1,046 / ≥1,316), which are drawn on the floor at Z0. Decide: pull the plate + feet inside the corridor, or raise the totes. **Done 2026-11-25:** feet and sub-plate are corridor-only. Each foot (150×101×12) runs from its upright's tote-side face inboard, and its 50mm corridor-side tab carries 2× M12. The sub-plate spans only Yd 1,046–1,316 (X 4,634–5,234). Live check: 0 sub-plate penetrations.
 
 ## 📏 Measure a supplied IBC tote (2026-11-24)
 
 - [ ] Measure one tote when the totes arrive. Neither the Schütz datasheet nor ULINE H-3886 publishes these:
-  - outlet valve: type, size and thread (S60×6 coarse vs 2" NPS), which face it is on, and its centerline height above the base (`IBC_VALVE_Z`, now 185mm, unsourced);
+  - outlet valve: type, size and thread (S60×6 coarse vs 2" NPS), thread (face, centering and 140mm CL height now confirmed by Schütz, 2026-11-25);
   - cage: tube diameter and the horizontal/vertical bar spacing on the corridor and walkway faces;
   - top fill cap: size and position;
   - pallet base height.
@@ -50,7 +79,7 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ## ☀️ Solar panels — transport stowage + tie-downs (2026-11-24)
 
-- [ ] Choose where the three solar panels ride inside the container in transport and add tie-downs for them (anchor points + straps), in the 3D model, the right report and the BOM. The manual carries them out in §1.3.13 and back in at §5.5.35 ("stow them") — add the location and the tie-down step once decided.
+- [ ] Choose where the three solar panels ride inside the container in transport and add tie-downs for them (anchor points + straps), in the 3D model, the right report and the BOM. The manual carries them out in §1.3.12 and back in at §5.5.35 ("stow them") — add the location and the tie-down step once decided.
 
 ## 🛒 Parts to source (SKU + price)
 
@@ -82,11 +111,29 @@ Spec'd 2026-11-20, priced as estimates in `parts.py`; rows are in `src/generator
 
 - [ ] `drain-pump-switches` — S-05 / S-03: 1-pole (SPST) IP67 sealed rocker, 12V ≥10A, in a ~50×75mm surface box (×2; $10–20 ea est)
 - [ ] `pump-switches` — master pump switch: 2-pole (DPST) IP67 sealed rocker/disconnect, 12V ≥10A/pole (×1; ~$13 est)
-- [ ] `camlock-dust-cap-2in` — 2" PP camlock dust cap for the 2" male adapter (Banjo 200CAP style), tethered (×3; $6–15 ea est)
-- [ ] `check-valve-half` — CV-2 / CV-3: 1/2" PVC spring check valve on the waste legs into the IBC-4 merge (×2)
+- [x] `camlock-dust-cap-2in` → McMaster 5535K44 ×3 (2026-11-30). Tether: retaining chain 2084T629 not yet costed.
+- [x] `ibc-npt-bushing` → Charlotte PVC 08200 4400 ×8, `elbow-45-100` → Charlotte PVC023091000HD ×2, `ptfe-tape` → Harvey 178523 5-pack (2026-11-30).
+- [ ] **Held cascade — apply the label leader rule to every model:** route each model's label `add_text` through `draw.leader_vec()` (40% shorter, capped at `LEADER_MAX` 400mm) — overview, electrical, ibc-stack, lighttrap, mini-tbs, spraybar, walkway, film-plane-mechanism, pinhole-disc-holder (water done 2026-11-30); then a lint gate that every model label leader goes through it.
+- [x] water.skp draws every pipe at its true OD; 1in lines, reducers and clips sized (2026-11-30).
+- [x] **3W-DV-01 and 3W-DV-02 are fed into a SIDE port.** The SMC 639 connects the bottom port to one side or the other, so the feed must enter the bottom port and the two outlets leave the sides. Re-plumb both diverters (and check BV-05, a selector, which is correct as drawn). — done 2026-11-30.
+- [x] ½in pipe count: water.skp draws ~47.5m of 21mm line (incl. the HDPE trunk) against `pvc-half` 8 sticks (~24m) — recount from the model. — done 2026-11-30.
+- [x] ½in elbows are drawn with a 21mm bend; the real Sch40 ½in elbow is 12.7mm center to socket bottom (Charlotte G). Switch the ½in runs to the real size (moves many legs — a separate pass). — done 2026-11-30.
+- [ ] BV-01 / BV-03 rest on their ply riser blocks, held only by the riser clips (no fastener on the valve, 2026-11-30). The SMC 250 panel bracket does not fit (its plate is normal to the −X handle stem, not the board); revisit with a stainless two-hole strap over each body if the valves need positive fixing.
+- [x] (2026-11-30, derived from PVC40_OD) `PUMP_PIPE_OD` is 21; true ½in Sch40 OD is 21.3. Change it in the held cascade (it feeds every model).
+- [x] Two far-board riser clips at X4984 (P-01 → ACC-01) sit 19mm off their pipe (pre-existing). — done 2026-11-30.
+- [x] Pipe clips sized per pipe and firmed (McMaster 3225T27 / 3225T34 / 3225T251), 2026-11-30.
+- [x] Clips drawn at the McMaster clamp drawings' size (3225T27 / 3225T34 / 3225T251), 2026-11-30.
+- [x] Tray-sump suction hose drawn at its 1.29in OD (HYDROMAXX spec), 2026-11-30.
+- [x] `ibc-flex-clamp`: the hose is 1.29in OD, over the Apollo #12's 1¼in max — pick a larger SS hose clamp (#16/#20) that closes over hose + barb. — Everbilt 6720595 3/4–1-3/4in, 2026-11-30.
+- [x] `check-valve-half` — CV-2 / CV-3: SMC Series 685 (US Plastic 22210, $11.07 ea; 2026-11-29; CV-1 → McMaster 4721K15 $81.62).
+- [x] SMC valves modeled at drawing size in water.skp; the clash check covers diverters and check valves (2026-11-29).
+- [x] 3W-DV-01 → the ½in SMC 639 on reducing bushings (2026-11-29).
+- [x] 3W-DV-01 / SV-01 reducers firmed (2026-11-30): McMaster 4880K001 ×3 (DV-01 ports, ½in stub + male adapter) and 4880K083 ×2 (SV-01). Not drawn in water.skp.
+- [x] `sv-spout` → McMaster 9173K31 ×2 and `pvc-female-adapter-half` → McMaster 4880K81 ×2 (SV-02), firmed 2026-11-30. Modeled at drawing size (2026-11-30).
+- [x] SV-01/SV-02 → McMaster 3525N13 modeled at drawing size; in the valve clash check (2026-11-29).
 - [ ] `spray-manifold-clips` — cushioned 3/4" pipe clips for the spray manifold mount (10-pack)
 
-## 🛢️ Use the totes' own openings — no tote-wall penetrations (2026-11-24) — FEASIBILITY DONE, DECISION PENDING
+## 🛢️ Use the totes' own openings — no tote-wall penetrations (2026-11-24) — DECIDED 2026-11-25, 3D DONE 2026-11-30
 Deferred until after the editorial review: it reworks the water system and plumbing (fragile). Supersedes the 2026-11-21 "connect through the DN50 valve" note.
 
 **Today's design (`generate_corridor_water_panel.py`, water.skp):** about 13 flanged cuts through the tote walls, all on the **corridor face** except the vents:
@@ -94,7 +141,7 @@ Deferred until after the editorial review: it reworks the water system and plumb
 - IBC-2: X1 fill side-entry, Blue equalization end, vent BV-09.
 - IBC-3: shared bottom tap → P-02 / P-05 (`BROWN_TAP`), DV-02 return side-entry (guarded `if not sump_on_skid`, marked obsolete), vent BV-10.
 - IBC-4: waste-merge side-entry (`MERGE4`), X4 bottom pickup → P-03 (`_bottom_pickup`), vent BV-11.
-- The totes' own outlet valves are NOT modeled in 3D; only `IBC_VALVE_Z` (185mm, unsourced) on the 2D IBC frame drawing, which puts the valve on the corridor face.
+- The totes' own outlet valves are NOT modeled in 3D; only `IBC_VALVE_Z` (140mm, Schütz-confirmed 2026-11-25) on the 2D IBC frame drawing, which puts the valve on the corridor face (Schütz: it is on the 1,000mm walkway face).
 
 **Orientation:** each tote's 1,219mm (48"/1,200) side runs along X; the 1,016mm (40"/1,000) side runs along Yd. So the **corridor face is the long (1,200) side**; the walkway face (X 4,674) and the end-wall face (X 5,893, flush to the wall, no access) are the short (1,000) sides. The totes cannot turn 90°: 2 × 1,219 + corridor > the 2,362mm width.
 - Valve on a **1,200 side** → it faces the corridor (current assumption) or, rotated 180°, the near/far wall (no access). Works.
@@ -112,6 +159,21 @@ Deferred until after the editorial review: it reworks the water system and plumb
 
 **Done 2026-11-24 (interim):** reports, parts (8× `ibc-tote-bulkhead` replace the S60 adapters + reducers), IBC frame sheet 1 and IBC stacking sheets 4–5 now describe the wall-penetration design; the manual only checks the tote outlet valves are closed.
 **Still stale on IBC stacking sheets 4–5 (found 2026-11-24):** they show Blue outlet valves VB1/VB2/VB3 and V1–V4 and "1\" HDPE SDR-11" pipe; the 3D model has P-01 suction from IBC-1 via BV-01 and 1" PVC. Redraw with this work.
+
+**Research log (2026-11-24, branch `ibc-and-pivot-redesign`):**
+- **Valve face — CONFIRMED by Schütz (2026-11-25) for the standard MX 1000: the outlet is on the 1,000mm face, centered on it; the standard DN50 outlet valve's centerline is 140mm above the floor for both pallet types.** With the totes' 1,219 side along X, the 1,000mm faces are the walkway face (X 4,674) and the sealed end wall (no access), so all native-port connections leave on the walkway side. `IBC_VALVE_Z` (185mm, unsourced) should become 140mm. Earlier: a top-view product photo (owner, 2026-11-24) showed the outlet surround on a short edge; no published source (datasheet, ULINE H-3886, Greif GC 275H, six tote guides) states it.
+- **Valve:** 2" (50mm) at the bottom; ball or butterfly. Thread varies: S60×6 coarse (European-style, Schütz), 2" NPT male (ibcrecyclingdetroit.com sizing guide; S60×6 → 2" NPT adapter listed), 2" NPS male (ULINE H-3886), BSP on imports. Height and protrusion: not published.
+- **Dimension research (2026-11-26):** Schütz MX 1000 overall = 1,200 × 1,000 × 1,160mm, same height on steel and plastic pallets ([Schütz spec sheet 4034296](https://rekubik.de/media/92/e9/62/1743487360/1000l-IBC-SCHUETZ-ECOBULK-MX-EX-EV-leitfaehig-4034296.pdf), [MX275 spec](https://www.biospectra.us/media/ns5pdceb/1000l_tote-mx275-specs.pdf)); Basco 275-gal tote 47.24 × 39.37 × 45.67in = 1,200 × 1,000 × 1,160, 2in NPS outlet ([Basco](https://bascousa.com/275-gallon-hdpe-ibc-tote-2-inch-ball-valve-un-rated.html)); ULINE H-3886 = 48 × 40 × 46in = the model's 1,219 × 1,016 × 1,168 envelope. Replacement bottles: Basco 45.75 × 38 × 39.75in = 1,162 × 965 × 1,010mm ([Basco bottle](https://bascousa.com/275-gallon-natural-ibc-replacement-bottle-un-rated.html)); a UK generic 1,188 × 975 × 1,030mm. Fill opening Ø150 centered in plan ([Graf drawing](https://garantia.com/_files/Files_All_General/Documents/Dimension_drawing/Massskizze_1000L_Container.pdf)). Schütz top frame = perimeter rail + bent-over vertical stubs (no full cross bars in its drawings; Graf shows two bars across the 1,000mm direction). NOT published anywhere: cage tube size/pitch, bottle-top height, neck/cap height, pallet height, outlet CL height (140mm is from the Schütz reply, not a document). Decide: keep the US envelope or switch to metric 1,200 × 1,000 × 1,160.
+- **Fill opening:** 6" (150mm) screw cap, coarse buttress thread, EPDM gasket 150 OD × 125 ID × 3mm (ibcrecyclingdetroit.com). Cap height: not published.
+- **Cage:** 25mm (1") tube (matches `IBC_CAGE_TUBE_D`); mesh 4" × 8" (100 × 200mm) (ibcrecyclingdetroit.com).
+- **Pallet height:** 150–160mm (ibcrecyclingdetroit.com) vs `IBC_PALLET_H` = 168 — check on a supplied tote.
+- **Decided 2026-11-24:** each tote valve connects by a short flex hose led out of the corridor (the design already uses flex jumpers). Brown IBC-3 return: owner reviewing the diagrams (P&ID sheet 1, IBC stacking sheet 5).
+- **Decided 2026-11-25 (P&ID sheet 1 redesign):** vents BV-08..BV-11 go — each tote gets a vented top cap. IBC-3's recycle return enters through its top cap (a 6" cap with 2" NPT ports, e.g. [Cary two-plug cap](https://www.thecarycompany.com/6-inch-blue-top-fill-port-cap-two-2-inch-npt-plugs-for-ibc-totes)); its outlet is draw-only. Open: the clearance between IBC-3's cap and IBC-1's pallet underside (measure on a supplied tote). Also decided: IBC-4's waste merge enters through its top cap (outlet = P-03 pump-out only); Blue = top-filled like IBC-3/4 (X1 → CV-1 → tee → both top caps); outlets → BV-12/BV-13 → shared manifold → BV-01 → P-01 (draw only, self-leveling; no 3W-DV-03); 52mm top-tier cap-to-ceiling clearance to confirm on a measured tote; totes ordered with a threaded outlet (no factory valve) so each outlet takes our own ball valve. Outlet thread = 2in NPS male (tote spec, 2026-11-26).
+- [x] **3D on the top-cap connections (2026-11-30):** every model now draws each tote's draw dip tube + cap inflow through its top cap (bushings, flex jumpers), breathers in the caps, no side entries / equalization tie / BV-08..11; walkway sections already skip the tote-fill lines. The legacy `_side_entry` / `BROWN_TAP` branches remain only behind `sump_on_skid=False` / `p02_on_corridor=False`, which no model uses (dead-code cleanup).
+- [x] **2D on the top-cap connections (2026-11-30):** IBC stacking sheets 4–5 redrawn — the plan and end-wall elevation now project the tote runs, flex jumpers and valves straight from the live water model (`src/models/water_3d.py`, shared with the panel-layout sheets), with each cap's two lines labeled; plumbing-report Spine View A text and the dependency-map ibc-stack row corrected. Was: IBC stacking sheets 4–5 (`generate_ibc_stacking_diagram.py`: side-entry fills, VB1/VB2 outlet valves, the shared IBC-3 bottom tap, "1in HDPE SDR-11", the 8+2 bulkhead/equalization jumper note) and the plumbing-report §3 **Spine View A** paragraph ("shared IBC-3 bottom tap", "BV-01/03/02/06"). Redraw from the 3D.
+- [ ] Remove the dead legacy branches (`_side_entry`, `BROWN_TAP`, `sump_on_skid=False`, `p02_on_corridor=False`) once nothing calls them.
+- [ ] **Measure a purchased Basco tote (after purchase):** replace the IBC placeholders with measured values — pallet height (`IBC_PALLET_H`, 150mm worst case), bottle top height (`IBC_BOTTLE_TOP_Z`, from cap-under-rail), bottle footprint/inset (`IBC_BOTTLE_L/W`, Basco replacement-bottle figures), cage tube Ø / grid pitch / top-rail height (`IBC_CAGE_*`), top cap position, neck and cap height (`IBC_CAP_*`), outlet (tap) CL height (`IBC_VALVE_Z` 140mm is the Schütz figure), outlet recess and fitting (`IBC_OUTLET_*`), and the cap-to-upper-pallet gap on the bottom tier. Then re-check every tote-relative pipe and clearance.
+- [x] **Vent choice (research 2026-11-26) — decided: Cary 26WA46 breathers in the caps (in the 3D models; their 4 psi exhale vs tote bulge is tracked under the spec-sheet audit).** spring pressure/vacuum vents, 2in male NPS, sealed in transport. Candidates: Cary 26BX34 low-profile P/V (~$145, preset ~1.5–2 psi / 0.5 psi vacuum, PP/Viton) or CPP HMVMN/20MM/027 dual-action vent ($33.95, FDA materials, confirm the 2 psi spring). Keep pressure ≤ ~2 psi (a 4–5 psi vent would bulge the bottle top on a full fill) and vacuum ≤ 0.5 psi. No published heights above the port; nothing found fits the bottom-tier cap-to-pallet gap — option: a flush 2in NPS × 3/4in reducing plug there with a hose up to a vent mounted higher.
 
 **Graphic first (helps decide):** draw each tote's **top fill opening + cap** (a circle, DN150 / 6", top center) and a **tap-like outlet** (2" valve, bottom center, `IBC_VALVE_Z`) on the face set by the orientation above, in the 3D tote and on the IBC 2D sheets. Placeholder positions until a tote is measured.
 
@@ -146,18 +208,16 @@ Deferred until after the editorial review: it reworks the water system and plumb
 
 ## 🧪 Wash-water classification — open checks (2026-11-20)
 
-- [ ] **T6 — baseline wash water, one-time check** (fish toxicity + cyanide) before the first
+- [ ] **T5 — wash water, one-time check** (fish toxicity + cyanide) before the first
   disposal ([Sensitizer Trials](sensitizer-trials.md); water-system-report §2.3).
-- [ ] **T7 — Brown chromium under the dichromate option.** Decides whether IBC-3 leaves the
-  hazardous route.
-- [ ] **Lab quotes for T6/T7.** Get quotes from a California ELAP-accredited lab for the fish
-  bioassay, total/free cyanide, Title 22 metals, total chromium and Cr(VI). Confirm the sample volume
-  each test needs, which sets the bench-test area. Once quoted, add the cost to `costing.py`.
-- [ ] **California episodic-generation rule.** 40 CFR 262.232 allows one planned episodic event per
-  year; California's adoption is unconfirmed (DTSC's site blocks automated fetches). Confirm with
-  DTSC or a hauler.
-- [ ] **Full-mass counting.** That the whole collected water counts toward the generator category is
-  an inference (no rule text found for dilute wastewater). Confirm with the hauler or DTSC.
+- [x] **T7 — Brown chromium under the dichromate option.** Closed 2026-11-29: dichromate dropped from
+  the design; it is Alternative Process trial A2 ([alternative-process.md](alternative-process.md) §8).
+- [ ] **Lab quotes for T5.** Get quotes from a California ELAP-accredited lab for the fish
+  bioassay, total/free cyanide and Title 22 metals. Confirm the sample volume each test needs, which
+  sets the bench-test area. Once quoted, add the cost to `costing.py`.
+- [x] **California episodic-generation rule / full-mass counting.** Closed 2026-11-29 for the design:
+  they bear only on a hazardous wash water, i.e. the Alternative Process, where they stay recorded as
+  unconfirmed (alternative-process.md §4.3).
 - [x] **Sensitizer working volume aligned to the computed 2.2 L** (`SENSITIZER_L_PER_PRINT`; Part A/B 1.1 L each) across the manual and master list (2026-11-20).
 
 ## 🚰 X3/X4 drain ports vs gravity drain — energy budget (2026-11-19)
@@ -213,13 +273,20 @@ Every water-pipe P-clip now sits on a ply-offcut block with the pipe >= 18mm off
   and the new flex jumpers on both ends of the Blue equalization tie (water-system sheets, spine views).
 - [ ] `tbs_drawing.draw_pipe_path` reads a COLLINEAR middle waypoint as a 180° turn (turn = π − angle), drawing a bogus elbow; panel-layout works around it by dropping collinear points. Fix the helper (skip collinear vertices) and re-render every sheet that uses it.
 - [ ] Battery terminals (electrical.skp / overview / construction): the + link and the − 2/0 cable leave the battery top 15mm apart as Ø22 cables (EP_X+40, Yd45 / Yd60), so they overlap ~7mm at the terminals. check_interference excuses it (both are at their run ends). Check against the real battery's terminal spacing and re-lay the leads.
-- [ ] Spine-top X1 run (water.skp): the X1 tee + inlet now REST on the drain-riser spine's top edge with no hold-down. Decide whether to add strap clips either side of the tee, and whether the spine-top notches (tee 55.5 × 11mm, check-valve seat 52 × 9mm) go on the plywood cut sheet.
+- [ ] **Taller corridor side support boards (2026-11-27):** raise the corridor side-wall ply run-support boards (far `SB_FAR_Z` 400–1020, near `SB_NEAR_Z` 480–1020, near-upper `SB_NEAR_UP_Z`) so they back more of each riser's length and give more clip points. Check the new extents against the pump-column access, the valve handles (BV-01/02/03/07), the S-05/S-03 switches and the corridor frame, then add the clips, update the plywood cut sheet (still fitting the 4×8 sheet count) and re-run the interference check. Do this together with the deeper BV-01/BV-03 clip shims below.
+- [ ] **BV-01 and BV-03 drawn through the side panels (2026-11-27):** in water.skp both valve bodies pass into the corridor side-wall ply support boards, because the clip standoff puts the riser too close to the board for a valve body. Give those risers deeper shims on their clips (a thicker ply-offcut standoff block) so each valve body clears the board face. Then move the riser lanes in the generator, re-check with `check_interference.py` (it may not flag valve bodies against the boards, so do a manual bounds sweep too), and add the deeper blocks to the cut sheet.
+- [x] **Option C2 — IBC-1/IBC-2 fill and draw through the top cap (DONE 2026-11-27):** top-tier outlets capped (Snyder GEM 2in NPS); X1 → CV-1 → fill tee → BV-16/BV-17 → both caps; dip tubes → BV-12/BV-13 → draw tee → BV-01 → P-01 (levels converge while drawing); each Blue cap vented by a drilled hole. P&ID sheet 1, water.skp, parts/costing, the water-system, plumbing and IBC-stacking reports and the operating manual all follow.
+- [x] **Blue cap vent hole — transport seal (DONE 2026-11-27):** ½in (12.7mm) drilled vent, closed for transport by a rubber stopper (McMaster 9277K33, $15.86/10) — in `parts.py`, costing and the operating manual (§0.1, §1.3, §5.5). Size confirmed vs the 9277K33 drawing in `eng-specs/` (fits 0.5–0.656in ID, 1.000in long).
+- [ ] **Blue outlet cap dimensions (2026-11-27):** Snyder GEM 34700795 (2in NPS, EPDM, 1 lb) publishes no OD or height, so water.skp draws nothing on the capped top-tier outlets. Request a drawing from Snyder (800-625-7659) or measure at receipt, then model it.
+- [x] (superseded 2026-11-30 — every line except the filter-skid inter-stage is now ½in, drawn at 21.3mm) **1in tote lines drawn at ½in in water.skp (2026-11-27):** every IBC 1in line (X1, the Blue cap fill and dip-tube lines, the IBC-3/IBC-4 lines) is modeled at the ½in pipe OD (21mm, `RP`), while the BOM sizes them 1in (2in×1in bushings, V100FP valves, 1in PVC, OD 33.4mm). Redraw them at 1in OD and re-check clearances (e.g. BV-12 sits 7.5mm off the frame upright).
+- [ ] **X1 free span (2026-11-27):** X1 runs unsupported between the spine end and the Blue valve station (over the rear frame rail at Z2300). Add a clip (frame or ceiling) on that span.
+- [ ] **Spine-top X1 run needs clipping (2026-11-26):** the X1 fill run (camlock → CV-1 → the rise to IBC-2's cap, X ≈ 5,293–5,833 at Z2,250) RESTS on the drain-riser spine's 18mm top edge with no hold-down. Find the part: a clip/strap that fixes a 1/2in (Ø21) PVC run to the top edge of 18mm ply (e.g. a one-hole strap or cushioned P-clip on a small block screwed into the edge), qty ~3 (either side of CV-1 + by the rise), and add it to parts.py + the 3D. Also decide whether the CV-1 seat notch (52 × 9mm) goes on the plywood cut sheet (the tee notch is gone).
 - [ ] Electrical cables drawn INSIDE ply (EP access panel, MPPT cross-member, the Cct C branch on the skid)
   — ratcheted in `pipe_elbow_allowlist.txt` (`ply:` lines); fix in the electrical pass.
 
 ---
 
-## 🎨 water.skp — DV-01 recycle leg drawn BLUE (should be Brown) (2026-11-18)
+## 🎨 water.skp — DV-01 recycle leg drawn BLUE (should be Brown) (2026-11-18) — closed
 
 The routing is correct (DV-01 → IBC-3 Brown buffer on a pH pass, → IBC-4 Black on a fail, per
 water-system-sheet1), but the **recycle leg is colored `draw.C_BLUE`**, and it climbs the FAR support
@@ -230,9 +297,8 @@ pipe running from DV-01 into IBC-4. Filtered used water bound for the Brown buff
   recolor the leg to the Brown-circuit pipe color (add a shared `C_BROWN` to `tbs_draw.py` if none
   exists — 2D uses `#8B5E3C`); regenerate → `--send` into water.skp → save → `push_sketchfab.py water`.
 - [x] Recolored in water.skp (2026-11-18).
-- [ ] Re-send the other models that reuse this leg (and the color pass) — **spraybar, ibc-stack,
-  construction, overview** (manifest `--check` flags them STALE) — then `manifest.py --update` + commit
-  the `.skp`s.
+- [x] Re-send the other models that reuse this leg (and the color pass) — **spraybar, ibc-stack,
+  construction, overview** — done in the 2026-11-30 cascade (all 11 models re-sent, saved, committed).
 - [x] Pipe-color convention applied to 3D (water/corridor/spraybar) + 2D (17 sheets); lint GATE added (2026-11-18).
 - [x] (2026-11-19 — redrawn) **ibc-stacking Sheet 5 still draws the retired topology** — "FILTER RETURN → IBC-2 SIDE-ENTRY
   (recycle to Blue)" + note 11 (recolored Brown, not redrawn). Redraw: DV-01 recycle → IBC-3.
@@ -506,7 +572,7 @@ $1,979–2,825 · lightlock $2,046–2,516 · tray $1,583–2,271.
 - [ ] **Fab estimates.** All `*-fabrication` lines (`tray-fabrication`, `ll-fabrication`, `ibcf-fabrication`, `sp-door-fab`) + `tray-ss-sheet`, the film-plane fab (skate carriage, 304 cross-slides, cam clamp), and the `sp-pivot-post` collar — quote to shops once the drawing set ships. ≈±$1,500.
 - [ ] **Buy the film-plane U-joints (`fp-ujoint`).** Belden **SSNBUJ750x3/8KB** (Grainger **41D816**) — needle-bearing, 3/8" keyway + set screw, stainless, 45°, factory-booted. **$252.13 ea × 4 = $1,008.52**, + 8× 3/32×3/64 SS machine keys (`fp-ujoint-key`, ~$6–10 lot) + keyseat the 3/8" stubs. Firm-priced (2026-08-13); purchase at build. **Confirm the set-screw torque spec with Belden/Grainger** (datasheet gives static breaking 95 in-lb only). Supersedes the retired plain UJ-SS750x375 + separate 806VF1 boot.
 - [ ] **IBC flex-connection `s60-reducer` interface (bench).** The sourced reducer (Charlotte `PVC021071300HD`, 2"×1" Sch-40) is **spigot×slip (solvent-weld)**, but the tote adapter (Granatan S60→2") outputs **2" MALE NPT** — a spigot×slip bushing is glue-only, so it needs a **2" MPT×socket transition** to mate (or swap to a **2"FNPT×1" reducer**). Verify/resolve the tote-adapter interface at the bench. (2026-07-29.)
-- [ ] **IBC flex-connection clamp size (bench).** `ibc-flex-clamp` is an Apollo **#12** (½"–1¼", `IDL0410PK`). The flex hose is cut from the 1"-ID / **1¼"-OD** tray-suction coil, so over a barb the OD approaches/*exceeds* the #12's 1¼" max — **verify the #12 closes and seals; step up to #16 if it bottoms out.** (2026-07-29.)
+- [x] **IBC flex-connection clamp size (bench).** `ibc-flex-clamp` is an Apollo **#12** (½"–1¼", `IDL0410PK`). The flex hose is cut from the 1"-ID / **1¼"-OD** tray-suction coil, so over a barb the OD approaches/*exceeds* the #12's 1¼" max — **verify the #12 closes and seals; step up to #16 if it bottoms out.** (2026-07-29.) — Everbilt 6720595 3/4–1-3/4in, 2026-11-30.
 
 ---
 

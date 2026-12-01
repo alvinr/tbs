@@ -44,7 +44,6 @@ The **Ware New Cyanotype formula** — identical to the TBS-001 specification. S
 |----------|--------------|---------------|-------|
 | Ammonium iron(III) oxalate / ferric ammonium oxalate (Part A) | 30 g | 100 g | Covers many more prints (see the minimum-order table) |
 | Potassium ferricyanide (Part B) | 8 g | 100 g | Covers many more prints (see the minimum-order table) |
-| Ammonium dichromate | 1 g | 10 g | **Optional** — contrast enhancer; omit to save cost |
 
 ### Suppliers and Pricing
 
@@ -52,16 +51,15 @@ The **Ware New Cyanotype formula** — identical to the TBS-001 specification. S
 |----------|-----------|-------|-----------|-------|
 | Ammonium iron(III) oxalate (ferric ammonium oxalate), 100 g | Bostick & Sullivan | $18.00 | Photographers' Formulary | $24.50 |
 | Potassium ferricyanide, 100 g | Bostick & Sullivan | $8.50 | Photographers' Formulary | $9.95 |
-| Ammonium dichromate, 10 g | Photographers' Formulary | $12.00 | — | — |
 
 **Supplier URLs:**
 
 - Bostick & Sullivan: [bostick-sullivan.com](https://www.bostick-sullivan.com/)
 - Photographers' Formulary: [stores.photoformulary.com](https://stores.photoformulary.com/)
 
-**Chemistry subtotal: $25–$45** (lower end omits ammonium dichromate)
+**Chemistry subtotal: $25–$35**
 
-**Hazard note:** Ammonium dichromate is a [Category 1A carcinogen](https://www.osha.gov/chemicaldata/616). Wear nitrile gloves when handling. For the classroom, it is safe to omit — prints will have slightly lower contrast but will still produce clear, presentable images.
+**Hazard note:** neither reagent is classified as a carcinogen ([Chemistry and Toxicology](../chemistry-toxicology-report.md)). Wear nitrile gloves and eye protection when handling the powders and solutions.
 
 ---
 
@@ -134,14 +132,12 @@ One developing tray for the wash baths (development, §13). Coating happens on t
 |----------|-----|------|
 | Boxes + construction (×2) | $10 | $17 |
 | Pinhole materials | $8 | $15 |
-| Chemistry (without ammonium dichromate) | $25 | $35 |
-| Chemistry (with ammonium dichromate) | $37 | $45 |
+| Chemistry | $25 | $35 |
 | Substrate (watercolor paper) | $45 | $65 |
 | Tools + consumables | $9 | $16 |
 | Wash tray (Paterson 12×16", ×1) | $11 | $11 |
 | Arm sleeves | $0 | $6 |
-| **Total (without dichromate)** | **$108** | **$165** |
-| **Total (with dichromate)** | **$120** | **$175** |
+| **Total** | **$108** | **$165** |
 
 ### What the Minimum Order Gets You
 

@@ -96,8 +96,7 @@ drains by gravity. Over a resupply run each collection tote holds ~<!-- BEGIN en
 | | + white light while setting the valves inside (~10 min) | | | ~<!-- BEGIN energy:drain-light-wh -->18<!-- END energy:drain-light-wh --> |
 | **Per-dump-run drain total** | | | | **~<!-- BEGIN energy:drain-wh -->115<!-- END energy:drain-wh --> Wh** |
 
-The dichromate option shifts water from Brown to Waste but leaves the run's total unchanged, so the
-pump-out energy is the same. It is **small — ~<!-- BEGIN energy:drain-wh -->115<!-- END energy:drain-wh --> Wh per dump run**, about <!-- BEGIN energy:drain-pct-day -->5<!-- END energy:drain-pct-day -->% of a single
+The pump-out energy is **small — ~<!-- BEGIN energy:drain-wh -->115<!-- END energy:drain-wh --> Wh per dump run**, about <!-- BEGIN energy:drain-pct-day -->5<!-- END energy:drain-pct-day -->% of a single
 operating day's ~<!-- BEGIN energy:daily-wh-3 -->2,310<!-- END energy:daily-wh-3 --> Wh, and incurred once per resupply, not daily. The ceiling is two
 full <!-- BEGIN energy:drain-full-l -->1,000<!-- END energy:drain-full-l --> L totes: ~<!-- BEGIN energy:drain-full-min -->76<!-- END energy:drain-full-min --> min each, ~<!-- BEGIN energy:drain-full-wh -->157<!-- END energy:drain-full-wh --> Wh for both. (Brown is normally
 *recycled* through the filter for the first wash rather than dumped; this line covers the case where

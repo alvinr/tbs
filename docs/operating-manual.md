@@ -1,5 +1,6 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- © 2026 Alvin Richards -->
+<!-- Sync: alternative-process.md §7 reproduces Phases 0, 2, 4, 5 and the Top-Up in full with its changes merged in; when a step here changes, re-run the merge so the two stay identical. -->
 # Operating Manual — TBS-001
 
 > **Before you begin:** Read this manual end-to-end once before your first deployment. Each phase has a time estimate and a GO/NO-GO checkpoint. Do not proceed past a checkpoint unless all conditions are met.
@@ -17,13 +18,13 @@
 
 Baseline exposure is **30–45 minutes** under direct full sun, ISO equivalent ~2–4. See the [Exposure Adjustment Table](#12-exposure-adjustment-table) for cloud cover and time-of-day corrections.
 
-## 2. Chemistry Choice — With or Without Ammonium Dichromate
+## 2. Chemistry
 
-Decide this **before mixing Part B**. The baseline sensitizer is iron-only. Adding ammonium dichromate
-steepens the print's contrast. It is a creative choice, but it changes how Part B is mixed (§0.3),
-how the sensitizer and the unwashed print are handled (§2.4, §2.5, §4.1), where the first wash drains
-(§4.2) and how the wash water is disposed of (§5.4, TU.6). Each of those steps gives the dichromate
-variant in place; the basis is in [Wash-Water Classification](wash-water-classification.md).
+The sensitizer is iron-only: ferric ammonium oxalate (Part A) and potassium ferricyanide (Part B). No
+compound in the process is classified as a carcinogen
+([Chemistry and Toxicology §4](chemistry-toxicology-report.md)). Mix only these two reagents into the
+sensitizer. The wash water is classified non-hazardous
+([Wash-Water Classification](wash-water-classification.md)).
 
 ## 3. Phase 0 — Pre-Departure
 **Time: ~2 hours. Complete the day before or morning of shoot day at your workshop/home.**
@@ -36,45 +37,50 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 - [ ] 0.1.1 — Check the **master pump switch** (Electrical Panel) is OFF.
 - [ ] 0.1.2 — Check drain-pump switches **S-05** and **S-03** (near-upper side board) are OFF.
-- [ ] 0.1.3 — Check the **outlet valve** on each tote (IBC-1 to IBC-4) is closed and capped. These valves stay closed.
-- [ ] 0.1.4 — Close **BV-01** and **BV-03** (pump suctions).
-- [ ] 0.1.5 — Close **BV-02** and **BV-07** (drain-pump suctions).
-- [ ] 0.1.6 — Close **BV-04** (TAP-01).
-- [ ] 0.1.7 — Close **BV-06** (spray off).
-- [ ] 0.1.8 — Check the X3 and X4 **dust caps** are on.
-- [ ] 0.1.9 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
-- [ ] 0.1.10 — Open the Blue tote vents **BV-08** (IBC-1) and **BV-09** (IBC-2), high on the totes' walkway face (step stool).
-- [ ] 0.1.11 — Check all four vent screens are clear.
+- [ ] 0.1.3 — Open the IBC-3 draw valve **BV-14**, on the near support board in the corridor.
+- [ ] 0.1.4 — Close **BV-15** (IBC-4 draw, at the corridor mouth, beside BV-07); it opens only to pump out Waste (TU.17).
+- [ ] 0.1.5 — Close the Blue fill valves **BV-16** (IBC-1) and **BV-17** (IBC-2), on the Blue valve station at the corridor front.
+- [ ] 0.1.6 — Close the Blue draw valves **BV-12** (IBC-1) and **BV-13** (IBC-2), on the Blue valve station.
+- [ ] 0.1.7 — Close **BV-01** and **BV-03** (pump suctions).
+- [ ] 0.1.8 — Close **BV-02** and **BV-07** (drain-pump suctions).
+- [ ] 0.1.9 — Close **BV-04** (TAP-01).
+- [ ] 0.1.10 — Close **BV-06** (spray off).
+- [ ] 0.1.11 — Check the X3 and X4 **dust caps** are on.
+- [ ] 0.1.12 — Confirm Brown IBC-3 and Waste IBC-4 are empty.
 
 **Fill — before the container is lifted**
 
-- [ ] 0.1.12 — Remove the X1 **dust cap**.
-- [ ] 0.1.13 — Connect the **supply hose** to X1.
-- [ ] 0.1.14 — Fill the Blue totes: <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L in each of IBC-1 and IBC-2 (<!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L, <!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal in all).
-- [ ] 0.1.15 — Disconnect the **hose**.
-- [ ] 0.1.16 — Re-cap X1.
+- [ ] 0.1.13 — Remove the X1 **dust cap**.
+- [ ] 0.1.14 — Connect the **supply hose** to X1.
+- [ ] 0.1.15 — Open **BV-16** (IBC-1 fill).
+- [ ] 0.1.16 — Fill IBC-1 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L on the tote scale.
+- [ ] 0.1.17 — Close **BV-16**.
+- [ ] 0.1.18 — Open **BV-17** (IBC-2 fill).
+- [ ] 0.1.19 — Fill IBC-2 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L (<!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L, <!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal in all).
+- [ ] 0.1.20 — Close **BV-17**.
+- [ ] 0.1.21 — Disconnect the **hose**.
+- [ ] 0.1.22 — Re-cap X1.
 
 **Operating positions**
 
-- [ ] 0.1.17 — Open **BV-01** (P-01 suction).
-- [ ] 0.1.18 — Open **BV-03** (P-02 suction).
-- [ ] 0.1.19 — Set **BV-05** to Blue.
-- [ ] 0.1.20 — Set **3W-DV-02** to Brown (IBC-3).
-- [ ] 0.1.21 — Open the Brown and Waste tote vents **BV-10** (IBC-3) and **BV-11** (IBC-4).
+- [ ] 0.1.23 — Open **BV-12** and **BV-13** (Blue draw); both stay open so P-01 draws the two totes level.
+- [ ] 0.1.24 — Open **BV-01** (P-01 suction).
+- [ ] 0.1.25 — Open **BV-03** (P-02 suction).
+- [ ] 0.1.26 — Set **BV-05** to Blue.
+- [ ] 0.1.27 — Set **3W-DV-02** to Brown (IBC-3).
 
 **Test**
 
-- [ ] 0.1.22 — Open **BV-06** (spray on).
-- [ ] 0.1.23 — Switch ON **P-01** (circuit C1).
-- [ ] 0.1.24 — Run the **spray bar** for 60 seconds.
-- [ ] 0.1.25 — Check the spray pattern is even across the full image-plane width.
-- [ ] 0.1.26 — Check all pipe joints for drips.
-- [ ] 0.1.27 — Tighten any weeping **fittings**.
-- [ ] 0.1.28 — Switch **P-01** OFF.
-- [ ] 0.1.29 — Close **BV-06**.
-- [ ] 0.1.30 — Check the P-04 **suction pickup** is seated in the sump well.
-- [ ] 0.1.31 — Check the P-04 **suction hose** is connected over the tray rim.
-- [ ] 0.1.32 — Close all four tote vents (**BV-08** to **BV-11**) before the container is lifted.
+- [ ] 0.1.28 — Open **BV-06** (spray on).
+- [ ] 0.1.29 — Switch ON **P-01** (circuit C1).
+- [ ] 0.1.30 — Run the **spray bar** for 60 seconds.
+- [ ] 0.1.31 — Check the spray pattern is even across the full image-plane width.
+- [ ] 0.1.32 — Check all pipe joints for drips.
+- [ ] 0.1.33 — Tighten any weeping **fittings**.
+- [ ] 0.1.34 — Switch **P-01** OFF.
+- [ ] 0.1.35 — Close **BV-06**.
+- [ ] 0.1.36 — Check the P-04 **suction pickup** is seated in the sump well.
+- [ ] 0.1.37 — Check the P-04 **suction hose** is connected over the tray rim.
 
 ### 0.2 Chemistry — Part A (Ferric Ammonium Oxalate)
 **Lighting: white light.**
@@ -95,7 +101,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.2.6 — Pour it into a dark bottle and seal it.
 - [ ] 0.2.7 — Label it **PART A — FERRIC AMMONIUM OXALATE (WARE)**.
 
-### 0.3 Chemistry — Part B (Potassium Ferricyanide, + Ammonium Dichromate if chosen)
+### 0.3 Chemistry — Part B (Potassium Ferricyanide)
 **Lighting: white light.**
 
 | Tier (per print) | Potassium ferricyanide | Part B water |
@@ -109,16 +115,6 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.3.3 — Stir until fully dissolved (yellow-orange).
 - [ ] 0.3.4 — Label it **PART B — KFe**.
 
-**Dichromate option only** — 0.1% of the working volume for Ware's baseline contrast, up to 0.4% for more (trial **T3** sets it): <!-- BEGIN fact:dichromate_g_lo -->2.2<!-- END fact:dichromate_g_lo -->–<!-- BEGIN fact:dichromate_g_hi -->8.8<!-- END fact:dichromate_g_hi --> g per print.
-
-> **⚠ Ammonium dichromate** is a Category 1A carcinogen and an oxidizer. Weigh it in a ventilated space. Do not inhale the dust.
-
-- [ ] 0.3.5 — Put on nitrile gloves.
-- [ ] 0.3.6 — Weigh the ammonium dichromate.
-- [ ] 0.3.7 — Add it to the Part B jug.
-- [ ] 0.3.8 — Stir until dissolved (bright orange-red).
-- [ ] 0.3.9 — Relabel the jug **PART B — KFe + AmDichr**.
-
 > **Storage:** Part A and Part B keep 6–8 weeks in sealed dark bottles. Mixed together, the working sensitizer lasts 4–6 hours — mix only what the session needs.
 
 ### 0.4 Equipment Checklist
@@ -126,7 +122,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 
 **Chemistry and coating**
 - [ ] 0.4.1 — Part A bottle, sealed and labeled
-- [ ] 0.4.2 — Part B bottle, sealed and labeled (relabeled if it carries dichromate, §0.3.9)
+- [ ] 0.4.2 — Part B bottle, sealed and labeled
 - [ ] 0.4.3 — 3 × 2-liter graduated mixing jugs
 - [ ] 0.4.4 — Funnel and stirring rod
 - [ ] 0.4.5 — Digital scale (1 g resolution)
@@ -207,36 +203,35 @@ The container arrives in transport mode: panel swung in and held by the two wall
 ![Cargo-door end — Transport vs Operational (56° panel swing)](assets/assembly-overview-plan.png)
 
 - [ ] 1.3.1 — Open and secure the **cargo doors**.
-- [ ] 1.3.2 — Open all four tote vents (**BV-08** to **BV-11**).
-- [ ] 1.3.3 — Slack the bottom **wall-stay turnbuckle**.
-- [ ] 1.3.4 — Pull the **cotter** and clevis pin at the bottom wall-anchor eye.
-- [ ] 1.3.5 — Swing the bottom **stay** clear (or unpin both ends and stow it).
-- [ ] 1.3.6 — Release the 2 **ratchet straps** on the evaporative cooler (near-walkway stowage).
-- [ ] 1.3.7 — Carry the **cooler** out through the door opening (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb, one person).
-- [ ] 1.3.8 — Set the **cooler** on the ground beside the pinhole wall, near the Ø200mm duct stub.
-- [ ] 1.3.9 — Remove the **weatherproof cap** from the wall stub.
-- [ ] 1.3.10 — Connect the **flex duct** from the cooler outlet to the wall stub collar.
-- [ ] 1.3.11 — Tighten the **hose clamp**.
-- [ ] 1.3.12 — Fill the **cooler reservoir** (~18 L) from TAP-01 (open **BV-04**, then close it).
-- [ ] 1.3.13 — Carry the three **solar panels** out through the door opening.
-- [ ] 1.3.14 — Carry in all the equipment from the §0.4 checklist.
-- [ ] 1.3.15 — Slack the top **wall-stay turnbuckle**.
-- [ ] 1.3.16 — Pull the **cotter** and clevis pin at the top wall-anchor eye.
-- [ ] 1.3.17 — Swing the top **stay** clear (or unpin both ends and stow it).
-- [ ] 1.3.18 — Swing the **panel** back ~56° to the door plane, assisted.
-- [ ] 1.3.19 — Control its momentum at the stop.
-- [ ] 1.3.20 — Lift and turn both **1619A74 cam latches** to latch the panel to the door frame.
-- [ ] 1.3.21 — Set each **apron strip** (near + far) onto its 45° base chamfer.
-- [ ] 1.3.22 — Butt each **strip** up to the leaf lip.
-- [ ] 1.3.23 — Close the two bottom **1590A13 draw latches** on each strip (from inside).
-- [ ] 1.3.24 — Close the two **span draw latches** on each strip (from the door side).
-- [ ] 1.3.25 — Check the EPDM seals at the chamfer, lip and strip ends are seated.
-- [ ] 1.3.26 — Drop each **left film rail** (TL + BL) into its saddles.
-- [ ] 1.3.27 — Clamp each **rail** down.
-- [ ] 1.3.28 — Check the film plane is square and planar to datum.
-- [ ] 1.3.29 — Refit the **left walkway** and the door-end near-deck lift-out.
-- [ ] 1.3.30 — Un-pin the **revolving drum**.
-- [ ] 1.3.31 — Do the dark-adaptation check (§1.4.5).
+- [ ] 1.3.2 — Slack the bottom **wall-stay turnbuckle**.
+- [ ] 1.3.3 — Pull the **cotter** and clevis pin at the bottom wall-anchor eye.
+- [ ] 1.3.4 — Swing the bottom **stay** clear (or unpin both ends and stow it).
+- [ ] 1.3.5 — Release the 2 **ratchet straps** on the evaporative cooler (near-walkway stowage).
+- [ ] 1.3.6 — Carry the **cooler** out through the door opening (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb, one person).
+- [ ] 1.3.7 — Set the **cooler** on the ground beside the pinhole wall, near the Ø200mm duct stub.
+- [ ] 1.3.8 — Remove the **weatherproof cap** from the wall stub.
+- [ ] 1.3.9 — Connect the **flex duct** from the cooler outlet to the wall stub collar.
+- [ ] 1.3.10 — Tighten the **hose clamp**.
+- [ ] 1.3.11 — Fill the **cooler reservoir** (~18 L) from TAP-01 (open **BV-04**, then close it).
+- [ ] 1.3.12 — Carry the three **solar panels** out through the door opening.
+- [ ] 1.3.13 — Carry in all the equipment from the §0.4 checklist.
+- [ ] 1.3.14 — Slack the top **wall-stay turnbuckle**.
+- [ ] 1.3.15 — Pull the **cotter** and clevis pin at the top wall-anchor eye.
+- [ ] 1.3.16 — Swing the top **stay** clear (or unpin both ends and stow it).
+- [ ] 1.3.17 — Swing the **panel** back ~56° to the door plane, assisted.
+- [ ] 1.3.18 — Control its momentum at the stop.
+- [ ] 1.3.19 — Lift and turn both **1619A74 cam latches** to latch the panel to the door frame.
+- [ ] 1.3.20 — Set each **apron strip** (near + far) onto its 45° base chamfer.
+- [ ] 1.3.21 — Butt each **strip** up to the leaf lip.
+- [ ] 1.3.22 — Close the two bottom **1590A13 draw latches** on each strip (from inside).
+- [ ] 1.3.23 — Close the two **span draw latches** on each strip (from the door side).
+- [ ] 1.3.24 — Check the EPDM seals at the chamfer, lip and strip ends are seated.
+- [ ] 1.3.25 — Drop each **left film rail** (TL + BL) into its saddles.
+- [ ] 1.3.26 — Clamp each **rail** down.
+- [ ] 1.3.27 — Check the film plane is square and planar to datum.
+- [ ] 1.3.28 — Refit the **left walkway** and the door-end near-deck lift-out.
+- [ ] 1.3.29 — Un-pin the **revolving drum**.
+- [ ] 1.3.30 — Do the dark-adaptation check (§1.4.5).
 
 ### 1.4 Light Trap — Revolving Drum Panel
 - [ ] 1.4.1 — Check the **drum panel** is closed.
@@ -300,7 +295,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.8.7 — Seal any leaks with black silicone or gaffer tape.
 - [ ] 1.8.8 — Repeat the inspection.
 
-**GO/NO-GO checkpoint:** All leaks sealed. Interior below 35°C. Battery above 12.4V. Blue supply flows evenly at the spray bar (§0.1.25).
+**GO/NO-GO checkpoint:** All leaks sealed. Interior below 35°C. Battery above 12.4V. Blue supply flows evenly at the spray bar (§0.1.31).
 
 ### 1.9 Film Plane — Tilt, Swing and Focus
 Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
@@ -322,7 +317,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 
 - [ ] 2.1.1 — Enter through the **drum**.
 - [ ] 2.1.2 — Check IBC-3 and IBC-4 each have room for one print: level at or below 940 L on the tote scale.
-- [ ] 2.1.3 — Either tote above 940 L: **NO-GO**. Pump it out (TU.6 onward) before printing.
+- [ ] 2.1.3 — Either tote above 940 L: **NO-GO**. Pump it out (TU.11 onward) before printing.
 - [ ] 2.1.4 — Check IBC-1 and IBC-2 each hold at least 90 L of Blue on the tote scale.
 - [ ] 2.1.5 — Either below 90 L: **NO-GO**. Top up Blue (TU.1 onward) before printing.
 
@@ -362,7 +357,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 | Part B | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
 | **Working sensitizer** | **~<!-- BEGIN fact:sensitizer_l_per_print -->2.2<!-- END fact:sensitizer_l_per_print --> L** |
 
-- [ ] 2.4.1 — Dichromate option: put on gloves, UV glasses and apron.
+- [ ] 2.4.1 — Put on nitrile gloves, UV-blocking glasses and the apron.
 - [ ] 2.4.2 — Pour equal volumes of Part A and Part B (from the chemistry prep shelf) into the third jug.
 - [ ] 2.4.3 — Stir gently (it turns yellow-green).
 - [ ] 2.4.4 — Pour it into the roller tray.
@@ -372,7 +367,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 ### 2.5 Applying the Sensitizer
 **Aim to finish within 20 minutes.**
 
-- [ ] 2.5.1 — Put on gloves (plus glasses and apron with the dichromate option).
+- [ ] 2.5.1 — Keep the gloves, glasses and apron on through coating.
 - [ ] 2.5.2 — Load the **foam roller**.
 - [ ] 2.5.3 — Roll the excess off on scrap card — evenly loaded, not dripping.
 - [ ] 2.5.4 — **First coat:** roll horizontally, left to right, top to bottom, 50% overlap.
@@ -441,16 +436,16 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 - [ ] 4.2.1 — Attach the **telescoping pole** to the arm tube.
 - [ ] 4.2.2 — Check **BV-01** and **BV-03** are open.
 - [ ] 4.2.3 — Set **BV-05** to Brown.
-- [ ] 4.2.4 — Set **3W-DV-02**: Brown for the baseline, **Waste** for the dichromate option.
+- [ ] 4.2.4 — Set **3W-DV-02** to Brown.
 - [ ] 4.2.5 — Open **BV-06**.
 - [ ] 4.2.6 — Switch ON the **master pump switch** (P-02 and P-04 run).
 - [ ] 4.2.7 — First print after a resupply (IBC-3 empty): use Blue instead — **BV-05** to Blue, run **P-01**, not P-02.
 - [ ] 4.2.8 — **Pass 1:** traverse the **spray bar** across the whole surface with the pole (~50mm/s, ~44s a pass) for **5 minutes**.
 - [ ] 4.2.9 — Switch to **white light** (Circuit F).
-- [ ] 4.2.10 — Baseline: if the drain water is deep yellow, orange or green, set **3W-DV-02** to Waste.
+- [ ] 4.2.10 — If the drain water is deep yellow, orange or green, set **3W-DV-02** to Waste.
 - [ ] 4.2.11 — **Pass 2:** set **BV-05** to Blue.
 - [ ] 4.2.12 — Switch to **P-01** (P-02 off).
-- [ ] 4.2.13 — Dichromate option: set **3W-DV-02** back to Brown.
+- [ ] 4.2.13 — If **3W-DV-02** is on Waste and the drain water now runs clear to pale yellow, set it back to Brown.
 - [ ] 4.2.14 — Traverse for ~5 minutes.
 - [ ] 4.2.15 — **Pass 3:** keep **BV-05** on Blue and traverse ~5 more minutes.
 - [ ] 4.2.16 — Close **BV-06**.
@@ -472,7 +467,7 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 | BV-04 (TAP-01 chemistry tap) | Closed | Closed | Closed | Closed | Closed |
 | BV-02 / BV-07 (P-05 / P-03 drain suctions) | Closed | Closed | Closed | Closed | Closed |
 | S-05 / S-03 (drain-pump switches) | Off | Off | Off | Off | Off |
-| 3W-DV-02 (tray drain) | Brown | **Brown** (baseline) / **Waste** (dichromate) | Brown | Brown | Brown |
+| 3W-DV-02 (tray drain) | Brown | **Brown** | Brown | Brown | Brown |
 | P-01 (Blue supply) | Off | Off | **On** | **On** | Off |
 | P-02 (Brown pump) | Off | **On** | Off | Off | Off |
 | P-04 (tray drain, C2) | Off | **On** | **On** | **On** | Off (after sump clear) |
@@ -482,8 +477,7 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 
 **3W-DV-02 (tray drain)**
 
-- **Brown (default):** baseline washes, and passes 2–3 with the dichromate option.
-- **Waste — dichromate option, pass 1:** always.
+- **Brown (default):** all three passes.
 - **Waste — any time the drain water is deep yellow, orange or green** (unwashed sensitizer), after a spill, or when a failed coat washes off. Clear to pale yellow goes to Brown.
 
 **3W-DV-01 (filter output)** — draw ~50 ml at SV-01 and read the pH:
@@ -494,7 +488,7 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 **Correcting the Brown buffer pH** (SV-01 above pH 7.5, DV-01 on Brown):
 
 - [ ] 4.2.19 — Dissolve citric acid in a separate container (10 g per liter of water). Never add dry acid to the tote.
-- [ ] 4.2.20 — Add the solution at the IBC-3 outlet dosing port.
+- [ ] 4.2.20 — From the walkway, pull the cork from the IBC-3 dosing hole (bottle top, walkway edge), pour the solution in through a funnel tube and refit the cork.
 - [ ] 4.2.21 — Stir.
 - [ ] 4.2.22 — Retest at **SV-01**.
 - [ ] 4.2.23 — Still above pH 7.5: set **DV-01** to Waste.
@@ -521,7 +515,7 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 - [ ] 4.3.17 — Hang it to dry, horizontal if possible (poles or a rope line).
 - [ ] 4.3.18 — Allow 20–60 minutes to dry.
 - [ ] 4.3.19 — Allow ~30 more minutes after touch-dry for the final color.
-- [ ] 4.3.20 — Before the next print, close the panel again: §1.3.15 to §1.3.31.
+- [ ] 4.3.20 — Before the next print, close the panel again: §1.3.14 to §1.3.30.
 
 ## 8. Extended Deployment — On-Site Water Top-Up (optional)
 **Cargo doors stay closed.**
@@ -530,21 +524,28 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 
 - [ ] TU.1 — Remove the X1 **dust cap**.
 - [ ] TU.2 — Connect the **bowser/tanker hose** to X1.
-- [ ] TU.3 — Fill (controlled at the bowser) and check the level.
-- [ ] TU.4 — Shut off at the bowser.
-- [ ] TU.5 — Disconnect and re-cap X1.
-- [ ] TU.6 — Book the hauler for the chemistry in use (§5.4.2).
-- [ ] TU.7 — Put on nitrile gloves.
-- [ ] TU.8 — Remove the **dust cap** on **X3** (Brown) or **X4** (Waste).
-- [ ] TU.9 — Connect the **hauler's hose**.
-- [ ] TU.10 — Brown (X3): open **BV-02**.
-- [ ] TU.11 — Waste (X4): open **BV-07**.
-- [ ] TU.12 — Switch ON that pump's local switch (**S-05** or **S-03**) — one tote at a time.
-- [ ] TU.13 — When the tote is empty, switch it OFF.
-- [ ] TU.14 — Close **BV-02** / **BV-07**.
-- [ ] TU.15 — Disconnect and re-cap the port.
-- [ ] TU.16 — File the hauler's paperwork (the manifest, for hazardous loads).
-- [ ] TU.17 — Resume from [Phase 2](#5-phase-2-loading-the-image-plane).
+- [ ] TU.3 — Open **BV-16** (IBC-1 fill).
+- [ ] TU.4 — Fill (controlled at the bowser) and check the IBC-1 level.
+- [ ] TU.5 — Close **BV-16**.
+- [ ] TU.6 — Open **BV-17** (IBC-2 fill).
+- [ ] TU.7 — Fill and check the IBC-2 level.
+- [ ] TU.8 — Close **BV-17**.
+- [ ] TU.9 — Shut off at the bowser.
+- [ ] TU.10 — Disconnect and re-cap X1.
+- [ ] TU.11 — Book the hauler (§5.4.2).
+- [ ] TU.12 — Put on nitrile gloves.
+- [ ] TU.13 — Remove the **dust cap** on **X3** (Brown) or **X4** (Waste).
+- [ ] TU.14 — Connect the **hauler's hose**.
+- [ ] TU.15 — Brown (X3): open **BV-02**.
+- [ ] TU.16 — Waste (X4): open **BV-07**.
+- [ ] TU.17 — Waste (X4): open **BV-15** (IBC-4 draw, at the corridor mouth, beside BV-07).
+- [ ] TU.18 — Switch ON that pump's local switch (**S-05** or **S-03**) — one tote at a time.
+- [ ] TU.19 — When the pump draws air (the dip tube leaves about 36 L in the tote), switch it OFF.
+- [ ] TU.20 — Close **BV-02** / **BV-07**.
+- [ ] TU.21 — Waste: close **BV-15**.
+- [ ] TU.22 — Disconnect and re-cap the port.
+- [ ] TU.23 — File the hauler's paperwork.
+- [ ] TU.24 — Resume from [Phase 2](#5-phase-2-loading-the-image-plane).
 
 > **Before transport:** return the totes to their transport fill states — Blue drained, Waste within its return-haul limit ([§5.5](#55-transport-mode-conversion-packing-up)).
 
@@ -578,15 +579,11 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] 5.3.3 — Next session: set up again from §5.6.
 
 ### 5.4 Wash-Water Disposal
-Spent wash water leaves only through the X3/X4 ports (TU.6). Never discharge a tote to a storm drain, soil or waterway.
+Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a tote to a storm drain, soil or waterway.
 
 - [ ] 5.4.1 — Keep the **tote caps and valves** closed between pump-outs.
-- [ ] 5.4.2 — Book disposal by chemistry ([Wash-Water Classification](wash-water-classification.md)):
-  - **Baseline:** a liquid-waste hauler or a wastewater plant that accepts it — after the one-time check ([Sensitizer Trials T6](sensitizer-trials.md)).
-  - **Dichromate option:** IBC-4 always to a **licensed hazardous-waste hauler**, on a manifest. IBC-3 the same until Brown measures below 5 mg/L chromium ([Sensitizer Trials T7](sensitizer-trials.md)).
-  - Once a tote has received dichromate wash water, it stays on the dichromate route until pumped out.
-- [ ] 5.4.3 — Keep each manifest with the disposal record.
-- [ ] 5.4.4 — Log the hazardous kilograms each month (they set the generator category).
+- [ ] 5.4.2 — Book a liquid-waste hauler or a wastewater plant that accepts the water, after the one-time check ([Sensitizer Trials T5](sensitizer-trials.md); [Wash-Water Classification](wash-water-classification.md)).
+- [ ] 5.4.3 — Keep the hauler's paperwork with the disposal record.
 
 ### 5.5 Transport Mode Conversion (Packing Up)
 **Time: ~10 minutes. Single-person operation.**
@@ -635,10 +632,9 @@ Spent wash water leaves only through the X3/X4 ports (TU.6). Never discharge a t
 - [ ] 5.5.42 — Switch off all circuits except the safelight standby.
 - [ ] 5.5.43 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
 - [ ] 5.5.44 — Re-check their tension after the first 50 km.
-- [ ] 5.5.45 — Close all four tote vents (**BV-08** to **BV-11**).
-- [ ] 5.5.46 — Check **dust caps** are on X1, X3 and X4.
-- [ ] 5.5.47 — Check **BV-02** and **BV-07** are closed.
-- [ ] 5.5.48 — Check **S-05** and **S-03** are OFF.
+- [ ] 5.5.45 — Check **dust caps** are on X1, X3 and X4.
+- [ ] 5.5.46 — Check **BV-02** and **BV-07** are closed.
+- [ ] 5.5.47 — Check **S-05** and **S-03** are OFF.
 
 ### 5.6 Operational Mode Conversion (Setting Up)
 Follow [§1.3](#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (§1.7.3) and do the dark-adaptation check (§1.4.5).
@@ -651,10 +647,11 @@ Recurring upkeep between deployments. The design reason for each item is in the 
 
 | Task | Frequency | Procedure |
 |------|-----------|-----------|
-| Flush Brown IBC-3 | Every 5 prints | Rinse with clean water and inspect for sediment. The rinse goes out with the Brown pump-out (X3), on the route for the chemistry in use. |
+| Flush Brown IBC-3 | Every 5 prints | Rinse with clean water and inspect for sediment. The rinse goes out with the Brown pump-out (X3). The dip tube leaves the bottom ~30mm behind: drain that residue and its sediment through the IBC-3 clean-out (the capped bottom outlet) into a container. Both go out with the hauled wash water (§5.4). |
+| Drain the IBC-4 clean-out | After a hauler pump-out, when sediment builds, or before long storage | Drain the residue below the dip tube's foot through the IBC-4 clean-out (the capped bottom outlet) into a container; it goes out with the hauled wash water (§5.4). |
 | Drain and rinse the Blue IBCs | Annually, or before long storage | Prevents biofilm. |
-| Inspect the IBC-4 valve and cap | Before every transport | Check for leaks. |
-| Tote vents (BV-08 to BV-11) | Monthly | Check each insect screen is clear. Check each vent valve turns freely. |
+| Inspect BV-14 (IBC-3 draw), BV-15 (IBC-4 draw), the Blue valve station (BV-12, BV-13, BV-16, BV-17), the four outlet caps and every flex jumper | Before every transport | Check for leaks. |
+| Tote top caps and breathers | Monthly | Check each cap and breather is tight, and each breather is clean and not stuck shut. |
 
 Wear nitrile gloves and eye protection when handling the wash tray, liner or filter cartridges: the
 fine Prussian blue particles irritate skin and eyes.
@@ -665,7 +662,7 @@ fine Prussian blue particles irritate skin and eyes.
 |----------|------|
 | Before each session | Verify all valve positions per §4.2 |
 | Before each session | Run P-04 for 2 minutes to verify filter flow; draw a sample at SV-01 and check pH of filtered output |
-| After each session | Run P-04 to evacuate residual tray water, with 3W-DV-02 set for the chemistry in use |
+| After each session | Run P-04 to evacuate residual tray water, with 3W-DV-02 set per §4.2 |
 | Monthly | Inspect all pipe joints for leaks; tighten compression fittings if needed |
 | Monthly | Check pump mounting bracket bolts for tightness |
 | Monthly | Inspect filter housing clamp bands and mounting machine screws (tee-nut joints) |
@@ -680,7 +677,7 @@ fine Prussian blue particles irritate skin and eyes.
 bowl counter-clockwise with the Big Blue wrench (included with the housing). Remove the spent
 cartridge, inspect the housing interior, insert the new cartridge, re-seat the sump bowl and
 hand-tighten plus ¼ turn. Return 3W-DV-02 to Brown; at the next wash, check the housing for leaks while P-04 runs. Bag spent cartridges
-with the disposal for the chemistry in use.
+for disposal.
 
 ### Processing tray and spray bar ([Processing Tray & Spray Bar §6](processing-tray-and-spray-bar.md))
 
@@ -700,7 +697,7 @@ For deep cleaning or nozzle service, lift out the right walkway grate and extrac
 | Interval | Task |
 |----------|------|
 | Every use | Visually inspect ratchet strap tension before transport |
-| Every 10 prints | Inspect the tote-wall bulkheads and the closed tote outlet valves for drips; tighten or replace the gasket |
+| Every 10 prints | Inspect the tote top caps and outlet shutoffs for drips; tighten or replace the gasket |
 | Every 10 prints | Check external camlock fittings for cross-threading; clean dust caps |
 | Every 6 months | Inspect lashing-ring welds for cracking; load-test straps |
 | Every 6 months | Inspect lashing rings + ratchet straps for wear; re-tension straps |
@@ -840,7 +837,6 @@ No tools — finger-operated thumb screws ([Pinhole Disc Holder Report §7](pinh
 | Soft or blurred image | Muslin slack at coating or during exposure | Re-tension: re-seat the nylon clamps and check the bottom-edge securing; check frame is not vibrating in wind |
 | Blue haze (fogging) in shadows | Light leak or sensitizer exposed to UV before loading | Re-inspect light trap; check sensitizer storage |
 | Uneven color — cool/warm zones | Humidity variation across coating | Ensure even pre-misting if in dry climate |
-| Correct exposure but contrast too low | Iron-only sensitizer on a flat scene | Consider the [dichromate option](#2-chemistry-choice-with-or-without-ammonium-dichromate); it changes the wash and disposal steps |
 
 
 ## 14. See Also

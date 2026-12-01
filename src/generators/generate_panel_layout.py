@@ -51,49 +51,8 @@ import generate_corridor_water_panel as cwp   # corridor-panel geometry — sing
 from tbs_title_block import title_block
 
 
-_W3D = None
+from water_3d import water_3d   # the live water.skp build, captured in-process (shared with the IBC stacking sheets)
 
-
-def water_3d():
-    """The live water.skp build, captured in-process: every named pipe run's waypoints, every
-    flex jumper's end points, every in-line check / ball valve's center (3D mm, keyed "CV-2", "BV-01"),
-    and every P-clip on a standoff block (name, cx, cz, block face Yd, pipe Yd, vertical).  The 2D sheets read
-    routes from here so they can't drift from the model."""
-    global _W3D
-    if _W3D is None:
-        import tbs_draw as d
-        runs, flex, checks, clips = {}, [], {}, []
-        o_run, o_flex, o_cyl, o_clip = d.ruby_pipe_run, d.ruby_flex_run, d.ruby_cylinder, cwp.clip_on_block
-
-        def run(name, wps, r, *a, **k):
-            runs.setdefault(name, [tuple(map(float, q)) for q in wps])
-            return o_run(name, wps, r, *a, **k)
-
-        def fl(name, wps, r, *a, **k):
-            flex.append((name, [tuple(map(float, q)) for q in wps]))
-            return o_flex(name, wps, r, *a, **k)
-
-        def cyl(name, cx, cy, cz, rad, h, *a, **k):
-            if (name.startswith(("CV-", "BV-")) or "one-way valve" in name) and "handle" not in name:
-                ax_ = k.get("axis", "z")
-                c = [cx, cy, cz]
-                c["xyz".index(ax_)] += h / 2
-                checks["CV-1" if "one-way valve" in name else name.split(" ")[0]] = tuple(map(float, c))
-            return o_cyl(name, cx, cy, cz, rad, h, *a, **k)
-
-        def clip(nm, cx, cz, face_y, pipe_y, vertical, *a, **k):
-            clips.append((nm, float(cx), float(cz), float(face_y), float(pipe_y), vertical))
-            return o_clip(nm, cx, cz, face_y, pipe_y, vertical, *a, **k)
-
-        d.ruby_pipe_run, d.ruby_flex_run, d.ruby_cylinder, cwp.clip_on_block = run, fl, cyl, clip
-        try:
-            import generate_pinhole_water_panel as pw
-            ruby = pw.build()
-        finally:
-            d.ruby_pipe_run, d.ruby_flex_run, d.ruby_cylinder, cwp.clip_on_block = o_run, o_flex, o_cyl, o_clip
-        runs = {n: w for n, w in runs.items() if f'grp.name = "{n}"' in ruby}    # emitted runs only
-        _W3D = {"runs": runs, "flex": flex, "checks": checks, "clips": clips}
-    return _W3D
 
 # ── Panel geometry ────────────────────────────────────────────────────────
 PANEL_T      = 18    # plywood thickness (mm)
@@ -447,9 +406,9 @@ def draw_corridor_panel():
 
     stacks = [("P-01", C_BLUE, "FROM IBC-1 (BLUE)\n−X, up past BV-01,\nbehind panel to IBC-1", None,
                "TO ACC-01 IN", None),
-              ("P-04", C_BROWN, "FROM IBC-3 (BROWN)\n−X, down past BV-03\nto the shared tap", None,
+              ("P-04", C_BROWN, "FROM IBC-3 (BROWN)\n−X, down past BV-03\nto the IBC-3 draw tee", None,
                "TO ACC-02 (skid)\n−X, down the far board,\nunder-walkway ribbon", None),
-              ("P-05", C_BROWN, "FROM IBC-3 (BROWN)\n−X, down past BV-02,\nshirt riser to the tap", None,
+              ("P-05", C_BROWN, "FROM IBC-3 (BROWN)\n−X, down past BV-02,\nshirt riser to the draw tee", None,
                "TO X3 PORT\n+X behind the panel", None),
               ("P-03", C_BLACK_SYS, "FROM IBC-4 (WASTE)\n−X, down past BV-07,\nspine pickup riser", None,
                "TO X4 PORT\n+X behind the panel", None)]
@@ -851,7 +810,8 @@ def draw_pinhole_panel():
     wall_run("F3 -> SV-01 (wall-mounted drop)", C_BROWN, Z_BROWN)
     sv = wall_run("SV-01 -> DV-01 (single filtered line)", C_BROWN, Z_BROWN + 3)
     ts = wall_run("Tray sump -> P-04 suction", C_BROWN, Z_BROWN + 3)
-    wall_run("P-04 -> SV-02 -> DV-02", C_BROWN, Z_BROWN)
+    wall_run("P-04 -> SV-02", C_BROWN, Z_BROWN)
+    wall_run("SV-02 -> DV-02", C_BROWN, Z_BROWN)
     wall_run("DV-02 feed -> F1 (recycle)", C_BROWN, Z_BROWN)
     dw = wall_run("DV-02 waste -> IBC-4", C_BLACK_SYS, Z_BLACK + 1)
     pa = wall_run("P-02 -> ACC-02 (recycle spray)", C_BROWN, Z_BROWN + 3)
@@ -1036,8 +996,8 @@ SPX1   = cwp.SPINE_X_END                   # drain-riser spine rear
 SPINE_ZB, SPINE_ZT = cwp.SPINE_Z0, cwp.SPINE_Z1    # spine Z extent
 PAN_ZB, PAN_ZT = cwp.S, cwp.S + cwp.PH_CUT  # rear-panel BOARD Z extent (cut height PH_CUT=1845; the opening top is PANEL_TOP_Z 1900)
 WALLX  = C_LEN                    # 5893 — sealed end wall
-X1X    = cwp.X1_TEE_X                # X1 fill TEE X (on the spine face)
-# End-wall port heights (3D drains_ports): X1 fill tee Z; X3 / X4 from the discharge runs' last points
+X1X    = cwp.STN_X["X1 drop"]   # X1 fill drop X at the Blue valve station (corridor front)
+# End-wall port heights (3D drains_ports): X1 fill run Z; X3 / X4 from the discharge runs' last points
 X1_PORT_Z = cwp.X1_TEE_Z
 # Pump / ACC stack on the shirt front (single column, projected along Yd)
 PUMP_FRONT_X = cwp.PXC - cwp.PVB_R    # pump body front
@@ -1256,28 +1216,18 @@ def spine_view(side):
 
     # ── Fitting landmarks (drawn in BOTH views) ──────────────────────────────
     X1Z = X1_PORT_Z
-    run3d("X1 camlock -> one-way -> tee (straight)", C_BLUEB, zorder=11)
+    run3d("X1 fill -> IBC-1 top cap", C_BLUEB, zorder=11)
+    run3d("Fill tee -> IBC-2 top cap", C_BLUEB, zorder=11)
     cv1 = W["checks"]["CV-1"]
     valve_check(axb, cv1[0], cv1[2], 15, C_BLUEB, flow="left", zorder=18)
     axb.text(cv1[0], cv1[2] + 22, "CV-1", fontsize=4.2, ha="center", va="bottom", color=C_BLUEB, zorder=15, **FB)
     _rect(5836, X1Z - 16, 34, 32, "white", ec=C_BLUEB, lw=1.0, z0=14)      # 2" DC camlock (X1 fill)
     axb.text(5833, X1Z - 26, "X1 camlock\n(end wall)", fontsize=4.0, ha="center", va="top",
              color=C_BLUEB, zorder=15, **FB)
-    # X1 fill TEE: run along Yd (IBC-1 −Yd · IBC-2 +Yd, both end-on here), branch +X to the camlock.
-    endon(X1X, X1Z, C_BLUEB, toward=True, r=16)
-    axb.text(X1X - 64, X1Z + 36, "X1 FILL TEE\n(X1 in → IBC-1 + IBC-2)", fontsize=5, ha="center",
+    # X1 fill steps over the rear frame rail, drops at the corridor-front valve station to the fill tee, and the
+    # two fill risers (BV-16 / BV-17) climb back up and run along Yd (end-on here) to the Blue top caps.
+    axb.text(X1X + 40, cwp.X1_OVER_Z + 20, "X1 FILL → VALVE STATION\n(BV-16 IBC-1 · BV-17 IBC-2)", fontsize=5, ha="left",
              va="bottom", color=C_BLUEB, zorder=14, **FB)
-    note(X1X, X1Z - 40, ("→ IBC-1 (−Yd, toward you)" if _NEAR == '-Yd' else "→ IBC-2 (+Yd, toward you)")
-         + "\nflex jumper at the flange", C_BLUEB, ha="center", va="top", fs=4.0)
-    # Blue EQUALIZATION tie IBC-1 ↔ IBC-2: 1" pipe straight across in Yd (end-on), a flex jumper at
-    # each tote flange.
-    beq = W["runs"]["Blue equalization (IBC-1 <-> IBC-2)"][0]
-    axb.add_patch(mpatches.Circle((beq[0], beq[2]), 17, facecolor="white", edgecolor=C_BLUEB, lw=1.6, zorder=13))
-    axb.add_patch(mpatches.Circle((beq[0], beq[2]), 12, facecolor="white", edgecolor=C_BLUEB, lw=0.9, zorder=14))
-    axb.add_patch(mpatches.Circle((beq[0], beq[2]), 22, facecolor="none", edgecolor="#E0A800", lw=1.6,
-                                  ls=(0, (2, 1.5)), zorder=14))
-    note(beq[0], beq[2] - 30, "BLUE EQUALIZATION TIE\n1\" IBC-1 ↔ IBC-2 (end-on),\nflex jumper at each tote",
-         C_BLUEB, ha="center", va="top", fs=4.4)
     # IBC-4 merge tee (run along X, branch z− from CV-2 / DV-01).
     mx, _, mz = cwp.MERGE4
     _rect(mx - 30, mz - 15, 60, 30, "white", ec=C_WASTEB, lw=1.4, z0=13)
@@ -1305,8 +1255,6 @@ def spine_view(side):
         on_b = "discharge" in nm or nm.startswith("DV-01 recycle")
         if a[0] < 4600 or on_b != (_NEAR == '+Yd') or "equalization" in nm or "X1 fill" in nm:
             continue
-        if nm.startswith("Blue #1"):         # follows its riser's display offset (run3d shift, View A)
-            a, b = (a[0] - 35, a[1], a[2]), (b[0] - 35, b[1], b[2])
         if abs(a[0] - b[0]) < 1 and abs(a[2] - b[2]) < 1:
             axb.add_patch(mpatches.Circle((a[0], a[2]), POD / 2 + 6, facecolor="none", edgecolor="#E0A800",
                                           lw=1.8, zorder=15))
@@ -1331,28 +1279,26 @@ def spine_view(side):
             c = W["checks"][cv]
             valve_check(axb, c[0], c[2], 14, C_WASTEB, flow="up", zorder=18)
             axb.text(c[0] + 20, c[2], cv, fontsize=4.6, ha=_ha("left"), va="center", color=C_WASTEB, zorder=15, **FB)
-        # merge → IBC-4 entry (+X along the spine lane, then +Yd into the tote — end-on here)
-        ent = run3d("IBC-4 (Waste) entry", C_WASTEB, zorder=11)
+        # merge → IBC-4 top cap (+X, down, +Yd under the cage rail, −X over the bottle top, up and down into the cap)
+        ent = run3d("Waste merge -> IBC-4 top cap", C_WASTEB, zorder=11)
         ex, ez = ent[0][0][-1], ent[0][1][-1]
-        endon(ex, ez, C_WASTEB, toward=False)
-        note(ex + 20, ez + 20, "→ IBC-4 (+Yd, flex\njumper at the flange)", C_WASTEB, va="bottom", fs=4.4)
-        # P-01 suction: IN → −X → up past BV-01 → +X behind the panel → up → −Yd into Blue #1 (IBC-1)
-        bxt = W["runs"]["Blue #1 -> P-01 suction entry"][-1][0]
-        p1 = run3d("Blue #1 -> P-01 suction entry", C_BLUEB, zorder=10, shift={round(bxt): bxt - 35})
-        bx, bz = p1[-1][0][-1], p1[-1][1][-1]
-        endon(bx, bz, C_BLUEB, toward=True)
-        note(bx + 20, bz + 10, f"from Blue #1 (IBC-1) — behind-panel suction\nriser (true X{bxt:.0f}, drawn 35mm −X\nclear of the X4 riser)", C_BLUEB, va="bottom")
-        # IBC-3 shared bottom tap (tee along X) → P-02 (−X) / P-05 (+X) suctions
-        tx3, _, tz3 = cwp.BROWN_TAP
-        run3d("IBC-3 (Brown) bottom tap (shared P-02/P-05)", C_BROWNB, zorder=10)
+        note(ex + 20, ez - 60, "→ IBC-4 top cap (+Yd in under\nthe cage rail, flex jumper)", C_WASTEB, va="top", fs=4.4)
+        # P-01 suction: IN → −X → up through BV-01 → +Yd to the draw plane → the Blue draw tee at the valve station
+        run3d("Draw tee -> P-01 suction", C_BLUEB, zorder=10)
+        note(cwp.STN_DRAW_TEE_X + 15, cwp.STN_DRAW_TEE_Z - 25, "BLUE DRAW TEE\n(BV-12 / BV-13 above)",
+             C_BLUEB, ha="left", va="center", fs=4.4)
+        # IBC-3 draw: dip tube in the top cap → down the near board through BV-14 → tee at the P-02 riser foot
+        #   → P-02 (up the riser) / P-05 (+X, shirt riser)
+        tx3, _, tz3 = cwp.IBC3_TEE
+        run3d("IBC-3 dip tube -> BV-14 -> P-02/P-05 tee", C_BROWNB, zorder=10)
         _rect(tx3 - 30, tz3 - 15, 60, 30, "white", ec=C_BROWNB, lw=1.3, z0=13)
-        run3d("IBC-3 tap -> P-02 suction", C_BROWNB, zorder=9)
+        run3d("IBC-3 tee -> P-02 suction", C_BROWNB, zorder=9)
         run3d("Brown tap -> P-05 inlet", C_BROWNB, zorder=12)
-        leader(axb, tx3 - 30, tz3, 4740, 470, "IBC-3 (Brown) shared bottom tap\n→ P-02 (−X) · P-05 (+X, shirt riser)",
+        leader(axb, tx3 - 30, tz3, 4740, 470, "IBC-3 draw tee (dip tube via BV-14)\n→ P-02 (up) · P-05 (+X, shirt riser)",
                color=C_BROWNB, fs=4.2, ha=_ha("right"), va="center", arrow_style="-|>", font=FB)
-        # X4 waste pickup: IBC-4 bottom → up the spine → −X wrap → up past BV-07 → P-03 IN
-        run3d("X4 Waste (P-03) pickup", C_WASTEB, zorder=14)
-        note(cwp.SPINE_X_END - 380, 300, "from IBC-4 (bottom pickup)\n→ up the spine → BV-07 → P-03", C_WASTEB)
+        # IBC-4 draw: cap dip tube → up the spine → −X wrap through BV-15 → up through BV-07 → P-03 IN
+        run3d("IBC-4 dip tube -> BV-15 -> P-03", C_WASTEB, zorder=14)
+        note(cwp.SPINE_X_END - 380, 300, "from the IBC-4 cap dip tube\n→ up the spine → BV-15 → BV-07 → P-03", C_WASTEB)
         # P-05 → X3 tail: through the spine (end-on, toward you) → +X on the −Yd clip lane to X3
         x3z = W["runs"]["P-05 -> X3 end-wall port"][-1][2]
         run3d("P-05 -> X3 end-wall port", C_BROWNB, zorder=12, xmin=cwp.X3_CROSS_X)
@@ -1362,16 +1308,19 @@ def spine_view(side):
         run3d("Blue supply trunk -> spray bar / TAP-01 (off-panel)", C_BLUEB, zorder=16, xmin=GAPX + 1)
         _flowhead(GAPX + 1, 200, "left", C_BLUEB)
         note(GAPX - 10, 250, "Blue supply → spray bar / TAP-01", C_BLUEB, ha="right")
-        for bv, col in (("BV-01", C_BLUEB), ("BV-03", C_BROWNB), ("BV-02", C_BROWNB), ("BV-07", C_WASTEB)):
+        for bv, col in (("BV-01", C_BLUEB), ("BV-03", C_BROWNB), ("BV-14", C_BROWNB), ("BV-02", C_BROWNB), ("BV-07", C_WASTEB),
+                        ("BV-15", C_WASTEB)):
             c = W["checks"][bv]
-            valve_ball(axb, c[0], c[2], 16, col, vert=True, zorder=18)
+            valve_ball(axb, c[0], c[2], 16, col, vert=(bv != "BV-15"), zorder=18)   # BV-15 sits on the horizontal Z1700 wrap
             if bv == "BV-01":               # BV-01 sits between the P-02 riser and the pump — label out on a leader
                 leader(axb, c[0], c[2], 4620, c[2] + 90, bv, color=col, fs=4.6, ha=_ha("right"), va="center",
                        arrow_style="-|>", font=FB)
+            elif bv == "BV-15":             # on a horizontal run among the risers — label above the body
+                axb.text(c[0], c[2] + 24, bv, fontsize=4.6, ha="center", va="bottom", color=col, zorder=19, bbox=dict(fc="white", ec="none", pad=0.4), **FB)
             else:
                 axb.text(c[0] - 22, c[2], bv, fontsize=4.6, ha=_ha("right"), va="center", color=col, zorder=13, **FB)
         leader(axb, cwp.MERGE4[0], 700, 6050, 880,
-               "FRONT of spine (−Yd face), P-clipped on blocks:\nX4 pickup riser (→ P-03), DV-01 waste\n(CV-2) + DV-02 waste (CV-3) merge risers",
+               "FRONT of spine (−Yd face), P-clipped on blocks:\nIBC-4 draw riser (→ BV-15 → P-03), DV-01 waste\n(CV-2) + DV-02 waste (CV-3) merge risers",
                color="#555", fs=5.2, ha="left", va="top", arrow_style="-|>", font=FB)
 
     gap_breaks() if _NEAR == '-Yd' else None
@@ -1388,11 +1337,10 @@ def spine_view(side):
         run3d("P-02 -> ACC-02 (recycle spray)", C_BROWNB, zorder=10, xmin=GAPX + 1)
         _flowhead(GAPX + 1, cwp.RIBBON_Z, "left", C_BROWNB)
         note(GAPX - 10, cwp.RIBBON_Z + 40, "→ ACC-02 (skid)\nunder-walkway ribbon", C_BROWNB, ha="right")
-        # DV-01 RECYCLE → up the far board → −X → −Yd into IBC-3 (Brown buffer)
-        rc = run3d("DV-01 recycle -> IBC-3 (buffer) entry", C_BROWNB, zorder=11)
+        # DV-01 RECYCLE → up the far board → −X → −Yd under IBC-3's cage rail → +X over the bottle top → its top cap
+        rc = run3d("DV-01 recycle -> IBC-3 top cap", C_BROWNB, zorder=11)
         rx, rz = rc[0][0][-1], rc[0][1][-1]
-        endon(rx, rz, C_BROWNB, toward=False)
-        leader(axb, rx, rz, 5330, 960, "DV-01 RECYCLE → IBC-3 (Brown buffer)\n−Yd into the tote, flex jumper at the flange",
+        leader(axb, rx, rz, 5330, 960, "DV-01 RECYCLE → IBC-3 top cap (Brown buffer)\n−Yd in under the cage rail, flex jumper",
                color=C_BROWNB, fs=4.6, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
         leader(axb, 5600, W["runs"]["P-05 -> X3 end-wall port"][-1][2], 6120, 1820,
                "+Yd DISCHARGE face (near):\nX3 / X4 pump discharges → end-wall ports",
@@ -1428,12 +1376,12 @@ def spine_view(side):
         f"1. Pumps + ACC-01 mount on the FRONT (−X) of the rear panel, cam-clamped to a {SHIRTX1 - SHIRTX0:.0f}mm pump-mount shirt that backs the bodies (X={SHIRTX0:.0f}–{SHIRTX1:.0f}, Z={SHIRT_ZB:.0f}–{SHIRT_ZT:.0f}).",
         f"2. A ~{PANX - SHIRTX1:.0f}mm chase gap separates the shirt back (X={SHIRTX1:.0f}) and the rear-panel front (X={PANX:.0f}); six ply spacer blocks bridge it.",
         f"3. Rear panel: 18mm ply, X={PANX:.0f}–{PANX1:.0f}, Z={PAN_ZB:.0f}–{PAN_ZT:.0f}. The drain-riser spine is an 18mm ply fin teed perpendicular off it into the rear corridor (X={PANX:.0f}–{SPX1:.0f}, Z={SPINE_ZB:.0f}–{SPINE_ZT:.0f}).",
-        "4. View A (−Yd intake face): the four pump suctions (BV-01/03/02/06), the X4 pickup riser up the spine, DV-01 + DV-02 waste → IBC-4 merge, the IBC-1 fill, the Blue supply trunk, and the P-05 → X3 tail on its spine clip lane.",
+        "4. View A (−Yd intake face): the four pump suctions (BV-01/03/02/06), the IBC-4 draw riser up the spine (BV-15 on its wrap), DV-01 + DV-02 waste → IBC-4 merge, the IBC-1 fill, the Blue supply trunk, and the P-05 → X3 tail on its spine clip lane.",
         f"5. View B (+Yd discharge face): P-05 → X3 (Z={X3_PORT_Z:.0f}) and P-03 → X4 (Z={X4_PORT_Z:.0f}) along the spine to the end-wall ports, P-01 → ACC-01, P-02 → ACC-02 (skid), and the DV-01 recycle → IBC-3 (Brown buffer).",
         f"6. IBC-4 merge tee on the spine: DV-01 waste rises into its branch through CV-2, DV-02 waste (from the skid, under the walkway) joins its run through CV-3 — each check {cv_dz:.0f}mm below the tee, so one leg can't back-feed the other.",
-        "7. Circuit C1 (15A, pole 1 of the 2-pole EP master pump switch) feeds the four corridor pumps from the rear-panel distribution block; they run one at a time by valve selection. The tray-drain P-04 (pinhole skid) is on its own fuse, C2 (pole 2).",
-        f"8. Spine riser X-lanes (3D): X4 pickup {W['runs']['X4 Waste (P-03) pickup'][0][0]:.0f}, DV-02 waste / CV-3 {W['checks']['CV-3'][0]:.0f}, DV-01 waste / CV-2 + merge {cwp.MERGE4[0]:.0f}, X1 tee {X1X:.0f}. End-wall ports: X1 fill Z{X1_PORT_Z:.0f}, X3 Z{X3_PORT_Z:.0f}, X4 Z{X4_PORT_Z:.0f}.",
-        "9. X1 fill is a TEE (X1 in → IBC-1 + IBC-2) with the CV-1 one-way valve + 2\" DC camlock at the end wall. The 1\" Blue equalization tie runs straight across IBC-1 ↔ IBC-2 with a flex jumper at each tote.",
+        "7. Circuit C1 (15A, pole 1 of the 2-pole EP master pump switch) feeds the four corridor pumps from the distribution block on the rear panel's front face (above the pump shirt); they run one at a time by valve selection. The tray-drain P-04 (pinhole skid) is on its own fuse, C2 (pole 2).",
+        f"8. Spine riser X-lanes (3D): IBC-4 draw {cwp.IBC4_DRAW_X:.0f}, DV-02 waste / CV-3 {W['checks']['CV-3'][0]:.0f}, DV-01 waste / CV-2 + merge {cwp.MERGE4[0]:.0f}, X1 station drop {X1X:.0f}. End-wall ports: X1 fill Z{X1_PORT_Z:.0f}, X3 Z{X3_PORT_Z:.0f}, X4 Z{X4_PORT_Z:.0f}.",
+        "9. X1 fill runs 2\" DC camlock → CV-1 → over the rear frame rail → the corridor-front valve station → fill tee → BV-16 (IBC-1) / BV-17 (IBC-2) → both Blue top caps. The DV-01 recycle and the IBC-4 waste merge enter IBC-3 / IBC-4 top caps: in under the cage rail, over the bottle top, up into the upper pallet's open underside and down into the cap.",
         f"10. PIPE: 1\" PVC Sch-40 (IBC fill/drain + recycle) and 1/2\" PVC (pump runs), threaded at components. Risers P-clip to the spine on {cwp.CLIP_SHIM:.0f}mm ply-offcut blocks (pipe {cwp.CLIP_SHIM:.0f}mm off the face). ⊙ = a leg along Yd toward you, ⊗ = away; gold = braided flex jumper.",
     ], mxa(6800), 2440, spacing=34, fs=9.3, ha="left", width=950, wrap=45, font=FB)
 

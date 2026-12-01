@@ -31,7 +31,6 @@ Usage
     python3 src/models/generate_walkway_model.py            # print Ruby
     python3 src/models/generate_walkway_model.py --save      # write .rb
     python3 src/models/generate_walkway_model.py --send      # push to SketchUp
-    python3 src/models/generate_walkway_model.py --send --skp # + save models/walkway.skp
 """
 
 import os
@@ -118,16 +117,15 @@ WALKWAY_LABELS = [
 # Point-anchored — the decks, cantilevers and supports are paired/perimeter
 # parts whose bounds-centre lands in the empty middle, so anchor on a real member.
 WALKWAY_POINT_LABELS = [
-    (2400,  150,   73, "NEAR WALKWAY",                    0, -900,  550),
+    (2400,  150, k.WALKWAY_H, "NEAR WALKWAY",                    0, -900,  550),
     ( 710,  150,  140, "NEAR LIFT-OUT\n(removable for transport)", -350, -800, 700),  # amber door-end band
-    (2400, 2212,   73, "FAR WALKWAY",                   300,  500,  900),
-    (4479, 1181,   73, "RIGHT WALKWAY",                 750, -200,  650),
-    ( 320, 1181,   73, "LEFT WALKWAY\n(removable)",    -800, -300,  800),
-    (2298,   30,  150, "NEAR/FAR CANTILEVERS",         -300, -1000, 450),
+    (2400, 2212, k.WALKWAY_H, "FAR WALKWAY",                   300,  500,  900),
+    (4479, 1181, k.WALKWAY_H, "RIGHT WALKWAY",                 750, -200,  650),
+    ( 320, 1181, k.WALKWAY_H, "LEFT WALKWAY\n(removable)",    -800, -300,  800),
     # rev12: the ceiling-hung right hangers are RETIRED — the right walkway is now a
     # cantilever rectangle (Z70–115). Anchor on the inner long beam, not the old ceiling.
-    (k.PROC_TRAY_X_R,  400,   90, "RIGHT CANTILEVER\n(IBC-end support)", 700, -300,  700),
-    ( 140, 1181,  100, "LEFT SUPPORT\n(floor-leg cantilevers)", -850, -200, 600),
+    (k.RWK_X_L + k.RWK_BEARER_W / 2, 400, k.RWK_ARM_TOP, "RIGHT CANTILEVER\n(IBC-end support)", 700, -300,  700),
+    (LC_LEGX, 1181, 100, "LEFT SUPPORT\n(floor-leg cantilevers)", -850, -200, 600),   # on a floor-leg post
 ]
 
 
@@ -137,18 +135,13 @@ def walkway_labels():
     for paired/perimeter parts (decks, cantilevers, hangers, support)."""
     rows = []
     for name, text, dx, dy, dz in WALKWAY_LABELS:
-        rows.append(
-            f'inst = entities.grep(Sketchup::ComponentInstance).find {{ |i| i.name == "{name}" }}\n'
-            f'if inst\n'
-            f'  bb = inst.bounds\n'
-            f'  anc = Geom::Point3d.new(bb.center.x, bb.center.y, bb.max.z)\n'
-            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.mm(dx)}, {draw.mm(dy)}, {draw.mm(dz)}))\n'
-            f'  txt.layer = model.layers["Labels"] rescue nil\n'
-            f'end')
-    for x, y, z, text, dx, dy, dz in WALKWAY_POINT_LABELS:
+        rows.append(draw.ruby_component_label(name, text, dx, dy, dz))
+    near4 = cantilever_stations()[3]                     # on the Near 4 cantilever arm's top
+    for x, y, z, text, dx, dy, dz in WALKWAY_POINT_LABELS + [
+            (near4, 30, k.WALKWAY_H - k.WALKWAY_GRATE_T, "NEAR/FAR CANTILEVERS", -300, -1000, 450)]:
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
-            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.mm(dx)}, {draw.mm(dy)}, {draw.mm(dz)}))\n'
+            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'txt.layer = model.layers["Labels"] rescue nil')
     return '\n'.join(rows)
 
@@ -312,6 +305,28 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide):
     return parts
 
 
+def cantilever_stations():
+    """X of every wall-cantilever bracket (near and far walls share them): one per container rib bay
+    between the left walkway's inner edge and the right walkway."""
+    xs, out = WK_LEFT_X + WK_W + RIB // 2, []
+    while xs < WK_RIGHT_X:
+        out.append(xs)
+        xs += RIB
+    return out
+
+
+def near_cantilever_plates():
+    """Footprint of each NEAR-wall interior mounting plate (x0, x1, thickness off the wall, height) — what
+    anything mounted on the near wall face low down must clear."""
+    out = []
+    for x in cantilever_stations():
+        wide = WK_NEAR_WIDE_XL <= x <= WK_NEAR_WIDE_XR
+        w = k.WALKWAY_REINF_W_WIDE if wide else REINF_W
+        out.append((x - w / 2, x + w / 2, k.WALKWAY_WIDE_BRACKET_T if wide else BRK_T,
+                    k.WALKWAY_WIDE_BRACKET_H if wide else BRK_H))
+    return out
+
+
 def cantilevers(which="both"):
     """Near + far wall-cantilevered gusset brackets IN SITU, each shown with its
     full through-wall detail through the ghosted side walls. STANDARD brackets are
@@ -320,13 +335,7 @@ def cantilevers(which="both"):
     500mm arm with 4× M12 (rectangular, matching walkway Sheet 7). `which` = "both"
     (default) / "near" / "far" — this is the SINGLE bracket builder (the overview's
     `walkway_brackets()` delegates here so the two can't diverge)."""
-    near_x_l = WK_LEFT_X + WK_W
-    near_x_r = WK_RIGHT_X
-    stations = []
-    xs = near_x_l + RIB // 2
-    while xs < near_x_r:
-        stations.append(xs)
-        xs += RIB
+    stations = cantilever_stations()
 
     # (label, wall Yd, inward sign, arm reach under that side's grate)
     sides = [("Near", 0, +1, WK_W),
@@ -454,7 +463,7 @@ def cantilever_type_labels():
     for x, y, z, text, dx, dy, dz in labels:
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
-            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.mm(dx)}, {draw.mm(dy)}, {draw.mm(dz)}))\n'
+            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'txt.layer = model.layers["Cantilever Types"] rescue nil')
     return '\n'.join(rows)
 
@@ -1084,8 +1093,6 @@ if __name__ == "__main__":
                         help="Write Ruby to src/models/walkway.rb")
     parser.add_argument("--send", action="store_true",
                         help="Send the Ruby straight to the running SketchUp")
-    parser.add_argument("--skp", action="store_true",
-                        help="After --send, save models/walkway.skp")
     args = parser.parse_args()
 
     ruby = generate_ruby()
@@ -1097,22 +1104,12 @@ if __name__ == "__main__":
         print(f"  {out} saved ({len(ruby)} bytes)")
 
     if args.send:
-        from sketchup_client import send_ruby, SketchupError
+        from sketchup_client import send_model, SketchupError
         try:
-            print(f"  SketchUp: {send_ruby(ruby)}")
+            print(f"  SketchUp: {send_model(ruby)}")
         except SketchupError as e:
             print(f"  error: {e}", file=sys.stderr)
             sys.exit(1)
-
-    if args.skp:
-        if not args.send:
-            print("  --skp requires --send", file=sys.stderr)
-            sys.exit(1)
-        from sketchup_client import send_ruby
-        skp = os.path.abspath(os.path.join(os.path.dirname(__file__),
-                                           "..", "..", "models", "walkway.skp"))
-        print(f"  saving {skp} ...")
-        print("  " + send_ruby('m=Sketchup.active_model; "saved=#{m.save(' + repr(skp) + ')}"'))
 
     if not args.save and not args.send:
         print(ruby)

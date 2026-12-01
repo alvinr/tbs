@@ -17,7 +17,7 @@
 | **2. Interior conversion** | $446 | $505 | $563 |
 | **3. Optics — pinhole wall interface** | $35 | $52 | $70 |
 | **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $3,933 | $4,159 | $4,391 |
-| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $7,077 | $7,758 | $8,443 |
+| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $7,486 | $8,116 | $8,750 |
 | **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $3,545 | $3,597 | $3,650 |
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $788 | $848 | $938 |
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $3,384 | $3,803 | $4,220 |
@@ -25,10 +25,10 @@
 | **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles)** | $1,556 | $1,796 | $2,036 |
 | **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $1,195 | $1,282 | $1,368 |
 | **6d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension)** | $268 | $275 | $280 |
-| **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,230 | $1,680 | $3,040 |
+| **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,200 | $1,660 | $3,010 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$28,357** | **$32,827** | **$45,796** |
+| **TOTAL (excl. own transport, lens)** | **$28,736** | **$33,165** | **$46,073** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -164,24 +164,25 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 <!-- BEGIN costing:water -->
 | Category | Low† | High† |
 |----------|------|-------|
-| Water storage (4× IBC totes, 3× bulkhead fittings, X1 fill tee) | $86 | $86 |
-| IBC stacking frame (2×2×0.120in restraint deep 4-leg box + 4 floor feet + 50×20 front retaining bars + wall joist hangers through-bolted to exterior backing plates + fabrication, per [Stacking](ibc-stacking-report.md)) | $664 | $664 |
-| Pumps and accumulator (P-01/P-02/P-03/P-05 IBC corridor + P-04 tray-drain on the filter skid) | $1,419 | $2,036 |
-| Corridor plumbing panel structure (23/32" exterior ply backing board + drain-riser spine, 25mm pump-mount shirt, mount brackets + fasteners) | $572 | $572 |
-| Pinhole-wall filter-skid backing ply (23/32" exterior, pieced from 2 sheets) | $40 | $40 |
-| Under-walkway pipe-ribbon supports (4× welded cross-braces + 16 pipe clips) | $58 | $58 |
-| Pump-run support boards + L-brackets + P-clips (corridor side boards, spine, skid) | $43 | $43 |
-| Filter skid (3× Big Blue housings + cartridges) | $65 | $99 |
-| Captive tee-nut ply-mount hardware (¼-20 + 5/16 pronged tee-nuts + zinc machine screws) | $530 | $532 |
-| Valves and fittings (BV/V100/3-way valves, X1 cross, CV-1, SV taps, equalization tie, PVC slip fittings + transition adapters, unions) | $37 | $37 |
-| Valves and fittings, incl. IBC tote connections (8× 1" bulkhead through the tote wall + 1" hose barbs + SS clamps) | $860 | $907 |
-| Pump flexible connections (braided flex both ports × 5 pumps + 18 barb couplings + 18 SS clamps) | $204 | $204 |
-| Pipe (PVC Sch-40 — spray bar + 1"/½" runs) | $55 | $55 |
-| Processing tray (304 SS, fabricated, 2 panels) | $84 | $84 |
-| Spray bar assembly (gantry: beam, LDPE pipe, 43 nozzles, single center feed, 4 wheels, ball joint, arm, hose) | $1,473 | $2,121 |
-| Electrical (wiring only — fuse block in Electrical Report) | $599 | $617 |
-| Processing consumables (6-mil poly, pH meter, citric acid) | $31 | $31 |
-| **Water system total** | **$7,077** | **$8,443** |
+| Tote top caps ×4 (6in cap with two 2" NPT ports + manual-vent plug) | $332 | $332 |
+| Water storage (4× IBC totes, 3× end-wall bulkhead fittings) | $664 | $664 |
+| IBC stacking frame (2×2×0.120in restraint deep 4-leg box + 4 floor feet + 50×20 front retaining bars + wall joist hangers through-bolted to exterior backing plates + fabrication, per [Stacking](ibc-stacking-report.md)) | $1,396 | $1,993 |
+| Pumps and accumulator (P-01/P-02/P-03/P-05 IBC corridor + P-04 tray-drain on the filter skid) | $572 | $572 |
+| Corridor plumbing panel structure (23/32" exterior ply backing board + drain-riser spine, 25mm pump-mount shirt, mount brackets + fasteners) | $69 | $69 |
+| Pinhole-wall filter-skid backing ply (23/32" exterior, pieced from 2 sheets) | $58 | $58 |
+| Under-walkway pipe-ribbon supports (4× welded cross-braces + 16 pipe clips) | $43 | $43 |
+| Pump-run support boards + L-brackets + P-clips (corridor side boards, spine, skid) | $115 | $114 |
+| Filter skid (3× Big Blue housings + cartridges) | $530 | $532 |
+| Captive tee-nut ply-mount hardware (¼-20 + 5/16 pronged tee-nuts + zinc machine screws) | $37 | $37 |
+| Valves and fittings (BV/V100/3-way valves incl. the 4 tote outlet shutoffs, CV-1/2/3, SV taps, PVC slip fittings + transition adapters, unions, camlock dust caps) | $717 | $717 |
+| IBC tote connections (2" MNPT × 1/2" FNPT top-cap and bulkhead bushings + 2" NPS outlet caps + 1/2" hose barbs + SS clamps) | $405 | $405 |
+| Pump flexible connections (braided flex both ports × 5 pumps + 18 barb couplings + 18 SS clamps) | $67 | $67 |
+| Pipe (PVC Sch-40 — spray bar + 1"/½" runs) | $121 | $121 |
+| Processing tray (304 SS, fabricated, 2 panels) | $1,473 | $2,121 |
+| Spray bar assembly (gantry: beam, LDPE pipe, 43 nozzles, single center feed, 4 wheels, ball joint, arm, hose) | $599 | $617 |
+| Electrical (wiring only — fuse block in Electrical Report) | $31 | $31 |
+| Processing consumables (6-mil poly, pH meter, citric acid) | $257 | $257 |
+| **Water system total** | **$7,486** | **$8,750** |
 <!-- END costing:water -->
 
 *The budget prices used IBC totes, sourced locally (Container Exchanger CA), well below new.*
@@ -307,9 +308,8 @@ Cyanotype is the chosen process: no silver, no DEA registration, no hazmat shipp
 |---|---|---|---|---|
 | Ferric ammonium oxalate (AmFe) | 11.1 kg / ~$710 | **16.7 kg / ~$1,070** | 33.4 kg / ~$2,140 | Artcraft Chemicals (~$64/kg) |
 | Potassium ferricyanide (3:1 ratio) | 3.7 kg / ~$189 | **5.6 kg / ~$286** | 11.1 kg / ~$566 | Artcraft Chemicals ($51/kg) |
-| Ammonium dichromate (optional contrast, 0.1–0.4%) | ~$25 | **~$25** | ~$25 | Artcraft Chemicals |
 | Unbleached cotton muslin, 60″ — 3 × 150-yd rolls (~349 yd) | ~$300 | **~$300** | ~$300 | Fabric Direct (~$100/roll) |
-| **Cyanotype total — 50 prints** | **~$1,230** | **~$1,680** | **~$3,040** | |
+| **Cyanotype total — 50 prints** | **~$1,200** | **~$1,660** | **~$3,010** | |
 <!-- END costing:chemistry-7-1 -->
 
 *Note: development requires only plain cold water — no darkroom chemistry. The §6 water system provides all wash water.*
@@ -322,18 +322,17 @@ Cyanotype is the chosen process: no silver, no DEA registration, no hazmat shipp
 |-----------|---------------|
 | Ferric ammonium oxalate (AmFe, Part A) | ~<!-- BEGIN costing:pcb-pp-amfe -->$21<!-- END costing:pcb-pp-amfe --> |
 | Potassium ferricyanide (Part B) | ~<!-- BEGIN costing:pcb-pp-ferri -->$6<!-- END costing:pcb-pp-ferri --> |
-| Ammonium dichromate (optional contrast) | ~<!-- BEGIN costing:pcb-pp-dichromate -->$0.50<!-- END costing:pcb-pp-dichromate --> |
 | Muslin substrate (~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft = ~9 yd of 60″ + 15% waste) | ~<!-- BEGIN costing:pcb-pp-muslin -->$6<!-- END costing:pcb-pp-muslin --> |
 | Water & consumables (6-mil liner, gloves) | ~<!-- BEGIN costing:pcb-pp-consumables -->$3<!-- END costing:pcb-pp-consumables --> |
-| **Total per print (Standard)** | **~<!-- BEGIN costing:pcb-pp-total -->$37<!-- END costing:pcb-pp-total -->** |
+| **Total per print (Standard)** | **~<!-- BEGIN costing:pcb-pp-total -->$36<!-- END costing:pcb-pp-total -->** |
 
-*Across tiers, chemistry moves the per-print total to ~**<!-- BEGIN costing:pcb-pp-range -->$28 (Lean) – $64 (Rich)<!-- END costing:pcb-pp-range -->**; the [Sensitizer Trials](sensitizer-trials.md) lock the tier. Muslin is ~<!-- BEGIN costing:pcb-pp-muslin -->$6<!-- END costing:pcb-pp-muslin -->/print (see §10.1), so the §10.1 totals = this per-print × 50, less the ~<!-- BEGIN costing:pcb-pp-consumables -->$3<!-- END costing:pcb-pp-consumables -->/print consumables that §10.1 excludes.*
+*Across tiers, chemistry moves the per-print total to ~**<!-- BEGIN costing:pcb-pp-range -->$27 (Lean) – $63 (Rich)<!-- END costing:pcb-pp-range -->**; the [Sensitizer Trials](sensitizer-trials.md) lock the tier. Muslin is ~<!-- BEGIN costing:pcb-pp-muslin -->$6<!-- END costing:pcb-pp-muslin -->/print (see §10.1), so the §10.1 totals = this per-print × 50, less the ~<!-- BEGIN costing:pcb-pp-consumables -->$3<!-- END costing:pcb-pp-consumables -->/print consumables that §10.1 excludes.*
 
 ### 10.3 Alternative process cost comparison
 
 | Process | 50-print total† | Per print | Key constraint |
 |---------|----------------|-----------|----------------|
-| **Cyanotype** | **~<!-- BEGIN costing:s73-50run-range -->$1,400–3,200<!-- END costing:s73-50run-range -->** (Std ~<!-- BEGIN costing:s73-50run-std -->$1,850<!-- END costing:s73-50run-std -->)‡ | **~<!-- BEGIN costing:s73-pp-range -->$28–64<!-- END costing:s73-pp-range -->** (Std ~<!-- BEGIN costing:s73-pp-std -->$37<!-- END costing:s73-pp-std -->)‡ | None — easiest |
+| **Cyanotype** | **~<!-- BEGIN costing:s73-50run-range -->$1,350–3,150<!-- END costing:s73-50run-range -->** (Std ~<!-- BEGIN costing:s73-50run-std -->$1,800<!-- END costing:s73-50run-std -->)‡ | **~<!-- BEGIN costing:s73-pp-range -->$27–63<!-- END costing:s73-pp-range -->** (Std ~<!-- BEGIN costing:s73-pp-std -->$36<!-- END costing:s73-pp-std -->)‡ | None — easiest |
 | Gum bichromate | ~$5,150 | ~$103 | Hazmat shipping (dichromate) |
 | Van Dyke Brown | ~$11,000 | ~$220 | DEA form; AgNO₃ price volatility |
 | Ilford RC paper | ~$20,500 | ~$410 | Paper rolls very expensive at this size |
@@ -442,12 +441,12 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Item | Cost |
 |------|------|
 | Muslin substrate | ~$6 |
-| Sensitizer chemistry (Standard tier, incl. the optional dichromate allowance) | ~$28 |
+| Sensitizer chemistry (Standard tier) | ~$27 |
 | Water (30 gal Blue, tanker at ~$0.01/gal) | ~$0.30 |
 | Processing consumables (liner, gloves, citric acid, pH) | ~$3 |
 | Filter cartridges, amortized (est.) | ~$5 |
 | Roller, brush and glove restock (one printing session) | ~$50 |
-| **Per-print running cost** | **~$92** |
+| **Per-print running cost** | **~$91** |
 <!-- END costing:running-per-print -->
 
 ### Per deployment
@@ -474,7 +473,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Interior conversion (minimal) | $446 |
 | Pinhole plate | $35 |
 | Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $3,933 |
-| Water system (incl. processing tray, spray bar, IBC stacking frame) | $7,077 |
+| Water system (incl. processing tray, spray bar, IBC stacking frame) | $7,486 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $3,545 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $788 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $3,384 |
@@ -482,10 +481,10 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + saddles + door frame) | $1,556 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $1,195 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $268 |
-| Cyanotype chemistry + substrate (50 prints) | $1,230 |
+| Cyanotype chemistry + substrate (50 prints) | $1,200 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$27,997** |
+| **Scenario A total** | **~$28,376** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -497,7 +496,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Interior conversion (full) | $505 |
 | Pinhole plate | $52 |
 | Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $4,159 |
-| Water system (incl. processing tray, spray bar, IBC stacking frame) | $7,758 |
+| Water system (incl. processing tray, spray bar, IBC stacking frame) | $8,116 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $3,597 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $848 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $3,803 |
@@ -505,11 +504,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + saddles + door frame) | $1,796 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $1,282 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $275 |
-| Cyanotype chemistry + substrate (50 prints) | $1,680 |
+| Cyanotype chemistry + substrate (50 prints) | $1,660 |
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$33,627** |
+| **Scenario B total (excl. CDL)** | **~$33,965** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -517,11 +516,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $32,727 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $33,065 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$124,297–$154,297** |
+| **Scenario C total** | **~$124,635–$154,635** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

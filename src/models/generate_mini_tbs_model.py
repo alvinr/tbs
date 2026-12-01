@@ -306,13 +306,13 @@ def labels_ruby():
             f'if inst\n'
             f'  bb = inst.bounds\n'
             f'  anc = Geom::Point3d.new(bb.center.x, bb.center.y, bb.max.z)\n'
-            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.mm(dx)}, {draw.mm(dy)}, {draw.mm(dz)}))\n'
+            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'  txt.layer = model.layers["Labels"] rescue nil\n'
             f'end')
     for x, y, z, text, dx, dy, dz in POINT_LABELS:
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
-            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.mm(dx)}, {draw.mm(dy)}, {draw.mm(dz)}))\n'
+            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'txt.layer = model.layers["Labels"] rescue nil')
     return '\n'.join(rows)
 
@@ -427,9 +427,9 @@ if __name__ == "__main__":
             f.write(ruby)
         print(f"  {out} saved ({len(ruby)} bytes)")
     if args.send:
-        from sketchup_client import send_ruby, SketchupError
+        from sketchup_client import send_model, SketchupError
         try:
-            print(f"  SketchUp: {send_ruby(ruby)}")
+            print(f"  SketchUp: {send_model(ruby)}")
         except SketchupError as e:
             print(f"  error: {e}", file=sys.stderr)
             sys.exit(1)

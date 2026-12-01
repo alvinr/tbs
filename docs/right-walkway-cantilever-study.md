@@ -22,7 +22,7 @@ A floor- or wall-supported deck needs room under the grate and beside the tray. 
 | Walkway grate | 115–130 | |
 | Film-frame bottom rail | 150 | deck clears it by 20mm |
 
-Plus a **45mm gap (X4629–4674)** between the tray's right edge and the IBC frame face. So there is both vertical and horizontal room for the supports.
+Plus a **64mm gap (X4629–4693)** between the tray's right edge and the IBC frame face. So there is both vertical and horizontal room for the supports.
 
 ## 3. The design — hybrid anchor (IBC frame + side walls)
 

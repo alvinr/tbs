@@ -19,7 +19,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch
 import os
-from tbs_constants import C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, FAN_DIAM
+from tbs_constants import IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, FAN_DIAM
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, draw_pipe_path, LBL_BG
 from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
@@ -675,13 +675,13 @@ def draw_sheet2():
           "C", C_PUMP, "Corridor pumps")
 
     # RIGHT END ZONE — 4× IBC in 2×2 stack
-    # Near column (Yd=30–1046): Blue #1 on top, Brown on bottom
+    # Near column: Blue #1 on top, Brown on bottom
     equip(IBC_COL_X, BLUE_IBC_Y, IBC_W, IBC_D, "IBC-1 BLUE\n+ IBC-3 BROWN",
-          C_BLUE_IBC, "Near column  Yd=30–1046")
-    # Far column (Yd=1316–2332): Blue #2 on top, Waste on bottom — 270mm plumbing corridor between columns
+          C_BLUE_IBC, f"Near column  Yd={BLUE_IBC_Y}–{BLUE_IBC_Y + IBC_D}")
+    # Far column: Blue #2 on top, Waste on bottom — 270mm plumbing corridor between columns
     # Plan view sees top tier (Blue #2)
     equip(IBC_COL_X, IBC_FAR_Y, IBC_W, IBC_D, "IBC-2 BLUE\n+ IBC-4 WASTE",
-          C_BLUE_IBC, "Far column  Yd=1316–2332")
+          C_BLUE_IBC, f"Far column  Yd={IBC_FAR_Y}–{IBC_FAR_Y + IBC_D}")
 
     # ── EP + BAT wall-mounted on interior face of pinhole wall (Yd=0) ────────
     WALL_MOUNT_H = wt * 0.55   # shallow depth for wall-mounted box
@@ -759,7 +759,7 @@ def draw_sheet2():
     WL_STRIP_W = 20          # strip width (mm)
     WL_TRAY_X  = [600, 2350, 2454]   # 3 N–S tray runs (X=600/2350 + tray-center 2454)
     WL_TRAY_YD0, WL_TRAY_YD1 = 100, 2262            # full tray depth (Yd)
-    WL_CORR_X0, WL_CORR_X1, WL_CORR_YD = 4674, 5850, 1026   # E–W IBC/plumbing-corridor run
+    WL_CORR_X0, WL_CORR_X1, WL_CORR_YD = IBC_COL_X, 5850, 1026   # E–W IBC/plumbing-corridor run
     # 3 tray strips — thin N–S rectangles
     wl_ty1 = OY + wt + WL_TRAY_YD0 * S_yd
     wl_ty2 = OY + wt + WL_TRAY_YD1 * S_yd
@@ -1260,7 +1260,7 @@ def draw_sheet3():
     LED_H_MM = 20    # strip thickness shown in elevation
     LED_Z = C_HGT - TK_H_MM - LED_H_MM - 10   # just below trunking
     LED3_TRAY_X = [600, 2350, 2454]
-    LED3_CORR_X0, LED3_CORR_X1 = 4674, 5850
+    LED3_CORR_X0, LED3_CORR_X1 = IBC_COL_X, 5850
     LED3_MARK_MM = 70   # end-on mark width (mm)
     C_LED = "#FFFFF0"
     for lp_x in LED3_TRAY_X:

@@ -13,6 +13,9 @@ group's world AABB, classifies them, and reports:
      runs meeting at a shared junction fitting (tee/cross/diverter/valve).  Uses true segment-to-
      segment distance, not AABB overlap, so parallel neighbours and Z-staggered over/unders (a clear
      gap) do NOT flag — only pipes actually crossing through each other.
+  3. VALVE CLASHES — every manual valve (BV-xx), diverter (3W-xx-xx), check valve (CV-x, the X1 one-way) and sampling valve (SV-xx) at catalog size: body, union nut, stem, handle and the
+     hidden quarter-turn CLOSED-handle sweep, against boards, clips, frame, equipment, other valves and any
+     pipe but its own run (valve boxes from vertices, so a rotated valve isn't inflated).
 
     python3 src/models/check_interference.py          # clash audit (pipe-vs-solid + pipe-on-pipe)
 
@@ -33,10 +36,13 @@ physically wrong — the class that only ever surfaced when a render was eyeball
             a member edge — the BC-C/BC-W 3mm-edge class), FLOATING (pierces no structural member), and
             PROJECT (shank runs well past the grip — the "bolts projecting past the plates" class).
 """
-import sys, os, json
+import math
+import sys, os, json, re
 from collections import defaultdict
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sketchup_client import send_ruby
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'generators'))
+from tbs_constants import PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR
 
 # Pipe-on-pipe crossings whose midpoint is above this Z are in the ceiling cable-trunk band — conductors
 # bundled in the 40x25 PVC trunk share the channel by design, so they're a bundle, not a collision.
@@ -57,9 +63,16 @@ walk = lambda { |ents, t, parent|
       has_sub  = e.entities.any? { |x| x.is_a?(Sketchup::Group) || x.is_a?(Sketchup::ComponentInstance) }
       walk.call(e.entities, t * e.transformation, parent) if has_sub
       if has_geom
-        b = e.bounds
         xs = []; ys = []; zs = []
-        (0..7).each { |i| p = t * b.corner(i); xs << p.x.to_mm; ys << p.y.to_mm; zs << p.z.to_mm }
+        if e.name.to_s =~ /\A(BV-\d\d \(|3W-[A-Z]{2}-\d\d |CV-\d \(|SV-\d\d |X1 one-way valve)/
+          # valves are often rotated about their own axis: a rotated group's local bounds inflate a cylinder
+          # by up to sqrt(2), so take the AABB of the actual vertices
+          tt = t * e.transformation
+          e.entities.grep(Sketchup::Face).each { |f| f.vertices.each { |v| p = tt * v.position; xs << p.x.to_mm; ys << p.y.to_mm; zs << p.z.to_mm } }
+        else
+          b = e.bounds
+          (0..7).each { |i| p = t * b.corner(i); xs << p.x.to_mm; ys << p.y.to_mm; zs << p.z.to_mm }
+        end
         # dominant COLOR — group material, else the first face's material (both_sides helpers
         # set face material only).  Two leaves that render as one fused piece share this RGB.
         mt = e.material
@@ -109,6 +122,11 @@ def routing_sources_sha(root):
 PUMP_KEYS = ["P-01", "P-02", "P-03", "P-04", "P-05"]
 
 
+def _is_ply(n):
+    """Plywood part ('ply', 'plywood') — as a word, so 'supply' is not mistaken for a panel."""
+    return re.search(r"\bply", n) is not None
+
+
 def classify(name):
     n = name.lower()
     # SOLID obstacles a pipe must NOT pass through
@@ -142,9 +160,11 @@ def classify(name):
         return ("frame", None)
     if "grate" in n:                   # the walkway GRATE (a surface) — the sump drain may loop
         return ("grate", "sump")       # up THROUGH it and back down (key "sump" excludes the drain)
-    if "walkway near bracket" in n and "gusset" in n:
+    if ("walkway near bracket" in n or "cantilever near" in n) and "gusset" in n:
         return ("skip", None)          # the bracket gusset is a TRIANGLE — its low-outer corner is open
-                                       # (a pipe tucks under it against the tray rim); AABB would over-flag
+                                       # (a pipe tucks under it against the tray rim); AABB would over-flag.
+                                       # Cantilever Near N gussets: same triangle on the pinhole wall; the wall
+                                       # trunk (Yd69, Z48) sits 22.8mm off the hypotenuse, ~12mm clear.
     if any(k in n for k in ("rwk", "cantilever", "long beam", "end beam", "bearer", "upright clamp",
                             "saddle", "gusset", "fp support beam", "walkway near bracket", "walkway bracket")):
         return ("cantilever", None)
@@ -153,8 +173,8 @@ def classify(name):
                                        # exclusion is enforced by a synthetic box (see main)
     # PERMITTED penetrations / not obstacles (skip as obstacles)
     if any(k in n for k in ("ibc ", "tote", "pinhole wall", "floor", "ceiling", "end wall", "deck",
-                            "walkway", "panel", "backing", "ply", "spine", "context", "scale", "person",
-                            "depth ref", "label", " stripe")):
+                            "walkway", "panel", "backing", "spine", "context", "scale", "person",
+                            "depth ref", "label", " stripe")) or _is_ply(n):
         return ("skip", None)          # ' stripe' = the mixed-line color sleeves on a pipe, not a pipe
     # PIPE (a pipe run segment, elbow, or fitting on a line) — arrow-named runs incl. the unicode '→'
     if (" ->" in name or " →" in name or any(k in n for k in (" entry", "pickup", "suction", "equaliz", " tap ",
@@ -270,7 +290,7 @@ def is_junction(name):
     n = name.lower()
     # a structural cross-MEMBER / panel / plate is NOT a pipe cross fitting — don't let " cross",
     # etc. match it, or real crossings near it get wrongly excused as "meeting at a junction".
-    if any(k in n for k in ("member", "panel", "ply", "board", "plate", "backing", "lip")):
+    if any(k in n for k in ("member", "panel", "board", "plate", "backing", "lip")) or _is_ply(n):
         return False
     return any(k in n for k in JUNCTION_KEYS)
 
@@ -279,7 +299,8 @@ def run_base(name):
     """Collapse the leaves of ONE logical line (source→dest) to a single identity.  ruby_pipe_run
     names straights '<run>' and elbows '<run> elbow'; a connection is often modeled in parts that
     are co-located BY DESIGN ('<run> entry', '<run> flex jumper') — strip all such descriptor
-    suffixes so those parts aren't reported as crossing each other."""
+    suffixes so those parts aren't reported as crossing each other.  A run that steps 1/2in -> 1in through a
+    reducer is '<run>' + '<run> (1in)' (reduced_run) — one line."""
     import re
     cm = re.match(r"(Circuit [A-G])\b", name)   # all segments of one circuit (feed/ceiling spine/drop X…) = one run
     if cm:
@@ -288,7 +309,7 @@ def run_base(name):
     changed = True
     while changed:
         changed = False
-        for suf in (" elbow", " flex jumper", " jumper", " entry"):
+        for suf in (" elbow", " flex jumper", " jumper", " entry", " (1in)"):
             if n.endswith(suf):
                 n = n[:-len(suf)]; changed = True
     return n
@@ -524,13 +545,13 @@ def solids_pass(data, min_overlap_mm=2.0, min_vol_mm3=1000.0):
 # Surfaces a pipe is drilled THROUGH (a hole + collar should show); the pipe reads as fused into the
 # slab when it just interpenetrates.  A pipe that ENDS at / stops short of a face butts cleanly — only
 # a pipe crossing the FULL thickness and emerging the far side is the no-seam defect.
-_SURFACE_KEYS = ("panel", "ply", " wall", "plate", "deck", "backing", "grate", "floor", "ceiling",
+_SURFACE_KEYS = ("panel", " wall", "plate", "deck", "backing", "grate", "floor", "ceiling",
                  "bulkhead", "baffle", "board")
 
 
 def is_surface(name):
     n = name.lower()
-    return any(k in n for k in _SURFACE_KEYS) and not is_fastener(name)
+    return (any(k in n for k in _SURFACE_KEYS) or _is_ply(n)) and not is_fastener(name)
 
 
 # SANCTIONED pipe-through-surface penetrations — NOT readability defects.  --pipes tests the surface's
@@ -639,6 +660,9 @@ _NON_BOLT_FASTENER = ("u-joint", "u joint", "gib", " pad", "shim", "dowel", "was
 _MECH_KEYS = ("axle", "wheel", "skate", "carriage", "cam-brake", "cam brake", "ball-joint", "ball joint",
               "clamp bolt", "clamp csk", "roller", "socket", "manifold", "water in", "bath", "lever",
               "u-joint", "u joint", "gib", "cam ")
+# Floor-level steel the pipe passes skip (a pipe may cross the floor) or misread as a fastener ("floor-anchor"),
+# but which IS what a base bolt grips.
+_BOLT_MEMBER_KEYS = ("mount plate", "sub-plate")
 MAX_BOLT_D = 22.0        # a grip bolt AABB cross-section ≤ ~M20; a plate/lever/arm is wider (filters "…bolted…")
 SLENDER_RATIO = 1.8      # the two cross-section dims must be within this (round shank, not a flat plate)
 
@@ -670,7 +694,7 @@ _SANCTIONED_BOLT = [
     ("FP combined beam TEK screw", "RWk Long beam", "EDGE",
      "TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule"),
     ("Foot→plate bolt M12", "Foot plate", "EDGE",
-     "short vertical anchor bolt — AABB axis/edge artifact; nominal edge = (IBC_FOOT_PLATE−PCD)/2 = 25mm ≥ 1.5·D"),
+     "short vertical anchor bolt — AABB axis/edge artifact; nominal edge = 25mm ≥ 1.5·D both ways ((IBC_FOOT_PLATE−PCD)/2 in X, IBC_FOOT_TAB/2 in Yd)"),
     ("mount bolt", "Disc-holder retaining ring", "EDGE",
      "AABB artifact — the Ø150 mount bolts sit at r75, outside the Ø120 retaining ring (r60); the ring's square bounding box corners onto the bolt circle"),
     ("Door frame anchor M10", "EPDM", "EDGE",
@@ -709,9 +733,11 @@ def bolts_pass(data, edge_factor=1.5, proj_tol=25.0, grace_mm=1.0):
     # nominal-OK.  grace_mm suppresses exact-threshold boundary hits.  This is a TRIAGE list: when a bolt
     # pierces several members the WORST-edge member is named, which may be an incidental notched-beam
     # remnant rather than the primary gripped plate — a human confirms.
-    shanks = [g for g in data if is_grip_bolt(g["n"])]
-    solids = [g for g in data if g.get("co") and is_readable_solid(g["n"])
-              and not is_fastener(g["n"]) and classify(g["n"])[0] not in ("pipe", "skip")
+    shanks = [g for g in data if is_grip_bolt(g["n"]) and g.get("p") != "Cantilever Types"   # the catalog has no members to grip
+              and "(Movement " not in g["n"]]   # Movement demos re-draw the Corners hardware, displaced, in a scene of their own
+    solids = [g for g in data if g.get("co") and (
+              (is_readable_solid(g["n"]) and not is_fastener(g["n"]) and classify(g["n"])[0] not in ("pipe", "skip"))
+              or (any(k in g["n"].lower() for k in _BOLT_MEMBER_KEYS) and not re.search(r"\b(bolt|screw|nut|washer)\b", g["n"].lower())))
               and not any(k in g["n"].lower() for k in _MECH_KEYS)]   # structural members only (no axle/liquid)
     flags = []       # (kind, bolt, member|None, value, D)
     for s in shanks:
@@ -790,7 +816,7 @@ def main():
     # (The real basin is open geometry, so enforce the footprint with a synthetic box.)  Only the
     # sump drain — which connects to the sump — is allowed (key "sump").
     solids.append({"n": "PROCESSING TRAY (exclusion zone)", "p": "synthetic", "cat": "tray", "key": "sump",
-                   "mn": [170, 80, 0], "mx": [4629, 2280, 130]})
+                   "mn": [PROC_TRAY_X_L, PROC_TRAY_YD_NEAR, 0], "mx": [PROC_TRAY_X_R, PROC_TRAY_YD_FAR, 130]})
 
     # SANCTIONED Rule 5a exception: the four corridor↔pinhole-wall lines run as a flat RIBBON in the
     # dead space UNDER the right-walkway grate (over the tray's outer margin, below the grate), by
@@ -849,6 +875,21 @@ def main():
             if near(L, J, JTOL):
                 abut[rb].add(ji)
     JOINTOL = 25.0        # a near point this close to an endpoint of BOTH leaves = an end-to-end join
+    by_run = defaultdict(list)
+    for L in leaves:
+        by_run[run_base(L["n"])].append(L)
+
+    def free_end_near(L, c):
+        """True when the point c sits at an end of L that its OWN run does not continue from (a true
+        terminus that can land on another line). An end shared with the run's next straight/elbow is a
+        continuation, so an overlap there is a crossing, not a branch landing on a bus."""
+        if "jumper" in L["n"].lower():
+            return True                    # a flex-jumper sleeve rides ON the run it splices, by design
+        e = min(_ends(L["rep"]), key=lambda q: _len(_sub(c, q)))
+        if _len(_sub(c, e)) > JOINTOL:
+            return False
+        return not any(M is not L and M.get("p") == L.get("p") and _pt_near_box(e, M, 2.0)   # same copy only: construction
+                       for M in by_run[run_base(L["n"])])                                     # draws each step built AND to-build
     worst = {}            # run-base pair -> (gap, midpoint, dist, clearance); keep the deepest overlap
     for i in range(len(leaves)):
         A = leaves[i]; ra = run_base(A["n"]); repA = A["rep"]; rA = _radius(repA)
@@ -865,7 +906,8 @@ def main():
             nearB = min(_len(_sub(cB, e)) for e in _ends(repB))
             if nearA <= JOINTOL and nearB <= JOINTOL:  # end-to-end JOIN, not a crossing
                 continue
-            if (A["arrowless"] or B["arrowless"]) and min(nearA, nearB) <= JOINTOL:   # tee/abutment onto the other line
+            if (A["arrowless"] or B["arrowless"]) and (free_end_near(A, cA) or free_end_near(B, cB)):
+                # tee/abutment: a free end of either line landing on the other (a branch on its bus, a jumper over its run's end)
                 continue
             # Shared junction: two runs that meet at a tee/valve are connected THERE — but only there.
             # Skip the overlap ONLY when the crossing point actually sits at a junction both runs abut;
@@ -886,12 +928,327 @@ def main():
             if key not in worst or gap < worst[key][0]:
                 worst[key] = (gap, tuple(round(x) for x in mid), round(d), round(clear))
 
+    corners = butt_corners(pipes, junctions)
+
     print(f"pipe-on-pipe crossings={len(worst)}")
     for key in sorted(worst, key=lambda k: worst[k][0]):
         gap, mid, d, clear = worst[key]
         print(f"  PIPE  {key[0]:44.44s}")
         print(f"    x  PIPE  {key[1]:44.44s}  cross ({mid[0]},{mid[1]},{mid[2]})  centerline {d}mm < {clear}mm")
-    return 1 if (hits or worst) else 0
+    print(f"pipe butt corners (missing elbow)={len(corners)}")
+    for na, nb, pt in corners:
+        print(f"  PIPE  {na:44.44s}")
+        print(f"    +  PIPE  {nb:44.44s}  corner ({pt[0]},{pt[1]},{pt[2]})  no elbow/fitting")
+    plate_hits = subplate_pass(data)
+    valve_hits = valves_pass(data)
+    label_hits = labels_pass()
+    elec_hits = electrical_pass()
+    cant_hits = cantilever_pass()
+    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits) else 0
+
+
+LABEL_RUBY = r"""
+m = Sketchup.active_model
+gs = []
+st = m.entities.to_a.map { |e| [e, Geom::Transformation.new] }
+while (x = st.pop)
+  e, t = x
+  next unless e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)
+  tt = t * e.transformation
+  ents = e.is_a?(Sketchup::Group) ? e.entities : e.definition.entities
+  unless e.name.to_s.empty? || e.hidden?
+    b = Geom::BoundingBox.new
+    ents.grep(Sketchup::Face).each { |f| f.vertices.each { |v| b.add(tt * v.position) } }
+    gs << [e.name, [b.min.x.to_mm, b.min.y.to_mm, b.min.z.to_mm, b.max.x.to_mm, b.max.y.to_mm, b.max.z.to_mm]] unless b.empty?
+  end
+  ents.each { |c| st << [c, tt] }
+end
+tx = m.entities.grep(Sketchup::Text).select { |t| t.vector.length > 0 }.map { |t| [t.text, [t.point.x.to_mm, t.point.y.to_mm, t.point.z.to_mm]] }
+{ "g" => gs, "t" => tx }.to_json
+"""
+
+
+_ELEC_PART = re.compile(r"distribution block|fuse|switch box|rocker|busbar|battery\b|contactor|disconnect|"
+                        r"inverter|mppt|charger|junction box|terminal|breaker|\bEP\b|electrical panel", re.I)
+_ELEC_RUN = re.compile(r"^(Cct |Circuit |Battery|Charge line|PV|Main feed)|cable|conduit|AWG", re.I)
+
+
+def electrical_pass(bite=0.5):
+    """No water pipe may pass through an electrical part (a distribution block, fuse, switch box, battery...).  Tests
+    every straight piece of every water run (a 'src -> dst' run that is not a cable) against every electrical part's
+    box; cables are excluded — they land on their terminals by design.  Elbows are skipped (their box over-reaches
+    the swept bend)."""
+    d = json.loads(send_ruby(LABEL_RUBY))
+    parts = [(n, b) for n, b in d["g"] if _ELEC_PART.search(n) and not _ELEC_RUN.search(n)
+             and not any(k in n.lower() for k in ("label", "ghost", "swing"))]
+    pipes = [(n, b) for n, b in d["g"] if "->" in n and not _ELEC_RUN.search(n) and not _ELEC_PART.search(n)
+             and not n.endswith("elbow")]
+    out = []
+    for pn, pb in pipes:
+        for en, eb in parts:
+            ov_ = [min(pb[i + 3], eb[i + 3]) - max(pb[i], eb[i]) for i in range(3)]
+            if all(o > bite for o in ov_):
+                out.append((pn, en, min(ov_)))
+    seen, uniq = set(), []
+    for pn, en, o in out:
+        if (pn, en) not in seen:
+            seen.add((pn, en)); uniq.append((pn, en, o))
+    print(f"pipes through an electrical part={len(uniq)}")
+    for pn, en, o in uniq:
+        print(f"  PIPE  {pn:44.44s}\n    x  ELEC  {en:44.44s}  overlap {o:.0f}mm")
+    return uniq
+
+
+_CANT_PART = re.compile(r"^(Cantilever (Near|Far) \d|RWk center cantilever)")
+_CANT_NOT_OBSTACLE = ("wall", "container", "grate", "walkway", "deck", "label", "ghost", "swing", "context", "scale",
+                      "person", "depth ref", "floor", "rwk half-lap tek screw")   # the RWk arm's own half-lap screws
+
+
+_INSIDE_RUBY = r"""
+m = Sketchup.active_model
+want = JSON.parse(%q(__PAIRS__))
+def faces_of(e, t, out)
+  tt = t * e.transformation
+  ents = e.is_a?(Sketchup::Group) ? e.entities : e.definition.entities
+  ents.grep(Sketchup::Face).each { |f| out << [f, tt] }
+  ents.each { |c| faces_of(c, tt, out) if c.is_a?(Sketchup::Group) || c.is_a?(Sketchup::ComponentInstance) }
+end
+found = {}
+st = m.entities.to_a.map { |e| [e, Geom::Transformation.new] }
+names = want.flat_map { |w| [w[0], w[2]] }.uniq
+while (x = st.pop)
+  e, t = x
+  next unless e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)
+  tt = t * e.transformation
+  ents = e.is_a?(Sketchup::Group) ? e.entities : e.definition.entities
+  if names.include?(e.name.to_s)
+    b = Geom::BoundingBox.new
+    ents.grep(Sketchup::Face).each { |f| f.vertices.each { |v| b.add(tt * v.position) } }
+    unless b.empty?
+      fs = []; faces_of(e, t, fs)
+      (found[e.name.to_s] ||= []) << [[b.min.x.to_mm, b.min.y.to_mm, b.min.z.to_mm, b.max.x.to_mm, b.max.y.to_mm, b.max.z.to_mm], fs]
+    end
+  end
+  ents.each { |c| st << [c, tt] }
+end
+dir = Geom::Vector3d.new(0.577, 0.611, 0.543)
+inside = lambda do |fs, pt|
+  n = 0
+  fs.each do |f, tt|
+    pl = f.plane.map(&:to_f)
+    nrm = Geom::Vector3d.new(pl[0], pl[1], pl[2]).transform(tt)
+    org = Geom::Point3d.new(0, 0, 0)
+    org = f.vertices[0].position.transform(tt)
+    ip = Geom.intersect_line_plane([pt, dir], [org, nrm])
+    next unless ip && (ip - pt).length > 0 && (ip - pt).dot(dir) > 0
+    n += 1 if [1, 2, 4].include?(f.classify_point(ip.transform(tt.inverse)))
+  end
+  n.odd?
+end
+pick = lambda { |nm, bx| (found[nm] || []).min_by { |b, _| b.zip(bx).map { |a, c| (a - c).abs }.max } }
+res = want.map do |an, ab, bn, bb|
+  a = pick.call(an, ab); b = pick.call(bn, bb)
+  next false unless a && b
+  lo = (0..2).map { |i| [ab[i], bb[i]].max }; hi = (0..2).map { |i| [ab[i + 3], bb[i + 3]].min }
+  hit = false
+  [0.15, 0.5, 0.85].product([0.15, 0.5, 0.85], [0.15, 0.5, 0.85]).each do |u, v, w|
+    p = Geom::Point3d.new((lo[0] + u * (hi[0] - lo[0])).mm, (lo[1] + v * (hi[1] - lo[1])).mm, (lo[2] + w * (hi[2] - lo[2])).mm)
+    if inside.call(a[1], p) && inside.call(b[1], p) then hit = true; break end
+  end
+  hit
+end
+res.to_json
+"""
+
+
+def _solid_overlap(pairs):
+    """Of `pairs` (name_a, box_a, name_b, box_b) whose boxes overlap, which really share material: samples the
+    box overlap and tests each point inside both solids (ray parity), so a routed notch or window clears."""
+    if not pairs:
+        return []
+    return json.loads(send_ruby(_INSIDE_RUBY.replace("__PAIRS__", json.dumps(pairs))))
+
+
+def cantilever_pass(bite=0.5):
+    """Nothing mounted on the walls may sit inside a walkway cantilever (its wall plate, arm, reinforcing plate or
+    through-bolts) — clip blocks, washers, ply lips and boards included, which the pipe passes skip as obstacles.
+    The under-arm gussets are triangles (their box over-reaches the open corner), so they are left out."""
+    d = json.loads(send_ruby(LABEL_RUBY))
+    cants = [(n, b) for n, b in d["g"] if _CANT_PART.search(n) and "gusset" not in n]
+    others = [(n, b) for n, b in d["g"] if not _CANT_PART.search(n) and not n.startswith("Type ")   # the bracket catalog has its own scene
+              and "(Movement " not in n                     # the film-plane Movement demos never show with the walkway
+              and not any(k in n.lower() for k in _CANT_NOT_OBSTACLE)]
+    seen, out = set(), []
+    for cn, cb in cants:
+        for on, ob in others:
+            ov_ = [min(cb[i + 3], ob[i + 3]) - max(cb[i], ob[i]) for i in range(3)]
+            if all(o > bite for o in ov_) and (cn, on) not in seen:
+                seen.add((cn, on)); out.append((cn, on, min(ov_), cb, ob))
+    real = _solid_overlap([[cn, cb, on, ob] for cn, on, _, cb, ob in out])
+    out = [(cn, on, o) for (cn, on, o, _, _), r in zip(out, real) if r]
+    print(f"parts inside a walkway cantilever={len(out)}")
+    for cn, on, o in out:
+        print(f"  CANT  {cn:44.44s}\n    x  PART  {on:44.44s}  overlap {o:.0f}mm")
+    return out
+
+
+def labels_pass(tol=1.0):
+    """Every leader label's arrow TIP must land ON the part it names: on a group whose name contains the label's
+    first word (BV-03 -> "BV-03 (P-02 suction)", P-01 -> "Pump P-01 ... body", F1 -> "Filter F1 sump"); a label whose
+    first word names no group (CV-1, IBCs, PINHOLE) must at least land on some part.  Catches a tip left behind
+    when its part moved (a hard-coded label coordinate) or parked on the neighboring pipe."""
+    d = json.loads(send_ruby(LABEL_RUBY))
+    groups = [(n, b) for n, b in d["g"] if not any(k in n.lower() for k in ("swing", "ghost"))]
+
+    def dist(p, b):
+        return math.sqrt(sum(max(b[i] - p[i], p[i] - b[i + 3], 0) ** 2 for i in range(3)))
+    out = []
+    for text, p in d["t"]:
+        if text.startswith("CLICK"):
+            continue                    # an instruction for a click-to-animate part, not a part callout
+        first = text.split("\n")[0].strip()
+        key = re.split(r"[ (]", first)[0]
+        own = [b for n, b in groups if key in n]
+        pool = own or [b for _, b in groups]
+        gap = min((dist(p, b) for b in pool), default=1e9)
+        if gap > tol:
+            near = min(groups, key=lambda g: dist(p, g[1]))[0] if groups else "-"
+            out.append((first, gap, near, p))
+    print(f"label tips off their part={len(out)}")
+    for first, gap, near, p in out:
+        print(f"  LABEL {first:30.30s}  tip ({p[0]:.0f},{p[1]:.0f},{p[2]:.0f}) {gap:.0f}mm off it — nearest: {near[:40]}")
+    return out
+
+
+def butt_corners(pipes, junctions, tol=1.5):
+    """Two STRAIGHT pipe pieces that meet end-to-end at an angle with no elbow or fitting at the corner — a
+    butt corner (two runs handed off at a turn). ruby_pipe_run sweeps an elbow at every turn inside one run,
+    so this only happens where one run ends and another begins at a corner."""
+    segs = []
+    for g in pipes:
+        if "jumper" in g["n"].lower() or " cord" in g["n"].lower():    # soft leads bend without a fitting
+            continue
+        if g["n"].lower().endswith(" elbow"):
+            continue
+        dims = [g["mx"][k] - g["mn"][k] for k in range(3)]
+        o = sorted(range(3), key=lambda k: dims[k])
+        if dims[o[2]] < dims[o[1]] + 3:           # no clear long axis (an elbow/fitting body)
+            continue
+        ax = o[2]
+        mid = [(g["mn"][k] + g["mx"][k]) / 2 for k in range(3)]
+        A = list(mid); B = list(mid); A[ax] = g["mn"][ax]; B[ax] = g["mx"][ax]
+        r = ("seg", tuple(A), tuple(B))
+        segs.append((g, r, ax))
+    hits = []
+    for i in range(len(segs)):
+        gA, rA, axA = segs[i]
+        for j in range(i + 1, len(segs)):
+            gB, rB, axB = segs[j]
+            if axA == axB:
+                continue
+            for ea in (rA[1], rA[2]):
+                for eb in (rB[1], rB[2]):
+                    if _len(_sub(ea, eb)) > tol:
+                        continue
+                    if any(_pt_near_box(ea, J, 5.0) for J in junctions):
+                        continue
+                    hits.append((gA["n"], gB["n"], tuple(round(x) for x in ea)))
+    return hits
+
+
+_VALVE_RE = re.compile(r"^(BV-\d\d(?= \()|3W-[A-Z]{2}-\d\d(?= )|CV-\d(?= \()|SV-\d\d(?= sample valve)|X1 one-way valve)")
+# A diverter's three pipes end inside its port hubs (threaded in), not through its center: a pipe touching a port
+# hub ("run +", "run -", "branch") is that port's connection; a pipe glued into a reducing adapter's "socket" likewise.
+_PORT_RE = re.compile(r" (run [+-]|branch|socket)$")
+# A valve seated in a notch cut for it: the board is one prism, so its box still covers the notch.
+_VALVE_SEATED = {("X1 one-way valve", "Drain-riser backing spine (18mm ply)")}   # spine_profile() top notch
+# Not obstacles for a valve: annotation/context, the totes (their AABB is the whole cage), and the room shell.
+_VALVE_SKIP = ("label", "context", "scale", "person", "depth ref", "ghost", "ibc ", "tote", "cage", "pallet",
+               "floor", "ceiling", "end wall", "pinhole wall", "tray", "print on", "cantilever types")
+
+
+def _in_board_cutout(V, S, tol=0.5):
+    """True when the overlap of valve part V with a single-sheet support board S lies inside one of the board's
+    routed valve windows (cp.board_cutouts) — the board's box spans the window, the board itself does not."""
+    m = re.match(r"Pump-run support board \(([a-z-]+),", S["n"])
+    if not m:
+        return False
+    import generate_corridor_water_panel as cp
+    x0, x1 = max(V["mn"][0], S["mn"][0]), min(V["mx"][0], S["mx"][0])
+    z0, z1 = max(V["mn"][2], S["mn"][2]), min(V["mx"][2], S["mx"][2])
+    return any(a0 - tol <= x0 and x1 <= a1 + tol and b0 - tol <= z0 and z1 <= b1 + tol
+               for a0, a1, b0, b1 in cp.board_cutouts(m.group(1)))
+
+
+def valves_pass(data, tol=0.5):
+    """MANUAL VALVES at catalog size — body, union nut, stem, handle and the hidden quarter-turn CLOSED-handle
+    sweep ('... handle swing (closed)') — must not overlap anything: boards, clips, frame, equipment, other
+    valves, or any pipe but the valve's own run (a pipe whose AABB contains the valve center).  The main pass
+    treats valves, clips and ply as non-obstacles, so without this a real-size valve can sit inside a board."""
+    parts = [g for g in data if _VALVE_RE.match(g["n"]) and "ghost" not in g["n"]]   # a ghost turn arrow is annotation
+    prim = {}                                  # each valve's primary group (the shortest name: its in-line body)
+    for g in parts:
+        tag = _VALVE_RE.match(g["n"]).group(1)
+        if tag not in prim or len(g["n"]) < len(prim[tag]["n"]):
+            prim[tag] = g
+    ctr = {t: [(a + b) / 2 for a, b in zip(g["mn"], g["mx"])] for t, g in prim.items()}
+    others = [g for g in data if not _VALVE_RE.match(g["n"]) and not is_fastener(g["n"])
+              and not any(k in g["n"].lower() for k in _VALVE_SKIP)]
+    seen, out = set(), []
+    for V in parts:
+        tag = _VALVE_RE.match(V["n"]).group(1)
+        c = ctr.get(tag)
+        for S in others + [P for P in parts if _VALVE_RE.match(P["n"]).group(1) != tag]:
+            if c and _pt_near_box(c, S, 1.0):
+                continue                     # the valve's own run (and its stripe sleeve) passes through it
+            if any(V["n"].startswith(v) and S["n"] == o for v, o in _VALVE_SEATED):
+                continue                     # a valve (any of its parts) seated in a notch by design
+            if _in_board_cutout(V, S):
+                continue                     # the valve sits in the window routed through that support board
+            if _PORT_RE.search(V["n"]) and classify(S["n"])[0] == "pipe":
+                continue                     # a pipe threaded into a diverter port
+            if not overlap(V, S, tol):
+                continue
+            k = (V["n"], S["n"])
+            if k in seen or (S["n"], V["n"]) in seen:
+                continue
+            seen.add(k)
+            out.append((V, S))
+    print(f"valve clashes (body, union nut, handle, closed-handle sweep)={len(out)}")
+    for V, S in out:
+        print(f"  VALVE {V['n']:44.44s}")
+        print(f"    x  {S['n']:44.44s} ({S['p']})")
+    return len(out)
+
+
+def subplate_pass(data, tol=1.0):
+    """FLOOR SUB-PLATES are laid first and everything above SITS on them, so nothing may pass THROUGH
+    one (a 3-axis overlap) — a part standing on the plate only touches its top face.  Fasteners into the
+    plate are excluded.  The same-color solids pass can't see this: the plate is steel, the parts that
+    clash with it (ply apron base, pallets) are other colors."""
+    # The walkway "Cantilever Types" catalog is a scene-only display (its sample brackets sit at catalog
+    # stations that overlap the real wall cantilevers), not installed geometry.
+    data = [g for g in data if g["p"] != "Cantilever Types"]
+    plates = [g for g in data if "sub-plate" in g["n"].lower() and "bolt" not in g["n"].lower()]
+    seen, out = set(), []
+    for P in plates:
+        for S in data:
+            n = S["n"].lower()
+            if S is P or "sub-plate" in n or is_fastener(S["n"]) or any(k in n for k in _NONSOLID_KEYS):
+                continue
+            if not overlap(P, S, tol):
+                continue
+            k = (P["n"], S["n"])
+            if k in seen:
+                continue
+            seen.add(k)
+            out.append((P, S))
+    print(f"floor sub-plate penetrations={len(out)}")
+    for P, S in out:
+        c = [round((max(P["mn"][i], S["mn"][i]) + min(P["mx"][i], S["mx"][i])) / 2) for i in range(3)]
+        print(f"  PLATE {P['n']:42.42s} ({P['p']})")
+        print(f"    x  {S['n']:44.44s} ({S['p']})  near ({c[0]},{c[1]},{c[2]})")
+    return len(out)
 
 
 def _readability(which):

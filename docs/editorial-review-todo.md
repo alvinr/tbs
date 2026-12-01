@@ -92,6 +92,8 @@ are kept after each entry.
 - [ ] photosensitive-plane-options.md
 - [ ] sensitizer-trials.md
 - [ ] wash-water-classification.md  — new 2026-11-20: water-system-report §2.3 classification analysis moved here (rules, baseline, D007 calculation, generator category); water report keeps the results + DV-02 separation.
+- [ ] chemistry-toxicology-report.md  — new 2026-11-28: sourced chemistry + toxicology of every process compound.
+- [ ] alternative-process.md  — new 2026-11-29: the added-contrast (dichromate) variant the design leaves out; hazards + every procedure change.
 - [ ] portrait-photography.md
 - [ ] film-plane-mechanism-analysis.md
 - [ ] light-trap-selection.md

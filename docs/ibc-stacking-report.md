@@ -38,17 +38,18 @@ Plumbing Panel.
 
 | Parameter | Value |
 |-----------|-------|
-| Model | Schütz Ecobulk MX 1000, sold in the US as **<!-- BEGIN fact:ibc_nominal_gal -->275<!-- END fact:ibc_nominal_gal --> gal** (or an equivalent US 48×40 caged composite 275-gal tote) |
+| Model | Basco 275-gal UN-rated caged tote (the reference tote; same envelope as the Schütz Ecobulk MX 1000), sold in the US as **<!-- BEGIN fact:ibc_nominal_gal -->275<!-- END fact:ibc_nominal_gal --> gal** |
 | Capacity | <!-- BEGIN fact:ibc_nominal_gal -->275<!-- END fact:ibc_nominal_gal --> US gal = <!-- BEGIN fact:ibc_nominal_l -->1,041<!-- END fact:ibc_nominal_l --> L brim per tote, about 4% more than the European 1,000 L size. The design caps each fill at <!-- BEGIN fact:ibc_capacity_l -->1,000<!-- END fact:ibc_capacity_l --> L, leaving <!-- BEGIN fact:ibc_capacity_margin_l -->41<!-- END fact:ibc_capacity_margin_l --> L of headspace. All four totes are identical; working fills are set in the [Water System Report](water-system-report.md) §1 |
-| Overall dimensions | 1,219 × 1,016 × 1,168mm (W × D × H) — the US 48 × 40 × 46" format ([ULINE H-3886](https://www.uline.com/Product/Detail/H-3886/)); the metric Schütz MX 1000 is 1,200 × 1,000 × 1,160mm ([Schütz Ecobulk MX datasheet, 08/2023](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)), so the design envelope covers both |
-| Pallet format | US 48" × 40" composite |
-| Pallet base height | 168mm (includes feet/runners) |
+| Overall dimensions | 1,200 × 1,000 × 1,160mm (L × D × H) — Basco 47.24 × 39.37 × 45.67" ([Basco 275-gal tote](https://bascousa.com/275-gallon-hdpe-ibc-tote-2-inch-ball-valve-un-rated.html)), the same as the Schütz MX 1000 ([Schütz Ecobulk MX datasheet, 08/2023](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)). The US 48 × 40 × 46" format ([ULINE H-3886](https://www.uline.com/Product/Detail/H-3886/)) is 19 × 16 × 8mm larger and does not fit this layout without re-fitting the frame |
+| Inner bottle | 1,162 × 965 × 1,010mm (Basco replacement bottle, 45.75 × 38 × 39.75" — [Basco](https://bascousa.com/275-gallon-natural-ibc-replacement-bottle-un-rated.html)); the top cap sits on its top surface, below the cage top rail |
+| Pallet format | Galvanized steel-frame pallet, four-way entry (Basco) |
+| Pallet base height | 150mm, worst-case placeholder (not published); measure on a purchased tote |
 | Cage upright tube | Ø25mm |
 | Cage top rail | 25mm OD |
-| Outlet valve (not used) | Factory 2" (DN50) butterfly valve, bottom center of one face; kept closed and capped. Every connection in this design is a 1" bulkhead through the tote wall ([Plumbing Report](plumbing-report.md)). The thread varies by maker: S60×6 coarse on the Schütz, 2" NPS male on ULINE H-3886. Schütz also offers DN80 butterfly, DN150 screw-on butterfly and DN50 ball valves ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)). Valve height above the base (`IBC_VALVE_Z`) is not published; confirm on a supplied tote |
-| Top fill cap | DN150 screw cap on the Schütz (DN225 and DN400 lid optional); 6" cap on ULINE H-3886. Not used in service (see Fill) |
+| Bottom outlet | Ordered as a 2" NPS male threaded outlet with no factory valve, bottom center of the 1,000mm face (the walkway face here). Every tote draws by dip tube through its top cap (the top-tier outlets also sit inside the film plane's travel envelope), so all four outlets are capped; IBC-3's and IBC-4's double as maintenance clean-outs ([Plumbing Report §3.1](plumbing-report.md)). Factory valve options for reference: S60×6 coarse on the Schütz, 2" NPS male on ULINE H-3886, and Schütz DN80 butterfly, DN150 screw-on butterfly and DN50 ball valves ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)). Outlet height above the base (`IBC_VALVE_Z`) is confirmed by Schütz |
+| Top fill cap | DN150 / 6" opening; fitted with a two-port cap (two 2" NPT ports). IBC-4: one port for the inflow, one plugged. IBC-1, IBC-2, IBC-3: one port for the fill (IBC-3: the DV-01 recycle), one for the dip-tube draw. Every tote breathes through a 2" NPS pressure/vacuum vent in the bottle top beside the cap ([Plumbing Report §3.1](plumbing-report.md)) |
 | Stacking rating | 2-high in transport for contents up to density 1.5; 4-high static ([Schütz datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)) |
-| Fill | **side entry near the top** (no top-cap access — only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->52<!-- END fact:ibc_ceiling_clearance_mm -->mm headroom stacked) |
+| Fill | **through the top cap**; top tier: the cage top sits <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm under the ceiling; bottom tier: the design takes 50mm from the cap top to the upper tote's pallet underside (the gap IBC double-stack kits require on steel pallets, e.g. [Willsgarden](https://willsgarden.com/ibc-tote-double-stack-kit-standard-flow)). Both to be confirmed on a supplied tote |
 | Tare weight | 65 kg per tote, design value. Published: 56 kg (steel pallet) / 59 kg (plastic pallet) for the Schütz MX 1000 ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)), 128 lb / 58 kg for ULINE H-3886 |
 | Full weight (at the <!-- BEGIN fact:ibc_capacity_l -->1,000<!-- END fact:ibc_capacity_l --> L design ceiling) | ~1,065 kg per tote |
 | Total tare (4 totes) | ~260 kg; water load see [weight-distribution report](weight-distribution-report.md) |
@@ -57,8 +58,8 @@ Plumbing Panel.
 
 | Tote | Position | Circuit | Function |
 |------|----------|---------|----------|
-| IBC-1 | Top tier, near column | Blue (clean supply) | Clean water for the spray bar, level-balanced with IBC-2 by the equalization cross-tie |
-| IBC-2 | Top tier, far column | Blue (clean supply) | Clean water, filled in parallel with IBC-1 from the X1 fill tee |
+| IBC-1 | Top tier, near column | Blue (clean supply) | Clean water for the spray bar; filled through BV-16 and drawn by dip tube through BV-12 |
+| IBC-2 | Top tier, far column | Blue (clean supply) | Clean water; filled through BV-17 and drawn by dip tube through BV-13 |
 | IBC-3 | Bottom tier, near column | Brown (recycled) | Filtered wash-water buffer, reused for the first wash (pumped out through X3) |
 | IBC-4 | Bottom tier, far column | Black (waste) | Contaminated water held for off-site disposal (pumped out through X4) |
 
@@ -66,13 +67,13 @@ Plumbing Panel.
 
 | Parameter | Value |
 |-----------|-------|
-| Near column Yd | 30–1,046mm (near/pinhole wall, 30mm clearance) |
-| Far column Yd | 1,316–2,332mm (far wall, 30mm clearance) |
-| Column X range | 4,674–5,893mm (right-justified to sealed end wall) |
+| Near column Yd | 46–1,046mm (46mm off the near/pinhole wall) |
+| Far column Yd | 1,316–2,316mm (46mm off the far wall) |
+| Column X range | 4,693–5,893mm (flush to the sealed end wall) |
 | Plumbing corridor | Yd=1,046–1,316mm (<!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm gap between columns) |
-| Single IBC height | 1,168mm |
-| Stacked height (2 totes, direct-stack cage-on-cage) | <!-- BEGIN fact:ibc_stack_height_mm -->2,336<!-- END fact:ibc_stack_height_mm -->mm (2 × 1,168mm — no deck/mat between tiers) |
-| Ceiling clearance | <!-- BEGIN fact:ibc_ceiling_clearance_mm -->52<!-- END fact:ibc_ceiling_clearance_mm -->mm (<!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm --> − <!-- BEGIN fact:ibc_stack_height_mm -->2,336<!-- END fact:ibc_stack_height_mm -->mm) — tight but transport-validated (see [weight report](weight-distribution-report.md)) |
+| Single IBC height | 1,160mm |
+| Stacked height (2 totes, direct-stack cage-on-cage) | <!-- BEGIN fact:ibc_stack_height_mm -->2,320<!-- END fact:ibc_stack_height_mm -->mm (2 × 1,160mm — no deck/mat between tiers) |
+| Ceiling clearance | <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm (<!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm --> − <!-- BEGIN fact:ibc_stack_height_mm -->2,320<!-- END fact:ibc_stack_height_mm -->mm) — tight but transport-validated (see [weight report](weight-distribution-report.md)) |
 
 ---
 
@@ -81,7 +82,7 @@ Plumbing Panel.
 ### 3.1 General Arrangement
 
 The 1,000L caged totes **direct-stack cage-on-cage** — the upper tote's pallet base
-bears directly on the lower tote's cage top, leaving only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->52<!-- END fact:ibc_ceiling_clearance_mm -->mm of ceiling headroom.
+bears directly on the lower tote's cage top, leaving only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm of ceiling headroom.
 There is no room for (and no need for) a load-bearing platform deck between tiers, so
 the frame is **restraint-only**: it carries no vertical service load, it only keeps the
 totes from moving during transport.
@@ -159,7 +160,7 @@ The two bars give **defense in depth**: as positive blocking they pass on their 
 - **Wall joist hangers** — **one identical 2-bolt hanger per bar**, each **through-bolted (2 × M12×70) to a 60×205×8mm exterior backing plate** on the outside of each side wall — the plate spreads the bolt load so the thin corrugated wall cannot pull through. That is 16 wall penetrations in all (8 hangers × 2 bolts). M12×70 (partial thread, the single standardized zinc wall length) spans the ~42–54mm sandwich (8mm plate + corrugation + 4mm hanger). The wall is one 1.6mm corrugated sheet, so a 1in OD × 0.188in wall steel **crush sleeve** on each bolt fills the corrugation hollow behind the backing plate; without it the bolt preload would collapse the corrugation. Each sleeve is cut to the hollow measured on the purchased container (see [Walkway §3.1](walkway-report.md#31-cantilever-bracket-design) for the shared detail and check). **Both ends of the bar use the same L-cleat** — the corridor-end **BC-C** and the wall-end **BC-W** each drop the bar into an L-angle and run a single horizontal M12×65 through the L's vertical leg + the bar's 50mm web, with a small nut-side **backing plate** spreading the load into the bar's far web.
 - **Friction matting** under each tote interface is the primary friction lever — it resists half the tote weight, lifting the bar margin about 2.7× and directly answering the "totes must not shift" requirement.
 - **Weld-on lashing rings + 2 straps/stack** (3,333 lb / ~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg per strap) provide vertical tie-down against the forward-tipping mode of the tall loaded stack (CG Z≈1,345mm) and supplement lateral restraint; the totes are otherwise wall-trapped.
-- **Floor feet** (150×150×12, 4 × M12 each) bolt to a shared floor-anchor sub-plate (§3.6) that self-taps into the steel cross-members, anchoring the uprights against uplift and transferring loads into the container structure.
+- **Floor feet** (150×101×12, 2 × M12 each) bolt to a shared floor-anchor sub-plate (§3.6) that self-taps into the steel cross-members, anchoring the uprights against uplift and transferring loads into the container structure.
 
 **Service + walkway load cases** (the same frame also carries the plumbing panel and the walkway — both **non-governing** vs the transport case):
 
@@ -181,7 +182,7 @@ are the standard values for the grade.
 | ID | Joint | Fastener | Grade | Qty | Torque | Washers | Locking |
 |----|-------|----------|-------|-----|--------|---------|---------|
 | FA1 | Floor-anchor sub-plate → cross-members (self-tap) — a shared steel plate (§3.6) spanning the members the 4 feet cross; self-drillers fix it down through the plate + ply into each member flange, driven from above | #14×3½″ self-driller (90822A536) | 410 SS | container-dependent (~12; 2–3 per member spanned) | driven to seat — no torque (self-drilling) | bonded washer | thread-forming, self-locking |
-| FA2 | Foot-plate → sub-plate (tapped boss) — each 150×150×12 welded foot bolts down into tapped bosses on the sub-plate (drive from above, no underside access) | M12×30 into tapped boss | Gr.8.8 zinc | 4 per foot × 4 = 16 | snug + locker (near-zero uplift demand) | split-lock under head | thread-locker (tapped boss) |
+| FA2 | Foot-plate → sub-plate (tapped boss) — each 150×101×12 welded foot bolts down through its corridor-side tab into tapped bosses on the sub-plate (drive from above, no underside access) | M12×30 into tapped boss | Gr.8.8 zinc | 2 per foot × 4 = 8 | snug + locker (near-zero uplift demand) | split-lock under head | thread-locker (tapped boss) |
 | BC-C | Front-bar corridor end → upright **L-cleat** — the bar drops into the L, **1 HORIZONTAL** bolt through the vertical leg + the bar's tall 50 mm web (the L-corner carries the load; the bolt secures the unsupported direction) | M12×65 hex (92800A481, 18-8 SS) | A2-70 (18-8 SS) | 1 per bar × 8 = 8 | **~50 N·m** with anti-seize (stainless galls → torqued lower than 8.8; no impact driver) | flat | nyloc nut |
 | WH | Wall hanger → side wall → exterior backing plate | M12×70 through-bolt (91280A732) | Gr.8.8 zinc | 16 | **~90 N·m** (85–95 band) | flat (head, outside) + flat + split-lock (nut, inside) | plain nut + split-lock washer |
 | RP1 | Rear panel → L-bracket upstand (off the back upright) | M8 hex into captive 5/16 tee-nut set from the ply BACK face (tension pulls the flange against the wood) | zinc | 6 brackets | snug + locker (light static load) | flat washer under head | thread-locker |
@@ -230,7 +231,9 @@ The four feet do **not** bolt straight to the container floor. They bolt to a sh
 
 The sub-plate exists because the container floor cross-members are **not dimensionally standardized**. [ISO 1496-1](https://law.resource.org/pub/us/cfr/ibr/004/iso.1496-1.1990.pdf) — the series-1 freight-container standard — fixes only that intermediate transverse members sit **≤1,000mm apart** (or the container has a flat underside); it never prescribes a pitch or station. In practice the largest builder, [CIMC](https://www.cimc-equilink.com/media/3659.html), uses a stamped C-section SPA-H Corten member ~4–4.5mm thick with a ~45mm top flange at ~300mm pitch, but [the pitch, count, and stations vary by maker](https://www.discovercontainers.com/shipping-container-components-classifications/) and any forklift pockets interrupt the pattern. Bolting a fixed 4-bolt foot pattern (Ø100mm PCD) straight down therefore cannot guarantee a member under each bolt — mapped on Sheet 1, the feet land in the gaps. The strongback decouples the foot pattern from the unknown pitch: a plate ≥1,000mm long is geometrically certain to cross a member, and self-drillers ([#14×3½″, 410 SS](https://www.cedengineering.com/userfiles/D06-006%20-%20Shipping%20Containers%20-%20US.pdf) — the point drills the ~4mm member flange) fix it down wherever the members fall. Each screw develops ~5.3 kN pull-out in 4mm steel, far above the near-zero FA uplift demand.
 
-> **Plate dimensions are container-dependent.** The ~650×450×8mm plate size, the number of members spanned, and the TEK count are **finalized against the actual acquired container** — survey the cross-member stations (and any forklift pockets) on receipt, then cut the plate and drill its TEK clearance holes to the surveyed members. The feet and their Ø100mm PCD bolt pattern do **not** change — only the plate adapts to the box.
+Both the sub-plate and the feet stay inside the corridor. Each foot runs from its upright's tote-side face inboard: the upright sits on the outer part of the plate and a 50mm corridor-side tab carries the two bolts. The sub-plate spans only between the uprights' outer faces (Yd 1,046–1,316). Nothing sits under a bottom-tote pallet, so the totes stand directly on the floor.
+
+> **Plate dimensions are container-dependent.** The ~600×270×8mm plate size, the number of members spanned, and the TEK count are **finalized against the actual acquired container** — survey the cross-member stations (and any forklift pockets) on receipt, then cut the plate and drill its TEK clearance holes to the surveyed members. The feet and their bolt pattern (2 per foot, 100mm pitch) do **not** change — only the plate adapts to the box.
 
 ![Floor Anchoring — Sub-Plate (Strongback) Standard: cross-member map + plate footprints + anchor stack](assets/floor-anchor-map.png)
 
@@ -317,7 +320,7 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | Ring rail — Yd (cross) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 168.4 mm | 4 | 2 rings (top+bottom) × 2 X-faces; butts between uprights |
 | Ring rail — X (deep) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 399.2 mm | 4 | 2 rings × 2 Yd-faces; ties front↔back uprights |
 | Front retaining bar | 50×20×3 RHS | A500 Gr.B | 1,042 mm | 8 | 2 per tote face (near+far columns identical length) |
-| Foot plate | 150×150×12 plate | A36 plate | 150×150×12 mm | 4 | 4× Ø12mm anchor holes on Ø100 PCD |
+| Foot plate | 150×101×12 plate | A36 plate | 150×101×12 mm | 4 | 2× Ø14mm holes, 100mm apart, mid-way along the 50mm corridor-side tab |
 | Exterior wall backing plate | 8 mm plate | A36 plate | 60×204.8×8 mm | 8 | one per wall hanger; spreads the M12×70 load into the corrugated wall |
 | Wall joist hanger | 4 mm plate | A36 plate | back 205 + seat 70, ×60 wide | 8 | Simpson-style U-pocket; seat fillet-welded to the back-plate (W5) |
 | Front-bar cleat (BC-C/W3) | 8 mm angle | A36 plate | leg 90 + upstand 59, ×20 wide | 8 | L-angle: horizontal leg (bar sits on it) + upstand fillet-welded to the upright |
@@ -380,8 +383,7 @@ provide vertical tie-down. Together these restrain both tiers in all six DOF.
 
 ## 5. Drain Valve Access
 
-The bottom-tier tote connections (1" bulkheads through the corridor face) and the totes' own outlet
-valves (unused, closed) are reached directly from the **open corridor front**: the Corridor Plumbing Panel sits at the corridor mouth
+IBC-3's draw valve BV-14 sits on the corridor's near support board; IBC-4's draw valve BV-15 sits at the corridor mouth beside BV-07, in the gap between P-05 and P-03. The Blue fill and draw valves (BV-16, BV-17, BV-12, BV-13) sit at hand height on the Blue valve station at the corridor front; the corridor connections are reached directly from the **open corridor front**: the Corridor Plumbing Panel sits at the corridor mouth
 and there is no load-bearing base frame, so no access gates are needed. The operator reaches in
 from the right walkway.
 
@@ -392,7 +394,7 @@ from the right walkway.
 Three 2" NPT bulkhead ports penetrate the sealed end wall on the container
 centerline — **X1** (Blue fill), **X3** (Brown drain), and **X4** (Waste drain) —
 so all four totes fill and drain without opening the cargo doors. X1 takes a pressurized supply
-hose into an internal tee that side-enters both Blue totes near the top, so one external hose
+hose to a fill tee at the Blue valve station, whose valves BV-16 and BV-17 fill each Blue tote through its top cap, so one external hose
 fills both. Each bulkhead clamps through the end wall over a flat steel backing doubler that
 bridges the corrugation and spreads its load (clamped, not welded — the same idea as the frame's
 exterior backing plates, [§3.2](#32-frame-specification)). Each port takes a tethered dust cap
@@ -413,9 +415,9 @@ in [§7](#7-internal-plumbing).)
 ## 7. Internal Plumbing
 
 All internal supply and return lines route through the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor
-between the near and far IBC columns, reaching each tote through 1" bulkhead fittings in its
-corridor face, each with a short flex jumper. The totes' own outlet valves are not used. The pipe specification, the per-circuit routing
-(X1 Blue pressurized fill teed to both top totes, X3 Brown and X4 Waste pumped drains,
+between the near and far IBC columns, reaching each tote through its top cap (inflow and the dip-tube draw)
+(outflow), each with a short flex jumper. The pipe specification, the per-circuit routing
+(X1 Blue pressurized fill into both Blue top caps, X3 Brown and X4 Waste pumped drains,
 and the recycle returns), and the valve schedule are specified in the
 [Water System Report](water-system-report.md) §4 and §7. The corridor pumps on the
 **Corridor Plumbing Panel** (plywood, at the cargo-door mouth of the corridor, bolted to the
@@ -438,7 +440,7 @@ relevant sections above; the full set is collected here and in the [diagram gall
 
 ### IBC Stacking & Securing (5 sheets)
 
-**Sheet 1 — Cross-section elevation: 2-tier direct-stack, restraint deep 4-leg box, front retaining bars + wall hangers, direct-stack junction, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->52<!-- END fact:ibc_ceiling_clearance_mm -->mm clearance**
+**Sheet 1 — Cross-section elevation: 2-tier direct-stack, restraint deep 4-leg box, front retaining bars + wall hangers, direct-stack junction, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm clearance**
 ![TBS-001 IBC Stacking — Sheet 1](assets/ibc-stacking-sheet1.png)
 
 **Sheet 2 — Securing arrangement: the 8 lash-point locations + strap routing over each stack (rigger's plan; fastening + weld construction details → IBC Support Frame Sheet 4)**
@@ -473,7 +475,7 @@ relevant sections above; the full set is collected here and in the [diagram gall
 **Sheet 6 — Weld map: a schematic front elevation with every fillet weld W1–W6 ticked to where it lands on the frame (W1 upright↔ring, W2 foot↔upright, W3 bar-end cleat↔upright, W4 lashing ring↔bar, W5 wall-hanger seat↔back-plate, W6 ribbon cross-beam↔walkway bearer), alongside the full weld schedule (size, all-around vs both-legs, qty, and the governing SF)**
 ![TBS-001 IBC Frame — Sheet 6](assets/ibc-frame-sheet6.png)
 
-**Plate Schedule Sheet 1 — Structural plates drawn 1:1 for the shop: PLATE 1 IBC floor foot (150×150×12, 4× Ø14 @ 100 sq PCD), PLATE 2 wall-hanger exterior backing (60×205×8, 2× Ø14 @ 169), PLATE 3 wall-hanger pocket (folded 4 mm back-plate + 70 seat, WH + BC-W holes) — each with outline dims, hole Ø + center positions, thickness, material, and qty**
+**Plate Schedule Sheet 1 — Structural plates drawn 1:1 for the shop: PLATE 1 IBC floor foot (150×101×12, 2× Ø14 @ 100 in the corridor-side tab), PLATE 2 wall-hanger exterior backing (60×205×8, 2× Ø14 @ 169), PLATE 3 wall-hanger pocket (folded 4 mm back-plate + 70 seat, WH + BC-W holes) — each with outline dims, hole Ø + center positions, thickness, material, and qty**
 ![TBS-001 IBC Frame — Plate Schedule Sheet 1](assets/ibc-plate-schedule-sheet1.png)
 
 **Plate Schedule Sheet 2 — Bar-end L-cleat + welded angle brackets drawn 1:1: PLATE 4 bar-end L-cleat (8 mm L-angle, 90 long; the bar drops into the corner, 1 horizontal Ø14 for M12×65 through the vertical leg + the bar's 50 mm web, BC-C/W3), PLATE 5 rear-panel tab (50×50×5, Ø9/M8, RP1), PLATE 6 side-panel pipe-run L-bracket (1×1×⅛, Ø7/¼-20, SP1) — L-section end + drilled-leg face for each**
@@ -506,9 +508,9 @@ the stacking structure and the totes it restrains.
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,419<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$2,036<!-- END costing:ibc-frame-high --> |
+| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,396<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$1,993<!-- END costing:ibc-frame-high --> |
 | IBC totes (4×) | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> |
-| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,019<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,636<!-- END costing:ibc-total-high -->** |
+| **Total** | **<!-- BEGIN costing:ibc-total-low -->$1,996<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,593<!-- END costing:ibc-total-high -->** |
 
 ---
 
@@ -516,7 +518,7 @@ the stacking structure and the totes it restrains.
 
 The frame is a painted, shop-welded box whose field joints are all bolted (§3.8), so its upkeep is
 inspection and re-torque to the §3.5 schedule rather than rework. The wear items are the ratchet
-straps, the tote-wall bulkhead seals, the closed tote outlet valves and the camlock gaskets. The inspection schedule and procedures are in
+straps, the tote top-cap gaskets, the tote outlet shutoffs and the camlock gaskets. The inspection schedule and procedures are in
 the [Operating Manual — Maintenance](operating-manual.md#10-maintenance).
 
 ---

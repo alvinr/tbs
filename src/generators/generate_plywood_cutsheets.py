@@ -28,14 +28,9 @@ from matplotlib.patches import Circle, Rectangle
 
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
-from tbs_constants import (                                    # noqa: E402
-    DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_WOOD,
-    LT_CAGE_BOT,
-    PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_H, PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR, SHELF_W, SHELF_DEPTH,
-    FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W,
-    EP_COL_W, EP_H_HI, BA_H_LO,
-)
+from tbs_constants import DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_WOOD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_H, PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR, SHELF_W, SHELF_DEPTH, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W, EP_COL_W, EP_H_HI, BA_H_LO
 import generate_corridor_water_panel as cwp                    # noqa: E402  (corridor ply piece dims — single source)
+import generate_electrical_model as em                          # noqa: E402  (EP backboard notches — single source)
 import generate_lighttrap_model as lt                          # noqa: E402  (apron/stub bounding blanks — single source; 3D is authoritative)
 from tbs_drawing import draw_notes, leader                     # noqa: E402
 from tbs_title_block import title_block                        # noqa: E402
@@ -58,7 +53,7 @@ PINHOLE_HALF = _r5up(PINHOLE_W / 2)                      # 900  — blank for ea
 # + 2 lip battens B1 + 2 strip battens B2. The cut sheet carries each bounding BLANK (rounded up); the 45° chamfer / lip
 # lap / cam-latch holes are dimensioned on hingepanel Sheet 16.
 APR_BASE_W  = _r5up(lt.APRON_BASE_BLANK[0])            # 2365 — fixed full-width base width (2362)
-APR_BASE_H  = LT_CAGE_BOT - 10                         # 130  — base height, floor→cage (already 5mm)
+APR_BASE_H  = _r5up(lt.APRON_BASE_BLANK[1])            # 125  — base height (122, sub-plate top → 10mm under the cage)
 APR_NEAR_W  = _r5up(lt.APRON_NEAR_BLANK[0])            # 655  — near pull-out strip width (653)
 APR_FAR_W   = _r5up(lt.APRON_FAR_BLANK[0])             # 455  — far pull-out strip width (453)
 APR_STRIP_H = _r5up(lt.APRON_NEAR_BLANK[1])            # 155  — pull-out strip height (152), both strips
@@ -76,6 +71,25 @@ SPINE_H = round(cwp.SPINE_Z1 - cwp.SPINE_Z0)                  # 1915 — drain-r
 PUMPRUN_FAR_H = round(cwp.SB_FAR_Z[1] - cwp.SB_FAR_Z[0])       # 420
 PUMPRUN_NEAR_H = round(cwp.SB_NEAR_Z[1] - cwp.SB_NEAR_Z[0])    # 420
 PUMPRUN_UP_H = round(cwp.SB_NEAR_UP_Z[1] - cwp.SB_NEAR_UP_Z[0])  # 690
+PUMPRUN_FAR_UP_H = round(cwp.SB_FAR_UP_Z[1] - cwp.SB_FAR_UP_Z[0])  # Blue valve-station board
+
+
+def _board_cuts(side):
+    """A side board's routed valve windows, relative to the piece (u along its length, v up its height)."""
+    z0 = {"far": cwp.SB_FAR_Z, "near": cwp.SB_NEAR_Z, "near-upper": cwp.SB_NEAR_UP_Z, "far-upper": cwp.SB_FAR_UP_Z}[side][0]
+    return [(a0 - cwp.SB_X0, a1 - cwp.SB_X0, b0 - z0, b1 - z0) for a0, a1, b0, b1 in cwp.board_cutouts(side)]
+
+
+def _cuts_note(cuts):
+    return (f"; ONE sheet with {len(cuts)} routed valve cutout{'s' if len(cuts) != 1 else ''} ("
+            + ", ".join(f"{u1 - u0:.0f}×{v1 - v0:.0f}" for u0, u1, v0, v1 in cuts) + ")") if cuts else ""
+
+
+# routed cutouts drawn on their piece in the nest (label -> [(u0, u1, v0, v1)])
+CUTOUTS = {"EP electrical backboard": [(max(a0, em.EP_PLY_X0) - em.EP_PLY_X0, min(a1, em.EP_PLY_X1) - em.EP_PLY_X0, b0 - em.EP_PLY_Z0,
+                                       b1 - em.EP_PLY_Z0) for a0, a1, b0, b1 in em.ep_backing_notches()],
+           "Pump-run side board (far)": _board_cuts("far"), "Pump-run side board (near-lo)": _board_cuts("near"),
+           "Pump-run side board (near-hi)": _board_cuts("near-upper"), "Pump-run side board (far-hi)": _board_cuts("far-upper")}
 
 # ── EP electrical backboard — DERIVED from the electrical model's ply extents (single source: the
 #    gear-column geometry + a 12mm ply margin each side, matching generate_electrical_model.py).
@@ -94,9 +108,10 @@ GROUPS = [
         dict(key="corridor-panel-ply-18", stock=STOCK_8x4, pieces=[
             ("Corridor rear backing board", _YW, BACK_H, 1, f"IBC-corridor plumbing panel rear face; {len(cwp.REAR_HOLES)} drilled clearance holes (pipe Ø{2 * cwp.HOLE_R_PIPE:.0f} / cable Ø{2 * cwp.HOLE_R_CABLE:.0f}, positions on the panel-layout spine views)"),
             ("Drain-riser spine", SPINE_W, SPINE_H, 1, f"waste-riser / X-port P-clip spine; {len(cwp.SPINE_HOLES)} drilled clearance holes for the pipes crossing it (oversize to the pipe OD, positions on the panel-layout spine views)"),
-            ("Pump-run side board (far)", _BW, PUMPRUN_FAR_H, 1, "#29 pump-run pipe support"),
-            ("Pump-run side board (near-lo)", _BW, PUMPRUN_NEAR_H, 1, "#29 pump-run pipe support"),
-            ("Pump-run side board (near-hi)", _BW, PUMPRUN_UP_H, 1, "#29 pump-run pipe support"),
+            ("Pump-run side board (far)", _BW, PUMPRUN_FAR_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (far)"])),
+            ("Pump-run side board (near-lo)", _BW, PUMPRUN_NEAR_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (near-lo)"])),
+            ("Pump-run side board (near-hi)", _BW, PUMPRUN_UP_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (near-hi)"])),
+            ("Pump-run side board (far-hi)", _BW, PUMPRUN_FAR_UP_H, 1, "Blue valve-station risers (BV-12/13/16/17 + X1 drop)" + _cuts_note(CUTOUTS["Pump-run side board (far-hi)"])),
         ]),
         dict(key="corridor-panel-shirt-ply", stock=STOCK_8x4, pieces=[
             ("Pump-mount shirt", _YW, SHIRT_H, 1, f"backs pumps P-01..P-05 on the corridor panel (vertical column); {len(cwp.SHIRT_HOLES)} drilled clearance holes"),
@@ -107,7 +122,7 @@ GROUPS = [
             ("Pipe-clip standoff blocks", 40, 40, 1, "one 40×40mm block under EVERY water-pipe P-clip (18mm, stacked or cut to depth for the wider standoffs) — cut from this group's OFFCUTS, no extra stock"),
         ]),
         dict(key="panel-bottom-apron", stock=STOCK_8x4, pieces=[
-            ("Apron fixed base (full width)", APR_BASE_W, APR_BASE_H, 1, "FIXED full-width base Z0–130, continuous across the door bottom — never moves; 18mm, flat-black interior; hingepanel Sheet 16"),
+            ("Apron fixed base (full width)", APR_BASE_W, APR_BASE_H, 1, "FIXED full-width base Z8–130 (on the floor-anchor sub-plate), continuous across the door bottom — never moves; 18mm, flat-black interior; hingepanel Sheet 16"),
             ("Near pull-out apron strip", APR_NEAR_W, APR_STRIP_H, 1, "REMOVABLE corner strip Z130–282, near corner — 45° bottom chamfer + top lip butt; profile on hingepanel Sheet 16"),
             ("Far pull-out apron strip", APR_FAR_W, APR_STRIP_H, 1, "REMOVABLE corner strip, far corner; profile on hingepanel Sheet 16"),
             ("Near leaf lip batten B1", APR_NEAR_W, APR_LIP_H, 1, "flat ply lip lapped on the leaf exterior face, near corner — CSK wood screws; Sheet 16 Detail E"),
@@ -129,7 +144,7 @@ GROUPS = [
             ("Cooler stowage base", 600, 350, 1, "evap-cooler transit stow base — sits on the near walkway at the pinhole wall (X1450), 2× ratchet straps (walkway Sheet 1); on the UV-white sheet so the SYP packs onto 3 sheets"),
         ]),
         dict(key="ep-backing-panel", stock=STOCK_HD, pieces=[
-            ("EP electrical backboard", EP_BACK_W, EP_BACK_H, 1, "interior wall electrical backboard — MPPT / battery / inverter / disconnects / IP65 box (gear-column ply from the electrical model; finish-agnostic → shares the chem-shelf UV-white sheet)"),
+            ("EP electrical backboard", EP_BACK_W, EP_BACK_H, 1, "interior wall electrical backboard — MPPT / battery / inverter / disconnects / IP65 box (gear-column ply from the electrical model; finish-agnostic → shares the chem-shelf UV-white sheet)" + _cuts_note(CUTOUTS["EP electrical backboard"]).replace("valve cutout", "cantilever-plate notch")),
         ]),
     ]),
 ]
@@ -139,7 +154,7 @@ _DERIVED = {PINHOLE_W, PINHOLE_HALF, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NE
             SHELF_W, SHELF_DEPTH, EP_BACK_W, EP_BACK_H,
             _YW, _BW, BACK_H, SHIRT_H, SPINE_W, SPINE_H,
             cwp.SHIRT_CLEAT_W, cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H,
-            PUMPRUN_FAR_H, PUMPRUN_NEAR_H, PUMPRUN_UP_H, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W}
+            PUMPRUN_FAR_H, PUMPRUN_NEAR_H, PUMPRUN_UP_H, PUMPRUN_FAR_UP_H, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W}
 
 CUT_MARGIN = 6       # saw kerf reserved between adjacent pieces (mm)
 FIT_TOL = 5          # plywood cut tolerance — a piece up to 5mm over a free rect still fits (a full-width
@@ -555,6 +570,10 @@ def draw_sheet2():
         for (x, yb, w, h, label, rot) in pl:
             fc = C_STUB if _is_fixed(label) else C_WOOD
             ax.add_patch(Rectangle((ox + x, oy + yb), w, h, fc=fc, ec=C_OUT, lw=1.0, zorder=3))
+            for u0, u1, v0, v1 in CUTOUTS.get(label, ()):          # routed valve windows (white = removed)
+                cx0, cy0, cw, ch = (v0, u0, v1 - v0, u1 - u0) if rot else (u0, v0, u1 - u0, v1 - v0)
+                ax.add_patch(Rectangle((ox + x + cx0, oy + yb + cy0), cw, ch, fc=C_STOCK, ec=C_OUT, lw=0.7,
+                                       ls=(0, (3, 1.5)), zorder=4))
         placed_badges = []                                      # nudge a badge off any already placed on this sheet
         for n, (sx0, sy0, sx1, sy1) in enumerate(segs, 1):      # guillotine saw cuts, in cut order
             ax.plot([ox + sx0, ox + sx1], [oy + sy0, oy + sy1], color=C_CUT, lw=0.9,

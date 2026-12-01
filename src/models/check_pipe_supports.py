@@ -46,7 +46,8 @@ def build_instrumented():
 
     def wrap_box(name, x, y, z, w, dd, h, color=None, *a, **k):
         if color == d.C_PLY and "block" not in name:
-            plies.append((name, (x, y, z), (x + w, y + dd, z + h), k.get("holes") or [], k.get("hole_axis")))
+            plies.append((name, (x, y, z), (x + w, y + dd, z + h), k.get("holes") or [], k.get("hole_axis"),
+                          k.get("cutouts") or []))
         return orig_box(name, x, y, z, w, dd, h, color, *a, **k)
 
     def wrap(name, waypoints, r, color=None, alpha=None, elbow_r=None, n=16, seg=8, mute=0.0):
@@ -56,9 +57,7 @@ def build_instrumented():
             q = tuple(float(c) for c in p)
             if not V or math.dist(q, V[-1]) > 1e-6:
                 V.append(q)
-        for i in range(1, len(V)):
-            if sum(abs(V[i][k] - V[i - 1][k]) > 0.5 for k in range(3)) > 1:
-                short.add(f"{name} @diagonal leg {i}")
+        diag = [i for i in range(1, len(V)) if sum(abs(V[i][k] - V[i - 1][k]) > 0.5 for k in range(3)) > 1]
         W = [V[0]]                                     # merge collinear points (no elbow there — as ruby_pipe_run does)
         for i in range(1, len(V) - 1):
             u = [V[i][k] - W[-1][k] for k in range(3)]
@@ -67,19 +66,22 @@ def build_instrumented():
             if cr > 1e-6 * (math.hypot(*u) * math.hypot(*w) + 1e-9) or sum(u[k] * w[k] for k in range(3)) < 0:
                 W.append(V[i])
         V = W + [V[-1]] if len(V) > 1 else V
-        for i in range(1, len(V) - 1):
-            a, b, c = V[i - 1], V[i], V[i + 1]
-            u = [b[k] - a[k] for k in range(3)]
-            w = [c[k] - b[k] for k in range(3)]
-            lu, lw = math.hypot(*u), math.hypot(*w)
-            th = math.acos(max(-1.0, min(1.0, sum(u[k] * w[k] for k in range(3)) / (lu * lw))))
-            if th < 1e-3:
-                continue
-            T = R * math.tan(th / 2.0)
-            need_in = T * (1 if i == 1 else 2)
-            need_out = T * (1 if i == len(V) - 2 else 2)
-            if lu < 0.98 * need_in or lw < 0.98 * need_out:
-                short.add(f"{name} @vertex {i}")
+
+        def turn(i):                                   # bend angle at interior vertex i (0 at the ends)
+            if i <= 0 or i >= len(V) - 1:
+                return 0.0
+            u = [V[i][k] - V[i - 1][k] for k in range(3)]
+            w = [V[i + 1][k] - V[i][k] for k in range(3)]
+            return math.acos(max(-1.0, min(1.0, sum(u[k] * w[k] for k in range(3)) / (math.hypot(*u) * math.hypot(*w)))))
+        Tn = [R * math.tan(turn(i) / 2.0) for i in range(len(V))]
+        # A diagonal leg is allowed only as a standard 45° offset: both of its ends turn exactly 45°.
+        for i in range(1, len(V)):
+            if sum(abs(V[i][k] - V[i - 1][k]) > 0.5 for k in range(3)) > 1:
+                if not (abs(math.degrees(turn(i - 1)) - 45) < 1 and abs(math.degrees(turn(i)) - 45) < 1):
+                    short.add(f"{name} @diagonal leg {i}")
+        for i in range(1, len(V)):                     # each leg must hold the elbows at both of its ends
+            if math.dist(V[i], V[i - 1]) < 0.98 * (Tn[i - 1] + Tn[i]):
+                short.add(f"{name} @vertex {i - 1 if Tn[i - 1] >= Tn[i] else i}")
         return orig(name, waypoints, r, color, alpha, elbow_r, n, seg, mute)
 
     d.ruby_pipe_run, d.ruby_pipe, d.ruby_box = wrap, wrap_pipe, wrap_box
@@ -106,7 +108,7 @@ def ply_penetrations(segs, plies, bite=1.0):
             continue
         dirv = [(b[i] - a[i]) / L for i in range(3)]
         n = max(2, int(L / 2.0))
-        for pn, lo, hi, holes, hax in plies:
+        for pn, lo, hi, holes, hax, cuts in plies:
             if any(max(a[i], b[i]) + r < lo[i] or min(a[i], b[i]) - r > hi[i] for i in range(3)):
                 continue
             for k in range(n + 1):
@@ -122,7 +124,9 @@ def ply_penetrations(segs, plies, bite=1.0):
                 ok = False
                 if hax and abs(dirv[AX[hax]]) > 0.99:
                     i0, i1 = PLANE[hax]
-                    ok = any(math.hypot(q[i0] - ha, q[i1] - hb) + r <= hr + 0.5 for ha, hb, hr in holes)
+                    ok = any(math.hypot(q[i0] - ha, q[i1] - hb) + r <= hr + 0.5 for ha, hb, hr in holes) or \
+                        any(a0 <= q[i0] - r + 0.5 and q[i0] + r <= a1 + 0.5 and b0 <= q[i1] - r + 0.5 and q[i1] + r <= b1 + 0.5
+                            for a0, a1, b0, b1 in cuts)
                 if not ok:
                     key = (nm, pn)
                     if key not in out:
@@ -169,12 +173,35 @@ def floating_clips(ruby, tol=3.0):
         if nm.startswith("Cct"):
             continue
         P = [[float(v) for v in re.findall(_NUM, p)] for p in re.findall(r"\[([^\]]*)\]", m.group(2))]
+        if len(P) > 4:                                  # a one-piece P-shaped clamp prism: the loop center is the
+            ax = next(k for k in range(3) if max(q[k] for q in P) - min(q[k] for q in P) < 1e-6)   # extrusion axis
+            arc = P[2:]                                  # its arc points (after the 2 tab corners)
+            c0 = [sum(q[k] for q in arc) / len(arc) for k in range(3)]
+            h = float(m.group(3))
+            probe = [tuple(c0[k] + (h * j / 10 if k == ax else 0) for k in range(3)) for j in range(11)]
+            best = min(min(_dseg(q, a, b) for q in probe) for _, a, b in segs)
+            if best > tol:
+                out.append(f"{nm} at X{c0[0]:.0f} Z{c0[2]:.0f} — nearest pipe {best:.1f}mm away")
+            continue
         xs, ys = [p[0] for p in P], [p[1] for p in P]
         cx, cz = (min(xs) + max(xs)) / 2, P[0][2] + float(m.group(3)) / 2
         probe = [(cx, min(ys) + k * (max(ys) - min(ys)) / 20, cz) for k in range(21)]
         best = min(min(_dseg(q, a, b) for q in probe) for _, a, b in segs)
         if best > tol:
             out.append(f"{nm} at X{cx:.0f} Z{cz:.0f} — nearest pipe {best:.1f}mm away")
+    # loop clamps (a cylinder): the pipe runs along the loop's own axis
+    for m in re.finditer(r'grp\.name = "([^"]*P-clip)"\n\s*ge = grp\.entities\n\s*circle = ge\.add_circle\(\[([^\]]*)\], '
+                         r'\[([^\]]*)\].*?pushpull\(([-\d.]+)\.mm\)', ruby, re.S):
+        nm = m.group(1)
+        if nm.startswith("Cct"):
+            continue
+        c0 = [float(v) for v in re.findall(_NUM, m.group(2))]
+        nv = [float(v) for v in m.group(3).split(",")]
+        h = float(m.group(4))
+        probe = [tuple(c0[i] + nv[i] * h * k / 10 for i in range(3)) for k in range(11)]
+        best = min(min(_dseg(q, a, b) for q in probe) for _, a, b in segs)
+        if best > tol:
+            out.append(f"{nm} at X{c0[0]:.0f} Z{c0[2]:.0f} — nearest pipe {best:.1f}mm away")
     return out
 
 

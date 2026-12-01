@@ -66,6 +66,8 @@ MD_FILES=(
     "container-transport-options.md"
     "water-system-report.md"
     "wash-water-classification.md"
+    "chemistry-toxicology-report.md"
+    "alternative-process.md"
     "film-plane-mechanism-report.md"
     "film-plane-mechanism-analysis.md"
     "film-clamp-mechanism-report.md"
@@ -602,5 +604,6 @@ fi
 # Note: the 3D-model -> Sketchfab push lives in the model workflow, not here.
 # It needs SketchUp open (to export .dae) and must rewrite the embed UID *before*
 # the site builds, so run it as part of updating the model:
-#   python3 src/models/generate_sketchup_model.py --save --send --sketchfab
+#   python3 src/models/generate_sketchup_model.py --save --send   (then File>Save in SketchUp)
+#   python3 src/models/push_sketchfab.py overview
 # then `bash scripts/publish.sh` deploys the updated embed (project-summary.md).

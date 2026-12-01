@@ -30,8 +30,23 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov
 import generate_walkway_model as wm   # walkway builders (Phase 1)   # helpers + component builders (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives (adds src/generators to path)
-from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET, IBC_H_1000, BROWN_IBC_Y,
-                           BLUE_IBC_Y, WASTE_IBC_Y, IBC_FAR_Y, IBC_COL_X, IBC_W, IBC_D)
+from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_H_1000, BROWN_IBC_Y,
+                           BLUE_IBC_Y, WASTE_IBC_Y, IBC_FAR_Y, IBC_COL_X, IBC_W, IBC_D,
+                           IBC_VALVE_Z, IBC_OUTLET_RECESS_W, IBC_OUTLET_RECESS_Z0,
+                           IBC_OUTLET_RECESS_H, IBC_OUTLET_FIT_D, IBC_OUTLET_RECESS_DEPTH,
+                           IBC_OUTLET_ADAPTER_L, IBC_OUTLET_ADAPTER_NUT_D,
+                           IBC_OUTLET_ADAPTER_NUT_L, IBC_OUTLET_ADAPTER_GHT_D,
+                           IBC_CAP_D, IBC_CAP_H, IBC_CAP_TOP_Z, IBC_CAP_PORT_D,
+                           IBC_CAP_PORT_OFF, IBC_CAP_VENT_H, IBC_BOTTLE_TOP_Z,
+                           IBC_PALLET_DECK_OFF, IBC_PALLET_RUNNER_W, IBC_BREATHER_HOLE_D, IBC_BREATHER_OFF, IBC_BOTTLE_TOP_Z,
+                           IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_CAGE_TUBE_D)
+
+TOTES = [
+    ("IBC Brown (developer)", BROWN_IBC_Y, 0, draw.C_IBC_BROWN),
+    ("IBC Blue #1", BLUE_IBC_Y, IBC_H_1000, draw.C_IBC_BLUE),
+    ("IBC Waste", WASTE_IBC_Y, 0, draw.C_IBC_WASTE),
+    ("IBC Blue #2", IBC_FAR_Y, IBC_H_1000, draw.C_IBC_BLUE),
+]
 
 TAGS = ["Context", "IBC Tanks", "IBC Frame", "Plumbing & Panel",
         "Walkway Cantilever", "Labels"]
@@ -52,13 +67,6 @@ IBC_POINT_LABELS = [
     #    pile onto the near column ──
     (5284, 1824,  579, "WASTE IBC",                   1550,  -250,  250),
     (5284, 1824, 1589, "BLUE IBC #2\n(fresh water)",  1550,  -250,  400),
-    # ── Tray sump pickup + Blue spray-bar feed (container side, low front) ──
-    (4550,  155,   20, "SUMP PICKUP\n(tray drain)",   -650,  -900,  950),
-    (4649,   12,   40, "TO SPRAY BAR",               -1250,  -650, -150),
-    # ── Exterior bulkhead ports on the sealed end wall (X = C_LEN) ──
-    (5893, 1181, 2250, "X1 (fresh fill)",            1007, -400,  450),
-    (5893, 1181,  400, "X3 (Brown drain-out)",       1007, -500,  -50),
-    (5893, 1181,  200, "X4 (Waste drain-out)",       1007, -500, -100),
     # NB: the wet-end panel-equipment label anchors (P-01..P-05, F1-F3, ACC-01) were
     # removed with the corridor/pinhole-panel rewire (2026-07-01) — their old positions
     # no longer match cp.equipment()/pw.kit(). Re-anchor to the current part centers if
@@ -70,30 +78,35 @@ def ibc_labels():
     """Ruby that adds an in-model text callout (with leader) for each major part on
     the 'Labels' tag — instance-anchored at bounds top-centre + point-anchored."""
     rows = []
+    import generate_corridor_water_panel as cp
+    import generate_pinhole_water_panel as pw
     for name, text, dx, dy, dz in IBC_LABELS:
-        rows.append(
-            f'inst = entities.grep(Sketchup::ComponentInstance).find {{ |i| i.name == "{name}" }}\n'
-            f'if inst\n'
-            f'  bb = inst.bounds\n'
-            f'  anc = Geom::Point3d.new(bb.center.x, bb.center.y, bb.max.z)\n'
-            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.mm(dx)}, {draw.mm(dy)}, {draw.mm(dz)}))\n'
-            f'  txt.layer = model.layers["Labels"] rescue nil\n'
-            f'end')
-    for x, y, z, text, dx, dy, dz in IBC_POINT_LABELS:
+        rows.append(draw.ruby_component_label(name, text, dx, dy, dz))
+    # Tips on the parts themselves: the tray-sump strainer foot, the Blue trunk's hand-off end toward the spray
+    # bar, and the three end-wall ports (pw's tips, re-leadered out past the end wall for this view).
+    port_tip = {t.split("\n")[0]: (x, y, z) for x, y, z, t, *_ in pw.LABEL_POINTS if t.startswith(("X1", "X3", "X4"))}
+    point_labels = IBC_POINT_LABELS + [
+        (ov.PROC_TRAY_DRAIN_X, pw.SROW_YD, ov.PROC_TRAY_FLOOR_Z_LOW - ov.PROC_TRAY_SUMP_Z + 21,
+         "SUMP PICKUP\n(tray drain)", -650, -900, 950),
+        (cp.BLUE_TRUNK_HANDOFF_X, cp.GAP_CORR_Y, cp.BLUE_TRUNK_HANDOFF_Z, "TO SPRAY BAR", -1250, -650, -150),
+        (*port_tip["X1"], "X1 (fresh fill)", 1007, -400, 450),
+        (*port_tip["X3"], "X3 (Brown drain-out)", 1007, -500, -50),
+        (*port_tip["X4"], "X4 (Waste drain-out)", 1007, -500, -100),
+    ]
+    for x, y, z, text, dx, dy, dz in point_labels:
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
-            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.mm(dx)}, {draw.mm(dy)}, {draw.mm(dz)}))\n'
+            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'txt.layer = model.layers["Labels"] rescue nil')
     # Plumbing-panel callouts, single-sourced from pw.LABEL_POINTS (track the shared part/valve centers).
-    # End-wall ports (X1/X3/X4) are skipped — IBC_POINT_LABELS carries them.  The CORRIDOR cluster (pump
+    # End-wall ports (X1/X3/X4) are re-leadered above; the drain switches and 12V block aren't in this model.  The CORRIDOR cluster (pump
     # column at Yd1181 + corridor valves at Yd1077, stacked in Z) is RE-LEADERED for this view: each text is
     # pulled −X into the open aisle and the texts are min-spaced in Z per Yd-column so they fan out instead of
     # stacking (pw's −X leaders, tuned for the water view, overlapped here).  Pinhole-wall labels keep pw's.
-    import generate_pinhole_water_panel as pw
     from collections import defaultdict
     corridor, other = defaultdict(list), []
     for x, y, z, text, dx, dy, dz in pw.LABEL_POINTS:
-        if text.lstrip().startswith(("X1", "X3", "X4")):
+        if text.lstrip().startswith(("X1", "X3", "X4", "S-05", "S-03", "12V DIST")):
             continue
         if 4700 <= x <= 5300:
             corridor[round(y / 60) * 60].append((x, y, z, text))
@@ -110,7 +123,7 @@ def ibc_labels():
     for x, y, z, text, dx, dy, dz in placed:
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
-            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.mm(dx)}, {draw.mm(dy)}, {draw.mm(dz)}))\n'
+            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'txt.layer = model.layers["Labels"] rescue nil')
     return '\n'.join(rows)
 
@@ -150,41 +163,141 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
     """Four IBC totes in a 2×2 stack: pallet base + translucent bottle each.
 
     Near column (Yd=30): Brown developer below, Blue #1 on top.
-    Far column (Yd=1316): Waste below, Blue #2 on top. X spans 4674–5893.
+    Far column (Yd=1316): Waste below, Blue #2 on top. X spans 4693–5893.
     ibc-reconfig-v2: 1000L caged composite totes (1168mm), direct-stacked to 2336mm.
     `alpha` sets the bottle translucency (lower = more transparent).
     `mute` (0–1) desaturates the bottle/pallet colors toward neutral so the stack
     reads as quiet CONTEXT (a faint tint) rather than saturated volumes — used where
     the IBC stack is a backdrop to other key systems (e.g. the corridor plumbing view).
-    `cols`: "both" (default), "near" (pinhole-wall column only), or "far" (far column only)
+    `cols`: "both" (default), "near" (pinhole-wall column only), "far" (far column only), or one tote
+    ("near-bottom" = IBC-3 Brown, "near-top" = Blue #1, "far-bottom" = IBC-4 Waste, "far-top" = Blue #2)
     — used by the construction model to install the two columns as separate build steps.
 
     OWNER: this model. Overview + the water/construction models draw it as context via
     `ib.ibc_stack(...)` (was `ov.ibc_stack`). Uses only tbs_draw + tbs_constants."""
     parts = []
     pal = IBC_PALLET_H
-    inset = IBC_BOTTLE_INSET
-    bottle_h = IBC_H_1000 - pal - 20   # leave 20mm for the cage top
+    bottle_h = IBC_BOTTLE_TOP_Z - pal
 
-    totes = [
-        ("IBC Brown (developer)", BROWN_IBC_Y, 0, draw.C_IBC_BROWN),
-        ("IBC Blue #1", BLUE_IBC_Y, IBC_H_1000, draw.C_IBC_BLUE),
-        ("IBC Waste", WASTE_IBC_Y, 0, draw.C_IBC_WASTE),
-        ("IBC Blue #2", IBC_FAR_Y, IBC_H_1000, draw.C_IBC_BLUE),
-    ]
+    totes = list(TOTES)
     if cols == "near":
         totes = totes[:2]     # near / pinhole-wall column (Brown + Blue #1)
     elif cols == "far":
         totes = totes[2:]     # far column (Waste + Blue #2)
+    elif cols == "near-bottom":
+        totes = totes[:1]     # IBC-3 Brown alone (its cap is plumbed before Blue #1 stacks on it)
+    elif cols == "near-top":
+        totes = totes[1:2]    # Blue #1, stacked on IBC-3
+    elif cols == "far-bottom":
+        totes = totes[2:3]    # IBC-4 Waste alone (its cap is plumbed before Blue #2 stacks on it)
+    elif cols == "far-top":
+        totes = totes[3:4]    # Blue #2, stacked on IBC-4
     for nm, yd, z0, col in totes:
-        parts.append(draw.ruby_box(f"{nm} pallet",
-                              IBC_COL_X, yd, z0, IBC_W, IBC_D, pal,
-                              color=draw.mute_hex(draw.C_PALLET, mute), alpha=(alpha if mute else None)))
+        parts.append(_pallet(nm, yd, z0, draw.mute_hex(draw.C_PALLET, mute), alpha if mute else None))
         parts.append(draw.ruby_box(f"{nm} bottle",
-                              IBC_COL_X + inset, yd + inset, z0 + pal,
-                              IBC_W - 2 * inset, IBC_D - 2 * inset, bottle_h,
+                              IBC_COL_X + IBC_BOTTLE_INSET_X, yd + IBC_BOTTLE_INSET_Y, z0 + pal,
+                              IBC_W - 2 * IBC_BOTTLE_INSET_X, IBC_D - 2 * IBC_BOTTLE_INSET_Y, bottle_h,
                               color=draw.mute_hex(col, mute), alpha=alpha))
+        parts.append(_outlet(nm, yd, z0))
+        parts.append(_cage(nm, yd, z0, alpha))
     return '\n'.join(parts)
+
+
+def _pallet(nm, yd, z0, col, alpha):
+    """Pallet: a solid deck on a perimeter runner frame. The open underside inside the runners is what leaves the
+    lower tote's top cap reachable on a stack (IBC_STACK_CAP_CLEAR above the cap)."""
+    w, dk = IBC_PALLET_RUNNER_W, IBC_PALLET_DECK_OFF
+    box = lambda lbl, x, y, dx, dy, z, dz: draw.ruby_box(f"{nm} pallet {lbl}", x, y, z, dx, dy, dz, color=col, alpha=alpha)
+    return "\n".join([box("deck", IBC_COL_X, yd, IBC_W, IBC_D, z0 + dk, IBC_PALLET_H - dk),
+                      box("runner -Yd", IBC_COL_X, yd, IBC_W, w, z0, dk),
+                      box("runner +Yd", IBC_COL_X, yd + IBC_D - w, IBC_W, w, z0, dk),
+                      box("runner -X", IBC_COL_X, yd + w, w, IBC_D - 2 * w, z0, dk),
+                      box("runner +X", IBC_COL_X + IBC_W - w, yd + w, w, IBC_D - 2 * w, z0, dk)])
+
+
+def _cage(nm, yd, z0, alpha):
+    """Ghost of the cage's frame as a cube: the top perimeter rail (inset IBC_CAGE_INSET from the pallet edges, no
+    cross bars, as on the Schütz MX) plus the four vertical corner bars from the pallet top up to the rail."""
+    r, ci = IBC_CAGE_RAIL_W / 2, IBC_CAGE_INSET
+    zc = z0 + IBC_H_1000 - r
+    x0, x1, y0, y1 = IBC_COL_X + ci, IBC_COL_X + IBC_W - ci, yd + ci, yd + IBC_D - ci
+    a = max(alpha, 0.5)
+    cyl = lambda lbl, x, y, L, ax: draw.ruby_cylinder(f"{nm} cage {lbl}", x, y, zc, r, L, color=draw.C_STEEL, alpha=a, n=12, axis=ax)
+    return "\n".join([cyl("top rail -Yd", x0, y0, x1 - x0, "x"), cyl("top rail +Yd", x0, y1, x1 - x0, "x"),
+                      cyl("top rail -X", x0, y0, y1 - y0, "y"), cyl("top rail +X", x1, y0, y1 - y0, "y")] +
+                     [draw.ruby_cylinder(f"{nm} cage corner bar {i}", cx, cy, z0 + IBC_PALLET_H, IBC_CAGE_TUBE_D / 2,
+                                         IBC_H_1000 - IBC_PALLET_H - r, color=draw.C_STEEL, alpha=a, n=12, axis="z")
+                      for i, (cx, cy) in enumerate(((x0, y0), (x1, y0), (x0, y1), (x1, y1)), 1)])
+
+
+OUTLET_FACE_X = IBC_COL_X + 6     # outlet valve face — inside the cage/pallet vertical face
+
+
+def outlet_adapters(plugged=()):
+    """Uline H-12034 adapter on each tote's outlet valve: the 2in coarse-thread coupling on the valve face,
+    then the 3/4in male garden-hose stub toward the walkway. Totes in `plugged` (the Blue top tier, which
+    fill and draw through their caps) carry no outlet fitting — their outlet is plugged."""
+    parts = []
+    for nm, yd, z0, _ in TOTES:
+        if nm in plugged:
+            continue
+        yc, zc = yd + IBC_D / 2, z0 + IBC_VALVE_Z
+        x_nut = OUTLET_FACE_X - IBC_OUTLET_ADAPTER_NUT_L
+        parts.append(draw.ruby_cylinder(f"{nm} outlet adapter coupling (Uline H-12034)", x_nut, yc, zc,
+                                        IBC_OUTLET_ADAPTER_NUT_D / 2, IBC_OUTLET_ADAPTER_NUT_L, color="#2F5D8A", axis="x"))
+        ght_l = IBC_OUTLET_ADAPTER_L - IBC_OUTLET_ADAPTER_NUT_L
+        parts.append(draw.ruby_cylinder(f"{nm} outlet adapter 3/4in GHT", x_nut - ght_l, yc, zc,
+                                        IBC_OUTLET_ADAPTER_GHT_D / 2, ght_l, color="#B08D57", axis="x"))
+    return "\n".join(parts)
+
+
+def cap_ports(yd, z0):
+    """(inflow-port, vent-port) centers (x, y, z_top) on a tote's top cap. The inflow port faces the corridor
+    (+Yd on the near column, −Yd on the far column), the vent port the outer wall."""
+    xc, yc, zt = IBC_COL_X + IBC_W / 2, yd + IBC_D / 2, z0 + IBC_CAP_TOP_Z
+    to_corr = 1 if yd < IBC_FAR_Y else -1
+    return (xc, yc + to_corr * IBC_CAP_PORT_OFF, zt), (xc, yc - to_corr * IBC_CAP_PORT_OFF, zt)
+
+
+def top_caps(fitted=(), fitted_out=()):
+    """Cary 26WA34 two-port top cap on every tote. Each port carries a line fitting (named in `fitted` for the
+    corridor-side port, `fitted_out` for the outer port) or a plug (the outer one is the Cary 26WA41, its manual vent
+    kept shut). Every tote breathes through a Cary 26WA46 pressure/vacuum vent in a hole cut in the bottle top
+    beside the cap, toward the outer wall, held by a locknut inside."""
+    parts = []
+    for nm, yd, z0, _ in TOTES:
+        (ix, iy, zt), (vx, vy, _) = cap_ports(yd, z0)
+        parts.append(draw.ruby_cylinder(f"{nm} top cap (Cary 26WA34)", ix, yd + IBC_D / 2, zt - IBC_CAP_H,
+                                        IBC_CAP_D / 2, IBC_CAP_H, color="#2F6FB5", axis="z"))
+        to_corr = 1 if yd < IBC_FAR_Y else -1
+        parts.append(draw.ruby_cylinder(f"{nm} breather hole (Cary 26WA46, 2-1/2in cut)", ix,
+                                        yd + IBC_D / 2 - to_corr * IBC_BREATHER_OFF, z0 + IBC_BOTTLE_TOP_Z,
+                                        IBC_BREATHER_HOLE_D / 2, 1, color="#E02020", axis="z"))
+        if nm not in fitted_out:
+            parts.append(draw.ruby_cylinder(f"{nm} cap vent plug (Cary 26WA41)", vx, vy, zt,
+                                            IBC_CAP_PORT_D / 2, IBC_CAP_VENT_H, color="#3E8E41", axis="z"))
+        if nm not in fitted:
+            parts.append(draw.ruby_cylinder(f"{nm} cap inflow-port plug", ix, iy, zt,
+                                            IBC_CAP_PORT_D / 2, 4, color="#1F4E80", axis="z"))
+    return "\n".join(parts)
+
+
+def _outlet(nm, yd, z0):
+    """Native outlet on the walkway (-X) face, centered on the 1,000mm face: the D-shaped recess
+    (flat bottom, round top) marked on the bottle face, and the DN50 fitting set back in it."""
+    import math
+    r = IBC_OUTLET_RECESS_W / 2
+    yc, zb = yd + IBC_D / 2, z0 + IBC_OUTLET_RECESS_Z0
+    zc = zb + IBC_OUTLET_RECESS_H - r
+    pts = [(yc - r, zb), (yc + r, zb)] + [(yc + r * math.cos(math.radians(a)), zc + r * math.sin(math.radians(a)))
+                                          for a in range(0, 181, 10)]
+    bottle_x = IBC_COL_X + IBC_BOTTLE_INSET_X
+    fit_x0 = OUTLET_FACE_X
+    return "\n".join([
+        draw.ruby_prism(f"{nm} outlet recess (D)", pts, bottle_x - 2, 2, color="#3A3A3A", axis="x"),
+        draw.ruby_cylinder(f"{nm} outlet fitting DN50", fit_x0, yc, z0 + IBC_VALVE_Z,
+                           IBC_OUTLET_FIT_D / 2, bottle_x + IBC_OUTLET_RECESS_DEPTH - fit_x0,
+                           color=draw.C_STEEL, axis="x")])
 
 
 def generate_ruby():
@@ -336,9 +449,9 @@ if __name__ == "__main__":
         print(f"  {out} saved ({len(ruby)} bytes)")
 
     if args.send:
-        from sketchup_client import send_ruby, SketchupError
+        from sketchup_client import send_model, SketchupError
         try:
-            print(f"  SketchUp: {send_ruby(ruby)}")
+            print(f"  SketchUp: {send_model(ruby)}")
         except SketchupError as e:
             print(f"  error: {e}", file=sys.stderr)
             sys.exit(1)

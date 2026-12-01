@@ -536,27 +536,35 @@ clamp_spacing_mm:
     - 'clamps?\s+at\s+(\d+)\s?mm'
     - '(\d+)\s?mm\s+(?:centers|centres|spacing)\s*\(\d+\s+clamps'
 
-# Chromium waste classification (wash-water-classification.md)
+# Sensitizer volume + Alternative Process chromium classification (alternative-process.md)
 sensitizer_l_per_print:
   constant: SENSITIZER_L_PER_PRINT
   unit: L
-  owner: wash-water-classification.md
+  owner: operating-manual.md
 dichromate_g_lo:
   constant: DICHROMATE_G_LO
   unit: g
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 dichromate_g_hi:
   constant: DICHROMATE_G_HI
   unit: g
-  owner: wash-water-classification.md
+  owner: alternative-process.md
+dichromate_stock_ml_lo:
+  constant: DICHROMATE_STOCK_ML_LO
+  unit: ml
+  owner: alternative-process.md
+dichromate_stock_ml_hi:
+  constant: DICHROMATE_STOCK_ML_HI
+  unit: ml
+  owner: alternative-process.md
 cr_g_lo:
   constant: CR_G_LO
   unit: g
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 cr_g_hi:
   constant: CR_G_HI
   unit: g
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 recovered_per_print_l:
   constant: RECOVERED_PER_PRINT_L
   unit: L
@@ -564,59 +572,59 @@ recovered_per_print_l:
 cr_waste_mg_l_lo:
   constant: CR_WASTE_MG_L_LO
   unit: mg/L
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 cr_waste_mg_l_hi:
   constant: CR_WASTE_MG_L_HI
   unit: mg/L
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 cr_limit_x_lo:
   constant: CR_LIMIT_X_LO
   unit: x
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 cr_limit_x_hi:
   constant: CR_LIMIT_X_HI
   unit: x
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 cr_washout_breakeven_pct:
   constant: CR_WASHOUT_BREAKEVEN_PCT
   unit: '%'
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 first_print_recovered_l:
   constant: FIRST_PRINT_RECOVERED_L
   unit: L
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 cr_first_print_mg_l:
   constant: CR_FIRST_PRINT_MG_L
   unit: mg/L
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 prints_sqg_month:
   constant: PRINTS_SQG_MONTH
   unit: prints
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 prints_lqg_month:
   constant: PRINTS_LQG_MONTH
   unit: prints
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 wash1_to_waste_l:
   constant: WASH1_TO_WASTE_L
   unit: L
-  owner: water-system-report.md
+  owner: alternative-process.md
 waste_fill_cr_l:
   constant: WASTE_FILL_CR_L
   unit: L
-  owner: water-system-report.md
+  owner: alternative-process.md
 brown_fill_cr_l:
   constant: BROWN_FILL_CR_L
   unit: L
-  owner: water-system-report.md
+  owner: alternative-process.md
 prints_sqg_month_w1:
   constant: PRINTS_SQG_MONTH_W1
   unit: prints
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 prints_lqg_month_w1:
   constant: PRINTS_LQG_MONTH_W1
   unit: prints
-  owner: wash-water-classification.md
+  owner: alternative-process.md
 sensitizer_part_l:
   constant: SENSITIZER_PART_L
   unit: L
@@ -628,19 +636,19 @@ wash_l_per_m2:
 brown_in_l_per_print:
   constant: BROWN_IN_L_PER_PRINT
   unit: L
-  owner: sensitizer-trials.md
+  owner: alternative-process.md
 brown_cr_max_g:
   constant: BROWN_CR_MAX_G
   unit: g
-  owner: sensitizer-trials.md
+  owner: alternative-process.md
 brown_cr_max_pct_lo:
   constant: BROWN_CR_MAX_PCT_LO
   unit: '%'
-  owner: sensitizer-trials.md
+  owner: alternative-process.md
 brown_cr_max_pct_hi:
   constant: BROWN_CR_MAX_PCT_HI
   unit: '%'
-  owner: sensitizer-trials.md
+  owner: alternative-process.md
 
 # Light-trap drum — derived from LT_DRUM_OR (running gap LT_RUN_GAP); injection-only.
 lt_drum_od_mm:

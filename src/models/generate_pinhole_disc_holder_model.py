@@ -216,12 +216,12 @@ def retainer_dc():
 def labels_ruby():
     def lab(text, pt, vec):
         p = f'[{mm(pt[0])},{mm(pt[1])},{mm(pt[2])}]'
-        v = f'[{mm(vec[0])},{mm(vec[1])},{mm(vec[2])}]'
+        v = f'[{draw.leader_vec(*vec)}]'
         return f'  t = entities.add_text("{text}", {p}, {v}); t.layer = model.layers["Labels"]'
     rows = [
         ("ICP-01 FRONT PLATE (Ø180)", (PDH_PLATE_OD / 2 - 15, PLATE_Y0, 0), (55, -20, 40)),
         ("ICP-03 RETAINING RING\n+ 4 thumb screws", (PDH_RING_OD / 2, PLATE_Y1 + PDH_RING_T, 0), (60, 30, 40)),
-        ("ICP-02 DISC — pinhole / lens\n(quick-change)", (0, PLATE_Y1 + PDH_RING_T, PDH_RING_ID / 2 - 4), (0, 45, 70)),
+        ("ICP-02 DISC — pinhole / lens\n(quick-change)", (0, DISC_Y0 + DISC_T, PDH_RING_ID / 2 - 4), (0, 45, 70)),   # disc front face, seen through the ring
         ("Ø72 LIGHT APERTURE", (0, PLATE_Y0, -PDH_APERTURE / 2), (-70, -20, -50)),
         ("O-RING 170 × 2.5 NBR\n(seals the plate to the wall adapter)", (0, PLATE_Y0, -PDH_SEAL_D / 2), (-60, -30, -60)),
     ]
@@ -319,9 +319,9 @@ if __name__ == "__main__":
             f.write(ruby)
         print(f"  {out} saved ({len(ruby)} bytes)")
     if args.send:
-        from sketchup_client import send_ruby, SketchupError
+        from sketchup_client import send_model, SketchupError
         try:
-            print(f"  SketchUp: {send_ruby(ruby)}")
+            print(f"  SketchUp: {send_model(ruby)}")
         except SketchupError as e:
             print(f"  error: {e}", file=sys.stderr)
             sys.exit(1)

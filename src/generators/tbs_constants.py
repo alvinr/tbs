@@ -246,6 +246,7 @@ CORNER_PLATE_CUT = 152.4   # L-gusset overall span along each frame member (mm) 
 CORNER_PLATE_T   = 6.35    # plate thickness (mm) = 1/4"
 CORNER_PLATE_HOLE_EDGE = 25.4  # J5 bolt edge distance from the arm edge (mm, 1") — >2xM6 dia
 CORNER_PLATE_HOLE_SP   = 38     # J5 bolt pair spacing along each arm (mm)
+CORNER_PLATE_HOLE_P0   = 96     # J5 first bolt of each pair, from the frame corner along its arm (mm); 2nd at +HOLE_SP
 
 # ── Pinhole disc holder (front board) — replaces the retired tilt-swing mechanism ─────────────
 # The interchangeable Ø80 carrier is clamped against a neoprene light-seal washer by a circular
@@ -861,7 +862,7 @@ PULL_CORD_BOTTOM_Z = SHELF_H + 105   # 1180 — pull-cord bottom Z (clears the s
 # ── Chemistry prep tap (pinhole wall, tees off blue supply line) ─────────────
 TAP_X          = 1130    # tap X (mm) — relocated LEFT of the shelf (battery bank is to the right) [rev13; was 3729]
 TAP_Z          = 1150    # spout outlet height AFF (mm) — ~75mm above the shelf; the riser tops at SHELF_STOW_TOP_Z
-TAP_PIPE_OD    = 25      # branch pipe OD (mm) — 3/4" PVC Sch-40
+TAP_PIPE_OD    = 26.7    # branch pipe OD (mm) — 3/4" PVC Sch-40 (Charlotte / ASTM D1785)
 TAP_WALL_T     = 3       # branch pipe wall thickness (mm) — reserved (spec; not yet drawn)
 
 
@@ -913,53 +914,146 @@ PWP_ACC2_X        = (PWP_PANEL_X0 + PWP_PANEL_X1) // 2 + 180   # 3857 — ACC-02
 PWP_ACC2_Z0       = 920                           # ACC-02 base Z (was the old panel bottom; the panel now extends below it)
 
 # Pump manifold pipe (1/2" PVC Sch-40)
-PUMP_PIPE_OD   = 21      # 1/2" nominal HDPE OD (mm)
+# Sch40 PVC pipe OD by nominal size (Charlotte pressure dimensional catalog, eng-specs/charlotte-specs.pdf; ASTM D1785).
+# Every pipe is drawn at its true OD (skill_plumbing_drawing rule 9).
+PVC40_OD = {"1/2": 21.3, "3/4": 26.7, "1": 33.4}
+PUMP_PIPE_OD   = PVC40_OD["1/2"]   # 1/2in water line OD (Sch40 PVC; the 1/2in IPS HDPE trunk shares it)
 PUMP_PIPE_WALL = 3       # pipe wall thickness (mm)
 
 # ���─ Right end zone — 4 IBCs in 2×2 stack (rev 5) ────────────────────────────
-# Right-justified to far end wall: X=4674–5893mm.
+# Flush to the sealed end wall: X=4693–5893mm (Basco reference tote, 2026-11-26).
 # Layout (view from pinhole wall):
 #   TOP    Blue #1 (near)     Blue #2 (far)    ← gravity feeds spray bar
 #   BOTTOM Brown   (near)     Waste   (far)    ← receives water by gravity
 # Weight migrates top→bottom during session (stability improves).
-IBC_COL_X   = ZONE_R_START + 25   # = 4674mm  [right-justified to end wall]
-IBC_W       = 1219   # IBC overall width  (mm) — US 48" pallet format, includes cage
-IBC_D       = 1016   # IBC overall depth  (mm) — US 40" pallet format, includes cage
+IBC_W       = 1200   # IBC overall length along X (mm) — Basco 275-gal tote 47.24in (= Schütz MX 1000), includes cage
+IBC_D       = 1000   # IBC overall depth along Yd (mm) — Basco 39.37in, includes cage
+IBC_COL_X   = C_LEN - IBC_W   # = 4693mm — flush to the sealed end wall
 IBC_H_600   = 1010   # 640L IBC overall height (mm) — includes pallet base + cage + bottle
 IBC_H_STK   = 2020   # 2× stacked height (mm)
 STRAP_ASSY_WLL_LB = 3333                                   # 2" ratchet-strap assembly working load limit (lb) — strap-limited (the 6,600 lb ring is not the governing limit)
 STRAP_ASSY_WLL_KG = round(STRAP_ASSY_WLL_LB * 0.45359237)  # = 1512 kg
 # ibc-reconfig-v2 (2026-06): all four positions standardize on the 275-gal (≈1000 L)
-# caged composite — the only food-grade, 48×40-footprint tote our supplier (Container
-# Exchanger) stocks; a compatible 600 L tote does NOT exist, so "600 L"/"1000 L" are
-# FILL LEVELS, not tote sizes. Caged-composite 275-gal = 48×40×46" = 1219×1016×1168 mm
-# (NOT the taller 53.75-56" square-stackable poly line). The totes' own cage frames
-# DIRECT-STACK cage-on-cage to 2336 mm → only ~52 mm headroom under the 2388 mm ceiling
+# caged composite; a compatible 600 L tote does NOT exist, so "600 L"/"1000 L" are
+# FILL LEVELS, not tote sizes. Reference tote (2026-11-26): Basco 275-gal UN-rated, 47.24×39.37×45.67in =
+# 1200×1000×1160 mm (same envelope as the Schütz MX 1000; was the US 48×40×46in = 1219×1016×1168).
+# The totes' own cage frames DIRECT-STACK cage-on-cage to 2320 mm → ~68 mm headroom under the 2388 mm ceiling
 # (so the support frame is RESTRAINT-ONLY — no load-bearing deck between tiers).
 # Layout is UNCHANGED from main: two Blue on top, Brown + Waste on the bottom.
-IBC_H_1000  = 1168   # 275-gal (≈1000 L) caged composite overall height (mm) = 46"
-IBC_H_STK_1000 = 2 * IBC_H_1000   # 2336 mm 2× stacked
-IBC_CEILING_CLEARANCE_MM = C_HGT - IBC_H_STK_1000   # = 52mm — direct-stack ceiling headroom (was restated raw in ~5 docs) (injected via facts.yml ibc_ceiling_clearance_mm)
+IBC_H_1000  = 1160   # 275-gal (≈1000 L) caged tote overall height (mm) — Basco 45.67in (Schütz MX 1000: 1160)
+IBC_H_STK_1000 = 2 * IBC_H_1000   # 2320 mm 2× stacked
+IBC_CEILING_CLEARANCE_MM = C_HGT - IBC_H_STK_1000   # = 68mm — direct-stack ceiling headroom (was restated raw in ~5 docs) (injected via facts.yml ibc_ceiling_clearance_mm)
 
-# IBC cage/pallet anatomy (US 48"×40" composite tote)
+# IBC cage/pallet anatomy (Basco 275-gal reference tote; sub-dimensions PLACEHOLDERS until a purchased tote is measured)
 # Three parts: steel/plastic pallet base, HDPE blow-molded bottle, galvanized wire cage.
-IBC_PALLET_H    = 168    # pallet base height including feet/runners (mm)
+IBC_PALLET_H    = 150    # pallet base height including feet/runners (mm) — PLACEHOLDER, worst case (Basco doesn't state it)
 IBC_CAGE_TUBE_D = 25     # cage corner upright tube OD (mm)
 IBC_CAGE_RAIL_W = 25     # cage top rail tube OD (mm)
 IBC_CAGE_INSET  = 15     # cage tube center inset from pallet edge (mm)
-IBC_BOTTLE_INSET = 30    # bottle wall inset from pallet edge (mm)
-IBC_VALVE_Z     = 185    # DN50 butterfly valve CL above IBC base (mm)
+IBC_BOTTLE_L    = 1162   # inner bottle length along X (mm) — Basco replacement bottle 45.75in
+IBC_BOTTLE_W    = 965    # inner bottle width along Yd (mm) — Basco 38in
+IBC_BOTTLE_INSET_X = (IBC_W - IBC_BOTTLE_L) / 2   # 19 — bottle wall inset from the pallet edge along X (mm)
+IBC_BOTTLE_INSET_Y = (IBC_D - IBC_BOTTLE_W) / 2   # 17.5 — along Yd (mm)
+IBC_VALVE_Z     = 140    # DN50 outlet valve CL above the floor (mm) — Schütz MX 1000, both pallet types (confirmed 2026-11-25)
+IBC_OUTLET_RECESS_W = 240  # D-shaped outlet recess in the walkway (-X) face: width (mm) — PLACEHOLDER, pending a Schütz MX 1000 drawing
+IBC_OUTLET_RECESS_Z0 = 50  # recess flat bottom above the tote base (mm) — PLACEHOLDER
+IBC_OUTLET_RECESS_H = 250  # recess height, flat bottom to the top of the round (mm) — PLACEHOLDER
+IBC_OUTLET_FIT_D   = 90    # DN50 outlet valve/fitting body Ø (mm) — PLACEHOLDER
+IBC_OUTLET_RECESS_DEPTH = 60  # recess depth into the bottle (mm) — PLACEHOLDER; the fitting stays inside the cage/pallet face
+IBC_OUTLET_ADAPTER_L     = 51  # Uline H-12034 outlet adapter overall length (mm) — ~2in, estimated (Uline lists no dims)
+IBC_OUTLET_ADAPTER_NUT_D = 75  # its 2in coarse-thread female coupling Ø (mm) — estimated
+IBC_OUTLET_ADAPTER_NUT_L = 25  # coupling length along the outlet axis (mm) — estimated
+IBC_OUTLET_ADAPTER_GHT_D = 27  # 3/4in male garden-hose thread OD (mm) — GHT 1.0625in major Ø
+# Top cap — Cary 26WA34 6in fill cap with two 2in NPT ports (6in dia × 2in high per Cary). The cap sits ON the bottle's
+# top surface, below the cage top rail (product photo, 2026-11-26). Position and the bottle-top height are PLACEHOLDERS
+# until a tote is measured: cap centered on the tote top; bottle top = cage top − rail − cap − a small gap.
+IBC_CAP_D        = 152   # cap OD (mm) — 6in
+IBC_CAP_H        = 51    # cap height (mm) — 2in
+IBC_CAP_RAIL_GAP = 4     # cap top → underside of the cage top rail (mm) — PLACEHOLDER
+IBC_BOTTLE_TOP_Z = IBC_H_1000 - IBC_CAGE_RAIL_W - IBC_CAP_H - IBC_CAP_RAIL_GAP   # 1080 — bottle top surface above the tote base (mm)
+IBC_CAP_TOP_Z    = IBC_BOTTLE_TOP_Z + IBC_CAP_H   # 1131 — cap top above the tote base (mm)
+IBC_CAP_PORT_D   = 60    # 2in NPT port plug head OD (mm) — PLACEHOLDER
+IBC_CAP_PORT_OFF = 38    # each port's offset from the cap center, along Yd (mm) — PLACEHOLDER
+IBC_CAP_VENT_H   = 14    # manual-vent plug (Cary 26WA41) head height above the cap (mm) — PLACEHOLDER
+IBC_DOSE_HOLE_D = 12.7  # 1/2in drilled citric-acid dosing hole in the IBC-3 bottle top (mm) — imperial drill; a 9277K33 rubber stopper closes it
+IBC_DOSE_PLUG_D_TOP = 16.7  # 9277K33 tapered plug, large end Ø0.656in (McMaster drawing; small end Ø0.5in = the hole)
+IBC_DOSE_PLUG_L     = 25.4  # 9277K33 plug length 1.000in — seated small end in the hole, it stands proud of the bottle top
+# SMC PVC250-8F8F-B — 1/2in PVC two-way ball valve, FNPT x FNPT (eng-specs/PVC250-8F8F-B.pdf, inches -> mm). BV-01..BV-07.
+# Held by the riser P-clips either side (no panel bracket). Labeled: length 2.63; center block (with the body's assembly
+# lugs) 1.63 wide x 1.65 tall, 0.88 of it above the centerline, 0.88 long; handle reach 2.62 from the stem axis, handle
+# top 1.39 above the centerline. Scaled from the 0.70-scale drawing (not dimensioned): hub Ø, handle section.
+BV_SMC250 = {"L": 66.7, "D_BODY": 34.0, "BLK_L": 22.4, "BLK_W": 41.4, "BLK_UP": 22.4, "BLK_DN": 19.6,
+             "H_TOP": 35.3, "REACH": 66.6, "HT": 6.4, "HW": 12.7}
+# SMC Series 639 — 1/2in panel-mount 3-way ball valve, FNPT x3 (eng-specs/PVC639-8F8F8F-B_RED_HDL.pdf). 3W-DV-01,
+# 3W-DV-02, BV-05. Labeled: side port to side port 3.31, inlet end to the stem axis 1.97, handle reach 2.06 from the
+# stem axis, handle top 1.51 above the centerline. Scaled from the 0.484-scale drawing: hub Ø, body block, handle section.
+DV_SMC639 = {"RUN_L": 84.0, "BR_L": 50.0, "HUB_D": 32.6, "BODY": 42.0, "H_TOP": 38.5, "REACH": 52.3, "HT": 8.5, "HW": 12.0}
+# SMC Series 685 — 1/2in poppet check valve, FNPT x FNPT (eng-specs/PVDFCHK685-8F8F-B_0_33LB.pdf). CV-2, CV-3.
+# Labeled: length 2.52, body Ø1.44, 1.12 hex ends (across flats; drawn as round across corners), body 0.84 long
+# starting 0.99 from the inlet end.
+CV_SMC685 = {"L": 64.0, "D": 36.6, "D_HEX": 32.8, "BODY_L": 21.3, "BODY_OFF": 25.1}
+# Sch40 socket depth (min), Charlotte tapered-socket table (ASTM D2466).
+PVC40_SOCK = {"1/2": 17.5, "3/4": 18.3, "1": 22.2}
+# 1in Sch40 S x S x S tee (Charlotte 401-010): L 3-1/8in overall (run half 39.7), H 1-9/16in center to branch end.
+TEE40_1IN = {"HALF": 39.7, "H": 39.7}
+# 1/2in Sch40 S x S x S tee (Charlotte 401-005): L 2-1/2in overall (run half 31.75), H 1-1/4in center to branch end.
+TEE40_HALF = {"HALF": 31.75, "H": 31.75}
+# Sch40 90° socket elbow, intersection of center lines to socket bottom (Charlotte G: 1/2in 406-005 1/2in, 1in 406-010 11/16in).
+PVC40_EL90_G = {"1/2": 12.7, "1": 17.5}
+# ... and center to hub end (Charlotte H: 1/2in 406-005 1-1/4in, 1in 406-010 1-19/32in): sets how close a fitting can sit to it.
+PVC40_EL90_H = {"1/2": 31.8, "1": 40.5}
+# McMaster vibration-damping loop clamps, 304 SS + EPDM cushion (eng-specs/3225T27, 3225T34, 3225T251 ...pdf). Labeled:
+# ID, loop outside height H (the loop wall = (H - ID) / 2), overall length L, band width W, band thickness T, mounting hole
+# Ø and its distance from the loop center. 3225T27 = 1/2in pipe, 3225T251 = 3/4in pipe, 3225T34 = 1in pipe + the 1in hose.
+LC_3225T27 = {"ID": 22.2, "H": 28.9, "L": 43.1, "W": 12.7, "T": 0.8, "HOLE": 6.8, "HOLE_C": 22.2}
+# McMaster 90295A218 nylon flat washer for 1/4in screw: ID 0.281in, OD 0.375in, 0.051-0.080in thick (25-pack).
+# Spaces a loop-clamp tab off its backing where the gap is too thin for a ply block (1 or 2 per clip).
+WASHER_90295A218 = {"ID": 7.14, "OD": 9.53, "T_MIN": 1.30, "T_MAX": 2.03}
+LC_3225T251 = {"ID": 28.6, "H": 36.2, "L": 53.0, "W": 15.9, "T": 1.3, "HOLE": 10.3, "HOLE_C": 28.6}
+LC_3225T34 = {"ID": 31.75, "H": 38.9, "L": 54.4, "W": 12.7, "T": 1.0, "HOLE": 6.7, "HOLE_C": 28.6}
+# HYDROMAXX 6213100025 1in clear reinforced PVC suction hose (Home Depot spec): ID 1in, OD 1.29in. Tray sump -> P-04 and
+# the IBC flex jumpers.
+HOSE_HYDROMAXX_OD = 32.8
+# McMaster 4880K61 — 1/2in Sch40 PVC straight adapter, cement socket female x NPT male (eng-specs/4880K61...pdf). 3W-DV-01
+# ports. Labeled: 1.573in long, socket OD 1.08in, socket depth 0.77in, hex 1.111in. Scaled: socket body 0.655in, hex 0.26in.
+MA_4880K61 = {"L": 40.0, "SOCK_L": 16.6, "D_SOCK": 27.4, "HEX_T": 6.6, "D_HEX": 28.2, "D_THR": 21.3, "SOCK_DEPTH": 19.6,
+              "THR_ENG": 13.6}
+# McMaster 4880K81 — 1/2in Sch40 PVC straight adapter, cement socket female x NPT female (eng-specs/4880K81...pdf). SV-02
+# each side. Labeled: 1.534in long, OD 1.094in, NPT end 0.750in deep; the socket takes the rest (SOCK_DEPTH = L - THR_L).
+# THR_ENG = 1/2in NPT hand-tight + wrench make-up (ASME B1.20.1).
+FA_4880K81 = {"L": 39.0, "D": 27.8, "THR_L": 19.05, "SOCK_DEPTH": 19.9, "THR_ENG": 13.6}
+# McMaster 9173K31 — 1/4in Sch80 dark-gray PVC pipe adapter, NPT male x plain end, 2in long (eng-specs/9173K31...pdf).
+# Sample spout in each 3525N13 sampling outlet. Labeled: OD 0.540in, 0.40in thread engagement.
+NIP_9173K31 = {"L": 50.8, "D": 13.7, "THR_ENG": 10.2}
+# McMaster 3525N13 — 1/2in PVC in-line sampling valve, MNPT x MNPT run, 1/4in FNPT sampling outlet (eng-specs/3525N13...pdf).
+# SV-01, SV-02. Labeled: run end to end 2.5, handle top 1.02 above the centerline, outlet face to the far side of the body
+# 2.17. Scaled from the drawing: body block, outlet boss Ø, handle section and length.
+SV_3525N13 = {"L": 63.5, "D_THR": 21.3, "BODY_W": 28.3, "BODY_H": 25.4, "BACK": 12.7, "OUT_FACE": 42.4, "D_OUT": 25.4,
+              "H_TOP": 25.9, "HT": 6.8, "HL": 31.8, "HW": 14.7}
+# Grainger 367G78 (Banjo UV100FP) — 1in PP three-piece union ball valve, FNPT x FNPT union (eng-specs/grainger-367G78.pdf).
+# BV-12..BV-17. Labeled: length 3.493, union nut Ø2-19/32, body Ø1-23/32, handle reach 2, handle top 2.602 above the
+# centerline. NUT_L scaled from the 0.35-scale drawing.
+BV_367G78 = {"L": 88.7, "D_NUT": 65.9, "D_BODY": 43.7, "NUT_L": 28.0, "H_TOP": 66.1, "REACH": 50.8}
+IBC_BREATHER_HOLE_D = 63.5  # 2-1/2in hole-saw cut in each bottle top for the Cary 26WA46 2in NPS breather (2.375in thread major Ø), locknut inside (mm)
+IBC_BREATHER_OFF = 140   # breather hole center from the cap center, toward the outer wall (mm) — clear of the outer-port line and the cap
+# Stacked clearance: a lower tote's cap top → the upper tote's pallet underside. PLACEHOLDER 50mm (≈2in, the figure IBC
+# double-stack kit vendors require on steel pallets, e.g. willsgarden.com) until a stack is measured. The pallet is drawn as a
+# perimeter runner frame (bearing on the lower cage rail) under a solid deck whose underside sets this gap.
+IBC_STACK_CAP_CLEAR = 50
+IBC_PALLET_DECK_OFF = IBC_CAP_TOP_Z + IBC_STACK_CAP_CLEAR - IBC_H_1000   # 21 — deck underside above the pallet base (mm)
+IBC_PALLET_RUNNER_W = 50   # pallet perimeter runner width (mm) — PLACEHOLDER
+assert 0 < IBC_PALLET_DECK_OFF < IBC_PALLET_H
 
-# Near column (Yd=30–1046mm): Blue #1 on top, Brown on bottom
-BLUE_IBC_Y  = 30     # near column Yd start (mm) — pushed to near wall, 30mm clearance
+# Near column (Yd=46–1046mm): Blue #1 on top, Brown on bottom
+BLUE_IBC_Y  = CORRIDOR_YD_NEAR - IBC_D   # 46 — near column Yd start (mm); the 270mm corridor holds, both columns slide inward
 BROWN_IBC_Y = BLUE_IBC_Y   # Brown is directly below Blue #1 (same Y column)
 
-# Far column (Yd=1316–2332mm): Blue #2 on top, Waste on bottom
-IBC_FAR_Y   = 1316   # far column Yd start (mm) — pushed to far wall, 30mm clearance
+# Far column (Yd=1316–2316mm): Blue #2 on top, Waste on bottom
+IBC_FAR_Y   = CORRIDOR_YD_FAR   # 1316 — far column Yd start (mm); 46mm clear of the far wall
 # Central plumbing corridor: Yd=1046–1316 (270mm wide)
 WASTE_IBC_Y = IBC_FAR_Y   # Waste is directly below Blue #2 (same Y column)
 
-# IBC right edge: IBC_COL_X + IBC_W = 4674 + 1219 = 5893mm = C_LEN ✓
+# IBC right edge: IBC_COL_X + IBC_W = 4693 + 1200 = 5893mm = C_LEN ✓
 # Stack height (v2 1000L direct-stack): 2 × 1168 = 2336mm  (ceiling 2388mm → 52mm headroom ✓)
 # (legacy "600L" stack was 2 × 1010 = 2020mm — see IBC_H_600 / IBC_H_STK below)
 
@@ -979,8 +1073,12 @@ IBC_FRONT_BAR_W    = 50    # bar width, vertical (mm)
 IBC_FRONT_BAR_T    = 3     # bar wall thickness (mm)
 IBC_FRONT_BAR_N_PER_TIER = 2   # bars per tote face (upper + lower) — R5
 # Floor feet — one under each of the 4 corridor uprights
-IBC_FOOT_PLATE     = 150   # square floor flange plate side (mm)
-IBC_FOOT_PLATE_T   = 12    # flange plate thickness (mm)
+IBC_FOOT_PLATE     = 150   # foot plate length along X (mm)
+IBC_FOOT_PLATE_T   = 12    # foot plate thickness (mm)
+IBC_FOOT_TAB       = 50    # foot plate's CORRIDOR-side tab past the upright's inboard face (mm) — the plate runs
+                           # from the upright's outer (tote-side) face inboard only, so nothing reaches under a
+                           # bottom-tote pallet; the bolt row sits mid-tab (25mm edge distance)
+IBC_FOOT_PLATE_D   = IBC_FRAME_RHS + IBC_FOOT_TAB   # 100.8 — foot plate depth along Yd (upright + tab)
 FLOOR_PLATE_T      = 8     # floor-anchor sub-plate (strongback) thickness (mm) — the shared steel plate the
                            # feet/legs bolt to and that self-taps into the cross-members (container floor
                            # members aren't standardized; ISO 1496-1). The feet sit ON this plate, so the
@@ -988,13 +1086,12 @@ FLOOR_PLATE_T      = 8     # floor-anchor sub-plate (strongback) thickness (mm) 
                            # amount — the frame TOP (TOP_Z, tote-stack-derived) and everything above are
                            # unchanged. Shared IBC + walkway. See ibc-stacking §3.4a / walkway §5.1a.
 IBC_FOOT_BOLT_D    = 12    # M12 floor anchor bolt
-IBC_FOOT_BOLT_PCD  = 100   # bolt square pitch on flange (mm) — ±50mm from CL
-IBC_FOOT_BOLT_N    = 4     # anchor bolts per foot
+IBC_FOOT_BOLT_PCD  = 100   # X pitch of the foot's bolt pair (mm) — ±50mm from the plate CL, in the tab
+IBC_FOOT_BOLT_N    = 2     # foot→sub-plate bolts per foot (one row, in the corridor-side tab)
 IBC_FRONT_RAIL_H   = 35    # FRONT bottom Yd-rail height (mm, < the full RHS 50.8) — stays LOW on the foot
                            # plates but trimmed so its top (12+35=47) clears the lowest corridor pipe (blue at Z50)
-IBC_FRONT_RAIL_W   = 20    # FRONT bottom Yd-rail WIDTH in X (mm, < the full RHS 50.8) — narrowed + centred on
-                           # the foot plates so it runs BETWEEN the two foot-bolt columns (bolts straddle it,
-                           # heads clear for install/torque — no access holes needed)
+IBC_FRONT_RAIL_W   = 20    # FRONT bottom Yd-rail WIDTH in X (mm, < the full RHS 50.8) — narrowed + flush with the
+                           # front uprights' +X face so it runs BETWEEN the front foot's two bolts (heads clear)
 # Film-plane CORNER SEAT — welded wall seat bracket that props each film-plane
 # platform-beam OUTER end at the side wall (renamed from IBC_WBKT_* 2026-08-15:
 # the name misread as the IBC wall hanger, but this is the film-plane corner seat;
@@ -1030,7 +1127,7 @@ PROC_TRAY_PITCH = 10             # fall over tray depth for drainage (mm), 1:200
 # The two FRONT corridor floor feet (under the film-plane-side uprights, FRONT_X) sit at the tray's
 # right edge; the standard 150×150 plate + inboard anchors reach UNDER the basin (X4604) and foul it.
 # Shift ONLY the front feet OUTBOARD so the plate + anchors clear the tray rim by IBC_FOOT_TRAY_GAP —
-# the 150×150×12 plate + 4×M12@PCD100 spec is UNCHANGED (validated), only the X station moves. Derived
+# the plate + bolt spec is unchanged, only the X station moves. Derived
 # from PROC_TRAY_X_R so a tray-edge change carries the feet with it (can't drift back into the basin).
 IBC_FOOT_TRAY_GAP    = 5    # front foot plate inboard edge → tray rim clearance (mm)
 _IBC_FRONT_FOOT_X0_STD = (IBC_COL_X - 20 + IBC_FRAME_RHS / 2) - IBC_FOOT_PLATE / 2   # 4604.4 — std inboard edge (centered on FRONT_X upright)
@@ -1167,19 +1264,23 @@ RECOVERED_L           = PRINTS_PER_RESUPPLY * RECOVERED_PER_PRINT_L    # = 1245 
 COLLECTION_FILL_L     = RECOVERED_L // 2                              # = 622 L per collection tote (injected via facts.yml collection_fill_l)
 LOST_L                = PRINTS_PER_RESUPPLY * LOSS_PER_PRINT_L         # = 465 L lost over a run (injected via facts.yml lost_l)
 
-# Chromium in the wash water — waste classification basis (water-system-report §2.1).
-# Ware New Cyanotype dichromate is dosed as % w/v of the working sensitizer; the working volume is
-# the sourced muslin coverage (240 ml/m²/print, two coats) over the active plane. The classification
-# is run at the LOW dose (least chromium); evaporation, which would concentrate it, is not credited.
+# Sensitizer volume per print, and — for the Alternative Process ONLY (alternative-process.md; the
+# design itself uses no dichromate) — the chromium it would put in the wash water. Ware dichromate is
+# dosed as % w/v of the working sensitizer; the working volume is the sourced muslin coverage
+# (240 ml/m²/print, two coats) over the active plane. The classification is run at the LOW dose
+# (least chromium); evaporation, which would concentrate it, is not credited.
 SENSITIZER_ML_PER_M2     = 240                                           # two wet-on-wet coats (sensitizer-trials T1)
 SENSITIZER_ML_PER_M2_COAT_LO = 100                                       # plausible muslin coverage range per coat until T1
 SENSITIZER_ML_PER_M2_COAT_HI = 180                                       #   measures it (sensitizer-trials; 120 is the sourced estimate)
 SENSITIZER_L_PER_PRINT   = round(IMAGE_AREA_M2 * SENSITIZER_ML_PER_M2 / 1000, 1)   # = 2.2 L
 SENSITIZER_PART_L        = round(SENSITIZER_L_PER_PRINT / 2, 2)                    # = 1.1 L each of Part A / Part B (mixed 1:1)
 DICHROMATE_PCT_LO        = 0.1                                           # Ware baseline (0.1 g / 100 ml)
-DICHROMATE_PCT_HI        = 0.4                                           # trial T3 upper
+DICHROMATE_PCT_HI        = 0.4                                           # Alternative Process trial A1 upper
 DICHROMATE_G_LO          = round(SENSITIZER_L_PER_PRINT * 10 * DICHROMATE_PCT_LO, 1)  # = 2.2 g/print
 DICHROMATE_G_HI          = round(SENSITIZER_L_PER_PRINT * 10 * DICHROMATE_PCT_HI, 1)  # = 8.8 g/print
+DICHROMATE_STOCK_PCT     = 20                                            # Ware's 20% w/v stock solution (avoids weighing powder per print)
+DICHROMATE_STOCK_ML_LO   = round(DICHROMATE_G_LO * 100 / DICHROMATE_STOCK_PCT)       # = 11 ml stock/print
+DICHROMATE_STOCK_ML_HI   = round(DICHROMATE_G_HI * 100 / DICHROMATE_STOCK_PCT)       # = 44 ml stock/print
 CR_FRAC_DICHROMATE       = 2 * 51.996 / 252.07                           # Cr share of (NH4)2Cr2O7 by mass = 0.413
 CR_G_LO                  = round(DICHROMATE_G_LO * CR_FRAC_DICHROMATE, 2)            # = 0.91 g Cr/print
 CR_G_HI                  = round(DICHROMATE_G_HI * CR_FRAC_DICHROMATE, 2)            # = 3.63 g Cr/print
@@ -1191,19 +1292,19 @@ CR_LIMIT_X_HI            = round(CR_WASTE_MG_L_HI / CR_TC_LIMIT_MG_L, 1)        
 CR_WASHOUT_BREAKEVEN_PCT = round(CR_TC_LIMIT_MG_L / CR_WASTE_MG_L_LO * 100)          # = 45 % washout reaches the limit
 BROWN_PH_LO              = 6      # DV-01 accept band, low — filtered water at or above returns to the Brown buffer
 BROWN_PH_HI              = 7.5    # DV-01 accept band, high — above it, filtered water goes to Waste; ferricyanide breaks down in alkaline water
-WASH_L_PER_M2            = round(TRAY_FLOOD_GAL * L_PER_GAL / IMAGE_AREA_M2, 1)        # = 6.2 L/m² per wash — bench-test bath scale (T6/T7)
+WASH_L_PER_M2            = round(TRAY_FLOOD_GAL * L_PER_GAL / IMAGE_AREA_M2, 1)        # = 6.2 L/m² per wash — bench-test bath scale (sensitizer-trials T5; Alternative Process A2)
 BROWN_IN_L_PER_PRINT     = round(2 * TRAY_FLOOD_GAL * L_PER_GAL - 2 * LOSS_PER_PRINT_L / WASHES_PER_PRINT)  # = 93 L washes 2–3 into Brown
 BROWN_CR_MAX_G           = round(CR_TC_LIMIT_MG_L * BROWN_IN_L_PER_PRINT / 1000, 2)   # = 0.47 g Cr/print washes 2–3 may carry
 BROWN_CR_MAX_PCT_LO      = round(BROWN_CR_MAX_G / CR_G_LO * 100)                       # = 52 % of the chromium at 0.1%
 BROWN_CR_MAX_PCT_HI      = round(BROWN_CR_MAX_G / CR_G_HI * 100)                       # = 13 % at 0.4%
 FIRST_PRINT_RECOVERED_L  = round(WASHES_PER_PRINT * TRAY_FLOOD_GAL * L_PER_GAL) - LOSS_PER_PRINT_L  # = 139 L (all-Blue first print)
 CR_FIRST_PRINT_MG_L      = round(CR_G_LO * 1000 / FIRST_PRINT_RECOVERED_L, 1)        # = 6.5 mg/L
-# With dichromate, DV-02 sends wash 1 straight to IBC-4; washes 2–3 go to Brown. The open-process
+# Alternative Process: DV-02 sends wash 1 straight to IBC-4; washes 2–3 go to Brown. The open-process
 # loss is shared evenly across the three washes.
 WASH1_TO_WASTE_L         = round(TRAY_FLOOD_GAL * L_PER_GAL - LOSS_PER_PRINT_L / WASHES_PER_PRINT)  # = 46 L/print
 WASTE_FILL_CR_L          = PRINTS_PER_RESUPPLY * WASH1_TO_WASTE_L                    # = 690 L IBC-4 over a run
 BROWN_FILL_CR_L          = RECOVERED_L - WASTE_FILL_CR_L                             # = 555 L IBC-3 over a run
-# RCRA generator category by prints processed in one calendar month (waste ≈ 1 kg/L; 40 CFR 262.13).
+# Alternative Process — RCRA generator category by prints processed in one calendar month (waste ≈ 1 kg/L; 40 CFR 262.13).
 # Both totes hazardous (Brown not yet measured) vs. IBC-4 alone (Brown measured below the limit).
 PRINTS_SQG_MONTH         = math.floor(100 / RECOVERED_PER_PRINT_L) + 1               # = 2  (>100 kg)
 PRINTS_LQG_MONTH         = math.ceil(1000 / RECOVERED_PER_PRINT_L)                   # = 13 (≥1,000 kg)
@@ -1379,10 +1480,10 @@ LEFT_SUBPLATE_YD0 = min(LEFT_WK_CANT_LEG_YDS) - LEFT_WK_CANT_FOOT[1] // 2 - 30  
 LEFT_SUBPLATE_YD1 = C_WID - FLOOR_SUBPLATE_WALL_GAP                                  # 2357
 # Pivot-post floor/roof mount plates: rectangular, since the post axis is only 75mm off the far wall
 # (a round plate would run into it) and the floor plate must stay off the tray (X ≤ PROC_TRAY_X_L).
-PIVOT_PLATE_W  = 200    # X (mm)
+PIVOT_PLATE_W  = 170    # X (mm) — 2026-11-24: 200→170 so the tray-side edge sits 20mm off the tray (was 5mm)
 PIVOT_PLATE_D  = 140    # Yd (mm) — wall-side edge at PIVOT_YD + 70 = 2357
 PIVOT_PLATE_T  = 20
-PIVOT_PLATE_BOLT_DX = 70   # 4× M12 at ±70 X / ±45 Yd (140×90 pattern; edge 30 / 25mm)
+PIVOT_PLATE_BOLT_DX = 60   # 4× M12 at ±60 X / ±45 Yd (120×90 pattern; edge 25 / 25mm); head clears the Ø89 post by ~5mm
 PIVOT_PLATE_BOLT_DY = 45
 PIVOT_BUSH_Z   = (220, 2050)   # bottom / top iglide journal-bushing Z (mm) — the hub's overturning couple
 assert PIVOT_YD + PIVOT_PLATE_D / 2 <= C_WID - FLOOR_SUBPLATE_WALL_GAP
@@ -1551,18 +1652,7 @@ SPRAY_BAR_SLIT_W     = 30          # walkway slit width for pole passage (mm)
 # External bulkhead ports — 3 ports (X1/X3/X4) stacked vertically on end wall centerline
 # X1 fill tees internally to BOTH Blue totes (parallel fill, no X2 port, no cross-connect)
 EXT_PANEL_YD = C_WID // 2   # = 1181mm — panel centered on container width
-EXT_FILL_1_H = 2250    # X1: Blue fill port height (mm) — feeds the Blue side-entry T near the top of both top-tier totes (~Z2150), gravity feed; gravity-linked across the corridor
-# Tote VENTS (2026-11-24) — one secondary side-entry per IBC, high on its WALKWAY (−X) face so it can be
-# reached from the right walkway: 3/4in bulkhead → ball valve (BV-08 IBC-1, BV-09 IBC-2, BV-10 IBC-3,
-# BV-11 IBC-4) → down-turned elbow with an insect screen. Air out while filling, air in while pumping
-# out; closed for transport. Next to the corridor, clear of the front retaining bars + their corridor-end
-# cleats (Z942–1001 / 1492–1551 / 1942–2001) and the corridor frame uprights (Yd1046–1097, 1265–1316).
-IBC_VENT_YD_NEAR = 930  # near-column (IBC-1 / IBC-3) vent Yd — beside the IBC corridor (tote edge Yd1046)
-IBC_VENT_YD_FAR  = 1432 # far-column (IBC-2 / IBC-4) vent Yd — beside the IBC corridor (tote edge Yd1316)
-IBC_VENT_Z_TOP = 2250   # top-tier (Blue) vent Z — above the top retaining bar and the 900 L fill line
-IBC_VENT_Z_BOT = 1100   # bottom-tier (Brown / Waste) vent Z — above the lower bar, under the bottle top (Z1148)
-IBC_VENT_OUT   = 110    # stub length out from the tote face toward the walkway (mm)
-IBC_VENT_DROP  = 70     # down-turned outlet length below the stub (mm)
+EXT_FILL_1_H = 2250    # X1: Blue fill port height (mm) — X1 camlock → CV-1 → IBC-2's top cap
 EXT_DRAIN_3_H = 1502   # X3: Brown drain port height (mm) — P-05 discharge level; the run goes straight out along the spine near face to the wall
 EXT_DRAIN_4_H = 1620   # X4: Waste drain port height (mm) — P-03 discharge drops to it at the end wall, on the spine far face
 # Legacy aliases for downstream code

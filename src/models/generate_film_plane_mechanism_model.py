@@ -49,7 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
-from tbs_constants import (C_WID, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL,
+from tbs_constants import (C_WID, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL,
                            UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN,
                            CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE)   # film-plane builders moved from overview (Phase 1)
 
@@ -162,7 +162,12 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty):
         "shaft_support": ("box", fcx - 11, uj_y1 - 8, fz - 11, 23, 18, 22, C_STEEL, None),
         "green":         ("box", gx0, mech_y0 + 2, gz0, bar_t, bar_w, XSLIDE_Z_BAR_LEN, C_TILT, None),
         "purple":        ("box", px0, mech_y0 + 2 + bar_w + 2, pz0, XSLIDE_X_BAR_LEN, bar_t, bar_w, C_SWING, None),
-        "frame_bolt":    ("cyl", fcx, ty - 6, fz, 3, 18, None, C_STEEL, "y"),
+        # J5: 4× M6 countersunk from the plate side through the angle's in-plane leg, 2 per arm (flush both faces)
+        "frame_bolts":   [("cyl", fcx + cin * u, ty - 3, fz + sz * v, 3, T + 3, None, C_STEEL, "y")
+                          for u, v in ((CORNER_PLATE_HOLE_P0, CORNER_PLATE_HOLE_EDGE),
+                                       (CORNER_PLATE_HOLE_P0 + CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_EDGE),
+                                       (CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_P0),
+                                       (CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_P0 + CORNER_PLATE_HOLE_SP))],
     }
 
 
@@ -313,7 +318,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     P.append(emit_slide(f"4040N12 304 shaft support (clamps input stub → X slide) {tag}", sp["shaft_support"]))
     P.append(emit_slide(f"Output stub 3/8 (U-joint → corner plate) {tag}", sp["output_stub"]))
     P.append(emit_slide(f"Corner plate 304 SS (U-joint mount — angle frame → U-joint) {tag}", sp["corner_plate"]))
-    P.append(emit_slide(f"Frame-corner bolt (angle frame → bracket) {tag}", sp["frame_bolt"]))
+    P.extend(emit_slide(f"Frame-corner bolt M6 J5 (angle frame → corner plate) {tag}", fb) for fb in sp["frame_bolts"])
     if keep != "all":
         # the transport lift-out = the REMOVABLE rail section + its welded bridge (both carry "REMOVABLE"
         # in the part NAME); everything else (stub, carriage/skate/U-joint, support brackets, gussets,
@@ -396,20 +401,23 @@ def labels():
     L = []
     def txt(s, x, y, z, vx, vy, vz):
         L.append(f'''
-tt = entities.add_text("{s}", Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)}), Geom::Vector3d.new({draw.mm(vx)}, {draw.mm(vy)}, {draw.mm(vz)}))
+tt = entities.add_text("{s}", Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)}), Geom::Vector3d.new({draw.leader_vec(vx, vy, vz)}))
 tt.layer = model.layers["Labels"] rescue nil''')
+
+    def txt_on(s, part, vx, vy, vz):
+        L.append("\n" + draw.ruby_part_label(part, s, vx, vy, vz))
     txt("PINHOLE (far wall) — the film plane faces it across the throw", PH_X, 0, PH_Z, 60, -50, 30)
-    txt(f"Film plane {FP_W_CORNER} x {PZ1 - PZ0} (edges seated in the carriers; bottom @Z{PZ0} above walkway, weight on the bottom rail; top = light guide only)", 2400, FP_Y, PH_Z, 60, 45, 20)
-    txt("TOP pair vs BOTTOM pair depth = TILT", X_L, FP_Y, CH, -60, -40, 30)
-    txt("LEFT pair vs RIGHT pair depth = SWING", X_R, FP_Y, PZ0, 60, 40, -20)
+    txt_on(f"Film plane {FP_W_CORNER} x {PZ1 - PZ0} (edges seated in the carriers; bottom @Z{PZ0} above walkway, weight on the bottom rail; top = light guide only)", "Film frame 2x2 6061 Al angle — top (in-plane leg / ACM seat)", 60, 45, 20)
+    txt_on("TOP pair vs BOTTOM pair depth = TILT", "Welded bridge (welded to REMOVABLE, bears on stub, ON TOP) TL", -60, -40, 30)
+    txt_on("LEFT pair vs RIGHT pair depth = SWING", "U-joint (Belden SSNBUJ750x3/8KB, setscrew) BR", 60, 40, -20)
     txt("UPPER rails (ceiling) — TOP corners hang (tension)", 2400, FP_Y - 350, CH, 45, -40, 12)
     txt("LOWER rails (floor) — BOTTOM corners bear (compression)", 2400, FP_Y - 350, 0, 45, -40, -12)
     # one corner (BL) annotated with the three slides + joint
-    txt("DEPTH slide (Y, GREY) — drives tilt + swing", X_L, FP_Y - 300, PZ0 - 40, -55, -40, -10)
-    txt("VERTICAL slide (Z, GREEN) — absorbs TILT", X_L - 30, FP_Y, PZ0 + 20, -60, -40, 10)
+    txt_on("DEPTH slide (Y, GREY) — drives tilt + swing", "U-rail STUB (fixed, parks corner) web BL", -55, -40, -10)
+    txt_on("VERTICAL slide (Z, GREEN) — absorbs TILT", "Vertical Z slide rail (TILT, green) BL", -60, -40, 10)
     txt("HORIZONTAL slide (X, PURPLE) — absorbs SWING", X_L + 120, FP_Y, PZ0 + 10, 55, -40, 5)
-    txt("U-joint (tilt + swing, twist locked)", X_L, FP_Y - 12, PZ0, -55, -45, 15)
-    txt("4040N12 304 shaft support — clamps the input stub to the X (swing) slide", X_L + 40, FP_Y + 8, PZ0 - 8, 55, 45, -14)
+    txt_on("U-joint (tilt + swing, twist locked)", "U-joint (Belden SSNBUJ750x3/8KB, setscrew) BL", -55, -45, 15)
+    txt_on("4040N12 304 shaft support — clamps the input stub to the X (swing) slide", "4040N12 304 shaft support (clamps input stub → X slide) BL", 55, 45, -14)
     return "\n".join(L)
 
 
@@ -422,7 +430,7 @@ def context():
     def s(x):
         return x if isinstance(x, str) else "\n".join(x)
     return "\n".join([
-        s(wm.walkways(include_right=True, include_right_hangers=False)),  # decks + right cantilever + IBC arms
+        s(wm.walkways(include_right=True)),                              # decks + right cantilever rectangle + IBC arms
         s(wm.fp_combined_corner_plates()),                               # BR rail + right-beam combined plates
         s(cp.frame()),                                                   # IBC corridor deep-box frame (beams)
         s(cp.tote_restraint()),                                          # IBC tote restraint (beams)
@@ -523,8 +531,8 @@ def movement(corner="BL", two_way=False):
         draw.ruby_box(f"Film frame 2x2 6061 — {hlbl} in-plane leg (Movement {corner})", ax0 - px, yin - py, hz_in - pz, plen, AT, AL, color=C_FRAME),
         draw.ruby_box(f"Film frame 2x2 6061 — {vlbl} upstand (Movement {corner})", vx_up - px, yperp - py, az0 - pz, AT, AL, plen, color=C_FRAME),
         draw.ruby_box(f"Film frame 2x2 6061 — {vlbl} in-plane leg (Movement {corner})", vx_in - px, yin - py, az0 - pz, AL, AT, plen, color=C_FRAME),
-        emit_slide(f"Frame-corner bolt (angle frame → corner plate) (Movement {corner})", sp["frame_bolt"], -px, -py, -pz),
-    ]
+    ] + [emit_slide(f"Frame-corner bolt M6 J5 (angle frame → corner plate) (Movement {corner})", fb, -px, -py, -pz)
+         for fb in sp["frame_bolts"]]
     anchor = (cx + cin * 420, ty + 500, fz + sz * 520)
     return static_ruby, "\n".join(carr), "\n".join(floatp), "\n".join(panel), pivot, dy_fwd, deploy, rot_attr, rot_val, anchor
 
@@ -655,8 +663,9 @@ def plane_frame(px, pz, yc):
         sp = corner_slide_parts(cx, fcx, fz, cin, isb, yc)
         for key, lbl in (("ujoint", "U-joint (Belden SSNBUJ750x3/8KB)"), ("input_stub", "Input stub 3/8"),
                          ("shaft_support", "4040N12 304 shaft support"), ("output_stub", "Output stub 3/8"),
-                         ("frame_bolt", "Frame-corner bolt"), ("corner_plate", "304 SS corner plate")):
+                         ("corner_plate", "304 SS corner plate")):
             P.append(emit_slide(f"{lbl} {t}", sp[key], -px, -yc, -pz))
+        P.extend(emit_slide(f"Frame-corner bolt M6 J5 {t}", fb, -px, -yc, -pz) for fb in sp["frame_bolts"])
     return "\n".join(P)
 
 
@@ -996,9 +1005,9 @@ if __name__ == "__main__":
             f.write(ruby)
         print(f"  {out} saved ({len(ruby)} bytes)")
     if args.send:
-        from sketchup_client import send_ruby, SketchupError
+        from sketchup_client import send_model, SketchupError
         try:
-            print(f"  SketchUp: {send_ruby(ruby)}")
+            print(f"  SketchUp: {send_model(ruby)}")
         except SketchupError as e:
             print(f"  error: {e}", file=sys.stderr)
             sys.exit(1)

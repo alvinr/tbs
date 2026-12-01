@@ -18,22 +18,26 @@ Sheet 2 — Securing arrangement (lash points + strap routing; construction → 
 """
 
 import os
+import re
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle, Polygon, Circle
+from matplotlib.patches import Rectangle, Circle
 
-from tbs_constants import C_LEN, C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, WALKWAY_W, WALKWAY_RIGHT_X, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_PUMP, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, EQPANEL_X, EQPANEL_T, EQPANEL_YD, PANEL_FRAME_X, IBC_FRAME_RHS, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, BB_OD, DIAGRAMS_DIR
+from tbs_constants import C_LEN, C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, WALKWAY_W, WALKWAY_RIGHT_X, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, EQPANEL_X, EQPANEL_T, EQPANEL_YD, IBC_FRAME_RHS, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, IBC_FOOT_BOLT_N, BB_OD, DIAGRAMS_DIR
 sys_models = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models")
 if sys_models not in os.sys.path:
     os.sys.path.insert(0, sys_models)
 import generate_corridor_water_panel as cp   # deep-box frame geometry (single source: cp.frame)
+import generate_ibc_model as ib              # tote cap-port positions (single source: ib.cap_ports)
+from water_3d import water_3d                # live water.skp pipe routes (sheets 4–5 are projected from it)
 
 from tbs_title_block import title_block
 from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes,
-                         bolt_holes,
+                         valve_ball, valve_check,
                          draw_pipe_path as _tbs_pipe_path,
                          draw_pipe_end as _tbs_pipe_end)
+from tbs_constants import PUMP_PIPE_OD, PUMP_PIPE_WALL, IBC_CAP_D
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL, C_WALL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
 
 # ── Palette ───────────────────────────────────────────────────────────────────
@@ -204,15 +208,13 @@ def sheet1():
            "TOP + BOTTOM RINGS\n50.8×50.8×3 RHS — tie the near +\nfar uprights (back pair too)",
            color=C_FRAME, fs=6, ha="left", va="bottom", arrow_style="-|>", font=FONT)
 
-    # Floor flange feet under each upright.
-    foot_half = IBC_FOOT_PLATE / 2
+    # Floor feet: each runs from its upright's tote-side face inboard (corridor-side tab carries the bolts).
     for uyd in corridor_uprights:
-        fcy = uyd + IBC_FRAME_RHS / 2
-        ax.add_patch(Rectangle(((fcy - foot_half), (0)), (IBC_FOOT_PLATE),
-                               (IBC_FOOT_PLATE_T), fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=8))
-        for d in (-IBC_FOOT_BOLT_PCD / 2, IBC_FOOT_BOLT_PCD / 2):
-            ax.plot([(fcy + d), (fcy + d)], [(IBC_FOOT_PLATE_T), (-26)],
-                    color=C_BOLT, lw=1.8, zorder=9)
+        inner = uyd + IBC_FRAME_RHS / 2 < C_WID / 2
+        f0 = uyd if inner else uyd + IBC_FRAME_RHS - IBC_FOOT_PLATE_D
+        by = uyd + IBC_FRAME_RHS + IBC_FOOT_TAB / 2 if inner else uyd - IBC_FOOT_TAB / 2
+        ax.add_patch(Rectangle((f0, 0), IBC_FOOT_PLATE_D, IBC_FOOT_PLATE_T, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=8))
+        ax.plot([by, by], [IBC_FOOT_PLATE_T, -26], color=C_BOLT, lw=1.8, zorder=9)
 
     # Direct-stack junction line (totes bear cage-on-cage, no deck).
     for col_l, col_r in [(BLUE_IBC_Y, near_col_r), (IBC_FAR_Y, IBC_FAR_Y + IBC_D)]:
@@ -289,8 +291,8 @@ def sheet1():
         "CROSS-SECTION NOTES:",
         "1. Section through IBC stack, looking +X toward sealed end (near/pinhole wall at right, far wall at left).",
         f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: 65kg tare, {IBC_W}x{IBC_D}x{IBC_H_1000}mm. v2 layout: Brown/Waste bottom, Blue on top (clean supply, 1600 L total).",
-        f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, 450mm apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{IBC_FOOT_PLATE}x{IBC_FOOT_PLATE_T} floor flange feet",
-        f"   ({IBC_FOOT_BOLT_N}x M12 each). The totes DIRECT-STACK (no deck) so no platform/wall-seat brackets are needed. ~{FRAME_WEIGHT}kg.",
+        f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, 450mm apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{IBC_FOOT_PLATE_D:.0f}x{IBC_FOOT_PLATE_T} floor feet",
+        f"   ({IBC_FOOT_BOLT_N}x M12 each, in the corridor-side tab — nothing under a pallet). The totes DIRECT-STACK (no deck) so no platform/wall-seat brackets are needed. ~{FRAME_WEIGHT}kg.",
         f"4. {IBC_GAP}mm plumbing corridor between columns for internal pipe routing.",
         "5. Front retaining bars (8x, 2/tote face, Z500/950 + Z1500/1950 — two per face for the loaded-transport case) at the IBC front stop the totes sliding out; wall ends drop into Simpson-style joist hangers.",
         f"6. D-ring lashing holders on the front bars ({DRING_WLL}kg WLL); ratchet straps over each stack tie down to them.",
@@ -330,17 +332,17 @@ def sheet2():
     bar_zs   = (500, 950, 1500, 1950)          # 8 front retaining bars (2/tote face)
     tier_low = (500, 1500)                      # lower bar of each tier = the lash-ring bar
     ring_yds = (520, 940, 1422, 1842)           # 4 D-ring lash points per tier (2 per column)
-    cols = ((30, 1046, "NEAR COLUMN\n(Blue top / Brown bottom)"),
-            (1316, 2332, "FAR COLUMN\n(Blue top / Waste bottom)"))
+    cols = ((BLUE_IBC_Y, BLUE_IBC_Y + IBC_D, "NEAR COLUMN\n(Blue top / Brown bottom)"),
+            (IBC_FAR_Y, IBC_FAR_Y + IBC_D, "FAR COLUMN\n(Blue top / Waste bottom)"))
 
     ax.text(1181, 2660, "SECURING ARRANGEMENT — LASH POINTS + STRAP ROUTING",
             ha="center", fontsize=12, fontweight="bold", **FONT)
 
     # tote ghosts (2 columns × 2 tiers, direct-stacked)
     for (y0, y1, lbl) in cols:
-        for z0, fc in ((0, "#E8E4DA"), (1168, "#EAF0F6")):
-            ax.add_patch(Rectangle((y0, z0), y1 - y0, 1168, fc=fc, ec=C_OUT, lw=1.2, alpha=0.65, zorder=2))
-        ax.text((y0 + y1) / 2, 1180, "— direct-stack junction —", ha="center", fontsize=5.5,
+        for z0, fc in ((0, "#E8E4DA"), (IBC_H_1000, "#EAF0F6")):
+            ax.add_patch(Rectangle((y0, z0), y1 - y0, IBC_H_1000, fc=fc, ec=C_OUT, lw=1.2, alpha=0.65, zorder=2))
+        ax.text((y0 + y1) / 2, IBC_H_1000 + 12, "— direct-stack junction —", ha="center", fontsize=5.5,
                 color=C_DIM, **FONT, zorder=6)
         ax.text((y0 + y1) / 2, 2440, lbl, ha="center", fontsize=7, **FONT, zorder=6)
 
@@ -639,6 +641,72 @@ def draw_pipe_end(ax, cy, cz, r_data, wall_data, fc="#B0B0B8", ec="#333333",
                   bore_fc=bore_fc, zorder=zorder)
 
 
+# ── Tote plumbing, projected from the live water model (sheets 4–5) ───────────
+# Every tote connection is through its top cap (Cary 26WA34, two 2in NPT ports, each a 2in × 1/2in bushing):
+# a dip-tube draw + one inflow per tote, each with a 1/2in braided-hose flex jumper, out to the corridor valves.
+_TOTE_RUN = re.compile(r"IBC-[1-4] |top cap|X3 end|X4 end|draw tee")
+_TOTE_VALVES = ("BV-12", "BV-13", "BV-14", "BV-15", "BV-16", "BV-17", "CV-1")
+_EC = {C_PIPE_FRESH: "#1A4A90", C_PIPE_RECYCLE: "#3E2A1A", C_PIPE_WASTE: "#111111"}
+# (tote, column Yd, tier base Z, inflow, draw) — what each cap's two ports carry
+_TOTE_CAPS = [
+    ("IBC-1", BLUE_IBC_Y, IBC_H_1000, "X1 FILL in (BV-16)", "DRAW → BV-12 → P-01"),
+    ("IBC-2", IBC_FAR_Y, IBC_H_1000, "X1 FILL in (BV-17)", "DRAW → BV-13 → P-01"),
+    ("IBC-3", BLUE_IBC_Y, 0, "DV-01 RECYCLE in", "DRAW → BV-14 → P-02 / P-05"),
+    ("IBC-4", IBC_FAR_Y, 0, "WASTE MERGE in (CV-2 / CV-3)", "DRAW → BV-15 → P-03"),
+]
+
+
+def _tote_plumbing():
+    """The tote-connection runs (name, waypoints, color), their flex jumpers and the tote valves, from water.skp."""
+    W = water_3d()
+    runs = [(n, w, W["colors"].get(n) or C_PIPE_FRESH) for n, w in W["runs"].items() if _TOTE_RUN.search(n)]
+    flex = [(n, w) for n, w in W["flex"] if "cap" in n]
+    valves = {k: W["checks"][k] for k in _TOTE_VALVES if k in W["checks"]}
+    return runs, flex, valves
+
+
+def _draw_tote_plumbing(ax, proj, depth, zorder=8):
+    """Project the tote runs onto the sheet: proj(p) -> 2D point, depth(p) -> distance from the viewer
+    (far runs drawn first). A run segment pointing at the viewer draws end-on."""
+    runs, flex, valves = _tote_plumbing()
+    od, wall = PUMP_PIPE_OD, PUMP_PIPE_WALL
+    for n, w, col in sorted(runs, key=lambda r: -sum(depth(p) for p in r[1]) / len(r[1])):
+        pts, ends = [], []
+        for p in w:
+            q = proj(p)
+            if pts and abs(q[0] - pts[-1][0]) < 0.5 and abs(q[1] - pts[-1][1]) < 0.5:
+                ends.append(q)
+                continue
+            pts.append(q)
+        if len(pts) > 1:
+            draw_pipe_path(ax, [q[0] for q in pts], [q[1] for q in pts], od, wall,
+                           fc=col, ec=_EC.get(col, C_OUT), zorder=zorder)
+        for q in ends:
+            draw_pipe_end(ax, q[0], q[1], od / 2, wall, fc=col, ec=_EC.get(col, C_OUT), zorder=zorder + 1)
+    for n, w in flex:
+        a, b = proj(w[0]), proj(w[-1])
+        if abs(a[0] - b[0]) + abs(a[1] - b[1]) < 1:
+            ax.add_patch(Circle(a, od / 2 + 6, fc="none", ec="#E0A800", lw=2.2, zorder=zorder + 2))
+        else:
+            ax.plot([a[0], b[0]], [a[1], b[1]], color="#E0A800", lw=4.5, alpha=0.9, solid_capstyle="butt", zorder=zorder + 2)
+    for tag, c in valves.items():
+        x, y = proj(c)
+        if tag == "CV-1":
+            valve_check(ax, x, y, 13, C_PIPE_FRESH, zorder=zorder + 4)
+        else:
+            valve_ball(ax, x, y, 13, C_OUT, zorder=zorder + 4)
+        dx = -20 if ax.xaxis_inverted() else 20        # beside the symbol (screen-right), not above it
+        ax.text(x + dx, y, tag, ha="left", va="center", fontsize=5, color="#000000",
+                fontweight="bold", **FONT, zorder=zorder + 5)
+    return runs
+
+
+def _cap_center(yd, z0):
+    """Center of a tote's top cap (midway between its two ports) and its top Z."""
+    (ax_, ay, at), (bx, by, _) = ib.cap_ports(yd, z0)
+    return (ax_ + bx) / 2, (ay + by) / 2, at
+
+
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 4 — Internal Plumbing Plan View + IBC Layout
 #
@@ -720,7 +788,7 @@ def sheet4():
                 ax.plot([(IBC_COL_X), (IBC_COL_X + IBC_W)],
                         [(yd + IBC_D * frac), (yd + IBC_D * frac)],
                         color=C_OUT, lw=0.3, alpha=0.25, zorder=5)
-            ax.text((IBC_COL_X + IBC_W / 2), (yd + IBC_D / 2), label,
+            ax.text((IBC_COL_X + IBC_W / 4), (yd + IBC_D / 2), label,   # off-center, clear of the cap
                     ha="center", va="center", fontsize=7, color=C_OUT,
                     fontweight="bold", **FONT, zorder=10)
         else:
@@ -832,258 +900,62 @@ def sheet4():
            "(filters, P-04, SV-02, DV-02 → Pinhole Wall panel)",
            fs=5.5, color="#A09060", ha="left", font=FONT)
 
-    # ── Pipe fitting helpers (matching sheet 5 conventions) ────────────────
-    PIPE_OD = 33.4    # 1" PVC Sch-40 outer diameter (mm)
-    PIPE_WALL_T = 3.0
-    PIPE_HW = PIPE_OD / 2
+    # ── Tote plumbing, projected from the live water model (looking down) ──────
+    runs = _draw_tote_plumbing(ax, proj=lambda p: (p[0], p[1]), depth=lambda p: -p[2])
+    route = {n: w for n, w, _ in runs}
 
-    def flange_plan(ax, x, yd, orientation, color, zo=8):
-        """Pipe flange at a connection in plan view."""
-        fw = 8
-        fh = PIPE_OD + 20
-        if orientation == 'h':  # on horizontal pipe
-            ax.add_patch(Rectangle(((x - fw / 2), (yd - fh / 2)),
-                                    (fw), (fh),
-                                    fc=color, ec=C_OUT, lw=1.5,
-                                    alpha=0.4, zorder=zo))
-        else:  # on vertical pipe
-            ax.add_patch(Rectangle(((x - fh / 2), (yd - fw / 2)),
-                                    (fh), (fw),
-                                    fc=color, ec=C_OUT, lw=1.5,
-                                    alpha=0.4, zorder=zo))
+    # Top caps: the top tier's caps solid, the bottom tier's (under the upper pallet) dashed
+    for tote, yd, z0, inflow, draw_ in _TOTE_CAPS:
+        cx, cy, _ = _cap_center(yd, z0)
+        top = z0 > 0
+        ax.add_patch(Circle((cx, cy), IBC_CAP_D / 2, fc="white" if top else "none", ec=C_OUT,
+                            lw=1.2 if top else 0.8, ls="-" if top else "--", alpha=0.9, zorder=7 if top else 6))
+        near = yd < IBC_FAR_Y
+        lx = cx + (330 if top else -330)
+        ly = cy + (-330 if near else 330)
+        leader(ax, cx, cy, lx, ly, f"{tote} TOP CAP (Cary 26WA34)\n{inflow}\n{draw_}",
+               fs=5.5, color=C_OUT, ha="left" if top else "right", va="top" if near else "bottom", font=FONT)
 
-    def fill_drop(ax, x, yd, color, zo=10):
-        """Fill pipe turning 90° straight DOWN into a tote through a round
-        flange in the lid. In this plan (looking down) the vertical drop reads
-        as the pipe seen end-on inside a round, bolted fill flange; the elbow is
-        the corner where the horizontal Yd run meets the drop. Replaces the flat
-        bar flange so a top-fill connection isn't mistaken for a pass-through."""
-        flange_r = PIPE_OD * 1.6          # round fill-flange radius (~53mm)
-        # 90° elbow shoulder — a short stub on the corridor side of the flange so
-        # the down-turn corner is visible (pipe arrives in -/+Yd, turns down).
-        elbow_dir = -1 if yd > panel_yd else 1   # corridor side of this tote
-        ax.add_patch(Rectangle(((x - PIPE_HW), (yd)),
-                                (PIPE_OD), (elbow_dir * flange_r * 0.9),
-                                fc=color, ec="none", alpha=0.9, zorder=zo))
-        # round fill flange on the tote lid (with bolt circle)
-        ax.add_patch(Circle(((x), (yd)), (flange_r),
-                            fc=color, ec=C_OUT, lw=1.2, alpha=0.30, zorder=zo + 1))
-        bolt_holes(ax, (x), (yd), (flange_r * 0.72), 4, (3.4),
-                   color=C_OUT, lw=0.6, zorder=zo + 2)
-        # pipe seen end-on — the vertical drop through the flange
-        draw_pipe_end(ax, (x), (yd), (PIPE_HW), (PIPE_WALL_T),
-                      fc=color, ec=C_OUT, bore_fc="white", zorder=zo + 3)
-
-    def valve_plan(ax, x, yd, orientation, color, label, zo=11):
-        """Ball valve bowtie in white circle, plan view. orientation: 'h' or 'v'."""
-        vs = 18
-        cr = vs * 1.6  # circle radius in mm
-        # White circle background
-        circ = plt.Circle(((x), (yd)),
-                           abs((cr) - (0)),  # radius in data coords
-                           fc="white", ec=color, lw=1.5, zorder=zo)
-        ax.add_patch(circ)
-        if orientation == 'v':  # on a vertical (Yd-direction) pipe
-            tri1 = Polygon([((x - vs), (yd - vs)),
-                             ((x + vs), (yd - vs)),
-                             ((x), (yd))], closed=True,
-                            fc=color, ec=C_OUT, lw=1.0, alpha=0.5, zorder=zo + 1)
-            tri2 = Polygon([((x - vs), (yd + vs)),
-                             ((x + vs), (yd + vs)),
-                             ((x), (yd))], closed=True,
-                            fc=color, ec=C_OUT, lw=1.0, alpha=0.5, zorder=zo + 1)
-        else:  # on a horizontal (X-direction) pipe
-            tri1 = Polygon([((x - vs), (yd - vs)),
-                             ((x - vs), (yd + vs)),
-                             ((x), (yd))], closed=True,
-                            fc=color, ec=C_OUT, lw=1.0, alpha=0.5, zorder=zo + 1)
-            tri2 = Polygon([((x + vs), (yd - vs)),
-                             ((x + vs), (yd + vs)),
-                             ((x), (yd))], closed=True,
-                            fc=color, ec=C_OUT, lw=1.0, alpha=0.5, zorder=zo + 1)
-        ax.add_patch(tri1)
-        ax.add_patch(tri2)
-        if label:
-            ax.text((x), (yd), label,
-                    ha="center", va="center", fontsize=5, color="white",
-                    fontweight="bold", **FONT, zorder=zo + 2)
-
-    # ── Pipe system colors (matching sheet 5) ────────────────────────────────
-    C_PIPE_BLUE   = C_PIPE_FRESH
-    C_PIPE_BROWN  = C_PIPE_RECYCLE
-    C_PIPE_BLACK  = C_PIPE_WASTE
-
-    # ── Bulkhead ports at end wall ──────────────────────────────────────────
-    # All 4 ports are at the same Yd (panel_yd = corridor centerline),
-    # stacked vertically at different Z heights (matching sheet 3).
-    # Looking down they project to the same point.
-    panel_yd = C_WID / 2
-    bh_x = C_LEN  # at end wall
-
-    # Draw stacked port symbol — outermost ring is largest (X1, top),
-    # inner rings for lower ports
-    port_r = 22
-    draw_pipe_end(ax, (bh_x), (panel_yd),
-                  (port_r), (3),
-                  fc=C_PIPE_BLUE, ec=C_OUT, zorder=12)
-    # Color rings for the 4 circuits (concentric, largest = topmost)
-    for r_frac, color in [(0.65, C_PIPE_BLUE), (0.45, C_PIPE_BROWN),
-                           (0.25, C_PIPE_BLACK)]:
-        ax.add_patch(Circle(((bh_x), (panel_yd)),
-                     (port_r * r_frac), fc=color, ec="none",
-                     zorder=13, alpha=0.8))
-    ax.text((bh_x + 40), (panel_yd + 220),
-            "3x BULKHEAD UNIONS\n2\" NPT, STACKED\nAT Yd=" + f"{int(panel_yd)}mm\n"
-            "X1: Z={0}\nX3: Z={1}\nX4: Z={2}".format(
-                EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H),
-            ha="left", va="center", fontsize=5, color=C_PORT,
-            fontweight="bold", **FONT, zorder=15)
-
-    # ── Pipe routing ─────────────────────────────────────────────────────────
-    # All pipes share the corridor centerline (panel_yd) from the bulkhead.
-    # They separate at their branch points — fill pipes at fill_x,
-    # drain pipes at drain_x.
-    near_ibc_conn_yd = near_col_r   # 1046
-    far_ibc_conn_yd  = far_col_l    # 1316
-
-    # Connection X positions — BEHIND the panel support frame (sealed-wall side),
-    # matching the 3D so the pipes clear the frame uprights (X=5258-5308).
-    fill_tee_x  = PANEL_FRAME_X + 150          # 5408 — fill tee behind the top rail
-    drain_x     = PANEL_FRAME_X + 142          # 5400 — drains behind the frame
-    near_tote_c = BLUE_IBC_Y + IBC_D / 2       # 538  — tote center (fill drop)
-    far_tote_c  = IBC_FAR_Y + IBC_D / 2        # 1824 — tote center (fill drop)
-
-    # ── X4: IBC-4 (far, Waste) → bulkhead (lowest, drawn first) ───────────
-    # X4 drawn first so X3 covers it in the corridor.
-    draw_pipe_path(ax,
-                   [drain_x, drain_x, bh_x],
-                   [far_ibc_conn_yd, panel_yd, panel_yd],
-                   PIPE_OD, PIPE_WALL_T,
-                   fc=C_PIPE_BLACK, ec="#333333", zorder=5)
-    flange_plan(ax, drain_x, far_ibc_conn_yd, 'v', C_PIPE_BLACK)
-    v4_yd = (far_ibc_conn_yd + panel_yd) / 2
-    valve_plan(ax, drain_x, v4_yd, 'v', C_PIPE_BLACK, "V4")
-    leader(ax, (drain_x), (far_ibc_conn_yd),
-           (drain_x - 180), (far_ibc_conn_yd + 80),
-           "X4 ← IBC-4\n(DRAIN, WASTE)\n1\" HDPE",
-           fs=5.5, color=C_PIPE_BLACK, ha="right", font=FONT)
-    # ── X3: IBC-3 (near, Brown) → bulkhead (above X4) ──────────────────────
-    # X3 covers X4 in the corridor run.
-    draw_pipe_path(ax,
-                   [drain_x, drain_x, bh_x],
-                   [near_ibc_conn_yd, panel_yd, panel_yd],
-                   PIPE_OD, PIPE_WALL_T,
-                   fc=C_PIPE_BROWN, ec="#5A3020", zorder=6)
-    flange_plan(ax, drain_x, near_ibc_conn_yd, 'v', C_PIPE_BROWN)
-    v3_yd = (near_ibc_conn_yd + panel_yd) / 2
-    valve_plan(ax, drain_x, v3_yd, 'v', C_PIPE_BROWN, "V3")
-    leader(ax, (drain_x), (near_ibc_conn_yd),
-           (drain_x - 20), (near_ibc_conn_yd - 80),
-           "X3 ← IBC-3\n(DRAIN, BROWN)\n1\" HDPE",
-           fs=5.5, color=C_PIPE_BROWN, ha="right", font=FONT)
-    # ── X1: Bulkhead → fill tee → SIDE-ENTRY into BOTH Blue totes ─────────
-    # Matches the 3D: a corridor tee splits the fill to IBC-1 and IBC-2 (no
-    # cross-connect); each branch SIDE-ENTERS the tote's corridor face near the
-    # top — NO over-the-cap drop (the 1000L direct-stack leaves ~52mm headroom),
-    # penetrating 150mm past a flange.
-    draw_pipe_path(ax,
-                   [bh_x, fill_tee_x],
-                   [panel_yd, panel_yd],
-                   PIPE_OD, PIPE_WALL_T,
-                   fc=C_PIPE_BLUE, ec="#1A4A90", zorder=9)
-    fill_pen = 150
-    for face_yd in [near_col_r, far_col_l]:
-        edir = -1 if face_yd < panel_yd else 1   # penetrate into the tote, away from corridor
-        branch_end = face_yd + edir * fill_pen
-        draw_pipe_path(ax,
-                       [fill_tee_x, fill_tee_x],
-                       [panel_yd, branch_end],
-                       PIPE_OD, PIPE_WALL_T,
-                       fc=C_PIPE_BLUE, ec="#1A4A90", zorder=9)
-        flange_plan(ax, fill_tee_x, face_yd, 'v', C_PIPE_BLUE)
-    valve_plan(ax, fill_tee_x, (panel_yd + near_col_r) / 2, 'v', C_PIPE_BLUE, "V1")
-    leader(ax, (fill_tee_x), (far_col_l),
-           (fill_tee_x - 40), (far_col_l + 200),
-           "X1 FILL TEE → IBC-1 & IBC-2 (BLUE, 1\" HDPE)\n"
-           "SIDE-ENTRY at each tote's corridor face\nnear the top (150mm + flange)",
-           fs=5.5, color=C_PIPE_BLUE, ha="right", font=FONT)
+    # End-wall ports X1 / X3 / X4 — where the runs meet the sealed end wall
+    for tag, (pt) in (("X1 FILL", route["X1 fill -> IBC-1 top cap"][0]),
+                      ("X3 BROWN DRAIN", route["P-05 -> X3 end-wall port"][-1]),
+                      ("X4 WASTE DRAIN", route["P-03 -> X4 end-wall port"][-1])):
+        ax.add_patch(Circle((C_LEN, pt[1]), 22, fc=C_PORT, ec=C_OUT, lw=1.0, zorder=13))
+    leader(ax, C_LEN, route["X1 fill -> IBC-1 top cap"][0][1], C_LEN + 120, C_WID / 2 + 330,
+           f"END-WALL PORTS (camlock bulkheads)\nX1 FILL  Z{EXT_FILL_1_H}mm\nX3 BROWN DRAIN  Z{EXT_DRAIN_3_H}mm\nX4 WASTE DRAIN  Z{EXT_DRAIN_4_H}mm",
+           fs=5.5, color=C_PORT, ha="left", va="bottom", font=FONT)
 
     # ── Legend ───────────────────────────────────────────────────────────────
     leg_x = (C_LEN + 270)        # right of the container, in the free margin
     leg_top = (C_WID - 100)
     leg_sp = (33)
-    pipe_lw = 2.5
-
-    # Legend background box
-    n_leg_items = 7  # 3 pipes + elbow + valve + panel + filter
-    leg_box_x = leg_x - (10)
-    leg_box_top = leg_top + leg_sp * 0.5
-    leg_box_bot = leg_top - n_leg_items * leg_sp + leg_sp * 0.3
-    leg_box_w = (1000)
-    ax.add_patch(Rectangle((leg_box_x, leg_box_bot), leg_box_w,
-                            leg_box_top - leg_box_bot,
-                            fc="#F0F0F0", ec=C_OUT, lw=0.6, zorder=14))
-
-    legend_items = [
-        (C_PIPE_BLUE,  "BLUE CIRCUIT — Fill side-entry near top + supply (1\" HDPE SDR-11)"),
-        (C_PIPE_BROWN, "BROWN CIRCUIT — Recycle: DV-01 filtrate → IBC-3; IBC-3 → P-02 spray, P-05 drain → X3 (1\" HDPE SDR-11)"),
-        (C_PIPE_BLACK, "BLACK/WASTE — IBC-4 → P-03 drain pump → X4 (1\" HDPE SDR-11)"),
+    items = [
+        ("pipe", C_PIPE_FRESH, "BLUE — X1 fill into IBC-1/IBC-2 caps; their dip-tube draws → BV-12/BV-13 → P-01"),
+        ("pipe", C_PIPE_RECYCLE, "BROWN — DV-01 recycle into IBC-3's cap; IBC-3 draw → BV-14 → P-02 / P-05 → X3"),
+        ("pipe", C_PIPE_WASTE, "WASTE — merge (CV-2 / CV-3) into IBC-4's cap; IBC-4 draw → BV-15 → P-03 → X4"),
+        ("flex", None, "FLEX JUMPER — 1/2in braided PVC hose + barbs, at every cap line"),
+        ("valve", None, "BALL VALVE — SMC PVC250 1/2in, quarter-turn (BV-12…BV-17)"),
+        ("check", None, "CHECK VALVE — CV-1 on the X1 fill"),
+        ("cap", None, "TOP CAP — Cary 26WA34 (2× 2in NPT, each a 2in × 1/2in bushing)"),
     ]
-    ec_map = {C_PIPE_FRESH: "#1A4A90", C_PIPE_RECYCLE: "#3E2A1A", C_PIPE_WASTE: "#111111"}
-    for i, (color, desc) in enumerate(legend_items):
+    leg_box_bot = leg_top - len(items) * leg_sp + leg_sp * 0.3
+    ax.add_patch(Rectangle((leg_x - 10, leg_box_bot), 1000, leg_top + leg_sp * 0.5 - leg_box_bot,
+                           fc="#F0F0F0", ec=C_OUT, lw=0.6, zorder=14))
+    for i, (kind, color, desc) in enumerate(items):
         y = leg_top - i * leg_sp
-        lx0 = leg_x / (1)  # back to mm
-        ly0 = y / (1)
-        draw_pipe_path(ax, [lx0, lx0 + 60], [ly0, ly0],
-                        PIPE_OD * 0.6, PIPE_WALL_T,
-                        fc=color, ec=ec_map.get(color, C_OUT), zorder=15)
-        ax.text(leg_x + (70), y, desc,
-                ha="left", va="center", fontsize=5.5, color=color,
-                **FONT, zorder=15)
-
-    # Elbow legend — draw a small sample elbow using draw_pipe_path
-    y_el = leg_top - len(legend_items) * leg_sp
-    el_x0 = (leg_x) / (1)        # convert back to mm for draw_pipe_path
-    el_yd0 = y_el / (1)
-    el_size = 20  # mm
-    draw_pipe_path(ax,
-                   [el_x0, el_x0 + el_size, el_x0 + el_size],
-                   [el_yd0 - el_size / 2, el_yd0 - el_size / 2, el_yd0 + el_size / 2],
-                   PIPE_OD * 0.6, PIPE_WALL_T,
-                   fc="#A0A0A0", ec=C_OUT, zorder=15)
-    ax.text(leg_x + (70), y_el,
-            "90° ELBOW (Banjo LE100, 1\" HDPE NPT)",
-            ha="left", va="center", fontsize=5.5, color=C_DIM,
-            **FONT, zorder=15)
-
-    # Valve legend
-    y_vl = y_el - leg_sp
-    valve_plan(ax, (leg_x + (30)) / (1), y_vl / (1), 'h', C_DIM, "")
-    ax.text(leg_x + (70), y_vl,
-            "BALL VALVE (Banjo V100FP, 1\" poly, quarter-turn)",
-            ha="left", va="center", fontsize=5.5, color=C_DIM,
-            **FONT, zorder=15)
-
-    # Equipment panel legend
-    y_ep = y_vl - leg_sp
-    ax.add_patch(Rectangle((leg_x, y_ep - leg_sp * 0.25),
-                            (60), leg_sp * 0.5,
-                            fc=C_PLY, ec="#A09060", lw=1.0, zorder=15))
-    ax.add_patch(Rectangle((leg_x + (10), y_ep - leg_sp * 0.15),
-                            (40), leg_sp * 0.3,
-                            fc=C_PUMP, ec=C_OUT, lw=0.5, alpha=0.25,
-                            ls="--", zorder=15))
-    ax.text(leg_x + (70), y_ep,
-            "CORRIDOR PLUMBING PANEL — P-01/P-02/P-03/P-05 pumps + ACC-01 (18mm exterior ply)",
-            ha="left", va="center", fontsize=5.5, color="#A09060",
-            **FONT, zorder=15)
-
-    # Filter relocation note (the 3-stage filter bank is on the Pinhole Wall panel, not here)
-    y_fl = y_ep - leg_sp
-    ax.text(leg_x + (70), y_fl,
-            "3-stage Big Blue filter bank (4.5\"×20\") → on the Pinhole Wall panel",
-            ha="left", va="center", fontsize=5.5, color="#2A5A2A",
-            **FONT, zorder=15)
+        if kind == "pipe":
+            draw_pipe_path(ax, [leg_x, leg_x + 60], [y, y], PUMP_PIPE_OD, PUMP_PIPE_WALL,
+                           fc=color, ec=_EC.get(color, C_OUT), zorder=15)
+        elif kind == "flex":
+            ax.plot([leg_x, leg_x + 60], [y, y], color="#E0A800", lw=4.5, solid_capstyle="butt", zorder=15)
+        elif kind == "valve":
+            valve_ball(ax, leg_x + 30, y, 11, C_OUT, zorder=15)
+        elif kind == "check":
+            valve_check(ax, leg_x + 30, y, 11, C_PIPE_FRESH, zorder=15)
+        else:
+            ax.add_patch(Circle((leg_x + 30, y), 13, fc="white", ec=C_OUT, lw=1.2, zorder=15))
+        ax.text(leg_x + 70, y, desc, ha="left", va="center", fontsize=5.5,
+                color=color or C_DIM, **FONT, zorder=15)
 
     # ── Dimensions ───────────────────────────────────────────────────────────
     # Corridor width
@@ -1116,20 +988,23 @@ def sheet4():
         "INTERNAL PLUMBING PLAN NOTES:",
         "1. 4x 275-gal (1000L) caged composite IBCs in 2x2 direct-stack",
         "  (Brown/Waste bottom, Blue top). Top tier visible; bottom",
-        "  tier shown dashed.",
-        "2. All internal pipe 1\" HDPE SDR-11",
-        "   (2\" NPT at bulkhead unions).",
-        "3. Tote connections: 1\" bulkheads through the corridor face.",
-        "   The totes' own outlet valves are unused (closed).",
-        "4. 1\" flex jumper at each tote bulkhead (8× + 2 equalization).",
-        "5. Ball valves (Banjo V100FP) at each IBC connection.",
-        f"6. Pipes routed through {CORRIDOR_W}mm plumbing corridor,",
-        "   behind the panel support frame (clear of uprights).",
-        "7. X1 fill tees to BOTH Blue totes (IBC-1 & IBC-2), each branch",
-        "   SIDE-ENTERING the tote's corridor face near the top (no cap drop).",
-        f"8. Corridor plumbing panel (18mm exterior ply) at X={EQPANEL_X}: pumps",
+        "  tier dashed. Pipe routes are projected from the 3D model.",
+        "2. Every tote connects through its TOP CAP only (Cary 26WA34,",
+        "   two 2in NPT ports, each a 2in MNPT × 1/2in FNPT bushing):",
+        "   a dip-tube draw + one inflow. No tote-wall penetrations;",
+        "   each bottom outlet is capped (clean-out only).",
+        "3. Each tote breathes through a Cary 26WA46 vent in the",
+        "   bottle top beside the cap (passive, no vent valve).",
+        "4. Tote lines are 1/2in Sch-40 PVC; a 1/2in braided-hose flex",
+        "   jumper on each cap line takes up tote movement.",
+        "5. Ball valves SMC PVC250 1/2in at the corridor valve station",
+        "   (BV-12/13 draws, BV-16/17 fills) and down the near board",
+        "   (BV-14 IBC-3 draw, BV-15 IBC-4 draw).",
+        f"6. Runs cross under the upper pallet to the {CORRIDOR_W}mm corridor;",
+        "   the bottom tier's runs are fitted before its Blue tote stacks on.",
+        f"7. Corridor plumbing panel (18mm exterior ply) at X={EQPANEL_X}: pumps",
         "   P-01/P-02/P-03/P-05 + ACC-01 (filters + P-04 on the Pinhole Wall panel).",
-        f"9. Deep 4-leg box frame: 4 uprights (front X{int(cp.FRONT_X)} + back X{int(cp.BACK_X)})",
+        f"8. Deep 4-leg box frame: 4 uprights (front X{int(cp.FRONT_X)} + back X{int(cp.BACK_X)})",
         f"   + top/bottom rings + 4 flange feet. ~{FRAME_WEIGHT}kg.",
     ]
     draw_notes(ax, notes, leg_x, leg_box_bot - (55), spacing=(18),
@@ -1138,7 +1013,7 @@ def sheet4():
     # ── Title block ──────────────────────────────────────────────────────────
     title_block(ax, "SHEET 4 OF 5",
                 drawing_title="IBC STACKING & SECURING",
-                subtitle="INTERNAL PLUMBING PLAN — IBC LAYOUT, PIPE ROUTING & VALVES",
+                subtitle="INTERNAL PLUMBING PLAN — IBC LAYOUT, TOP-CAP CONNECTIONS & VALVES",
                 scale_note="Axes in mm - VIEW LOOKING DOWN",
                 height=0.04)
 
@@ -1168,64 +1043,6 @@ def sheet5():
     running in the X direction (into the page).
     """
 
-    # ── Pipe fitting drawing helpers ─────────────────────────────────────────
-    PIPE_OD = 33.4    # 1" PVC Sch-40 outer diameter (mm)
-    PIPE_WALL = 3.0   # wall thickness
-    PIPE_HW = PIPE_OD / 2  # half-width for double-wall rendering
-
-    def draw_tee_fitting(ax, yd, z, color, zo=9):
-        """Draw a tee fitting symbol at a pipe junction.
-        1" HDPE NPT equal tee (Banjo TEE100 or equivalent).
-        """
-        s = PIPE_OD * 0.7
-        ax.add_patch(Rectangle(((yd - s), (z - s)),
-                                (2 * s), (2 * s),
-                                fc=color, ec=C_OUT, lw=1.5,
-                                alpha=0.35, zorder=zo))
-        ax.text((yd), (z), "T", ha="center", va="center",
-                fontsize=4.5, color="white", fontweight="bold",
-                **FONT, zorder=zo + 1)
-
-    def draw_flange(ax, yd, z, orientation, color, zo=8):
-        """Draw a pipe flange (thick ring) at a connection point.
-
-        orientation: 'h' for horizontal pipe, 'v' for vertical pipe
-        """
-        fw = 8   # flange width
-        fh = PIPE_OD + 20  # flange height (larger than pipe OD)
-        if orientation == 'v':
-            ax.add_patch(Rectangle(((yd - fh / 2), (z - fw / 2)),
-                                    (fh), (fw),
-                                    fc=color, ec=C_OUT, lw=1.5,
-                                    alpha=0.4, zorder=zo))
-        else:
-            ax.add_patch(Rectangle(((yd - fw / 2), (z - fh / 2)),
-                                    (fw), (fh),
-                                    fc=color, ec=C_OUT, lw=1.5,
-                                    alpha=0.4, zorder=zo))
-
-    def pipe_stub_x(ax, yd, z, color, label, label_side="right", zo=8, offset=95):
-        """Draw a pipe cross-section circle (pipe running in X, into/out of page) with its
-        label on a LEADER pointing back at the circle. This sheet's x-axis is INVERTED, so
-        a plain offset+ha label flowed back over the circle; route the label to the
-        requested SCREEN side and let the arrow carry the association instead."""
-        r_out = PIPE_OD / 2
-        r_in = r_out - PIPE_WALL
-        ax.add_patch(Circle(((yd), (z)), (r_out),
-                             fc=color, ec=C_OUT, lw=1.8, alpha=0.3, zorder=zo))
-        ax.add_patch(Circle(((yd), (z)), (r_in),
-                             fc="white", ec=C_OUT, lw=0.8, alpha=0.7, zorder=zo + 1))
-        # Dot at center
-        ax.plot((yd), (z), 'o', color=C_OUT, ms=2, zorder=zo + 2)
-        # Label on a leader. Screen-right ⟺ smaller data-yd on the inverted axis.
-        if label:
-            inv = ax.get_xlim()[0] > ax.get_xlim()[1]
-            screen_right = (label_side == "right")
-            ddir = (-1 if inv else 1) * (1 if screen_right else -1)
-            leader(ax, (yd + ddir * r_out), (z),
-                   (yd + ddir * offset), (z), label,
-                   fs=5.5, color=color, ha="left" if screen_right else "right",
-                   va="center", arrow_style="-|>", font=FONT)
 
     # ── Layout bounds ────────────────────────────────────────────────────────
     YD_LO = -200
@@ -1344,324 +1161,59 @@ def sheet5():
     ax.plot([(cl_yd), (cl_yd)], [(-50), (C_HGT + 50)],
             color=C_CL, lw=0.8, ls="--", zorder=3)
 
-    # ── Reinforcing plate on wall interior ───────────────────────────────────
-    plate_w = 300
-    plate_h = EXT_FILL_1_H - 100 + 100  # spans from below lowest port to above highest
-    plate_yd = cl_yd - plate_w / 2
-    plate_z = 100
-    ax.add_patch(Rectangle(((plate_yd), (plate_z)),
-                            (plate_w), (plate_h),
-                            fc=C_STEEL, ec=C_OUT, lw=1.0, alpha=0.2,
-                            hatch="...", zorder=5))
+    # ── Tote plumbing, projected from the live water model (looking +X) ────────
+    runs = _draw_tote_plumbing(ax, proj=lambda p: (p[1], p[2]), depth=lambda p: p[0])
+    route = {n: w for n, w, _ in runs}
 
-    # ── Bulkhead unions (3 ports on wall centerline) ─────────────────────────
-    port_r = PORT_DIA / 2
-    bh_outer_r = 38   # camlock/union outer visual radius
+    # Top caps on each bottle top, with what their two ports carry
+    for tote, yd, z0, inflow, draw_ in _TOTE_CAPS:
+        _, cy, ct = _cap_center(yd, z0)
+        ax.add_patch(Rectangle((cy - IBC_CAP_D / 2, ct - 51), IBC_CAP_D, 51, fc="white", ec=C_OUT, lw=1.2, zorder=6))
+        near = yd < IBC_FAR_Y
+        lx = cy + (-380 if near else 380)      # out over the tote, away from the corridor
+        leader(ax, cy, ct - 25, lx, ct - 260, f"{tote} TOP CAP\n{inflow}\n{draw_}",
+               fs=5.5, color=C_OUT, ha="left" if near else "right", va="top", font=FONT)
 
-    # tdir = leader direction for the tag: +1 above the circle, -1 below.
-    # X1 routes DOWN (the "PLUMBING CORRIDOR" label sits just above it); X3 (under X4) down, X4 up.
-    ports = [
-        ("X1", EXT_FILL_1_H, C_BLUE_IBC,   "FILL → IBC-1 (BLUE, TOP NEAR)", -1),
-        ("X3", EXT_DRAIN_3_H, C_BROWN_IBC, "DRAIN ← IBC-3 (BROWN, BOTTOM NEAR)", -1 if EXT_DRAIN_3_H < EXT_DRAIN_4_H else +1),
-        ("X4", EXT_DRAIN_4_H, C_WASTE_IBC, "DRAIN ← IBC-4 (WASTE, BOTTOM FAR)", +1),
-    ]
+    # End-wall ports — the runs end on the sealed wall, so each port reads end-on
+    bh_outer_r = 38
+    ports = (("X1", route["X1 fill -> IBC-1 top cap"][0], C_PIPE_FRESH, "X1 FILL IN"),
+             ("X3", route["P-05 -> X3 end-wall port"][-1], C_PIPE_RECYCLE, "X3 BROWN DRAIN OUT"),
+             ("X4", route["P-03 -> X4 end-wall port"][-1], C_PIPE_WASTE, "X4 WASTE DRAIN OUT"))
+    for tag, pt, color, desc in ports:
+        ax.add_patch(Circle((pt[1], pt[2]), bh_outer_r, fc="#D0D0D0", ec=C_OUT, lw=1.8, zorder=6))
+        ax.add_patch(Circle((pt[1], pt[2]), PORT_DIA / 2, fc=color, ec=C_OUT, lw=1.2, alpha=0.6, zorder=6))
 
-    for tag, port_z, color, desc, tdir in ports:
-        # Bulkhead union (interior face — flanged circle)
-        ax.add_patch(Circle(((cl_yd), (port_z)),
-                             (bh_outer_r), fc="#D0D0D0", ec=C_OUT,
-                             lw=1.8, zorder=8))
-        ax.add_patch(Circle(((cl_yd), (port_z)),
-                             (port_r), fc=color, ec=C_OUT,
-                             lw=1.2, alpha=0.6, zorder=9))
-        # tag on a short leader off the union circle (arrow points back at it)
-        leader(ax, (cl_yd), (port_z + tdir * bh_outer_r),
-               (cl_yd), (port_z + tdir * (bh_outer_r + 55)), tag,
-               fs=6.5, color="#000000", ha="center",
-               va="bottom" if tdir > 0 else "top",
-               arrow_style="-|>", font=FONT)
-        # Flange at bulkhead
-        draw_flange(ax, cl_yd, port_z, 'h', color, zo=8)
-
-    # ── Pipe system colors ───────────────────────────────────────────────────
-    C_PIPE_BLUE   = C_PIPE_FRESH     # Blue circuit (clean supply)
-    C_PIPE_BROWN  = C_PIPE_RECYCLE   # Brown circuit (recycled)
-    C_PIPE_BLACK  = C_PIPE_WASTE     # Black/waste
-    pipe_lw = 2.5
-
-    # ── IBC connection heights ───────────────────────────────────────────────
-    top_ibc_top = platform_z + IBC_H_1000
-    fill_conn_z = top_ibc_top - 80   # fill inlet near top of top-tier IBC
-    drain_conn_z = 185   # IBC butterfly valve centerline ~175-200mm above floor
-
-    near_ibc_cx = BLUE_IBC_Y + IBC_D / 2   # IBC-1/3 center Yd
-    far_ibc_cx  = IBC_FAR_Y + IBC_D / 2    # IBC-2/4 center Yd
-
-    # Side-entry inlet height — near the top of the top-tier totes.  The 1000L
-    # direct-stack leaves only ~52mm headroom, so there is NO top-cap access:
-    # every tote-top connection penetrates the tote's corridor-facing SIDE
-    # ~150mm past a flange, near the top (Z=2156).
-    side_entry_z = IBC_H_STK_1000 - 180          # 2156 — side inlet near tote top
-    near_side_yd = near_col_r                      # 1046 — near-column corridor face
-    far_side_yd  = far_col_l                       # 1316 — far-column corridor face
-    side_pen = 150                                 # penetration past the flange
-
-    # ── X1: Bulkhead → corridor header → SIDE-ENTRY into BOTH Blue totes ───
-    # A tee at the corridor centerline (fed by the bulkhead) feeds two branches
-    # that side-enter each Blue tote near the top.  No cross-connect — both Blue
-    # totes fill in parallel and gravity-equalize.
-    draw_pipe_path(ax, [cl_yd, cl_yd], [EXT_FILL_1_H, side_entry_z],
-                   PIPE_OD, PIPE_WALL, fc=C_PIPE_BLUE, ec="#1A4A90", zorder=7)
-    draw_pipe_path(ax, [cl_yd, near_side_yd - side_pen], [side_entry_z, side_entry_z],
-                   PIPE_OD, PIPE_WALL, fc=C_PIPE_BLUE, ec="#1A4A90", zorder=7)
-    draw_pipe_path(ax, [cl_yd, far_side_yd + side_pen], [side_entry_z, side_entry_z],
-                   PIPE_OD, PIPE_WALL, fc=C_PIPE_BLUE, ec="#1A4A90", zorder=7)
-    draw_tee_fitting(ax, cl_yd, side_entry_z, C_PIPE_BLUE)
-    for syd, fdir in ((near_side_yd, -1), (far_side_yd, +1)):
-        draw_flange(ax, syd, side_entry_z, 'v', C_PIPE_BLUE)
-        ax.annotate("", xy=((syd + fdir * (side_pen - 30)), (side_entry_z)),
-                    xytext=((syd + fdir * 10), (side_entry_z)),
-                    arrowprops=dict(arrowstyle="-|>", color=C_PIPE_BLUE, lw=1.5))
-    # V1 fill isolation on the vertical drop
-    _draw_valve_elev(ax, cl_yd, (EXT_FILL_1_H + side_entry_z) / 2,
-                     C_PIPE_BLUE, "V1", text_color="#000000")
-    # CV1 check valve on the near branch — prevents tote backflow into the header
-    _draw_check_valve_h(ax, (cl_yd + near_side_yd) / 2, side_entry_z,
-                        C_PIPE_BLUE, "CV1", text_color="#000000", flow_dir="right")
-
-    # ── X3: IBC-3 (near, bottom) → Bulkhead — BROWN drain ───────────────────
-    d3_yd = near_col_r  # corridor-facing edge of near IBC
-    # L-shaped path: vertical rise → 90° elbow → horizontal to bulkhead
-    draw_pipe_path(ax,
-                   [d3_yd, d3_yd, cl_yd + bh_outer_r + 5],
-                   [drain_conn_z, EXT_DRAIN_3_H, EXT_DRAIN_3_H],
-                   PIPE_OD, PIPE_WALL,
-                   fc=C_PIPE_BROWN, ec="#5A3020", zorder=7)
-    draw_flange(ax, d3_yd, drain_conn_z, 'v', C_PIPE_BROWN)
-    # V3 on vertical run
-    _draw_valve_elev(ax, d3_yd,
-                     drain_conn_z + (EXT_DRAIN_3_H - drain_conn_z) * 0.45,
-                     C_PIPE_BROWN, "V3")
-    # No discrete check valve on X3 — the P-05 Shurflo 2088 pump has an integral
-    # one-way check, so backflow into IBC-3 is already prevented (CV-3 dropped).
-    # Flow arrow toward wall
-    ax.annotate("", xy=((cl_yd - 5), (EXT_DRAIN_3_H)),
-                xytext=((cl_yd - 70), (EXT_DRAIN_3_H)),
-                arrowprops=dict(arrowstyle="-|>", color=C_PIPE_BROWN, lw=1.5))
-    # P-05 brown drain pump — on X3 vertical run below elbow
-    p05_z = EXT_DRAIN_3_H - 60
-    _draw_pump_symbol(ax, d3_yd - 60, p05_z, C_PIPE_BROWN, "P-05")
-    # Dashed connection from pump to pipe
-    ax.plot([(d3_yd - PIPE_HW), (d3_yd - 60 + 22)],
-            [(p05_z), (p05_z)],
-            color=C_PIPE_BROWN, lw=1.5, ls="--", zorder=7)
-
-    # ── X4: IBC-4 (far, bottom) → Bulkhead — WASTE drain ────────────────────
-    # X4 sits above the IBC-4 outlet, so P-03 pumps the whole drain.
-    d4_yd = far_col_l  # corridor-facing edge of far IBC
-    # L-shaped path: vertical rise → 90° elbow → horizontal to bulkhead
-    draw_pipe_path(ax,
-                   [d4_yd, d4_yd, cl_yd - bh_outer_r - 5],
-                   [drain_conn_z, EXT_DRAIN_4_H, EXT_DRAIN_4_H],
-                   PIPE_OD, PIPE_WALL,
-                   fc=C_PIPE_BLACK, ec="#333333", zorder=7)
-    draw_flange(ax, d4_yd, drain_conn_z, 'v', C_PIPE_BLACK)
-    # V4 on vertical run
-    _draw_valve_elev(ax, d4_yd,
-                     drain_conn_z + (EXT_DRAIN_4_H - drain_conn_z) * 0.45,
-                     C_PIPE_BLACK, "V4", lside="left")
-    # No discrete check valve on X4 — the P-03 Shurflo 2088 pump has an integral
-    # one-way check, so backflow into IBC-4 is already prevented (CV-4 dropped).
-    ax.annotate("", xy=((cl_yd + 5), (EXT_DRAIN_4_H)),
-                xytext=((cl_yd + 70), (EXT_DRAIN_4_H)),
-                arrowprops=dict(arrowstyle="-|>", color=C_PIPE_BLACK, lw=1.5))
-    # P-03 waste evacuation pump — on X4 vertical run below elbow
-    p03_z = EXT_DRAIN_4_H - 60
-    _draw_pump_symbol(ax, d4_yd + 60, p03_z, C_PIPE_BLACK, "P-03")
-    # Dashed connection from pump to pipe
-    ax.plot([(d4_yd + PIPE_HW), (d4_yd + 60 - 22)],
-            [(p03_z), (p03_z)],
-            color=C_PIPE_BLACK, lw=1.5, ls="--", zorder=7)
-
-    # ── Blue outflow manifold (X-direction, into the page) ───────────────────
-    # Two isolation valves (V-B1, V-B2) — one per IBC outlet — join at tee
-    # in corridor, then V-B3 after tee → single pipe to P-01 → spray bar.
-    # Blue outlets: 1" bulkheads low in the corridor face (the totes' own outlet valves are unused).
-    top_tier_base = platform_z  # floor of top-tier IBCs
-    blue_out_z = top_tier_base + drain_conn_z  # drain valve height on top-tier
-
-    # IBC-1 outlet (near column) — at corridor-facing drain valve
-    b1_yd = near_col_r  # valve face points toward corridor
-    pipe_stub_x(ax, b1_yd, blue_out_z, C_PIPE_BLUE,
-                "IBC-1\nOUTLET", label_side="right")
-    # Horizontal pipe from IBC-1 toward corridor center
-    draw_pipe_path(ax, [b1_yd, corr_l + 10], [blue_out_z, blue_out_z],
-                   PIPE_OD, PIPE_WALL,
-                   fc=C_PIPE_BLUE, ec="#1A4A90", zorder=7)
-    # V-B1 on this horizontal run
-    vb1_yd = (b1_yd + corr_l) / 2
-    _draw_valve_elev_h(ax, vb1_yd, blue_out_z, C_PIPE_BLUE, "VB1", text_color="#000000")
-
-    # IBC-2 outlet (far column) — at corridor-facing drain valve
-    b2_yd = far_col_l  # valve face points toward corridor
-    pipe_stub_x(ax, b2_yd, blue_out_z, C_PIPE_BLUE,
-                "IBC-2\nOUTLET", label_side="left")
-    # Horizontal pipe from IBC-2 toward corridor center
-    draw_pipe_path(ax, [corr_r - 10, b2_yd], [blue_out_z, blue_out_z],
-                   PIPE_OD, PIPE_WALL,
-                   fc=C_PIPE_BLUE, ec="#1A4A90", zorder=7)
-    # V-B2 on this horizontal run
-    vb2_yd = (b2_yd + corr_r) / 2
-    _draw_valve_elev_h(ax, vb2_yd, blue_out_z, C_PIPE_BLUE, "VB2", text_color="#000000")
-
-    # Tee fitting in corridor where both outlets merge
-    draw_tee_fitting(ax, corr_cx, blue_out_z, C_PIPE_BLUE)
-
-    # V-B3 after the tee — single merged pipe continues to P-01
-    vb3_z = blue_out_z - 60
-    draw_pipe_path(ax, [corr_cx, corr_cx], [vb3_z, blue_out_z],
-                   PIPE_OD, PIPE_WALL,
-                   fc=C_PIPE_BLUE, ec="#1A4A90", zorder=7)
-    _draw_valve_elev(ax, corr_cx, vb3_z + 15, C_PIPE_BLUE, "VB3", text_color="#000000")
-    # Merged pipe stub (X-direction → P-01 → spray bar)
-    pipe_stub_x(ax, corr_cx, vb3_z - 30, C_PIPE_BLUE,
-                "P-01 → SPRAY BAR", label_side="right", offset=225)
-
-    # ── Brown IBC-3 inlet ← DV-01 recycle (filtered, pH pass) ─────────────────
-    # The ONLY IBC-3 inflow: the filter train (fed by P-04 via DV-02 on the pinhole
-    # wall) exits SV-01 → 3W-DV-01, which sends pH-pass filtrate to the IBC-3 Brown
-    # buffer via a SIDE-ENTRY near the tote top on its corridor face (no top-cap
-    # access — direct-stack leaves ~52mm headroom).  pH fail → IBC-4 (below).
-    brown_in_z = IBC_H_1000 - 80  # near top of bottom-tier IBC-3
-    pipe_stub_x(ax, near_col_r, brown_in_z, C_PIPE_BROWN,
-                "DV-01 RECYCLE (pH PASS)\n→ IBC-3 SIDE-ENTRY\n(Brown buffer)", label_side="right")
-    draw_flange(ax, near_col_r, brown_in_z, 'v', C_PIPE_BROWN)
-
-    # ── Brown IBC-3 bottom tap → P-02 (recycle spray, wash 1) + P-05 ─────────
-    # One shared bottom tap (tee) feeds P-02 (recycled spray → ACC-02 → BV-05
-    # selector) and P-05 (drain → X3).  Offset below the X3 run to avoid a crossing.
-    brown_out_z = 250
-    pipe_stub_x(ax, near_col_r, brown_out_z, C_PIPE_BROWN,
-                "IBC-3 BOTTOM TAP →\nP-02 (RECYCLE SPRAY)\n+ P-05", label_side="right")
-
-    # ── Waste IBC-4 inlet ← the IBC-4 merge tee ──────────────────────────────
-    # DV-01 (pH fail) + DV-02 (heavy-contam waste) join at the merge tee on the
-    # drain-riser spine — each leg one-way into the tee (CV-2 / CV-3) — then ONE
-    # SIDE-ENTRY near the top of IBC-4 (no top-cap access).
-    waste_in_z = IBC_H_1000 - 80  # near top of bottom-tier IBC-4
-    pipe_stub_x(ax, far_col_l, waste_in_z, C_PIPE_BLACK,
-                "WASTE MERGE →\nIBC-4 SIDE-ENTRY\n(CV-2 / CV-3)", label_side="left", offset=70)
-    draw_flange(ax, far_col_l, waste_in_z, 'v', C_PIPE_BLACK)
-
-    # ── Pipe labels for bulkhead connections ─────────────────────────────────
-    leader(ax, (near_side_yd), (side_entry_z),
-           (BLUE_IBC_Y + IBC_D * 0.4), (side_entry_z + 130),
-           "X1 → BLUE SIDE-ENTRY\n(near top, Z=2156)\n150mm + flange · 1\" HDPE",
-           color=C_PIPE_BLUE, fs=5.5,
-           ha="right", va="bottom", arrow_style="-|>", font=FONT)
-    leader(ax, (near_col_r), (drain_conn_z),
-           (BLUE_IBC_Y + IBC_D * 0.7), (drain_conn_z - 80),
-           "X3 ← IBC-3 BOTTOM TAP\n(1\" BULKHEAD, BROWN\nBOTTOM NEAR)",
-           color=C_PIPE_BROWN, fs=5.5,
-           ha="right", va="top", arrow_style="-|>", font=FONT)
-    leader(ax, (far_col_l), (drain_conn_z),
-           (IBC_FAR_Y + IBC_D * 0.5), (drain_conn_z - 80),
-           "X4 ← IBC-4 BOTTOM PICKUP\n(1\" BULKHEAD, WASTE\nBOTTOM FAR)",
-           color=C_PIPE_BLACK, fs=5.5,
-           ha="left", va="top", arrow_style="-|>", font=FONT)
-
-    # ── Legend ───────────────────────────────────────────────────────────────
+    # ── Legend (this sheet's x-axis is INVERTED: text runs toward smaller Yd) ──
     leg_x = (YD_HI - 200)
     leg_top = (-200)
     leg_spacing = (33)
-
-    # Legend background box
-    n_leg_items = 8  # 4 pipes + cross-section + elbow + tee + check valve
-    # This sheet's x-axis is INVERTED, so the ha="left" legend text at leg_x+70 renders
-    # screen-rightward toward SMALLER data — the box must extend that way too. Anchor it
-    # just past the swatch and give it a negative width so it surrounds swatch + text.
-    leg_box_x = leg_x + (75)
-    leg_box_top = leg_top + leg_spacing * 0.5
-    leg_box_bot = leg_top - n_leg_items * leg_spacing + leg_spacing * 0.3
-    leg_box_w = -(880)
-    ax.add_patch(Rectangle((leg_box_x, leg_box_bot), leg_box_w,
-                            leg_box_top - leg_box_bot,
-                            fc="#F0F0F0", ec=C_OUT, lw=0.6, zorder=14))
-
-    legend_items = [
-        (C_PIPE_BLUE,   "BLUE CIRCUIT — Clean supply (fill side-entry near top, VB1/VB2 → tee → VB3 → P-01 → spray bar)"),
-        (C_PIPE_BROWN,  "BROWN CIRCUIT — Recycled (DV-01 pH-pass filtrate → IBC-3 side-entry; IBC-3 tap → P-02 recycle spray + P-05 → X3)"),
-        (C_PIPE_BLACK,  "BLACK/WASTE — DV-01 fail + DV-02 waste → merge tee (CV-2/CV-3) → IBC-4 side-entry; P-03 drain pump → X4"),
+    items = [
+        ("pipe", C_PIPE_FRESH, "BLUE — X1 → CV-1 → BV-16 / BV-17 → IBC-1 / IBC-2 caps; cap draws → BV-12 / BV-13 → draw tee → P-01"),
+        ("pipe", C_PIPE_RECYCLE, "BROWN — DV-01 recycle → IBC-3 cap; IBC-3 draw → BV-14 → tee → P-02 (spray) / P-05 (drain → X3)"),
+        ("pipe", C_PIPE_WASTE, "WASTE — DV-01 fail + DV-02 waste → merge (CV-2 / CV-3) → IBC-4 cap; IBC-4 draw → BV-15 → P-03 → X4"),
+        ("flex", None, "FLEX JUMPER — 1/2in braided PVC hose + barbs, at every cap line"),
+        ("valve", None, "BALL VALVE — SMC PVC250 1/2in, quarter-turn"),
+        ("check", None, "CHECK VALVE — CV-1 on the X1 fill"),
     ]
-    ec_map6 = {C_PIPE_FRESH: "#1A4A90", C_PIPE_RECYCLE: "#3E2A1A", C_PIPE_WASTE: "#111111"}
-    for i, (color, desc) in enumerate(legend_items):
+    leg_box_bot = leg_top - len(items) * leg_spacing + leg_spacing * 0.3
+    ax.add_patch(Rectangle((leg_x + 75, leg_box_bot), -880, leg_top + leg_spacing * 0.5 - leg_box_bot,
+                           fc="#F0F0F0", ec=C_OUT, lw=0.6, zorder=14))
+    for i, (kind, color, desc) in enumerate(items):
         y = leg_top - i * leg_spacing
-        lx0 = leg_x / (1)  # back to mm
-        ly0 = y / (1)
-        draw_pipe_path(ax, [lx0, lx0 + 60], [ly0, ly0],
-                        PIPE_OD * 0.6, PIPE_WALL,
-                        fc=color, ec=ec_map6.get(color, C_OUT), zorder=15)
-        ax.text(leg_x + (-10), y, desc,
-                ha="left", va="center", fontsize=5.5, color=color,
-                **FONT, zorder=15)
-
-    # Cross-section circle legend
-    y_cs = leg_top - len(legend_items) * leg_spacing
-    r_cs = PIPE_OD / 2 / ((1))  # scaled radius
-    w_cs = PIPE_WALL / ((1))
-    draw_pipe_end(ax, leg_x + (30), y_cs, (PIPE_OD / 2), (PIPE_WALL),
-                  fc="#A0A0A0", ec=C_OUT, zorder=15)
-    ax.text(leg_x + (-10), y_cs,
-            "PIPE CROSS-SECTION (running in X direction, into page)",
-            ha="left", va="center", fontsize=5.5, color=C_DIM,
-            **FONT, zorder=15)
-
-    # Elbow fitting legend — draw a small sample elbow
-    y_el = y_cs - leg_spacing
-    el_x0 = leg_x / (1)
-    el_z0 = y_el / (1)
-    el_size = 20
-    draw_pipe_path(ax,
-                   [el_x0, el_x0 + el_size, el_x0 + el_size],
-                   [el_z0 - el_size / 2, el_z0 - el_size / 2, el_z0 + el_size / 2],
-                   PIPE_OD * 0.6, PIPE_WALL,
-                   fc="#A0A0A0", ec=C_OUT, zorder=15)
-    ax.text(leg_x + (-10), y_el,
-            "90° ELBOW FITTING (1\" HDPE NPT — Banjo LE100 or equiv.)",
-            ha="left", va="center", fontsize=5.5, color=C_DIM,
-            **FONT, zorder=15)
-
-    # Tee fitting legend
-    y_tee = y_el - leg_spacing
-    s_el = PIPE_OD * 0.5  # fitting block half-size for tee symbol
-    ax.add_patch(Rectangle((leg_x + (30) - (s_el), y_tee - (s_el)),
-                            (2 * s_el), (2 * s_el),
-                            fc="#A0A0A0", ec=C_OUT, lw=1.2, alpha=0.35, zorder=15))
-    ax.text(leg_x + (30), y_tee, "T", ha="center", va="center",
-            fontsize=4.5, color="white", fontweight="bold", **FONT, zorder=16)
-    ax.text(leg_x + (-10), y_tee,
-            "TEE FITTING (1\" HDPE NPT — Banjo TEE100 or equiv.)",
-            ha="left", va="center", fontsize=5.5, color=C_DIM,
-            **FONT, zorder=15)
-
-    # Check valve legend
-    y_cv = y_tee - leg_spacing
-    cv_vs = 10
-    tri_cv = Polygon([(leg_x + (30 - cv_vs), y_cv - (cv_vs)),
-                       (leg_x + (30 - cv_vs), y_cv + (cv_vs)),
-                       (leg_x + (30 + cv_vs), y_cv)], closed=True,
-                      fc="#A0A0A0", ec=C_OUT, lw=1.0, alpha=0.45, zorder=15)
-    ax.add_patch(tri_cv)
-    ax.plot([leg_x + (30 - cv_vs), leg_x + (30 - cv_vs)],
-            [y_cv - (cv_vs + 3), y_cv + (cv_vs + 3)],
-            color=C_OUT, lw=1.8, zorder=16)
-    ax.text(leg_x + (-10), y_cv,
-            "CHECK VALVE (CV-1 1\" on the X1 fill; CV-2/CV-3 ½\" on the waste legs into the IBC-4 merge)",
-            ha="left", va="center", fontsize=5.5, color=C_DIM,
-            **FONT, zorder=15)
+        if kind == "pipe":
+            draw_pipe_path(ax, [leg_x, leg_x + 60], [y, y], PUMP_PIPE_OD, PUMP_PIPE_WALL,
+                           fc=color, ec=_EC.get(color, C_OUT), zorder=15)
+        elif kind == "flex":
+            ax.plot([leg_x, leg_x + 60], [y, y], color="#E0A800", lw=4.5, solid_capstyle="butt", zorder=15)
+        elif kind == "valve":
+            valve_ball(ax, leg_x + 30, y, 11, C_OUT, zorder=15)
+        else:
+            valve_check(ax, leg_x + 30, y, 11, C_PIPE_FRESH, flow="left", zorder=15)
+        ax.text(leg_x + (-10), y, desc, ha="left", va="center", fontsize=5.5,
+                color=color or C_DIM, **FONT, zorder=15)
 
     # ── Dimensions ───────────────────────────────────────────────────────────
-    dim_yd = cl_yd + plate_w / 2 + 100
+    dim_yd = cl_yd + 250
     for port_z, label in [ (EXT_DRAIN_4_H, f"X4: {EXT_DRAIN_4_H}mm"),
                            (EXT_DRAIN_3_H, f"X3: {EXT_DRAIN_3_H}mm"),
                            (EXT_FILL_1_H, f"X1: {EXT_FILL_1_H}mm"),]:
@@ -1680,23 +1232,18 @@ def sheet5():
     # ── Notes ────────────────────────────────────────────────────────────────
     notes = [
         "INTERNAL PLUMBING ELEVATION NOTES:",
-        "1. Sealed end wall internal plumbing, from inside looking +X (near/pinhole wall at right, far wall at left). All internal pipe 1\" ",
-        "   HDPE SDR-11 (2\" NPT at bulkhead unions).",
-        "2. Every tote connection is a 1\" bulkhead through the tote's corridor face. The totes' own outlet valves are unused (closed).",
-        "3. X1 fill: a corridor header tees to BOTH Blue totes; each branch SIDE-ENTERS the tote's corridor face near the top (Z=2156), penetrating",
-        "   150mm past a flange. NO top-cap access — the 1000L direct-stack leaves ~52mm headroom. Filled in parallel; a low 1\" equalization",
-        "   tie (bulkhead + 1\" flex jumper at EACH tote, off this view at X5500) balances the two Blue levels.",
-        "4. Each tote bulkhead (8×) carries a 1\" flex jumper to the rigid run.",
-        "5. Fill header + drains run in the clear corridor behind the panel support frame (clear of the uprights), matching the 3D model.",
-        "6. Blue outflow: IBC-1 outlet → VB1 → tee ← VB2 ← IBC-2 outlet; after tee → VB3 → P-01 → spray bar.",
-        "7. Ball valves: Banjo V100FP 1\" polypropylene full-port, quarter-turn. All hand-operated.",
-        f"8. Drains are PUMPED: P-05 (Brown) → X3 (Z={EXT_DRAIN_3_H}mm), P-03 (Waste) → X4 (Z={EXT_DRAIN_4_H}mm) — both ports sit above the bottom-tier totes' outlets.",
-        "9. 90° elbows (Banjo LE100) at all bends. Flanges at all bulkhead and IBC connections.",
-        "10. Check valves: CV-1 (1\" NPT spring) on the X1 fill; CV-2/CV-3 (½\") on the two waste legs into the IBC-4 merge tee, so",
-        "    one leg can't back-feed the other. The X3/X4 drains are pump-driven (P-05/P-03); the Shurflo 2088 pumps have integral checks.",
-        "11. RECYCLE: P-04 draws from the tray sump → SV-02 → 3W-DV-02 (filter train F1→F3, or heavy-contam waste → IBC-4). The filter train",
-        "    exits SV-01 → 3W-DV-01: pH pass → IBC-3 (Brown buffer) via side-entry, pH fail → IBC-4. P-02 draws IBC-3 for the recycled (wash 1) spray.",
-        "12. ALL tote-top connections are SIDE-ENTRY near the top (X1 fill, DV-01 recycle, IBC-4 waste merge) — no top-cap access (52mm headroom).",
+        "1. Sealed end wall internal plumbing, from inside looking +X (near/pinhole wall at right, far wall at left). Pipe routes are projected",
+        "   from the 3D model; runs at different depths overlap in this view (see Sheet 4 for the plan).",
+        "2. Every tote connects through its TOP CAP only — Cary 26WA34, two 2in NPT ports, each a 2in MNPT × 1/2in FNPT bushing (McMaster 4596K437):",
+        "   a dip-tube draw + one inflow per tote. No tote-wall penetrations; each bottom outlet is capped (clean-out only).",
+        "3. Each tote breathes through a Cary 26WA46 pressure/vacuum vent in the bottle top beside the cap — no vent valves.",
+        "4. Tote lines are 1/2in Sch-40 PVC, each with a 1/2in braided-hose flex jumper at the cap.",
+        "5. The bottom tier's cap lines run under the upper pallet's open underside to the corridor face; fit them before the Blue tote stacks on.",
+        "6. Blue: X1 → CV-1 → fill tee → BV-16 (IBC-1) / BV-17 (IBC-2) → caps. Draws: IBC-1 / IBC-2 → BV-12 / BV-13 → draw tee → BV-01 → P-01.",
+        "7. Brown: DV-01 pH-pass recycle → IBC-3 cap. IBC-3 draw → BV-14 → tee → P-02 (recycled spray) and P-05 (drain → X3).",
+        "8. Waste: DV-01 pH-fail + DV-02 heavy-contam legs → merge tee, each one-way (CV-2 / CV-3) → IBC-4 cap. IBC-4 draw → BV-15 → P-03 → X4.",
+        f"9. Drains are PUMPED: P-05 → X3 (Z={EXT_DRAIN_3_H}mm), P-03 → X4 (Z={EXT_DRAIN_4_H}mm). The Shurflo 2088 pumps carry integral checks.",
+        "10. Ball valves SMC PVC250 1/2in, quarter-turn, hand-operated. CV-1 (1/2in) on the X1 fill.",
     ]
     draw_notes(ax, notes, (YD_LO + 1530), (-180), spacing=(22),
                fs=7, font=FONT, width=1500)
@@ -1704,7 +1251,7 @@ def sheet5():
     # ── Title block ──────────────────────────────────────────────────────────
     title_block(ax, "SHEET 5 OF 5",
                 drawing_title="IBC STACKING & SECURING",
-                subtitle="INTERNAL PLUMBING ELEVATION — ALL WATER SYSTEM CONNECTIONS",
+                subtitle="INTERNAL PLUMBING ELEVATION — TOP-CAP CONNECTIONS",
                 scale_note="Axes in mm - VIEW FROM INSIDE",
                 height=0.04)
 
@@ -1712,124 +1259,6 @@ def sheet5():
     plt.close(fig)
     print("  docs/assets/ibc-stacking-sheet5.png saved")
 
-
-def _draw_valve_elev(ax, yd, z, color, label, lside="right", text_color=None):
-    """Draw a ball valve symbol (bowtie in white circle) in elevation view at (yd, z).
-    On a VERTICAL pipe — so the label is leadered out to the SIDE (lside), not buried in
-    the symbol. text_color overrides the label colour (default = the pipe colour, which is
-    readable on the light background; pass e.g. 'white' if the label sits on a dark fill)."""
-    vs = 18  # half-size in mm
-    cr = vs * 1.6  # circle radius in mm
-    # White circle background
-    circ = plt.Circle(((yd), (z)),
-                       abs((cr) - (0)),  # radius in data coords
-                       fc="white", ec=color, lw=1.5, zorder=11)
-    ax.add_patch(circ)
-    # Bowtie oriented horizontally (left/right triangles meeting at center)
-    tri1 = Polygon([((yd - vs), (z - vs)),
-                     ((yd - vs), (z + vs)),
-                     ((yd), (z))], closed=True,
-                    fc=color, ec=C_OUT, lw=1.0, alpha=0.5, zorder=12)
-    tri2 = Polygon([((yd + vs), (z - vs)),
-                     ((yd + vs), (z + vs)),
-                     ((yd), (z))], closed=True,
-                    fc=color, ec=C_OUT, lw=1.0, alpha=0.5, zorder=12)
-    ax.add_patch(tri1)
-    ax.add_patch(tri2)
-    if label:
-        # leader the label out to the side (inversion-aware), not white-on-symbol
-        inv = ax.get_xlim()[0] > ax.get_xlim()[1]
-        screen_right = (lside == "right")
-        ddir = (-1 if inv else 1) * (1 if screen_right else -1)
-        leader(ax, (yd + ddir * cr), (z),
-               (yd + ddir * (cr + 48)), (z), label,
-               fs=5, color=text_color or color,
-               ha="left" if screen_right else "right",
-               va="center", font=FONT)
-
-
-def _draw_valve_elev_h(ax, yd, z, color, label, lup=True, text_color=None):
-    """Draw a ball valve symbol (bowtie in white circle) on a HORIZONTAL pipe in elevation.
-    Bowtie axis perpendicular to flow — oriented vertically. The label is leadered ABOVE
-    (lup) or below the symbol instead of being buried white inside it. text_color overrides
-    the label colour (default = the pipe colour)."""
-    vs = 18  # half-size in mm
-    cr = vs * 1.6  # circle radius in mm
-    # White circle background
-    circ = plt.Circle(((yd), (z)),
-                       abs((cr) - (0)),  # radius in data coords
-                       fc="white", ec=color, lw=1.5, zorder=11)
-    ax.add_patch(circ)
-    # Top triangle (pointing down)
-    tri1 = Polygon([((yd - vs), (z + vs)),
-                     ((yd + vs), (z + vs)),
-                     ((yd), (z))], closed=True,
-                    fc=color, ec=C_OUT, lw=1.0, alpha=0.5, zorder=12)
-    # Bottom triangle (pointing up)
-    tri2 = Polygon([((yd - vs), (z - vs)),
-                     ((yd + vs), (z - vs)),
-                     ((yd), (z))], closed=True,
-                    fc=color, ec=C_OUT, lw=1.0, alpha=0.5, zorder=12)
-    ax.add_patch(tri1)
-    ax.add_patch(tri2)
-    if label:
-        # leader the label above/below the symbol, not white-on-symbol
-        zdir = 1 if lup else -1
-        leader(ax, (yd), (z + zdir * cr),
-               (yd), (z + zdir * (cr + 42)), label,
-               fs=5, color=text_color or color, ha="center",
-               va="bottom" if lup else "top", font=FONT)
-
-
-def _draw_check_valve_h(ax, yd, z, color, label, text_color=None, flow_dir="right"):
-    """Draw a check valve (non-return valve) on a HORIZONTAL pipe.
-
-    Triangle pointing in flow direction with a perpendicular bar at the
-    upstream end (the seat).  flow_dir: 'left' or 'right'.
-    """
-    vs = 16  # half-size in mm
-    if flow_dir == "right":
-        # Triangle pointing right  →
-        tri = Polygon([((yd - vs), (z - vs)),
-                        ((yd - vs), (z + vs)),
-                        ((yd + vs), (z))], closed=True,
-                       fc=color, ec=C_OUT, lw=1.0, alpha=0.45, zorder=11)
-        # Bar at upstream (left) end
-        ax.plot([(yd - vs), (yd - vs)], [(z - vs - 4), (z + vs + 4)],
-                color=C_OUT, lw=2.0, zorder=12)
-    else:
-        # Triangle pointing left  ←
-        tri = Polygon([((yd + vs), (z - vs)),
-                        ((yd + vs), (z + vs)),
-                        ((yd - vs), (z))], closed=True,
-                       fc=color, ec=C_OUT, lw=1.0, alpha=0.45, zorder=11)
-        # Bar at upstream (right) end
-        ax.plot([(yd + vs), (yd + vs)], [(z - vs - 4), (z + vs + 4)],
-                color=C_OUT, lw=2.0, zorder=12)
-    ax.add_patch(tri)
-    if label:
-        ax.text((yd), (z + vs + 14), label,
-                ha="center", va="bottom", fontsize=4.5,
-                color=color if text_color == None else text_color,
-                fontweight="bold", **FONT, zorder=13)
-
-
-def _draw_pump_symbol(ax, yd, z, color, label):
-    """Draw a pump symbol (circle with arrow) in elevation view."""
-    r = 22
-    ax.add_patch(Circle(((yd), (z)), (r),
-                         fc=color, ec=C_OUT, lw=1.8, alpha=0.3, zorder=11))
-    # Triangle inside (flow direction indicator)
-    ts = 12
-    tri = Polygon([((yd - ts), (z - ts)),
-                    ((yd - ts), (z + ts)),
-                    ((yd + ts), (z))], closed=True,
-                   fc=color, ec=C_OUT, lw=1.0, alpha=0.6, zorder=12)
-    ax.add_patch(tri)
-    if label:
-        ax.text((yd), (z + r + 12), label,
-                ha="center", va="bottom", fontsize=5.5, color=color,
-                fontweight="bold", **FONT, zorder=13)
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Main

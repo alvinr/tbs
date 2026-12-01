@@ -259,13 +259,13 @@ def tray_ref_patch():
 SPRAYBAR_LABELS = [   # (instance name, text, leader Δx,Δy,Δz mm)
     ("Processing Tray", "PROCESSING TRAY", 500, -700, 700),
 ]
-SPRAYBAR_POINT_LABELS = [   # (x,y,z,text,Δx,Δy,Δz)
+SPRAYBAR_POINT_LABELS = [   # (x,y,z,text,Δx,Δy,Δz), or (part name,text,Δx,Δy,Δz) for a tip on that part
     (1400, 1180,  60, "SPRAY BEAM\n(38 sq RHS + 3/4-in LDPE bore)", 0, -900,  650),
     (  XL, 1180,  60, "WHEEL CARRIAGE\n(saddle clamp + 2 wheels)", -750, -350, 600),
     (  XR, 1180,  60, "WHEEL CARRIAGE",                          700, -350,  600),  # 2nd (right) carriage
     ( 950, 1180,  18, "SPRAY NOZZLES\n(39 90-deg down-jets @ 100mm)", 250, -950,  380),
-    (2399, 1180,  90, "FEED POLE + BALL JOINT",                 700, -250,  800),  # anchor on the ball-joint socket
-    (2399, 1200,  70, "CENTER FEED\n(single inlet tee)",       -600, -700,  650),  # anchor on the center feed tee
+    ("Ball-Joint Socket (20mm)", "FEED POLE + BALL JOINT",     700, -250,  800),
+    ("Feed Flex Connector", "CENTER FEED\n(single inlet tee)", -600, -700,  650),   # where the feed enters the manifold
     (4550,   80,   0, "DRAIN SUMP",                             200, -600,  450),  # tray drain sump (near-right corner)
 ]
 
@@ -280,13 +280,17 @@ def spraybar_labels():
             f'if inst\n'
             f'  bb = inst.bounds\n'
             f'  anc = Geom::Point3d.new(bb.center.x, bb.center.y, bb.max.z)\n'
-            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.mm(dx)}, {draw.mm(dy)}, {draw.mm(dz)}))\n'
+            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'  txt.layer = model.layers["Labels"] rescue nil\n'
             f'end')
-    for x, y, z, text, dx, dy, dz in SPRAYBAR_POINT_LABELS:
+    for row in SPRAYBAR_POINT_LABELS:
+        if isinstance(row[0], str):
+            rows.append(draw.ruby_part_label(*row))
+            continue
+        x, y, z, text, dx, dy, dz = row
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
-            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.mm(dx)}, {draw.mm(dy)}, {draw.mm(dz)}))\n'
+            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'txt.layer = model.layers["Labels"] rescue nil')
     return '\n'.join(rows)
 
@@ -525,9 +529,9 @@ if __name__ == "__main__":
             f.write(ruby)
         print(f"  {out} saved ({len(ruby)} bytes)")
     if args.send:
-        from sketchup_client import send_ruby, SketchupError
+        from sketchup_client import send_model, SketchupError
         try:
-            print(f"  SketchUp: {send_ruby(ruby)}")
+            print(f"  SketchUp: {send_model(ruby)}")
         except SketchupError as e:
             print(f"  error: {e}", file=sys.stderr)
             sys.exit(1)

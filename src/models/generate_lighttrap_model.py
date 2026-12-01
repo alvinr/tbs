@@ -25,7 +25,6 @@ Usage
     python3 src/models/generate_lighttrap_model.py           # print Ruby
     python3 src/models/generate_lighttrap_model.py --save     # write lighttrap.rb
     python3 src/models/generate_lighttrap_model.py --send     # push to SketchUp
-    python3 src/models/generate_lighttrap_model.py --send --skp   # + save .skp
 """
 
 import os
@@ -50,9 +49,14 @@ DRUM_CX, DRUM_CY, DRUM_R, DRUM_H = ov.DRUM_CX, ov.DRUM_CY, ov.DRUM_R, ov.DRUM_H_
 PANEL_CENTER_T = ov.PANEL_CENTER_T            # 120 — center-zone thickness (X)
 PANEL_CORNER_T = ov.PANEL_CORNER_T            # corner-zone thickness (report §2.1)
 PANEL_FLOOR_GAP = ov.PANEL_FLOOR_GAP          # 217 — center-zone leaf-bottom (= tbs_constants, via ov)
-from tbs_constants import PANEL_FLOOR_GAP_SIDE
+from tbs_constants import PANEL_FLOOR_GAP_SIDE, FLOOR_PLATE_T
 from tbs_constants import PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CUT_YD, PANEL_FAN_BAND_Z   # panel_pivot (Phase 1)
 from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T
+
+# Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
+# outside the door frame). Each leaf is built in LOCAL coords with its origin at
+# this hinge so a Dynamic-Component RotZ swings it open/closed.
+DOOR_HINGE_X = -85
 PANEL_FLOOR_GAP_SIDE = PANEL_FLOOR_GAP_SIDE   # 282 — corner-zone stepped bottom (clears the bare walkway cantilever legs; hingepanel Sheet 15)
 from tbs_constants import APRON_FIX_W   # far-pivot fixed-stub width (Yd): no pull-out strip there (would foul the Ø89 pivot post)
 YD_L, YD_R = ov.PANEL_CORNER_YD_L, ov.PANEL_CORNER_YD_R   # 653, 1709 step lines
@@ -144,19 +148,19 @@ TAGS = ["Context", "Door Frame", "Pivot Axle",
 LIGHTTRAP_LABELS = [
     ("Fixed Door Frame",                "DOOR FRAME",                    -500, -200,  800),
     ("Panel Swing",                     "HINGE PANEL\n(swings 56° for transport)", 550, -100, 1250),
-    ("Cargo Doors",                     "CARGO DOORS",                   -100, -1600,  150),
     ("Processing Tray (partial)",       "PROCESSING TRAY",                950,  500,  300),
 ]
-# Point-anchored (x,y,z,text,Δx,Δy,Δz). Used for parts nested in a DC (drum, Fan B)
+# Point-anchored (x,y,z,text,Δx,Δy,Δz), or (part name,text,Δx,Δy,Δz) for a tip on that part. Used for parts nested in a DC (drum, Fan B)
 # AND for components whose bounds-CENTRE lands between paired parts (walkways) or off
 # the rail (film-plane rails) — anchor on the actual near member.
 LIGHTTRAP_POINT_LABELS = [
     (-400, 1181, 1700, "LIGHT-TRAP DRUM\n(revolving door)", -750,    0,  650),
     ( 150,  365,  700, "FAN B (intake)",                    -200, -650, 1000),
     ( 175, 2287, 1600, "PIVOT POST Ø89 CHS\n(= film far-left post)", 550, -200, 700),  # the swing axis
-    (1035,  150,   73, "WALKWAYS",                           250, -750,  900),    # near walkway strip
-    ( 170, 1181, 2268, "FILM-PLANE RAILS\n(left pair removable)", 1400, 0, 300),  # top-left FP rail
-    (SOCKET[0], 0, 1075, "TRANSPORT STAY anchor\n(bolted plates; rod→wall when swung)", 300, -300, 700),
+    (DOOR_HINGE_X, -C_WID / 4, C_HGT / 2, "CARGO DOORS",     -100, -1600,  150),   # mid open near leaf (the DC swings it open after the labels are drawn)
+    ("Walkway Near (partial)", "WALKWAYS",                   250, -750,  900),
+    ("U-rail REMOVABLE (out for transport) web TL", "FILM-PLANE RAILS\n(left pair removable)", 1400, 0, 300),
+    ("Stay inside plate", "TRANSPORT STAY anchor\n(bolted plates; rod→wall when swung)", 300, -300, 700),
 ]
 
 
@@ -166,18 +170,15 @@ def lighttrap_labels():
     for parts nested inside a DC."""
     rows = []
     for name, text, dx, dy, dz in LIGHTTRAP_LABELS:
-        rows.append(
-            f'inst = entities.grep(Sketchup::ComponentInstance).find {{ |i| i.name == "{name}" }}\n'
-            f'if inst\n'
-            f'  bb = inst.bounds\n'
-            f'  anc = Geom::Point3d.new(bb.center.x, bb.center.y, bb.max.z)\n'
-            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.mm(dx)}, {draw.mm(dy)}, {draw.mm(dz)}))\n'
-            f'  txt.layer = model.layers["Labels"] rescue nil\n'
-            f'end')
-    for x, y, z, text, dx, dy, dz in LIGHTTRAP_POINT_LABELS:
+        rows.append(draw.ruby_component_label(name, text, dx, dy, dz))
+    for row in LIGHTTRAP_POINT_LABELS:
+        if isinstance(row[0], str):                 # (part name, text, leader) — tip on that part
+            rows.append(draw.ruby_part_label(*row))
+            continue
+        x, y, z, text, dx, dy, dz = row
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
-            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.mm(dx)}, {draw.mm(dy)}, {draw.mm(dz)}))\n'
+            f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'txt.layer = model.layers["Labels"] rescue nil')
     return '\n'.join(rows)
 
@@ -627,9 +628,9 @@ def axle():
         ruby_box("Pivot roof mount plate", x0, y0, C_HGT - PT, PW, PD, PT, color=c),
         ruby_cylinder("Pivot thrust collar", PIVOT_X, PIVOT_YD, 130, 75, 25, color=c, axis="z"),
     ]
-    for dx in (-BDX, BDX):                           # 4× M12 down into the sub-plate's tapped bosses
+    for dx in (-BDX, BDX):                           # 4× M12 through the mount plate, threaded into the tapped sub-plate
         for dy in (-BDY, BDY):
-            p.append(draw.ruby_bolt("Pivot plate → sub-plate bolt M12", PIVOT_X + dx, PIVOT_YD + dy, z0, PT,
+            p.append(draw.ruby_bolt("Pivot plate → sub-plate bolt M12", PIVOT_X + dx, PIVOT_YD + dy, 0, z0 + PT,
                                     radius=6, axis="z", color="#3A3A42", head="far", nut=None))
     return '\n'.join(p)
 
@@ -887,10 +888,6 @@ def _rail_saddle(ys, z):
     ])
 
 
-# Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
-# outside the door frame). Each leaf is built in LOCAL coords with its origin at
-# this hinge so a Dynamic-Component RotZ swings it open/closed.
-DOOR_HINGE_X = -85
 
 
 def door_leaf_local(side):
@@ -1309,7 +1306,7 @@ _STRIP_NEAR    = (0, YD_L)                 # near corner zone Yd (0..653)
 _STRIP_FAR     = (YD_R, C_WID - APRON_FIX_W)  # far corner zone Yd (1709..2162)
 
 # Cut-sheet blanks — SINGLE SOURCE for the plywood cut sheet + hingepanel Sheet 16.
-APRON_BASE_BLANK = (C_WID, APRON_BASE_TOP)                                     # (2362, 130) — fixed full-width base
+APRON_BASE_BLANK = (C_WID, APRON_BASE_TOP - FLOOR_PLATE_T)                     # (2362, 122) — fixed full-width base, on the 8mm sub-plate
 APRON_NEAR_BLANK = (_STRIP_NEAR[1] - _STRIP_NEAR[0], _STRIP_TOP - APRON_BASE_TOP)  # (653, 152) — near pull-out strip
 APRON_FAR_BLANK  = (_STRIP_FAR[1] - _STRIP_FAR[0], _STRIP_TOP - APRON_BASE_TOP)    # (453, 152) — far pull-out strip
 STUB_BLANK = (PIVOT_YD - (C_WID - APRON_FIX_W), CORNER_BOT - APRON_BASE_TOP)       # (125, 152) — far-pivot region (far_leaf bottom)
@@ -1334,7 +1331,7 @@ _Z_BODY = APRON_BASE_TOP - APRON_CHAM   # 112 — base body top / chamfer bottom
 
 
 def apron_base_geom():
-    """FIXED full-width base (Z0..130), continuous — never moves. 18mm ply (X22..40), built as ONE
+    """FIXED full-width base (Z8..130, on the floor-anchor sub-plate), continuous — never moves. 18mm ply (X22..40), built as ONE
     continuous prism per Yd zone (chamfer integral to the base, not a separate wedge): the corner zones
     have the 45° chamfered top (ext-low X22=Z112 → int-high X40=Z130) = the pull-out strip seat (Sheet 16
     Detail D); the center + far-pivot top is flat at Z130. Plus a strip brush over the drum-cage width
@@ -1344,11 +1341,12 @@ def apron_base_geom():
             (_STRIP_NEAR[1], _STRIP_FAR[0], False),      # center drum bay — flat top
             (_STRIP_FAR[0], _STRIP_FAR[1], True),        # far corner — chamfered strip seat
             (_STRIP_FAR[1], C_WID, False)]               # far-pivot — flat top
+    # The base stands ON the left floor-anchor sub-plate (which runs under it from X0), so it starts at Z = FLOOR_PLATE_T.
     parts = []
     for y0, y1, cham in segs:
         top = [(40, APRON_BASE_TOP), (APRON_X0, _Z_BODY)] if cham else [(40, APRON_BASE_TOP), (APRON_X0, APRON_BASE_TOP)]
         parts.append(_prism_xz("Apron fixed base (chamfered seat)" if cham else "Apron fixed base",
-                     [(APRON_X0, 0), (40, 0)] + top, y0, y1 - y0, C_PLY, 1.0))
+                     [(APRON_X0, FLOOR_PLATE_T), (40, FLOOR_PLATE_T)] + top, y0, y1 - y0, C_PLY, 1.0))
     parts.append(ruby_box("Apron base top brush (cage)", -1, cgL, APRON_BASE_TOP, 30, cgR - cgL, LT_CAGE_BOT - APRON_BASE_TOP, color=C_SEAL))
     for i in range(int((cgR - cgL) // 12)):
         yc = cgL + 6 + i * 12
@@ -1963,8 +1961,6 @@ if __name__ == "__main__":
                         help="Write Ruby to src/models/lighttrap.rb")
     parser.add_argument("--send", action="store_true",
                         help="Send the Ruby straight to the running SketchUp")
-    parser.add_argument("--skp", action="store_true",
-                        help="After --send, save models/lighttrap.skp")
     args = parser.parse_args()
 
     ruby = generate_ruby()
@@ -1976,22 +1972,12 @@ if __name__ == "__main__":
         print(f"  {out} saved ({len(ruby)} bytes)")
 
     if args.send:
-        from sketchup_client import send_ruby, SketchupError
+        from sketchup_client import send_model, SketchupError
         try:
-            print(f"  SketchUp: {send_ruby(ruby)}")
+            print(f"  SketchUp: {send_model(ruby)}")
         except SketchupError as e:
             print(f"  error: {e}", file=sys.stderr)
             sys.exit(1)
-
-    if args.skp:
-        if not args.send:
-            print("  --skp requires --send", file=sys.stderr)
-            sys.exit(1)
-        from sketchup_client import send_ruby
-        skp = os.path.abspath(os.path.join(os.path.dirname(__file__),
-                                           "..", "..", "models", "lighttrap.skp"))
-        print(f"  saving {skp} ...")
-        print("  " + send_ruby('m=Sketchup.active_model; "saved=#{m.save(' + repr(skp) + ')}"'))
 
     if not args.save and not args.send:
         print(ruby)

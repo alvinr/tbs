@@ -97,8 +97,8 @@ All pumps are identical Shurflo 2088-554-144 units: 12VDC, 3.5 GPM, 45 PSI,
 self-priming diaphragm. Vertical mount, ports at the head, 127mm body width ×
 216mm body height × ~114mm protrusion. Each mounts on a stainless 4-bolt bracket
 through the plywood. They sit in a single vertical column in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor;
-P-01 draws the Blue manifold (both top-tier totes), P-02 and P-05 share the IBC-3 bottom tap (near
-column), and P-03 draws IBC-4 (far column).
+P-01 draws both top-tier Blue totes through dip tubes in their top caps, P-02 and P-05 share IBC-3's dip-tube draw (near
+column), and P-03 draws IBC-4's dip tube (far column).
 
 #### Pump electrical — Circuit C1 (corridor) / C2 (tray drain)
 
@@ -106,8 +106,10 @@ The pump circuit is **dual-fused** off the Blue Sea fuse block, both legs under 
 master pump switch on the Electrical Panel (EP)** ([Electrical Report §7.2–7.3](electrical-report.md)):
 
 - **C1** (15A fuse, 12 AWG dry feed) runs the ceiling trunk to a **12V DC distribution block**
-  (positive + shared negative bus) on the rear of the corridor panel; from it a short 14 AWG
-  marine-duplex branch feeds each of the four corridor pumps.
+  (positive + shared negative bus) on the front face of the corridor panel's rear board, above the
+  pump shirt and facing the corridor, so it can be reached for service; its cables run down the gap
+  between the shirt and the rear board, and a short 14 AWG marine-duplex branch through the shirt
+  feeds each of the four corridor pumps.
 - **C2** (10A fuse, 12 AWG) is P-04's own run to the Pinhole Wall filter skid (§2.1).
 
 | Item | Spec |
@@ -143,10 +145,13 @@ the four corridor pumps; P-04 lives on the Pinhole Wall filter skid on its own
 fuse, C2. The two views share all structure + fittings as landmarks; each face's
 own pipe runs appear on its own sheet, projected from the 3D model.
 
-**Spine View A — intake face:** the four pump suctions through BV-01/03/02/06
-(IBC-1 Blue, the shared IBC-3 bottom tap, the X4 waste pickup up the spine), the
-DV-01 and DV-02 waste legs into the IBC-4 merge tee through CV-2 / CV-3, the IBC-1
-fill off the X1 fill tee, and the Blue supply trunk.
+**Spine View A — intake face:** the four pump suctions through BV-01/03/02/07
+(P-01 off the Blue draw tee fed by the IBC-1/IBC-2 cap draws through BV-12/BV-13;
+P-02 and P-05 off the IBC-3 cap draw through BV-14; P-03 off the IBC-4 cap draw
+through BV-15, up the spine), the
+DV-01 and DV-02 waste legs into the IBC-4 merge tee through CV-2 / CV-3, the X1 fill rising
+off the spine top to IBC-2's top cap, and the Blue supply trunk. The X1 run rests on the spine's top edge
+and still needs hold-down clips (part to be chosen).
 ![TBS-001 — Corridor Plumbing Panel Spine View A (−Yd intake face)](assets/panel-spine-view-a.png)
 
 **Spine View B — discharge face (a mirror of A):** the X3 brown (P-05) and X4
@@ -184,23 +189,68 @@ pump, providing steady flow to the spray bar.
 | BV-05 | 1/2" | supply | Spray Blue/Brown **SELECTOR** — 1/2″ 3-way divert (same valve as DV-01/02) |
 | BV-06 | 1/2" | spray bar | Spray-bar **ON/OFF** — 1/2″ 2-way ball valve |
 | BV-07 | 1/2" | Corridor | P-03 (waste evacuation) suction isolation |
-| BV-08 | 3/4" | IBC-1 | Tote vent (Blue) — open for fill and operation, closed for transport |
-| BV-09 | 3/4" | IBC-2 | Tote vent (Blue) |
-| BV-10 | 3/4" | IBC-3 | Tote vent (Brown) |
-| BV-11 | 3/4" | IBC-4 | Tote vent (Waste) |
+| BV-12 | 1/2" | Blue valve station | IBC-1 draw (dip tube) — to the draw tee → BV-01 |
+| BV-13 | 1/2" | Blue valve station | IBC-2 draw (dip tube) — to the draw tee → BV-01 |
+| BV-14 | 1/2" | Near board | IBC-3 draw (dip tube) — to the P-02 / P-05 tee |
+| BV-15 | 1/2" | IBC-4 | Waste dip-tube draw (pump-gap run at the corridor mouth, X4900 Z1690) — to P-03 |
+| BV-16 | 1/2" | Blue valve station | IBC-1 fill — from the X1 fill tee |
+| BV-17 | 1/2" | Blue valve station | IBC-2 fill — from the X1 fill tee |
 
 BV-01/BV-02/BV-03/BV-07 are the Corridor panel pump-suction isolation valves; **BV-04**
-isolates the TAP-01 chemistry tap. These five, and BV-06, are 1/2" Banjo V050FP quarter-turn
-**2-way** ball valves (Grainger 803HZ1).
+isolates the TAP-01 chemistry tap. These five, BV-06 and BV-12 to BV-17 are 1/2" PVC quarter-turn **2-way** ball valves
+(SMC PVC250-8F8F-B, [SMC 250 Series](https://www.specialtymfg.com/catalog/?page=product&cid=250&id=pvc250_8f8f_b_brkt_32939),
+sold by [US Plastic as 22136](https://www.usplastic.com/catalog/item.aspx?itemid=36902)): 67mm long, a 41mm-square body
+and a 67mm lever. The SMC valve's lugged body is wider than the riser
+standoff on the support boards, so each board-backed valve (BV-02, BV-07, BV-14, BV-15) sits in a through-notch in its board, and no riser
+clip lands on a valve body: the clips either side hold each valve, so none needs its own bracket. Each handle is fitted so its quarter turn to closed swings toward the open side shown in
+the 3D model: turned the other way, most handles would strike a neighboring riser, clip or frame upright.
 
-**Tote vents (BV-08 to BV-11).** Each tote has a secondary side-entry high on its walkway face, in
-reach from the right walkway: a 3/4" bulkhead, a ball valve, and a down-turned elbow with an insect
-screen. The top-tier (Blue) vents sit above the top retaining bar, so a step stool helps. It
-lets air out while a tote fills (X1, or P-04 / the filter return into IBC-3, the waste legs into IBC-4)
-and lets air in while a pump draws it down, so the tote is never pressurized or pulled into a vacuum.
-The down-turned outlet sends any overfill onto the walkway. The valves close for transport,
-when Blue travels full. A float-type air/vacuum relief valve can replace the elbow later without
-changing the fitting.
+**Tote outlets.** The totes are ordered with a 2" NPS male threaded bottom outlet and no factory valve. The outlets
+sit on the totes' walkway (−X) face, centered on the 1,000mm side, at Z140 — under the film plane's bottom edge (Z160),
+where there is no room for a fitting run. Every tote draws by dip tube through its top cap instead, so each outlet is
+closed by a 2" NPS cap (Snyder GEM 34700795, EPDM gasket, tethered). IBC-3's and IBC-4's are maintenance clean-outs,
+opened to drain the residue and sediment below the dip tube's foot.
+
+**IBC-4 draw.** A dip tube in IBC-4's outer cap port reaches to just above the bottle floor. Its line leaves the cap
+toward the walkway at X5192 — clear of the cap rim, the rear frame upright and the waste inflow, so the two cap lines
+never cross — drops to Z1107.5 and runs over the bottle top (flex jumper on that run) into the corridor, through the
+spine, and rises up the spine's walkway-side face to the pump-gap wrap. It runs back toward the walkway at Z1690
+through **BV-15** (X4900, at the corridor mouth beside BV-07), then up through BV-07 to P-03. P-03 pumps it out through X4. The dip tube leaves about 36 L in the tote at each pump-out.
+
+**Tote top caps.** Every tote's inflow enters through its 6" top cap, a two-port cap with two 2" NPT
+ports (Cary 26WA34): X1 feeds both Blue totes, DV-01's recycle feeds IBC-3 (whose second port carries its dip-tube draw), and the merged
+DV-01/DV-02 waste feeds IBC-4. Each line port takes a 2" MNPT × 1/2" FNPT reducing bushing ([McMaster 4596K437](https://www.mcmaster.com/4596K437/))
+and a 1/2" MNPT hose barb ([McMaster 48315K91](https://www.mcmaster.com/48315K91/)); the flex jumper is 1/2" braided PVC hose
+([Kuriyama K3155-08](https://www.usplastic.com/catalog/item.aspx?itemid=23949), OD 0.750", 200 psi) onto a 1/2" FNPT hose barb
+([McMaster 48315K98](https://www.mcmaster.com/48315K98/)) on the run side. The X1, X3 and X4 bulkheads (Banjo TF200, 2" FNPT through)
+take the same 4596K437 bushing on the inside.
+On the bottom tier (IBC-3, IBC-4) the upper tote's pallet sits on the cage, so each inflow passes in through the
+cage mesh under the top rail, runs over the bottle top beside the cap, rises into the upper pallet's open underside
+(50mm over the cap, to be confirmed on a supplied stack) and turns down into the bushing; the flex jumper sits on the
+run over the bottle top.
+**Breathers.** Every tote breathes through a Cary 26WA46 2" NPS pressure/vacuum vent (4.0 psi) in its bottle top,
+140mm from the cap center toward the outer wall. It sits in a 2-1/2in hole-saw cut, its gasket sealing on the outside
+face, held by a 2" straight-thread (NPSL) locknut drawn up inside through the cap opening. It lets air out as the tote
+fills and in as a pump draws it down, and stays shut in transport, so no vent is opened or closed by hand.
+
+**IBC-3 draw.** A dip tube in IBC-3's outer cap port reaches to just above the bottle floor. Its line turns
+horizontal above the bushing (flex jumper on that run), runs under the upper pallet, drops to the cage-mesh lane
+beside the DV-01 recycle and enters the corridor above the near support board. It comes down the near board through
+**BV-14** (Z995, a P-clip below and above, handle turned toward the walkway), jogs −X clear of BV-03, and joins a
+tee at the foot of the P-02 riser: the branch rises through BV-03 to P-02, the run continues +X to the P-05 riser.
+Citric acid for pH correction goes in through a ½in hole in the bottle top at the walkway edge, closed by a rubber
+stopper (McMaster 9277K33).
+
+**Blue caps and valve station (IBC-1, IBC-2).** Both Blue cap ports carry a line: one takes the fill, the
+other a dip tube that reaches to just above the bottle floor. Each line turns horizontal right above its
+bushing (hard elbow, then the flex jumper), crosses the cage rail and runs to the **Blue valve station** on the
+upper-far support board at the corridor front. X1 rises behind the panel, steps over the rear frame rail and drops
+to the station's fill tee; risers go up from it through **BV-16** (IBC-1) and **BV-17** (IBC-2) to the caps. The dip
+tubes come down through **BV-12** (IBC-1) and **BV-13** (IBC-2) into the draw tee, which drops to BV-01 and P-01.
+All five station risers share one plane, as close to the far board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. X1 takes a 45° offset onto that plane at the top of its drop. The four valves sit side by side at hand height, each held by a P-clip 70mm below and above, clear of the valve body; the lanes are spaced so each valve's union nut clears the neighboring riser, BV-17 sits 90mm above BV-16, and BV-12 (nearest the corridor mouth) sits lowest, below BV-16, so it hides none of the valves behind it. BV-12 and BV-17 are fitted with the union at the top. All four
+have their handles pointing straight at the operator, closing toward −X (out toward the corridor mouth).
+The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
+confirmed on a measured tote.
 
 **Spray selection uses two 1/2″ valves, BV-05 and BV-06,** rather than one 3-way L-port. Both the
 Blue (fresh) and Brown (recycle) lines converge here, and the operator needs three states: Blue →
@@ -209,8 +259,7 @@ as an **L-port in 3/4″** (Banjo V075BL), which needs reducers to the 1/2″ li
 detent, since some L-ports cross-connect the two inlets at the 4th quarter-turn. The design uses
 **two plain 1/2″ valves** instead:
 
-- **BV-05 — Blue/Brown selector:** a 1/2″ 3-way divert valve (the same US Plastic #22365 used for
-  the diverters), plumbed **2 inlets → 1 outlet**, set at the panel to pick Blue or Brown.
+- **BV-05 — Blue/Brown selector:** the same 1/2″ 3-way valve as 3W-DV-02, plumbed **2 inlets → 1 outlet**, set at the panel to pick Blue or Brown.
 - **BV-06 — spray on/off:** a 1/2″ 2-way ball valve at the **spray-bar feed**, where the operator
   controls flow during the wash pass.
 
@@ -221,12 +270,16 @@ This keeps everything **1/2″ (no reducers)**, avoids the L-port OFF-detent ris
 
 | Valve | Size | Position | Function |
 |-------|------|----------|----------|
-| 3W-DV-01 | 1" FNPT | After the filter train + SV-01 sample tap | Routes filtered water to recycle (IBC-3 Brown buffer) or Black (IBC-4 waste) based on the SV-01 pH reading |
+| 3W-DV-01 | 1/2" FNPT | After the filter train + SV-01 sample tap (the line steps down to 1/2" after SV-01) | Routes filtered water to recycle (IBC-3 Brown buffer) or Black (IBC-4 waste) based on the SV-01 pH reading |
 | 3W-DV-02 | 1/2" FNPT | Skid row, after SV-02 | Routes the tray-drain water into the filters (F-01, recycle) or straight to Black (IBC-4 waste), ahead of the filter train |
 
-**3W-DV-02** sits ahead of the filters so any wash can bypass them and the recycle loop
-entirely: wash 1 under the dichromate option, which carries most of the chromium, and
-heavily contaminated drain water ([Water System Report §2.3, §4.2](water-system-report.md)).
+All three (3W-DV-01, 3W-DV-02 and the BV-05 spray selector) are the same 1/2" panel-mount SMC Series 639 3-way ball valve
+([US Plastic 22365](https://www.usplastic.com/catalog/item.aspx?itemid=83635); 84mm side port to side port, 52mm lever).
+It has two positions only, bottom port to one side port or to the other, so the two side lines never connect and there is no
+OFF. Each diverter is fed through its bottom port and sends the flow out one side or the other (3W-DV-01: recycle or waste; 3W-DV-02: F-01 or waste). Each port takes a 1/2" socket × MNPT male adapter ([McMaster 4880K61](https://www.mcmaster.com/4880K61/)). The line carries only the P-04 drain-pump flow (about 3 gpm), which a 1/2" full-port ball passes easily.
+
+**3W-DV-02** sits ahead of the filters so heavily contaminated drain water can bypass them and
+the recycle loop entirely ([Water System Report §4.2](water-system-report.md)).
 Its settings are in the [Operating Manual §4.2](operating-manual.md).
 
 **3W-DV-01** is the pH-gated valve, set from the **SV-01** sample (below): filtered water at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> routes to
@@ -237,13 +290,17 @@ Its settings are in the [Operating Manual §4.2](operating-manual.md).
 
 | Valve | Size | Position | Function |
 |-------|------|----------|----------|
-| CV-1 | 1" NPT | X1 bulkhead fill line | Prevents backflow from the Blue totes to the external fill port |
+| CV-1 | 1/2" | X1 bulkhead fill line | Prevents backflow from the Blue totes to the external fill port |
 | CV-2 | 1/2" | DV-01 reject riser, just below the IBC-4 merge tee | One-way into the merge — stops the IBC-4 riser draining back through DV-01 into the filter train |
 | CV-3 | 1/2" | DV-02 waste riser, just below the IBC-4 merge tee | One-way into the merge — stops the DV-01 reject leg back-feeding the DV-02 leg |
 
 The Shurflo 2088 pumps carry integral check valves, but those sit upstream of the diverters. CV-1
 guards the one non-pumped path, the X1 fresh fill from a pressurized supply. CV-2 and CV-3 make the two waste legs
 one-way where they share the IBC-4 merge tee. All three are in the IBC zone, not on a panel.
+
+CV-1, CV-2 and CV-3 are 1/2" SMC
+Series 685 poppet checks ([US Plastic 22210](https://www.usplastic.com/catalog/item.aspx?itemid=36847); 64mm long,
+Ø37, 1/3 psi cracking), threaded straight into the riser.
 
 ### 3.4 Sample Taps (SV-01, SV-02)
 
@@ -252,11 +309,13 @@ one-way where they share the IBC-4 merge tee. All three are in the IBC zone, not
 | SV-01 | 1/2" | Pinhole Wall | Filtered-Brown line (F-03 outlet → 3W-DV-01) — pH sample before the Blue/Black diversion |
 | SV-02 | 1/2" | Pinhole Wall (skid row) | P-04 tray-drain discharge (→ 3W-DV-02) — pH sample before the recycle/waste diversion |
 
-**SV-01** gives the filter output a sampling point. It is a 1/2" PP quarter-turn ball valve (same Banjo
-family as the BV isolation valves) on a 1"×1/2" reducing branch tee, with a short
-downturned hose-barb spout. It sits on the panel face **above the spill line**,
-spout pointing toward the operator so a cup fits beneath it from the right
-walkway. SV-02 is the same build on the P-04 discharge, ahead of 3W-DV-02.
+**SV-01** gives the filter output a sampling point. It is an in-line PVC sampling valve
+([McMaster 3525N13](https://www.mcmaster.com/3525N13/)): the line runs straight through it and never shuts off, and its
+handle opens a 1/4" outlet. The valve is turned on its run so the outlet faces down and the lever faces the
+operator; a straight 2" spout (a 1/4" Sch80 NPT-male pipe adapter, [McMaster 9173K31](https://www.mcmaster.com/9173K31/))
+drops the sample into the cup. Its ends are 1/2" male NPT, so each side lands
+on a 1/2" socket × FNPT female adapter ([McMaster 4880K81](https://www.mcmaster.com/4880K81/)). It sits on
+the panel face **above the spill line**, with room under the spout for a cup held from the right walkway. SV-02 is the same valve on the 1/2" P-04 discharge, ahead of 3W-DV-02.
 
 SV-01 draws while P-04 pressurizes the filtered line; a ~50 ml sample sets 3W-DV-01
 (recycle-return at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi -->, Black-waste above pH <!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> or on discoloration). The sampling
@@ -268,19 +327,19 @@ procedure is in the [Operating Manual §4.2](operating-manual.md).
 
 | Run | Schedule | Nominal Size | OD (mm) | Material | Notes |
 |-----|----------|-------------|---------|----------|-------|
-| Pump suction/discharge | Sch 40 | 1/2" | 21 | PVC Sch 40 | Matches Shurflo 2088 port thread |
-| DV-02 outputs | Sch 40 | 1/2" | 21 | PVC Sch 40 | To F-01 (recycle) or IBC-4 (waste) |
-| DV-01 outputs | Sch 40 | 1/2" | 21 | PVC Sch 40 | To Brown IBC-3 (recycle) or Black IBC-4 |
-| Filter inter-stage | Sch 40 | 1" | 33 | PVC Sch 40 | Matches Big Blue 1" NPT ports |
-| Filter outlet → DV-01 | Sch 40 | 1" | 33 | PVC Sch 40 | Gravity flow, lower restriction |
-| IBC fill/drain (internal) | Sch 40 | 1" | 33 | PVC Sch 40 | IBC valve to corridor |
+| Pump suction/discharge | Sch 40 | 1/2" | 21.3 | PVC Sch 40 | Matches Shurflo 2088 port thread |
+| DV-02 outputs | Sch 40 | 1/2" | 21.3 | PVC Sch 40 | To F-01 (recycle) or IBC-4 (waste) |
+| Filter outlet → SV-01 → DV-01, DV-01 outputs | Sch 40 | 1/2" | 21.3 | PVC Sch 40 | To Brown IBC-3 (recycle) or Black IBC-4 |
+| Filter inter-stage | Sch 40 | 1" | 33.4 | PVC Sch 40 | F-01 → F-02 → F-03 only, matching the Big Blue 1" NPT ports |
+| IBC fill/draw (internal) | Sch 40 | 1/2" | 21.3 | PVC Sch 40 | Tote cap lines, dip-tube draws, Blue valve station, X1 fill |
 | IBC fill/drain (external bulkhead) | Sch 40 | 2" | — | PP (EPDM gaskets) | Bulkhead unions with camlock |
 | Spray bar flex hose | — | 1/2" | — | Reinforced braided PVC | ~4m coiled, BV-06 to beam center feed |
 
-All pump-driven internal runs use 1/2" pipe, matching the Shurflo 2088 pump
-ports (1/2"-14 male parallel thread). This eliminates reducer fittings at pump
-connections. The only reducer is a single 1/2"→1" bushing at the filter skid
-inlet (DV-02 output to F-01 input).
+Every internal run is 1/2" pipe, matching the Shurflo 2088 pump ports (1/2"-14 male
+parallel thread), except the filter-skid inter-stage, which stays 1" between the Big Blue
+1" NPT ports. The line size changes only at the two ends of the skid: a 1"×1/2" reducer
+bushing in the F-01 inlet and another in the F-03 outlet. The 2" tote-cap ports and the
+X1/X3/X4 bulkheads step straight down to 1/2" through a 2" MNPT × 1/2" FNPT bushing.
 
 ### 4.1 Joint Convention
 
@@ -339,18 +398,25 @@ board face by **cushioned P-clips**.
 - **Corridor side walls** — one board per wall, each tall enough to carry a **third clamp row**
   on its risers. The far (film-plane) side backs the DV-01
   recycle, P-02 discharge, and P-01→ACC-01 risers (3 clamp rows); the near-lower board carries the
-  P-02 suction riser (BV-03) **and the P-01 suction riser (BV-01)** — the latter pushed onto the
-  board face with two clamps straddling the valve; the near-upper board carries BV-02 / BV-07
+  P-02 suction riser (BV-03) **and the P-01 suction riser (BV-01)**. Both valves stand 69mm off the
+  board (two 1/2" elbows back to back) so they sit clear of the pipes on the board for hand access:
+  the P-01 suction steps off below BV-01 and stays off up to the draw tee, with two clamps on deep
+  blocks straddling the valve and its body bearing on a ply riser block; the P-02 riser jogs off just around BV-03 and back onto the board above it, the valve's lugged body
+  bearing on a ply riser block (18mm offcuts) screwed to the board. The near-upper board carries BV-02 / BV-07
   (P-05 / P-03 suction). Each riser is pulled flush onto its board plane, and the DV-01 recycle
   line runs down the far board between DV-01 and IBC-3.
+- **Clip spacers** — where a pump lane leaves only 1–3mm between a clip tab and its board (the
+  corridor side boards and the spine's far face), the tab sits on nylon washers on its screw
+  ([McMaster 90295A218](https://www.mcmaster.com/90295A218/), 1/4in, 0.375in OD): one on the side
+  boards, two on the spine. Every other clip stands on a ply-offcut block.
 - **Drain-riser spine** — the three gray/brown waste risers clamp to the spine's near face; the
   P-05→X3 and P-03→X4 lines running along the spine's far face toward the end wall clamp to it too.
 - **Filter skid** — the vertical skid runs (DV-02→F1, tray-sump→P-04, F3→SV-01) are pulled onto
   the backing panel and clamped, with the ACC-02 / SV-01 / DV-02-row horizontals held to the panel.
 
 The corridor ball valves (BV-01 / BV-03 on the lower boards, BV-02 / BV-07 on the upper board) sit
-below the clamp row above them, rotated 45° so their handles swing into the open corridor on the
-diagonal — reachable while clear of the boards. Hardware: 3 side boards
+below the clamp row above them, square to their risers: BV-01 / BV-03 / BV-14 handles point −X toward the
+corridor mouth, BV-02 / BV-07 point into the corridor and close toward −X, clear of the S-05 / S-03 pump switches. Hardware: 3 side boards
 (cut from the corridor ply sheet), 12 angle L-brackets, and 46 cushioned 3/4"
 P-clips (§8).
 
@@ -361,7 +427,7 @@ P-clips (§8).
 ### 5.1 Blue System — Clean Water Supply
 
 ```
-IBC-1 + IBC-2 (Blue, in parallel)
+IBC-1 + IBC-2 (Blue, in parallel: dip tubes → BV-12 / BV-13 → draw tee)
       │
     BV-01  (P-01 suction)
       │
@@ -376,8 +442,8 @@ IBC-1 + IBC-2 (Blue, in parallel)
    spray bar (4m flex hose)
 ```
 
-P-01 draws from the Blue IBC manifold (the two Blue totes in parallel on the 1"
-PVC manifold, through a 1" bulkhead in the IBC-1 tote wall), pressurizes through ACC-01 (0.75L accumulator),
+P-01 draws from the two Blue totes in parallel (a dip tube in each top cap, through BV-12 and BV-13
+into the draw tee), pressurizes through ACC-01 (0.75L accumulator),
 and delivers through the selector BV-05 and the on/off BV-06 on the pinhole wall. A 4m flexible hose
 connects BV-06 to the spray bar center feed bulkhead.
 
@@ -390,9 +456,9 @@ Tray sump
     │
   SV-02  (pH sample)
     │
- 3W-DV-02 ──────────────→ IBC-4 waste (wash 1 under the dichromate option; heavy contamination)
+ 3W-DV-02 ──────────────→ IBC-4 waste (heavy contamination)
     │
- 1/2"→1" reducer
+ 1/2"→1" bushing
     │
   F-01  (5μm sediment)
     │

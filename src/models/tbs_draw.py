@@ -103,7 +103,7 @@ def _mute_ctx(mute, alpha):
         return (_CTX_MUTE, _CTX_ALPHA if _CTX_ALPHA is not None else alpha)
     return (_CTX_MUTE if mute is None else mute, _CTX_ALPHA if alpha is None else alpha)
 def ruby_box(name, x, y, z, w, d, h, color=None, alpha=None, both_sides=False, mute=None,
-             holes=None, hole_axis=None):
+             holes=None, hole_axis=None, cutouts=None):
     """Generate Ruby to create a named box group inside the `ents` context.
 
     Parameters are in mm. x, y, z: origin corner (min X, min Yd, min Z).
@@ -119,6 +119,10 @@ def ruby_box(name, x, y, z, w, d, h, color=None, alpha=None, both_sides=False, m
     ("x"/"y"/"z" — the panel's thin axis): x→(yd,z), y→(x,z), z→(x,yd).  The
     cutter is oversized ±2mm so it cleanly penetrates both faces via
     Group#subtract; material is applied to the resulting solid.
+
+    `cutouts` routes RECTANGULAR openings through the same thin axis: each `(a0, a1, b0, b1)` in the same
+    in-plane world coords as `holes`.  One reaching (or within 5mm of) a panel edge is cut to that edge as a
+    notch, so a single sheet carries every routed window instead of being drawn as strips.
     """
     mute, alpha = _mute_ctx(mute, alpha)
     # Sum in millimeters first, then render each corner with the `.mm` suffix.
@@ -136,6 +140,30 @@ def ruby_box(name, x, y, z, w, d, h, color=None, alpha=None, both_sides=False, m
         f'  face.reverse! if face.normal.z < 0',
         f'  face.pushpull({h_mm})',
     ]
+
+    if cutouts:
+        span = {"x": (x, x + w, w), "y": (y, y + d, d), "z": (z, z + h, h)}[hole_axis]
+        inplane = {"x": ((y, y + d), (z, z + h)),
+                   "y": ((x, x + w), (z, z + h)),
+                   "z": ((x, x + w), (y, y + d))}[hole_axis]
+        near, thick = span[0], span[2]
+
+        def _edge(v, lo, hi):                          # snap within 5mm of an edge (or past it) onto the edge
+            return lo if v < lo + 5.0 else hi if v > hi - 5.0 else v
+
+        def _pt(a, b):
+            q = {"x": (near, a, b), "y": (a, near, b), "z": (a, b, near)}[hole_axis]
+            return "[" + ",".join(mm(c) for c in q) + "]"
+        for a0, a1, b0, b1 in cutouts:
+            (la, ha), (lb, hb) = inplane
+            a0, a1, b0, b1 = _edge(a0, la, ha), _edge(a1, la, ha), _edge(b0, lb, hb), _edge(b1, lb, hb)
+            if a1 - a0 < 1 or b1 - b0 < 1:
+                continue
+            lines += [
+                f'  cface = grp.entities.add_face({_pt(a0, b0)}, {_pt(a1, b0)}, {_pt(a1, b1)}, {_pt(a0, b1)})',
+                f'  cface.reverse! if cface.normal.{hole_axis} < 0',   # normal into the solid
+                f'  cface.pushpull({mm(thick)})',                       # through to the far face → routed opening
+            ]
 
     if holes:
         # Cut real drilled clearance holes by drawing each circle COPLANAR on the panel's NEAR face and
@@ -590,6 +618,85 @@ def ruby_elbow(name, A, O, Rc, normal, d_in, theta, r,
         out.append('  grp.material = mat')
     out.append('')
     return '\n'.join(out)
+# 3D label leaders — one rule for every model: each LABEL offset scaled by LEADER_SCALE, capped at LEADER_MAX (mm).
+LEADER_SCALE = 0.6
+LEADER_MAX = 400
+
+
+def leader_vec(dx, dy, dz):
+    """A label leader vector as Ruby mm args: the (dx, dy, dz) offset scaled by LEADER_SCALE, capped at LEADER_MAX."""
+    k = LEADER_SCALE
+    ln = math.sqrt(dx * dx + dy * dy + dz * dz) * k
+    if ln > LEADER_MAX:
+        k *= LEADER_MAX / ln
+    return f"{mm(dx * k)},{mm(dy * k)},{mm(dz * k)}"
+
+
+def ruby_part_label(part, text, dx, dy, dz, layer="Labels"):
+    """Ruby for a leader label whose tip is the bounds centre of the first group/instance named exactly `part`
+    (searched through the whole model), so the tip tracks the part instead of a hard-coded point."""
+    return (
+        f'_g = nil\n'
+        f'_find = lambda {{ |ents, tr| ents.each {{ |e|\n'
+        f'  next unless e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)\n'
+        f'  t2 = tr * e.transformation\n'
+        f'  if e.name == "{part}" then _g = [e, t2]; break end\n'
+        f'  _find.call(e.definition.entities, t2); break if _g }} }}\n'
+        f'_find.call(entities, Geom::Transformation.new)\n'
+        f'if _g\n'
+        f'  _b = Geom::BoundingBox.new; (0..7).each {{ |c| _b.add(_g[0].definition.bounds.corner(c).transform(_g[1])) }}\n'
+        f'  tt = entities.add_text("{text}", _b.center, Geom::Vector3d.new({leader_vec(dx, dy, dz)}))\n'
+        f'  tt.layer = model.layers["{layer}"] rescue nil\n'
+        f'end')
+
+def ruby_component_label(name, text, dx, dy, dz):
+    """Ruby for a leader label on the top-level component instance `name`. The bbox top-centre is usually
+    empty space, so the tip drops onto the component's own first surface below it (passing through any other
+    component above), or failing that onto its nearest visible part box."""
+    return (
+        f'inst = entities.grep(Sketchup::ComponentInstance).find {{ |i| i.name == "{name}" }}\n'
+        f'if inst\n'
+        f'  bb = inst.bounds\n'
+        f'  cx = bb.center.x; cy = bb.center.y; mz = bb.max.z\n'
+        f'  anc = Geom::Point3d.new(cx, cy, mz)\n'
+        f'  # The bbox top-centre is usually empty space: cast straight down and land the tip on the\n'
+        f'  # first surface of THIS component, passing through any other component above it.\n'
+        f'  org = Geom::Point3d.new(cx, cy, mz + 1.mm)\n'
+        f'  snapped = false\n'
+        f'  8.times do\n'
+        f'    hit = model.raytest([org, Geom::Vector3d.new(0, 0, -1)])\n'
+        f'    break unless hit\n'
+        f'    if hit[1].include?(inst) then anc = hit[0]; snapped = true; break end\n'
+        f'    org = hit[0].offset(Geom::Vector3d.new(0, 0, -1.mm))\n'
+        f'  end\n'
+        f'  # Nothing of it straight below (a hollow stack/frame): land on the nearest visible part box.\n'
+        f'  unless snapped\n'
+        f'    best = nil\n'
+        f'    walk = lambda do |ents, tr|\n'
+        f'      ents.each do |e|\n'
+        f'        next unless (e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)) && e.visible?\n'
+        f'        t2 = tr * e.transformation\n'
+        f'        kids = e.definition.entities.select {{ |k| k.is_a?(Sketchup::Group) || k.is_a?(Sketchup::ComponentInstance) }}\n'
+        f'        if kids.empty?\n'
+        f'          next if e.name.to_s.downcase =~ /ghost|swing/\n'
+        f'          b = Geom::BoundingBox.new\n'
+        f'          (0..7).each {{ |c| b.add(e.definition.bounds.corner(c).transform(t2)) }}\n'
+        f'          q = Geom::Point3d.new([[anc.x, b.min.x].max, b.max.x].min, [[anc.y, b.min.y].max, b.max.y].min, [[anc.z, b.min.z].max, b.max.z].min)\n'
+        f'          d = q.distance(anc)\n'
+        f'          best = [d, q] if best.nil? || d < best[0]\n'
+        f'        else\n'
+        f'          walk.call(e.definition.entities, t2)\n'
+        f'        end\n'
+        f'      end\n'
+        f'    end\n'
+        f'    walk.call(inst.definition.entities, inst.transformation)\n'
+        f'    anc = best[1] if best\n'
+        f'  end\n'
+        f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({leader_vec(dx, dy, dz)}))\n'
+        f'  txt.layer = model.layers["Labels"] rescue nil\n'
+        f'end')
+
+
 def ruby_pipe_run(name, waypoints, r, color=None, alpha=None,
                   elbow_r=None, n=16, seg=8, mute=0.0):
     """Pipe run through axis-aligned `waypoints`: straight segments joined by a

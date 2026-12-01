@@ -1164,12 +1164,12 @@ _RAW_MONEY = re.compile(r"\$(\d[\d,]*)(?:\.\d+)?")
 # DOWN. A new hand-typed figure must become a costing placeholder, or — if it is a sourced research
 # quote with no model home — be added here deliberately. Lower a count when a pass removes figures.
 _MONEY_RAW_BASELINE = {
-    "chemistry-shopping-list.md": 5, "component-dimension-audit.md": 22, "container-report.md": 29,
+    "alternative-process.md": 1, "chemistry-shopping-list.md": 5, "component-dimension-audit.md": 22, "container-report.md": 29,
     "container-transport-options.md": 120, "cost-analysis-report.md": 4, "electrical-report.md": 18,
     "film-plane-mechanism-report.md": 0, "funding-proposal.md": 15, 
     "lens-options.md": 41, "light-trap-selection.md": 15, "master-shopping-list.md": 5,
-    "mini-tbs/mini-tbs-poc.md": 22, "mini-tbs/mini-tbs-shopping-list.md": 80,
-    "photosensitive-plane-options.md": 161, "process-comparison.md": 120,
+    "mini-tbs/mini-tbs-poc.md": 22, "mini-tbs/mini-tbs-shopping-list.md": 75,
+    "photosensitive-plane-options.md": 159, "process-comparison.md": 120,
     "project-cost-breakdown.md": 62, "tray-research.md": 14, "ventilation-report.md": 3,
     "weight-distribution-report.md": 0,
 }
@@ -1233,8 +1233,45 @@ def warn_money_should_be_placeholder() -> tuple[bool, list[str]]:
     return (not issues), (issues or [f"no hand-typed $ figure restates a cost-model value ({len(owned)} checked)"])
 
 
+def gate_send_guard() -> tuple[bool, list[str]]:
+    """Every SketchUp model generator's --send goes through sketchup_client.send_model(), which refuses to rebuild
+    the live doc unless it IS that model (its title) — a send can never clobber another open model.  Fails any
+    model generator (src/models/generate_*.py) that passes its model Ruby straight to send_ruby(), or that
+    scripts a SketchUp model.save (the single-writer rule: the user saves every .skp)."""
+    import glob, re
+    msgs = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "src", "models", "generate_*.py"))):
+        for i, line in enumerate(open(f, encoding="utf-8"), 1):
+            if re.search(r"send_ruby\(\s*ruby\b", line):
+                msgs.append(f"{os.path.relpath(f, ROOT)}:{i}  --send calls send_ruby(ruby) — use send_model(ruby) "
+                            "(refuses unless the active SketchUp doc is this model)")
+            if not line.lstrip().startswith("#") and re.search(r"\.save\s*\(|\bm\.save\b|active_model\.save", line):
+                msgs.append(f"{os.path.relpath(f, ROOT)}:{i}  scripts a SketchUp model.save — the user is the sole saver "
+                            "of every .skp (File>Save); generators only --send")
+    return (not msgs), (msgs or ["every model generator's --send goes through the send_model() title guard; none scripts a .skp save"])
+
+
+def gate_label_leaders() -> tuple[bool, list[str]]:
+    """Every 3D-model label leader goes through tbs_draw.leader_vec (offset x LEADER_SCALE, capped at LEADER_MAX), so
+    leaders read the same length in every model.  Fails an add_text whose leader vector is built from raw mm()
+    offsets.  CLICK hints (texts that start with CLICK) are on-screen instructions, not leaders, and stay as drawn."""
+    import glob, re
+    msgs = []
+    for f in sorted(glob.glob(os.path.join(ROOT, "src", "models", "generate_*.py"))):
+        lines = open(f, encoding="utf-8").read().splitlines()
+        for i, line in enumerate(lines):
+            if "add_text(" not in line or "CLICK" in line or "click_text" in line or "LICENSE" in line:
+                continue
+            span = " ".join(lines[i:i + 2])
+            if "leader_vec" not in span and re.search(r"Vector3d\.new\(\{(draw\.)?mm\(|v = f'\[\{mm\(", " ".join(lines[max(0, i - 2):i + 2])):
+                msgs.append(f"{os.path.relpath(f, ROOT)}:{i + 1}  label leader built from raw mm() — use draw.leader_vec(dx, dy, dz)")
+    return (not msgs), (msgs or ["every model label leader goes through draw.leader_vec"])
+
+
 GATES = [
     ("diagrams authored in mm (no canvas scale factor)", gate_diagram_mm_native),
+    ("model --send only into its own SketchUp doc; no scripted .skp save", gate_send_guard),
+    ("3D model label leaders via draw.leader_vec", gate_label_leaders),
     ("water pipes: fluid colors + clips on standoff blocks", gate_pipe_fluid_colors),
     ("water pipes supported + connected (no floating clip, no collapsed elbow)", gate_pipe_supports),
     ("license headers on every .py/.rb/.md", gate_license_headers),

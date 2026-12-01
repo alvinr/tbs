@@ -59,7 +59,8 @@ MC4_MINUS_X = PWR_PANEL_X + 0.275 * PWR_PANEL_W + 16     # − bus X (outboard-r
 MC4_PLUS_Y, MC4_MINUS_Y = 22, 46                         # +/− bus Yd lanes (feeds inherit these)
 MC4_PAIR_VF = (0.36, 0.5, 0.64)                          # the 3 string-pair heights (fraction of PWR_PANEL_H),
                                                          # tightened about center to leave clear margin top & bottom
-MC4_BOT_Z   = PWR_PANEL_Z + MC4_PAIR_VF[0] * PWR_PANEL_H  # bottom string pair Z (feed take-off, = bus bottom)
+MC4_BOT_Z   = PWR_PANEL_Z + MC4_PAIR_VF[0] * PWR_PANEL_H  # bottom string pair Z
+MC4_BUS_Z0  = MC4_BOT_Z - 10                            # bus bottom = feed take-off, below the bottom pigtail so it lands on the bus, not its end
 MC4_FEED_Z  = PWR_PANEL_Z + 0.225 * PWR_PANEL_H           # the feeds drop to this height for their horizontal run —
                                                          # below the bottom pair AND below the orange AC crossover
 
@@ -127,6 +128,21 @@ _FUSE_PITCH = FUSEBLK_W / len(FUSE_ORDER)  # blade pitch along the block width
 _FUSE_YD = _FBLK_YD + (FUSEBLK_D - _FUSE_T) / 2
 
 
+EP_PLY_X0, EP_PLY_X1, EP_PLY_Z0 = EP_X - 12, EP_X + EP_COL_W + 12, BA_H_LO - 12   # EP backboard extents (12mm margin)
+
+
+def ep_cantilever_plates():
+    """Near-walkway cantilever wall plates (x0, x1, thickness, height) that reach up behind the EP backboard."""
+    import generate_walkway_model as wk
+    return [(x0, x1, t, h) for x0, x1, t, h in wk.near_cantilever_plates()
+            if x0 < EP_PLY_X1 and x1 > EP_PLY_X0 and h > EP_PLY_Z0]
+
+
+def ep_backing_notches():
+    """Notches (x0, x1, z0, z1, world mm) in the EP backboard's bottom edge, so each cantilever plate sits on the wall."""
+    return [(x0 - 2, x1 + 2, EP_PLY_Z0, h + 2) for x0, x1, t, h in ep_cantilever_plates()]
+
+
 def _fuse_cx(i):
     return _FBLK_X0 + (i + 0.5) * _FUSE_PITCH
 
@@ -149,9 +165,8 @@ MASTER_SW_POS = (EP_X + 130, EP_CTRL_FACE_YD, EP_DISC_Z + 84)   # master pump sw
 
 # ── Labels (project rule: every .skp gets a Labeled scene) ───────────────────
 ELEC_POINT_LABELS = [
-    (SOLAR_ARRAY_X + 700, SOLAR_ARRAY_YD - 600, 700,
-     "SOLAR ARRAY\n3x 200W (30deg tilt)", -200, -700, 700),
-    (EP_X + 90, 40, EP_H_HI - 60, "MPPT 100/50",                 -380, 700, 280),
+    ("Solar Panel 2 (200W)", "SOLAR ARRAY\n3x 200W (30deg tilt)", -200, -700, 700),
+    ("MPPT Controller (100/50)", "MPPT 100/50",                 -380, 700, 280),
     (EP_X + 90, 40, FUSE_TOP_Z, "FUSE STACK A-F\n5/5/15/10/5/40/15 A", 420, 700, 240),
     (EP_X + 90, 40, EP_H_LO + 160, "+/- BUSBARS",                 420, 640, -120),
     (EP_X + 55, 0, EP_DISC_Z, "MAIN DISCONNECT", 360, 760, -260),
@@ -159,29 +174,30 @@ ELEC_POINT_LABELS = [
     (EP_X + 150, 60, BA_H_LO + 100, "BATTERY 1x 100Ah\n(2nd pack ghosted)", -320, 640, 760),
     (INVERTER_X + INVERTER_W / 2, INVERTER_D / 2, INVERTER_Z + INVERTER_H,
      "CCT-E INVERTER\n12->120V AC (cooler)", -430, 820, 480),
-    (PWR_PANEL_X + PWR_PANEL_W / 2, -WALL - 40, PWR_PANEL_Z + PWR_PANEL_H + 20,
-     "EXTERNAL PANEL\nMC4 PV / shore / WR cooler / E-STOP", 220, -520, 380),
+    ("EP box front face (flange)", "EXTERNAL PANEL\nMC4 PV / shore / WR cooler / E-STOP", 220, -520, 380),
     (EVAP_DUCT_X, -WALL - EVAP_D / 2 - 120, EVAP_H,
      "EVAP COOLER\n(Hessaire MC18M, Cct E)", -260, -520, 520),
-    (EQPANEL_X, EQPANEL_YD + EQPANEL_YD_SPAN / 2, PUMP_H_HI - 40,
-     "CCT-C PUMP DISTRIBUTION\ndist block → pumps (master sw on EP)", -350, -700, 250),
-    (PV_DISC_X + 35, 22, PV_DISC_Z + 35,
-     "PV DISCONNECT\n(load-break, array->MPPT)", 300, 560, 320),
+    ("12V distribution block (Cct C, rear)", "CCT-C PUMP DISTRIBUTION\ndist block → pumps (master sw on EP)", -350, -700, 250),
+    ("PV disconnect lever (red switch)", "PV DISCONNECT\n(load-break, array->MPPT)", 300, 560, 320),
     (EP_X + 40, 95, EP_H_LO + 155, "60A CHARGE FUSE\n(MPPT -> battery)", 440, 680, 160),
     (EP_X + 270, 20, EP_DISC_Z + 20,
      "INTERIOR E-STOP\n(parallel)", -340, 560, -160),
-    (_FANB_BOX_X, 30, FAN_B_H, "FAN B FEED (Cct B)\nwall box -> flex jumper", 320, 650, 760),
-    (_FAN_A_X, FAN_A_YD, FAN_A_H, "FAN A FEED (Cct A)\nexhaust, sealed end", 400, -550, -400),
+    ("Fan B flex connector (box -> fan, Cct B)", "FAN B FEED (Cct B)\nwall box -> flex jumper", 320, 650, 760),
+    (*LOADS["A"], "FAN A FEED (Cct A)\nexhaust, sealed end", 400, -550, -400),   # where the Cct A run lands on the fan
 ]
 
 
 def elec_labels():
     rows = []
-    for x, y, z, text, dx, dy, dz in ELEC_POINT_LABELS:
+    for row in ELEC_POINT_LABELS:
+        if isinstance(row[0], str):                 # (part name, text, leader) — tip on that part
+            rows.append(draw.ruby_part_label(*row))
+            continue
+        x, y, z, text, dx, dy, dz = row
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
             f'txt = entities.add_text("{text}", anc, '
-            f'Geom::Vector3d.new({draw.mm(dx)}, {draw.mm(dy)}, {draw.mm(dz)}))\n'
+            f'Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
             f'txt.layer = model.layers["Labels"] rescue nil')
     return '\n'.join(rows)
 
@@ -220,21 +236,21 @@ def _multi_run(cct, ends):
     cross+drop at EACH fixture (its own Yd) — all orthogonal, so every light connects."""
     col, fx, fy, fz = CCT[cct][0], *FUSE_POS[cct]
     tyd = CCT_TRUNK_YD[cct]         # this circuit's OWN lane across the trunk width
-    xs = [e[0] for e in ends]
+    ends = sorted(ends)
+    brs = [_dedup([(x, tyd, TRUNK_Z), (x, yd, TRUNK_Z), (x, yd, z)]) for x, yd, z in ends]
     p = [
         draw.ruby_pipe_run(f"Circuit {cct} feed ({CCT[cct][1]})",
                          _dedup([(fx, fy, fz), (fx, ENCL_FRONT_YD, fz),
                                  (fx, ENCL_FRONT_YD, TRUNK_Z), (fx, tyd, TRUNK_Z)]),
                          CCT_WIRE_R, color=col),
-        draw.ruby_pipe_run(f"Circuit {cct} ceiling spine ({CCT[cct][1]})",
-                         [(min(xs), tyd, TRUNK_Z), (max(xs), tyd, TRUNK_Z)],
-                         CCT_WIRE_R, color=col),
+        draw.ruby_pipe_run(f"Circuit {cct} ceiling spine ({CCT[cct][1]})",     # the end fixtures' drops bend off the spine itself
+                         _dedup(brs[0][::-1] + (brs[-1] if len(brs) > 1 else [])), CCT_WIRE_R, color=col),
     ]
-    for x, yd, z in ends:
-        br = _dedup([(x, tyd, TRUNK_Z), (x, yd, TRUNK_Z), (x, yd, z)])
+    for i, ((x, yd, z), br) in enumerate(zip(ends, brs)):
         if len(br) > 1:
-            p.append(draw.ruby_pipe_run(f"Circuit {cct} drop X{int(x)} ({CCT[cct][1]})",
-                                      br, CCT_WIRE_R, color=col))
+            if 0 < i < len(ends) - 1:
+                p.append(draw.ruby_pipe_run(f"Circuit {cct} drop X{int(x)} ({CCT[cct][1]})",
+                                          br, CCT_WIRE_R, color=col))
             # Clip only the LONG drops (the corridor light's cable crosses the corridor off the trunk);
             # the tray/safelight fixtures sit at the ceiling so their stubs need no support.
             if abs(yd - tyd) > 200:
@@ -301,20 +317,23 @@ def power_core(external_links=True, links_only=False):
     # Plywood backing panel (18mm) — a single tall NARROW board (the panel is now a skinny column in
     # the clear band, right of the external panel, so no step is needed). The DC gear sits inside a
     # ghosted IP65 enclosure (added below) whose back panel is this plywood.
-    _ply_x0 = EP_X - 12
-    _ply_r = EP_X + EP_COL_W + 12
+    _ply_x0, _ply_r = EP_PLY_X0, EP_PLY_X1
     _ply_h = (EP_H_HI + 12) - (BA_H_LO - 12)
     # Cross members (the MPPT mount + the access/control panel) each SPAN the two EP side lips and seat
     # in a 9mm rebate in each lip — the MPPT and the controls surface-mount on these full-width members.
     _xm_reb = 9
     _xm_l = _ply_x0 + 18 - _xm_reb
     _xm_r = (_ply_r - 18) + _xm_reb
+    _cant = ep_cantilever_plates()
     p.append(draw.ruby_box("EP plywood backing panel (18mm)", _ply_x0, -18, BA_H_LO - 12,
-                         _ply_r - _ply_x0, 18, _ply_h, color=draw.C_PLY, alpha=0.3))   # transparent — see the gear mounted on it
+                         _ply_r - _ply_x0, 18, _ply_h, color=draw.C_PLY, alpha=0.3,   # transparent — see the gear mounted on it
+                         cutouts=ep_backing_notches() or None, hole_axis="y"))
     # 100mm wooden LIPS (returns) down both vertical sides — a mounting surface for the switches +
     # stiffens the skinny board.
-    p.append(draw.ruby_box("Plywood side lip (left, 18mm)", _ply_x0, 0, BA_H_LO - 12, 18, 100, _ply_h, color=draw.C_PLY, alpha=0.3))
-    p.append(draw.ruby_box("Plywood side lip (right, 18mm)", _ply_r - 18, 0, BA_H_LO - 12, 18, 100, _ply_h, color=draw.C_PLY, alpha=0.3))
+    for side, lx in (("left", _ply_x0), ("right", _ply_r - 18)):
+        notch = [(0, t + 2, BA_H_LO - 12, h + 2) for x0, x1, t, h in _cant if x0 < lx + 18 and x1 > lx]   # over a cantilever plate
+        p.append(draw.ruby_box(f"Plywood side lip ({side}, 18mm)", lx, 0, BA_H_LO - 12, 18, 100, _ply_h, color=draw.C_PLY,
+                               alpha=0.3, cutouts=notch or None, hole_axis="x"))
     # IP65 enclosure — ghosted weatherproof box over the fuse block + busbars + charge fuse (the DC
     # distribution terminals that need sealing), mounted ON the plywood (its back IS the plywood). The
     # MPPT, main disconnect, battery and inverter mount on the plywood outside it.
@@ -346,7 +365,7 @@ def power_core(external_links=True, links_only=False):
     # pairs + orange AC crossover). The two runs stay clear on their own Yd lanes: green shallow (22),
     # grey deep (46); both sit INSIDE the box, not along the bottom edge.
     ext_links = []
-    _pvp1 = _dedup([(MC4_PLUS_X, MC4_PLUS_Y, MC4_BOT_Z),
+    _pvp1 = _dedup([(MC4_PLUS_X, MC4_PLUS_Y, MC4_BUS_Z0),
                     (MC4_PLUS_X, MC4_PLUS_Y, MC4_FEED_Z),        # drop to the feed-run height, on the shallow Yd lane
                     (_pvx - PV_LEG_DX, MC4_PLUS_Y, MC4_FEED_Z),         # run +x INSIDE the box, parallel to the grey feed, out the +x side toward the pinhole
                     (_pvx - PV_LEG_DX, MC4_PLUS_Y, _pvd_rz),
@@ -360,7 +379,7 @@ def power_core(external_links=True, links_only=False):
     ext_links.append(draw.ruby_pipe_run("PV feed (array disconnect -> MPPT, top)", _pvp2, 6, color="#2D7A2D"))
     # PV − feed (grey): the array negative from the MC4 − bus up to the MPPT PV− input (parallels the
     # green +, on its own −Yd lane so the pair reads clearly; the − is continuous, not switched).
-    _pvm = _dedup([(MC4_MINUS_X, MC4_MINUS_Y, MC4_BOT_Z),
+    _pvm = _dedup([(MC4_MINUS_X, MC4_MINUS_Y, MC4_BUS_Z0),
                    (MC4_MINUS_X, MC4_MINUS_Y, MC4_FEED_Z),      # drop to the clear feed-run height (below the orange AC line)
                    (_pvx - 42, MC4_MINUS_Y, MC4_FEED_Z),
                    (_pvx - 42, MC4_MINUS_Y, EP_H_HI - MPPT_H + 70),
@@ -444,11 +463,15 @@ def power_core(external_links=True, links_only=False):
                     (ies_cx, 10, _ctc_z + 20), (ies_cx, 10, ies_cz),
                     (ies_cx, _ACCESS_YB, ies_cz)])               # land on the E-stop REAR terminal (behind the access panel)
     ext_links.append(draw.ruby_pipe_run("E-stop trip line (contactor coil -> interior E-stop)", _est1, 4, color="#586070"))
-    _est2 = _dedup([(ies_cx, _ACCESS_YB, ies_cz), (ies_cx, 10, ies_cz),
-                    (ies_cx, 10, _ext_z - 75),               # rise 25mm lower than the GFCI jog
-                    (ies_cx, 5, _ext_z - 75),                # tuck to Yd5 (clears the green PV feed at Yd22 + the orange jog at Yd18)
-                    (_ext_x, 5, _ext_z - 75),                # across at Yd5
-                    (_ext_x, 5, _ext_z), (_ext_x, -WALL, _ext_z)])
+    # The link leaves the E-stop's SECOND terminal (+X of the trip line's) and crosses at Yd34 — behind the
+    # penetration box's open back (shroud ends Yd28), between the green PV+ (Yd22) and grey PV− (Yd46)
+    # feeds — then turns in through the open back to the exterior E-stop.
+    _lx = ies_cx + 16
+    _est2 = _dedup([(_lx, _ACCESS_YB, ies_cz), (_lx, 10, ies_cz),
+                    (_lx, 10, _ext_z - 75),                  # rise 25mm lower than the GFCI jog
+                    (_lx, 34, _ext_z - 75),
+                    (_ext_x, 34, _ext_z - 75),
+                    (_ext_x, 34, _ext_z), (_ext_x, -WALL, _ext_z)])
     ext_links.append(draw.ruby_pipe_run("E-stop parallel link (interior -> exterior E-stop)", _est2, 4, color="#586070"))
     # P-clips on the interior E-stop feeds along the EP wall — ~350mm centres.
     for _lbl, _pp in (("E-stop trip line", _est1), ("E-stop link", _est2)):
@@ -553,8 +576,8 @@ def pv_inner_terminals():
         p.append(draw.ruby_pipe_run(f"PV- pigtail {i + 1} (MC4 -> - bus)",
                                   _dedup([(px(0.275), 18, pz(vf)), (px(0.275), MC4_MINUS_Y, pz(vf)), (MC4_MINUS_X, MC4_MINUS_Y, pz(vf))]),
                                   CCT_WIRE_R, color="#9AA0A6"))
-    p.append(draw.ruby_pipe_run("PV+ bus (3 strings)", _dedup([(MC4_PLUS_X, MC4_PLUS_Y, pz(MC4_PAIR_VF[0])), (MC4_PLUS_X, MC4_PLUS_Y, pz(MC4_PAIR_VF[-1]))]), CCT_WIRE_R, color="#2D7A2D"))
-    p.append(draw.ruby_pipe_run("PV- bus (3 strings)", _dedup([(MC4_MINUS_X, MC4_MINUS_Y, pz(MC4_PAIR_VF[0])), (MC4_MINUS_X, MC4_MINUS_Y, pz(MC4_PAIR_VF[-1]))]), CCT_WIRE_R, color="#9AA0A6"))
+    p.append(draw.ruby_pipe_run("PV+ bus (3 strings)", _dedup([(MC4_PLUS_X, MC4_PLUS_Y, MC4_BUS_Z0), (MC4_PLUS_X, MC4_PLUS_Y, pz(MC4_PAIR_VF[-1]))]), CCT_WIRE_R, color="#2D7A2D"))
+    p.append(draw.ruby_pipe_run("PV- bus (3 strings)", _dedup([(MC4_MINUS_X, MC4_MINUS_Y, MC4_BUS_Z0), (MC4_MINUS_X, MC4_MINUS_Y, pz(MC4_PAIR_VF[-1]))]), CCT_WIRE_R, color="#9AA0A6"))
     return '\n'.join(p)
 
 
@@ -1097,9 +1120,9 @@ if __name__ == "__main__":
         print(f"  {out} saved ({len(ruby)} bytes)")
 
     if args.send:
-        from sketchup_client import send_ruby, SketchupError
+        from sketchup_client import send_model, SketchupError
         try:
-            print(f"  SketchUp: {send_ruby(ruby)}")
+            print(f"  SketchUp: {send_model(ruby)}")
         except SketchupError as e:
             print(f"  error: {e}", file=sys.stderr)
             sys.exit(1)

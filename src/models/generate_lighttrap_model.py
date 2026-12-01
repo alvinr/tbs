@@ -52,6 +52,11 @@ PANEL_FLOOR_GAP = ov.PANEL_FLOOR_GAP          # 217 — center-zone leaf-bottom 
 from tbs_constants import PANEL_FLOOR_GAP_SIDE, FLOOR_PLATE_T
 from tbs_constants import PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CUT_YD, PANEL_FAN_BAND_Z   # panel_pivot (Phase 1)
 from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T
+
+# Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
+# outside the door frame). Each leaf is built in LOCAL coords with its origin at
+# this hinge so a Dynamic-Component RotZ swings it open/closed.
+DOOR_HINGE_X = -85
 PANEL_FLOOR_GAP_SIDE = PANEL_FLOOR_GAP_SIDE   # 282 — corner-zone stepped bottom (clears the bare walkway cantilever legs; hingepanel Sheet 15)
 from tbs_constants import APRON_FIX_W   # far-pivot fixed-stub width (Yd): no pull-out strip there (would foul the Ø89 pivot post)
 YD_L, YD_R = ov.PANEL_CORNER_YD_L, ov.PANEL_CORNER_YD_R   # 653, 1709 step lines
@@ -143,19 +148,19 @@ TAGS = ["Context", "Door Frame", "Pivot Axle",
 LIGHTTRAP_LABELS = [
     ("Fixed Door Frame",                "DOOR FRAME",                    -500, -200,  800),
     ("Panel Swing",                     "HINGE PANEL\n(swings 56° for transport)", 550, -100, 1250),
-    ("Cargo Doors",                     "CARGO DOORS",                   -100, -1600,  150),
     ("Processing Tray (partial)",       "PROCESSING TRAY",                950,  500,  300),
 ]
-# Point-anchored (x,y,z,text,Δx,Δy,Δz). Used for parts nested in a DC (drum, Fan B)
+# Point-anchored (x,y,z,text,Δx,Δy,Δz), or (part name,text,Δx,Δy,Δz) for a tip on that part. Used for parts nested in a DC (drum, Fan B)
 # AND for components whose bounds-CENTRE lands between paired parts (walkways) or off
 # the rail (film-plane rails) — anchor on the actual near member.
 LIGHTTRAP_POINT_LABELS = [
     (-400, 1181, 1700, "LIGHT-TRAP DRUM\n(revolving door)", -750,    0,  650),
     ( 150,  365,  700, "FAN B (intake)",                    -200, -650, 1000),
     ( 175, 2287, 1600, "PIVOT POST Ø89 CHS\n(= film far-left post)", 550, -200, 700),  # the swing axis
-    (1035,  150,   73, "WALKWAYS",                           250, -750,  900),    # near walkway strip
-    ( 170, 1181, 2268, "FILM-PLANE RAILS\n(left pair removable)", 1400, 0, 300),  # top-left FP rail
-    (SOCKET[0], 0, 1075, "TRANSPORT STAY anchor\n(bolted plates; rod→wall when swung)", 300, -300, 700),
+    (DOOR_HINGE_X, -C_WID / 4, C_HGT / 2, "CARGO DOORS",     -100, -1600,  150),   # mid open near leaf (the DC swings it open after the labels are drawn)
+    ("Walkway Near (partial)", "WALKWAYS",                   250, -750,  900),
+    ("U-rail REMOVABLE (out for transport) web TL", "FILM-PLANE RAILS\n(left pair removable)", 1400, 0, 300),
+    ("Stay inside plate", "TRANSPORT STAY anchor\n(bolted plates; rod→wall when swung)", 300, -300, 700),
 ]
 
 
@@ -165,15 +170,12 @@ def lighttrap_labels():
     for parts nested inside a DC."""
     rows = []
     for name, text, dx, dy, dz in LIGHTTRAP_LABELS:
-        rows.append(
-            f'inst = entities.grep(Sketchup::ComponentInstance).find {{ |i| i.name == "{name}" }}\n'
-            f'if inst\n'
-            f'  bb = inst.bounds\n'
-            f'  anc = Geom::Point3d.new(bb.center.x, bb.center.y, bb.max.z)\n'
-            f'  txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
-            f'  txt.layer = model.layers["Labels"] rescue nil\n'
-            f'end')
-    for x, y, z, text, dx, dy, dz in LIGHTTRAP_POINT_LABELS:
+        rows.append(draw.ruby_component_label(name, text, dx, dy, dz))
+    for row in LIGHTTRAP_POINT_LABELS:
+        if isinstance(row[0], str):                 # (part name, text, leader) — tip on that part
+            rows.append(draw.ruby_part_label(*row))
+            continue
+        x, y, z, text, dx, dy, dz = row
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
             f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'
@@ -886,10 +888,6 @@ def _rail_saddle(ys, z):
     ])
 
 
-# Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
-# outside the door frame). Each leaf is built in LOCAL coords with its origin at
-# this hinge so a Dynamic-Component RotZ swings it open/closed.
-DOOR_HINGE_X = -85
 
 
 def door_leaf_local(side):

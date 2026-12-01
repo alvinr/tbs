@@ -737,7 +737,7 @@ def bolts_pass(data, edge_factor=1.5, proj_tol=25.0, grace_mm=1.0):
               and "(Movement " not in g["n"]]   # Movement demos re-draw the Corners hardware, displaced, in a scene of their own
     solids = [g for g in data if g.get("co") and (
               (is_readable_solid(g["n"]) and not is_fastener(g["n"]) and classify(g["n"])[0] not in ("pipe", "skip"))
-              or any(k in g["n"].lower() for k in _BOLT_MEMBER_KEYS))
+              or (any(k in g["n"].lower() for k in _BOLT_MEMBER_KEYS) and not re.search(r"\b(bolt|screw|nut|washer)\b", g["n"].lower())))
               and not any(k in g["n"].lower() for k in _MECH_KEYS)]   # structural members only (no axle/liquid)
     flags = []       # (kind, bolt, member|None, value, D)
     for s in shanks:

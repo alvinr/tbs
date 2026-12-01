@@ -66,7 +66,7 @@ the full visible spectrum (§13).
 | Gum bichromate | No | Yes | Good (pigment-dependent) | Water wash only |
 | Salt print | Yes (sensitizing + loading) | Yes | Moderate (gold toning for archival) | Printing-out; thiosulfate fix |
 | Van Dyke Brown | Yes (loading) | Yes | Good | Water + thiosulfate fix |
-| Ilford RC paper (rolls) | Yes (loading + development) | No — commercial | Excellent | Developer / stop / fixer |
+| Ilford RC paper (rolls) | Yes — safelight (loading + development) | No — commercial | Excellent | Developer / stop / fixer |
 | Liquid Light | Yes (coating, loading, development) | Partly | Excellent | Developer / stop / fixer |
 | X-ray film | Yes | No | Excellent | Film developer + rapid fixer |
 | Sheet film | Yes | No | Excellent | B&W or C-41 / E-6 |
@@ -162,7 +162,7 @@ process — the image appears during exposure, with no developer. Fixed in 20–
 ventilation are required.
 
 **Substrate:** heavy cotton rag paper or unsized cotton/linen. Salting can be done in daylight; sensitizing and
-loading need near-darkness.
+loading are done in subdued light or under a red safelight.
 
 **Source:** [Schaaf, L.J., *Out of the Shadows: Herschel, Talbot and the Invention of Photography*](https://openlibrary.org/search?q=Schaaf+Out+of+the+Shadows),
 Yale University Press, 1992; [Reilly, J.M., *The Albumen and Salted Paper Book*](https://openlibrary.org/search?q=Reilly+Albumen+and+Salted+Paper),
@@ -209,8 +209,9 @@ running water 3–5 minutes, fixed in sodium thiosulfate 2–5 minutes, washed 2
 **Seams:** accept them as a design feature, butt-join on the backing with black tape on the reverse, place them
 in dark areas of the composition, or avoid them with a single coated emulsion (§8).
 
-**Mounting:** cut and mount the strips in complete darkness, emulsion out, butt-joined or overlapped ~10mm on
-the film plane's backing (§11).
+**Mounting:** cut and mount the strips under a red/amber safelight (Ilford 902; the container's red safelight —
+[Electrical Report](electrical-report.md)), emulsion out, butt-joined or overlapped ~10mm on the film plane's
+backing (§11).
 
 ---
 
@@ -234,7 +235,7 @@ fabric, concrete, glass.
 
 **Substrates:** primed canvas (neutral), ACM panel (rigid, planar), sanded birch plywood (grain shows through),
 reclaimed boards (strong texture), cement board (concrete texture). Porous surfaces are sealed first (diluted
-gesso); the emulsion is warmed to 40–50°C, applied in darkness in two passes, gelled, and exposed within 24 hours.
+gesso); the emulsion is warmed to 40–50°C, applied under a red/amber safelight in two passes, gelled, and exposed within 24 hours.
 The image on wood or cement board is also an object — the substrate texture merges with the photograph.
 
 ---
@@ -252,7 +253,8 @@ The image on wood or cement board is also an object — the substrate texture me
 
 **Coverage:** tiling the active image with 14" × 17" sheets takes **~65 sheets**. **Exposure:** well under a
 minute for orthochromatic film (§1.1) — the operational advantage. **Limitation:** double-coated, delicate wet
-sheets, tiled in complete darkness: viable but operationally complex. Processed in film developer (D-76, HC-110 or
+sheets, tiled under a deep-red safelight (check the film's data sheet — orthochromatic film sees green): viable but
+operationally complex. Processed in film developer (D-76, HC-110 or
 X-ray developer) and rapid fixer, in floor trays.
 
 ---
@@ -301,7 +303,7 @@ and the lowest per-print cost. Its price is a UV/blue-only rendering (§13.1).
 |---|---|---|
 | **TBS-001 — lowest cost, repeatable, no darkroom** | Cyanotype on muslin | ~<!-- BEGIN costing:s73-pp-std -->$36<!-- END costing:s73-pp-std -->/print; water development; iron-only; archival |
 | **Most natural tones short of film** | Ilford RC paper | Blue + green sensitive; ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min; four seamed strips; darkroom processing |
-| **Shortest exposure** | Orthochromatic X-ray film | Seconds to under a minute; ~65 sheets to tile in darkness |
+| **Shortest exposure** | Orthochromatic X-ray film | Seconds to under a minute; ~65 sheets to tile under a deep-red safelight |
 | **Most distinctive object** | Liquid Light on wood or cement board | Substrate texture merges with the image |
 | **Historic character** | Salt print or Van Dyke on cotton | Talbot-era warm tones; silver-heavy |
 
@@ -426,7 +428,8 @@ developer (Dektol 1:4 or Rodinal 1:50) pulls the contrast down.
 
 ### 13.7 X-Ray Film
 
-**Sees:** UV and blue (blue-sensitive type), plus green (orthochromatic type). **Blind to:** red. **ISO:** ~50–200
+**Sees:** UV and blue (blue-sensitive type), plus green (orthochromatic type). **Blind to:** red. **Safelight:**
+deep red. **ISO:** ~50–200
 (blue-sensitive; direct-exposure industrial film ~25–100), ~200–800 (orthochromatic). **Exposure:** 40 sec–3 min
 (blue-sensitive), 8–40 sec (orthochromatic), corrected.
 

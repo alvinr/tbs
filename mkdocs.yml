@@ -1,6 +1,6 @@
 site_name: "The Big Shoebox — Research & Build"
 docs_dir: published
-site_description: "A rigorous, source-backed design and build guide for a 20 ft × 7 ft pinhole camera."
+site_description: "A rigorous, source-backed design and build guide for a pinhole camera built in a 20 ft × 8 ft shipping container."
 site_url: "https://thebigshoebox.org"
 
 theme:

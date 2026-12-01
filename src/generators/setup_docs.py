@@ -31,7 +31,7 @@ ASSETS_DIR = DOCS_DIR / "assets"
 
 SITE_NAME = "The Big Shoebox — Research & Build"
 SITE_DESCRIPTION = (
-    "A rigorous, source-backed design and build guide for a 20 ft × 7 ft pinhole camera."
+    "A rigorous, source-backed design and build guide for a pinhole camera built in a 20 ft × 8 ft shipping container."
 )
 # Public site URL (custom domain; the alvinr.github.io/tbs Pages URL redirects here).
 SITE_URL = "https://thebigshoebox.org"

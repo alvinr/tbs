@@ -36,8 +36,8 @@ The whole 12V DC system as a traditional symbol-based electrical schematic — e
 ## 3. Power Budget
 | Circuit | Device | Peak draw | Duty cycle |
 |---------|--------|-----------|-----------|
-| A | Ventilation fan — exhaust (6") | <!-- BEGIN energy:fan-w -->22.8<!-- END energy:fan-w -->W | Whenever someone is inside; off for the exposure |
-| B | Ventilation fan — intake (6") | <!-- BEGIN energy:fan-w -->22.8<!-- END energy:fan-w -->W | Whenever someone is inside; off for the exposure |
+| A | Ventilation fan — exhaust (6") | <!-- BEGIN energy:fan-w -->23.0<!-- END energy:fan-w -->W | Whenever someone is inside; off for the exposure |
+| B | Ventilation fan — intake (6") | <!-- BEGIN energy:fan-w -->23.0<!-- END energy:fan-w -->W | Whenever someone is inside; off for the exposure |
 | C1 | Water pumps — corridor **P-01/P-02/P-03/P-05** (12V DC; Shurflo 2088, one at a time) | <!-- BEGIN fact:pump_draw_w -->62<!-- END fact:pump_draw_w -->W (one pump) | Intermittent (~30 min/print) |
 | C2 | Tray-drain pump **P-04** (12V DC Shurflo 2088) | <!-- BEGIN fact:pump_draw_w -->62<!-- END fact:pump_draw_w -->W | Intermittent — **may run with C1** (continuous-wash option, §7.3) |
 | D | Safelight — interior + drum | <!-- BEGIN fact:safelight_w -->39<!-- END fact:safelight_w -->W | Loading phase only (~45 min) |
@@ -51,7 +51,7 @@ The whole 12V DC system as a traditional symbol-based electrical schematic — e
 
 *Consumption — the per-session itemization, the daily model, and the disconnected-endurance analysis — is covered in full by the **[Daily Energy Report](daily-energy-report.md)**. This report sizes the hardware; the headline figures only:*
 
-- **Per session:** ~<!-- BEGIN energy:wh-session -->478<!-- END energy:wh-session --> Wh in a cooling month, dominated by the fans + evaporative cooler; the cooler runs only in months whose average high is above 22°C ([Daily Energy §7](daily-energy-report.md)).
+- **Per session:** ~<!-- BEGIN energy:wh-session -->479<!-- END energy:wh-session --> Wh in a cooling month, dominated by the fans + evaporative cooler; the cooler runs only in months whose average high is above 22°C ([Daily Energy §7](daily-energy-report.md)).
 - **Battery:** 1 × 100 Ah LiFePO4 = <!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh usable (standard build); busbar provisioned for a 2nd parallel pack (→ 200 Ah, no rewiring).
 - **Solar:** 600 W array ≈ <!-- BEGIN energy:solar-wh-day -->2,965<!-- END energy:solar-wh-day --> Wh/day on an average Palm Springs day, ~<!-- BEGIN energy:solar-wh-day-min -->2,258<!-- END energy:solar-wh-day-min --> Wh/day in December (NLR [PVWatts v8](https://developer.nlr.gov/api/pvwatts/v8.json?api_key=DEMO_KEY&lat=33.83&lon=-116.55&system_capacity=0.6&azimuth=180&tilt=30&array_type=0&module_type=0&losses=14)) — **solar-positive in every month**, even at 4 prints a day.
 

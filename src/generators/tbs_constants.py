@@ -818,8 +818,8 @@ PUMP_W       = PUMP_D               # = 100 — pump zone width in X for elevati
 DC_BUS_V            = 12                                     # 12V DC house bus (pumps, lighting, cooler, battery)
 PUMP_DRAW_A         = 5.2                                    # Shurflo 2088-554-144 peak current (A), at 30 PSI — datasheet "Typical Performance" (4.2A open … 5.2A peak)
 PUMP_DRAW_W         = round(PUMP_DRAW_A * DC_BUS_V)          # = 62W — demand-pump draw, Circuit C, one pump at a time
-FAN_DRAW_A          = 1.9                                    # Orion OD172SAP-12HB 12V DC fan (Fan A exhaust, Fan B intake): rated current (element14 listing; confirm vs the datasheet)
-FAN_DRAW_W          = FAN_DRAW_A * DC_BUS_V                  # = 22.8W each — 2-lead fan, no speed control: on = full speed
+FAN_DRAW_A          = 1.90                                   # Orion OD172SAP-12HB 12V DC fan (Fan A exhaust, Fan B intake): rated current — datasheet eng-specs/OD172SAP.pdf
+FAN_DRAW_W          = 23.0                                   # datasheet input power (W) each — 2-lead fan, no speed control: on = full speed
 SAFELIGHT_W_PER_FT  = 2.4                                    # SBL Even-Glow COB 12V red (STN-B-BRED-O12A-08F5M-12V) — cut sheet COB2-IP20-Color-5m: 2.4 W/ft, 201 mA/ft
 SAFELIGHT_STRIP_M   = 5.0                                    # Circuit D: one 5m reel, all of it cut into the 3 ceiling runs
 SAFELIGHT_W         = round(SAFELIGHT_W_PER_FT * SAFELIGHT_STRIP_M / 0.3048)   # = 39W (3.3A) — Circuit D safelight draw

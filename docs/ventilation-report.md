@@ -49,9 +49,10 @@ Longitudinal section showing the cross-flow ventilation path: Fan B intake at th
 
 | Parameter | Specification |
 |-----------|---------|
-| Fan | Orion OD172SAP-12HB, 12V DC, 172×150×51mm (6in frame) |
+| Fan | Orion OD172SAP-12HB, 12V DC, 172×150×51mm (6in frame) — [datasheet](https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf) |
 | Airflow per fan |  230 CFM free air |
-| Power draw (each) |  22.8W (1.9A at 12V), no speed control |
+| Power draw (each) |  23.0W (1.90A at 12V), no speed control |
+| Max static pressure | 0.77in H₂O |
 | Circuit fuse | 5A |
 | Cost  | ~<!-- BEGIN costing:vent-fans -->$234<!-- END costing:vent-fans --> |
 

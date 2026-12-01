@@ -11,8 +11,8 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ## 🌀 Ventilation fans → Orion OD172SAP-12HB (2026-11-30)
 The energy model, parts list (Digi-Key), ventilation + electrical reports and diagrams now carry the Orion OD172SAP-12HB (12V DC, 1.9 A / 22.8 W, 230 CFM, 2-lead, no speed control).
-- [ ] Confirm the rated current, airflow and price against the Orion datasheet (owner pulling it); `FAN_DRAW_A` in `tbs_constants.py` and the `axial-fan-150` part carry the element14 / Digi-Key listing values until then.
-- [ ] Geometry: the fan frame is 172 × 150 × 51mm, not the modeled 150 × 150 × 50 (`FAN_DIAM` / `FAN_BODY_D`). Update the fan bodies, mounting cut-outs and the 150mm round-duct adapter in the 3D models (overview, lighttrap, electrical, construction) and the ventilation / hinged-panel / cut-sheet 2D — a model cascade, HELD until the datasheet is confirmed (owner decision 2026-11-30).
+- [x] Datasheet confirmed (eng-specs/OD172SAP.pdf, 2026-11-30): 23.0 W input, 1.90 A, 230 CFM, 0.77in H₂O, 172 × 150 × 51mm, 8× Ø4.3 holes, venturi Ø144.5, 1.8 lb. `FAN_DRAW_W` = 23.0 W. Price still the Digi-Key search figure — confirm at order.
+- [ ] Geometry: the fan frame is 172 × 150 × 51mm, not the modeled 150 × 150 × 50 (`FAN_DIAM` / `FAN_BODY_D`). Update the fan bodies, mounting cut-outs and the 150mm round-duct adapter in the 3D models (overview, lighttrap, electrical, construction) and the ventilation / hinged-panel / cut-sheet 2D — a model cascade — datasheet now confirmed; awaiting the go to start.
 - [ ] The ventilation report's ~14 air changes per hour rests on ~200 CFM through-flow; re-check against the datasheet's fan curve at the duct + baffle pressure drop.
 
 ## 🔩 film-plane-mechanism.skp — open bolt flags (2026-11-30) — closed

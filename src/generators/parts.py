@@ -114,7 +114,7 @@ PARTS: list[Part] = [
     Part("axial-fan-150", "Orion Fans OD172SAP-12HB 12V DC axial fan, 172×150×51mm", "ducting-ventilation",
          "ventilation", 2, "ea", 116.88, 116.88, "Digi-Key", part_no="OD172SAP-12HB",
          url="https://www.digikey.com/en/products/detail/orion-fans/OD172SAP-12HB/2621080",
-         spec="Fan A (exhaust) + Fan B (intake). 12V DC, 1.9A (22.8W), 230 CFM free air, 52 dBA, 3,200 rpm, ball bearing, 2 leads (no speed control). 172×150×51mm (the standard 6in DC frame). Datasheet: Orion OD172SAP series (Mouser-hosted). Specs from the element14 listing; Digi-Key $116.88 from its search listing (2026-11-30) — confirm price and current against the datasheet.",
+         spec="Fan A (exhaust) + Fan B (intake). Orion OD172SAP series datasheet (eng-specs/OD172SAP.pdf, rev 9/11/2026): 12V DC (10–13.2V), 23.0W input, 1.90A, 3,200 rpm, 230 CFM max, 0.77in H2O max static pressure, 52 dBA; die-cast aluminum frame 172×150×51mm, venturi Ø144.5, 8× Ø4.3 holes; dual ball bearings, 2× 20 AWG leads (no speed control); −25 to +65°C; 1.8 lb. Digi-Key $116.88 from its search listing (2026-11-30) — confirm at order.",
          dims="150×150×50", modeled_const="FAN_DIAM/FAN_BODY_D", audit_status="✅ FIXED"),
     Part("evap-cooler-mc18m", "Evaporative cooler", "ducting-ventilation",
          "ventilation", 1, "ea", 109, 109, "Home Depot", part_no="MC18MT", url="https://www.homedepot.com/p/321429692",

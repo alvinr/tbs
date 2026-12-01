@@ -95,13 +95,15 @@ Container doors (for loading) are on the SHORT ENDS — completely separate from
 ```
 
 - Focal length ≈ container interior width (7'9" = <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm for both 20 ft and 40 ft); the pinhole sits 24.5mm inboard of the wall, so f = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm
-- Image plane = entire interior of one long wall
-- Image width = container interior length (~19'4" for 20 ft; ~39'5" for 40 ft)
+- Maximum image plane = the whole interior of one long wall
+- Maximum image width = container interior length (~19'4" for 20 ft; ~39'5" for 40 ft)
 - Field of view = 103° horizontal across the full 20 ft wall (138° for 40 ft); TBS-001's active image
   (§5) spans 86° × 48°
 - Result: large panoramic image, practical exposure times
 
-**Orientation B is the approach used in this document.** It produces images in the 20'+ range, uses the container length as image width, and keeps the access doors operationally separate from the camera.
+**TBS-001 uses Orientation B.** The container length sets the *maximum* image width — the full long wall.
+The active image is smaller: <!-- BEGIN fact:film_plane_width_ftin -->14'5"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'10"<!-- END fact:film_plane_height_ftin --> (<!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm), inset from the wall ends by the
+light-trap and IBC end zones (§5). The access doors stay on the short ends, clear of the optical path.
 
 ---
 
@@ -142,7 +144,7 @@ that chose it.
 |-|-----------|-----------|-----------|-----------|
 | Container | 20 ft standard | 40 ft standard | 40 ft standard | Two 20 ft |
 | Orientation | Side-to-side | Side-to-side | End-to-end | Side-to-side + darkroom |
-| Image plane | 19'4" × 7'10" | Up to 39'5" × 7'10" | 7'9" × 7'10" | 19'4" × 7'10" |
+| Image plane (maximum, full wall) | 19'4" × 7'10" | 39'5" × 7'10" | 7'9" × 7'10" | 19'4" × 7'10" |
 | Focal length | 7'8" (<!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm) | 7'8" (<!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm) | 39'5" (12,013mm) | 7'8" (<!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm) |
 | Optimal pinhole | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | 4.87mm | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm |
 | F-number | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | f/2467 | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> |
@@ -183,7 +185,8 @@ that chose it.
 
 | Parameter | Value | Formula |
 |-----------|-------|---------|
-| Image plane dimensions | 19 ft 4 in × 7 ft 10 in (5,893mm × 2,388mm) | Interior long wall |
+| Maximum image plane | 19 ft 4 in × 7 ft 10 in (5,893mm × 2,388mm) | The whole interior long wall |
+| TBS-001 active image | <!-- BEGIN fact:film_plane_width_ftin -->14'5"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'10"<!-- END fact:film_plane_height_ftin --> (<!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm) | Inset by the end zones (§5) |
 | Focal length | 7 ft 8 in = **<!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm** | Interior width less the 24.5mm pinhole inset |
 | Rayleigh optimal pinhole | **<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm** | d = 1.9 × √(2338 × 0.00055) |
 | Petzval optimal pinhole | 1.77mm | d = 1.56 × √(2338 × 0.00055) |

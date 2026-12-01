@@ -1,14 +1,15 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- © 2026 Alvin Richards -->
-# Daily Electrical Consumption Report
+# Daily Consumption Report
 
 ## 1. Purpose & Scope
 
-The [Electrical Report §3.1](electrical-report.md) budgets energy **per print session**.
-This report rolls that up into **one full day of daylight operation** — multiple prints,
-the continuous cooling/ventilation load, and the print-wash pumping — and checks it
-against the battery and the solar recharge. The **Brown/Waste tote dump** is handled
-separately (§6): it is a per-resupply servicing event, *not* a daily one.
+What a day of printing consumes, and what that sets for a deployment: **power** and **water**.
+The [Electrical Report §3.1](electrical-report.md) budgets energy **per print session**; this report rolls
+that up into **one full day of daylight operation** — multiple prints, the cooling/ventilation load and
+the print-wash pumping — and checks it month by month against the battery and the solar recharge (§7).
+It then sets power against the **clean-water and waste limits** that actually bound a deployment (§8).
+The **Brown/Waste tote dump** is a per-resupply servicing event, not a daily one (§6).
 
 ---
 

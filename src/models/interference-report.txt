@@ -1,5 +1,5 @@
 routing-sources-sha: d61ace5dc281
-model=pinhole-disc-holder  pipes=0 solids=1  interferences=0
+model=mini-tbs  pipes=0 solids=1  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0

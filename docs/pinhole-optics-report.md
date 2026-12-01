@@ -8,8 +8,7 @@
 
 The optics that set TBS-001's pinhole size, f-number, exposure and resolution: the formulas, their
 sources, and the numbers they give for this camera (§2). The scaling tables (§11) run the same formulas
-from 8 × 10 in to 40 × 7 ft, which shows why a container-width focal length works. Each section opens in
-plain language, then gives the math and the source.
+from 8 × 10 in to 40 × 7 ft, which shows why a container-width focal length works.
 
 The pinhole hardware is the [Pinhole Report](pinhole-report.md); the camera orientation is the
 [Container Report §4](container-report.md); the sensitized surface is the
@@ -163,7 +162,7 @@ t_film = (1/100) × (1000 / 16)² ≈ 39 seconds
 Enlarging paper (e.g., Ilford Multigrade RC) has an effective daylight speed of about ISO 6:
 
 ```
-t_paper = t_film × (100 / 6) ≈ 39 s × 16.7 ≈ 11 min   (calculated)
+t_paper = t_film × (100 / 6) ≈ 39 s × 16.7 ≈ 11 min
 ```
 
 At that length the paper suffers reciprocity failure (§8): the corrected exposure is about

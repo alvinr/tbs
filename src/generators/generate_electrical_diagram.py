@@ -19,12 +19,12 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch
 import os
-from tbs_constants import IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, FAN_DIAM
+from tbs_constants import IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, draw_pipe_path, LBL_BG
 from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
                               draw_wr_duplex_outlet, draw_estop_22mm)
-from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W, FAN_DRAW_W
+from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W, FAN_DRAW_W, FAN_FRAME_W, FAN_FRAME_H
 from tbs_constants import PH_FNO  # noqa: E402
 from tbs_constants import DIAGRAM_DPI, FONT, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WALL
 
@@ -300,9 +300,9 @@ def draw_sheet1():
     # ── CIRCUITS — right column ───────────────────────────────────────────────
     circuits = [
         # letter, name, fuse, wire, load, note, color
-        ("A", f"VENTILATION FAN\nEXHAUST  (Ø{FAN_DIAM}mm)",  "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
+        ("A", f"VENTILATION FAN\nEXHAUST  ({FAN_FRAME_W}×{FAN_FRAME_H}mm)",  "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
          "Sealed end wall (X=5893mm)  |  below X1, in corridor  |  Yd=1181mm", C_ALUM),
-        ("B", f"VENTILATION FAN\nINTAKE  (Ø{FAN_DIAM}mm)",   "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
+        ("B", f"VENTILATION FAN\nINTAKE  ({FAN_FRAME_W}×{FAN_FRAME_H}mm)",   "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
          "Cargo door panel (X=0)  |  low position  |  Yd=365mm", C_ALUM),
         ("C1", "WATER PUMPS\n(corridor)",       "15A", "12 AWG", f"{PUMP_DRAW_W}W",
          "P-01/02/03/05, corridor panel (Yd=1046–1316)  |  one at a time  |  P-03/05 local sw S-03/05", C_PUMP_TINT),

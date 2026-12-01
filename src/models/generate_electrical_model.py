@@ -38,7 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, BA_STACK_Z2, BA_STACK_TOP, EP_POST_Z, EP_RISE_X_M, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_W, BA_H_LO, BA_H_HI, BA_D, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_D, MRBF_H, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_B_YD, FAN_B_H, FAN_BODY_D, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, PULL_CORD_BOTTOM_Z
+from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, BA_STACK_Z2, BA_STACK_TOP, EP_POST_Z, EP_RISE_X_M, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_W, BA_H_LO, BA_H_HI, BA_D, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_D, MRBF_H, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, PULL_CORD_BOTTOM_Z
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
         "Inverter", "Circuit Runs", "Clips", "Lighting", "Labels"]
@@ -903,7 +903,9 @@ def fan_duct(tag, wall_x, ext, yc, zc):
     Returns a list of ruby strings. Shared single source of truth for the
     Overview fans() and the focused Light-Trap model (Fan B on the hinge panel).
     """
-    r, bd = FAN_DIAM / 2, FAN_BODY_D          # Ø150, 50mm fan body
+    r, bd = FAN_VENTURI_D / 2, FAN_BODY_D     # Ø144.5 venturi, 51mm body (Orion OD172SAP-12HB)
+    fw, fh = FAN_FRAME_W, FAN_FRAME_H         # 172 × 150 frame
+    pt = 5                                    # mount plate closing the rest of the duct mouth
     dd, dh = DUCT_DEPTH, DUCT_HEIGHT          # 300 deep (axis), 200 tall (Z)
     dw = DUCT_HEIGHT                          # 200 wide (Yd) — square section
     bf, bft = 125, 8                          # baffle plates: FULL height (Z, welded top +
@@ -925,20 +927,27 @@ def fan_duct(tag, wall_x, ext, yc, zc):
                             yc - dw / 2, zc - dh / 2, bft, bf, dh, color=draw.C_FAN))
         out.append(draw.ruby_box(f"{tag} baffle plate 2", x0 + 2 * dd / 3 - bft / 2,
                             yc + dw / 2 - bf, zc - dh / 2, bft, bf, dh, color=draw.C_FAN))
-        # ── axial panel fan at the interior mouth (matches 2D Sheet 2):
-        #    square housing frame around the Ø150 bore + motor hub + 4-blade
-        #    impeller, body set inside the duct ──
+        # ── axial fan at the interior mouth, body set inside the duct: the 172 × 150 die-cast frame around
+        #    the Ø144.5 venturi + motor hub + 4-blade impeller; a 5mm plate behind it closes the rest of the
+        #    200mm duct mouth around the fan's Ø150 cut-out ──
         fan_x = mouth_x if ext > 0 else mouth_x - bd   # interior face of fan body
-        fr_y0, fr_y1 = yc - dw / 2, yc + dw / 2
-        fr_z0, fr_z1 = zc - dh / 2, zc + dh / 2
+        fr_y0, fr_y1 = yc - fw / 2, yc + fw / 2
+        fr_z0, fr_z1 = zc - fh / 2, zc + fh / 2
         out.append(draw.ruby_box(f"{tag} fan frame top", fan_x, fr_y0, zc + r,
-                            bd, dw, fr_z1 - (zc + r), color=draw.C_FAN))
+                            bd, fw, fr_z1 - (zc + r), color=draw.C_FAN))
         out.append(draw.ruby_box(f"{tag} fan frame bottom", fan_x, fr_y0, fr_z0,
-                            bd, dw, (zc - r) - fr_z0, color=draw.C_FAN))
+                            bd, fw, (zc - r) - fr_z0, color=draw.C_FAN))
         out.append(draw.ruby_box(f"{tag} fan frame left", fan_x, fr_y0, zc - r,
                             bd, (yc - r) - fr_y0, 2 * r, color=draw.C_FAN))
         out.append(draw.ruby_box(f"{tag} fan frame right", fan_x, yc + r, zc - r,
                             bd, fr_y1 - (yc + r), 2 * r, color=draw.C_FAN))
+        pr = FAN_DIAM / 2
+        px = fan_x + bd if ext > 0 else fan_x - pt     # behind the fan, deeper in the duct
+        dy0, dy1, dz0, dz1 = yc - dw / 2, yc + dw / 2, zc - dh / 2, zc + dh / 2
+        out.append(draw.ruby_box(f"{tag} fan mount plate top", px, dy0, zc + pr, pt, dw, dz1 - (zc + pr), color=draw.C_STEEL))
+        out.append(draw.ruby_box(f"{tag} fan mount plate bottom", px, dy0, dz0, pt, dw, (zc - pr) - dz0, color=draw.C_STEEL))
+        out.append(draw.ruby_box(f"{tag} fan mount plate left", px, dy0, zc - pr, pt, (yc - pr) - dy0, 2 * pr, color=draw.C_STEEL))
+        out.append(draw.ruby_box(f"{tag} fan mount plate right", px, yc + pr, zc - pr, pt, dy1 - (yc + pr), 2 * pr, color=draw.C_STEEL))
         hub_r = r * 0.26
         out.append(draw.ruby_cylinder(f"{tag} fan hub", fan_x, yc, zc, hub_r, bd,
                                  color=draw.C_STEEL, axis="x"))

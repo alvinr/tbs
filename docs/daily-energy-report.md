@@ -10,9 +10,6 @@ the continuous cooling/ventilation load, and the print-wash pumping — and chec
 against the battery and the solar recharge. The **Brown/Waste tote dump** is handled
 separately (§6): it is a per-resupply servicing event, *not* a daily one.
 
-Per-session figures come from that per-session budget; the daily roll-up and operational
-assumptions are derived here.
-
 ---
 
 ## 2. The Operating Day
@@ -44,7 +41,7 @@ then run **continuously** through the operating day.
 | Tray-drain pump P-04 (continuous drain across the wash) | <!-- BEGIN energy:pump-w -->62<!-- END energy:pump-w --> | 25 | <!-- BEGIN energy:pump-p04-wh -->25.8<!-- END energy:pump-p04-wh --> |
 | **Per print (manual)** | | | **~<!-- BEGIN energy:per-print-wh -->734<!-- END energy:per-print-wh -->** *(excl. one-time morning warmup)* |
 
-The **continuous fans + evaporative cooler (217 W)** dominate — they are on the whole
+The **continuous fans + evaporative cooler (<!-- BEGIN energy:phase3-w -->217<!-- END energy:phase3-w --> W)** dominate — they are on the whole
 cycle, so most of the energy is *climate control*, not imaging or pumping. The cooler
 runs through the 12V→120V inverter (~<!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus --> W on the bus).
 
@@ -98,9 +95,8 @@ drains by gravity. Over a resupply run each collection tote holds ~<!-- BEGIN en
 
 The pump-out energy is **small — ~<!-- BEGIN energy:drain-wh -->115<!-- END energy:drain-wh --> Wh per dump run**, about <!-- BEGIN energy:drain-pct-day -->5<!-- END energy:drain-pct-day -->% of a single
 operating day's ~<!-- BEGIN energy:daily-wh-3 -->2,310<!-- END energy:daily-wh-3 --> Wh, and incurred once per resupply, not daily. The ceiling is two
-full <!-- BEGIN energy:drain-full-l -->1,000<!-- END energy:drain-full-l --> L totes: ~<!-- BEGIN energy:drain-full-min -->76<!-- END energy:drain-full-min --> min each, ~<!-- BEGIN energy:drain-full-wh -->157<!-- END energy:drain-full-wh --> Wh for both. (Brown is normally
-*recycled* through the filter for the first wash rather than dumped; this line covers the case where
-it is drained off.)
+full <!-- BEGIN energy:drain-full-l -->1,000<!-- END energy:drain-full-l --> L totes: ~<!-- BEGIN energy:drain-full-min -->76<!-- END energy:drain-full-min --> min each, ~<!-- BEGIN energy:drain-full-wh -->157<!-- END energy:drain-full-wh --> Wh for both. Brown is normally
+*recycled* through the filter for the first wash; this line covers draining it off.
 
 ---
 
@@ -111,7 +107,7 @@ it is drained off.)
 | Solar generation (600 W × 5.5 peak-sun-h, Palm Springs) | ~<!-- BEGIN energy:solar-wh-day -->3,300<!-- END energy:solar-wh-day --> Wh/day |
 | Battery usable (200 Ah × 12 V LiFePO4, 100% DoD) | <!-- BEGIN energy:battery-wh-2pack -->2,400<!-- END energy:battery-wh-2pack --> Wh |
 
-| Day | Daily draw | Solar net | Within one battery charge? |
+| Day | Daily draw | Solar net | Within a 2-pack charge? |
 |---|--:|--:|---|
 | 2 prints | ~<!-- BEGIN energy:daily-wh-2 -->1,576<!-- END energy:daily-wh-2 --> | **+<!-- BEGIN energy:solar-net-2 -->1,724<!-- END energy:solar-net-2 -->** | Yes (with wide margin) |
 | 3 prints | ~<!-- BEGIN energy:daily-wh-3 -->2,310<!-- END energy:daily-wh-3 --> | **+<!-- BEGIN energy:solar-net-3 -->990<!-- END energy:solar-net-3 -->** | Yes — full overnight autonomy |
@@ -120,17 +116,13 @@ it is drained off.)
 **Conclusions:**
 - The system is **solar-positive at every realistic daily throughput** — even a 4-print
   day generates more than it consumes, so it sustains indefinitely on sun.
-- A **3-print day fits within a 2-pack battery charge** (2×100 Ah = 2,400 Wh), giving a full
-  day of operation on a dead-cloudy day from the battery alone. **The standard build is 1 pack
-  (1,200 Wh)** — good for ~1.5 prints battery-alone, relying on daytime solar for the rest; the
-  2nd pack is the optional config analyzed in §8.
-- A **4-print day relies on the panels topping up during the day** (the loads run in
-  daylight, so this is normally fine); a fully overcast day supports ~3 prints. The
-  higher-draw AC cooler (~<!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus --> W) puts the 4-print battery
-  shortfall at ~521 Wh — still solar-covered, but battery-only 4-print days are off the table.
-- The dominant load is **climate control (fans + evaporative cooler, ~2,050 Wh/day)**, not
-  imaging or pumping — the biggest lever on daily energy is *cooling runtime*, not the
-  print workflow.
+- A **3-print day fits within a 2-pack charge** (<!-- BEGIN energy:battery-wh-2pack -->2,400<!-- END energy:battery-wh-2pack --> Wh), a full day of operation from the
+  battery alone on a fully overcast day. **The standard build is 1 pack** (<!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh, ~<!-- BEGIN energy:sessions-1pack -->1.4<!-- END energy:sessions-1pack -->
+  prints battery-alone), relying on daytime solar for the rest; §8 analyzes the optional 2nd pack.
+- A **4-print day relies on the panels topping up during the day**: it overdraws a 2-pack
+  battery by ~<!-- BEGIN energy:over-battery-4 -->644<!-- END energy:over-battery-4 --> Wh, which the daytime solar covers. A fully overcast day supports ~3 prints.
+- The dominant load is **climate control** — the fans + evaporative cooler draw <!-- BEGIN energy:phase3-w -->217<!-- END energy:phase3-w --> W the
+  whole day — not imaging or pumping. The biggest lever on daily energy is *cooling runtime*.
 
 ---
 
@@ -142,13 +134,13 @@ pack** extend it? Two limits compete: **power** and **clean water**.
 
 ### 8.1 Power is not the limit (with sun)
 
-Solar generates ~<!-- BEGIN energy:solar-wh-day -->3,300<!-- END energy:solar-wh-day --> Wh/day; a 3-print day draws ~<!-- BEGIN energy:daily-wh-3 -->2,310<!-- END energy:daily-wh-3 --> Wh — a **+<!-- BEGIN energy:solar-net-3 -->990<!-- END energy:solar-net-3 --> Wh/day surplus**,
-so on sunny days the battery never depletes and the system runs **indefinitely**. The
-battery's job is to ride out *cloudy* days, and that reserve is what the pack count changes:
+Solar generates ~<!-- BEGIN energy:solar-wh-day -->3,300<!-- END energy:solar-wh-day --> Wh/day; a 3-print day draws ~<!-- BEGIN energy:daily-wh-3 -->2,310<!-- END energy:daily-wh-3 --> Wh — a **+<!-- BEGIN energy:solar-net-3 -->990<!-- END energy:solar-net-3 --> Wh/day surplus**.
+On sunny days the battery never depletes and the system runs **indefinitely**. The battery
+rides out *cloudy* days, and the pack count sets that reserve:
 
 | Battery | Usable | No-sun reserve (at ~<!-- BEGIN energy:daily-wh-3 -->2,310<!-- END energy:daily-wh-3 --> Wh/day) | With sun |
 |---|--:|--:|---|
-| **1 pack** (1×100 Ah) | <!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh | ~<!-- BEGIN energy:reserve-1pack-day -->0.5<!-- END energy:reserve-1pack-day --> day (≈ 2 prints) | Indefinite (solar-positive) |
+| **1 pack** (1×100 Ah) | <!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh | ~<!-- BEGIN energy:reserve-1pack-day -->0.5<!-- END energy:reserve-1pack-day --> day (≈ <!-- BEGIN energy:sessions-1pack -->1.4<!-- END energy:sessions-1pack --> prints) | Indefinite (solar-positive) |
 | **2 packs** (2×100 Ah) | <!-- BEGIN energy:battery-wh-2pack -->2,400<!-- END energy:battery-wh-2pack --> Wh | ~<!-- BEGIN energy:reserve-2pack-day -->1.0<!-- END energy:reserve-2pack-day --> day (≈ 3 prints) | Indefinite (solar-positive) |
 
 So the **second pack does not lengthen the deployment** — it buys a **cloudy-day buffer**
@@ -167,25 +159,24 @@ recycling ([Water System Report §3–4](water-system-report.md)), so:
 | Power, 2 packs + sun | — | ~<!-- BEGIN energy:per-print-wh -->734<!-- END energy:per-print-wh --> Wh | Indefinite |
 | Power, 2 packs, no sun | <!-- BEGIN energy:battery-wh-2pack -->2,400<!-- END energy:battery-wh-2pack --> Wh | ~<!-- BEGIN energy:per-print-wh -->734<!-- END energy:per-print-wh --> Wh | ~3 prints (~<!-- BEGIN energy:reserve-2pack-day -->1.0<!-- END energy:reserve-2pack-day --> day) |
 
-A disconnected deployment therefore runs **~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints (~4.7 days at 3/day)** before it needs
+A disconnected deployment therefore runs **~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints (≈ 5 days at 3/day)** before it needs
 a **resupply run** — which is fundamentally a *water* event (refill Blue), not a charging
 event.
 
 ### 8.3 The waste side is a second limit
 
-The endurance is bounded on **both ends of the water loop**. The **Black (waste) tote fills to ~600 L** (a 1,000 L tote at its working fill) — a *parallel* out-flow limit: in fully self-contained field use (no sewer, waste
-pumped out to a hauler for disposal), the waste tank can fill before the Blue tank empties, so a
-resupply run must **empty Black as well as refill Blue**. If waste cannot be disposed at
+The endurance is bounded on **both ends of the water loop**. The **Waste tote (IBC-4) collects
+~<!-- BEGIN energy:drain-l-tote -->622<!-- END energy:drain-l-tote --> L per resupply run** — a parallel out-flow limit. In fully self-contained field use (no
+sewer; waste pumped out to a hauler), it can fill before the Blue totes empty, so a resupply run
+**empties Waste as well as refilling Blue**. If waste cannot be disposed at
 all, that — not power or fresh water — becomes the hard stop.
 
 ### 8.4 Verdict
 
-- **The deployment length is set by clean water (~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints / ~4.7 days), not power.**
-- **One vs two battery packs does not change that** — both run indefinitely on sun. The
-  second pack buys a **~1-day cloudy-weather reserve** (vs ~half a day) and enables 4-print
-  days; for a *fresh-water-limited* 10-print deployment, a single pack is energetically
-  sufficient on solar, with the second pack a resilience upgrade rather than an
-  endurance one.
+- **The deployment length is set by clean water (~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints / ≈ 5 days), not power.**
+- **One vs two battery packs does not change that** — both run indefinitely on sun. The second
+  pack buys a **~1-day cloudy-weather reserve** (vs half a day) and enables 4-print days: a
+  resilience upgrade, not an endurance one.
 
 ---
 

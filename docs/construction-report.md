@@ -51,11 +51,12 @@ bought or steel is cut.
 | 1.1 | Install the **IBC frame posts** (upright skeleton + feet, on the IBC-frame floor sub-plate) + **plumbing-panel backing** | — | ☐ |
 | 1.2 | Install **IBC-3** (Brown, near column bottom) and plumb its **top cap out to the corridor face** while it is still open above: the **draw dip tube + 2in × ½in bushing** and the **recycle cap inflow**, each with its flex jumper, run under where the upper pallet will sit and out to the corridor; plus the **citric-acid dosing plug** — *these runs can't go in once Blue IBC-1 is stacked* | 1.1 | ☐ |
 | 1.3 | Stack **Blue IBC-1** on IBC-3 and plumb its **top cap out to the corridor face**: the **draw dip tube** and the **X1 fill inflow**, each with its 2in × ½in bushing and flex jumper | 1.2 | ☐ |
-| 1.4 | Install the **panel equipment** (pumps/filters/valves) + **plumb the IBC corridor** (corridor lines only — *sump + supports → 3.2*; they join the IBC-3 and IBC-1 runs from 1.2–1.3 at the corridor face) + run the filter skid's **DV-01 recycle → IBC-3** and **waste → IBC-4** return lines + run the **Cct-C corridor pump wiring** to the pinhole wall (*the electrical panel (EP) drop is connected in 4.3*) | 1.3 | ☐ |
+| 1.4 | Install the **panel equipment** (pumps/filters/valves) + **plumb the IBC corridor** (corridor lines only — *sump + supports → 3.2*; they join each tote's runs (1.2, 1.3, 1.6, 1.7) at the corridor face) + run the filter skid's **DV-01 recycle → IBC-3** and **waste → IBC-4** return lines + run the **Cct-C corridor pump wiring** to the pinhole wall (*the electrical panel (EP) drop is connected in 4.3*) | 1.3 | ☐ |
 | 1.5 | Install **Fan A** (exhaust) + run its **Cct-A cable** along the pinhole-wall trunk and **down to the EP drop** (EP itself lands in Phase 4) — *before the far IBCs bury it* | 1.3 | ☐ |
-| 1.6 | Install 2× IBC totes on the **far wall** (far column), then fit the **frame rails + retaining bars** to trap all totes | 1.5 | ☐ |
-| 1.7 | Survey the floor cross-members, then lay and self-tap the **left-walkway floor-anchor sub-plate** (its size and holes depend on the container; the swing-pivot floor plate and the Phase-3 floor-leg cantilevers bolt to it) | 1.6 | ☐ |
-| 1.8 | Install the **hinge panel** (light-trap door — *excluding* the light-trap drum), its swing-pivot floor plate bolted to the 1.7 sub-plate | 1.3, 1.7 | ☐ |
+| 1.6 | Install **IBC-4** (Waste, far column bottom) and plumb its **top cap out to the corridor face**: the **draw dip tube** and the **waste-merge cap inflow**, each with its 2in × ½in bushing and flex jumper — *these runs can't go in once Blue IBC-2 is stacked* | 1.5 | ☐ |
+| 1.7 | Stack **Blue IBC-2** on IBC-4 and plumb its **top cap out to the corridor face** (the **draw dip tube** and the **X1 fill inflow**, each with its bushing and flex jumper), then fit the **frame rails + retaining bars** to trap all four totes | 1.6 | ☐ |
+| 1.8 | Survey the floor cross-members, then lay and self-tap the **left-walkway floor-anchor sub-plate** (its size and holes depend on the container; the swing-pivot floor plate and the Phase-3 floor-leg cantilevers bolt to it) | 1.7 | ☐ |
+| 1.9 | Install the **hinge panel** (light-trap door — *excluding* the light-trap drum), its swing-pivot floor plate bolted to the 1.8 sub-plate | 1.3, 1.8 | ☐ |
 
 **Exit gate:** frame square, totes restrained, IBC plumbing pressure-checked, left sub-plate fixed.
 
@@ -87,7 +88,7 @@ plumbing, the film-plane support, and the walkway.
 | 3.4 | Lay the **under-grate ribbons** (sump line + skid ribbon legs — tray-sump→P-04 suction, DV-02 waste, P-02→ACC-02 — + pipe support beams) **and install the pinhole filter skid** (F-1..F-3 + P-04/SV-02/DV-02 + ACC-02 + skid-side plumbing; mounts to the 3.1 backing; connects to the recycle→IBC-3 + waste returns from 1.4) — *span the space, so after the beams and both cantilever sets, before the grate*. Test-fit the walkway before gluing, to locate the grating pass-through holes. | 3.1, 3.2, 3.3 | ☐ |
 | 3.5 | **Extend plumbing** to the pinhole-wall panel | 3.4 | ☐ |
 | 3.6 | Install the **processing tray** | 3.2 | ☐ |
-| 3.7 | Install the **left-walkway floor-leg cantilevers** (bolt onto the 1.7 sub-plate) | 1.7, 3.4 | ☐ |
+| 3.7 | Install the **left-walkway floor-leg cantilevers** (bolt onto the 1.8 sub-plate) | 1.8, 3.4 | ☐ |
 | 3.8 | Install the **film-plane beams** + **combined corner plates** (FP ↔ right-walkway) | 3.2 | ☐ |
 | 3.9 | Install the **walkway** (grating on all cantilevers) | 3.3, 3.4, 3.7, 3.8 | ☐ |
 

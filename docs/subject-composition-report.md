@@ -59,22 +59,11 @@ B = d × (1 + f / u)
 4. **The pinhole is always soft** by lens standards. A 2.15mm blur would ruin a 4 × 5 in print; on a
    14 ft print it disappears once the viewer stands back (§5).
 
-### 3.2 Diffraction on Top
+### 3.2 Diffraction
 
-Diffraction adds its own spread at every distance:
-
-```
-B_diffraction = 2.44 × λ × f / d = 2.44 × 0.00055 × 2337.5 / 2.15 = 1.46mm
-```
-
-The Rayleigh pinhole balances the two, so the total blur at infinity is about:
-
-```
-B_total = √(d² + B_diffraction²) = √(2.15² + 1.46²) = 2.60mm
-```
-
-That is the camera's **minimum blur**. At finite distances the geometric term grows and dominates, so
-B = d × (1 + f/u) is a good working estimate beyond ~5 m.
+Diffraction adds its own spread, which brings the blur at infinity to about **2.6mm** — the camera's
+minimum ([Pinhole Optics §4–5](pinhole-optics-report.md)). At finite distances the geometric term grows
+and dominates, so B = d × (1 + f/u) is a good working estimate beyond ~5 m.
 
 ---
 
@@ -117,7 +106,8 @@ If c ≤ d, no distance qualifies.
 ### 5.2 Choosing c: the Viewing Distance
 
 c is set by how far the viewer stands from the print, not by the camera. The eye resolves about
-1 arcminute (1/3,438 rad), so a viewer at distance D resolves features of D / 3,438:
+1 arcminute ([Pinhole Optics §9.2](pinhole-optics-report.md)), so a viewer at distance D resolves
+features of D / 3,438:
 
 | Viewing distance | Smallest resolvable feature = c | Near DoF limit |
 |---|---|---|

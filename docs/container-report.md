@@ -110,11 +110,7 @@ light-trap and IBC end zones (§5). The access doors stay on the short ends, cle
 ## 5. Container Interior Layout — Top Elevation
 
 The floor plan below shows the container interior from above (top-down view) with all
-major systems in their installed positions. The long axis (image width) runs left-right in
-this view; the optical axis runs front-to-back, from the pinhole on the near long wall to the
-film plane by the far long wall. Equipment occupies the two end zones — the
-light-trap drum at the far left and the IBC stack with its pump panel at the far
-right — leaving the central span (the active film-plane width) as the clear optical zone.
+major systems in their installed positions. The layout ensures the central span (the active film-plane width) is a clear optical zone.
 
 ![TBS-001 — Container Floor Plan (Top Elevation)](assets/container-floorplan.png)
 
@@ -164,7 +160,7 @@ that chose it.
 | Spec | Value | Source |
 |------|-------|--------|
 | Exterior dimensions | 20 ft L × 8 ft W × 8 ft 6 in H | ISO 668; [eveoncontainers.com](https://www.eveoncontainers.com/en-US/resources/shipping-container-dimensions) |
-| Interior dimensions | 19 ft 4 in L × 7 ft 9 in W × 7 ft 10 in H | ISO 668 (confirmed) |
+| Interior dimensions | 19 ft 4 in L × 7 ft 9 in W × 7 ft 10 in H | ISO 668 |
 | Tare weight (empty) | approx. 5,180 lbs (2,350 kg) | [Hapag-Lloyd 20' Standard](https://www.hapag-lloyd.com/en/products/fleet/container/20-foot-standard.html) |
 | Steel wall thickness | 1.6mm corrugated Corten steel | Standard ISO construction |
 | Floor | 28mm laminated bamboo or hardwood | Standard ISO construction |
@@ -221,7 +217,7 @@ that chose it.
 
 <!-- brochure:skip -->
 
-### Proposal 2 — 40-foot Standard Container (The Production Camera)
+### Proposal 2 — 40-foot Standard Container (Panoramic option)
 
 **Recommended for:** Full-scale production use, multiple image formats, maximum creative flexibility.
 
@@ -232,7 +228,7 @@ The 40-foot container has the same width as Proposal 1, so the same focal length
 | Spec | Value | Source |
 |------|-------|--------|
 | Exterior dimensions | 40 ft L × 8 ft W × 8 ft 6 in H | ISO 668 |
-| Interior dimensions | **39 ft 5 in L × 7 ft 9 in W × 7 ft 10 in H** | ISO 668 (confirmed) |
+| Interior dimensions | **39 ft 5 in L × 7 ft 9 in W × 7 ft 10 in H** | ISO 668 |
 | Tare weight (empty) | approx. 8,160 lbs (3,700 kg) | Hapag-Lloyd Container Spec |
 | Door type | Double swing on one short end | ISO standard |
 | Min. purchase grade | WWT | — |
@@ -396,7 +392,7 @@ reinforcing frame. Anything bolted through the wall goes through at the ribs, no
 
 ### Container Depots (Direct Purchase)
 
-Major shipping lines maintain container depots near ports in every major US city. Purchasing directly from a depot (Maersk, MSC, CMA CGM authorized depots) is often cheaper than a reseller. Search "[city] shipping container depot" for local options.
+Major shipping lines maintain container depots near ports in every major US city. Purchasing directly from a depot (Maersk, MSC, CMA CGM authorized depots) is often cheaper than a reseller.
 
 ### Condition Inspection Before Purchase
 

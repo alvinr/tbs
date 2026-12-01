@@ -140,13 +140,11 @@ camera's exposure times.
 
 | Subject | Rendered tone |
 |---|---|
-| Blue sky | **Very bright — prone to overexposure** |
-| White clouds | Bright; little separation from sky |
-| Green foliage | **Very dark — near black** |
-| Warm skin | Dark to mid-gray |
-| Red objects | **Black** |
+| Blue sky | Very bright — prone to overexposure |
+| Green foliage | Very dark — near black |
+| Warm skin | Dark to mid-gray; flat |
+| Red objects | Black |
 | Yellow / orange | Near-black |
-| Deep shadow | Black |
 
 **Portraits:** the warm content of skin does not register, so faces render flat and slightly mask-like — the look
 of Anna Atkins-era cyanotypes. Blue sky overexposes; overcast or open shade gives even UV across the face.
@@ -185,6 +183,14 @@ exposure is 2.6–5.1 hr — longer once the light changes over a day. **Not via
 f/292 (~8mm, with a much larger blur) would bring ISO 0.5 to ~11 minutes calculated; gum suits contact printing
 from a negative made on a faster material.
 
+| Subject | Rendered tone |
+|---|---|
+| Blue sky | Very bright — prone to overexposure |
+| Green foliage | Very dark — near black |
+| Warm skin | Dark to mid-gray; flat |
+| Red objects | Black |
+| Yellow / orange | Near-black |
+
 **Rendering:** blue sky bright, foliage dark, warm skin flat — but the image color is the chosen pigment, so a warm
 pigment restores warmth the exposure did not record. Low contrast per coat; 4–6 registered coats for a strong image.
 
@@ -221,10 +227,9 @@ calculated at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->.
 |---|---|
 | Blue sky | Very bright |
 | Green foliage | Dark gray to near-black |
-| Warm skin | **Noticeably darker and flatter than expected** |
+| Warm skin | Darker and flatter than it looks |
 | Red objects | Black |
-| Blue eyes | Light |
-| Dark brown hair | Black |
+| Yellow / orange | Dark gray |
 
 **Portraits:** the "ghostly" 1840s look; subjects hold absolutely still for the better part of an hour.
 **Tone:** warm red-brown; gold toning shifts it to purple-black.
@@ -250,6 +255,14 @@ running water 3–5 minutes, fixed in sodium thiosulfate 2–5 minutes, washed 2
 
 **Speed and spectral response:** sees UV and blue (300–480nm); blind to green and longer. ~ISO 2–6: 13–38 min calculated
 at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> — the fastest of the iron/silver UV processes.
+
+| Subject | Rendered tone |
+|---|---|
+| Blue sky | Very bright |
+| Green foliage | Dark gray to near-black |
+| Warm skin | Darker and flatter than it looks |
+| Red objects | Black |
+| Yellow / orange | Dark gray |
 
 **Rendering:** blue sky bright, foliage dark, warm skin darker and flatter than it looks, red black — with a long
 tonal scale and good mid-tone separation, which helps outdoor portraits. Warm red-brown image.
@@ -277,11 +290,11 @@ tonal scale and good mid-tone separation, which helps outdoor portraits. Warm re
 
 | Subject | Rendered tone |
 |---|---|
-| Blue sky | **Bright — still prone to overexposure** |
-| Green foliage | **Mid to light gray — recorded naturally** |
-| Skin | **Natural mid-tone modeling; warm reds absent** |
+| Blue sky | Bright — still prone to overexposure |
+| Green foliage | Mid to light gray — recorded naturally |
+| Warm skin | Natural mid-tone modeling; warm reds absent |
 | Red objects | Dark gray to near-black |
-| Brown hair | Dark, with some separation |
+| Yellow / orange | Mid-gray |
 
 **Portraits:** green sensitivity gives natural mid-tone modeling on faces. Warm golden-hour
 light flattens, since red does not register. A sky in frame goes white over a <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min -->-minute exposure; a yellow or
@@ -335,9 +348,10 @@ without the dye sensitization that gives modern paper its green response. 18–4
 | Subject | Rendered tone |
 |---|---|
 | Blue sky | Very bright |
-| Green foliage | Dark |
-| Skin | Flat, darker than it looks |
-| Red | Near-black |
+| Green foliage | Dark gray to near-black |
+| Warm skin | Darker and flatter than it looks |
+| Red objects | Black |
+| Yellow / orange | Dark gray |
 
 **Rendering:** graphic and high-contrast (~Grade 3); a compensating developer (Dektol 1:4 or Rodinal 1:50) pulls the contrast down.
 
@@ -366,6 +380,14 @@ orthochromatic and fast; blue-sensitive and direct-exposure industrial film is s
 40 sec–3 min (blue-sensitive), **8–40 sec (orthochromatic)** — exposures of seconds remove the subject-movement and
 vibration risk, the operational advantage.
 
+| Subject | Blue-sensitive | Orthochromatic |
+|---|---|---|
+| Blue sky | Very bright | Bright — still prone to overexposure |
+| Green foliage | Dark gray to near-black | Mid to light gray — recorded naturally |
+| Warm skin | Darker and flatter than it looks | Natural mid-tone modeling; warm reds absent |
+| Red objects | Black | Dark gray to near-black |
+| Yellow / orange | Dark gray | Mid-gray |
+
 **Rendering:** double emulsion causes halation at bright edges; high contrast (gamma ~2.5–3.5) compresses
 highlights, so soft light suits portraits. Orthochromatic film's green sensitivity gives natural mid-tones.
 
@@ -377,8 +399,17 @@ Product speeds vary — verify against the data sheet of the film bought.
 ## 10. Sheet Film
 
 Panchromatic film sees the full visible spectrum — the only material here with full tonal fidelity — and needs
-total darkness. ~ISO 100–400: 18 sec–2 min corrected at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->. Included for completeness; not a candidate for
-the full image. Tiling the active image:
+total darkness. ~ISO 100–400: 18 sec–2 min corrected at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->.
+
+| Subject | Rendered tone |
+|---|---|
+| Blue sky | Light gray — separates from clouds |
+| Green foliage | Natural mid-gray |
+| Warm skin | Natural, including warm tones |
+| Red objects | Mid-gray |
+| Yellow / orange | Light gray |
+
+Included for completeness; not a candidate for the full image. Tiling the active image:
 
 | Format | Sheets |
 |---|---|

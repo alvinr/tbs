@@ -1305,7 +1305,7 @@ def dosing_plug():
                            IBC_DOSE_PLUG_D_TOP / 2, IBC_DOSE_PLUG_L / 2, color="#E02020", axis="z")])
 
 
-def plumbing(part="all", sump_on_skid=False):
+def plumbing(part="all", sump_on_skid=False, ibc1_cap=None):
     """Stage-A tray-drain chain (P-04 → SV-02 → 3W-DV-02 → IBC-3 Brown / IBC-4 Waste) + the Blue
     supply (Blue #1 → P-01 → ACC-01 → trunk).  Routing rules: every segment is single-axis (no
     diagonals); each pump port leaves with a perpendicular −X stub; each run gets its OWN X depth
@@ -1443,15 +1443,26 @@ def plumbing(part="all", sump_on_skid=False):
     p.append(tee("Blue draw tee", STN_DRAW_TEE_X, STN_DRAW_YD, STN_DRAW_TEE_Z, run="x", branch="z-"))
     (_, _, _), (d1x, d1y, d1t) = ib.cap_ports(BLUE_IBC_Y, ov.IBC_H_1000)      # IBC-1 outer port
     (d2x, d2y, d2t), _ = ib.cap_ports(IBC_FAR_Y, ov.IBC_H_1000)               # IBC-2 corridor-side port
+    cap1 = []                                            # IBC-1 tote-side pieces (ibc1_cap="only"/"without" split them out)
     for nm, tag, lane, cx, cy, ctop in (("IBC-1", "BV-12", "draw IBC-1", d1x, d1y, d1t),
                                          ("IBC-2", "BV-13", "draw IBC-2", d2x, d2y, d2t)):
         rx = STN_X[lane]
+        split = ibc1_cap is not None and nm == "IBC-1"
+        n0 = len(p)
         p.append(draw.ruby_cylinder(f"{nm} cap draw bushing (2in MNPT x 1/2in FNPT)", cx, cy, ctop,
                                     IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
-        pipe(f"{nm} dip tube -> draw tee",
-             [(cx, cy, DIP_FOOT_Z), (cx, cy, X1_HI_Z), (rx, cy, X1_HI_Z), (rx, STN_DRAW_YD, X1_HI_Z),
-              (rx, STN_DRAW_YD, STN_DRAW_TEE_Z), (STN_DRAW_TEE_X, STN_DRAW_YD, STN_DRAW_TEE_Z)], draw.C_BLUE)
+        tote_wp = [(cx, cy, DIP_FOOT_Z), (cx, cy, X1_HI_Z), (rx, cy, X1_HI_Z)]
+        corr_wp = [(rx, STN_DRAW_YD, X1_HI_Z), (rx, STN_DRAW_YD, STN_DRAW_TEE_Z), (STN_DRAW_TEE_X, STN_DRAW_YD, STN_DRAW_TEE_Z)]
+        if not split:
+            pipe(f"{nm} dip tube -> draw tee", tote_wp + corr_wp, draw.C_BLUE)
+        else:    # construction: the tote side goes in with the tote, handed off at the corridor face
+            sf = (rx, YD_NEAR, X1_HI_Z)
+            pipe(f"{nm} dip tube (tote side) -> corridor face", tote_wp + [sf], draw.C_BLUE)
+            n1 = len(p)
+            pipe(f"{nm} dip tube -> draw tee", [sf] + corr_wp, draw.C_BLUE)
         _flex_jumper(p, f"{nm} draw (cap)", (cx, cy, X1_HI_Z), (rx, cy, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
+        if split:
+            cap1 += [x for i, x in enumerate(p[n0:], n0) if i != n1]
         # both draw handles point straight at the operator (−Yd), like the fill pair — a 45° turn would sweep into the neighbor 1in riser
         p.append(ball_valve(f"{tag} ({nm} draw)", rx, STN_DRAW_YD, STN_VALVE_ZS[lane], "z", hdir="-y", close_dir=-1,
                             nut_end=1 if tag == "BV-12" else -1))   # BV-12's union up, clear of the BV-16 riser's clip
@@ -1483,6 +1494,10 @@ def plumbing(part="all", sump_on_skid=False):
     # front face (X=FACE_X), so it clamps there on a standoff block — no clip on the IBC frame.
     p.append(clip_on_block("Blue trunk rear-panel P-clip", GAP_CORR_Y - 43, trz, FACE_X, PXC,   # Yd1118: the 40mm block sits inside the panel's −Yd edge (Yd1097)
                            False, face_axis="x"))
+    if ibc1_cap == "only":
+        return "\n".join(cap1)
+    if ibc1_cap == "without":
+        p = [x for x in p if all(x is not c for c in cap1)]
     if part == "sump":
         return "\n".join(sump)
     if part == "corridor":
@@ -1497,7 +1512,7 @@ def end_wall():
                        color=draw.C_SHELL, alpha=0.12)
 
 
-def drains_ports(sump_on_skid=False, ibc3_cap=None):
+def drains_ports(sump_on_skid=False, ibc3_cap=None, ibc1_cap=None):
     """The X1/X3/X4 end-wall bulkhead ports + their lines: X1 fresh-fill (single check → tee →
     BOTH Blue totes) and the X3/X4 drains (tote-bottom pickups → panel pumps P-05/P-03 → ports).
     The pumps themselves are on the panel (equipment())."""
@@ -1517,14 +1532,23 @@ def drains_ports(sump_on_skid=False, ibc3_cap=None):
     y1r, fy = STN_YD["fill IBC-1"], STN_FILL_YD
     (c1x, c1y, c1t), _ = ib.cap_ports(BLUE_IBC_Y, ov.IBC_H_1000)              # IBC-1 corridor-side port
     _, (c2x, c2y, c2t) = ib.cap_ports(IBC_FAR_Y, ov.IBC_H_1000)               # IBC-2 outer port
+    cap1 = []                                            # IBC-1 tote-side fill pieces (ibc1_cap="only"/"without")
     for nm, cx, cy, ctop in (("IBC-1", c1x, c1y, c1t), ("IBC-2", c2x, c2y, c2t)):
         p.append(draw.ruby_cylinder(f"{nm} cap fill bushing (2in MNPT x 1/2in FNPT)", cx, cy, ctop,
                                     IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
-    pipe("X1 fill -> IBC-1 top cap",
-         [(ew - 60, ty, x1z), (X1_RISE_X, ty, x1z), (X1_RISE_X, ty, X1_OVER_Z), (xd, ty, X1_OVER_Z),
-          (xd, ty, X1_OFS_Z), (xd, fy, X1_OFS_Z - (fy - ty)),          # 45° offset off the spine line onto the station plane
-          (xd, fy, STN_TEE_Z), (x1r, fy, STN_TEE_Z),
-          (x1r, y1r, X1_HI_Z), (x1r, c1y, X1_HI_Z), (c1x, c1y, X1_HI_Z), (c1x, c1y, c1t + CAP_BUSH_H)], draw.C_BLUE)
+        if ibc1_cap is not None and nm == "IBC-1":
+            cap1.append(p[-1])
+    fill1 = [(ew - 60, ty, x1z), (X1_RISE_X, ty, x1z), (X1_RISE_X, ty, X1_OVER_Z), (xd, ty, X1_OVER_Z),
+             (xd, ty, X1_OFS_Z), (xd, fy, X1_OFS_Z - (fy - ty)),          # 45° offset off the spine line onto the station plane
+             (xd, fy, STN_TEE_Z), (x1r, fy, STN_TEE_Z), (x1r, y1r, X1_HI_Z)]
+    fill1_tote = [(x1r, c1y, X1_HI_Z), (c1x, c1y, X1_HI_Z), (c1x, c1y, c1t + CAP_BUSH_H)]
+    if ibc1_cap is None:
+        pipe("X1 fill -> IBC-1 top cap", fill1 + fill1_tote, draw.C_BLUE)
+    else:    # construction: the tote side goes in with IBC-1, handed off at the corridor face
+        sf = (x1r, YD_NEAR, X1_HI_Z)
+        pipe("X1 fill -> IBC-1 top cap", fill1 + [sf], draw.C_BLUE)
+        pipe("X1 fill (tote side) -> IBC-1 top cap", [sf] + fill1_tote, draw.C_BLUE)
+        cap1.append(p[-1])
     p.append(tee("X1 fill tee", x2r, fy, STN_TEE_Z, run="x", branch="z+"))
     pipe("Fill tee -> IBC-2 top cap",
          [(x2r, fy, STN_TEE_Z), (x2r, fy, X1_HI_Z), (x2r, c2y, X1_HI_Z), (c2x, c2y, X1_HI_Z), (c2x, c2y, c2t + CAP_BUSH_H)],
@@ -1533,7 +1557,10 @@ def drains_ports(sump_on_skid=False, ibc3_cap=None):
     # risers are 1in, too close for a 45° turn)
     p.append(ball_valve("BV-16 (IBC-1 fill)", x1r, y1r, STN_VALVE_Z, "z", hdir="-y", close_dir=-1))
     p.append(ball_valve("BV-17 (IBC-2 fill)", x2r, fy, STN_VALVE_ZS["fill IBC-2"], "z", hdir="-y", close_dir=-1))
+    n0 = len(p)
     _flex_jumper(p, "X1 fill (IBC-1 cap)", (c1x, c1y, X1_HI_Z), (x1r, c1y, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
+    if ibc1_cap is not None:
+        cap1 += p[n0:]
     _flex_jumper(p, "X1 fill (IBC-2 cap)", (c2x, c2y, X1_HI_Z), (x2r, c2y, X1_HI_Z), draw.C_BLUE, start=2 * RP + 6)
 
     if sump_on_skid:
@@ -1651,11 +1678,11 @@ def drains_ports(sump_on_skid=False, ibc3_cap=None):
             (ew - 130, COL_R, p3o[2]), (ew - 130, COL_R, EXT_DRAIN_4_H), (ew - 60, COL_R, EXT_DRAIN_4_H)]
     pipe("P-03 -> X4 end-wall port", _p03, draw.C_PIPE_WASTE)   # OUT turns one elbow out of the port
     port_jumper(p, "P-03 discharge jumper", _p03)
-    if ibc3_cap == "only":
-        return "\n".join(cap3)
-    if ibc3_cap == "without":
-        return "\n".join(x for x in p if all(x is not c for c in cap3))
-    return "\n".join(p)
+    only = (cap3 if ibc3_cap == "only" else []) + (cap1 if ibc1_cap == "only" else [])
+    if only:
+        return "\n".join(only)
+    drop = (cap3 if ibc3_cap == "without" else []) + (cap1 if ibc1_cap == "without" else [])
+    return "\n".join(x for x in p if all(x is not c for c in drop))
 
 
 def context():

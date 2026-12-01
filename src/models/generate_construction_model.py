@@ -68,10 +68,11 @@ STEPS = [
     (1, "1.2", "P1 IBC-3",         "IBC-3 (Brown, near column bottom) + its top-cap plumbing out to the corridor face — draw dip tube + bushing, recycle cap inflow, flex jumpers, citric-acid dosing plug",   # [1.2] the runs under the upper pallet can't go in once Blue #1 is stacked
         lambda: _join(ib.ibc_stack(alpha=0.85, cols="near-bottom"), cp.drains_ports(sump_on_skid=True, ibc3_cap="only"),
                       pw.kit(part="ibc3-cap", p02_on_corridor=True, ibc3_cap_split=True), cp.dosing_plug())),
-    (1, "1.3", "P1 Blue IBC-1",    "Blue IBC-1 stacked on IBC-3",       # [1.3]
-        lambda: ib.ibc_stack(alpha=0.85, cols="near-top")),
+    (1, "1.3", "P1 Blue IBC-1",    "Blue IBC-1 stacked on IBC-3 + its top-cap plumbing out to the corridor face — draw dip tube + X1 fill inflow, bushings, flex jumpers",   # [1.3]
+        lambda: _join(ib.ibc_stack(alpha=0.85, cols="near-top"), cp.plumbing(part="corridor", sump_on_skid=True, ibc1_cap="only"),
+                      cp.drains_ports(sump_on_skid=True, ibc1_cap="only"))),
     (1, "1.4", "P1 IBC Plumbing",  "Corridor plumbing + equipment + NEAR support boards + drains + filter recycle/waste returns + Cct-C corridor wiring",  # [1.4] corridor plumbing (sump ribbon + skid ribbon legs→3.2), the DV-01 recycle→IBC-3 buffer + waste→IBC-4 returns, AND the purple Cct-C corridor pump wiring run to the pinhole wall (EP drop connected in Phase 4).  Only the NEAR-wall support boards land here; the FAR board is staged with Fan A (1.5)
-        lambda: _join(cp.equipment(sump_on_skid=True, boards=("near", "near-upper")), cp.plumbing(part="corridor", sump_on_skid=True), cp.drains_ports(sump_on_skid=True, ibc3_cap="without"),
+        lambda: _join(cp.equipment(sump_on_skid=True, boards=("near", "near-upper")), cp.plumbing(part="corridor", sump_on_skid=True, ibc1_cap="without"), cp.drains_ports(sump_on_skid=True, ibc3_cap="without", ibc1_cap="without"),
                       pw.kit(part="recycle", p02_on_corridor=True, ibc3_cap_split=True), pw.kit(part="waste", p02_on_corridor=True),
                       pw.panel_power(include_switch=False, part="corridor"))),
     (1, "1.5", "P1 Fan A",         "Fan A (exhaust) + its Cct-A electrical run to the EP drop + far pump-run support board",  # before the far IBCs bury it; Cct-A pre-run down the pinhole wall to the EP drop (EP in Phase 4).  The FAR-wall support board (DV-01/P-02/P-01 risers) reveals here, one click after its risers

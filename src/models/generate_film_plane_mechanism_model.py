@@ -405,20 +405,7 @@ tt = entities.add_text("{s}", Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {dra
 tt.layer = model.layers["Labels"] rescue nil''')
 
     def txt_on(s, part, vx, vy, vz):
-        """Tip at the bounds centre of the static group named `part` (tracks the part wherever it moves)."""
-        L.append(f'''
-_g = nil
-_find = lambda {{ |ents, tr| ents.each {{ |e|
-  next unless e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)
-  t2 = tr * e.transformation
-  if e.name == "{part}" then _g = [e, t2]; break end
-  _find.call(e.definition.entities, t2); break if _g }} }}
-_find.call(entities, Geom::Transformation.new)
-if _g
-  _b = Geom::BoundingBox.new; (0..7).each {{ |c| _b.add(_g[0].definition.bounds.corner(c).transform(_g[1])) }}
-  tt = entities.add_text("{s}", _b.center, Geom::Vector3d.new({draw.leader_vec(vx, vy, vz)}))
-  tt.layer = model.layers["Labels"] rescue nil
-end''')
+        L.append("\n" + draw.ruby_part_label(part, s, vx, vy, vz))
     txt("PINHOLE (far wall) — the film plane faces it across the throw", PH_X, 0, PH_Z, 60, -50, 30)
     txt_on(f"Film plane {FP_W_CORNER} x {PZ1 - PZ0} (edges seated in the carriers; bottom @Z{PZ0} above walkway, weight on the bottom rail; top = light guide only)", "Film frame 2x2 6061 Al angle — top (in-plane leg / ACM seat)", 60, 45, 20)
     txt_on("TOP pair vs BOTTOM pair depth = TILT", "Welded bridge (welded to REMOVABLE, bears on stub, ON TOP) TL", -60, -40, 30)

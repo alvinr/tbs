@@ -1,5 +1,5 @@
-routing-sources-sha: d8fc0a51c9c5
-model=film-plane-mechanism  pipes=62 solids=530  interferences=0
+routing-sources-sha: 5dfd7e10f5ae
+model=electrical  pipes=818 solids=4  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
@@ -9,13 +9,4 @@ pipes through an electrical part=0
 parts inside a walkway cantilever=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 9  (0 OPEN, 9 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
-  EDGE      FP combined beam TEK screw (near)        axis X  D6  edge 3.3mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
-  EDGE      FP combined beam TEK screw (far)         axis X  D6  edge 3.3mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
-  EDGE      Foot→plate bolt M12                      axis X  D12  edge 6.0mm < 18mm  in Foot plate                    [OK] short vertical anchor bolt — AABB axis/edge artifact; nominal edge = 25mm ≥ 1.5·D both ways ((IBC_FOOT_PLATE−PCD)/2 in X, IBC_FOOT_TAB/2 in Yd)
-  EDGE      IBC Wall Through-Bolt M12                axis Yd D14  edge 18.0mm < 21mm  in Wall Hanger Plate             [OK] drawn-D14 conservative; at nominal M12 the 18mm edge = 1.5·D exactly — OK
-  PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 48mm past the grip @ (4663,-19,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design
-  PROJECT   Thumb screw BL near                      axis Z   shank 33mm past the grip @ (260,33,288)  [OK] muslin-clamp thumb screw — the projecting stem/knob is the hand-grip, by design
-  PROJECT   Thumb screw TL near                      axis Z   shank 33mm past the grip @ (260,33,2318)  [OK] muslin-clamp thumb screw — the projecting stem/knob is the hand-grip, by design
-  PROJECT   Rail fixing bolt TR near                 axis Z   shank 33mm past the grip @ (4624,33,2318)  [OK] rail-fixing bolt — the projecting stem is thread length, by design
-  PROJECT   Rail fixing bolt TR far                  axis Z   shank 33mm past the grip @ (4624,2269,2318)  [OK] rail-fixing bolt — the projecting stem is thread length, by design
+grip-bolt orientation/grip flags: 0  (0 OPEN, 0 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)

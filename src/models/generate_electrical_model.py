@@ -165,9 +165,8 @@ MASTER_SW_POS = (EP_X + 130, EP_CTRL_FACE_YD, EP_DISC_Z + 84)   # master pump sw
 
 # ── Labels (project rule: every .skp gets a Labeled scene) ───────────────────
 ELEC_POINT_LABELS = [
-    (SOLAR_ARRAY_X + 700, SOLAR_ARRAY_YD - 600, 700,
-     "SOLAR ARRAY\n3x 200W (30deg tilt)", -200, -700, 700),
-    (EP_X + 90, 40, EP_H_HI - 60, "MPPT 100/50",                 -380, 700, 280),
+    ("Solar Panel 2 (200W)", "SOLAR ARRAY\n3x 200W (30deg tilt)", -200, -700, 700),
+    ("MPPT Controller (100/50)", "MPPT 100/50",                 -380, 700, 280),
     (EP_X + 90, 40, FUSE_TOP_Z, "FUSE STACK A-F\n5/5/15/10/5/40/15 A", 420, 700, 240),
     (EP_X + 90, 40, EP_H_LO + 160, "+/- BUSBARS",                 420, 640, -120),
     (EP_X + 55, 0, EP_DISC_Z, "MAIN DISCONNECT", 360, 760, -260),
@@ -175,25 +174,26 @@ ELEC_POINT_LABELS = [
     (EP_X + 150, 60, BA_H_LO + 100, "BATTERY 1x 100Ah\n(2nd pack ghosted)", -320, 640, 760),
     (INVERTER_X + INVERTER_W / 2, INVERTER_D / 2, INVERTER_Z + INVERTER_H,
      "CCT-E INVERTER\n12->120V AC (cooler)", -430, 820, 480),
-    (PWR_PANEL_X + PWR_PANEL_W / 2, -WALL - 40, PWR_PANEL_Z + PWR_PANEL_H + 20,
-     "EXTERNAL PANEL\nMC4 PV / shore / WR cooler / E-STOP", 220, -520, 380),
+    ("EP box front face (flange)", "EXTERNAL PANEL\nMC4 PV / shore / WR cooler / E-STOP", 220, -520, 380),
     (EVAP_DUCT_X, -WALL - EVAP_D / 2 - 120, EVAP_H,
      "EVAP COOLER\n(Hessaire MC18M, Cct E)", -260, -520, 520),
-    (EQPANEL_X, EQPANEL_YD + EQPANEL_YD_SPAN / 2, PUMP_H_HI - 40,
-     "CCT-C PUMP DISTRIBUTION\ndist block → pumps (master sw on EP)", -350, -700, 250),
-    (PV_DISC_X + 35, 22, PV_DISC_Z + 35,
-     "PV DISCONNECT\n(load-break, array->MPPT)", 300, 560, 320),
+    ("12V distribution block (Cct C, rear)", "CCT-C PUMP DISTRIBUTION\ndist block → pumps (master sw on EP)", -350, -700, 250),
+    ("PV disconnect lever (red switch)", "PV DISCONNECT\n(load-break, array->MPPT)", 300, 560, 320),
     (EP_X + 40, 95, EP_H_LO + 155, "60A CHARGE FUSE\n(MPPT -> battery)", 440, 680, 160),
     (EP_X + 270, 20, EP_DISC_Z + 20,
      "INTERIOR E-STOP\n(parallel)", -340, 560, -160),
-    (_FANB_BOX_X, 30, FAN_B_H, "FAN B FEED (Cct B)\nwall box -> flex jumper", 320, 650, 760),
-    (_FAN_A_X, FAN_A_YD, FAN_A_H, "FAN A FEED (Cct A)\nexhaust, sealed end", 400, -550, -400),
+    ("Fan B flex connector (box -> fan, Cct B)", "FAN B FEED (Cct B)\nwall box -> flex jumper", 320, 650, 760),
+    (*LOADS["A"], "FAN A FEED (Cct A)\nexhaust, sealed end", 400, -550, -400),   # where the Cct A run lands on the fan
 ]
 
 
 def elec_labels():
     rows = []
-    for x, y, z, text, dx, dy, dz in ELEC_POINT_LABELS:
+    for row in ELEC_POINT_LABELS:
+        if isinstance(row[0], str):                 # (part name, text, leader) — tip on that part
+            rows.append(draw.ruby_part_label(*row))
+            continue
+        x, y, z, text, dx, dy, dz = row
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
             f'txt = entities.add_text("{text}", anc, '

@@ -632,6 +632,23 @@ def leader_vec(dx, dy, dz):
     return f"{mm(dx * k)},{mm(dy * k)},{mm(dz * k)}"
 
 
+def ruby_part_label(part, text, dx, dy, dz, layer="Labels"):
+    """Ruby for a leader label whose tip is the bounds centre of the first group/instance named exactly `part`
+    (searched through the whole model), so the tip tracks the part instead of a hard-coded point."""
+    return (
+        f'_g = nil\n'
+        f'_find = lambda {{ |ents, tr| ents.each {{ |e|\n'
+        f'  next unless e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)\n'
+        f'  t2 = tr * e.transformation\n'
+        f'  if e.name == "{part}" then _g = [e, t2]; break end\n'
+        f'  _find.call(e.definition.entities, t2); break if _g }} }}\n'
+        f'_find.call(entities, Geom::Transformation.new)\n'
+        f'if _g\n'
+        f'  _b = Geom::BoundingBox.new; (0..7).each {{ |c| _b.add(_g[0].definition.bounds.corner(c).transform(_g[1])) }}\n'
+        f'  tt = entities.add_text("{text}", _b.center, Geom::Vector3d.new({leader_vec(dx, dy, dz)}))\n'
+        f'  tt.layer = model.layers["{layer}"] rescue nil\n'
+        f'end')
+
 def ruby_component_label(name, text, dx, dy, dz):
     """Ruby for a leader label on the top-level component instance `name`. The bbox top-centre is usually
     empty space, so the tip drops onto the component's own first surface below it (passing through any other

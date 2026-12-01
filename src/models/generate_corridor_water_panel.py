@@ -1532,6 +1532,10 @@ def drains_ports(sump_on_skid=False):
         pipe("IBC-3 tee -> P-02 suction", _p02s, draw.C_IBC_BROWN)
         port_jumper(p, "P-02 suction jumper", _p02s)
         p.append(ball_valve("BV-03 (P-02 suction)", tx3, VALVE_STANDOFF_YD, BV03_Z, "z", hdir="-x"))
+        b = BV_SMC250                                  # ply riser: the near board face out to the valve's lugged block
+        rb_y0 = YD_NEAR + EQT
+        p.append(draw.ruby_box("BV-03 ply riser block (18mm ply offcuts)", tx3 - b["BLK_UP"], rb_y0, BV03_Z - b["L"] / 2,
+                               b["BLK_UP"] + b["BLK_DN"], VALVE_STANDOFF_YD - b["BLK_W"] / 2 - rb_y0, b["L"], color=draw.C_PLY))
     else:
         # ── IBC-3 BROWN: ONE shared bottom tap (dip tube → floor) → T-junction (cp.BROWN_TAP) that
         #    feeds BOTH P-05 (drain) and P-02 (wall filter loop) — a single tote penetration. ──

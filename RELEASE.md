@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **construction.skp clears the full interference check.** The Cct C feed's two build phases hand off mid-span on the ceiling instead of at a corner (no butt corner). The crossing pass checks a run's continuation within the same copy only, since construction draws each step twice (built + to-build) and the other copy had made branches read as crossings.
 - **pinhole-disc-holder.skp disc label on the disc.** Its tip sat on the retaining-ring face (5mm proud of the disc); it now lands on the disc's front face.
 - **spraybar.skp feed labels on their parts.** FEED POLE + BALL JOINT and CENTER FEED pointed at X2399 (the old feed position); they now take their tips from the ball-joint socket and the feed connector.
 - **lighttrap.skp label tips on their parts; pivot-plate bolt flag cleared.** Hinge panel / tray snap onto their components, walkway / film-plane rails / transport stay onto the named part, cargo doors onto the open near leaf. The bolt check no longer counts a fastener whose name says "sub-plate" as the plate it grips (it had flagged the pivot bolt against itself). 0 open bolt flags.

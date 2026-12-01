@@ -677,10 +677,11 @@ def panel_power(include_switch=True, part="all"):
     if part == "all":
         p.append(draw.ruby_pipe_run("Cct C feed (EP master sw -> corridor dist block)", feed, cr, color=PWR))
     else:
+        mid = ((feed[4][0] + feed[5][0]) / 2, TY, TZ)     # hand off mid-span on the ceiling, not at the corner (no butt corner)
         if do_link:
-            p.append(draw.ruby_pipe_run("Cct C feed (EP master sw -> pinhole-wall ceiling)", feed[:5], cr, color=PWR))
+            p.append(draw.ruby_pipe_run("Cct C feed (EP master sw -> pinhole-wall ceiling)", feed[:5] + [mid], cr, color=PWR))
         if do_corr:
-            p.append(draw.ruby_pipe_run("Cct C feed (pinhole-wall ceiling -> corridor dist block)", feed[4:], cr, color=PWR))
+            p.append(draw.ruby_pipe_run("Cct C feed (pinhole-wall ceiling -> corridor dist block)", [mid] + feed[5:], cr, color=PWR))
     if part == "all" or do_corr:
         # P-clip supports on the corridor-exposed part of the feed (the Yd-traverse + the drop onto the
         # dist block, out past the ceiling trunk) — mirrors the plumbing pipe-support-clips.

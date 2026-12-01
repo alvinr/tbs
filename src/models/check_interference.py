@@ -888,7 +888,8 @@ def main():
         e = min(_ends(L["rep"]), key=lambda q: _len(_sub(c, q)))
         if _len(_sub(c, e)) > JOINTOL:
             return False
-        return not any(M is not L and _pt_near_box(e, M, 2.0) for M in by_run[run_base(L["n"])])
+        return not any(M is not L and M.get("p") == L.get("p") and _pt_near_box(e, M, 2.0)   # same copy only: construction
+                       for M in by_run[run_base(L["n"])])                                     # draws each step built AND to-build
     worst = {}            # run-base pair -> (gap, midpoint, dist, clearance); keep the deepest overlap
     for i in range(len(leaves)):
         A = leaves[i]; ra = run_base(A["n"]); repA = A["rep"]; rA = _radius(repA)

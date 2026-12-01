@@ -133,7 +133,7 @@ Spec'd 2026-11-20, priced as estimates in `parts.py`; rows are in `src/generator
 - [x] SV-01/SV-02 → McMaster 3525N13 modeled at drawing size; in the valve clash check (2026-11-29).
 - [ ] `spray-manifold-clips` — cushioned 3/4" pipe clips for the spray manifold mount (10-pack)
 
-## 🛢️ Use the totes' own openings — no tote-wall penetrations (2026-11-24) — FEASIBILITY DONE, DECISION PENDING
+## 🛢️ Use the totes' own openings — no tote-wall penetrations (2026-11-24) — DECIDED 2026-11-25, 3D DONE 2026-11-30
 Deferred until after the editorial review: it reworks the water system and plumbing (fragile). Supersedes the 2026-11-21 "connect through the DN50 valve" note.
 
 **Today's design (`generate_corridor_water_panel.py`, water.skp):** about 13 flanged cuts through the tote walls, all on the **corridor face** except the vents:
@@ -169,9 +169,11 @@ Deferred until after the editorial review: it reworks the water system and plumb
 - **Pallet height:** 150–160mm (ibcrecyclingdetroit.com) vs `IBC_PALLET_H` = 168 — check on a supplied tote.
 - **Decided 2026-11-24:** each tote valve connects by a short flex hose led out of the corridor (the design already uses flex jumpers). Brown IBC-3 return: owner reviewing the diagrams (P&ID sheet 1, IBC stacking sheet 5).
 - **Decided 2026-11-25 (P&ID sheet 1 redesign):** vents BV-08..BV-11 go — each tote gets a vented top cap. IBC-3's recycle return enters through its top cap (a 6" cap with 2" NPT ports, e.g. [Cary two-plug cap](https://www.thecarycompany.com/6-inch-blue-top-fill-port-cap-two-2-inch-npt-plugs-for-ibc-totes)); its outlet is draw-only. Open: the clearance between IBC-3's cap and IBC-1's pallet underside (measure on a supplied tote). Also decided: IBC-4's waste merge enters through its top cap (outlet = P-03 pump-out only); Blue = top-filled like IBC-3/4 (X1 → CV-1 → tee → both top caps); outlets → BV-12/BV-13 → shared manifold → BV-01 → P-01 (draw only, self-leveling; no 3W-DV-03); 52mm top-tier cap-to-ceiling clearance to confirm on a measured tote; totes ordered with a threaded outlet (no factory valve) so each outlet takes our own ball valve. Outlet thread = 2in NPS male (tote spec, 2026-11-26).
-- [ ] **3D + 3D-derived 2D still on the old tote connections (2026-11-26, deliberate stop):** water.skp (`generate_corridor_water_panel.py`: side entries, `MERGE4`, `BROWN_TAP`, equalization tie, vents, IBC-4 outlet adapter + elbow), `generate_ibc_model.py` outlet adapters, corridor panel spine views (plumbing-report §3 Spine View A text), `generate_panel_layout.py` X4 note, walkway sections (tote-fill/equalization lines), IBC stacking sheets 4–5. Approach slowly, one connection at a time.
+- [x] **3D on the top-cap connections (2026-11-30):** every model now draws each tote's draw dip tube + cap inflow through its top cap (bushings, flex jumpers), breathers in the caps, no side entries / equalization tie / BV-08..11; walkway sections already skip the tote-fill lines. The legacy `_side_entry` / `BROWN_TAP` branches remain only behind `sump_on_skid=False` / `p02_on_corridor=False`, which no model uses (dead-code cleanup).
+- [ ] **2D still on the old tote connections:** IBC stacking sheets 4–5 (`generate_ibc_stacking_diagram.py`: side-entry fills, VB1/VB2 outlet valves, the shared IBC-3 bottom tap, "1in HDPE SDR-11", the 8+2 bulkhead/equalization jumper note) and the plumbing-report §3 **Spine View A** paragraph ("shared IBC-3 bottom tap", "BV-01/03/02/06"). Redraw from the 3D.
+- [ ] Remove the dead legacy branches (`_side_entry`, `BROWN_TAP`, `sump_on_skid=False`, `p02_on_corridor=False`) once nothing calls them.
 - [ ] **Measure a purchased Basco tote (after purchase):** replace the IBC placeholders with measured values — pallet height (`IBC_PALLET_H`, 150mm worst case), bottle top height (`IBC_BOTTLE_TOP_Z`, from cap-under-rail), bottle footprint/inset (`IBC_BOTTLE_L/W`, Basco replacement-bottle figures), cage tube Ø / grid pitch / top-rail height (`IBC_CAGE_*`), top cap position, neck and cap height (`IBC_CAP_*`), outlet (tap) CL height (`IBC_VALVE_Z` 140mm is the Schütz figure), outlet recess and fitting (`IBC_OUTLET_*`), and the cap-to-upper-pallet gap on the bottom tier. Then re-check every tote-relative pipe and clearance.
-- [ ] **Vent choice (research 2026-11-26):** spring pressure/vacuum vents, 2in male NPS, sealed in transport. Candidates: Cary 26BX34 low-profile P/V (~$145, preset ~1.5–2 psi / 0.5 psi vacuum, PP/Viton) or CPP HMVMN/20MM/027 dual-action vent ($33.95, FDA materials, confirm the 2 psi spring). Keep pressure ≤ ~2 psi (a 4–5 psi vent would bulge the bottle top on a full fill) and vacuum ≤ 0.5 psi. No published heights above the port; nothing found fits the bottom-tier cap-to-pallet gap — option: a flush 2in NPS × 3/4in reducing plug there with a hose up to a vent mounted higher.
+- [x] **Vent choice (research 2026-11-26) — decided: Cary 26WA46 breathers in the caps (in the 3D models; their 4 psi exhale vs tote bulge is tracked under the spec-sheet audit).** spring pressure/vacuum vents, 2in male NPS, sealed in transport. Candidates: Cary 26BX34 low-profile P/V (~$145, preset ~1.5–2 psi / 0.5 psi vacuum, PP/Viton) or CPP HMVMN/20MM/027 dual-action vent ($33.95, FDA materials, confirm the 2 psi spring). Keep pressure ≤ ~2 psi (a 4–5 psi vent would bulge the bottle top on a full fill) and vacuum ≤ 0.5 psi. No published heights above the port; nothing found fits the bottom-tier cap-to-pallet gap — option: a flush 2in NPS × 3/4in reducing plug there with a hose up to a vent mounted higher.
 
 **Graphic first (helps decide):** draw each tote's **top fill opening + cap** (a circle, DN150 / 6", top center) and a **tap-like outlet** (2" valve, bottom center, `IBC_VALVE_Z`) on the face set by the orientation above, in the 3D tote and on the IBC 2D sheets. Placeholder positions until a tote is measured.
 
@@ -284,7 +286,7 @@ Every water-pipe P-clip now sits on a ply-offcut block with the pipe >= 18mm off
 
 ---
 
-## 🎨 water.skp — DV-01 recycle leg drawn BLUE (should be Brown) (2026-11-18)
+## 🎨 water.skp — DV-01 recycle leg drawn BLUE (should be Brown) (2026-11-18) — closed
 
 The routing is correct (DV-01 → IBC-3 Brown buffer on a pH pass, → IBC-4 Black on a fail, per
 water-system-sheet1), but the **recycle leg is colored `draw.C_BLUE`**, and it climbs the FAR support
@@ -295,9 +297,8 @@ pipe running from DV-01 into IBC-4. Filtered used water bound for the Brown buff
   recolor the leg to the Brown-circuit pipe color (add a shared `C_BROWN` to `tbs_draw.py` if none
   exists — 2D uses `#8B5E3C`); regenerate → `--send` into water.skp → save → `push_sketchfab.py water`.
 - [x] Recolored in water.skp (2026-11-18).
-- [ ] Re-send the other models that reuse this leg (and the color pass) — **spraybar, ibc-stack,
-  construction, overview** (manifest `--check` flags them STALE) — then `manifest.py --update` + commit
-  the `.skp`s.
+- [x] Re-send the other models that reuse this leg (and the color pass) — **spraybar, ibc-stack,
+  construction, overview** — done in the 2026-11-30 cascade (all 11 models re-sent, saved, committed).
 - [x] Pipe-color convention applied to 3D (water/corridor/spraybar) + 2D (17 sheets); lint GATE added (2026-11-18).
 - [x] (2026-11-19 — redrawn) **ibc-stacking Sheet 5 still draws the retired topology** — "FILTER RETURN → IBC-2 SIDE-ENTRY
   (recycle to Blue)" + note 11 (recolored Brown, not redrawn). Redraw: DV-01 recycle → IBC-3.

@@ -4,7 +4,7 @@
 
 ---
 
-## Part 1: Why a Shipping Container
+## 1. Why a Shipping Container
 
 A shipping container is the closest off-the-shelf structure to a purpose-built large-format pinhole camera that exists commercially. It is:
 
@@ -20,7 +20,7 @@ A shipping container is the closest off-the-shelf structure to a purpose-built l
 
 ---
 
-## Part 2: US Roadway Transport — Legal Limits Without Permit
+## 2. US Roadway Transport — Legal Limits Without Permit
 
 The following federal limits govern load dimensions on US Interstate highways without special permits.
 
@@ -43,11 +43,11 @@ The following federal limits govern load dimensions on US Interstate highways wi
 | 40 ft Standard | 8 ft 0 in | **8 ft 6 in** | ~12 ft 6 in | **No** ✓ |
 | 40 ft High Cube | 8 ft 0 in | **9 ft 6 in** | ~13 ft 6 in | **Borderline** ⚠ |
 
-> **High Cube Warning:** A 9'6" container on a standard ISO chassis (approximately 48" deck height) reaches 13'6" total — exactly at the federal limit. Some states enforce 13'0" on non-Interstate routes. Any route deviation from Interstate highways risks requiring a permit. **For the no-permit requirement of this project, standard 8'6" containers are the recommended selection.**
+> **High Cube Warning:** A 9'6" container on a standard ISO chassis (~48" deck height) reaches 13'6" — exactly the federal limit. Some states enforce 13'0" off the Interstate, so any route off it risks a permit. **For the no-permit requirement of this project, standard 8'6" containers are the recommended selection.**
 
 ---
 
-## Part 3: Container Condition Grades
+## 3. Container Condition Grades
 
 Used containers are sold in four grades. The minimum acceptable grade for a pinhole camera is **WWT** — the container must be fully light-tight before light-sealing modifications can be effective.
 
@@ -60,11 +60,11 @@ Used containers are sold in four grades. The minimum acceptable grade for a pinh
 
 **Source:** CARU Containers FAQ, "What is the difference between Cargo Worthy (CW), Wind & Water Tight (WWT) and As-Is containers?" [carucontainers.com](https://www.carucontainers.com/en-us/faq/what-is-the-difference-between-cargoworthy-cwo-wind-and-water-tight-wwt-and)
 
-**Recommendation:** Purchase CW or One-Trip grade. Budget a one-time light-seal inspection (see Part 6) regardless of grade — even certified containers can develop seam gaps under the corrugated roof.
+**Recommendation:** Purchase CW or One-Trip grade. Budget a one-time light-seal inspection (§7.1) regardless of grade — even certified containers can develop seam gaps under the corrugated roof.
 
 ---
 
-## Part 4: The Critical Geometry Decision — Camera Orientation
+## 4. The Critical Geometry Decision — Camera Orientation
 
 This is the most important design choice. A shipping container can be oriented in two ways as a pinhole camera:
 
@@ -97,19 +97,20 @@ Container doors (for loading) are on the SHORT ENDS — completely separate from
 - Focal length ≈ container interior width (7'9" = <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm for both 20 ft and 40 ft); the pinhole sits 24.5mm inboard of the wall, so f = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm
 - Image plane = entire interior of one long wall
 - Image width = container interior length (~19'4" for 20 ft; ~39'5" for 40 ft)
-- Field of view = 103° horizontal for 20 ft container; 138° for 40 ft container
+- Field of view = 103° horizontal across the full 20 ft wall (138° for 40 ft); TBS-001's active image
+  (§5) spans 86° × 48°
 - Result: large panoramic image, practical exposure times
 
 **Orientation B is the approach used in this document.** It produces images in the 20'+ range, uses the container length as image width, and keeps the access doors operationally separate from the camera.
 
 ---
 
-## Part 4A: Container Interior Layout — Top Elevation
+## 5. Container Interior Layout — Top Elevation
 
 The floor plan below shows the container interior from above (top-down view) with all
 major systems in their installed positions. The long axis (image width) runs left-right in
 this view; the optical axis runs front-to-back, from the pinhole on the near long wall to the
-film plane on the far long wall at 2,262mm depth. Equipment occupies the two end zones — the
+film plane by the far long wall. Equipment occupies the two end zones — the
 light-trap drum at the far left and the IBC stack with its pump panel at the far
 right — leaving the central span (the active film-plane width) as the clear optical zone.
 
@@ -123,14 +124,17 @@ right — leaving the central span (the active film-plane width) as the clear op
 | Optical zone | Clear — no equipment; optical cone from pinhole traverses this central span unobstructed |
 | Cargo door end | Hinged panel with integrated revolving light-trap drum |
 | Pinhole aperture | Aperture Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm at Y_depth=0 |
-| Film plane | Muslin sensitized surface, spanning the active 4,389mm × 2,094mm (X=260–4,649mm) |
+| Film plane | Sensitized muslin over the active <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm -->mm × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm image |
 
 See [Engineering Diagrams](engineering-diagrams.md) §3 for the full floor plan drawing,
 and §13 for the optical line-of-sight clearance analysis.
 
 ---
 
-## Part 5: Container Proposals
+## 6. Container Proposals
+
+TBS-001 is **Proposal 1**, the 20 ft standard container. The other three are kept as the comparison
+that chose it.
 
 ### Comparative Summary of Proposals
 
@@ -185,8 +189,9 @@ and §13 for the optical line-of-sight clearance analysis.
 | Petzval optimal pinhole | 1.77mm | d = 1.56 × √(2338 × 0.00055) |
 | Design pinhole range | **1.8–2.2mm** | Sweet spot |
 | F-number (at <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm) | **f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->** | f/d |
-| Horizontal field of view | **103°** | 2 × arctan(19.3 / (2 × 7.67)) |
-| Vertical field of view | **54°** | 2 × arctan(7.83 / (2 × 7.67)) |
+| Horizontal field of view (full wall) | **103°** | 2 × arctan(19.3 / (2 × 7.67)) |
+| Vertical field of view (full wall) | **54°** | 2 × arctan(7.83 / (2 × 7.67)) |
+| Field of view, TBS-001 active image | **86° × 48°** | 2 × arctan(half-width / f), 4,389 × 2,094mm at 2,338mm |
 | Resolution (lp/mm) | **0.69 lp/mm** | d / (2 × 1.22 × λ × f) |
 
 #### Exposure Times (Bright Sunlight, Sunny-16 conditions)
@@ -206,7 +211,7 @@ and §13 for the optical line-of-sight clearance analysis.
 | Width (8 ft 0 in) | ✅ Under 8 ft 6 in federal limit |
 | Height on chassis (8'6" + ~4') = 12'6" | ✅ Under 13'6" federal limit |
 | Length (20 ft) | ✅ Under 53 ft |
-| Gross weight at 80,000 lbs GVW | ✅ Empty container (~4,850 lbs) leaves ample margin |
+| Gross weight at 80,000 lbs GVW | ✅ Empty container (~5,180 lbs) leaves ample margin |
 | Permit required | **None on Interstate highways** |
 
 ---
@@ -217,7 +222,7 @@ and §13 for the optical line-of-sight clearance analysis.
 
 **Recommended for:** Full-scale production use, multiple image formats, maximum creative flexibility.
 
-The 40-foot container uses the same width (same focal length, same f-number, same exposure times as Proposal 1), but delivers a dramatically wider image plane — up to 39'5" wide. This allows the image width to be chosen by masking the image plane: from the 20'×7' target up to the full 39'×7.8' panoramic format.
+The 40-foot container has the same width as Proposal 1, so the same focal length, f-number and exposure times. Its image plane is far wider — up to 39'5". This allows the image width to be chosen by masking the image plane: from the 20'×7' target up to the full 39'×7.8' panoramic format.
 
 #### Container Specifications
 
@@ -251,7 +256,7 @@ The 40-foot container uses the same width (same focal length, same f-number, sam
 | Horizontal FOV (masked to 20') | **103°** — same as Proposal 1 |
 | Exposure times | **Identical to Proposal 1** |
 
-> **Creative note on 138° FOV:** At full 39' width, the horizontal angle of view is 138°. Images at this angle exhibit barrel distortion at the edges — straight lines curve. This is a physical property of flat-plane projection at extreme angles, not a defect. Some photographers prize this quality. At 102° (masked to 20'), distortion is present but moderate. At 70° (masked to ~14' width), the image appears visually "normal."
+> **Creative note on 138° FOV:** At full 39' width the horizontal angle of view is 138°, and the edges stretch — straight lines curve. That is a property of flat-plane projection at extreme angles, not a defect, and some photographers prize it. At 102° (masked to 20'), distortion is present but moderate. At 70° (masked to ~14' width), the image appears visually "normal."
 
 #### Transport Compliance
 
@@ -278,7 +283,7 @@ This is Orientation A: pinhole on one short end, image on the opposite short end
 | Corrected paper exposure (p=0.85) | **~4 hr 52 min** |
 | Cyanotype exposure (Ware New Cyanotype, no correction) | **~2.5–4 hr** |
 
-**Verdict:** At f/2467 with a ~5-hour corrected paper exposure — or a ~2.5–4 hr cyanotype exposure (the selected process, scaled from the f/1087 baseline; no reciprocity correction, as it is iron-based) — this orientation is not practical in a single outdoor session. It becomes viable with digital capture (CMOS sensor, which has no reciprocity failure) or with very fast emulsions. Noted here for completeness.
+**Verdict:** at f/2467 a corrected paper exposure runs ~5 hours, and a cyanotype ~2.5–4 hours (scaled from the f/1087 baseline). That is not practical in a single outdoor session. It becomes viable with digital capture (CMOS sensor, which has no reciprocity failure) or with very fast emulsions. Noted here for completeness.
 
 ---
 
@@ -307,160 +312,76 @@ Add the cost of a second 20-foot container (WWT, $1,500–$3,000) plus darkroom 
 
 <!-- brochure:endskip -->
 
-## Part 6: Interior Conversion — All Proposals
+## 7. Container Preparation
 
-### Step 1: Light-Seal Inspection and Remediation
+The container itself needs two things before any equipment goes in: it must be light-tight, and its
+interior must not reflect. Everything installed after that is owned by its subsystem report (§7.3).
 
-Before any modification, the container must be confirmed fully light-tight. Perform this test:
+### 7.1 Light-Seal Inspection and Remediation
+
+The container must be confirmed fully light-tight before any modification:
 
 1. Seal all doors and vents (use weatherstripping temporarily)
 2. Wait 15 minutes for eyes to dark-adapt
 3. Stand inside in complete darkness for 5 minutes
 4. Mark any pinpoints of light with chalk — these are leaks
 
-**Common leak locations:**
-- Door seal perimeters (most common)
-- Corner post welds
-- Roof panel seams
-- Any previous holes (conduit, signage hardware, drain plugs)
+**Common leak locations:** door seal perimeters (most common), corner post welds, roof panel seams, and
+any previous holes (conduit, signage hardware, drain plugs).
 
-**Remediation materials:**
-- Weatherstripping foam tape (D-profile, 1" × 3/8") for door seals
-- Black silicone sealant for weld seam gaps
-- 6-mil black polyethylene sheet (Visqueen) for interior lining over persistent seams
-- 2" black Gorilla Tape for secondary sealing
+**Remediation materials:** D-profile weatherstripping foam tape (1" × 3/8") for door seals, black silicone
+for weld seam gaps, 6-mil black polyethylene sheet (Visqueen) over persistent seams, and 2" black Gorilla
+Tape for secondary sealing.
 
-> **Precedent:** "The Great Picture" (2006) used 24,000 sq ft of 6-mil black Visqueen, 1,300 gallons of foam gap filler, and 1.5 miles of 2" black Gorilla Tape to light-seal a 160'×45'×80' aircraft hangar. For an 8'×8'×20' container, the same materials apply at a fraction of the scale.
+> **Precedent:** "The Great Picture" (2006) used 24,000 sq ft of 6-mil black Visqueen, 1,300 gallons of foam gap filler, and 1.5 miles of 2" black Gorilla Tape to light-seal a 160'×45'×80' aircraft hangar. A container uses the same materials at a fraction of the scale.
 > **Source:** [The Great Picture — Wikipedia](https://en.wikipedia.org/wiki/The_Great_Picture)
 
----
+### 7.2 Interior Paint
 
-### Step 2: Interior Paint
+All interior surfaces are matte black so stray light cannot reflect onto the image.
 
-All interior surfaces must be matte black to prevent stray reflections from fogging the image.
+**Material:** flat/matte black latex paint, 0% sheen (Sherwin-Williams, Benjamin Moore, Rust-Oleum).
 
-**Material:** Flat/matte black latex paint, 0% sheen. Any major hardware brand (Sherwin-Williams, Benjamin Moore, Rust-Oleum) produces flat black interior paint.
-
-| Surface | Coverage needed (20 ft container) | Notes |
-|---------|----------------------------------|-------|
-| Two long walls | ~315 sq ft total | Primer + 2 coats |
-| Two short walls | ~130 sq ft total | Primer + 2 coats |
+| Surface | Coverage (20 ft container) | Notes |
+|---------|----------------------------|-------|
+| Two long walls | ~315 sq ft | Primer + 2 coats |
+| Two short walls | ~130 sq ft | Primer + 2 coats |
 | Ceiling | ~155 sq ft | Primer + 2 coats |
-| Floor | ~155 sq ft | Consider non-reflective rubber mat instead |
+| Floor | ~155 sq ft | Consider a non-reflective rubber mat instead |
 | **Total** | **~755 sq ft** | ~3 gallons flat black |
 
----
+### 7.3 Where Each Installed System Is Specified
 
-### Step 3: Image Plane — Flat Backing System
+| System | What it does to the container | Owning report |
+|--------|-------------------------------|---------------|
+| Pinhole | Wall aperture + welded wall-frame adapter on the pinhole wall | [Pinhole Report](pinhole-report.md) |
+| Film plane | A rigid, movable plane on rails by the far wall — nothing is fixed to the corrugated wall | [Film Plane Report](film-plane-mechanism-report.md) |
+| Access + light trap | Hinged panel with a revolving drum light lock at the cargo-door end | [Hinged Panel Report](hinged-panel-report.md), [Light Trap Selection](light-trap-selection.md) |
+| Ventilation | Fan A through the sealed end wall, Fan B on the hinged panel, each behind a light-trap baffle duct | [Ventilation Report](ventilation-report.md) |
+| Electrical | Panel, battery and the external power-panel penetration on the pinhole wall | [Electrical Report](electrical-report.md) |
+| Wall attachments | Through-bolts at the corrugation ribs (<!-- BEGIN fact:container_rib_spacing_mm -->457<!-- END fact:container_rib_spacing_mm -->mm), each with a crush sleeve | [Walkway Report](walkway-report.md) |
 
-**The problem:** Standard container long walls are corrugated steel. The corrugations are approximately 1.5 inches deep with 6-inch pitch. A photosensitive material applied directly to the corrugated surface will have waves in the image plane — out-of-focus zones at the corrugation peaks and troughs (depth of field for a pinhole camera is theoretically infinite, but material waviness causes uneven image registration).
-
-**Solution: Install a flat backing frame**
-
-Material options (in order of recommendation):
-
-| Material | Thickness | Weight (19'×8' panel) | Notes |
-|----------|-----------|----------------------|-------|
-| 3/4" Baltic birch plywood | 19mm | ~290 lbs | Strong, flat, accepts staples/pins for material mounting |
-| 1/2" aluminum composite panel (ACM) | 12mm | ~95 lbs | Lighter, very flat, paintable — used for large format signage |
-| 1" rigid foam board (Foamular) | 25mm | ~35 lbs | Lightest; pins hold material; less rigid over span |
-
-**Recommended:** ACM (Aluminum Composite Material) panels, such as Dibond or 3A Composites Alucobond. Available in 4'×8' sheets; panels can be butt-jointed and seamed. Paintable with flat black; accepts liquid emulsion directly.
-
-**Mounting:** Attach panel to the container's interior corrugated wall using through-bolts at the container's structural ribs (every 18"). The 1.5" corrugation depth spaces the flat panel off the wall, allowing some air circulation.
-
-> **Note on embracing corrugation:** For certain artistic applications, applying the photosensitive material directly to the corrugated wall surface creates a deliberate wave pattern in the image — the corrugations imprint into the photograph as a repeating texture. This is a defensible aesthetic choice and dramatically simplifies construction.
+The side walls are corrugated 25–30mm deep, so nothing that needs a flat surface is mounted to them directly.
 
 ---
 
-### Step 4: Pinhole Wall Preparation
-
-The pinhole goes in the center of the opposite long wall.
-
-**Location:** Geometric center of the long wall horizontally (to equalize image distortion across the frame); vertically position at approximately 45% of the wall height from the floor (slightly below center to account for the fact that subjects are typically above the horizon line when the camera is on the ground).
-
-**Cutting the aperture opening:**
-1. Mark a 4-inch × 4-inch square at the chosen location
-2. Use an angle grinder with metal cutting disc to cut through the corrugated steel wall
-3. File edges smooth
-4. Weld or bolt a steel backing plate (6" × 6" × 1/8" steel plate) over the opening, with a centered 1/2" hole for the precision aperture insert
-
-**Precision aperture plate:**
-- 3" × 3" plate of 0.1mm stainless steel shim stock (available from McMaster-Carr, catalog #9709K1)
-- Pinhole laser-drilled or chemically etched to target diameter (1.8–2.2mm for Proposal 1/2)
-- Sourcing option: Lenox Laser (lenoxlaser.com) — custom pinholes in SS-302/304 with ±0.025mm tolerance, SEM-verified. [lenoxlaser.com/blog/pinholes-and-apertures/](https://lenoxlaser.com/blog/pinholes-and-apertures/)
-
-**Shutter mechanism:**
-- A 1/8" steel plate (10" × 8") slides in a channel welded over the aperture backing plate
-- Operate from outside the container by pulling a handle
-- Seal channel edges with light-tight foam weatherstripping
-- Optional: add a rope/cord to open/close from a distance during exposure
-
----
-
-### Step 5: Access Door — Hinged Light-Trap Panel
-
-TBS-001 supplements the original cargo doors with a purpose-built stepped hinged panel incorporating a revolving light trap drum. This provides two things simultaneously: a light-tight seal for operations, and the ability to swing the full panel 180° open for loading IBC totes and equipment.
-
-**Panel design (see engineering drawings below):**
-- <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm --> × 2,388mm stepped panel, 2×2×0.120in steel frame, 1/8" HDPE plastic skins (18mm-ply Fan-B band)
-- **Stepped profile:** 40mm thick at corner zones and 120mm thick at center zone where the light trap drum is mounted
-- Carried on a vertical **Ø89×8mm CHS pivot post** at the far-left edge (the reused film-plane far-left upright) on a thrust collar + top/bottom hub bearings — swings open about the pivot for access, and ~56° inboard for transport
-- 2 × lift-and-turn cam latches (McMaster 1619A74) on the opening edge, compressing the 20mm EPDM perimeter + cut seals against a fixed welded door frame (50×20×3 RHS — not weight-bearing; the pivot post carries the panel)
-- Ø800 housed revolving-door light lock (single-opening C-shell drum, no fins, SKF 6215 bearings) — personnel access without opening the panel; light-tight by geometry
-- **Bottom light seal — pull-out corner apron:** a fixed full-width base + two removable pull-out strips (held by McMaster 1590A13 draw latches, located in a 45° chamfer seat) close the under-leaf floor gap; the strips lift out and stow inside before the transport swing (hingepanel Sheet 16)
-- **Transport mode:** panel + drum swing ~56° about the pivot, carrying the bay inboard of the door plane (clear +<!-- BEGIN fact:swung_door_clearance_mm -->29<!-- END fact:swung_door_clearance_mm -->mm) so the cargo doors close. Single-person operation (swing assisted), ~5 minutes. See the [Hinged Panel Report](hinged-panel-report.md) §4–5 for the swing-pivot specification.
-
-**Commercial light trap options and custom fabrication specification:** [Light Trap Selection Report](light-trap-selection.md)
-
-**Sheet 1 — Front Elevation (1:20):**
-![TBS-001 Hinged Panel — Sheet 1: Front Elevation](assets/hingepanel-sheet1.png)
-
-**Sheet 2 — Plan Cross-Section: housed revolving door (housing, drum & light-tight geometry) (1:10 horiz / 1:1 depth):**
-![TBS-001 Hinged Panel — Sheet 2: Plan Cross-Section](assets/hingepanel-sheet2.png)
-
-**Interior safelight:** Install a red LED safelight (Circuit D, per [Electrical Report](electrical-report.md)) inside the container for loading operations. This also illuminates the drum interior so operators can orient themselves in darkness.
-
----
-
-### Step 6: Ventilation
-
-For operations involving darkroom chemistry inside the container:
-
-- **Fan A (exhaust):** 6" vent penetration on the sealed end wall, in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor directly below the X1 fill port — the only full-height clear channel past the 1,000L direct-stack (totes reach <!-- BEGIN fact:ibc_stack_height_mm -->2,320<!-- END fact:ibc_stack_height_mm -->mm). Interior face covered with a 300mm deep light-trap baffle duct (L-shaped offset baffles, black sheet metal).
-- **Fan B (intake):** 6" fan mounted low on the hinged panel (near corner zone by the pinhole wall, so its conduit runs along the pinhole wall without crossing the suspension rails). Baffle duct protrudes from the panel exterior face — draws fresh air from the open doorway during operation. Wiring via flexible coiled cable from fixed door frame to panel (see [Electrical Report](electrical-report.md) §8.3).
-- During exposure: fans off
-- During processing/loading: fans on for ventilation
-
-**Minimum ventilation requirement for darkroom chemistry:** Acetic acid stop bath and sodium thiosulfate fixer both produce fumes. OSHA permissible exposure limit for acetic acid is 10 ppm (8-hour TWA). Forced ventilation during chemistry use is required.
-
-**Source:** [OSHA Table Z-1, Limits for Air Contaminants](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1000TableZ1). US Occupational Safety and Health Administration.
-
----
-
-
-| Recommended | ✅ First build | ✅ Full production | For digital only | ✅ Field deployment |
-
----
-
-## Part 7: Structural Considerations for Container Modification
+## 8. Structural Considerations for Container Modification
 
 Shipping containers are engineered to carry loads at the **eight corner castings** — the steel fittings at each corner. All primary structural force flows through the four vertical corner posts. The corrugated walls, roof, and floor are not the primary structure.
 
 **What this means for modifications:**
-- Cutting holes in the long walls (for the pinhole, vents, etc.) does **not** significantly weaken the container structure, provided no corner posts are cut
+- Cutting holes in the walls (for the pinhole, vents, power penetration) does **not** significantly weaken the container structure, provided no corner posts are cut
 - Maximum single hole size in a non-structural corrugated panel: manufacturer guidance varies; for circular holes, up to 4 inches diameter is conservative and well within established practice for container conversions
 - Larger openings (doors, windows) require steel reinforcement framing welded around the perimeter of the opening
 
-**For our camera:**
-- The 4" × 4" pinhole opening requires no structural reinforcement
-- The image plane backing panel attachment requires bolting to the structural ribs (vertical corrugation crests) — not to the flat web between ribs
+**For our camera:** the pinhole aperture, the fan and power penetrations are small openings that need no
+reinforcing frame. Anything bolted through the wall goes through at the ribs, not the flat web between them (§7.3).
 
 **Source:** Container conversion engineering — cutting non-structural wall panels while preserving the corner posts — is a well-documented practice. Structural performance requirements for freight containers are defined by [ISO 1496-1](https://www.iso.org/standard/57051.html) (Series 1 freight containers — Specification and testing), consistent with the corner-casting load paths detailed in the [Hapag-Lloyd Container Specification](https://www.hapag-lloyd.com/content/dam/website/downloads/press_and_media/publications/15211_Container_Specification_engl_Gesamt_web.pdf).
 
 ---
 
-## Part 8: Sourcing Containers — Where to Buy
+## 9. Sourcing Containers — Where to Buy
 
 ### Online Marketplaces
 
@@ -486,26 +407,22 @@ A field inspection visit is strongly preferred for any unit over $2,500.
 
 ---
 
-## Part 9: Recommended Build Sequence
+## 10. Container Acceptance Sequence
 
-The following order minimizes rework and avoids modifying a container that fails the light-seal inspection.
+The order that avoids modifying a container that fails the light-seal inspection:
 
-1. **Acquire container** — CW or WWT grade, inspect before accepting delivery
-2. **Light-seal inspection** — perform dark-adaptation test; mark all leaks
+1. **Acquire container** — CW or WWT grade, inspect before accepting delivery (§3, §9)
+2. **Light-seal inspection** — dark-adaptation test; mark all leaks (§7.1)
 3. **Seal all existing leaks** — weatherstripping, silicone, Visqueen, Gorilla Tape
-4. **Re-inspect** — repeat dark-adaptation test until zero light ingress
-5. **Interior surface preparation** — sand/clean walls, prime, paint matte black
-6. **Install flat image plane backing** — mount ACM panels or plywood on the image-plane wall
-7. **Fabricate and install pinhole assembly** — cut aperture opening, weld backing plate, install precision aperture
-8. **Build and test shutter mechanism** — confirm full seal when closed
-9. **Install ventilation** — cut vent penetrations, install fans and light-trap baffles
-10. **Install safelight and door light-trap** — for loading operations
-11. **Test exposure** — cut a 200mm × full-height strip of sensitized muslin, pin over the image plane center; expose for 20-minute intervals using a card mask, develop in plain water, compare zones to verify image formation and correct exposure time
-12. **Full-format test** — load full image plane, expose, develop
+4. **Re-inspect** — repeat the test until there is zero light ingress
+5. **Interior preparation** — clean, prime and paint matte black (§7.2)
+
+The build from there — frame, tanks, plumbing, panel, electrical, film plane — is the
+[Construction Report](construction-report.md).
 
 ---
 
-## References
+## 11. Source References
 
 | Source | Relevance | URL |
 |--------|-----------|-----|

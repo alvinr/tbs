@@ -164,7 +164,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] 0.5.8 — Lay fresh 6-mil black **LDPE liner** over the tray, lapping 50mm over the rims.
 
 ### 0.6 Transport Booking (when the container moves)
-- [ ] 0.6.1 — Check the route against the state DOT size and weight limits ([Container Report Part 2](container-report.md)).
+- [ ] 0.6.1 — Check the route against the state DOT size and weight limits ([Container Report §2](container-report.md)).
 - [ ] 0.6.2 — Ask the hauler to put the sealed (rear) end over or near the trailer axle(s) ([Weight Distribution Report §6.3](weight-distribution-report.md)).
 - [ ] 0.6.3 — Give the hauler the loaded haul weight, Blue full ([Transportation Options §1](container-transport-options.md)).
 - [ ] 0.6.4 — Confirm the truck is rated for it.

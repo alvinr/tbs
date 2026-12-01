@@ -38,7 +38,7 @@ control it. Scripts should import from `tbs_constants` rather than hardcoding th
 *Components: corrugated steel long walls, short end walls (cargo door end / far end), roof,
 bamboo floor, corner castings, corner posts, structural corrugation ribs.*
 
-*Reports: [Container Basics](container-report.md) Part 4/6/8 (Orientation-B geometry, interior conversion + light-sealing + pinhole-wall prep, structural modification).*
+*Reports: [Container Basics](container-report.md) §4/§7/§8 (Orientation-B geometry, light-sealing + interior paint, structural modification).*
 
 *Diagrams: floor plan (FP), line of sight (LOS), assembly overview (AO), assembly fabrication (AF), film plane mechanism (FPM), electrical wiring (ES), water system (WS), hinged panel (HP), lighttrap (LT), plate drawing (PD), schematic (SC), walkway (WK).*
 

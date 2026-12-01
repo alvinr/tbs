@@ -9,6 +9,13 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ---
 
+## 🧭 overview.skp — interference-check findings outside the water panel (2026-11-30)
+The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows overview-only findings that the water-only report never covered. None comes from the cascade; each needs a decision before it is fixed:
+- [ ] 7 cable butt corners with no bend: PV− pigtail/feed, both PV cords at the array, and the Circuit D / F ceiling spine → drop corners.
+- [ ] BV-04 (chem tap isolation) closed-handle sweep hits the deployed Chem Shelf board and its end lip.
+- [ ] The E-stop parallel link passes through the EP box shroud (right) and the E-stop trip line (8mm).
+- [ ] 11 overview label tips sit off their part (12V DIST BLOCK 737mm off, CHEMISTRY SHELF 110mm, 3-STAGE FILTER SKID 76mm, IBC WATER STORAGE 64mm, …).
+
 ## 📑 Parts spec-sheet audit + real-dimension impact (2026-11-27)
 - [ ] **Breather 4 psi vs tote collapse/bulge (2026-11-28):** the Cary 26WA46 breathers only exhale at 4.0 psi, so every fill pressurizes the tote toward 4 psi, and a pump draw-down pulls a vacuum until the (unpublished) vacuum setting opens. Research what a 1000L composite IBC (Schütz MX 1000) tolerates in pressure and vacuum — bottle bulge/collapse limits, the UN hydraulic test pressure — and whether the X1 fill pump can push against 4 psi. Pick a lower-setting vent if the margin is thin.
 - [ ] **Spec sheets: Cary 26WA46 breather + 2in NPSL locknut (2026-11-28):** get the Cary 26WA46 spec sheet (Cary's spec PDF link returns a placeholder — request it from Cary) and the drawing for the locknut (ibc-breather-locknut, firmed 2026-11-30 as McMaster 3185K117), and save both to eng-specs. From them confirm body height/Ø, flange/gasket Ø, thread gender and usable thread length (it must pass the bottle wall plus the locknut) and the vacuum setting; check the body fits the ~100mm under the upper pallet deck on IBC-3/IBC-4. Then firm both parts in parts.py and model the vent body (only the 2-1/2in hole is drawn).

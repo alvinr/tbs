@@ -37,6 +37,7 @@ PRU_LIGHT = np.array([0.180, 0.510, 0.831])
 CYAN_MID  = np.array([0.271, 0.690, 0.910])
 CYAN_LITE = np.array([0.494, 0.831, 0.949])
 PAPER_W   = np.array([0.941, 0.980, 1.000])
+RING_AMBER = np.array([1.000, 0.620, 0.106])   # Pantone 1375 C, the warm complement to the Prussian blues
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Scene generators — return RGB arrays (H, W, 3) for scene points (P_X, P_Y)
@@ -70,7 +71,7 @@ def checker_scene(P_X, P_Y, D, cell_mm=600):
     r = np.sqrt(P_X**2 + P_Y**2)
     for ring_r in [1000, 2000, 3000, 4000, 5000, 7000, 10000]:
         ring_mask = np.abs(r - ring_r) < 60
-        img[ring_mask] = CYAN_MID * 0.85
+        img[ring_mask] = RING_AMBER
 
     return np.clip(img, 0, 1)
 
@@ -78,21 +79,22 @@ def checker_scene(P_X, P_Y, D, cell_mm=600):
 # Solid figures standing on the subject plane, ray-traced in 3D. A flat cut-out parallel to the film
 # would project undistorted anywhere in the field; a solid body off-axis is seen from the side and
 # stretches across the field by 1/cos of its off-axis angle.
-PERSON_H     = 1800
+PERSON_H     = 2700
 PERSON_FEET  = -1500                  # camera height above the ground
 PERSON_SIDE  = 6000                   # off-axis figure: lateral offset at the subject plane
 PERSON_XS    = (0, PERSON_SIDE)
 _HIP, _SHOULDER = PERSON_FEET + 0.47 * PERSON_H, PERSON_FEET + 0.82 * PERSON_H
-_HEAD_R = 115
+PERSON_K = PERSON_H / 1800             # body widths scale with height
+_HEAD_R = 115 * PERSON_K
 # (dx, a, b, y0, y1): elliptic cylinders, semi-axis a across, b in depth
-_PERSON_CYLS = [
+_PERSON_CYLS = [(dx * PERSON_K, a * PERSON_K, b * PERSON_K, y0, y1) for dx, a, b, y0, y1 in [
     (-100, 75, 75, PERSON_FEET, _HIP),
     ( 100, 75, 75, PERSON_FEET, _HIP),
     (   0, 180, 110, _HIP, _SHOULDER),
     (   0, 55, 55, _SHOULDER, PERSON_FEET + PERSON_H - 2 * _HEAD_R + 30),
     (-240, 50, 50, PERSON_FEET + 0.38 * PERSON_H, _SHOULDER - 30),
     ( 240, 50, 50, PERSON_FEET + 0.38 * PERSON_H, _SHOULDER - 30),
-]
+]]
 
 
 def _draw_people(img, P_X, P_Y, D):

@@ -96,7 +96,7 @@ EDITIONS = {
         "subtitle":     "TBS-001  —  Research & Build Documentation",
         "spec":         f"20 ft ISO Container  ·  Ø{PH_D}mm Pinhole  ·  f/{PH_FNO}  ·  {PH_F:,.0f}mm Focal Length",
         "source":       "nav",
-        "exclude":      {"mini-tbs/mini-tbs-poc.md", "mini-tbs/mini-tbs-shopping-list.md"},
+        "exclude":      {"mini-tbs/mini-tbs.md", "mini-tbs/mini-tbs-shopping-list.md"},
         "teacher_page": False,
     },
     "tbs002": {
@@ -105,7 +105,7 @@ EDITIONS = {
         "spec":         "Cardboard Box Camera  ·  Ø0.794mm Pinhole  ·  f/576  ·  457mm Focal Length",
         "source":       "explicit",
         "pages": [
-            {"title": "A Pinhole Camera for the Classroom", "src": "mini-tbs/mini-tbs-poc.md",           "section": "TBS-002"},
+            {"title": "A Pinhole Camera for the Classroom", "src": "mini-tbs/mini-tbs.md",           "section": "TBS-002"},
             {"title": "Shopping List",                      "src": "mini-tbs/mini-tbs-shopping-list.md", "section": "TBS-002"},
         ],
         "teacher_page": True,
@@ -893,7 +893,7 @@ class BrochurePDF(FPDF):
 
     def teacher_summary_page(self):
         """A one-page at-a-glance so a teacher can size up the project in 30 seconds.
-        Values are drawn from mini-tbs-poc.md (§1, §5, §10) and the shopping list."""
+        Values are drawn from mini-tbs.md (§1, §5, §10) and the shopping list."""
         self._suppress_chrome = True
         self.add_page()
         self.set_fill_color(*C_DARK)

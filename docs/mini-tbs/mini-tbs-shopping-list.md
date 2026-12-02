@@ -36,7 +36,7 @@ Complete itemized list for building the Mini-TBS classroom camera (two-box desig
 
 ## 3. Chemistry
 
-The sensitizer is TBS-001's default Standard (½-Ware) strength ([Mini-TBS §10](mini-tbs-poc.md)). The recipe is not final until the [Sensitizer Trials](../sensitizer-trials.md) set TBS-001's strength, so these quantities may change. See [Chemistry Shopping List](../chemistry-shopping-list.md) for full formula details and the [Pinhole Optics Report](../pinhole-optics-report.md) for spectral and exposure properties.
+The sensitizer is TBS-001's default Standard (½-Ware) strength ([Mini-TBS §10](mini-tbs.md)). The recipe is not final until the [Sensitizer Trials](../sensitizer-trials.md) set TBS-001's strength, so these quantities may change. See [Chemistry Shopping List](../chemistry-shopping-list.md) for full formula details and the [Pinhole Optics Report](../pinhole-optics-report.md) for spectral and exposure properties.
 
 ### Quantities Needed (20 prints + 25% overage)
 
@@ -114,7 +114,7 @@ One developing tray for the wash baths (development, §13). Coating happens on t
 
 **Subtotal: $0–$6**
 
-*Alternative — glovebox sleeves (§9.6 of the PoC).* Instead of the fabric-sleeve + rubber-band pair above, build sealed lab-style glove tubes. Integral gloves = no per-student nitrile, no wrist bands.
+*Alternative — glovebox sleeves ([Mini-TBS §9.6](mini-tbs.md)).* Instead of the fabric-sleeve + rubber-band pair above, build sealed lab-style glove tubes. Integral gloves = no per-student nitrile, no wrist bands.
 
 | Item | Qty | Supplier 1 | Price | Supplier 2 | Price | Notes |
 |------|-----|-----------|-------|-----------|-------|-------|

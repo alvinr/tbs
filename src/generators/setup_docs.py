@@ -85,7 +85,7 @@ MD_FILES = [
     ("walkway-routing-sections.md",     (".",           "Walkway Pipe Routing")),
     ("all-diagrams.md",                   (".",           "All Diagrams")),
     ("construction-report.md",            (".",           "Construction Sequence")),
-    ("mini-tbs/mini-tbs-poc.md",          ("mini-tbs",    "Mini-TBS PoC")),
+    ("mini-tbs/mini-tbs.md",          ("mini-tbs",    "Mini-TBS")),
     ("mini-tbs/mini-tbs-shopping-list.md",("mini-tbs",    "Mini-TBS Shopping List")),
 ]
 
@@ -370,7 +370,7 @@ nav:
     - "Cost Analysis": cost-analysis-report.md
     - "Process Comparison (alt processes)": process-comparison.md
   - "Educational Program":
-    - "TBS-002 Design": mini-tbs/mini-tbs-poc.md
+    - "TBS-002 Design": mini-tbs/mini-tbs.md
     - "TBS-002 Shopping List": mini-tbs/mini-tbs-shopping-list.md
     - "Printable Instructions": assets/tbs-002-brochure.pdf
   - Appendix:

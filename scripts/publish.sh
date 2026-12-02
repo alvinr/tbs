@@ -100,7 +100,7 @@ MD_FILES=(
     "ventilation-report.md"
     "all-diagrams.md"
     "construction-report.md"
-    "mini-tbs/mini-tbs-poc.md"
+    "mini-tbs/mini-tbs.md"
     "mini-tbs/mini-tbs-shopping-list.md"
 )
 

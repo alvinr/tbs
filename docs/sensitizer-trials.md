@@ -13,7 +13,8 @@ yields. This page lists the trials needed to lock the [operating manual](operati
 [cost breakdown](project-cost-breakdown.md) quantities.
 
 **All of these trials run before the container is built:** T1–T3 and T5 on the bench, and T4 in the
-[TBS-002 proof-of-concept](mini-tbs/mini-tbs-poc.md) camera. They converge the recipe cheaply before
+[TBS-002 proof-of-concept](mini-tbs/mini-tbs-poc.md) camera, modified to take muslin in place of its
+watercolor paper (§4.4). They converge the recipe cheaply before
 kilograms of chemistry are mixed. Checks that need the built container are operating steps, in the
 [Operating Manual](operating-manual.md): the first-print test strip (§3.1) and the wash-water
 confirmation before the first disposal (§5.4).
@@ -128,11 +129,23 @@ wasting chemistry.
 
 ### 4.4 T4 — Exposure Calibration at the Locked Recipe
 **Goal:** baseline exposure time in full sun once T1–T3 fix the recipe (feeds [Operating Manual §3.1](operating-manual.md)).
-- Pin muslin strips, coated at the locked recipe, to the film plane of the
-  [TBS-002](mini-tbs/mini-tbs-poc.md) camera. Aim it at an even, sunlit subject.
-- Expose a series of strips in steps of 1.4× (half a stop), from half to twice the TBS-002 starting
-  time ([TBS-002 §8](mini-tbs/mini-tbs-poc.md)). Wash and dry them as in [§3.1](#31-step-tablet-exposure).
-- Read the density of each strip, as in [§3.2](#32-reading-density). The TBS-002 baseline is the
+
+> **TBS-002 modified for this trial.** [TBS-002](mini-tbs/mini-tbs-poc.md) is built for watercolor
+> paper. T4 uses it with the production muslin instead, because the trial calibrates the muslin. Only
+> the substrate changes; the camera, pinhole and mounting are as built:
+>
+> - Cut pre-washed production muslin to the 10 × 14 in print size, in place of the paper
+>   ([TBS-002 §9.8](mini-tbs/mini-tbs-poc.md)).
+> - Pin it dry to the film-plane panel as the paper is pinned ([TBS-002 §9.3, §9.8](mini-tbs/mini-tbs-poc.md)).
+>   Add pins along the edges as needed to hold the thinner fabric taut and flat.
+> - Coat it in place at the locked recipe: the T2 tier, the T1 coverage and the T3 coat count. Do not
+>   use TBS-002's paper recipe.
+> - The camera exposes one piece per load, so each exposure time is a separate piece.
+
+- Aim the camera at an even, sunlit subject.
+- Expose a series of pieces in steps of 1.4× (half a stop), from half to twice the TBS-002 starting
+  time ([TBS-002 §8](mini-tbs/mini-tbs-poc.md)): five pieces. Wash and dry them as in [§3.1](#31-step-tablet-exposure).
+- Read the density of each piece, as in [§3.2](#32-reading-density). The TBS-002 baseline is the
   shortest time whose density is within 0.1 of the longest exposure's.
 - Scale it to TBS-001 by the square of the f-number ratio: × (1087 / 576)² ≈ 3.6, for f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->
   against TBS-002's f/576. Cyanotype needs no reciprocity correction, so the scaling is direct

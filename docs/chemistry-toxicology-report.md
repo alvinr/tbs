@@ -134,8 +134,11 @@ forms in water at the project's pH can leave as a gas.
 
 What this means for the system:
 
-- **Wash tray.** It is the one place where wash water carrying iron cyanides is open to light. It is where free
-  cyanide forms and where hydrogen cyanide can escape.
+- **Wash tray.** It is the one place where wash water carrying iron cyanides is open to light, so it is where
+  free cyanide can form and hydrogen cyanide can escape. The first wash, which carries most of the dissolved
+  sensitizer, runs under the red safelight ([Operating Manual §4.2](operating-manual.md)). The white LED lighting
+  used for the later washes gives off almost no ultraviolet, the band the sunlight findings above rest on.
+  No source gives a rate for visible light over a wash of a few minutes.
 - **Totes.** They are opaque and closed, which keeps the stored water in the dark regime.
 - **Citric acid.** Dosing lowers the pH, and lower pH speeds decomposition. No data was found for citric acid at
   the dosing strength (§9).

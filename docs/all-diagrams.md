@@ -326,9 +326,9 @@
 
 **Tray material research (decision record — evaluated, not adopted):**
 
-![TBS-001 — Tray research: welded-PP construction cross-section (evaluated)](assets/tray-redesign-sheet1.png)
+![TBS-001 — Tray research: welded-PP construction cross-section (evaluated)](assets/tray-research-sheet1.png)
 
-![TBS-001 — Tray research: PP sheet layout / seam vs retained SS (evaluated)](assets/tray-redesign-sheet2.png)
+![TBS-001 — Tray research: PP sheet layout / seam vs retained SS (evaluated)](assets/tray-research-sheet2.png)
 
 ---
 

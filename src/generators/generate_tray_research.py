@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: AGPL-3.0-only
 # © 2026 Alvin Richards
 """
-generate_tray_redesign.py — PROPOSAL diagrams for the processing-tray
-304-SS -> welded-polypropylene redesign (branch: tray-redesign).
+generate_tray_research.py — diagrams for the tray-research.md decision record: the
+welded-polypropylene option evaluated against the retained 304 SS tray.
 
 Sheet 1: construction cross-section (Yd-Z), vertical-exaggerated — the welded-PP
          basin on a sloped plywood sub-floor, sump, weld detail + an SS-vs-PP
@@ -134,7 +134,7 @@ def sheet1():
                 drawing_title="PROCESSING TRAY — WELDED-PP OPTION (EVALUATED, NOT ADOPTED)",
                 subtitle="research record — the SS basin was retained (see tray-research.md)", doc_id="TBS-RES-TRAY")
     ax_tb.set_axis_off()
-    out = os.path.join(DIAGRAMS_DIR, "tray-redesign-sheet1.png")
+    out = os.path.join(DIAGRAMS_DIR, "tray-research-sheet1.png")
     fig.savefig(out, dpi=DIAGRAM_DPI); plt.close(fig)
     print(f"  {out} saved")
 
@@ -184,7 +184,7 @@ def sheet2():
                 drawing_title="PROCESSING TRAY — PP SHEET LAYOUT / SEAM (EVALUATED OPTION)",
                 subtitle="research record — welded-PP layout vs the retained SS lap seam", doc_id="TBS-RES-TRAY")
     ax_tb.set_axis_off()
-    out = os.path.join(DIAGRAMS_DIR, "tray-redesign-sheet2.png")
+    out = os.path.join(DIAGRAMS_DIR, "tray-research-sheet2.png")
     fig.savefig(out, dpi=DIAGRAM_DPI); plt.close(fig)
     print(f"  {out} saved")
 

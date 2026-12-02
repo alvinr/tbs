@@ -36,9 +36,9 @@ The two designs share one idea — a **sloped sub-structure** carrying a thin
 watertight surface that falls 1:200 to the near-rim gutter and center pickup well. They differ only in that
 surface: a **welded-PP skin** or a **draped liner**.
 
-![Welded-PP option — construction cross-section (evaluated, not adopted)](assets/tray-redesign-sheet1.png)
+![Welded-PP option — construction cross-section (evaluated, not adopted)](assets/tray-research-sheet1.png)
 
-![Welded-PP option — sheet layout / seam vs the retained SS (evaluated)](assets/tray-redesign-sheet2.png)
+![Welded-PP option — sheet layout / seam vs the retained SS (evaluated)](assets/tray-research-sheet2.png)
 
 | Option | Watertight surface | Sub-structure | Fabrication |
 |---|---|---|---|

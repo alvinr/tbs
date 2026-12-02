@@ -388,6 +388,8 @@ Cyanotype is one of the lowest-hazard photographic chemistries, but it is still 
 
 ### Ware New Cyanotype Formula
 
+> **⚠ Recipe not yet final.** TBS-001's strength is set by the [Sensitizer Trials](../sensitizer-trials.md); until they finish, this guide uses its default Standard (½-Ware) strength, and the stock quantities below may change.
+
 TBS-001's default Standard (½-Ware) strength: mixed, the sensitizer carries 15 g ferric ammonium oxalate and 5 g potassium ferricyanide per 100 ml, the 3:1 ratio of Ware's formula ([Ware, *Cyanotype*](https://openlibrary.org/search?q=Ware+Cyanotype+History+Science+Art); [Operating Manual §0.2–0.3](../operating-manual.md)).
 
 ### Stock Solutions

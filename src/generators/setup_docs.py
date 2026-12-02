@@ -52,7 +52,6 @@ MD_FILES = [
     ("photosensitive-plane-options.md",  (".",           "Photosensitive Materials")),
     ("water-system-report.md",           (".",           "Processing System")),
     ("film-plane-mechanism-report.md",   (".",           "Film Plane Mechanism")),
-    ("film-plane-mechanism-analysis.md", (".",           "Film Plane Distortion Analysis")),
     ("film-clamp-mechanism-report.md",   (".",           "Film Clamp Mechanism")),
     ("pinhole-disc-holder-report.md",    (".",           "Pinhole Disc Holder")),
     ("chemistry-shopping-list.md",       (".",           "Chem Shopping List")),
@@ -69,7 +68,7 @@ MD_FILES = [
     ("licensing.md",                      (".",           "License")),
     ("light-trap-selection.md",           (".",           "Light Trap Selection")),
     ("engineering-diagrams.md",           (".",           "Engineering Diagrams")),
-    ("distortion-renders.md",      (".",           "Distortion Renders")),
+    ("distortion-renders.md",      (".",           "Film Plane Distortion")),
     ("equipment-layout-report.md",        (".",           "Equipment Layout")),
     ("component-dependency-map.md",       (".",           "Component Dependency Map")),
     ("component-dimension-audit.md",      (".",           "Component Dimension Audit")),
@@ -130,12 +129,12 @@ DIAG_IMAGE_FILES = [
     "film-joint-options.png",
     "film-joint-study-gimbal.png",
     "film-joint-study-ujoint.png",
-    "film-plane-distortion-c0.png",
-    "film-plane-distortion-c1.png",
-    "film-plane-distortion-c2.png",
-    "film-plane-distortion-c3.png",
-    "film-plane-distortion-c4.png",
-    "film-plane-distortion-c5.png",
+    "film-plane-distortion-r0.png",
+    "film-plane-distortion-r1.png",
+    "film-plane-distortion-r2.png",
+    "film-plane-distortion-r3.png",
+    "film-plane-distortion-r4.png",
+    "film-plane-distortion-r5.png",
     "film-plane-distortion-summary.png",
     "pinhole-disc-holder-sheet1.png",
     "pinhole-disc-holder-sheet2.png",
@@ -367,8 +366,7 @@ nav:
     - "Wash-Water Classification": wash-water-classification.md
     - "Chemistry & Toxicology": chemistry-toxicology-report.md
     - "Alternative Process": alternative-process.md
-    - "Distortion Renders": distortion-renders.md
-    - "Film Plane Distortion Analysis": film-plane-mechanism-analysis.md
+    - "Film Plane Distortion": distortion-renders.md
     - "Light Trap Selection": light-trap-selection.md
     - "Cost Analysis": cost-analysis-report.md
     - "Right Walkway Cantilever (decision record)": right-walkway-cantilever-study.md
@@ -464,7 +462,6 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Photosensitive Materials](photosensitive-plane-options.md) | All process options, ISO equivalents, spectral response, per-image costs |
 | [Processing System](water-system-report.md) | Off-grid three-circuit water system design and Bill of Materials |
 | [Film Plane Mechanism](film-plane-mechanism-report.md) | 4-corner independent actuation — design, drawings, shopping list |
-| [Film Plane Distortion Analysis](film-plane-mechanism-analysis.md) | Optical-distortion physics of a tilted film plane — tilted-plane projection, keystone/foreshortening by configuration; the mechanism itself is the [Film Plane Mechanism](film-plane-mechanism-report.md) |
 | [Film Clamp Mechanism](film-clamp-mechanism-report.md) | Muslin spring-clip system — 90 clips at 150mm spacing, parts list |
 | [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) | Quick-change pinhole disc holder — retaining ring, thumb screws, interchangeable discs/lens, drawings |
 | [Pinhole Report](pinhole-report.md) | Pinhole wall interface — the wall aperture and the adapter the front board bolts to |
@@ -487,7 +484,7 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [License](licensing.md) | GNU AGPLv3 — © 2026 Alvin Richards |
 | [Light Trap Selection](light-trap-selection.md) | Revolving light trap options, pricing, and custom fabrication specification |
 | [Engineering Diagrams](engineering-diagrams.md) | All TBS-001 construction drawings — assembly overview, fabrication, subsystems |
-| [Distortion Renders](distortion-renders.md) | Ray-traced projections for all film-plane and tilt-swing configurations |
+| [Film Plane Distortion](distortion-renders.md) | How tilt and swing change the image: projection geometry and ray-traced renders |
 | [Equipment Layout](equipment-layout-report.md) | Shadow-free end-zone layout — optical clearance proof, IBC Y-stacking, new rail positions |
 | [Component Dependency Map](component-dependency-map.md) | System component registry, diagram index, and change propagation guide |
 | [Component Dimension Audit](component-dimension-audit.md) | Purchased-part dimensional reconciliation — real product sizes vs as-drawn, with datasheet links |

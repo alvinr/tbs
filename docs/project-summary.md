@@ -96,7 +96,7 @@ Getting it there is deliberately unremarkable: a commercial hire truck, no CDL, 
 | [Light Trap Selection](light-trap-selection.md) | Revolving light trap options, pricing, and custom fabrication specification |
 | [Engineering Diagrams](engineering-diagrams.md) | All TBS-001 construction drawings — assembly overview, fabrication, subsystems |
 | [All Diagrams](all-diagrams.md) | Complete visual gallery of every engineering diagram on a single page |
-| [Distortion Renders](distortion-renders.md) | Ray-traced projections for the film-plane movement configurations |
+| [Film Plane Distortion](distortion-renders.md) | How tilt and swing change the image: projection geometry and ray-traced renders |
 | [Equipment Layout](equipment-layout-report.md) | Shadow-free end-zone layout — where each piece of equipment sits, and the optical clearance proof |
 
 ## See Also

@@ -3,15 +3,15 @@
 # © 2026 Alvin Richards
 """
 generate_film_plane_distortion.py
-Simulates pinhole projection onto a tilted film plane.
+Simulates pinhole projection onto the tilted or swung film plane.
 
-For each pixel on the tilted film plane, ray-traces back through the pinhole
-to find the corresponding scene point. The result shows what the tilted film
-records, presented as a flattened image.
+The plane is the fixed-size rigid rectangle (FP_W × FP_H) rotating about its center; the poses come from
+film_plane_poses.RENDERS, which derives them from tbs_constants and checks them against the rail travel.
+For each pixel on the plane this ray-traces back through the pinhole to the scene, so the render shows
+what the film records, laid flat.
 
-Outputs: film-plane-distortion-c0.png … film-plane-distortion-c5.png
+Outputs: film-plane-distortion-r0.png … film-plane-distortion-r5.png
          film-plane-distortion-summary.png
-         (Option A: flat tilt/swing only — the compound twist config is dropped.)
 """
 
 import numpy as np
@@ -19,17 +19,15 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import os
-from tbs_constants import FP_W, FP_H, FP_Y_MIN, DIAGRAMS_DIR
+from tbs_constants import FP_W, FP_H, DIAGRAMS_DIR
 from tbs_title_block import title_block
 from tbs_constants import DISTORTION_DPI
 from tbs_constants import PH_F  # noqa: E402
+from film_plane_poses import RENDERS, corners, pinhole_distance, render_edges  # noqa: E402
 
-# ── Container / camera constants (mm) ────────────────────────────────────────
-FILM_L = FP_W    # film plane width (mm) — from tbs_constants (4499mm rev 6)
-FILM_H = FP_H    # film plane height (container height)
-F_NOM  = PH_F    # focal length (pinhole → far wall)
-D_NEAR = FP_Y_MIN       # = 100mm — closest carriage position
-D_FAR  = F_NOM - D_NEAR # = 2262mm
+FILM_L = FP_W
+FILM_H = FP_H
+F_NOM  = PH_F
 
 # Cyanotype palette for renders
 PRU_INK   = np.array([0.031, 0.102, 0.196])
@@ -39,26 +37,6 @@ PRU_LIGHT = np.array([0.180, 0.510, 0.831])
 CYAN_MID  = np.array([0.271, 0.690, 0.910])
 CYAN_LITE = np.array([0.494, 0.831, 0.949])
 PAPER_W   = np.array([0.941, 0.980, 1.000])
-
-# Tilt configurations: (label, d_top, d_bot, description)
-# Option A: the plane is a FIXED-SIZE rigid rectangle, so every achievable config
-# is a FLAT tilt or swing — the old compound TWIST (a ruled surface) is impossible
-# and has been dropped. Max tilt capped at the 40° design envelope.
-CONFIGS = [
-    ("C0", "Flat  0°",           D_FAR,  D_FAR,
-     "Reference — no distortion. Film plane flush to far wall."),
-    ("C1", "Mild tilt  11.0°",   1800,   D_FAR,
-     "Subtle keystone. Top edge 462mm closer. Top of image gently compressed."),
-    ("C2", "Strong tilt  30°",   860,    D_FAR,
-     "Dramatic keystone. Top heavily compressed, bottom stretched."),
-    ("C3", "Max tilt  40°",      258,    D_FAR,
-     "Extreme (Option A design max). Top edge ~2000mm closer than bottom."),
-    ("C4", "Reverse max  40°",   D_FAR,  258,
-     "Inverted max tilt. Bottom rushes forward. Ground-rush effect."),
-    ("C5", "Both near  0°",      D_NEAR, D_NEAR,
-     "Flat plane 2162mm closer than nominal. Uniform magnification boost ~2.3×."),
-]
-
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # Scene generators — return RGB arrays (H, W, 3) for scene points (P_X, P_Y)
@@ -188,35 +166,28 @@ def landscape_scene(P_X, P_Y):
 # Core projection engine
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def project_onto_tilted_plane(d_top, d_bot, scene_func, D,
-                               out_w=900, out_h=600,
-                               swing_deg=0.0):
+def project_onto_tilted_plane(center, tilt_deg, swing_deg, scene_func, D,
+                               out_w=900, out_h=600):
     """
-    Backward ray-trace: for each pixel on the tilted film plane,
-    compute the scene point seen through the pinhole.
+    Backward ray-trace: for each pixel on the rigid film plane, compute the scene point seen through
+    the pinhole.
 
-    d_top, d_bot: depth of top/bottom film edge from pinhole (mm)
-    D: subject distance (mm)
-    swing_deg: additional swing rotation about vertical axis (degrees)
-    out_w, out_h: output image dimensions
+    center: plane-center depth from the pinhole wall (mm); tilt_deg / swing_deg: rigid rotation about
+    the plane center (positive tilt brings the top closer, positive swing the left); D: subject distance.
+    The plane keeps its size: rotating it shortens its extent across the axis by cos(angle).
     """
-    # Film plane parameterisation
-    # u: 0→1 = left→right (X: -FILM_L/2 → +FILM_L/2)
-    # v: 0→1 = bottom→top
-    u = np.linspace(0, 1, out_w)[np.newaxis, :]   # (1, W)
+    corners(center, tilt_deg, swing_deg)      # raises if the pose is outside the rail travel
+    u = np.linspace(0, 1, out_w)[np.newaxis, :]   # (1, W) — 0=left
     v = np.linspace(0, 1, out_h)[:, np.newaxis]   # (H, 1) — 0=bottom
     v_img = v[::-1, :]                             # flip: row 0 = top of image
 
-    F_X = (u - 0.5) * FILM_L              # (1, W)
-    F_Y = (v_img - 0.5) * FILM_H          # (H, 1)
-    # Depth of each film point (tilt: varies linearly with v from bot to top)
-    F_Z = d_bot + (d_top - d_bot) * v_img  # (H, 1)
-
-    # Apply swing rotation about vertical (Y) axis if requested
-    if abs(swing_deg) > 0.001:
-        s = np.sin(np.radians(swing_deg))
-        swing_offset = F_X * s       # (1, W) — left edge comes closer, right goes back
-        F_Z = F_Z + swing_offset     # broadcasts to (H, W)
+    s_in = (u - 0.5) * FILM_L                  # in-plane coordinates on the rigid plane
+    t_in = (v_img - 0.5) * FILM_H
+    ct, st = np.cos(np.radians(tilt_deg)), np.sin(np.radians(tilt_deg))
+    cs, ss = np.cos(np.radians(swing_deg)), np.sin(np.radians(swing_deg))
+    F_X = s_in * cs
+    F_Y = t_in * ct
+    F_Z = pinhole_distance(center) - t_in * st + s_in * ss
 
     # Broadcast all grids to full (out_h, out_w) before projection
     F_X = np.broadcast_to(F_X, (out_h, out_w)).copy()
@@ -243,20 +214,14 @@ def project_onto_tilted_plane(d_top, d_bot, scene_func, D,
     return np.clip(img, 0, 1)
 
 
-def annotate_render(ax, label, name, d_top, d_bot, desc, D, swing=0):
+def annotate_render(ax, label, name, center, tilt, swing, desc, D):
     """Add annotation overlay to a rendered image axis."""
-    ang = np.degrees(np.arctan2(abs(d_top - d_bot), FILM_H - 120))
-    fp_len = int(np.sqrt((d_top-d_bot)**2 + (FILM_H-120)**2))
-    area_chg = round((fp_len / (FILM_H-120) - 1) * 100)
-
     ax.text(0.01, 0.99, f"{label}  ·  {name}",
             transform=ax.transAxes, color=PAPER_W, fontsize=9,
             va="top", fontfamily="monospace", fontweight="bold",
             bbox=dict(fc=PRU_INK*0.8, ec="none", alpha=0.8, pad=3))
 
-    swing_str = f"  +swing {swing:.0f}°" if abs(swing) > 0.1 else ""
-    spec = (f"top={d_top}mm  bot={d_bot}mm  θ={ang:.1f}°{swing_str}"
-            f"  D={D//1000}m  area+{area_chg}%")
+    spec = f"tilt {tilt:g}°  swing {swing:g}°  ·  {render_edges(center, tilt, swing)}  ·  D={D//1000}m"
     ax.text(0.01, 0.01, spec,
             transform=ax.transAxes, color=CYAN_LITE, fontsize=7.5,
             va="bottom", fontfamily="monospace",
@@ -274,8 +239,7 @@ def annotate_render(ax, label, name, d_top, d_bot, desc, D, swing=0):
 # Render each configuration
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def render_config(cfg_id, label, name, d_top, d_bot, desc,
-                  D_scene=8000, swing=0.0):
+def render_config(label, name, center, tilt, swing, desc, D_scene=8000):
     """Render a single config — two scenes side by side."""
     fig, axes = plt.subplots(1, 2, figsize=(16, 5))
     fig.patch.set_facecolor("white")
@@ -286,13 +250,11 @@ def render_config(cfg_id, label, name, d_top, d_bot, desc,
     ]
 
     for ax, (sfunc, scene_name) in zip(axes, scenes):
-        swing_angle = swing if sfunc == landscape_scene else 0.0
-        img = project_onto_tilted_plane(d_top, d_bot, sfunc, D_scene,
-                                        out_w=840, out_h=560,
-                                        swing_deg=swing_angle)
+        img = project_onto_tilted_plane(center, tilt, swing, sfunc, D_scene,
+                                        out_w=840, out_h=560)
         ax.imshow(img, origin="upper", aspect="auto",
                   extent=[-FILM_L/2, FILM_L/2, -FILM_H/2, FILM_H/2])
-        annotate_render(ax, label, name, d_top, d_bot, desc, D_scene, swing_angle)
+        annotate_render(ax, label, name, center, tilt, swing, desc, D_scene)
         ax.set_title(scene_name, color="#222222", fontsize=8,
                      fontfamily="monospace", pad=4)
 
@@ -312,24 +274,22 @@ def render_config(cfg_id, label, name, d_top, d_bot, desc,
 
 
 def render_summary():
-    """3×3 grid comparing all configs on the checker scene."""
-    n = len(CONFIGS)
-    ncols = 4
+    """Grid comparing every render pose on the checker scene."""
+    n = len(RENDERS)
+    ncols = 3
     nrows = 2
-    fig, axes = plt.subplots(nrows, ncols, figsize=(20, 10))
+    fig, axes = plt.subplots(nrows, ncols, figsize=(16, 8))
     fig.patch.set_facecolor("white")
 
-    for i, (label, name, d_top, d_bot, desc) in enumerate(CONFIGS):
+    for i, (label, name, center, tilt, swing, desc) in enumerate(RENDERS):
         row, col = divmod(i, ncols)
         ax = axes[row][col]
-        # Option A: every config is a single-axis flat tilt (no compound twist).
-        img = project_onto_tilted_plane(d_top, d_bot, checker_scene, 8000,
-                                        out_w=560, out_h=373,
-                                        swing_deg=0.0)
+        img = project_onto_tilted_plane(center, tilt, swing, checker_scene, 8000,
+                                        out_w=560, out_h=373)
         ax.imshow(img, origin="upper", aspect="auto")
         ax.set_title(f"{label} · {name}", color="#111111",
                      fontsize=8.5, fontfamily="monospace", pad=3)
-        ax.text(0.01, 0.03, f"T={d_top} B={d_bot}",
+        ax.text(0.01, 0.03, f"tilt {tilt:g}°  swing {swing:g}°",
                 transform=ax.transAxes, color=PAPER_W * 0.8,
                 fontsize=7, fontfamily="monospace",
                 bbox=dict(fc=PRU_INK*0.8, ec="none", pad=2))
@@ -358,9 +318,7 @@ def render_summary():
 # ── Main ──────────────────────────────────────────────────────────────────────
 if __name__ == "__main__":
     print("Rendering film plane distortion configurations...")
-    for label, name, d_top, d_bot, desc in CONFIGS:
-        swing = 15.0 if "Compound" in name else 0.0
-        render_config(label.lower(), label, name, d_top, d_bot, desc,
-                      D_scene=8000, swing=swing)
+    for label, name, center, tilt, swing, desc in RENDERS:
+        render_config(label, name, center, tilt, swing, desc, D_scene=8000)
     render_summary()
     print("Done.")

@@ -1,43 +1,97 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- © 2026 Alvin Richards -->
-# Distortion Renders — Film Plane
+# Film Plane Distortion
 
-This page collects the ray-traced distortion renders for TBS-001. All perspective and keystone
-control comes from one movement system: the film plane (rear standard). The front board is a fixed
-[quick-change pinhole disc holder](pinhole-disc-holder-report.md) — a pinhole is a point aperture, so
-tilting the board that holds it does not steer or distort the image. Every render below is produced
-by film-plane movement alone.
+## 1. Purpose
 
-Source report: [Film Plane Mechanism](film-plane-mechanism-report.md).
+How tilting or swinging the film plane changes the image, with ray-traced renders of each pose. All
+perspective and keystone control comes from the film plane (rear standard). The front board is a fixed
+[pinhole disc holder](pinhole-disc-holder-report.md): a pinhole is a point aperture, so tilting the board
+that holds it would not steer the image.
+
+The mechanism, its movement envelope (±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt, ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing) and the corner depths
+of each pose are in the [Film Plane Mechanism report §5](film-plane-mechanism-report.md). The container
+geometry is in the [Container report](container-report.md).
 
 ---
 
-## 1. Film Plane Distortion Renders
+## 2. Projection Geometry
 
-Four-corner independent actuation of the film plane. Each corner moves ±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt
-and ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing independently, producing Scheimpflug-equivalent projections at pinhole
-focal lengths. Six configurations are shown.
+Every scene point projects through the pinhole onto the film. With the film flat at distance f from the
+pinhole, a scene point at height Y and lateral offset X, at subject distance D, lands at:
 
-**Summary grid — Film Plane**
-![Film Plane Distortion — Summary Grid](assets/film-plane-distortion-summary.png)
+```
+film_x = −X · f / D        film_y = −Y · f / D
+```
 
-Individual configurations:
+The image is inverted and mirror-reversed.
 
-The plane is a fixed-size rigid rectangle, so every configuration is a **flat** tilt or swing — a compound *twist* is not producible.
+The plane is a fixed-size rigid rectangle, <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm, that rotates about its center. Take
+in-plane coordinates s (across the width) and t (up the height), both measured from the plane center, and
+a center at distance z₀ from the pinhole. A tilt θ and a swing φ place each film point at:
+
+```
+depth   z(s, t) = z₀ − t · sin θ + s · sin φ
+height  y(t)    = t · cos θ
+offset  x(s)    = s · cos φ
+```
+
+The point records the scene direction (x/z, y/z). Two effects follow:
+
+- **The local focal length varies across the film.** Where the film is nearer the pinhole (small z), the
+  same scene angle lands on less film, so the image is compressed there; where it is farther, the image is
+  stretched. A tilt varies z from top to bottom, which produces keystone; a swing varies it from left to
+  right.
+- **The plane foreshortens.** Rotating it shortens its extent across the optical axis by cos θ (or cos φ),
+  but its size never changes; the corner cross-slides take up the difference.
+
+A compound *twist* (corners at four independent depths, a ruled surface) is not possible with a rigid
+plane, so every pose is a flat tilt or swing, or a limited flat combination of the two.
+
+---
+
+## 3. Renders
+
+Each render traces the film back through the pinhole to two scenes at D = 8 m: a checker grid (600mm
+cells, rings at 1 m intervals) and a cityscape with a 1,800mm figure at the center. Renders are shown as
+the film records them, inverted. Tilt poses turn about the mid-rail center; the two flat poses sit at
+the far and near ends of the rail travel.
 
 <!-- brochure:skip -->
-| Config | Tilt | Effect | Render |
-|---|---|------|------------|
-| C0 | 0° | Reference — no distortion | ![C0](assets/film-plane-distortion-c0.png) |
-| C1 | 11° | Subtle keystone | ![C1](assets/film-plane-distortion-c1.png) |
-| C2 | 30° | Strong keystone | ![C2](assets/film-plane-distortion-c2.png) |
-| C3 | 40° | Max tilt (design max) — radical perspective break | ![C3](assets/film-plane-distortion-c3.png) |
-| C4 | −40° | Inverted max tilt — bottom rushes forward, ground-rush effect | ![C4](assets/film-plane-distortion-c4.png) |
-| C5 | 0° (near) | Flat plane 2,162mm closer — uniform magnification boost ~2.3× | ![C5](assets/film-plane-distortion-c5.png) |
+<!-- BEGIN filmpose:render-table -->
+| Render | Pose | Tilt | Swing | Film edges | Image |
+|---|---|---|---|---|---|
+| R0 | Flat — far wall | 0° | 0° | whole plane 2,238mm from the pinhole | ![R0](assets/film-plane-distortion-r0.png) |
+| R1 | Mild tilt | 11° | 0° | top edge 957mm, bottom edge 1,356mm from the pinhole | ![R1](assets/film-plane-distortion-r1.png) |
+| R2 | Strong tilt | 31.5° | 0° | top edge 609mm, bottom edge 1,704mm from the pinhole | ![R2](assets/film-plane-distortion-r2.png) |
+| R3 | Max tilt | 40° | 0° | top edge 484mm, bottom edge 1,829mm from the pinhole | ![R3](assets/film-plane-distortion-r3.png) |
+| R4 | Max swing | 0° | 28° | left edge 126mm, right edge 2,187mm from the pinhole | ![R4](assets/film-plane-distortion-r4.png) |
+| R5 | Flat — near | 0° | 0° | whole plane 76mm from the pinhole | ![R5](assets/film-plane-distortion-r5.png) |
+<!-- END filmpose:render-table -->
 <!-- brochure:endskip -->
 
-## See Also
+**Summary — the checker grid in every pose:**
 
-- [Optics Report](pinhole-optics-report.md) — the pinhole optics behind these projections
-- [Film Plane Distortion Analysis](film-plane-mechanism-analysis.md) — the movement geometry that produces them
-- [Film Plane Mechanism](film-plane-mechanism-report.md) — the tilt/swing hardware
+![Film Plane Distortion — Summary Grid](assets/film-plane-distortion-summary.png)
+
+**Reading the renders:**
+
+- **R0, flat at the far wall:** the reference. Verticals stay vertical and the grid is regular.
+- **R1–R3, tilt:** the top of the film comes toward the pinhole, so the top of the image compresses and the
+  bottom stretches. At the maximum tilt the grid's rows converge strongly toward the top.
+- **R4, swing:** the same effect across the width. The near edge compresses and the far edge stretches.
+- **R5, flat near the pinhole:** the whole plane is close to the pinhole, so the field of view becomes very
+  wide and the scene shrinks to fine texture.
+
+The renders and the pose table come from one set of poses (`src/generators/film_plane_poses.py`),
+derived from the film-plane constants and checked against the rail travel. A commit is blocked if this
+page's table is stale.
+
+---
+
+## 4. Source References
+
+1. [Film Plane Mechanism](film-plane-mechanism-report.md) — the rigid plane, its movement envelope and the pose table.
+2. [Pinhole Optics](pinhole-optics-report.md) — the pinhole, focal length and f-number behind these projections.
+3. [Container report](container-report.md) — the container geometry.
+4. [Pinhole Disc Holder](pinhole-disc-holder-report.md) — the fixed front board.

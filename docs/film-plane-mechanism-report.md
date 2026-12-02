@@ -66,7 +66,7 @@ Because the plane is a **fixed-size rigid rectangle**, its physical height stays
 
 ## 4. Mechanism Design
 
-> **Note:** The drawings and distortion renders show **axis tilt/swing** — the rigid plane rotates about its center and **foreshortens** (it never grows), illustrated about the mid-rail position (the film back-focuses anywhere along the rail; flat-at-far-wall is the max-focal-length extreme). The interactive 3D model `models/film-plane-mechanism.skp` also reflects this.
+> **Note:** The drawings and the [distortion renders](distortion-renders.md) show **axis tilt/swing**: the rigid plane rotates about its center and **foreshortens** (it never grows), illustrated about the mid-rail position (the film back-focuses anywhere along the rail; flat at the far wall is the longest focal length). The renders and the §5 pose table are generated from the same poses. The interactive 3D model `models/film-plane-mechanism.skp` also reflects this.
 
 ### 4.1 Four-Corner Frame
 
@@ -172,17 +172,19 @@ The color assembly/mechanism views come first; the monochrome single-part dimens
 
 The plane stays flat at all times, so it is always a single tilt **or** swing (or a limited combination). Corner depths below are about the **mid-rail center (1,181mm)** — add the focus offset to reposition the whole plane. Film height is **constant**.
 
+<!-- BEGIN filmpose:pose-table -->
 | Config | Name | TL | TR | BL | BR | Tilt | Swing | Film Height |
 |--------|------|----|----|----|----|------|-------|-------------|
 | C0 | Flat | 1181 | 1181 | 1181 | 1181 | 0° | 0° | 2,094mm |
-| C1 | Mild tilt | 981 | 981 | 1381 | 1381 | 11.0° | 0° | 2,094mm |
+| C1 | Mild tilt | 981 | 981 | 1381 | 1381 | 11° | 0° | 2,094mm |
 | C2 | Strong tilt | 634 | 634 | 1728 | 1728 | 31.5° | 0° | 2,094mm |
-| C3 | Max tilt | 508 | 508 | 1854 | 1854 | 40.0° | 0° | 2,094mm |
+| C3 | Max tilt | 508 | 508 | 1854 | 1854 | 40° | 0° | 2,094mm |
 | C4 | Mild swing | 929 | 1433 | 929 | 1433 | 0° | 6.6° | 2,094mm |
-| C5 | Strong swing | 430 | 1932 | 430 | 1932 | 0° | 20.0° | 2,094mm |
-| C6 | Max swing | 151 | 2211 | 151 | 2211 | 0° | 28.0° | 2,094mm |
+| C5 | Strong swing | 430 | 1932 | 430 | 1932 | 0° | 20° | 2,094mm |
+| C6 | Max swing | 151 | 2211 | 151 | 2211 | 0° | 28° | 2,094mm |
 
-*Depths measured from the pinhole wall about the mid-rail center. Each corner sits at 1,181 ∓ (FP_H/2)·sin(tilt) for tilt, or 1,181 ∓ (FP_W/2)·sin(swing) for swing (FP_H = 2,094, FP_W = 4,389) — a rigid rotation about the plane center. Rail positions: left X=260mm, right X=4,649mm.*
+*Depths in mm from the pinhole wall, about the mid-rail center (1,181mm). Each corner sits at 1,181 ∓ (FP_H/2)·sin(tilt) for tilt, or 1,181 ∓ (FP_W/2)·sin(swing) for swing (FP_H = 2,094, FP_W = 4,389): a rigid rotation about the plane center. Rail positions: left X=260mm, right X=4,649mm.*
+<!-- END filmpose:pose-table -->
 
 **Combined tilt+swing is limited** — the corners must all stay on the rails, so the full single-axis maxima cannot be used together.
 
@@ -190,11 +192,11 @@ The plane stays flat at all times, so it is always a single tilt **or** swing (o
 
 ## 6. Optical Distortion Summary
 
-The six achievable flat configurations (C0–C5) on a checker grid (D = 8,000mm). Because Option A's plane is always flat, each render is a pure tilt or swing; the flat plane produces no compound *twist* (the C0–C5 labels here index the render set only — independent of the §5 mechanism configuration numbers):
+The rigid plane on a checker grid at D = 8 m, in six poses (R0–R5): flat at the far wall, three tilts, the maximum swing, and flat near the pinhole. Each pose is a flat tilt or swing; a rigid plane cannot twist.
 
 ![Distortion summary](assets/film-plane-distortion-summary.png)
 
-A detailed analysis of the optical distortions can be found [here](distortion-renders.md#1-film-plane-distortion-renders).
+The projection geometry and every render are in [Film Plane Distortion](distortion-renders.md).
 
 ---
 

@@ -104,8 +104,7 @@ nav:
     - "Wash-Water Classification": wash-water-classification.md
     - "Chemistry & Toxicology": chemistry-toxicology-report.md
     - "Alternative Process": alternative-process.md
-    - "Distortion Renders": distortion-renders.md
-    - "Film Plane Distortion Analysis": film-plane-mechanism-analysis.md
+    - "Film Plane Distortion": distortion-renders.md
     - "Light Trap Selection": light-trap-selection.md
     - "Cost Analysis": cost-analysis-report.md
     - "Tray Material Research (decision record)": tray-research.md

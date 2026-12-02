@@ -70,6 +70,13 @@ def gate_editorial() -> tuple[bool, list[str]]:
     return r.returncode == 0, [(r.stdout + r.stderr).strip()]
 
 
+# ── GATE: film-plane pose tables are generated from the constants (film_plane_poses.py) ──
+def gate_film_poses() -> tuple[bool, list[str]]:
+    r = subprocess.run([sys.executable, os.path.join(HERE, "film_plane_poses.py")],
+                       capture_output=True, text=True)
+    return r.returncode == 0, [(r.stdout + r.stderr).strip()]
+
+
 # ── GATE: Alternative Process procedure is generated from the Operating Manual + its change file ──
 def gate_alt_procedure() -> tuple[bool, list[str]]:
     r = subprocess.run([sys.executable, os.path.join(HERE, "alt_procedure.py")],
@@ -1290,6 +1297,7 @@ GATES = [
     ("water pipes supported + connected (no floating clip, no collapsed elbow)", gate_pipe_supports),
     ("license headers on every .py/.rb/.md", gate_license_headers),
     ("Alternative Process procedure (generated from the Operating Manual + change file)", gate_alt_procedure),
+    ("film-plane pose tables (generated from the constants)", gate_film_poses),
     ("costing reconciliation", gate_costing),
     ("costing doc-blocks (generated == doc)", gate_blocks),
     ("fact placeholders (generated == doc)", gate_fact_blocks),

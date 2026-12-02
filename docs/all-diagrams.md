@@ -348,17 +348,17 @@
 
 ## 19. Film Plane Distortion Renders
 
-![Film Plane Distortion — Configuration 0](assets/film-plane-distortion-c0.png)
+![Film Plane Distortion — R0 Flat at the far wall](assets/film-plane-distortion-r0.png)
 
-![Film Plane Distortion — Configuration 1](assets/film-plane-distortion-c1.png)
+![Film Plane Distortion — R1 Mild tilt](assets/film-plane-distortion-r1.png)
 
-![Film Plane Distortion — Configuration 2](assets/film-plane-distortion-c2.png)
+![Film Plane Distortion — R2 Strong tilt](assets/film-plane-distortion-r2.png)
 
-![Film Plane Distortion — Configuration 3](assets/film-plane-distortion-c3.png)
+![Film Plane Distortion — R3 Max tilt](assets/film-plane-distortion-r3.png)
 
-![Film Plane Distortion — Configuration 4](assets/film-plane-distortion-c4.png)
+![Film Plane Distortion — R4 Max swing](assets/film-plane-distortion-r4.png)
 
-![Film Plane Distortion — Configuration 5](assets/film-plane-distortion-c5.png)
+![Film Plane Distortion — R5 Flat at the near wall](assets/film-plane-distortion-r5.png)
 
 ![Film Plane Distortion — Summary Grid](assets/film-plane-distortion-summary.png)
 

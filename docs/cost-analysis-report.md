@@ -86,8 +86,7 @@ follow any price change. The tray saving is an estimate band for an option that 
 
 Cost and weight do not always move together:
 
-- **Walkway grating.** The walkway uses molded GRP grating, <!-- BEGIN costing:ca-grp-low -->$835<!-- END costing:ca-grp-low -->–<!-- BEGIN costing:ca-grp-high -->$1,060<!-- END costing:ca-grp-high -->
-  (American Grating list price, with the firm McNichols quote as the fallback). It is chosen for its low
+- **Walkway grating.** The walkway uses molded GRP grating, <!-- BEGIN costing:ca-grp-low -->$835<!-- END costing:ca-grp-low -->–<!-- BEGIN costing:ca-grp-high -->$1,060<!-- END costing:ca-grp-high -->. It is chosen for its low
   weight and its immunity to corrosion in the chemistry zone ([Walkway Report](walkway-report.md)).
 - **Processing tray.** Poly would cut both cost and weight, but over the 4.5 m span it needs a support
   frame that erodes the saving, plus poly-weld fabrication. 304 SS is self-supporting and durable, so it

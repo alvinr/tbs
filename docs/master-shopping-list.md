@@ -23,9 +23,9 @@ All prices USD.
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $268 | $280 |
 | 8. Cooling & ventilation | $972 | $1,122 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
-| 10. Printmaking tools & consumables | $407 | $428 |
+| 10. Printmaking tools & consumables | $423 | $428 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$29,179** | **~$37,527** |
+| **TOTAL (base build + 50-print run)** | **~$29,195** | **~$37,527** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -514,13 +514,13 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [pH calibration solution set](https://www.amazon.com/dp/B09DCP4HNH) (B09DCP4HNH) | 1 set | Amazon | water | $8 |
 | pH test strips | 1 pack | Amazon | print-tools | $10 |
 | Red LED safelight headlamp | 2 ea | Amazon | print-tools | $30 |
-| [Reflection gray scale, Kodak/Tiffen Q-13](https://www.kodak.com/en/motion/page/color-separation-guides-and-gray-scales) (Q-13) | 1 ea | Adorama | print-tools | $42–$58 |
+| [Reflection gray scale, Kodak/Tiffen Q-13](https://www.bhphotovideo.com/c/product/26662-REG/Kodak_1527654_Color_Separation_Guide_and.html) (041771527655) | 1 ea | B&H | print-tools | $58 |
 | Spirit level, 24in | 1 ea | Local fab | print-tools | $15 |
 | Spray bottle, 1 liter | 2 ea | Amazon | print-tools | $15 |
 | [Step tablet, 21-step transmission (Stouffer T2115)](http://www.stouffer.net/TransPage.htm) (T2115) | 1 ea | Bostick & Sullivan | print-tools | $16–$20 |
 | Sunscreen SPF 50+, pump bottle | 2 ea | Amazon | safety | $20 |
 | UV-blocking safety glasses | 2 pair | Amazon | print-tools | $20 |
-| **tools-safety subtotal** | | | | **$825–$846** |
+| **tools-safety subtotal** | | | | **$842–$846** |
 
 ### water-equipment
 
@@ -577,7 +577,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Pac-Nor Anodizing | 1 | adhesives-finishes | $40–$80 |
 | TAP Plastics | 1 | plastics-sheet | $30–$70 |
 | Fibergrate | 1 | adhesives-finishes | $40–$60 |
-| Adorama | 1 | tools-safety | $42–$58 |
+| B&H | 1 | tools-safety | $58 |
 | AutomationDirect | 1 | electrical-distribution | $52 |
 | McNichols | 1 | fasteners-hardware | $30–$50 |
 | DripDepot | 3 | fasteners-hardware, plumbing-fittings | $37 |

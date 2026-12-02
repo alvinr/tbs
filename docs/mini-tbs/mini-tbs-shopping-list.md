@@ -4,7 +4,7 @@
 
 Complete itemized list for building the Mini-TBS classroom camera (two-box design) and making **20 cyanotype prints** on watercolor paper. All quantities include 25% overage for waste and practice.
 
-**Target budget:** $108–$175 (see summary at bottom).
+**Target budget:** $124–$177 (see the summary at the bottom).
 
 ---
 
@@ -30,20 +30,20 @@ Complete itemized list for building the Mini-TBS classroom camera (two-box desig
 | 400-grit sandpaper, 1 sheet | 1 | Home Depot | $1.28 | Auto parts store | $1.50 | For prepping aluminum surface |
 | 600-grit sandpaper, 1 sheet | 1 | Home Depot | $1.28 | Auto parts store | $1.50 | For deburring the drilled pinhole |
 
-**Subtotal: $8–$15**
+**Subtotal: $13–$15**
 
 ---
 
 ## 3. Chemistry
 
-The **Ware New Cyanotype formula** — identical to the TBS-001 specification. See [Chemistry Shopping List](../chemistry-shopping-list.md) for full formula details and the [Pinhole Optics Report](../pinhole-optics-report.md) for spectral and exposure properties.
+The sensitizer is TBS-001's default Standard (½-Ware) strength ([Mini-TBS §10](mini-tbs-poc.md)). See [Chemistry Shopping List](../chemistry-shopping-list.md) for full formula details and the [Pinhole Optics Report](../pinhole-optics-report.md) for spectral and exposure properties.
 
 ### Quantities Needed (20 prints + 25% overage)
 
 | Chemical | Amount needed | Min order size | Notes |
 |----------|--------------|---------------|-------|
-| Ferric ammonium oxalate (Part A) | 30 g | 100 g | Covers many more prints (see the minimum-order table) |
-| Potassium ferricyanide (Part B) | 8 g | 100 g | Covers many more prints (see the minimum-order table) |
+| Ferric ammonium oxalate (Part A) | 30 g (one 100 ml stock, ~50 prints) | 100 g | Covers many more prints (see the minimum-order table) |
+| Potassium ferricyanide (Part B) | 10 g (one 100 ml stock, ~50 prints) | 100 g | Covers many more prints (see the minimum-order table) |
 
 ### Suppliers and Pricing
 
@@ -84,11 +84,10 @@ The **Ware New Cyanotype formula** — identical to the TBS-001 specification. S
 | Foam brushes, 2" (10-pack) | 1 pack | Home Depot | $4.97 | Dollar Tree (3-pack) | $1.25 | Disposable. One per session. |
 | Plastic mixing cups, 8 oz (10-pack) | 1 pack | Dollar Tree | $1.25 | Amazon | $3.99 | For mixing sensitizer |
 | Push pins / map pins (100-pack) | 1 pack | Dollar Tree | $1.25 | Amazon | $2.49 | Mount the paper to the panel (reusable) |
-| Binder clips, 1" (24-pack) | 1 pack | Office Depot | $2.49 | Dollar Tree | $1.25 | Hold the panel upright in the window |
 | Nitrile gloves (box of 50) | 1 box | Home Depot | $7.98 | Amazon | $6.99 | Wear during coating and mixing |
 | Digital kitchen scale (0.1 g) | 1 | Amazon | $9.99 | Walmart | $8.98 | For weighing chemicals. Most kitchens already have one. |
 
-**Subtotal: $9–$16** (less if you already own a kitchen scale and gloves)
+**Subtotal: $20–$28** (about $4–$11 if you already own a kitchen scale and gloves)
 
 ---
 
@@ -131,13 +130,13 @@ One developing tray for the wash baths (development, §13). Coating happens on t
 | Category | Low | High |
 |----------|-----|------|
 | Boxes + construction (×2) | $10 | $17 |
-| Pinhole materials | $8 | $15 |
+| Pinhole materials | $13 | $15 |
 | Chemistry | $25 | $35 |
 | Substrate (watercolor paper) | $45 | $65 |
-| Tools + consumables | $9 | $16 |
+| Tools + consumables | $20 | $28 |
 | Wash tray (Paterson 12×16", ×1) | $11 | $11 |
 | Arm sleeves | $0 | $6 |
-| **Total** | **$108** | **$165** |
+| **Total** | **$124** | **$177** |
 
 ### What the Minimum Order Gets You
 
@@ -145,8 +144,8 @@ The chemistry suppliers sell minimum quantities far larger than one camera build
 
 | Chemical | Min order | This build | Remaining | Additional prints |
 |----------|-----------|-----------|---------------|-------------------|
-| Ferric ammonium oxalate, 100 g | 100 g | 30 g | 70 g | ~45 more |
-| Potassium ferricyanide, 100 g | 100 g | 8 g | 92 g | ~230 more |
+| Ferric ammonium oxalate, 100 g | 100 g | 30 g | 70 g | ~115 more |
+| Potassium ferricyanide, 100 g | 100 g | 10 g | 90 g | ~450 more |
 | Paper (10×14" blocks, ×2) | 40 sheets | 25 sheets | 15 sheets | ~15 more |
 
 The leftover chemistry is enough for extended testing, workshops, or demonstrations.

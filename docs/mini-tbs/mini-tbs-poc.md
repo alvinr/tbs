@@ -36,7 +36,7 @@ Pinhole photography is a rare lesson that is genuinely cross-curricular and ends
 - **Math** — the pinhole-diameter formula and the exposure-scaling law are short, honest calculations with a visible result.
 - **Art and history** — composition and framing, and a 180-year-old process (the original "blueprint") that predates film.
 
-The barrier to entry is low: about **$110–175 for a class set** of ~20 prints, no darkroom, and — handled as described in §10 — a chemistry set that is safe for a supervised classroom. And it scales with the students: a teacher can build the camera and run it as a demonstration for young children, or hand the full design to a college class to build, calibrate, and characterize themselves.
+The barrier to entry is low: about **$125–175 for a class set** of ~20 prints, no darkroom, and — handled as described in §10 — a chemistry set that is safe for a supervised classroom. And it scales with the students: a teacher can build the camera and run it as a demonstration for young children, or hand the full design to a college class to build, calibrate, and characterize themselves.
 
 **At a glance — what it takes to run in a class:**
 
@@ -45,7 +45,7 @@ The barrier to entry is low: about **$110–175 for a class set** of ~20 prints,
 | Build (one-time) | ~1–2 hours; the camera is reusable for years |
 | Per-print session | ~30 min hands-on + 10–40 min unattended exposure + ~15 min wash |
 | Group size | 2–4 students per camera; a class set is 1–2 cameras run in rotation |
-| Cost | ~$110–175 for the build and first ~20 prints (≈$6–10 per print in consumables thereafter) |
+| Cost | ~$125–175 for the build and first ~20 prints (≈$3 per print in paper and chemistry thereafter; [Shopping List](mini-tbs-shopping-list.md)) |
 | Space | A normal classroom, a sunny outdoor spot, and a sink |
 | Consumed per print | Watercolor paper and a few ml of sensitizer — the camera and tray are not |
 
@@ -77,7 +77,7 @@ Where it sits in the larger picture:
 
 - It is **lensless (pinhole)** photography making a **camera image** — a real scene projected through a hole — not a photogram or a contact print.
 - It belongs to a **family of alternative processes** (Van Dyke brown, salt print, palladium) that share the same coat–expose–wash workflow. Cyanotype is the entry point; a class that masters it can move to the others on the same paper.
-- It is the **same process as TBS-001**, at container scale — students can point to the 20-foot version and say "same physics, just 5× the focal length and roughly 25× the exposure."
+- It is the **same process as TBS-001**, at container scale — students can point to the 20-foot version and say "same physics, just 5× the focal length" — and, at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> against this camera's f/576, about 3× the exposure.
 
 **Teaching extensions** once the basic print works: change the subject or the exposure (bracketing); enlarge or shrink the pinhole to trade sharpness for speed; tone the finished blue print brown with tea or tannin; or graduate to a second alternative process on the same equipment.
 
@@ -160,13 +160,13 @@ where *f* is focal length in mm and *λ* = 0.00055mm (550 nm green light).
 | f-number | f/576 | f / d |
 | Film plane | 406 × 457mm | Box face |
 | Usable image area | 254 × 356mm | Paper size (centered on the film plane) |
-| Angle of view (diag.) | ~53° | 2 × arctan(half-diag / f) |
+| Angle of view (diag., print) | ~51° | 2 × arctan(half-diag / f) |
 
-**Pinhole undersizing note:** The 1/32" drill bit produces a hole 16% smaller than the Rayleigh optimal. This means slightly less light throughput (longer exposure by ~10%) but slightly sharper image — the geometric blur circle is smaller while the diffraction blur increases only marginally. At this scale, the trade is favorable. (Renner, E., *Pinhole Photography*, 4th ed., Focal Press, 2009, Ch. 2.)
+**Pinhole undersizing note:** the 1/32" bit makes a hole about 17% smaller than the Rayleigh optimum. It passes about 30% less light (area scales with d²), so the exposure is about 44% longer than an optimal hole would need, and the image is slightly softer, because diffraction grows as the hole shrinks. The bit is used because it is the closest standard size; the difference is small at contact-print viewing distance ([Renner, *Pinhole Photography*](https://openlibrary.org/search?q=Renner+Pinhole+Photography), Ch. 2).
 
 ### Resolution
 
-Using the Rayleigh resolution criterion (see [Pinhole Optics Report](../pinhole-optics-report.md) §7):
+Using the Rayleigh resolution criterion (see [Pinhole Optics Report §9.1](../pinhole-optics-report.md)):
 
 $$\text{Resolution} = \frac{d}{2 \times 1.22 \times \lambda \times f}$$
 
@@ -194,9 +194,9 @@ This is the exposure-scaling calculation students can do on paper. Say a class d
 
 ### Reciprocity — No Correction Needed
 
-Cyanotype is an iron-based process and does **not** exhibit classical Schwarzschild reciprocity failure, so its response stays linear even over these multi-minute exposures — the estimate holds without a long-exposure fudge factor. (See [Pinhole Optics Report](../pinhole-optics-report.md) §6.)
+Cyanotype is an iron-based process and does **not** exhibit classical Schwarzschild reciprocity failure, so its response stays linear even over these multi-minute exposures — the estimate holds without a long-exposure fudge factor. (See [Pinhole Optics Report §8](../pinhole-optics-report.md).)
 
-This is a real advantage of cyanotype for pinhole work: a silver gelatin paper at f/576 would need a Schwarzschild correction (p ≈ 0.85), roughly doubling the exposure.
+This is a real advantage of cyanotype for pinhole work: a silver-gelatin paper at f/576 would need a Schwarzschild correction for the long exposure ([Pinhole Optics Report §8.2](../pinhole-optics-report.md)).
 
 ### Adjust for Conditions
 
@@ -205,13 +205,13 @@ Multiply the full-sun starting time by these factors ([Operating Manual](../oper
 | Condition | Multiplier | Exposure |
 |-----------|-----------|----------|
 | Full direct sun (10:00–14:00, summer) | ×1.0 | ~10 min |
-| Thin haze / milky sky | ×1.5 | ~16 min |
-| Broken cloud (50% coverage) | ×2.0 | ~21 min |
-| Heavy overcast | ×4.0 | ~42 min |
-| Early morning / late afternoon | ×2.0 | ~21 min |
-| Winter sun at mid-latitude | ×1.5 | ~16 min |
+| Thin haze / milky sky | ×1.5 | ~15 min |
+| Broken cloud (50% coverage) | ×2.0 | ~20 min |
+| Heavy overcast | ×4.0 | ~40 min |
+| Early morning / late afternoon | ×2.0 | ~20 min |
+| Winter sun at mid-latitude | ×1.5 | ~15 min |
 
-For compound conditions, multiply the factors: thin haze + early morning = ×3.0 → ~32 min.
+For compound conditions, multiply the factors: thin haze + early morning = ×3.0 → ~30 min.
 
 **First session:** Choose a clear-sky day between 10:00 and 14:00 and bracket — make three prints of one scene at ~10 min, +50% (15 min), and −25% (8 min), then compare. This finds the real exposure for your paper, sun, and chemistry, and it is the scientific-method activity described in §5.
 
@@ -234,14 +234,14 @@ The two adjacent walls between the boxes become the film-plane mechanism. On the
 
 1. [ ] Assemble both boxes, but **build them flaps-up** — orient each box so its opening flaps are on **top** (the prep box's become the print-extraction opening). Tape the bottom flaps shut on both boxes.
 2. [ ] Stand the boxes end-to-end so that two 18 × 16" faces are adjacent.
-3. [ ] On the **camera box's** adjacent face, cut out a rectangular window sized to the print (~16 × 11"), set in the upper part of the face, and remove it. This is the opening through which the image reaches the paper.
+3. [ ] On the **camera box's** adjacent face, cut out a rectangular window sized to the print (~16 × 11"), centered on the face, and remove it. This is the opening through which the image reaches the paper.
 4. [ ] On the **prep box's** adjacent face, cut the matching ~16 × 11" rectangle in the same position, on **three sides only**, leaving the **bottom edge uncut** as the hinge. Its bottom edge sits about 64mm above the floor, centering the panel on the face (detailed in §9.3).
 5. [ ] Tape the **camera box's** top flaps shut (light-tight — this end stays sealed). Leave the **prep box's** top flaps as the extraction opening (§9.7): they open in room light to load paper and chemistry and to remove the print, and are taped shut with masking tape during the dark coating and the exposure.
 6. [ ] Tape the two boxes together at the junction using duct tape on all four outer edges — floor, ceiling, and both side walls. The taped joint must be rigid, and the two window openings must line up.
 
 ### 9.2 Light-Sealing the Camera Box
 
-Only the camera box needs to be light-tight. The prep box remains open.
+The camera box is sealed permanently. The prep box is dark only while its top flaps are taped shut, for coating and exposure (§9.7).
 
 **Materials:** Black duct tape, 2" × 30 yd (one roll covers all sealing, hinging, and light-proofing for the entire build).
 
@@ -262,7 +262,6 @@ The film-plane panel is the cardboard flap cut into the prep box's camera-side w
 **Materials:**
 - [ ] Duct tape (same roll used for all sealing and hinging — it also reinforces the panel hinge, and can line the prep-box floor as a drip liner)
 - [ ] Push pins / map pins (~8 per print, reusable — mount the paper to the panel)
-- [ ] Binder clips (1-inch, a few — hold the panel upright in the window)
 
 The film-plane panel needs no material of its own — it is cut from the prep box's camera-side wall (§9.1).
 
@@ -389,7 +388,7 @@ Cyanotype is one of the lowest-hazard photographic chemistries, but it is still 
 
 ### Ware New Cyanotype Formula
 
-The same formula used for TBS-001. Source: Ware, M., *Cyanotype: The History, Science and Art of Photographic Printing in Prussian Blue*, Science Museum, 1999. Full details in the [Chemistry Shopping List](../chemistry-shopping-list.md).
+TBS-001's default Standard (½-Ware) strength: mixed, the sensitizer carries 15 g ferric ammonium oxalate and 5 g potassium ferricyanide per 100 ml, the 3:1 ratio of Ware's formula ([Ware, *Cyanotype*](https://openlibrary.org/search?q=Ware+Cyanotype+History+Science+Art); [Operating Manual §0.2–0.3](../operating-manual.md)).
 
 ### Stock Solutions
 
@@ -398,7 +397,7 @@ The same formula used for TBS-001. Source: Ware, M., *Cyanotype: The History, Sc
 | Ingredient | Quantity |
 |------------|----------|
 | Ferric ammonium oxalate | 30 g |
-| Warm water (50–60°C) | 75 ml |
+| Warm water (50–60°C) | 100 ml |
 
 Dissolve the ferric ammonium oxalate in warm water (not boiling) with continuous stirring, 3–5 minutes, until clear pale yellow-green solution. Cool to room temperature. Store in a dark bottle. Shelf life: 6–8 weeks.
 
@@ -406,7 +405,7 @@ Dissolve the ferric ammonium oxalate in warm water (not boiling) with continuous
 
 | Ingredient | Quantity |
 |------------|----------|
-| Potassium ferricyanide | 8 g |
+| Potassium ferricyanide | 10 g |
 | Room-temperature water | 100 ml |
 
 Dissolve with stirring until bright orange-red. Store in a dark bottle, away from Part A. Shelf life: 6–8 weeks.
@@ -417,7 +416,7 @@ Mix equal volumes of Part A and Part B **immediately before use.** The mixed sol
 
 **Per print:** ~4 ml working sensitizer (2 ml Part A + 2 ml Part B), double-coated.
 
-**For 20 prints + 25% overage:** 100 ml total working sensitizer (50 ml Part A + 50 ml Part B).
+**For 20 prints + 25% overage:** 100 ml total working sensitizer (50 ml Part A + 50 ml Part B); the 100 ml stocks cover about 50 prints.
 
 Working life: 4–6 hours after mixing. Discard unused mixed solution.
 
@@ -431,16 +430,16 @@ Working life: 4–6 hours after mixing. Discard unused mixed solution.
 
 **Coating on the panel:** The paper is coated where it will be exposed — pinned flat to the film-plane panel (§9.8), folded down horizontal. Any drips fall to the prep-box floor (line it with duct tape for a wipeable surface). Everything is reached through the arm sleeves on the prep box end face (§9.6).
 
-**Procedure (from [Operating Manual](../operating-manual.md) §2.3):**
+**Procedure (adapted from [Operating Manual §2.5](../operating-manual.md)):**
 
 1. **Load (top flaps open).** Fold the panel down and pin the dry watercolor sheet to it (§9.8). Set what you need inside the prep box, within reach of the sleeves: the foam brush, the mixing cup, and ~2 ml each of Part A and Part B measured into two small cups (kept separate — unmixed, they are not yet light-sensitive).
 2. **Seal the box.** Fold the prep box top flaps shut and tape them closed with masking tape. Inside is now fully dark; you work by feel from here.
 3. **Mix, in the dark.** Through the sleeves, pour Part A and Part B together in the cup and stir. This working sensitizer is UV-sensitive — from here it stays in the sealed box until after exposure.
 4. **Coat — two passes.** Load the foam brush evenly. **First pass:** brush horizontally, 50% overlap, top to bottom. **Second pass:** brush vertically, 50% overlap — the cross pass evens the coat. Touch up the four edges, which foam brushes tend to undercoat.
-5. **Tack-dry.** Leave the paper on the panel 15–20 minutes
+5. **Tack-dry.** Leave the paper on the panel 15–20 minutes.
 6. **Fold up — ready.** Through the sleeves, fold the panel up into the exposure position, paper facing the pinhole. The box stays sealed; the camera is loaded and ready to expose (§12).
 
-**Humidity notes (from [Operating Manual](../operating-manual.md) §1.5):**
+**Humidity notes (from [Operating Manual §2.3](../operating-manual.md)):**
 
 | Humidity | Action |
 |----------|--------|
@@ -452,7 +451,7 @@ Working life: 4–6 hours after mixing. Discard unused mixed solution.
 
 ## 12. Exposure Procedure
 
-1. With the paper coated, dry, and the panel folded up (§11), verify the panel stands upright in the exposure position, paper facing the pinhole. Secure the top edge with a binder clip or duct tape tab if it needs holding.
+1. With the paper coated, dry, and the panel folded up (§11), verify the panel stands upright in the exposure position, paper facing the pinhole. Secure the top edge with a duct tape tab if it needs holding.
 2. Ensure the prep box top flaps are folded shut and taped (masking tape). The prep box should be light-tight.
 3. Ensure the shutter flap is closed.
 4. Carry the entire assembly outside. Position it on a stable surface (table, ground) with the pinhole facing the subject.
@@ -468,16 +467,16 @@ Working life: 4–6 hours after mixing. Discard unused mixed solution.
 
 **Cyanotype develops in plain cold water.** No fixer, no stop bath, no chemicals beyond water.
 
-**Procedure (from [Operating Manual](../operating-manual.md) §4.2):**
+**Procedure (adapted from [Operating Manual §4.2](../operating-manual.md)):**
 
 1. Open the prep box top flaps (see §9.7). After exposure, cyanotype is no longer light-sensitive — full daylight during removal is safe. Fold the film-plane panel down from the upright position, unpin the paper from the panel, and lift the print out through the top.
 2. **Wash 1:** Submerge the print in cold water in the tray for 5 minutes, agitating gently. The water turns yellow-green as unreacted sensitizer clears — normal and non-toxic.
 3. **Wash 2:** Empty the tray, refill with fresh cold water, and wash 5 more minutes.
-4. **Wash 3:** Empty and refill once more for a final 5-minute rinse.
-5. **Visual check after wash 2:** The image should be clearly visible as deep Prussian blue shadows against white/off-white highlights.
+4. **Check:** the image should show deep Prussian-blue shadows against white or off-white highlights.
    - If faint: underexposed → increase time by 50% on next print
    - If dark with no highlight detail: overexposed → reduce time by 30%
    - If pale when wet: may darken significantly on drying — wait before judging
+5. **Wash 3:** Empty and refill once more for a final 5-minute rinse.
 
 ### Drying
 
@@ -494,7 +493,7 @@ Working life: 4–6 hours after mixing. Discard unused mixed solution.
 | Entire print is pale/white | Massive underexposure or sensitizer degraded | Double the exposure time. Check sensitizer age (>6 hours after mixing = discard). |
 | Print is fogged (blue overall, no contrast) | Light leak in box | Re-test all seams in a dark room with a flashlight inside. Seal leaks. |
 | Streaky or uneven coating | Insufficient brush overlap or over-dry brush | Use more sensitizer per stroke. Ensure 50% overlap on both passes. |
-| Image is sharp in center, soft at edges | Normal for pinhole — expected | No fix needed. Pinhole illumination falls off at edges (cos⁴ law). |
+| Edges paler than the center | Normal for a pinhole — less light reaches the edges (cos⁴ falloff) | No fix needed. |
 | Image is very dark, no whites | Overexposure | Reduce exposure by 30%. Wash longer (5th wash cycle may help clear highlights). |
 | Paper curled during wash | Paper too thin | Use 140 lb (300 gsm) minimum. Let the paper relax flat during final wash. |
 | Light leak through prep box | Top flaps or arm sleeves not sealed during exposure | Ensure the top-flap edges are fully taped (masking tape) and the arm sleeves are cinched. |
@@ -506,10 +505,9 @@ Working life: 4–6 hours after mixing. Discard unused mixed solution.
 
 See the [Mini-TBS Shopping List](mini-tbs-shopping-list.md) for the complete itemized list with suppliers, prices, and quantities for 20 prints.
 
-**Budget summary:**
+Its Budget Summary gives the cost by category.
 
-| Category | Low | High |
-|----------|-----|------|
+----------|-----|------|
 | Boxes + construction (×2) | $10 | $17 |
 | Pinhole materials | $8 | $15 |
 | Chemistry | $25 | $45 |
@@ -523,12 +521,10 @@ See the [Mini-TBS Shopping List](mini-tbs-shopping-list.md) for the complete ite
 
 ## 16. References
 
-All sources cited here are the same peer-reviewed references used throughout the TBS-001 documentation:
-
-1. Rayleigh, J.W.S., "On Pin-hole Photography," *Philosophical Magazine*, Ser. 5, Vol. 31, 1891, pp. 87–99.
-2. Ware, M., *Cyanotype: The History, Science and Art of Photographic Printing in Prussian Blue*, Science Museum, 1999. ISBN: 0901805831.
-3. Renner, E., *Pinhole Photography*, 4th ed., Focal Press, 2009.
-4. Born, M. & Wolf, E., *Principles of Optics*, 7th ed., Cambridge UP, 1999, §8.6.
-5. Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography," *The Astrophysical Journal*, Vol. 11, 1900, pp. 89–91.
-6. Stroebel, L., Compton, J., Current, I., Zakia, R., *Basic Photographic Materials and Processes*, 3rd ed., Focal Press, 2009.
-7. Getty Conservation Institute, *Atlas of Analytical Signatures of Photographic Processes — Cyanotype*, 2013.
+1. [Lord Rayleigh, "On Pin-hole Photography," *Philosophical Magazine*, Ser. 5, Vol. 31, 1891, pp. 87–99](https://www.tandfonline.com/loi/tphm18).
+2. [Ware, M., *Cyanotype: The History, Science and Art of Photographic Printing in Prussian Blue*, Science Museum, 1999](https://openlibrary.org/search?q=Ware+Cyanotype+History+Science+Art).
+3. [Renner, E., *Pinhole Photography*, 4th ed., Focal Press, 2009](https://openlibrary.org/search?q=Renner+Pinhole+Photography).
+4. [Born, M. & Wolf, E., *Principles of Optics*, 7th ed., Cambridge UP, 1999](https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics), §8.6.
+5. [Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography," *ApJ*, Vol. 11, 1900, pp. 89–91](https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S).
+6. [Stroebel, L., Compton, J., Current, I., Zakia, R., *Basic Photographic Materials and Processes*, 3rd ed., Focal Press, 2009](https://openlibrary.org/search?q=Basic+Photographic+Materials+and+Processes).
+7. [Getty Conservation Institute, *Atlas of Analytical Signatures of Photographic Processes — Cyanotype*, 2013](https://www.getty.edu/publications-reports/item/2K7KZT).

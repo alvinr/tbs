@@ -13,13 +13,13 @@ estimates; verify before use.
 | Process | Chemistry total | Substrate total | **50-print total** | **Per print** |
 |---|---|---|---|---|
 | **Cyanotype (Ware, lean)** | ~<!-- BEGIN costing:run-lean-chem -->$900<!-- END costing:run-lean-chem --> | ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> | **~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean -->** | **~<!-- BEGIN costing:pp-lean -->$24<!-- END costing:pp-lean -->** |
-| **Gum bichromate** | ~$1,292 | ~$300 | **~$1,592** | **~$32** |
+| **Gum bichromate** | ~$1,320 | ~$300 | **~$1,620** | **~$32** |
 | **Van Dyke Brown** | ~$5,890 | ~$300 | **~$6,190** | **~$124** |
 | **Ilford RC paper** | ~$1,141 (chemistry) | ~$13,500 (paper) | **~$14,641** | **~$293** |
 | **Liquid Light** | ~$880 (chemistry) | ~$12,640 (emulsion+substrate) | **~$13,520** | **~$270** |
 | **Salt print** | ~$16,472 | ~$300 | **~$16,772** | **~$335** |
 
-Silver nitrate is the cost driver for salt print and Van Dyke Brown. At the firm Artcraft Chemicals bulk reagent prices ([Chemistry Shopping List](chemistry-shopping-list.md)), **cyanotype is the cheapest process (~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean --> lean)** — below gum bichromate (~$1,592) and far below the silver-based processes. It is chosen on cost *and* on archival permanence, low hazard, and process simplicity (§2).
+Silver nitrate is the cost driver for salt print and Van Dyke Brown. At the firm Artcraft Chemicals bulk reagent prices ([Chemistry Shopping List](chemistry-shopping-list.md)), **cyanotype is the cheapest process (~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean --> lean)** — below gum bichromate (~$1,620) and far below the silver-based processes. It is chosen on cost *and* on archival permanence, low hazard, and process simplicity (§2).
 
 ---
 
@@ -39,7 +39,7 @@ Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full proc
 
 ## 3. Gum Bichromate
 
-**50-print total: ~$1,592 | Per print: ~$32**
+**50-print total: ~$1,620 | Per print: ~$32**
 
 ### Chemistry quantities
 
@@ -53,18 +53,18 @@ Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full proc
 
 | Item | Supplier | URL | Unit size | Units | Unit price | Total |
 |---|---|---|---|---|---|---|
-| Ammonium Dichromate, 1,000 g | **Bostick & Sullivan** | [bostick-sullivan.com — ammonium dichromate](https://www.bostick-sullivan.com/product/ammonium-dichromate-100gm/) | 1,000 g | 9 | $79.95 | **~$720** |
-| Ammonium Dichromate (alt.) | **Chem-Impex** | [chemimpex.com/products/37420](https://www.chemimpex.com/products/37420) | 1 kg | 9 | ~$142.41† | ~$1,282 |
+| Ammonium Dichromate, 1,000 g | **Bostick & Sullivan** | [bostick-sullivan.com — ammonium dichromate](https://www.bostick-sullivan.com/product/ammonium-dichromate-100gm/) | 1,000 g | 9 | $79.95 (checked 2026-12-02) | **~$720** |
+| Ammonium Dichromate (alt., bulk) | **Chem-Impex** | [chemimpex.com/products/37420](https://www.chemimpex.com/products/37420) | 1 kg / 25 kg | — | Quote | Quote |
 | Gum Arabic Powder, bulk | **Gum Arabic USA** | [gumarabicusa.com/gum-arabic-bulk](https://www.gumarabicusa.com/gum-arabic-bulk) | Contact for 27 kg quote | — | ~$18–22/kg | ~$486–594 |
 | Gum Arabic Powder (alt.) | **Jedwards International** | [bulknaturaloils.com/acacia-gum-seyal-organic](https://bulknaturaloils.com/acacia-gum-seyal-organic.html) | Bulk kg | 27 | ~$20/kg | ~$540 |
 | Dry pigment — raw umber or lamp black | **Kremer Pigments** | [kremerpigments.com](https://www.kremerpigments.com) | 1 kg | 2 | ~$20–40/kg | ~$40–80 |
 | Unbleached muslin | Fabric Direct | [fabricdirect.com — 60in muslin](https://www.fabricdirect.com/shop/craft-fabric/broadcloth-and-muslin-fabric/essence-60-medium-weight-muslin-fabric-unbleached-150-yard-roll/) | 150-yd roll | 3 | ~$100 | ~$300 |
 
-**Process total: ~$1,592 (~$1,292 chemistry, ~$300 muslin)**
+**Process total: ~$1,620 (~$1,320 chemistry at the midpoints, ~$300 muslin)**
 
 **Hazard:** ammonium dichromate is an **oxidizer (UN Class 5.1)** and a carcinogen: chromium(VI) compounds are IARC Group 1 ([IARC Monograph 100C](https://publications.iarc.fr/120)). It ships by ground only, and Chem-Impex requires a hazmat shipping agreement.
 
-*Note: Gum bichromate at single coat per print. For multi-coat (4–8 coats for full density), multiply chemistry costs by 4–8. At 4 coats, total rises to ~$5,470 (~$5,170 chemistry + $300 muslin).*
+*Note: Gum bichromate at single coat per print. For multi-coat (4–8 coats for full density), multiply chemistry costs by 4–8. At 4 coats, total rises to ~$5,580 (~$5,280 chemistry + $300 muslin).*
 
 ---
 
@@ -212,7 +212,7 @@ At 1:4 dilution: 5 L concentrate → 25 L working. 30 bottles × 25 L = 750 L wo
 | Process | Ferric ammonium oxalate / citrate | Potassium ferricyanide | Silver nitrate | Ammonium dichromate | Gum arabic | Sodium thiosulfate | Fabric/paper | Chemistry | **Total** |
 |---|---|---|---|---|---|---|---|---|---|
 | Cyanotype (Ware, lean) | <!-- BEGIN costing:om-amfe-kg-lean -->11.1<!-- END costing:om-amfe-kg-lean --> kg (oxalate) | <!-- BEGIN costing:pc-ferri-kg-lean -->3.7<!-- END costing:pc-ferri-kg-lean --> kg | — | — | — | — | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~<!-- BEGIN costing:run-lean-chem -->$900<!-- END costing:run-lean-chem --> | **~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean -->** |
-| Gum bichromate | — | — | — | 8.4 kg | 26.3 kg | — | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$1,292 | **~$1,592** |
+| Gum bichromate | — | — | — | 8.4 kg | 26.3 kg | — | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$1,320 | **~$1,620** |
 | Van Dyke Brown | 5.3 kg (citrate) | — | 2.1 kg | — | — | 18.65 kg | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$5,890 | **~$6,190** |
 | Salt print | — | — | 6.3 kg | — | — | 37.3 kg | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$16,472 | **~$16,772** |
 | Ilford RC paper | — | — | — | — | — | — | 18 rolls paper | ~$1,141 (chem) | **~$14,641** |

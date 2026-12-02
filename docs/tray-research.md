@@ -32,7 +32,7 @@ tray. The **rigid-surface requirement** is the one that ends up deciding the mat
 
 ## 3. Options Evaluated
 
-The two redesigns share one idea — a **sloped sub-structure** carrying a thin
+The two designs share one idea — a **sloped sub-structure** carrying a thin
 watertight surface that falls 1:200 to the near-rim gutter and center pickup well. They differ only in that
 surface: a **welded-PP skin** or a **draped liner**.
 

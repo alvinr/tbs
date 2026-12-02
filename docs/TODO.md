@@ -113,7 +113,7 @@ The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows
 - [ ] Source SKUs for the 16 tool and safety parts added 2026-11-23 (`print-*`, `safety-*`, SKU pending).
 - [x] Dropped 2026-11-21: the separate drum-exit GRP grating purchase (`walkway-drum-exit-grp`, costing $50–65) — the punch-out is integral to the left lift-out piece and nests on the 2 stock panels.
 
-Spec'd 2026-11-20, priced as estimates in `parts.py`; rows are in `src/generators/parts-worklist.csv` (fill `new_*`, then `apply_parts_csv.py`):
+Spec'd 2026-11-20, priced as estimates in `parts.py` (generate the worklist to source them; see *Source the genuinely-open parts rows* below):
 
 - [ ] `drain-pump-switches` — S-05 / S-03: 1-pole (SPST) IP67 sealed rocker, 12V ≥10A, in a ~50×75mm surface box (×2; $10–20 ea est)
 - [ ] `pump-switches` — master pump switch: 2-pole (DPST) IP67 sealed rocker/disconnect, 12V ≥10A/pole (×1; ~$13 est)
@@ -644,8 +644,10 @@ walkway, hinged panel, light lock, electrical, optics, …)._
   neoprene seal) + **3 SOURCE-PRICE** (`spray-retainer-clips`, `cooler-power-cable`, `water-powerpole`) —
   `interior-ventilation` was **retired** 2026-10-02 (vestigial double-count). The SKU↔supplier flags were false positives (Grainger SKUs share McMaster's format)
   and are resolved — the worklist now carries the lint's URL exemption.
-  Workflow: `build_parts_worklist.py` → fill `parts-worklist.csv` (new_* cols, merges on re-run) →
-  `apply_parts_csv.py src/generators/parts-worklist.csv` → `parts.py --inject` + `costing.py --inject` + `lint.py`.
+  Workflow: `build_parts_worklist.py` generates `src/generators/parts-worklist.csv` from the registry — a
+  temporary, gitignored sourcing aid (2026-12-02), not a source of record → fill its new_* cols (merges on
+  re-run) → `apply_parts_csv.py src/generators/parts-worklist.csv` writes them into `parts.py` (the record) →
+  `parts.py --inject` + `costing.py --inject` + `lint.py`. Regenerate it freely; it is never committed.
   **Near-fab re-price:** `build_parts_worklist.py --all` regenerates the full ~113-row price-verify sweep;
   fill at the owner's own cadence from logged-in supplier sessions.
 

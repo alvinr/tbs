@@ -210,22 +210,14 @@ Containers, preservation and holding times follow [40 CFR 136.3 Table II](https:
 | Cyanide, total and free | Plastic or glass | Cool ≤ 6 °C; NaOH to pH > 10; reducing agent if an oxidizer is present | 14 days |
 | Fish bioassay | Per the lab | Cool, unpreserved | Per the lab |
 
-#### 4.5.3 Lab Analyses and Pass Criteria
+#### 4.5.3 Pass Criteria
 
-- **Analyses the lab runs:**
-  - **96-hour acute fish bioassay**, California criterion: hazardous if LC50 < 500 mg/L
-    ([22 CCR 66261.24(a)(6)](https://www.law.cornell.edu/regulations/california/22-CCR-66261.24)).
-    The method is the Department of Fish and Game's *Static Acute Bioassay Procedures for Hazardous
-    Waste Samples* (1988), incorporated by reference in
-    [22 CCR 66260.11](https://www.law.cornell.edu/regulations/california/22-CCR-66260.11).
-  - **Total and free cyanide.** Tell the lab the matrix contains potassium ferricyanide: it is a
-    complexed cyanide, and an oxidizer.
-  - **Title 22 metals panel** (STLC metals) on the filtered sample, which covers anything picked up
-    from the tray or water supply. Filtering through a 0.6–0.8 µm glass-fiber filter is how a liquid
-    waste with less than 0.5% solids is tested
-    ([EPA Method 1311 §2.1](https://www.epa.gov/sites/default/files/2015-12/documents/1311.pdf)).
-  - **pH**, for the corrosivity characteristic.
-- **Pass, read from the lab report:** LC50 ≥ 500 mg/L, no listed metal at or above its STLC, and pH between 2 and 12.5. The
+Request four analyses on the chain-of-custody form: a 96-hour fish bioassay, total and free cyanide,
+the Title 22 (STLC) metals on the filtered sample, and pH. Why each is needed, and the rules behind the
+limits, are in [Wash-Water Classification §2–§3](wash-water-classification.md); the lab's methods
+are its own.
+
+- **Pass, read from the lab report:** fish-bioassay LC50 ≥ 500 mg/L, no listed metal at or above its STLC, and pH between 2 and 12.5. The
   cyanide result goes on the waste profile.
 - **Output:** the non-hazardous classification on record for the liquid-waste hauler or wastewater
   plant. A failure means the water is hazardous; the classification and the disposal route are then revised.
@@ -251,12 +243,10 @@ and the manual's disposal steps ([Operating Manual §5.4](operating-manual.md)).
 2. [Jacquard Cyanotype Sensitizer Set (Dick Blick)](https://www.dickblick.com/products/jacquard-cyanotype-sensitizer-set/) — coverage cross-check (~183 ml/m² over ~50 8×10 fabric prints).
 3. [Mike Ware — The New Cyanotype Process](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html) — ferric ammonium oxalate sensitizer chemistry and the 3:1 ratio.
 4. [California — 22 CCR 66261.24, Characteristic of Toxicity](https://www.law.cornell.edu/regulations/california/22-CCR-66261.24) — STLC limits and the 96-hour LC50 < 500 mg/L fish-toxicity criterion (T5).
-5. [California — 22 CCR 66260.11, References](https://www.law.cornell.edu/regulations/california/22-CCR-66260.11) — incorporates the Department of Fish and Game *Static Acute Bioassay Procedures for Hazardous Waste Samples* (1988).
-6. [EPA SW-846 Method 1311 (TCLP)](https://www.epa.gov/sites/default/files/2015-12/documents/1311.pdf) — §2.1: a waste under 0.5% solids, filtered through a 0.6–0.8 µm glass-fiber filter, is its own extract.
-7. [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/text/40/136.3) — containers, preservation and holding times for metals and cyanide.
-8. [California ELAP](https://www.waterboards.ca.gov/drinking_water/certlic/labs/) — the state's environmental laboratory accreditation program.
-9. [Stouffer — Transmission Step Tablets](http://www.stouffer.net/TransPage.htm) — T2115: 21 steps, 0.15 density per step, Dmax 3.05, ½ × 5 in.
-10. [Kodak — Color Separation Guides and Gray Scales](https://www.kodak.com/en/motion/page/color-separation-guides-and-gray-scales) — Q-13: 20 steps in 0.10 density increments, 0.0 to 1.90.
+5. [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/text/40/136.3) — containers, preservation and holding times for metals and cyanide.
+6. [California ELAP](https://www.waterboards.ca.gov/drinking_water/certlic/labs/) — the state's environmental laboratory accreditation program.
+7. [Stouffer — Transmission Step Tablets](http://www.stouffer.net/TransPage.htm) — T2115: 21 steps, 0.15 density per step, Dmax 3.05, ½ × 5 in.
+8. [Kodak — Color Separation Guides and Gray Scales](https://www.kodak.com/en/motion/page/color-separation-guides-and-gray-scales) — Q-13: 20 steps in 0.10 density increments, 0.0 to 1.90.
 
 ---
 

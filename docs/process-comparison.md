@@ -5,38 +5,39 @@
 *Research / decision record.* **Cyanotype is the chosen process** for TBS-001 — its procurement
 is in the [Chemistry Shopping List](chemistry-shopping-list.md). This document compares the cost of
 the alternative contact-printing processes that were considered and rejected, for the record. Run
-size 50 prints; substrate as in the shopping list. Prices are April-2026 estimates; verify before use.
+size 50 prints; substrate as in the shopping list. Prices for the rejected processes are April-2026
+estimates; verify before use.
 
-## Executive Cost Summary
+## 1. Cost Summary
 
 | Process | Chemistry total | Substrate total | **50-print total** | **Per print** |
 |---|---|---|---|---|
-| **Cyanotype (Ware, lean)** | ~<!-- BEGIN costing:run-lean-chem -->$900<!-- END costing:run-lean-chem --> | ~$300 | **~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean -->** | **~<!-- BEGIN costing:pp-lean -->$24<!-- END costing:pp-lean -->** |
+| **Cyanotype (Ware, lean)** | ~<!-- BEGIN costing:run-lean-chem -->$900<!-- END costing:run-lean-chem --> | ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> | **~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean -->** | **~<!-- BEGIN costing:pp-lean -->$24<!-- END costing:pp-lean -->** |
 | **Gum bichromate** | ~$1,292 | ~$300 | **~$1,592** | **~$32** |
 | **Van Dyke Brown** | ~$5,890 | ~$300 | **~$6,190** | **~$124** |
 | **Ilford RC paper** | ~$1,141 (chemistry) | ~$13,500 (paper) | **~$14,641** | **~$293** |
 | **Liquid Light** | ~$880 (chemistry) | ~$12,640 (emulsion+substrate) | **~$13,520** | **~$270** |
 | **Salt print** | ~$16,472 | ~$300 | **~$16,772** | **~$335** |
 
-Silver nitrate is the cost driver for salt print and Van Dyke Brown. Under the firm 2026 reagent prices (Artcraft Chemicals bulk: ferric ammonium oxalate $64/kg, potassium ferricyanide $51/kg), **cyanotype is the cheapest process (~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean --> lean)** — below gum bichromate (~$1,592) and far below the silver-based processes. It is chosen on cost *and* on archival permanence, low hazard, and process simplicity (see Process 1).
+Silver nitrate is the cost driver for salt print and Van Dyke Brown. At the firm Artcraft Chemicals bulk reagent prices ([Chemistry Shopping List](chemistry-shopping-list.md)), **cyanotype is the cheapest process (~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean --> lean)** — below gum bichromate (~$1,592) and far below the silver-based processes. It is chosen on cost *and* on archival permanence, low hazard, and process simplicity (§2).
 
 ---
 
-## Process 1: Cyanotype (the chosen process)
+## 2. Cyanotype — the Chosen Process
 
 Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full procurement, tiered recipe, and quantities live in the [Chemistry Shopping List](chemistry-shopping-list.md) and [Operating Manual](operating-manual.md). It appears here only as the cost baseline the rejected alternatives are measured against.
 
-**Cost basis:** this document compares each process at its economical single-application formulation — for cyanotype that is the **lean tier (~<!-- BEGIN costing:pp-lean -->$24<!-- END costing:pp-lean -->/print, ~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean --> per 50-print batch)** at the firm 2026 Artcraft bulk reagent prices. The project's as-built consumable budget instead uses **Standard ½-Ware (~<!-- BEGIN costing:pp-standard -->$33<!-- END costing:pp-standard -->/print, ~<!-- BEGIN costing:run-standard -->$1,660<!-- END costing:run-standard --> per 50-print batch)**, per the [Cost Breakdown](project-cost-breakdown.md); the ~$25 here is cyanotype's floor, not a conflicting figure.
+**Cost basis:** this document compares each process at its economical single-application formulation — for cyanotype that is the **lean tier (~<!-- BEGIN costing:pp-lean -->$24<!-- END costing:pp-lean -->/print, ~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean --> per 50-print batch)** at the firm 2026 Artcraft bulk reagent prices. The project's as-built consumable budget instead uses **Standard ½-Ware (~<!-- BEGIN costing:pp-standard -->$33<!-- END costing:pp-standard -->/print, ~<!-- BEGIN costing:run-standard -->$1,660<!-- END costing:run-standard --> per 50-print batch)**, per the [Cost Breakdown](project-cost-breakdown.md); the ~<!-- BEGIN costing:pp-lean -->$24<!-- END costing:pp-lean --> here is cyanotype's floor, not a conflicting figure.
 
 **Why cyanotype:** it is both the cheapest process and the one whose non-cost properties best fit a long-lived public artwork:
 
 - **Archival permanence.** The Prussian-blue image is among the most lightfast and chemically stable of all iron-based prints — no silver to tarnish, no gum layer to crack or lift.
-- **Low hazard.** Cyanotype's primary sensitizers (ferric ammonium oxalate + potassium ferricyanide) are far less hazardous than gum's bulk ammonium dichromate — a Category-1A carcinogen and Class-5.1 oxidizer used at 8.4 kg per run — or the DEA-controlled silver nitrate of the Van Dyke and salt processes. Cyanotype as built uses no dichromate, so no compound in its chemistry is a carcinogen and its wash water is non-hazardous ([Chemistry and Toxicology](chemistry-toxicology-report.md)).
+- **Low hazard.** Cyanotype's primary sensitizers (ferric ammonium oxalate + potassium ferricyanide) are far less hazardous than gum's bulk ammonium dichromate — a carcinogen and Class 5.1 oxidizer used at 8.4 kg per run — or the corrosive, skin-staining silver nitrate of the Van Dyke and salt processes. Cyanotype as built uses no dichromate, so no compound in its chemistry is a carcinogen and its wash water is non-hazardous ([Chemistry and Toxicology](chemistry-toxicology-report.md)).
 - **Process simplicity.** Development is in plain water: no toxic developer, stop, or fixer bath, no darkroom silver chemistry, and no multi-coat registration as gum requires for full density.
 
 ---
 
-## Process 2: Gum Bichromate
+## 3. Gum Bichromate
 
 **50-print total: ~$1,592 | Per print: ~$32**
 
@@ -56,18 +57,18 @@ Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full proc
 | Ammonium Dichromate (alt.) | **Chem-Impex** | [chemimpex.com/products/37420](https://www.chemimpex.com/products/37420) | 1 kg | 9 | ~$142.41† | ~$1,282 |
 | Gum Arabic Powder, bulk | **Gum Arabic USA** | [gumarabicusa.com/gum-arabic-bulk](https://www.gumarabicusa.com/gum-arabic-bulk) | Contact for 27 kg quote | — | ~$18–22/kg | ~$486–594 |
 | Gum Arabic Powder (alt.) | **Jedwards International** | [bulknaturaloils.com/acacia-gum-seyal-organic](https://bulknaturaloils.com/acacia-gum-seyal-organic.html) | Bulk kg | 27 | ~$20/kg | ~$540 |
-| Dry pigment — raw umber or lamp black | **Kremer Pigments** | kremer-pigmente.com | 1 kg | 2 | ~$20–40/kg | ~$40–80 |
-| Unbleached muslin | Fabric Direct | As above | 150-yd roll | 3 | ~$100 | ~$300 |
+| Dry pigment — raw umber or lamp black | **Kremer Pigments** | [kremerpigments.com](https://www.kremerpigments.com) | 1 kg | 2 | ~$20–40/kg | ~$40–80 |
+| Unbleached muslin | Fabric Direct | [fabricdirect.com — 60in muslin](https://www.fabricdirect.com/shop/craft-fabric/broadcloth-and-muslin-fabric/essence-60-medium-weight-muslin-fabric-unbleached-150-yard-roll/) | 150-yd roll | 3 | ~$100 | ~$300 |
 
 **Process total: ~$1,592 (~$1,292 chemistry, ~$300 muslin)**
 
-**Hazard:** Ammonium dichromate is classified as an **oxidizer (UN Class 5.1)** and a known carcinogen (Category 1A, IARC). Must ship via UPS Ground only — no air freight. Wear nitrile gloves and N95 respirator when handling dry powder. Store away from flammables. The Photographers' Formulary listing explicitly states "Ground UPS only." Chem-Impex will require a completed hazmat shipping agreement.
+**Hazard:** ammonium dichromate is an **oxidizer (UN Class 5.1)** and a carcinogen: chromium(VI) compounds are IARC Group 1 ([IARC Monograph 100C](https://publications.iarc.fr/120)). It ships by ground only, and Chem-Impex requires a hazmat shipping agreement.
 
 *Note: Gum bichromate at single coat per print. For multi-coat (4–8 coats for full density), multiply chemistry costs by 4–8. At 4 coats, total rises to ~$5,470 (~$5,170 chemistry + $300 muslin).*
 
 ---
 
-## Process 3: Van Dyke Brown
+## 4. Van Dyke Brown
 
 **50-print total: ~$6,190 | Per print: ~$124**
 
@@ -88,23 +89,19 @@ Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full proc
 | Silver Nitrate, 100 g | **B&H Photo** | [bhphotovideo.com — Photographers Formulary](https://www.bhphotovideo.com/c/product/124010-REG/Photographers_Formulary_10_1140_100G_Silver_Nitrate_100.html) | 100 g | 21 | ~$110–130 est. | ~$2,310–2,730 |
 | Silver Nitrate (bulk, lab grade) | **Chem-Impex** | [chemimpex.com/products/00265](https://www.chemimpex.com/products/00265) | 100 g / 500 g | Contact for 2.5 kg quote | ~$260/100g est. | ~$5,460 |
 | Silver Nitrate (bulk) | **Lab Alley** | [laballey.com/products/silver-nitrate-lab](https://www.laballey.com/products/silver-nitrate-lab) | Various | Contact for bulk | Market rate | Contact |
-| Ferric Ammonium Citrate, 1 lb | **Photographers' Formulary** | As cyanotype above | 454 g | 12 | ~$30 | ~$360 |
+| Ferric Ammonium Citrate, 1 lb | **Photographers' Formulary** | [stores.photoformulary.com — ferric ammonium citrate (green)](https://stores.photoformulary.com/ferric-ammonium-citrate-green/) | 454 g | 12 | ~$30 | ~$360 |
 | Tartaric Acid, 1 kg | **Lab Alley** | [laballey.com/products/tartaric-acid-nf-fcc](https://www.laballey.com/products/tartaric-acid-nf-fcc) | 1 kg | 1 | ~$15–20 | ~$20 |
 | Tartaric Acid (winemaking grade) | **Enartis USA** | [shop-usa.enartis.com/tartaric-acid-food-grade-3](https://shop-usa.enartis.com/tartaric-acid-food-grade-3) | Various | 1 kg adequate | ~$15 | ~$15 |
 | Sodium Thiosulfate, 25 kg | **Ingredient Depot** | [ingredientdepot.com/products/sodium-thiosulphate-25-kgs](https://ingredientdepot.com/products/sodium-thiosulphate-25-kgs) | 25 kg bag | 1 | ~$40–55 | ~$50 |
-| Unbleached muslin | Fabric Direct | As above | 150-yd roll | 3 | ~$100 | ~$300 |
+| Unbleached muslin | Fabric Direct | [fabricdirect.com — 60in muslin](https://www.fabricdirect.com/shop/craft-fabric/broadcloth-and-muslin-fabric/essence-60-medium-weight-muslin-fabric-unbleached-150-yard-roll/) | 150-yd roll | 3 | ~$100 | ~$300 |
 
 **Process total: ~$6,190 (chemistry $5,890 + $300 muslin); silver nitrate cost varies ±20–30% by source — see procurement note**
 
-**Critical procurement note — silver nitrate:**
-- Silver nitrate is a DEA List I Chemical. US purchases require a **DEA Form 224 registration** for quantities above threshold (typically >400g). Photographers' Formulary explicitly states "DEA Form Required" on their listing.
-- Silver price is volatile. Silver nitrate is ~68% silver by weight; the silver market price directly affects the cost. Verify current pricing before ordering — it can shift 20–30% within weeks.
-- Silver nitrate permanently and irreversibly stains skin, clothing, and surfaces black. Nitrile gloves, lab coat, and eye protection mandatory for all handling.
-- Ships UPS Ground only (UN hazmat). No air freight.
+**Silver nitrate procurement:** see §10.1–10.2. It stains skin, clothing and surfaces black permanently.
 
 ---
 
-## Process 4: Salt Print
+## 5. Salt Print
 
 **50-print total: ~$16,772 | Per print: ~$335**
 
@@ -125,13 +122,13 @@ Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full proc
 | Sodium Chloride | Grocery / bulk food store | — | 1 kg | 1 | ~$2 | ~$2 |
 | Sodium Thiosulfate, 25 kg × 2 | **Ingredient Depot** | [ingredientdepot.com — sodium thiosulphate](https://ingredientdepot.com/collections/sodium-thiosulphate) | 25 kg bag | 2 | ~$40–55 | ~$90 |
 | Sodium Thiosulfate (alternative) | **Alliance Chemical** | [alliancechemical.com/products/sodium-thiosulfate](https://alliancechemical.com/products/sodium-thiosulfate) | 25 lb | 4+ | ~$35 per 25 lb | ~$140 |
-| Unbleached muslin | Fabric Direct | As above | 150-yd roll | 3 | ~$100 | ~$300 |
+| Unbleached muslin | Fabric Direct | [fabricdirect.com — 60in muslin](https://www.fabricdirect.com/shop/craft-fabric/broadcloth-and-muslin-fabric/essence-60-medium-weight-muslin-fabric-unbleached-150-yard-roll/) | 150-yd roll | 3 | ~$100 | ~$300 |
 
 **The silver nitrate cost at 6.3 kg dominates entirely.** At $260/100g, this is $16,380 in silver nitrate alone. Salt print is included here for completeness but is not recommended for a 50-print run at this scale. **Van Dyke Brown delivers a comparable aesthetic at roughly one-third the silver consumption.**
 
 ---
 
-## Process 5: Ilford Multigrade RC Paper
+## 6. Ilford Multigrade RC Paper
 
 **50-print total: ~$14,641 | Per print: ~$293**
 
@@ -151,16 +148,16 @@ Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full proc
 | Kodak Dektol, 5-gal powder | **B&H Photo** | [bhphotovideo.com — Kodak Dektol](https://www.bhphotovideo.com/c/product/1493200-REG/kodak_1058296_professional_dektol_developer_powder.html) | Makes 5 gal stock | 10 | ~$28–35 | ~$300 |
 | Kodak Dektol, 5-gal (alt.) | **Adorama** | [adorama.com/kkdekpd.html](https://www.adorama.com/kkdekpd.html) | Makes 1 gal stock | 49 | ~$10–14 | ~$490–686 |
 | Ilford Rapid Fixer 5L | **B&H Photo** | [bhphotovideo.com — Ilford Rapid Fixer](https://www.bhphotovideo.com/c/product/107521-REG/Ilford_1980276_Rapid_Fixer_5_Liter.html) | 5 L concentrate | 30 | ~$18–22 | ~$540–660 |
-| Ilford Ilfostop (stop bath) 1L | **B&H Photo** | bhphotovideo.com | 1 L | 7 | ~$10 | ~$70 |
+| Ilford Ilfostop (stop bath) 1L | **B&H Photo** | [bhphotovideo.com](https://www.bhphotovideo.com) | 1 L | 7 | ~$10 | ~$70 |
 
 **Notes on paper rolls:**
 - Ilford MGRC 50"×98' confirmed listed at B&H Photo (product #ILMG50981P). Price is not shown publicly — call B&H at 800-606-6969 or log in for current pricing.
-- 50" width × 98' length yields 4 strips of 50" × 84" per print (4 × 1,270mm = 5,080mm covers the 4,389mm active width with 691mm spare; each strip height = 2,094mm = 82.4"). 14 strips per roll ÷ 4 strips per print = **3 prints per roll** (2 strips spare).
-- Paper must be cut and handled in **sfaelight conditions**.
+- Each print takes four 50in strips, each the height of the film plane; a 98ft roll yields 14 strips, so **3 prints per roll** (2 strips spare).
+- Paper must be cut and handled under safelight.
 
 ---
 
-## Process 6: Rockland Liquid Light on Custom Substrate
+## 7. Rockland Liquid Light on Custom Substrate
 
 **50-print total: ~$13,520 | Per print: ~$270**
 
@@ -181,13 +178,13 @@ Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full proc
 | Rockland Liquid Light 32 oz | **B&H Photo** | [bhphotovideo.com — Rockland LLE8](https://www.bhphotovideo.com/c/product/45028-REG/Rockland_LLE8_Liquid_Light_Photo_Emulsion.html) | 8 oz | 882 | ~$25 | ~$22,050 |
 | **Rockland direct (bulk quote)** | **Rockland Colloid** | [rockaloid.com](https://www.rockaloid.com/) | Custom bulk | Contact | — | **Recommended for 50-print volume** |
 | Developer, Fixer | As Ilford section | — | — | — | — | ~$880 |
-| Muslin substrate | Fabric Direct | As above | 150-yd roll | 3 | ~$100 | ~$300 |
+| Muslin substrate | Fabric Direct | [fabricdirect.com — 60in muslin](https://www.fabricdirect.com/shop/craft-fabric/broadcloth-and-muslin-fabric/essence-60-medium-weight-muslin-fabric-unbleached-150-yard-roll/) | 150-yd roll | 3 | ~$100 | ~$300 |
 
-**Procurement note:** At 7,050 oz (~208 liters / ~55 US gallons), this volume of Liquid Light has no listed retail path that is commercially sane — 221 bottles at $55 each. **Contact Rockland Colloid directly** (rockaloid.com) before purchasing. Rockland does offer bulk supply to institutions and studios; the per-oz price drops significantly at this volume. A phone or email enquiry before ordering is essential for this process.
+**Procurement:** retail bottles are impractical at this volume; buy in bulk from Rockland (§10.4).
 
 ---
 
-## Shared Chemistry: Developer and Fixer (Silver Processes)
+## 8. Shared Developer and Fixer (Silver Processes)
 
 Applies to Ilford RC paper and Liquid Light. Both use standard silver gelatin processing chemistry.
 
@@ -210,11 +207,11 @@ At 1:4 dilution: 5 L concentrate → 25 L working. 30 bottles × 25 L = 750 L wo
 
 ---
 
-## Comparative Summary Table — 50 Prints
+## 9. Comparative Summary — 50 Prints
 
 | Process | Ferric ammonium oxalate / citrate | Potassium ferricyanide | Silver nitrate | Ammonium dichromate | Gum arabic | Sodium thiosulfate | Fabric/paper | Chemistry | **Total** |
 |---|---|---|---|---|---|---|---|---|---|
-| Cyanotype (Ware, lean) | 11.4 kg (oxalate) | 3.8 kg | — | — | — | — | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~<!-- BEGIN costing:run-lean-chem -->$900<!-- END costing:run-lean-chem --> | **~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean -->** |
+| Cyanotype (Ware, lean) | <!-- BEGIN costing:om-amfe-kg-lean -->11.1<!-- END costing:om-amfe-kg-lean --> kg (oxalate) | <!-- BEGIN costing:pc-ferri-kg-lean -->3.7<!-- END costing:pc-ferri-kg-lean --> kg | — | — | — | — | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~<!-- BEGIN costing:run-lean-chem -->$900<!-- END costing:run-lean-chem --> | **~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean -->** |
 | Gum bichromate | — | — | — | 8.4 kg | 26.3 kg | — | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$1,292 | **~$1,592** |
 | Van Dyke Brown | 5.3 kg (citrate) | — | 2.1 kg | — | — | 18.65 kg | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$5,890 | **~$6,190** |
 | Salt print | — | — | 6.3 kg | — | — | 37.3 kg | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$16,472 | **~$16,772** |
@@ -223,32 +220,27 @@ At 1:4 dilution: 5 L concentrate → 25 L working. 30 bottles × 25 L = 750 L wo
 
 ---
 
-## Key Procurement Notes
+## 10. Procurement Notes
 
-### 1. Silver nitrate — DEA registration required
-Any US purchase of silver nitrate above certain thresholds requires completion of a **DEA Form 224** (New Application for Registration). Silver nitrate is listed as a DEA List I Chemical due to its use in methamphetamine precursor chemistry. Photographers' Formulary states this explicitly on their product page. Allow 2–4 weeks for DEA registration approval before ordering. Form available at dea.gov.
+### 10.1 Silver nitrate — supplier restrictions
+The [Photographers' Formulary listing](https://stores.photoformulary.com/silver-nitrate-class-5-1-ground-ups-only-dea-form-required-choose-ups-ground-shipping-at-checkout/)
+ships silver nitrate by UPS Ground only and asks for a DEA form with the order; allow time for the paperwork.
 
-### 2. Ammonium dichromate — hazmat shipping
-Ammonium dichromate is a UN Class 5.1 oxidizer. Cannot be shipped by air. UPS Ground only within the continental US. Both Photographers' Formulary and Chem-Impex state ground-only shipping at checkout. It is also a Category 1A human carcinogen. Proper storage away from flammables is required; the material is capable of self-sustaining decomposition if ignited.
+### 10.2 Silver nitrate price
+Silver nitrate is 63.5% silver by mass (from the molar masses), so its price follows the silver market and
+can move 20–30% within weeks. Price it at the time of ordering.
 
-### 3. Silver nitrate price volatility
-Silver nitrate is 63–68% silver by weight. The silver spot price (approximately $30–35/troy oz as of early 2026) directly sets the floor for silver nitrate cost. A 20% increase in silver price increases salt print chemistry cost by approximately $4,430 on a 50-print run. Lock in pricing before committing to this process.
+### 10.3 Ammonium dichromate — hazmat shipping
+A UN Class 5.1 oxidizer: ground shipping only within the continental US, stored away from flammables. It
+can decompose self-sustainingly if ignited.
 
-### 4. Liquid Light — contact Rockland before ordering retail
-At the volume required for 50 prints (7,050 oz / ~208 liters), retail ordering is impractical. Rockland Colloid's website (rockaloid.com) is the primary source. Email or call before ordering — they have supplied institutions with bulk quantities before. The per-oz price at volume is lower than the retail 8-oz and 32-oz bottle pricing.
-
-### 5. Cyanotype Ferric Ammonium Oxalate — Preparation Notes
-Ferric ammonium oxalate requires **warm water (50–60°C)** to dissolve fully. Prepare Part A by adding the ferric ammonium oxalate to warm water and stirring until completely clear — a pale green-yellow solution. Do not use boiling water. Allow to cool before mixing with Part B. Ferric ammonium oxalate has a shelf life of 6–12 months in a sealed dark bottle at room temperature. If the traditional ferric ammonium citrate formula is substituted: use only the **green grade** of ferric ammonium citrate (Fe³⁺, light-sensitive) — the brown grade (Fe²⁺) is not light-sensitive for cyanotype.
-
-### 6. Muslin pre-treatment
-Regardless of process, all muslin must be pre-washed twice to remove commercial sizing. Sizing is a starch/synthetic compound applied by fabric mills that repels water-based sensitizers. If not removed, the sensitizer will bead off the fabric rather than absorbing. Test a small piece before processing the full batch.
-
-### 7. Bulk muslin ordering — consider width carefully
-The muslin is cut to fit the **washable tray area** at <!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm (14'4" × 6'7") — slightly smaller than the <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm film plane (the tray, not the optics, sets the size). Its 6'7" (2,000mm) height exceeds 60" (1,524mm) roll fabric, so widths must be joined in the height direction. At 60" wide, strips are cut 60"×172" and joined two-deep (2 × 60" = 120" covers the 79" height) — one horizontal seam per print. Alternatively, buy 120" (10ft) wide muslin from theatrical/backdrop suppliers and cut a single panel per print: the 120" width spans the 6'7" (79") height and a 14'4" length spans the width — one seamless panel.
+### 10.4 Liquid Light — bulk supply
+At ~208 L for 50 prints, retail bottles are impractical; [Rockland Colloid](https://www.rockaloid.com/)
+supplies institutions in bulk at a lower per-ounce price. Contact them before ordering.
 
 ---
 
-## Supplier Directory
+## 11. Supplier Directory
 
 | Supplier | Speciality | URL |
 |---|---|---|
@@ -270,11 +262,13 @@ The muslin is cut to fit the **washable tray area** at <!-- BEGIN fact:muslin_cu
 
 ---
 
-## See Also
+## 12. Source References
 
-- [Chemistry Shopping List](chemistry-shopping-list.md) — procurement for cyanotype, the chosen process.
-- [Photosensitive Plane Options](photosensitive-plane-options.md) — the process-selection analysis that chose cyanotype.
-- [Operating Manual](operating-manual.md) — cyanotype recipe tiers and chemistry preparation.
-- [Cost Breakdown](project-cost-breakdown.md) — the project's as-built cyanotype consumable budget (Standard ½-Ware).
+1. [Chemistry Shopping List](chemistry-shopping-list.md) — cyanotype procurement and the Artcraft reagent prices.
+2. [Photosensitive Plane Options](photosensitive-plane-options.md) — the process-selection analysis that chose cyanotype.
+3. [Operating Manual](operating-manual.md) — cyanotype recipe tiers and chemistry preparation.
+4. [Cost Breakdown](project-cost-breakdown.md) — the as-built cyanotype consumable budget (Standard ½-Ware).
+5. [IARC Monograph 100C](https://publications.iarc.fr/120) — chromium(VI) compounds, Group 1.
+6. [Chemistry and Toxicology](chemistry-toxicology-report.md) — why cyanotype's wash water is non-hazardous.
 
-Per-item supplier links are inline in each process section and consolidated in the Supplier Directory above.
+Supplier links are inline in each process section and listed in §11.

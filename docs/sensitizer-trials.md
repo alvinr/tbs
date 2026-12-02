@@ -92,7 +92,7 @@ Read every strip of a comparison with the same method.
 
 ## 4. Trials
 
-### T1 — Muslin absorption / coverage rate
+### 4.1 T1 — Muslin Absorption / Coverage Rate
 **Goal:** measure ml/m² per coat on the actual substrate.
 - Pre-wash the production muslin twice (remove sizing, per [Chemistry Shopping List §4](chemistry-shopping-list.md)).
 - Mount a **1 m² test piece.** Weigh the sensitizer container before and after a single
@@ -100,7 +100,7 @@ Read every strip of a comparison with the same method.
 - Repeat for the **second wet-on-wet coat** and record the combined ml/m².
 - **Output:** confirmed coverage (used in place of the ~120 ml/m²/coat estimate).
 
-### T2 — Concentration vs density (the cost driver)
+### 4.2 T2 — Concentration vs Density (the Cost Driver)
 **Goal:** find the **leanest** strength that still gives full shadow density, to avoid
 wasting chemistry.
 - Mix three strengths at Ware's fixed 3:1 ratio: **Lean ⅓-Ware (10 g ferric ammonium oxalate/100 ml),
@@ -114,7 +114,7 @@ wasting chemistry.
   separated steps than the Rich tier.
 - **Output:** the production concentration tier → fixes the per-print ferric ammonium oxalate and potassium ferricyanide.
 
-### T3 — Single vs double coat
+### 4.3 T3 — Single vs Double Coat
 **Goal:** confirm two wet-on-wet coats are needed (vs one) for even density on muslin.
 - Coat one 1 m² piece with one coat and one with two wet-on-wet coats, at the chosen strength.
 - Expose both uncovered in full sun at the T2 exposure, then wash and dry them as in [§3.1](#31-step-tablet-exposure).
@@ -124,7 +124,7 @@ wasting chemistry.
   the T2 strip at that tier. Use one coat only if it passes.
 - **Output:** confirm or revise the ×2 coat assumption (halves/doubles the per-print volume).
 
-### T4 — Exposure calibration at the locked recipe
+### 4.4 T4 — Exposure Calibration at the Locked Recipe
 **Goal:** baseline exposure time in full sun once T1–T3 fix the recipe (feeds [Operating Manual §3.1](operating-manual.md)).
 - Pin test strips (coated at the locked recipe) to the image plane, in camera, on the [TBS-002
   proof-of-concept](mini-tbs/mini-tbs-poc.md) first and then on the full plane. Aim the camera at an
@@ -135,19 +135,26 @@ wasting chemistry.
 - **Output:** the baseline is the shortest time whose density is within 0.1 of the longest
   exposure's.
 
-### T5 — Wash-water check (one-time)
+### 4.5 T5 — Wash-Water Check (One-Time)
 
 [Wash-Water Classification](wash-water-classification.md) classifies the collected wash water as
 non-hazardous. Part of that rests on a one-time measurement. It runs first as a **bench test alongside
 T1**, on a 1 m² muslin piece, so the disposal route is known before the container is built, and is
 then confirmed once on the real totes.
 
-**Bench scale.** One full-plane wash floods ~<!-- BEGIN fact:wash_l_per_m2 -->6.2<!-- END fact:wash_l_per_m2 --> L per m² of image
+The work here is making the wash water and getting samples of it to an accredited lab. The lab runs
+the analyses; this project reads the lab report against the pass criteria.
+
+**Goal:** confirm the wash water is not hazardous under the criteria the classification
+(§3 there) does not settle from composition alone.
+
+#### 4.5.1 Bench Procedure
+
+One full-plane wash floods ~<!-- BEGIN fact:wash_l_per_m2 -->6.2<!-- END fact:wash_l_per_m2 --> L per m² of image
 area. Coating a 1 m² piece at the production coverage and washing it in three successive baths of
 that volume gives wash water at the **same concentrations as full scale**, so the bench results
 compare directly against the limits.
 
-**Bench procedure.**
 1. Coat a 1 m² piece of pre-washed production muslin at the T1 coverage (two wet-on-wet coats)
    and let it dry. Use the T2 tier in use.
 2. Expose the piece to full sun for the baseline exposure time, uncovered. A full exposure is the
@@ -156,13 +163,37 @@ compare directly against the limits.
    gentle agitation, in clean polyethylene tubs. Keep each bath's water separate.
 4. Record the bath volumes and the sensitizer mass applied (weighed, as in T1).
 
-#### Analyses and pass criteria
+#### 4.5.2 Collecting and Shipping the Samples
 
-**Goal:** confirm the wash water is not hazardous under the criteria the classification
-(§3 there) does not settle from composition alone.
-- **Sample:** combine baths 1–3 in proportion. That mixture is the collected
-  water (both totes, before any recycling).
-- **Analyses:**
+1. **Before the bench run:** choose a lab accredited by California's
+   [Environmental Laboratory Accreditation Program](https://www.waterboards.ca.gov/drinking_water/certlic/labs/)
+   (ELAP) for all four analyses in §4.5.3. Ask for the sample volume each analysis needs and order its
+   sample kit: bottles with any preservative already added, a cooler, and a chain-of-custody form. The fish
+   bioassay needs the most volume; if the three baths don't cover the total, scale the coated area up.
+2. **Book the shipment** so the samples reach the lab within the shortest hold time in the table
+   below, and on a day the lab receives samples.
+3. **Make the composite:** stir each bath, then pour the same volume from each into one clean
+   polyethylene container (the baths are the same volume, so equal parts is "in proportion"). This
+   mixture is the collected water (both totes, before any recycling).
+4. **Fill the lab's bottles** from the composite, one set per analysis, to the fill line, and cap them.
+   Wear nitrile gloves; the cyanide bottles hold sodium hydroxide.
+5. **Label** each bottle with the sample ID, date and time, and analysis, and fill in the
+   chain-of-custody form: the analyses in §4.5.3, and a note that the sample contains potassium
+   ferricyanide, a complexed cyanide and an oxidizer.
+6. **Pack** the bottles upright in the cooler with ice packs, so they stay at or below 6 °C, with the
+   chain-of-custody form in a sealed bag inside. Ship overnight.
+
+Containers, preservation and holding times follow [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/text/40/136.3):
+
+| Analysis | Container | Preservation | Max hold |
+|----------|-----------|--------------|----------|
+| Metals | Plastic or glass | Nitric acid to pH < 2 (may be added at the lab, ≥ 24 h before analysis) | 6 months |
+| Cyanide, total and free | Plastic or glass | Cool ≤ 6 °C; NaOH to pH > 10; reducing agent if an oxidizer is present | 14 days |
+| Fish bioassay | Per the lab | Cool, unpreserved | Per the lab |
+
+#### 4.5.3 Lab Analyses and Pass Criteria
+
+- **Analyses the lab runs:**
   - **96-hour acute fish bioassay**, California criterion: hazardous if LC50 < 500 mg/L
     ([22 CCR 66261.24(a)(6)](https://www.law.cornell.edu/regulations/california/22-CCR-66261.24)).
     The method is the Department of Fish and Game's *Static Acute Bioassay Procedures for Hazardous
@@ -175,25 +206,22 @@ compare directly against the limits.
     waste with less than 0.5% solids is tested
     ([EPA Method 1311 §2.1](https://www.epa.gov/sites/default/files/2015-12/documents/1311.pdf)).
   - **pH**, for the corrosivity characteristic.
-- **Pass:** LC50 ≥ 500 mg/L, no listed metal at or above its STLC, and pH between 2 and 12.5. The
+- **Pass, read from the lab report:** LC50 ≥ 500 mg/L, no listed metal at or above its STLC, and pH between 2 and 12.5. The
   cyanide result goes on the waste profile.
-- **Confirmation:** after the first prints in the container, sample IBC-4 (and IBC-3 if it
-  is to be pumped out) once, for the same panel, before the first disposal.
 - **Output:** the non-hazardous classification on record for the liquid-waste hauler or wastewater
   plant. A failure means the water is hazardous; the classification and the disposal route are then revised.
 
-#### Sampling and lab handling
+#### 4.5.4 Confirmation on the Totes
 
-Use a lab accredited by California's [Environmental Laboratory Accreditation Program](https://www.waterboards.ca.gov/drinking_water/certlic/labs/)
-(ELAP) for the analyses, and confirm the sample volume each test needs before the bench run. The fish
-bioassay needs the most volume, so scale the test area up if needed. Containers, preservation and
-holding times follow [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/text/40/136.3):
+After the first prints in the container, and before the first disposal, sample IBC-4 (and IBC-3 if
+it is to be pumped out) once, for the same analyses:
 
-| Analysis | Container | Preservation | Max hold |
-|----------|-----------|--------------|----------|
-| Metals | Plastic or glass | Nitric acid to pH < 2 (may be added at the lab, ≥ 24 h before analysis) | 6 months |
-| Cyanide, total and free | Plastic or glass | Cool ≤ 6 °C; NaOH to pH > 10; reducing agent if an oxidizer is present | 14 days |
-| Fish bioassay | Per the lab | Cool, unpreserved | Per the lab |
+1. Draw the sample through the tote's pump-out camlock, using the pump-out lineup in
+   [Operating Manual §5.4](operating-manual.md): IBC-4 through X4 (P-03, BV-15), IBC-3 through X3
+   (P-05). Run off about 1 L into a waste container to clear the line, then fill a clean polyethylene
+   container. Don't sample at the bottom clean-out: it holds settled residue, not the mixed water.
+2. Fill, label, pack and ship as in §4.5.2 steps 4–6.
+3. Read the lab report against the pass criteria in §4.5.3.
 
 ---
 

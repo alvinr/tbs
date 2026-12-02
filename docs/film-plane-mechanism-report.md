@@ -192,7 +192,7 @@ The plane stays flat at all times, so it is always a single tilt **or** swing (o
 
 ## 6. Optical Distortion Summary
 
-The rigid plane on a checker grid at D = 8 m, in six poses (R0–R5): flat at the far wall, three tilts, the maximum swing, and flat near the pinhole. Each pose is a flat tilt or swing; a rigid plane cannot twist.
+The rigid plane on a checker grid at D = 8 m, in six poses (R0–R5): flat at the far wall, three tilts, the maximum swing, and flat at mid-rail. Each pose is a flat tilt or swing; a rigid plane cannot twist.
 
 ![Distortion summary](assets/film-plane-distortion-summary.png)
 

@@ -54,8 +54,8 @@ plane, so every pose is a flat tilt or swing, or a limited flat combination of t
 
 Each render traces the film back through the pinhole to two scenes at D = 8 m: a checker grid (600mm
 cells, rings at 1 m intervals) and a cityscape with a 1,800mm figure at the center. Renders are shown as
-the film records them, inverted. Tilt poses turn about the mid-rail center; the two flat poses sit at
-the far and near ends of the rail travel.
+the film records them, inverted. Tilt poses turn about the mid-rail center; the flat poses sit at the far
+end of the rail travel (R0) and at mid-rail (R5).
 
 <!-- brochure:skip -->
 <!-- BEGIN filmpose:render-table -->
@@ -66,7 +66,7 @@ the far and near ends of the rail travel.
 | R2 | Strong tilt | 31.5° | 0° | top edge 609mm, bottom edge 1,704mm from the pinhole | ![R2](assets/film-plane-distortion-r2.png) |
 | R3 | Max tilt | 40° | 0° | top edge 484mm, bottom edge 1,829mm from the pinhole | ![R3](assets/film-plane-distortion-r3.png) |
 | R4 | Max swing | 0° | 28° | left edge 126mm, right edge 2,187mm from the pinhole | ![R4](assets/film-plane-distortion-r4.png) |
-| R5 | Flat — near | 0° | 0° | whole plane 76mm from the pinhole | ![R5](assets/film-plane-distortion-r5.png) |
+| R5 | Flat — mid-rail | 0° | 0° | whole plane 1,156mm from the pinhole | ![R5](assets/film-plane-distortion-r5.png) |
 <!-- END filmpose:render-table -->
 <!-- brochure:endskip -->
 
@@ -80,8 +80,8 @@ the far and near ends of the rail travel.
 - **R1–R3, tilt:** the top of the film comes toward the pinhole, so the top of the image compresses and the
   bottom stretches. At the maximum tilt the grid's rows converge strongly toward the top.
 - **R4, swing:** the same effect across the width. The near edge compresses and the far edge stretches.
-- **R5, flat near the pinhole:** the whole plane is close to the pinhole, so the field of view becomes very
-  wide and the scene shrinks to fine texture.
+- **R5, flat at mid-rail:** the plane at about half the distance of R0. The image is undistorted, but
+  the same scene lands smaller on the film, so the frame takes in a wider view than R0.
 
 The renders and the pose table come from one set of poses (`src/generators/film_plane_poses.py`),
 derived from the film-plane constants and checked against the rail travel. A commit is blocked if this

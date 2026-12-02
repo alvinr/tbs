@@ -42,7 +42,7 @@ RENDERS = [
     ("R2", "Strong tilt", MID_DEPTH, 31.5, 0.0, "Strong keystone"),
     ("R3", "Max tilt", MID_DEPTH, MAX_TILT_DEG, 0.0, "The design maximum tilt"),
     ("R4", "Max swing", MID_DEPTH, 0.0, MAX_SWING_DEG, "The design maximum swing"),
-    ("R5", "Flat — near", FP_Y_MIN, 0.0, 0.0, "The plane flat at the near end of its rails"),
+    ("R5", "Flat — mid-rail", MID_DEPTH, 0.0, 0.0, "The plane flat at mid-rail: a wider view of the same scene"),
 ]
 
 

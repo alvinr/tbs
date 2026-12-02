@@ -358,7 +358,7 @@
 
 ![Film Plane Distortion — R4 Max swing](assets/film-plane-distortion-r4.png)
 
-![Film Plane Distortion — R5 Flat at the near wall](assets/film-plane-distortion-r5.png)
+![Film Plane Distortion — R5 Flat at mid-rail](assets/film-plane-distortion-r5.png)
 
 ![Film Plane Distortion — Summary Grid](assets/film-plane-distortion-summary.png)
 

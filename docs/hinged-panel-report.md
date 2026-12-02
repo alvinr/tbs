@@ -20,7 +20,7 @@ time without opening the panel or breaking the light seal. For emergency egress,
 - Inward swing (into the container, about the Ø89 pivot) for full-width loading access (IBC totes, equipment) — the panel opens inward only; a frame stop takes the outward direction
 - ~<!-- BEGIN fact:panel_swing_deg -->56<!-- END fact:panel_swing_deg -->° transport swing about the Ø89 pivot post — carries the B2 punch-out bay inboard of the ISO container doors (clears the closed-door inner face by +<!-- BEGIN fact:swung_door_clearance_mm -->29<!-- END fact:swung_door_clearance_mm -->mm) + hardware
 - Emergency egress operable from inside without tools
-- Weatherproof for outdoor field deployment (IP44 rated seals)
+- Weatherproof for outdoor field deployment (seals against splash and rain)
 - Single-person mode conversion (~10 minutes)
 
 <!-- brochure:skip -->
@@ -240,7 +240,7 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Axle-beam notch penetration (×4) | Closed-cell EPDM foam gasket wrapping each axle beam where it passes through the notched fixed housing skin, bedded with a DP8010/silicone bead — a **static** beam↔skin light-seal at the 4 penetrations (Light-Trap Sheets 2, 9 and 10; part `ll-beam-notch-seal`) |
 | Drum-to-housing running gap | <!-- BEGIN fact:lt_run_gap_mm -->16<!-- END fact:lt_run_gap_mm -->mm radial clearance, closed by **4 vertical strip brushes** ([McMaster 74405T126](https://www.mcmaster.com/74405T12-74405T126/) — 5/16″ metal backing, 0.010″ black nylon, 17.5mm bristle), each in a **center-channel aluminum holder** ([McMaster 8813T426](https://www.mcmaster.com/8813T42-8813T426/), 0.480″ / 12.2mm tall, 1.25″ flange) whose flange is **DP8010-bonded + blind-riveted** either side of the channel (backup washers on the inside face) to the rotating drum OD at 93° spacing. The bond is the primary attachment (it spreads the load so nothing pulls through the soft HDPE); the rivets clamp during cure and back it up. The channel hangs into the gap, 3.8mm clear of the bore, and the bristles lay over onto the fixed housing bore. One continuous 8 ft piece per line, stopping short of the end-seal bands. Strip count set by the Light-Trap Sheet 7 light-path study (93° ≤ the 100° housing material arc, so a strip always seals each arc between the openings at every rotation) — see Light-Trap Sheets 4 and 7 |
 | Housing-to-panel gap (top/bottom caps) | The floor/roof caps are plain plates riveted to the outside of the top/bottom frame beams; the housing outer skin extends to the beam outer faces and its edge butts the cap underside, closed by a silicone caulk bead (Sheet 7 Detail A) |
-| Weather rating | IP44 (splash and rain protection) |
+| Weather | Sealed against splash and rain |
 
 ### 3.4 Drum Hardware
 

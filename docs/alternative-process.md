@@ -10,10 +10,10 @@
 ## 1. Introduction — The Hazard
 
 Mike Ware's New Cyanotype formula includes a trace of **ammonium dichromate**: 0.1 g per 100 ml of sensitizer.
-He adds it as a preservative, which gives the sensitizer a shelf life of years, and it also raises the
-contrast. He notes that it "does introduce a toxic substance into the working environment", and that it may
+Its added as a preservative, which gives the sensitizer a shelf life of years, and it also **raises the
+contrast**. He notes that it "does introduce a toxic substance into the working environment", and that it may
 be left out to satisfy safety rules, at the cost of contrast and shelf life
-([Ware, *Cyanomicon* pp222, 226](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)). TBS-001 leaves it out.
+([Ware, *Cyanomicon* pp222, 226](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)). TBS-001 leaves it out to avoid potential carcinogens.
 This page describes how the full formula can be used: the operating changes and the safety measures it requires.
 
 The dichromate brings chromium(VI) into the process. The hazard basis is in [Chemistry and Toxicology](chemistry-toxicology-report.md):

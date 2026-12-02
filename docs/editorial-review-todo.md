@@ -116,7 +116,7 @@ them unchecked (they are *skip*, not *to-do*).
 
 - [ ] all-diagrams.md  *(N/A — diagram gallery, no prose)*
 - [ ] engineering-diagrams.md  *(N/A — diagram gallery)*
-- [ ] distortion-renders.md  — 2026-12-02: now "Film Plane Distortion", merged with film-plane-mechanism-analysis.md: purpose, projection geometry for the rigid plane (§2), generated render table + summary + reading notes (§3), sources (§4). Ready for review.
+- [x] distortion-renders.md  — confirmed complete (owner) 2026-12-02. Now "Film Plane Distortion", merged with film-plane-mechanism-analysis.md: purpose, projection geometry for the rigid plane (§2), generated render table + summary + reading notes (§3), sources (§4). Renders R0–R5 in display order, film-to-pinhole distance on each; cityscape adds solid ray-traced figures at center and 6 m off-axis (off-axis 1/cos stretch, tilt lean, swing squeeze); amber distance rings.
 - [ ] component-dependency-map.md  *(N/A — injected machine doc)*
 - [ ] component-dimension-audit.md  *(N/A — audit table)*
 - [ ] licensing.md  *(N/A — license boilerplate)*

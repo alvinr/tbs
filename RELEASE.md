@@ -41,6 +41,7 @@ is no separate publish step to run afterward.
 
 ### Change log (running)
 
+- **Chemistry and Toxicology: what/why pass.** Every short-form citation is now hyperlinked (one SDS was cited with no source entry); the pH statements are scoped to the Brown buffer (IBC-4 takes water above it); a broken link to the chromium waste limits is fixed; one arithmetic statement corrected (0.03% of the iron-bound cyanide reaches, not exceeds, the drinking-water limit).
 - **Chemical names made consistent across the reports:** "ammonium iron(III) oxalate", "AmFe", "KFe", "FAC" and "AgNO₃" now read ferric ammonium oxalate, potassium ferricyanide, ferric ammonium citrate and silver nitrate (Water System, Chemistry and Toxicology, Project Summary, Funding Proposal, Ventilation, Cost Breakdown, Process Comparison, Alternative Process, Operating Manual Part B label, TBS-002); the site index blurb named the wrong sensitizer (citrate, not oxalate).
 - **Wash-Water Classification: what/why pass.** The rules now cover all four hazardous-waste characteristics (toxicity, corrosivity, reactivity; ignitability n/a), with a per-characteristic result; the two confirmation tests (bench before the build, totes before the first disposal) are linked to where they are done.
 - **Sensitizer Trials scoped to before construction** (bench trials, and T4 in the TBS-002 camera scaled to TBS-001's f-number); T5 rewritten as a sample-and-ship procedure for an accredited lab. The one-time wash-water confirmation on the real totes is now an Operating Manual §5.4 step before the first disposal.

@@ -140,7 +140,10 @@ What this means for the system:
   ([Operating Manual §4.2](operating-manual.md)). The white LEDs give off almost no ultraviolet, the band the
   sunlight findings above rest on. No source gives a rate for visible light over a wash of a few minutes, so
   the tray is where free cyanide could form and hydrogen cyanide could escape, not where it is shown to.
-- **Totes.** They are opaque and closed, which keeps the stored water in the dark regime.
+- **Totes.** They are opaque, which keeps the stored water in the dark regime, so little free cyanide forms
+  in storage. They are not sealed: each breathes through a pressure/vacuum vent that pushes headspace air out
+  into the container as the tote fills ([Plumbing Report §3.1](plumbing-report.md)). Whatever hydrogen cyanide
+  does form in a tote can leave that way. No source measures it.
 - **Citric acid.** Dosing lowers the pH, and lower pH speeds decomposition. No data was found for citric acid at
   the dosing strength (§9).
 
@@ -185,7 +188,7 @@ hydrogen cyanide and cyanogen ([Cyanomicon p109](https://www.mikeware.co.uk/down
   dissolved iron(III) therefore makes a light-sensitive mixture; the opaque tote keeps it dark.
 - **Ammonium.** The pKa of ammonium is 9.25 ([PubChem 222](https://pubchem.ncbi.nlm.nih.gov/compound/222)). At
   pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi -->, the Brown buffer range, only 0.06–1.75% is free ammonia (derived), so the Brown tote gives off negligible
-  ammonia. The fraction rises steeply above pH 8; water above the buffer range goes to IBC-4, which stays closed.
+  ammonia. The fraction rises steeply above pH 8; water above the buffer range goes to IBC-4, whose headspace vents into the container through its breather as it fills.
 
 ### 3.5 Filter train
 
@@ -301,7 +304,7 @@ controls chromium(VI) requires.
    [Alternative Process](alternative-process.md). Its findings (where the dichromate goes, the chromium(VI)
    spray mist, sensitization through the finished fabric, chromium-bearing filters and sludge) are carried in
    that report.
-2. **Light is what frees cyanide.** The opaque, closed totes are a chemical control as well as a convenience.
+2. **Light is what frees cyanide.** The opaque totes are a chemical control as well as a convenience; their breathers are the one path by which gas formed in storage reaches the container air.
    Free cyanide forms where the wash water sees light (the wash tray), and leaves as hydrogen cyanide at the
    project's pH.
 3. **The collected water carries hundreds of mg/L of iron-bound cyanide and ammonium nitrogen** (§2.3). Both

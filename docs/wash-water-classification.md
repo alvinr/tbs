@@ -33,8 +33,8 @@ is held below the alkaline range that breaks it down ([Water System Report §2.2
 
 The collected water is therefore classified **non-hazardous**: both totes go to a liquid-waste hauler or a
 wastewater plant that accepts it. A **one-time check** (fish toxicity, cyanide, metals) confirms it: first on
-bench-washed muslin before the build, then once on the collected water before the first disposal
-([Sensitizer Trials](sensitizer-trials.md) T5). A failure means the water is hazardous; the classification and the disposal route are then revised.
+bench-washed muslin before the build ([Sensitizer Trials](sensitizer-trials.md) T5), then once on the
+collected water before the first disposal ([Operating Manual §5.4](operating-manual.md)). A failure means the water is hazardous; the classification and the disposal route are then revised.
 
 ---
 

@@ -12,9 +12,11 @@ yields. This page lists the trials needed to lock the [operating manual](operati
 §0.2 / §0.3 / §2.4 recipe and the [master shopping list](master-shopping-list.md) /
 [cost breakdown](project-cost-breakdown.md) quantities.
 
-**These can be run post-construction at full scale, or — preferably first — on the
-[TBS-002 proof-of-concept](mini-tbs/mini-tbs-poc.md) at small scale** to converge cheaply before
-mixing kilograms of chemistry.
+**All of these trials run before the container is built:** T1–T3 and T5 on the bench, and T4 in the
+[TBS-002 proof-of-concept](mini-tbs/mini-tbs-poc.md) camera. They converge the recipe cheaply before
+kilograms of chemistry are mixed. Checks that need the built container are operating steps, in the
+[Operating Manual](operating-manual.md): the first-print test strip (§3.1) and the wash-water
+confirmation before the first disposal (§5.4).
 
 ---
 
@@ -126,21 +128,25 @@ wasting chemistry.
 
 ### 4.4 T4 — Exposure Calibration at the Locked Recipe
 **Goal:** baseline exposure time in full sun once T1–T3 fix the recipe (feeds [Operating Manual §3.1](operating-manual.md)).
-- Pin test strips (coated at the locked recipe) to the image plane, in camera, on the [TBS-002
-  proof-of-concept](mini-tbs/mini-tbs-poc.md) first and then on the full plane. Aim the camera at an
-  even, sunlit subject.
-- Expose a series of strips in steps of 1.4× (half a stop), starting at half the predicted
-  time in [Operating Manual §3.1](operating-manual.md) and ending at twice it.
-- Read the density of each strip, as in [§3.2](#32-reading-density).
-- **Output:** the baseline is the shortest time whose density is within 0.1 of the longest
-  exposure's.
+- Pin muslin strips, coated at the locked recipe, to the film plane of the
+  [TBS-002](mini-tbs/mini-tbs-poc.md) camera. Aim it at an even, sunlit subject.
+- Expose a series of strips in steps of 1.4× (half a stop), from half to twice the TBS-002 starting
+  time ([TBS-002 §8](mini-tbs/mini-tbs-poc.md)). Wash and dry them as in [§3.1](#31-step-tablet-exposure).
+- Read the density of each strip, as in [§3.2](#32-reading-density). The TBS-002 baseline is the
+  shortest time whose density is within 0.1 of the longest exposure's.
+- Scale it to TBS-001 by the square of the f-number ratio: × (1087 / 576)² ≈ 3.6, for f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->
+  against TBS-002's f/576. Cyanotype needs no reciprocity correction, so the scaling is direct
+  ([TBS-002 §8](mini-tbs/mini-tbs-poc.md)).
+- **Output:** the TBS-001 baseline exposure for [Operating Manual §3.1](operating-manual.md). The
+  manual's test strip confirms it on the first print.
 
 ### 4.5 T5 — Wash-Water Check (One-Time)
 
 [Wash-Water Classification](wash-water-classification.md) classifies the collected wash water as
 non-hazardous. Part of that rests on a one-time measurement. It runs first as a **bench test alongside
-T1**, on a 1 m² muslin piece, so the disposal route is known before the container is built, and is
-then confirmed once on the real totes.
+T1**, on a 1 m² muslin piece, so the disposal route is known before the container is built. A
+one-time confirmation on the real totes, before the first disposal, is an operating step
+([Operating Manual §5.4](operating-manual.md)).
 
 The work here is making the wash water and getting samples of it to an accredited lab. The lab runs
 the analyses; this project reads the lab report against the pass criteria.
@@ -211,18 +217,6 @@ Containers, preservation and holding times follow [40 CFR 136.3 Table II](https:
 - **Output:** the non-hazardous classification on record for the liquid-waste hauler or wastewater
   plant. A failure means the water is hazardous; the classification and the disposal route are then revised.
 
-#### 4.5.4 Confirmation on the Totes
-
-After the first prints in the container, and before the first disposal, sample IBC-4 (and IBC-3 if
-it is to be pumped out) once, for the same analyses:
-
-1. Draw the sample through the tote's pump-out camlock, using the pump-out lineup in
-   [Operating Manual §5.4](operating-manual.md): IBC-4 through X4 (P-03, BV-15), IBC-3 through X3
-   (P-05). Run off about 1 L into a waste container to clear the line, then fill a clean polyethylene
-   container. Don't sample at the bottom clean-out: it holds settled residue, not the mixed water.
-2. Fill, label, pack and ship as in §4.5.2 steps 4–6.
-3. Read the lab report against the pass criteria in §4.5.3.
-
 ---
 
 ## 5. Acceptance and Sign-Off
@@ -233,8 +227,7 @@ coat count, and T1 fixes the coverage. On sign-off, cascade the numbers into
 [Cost Breakdown](project-cost-breakdown.md), and
 mark this page **CLOSED** with the chosen values recorded.
 
-The wash-water check closes separately. T5 closes on its bench result plus the one-time
-confirmation on the totes. Its result goes into the [Wash-Water Classification](wash-water-classification.md) report
+The wash-water check closes separately, on the T5 bench lab result. Its result goes into the [Wash-Water Classification](wash-water-classification.md) report
 and the manual's disposal steps ([Operating Manual §5.4](operating-manual.md)).
 
 ---

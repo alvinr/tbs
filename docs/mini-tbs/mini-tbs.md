@@ -77,9 +77,8 @@ Where it sits in the larger picture:
 
 - It is **lensless (pinhole)** photography making a **camera image** — a real scene projected through a hole — not a photogram or a contact print.
 - It belongs to a **family of alternative processes** (Van Dyke brown, salt print, palladium) that share the same coat–expose–wash workflow. Cyanotype is the entry point; a class that masters it can move to the others on the same paper.
-- It is the **same process as TBS-001**, the 20-foot container camera. That camera has about 5× this one's focal length, and at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> against f/576 it needs about 3× the exposure.
 
-**Teaching extensions** once the basic print works: change the subject or the exposure (bracketing); enlarge or shrink the pinhole to trade sharpness for speed; tone the finished blue print brown with tea or tannin; or graduate to a second alternative process on the same equipment.
+**Teaching extensions** once the basic print works: change the subject or the exposure (bracketing); swap the 1/32" pinhole for a 1/16" one to trade sharpness for speed (§8); tone the finished blue print brown with tea or tannin; or graduate to a second alternative process on the same equipment.
 
 ## 5. Running a Session
 
@@ -197,6 +196,35 @@ This is the exposure-scaling calculation students can do on paper. Say a class d
 Cyanotype is an iron-based process and does **not** exhibit classical Schwarzschild reciprocity failure, so its response stays linear even over these multi-minute exposures — the estimate holds without a long-exposure fudge factor.
 
 This is a real advantage of cyanotype for pinhole work: a silver-gelatin paper at f/576 would need a correction for the long exposure ([Schwarzschild, 1900](https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S)).
+
+### Two Pinholes: 1/32" vs 1/16"
+
+The camera works with either of two common drill bits, and making one print with each is the clearest
+way to see the pinhole trade-off. Doubling the bit from 1/32" to 1/16" doubles the hole's diameter:
+
+1. **Area goes as the square of the diameter.** Twice the width is 2² = **4× the area**, so 4× the light
+   reaches the paper.
+2. **The f-number halves.** The f-number is focal length ÷ hole diameter: 457 ÷ 0.79 = f/576 becomes
+   457 ÷ 1.59 = f/288.
+3. **The exposure drops to a quarter.** Time goes as the f-number squared: (288 ÷ 576)² = ¼, so the
+   10-minute print takes about 2½ minutes.
+4. **The image gets blurrier.** The 1/16" hole is well above the 0.95mm optimum (§7), so each point of the
+   scene lands on the paper as a disc about as wide as the hole.
+
+| Bit | Hole | f-number | Exposure, full sun | Finest detail on the print |
+|---|---|---|---|---|
+| 1/32" | 0.79mm | f/576 | ~10 min | ~0.4mm — crisp at arm's length |
+| 1/16" | 1.59mm | f/288 | ~2½ min | ~1.2mm — edges visibly soft |
+
+*Finest detail from Young's pinhole resolution model ([Young, "Pinhole Imagery," 1972](https://doi.org/10.1119/1.1986624)).*
+
+**The classroom choice.** 1/32" is the default: the sharper print. 1/16" suits a class that needs a short
+exposure (younger students, a short period, a cloudy day), at the cost of a softer picture; time it closely,
+since 30 seconds is now a 20% error.
+
+**The experiment.** Drill one pinhole plate with each bit (§9.4) and photograph the same scene with each,
+taping the plates in turn over the 2 × 2 inch opening. Students predict the second exposure time from the
+first using the f-number law, check it, and compare the sharpness of the two prints side by side.
 
 ### Adjust for Conditions
 
@@ -530,3 +558,4 @@ Its Budget Summary gives the cost by category.
 5. [Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography," *ApJ*, Vol. 11, 1900, pp. 89–91](https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S).
 6. [Stroebel, L., Compton, J., Current, I., Zakia, R., *Basic Photographic Materials and Processes*, 3rd ed., Focal Press, 2009](https://openlibrary.org/search?q=Basic+Photographic+Materials+and+Processes).
 7. [Getty Conservation Institute, *Atlas of Analytical Signatures of Photographic Processes — Cyanotype*, 2013](https://www.getty.edu/publications-reports/item/2K7KZT).
+8. [Young, M., "Pinhole Imagery," *Am. J. Phys.* 40, 1972](https://doi.org/10.1119/1.1986624) — the resolution model behind the §8 two-pinhole table.

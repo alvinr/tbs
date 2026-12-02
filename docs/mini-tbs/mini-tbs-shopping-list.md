@@ -156,7 +156,7 @@ The leftover chemistry is enough for extended testing, workshops, or demonstrati
 
 1. **Boxes:** You need two identical 18×18×16" corrugated boxes. Buy both from the same supplier for a perfect match. U-Haul, Home Depot, Lowe's, and Staples all carry equivalent sizes. The key specification is the 18" depth (which becomes the focal length).
 
-2. **Drill bit:** The 1/32" size is stocked in the drill bit aisle at Home Depot, usually in a small-bits assortment pack. A single bit is ~$4. Buying a set of small bits ($8–12) gives you spares.
+2. **Drill bit:** The 1/32" size is stocked in the drill bit aisle at Home Depot, usually in a small-bits assortment pack. A single bit is ~$4. Buying a set of small bits ($8–12) gives you spares. A set that includes 1/16" also covers the two-pinhole comparison ([Mini-TBS §8](mini-tbs.md)).
 
 3. **Chemistry lead time:** Bostick & Sullivan and Photographers' Formulary ship within 1–3 business days to most US addresses. Plan 5–7 days from order to delivery.
 

@@ -87,7 +87,7 @@ end of the rail travel (R0) and at mid-rail (R1).
   position works like a zoom.
 - **R2 and R3, tilt:** the top of the film comes toward the pinhole, so the top of the image compresses and
   the bottom stretches. At the maximum tilt the grid's rows converge strongly toward the top, and the
-  side figure leans toward the center while the center figure stays upright.
+  side figure leans while the center figure stays upright.
 - **R4 and R5, swing:** the same effect across the width. The near edge compresses and the far edge
   stretches, so the side figure, on the near side, is squeezed narrower and shorter than the center figure.
 

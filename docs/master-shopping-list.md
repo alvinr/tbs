@@ -23,9 +23,9 @@ All prices USD.
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $268 | $280 |
 | 8. Cooling & ventilation | $972 | $1,122 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
-| 10. Printmaking tools & consumables | $421 | $432 |
+| 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$29,193** | **~$37,531** |
+| **TOTAL (base build + 50-print run)** | **~$29,208** | **~$37,535** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -518,10 +518,10 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Reflection gray scale, Kodak/Tiffen Q-13](https://www.bhphotovideo.com/c/product/26662-REG/Kodak_1527654_Color_Separation_Guide_and.html) (041771527655) | 1 ea | B&H | print-tools | $58 |
 | Spirit level, 24in | 1 ea | Local fab | print-tools | $15 |
 | Spray bottle, 1 liter | 2 ea | Amazon | print-tools | $15 |
-| [Step tablet, 21-step transmission (Stouffer T2115)](https://www.stouffer.net/Productlist.htm) (T2115) | 1 ea | Stouffer | print-tools | $9–$20 |
+| [Step tablet, 21-step transmission, calibrated (Stouffer T2115C)](https://www.stouffer.net/Productlist.htm) (T2115C) | 1 ea | Stouffer | print-tools | $24 |
 | Sunscreen SPF 50+, pump bottle | 2 ea | Amazon | safety | $20 |
 | UV-blocking safety glasses | 2 pair | Amazon | print-tools | $20 |
-| **tools-safety subtotal** | | | | **$839–$850** |
+| **tools-safety subtotal** | | | | **$854** |
 
 ### water-equipment
 
@@ -587,7 +587,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Signature Solar | 1 | electrical-distribution | $30 |
 | SK Grimes | 1 | optics | $10–$30 |
 | CountryMax (Aqueon) | 1 | seals-gaskets | $17–$25 |
-| Stouffer | 1 | tools-safety | $9–$20 |
+| Stouffer | 1 | tools-safety | $24 |
 | misterworker | 1 | plumbing-fittings | $14 |
 | shared (Plywood Cut Sheets) | 3 | timber-ply | $0 |
 | (cut from walkway-right-bearer) | 2 | fasteners-hardware | $0 |

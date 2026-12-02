@@ -254,7 +254,7 @@ and the manual's disposal steps ([Operating Manual §5.4](operating-manual.md)).
 
 | Item | Specification | Qty | Used in |
 |------|---------------|-----|---------|
-| Step tablet, [Stouffer T2115](http://www.stouffer.net/TransPage.htm) | 21-step transmission, 0.15 density per step to 3.05, ½ × 5 in | 1 | T2, T3, Alternative Process A1 |
+| Step tablet, [Stouffer T2115C](http://www.stouffer.net/TransPage.htm) | 21-step transmission, 0.15 density per step to 3.05, ½ × 5 in; calibrated (measured density per step supplied) | 1 | T2, T3, Alternative Process A1 |
 | Reflection gray scale, [Kodak/Tiffen Q-13](https://www.kodak.com/en/motion/page/color-separation-guides-and-gray-scales) | 20 steps, 0.10 density per step, 0.0–1.90 | 1 | Flatbed reading ([§3.2](#32-reading-density)) |
 | Reflection densitometer | Red-channel reading | — | Borrowed if available; not purchased |
 | Flatbed scanner | 48-bit color, 600 dpi, corrections off | — | Assumed available; not purchased |

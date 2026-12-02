@@ -124,7 +124,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] 0.4.1 — Part A bottle, sealed and labeled
 - [ ] 0.4.2 — Part B bottle, sealed and labeled
 - [ ] 0.4.3 — 3 × 2-liter graduated mixing jugs
-- [ ] 0.4.4 — Funnel and stirring rod
+- [ ] 0.4.4 — Funnel, stirring rod and paper filters
 - [ ] 0.4.5 — Digital scale (1 g resolution)
 - [ ] 0.4.6 — 18" foam rollers + 2 roller trays (one set per coat)
 - [ ] 0.4.7 — 4" foam brushes (edges)
@@ -361,7 +361,9 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 - [ ] 2.4.1 — Put on nitrile gloves, UV-blocking glasses and the apron.
 - [ ] 2.4.2 — Pour equal volumes of Part A and Part B (from the chemistry prep shelf) into the third jug.
 - [ ] 2.4.3 — Stir gently (it turns yellow-green).
-- [ ] 2.4.4 — Pour it into the roller tray.
+- [ ] 2.4.4 — Check the mix for green crystals: potassium ferric oxalate, which Ware filters out of his sensitizer ([Ware, *Cyanomicon* pp219–222](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)).
+- [ ] 2.4.5 — Crystals present: pour the mix through a paper filter in the funnel into the roller tray.
+- [ ] 2.4.6 — No crystals: pour it into the roller tray.
 
 > **Mixed sensitizer:** work quickly; coat straight away.
 

@@ -23,9 +23,9 @@ All prices USD.
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $268 | $280 |
 | 8. Cooling & ventilation | $972 | $1,122 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
-| 10. Printmaking tools & consumables | $423 | $428 |
+| 10. Printmaking tools & consumables | $427 | $432 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$29,195** | **~$37,527** |
+| **TOTAL (base build + 50-print run)** | **~$29,199** | **~$37,531** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -511,6 +511,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Nitrile gloves, box of 100](https://www.amazon.com/dp/B0CMZ5VXMS) (B0CMZ5VXMS) | 2 box | Amazon | water | $30 |
 | Non-contact voltage tester | 1 ea | Amazon | safety | $25 |
 | Paint roller tray, 18in | 2 ea | Local fab | print-tools | $10 |
+| Paper coffee filters, #4 cone (100-pack) | 1 pack | Amazon | print-tools | $4 |
 | [pH calibration solution set](https://www.amazon.com/dp/B09DCP4HNH) (B09DCP4HNH) | 1 set | Amazon | water | $8 |
 | pH test strips | 1 pack | Amazon | print-tools | $10 |
 | Red LED safelight headlamp | 2 ea | Amazon | print-tools | $30 |
@@ -520,7 +521,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Step tablet, 21-step transmission (Stouffer T2115)](http://www.stouffer.net/TransPage.htm) (T2115) | 1 ea | Bostick & Sullivan | print-tools | $16–$20 |
 | Sunscreen SPF 50+, pump bottle | 2 ea | Amazon | safety | $20 |
 | UV-blocking safety glasses | 2 pair | Amazon | print-tools | $20 |
-| **tools-safety subtotal** | | | | **$842–$846** |
+| **tools-safety subtotal** | | | | **$846–$850** |
 
 ### water-equipment
 
@@ -545,7 +546,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | McMaster-Carr | 115 | adhesives-finishes, aluminum, bearings-motion, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $3,381–$3,389 |
 | Steel service center | 24 | aluminum, ducting-ventilation, steel-structural | $2,325–$3,122 |
-| Amazon | 50 | adhesives-finishes, aluminum, bearings-motion, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,454–$2,533 |
+| Amazon | 51 | adhesives-finishes, aluminum, bearings-motion, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,458–$2,537 |
 | US Plastic Corp | 14 | plastics-sheet, plumbing-fittings | $2,503 |
 | Online Metals | 6 | aluminum, stainless-sheet, steel-structural | $1,229–$1,939 |
 | Grainger | 7 | aluminum, bearings-motion, electrical-distribution, fasteners-hardware, seals-gaskets, steel-structural | $1,537 |

@@ -431,6 +431,8 @@ PARTS: list[Part] = [
          "print-tools", 3, "ea", 8, 8, "Amazon", supplier_alt="lab supply", spec="Part A, Part B, and the mixing jug for the working sensitizer (manual §0.4.3, §2.1.1); chemical-resistant plastic, never metal.", note="SKU pending — estimate (2026-11-23), source at build"),
     Part("print-funnel-rod", "Funnel + stirring rod set", "tools-safety",
          "print-tools", 1, "set", 8, 8, "Amazon", supplier_alt="lab supply", spec="Decanting Part A/B into dark bottles and stirring (manual §0.4.4).", note="SKU pending — estimate (2026-11-23), source at build"),
+    Part("print-paper-filters", "Paper coffee filters, #4 cone (100-pack)", "tools-safety",
+         "print-tools", 1, "pack", 4, 4, "Amazon", supplier_alt="grocery", spec="Filtering crystals out of the mixed sensitizer into the roller tray, in the funnel (manual §2.4.5).", note="SKU pending — estimate (2026-12-02), source at build"),
     Part("print-scale", "Digital scale, 1 g resolution, ≥2 kg", "tools-safety",
          "print-tools", 1, "ea", 25, 25, "Amazon", supplier_alt="", spec="Weighing the reagents per print (manual §0.4.5).", note="SKU pending — estimate (2026-11-23), source at build"),
     Part("print-thermo-hygrometer", "Digital thermometer-hygrometer", "tools-safety",

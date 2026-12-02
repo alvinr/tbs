@@ -28,7 +28,7 @@ from dataclasses import dataclass
 _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
-from tbs_constants import IMAGE_AREA_M2, MUSLIN_AREA_SQFT, SENSITIZER_ML_PER_M2_COAT_LO, SENSITIZER_ML_PER_M2_COAT_HI, BLUE_PER_PRINT_GAL  # noqa: E402 — chemistry tiers derive from the active-plane area
+from tbs_constants import RECOVERED_PER_PRINT_L, IMAGE_AREA_M2, MUSLIN_AREA_SQFT, SENSITIZER_ML_PER_M2_COAT_LO, SENSITIZER_ML_PER_M2_COAT_HI, BLUE_PER_PRINT_GAL  # noqa: E402 — chemistry tiers derive from the active-plane area
 
 # ── Run basis ────────────────────────────────────────────────────────────────
 PRINTS = 50 # edition size every per-run figure is based on
@@ -822,7 +822,7 @@ SECTIONS = [
 
 # Master-shopping-list-only sections (not in the cost-breakdown's 13). Low/Mid/High estimates.
 # Both reconcile to the parts registry (systems print-tools / safety); their SKUs are still pending.
-TOOLS_ITEMS = [LineItem("Printmaking tools — foam rollers + brushes, UV glasses, aprons, red headlamps, timer, step stool, spray bottles, pH strips, roller trays, mixing jugs, funnel, scale, thermo-hygrometer, level, gaffer tape + one session's consumables restock", 349, 349, 349, "2026-11-23b: +$109 — the manual §0.4 checklist tools added to the registry (SKU pending). 2026-11-23: registry-backed (print-tools), estimates pending SKUs; +$50 consumables restock (one session); was a $350–500 band incl. a consumables contingency"),
+TOOLS_ITEMS = [LineItem("Printmaking tools — foam rollers + brushes, UV glasses, aprons, red headlamps, timer, step stool, spray bottles, pH strips, roller trays, mixing jugs, funnel, paper filters, scale, thermo-hygrometer, level, gaffer tape + one session's consumables restock", 353, 353, 353, "2026-12-02: +$4 paper filters (sensitizer crystals, manual §2.4.5). 2026-11-23b: +$109 — the manual §0.4 checklist tools added to the registry (SKU pending). 2026-11-23: registry-backed (print-tools), estimates pending SKUs; +$50 consumables restock (one session); was a $350–500 band incl. a consumables contingency"),
                LineItem("Sensitizer-trial test targets — 21-step transmission step tablet + Q-13 reflection gray scale (sensitizer-trials.md Appendix A)", 74, 76, 79, "2026-12-02b: Q-13 firmed $58.50 (B&H); step tablet est $15.50–20. 2026-12-02: registry-backed (print-tools)")]
 SAFETY_ITEMS = [LineItem("Safety & PPE — first aid kit, ABC extinguisher, GFCI + voltage testers, sunscreen, water jugs", 162, 162, 162, "2026-11-23: registry-backed (safety), estimates pending SKUs; was a $120–180 band")]
 TOOLS = Section("10", "Printmaking tools & consumables", *total(TOOLS_ITEMS))
@@ -889,7 +889,8 @@ def _whole_blocks() -> dict:
             "optional-additions": (_F, emit_optional_additions), "cdl": (_F, emit_cdl_table),
             "licenses-permits": (_F, emit_licenses_permits),
             "running-per-print": (_F, emit_running_per_print),
-            "running-per-deployment": (_F, emit_running_per_deployment)}
+            "running-per-deployment": (_F, emit_running_per_deployment),
+            "ct-mass-balance": ("chemistry-toxicology-report.md", emit_mass_balance)}
 
 
 def _detail_blocks() -> dict:
@@ -1064,6 +1065,34 @@ def _amfe_g(key: str) -> int:
 
 def _ferri_g(key: str) -> int:
     return round(_tier(key).ferri_kg * 1000 / PRINTS)
+
+
+# chemistry-toxicology-report.md §2.3 mass balance — mass fractions from the molecular formulas, applied to the
+# tier masses and spread over the water recovered per print (upper bounds: the whole load leaves the print).
+_AW = {"H": 1.008, "C": 12.011, "N": 14.007, "O": 15.999, "K": 39.098, "Fe": 55.845}
+_FAO_MW = 3 * (_AW["N"] + 4 * _AW["H"]) + _AW["Fe"] + 3 * (2 * _AW["C"] + 4 * _AW["O"]) + 3 * (2 * _AW["H"] + _AW["O"])
+_FERRI_MW = 3 * _AW["K"] + _AW["Fe"] + 6 * (_AW["C"] + _AW["N"])
+N_FRAC_FAO = 3 * _AW["N"] / _FAO_MW                                  # ammonium nitrogen in (NH4)3[Fe(C2O4)3]·3H2O
+OX_FRAC_FAO = 3 * (2 * _AW["C"] + 4 * _AW["O"]) / _FAO_MW           # oxalate in the same
+CN_FRAC_FERRI = 6 * (_AW["C"] + _AW["N"]) / _FERRI_MW               # cyanide in K3[Fe(CN)6]
+
+
+def emit_mass_balance() -> str:
+    keys = ("lean", "standard", "rich")
+    L = RECOVERED_PER_PRINT_L
+    def row(label, grams, conc):
+        return f"| {label} | " + " | ".join(f"{round(g):,} g → {conc(g)}" for g in grams) + " |"
+    n = [_amfe_g(k) * N_FRAC_FAO for k in keys]
+    ox = [_amfe_g(k) * OX_FRAC_FAO for k in keys]
+    cn = [_ferri_g(k) * CN_FRAC_FERRI for k in keys]
+    rows = ["| Per print | Lean | Standard (default) | Rich |", "|---|---|---|---|",
+            "| Ferric ammonium oxalate | " + " | ".join(f"{_amfe_g(k):,} g" for k in keys) + " |",
+            "| Potassium ferricyanide | " + " | ".join(f"{_ferri_g(k):,} g" for k in keys) + " |",
+            row("Ammonium nitrogen → in the recovered water", n, lambda g: f"{round(g * 1000 / L):,} mg/L"),
+            row("Oxalate → in the recovered water", ox, lambda g: f"{g / L:.1f} g/L"),
+            row("Complexed (iron-bound) cyanide → in the recovered water", cn, lambda g: f"{round(g * 1000 / L):,} mg/L"),
+            "| Chromium (Alternative Process only) → in the recovered water | [Alternative Process §4](alternative-process.md) | | |"]
+    return "\n".join(rows)
 
 
 def _kg_fmt(v: float) -> str:
@@ -1305,7 +1334,7 @@ EXPECTED = { # the figures the docs are reconciled to (this session)
     # handle). +$47/$33/$19 cam latch Southco C2-33 → McMaster 1619A74 ($30.57 ea ×4). +$29 surround→frame blind rivets (2× 100-pack 97525A435;
     # hingepanel-bp surround round). 2026-07-27: Fan B ply → full ¾" PT 4×8 sheet $69.68 (+$40/+$20, also yields cooler base — plywood-base-12
     # retired). 2026-07-23: corner core plates 5052-H32 $293.16/sheet ×2. §6c = hinged-panel §8.1
-    "print-tools": (423, 425, 428), # 2026-12-02b: Q-13 firmed $58.50 (B&H). 2026-12-02: +$58/$68/$79 sensitizer-trial test targets (step tablet + Q-13). 2026-11-23: registry-backed tools (SKUs pending) + $50 consumables restock.
+    "print-tools": (427, 429, 432), # 2026-12-02c: +$4 paper filters. 2026-12-02b: Q-13 firmed $58.50 (B&H). 2026-12-02: +$58/$68/$79 sensitizer-trial test targets (step tablet + Q-13). 2026-11-23: registry-backed tools (SKUs pending) + $50 consumables restock.
     "safety": (162, 162, 162), # 2026-11-23: registry-backed safety & PPE (SKUs pending).
     "shelf": (268, 275, 280), # 2026-11-09: +$1 — M8 hinge-cleat washer merged onto the film SS M8-flat pack 98689A673 (retired dup 91166A270). 2026-09-08: piano hinge
     # upsized 1582A457→14835A77 extra-clearance (3in open) so the ply tee-nut row gets 25mm edge distance — +$50 ($6→$56). 2026-09-08: hinge

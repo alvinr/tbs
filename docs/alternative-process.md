@@ -491,7 +491,9 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 - [ ] A2.4.1 — Put on gloves, goggles, face shield and chemical-resistant clothing. ◆
 - [ ] A2.4.2 — Pour equal volumes of Part A and Part B (from the chemistry prep shelf) into the third jug.
 - [ ] A2.4.3 — Stir gently (it turns yellow-green).
-- [ ] A2.4.4 — Pour it into the roller tray.
+- [ ] A2.4.4 — Check the mix for green crystals (as [Operating Manual §2.4](operating-manual.md)).
+- [ ] A2.4.5 — Crystals present: pour the mix through a paper filter in the funnel into the roller tray; the used filter goes with the chromium waste.
+- [ ] A2.4.6 — No crystals: pour it into the roller tray.
 
 > **Mixed sensitizer:** work quickly; coat straight away.
 

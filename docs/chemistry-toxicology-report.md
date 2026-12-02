@@ -86,14 +86,16 @@ Each concentration assumes the whole load leaves the print and is spread over th
 ~<!-- BEGIN fact:recovered_per_print_l -->83<!-- END fact:recovered_per_print_l --> L recovered per print. That
 makes them **upper bounds**: some iron and cyanide stays in the image, and some oxalate leaves as CO₂.
 
+<!-- BEGIN costing:ct-mass-balance -->
 | Per print | Lean | Standard (default) | Rich |
 |---|---|---|---|
-| Ferric ammonium oxalate | <!-- BEGIN costing:om-amfe-g-lean -->222<!-- END costing:om-amfe-g-lean --> g | <!-- BEGIN costing:om-amfe-g-standard -->334<!-- END costing:om-amfe-g-standard --> g | <!-- BEGIN costing:om-amfe-g-rich -->668<!-- END costing:om-amfe-g-rich --> g |
-| Potassium ferricyanide | <!-- BEGIN costing:om-ferri-g-lean -->74<!-- END costing:om-ferri-g-lean --> g | <!-- BEGIN costing:om-ferri-g-standard -->112<!-- END costing:om-ferri-g-standard --> g | <!-- BEGIN costing:om-ferri-g-rich -->222<!-- END costing:om-ferri-g-rich --> g |
+| Ferric ammonium oxalate | 222 g | 334 g | 668 g |
+| Potassium ferricyanide | 74 g | 112 g | 222 g |
 | Ammonium nitrogen → in the recovered water | 22 g → 263 mg/L | 33 g → 395 mg/L | 66 g → 790 mg/L |
-| Oxalate → in the recovered water | 137 g → 1.7 g/L | 206 g → 2.5 g/L | 412 g → 5.0 g/L |
+| Oxalate → in the recovered water | 137 g → 1.6 g/L | 206 g → 2.5 g/L | 412 g → 5.0 g/L |
 | Complexed (iron-bound) cyanide → in the recovered water | 35 g → 423 mg/L | 53 g → 640 mg/L | 105 g → 1,268 mg/L |
 | Chromium (Alternative Process only) → in the recovered water | [Alternative Process §4](alternative-process.md) | | |
+<!-- END costing:ct-mass-balance -->
 
 Three comparisons put these figures in scale:
 
@@ -295,18 +297,15 @@ controls chromium(VI) requires.
    [Alternative Process](alternative-process.md). Its findings (where the dichromate goes, the chromium(VI)
    spray mist, sensitization through the finished fabric, chromium-bearing filters and sludge) are carried in
    that report.
-2. **Ware filters off a crystal crop.** His New Cyanotype mixes the hot solutions, cools them for 2 hours or
-   more, and filters off about 15 g of potassium ferric oxalate crystals per 100 cc ([Cyanomicon pp219–222](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)). The
-   project mixes Parts A and B 3:1 with no filtration step.
-3. **Light is what frees cyanide.** The opaque, closed totes are a chemical control as well as a convenience.
+2. **Light is what frees cyanide.** The opaque, closed totes are a chemical control as well as a convenience.
    Free cyanide forms where the wash water sees light (the wash tray), and leaves as hydrogen cyanide at the
    project's pH.
-4. **The collected water carries hundreds of mg/L of iron-bound cyanide and ammonium nitrogen** (§2.3). Both
+3. **The collected water carries hundreds of mg/L of iron-bound cyanide and ammonium nitrogen** (§2.3). Both
    belong on the hauler's waste profile. The one-time cyanide checks (the bench test, [Sensitizer Trials](sensitizer-trials.md)
    T5, and the tote sample, [Operating Manual §5.4](operating-manual.md)) report both total and free cyanide.
-5. **KDF-55 runs below its rated pH.** The Brown buffer target of pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> overlaps the bottom of KDF-55's rated range,
+4. **KDF-55 runs below its rated pH.** The Brown buffer target of pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> overlaps the bottom of KDF-55's rated range,
    and no data covers its copper and zinc release at that pH.
-6. **Spent filters and sludge carry iron cyanides** (§3.5).
+5. **Spent filters and sludge carry iron cyanides** (§3.5).
 
 ---
 

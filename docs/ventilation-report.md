@@ -185,6 +185,8 @@ The table sets the fan, cooler and shade duty for each phase of a session. The f
 
 **Forced ventilation for darkroom chemistry:** Cyanotype chemistry uses ferric ammonium oxalate and potassium ferricyanide, which give off low-level fumes during mixing and application, so the fans run whenever chemistry is handled. Fan B (intake) and Fan A (exhaust) work in series, so the fresh-air exchange is the **~200 CFM through-flow** — giving roughly **14 air changes per hour** in the container's ~25 m³ free-air volume — above the **≥10 ACH** recommended for darkroom dilution ventilation ([Kodak / darkroom-safety guidance](https://nontoxic-print.com/safety-of-darkroom-photography/), which also gives an equivalent **170 CFM** per processor). When the evaporative cooler runs it supplies a further **~300 CFM of 100% outside air** (its <!-- BEGIN fact:cooler_cfm_rated -->1,300<!-- END fact:cooler_cfm_rated --> CFM rated output, run on LOW to match the Ø200 duct), lifting the turnover past **30 ACH** during coating and development.
 
+**Gases from the wash water:** the wash tray and the tote breathers can release hydrogen cyanide and ammonia into the container air. Both are expected at very low levels: Ware judges the hydrogen cyanide from oxalate cyanotype insignificant, and at the Brown buffer pH under 2% of the ammonium is free ammonia. The totes vent as they fill, during development, when the fans are already running. Neither gas has been measured in the container ([Chemistry and Toxicology §3.1, §3.4, §9](chemistry-toxicology-report.md)).
+
 ---
 
 ## 8. Electrical Integration

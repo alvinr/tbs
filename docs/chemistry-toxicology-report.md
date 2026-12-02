@@ -344,6 +344,7 @@ These points have no fetched source and are not relied on above:
   pH 6–6.5;
 - whether activated carbon catalyzes cyanide release;
 - hydrogen cyanide release from ferricyanide with citric acid at 10 g/L;
+- how much hydrogen cyanide and ammonia the tote breathers release into the container air;
 - glove-maker permeation data for dichromate solutions;
 - the particle size of Prussian blue in the wash water;
 - wastewater-plant acceptance limits for iron cyanides;

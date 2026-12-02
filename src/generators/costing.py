@@ -588,7 +588,7 @@ def _pct(mid: int, cap: int) -> str:
 # below). The roll-up (the figure that drives the report) and both still-available levers
 # (container, solar) derive. The decided levers (tray, battery, valves) keep their declared estimate
 # bands BY DESIGN — each is a path NOT taken (decided against or already standard), so pricing a full
-# alternative BOM (poly tray, galvanized-steel grating vs the §5 GRP premium) would single-source
+# alternative BOM (poly tray) would single-source
 # numbers for options that will never be built. Nothing here is pending.
 def _lever_container() -> int:
     return SCEN_B["container"] - SCEN_A["container"] # CW − WWT grade delta (computed)
@@ -1010,6 +1010,8 @@ def _inline_blocks() -> dict:
         "ca-savings-low": (_CA, lambda: f"${_savings_rollup()[0]:,}"),
         "ca-savings-pct-low": (_CA, lambda: f"{_savings_pct()[0]}"),
         "ca-lightlock-mid": (_CA, lambda: f"${total(LIGHTLOCK)[1]:,}"),
+        "ca-grp-low": (_CA, lambda: f"${next(li for li in WALKWAY if li.label.startswith('Molded GRP grating')).low:,}"),
+        "ca-grp-high": (_CA, lambda: f"${next(li for li in WALKWAY if li.label.startswith('Molded GRP grating')).high:,}"),
         "spray-low": ([_PT], lambda: f"${_pt_line('Spray bar').low:,}"),
         "spray-high": ([_PT], lambda: f"${_pt_line('Spray bar').high:,}"),
         "tray-spray-total-low": (_PT, lambda: f"${_pt_line('Processing tray').low + _pt_line('Spray bar').low:,}"),

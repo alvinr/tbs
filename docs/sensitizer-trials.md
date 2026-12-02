@@ -57,8 +57,11 @@ measure the same two things on a coated test strip, read the same way.
 2. Lay the [step tablet](#appendix-a-test-materials) on the strip, emulsion side down, with an
    uncovered area of at least 25 × 25mm beside it, and hold both flat under clear glass.
 3. Expose in full sun. Every strip in a comparison gets the same exposure, in the same session.
-4. Develop and wash as in production ([Operating Manual §4.2](operating-manual.md)), then dry flat in the dark.
-5. Label each strip on the back with tier, coat count and exposure time.
+4. Wash in three baths of clean water, 5 minutes each with gentle agitation. That matches the three
+   5-minute passes of production development ([Operating Manual §4.2](operating-manual.md)).
+5. Dry in room light or shade, as production prints dry ([Operating Manual §4.3](operating-manual.md)),
+   and read the strip no sooner than 30 minutes after it is touch-dry, once the final color has developed.
+6. Label each strip on the back with tier, coat count and exposure time.
 
 The tablet steps down 0.15 density per step, so the strip records the material's whole tonal range in
 one exposure. The uncovered area gives the maximum density (Dmax).
@@ -114,7 +117,7 @@ wasting chemistry.
 ### T3 — Single vs double coat
 **Goal:** confirm two wet-on-wet coats are needed (vs one) for even density on muslin.
 - Coat one 1 m² piece with one coat and one with two wet-on-wet coats, at the chosen strength.
-- Expose both uncovered in full sun at the T2 exposure, then develop.
+- Expose both uncovered in full sun at the T2 exposure, then wash and dry them as in [§3.1](#31-step-tablet-exposure).
 - Read density at nine points on each piece (a 3 × 3 grid, 100mm in from the edges), as in
   [§3.2](#32-reading-density).
 - **Pass:** a coat count whose nine readings span no more than **0.1**, with a mean Dmax within 0.1 of

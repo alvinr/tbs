@@ -319,6 +319,8 @@ YOUNG_R_MIN     = 0.8    # measured normalized resolution limit at φ ≈ 1 (You
 PH_RES_MM       = round(YOUNG_R_MIN * PH_D / 2, 2)                                 # = 0.86mm two-point limit at ∞
 PH_SHARP_VIEW_M = round(PH_RES_MM * 3438 / 1000, 1)                                # = 3.0 m — nearer viewers resolve the blur (1 arcmin)
 PH_RES_LPMM     = round(1 / (2 * PH_RES_MM), 2)                                    # = 0.58 lp/mm (line pair = 2 × limit)
+FOV_H_DEG       = round(2 * math.degrees(math.atan((FP_W / 2) / PH_F)))           # = 86° horizontal field of view
+FOV_V_DEG       = round(2 * math.degrees(math.atan((FP_H / 2) / PH_F)))           # = 48° vertical field of view
 # Silver-gelatin RC paper reference exposure at the pinhole (the comparison baseline the lens/material
 # reports scale from): Sunny-16 ISO 100 film time scaled to paper speed, then Schwarzschild-corrected.
 PAPER_ISO          = 6      # Ilford Multigrade RC effective daylight speed (Stroebel et al. 2009)

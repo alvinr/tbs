@@ -366,11 +366,9 @@
 
 ## 20. Optics Visualization
 
-![TBS-001 — Portrait Camera Schematic](assets/portrait-camera-schematic.png)
+![TBS-001 — Camera and Subject Distances (top-down)](assets/portrait-camera-schematic.png)
 
-![TBS-001 — Portrait at Optimal 3m Distance](assets/portrait-optimal-3m.png)
-
-![TBS-001 — Portrait Scale Comparison](assets/portrait-scale-comparison.png)
+![TBS-001 — Subject Size at Scale](assets/portrait-scale-comparison.png)
 
 ---
 

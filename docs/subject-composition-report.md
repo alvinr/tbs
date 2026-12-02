@@ -194,11 +194,28 @@ Scene width = image width × (u / f)        Scene height = image height × (u / 
 **Example — a 1.8 m person at 5 m:** image height = 1,800 × (2337.5 / 5,000) = **842mm**,
 40% of the image height.
 
+![Subject size at scale — a 1.78 m person at 2, 5, 8 and 12 m on the active image](assets/portrait-scale-comparison.png)
+
 ### 6.3 The 1:1 Point
 
 At u = f = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm (about **7 ft 8 in**) subjects project life-size: a person standing 7'8" from the pinhole
 appears life-size on the far interior wall. Nearer than that, subjects are **magnified**; an object against
 the outside of the wall approaches macro scale.
+
+### 6.4 Field of View
+
+The angle the camera takes in is set by the active image and the focal length:
+
+```
+Field of view = 2 × atan((image size / 2) / f)
+```
+
+- **Horizontal:** **<!-- BEGIN fact:fov_h_deg -->86<!-- END fact:fov_h_deg -->°**, across the <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm -->mm width.
+- **Vertical:** **<!-- BEGIN fact:fov_v_deg -->48<!-- END fact:fov_v_deg -->°**, across the <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm height.
+
+The pinhole sits on the long wall at the center of the active image, so the field is centered on it.
+
+![Top-down schematic — the camera and subjects at 2, 5, 8 and 12 m](assets/portrait-camera-schematic.png)
 
 ---
 

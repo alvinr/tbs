@@ -32,7 +32,7 @@ generators:
   panel_layout: {script: src/generators/generate_panel_layout.py, outputs: [docs/assets/panel-layout.png, docs/assets/pinhole-panel.png, docs/assets/panel-spine-view-a.png, docs/assets/panel-spine-view-b.png]}
   support_detail: {script: src/generators/generate_support_detail.py, outputs: [docs/assets/support-detail-sheet1.png, docs/assets/support-detail-sheet2.png]}
   pinhole_wall_elevation: {script: src/generators/generate_pinhole_wall_elevation.py, outputs: [docs/assets/pinhole-wall-elevation.png]}
-  portrait_viz: {script: src/generators/generate_portrait_viz.py, outputs: [docs/assets/portrait-camera-schematic.png, docs/assets/portrait-optimal-3m.png, docs/assets/portrait-scale-comparison.png]}
+  portrait_viz: {script: src/generators/generate_portrait_viz.py, outputs: [docs/assets/portrait-camera-schematic.png, docs/assets/portrait-scale-comparison.png]}
   shelf_diagram: {script: src/generators/generate_shelf_diagram.py, outputs: [docs/assets/shelf-sheet1.png, docs/assets/shelf-sheet2.png, docs/assets/shelf-sheet3.png, docs/assets/shelf-sheet4.png, docs/assets/shelf-sheet5.png]}
   plywood_cutsheets: {script: src/generators/generate_plywood_cutsheets.py, outputs: [docs/assets/plywood-cutsheets-sheet1.png, docs/assets/plywood-cutsheets-sheet2.png]}
   spray_bar_diagram: {script: src/generators/generate_spray_bar_diagram.py, outputs: [docs/assets/spray-bar-sheet1.png, docs/assets/spray-bar-sheet9.png, docs/assets/spray-bar-sheet10.png, docs/assets/spray-bar-sheet11.png]}

@@ -49,7 +49,7 @@ NECK_W_F     = 0.056
 HEAD_W_F     = 0.107
 
 # Distances and presentation colors
-DISTS_M  = [2.0, 3.0, 5.0, 10.0]
+DISTS_M  = [2.0, 5.0, 8.0, 12.0]   # 2 m: a person fills the frame; 8 m: the recommended distance (subject-composition §8)
 COLOURS  = ['#00D8FF', '#7BFF7B', '#FFB347', '#FF6B9D']
 X_CENTS  = [IW*0.105, IW*0.309, IW*0.543, IW*0.857]   # silhouette centers (fractions of active width)
 
@@ -145,23 +145,10 @@ for (ccx, ccy) in [(0,0),(IW,0),(IW,IH),(0,IH)]:
 GY = IH * 0.13
 ax.axhline(GY, color='#303030', lw=1.0, ls='--', zorder=2)
 
-# Portrait sweet-spot highlight (3 m–5 m zone)
-sp_x0 = X_CENTS[1] - PH * (F/(3000)) * SHOULDER_W_F * 3.2
-sp_x1 = X_CENTS[2] + PH * (F/(5000)) * SHOULDER_W_F * 3.2
-ax.add_patch(mpatches.FancyBboxPatch(
-    (sp_x0, 0), sp_x1 - sp_x0, IH,
-    boxstyle="round,pad=0",
-    fc='#FFD70008', ec='#FFD70035', lw=1.5, ls='--', zorder=3))
-ax.text((sp_x0+sp_x1)/2, IH*0.975,
-        '★  PORTRAIT SWEET SPOT  (3–5 m)  ★',
-        ha='center', va='top', fontsize=8, color='#FFD700',
-        alpha=0.75, zorder=10)
-
 # ── Draw each silhouette ─────────────────
 for u_m, col, xcx in zip(DISTS_M, COLOURS, X_CENTS):
     u_mm = u_m * 1000
     M    = F / u_mm
-    B    = D * (1 + F/u_mm)
     ph   = PH * M
     sw   = PH * SHOULDER_W_F * M
 
@@ -179,27 +166,18 @@ for u_m, col, xcx in zip(DISTS_M, COLOURS, X_CENTS):
                 arrowprops=dict(arrowstyle='<->', color=col, lw=1.4,
                                 mutation_scale=9), zorder=9)
 
-    # Blur circle indicator (positioned mid-frame right of figure)
-    bx = xcx
-    by = IH * 0.70
-    ax.add_patch(mpatches.Circle((bx, by), B,
-        fc='none', ec=col, lw=1.5, ls='--', alpha=0.7, zorder=6))
-    ax.add_patch(mpatches.Circle((bx, by), max(B*0.07,0.5),
-        fc=col, ec='none', alpha=1.0, zorder=7))
-
     # Label block (above image plane)
-    ly = IH + IH*0.05
+    ly = IH + IH*0.16
     ax.text(xcx, ly + IH*0.21, f'{u_m:.0f} m  /  {u_m*3.28084:.0f} ft',
             ha='center', fontsize=11.5, color=col, fontweight='bold', zorder=10)
     ax.text(xcx, ly + IH*0.12,
             f'Image height:  {ph:.0f}mm  ({ph/304.8:.2f} ft)',
             ha='center', fontsize=9, color='#cccccc', zorder=10)
     ax.text(xcx, ly + IH*0.04,
-            f'Width in frame: {PH*SHOULDER_W_F*M:.0f}mm  '
-            f'({PH*SHOULDER_W_F*M/IW*100:.1f}% of image width)',
+            f'Width: {PH*SHOULDER_W_F*M:.0f}mm  ({PH*SHOULDER_W_F*M/IW*100:.1f}% of frame)',
             ha='center', fontsize=8.5, color='#aaaaaa', zorder=10)
     ax.text(xcx, ly,
-            f'M = {M:.3f}×       Blur Ø = {B:.2f}mm',
+            f'M = {M:.3f}×',
             ha='center', fontsize=8, color='#888888', zorder=10)
 
     # Connector dot from top of head to label
@@ -216,22 +194,17 @@ for ssx in [sb_x0, sb_x1]:
 ax.text((sb_x0+sb_x1)/2, sb_y+IH*0.025, '1 m  (on image plane)',
         ha='center', fontsize=8, color='#666', zorder=8)
 
-# ── Blur legend note ─────────────────────
-ax.text(IW*0.5, IH*0.80,
-        'Dashed ring = blur circle diameter on photographic surface',
-        ha='center', fontsize=8, color='#555', style='italic', zorder=10)
-
 # ── Image plane label ────────────────────
 ax.text(IW/2, IH - IH*0.025,
-        "ACTIVE FILM PLANE  —  14′ 5″ × 6′ 10″  (4,389 × 2,094mm)",
+        f"ACTIVE FILM PLANE  —  {IW:,.0f} × {IH:,.0f}mm",
         ha='center', va='top', fontsize=9, color='#444', zorder=10,
         fontfamily='monospace')
 
 # ── Title ────────────────────────────────
-ax.text(IW/2, IH + IH*0.60,
-        'OPTION B PINHOLE CAMERA  —  PORTRAIT RENDERING AT SCALE',
+ax.text(IW/2, IH + IH*0.72,
+        'TBS-001  —  SUBJECT SIZE AT SCALE',
         ha='center', fontsize=14, color='#FFFFFF', fontweight='bold', zorder=10)
-ax.text(IW/2, IH + IH*0.48,
+ax.text(IW/2, IH + IH*0.62,
         f'Subject: 5′ 10″  (1780mm)  ·  f = {F:,.0f}mm  ·  Pinhole d = {D}mm  ·  f/{PH_FNO}  ·  {H_FOV:.0f}° H-FOV × {V_FOV:.0f}° V-FOV',
         ha='center', fontsize=9.5, color='#888', zorder=10)
 
@@ -242,7 +215,7 @@ ax.text(IW/2, -IH*0.14,
         ha='center', fontsize=8, color='#484848', style='italic', zorder=10)
 
 ax.set_xlim(-IW*0.02, IW*1.02)
-ax.set_ylim(-IH*0.22, IH*0.90 + IH*0.65)
+ax.set_ylim(-IH*0.22, IH*0.90 + IH*0.80)
 ax.set_aspect('equal')
 ax.axis('off')
 
@@ -281,7 +254,7 @@ ax2.plot([0, CONT_L_MM],[CONT_W_MM, CONT_W_MM],
 ax2.plot([RAIL_X_L, RAIL_X_R],[CONT_W_MM, CONT_W_MM],
          color='#00D8FF', lw=5, solid_capstyle='butt', zorder=4, label='Active film plane')
 ax2.text((RAIL_X_L+RAIL_X_R)/2, CONT_W_MM + 120,
-         'ACTIVE FILM PLANE  (4,389mm photosensitive span)',
+         f'ACTIVE FILM PLANE  ({IW:,.0f}mm photosensitive span)',
          ha='center', fontsize=9, color='#00D8FF', zorder=5)
 
 # Pinhole wall (bottom of container in diagram) — pinhole at the ACTIVE-plane center X (not container center)
@@ -303,7 +276,7 @@ for iy in np.linspace(RAIL_X_L, RAIL_X_R, 8):
 # subjects down to the farthest distance, labels up to just above the image-plane stack — so the
 # drawing fills the frame instead of floating under a tall empty top margin.
 _label_top = CONT_W_MM + 500 + (len(DISTS_M) - 1) * 620   # top image-height label row
-_subj_bot  = -max(DISTS_M) * 1000                          # farthest subject (10 m)
+_subj_bot  = -max(DISTS_M) * 1000                          # farthest subject
 _title_y   = _label_top + 700
 _sub_y     = _label_top + 400
 
@@ -315,7 +288,6 @@ ax2.axis('off')
 for u_m, col in zip(DISTS_M, COLOURS):
     u_mm = u_m * 1000
     M    = F / u_mm
-    B    = D * (1 + F/u_mm)
     ph   = PH * M
     sw   = PH * SHOULDER_W_F * M
 
@@ -352,7 +324,7 @@ for u_m, col in zip(DISTS_M, COLOURS):
              [CONT_W_MM + 50, CONT_W_MM + 50],
              color=col, lw=3, solid_capstyle='butt', alpha=0.7, zorder=5)
     ax2.text(CONT_L_MM*0.62, CONT_W_MM + 500 + DISTS_M.index(u_m)*620,
-             f'{u_m:.0f}m → image {ph:.0f}mm tall  ·  M = {M:.3f}×  ·  Blur Ø {B:.2f}mm',
+             f'{u_m:.0f}m → image {ph:.0f}mm tall  ·  M = {M:.3f}×',
              ha='left', fontsize=8.5, color=col, zorder=10)
 
 # Title (just above the image-plane label stack — no empty top margin)
@@ -369,117 +341,3 @@ out2 = os.path.join(DIAGRAMS_DIR, 'portrait-camera-schematic.png')
 plt.savefig(out2, dpi=DISTORTION_DPI, bbox_inches='tight', facecolor='#101010')
 plt.close()
 print(f'Saved: {out2}')
-
-
-# ─────────────────────────────────────────
-# Figure 3 — optimal portrait close-up
-# Shows exactly what 3 m looks like on the
-# full image plane with real proportions
-# ─────────────────────────────────────────
-fig3, ax3 = plt.subplots(figsize=(18, 7.5))
-fig3.patch.set_facecolor('#101010')
-ax3.set_facecolor('#101010')
-
-# Image plane
-draw_rect(ax3, 0, 0, IW, IH, color='#555', fc='#1A1815', lw=2, zorder=0)
-for yl in np.linspace(0, IH, 40):
-    ax3.axhline(yl, color='#1F1D1A', lw=0.35, alpha=0.6, zorder=1)
-
-# Corner marks
-ck = IW * 0.015
-for (ccx, ccy) in [(0,0),(IW,0),(IW,IH),(0,IH)]:
-    sx2 = ck if ccx==0 else -ck
-    sy2 = ck if ccy==0 else -ck
-    ax3.plot([ccx,ccx+sx2],[ccy,ccy], color='#888', lw=1.5, zorder=2)
-    ax3.plot([ccx,ccx],[ccy,ccy+sy2], color='#888', lw=1.5, zorder=2)
-
-# Draw person at 3 m, centerd horizontally
-u_opt = 3.0
-M_opt = F / (u_opt * 1000)
-B_opt = D * (1 + F/(u_opt*1000))
-ph_opt = PH * M_opt            # ~1401mm
-sw_opt = PH * SHOULDER_W_F * M_opt
-
-cx_opt = IW / 2
-GY3    = (IH - ph_opt) / 2    # vertically center the figure
-
-top3 = draw_person(ax3, cx_opt, GY3, M_opt, '#7BFF7B', alpha=0.92)
-
-# Ground line
-ax3.axhline(GY3, color='#2A2A2A', lw=0.8, ls='--', zorder=2)
-
-# Height annotation
-hax = cx_opt + sw_opt/2 + IW*0.008
-ax3.annotate('', xy=(hax, GY3+ph_opt), xytext=(hax, GY3),
-             arrowprops=dict(arrowstyle='<->', color='#7BFF7B', lw=1.5,
-                             mutation_scale=10), zorder=9)
-ax3.text(hax + IW*0.005, GY3 + ph_opt/2,
-         f'{ph_opt:.0f}mm\n({ph_opt/304.8:.2f} ft)',
-         va='center', fontsize=9, color='#7BFF7B', zorder=10)
-
-# Width annotation
-way = GY3 - IH*0.06
-ax3.annotate('', xy=(cx_opt+sw_opt/2, way), xytext=(cx_opt-sw_opt/2, way),
-             arrowprops=dict(arrowstyle='<->', color='#7BFF7B', lw=1.5,
-                             mutation_scale=9), zorder=9)
-ax3.text(cx_opt, way - IH*0.03,
-         f'Shoulder width: {sw_opt:.0f}mm  ({sw_opt/IW*100:.1f}% of image width)',
-         ha='center', fontsize=9, color='#7BFF7B', zorder=10)
-
-# Frame fills annotation
-ax3.text(IW*0.5, IH + IH*0.07,
-         f'At 3 m (9.8 ft):  person fills {ph_opt/IH*100:.0f}% of frame height  ·  '
-         f'{sw_opt/IW*100:.1f}% of frame width',
-         ha='center', fontsize=10.5, color='#7BFF7B', fontweight='bold', zorder=10)
-
-# Blur circle indicator
-bx3 = IW*0.88
-by3 = IH*0.50
-ax3.add_patch(mpatches.Circle((bx3, by3), B_opt,
-    fc='none', ec='#7BFF7B', lw=2, ls='--', alpha=0.8, zorder=6))
-ax3.add_patch(mpatches.Circle((bx3, by3), max(B_opt*0.07, 0.5),
-    fc='#7BFF7B', ec='none', zorder=7))
-ax3.text(bx3, by3 - B_opt*2.5,
-         f'Blur circle\nØ = {B_opt:.2f}mm',
-         ha='center', fontsize=8, color='#7BFF7B', alpha=0.8, zorder=10)
-
-# Actual size scale bar = 500mm on image
-sb3_y  = IH * 0.06
-sb3_x0 = IW * 0.03
-sb3_x1 = sb3_x0 + 500
-ax3.plot([sb3_x0,sb3_x1],[sb3_y,sb3_y], color='#888', lw=2.5, solid_capstyle='butt', zorder=8)
-for ssx3 in [sb3_x0, sb3_x1]:
-    ax3.plot([ssx3,ssx3],[sb3_y-IH*0.01,sb3_y+IH*0.01], color='#888', lw=2, zorder=8)
-ax3.text((sb3_x0+sb3_x1)/2, sb3_y+IH*0.025,
-         '500mm on image plane', ha='center', fontsize=8, color='#888', zorder=8)
-
-# Image plane label
-ax3.text(IW/2, IH-IH*0.025,
-         "ACTIVE FILM PLANE  —  14′ 5″ × 6′ 10″",
-         ha='center', va='top', fontsize=9, color='#444', zorder=10,
-         fontfamily='monospace')
-
-# Title
-ax3.text(IW/2, IH + IH*0.22,
-         f'OPTIMAL PORTRAIT DISTANCE  —  3 m  ({u_opt*3.28:.1f} ft)  from pinhole wall',
-         ha='center', fontsize=13, color='#FFFFFF', fontweight='bold', zorder=10)
-ax3.text(IW/2, IH + IH*0.13,
-         f'M = {M_opt:.3f}×  ·  Blur Ø = {B_opt:.2f}mm  ·  Magnification: image is {M_opt:.0%} of subject size',
-         ha='center', fontsize=9, color='#888', zorder=10)
-ax3.text(IW/2, -IH*0.10,
-         '* Image is inverted in the camera. Shown right-side-up here.',
-         ha='center', fontsize=8, color='#484848', style='italic', zorder=10)
-
-ax3.set_xlim(-IW*0.02, IW*1.02)
-ax3.set_ylim(-IH*0.18, IH + IH*0.34)
-ax3.set_aspect('equal')
-ax3.axis('off')
-
-plt.tight_layout(pad=0.3)
-
-out3 = os.path.join(DIAGRAMS_DIR, 'portrait-optimal-3m.png')
-plt.savefig(out3, dpi=DISTORTION_DPI, bbox_inches='tight', facecolor='#101010')
-plt.close()
-print(f'Saved: {out3}')
-
-print('\nAll three images written to /Users/alvinrichards/dev/tbs/')

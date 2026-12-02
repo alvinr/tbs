@@ -36,7 +36,7 @@ Complete itemized list for building the Mini-TBS classroom camera (two-box desig
 
 ## 3. Chemistry
 
-The sensitizer is TBS-001's default Standard (½-Ware) strength ([Mini-TBS §10](mini-tbs.md)). The recipe is not final until the [Sensitizer Trials](../sensitizer-trials.md) set TBS-001's strength, so these quantities may change. See [Chemistry Shopping List](../chemistry-shopping-list.md) for full formula details and the [Pinhole Optics Report](../pinhole-optics-report.md) for spectral and exposure properties.
+The sensitizer is Standard (½-Ware) strength ([Mini-TBS §10](mini-tbs.md)). The recipe is pending the project's [sensitizer trials](../sensitizer-trials.md), so these quantities may change.
 
 ### Quantities Needed (20 prints + 25% overage)
 

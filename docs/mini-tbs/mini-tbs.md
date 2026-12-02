@@ -83,7 +83,7 @@ Where it sits in the larger picture:
 
 ## 5. Running a Session
 
-Once the camera is built — a one-time project of about one to two hours (Part II) — every printing session runs the same three-step loop the container-scale TBS-001 uses, just at classroom speed. A session fits inside a single class period plus an unattended exposure window.
+Once the camera is built — a one-time project of about one to two hours (Part II) — every printing session runs the same three-step loop: coat, expose, develop. A session fits inside a single class period plus an unattended exposure window.
 
 | Step | Where | Time | Student roles |
 |---|---|---|---|
@@ -99,7 +99,7 @@ Once the camera is built — a one-time project of about one to two hours (Part 
 
 # Part II — Building and Running the Camera
 
-Part II is the **build-and-run reference** — box selection and optics (§6–8), construction (§9), the chemistry and its classroom safety (§10), coating and exposure (§11–12), and development (§13) — followed by troubleshooting, a bill of materials, and sources. Every technical figure traces to the same peer-reviewed references used for TBS-001.
+Part II is the **build-and-run reference** — box selection and optics (§6–8), construction (§9), the chemistry and its classroom safety (§10), coating and exposure (§11–12), and development (§13) — followed by troubleshooting, a bill of materials, and sources. Technical figures cite the sources in §16.
 
 ---
 
@@ -147,7 +147,7 @@ $$d = 1.9 \sqrt{f \lambda}$$
 
 where *f* is focal length in mm and *λ* = 0.00055mm (550 nm green light).
 
-**Source:** Rayleigh, J.W.S., "On Pin-hole Photography," *Philosophical Magazine*, Ser. 5, Vol. 31, 1891, pp. 87–99. Applied identically to the TBS-001 specification in the [Pinhole Optics Report](../pinhole-optics-report.md).
+**Source:** [Rayleigh, "On Pin-hole Photography," 1891](https://www.tandfonline.com/loi/tphm18) (§16, ref. 1).
 
 ### Mini-TBS Optical Parameters
 
@@ -166,7 +166,7 @@ where *f* is focal length in mm and *λ* = 0.00055mm (550 nm green light).
 
 ### Resolution
 
-Using the Rayleigh resolution criterion (see [Pinhole Optics Report §9.1](../pinhole-optics-report.md)):
+Using the Rayleigh resolution criterion ([Born & Wolf, *Principles of Optics*](https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics), §8.6):
 
 $$\text{Resolution} = \frac{d}{2 \times 1.22 \times \lambda \times f}$$
 
@@ -194,13 +194,13 @@ This is the exposure-scaling calculation students can do on paper. Say a class d
 
 ### Reciprocity — No Correction Needed
 
-Cyanotype is an iron-based process and does **not** exhibit classical Schwarzschild reciprocity failure, so its response stays linear even over these multi-minute exposures — the estimate holds without a long-exposure fudge factor. (See [Pinhole Optics Report §8](../pinhole-optics-report.md).)
+Cyanotype is an iron-based process and does **not** exhibit classical Schwarzschild reciprocity failure, so its response stays linear even over these multi-minute exposures — the estimate holds without a long-exposure fudge factor.
 
-This is a real advantage of cyanotype for pinhole work: a silver-gelatin paper at f/576 would need a Schwarzschild correction for the long exposure ([Pinhole Optics Report §8.2](../pinhole-optics-report.md)).
+This is a real advantage of cyanotype for pinhole work: a silver-gelatin paper at f/576 would need a correction for the long exposure ([Schwarzschild, 1900](https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S)).
 
 ### Adjust for Conditions
 
-Multiply the full-sun starting time by these factors ([Operating Manual](../operating-manual.md) §3.1):
+Multiply the full-sun starting time by these factors:
 
 | Condition | Multiplier | Exposure |
 |-----------|-----------|----------|
@@ -382,15 +382,15 @@ Cyanotype is one of the lowest-hazard photographic chemistries, but it is still 
 - **Who handles what.** The teacher weighs and dissolves the dry powders and mixes the stock solutions; students handle only the **diluted working solution** (and only from middle school up). For elementary classes, the teacher does all chemistry and students coat, expose, and wash.
 - **PPE.** Nitrile gloves and eye protection whenever the powders or solutions are handled; the finished, washed print is inert and safe to touch bare-handed. If you build the glovebox-sleeve alternative (§9.6), its integral gloves are the in-box coating PPE — keep one nitrile pair for the teacher's dry-stock mixing.
 - **Potassium ferricyanide** is low-toxicity but must **never** be mixed with acids (that can release hydrogen cyanide) — keep it away from acidic cleaners and vinegar. It is an eye/skin irritant as a powder.
-- **No carcinogens.** The formula is iron-only, the same as TBS-001's; neither reagent is classified as a carcinogen ([Chemistry and Toxicology](../chemistry-toxicology-report.md)).
+- **No carcinogens.** The formula is iron-only; neither reagent is classified as a carcinogen ([Chemistry and Toxicology](../chemistry-toxicology-report.md)).
 - **Ventilation and disposal.** Mix in a ventilated area. The blue-green wash water is dilute and non-toxic but should not go down a storm drain in quantity; dilute heavily and dispose per your district's guidance.
 - Keep a printed **Safety Data Sheet** for each chemical on hand, and have students record hazards as part of the lesson.
 
 ### Ware New Cyanotype Formula
 
-> **⚠ Recipe not yet final.** TBS-001's strength is set by the [Sensitizer Trials](../sensitizer-trials.md); until they finish, this guide uses its default Standard (½-Ware) strength, and the stock quantities below may change.
+> **⚠ Recipe not yet final.** The strength is pending the project's [sensitizer trials](../sensitizer-trials.md); until they finish, the stock quantities below may change.
 
-TBS-001's default Standard (½-Ware) strength: mixed, the sensitizer carries 15 g ferric ammonium oxalate and 5 g potassium ferricyanide per 100 ml, the 3:1 ratio of Ware's formula ([Ware, *Cyanotype*](https://openlibrary.org/search?q=Ware+Cyanotype+History+Science+Art); [Operating Manual §0.2–0.3](../operating-manual.md)).
+Standard (½-Ware) strength: mixed, the sensitizer carries 15 g ferric ammonium oxalate and 5 g potassium ferricyanide per 100 ml, the 3:1 ratio of Ware's formula ([Ware, *Cyanotype*](https://openlibrary.org/search?q=Ware+Cyanotype+History+Science+Art)).
 
 ### Stock Solutions
 
@@ -432,7 +432,7 @@ Working life: 4–6 hours after mixing. Discard unused mixed solution.
 
 **Coating on the panel:** The paper is coated where it will be exposed — pinned flat to the film-plane panel (§9.8), folded down horizontal. Any drips fall to the prep-box floor (line it with duct tape for a wipeable surface). Everything is reached through the arm sleeves on the prep box end face (§9.6).
 
-**Procedure (adapted from [Operating Manual §2.5](../operating-manual.md)):**
+**Procedure:**
 
 1. **Load (top flaps open).** Fold the panel down and pin the dry watercolor sheet to it (§9.8). Set what you need inside the prep box, within reach of the sleeves: the foam brush, the mixing cup, and ~2 ml each of Part A and Part B measured into two small cups (kept separate — unmixed, they are not yet light-sensitive).
 2. **Seal the box.** Fold the prep box top flaps shut and tape them closed with masking tape. Inside is now fully dark; you work by feel from here.
@@ -441,7 +441,7 @@ Working life: 4–6 hours after mixing. Discard unused mixed solution.
 5. **Tack-dry.** Leave the paper on the panel 15–20 minutes.
 6. **Fold up — ready.** Through the sleeves, fold the panel up into the exposure position, paper facing the pinhole. The box stays sealed; the camera is loaded and ready to expose (§12).
 
-**Humidity notes (from [Operating Manual §2.3](../operating-manual.md)):**
+**Humidity notes:**
 
 | Humidity | Action |
 |----------|--------|
@@ -469,7 +469,7 @@ Working life: 4–6 hours after mixing. Discard unused mixed solution.
 
 **Cyanotype develops in plain cold water.** No fixer, no stop bath, no chemicals beyond water.
 
-**Procedure (adapted from [Operating Manual §4.2](../operating-manual.md)):**
+**Procedure:**
 
 1. Open the prep box top flaps (see §9.7). After exposure, cyanotype is no longer light-sensitive — full daylight during removal is safe. Fold the film-plane panel down from the upright position, unpin the paper from the panel, and lift the print out through the top.
 2. **Wash 1:** Submerge the print in cold water in the tray for 5 minutes, agitating gently. The water turns yellow-green as unreacted sensitizer clears — normal and non-toxic.

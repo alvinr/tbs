@@ -783,7 +783,7 @@ full-scale concentrations. Follow the T5 bench procedure there, with the dichrom
 
 **Goal:** map the contrast the dichromate gives on the production muslin.
 - Vary the dichromate **0.1% / 0.2% / 0.4%** of the working volume on otherwise identical coats, at the T2 tier.
-- Expose and develop a step wedge.
+- Expose and develop a step tablet and read it as in [Sensitizer Trials §3](sensitizer-trials.md).
 - **Output:** the contrast step per dose, and the dose used in production.
 
 ### A2 — Chromium split between washes

@@ -45,7 +45,49 @@ before the bulk order commits.
 
 ---
 
-## 3. Trials
+## 3. Test Method
+
+T2, T3 and T4 (and the dichromate contrast trial, [Alternative Process §8 A1](alternative-process.md))
+measure the same two things on a coated test strip, read the same way.
+
+### 3.1 Step-Tablet Exposure
+
+1. Coat a muslin strip at least 50 × 200mm, pre-washed and coated as in production (T1 coverage, two
+   wet-on-wet coats), and let it dry in the dark.
+2. Lay the [step tablet](#appendix-a-test-materials) on the strip, emulsion side down, with an
+   uncovered area of at least 25 × 25mm beside it, and hold both flat under clear glass.
+3. Expose in full sun. Every strip in a comparison gets the same exposure, in the same session.
+4. Develop and wash as in production ([Operating Manual §4.2](operating-manual.md)), then dry flat in the dark.
+5. Label each strip on the back with tier, coat count and exposure time.
+
+The tablet steps down 0.15 density per step, so the strip records the material's whole tonal range in
+one exposure. The uncovered area gives the maximum density (Dmax).
+
+### 3.2 Reading Density
+
+Read every strip of a comparison with the same method.
+
+- **Reflection densitometer (preferred, if one is available):** read the uncovered area and each
+  step, using the red channel. The cyanotype image is blue, and absorbs red.
+- **Flatbed scan (otherwise):**
+  1. Scan the dry strips together with the [Q-13 gray scale](#appendix-a-test-materials) in one
+     pass: 48-bit color, 600 dpi, all automatic correction and color management off.
+  2. In an image editor, take the mean red-channel value of each gray-scale patch (20 patches,
+     0.0 to 1.90 density in 0.10 steps). That pairs each red value with a known density.
+  3. Take the mean red value of the uncovered area and of each strip step, and convert each to
+     density by linear interpolation between the bracketing gray-scale patches.
+  4. A value darker than the gray scale's 1.90 patch is recorded as "≥ 1.90".
+
+### 3.3 Results Recorded
+
+- **Dmax:** the density of the uncovered area.
+- **Dmin:** the density of a step that reads the same as unexposed, washed muslin.
+- **Separated steps:** the number of tablet steps reading between Dmax − 0.05 and Dmin + 0.05.
+  More separated steps means more tonal separation.
+
+---
+
+## 4. Trials
 
 ### T1 — Muslin absorption / coverage rate
 **Goal:** measure ml/m² per coat on the actual substrate.
@@ -60,16 +102,35 @@ before the bulk order commits.
 wasting chemistry.
 - Mix three strengths at Ware's fixed 3:1 ratio: **Lean ⅓-Ware (10 g ferric ammonium oxalate/100 ml),
   Standard ½-Ware (15 g/100 ml), Rich full-Ware (30 g/100 ml).**
-- Coat, expose identically (step wedge), develop, and read **Dmax / tonal separation.**
+- Coat a strip at each strength and expose all three together to the step tablet
+  ([§3.1](#31-step-tablet-exposure)). Set the exposure once, on a first Standard strip: the time at
+  which its uncovered area turns gray-bronze, the sign of full exposure.
+- Read Dmax and the separated steps on each strip ([§3.2](#32-reading-density),
+  [§3.3](#33-results-recorded)).
+- **Pass:** the leanest tier whose Dmax is within **0.1** of the Rich tier's, with no fewer
+  separated steps than the Rich tier.
 - **Output:** the production concentration tier → fixes the per-print ferric ammonium oxalate and potassium ferricyanide.
 
 ### T3 — Single vs double coat
 **Goal:** confirm two wet-on-wet coats are needed (vs one) for even density on muslin.
-- Compare a single coat against two wet-on-wet coats at the chosen strength.
+- Coat one 1 m² piece with one coat and one with two wet-on-wet coats, at the chosen strength.
+- Expose both uncovered in full sun at the T2 exposure, then develop.
+- Read density at nine points on each piece (a 3 × 3 grid, 100mm in from the edges), as in
+  [§3.2](#32-reading-density).
+- **Pass:** a coat count whose nine readings span no more than **0.1**, with a mean Dmax within 0.1 of
+  the T2 strip at that tier. Use one coat only if it passes.
 - **Output:** confirm or revise the ×2 coat assumption (halves/doubles the per-print volume).
 
 ### T4 — Exposure calibration at the locked recipe
 **Goal:** baseline exposure time in full sun once T1–T3 fix the recipe (feeds [Operating Manual §3.1](operating-manual.md)).
+- Pin test strips (coated at the locked recipe) to the image plane, in camera, on the [TBS-002
+  proof-of-concept](mini-tbs/mini-tbs-poc.md) first and then on the full plane. Aim the camera at an
+  even, sunlit subject.
+- Expose a series of strips in steps of 1.4× (half a stop), starting at half the predicted
+  time in [Operating Manual §3.1](operating-manual.md) and ending at twice it.
+- Read the density of each strip, as in [§3.2](#32-reading-density).
+- **Output:** the baseline is the shortest time whose density is within 0.1 of the longest
+  exposure's.
 
 ### T5 — Wash-water check (one-time)
 
@@ -133,9 +194,9 @@ holding times follow [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/tex
 
 ---
 
-## 4. Acceptance and Sign-Off
+## 5. Acceptance and Sign-Off
 
-A tier is "locked" when T2 shows acceptable Dmax + contrast on the production muslin, T3 confirms the
+A tier is "locked" when T2 passes (Dmax within 0.1 of the Rich tier, no lost steps) on the production muslin, T3 confirms the
 coat count, and T1 fixes the coverage. On sign-off, cascade the numbers into
 [Operating Manual](operating-manual.md) §0.2/§0.3/§2.4, the [Master Shopping List](master-shopping-list.md) and the
 [Cost Breakdown](project-cost-breakdown.md), and
@@ -147,7 +208,7 @@ and the manual's disposal steps ([Operating Manual §5.4](operating-manual.md)).
 
 ---
 
-## 5. Source References
+## 6. Source References
 
 1. [AlternativePhotography — Cyanotypes on Fabric: Preparing the Fabric (Ruth Brown)](https://www.alternativephotography.com/cyanotypes-on-fabric-preparing-the-fabric/) — fabric coverage rate (~123 ml/m² on medium cotton).
 2. [Jacquard Cyanotype Sensitizer Set (Dick Blick)](https://www.dickblick.com/products/jacquard-cyanotype-sensitizer-set/) — coverage cross-check (~183 ml/m² over ~50 8×10 fabric prints).
@@ -157,3 +218,20 @@ and the manual's disposal steps ([Operating Manual §5.4](operating-manual.md)).
 6. [EPA SW-846 Method 1311 (TCLP)](https://www.epa.gov/sites/default/files/2015-12/documents/1311.pdf) — §2.1: a waste under 0.5% solids, filtered through a 0.6–0.8 µm glass-fiber filter, is its own extract.
 7. [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/text/40/136.3) — containers, preservation and holding times for metals and cyanide.
 8. [California ELAP](https://www.waterboards.ca.gov/drinking_water/certlic/labs/) — the state's environmental laboratory accreditation program.
+9. [Stouffer — Transmission Step Tablets](http://www.stouffer.net/TransPage.htm) — T2115: 21 steps, 0.15 density per step, Dmax 3.05, ½ × 5 in.
+10. [Kodak — Color Separation Guides and Gray Scales](https://www.kodak.com/en/motion/page/color-separation-guides-and-gray-scales) — Q-13: 20 steps in 0.10 density increments, 0.0 to 1.90.
+
+---
+
+## Appendix A. Test Materials
+
+| Item | Specification | Qty | Used in |
+|------|---------------|-----|---------|
+| Step tablet, [Stouffer T2115](http://www.stouffer.net/TransPage.htm) | 21-step transmission, 0.15 density per step to 3.05, ½ × 5 in | 1 | T2, T3, Alternative Process A1 |
+| Reflection gray scale, [Kodak/Tiffen Q-13](https://www.kodak.com/en/motion/page/color-separation-guides-and-gray-scales) | 20 steps, 0.10 density per step, 0.0–1.90 | 1 | Flatbed reading ([§3.2](#32-reading-density)) |
+| Reflection densitometer | Red-channel reading | — | Borrowed if available; not purchased |
+| Flatbed scanner | 48-bit color, 600 dpi, corrections off | — | Assumed available; not purchased |
+| Clear glass sheet | ≥ 100 × 250mm (picture-frame glass), to hold the tablet flat | 1 | On hand; not purchased |
+
+The tablet and gray scale are in the [Master Shopping List](master-shopping-list.md?system=print-tools)
+(print-tools), with their prices.

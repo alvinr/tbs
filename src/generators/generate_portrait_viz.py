@@ -4,7 +4,7 @@
 """
 Pinhole Camera — Portrait Scale Visualization
 Option B: 20-ft container, side-to-side
-f ≈ 2,338mm | d = 2.15mm | f/1087 | ~86° horizontal FOV (active 4389mm film plane)
+focal length, pinhole and f-number from tbs_constants (PH_F, PH_D, PH_FNO); field of view computed below
 """
 import matplotlib
 matplotlib.use('Agg')
@@ -26,8 +26,8 @@ FP_W = float(RAIL_X_R - RAIL_X_L)   # 4389 — active film-plane (image-plane) w
 IW   = FP_W                         # image-plane width used for the scale charts
 IH   = float(FP_H)                  # 2094 — active film-plane height, mm
 PINHOLE_X = RAIL_X_L + FP_W / 2     # 2454.5 — pinhole on the long wall, at the ACTIVE-plane center
-H_FOV = 2 * math.degrees(math.atan((IW / 2) / F))   # ~86° — real horizontal field of view
-V_FOV = 2 * math.degrees(math.atan((IH / 2) / F))   # ~48° — real vertical field of view
+H_FOV = 2 * math.degrees(math.atan((IW / 2) / F))   # real horizontal field of view
+V_FOV = 2 * math.degrees(math.atan((IH / 2) / F))   # real vertical field of view
 
 # ─────────────────────────────────────────
 # Subject proportions for a 1780mm adult

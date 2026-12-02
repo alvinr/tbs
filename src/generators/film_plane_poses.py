@@ -103,7 +103,8 @@ def emit_render_table() -> str:
 
 # ── Film distance → exposure and sharpness ────────────────────────────────────
 # The pinhole stays 2.15mm wherever the film sits, so moving the film forward changes the f-number (exposure)
-# and Young's normalized focal length φ (sharpness). Distances are fractions of the far-wall focal length.
+# and Young's normalized focal length φ (sharpness). Distances are fractions of the focal length with the
+# film racked fully back to the far rail limit (PH_F).
 FOCUS_FRACTIONS = [1.0, 0.75, 0.5, 0.25]
 LAMBDA_MM = 550e-6
 
@@ -127,7 +128,7 @@ def focus_row(frac: float) -> dict:
 
 
 def _pos(r) -> str:
-    return "Far wall" if r["frac"] == 1.0 else f"{r['frac']:.0%} of the far-wall distance"
+    return "Racked fully back" if r["frac"] == 1.0 else f"{r['frac']:.0%} of that distance"
 
 
 def emit_focus_exposure() -> str:
@@ -139,7 +140,7 @@ def emit_focus_exposure() -> str:
 
 
 def emit_focus_sharpness() -> str:
-    rows = ["| Pinhole to film | f-number | Exposure | Resolution limit on the film | Sharp to a viewer from | Scene detail vs far wall |",
+    rows = ["| Pinhole to film | f-number | Exposure | Resolution limit on the film | Sharp to a viewer from | Scene detail vs racked fully back |",
             "|---|---|---|---|---|---|"]
     for frac in FOCUS_FRACTIONS:
         r = focus_row(frac)

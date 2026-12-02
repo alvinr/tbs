@@ -147,7 +147,7 @@ wasting chemistry.
   time ([TBS-002 §8](mini-tbs/mini-tbs-poc.md)): five pieces. Wash and dry them as in [§3.1](#31-step-tablet-exposure).
 - Read the density of each piece, as in [§3.2](#32-reading-density). The TBS-002 baseline is the
   shortest time whose density is within 0.1 of the longest exposure's.
-- Scale it to TBS-001 by the square of the f-number ratio: × (1087 / 576)² ≈ 3.6, for f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->
+- Scale it to TBS-001 by the square of the f-number ratio: × (1087 / 576)² ≈ 3.6, for f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->
   against TBS-002's f/576. Cyanotype needs no reciprocity correction, so the scaling is direct
   ([TBS-002 §8](mini-tbs/mini-tbs-poc.md)).
 - **Output:** the TBS-001 baseline exposure for [Operating Manual §3.1](operating-manual.md). The

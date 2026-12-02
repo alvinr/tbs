@@ -23,15 +23,15 @@ stays shallow, and the wider angle that comes with it is what keeps the exposure
 
 | Parameter | TBS-001 value | Formula / source |
 |-----------|---------------|------------------|
-| Focal length | <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm | Container interior width less the 24.5mm the pinhole sits inboard of the wall |
-| Optimal pinhole (Rayleigh) | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | d = 1.9√(fλ), λ = 550nm (§5) |
-| f-number | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | f / d (§6) |
+| Focal length | <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm | Pinhole to the film racked fully back: the far rail limit, less the 24.5mm the pinhole sits inboard of the wall |
+| Pinhole | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | Rayleigh optimum d = 1.9√(fλ) = <!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm at λ = 550nm; within 2% (§5) |
+| f-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> | f / d (§6) |
 | Maximum image plane | <!-- BEGIN fact:container_interior_length_mm -->5,893<!-- END fact:container_interior_length_mm --> × <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm | The whole interior long wall |
 | Active image | <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft) | The film plane ([Film Plane Report](film-plane-mechanism-report.md)) |
-| Field of view (active image) | 86° H × 48° V | 2 × arctan(w / 2f) (§10) |
-| Resolution limit | <!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm (two-point) — sharp to the eye from <!-- BEGIN fact:pinhole_sharp_view_m -->3<!-- END fact:pinhole_sharp_view_m --> m | Young's measured optimum at φ = fλ/s² = <!-- BEGIN fact:pinhole_phi -->1.11<!-- END fact:pinhole_phi --> (§9) |
+| Field of view (active image) | <!-- BEGIN fact:fov_h_deg -->89<!-- END fact:fov_h_deg -->° H × <!-- BEGIN fact:fov_v_deg -->50<!-- END fact:fov_v_deg -->° V | 2 × arctan(w / 2f) (§10) |
+| Resolution limit | <!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm (two-point) — sharp to the eye from <!-- BEGIN fact:pinhole_sharp_view_m -->3<!-- END fact:pinhole_sharp_view_m --> m | Young's measured optimum at φ = fλ/s² = <!-- BEGIN fact:pinhole_phi -->1.06<!-- END fact:pinhole_phi --> (§9) |
 | Exposure, cyanotype on muslin | ~30–45 min, full sun | Ware New Cyanotype; no reciprocity correction (§7, §8) |
-| Exposure, silver-gelatin RC paper (comparison) | ~<!-- BEGIN fact:paper_exposure_calc_min -->12.8<!-- END fact:paper_exposure_calc_min --> min calculated, ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min corrected | Sunny-16 scaled, ISO 6, p = 0.85 (§7, §8) |
+| Exposure, silver-gelatin RC paper (comparison) | ~<!-- BEGIN fact:paper_exposure_calc_min -->11.8<!-- END fact:paper_exposure_calc_min --> min calculated, ~<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min corrected | Sunny-16 scaled, ISO 6, p = 0.85 (§7, §8) |
 
 ---
 
@@ -111,9 +111,9 @@ B_total = √(d² + (2.44 × λ × f / d)²)      dB/dd = 0  →  d = √(2.44 �
 Young measured the best resolution at f = s²/λ (s = radius), i.e. d = 2√(fλ), and found 10–20% either
 side costs little ([Young (1972)](https://doi.org/10.1119/1.1986624)). The Rayleigh size sits at φ = fλ/s² = 1.11, inside that band.
 
-TBS-001 uses the **Rayleigh value** (<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm), with the quadrature value
-(1.77mm) as the lower bound. The difference is small next to the blur from the muslin weave and the
-coating.
+At TBS-001's focal length the Rayleigh value is <!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm and the quadrature value <!-- BEGIN fact:pinhole_quadrature_mm -->1.73<!-- END fact:pinhole_quadrature_mm -->mm. The pinhole is
+**<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm**, within 2% of the Rayleigh value, at φ = <!-- BEGIN fact:pinhole_phi -->1.06<!-- END fact:pinhole_phi -->, also inside Young's band. The
+difference is small next to the blur from the muslin weave and the coating.
 
 **Source:** [Renner, E., *Pinhole Photography: Rediscovering a Historic Technique*](https://openlibrary.org/search?q=Renner+Pinhole+Photography), 4th ed., Focal Press,
 2009 — the range of coefficients in use and their practical effect.
@@ -154,7 +154,7 @@ In bright sun, a correct exposure at f/16 is about 1/ISO seconds — 1/100 s for
 t_film (seconds) = (1/100) × (f-number / 16)²        ISO 100 film, bright sun
 ```
 
-**Worked example — f/1000** (close to TBS-001's f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->):
+**Worked example — f/1000** (close to TBS-001's f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->):
 
 ```
 t_film = (1/100) × (1000 / 16)² ≈ 39 seconds
@@ -183,7 +183,7 @@ is about **ISO 2–4**, and as an iron-based process it shows no Schwarzschild r
 t_cyanotype = t_film × (100 / ISO)  =  39 s × 25–50  ≈  16 min – 33 min   (no correction)
 ```
 
-In the field the baseline at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> is **~30–45 minutes** in full sun, the longer end
+In the field the baseline at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> is **~30–45 minutes** in full sun, the longer end
 reflecting real UV and sky below ideal Sunny-16. With no reciprocity penalty, that lands close to the
 corrected paper exposure despite paper's higher nominal speed — which is what makes a 99 sq ft exposure
 practical in one session.
@@ -259,8 +259,8 @@ normalized focal length φ = fλ / s²:
 Measured two-point resolution limit ≈ 0.8 × s     at φ ≈ 1      (1.5 s below φ ≈ 0.6; 0.61 λf/s above φ ≈ 1.3)
 ```
 
-Every Rayleigh-sized pinhole (d = 1.9√(fλ)) sits at φ = 1.11, so its resolution limit is ≈ 0.8 × d/2 = 0.4 d —
-for TBS-001, **<!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm**. As line pairs, lp/mm ≈ 1 / (2 × limit) = 1 / (0.8 d) — <!-- BEGIN fact:pinhole_resolution_lpmm -->0.58<!-- END fact:pinhole_resolution_lpmm --> lp/mm.
+A Rayleigh-sized pinhole (d = 1.9√(fλ)) sits at φ = 1.11, and TBS-001's at φ = <!-- BEGIN fact:pinhole_phi -->1.06<!-- END fact:pinhole_phi -->. Both are near the optimum,
+so the resolution limit is ≈ 0.8 × d/2 = 0.4 d — for TBS-001, **<!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm**. As line pairs, lp/mm ≈ 1 / (2 × limit) = 1 / (0.8 d) — <!-- BEGIN fact:pinhole_resolution_lpmm -->0.58<!-- END fact:pinhole_resolution_lpmm --> lp/mm.
 
 **Source:** [Young, M., "Pinhole Imagery,"](https://doi.org/10.1119/1.1986624) *American Journal of Physics*, Vol. 40, 1972,
 pp. 715–720, Fig. 7 (measured with 160–760µm pinholes).
@@ -324,7 +324,7 @@ is the focal length.
 **Basis:** focal length = image diagonal (the "normal" ~53° diagonal view) in Tables 1–3; Table 4 varies
 it. "Bright sun" = Sunny-16; overcast is ~3–4 stops less light (4–8× longer). Corrected paper times use
 p = 0.85 (§8) and are estimates to verify by test. Cyanotype has no correction: it scales with the square
-of the f-number from the f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> baseline (§7.4). d = pinhole diameter; lp/mm = line pairs
+of the f-number from the f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> baseline (§7.4). d = pinhole diameter; lp/mm = line pairs
 per millimeter; paper = silver-gelatin enlarging paper (~ISO 6).
 
 ### Table 1: Small and Medium Format (8 × 10 in to 30 × 40 in)

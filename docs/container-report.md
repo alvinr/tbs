@@ -94,11 +94,11 @@ TOP VIEW:
 Container doors (for loading) are on the SHORT ENDS — completely separate from the optical path.
 ```
 
-- Focal length ≈ container interior width (7'9" = <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm for both 20 ft and 40 ft); the pinhole sits 24.5mm inboard of the wall, so f = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm
+- Focal length ≈ container interior width (7'9" = <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm for both 20 ft and 40 ft); the pinhole sits 24.5mm inboard of the wall, so f = <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm
 - Maximum image plane = the whole interior of one long wall
 - Maximum image width = container interior length (~19'4" for 20 ft; ~39'5" for 40 ft)
-- Field of view = 103° horizontal across the full 20 ft wall (138° for 40 ft); TBS-001's active image
-  (§5) spans 86° × 48°
+- Field of view = <!-- BEGIN optics:ct-wall-fov -->106° horizontal across the full 20 ft wall (139° for 40 ft)<!-- END optics:ct-wall-fov -->; TBS-001's active image
+  (§5) spans <!-- BEGIN fact:fov_h_deg -->89<!-- END fact:fov_h_deg -->° × <!-- BEGIN fact:fov_v_deg -->50<!-- END fact:fov_v_deg -->°
 - Result: large panoramic image, practical exposure times
 
 **TBS-001 uses Orientation B.** The container length sets the *maximum* image width — the full long wall.
@@ -141,11 +141,11 @@ that chose it.
 | Container | 20 ft standard | 40 ft standard | 40 ft standard | Two 20 ft |
 | Orientation | Side-to-side | Side-to-side | End-to-end | Side-to-side + darkroom |
 | Image plane (maximum, full wall) | 19'4" × 7'10" | 39'5" × 7'10" | 7'9" × 7'10" | 19'4" × 7'10" |
-| Focal length | 7'8" (<!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm) | 7'8" (<!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm) | 39'5" (12,013mm) | 7'8" (<!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm) |
+| Focal length | <!-- BEGIN optics:ct-f-ftin -->7 ft 4 in<!-- END optics:ct-f-ftin --> (<!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm) | <!-- BEGIN optics:ct-f-ftin -->7 ft 4 in<!-- END optics:ct-f-ftin --> (<!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm) | 39'5" (12,013mm) | <!-- BEGIN optics:ct-f-ftin -->7 ft 4 in<!-- END optics:ct-f-ftin --> (<!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm) |
 | Optimal pinhole | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | 4.87mm | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm |
-| F-number | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | f/2467 | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> |
-| Horizontal FOV | 103° | 103°–138° | 11° | 103° |
-| RC paper exp. (Schwarzschild-corrected) | **~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** | **~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** | ~4 hr 45 min | **~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** |
+| F-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> | f/2467 | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> |
+| Horizontal FOV | <!-- BEGIN optics:ct-wall-fov-h -->106°<!-- END optics:ct-wall-fov-h --> | <!-- BEGIN optics:ct-wall-fov-h -->106°<!-- END optics:ct-wall-fov-h -->–<!-- BEGIN optics:ct-fov-40 -->139°<!-- END optics:ct-fov-40 --> | 11° | <!-- BEGIN optics:ct-wall-fov-h -->106°<!-- END optics:ct-wall-fov-h --> |
+| RC paper exp. (Schwarzschild-corrected) | **~<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min** | **~<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min** | ~4 hr 45 min | **~<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min** |
 | Cyanotype on muslin exp. (Ware New Cyanotype, no correction) | **~30–45 min** | **~30–45 min** | ~2.5–4 hr | **~30–45 min** |
 | Transport permit | None | None | None | None (2 loads) |
 | Purchase price range | $1,800–$3,800 | $2,200–$5,700 | $2,200–$5,700 | $3,600–$7,600 |
@@ -183,25 +183,25 @@ that chose it.
 |-----------|-------|---------|
 | Maximum image plane | 19 ft 4 in × 7 ft 10 in (5,893mm × 2,388mm) | The whole interior long wall |
 | TBS-001 active image | <!-- BEGIN fact:film_plane_width_ftin -->14'5"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'10"<!-- END fact:film_plane_height_ftin --> (<!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm) | Inset by the end zones (§5) |
-| Focal length | 7 ft 8 in = **<!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm** | Interior width less the 24.5mm pinhole inset |
-| Rayleigh optimal pinhole | **<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm** | d = 1.9 × √(2338 × 0.00055) |
-| Quadrature-minimum pinhole | 1.77mm | d = 1.56 × √(2338 × 0.00055) |
+| Focal length | <!-- BEGIN optics:ct-f-ftin -->7 ft 4 in<!-- END optics:ct-f-ftin --> = **<!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm** | Pinhole to the film racked fully back (the far rail limit), less the 24.5mm pinhole inset |
+| Pinhole | **<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm** | Rayleigh optimum d = 1.9 × √(f × 0.00055) = <!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm |
+| Quadrature-minimum pinhole | <!-- BEGIN fact:pinhole_quadrature_mm -->1.73<!-- END fact:pinhole_quadrature_mm -->mm | d = 1.56 × √(f × 0.00055) |
 | Design pinhole range | **1.8–2.2mm** | Sweet spot |
-| F-number (at <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm) | **f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->** | f/d |
-| Horizontal field of view (full wall) | **103°** | 2 × arctan(19.3 / (2 × 7.67)) |
-| Vertical field of view (full wall) | **54°** | 2 × arctan(7.83 / (2 × 7.67)) |
-| Field of view, TBS-001 active image | **86° × 48°** | 2 × arctan(half-width / f), 4,389 × 2,094mm at 2,338mm |
+| F-number (at <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm) | **f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->** | f/d |
+| Horizontal field of view (full wall) | **<!-- BEGIN optics:ct-wall-fov-h -->106°<!-- END optics:ct-wall-fov-h -->** | 2 × arctan(wall length / 2f) |
+| Vertical field of view (full wall) | **<!-- BEGIN optics:ct-wall-fov-v -->56°<!-- END optics:ct-wall-fov-v -->** | 2 × arctan(wall height / 2f) |
+| Field of view, TBS-001 active image | **<!-- BEGIN fact:fov_h_deg -->89<!-- END fact:fov_h_deg -->° × <!-- BEGIN fact:fov_v_deg -->50<!-- END fact:fov_v_deg -->°** | 2 × arctan(half-width / f), <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm at <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm |
 | Resolution | **<!-- BEGIN fact:pinhole_resolution_lpmm -->0.58<!-- END fact:pinhole_resolution_lpmm --> lp/mm** (<!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm two-point limit) | Measured, [Young (1972)](https://doi.org/10.1119/1.1986624); [Pinhole Optics §9](pinhole-optics-report.md) |
 
 #### Exposure Times (Bright Sunlight, Sunny-16 conditions)
 
 | Medium | ISO equiv. | Calculated | Corrected (p=0.85) |
 |--------|-----------|-----------|-------------------|
-| ISO 100 film | 100 | **46 sec** | ~1 min 31 sec |
-| Silver gelatin RC paper | ~6 | **<!-- BEGIN fact:paper_exposure_calc_min -->12.8<!-- END fact:paper_exposure_calc_min --> min** | **~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** |
+| ISO 100 film | 100 | <!-- BEGIN optics:ct-film -->**42 sec** | ~1 min 22 sec<!-- END optics:ct-film --> |
+| Silver gelatin RC paper | ~6 | **<!-- BEGIN fact:paper_exposure_calc_min -->11.8<!-- END fact:paper_exposure_calc_min --> min** | **~<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min** |
 | Cyanotype on muslin (Ware New Cyanotype) — **selected process** | ~2–4 | **~30–45 min** | no reciprocity failure (iron process) |
 
-> Reciprocity corrections for film and silver-gelatin paper per Schwarzschild law, p = 0.85; actual correction must be verified empirically with the specific lot used. **Cyanotype — the selected TBS-001 process — is iron-based and exhibits no Schwarzschild reciprocity failure, so its ~30–45 min baseline (Mike Ware New Cyanotype on muslin, f/1087, full sun) needs no correction** (see [Pinhole Optics Report](pinhole-optics-report.md)). Sources: Stroebel et al., *Basic Photographic Materials and Processes*, 3rd ed., Focal Press, 2009; Schwarzschild, K., *The Astrophysical Journal*, Vol. 11, 1900.
+> Reciprocity corrections for film and silver-gelatin paper per Schwarzschild law, p = 0.85; actual correction must be verified empirically with the specific lot used. **Cyanotype — the selected TBS-001 process — is iron-based and exhibits no Schwarzschild reciprocity failure, so its ~30–45 min baseline (Mike Ware New Cyanotype on muslin, f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, full sun) needs no correction** (see [Pinhole Optics Report](pinhole-optics-report.md)). Sources: Stroebel et al., *Basic Photographic Materials and Processes*, 3rd ed., Focal Press, 2009; Schwarzschild, K., *The Astrophysical Journal*, Vol. 11, 1900.
 
 #### Transport Compliance
 
@@ -248,9 +248,9 @@ The 40-foot container has the same width as Proposal 1, so the same focal length
 |-----------|-------|
 | Image plane dimensions (full) | 39 ft 5 in × 7 ft 10 in |
 | Image plane (masked to target) | **20 ft × 7 ft** (mask the rest) |
-| Focal length | **<!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm** (same interior width as 20 ft container) |
+| Focal length | **<!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm** (same interior width as 20 ft container) |
 | Rayleigh optimal pinhole | **<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm** (identical to Proposal 1) |
-| F-number | **f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->** (identical) |
+| F-number | **f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->** (identical) |
 | Horizontal FOV (full 39' width) | **138°** — extreme panoramic |
 | Horizontal FOV (masked to 20') | **103°** — same as Proposal 1 |
 | Exposure times | **Identical to Proposal 1** |
@@ -280,9 +280,9 @@ This is Orientation A: pinhole on one short end, image on the opposite short end
 | Horizontal FOV | **11°** (narrow, telephoto) |
 | Calculated paper exposure (bright sun) | **1 hr 6 min** |
 | Corrected paper exposure (p=0.85) | **~4 hr 45 min** |
-| Cyanotype exposure (Ware New Cyanotype, no correction) | **~2.5–4 hr** |
+| Cyanotype exposure (Ware New Cyanotype, no correction) | **<!-- BEGIN optics:ct-orient-a-cyan -->~2.8–4.2 hr<!-- END optics:ct-orient-a-cyan -->** |
 
-**Verdict:** at f/2467 a corrected paper exposure runs ~5 hours, and a cyanotype ~2.5–4 hours (scaled from the f/1087 baseline). That is not practical in a single outdoor session. It becomes viable with digital capture (CMOS sensor, which has no reciprocity failure) or with very fast emulsions. Noted here for completeness.
+**Verdict:** at f/2467 a corrected paper exposure runs ~5 hours, and a cyanotype <!-- BEGIN optics:ct-orient-a-cyan -->~2.8–4.2 hr<!-- END optics:ct-orient-a-cyan --> (scaled from the f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> baseline). That is not practical in a single outdoor session. It becomes viable with digital capture (CMOS sensor, which has no reciprocity failure) or with very fast emulsions. Noted here for completeness.
 
 ---
 
@@ -292,7 +292,7 @@ This is Orientation A: pinhole on one short end, image on the opposite short end
 
 Two 20-foot standard containers are positioned end-to-end or side-by-side on site:
 
-- **Container A (Camera):** Configured exactly as Proposal 1 — pinhole camera with <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm focal length and ~19' × 7.8' image plane.
+- **Container A (Camera):** Configured exactly as Proposal 1 — pinhole camera with <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm focal length and ~19' × 7.8' image plane.
 - **Container B (Darkroom):** Outfitted as a field darkroom for developing and fixing the large-format prints on-site. Equipped with processing trays/tanks, chemistry storage, ventilation, safelighting, and wash station with plumbed water.
 
 #### Advantages

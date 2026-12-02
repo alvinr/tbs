@@ -7,9 +7,9 @@
 - **Project name:** The Big Shoebox Project
 - **Camera designation:** TBS-001
 - **Parts prefix:** ICP-XX (e.g. ICP-01, ICP-02…)
-- **Container:** 20ft ISO standard shipping container, 2362mm interior width (wall to wall); focal length 2337.5mm (the pinhole sits 24.5mm inboard, `PH_INBOARD`)
+- **Container:** 20ft ISO standard shipping container, 2362mm interior width (wall to wall); focal length 2237.5mm (`FP_F_MAX`: pinhole → film racked fully back to the far rail limit `FP_Y`; the pinhole sits 24.5mm inboard, `PH_INBOARD`)
 - **Image plane:** 4389 × 2094mm active (X=260–4649mm; left edge pulled inboard clear of the pivot hub — 2026-08-11; height mechanism-limited by the corner slides + walkway clearance); container interior 5893 × 2388mm
-- **Pinhole:** Ø2.15mm, SS-302 shim on the carrier's camera face, f/1087 (Rayleigh formula, λ=550nm)
+- **Pinhole:** Ø2.15mm (design value; Rayleigh optimum at the focal length is 2.11mm), SS-302 shim on the carrier's camera face, f/1041
 - **Site:** https://thebigshoebox.org/
 
 ---
@@ -271,16 +271,16 @@ ripple into both.
 
 | Constant | Value | Derivation |
 |----------|-------|-----------|
-| Focal length | 2337.5mm | `PH_F` = C_WID (2362) − PH_INBOARD (24.5): pinhole → far wall |
-| Optimal pinhole Ø | 2.15mm | Rayleigh: d = 1.9√(fλ), λ=550nm |
-| f-number | f/1087 | f / d |
+| Focal length | 2237.5mm | `PH_F` = `FP_F_MAX` = FP_Y (2262) − PH_INBOARD (24.5): pinhole → film racked fully back (the film can't reach the wall; `PH_WALL_F` = 2337.5 is geometry only) |
+| Pinhole Ø | 2.15mm | `PH_D`, design value; Rayleigh d = 1.9√(fλ) = 2.11mm (`PH_D_RAYLEIGH`) |
+| f-number | f/1041 | f / d |
 | Container interior | 5893 × 2388mm | Full interior face |
 | Film plane (active) | 4389 × 2094mm | X=260–4649mm (left edge inboard of the pivot hub, r60 bearing); height = C_HGT − RAIL_OFF_TOP − RAIL_OFF_BOT (top rail lowered 44mm) |
 | Pinhole X position | 2454mm | Center of active film plane (260 + 4389/2) |
 | Rail left X | 260mm | Left rail / film plane left edge (inboard of the pivot hub; PIVOT_X pinned at 175) |
 | Rail right X | 4649mm | Right rail / film plane right edge |
 | Rail span | 4389mm | RAIL_X_R − RAIL_X_L |
-| Board tilt 5° → image shift | 205mm | 2337.5 × tan(5°) |
+| Board tilt 5° → image shift | 196mm | 2237.5 × tan(5°) |
 | Film plane max tilt | ±40° | Option A rigid-plane, single-axis (`MAX_TILT_DEG`, cross-slide-Z limit) |
 | Film plane max swing | ±28° | Option A rigid-plane, single-axis (`MAX_SWING_DEG`, rail-depth limit ~28.7°) |
 

@@ -308,19 +308,23 @@ assert 0.8 * 6 <= PDH_MOUNT_ENGAGE <= PDH_ADAPT_T, f"M6×{PDH_MOUNT_BOLT_L} moun
 # Pinhole optics — the pinhole sits in the shim on the carrier's camera face, inboard of the wall's interior
 # face by the adapter + plate (to the seat floor) + washer + carrier stack.
 PH_INBOARD = PDH_ADAPT_T + PDH_PLATE_T - PDH_DISC_SEAT_DEP + PDH_WASHER_T + PDH_DISC_T   # = 24.5mm
-PH_F   = C_WID - PH_INBOARD                       # focal length = pinhole → far (film) wall = 2337.5mm
-PH_D   = round(1.9 * math.sqrt(PH_F * 550e-6), 2) # pinhole Ø (mm) — Rayleigh d = 1.9√(fλ), λ=550nm → 2.15
-PH_FNO = round(PH_F / PH_D)                       # f/1087
+PH_WALL_F = C_WID - PH_INBOARD                    # pinhole → far wall = 2337.5mm (geometry only; the film can't reach it)
+FP_F_MAX  = FP_Y - PH_INBOARD                     # pinhole → film surface with the plane racked to the far rail limit = 2237.5mm
+PH_F   = FP_F_MAX                                 # optical focal length (film at the far rail limit)
+PH_D   = 2.15                                     # pinhole Ø (mm) — design value
+PH_D_RAYLEIGH = round(1.9 * math.sqrt(PH_F * 550e-6), 2)   # Rayleigh optimum d = 1.9√(fλ), λ=550nm, at PH_F → 2.11
+PH_D_QUAD     = round(1.56 * math.sqrt(PH_F * 550e-6), 2)  # quadrature-minimum d = 1.56√(fλ) at PH_F → 1.73
+PH_FNO = round(PH_F / PH_D)                       # f/1041
 PDH_PINHOLE_D = PH_D                              # standard carrier pinhole Ø
 # Pinhole resolution (Young, "Pinhole Imagery," Am. J. Phys. 40:715, 1972): normalized focal length
 # φ = fλ/s² (s = radius); the measured two-point resolution limit R (in units of s) is ≈0.8 near φ ≈ 1.
-PH_PHI          = round(PH_F * 550e-6 / (PH_D / 2) ** 2, 2)                        # = 1.11
+PH_PHI          = round(PH_F * 550e-6 / (PH_D / 2) ** 2, 2)                        # = 1.06
 YOUNG_R_MIN     = 0.8    # measured normalized resolution limit at φ ≈ 1 (Young 1972, Fig. 7)
 PH_RES_MM       = round(YOUNG_R_MIN * PH_D / 2, 2)                                 # = 0.86mm two-point limit at ∞
 PH_SHARP_VIEW_M = round(PH_RES_MM * 3438 / 1000, 1)                                # = 3.0 m — nearer viewers resolve the blur (1 arcmin)
 PH_RES_LPMM     = round(1 / (2 * PH_RES_MM), 2)                                    # = 0.58 lp/mm (line pair = 2 × limit)
-FOV_H_DEG       = round(2 * math.degrees(math.atan((FP_W / 2) / PH_F)))           # = 86° horizontal field of view
-FOV_V_DEG       = round(2 * math.degrees(math.atan((FP_H / 2) / PH_F)))           # = 48° vertical field of view
+FOV_H_DEG       = round(2 * math.degrees(math.atan((FP_W / 2) / PH_F)))           # = 89° horizontal field of view
+FOV_V_DEG       = round(2 * math.degrees(math.atan((FP_H / 2) / PH_F)))           # = 50° vertical field of view
 # Silver-gelatin RC paper reference exposure at the pinhole (the comparison baseline the lens/material
 # reports scale from): Sunny-16 ISO 100 film time scaled to paper speed, then Schwarzschild-corrected.
 PAPER_ISO          = 6      # Ilford Multigrade RC effective daylight speed (Stroebel et al. 2009)

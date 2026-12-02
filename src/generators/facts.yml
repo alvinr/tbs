@@ -112,6 +112,14 @@ pinhole_sharp_view_m:
   constant: PH_SHARP_VIEW_M
   unit: m
   owner: pinhole-optics-report.md
+pinhole_rayleigh_mm:
+  constant: PH_D_RAYLEIGH
+  unit: mm
+  owner: pinhole-optics-report.md
+pinhole_quadrature_mm:
+  constant: PH_D_QUAD
+  unit: mm
+  owner: pinhole-optics-report.md
 fov_h_deg:
   constant: FOV_H_DEG
   unit: deg

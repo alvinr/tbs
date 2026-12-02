@@ -179,7 +179,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 ### 1.1 Site Selection
 - [ ] 1.1.1 — Ground is level to within 5° (spirit level on the container floor after delivery).
 - [ ] 1.1.2 — Nothing blocks the subject from the pinhole wall within 5m.
-- [ ] 1.1.3 — The main subject stands at least 8m from the pinhole wall, so it renders sharp from 5m away ([Subject Composition §8](subject-composition-report.md)).
+- [ ] 1.1.3 — The main subject stands at least <!-- BEGIN optics:op-min -->9m<!-- END optics:op-min --> from the pinhole wall, so it renders sharp from 5m away ([Subject Composition §8](subject-composition-report.md)).
 - [ ] 1.1.4 — A shade structure can go over the container (trees, canopy, building shadow) - if conditions predicate it.
 - [ ] 1.1.5 — A solar area with clear southern exposure, ~4m × 3m.
 - [ ] 1.1.6 — Water source within 20m, or tanker access for the tote fill.
@@ -403,15 +403,15 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 
 *Compound conditions multiply (thin haze + early morning: 1.5 × 2.0 = × 3.0).*
 
-The baseline is for the film flat at the far wall. With the film plane moved toward the pinhole, also multiply by:
+The baseline is for the film flat and racked fully back. With the film plane moved toward the pinhole, also multiply by:
 
 <!-- BEGIN filmpose:focus-exposure -->
 | Film position (pinhole to film) | f-number | Multiply baseline by |
 |---|---|---|
-| Far wall: 2,338mm | f/1087 | × 1.00 |
-| 75% of the far-wall distance: 1,753mm | f/815 | × 0.56 |
-| 50% of the far-wall distance: 1,169mm | f/544 | × 0.25 |
-| 25% of the far-wall distance: 584mm | f/272 | × 0.06 |
+| Racked fully back: 2,238mm | f/1041 | × 1.00 |
+| 75% of that distance: 1,678mm | f/781 | × 0.56 |
+| 50% of that distance: 1,119mm | f/520 | × 0.25 |
+| 25% of that distance: 559mm | f/260 | × 0.06 |
 <!-- END filmpose:focus-exposure -->
 
 *Moving the film forward also softens the image ([Subject Composition §6.5](subject-composition-report.md)).*

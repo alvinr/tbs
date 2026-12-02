@@ -49,8 +49,8 @@ bamboo floor, corner castings, corner posts, structural corrugation ribs.*
 | Pinhole X position (long axis) | <!-- BEGIN cdm:PH_X -->2,454<!-- END cdm:PH_X -->mm | `PH_X` |
 | Pinhole center height | <!-- BEGIN cdm:PH_H -->1,194<!-- END cdm:PH_H -->mm | `PH_H` |
 | Pinhole diameter | Ø<!-- BEGIN cdm:PH_D -->2.15<!-- END cdm:PH_D -->mm | `PH_D` |
-| f-number | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | `PH_FNO` |
-| Focal length | <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm | `PH_F` (= `C_WID`) |
+| f-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> | `PH_FNO` |
+| Focal length | <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm | `PH_F` (= `C_WID`) |
 
 *Component: the pinhole is carried by the [pinhole disc holder](pinhole-disc-holder-report.md) front board
 (§1.4 — Ø80 carrier, pinhole board or Copal lens board), which supersedes the retired standard Ø600

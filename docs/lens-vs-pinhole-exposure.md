@@ -12,7 +12,7 @@ The case is a **portrait at 3.4 m** with a lens at **f/16**. The lens fits the s
 pinhole: a Copal/Compur lens board in the [Pinhole Disc Holder](pinhole-disc-holder-report.md) carrier,
 swapped in about 30 seconds. Lens choice and image coverage are in [Lens Options](lens-options.md).
 
-**Camera:** Orientation B, f = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm, pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->).
+**Camera:** Orientation B, f = <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm, pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->).
 
 **Worked example:** ISO 6 silver-gelatin paper, full sun — the clearest derivation, because it carries both
 effects. TBS-001's cyanotype has no reciprocity failure, so only the light-collection factor applies to it (§4.3).
@@ -21,10 +21,12 @@ effects. TBS-001's cyanotype has no reciprocity failure, so only the light-colle
 
 ## 2. Result
 
-| | Pinhole f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | Lens f/16 at 3.4 m | Lens advantage |
+<!-- BEGIN optics:lvp-result -->
+| | Pinhole f/1041 | Lens f/16 at 3.4 m | Lens advantage |
 |---|---|---|---|
-| Silver-gelatin paper (ISO 6) | ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min | 0.47 sec | **~5,236×** (light × reciprocity) |
-| Cyanotype on muslin (TBS-001) | ~30–45 min | ~1.1–1.7 sec | **~1,621×** (light only) |
+| Silver-gelatin paper (ISO 6) | ~37 min | 0.46 sec | **~4,896×** (light × reciprocity) |
+| Cyanotype on muslin (TBS-001) | ~30–45 min | ~1.2–1.8 sec | **~1,539×** (light only) |
+<!-- END optics:lvp-result -->
 
 ---
 
@@ -54,10 +56,9 @@ It routes the light collected over its whole aperture, D = f_L / N, to each poin
 A_lens = π × (D/2)²
 ```
 
-The lens sits where the pinhole was, <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm from the film plane. Focused on a subject at
-u = 3.4 m, its focal length is f_L = 1 / (1/2337.5 + 1/3400) = 1,385mm, so at f/16 its aperture is
-86.6mm across and 5,887mm² in area — 1,621× the pinhole's. (Focused at infinity the
-same lens would be 2337.5mm, aperture 146.1mm.)
+The lens sits where the pinhole was, <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm from the film plane. Focused on a subject at <!-- BEGIN optics:lvp-lens -->u = 3.4 m, its focal length is f_L = 1 / (1/2,237.5 + 1/3400) = 1,349mm, so at f/16 its aperture is
+84.3mm across and 5,587mm² in area — 1,539× the pinhole's. (Focused at infinity the
+same lens would be 2,237.5mm, aperture 139.8mm.)<!-- END optics:lvp-lens -->
 
 **Source:** [Smith, W.J., *Modern Optical Engineering*](https://openlibrary.org/search?q=Smith+Modern+Optical+Engineering), 4th ed., 2008, §2.1 —
 image irradiance E = (π/4) × L / N² × cos⁴θ.
@@ -65,17 +66,16 @@ image irradiance E = (π/4) × L / N² × cos⁴θ.
 ### 3.3 The Ratio — Working f-Number
 
 Image irradiance goes as 1 / N², where N is the **working** f-number: image distance over aperture. The
-pinhole's image distance is fixed at f, so its working f-number is always f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->. A lens focused
-close works at N × (1 + M), with magnification M = f / u = 0.688 here:
+pinhole's image distance is fixed at f, so its working f-number is always f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->. A lens focused <!-- BEGIN optics:lvp-ratio -->close works at N × (1 + M), with magnification M = f / u = 0.658 here:
 
 ```
-Lens f/16 working f-number  = 16 × (1 + 0.688) = f/27.0        (bellows factor (1 + M)² = 2.85×)
-Light ratio, portrait       = (1087 / 27.0)² ≈ 1,621×
-Light ratio, at infinity    = (1087 / 16)² ≈ 4,616×
+Lens f/16 working f-number  = 16 × (1 + 0.658) = f/26.5        (bellows factor (1 + M)² = 2.75×)
+Light ratio, portrait       = (1,041 / 26.5)² ≈ 1,539×
+Light ratio, at infinity    = (1,041 / 16)² ≈ 4,231×
 ```
 
-At the portrait distance the lens delivers **~1,621× more light** to each image point; focused at
-infinity, 4,616×.
+At the portrait distance the lens delivers **~1,539× more light** to each image point; focused at
+infinity, 4,231×.<!-- END optics:lvp-ratio -->
 
 **Source:** [Stroebel, L., *View Camera Technique*](https://openlibrary.org/search?q=Stroebel+View+Camera+Technique), 7th ed., 1999, Ch. 6 — f-number exposure and the
 bellows factor.
@@ -102,14 +102,14 @@ emulsion-specific and should be tested.
 
 ### 4.2 How the Two Factors Combine
 
-| | Pinhole f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | Lens f/16 |
+| | Pinhole f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> | Lens f/16 |
 |---|---|---|
-| Calculated exposure (ISO 6, full sun, 3.4 m) | <!-- BEGIN fact:paper_exposure_calc_min -->12.8<!-- END fact:paper_exposure_calc_min --> min | 0.47 sec |
-| Reciprocity penalty | ×<!-- BEGIN fact:paper_reciprocity_factor -->3.23<!-- END fact:paper_reciprocity_factor --> | none — too brief |
-| Working exposure | **<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** | **0.47 sec** |
+| Calculated exposure (ISO 6, full sun, 3.4 m) | <!-- BEGIN fact:paper_exposure_calc_min -->11.8<!-- END fact:paper_exposure_calc_min --> min | 0.47 sec |
+| Reciprocity penalty | ×<!-- BEGIN fact:paper_reciprocity_factor -->3.18<!-- END fact:paper_reciprocity_factor --> | none — too brief |
+| Working exposure | **<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min** | **0.47 sec** |
 
 ```
-Practical ratio = 1,621 (light) × 3.23 (reciprocity) ≈ 5,236
+<!-- BEGIN optics:lvp-practical -->Practical ratio = 1,539 (light) × 3.18 (reciprocity) ≈ 4,896<!-- END optics:lvp-practical -->
 ```
 
 The reciprocity factor applies only to the pinhole's own long exposure — once, never compounded onto the
@@ -119,16 +119,16 @@ light ratio. The lens escapes both penalties at once.
 
 TBS-001's cyanotype is iron-based and shows no reciprocity failure, so its ~30–45 min pinhole baseline is
 not inflated. Only the light factor applies: a lens at f/16 on a 3.4 m portrait needs about
-**1.1–1.7 seconds**.
+<!-- BEGIN optics:lvp-cyan -->**1.2–1.8 seconds**<!-- END optics:lvp-cyan -->.
 
 ---
 
 ## 5. The f-Number as Shorthand
 
 N = f / D, so image illuminance scales as 1 / N². One stop is a factor of √2 in diameter, 2 in area, and 2
-in exposure time: f/1, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16. The pinhole sits 12.2 stops beyond f/16 at
-infinity (2^12.2 ≈ 4,616), and 10.7 stops beyond the lens's working f/27 at the
-portrait distance.
+in exposure time: f/1, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16. <!-- BEGIN optics:lvp-stops -->The pinhole sits 12.0 stops beyond f/16 at
+infinity (2^12.0 ≈ 4,231), and 10.6 stops beyond the lens's working f/27 at the
+portrait distance.<!-- END optics:lvp-stops -->
 
 **Source:** [Adams, A., *The Negative*](https://openlibrary.org/search?q=Ansel+Adams+The+Negative), 1981, Ch. 4 — stops as doublings of exposure.
 
@@ -156,50 +156,53 @@ pp. 2763–2767.
 ---
 
 ## 7. Exposure Table
+ <!-- BEGIN optics:lvp-table-intro -->ISO 6 silver-gelatin paper, Sunny-16 full sun, portrait at 3.4 m (M = 0.658). Lens times include the
+bellows factor (2.75×) and the reciprocity correction (p = 0.85) where the calculated time exceeds 1 second.<!-- END optics:lvp-table-intro -->
 
-ISO 6 silver-gelatin paper, Sunny-16 full sun, portrait at 3.4 m (M = 0.688). Lens times include the
-bellows factor (2.85×) and the reciprocity correction (p = 0.85) where the calculated time exceeds 1 second.
-
+<!-- BEGIN optics:lvp-table -->
 | Lens aperture | Working f-number | Light vs pinhole | Calculated | Corrected | Subject movement |
 |---|---|---|---|---|---|
-| f/8 | f/14 | 6,483× | 0.12 sec | **0.12 sec** | Requires a mechanical shutter |
-| f/11 | f/19 | 3,429× | 0.22 sec | **0.22 sec** | Requires a mechanical shutter |
-| f/16 | f/27 | 1,621× | 0.47 sec | **0.47 sec** | Requires a mechanical shutter |
-| f/22 | f/37 | 857× | 0.90 sec | **0.90 sec** | Hand shutter (card/hat) just possible |
-| f/32 | f/54 | 405× | 1.9 sec | **2.1 sec** | Hand-operated shutter |
-| f/45 | f/76 | 205× | 3.8 sec | **4.7 sec** | Comfortable hand operation |
-| f/64 | f/108 | 101× | 7.6 sec | **10.9 sec** | Subject holds still reliably |
-| f/90 | f/152 | 51× | 15.0 sec | **24.2 sec** | Subject holds still |
-| f/128 | f/216 | 25× | 30.4 sec | **55.5 sec** | Manageable; subject briefed |
-| f/180 | f/304 | 13× | 1.0 min | **2.1 min** | Challenging; needs a stillness aid |
-| f/256 | f/432 | 6× | 2.0 min | **4.7 min** | Borderline practical |
-| f/512 | f/864 | 2× | 8.1 min | **24.1 min** | Near-pinhole conditions |
-| **Pinhole** | **f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->** | **1×** | **<!-- BEGIN fact:paper_exposure_calc_s -->769<!-- END fact:paper_exposure_calc_s --> sec** | **~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min** | **No subject movement possible** |
+| f/8 | f/13 | 6,155× | 0.11 sec | **0.11 sec** | Requires a mechanical shutter |
+| f/11 | f/18 | 3,256× | 0.22 sec | **0.22 sec** | Requires a mechanical shutter |
+| f/16 | f/27 | 1,539× | 0.46 sec | **0.46 sec** | Requires a mechanical shutter |
+| f/22 | f/36 | 814× | 0.87 sec | **0.87 sec** | Hand shutter (card/hat) just possible |
+| f/32 | f/53 | 385× | 1.8 sec | **2.0 sec** | Hand-operated shutter |
+| f/45 | f/75 | 195× | 3.6 sec | **4.5 sec** | Comfortable hand operation |
+| f/64 | f/106 | 96× | 7.3 sec | **10.4 sec** | Subject holds still reliably |
+| f/90 | f/149 | 49× | 14.5 sec | **23.2 sec** | Subject holds still |
+| f/128 | f/212 | 24× | 29.3 sec | **53.2 sec** | Manageable; subject briefed |
+| f/180 | f/298 | 12× | 58.0 sec | **2.0 min** | Challenging; needs a stillness aid |
+| f/256 | f/424 | 6× | 2.0 min | **4.5 min** | Borderline practical |
+| f/512 | f/849 | 2× | 7.8 min | **23.2 min** | Near-pinhole conditions |
+| **Pinhole** | **f/1041** | **1×** | **705 sec** | **~37 min** | **No subject movement possible** |
+<!-- END optics:lvp-table -->
 
 ### 7.1 Faster Materials
 
 Orthochromatic X-ray film at ~ISO 400 is 67× faster than ISO 6 paper. Calculated times scale with
 ISO; the correction (p = 0.85, illustrative — film has its own exponent) applies beyond 1 second:
 
+<!-- BEGIN optics:lvp-xray -->
 | Aperture | Calculated at ISO 400 | Corrected |
 |---|---|---|
 | f/8 | 2 ms | — |
-| f/32 | 28 ms | — |
-| f/64 | 114 ms | — |
-| f/128 | 456 ms | — |
-| f/256 | 1.8 sec | ~2.0 sec |
-| Pinhole f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | 11.5 sec | ~18 sec |
+| f/32 | 27 ms | — |
+| f/64 | 0.11 sec | — |
+| f/128 | 0.44 sec | — |
+| f/256 | 1.8 sec | ~1.9 sec |
+| Pinhole f/1041 | 10.6 sec | ~16 sec |
 
-Even the pinhole alone on X-ray film needs only ~18 seconds — the speed of the material, not the
+Even the pinhole alone on X-ray film needs only ~16 seconds — the speed of the material, not the
 optics.
+<!-- END optics:lvp-xray -->
 
 ---
 
 ## 8. Practical Implications
 
-### 8.1 The <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min -->-Minute Problem
+### 8.1 The <!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min -->-Minute Problem
 
-At <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> minutes per paper exposure, everything is hard:
+At <!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> minutes per paper exposure, everything is hard:
 
 - A subject cannot stand still that long
 - Wind moves foliage, clouds move, shadows rotate
@@ -210,7 +213,7 @@ At <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> 
 
 ### 8.2 The f/32–f/64 Range with a Lens
 
-At f/32–f/64 a paper exposure runs 2.1 sec to 10.9 sec:
+At f/32–f/64 a paper exposure runs <!-- BEGIN optics:lvp-f32-64 -->2.0 sec to 10.4 sec<!-- END optics:lvp-f32-64 -->:
 
 - Dozens of images per session
 - Subject movement stops being the limit — posing, composition and light take over

@@ -70,6 +70,13 @@ def gate_editorial() -> tuple[bool, list[str]]:
     return r.returncode == 0, [(r.stdout + r.stderr).strip()]
 
 
+# ── GATE: subject-distance optics tables are generated from the constants (optics_tables.py) ──
+def gate_optics_tables() -> tuple[bool, list[str]]:
+    r = subprocess.run([sys.executable, os.path.join(HERE, "optics_tables.py")],
+                       capture_output=True, text=True)
+    return r.returncode == 0, [(r.stdout + r.stderr).strip()]
+
+
 # ── GATE: film-plane pose tables are generated from the constants (film_plane_poses.py) ──
 def gate_film_poses() -> tuple[bool, list[str]]:
     r = subprocess.run([sys.executable, os.path.join(HERE, "film_plane_poses.py")],
@@ -1298,6 +1305,7 @@ GATES = [
     ("license headers on every .py/.rb/.md", gate_license_headers),
     ("Alternative Process procedure (generated from the Operating Manual + change file)", gate_alt_procedure),
     ("film-plane pose tables (generated from the constants)", gate_film_poses),
+    ("optics tables (generated from the constants)", gate_optics_tables),
     ("costing reconciliation", gate_costing),
     ("costing doc-blocks (generated == doc)", gate_blocks),
     ("fact placeholders (generated == doc)", gate_fact_blocks),

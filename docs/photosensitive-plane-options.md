@@ -12,23 +12,23 @@ selected process** (§12). Per-print costs of the alternatives are in [Process C
 the cyanotype procurement is the [Chemistry Shopping List](chemistry-shopping-list.md); coating, loading and
 development are the [Operating Manual](operating-manual.md).
 
-**Image:** <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm (<!-- BEGIN fact:film_plane_width_ftin -->14'5"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'10"<!-- END fact:film_plane_height_ftin -->), ~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft (<!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m²), at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> (f = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm, pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm).
+**Image:** <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm (<!-- BEGIN fact:film_plane_width_ftin -->14'5"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'10"<!-- END fact:film_plane_height_ftin -->), ~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft (<!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m²), at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> (f = <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm, pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm).
 
 ### 1.1 The Speed Problem
 
-At f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> the Sunny-16 rule gives 46 seconds for ISO 100 film in full sun; every material scales from
+At f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> the Sunny-16 rule gives 46 seconds for ISO 100 film in full sun; every material scales from
 that by its speed. The spread is enormous — **3,200:1 from the slowest (ISO 0.25) to the fastest practical
 option (ISO 800 orthochromatic X-ray film)** — so the choice is first a decision about how long the subject
 must hold still and the camera stay steady.
 
-| Process | ISO equiv. | Exposure at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->, full sun | Basis |
+| Process | ISO equiv. | Exposure at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, full sun | Basis |
 |---|---|---|---|
 | Gum bichromate (potassium dichromate) | **~0.25–0.5** | 2.6–5.1 hr | Calculated — lower bound |
 | Cyanotype (Herschel) | **~1–2** | 38–77 min | Calculated — lower bound |
 | **Cyanotype (Ware New Cyanotype) ★ selected** | **~2–4** | **~30–45 min** | Field baseline; no reciprocity failure |
 | Salt print | **~1–3** | 26–77 min | Calculated — lower bound |
 | Van Dyke Brown | **~2–6** | 13–38 min | Calculated — lower bound |
-| Ilford Multigrade RC paper | **~6** | ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min | Corrected (p = 0.85) |
+| Ilford Multigrade RC paper | **~6** | ~<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min | Corrected (p = 0.85) |
 | Liquid Light emulsion | **~6–12** | 18–41 min | Corrected (p = 0.85) |
 | X-ray film (blue-sensitive) | **~50–200** | 40 sec–3 min | Corrected (p = 0.85) |
 | X-ray film (orthochromatic) | **~200–800** | 8–40 sec | Corrected (p = 0.85) |
@@ -50,11 +50,11 @@ the full visible spectrum (§2).
 
 | Goal | Process | Reason |
 |---|---|---|
-| **TBS-001 selected process** | Cyanotype (Ware) | ~<!-- BEGIN costing:s73-pp-std -->$36<!-- END costing:s73-pp-std -->/print (Standard ½-Ware; <!-- BEGIN costing:s73-pp-range -->$27–63<!-- END costing:s73-pp-range --> by tier); ~30–45 min at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->; water development only — no silver, no fixer, no darkroom; archival; no reciprocity failure |
-| **Best tonal rendering short of film** | Ilford Multigrade RC paper | ISO 6; blue + green sensitive; ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min; seamed from four roll strips |
+| **TBS-001 selected process** | Cyanotype (Ware) | ~<!-- BEGIN costing:s73-pp-std -->$36<!-- END costing:s73-pp-std -->/print (Standard ½-Ware; <!-- BEGIN costing:s73-pp-range -->$27–63<!-- END costing:s73-pp-range --> by tier); ~30–45 min at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->; water development only — no silver, no fixer, no darkroom; archival; no reciprocity failure |
+| **Best tonal rendering short of film** | Ilford Multigrade RC paper | ISO 6; blue + green sensitive; ~<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min; seamed from four roll strips |
 | **Shortest exposure** | Orthochromatic X-ray film | ISO 200–800; well under a minute; ~65 cut sheets to tile |
 | **Most distinctive artifact** | Liquid Light on wood or cement board | Substrate texture shows through the image |
-| **Ruled out at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->** | Gum bichromate | ISO 0.25–0.5 — hours-long exposures |
+| **Ruled out at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->** | Gum bichromate | ISO 0.25–0.5 — hours-long exposures |
 
 ---
 
@@ -82,7 +82,7 @@ one that cannot see green compresses the mid-tones.
 **By tonal fidelity:** panchromatic film → Ilford RC paper ≈ orthochromatic X-ray film → Van Dyke Brown → salt
 print → Liquid Light → cyanotype → gum bichromate.
 
-**By operability at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> (shorter is more reliable):** orthochromatic X-ray film → blue-sensitive X-ray film →
+**By operability at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> (shorter is more reliable):** orthochromatic X-ray film → blue-sensitive X-ray film →
 Liquid Light / Ilford RC → **cyanotype (Ware) ★** → Van Dyke Brown → salt print → Herschel cyanotype → gum
 bichromate. (The iron and printing-out processes' calculated times are lower bounds, so they sit below the
 measured cyanotype baseline.)
@@ -178,8 +178,8 @@ re-exposed; at 14 ft, registration between coats is an engineering problem. Spee
 dichromate ~2–3× faster).
 
 
-**Speed and spectral response:** sees UV and short blue; blind to green and longer. At f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> the calculated
-exposure is 2.6–5.1 hr — longer once the light changes over a day. **Not viable in-camera at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->.** A pinhole for
+**Speed and spectral response:** sees UV and short blue; blind to green and longer. At f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> the calculated
+exposure is 2.6–5.1 hr — longer once the light changes over a day. **Not viable in-camera at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->.** A pinhole for
 f/292 (~8mm, with a much larger blur) would bring ISO 0.5 to ~11 minutes calculated; gum suits contact printing
 from a negative made on a faster material.
 
@@ -221,7 +221,7 @@ Light Impressions, 1980.
 
 **Speed and spectral response:** sees UV and blue to ~480nm (silver chloride's absorption edge); blind to green
 and longer. ~ISO 1–3 — slow because, printing out, it has no development to amplify the image: 26–77 min
-calculated at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->.
+calculated at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->.
 
 | Subject | Rendered tone |
 |---|---|
@@ -254,7 +254,7 @@ running water 3–5 minutes, fixed in sodium thiosulfate 2–5 minutes, washed 2
 
 
 **Speed and spectral response:** sees UV and blue (300–480nm); blind to green and longer. ~ISO 2–6: 13–38 min calculated
-at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> — the fastest of the iron/silver UV processes.
+at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> — the fastest of the iron/silver UV processes.
 
 | Subject | Rendered tone |
 |---|---|
@@ -286,7 +286,7 @@ tonal scale and good mid-tone separation, which helps outdoor portraits. Warm re
 **Speed and spectral response:** a dual emulsion — one layer blue-sensitive (high contrast), one green-sensitive
 (low contrast); unfiltered in-camera they expose together at ~Grade 2. Sees blue (400–500nm) and green
 (500–565nm); blind to orange and red. ~ISO 6, the practitioner standard for in-camera use (development shifts it
-~±½ stop): ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min corrected (p = 0.85) at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->.
+~±½ stop): ~<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min corrected (p = 0.85) at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->.
 
 | Subject | Rendered tone |
 |---|---|
@@ -297,7 +297,7 @@ tonal scale and good mid-tone separation, which helps outdoor portraits. Warm re
 | Yellow / orange | Mid-gray |
 
 **Portraits:** green sensitivity gives natural mid-tone modeling on faces. Warm golden-hour
-light flattens, since red does not register. A sky in frame goes white over a <!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min -->-minute exposure; a yellow or
+light flattens, since red does not register. A sky in frame goes white over a <!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min -->-minute exposure; a yellow or
 orange filter over the pinhole balances it at the cost of a longer exposure. Long tonal scale — the most
 photographic look short of film.
 
@@ -343,7 +343,7 @@ The image on wood or cement board is also an object — the substrate texture me
 
 
 **Speed and spectral response:** sees UV and blue, little green — a simpler silver bromide/chloride emulsion
-without the dye sensitization that gives modern paper its green response. 18–41 min corrected at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->.
+without the dye sensitization that gives modern paper its green response. 18–41 min corrected at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->.
 
 | Subject | Rendered tone |
 |---|---|
@@ -376,7 +376,7 @@ X-ray developer) and rapid fixer, in floor trays.
 
 **Speed and spectral response:** sees UV and blue (blue-sensitive type), plus green (orthochromatic type); blind
 to red. Not all X-ray film is alike: medical green-sensitive film (e.g. Fujifilm HR-T, Agfa Curix Ortho) is
-orthochromatic and fast; blue-sensitive and direct-exposure industrial film is slower. Corrected exposure at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->:
+orthochromatic and fast; blue-sensitive and direct-exposure industrial film is slower. Corrected exposure at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->:
 40 sec–3 min (blue-sensitive), **8–40 sec (orthochromatic)** — exposures of seconds remove the subject-movement and
 vibration risk, the operational advantage.
 
@@ -399,7 +399,7 @@ Product speeds vary — verify against the data sheet of the film bought.
 ## 10. Sheet Film
 
 Panchromatic film sees the full visible spectrum — the only material here with full tonal fidelity — and needs
-total darkness. ~ISO 100–400: 18 sec–2 min corrected at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->.
+total darkness. ~ISO 100–400: 18 sec–2 min corrected at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->.
 
 | Subject | Rendered tone |
 |---|---|
@@ -450,7 +450,7 @@ and the lowest per-print cost. Its price is a UV/blue-only rendering (§3.5).
 | Goal | Process | Reason |
 |---|---|---|
 | **TBS-001 — lowest cost, repeatable, no darkroom** | Cyanotype on muslin | ~<!-- BEGIN costing:s73-pp-std -->$36<!-- END costing:s73-pp-std -->/print; water development; iron-only; archival |
-| **Most natural tones short of film** | Ilford RC paper | Blue + green sensitive; ~<!-- BEGIN fact:paper_exposure_min -->41<!-- END fact:paper_exposure_min --> min; four seamed strips; darkroom processing |
+| **Most natural tones short of film** | Ilford RC paper | Blue + green sensitive; ~<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min; four seamed strips; darkroom processing |
 | **Shortest exposure** | Orthochromatic X-ray film | Seconds to under a minute; ~65 sheets to tile under a deep-red safelight |
 | **Most distinctive object** | Liquid Light on wood or cement board | Substrate texture merges with the image |
 | **Historic character** | Salt print or Van Dyke on cotton | Talbot-era warm tones; silver-heavy |

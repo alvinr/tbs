@@ -12,7 +12,7 @@ in the [Pinhole Disc Holder](pinhole-disc-holder-report.md) carrier. Focus is se
 travel ([Film Plane Report](film-plane-mechanism-report.md)). Why the exposure drops is derived in
 [Lens vs Pinhole Exposure](lens-vs-pinhole-exposure.md).
 
-**Camera:** f = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm (pinhole to far wall), pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->); active image <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm
+**Camera:** f = <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm (pinhole to the film racked fully back), pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->); active image <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm
 (<!-- BEGIN fact:film_plane_width_ftin -->14'5"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'10"<!-- END fact:film_plane_height_ftin -->). Cyanotype baseline (Ware New Cyanotype on muslin, full sun): ~30–45 min.
 
 ---
@@ -37,19 +37,21 @@ A lens therefore decides *which part* of the image receives sharp light:
 
 ### 3.1 Focus Distance
 
-The lens sits where the pinhole is. With the film plane at the far wall (image distance d_i = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm), the thin-lens
+The lens sits where the pinhole is. With the film plane racked fully back (image distance d_i = <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm), the thin-lens
 equation 1/f_L = 1/d_i + 1/d_o gives the nearest sharp subject for each focal length:
 
-| Lens focal length (f_L) | Nearest sharp subject (film plane at the far wall) |
+<!-- BEGIN optics:lo-focus -->
+| Lens focal length (f_L) | Nearest sharp subject (film plane racked fully back) |
 |---|---|
-| 1,200mm | 2.5 m |
-| 1,314mm | 3.0 m |
-| 1,400mm | 3.5 m |
-| 1,500mm | 4.2 m |
-| 1,593mm | 5.0 m |
-| 1,800mm | 7.8 m |
-| 2,000mm | 13.9 m |
-| <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm | ∞ |
+| 1,181mm | 2.5 m |
+| 1,282mm | 3.0 m |
+| 1,365mm | 3.5 m |
+| 1,460mm | 4.2 m |
+| 1,546mm | 5.0 m |
+| 1,739mm | 7.8 m |
+| 1,927mm | 13.9 m |
+| 2,238mm | ∞ |
+<!-- END optics:lo-focus -->
 
 **For portraits at 3–5 m the lens focal length is ~1,200–1,600mm.** Bringing the film plane toward the lens
 shortens d_i and focuses farther away, so a lens can focus anywhere from its row above out to infinity.
@@ -57,28 +59,29 @@ shortens d_i and focuses farther away, so a lens can focus anywhere from its row
 ### 3.2 Focusing with the Film Plane
 
 The film plane's depth travel is the focusing control. Its sensitivity is Δd_o / Δd_i = −(d_o / d_i)²: at a 3.4 m
-portrait with a 1,200mm lens, moving the film plane 1mm moves the focus about 3.4mm. To focus the
-1,200mm lens at 3.4 m, the film plane sits 1,855mm from the lens — 483mm nearer than the far wall,
-within its travel.
+<!-- BEGIN optics:lo-focus-note -->portrait with a 1,200mm lens, moving the film plane 1mm moves the focus about 3.4mm. To focus the
+1,200mm lens at 3.4 m, the film plane sits 1,855mm from the lens — 383mm short of its racked-fully-back position, within its travel.<!-- END optics:lo-focus-note -->
 
 ### 3.3 Magnification
 
 The lens does not change the geometry: M = d_i / d_o, as for the pinhole
 ([Subject Composition §6](subject-composition-report.md)). Because focusing moves the film plane, a lens
-renders the same subject slightly smaller — at 3.4 m, M = 0.545 with the 1,200mm lens against
-0.688 for the pinhole.
+renders the same subject slightly smaller — <!-- BEGIN optics:lo-mag -->at 3.4 m, M = 0.545 with the 1,200mm lens against
+0.658 for the pinhole.<!-- END optics:lo-mag -->
 
 ### 3.4 Extension (Bellows) Factor
 
 At portrait distance the working f-number is N × (1 + M), and the exposure rises by (1 + M)²:
 
+<!-- BEGIN optics:lo-ext -->
 | Subject distance | Lens | Image distance | Magnification M | Exposure factor (1+M)² | Stops |
 |---|---|---|---|---|---|
 | 3.0 m | 1,200mm | 2,000mm | 0.667 | 2.78× | +1.5 |
 | 3.4 m | 1,200mm | 1,855mm | 0.545 | 2.39× | +1.3 |
 | 5.0 m | 1,200mm | 1,579mm | 0.316 | 1.73× | +0.8 |
 | 7.6 m | 1,200mm | 1,425mm | 0.187 | 1.41× | +0.5 |
-| 3.5 m | 1,400mm | 2,338mm | 0.670 | 2.79× | +1.5 |
+| 3.5 m | 1,365mm | 2,238mm | 0.639 | 2.69× | +1.4 |
+<!-- END optics:lo-ext -->
 
 **Source:** [Stroebel, L., *View Camera Technique*](https://openlibrary.org/search?q=Stroebel+View+Camera+Technique), 7th ed., 1999, Ch. 6.
 
@@ -87,19 +90,22 @@ At portrait distance the working f-number is N × (1 + M), and the exposure rise
 ## 4. Exposure
 
 A lens cuts the cyanotype exposure from 30–45 minutes to seconds. Cyanotype has no reciprocity failure, so the
-time scales directly with the working f-number squared from the f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> baseline:
-t = (30–45 min) × (N_working / 1087)². For the 1,200mm lens at 3.4 m (×1.55 extension):
+time scales directly with the working f-number squared from the f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> baseline:
+
+<!-- BEGIN optics:lo-exposure -->
+t = (30–45 min) × (N_working / 1041)². For the 1,200mm lens at 3.4 m (×1.55 extension):
 
 | Aperture | Working f-number | Cyanotype (Ware, ISO ~2–4) | Practical description |
 |---|---|---|---|
-| f/18 | f/28 | **1.2–1.8 sec** | Needs the Copal shutter |
-| f/22 | f/34 | **1.8–2.6 sec** | Shutter, or a fast hand cap |
-| f/32 | f/49 | **3.7–5.6 sec** | Hand-operated cap |
-| f/45 | f/70 | **7.4–11.1 sec** | Comfortable hand timing |
-| f/64 | f/99 | **14.9–22.4 sec** | Subject holds still reliably |
-| f/128 | f/198 | **1.0–1.5 min** | Manageable; subject briefed |
-| f/256 | f/396 | **4.0–6.0 min** | Long; approaching pinhole territory |
-| Pinhole | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | **~30–45 min** | No subject movement possible |
+| f/18 | f/28 | **1.3–1.9 sec** | Needs the Copal shutter |
+| f/22 | f/34 | **1.9–2.9 sec** | Shutter, or a fast hand cap |
+| f/32 | f/49 | **4.1–6.1 sec** | Hand-operated cap |
+| f/45 | f/70 | **8.0–12.1 sec** | Comfortable hand timing |
+| f/64 | f/99 | **16.3–24.4 sec** | Subject holds still reliably |
+| f/128 | f/198 | **1.1–1.6 min** | Manageable; subject briefed |
+| f/256 | f/396 | **4.3–6.5 min** | Long; approaching pinhole territory |
+| Pinhole | f/1041 | **~30–45 min** | No subject movement possible |
+<!-- END optics:lo-exposure -->
 
 At f/32–f/64 a subject holds still for the few seconds needed. The silver-gelatin comparison, with reciprocity
 failure, is in [Lens vs Pinhole Exposure §7](lens-vs-pinhole-exposure.md).
@@ -138,7 +144,7 @@ subject ([Subject Composition §3](subject-composition-report.md)); the lens val
 
 | System at 3.4 m | Working f-number | Two-point limit on image | lp/mm | Finest detail on the subject |
 |---|---|---|---|---|
-| Pinhole | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | 2.53mm | 0.20 | 3.7mm |
+| Pinhole | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> | 2.53mm | 0.20 | 3.7mm |
 | Lens f/18 (diffraction limit) | f/28 | 0.019mm | 27 | 0.03mm (108× finer) |
 | Lens f/32 (diffraction limit) | f/49 | 0.033mm | 15 | 0.06mm (61× finer) |
 | Lens f/64 (diffraction limit) | f/99 | 0.066mm | 8 | 0.12mm (30× finer) |
@@ -299,7 +305,7 @@ at f/64.
 
 An ideal lens images a flat subject plane onto a flat image plane: a wall at 3.4 m is sharp everywhere on the
 flat muslin. What limits a real lens is its **image circle** and its **off-axis aberrations** (field curvature,
-astigmatism), which grow quickly at this camera's 86° × 48° field. That is why every option above is a central
+astigmatism), which grow quickly at this camera's <!-- BEGIN fact:fov_h_deg -->89<!-- END fact:fov_h_deg -->° × <!-- BEGIN fact:fov_v_deg -->50<!-- END fact:fov_v_deg -->° field. That is why every option above is a central
 medallion.
 
 ### 9.2 Illumination Falloff — cos⁴

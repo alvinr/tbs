@@ -62,11 +62,11 @@ end of the rail travel (R0) and at mid-rail (R5).
 | Render | Pose | Tilt | Swing | Film edges | Image |
 |---|---|---|---|---|---|
 | R0 | Flat — far wall | 0° | 0° | whole plane 2,238mm from the pinhole | ![R0](assets/film-plane-distortion-r0.png) |
-| R1 | Mild tilt | 11° | 0° | top edge 957mm, bottom edge 1,356mm from the pinhole | ![R1](assets/film-plane-distortion-r1.png) |
-| R2 | Strong tilt | 31.5° | 0° | top edge 609mm, bottom edge 1,704mm from the pinhole | ![R2](assets/film-plane-distortion-r2.png) |
-| R3 | Max tilt | 40° | 0° | top edge 484mm, bottom edge 1,829mm from the pinhole | ![R3](assets/film-plane-distortion-r3.png) |
-| R4 | Max swing | 0° | 28° | left edge 126mm, right edge 2,187mm from the pinhole | ![R4](assets/film-plane-distortion-r4.png) |
 | R5 | Flat — mid-rail | 0° | 0° | whole plane 1,156mm from the pinhole | ![R5](assets/film-plane-distortion-r5.png) |
+| R1 | Mild tilt | 11° | 0° | top edge 957mm, bottom edge 1,356mm from the pinhole | ![R1](assets/film-plane-distortion-r1.png) |
+| R3 | Max tilt | 40° | 0° | top edge 484mm, bottom edge 1,829mm from the pinhole | ![R3](assets/film-plane-distortion-r3.png) |
+| R2 | Mild swing | 0° | 6.6° | left edge 904mm, right edge 1,409mm from the pinhole | ![R2](assets/film-plane-distortion-r2.png) |
+| R4 | Max swing | 0° | 28° | left edge 126mm, right edge 2,187mm from the pinhole | ![R4](assets/film-plane-distortion-r4.png) |
 <!-- END filmpose:render-table -->
 <!-- brochure:endskip -->
 
@@ -77,11 +77,12 @@ end of the rail travel (R0) and at mid-rail (R5).
 **Reading the renders:**
 
 - **R0, flat at the far wall:** the reference. Verticals stay vertical and the grid is regular.
-- **R1–R3, tilt:** the top of the film comes toward the pinhole, so the top of the image compresses and the
-  bottom stretches. At the maximum tilt the grid's rows converge strongly toward the top.
-- **R4, swing:** the same effect across the width. The near edge compresses and the far edge stretches.
 - **R5, flat at mid-rail:** the plane at about half the distance of R0. The image is undistorted, but
   the same scene lands smaller on the film, so the frame takes in a wider view than R0.
+- **R1 and R3, tilt:** the top of the film comes toward the pinhole, so the top of the image compresses and
+  the bottom stretches. At the maximum tilt the grid's rows converge strongly toward the top.
+- **R2 and R4, swing:** the same effect across the width. The near edge compresses and the far edge
+  stretches.
 
 The renders and the pose table come from one set of poses (`src/generators/film_plane_poses.py`),
 derived from the film-plane constants and checked against the rail travel. A commit is blocked if this

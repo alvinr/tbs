@@ -221,10 +221,11 @@ def annotate_render(ax, label, name, center, tilt, swing, desc, D):
             va="top", fontfamily="monospace", fontweight="bold",
             bbox=dict(fc=PRU_INK*0.8, ec="none", alpha=0.8, pad=3))
 
-    spec = f"tilt {tilt:g}°  swing {swing:g}°  ·  {render_edges(center, tilt, swing)}  ·  D={D//1000}m"
-    ax.text(0.01, 0.01, spec,
+    spec = (f"film center {pinhole_distance(center):,.0f}mm from pinhole  ·  tilt {tilt:g}°  swing {swing:g}°\n"
+            f"{render_edges(center, tilt, swing)}  ·  subject D={D//1000}m")
+    ax.text(0.01, 0.93, spec,
             transform=ax.transAxes, color=CYAN_LITE, fontsize=7.5,
-            va="bottom", fontfamily="monospace",
+            va="top", fontfamily="monospace",
             bbox=dict(fc=PRU_INK*0.8, ec="none", alpha=0.8, pad=2))
 
     ax.text(0.99, 0.01, desc,
@@ -289,7 +290,7 @@ def render_summary():
         ax.imshow(img, origin="upper", aspect="auto")
         ax.set_title(f"{label} · {name}", color="#111111",
                      fontsize=8.5, fontfamily="monospace", pad=3)
-        ax.text(0.01, 0.97, f"tilt {tilt:g}°  swing {swing:g}°", va="top",
+        ax.text(0.01, 0.97, f"film {pinhole_distance(center):,.0f}mm from pinhole  ·  tilt {tilt:g}°  swing {swing:g}°", va="top",
                 transform=ax.transAxes, color=PAPER_W * 0.8,
                 fontsize=7, fontfamily="monospace",
                 bbox=dict(fc=PRU_INK*0.8, ec="none", pad=2))

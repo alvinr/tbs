@@ -403,6 +403,19 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 
 *Compound conditions multiply (thin haze + early morning: 1.5 × 2.0 = × 3.0).*
 
+The baseline is for the film flat at the far wall. With the film plane moved toward the pinhole, also multiply by:
+
+<!-- BEGIN filmpose:focus-exposure -->
+| Film position (pinhole to film) | f-number | Multiply baseline by |
+|---|---|---|
+| Far wall: 2,338mm | f/1087 | × 1.00 |
+| 75% of the far-wall distance: 1,753mm | f/815 | × 0.56 |
+| 50% of the far-wall distance: 1,169mm | f/544 | × 0.25 |
+| 25% of the far-wall distance: 584mm | f/272 | × 0.06 |
+<!-- END filmpose:focus-exposure -->
+
+*Moving the film forward also softens the image ([Subject Composition §6.5](subject-composition-report.md)).*
+
 **Test strip (critical work):** coat a 200mm × full-height strip, expose in **5-minute steps** under a card mask, develop, and compare.
 
 ### 3.2 Opening the Shutter

@@ -18,7 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from tbs_constants import (FP_W, FP_H, FP_Y, FP_Y_MIN, FP_X_L, FP_X_R, PH_INBOARD,  # noqa: E402
-                           MAX_TILT_DEG, MAX_SWING_DEG)
+                           MAX_TILT_DEG, MAX_SWING_DEG, PH_F, PH_D)
 
 _DOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "docs")
 MID_DEPTH = (FP_Y + FP_Y_MIN) / 2          # mid-rail center, measured from the pinhole wall
@@ -101,7 +101,56 @@ def emit_render_table() -> str:
     return "\n".join(rows)
 
 
+# ── Film distance → exposure and sharpness ────────────────────────────────────
+# The pinhole stays 2.15mm wherever the film sits, so moving the film forward changes the f-number (exposure)
+# and Young's normalized focal length φ (sharpness). Distances are fractions of the far-wall focal length.
+FOCUS_FRACTIONS = [1.0, 0.75, 0.5, 0.25]
+LAMBDA_MM = 550e-6
+
+
+def young_r(phi: float) -> float:
+    """Young 1972 measured two-point resolution limit, in units of the pinhole radius
+    (the curve used in subject-composition-report.md §3.1)."""
+    if phi <= 0.6:
+        return 1.5
+    if phi <= 1.0:
+        return 1.5 - (phi - 0.6) / 0.4 * 0.7
+    return max(0.8, 0.61 * phi)
+
+
+def focus_row(frac: float) -> dict:
+    f = PH_F * frac
+    s = PH_D / 2
+    limit = young_r(f * LAMBDA_MM / s ** 2) * s
+    return {"f": f, "frac": frac, "N": f / PH_D, "exp": frac ** 2, "limit": limit,
+            "view_m": limit * 3438 / 1000, "detail": (limit / f) / (young_r(PH_F * LAMBDA_MM / s ** 2) * s / PH_F)}
+
+
+def _pos(r) -> str:
+    return "Far wall" if r["frac"] == 1.0 else f"{r['frac']:.0%} of the far-wall distance"
+
+
+def emit_focus_exposure() -> str:
+    rows = ["| Film position (pinhole to film) | f-number | Multiply baseline by |", "|---|---|---|"]
+    for frac in FOCUS_FRACTIONS:
+        r = focus_row(frac)
+        rows.append(f"| {_pos(r)}: {r['f']:,.0f}mm | f/{r['N']:.0f} | × {r['exp']:.2f} |")
+    return "\n".join(rows)
+
+
+def emit_focus_sharpness() -> str:
+    rows = ["| Pinhole to film | f-number | Exposure | Resolution limit on the film | Sharp to a viewer from | Scene detail vs far wall |",
+            "|---|---|---|---|---|---|"]
+    for frac in FOCUS_FRACTIONS:
+        r = focus_row(frac)
+        rows.append(f"| {r['f']:,.0f}mm ({_pos(r).lower()}) | f/{r['N']:.0f} | × {r['exp']:.2f} | {r['limit']:.2f}mm | "
+                    f"{r['view_m']:.1f} m | {'1× (reference)' if frac == 1.0 else f'{r['detail']:.1f}× coarser'} |")
+    return "\n".join(rows)
+
+
 BLOCKS = {
+    "focus-exposure": ("operating-manual.md", emit_focus_exposure),
+    "focus-sharpness": ("subject-composition-report.md", emit_focus_sharpness),
     "pose-table": ("film-plane-mechanism-report.md", emit_pose_table),
     "render-table": ("distortion-renders.md", emit_render_table),
 }

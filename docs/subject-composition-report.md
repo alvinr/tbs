@@ -225,9 +225,24 @@ framing:
 - **Position: a zoom.** In M = f / u, f is the distance from the pinhole to the film. Racking the plane
   forward along its rails shortens f, so the same subject lands smaller on the film and the frame takes in a
   wider view, like a shorter lens. At mid-rail the image is about half the size it is at the far wall
-  ([Film Plane Distortion](distortion-renders.md), renders R0 and R1). The f-number falls with f, so the
-  exposure shortens with the square of the distance (about a quarter at mid-rail); the 2.15mm pinhole is
-  sized for the far wall, so nearer film is softer than §4 gives.
+  ([Film Plane Distortion](distortion-renders.md), renders R0 and R1). The pinhole stays 2.15mm, so the
+  f-number falls with f and the exposure shortens with the square of the distance. The hole is sized for
+  the far wall, so nearer film is also softer: Young's curve (§3.1) gives a coarser limit on the film,
+  on an image that is itself smaller. The table gives both; the exposure multipliers are also in the
+  [Operating Manual §3.1](operating-manual.md).
+
+<!-- BEGIN filmpose:focus-sharpness -->
+| Pinhole to film | f-number | Exposure | Resolution limit on the film | Sharp to a viewer from | Scene detail vs far wall |
+|---|---|---|---|---|---|
+| 2,338mm (far wall) | f/1087 | × 1.00 | 0.86mm | 3.0 m | 1× (reference) |
+| 1,753mm (75% of the far-wall distance) | f/815 | × 0.56 | 1.17mm | 4.0 m | 1.8× coarser |
+| 1,169mm (50% of the far-wall distance) | f/544 | × 0.25 | 1.61mm | 5.5 m | 3.7× coarser |
+| 584mm (25% of the far-wall distance) | f/272 | × 0.06 | 1.61mm | 5.5 m | 7.5× coarser |
+<!-- END filmpose:focus-sharpness -->
+
+*Scene detail compares the smallest resolvable detail in the scene with the far-wall case: the limit on
+the film divided by the image scale.*
+
 - **Tilt and swing: perspective.** Tilting the plane (up to ±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->°) or swinging it (up to
   ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°) puts one edge of the film nearer the pinhole than the other. The near edge compresses the image
   and the far edge stretches it, giving keystone top to bottom (tilt) or left to right (swing). It can

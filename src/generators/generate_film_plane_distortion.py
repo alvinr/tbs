@@ -37,6 +37,7 @@ PRU_LIGHT = np.array([0.180, 0.510, 0.831])
 CYAN_MID  = np.array([0.271, 0.690, 0.910])
 CYAN_LITE = np.array([0.494, 0.831, 0.949])
 PAPER_W   = np.array([0.941, 0.980, 1.000])
+RING_RADII = (1000, 2000, 3000, 4000, 5000, 7000, 10000)   # checker-scene distance rings, mm
 RING_AMBER = np.array([1.000, 0.620, 0.106])   # Pantone 1375 C, the warm complement to the Prussian blues
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -69,7 +70,7 @@ def checker_scene(P_X, P_Y, D, cell_mm=600):
 
     # Concentric rings from center for scale reference
     r = np.sqrt(P_X**2 + P_Y**2)
-    for ring_r in [1000, 2000, 3000, 4000, 5000, 7000, 10000]:
+    for ring_r in RING_RADII:
         ring_mask = np.abs(r - ring_r) < 60
         img[ring_mask] = RING_AMBER
 
@@ -287,7 +288,7 @@ def render_config(label, name, center, tilt, swing, desc, D_scene=8000):
     fig.patch.set_facecolor("white")
 
     scenes = [
-        (checker_scene, "CHECKER GRID  ·  600mm cells  ·  rings @ 1m intervals"),
+        (checker_scene, f"CHECKER GRID  ·  600mm cells  ·  rings at {', '.join(f'{r/1000:g}' for r in RING_RADII)} m"),
         (landscape_scene, f"CITYSCAPE SCENE  ·  {PERSON_H}mm figures at center and {PERSON_SIDE/1000:g}m off-axis"),
     ]
 

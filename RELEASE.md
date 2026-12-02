@@ -41,6 +41,7 @@ is no separate publish step to run afterward.
 
 ### Change log (running)
 
+- `parts-worklist.csv` is no longer tracked: it is generated from the parts registry by `build_parts_worklist.py` as a temporary sourcing aid (now gitignored).
 - Sensitizer Trials: new §3 Test Method — step-tablet contact exposures read by reflection densitometer, or by flatbed scan against a Q-13 gray scale; T2 pass rule (leanest tier within 0.1 Dmax of full strength, no lost steps); T3 and T4 procedures; Appendix A test materials. Step tablet and gray scale added to the registry (print-tools; Q-13 firm at $58.50 from B&H, tablet ~$16–20).
 - **Photosensitive Options report: what/why pass.** Now the technical selection record (speed, spectral response, chemistry, handling, mounting); alternative-process costs live only in Process Comparison. Exposures recomputed under one rule — reciprocity correction only for developed-out silver-halide materials — and sheet/strip/coverage counts corrected; the stale mounting steps now point to the film plane and Operating Manual; the closing recommendation explains why cyanotype was selected (it previously recommended RC paper).
 - **Site description** now names the 20 ft × 8 ft shipping container instead of the superseded "20 ft × 7 ft" image size.

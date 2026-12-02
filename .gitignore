@@ -44,7 +44,8 @@ src/models/__pycache__/
 # Downloaded vendor spec sheets / datasheets (reference only — not repo source)
 eng-specs/
 
-# Numbers/Excel working copies of the parts worklist (the tracked source is parts-worklist.csv)
+# Parts worklist: generated from the parts registry by build_parts_worklist.py (a temporary sourcing aid; parts.py is the source of record)
+src/generators/parts-worklist.csv
 parts-worklist.numbers
 parts-worklist.xlsx
 

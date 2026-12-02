@@ -53,7 +53,7 @@ plane, so every pose is a flat tilt or swing, or a limited flat combination of t
 ## 3. Renders
 
 Each render traces the film back through the pinhole to two scenes at D = 8 m: a checker grid (600mm
-cells, amber rings at 1, 2, 3, 4, 5, 7 and 10 m from the center) and a cityscape with two figures drawn 1.5× life size (2,700mm), one at the center and one 6 m to
+cells, amber rings at 1, 2, 3, 4, 5, 7 and 10 m from the center) and a cityscape with two figures drawn 2.25× life size (4,050mm), one at the center and one 6 m to
 the side (37° off-axis). The figures are solid bodies, ray-traced in 3D, so they show how a real subject
 changes away from the center. Renders are shown as
 the film records them, inverted. Tilt poses turn about the mid-rail center; the flat poses sit at the far

@@ -80,7 +80,7 @@ def checker_scene(P_X, P_Y, D, cell_mm=600):
 # Solid figures standing on the subject plane, ray-traced in 3D. A flat cut-out parallel to the film
 # would project undistorted anywhere in the field; a solid body off-axis is seen from the side and
 # stretches across the field by 1/cos of its off-axis angle.
-PERSON_H     = 2700
+PERSON_H     = 4050
 PERSON_FEET  = -1500                  # camera height above the ground
 PERSON_SIDE  = 6000                   # off-axis figure: lateral offset at the subject plane
 PERSON_XS    = (0, PERSON_SIDE)

@@ -89,7 +89,7 @@ The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows
 
 ## 🛒 Parts to source (SKU + price)
 
-- [ ] Process Comparison (research record, not a build part) — gum bichromate re-price, 2026-12-02: gum arabic FIRM (Jedwards G2200, 25 kg $217.50, ×2). Still open: raw umber $47.50/kg is from a Natural Pigments search listing (page blocks reads) — confirm; Chem-Impex dichromate bulk is quote (site rate-limited).
+- [x] Process Comparison (research record, not a build part) — gum bichromate re-priced 2026-12-02, all firm: Bostick & Sullivan dichromate 1 kg $79.95; Chem-Impex dichromate 1 kg $142.41 / 25 kg $2,089.73 (alternatives); Jedwards G2200 gum arabic 25 kg $217.50 (food-grade bulk is quote-only everywhere); Natural Pigments 461-461K raw umber 1 kg $47.50.
 - [~] Consolidate suppliers (2026-11-23). Duplicate names merged 2026-11-23 (~70 → 56: Metals Depot,
   US Plastic Corp, Amazon sellers, all local fabrication → "Local fab", generic hardware → Home Depot,
   stub-shaft stock → Metal Supermarkets). Remaining moves need a re-sourced SKU + price (each lands on

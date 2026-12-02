@@ -1197,7 +1197,7 @@ _MONEY_RAW_BASELINE = {
     "film-plane-mechanism-report.md": 0, "funding-proposal.md": 15, 
     "lens-options.md": 25, "light-trap-selection.md": 0, "master-shopping-list.md": 5,
     "mini-tbs/mini-tbs-poc.md": 22, "mini-tbs/mini-tbs-shopping-list.md": 75,
-    "photosensitive-plane-options.md": 0, "process-comparison.md": 109,
+    "photosensitive-plane-options.md": 0, "process-comparison.md": 113,
     "project-cost-breakdown.md": 60, "tray-research.md": 12, "ventilation-report.md": 3,
     "weight-distribution-report.md": 0,
 }

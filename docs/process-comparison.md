@@ -54,10 +54,11 @@ Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full proc
 | Item | Supplier | URL | Unit size | Units | Unit price | Total |
 |---|---|---|---|---|---|---|
 | Ammonium Dichromate, 1,000 g | **Bostick & Sullivan** | [bostick-sullivan.com — ammonium dichromate](https://www.bostick-sullivan.com/product/ammonium-dichromate-100gm/) | 1,000 g | 9 | $79.95 (checked 2026-12-02) | **~$720** |
-| Ammonium Dichromate (alt., bulk) | **Chem-Impex** | [chemimpex.com/products/37420](https://www.chemimpex.com/products/37420) | 1 kg / 25 kg | — | Quote | Quote |
+| Ammonium Dichromate (alt.) | **Chem-Impex** | [chemimpex.com/products/37420](https://www.chemimpex.com/products/37420) | 1 kg | 9 | $142.41 (firm, 2026-12-02) | ~$1,282 |
+| Ammonium Dichromate (alt., bulk) | **Chem-Impex** | [chemimpex.com/products/37420](https://www.chemimpex.com/products/37420) | 25 kg | 1 | $2,089.73 (firm, 2026-12-02) | $2,090 |
 | Gum Arabic Powder, organic acacia (seyal), SKU G2200 | **Jedwards International** | [bulknaturaloils.com — acacia gum seyal organic](https://bulknaturaloils.com/acacia-gum-seyal-organic.html) | 25 kg | 2 | $217.50 (firm, 2026-12-02) | **$435** |
 | Gum Arabic Powder (alt.) | **Gum Arabic USA** | [gumarabicusa.com/gum-arabic-bulk](https://www.gumarabicusa.com/gum-arabic-bulk) | Bulk | — | Quote | Quote |
-| Dry pigment — Italian raw umber | **Natural Pigments** | [naturalpigments.com — Italian Raw Umber 1 kg](https://www.naturalpigments.com/italian-raw-umber-1kg.html) | 1 kg | 2 | $47.50 (listing, 2026-12-02) | ~$95 |
+| Dry pigment — Italian raw umber, SKU 461-461K | **Natural Pigments** | [naturalpigments.com — Italian Raw Umber 1 kg](https://www.naturalpigments.com/italian-raw-umber-1kg.html) | 1 kg | 2 | $47.50 (firm, 2026-12-02) | **$95** |
 | Dry pigment (alt.) | **Kremer Pigments** | [kremerpigments.com](https://www.kremerpigments.com) | 1 kg | — | Quote | Quote |
 | Unbleached muslin | Fabric Direct | [fabricdirect.com — 60in muslin](https://www.fabricdirect.com/shop/craft-fabric/broadcloth-and-muslin-fabric/essence-60-medium-weight-muslin-fabric-unbleached-150-yard-roll/) | 150-yd roll | 3 | ~$100 | ~$300 |
 

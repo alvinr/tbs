@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A rigorous, source-backed design and build guide for a 20 ft × 7 ft pinhole camera.">
+        <meta name="description" content="A rigorous, source-backed design and build guide for a pinhole camera built in a 20 ft × 8 ft shipping container.">
       
       
       
@@ -344,17 +344,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../operating-manual/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../operating-manual/" class="md-tabs__link">
+          
+  
   
   Operating Manual
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -366,7 +367,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../daily-energy-report/" class="md-tabs__link">
+        <a href="../daily-consumption-report/" class="md-tabs__link">
           
   
   
@@ -1978,6 +1979,58 @@
   
   
   
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operating Manual
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operating Manual
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../operating-manual/" class="md-nav__link">
         
@@ -1995,6 +2048,42 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subject-composition-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subject Composition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2058,14 +2147,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../daily-energy-report/" class="md-nav__link">
+      <a href="../daily-consumption-report/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Daily Energy Use
+    Daily Consumption
   
 
     
@@ -2122,34 +2211,6 @@
     
   
     Optics Report
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../pinhole-option-b-optics/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Container Optics
   
 
     
@@ -2366,34 +2427,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../portrait-photography/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Portrait Photography
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../distortion-renders/" class="md-nav__link">
         
   
@@ -2401,35 +2434,7 @@
   <span class="md-ellipsis">
     
   
-    Distortion Renders
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../film-plane-mechanism-analysis/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Film Plane Distortion Analysis
+    Film Plane Distortion
   
 
     
@@ -2934,8 +2939,8 @@ The floor plan below shows the film plane rail positions in the context of the c
 </tr>
 <tr>
 <td>Focal length</td>
-<td><!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm</td>
-<td>Pinhole (24.5mm inboard of the pinhole wall) to the far wall</td>
+<td><!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm</td>
+<td>Pinhole (24.5mm inboard of the pinhole wall) to the film, racked fully back to the far rail limit</td>
 </tr>
 <tr>
 <td>Interior height</td>
@@ -3023,13 +3028,13 @@ The floor plan below shows the film plane rail positions in the context of the c
 <hr />
 <h2 id="4-mechanism-design">4. Mechanism Design<a class="headerlink" href="#4-mechanism-design" title="Permanent link">&para;</a></h2>
 <blockquote>
-<p><strong>Note:</strong> The drawings and distortion renders show <strong>axis tilt/swing</strong> — the rigid plane rotates about its center and <strong>foreshortens</strong> (it never grows), illustrated about the mid-rail position (the film back-focuses anywhere along the rail; flat-at-far-wall is the max-focal-length extreme). The interactive 3D model <code>models/film-plane-mechanism.skp</code> also reflects this.</p>
+<p><strong>Note:</strong> The drawings and the <a href="../distortion-renders/">distortion renders</a> show <strong>axis tilt/swing</strong>: the rigid plane rotates about its center and <strong>foreshortens</strong> (it never grows), illustrated about the mid-rail position (the film back-focuses anywhere along the rail; flat at the far wall is the longest focal length). The renders and the §5 pose table are generated from the same poses. The interactive 3D model <code>models/film-plane-mechanism.skp</code> also reflects this.</p>
 </blockquote>
 <h3 id="41-four-corner-frame">4.1 Four-Corner Frame<a class="headerlink" href="#41-four-corner-frame" title="Permanent link">&para;</a></h3>
 <p>Each corner of the film plane frame rides on its own carriage assembly - driven in coordinated pairs, not independently:</p>
 <p><img alt="Sheet 7 — Four-Corner Frame Front Elevation" src="../assets/film-plane-sheet7.png" /></p>
 <ul>
-<li><strong>4 depth rails</strong> — 3×1½" (76×38mm) <strong>6061-T6 aluminum U-channel</strong> — its yield exceeds annealed 304 so strength holds, the ~1mm sag over 2.36m is optically irrelevant at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->, and flatness is carried by the ACM backing — one at each corner, running wall-to-wall (<!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm) along the optical axis. An acetal skate rides inside each; sliding it sets that corner's <strong>depth</strong> (focus / back-focus). The <strong>right</strong> rails are permanently flanged to their wall seats; each <strong>left</strong> rail has a removable section that lifts out for transport. Every rail, removable section and stub included, is cut from one 8 ft stick with no length splice, so the skate rolls on an unbroken channel.</li>
+<li><strong>4 depth rails</strong> — 3×1½" (76×38mm) <strong>6061-T6 aluminum U-channel</strong> — its yield exceeds annealed 304 so strength holds, the ~1mm sag over 2.36m is optically irrelevant at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, and flatness is carried by the ACM backing — one at each corner, running wall-to-wall (<!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm) along the optical axis. An acetal skate rides inside each; sliding it sets that corner's <strong>depth</strong> (focus / back-focus). The <strong>right</strong> rails are permanently flanged to their wall seats; each <strong>left</strong> rail has a removable section that lifts out for transport. Every rail, removable section and stub included, is cut from one 8 ft stick with no length splice, so the skate rolls on an unbroken channel.</li>
 <li><strong>4 acetal skates</strong> — a 4-wheel skate per corner: <strong>Ø32 acetal load rollers</strong> gravity-seated on the channel's bottom flange plus <strong>Ø20 keeper rollers</strong> captive under the top flange, all on <strong>Ø10 304 axles</strong>, carrying the corner's carriage plate.</li>
 <li><strong>12 cam clamps</strong> — three per corner. Each corner is slid by hand into position, then a <strong>cam-lever rail brake</strong> locks the skate to the U-channel — there are no leadscrews. The lock holds for the exposure and for transport.</li>
 <li><strong>8 corner cross-slides</strong> — a <strong>Z (tilt)</strong> slide plus an <strong>X (swing)</strong> slide at each corner, each a <strong>304 stainless flat bar (¼"×1½")</strong> captured on <strong>UHMW self-lube pads</strong> with an adjustable brass-tip <strong>gib</strong>. The Z slide (~345mm) and X slide (~365mm) absorb the in-plane arc travel that a <strong>rigid</strong> rotation forces on each corner (≈245mm in Z at max tilt, ≈257mm in X at max swing — the bar length = that travel + the carriage, so it can reach the full ±40°/±28°), so the film plane stays a <strong>fixed-size flat rectangle</strong> instead of stretching; the gib drag holds the gravity-loaded vertical axis while the clamp is set.</li>
@@ -3093,6 +3098,7 @@ The floor plan below shows the film plane rail positions in the context of the c
 <hr />
 <h2 id="5-tilt-swing-configurations">5. Tilt / Swing Configurations<a class="headerlink" href="#5-tilt-swing-configurations" title="Permanent link">&para;</a></h2>
 <p>The plane stays flat at all times, so it is always a single tilt <strong>or</strong> swing (or a limited combination). Corner depths below are about the <strong>mid-rail center (1,181mm)</strong> — add the focus offset to reposition the whole plane. Film height is <strong>constant</strong>.</p>
+<!-- BEGIN filmpose:pose-table -->
 <table>
 <thead>
 <tr>
@@ -3126,7 +3132,7 @@ The floor plan below shows the film plane rail positions in the context of the c
 <td>981</td>
 <td>1381</td>
 <td>1381</td>
-<td>11.0°</td>
+<td>11°</td>
 <td>0°</td>
 <td>2,094mm</td>
 </tr>
@@ -3148,7 +3154,7 @@ The floor plan below shows the film plane rail positions in the context of the c
 <td>508</td>
 <td>1854</td>
 <td>1854</td>
-<td>40.0°</td>
+<td>40°</td>
 <td>0°</td>
 <td>2,094mm</td>
 </tr>
@@ -3171,7 +3177,7 @@ The floor plan below shows the film plane rail positions in the context of the c
 <td>430</td>
 <td>1932</td>
 <td>0°</td>
-<td>20.0°</td>
+<td>20°</td>
 <td>2,094mm</td>
 </tr>
 <tr>
@@ -3182,18 +3188,20 @@ The floor plan below shows the film plane rail positions in the context of the c
 <td>151</td>
 <td>2211</td>
 <td>0°</td>
-<td>28.0°</td>
+<td>28°</td>
 <td>2,094mm</td>
 </tr>
 </tbody>
 </table>
-<p><em>Depths measured from the pinhole wall about the mid-rail center. Each corner sits at 1,181 ∓ (FP_H/2)·sin(tilt) for tilt, or 1,181 ∓ (FP_W/2)·sin(swing) for swing (FP_H = 2,094, FP_W = 4,389) — a rigid rotation about the plane center. Rail positions: left X=260mm, right X=4,649mm.</em></p>
+<p><em>Depths in mm from the pinhole wall, about the mid-rail center (1,181mm). Each corner sits at 1,181 ∓ (FP_H/2)·sin(tilt) for tilt, or 1,181 ∓ (FP_W/2)·sin(swing) for swing (FP_H = 2,094, FP_W = 4,389): a rigid rotation about the plane center. Rail positions: left X=260mm, right X=4,649mm.</em></p>
+<!-- END filmpose:pose-table -->
+
 <p><strong>Combined tilt+swing is limited</strong> — the corners must all stay on the rails, so the full single-axis maxima cannot be used together.</p>
 <hr />
 <h2 id="6-optical-distortion-summary">6. Optical Distortion Summary<a class="headerlink" href="#6-optical-distortion-summary" title="Permanent link">&para;</a></h2>
-<p>The six achievable flat configurations (C0–C5) on a checker grid (D = 8,000mm). Because Option A's plane is always flat, each render is a pure tilt or swing; the flat plane produces no compound <em>twist</em> (the C0–C5 labels here index the render set only — independent of the §5 mechanism configuration numbers):</p>
+<p>The rigid plane on a checker grid at D = 8 m, in six poses (R0–R5): flat at the far wall and at mid-rail, a mild and the maximum tilt, and a mild and the maximum swing. Each pose is a flat tilt or swing; a rigid plane cannot twist.</p>
 <p><img alt="Distortion summary" src="../assets/film-plane-distortion-summary.png" /></p>
-<p>A detailed analysis of the optical distortions can be found <a href="../distortion-renders/#1-film-plane-distortion-renders">here</a>.</p>
+<p>The projection geometry and every render are in <a href="../distortion-renders/">Film Plane Distortion</a>.</p>
 <hr />
 <h2 id="7-parts-list">7. Parts List<a class="headerlink" href="#7-parts-list" title="Permanent link">&para;</a></h2>
 <p>See the <strong><a href="../master-shopping-list/?system=film">Master Shopping List, filtered to the film-plane system</a></strong> for the same parts with suppliers, current prices, and click-to-sort/filter.</p>

@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A rigorous, source-backed design and build guide for a 20 ft × 7 ft pinhole camera.">
+        <meta name="description" content="A rigorous, source-backed design and build guide for a pinhole camera built in a 20 ft × 8 ft shipping container.">
       
       
       
@@ -344,17 +344,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../operating-manual/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../operating-manual/" class="md-tabs__link">
+          
+  
   
   Operating Manual
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -366,7 +367,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../daily-energy-report/" class="md-tabs__link">
+        <a href="../daily-consumption-report/" class="md-tabs__link">
           
   
   
@@ -2045,6 +2046,58 @@
   
   
   
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operating Manual
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operating Manual
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../operating-manual/" class="md-nav__link">
         
@@ -2062,6 +2115,42 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subject-composition-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subject Composition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -2125,14 +2214,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../daily-energy-report/" class="md-nav__link">
+      <a href="../daily-consumption-report/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Daily Energy Use
+    Daily Consumption
   
 
     
@@ -2189,34 +2278,6 @@
     
   
     Optics Report
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../pinhole-option-b-optics/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Container Optics
   
 
     
@@ -2433,34 +2494,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../portrait-photography/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Portrait Photography
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../distortion-renders/" class="md-nav__link">
         
   
@@ -2468,35 +2501,7 @@
   <span class="md-ellipsis">
     
   
-    Distortion Renders
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../film-plane-mechanism-analysis/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Film Plane Distortion Analysis
+    Film Plane Distortion
   
 
     
@@ -2998,14 +3003,14 @@ The whole 12V DC system as a traditional symbol-based electrical schematic — e
 <tr>
 <td>A</td>
 <td>Ventilation fan — exhaust (6")</td>
-<td>60W</td>
-<td>Continuous during processing</td>
+<td><!-- BEGIN energy:fan-w -->23.0<!-- END energy:fan-w -->W</td>
+<td>Whenever someone is inside; off for the exposure</td>
 </tr>
 <tr>
 <td>B</td>
 <td>Ventilation fan — intake (6")</td>
-<td>60W</td>
-<td>Continuous during processing</td>
+<td><!-- BEGIN energy:fan-w -->23.0<!-- END energy:fan-w -->W</td>
+<td>Whenever someone is inside; off for the exposure</td>
 </tr>
 <tr>
 <td>C1</td>
@@ -3040,7 +3045,7 @@ The whole 12V DC system as a traditional symbol-based electrical schematic — e
 <tr>
 <td><strong>Total peak (all on)</strong></td>
 <td></td>
-<td><strong><!-- BEGIN energy:peak-w -->486<!-- END energy:peak-w -->W</strong></td>
+<td><strong><!-- BEGIN energy:peak-w -->412<!-- END energy:peak-w -->W</strong></td>
 <td>Not all simultaneous</td>
 </tr>
 </tbody>
@@ -3049,13 +3054,13 @@ The whole 12V DC system as a traditional symbol-based electrical schematic — e
 <p><strong>Circuit E is the only AC load.</strong> The cooler is a commodity 120V AC swamp cooler driven by a dedicated 12V→120V pure-sine inverter; its <!-- BEGIN fact:evap_cooler_w_ac -->85<!-- END fact:evap_cooler_w_ac --> W AC draw is <strong><!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus --> W on the 12 V battery bus</strong> (÷0.88 inverter efficiency). See <a href="#ac-safety">§7.6 AC Isolation &amp; Safety</a> for the grounding/GFCI design.</p>
 </blockquote>
 <h3 id="31-energy-autonomy-summary">3.1 Energy &amp; Autonomy (summary)<a class="headerlink" href="#31-energy-autonomy-summary" title="Permanent link">&para;</a></h3>
-<p><em>Consumption — the per-session itemization, the daily model, and the disconnected-endurance analysis — is covered in full by the <strong><a href="../daily-energy-report/">Daily Energy Report</a></strong>. This report sizes the hardware; the headline figures only:</em></p>
+<p><em>Consumption — the per-session itemization, the daily model, and the disconnected-endurance analysis — is covered in full by the <strong><a href="../daily-consumption-report/">Daily Consumption Report</a></strong>. This report sizes the hardware; the headline figures only:</em></p>
 <ul>
-<li><strong>Per session:</strong> ~<!-- BEGIN energy:wh-session -->842<!-- END energy:wh-session --> Wh (0.87 kWh), dominated by the continuous fans + evaporative cooler (the tray drain now runs through the wash — see §7.3).</li>
+<li><strong>Per session:</strong> ~<!-- BEGIN energy:wh-session -->479<!-- END energy:wh-session --> Wh in a cooling month, dominated by the fans + evaporative cooler; the cooler runs only in months whose average high is above 22°C (<a href="../daily-consumption-report/">Daily Consumption §7</a>).</li>
 <li><strong>Battery:</strong> 1 × 100 Ah LiFePO4 = <!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh usable (standard build); busbar provisioned for a 2nd parallel pack (→ 200 Ah, no rewiring).</li>
-<li><strong>Solar:</strong> 600 W array ≈ <!-- BEGIN energy:solar-wh-day -->3,300<!-- END energy:solar-wh-day --> Wh/day (Palm Springs) — <strong>solar-positive</strong> at the 3-print design duty.</li>
+<li><strong>Solar:</strong> 600 W array ≈ <!-- BEGIN energy:solar-wh-day -->2,965<!-- END energy:solar-wh-day --> Wh/day on an average Palm Springs day, ~<!-- BEGIN energy:solar-wh-day-min -->2,258<!-- END energy:solar-wh-day-min --> Wh/day in December (NLR <a href="https://developer.nlr.gov/api/pvwatts/v8.json?api_key=DEMO_KEY&amp;lat=33.83&amp;lon=-116.55&amp;system_capacity=0.6&amp;azimuth=180&amp;tilt=30&amp;array_type=0&amp;module_type=0&amp;losses=14">PVWatts v8</a>) — <strong>solar-positive in every month</strong>, even at 4 prints a day.</li>
 </ul>
-<p><strong>Sizing outcome:</strong> a disconnected deployment is <strong>clean-water limited, not power limited</strong> (the fresh Blue supply caps it at ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints ≈ 4.7 days), so <strong>one pack runs it indefinitely on sun</strong>. The 2nd pack is an optional cloudy-day resilience upgrade, not an endurance requirement — see §5.2.</p>
+<p><strong>Sizing outcome:</strong> a disconnected deployment is <strong>clean-water limited, not power limited</strong> (the fresh Blue supply caps it at ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints ≈ 5 days), so <strong>one pack sustains a full print day on sun</strong>. The 2nd pack is an optional cloudy-day resilience upgrade, not an endurance requirement — see §5.2.</p>
 <h2 id="4-solar-array">4. Solar Array<a class="headerlink" href="#4-solar-array" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
@@ -3668,6 +3673,7 @@ switches S-05 / S-03, distribution block).</em></p>
 <li><a href="../hinged-panel-report/">Hinged Panel Report</a> — Panel construction, pivot, latch, and swing-mechanism specification.</li>
 <li><a href="../water-system-report/">Water System Report</a> — Pump circuits and water system electrical integration.</li>
 <li><a href="../equipment-layout-report/">Equipment Layout Report</a> — Component positions and shadow-free zone verification.</li>
+<li>National Laboratory of the Rockies (NLR) <a href="https://developer.nlr.gov/api/pvwatts/v8.json?api_key=DEMO_KEY&amp;lat=33.83&amp;lon=-116.55&amp;system_capacity=0.6&amp;azimuth=180&amp;tilt=30&amp;array_type=0&amp;module_type=0&amp;losses=14">PVWatts v8</a> — solar yield of the 600 W array (30° tilt, south, 14% losses) on NSRDB PSM V3 typical-year weather for Palm Springs.</li>
 </ol>
 
 

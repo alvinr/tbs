@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A rigorous, source-backed design and build guide for a 20 ft × 7 ft pinhole camera.">
+        <meta name="description" content="A rigorous, source-backed design and build guide for a pinhole camera built in a 20 ft × 8 ft shipping container.">
       
       
       
@@ -342,17 +342,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../operating-manual/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../operating-manual/" class="md-tabs__link">
+          
+  
   
   Operating Manual
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -366,7 +367,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../daily-energy-report/" class="md-tabs__link">
+        <a href="../daily-consumption-report/" class="md-tabs__link">
           
   
   
@@ -1688,6 +1689,58 @@
   
   
   
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operating Manual
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operating Manual
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../operating-manual/" class="md-nav__link">
         
@@ -1705,6 +1758,42 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subject-composition-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subject Composition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1773,14 +1862,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../daily-energy-report/" class="md-nav__link">
+      <a href="../daily-consumption-report/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Daily Energy Use
+    Daily Consumption
   
 
     
@@ -1837,34 +1926,6 @@
     
   
     Optics Report
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../pinhole-option-b-optics/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Container Optics
   
 
     
@@ -2079,10 +2140,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-classification-non-hazardous-confirmed-once" class="md-nav__link">
+  <a href="#3-classification-non-hazardous-confirmed-by-test" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Classification — Non-Hazardous, Confirmed Once
+        3. Classification — Non-Hazardous, Confirmed by Test
       
     </span>
   </a>
@@ -2172,34 +2233,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../portrait-photography/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Portrait Photography
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../distortion-renders/" class="md-nav__link">
         
   
@@ -2207,35 +2240,7 @@
   <span class="md-ellipsis">
     
   
-    Distortion Renders
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../film-plane-mechanism-analysis/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Film Plane Distortion Analysis
+    Film Plane Distortion
   
 
     
@@ -2703,37 +2708,97 @@
 <!-- © 2026 Alvin Richards -->
 <h1 id="wash-water-classification">Wash-Water Classification<a class="headerlink" href="#wash-water-classification" title="Permanent link">&para;</a></h1>
 <h2 id="1-purpose">1. Purpose<a class="headerlink" href="#1-purpose" title="Permanent link">&para;</a></h2>
-<p>The collected wash water leaves the camera through a hauler, so it has to be classified before it can be
-disposed of. This report sets out the regulatory basis for that classification. The
-<a href="../water-system-report/">Water System Report §2</a> describes the chemistry and the disposal route. The toxicology
-of each compound and how it transforms is in <a href="../chemistry-toxicology-report/">Chemistry and Toxicology</a>. The
-one-time measurement that confirms the result is <a href="../sensitizer-trials/">Sensitizer Trials</a> T5.</p>
+<p>The cyanotype wash water collected in the totes leaves the camera by a liquid-waste hauler or a
+wastewater plant, so it has to be classified before it can be disposed of. This report gives the
+classification and the rules it rests on. What the wash water contains is in the
+<a href="../water-system-report/">Water System Report §2</a>; how each compound behaves and its toxicology are in
+<a href="../chemistry-toxicology-report/">Chemistry and Toxicology</a>. Water from the Alternative Process
+(dichromate) is classified separately, in <a href="../alternative-process/">Alternative Process §4</a>.</p>
 <hr />
 <h2 id="2-the-rules">2. The Rules<a class="headerlink" href="#2-the-rules" title="Permanent link">&para;</a></h2>
-<p>Waste is classified against two sets of rules. The federal toxicity characteristic
-(<a href="https://www.law.cornell.edu/cfr/text/40/261.24">40 CFR 261.24</a>) lists eight metals. A waste with less
-than 0.5% filterable solids is its own extract after filtering, so filtered wash water is compared directly
-against the limits. California (<a href="https://www.law.cornell.edu/regulations/california/22-CCR-66261.24">22 CCR 66261.24</a>)
-applies the federal list plus its own soluble (STLC) and total (TTLC) limits for a longer list of metals,
-and a fish-toxicity criterion (96-hour LC50 below 500 mg/L).</p>
+<p>A waste is hazardous if it shows any of the characteristics below. Ignitability does not apply: the
+wash water is water with no alcohol or other flammable liquid.</p>
+<table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Rule</th>
+<th>Hazardous if</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Toxicity, federal</td>
+<td><a href="https://www.law.cornell.edu/cfr/text/40/261.24">40 CFR 261.24</a></td>
+<td>Any of eight listed metals (or listed organic compounds) at or above its limit. A waste with less than 0.5% filterable solids is its own extract after filtering, so the filtered water is compared directly.</td>
+</tr>
+<tr>
+<td>Toxicity, California</td>
+<td><a href="https://www.law.cornell.edu/regulations/california/22-CCR-66261.24">22 CCR 66261.24</a></td>
+<td>The federal list, plus soluble (STLC) and total (TTLC) limits for a longer list of metals, plus a fish-toxicity criterion: 96-hour LC50 below 500 mg/L.</td>
+</tr>
+<tr>
+<td>Corrosivity</td>
+<td><a href="https://www.law.cornell.edu/cfr/text/40/261.22">40 CFR 261.22</a></td>
+<td>Aqueous, with pH at or below 2 or at or above 12.5.</td>
+</tr>
+<tr>
+<td>Reactivity</td>
+<td><a href="https://www.law.cornell.edu/cfr/text/40/261.23">40 CFR 261.23(a)(5)</a></td>
+<td>A cyanide-bearing waste that, at pH between 2 and 12.5, can generate toxic gas in a quantity that presents a danger.</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<h2 id="3-classification-non-hazardous-confirmed-once">3. Classification — Non-Hazardous, Confirmed Once<a class="headerlink" href="#3-classification-non-hazardous-confirmed-once" title="Permanent link">&para;</a></h2>
-<p>None of the sensitizer's elements (iron, potassium, carbon, nitrogen, oxygen) is on the federal
-metal list or California's STLC/TTLC list. Two criteria are not settled by the composition alone:
-California's fish-toxicity criterion, and whether the ferricyanide's cyanide counts toward the reactivity
-characteristic. Ferricyanide is a tightly bound iron-cyanide complex, not free cyanide, and the stored water
-is held below the alkaline range that breaks it down (<a href="../water-system-report/">Water System Report §2.2</a>).</p>
-<p>The collected water is therefore classified <strong>non-hazardous</strong>: both totes go to a liquid-waste hauler or a
-wastewater plant that accepts it. A <strong>one-time check</strong> (fish toxicity, cyanide, metals) confirms it: first on
-bench-washed muslin before the build, then once on the collected water before the first disposal
-(<a href="../sensitizer-trials/">Sensitizer Trials</a> T5). A failure means the water is hazardous; the classification and the disposal route are then revised.</p>
+<h2 id="3-classification-non-hazardous-confirmed-by-test">3. Classification — Non-Hazardous, Confirmed by Test<a class="headerlink" href="#3-classification-non-hazardous-confirmed-by-test" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Characteristic</th>
+<th>Result</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Metals (federal and California lists)</td>
+<td>Not present</td>
+<td>The sensitizer is ferric ammonium oxalate and potassium ferricyanide (<a href="https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html">Ware</a>): iron, potassium, carbon, hydrogen, nitrogen and oxygen. None is a listed metal.</td>
+</tr>
+<tr>
+<td>Fish toxicity (California)</td>
+<td>Not settled by composition</td>
+<td>Measured.</td>
+</tr>
+<tr>
+<td>Corrosivity</td>
+<td>Not expected</td>
+<td>The Brown buffer is held at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi -->; filtered water outside that range goes to IBC-4 (<a href="../water-system-report/">Water System Report §4.2</a>). Measured.</td>
+</tr>
+<tr>
+<td>Reactivity (cyanide)</td>
+<td>Not settled by composition</td>
+<td>Ferricyanide is a tightly bound iron-cyanide complex, not free cyanide. It barely breaks down in the dark, and the totes are opaque (<a href="../chemistry-toxicology-report/">Chemistry and Toxicology §3.1</a>). Measured.</td>
+</tr>
+</tbody>
+</table>
+<p>The collected water is classified <strong>non-hazardous</strong>: both totes go to a liquid-waste hauler or a
+wastewater plant that accepts it. The criteria composition does not settle are measured twice, by an
+accredited lab:</p>
+<ol>
+<li><strong>Before the build:</strong> on bench-washed muslin (<a href="../sensitizer-trials/">Sensitizer Trials §4.5</a>, T5).</li>
+<li><strong>Before the first disposal:</strong> once on the collected water in the totes (<a href="../operating-manual/">Operating Manual §5.4</a>).</li>
+</ol>
+<p>A failure means the water is hazardous; the classification and the disposal route are then revised.</p>
 <hr />
 <h2 id="4-source-references">4. Source References<a class="headerlink" href="#4-source-references" title="Permanent link">&para;</a></h2>
-<ul>
-<li><a href="https://www.law.cornell.edu/cfr/text/40/261.24">EPA — 40 CFR 261.24, Toxicity Characteristic</a> — the eight listed metals; a waste with under 0.5% solids is its own extract</li>
-<li><a href="https://www.law.cornell.edu/regulations/california/22-CCR-66261.24">California — 22 CCR 66261.24, Characteristic of Toxicity</a> — STLC/TTLC metal limits; aquatic toxicity criterion</li>
-<li><a href="https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html">Mike Ware — The New Cyanotype Process</a> — sensitizer recipe</li>
-</ul>
+<ol>
+<li><a href="https://www.law.cornell.edu/cfr/text/40/261.24">EPA — 40 CFR 261.24, Toxicity Characteristic</a> — the eight listed metals; a waste with under 0.5% solids is its own extract.</li>
+<li><a href="https://www.law.cornell.edu/cfr/text/40/261.22">EPA — 40 CFR 261.22, Corrosivity</a> — aqueous waste at pH ≤ 2 or ≥ 12.5.</li>
+<li><a href="https://www.law.cornell.edu/cfr/text/40/261.23">EPA — 40 CFR 261.23, Reactivity</a> — (a)(5): cyanide- or sulfide-bearing waste that can generate toxic gas at pH 2–12.5.</li>
+<li><a href="https://www.law.cornell.edu/regulations/california/22-CCR-66261.24">California — 22 CCR 66261.24, Characteristic of Toxicity</a> — STLC/TTLC metal limits; fish-toxicity criterion.</li>
+<li><a href="https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html">Mike Ware — The New Cyanotype Process</a> — the sensitizer's compounds.</li>
+</ol>
 
 
 

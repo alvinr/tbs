@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A rigorous, source-backed design and build guide for a 20 ft × 7 ft pinhole camera.">
+        <meta name="description" content="A rigorous, source-backed design and build guide for a pinhole camera built in a 20 ft × 8 ft shipping container.">
       
       
       
@@ -16,7 +16,7 @@
         <link rel="prev" href="../container-report/">
       
       
-        <link rel="next" href="../pinhole-option-b-optics/">
+        <link rel="next" href="../lens-vs-pinhole-exposure/">
       
       
         
@@ -88,7 +88,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#optics-technical-reference" class="md-skip">
+        <a href="#pinhole-optics-report" class="md-skip">
           Skip to content
         </a>
       
@@ -342,17 +342,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../operating-manual/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../operating-manual/" class="md-tabs__link">
+          
+  
   
   Operating Manual
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -366,7 +367,7 @@
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="../daily-energy-report/" class="md-tabs__link">
+        <a href="../daily-consumption-report/" class="md-tabs__link">
           
   
   
@@ -1688,6 +1689,58 @@
   
   
   
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operating Manual
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operating Manual
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../operating-manual/" class="md-nav__link">
         
@@ -1705,6 +1758,42 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subject-composition-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subject Composition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1773,14 +1862,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../daily-energy-report/" class="md-nav__link">
+      <a href="../daily-consumption-report/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Daily Energy Use
+    Daily Consumption
   
 
     
@@ -1889,10 +1978,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#from-810-inches-to-407-feet" class="md-nav__link">
+  <a href="#1-purpose" class="md-nav__link">
     <span class="md-ellipsis">
       
-        From 8×10 Inches to 40×7 Feet
+        1. Purpose
       
     </span>
   </a>
@@ -1900,10 +1989,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#how-to-read-this-document" class="md-nav__link">
+  <a href="#2-tbs-001-optical-design" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How to Read This Document
+        2. TBS-001 Optical Design
       
     </span>
   </a>
@@ -1911,22 +2000,44 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-1-the-physics-of-pinhole-photography" class="md-nav__link">
+  <a href="#3-how-a-pinhole-forms-an-image" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 1: The Physics of Pinhole Photography
+        3. How a Pinhole Forms an Image
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Part 1: The Physics of Pinhole Photography">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-what-limits-sharpness" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. What Limits Sharpness
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. What Limits Sharpness">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#how-a-pinhole-forms-an-image" class="md-nav__link">
+  <a href="#41-geometric-blur-hole-too-large" class="md-nav__link">
     <span class="md-ellipsis">
       
-        How a Pinhole Forms an Image
+        4.1 Geometric Blur (Hole Too Large)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42-diffraction-hole-too-small" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4.2 Diffraction (Hole Too Small)
       
     </span>
   </a>
@@ -1939,22 +2050,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-2-the-competing-forces-that-determine-sharpness" class="md-nav__link">
+  <a href="#5-optimal-pinhole-diameter" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 2: The Competing Forces That Determine Sharpness
+        5. Optimal Pinhole Diameter
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Part 2: The Competing Forces That Determine Sharpness">
+    <nav class="md-nav" aria-label="5. Optimal Pinhole Diameter">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#effect-1-geometric-blur-too-large-a-hole" class="md-nav__link">
+  <a href="#51-rayleigh-formula" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Effect 1: Geometric Blur (Too Large a Hole)
+        5.1 Rayleigh Formula
       
     </span>
   </a>
@@ -1962,10 +2073,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#effect-2-diffraction-too-small-a-hole" class="md-nav__link">
+  <a href="#52-quadrature-minimum" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Effect 2: Diffraction (Too Small a Hole)
+        5.2 Quadrature Minimum
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53-which-to-use" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.3 Which to Use
       
     </span>
   </a>
@@ -1978,22 +2100,33 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-3-the-optimal-pinhole-diameter-formulas" class="md-nav__link">
+  <a href="#6-f-number" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 3: The Optimal Pinhole Diameter Formulas
+        6. F-Number
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Part 3: The Optimal Pinhole Diameter Formulas">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-exposure-time" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Exposure Time
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Exposure Time">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#the-lord-rayleigh-formula-1891" class="md-nav__link">
+  <a href="#71-sunny-16-baseline" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The Lord Rayleigh Formula (1891)
+        7.1 Sunny-16 Baseline
       
     </span>
   </a>
@@ -2001,10 +2134,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-geometric-minimization-formula-petzval-criterion" class="md-nav__link">
+  <a href="#72-scaling-to-a-pinhole" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The Geometric Minimization Formula (Petzval Criterion)
+        7.2 Scaling to a Pinhole
       
     </span>
   </a>
@@ -2012,10 +2145,21 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#which-formula-to-use" class="md-nav__link">
+  <a href="#73-silver-gelatin-paper" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Which Formula to Use?
+        7.3 Silver-Gelatin Paper
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#74-cyanotype-mike-ware-new-cyanotype" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7.4 Cyanotype (Mike Ware New Cyanotype)
       
     </span>
   </a>
@@ -2028,33 +2172,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-4-f-number" class="md-nav__link">
+  <a href="#8-reciprocity-failure" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 4: F-Number
+        8. Reciprocity Failure
       
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-5-exposure-time-calculation" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 5: Exposure Time Calculation
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Part 5: Exposure Time Calculation">
+    <nav class="md-nav" aria-label="8. Reciprocity Failure">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#the-sunny-16-rule-reference-baseline" class="md-nav__link">
+  <a href="#81-what-it-is" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The Sunny-16 Rule (Reference Baseline)
+        8.1 What It Is
       
     </span>
   </a>
@@ -2062,10 +2195,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#scaling-to-any-f-number" class="md-nav__link">
+  <a href="#82-schwarzschild-law" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Scaling to Any F-Number
+        8.2 Schwarzschild Law
       
     </span>
   </a>
@@ -2073,21 +2206,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#photographic-paper-speed" class="md-nav__link">
+  <a href="#83-by-process" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Photographic Paper Speed
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#cyanotype-speed-mike-ware-new-cyanotype" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Cyanotype Speed (Mike Ware New Cyanotype)
+        8.3 By Process
       
     </span>
   </a>
@@ -2100,22 +2222,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-6-reciprocity-failure" class="md-nav__link">
+  <a href="#9-resolution-and-viewing-distance" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 6: Reciprocity Failure
+        9. Resolution and Viewing Distance
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Part 6: Reciprocity Failure">
+    <nav class="md-nav" aria-label="9. Resolution and Viewing Distance">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#what-it-is" class="md-nav__link">
+  <a href="#91-resolution-limit" class="md-nav__link">
     <span class="md-ellipsis">
       
-        What It Is
+        9.1 Resolution Limit
       
     </span>
   </a>
@@ -2123,10 +2245,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#the-schwarzschild-law" class="md-nav__link">
+  <a href="#92-what-the-eye-needs" class="md-nav__link">
     <span class="md-ellipsis">
       
-        The Schwarzschild Law
+        9.2 What the Eye Needs
       
     </span>
   </a>
@@ -2134,21 +2256,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#correction-multiplier-table" class="md-nav__link">
+  <a href="#93-adequacy" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Correction Multiplier Table
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#reciprocity-failure-by-process-type" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Reciprocity Failure by Process Type
+        9.3 Adequacy
       
     </span>
   </a>
@@ -2161,22 +2272,66 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-7-resolution" class="md-nav__link">
+  <a href="#10-field-of-view" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 7: Resolution
+        10. Field of View
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Part 7: Resolution">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#11-scaling-tables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        11. Scaling Tables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="11. Scaling Tables">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#rayleigh-resolution-criterion-for-pinholes" class="md-nav__link">
+  <a href="#table-1-small-and-medium-format-8-10-in-to-30-40-in" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Rayleigh Resolution Criterion for Pinholes
+        Table 1: Small and Medium Format (8 × 10 in to 30 × 40 in)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-2-large-format-4-5-ft-to-10-7-ft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 2: Large Format (4 × 5 ft to 10 × 7 ft)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-3-very-large-format-20-7-ft-to-40-7-ft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 3: Very Large Format (20 × 7 ft to 40 × 7 ft)
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#table-4-focal-length-trade-off-at-20-7-ft" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Table 4: Focal Length Trade-Off at 20 × 7 ft
       
     </span>
   </a>
@@ -2189,10 +2344,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-8-field-of-view" class="md-nav__link">
+  <a href="#12-source-references" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 8: Field of View
+        12. Source References
       
     </span>
   </a>
@@ -2200,82 +2355,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-9-calculation-tables" class="md-nav__link">
+  <a href="#13-quick-reference-formulas" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 9: Calculation Tables
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Part 9: Calculation Tables">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#notes-on-the-tables" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Notes on the Tables
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#table-1-small-and-medium-format-810-to-3040" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Table 1: Small and Medium Format (8"×10" to 30"×40")
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#table-2-large-format-45-to-107" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Table 2: Large Format (4'×5' to 10'×7')
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#table-3-very-large-format-207-to-407" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Table 3: Very Large Format (20'×7' to 40'×7')
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#table-4-alternative-focal-lengths-for-very-large-format-cameras" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Table 4: Alternative Focal Lengths for Very Large Format Cameras
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-10-resolving-power-vs-viewing-distance" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 10: Resolving Power vs. Viewing Distance
+        13. Quick-Reference Formulas
       
     </span>
   </a>
@@ -2283,60 +2366,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#part-11-summary-key-design-numbers-for-the-20-7-camera" class="md-nav__link">
+  <a href="#14-glossary" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Part 11: Summary — Key Design Numbers for the 20' × 7' Camera
-      
-    </span>
-  </a>
-  
-    <nav class="md-nav" aria-label="Part 11: Summary — Key Design Numbers for the 20&#39; × 7&#39; Camera">
-      <ul class="md-nav__list">
-        
-          <li class="md-nav__item">
-  <a href="#tbs-001-as-built-orientation-b" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        TBS-001 As Built (Orientation B)
-      
-    </span>
-  </a>
-  
-</li>
-        
-      </ul>
-    </nav>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#part-12-citations-and-sources" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Part 12: Citations and Sources
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#appendix-a-quick-reference-formulas" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Appendix A: Quick-Reference Formulas
-      
-    </span>
-  </a>
-  
-</li>
-      
-        <li class="md-nav__item">
-  <a href="#appendix-b-glossary-for-non-technical-readers" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Appendix B: Glossary for Non-Technical Readers
+        14. Glossary
       
     </span>
   </a>
@@ -2347,34 +2380,6 @@
   
 </nav>
       
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../pinhole-option-b-optics/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Container Optics
-  
-
-    
-  </span>
-  
-  
-
-      </a>
     </li>
   
 
@@ -2583,34 +2588,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../portrait-photography/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Portrait Photography
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../distortion-renders/" class="md-nav__link">
         
   
@@ -2618,35 +2595,7 @@
   <span class="md-ellipsis">
     
   
-    Distortion Renders
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../film-plane-mechanism-analysis/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Film Plane Distortion Analysis
+    Film Plane Distortion
   
 
     
@@ -3112,56 +3061,118 @@
 
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- © 2026 Alvin Richards -->
-<h1 id="optics-technical-reference">Optics: Technical Reference<a class="headerlink" href="#optics-technical-reference" title="Permanent link">&para;</a></h1>
-<h3 id="from-810-inches-to-407-feet">From 8×10 Inches to 40×7 Feet<a class="headerlink" href="#from-810-inches-to-407-feet" title="Permanent link">&para;</a></h3>
-<p><strong>Prepared for:</strong> The Big Shoebox Project (TBS-001)
-<strong>Date:</strong> April 2026
-<strong>Status:</strong> Technical Reference</p>
+<h1 id="pinhole-optics-report">Pinhole Optics Report<a class="headerlink" href="#pinhole-optics-report" title="Permanent link">&para;</a></h1>
 <hr />
-<h2 id="how-to-read-this-document">How to Read This Document<a class="headerlink" href="#how-to-read-this-document" title="Permanent link">&para;</a></h2>
-<p>This report is structured in two layers. Each section opens with a plain-language explanation, followed by the underlying mathematics and citations. Skip or read the math sections based on your need. Every formula used in the calculation tables traces to a cited source.</p>
+<h2 id="1-purpose">1. Purpose<a class="headerlink" href="#1-purpose" title="Permanent link">&para;</a></h2>
+<p>The optics that set TBS-001's pinhole size, f-number, exposure and resolution: the formulas, their
+sources, and the numbers they give for this camera (§2). The scaling tables (§11) run the same formulas
+from 8 × 10 in to 40 × 7 ft, which shows why a container-width focal length works.</p>
+<p>The pinhole hardware is the <a href="../pinhole-report/">Pinhole Report</a>; the camera orientation is the
+<a href="../container-report/">Container Report §4</a>; the sensitized surface is the
+<a href="../photosensitive-plane-options/">Photosensitive Plane Options</a> report.</p>
 <hr />
-<h2 id="part-1-the-physics-of-pinhole-photography">Part 1: The Physics of Pinhole Photography<a class="headerlink" href="#part-1-the-physics-of-pinhole-photography" title="Permanent link">&para;</a></h2>
-<h3 id="how-a-pinhole-forms-an-image">How a Pinhole Forms an Image<a class="headerlink" href="#how-a-pinhole-forms-an-image" title="Permanent link">&para;</a></h3>
-<p>A pinhole camera works on a simple optical principle: light travels in straight lines. When light from a scene passes through a very small hole in an opaque wall, each point in the scene sends a narrow cone of light through the hole, projecting a small circle of light onto the opposite wall. Because each point in the scene projects to a different location on the wall, an image forms — inverted and reversed, but geometrically faithful.</p>
-<p>There is no lens. The pinhole does not bend or focus light. The image forms purely by geometry.</p>
-<p><strong>Plain language:</strong> Think of light as millions of tiny flashlights, each aimed in a different direction from every point in the scene. The pinhole lets through only the one beam from each flashlight that travels directly through the hole. The wall behind collects those beams into a picture.</p>
-<p><strong>Source:</strong> Young, M., "Pinhole Optics," <em>Applied Optics</em>, Vol. 10, No. 12, 1971, pp. 2763–2767. DOI: <a href="https://doi.org/10.1364/AO.10.002763">10.1364/AO.10.002763</a>
-Young describes the pinhole as "a useful and practical device which offers freedom from distortion and virtually infinite depth of field."</p>
+<h2 id="2-tbs-001-optical-design">2. TBS-001 Optical Design<a class="headerlink" href="#2-tbs-001-optical-design" title="Permanent link">&para;</a></h2>
+<p>In Orientation B the focal length is the container's interior <strong>width</strong>, not the image diagonal. The camera
+stays shallow, and the wider angle that comes with it is what keeps the exposure short.</p>
+<table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>TBS-001 value</th>
+<th>Formula / source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Focal length</td>
+<td><!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm</td>
+<td>Pinhole to the film racked fully back: the far rail limit, less the 24.5mm the pinhole sits inboard of the wall</td>
+</tr>
+<tr>
+<td>Pinhole</td>
+<td><!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm</td>
+<td>Rayleigh optimum d = 1.9√(fλ) = <!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm at λ = 550nm; within 2% (§5)</td>
+</tr>
+<tr>
+<td>f-number</td>
+<td>f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --></td>
+<td>f / d (§6)</td>
+</tr>
+<tr>
+<td>Maximum image plane</td>
+<td><!-- BEGIN fact:container_interior_length_mm -->5,893<!-- END fact:container_interior_length_mm --> × <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm</td>
+<td>The whole interior long wall</td>
+</tr>
+<tr>
+<td>Active image</td>
+<td><!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft)</td>
+<td>The film plane (<a href="../film-plane-mechanism-report/">Film Plane Report</a>)</td>
+</tr>
+<tr>
+<td>Field of view (active image)</td>
+<td><!-- BEGIN fact:fov_h_deg -->89<!-- END fact:fov_h_deg -->° H × <!-- BEGIN fact:fov_v_deg -->50<!-- END fact:fov_v_deg -->° V</td>
+<td>2 × arctan(w / 2f) (§10)</td>
+</tr>
+<tr>
+<td>Resolution limit</td>
+<td><!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm (two-point) — sharp to the eye from <!-- BEGIN fact:pinhole_sharp_view_m -->3<!-- END fact:pinhole_sharp_view_m --> m</td>
+<td>Young's measured optimum at φ = fλ/s² = <!-- BEGIN fact:pinhole_phi -->1.06<!-- END fact:pinhole_phi --> (§9)</td>
+</tr>
+<tr>
+<td>Exposure, cyanotype on muslin</td>
+<td>~30–45 min, full sun</td>
+<td>Ware New Cyanotype; no reciprocity correction (§7, §8)</td>
+</tr>
+<tr>
+<td>Exposure, silver-gelatin RC paper (comparison)</td>
+<td>~<!-- BEGIN fact:paper_exposure_calc_min -->11.8<!-- END fact:paper_exposure_calc_min --> min calculated, ~<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min corrected</td>
+<td>Sunny-16 scaled, ISO 6, p = 0.85 (§7, §8)</td>
+</tr>
+</tbody>
+</table>
 <hr />
-<h2 id="part-2-the-competing-forces-that-determine-sharpness">Part 2: The Competing Forces That Determine Sharpness<a class="headerlink" href="#part-2-the-competing-forces-that-determine-sharpness" title="Permanent link">&para;</a></h2>
-<p>There are two physical effects working against each other. Understanding them leads directly to the design equations.</p>
-<h3 id="effect-1-geometric-blur-too-large-a-hole">Effect 1: Geometric Blur (Too Large a Hole)<a class="headerlink" href="#effect-1-geometric-blur-too-large-a-hole" title="Permanent link">&para;</a></h3>
-<p>If the pinhole is very large, each point in the scene projects a circle of light roughly the same diameter as the hole itself. The image becomes blurry because multiple points in the scene overlap. Making the hole smaller tightens this circle and sharpens the image.</p>
-<p><strong>The geometric blur disk diameter ≈ d</strong> (the pinhole diameter)</p>
-<h3 id="effect-2-diffraction-too-small-a-hole">Effect 2: Diffraction (Too Small a Hole)<a class="headerlink" href="#effect-2-diffraction-too-small-a-hole" title="Permanent link">&para;</a></h3>
-<p>Light is not only a particle — it is also a wave. When a wave passes through a very small opening, it bends and spreads (this is called diffraction). The smaller the hole, the more the light spreads. Below a certain size, making the pinhole smaller actually makes the image <em>blurrier</em>, not sharper.</p>
-<p>The spread due to diffraction is described by the Airy disk:</p>
+<h2 id="3-how-a-pinhole-forms-an-image">3. How a Pinhole Forms an Image<a class="headerlink" href="#3-how-a-pinhole-forms-an-image" title="Permanent link">&para;</a></h2>
+<p>Light travels in straight lines. Each point in the scene sends a narrow cone of light through the hole,
+landing as a small spot on the opposite wall; because every scene point lands in a different place, an
+image forms — inverted and reversed, but geometrically faithful. There is no lens: the pinhole does not
+bend or focus light.</p>
+<p><strong>Plain language:</strong> think of every point in the scene as a flashlight aimed every way at once. The pinhole
+passes only the one beam from each that points straight through it, and the far wall collects those
+beams into a picture.</p>
+<p><strong>Source:</strong> <a href="https://doi.org/10.1364/AO.10.002763">Young, M., "Pinhole Optics,"</a> <em>Applied Optics</em>, Vol. 10, No. 12, 1971, pp. 2763–2767.
+DOI: <a href="https://doi.org/10.1364/AO.10.002763">10.1364/AO.10.002763</a>. Young describes the pinhole as "a useful
+and practical device which offers freedom from distortion and virtually infinite depth of field."</p>
+<hr />
+<h2 id="4-what-limits-sharpness">4. What Limits Sharpness<a class="headerlink" href="#4-what-limits-sharpness" title="Permanent link">&para;</a></h2>
+<p>Two effects pull in opposite directions, and the best pinhole balances them.</p>
+<h3 id="41-geometric-blur-hole-too-large">4.1 Geometric Blur (Hole Too Large)<a class="headerlink" href="#41-geometric-blur-hole-too-large" title="Permanent link">&para;</a></h3>
+<p>Each scene point projects a spot roughly the size of the hole, so neighboring points overlap. A smaller
+hole tightens the spot. <strong>Geometric blur diameter ≈ d</strong>, the pinhole diameter.</p>
+<h3 id="42-diffraction-hole-too-small">4.2 Diffraction (Hole Too Small)<a class="headerlink" href="#42-diffraction-hole-too-small" title="Permanent link">&para;</a></h3>
+<p>Light is also a wave, and a wave spreads as it passes a small opening. The smaller the hole, the wider the
+spread, so below a certain size a smaller pinhole makes the image <em>blurrier</em>. The spread is the Airy disk:</p>
 <div class="highlight"><pre><span></span><code>B_diffraction = 2.44 × λ × f / d
 </code></pre></div>
-<p>Where:
-- <code>λ</code> = wavelength of light (0.00055mm for green light at 550 nm)
-- <code>f</code> = focal length (distance from pinhole to image plane, mm)
-- <code>d</code> = pinhole diameter (mm)</p>
-<p><strong>Plain language:</strong> Light waves bend around the edges of the hole. Very small holes cause the most bending. There's a sweet spot where the two blurs are balanced.</p>
-<p><strong>Source:</strong> Born, M. &amp; Wolf, E., <em>Principles of Optics</em>, 7th edition, Cambridge University Press, 1999, §8.6. This textbook is the most authoritative modern treatment of diffraction and aperture theory.</p>
+<ul>
+<li><code>λ</code> = wavelength (0.00055mm for green light, 550nm)</li>
+<li><code>f</code> = focal length, pinhole to image plane (mm)</li>
+<li><code>d</code> = pinhole diameter (mm)</li>
+</ul>
+<p><strong>Source:</strong> <a href="https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics">Born, M. &amp; Wolf, E., <em>Principles of Optics</em></a>, 7th ed., Cambridge University Press, 1999, §8.5
+(Fraunhofer diffraction at a circular aperture).</p>
 <hr />
-<h2 id="part-3-the-optimal-pinhole-diameter-formulas">Part 3: The Optimal Pinhole Diameter Formulas<a class="headerlink" href="#part-3-the-optimal-pinhole-diameter-formulas" title="Permanent link">&para;</a></h2>
-<h3 id="the-lord-rayleigh-formula-1891">The Lord Rayleigh Formula (1891)<a class="headerlink" href="#the-lord-rayleigh-formula-1891" title="Permanent link">&para;</a></h3>
-<p>Lord Rayleigh (John William Strutt, 3rd Baron Rayleigh) used Fresnel zone analysis — a mathematical method for counting how many concentric waves of light fit inside the aperture — to derive the optimal pinhole size. His criterion: a pinhole containing approximately 1.8 Fresnel half-zones yields the best balance between geometric and diffraction blur.</p>
-<p><strong>Rayleigh Formula:</strong>
+<h2 id="5-optimal-pinhole-diameter">5. Optimal Pinhole Diameter<a class="headerlink" href="#5-optimal-pinhole-diameter" title="Permanent link">&para;</a></h2>
+<h3 id="51-rayleigh-formula">5.1 Rayleigh Formula<a class="headerlink" href="#51-rayleigh-formula" title="Permanent link">&para;</a></h3>
+<p>Lord Rayleigh used Fresnel-zone analysis to find the hole size that balances the two blurs:</p>
 <div class="highlight"><pre><span></span><code>d = 1.9 × √(f × λ)
-</code></pre></div></p>
-<p><strong>Source:</strong> Lord Rayleigh (J.W. Strutt), "On Pin-hole Photography," <em>Philosophical Magazine</em>, Series 5, Vol. 31, 1891, pp. 87–99. <a href="https://www.tandfonline.com/loi/tphm18">Taylor &amp; Francis — Philosophical Magazine, Ser. 5</a>.</p>
-<h3 id="the-geometric-minimization-formula-petzval-criterion">The Geometric Minimization Formula (Petzval Criterion)<a class="headerlink" href="#the-geometric-minimization-formula-petzval-criterion" title="Permanent link">&para;</a></h3>
-<p>A different approach: instead of Fresnel zones, simply find the pinhole diameter where the total blur disk (geometric + diffraction combined in quadrature) is minimized mathematically:</p>
-<div class="highlight"><pre><span></span><code>B_total = √(d² + (2.44 × λ × f / d)²)
 </code></pre></div>
-<p>Setting dB/dd = 0 and solving:</p>
-<div class="highlight"><pre><span></span><code>d = 1.56 × √(f × λ)
+<p><strong>Source:</strong> <a href="https://www.tandfonline.com/loi/tphm18">Lord Rayleigh (J.W. Strutt), "On Pin-hole Photography,"</a> <em>Philosophical Magazine</em>, Series 5,
+Vol. 31, 1891, pp. 87–99. <a href="https://www.tandfonline.com/loi/tphm18">Taylor &amp; Francis — Philosophical Magazine, Ser. 5</a>.</p>
+<h3 id="52-quadrature-minimum">5.2 Quadrature Minimum<a class="headerlink" href="#52-quadrature-minimum" title="Permanent link">&para;</a></h3>
+<p>Adding the two blurs in quadrature and minimizing the total gives a slightly smaller hole:</p>
+<div class="highlight"><pre><span></span><code>B_total = √(d² + (2.44 × λ × f / d)²)      dB/dd = 0  →  d = √(2.44 × f × λ) = 1.56 × √(f × λ)
 </code></pre></div>
-<p><strong>Source:</strong> Born, M. &amp; Wolf, E., <em>Principles of Optics</em>, 7th ed., §8.6. The derivation showing the two criteria (Rayleigh and Petzval) answer slightly different questions is treated rigorously here.</p>
-<h3 id="which-formula-to-use">Which Formula to Use?<a class="headerlink" href="#which-formula-to-use" title="Permanent link">&para;</a></h3>
+<h3 id="53-which-to-use">5.3 Which to Use<a class="headerlink" href="#53-which-to-use" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
@@ -3175,100 +3186,95 @@ Young describes the pinhole as "a useful and practical device which offers freed
 <tr>
 <td>Rayleigh</td>
 <td>1.9</td>
-<td>Fresnel zone analysis</td>
-<td>Slightly larger holes — marginally better resolution</td>
+<td>Fresnel-zone analysis</td>
+<td>Slightly larger hole, more light</td>
 </tr>
 <tr>
-<td>Petzval / Geometric</td>
+<td>Quadrature minimum</td>
 <td>1.56</td>
-<td>Minimize total blur</td>
-<td>Slightly smaller holes — marginally tighter geometry</td>
+<td>Minimize the combined blur</td>
+<td>Slightly smaller hole</td>
 </tr>
 <tr>
 <td>Practical range</td>
 <td>1.2–2.0</td>
 <td>Various</td>
-<td>Both are valid</td>
+<td>All usable</td>
 </tr>
 </tbody>
 </table>
-<p>For this project, the <strong>Rayleigh formula (d = 1.9√fλ)</strong> is used as the primary design target, with the Petzval value shown as a lower bound. The true optimum lies between them and will depend on the specific emulsion grain structure of the chosen photosensitive material.</p>
-<p><strong>Source:</strong> Renner, E., <em>Pinhole Photography: Rediscovering a Historic Technique</em>, 4th edition, Focal Press, 2009. Renner discusses the range of valid coefficients and the practical effect of choosing within the 1.2–2.0 range.</p>
+<p>Young measured the best resolution at f = s²/λ (s = radius), i.e. d = 2√(fλ), and found 10–20% either
+side costs little (<a href="https://doi.org/10.1119/1.1986624">Young (1972)</a>). The Rayleigh size sits at φ = fλ/s² = 1.11, inside that band.</p>
+<p>At TBS-001's focal length the Rayleigh value is <!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm and the quadrature value <!-- BEGIN fact:pinhole_quadrature_mm -->1.73<!-- END fact:pinhole_quadrature_mm -->mm. The pinhole is
+<strong><!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm</strong>, within 2% of the Rayleigh value, at φ = <!-- BEGIN fact:pinhole_phi -->1.06<!-- END fact:pinhole_phi -->, also inside Young's band. The
+difference is small next to the blur from the muslin weave and the coating.</p>
+<p><strong>Source:</strong> <a href="https://openlibrary.org/search?q=Renner+Pinhole+Photography">Renner, E., <em>Pinhole Photography: Rediscovering a Historic Technique</em></a>, 4th ed., Focal Press,
+2009 — the range of coefficients in use and their practical effect.</p>
 <hr />
-<h2 id="part-4-f-number">Part 4: F-Number<a class="headerlink" href="#part-4-f-number" title="Permanent link">&para;</a></h2>
-<p>The f-number (also called f-stop) describes how much light the pinhole admits relative to the focal length. It is defined as:</p>
+<h2 id="6-f-number">6. F-Number<a class="headerlink" href="#6-f-number" title="Permanent link">&para;</a></h2>
+<p>The f-number is the focal length over the aperture diameter:</p>
 <div class="highlight"><pre><span></span><code>f-number = f / d
 </code></pre></div>
-<p>A lower f-number means more light enters, and exposures are shorter. A higher f-number means less light and longer exposures.</p>
-<p><strong>For comparison:</strong> A typical camera lens operates between f/1.4 and f/22. Pinhole cameras at the sizes covered here operate between f/400 and f/2500 — between 25 and 150 times dimmer than even the smallest conventional aperture.</p>
-<p>Each doubling of f-number requires <strong>4× longer exposure</strong> (because area scales as the square of the diameter):</p>
+<p>A lower f-number admits more light and shortens the exposure. A camera lens runs f/1.4–f/22; the pinholes
+in this report run about f/400–f/2,500 — 18–110× the f-number of f/22, so roughly 340–13,000× less light.
+Exposure scales with the square of the f-number (the aperture's area):</p>
 <div class="highlight"><pre><span></span><code>t₂ = t₁ × (f-number₂ / f-number₁)²
 </code></pre></div>
-<p><strong>Source:</strong> Hecht, E., <em>Optics</em>, 5th edition, Pearson Education, 2017, Chapter 5. The relationship between aperture, f-number, and exposure is derived in §5.2.</p>
+<p><strong>Source:</strong> <a href="https://openlibrary.org/search?q=Hecht+Optics">Hecht, E., <em>Optics</em></a>, 5th ed., Pearson Education, 2017, Ch. 5 (stops and apertures).</p>
 <hr />
-<h2 id="part-5-exposure-time-calculation">Part 5: Exposure Time Calculation<a class="headerlink" href="#part-5-exposure-time-calculation" title="Permanent link">&para;</a></h2>
-<h3 id="the-sunny-16-rule-reference-baseline">The Sunny-16 Rule (Reference Baseline)<a class="headerlink" href="#the-sunny-16-rule-reference-baseline" title="Permanent link">&para;</a></h3>
-<p>In bright, full sunshine, a correctly exposed photograph at f/16 requires an exposure of approximately 1/ISO seconds. For ISO 100 film: 1/100 second at f/16.</p>
-<p><strong>Source:</strong> Peterson, B., <em>Understanding Exposure</em>, 4th edition, Amphoto Books, 2016. The Sunny-16 rule is a well-established field estimation tool for photographic exposure.</p>
-<h3 id="scaling-to-any-f-number">Scaling to Any F-Number<a class="headerlink" href="#scaling-to-any-f-number" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>t_pinhole = t_reference × (f-number_pinhole / f-number_reference)²
+<h2 id="7-exposure-time">7. Exposure Time<a class="headerlink" href="#7-exposure-time" title="Permanent link">&para;</a></h2>
+<h3 id="71-sunny-16-baseline">7.1 Sunny-16 Baseline<a class="headerlink" href="#71-sunny-16-baseline" title="Permanent link">&para;</a></h3>
+<p>In bright sun, a correct exposure at f/16 is about 1/ISO seconds — 1/100 s for ISO 100 film.</p>
+<p><strong>Source:</strong> <a href="https://openlibrary.org/search?q=Peterson+Understanding+Exposure">Peterson, B., <em>Understanding Exposure</em></a>, 4th ed., Amphoto Books, 2016.</p>
+<h3 id="72-scaling-to-a-pinhole">7.2 Scaling to a Pinhole<a class="headerlink" href="#72-scaling-to-a-pinhole" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>t_film (seconds) = (1/100) × (f-number / 16)²        ISO 100 film, bright sun
 </code></pre></div>
-<p>Using ISO 100 film at f/16, 1/100 sec as the reference:</p>
-<div class="highlight"><pre><span></span><code>t_pinhole (seconds) = (1/100) × (f-number / 16)²
+<p><strong>Worked example — f/1000</strong> (close to TBS-001's f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->):</p>
+<div class="highlight"><pre><span></span><code>t_film = (1/100) × (1000 / 16)² ≈ 39 seconds
 </code></pre></div>
-<p><strong>Worked example — f/1000 (an indicative pinhole aperture, close to TBS-001's f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->), ISO 100 film, bright sun:</strong></p>
-<div class="highlight"><pre><span></span><code>t_film = (1/100) × (1000 / 16)² = (1/100) × 62.5² = (1/100) × 3,906 ≈ 39 seconds
+<h3 id="73-silver-gelatin-paper">7.3 Silver-Gelatin Paper<a class="headerlink" href="#73-silver-gelatin-paper" title="Permanent link">&para;</a></h3>
+<p>Enlarging paper (e.g., Ilford Multigrade RC) has an effective daylight speed of about ISO 6:</p>
+<div class="highlight"><pre><span></span><code>t_paper = t_film × (100 / 6) ≈ 39 s × 16.7 ≈ 11 min
 </code></pre></div>
-<p>This 39-second bright-sun film baseline is what the paper and cyanotype calculations below scale from.</p>
-<h3 id="photographic-paper-speed">Photographic Paper Speed<a class="headerlink" href="#photographic-paper-speed" title="Permanent link">&para;</a></h3>
-<p>Photographic printing paper is much less sensitive to light than film. Silver gelatin enlarging paper (e.g., Ilford Multigrade RC) has an effective speed of approximately ISO 6 in daylight (green-yellow light sensitivity), compared to ISO 100 film. To correct:</p>
-<div class="highlight"><pre><span></span><code>t_paper = t_film × (ISO_film / ISO_paper) = t_film × (100 / 6) ≈ t_film × 16.7
+<p>At that length the paper suffers reciprocity failure (§8): the corrected exposure is about
+<strong>34 min</strong> (3.1×).</p>
+<p><strong>Source:</strong> <a href="https://openlibrary.org/search?q=Basic+Photographic+Materials+and+Processes">Stroebel, L., Compton, J., Current, I., Zakia, R.</a>, <em>Basic Photographic Materials and Processes</em>,
+3rd ed., Focal Press, 2009, Ch. 8.</p>
+<h3 id="74-cyanotype-mike-ware-new-cyanotype">7.4 Cyanotype (Mike Ware New Cyanotype)<a class="headerlink" href="#74-cyanotype-mike-ware-new-cyanotype" title="Permanent link">&para;</a></h3>
+<p>TBS-001 exposes cotton muslin sensitized with the <strong>Mike Ware New Cyanotype</strong> formula. Its effective speed
+is about <strong>ISO 2–4</strong>, and as an iron-based process it shows no Schwarzschild reciprocity failure (§8):</p>
+<div class="highlight"><pre><span></span><code>t_cyanotype = t_film × (100 / ISO)  =  39 s × 25–50  ≈  16 min – 33 min   (no correction)
 </code></pre></div>
-<p><strong>Worked example — f/1000, continuing from the 39-second film baseline:</strong></p>
-<div class="highlight"><pre><span></span><code>t_paper = 39 sec × 16.7 ≈ 650 sec ≈ 11 minutes   (calculated, before reciprocity)
-</code></pre></div>
-<p>Silver-gelatin paper suffers reciprocity failure at these exposure lengths, so the actual time is longer: applying the Part 6 correction (≈2.3× in this range, p = 0.85) gives roughly <strong>25 minutes</strong>.</p>
-<p><strong>Source:</strong> Stroebel, L., Compton, J., Current, I., Zakia, R., <em>Basic Photographic Materials and Processes</em>, 3rd edition, Focal Press, 2009, Chapter 8. ISO-equivalent speeds for photographic papers are discussed in the context of exposure and sensitometry.</p>
-<h3 id="cyanotype-speed-mike-ware-new-cyanotype">Cyanotype Speed (Mike Ware New Cyanotype)<a class="headerlink" href="#cyanotype-speed-mike-ware-new-cyanotype" title="Permanent link">&para;</a></h3>
-<p>The TBS-001 image plane is cotton muslin sensitized with the <strong>Mike Ware New Cyanotype formula</strong>, not silver-gelatin paper. Its effective speed is approximately <strong>ISO 2–4</strong>, and — being an iron-based process — it does <strong>not</strong> exhibit Schwarzschild reciprocity failure (Part 6), so no long-exposure correction is applied:</p>
-<div class="highlight"><pre><span></span><code>t_cyanotype = t_film × (100 / ISO_cyanotype)   [ISO 2–4 → ×25 to ×50; no reciprocity correction]
-</code></pre></div>
-<p><strong>Worked example — f/1000, continuing from the 39-second film baseline:</strong></p>
-<div class="highlight"><pre><span></span><code>t_cyanotype = 39 sec × (25 to 50) ≈ 980–1,950 sec ≈ 16 to 33 minutes   (no reciprocity correction)
-</code></pre></div>
-<p>In the field the baseline runs <strong>~30–45 minutes</strong> in full sun (TBS-001 at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->), the longer end reflecting real UV and sky conditions below ideal Sunny-16. Because there is no reciprocity penalty to amplify it, this real exposure stays comparable to silver-gelatin paper despite paper's higher nominal ISO — paper's ~2.3× reciprocity multiplier erases its speed advantage. This is the property that makes the giant-camera exposure practical (see the TBS-001 as-built summary in Part 11).</p>
-<p><strong>Source:</strong> Ware, M., <em>Cyanotype: the History, Science and Art of Photographic Printing in Prussian Blue</em>, 1999 (New Cyanotype process); see Part 12.</p>
+<p>In the field the baseline at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> is <strong>~30–45 minutes</strong> in full sun, the longer end
+reflecting real UV and sky below ideal Sunny-16. With no reciprocity penalty, that lands close to the
+corrected paper exposure despite paper's higher nominal speed — which is what makes a 99 sq ft exposure
+practical in one session.</p>
+<p><strong>Source:</strong> <a href="https://openlibrary.org/search?q=Ware+Cyanotype+Prussian+Blue">Ware, M., <em>Cyanotype: the History, Science and Art of Photographic Printing in Prussian Blue</em></a>,
+1999; <a href="https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html">New Cyanotype process</a>.</p>
 <hr />
-<h2 id="part-6-reciprocity-failure">Part 6: Reciprocity Failure<a class="headerlink" href="#part-6-reciprocity-failure" title="Permanent link">&para;</a></h2>
-<h3 id="what-it-is">What It Is<a class="headerlink" href="#what-it-is" title="Permanent link">&para;</a></h3>
-<p>The reciprocity law states that the same photographic result is produced by any combination of light intensity (I) and time (t) that gives the same product: H = I × t. In theory, a 60-second exposure at half the light intensity gives the same result as a 30-second exposure at full intensity.</p>
-<p>In practice, photographic materials violate this law at extreme exposure times. This is called <strong>reciprocity failure</strong> (also known as the <strong>Schwarzschild effect</strong>). At long exposures — typically anything over 1–10 seconds — the material becomes progressively less sensitive, requiring even more exposure than the calculation predicts.</p>
-<p><strong>Plain language:</strong> The longer you wait, the less efficiently the paper collects light. If the formula says 30 minutes, you may actually need 60–90 minutes.</p>
-<p><strong>Source:</strong> Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography," <em>The Astrophysical Journal</em>, Vol. 11, 1900, pp. 89–91. The original discovery and formulation.</p>
-<h3 id="the-schwarzschild-law">The Schwarzschild Law<a class="headerlink" href="#the-schwarzschild-law" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code>H = E × t^p
+<h2 id="8-reciprocity-failure">8. Reciprocity Failure<a class="headerlink" href="#8-reciprocity-failure" title="Permanent link">&para;</a></h2>
+<h3 id="81-what-it-is">8.1 What It Is<a class="headerlink" href="#81-what-it-is" title="Permanent link">&para;</a></h3>
+<p>The reciprocity law says any light intensity × time with the same product gives the same result
+(H = I × t). Silver-halide materials break this law at long exposures — <strong>reciprocity failure</strong>, or the
+<strong>Schwarzschild effect</strong> — and need more exposure than the calculation predicts.</p>
+<p><strong>Plain language:</strong> the longer the exposure, the less efficiently paper collects light. A calculated
+30 minutes can need well over an hour.</p>
+<p><strong>Source:</strong> <a href="https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S">Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography,"</a> <em>The
+Astrophysical Journal</em>, Vol. 11, 1900, pp. 89–91. <a href="https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S">NASA ADS</a></p>
+<h3 id="82-schwarzschild-law">8.2 Schwarzschild Law<a class="headerlink" href="#82-schwarzschild-law" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code>H = E × t^p          t_corrected = t_calculated^(1/p)
 </code></pre></div>
-<p>Where:
-- <code>H</code> = effective photographic exposure
-- <code>E</code> = illuminance (intensity of light on the surface)
-- <code>t</code> = exposure time (seconds)
-- <code>p</code> = Schwarzschild exponent (dimensionless, specific to each material)</p>
-<p>For ideal reciprocity: p = 1.0
-For real photographic materials at long exposures: p ≈ 0.75–0.90</p>
-<p><strong>Corrected exposure time:</strong>
-<div class="highlight"><pre><span></span><code>t_actual = t_calculated^(1/p)
-</code></pre></div></p>
-<p>For p = 0.85 (a representative value for variable-contrast RC paper):
-<div class="highlight"><pre><span></span><code>t_actual = t_calculated^1.176
-</code></pre></div></p>
-<h3 id="correction-multiplier-table">Correction Multiplier Table<a class="headerlink" href="#correction-multiplier-table" title="Permanent link">&para;</a></h3>
-<p>The correction multiplier = t_actual / t_calculated = t_calculated^(0.176)</p>
+<ul>
+<li><code>H</code> = effective exposure; <code>E</code> = illuminance; <code>t</code> = time (seconds)</li>
+<li><code>p</code> = Schwarzschild exponent: 1.0 is ideal; silver-gelatin paper at long exposures runs ~0.75–0.90</li>
+</ul>
+<p>With p = 0.85 (a representative RC-paper value), t_corrected = t^1.176, so the multiplier grows with time:</p>
 <table>
 <thead>
 <tr>
-<th>Calculated Exposure</th>
-<th>Multiplier (p=0.85)</th>
-<th>Actual Exposure</th>
+<th>Calculated exposure</th>
+<th>Multiplier (p = 0.85)</th>
+<th>Corrected exposure</th>
 </tr>
 </thead>
 <tbody>
@@ -3279,137 +3285,216 @@ For real photographic materials at long exposures: p ≈ 0.75–0.90</p>
 </tr>
 <tr>
 <td>30 sec</td>
-<td>1.74×</td>
-<td>52 sec</td>
+<td>1.82×</td>
+<td>55 sec</td>
 </tr>
 <tr>
-<td>60 sec</td>
-<td>1.87×</td>
-<td>1 min 52 sec</td>
+<td>1 min</td>
+<td>2.06×</td>
+<td>2 min 4 sec</td>
 </tr>
 <tr>
 <td>2 min</td>
-<td>2.00×</td>
-<td>4 min</td>
+<td>2.33×</td>
+<td>4 min 39 sec</td>
 </tr>
 <tr>
 <td>5 min</td>
-<td>2.16×</td>
-<td>10 min 48 sec</td>
+<td>2.74×</td>
+<td>14 min</td>
 </tr>
 <tr>
 <td>10 min</td>
-<td>2.31×</td>
-<td>23 min</td>
+<td>3.09×</td>
+<td>31 min</td>
 </tr>
 <tr>
 <td>20 min</td>
-<td>2.48×</td>
-<td>50 min</td>
+<td>3.49×</td>
+<td>1 hr 10 min</td>
 </tr>
 <tr>
 <td>35 min</td>
-<td>2.61×</td>
-<td>1 hr 31 min</td>
+<td>3.86×</td>
+<td>2 hr 15 min</td>
 </tr>
 <tr>
 <td>1 hr</td>
-<td>2.73×</td>
-<td>2 hr 44 min</td>
+<td>4.24×</td>
+<td>4 hr 15 min</td>
 </tr>
 <tr>
 <td>2 hr</td>
-<td>2.93×</td>
-<td>5 hr 52 min</td>
+<td>4.79×</td>
+<td>9 hr 35 min</td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>Critical caveat:</strong> The Schwarzschild exponent <code>p</code> varies significantly between photographic products and cannot be reliably predicted without empirical testing. The value p = 0.85 is used here as a starting estimate. Before any large-format exposure, the specific paper lot must be tested at the relevant exposure range and the actual correction determined.</p>
-<p><strong>Source:</strong> Stroebel et al., <em>Basic Photographic Materials and Processes</em>, 3rd ed., Chapter 8. The variability of the Schwarzschild exponent is addressed here in detail.</p>
+<p><strong>Caveat:</strong> p varies by product and lot and cannot be predicted reliably. p = 0.85 is a starting
+estimate; a paper lot must be tested at the working exposure range before a large-format exposure.
+<strong>Source:</strong> <a href="https://openlibrary.org/search?q=Basic+Photographic+Materials+and+Processes">Stroebel et al. (2009)</a>, Ch. 8.</p>
 </blockquote>
-<h3 id="reciprocity-failure-by-process-type">Reciprocity Failure by Process Type<a class="headerlink" href="#reciprocity-failure-by-process-type" title="Permanent link">&para;</a></h3>
+<h3 id="83-by-process">8.3 By Process<a class="headerlink" href="#83-by-process" title="Permanent link">&para;</a></h3>
 <table>
 <thead>
 <tr>
 <th>Process</th>
-<th>Reciprocity Failure</th>
+<th>Reciprocity failure</th>
 <th>Notes</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Silver gelatin RC paper</td>
+<td>Silver-gelatin RC paper</td>
 <td>Moderate</td>
 <td>p ≈ 0.80–0.90; test required</td>
 </tr>
 <tr>
-<td>Silver gelatin FB paper</td>
+<td>Silver-gelatin FB paper</td>
 <td>Moderate to severe</td>
 <td>Generally worse than RC at long exposures</td>
 </tr>
 <tr>
 <td>Cyanotype</td>
-<td>Minimal</td>
-<td>Iron-based process — does not exhibit classical Schwarzschild failure; response is more linear at long exposures</td>
+<td>None in practice</td>
+<td>Iron-based; response stays close to linear at long exposures</td>
 </tr>
 <tr>
 <td>Digital (CMOS sensor)</td>
 <td>None</td>
-<td>No reciprocity failure; linear response at any exposure</td>
+<td>Linear at any exposure</td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="part-7-resolution">Part 7: Resolution<a class="headerlink" href="#part-7-resolution" title="Permanent link">&para;</a></h2>
-<h3 id="rayleigh-resolution-criterion-for-pinholes">Rayleigh Resolution Criterion for Pinholes<a class="headerlink" href="#rayleigh-resolution-criterion-for-pinholes" title="Permanent link">&para;</a></h3>
-<p>The minimum resolvable separation on the image plane is determined by the Airy disk radius:</p>
-<div class="highlight"><pre><span></span><code>r_min = 1.22 × λ × f / d
+<h2 id="9-resolution-and-viewing-distance">9. Resolution and Viewing Distance<a class="headerlink" href="#9-resolution-and-viewing-distance" title="Permanent link">&para;</a></h2>
+<h3 id="91-resolution-limit">9.1 Resolution Limit<a class="headerlink" href="#91-resolution-limit" title="Permanent link">&para;</a></h3>
+<p>For a lens, the finest resolvable separation is the Airy radius, r = 1.22 λf / d. A pinhole is not
+diffraction-limited in that simple sense: near its optimum it sits between the ray-optics shadow (limit
+1.5 × the radius s) and the far-field Airy spot. Young measured it directly, in units of s against the
+normalized focal length φ = fλ / s²:</p>
+<div class="highlight"><pre><span></span><code>Measured two-point resolution limit ≈ 0.8 × s     at φ ≈ 1      (1.5 s below φ ≈ 0.6; 0.61 λf/s above φ ≈ 1.3)
 </code></pre></div>
-<p>Converting to line pairs per millimeter (lp/mm):</p>
-<div class="highlight"><pre><span></span><code>Resolution (lp/mm) = d / (2 × 1.22 × λ × f)
+<p>A Rayleigh-sized pinhole (d = 1.9√(fλ)) sits at φ = 1.11, and TBS-001's at φ = <!-- BEGIN fact:pinhole_phi -->1.06<!-- END fact:pinhole_phi -->. Both are near the optimum,
+so the resolution limit is ≈ 0.8 × d/2 = 0.4 d — for TBS-001, <strong><!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm</strong>. As line pairs, lp/mm ≈ 1 / (2 × limit) = 1 / (0.8 d) — <!-- BEGIN fact:pinhole_resolution_lpmm -->0.58<!-- END fact:pinhole_resolution_lpmm --> lp/mm.</p>
+<p><strong>Source:</strong> <a href="https://doi.org/10.1119/1.1986624">Young, M., "Pinhole Imagery,"</a> <em>American Journal of Physics</em>, Vol. 40, 1972,
+pp. 715–720, Fig. 7 (measured with 160–760µm pinholes).</p>
+<h3 id="92-what-the-eye-needs">9.2 What the Eye Needs<a class="headerlink" href="#92-what-the-eye-needs" title="Permanent link">&para;</a></h3>
+<p>Normal (20/20) vision resolves about 1 arcminute per line — 30 line pairs per degree. A print viewed from
+distance D (mm) therefore looks sharp when its resolution is at least:</p>
+<div class="highlight"><pre><span></span><code>Required lp/mm ≈ 1,719 / D          (1,719 = 3,438 arcmin per radian ÷ 2 arcmin per line pair)
 </code></pre></div>
-<p>This is the physical diffraction limit — the sharpest image the pinhole can produce regardless of how well it is manufactured.</p>
-<p><strong>For context:</strong>
-- Human vision at 25 cm (comfortable reading distance): ~8–10 lp/mm
-- Human vision at 3 m (across a room): ~0.5–1 lp/mm
-- Human vision at 10 ft: ~0.3 lp/mm
-- Human vision at 20 ft: ~0.15 lp/mm</p>
-<p>Large-format pinhole images are viewed from large distances. A 20-foot-wide print is not examined at arm's length. The required resolution for comfortable large-format viewing is much lower than for a small print, and the physical diffraction limit is sufficient.</p>
-<p><strong>Source:</strong> Born, M. &amp; Wolf, E., <em>Principles of Optics</em>, 7th ed., §8.8. Young, M., <em>Applied Optics</em>, Vol. 10, No. 12, 1971.</p>
+<table>
+<thead>
+<tr>
+<th>Viewing distance</th>
+<th>Required resolution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>25 cm (reading)</td>
+<td>6.9 lp/mm</td>
+</tr>
+<tr>
+<td>1 m (close inspection)</td>
+<td>1.7 lp/mm</td>
+</tr>
+<tr>
+<td>3 m (gallery)</td>
+<td>0.57 lp/mm</td>
+</tr>
+<tr>
+<td>5 m</td>
+<td>0.34 lp/mm</td>
+</tr>
+<tr>
+<td>10 m</td>
+<td>0.17 lp/mm</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Source:</strong> <a href="https://en.wikipedia.org/wiki/Visual_acuity">Visual acuity — Wikipedia</a> (20/20 = 1 arcminute
+minimum angle of resolution).</p>
+<h3 id="93-adequacy">9.3 Adequacy<a class="headerlink" href="#93-adequacy" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Format</th>
+<th>Resolution (lp/mm)</th>
+<th>Sharp to the eye from</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8 × 10 in</td>
+<td>1.56</td>
+<td>1.1 m</td>
+</tr>
+<tr>
+<td>16 × 20 in</td>
+<td>1.10</td>
+<td>1.6 m</td>
+</tr>
+<tr>
+<td>4 × 5 ft</td>
+<td>0.64</td>
+<td>2.7 m</td>
+</tr>
+<tr>
+<td>10 × 7 ft</td>
+<td>0.46</td>
+<td>3.7 m</td>
+</tr>
+<tr>
+<td>20 × 7 ft</td>
+<td>0.35</td>
+<td>4.9 m</td>
+</tr>
+<tr>
+<td>40 × 7 ft</td>
+<td>0.25</td>
+<td>6.8 m</td>
+</tr>
+<tr>
+<td><strong>TBS-001 (active image)</strong></td>
+<td><strong><!-- BEGIN fact:pinhole_resolution_lpmm -->0.58<!-- END fact:pinhole_resolution_lpmm --></strong></td>
+<td><strong><!-- BEGIN fact:pinhole_sharp_view_m -->3<!-- END fact:pinhole_sharp_view_m --> m</strong></td>
+</tr>
+</tbody>
+</table>
+<p>The pinhole's resolution is not the constraint for large-format work: a mural-sized print is viewed
+from several meters, where its resolution already exceeds what the eye can see. The practical limits are
+pinhole edge quality, vibration during the exposure, and coating evenness.</p>
 <hr />
-<h2 id="part-8-field-of-view">Part 8: Field of View<a class="headerlink" href="#part-8-field-of-view" title="Permanent link">&para;</a></h2>
-<p>The angle of view depends on the ratio of the image dimension to the focal length:</p>
+<h2 id="10-field-of-view">10. Field of View<a class="headerlink" href="#10-field-of-view" title="Permanent link">&para;</a></h2>
 <div class="highlight"><pre><span></span><code>Angle of view (horizontal) = 2 × arctan(image_width / (2 × f))
 </code></pre></div>
-<p>When focal length ≈ image diagonal, the angle of view is approximately the same as normal human vision (~50–53° diagonal) — this is the "normal" perspective.</p>
-<p>When focal length &lt; diagonal: wide-angle (more of the scene visible)
-When focal length &gt; diagonal: telephoto (narrower field, magnified)</p>
-<p><strong>Practical note for large cameras:</strong> A focal length equal to the image diagonal requires a camera depth equal to that diagonal. For a 40' × 7' image, this means a camera approximately 40 feet deep — impractical. Using a shorter focal length (e.g., equal to the image height of 7 feet) creates a wide-angle view in a much more manageable structure, with the trade-off of a larger optimal pinhole and shorter exposure times.</p>
+<p>When the focal length equals the image diagonal, the diagonal angle is about 53°, close to normal human
+vision — the "normal" perspective. A shorter focal length is wide-angle; a longer one is telephoto.</p>
+<p>A normal focal length needs a camera as deep as the image diagonal — about 21 ft for a 20 × 7 ft image.
+A shorter focal length gives a wide-angle view from a manageable structure, with a smaller pinhole, a
+lower f-number and a shorter exposure (Table 4). TBS-001 is that trade at its limit: the container's width
+is the focal length.</p>
 <hr />
-<h2 id="part-9-calculation-tables">Part 9: Calculation Tables<a class="headerlink" href="#part-9-calculation-tables" title="Permanent link">&para;</a></h2>
-<h3 id="notes-on-the-tables">Notes on the Tables<a class="headerlink" href="#notes-on-the-tables" title="Permanent link">&para;</a></h3>
-<p><strong>Focal length assumption:</strong> All calculations below use focal length = image diagonal, which produces a "normal" (approximately 53°) angle of view. For large formats, alternative focal lengths may be more practical — see the discussion at the end of this section.</p>
-<p><strong>Light condition:</strong> "Bright sun" = Sunny-16 rule conditions; "Overcast" = approx. 3–4 stops less light (4–8× longer exposure, approximately).</p>
-<p><strong>Schwarzschild correction:</strong> Tables show both the calculated exposure (no correction) and the estimated actual exposure with p = 0.85. These corrected values are estimates and must be verified by testing with the actual material used.</p>
-<p><strong>Abbreviations:</strong>
-- d = pinhole diameter (mm)
-- f = focal length (mm)
-- f/N = f-number
-- lp/mm = line pairs per millimeter (resolution)
-- ISO 100 = standard photographic film
-- Paper = silver gelatin enlarging paper (~ISO 6)</p>
-<hr />
-<h3 id="table-1-small-and-medium-format-810-to-3040">Table 1: Small and Medium Format (8"×10" to 30"×40")<a class="headerlink" href="#table-1-small-and-medium-format-810-to-3040" title="Permanent link">&para;</a></h3>
-<p>These sizes represent conventional large-format photography through oversized darkroom work. At these scales, Ilford roll paper handles each size within a single sheet.</p>
+<h2 id="11-scaling-tables">11. Scaling Tables<a class="headerlink" href="#11-scaling-tables" title="Permanent link">&para;</a></h2>
+<p><strong>Basis:</strong> focal length = image diagonal (the "normal" ~53° diagonal view) in Tables 1–3; Table 4 varies
+it. "Bright sun" = Sunny-16; overcast is ~3–4 stops less light (4–8× longer). Corrected paper times use
+p = 0.85 (§8) and are estimates to verify by test. Cyanotype has no correction: it scales with the square
+of the f-number from the f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> baseline (§7.4). d = pinhole diameter; lp/mm = line pairs
+per millimeter; paper = silver-gelatin enlarging paper (~ISO 6).</p>
+<h3 id="table-1-small-and-medium-format-8-10-in-to-30-40-in">Table 1: Small and Medium Format (8 × 10 in to 30 × 40 in)<a class="headerlink" href="#table-1-small-and-medium-format-8-10-in-to-30-40-in" title="Permanent link">&para;</a></h3>
+<p>Conventional large-format photography through oversized darkroom work; a single sheet of paper covers
+each size.</p>
 <table>
 <thead>
 <tr>
 <th>Format</th>
 <th>Dimensions (mm)</th>
-<th>Focal Length (mm)</th>
-<th>Rayleigh d (mm)</th>
-<th>Petzval d (mm)</th>
+<th>Focal length (mm)</th>
+<th>Rayleigh d</th>
+<th>Quadrature d</th>
 <th>f-number</th>
 <th>Resolution (lp/mm)</th>
 </tr>
@@ -3421,8 +3506,8 @@ When focal length &gt; diagonal: telephoto (narrower field, magnified)</p>
 <td>325</td>
 <td><strong>0.80mm</strong></td>
 <td>0.66mm</td>
-<td>f/406</td>
-<td>1.84</td>
+<td>f/405</td>
+<td>1.56</td>
 </tr>
 <tr>
 <td>11 × 14 in</td>
@@ -3430,17 +3515,17 @@ When focal length &gt; diagonal: telephoto (narrower field, magnified)</p>
 <td>452</td>
 <td><strong>0.95mm</strong></td>
 <td>0.78mm</td>
-<td>f/476</td>
-<td>1.57</td>
+<td>f/477</td>
+<td>1.32</td>
 </tr>
 <tr>
 <td>16 × 20 in</td>
 <td>406 × 508</td>
-<td>651</td>
+<td>650</td>
 <td><strong>1.14mm</strong></td>
-<td>0.94mm</td>
-<td>f/571</td>
-<td>1.31</td>
+<td>0.93mm</td>
+<td>f/572</td>
+<td>1.10</td>
 </tr>
 <tr>
 <td>20 × 24 in</td>
@@ -3448,26 +3533,26 @@ When focal length &gt; diagonal: telephoto (narrower field, magnified)</p>
 <td>794</td>
 <td><strong>1.26mm</strong></td>
 <td>1.03mm</td>
-<td>f/630</td>
-<td>1.19</td>
+<td>f/632</td>
+<td>0.99</td>
 </tr>
 <tr>
 <td>24 × 30 in</td>
 <td>610 × 762</td>
 <td>976</td>
-<td><strong>1.40mm</strong></td>
-<td>1.15mm</td>
-<td>f/697</td>
-<td>1.07</td>
+<td><strong>1.39mm</strong></td>
+<td>1.14mm</td>
+<td>f/701</td>
+<td>0.90</td>
 </tr>
 <tr>
 <td>30 × 40 in</td>
 <td>762 × 1,016</td>
 <td>1,270</td>
 <td><strong>1.59mm</strong></td>
-<td>1.31mm</td>
-<td>f/799</td>
-<td>0.94</td>
+<td>1.30mm</td>
+<td>f/800</td>
+<td>0.79</td>
 </tr>
 </tbody>
 </table>
@@ -3477,65 +3562,66 @@ When focal length &gt; diagonal: telephoto (narrower field, magnified)</p>
 <th>Format</th>
 <th>f-number</th>
 <th>ISO 100 film, bright sun</th>
-<th>Photo paper calculated</th>
-<th>Photo paper corrected (p=0.85)</th>
+<th>Paper, calculated</th>
+<th>Paper, corrected (p = 0.85)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>8 × 10 in</td>
-<td>f/406</td>
-<td>6.4 sec</td>
+<td>f/405</td>
+<td>6 sec</td>
 <td>1 min 47 sec</td>
-<td><strong>4 min 4 sec</strong></td>
+<td><strong>4 min 3 sec</strong></td>
 </tr>
 <tr>
 <td>11 × 14 in</td>
-<td>f/476</td>
-<td>8.9 sec</td>
+<td>f/477</td>
+<td>9 sec</td>
 <td>2 min 28 sec</td>
-<td><strong>6 min</strong></td>
+<td><strong>5 min 58 sec</strong></td>
 </tr>
 <tr>
 <td>16 × 20 in</td>
-<td>f/571</td>
-<td>12.8 sec</td>
-<td>3 min 34 sec</td>
-<td><strong>9 min 12 sec</strong></td>
+<td>f/572</td>
+<td>13 sec</td>
+<td>3 min 33 sec</td>
+<td><strong>9 min 9 sec</strong></td>
 </tr>
 <tr>
 <td>20 × 24 in</td>
-<td>f/630</td>
-<td>15.6 sec</td>
+<td>f/632</td>
+<td>16 sec</td>
 <td>4 min 20 sec</td>
-<td><strong>11 min 34 sec</strong></td>
+<td><strong>12 min</strong></td>
 </tr>
 <tr>
 <td>24 × 30 in</td>
-<td>f/697</td>
-<td>19.1 sec</td>
-<td>5 min 19 sec</td>
-<td><strong>14 min 30 sec</strong></td>
+<td>f/701</td>
+<td>19 sec</td>
+<td>5 min 20 sec</td>
+<td><strong>15 min</strong></td>
 </tr>
 <tr>
 <td>30 × 40 in</td>
-<td>f/799</td>
-<td>25.0 sec</td>
-<td>6 min 57 sec</td>
-<td><strong>20 min 9 sec</strong></td>
+<td>f/800</td>
+<td>25 sec</td>
+<td>6 min 56 sec</td>
+<td><strong>20 min</strong></td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h3 id="table-2-large-format-45-to-107">Table 2: Large Format (4'×5' to 10'×7')<a class="headerlink" href="#table-2-large-format-45-to-107" title="Permanent link">&para;</a></h3>
-<p>At these scales, a single sheet of photographic paper cannot cover the image plane. Multiple panels are required, or liquid emulsion must be applied to a continuous substrate. Exposures lengthen significantly; reciprocity failure becomes a major design factor.</p>
+<h3 id="table-2-large-format-4-5-ft-to-10-7-ft">Table 2: Large Format (4 × 5 ft to 10 × 7 ft)<a class="headerlink" href="#table-2-large-format-4-5-ft-to-10-7-ft" title="Permanent link">&para;</a></h3>
+<p>No single sheet covers the image plane: it takes multiple panels or a continuous coated substrate
+(TBS-001: sensitized muslin). Reciprocity failure becomes a major design factor for paper.</p>
 <table>
 <thead>
 <tr>
 <th>Format</th>
 <th>Dimensions (mm)</th>
-<th>Focal Length</th>
+<th>Focal length (mm)</th>
 <th>Rayleigh d</th>
+<th>Quadrature d</th>
 <th>f-number</th>
 <th>Resolution (lp/mm)</th>
 </tr>
@@ -3544,34 +3630,38 @@ When focal length &gt; diagonal: telephoto (narrower field, magnified)</p>
 <tr>
 <td>4 × 5 ft</td>
 <td>1,219 × 1,524</td>
-<td>1,952mm (6.4 ft)</td>
+<td>1,952 (6.4 ft)</td>
 <td><strong>1.97mm</strong></td>
+<td>1.62mm</td>
 <td>f/991</td>
-<td>0.76</td>
+<td>0.63</td>
 </tr>
 <tr>
 <td>5 × 7 ft</td>
 <td>1,524 × 2,134</td>
-<td>2,625mm (8.6 ft)</td>
+<td>2,622 (8.6 ft)</td>
 <td><strong>2.28mm</strong></td>
-<td>f/1152</td>
-<td>0.65</td>
+<td>1.87mm</td>
+<td>f/1149</td>
+<td>0.55</td>
 </tr>
 <tr>
 <td>8 × 7 ft</td>
 <td>2,438 × 2,134</td>
-<td>3,250mm (10.7 ft)</td>
+<td>3,240 (10.6 ft)</td>
 <td><strong>2.54mm</strong></td>
-<td>f/1280</td>
-<td>0.58</td>
+<td>2.08mm</td>
+<td>f/1277</td>
+<td>0.49</td>
 </tr>
 <tr>
 <td>10 × 7 ft</td>
 <td>3,048 × 2,134</td>
-<td>3,721mm (12.2 ft)</td>
+<td>3,721 (12.2 ft)</td>
 <td><strong>2.72mm</strong></td>
+<td>2.23mm</td>
 <td>f/1369</td>
-<td>0.55</td>
+<td>0.46</td>
 </tr>
 </tbody>
 </table>
@@ -3581,8 +3671,8 @@ When focal length &gt; diagonal: telephoto (narrower field, magnified)</p>
 <th>Format</th>
 <th>f-number</th>
 <th>ISO 100 film, bright sun</th>
-<th>Photo paper calculated</th>
-<th>Photo paper corrected (p=0.85)</th>
+<th>Paper, calculated</th>
+<th>Paper, corrected (p = 0.85)</th>
 </tr>
 </thead>
 <tbody>
@@ -3590,42 +3680,42 @@ When focal length &gt; diagonal: telephoto (narrower field, magnified)</p>
 <td>4 × 5 ft</td>
 <td>f/991</td>
 <td>38 sec</td>
-<td>10 min 39 sec</td>
-<td><strong>33 min 20 sec</strong></td>
+<td>11 min</td>
+<td><strong>33 min</strong></td>
 </tr>
 <tr>
 <td>5 × 7 ft</td>
-<td>f/1152</td>
-<td>51 sec</td>
-<td>14 min 14 sec</td>
-<td><strong>46 min</strong></td>
+<td>f/1149</td>
+<td>52 sec</td>
+<td>14 min</td>
+<td><strong>47 min</strong></td>
 </tr>
 <tr>
 <td>8 × 7 ft</td>
-<td>f/1280</td>
-<td>64 sec</td>
-<td>17 min 47 sec</td>
-<td><strong>59 min</strong></td>
+<td>f/1277</td>
+<td>1 min 4 sec</td>
+<td>18 min</td>
+<td><strong>1 hr 1 min</strong></td>
 </tr>
 <tr>
 <td>10 × 7 ft</td>
 <td>f/1369</td>
-<td>73 sec</td>
-<td>20 min 24 sec</td>
+<td>1 min 13 sec</td>
+<td>20 min</td>
 <td><strong>1 hr 11 min</strong></td>
 </tr>
 </tbody>
 </table>
-<hr />
-<h3 id="table-3-very-large-format-207-to-407">Table 3: Very Large Format (20'×7' to 40'×7')<a class="headerlink" href="#table-3-very-large-format-207-to-407" title="Permanent link">&para;</a></h3>
-<p>At this scale, the calculated focal length (= image diagonal) requires an impractically deep camera structure. See the alternative focal length options below.</p>
+<h3 id="table-3-very-large-format-20-7-ft-to-40-7-ft">Table 3: Very Large Format (20 × 7 ft to 40 × 7 ft)<a class="headerlink" href="#table-3-very-large-format-20-7-ft-to-40-7-ft" title="Permanent link">&para;</a></h3>
+<p>At this scale a diagonal focal length needs an impractically deep camera (Table 4).</p>
 <table>
 <thead>
 <tr>
 <th>Format</th>
 <th>Dimensions (mm)</th>
-<th>Focal Length (diagonal)</th>
+<th>Focal length (mm)</th>
 <th>Rayleigh d</th>
+<th>Quadrature d</th>
 <th>f-number</th>
 <th>Resolution (lp/mm)</th>
 </tr>
@@ -3634,26 +3724,29 @@ When focal length &gt; diagonal: telephoto (narrower field, magnified)</p>
 <tr>
 <td>20 × 7 ft</td>
 <td>6,096 × 2,134</td>
-<td>6,459mm (21.2 ft)</td>
+<td>6,459 (21.2 ft)</td>
 <td><strong>3.58mm</strong></td>
+<td>2.94mm</td>
 <td>f/1804</td>
-<td>0.41</td>
+<td>0.35</td>
 </tr>
 <tr>
 <td>30 × 7 ft</td>
 <td>9,144 × 2,134</td>
-<td>9,389mm (30.8 ft)</td>
-<td><strong>4.31mm</strong></td>
-<td>f/2181</td>
-<td>0.34</td>
+<td>9,390 (30.8 ft)</td>
+<td><strong>4.32mm</strong></td>
+<td>3.55mm</td>
+<td>f/2175</td>
+<td>0.29</td>
 </tr>
 <tr>
 <td>40 × 7 ft</td>
 <td>12,192 × 2,134</td>
-<td>12,377mm (40.6 ft)</td>
+<td>12,377 (40.6 ft)</td>
 <td><strong>4.96mm</strong></td>
+<td>4.07mm</td>
 <td>f/2497</td>
-<td>0.30</td>
+<td>0.25</td>
 </tr>
 </tbody>
 </table>
@@ -3663,8 +3756,8 @@ When focal length &gt; diagonal: telephoto (narrower field, magnified)</p>
 <th>Format</th>
 <th>f-number</th>
 <th>ISO 100 film, bright sun</th>
-<th>Photo paper calculated</th>
-<th>Photo paper corrected (p=0.85)</th>
+<th>Paper, calculated</th>
+<th>Paper, corrected (p = 0.85)</th>
 </tr>
 </thead>
 <tbody>
@@ -3672,393 +3765,161 @@ When focal length &gt; diagonal: telephoto (narrower field, magnified)</p>
 <td>20 × 7 ft</td>
 <td>f/1804</td>
 <td>2 min 7 sec</td>
-<td>35 min 18 sec</td>
-<td><strong>1 hr 32 min</strong></td>
+<td>35 min</td>
+<td><strong>2 hr 16 min</strong></td>
 </tr>
 <tr>
 <td>30 × 7 ft</td>
-<td>f/2181</td>
-<td>3 min 6 sec</td>
-<td>51 min 48 sec</td>
-<td><strong>2 hr 21 min</strong></td>
+<td>f/2175</td>
+<td>3 min 5 sec</td>
+<td>51 min</td>
+<td><strong>3 hr 32 min</strong></td>
 </tr>
 <tr>
 <td>40 × 7 ft</td>
 <td>f/2497</td>
-<td>4 min 3 sec</td>
-<td>1 hr 7 min</td>
-<td><strong>4 hr 52 min</strong></td>
+<td>4 min 4 sec</td>
+<td>1 hr 8 min</td>
+<td><strong>4 hr 53 min</strong></td>
 </tr>
 </tbody>
 </table>
 <blockquote>
-<p><strong>Note on 40' × 7' at f/2497:</strong> A ~5-hour corrected paper exposure in a single outdoor session is at the outer edge of practical feasibility. This argues strongly for either: (a) using a shorter focal length (wider angle) to increase the f-number down to f/1000–f/1500, or (b) using a faster medium such as liquid emulsion on a custom substrate with higher effective ISO, or (c) using digital capture.</p>
+<p><strong>40 × 7 ft at f/2497:</strong> a ~4 hr 53 min corrected paper exposure is beyond a
+single outdoor session. The options are a shorter focal length (lower f-number), a process without
+reciprocity failure (cyanotype), or digital capture.</p>
 </blockquote>
-<hr />
-<h3 id="table-4-alternative-focal-lengths-for-very-large-format-cameras">Table 4: Alternative Focal Lengths for Very Large Format Cameras<a class="headerlink" href="#table-4-alternative-focal-lengths-for-very-large-format-cameras" title="Permanent link">&para;</a></h3>
-<p>The tables above use focal length = image diagonal for a "normal" angle of view. For large structures, a shorter focal length is often more practical. This table shows the same image plane (20' × 7') at different focal length choices — demonstrating the design trade-off between field of view, camera depth, and exposure time.</p>
-<p><strong>Image plane fixed at 20' × 7' (6,096 × 2,134mm)</strong></p>
+<h3 id="table-4-focal-length-trade-off-at-20-7-ft">Table 4: Focal Length Trade-Off at 20 × 7 ft<a class="headerlink" href="#table-4-focal-length-trade-off-at-20-7-ft" title="Permanent link">&para;</a></h3>
+<p>The same 20 × 7 ft (6,096 × 2,134mm) image plane at four focal lengths:</p>
 <table>
 <thead>
 <tr>
-<th>Focal Length</th>
-<th>Camera Depth</th>
-<th>Angle of View (horizontal)</th>
+<th>Focal length</th>
+<th>Camera depth</th>
+<th>Angle of view (horizontal)</th>
 <th>Rayleigh d</th>
 <th>f-number</th>
-<th>Paper exposure, calculated</th>
-<th>Paper exposure, corrected</th>
+<th>Paper, calculated</th>
+<th>Paper, corrected</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>6,459mm (21.2 ft)</td>
-<td>~22 ft</td>
-<td>53° (normal)</td>
+<td>~21.2 ft</td>
+<td>51° (normal)</td>
 <td>3.58mm</td>
 <td>f/1804</td>
 <td>35 min</td>
-<td><strong>1 hr 32 min</strong></td>
+<td><strong>2 hr 16 min</strong></td>
 </tr>
 <tr>
-<td>4,572mm (15 ft)</td>
-<td>~15 ft</td>
-<td>70° (wide)</td>
+<td>4,572mm (15.0 ft)</td>
+<td>~15.0 ft</td>
+<td>67° (wide)</td>
 <td>3.01mm</td>
-<td>f/1519</td>
+<td>f/1517</td>
 <td>25 min</td>
-<td><strong>1 hr 1 min</strong></td>
+<td><strong>1 hr 31 min</strong></td>
 </tr>
 <tr>
-<td>3,048mm (10 ft)</td>
-<td>~10 ft</td>
+<td>3,048mm (10.0 ft)</td>
+<td>~10.0 ft</td>
 <td>90° (ultra-wide)</td>
 <td>2.46mm</td>
 <td>f/1239</td>
-<td>16 min</td>
-<td><strong>37 min</strong></td>
+<td>17 min</td>
+<td><strong>56 min</strong></td>
 </tr>
 <tr>
-<td>2,134mm (7 ft)</td>
-<td>~7 ft</td>
+<td>2,134mm (7.0 ft)</td>
+<td>~7.0 ft</td>
 <td>110° (extreme wide)</td>
 <td>2.06mm</td>
-<td>f/1036</td>
-<td>11 min</td>
-<td><strong>23 min</strong></td>
+<td>f/1037</td>
+<td>12 min</td>
+<td><strong>37 min</strong></td>
 </tr>
 </tbody>
 </table>
-<p><strong>Key insight:</strong> Choosing a 7-foot focal length instead of a 21-foot focal length reduces the corrected paper exposure from ~1.5 hours to ~23 minutes — a 4× improvement — by shortening the camera depth from 22 feet to 7 feet. The trade-off is a dramatically wider, more distorted perspective (110° horizontal angle of view vs. 53°).</p>
+<p><strong>Key point:</strong> a 7 ft focal length instead of 21 ft cuts the corrected paper exposure from
+~2 hr 16 min to ~37 min (~3.7×) and the camera depth from ~21 ft to
+~7 ft. The cost is a much wider, more stretched perspective (110° horizontal against
+51°).</p>
 <hr />
-<h2 id="part-10-resolving-power-vs-viewing-distance">Part 10: Resolving Power vs. Viewing Distance<a class="headerlink" href="#part-10-resolving-power-vs-viewing-distance" title="Permanent link">&para;</a></h2>
-<p>To determine whether the calculated resolution is adequate, compare the diffraction-limited resolution against the minimum required for the intended viewing distance.</p>
-<p><strong>Minimum required resolution:</strong>
-<div class="highlight"><pre><span></span><code>Required lp/mm = (viewing distance in mm) / (image width in mm × 3438)
-</code></pre></div></p>
-<p><em>Note: 3438 is 1 radian in arcminutes × (1/tan of 1 arcminute) — this simplifies to the formula above for comfortable visual acuity.</em></p>
-<p>Or more practically, the minimum required resolution depends on viewing distance:</p>
-<table>
-<thead>
-<tr>
-<th>Viewing Distance</th>
-<th>Min. Required Resolution</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>25 cm (reading distance)</td>
-<td>8–10 lp/mm</td>
-</tr>
-<tr>
-<td>1 m (close inspection)</td>
-<td>2–3 lp/mm</td>
-</tr>
-<tr>
-<td>3 m (gallery distance)</td>
-<td>0.7–1 lp/mm</td>
-</tr>
-<tr>
-<td>5 m</td>
-<td>0.4–0.6 lp/mm</td>
-</tr>
-<tr>
-<td>10 m</td>
-<td>0.2–0.3 lp/mm</td>
-</tr>
-</tbody>
-</table>
-<p>Comparing against our calculated resolutions:</p>
-<table>
-<thead>
-<tr>
-<th>Format</th>
-<th>Resolution (lp/mm)</th>
-<th>Adequate for viewing at</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>8 × 10 in</td>
-<td>1.84 lp/mm</td>
-<td>≥ 2 m viewing distance</td>
-</tr>
-<tr>
-<td>16 × 20 in</td>
-<td>1.31 lp/mm</td>
-<td>≥ 2–3 m viewing distance</td>
-</tr>
-<tr>
-<td>4 × 5 ft</td>
-<td>0.76 lp/mm</td>
-<td>≥ 3–4 m viewing distance</td>
-</tr>
-<tr>
-<td>10 × 7 ft</td>
-<td>0.55 lp/mm</td>
-<td>≥ 4–5 m viewing distance</td>
-</tr>
-<tr>
-<td>20 × 7 ft</td>
-<td>0.41 lp/mm</td>
-<td>≥ 5–6 m viewing distance</td>
-</tr>
-<tr>
-<td>40 × 7 ft</td>
-<td>0.30 lp/mm</td>
-<td>≥ 7–8 m viewing distance</td>
-</tr>
-</tbody>
-</table>
-<p><strong>Conclusion:</strong> The diffraction limit is not the constraint for large-scale pinhole work. A 20-foot print displayed in a large space will be viewed from 5–10 meters or more, and the theoretical resolution is sufficient. The limiting factors in practice are: pinhole manufacturing precision, vibration during exposure, and emulsion evenness.</p>
-<hr />
-<h2 id="part-11-summary-key-design-numbers-for-the-20-7-camera">Part 11: Summary — Key Design Numbers for the 20' × 7' Camera<a class="headerlink" href="#part-11-summary-key-design-numbers-for-the-20-7-camera" title="Permanent link">&para;</a></h2>
-<p>Based on the analysis above, the following parameters are recommended as design targets for a 20' × 7' pinhole camera, with sources cited for each.</p>
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>Recommended Value</th>
-<th>Formula / Source</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Image plane dimensions</td>
-<td>6,096 × 2,134mm (20' × 7')</td>
-<td>Project spec</td>
-</tr>
-<tr>
-<td>Focal length (normal perspective)</td>
-<td>6,459mm (21.2 ft)</td>
-<td>f = image diagonal; Renner (2009)</td>
-</tr>
-<tr>
-<td>Focal length (practical wide-angle)</td>
-<td>2,134–3,048mm (7–10 ft)</td>
-<td>Chosen to minimize camera depth</td>
-</tr>
-<tr>
-<td><strong>Optimal pinhole diameter</strong></td>
-<td><strong>2.5–3.6mm</strong></td>
-<td>d = 1.9√(fλ), Rayleigh (1891); d = 1.56√(fλ), Born &amp; Wolf (1999)</td>
-</tr>
-<tr>
-<td>Pinhole manufacturing tolerance</td>
-<td>±0.05mm</td>
-<td>Sufficient at 3mm scale; Lenox Laser standard spec</td>
-</tr>
-<tr>
-<td>Pinhole material</td>
-<td>Blackened SS-302/304</td>
-<td>Lenox Laser product spec</td>
-</tr>
-<tr>
-<td>f-number (7-ft camera depth)</td>
-<td>f/1036</td>
-<td>f = 2,134mm, d = 2.06mm</td>
-</tr>
-<tr>
-<td>f-number (21-ft camera depth)</td>
-<td>f/1804</td>
-<td>f = 6,459mm, d = 3.58mm</td>
-</tr>
-<tr>
-<td><strong>Exposure on photo paper, calculated</strong></td>
-<td><strong>11–35 min</strong> (depending on focal length choice)</td>
-<td>Sunny-16 × (f/N ÷ 16)² ÷ 6; Stroebel (2009)</td>
-</tr>
-<tr>
-<td><strong>RC paper (ISO 6) — reciprocity-corrected</strong></td>
-<td><strong>23 min–1.5 hr</strong></td>
-<td>Schwarzschild p=0.85; test empirically</td>
-</tr>
-<tr>
-<td><strong>Cyanotype on muslin, Ware formula (ISO ~2–4) — no correction</strong></td>
-<td><strong>~30–45 min</strong></td>
-<td>Iron-based process; no Schwarzschild failure (see Part 5)</td>
-</tr>
-<tr>
-<td>Resolution at optimal pinhole</td>
-<td>0.41–0.55 lp/mm</td>
-<td>Young (1971); Born &amp; Wolf (1999)</td>
-</tr>
-<tr>
-<td>Max Ilford paper roll width</td>
-<td>127 cm (50 in)</td>
-<td>Ilford product page (verified 2026)</td>
-</tr>
-<tr>
-<td>Panels needed to cover 20' width</td>
-<td>5 panels (seamed)</td>
-<td>6,096mm ÷ 1,270mm</td>
-</tr>
-<tr>
-<td>Liquid Light coverage (99 sq ft)</td>
-<td>~66 oz, single coat</td>
-<td>Rockland Colloid product spec (~1.5 sq ft/oz)</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h3 id="tbs-001-as-built-orientation-b">TBS-001 As Built (Orientation B)<a class="headerlink" href="#tbs-001-as-built-orientation-b" title="Permanent link">&para;</a></h3>
-<p>The summary above sizes a generic 20' × 7' camera from the image <em>diagonal</em>. TBS-001 is built differently: in <strong>Orientation B</strong> (see <a href="../container-report/">Container Report</a> §4) the focal length is the container <strong>interior width</strong>, not the image diagonal. This keeps the structure shallow while the full long wall serves as the image plane — trading a wider angle of view for a much shorter, more practical exposure.</p>
-<table>
-<thead>
-<tr>
-<th>Parameter</th>
-<th>TBS-001 value</th>
-<th>Formula / Source</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>Focal length</td>
-<td><!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm</td>
-<td>Container interior width (Orientation B), less the 24.5mm the pinhole sits inboard of the wall</td>
-</tr>
-<tr>
-<td>Optimal pinhole (Rayleigh)</td>
-<td><!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm</td>
-<td>d = 1.9√(fλ); Rayleigh (1891)</td>
-</tr>
-<tr>
-<td>f-number</td>
-<td>f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --></td>
-<td>f / d</td>
-</tr>
-<tr>
-<td>Image plane (full interior long wall)</td>
-<td><!-- BEGIN fact:container_interior_length_mm -->5,893<!-- END fact:container_interior_length_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm</td>
-<td>One long wall</td>
-</tr>
-<tr>
-<td>Active film zone (shadow-free)</td>
-<td><!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm (~99 sq ft)</td>
-<td>Within the long wall</td>
-</tr>
-<tr>
-<td>Field of view (active film zone)</td>
-<td>~86° H × ~48° V</td>
-<td>2·arctan(4,389 / (2 × 2,338)) · 2·arctan(2,094 / (2 × 2,338))</td>
-</tr>
-<tr>
-<td>Resolution at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --></td>
-<td>0.69 lp/mm</td>
-<td>d / (2 × 1.22 × λ × f)</td>
-</tr>
-<tr>
-<td>Baseline exposure (cyanotype)</td>
-<td>~30–45 min</td>
-<td>Ware New Cyanotype on muslin, full sun; iron-based — no Schwarzschild correction (Part 6)</td>
-</tr>
-</tbody>
-</table>
-<hr />
-<h2 id="part-12-citations-and-sources">Part 12: Citations and Sources<a class="headerlink" href="#part-12-citations-and-sources" title="Permanent link">&para;</a></h2>
-<p>All claims in this document trace to the following sources. Where source content has been verified by direct web fetch or manufacturer document, this is noted.</p>
+<h2 id="12-source-references">12. Source References<a class="headerlink" href="#12-source-references" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
 <th>#</th>
-<th>Citation</th>
-<th>Status</th>
+<th>Source</th>
+<th>Link</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>Rayleigh, J.W.S. (Lord Rayleigh), "On Pin-hole Photography," <em>Philosophical Magazine</em>, Ser. 5, Vol. 31, 1891, pp. 87–99.</td>
-<td>Journal archive: <a href="https://www.tandfonline.com/loi/tphm18">tandfonline.com</a></td>
+<td>Rayleigh, J.W.S., "On Pin-hole Photography," <em>Philosophical Magazine</em>, Ser. 5, Vol. 31, 1891, pp. 87–99</td>
+<td><a href="https://www.tandfonline.com/loi/tphm18">tandfonline.com</a></td>
 </tr>
 <tr>
 <td>2</td>
-<td>Young, M., "Pinhole Optics," <em>Applied Optics</em>, Vol. 10, No. 12, 1971, pp. 2763–2767. DOI: <a href="https://doi.org/10.1364/AO.10.002763">10.1364/AO.10.002763</a></td>
-<td><strong>Verified</strong> — fetched directly. Abstract confirmed.</td>
+<td>Young, M., "Pinhole Optics," <em>Applied Optics</em>, Vol. 10, No. 12, 1971, pp. 2763–2767</td>
+<td><a href="https://doi.org/10.1364/AO.10.002763">doi.org/10.1364/AO.10.002763</a></td>
+</tr>
+<tr>
+<td>2a</td>
+<td>Young, M., "Pinhole Imagery," <em>American Journal of Physics</em>, Vol. 40, 1972, pp. 715–720 — measured resolution limit</td>
+<td><a href="https://doi.org/10.1119/1.1986624">doi.org/10.1119/1.1986624</a></td>
 </tr>
 <tr>
 <td>3</td>
-<td>Born, M. &amp; Wolf, E., <em>Principles of Optics</em>, 7th ed., Cambridge University Press, 1999. §8.6 "The Pinhole Camera."</td>
-<td>Reference text — <a href="https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics">catalog</a></td>
+<td>Born, M. &amp; Wolf, E., <em>Principles of Optics</em>, 7th ed., Cambridge University Press, 1999</td>
+<td><a href="https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics">catalog</a></td>
 </tr>
 <tr>
 <td>4</td>
-<td>Hecht, E., <em>Optics</em>, 5th ed., Pearson Education, 2017.</td>
-<td>Reference text — <a href="https://openlibrary.org/search?q=Hecht+Optics">catalog</a></td>
+<td>Hecht, E., <em>Optics</em>, 5th ed., Pearson Education, 2017</td>
+<td><a href="https://openlibrary.org/search?q=Hecht+Optics">catalog</a></td>
 </tr>
 <tr>
 <td>5</td>
-<td>Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography," <em>The Astrophysical Journal</em>, Vol. 11, 1900, pp. 89–91.</td>
+<td>Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography," <em>The Astrophysical Journal</em>, Vol. 11, 1900, pp. 89–91</td>
 <td><a href="https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S">NASA ADS</a></td>
 </tr>
 <tr>
 <td>6</td>
-<td>Stroebel, L., Compton, J., Current, I., Zakia, R., <em>Basic Photographic Materials and Processes</em>, 3rd ed., Focal Press, 2009.</td>
-<td>Reference text — <a href="https://openlibrary.org/search?q=Basic+Photographic+Materials+and+Processes">catalog</a></td>
+<td>Stroebel, L., Compton, J., Current, I., Zakia, R., <em>Basic Photographic Materials and Processes</em>, 3rd ed., Focal Press, 2009</td>
+<td><a href="https://openlibrary.org/search?q=Basic+Photographic+Materials+and+Processes">catalog</a></td>
 </tr>
 <tr>
 <td>7</td>
-<td>Renner, E., <em>Pinhole Photography: Rediscovering a Historic Technique</em>, 4th ed., Focal Press, 2009.</td>
-<td>Reference text — <a href="https://openlibrary.org/search?q=Renner+Pinhole+Photography">catalog</a></td>
+<td>Renner, E., <em>Pinhole Photography: Rediscovering a Historic Technique</em>, 4th ed., Focal Press, 2009</td>
+<td><a href="https://openlibrary.org/search?q=Renner+Pinhole+Photography">catalog</a></td>
 </tr>
 <tr>
 <td>8</td>
-<td>Peterson, B., <em>Understanding Exposure</em>, 4th ed., Amphoto Books, 2016.</td>
-<td>Reference text — <a href="https://openlibrary.org/search?q=Peterson+Understanding+Exposure">catalog</a></td>
+<td>Peterson, B., <em>Understanding Exposure</em>, 4th ed., Amphoto Books, 2016</td>
+<td><a href="https://openlibrary.org/search?q=Peterson+Understanding+Exposure">catalog</a></td>
 </tr>
 <tr>
 <td>9</td>
-<td>Ilford Photographic Paper product page. <a href="https://www.ilfordphoto.com/photographic-paper">ilfordphoto.com/photographic-paper</a></td>
-<td><strong>Verified</strong> — fetched directly. Max roll: 127 cm × 30 m confirmed.</td>
+<td>Ware, M., <em>Cyanotype: the History, Science and Art of Photographic Printing in Prussian Blue</em>, 1999; New Cyanotype process</td>
+<td><a href="https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html">mikeware.co.uk</a></td>
 </tr>
 <tr>
 <td>10</td>
-<td>Rockland Colloid Liquid Light product page. <a href="https://rockaloid.com/Liquid-Light-emulsion-half-pint">rockaloid.com/Liquid-Light-emulsion-half-pint</a></td>
-<td>Partially verified — site refused connection. Spec (~1.5 sq ft/oz) confirmed via B&amp;H listing.</td>
-</tr>
-<tr>
-<td>11</td>
-<td>Lenox Laser Pinholes &amp; Apertures. <a href="https://lenoxlaser.com/blog/pinholes-and-apertures/">lenoxlaser.com/blog/pinholes-and-apertures/</a></td>
-<td>Verified via WebSearch — product descriptions and material specs returned.</td>
-</tr>
-<tr>
-<td>12</td>
-<td>"The Great Picture" (world's largest pinhole camera), Wikipedia. <a href="https://en.wikipedia.org/wiki/The_Great_Picture">en.wikipedia.org/wiki/The_Great_Picture</a></td>
-<td><strong>Verified</strong> — confirmed via WebSearch; all dimensions and materials cited match.</td>
-</tr>
-<tr>
-<td>13</td>
-<td>Ware, M., <em>Cyanotype: the History, Science and Art of Photographic Printing in Prussian Blue</em>, 1999; New Cyanotype process (ISO ~2–4; no reciprocity failure).</td>
-<td>Author's reference: <a href="https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html">mikeware.co.uk</a></td>
+<td>Visual acuity (20/20 = 1 arcminute minimum angle of resolution)</td>
+<td><a href="https://en.wikipedia.org/wiki/Visual_acuity">Wikipedia</a></td>
 </tr>
 </tbody>
 </table>
 <hr />
-<h2 id="appendix-a-quick-reference-formulas">Appendix A: Quick-Reference Formulas<a class="headerlink" href="#appendix-a-quick-reference-formulas" title="Permanent link">&para;</a></h2>
+<h2 id="13-quick-reference-formulas">13. Quick-Reference Formulas<a class="headerlink" href="#13-quick-reference-formulas" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
-<th>Variable</th>
+<th>Quantity</th>
 <th>Formula</th>
 <th>Units</th>
 </tr>
@@ -4070,39 +3931,44 @@ When focal length &gt; diagonal: telephoto (narrower field, magnified)</p>
 <td>mm</td>
 </tr>
 <tr>
-<td>Optimal pinhole (Petzval)</td>
+<td>Optimal pinhole (quadrature minimum)</td>
 <td>d = 1.56 × √(f × 0.00055)</td>
 <td>mm</td>
 </tr>
 <tr>
 <td>f-number</td>
 <td>N = f / d</td>
-<td>dimensionless</td>
+<td>—</td>
 </tr>
 <tr>
-<td>Exposure, ISO 100, bright sun</td>
-<td>t = (f_number / 16)² / 100</td>
+<td>Exposure, ISO 100 film, bright sun</td>
+<td>t = (N / 16)² / 100</td>
 <td>seconds</td>
 </tr>
 <tr>
-<td>Exposure, photo paper (~ISO 6)</td>
+<td>Exposure, silver-gelatin paper (~ISO 6)</td>
 <td>t = above × 16.7</td>
 <td>seconds</td>
 </tr>
 <tr>
-<td>Reciprocity-corrected exposure (silver gelatin)</td>
-<td>t_actual = t_calculated^(1/0.85)</td>
+<td>Reciprocity-corrected (silver gelatin)</td>
+<td>t_corrected = t^(1/0.85)</td>
 <td>seconds</td>
 </tr>
 <tr>
-<td>Exposure, cyanotype on muslin (Ware formula, ISO ~2–4)</td>
-<td>t = above × 25–50 (no Schwarzschild correction)</td>
+<td>Exposure, cyanotype (ISO ~2–4)</td>
+<td>t = film time × 25–50, no correction</td>
 <td>seconds</td>
 </tr>
 <tr>
-<td>Resolution limit</td>
-<td>R = d / (2 × 1.22 × 0.00055 × f)</td>
-<td>lp/mm</td>
+<td>Resolution limit, Rayleigh-sized pinhole (Young, measured)</td>
+<td>≈ 0.4 × d (two-point); lp/mm ≈ 1 / (0.8 d)</td>
+<td>mm</td>
+</tr>
+<tr>
+<td>Resolution the eye needs at distance D</td>
+<td>R ≈ 1,719 / D</td>
+<td>lp/mm (D in mm)</td>
 </tr>
 <tr>
 <td>Airy disk radius</td>
@@ -4117,17 +3983,23 @@ When focal length &gt; diagonal: telephoto (narrower field, magnified)</p>
 </tbody>
 </table>
 <hr />
-<h2 id="appendix-b-glossary-for-non-technical-readers">Appendix B: Glossary for Non-Technical Readers<a class="headerlink" href="#appendix-b-glossary-for-non-technical-readers" title="Permanent link">&para;</a></h2>
-<p><strong>Airy disk:</strong> The circular pattern of light formed when light diffracts through a small circular aperture. Named after the astronomer George Airy who first described it mathematically in 1835.</p>
-<p><strong>Diffraction:</strong> The bending and spreading of waves (including light waves) when they pass through a small opening or around an edge. The smaller the opening, the more spreading occurs.</p>
-<p><strong>f-number (f-stop):</strong> A ratio that describes how wide an aperture is relative to the focal length. Lower f-numbers = more light = faster exposure. A pinhole at f/1600 admits 10,000× less light than a lens at f/16.</p>
-<p><strong>Focal length:</strong> The distance from the pinhole to the image plane (the light-sensitive material at the back of the camera). In a pinhole camera, this is simply the internal depth of the box.</p>
-<p><strong>Fresnel zones:</strong> Concentric ring-shaped regions on a wavefront that contribute constructively or destructively to a diffraction pattern. Lord Rayleigh used the count of Fresnel zones inside the pinhole to determine the optimal size.</p>
-<p><strong>Reciprocity failure:</strong> The breakdown of the simple rule that "double the time = double the exposure." At very long exposures, photographic materials become less and less efficient, requiring disproportionately long exposures to compensate.</p>
-<p><strong>Resolution (lp/mm):</strong> A measure of how much fine detail a camera can capture, expressed as the number of alternating black-and-white line pairs per millimeter that are just distinguishable in the image. Higher = finer detail.</p>
-<p><strong>Schwarzschild exponent (p):</strong> A number between 0 and 1 that describes how severe a material's reciprocity failure is. p = 1.0 is perfect reciprocity (no failure). Typical photographic paper: p ≈ 0.80–0.90.</p>
-<hr />
-<p><em>Document version: 1.0 — April 2026. Primary sources are listed in Part 12 with links to DOIs, NASA ADS, and publisher or library-catalog records.</em></p>
+<h2 id="14-glossary">14. Glossary<a class="headerlink" href="#14-glossary" title="Permanent link">&para;</a></h2>
+<p><strong>Airy disk:</strong> the circular spot of light formed when light diffracts through a small circular aperture,
+named for the astronomer George Airy, who described it in 1835.</p>
+<p><strong>Diffraction:</strong> the spreading of a wave as it passes a small opening or an edge. The smaller the opening,
+the more it spreads.</p>
+<p><strong>f-number (f-stop):</strong> focal length over aperture diameter. Lower = more light = shorter exposure. A pinhole
+at f/1600 admits 10,000× less light than a lens at f/16.</p>
+<p><strong>Focal length:</strong> the distance from the pinhole to the image plane — in a pinhole camera, the depth of the
+box.</p>
+<p><strong>Fresnel zones:</strong> concentric rings on a wavefront that alternately reinforce and cancel in a diffraction
+pattern. Rayleigh sized the pinhole by how much of them it admits.</p>
+<p><strong>Reciprocity failure:</strong> the breakdown of "double the time = double the exposure" at long exposures, where
+silver-halide materials need disproportionately more time.</p>
+<p><strong>Resolution (lp/mm):</strong> how much fine detail is captured — the number of black-and-white line pairs per
+millimeter that can just be told apart.</p>
+<p><strong>Schwarzschild exponent (p):</strong> how severe a material's reciprocity failure is. p = 1.0 is none; typical
+photographic paper is 0.80–0.90.</p>
 
 
 

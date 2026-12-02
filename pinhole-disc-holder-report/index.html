@@ -6,7 +6,7 @@
       <meta charset="utf-8">
       <meta name="viewport" content="width=device-width,initial-scale=1">
       
-        <meta name="description" content="A rigorous, source-backed design and build guide for a 20 ft × 7 ft pinhole camera.">
+        <meta name="description" content="A rigorous, source-backed design and build guide for a pinhole camera built in a 20 ft × 8 ft shipping container.">
       
       
       
@@ -344,17 +344,18 @@
   
   
   
-    <li class="md-tabs__item">
-      <a href="../operating-manual/" class="md-tabs__link">
-        
-  
-  
     
+    
+      <li class="md-tabs__item">
+        <a href="../operating-manual/" class="md-tabs__link">
+          
+  
   
   Operating Manual
 
-      </a>
-    </li>
+        </a>
+      </li>
+    
   
 
       
@@ -366,7 +367,7 @@
     
     
       <li class="md-tabs__item">
-        <a href="../daily-energy-report/" class="md-tabs__link">
+        <a href="../daily-consumption-report/" class="md-tabs__link">
           
   
   
@@ -1906,6 +1907,58 @@
   
   
   
+    
+    
+    
+    
+      
+      
+        
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Operating Manual
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Operating Manual
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
     <li class="md-nav__item">
       <a href="../operating-manual/" class="md-nav__link">
         
@@ -1923,6 +1976,42 @@
   
 
       </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../subject-composition-report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Subject Composition
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
     </li>
   
 
@@ -1986,14 +2075,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../daily-energy-report/" class="md-nav__link">
+      <a href="../daily-consumption-report/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Daily Energy Use
+    Daily Consumption
   
 
     
@@ -2050,34 +2139,6 @@
     
   
     Optics Report
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../pinhole-option-b-optics/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Container Optics
   
 
     
@@ -2294,34 +2355,6 @@
   
   
     <li class="md-nav__item">
-      <a href="../portrait-photography/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Portrait Photography
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
       <a href="../distortion-renders/" class="md-nav__link">
         
   
@@ -2329,35 +2362,7 @@
   <span class="md-ellipsis">
     
   
-    Distortion Renders
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../film-plane-mechanism-analysis/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Film Plane Distortion Analysis
+    Film Plane Distortion
   
 
     
@@ -2869,7 +2874,7 @@
 <tr>
 <td><strong>Standard pinhole</strong></td>
 <td>Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm</td>
-<td>Rayleigh optimum for the <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm focal length — sharpest pinhole image (f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->)</td>
+<td>Within 2% of the Rayleigh optimum (<!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm) for the <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm focal length — sharpest pinhole image (f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->)</td>
 </tr>
 <tr>
 <td><strong>Sharper pinhole</strong></td>
@@ -2883,7 +2888,7 @@
 </tr>
 </tbody>
 </table>
-<p>The Rayleigh-optimum pinhole diameter is d = 1.9·√(f·λ) = <strong>Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm</strong> at λ = 550nm, giving f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->. The focal length runs from the pinhole, in the shim on the carrier's camera face 24.5mm inboard of the wall, to the far wall. The carrier bore behind the shim is a 100° countersink opening to Ø14.9 on the scene face, so it does not clip the light reaching the film-plane corners (about 47° off-axis).</p>
+<p>The pinhole is <strong>Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm</strong>, within 2% of the Rayleigh optimum d = 1.9·√(f·λ) = Ø<!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm at λ = 550nm, giving f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->. The focal length runs from the pinhole, in the shim on the carrier's camera face 24.5mm inboard of the wall, to the film racked fully back to the far rail limit. The carrier bore behind the shim is a 100° countersink opening to Ø14.9 on the scene face, so it does not clip the light reaching the film-plane corners (about 47° off-axis).</p>
 <h3 id="large-format-lens-boards">Large-format lens boards<a class="headerlink" href="#large-format-lens-boards" title="Permanent link">&para;</a></h3>
 <p>The same Ø80 carrier accepts a lens board drilled for a standard large-format shutter, converting the camera to a lens optic (sharp, fast, controllable aperture). The Ø72 light aperture clears the shutter barrel of the whole Copal/Compur range:</p>
 <table>
@@ -2927,8 +2932,8 @@
 <tbody>
 <tr>
 <td>Focal length</td>
-<td><!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm</td>
-<td>Pinhole (24.5mm inboard of the wall) to the far wall</td>
+<td><!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm</td>
+<td>Pinhole (24.5mm inboard of the wall) to the film, racked fully back to the far rail limit</td>
 </tr>
 <tr>
 <td>Standard pinhole Ø</td>
@@ -2937,7 +2942,7 @@
 </tr>
 <tr>
 <td>f-number</td>
-<td>f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --></td>
+<td>f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --></td>
 <td>f / d</td>
 </tr>
 </tbody>

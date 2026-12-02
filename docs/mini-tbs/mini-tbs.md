@@ -77,7 +77,7 @@ Where it sits in the larger picture:
 
 - It is **lensless (pinhole)** photography making a **camera image** — a real scene projected through a hole — not a photogram or a contact print.
 - It belongs to a **family of alternative processes** (Van Dyke brown, salt print, palladium) that share the same coat–expose–wash workflow. Cyanotype is the entry point; a class that masters it can move to the others on the same paper.
-- It is the **same process as TBS-001**, at container scale — students can point to the 20-foot version and say "same physics, just 5× the focal length" — and, at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> against this camera's f/576, about 3× the exposure.
+- It is the **same process as TBS-001**, the 20-foot container camera. That camera has about 5× this one's focal length, and at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> against f/576 it needs about 3× the exposure.
 
 **Teaching extensions** once the basic print works: change the subject or the exposure (bracketing); enlarge or shrink the pinhole to trade sharpness for speed; tone the finished blue print brown with tea or tannin; or graduate to a second alternative process on the same equipment.
 

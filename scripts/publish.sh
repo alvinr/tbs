@@ -93,7 +93,6 @@ MD_FILES=(
     "processing-tray-and-spray-bar.md"
     "hinged-panel-report.md"
     "walkway-report.md"
-    "right-walkway-cantilever-study.md"
     "process-comparison.md"
     "plumbing-report.md"
     "walkway-routing-sections.md"

@@ -71,7 +71,6 @@ BROCHURE_EXCLUDE = {
     # stays on the site but is dropped from the prospectus PDF (the live docs are the deep-dive appendix).
     "lens-options.md", "lens-vs-pinhole-exposure.md",                               # optics options not chosen
     "container-transport-options.md", "process-comparison.md",                # alternatives not chosen
-    "right-walkway-cantilever-study.md",                                      # decision record
     "component-dimension-audit.md",                                           # internal QA audit
     "cost-analysis-report.md",                                                # overlaps project-cost-breakdown
     "operating-manual.md", "subject-composition-report.md",                   # operator procedure — not needed for funding/validation

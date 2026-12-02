@@ -403,7 +403,7 @@ Left: removable lift-out, 25mm grating resting on butt joints (no brackets —
 panel conflict, must remove before the panel swings to transport). No floor contact on
 any section. 4 removable sections.*
 
-*Reports: [Walkway](walkway-report.md) §3/§4/§5/§8 (near/far wall-cantilevered, right cantilever rectangle, left removable lift-out, grating spec); [Right Walkway Cantilever](right-walkway-cantilever-study.md) §3/§7 (hybrid-anchor design, rev12).*
+*Reports: [Walkway](walkway-report.md) §3/§4/§5/§8 (near/far wall-cantilevered, right cantilever rectangle, left removable lift-out, grating spec).*
 
 *Diagrams: walkway sheet 1 cross-section (WK), walkway sheet 2 plan view (WK), container floor plan (FP), hinged panel (HP).*
 

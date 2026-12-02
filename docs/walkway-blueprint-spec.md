@@ -142,13 +142,12 @@ design force → capacity → SF, authoritative voice, every capacity/coefficien
   + uplift carried through the sub-plate's winged TEKs into the sill + cross-members (SF 2.17; §5.1a).
 - [x] **Right cantilever rectangle** — long/end/cranked-beam bending + rectangle deflection **assuming
   the mid-span pickup** by the two IBC-post arms; half-lap notch net section at the crossings. The
-  arm-root moment (≈0.35 kN·m vs ≈0.84 kN·m capacity per the
-  [cantilever study](right-walkway-cantilever-study.md)) is the **IBC-frame** CJ's check — cross-ref
+  arm-root moment is the **IBC-frame** CJ's check — cross-ref
   `ibc_frame_load.py`, do not re-validate here.
 - [x] **Combined corner plate** — 10 mm plate carrying walkway beam + film rail; bolt group.
 
 Deliverable: a computed validation table into `walkway-report.md` §9 (replacing the qualitative
-hand-check prose). Fold the existing `right-walkway-cantilever-study.md` numbers into the script so
+hand-check prose). Fold the hand-check numbers into the script so
 they can't drift.
 
 ## Phase B — Fastener + weld schedule

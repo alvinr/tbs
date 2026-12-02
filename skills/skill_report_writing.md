@@ -141,8 +141,8 @@ following from report bodies — each is the same smell, and each was a recurrin
 - **"Adopted vs Residual / not-adopted option" trade sub-sections.** A living report carries
   the chosen design, not a catalogue of rejected options (`### 2.5 Weight-Reduction —
   Adopted + Residual` → `### 2.5 Weight-Reduction`). If the rationale is genuinely worth
-  keeping, move it to a standalone **decision record** (see `right-walkway-cantilever-study`,
-  reframed from a live "proposal" to an adopted decision record) — not the report body.
+  keeping, move it to a standalone **decision record** (see `tray-research.md`, the processing-tray
+  material decision) — not the report body.
 - **"mis-spec" / corrected-mistake notes.** `the AC Infinity S6 was a mis-spec: it's a
   320 mm inline fan` → just name the correct part.
 

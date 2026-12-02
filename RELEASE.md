@@ -41,6 +41,7 @@ is no separate publish step to run afterward.
 
 ### Change log (running)
 
+- **Wash-Water Classification: what/why pass.** The rules now cover all four hazardous-waste characteristics (toxicity, corrosivity, reactivity; ignitability n/a), with a per-characteristic result; the two confirmation tests (bench before the build, totes before the first disposal) are linked to where they are done.
 - **Sensitizer Trials scoped to before construction** (bench trials, and T4 in the TBS-002 camera scaled to TBS-001's f-number); T5 rewritten as a sample-and-ship procedure for an accredited lab. The one-time wash-water confirmation on the real totes is now an Operating Manual §5.4 step before the first disposal.
 - `parts-worklist.csv` is no longer tracked: it is generated from the parts registry by `build_parts_worklist.py` as a temporary sourcing aid (now gitignored).
 - Sensitizer Trials: new §3 Test Method — step-tablet contact exposures read by reflection densitometer, or by flatbed scan against a Q-13 gray scale; T2 pass rule (leanest tier within 0.1 Dmax of full strength, no lost steps); T3 and T4 procedures; Appendix A test materials. Step tablet and gray scale added to the registry (print-tools; Q-13 firm at $58.50 from B&H, tablet ~$16–20).

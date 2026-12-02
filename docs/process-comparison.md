@@ -98,7 +98,7 @@ Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full proc
 
 **Critical procurement note — silver nitrate:**
 - Silver nitrate is a DEA List I Chemical. US purchases require a **DEA Form 224 registration** for quantities above threshold (typically >400g). Photographers' Formulary explicitly states "DEA Form Required" on their listing.
-- Silver price is volatile. AgNO₃ is ~68% silver by weight; the silver market price directly affects the cost. Verify current pricing before ordering — it can shift 20–30% within weeks.
+- Silver price is volatile. Silver nitrate is ~68% silver by weight; the silver market price directly affects the cost. Verify current pricing before ordering — it can shift 20–30% within weeks.
 - Silver nitrate permanently and irreversibly stains skin, clothing, and surfaces black. Nitrile gloves, lab coat, and eye protection mandatory for all handling.
 - Ships UPS Ground only (UN hazmat). No air freight.
 
@@ -127,7 +127,7 @@ Cyanotype (Mike Ware's New Cyanotype) is the process TBS-001 uses; its full proc
 | Sodium Thiosulfate (alternative) | **Alliance Chemical** | [alliancechemical.com/products/sodium-thiosulfate](https://alliancechemical.com/products/sodium-thiosulfate) | 25 lb | 4+ | ~$35 per 25 lb | ~$140 |
 | Unbleached muslin | Fabric Direct | As above | 150-yd roll | 3 | ~$100 | ~$300 |
 
-**The silver nitrate cost at 6.3 kg dominates entirely.** At $260/100g, this is $16,380 in AgNO₃ alone. Salt print is included here for completeness but is not recommended for a 50-print run at this scale. **Van Dyke Brown delivers a comparable aesthetic at roughly one-third the silver consumption.**
+**The silver nitrate cost at 6.3 kg dominates entirely.** At $260/100g, this is $16,380 in silver nitrate alone. Salt print is included here for completeness but is not recommended for a 50-print run at this scale. **Van Dyke Brown delivers a comparable aesthetic at roughly one-third the silver consumption.**
 
 ---
 
@@ -212,11 +212,11 @@ At 1:4 dilution: 5 L concentrate → 25 L working. 30 bottles × 25 L = 750 L wo
 
 ## Comparative Summary Table — 50 Prints
 
-| Process | AmFe / FAC | KFe | AgNO₃ | Amm. dichromate | Gum arabic | Na thiosulfate | Fabric/paper | Chemistry | **Total** |
+| Process | Ferric ammonium oxalate / citrate | Potassium ferricyanide | Silver nitrate | Ammonium dichromate | Gum arabic | Sodium thiosulfate | Fabric/paper | Chemistry | **Total** |
 |---|---|---|---|---|---|---|---|---|---|
-| Cyanotype (Ware, lean) | 11.4 kg AmFe | 3.8 kg | — | — | — | — | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~<!-- BEGIN costing:run-lean-chem -->$900<!-- END costing:run-lean-chem --> | **~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean -->** |
+| Cyanotype (Ware, lean) | 11.4 kg (oxalate) | 3.8 kg | — | — | — | — | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~<!-- BEGIN costing:run-lean-chem -->$900<!-- END costing:run-lean-chem --> | **~<!-- BEGIN costing:run-lean -->$1,200<!-- END costing:run-lean -->** |
 | Gum bichromate | — | — | — | 8.4 kg | 26.3 kg | — | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$1,292 | **~$1,592** |
-| Van Dyke Brown | 5.3 kg FAC | — | 2.1 kg | — | — | 18.65 kg | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$5,890 | **~$6,190** |
+| Van Dyke Brown | 5.3 kg (citrate) | — | 2.1 kg | — | — | 18.65 kg | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$5,890 | **~$6,190** |
 | Salt print | — | — | 6.3 kg | — | — | 37.3 kg | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd muslin | ~$16,472 | **~$16,772** |
 | Ilford RC paper | — | — | — | — | — | — | 18 rolls paper | ~$1,141 (chem) | **~$14,641** |
 | Liquid Light | — | — | — | — | — | — | ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd + emulsion | ~$880 (chem) | **~$13,520** |
@@ -232,13 +232,13 @@ Any US purchase of silver nitrate above certain thresholds requires completion o
 Ammonium dichromate is a UN Class 5.1 oxidizer. Cannot be shipped by air. UPS Ground only within the continental US. Both Photographers' Formulary and Chem-Impex state ground-only shipping at checkout. It is also a Category 1A human carcinogen. Proper storage away from flammables is required; the material is capable of self-sustaining decomposition if ignited.
 
 ### 3. Silver nitrate price volatility
-Silver nitrate is 63–68% silver by weight. The silver spot price (approximately $30–35/troy oz as of early 2026) directly sets the floor for AgNO₃ cost. A 20% increase in silver price increases salt print chemistry cost by approximately $4,430 on a 50-print run. Lock in pricing before committing to this process.
+Silver nitrate is 63–68% silver by weight. The silver spot price (approximately $30–35/troy oz as of early 2026) directly sets the floor for silver nitrate cost. A 20% increase in silver price increases salt print chemistry cost by approximately $4,430 on a 50-print run. Lock in pricing before committing to this process.
 
 ### 4. Liquid Light — contact Rockland before ordering retail
 At the volume required for 50 prints (7,050 oz / ~208 liters), retail ordering is impractical. Rockland Colloid's website (rockaloid.com) is the primary source. Email or call before ordering — they have supplied institutions with bulk quantities before. The per-oz price at volume is lower than the retail 8-oz and 32-oz bottle pricing.
 
-### 5. Cyanotype AmFe — preparation notes
-Ferric ammonium oxalate (AmFe) requires **warm water (50–60°C)** to dissolve fully. Prepare Part A by adding AmFe to warm water and stirring until completely clear — a pale green-yellow solution. Do not use boiling water. Allow to cool before mixing with Part B. AmFe has a shelf life of 6–12 months in a sealed dark bottle at room temperature. If the traditional FAC formula is substituted: use only the **green grade** of ferric ammonium citrate (Fe³⁺, light-sensitive) — the brown grade (Fe²⁺) is not light-sensitive for cyanotype.
+### 5. Cyanotype Ferric Ammonium Oxalate — Preparation Notes
+Ferric ammonium oxalate requires **warm water (50–60°C)** to dissolve fully. Prepare Part A by adding the ferric ammonium oxalate to warm water and stirring until completely clear — a pale green-yellow solution. Do not use boiling water. Allow to cool before mixing with Part B. Ferric ammonium oxalate has a shelf life of 6–12 months in a sealed dark bottle at room temperature. If the traditional ferric ammonium citrate formula is substituted: use only the **green grade** of ferric ammonium citrate (Fe³⁺, light-sensitive) — the brown grade (Fe²⁺) is not light-sensitive for cyanotype.
 
 ### 6. Muslin pre-treatment
 Regardless of process, all muslin must be pre-washed twice to remove commercial sizing. Sizing is a starch/synthetic compound applied by fabric mills that repels water-based sensitizers. If not removed, the sensitizer will bead off the fabric rather than absorbing. Test a small piece before processing the full batch.
@@ -254,7 +254,7 @@ The muslin is cut to fit the **washable tray area** at <!-- BEGIN fact:muslin_cu
 |---|---|---|
 | **Photographers' Formulary** | Full range of darkroom and alternative process chemicals | [stores.photoformulary.com](https://stores.photoformulary.com) |
 | **Bostick & Sullivan** | Cyanotype, platinum/palladium, VDB, salt chemistry | [bostick-sullivan.com](https://www.bostick-sullivan.com) |
-| **Chem-Impex** | Reagent and lab-grade bulk chemicals incl. AgNO₃, dichromate | [chemimpex.com](https://www.chemimpex.com) |
+| **Chem-Impex** | Reagent and lab-grade bulk chemicals incl. silver nitrate, dichromate | [chemimpex.com](https://www.chemimpex.com) |
 | **Lab Alley** | Lab-grade chemicals, tartaric acid, silver nitrate | [laballey.com](https://www.laballey.com) |
 | **Ingredient Depot** | Bulk food/industrial chemicals incl. sodium thiosulfate 25 kg | [ingredientdepot.com](https://ingredientdepot.com) |
 | **Alliance Chemical** | Sodium thiosulfate and industrial chemicals, same-day ship | [alliancechemical.com](https://alliancechemical.com) |

@@ -113,7 +113,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.3.1 — Weigh the potassium ferricyanide into a second jug.
 - [ ] 0.3.2 — Add room-temperature water.
 - [ ] 0.3.3 — Stir until fully dissolved (yellow-orange).
-- [ ] 0.3.4 — Label it **PART B — KFe**.
+- [ ] 0.3.4 — Label it **PART B — POTASSIUM FERRICYANIDE**.
 
 > **Storage:** Part A and Part B keep 6–8 weeks in sealed dark bottles. Mixed together, the working sensitizer lasts 4–6 hours — mix only what the session needs.
 

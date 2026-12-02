@@ -61,7 +61,7 @@ Every number here traces to a peer-reviewed source or a datasheet. The optics ar
 
 ## The Process
 
-Cyanotype on cotton muslin, using **Mike Ware's New Cyanotype formula** (ammonium iron(III) oxalate + potassium ferricyanide). About 30–45 minutes in full sun at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> — 4–8× faster than the old Herschel recipe — then developed in plain cold water. No silver, no darkroom, nothing toxic.
+Cyanotype on cotton muslin, using **Mike Ware's New Cyanotype formula** (ferric ammonium oxalate + potassium ferricyanide). About 30–45 minutes in full sun at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> — 4–8× faster than the old Herschel recipe — then developed in plain cold water. No silver, no darkroom, nothing toxic.
 
 Getting it there is deliberately unremarkable: a commercial hire truck, no CDL, no oversize permits — it's an empty 20-foot container on the Interstate.
 

@@ -297,16 +297,16 @@ Cyanotype is the chosen process: no silver, no DEA registration, no hazmat shipp
 ### 10.1 Chemistry and substrate (50 prints)
 
 > **⚠ Chemistry is a RANGE — pending [Sensitizer Trials](sensitizer-trials.md).** The
-> **Mike Ware New Cyanotype** formula: ammonium iron(III) oxalate (**AmFe**),
-> **3:1 AmFe:ferricyanide ratio**, and **two wet-on-wet coats** over the <!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m² active plane.
-> Per-print AmFe is **<!-- BEGIN costing:pcb-amfe-g-range -->222–668<!-- END costing:pcb-amfe-g-range --> g** by concentration tier (Lean ⅓-Ware / Standard ½-Ware / Rich full-Ware —
-> operating-manual §0.2), so the chemistry cost spans a wide band until a tier is trialled. **Standard
+> **Mike Ware New Cyanotype** formula: ferric ammonium oxalate and potassium ferricyanide,
+> **3:1 ratio by mass**, and **two wet-on-wet coats** over the <!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m² active plane.
+> Per-print ferric ammonium oxalate is **<!-- BEGIN costing:pcb-amfe-g-range -->222–668<!-- END costing:pcb-amfe-g-range --> g** by concentration tier (Lean ⅓-Ware / Standard ½-Ware / Rich full-Ware —
+> operating-manual §0.2), so the chemistry cost spans a wide band until a tier is trialed. **Standard
 > (½-Ware) is the working default.**
 
 <!-- BEGIN costing:chemistry-7-1 -->
 | Item (50 prints) | Lean (⅓-Ware) | **Standard (½-Ware) — default** | Rich (full-Ware) | Source |
 |---|---|---|---|---|
-| Ferric ammonium oxalate (AmFe) | 11.1 kg / ~$710 | **16.7 kg / ~$1,070** | 33.4 kg / ~$2,140 | Artcraft Chemicals (~$64/kg) |
+| Ferric ammonium oxalate | 11.1 kg / ~$710 | **16.7 kg / ~$1,070** | 33.4 kg / ~$2,140 | Artcraft Chemicals (~$64/kg) |
 | Potassium ferricyanide (3:1 ratio) | 3.7 kg / ~$189 | **5.6 kg / ~$286** | 11.1 kg / ~$566 | Artcraft Chemicals ($51/kg) |
 | Unbleached cotton muslin, 60″ — 3 × 150-yd rolls (~349 yd) | ~$300 | **~$300** | ~$300 | Fabric Direct (~$100/roll) |
 | **Cyanotype total — 50 prints** | **~$1,200** | **~$1,660** | **~$3,010** | |
@@ -320,7 +320,7 @@ Cyanotype is the chosen process: no silver, no DEA registration, no hazmat shipp
 
 | Component | Cost per print (Standard) |
 |-----------|---------------|
-| Ferric ammonium oxalate (AmFe, Part A) | ~<!-- BEGIN costing:pcb-pp-amfe -->$21<!-- END costing:pcb-pp-amfe --> |
+| Ferric ammonium oxalate (Part A) | ~<!-- BEGIN costing:pcb-pp-amfe -->$21<!-- END costing:pcb-pp-amfe --> |
 | Potassium ferricyanide (Part B) | ~<!-- BEGIN costing:pcb-pp-ferri -->$6<!-- END costing:pcb-pp-ferri --> |
 | Muslin substrate (~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft = ~9 yd of 60″ + 15% waste) | ~<!-- BEGIN costing:pcb-pp-muslin -->$6<!-- END costing:pcb-pp-muslin --> |
 | Water & consumables (6-mil liner, gloves) | ~<!-- BEGIN costing:pcb-pp-consumables -->$3<!-- END costing:pcb-pp-consumables --> |
@@ -334,14 +334,14 @@ Cyanotype is the chosen process: no silver, no DEA registration, no hazmat shipp
 |---------|----------------|-----------|----------------|
 | **Cyanotype** | **~<!-- BEGIN costing:s73-50run-range -->$1,350–3,150<!-- END costing:s73-50run-range -->** (Std ~<!-- BEGIN costing:s73-50run-std -->$1,800<!-- END costing:s73-50run-std -->)‡ | **~<!-- BEGIN costing:s73-pp-range -->$27–63<!-- END costing:s73-pp-range -->** (Std ~<!-- BEGIN costing:s73-pp-std -->$36<!-- END costing:s73-pp-std -->)‡ | None — easiest |
 | Gum bichromate | ~$5,150 | ~$103 | Hazmat shipping (dichromate) |
-| Van Dyke Brown | ~$11,000 | ~$220 | DEA form; AgNO₃ price volatility |
+| Van Dyke Brown | ~$11,000 | ~$220 | DEA form; silver nitrate price volatility |
 | Ilford RC paper | ~$20,500 | ~$410 | Paper rolls very expensive at this size |
 | Liquid Light on muslin | ~$21,800 | ~$436 | Contact Rockland for bulk pricing |
 | Salt print | ~$26,900 | ~$538 | 3× more silver than Van Dyke — not recommended |
 
 *Silver nitrate is the cost driver for Van Dyke, salt print, and Liquid Light. Cyanotype and gum bichromate are the only processes under $5,000 for a 50-print run.*
 
-*‡ Cyanotype chemistry is a **range** pending [Sensitizer Trials](sensitizer-trials.md) — the per-print AmFe (and the 50-print chemistry cost) spans the concentration tier (Lean → Rich, <!-- BEGIN costing:pcb-tier-x -->3<!-- END costing:pcb-tier-x -->×) times the unmeasured muslin coverage (<!-- BEGIN costing:pcb-cov-range -->100–180<!-- END costing:pcb-cov-range --> ml/m²/coat, <!-- BEGIN costing:pcb-cov-x -->1.8<!-- END costing:pcb-cov-x -->×): up to ~<!-- BEGIN costing:pcb-chem-x -->5.4<!-- END costing:pcb-chem-x -->× end to end. Muslin is ~$300 / ~$6 per print (§10.1). The Standard (½-Ware) tier is the working default.*
+*‡ Cyanotype chemistry is a **range** pending [Sensitizer Trials](sensitizer-trials.md) — the per-print ferric ammonium oxalate (and the 50-print chemistry cost) spans the concentration tier (Lean → Rich, <!-- BEGIN costing:pcb-tier-x -->3<!-- END costing:pcb-tier-x -->×) times the unmeasured muslin coverage (<!-- BEGIN costing:pcb-cov-range -->100–180<!-- END costing:pcb-cov-range --> ml/m²/coat, <!-- BEGIN costing:pcb-cov-x -->1.8<!-- END costing:pcb-cov-x -->×): up to ~<!-- BEGIN costing:pcb-chem-x -->5.4<!-- END costing:pcb-chem-x -->× end to end. Muslin is ~$300 / ~$6 per print (§10.1). The Standard (½-Ware) tier is the working default.*
 
 ---
 

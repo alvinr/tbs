@@ -448,7 +448,7 @@ Every specification traces to a peer-reviewed source or manufacturer datasheet. 
 
 ## The Process
 
-Cyanotype on cotton muslin. The sensitiser (ferric ammonium citrate + potassium ferricyanide) is coated onto fabric, exposed by contact with the image-plane, and developed in plain cold water. No silver, no hazardous chemistry, no darkroom registration required.
+Cyanotype on cotton muslin. The sensitizer (ferric ammonium oxalate + potassium ferricyanide) is coated onto the fabric, exposed in the camera, and developed in plain cold water. No silver, no hazardous chemistry, no darkroom registration required.
 
 The container travels by commercial hire truck. No CDL required for the operator. No oversize permits required for an empty 20ft standard container on Interstate highways.
 

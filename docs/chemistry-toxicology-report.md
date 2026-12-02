@@ -18,7 +18,7 @@ The regulatory classification of the collected wash water is in
 
 | Compound | Where it is used | Form handled |
 |---|---|---|
-| Ammonium iron(III) oxalate | Sensitizer Part A | Powder; warm solution |
+| Ferric ammonium oxalate | Sensitizer Part A | Powder; warm solution |
 | Potassium ferricyanide | Sensitizer Part B | Powder; solution |
 | Ammonium dichromate | **Alternative Process only**: contrast additive; not used in the design | Powder; solution |
 | Ferric ammonium citrate | Fallback for Part A (Herschel formula) | Powder; solution |
@@ -64,7 +64,7 @@ the element in either state ([Wash-Water Classification §4](wash-water-classifi
 Washing removes the unexposed sensitizer until no yellow stain remains (Cyanomicon p229). The wash water
 therefore carries:
 
-- unexposed ammonium iron(III) oxalate and potassium ferricyanide;
+- unexposed ferric ammonium oxalate and potassium ferricyanide;
 - the reaction products: free oxalate, ferrocyanide, and ammonium and potassium ions (pp334, 339–340);
 - suspended Prussian blue, which accumulates in the baths (p229);
 - under the Alternative Process only, chromium(VI) and chromium(III);
@@ -89,7 +89,7 @@ makes them **upper bounds**: some iron and cyanide stays in the image, and some 
 
 | Per print | Lean | Standard (default) | Rich |
 |---|---|---|---|
-| Ammonium iron(III) oxalate | <!-- BEGIN costing:om-amfe-g-lean -->222<!-- END costing:om-amfe-g-lean --> g | <!-- BEGIN costing:om-amfe-g-standard -->334<!-- END costing:om-amfe-g-standard --> g | <!-- BEGIN costing:om-amfe-g-rich -->668<!-- END costing:om-amfe-g-rich --> g |
+| Ferric ammonium oxalate | <!-- BEGIN costing:om-amfe-g-lean -->222<!-- END costing:om-amfe-g-lean --> g | <!-- BEGIN costing:om-amfe-g-standard -->334<!-- END costing:om-amfe-g-standard --> g | <!-- BEGIN costing:om-amfe-g-rich -->668<!-- END costing:om-amfe-g-rich --> g |
 | Potassium ferricyanide | <!-- BEGIN costing:om-ferri-g-lean -->74<!-- END costing:om-ferri-g-lean --> g | <!-- BEGIN costing:om-ferri-g-standard -->112<!-- END costing:om-ferri-g-standard --> g | <!-- BEGIN costing:om-ferri-g-rich -->222<!-- END costing:om-ferri-g-rich --> g |
 | Ammonium nitrogen → in the recovered water | 22 g → 263 mg/L | 33 g → 395 mg/L | 66 g → 790 mg/L |
 | Oxalate → in the recovered water | 137 g → 1.7 g/L | 206 g → 2.5 g/L | 412 g → 5.0 g/L |
@@ -140,7 +140,7 @@ What this means for the system:
   the dosing strength (§9).
 
 **Hydrogen cyanide in the air.** Ware reports a perceptible hydrogen cyanide odor only from exposing
-ferricyanide on its own for hours. He states that cyanotype with ammonium ferric oxalate or citrate releases no
+ferricyanide on its own for hours. He states that cyanotype with ferric ammonium oxalate or citrate releases no
 significant amount during exposure and processing (Cyanomicon pp83, 256). That is an expert judgment without a
 cited measurement. No source measures hydrogen cyanide in the air over a cyanotype wash.
 
@@ -205,7 +205,7 @@ also carry chromium, mostly chromium(III) ([Alternative Process §5](alternative
 | **Potassium ferrocyanide** | Aquatic hazard only (H411/H412) ([PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/9605257)) | Kidney is the target organ; LD50 1,600–3,200 mg/kg (rat) ([EFSA 2018](https://pmc.ncbi.nlm.nih.gov/articles/PMC7009536/)) | ADI 0.03 mg/kg/day as ferrocyanide |
 | **Prussian blue** | Most notifiers: not classified ([PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/2724251)) | Not absorbed orally; constipation (FDA label) | None found |
 | **Hydrogen cyanide** (formed) | Highly toxic gas; asphyxiant | CNS, heart, thyroid, blood | OSHA PEL 10 ppm; NIOSH short-term limit 4.7 ppm; IDLH 50 ppm ([NPG](https://www.cdc.gov/niosh/npg/npgd0333.html)). Free cyanide in drinking water 0.2 mg/L; in fresh water 5.2 µg/L (4-day average) and 22 µg/L (1-hour) (EPA 1984) |
-| **Ammonium iron(III) oxalate** | Warning. H302, H312 ([PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/26580)); H315, H319, H335 ([Wako SDS](https://labchem-wako.fujifilm.com/sds/W01W0109-0082JGHEEN.pdf)) | Oxalate: calcium oxalate in the kidney, hypocalcemia; irritant | As oxalic acid, below |
+| **Ferric ammonium oxalate** | Warning. H302, H312 ([PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/26580)); H315, H319, H335 ([Wako SDS](https://labchem-wako.fujifilm.com/sds/W01W0109-0082JGHEEN.pdf)) | Oxalate: calcium oxalate in the kidney, hypocalcemia; irritant | As oxalic acid, below |
 | **Oxalic acid / oxalate** | Corrosive | Kidney injury; as little as 5 g swallowed has killed ([Dassanayake 2012](https://pmc.ncbi.nlm.nih.gov/articles/PMC3527234/)); chronic skin contact with its solutions has caused finger gangrene ([HSDB](https://pubchem.ncbi.nlm.nih.gov/source/hsdb/1100)) | OSHA PEL 1 mg/m³; NIOSH 1 mg/m³, short-term limit 2 mg/m³ ([NPG](https://www.cdc.gov/niosh/npg/npgd0474.html)) |
 | **Ferric ammonium citrate** | H315, H319 ([PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/118984355)); GRAS ([21 CFR 184.1296](https://www.law.cornell.edu/cfr/text/21/184.1296)) | Low | None |
 | **Citric acid** | H319 ([PubChem](https://pubchem.ncbi.nlm.nih.gov/compound/311)); GRAS ([21 CFR 184.1033](https://www.law.cornell.edu/cfr/text/21/184.1033)) | Eye irritant | None |
@@ -343,7 +343,7 @@ These points have no fetched source and are not relied on above:
 - the particle size of Prussian blue in the wash water;
 - wastewater-plant acceptance limits for iron cyanides;
 - how RCRA classifies the spent cartridges and sludge;
-- an LD50 for ammonium iron(III) oxalate.
+- an LD50 for ferric ammonium oxalate.
 
 ---
 

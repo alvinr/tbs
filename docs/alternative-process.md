@@ -70,7 +70,7 @@ run on either split (§5) ([Water System Report §4](water-system-report.md)).
 in the stored sensitizer. It also tends to raise the contrast "significantly" (*Cyanomicon* p226). The
 contrast step per dose is not mapped for the project's muslin; trial A1 does that (§8).
 
-**Where it goes.** Ware dissolves it in the warm **Part A** (ammonium iron(III) oxalate) solution, before the
+**Where it goes.** Ware dissolves it in the warm **Part A** (ferric ammonium oxalate) solution, before the
 ferricyanide is added
 ([Ware, New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html); *Cyanomicon* p222).
 
@@ -371,7 +371,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] A0.3.1 — Weigh the potassium ferricyanide into a second jug.
 - [ ] A0.3.2 — Add room-temperature water.
 - [ ] A0.3.3 — Stir until fully dissolved (yellow-orange).
-- [ ] A0.3.4 — Label it **PART B — KFe**.
+- [ ] A0.3.4 — Label it **PART B — POTASSIUM FERRICYANIDE**.
 
 > **Storage:** Part A and Part B keep 6–8 weeks in sealed dark bottles. Mixed together, the working sensitizer lasts 4–6 hours — mix only what the session needs.
 

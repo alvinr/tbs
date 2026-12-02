@@ -42,14 +42,14 @@ The **Ware New Cyanotype formula** — identical to the TBS-001 specification. S
 
 | Chemical | Amount needed | Min order size | Notes |
 |----------|--------------|---------------|-------|
-| Ammonium iron(III) oxalate / ferric ammonium oxalate (Part A) | 30 g | 100 g | Covers many more prints (see the minimum-order table) |
+| Ferric ammonium oxalate (Part A) | 30 g | 100 g | Covers many more prints (see the minimum-order table) |
 | Potassium ferricyanide (Part B) | 8 g | 100 g | Covers many more prints (see the minimum-order table) |
 
 ### Suppliers and Pricing
 
 | Chemical | Supplier 1 | Price | Supplier 2 | Price |
 |----------|-----------|-------|-----------|-------|
-| Ammonium iron(III) oxalate (ferric ammonium oxalate), 100 g | Bostick & Sullivan | $18.00 | Photographers' Formulary | $24.50 |
+| Ferric ammonium oxalate, 100 g | Bostick & Sullivan | $18.00 | Photographers' Formulary | $24.50 |
 | Potassium ferricyanide, 100 g | Bostick & Sullivan | $8.50 | Photographers' Formulary | $9.95 |
 
 **Supplier URLs:**
@@ -145,8 +145,8 @@ The chemistry suppliers sell minimum quantities far larger than one camera build
 
 | Chemical | Min order | This build | Remaining | Additional prints |
 |----------|-----------|-----------|---------------|-------------------|
-| AmFe, 100 g | 100 g | 30 g | 70 g | ~45 more |
-| K₃[Fe(CN)₆], 100 g | 100 g | 8 g | 92 g | ~230 more |
+| Ferric ammonium oxalate, 100 g | 100 g | 30 g | 70 g | ~45 more |
+| Potassium ferricyanide, 100 g | 100 g | 8 g | 92 g | ~230 more |
 | Paper (10×14" blocks, ×2) | 40 sheets | 25 sheets | 15 sheets | ~15 more |
 
 The leftover chemistry is enough for extended testing, workshops, or demonstrations.

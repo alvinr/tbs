@@ -110,7 +110,7 @@ def emit_cost_breakdown_7_1() -> str:
     rows = [
         "| Item (50 prints) | Lean (⅓-Ware) | **Standard (½-Ware) — default** | Rich (full-Ware) | Source |",
         "|---|---|---|---|---|",
-        f"| Ferric ammonium oxalate (AmFe) | {TIERS[0].amfe_kg:g} kg / ~{dollars(L['amfe'],10)} "
+        f"| Ferric ammonium oxalate | {TIERS[0].amfe_kg:g} kg / ~{dollars(L['amfe'],10)} "
         f"| **{TIERS[1].amfe_kg:g} kg / ~{dollars(S['amfe'],10)}** | {TIERS[2].amfe_kg:g} kg / ~{dollars(R['amfe'],10)} "
         f"| Artcraft Chemicals (~${PRICE_AMFE_PER_KG:.0f}/kg) |",
         f"| Potassium ferricyanide (3:1 ratio) | {TIERS[0].ferri_kg:g} kg / ~{dollars(L['ferri'])} "

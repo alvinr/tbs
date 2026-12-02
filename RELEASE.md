@@ -41,6 +41,7 @@ is no separate publish step to run afterward.
 
 ### Change log (running)
 
+- **Chemical names made consistent across the reports:** "ammonium iron(III) oxalate", "AmFe", "KFe", "FAC" and "AgNO₃" now read ferric ammonium oxalate, potassium ferricyanide, ferric ammonium citrate and silver nitrate (Water System, Chemistry and Toxicology, Project Summary, Funding Proposal, Ventilation, Cost Breakdown, Process Comparison, Alternative Process, Operating Manual Part B label, TBS-002); the site index blurb named the wrong sensitizer (citrate, not oxalate).
 - **Wash-Water Classification: what/why pass.** The rules now cover all four hazardous-waste characteristics (toxicity, corrosivity, reactivity; ignitability n/a), with a per-characteristic result; the two confirmation tests (bench before the build, totes before the first disposal) are linked to where they are done.
 - **Sensitizer Trials scoped to before construction** (bench trials, and T4 in the TBS-002 camera scaled to TBS-001's f-number); T5 rewritten as a sample-and-ship procedure for an accredited lab. The one-time wash-water confirmation on the real totes is now an Operating Manual §5.4 step before the first disposal.
 - `parts-worklist.csv` is no longer tracked: it is generated from the parts registry by `build_parts_worklist.py` as a temporary sourcing aid (now gitignored).

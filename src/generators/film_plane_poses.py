@@ -38,11 +38,11 @@ POSES = [
 # Distortion renders: (label, name, center depth from the pinhole wall, tilt °, swing °, what it shows)
 RENDERS = [
     ("R0", "Flat — far wall", FP_Y, 0.0, 0.0, "Reference: the plane flat at the far end of its rails"),
-    ("R5", "Flat — mid-rail", MID_DEPTH, 0.0, 0.0, "The plane flat at mid-rail: a wider view of the same scene"),
-    ("R1", "Mild tilt", MID_DEPTH, 11.0, 0.0, "Gentle keystone, top to bottom"),
+    ("R1", "Flat — mid-rail", MID_DEPTH, 0.0, 0.0, "The plane flat at mid-rail: a wider view of the same scene"),
+    ("R2", "Mild tilt", MID_DEPTH, 11.0, 0.0, "Gentle keystone, top to bottom"),
     ("R3", "Max tilt", MID_DEPTH, MAX_TILT_DEG, 0.0, "The design maximum tilt"),
-    ("R2", "Mild swing", MID_DEPTH, 0.0, 6.6, "Gentle keystone, left to right"),
-    ("R4", "Max swing", MID_DEPTH, 0.0, MAX_SWING_DEG, "The design maximum swing"),
+    ("R4", "Mild swing", MID_DEPTH, 0.0, 6.6, "Gentle keystone, left to right"),
+    ("R5", "Max swing", MID_DEPTH, 0.0, MAX_SWING_DEG, "The design maximum swing"),
 ]
 
 

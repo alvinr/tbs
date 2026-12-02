@@ -350,15 +350,15 @@
 
 ![Film Plane Distortion — R0 Flat at the far wall](assets/film-plane-distortion-r0.png)
 
-![Film Plane Distortion — R5 Flat at mid-rail](assets/film-plane-distortion-r5.png)
+![Film Plane Distortion — R1 Flat at mid-rail](assets/film-plane-distortion-r1.png)
 
-![Film Plane Distortion — R1 Mild tilt](assets/film-plane-distortion-r1.png)
+![Film Plane Distortion — R2 Mild tilt](assets/film-plane-distortion-r2.png)
 
 ![Film Plane Distortion — R3 Max tilt](assets/film-plane-distortion-r3.png)
 
-![Film Plane Distortion — R2 Mild swing](assets/film-plane-distortion-r2.png)
+![Film Plane Distortion — R4 Mild swing](assets/film-plane-distortion-r4.png)
 
-![Film Plane Distortion — R4 Max swing](assets/film-plane-distortion-r4.png)
+![Film Plane Distortion — R5 Max swing](assets/film-plane-distortion-r5.png)
 
 ![Film Plane Distortion — Summary Grid](assets/film-plane-distortion-summary.png)
 

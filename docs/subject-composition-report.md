@@ -217,6 +217,23 @@ The pinhole sits on the long wall at the center of the active image, so the fiel
 
 ![Top-down schematic — the camera and subjects at 2, 5, 8 and 12 m](assets/portrait-camera-schematic.png)
 
+### 6.5 Film-Plane Position and Movements
+
+The figures above assume the film flat at the far wall. The film plane can also move, which changes the
+framing:
+
+- **Position: a zoom.** In M = f / u, f is the distance from the pinhole to the film. Racking the plane
+  forward along its rails shortens f, so the same subject lands smaller on the film and the frame takes in a
+  wider view, like a shorter lens. At mid-rail the image is about half the size it is at the far wall
+  ([Film Plane Distortion](distortion-renders.md), renders R0 and R1). The f-number falls with f, so the
+  exposure shortens with the square of the distance (about a quarter at mid-rail); the 2.15mm pinhole is
+  sized for the far wall, so nearer film is softer than §4 gives.
+- **Tilt and swing: perspective.** Tilting the plane (up to ±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->°) or swinging it (up to
+  ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°) puts one edge of the film nearer the pinhole than the other. The near edge compresses the image
+  and the far edge stretches it, giving keystone top to bottom (tilt) or left to right (swing). It can
+  correct converging verticals on a tall subject, or exaggerate them for effect. The projection geometry and
+  renders of each pose are in [Film Plane Distortion](distortion-renders.md).
+
 ---
 
 ## 7. Minimum Subject Distance

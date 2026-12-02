@@ -1,0 +1,116 @@
+;; SPDX-License-Identifier: AGPL-3.0-only
+;; © 2026 Alvin Richards
+;; Alternative Process (dichromate) changes to the Operating Manual procedure.
+;; alt_procedure.py copies each mirrored manual phase into alternative-process.md §7 and applies these.
+;;   == <phase>                    phase0 | phase2 | phase4 | topup | phase5
+;;   >> after: <manual line>       insert the following lines after it
+;;   >> before: <manual line>      insert before it
+;;   >> replace: <manual line>     replace it
+;;   >> delete: <manual line>      drop it
+;; Anchors are exact manual lines; a step's own number is left out ("- [ ] Stir gently ...").
+;; New steps are written "- [ ] text ◆" and are numbered on generation. Lines here are written final:
+;; references in them are not rewritten.
+
+== phase0
+>> before: ### 0.2 Chemistry — Part A (Ferric Ammonium Oxalate)
+#### Stock solution (only when a new batch is needed)
+- [ ] S.1 — Put on gloves, goggles, face shield and chemical-resistant clothing (§6.2). ◆
+- [ ] S.2 — At the ventilated weighing station, weigh 20 g of ammonium dichromate per 100 ml of stock. ◆
+- [ ] S.3 — Dissolve it in distilled water. ◆
+- [ ] S.4 — Make it up to the final volume (20% w/v). ◆
+- [ ] S.5 — Bottle it and label it **AMMONIUM DICHROMATE 20% — CARCINOGEN — OXIDIZER**. ◆
+- [ ] S.6 — Wet-wipe the scale and bench. ◆
+- [ ] S.7 — Seal the wipes and gloves in a bag (§6.6). ◆
+
+>> after: - [ ] Heat the water to 50–60°C (a kettle left 2 minutes after boiling).
+- [ ] Put on gloves, goggles and face shield (§6.2). ◆
+>> after: - [ ] Stir until fully dissolved: clear pale yellow-green, not cloudy (3–5 minutes).
+- [ ] Measure <!-- BEGIN fact:dichromate_stock_ml_lo -->11<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->44<!-- END fact:dichromate_stock_ml_hi --> ml of the 20% dichromate stock per print (the A1 dose). ◆
+- [ ] Add it to the warm Part A jug. ◆
+- [ ] Stir until dissolved. ◆
+>> replace: - [ ] Label it **PART A — FERRIC AMMONIUM OXALATE (WARE)**.
+- [ ] Label it **PART A — FERRIC AMMONIUM OXALATE + DICHROMATE — CARCINOGEN**. ◆
+- [ ] Store it sealed, away from combustibles (§6.5). ◆
+>> replace: - [ ] Part A bottle, sealed and labeled
+- [ ] Part A bottle (with dichromate), sealed and labeled ◆
+>> before: - [ ] Red LED headlamp
+- [ ] Goggles and face shield ◆
+- [ ] Chemical-resistant clothing (Tychem) ◆
+- [ ] Spare nitrile or neoprene gloves ◆
+- [ ] Eyewash bottle ◆
+- [ ] Sealable waste bags ◆
+- [ ] The spray-mist control: air-sampling setup or supplied-air respirator (P.2) ◆
+
+== phase2
+>> replace: - [ ] Put on nitrile gloves, UV-blocking glasses and the apron.
+- [ ] Put on gloves, goggles, face shield and chemical-resistant clothing. ◆
+>> replace: - [ ] Crystals present: pour the mix through a paper filter in the funnel into the roller tray.
+- [ ] Crystals present: pour the mix through a paper filter in the funnel into the roller tray; the used filter goes with the chromium waste (§6.6). ◆
+>> replace: - [ ] Keep the gloves, glasses and apron on through coating.
+- [ ] Keep the gloves, goggles, face shield and chemical-resistant clothing on through coating. ◆
+>> after: - [ ] Set the **tray** and **roller** aside for cleanup (§5.1.5) — never pour leftover sensitizer down a drain.
+- [ ] Wet-wipe any drips on the chemistry prep shelf and walkway. ◆
+- [ ] Seal the wipes in a waste bag. ◆
+
+== phase4
+>> replace: - [ ] Put on gloves (the unwashed print carries sensitizer).
+- [ ] Put on gloves and goggles (the unwashed print carries chromium(VI)). ◆
+>> replace: - [ ] Set **3W-DV-02** to Brown.
+- [ ] Set **3W-DV-02** to **Waste** (pass 1 always drains to IBC-4). ◆
+>> after: - [ ] Open **BV-06**.
+- [ ] Put the spray-mist control in place (P.2). ◆
+>> replace: - [ ] If **3W-DV-02** is on Waste and the drain water now runs clear to pale yellow, set it back to Brown.
+- [ ] Set **3W-DV-02** back to Brown for passes 2 and 3. ◆
+>> replace: | 3W-DV-02 (tray drain) | Brown | **Brown** | Brown | Brown | Brown |
+| 3W-DV-02 (tray drain) | Brown | **Waste** ◆ | Brown | Brown | Brown |
+>> replace: - **Brown (default):** all three passes.
+- **Waste — pass 1:** always ◆
+- **Brown:** passes 2 and 3.
+>> replace: - [ ] Carry the muslin out through the door opening.
+- [ ] Carry the muslin out through the door opening, wearing gloves. ◆
+>> after: - [ ] Hang it to dry, horizontal if possible (poles or a rope line).
+- [ ] Hang it where no one will brush against it. ◆
+- [ ] Once dry, label it as made with dichromate (§6.4). ◆
+
+== topup
+>> replace: - [ ] Book the hauler (§5.4.11).
+- [ ] Book the hazardous-waste transporter (§4.4). ◆
+>> replace: - [ ] Put on nitrile gloves.
+- [ ] Put on nitrile gloves and goggles. ◆
+>> replace: - [ ] File the hauler's paperwork.
+- [ ] Sign the manifest and keep a copy. ◆
+>> replace: - [ ] Resume from [Phase 2](#5-phase-2-loading-the-image-plane).
+- [ ] Resume from Phase 2 (§7.4). ◆
+
+== phase5
+>> after: - [ ] Rinse the **roller trays**, rollers and brushes in the tray right away.
+- [ ] Wet-wipe the roller trays, shelf and spray-bar handle. ◆
+- [ ] Seal the wipes, gloves and any spent liner in a waste bag (§6.6). ◆
+- [ ] Wash hands and face (§6.2). ◆
+>> replace: - [ ] Seal Part A and Part B in their dark bottles (they keep 6–8 weeks).
+- [ ] Seal Part A and Part B in their dark bottles, away from combustibles (§6.5). ◆
+>> after: - [ ] Keep the **tote caps and valves** closed between pump-outs.
+- [ ] Book the licensed hazardous-waste transporter for IBC-4, and for IBC-3 until trial A2 clears it (§4.4). ◆
+- [ ] Keep a tote that has received Alternative Process water on the hazardous route until it is pumped out. ◆
+- [ ] Keep each manifest with the disposal record. ◆
+- [ ] Log the hazardous kilograms each month; they set the generator category (§4.3). ◆
+
+**Before IBC-3 first leaves on the non-hazardous route** (once trial A2 has cleared Brown, after a run of dichromate prints): ◆
+
+- [ ] Draw an IBC-3 sample at X3 as [Operating Manual §5.4.3–5.4.8](operating-manual.md), with **BV-02** and **S-05**. ◆
+- [ ] Ship it for total chromium, as [Sensitizer Trials §4.5.2](sensitizer-trials.md). ◆
+- [ ] Below 5 mg/L: IBC-3 takes the non-hazardous route. At or above it: IBC-3 stays hazardous. ◆
+- [ ] Repeat these three steps if the dose or the wash sequence changes. ◆
+>> delete: **First disposal only — one-time wash-water confirmation** ([Wash-Water Classification](wash-water-classification.md); method in [Sensitizer Trials §4.5](sensitizer-trials.md)):
+>> delete: - [ ] Order the accredited lab's sample kit for the four T5 analyses.
+>> delete: - [ ] Set up the IBC-4 pump-out (TU.12, TU.13, TU.16, TU.17), with a short hose into a waste container in place of the hauler's hose.
+>> delete: - [ ] Switch ON **S-03** and run off about 1 L into the waste container.
+>> delete: - [ ] Fill a clean polyethylene container from the hose.
+>> delete: - [ ] Switch OFF **S-03**.
+>> delete: - [ ] Close, disconnect and re-cap (TU.20 to TU.22).
+>> delete: - [ ] If IBC-3 will be pumped out, repeat at **X3** with **BV-02** and **S-05**.
+>> delete: - [ ] Fill, label, pack and ship the lab's bottles (Sensitizer Trials §4.5.2, steps 4–6).
+>> delete: - [ ] Wait for the lab report to pass (Sensitizer Trials §4.5.3) before the first pump-out.
+>> delete: **Every disposal:**
+>> delete: - [ ] Book a liquid-waste hauler or a wastewater plant that accepts the water.
+>> delete: - [ ] Keep the hauler's paperwork with the disposal record.

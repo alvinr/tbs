@@ -259,6 +259,9 @@ the Alternative Process changes merged in, so it is followed on its own from top
 with the manual's. Phases 1 and 3 are unchanged and are followed from the
 [Operating Manual](operating-manual.md) as written.
 
+The phases are generated from the Operating Manual, so they always match it: only the ◆ changes are
+kept separately. Edit the manual, never these phases directly.
+
 ### 7.1 Before the first Alternative Process print (once)
 
 - [ ] P.1 — Complete trials A1 and A2 (§8).
@@ -271,6 +274,7 @@ with the manual's. Phases 1 and 3 are unchanged and are followed from the
 
 ### 7.2 Phase 0 — Pre-Departure
 
+<!-- BEGIN altproc:phase0 -->
 **Time: ~2 hours. Complete the day before or morning of shoot day at your workshop/home.**
 **Lighting: normal white light throughout this phase.**
 
@@ -334,7 +338,6 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] S.5 — Bottle it and label it **AMMONIUM DICHROMATE 20% — CARCINOGEN — OXIDIZER**. ◆
 - [ ] S.6 — Wet-wipe the scale and bench. ◆
 - [ ] S.7 — Seal the wipes and gloves in a bag (§6.6). ◆
-
 #### A0.2 Chemistry — Part A (Ferric Ammonium Oxalate)
 **Lighting: white light.**
 
@@ -435,6 +438,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] A0.6.5 — Tilt-bed only: confirm the bed tilt stays under ~25° while loading and unloading ([Transportation Options §3](container-transport-options.md)).
 
 **GO/NO-GO checkpoint:** Water system tested and IBCs filled. Part A and Part B prepared and sealed. All equipment packed. Container interior inspected (if accessible).
+<!-- END altproc:phase0 -->
 
 ### 7.3 Phase 1 — Site Setup
 
@@ -442,6 +446,7 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 
 ### 7.4 Phase 2 — Loading the Image Plane
 
+<!-- BEGIN altproc:phase2 -->
 **Time: ~45 minutes. Red safelight only (circuit D) — no white light, no daylight.**
 
 #### A2.1 Water Capacity — GO/NO-GO
@@ -454,6 +459,7 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 - [ ] A2.1.5 — Either below 90 L: **NO-GO**. Top up Blue (ATU.1 onward) before printing.
 
 #### A2.2 Mounting the Muslin
+
 ![Muslin clamp layout — top + 2 sides at 150mm centers (58 clamps); the bottom edge is left unclamped](assets/film-plane-muslin-clamp-layout.png)
 
 - [ ] A2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
@@ -491,8 +497,8 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 - [ ] A2.4.1 — Put on gloves, goggles, face shield and chemical-resistant clothing. ◆
 - [ ] A2.4.2 — Pour equal volumes of Part A and Part B (from the chemistry prep shelf) into the third jug.
 - [ ] A2.4.3 — Stir gently (it turns yellow-green).
-- [ ] A2.4.4 — Check the mix for green crystals (as [Operating Manual §2.4](operating-manual.md)).
-- [ ] A2.4.5 — Crystals present: pour the mix through a paper filter in the funnel into the roller tray; the used filter goes with the chromium waste.
+- [ ] A2.4.4 — Check the mix for green crystals: potassium ferric oxalate, which Ware filters out of his sensitizer ([Ware, *Cyanomicon* pp219–222](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)).
+- [ ] A2.4.5 — Crystals present: pour the mix through a paper filter in the funnel into the roller tray; the used filter goes with the chromium waste (§6.6). ◆
 - [ ] A2.4.6 — No crystals: pour it into the roller tray.
 
 > **Mixed sensitizer:** work quickly; coat straight away.
@@ -517,6 +523,7 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 - [ ] A2.6.3 — Touch a corner with a gloved fingertip: nothing transfers.
 
 > **Do not proceed with a wet coat.**
+<!-- END altproc:phase2 -->
 
 ### 7.5 Phase 3 — Exposure
 
@@ -524,6 +531,7 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 
 ### 7.6 Phase 4 — Development
 
+<!-- BEGIN altproc:phase4 -->
 **Time: ~20 minutes.**
 **Lighting: red safelight on entry; white light (Circuit F) once the first wash begins.**
 
@@ -624,9 +632,11 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.3.20 — Allow 20–60 minutes to dry.
 - [ ] A4.3.21 — Allow ~30 more minutes after touch-dry for the final color.
 - [ ] A4.3.22 — Before the next print, close the panel again: Operating Manual §1.3.14 to §1.3.30.
+<!-- END altproc:phase4 -->
 
 ### 7.7 Extended Deployment — On-Site Water Top-Up (optional)
 
+<!-- BEGIN altproc:topup -->
 **Cargo doors stay closed.**
 
 Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> prints; ~<!-- BEGIN fact:prints_max_fill -->17<!-- END fact:prints_max_fill --> with the totes topped up), then repeat Phases 2–4.
@@ -657,9 +667,11 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] ATU.24 — Resume from Phase 2 (§7.4). ◆
 
 > **Before transport:** return the totes to their transport fill states — Blue drained, Waste within its return-haul limit (A5.5).
+<!-- END altproc:topup -->
 
 ### 7.8 Phase 5 — Cleanup and Close-Down
 
+<!-- BEGIN altproc:phase5 -->
 **Time: ~30 minutes. White light.**
 
 #### A5.1 After Each Print
@@ -689,7 +701,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 #### A5.3 Securing the Container Overnight
 - [ ] A5.3.1 — Bring the exterior equipment in: do A5.5.8 to A5.5.36 (cooler, solar panels and shade canopy in; top stay on).
 - [ ] A5.3.2 — Close and latch the **cargo doors**.
-- [ ] A5.3.3 — Next session: set up again from Operating Manual §5.6.
+- [ ] A5.3.3 — Next session: set up again from A5.6.
 
 #### A5.4 Wash-Water Disposal
 Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a tote to a storm drain, soil or waterway.
@@ -705,7 +717,7 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.4.6 — Draw an IBC-3 sample at X3 as [Operating Manual §5.4.3–5.4.8](operating-manual.md), with **BV-02** and **S-05**. ◆
 - [ ] A5.4.7 — Ship it for total chromium, as [Sensitizer Trials §4.5.2](sensitizer-trials.md). ◆
 - [ ] A5.4.8 — Below 5 mg/L: IBC-3 takes the non-hazardous route. At or above it: IBC-3 stays hazardous. ◆
-- [ ] A5.4.9 — Repeat A5.4.6–A5.4.8 if the dose or the wash sequence changes. ◆
+- [ ] A5.4.9 — Repeat these three steps if the dose or the wash sequence changes. ◆
 
 #### A5.5 Transport Mode Conversion (Packing Up)
 **Time: ~10 minutes. Single-person operation.**
@@ -757,6 +769,10 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.45 — Check **dust caps** are on X1, X3 and X4.
 - [ ] A5.5.46 — Check **BV-02** and **BV-07** are closed.
 - [ ] A5.5.47 — Check **S-05** and **S-03** are OFF.
+
+#### A5.6 Operational Mode Conversion (Setting Up)
+Follow [Operating Manual §1.3](operating-manual.md#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (Operating Manual §1.7.3) and do the dark-adaptation check (Operating Manual §1.4.5).
+<!-- END altproc:phase5 -->
 
 ### 7.9 Maintenance
 

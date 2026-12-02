@@ -41,6 +41,7 @@ is no separate publish step to run afterward.
 
 ### Change log (running)
 
+- **Alternative Process procedure is now generated from the Operating Manual** (`alt_procedure.py` + `alt_process_changes.txt`, the dichromate differences only), so it can no longer drift from the manual; a commit gate blocks a stale procedure or a change anchored to a manual line that was reworded. The generated procedure now also carries A5.6 (setting up) from the manual.
 - **Alternative Process: what/why pass.** Typos fixed; citations linked; the procedure re-synced with the Operating Manual (paper filters, coating PPE); trials scoped to the bench like the Sensitizer Trials, with the one-time IBC-3 chromium sample moved into the disposal procedure (A5.4.6–A5.4.9); lab-method detail cut.
 - **Sensitizer mixing:** the Operating Manual (and Alternative Process) now checks the mixed sensitizer for potassium ferric oxalate crystals and filters them out, as Ware does; paper filters added to the equipment list and registry. The Chemistry and Toxicology mass balance is now generated from the strength tiers.
 - **Chemistry and Toxicology: what/why pass.** Every short-form citation is now hyperlinked (one SDS was cited with no source entry); the pH statements are scoped to the Brown buffer (IBC-4 takes water above it); a broken link to the chromium waste limits is fixed; one arithmetic statement corrected (0.03% of the iron-bound cyanide reaches, not exceeds, the drinking-water limit).

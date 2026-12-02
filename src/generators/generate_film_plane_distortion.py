@@ -43,7 +43,7 @@ PAPER_W   = np.array([0.941, 0.980, 1.000])
 # P_X: world horizontal (mm, +right), P_Y: world vertical (mm, +up)
 # ═══════════════════════════════════════════════════════════════════════════════
 
-def checker_scene(P_X, P_Y, cell_mm=600):
+def checker_scene(P_X, P_Y, D, cell_mm=600):
     """Alternating checker pattern with center cross."""
     cx = (np.floor(P_X / cell_mm) % 2).astype(int)
     cy = (np.floor(P_Y / cell_mm) % 2).astype(int)
@@ -75,11 +75,65 @@ def checker_scene(P_X, P_Y, cell_mm=600):
     return np.clip(img, 0, 1)
 
 
-def landscape_scene(P_X, P_Y):
+# Solid figures standing on the subject plane, ray-traced in 3D. A flat cut-out parallel to the film
+# would project undistorted anywhere in the field; a solid body off-axis is seen from the side and
+# stretches across the field by 1/cos of its off-axis angle.
+PERSON_H     = 1800
+PERSON_FEET  = -1500                  # camera height above the ground
+PERSON_SIDE  = 6000                   # off-axis figure: lateral offset at the subject plane
+PERSON_XS    = (0, PERSON_SIDE)
+_HIP, _SHOULDER = PERSON_FEET + 0.47 * PERSON_H, PERSON_FEET + 0.82 * PERSON_H
+_HEAD_R = 115
+# (dx, a, b, y0, y1): elliptic cylinders, semi-axis a across, b in depth
+_PERSON_CYLS = [
+    (-100, 75, 75, PERSON_FEET, _HIP),
+    ( 100, 75, 75, PERSON_FEET, _HIP),
+    (   0, 180, 110, _HIP, _SHOULDER),
+    (   0, 55, 55, _SHOULDER, PERSON_FEET + PERSON_H - 2 * _HEAD_R + 30),
+    (-240, 50, 50, PERSON_FEET + 0.38 * PERSON_H, _SHOULDER - 30),
+    ( 240, 50, 50, PERSON_FEET + 0.38 * PERSON_H, _SHOULDER - 30),
+]
+
+
+def _draw_people(img, P_X, P_Y, D):
+    """Ray-trace each figure along the ray pinhole → (P_X, P_Y, D); shade by surface facing."""
+    n = np.sqrt(P_X**2 + P_Y**2 + D**2)
+    t_best = np.full(P_X.shape, np.inf)
+    shade = np.zeros(P_X.shape)
+    for x0 in PERSON_XS:
+        for dx, a, b, y0, y1 in _PERSON_CYLS:
+            cx = x0 + dx
+            A = P_X**2 / a**2 + D**2 / b**2
+            B = -2 * (P_X * cx / a**2 + D * D / b**2)
+            C = cx**2 / a**2 + D**2 / b**2 - 1
+            disc = B**2 - 4 * A * C
+            t = (-B - np.sqrt(np.maximum(disc, 0))) / (2 * A)
+            hit = (disc >= 0) & (t * P_Y >= y0) & (t * P_Y <= y1) & (t < t_best)
+            nx, nz = (t * P_X - cx) / a**2, (t * D - D) / b**2
+            cos_i = -(nx * P_X + nz * D) / (np.sqrt(nx**2 + nz**2) * n + 1e-12)
+            t_best = np.where(hit, t, t_best)
+            shade = np.where(hit, cos_i, shade)
+        hy = PERSON_FEET + PERSON_H - _HEAD_R
+        ox, oy, oz = -x0, -hy, -D
+        B = 2 * (P_X * ox + P_Y * oy + D * oz)
+        C = ox**2 + oy**2 + oz**2 - _HEAD_R**2
+        A = P_X**2 + P_Y**2 + D**2
+        disc = B**2 - 4 * A * C
+        t = (-B - np.sqrt(np.maximum(disc, 0))) / (2 * A)
+        hit = (disc >= 0) & (t < t_best)
+        nx, ny, nz = t * P_X - x0, t * P_Y - hy, t * D - D
+        cos_i = -(nx * P_X + ny * P_Y + nz * D) / (_HEAD_R * n)
+        t_best = np.where(hit, t, t_best)
+        shade = np.where(hit, cos_i, shade)
+    body = np.isfinite(t_best)
+    img[body] = PAPER_W * (0.55 + 0.4 * np.clip(shade[body], 0, 1))[:, None]
+
+
+def landscape_scene(P_X, P_Y, D):
     """
     Cityscape + person silhouette scene.
     Sky above horizon (Y>0), ground below (Y<0).
-    Several buildings, a person at center.
+    Several buildings, a solid figure at center and one off to the side.
     """
     img = np.zeros((*P_X.shape, 3), dtype=np.float32)
 
@@ -130,23 +184,6 @@ def landscape_scene(P_X, P_Y):
         top_outl = (P_X >= bx-bw/2) & (P_X <= bx+bw/2) & (np.abs(P_Y - bh) < 60)
         img[top_outl] = CYAN_MID * 0.5
 
-    # Person silhouette at X=0, height 1800mm
-    person_w = 380
-    # Legs
-    leg_mask = (np.abs(P_X) < person_w/2) & (P_Y >= -1500) & (P_Y < 0)
-    img[leg_mask] = PAPER_W * 0.9
-    # Body
-    body_mask = (np.abs(P_X) < person_w*0.65) & (P_Y >= 0) & (P_Y < 1100)
-    img[body_mask] = PAPER_W * 0.9
-    # Head
-    head_r = 280
-    head_mask = ((P_X**2 + (P_Y - 1380)**2) < head_r**2)
-    img[head_mask] = PAPER_W * 0.9
-    # Arms
-    arm_mask = (np.abs(P_X) < person_w*1.5) & (np.abs(P_X) > person_w*0.6) & \
-               (P_Y > 300) & (P_Y < 800)
-    img[arm_mask] = PAPER_W * 0.9
-
     # Ground grid lines
     for gx in np.arange(-15000, 15001, 1500):
         gline = (np.abs(P_X - gx) < 50) & (P_Y < 0)
@@ -158,6 +195,8 @@ def landscape_scene(P_X, P_Y):
         dist = P_X - P_Y * np.tan(ang) if np.cos(ang) != 0 else np.inf
         pline = (np.abs(dist) < 60) & (P_Y < 0)
         img[pline] = PRU_MID * 0.8
+
+    _draw_people(img, P_X, P_Y, D)
 
     return np.clip(img, 0, 1)
 
@@ -201,7 +240,7 @@ def project_onto_tilted_plane(center, tilt_deg, swing_deg, scene_func, D,
         P_X = np.where(valid, -F_X * D / F_Z, 0.0)
         P_Y = np.where(valid, -F_Y * D / F_Z, 0.0)
 
-    img = scene_func(P_X, P_Y)
+    img = scene_func(P_X, P_Y, D)
 
     # Mask invalid regions
     img[~valid] = PRU_INK
@@ -247,7 +286,7 @@ def render_config(label, name, center, tilt, swing, desc, D_scene=8000):
 
     scenes = [
         (checker_scene, "CHECKER GRID  ·  600mm cells  ·  rings @ 1m intervals"),
-        (landscape_scene, "CITYSCAPE SCENE  ·  subject @ center, 1800mm tall"),
+        (landscape_scene, f"CITYSCAPE SCENE  ·  {PERSON_H}mm figures at center and {PERSON_SIDE/1000:g}m off-axis"),
     ]
 
     for ax, (sfunc, scene_name) in zip(axes, scenes):

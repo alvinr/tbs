@@ -53,7 +53,9 @@ plane, so every pose is a flat tilt or swing, or a limited flat combination of t
 ## 3. Renders
 
 Each render traces the film back through the pinhole to two scenes at D = 8 m: a checker grid (600mm
-cells, rings at 1 m intervals) and a cityscape with a 1,800mm figure at the center. Renders are shown as
+cells, rings at 1 m intervals) and a cityscape with two 1,800mm figures, one at the center and one 6 m to
+the side (37° off-axis). The figures are solid bodies, ray-traced in 3D, so they show how a real subject
+changes away from the center. Renders are shown as
 the film records them, inverted. Tilt poses turn about the mid-rail center; the flat poses sit at the far
 end of the rail travel (R0) and at mid-rail (R1).
 
@@ -76,14 +78,18 @@ end of the rail travel (R0) and at mid-rail (R1).
 
 **Reading the renders:**
 
-- **R0, flat at the far wall:** the reference. Verticals stay vertical and the grid is regular.
+- **R0, flat at the far wall:** the reference. Verticals stay vertical and the grid is regular. The
+  side figure is the same height as the center one but about 1.25× wider: a flat film records a solid
+  body off-axis stretched across the field by 1/cos of its angle (cos 37° ≈ 0.8). A flat object facing
+  the camera, such as the grid, is not stretched.
 - **R1, flat at mid-rail:** the plane at about half the distance of R0. The image is undistorted, but
   the same scene lands smaller on the film, so the frame takes in a wider view than R0: the film plane's
   position works like a zoom.
 - **R2 and R3, tilt:** the top of the film comes toward the pinhole, so the top of the image compresses and
-  the bottom stretches. At the maximum tilt the grid's rows converge strongly toward the top.
+  the bottom stretches. At the maximum tilt the grid's rows converge strongly toward the top, and the
+  side figure leans toward the center while the center figure stays upright.
 - **R4 and R5, swing:** the same effect across the width. The near edge compresses and the far edge
-  stretches.
+  stretches, so the side figure, on the near side, is squeezed narrower and shorter than the center figure.
 
 The renders and the pose table come from one set of poses (`src/generators/film_plane_poses.py`),
 derived from the film-plane constants and checked against the rail travel. A commit is blocked if this

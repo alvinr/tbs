@@ -482,7 +482,7 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Ventilation & Cooling](ventilation-report.md) | Fan system, evaporative cooler, light-safe baffle ducts, shade canopy, and operating modes |
 | [Master Shopping List](master-shopping-list.md) | All components consolidated by build area — electrical, water, chemistry, light trap, cooling |
 | [License](licensing.md) | GNU AGPLv3 — © 2026 Alvin Richards |
-| [Light Trap Selection](light-trap-selection.md) | Revolving light trap options, pricing, and custom fabrication specification |
+| [Light Trap Selection](light-trap-selection.md) | Revolving light trap requirements and the commercial-vs-custom comparison |
 | [Engineering Diagrams](engineering-diagrams.md) | All TBS-001 construction drawings — assembly overview, fabrication, subsystems |
 | [Film Plane Distortion](distortion-renders.md) | How tilt and swing change the image: projection geometry and ray-traced renders |
 | [Equipment Layout](equipment-layout-report.md) | Shadow-free end-zone layout — optical clearance proof, IBC Y-stacking, new rail positions |

@@ -41,9 +41,8 @@ read the positions off the drawing.
 The cargo-door end holds the hinged light-trap panel and, in its center, the revolving drum
 that provides the camera's light-tight entry and exit. For transport the panel + drum swing ~<!-- BEGIN fact:panel_swing_deg -->56<!-- END fact:panel_swing_deg -->° inboard about the shared
 film-plane pivot post, clearing the cargo door plane. The panel construction, swing pivot, seals,
-and the emergency-egress assessment are in the
-[Hinged Panel Report](hinged-panel-report.md); the drum light lock is in the
-[Light Trap Selection](light-trap-selection.md).
+the emergency-egress assessment and the drum light lock (§3) are in the
+[Hinged Panel Report](hinged-panel-report.md).
 
 ### 2.2 Pinhole Wall Face — the service wall
 
@@ -93,7 +92,7 @@ exact cone fit at the film-plane edges.
 
 1. [ISO 668:2020](https://www.iso.org/standard/76912.html) — Series 1 freight containers: Classification, dimensions and ratings.
 2. [Schütz Ecobulk MX 1000L](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/) — 1,000L caged composite IBC tote specifications and cage dimensions (~65 kg tare).
-3. [Light Trap Selection Report](light-trap-selection.md) — Revolving drum specification and panel integration.
+3. [Hinged Panel Report §3](hinged-panel-report.md) — revolving drum light lock: specification and panel integration.
 4. [Hinged Panel Report](hinged-panel-report.md) — Stepped panel construction, swing pivot, and emergency-egress assessment.
 5. [Water System Report](water-system-report.md) — tote roles and water balance.
 6. [Walkway System Report](walkway-report.md) — Perimeter walkway dimensions and cantilever bracket design.

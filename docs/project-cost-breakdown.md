@@ -191,9 +191,9 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 
 ## 7. Housed Revolving-Door Light Lock — Custom Fabrication
 
-**Source document:** [Light Trap Selection](light-trap-selection.md)
+**Source document:** [Hinged Panel Report §3](hinged-panel-report.md)
 
-Personnel enter through a **Ø800 fixed housing + single-opening C-shell drum** in the hinged cargo-door panel. It is light-tight by geometry: the housing's two 80° openings sit 180° apart, so the drum opening can never bridge both. The drum turns on two SKF 6215 bearings; housing and drum are HDPE skins (5mm UV-HDPE housing, 1/8" drum). It is custom-built because commercial darkroom doors (~$2,500–$4,500) are not weatherproof, transport-rated, or adaptable to a removable panel.
+Personnel enter through a **Ø800 fixed housing + single-opening C-shell drum** in the hinged cargo-door panel. It is light-tight by geometry: the housing's two 80° openings sit 180° apart, so the drum opening can never bridge both. The drum turns on two SKF 6215 bearings; housing and drum are HDPE skins (5mm UV-HDPE housing, 1/8" drum). It is custom-built because commercial revolving darkroom doors fit a fixed interior wall and are not built for weather, transport or a swinging panel ([Light Trap Selection](light-trap-selection.md)).
 
 <!-- BEGIN costing:lightlock -->
 | Item | Low | Mid | High | Notes |

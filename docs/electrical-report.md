@@ -396,7 +396,7 @@ The system is built for inspection rather than routine intervention: every conne
 2. [Victron Blue Smart IP65 12/15](https://www.victronenergy.com/chargers/blue-smart-ip65-charger) — Shore power backup charger specifications.
 3. [Blue Sea 5026 ST Blade Fuse Block](https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover) — 12-circuit fuse block specifications.
 4. [Battle Born 100Ah LiFePO4](https://battlebornbatteries.com/product/100ah-12v-lifepo4-deep-cycle-battery/) — LiFePO4 battery specifications.
-5. [Light Trap Selection Report](light-trap-selection.md) — Revolving drum specification and commercial options evaluation.
+5. [Hinged Panel Report §3](hinged-panel-report.md) — revolving drum light lock (the drum-interior safelight).
 6. [Hinged Panel Report](hinged-panel-report.md) — Panel construction, pivot, latch, and swing-mechanism specification.
 7. [Water System Report](water-system-report.md) — Pump circuits and water system electrical integration.
 8. [Equipment Layout Report](equipment-layout-report.md) — Component positions and shadow-free zone verification.

@@ -93,7 +93,7 @@ Getting it there is deliberately unremarkable: a commercial hire truck, no CDL, 
 | [Ventilation & Cooling](ventilation-report.md) | Fan system, evaporative cooler, light-safe baffle ducts, shade canopy, and operating modes |
 | [Master Shopping List](master-shopping-list.md) | All components consolidated by build area — electrical, water, chemistry, drum light trap, cooling |
 | [License](licensing.md) | GNU AGPLv3 — © 2026 Alvin Richards |
-| [Light Trap Selection](light-trap-selection.md) | Revolving light trap options, pricing, and custom fabrication specification |
+| [Light Trap Selection](light-trap-selection.md) | Revolving light trap requirements and the commercial-vs-custom comparison |
 | [Engineering Diagrams](engineering-diagrams.md) | All TBS-001 construction drawings — assembly overview, fabrication, subsystems |
 | [All Diagrams](all-diagrams.md) | Complete visual gallery of every engineering diagram on a single page |
 | [Film Plane Distortion](distortion-renders.md) | How tilt and swing change the image: projection geometry and ray-traced renders |

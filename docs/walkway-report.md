@@ -628,8 +628,8 @@ The walkway is a bolted steel structure with GRP grating, so its upkeep is faste
    dimensions, rim height, spray bar slit requirements.
 8. [Hinged Panel Report](hinged-panel-report.md) — Panel swing sweep, transport
    swing, floor gap.
-9. [Light Trap Selection Report](light-trap-selection.md) — Panel and drum
-   dimensions at cargo door end.
+9. [Hinged Panel Report §3](hinged-panel-report.md) — light-lock drum
+   dimensions at the cargo-door end.
 10. [IBC Stacking Report](ibc-stacking-report.md) — IBC stack dimensions and
    floor zone clearance requirements.
 11. [Walkway Routing Sections](walkway-routing-sections.md) — Under-walkway

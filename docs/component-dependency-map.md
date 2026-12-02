@@ -129,7 +129,7 @@ by geometry; 8mm Al top/bottom caps, 75mm stub shafts (×2), 2× SKF 6215-2RS1 s
 running-gap strip brushes (74405T126) in center-channel holders (8813T426) + top/bottom foam end seals on the housing bore, off-the-shelf 12″ round
 pull handle (McMaster 1871A65), housing-to-panel neoprene compression strip. Replaces the failed Ø750 4-fin drum.*
 
-*Reports: [Light Trap Selection](light-trap-selection.md) §4/§5 (housed revolving-door specification, light-path verification); [Hinged Light-Trap Panel](hinged-panel-report.md) §3 (as-integrated light lock: spec, bearings, drum seals).*
+*Reports: [Hinged Light-Trap Panel](hinged-panel-report.md) §3 (light lock: specification, bearings, seals, light path, fabrication blueprints); [Light Trap Selection](light-trap-selection.md) (requirements and the commercial comparison).*
 
 *Diagrams: floor plan (FP), line of sight (LOS), assembly overview (AO), assembly fabrication (AF), hinged panel (HP), lighttrap (LT).*
 

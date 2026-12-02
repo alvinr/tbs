@@ -713,19 +713,19 @@ brown_cr_max_pct_hi:
 lt_drum_od_mm:
   constant: LT_DRUM_OD
   unit: mm
-  owner: light-trap-selection.md
+  owner: hinged-panel-report.md
 
 lt_drum_bore_mm:
   constant: LT_DRUM_BORE
   unit: mm
-  owner: light-trap-selection.md
+  owner: hinged-panel-report.md
 
 lt_passage_mm:
   constant: LT_PASSAGE_W
   unit: mm
-  owner: light-trap-selection.md
+  owner: hinged-panel-report.md
 
 lt_run_gap_mm:
   constant: LT_RUN_GAP
   unit: mm
-  owner: light-trap-selection.md
+  owner: hinged-panel-report.md

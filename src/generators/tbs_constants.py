@@ -476,7 +476,7 @@ DRUM_H_LT  = 2100    # drum CAP-TOP Z (mm) — LOWERED (was 2250) so the top hub
                      # 2342, clearing the 2388 ceiling by 46mm. Interior height
                      # (DRUM_H_LT − PANEL_FLOOR_GAP = 1883 after the 2026-08-29 floor-gap raise to 217)
                      # still clears a 1780mm operator by 103mm (the floor-gap raise buys the drum-cage
-                     # bottom clearance over the fixed floor-leg posts + tray — see light-trap-selection §3.3).
+                     # bottom clearance over the fixed floor-leg posts + tray — see hinged-panel-report §3.1).
 LT_HOUSING_R   = DRUM_R   # 400 — fixed housing radius
 LT_HOUSING_T   = 5        # housing wall (mm) — 3/16" UV-HDPE (US Plastics 46685, ≈5mm; modeled as 5) [rev9 B2: 3mm Al → 3/16" UV-HDPE plastic skin]
 LT_RUN_GAP     = 16       # drum↔housing running gap (mm) — the 0.480in (12.2mm) 8813T426 brush holder + ≥3mm clearance
@@ -515,7 +515,7 @@ LT_HOUSING_RIVET_N = round((LT_HOUSING_ARC / 360) * math.pi * 2 * LT_HOUSING_R /
 # ── Running-gap light-seal WIPER (2026-08-24) — nylon strip brushes on the ROTATING drum.
 # Vertical brush strips on the drum OD, bristles wiping the FIXED housing bore.
 # Spaced ≤100° (the housing material-arc width) so a strip always sits in each 100° arc at
-# every drum rotation → guaranteed gap-light block (light-trap-selection §9 Sheet 7 study).
+# every drum rotation → guaranteed gap-light block (hinged-panel-report §3.7, Light-Trap Sheet 7 study).
 # McMaster 74405T126 tight-seal strip brush — 5/16in (7.94mm) square metal backing, 1in overall,
 # 0.010in BLACK nylon; black bristles absorb stray light, the dense fill blocks it. Each strip
 # slides into a McMaster 8813T426 center-channel aluminum holder: a 1.25in flat flange BONDED

@@ -1036,7 +1036,7 @@ def _inline_blocks() -> dict:
         "hp-panel-low": (_HP, lambda: f"${total(PANEL)[0]:,}"),
         "hp-panel-high": (_HP, lambda: f"${total(PANEL)[2]:,}"),
         # LIGHTLOCK total (= §6) — owned by hinged-panel §8.2; also single-sources the custom-fab
-        # cost restated in light-trap-selection.md §3.3/§4.5/§6 (a key may live in several docs).
+        # cost restated in light-trap-selection.md §3.2/§4 (a key may live in several docs).
         "hp-housing-low": ((_HP, _LTS), lambda: f"${total(LIGHTLOCK)[0]:,}"),
         "hp-housing-high": ((_HP, _LTS), lambda: f"${total(LIGHTLOCK)[2]:,}"),
         "hp-swing-low": (_HP, lambda: f"${_swing_only('low'):,}"),

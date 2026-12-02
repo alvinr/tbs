@@ -14,7 +14,7 @@ He adds it as a preservative, which gives the sensitizer a shelf life of years, 
 contrast. He notes that it "does introduce a toxic substance into the working environment", and that it may
 be left out to satisfy safety rules, at the cost of contrast and shelf life
 ([Ware, *Cyanomicon* pp222, 226](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)). TBS-001 leaves it out.
-The document deacribes how the full formula cna be used, operating changes and safety required.
+This page describes how the full formula can be used: the operating changes and the safety measures it requires.
 
 The dichromate brings chromium(VI) into the process. The hazard basis is in [Chemistry and Toxicology](chemistry-toxicology-report.md):
 
@@ -59,7 +59,7 @@ requires, in full.
 | Cost | Iron reagents only | Plus the dichromate and the items in §9 | §9 |
 
 The hardware is unchanged. 3W-DV-02 already sends any wash straight to IBC-4, ahead of the filters. The totes
-are closed and opaque, with their only outlets at the X3/X4 camlocks. Both totes are 1,000 L and hold a full
+are opaque, vent only through their breathers, and empty only through the X3/X4 camlocks. Both totes are 1,000 L and hold a full
 run on either split (§5) ([Water System Report §4](water-system-report.md)).
 
 ---
@@ -67,12 +67,12 @@ run on either split (§5) ([Water System Report §4](water-system-report.md)).
 ## 3. Chemistry
 
 **What it is for.** Ware adds the dichromate as a strong oxidizer that stops impurities forming Prussian blue
-in the stored sensitizer. It also tends to raise the contrast "significantly" (*Cyanomicon* p226). The
+in the stored sensitizer. It also tends to raise the contrast "significantly" ([*Cyanomicon* p226](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)). The
 contrast step per dose is not mapped for the project's muslin; trial A1 does that (§8).
 
 **Where it goes.** Ware dissolves it in the warm **Part A** (ferric ammonium oxalate) solution, before the
 ferricyanide is added
-([Ware, New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html); *Cyanomicon* p222).
+([Ware, New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html); [*Cyanomicon* p222](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)).
 
 **Dose.** Ware's 0.1 g per 100 ml is 0.1% of the working sensitizer; more is added for more contrast. Over the
 ~<!-- BEGIN fact:sensitizer_l_per_print -->2.2<!-- END fact:sensitizer_l_per_print --> L of working sensitizer per print, 0.1–0.4% is
@@ -80,7 +80,7 @@ ferricyanide is added
 print's Part A.
 
 **Stock solution.** Ware offers a 20% w/v stock as an alternative to weighing the solid each time: 2 g made up
-to 10 ml (New Cyanotype). At that strength the per-print dose is
+to 10 ml ([New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html)). At that strength the per-print dose is
 **<!-- BEGIN fact:dichromate_stock_ml_lo -->11<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->44<!-- END fact:dichromate_stock_ml_hi --> ml of stock** (derived). Making one stock batch
 replaces weighing powder for every print, so the powder is handled once per batch, not per print (§6.1).
 
@@ -90,8 +90,8 @@ the print as chromium(VI) and how much as chromium(III) has not been measured. A
 precipitates into the sludge; any unreduced chromium(VI) stays dissolved
 ([Chemistry and Toxicology](chemistry-toxicology-report.md) §2.1, §3.3). The waste limits count chromium as the element in either state (§4).
 
-**Shelf life.** Ware states that his sensitizer, with dichromate added, lasts five years at least (New
-Cyanotype). The project's diluted Part A has not been tested for that, so the
+**Shelf life.** Ware states that his sensitizer, with dichromate added, lasts five years at least ([New
+Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html)). The project's diluted Part A has not been tested for that, so the
 [Operating Manual](operating-manual.md) storage note (6–8 weeks) still applies.
 
 ---
@@ -218,27 +218,27 @@ chromium. No air measurement of this wash exists. **The Alternative Process is n
 in place:**
 
 - **Objective air data.** Personal breathing-zone sampling during a full dichromate wash
-  (1910.1026(d)(2)(i)), showing the wash stays below 0.5 µg/m³ under all expected conditions
-  (1910.1026(a)(4)). The NIOSH limit, 0.2 µg/m³, is lower still.
+  ([1910.1026(d)(2)(i)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1026)), showing the wash stays below 0.5 µg/m³ under all expected conditions
+  ([1910.1026(a)(4)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1026)). The NIOSH limit, 0.2 µg/m³, is lower still.
 - **Respiratory protection.** Above NIOSH's limit, NIOSH specifies a supplied-air or self-contained
-  respirator for the whole wash (NIOSH NPG).
+  respirator for the whole wash ([NIOSH NPG](https://www.cdc.gov/niosh/npg/npgd0138.html)).
 
 ### 6.4 Fabric and sensitization
 
 - In the NIOSH case, sensitization came through gloves and from handling the finished fabric
-  (HETA 81-171-880). Ware calls a dichromate bath "particularly inadvisable for prints on fabrics, which may
-  come into contact with human skin" (*Cyanomicon* p110).
+  ([HETA 81-171-880](https://www.cdc.gov/niosh/hhe/reports/pdfs/81-171-880.pdf)). Ware calls a dichromate bath "particularly inadvisable for prints on fabrics, which may
+  come into contact with human skin" ([*Cyanomicon* p110](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)).
 - Handle the wet and the dried print with gloves. Label the finished print as made with dichromate, so
   anyone who handles, frames or stitches it knows.
 - NIOSH recommended washing treated fabrics in hot water and cleaning surfaces with hot soapy water. A board
-  that tested positive was clean after 5 minutes under hot tap water (HETA 81-171-880). What a hot wash does to
+  that tested positive was clean after 5 minutes under hot tap water ([HETA 81-171-880](https://www.cdc.gov/niosh/hhe/reports/pdfs/81-171-880.pdf)). What a hot wash does to
   the cyanotype image has not been tested.
 
 ### 6.5 Oxidizer storage
 
 - Keep the dry dichromate, the stock and the Part A bottle sealed, labeled, and away from wood, paper, fabric
   and other combustibles ([Chemistry and Toxicology](chemistry-toxicology-report.md) §4.1).
-- Keep the ABC extinguisher in place (Operating Manual §0.4).
+- Keep the ABC extinguisher in place ([Operating Manual §0.4](operating-manual.md)).
 
 ### 6.6 Waste materials and clean-up
 
@@ -382,7 +382,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] A0.4.1 — Part A bottle (with dichromate), sealed and labeled ◆
 - [ ] A0.4.2 — Part B bottle, sealed and labeled
 - [ ] A0.4.3 — 3 × 2-liter graduated mixing jugs
-- [ ] A0.4.4 — Funnel and stirring rod
+- [ ] A0.4.4 — Funnel, stirring rod and paper filters
 - [ ] A0.4.5 — Digital scale (1 g resolution)
 - [ ] A0.4.6 — 18" foam rollers + 2 roller trays (one set per coat)
 - [ ] A0.4.7 — 4" foam brushes (edges)
@@ -500,7 +500,7 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 #### A2.5 Applying the Sensitizer
 **Aim to finish within 20 minutes.**
 
-- [ ] A2.5.1 — Keep the gloves, glasses and apron on through coating.
+- [ ] A2.5.1 — Keep the gloves, goggles, face shield and chemical-resistant clothing on through coating. ◆
 - [ ] A2.5.2 — Load the **foam roller**.
 - [ ] A2.5.3 — Roll the excess off on scrap card — evenly loaded, not dripping.
 - [ ] A2.5.4 — **First coat:** roll horizontally, left to right, top to bottom, 50% overlap.
@@ -700,6 +700,13 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.4.4 — Keep each manifest with the disposal record. ◆
 - [ ] A5.4.5 — Log the hazardous kilograms each month; they set the generator category (§4.3). ◆
 
+**Before IBC-3 first leaves on the non-hazardous route** (once trial A2 has cleared Brown, after a run of dichromate prints): ◆
+
+- [ ] A5.4.6 — Draw an IBC-3 sample at X3 as [Operating Manual §5.4.3–5.4.8](operating-manual.md), with **BV-02** and **S-05**. ◆
+- [ ] A5.4.7 — Ship it for total chromium, as [Sensitizer Trials §4.5.2](sensitizer-trials.md). ◆
+- [ ] A5.4.8 — Below 5 mg/L: IBC-3 takes the non-hazardous route. At or above it: IBC-3 stays hazardous. ◆
+- [ ] A5.4.9 — Repeat A5.4.6–A5.4.8 if the dose or the wash sequence changes. ◆
+
 #### A5.5 Transport Mode Conversion (Packing Up)
 **Time: ~10 minutes. Single-person operation.**
 
@@ -779,35 +786,33 @@ precaution: no source measures what the spent media release.
 
 These run alongside the [Sensitizer Trials](sensitizer-trials.md), at the same bench scale: one wash floods
 ~<!-- BEGIN fact:wash_l_per_m2 -->6.2<!-- END fact:wash_l_per_m2 --> L per m² of image area, so 1 m² pieces washed in three baths of that volume give the
-full-scale concentrations. Follow the T5 bench procedure there, with the dichromate dose recorded.
+full-scale concentrations. Follow the T5 bench procedure and sample shipping there
+([Sensitizer Trials §4.5.1–4.5.2](sensitizer-trials.md)), with the dichromate dose recorded. The one-time
+check on the real IBC-3 is an operating step (A5.4.6–A5.4.9).
 
-### A1 — Contrast level
+### 8.1 A1 — Contrast Level
 
 **Goal:** map the contrast the dichromate gives on the production muslin.
 - Vary the dichromate **0.1% / 0.2% / 0.4%** of the working volume on otherwise identical coats, at the T2 tier.
 - Expose and develop a step tablet and read it as in [Sensitizer Trials §3](sensitizer-trials.md).
 - **Output:** the contrast step per dose, and the dose used in production.
 
-### A2 — Chromium split between washes
+### 8.2 A2 — Chromium Split Between Washes
 
 **Goal:** find how much chromium washes 2 and 3 carry, which decides whether Brown can leave the hazardous
 route, and check the classification's assumption that all the dichromate washes out.
 - **Sample:** one 1 m² piece coated at the **highest dose in use** (from A1). Bath 1 goes to IBC-4 in operation,
   so it is analyzed on its own. Baths 2 and 3 are analyzed **separately and as a proportional mix**, since that
   mix is what reaches Brown.
-- **Analyses:** total chromium on the filtered water (federal D007 and California STLC, both 5 mg/L), plus
-  chromium(VI). Filtering through a 0.6–0.8 µm glass-fiber filter is how a liquid waste with less than 0.5%
-  solids is tested ([EPA Method 1311 §2.1](https://www.epa.gov/sites/default/files/2015-12/documents/1311.pdf)).
-  A chromium(VI) wipe or bulk sample of the washed, dried piece shows what the finished print carries, as in
-  HETA 81-171-880.
+- **Request:** total chromium on the filtered water (federal D007 and California STLC, both 5 mg/L), and
+  chromium(VI). Add a chromium(VI) wipe or bulk sample of the washed, dried piece, which shows what the finished
+  print carries, as in [HETA 81-171-880](https://www.cdc.gov/niosh/hhe/reports/pdfs/81-171-880.pdf).
 - **Pass (Brown non-hazardous):** the bath 2+3 mix is **below 5 mg/L with margin** (target ≤ 2.5 mg/L). In
   full-scale terms, washes 2–3 may carry at most ~<!-- BEGIN fact:brown_cr_max_g -->0.47<!-- END fact:brown_cr_max_g --> g of chromium per print (5 mg/L over the
   ~<!-- BEGIN fact:brown_in_l_per_print -->93<!-- END fact:brown_in_l_per_print --> L they send to Brown). That is <!-- BEGIN fact:brown_cr_max_pct_lo -->52<!-- END fact:brown_cr_max_pct_lo -->% of the chromium at a
   0.1% dose, but only <!-- BEGIN fact:brown_cr_max_pct_hi -->13<!-- END fact:brown_cr_max_pct_hi -->% at 0.4%.
 - **Mass balance:** the chromium in baths 1–3 together, compared with the dichromate applied, gives the
   washout fraction. The D007 classification holds as long as more than <!-- BEGIN fact:cr_washout_breakeven_pct -->45<!-- END fact:cr_washout_breakeven_pct -->% washes out.
-- **Confirmation:** after a run of dichromate prints, sample IBC-3 once for total chromium. Re-test if the dose
-  or the wash sequence changes.
 - **Output:** the Brown route under the Alternative Process, and the measured washout fraction.
 
 **Sample handling** follows [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/text/40/136.3), at a
@@ -816,7 +821,7 @@ California [ELAP](https://www.waterboards.ca.gov/drinking_water/certlic/labs/)-a
 | Analysis | Container | Preservation | Max hold |
 |----------|-----------|--------------|----------|
 | Total chromium | Plastic or glass | Nitric acid to pH < 2 (may be added at the lab, ≥ 24 h before analysis) | 6 months |
-| Chromium(VI) | Plastic or glass | Cool ≤ 6 °C; ammonium sulfate buffer to pH 9.3–9.7 (EPA 218.6) | 28 days |
+| Chromium(VI) | Plastic or glass | Cool ≤ 6 °C; ammonium sulfate buffer to pH 9.3–9.7 | 28 days |
 
 ---
 
@@ -838,18 +843,17 @@ None of these is in the project budget. The design's
 
 ## 10. Source References
 
-- [Mike Ware — The New Cyanotype Process](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html) — dichromate dose, Part A addition, 20% stock, shelf life
-- [Mike Ware — *Cyanomicon* (2020)](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf) — dichromate as preservative and contrast agent (pp222, 226); fabric warning (p110)
-- [Chemistry and Toxicology](chemistry-toxicology-report.md) — the hazard basis: chromium chemistry, toxicology, exposure limits and task controls
-- [NIOSH HETA 81-171-880 — Cyanotype printing in an artist's workshop](https://www.cdc.gov/niosh/hhe/reports/pdfs/81-171-880.pdf) — the fabric-cyanotype sensitization case
-- [OSHA — 29 CFR 1910.1026, Chromium (VI)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1026) — objective-data exemption, monitoring, hygiene
-- [NIOSH Pocket Guide — Chromic acid and chromates](https://www.cdc.gov/niosh/npg/npgd0138.html) — REL 0.2 µg/m³, respirators, eyewash
-- [NJDOH — Ammonium dichromate fact sheet](https://nj.gov/health/eoh/rtkweb/documents/fs/0097.pdf) — protective clothing, spills
-- [EPA — 40 CFR 261.24, Toxicity Characteristic](https://www.law.cornell.edu/cfr/text/40/261.24) — chromium (D007) 5.0 mg/L; a waste with under 0.5% solids is its own extract
-- [California — 22 CCR 66261.24, Characteristic of Toxicity](https://www.law.cornell.edu/regulations/california/22-CCR-66261.24) — STLC/TTLC for chromium(VI) and total chromium
-- [EPA — 40 CFR 262.13, Generator category determination](https://www.law.cornell.edu/cfr/text/40/262.13) — monthly counting basis and exclusions
-- [EPA — Categories of Hazardous Waste Generators](https://www.epa.gov/hwgenerators/categories-hazardous-waste-generators) — VSQG / SQG / LQG monthly thresholds
-- [EPA — 40 CFR 262.232, Episodic generation](https://www.law.cornell.edu/cfr/text/40/262.232) — one planned event per year, 60 days to ship
-- [EPA SW-846 Method 1311 (TCLP)](https://www.epa.gov/sites/default/files/2015-12/documents/1311.pdf) — §2.1: filtering a liquid waste under 0.5% solids
-- [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/text/40/136.3) — containers, preservation and holding times for chromium
-- [California ELAP](https://www.waterboards.ca.gov/drinking_water/certlic/labs/) — environmental laboratory accreditation
+1. [Mike Ware — The New Cyanotype Process](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html) — dichromate dose, Part A addition, 20% stock, shelf life
+2. [Mike Ware — *Cyanomicon* (2020)](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf) — dichromate as preservative and contrast agent (pp222, 226); fabric warning (p110)
+3. [Chemistry and Toxicology](chemistry-toxicology-report.md) — the hazard basis: chromium chemistry, toxicology, exposure limits and task controls
+4. [NIOSH HETA 81-171-880 — Cyanotype printing in an artist's workshop](https://www.cdc.gov/niosh/hhe/reports/pdfs/81-171-880.pdf) — the fabric-cyanotype sensitization case
+5. [OSHA — 29 CFR 1910.1026, Chromium (VI)](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.1026) — objective-data exemption, monitoring, hygiene
+6. [NIOSH Pocket Guide — Chromic acid and chromates](https://www.cdc.gov/niosh/npg/npgd0138.html) — REL 0.2 µg/m³, respirators, eyewash
+7. [NJDOH — Ammonium dichromate fact sheet](https://nj.gov/health/eoh/rtkweb/documents/fs/0097.pdf) — protective clothing, spills
+8. [EPA — 40 CFR 261.24, Toxicity Characteristic](https://www.law.cornell.edu/cfr/text/40/261.24) — chromium (D007) 5.0 mg/L; a waste with under 0.5% solids is its own extract
+9. [California — 22 CCR 66261.24, Characteristic of Toxicity](https://www.law.cornell.edu/regulations/california/22-CCR-66261.24) — STLC/TTLC for chromium(VI) and total chromium
+10. [EPA — 40 CFR 262.13, Generator category determination](https://www.law.cornell.edu/cfr/text/40/262.13) — monthly counting basis and exclusions
+11. [EPA — Categories of Hazardous Waste Generators](https://www.epa.gov/hwgenerators/categories-hazardous-waste-generators) — VSQG / SQG / LQG monthly thresholds
+12. [EPA — 40 CFR 262.232, Episodic generation](https://www.law.cornell.edu/cfr/text/40/262.232) — one planned event per year, 60 days to ship
+13. [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/text/40/136.3) — containers, preservation and holding times for chromium
+14. [California ELAP](https://www.waterboards.ca.gov/drinking_water/certlic/labs/) — environmental laboratory accreditation

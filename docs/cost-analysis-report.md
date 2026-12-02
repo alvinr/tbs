@@ -64,52 +64,41 @@ single biggest line** (<!-- BEGIN costing:tray-low -->$1,473<!-- END costing:tra
 
 ## 4. Savings Opportunities
 
-Ranked by dollar potential and ease. Status is updated as levers are actioned.
+Ranked by dollar potential and ease.
 
 | # | Lever | System | Saves | Ease / risk | Status |
 |---|---|---|--:|---|---|
 | 1 | **Container grade CW → WWT** (wind-water-tight used vs cargo-worthy — fine for a stationary darkroom) | Container | ~<!-- BEGIN costing:ca-lever-container -->$1,350<!-- END costing:ca-lever-container --> | Easy, low risk | Available |
-| 2 | **Processing tray: 304 SS → poly** (poly needs a support frame over the 4.5 m span + poly-weld fab) | Water | ~<!-- BEGIN costing:ca-lever-tray-low -->$600<!-- END costing:ca-lever-tray-low -->–<!-- BEGIN costing:ca-lever-tray-high -->$1,000<!-- END costing:ca-lever-tray-high --> | Medium | **Decided 2026-07-05 — keep 304 SS** (self-supporting + durable; not revisiting) |
-| 3 | **Battery — already 1×100 Ah** (the lean config; [Water System Report](water-system-report.md): 1×100 Ah ≈ 25+ prints/charge). A 2nd pack is a +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> optional **upgrade**, not a saving. | Power | +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> (add) | — | **Not a saving** — 100 Ah is the standard |
-| 4 | **Solar 3 → 2 panels** (if the power budget allows) | Power | ~<!-- BEGIN costing:ca-lever-solar -->$133<!-- END costing:ca-lever-solar --> | Easy | Available — computed (drop 1× 200W panel) |
-| 5 | **Valves / fittings value-engineering** | Water | ~<!-- BEGIN costing:ca-lever-valves-low -->$100<!-- END costing:ca-lever-valves-low -->–<!-- BEGIN costing:ca-lever-valves-high -->$200<!-- END costing:ca-lever-valves-high --> | Medium | Available |
+| 2 | **Solar 3 → 2 panels** (if the power budget allows) | Power | ~<!-- BEGIN costing:ca-lever-solar -->$133<!-- END costing:ca-lever-solar --> | Easy | Available |
+| 3 | **Valves / fittings value-engineering** | Water | ~<!-- BEGIN costing:ca-lever-valves-low -->$100<!-- END costing:ca-lever-valves-low -->–<!-- BEGIN costing:ca-lever-valves-high -->$200<!-- END costing:ca-lever-valves-high --> | Medium | Available |
+| 4 | **Processing tray: 304 SS → poly** | Water | ~<!-- BEGIN costing:ca-lever-tray-low -->$600<!-- END costing:ca-lever-tray-low -->–<!-- BEGIN costing:ca-lever-tray-high -->$1,000<!-- END costing:ca-lever-tray-high --> | Medium | **Not taken** — 304 SS is kept (§5) |
 
-After the material decisions, the only still-**available** build-savings levers are **1 (container grade) + 4 (solar)** — together **~<!-- BEGIN costing:ca-savings-low -->$1,500<!-- END costing:ca-savings-low -->** off the <!-- BEGIN costing:ca-capital -->$30,639<!-- END costing:ca-capital --> capital build (**~<!-- BEGIN costing:ca-savings-pct-low -->5<!-- END costing:ca-savings-pct-low -->%**), plus ~$100–200 of valve value-engineering (#5). Everything else is settled: lever 2 **kept 304 SS** (decision), lever 3 **already 1×100 Ah**.
+Levers 1 and 2 together save **~<!-- BEGIN costing:ca-savings-low -->$1,500<!-- END costing:ca-savings-low -->** off the <!-- BEGIN costing:ca-capital -->$30,639<!-- END costing:ca-capital --> capital build (**~<!-- BEGIN costing:ca-savings-pct-low -->5<!-- END costing:ca-savings-pct-low -->%**), plus ~<!-- BEGIN costing:ca-lever-valves-low -->$100<!-- END costing:ca-lever-valves-low -->–<!-- BEGIN costing:ca-lever-valves-high -->$200<!-- END costing:ca-lever-valves-high --> from lever 3.
+The battery is not a lever: the standard is already one 100 Ah pack, which suffices because a deployment
+is limited by clean water, not power ([Electrical Report §3](electrical-report.md)); a second pack is a +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> upgrade.
 
-> **Derivation note.** Lever 1 (container grade), lever 5 (solar), and the roll-up total +
-> percentage are computed in `costing.py` — container is a true CW − WWT subtraction off the
-> scenario layer, solar is a real 1-panel subtraction (drop 1× `solar-panel-200w`), and the roll-up
-> is the summed **still-available** levers over the capital build, so all cascade on any cost change.
-> Modeling each option against the as-built BOM shows lever 3 (battery)
-> is moot — the standard is already 1×100 Ah, and its 2nd pack is a +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> **upgrade**, not a saving — so
-> it is not in the roll-up. Lever 2 (tray) is **decided** too — 304 SS kept (over the 4.5 m span a
-> poly tray needs a support frame that erodes the saving, plus poly-weld fab) — so it is also outside the
-> roll-up. The decided levers keep their saving as a declared estimate band by design: each describes a
-> path not taken, so pricing a full alternative would single-source a figure for an option that won't be
-> built. The roll-up and both still-available levers derive; nothing here is pending.
+The container, solar and roll-up figures are computed in `costing.py` from the cost model, so they
+follow any price change. The tray saving is an estimate band for an option that will not be built.
 
 ---
 
 ## 5. The Cost–Weight Tension
 
-Cost and weight do not always move together — some weight savings *cost* money, and vice
-versa. Worth keeping in view when prioritizing:
+Cost and weight do not always move together:
 
-- The **GRP walkway grating** (corrosion immunity in the chemistry zone) *added* ~$720–890 to
-  save 62 kg. **Decided 2026-07-05 — keep molded GRP:** the 62 kg weight saving + corrosion
-  immunity are worth the premium; the ~$800 galvanized-steel alternative is **not** being taken.
-- The **processing tray** (lever #2): SS → poly would cut *both* cost and weight, but **decided
-  2026-07-05 to keep 304 SS** — over the 4.5 m span a poly tray needs a support frame (eroding the
-  saving) plus poly-weld fabrication; 304 SS is self-supporting and durable.
+- **Walkway grating.** Molded GRP costs more than galvanized steel but is lighter and immune to
+  corrosion in the chemistry zone; the GRP is kept ([Walkway Report](walkway-report.md)).
+- **Processing tray.** Poly would cut both cost and weight, but over the 4.5 m span it needs a support
+  frame that erodes the saving, plus poly-weld fabrication. 304 SS is self-supporting and durable, so it
+  is kept.
 
 ---
 
 ## 6. What Is Effectively Fixed
 
-- **Container shell** — already the cheapest large steel box; only the *grade* is a lever
-  (#1).
-- **Light lock** — already the cheap custom option (<!-- BEGIN costing:ca-lightlock-mid -->$3,803<!-- END costing:ca-lightlock-mid --> mid vs $2,500–4,500 for a
-  commercial darkroom door).
+- **Container shell** — already the cheapest large steel box; only the *grade* is a lever (#1).
+- **Light lock** — the custom build is the only option that fits the swinging panel
+  ([Light Trap Selection](light-trap-selection.md)); <!-- BEGIN costing:ca-lightlock-mid -->$3,803<!-- END costing:ca-lightlock-mid --> mid.
 - **Swing pivot, ventilation, optics** — small absolute spend; diminishing returns.
 - **IBC frame, pumps, filters** — load-bearing or commodity; little to cut safely.
 
@@ -120,5 +109,7 @@ versa. Worth keeping in view when prioritizing:
 1. [Cost Breakdown](project-cost-breakdown.md) — itemized build cost, three scenarios, all sources cited (the figures this report summarizes).
 2. [Weight Distribution Report](weight-distribution-report.md) — the companion mass study; the tray is the shared top lever.
 3. [Film Plane Mechanism Report](film-plane-mechanism-report.md) — the manual tilt/swing film-plane mechanism (§3 system ranking).
-4. [Water System Report](water-system-report.md) — processing tray (304 SS) and battery/pump sizing (levers #2, #3).
-5. [Electrical Report](electrical-report.md) — power-system sizing (levers #3, #4).
+6. [Walkway Report](walkway-report.md) — the molded GRP grating (§5).
+7. [Light Trap Selection](light-trap-selection.md) — the light-lock options (§6).
+4. [Water System Report](water-system-report.md) — processing tray (304 SS) (§4, §5).
+5. [Electrical Report](electrical-report.md) — power-system sizing (the battery note and lever 2).

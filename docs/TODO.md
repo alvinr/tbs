@@ -199,7 +199,6 @@ Deferred until after the editorial review: it reworks the water system and plumb
 
 ## 🧲 Muslin mounting — magnets (2026-11-21) — DESIGNED 2026-12-02
 - [x] Design: receptive strip (McMaster 1086N12, rubber + iron oxide, cut to 2in) bonded to the ACM under all four muslin edges; 82 (+8 spare) threaded encased ceramic magnets (McMaster 5819K127, 42mm, powder-coated steel case, M6 stud, 21 lbf) at 150mm, each with a plastic knob. Clamps + HDPE filler removed. Report, Operating Manual, Sheet 6 + layout + Sheet 7, parts, costing, weight updated. Print border (~40mm, magnet marks) accepted 2026-12-02.
-- [ ] **Pull test before ordering the 90 magnets** (film-clamp-mechanism-report §3.3): buy 1 ft of 1086N12 + 3× 5819K127; bond a 2in strip to an ACM offcut; one layer of muslin over it; pull each magnet straight off with a spring scale, dry and with the muslin wetted. Pass = every reading ≥7 N (1.6 lbf). Wide margin → also test the 32mm 5819K118 (9 lbf, $4.06, smaller border); fail → stronger magnet or a steel receiver strip.
 - [x] **Knob:** McMaster 65035K26 two-arm knob, M6 × 1 blind thread 12mm deep, $1.80 (2026-12-02).
 
 ## 🚰 End-wall ports
@@ -651,9 +650,14 @@ walkway, hinged panel, light lock, electrical, optics, …)._
   **Near-fab re-price:** `build_parts_worklist.py --all` regenerates the full ~113-row price-verify sweep;
   fill at the owner's own cadence from logged-in supplier sessions.
 
-## Material validation — soak tests (deferred)
-Physical coupon soaks in the actual potassium-ferricyanide / citric-acid wash, deferred until the
-bath is available. Both are cheap; nothing downstream is finalized until they pass.
+## Physical validation tests (deferred — after parts are ordered / on hand)
+Cheap physical checks run once the materials, parts or bath are in hand. Nothing downstream is
+finalized until they pass.
+- [ ] **Muslin magnet pull test** (film-clamp-mechanism-report §3.3) — with the first McMaster 5819K127
+  magnets and a length of 1086N12 receptive sheet: bond a 2in strip to an ACM offcut, lay one layer of
+  muslin over it, pull each magnet straight off with a spring scale, dry and with the muslin wetted.
+  Pass = every reading ≥7 N (1.6 lbf). Wide margin → also test the 32mm 5819K118 (9 lbf, smaller border);
+  fail → stronger magnet or a steel receiver strip. The magnet choice is provisional until this passes.
 - [ ] **UHMW pad coupon soak** — confirm virgin UHMW-PE survives the wash. It is the one
   medium-confidence item in the Option-B film-plane slide (UHMW pads on 316 flat-bar ways):
   compatibility charts list citric acid explicitly, but potassium ferricyanide is only *inferred*
@@ -661,4 +665,4 @@ bath is available. Both are cheap; nothing downstream is finalized until they pa
   discoloration, and mass change. Fallback if it fails: acetal copolymer (POM-C) pads.
 - [ ] **Muslin soak test** — validate the muslin (cyanotype substrate) in the wash: dimensional
   stability when wet, adhesion to the ACM backing sheet, and whether it holds under the perimeter
-  cam clamps. (Paired with the UHMW test — same bath, same session.)
+  magnets. (Paired with the UHMW test — same bath, same session.)

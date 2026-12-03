@@ -74,9 +74,10 @@ plane is upright:
 The side and bottom magnets add to this, and at the 40° tilt the load is shared across all four edges.
 The magnets' 21 lbf rating is on bare iron in direct contact; on a thin iron-oxide sheet, through a layer
 of muslin, the pull is a fraction of it, which is why the 42mm size is chosen over the 32mm (9 lbf).
-The required pull is confirmed by test before the full set is bought.
+The required pull is confirmed by test; until it passes, the magnet choice is provisional.
 
-> **⚠ Pull test — before ordering the 90 magnets.** Buy 1 ft of receptive sheet and three magnets.
+> **⚠ Pull test — at the physical-validation stage**, once the first magnets and receptive sheet are
+> on hand.
 > 1. Bond a 2in strip to an ACM offcut, as on the film plane.
 > 2. Lay one layer of muslin over it and set a magnet on top.
 > 3. Pull each magnet straight off with a spring scale (with a hook on the knob or stud), dry and then

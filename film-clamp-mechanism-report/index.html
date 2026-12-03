@@ -27,7 +27,7 @@
     
     
       
-        <title>Film Clamp Mechanism - The Big Shoebox — Research & Build</title>
+        <title>Muslin Magnetic Mount - The Big Shoebox — Research & Build</title>
       
     
     
@@ -88,7 +88,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#muslin-clamp-system-mechanism-design" class="md-skip">
+        <a href="#muslin-magnetic-mount-mechanism-design" class="md-skip">
           Skip to content
         </a>
       
@@ -125,7 +125,7 @@
         <div class="md-header__topic" data-md-component="header-topic">
           <span class="md-ellipsis">
             
-              Film Clamp Mechanism
+              Muslin Magnetic Mount
             
           </span>
         </div>
@@ -1133,7 +1133,7 @@
   <span class="md-ellipsis">
     
   
-    Film Clamp Mechanism
+    Muslin Magnetic Mount
   
 
     
@@ -1151,7 +1151,7 @@
   <span class="md-ellipsis">
     
   
-    Film Clamp Mechanism
+    Muslin Magnetic Mount
   
 
     
@@ -1188,10 +1188,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#2-clamp-layout" class="md-nav__link">
+  <a href="#2-layout" class="md-nav__link">
     <span class="md-ellipsis">
       
-        2. Clamp Layout
+        2. Layout
       
     </span>
   </a>
@@ -1199,22 +1199,22 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#3-clamp-mechanism" class="md-nav__link">
+  <a href="#3-mechanism" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3. Clamp Mechanism
+        3. Mechanism
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="3. Clamp Mechanism">
+    <nav class="md-nav" aria-label="3. Mechanism">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#31-muslin-path" class="md-nav__link">
+  <a href="#31-receptive-strip" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.1 Muslin Path
+        3.1 Receptive Strip
       
     </span>
   </a>
@@ -1222,10 +1222,32 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#32-hdpe-filler-strip" class="md-nav__link">
+  <a href="#32-magnets" class="md-nav__link">
     <span class="md-ellipsis">
       
-        3.2 HDPE Filler Strip
+        3.2 Magnets
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33-holding-force" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.3 Holding Force
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#34-coating-around-the-magnets" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.4 Coating Around the Magnets
       
     </span>
   </a>
@@ -2745,72 +2767,162 @@
 
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- © 2026 Alvin Richards -->
-<h1 id="muslin-clamp-system-mechanism-design">Muslin Clamp System — Mechanism Design<a class="headerlink" href="#muslin-clamp-system-mechanism-design" title="Permanent link">&para;</a></h1>
+<h1 id="muslin-magnetic-mount-mechanism-design">Muslin Magnetic Mount — Mechanism Design<a class="headerlink" href="#muslin-magnetic-mount-mechanism-design" title="Permanent link">&para;</a></h1>
 <h2 id="1-purpose">1. Purpose<a class="headerlink" href="#1-purpose" title="Permanent link">&para;</a></h2>
-<p>The photosensitive muslin must be held taut against the <a href="../film-plane-mechanism-report/">film plane frame</a> throughout exposures lasting 30–45 minutes, at any tilt angle up to ±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° and any swing angle up to ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°. Loading and unloading happens under mixed safelight conditions, so the clamp mechanism must provide clear tactile feedback without visual confirmation.</p>
-<p>This report describes the <strong>muslin clamp system</strong> that secures the muslin to the <strong>2"×2"×1/8" aluminum L-angle</strong> perimeter frame (the film-plane frame — <a href="../film-plane-mechanism-report/">Film Plane Mechanism §4</a>). Rather than a custom mechanism, it uses <strong>off-the-shelf inert nylon spring clamps</strong> clipped over the frame edge, with an <strong>inert HDPE filler strip</strong> packing the open L channel so each clamp bites a solid full-depth edge. The angle's two 2-inch (≈51mm) legs are the <em>flat leg</em> (bonded behind the ACM backing board) and the <em>upstand</em> (standing proud toward the pinhole).</p>
+<p>The photosensitive muslin must be held taut against the <a href="../film-plane-mechanism-report/">film plane's</a> ACM
+backing through exposures of 30–45 minutes, at any tilt up to ±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° and any swing up to
+±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°. Loading and unloading happen under the red safelight, so the mount must be easy to place by feel.</p>
+<p>The muslin is cut to the processing tray, <!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm, and lies on the ACM backing
+47–70mm inside the film-plane frame on every side. It is held on the ACM face: a <strong>magnet-receptive
+strip</strong> is bonded to the ACM under each muslin edge, and <strong>threaded encased magnets</strong>, each with a knob,
+press the muslin onto it.</p>
 <hr />
-<h2 id="2-clamp-layout">2. Clamp Layout<a class="headerlink" href="#2-clamp-layout" title="Permanent link">&para;</a></h2>
-<p><strong>58 nylon spring clamps</strong> at 150mm centers grip the muslin on <strong>three edges</strong> of the <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm -->mm × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm film-plane frame — the top and the two sides. The <strong>bottom edge is left unclamped</strong>: there is no clearance between the raised walkway deck and the board's bottom edge for a clamp body, and leaving it open keeps the swing/tilt envelope clear. The muslin is held taut by the three clamped edges.</p>
+<h2 id="2-layout">2. Layout<a class="headerlink" href="#2-layout" title="Permanent link">&para;</a></h2>
+<!-- BEGIN fact:magnet_count -->
+<p>82 magnets at 150mm pitch hold <strong>all four edges</strong>, each magnet centered 19mm in from the muslin edge.
+Nothing wraps the frame edge, so the bottom edge, beside the walkway, is held like the others.</p>
 <table>
 <thead>
 <tr>
 <th>Edge</th>
 <th>Length</th>
-<th>Clamp Count</th>
+<th>Magnets</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Top horizontal</td>
-<td><!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm -->mm</td>
-<td>30</td>
+<td>Top</td>
+<td><!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm -->mm</td>
+<td>29</td>
 </tr>
 <tr>
-<td>Left vertical</td>
-<td><!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm</td>
-<td>14</td>
+<td>Bottom</td>
+<td><!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm -->mm</td>
+<td>29</td>
 </tr>
 <tr>
-<td>Right vertical</td>
-<td><!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm</td>
-<td>14</td>
+<td>Left</td>
+<td><!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm</td>
+<td>12 (corners counted on top and bottom)</td>
 </tr>
 <tr>
-<td>Bottom horizontal</td>
-<td>—</td>
-<td>0 (walkway clearance)</td>
+<td>Right</td>
+<td><!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm</td>
+<td>12</td>
 </tr>
 <tr>
 <td><strong>Total</strong></td>
 <td></td>
-<td><strong>58</strong></td>
+<td><strong><!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --></strong></td>
 </tr>
 </tbody>
 </table>
+<p>The mounting sequence is <a href="../operating-manual/">Operating Manual §2.2</a>.</p>
 <hr />
-<h2 id="3-clamp-mechanism">3. Clamp Mechanism<a class="headerlink" href="#3-clamp-mechanism" title="Permanent link">&para;</a></h2>
-<p>Each clamp is an <strong>off-the-shelf inert nylon spring clamp</strong> (Pittsburgh 69289 — a fiberglass body with swivel pads) clipped over the frame edge. Because the clamp must open around the full 2″ angle leg to reach the muslin on the board (leg + ACM + muslin ≈ 55mm), a <strong>≥3″ clamp</strong> is used — a 2″ clamp is too tight. An inert <strong>HDPE filler strip</strong> packs the open L channel so the clamp closes on a solid full-depth sandwich (ALU upstand + HDPE + ACM + muslin) instead of collapsing into the void.</p>
-<p>The clamp is <strong>fiberglass/nylon, not steel</strong> — deliberately, for the cyanotype/ferricyanide splash zone where a steel spring would rust. It clips on and off by hand (squeeze the handle), giving clear tactile feedback for loading/unloading muslin under safelight, and its spring holds it closed at any tilt or swing angle. It is an off-the-shelf part — no fabrication, and chemistry-safe.</p>
-<p><img alt="Muslin clamp detail — Sheet 6" src="../assets/film-plane-sheet6.png" /></p>
-<h3 id="31-muslin-path">3.1 Muslin Path<a class="headerlink" href="#31-muslin-path" title="Permanent link">&para;</a></h3>
-<p>The muslin lies over the ACM backing board (the pinhole face) and its edge wraps the frame lip. Each clamp grips the whole frame edge as one sandwich — the muslin, the ACM, the HDPE filler, and the ALU upstand — pinning the muslin directly against the rigid ACM/filler stack. The ACM is the anvil; no separate hem wrap is needed.</p>
-<h3 id="32-hdpe-filler-strip">3.2 HDPE Filler Strip<a class="headerlink" href="#32-hdpe-filler-strip" title="Permanent link">&para;</a></h3>
-<p>An inert <strong>HDPE strip, 44.1mm deep</strong> (= frame leg 50.8 − ACM 3 − muslin 0.5 − angle 3.2), runs continuously in the L channel along the three clamped edges (~8.7 m). It brings the open channel up to a solid full-depth edge so the clamp's swivel pads bear on solid material rather than air. HDPE is inert (chemistry-safe, the same family as the tray liner), rigid enough to back the clamp, and cut to suit — firm at fabrication.</p>
+<h2 id="3-mechanism">3. Mechanism<a class="headerlink" href="#3-mechanism" title="Permanent link">&para;</a></h2>
+<p><img alt="Muslin magnetic mount — Sheet 6" src="../assets/film-plane-sheet6.png" /></p>
+<h3 id="31-receptive-strip">3.1 Receptive Strip<a class="headerlink" href="#31-receptive-strip" title="Permanent link">&para;</a></h3>
+<p>A rubber sheet loaded with iron oxide, 0.76mm thick with an adhesive back
+(<a href="https://www.mcmaster.com/1086N12/">McMaster 1086N12</a>), is cut with scissors into 2in strips (12 per foot
+of sheet) and bonded to the ACM under the four muslin edges, about 12.5 m in all, wide enough to seat the
+42mm magnet face. Each strip runs 6mm outboard of the muslin edge
+to allow for placement. The sheet has a smooth black rubber face and no exposed metal, so nothing ferrous
+touches the sensitizer. It is rated for indoor use from 0 to 160 °F, which covers the container interior.</p>
+<h3 id="32-magnets">3.2 Magnets<a class="headerlink" href="#32-magnets" title="Permanent link">&para;</a></h3>
+<p>The magnets are threaded encased ceramic discs: a C8 ceramic magnet in a <strong>powder-coated steel case</strong>,
+42mm across and 9mm thick, with an M6 stud on the back
+(<a href="https://www.mcmaster.com/5819K127/">McMaster 5819K127</a>, 21 lbf on bare iron in direct contact). The
+powder coat is a polymer skin, so no bare metal touches the sensitizer; a plated finish (nickel, chrome or
+zinc) would leave bare metal in the wet, mildly acidic sensitizer, and cadmium plating is toxic. Ceramic
+magnets resist corrosion, and the case protects them from chipping. The stud faces the pinhole and takes a
+two-arm <strong>knob</strong> (<a href="https://www.mcmaster.com/65035K26/">McMaster 65035K26</a>, M6 blind thread 12mm deep), so
+each magnet is placed and lifted by feel under the safelight. Magnet and knob stand 28mm proud of the
+muslin, inside the frame upstand. Eight spares are carried, in a divided box.</p>
+<h3 id="33-holding-force">3.3 Holding Force<a class="headerlink" href="#33-holding-force" title="Permanent link">&para;</a></h3>
+<p>The load is the muslin's weight while the sensitizer is wet, carried mainly by the top edge when the
+plane is upright:</p>
+<table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Value</th>
+<th>Basis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Muslin area</td>
+<td>8.5 m²</td>
+<td><!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm</td>
+</tr>
+<tr>
+<td>Dry muslin</td>
+<td>~1.3 kg</td>
+<td>~150 g/m², medium-weight cotton (assumed)</td>
+</tr>
+<tr>
+<td>Wet sensitizer</td>
+<td>~2.0 kg</td>
+<td>~0.24 kg/m², double-coated (<a href="../photosensitive-plane-options/">Photosensitive Plane Options §3</a>)</td>
+</tr>
+<tr>
+<td>Weight, wet</td>
+<td>~32 N</td>
+<td></td>
+</tr>
+<tr>
+<td>Per top-edge magnet (29)</td>
+<td>~1.1 N of shear</td>
+<td></td>
+</tr>
+<tr>
+<td>Pull needed, friction ≈ 0.5 (assumed), safety factor 3</td>
+<td><strong>≥ 7 N (1.6 lbf)</strong> per magnet</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The side and bottom magnets add to this, and at the 40° tilt the load is shared across all four edges.
+The magnets' 21 lbf rating is on bare iron in direct contact; on a thin iron-oxide sheet, through a layer
+of muslin, the pull is a fraction of it, which is why the 42mm size is chosen over the 32mm (9 lbf).
+The required pull is confirmed by test; until it passes, the magnet choice is provisional.</p>
+<blockquote>
+<p><strong>⚠ Pull test — at the physical-validation stage</strong>, once the first magnets and receptive sheet are
+on hand.
+1. Bond a 2in strip to an ACM offcut, as on the film plane.
+2. Lay one layer of muslin over it and set a magnet on top.
+3. Pull each magnet straight off with a spring scale (with a hook on the knob or stud), dry and then
+   with the muslin wetted.
+4. <strong>Pass:</strong> every reading ≥ 7 N (1.6 lbf).</p>
+<p>If they pass with a wide margin, the 32mm magnet (<a href="https://www.mcmaster.com/5819K118/">McMaster 5819K118</a>,
+9 lbf) is a cheaper alternative with a smaller print border; test it the same way. If they fail, the
+design needs a stronger magnet or a steel receiver strip.</p>
+</blockquote>
+<h3 id="34-coating-around-the-magnets">3.4 Coating Around the Magnets<a class="headerlink" href="#34-coating-around-the-magnets" title="Permanent link">&para;</a></h3>
+<p>The sensitizer is applied with the muslin mounted (<a href="../operating-manual/">Operating Manual §2.5</a>), so each
+magnet leaves an uncoated, unexposed disc in the outer ~40mm of the muslin. That border is accepted
+as part of the print; the edge brushing works around the magnets, and the image inside it is unaffected.</p>
 <hr />
 <h2 id="4-parts-list">4. Parts List<a class="headerlink" href="#4-parts-list" title="Permanent link">&para;</a></h2>
-<p>See the <strong><a href="../master-shopping-list/?system=clamp">Master Shopping List, filtered to the clamp system</a></strong> for the same parts with suppliers, current prices, and click-to-sort/filter.</p>
-<p><strong>Clamp system estimated cost:</strong> <!-- BEGIN costing:clamp-system-low -->$165<!-- END costing:clamp-system-low --> to <!-- BEGIN costing:clamp-system-high -->$223<!-- END costing:clamp-system-high --> (58 nylon clamps + HDPE filler strip).</p>
+<p>See the <strong><a href="../master-shopping-list/?system=clamp">Master Shopping List, filtered to the muslin mount</a></strong> for the
+parts with suppliers, prices and SKUs.</p>
+<p><strong>Muslin mount cost:</strong> <!-- BEGIN costing:clamp-system-low -->$687<!-- END costing:clamp-system-low --> (90 magnets, 90 knobs and 2 ft of receptive sheet).</p>
 <hr />
 <h2 id="5-maintenance">5. Maintenance<a class="headerlink" href="#5-maintenance" title="Permanent link">&para;</a></h2>
-<p>The clamps are inexpensive off-the-shelf consumables: a clamp whose spring has weakened or whose body has cracked is replaced rather than repaired. The HDPE filler strip is a long-life part. Mounting the muslin is <a href="../operating-manual/">Operating Manual §2.4</a>; the recurring inspection schedule is in the <a href="../operating-manual/#10-maintenance">Operating Manual — Maintenance</a>.</p>
+<p>The magnets and knobs are rinsed and dried after each session, since they sit in the sensitizer; a magnet
+whose powder coat chips through to metal is replaced. The receptive strip is a long-life part, checked for lifted
+lengths. The schedule is in the <a href="../operating-manual/#10-maintenance">Operating Manual — Maintenance</a>.</p>
 <hr />
 <h2 id="6-source-references">6. Source References<a class="headerlink" href="#6-source-references" title="Permanent link">&para;</a></h2>
 <ol>
-<li><a href="../film-plane-mechanism-report/">Film Plane Mechanism Report</a> — Parent report: the rigid four-corner film plane (slide-and-clamp corners moved in coordinated pairs) that the clamp system attaches to.</li>
-<li><a href="https://www.harborfreight.com/3-12-in-nylon-spring-clamp-69289.html">Harbor Freight 69289 — 3½″ nylon spring clamp</a> — inert fiberglass spring clamp with swivel pads (the muslin clamp).</li>
-<li><a href="https://www.tapplastics.com/product/plastics/cut_to_size_plastic/hdpe_sheet/155">HDPE sheet — TAP Plastics</a> — inert, chemistry-safe L-channel filler material.</li>
+<li><a href="../film-plane-mechanism-report/">Film Plane Mechanism Report</a> — the rigid film plane and its ACM backing that the mount sits on.</li>
+<li><a href="https://www.mcmaster.com/1086N12/">McMaster 1086N12 — magnet-receptive sheet</a> — rubber + iron oxide, adhesive back, 0.03in thick, indoor, 0–160 °F.</li>
+<li><a href="https://www.mcmaster.com/5819K127/">McMaster 5819K127 — threaded encased ceramic disc magnet, 42mm, M6</a> — powder-coated steel case, C8, 21 lbf max pull on bare iron, 120 °F max.</li>
+<li><a href="https://www.mcmaster.com/5819K118/">McMaster 5819K118 — threaded encased ceramic disc magnet, 32mm, M6</a> — 9 lbf; the cheaper alternative if the pull test allows.</li>
+<li><a href="https://www.mcmaster.com/65035K26/">McMaster 65035K26 — two-arm knob, M6 × 1</a> — 29mm span, 19mm long, blind thread 12mm deep.</li>
+<li><a href="../photosensitive-plane-options/">Photosensitive Plane Options §3</a> — sensitizer volume per square meter.</li>
 </ol>
+<!-- END fact:magnet_count --><!-- BEGIN fact:magnet_spacing_mm --><!-- END fact:magnet_spacing_mm -->
 
 
 

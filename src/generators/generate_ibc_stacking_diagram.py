@@ -545,7 +545,7 @@ def sheet3():
     camlock_r = 38  # camlock fitting outer radius (visual)
 
     ports = [
-        ("FILL — BLUE IBC-1\n(CLEAN SUPPLY, TOP NEAR)",
+        ("FILL — BLUE IBC-1 + IBC-2\n(CLEAN SUPPLY, TOP TIER)",
          EXT_FILL_1_H, C_BLUE_IBC, "X1"),
         ("DRAIN — BROWN IBC-3\n(RECYCLED, BOTTOM NEAR)",
          EXT_DRAIN_3_H, C_BROWN_IBC, "X3"),
@@ -605,7 +605,8 @@ def sheet3():
         "1. 3x 2\" NPT bulkhead unions through sealed end wall on container centerline.",
         "2. 6mm mild steel reinforcing plate welded to wall interior before penetrations.",
         "3. Type DC camlock fittings (2\" aluminum) on exterior face — quick-connect for fill hose (X1) and drain hose (X3/X4).",
-        "4. X1 fill tees to BOTH Blue totes via SIDE entries near the top (gravity-linked, ~900L each). X3/X4 drains are PUMP-driven (P-05->X3, P-03->X4).",
+        "4. X1 fill tees to BOTH Blue totes through their TOP CAPS (BV-16 / BV-17).",
+        "   X3/X4 drains are PUMP-driven by design (P-05->X3, P-03->X4) — see Water System Report §7.",
         "5. All penetrations sealed with neoprene gaskets — light-tight and watertight.",
         "6. Interior connections routed through plumbing corridor (see Sheet 4).",
     ]

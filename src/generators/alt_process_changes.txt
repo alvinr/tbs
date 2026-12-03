@@ -101,8 +101,8 @@
 - [ ] Ship it for total chromium, as [Sensitizer Trials §4.5.2](sensitizer-trials.md). ◆
 - [ ] Below 5 mg/L: IBC-3 takes the non-hazardous route. At or above it: IBC-3 stays hazardous. ◆
 - [ ] Repeat these three steps if the dose or the wash sequence changes. ◆
->> delete: **First disposal only — one-time wash-water confirmation** ([Wash-Water Classification](wash-water-classification.md); method in [Sensitizer Trials §4.5](sensitizer-trials.md)):
->> delete: - [ ] Order the accredited lab's sample kit for the four T5 analyses.
+>> delete: **Before the first deployment — one-time wash-water confirmation (T5), after the built system has run a full wash** ([Wash-Water Classification](wash-water-classification.md); method in [Sensitizer Trials §4.5](sensitizer-trials.md)):
+>> delete: - [ ] Order the accredited lab's sample kit for the five T5 analyses.
 >> delete: - [ ] Set up the IBC-4 pump-out (TU.12, TU.13, TU.16, TU.17), with a short hose into a waste container in place of the hauler's hose.
 >> delete: - [ ] Switch ON **S-03** and run off about 1 L into the waste container.
 >> delete: - [ ] Fill a clean polyethylene container from the hose.
@@ -110,7 +110,7 @@
 >> delete: - [ ] Close, disconnect and re-cap (TU.20 to TU.22).
 >> delete: - [ ] If IBC-3 will be pumped out, repeat at **X3** with **BV-02** and **S-05**.
 >> delete: - [ ] Fill, label, pack and ship the lab's bottles (Sensitizer Trials §4.5.2, steps 4–6).
->> delete: - [ ] Wait for the lab report to pass (Sensitizer Trials §4.5.3) before the first pump-out.
+>> delete: - [ ] Wait for the lab report to pass (Sensitizer Trials §4.5.3) before the first deployment.
 >> delete: **Every disposal:**
 >> delete: - [ ] Book a liquid-waste hauler or a wastewater plant that accepts the water.
 >> delete: - [ ] Keep the hauler's paperwork with the disposal record.

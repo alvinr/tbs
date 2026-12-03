@@ -37,11 +37,14 @@ wash water is water with no alcohol or other flammable liquid.
 | Reactivity (cyanide) | Not settled by composition | Ferricyanide is a tightly bound iron-cyanide complex, not free cyanide. It barely breaks down in the dark, and the totes are opaque ([Chemistry and Toxicology §3.1](chemistry-toxicology-report.md)). Measured. |
 
 The collected water is classified **non-hazardous**: both totes go to a liquid-waste hauler or a
-wastewater plant that accepts it. The criteria composition does not settle are measured twice, by an
-accredited lab:
+wastewater plant that accepts it. The criteria composition does not settle are measured once, by an
+accredited lab, on the collected water in the totes after the built system has run and **before the
+first deployment** ([Sensitizer Trials §4.5](sensitizer-trials.md), T5; [Operating Manual §5.4](operating-manual.md)).
+A bench test on washed muslin can preview the result before the build.
 
-1. **Before the build:** on bench-washed muslin ([Sensitizer Trials §4.5](sensitizer-trials.md), T5).
-2. **Before the first disposal:** once on the collected water in the totes ([Operating Manual §5.4](operating-manual.md)).
+The same lab report gives total and free cyanide and ammonia as nitrogen. Both go on the hauler's waste
+profile: the collected water carries hundreds of mg/L of iron-bound cyanide and ammonium nitrogen
+([Chemistry and Toxicology §2.3](chemistry-toxicology-report.md)).
 
 A failure means the water is hazardous; the classification and the disposal route are then revised.
 

@@ -53,7 +53,7 @@ The wash-1 bath carries most of the dissolved sensitizer: it is the leaching was
 ### 2.3 Waste classification
 
 The classification of the collected water, and its regulatory basis, is in the
-[Wash-Water Classification](wash-water-classification.md) report. The collected water is **non-hazardous**, confirmed by a bench test before the build ([Sensitizer Trials](sensitizer-trials.md) T5) and a tote sample before the first disposal ([Operating Manual §5.4](operating-manual.md)). Both totes therefore leave by the same route (§4.3).
+[Wash-Water Classification](wash-water-classification.md) report. The collected water is **non-hazardous**, confirmed by a lab test on a tote sample after the built system has run, before the first deployment ([Sensitizer Trials](sensitizer-trials.md) T5, [Operating Manual §5.4](operating-manual.md)). Both totes therefore leave by the same route (§4.3).
 
 ### 2.4 What filtration can and cannot do
 

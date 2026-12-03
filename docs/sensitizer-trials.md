@@ -12,12 +12,13 @@ yields. This page lists the trials needed to lock the [operating manual](operati
 §0.2 / §0.3 / §2.4 recipe and the [master shopping list](master-shopping-list.md) /
 [cost breakdown](project-cost-breakdown.md) quantities.
 
-**All of these trials run before the container is built:** T1–T3 and T5 on the bench, and T4 in the
+**T1–T4 run before the container is built:** T1–T3 on the bench, and T4 in the
 [TBS-002 proof-of-concept](mini-tbs/mini-tbs.md) camera, modified to take muslin in place of its
 watercolor paper (§4.4). They converge the recipe cheaply before
-kilograms of chemistry are mixed. Checks that need the built container are operating steps, in the
+kilograms of chemistry are mixed. **T5 runs on the built system, before the first deployment** (§4.5).
+Checks that need the built container are operating steps, in the
 [Operating Manual](operating-manual.md): the first-print test strip (§3.1) and the wash-water
-confirmation before the first disposal (§5.4).
+sample from the totes (§5.4).
 
 ---
 
@@ -156,10 +157,11 @@ wasting chemistry.
 ### 4.5 T5 — Wash-Water Check (One-Time)
 
 [Wash-Water Classification](wash-water-classification.md) classifies the collected wash water as
-non-hazardous. Part of that rests on a one-time measurement. It runs first as a **bench test alongside
-T1**, on a 1 m² muslin piece, so the disposal route is known before the container is built. A
-one-time confirmation on the real totes, before the first disposal, is an operating step
-([Operating Manual §5.4](operating-manual.md)).
+non-hazardous. Part of that rests on a one-time measurement, and it needs the built system: the
+water measured is what the real wash, filters and totes produce. T5 therefore runs **before the first
+deployment**, on a sample from the totes after the system has run ([Operating Manual §5.4](operating-manual.md)).
+The bench procedure (§4.5.1) can run earlier, alongside T1, as a preview of the disposal route; it does
+not replace the tote sample.
 
 The work here is making the wash water and getting samples of it to an accredited lab. The lab runs
 the analyses; this project reads the lab report against the pass criteria.
@@ -167,7 +169,7 @@ the analyses; this project reads the lab report against the pass criteria.
 **Goal:** confirm the wash water is not hazardous under the criteria the classification
 (§3 there) does not settle from composition alone.
 
-#### 4.5.1 Bench Procedure
+#### 4.5.1 Bench Procedure (Optional Preview)
 
 One full-plane wash floods ~<!-- BEGIN fact:wash_l_per_m2 -->6.2<!-- END fact:wash_l_per_m2 --> L per m² of image
 area. Coating a 1 m² piece at the production coverage and washing it in three successive baths of
@@ -186,7 +188,7 @@ compare directly against the limits.
 
 1. **Before the bench run:** choose a lab accredited by California's
    [Environmental Laboratory Accreditation Program](https://www.waterboards.ca.gov/drinking_water/certlic/labs/)
-   (ELAP) for all four analyses in §4.5.3. Ask for the sample volume each analysis needs and order its
+   (ELAP) for all five analyses in §4.5.3. Ask for the sample volume each analysis needs and order its
    sample kit: bottles with any preservative already added, a cooler, and a chain-of-custody form. The fish
    bioassay needs the most volume; if the three baths don't cover the total, scale the coated area up.
 2. **Book the shipment** so the samples reach the lab within the shortest hold time in the table
@@ -195,7 +197,7 @@ compare directly against the limits.
    polyethylene container (the baths are the same volume, so equal parts is "in proportion"). This
    mixture is the collected water (both totes, before any recycling).
 4. **Fill the lab's bottles** from the composite, one set per analysis, to the fill line, and cap them.
-   Wear nitrile gloves; the cyanide bottles hold sodium hydroxide.
+   Wear nitrile gloves; the cyanide bottles hold sodium hydroxide and the ammonia bottle sulfuric acid.
 5. **Label** each bottle with the sample ID, date and time, and analysis, and fill in the
    chain-of-custody form: the analyses in §4.5.3, and a note that the sample contains potassium
    ferricyanide, a complexed cyanide and an oxidizer.
@@ -208,17 +210,18 @@ Containers, preservation and holding times follow [40 CFR 136.3 Table II](https:
 |----------|-----------|--------------|----------|
 | Metals | Plastic or glass | Nitric acid to pH < 2 (may be added at the lab, ≥ 24 h before analysis) | 6 months |
 | Cyanide, total and free | Plastic or glass | Cool ≤ 6 °C; NaOH to pH > 10; reducing agent if an oxidizer is present | 14 days |
+| Ammonia (as nitrogen) | Plastic or glass | Cool ≤ 6 °C; sulfuric acid to pH < 2 | 28 days |
 | Fish bioassay | Per the lab | Cool, unpreserved | Per the lab |
 
 #### 4.5.3 Pass Criteria
 
-Request four analyses on the chain-of-custody form: a 96-hour fish bioassay, total and free cyanide,
-the Title 22 (STLC) metals on the filtered sample, and pH. Why each is needed, and the rules behind the
+Request five analyses on the chain-of-custody form: a 96-hour fish bioassay, total and free cyanide,
+ammonia as nitrogen, the Title 22 (STLC) metals on the filtered sample, and pH. Why each is needed, and the rules behind the
 limits, are in [Wash-Water Classification §2–§3](wash-water-classification.md); the lab's methods
 are its own.
 
 - **Pass, read from the lab report:** fish-bioassay LC50 ≥ 500 mg/L, no listed metal at or above its STLC, and pH between 2 and 12.5. The
-  cyanide result goes on the waste profile.
+  cyanide and ammonia results go on the hauler's waste profile.
 - **Output:** the non-hazardous classification on record for the liquid-waste hauler or wastewater
   plant. A failure means the water is hazardous; the classification and the disposal route are then revised.
 
@@ -232,7 +235,7 @@ coat count, and T1 fixes the coverage. On sign-off, cascade the numbers into
 [Cost Breakdown](project-cost-breakdown.md), and
 mark this page **CLOSED** with the chosen values recorded.
 
-The wash-water check closes separately, on the T5 bench lab result. Its result goes into the [Wash-Water Classification](wash-water-classification.md) report
+The wash-water check closes separately, on the T5 lab result from the totes, before the first deployment. Its result goes into the [Wash-Water Classification](wash-water-classification.md) report
 and the manual's disposal steps ([Operating Manual §5.4](operating-manual.md)).
 
 ---
@@ -243,7 +246,7 @@ and the manual's disposal steps ([Operating Manual §5.4](operating-manual.md)).
 2. [Jacquard Cyanotype Sensitizer Set (Dick Blick)](https://www.dickblick.com/products/jacquard-cyanotype-sensitizer-set/) — coverage cross-check (~183 ml/m² over ~50 8×10 fabric prints).
 3. [Mike Ware — The New Cyanotype Process](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html) — ferric ammonium oxalate sensitizer chemistry and the 3:1 ratio.
 4. [California — 22 CCR 66261.24, Characteristic of Toxicity](https://www.law.cornell.edu/regulations/california/22-CCR-66261.24) — STLC limits and the 96-hour LC50 < 500 mg/L fish-toxicity criterion (T5).
-5. [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/text/40/136.3) — containers, preservation and holding times for metals and cyanide.
+5. [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/text/40/136.3) — containers, preservation and holding times for metals, cyanide and ammonia.
 6. [California ELAP](https://www.waterboards.ca.gov/drinking_water/certlic/labs/) — the state's environmental laboratory accreditation program.
 7. [Stouffer — Transmission Step Tablets](http://www.stouffer.net/TransPage.htm) — T2115: 21 steps, 0.15 density per step, Dmax 3.05, ½ × 5 in.
 8. [Kodak — Color Separation Guides and Gray Scales](https://www.kodak.com/en/motion/page/color-separation-guides-and-gray-scales) — Q-13: 20 steps in 0.10 density increments, 0.0 to 1.90.

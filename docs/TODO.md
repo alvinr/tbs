@@ -36,7 +36,7 @@ The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows
 - [ ] **Ware's crystal filtration step (2026-11-28):** Ware's New Cyanotype cools the mixed solution ≥2 h and filters off ~15 g potassium ferric oxalate per 100 cc (Cyanomicon pp219–222); the project mixes A:B 3:1 with no filtration. Decide whether the recipe and manual adopt it (sensitizer trials).
 - [x] **Chromium(VI) mist from the spray wash (2026-11-28):** closed 2026-11-29 — dichromate dropped from the design. For the Alternative Process it is a stated precondition (objective air data or supplied-air respirators, [alternative-process.md](alternative-process.md) §6.3).
 - [x] **Manual chromium(VI) controls (2026-11-28):** closed 2026-11-29 — the manual carries no chromium steps; every control is in the [Alternative Process](alternative-process.md) §6–§7 procedure.
-- [ ] **Hauler waste profile: total cyanide and ammonium (2026-11-28):** the collected water carries up to hundreds of mg/L iron-bound cyanide and ammonium nitrogen (derived upper bounds, chemistry-toxicology-report §2.3). Make T5 report total + free cyanide and ammonia, and put both on the hauler profile.
+- [x] **Hauler waste profile: total cyanide and ammonium (2026-11-28):** closed 2026-12-03 — T5 now requests ammonia as nitrogen alongside total and free cyanide (sensitizer-trials §4.5.2–4.5.3); both results go on the hauler's waste profile (wash-water-classification §3).
 - [ ] **KDF-55 below its rated pH (2026-11-28):** the tote target pH 6–7.5 dips under KDF-55's 6.5–8.5 range, and no data covers its copper/zinc release there or its behavior with iron cyanides. Decide: raise the Brown low limit to 6.5, or test the effluent for Cu/Zn.
 - [x] **Dichromate residue at the clean-outs (2026-11-28):** closed 2026-11-29 — dichromate dropped from the design; the Alternative Process covers the clean-out residue (alternative-process.md §7.9, M.2).
 - [ ] **Full-pack pricing audit (2026-11-27):** a part sold only in packs must be costed at the whole pack (round up) unless the same pack is genuinely shared with another system. Likely wrong in many places. A first scan (pack price written as `price / N`, part number used by one system only) found 18 per-unit lines, e.g. bolt-m8-wall 4 of 50 ($1.48 vs $18.51), bolt-m6-tray, shelf-hinge-screws, pdh-mount-bolts, bolt-m4x12, filter-machine-screws, bolt-m12x65-ss (16 of 5-packs, $31.84 vs $39.80); roughly +$250–300. Also sweep lines priced per unit without the `/ N` form, and packs shared under different keys. Fix each in `parts.py`, re-reconcile `costing.py` (lines + EXPECTED), inject.
@@ -213,13 +213,10 @@ Deferred until after the editorial review: it reworks the water system and plumb
 
 ## 🧪 Wash-water classification — open checks (2026-11-20)
 
-- [ ] **T5 — wash water, one-time check** (fish toxicity + cyanide) before the first
-  disposal ([Sensitizer Trials](sensitizer-trials.md); water-system-report §2.3).
+- [x] **T5 — wash water, one-time check:** moved 2026-12-03 to *Before the first deployment* (needs the built system run; bench test optional).
 - [x] **T7 — Brown chromium under the dichromate option.** Closed 2026-11-29: dichromate dropped from
   the design; it is Alternative Process trial A2 ([alternative-process.md](alternative-process.md) §8).
-- [ ] **Lab quotes for T5.** Get quotes from a California ELAP-accredited lab for the fish
-  bioassay, total/free cyanide and Title 22 metals. Confirm the sample volume each test needs, which
-  sets the bench-test area. Once quoted, add the cost to `costing.py`.
+- [x] **Lab quotes for T5:** moved 2026-12-03 to *Before the first deployment*.
 - [x] **California episodic-generation rule / full-mass counting.** Closed 2026-11-29 for the design:
   they bear only on a hazardous wash water, i.e. the Alternative Process, where they stay recorded as
   unconfirmed (alternative-process.md §4.3).
@@ -665,3 +662,12 @@ finalized until they pass.
 - [ ] **Muslin soak test** — validate the muslin (cyanotype substrate) in the wash: dimensional
   stability when wet, adhesion to the ACM backing sheet, and whether it holds under the perimeter
   magnets. (Paired with the UHMW test — same bath, same session.)
+
+## Before the first deployment (after the build, once the real system has run)
+- [ ] **T5 — wash-water check** ([Sensitizer Trials §4.5](sensitizer-trials.md); Operating Manual §5.4) — after
+  the built system has run a full wash, sample the totes and send them to an accredited lab for the five
+  analyses (fish bioassay, total and free cyanide, ammonia as nitrogen, Title 22 metals, pH). The cyanide
+  and ammonia results go on the hauler's waste profile. A bench run on washed muslin can preview it before
+  the build (optional).
+- [ ] **Lab quotes for T5.** Get quotes from a California ELAP-accredited lab for the five analyses; confirm
+  the sample volume each needs. Once quoted, add the cost to `costing.py`.

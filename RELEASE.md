@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **Wash-water check (T5) runs before the first deployment.** It needs the built system run, so the lab sample comes from the totes; a bench run on washed muslin is an optional preview before the build. T5 now asks for ammonia as nitrogen alongside total and free cyanide, and both results go on the hauler's waste profile (Sensitizer Trials §4.5, Wash-Water Classification §3, Operating Manual §5.4).
 - **Brown and Waste drains are pumped by design.** The totes can never drain fully by gravity, and the on-site emptying logistics are unknown, so the energy budget assumes P-05 / P-03 run for the full volume; a gravity assist would need the drain ports and routing changed significantly. The Water System Report §7 records why, and its §5 pipe-size line now matches the ½in system (only the filter-skid inter-stage is 1in). IBC Stacking Sheet 3 now shows X1 filling both Blue totes through their top caps, with the drains pumped by design.
 
 ## [0.20] — 2026-12-03

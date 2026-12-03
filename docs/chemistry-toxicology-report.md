@@ -308,8 +308,9 @@ controls chromium(VI) requires.
    Free cyanide forms where the wash water sees light (the wash tray), and leaves as hydrogen cyanide at the
    project's pH.
 3. **The collected water carries hundreds of mg/L of iron-bound cyanide and ammonium nitrogen** (§2.3). Both
-   belong on the hauler's waste profile. The one-time cyanide checks (the bench test, [Sensitizer Trials](sensitizer-trials.md)
-   T5, and the tote sample, [Operating Manual §5.4](operating-manual.md)) report both total and free cyanide.
+   belong on the hauler's waste profile. The one-time wash-water check on the tote sample before the first deployment
+   ([Sensitizer Trials](sensitizer-trials.md) T5, [Operating Manual §5.4](operating-manual.md)) reports total and free
+   cyanide and ammonia as nitrogen.
 4. **KDF-55 runs below its rated pH.** The Brown buffer target of pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> overlaps the bottom of KDF-55's rated range,
    and no data covers its copper and zinc release at that pH.
 5. **Spent filters and sludge carry iron cyanides** (§3.5).

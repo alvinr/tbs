@@ -599,9 +599,9 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 
 - [ ] 5.4.1 — Keep the **tote caps and valves** closed between pump-outs.
 
-**First disposal only — one-time wash-water confirmation** ([Wash-Water Classification](wash-water-classification.md); method in [Sensitizer Trials §4.5](sensitizer-trials.md)):
+**Before the first deployment — one-time wash-water confirmation (T5), after the built system has run a full wash** ([Wash-Water Classification](wash-water-classification.md); method in [Sensitizer Trials §4.5](sensitizer-trials.md)):
 
-- [ ] 5.4.2 — Order the accredited lab's sample kit for the four T5 analyses.
+- [ ] 5.4.2 — Order the accredited lab's sample kit for the five T5 analyses.
 - [ ] 5.4.3 — Set up the IBC-4 pump-out (TU.12, TU.13, TU.16, TU.17), with a short hose into a waste container in place of the hauler's hose.
 - [ ] 5.4.4 — Switch ON **S-03** and run off about 1 L into the waste container.
 - [ ] 5.4.5 — Fill a clean polyethylene container from the hose.
@@ -609,7 +609,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.4.7 — Close, disconnect and re-cap (TU.20 to TU.22).
 - [ ] 5.4.8 — If IBC-3 will be pumped out, repeat at **X3** with **BV-02** and **S-05**.
 - [ ] 5.4.9 — Fill, label, pack and ship the lab's bottles (Sensitizer Trials §4.5.2, steps 4–6).
-- [ ] 5.4.10 — Wait for the lab report to pass (Sensitizer Trials §4.5.3) before the first pump-out.
+- [ ] 5.4.10 — Wait for the lab report to pass (Sensitizer Trials §4.5.3) before the first deployment.
 
 **Every disposal:**
 

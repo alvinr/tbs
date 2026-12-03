@@ -1428,7 +1428,7 @@ def sheet5():
 def sheet6():
     from tbs_constants import (
         FP_ANGLE_LEG, FP_ANGLE_T, DIBOND_T, MUSLIN_T, MUSLIN_CUT_W, MUSLIN_CUT_H,
-        MAG_SPACING, MAG_D, MAG_H, MAG_STUD_L, MAG_STUD_D, MAG_INSET, MAG_TAPE_W, MAG_TAPE_T, MAG_TAPE_OUT,
+        MAG_SPACING, MAG_D, MAG_H, MAG_STUD_L, MAG_STUD_D, MAG_KNOB_W, MAG_KNOB_L, MAG_INSET, MAG_TAPE_W, MAG_TAPE_T, MAG_TAPE_OUT,
         MAG_N_LONG, MAG_N_SHORT, MAG_N_TOTAL, MAG_TAPE_LEN,
     )
     C_TAPE = "#3C3C44"
@@ -1455,17 +1455,16 @@ def sheet6():
     y_c = y_m + MUSLIN_T
     _rect(ax, mag_cx - MAG_D / 2, y_c, MAG_D, MAG_H, C_MAG, z=7)                    # encased magnet
     _rect(ax, mag_cx - MAG_STUD_D / 2, y_c + MAG_H, MAG_STUD_D, MAG_STUD_L, C_STEEL, z=7)   # M6 stud
-    KNOB_D, KNOB_H = 25, 14                                                         # handling knob (SKU pending — schematic)
-    ax.add_patch(Rectangle((mag_cx - KNOB_D / 2, y_c + MAG_H + 2), KNOB_D, KNOB_H, fc="#2A2A30", ec=OUT, lw=1.0, ls=(0, (3, 2)), alpha=0.35, zorder=8))
+    _rect(ax, mag_cx - MAG_KNOB_W / 2, y_c + MAG_H, MAG_KNOB_W, MAG_KNOB_L, "#3A3A40", z=8)   # two-arm knob (65035K26)
     leader(ax, t, FP_ANGLE_LEG - 12, 14, 54, "frame angle (2×2×1/8 Al)", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax, 110, 1.5, 104, -10, f"ACM backing ({DIBOND_T}mm)", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax, tape_x0 + 3, DIBOND_T + MAG_TAPE_T / 2, 22, 24,
            f"receptive strip, rubber + iron oxide ({MAG_TAPE_W:g}mm)", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax, 120, y_m + MUSLIN_T / 2, 124, 26, "muslin", fs=6, font=FONT, bbox=LBL_BG)
-    leader(ax, mag_cx - 12, y_c + MAG_H, 56, 40,
+    leader(ax, mag_cx - 18, y_c + MAG_H, 56, 40,
            f"encased ceramic magnet\nØ{MAG_D:g} × {MAG_H:g}mm", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax, mag_cx + 12, y_c + MAG_H + 10, 100, 44,
-           f"M6 stud + handling knob\n(knob schematic)", fs=6, font=FONT, bbox=LBL_BG)
+           f"two-arm knob on the M6 stud\n(65035K26, {MAG_KNOB_W}×{MAG_KNOB_L}mm)", fs=6, font=FONT, bbox=LBL_BG)
     draw_dim_h(ax, 0, edge_x, -15, f"{edge_x:g}mm", fs=6, font=FONT, above=False)
     draw_dim_h(ax, edge_x, mag_cx, -8, f"{MAG_INSET}mm", fs=6, font=FONT, above=False)
     draw_dim_h(ax, tape_x0, edge_x, -2, f"{MAG_TAPE_OUT}mm", fs=6, font=FONT, above=False)
@@ -1500,8 +1499,8 @@ def sheet6():
         "MUSLIN MAGNETIC MOUNT — SPEC:",
         f"1. {MAG_N_TOTAL} threaded encased ceramic magnets (Ø{MAG_D:g} × {MAG_H:g}mm, powder-coated steel case, M6 stud — McMaster 5819K127) at {MAG_SPACING}mm pitch on ALL FOUR muslin edges: {MAG_N_LONG} per top/bottom edge, {MAG_N_SHORT} per side (corners on the top/bottom count), {MAG_INSET}mm in from the muslin edge.",
         f"2. Magnet-receptive sheet (rubber + iron oxide, 0.76mm, McMaster 1086N12) cut into {MAG_TAPE_W:g}mm strips and bonded to the ACM under each edge ({MAG_TAPE_LEN/1000:.1f} m), running {MAG_TAPE_OUT}mm outboard of the muslin edge. Rubber faces on both parts keep metal out of the sensitizer.",
-        "3. Pull requirement: ≥7 N (1.6 lbf) per magnet on the receptive strip through one layer of muslin (report §3.3). The 21 lbf rating is on bare iron in direct contact; pull-test a sample on the strip before buying the full set. A plastic knob on each stud places and lifts the magnet by feel.",
-        f"4. Face-mounted: nothing wraps the frame edge, so the bottom (walkway) edge is held too. Magnet + knob stand ~{MAG_H + 2 + 14:g}mm proud of the muslin, toward the pinhole, inside the frame upstand.",
+        "3. Pull requirement: ≥7 N (1.6 lbf) per magnet on the receptive strip through one layer of muslin (report §3.3). The 21 lbf rating is on bare iron in direct contact; pull-test a sample on the strip before buying the full set. A two-arm knob (McMaster 65035K26) on each stud places and lifts the magnet by feel.",
+        f"4. Face-mounted: nothing wraps the frame edge, so the bottom (walkway) edge is held too. Magnet + knob stand {MAG_H + MAG_KNOB_L:g}mm proud of the muslin, toward the pinhole, inside the frame upstand.",
     ]
     draw_notes(ax_b, notes, 2, 96, spacing=10.5, fs=7.5, title_fs=8.5,
                color=DIM, title_color=ANNO, font=FONT, width=92, wrap=150)

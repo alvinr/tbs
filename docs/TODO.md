@@ -200,7 +200,7 @@ Deferred until after the editorial review: it reworks the water system and plumb
 ## 🧲 Muslin mounting — magnets (2026-11-21) — DESIGNED 2026-12-02
 - [x] Design: receptive strip (McMaster 1086N12, rubber + iron oxide, cut to 2in) bonded to the ACM under all four muslin edges; 82 (+8 spare) threaded encased ceramic magnets (McMaster 5819K127, 42mm, powder-coated steel case, M6 stud, 21 lbf) at 150mm, each with a plastic knob. Clamps + HDPE filler removed. Report, Operating Manual, Sheet 6 + layout + Sheet 7, parts, costing, weight updated. Print border (~40mm, magnet marks) accepted 2026-12-02.
 - [ ] **Pull test before ordering the 90 magnets** (film-clamp-mechanism-report §3.3): buy 1 ft of 1086N12 + 3× 5819K127; bond a 2in strip to an ACM offcut; one layer of muslin over it; pull each magnet straight off with a spring scale, dry and with the muslin wetted. Pass = every reading ≥7 N (1.6 lbf). Wide margin → also test the 32mm 5819K118 (9 lbf, $4.06, smaller border); fail → stronger magnet or a steel receiver strip.
-- [ ] **Knob SKU:** plastic knob, M6 × 1 FEMALE thread (≤10mm deep), ~20–30mm grip — none in the registry (the M6/M8 thumbscrews there are male); priced as a $1–2 estimate until chosen.
+- [x] **Knob:** McMaster 65035K26 two-arm knob, M6 × 1 blind thread 12mm deep, $1.80 (2026-12-02).
 
 ## 🚰 End-wall ports
 

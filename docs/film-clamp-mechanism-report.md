@@ -53,8 +53,9 @@ The magnets are threaded encased ceramic discs: a C8 ceramic magnet in a **powde
 powder coat is a polymer skin, so no bare metal touches the sensitizer; a plated finish (nickel, chrome or
 zinc) would leave bare metal in the wet, mildly acidic sensitizer, and cadmium plating is toxic. Ceramic
 magnets resist corrosion, and the case protects them from chipping. The stud faces the pinhole and takes a
-plastic **knob**, so each magnet is placed and lifted by feel under the safelight. Magnet and knob stand
-about 25mm proud of the muslin, inside the frame upstand. Eight spares are carried, in a divided box.
+two-arm **knob** ([McMaster 65035K26](https://www.mcmaster.com/65035K26/), M6 blind thread 12mm deep), so
+each magnet is placed and lifted by feel under the safelight. Magnet and knob stand 28mm proud of the
+muslin, inside the frame upstand. Eight spares are carried, in a divided box.
 
 ### 3.3 Holding Force
 
@@ -99,7 +100,7 @@ as part of the print; the edge brushing works around the magnets, and the image 
 See the **[Master Shopping List, filtered to the muslin mount](master-shopping-list.md?system=clamp)** for the
 parts with suppliers, prices and SKUs.
 
-**Muslin mount cost:** <!-- BEGIN costing:clamp-system-low -->$615<!-- END costing:clamp-system-low --> and up (90 magnets, 90 knobs and 2 ft of receptive sheet; the knob is priced as an estimate until its part is chosen).
+**Muslin mount cost:** <!-- BEGIN costing:clamp-system-low -->$687<!-- END costing:clamp-system-low --> (90 magnets, 90 knobs and 2 ft of receptive sheet).
 
 ---
 
@@ -117,4 +118,5 @@ lengths. The schedule is in the [Operating Manual — Maintenance](operating-man
 2. [McMaster 1086N12 — magnet-receptive sheet](https://www.mcmaster.com/1086N12/) — rubber + iron oxide, adhesive back, 0.03in thick, indoor, 0–160 °F.
 3. [McMaster 5819K127 — threaded encased ceramic disc magnet, 42mm, M6](https://www.mcmaster.com/5819K127/) — powder-coated steel case, C8, 21 lbf max pull on bare iron, 120 °F max.
 4. [McMaster 5819K118 — threaded encased ceramic disc magnet, 32mm, M6](https://www.mcmaster.com/5819K118/) — 9 lbf; the cheaper alternative if the pull test allows.
-5. [Photosensitive Plane Options §3](photosensitive-plane-options.md) — sensitizer volume per square meter.
+5. [McMaster 65035K26 — two-arm knob, M6 × 1](https://www.mcmaster.com/65035K26/) — 29mm span, 19mm long, blind thread 12mm deep.
+6. [Photosensitive Plane Options §3](photosensitive-plane-options.md) — sensitizer volume per square meter.

@@ -1201,6 +1201,8 @@ MAG_D        = 42       # magnet OD (mm) — ceramic C8 in a powder-coated steel
 MAG_H        = 9        # magnet case thickness (mm) — standing proud of the muslin, before the stud + knob
 MAG_STUD_L   = 10       # M6 × 1 stud length (mm) — the handling knob screws on
 MAG_STUD_D   = 6        # stud thread (mm), M6
+MAG_KNOB_W   = 29       # two-arm knob span (mm) — McMaster 65035K26, M6 × 1 blind thread 12mm deep
+MAG_KNOB_L   = 19       # knob length (mm) — seats on the magnet; magnet + knob = MAG_H + MAG_KNOB_L proud
 MAG_INSET    = 19       # magnet center inboard of the muslin edge (mm) — centered on the strip (50.8/2 − 6)
 MAG_TAPE_W   = 50.8     # receptive strip width (mm) — 2in, cut across the 24-3/8in sheet (the 42mm face sits on it)
 MAG_TAPE_T   = 0.76     # receptive sheet thickness (mm) — 0.03in, McMaster 1086N12

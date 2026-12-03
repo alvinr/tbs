@@ -26,7 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
-_Nothing yet — add a bullet per notable change here as work lands._
+- **Brown and Waste drains are pumped by design.** The totes can never drain fully by gravity, and the on-site emptying logistics are unknown, so the energy budget assumes P-05 / P-03 run for the full volume; a gravity assist would need the drain ports and routing changed significantly. The Water System Report §7 records why, and its §5 pipe-size line now matches the ½in system (only the filter-skid inter-stage is 1in).
 
 ## [0.20] — 2026-12-03
 

@@ -225,8 +225,8 @@ The tray and the spray-bar gantry are specified in the [Processing Tray & Spray 
 ## 5. Plumbing Specification
 
 Pipe sizing, fittings, joints, and the PVC Sch-40 material choice are specified in the
-[Plumbing Report §4](plumbing-report.md). All pump-driven runs are 1/2", matching the Shurflo 2088 ports;
-larger pipe is used only for the gravity fill/drain lines at the bulkhead ports and the filter outlet.
+[Plumbing Report §4](plumbing-report.md). Water lines are 1/2", matching the Shurflo 2088 ports;
+only the filter-skid inter-stage stays 1", between the Big Blue 1" NPT ports.
 
 ---
 
@@ -272,8 +272,11 @@ system be filled and drained from a bowser or tanker without opening the cargo d
 | X3 — Drain Brown | Used-water drain (P-05) | IBC-3 |
 | X4 — Drain Waste | Waste drain (P-03) | IBC-4 |
 
-X3 and X4 sit above the bottom-tier totes, so Brown and Waste cannot drain out by gravity — they leave
-only when P-05 / P-03 pump them. CV-1 stops backflow out of X1. Each port takes a tethered camlock dust
+X3 and X4 sit above the bottom-tier totes, so Brown and Waste leave only when P-05 / P-03 pump them.
+The drain is pumped by design. The totes can never drain fully by gravity, so a pump is needed to finish
+every drain; and how the totes are emptied on site is not known ahead of time, so the energy budget assumes
+each pump runs for the full volume ([Daily Consumption Report](daily-consumption-report.md)). A gravity
+assist would need the drain ports and their routing changed substantially, so it is not used. CV-1 stops backflow out of X1. Each port takes a tethered camlock dust
 cap whenever no hose is connected.
 
 Every tote fills through its top cap. The stacked totes leave only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm of headroom

@@ -227,14 +227,13 @@ Deferred until after the editorial review: it reworks the water system and plumb
 
 ## 🚰 X3/X4 drain ports vs gravity drain — energy budget (2026-11-19)
 
-- [ ] **Decide the X3/X4 end-wall port heights for a gravity drain.** X3 is at Z1502 and X4 at Z1620
-  (`EXT_DRAIN_3_H` / `EXT_DRAIN_4_H`, set by the P-05 / P-03 discharge runs). Both are above the
-  bottom-tier totes, so IBC-3 / IBC-4 can't gravity-drain through them. Options: drop the ports low
-  (near the tote outlets), or accept fully pumped drains.
-- [ ] **Energy budget follows that decision.** `calculate_energy_budget.py` models the end-of-day
-  Brown/Waste pump-out as gravity-assisted, pumping only `DRAIN_RESIDUAL_L` (120L per tote). At the
-  current port heights P-05 / P-03 pump the full volume. Re-cost the drain run (and its report
-  figures) once the port heights are settled.
+- [x] **Decide the X3/X4 end-wall port heights for a gravity drain.** DECIDED 2026-12-03: fully pumped
+  drains; the ports stay where the P-05 / P-03 discharge runs put them. The totes can never drain fully by
+  gravity, so the pump is needed to finish every drain; the on-site emptying logistics are unknown, so the
+  pump is assumed to run; a gravity assist would need the ports and routing changed significantly.
+  Rationale recorded in Water System Report §7.
+- [x] **Energy budget follows that decision.** `calculate_energy_budget.py` already pumps the full
+  volume per tote (Daily Consumption report §6); no change needed.
 
 ## 🏷️ parts.py — tag each part with a layout ZONE, add a zone filter to the BOM page (2026-11-18)
 

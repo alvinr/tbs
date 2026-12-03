@@ -92,7 +92,7 @@ totes are emptied roughly **every ~5 days, not every evening** — the camera ca
 site for several days between dump runs.
 
 X3 and X4 sit above the bottom-tier totes, so each tote is **pumped out entirely** — nothing
-drains by gravity. Over a resupply run each collection tote holds ~<!-- BEGIN energy:drain-l-tote -->622<!-- END energy:drain-l-tote --> L:
+drains by gravity, by design ([Water System Report §7](water-system-report.md)). Over a resupply run each collection tote holds ~<!-- BEGIN energy:drain-l-tote -->622<!-- END energy:drain-l-tote --> L:
 
 | Pump | Tank | Volume pumped | Min @ 3.5 GPM | Wh @ <!-- BEGIN energy:pump-w -->62<!-- END energy:pump-w --> W |
 |---|---|--:|--:|--:|

@@ -984,10 +984,10 @@ PARTS: list[Part] = [
          "film", 40, "ea", 7.53 / 100, 7.53 / 100, "McMaster-Carr", part_no="90591A161", url="https://www.mcmaster.com/90591A161/", spec="Plain hex nut — M8 right-rail fixing (×8) + J1/J2 cross-slide through-bolts (×32, 2026-09-06). Pitch M8×1.25 coarse — confirmed vs 90591A161 PDF (matches the bolt). $7.53/pack of 100."),
     # ═══ clamp (film-clamp-mechanism-report §4) — the muslin MAGNETIC MOUNT; split out of FILM; itemized,
     # sums to the FILM muslin-mount lines. SKUs owner-sourced (estimate bands until firmed). ═══
-    Part("muslin-magnet", "Neodymium disc magnet, 1in OD × 1/8in, N52, through-thickness (McMaster 5862K107)", "fasteners-hardware",
+    Part("muslin-magnet", "Neodymium disc magnet, 1in OD × 1/8in, N52, through-thickness, POWDER-COATED", "fasteners-hardware",
          "clamp", MAG_N_TOTAL + 8, "ea", 5.03, 5.03, "McMaster-Carr", part_no="5862K107", url="https://www.mcmaster.com/5862K107/",
-         note="price 2026-12-02 (McMaster 5862K107, $5.03 ea at 50-up)",
-         spec=f"Holds the muslin to the receptive strip — {MAG_N_TOTAL} on all four edges + 8 spares. 16 lbf max pull (on thick steel). Nickel-plated, so each disc gets a rubber skin (dip coat or an adhesive rubber face) before use — no bare plating may touch the sensitizer, and McMaster notes the plating wears with friction. Requirement: ≥7 N (1.6 lbf) on the receptive strip THROUGH one layer of muslin (film-clamp-mechanism-report §3.3) — pull-test a sample first; fallback 5862K154 (1/16in, 8 lbf, $2.80) only if the test shows margin."),
+         note="SKU pending — powder-coated variant; priced on the nickel-plated 5862K107 ($5.03 ea at 50-up, 2026-12-02) until chosen",
+         spec=f"Holds the muslin to the receptive strip — {MAG_N_TOTAL} on all four edges + 8 spares. 1in × 1/8in N52, magnetized through the thickness, POWDER-COATED: a polymer skin, so no metal touches the sensitizer (nickel/chrome/zinc plating is bare metal; cadmium is toxic). Requirement: ≥7 N (1.6 lbf) on the receptive strip THROUGH one layer of muslin (film-clamp-mechanism-report §3.3) — pull-test a sample first; the 1/16in disc (8 lbf) only if the test shows margin."),
     Part("muslin-magnet-tape", "Magnet-receptive sheet, rubber + iron oxide, adhesive back, 0.03in × 24-3/8in (McMaster 1086N12)", "adhesives-finishes",
          "clamp", 2, "ft", 10.05, 10.05, "McMaster-Carr", part_no="1086N12", url="https://www.mcmaster.com/1086N12/",
          note="price 2026-12-02 (McMaster 1086N12, $10.05/ft)",

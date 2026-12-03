@@ -16,7 +16,7 @@ Sheet 2 — Elevations: side elevation (tilt) + plan cross-section (swing)
 Sheet 3 — Corner carriage detail: acetal skate on U-channel + capture sections + cross-slide + U-joint
 Sheet 4 — Rail mounting & transport drop-in: left split (stub + removable + bridge) · right flanged · stub clamp
 Sheet 5 — Movement specification table & BOM
-Sheet 6 — Muslin magnetic mount: receptive strip + rubber-skinned disc magnets
+Sheet 6 — Muslin magnetic mount: receptive strip + powder-coated disc magnets
 Sheet 7 — System schematic: four-corner frame front elevation
 """
 
@@ -1419,7 +1419,7 @@ def sheet5():
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# Sheet 6 — Muslin magnetic mount: receptive strip on the ACM + rubber-skinned disc magnets
+# Sheet 6 — Muslin magnetic mount: receptive strip on the ACM + powder-coated disc magnets
 #
 #   A (top-left):  Section through a side edge at a magnet
 #   B (top-right): Plan of the top-left corner (strip, magnet pitch)
@@ -1459,7 +1459,7 @@ def sheet6():
            f"receptive strip, rubber + iron oxide ({MAG_TAPE_W:g}mm)", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax, 112, y_m + MUSLIN_T / 2, 100, 20, "muslin", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax, mag_cx + 6, y_m + MUSLIN_T + MAG_H, 84, 36,
-           f"N52 disc magnet Ø{MAG_D:g}\nrubber-skinned, {MAG_H:g}mm", fs=6, font=FONT, bbox=LBL_BG)
+           f"N52 disc magnet Ø{MAG_D:g}\npowder-coated, {MAG_H:g}mm", fs=6, font=FONT, bbox=LBL_BG)
     draw_dim_h(ax, 0, edge_x, -15, f"{edge_x:g}mm", fs=6, font=FONT, above=False)
     draw_dim_h(ax, edge_x, mag_cx, y_m + MUSLIN_T + MAG_H + 4, f"{MAG_INSET}mm", fs=6, font=FONT)
     draw_dim_h(ax, tape_x0, edge_x, -2, f"{MAG_TAPE_OUT}mm", fs=6, font=FONT, above=False)
@@ -1492,7 +1492,7 @@ def sheet6():
     ax_b.set_facecolor(BG); ax_b.set_xlim(0, 100); ax_b.set_ylim(0, 100); ax_b.axis("off")
     notes = [
         "MUSLIN MAGNETIC MOUNT — SPEC:",
-        f"1. {MAG_N_TOTAL} N52 disc magnets, 1in × 1/8in (McMaster 5862K107), each rubber-skinned ({MAG_H:g}mm overall), at {MAG_SPACING}mm pitch on ALL FOUR muslin edges: {MAG_N_LONG} per top/bottom edge, {MAG_N_SHORT} per side (corners on the top/bottom count), {MAG_INSET}mm in from the muslin edge.",
+        f"1. {MAG_N_TOTAL} N52 disc magnets, 1in × 1/8in, powder-coated ({MAG_H:g}mm overall), at {MAG_SPACING}mm pitch on ALL FOUR muslin edges: {MAG_N_LONG} per top/bottom edge, {MAG_N_SHORT} per side (corners on the top/bottom count), {MAG_INSET}mm in from the muslin edge.",
         f"2. Magnet-receptive sheet (rubber + iron oxide, 0.76mm, McMaster 1086N12) cut into {MAG_TAPE_W:g}mm strips and bonded to the ACM under each edge ({MAG_TAPE_LEN/1000:.1f} m), running {MAG_TAPE_OUT}mm outboard of the muslin edge. Rubber faces on both parts keep metal out of the sensitizer.",
         "3. Pull requirement: ≥7 N (1.6 lbf) per magnet on the receptive strip through one layer of muslin (report §3.3). The 16 lbf rating is on thick steel; pull-test a sample on the strip before buying the full set.",
         f"4. Face-mounted: nothing wraps the frame edge, so the bottom (walkway) edge is held too; magnets stand {MAG_H}mm proud of the muslin, toward the pinhole, inside the {edge_z:g}–{edge_x:g}mm margin between muslin and frame.",
@@ -1504,7 +1504,7 @@ def sheet6():
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET 6 OF 18",
                 drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Muslin magnetic mount — receptive strip + rubber-skinned N52 disc magnets (section, corner plan, spec)",
+                subtitle="Muslin magnetic mount — receptive strip + powder-coated N52 disc magnets (section, corner plan, spec)",
                 scale_note="VIEW A 1:1 · VIEW B PLAN · mm",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)

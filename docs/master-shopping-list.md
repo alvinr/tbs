@@ -267,7 +267,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [1/8" 18-8 SS blind rivets — housing→frame lap (100-pack)](https://www.mcmaster.com/97525A435/) (97525A435) | 1 pack-100 | McMaster-Carr | lightlock | $15 |
 | [1/8" 18-8 SS blind rivets — shell→cap lap (100-pack)](https://www.mcmaster.com/97525A425/) (97525A425) | 1 pack-100 | McMaster-Carr | lightlock | $14 |
 | Misc. conversion hardware (contingency buffer) | 1 lot | Local fab | interior | $80–$130 |
-| [Neodymium disc magnet, 1in OD × 1/8in, N52, through-thickness (McMaster 5862K107)](https://www.mcmaster.com/5862K107/) (5862K107) | 90 ea | McMaster-Carr | clamp | $453 |
+| [Neodymium disc magnet, 1in OD × 1/8in, N52, through-thickness, POWDER-COATED](https://www.mcmaster.com/5862K107/) (5862K107) | 90 ea | McMaster-Carr | clamp | $453 |
 | [Draw latch — apron pull-out strips (McMaster 1590A13, 10-pack — 8 used)](https://www.mcmaster.com/1590A13/) (1590A13) | 1 10-pack | McMaster-Carr | panel | $10 |
 | Webbing stow strap w/ cam buckle — pull-out strips (×2) | 2 ea | Amazon | panel | $16–$22 |
 | [Lift-and-turn tight-hold cam latch (McMaster 1619A74)](https://www.mcmaster.com/1619A74/) (1619A74) | 2 ea | McMaster-Carr | panel | $61 |

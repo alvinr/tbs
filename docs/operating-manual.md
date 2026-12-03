@@ -791,7 +791,7 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Interval | Task |
 |----------|------|
 | After each session | Rinse the magnets in clean water and dry them (sensitizer residue); wipe the receptive tape |
-| Before each session | Count the magnets (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> + spares) and check none has a split rubber coat |
+| Before each session | Count the magnets (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> + spares) and set aside any whose powder coat is chipped through to metal |
 | Monthly | Check the receptive tape is bonded flat on all four edges; re-press or replace any lifted length |
 | Every 6 months | Verify the magnets hold the muslin taut under gravity at <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt |
 

@@ -46,12 +46,13 @@ touches the sensitizer. It is rated for indoor use from 0 to 160 °F, which cove
 
 ### 3.2 Magnets
 
-The magnets are 1in × 1/8in N52 neodymium discs, magnetized through the thickness, rated 16 lbf on thick
-steel ([McMaster 5862K107](https://www.mcmaster.com/5862K107/)). They are nickel-plated, and the plating
-wears with friction, so each disc is given a **rubber skin** (a dip coat, or an adhesive rubber face)
-before use: no plating may touch the sensitizer, and the rubber grips the fabric. With the skin, each
-magnet stands about 3.7mm proud of the muslin. Eight spares are carried. The magnets are stored in a
-divided box, because loose discs snap together.
+The magnets are 1in × 1/8in N52 neodymium discs, magnetized through the thickness, **powder-coated**.
+The powder coat is a polymer skin, so no metal touches the sensitizer and the coat grips the fabric; a
+plated finish (nickel, chrome or zinc) would leave bare metal in the wet, mildly acidic sensitizer, and
+cadmium plating is toxic. The equivalent nickel-plated disc is rated 16 lbf on thick steel
+([McMaster 5862K107](https://www.mcmaster.com/5862K107/)). Each magnet stands about 3.3mm proud of the
+muslin. Eight spares are carried. The magnets are stored in a divided box, because loose discs snap
+together.
 
 ### 3.3 Holding Force
 
@@ -76,8 +77,8 @@ spring scale. If they hold well above 7 N, the thinner 1/16in disc
 ### 3.4 Coating Around the Magnets
 
 The sensitizer is applied with the muslin mounted ([Operating Manual §2.5](operating-manual.md)), so each
-magnet leaves a small uncoated, unexposed disc in the outer ~26mm of the muslin. The edge brushing works
-around them. The image area inside that border is unaffected.
+magnet leaves a small uncoated, unexposed disc in the outer ~26mm of the muslin. That border is accepted
+as part of the print; the edge brushing works around the magnets, and the image inside it is unaffected.
 
 ---
 
@@ -93,7 +94,7 @@ parts with suppliers, prices and SKUs.
 ## 5. Maintenance
 
 The magnets are rinsed and dried after each session, since they sit in the sensitizer; a disc whose
-rubber skin splits is re-skinned or replaced. The receptive strip is a long-life part, checked for lifted
+powder coat chips through to metal is replaced. The receptive strip is a long-life part, checked for lifted
 lengths. The schedule is in the [Operating Manual — Maintenance](operating-manual.md#10-maintenance).
 
 ---
@@ -102,6 +103,6 @@ lengths. The schedule is in the [Operating Manual — Maintenance](operating-man
 
 1. [Film Plane Mechanism Report](film-plane-mechanism-report.md) — the rigid film plane and its ACM backing that the mount sits on.
 2. [McMaster 1086N12 — magnet-receptive sheet](https://www.mcmaster.com/1086N12/) — rubber + iron oxide, adhesive back, 0.03in thick, indoor, 0–160 °F.
-3. [McMaster 5862K107 — N52 disc magnet, 1in × 1/8in](https://www.mcmaster.com/5862K107/) — 16 lbf max pull, nickel-plated.
+3. [McMaster 5862K107 — N52 disc magnet, 1in × 1/8in](https://www.mcmaster.com/5862K107/) — 16 lbf max pull (nickel-plated equivalent of the powder-coated disc).
 4. [McMaster 5862K154 — N52 disc magnet, 1in × 1/16in](https://www.mcmaster.com/5862K154/) — 8 lbf; the cheaper alternative if the pull test allows.
 5. [Photosensitive Plane Options §3](photosensitive-plane-options.md) — sensitizer volume per square meter.

@@ -200,7 +200,7 @@ Deferred until after the editorial review: it reworks the water system and plumb
 ## 🧲 Muslin mounting — magnets (2026-11-21) — DESIGNED 2026-12-02
 - [x] Design: receptive strip (McMaster 1086N12, rubber + iron oxide, cut to 1in) bonded to the ACM under all four muslin edges; 82 (+8 spare) N52 1in × 1/8in disc magnets (McMaster 5862K107) at 150mm. Clamps + HDPE filler removed. Report, Operating Manual §2.2/§4.1/§5.5/maintenance, Sheet 6 + layout + Sheet 7, parts, costing, weight all updated.
 - [ ] **Pull test before buying the set:** a few 5862K107 discs on a 1086N12 sample strip, through one layer of muslin — need ≥7 N (1.6 lbf) each (report §3.3). If well above, the 1/16in 5862K154 (8 lbf, $2.80) is a cheaper option.
-- [ ] **Rubber skin for the discs** (nickel plating must not touch the sensitizer): choose dip coat vs adhesive rubber face; add the part.
+- [ ] **Powder-coated disc SKU** (decided 2026-12-02: powder coat — polymer skin, no metal in the sensitizer): source a 1in × 1/8in N52 powder-coated disc; the registry is priced on the nickel-plated 5862K107 until then. Print border (~26mm, magnet marks) accepted 2026-12-02.
 
 ## 🚰 End-wall ports
 

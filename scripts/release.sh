@@ -79,7 +79,7 @@ git commit -q -m "release $VERSION"
 # RELEASE.md (single source, via tbs_version), so the site footer + PDF stamp pick up $VERSION
 # automatically — nothing else to bump.
 echo "Publishing site + brochure at $VERSION ..."
-PATH=/usr/bin:$PATH bash "$SCRIPT_DIR/scripts/publish.sh"
+bash "$SCRIPT_DIR/scripts/publish.sh"
 
 git tag -a "$VERSION" -m "Release $VERSION"
 git push origin HEAD --follow-tags

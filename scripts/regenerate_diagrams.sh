@@ -4,13 +4,13 @@
 #
 # regenerate_diagrams.sh — re-run every diagram generator that draws a title block, so the version
 # stamp (left cell, read from RELEASE.md via tbs_version) is current. Run after a RELEASE.md version
-# bump (release.sh calls this) or after a title_block change. Uses /usr/bin/python3 (matplotlib).
+# bump (release.sh calls this) or after a title_block change. Uses the activated venv python3.
 #
 #   bash scripts/regenerate_diagrams.sh
 set -uo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"   # repo root (this script lives in scripts/)
 GEN_DIR="$ROOT/src/generators"
-PY="${PY:-/usr/bin/python3}"
+PY="${PY:-python3}"
 
 fail=0
 for f in "$GEN_DIR"/generate_*.py; do

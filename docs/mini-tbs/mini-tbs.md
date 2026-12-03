@@ -19,7 +19,7 @@ A classroom-ready design for teaching **pinhole photography** — its process an
 
 ![TBS-002 design — two-box camera with a hinged film-plane panel cut from the box wall, plan view, and pinhole face](../assets/mini-tbs-sheet1.png)
 
-The camera is two U-Haul Medium boxes joined end-to-end: a sealed **camera box** (the pinhole, and the dark interior where the image forms) and a light-sealed **prep box** (the coating workspace). The film plane is a panel cut from the wall between the two boxes, hinged along its bottom edge: it folds down into the prep box to hold the paper for coating, then folds up to stand facing the pinhole during exposure. The prep box's end face carries two arm sleeves — students reach in to coat the paper in the dark without opening the box — and the finished print is lifted out in daylight through the box's own **top flaps** (the boxes are built flaps-up, and joined with grey tape). The camera *is* its own darkroom, so the whole activity happens in a normal classroom.
+The camera is two U-Haul Medium boxes joined end-to-end: a sealed **camera box** (the pinhole, and the dark interior where the image forms) and a light-sealed **prep box** (the coating workspace). The film plane is a panel cut from the wall between the two boxes, hinged along its bottom edge: it folds down into the prep box to hold the paper for coating, then folds up to stand facing the pinhole during exposure. The prep box's end face carries two arm sleeves — students reach in to coat the paper in the dark without opening the box — and the finished print is lifted out through the box's own **top flaps**, indoors (the boxes are built flaps-up, and joined with grey tape). The camera *is* its own darkroom, so the whole activity happens in a normal classroom.
 
 <!-- brochure:skip -->
 📄 **[Printable Instructions (PDF)](../assets/tbs-002-brochure.pdf)** — the complete teaching and build guide as a print-ready booklet to download and hand out.
@@ -88,7 +88,7 @@ Once the camera is built — a one-time project of about one to two hours (Part 
 |---|---|---|---|
 | **1. Coat** | Inside the prep box (its own darkroom) | ~10 min + 15 min tack-dry | Reaching through the arm sleeves, one student brushes the sensitizer onto the paper (§11); another times the dry. |
 | **2. Compose and expose** | Outdoors, full sun | 10–40 min, unattended | The group aims the camera and opens the shutter (§12); the wait is the lesson — nothing may move. |
-| **3. Develop** | Indoors or shade, then daylight | ~15 min wash, then dry | One student rinses the print in plain water while the class watches the blue appear (§13). |
+| **3. Develop** | Indoors, out of direct sun, then anywhere once washed | ~15 min wash, then dry | One student rinses the print in plain water while the class watches the blue appear (§13). |
 
 **Make it an experiment.** The single most valuable thing a class can do is *bracket* the first exposure — make three prints of the same scene at the calculated time, at +50%, and at −25% (§8) — then compare them and reason about which is right and why. That is the scientific method in one afternoon: predict with the formula, change one variable (time), observe the result, and draw a conclusion. Older students extend it — vary the pinhole diameter, the subject contrast, or the sky conditions, and record what each change does.
 
@@ -254,7 +254,7 @@ For compound conditions, multiply the factors: thin haze + early morning = ×3.0
 The Mini-TBS uses two identical U-Haul Medium boxes joined end-to-end:
 
 - [ ] **Camera box** (left in diagram): Sealed, light-tight. Contains the pinhole and light cone. The hinged panel stands in the opening as the film plane during exposure.
-- [ ] **Prep box** (right in diagram): Light-sealed workspace for chemistry, coating, and drying. Its end face carries the arm sleeves; the finished print is removed in daylight through the box's own **top flaps** (§9.7).
+- [ ] **Prep box** (right in diagram): Light-sealed workspace for chemistry, coating, and drying. Its end face carries the arm sleeves; the finished print is removed indoors through the box's own **top flaps** (§9.7).
 
 The two adjacent walls between the boxes become the film-plane mechanism. On the **camera box**, a rectangular window is cut out and removed. On the **prep box**, a matching rectangle is cut on three sides only — the **bottom edge is left attached as a hinge**. The window is sized to the 10 × 14" print (about 16 × 11"), not the whole wall, and is **centered** on the face so the pinhole lines up with the middle of the sheet. The panel folds **down** into the prep box for coating, then folds back **up** to stand in the window as the film plane, facing the pinhole. No separate board is needed: the film plane is the box's own cardboard. Arm sleeves on the prep box end face give the operator sealed access to coat and mount paper.
 
@@ -308,7 +308,7 @@ The film-plane panel needs no material of its own — it is cut from the prep bo
 - [ ] Aluminum beverage can (empty, clean, dry)
 - [ ] 400-grit and 600-grit sandpaper
 - [ ] 1/32" (0.794mm) drill bit
-- [ ] Pin vise (hand-held chuck for small drill bits — ~$5 at Home Depot)
+- [ ] Pin vise (hand-held chuck for small drill bits — ~$5 at Home Depot, or insert the drill bit into a cork from a bottle)
 
 **Procedure:**
 
@@ -370,14 +370,14 @@ Use a **black, opaque** bag (a translucent one leaks light), double-tape the sea
 
 ### 9.7 Print Extraction — the Prep-Box Top Flaps
 
-Because the boxes are built **flaps-up** (§9.1), the prep box's own **top flaps** are the extraction opening — no custom-cut wall is needed. After exposure the cyanotype print is no longer UV-sensitive and can be handled in full daylight, so the top flaps simply fold open to lift the print out.
+Because the boxes are built **flaps-up** (§9.1), the prep box's own **top flaps** are the extraction opening — no custom-cut wall is needed. Until it is washed, the unexposed sensitizer in the print's highlights is still UV-sensitive, so the flaps are opened indoors under ordinary room light (which carries little UV), away from windows and sun, and the print goes straight to the wash. Once washed, it can go anywhere.
 
 **Procedure:**
 
 1. [ ] During the dark steps (mixing, coating, tack-drying) and the exposure, fold the prep box's top flaps shut and **tape them closed with masking tape** so the box is light-tight. (Masking tape peels cleanly for repeated opening — the duct tape is saved for the permanent joints.)
-2. [ ] **To load or extract (room light / daylight-safe):** peel the masking tape and fold the top flaps open. Before coating this is how you pin the paper and set the chemistry inside; after exposure it is how you fold the panel down, unpin the print, and lift it out to wash externally (§13).
+2. [ ] **To load or extract (indoor room light, out of direct sun):** peel the masking tape and fold the top flaps open. Before coating this is how you pin the paper and set the chemistry inside; after exposure it is how you fold the panel down, unpin the print, and lift it out to wash externally (§13).
 
-**Note:** The top flaps only need to be light-tight from the moment you mix the sensitizer until the exposure ends. Before that (loading dry paper and chemistry) and after it (removing and washing the print), they can be open in room light.
+**Note:** The top flaps must be light-tight from the moment you mix the sensitizer until the exposure ends. Before that (loading dry paper and chemistry) they can be open in room light. After the exposure they open in indoor room light only, away from daylight, until the print is in the wash.
 
 ### 9.8 Substrate: Watercolor Paper
 
@@ -489,7 +489,7 @@ Working life: 4–6 hours after mixing. Discard unused mixed solution.
 6. Open the shutter. Start the timer.
 7. **Do not move the assembly** during exposure. Do not stand in front of the pinhole or allow shadows to cross it.
 8. At the calculated exposure time, close the shutter.
-9. Bring the assembly inside or into shade.
+9. Bring the assembly indoors, with the flaps still taped, before opening it (§13).
 
 ---
 
@@ -499,7 +499,7 @@ Working life: 4–6 hours after mixing. Discard unused mixed solution.
 
 **Procedure:**
 
-1. Open the prep box top flaps (see §9.7). After exposure, cyanotype is no longer light-sensitive — full daylight during removal is safe. Fold the film-plane panel down from the upright position, unpin the paper from the panel, and lift the print out through the top.
+1. Indoors, away from windows and direct sun, open the prep box top flaps (§9.7). The unwashed print is still UV-sensitive in its highlights, so move it to the wash without delay. Fold the film-plane panel down from the upright position, unpin the paper from the panel, and lift the print out through the top.
 2. **Wash 1:** Submerge the print in cold water in the tray for 5 minutes, agitating gently. The water turns yellow-green as unreacted sensitizer clears — normal and non-toxic.
 3. **Wash 2:** Empty the tray, refill with fresh cold water, and wash 5 more minutes.
 4. **Check:** the image should show deep Prussian-blue shadows against white or off-white highlights.

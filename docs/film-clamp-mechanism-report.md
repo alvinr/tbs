@@ -73,9 +73,18 @@ plane is upright:
 The side and bottom magnets add to this, and at the 40° tilt the load is shared across all four edges.
 The magnets' 21 lbf rating is on bare iron in direct contact; on a thin iron-oxide sheet, through a layer
 of muslin, the pull is a fraction of it, which is why the 42mm size is chosen over the 32mm (9 lbf).
-**Before buying the full set, pull-test a few magnets on a sample strip** with a spring scale. If they hold
-well above 7 N, the 32mm magnet ([McMaster 5819K118](https://www.mcmaster.com/5819K118/)) is a cheaper
-alternative with a smaller print border.
+The required pull is confirmed by test before the full set is bought.
+
+> **⚠ Pull test — before ordering the 90 magnets.** Buy 1 ft of receptive sheet and three magnets.
+> 1. Bond a 2in strip to an ACM offcut, as on the film plane.
+> 2. Lay one layer of muslin over it and set a magnet on top.
+> 3. Pull each magnet straight off with a spring scale (with a hook on the knob or stud), dry and then
+>    with the muslin wetted.
+> 4. **Pass:** every reading ≥ 7 N (1.6 lbf).
+>
+> If they pass with a wide margin, the 32mm magnet ([McMaster 5819K118](https://www.mcmaster.com/5819K118/),
+> 9 lbf) is a cheaper alternative with a smaller print border; test it the same way. If they fail, the
+> design needs a stronger magnet or a steel receiver strip.
 
 ### 3.4 Coating Around the Magnets
 

@@ -427,12 +427,12 @@ sheet in lens mode is a different matter ([Lens Options §8](lens-options.md)).
 ## 11. Mounting on the Film Plane
 
 Every material mounts on the **film plane's rigid ACM backing**, not the corrugated container wall — the plane is
-a movable, flat rectangle ([Film Plane Report](film-plane-mechanism-report.md)). The muslin is clamped at its
-edges ([Film Clamp Mechanism](film-clamp-mechanism-report.md); [Operating Manual §2.2](operating-manual.md)).
+a movable, flat rectangle ([Film Plane Report](film-plane-mechanism-report.md)). The muslin is held at its
+edges by magnets ([Muslin Magnetic Mount](film-clamp-mechanism-report.md); [Operating Manual §2.2](operating-manual.md)).
 
 | Material | Attachment |
 |---|---|
-| Fabric (muslin, canvas) | Edge clamps, tensioned flat — wrinkles show in the image |
+| Fabric (muslin, canvas) | Edge magnets on a receptive strip, tensioned flat — wrinkles show in the image |
 | Paper strips | Photo-safe double-sided tape to the backing; seams taped on the reverse |
 | Liquid Light on ACM | Coated directly; no secondary mounting |
 | Liquid Light on boards | Boards fixed to the backing |

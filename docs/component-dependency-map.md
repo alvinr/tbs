@@ -87,11 +87,11 @@ aluminum** angle frame (expendable) + corner L-brackets, 4× **3×1.5 6061 Al U-
 on Ø10 304 axle pins), **8× 304 flat-bar cross-slides (Z tilt + X swing) on UHMW self-lube pads +
 adjustable gibs** (the 2-axis corner stage that absorbs the rigid-rotation arc travel), 4× **Belden
 SSNBUJ750x3/8KB U-joints** (stainless, factory-booted (integral)), 12× cam-lever rail clamps, **single rigid ACM
-backing panel**, 58× nylon spring clamps
-at <!-- BEGIN fact:clamp_spacing_mm -->150<!-- END fact:clamp_spacing_mm -->mm centers (muslin attachment). The plane stays a fixed-size flat rectangle — it does not
+backing panel**, <!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> disc magnets
+at <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm on a receptive strip (muslin mount, all four edges). The plane stays a fixed-size flat rectangle — it does not
 stretch or twist; single-axis tilt/swing envelope (tilt ±40° / swing ±28°).*
 
-*Reports: [Film Plane Mechanism](film-plane-mechanism-report.md) §4/§5/§7 (mechanism design, tilt/swing configurations, parts list); [Muslin Clamp System](film-clamp-mechanism-report.md) §2/§3 (spring-clip layout + jaw mechanism).*
+*Reports: [Film Plane Mechanism](film-plane-mechanism-report.md) §4/§5/§7 (mechanism design, tilt/swing configurations, parts list); [Muslin Magnetic Mount](film-clamp-mechanism-report.md) §2/§3 (magnet layout, receptive strip, holding force).*
 
 *Diagrams: floor plan (FP), line of sight (LOS), assembly overview (AO), assembly fabrication (AF), film plane mechanism (FPM), film plane distortion (FPD).*
 

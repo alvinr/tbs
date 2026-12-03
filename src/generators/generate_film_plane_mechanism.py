@@ -16,7 +16,7 @@ Sheet 2 — Elevations: side elevation (tilt) + plan cross-section (swing)
 Sheet 3 — Corner carriage detail: acetal skate on U-channel + capture sections + cross-slide + U-joint
 Sheet 4 — Rail mounting & transport drop-in: left split (stub + removable + bridge) · right flanged · stub clamp
 Sheet 5 — Movement specification table & BOM
-Sheet 6 — Muslin clamp detail: off-the-shelf nylon spring clamp + HDPE filler
+Sheet 6 — Muslin magnetic mount: receptive strip + rubber-skinned disc magnets
 Sheet 7 — System schematic: four-corner frame front elevation
 """
 
@@ -26,7 +26,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 
-from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, CLAMP_SPACING, CLAMP_N_TOTAL, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
+from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_TRAVEL, XSLIDE_X_TRAVEL, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, UJOINT_BORE, UJOINT_OD, UJOINT_LEN, UJOINT_ANGLE, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z
 from tbs_constants import PH_D, PH_FNO  # noqa: E402
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
@@ -1419,44 +1419,93 @@ def sheet5():
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# Sheet 6 — Muslin Clamp Detail: off-the-shelf nylon spring clamp + HDPE filler
+# Sheet 6 — Muslin magnetic mount: receptive strip on the ACM + rubber-skinned disc magnets
 #
-# Three sub-panels:
-#   A (top-left):  Section — nylon spring clamp biting the ALU-angle + HDPE-filler + ACM sandwich
-#   B (top-right): Clamp notes
-#   C (bottom):    Layout — clamps on top + 2 side edges (bottom omitted for walkway clearance)
+#   A (top-left):  Section through a side edge at a magnet
+#   B (top-right): Plan of the top-left corner (strip, magnet pitch)
+#   Notes (bottom): spec
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet6():
     from tbs_constants import (
-        FP_ANGLE_LEG, FP_ANGLE_T, DIBOND_T, MUSLIN_T,
-        CLAMP_SPACING, CLAMP_FILLER_D, CLAMP_N_TOTAL, CLAMP_N_HORIZ, CLAMP_N_VERT,
+        FP_ANGLE_LEG, FP_ANGLE_T, DIBOND_T, MUSLIN_T, MUSLIN_CUT_W, MUSLIN_CUT_H,
+        MAG_SPACING, MAG_D, MAG_H, MAG_INSET, MAG_TAPE_W, MAG_TAPE_T, MAG_TAPE_OUT,
+        MAG_N_LONG, MAG_N_SHORT, MAG_N_TOTAL, MAG_TAPE_LEN,
     )
+    C_TAPE = "#3C3C44"
+    C_MAG = "#B03A2E"
+    edge_x = (FP_W - MUSLIN_CUT_W) / 2          # frame edge → muslin edge, left/right
+    edge_z = (FP_H - MUSLIN_CUT_H) / 2          # frame edge → muslin edge, top/bottom
     fig = plt.figure(figsize=(16, 9))
     fig.patch.set_facecolor(BG)
 
-    # ── Muslin-clamp SPEC (the clamp is an off-the-shelf part; the section is covered by
-    #    the frame member-section on Sheet 17, and the perimeter clamp LAYOUT — an assembly
-    #    step — lives in the Operating Manual, not this design sheet) ──
-    ax_b = fig.add_axes([0.07, 0.16, 0.86, 0.74])
+    # ── VIEW A — section through a side edge at a magnet (true scale, mm). x = in from the frame edge,
+    #    y = toward the pinhole from the back of the ACM.
+    ax = fig.add_axes([0.04, 0.42, 0.44, 0.48])
+    ax.set_facecolor(BG); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-12, 128); ax.set_ylim(-30, 62)
+    t = FP_ANGLE_T
+    _rect(ax, 0, -t, FP_ANGLE_LEG, t, C_FRAME, z=4)                                 # flat leg behind the ACM
+    _rect(ax, 0, -t, t, FP_ANGLE_LEG, C_FRAME, z=4)                                 # upstand toward the pinhole
+    _rect(ax, t, 0, 120 - t, DIBOND_T, C_ACM, z=4)                                  # ACM backing
+    tape_x0 = edge_x - MAG_TAPE_OUT
+    _rect(ax, tape_x0, DIBOND_T, MAG_TAPE_W, MAG_TAPE_T, C_TAPE, z=5)               # receptive tape
+    y_m = DIBOND_T + MAG_TAPE_T
+    _rect(ax, edge_x, y_m, 120 - edge_x, MUSLIN_T, C_MUSLIN, z=6)                   # muslin
+    mag_cx = edge_x + MAG_INSET
+    _rect(ax, mag_cx - MAG_D / 2, y_m + MUSLIN_T, MAG_D, MAG_H, C_MAG, z=7)         # pot magnet
+    leader(ax, t, FP_ANGLE_LEG - 12, 14, 54, "frame angle (2×2×1/8 Al)", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax, 110, 1.5, 104, -10, f"ACM backing ({DIBOND_T}mm)", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax, tape_x0 + 3, DIBOND_T + MAG_TAPE_T / 2, 22, 24,
+           f"receptive strip, rubber + iron oxide ({MAG_TAPE_W:g}mm)", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax, 112, y_m + MUSLIN_T / 2, 100, 20, "muslin", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax, mag_cx + 6, y_m + MUSLIN_T + MAG_H, 84, 36,
+           f"N52 disc magnet Ø{MAG_D:g}\nrubber-skinned, {MAG_H:g}mm", fs=6, font=FONT, bbox=LBL_BG)
+    draw_dim_h(ax, 0, edge_x, -15, f"{edge_x:g}mm", fs=6, font=FONT, above=False)
+    draw_dim_h(ax, edge_x, mag_cx, y_m + MUSLIN_T + MAG_H + 4, f"{MAG_INSET}mm", fs=6, font=FONT)
+    draw_dim_h(ax, tape_x0, edge_x, -2, f"{MAG_TAPE_OUT}mm", fs=6, font=FONT, above=False)
+    ax.text(58, 60, "VIEW A — SIDE EDGE AT A MAGNET (SECTION, 1:1 · mm)", ha="center", fontsize=8,
+            fontweight="bold", color=ANNO, **FONT)
+
+    # ── VIEW B — plan of the top-left corner (mm): tape under all edges, magnets at pitch ──
+    ax2 = fig.add_axes([0.52, 0.42, 0.44, 0.48])
+    ax2.set_facecolor(BG); ax2.set_aspect("equal"); ax2.axis("off")
+    ax2.set_xlim(-60, 560); ax2.set_ylim(-470, 90)
+    ax2.add_patch(Rectangle((-30, -440), 590, 470, fc=C_ACM, ec=C_FRAME, lw=2.0, zorder=2))   # ACM, frame edge at top-left
+    mx, mz = -30 + edge_x, 30 - edge_z                                             # muslin corner
+    ax2.add_patch(Rectangle((mx, -440), 590 - edge_x, mz + 440, fc=C_MUSLIN, ec="none", alpha=0.55, zorder=3))
+    ax2.add_patch(Rectangle((mx - MAG_TAPE_OUT, mz - MAG_TAPE_W + MAG_TAPE_OUT), 590, MAG_TAPE_W, fc=C_TAPE, alpha=0.55, ec="none", zorder=4))
+    ax2.add_patch(Rectangle((mx - MAG_TAPE_OUT, -440), MAG_TAPE_W, mz + MAG_TAPE_OUT + 440, fc=C_TAPE, alpha=0.55, ec="none", zorder=4))
+    for i in range(4):
+        ax2.add_patch(Circle((mx + MAG_INSET + i * MAG_SPACING, mz - MAG_INSET), MAG_D / 2, fc=C_MAG, ec=OUT, lw=0.6, zorder=6))
+    for j in range(1, 3):
+        ax2.add_patch(Circle((mx + MAG_INSET, mz - MAG_INSET - j * MAG_SPACING), MAG_D / 2, fc=C_MAG, ec=OUT, lw=0.6, zorder=6))
+    draw_dim_h(ax2, mx + MAG_INSET, mx + MAG_INSET + MAG_SPACING, mz + 30, f"{MAG_SPACING}mm", fs=6, font=FONT)
+    draw_dim_v(ax2, -48, mz - MAG_INSET - 2 * MAG_SPACING, mz - MAG_INSET - MAG_SPACING, f"{MAG_SPACING}mm", fs=6, font=FONT)
+    draw_dim_h(ax2, -30, mx, 70, f"{edge_x:g}mm", fs=6, font=FONT)
+    leader(ax2, 300, -200, 330, -260, "muslin (cut to the tray)", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax2, 400, mz - MAG_TAPE_W / 2 + MAG_TAPE_OUT, 420, mz + 40, "strip under the muslin edge", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax2, 0, -400, 40, -420, "frame edge / ACM", fs=6, font=FONT, bbox=LBL_BG)
+    ax2.text(250, 88, "VIEW B — TOP-LEFT CORNER (PLAN · mm)", ha="center", fontsize=8,
+             fontweight="bold", color=ANNO, **FONT)
+
+    ax_b = fig.add_axes([0.07, 0.11, 0.86, 0.27])
     ax_b.set_facecolor(BG); ax_b.set_xlim(0, 100); ax_b.set_ylim(0, 100); ax_b.axis("off")
     notes = [
-        "MUSLIN CLAMP — OFF-THE-SHELF SPEC:",
-        f"1. {CLAMP_N_TOTAL} off-the-shelf NYLON spring clamps (Pittsburgh 69289 — fiberglass + swivel pads) at {CLAMP_SPACING}mm centers. Inert: no corrosion in the cyanotype splash zone.",
-        "2. An inert HDPE FILLER STRIP packs the open 2×2 ALU-angle L channel so the clamp bites a solid full-depth edge instead of collapsing into the void.",
-        f"3. Filler depth = {CLAMP_FILLER_D:g}mm  (frame leg {FP_ANGLE_LEG:g} − ACM {DIBOND_T} − muslin {MUSLIN_T} − angle {FP_ANGLE_T}). The clamp opens over the frame leg + ACM + muslin (~55mm), so a ≥3″ clamp — the #2 (2″) is too tight.",
-        f"4. TOP edge + 2 SIDE edges clamped ({CLAMP_N_HORIZ} + 2×{CLAMP_N_VERT}). The BOTTOM (walkway-facing) edge is UNCLAMPED — no clearance to the raised walkway deck (also keeps the swing/tilt envelope clear); the muslin is secured on the other three edges.",
-        "5. Replaces the custom through-bolted bracket + torsion-spring + neoprene jaw (2026-07-22): no fabrication, hand clip on/off, chemistry-safe.",
-        "6. The captured-edge SECTION (angle + ACM + muslin) is on Sheet 17 View C; the perimeter CLAMP LAYOUT (where each clamp goes) is an assembly step — see the Operating Manual.",
+        "MUSLIN MAGNETIC MOUNT — SPEC:",
+        f"1. {MAG_N_TOTAL} N52 disc magnets, 1in × 1/8in (McMaster 5862K107), each rubber-skinned ({MAG_H:g}mm overall), at {MAG_SPACING}mm pitch on ALL FOUR muslin edges: {MAG_N_LONG} per top/bottom edge, {MAG_N_SHORT} per side (corners on the top/bottom count), {MAG_INSET}mm in from the muslin edge.",
+        f"2. Magnet-receptive sheet (rubber + iron oxide, 0.76mm, McMaster 1086N12) cut into {MAG_TAPE_W:g}mm strips and bonded to the ACM under each edge ({MAG_TAPE_LEN/1000:.1f} m), running {MAG_TAPE_OUT}mm outboard of the muslin edge. Rubber faces on both parts keep metal out of the sensitizer.",
+        "3. Pull requirement: ≥7 N (1.6 lbf) per magnet on the receptive strip through one layer of muslin (report §3.3). The 16 lbf rating is on thick steel; pull-test a sample on the strip before buying the full set.",
+        f"4. Face-mounted: nothing wraps the frame edge, so the bottom (walkway) edge is held too; magnets stand {MAG_H}mm proud of the muslin, toward the pinhole, inside the {edge_z:g}–{edge_x:g}mm margin between muslin and frame.",
     ]
-    draw_notes(ax_b, notes, 2, 96, spacing=5.4, fs=8, title_fs=8.5,
-               color=DIM, title_color=ANNO, font=FONT, width=92, wrap=112)
+    draw_notes(ax_b, notes, 2, 96, spacing=10.5, fs=7.5, title_fs=8.5,
+               color=DIM, title_color=ANNO, font=FONT, width=92, wrap=150)
 
     ax_tb = fig.add_axes([0.04, 0.0, 0.92, 0.06])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET 6 OF 18",
                 drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Muslin clamp — off-the-shelf nylon spring clamp + HDPE filler (spec; layout in the Operating Manual)",
-                scale_note="SPEC NOTES",
+                subtitle="Muslin magnetic mount — receptive strip + rubber-skinned N52 disc magnets (section, corner plan, spec)",
+                scale_note="VIEW A 1:1 · VIEW B PLAN · mm",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)
     fig.savefig(f"{DIAGRAMS_DIR}/film-plane-sheet6.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
@@ -1464,48 +1513,40 @@ def sheet6():
     print(f"  → {DIAGRAMS_DIR}/film-plane-sheet6.png")
 
 
-def muslin_clamp_layout():
-    """Standalone perimeter clamp-layout schematic for the OPERATING MANUAL — where each of
-    the muslin clamps goes (top + 2 sides at 150mm centers; bottom edge unclamped). Relocated
-    off film-plane Sheet 6 (it's an assembly step, not a design detail)."""
-    from tbs_constants import CLAMP_SPACING, CLAMP_N_TOTAL, CLAMP_N_HORIZ, CLAMP_N_VERT
-    C_CLAMP = "#D4522A"
+def muslin_magnet_layout():
+    """Perimeter magnet layout for the OPERATING MANUAL — where each muslin magnet goes (all four edges
+    at MAG_SPACING). An assembly step, so it lives in the manual, not on the design sheet."""
+    from tbs_constants import MAG_SPACING, MAG_N_TOTAL, MAG_N_LONG, MAG_N_SHORT
+    C_MAG = "#B03A2E"
     fig = plt.figure(figsize=(11, 6)); fig.patch.set_facecolor(BG)
     ax_c = fig.add_axes([0.04, 0.10, 0.92, 0.74])
     ax_c.set_facecolor(BG); ax_c.axis("off"); ax_c.set_aspect("equal")
     W, Hh = 120.0, 56.0
-    ax_c.set_xlim(-16, W + 16); ax_c.set_ylim(-24, Hh + 22)
+    ax_c.set_xlim(-16, W + 16); ax_c.set_ylim(-22, Hh + 22)
     ax_c.add_patch(Rectangle((0, 0), W, Hh, fc="#EEF2F6", ec=ANNO, lw=1.4, zorder=3))
-    ax_c.text(W / 2, Hh / 2, "MUSLIN / IMAGE PLANE\n(ACM backing behind)", ha="center", va="center",
+    ax_c.text(W / 2, Hh / 2, "MUSLIN on the ACM\n(receptive strip under all four edges)", ha="center", va="center",
               fontsize=7, color=DIM, **FONT, zorder=4)
 
-    def _clamps(x0, y0, x1, y1, n):
-        for i in range(n):
-            t = (i + 0.5) / n
-            cx, cy = x0 + (x1 - x0) * t, y0 + (y1 - y0) * t
-            ax_c.add_patch(Rectangle((cx - 1.5, cy - 1.5), 3, 3, fc=C_CLAMP, ec=ANNO, lw=0.6, zorder=6))
+    def _mags(x0, y0, x1, y1, n, ends=True):
+        rng = range(n) if ends else range(1, n - 1)
+        for i in rng:
+            t = i / (n - 1)
+            ax_c.add_patch(Circle((x0 + (x1 - x0) * t, y0 + (y1 - y0) * t), 1.4, fc=C_MAG, ec=ANNO, lw=0.5, zorder=6))
 
-    nH = min(CLAMP_N_HORIZ, 16); nV = min(CLAMP_N_VERT, 8)
-    _clamps(0, Hh, W, Hh, nH); _clamps(0, 0, 0, Hh, nV); _clamps(W, 0, W, Hh, nV)
-    ax_c.plot([0, W], [0, 0], color="#B03030", lw=2.4, ls=(0, (5, 3)), zorder=5)
-    ax_c.text(W / 2, -12, "BOTTOM EDGE — UNCLAMPED  (walkway clearance / swing-tilt envelope)",
-              ha="center", va="center", fontsize=7, color="#B03030", fontweight="bold", **FONT)
+    nL, nS = min(MAG_N_LONG, 17), min(MAG_N_SHORT + 2, 9)
+    _mags(0, Hh, W, Hh, nL); _mags(0, 0, W, 0, nL)
+    _mags(0, 0, 0, Hh, nS, ends=False); _mags(W, 0, W, Hh, nS, ends=False)
     ax_c.text(W / 2, Hh + 12,
-              f"MUSLIN CLAMP LAYOUT — TOP + 2 SIDES AT {CLAMP_SPACING}mm CENTERS ({CLAMP_N_TOTAL} CLAMPS)",
+              f"MUSLIN MAGNET LAYOUT — ALL FOUR EDGES AT {MAG_SPACING}mm ({MAG_N_TOTAL} MAGNETS: "
+              f"{MAG_N_LONG} TOP + {MAG_N_LONG} BOTTOM + {MAG_N_SHORT} EACH SIDE)",
               ha="center", va="center", fontsize=8, color=ANNO, fontweight="bold", **FONT)
-    fig.savefig(f"{DIAGRAMS_DIR}/film-plane-muslin-clamp-layout.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    ax_c.text(W / 2, -12, "Order: top edge (from the center out) → sides → bottom. Schematic — not every magnet drawn.",
+              ha="center", va="center", fontsize=7, color=DIM, **FONT)
+    fig.savefig(f"{DIAGRAMS_DIR}/film-plane-muslin-magnet-layout.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
-    print(f"  → {DIAGRAMS_DIR}/film-plane-muslin-clamp-layout.png")
+    print(f"  → {DIAGRAMS_DIR}/film-plane-muslin-magnet-layout.png")
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# SHEET 7 — SYSTEM ELEVATION (to scale): Four-corner frame front elevation
-#
-# View: looking at the film plane from the pinhole side (interior elevation).
-# Shows ceiling/floor depth-rail pairs (3×1.5 6061 Al U-channel), four corner acetal-skate
-# carriages with cam clamps, film plane frame with a single U-joint at each corner.
-# The long depth rail runs into the page (optical axis); shown end-on here.
-# ═══════════════════════════════════════════════════════════════════════════════
 def sheet7():
     fig, ax = plt.subplots(figsize=(16, 10))
     fig.patch.set_facecolor(BG)
@@ -1673,7 +1714,7 @@ def sheet7():
             "SINGLE U-JOINT + X-Z cross-slides each corner",
             color=MECH, fontsize=7, ha="center", va="center", **FONT, zorder=11)
 
-    # ═══ FABRICATION GA (Sheet 7 fab-grade) — ACM backing · muslin clamps · corner joint ═══
+    # ═══ FABRICATION GA (Sheet 7 fab-grade) — ACM backing · muslin magnets · corner joint ═══
     # ── ACM backing: 4 vertical 3mm black Dibond strips, 3 butt seams, splice-battened ──
     ACM_STRIP_W = 1219                                    # Dibond sheet width (48")
     seam_xs = [fp_left + ACM_STRIP_W * i for i in (1, 2, 3)]   # 1479 / 2698 / 3917
@@ -1685,19 +1726,19 @@ def sheet7():
             f"{FP_W - 3 * ACM_STRIP_W}mm) — butt seams (×3), splice-batten behind",
             color=STRUCT2, fontsize=5.5, ha="center", va="center", **FONT, zorder=6)
 
-    # ── Muslin clamp stations: CLAMP_N_TOTAL nylon spring clamps @ CLAMP_SPACING (top + 2 sides) ──
-    n_top = int(round((fp_right - fp_left) / CLAMP_SPACING))
-    for i in range(1, n_top):
-        tx = fp_left + i * CLAMP_SPACING
-        ax.plot([tx, tx], [fp_top - frame_t, fp_top - frame_t - 22], color=C_T3, lw=0.7, zorder=9)
-    n_side = int(round((fp_top - fp_bot) / CLAMP_SPACING))
-    for ex, sdir in [(fp_left, 1), (fp_right, -1)]:
-        for i in range(1, n_side):
-            tz = fp_bot + i * CLAMP_SPACING
-            ax.plot([ex + frame_t, ex + frame_t + sdir * 22], [tz, tz], color=C_T3, lw=0.7, zorder=9)
+    # ── Muslin magnet stations: MAG_N_TOTAL magnets @ MAG_SPACING on all four muslin edges (inside the frame) ──
+    mx0 = fp_left + (FP_W - MUSLIN_CUT_W) / 2; mx1 = mx0 + MUSLIN_CUT_W
+    mz0 = fp_bot + (FP_H - MUSLIN_CUT_H) / 2; mz1 = mz0 + MUSLIN_CUT_H
+    ax.add_patch(Rectangle((mx0, mz0), MUSLIN_CUT_W, MUSLIN_CUT_H, fill=False, ec=C_T3, lw=0.6, ls=(0, (3, 2)), zorder=8))
+    for x in range(int(mx0), int(mx1) + 1, MAG_SPACING):
+        for z in (mz0, mz1):
+            ax.add_patch(Circle((x, z), MAG_D / 2, fc=C_T3, ec="none", zorder=9))
+    for z in range(int(mz0) + MAG_SPACING, int(mz1), MAG_SPACING):
+        for x in (mx0, mx1):
+            ax.add_patch(Circle((x, z), MAG_D / 2, fc=C_T3, ec="none", zorder=9))
     ax.text(fp_cx, fp_cz + 340,
-            f"{CLAMP_N_TOTAL}× nylon spring clamp @ {CLAMP_SPACING}mm — top + 2 sides "
-            f"(none on bottom: walkway / swing clearance)",
+            f"MUSLIN (dashed) held by {MAG_N_TOTAL}× N52 disc magnet @ {MAG_SPACING}mm on all four edges "
+            f"(receptive strip on the ACM) — Sheet 6",
             color=C_T3, fontsize=5.5, ha="center", va="center", **FONT, zorder=9)
 
     # ── Corner-joint note (full fabrication detail on Sheet 17) ─────────────────
@@ -2695,7 +2736,7 @@ if __name__ == "__main__":
     sheet4()
     sheet5()
     sheet6()
-    muslin_clamp_layout()
+    muslin_magnet_layout()
     sheet7()
     sheet9()
     sheet11()

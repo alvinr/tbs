@@ -52,7 +52,7 @@ MD_FILES = [
     ("photosensitive-plane-options.md",  (".",           "Photosensitive Materials")),
     ("water-system-report.md",           (".",           "Processing System")),
     ("film-plane-mechanism-report.md",   (".",           "Film Plane Mechanism")),
-    ("film-clamp-mechanism-report.md",   (".",           "Film Clamp Mechanism")),
+    ("film-clamp-mechanism-report.md",   (".",           "Muslin Magnetic Mount")),
     ("pinhole-disc-holder-report.md",    (".",           "Pinhole Disc Holder")),
     ("chemistry-shopping-list.md",       (".",           "Chem Shopping List")),
     ("sensitizer-trials.md",             (".",           "Sensitizer Trials")),
@@ -113,7 +113,7 @@ DIAG_IMAGE_FILES = [
     "film-plane-sheet4.png",
     "film-plane-sheet5.png",
     "film-plane-sheet6.png",
-    "film-plane-muslin-clamp-layout.png",
+    "film-plane-muslin-magnet-layout.png",
     "film-plane-sheet7.png",
     "film-plane-sheet9.png",
     "film-plane-sheet10.png",
@@ -335,7 +335,7 @@ nav:
     - Film Plane & Pinhole:
       - "Pinhole Report": pinhole-report.md
       - "Film Plane Mechanism": film-plane-mechanism-report.md
-      - "Film Clamp Mechanism": film-clamp-mechanism-report.md
+      - "Muslin Magnetic Mount": film-clamp-mechanism-report.md
       - "Pinhole Disc Holder": pinhole-disc-holder-report.md
     - Misc:
       - "Walkway": walkway-report.md
@@ -460,7 +460,7 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Photosensitive Materials](photosensitive-plane-options.md) | All process options, ISO equivalents, spectral response, per-image costs |
 | [Processing System](water-system-report.md) | Off-grid three-circuit water system design and Bill of Materials |
 | [Film Plane Mechanism](film-plane-mechanism-report.md) | 4-corner independent actuation — design, drawings, shopping list |
-| [Film Clamp Mechanism](film-clamp-mechanism-report.md) | Muslin spring-clip system — 90 clips at 150mm spacing, parts list |
+| [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — 82 disc magnets at 150mm on a receptive strip, all four edges, parts list |
 | [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) | Quick-change pinhole disc holder — retaining ring, thumb screws, interchangeable discs/lens, drawings |
 | [Pinhole Report](pinhole-report.md) | Pinhole wall interface — the wall aperture and the adapter the front board bolts to |
 | [Container Selection & Construction](container-report.md) | Container options, US transport compliance, interior conversion, light-sealing |

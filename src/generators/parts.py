@@ -41,7 +41,7 @@ import re
 from dataclasses import dataclass
 
 import costing # reconciliation guardrail (EXPECTED) + the cost cascade it still owns
-from tbs_constants import CLAMP_N_TOTAL, CLAMP_FILLER_D # muslin clamp count (3 edges) + L-channel filler depth
+from tbs_constants import MAG_N_TOTAL, MAG_TAPE_LEN # muslin magnetic mount
 from tbs_constants import PDH_MOUNT_BOLT_L, PDH_MOUNT_WASHER_T, PDH_PLATE_T, PDH_ADAPT_T, PDH_MOUNT_ENGAGE  # front-plate mount bolt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -857,7 +857,7 @@ PARTS: list[Part] = [
          spec="A light-tight slide/cap over the front-board aperture to cover the pinhole (or lens) between exposures and during loading. SKU pending — fab."),
 
     # ═══ film (film-plane-mechanism-report §7) — itemized; structural+frame+saddles, sums to costing
-    # FILM minus the clamp lines (= 3,102). The muslin clamps are the separate 'clamp' system below. ═══
+    # FILM minus the muslin-mount lines. The muslin mount is the separate 'clamp' system below. ═══
     # — Structural & Rails (6061 Al U-channel + acetal skate + 304 cross-slide + Belden U-joint corner mechanism) —
     # Replaced the superseded Option-A leadscrew drive (HGR20/Acme/handwheel/rod-end) 2026-07-19.
     Part("fp-u-channel", '6061-T6 Al U-channel depth rail 3×1½"×0.2" (76×38mm), 8 ft', "aluminum",
@@ -982,15 +982,16 @@ PARTS: list[Part] = [
          "film", 8, "ea", 10.60 / 50, 10.60 / 50, "McMaster-Carr", part_no="92314A711", url="https://www.mcmaster.com/92314A711/", spec="ICP-14: right depth-rail end flange → wall seat hold-down (does NOT cross the wall). Grip = 0.2\" (5.08mm) 795M51 channel base + 10mm seat ≈ 15mm → M8×25 (short → fully threaded). Pitch M8×1.25 coarse (matches the M8 plain nut). 304 SS A2-70 (the film plane wets during development; 304 is adequate, no chloride). MERGED 2026-11-09 onto the cross-slide M8×25 304 SS SKU 92314A711 — retired the duplicate steel SKU 91310A535 (the fixing is wet-zone, so SS, and 8+32=40 fit one 50-pack). Priced per-each off that shared pack (see bolt-m8x25)."),
     Part("nut-m8-plain", "M8×1.25 hex nut, plain SS", "fasteners-hardware",
          "film", 40, "ea", 7.53 / 100, 7.53 / 100, "McMaster-Carr", part_no="90591A161", url="https://www.mcmaster.com/90591A161/", spec="Plain hex nut — M8 right-rail fixing (×8) + J1/J2 cross-slide through-bolts (×32, 2026-09-06). Pitch M8×1.25 coarse — confirmed vs 90591A161 PDF (matches the bolt). $7.53/pack of 100."),
-    # ═══ clamp (film-clamp-mechanism-report §4) — split out of FILM; itemized, sums to the FILM
-    # clamp lines (off-the-shelf nylon clamps + HDPE filler) ═══
-    Part("muslin-clamp", "Nylon spring clamp, 3½″ (Pittsburgh 69289)", "fasteners-hardware",
-         "clamp", CLAMP_N_TOTAL, "ea", 1.99, 2.99, "Harbor Freight", "Amazon", part_no="69289",
-         url="https://www.harborfreight.com/3-12-in-nylon-spring-clamp-69289.html",
-         spec="Inert fiberglass/nylon spring clamp with swivel pads — no corrosion in the cyanotype splash zone (replaces the custom steel-bracket clip). Clips over the filler-filled L-frame edge to grip the muslin; the jaw must clear ~55mm (2\" leg + ACM + muslin), so a ≥3\" clamp. Top + 2 side edges only (bottom = walkway/swing clearance). Confirm the open-jaw ≥2\" at purchase; 2½\" 69290 is the smaller-body fallback."),
-    Part("clamp-filler", "HDPE filler strip (L-channel packer)", "plastics-sheet",
-         "clamp", 1, "lot", 30, 70, "TAP Plastics", "McMaster-Carr",
-         spec=f"Inert HDPE strip, {CLAMP_FILLER_D:g}mm deep (= frame leg − ACM − muslin − angle), filling the aluminum-angle L channel along the 3 clamped edges (~8.6 m) so the nylon clamp bites a solid full-depth sandwich. Cut to suit; chemistry-safe (same family as the tray liner). Firm at fab."),
+    # ═══ clamp (film-clamp-mechanism-report §4) — the muslin MAGNETIC MOUNT; split out of FILM; itemized,
+    # sums to the FILM muslin-mount lines. SKUs owner-sourced (estimate bands until firmed). ═══
+    Part("muslin-magnet", "Neodymium disc magnet, 1in OD × 1/8in, N52, through-thickness (McMaster 5862K107)", "fasteners-hardware",
+         "clamp", MAG_N_TOTAL + 8, "ea", 5.03, 5.03, "McMaster-Carr", part_no="5862K107", url="https://www.mcmaster.com/5862K107/",
+         note="price 2026-12-02 (McMaster 5862K107, $5.03 ea at 50-up)",
+         spec=f"Holds the muslin to the receptive strip — {MAG_N_TOTAL} on all four edges + 8 spares. 16 lbf max pull (on thick steel). Nickel-plated, so each disc gets a rubber skin (dip coat or an adhesive rubber face) before use — no bare plating may touch the sensitizer, and McMaster notes the plating wears with friction. Requirement: ≥7 N (1.6 lbf) on the receptive strip THROUGH one layer of muslin (film-clamp-mechanism-report §3.3) — pull-test a sample first; fallback 5862K154 (1/16in, 8 lbf, $2.80) only if the test shows margin."),
+    Part("muslin-magnet-tape", "Magnet-receptive sheet, rubber + iron oxide, adhesive back, 0.03in × 24-3/8in (McMaster 1086N12)", "adhesives-finishes",
+         "clamp", 2, "ft", 10.05, 10.05, "McMaster-Carr", part_no="1086N12", url="https://www.mcmaster.com/1086N12/",
+         note="price 2026-12-02 (McMaster 1086N12, $10.05/ft)",
+         spec=f"Cut with scissors into 1in strips across the 24-3/8in width (one foot of sheet = 24 strips × 619mm); ~21 strips laid end to end cover the {MAG_TAPE_LEN/1000:.1f} m of muslin edge on the ACM. Smooth black rubber face (nonmetallic) — no steel in the sensitizer. Indoor-rated, 0–160 °F. 2 ft buys spare strips."),
 
     # ═══ lightlock (hinged-panel §8.2) — housing + drum + metal caps + lap joints + seals + handle;
     # sums to costing.LIGHTLOCK. Metal-cap / lap-joint / edge-channel / drum-brush redesign 2026-08 —
@@ -1662,9 +1663,9 @@ def reconcile_key(sys: str) -> str:
 # costing's monolithic WATER list spans four reports; the registry splits it into four systems, each
 # reconciled to its slice of WATER (the §8 group = WATER minus frame/tray/spray).
 _WATER_SPLIT = {"ibc-frame": "IBC stacking frame", "tray": "Processing tray", "spray": "Spray bar"}
-# costing.FILM bundles the muslin clamps (which physically live in film-clamp-mechanism-report); the
+# costing.FILM bundles the muslin mount (which physically lives in film-clamp-mechanism-report); the
 # registry splits them into a 'clamp' system, leaving 'film' = FILM minus these two lines.
-_CLAMP_LINES = ("Muslin clamp",) # matches both "Muslin clamps …" (clamps) + "Muslin clamp filler …" (HDPE)
+_CLAMP_LINES = ("Muslin magnets", "Muslin magnet receptive tape")  # the FILM lines that make up the "clamp" (muslin mount) system
 
 
 def _split_sum(lst, prefixes, keep: bool):

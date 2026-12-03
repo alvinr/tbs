@@ -102,31 +102,17 @@ FP_W     = FP_X_R - FP_X_L   # = 4389mm          [rev6: was 4024]
 FP_Y     = 2262   # nominal depth from pinhole wall (mm)  [unchanged]
 FP_Y_MIN = 100    # minimum carriage depth (mm)     [unchanged]
 
-# ── Muslin clamp system ──────────────────────────────────────────────────────
-# Off-the-shelf inert NYLON spring clamps (Pittsburgh 69289 — fiberglass body + swivel
-# pads, no corrosion in the cyanotype splash zone) at 150mm centers grip the muslin
-# against the 2"x2"x1/8" aluminum angle perimeter frame. An inert HDPE FILLER STRIP fills
-# the open L channel so the clamp bites a solid full-depth sandwich: the clamp jaw must
-# clear the 2" leg + ACM + muslin (~55mm), so a ≥3" clamp is used. The bottom
-# (walkway-facing) edge is left UNCLAMPED — no clearance between the raised walkway deck
-# and the board (also keeps the swing/tilt envelope clear); the muslin is secured on the
-# top + two side edges. Replaced the custom through-bolted bracket + torsion-spring + neoprene
-# jaw (2026-07-22). See film-clamp-mechanism-report.md.
+# ── Film-plane frame section + muslin (the muslin's magnetic mount is defined with the muslin cut, below) ──
 FP_ANGLE_LEG  = 50.8   # angle leg size (mm) — 2" = 50.8mm
 FP_ANGLE_T    = 3.175  # angle thickness (mm) — 1/8" = 3.175mm
 DIBOND_T      = 3      # ACM (Dibond) backing sheet thickness (mm) — 3mm black ACM (Central Coast / TAP)
 MUSLIN_T      = 0.5    # muslin fabric thickness (mm, approx)
 # Pre-cut muslin is CUT TO FIT THE PROCESSING TRAY (it is washed flat in the tray), so it is NARROWER
 # than the film-plane ACM+frame: MUSLIN_CUT_W/H (defined with the tray, below).  It mounts on the ACM
-# INSIDE the frame (~70mm/side proud of the muslin edge) and is clamped INBOARD on the ACM face
-# (field detail) — NOT captured in the frame's L-channel.  Muslin < tray < film-plane (ACM+frame).
+# INSIDE the frame (~70mm/side proud of the muslin edge) and is held on the ACM face by the magnetic
+# mount (MAG_*, below) — NOT captured in the frame's L-channel.  Muslin < tray < film-plane (ACM+frame).
 # Loading: the beam parks at the near/pinhole-wall end, the muslin is fed through the far drop-slot and
 # pulled across to the beam, then the beam rolls back over the laid muslin to wash (see the tray report).
-CLAMP_SPACING = 150    # clamp center-to-center spacing (mm)
-CLAMP_FILLER_D = FP_ANGLE_LEG - DIBOND_T - MUSLIN_T - FP_ANGLE_T   # inert HDPE filler depth into the L channel (mm) = 44.125
-CLAMP_N_HORIZ = FP_W // CLAMP_SPACING + 1   # clamps per horizontal edge
-CLAMP_N_VERT  = FP_H // CLAMP_SPACING + 1   # clamps per vertical edge
-CLAMP_N_TOTAL = CLAMP_N_HORIZ + 2 * CLAMP_N_VERT   # top edge + 2 sides; bottom (walkway) edge omitted
 
 # ── Pinhole (recenterd on new film plane) ─────────────────────────────────────
 PH_X   = FP_X_L + FP_W // 2   # = 2454mm  [rev6: was 2637]
@@ -1205,6 +1191,23 @@ MUSLIN_YD_FAR  = PROC_TRAY_YD_FAR - MUSLIN_TRAY_CLEAR                        # =
 MUSLIN_CUT_H   = MUSLIN_YD_FAR - MUSLIN_YD_NEAR                             # = 2000mm (washable depth, clear of the sump)
 MUSLIN_AREA_SQFT = round(MUSLIN_CUT_W * MUSLIN_CUT_H / 1e6 * 10.7639)       # = 91 sq ft (captured print; < the 99 sqft film plane)
 
+# ── Muslin magnetic mount (2026-12-02; replaces the 58 nylon spring clamps + HDPE filler, which could not
+# reach the muslin: it is cut to the tray and sits ~70mm inside the frame) ──
+# Rubber-faced magnetic-receptive strip (rubber + iron oxide sheet, cut to 1in) is bonded to the ACM face under
+# all FOUR muslin edges; rubber-skinned N52 disc magnets press the muslin onto it. The rubber faces keep bare steel / NdFeB out of the
+# sensitizer. Face-mounted, nothing wraps the frame edge, so the bottom (walkway) edge is held too.
+MAG_SPACING  = 150      # magnet pitch along each edge (mm)
+MAG_D        = 25.4     # disc magnet diameter (mm) — 1in N52, McMaster 5862K107
+MAG_H        = 3.7      # disc height 1/8in (3.175) + rubber dip coat (~0.5) (mm) — standing proud of the muslin
+MAG_INSET    = 13       # magnet center inboard of the muslin edge (mm) — the disc just covers the edge
+MAG_TAPE_W   = 25.4     # receptive strip width (mm) — 1in, cut across the 24-3/8in sheet
+MAG_TAPE_T   = 0.76     # receptive sheet thickness (mm) — 0.03in, McMaster 1086N12
+MAG_TAPE_OUT = 6        # tape runs this far outboard of the muslin edge (cutting/placement tolerance)
+MAG_N_LONG   = MUSLIN_CUT_W // MAG_SPACING + 1       # per top/bottom edge = 29
+MAG_N_SHORT  = MUSLIN_CUT_H // MAG_SPACING + 1 - 2   # per side, corners counted on top/bottom = 12
+MAG_N_TOTAL  = 2 * MAG_N_LONG + 2 * MAG_N_SHORT      # = 82
+MAG_TAPE_LEN = 2 * (MUSLIN_CUT_W + MUSLIN_CUT_H)     # = 12,498mm — the four edges
+
 # ── Tray floor surface — SINGLE SOURCE for the raised, dual-axis-sloped basin ────────
 # The basin floor is NOT flat at Z0.  Its low corner is RAISED to Z=PROC_TRAY_SUMP_Z so the
 # sump well bottom rests on the container floor, and from there it rises 1:200 in BOTH X and
@@ -1785,7 +1788,7 @@ if __name__ == "__main__":
     print("TBS-001 Constants (rev 7)")
     print(f"  Container:      {C_LEN} × {C_WID} × {C_HGT}mm")
     print(f"  Film plane:     {FP_W} × {FP_H}mm  (X={FP_X_L}–{FP_X_R})")
-    print(f"  Muslin clamps:  {CLAMP_N_TOTAL} nylon spring clamps at {CLAMP_SPACING}mm centers (top + 2 sides; filler {CLAMP_FILLER_D:g}mm)")
+    print(f"  Muslin mount:   {MAG_N_TOTAL} rubber-coated pot magnets Ø{MAG_D} at {MAG_SPACING}mm on {MAG_TAPE_LEN/1000:.1f} m of receptive tape (all 4 edges)")
     print(f"  Pinhole:        X={PH_X}  H={PH_H}  Ø{PH_D}mm  f/{PH_FNO}")
     print(f"  Rails:          X={RAIL_X_L} – {RAIL_X_R}  span={RAIL_SPAN}mm")
     print(f"  Max tilt:       {MAX_TILT_DEG:.1f}°")

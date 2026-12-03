@@ -334,7 +334,7 @@ DIAG_FILES=(
     "film-plane-sheet4.png"
     "film-plane-sheet5.png"
     "film-plane-sheet6.png"
-    "film-plane-muslin-clamp-layout.png"
+    "film-plane-muslin-magnet-layout.png"
     "film-plane-sheet7.png"
     "film-plane-sheet9.png"
     "film-plane-sheet10.png"

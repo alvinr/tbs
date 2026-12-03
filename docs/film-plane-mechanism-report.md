@@ -218,13 +218,13 @@ Each of the **8 rail ends** anchors to the container — **4 of them** with a st
 
 *Quantities: 8 rail ends = 4 standalone saddles (BL-near, TL-near, TR-near, TR-far) + 2 combined corner plates (BR, carried in the walkway BoM) + 2 far-left flange brackets on the pivot post. Each saddle: 1 back-plate + 1 exterior plate + 1 seat + 1 gusset (8mm plate) + 4× M12 through-bolts. Hold-downs: thumb screws on the 2 left saddles, hex fixing bolts on the 2 TR saddles.*
 
-### 7.2 Muslin Clamp System
+### 7.2 Muslin Magnetic Mount
 
-The muslin is cut to the **washable tray area** (<!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm) — **smaller than this 4,389 × 2,094mm frame** — so its edge sits ~70mm inside the frame's L-channel and is clamped **inboard on the ACM face** rather than captured in the channel (a field detail). The tray, not the frame, sets the muslin size — see [Processing Tray report §2.8](processing-tray-and-spray-bar.md).
+The muslin is cut to the **washable tray area** (<!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm), smaller than this frame, so it lies on the ACM inside the frame and is held there: a magnet-receptive strip bonded to the ACM under each muslin edge, and <!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> disc magnets pressing the muslin onto it, on all four edges. The tray, not the frame, sets the muslin size ([Processing Tray report §2.8](processing-tray-and-spray-bar.md)).
 
-See [Muslin Clamp System — Mechanism Design](film-clamp-mechanism-report.md) for the full clamp specification, parts list, and engineering drawing.
+See [Muslin Magnetic Mount — Mechanism Design](film-clamp-mechanism-report.md) for the specification, parts list and drawing (Sheet 6).
 
-**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$3,933<!-- END costing:film-total -->**
+**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$4,261<!-- END costing:film-total -->**
 *Excludes fasteners and fabrication labor.*
 
 ### 7.3 Local SoCal Metal Sourcing

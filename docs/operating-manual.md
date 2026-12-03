@@ -324,16 +324,16 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 
 ### 2.2 Mounting the Muslin
 
-![Muslin clamp layout — top + 2 sides at 150mm centers (58 clamps); the bottom edge is left unclamped](assets/film-plane-muslin-clamp-layout.png)
+![Muslin magnet layout — all four edges at 150mm (82 magnets)](assets/film-plane-muslin-magnet-layout.png)
 
 - [ ] 2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
-- [ ] 2.2.2 — Check the **HDPE filler strip** is seated in the frame's L channel on the three clamped edges.
-- [ ] 2.2.3 — Take out the pre-cut muslin.
-- [ ] 2.2.4 — Clamp the **top edge** first: hook each nylon spring clamp over the frame edge at <!-- BEGIN fact:clamp_spacing_mm -->150<!-- END fact:clamp_spacing_mm -->mm centers (30 clamps).
-- [ ] 2.2.5 — Clamp the **left edge** (14 clamps), pulling the fabric taut outward.
-- [ ] 2.2.6 — Clamp the **right edge** (14 clamps), pulling the fabric taut outward.
-- [ ] 2.2.7 — Tension the unclamped bottom edge downward.
-- [ ] 2.2.8 — Secure it flat against the plane so it cannot flap.
+- [ ] 2.2.2 — Check the **receptive tape** lies flat along all four muslin edge lines, with no lifted ends.
+- [ ] 2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> magnets).
+- [ ] 2.2.4 — Take out the pre-cut muslin.
+- [ ] 2.2.5 — **Top edge** first: lay it along the top tape line and press on a magnet every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
+- [ ] 2.2.6 — **Left edge** (12 magnets), pulling the fabric taut outward.
+- [ ] 2.2.7 — **Right edge** (12 magnets), pulling the fabric taut outward.
+- [ ] 2.2.8 — **Bottom edge** (29 magnets), tensioning the fabric downward.
 - [ ] 2.2.9 — From 2 meters, check for wrinkles or sags under the safelight.
 
 ### 2.3 Humidity Check — GO/NO-GO
@@ -443,7 +443,7 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 4.1.1 — Enter through the **drum**.
 - [ ] 4.1.2 — Switch ON the **safelight** (circuit D). **Red only.**
 - [ ] 4.1.3 — Put on gloves (the unwashed print carries sensitizer).
-- [ ] 4.1.4 — Open the **clamps** top-down, supporting the fabric as it releases.
+- [ ] 4.1.4 — Lift off the **magnets** — bottom edge, then the sides, then the top — supporting the fabric as it releases; drop them in the magnet box.
 - [ ] 4.1.5 — Roll the **spray-bar gantry** to the **near (pinhole-wall) end** and park it.
 - [ ] 4.1.6 — Feed the muslin face-up through the **far muslin-drop slot**.
 - [ ] 4.1.7 — Draw it across the tray to the parked beam until it lies flat on the liner ([Processing Tray & Spray Bar §2.8 and §3.4](processing-tray-and-spray-bar.md)).
@@ -623,7 +623,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.2 — Stow all interior items.
 - [ ] 5.5.3 — Return the **film-plane cross-slides** to datum.
 - [ ] 5.5.4 — Lock all four corners at matching depth with their cam clamps.
-- [ ] 5.5.5 — Unclamp the muslin screen and stow it rolled.
+- [ ] 5.5.5 — Remove any mounted muslin and stow it rolled; close the **magnet box** and stow it.
 - [ ] 5.5.6 — Knock down the **demountable brace cage**.
 - [ ] 5.5.7 — Fold up and latch the **chemistry prep shelf**.
 - [ ] 5.5.8 — Park the **drum** in its closed position.
@@ -786,14 +786,14 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Annually | Inspect the plain-6061 frame angle and corner L-brackets for pitting; replace on pitting |
 | Annually | Verify rail mounting bolts for torque at all four rail positions |
 
-### Muslin clamps ([Film Clamp Mechanism Report §5](film-clamp-mechanism-report.md))
+### Muslin magnetic mount ([Film Clamp Mechanism Report §5](film-clamp-mechanism-report.md))
 
 | Interval | Task |
 |----------|------|
-| Before each session | Inspect muslin clamp engagement — all 58 clamps clipped on the three edges |
-| Monthly | Check each nylon clamp still springs firmly closed; swap out any weak or cracked clamp (inexpensive, off-the-shelf) |
-| Every 6 months | Verify the clamps hold the muslin taut under gravity at <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt; re-seat any that have crept |
-| Annually | Inspect the HDPE filler strip for damage; wipe the clamps + filler clean of chemistry residue |
+| After each session | Rinse the magnets in clean water and dry them (sensitizer residue); wipe the receptive tape |
+| Before each session | Count the magnets (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> + spares) and check none has a split rubber coat |
+| Monthly | Check the receptive tape is bonded flat on all four edges; re-press or replace any lifted length |
+| Every 6 months | Verify the magnets hold the muslin taut under gravity at <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt |
 
 ### Electrical ([Electrical Report §9](electrical-report.md), [Electrical Safety Report §7](electrical-safety-report.md))
 
@@ -865,7 +865,7 @@ No tools — finger-operated thumb screws ([Pinhole Disc Holder Report §7](pinh
 | Image very faint after full drying | Underexposure | Increase time by 50% |
 | Image too dark / no highlight detail | Overexposure | Reduce time by 30% on next print |
 | Streaks or tide-marks | Uneven coating or drips during development | Improve roller technique; ensure even wash flow |
-| Soft or blurred image | Muslin slack at coating or during exposure | Re-tension: re-seat the nylon clamps and check the bottom-edge securing; check frame is not vibrating in wind |
+| Soft or blurred image | Muslin slack at coating or during exposure | Re-tension: lift and re-seat the magnets along the slack edge; check frame is not vibrating in wind |
 | Blue haze (fogging) in shadows | Light leak or sensitizer exposed to UV before loading | Re-inspect light trap; check sensitizer storage |
 | Uneven color — cool/warm zones | Humidity variation across coating | Ensure even pre-misting if in dry climate |
 

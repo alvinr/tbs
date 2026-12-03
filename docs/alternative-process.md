@@ -460,16 +460,16 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 
 #### A2.2 Mounting the Muslin
 
-![Muslin clamp layout — top + 2 sides at 150mm centers (58 clamps); the bottom edge is left unclamped](assets/film-plane-muslin-clamp-layout.png)
+![Muslin magnet layout — all four edges at 150mm (82 magnets)](assets/film-plane-muslin-magnet-layout.png)
 
 - [ ] A2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
-- [ ] A2.2.2 — Check the **HDPE filler strip** is seated in the frame's L channel on the three clamped edges.
-- [ ] A2.2.3 — Take out the pre-cut muslin.
-- [ ] A2.2.4 — Clamp the **top edge** first: hook each nylon spring clamp over the frame edge at <!-- BEGIN fact:clamp_spacing_mm -->150<!-- END fact:clamp_spacing_mm -->mm centers (30 clamps).
-- [ ] A2.2.5 — Clamp the **left edge** (14 clamps), pulling the fabric taut outward.
-- [ ] A2.2.6 — Clamp the **right edge** (14 clamps), pulling the fabric taut outward.
-- [ ] A2.2.7 — Tension the unclamped bottom edge downward.
-- [ ] A2.2.8 — Secure it flat against the plane so it cannot flap.
+- [ ] A2.2.2 — Check the **receptive tape** lies flat along all four muslin edge lines, with no lifted ends.
+- [ ] A2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> magnets).
+- [ ] A2.2.4 — Take out the pre-cut muslin.
+- [ ] A2.2.5 — **Top edge** first: lay it along the top tape line and press on a magnet every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
+- [ ] A2.2.6 — **Left edge** (12 magnets), pulling the fabric taut outward.
+- [ ] A2.2.7 — **Right edge** (12 magnets), pulling the fabric taut outward.
+- [ ] A2.2.8 — **Bottom edge** (29 magnets), tensioning the fabric downward.
 - [ ] A2.2.9 — From 2 meters, check for wrinkles or sags under the safelight.
 
 #### A2.3 Humidity Check — GO/NO-GO
@@ -539,7 +539,7 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.1.1 — Enter through the **drum**.
 - [ ] A4.1.2 — Switch ON the **safelight** (circuit D). **Red only.**
 - [ ] A4.1.3 — Put on gloves and goggles (the unwashed print carries chromium(VI)). ◆
-- [ ] A4.1.4 — Open the **clamps** top-down, supporting the fabric as it releases.
+- [ ] A4.1.4 — Lift off the **magnets** — bottom edge, then the sides, then the top — supporting the fabric as it releases; drop them in the magnet box.
 - [ ] A4.1.5 — Roll the **spray-bar gantry** to the **near (pinhole-wall) end** and park it.
 - [ ] A4.1.6 — Feed the muslin face-up through the **far muslin-drop slot**.
 - [ ] A4.1.7 — Draw it across the tray to the parked beam until it lies flat on the liner ([Processing Tray & Spray Bar §2.8 and §3.4](processing-tray-and-spray-bar.md)).
@@ -726,7 +726,7 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.2 — Stow all interior items.
 - [ ] A5.5.3 — Return the **film-plane cross-slides** to datum.
 - [ ] A5.5.4 — Lock all four corners at matching depth with their cam clamps.
-- [ ] A5.5.5 — Unclamp the muslin screen and stow it rolled.
+- [ ] A5.5.5 — Remove any mounted muslin and stow it rolled; close the **magnet box** and stow it.
 - [ ] A5.5.6 — Knock down the **demountable brace cage**.
 - [ ] A5.5.7 — Fold up and latch the **chemistry prep shelf**.
 - [ ] A5.5.8 — Park the **drum** in its closed position.

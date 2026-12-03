@@ -197,11 +197,10 @@ Deferred until after the editorial review: it reworks the water system and plumb
 - Generated SketchUp `.rb` scripts are build artifacts: `src/models/*.rb` is gitignored and `dependencies.yml` `source_hash` is the drift tripwire. One `.rb` is still tracked: `src/models/archive/right-cantilever-study.rb` (a frozen historical study with no generator). Decide: delete it (git history keeps it) or keep it as an archived record; if deleted, drop the `archive/*.rb` exception note in `.gitignore`.
 - The working tree also accumulates the untracked regenerated `src/models/*.rb` (several MB each); consider writing them to the scratch/temp area instead of `src/models/` so they never sit in the repo tree.
 
-## 🧲 Muslin mounting — replace the spring clamps with magnets (2026-11-21) — PARKED (editorial first)
-- **Gap:** the clamp report + Operating Manual §2.2 grip the muslin by wrapping it over the frame edge (58 nylon spring clamps + HDPE filler), but the muslin is cut to the tray (4,249 × 2,000) and sits ~70mm inside the frame on every side, so the clamps can't reach it (`tbs_constants` calls it "inboard on the ACM face (field detail)" — undesigned).
-- **Proposed fix (owner leaning yes):** ACM isn't magnetic, so bond a ferritic **430 stainless receiver strip** (~25 × 0.5mm, VHB) to the ACM face under the muslin edges — top, both sides and the bottom — and hold the muslin with **rubber-coated neodymium pot magnets** (~Ø22 × 6mm) every ~150mm. Removes the 58 clamps, the HDPE filler and the reach problem; the bottom edge can be held too (~6mm proud clears the walkway); positive snap for safelight loading.
-- **Watch:** sensitizer is brushed on the mounted muslin — keep bare steel/neodymium out of the chemistry (rubber-coated magnets; seal the strip under black vinyl, or use rubber-faced magnetic-receptive tape instead). Confirm the wet-muslin hold at 40° tilt against a datasheet for the actual strip + magnet pair (pull force drops sharply on a thin strip).
-- **Cascade when picked up:** film-clamp report rewrite, Operating Manual §2.2 + maintenance rows, film-plane Sheet 6, `CLAMP_*` constants, parts (clamps + filler out; strip + magnets in, SKUs owner-sourced), costing.
+## 🧲 Muslin mounting — magnets (2026-11-21) — DESIGNED 2026-12-02
+- [x] Design: receptive strip (McMaster 1086N12, rubber + iron oxide, cut to 1in) bonded to the ACM under all four muslin edges; 82 (+8 spare) N52 1in × 1/8in disc magnets (McMaster 5862K107) at 150mm. Clamps + HDPE filler removed. Report, Operating Manual §2.2/§4.1/§5.5/maintenance, Sheet 6 + layout + Sheet 7, parts, costing, weight all updated.
+- [ ] **Pull test before buying the set:** a few 5862K107 discs on a 1086N12 sample strip, through one layer of muslin — need ≥7 N (1.6 lbf) each (report §3.3). If well above, the 1/16in 5862K154 (8 lbf, $2.80) is a cheaper option.
+- [ ] **Rubber skin for the discs** (nickel plating must not touch the sensitizer): choose dip coat vs adhesive rubber face; add the part.
 
 ## 🚰 End-wall ports
 

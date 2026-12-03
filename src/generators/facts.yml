@@ -587,13 +587,19 @@ walkway_near_wide_w_mm:
     - 'walkway widens to\s*(\d+)\s?mm'
     - 'widened\s+section\s*\|\s*(\d+)\s?mm'
 
-clamp_spacing_mm:
-  constant: CLAMP_SPACING
+magnet_spacing_mm:
+  constant: MAG_SPACING
   unit: mm
   owner: film-clamp-mechanism-report.md
   aliases:
-    - 'clamps?\s+at\s+(\d+)\s?mm'
-    - '(\d+)\s?mm\s+(?:centers|centres|spacing)\s*\(\d+\s+clamps'
+    - 'magnets?\s+(?:every|at)\s+(\d+)\s?mm'
+
+magnet_count:
+  constant: MAG_N_TOTAL
+  unit: count
+  owner: film-clamp-mechanism-report.md
+  aliases:
+    - '(\d+)\s+(?:rubber-coated\s+)?(?:pot\s+)?magnets'
 
 # Sensitizer volume + Alternative Process chromium classification (alternative-process.md)
 sensitizer_l_per_print:

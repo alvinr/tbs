@@ -460,7 +460,7 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Photosensitive Materials](photosensitive-plane-options.md) | All process options, ISO equivalents, spectral response, per-image costs |
 | [Processing System](water-system-report.md) | Off-grid three-circuit water system design and Bill of Materials |
 | [Film Plane Mechanism](film-plane-mechanism-report.md) | 4-corner independent actuation — design, drawings, shopping list |
-| [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — 82 disc magnets at 150mm on a receptive strip, all four edges, parts list |
+| [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — 82 threaded encased magnets at 150mm on a receptive strip, all four edges, parts list |
 | [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) | Quick-change pinhole disc holder — retaining ring, thumb screws, interchangeable discs/lens, drawings |
 | [Pinhole Report](pinhole-report.md) | Pinhole wall interface — the wall aperture and the adapter the front board bolts to |
 | [Container Selection & Construction](container-report.md) | Container options, US transport compliance, interior conversion, light-sealing |

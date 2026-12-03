@@ -82,7 +82,7 @@ Getting it there is deliberately unremarkable: a commercial hire truck, no CDL, 
 | [Chemistry & Toxicology](chemistry-toxicology-report.md) | Every process compound: how it transforms from coating to waste, its toxicology and exposure limits, and the controls each task needs |
 | [Alternative Process](alternative-process.md) | The added-contrast (ammonium dichromate) variant the design leaves out: its hazards and every change needed to run it |
 | [Film Plane Mechanism](film-plane-mechanism-report.md) | 4-corner independent actuation — design, drawings, shopping list |
-| [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — <!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> disc magnets at <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm on a receptive strip, all four edges, parts list |
+| [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — <!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> threaded encased magnets at <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm on a receptive strip, all four edges, parts list |
 | [Pinhole Report](pinhole-report.md) | Pinhole wall interface — the wall aperture and the adapter the front board bolts to |
 | [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) | Quick-change pinhole disc holder — retaining ring, thumb screws, interchangeable discs/lens, drawings |
 | [Cost Breakdown](project-cost-breakdown.md) | Full itemized build cost — three scenarios, all sources cited |

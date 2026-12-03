@@ -8,10 +8,10 @@ The photosensitive muslin must be held taut against the [film plane's](film-plan
 backing through exposures of 30–45 minutes, at any tilt up to ±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° and any swing up to
 ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°. Loading and unloading happen under the red safelight, so the mount must be easy to place by feel.
 
-The muslin is cut to the processing tray, <!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm, so it lies on the ACM about
-47–70mm inside the film-plane frame on every side and cannot be gripped at the frame edge. It is held
-on the ACM face instead: a **magnet-receptive strip** is bonded to the ACM under each muslin edge, and
-**disc magnets** press the muslin onto it.
+The muslin is cut to the processing tray, <!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm, and lies on the ACM backing
+47–70mm inside the film-plane frame on every side. It is held on the ACM face: a **magnet-receptive
+strip** is bonded to the ACM under each muslin edge, and **threaded encased magnets**, each with a knob,
+press the muslin onto it.
 
 ---
 

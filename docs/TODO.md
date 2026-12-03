@@ -198,9 +198,9 @@ Deferred until after the editorial review: it reworks the water system and plumb
 - The working tree also accumulates the untracked regenerated `src/models/*.rb` (several MB each); consider writing them to the scratch/temp area instead of `src/models/` so they never sit in the repo tree.
 
 ## 🧲 Muslin mounting — magnets (2026-11-21) — DESIGNED 2026-12-02
-- [x] Design: receptive strip (McMaster 1086N12, rubber + iron oxide, cut to 1in) bonded to the ACM under all four muslin edges; 82 (+8 spare) N52 1in × 1/8in disc magnets (McMaster 5862K107) at 150mm. Clamps + HDPE filler removed. Report, Operating Manual §2.2/§4.1/§5.5/maintenance, Sheet 6 + layout + Sheet 7, parts, costing, weight all updated.
-- [ ] **Pull test before buying the set:** a few 5862K107 discs on a 1086N12 sample strip, through one layer of muslin — need ≥7 N (1.6 lbf) each (report §3.3). If well above, the 1/16in 5862K154 (8 lbf, $2.80) is a cheaper option.
-- [ ] **Powder-coated disc SKU** (decided 2026-12-02: powder coat — polymer skin, no metal in the sensitizer): source a 1in × 1/8in N52 powder-coated disc; the registry is priced on the nickel-plated 5862K107 until then. Print border (~26mm, magnet marks) accepted 2026-12-02.
+- [x] Design: receptive strip (McMaster 1086N12, rubber + iron oxide, cut to 2in) bonded to the ACM under all four muslin edges; 82 (+8 spare) threaded encased ceramic magnets (McMaster 5819K127, 42mm, powder-coated steel case, M6 stud, 21 lbf) at 150mm, each with a plastic knob. Clamps + HDPE filler removed. Report, Operating Manual, Sheet 6 + layout + Sheet 7, parts, costing, weight updated. Print border (~40mm, magnet marks) accepted 2026-12-02.
+- [ ] **Pull test before buying the set:** a few 5819K127 on a 1086N12 sample strip, through one layer of muslin — need ≥7 N (1.6 lbf) each (report §3.3). If well above, the 32mm 5819K118 (9 lbf, $4.06) is cheaper with a smaller border.
+- [ ] **Knob SKU:** plastic knob, M6 × 1 female thread (≤10mm deep), ~20–30mm grip — registry priced as a $1–2 estimate until chosen.
 
 ## 🚰 End-wall ports
 

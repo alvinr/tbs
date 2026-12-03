@@ -304,9 +304,9 @@ def _film_plane_carriage_weight():
     # Dibond ACM backing (dibond-acm-film) — the rigid sheet the muslin is held to; it MOVES with the
     # plane, so it belongs in the moving mass. 3mm black ACM ≈ 3.80 kg/m² over the FP_W×FP_H face.
     acm_kg = (FP_W / 1000) * (FP_H / 1000) * RHO_ACM_3MM   # ≈ 35.7 kg
-    # muslin magnetic mount: 1in × 1/8in NdFeB discs (~12 g: 1.61 cm³ × 7.5 g/cm³) + 0.76mm × 1in receptive strip
-    # (~58 g/m at ~3 g/cm³ rubber + iron oxide, est.)
-    clamp_kg = MAG_N_TOTAL * 0.012 + MAG_TAPE_LEN / 1000 * 0.058
+    # muslin magnetic mount: 42mm encased ceramic magnet + knob (~55 g est.) + 0.76mm × 2in receptive strip
+    # (~116 g/m at ~3 g/cm³ rubber + iron oxide, est.)
+    clamp_kg = MAG_N_TOTAL * 0.055 + MAG_TAPE_LEN / 1000 * 0.116
     # 4× HGH20CA carriage blocks: ~0.5 kg each
     carriage_kg = 4 * 0.5
     return frame_kg + acm_kg + clamp_kg + carriage_kg

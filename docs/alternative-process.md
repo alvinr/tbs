@@ -463,10 +463,10 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 ![Muslin magnet layout — all four edges at 150mm (82 magnets)](assets/film-plane-muslin-magnet-layout.png)
 
 - [ ] A2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
-- [ ] A2.2.2 — Check the **receptive tape** lies flat along all four muslin edge lines, with no lifted ends.
+- [ ] A2.2.2 — Check the **receptive strip** lies flat along all four muslin edge lines, with no lifted ends.
 - [ ] A2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> magnets).
 - [ ] A2.2.4 — Take out the pre-cut muslin.
-- [ ] A2.2.5 — **Top edge** first: lay it along the top tape line and press on a magnet every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
+- [ ] A2.2.5 — **Top edge** first: lay it along the top strip and set a magnet, by its knob, every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
 - [ ] A2.2.6 — **Left edge** (12 magnets), pulling the fabric taut outward.
 - [ ] A2.2.7 — **Right edge** (12 magnets), pulling the fabric taut outward.
 - [ ] A2.2.8 — **Bottom edge** (29 magnets), tensioning the fabric downward.
@@ -539,7 +539,7 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.1.1 — Enter through the **drum**.
 - [ ] A4.1.2 — Switch ON the **safelight** (circuit D). **Red only.**
 - [ ] A4.1.3 — Put on gloves and goggles (the unwashed print carries chromium(VI)). ◆
-- [ ] A4.1.4 — Lift off the **magnets** — bottom edge, then the sides, then the top — supporting the fabric as it releases; drop them in the magnet box.
+- [ ] A4.1.4 — Lift off the **magnets** by their knobs — bottom edge, then the sides, then the top — supporting the fabric as it releases; drop them in the magnet box.
 - [ ] A4.1.5 — Roll the **spray-bar gantry** to the **near (pinhole-wall) end** and park it.
 - [ ] A4.1.6 — Feed the muslin face-up through the **far muslin-drop slot**.
 - [ ] A4.1.7 — Draw it across the tray to the parked beam until it lies flat on the liner ([Processing Tray & Spray Bar §2.8 and §3.4](processing-tray-and-spray-bar.md)).

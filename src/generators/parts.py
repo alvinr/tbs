@@ -984,14 +984,18 @@ PARTS: list[Part] = [
          "film", 40, "ea", 7.53 / 100, 7.53 / 100, "McMaster-Carr", part_no="90591A161", url="https://www.mcmaster.com/90591A161/", spec="Plain hex nut — M8 right-rail fixing (×8) + J1/J2 cross-slide through-bolts (×32, 2026-09-06). Pitch M8×1.25 coarse — confirmed vs 90591A161 PDF (matches the bolt). $7.53/pack of 100."),
     # ═══ clamp (film-clamp-mechanism-report §4) — the muslin MAGNETIC MOUNT; split out of FILM; itemized,
     # sums to the FILM muslin-mount lines. SKUs owner-sourced (estimate bands until firmed). ═══
-    Part("muslin-magnet", "Neodymium disc magnet, 1in OD × 1/8in, N52, through-thickness, POWDER-COATED", "fasteners-hardware",
-         "clamp", MAG_N_TOTAL + 8, "ea", 5.03, 5.03, "McMaster-Carr", part_no="5862K107", url="https://www.mcmaster.com/5862K107/",
-         note="SKU pending — powder-coated variant; priced on the nickel-plated 5862K107 ($5.03 ea at 50-up, 2026-12-02) until chosen",
-         spec=f"Holds the muslin to the receptive strip — {MAG_N_TOTAL} on all four edges + 8 spares. 1in × 1/8in N52, magnetized through the thickness, POWDER-COATED: a polymer skin, so no metal touches the sensitizer (nickel/chrome/zinc plating is bare metal; cadmium is toxic). Requirement: ≥7 N (1.6 lbf) on the receptive strip THROUGH one layer of muslin (film-clamp-mechanism-report §3.3) — pull-test a sample first; the 1/16in disc (8 lbf) only if the test shows margin."),
+    Part("muslin-magnet", "Threaded encased ceramic disc magnet, 42mm OD × 9mm, M6 × 1 stud, powder-coated steel case (McMaster 5819K127)", "fasteners-hardware",
+         "clamp", MAG_N_TOTAL + 8, "ea", 5.61, 5.61, "McMaster-Carr", part_no="5819K127", url="https://www.mcmaster.com/5819K127/",
+         note="price 2026-12-02 (McMaster 5819K127, $5.61 ea)",
+         spec=f"Holds the muslin to the receptive strip — {MAG_N_TOTAL} on all four edges + 8 spares. Ceramic C8 in a powder-coated steel case (no bare metal in the sensitizer), 21 lbf max pull on bare iron in direct contact, 120 °F max. The M6 stud points toward the pinhole and takes a handling knob (muslin-magnet-knob). Requirement: ≥7 N (1.6 lbf) on the receptive strip THROUGH one layer of muslin (film-clamp-mechanism-report §3.3) — pull-test a sample first; the 32mm 5819K118 (9 lbf, $4.06) only if the test shows margin."),
+    Part("muslin-magnet-knob", "Plastic knob, M6 × 1 threaded (female), for the magnet stud", "fasteners-hardware",
+         "clamp", MAG_N_TOTAL + 8, "ea", 1.00, 2.00, "McMaster-Carr", "Amazon",
+         note="SKU pending — owner sources",
+         spec="Screws onto each magnet's M6 stud (10mm long) to place and lift the magnet by feel under the safelight. Plastic, ~20–30mm grip, thread depth ≤ 10mm. Estimate; firm at SKU."),
     Part("muslin-magnet-tape", "Magnet-receptive sheet, rubber + iron oxide, adhesive back, 0.03in × 24-3/8in (McMaster 1086N12)", "adhesives-finishes",
          "clamp", 2, "ft", 10.05, 10.05, "McMaster-Carr", part_no="1086N12", url="https://www.mcmaster.com/1086N12/",
          note="price 2026-12-02 (McMaster 1086N12, $10.05/ft)",
-         spec=f"Cut with scissors into 1in strips across the 24-3/8in width (one foot of sheet = 24 strips × 619mm); ~21 strips laid end to end cover the {MAG_TAPE_LEN/1000:.1f} m of muslin edge on the ACM. Smooth black rubber face (nonmetallic) — no steel in the sensitizer. Indoor-rated, 0–160 °F. 2 ft buys spare strips."),
+         spec=f"Cut with scissors into 2in strips across the 24-3/8in width (one foot of sheet = 12 strips × 619mm); ~21 strips laid end to end cover the {MAG_TAPE_LEN/1000:.1f} m of muslin edge on the ACM. Smooth black rubber face (nonmetallic) — no steel in the sensitizer. Indoor-rated, 0–160 °F. 2 ft = 24 strips."),
 
     # ═══ lightlock (hinged-panel §8.2) — housing + drum + metal caps + lap joints + seals + handle;
     # sums to costing.LIGHTLOCK. Metal-cap / lap-joint / edge-channel / drum-brush redesign 2026-08 —
@@ -1665,7 +1669,7 @@ def reconcile_key(sys: str) -> str:
 _WATER_SPLIT = {"ibc-frame": "IBC stacking frame", "tray": "Processing tray", "spray": "Spray bar"}
 # costing.FILM bundles the muslin mount (which physically lives in film-clamp-mechanism-report); the
 # registry splits them into a 'clamp' system, leaving 'film' = FILM minus these two lines.
-_CLAMP_LINES = ("Muslin magnets", "Muslin magnet receptive tape")  # the FILM lines that make up the "clamp" (muslin mount) system
+_CLAMP_LINES = ("Muslin magnets", "Muslin magnet knobs", "Muslin magnet receptive tape")  # the FILM lines that make up the "clamp" (muslin mount) system
 
 
 def _split_sum(lst, prefixes, keep: bool):

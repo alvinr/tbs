@@ -327,10 +327,10 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 ![Muslin magnet layout — all four edges at 150mm (82 magnets)](assets/film-plane-muslin-magnet-layout.png)
 
 - [ ] 2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
-- [ ] 2.2.2 — Check the **receptive tape** lies flat along all four muslin edge lines, with no lifted ends.
+- [ ] 2.2.2 — Check the **receptive strip** lies flat along all four muslin edge lines, with no lifted ends.
 - [ ] 2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> magnets).
 - [ ] 2.2.4 — Take out the pre-cut muslin.
-- [ ] 2.2.5 — **Top edge** first: lay it along the top tape line and press on a magnet every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
+- [ ] 2.2.5 — **Top edge** first: lay it along the top strip and set a magnet, by its knob, every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
 - [ ] 2.2.6 — **Left edge** (12 magnets), pulling the fabric taut outward.
 - [ ] 2.2.7 — **Right edge** (12 magnets), pulling the fabric taut outward.
 - [ ] 2.2.8 — **Bottom edge** (29 magnets), tensioning the fabric downward.
@@ -443,7 +443,7 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 4.1.1 — Enter through the **drum**.
 - [ ] 4.1.2 — Switch ON the **safelight** (circuit D). **Red only.**
 - [ ] 4.1.3 — Put on gloves (the unwashed print carries sensitizer).
-- [ ] 4.1.4 — Lift off the **magnets** — bottom edge, then the sides, then the top — supporting the fabric as it releases; drop them in the magnet box.
+- [ ] 4.1.4 — Lift off the **magnets** by their knobs — bottom edge, then the sides, then the top — supporting the fabric as it releases; drop them in the magnet box.
 - [ ] 4.1.5 — Roll the **spray-bar gantry** to the **near (pinhole-wall) end** and park it.
 - [ ] 4.1.6 — Feed the muslin face-up through the **far muslin-drop slot**.
 - [ ] 4.1.7 — Draw it across the tray to the parked beam until it lies flat on the liner ([Processing Tray & Spray Bar §2.8 and §3.4](processing-tray-and-spray-bar.md)).
@@ -790,9 +790,9 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 
 | Interval | Task |
 |----------|------|
-| After each session | Rinse the magnets in clean water and dry them (sensitizer residue); wipe the receptive tape |
-| Before each session | Count the magnets (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> + spares) and set aside any whose powder coat is chipped through to metal |
-| Monthly | Check the receptive tape is bonded flat on all four edges; re-press or replace any lifted length |
+| After each session | Rinse the magnets and knobs in clean water and dry them (sensitizer residue); wipe the receptive strip |
+| Before each session | Count the magnets (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> + spares) and set aside any whose powder-coated case is chipped through to metal, or whose knob is loose |
+| Monthly | Check the receptive strip is bonded flat on all four edges; re-press or replace any lifted length |
 | Every 6 months | Verify the magnets hold the muslin taut under gravity at <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt |
 
 ### Electrical ([Electrical Report §9](electrical-report.md), [Electrical Safety Report §7](electrical-safety-report.md))

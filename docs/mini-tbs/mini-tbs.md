@@ -462,12 +462,12 @@ Working life: 4–6 hours after mixing. Discard unused mixed solution.
 
 **Procedure:**
 
-1. **Load (top flaps open).** Fold the panel down and pin the dry watercolor sheet to it (§9.8). Set what you need inside the prep box, within reach of the sleeves: the foam brush, the mixing cup, and ~2 ml each of Part A and Part B measured into two small cups (kept separate — unmixed, they are not yet light-sensitive).
-2. **Seal the box.** Fold the prep box top flaps shut and tape them closed with masking tape. Inside is now fully dark; you work by feel from here.
-3. **Mix, in the dark.** Through the sleeves, pour Part A and Part B together in the cup and stir. This working sensitizer is UV-sensitive — from here it stays in the sealed box until after exposure.
-4. **Coat — two passes.** Load the foam brush evenly. **First pass:** brush horizontally, 50% overlap, top to bottom. **Second pass:** brush vertically, 50% overlap — the cross pass evens the coat. Touch up the four edges, which foam brushes tend to undercoat.
-5. **Tack-dry.** Leave the paper on the panel 15–20 minutes.
-6. **Fold up — ready.** Through the sleeves, fold the panel up into the exposure position, paper facing the pinhole. The box stays sealed; the camera is loaded and ready to expose (§12).
+1. [ ] **Load (top flaps open).** Fold the panel down and pin the dry watercolor sheet to it (§9.8). Set what you need inside the prep box, within reach of the sleeves: the foam brush, the mixing cup, and ~2 ml each of Part A and Part B measured into two small cups (kept separate — unmixed, they are not yet light-sensitive).
+2. [ ] **Seal the box.** Fold the prep box top flaps shut and tape them closed with masking tape. Inside is now fully dark; you work by feel from here.
+3. [ ] **Mix, in the dark.** Through the sleeves, pour Part A and Part B together in the cup and stir. This working sensitizer is UV-sensitive — from here it stays in the sealed box until after exposure.
+4. [ ] **Coat — two passes.** Load the foam brush evenly. **First pass:** brush horizontally, 50% overlap, top to bottom. **Second pass:** brush vertically, 50% overlap — the cross pass evens the coat. Touch up the four edges, which foam brushes tend to undercoat.
+5. [ ] **Tack-dry.** Leave the paper on the panel 15–20 minutes.
+6. [ ] **Fold up — ready.** Through the sleeves, fold the panel up into the exposure position, paper facing the pinhole. The box stays sealed; the camera is loaded and ready to expose (§12).
 
 **Humidity notes:**
 
@@ -481,15 +481,15 @@ Working life: 4–6 hours after mixing. Discard unused mixed solution.
 
 ## 12. Exposure Procedure
 
-1. With the paper coated, dry, and the panel folded up (§11), verify the panel stands upright in the exposure position, paper facing the pinhole. Secure the top edge with a duct tape tab if it needs holding.
-2. Ensure the prep box top flaps are folded shut and taped (masking tape). The prep box should be light-tight.
-3. Ensure the shutter flap is closed.
-4. Carry the entire assembly outside. Position it on a stable surface (table, ground) with the pinhole facing the subject.
-5. **Subject selection:** For the first test, choose a high-contrast scene — a sunlit building against blue sky, or a bright landscape with distinct shapes. Avoid scenes dominated by shadow.
-6. Open the shutter. Start the timer.
-7. **Do not move the assembly** during exposure. Do not stand in front of the pinhole or allow shadows to cross it.
-8. At the calculated exposure time, close the shutter.
-9. Bring the assembly indoors, with the flaps still taped, before opening it (§13).
+1. [ ] With the paper coated, dry, and the panel folded up (§11), verify the panel stands upright in the exposure position, paper facing the pinhole. Secure the top edge with a duct tape tab if it needs holding.
+2. [ ] Ensure the prep box top flaps are folded shut and taped (masking tape). The prep box should be light-tight.
+3. [ ] Ensure the shutter flap is closed.
+4. [ ] Carry the entire assembly outside. Position it on a stable surface (table, ground) with the pinhole facing the subject.
+5. [ ] **Subject selection:** For the first test, choose a high-contrast scene — a sunlit building against blue sky, or a bright landscape with distinct shapes. Avoid scenes dominated by shadow.
+6. [ ] Open the shutter. Start the timer.
+7. [ ] **Do not move the assembly** during exposure. Do not stand in front of the pinhole or allow shadows to cross it.
+8. [ ] At the calculated exposure time, close the shutter.
+9. [ ] Bring the assembly indoors, with the flaps still taped, before opening it (§13).
 
 ---
 
@@ -499,20 +499,20 @@ Working life: 4–6 hours after mixing. Discard unused mixed solution.
 
 **Procedure:**
 
-1. Indoors, away from windows and direct sun, open the prep box top flaps (§9.7). The unwashed print is still UV-sensitive in its highlights, so move it to the wash without delay. Fold the film-plane panel down from the upright position, unpin the paper from the panel, and lift the print out through the top.
-2. **Wash 1:** Submerge the print in cold water in the tray for 5 minutes, agitating gently. The water turns yellow-green as unreacted sensitizer clears — normal and non-toxic.
-3. **Wash 2:** Empty the tray, refill with fresh cold water, and wash 5 more minutes.
-4. **Check:** the image should show deep Prussian-blue shadows against white or off-white highlights.
+1. [ ] Indoors, away from windows and direct sun, open the prep box top flaps (§9.7). The unwashed print is still UV-sensitive in its highlights, so move it to the wash without delay. Fold the film-plane panel down from the upright position, unpin the paper from the panel, and lift the print out through the top.
+2. [ ] **Wash 1:** Submerge the print in cold water in the tray for 5 minutes, agitating gently. The water turns yellow-green as unreacted sensitizer clears — normal and non-toxic.
+3. [ ] **Wash 2:** Empty the tray, refill with fresh cold water, and wash 5 more minutes.
+4. [ ] **Check:** the image should show deep Prussian-blue shadows against white or off-white highlights.
    - If faint: underexposed → increase time by 50% on next print
    - If dark with no highlight detail: overexposed → reduce time by 30%
    - If pale when wet: may darken significantly on drying — wait before judging
-5. **Wash 3:** Empty and refill once more for a final 5-minute rinse.
+5. [ ] **Wash 3:** Empty and refill once more for a final 5-minute rinse.
 
 ### Drying
 
-1. Lay the print flat on a clean surface (horizontal — watercolor paper stays flat naturally). Alternatively, hang with clips from one edge.
-2. Drying time: 20–60 minutes depending on temperature and airflow.
-3. **The final blue color appears approximately 30 minutes after the surface feels dry.** The Prussian blue pigment continues to oxidize and deepen in air. Do not judge the final density until the print has dried completely.
+1. [ ] Lay the print flat on a clean surface (horizontal — watercolor paper stays flat naturally), or hang it by clips from one edge.
+
+Drying takes 20–60 minutes, depending on temperature and airflow. **The final blue appears about 30 minutes after the surface feels dry**, as the Prussian blue keeps oxidizing and deepening in air, so judge the density only once the print is completely dry.
 
 ---
 

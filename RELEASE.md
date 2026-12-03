@@ -26,6 +26,10 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+_Nothing yet — add a bullet per notable change here as work lands._
+
+## [0.20] — 2026-12-03
+
 - **Editorial review complete.** Every report was rewritten to say what and why (and adjusted language and style for consistency), with numbered sections, linked sources (gated), generated values in place of hand-typed money and figures, and the how moved into the single-action Operating Manual. The goal to remove unnecessary fluff and improve accuracy. The Alternative Process procedure is generated from the manual. Portrait Photography merged into Subject Composition, Film Plane Mechanism Analysis into Film Plane Distortion, and the Right Walkway Cantilever Study was retired into the Walkway report.
 - **Water system rebuilt on the totes' own openings.** Every tote now fills and draws through its top cap - with two 2in ports, each with a 2in × ½in bushing, carrying a dip-tube draw and one inflow, with a ½in braided-hose flex jumper on each line. Each tote breathes through a passive vent, and the bottom outlets are capped clean-outs, so no tote wall is cut. Water lines are ½in Sch-40 PVC throughout; only the filter-skid inter-stage stays 1in. Recycled Brown is now the first wash, and check valves CV-2 and CV-3 guard the two waste legs into IBC-4.
 - **The 3D water model is drawn to its purchase drawings.** Every pipe is at its true OD, and every valve, check, sample tap, adapter and clamp is drawn at its manufacturer size.

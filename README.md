@@ -141,7 +141,7 @@ The energy injector fills the `<!-- BEGIN energy:KEY -->` placeholders in `elect
 §3.1/§3.2 from `calculate_energy_budget.py` — the per-session, daily-roll-up, and autonomy model.
 It is **lint-gated** (the *energy doc-blocks* gate), so those figures cannot drift from the model.
 **Rerun `--inject` after any spec change** that affects power, and regenerate the electrical
-**Sheet 1** summary panel (`generate_electrical_diagram.py`) to match. (`daily-energy-report.md`
+**Sheet 1** summary panel (`generate_electrical_diagram.py`) to match. (`daily-consumption-report.md`
 presents the same model in prose but is not yet block-injected.)
 
 ---

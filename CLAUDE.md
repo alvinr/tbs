@@ -7,9 +7,9 @@
 - **Project name:** The Big Shoebox Project
 - **Camera designation:** TBS-001
 - **Parts prefix:** ICP-XX (e.g. ICP-01, ICP-02…)
-- **Container:** 20ft ISO standard shipping container, 2362mm interior width (wall to wall); focal length 2337.5mm (the pinhole sits 24.5mm inboard, `PH_INBOARD`)
+- **Container:** 20ft ISO standard shipping container, 2362mm interior width (wall to wall); focal length 2237.5mm (`FP_F_MAX`: pinhole → film racked fully back to the far rail limit `FP_Y`; the pinhole sits 24.5mm inboard, `PH_INBOARD`)
 - **Image plane:** 4389 × 2094mm active (X=260–4649mm; left edge pulled inboard clear of the pivot hub — 2026-08-11; height mechanism-limited by the corner slides + walkway clearance); container interior 5893 × 2388mm
-- **Pinhole:** Ø2.15mm, SS-302 shim on the carrier's camera face, f/1087 (Rayleigh formula, λ=550nm)
+- **Pinhole:** Ø2.15mm (design value; Rayleigh optimum at the focal length is 2.11mm), SS-302 shim on the carrier's camera face, f/1041
 - **Site:** https://thebigshoebox.org/
 
 ---
@@ -144,16 +144,16 @@ corner, matching the edge-distance dims.
 ## Report Style Conventions
 
 - Every engineering claim links to a citable source: peer-reviewed paper, manufacturer datasheet, or textbook.
-- **All source references must include hyperlinks** — no bare titles or catalog names without URLs. Format as `[Source Name](URL)` for standards, datasheets, catalogs, books, and papers.
+- **All source references must include hyperlinks** — no bare titles or catalog names without URLs. Format as `[Source Name](URL)` for standards, datasheets, catalogs, books, and papers. **This includes every inline `**Source:**` line and short-form repeat (`Young (1971)`)** — link the source's direct URL (another project report: link the report/section). Gated by `editorial_lint.py`.
 - **When any engineering drawing specification changes** (dimensions, quantities, materials, bolt patterns, etc.), always update the report's parts list, `master-shopping-list.md`, and `project-cost-breakdown.md` in the same commit.
-- **HARD RULE — a design change that affects OPERATION must update `operating-manual.md` in the SAME work.** The manual is a living procedure, not a snapshot. If a change touches anything an operator handles or acts on — a part they engage (latch, clamp, valve, fastener they turn), a mechanism's motion or sequence (swing, fold, pull-out, rotate), a procedure step, a quantity/spec in a checklist (circuit assignment, fill volume, torque, time, count), or a seal/light-path — re-read the affected manual phases and reconcile them, citing the subsystem's report as the source of record. The common failure is a part/mechanism being superseded (e.g. a latch re-specced, a fold-down → pull-out) while the manual keeps naming the retired part or omits the new step. Cross-check the manual against the design on any operation-affecting change, not just at review time.
+- **HARD RULE — a design change that affects OPERATION must update `operating-manual.md` in the SAME work.** The manual is a living procedure, not a snapshot. If a change touches anything an operator handles or acts on — a part they engage (latch, clamp, valve, fastener they turn), a mechanism's motion or sequence (swing, fold, pull-out, rotate), a procedure step, a quantity/spec in a checklist (circuit assignment, fill volume, torque, time, count), or a seal/light-path — re-read the affected manual phases and reconcile them, citing the subsystem's report as the source of record. The common failure is a part/mechanism being superseded (e.g. a latch re-specced, a fold-down → pull-out) while the manual keeps naming the retired part or omits the new step. Cross-check the manual against the design on any operation-affecting change, not just at review time. **The Alternative Process procedure (`alternative-process.md` §7) is GENERATED from the manual** by `src/generators/alt_procedure.py` plus `src/generators/alt_process_changes.txt` (only the dichromate differences, each anchored to an exact manual line): after a manual edit run `python3 src/generators/alt_procedure.py --inject`; never hand-edit the `altproc:` blocks. The commit gate fails if a block is stale or a change-file anchor no longer matches the manual — then update the change file.
 - Shopping lists: 2+ US/SoCal supplier options per major component; include part numbers and current prices.
 - Distortion renders: dark background (`PRU_DEEP = "#0F2D5E"`), 800×600px per configuration, 3×3 summary grid as a separate PNG.
 - Logo/favicon palette constants live in `generate_logo_final.py` and `generate_favicon.py` — reuse if needed.
 - **Use American English spelling throughout** — e.g. "center" not "centre", "color" not "colour", "aluminum" not "aluminium", "analyze" not "analyse".
 - **Plywood = standard exterior grade (BC / ACX, exterior glue), NOT marine, unless a part carries a genuine marine / water-immersion load.** Marine ply is ~3–4× the price for no benefit on backboards, mounts, or shirts (e.g. the corridor plumbing panel, Fan-B band). A spec must never drift back to "marine" for a dry/backing use — flag it if it does.
 - **Describe the current design only; put design history in a changelog** (the `tbs_constants.py` rev-history header is the pattern). No "Old vs New" comparison tables in a living report — they accumulate stale archaeology.
-- **Report narrative house style is codified in `skills/skill_report_writing.md`** (prose-vs-single-source-vs-diagram triage, one-source-of-record / summaries-point-not-restate, source citation, terminology). Read it before writing or editing a report. `python3 src/generators/editorial_lint.py` is a **manual** check (not in the hook) for spelling, bare source links, and raw values that should be placeholders.
+- **Report narrative house style is codified in `skills/skill_report_writing.md`** (prose-vs-single-source-vs-diagram triage, one-source-of-record / summaries-point-not-restate, source citation, terminology). Read it before writing or editing a report. `python3 src/generators/editorial_lint.py` runs the report checks: its **gates** (American spelling, every source citation hyperlinked) run in the commit hook via `lint.py`; its **advisory** checks (raw values that should be placeholders, section numbering, …) stay manual.
 
 ---
 
@@ -271,16 +271,16 @@ ripple into both.
 
 | Constant | Value | Derivation |
 |----------|-------|-----------|
-| Focal length | 2337.5mm | `PH_F` = C_WID (2362) − PH_INBOARD (24.5): pinhole → far wall |
-| Optimal pinhole Ø | 2.15mm | Rayleigh: d = 1.9√(fλ), λ=550nm |
-| f-number | f/1087 | f / d |
+| Focal length | 2237.5mm | `PH_F` = `FP_F_MAX` = FP_Y (2262) − PH_INBOARD (24.5): pinhole → film racked fully back (the film can't reach the wall; `PH_WALL_F` = 2337.5 is geometry only) |
+| Pinhole Ø | 2.15mm | `PH_D`, design value; Rayleigh d = 1.9√(fλ) = 2.11mm (`PH_D_RAYLEIGH`) |
+| f-number | f/1041 | f / d |
 | Container interior | 5893 × 2388mm | Full interior face |
 | Film plane (active) | 4389 × 2094mm | X=260–4649mm (left edge inboard of the pivot hub, r60 bearing); height = C_HGT − RAIL_OFF_TOP − RAIL_OFF_BOT (top rail lowered 44mm) |
 | Pinhole X position | 2454mm | Center of active film plane (260 + 4389/2) |
 | Rail left X | 260mm | Left rail / film plane left edge (inboard of the pivot hub; PIVOT_X pinned at 175) |
 | Rail right X | 4649mm | Right rail / film plane right edge |
 | Rail span | 4389mm | RAIL_X_R − RAIL_X_L |
-| Board tilt 5° → image shift | 205mm | 2337.5 × tan(5°) |
+| Board tilt 5° → image shift | 196mm | 2237.5 × tan(5°) |
 | Film plane max tilt | ±40° | Option A rigid-plane, single-axis (`MAX_TILT_DEG`, cross-slide-Z limit) |
 | Film plane max swing | ±28° | Option A rigid-plane, single-axis (`MAX_SWING_DEG`, rail-depth limit ~28.7°) |
 

@@ -1,307 +1,248 @@
 <!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <!-- © 2026 Alvin Richards -->
-# Why a Lens Changes Exposure Time
-## A First-Principles Explanation of Aperture, Light Collection, and Reciprocity
-
-**Camera:** Option B, f = <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm, pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->)
-**Baseline:** ISO 6 silver gelatin paper, full sun, Schwarzschild corrected — pinhole exposure ~43 minutes
-**Lens comparison:** Process lens or telescope objective at f/8–f/128
-
-> **Note:** TBS-001 uses cyanotype on cotton muslin (Ware New Cyanotype formula, ISO ~2–4), not silver gelatin paper. Cyanotype does not exhibit Schwarzschild reciprocity failure, so the pinhole baseline for TBS-001 is 30-45 minutes (Ware New Cyanotype formula; no Schwarzschild correction). The lens-vs-pinhole aperture ratio derived in this document (4,616×) still applies; the total gain is ~4,600× rather than ~5,500× because there is no reciprocity correction to amplify the pinhole exposure. This document uses ISO 6 paper as its worked example because it produces the clearest derivation — the physics is identical for cyanotype.
+# Lens vs Pinhole Exposure
 
 ---
 
-## The Central Claim
+## 1. Purpose
 
-Adding a lens at f/16 to this camera reduces the exposure time from 43 minutes to approximately **half a second** — a factor of around 5,500. This is not an approximation or an engineering shortcut. It follows directly from two physical laws: the relationship between aperture area and light collection, and the non-linear response of photographic materials at extreme exposure durations. Both effects push in the same direction, and together they account for the full 5,500× factor.
+Why fitting a lens in place of the pinhole cuts the exposure from tens of minutes to about a second, worked
+from first principles: how much light each collects, and how reciprocity failure compounds the difference.
+The case is a **portrait at 3.4 m** with a lens at **f/16**. The lens fits the same mount as the
+pinhole: a Copal/Compur lens board in the [Pinhole Disc Holder](pinhole-disc-holder-report.md) carrier,
+swapped in about 30 seconds. Lens choice and image coverage are in [Lens Options](lens-options.md).
 
-This document derives both from first principles and explains why the pinhole is not simply a "very small lens" — it is a fundamentally different kind of optical element with a different relationship to light.
+**Camera:** Orientation B, f = <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm, pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->).
 
----
-
-## Part 1: How Much Light Reaches a Point on the Image Plane
-
-### 1.1 The Pinhole — A Geometric Selector
-
-A pinhole does not focus light. It *selects* it. For any given point P on the image plane, the only light that contributes to the image at P is light that happens to travel in a straight line from the corresponding point in the scene, through the pinhole aperture, and on to P. Every other ray is blocked by the opaque wall surrounding the pinhole.
-
-The amount of light arriving at P per unit time is therefore proportional to the solid angle subtended by the pinhole aperture as seen from P. For small apertures this is proportional to the aperture area:
-
-```
-Φ_pinhole ∝ A_pinhole = π(d/2)²
-```
-
-where d is the pinhole diameter.
-
-For d = 2.15mm:
-
-```
-A_pinhole = π × (1.075)² = 3.63mm²
-```
-
-This is the collecting area. Every photon contributing to the image at any point on the <!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft image plane has passed through this 3.63mm² opening. No others.
-
-**Source:** Born, M. & Wolf, E., *Principles of Optics*, 7th ed., Cambridge University Press, 1999, §8.6.1. The treatment of the pinhole as a geometric aperture stop, passing only rays within the solid angle subtended by the opening, is the foundational model for pinhole imaging. The proportionality of image irradiance to aperture area follows directly from basic radiometric principles (see also Hecht, E., *Optics*, 5th ed., Pearson, 2017, §5.1).
-
-### 1.2 The Lens — A Concentrating Device
-
-A lens does something categorically different. It does not merely select rays that happen to be aimed correctly. It *bends* incoming rays so that all rays passing through any part of the lens aperture — regardless of their initial direction — are redirected to converge at the same image point.
-
-This is the defining property of a lens: it establishes a one-to-one mapping between object points and image points, and it routes *all* the light collected over its full aperture area to each corresponding image point.
-
-The collecting area of a lens with diameter D is:
-
-```
-A_lens = π(D/2)²
-```
-
-For a lens of focal length f_L at f-number N, the aperture diameter D = f_L / N.
-
-For a lens at f/16 installed in this camera (f_L = 2,338mm, the pinhole-plane-to-far-wall distance):
-
-```
-D = 2,338 / 16 = 146.1mm
-A_lens = π × (73.05)² = 16,764mm²
-```
-
-Every ray intercepted across this 146.1mm diameter disc is redirected toward the correct image point. The pinhole collects 3.63mm². The lens at f/16 collects 16,764mm².
-
-**Source:** Smith, W.J., *Modern Optical Engineering*, 4th ed., McGraw-Hill, 2008, §2.1 (Radiometry and Photometry of Optical Systems). The derivation of image plane irradiance as a function of aperture area and f-number is standard: E = (π/4) × L × (1/N²) × cos⁴θ, where L is scene luminance and θ is the off-axis angle.
-
-### 1.3 The Ratio
-
-The ratio of light per unit time delivered to any image point is simply the ratio of collecting areas:
-
-```
-Ratio = A_lens / A_pinhole = (D_lens / d_pinhole)²
-```
-
-This equals the inverse square of the f-number ratio:
-
-```
-Ratio = (N_pinhole / N_lens)² = (1087 / 16)² = 67.94² = 4,616
-```
-
-The lens at f/16 delivers **4,616 times more light per second** to each point on the image plane than the f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> pinhole. Exposure time scales in inverse proportion:
-
-```
-t_lens = t_pinhole_base / 4,616
-```
-
-This is the f-number squared law that every photographer encounters when changing aperture. Each full stop (a factor of √2 change in diameter) doubles or halves the exposure time. Moving from f/1087 to f/16 is a shift of log₂(1087/16)² = log₂(4,616) = **12.2 stops**.
-
-**Source:** Stroebel, L., *View Camera Technique*, 7th ed., Focal Press, 1999, Chapter 6 (Exposure Determination). The derivation and application of the f-number squared relationship for exposure time is given in full.
+**Worked example:** ISO 6 silver-gelatin paper, full sun — the clearest derivation, because it carries both
+effects. TBS-001's cyanotype has no reciprocity failure, so only the light-collection factor applies to it (§4.3).
 
 ---
 
-## Part 2: Why the Practical Factor is Larger Than 4,616
+## 2. Result
 
-The aperture ratio alone predicts that a lens at f/16 needs 1/4,616 of the pinhole's *calculated* exposure. The pinhole's 43-minute working time, however, is not its calculated time: at f/1087 and ISO 6 the calculated exposure is about **12.7 minutes**, which Schwarzschild reciprocity failure (Part 2.1) inflates to 43 minutes. The lens exposure of **0.47 sec** is far too brief to incur that penalty, so it carries no such inflation.
+<!-- BEGIN optics:lvp-result -->
+| | Pinhole f/1041 | Lens f/16 at 3.4 m | Lens advantage |
+|---|---|---|---|
+| Silver-gelatin paper (ISO 6) | ~37 min | 0.46 sec | **~4,896×** (light × reciprocity) |
+| Cyanotype on muslin (TBS-001) | ~30–45 min | ~1.2–1.8 sec | **~1,539×** (light only) |
+<!-- END optics:lvp-result -->
 
-The true comparison is therefore:
+---
 
-| | Calculated (no correction) | Schwarzschild corrected |
+## 3. How Much Light Reaches a Point on the Image
+
+### 3.1 The Pinhole Selects
+
+A pinhole does not focus light; it *selects* it. Light reaches an image point P only along the straight
+line from the scene through the hole; the wall blocks every other ray. The light at P is proportional to
+the area of the hole:
+
+```
+A_pinhole = π × (d/2)² = π × 1.075² = 3.63mm²
+```
+
+Every photon on the <!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft image has passed through that opening.
+
+**Source:** [Born, M. & Wolf, E., *Principles of Optics*](https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics), 7th ed., 1999 — image irradiance and aperture stops;
+[Hecht, E., *Optics*](https://openlibrary.org/search?q=Hecht+Optics), 5th ed., 2017, §5.1.
+
+### 3.2 The Lens Concentrates
+
+A lens *bends* every ray that crosses its aperture so that all of them converge on the same image point.
+It routes the light collected over its whole aperture, D = f_L / N, to each point:
+
+```
+A_lens = π × (D/2)²
+```
+
+The lens sits where the pinhole was, <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm from the film plane. Focused on a subject at <!-- BEGIN optics:lvp-lens -->u = 3.4 m, its focal length is f_L = 1 / (1/2,237.5 + 1/3400) = 1,349mm, so at f/16 its aperture is
+84.3mm across and 5,587mm² in area — 1,539× the pinhole's. (Focused at infinity the
+same lens would be 2,237.5mm, aperture 139.8mm.)<!-- END optics:lvp-lens -->
+
+**Source:** [Smith, W.J., *Modern Optical Engineering*](https://openlibrary.org/search?q=Smith+Modern+Optical+Engineering), 4th ed., 2008, §2.1 —
+image irradiance E = (π/4) × L / N² × cos⁴θ.
+
+### 3.3 The Ratio — Working f-Number
+
+Image irradiance goes as 1 / N², where N is the **working** f-number: image distance over aperture. The
+pinhole's image distance is fixed at f, so its working f-number is always f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->. A lens focused <!-- BEGIN optics:lvp-ratio -->close works at N × (1 + M), with magnification M = f / u = 0.658 here:
+
+```
+Lens f/16 working f-number  = 16 × (1 + 0.658) = f/26.5        (bellows factor (1 + M)² = 2.75×)
+Light ratio, portrait       = (1,041 / 26.5)² ≈ 1,539×
+Light ratio, at infinity    = (1,041 / 16)² ≈ 4,231×
+```
+
+At the portrait distance the lens delivers **~1,539× more light** to each image point; focused at
+infinity, 4,231×.<!-- END optics:lvp-ratio -->
+
+**Source:** [Stroebel, L., *View Camera Technique*](https://openlibrary.org/search?q=Stroebel+View+Camera+Technique), 7th ed., 1999, Ch. 6 — f-number exposure and the
+bellows factor.
+
+---
+
+## 4. Reciprocity — the Second Factor
+
+### 4.1 What It Is
+
+Exposure is supposed to equal illuminance × time. Silver-halide materials break this at long exposures
+(beyond about 1 second): each further second adds less density than the last.
+
+```
+H = E × t^p          t_actual = t_calculated^(1/p)
+```
+
+p = 1 is perfect reciprocity; silver-gelatin RC paper runs p ≈ 0.85, so t_actual = t^1.176.
+
+**Source:** [Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography,"](https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S)
+*The Astrophysical Journal*, Vol. 11, 1900, pp. 89–91; applied to modern materials:
+[Stroebel et al., *Basic Photographic Materials and Processes*](https://openlibrary.org/search?q=Basic+Photographic+Materials+and+Processes), 3rd ed., 2009, Ch. 8. p is
+emulsion-specific and should be tested.
+
+### 4.2 How the Two Factors Combine
+
+| | Pinhole f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> | Lens f/16 |
 |---|---|---|
-| Pinhole f/1087, ISO 6 | 12.7 min | **43 min** |
-| Lens f/16, ISO 6 | 0.47 sec | **0.47 sec** (unchanged) |
-| Ratio | 1,621:1 | **5,489:1** |
-
-The lens is not just 4,616× faster. It is ~5,500× faster in practice because it also sidesteps the reciprocity failure that penalizes the pinhole.
-
-### 2.1 Schwarzschild Reciprocity Failure — What It Is
-
-The Schwarzschild law (1900) describes the failure of the simple reciprocity assumption that Exposure = Illuminance × Time. In photographic materials, this relationship holds only for moderate exposure durations (approximately 1/1000 sec to 1 sec for most modern emulsions). At very long or very short exposures, the material becomes progressively less efficient — each additional second of exposure produces less additional image density than the previous second.
-
-The correction is:
+| Calculated exposure (ISO 6, full sun, 3.4 m) | <!-- BEGIN fact:paper_exposure_calc_min -->11.8<!-- END fact:paper_exposure_calc_min --> min | 0.47 sec |
+| Reciprocity penalty | ×<!-- BEGIN fact:paper_reciprocity_factor -->3.18<!-- END fact:paper_reciprocity_factor --> | none — too brief |
+| Working exposure | **<!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> min** | **0.47 sec** |
 
 ```
-H_effective = E × t^p
+<!-- BEGIN optics:lvp-practical -->Practical ratio = 1,539 (light) × 3.18 (reciprocity) ≈ 4,896<!-- END optics:lvp-practical -->
 ```
 
-where H_effective is the effective exposure, E is the illuminance, t is the actual time, and p is the Schwarzschild coefficient (p = 1 for perfect reciprocity; p < 1 for long-exposure failure). For silver gelatin RC paper, p ≈ 0.85.
+The reciprocity factor applies only to the pinhole's own long exposure — once, never compounded onto the
+light ratio. The lens escapes both penalties at once.
 
-To achieve a required effective exposure H at illuminance E, the required actual time is:
+### 4.3 The Camera as Built
 
-```
-t_actual = (H/E)^(1/p) = t_calculated^(1/p)
-```
-
-For p = 0.85: t_actual = t_calculated^(1/0.85) = t_calculated^1.176
-
-Applied to the pinhole case:
-
-```
-t_calculated = 762 sec (12.7 min)
-t_actual = 762^1.176 = 2,458 sec ≈ 41 min ≈ 43 min ✓
-```
-
-The Schwarzschild correction adds **28 minutes** to the calculated time — more than doubling it. This penalty applies to every exposure over approximately 10 seconds. A lens at f/32 (2.1 sec exposure) just begins to enter the Schwarzschild regime; at f/16 (0.5 sec) it is entirely exempt.
-
-**Source:** Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography," *The Astrophysical Journal*, Vol. 11, 1900, pp. 89–91. Applied to modern materials: Stroebel, L., Compton, J., Current, I., Zakia, R., *Basic Photographic Materials and Processes*, 3rd ed., Focal Press, 2009, Chapter 8. The value p ≈ 0.85 for RC paper is the standard practitioner figure; the precise value is emulsion-specific and should be tested.
-
-### 2.2 How the Two Factors Combine
-
-The practical 5,489× advantage is the product of two independent factors, each applied exactly once and only to the quantity it governs:
-
-| Factor | Pinhole f/1087 | Lens f/16 |
-|--------|---------------|-----------|
-| Calculated exposure (ISO 6, full sun, 3.4 m) | 12.7 min | 0.47 sec |
-| Schwarzschild reciprocity penalty | ×3.39 (long exposure) | none — too brief |
-| Working exposure | **43 min** | **0.47 sec** |
-
-**Factor 1 — aperture (light collection).** Comparing the two *calculated* times, the pinhole needs 12.7 min where the lens needs 0.47 sec: a ratio of **1,621×**. This is the f-number area advantage as it lands at the portrait working distance.
-
-**Factor 2 — reciprocity.** The pinhole's 12.7-minute calculated time is long enough to trigger Schwarzschild failure, which inflates it to 43 min — a further **×3.39**. The lens exposure of 0.47 sec is far too brief for any reciprocity penalty.
-
-Because the two factors are independent, they multiply:
-
-```
-Practical ratio = 1,621 (aperture) × 3.39 (reciprocity) = 5,495 ≈ 43 min ÷ 0.47 sec = 5,489
-```
-
-The reciprocity factor attaches to the pinhole's own calculated time, not to the f-number area ratio — it is counted once, never compounded onto the aperture term. Only the pinhole pays both penalties; the lens removes the aperture penalty and the reciprocity penalty in a single stroke.
-
-> **For the camera as built:** Factor 2 applies only to silver-gelatin paper. TBS-001's cyanotype image plane is iron-based and exhibits no Schwarzschild reciprocity failure (see the Note at the top), so its ~30–45 min pinhole baseline is not inflated. Only Factor 1 applies, and the lens advantage over the cyanotype pinhole is the aperture ratio alone — ~4,616×, with no reciprocity term.
+TBS-001's cyanotype is iron-based and shows no reciprocity failure, so its ~30–45 min pinhole baseline is
+not inflated. Only the light factor applies: a lens at f/16 on a 3.4 m portrait needs about
+<!-- BEGIN optics:lvp-cyan -->**1.2–1.8 seconds**<!-- END optics:lvp-cyan -->.
 
 ---
 
-## Part 3: The f-Number as a Shorthand for This Relationship
+## 5. The f-Number as Shorthand
 
-The f-number system was devised precisely to encode this area relationship in a convenient single number. The definition:
+N = f / D, so image illuminance scales as 1 / N². One stop is a factor of √2 in diameter, 2 in area, and 2
+in exposure time: f/1, 1.4, 2, 2.8, 4, 5.6, 8, 11, 16. <!-- BEGIN optics:lvp-stops -->The pinhole sits 12.0 stops beyond f/16 at
+infinity (2^12.0 ≈ 4,231), and 10.6 stops beyond the lens's working f/27 at the
+portrait distance.<!-- END optics:lvp-stops -->
 
-```
-N = f / D   (f-number = focal length / aperture diameter)
-```
-
-means that image-plane illuminance scales as:
-
-```
-E ∝ 1/N²
-```
-
-This is why photographers say "each stop is a factor of two in exposure." One stop = a factor of √2 change in diameter = a factor of 2 change in area = a factor of 2 change in exposure time. The full-stop scale is f/1, f/1.4, f/2, f/2.8, f/4, f/5.6, f/8, f/11, f/16 — each value is √2 × the previous.
-
-The f/1087 pinhole sits 12.2 stops beyond f/16. Each of those 12.2 stops doubles the exposure time:
-
-```
-2^12.2 = 4,705 ≈ 4,616 ✓
-```
-
-(The small discrepancy is rounding in the stop count.)
-
-**Source:** The f-number system was standardized by the British Journal of Photography and the Royal Photographic Society in the 1880s–1900s. The mathematical derivation of the inverse square law relationship to exposure is in every optics textbook; the most accessible photographic treatment is Adams, A., *The Negative*, New York Graphic Society, 1981, Chapter 4.
+**Source:** [Adams, A., *The Negative*](https://openlibrary.org/search?q=Ansel+Adams+The+Negative), 1981, Ch. 4 — stops as doublings of exposure.
 
 ---
 
-## Part 4: The Pinhole Is Not a Very Small Lens
+## 6. A Pinhole Is Not a Very Small Lens
 
-This distinction matters because it affects how we think about resolution, diffraction, and the nature of the image.
-
-A lens forms an image by refraction — it changes the direction of light rays using differences in refractive index at curved surfaces. The quality of the image (sharpness, freedom from aberrations) depends on how precisely the lens bends each ray to the correct convergence point.
-
-A pinhole forms an image by *blocking* — it prevents all rays except those already aimed in the right direction from reaching the image plane. It does not redirect anything. The pinhole does not improve a ray; it merely admits or rejects it.
-
-The consequences:
+A lens forms an image by **refraction**: curved surfaces bend each ray to its convergence point. A pinhole
+forms one by **blocking**: it admits only the rays already aimed at the right point and redirects nothing.
 
 | Property | Pinhole | Lens |
 |---|---|---|
-| Light collection | Area of the hole only | Area of full aperture |
-| Image formation mechanism | Geometric exclusion | Refraction and convergence |
-| Chromatic aberration | None — wavelength-independent | Present in all single-element lenses |
-| Geometric distortion | None — exact perspective projection | Depends on design; can approach zero |
-| Depth of field | Unlimited (uniformly soft) | Finite — sharp zone defined by aperture |
-| Resolution limit | Set by pinhole diameter (geometric) + diffraction | Set by diffraction + aberrations |
-| Requires a shutter | No — exposure controlled by opening/closing pinhole | Yes — exposures too short for unaided hand |
+| Light collection | Area of the hole | Area of the full aperture |
+| Image formation | Geometric selection | Refraction and convergence |
+| Chromatic aberration | None — nothing refracts (diffraction blur does vary with wavelength) | Present in single-element lenses |
+| Geometric distortion | None — exact perspective projection | Depends on design |
+| Depth of field | Very deep, no focus plane; near subjects soften ([Subject Composition](subject-composition-report.md)) | Finite sharp zone set by aperture and focus |
+| Resolution limit | Pinhole size + diffraction | Diffraction + aberrations |
+| Shutter | Not needed — cap the pinhole | Needed — exposures are seconds or less |
 
-The pinhole's immunity to chromatic aberration follows directly from the geometric exclusion model: the pinhole admits any ray that passes through the aperture regardless of wavelength. There are no surfaces to refract, no refractive index variation with wavelength, and therefore no differential bending of blue vs red light. This is not a special property of small apertures — it is a consequence of how the pinhole forms an image at all.
-
-**Source:** Hecht, E., *Optics*, 5th ed., Pearson, 2017, §10.2.8. Young, M., "Pinhole Optics," *Applied Optics*, Vol. 10, No. 12, 1971, pp. 2763–2767 (DOI: 10.1364/AO.10.002763). Young's paper is the primary peer-reviewed analysis of the pinhole as distinct from a lens aperture stop.
+**Source:** [Hecht, E., *Optics*](https://openlibrary.org/search?q=Hecht+Optics), 5th ed., 2017, §10.2.8;
+[Young, M., "Pinhole Optics,"](https://doi.org/10.1364/AO.10.002763) *Applied Optics*, Vol. 10, No. 12, 1971,
+pp. 2763–2767.
 
 ---
 
-## Part 5: Quantified Exposure Table for This Camera
+## 7. Exposure Table
+ <!-- BEGIN optics:lvp-table-intro -->ISO 6 silver-gelatin paper, Sunny-16 full sun, portrait at 3.4 m (M = 0.658). Lens times include the
+bellows factor (2.75×) and the reciprocity correction (p = 0.85) where the calculated time exceeds 1 second.<!-- END optics:lvp-table-intro -->
 
-The following table gives corrected exposure times across all apertures from f/8 to f/1087, for ISO 6 silver gelatin paper, in full sun (Sunny-16 baseline), at the portrait working distance of 3.4 m. The bellows extension correction for M = 0.688 at 3.4 m (factor 2.85×) is included. Schwarzschild correction (p = 0.85) is applied where t_calculated > 1 second.
+<!-- BEGIN optics:lvp-table -->
+| Lens aperture | Working f-number | Light vs pinhole | Calculated | Corrected | Subject movement |
+|---|---|---|---|---|---|
+| f/8 | f/13 | 6,155× | 0.11 sec | **0.11 sec** | Requires a mechanical shutter |
+| f/11 | f/18 | 3,256× | 0.22 sec | **0.22 sec** | Requires a mechanical shutter |
+| f/16 | f/27 | 1,539× | 0.46 sec | **0.46 sec** | Requires a mechanical shutter |
+| f/22 | f/36 | 814× | 0.87 sec | **0.87 sec** | Hand shutter (card/hat) just possible |
+| f/32 | f/53 | 385× | 1.8 sec | **2.0 sec** | Hand-operated shutter |
+| f/45 | f/75 | 195× | 3.6 sec | **4.5 sec** | Comfortable hand operation |
+| f/64 | f/106 | 96× | 7.3 sec | **10.4 sec** | Subject holds still reliably |
+| f/90 | f/149 | 49× | 14.5 sec | **23.2 sec** | Subject holds still |
+| f/128 | f/212 | 24× | 29.3 sec | **53.2 sec** | Manageable; subject briefed |
+| f/180 | f/298 | 12× | 58.0 sec | **2.0 min** | Challenging; needs a stillness aid |
+| f/256 | f/424 | 6× | 2.0 min | **4.5 min** | Borderline practical |
+| f/512 | f/849 | 2× | 7.8 min | **23.2 min** | Near-pinhole conditions |
+| **Pinhole** | **f/1041** | **1×** | **705 sec** | **~37 min** | **No subject movement possible** |
+<!-- END optics:lvp-table -->
 
-| Aperture | Light vs f/1087 | Calculated t | Corrected t | Subject movement feasibility |
-|---|---|---|---|---|
-| f/8 | 18,462× more | 0.04 sec | **0.04 sec** | Requires mechanical shutter |
-| f/11 | 9,765× more | 0.08 sec | **0.08 sec** | Requires mechanical shutter |
-| f/16 | 4,616× more | 0.47 sec | **0.47 sec** | Requires mechanical shutter |
-| f/22 | 2,441× more | 0.89 sec | **0.89 sec** | Hand-operated shutter (card/hat) |
-| f/32 | 1,154× more | 1.88 sec | **2.1 sec** | Hand-operated shutter |
-| f/45 | 583× more | 3.72 sec | **4.7 sec** | Comfortable hand operation |
-| f/64 | 288× more | 7.5 sec | **10.8 sec** | Subject can hold still reliably |
-| f/90 | 146× more | 14.9 sec | **24.0 sec** | Subject can hold still |
-| f/128 | 72× more | 30.1 sec | **55 sec** | Manageable; subject briefed |
-| f/180 | 36× more | 59 sec | **2.0 min** | Challenging; needs stillness aid |
-| f/256 | 18× more | 120 sec | **4.7 min** | Borderline practical |
-| f/512 | 4.5× more | 482 sec | **24 min** | Near-pinhole conditions |
-| **f/1087** | **1× (baseline)** | **2,170 sec** | **~43 min** | **Pinhole — no subject movement possible** |
+### 7.1 Faster Materials
 
-*All times for ISO 6 paper, Sunny-16 full sun, 3.4 m subject distance (M = 0.688), bellows factor 2.85×. Schwarzschild p = 0.85.*
+Orthochromatic X-ray film at ~ISO 400 is 67× faster than ISO 6 paper. Calculated times scale with
+ISO; the correction (p = 0.85, illustrative — film has its own exponent) applies beyond 1 second:
 
-### For faster photosensitive materials
-
-The table scales linearly with ISO. For orthochromatic X-ray film at ISO 400 (67× faster than ISO 6 paper):
-
-| Aperture | Exposure at ISO 400 | Notes |
+<!-- BEGIN optics:lvp-xray -->
+| Aperture | Calculated at ISO 400 | Corrected |
 |---|---|---|
-| f/8 | ~0.6 ms | Electronic shutter needed |
-| f/32 | ~31 ms | Fast leaf shutter |
-| f/64 | ~162 ms | Hand shutter adequate |
-| f/128 | ~820 ms | 1 second — very comfortable |
-| f/256 | ~4.2 sec | Excellent for portraits |
-| f/1087 (pinhole) | ~38 sec | 38 seconds vs 43 minutes — dramatic improvement from speed alone |
+| f/8 | 2 ms | — |
+| f/32 | 27 ms | — |
+| f/64 | 0.11 sec | — |
+| f/128 | 0.44 sec | — |
+| f/256 | 1.8 sec | ~1.9 sec |
+| Pinhole f/1041 | 10.6 sec | ~16 sec |
 
-Even using the pinhole alone with X-ray film (no lens required) reduces the 43-minute paper exposure to 38 seconds — a direct consequence of the 67× ISO advantage.
+Even the pinhole alone on X-ray film needs only ~16 seconds — the speed of the material, not the
+optics.
+<!-- END optics:lvp-xray -->
 
 ---
 
-## Part 6: Practical Implications for This Camera
+## 8. Practical Implications
 
-### The 43-minute problem
+### 8.1 The <!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min -->-Minute Problem
 
-At 43 minutes per exposure, every practical aspect of photography is hard:
-- A subject cannot stand still for 43 minutes
+At <!-- BEGIN fact:paper_exposure_min -->37<!-- END fact:paper_exposure_min --> minutes per paper exposure, everything is hard:
+
+- A subject cannot stand still that long
 - Wind moves foliage, clouds move, shadows rotate
-- Temperature changes affect the photosensitive material
-- The Schwarzschild correction means that if the sun dips behind a cloud for 5 minutes during the exposure, the loss to the image is not proportional — the exposure has to restart or be extended significantly
+- Temperature drifts during the exposure
+- A cloud mid-exposure costs more than its own duration (reciprocity), so the exposure must be extended
+  or restarted
 - One test image per session, weather permitting
 
-### The f/32–f/64 sweet spot with a lens
+### 8.2 The f/32–f/64 Range with a Lens
 
-At f/32–f/64, exposure times on ISO 6 paper run 2–11 seconds. This changes the operational character of the camera entirely:
-- Multiple images per session (dozens, if needed)
-- Subject movement is not the limiting factor — posing, composition, and lighting are
-- Cloud cover delays exposures by seconds, not tens of minutes
-- Reciprocity failure is negligible — exposure is predictable and repeatable
-- Depth of field of 1.2–2.6 m provides useful control over background sharpness
+At f/32–f/64 a paper exposure runs <!-- BEGIN optics:lvp-f32-64 -->2.0 sec to 10.4 sec<!-- END optics:lvp-f32-64 -->:
 
-The trade-off is that a lens only covers a 300–600mm diameter central circle of the 5,893mm wide image plane. The choice between pinhole (full plane, slow) and lens (central medallion, fast) is therefore also a compositional and aesthetic decision, not only a technical one.
+- Dozens of images per session
+- Subject movement stops being the limit — posing, composition and light take over
+- Cloud cover costs seconds, not tens of minutes
+- Reciprocity failure is small, so exposure is predictable and repeatable
 
-### The fundamental recommendation
+The trade-off is coverage: a lens fills only a central circle about 300–600mm across, out of the
+<!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm -->mm-wide active image ([Lens Options](lens-options.md)).
 
-The two modes are not competing solutions to the same problem. They are different cameras sharing the same box:
+### 8.3 Two Cameras in One Box
 
-- **Pinhole mode:** The full <!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft image plane records everything in the field of view, all at the same soft resolution, with 43-minute exposures. Best for scenes that do not move — landscapes, architecture, long-duration light painting.
+- **Pinhole mode:** the full <!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft image, uniformly soft, long exposures. For
+  scenes that do not move — landscape, architecture, long-duration light painting.
+- **Lens mode:** a sharp central medallion (Ø 300–600mm) in seconds. For portraits and anything that
+  moves; the rest of the plane stays dark.
 
-- **Lens mode:** A sharp central medallion (Ø 300–600mm) at short exposure (seconds). Best for portraits and any subject that moves. The remainder of the image plane is dark.
-
-Building the camera with the **interchangeable plate system** (see fabrication drawings, sheets 1 and 2) costs nothing beyond a few hours of machining and preserves both modes indefinitely. The plate swap takes about 30 seconds.
+The [Pinhole Disc Holder](pinhole-disc-holder-report.md) carrier switches between them in about 30 seconds.
 
 ---
 
-## Sources
+## 9. Source References
 
 | Source | Relevance |
 |---|---|
-| Born, M. & Wolf, E., *Principles of Optics*, 7th ed., Cambridge UP, 1999, §8.6. [Catalog](https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics) | Image irradiance, aperture theory |
-| Hecht, E., *Optics*, 5th ed., Pearson, 2017, §5.1, §10.2. [Catalog](https://openlibrary.org/search?q=Hecht+Optics) | Radiometry, pinhole model |
-| Smith, W.J., *Modern Optical Engineering*, 4th ed., McGraw-Hill, 2008, §2.1. [Catalog](https://openlibrary.org/search?q=Smith+Modern+Optical+Engineering) | E = (π/4)L(1/N²)cos⁴θ derivation |
-| Young, M., "Pinhole Optics," *Applied Optics*, Vol. 10, No. 12, 1971, pp. 2763–2767. [DOI](https://doi.org/10.1364/AO.10.002763) | Authoritative peer-reviewed pinhole analysis |
-| Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography," *The Astrophysical Journal*, Vol. 11, 1900, pp. 89–91. [NASA ADS](https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S) | Original reciprocity failure law |
-| Stroebel et al., *Basic Photographic Materials and Processes*, 3rd ed., Focal Press, 2009, Ch. 8. [Catalog](https://openlibrary.org/search?q=Basic+Photographic+Materials+and+Processes) | Schwarzschild p values for modern emulsions |
-| Stroebel, L., *View Camera Technique*, 7th ed., Focal Press, 1999, Ch. 6. [Catalog](https://openlibrary.org/search?q=Stroebel+View+Camera+Technique) | f-number exposure calculations, bellows factor |
-| Adams, A., *The Negative*, New York Graphic Society, 1981, Ch. 4. [Catalog](https://openlibrary.org/search?q=Ansel+Adams+The+Negative) | f-stop system; stops as doublings of exposure |
-| Renner, E., *Pinhole Photography*, 4th ed., Focal Press, 2009. [Catalog](https://openlibrary.org/search?q=Renner+Pinhole+Photography) | Pinhole exposure tables; practical f-number application |
+| [Born, M. & Wolf, E., *Principles of Optics*, 7th ed., Cambridge UP, 1999](https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics) | Image irradiance, aperture theory |
+| [Hecht, E., *Optics*, 5th ed., Pearson, 2017, §5.1, §10.2](https://openlibrary.org/search?q=Hecht+Optics) | Radiometry, pinhole model |
+| [Smith, W.J., *Modern Optical Engineering*, 4th ed., McGraw-Hill, 2008, §2.1](https://openlibrary.org/search?q=Smith+Modern+Optical+Engineering) | E = (π/4)L(1/N²)cos⁴θ |
+| [Young, M., "Pinhole Optics," *Applied Optics*, Vol. 10, No. 12, 1971, pp. 2763–2767](https://doi.org/10.1364/AO.10.002763) | Peer-reviewed pinhole analysis |
+| [Schwarzschild, K., "On the Deviation from the Reciprocity Law in Photography," *ApJ*, Vol. 11, 1900](https://ui.adsabs.harvard.edu/abs/1900ApJ....11...89S) | Reciprocity failure law |
+| [Stroebel et al., *Basic Photographic Materials and Processes*, 3rd ed., Focal Press, 2009, Ch. 8](https://openlibrary.org/search?q=Basic+Photographic+Materials+and+Processes) | Schwarzschild p for modern emulsions |
+| [Stroebel, L., *View Camera Technique*, 7th ed., Focal Press, 1999, Ch. 6](https://openlibrary.org/search?q=Stroebel+View+Camera+Technique) | f-number exposure, bellows factor |
+| [Adams, A., *The Negative*, New York Graphic Society, 1981, Ch. 4](https://openlibrary.org/search?q=Ansel+Adams+The+Negative) | Stops as doublings of exposure |

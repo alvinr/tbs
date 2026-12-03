@@ -28,7 +28,7 @@ from dataclasses import dataclass
 _HERE = os.path.dirname(os.path.abspath(__file__))
 if _HERE not in sys.path:
     sys.path.insert(0, _HERE)
-from tbs_constants import IMAGE_AREA_M2, MUSLIN_AREA_SQFT, SENSITIZER_ML_PER_M2_COAT_LO, SENSITIZER_ML_PER_M2_COAT_HI, BLUE_PER_PRINT_GAL  # noqa: E402 — chemistry tiers derive from the active-plane area
+from tbs_constants import RECOVERED_PER_PRINT_L, IMAGE_AREA_M2, MUSLIN_AREA_SQFT, SENSITIZER_ML_PER_M2_COAT_LO, SENSITIZER_ML_PER_M2_COAT_HI, BLUE_PER_PRINT_GAL  # noqa: E402 — chemistry tiers derive from the active-plane area
 
 # ── Run basis ────────────────────────────────────────────────────────────────
 PRINTS = 50 # edition size every per-run figure is based on
@@ -110,7 +110,7 @@ def emit_cost_breakdown_7_1() -> str:
     rows = [
         "| Item (50 prints) | Lean (⅓-Ware) | **Standard (½-Ware) — default** | Rich (full-Ware) | Source |",
         "|---|---|---|---|---|",
-        f"| Ferric ammonium oxalate (AmFe) | {TIERS[0].amfe_kg:g} kg / ~{dollars(L['amfe'],10)} "
+        f"| Ferric ammonium oxalate | {TIERS[0].amfe_kg:g} kg / ~{dollars(L['amfe'],10)} "
         f"| **{TIERS[1].amfe_kg:g} kg / ~{dollars(S['amfe'],10)}** | {TIERS[2].amfe_kg:g} kg / ~{dollars(R['amfe'],10)} "
         f"| Artcraft Chemicals (~${PRICE_AMFE_PER_KG:.0f}/kg) |",
         f"| Potassium ferricyanide (3:1 ratio) | {TIERS[0].ferri_kg:g} kg / ~{dollars(L['ferri'])} "
@@ -335,8 +335,9 @@ FILM = [
     point("Aluminum angle 2×2×1/8 (6061-T6 plain, expendable) 16 ft (×3) — weld-free frame", 528, "Metal Supermarkets 192\" @ $176.06; 2 horizontals + 1 for both verticals; 1 frame"),
     LineItem("Dibond ACM 3mm 4×8 black sheets (×4, Option A strips) — single rigid plane", 380, 380, 380, "Curbell 3mm black $95/sheet firm; 4 full-height vertical strips, 3 vertical seams"),
     LineItem("Rounding — cent fractions of the registry film-plane items", 1, 1, 1, "the whole-dollar lines above round down; the parts registry sum carries ~$0.60 of cents"),
-    LineItem("Muslin clamps — nylon spring clamp ×58 (Pittsburgh 69289)", 115, 144, 173, "2026-07-25 re-price: Harbor Freight 69289 now $1.99–2.99 ea (was $3–4); inert fiberglass + swivel pads, top + 2 side edges (bottom = walkway clearance)"),
-    LineItem("Muslin clamp filler — HDPE L-channel strip", 30, 50, 70, "inert HDPE packer, ~8.7 m, firm at fab — lets the clamp bite a solid full-depth edge"),
+    LineItem("Muslin magnets — threaded ceramic disc 42mm, M6 stud, powder-coated case ×90 (McMaster 5819K127, 82 + 8 spare)", 505, 505, 505, "2026-12-02: firm — $5.61 ea; replaces the 58 nylon spring clamps (they could not reach the muslin, which sits inside the frame)"),
+    LineItem("Muslin magnet knobs — two-arm, M6 female ×90 (McMaster 65035K26)", 162, 162, 162, "2026-12-02: firm — $1.80 ea"),
+    LineItem("Muslin magnet receptive tape — rubber + iron-oxide sheet, 2 ft cut to 2in strips (McMaster 1086N12)", 20, 20, 20, "2026-12-02: firm — $10.05/ft; replaces the HDPE L-channel filler"),
     # 4.3 Wall-seat saddles (rev 11, ICP-11–14) — estimates, confirm at procurement
     point("Wall-seat saddles ×4 — 8mm + 10mm A36 plate, cut (weld by owner) (ICP-11)", 228, "2026-08-19: 6→4 saddles (2 far-LEFT ends land on the pivot-post floor/roof mount plates → no saddle; 2 BR ends are the walkway combined plates). 4 = BL-near + TL-near + TR-near + TR-far. Back-plates lengthened 200→243 for a full gusset weld. Split 8mm ($160) + 10mm ($68) plate lines to quote separately; both need a local fab quote (not online)"),
     point("Saddle + far-left-bracket fasteners — M12×70 (×20) + M12×75 (×8) through-bolts + M8 thumbscrews (×6) + M8×25 hex bolts (×8)", 143, "ICP-12/13/14; M12×70 91280A732 + plain nut 90591A181 + 4 flat 91166A290 + split 91202A246 per bolt; M8×25 fixing 92314A711. 2026-09-07: → M12×70 (single zinc wall length, was ×65 91280A728). 2026-08-19: ×20→×28 (+8 = the 2 far-left flange brackets, 4 bolts each). 6→4 saddles: M8 thumbscrews ×12→×6 (only the 2 left saddles are thumb-screw drop-in; the 2 TR saddles + 2 far-left brackets are permanent-bolt). 2026-11-09: M8 fixing (bolt-m8-fixing, ×8) merged onto the SS cross-slide SKU 92314A711 — retired the duplicate steel 91310A535 (−$1)."),
@@ -349,7 +350,7 @@ FILM = [
 # Items sum to $824; the report total was STALE at $769 (the last 4 items were added without
 # updating it). The cost-breakdown §5b scenario ($770/$830/$920) is a budget band around this.
 VENTILATION = [
-    point("150×150×50mm axial fans ×2 (12V DC)", 50),
+    point("Orion OD172SAP-12HB 12V DC axial fans ×2", 234),
     LineItem("Evaporative cooler (Hessaire MC18MT)", 109, 109, 109, "2026-07-27: firm $109 Home Depot MC18MT Ice Blue (was $185–230 est)"),
     LineItem("Cooler inverter (Victron Phoenix 12/375 GFCI, PIN123750510)", 133, 133, 133, "2026-07-23: firm $132.60 Inverter Supply"),
     point("Shade canopy — 70% shade cloth (10×20 ft, B075J93DTJ)", 30),
@@ -588,7 +589,7 @@ def _pct(mid: int, cap: int) -> str:
 # below). The roll-up (the figure that drives the report) and both still-available levers
 # (container, solar) derive. The decided levers (tray, battery, valves) keep their declared estimate
 # bands BY DESIGN — each is a path NOT taken (decided against or already standard), so pricing a full
-# alternative BOM (poly tray, galvanized-steel grating vs the §5 GRP premium) would single-source
+# alternative BOM (poly tray) would single-source
 # numbers for options that will never be built. Nothing here is pending.
 def _lever_container() -> int:
     return SCEN_B["container"] - SCEN_A["container"] # CW − WWT grade delta (computed)
@@ -822,7 +823,8 @@ SECTIONS = [
 
 # Master-shopping-list-only sections (not in the cost-breakdown's 13). Low/Mid/High estimates.
 # Both reconcile to the parts registry (systems print-tools / safety); their SKUs are still pending.
-TOOLS_ITEMS = [LineItem("Printmaking tools — foam rollers + brushes, UV glasses, aprons, red headlamps, timer, step stool, spray bottles, pH strips, roller trays, mixing jugs, funnel, scale, thermo-hygrometer, level, gaffer tape + one session's consumables restock", 349, 349, 349, "2026-11-23b: +$109 — the manual §0.4 checklist tools added to the registry (SKU pending). 2026-11-23: registry-backed (print-tools), estimates pending SKUs; +$50 consumables restock (one session); was a $350–500 band incl. a consumables contingency")]
+TOOLS_ITEMS = [LineItem("Printmaking tools — foam rollers + brushes, UV glasses, aprons, red headlamps, timer, step stool, spray bottles, pH strips, roller trays, mixing jugs, funnel, paper filters, scale, thermo-hygrometer, level, gaffer tape + one session's consumables restock", 353, 353, 353, "2026-12-02: +$4 paper filters (sensitizer crystals, manual §2.4.5). 2026-11-23b: +$109 — the manual §0.4 checklist tools added to the registry (SKU pending). 2026-11-23: registry-backed (print-tools), estimates pending SKUs; +$50 consumables restock (one session); was a $350–500 band incl. a consumables contingency"),
+               LineItem("Sensitizer-trial test targets — 21-step transmission step tablet + Q-13 reflection gray scale (sensitizer-trials.md Appendix A)", 83, 83, 83, "2026-12-02e: step tablet → calibrated T2115C $24.25 (Stouffer). 2026-12-02d: step tablet firmed $9.25 Stouffer direct ($20 minimum order = high). 2026-12-02b: Q-13 firmed $58.50 (B&H); step tablet est $15.50–20. 2026-12-02: registry-backed (print-tools)")]
 SAFETY_ITEMS = [LineItem("Safety & PPE — first aid kit, ABC extinguisher, GFCI + voltage testers, sunscreen, water jugs", 162, 162, 162, "2026-11-23: registry-backed (safety), estimates pending SKUs; was a $120–180 band")]
 TOOLS = Section("10", "Printmaking tools & consumables", *total(TOOLS_ITEMS))
 SAFETY = Section("11", "Safety & PPE", *total(SAFETY_ITEMS))
@@ -888,7 +890,8 @@ def _whole_blocks() -> dict:
             "optional-additions": (_F, emit_optional_additions), "cdl": (_F, emit_cdl_table),
             "licenses-permits": (_F, emit_licenses_permits),
             "running-per-print": (_F, emit_running_per_print),
-            "running-per-deployment": (_F, emit_running_per_deployment)}
+            "running-per-deployment": (_F, emit_running_per_deployment),
+            "ct-mass-balance": ("chemistry-toxicology-report.md", emit_mass_balance)}
 
 
 def _detail_blocks() -> dict:
@@ -946,14 +949,15 @@ def _inline_blocks() -> dict:
         "om-amfe-g-lean": (_OM, lambda: f"{_amfe_g('lean')}"),
         "om-amfe-g-standard": (_OM, lambda: f"{_amfe_g('standard')}"),
         "om-amfe-g-rich": (_OM, lambda: f"{_amfe_g('rich')}"),
-        "om-amfe-kg-lean": (_OM, lambda: _kg_fmt(_tier('lean').amfe_kg)),
+        "om-amfe-kg-lean": ([_OM, "process-comparison.md"], lambda: _kg_fmt(_tier('lean').amfe_kg)),
+        "pc-ferri-kg-lean": ("process-comparison.md", lambda: _kg_fmt(_tier('lean').ferri_kg)),
         "om-amfe-kg-standard": (_OM, lambda: _kg_fmt(_tier('standard').amfe_kg)),
         "om-amfe-kg-rich": (_OM, lambda: _kg_fmt(_tier('rich').amfe_kg)),
         "om-ferri-g-lean": (_OM, lambda: f"{_ferri_g('lean')}"),
         "om-ferri-g-standard": (_OM, lambda: f"{_ferri_g('standard')}"),
         "om-ferri-g-rich": (_OM, lambda: f"{_ferri_g('rich')}"),
         # project-cost-breakdown.md §10.1 tier masses + §10.2 per-print table (Standard tier).
-        "pcb-muslin-run": ("project-cost-breakdown.md", lambda: f"${muslin_cost():,.0f}"),
+        "pcb-muslin-run": (["project-cost-breakdown.md", "process-comparison.md"], lambda: f"${muslin_cost():,.0f}"),
         "run-lean":       (["process-comparison.md", "master-shopping-list.md"], lambda: f"${_r(by_key('lean')['section_total'], 10):,}"),
         "run-standard":   (["process-comparison.md", "master-shopping-list.md"], lambda: f"${_r(by_key('standard')['section_total'], 10):,}"),
         "run-rich":       ("master-shopping-list.md", lambda: f"${_r(by_key('rich')['section_total'], 10):,}"),
@@ -1008,6 +1012,8 @@ def _inline_blocks() -> dict:
         "ca-savings-low": (_CA, lambda: f"${_savings_rollup()[0]:,}"),
         "ca-savings-pct-low": (_CA, lambda: f"{_savings_pct()[0]}"),
         "ca-lightlock-mid": (_CA, lambda: f"${total(LIGHTLOCK)[1]:,}"),
+        "ca-grp-low": (_CA, lambda: f"${next(li for li in WALKWAY if li.label.startswith('Molded GRP grating')).low:,}"),
+        "ca-grp-high": (_CA, lambda: f"${next(li for li in WALKWAY if li.label.startswith('Molded GRP grating')).high:,}"),
         "spray-low": ([_PT], lambda: f"${_pt_line('Spray bar').low:,}"),
         "spray-high": ([_PT], lambda: f"${_pt_line('Spray bar').high:,}"),
         "tray-spray-total-low": (_PT, lambda: f"${_pt_line('Processing tray').low + _pt_line('Spray bar').low:,}"),
@@ -1019,22 +1025,21 @@ def _inline_blocks() -> dict:
         "elec-grand-total": (_ELEC, lambda: f"${_elec_grand():,}"),
         # ventilation-report.md §3/§4 strategy costs (the §9 parts-list total now lives in the
         # generated parts:ventilation block) — all from §5b VENTILATION.
-        "vent-fans": (_VENT, lambda: f"${_vent_line('150×150×50mm axial fans').mid:,}"),
+        "vent-fans": (_VENT, lambda: f"${_vent_line('Orion OD172SAP-12HB 12V DC axial fans').mid:,}"),
         "vent-shade": (_VENT, lambda: f"${_vent_line('Shade canopy').mid + _vent_line('Canopy frame').mid:,}"),
         "vent-cooler-inverter": (_VENT, lambda: f"${_vent_line('Evaporative cooler').mid + _vent_line('Cooler inverter').mid:,}"),
         # film-plane-mechanism-report.md §7 materials total — the §4 FILM BOM low (base estimate;
         # the old hand-set ~$3,100 sat below this BOM).
         "film-total": (_FPM, lambda: f"${total(FILM)[0]:,}"),
-        # film-clamp-mechanism-report.md §4 — clamp-system band (generic spring clip → quality).
+        # film-clamp-mechanism-report.md §4 — magnetic-mount band (magnets + receptive tape).
         "clamp-system-low": (_FC, lambda: f"${_clamp_system('low'):,}"),
-        "clamp-system-high": (_FC, lambda: f"${_clamp_system('high'):,}"),
         # (The front-board total is single-sourced in pinhole-disc-holder-report.md §9 via the
         # parts:front-board block; FRONT_BOARD_MID/HIGH remain the scenario model's EXPECTED['front-board'].)
         # hinged-panel-report.md §8.1–8.5 — the panel's four assemblies (§6c / §6 / §6b-split) + total.
         "hp-panel-low": (_HP, lambda: f"${total(PANEL)[0]:,}"),
         "hp-panel-high": (_HP, lambda: f"${total(PANEL)[2]:,}"),
         # LIGHTLOCK total (= §6) — owned by hinged-panel §8.2; also single-sources the custom-fab
-        # cost restated in light-trap-selection.md §3.3/§4.5/§6 (a key may live in several docs).
+        # cost restated in light-trap-selection.md §3.2/§4 (a key may live in several docs).
         "hp-housing-low": ((_HP, _LTS), lambda: f"${total(LIGHTLOCK)[0]:,}"),
         "hp-housing-high": ((_HP, _LTS), lambda: f"${total(LIGHTLOCK)[2]:,}"),
         "hp-swing-low": (_HP, lambda: f"${_swing_only('low'):,}"),
@@ -1065,6 +1070,34 @@ def _ferri_g(key: str) -> int:
     return round(_tier(key).ferri_kg * 1000 / PRINTS)
 
 
+# chemistry-toxicology-report.md §2.3 mass balance — mass fractions from the molecular formulas, applied to the
+# tier masses and spread over the water recovered per print (upper bounds: the whole load leaves the print).
+_AW = {"H": 1.008, "C": 12.011, "N": 14.007, "O": 15.999, "K": 39.098, "Fe": 55.845}
+_FAO_MW = 3 * (_AW["N"] + 4 * _AW["H"]) + _AW["Fe"] + 3 * (2 * _AW["C"] + 4 * _AW["O"]) + 3 * (2 * _AW["H"] + _AW["O"])
+_FERRI_MW = 3 * _AW["K"] + _AW["Fe"] + 6 * (_AW["C"] + _AW["N"])
+N_FRAC_FAO = 3 * _AW["N"] / _FAO_MW                                  # ammonium nitrogen in (NH4)3[Fe(C2O4)3]·3H2O
+OX_FRAC_FAO = 3 * (2 * _AW["C"] + 4 * _AW["O"]) / _FAO_MW           # oxalate in the same
+CN_FRAC_FERRI = 6 * (_AW["C"] + _AW["N"]) / _FERRI_MW               # cyanide in K3[Fe(CN)6]
+
+
+def emit_mass_balance() -> str:
+    keys = ("lean", "standard", "rich")
+    L = RECOVERED_PER_PRINT_L
+    def row(label, grams, conc):
+        return f"| {label} | " + " | ".join(f"{round(g):,} g → {conc(g)}" for g in grams) + " |"
+    n = [_amfe_g(k) * N_FRAC_FAO for k in keys]
+    ox = [_amfe_g(k) * OX_FRAC_FAO for k in keys]
+    cn = [_ferri_g(k) * CN_FRAC_FERRI for k in keys]
+    rows = ["| Per print | Lean | Standard (default) | Rich |", "|---|---|---|---|",
+            "| Ferric ammonium oxalate | " + " | ".join(f"{_amfe_g(k):,} g" for k in keys) + " |",
+            "| Potassium ferricyanide | " + " | ".join(f"{_ferri_g(k):,} g" for k in keys) + " |",
+            row("Ammonium nitrogen → in the recovered water", n, lambda g: f"{round(g * 1000 / L):,} mg/L"),
+            row("Oxalate → in the recovered water", ox, lambda g: f"{g / L:.1f} g/L"),
+            row("Complexed (iron-bound) cyanide → in the recovered water", cn, lambda g: f"{round(g * 1000 / L):,} mg/L"),
+            "| Chromium (Alternative Process only) → in the recovered water | [Alternative Process §4](alternative-process.md) | | |"]
+    return "\n".join(rows)
+
+
 def _kg_fmt(v: float) -> str:
     return str(int(v)) if float(v).is_integer() else f"{v:g}"
 
@@ -1084,14 +1117,13 @@ def _vent_line(prefix: str) -> LineItem:
     return next(li for li in VENTILATION if li.label.startswith(prefix))
 
 
-# film-clamp-mechanism-report.md §4 — the muslin clamp system = the §4 FILM clamp line + its
-# mounting line (M5 bolts/Nylocks + neoprene jaw strip).
+# film-clamp-mechanism-report.md §4 — the muslin magnetic mount = the FILM magnet line + its receptive-tape line.
 def _film_line(prefix: str) -> LineItem:
     return next(li for li in FILM if li.label.startswith(prefix))
 
 
 def _clamp_system(which: str) -> int: # which = 'low' | 'high'
-    return getattr(_film_line("Muslin clamps"), which) + _film_line("Muslin clamp filler").mid
+    return sum(getattr(_film_line(p), which) for p in ("Muslin magnets", "Muslin magnet knobs", "Muslin magnet receptive tape"))
 
 
 # hinged-panel-report.md §8.3/§8.4 — §6b SWINGPIVOT bundles the swing pivot (§8.3) + door frame (§8.4);
@@ -1214,7 +1246,7 @@ EXPECTED = { # the figures the docs are reconciled to (this session)
     "rich": {"chem": 2710, "total": 3010, "per_print": 60}, # 2026-11-29: −$25 — dichromate allowance removed. 2026-10-22: 9.19 m² derived. Artcraft bulk — AmFe $64.20/kg + ferricyanide $51.01/kg
     # 2026-10-22: chem tiers rescaled to the 9.19 m2 (99 sqft) active plane (now derived from IMAGE_AREA_M2) -> grand total -$20/$30/$60.
     # 2026-10-27: +$12/$16/$20 — beam-penetration EPDM foam light-seals (ll-beam-notch-seal, 4 notches).
-    "grand_total": (28736, 33165, 46073), # 2026-11-30o: clip spacer washers +12. 2026-11-30n: BV-03 jog elbows +3. 2026-11-30m: 45° elbow firmed +1/−1. 2026-11-30l: all-1/2in water lines -87/-85. 2026-11-30k: +$29 — 2nd corridor SYP sheet (taller rear board + far-hi board). 2026-11-30j: −$55 — CV-1 → McMaster 45275K44 swing check ($26.72). 2026-11-30i: +$3 — flex-jumper hose clamps → Everbilt 6720595 (16 ea). 2026-11-30h: −$1 — clips re-split from the drawn clamps (73 × 1/2in, 31 × 1in incl. the tray-sump hose). 2026-11-30g: +$24 — ½in pipe 8→13 sticks (recounted from the 3D model). 2026-11-30e: +$67/+$45/+$24 — 1in lines drawn at true size: 4880K001 reducers 3→7 (+$8) and pipe clips firmed per pipe size at McMaster (+$59/+$37/+$16). 2026-11-30d: −$1/±$0/±$0 — 3W-DV-01's three ½in male adapters → McMaster 4880K61 ($0.57, was Charlotte $0.79). 2026-11-30c: +$129/+$103/+$78 — water parts firmed: 8× 2in×1in Sch80 top-cap bushings (Charlotte PVC 08200 4400, $13.74), 4× breather locknuts (McMaster 3185K117, $10.92), 3× X-port camlock dust caps (McMaster 5535K44, $16.53), 2× 1in 45° elbows (Charlotte PVC023091000HD, $1.83), PTFE tape as one 5-pack ($2.36). 2026-11-30b: +$4/+$1/−$2 — SV-02 female adapters firmed (2× McMaster 4880K81, $0.71) and the ¼in sample spouts firmed (2× McMaster 9173K31 ¼in Sch80 NPT male × plain 2in, $3.48). 2026-11-30: +$1/−$2/−$6 — reducers firmed at McMaster: 3W-DV-01 on 3× 4880K001 1in×½in socket reducers ($1.91, then a ½in stub and male adapter), SV-01 on 2× 4880K083 1in socket × ½in FNPT adapters ($1.30); the 5 estimated reducing bushings and 2 of the 4 ½in female adapters go. 2026-11-29g: −$5/±$0/+$5 — SV-01/SV-02 → McMaster 3525N13 in-line sampling valves ($13.42, was $19.26) + ¼in spouts, ½in female adapters and 2 more reducing bushings (SKU pending). 2026-11-29f: −$34/−$32/−$31 — 3W-DV-01 → the ½in SMC 639 (US Plastic 22365 $25.67, was an unverified 1in $61.31) on 3× 1in×½in reducing bushings (SKU pending, $1–2 est); ½in adapters +3, 1in adapters −3. 2026-11-29e: −$107 — SMC valves with drawings: 6× ½in BV → PVC250-8F8F-B-BRKT (US Plastic 22136 $20.60, was Grainger 803HZ1 $23.64), 3W-DV-02 + BV-05 → SMC 639 (US Plastic 22365 $25.67, was $23.99), CV-2/CV-3 → SMC 685 (US Plastic 22210 $11.07, was McMaster 4721K13 $57.38). 2026-11-29d: +$152/+$143/+$133 — check valves → McMaster 4721K13/4721K15. 2026-11-29c: −$79/−$80/−$80 — 1in valves → Grainger 367G78. 2026-11-29b: −$3 — 803HZ1 re-priced $23.64. 2026-11-29: −$30/−$20/−$30 — ammonium dichromate allowance removed from the chemistry (Alternative Process only). 2026-11-28c: +$17 — IBC-4 draws through its top cap (dip tube, BV-15 on the spine riser, outlet a capped clean-out). 2026-11-28b: +$218/$227/$238 — Cary 26WA46 breathers on all four totes. 2026-11-28: +$3 — P-05 lead lifts over the Blue trunk (2 elbows). 2026-11-27d: +$37/$38/$39 — IBC-3 draws through its top cap. 2026-11-27c: +$7 — Cary 26WN2H outlet adapters. 2026-11-27b: +$16 — Blue-cap vent stoppers (10-pack). 2026-11-27: +$271/$275/$280 — Blue totes fill and draw through the top cap (C2: BV-16/17, dip tubes, outlet caps, valve-station clips). 2026-11-26c: −$24 — outlet adapter firmed (CPP Easy Seal), X1 fills IBC-2 only. 2026-11-26b: +$28 — NPS outlet adapters. 2026-11-26: −$246 — top-cap fill + threaded-outlet tote connections (vents, outlet adapters, tote-wall bulkheads and the Blue equalization tie removed; caps, bushings, nipples added; 1in valves 6→4). 2026-11-25c: −$6 — X4 pickup to the IBC-4 outlet (bulkhead + barb out, GHT elbow in). 2026-11-25b: +$60 — IBC outlet hose adapters (Uline H-12034, 4×). 2026-11-25: −$23/−$33/−$43 — IBC frame feet → corridor-only (smaller sub-plate, 16→8 foot bolts). 2026-11-24: −$5 — tote-wall bulkheads replace the S60 adapters. 2026-11-24: +$86 — tote vents. 2026-11-23j: +$270 — wall stays re-specified. 2026-11-23i: +$40 — inverter DC protection hardware. 2026-11-23h: +$2 — Big Blue bracket kits FM25W-KIT. 2026-11-23g: filter brackets + center tee. 2026-11-23f: +$4/$4/$3 — spray self-drillers. 2026-11-23e: +$15 — wet-zone connectors (Waytek). 2026-11-23d: +$115/$107/$100 — drum-end foam seal firmed. 2026-11-23c: +$96/$16/−$64 — light-trap wiper brush + holder firmed. 2026-11-23b: +$75/$70/$66 — Powerwerx MRBF/busbar/charger + McMaster 8694K88 beam-notch seal firmed. 2026-11-23: −$29/$30/$30 — pump-mount shirt shares the SYP sheets (3 SYP sheets). 2026-11-22f: stay-anchor sleeve tube firmed (7767T76). 2026-11-22e: +$20/$30/$40 — stay-anchor M16 crush sleeves. 2026-11-22d: crush-sleeve tube firmed (McMaster 7767T62, 2× 8 ft). 2026-11-22c: M12×75 firmed.2026-11-22b: +$30/$47/$65 — film crush sleeves + M12×75. 2026-11-22: +$100/$149/$198 — wall-bolt crush sleeves (walkway + IBC hangers). 2026-11-21c: −$100 blackout poly + tape removed. 2026-11-21b: −$113 film-plane edge seal removed. 2026-11-21: drum-exit GRP grating dropped. 2026-11-20d: walkway angle firm + plywood brackets from it. 2026-11-20c: +$20/$30/$40 — drain-pump switches S-05/S-03. 2026-11-20b:
+    "grand_total": (29462, 33842, 46701), # 2026-12-02: magnet knobs firmed (65035K26 $1.80 ×90) +72/+27/−18. 2026-12-02: muslin clamps + HDPE filler → magnetic mount (90× McMaster 5819K127 threaded ceramic magnets $505 + knobs $90–180 + 2 ft 1086N12 receptive sheet $20) +470/+466/+462. 2026-11-30p: ventilation fans → Orion OD172SAP-12HB ×2 +184. 2026-11-30o: clip spacer washers +12. 2026-11-30n: BV-03 jog elbows +3. 2026-11-30m: 45° elbow firmed +1/−1. 2026-11-30l: all-1/2in water lines -87/-85. 2026-11-30k: +$29 — 2nd corridor SYP sheet (taller rear board + far-hi board). 2026-11-30j: −$55 — CV-1 → McMaster 45275K44 swing check ($26.72). 2026-11-30i: +$3 — flex-jumper hose clamps → Everbilt 6720595 (16 ea). 2026-11-30h: −$1 — clips re-split from the drawn clamps (73 × 1/2in, 31 × 1in incl. the tray-sump hose). 2026-11-30g: +$24 — ½in pipe 8→13 sticks (recounted from the 3D model). 2026-11-30e: +$67/+$45/+$24 — 1in lines drawn at true size: 4880K001 reducers 3→7 (+$8) and pipe clips firmed per pipe size at McMaster (+$59/+$37/+$16). 2026-11-30d: −$1/±$0/±$0 — 3W-DV-01's three ½in male adapters → McMaster 4880K61 ($0.57, was Charlotte $0.79). 2026-11-30c: +$129/+$103/+$78 — water parts firmed: 8× 2in×1in Sch80 top-cap bushings (Charlotte PVC 08200 4400, $13.74), 4× breather locknuts (McMaster 3185K117, $10.92), 3× X-port camlock dust caps (McMaster 5535K44, $16.53), 2× 1in 45° elbows (Charlotte PVC023091000HD, $1.83), PTFE tape as one 5-pack ($2.36). 2026-11-30b: +$4/+$1/−$2 — SV-02 female adapters firmed (2× McMaster 4880K81, $0.71) and the ¼in sample spouts firmed (2× McMaster 9173K31 ¼in Sch80 NPT male × plain 2in, $3.48). 2026-11-30: +$1/−$2/−$6 — reducers firmed at McMaster: 3W-DV-01 on 3× 4880K001 1in×½in socket reducers ($1.91, then a ½in stub and male adapter), SV-01 on 2× 4880K083 1in socket × ½in FNPT adapters ($1.30); the 5 estimated reducing bushings and 2 of the 4 ½in female adapters go. 2026-11-29g: −$5/±$0/+$5 — SV-01/SV-02 → McMaster 3525N13 in-line sampling valves ($13.42, was $19.26) + ¼in spouts, ½in female adapters and 2 more reducing bushings (SKU pending). 2026-11-29f: −$34/−$32/−$31 — 3W-DV-01 → the ½in SMC 639 (US Plastic 22365 $25.67, was an unverified 1in $61.31) on 3× 1in×½in reducing bushings (SKU pending, $1–2 est); ½in adapters +3, 1in adapters −3. 2026-11-29e: −$107 — SMC valves with drawings: 6× ½in BV → PVC250-8F8F-B-BRKT (US Plastic 22136 $20.60, was Grainger 803HZ1 $23.64), 3W-DV-02 + BV-05 → SMC 639 (US Plastic 22365 $25.67, was $23.99), CV-2/CV-3 → SMC 685 (US Plastic 22210 $11.07, was McMaster 4721K13 $57.38). 2026-11-29d: +$152/+$143/+$133 — check valves → McMaster 4721K13/4721K15. 2026-11-29c: −$79/−$80/−$80 — 1in valves → Grainger 367G78. 2026-11-29b: −$3 — 803HZ1 re-priced $23.64. 2026-11-29: −$30/−$20/−$30 — ammonium dichromate allowance removed from the chemistry (Alternative Process only). 2026-11-28c: +$17 — IBC-4 draws through its top cap (dip tube, BV-15 on the spine riser, outlet a capped clean-out). 2026-11-28b: +$218/$227/$238 — Cary 26WA46 breathers on all four totes. 2026-11-28: +$3 — P-05 lead lifts over the Blue trunk (2 elbows). 2026-11-27d: +$37/$38/$39 — IBC-3 draws through its top cap. 2026-11-27c: +$7 — Cary 26WN2H outlet adapters. 2026-11-27b: +$16 — Blue-cap vent stoppers (10-pack). 2026-11-27: +$271/$275/$280 — Blue totes fill and draw through the top cap (C2: BV-16/17, dip tubes, outlet caps, valve-station clips). 2026-11-26c: −$24 — outlet adapter firmed (CPP Easy Seal), X1 fills IBC-2 only. 2026-11-26b: +$28 — NPS outlet adapters. 2026-11-26: −$246 — top-cap fill + threaded-outlet tote connections (vents, outlet adapters, tote-wall bulkheads and the Blue equalization tie removed; caps, bushings, nipples added; 1in valves 6→4). 2026-11-25c: −$6 — X4 pickup to the IBC-4 outlet (bulkhead + barb out, GHT elbow in). 2026-11-25b: +$60 — IBC outlet hose adapters (Uline H-12034, 4×). 2026-11-25: −$23/−$33/−$43 — IBC frame feet → corridor-only (smaller sub-plate, 16→8 foot bolts). 2026-11-24: −$5 — tote-wall bulkheads replace the S60 adapters. 2026-11-24: +$86 — tote vents. 2026-11-23j: +$270 — wall stays re-specified. 2026-11-23i: +$40 — inverter DC protection hardware. 2026-11-23h: +$2 — Big Blue bracket kits FM25W-KIT. 2026-11-23g: filter brackets + center tee. 2026-11-23f: +$4/$4/$3 — spray self-drillers. 2026-11-23e: +$15 — wet-zone connectors (Waytek). 2026-11-23d: +$115/$107/$100 — drum-end foam seal firmed. 2026-11-23c: +$96/$16/−$64 — light-trap wiper brush + holder firmed. 2026-11-23b: +$75/$70/$66 — Powerwerx MRBF/busbar/charger + McMaster 8694K88 beam-notch seal firmed. 2026-11-23: −$29/$30/$30 — pump-mount shirt shares the SYP sheets (3 SYP sheets). 2026-11-22f: stay-anchor sleeve tube firmed (7767T76). 2026-11-22e: +$20/$30/$40 — stay-anchor M16 crush sleeves. 2026-11-22d: crush-sleeve tube firmed (McMaster 7767T62, 2× 8 ft). 2026-11-22c: M12×75 firmed.2026-11-22b: +$30/$47/$65 — film crush sleeves + M12×75. 2026-11-22: +$100/$149/$198 — wall-bolt crush sleeves (walkway + IBC hangers). 2026-11-21c: −$100 blackout poly + tape removed. 2026-11-21b: −$113 film-plane edge seal removed. 2026-11-21: drum-exit GRP grating dropped. 2026-11-20d: walkway angle firm + plywood brackets from it. 2026-11-20c: +$20/$30/$40 — drain-pump switches S-05/S-03. 2026-11-20b:
     # +$18/$32/$45 — X-port camlock dust caps. 2026-11-20: −$210/−$490/+$5,700 — §9 Licenses & permits computed from its lines (permits; CDL in
     # High only, baseline is commercial hire), was a fixed $220/$790/$1,620. 2026-11-19c: −$8/$14/$20 — IBC-2 float switch dropped. 2026-11-19b:
     # +$19 — flex-jumper SS clamps 2→3 10-packs. 2026-11-19: +$9 — flex jumpers on both ends of the Blue equalization tie (barbs 8→10).
@@ -1304,7 +1336,7 @@ EXPECTED = { # the figures the docs are reconciled to (this session)
     # handle). +$47/$33/$19 cam latch Southco C2-33 → McMaster 1619A74 ($30.57 ea ×4). +$29 surround→frame blind rivets (2× 100-pack 97525A435;
     # hingepanel-bp surround round). 2026-07-27: Fan B ply → full ¾" PT 4×8 sheet $69.68 (+$40/+$20, also yields cooler base — plywood-base-12
     # retired). 2026-07-23: corner core plates 5052-H32 $293.16/sheet ×2. §6c = hinged-panel §8.1
-    "print-tools": (349, 349, 349), # 2026-11-23: registry-backed tools (SKUs pending) + $50 consumables restock.
+    "print-tools": (436, 436, 436), # 2026-12-02e: calibrated T2115C $24.25. 2026-12-02d: step tablet firmed $9.25–20 (Stouffer). 2026-12-02c: +$4 paper filters. 2026-12-02b: Q-13 firmed $58.50 (B&H). 2026-12-02: +$58/$68/$79 sensitizer-trial test targets (step tablet + Q-13). 2026-11-23: registry-backed tools (SKUs pending) + $50 consumables restock.
     "safety": (162, 162, 162), # 2026-11-23: registry-backed safety & PPE (SKUs pending).
     "shelf": (268, 275, 280), # 2026-11-09: +$1 — M8 hinge-cleat washer merged onto the film SS M8-flat pack 98689A673 (retired dup 91166A270). 2026-09-08: piano hinge
     # upsized 1582A457→14835A77 extra-clearance (3in open) so the ply tee-nut row gets 25mm edge distance — +$50 ($6→$56). 2026-09-08: hinge
@@ -1315,7 +1347,7 @@ EXPECTED = { # the figures the docs are reconciled to (this session)
     # latch in. 2026-07-27: piano hinge firm Würth LSN8-32-600 weld-on $23.56 (was $22.68–35.72). Earlier: Swaner UV-White work surface $73.28.
     "interior": (446, 505, 563), # 2026-07-27: door pull handle firm McMaster 3570N12 $39.10 (was $5–9 lot, +$34/+$30). Earlier: BEHR Jet Black paint firm.
     "optics": (35, 52, 70), # 2026-09-23: retired the standard Ø600 pinhole/lens plate (superseded by the Ø80-carrier disc holder). §3 Optics is now the pinhole-WALL interface only (wall-frame adapter + dark slide); the pinhole element + retaining ring + mount bolts moved to front-board (fixes the pinhole double-count).
-    "film": (3933, 4159, 4391), # 2026-11-22d: crush-sleeve tube firmed. 2026-11-22c: M12×75 firmed (91280A010 $2.28 ea).2026-11-22: +$30/$47/$65 — film wall-bolt crush sleeves + 8× M12×75 flange bolts. 2026-11-21: −$213 — blackout poly + Gorilla tape also removed (no use); −$113 — film-plane EPDM edge strip + Duvetyne curtains removed (no light path to seal). 2026-11-09: −$8 — M8×25 fastener standardization: SS SKU 92314A711 pack 25→50 (per-each halves, −$7) + the ×8 right-rail fixing merged onto
+    "film": (4475, 4652, 4835), # 2026-12-02: knobs firmed. 2026-12-02: muslin magnetic mount replaces the clamps + filler (McMaster 5819K127 + knobs + 1086N12). 2026-11-22d: crush-sleeve tube firmed. 2026-11-22c: M12×75 firmed (91280A010 $2.28 ea).2026-11-22: +$30/$47/$65 — film wall-bolt crush sleeves + 8× M12×75 flange bolts. 2026-11-21: −$213 — blackout poly + Gorilla tape also removed (no use); −$113 — film-plane EPDM edge strip + Duvetyne curtains removed (no light path to seal). 2026-11-09: −$8 — M8×25 fastener standardization: SS SKU 92314A711 pack 25→50 (per-each halves, −$7) + the ×8 right-rail fixing merged onto
     # it (retired dup steel 91310A535, −$1). 2026-09-07: +$4 — wall-sandwich bolts ×65→×70 (single zinc wall length). 2026-09-06: −$1 — M8 J1/J2
     # bolt firmed M8×20→M8×25 (92314A711, cheaper pack). 2026-09-06: +$2 — M8 J1/J2 → through-bolt + nut (32 M8 nuts added). 2026-09-06: +$11 — M4
     # nut/M8 bolt/M8 flat washer SKUs firmed (up from est). 2026-09-06: +$40 — corner mechanism fasteners itemized (M4 cam-clamp ×24 + M8 J1/J2
@@ -1331,7 +1363,7 @@ EXPECTED = { # the figures the docs are reconciled to (this session)
     # −$26/−$30); Gorilla tape firm $9.94 ×6; saddle M8 thumbscrews ×12 McMaster $11.80. (2026-07-22: clamp → off-the-shelf nylon spring clamps +
     # HDPE filler.)
     "front-board": (FRONT_BOARD_MID, FRONT_BOARD_MID, FRONT_BOARD_HIGH), # pinhole disc holder BOM — reconciles to parts.system_total('front-board'); standalone module (not a numbered SECTION), so not in _SECTION_SYSTEMS.
-    "ventilation": (788, 808, 828), # 2026-11-18b: +$5 — Fan-A grille frame widened to 320×5mm (M4 taps + outboard TEK). 2026-11-18: +$15/$22/$30 — Fan-A grille mounting plate (3mm Al over the corrugation + TEK + sealant; a flat grille can't seat on corrugations). 2026-11-17: +$20/$30/$40 — weatherproof louvre grilles ×2 (fan-louvre-grille; §4.2/§4.3/§4.4, absent from the registry). 2026-07-27: canopy 1" EMT firm ($206 — conduit $21.86×6, couplings $1.45×8, flange 4-pack $16.29, Halex 94510 elbows $11.85×4); evap cooler MC18MT $109; duct collar+clamp $16.23.
+    "ventilation": (972, 992, 1012), # 2026-11-30: +$184 — fans → Orion OD172SAP-12HB ×2 at $116.88 (was a $25 Amazon listing with a wrong ASIN and no datasheet). 2026-11-18b: +$5 — Fan-A grille frame widened to 320×5mm (M4 taps + outboard TEK). 2026-11-18: +$15/$22/$30 — Fan-A grille mounting plate (3mm Al over the corrugation + TEK + sealant; a flat grille can't seat on corrugations). 2026-11-17: +$20/$30/$40 — weatherproof louvre grilles ×2 (fan-louvre-grille; §4.2/§4.3/§4.4, absent from the registry). 2026-07-27: canopy 1" EMT firm ($206 — conduit $21.86×6, couplings $1.45×8, flange 4-pack $16.29, Halex 94510 elbows $11.85×4); evap cooler MC18MT $109; duct collar+clamp $16.23.
     "power": (3545, 3597, 3650), # 2026-11-24: −$17 — IP65 enclosure → Gratury 290×190×140 stainless ($24.99). 2026-11-23c: +$40 — inverter DC protection hardware. 2026-11-23b: +$15 — wet-zone connectors (Waytek Amphenol AT). 2026-11-23: +$58/$57/$57 — MRBF, pump busbar 2312 and shore charger moved to Powerwerx. 2026-11-20: +$20/$30/$40 drain-pump switches S-05/S-03. 2026-11-17: +$40 inverter DC protection (40A ANL fuse + holder + dedicated DC
     # disconnect) backfilled — was in electrical-report §8 but missing from parts.py (required by safety-report §7.6 rule 4). 2026-11-16b: −$32
     # AWG rationalization (single 12 AWG distribution gauge). 2026-11-16: +$5 Circuit-C split (B′) — master pump switch → 2-pole DPST

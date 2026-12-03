@@ -18,7 +18,7 @@ Sheet 10: Combined top-end assembly (inner + outer lap joints, half-section)
 Sheet 11: Pull-handle mount detail — stile → cap plug joint + handle arrangement (to scale)
 
 All geometry reads from tbs_constants.py (single source of truth). Bearing /
-seal / hardware specs trace to light-trap-selection.md §4.
+seal / hardware specs trace to hinged-panel-report.md §3.
 """
 
 import matplotlib
@@ -37,13 +37,13 @@ from tbs_title_block import title_block
 
 TITLE_COL = "#0F2D5E"
 
-# ── SKF 6215-2RS1 sealed deep-groove bearing (light-trap-selection.md §4.2) ──
+# ── SKF 6215-2RS1 sealed deep-groove bearing (hinged-panel-report.md §3.2) ──
 #    Not in tbs_constants — bearing catalog dims, local to these drawings.
 SKF6215_ID = 75    # bore Ø (mm)
 SKF6215_OD = 130   # outer Ø (mm)
 SKF6215_W  = 25    # width (mm)
 
-# ── Off-the-shelf round pull handle — McMaster 1871A65 (light-trap-selection.md §4.4) ──
+# ── Off-the-shelf round pull handle — McMaster 1871A65 (hinged-panel-report.md §3.4) ──
 GRAB_D  = 12.7  # handle bar Ø (mm) — 0.50" round bar (1871A65)
 GRAB_L  = 308   # overall handle length (mm) — 12.13" (feet at the ends)
 GRAB_SO = 52    # grip standoff / arch height off the stile face (mm) — 2.06"

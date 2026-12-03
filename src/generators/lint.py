@@ -63,6 +63,34 @@ def gate_registry_reconcile() -> tuple[bool, list[str]]:
     return r.returncode == 0, [(r.stdout + r.stderr).strip()]
 
 
+# ── GATE: report editorial gates — American spelling + every source citation hyperlinked ──
+def gate_editorial() -> tuple[bool, list[str]]:
+    r = subprocess.run([sys.executable, os.path.join(HERE, "editorial_lint.py"), "--gates"],
+                       capture_output=True, text=True)
+    return r.returncode == 0, [(r.stdout + r.stderr).strip()]
+
+
+# ── GATE: subject-distance optics tables are generated from the constants (optics_tables.py) ──
+def gate_optics_tables() -> tuple[bool, list[str]]:
+    r = subprocess.run([sys.executable, os.path.join(HERE, "optics_tables.py")],
+                       capture_output=True, text=True)
+    return r.returncode == 0, [(r.stdout + r.stderr).strip()]
+
+
+# ── GATE: film-plane pose tables are generated from the constants (film_plane_poses.py) ──
+def gate_film_poses() -> tuple[bool, list[str]]:
+    r = subprocess.run([sys.executable, os.path.join(HERE, "film_plane_poses.py")],
+                       capture_output=True, text=True)
+    return r.returncode == 0, [(r.stdout + r.stderr).strip()]
+
+
+# ── GATE: Alternative Process procedure is generated from the Operating Manual + its change file ──
+def gate_alt_procedure() -> tuple[bool, list[str]]:
+    r = subprocess.run([sys.executable, os.path.join(HERE, "alt_procedure.py")],
+                       capture_output=True, text=True)
+    return r.returncode == 0, [(r.stdout + r.stderr).strip()]
+
+
 # ── GATE: energy doc-blocks match calculate_energy_budget.py (the block injector) ──
 def gate_energy_blocks() -> tuple[bool, list[str]]:
     r = subprocess.run([sys.executable, os.path.join(HERE, "calculate_energy_budget.py"), "--check-blocks"],
@@ -1165,12 +1193,12 @@ _RAW_MONEY = re.compile(r"\$(\d[\d,]*)(?:\.\d+)?")
 # quote with no model home — be added here deliberately. Lower a count when a pass removes figures.
 _MONEY_RAW_BASELINE = {
     "alternative-process.md": 1, "chemistry-shopping-list.md": 5, "component-dimension-audit.md": 22, "container-report.md": 29,
-    "container-transport-options.md": 120, "cost-analysis-report.md": 4, "electrical-report.md": 18,
+    "container-transport-options.md": 120, "cost-analysis-report.md": 0, "electrical-report.md": 18,
     "film-plane-mechanism-report.md": 0, "funding-proposal.md": 15, 
-    "lens-options.md": 41, "light-trap-selection.md": 15, "master-shopping-list.md": 5,
-    "mini-tbs/mini-tbs-poc.md": 22, "mini-tbs/mini-tbs-shopping-list.md": 75,
-    "photosensitive-plane-options.md": 159, "process-comparison.md": 120,
-    "project-cost-breakdown.md": 62, "tray-research.md": 14, "ventilation-report.md": 3,
+    "lens-options.md": 25, "light-trap-selection.md": 0, "master-shopping-list.md": 5,
+    "mini-tbs/mini-tbs.md": 22, "mini-tbs/mini-tbs-shopping-list.md": 75,
+    "photosensitive-plane-options.md": 0, "process-comparison.md": 113,
+    "project-cost-breakdown.md": 60, "tray-research.md": 12, "ventilation-report.md": 3,
     "weight-distribution-report.md": 0,
 }
 
@@ -1275,6 +1303,9 @@ GATES = [
     ("water pipes: fluid colors + clips on standoff blocks", gate_pipe_fluid_colors),
     ("water pipes supported + connected (no floating clip, no collapsed elbow)", gate_pipe_supports),
     ("license headers on every .py/.rb/.md", gate_license_headers),
+    ("Alternative Process procedure (generated from the Operating Manual + change file)", gate_alt_procedure),
+    ("film-plane pose tables (generated from the constants)", gate_film_poses),
+    ("optics tables (generated from the constants)", gate_optics_tables),
     ("costing reconciliation", gate_costing),
     ("costing doc-blocks (generated == doc)", gate_blocks),
     ("fact placeholders (generated == doc)", gate_fact_blocks),
@@ -1285,6 +1316,7 @@ GATES = [
     ("dependency-map registry (generated == doc)", gate_depmap_blocks),
     ("parts doc-blocks (generated == doc)", gate_parts_blocks),
     ("section totals reconcile with parts registry (source of record)", gate_registry_reconcile),
+    ("report editorial gates (American spelling, sources hyperlinked)", gate_editorial),
     ("plumbing routing change ships a refreshed interference report", gate_interference_report),
     ("no NEW cross-file duplicate geometry emitter (ratchet)", gate_emitter_dups),
     ("overview defines no re-grown owned builder (aggregation ratchet)", gate_overview_aggregation),

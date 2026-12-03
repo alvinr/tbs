@@ -53,11 +53,11 @@ Every carrier is a **Ø80 × 5mm** disc, clamped by the retaining ring, so the c
 
 | Board | Aperture | Effect |
 |-------|----------|--------|
-| **Standard pinhole** | Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | Rayleigh optimum for the <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm focal length — sharpest pinhole image (f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->) |
+| **Standard pinhole** | Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | Within 2% of the Rayleigh optimum (<!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm) for the <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm focal length — sharpest pinhole image (f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->) |
 | **Sharper pinhole** | Ø1.5mm | Finer detail, ~2× dimmer (longer exposure) |
 | **Brighter pinhole** | Ø3.0mm | ~2× brighter (shorter exposure), softer image |
 
-The Rayleigh-optimum pinhole diameter is d = 1.9·√(f·λ) = **Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm** at λ = 550nm, giving f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->. The focal length runs from the pinhole, in the shim on the carrier's camera face 24.5mm inboard of the wall, to the far wall. The carrier bore behind the shim is a 100° countersink opening to Ø14.9 on the scene face, so it does not clip the light reaching the film-plane corners (about 47° off-axis).
+The pinhole is **Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm**, within 2% of the Rayleigh optimum d = 1.9·√(f·λ) = Ø<!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm at λ = 550nm, giving f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->. The focal length runs from the pinhole, in the shim on the carrier's camera face 24.5mm inboard of the wall, to the film racked fully back to the far rail limit. The carrier bore behind the shim is a 100° countersink opening to Ø14.9 on the scene face, so it does not clip the light reaching the film-plane corners (about 47° off-axis).
 
 ### Large-format lens boards
 
@@ -79,9 +79,9 @@ Board-hole diameters per [lensnotes.com](https://lensnotes.com/photography/lens-
 
 | Parameter | Value | Note |
 |-----------|-------|------|
-| Focal length | <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm | Pinhole (24.5mm inboard of the wall) to the far wall |
+| Focal length | <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm | Pinhole (24.5mm inboard of the wall) to the film, racked fully back to the far rail limit |
 | Standard pinhole Ø | <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm | Rayleigh optimum, λ=550nm |
-| f-number | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | f / d |
+| f-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> | f / d |
 
 The image is a central projection through the pinhole point. Tilt and swing are provided by the **film-plane (rear standard) mechanism** — see the [Film Plane Mechanism Report](film-plane-mechanism-report.md); the resulting distortions are rendered in [Distortion Renders](distortion-renders.md).
 

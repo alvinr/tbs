@@ -102,31 +102,17 @@ FP_W     = FP_X_R - FP_X_L   # = 4389mm          [rev6: was 4024]
 FP_Y     = 2262   # nominal depth from pinhole wall (mm)  [unchanged]
 FP_Y_MIN = 100    # minimum carriage depth (mm)     [unchanged]
 
-# ── Muslin clamp system ──────────────────────────────────────────────────────
-# Off-the-shelf inert NYLON spring clamps (Pittsburgh 69289 — fiberglass body + swivel
-# pads, no corrosion in the cyanotype splash zone) at 150mm centers grip the muslin
-# against the 2"x2"x1/8" aluminum angle perimeter frame. An inert HDPE FILLER STRIP fills
-# the open L channel so the clamp bites a solid full-depth sandwich: the clamp jaw must
-# clear the 2" leg + ACM + muslin (~55mm), so a ≥3" clamp is used. The bottom
-# (walkway-facing) edge is left UNCLAMPED — no clearance between the raised walkway deck
-# and the board (also keeps the swing/tilt envelope clear); the muslin is secured on the
-# top + two side edges. Replaced the custom through-bolted bracket + torsion-spring + neoprene
-# jaw (2026-07-22). See film-clamp-mechanism-report.md.
+# ── Film-plane frame section + muslin (the muslin's magnetic mount is defined with the muslin cut, below) ──
 FP_ANGLE_LEG  = 50.8   # angle leg size (mm) — 2" = 50.8mm
 FP_ANGLE_T    = 3.175  # angle thickness (mm) — 1/8" = 3.175mm
 DIBOND_T      = 3      # ACM (Dibond) backing sheet thickness (mm) — 3mm black ACM (Central Coast / TAP)
 MUSLIN_T      = 0.5    # muslin fabric thickness (mm, approx)
 # Pre-cut muslin is CUT TO FIT THE PROCESSING TRAY (it is washed flat in the tray), so it is NARROWER
 # than the film-plane ACM+frame: MUSLIN_CUT_W/H (defined with the tray, below).  It mounts on the ACM
-# INSIDE the frame (~70mm/side proud of the muslin edge) and is clamped INBOARD on the ACM face
-# (field detail) — NOT captured in the frame's L-channel.  Muslin < tray < film-plane (ACM+frame).
+# INSIDE the frame (~70mm/side proud of the muslin edge) and is held on the ACM face by the magnetic
+# mount (MAG_*, below) — NOT captured in the frame's L-channel.  Muslin < tray < film-plane (ACM+frame).
 # Loading: the beam parks at the near/pinhole-wall end, the muslin is fed through the far drop-slot and
 # pulled across to the beam, then the beam rolls back over the laid muslin to wash (see the tray report).
-CLAMP_SPACING = 150    # clamp center-to-center spacing (mm)
-CLAMP_FILLER_D = FP_ANGLE_LEG - DIBOND_T - MUSLIN_T - FP_ANGLE_T   # inert HDPE filler depth into the L channel (mm) = 44.125
-CLAMP_N_HORIZ = FP_W // CLAMP_SPACING + 1   # clamps per horizontal edge
-CLAMP_N_VERT  = FP_H // CLAMP_SPACING + 1   # clamps per vertical edge
-CLAMP_N_TOTAL = CLAMP_N_HORIZ + 2 * CLAMP_N_VERT   # top edge + 2 sides; bottom (walkway) edge omitted
 
 # ── Pinhole (recenterd on new film plane) ─────────────────────────────────────
 PH_X   = FP_X_L + FP_W // 2   # = 2454mm  [rev6: was 2637]
@@ -308,10 +294,32 @@ assert 0.8 * 6 <= PDH_MOUNT_ENGAGE <= PDH_ADAPT_T, f"M6×{PDH_MOUNT_BOLT_L} moun
 # Pinhole optics — the pinhole sits in the shim on the carrier's camera face, inboard of the wall's interior
 # face by the adapter + plate (to the seat floor) + washer + carrier stack.
 PH_INBOARD = PDH_ADAPT_T + PDH_PLATE_T - PDH_DISC_SEAT_DEP + PDH_WASHER_T + PDH_DISC_T   # = 24.5mm
-PH_F   = C_WID - PH_INBOARD                       # focal length = pinhole → far (film) wall = 2337.5mm
-PH_D   = round(1.9 * math.sqrt(PH_F * 550e-6), 2) # pinhole Ø (mm) — Rayleigh d = 1.9√(fλ), λ=550nm → 2.15
-PH_FNO = round(PH_F / PH_D)                       # f/1087
+PH_WALL_F = C_WID - PH_INBOARD                    # pinhole → far wall = 2337.5mm (geometry only; the film can't reach it)
+FP_F_MAX  = FP_Y - PH_INBOARD                     # pinhole → film surface with the plane racked to the far rail limit = 2237.5mm
+PH_F   = FP_F_MAX                                 # optical focal length (film at the far rail limit)
+PH_D   = 2.15                                     # pinhole Ø (mm) — design value
+PH_D_RAYLEIGH = round(1.9 * math.sqrt(PH_F * 550e-6), 2)   # Rayleigh optimum d = 1.9√(fλ), λ=550nm, at PH_F → 2.11
+PH_D_QUAD     = round(1.56 * math.sqrt(PH_F * 550e-6), 2)  # quadrature-minimum d = 1.56√(fλ) at PH_F → 1.73
+PH_FNO = round(PH_F / PH_D)                       # f/1041
 PDH_PINHOLE_D = PH_D                              # standard carrier pinhole Ø
+# Pinhole resolution (Young, "Pinhole Imagery," Am. J. Phys. 40:715, 1972): normalized focal length
+# φ = fλ/s² (s = radius); the measured two-point resolution limit R (in units of s) is ≈0.8 near φ ≈ 1.
+PH_PHI          = round(PH_F * 550e-6 / (PH_D / 2) ** 2, 2)                        # = 1.06
+YOUNG_R_MIN     = 0.8    # measured normalized resolution limit at φ ≈ 1 (Young 1972, Fig. 7)
+PH_RES_MM       = round(YOUNG_R_MIN * PH_D / 2, 2)                                 # = 0.86mm two-point limit at ∞
+PH_SHARP_VIEW_M = round(PH_RES_MM * 3438 / 1000, 1)                                # = 3.0 m — nearer viewers resolve the blur (1 arcmin)
+PH_RES_LPMM     = round(1 / (2 * PH_RES_MM), 2)                                    # = 0.58 lp/mm (line pair = 2 × limit)
+FOV_H_DEG       = round(2 * math.degrees(math.atan((FP_W / 2) / PH_F)))           # = 89° horizontal field of view
+FOV_V_DEG       = round(2 * math.degrees(math.atan((FP_H / 2) / PH_F)))           # = 50° vertical field of view
+# Silver-gelatin RC paper reference exposure at the pinhole (the comparison baseline the lens/material
+# reports scale from): Sunny-16 ISO 100 film time scaled to paper speed, then Schwarzschild-corrected.
+PAPER_ISO          = 6      # Ilford Multigrade RC effective daylight speed (Stroebel et al. 2009)
+SCHWARZ_P          = 0.85   # Schwarzschild exponent, RC paper at long exposures
+PAPER_EXP_CALC_S   = (PH_FNO / 16) ** 2 / 100 * 100 / PAPER_ISO                    # = 769 s
+PAPER_EXP_CALC_MIN = round(PAPER_EXP_CALC_S / 60, 1)                               # = 12.8 min
+PAPER_EXP_CORR_S   = round(PAPER_EXP_CALC_S ** (1 / SCHWARZ_P))                    # = 2,484 s
+PAPER_EXP_CORR_MIN = round(PAPER_EXP_CORR_S / 60)                                  # = 41 min
+PAPER_RECIP_X      = round(PAPER_EXP_CORR_S / PAPER_EXP_CALC_S, 2)                 # = 3.23× reciprocity penalty
 # Copal/Compur lens-board hole diameters (drilled in the Ø80 carrier for a large-format shutter)
 PDH_LENS_COPAL0   = 34.6  # Copal / Compur 0 board hole
 PDH_LENS_COPAL1   = 41.6  # Copal / Compur 1 board hole
@@ -454,7 +462,7 @@ DRUM_H_LT  = 2100    # drum CAP-TOP Z (mm) — LOWERED (was 2250) so the top hub
                      # 2342, clearing the 2388 ceiling by 46mm. Interior height
                      # (DRUM_H_LT − PANEL_FLOOR_GAP = 1883 after the 2026-08-29 floor-gap raise to 217)
                      # still clears a 1780mm operator by 103mm (the floor-gap raise buys the drum-cage
-                     # bottom clearance over the fixed floor-leg posts + tray — see light-trap-selection §3.3).
+                     # bottom clearance over the fixed floor-leg posts + tray — see hinged-panel-report §3.1).
 LT_HOUSING_R   = DRUM_R   # 400 — fixed housing radius
 LT_HOUSING_T   = 5        # housing wall (mm) — 3/16" UV-HDPE (US Plastics 46685, ≈5mm; modeled as 5) [rev9 B2: 3mm Al → 3/16" UV-HDPE plastic skin]
 LT_RUN_GAP     = 16       # drum↔housing running gap (mm) — the 0.480in (12.2mm) 8813T426 brush holder + ≥3mm clearance
@@ -493,7 +501,7 @@ LT_HOUSING_RIVET_N = round((LT_HOUSING_ARC / 360) * math.pi * 2 * LT_HOUSING_R /
 # ── Running-gap light-seal WIPER (2026-08-24) — nylon strip brushes on the ROTATING drum.
 # Vertical brush strips on the drum OD, bristles wiping the FIXED housing bore.
 # Spaced ≤100° (the housing material-arc width) so a strip always sits in each 100° arc at
-# every drum rotation → guaranteed gap-light block (light-trap-selection §9 Sheet 7 study).
+# every drum rotation → guaranteed gap-light block (hinged-panel-report §3.7, Light-Trap Sheet 7 study).
 # McMaster 74405T126 tight-seal strip brush — 5/16in (7.94mm) square metal backing, 1in overall,
 # 0.010in BLACK nylon; black bristles absorb stray light, the dense fill blocks it. Each strip
 # slides into a McMaster 8813T426 center-channel aluminum holder: a 1.25in flat flange BONDED
@@ -818,6 +826,8 @@ PUMP_W       = PUMP_D               # = 100 — pump zone width in X for elevati
 DC_BUS_V            = 12                                     # 12V DC house bus (pumps, lighting, cooler, battery)
 PUMP_DRAW_A         = 5.2                                    # Shurflo 2088-554-144 peak current (A), at 30 PSI — datasheet "Typical Performance" (4.2A open … 5.2A peak)
 PUMP_DRAW_W         = round(PUMP_DRAW_A * DC_BUS_V)          # = 62W — demand-pump draw, Circuit C, one pump at a time
+FAN_DRAW_A          = 1.90                                   # Orion OD172SAP-12HB 12V DC fan (Fan A exhaust, Fan B intake): rated current — datasheet eng-specs/OD172SAP.pdf
+FAN_DRAW_W          = 23.0                                   # datasheet input power (W) each — 2-lead fan, no speed control: on = full speed
 SAFELIGHT_W_PER_FT  = 2.4                                    # SBL Even-Glow COB 12V red (STN-B-BRED-O12A-08F5M-12V) — cut sheet COB2-IP20-Color-5m: 2.4 W/ft, 201 mA/ft
 SAFELIGHT_STRIP_M   = 5.0                                    # Circuit D: one 5m reel, all of it cut into the 3 ceiling runs
 SAFELIGHT_W         = round(SAFELIGHT_W_PER_FT * SAFELIGHT_STRIP_M / 0.3048)   # = 39W (3.3A) — Circuit D safelight draw
@@ -1180,6 +1190,27 @@ MUSLIN_YD_NEAR = PROC_TRAY_DRAIN_YD + PROC_TRAY_SUMP_D + MUSLIN_TRAY_CLEAR   # =
 MUSLIN_YD_FAR  = PROC_TRAY_YD_FAR - MUSLIN_TRAY_CLEAR                        # = 2230mm
 MUSLIN_CUT_H   = MUSLIN_YD_FAR - MUSLIN_YD_NEAR                             # = 2000mm (washable depth, clear of the sump)
 MUSLIN_AREA_SQFT = round(MUSLIN_CUT_W * MUSLIN_CUT_H / 1e6 * 10.7639)       # = 91 sq ft (captured print; < the 99 sqft film plane)
+
+# ── Muslin magnetic mount (2026-12-02; replaces the 58 nylon spring clamps + HDPE filler, which could not
+# reach the muslin: it is cut to the tray and sits ~70mm inside the frame) ──
+# Rubber-faced magnetic-receptive strip (rubber + iron oxide sheet, cut to 2in) is bonded to the ACM face under
+# all FOUR muslin edges; threaded, powder-coated-case ceramic disc magnets (knob on the stud) press the muslin onto it. Rubber strip + coated case keep bare steel out of the
+# sensitizer. Face-mounted, nothing wraps the frame edge, so the bottom (walkway) edge is held too.
+MAG_SPACING  = 150      # magnet pitch along each edge (mm)
+MAG_D        = 42       # magnet OD (mm) — ceramic C8 in a powder-coated steel case, McMaster 5819K127 (21 lbf)
+MAG_H        = 9        # magnet case thickness (mm) — standing proud of the muslin, before the stud + knob
+MAG_STUD_L   = 10       # M6 × 1 stud length (mm) — the handling knob screws on
+MAG_STUD_D   = 6        # stud thread (mm), M6
+MAG_KNOB_W   = 29       # two-arm knob span (mm) — McMaster 65035K26, M6 × 1 blind thread 12mm deep
+MAG_KNOB_L   = 19       # knob length (mm) — seats on the magnet; magnet + knob = MAG_H + MAG_KNOB_L proud
+MAG_INSET    = 19       # magnet center inboard of the muslin edge (mm) — centered on the strip (50.8/2 − 6)
+MAG_TAPE_W   = 50.8     # receptive strip width (mm) — 2in, cut across the 24-3/8in sheet (the 42mm face sits on it)
+MAG_TAPE_T   = 0.76     # receptive sheet thickness (mm) — 0.03in, McMaster 1086N12
+MAG_TAPE_OUT = 6        # tape runs this far outboard of the muslin edge (cutting/placement tolerance)
+MAG_N_LONG   = MUSLIN_CUT_W // MAG_SPACING + 1       # per top/bottom edge = 29
+MAG_N_SHORT  = MUSLIN_CUT_H // MAG_SPACING + 1 - 2   # per side, corners counted on top/bottom = 12
+MAG_N_TOTAL  = 2 * MAG_N_LONG + 2 * MAG_N_SHORT      # = 82
+MAG_TAPE_LEN = 2 * (MUSLIN_CUT_W + MUSLIN_CUT_H)     # = 12,498mm — the four edges
 
 # ── Tray floor surface — SINGLE SOURCE for the raised, dual-axis-sloped basin ────────
 # The basin floor is NOT flat at Z0.  Its low corner is RAISED to Z=PROC_TRAY_SUMP_Z so the
@@ -1674,8 +1705,12 @@ EXT_DRAIN_YD = EXT_PANEL_YD
 #         Operational mode (panel shut at the door): duct draws outside air through the open
 #         cargo doorway. Transport mode: swings ~56° inboard with the panel (X≈1838, fan off).
 #         Wiring via a flexible cable loop from the fixed door frame.
-FAN_DIAM    = 150    # fan / duct diameter (mm)
-FAN_BODY_D  =  50    # panel fan body depth (mm)
+FAN_DIAM    = 150    # duct bore + wall / panel cut-out diameter (mm) — clears the fan venturi
+FAN_BODY_D  =  51    # fan body depth (mm) — Orion OD172SAP datasheet (eng-specs/OD172SAP.pdf)
+FAN_FRAME_W = 172    # fan frame width (mm), across the duct — datasheet
+FAN_FRAME_H = 150    # fan frame height (mm) — datasheet drawing (150 ±0.5)
+FAN_VENTURI_D = 144.5  # fan venturi (bore) diameter (mm) — datasheet
+FAN_HOLE_SP = 162    # mounting-hole spacing across the frame (mm), 8× Ø4.3 — datasheet
 FAN_A_H     = 2000   # fan A center height AFF (mm) — below the X1 fill port (Z2250) on the sealed end wall, in the clear plumbing corridor (was 2200, which the taller 1000L stack would have buried)
 FAN_B_H     = 700    # fan B center height AFF (mm — LOW; intake near floor). Raised 600→700 (2026-08-31, +100mm).
 # Yd (width) positions — cross-ventilation diagonal: low intake (cargo-door
@@ -1757,7 +1792,7 @@ if __name__ == "__main__":
     print("TBS-001 Constants (rev 7)")
     print(f"  Container:      {C_LEN} × {C_WID} × {C_HGT}mm")
     print(f"  Film plane:     {FP_W} × {FP_H}mm  (X={FP_X_L}–{FP_X_R})")
-    print(f"  Muslin clamps:  {CLAMP_N_TOTAL} nylon spring clamps at {CLAMP_SPACING}mm centers (top + 2 sides; filler {CLAMP_FILLER_D:g}mm)")
+    print(f"  Muslin mount:   {MAG_N_TOTAL} rubber-coated pot magnets Ø{MAG_D} at {MAG_SPACING}mm on {MAG_TAPE_LEN/1000:.1f} m of receptive tape (all 4 edges)")
     print(f"  Pinhole:        X={PH_X}  H={PH_H}  Ø{PH_D}mm  f/{PH_FNO}")
     print(f"  Rails:          X={RAIL_X_L} – {RAIL_X_R}  span={RAIL_SPAN}mm")
     print(f"  Max tilt:       {MAX_TILT_DEG:.1f}°")

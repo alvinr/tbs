@@ -69,13 +69,11 @@ BROCHURE_EXCLUDE = {
     "component-dependency-map.md", "all-diagrams.md", "engineering-diagrams.md",
     # Phase-1 brochure condensation (2026-07-07): exploratory / superseded / decision-record content
     # stays on the site but is dropped from the prospectus PDF (the live docs are the deep-dive appendix).
-    "film-plane-mechanism-analysis.md",                                       # superseded by film-plane-mechanism-report
-    "lens-options.md", "lens-vs-pinhole-exposure.md", "pinhole-option-b-optics.md",  # optics options not chosen
+    "lens-options.md", "lens-vs-pinhole-exposure.md",                               # optics options not chosen
     "container-transport-options.md", "process-comparison.md",                # alternatives not chosen
-    "right-walkway-cantilever-study.md",                                      # decision record
     "component-dimension-audit.md",                                           # internal QA audit
     "cost-analysis-report.md",                                                # overlaps project-cost-breakdown
-    "operating-manual.md",                                                    # operator procedure — not needed for funding/validation
+    "operating-manual.md", "subject-composition-report.md",                   # operator procedure — not needed for funding/validation
     "master-shopping-list.md", "chemistry-shopping-list.md",                  # procurement detail (cost-breakdown carries the money story)
     "distortion-renders.md",                                                  # covered in film-plane + tilt-swing reports
     "light-trap-selection.md", "tray-research.md",                            # material-selection research / decision record — web-only
@@ -98,7 +96,7 @@ EDITIONS = {
         "subtitle":     "TBS-001  —  Research & Build Documentation",
         "spec":         f"20 ft ISO Container  ·  Ø{PH_D}mm Pinhole  ·  f/{PH_FNO}  ·  {PH_F:,.0f}mm Focal Length",
         "source":       "nav",
-        "exclude":      {"mini-tbs/mini-tbs-poc.md", "mini-tbs/mini-tbs-shopping-list.md"},
+        "exclude":      {"mini-tbs/mini-tbs.md", "mini-tbs/mini-tbs-shopping-list.md"},
         "teacher_page": False,
     },
     "tbs002": {
@@ -107,7 +105,7 @@ EDITIONS = {
         "spec":         "Cardboard Box Camera  ·  Ø0.794mm Pinhole  ·  f/576  ·  457mm Focal Length",
         "source":       "explicit",
         "pages": [
-            {"title": "A Pinhole Camera for the Classroom", "src": "mini-tbs/mini-tbs-poc.md",           "section": "TBS-002"},
+            {"title": "A Pinhole Camera for the Classroom", "src": "mini-tbs/mini-tbs.md",           "section": "TBS-002"},
             {"title": "Shopping List",                      "src": "mini-tbs/mini-tbs-shopping-list.md", "section": "TBS-002"},
         ],
         "teacher_page": True,
@@ -895,7 +893,7 @@ class BrochurePDF(FPDF):
 
     def teacher_summary_page(self):
         """A one-page at-a-glance so a teacher can size up the project in 30 seconds.
-        Values are drawn from mini-tbs-poc.md (§1, §5, §10) and the shopping list."""
+        Values are drawn from mini-tbs.md (§1, §5, §10) and the shopping list."""
         self._suppress_chrome = True
         self.add_page()
         self.set_fill_color(*C_DARK)

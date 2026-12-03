@@ -24,7 +24,7 @@ from tbs_constants import (
 )
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_rect, leader, draw_notes
 from tbs_title_block import title_block
-from tbs_constants import DIAGRAM_DPI, RAIL_X_L
+from tbs_constants import DIAGRAM_DPI, RAIL_X_L, FAN_DRAW_W, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
 
 # ── Local palette (not in tbs_constants — specific to this diagram) ──────────
 C_SOLAR = "#D4EDDA"   # evap cooler fill
@@ -151,10 +151,10 @@ def draw_sheet1():
             style="italic", zorder=3)
 
     # ── EXHAUST FAN A (left end wall — far / IBC end, compact axial panel fan, high position) ──
-    # Both fans are identical: 150mm compact axial panel fan, ~50mm body depth.
+    # Both fans are identical: Orion OD172SAP-12HB, 172 × 150 × 51mm.
     # Same part, same mounting flange, same baffle duct — simplified procurement.
-    PF_T  = 4      # panel fan body thickness, sheet mm (~50mm real, schematic)
-    R_PF  = 9.5    # panel fan impeller radius (150mm dia real, schematic)
+    PF_T  = 4      # fan body thickness, sheet mm (51mm real, schematic)
+    R_PF  = 9.5    # fan impeller radius (Ø144.5 venturi real, schematic)
     BD_W  = 20     # baffle duct schematic depth
     FA_Y  = CY + CH - WT - CH * 0.18    # high position (sealed-end corridor, below X1)
 
@@ -198,7 +198,7 @@ def draw_sheet1():
                 xytext=(pf_a_x0 + PF_T + 16.25, FA_Y),
                 arrowprops=dict(arrowstyle="-|>", color="#D32F2F", lw=1.2, alpha=0.6), zorder=6)
 
-    ann(ax, f"Cct A  |  {FAN_DIAM}mm compact axial panel fan\n5A / 16AWG / 60W / 150+ CFM\n~50mm body depth",
+    ann(ax, f"Cct A  |  Orion OD172SAP-12HB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{FAN_BODY_D}mm · 5A / 16AWG / {FAN_DRAW_W:g}W / 230 CFM",
         (FA_X, FA_Y - R_PF), (FA_X + 35, FA_Y - 55), size=7.5)
     ann(ax, "HIGH POSITION\n~2000mm AFF",
         (FA_X, FA_Y - R_PF), (FA_X + 30, FA_Y - 25), size=7.5)
@@ -247,7 +247,7 @@ def draw_sheet1():
                 xytext=(pf_x0 - 1.25, FB_Y),
                 arrowprops=dict(arrowstyle="-|>", color=C_CL, lw=1.2, alpha=0.6), zorder=6)
 
-    ann(ax, f"Cct B  |  {FAN_DIAM}mm compact axial panel fan\n5A / 16AWG / 60W / 150+ CFM\n~50mm body depth  ·  275mm cone margin",
+    ann(ax, f"Cct B  |  Orion OD172SAP-12HB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{FAN_BODY_D}mm · 5A / 16AWG / {FAN_DRAW_W:g}W / 230 CFM\n275mm cone margin",
         (FB_X, FB_Y + R_PF), (FB_X - 50, FB_Y + 55), size=7.5)
     ann(ax, "LOW POSITION\n~600mm AFF",
         (FB_X, FB_Y + R_PF), (FB_X - 30, FB_Y + 25), size=7.5)
@@ -437,7 +437,7 @@ def draw_sheet2():
     DH      = DUCT_HEIGHT            # 200
     SK      = 10                     # duct housing wall thickness
     BF_T    = 6                      # baffle plate (exaggerated — real ~2mm)
-    PF_BD   = 50                     # panel fan body depth
+    PF_BD   = FAN_BODY_D             # fan body depth (51)
     PF_R    = FAN_DIAM / 2           # 75
     FL_OH   = 30                     # flange overhang above/below duct
     FL_T    = 5                      # flange plate thickness
@@ -571,22 +571,22 @@ def draw_sheet2():
             "plates take opposite sides (75mm air gap each) — air winds left↔right (horizontal S-path) while the line of sight stays blocked.",
             ha="center", va="center", fontsize=8.5, color=TITLE_COL, fontweight="bold", zorder=9)
 
-    # ── Fan flange (blue) simply BUTTS UP against the turned-out duct flange; the fan's 4× M5 corner
+    # ── Fan flange (blue) simply BUTTS UP against the turned-out duct flange; M4 screws through the fan's Ø4.3
     #    screws pass through both flanges ──
     for z0, z1 in [(wz0, HB), (HT, wz1)]:                    # fan flange face — butts the grey duct flange at FX
         draw_rect(ax, FX, z0, FL_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
     for bz in (DZ - FL_OH / 2, DZ + DH + FL_OH / 2):        # M5 through the butted flanges (grey duct flange + blue fan flange)
         draw_bolt(ax, FX, bz, SK + FL_T + 6, d=5, vertical=False, head=-1, end="nut", zb=7)
-    ann(ax, "Duct walls TURN OUT 90° into the duct flange; the fan\nflange simply BUTTS UP — the fan's 4× M5 corner screws\npass through both flanges · same both fans",
+    ann(ax, "Duct walls TURN OUT 90° into the duct flange; the fan\nflange simply BUTTS UP — M4 screws through the fan's\n8× Ø4.3 holes pass through both flanges · same both fans",
         (FX + FL_T / 2, DZ + DH + FL_OH / 2), (FX + 30, wz1 + 20))
 
     # ── Panel fan body ────────────────────────────────────────────────────────
-    draw_rect(ax, FX, FCZ - PF_R - 5, PF_BD, (PF_R + 5) * 2,
+    draw_rect(ax, FX, FCZ - FAN_FRAME_W / 2, PF_BD, FAN_FRAME_W,
               fc=C_ALUM, lw=1.8, zorder=5)
     # Fan shown IN PROFILE (axis horizontal, air flows L→R along X) — consistent
     # with this section and the 3D model. (Was a face-on circle, which read as a
     # vertical axis.)
-    draw_rect(ax, FX, FCZ - PF_R, PF_BD, 2 * PF_R, fc="#E8EEF4", lw=0.8, zorder=5.5)  # bore
+    draw_rect(ax, FX, FCZ - FAN_VENTURI_D / 2, PF_BD, FAN_VENTURI_D, fc="#E8EEF4", lw=0.8, zorder=5.5)  # venturi
     ax.plot([FX - 10, FX + PF_BD + 10], [FCZ, FCZ],
             color=C_CL, lw=0.9, ls=(0, (6, 3)), zorder=7)                              # axis CL
     hub_d, hub_l = PF_R * 0.40, PF_BD * 0.58                                           # motor hub
@@ -614,10 +614,10 @@ def draw_sheet2():
             "16 AWG wiring → Cct A/B\n→ electrical panel\n(all inside container)",
             ha="left", va="center", fontsize=7.5, color=C_PIPE, zorder=10)
 
-    ax.text(520, FCZ + PF_R - 20,
-            f"{FAN_DIAM}mm COMPACT AXIAL PANEL FAN  ·  Fan A (exhaust, this sheet) — wall-mounted (L-bracket wraps the hole edge + Tek screws)\n"
-            "SAME fan body as Fan B; Fan B mounts to the plywood panel via tee-nuts — see SHEET 3  ·  Cct A/B · 60W · 150+ CFM",
-            ha="center", va="top", fontsize=8.0, fontweight="bold", color=C_OUT, zorder=10)
+    ax.text(FX + PF_BD + 25, FCZ + FAN_FRAME_W / 2 + 10,
+            f"AXIAL FAN — Orion OD172SAP-12HB, {FAN_FRAME_W}×{FAN_FRAME_H}×{FAN_BODY_D}mm · Cct A/B · {FAN_DRAW_W:g}W · 230 CFM\n"
+            f"Fan A (exhaust, this sheet): L-bracket wraps the hole edge + Tek screws · Fan B: plywood panel via tee-nuts (SHEET 3)",
+            ha="left", va="bottom", fontsize=8.0, fontweight="bold", color=C_OUT, zorder=10)
 
     # ── Airflow arrows ────────────────────────────────────────────────────────
     mid_z = FCZ
@@ -673,12 +673,12 @@ def draw_sheet2():
             color=C_DIM, lw=0.5, ls=":")
     ax.plot([WALL_X + WALL_T, WALL_X + WALL_T], [DZ + DH, DZ + DH + 30],
             color=C_DIM, lw=0.5, ls=":")
-    draw_dim_h(ax, FX, FX + PF_BD, DZ - 30, "~50mm\n(panel fan body)",
+    draw_dim_h(ax, FX, FX + PF_BD, DZ - 30, f"{FAN_BODY_D}mm\n(fan body)",
                offset=10, fs=7.5, zorder=10, color=C_DIM)
 
     # ── Notes ─────────────────────────────────────────────────────────────────
     draw_notes(ax, [
-        "FAN A — 150mm COMPACT AXIAL PANEL FAN  ·  wall-mounted (this sheet)",
+        f"FAN A — Orion OD172SAP-12HB AXIAL FAN ({FAN_FRAME_W}×{FAN_FRAME_H}mm)  ·  wall-mounted (this sheet)",
         "Fan A (exhaust, far end wall) fixes to the steel wall with an L-bracket wrapping the hole edge + Tek self-drilling screws.",
         "Fan B (intake, cargo-door panel) uses the SAME fan body + baffle duct but a DIFFERENT fixing — see SHEET 3.",
         f"Total depth from wall (each):  {DUCT_DEPTH}mm baffle duct + {PF_BD}mm fan = {DUCT_DEPTH + PF_BD}mm",
@@ -715,7 +715,7 @@ def draw_sheet3():
     DH    = DUCT_HEIGHT             # 200
     SK    = 10                      # duct housing wall
     BF_T  = 6                       # baffle plate (exaggerated)
-    PF_BD = 50                      # fan body depth
+    PF_BD = FAN_BODY_D              # fan body depth (51)
     PF_R  = FAN_DIAM / 2            # 75
     FL_OH = 30                      # flange overhang past the bore
     FL_T  = 5                       # fan flange plate thickness
@@ -776,8 +776,8 @@ def draw_sheet3():
 
     # ── Panel fan body (exterior of the flange) ──
     fanx0 = PLY_X0 - SKIN_T - FL_T - PF_BD
-    draw_rect(ax, fanx0, FCZ - PF_R - 5, PF_BD, (PF_R + 5) * 2, fc=C_ALUM, lw=1.8, zorder=5)
-    draw_rect(ax, fanx0, FCZ - PF_R, PF_BD, 2 * PF_R, fc="#E8EEF4", lw=0.8, zorder=5.5)     # bore
+    draw_rect(ax, fanx0, FCZ - FAN_FRAME_W / 2, PF_BD, FAN_FRAME_W, fc=C_ALUM, lw=1.8, zorder=5)
+    draw_rect(ax, fanx0, FCZ - FAN_VENTURI_D / 2, PF_BD, FAN_VENTURI_D, fc="#E8EEF4", lw=0.8, zorder=5.5)     # venturi
     ax.plot([fanx0 - 10, fanx0 + PF_BD + 10], [FCZ, FCZ],                                   # axis CL
             color=C_CL, lw=0.9, ls=(0, (6, 3)), zorder=7)
     hub_d, hub_l = PF_R * 0.40, PF_BD * 0.58                                                # motor hub
@@ -787,8 +787,8 @@ def draw_sheet3():
             xb = fanx0 + PF_BD * bxo
             ax.plot([xb - 5, xb + 5], [FCZ + sgn * hub_d / 2, FCZ + sgn * (PF_R - 6)],
                     color=C_DIM, lw=1.3, alpha=0.55, zorder=7)
-    ann(ax, f"{FAN_DIAM}mm COMPACT AXIAL PANEL FAN — Fan B (intake)\nSAME fan body as Fan A · Cct B · 60W · 150+ CFM",
-        (fanx0 + PF_BD / 2, FCZ - PF_R - 8), (fanx0 + PF_BD / 2 - 20, FCZ - PF_R - 60))
+    ann(ax, f"{FAN_FRAME_W}×{FAN_FRAME_H}mm AXIAL FAN (Orion OD172SAP-12HB) — Fan B (intake)\nSAME fan body as Fan A · Cct B · {FAN_DRAW_W:g}W · 230 CFM",
+        (fanx0 + PF_BD / 2, FCZ - FAN_FRAME_W / 2 - 4), (fanx0 + PF_BD / 2 - 90, FCZ - FAN_FRAME_W / 2 - 125))
 
     # ── Baffle duct (interior of the ply) — light-trap, same as Fan A ──
     draw_rect(ax, DX, DZ, DD, DH, fc="#F5F5F5", lw=2.0, zorder=3)
@@ -817,7 +817,7 @@ def draw_sheet3():
 
     draw_dim_h(ax, DX, DX + DD, DZ - 35, f"{DUCT_DEPTH}mm  (baffle duct)", offset=10, fs=7.5, zorder=10, color=C_DIM)
     draw_dim_h(ax, PLY_X0, PLY_X1, DZ + DH + 25, f"{PLY_T}mm ply", offset=10, fs=7, zorder=10, color=C_DIM)
-    draw_dim_h(ax, fanx0, fanx0 + PF_BD, DZ - 30, "~50mm\n(fan body)", offset=10, fs=7.5, zorder=10, color=C_DIM)
+    draw_dim_h(ax, fanx0, fanx0 + PF_BD, DZ - 30, f"{FAN_BODY_D}mm\n(fan body)", offset=10, fs=7.5, zorder=10, color=C_DIM)
 
     draw_notes(ax, [
         "FAN B — SAME FAN as Fan A, DIFFERENT FIXING",

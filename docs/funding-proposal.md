@@ -25,7 +25,7 @@ TBS-001 is a 20-foot ISO shipping container converted into a functional large-fo
 ![TBS-001 Container Floor Plan](assets/container-floorplan.png)
 
 ### How
-The optical specification follows the Lord Rayleigh formula for optimal pinhole diameter, yielding an f-number of f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> and a baseline exposure of approximately 30–45 minutes in direct sunlight using the *Mike Ware New Cyanotype formula* on cotton muslin. Every design decision — aperture, image plane materials, exposure calculation, process chemistry — traces to a peer-reviewed source or manufacturer datasheet. The full technical documentation is publicly available at [thebigshoebox.org](https://thebigshoebox.org/).
+The optical specification follows the Lord Rayleigh formula for optimal pinhole diameter, yielding an f-number of f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> and a baseline exposure of approximately 30–45 minutes in direct sunlight using the *Mike Ware New Cyanotype formula* on cotton muslin. Every design decision — aperture, image plane materials, exposure calculation, process chemistry — traces to a peer-reviewed source or manufacturer datasheet. The full technical documentation is publicly available at [thebigshoebox.org](https://thebigshoebox.org/).
 
 It travels on a commercial hire truck (no CDL required) and runs off-grid: a self-contained water system good for ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full-size prints between resupply runs, powered on 12V DC by one or two 100Ah LiFePO4 battery and a 600W solar array — solar-positive in sun, so it keeps running indefinitely.
 
@@ -65,13 +65,13 @@ The camera is deployable. It comes to the subject. A landscape that could never 
 
 The final aspect of creative control, is a function of the design choice and processes chosen. The expousre time will be between 35-40 minyates in full daylight. In a landscape scene, the clouds will move, leaves will flutter. That will give a glassy or mily appearance to those scene. In a downtown setting, moving vehicles or peoples will simply not register and will disappear. Ghost fragments will exist across the image.
 
-The last layer of control is the exposure itself. At f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> a
+The last layer of control is the exposure itself. At f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> a
 frame takes 30 to 45 minutes in full sun. In a landscape, clouds drift and leaves flutter across the exposure, so moving water and sky go glassy and milky, smeared smooth. A city is stranger still: traffic and pedestrians move too fast to register and simply vanish, leaving the street deserted — only what holds still records sharply, and where someone paused, a faint ghost remains. It is the same effect that placed the first human being in a photograph: the man who stood long enough to have his boots shined on Daguerre's otherwise-empty Boulevard du Temple in 1838.
 
 ## 5. Process and Sustainability
 
 ### Chemistry
-Cyanotype uses the **Mike Ware New Cyanotype formula** — ammonium iron(III) oxalate and potassium ferricyanide. Neither requires DEA registration or hazmat shipping, and no compound in the process is classified as a carcinogen. The collected wash water is non-hazardous and leaves through a liquid-waste hauler. Development is plain cold water. The chemistry is mixed on-site; the substrate (unbleached cotton muslin) is coated by brush or roller in two wet-on-wet coats, dried, and loaded in darkness. The Ware formula is 4–8× more UV-sensitive than the classical Herschel formula, reducing baseline exposure from ~2 hours to ~30–45 minutes in full sun.
+Cyanotype uses the **Mike Ware New Cyanotype formula** — ferric ammonium oxalate and potassium ferricyanide. Neither requires DEA registration or hazmat shipping, and no compound in the process is classified as a carcinogen. The collected wash water is non-hazardous and leaves through a liquid-waste hauler. Development is plain cold water. The chemistry is mixed on-site; the substrate (unbleached cotton muslin) is coated by brush or roller in two wet-on-wet coats, dried, and loaded in darkness. The Ware formula is 4–8× more UV-sensitive than the classical Herschel formula, reducing baseline exposure from ~2 hours to ~30–45 minutes in full sun.
 
 Per-print cost: approximately <!-- BEGIN costing:fund-perprint -->$33<!-- END costing:fund-perprint --> (chemistry + fabric + water) at the Standard sensitizer strength — ranging <!-- BEGIN costing:fund-perprint-range -->$24–60<!-- END costing:fund-perprint-range --> by tier, to be pinned by post-build sensitizer trials. A 50-print run costs approximately <!-- BEGIN costing:fund-50run -->$1,660<!-- END costing:fund-50run -->. By comparison, the next cheapest alternative (gum bichromate) costs ~$103 per print and depends on bulk dichromate as its primary sensitizer, with full hazmat handling and disposal.
 
@@ -86,8 +86,8 @@ The container moves by commercial hire tilt-bed truck. No CDL is required for th
 ## 6. Budget and Use of Funds
 All figures are drawn from the [full cost breakdown](project-cost-breakdown.md). Per-item procurement details with supplier URLs are in the [master shopping list](master-shopping-list.md). Three funding levels are presented to allow partial or phased support.
 
-### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$35,684<!-- END costing:fund-l1-total -->, Standard scenario)
-Everything required to operate the camera for a first deployment. Figures are the Standard (Mid) column of the [cost breakdown](project-cost-breakdown.md); Low–High scenarios span ~<!-- BEGIN costing:fund-scenario-span -->$29,000–$46,000<!-- END costing:fund-scenario-span -->.
+### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$36,431<!-- END costing:fund-l1-total -->, Standard scenario)
+Everything required to operate the camera for a first deployment. Figures are the Standard (Mid) column of the [cost breakdown](project-cost-breakdown.md); Low–High scenarios span ~<!-- BEGIN costing:fund-scenario-span -->$29,000–$47,000<!-- END costing:fund-scenario-span -->.
 
 <!-- BEGIN costing:funding-level1 -->
 | Item | Cost |
@@ -95,19 +95,19 @@ Everything required to operate the camera for a first deployment. Figures are th
 | 20ft container (Cargo Worthy grade) + delivery | $3,300 |
 | Interior conversion (light-seal, paint, ventilation, door) | $505 |
 | Pinhole plate (precision laser-drilled, SS-302, interchangeable frame) | $52 |
-| Film plane mechanism (4-corner U-channel + acetal skate + Belden U-joint) | $4,159 |
+| Film plane mechanism (4-corner U-channel + acetal skate + Belden U-joint) | $4,652 |
 | Pinhole disc holder (front board) | $329 |
 | Housed revolving-door light trap (plastic-skin Ø800 housing + C-shell drum, bearings, seals, fabrication) | $3,803 |
 | Processing water system (tray, spray bar, 3-stage filtration, IBC stacking frame) | $8,116 |
 | Power & electrical (600W solar · LiFePO4 · MPPT · distribution · protection · lighting) | $3,597 |
-| Ventilation & cooling (2 fans · evap cooler + 12V→120V inverter · light-safe ducting) | $848 |
+| Ventilation & cooling (2 fans · evap cooler + 12V→120V inverter · light-safe ducting) | $1,032 |
 | Perimeter walkway (4 sections + drum-exit punch-out) | $2,722 |
 | Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $1,796 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $1,282 |
 | Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + tap trunk extension) | $275 |
 | Cyanotype chemistry + muslin substrate (50-print run, Standard tier) | $1,660 |
-| Contingency (10%) | ~$3,240 |
-| **Level 1 total** | **~$35,684** |
+| Contingency (10%) | ~$3,310 |
+| **Level 1 total** | **~$36,431** |
 <!-- END costing:funding-level1 -->
 
 ### Level 2 — First Deployment (+$1,025–2,750)
@@ -130,7 +130,7 @@ Video documentation, process photography, and initial publication:
 | Publication design (zine or catalog, print run) | $500–1,500 |
 | **Level 3 total** | **~$2,000–5,000** |
 
-**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$38,709–43,434<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation.
+**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$39,456–44,181<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation.
 
 ## 7. Timeline
 A 12-month build and deployment program:
@@ -184,13 +184,13 @@ My practice since has moved between classical portraiture and abstract color in 
 | Parameter | Value |
 |-----------|-------|
 | Container | 20ft ISO standard (6,058 × 2,438 × 2,591mm exterior) |
-| Focal length | <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm |
+| Focal length | <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm |
 | Image plane (active) | <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:film_plane_width_ftin -->14'5"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'10"<!-- END fact:film_plane_height_ftin -->) |
 | Container interior | 5,893 × 2,388mm (~19'4" × 7'10") |
 | Image area | ~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft |
 | Optimal pinhole | Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (Rayleigh formula, λ=550nm) |
-| f-number | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> |
-| Baseline exposure | ~30–45 min (Ware New Cyanotype on muslin, f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->, full sun — no reciprocity correction) |
+| f-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> |
+| Baseline exposure | ~30–45 min (Ware New Cyanotype on muslin, f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, full sun — no reciprocity correction) |
 | Film plane movement | ±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt, ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing, 4-corner independent (Option A rigid plane) |
 | Front board | Fixed quick-change disc holder — interchangeable Ø80 carrier (pinhole board or Copal/Compur lens board) |
 | Process | Cyanotype (Ware formula) on cotton muslin |

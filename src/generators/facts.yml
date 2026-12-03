@@ -99,6 +99,65 @@ f_number:
     - '\| f.number \| f/(\d+)'
     - 'an f.number of f/(\d+)'
 
+# Pinhole resolution at infinity (Young 1972) — INJECTION-ONLY (generic small numbers).
+pinhole_resolution_mm:
+  constant: PH_RES_MM
+  unit: mm
+  owner: pinhole-optics-report.md
+pinhole_resolution_lpmm:
+  constant: PH_RES_LPMM
+  unit: lp/mm
+  owner: pinhole-optics-report.md
+pinhole_sharp_view_m:
+  constant: PH_SHARP_VIEW_M
+  unit: m
+  owner: pinhole-optics-report.md
+pinhole_rayleigh_mm:
+  constant: PH_D_RAYLEIGH
+  unit: mm
+  owner: pinhole-optics-report.md
+pinhole_quadrature_mm:
+  constant: PH_D_QUAD
+  unit: mm
+  owner: pinhole-optics-report.md
+fov_h_deg:
+  constant: FOV_H_DEG
+  unit: deg
+  owner: subject-composition-report.md
+fov_v_deg:
+  constant: FOV_V_DEG
+  unit: deg
+  owner: subject-composition-report.md
+pinhole_phi:
+  constant: PH_PHI
+  unit: x
+  owner: pinhole-optics-report.md
+
+# Silver-gelatin RC paper reference exposure at f/PH_FNO (full sun, ISO 6, Schwarzschild p = 0.85) —
+# INJECTION-ONLY: a bare "41 min" is too generic to alias-scan safely.
+paper_exposure_min:
+  constant: PAPER_EXP_CORR_MIN
+  unit: min
+  owner: pinhole-optics-report.md
+paper_exposure_s:
+  constant: PAPER_EXP_CORR_S
+  unit: s
+  owner: pinhole-optics-report.md
+  display: comma
+paper_exposure_calc_min:
+  constant: PAPER_EXP_CALC_MIN
+  unit: min
+  owner: pinhole-optics-report.md
+paper_exposure_calc_s:
+  constant: PAPER_EXP_CALC_S
+  unit: s
+  owner: pinhole-optics-report.md
+  display: comma
+paper_reciprocity_factor:
+  constant: PAPER_RECIP_X
+  unit: x
+  owner: pinhole-optics-report.md
+
 focal_length_mm:
   constant: PH_F
   unit: mm
@@ -528,13 +587,19 @@ walkway_near_wide_w_mm:
     - 'walkway widens to\s*(\d+)\s?mm'
     - 'widened\s+section\s*\|\s*(\d+)\s?mm'
 
-clamp_spacing_mm:
-  constant: CLAMP_SPACING
+magnet_spacing_mm:
+  constant: MAG_SPACING
   unit: mm
   owner: film-clamp-mechanism-report.md
   aliases:
-    - 'clamps?\s+at\s+(\d+)\s?mm'
-    - '(\d+)\s?mm\s+(?:centers|centres|spacing)\s*\(\d+\s+clamps'
+    - 'magnets?\s+(?:every|at)\s+(\d+)\s?mm'
+
+magnet_count:
+  constant: MAG_N_TOTAL
+  unit: count
+  owner: film-clamp-mechanism-report.md
+  aliases:
+    - '(\d+)\s+(?:rubber-coated\s+)?(?:pot\s+)?magnets'
 
 # Sensitizer volume + Alternative Process chromium classification (alternative-process.md)
 sensitizer_l_per_print:
@@ -654,19 +719,19 @@ brown_cr_max_pct_hi:
 lt_drum_od_mm:
   constant: LT_DRUM_OD
   unit: mm
-  owner: light-trap-selection.md
+  owner: hinged-panel-report.md
 
 lt_drum_bore_mm:
   constant: LT_DRUM_BORE
   unit: mm
-  owner: light-trap-selection.md
+  owner: hinged-panel-report.md
 
 lt_passage_mm:
   constant: LT_PASSAGE_W
   unit: mm
-  owner: light-trap-selection.md
+  owner: hinged-panel-report.md
 
 lt_run_gap_mm:
   constant: LT_RUN_GAP
   unit: mm
-  owner: light-trap-selection.md
+  owner: hinged-panel-report.md

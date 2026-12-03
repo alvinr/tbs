@@ -75,7 +75,7 @@ by moving the ply attachment to 1/4-20 tee-nuts, not a fold into M6 CSK; see M5 
 - **Landed:** the nut merge was a registry change (no geometry) — the 4× plain electrical-panel M6 nuts are now `nut-m6-nyloc` (`parts.py`), leaving two M6 nut families (serrated flange on the tray + nyloc everywhere else).
 
 ### M5 — family RETIRED via the chem-shelf design (2026-09-07)
-The film-clamp "clips" that once shared this screw were retired to off-the-shelf nylon spring clamps, leaving
+The muslin is now held by magnets ([Muslin Magnetic Mount](film-clamp-mechanism-report.md)), which use no screws, leaving
 M5×16 CSK on only the **chem-shelf ply-panel attachment** (8 off, countersunk from the old steel shelf frame).
 The chem-shelf blueprint then removed that frame entirely — the redesign is **plywood-primary**, so the panel
 attachments land in **1/4-20 pronged tee-nuts** (the ply-mount standard), not a countersunk screw into a thin

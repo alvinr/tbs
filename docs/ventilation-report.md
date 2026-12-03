@@ -49,12 +49,12 @@ Longitudinal section showing the cross-flow ventilation path: Fan B intake at th
 
 | Parameter | Specification |
 |-----------|---------|
-| Fan diameter |  6" (150mm) |
-| Airflow per fan |  ~200 CFM |
-| Total airflow | ~400 CFM |
-| Power draw (each) |  ~60W |
+| Fan | Orion OD172SAP-12HB, 12V DC, 172×150×51mm (6in frame) — [datasheet](https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf) |
+| Airflow per fan |  230 CFM free air |
+| Power draw (each) |  23.0W (1.90A at 12V), no speed control |
+| Max static pressure | 0.77in H₂O |
 | Circuit fuse | 5A |
-| Cost  | ~<!-- BEGIN costing:vent-fans -->$50<!-- END costing:vent-fans --> |
+| Cost  | ~<!-- BEGIN costing:vent-fans -->$234<!-- END costing:vent-fans --> |
 
 ### 4.1 Fan Positions
 
@@ -63,7 +63,7 @@ Longitudinal section showing the cross-flow ventilation path: Fan B intake at th
 | Fan B (intake) | Hinged panel, near corner zone by the pinhole wall | Flush-mounted in 40mm corner zone panel | Fresh air intake — draws cooler air near floor level |
 | Fan A (exhaust) | Sealed end wall, in the plumbing corridor below the X1 fill port | Flush-mounted in wall penetration | Exhaust warm, humid air during processing and drying |
 
-Both fans are 12V DC, **150×150×50mm axial panel fans** (e.g. GDSTIME/Wathai 15050-12V). Fan bodies (50mm deep) do not protrude beyond either panel face. Cross-flow ventilation runs diagonally: **low intake at the cargo door end → high exhaust at the sealed end** — fresh air enters near the floor, sweeps the working volume, and warm air discharges high.
+Both fans are 12V DC **Orion OD172SAP-12HB axial fans** (172×150×51mm). Fan bodies (51mm deep) do not protrude beyond either panel face. Cross-flow ventilation runs diagonally: **low intake at the cargo door end → high exhaust at the sealed end** — fresh air enters near the floor, sweeps the working volume, and warm air discharges high.
 
 > **Why this layout:** The intake sits on the cargo door panel (low) and the exhaust on the sealed end wall (high). With the v1,000L direct-stack the totes reach Z=<!-- BEGIN fact:ibc_stack_height_mm -->2,320<!-- END fact:ibc_stack_height_mm -->mm against the end wall in both flanking columns, leaving only the **<!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor** clear full-height. Fan A is therefore placed in that corridor — the only channel where its 300mm baffle duct projects into clear space rather than into a tote — while preserving the diagonal low-in / high-out flow.
 
@@ -173,17 +173,19 @@ The shade canopy is the most effective single mitigation — it eliminates direc
 
 ## 7. Operating Modes
 
-The table sets the fan, cooler and shade duty for each phase of a session; the switching steps are in [Operating Manual §1.6 and §5.1](operating-manual.md).
+The table sets the fan, cooler and shade duty for each phase of a session. The fans have no speed control, so they are either on or off. A cooling month is one whose average high is above 22°C (see [Daily Consumption §7](daily-consumption-report.md)); the switching steps are in [Operating Manual §1.6 and §5.1](operating-manual.md).
 
 | Mode | Intake (Fan B) | Exhaust (Fan A) | Evap cooler | Shade |
 |------|---------------|----------------|-------------|-------|
-| Pre-cooling (before entry) | Full speed | Full speed | ON (30 min minimum) | Erected |
-| Loading / coating (safelight) | Low speed | Low speed | ON | Erected |
+| Pre-cooling (before entry) | ON | ON | ON in a cooling month (30 min minimum) | Erected |
+| Loading / coating (safelight) | ON | ON | ON in a cooling month | Erected |
 | Exposure | OFF | OFF | OFF or standby | Erected |
-| Development / washing | Low speed | Low speed | ON if > 30°C | Erected |
-| Post-session ventilation | Full speed | Full speed | OFF | — |
+| Development / washing | ON | ON | ON in a cooling month | Erected |
+| Post-session ventilation | ON | ON | OFF | — |
 
-**Forced ventilation for darkroom chemistry:** Cyanotype chemistry uses ammonium iron(III) oxalate and potassium ferricyanide, which give off low-level fumes during mixing and application, so the fans run whenever chemistry is handled. Fan B (intake) and Fan A (exhaust) work in series, so the fresh-air exchange is the **~200 CFM through-flow** — giving roughly **14 air changes per hour** in the container's ~25 m³ free-air volume — above the **≥10 ACH** recommended for darkroom dilution ventilation ([Kodak / darkroom-safety guidance](https://nontoxic-print.com/safety-of-darkroom-photography/), which also gives an equivalent **170 CFM** per processor). When the evaporative cooler runs it supplies a further **~300 CFM of 100% outside air** (its <!-- BEGIN fact:cooler_cfm_rated -->1,300<!-- END fact:cooler_cfm_rated --> CFM rated output, run on LOW to match the Ø200 duct), lifting the turnover past **30 ACH** during coating and development.
+**Forced ventilation for darkroom chemistry:** Cyanotype chemistry uses ferric ammonium oxalate and potassium ferricyanide, which give off low-level fumes during mixing and application, so the fans run whenever chemistry is handled. Fan B (intake) and Fan A (exhaust) work in series, so the fresh-air exchange is the **~200 CFM through-flow** — giving roughly **14 air changes per hour** in the container's ~25 m³ free-air volume — above the **≥10 ACH** recommended for darkroom dilution ventilation ([Kodak / darkroom-safety guidance](https://nontoxic-print.com/safety-of-darkroom-photography/), which also gives an equivalent **170 CFM** per processor). When the evaporative cooler runs it supplies a further **~300 CFM of 100% outside air** (its <!-- BEGIN fact:cooler_cfm_rated -->1,300<!-- END fact:cooler_cfm_rated --> CFM rated output, run on LOW to match the Ø200 duct), lifting the turnover past **30 ACH** during coating and development.
+
+**Gases from the wash water:** the wash tray and the tote breathers can release hydrogen cyanide and ammonia into the container air. Both are expected at very low levels: Ware judges the hydrogen cyanide from oxalate cyanotype insignificant, and at the Brown buffer pH under 2% of the ammonium is free ammonia. The totes vent as they fill, during development, when the fans are already running. Neither gas has been measured in the container ([Chemistry and Toxicology §3.1, §3.4, §9](chemistry-toxicology-report.md)).
 
 ---
 

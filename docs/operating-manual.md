@@ -113,7 +113,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.3.1 — Weigh the potassium ferricyanide into a second jug.
 - [ ] 0.3.2 — Add room-temperature water.
 - [ ] 0.3.3 — Stir until fully dissolved (yellow-orange).
-- [ ] 0.3.4 — Label it **PART B — KFe**.
+- [ ] 0.3.4 — Label it **PART B — POTASSIUM FERRICYANIDE**.
 
 > **Storage:** Part A and Part B keep 6–8 weeks in sealed dark bottles. Mixed together, the working sensitizer lasts 4–6 hours — mix only what the session needs.
 
@@ -124,7 +124,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] 0.4.1 — Part A bottle, sealed and labeled
 - [ ] 0.4.2 — Part B bottle, sealed and labeled
 - [ ] 0.4.3 — 3 × 2-liter graduated mixing jugs
-- [ ] 0.4.4 — Funnel and stirring rod
+- [ ] 0.4.4 — Funnel, stirring rod and paper filters
 - [ ] 0.4.5 — Digital scale (1 g resolution)
 - [ ] 0.4.6 — 18" foam rollers + 2 roller trays (one set per coat)
 - [ ] 0.4.7 — 4" foam brushes (edges)
@@ -164,7 +164,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] 0.5.8 — Lay fresh 6-mil black **LDPE liner** over the tray, lapping 50mm over the rims.
 
 ### 0.6 Transport Booking (when the container moves)
-- [ ] 0.6.1 — Check the route against the state DOT size and weight limits ([Container Report Part 2](container-report.md)).
+- [ ] 0.6.1 — Check the route against the state DOT size and weight limits ([Container Report §2](container-report.md)).
 - [ ] 0.6.2 — Ask the hauler to put the sealed (rear) end over or near the trailer axle(s) ([Weight Distribution Report §6.3](weight-distribution-report.md)).
 - [ ] 0.6.3 — Give the hauler the loaded haul weight, Blue full ([Transportation Options §1](container-transport-options.md)).
 - [ ] 0.6.4 — Confirm the truck is rated for it.
@@ -179,12 +179,13 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 ### 1.1 Site Selection
 - [ ] 1.1.1 — Ground is level to within 5° (spirit level on the container floor after delivery).
 - [ ] 1.1.2 — Nothing blocks the subject from the pinhole wall within 5m.
-- [ ] 1.1.3 — A shade structure can go over the container (trees, canopy, building shadow) - if conditions predicate it.
-- [ ] 1.1.4 — A solar area with clear southern exposure, ~4m × 3m.
-- [ ] 1.1.5 — Water source within 20m, or tanker access for the tote fill.
-- [ ] 1.1.6 — Emergency vehicle access is not blocked.
-- [ ] 1.1.7 — Check the forecast for lightning before departure.
-- [ ] 1.1.8 — Check it again on site.
+- [ ] 1.1.3 — The main subject stands at least <!-- BEGIN optics:op-min -->9m<!-- END optics:op-min --> from the pinhole wall, so it renders sharp from 5m away ([Subject Composition §8](subject-composition-report.md)).
+- [ ] 1.1.4 — A shade structure can go over the container (trees, canopy, building shadow) - if conditions predicate it.
+- [ ] 1.1.5 — A solar area with clear southern exposure, ~4m × 3m.
+- [ ] 1.1.6 — Water source within 20m, or tanker access for the tote fill.
+- [ ] 1.1.7 — Emergency vehicle access is not blocked.
+- [ ] 1.1.8 — Check the forecast for lightning before departure.
+- [ ] 1.1.9 — Check it again on site.
 
 > **Lightning:** do not occupy the container in a thunderstorm — step out and well away until it passes.
 
@@ -323,16 +324,16 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 
 ### 2.2 Mounting the Muslin
 
-![Muslin clamp layout — top + 2 sides at 150mm centers (58 clamps); the bottom edge is left unclamped](assets/film-plane-muslin-clamp-layout.png)
+![Muslin magnet layout — all four edges at 150mm (82 magnets)](assets/film-plane-muslin-magnet-layout.png)
 
 - [ ] 2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
-- [ ] 2.2.2 — Check the **HDPE filler strip** is seated in the frame's L channel on the three clamped edges.
-- [ ] 2.2.3 — Take out the pre-cut muslin.
-- [ ] 2.2.4 — Clamp the **top edge** first: hook each nylon spring clamp over the frame edge at <!-- BEGIN fact:clamp_spacing_mm -->150<!-- END fact:clamp_spacing_mm -->mm centers (30 clamps).
-- [ ] 2.2.5 — Clamp the **left edge** (14 clamps), pulling the fabric taut outward.
-- [ ] 2.2.6 — Clamp the **right edge** (14 clamps), pulling the fabric taut outward.
-- [ ] 2.2.7 — Tension the unclamped bottom edge downward.
-- [ ] 2.2.8 — Secure it flat against the plane so it cannot flap.
+- [ ] 2.2.2 — Check the **receptive strip** lies flat along all four muslin edge lines, with no lifted ends.
+- [ ] 2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> magnets).
+- [ ] 2.2.4 — Take out the pre-cut muslin.
+- [ ] 2.2.5 — **Top edge** first: lay it along the top strip and set a magnet, by its knob, every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
+- [ ] 2.2.6 — **Left edge** (12 magnets), pulling the fabric taut outward.
+- [ ] 2.2.7 — **Right edge** (12 magnets), pulling the fabric taut outward.
+- [ ] 2.2.8 — **Bottom edge** (29 magnets), tensioning the fabric downward.
 - [ ] 2.2.9 — From 2 meters, check for wrinkles or sags under the safelight.
 
 ### 2.3 Humidity Check — GO/NO-GO
@@ -360,7 +361,9 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 - [ ] 2.4.1 — Put on nitrile gloves, UV-blocking glasses and the apron.
 - [ ] 2.4.2 — Pour equal volumes of Part A and Part B (from the chemistry prep shelf) into the third jug.
 - [ ] 2.4.3 — Stir gently (it turns yellow-green).
-- [ ] 2.4.4 — Pour it into the roller tray.
+- [ ] 2.4.4 — Check the mix for green crystals: potassium ferric oxalate, which Ware filters out of his sensitizer ([Ware, *Cyanomicon* pp219–222](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)).
+- [ ] 2.4.5 — Crystals present: pour the mix through a paper filter in the funnel into the roller tray.
+- [ ] 2.4.6 — No crystals: pour it into the roller tray.
 
 > **Mixed sensitizer:** work quickly; coat straight away.
 
@@ -400,6 +403,19 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 
 *Compound conditions multiply (thin haze + early morning: 1.5 × 2.0 = × 3.0).*
 
+The baseline is for the film flat and racked fully back. With the film plane moved toward the pinhole, also multiply by:
+
+<!-- BEGIN filmpose:focus-exposure -->
+| Film position (pinhole to film) | f-number | Multiply baseline by |
+|---|---|---|
+| Racked fully back: 2,238mm | f/1041 | × 1.00 |
+| 75% of that distance: 1,678mm | f/781 | × 0.56 |
+| 50% of that distance: 1,119mm | f/520 | × 0.25 |
+| 25% of that distance: 559mm | f/260 | × 0.06 |
+<!-- END filmpose:focus-exposure -->
+
+*Moving the film forward also softens the image ([Subject Composition §6.5](subject-composition-report.md)).*
+
 **Test strip (critical work):** coat a 200mm × full-height strip, expose in **5-minute steps** under a card mask, develop, and compare.
 
 ### 3.2 Opening the Shutter
@@ -427,7 +443,7 @@ Baseline: **30–45 minutes** in direct sun, mid-morning to mid-afternoon, summe
 - [ ] 4.1.1 — Enter through the **drum**.
 - [ ] 4.1.2 — Switch ON the **safelight** (circuit D). **Red only.**
 - [ ] 4.1.3 — Put on gloves (the unwashed print carries sensitizer).
-- [ ] 4.1.4 — Open the **clamps** top-down, supporting the fabric as it releases.
+- [ ] 4.1.4 — Lift off the **magnets** by their knobs — bottom edge, then the sides, then the top — supporting the fabric as it releases; drop them in the magnet box.
 - [ ] 4.1.5 — Roll the **spray-bar gantry** to the **near (pinhole-wall) end** and park it.
 - [ ] 4.1.6 — Feed the muslin face-up through the **far muslin-drop slot**.
 - [ ] 4.1.7 — Draw it across the tray to the parked beam until it lies flat on the liner ([Processing Tray & Spray Bar §2.8 and §3.4](processing-tray-and-spray-bar.md)).
@@ -532,7 +548,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] TU.8 — Close **BV-17**.
 - [ ] TU.9 — Shut off at the bowser.
 - [ ] TU.10 — Disconnect and re-cap X1.
-- [ ] TU.11 — Book the hauler (§5.4.2).
+- [ ] TU.11 — Book the hauler (§5.4.11).
 - [ ] TU.12 — Put on nitrile gloves.
 - [ ] TU.13 — Remove the **dust cap** on **X3** (Brown) or **X4** (Waste).
 - [ ] TU.14 — Connect the **hauler's hose**.
@@ -582,8 +598,23 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a tote to a storm drain, soil or waterway.
 
 - [ ] 5.4.1 — Keep the **tote caps and valves** closed between pump-outs.
-- [ ] 5.4.2 — Book a liquid-waste hauler or a wastewater plant that accepts the water, after the one-time check ([Sensitizer Trials T5](sensitizer-trials.md); [Wash-Water Classification](wash-water-classification.md)).
-- [ ] 5.4.3 — Keep the hauler's paperwork with the disposal record.
+
+**First disposal only — one-time wash-water confirmation** ([Wash-Water Classification](wash-water-classification.md); method in [Sensitizer Trials §4.5](sensitizer-trials.md)):
+
+- [ ] 5.4.2 — Order the accredited lab's sample kit for the four T5 analyses.
+- [ ] 5.4.3 — Set up the IBC-4 pump-out (TU.12, TU.13, TU.16, TU.17), with a short hose into a waste container in place of the hauler's hose.
+- [ ] 5.4.4 — Switch ON **S-03** and run off about 1 L into the waste container.
+- [ ] 5.4.5 — Fill a clean polyethylene container from the hose.
+- [ ] 5.4.6 — Switch OFF **S-03**.
+- [ ] 5.4.7 — Close, disconnect and re-cap (TU.20 to TU.22).
+- [ ] 5.4.8 — If IBC-3 will be pumped out, repeat at **X3** with **BV-02** and **S-05**.
+- [ ] 5.4.9 — Fill, label, pack and ship the lab's bottles (Sensitizer Trials §4.5.2, steps 4–6).
+- [ ] 5.4.10 — Wait for the lab report to pass (Sensitizer Trials §4.5.3) before the first pump-out.
+
+**Every disposal:**
+
+- [ ] 5.4.11 — Book a liquid-waste hauler or a wastewater plant that accepts the water.
+- [ ] 5.4.12 — Keep the hauler's paperwork with the disposal record.
 
 ### 5.5 Transport Mode Conversion (Packing Up)
 **Time: ~10 minutes. Single-person operation.**
@@ -592,7 +623,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.2 — Stow all interior items.
 - [ ] 5.5.3 — Return the **film-plane cross-slides** to datum.
 - [ ] 5.5.4 — Lock all four corners at matching depth with their cam clamps.
-- [ ] 5.5.5 — Unclamp the muslin screen and stow it rolled.
+- [ ] 5.5.5 — Remove any mounted muslin and stow it rolled; close the **magnet box** and stow it.
 - [ ] 5.5.6 — Knock down the **demountable brace cage**.
 - [ ] 5.5.7 — Fold up and latch the **chemistry prep shelf**.
 - [ ] 5.5.8 — Park the **drum** in its closed position.
@@ -755,14 +786,14 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Annually | Inspect the plain-6061 frame angle and corner L-brackets for pitting; replace on pitting |
 | Annually | Verify rail mounting bolts for torque at all four rail positions |
 
-### Muslin clamps ([Film Clamp Mechanism Report §5](film-clamp-mechanism-report.md))
+### Muslin magnetic mount ([Film Clamp Mechanism Report §5](film-clamp-mechanism-report.md))
 
 | Interval | Task |
 |----------|------|
-| Before each session | Inspect muslin clamp engagement — all 58 clamps clipped on the three edges |
-| Monthly | Check each nylon clamp still springs firmly closed; swap out any weak or cracked clamp (inexpensive, off-the-shelf) |
-| Every 6 months | Verify the clamps hold the muslin taut under gravity at <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt; re-seat any that have crept |
-| Annually | Inspect the HDPE filler strip for damage; wipe the clamps + filler clean of chemistry residue |
+| After each session | Rinse the magnets and knobs in clean water and dry them (sensitizer residue); wipe the receptive strip |
+| Before each session | Count the magnets (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> + spares) and set aside any whose powder-coated case is chipped through to metal, or whose knob is loose |
+| Monthly | Check the receptive strip is bonded flat on all four edges; re-press or replace any lifted length |
+| Every 6 months | Verify the magnets hold the muslin taut under gravity at <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt |
 
 ### Electrical ([Electrical Report §9](electrical-report.md), [Electrical Safety Report §7](electrical-safety-report.md))
 
@@ -834,7 +865,7 @@ No tools — finger-operated thumb screws ([Pinhole Disc Holder Report §7](pinh
 | Image very faint after full drying | Underexposure | Increase time by 50% |
 | Image too dark / no highlight detail | Overexposure | Reduce time by 30% on next print |
 | Streaks or tide-marks | Uneven coating or drips during development | Improve roller technique; ensure even wash flow |
-| Soft or blurred image | Muslin slack at coating or during exposure | Re-tension: re-seat the nylon clamps and check the bottom-edge securing; check frame is not vibrating in wind |
+| Soft or blurred image | Muslin slack at coating or during exposure | Re-tension: lift and re-seat the magnets along the slack edge; check frame is not vibrating in wind |
 | Blue haze (fogging) in shadows | Light leak or sensitizer exposed to UV before loading | Re-inspect light trap; check sensitizer storage |
 | Uneven color — cool/warm zones | Humidity variation across coating | Ensure even pre-misting if in dry climate |
 

@@ -13,7 +13,7 @@ All prices USD.
 | 1. Container & delivery | $2,300 | $4,300 |
 | 2. Interior conversion (light-seal, paint, ventilation) | $446 | $563 |
 | 3. Pinhole optics plate | $35 | $70 |
-| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $3,933 | $4,391 |
+| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,475 | $4,835 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $7,486 | $8,750 |
 | 6. Electrical — power, circuits, wiring | $3,545 | $3,650 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
@@ -21,11 +21,11 @@ All prices USD.
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,290 | $3,177 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $1,195 | $1,368 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $268 | $280 |
-| 8. Cooling & ventilation | $788 | $938 |
+| 8. Cooling & ventilation | $972 | $1,122 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
-| 10. Printmaking tools & consumables | $349 | $349 |
+| 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$28,937** | **~$37,264** |
+| **TOTAL (base build + 50-print run)** | **~$29,750** | **~$37,979** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -58,12 +58,13 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | GRP grating edge-seal kit | 1 kit | Fibergrate | walkway | $40–$60 |
 | [Interior matte-black paint](https://www.homedepot.com/p/316173659) (PR31301) | 5 gal | Local fab | interior | $125 |
 | [Loctite PL Premium construction adhesive](https://www.homedepot.com/p/319654545) (1390595) | 2 tube | Local fab | tray | $12 |
+| [Magnet-receptive sheet, rubber + iron oxide, adhesive back, 0.03in × 24-3/8in (McMaster 1086N12)](https://www.mcmaster.com/1086N12/) (1086N12) | 2 ft | McMaster-Carr | clamp | $20 |
 | Matte-black interior finish | 1 ea | Local fab | lightlock | $40–$70 |
 | Ply edge sealer + lip fixings | 1 lot | Local fab | shelf | $10 |
 | Primer + paint | 1 lot | Local fab | ibc-frame | $30–$50 |
 | [Silicone bead sealant (black, UV-stable)](https://www.homedepot.com/p/331895623) (RDX1001bl) | 1 ea | Local fab | lightlock | $20 |
 | [Thread seal tape (PTFE)](https://www.homedepot.com/p/202280392) (178523) | 1 5-pack | Local fab | water | $2 |
-| **adhesives-finishes subtotal** | | | | **$424–$556** |
+| **adhesives-finishes subtotal** | | | | **$444–$576** |
 
 ### aluminum
 
@@ -120,15 +121,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 
 | Item | Qty | Supplier | Systems | Est. cost |
 |------|-----|----------|---------|-----------|
-| [150×150×50mm axial fans (12V DC)](https://www.amazon.com/dp/B091BTFBD9) (B091BTFBD9) | 2 ea | Amazon | ventilation | $50 |
 | [200mm 90° duct elbow](https://www.homedepot.com/p/100187427) (MF-90E8) | 1 ea | Local fab | ventilation | $15 |
 | [200mm insulated flex duct](https://www.homedepot.com/p/314398619) (23-183-08-25) | 1 coil | Local fab | ventilation | $63 |
 | [Duct collar + hose clamp](https://www.homedepot.com/p/100211540) (DSCF8) | 1 set | Local fab | ventilation | $16 |
 | [Evaporative cooler](https://www.homedepot.com/p/321429692) (MC18MT) | 1 ea | Local fab | ventilation | $109 |
 | Fan-A grille mounting frame — 5mm aluminum over the corrugated wall | 1 ea | Steel service center | ventilation | $20–$40 |
+| [Orion Fans OD172SAP-12HB 12V DC axial fan, 172×150×51mm](https://www.digikey.com/en/products/detail/orion-fans/OD172SAP-12HB/2621080) (OD172SAP-12HB) | 2 ea | Digi-Key | ventilation | $234 |
 | [Weatherproof duct cap](https://www.homedepot.com/p/100396923) (8DC) | 1 ea | Local fab | ventilation | $12 |
 | Weatherproof louvre grille, 6in (Fan A + Fan B exterior vents) | 2 ea | Local fab | ventilation | $20–$40 |
-| **ducting-ventilation subtotal** | | | | **$305–$345** |
+| **ducting-ventilation subtotal** | | | | **$488–$528** |
 
 ### electrical-distribution
 
@@ -266,7 +267,8 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [1/8" 18-8 SS blind rivets — housing→frame lap (100-pack)](https://www.mcmaster.com/97525A435/) (97525A435) | 1 pack-100 | McMaster-Carr | lightlock | $15 |
 | [1/8" 18-8 SS blind rivets — shell→cap lap (100-pack)](https://www.mcmaster.com/97525A425/) (97525A425) | 1 pack-100 | McMaster-Carr | lightlock | $14 |
 | Misc. conversion hardware (contingency buffer) | 1 lot | Local fab | interior | $80–$130 |
-| [Nylon spring clamp, 3½″ (Pittsburgh 69289)](https://www.harborfreight.com/3-12-in-nylon-spring-clamp-69289.html) (69289) | 58 ea | Harbor Freight | clamp | $115–$173 |
+| [Threaded encased ceramic disc magnet, 42mm OD × 9mm, M6 × 1 stud, powder-coated steel case (McMaster 5819K127)](https://www.mcmaster.com/5819K127/) (5819K127) | 90 ea | McMaster-Carr | clamp | $505 |
+| [Two-arm knob, M6 × 1 female thread (McMaster 65035K26)](https://www.mcmaster.com/65035K26/) (65035K26) | 90 ea | McMaster-Carr | clamp | $162 |
 | [Draw latch — apron pull-out strips (McMaster 1590A13, 10-pack — 8 used)](https://www.mcmaster.com/1590A13/) (1590A13) | 1 10-pack | McMaster-Carr | panel | $10 |
 | Webbing stow strap w/ cam buckle — pull-out strips (×2) | 2 ea | Amazon | panel | $16–$22 |
 | [Lift-and-turn tight-hold cam latch (McMaster 1619A74)](https://www.mcmaster.com/1619A74/) (1619A74) | 2 ea | McMaster-Carr | panel | $61 |
@@ -313,7 +315,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Grating clips | 30 ea | McNichols | walkway | $30–$50 |
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped boss)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | $17 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T62-7767T236/) (7767T62) | 9 ft | McMaster-Carr | walkway | $116 |
-| **fasteners-hardware subtotal** | | | | **$2,641–$2,874** |
+| **fasteners-hardware subtotal** | | | | **$3,193–$3,367** |
 
 ### optics
 
@@ -332,10 +334,9 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [1/8" black HDPE sheet — 48×96 (×3)](https://www.usplastic.com/catalog/item.aspx?itemid=136961&catid=705) (46684) | 3 sheet | US Plastic Corp | lightlock | $370 |
 | [3/16" UV-stab HDPE sheet, black — 48×96 (×3)](https://www.usplastic.com/catalog/item.aspx?itemid=136962&catid=705) (46685) | 3 sheet | US Plastic Corp | lightlock | $555 |
 | Dibond ACM panel 3mm (black), 4×8 sheet | 4 sheet | Central Coast Plastics | film | $380 |
-| HDPE filler strip (L-channel packer) | 1 lot | TAP Plastics | clamp | $30–$70 |
 | [HDPE sheet, laminated to 1-1/4" (slope shims)](https://www.usplastic.com/catalog/item.aspx?itemid=31840) (46039+42591) | 1 lot | US Plastic Corp | tray | $296 |
 | Molded GRP grating (American Grating, cut-to-size) | 1 lot | American Grating | walkway | $830–$1,050 |
-| **plastics-sheet subtotal** | | | | **$3,201–$3,461** |
+| **plastics-sheet subtotal** | | | | **$3,171–$3,391** |
 
 ### plumbing-fittings
 
@@ -511,14 +512,17 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Nitrile gloves, box of 100](https://www.amazon.com/dp/B0CMZ5VXMS) (B0CMZ5VXMS) | 2 box | Amazon | water | $30 |
 | Non-contact voltage tester | 1 ea | Amazon | safety | $25 |
 | Paint roller tray, 18in | 2 ea | Local fab | print-tools | $10 |
+| Paper coffee filters, #4 cone (100-pack) | 1 pack | Amazon | print-tools | $4 |
 | [pH calibration solution set](https://www.amazon.com/dp/B09DCP4HNH) (B09DCP4HNH) | 1 set | Amazon | water | $8 |
 | pH test strips | 1 pack | Amazon | print-tools | $10 |
 | Red LED safelight headlamp | 2 ea | Amazon | print-tools | $30 |
+| [Reflection gray scale, Kodak/Tiffen Q-13](https://www.bhphotovideo.com/c/product/26662-REG/Kodak_1527654_Color_Separation_Guide_and.html) (041771527655) | 1 ea | B&H | print-tools | $58 |
 | Spirit level, 24in | 1 ea | Local fab | print-tools | $15 |
 | Spray bottle, 1 liter | 2 ea | Amazon | print-tools | $15 |
+| [Step tablet, 21-step transmission, calibrated (Stouffer T2115C)](https://www.stouffer.net/Productlist.htm) (T2115C) | 1 ea | Stouffer | print-tools | $24 |
 | Sunscreen SPF 50+, pump bottle | 2 ea | Amazon | safety | $20 |
 | UV-blocking safety glasses | 2 pair | Amazon | print-tools | $20 |
-| **tools-safety subtotal** | | | | **$768** |
+| **tools-safety subtotal** | | | | **$854** |
 
 ### water-equipment
 
@@ -540,10 +544,10 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 88 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,414–$7,740 |
+| McMaster-Carr | 118 | adhesives-finishes, aluminum, bearings-motion, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,068–$4,076 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
-| McMaster-Carr | 115 | adhesives-finishes, aluminum, bearings-motion, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $3,381–$3,389 |
 | Steel service center | 24 | aluminum, ducting-ventilation, steel-structural | $2,325–$3,122 |
-| Amazon | 51 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,504–$2,583 |
+| Amazon | 51 | adhesives-finishes, aluminum, bearings-motion, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,458–$2,537 |
 | US Plastic Corp | 14 | plastics-sheet, plumbing-fittings | $2,503 |
 | Online Metals | 6 | aluminum, stainless-sheet, steel-structural | $1,229–$1,939 |
 | Grainger | 7 | aluminum, bearings-motion, electrical-distribution, fasteners-hardware, seals-gaskets, steel-structural | $1,537 |
@@ -562,9 +566,9 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | igus | 1 | bearings-motion | $261 |
 | americandoorsupply | 1 | electrical-distribution | $244 |
 | Waytek Wire | 10 | electrical-distribution, electrical-power | $239 |
+| Digi-Key | 1 | ducting-ventilation | $234 |
 | Bearings Direct | 2 | bearings-motion | $201 |
 | LED Profiles | 1 | electrical-distribution | $189 |
-| Harbor Freight | 2 | fasteners-hardware | $118–$176 |
 | Snyder Industries | 1 | plumbing-fittings | $171 |
 | Eagle Aluminum | 1 | aluminum | $152 |
 | Super Bright LEDs | 2 | electrical-distribution | $122 |
@@ -572,8 +576,8 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | HitLights | 1 | electrical-distribution | $75–$85 |
 | Uline | 1 | seals-gaskets | $40–$80 |
 | Pac-Nor Anodizing | 1 | adhesives-finishes | $40–$80 |
-| TAP Plastics | 1 | plastics-sheet | $30–$70 |
 | Fibergrate | 1 | adhesives-finishes | $40–$60 |
+| B&H | 1 | tools-safety | $58 |
 | AutomationDirect | 1 | electrical-distribution | $52 |
 | McNichols | 1 | fasteners-hardware | $30–$50 |
 | DripDepot | 3 | fasteners-hardware, plumbing-fittings | $37 |
@@ -582,7 +586,9 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Signature Solar | 1 | electrical-distribution | $30 |
 | SK Grimes | 1 | optics | $10–$30 |
 | CountryMax (Aqueon) | 1 | seals-gaskets | $17–$25 |
+| Stouffer | 1 | tools-safety | $24 |
 | misterworker | 1 | plumbing-fittings | $14 |
+| Harbor Freight | 1 | fasteners-hardware | $3 |
 | shared (Plywood Cut Sheets) | 3 | timber-ply | $0 |
 | (cut from walkway-right-bearer) | 2 | fasteners-hardware | $0 |
 | offcuts | 1 | water-equipment | $0 |

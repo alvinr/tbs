@@ -41,7 +41,7 @@ import re
 from dataclasses import dataclass
 
 import costing # reconciliation guardrail (EXPECTED) + the cost cascade it still owns
-from tbs_constants import CLAMP_N_TOTAL, CLAMP_FILLER_D # muslin clamp count (3 edges) + L-channel filler depth
+from tbs_constants import MAG_N_TOTAL, MAG_TAPE_LEN # muslin magnetic mount
 from tbs_constants import PDH_MOUNT_BOLT_L, PDH_MOUNT_WASHER_T, PDH_PLATE_T, PDH_ADAPT_T, PDH_MOUNT_ENGAGE  # front-plate mount bolt
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -111,9 +111,10 @@ TYPES = [
 #     is an optional humidity upgrade. `filter-machine-screws` stay zinc (dry, behind the housings).
 PARTS: list[Part] = [
     # ═══ ventilation (§5b) — proves the schema; sums to EXPECTED['ventilation'] = 824 ═══
-    Part("axial-fan-150", "150×150×50mm axial fans (12V DC)", "ducting-ventilation",
-         "ventilation", 2, "ea", 25, 25, "Amazon", part_no="B091BTFBD9", url="https://www.amazon.com/dp/B091BTFBD9",
-         spec="12V DC, ~150–200 CFM each — DA15050B12H (B091BTFBD9), 150×150×50mm, 12V 1.80A, dual-ball. ⚠ NOT the GDSTIME/Wathai '15050' Amazon fans (those are 110/120V AC) — this is the 12V DC part. Price est — confirm.",
+    Part("axial-fan-150", "Orion Fans OD172SAP-12HB 12V DC axial fan, 172×150×51mm", "ducting-ventilation",
+         "ventilation", 2, "ea", 116.88, 116.88, "Digi-Key", part_no="OD172SAP-12HB",
+         url="https://www.digikey.com/en/products/detail/orion-fans/OD172SAP-12HB/2621080",
+         spec="Fan A (exhaust) + Fan B (intake). Orion OD172SAP series datasheet (eng-specs/OD172SAP.pdf, rev 9/11/2026): 12V DC (10–13.2V), 23.0W input, 1.90A, 3,200 rpm, 230 CFM max, 0.77in H2O max static pressure, 52 dBA; die-cast aluminum frame 172×150×51mm, venturi Ø144.5, 8× Ø4.3 holes; dual ball bearings, 2× 20 AWG leads (no speed control); −25 to +65°C; 1.8 lb. Digi-Key $116.88 from its search listing (2026-11-30) — confirm at order.",
          dims="150×150×50", modeled_const="FAN_DIAM/FAN_BODY_D", audit_status="✅ FIXED"),
     Part("evap-cooler-mc18m", "Evaporative cooler", "ducting-ventilation",
          "ventilation", 1, "ea", 109, 109, "Home Depot", part_no="MC18MT", url="https://www.homedepot.com/p/321429692",
@@ -430,6 +431,8 @@ PARTS: list[Part] = [
          "print-tools", 3, "ea", 8, 8, "Amazon", supplier_alt="lab supply", spec="Part A, Part B, and the mixing jug for the working sensitizer (manual §0.4.3, §2.1.1); chemical-resistant plastic, never metal.", note="SKU pending — estimate (2026-11-23), source at build"),
     Part("print-funnel-rod", "Funnel + stirring rod set", "tools-safety",
          "print-tools", 1, "set", 8, 8, "Amazon", supplier_alt="lab supply", spec="Decanting Part A/B into dark bottles and stirring (manual §0.4.4).", note="SKU pending — estimate (2026-11-23), source at build"),
+    Part("print-paper-filters", "Paper coffee filters, #4 cone (100-pack)", "tools-safety",
+         "print-tools", 1, "pack", 4, 4, "Amazon", supplier_alt="grocery", spec="Filtering crystals out of the mixed sensitizer into the roller tray, in the funnel (manual §2.4.5).", note="SKU pending — estimate (2026-12-02), source at build"),
     Part("print-scale", "Digital scale, 1 g resolution, ≥2 kg", "tools-safety",
          "print-tools", 1, "ea", 25, 25, "Amazon", supplier_alt="", spec="Weighing the reagents per print (manual §0.4.5).", note="SKU pending — estimate (2026-11-23), source at build"),
     Part("print-thermo-hygrometer", "Digital thermometer-hygrometer", "tools-safety",
@@ -440,6 +443,17 @@ PARTS: list[Part] = [
          "print-tools", 1, "roll", 15, 15, "Amazon", supplier_alt="B&H", spec="Light-leak repair alongside black silicone (manual §0.4.23, §1.8).", note="SKU pending — estimate (2026-11-23), source at build"),
     Part("print-ph-strips", "pH test strips", "tools-safety",
          "print-tools", 1, "pack", 10, 10, "Amazon", supplier_alt="", spec="Quick wash-water check between pH-meter readings.", note="SKU pending — estimate (2026-11-23), source at build"),
+    Part("trial-step-tablet", "Step tablet, 21-step transmission, calibrated (Stouffer T2115C)", "tools-safety",
+         "print-tools", 1, "ea", 24.25, 24.25, "Stouffer", supplier_alt="Freestyle Photo", part_no="T2115C",
+         url="https://www.stouffer.net/Productlist.htm", datasheet="http://www.stouffer.net/TransPage.htm",
+         spec="Sensitizer-trial contact target (sensitizer-trials.md §3, Appendix A): 21 steps, 0.15 density per step to 3.05, 1/2 × 5in; calibrated, so each step's measured density is supplied.",
+         note="Firm $24.25 (Stouffer direct, calibrated T2115C, checked 2026-12-02); clears Stouffer's $20 minimum order on its own."),
+    Part("trial-gray-scale", "Reflection gray scale, Kodak/Tiffen Q-13", "tools-safety",
+         "print-tools", 1, "ea", 58.5, 58.5, "B&H", supplier_alt="Adorama", part_no="041771527655",
+         url="https://www.bhphotovideo.com/c/product/26662-REG/Kodak_1527654_Color_Separation_Guide_and.html",
+         datasheet="https://www.kodak.com/en/motion/page/color-separation-guides-and-gray-scales",
+         spec="Sensitizer-trial density reference for the flatbed-scan reading (sensitizer-trials.md §3.0): 20 steps, 0.10 density per step, 0.0–1.90.",
+         note="Firm $58.50 (B&H, Kodak 1527654 Color Separation Guide and Gray Scale, UPC 041771527655, checked 2026-12-02)"),
     Part("safety-first-aid", "First aid kit, ANSI Class A", "tools-safety",
          "safety", 1, "ea", 35, 35, "Amazon", supplier_alt="safety supply", spec="Remote deployment.", note="SKU pending — estimate (2026-11-23), source at build"),
     Part("safety-extinguisher", "Fire extinguisher, ABC, 5 lb", "tools-safety",
@@ -843,7 +857,7 @@ PARTS: list[Part] = [
          spec="A light-tight slide/cap over the front-board aperture to cover the pinhole (or lens) between exposures and during loading. SKU pending — fab."),
 
     # ═══ film (film-plane-mechanism-report §7) — itemized; structural+frame+saddles, sums to costing
-    # FILM minus the clamp lines (= 3,102). The muslin clamps are the separate 'clamp' system below. ═══
+    # FILM minus the muslin-mount lines. The muslin mount is the separate 'clamp' system below. ═══
     # — Structural & Rails (6061 Al U-channel + acetal skate + 304 cross-slide + Belden U-joint corner mechanism) —
     # Replaced the superseded Option-A leadscrew drive (HGR20/Acme/handwheel/rod-end) 2026-07-19.
     Part("fp-u-channel", '6061-T6 Al U-channel depth rail 3×1½"×0.2" (76×38mm), 8 ft', "aluminum",
@@ -968,15 +982,20 @@ PARTS: list[Part] = [
          "film", 8, "ea", 10.60 / 50, 10.60 / 50, "McMaster-Carr", part_no="92314A711", url="https://www.mcmaster.com/92314A711/", spec="ICP-14: right depth-rail end flange → wall seat hold-down (does NOT cross the wall). Grip = 0.2\" (5.08mm) 795M51 channel base + 10mm seat ≈ 15mm → M8×25 (short → fully threaded). Pitch M8×1.25 coarse (matches the M8 plain nut). 304 SS A2-70 (the film plane wets during development; 304 is adequate, no chloride). MERGED 2026-11-09 onto the cross-slide M8×25 304 SS SKU 92314A711 — retired the duplicate steel SKU 91310A535 (the fixing is wet-zone, so SS, and 8+32=40 fit one 50-pack). Priced per-each off that shared pack (see bolt-m8x25)."),
     Part("nut-m8-plain", "M8×1.25 hex nut, plain SS", "fasteners-hardware",
          "film", 40, "ea", 7.53 / 100, 7.53 / 100, "McMaster-Carr", part_no="90591A161", url="https://www.mcmaster.com/90591A161/", spec="Plain hex nut — M8 right-rail fixing (×8) + J1/J2 cross-slide through-bolts (×32, 2026-09-06). Pitch M8×1.25 coarse — confirmed vs 90591A161 PDF (matches the bolt). $7.53/pack of 100."),
-    # ═══ clamp (film-clamp-mechanism-report §4) — split out of FILM; itemized, sums to the FILM
-    # clamp lines (off-the-shelf nylon clamps + HDPE filler) ═══
-    Part("muslin-clamp", "Nylon spring clamp, 3½″ (Pittsburgh 69289)", "fasteners-hardware",
-         "clamp", CLAMP_N_TOTAL, "ea", 1.99, 2.99, "Harbor Freight", "Amazon", part_no="69289",
-         url="https://www.harborfreight.com/3-12-in-nylon-spring-clamp-69289.html",
-         spec="Inert fiberglass/nylon spring clamp with swivel pads — no corrosion in the cyanotype splash zone (replaces the custom steel-bracket clip). Clips over the filler-filled L-frame edge to grip the muslin; the jaw must clear ~55mm (2\" leg + ACM + muslin), so a ≥3\" clamp. Top + 2 side edges only (bottom = walkway/swing clearance). Confirm the open-jaw ≥2\" at purchase; 2½\" 69290 is the smaller-body fallback."),
-    Part("clamp-filler", "HDPE filler strip (L-channel packer)", "plastics-sheet",
-         "clamp", 1, "lot", 30, 70, "TAP Plastics", "McMaster-Carr",
-         spec=f"Inert HDPE strip, {CLAMP_FILLER_D:g}mm deep (= frame leg − ACM − muslin − angle), filling the aluminum-angle L channel along the 3 clamped edges (~8.6 m) so the nylon clamp bites a solid full-depth sandwich. Cut to suit; chemistry-safe (same family as the tray liner). Firm at fab."),
+    # ═══ clamp (film-clamp-mechanism-report §4) — the muslin MAGNETIC MOUNT; split out of FILM; itemized,
+    # sums to the FILM muslin-mount lines. SKUs owner-sourced (estimate bands until firmed). ═══
+    Part("muslin-magnet", "Threaded encased ceramic disc magnet, 42mm OD × 9mm, M6 × 1 stud, powder-coated steel case (McMaster 5819K127)", "fasteners-hardware",
+         "clamp", MAG_N_TOTAL + 8, "ea", 5.61, 5.61, "McMaster-Carr", part_no="5819K127", url="https://www.mcmaster.com/5819K127/",
+         note="price 2026-12-02 (McMaster 5819K127, $5.61 ea)",
+         spec=f"Holds the muslin to the receptive strip — {MAG_N_TOTAL} on all four edges + 8 spares. Ceramic C8 in a powder-coated steel case (no bare metal in the sensitizer), 21 lbf max pull on bare iron in direct contact, 120 °F max. The M6 stud points toward the pinhole and takes a handling knob (muslin-magnet-knob). Requirement: ≥7 N (1.6 lbf) on the receptive strip THROUGH one layer of muslin (film-clamp-mechanism-report §3.3) — pull-test a sample first; the 32mm 5819K118 (9 lbf, $4.06) only if the test shows margin."),
+    Part("muslin-magnet-knob", "Two-arm knob, M6 × 1 female thread (McMaster 65035K26)", "fasteners-hardware",
+         "clamp", MAG_N_TOTAL + 8, "ea", 1.80, 1.80, "McMaster-Carr", part_no="65035K26", url="https://www.mcmaster.com/65035K26/",
+         note="price 2026-12-02 (McMaster 65035K26, $1.80 ea)",
+         spec="Screws onto each magnet's M6 stud (10mm) — blind M6 × 1 thread 12mm deep, 29mm two-arm span, 19mm long (McMaster drawing). Places and lifts the magnet by feel under the safelight."),
+    Part("muslin-magnet-tape", "Magnet-receptive sheet, rubber + iron oxide, adhesive back, 0.03in × 24-3/8in (McMaster 1086N12)", "adhesives-finishes",
+         "clamp", 2, "ft", 10.05, 10.05, "McMaster-Carr", part_no="1086N12", url="https://www.mcmaster.com/1086N12/",
+         note="price 2026-12-02 (McMaster 1086N12, $10.05/ft)",
+         spec=f"Cut with scissors into 2in strips across the 24-3/8in width (one foot of sheet = 12 strips × 619mm); ~21 strips laid end to end cover the {MAG_TAPE_LEN/1000:.1f} m of muslin edge on the ACM. Smooth black rubber face (nonmetallic) — no steel in the sensitizer. Indoor-rated, 0–160 °F. 2 ft = 24 strips."),
 
     # ═══ lightlock (hinged-panel §8.2) — housing + drum + metal caps + lap joints + seals + handle;
     # sums to costing.LIGHTLOCK. Metal-cap / lap-joint / edge-channel / drum-brush redesign 2026-08 —
@@ -1648,9 +1667,9 @@ def reconcile_key(sys: str) -> str:
 # costing's monolithic WATER list spans four reports; the registry splits it into four systems, each
 # reconciled to its slice of WATER (the §8 group = WATER minus frame/tray/spray).
 _WATER_SPLIT = {"ibc-frame": "IBC stacking frame", "tray": "Processing tray", "spray": "Spray bar"}
-# costing.FILM bundles the muslin clamps (which physically live in film-clamp-mechanism-report); the
+# costing.FILM bundles the muslin mount (which physically lives in film-clamp-mechanism-report); the
 # registry splits them into a 'clamp' system, leaving 'film' = FILM minus these two lines.
-_CLAMP_LINES = ("Muslin clamp",) # matches both "Muslin clamps …" (clamps) + "Muslin clamp filler …" (HDPE)
+_CLAMP_LINES = ("Muslin magnets", "Muslin magnet knobs", "Muslin magnet receptive tape")  # the FILM lines that make up the "clamp" (muslin mount) system
 
 
 def _split_sum(lst, prefixes, keep: bool):

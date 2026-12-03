@@ -223,7 +223,7 @@ Two **solid 2×1 bar arms** cantilever inward off the **IBC corridor uprights**
 and pick the rectangle up at mid-span. Each arm is **half-lapped (cross-halved)** where
 the long beams cross it, so the beams seat down into the arm and the two members share
 a flush top face. The arms carry the central span that the 1in-deep beams could not
-carry stiffly on the corner supports alone — see the [cantilever study](right-walkway-cantilever-study.md).
+carry stiffly on the corner supports alone (load check: §9).
 
 ### 4.3 Corner Supports
 
@@ -246,6 +246,9 @@ The cantilever rectangle achieves three goals:
 2. **Zero tray contact** — the rectangle floats above the processing tray.
 3. **Consolidated film-rail anchor** — the combined corner plate does double duty,
    removing a separate BR saddle.
+4. **No ceiling rods** — a deck hung from the roof would put its rods inside the film plane's sweep
+   at full tilt and swing, and in the optical band where they would cast shadows. The cantilever keeps
+   the full film width and the same swing range on both sides.
 
 The pipe-routing space under this walkway — past the IBC frame feet, the tray rims,
 and the cantilever arms — is detailed in the [Walkway Routing Sections](walkway-routing-sections.md).
@@ -468,7 +471,7 @@ by two arms off the IBC corridor uprights and at its corners by wall cleats (lef
 (right). Its long/end beams and the arm half-lap notch are validated in `ibc_frame_load.py` (`outer_beam_frame_check`, SF 7.1;
 `arm_notch_check`, SF 2.03) and cross-referenced above; the **arm→upright connection (joint CJ) is IBC-frame-owned**
 and drawn on IBC-frame Sheet 5, so it is cross-referenced, not re-validated here (see the
-[cantilever study](right-walkway-cantilever-study.md)).
+[IBC Stacking Report §3.4](ibc-stacking-report.md)).
 
 ---
 
@@ -628,8 +631,8 @@ The walkway is a bolted steel structure with GRP grating, so its upkeep is faste
    dimensions, rim height, spray bar slit requirements.
 8. [Hinged Panel Report](hinged-panel-report.md) — Panel swing sweep, transport
    swing, floor gap.
-9. [Light Trap Selection Report](light-trap-selection.md) — Panel and drum
-   dimensions at cargo door end.
+9. [Hinged Panel Report §3](hinged-panel-report.md) — light-lock drum
+   dimensions at the cargo-door end.
 10. [IBC Stacking Report](ibc-stacking-report.md) — IBC stack dimensions and
    floor zone clearance requirements.
 11. [Walkway Routing Sections](walkway-routing-sections.md) — Under-walkway

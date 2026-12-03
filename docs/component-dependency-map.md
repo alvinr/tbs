@@ -38,7 +38,7 @@ control it. Scripts should import from `tbs_constants` rather than hardcoding th
 *Components: corrugated steel long walls, short end walls (cargo door end / far end), roof,
 bamboo floor, corner castings, corner posts, structural corrugation ribs.*
 
-*Reports: [Container Basics](container-report.md) Part 4/6/8 (Orientation-B geometry, interior conversion + light-sealing + pinhole-wall prep, structural modification).*
+*Reports: [Container Basics](container-report.md) §4/§7/§8 (Orientation-B geometry, light-sealing + interior paint, structural modification).*
 
 *Diagrams: floor plan (FP), line of sight (LOS), assembly overview (AO), assembly fabrication (AF), film plane mechanism (FPM), electrical wiring (ES), water system (WS), hinged panel (HP), lighttrap (LT), plate drawing (PD), schematic (SC), walkway (WK).*
 
@@ -49,14 +49,14 @@ bamboo floor, corner castings, corner posts, structural corrugation ribs.*
 | Pinhole X position (long axis) | <!-- BEGIN cdm:PH_X -->2,454<!-- END cdm:PH_X -->mm | `PH_X` |
 | Pinhole center height | <!-- BEGIN cdm:PH_H -->1,194<!-- END cdm:PH_H -->mm | `PH_H` |
 | Pinhole diameter | Ø<!-- BEGIN cdm:PH_D -->2.15<!-- END cdm:PH_D -->mm | `PH_D` |
-| f-number | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> | `PH_FNO` |
-| Focal length | <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm | `PH_F` (= `C_WID`) |
+| f-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> | `PH_FNO` |
+| Focal length | <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm | `PH_F` (= `C_WID`) |
 
 *Component: the pinhole is carried by the [pinhole disc holder](pinhole-disc-holder-report.md) front board
 (§1.4 — Ø80 carrier, pinhole board or Copal lens board), which supersedes the retired standard Ø600
 interchangeable pinhole/lens plate.*
 
-*Reports: [Pinhole Report](pinhole-report.md) §3/§4/§5/§7 (wall frame, pinhole plate, lens plate, light sealing); [Optics Report](pinhole-optics-report.md) Part 3/11 (optimal-diameter formulas, as-built f-number).*
+*Reports: [Pinhole Report](pinhole-report.md) §3/§4/§5/§7 (wall frame, pinhole plate, lens plate, light sealing); [Optics Report](pinhole-optics-report.md) §5/§2 (optimal-diameter formulas, as-built f-number).*
 
 *Diagrams: floor plan (FP), line of sight (LOS), assembly overview (AO), assembly fabrication (AF), film plane mechanism (FPM), pinhole disc holder (PDH), plate drawing (PD), schematic (SC).*
 
@@ -87,11 +87,11 @@ aluminum** angle frame (expendable) + corner L-brackets, 4× **3×1.5 6061 Al U-
 on Ø10 304 axle pins), **8× 304 flat-bar cross-slides (Z tilt + X swing) on UHMW self-lube pads +
 adjustable gibs** (the 2-axis corner stage that absorbs the rigid-rotation arc travel), 4× **Belden
 SSNBUJ750x3/8KB U-joints** (stainless, factory-booted (integral)), 12× cam-lever rail clamps, **single rigid ACM
-backing panel**, 58× nylon spring clamps
-at <!-- BEGIN fact:clamp_spacing_mm -->150<!-- END fact:clamp_spacing_mm -->mm centers (muslin attachment). The plane stays a fixed-size flat rectangle — it does not
+backing panel**, <!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> threaded encased magnets
+at <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm on a receptive strip (muslin mount, all four edges). The plane stays a fixed-size flat rectangle — it does not
 stretch or twist; single-axis tilt/swing envelope (tilt ±40° / swing ±28°).*
 
-*Reports: [Film Plane Mechanism](film-plane-mechanism-report.md) §4/§5/§7 (mechanism design, tilt/swing configurations, parts list); [Muslin Clamp System](film-clamp-mechanism-report.md) §2/§3 (spring-clip layout + jaw mechanism).*
+*Reports: [Film Plane Mechanism](film-plane-mechanism-report.md) §4/§5/§7 (mechanism design, tilt/swing configurations, parts list); [Muslin Magnetic Mount](film-clamp-mechanism-report.md) §2/§3 (magnet layout, receptive strip, holding force).*
 
 *Diagrams: floor plan (FP), line of sight (LOS), assembly overview (AO), assembly fabrication (AF), film plane mechanism (FPM), film plane distortion (FPD).*
 
@@ -129,7 +129,7 @@ by geometry; 8mm Al top/bottom caps, 75mm stub shafts (×2), 2× SKF 6215-2RS1 s
 running-gap strip brushes (74405T126) in center-channel holders (8813T426) + top/bottom foam end seals on the housing bore, off-the-shelf 12″ round
 pull handle (McMaster 1871A65), housing-to-panel neoprene compression strip. Replaces the failed Ø750 4-fin drum.*
 
-*Reports: [Light Trap Selection](light-trap-selection.md) §4/§5 (housed revolving-door specification, light-path verification); [Hinged Light-Trap Panel](hinged-panel-report.md) §3 (as-integrated light lock: spec, bearings, drum seals).*
+*Reports: [Hinged Light-Trap Panel](hinged-panel-report.md) §3 (light lock: specification, bearings, seals, light path, fabrication blueprints); [Light Trap Selection](light-trap-selection.md) (requirements and the commercial comparison).*
 
 *Diagrams: floor plan (FP), line of sight (LOS), assembly overview (AO), assembly fabrication (AF), hinged panel (HP), lighttrap (LT).*
 
@@ -157,7 +157,7 @@ B2 punch-out bay.*
 | Parameter | Value | Constant |
 |-----------|-------|----------|
 | Fan diameter (both fans) | <!-- BEGIN cdm:FAN_DIAM -->150<!-- END cdm:FAN_DIAM -->mm | `FAN_DIAM` |
-| Panel fan body depth | <!-- BEGIN cdm:FAN_BODY_D -->50<!-- END cdm:FAN_BODY_D -->mm | `FAN_BODY_D` |
+| Panel fan body depth | <!-- BEGIN cdm:FAN_BODY_D -->51<!-- END cdm:FAN_BODY_D -->mm | `FAN_BODY_D` |
 | Fan A center height AFF (below X1, in corridor) | <!-- BEGIN cdm:FAN_A_H -->2,000<!-- END cdm:FAN_A_H -->mm | `FAN_A_H` |
 | Fan B center height AFF (low) | <!-- BEGIN cdm:FAN_B_H -->700<!-- END cdm:FAN_B_H -->mm | `FAN_B_H` |
 | Fan A Yd position (below the X1 fill port, plumbing corridor) | <!-- BEGIN cdm:FAN_A_YD -->1,181<!-- END cdm:FAN_A_YD -->mm | `FAN_A_YD` |
@@ -403,7 +403,7 @@ Left: removable lift-out, 25mm grating resting on butt joints (no brackets —
 panel conflict, must remove before the panel swings to transport). No floor contact on
 any section. 4 removable sections.*
 
-*Reports: [Walkway](walkway-report.md) §3/§4/§5/§8 (near/far wall-cantilevered, right cantilever rectangle, left removable lift-out, grating spec); [Right Walkway Cantilever](right-walkway-cantilever-study.md) §3/§7 (hybrid-anchor design, rev12).*
+*Reports: [Walkway](walkway-report.md) §3/§4/§5/§8 (near/far wall-cantilevered, right cantilever rectangle, left removable lift-out, grating spec).*
 
 *Diagrams: walkway sheet 1 cross-section (WK), walkway sheet 2 plan view (WK), container floor plan (FP), hinged panel (HP).*
 
@@ -420,14 +420,14 @@ Every generator script, its output PNGs, and the subsystems it renders.
 | **AO** | `generate_assembly_overview.py` | `diagrams/assembly-overview.png`<br>`diagrams/assembly-overview-fp.png`<br>`diagrams/assembly-overview-plan.png` | 1, 2, 3, 5, 6, 7, 8, 9, 10, 11, 12, 13 |
 | **AF** | `generate_assembly_fabrication.py` | `diagrams/assembly-fab-sheet1.png`<br>`diagrams/assembly-fab-sheet2.png` | 1, 2, 3, 5, 6, 8, 9, 10, 11, 12, 13 |
 | **FPM** | `generate_film_plane_mechanism.py` | `diagrams/film-plane-sheet1.png`<br>`diagrams/film-plane-sheet2.png`<br>`diagrams/film-plane-sheet3.png`<br>`diagrams/film-plane-sheet4.png` | 1, 2, 3 |
-| **FPD** | `generate_film_plane_distortion.py` | `diagrams/film-plane-distortion-c0.png` – `c5.png`<br>`diagrams/film-plane-distortion-summary.png` | 3 (optical simulation) |
+| **FPD** | `generate_film_plane_distortion.py` | `diagrams/film-plane-distortion-r0.png` – `r5.png`<br>`diagrams/film-plane-distortion-summary.png` | 3 (optical simulation) |
 | **ES** | `generate_electrical_diagram.py` | `diagrams/electrical-sheet1.png`<br>`diagrams/electrical-sheet2.png` | 1, 7, 8, 9, 10 |
 | **WS** | `generate_water_system.py` | `diagrams/water-system-sheet1.png`<br>`diagrams/water-system-sheet2.png`<br>`diagrams/water-system-sheet3.png`<br>`diagrams/water-system-sheet4.png` | 1, 10, 11, 12, 13, 16 |
 | **HP** | `generate_hingepanel_diagram.py` | `diagrams/hingepanel-sheet1.png`<br>`diagrams/hingepanel-sheet2.png`<br>`diagrams/hingepanel-sheet3.png`<br>`diagrams/hingepanel-sheet4.png` | 1, 5, 6, 17 |
 | **LT** | `generate_ventilation_diagram.py` | `diagrams/ventilation-sheet1.png`<br>`diagrams/ventilation-sheet2.png` | 1, 5, 6, 7, 8 |
 | **PDH** | `generate_pinhole_disc_holder.py` | `diagrams/pinhole-disc-holder-sheet1.png`<br>`diagrams/pinhole-disc-holder-sheet2.png` | 2, 4 |
 | **WK** | `generate_walkway_diagram.py` | `diagrams/walkway-sheet1.png`<br>`diagrams/walkway-sheet2.png`<br>`diagrams/walkway-sheet3.png`<br>`diagrams/walkway-sheet4.png`<br>`diagrams/walkway-sheet5.png`<br>`diagrams/walkway-sheet6.png` | 1, 16, 17 |
-| **SC** | `generate_portrait_viz.py` | `diagrams/portrait-camera-schematic.png`<br>`diagrams/portrait-optimal-3m.png`<br>`diagrams/portrait-scale-comparison.png` | 1, 2 (optical visualization) |
+| **SC** | `generate_portrait_viz.py` | `diagrams/portrait-camera-schematic.png`<br>`diagrams/portrait-scale-comparison.png` | 1, 2 (optical visualization) |
 
 > **FPM / FPD — rigid-plane slide-and-clamp corners:** the film-plane mechanism sheets and optical-distortion renders show the **fixed-size rigid plane on slide-and-clamp corners** — **axis tilt/swing** about the plane center (foreshortening, not growth), tilt ±40° / swing ±28°, single rigid ACM backing, a 304 flat-bar Z/X cross-slide at each corner, and a single-axis envelope (FPD C0–C5). `generate_film_plane_mechanism.py` uses `rigid_corners3d`/`tilt_edge`/`swing_edge` (asin, not atan) and reads `MAX_TILT_DEG`/`MAX_SWING_DEG` from `tbs_constants.py`. Consistent with `film-plane-mechanism-report.md`, `master-shopping-list.md`, `project-cost-breakdown.md`, and `models/film-plane-mechanism.skp`.
 

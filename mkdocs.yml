@@ -1,6 +1,6 @@
 site_name: "The Big Shoebox — Research & Build"
 docs_dir: published
-site_description: "A rigorous, source-backed design and build guide for a 20 ft × 7 ft pinhole camera."
+site_description: "A rigorous, source-backed design and build guide for a pinhole camera built in a 20 ft × 8 ft shipping container."
 site_url: "https://thebigshoebox.org"
 
 theme:
@@ -74,7 +74,7 @@ nav:
     - Film Plane & Pinhole:
       - "Pinhole Report": pinhole-report.md
       - "Film Plane Mechanism": film-plane-mechanism-report.md
-      - "Film Clamp Mechanism": film-clamp-mechanism-report.md
+      - "Muslin Magnetic Mount": film-clamp-mechanism-report.md
       - "Pinhole Disc Holder": pinhole-disc-holder-report.md
     - Misc:
       - "Walkway": walkway-report.md
@@ -90,12 +90,13 @@ nav:
   - "Transportation":
     - "Options": container-transport-options.md
     - "Weight Distribution": weight-distribution-report.md
-  - "Operating Manual": operating-manual.md
+  - "Operating Manual":
+    - "Operating Manual": operating-manual.md
+    - "Subject Composition": subject-composition-report.md
   - Research:
-    - "Daily Energy Use": daily-energy-report.md
+    - "Daily Consumption": daily-consumption-report.md
     - "Container Basics": container-report.md
     - "Optics Report": pinhole-optics-report.md
-    - "Container Optics": pinhole-option-b-optics.md
     - "Lens vs Pinhole": lens-vs-pinhole-exposure.md
     - "Lens Options": lens-options.md
     - "Photosensitive Materials": photosensitive-plane-options.md
@@ -103,16 +104,13 @@ nav:
     - "Wash-Water Classification": wash-water-classification.md
     - "Chemistry & Toxicology": chemistry-toxicology-report.md
     - "Alternative Process": alternative-process.md
-    - "Portrait Photography": portrait-photography.md
-    - "Distortion Renders": distortion-renders.md
-    - "Film Plane Distortion Analysis": film-plane-mechanism-analysis.md
+    - "Film Plane Distortion": distortion-renders.md
     - "Light Trap Selection": light-trap-selection.md
     - "Cost Analysis": cost-analysis-report.md
     - "Tray Material Research (decision record)": tray-research.md
-    - "Right Walkway Cantilever (decision record)": right-walkway-cantilever-study.md
     - "Process Comparison (alt processes)": process-comparison.md
   - "Educational Program":
-    - "TBS-002 Design": mini-tbs/mini-tbs-poc.md
+    - "TBS-002 Design": mini-tbs/mini-tbs.md
     - "TBS-002 Shopping List": mini-tbs/mini-tbs-shopping-list.md
     - "Printable Instructions": assets/tbs-002-brochure.pdf
   - Appendix:

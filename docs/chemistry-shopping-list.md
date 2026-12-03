@@ -58,6 +58,10 @@ The run needs ~<!-- BEGIN costing:csl-muslin-sqft -->5,232<!-- END costing:csl-m
 (~$100/roll). [Fabric Wholesale Direct](https://fabricwholesaledirect.com/products/cotton-muslin-fabric-60-inches)
 sells the same width by the yard at ~$0.80–$1.20/yd as a fallback.
 
+Each print's muslin is cut to the tray area, <!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm, which is
+taller than the 60in roll is wide, so two widths are joined with one horizontal seam per print.
+120in theatrical or backdrop muslin gives a single seamless panel instead.
+
 The fabric is pre-washed twice in hot water without detergent and dried fully before coating, to
 remove the sizing (starch filler) that repels sensitizer.
 

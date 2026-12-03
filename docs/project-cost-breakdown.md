@@ -16,10 +16,10 @@
 | **1. Container purchase & delivery** | $2,300 | $3,300 | $4,300 |
 | **2. Interior conversion** | $446 | $505 | $563 |
 | **3. Optics — pinhole wall interface** | $35 | $52 | $70 |
-| **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $3,933 | $4,159 | $4,391 |
+| **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $4,475 | $4,652 | $4,835 |
 | **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $7,486 | $8,116 | $8,750 |
 | **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $3,545 | $3,597 | $3,650 |
-| **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $788 | $848 | $938 |
+| **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $972 | $1,032 | $1,122 |
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $3,384 | $3,803 | $4,220 |
 | **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $2,290 | $2,722 | $3,177 |
 | **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles)** | $1,556 | $1,796 | $2,036 |
@@ -28,7 +28,7 @@
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,200 | $1,660 | $3,010 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$28,736** | **$33,165** | **$46,073** |
+| **TOTAL (excl. own transport, lens)** | **$29,462** | **$33,842** | **$46,701** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -46,7 +46,7 @@
 
 ## 2. Container Purchase & Delivery
 
-**Source document:** `container-report.md`
+**Source document:** [Container](container-report.md)
 
 The 20 ft standard container is the camera body. Minimum acceptable grade is Wind & Watertight (WWT); Cargo Worthy (CW) is recommended.
 
@@ -72,7 +72,7 @@ The 20 ft standard container is the camera body. Minimum acceptable grade is Win
 
 ## 3. Interior Conversion
 
-**Source document:** `container-report.md`
+**Source document:** [Container](container-report.md)
 
 Converting the container interior from cargo hold to pinhole camera. Includes light-sealing, interior painting, and door upgrades. The itemized interior parts, with suppliers and prices, are in the [Master Shopping List](master-shopping-list.md?system=interior). The section roll-up:
 
@@ -92,7 +92,7 @@ Converting the container interior from cargo hold to pinhole camera. Includes li
 
 ## 4. Optics — Pinhole Wall Interface
 
-**Source document:** `pinhole-report.md`, `pinhole-disc-holder-report.md`
+**Source document:** [Pinhole Report](pinhole-report.md), [Pinhole Disc Holder](pinhole-disc-holder-report.md)
 
 The pinhole/lens **mount** is the [pinhole disc holder](pinhole-disc-holder-report.md) in the front-board system. Its Ø80 carrier takes either the pinhole or a lens, and it carries the pinhole element, retaining ring and mount bolts. This section is the **wall interface** the front board bolts to.
 
@@ -108,7 +108,7 @@ The pinhole/lens **mount** is the [pinhole disc holder](pinhole-disc-holder-repo
 
 ### 4.2 Optional large-format lens
 
-**Source document:** `lens-options.md`
+**Source document:** [Lens Options](lens-options.md)
 
 The disc holder takes a Copal/Compur **lens board** (0/1/3) in place of a pinhole board — for portrait or shorter-exposure work. Focus is set at the film plane (depth rail).
 
@@ -120,7 +120,7 @@ Used process lenses that cover the plane run ~<!-- BEGIN costing:pcb-lens-range 
 
 ## 5. Film Plane Mechanism (4-Corner Independent)
 
-**Source document:** `film-plane-mechanism-report.md`
+**Source document:** [Film Plane Mechanism](film-plane-mechanism-report.md)
 
 A view-camera-style movable film plane: a **fixed-size rigid** plane with four independently set corners (TL, TR, BL, BR). Each corner rides an acetal skate in a U-channel depth rail, coupled to a 2-axis cross-slide through one universal joint. That gives tilt (±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->°), swing (±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°) and limited compound movements.
 
@@ -136,20 +136,23 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 | Item | Low | Mid | High |
 |------|-----|-----|------|
 | 6061 Al U-channel depth rails 3×1½" (×4 wall-to-wall) | $327 | $328 | $327 |
-| Belden SSNBUJ750x3/8KB needle-bearing U-joints (×4) + keys | $1,010 | $1,010 | $1,010 |
-| McMaster 4040N12 304 shaft supports (×4) + 3/8" 304 stub rod (89535K87, 3ft) | $284 | $284 | $284 |
-| Acetal skates (×4) — Ø32/Ø20 acetal rollers + 304 axle pins + fab carriage plates | $214 | $262 | $314 |
+| Belden SSNBUJ750x3/8KB needle-bearing U-joints (×4) + 3/32" sq keys | $1,010 | $1,010 | $1,010 |
+| McMaster 4040N12 304 shaft supports (×4) + 3/8" PRE-KEYED 304 stub rod (Grainger 822UN5, 36") | $284 | $284 | $284 |
+| Acetal skates (×4) — Ø32/Ø20 acetal rollers + 304 axle pins + fab carriage plates + axle-saddle hardware | $214 | $262 | $314 |
 | 304 flat-bar Z/X cross-slides (×4) + UHMW pads + gibs | $316 | $415 | $516 |
 | McMaster 5128A63 hold-down toggle clamps (×12, rail brake) | $155 | $155 | $155 |
-| Corner plates, ¼" 304 SS 6×8 (×4) | $101 | $130 | $161 |
-| Aluminum angle 2×2×1/8 (6061-T6 plain, expendable) 16 ft (×3) — weld-free frame | $45 | $45 | $45 |
-| Dibond ACM 3mm 4×8 black sheets (×4, Option A strips) — single rigid plane | $528 | $528 | $528 |
-| Light-seal set — EPDM tape (×2) + Impact duvetyne (57" 9oz, B&H $69) + 4-mil poly + Gorilla tape (×6) | $380 | $380 | $380 |
-| Muslin clamps — nylon spring clamp ×58 (Pittsburgh 69289) | $1 | $1 | $1 |
-| Muslin clamp filler — HDPE L-channel strip | $115 | $144 | $173 |
-| Wall-seat saddles ×6 — 8mm steel plate, cut + welded (ICP-11) | $30 | $50 | $70 |
-| Saddle fasteners — M12×70 through-bolts (×28) + M8 thumbscrews (×12) + M8×25 hex bolts (×8) | $228 | $228 | $228 |
-| **Section total — film plane mechanism (U-channel + U-joint, incl. saddles)** | **$3,933** | **$4,159** | **$4,391** |
+| Corner gusset, laser-cut ¼" 304 L-plate (×4) | $101 | $130 | $161 |
+| Corner mechanism fasteners — M4 cam-clamp (×24) + M8 J1/J2 cross-slide (×32) + ACM→frame TEK (×30) | $45 | $45 | $45 |
+| Aluminum angle 2×2×1/8 (6061-T6 plain, expendable) 16 ft (×3) — weld-free frame | $528 | $528 | $528 |
+| Dibond ACM 3mm 4×8 black sheets (×4, Option A strips) — single rigid plane | $380 | $380 | $380 |
+| Rounding — cent fractions of the registry film-plane items | $1 | $1 | $1 |
+| Muslin magnets — N52 disc 1in × 1/8in ×90 (McMaster 5862K107, 82 + 8 spare) | $505 | $505 | $505 |
+| Muslin magnet receptive tape — rubber + iron-oxide sheet, 2 ft cut to 1in strips (McMaster 1086N12) | $162 | $162 | $162 |
+| Wall-seat saddles ×4 — 8mm + 10mm A36 plate, cut (weld by owner) (ICP-11) | $20 | $20 | $20 |
+| Saddle + far-left-bracket fasteners — M12×70 (×20) + M12×75 (×8) through-bolts + M8 thumbscrews (×6) + M8×25 hex bolts (×8) | $228 | $228 | $228 |
+| Film wall-bolt crush sleeves, 1in OD × 0.188in DOM tube (4 ft → 24 sleeves) | $143 | $143 | $143 |
+| M12×75 far-left flange bolts (×8) — premium over the M12×70 rate | $52 | $52 | $52 |
+| **Section total — film plane mechanism (U-channel + U-joint, incl. saddles)** | **$4,475** | **$4,652** | **$4,835** |
 <!-- END costing:film -->
 
 
@@ -157,7 +160,7 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 
 ## 6. Processing Water System
 
-**Source document:** `water-system-report.md`
+**Source document:** [Processing System](water-system-report.md)
 
 Self-contained three-circuit water system for remote/off-grid cyanotype processing. Provides ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full-size prints (~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft each) between water resupply runs, with Brown wash-1 recycling (~<!-- BEGIN fact:prints_no_recycle -->10<!-- END fact:prints_no_recycle --> on fresh Blue alone).
 
@@ -191,9 +194,9 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 
 ## 7. Housed Revolving-Door Light Lock — Custom Fabrication
 
-**Source document:** `light-trap-selection.md`
+**Source document:** [Hinged Panel Report §3](hinged-panel-report.md)
 
-Personnel enter through a **Ø800 fixed housing + single-opening C-shell drum** in the hinged cargo-door panel. It is light-tight by geometry: the housing's two 80° openings sit 180° apart, so the drum opening can never bridge both. The drum turns on two SKF 6215 bearings; housing and drum are HDPE skins (5mm UV-HDPE housing, 1/8" drum). It is custom-built because commercial darkroom doors (~$2,500–$4,500) are not weatherproof, transport-rated, or adaptable to a removable panel.
+Personnel enter through a **Ø800 fixed housing + single-opening C-shell drum** in the hinged cargo-door panel. It is light-tight by geometry: the housing's two 80° openings sit 180° apart, so the drum opening can never bridge both. The drum turns on two SKF 6215 bearings; housing and drum are HDPE skins (5mm UV-HDPE housing, 1/8" drum). It is custom-built because commercial revolving darkroom doors fit a fixed interior wall and are not built for weather, transport or a swinging panel ([Light Trap Selection](light-trap-selection.md)).
 
 <!-- BEGIN costing:lightlock -->
 | Item | Low | Mid | High | Notes |
@@ -232,7 +235,7 @@ Personnel enter through a **Ø800 fixed housing + single-opening C-shell drum** 
 
 ## 8. Perimeter Walkway
 
-**Source documents:** `engineering-diagrams.md` §14, `generate_walkway_diagram.py`
+**Source documents:** [Engineering Diagrams §14](engineering-diagrams.md), `generate_walkway_diagram.py`
 
 Four removable grated walkway sections surround the processing tray. The near walkway widens to <!-- BEGIN fact:walkway_near_wide_w_mm -->500<!-- END fact:walkway_near_wide_w_mm -->mm at the EP/battery/slit zone. The 140mm deck clears the tray and spray bar, and no section touches the tray, so its whole interior stays clear for loading the muslin.
 
@@ -267,7 +270,7 @@ Left walkway: removable lift-out grate on 5 floor-leg cantilever brackets bolted
 
 ## 9. Panel Swing Pivot
 
-**Source documents:** `hinged-panel-report.md` §4–5
+**Source documents:** [Hinged Light-Trap Panel §4–5](hinged-panel-report.md)
 
 The panel + drum SWING ~56° about a vertical Ø89×8mm CHS pivot post, carrying the punch-out bay inboard of the door plane so the cargo doors close. See the rotation-hardware detail in [Master Shopping List](master-shopping-list.md?system=swing).
 
@@ -290,23 +293,23 @@ The panel + drum SWING ~56° about a vertical Ø89×8mm CHS pivot post, carrying
 
 ## 10. Printmaking — 50 Prints (Cyanotype)
 
-**Source document:** `chemistry-shopping-list.md`
+**Source document:** [Chem Shopping List](chemistry-shopping-list.md)
 
 Cyanotype is the chosen process: no silver, no DEA registration, no hazmat shipping, processing in plain water. Cost is lowest of all processes evaluated at this scale.
 
 ### 10.1 Chemistry and substrate (50 prints)
 
 > **⚠ Chemistry is a RANGE — pending [Sensitizer Trials](sensitizer-trials.md).** The
-> **Mike Ware New Cyanotype** formula: ammonium iron(III) oxalate (**AmFe**),
-> **3:1 AmFe:ferricyanide ratio**, and **two wet-on-wet coats** over the <!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m² active plane.
-> Per-print AmFe is **<!-- BEGIN costing:pcb-amfe-g-range -->222–668<!-- END costing:pcb-amfe-g-range --> g** by concentration tier (Lean ⅓-Ware / Standard ½-Ware / Rich full-Ware —
-> operating-manual §0.2), so the chemistry cost spans a wide band until a tier is trialled. **Standard
+> **Mike Ware New Cyanotype** formula: ferric ammonium oxalate and potassium ferricyanide,
+> **3:1 ratio by mass**, and **two wet-on-wet coats** over the <!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m² active plane.
+> Per-print ferric ammonium oxalate is **<!-- BEGIN costing:pcb-amfe-g-range -->222–668<!-- END costing:pcb-amfe-g-range --> g** by concentration tier (Lean ⅓-Ware / Standard ½-Ware / Rich full-Ware —
+> operating-manual §0.2), so the chemistry cost spans a wide band until a tier is trialed. **Standard
 > (½-Ware) is the working default.**
 
 <!-- BEGIN costing:chemistry-7-1 -->
 | Item (50 prints) | Lean (⅓-Ware) | **Standard (½-Ware) — default** | Rich (full-Ware) | Source |
 |---|---|---|---|---|
-| Ferric ammonium oxalate (AmFe) | 11.1 kg / ~$710 | **16.7 kg / ~$1,070** | 33.4 kg / ~$2,140 | Artcraft Chemicals (~$64/kg) |
+| Ferric ammonium oxalate | 11.1 kg / ~$710 | **16.7 kg / ~$1,070** | 33.4 kg / ~$2,140 | Artcraft Chemicals (~$64/kg) |
 | Potassium ferricyanide (3:1 ratio) | 3.7 kg / ~$189 | **5.6 kg / ~$286** | 11.1 kg / ~$566 | Artcraft Chemicals ($51/kg) |
 | Unbleached cotton muslin, 60″ — 3 × 150-yd rolls (~349 yd) | ~$300 | **~$300** | ~$300 | Fabric Direct (~$100/roll) |
 | **Cyanotype total — 50 prints** | **~$1,200** | **~$1,660** | **~$3,010** | |
@@ -320,7 +323,7 @@ Cyanotype is the chosen process: no silver, no DEA registration, no hazmat shipp
 
 | Component | Cost per print (Standard) |
 |-----------|---------------|
-| Ferric ammonium oxalate (AmFe, Part A) | ~<!-- BEGIN costing:pcb-pp-amfe -->$21<!-- END costing:pcb-pp-amfe --> |
+| Ferric ammonium oxalate (Part A) | ~<!-- BEGIN costing:pcb-pp-amfe -->$21<!-- END costing:pcb-pp-amfe --> |
 | Potassium ferricyanide (Part B) | ~<!-- BEGIN costing:pcb-pp-ferri -->$6<!-- END costing:pcb-pp-ferri --> |
 | Muslin substrate (~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft = ~9 yd of 60″ + 15% waste) | ~<!-- BEGIN costing:pcb-pp-muslin -->$6<!-- END costing:pcb-pp-muslin --> |
 | Water & consumables (6-mil liner, gloves) | ~<!-- BEGIN costing:pcb-pp-consumables -->$3<!-- END costing:pcb-pp-consumables --> |
@@ -334,20 +337,20 @@ Cyanotype is the chosen process: no silver, no DEA registration, no hazmat shipp
 |---------|----------------|-----------|----------------|
 | **Cyanotype** | **~<!-- BEGIN costing:s73-50run-range -->$1,350–3,150<!-- END costing:s73-50run-range -->** (Std ~<!-- BEGIN costing:s73-50run-std -->$1,800<!-- END costing:s73-50run-std -->)‡ | **~<!-- BEGIN costing:s73-pp-range -->$27–63<!-- END costing:s73-pp-range -->** (Std ~<!-- BEGIN costing:s73-pp-std -->$36<!-- END costing:s73-pp-std -->)‡ | None — easiest |
 | Gum bichromate | ~$5,150 | ~$103 | Hazmat shipping (dichromate) |
-| Van Dyke Brown | ~$11,000 | ~$220 | DEA form; AgNO₃ price volatility |
+| Van Dyke Brown | ~$11,000 | ~$220 | DEA form; silver nitrate price volatility |
 | Ilford RC paper | ~$20,500 | ~$410 | Paper rolls very expensive at this size |
 | Liquid Light on muslin | ~$21,800 | ~$436 | Contact Rockland for bulk pricing |
 | Salt print | ~$26,900 | ~$538 | 3× more silver than Van Dyke — not recommended |
 
 *Silver nitrate is the cost driver for Van Dyke, salt print, and Liquid Light. Cyanotype and gum bichromate are the only processes under $5,000 for a 50-print run.*
 
-*‡ Cyanotype chemistry is a **range** pending [Sensitizer Trials](sensitizer-trials.md) — the per-print AmFe (and the 50-print chemistry cost) spans the concentration tier (Lean → Rich, <!-- BEGIN costing:pcb-tier-x -->3<!-- END costing:pcb-tier-x -->×) times the unmeasured muslin coverage (<!-- BEGIN costing:pcb-cov-range -->100–180<!-- END costing:pcb-cov-range --> ml/m²/coat, <!-- BEGIN costing:pcb-cov-x -->1.8<!-- END costing:pcb-cov-x -->×): up to ~<!-- BEGIN costing:pcb-chem-x -->5.4<!-- END costing:pcb-chem-x -->× end to end. Muslin is ~$300 / ~$6 per print (§10.1). The Standard (½-Ware) tier is the working default.*
+*‡ Cyanotype chemistry is a **range** pending [Sensitizer Trials](sensitizer-trials.md) — the per-print ferric ammonium oxalate (and the 50-print chemistry cost) spans the concentration tier (Lean → Rich, <!-- BEGIN costing:pcb-tier-x -->3<!-- END costing:pcb-tier-x -->×) times the unmeasured muslin coverage (<!-- BEGIN costing:pcb-cov-range -->100–180<!-- END costing:pcb-cov-range --> ml/m²/coat, <!-- BEGIN costing:pcb-cov-x -->1.8<!-- END costing:pcb-cov-x -->×): up to ~<!-- BEGIN costing:pcb-chem-x -->5.4<!-- END costing:pcb-chem-x -->× end to end. Muslin is ~$300 / ~$6 per print (§10.1). The Standard (½-Ware) tier is the working default.*
 
 ---
 
 ## 11. Transportation
 
-**Source document:** `container-transport-options.md`
+**Source document:** [Transportation](container-transport-options.md)
 
 Costs are **per deployment** (one move). The container requires no oversize/overweight permit when empty on Interstate highways.
 
@@ -384,7 +387,7 @@ Costs are **per deployment** (one move). The container requires no oversize/over
 
 ## 12. Licenses & Permits
 
-**Source document:** `container-transport-options.md`; location permit costs are estimates not covered by existing research.
+**Source document:** [Transportation](container-transport-options.md); location permit costs are estimates not covered by existing research.
 
 ### 12.1 CDL (if self-hauling)
 
@@ -472,10 +475,10 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Container (WWT) + delivery | $1,800 |
 | Interior conversion (minimal) | $446 |
 | Pinhole plate | $35 |
-| Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $3,933 |
+| Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $4,475 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $7,486 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $3,545 |
-| Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $788 |
+| Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $972 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $3,384 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $2,290 |
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + saddles + door frame) | $1,556 |
@@ -484,7 +487,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Cyanotype chemistry + substrate (50 prints) | $1,200 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$28,376** |
+| **Scenario A total** | **~$29,102** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -495,10 +498,10 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Container (CW) + delivery | $3,150 |
 | Interior conversion (full) | $505 |
 | Pinhole plate | $52 |
-| Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $4,159 |
+| Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $4,652 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $8,116 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $3,597 |
-| Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $848 |
+| Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,032 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $3,803 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $2,722 |
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + saddles + door frame) | $1,796 |
@@ -508,7 +511,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$33,965** |
+| **Scenario B total (excl. CDL)** | **~$34,642** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -516,11 +519,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $33,065 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $33,742 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$124,635–$154,635** |
+| **Scenario C total** | **~$125,312–$155,312** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

@@ -32,10 +32,10 @@ One thing up front. This isn't an installation that resembles a camera. It's a c
 | Image plane (active) | <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:film_plane_width_ftin -->14'5"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'10"<!-- END fact:film_plane_height_ftin -->) |
 | Container interior | <!-- BEGIN fact:container_interior_length_mm -->5,893<!-- END fact:container_interior_length_mm --> × <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm (~19'4" × 7'10") |
 | Image area | ~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft |
-| Focal length | <!-- BEGIN fact:focal_length_mm -->2,338<!-- END fact:focal_length_mm -->mm (container interior depth) |
+| Focal length | <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm (container interior depth) |
 | Optimal pinhole | Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (Lord Rayleigh formula, λ = 550 nm) |
-| f-number | f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> |
-| Baseline exposure | ~30–45 min (Ware New Cyanotype on muslin, f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number -->, full sun — no reciprocity correction) |
+| f-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> |
+| Baseline exposure | ~30–45 min (Ware New Cyanotype on muslin, f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, full sun — no reciprocity correction) |
 | Process | Cyanotype (Ware formula) — water-based, non-toxic, no silver |
 | Per-print cost | ~<!-- BEGIN costing:summary-perprint -->$33<!-- END costing:summary-perprint --> |
 | 50-print run | ~<!-- BEGIN costing:summary-50run -->$1,660<!-- END costing:summary-50run --> |
@@ -61,7 +61,7 @@ Every number here traces to a peer-reviewed source or a datasheet. The optics ar
 
 ## The Process
 
-Cyanotype on cotton muslin, using **Mike Ware's New Cyanotype formula** (ammonium iron(III) oxalate + potassium ferricyanide). About 30–45 minutes in full sun at f/<!-- BEGIN fact:f_number -->1087<!-- END fact:f_number --> — 4–8× faster than the old Herschel recipe — then developed in plain cold water. No silver, no darkroom, nothing toxic.
+Cyanotype on cotton muslin, using **Mike Ware's New Cyanotype formula** (ferric ammonium oxalate + potassium ferricyanide). About 30–45 minutes in full sun at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> — 4–8× faster than the old Herschel recipe — then developed in plain cold water. No silver, no darkroom, nothing toxic.
 
 Getting it there is deliberately unremarkable: a commercial hire truck, no CDL, no oversize permits — it's an empty 20-foot container on the Interstate.
 
@@ -72,7 +72,7 @@ Getting it there is deliberately unremarkable: a commercial hire truck, no CDL, 
 | Document | Description |
 |----------|-------------|
 | [Pinhole Optics Report](pinhole-optics-report.md) | Lord Rayleigh formula, f-numbers, exposure calculations |
-| [Container Optics](pinhole-option-b-optics.md) | Detailed optics for the shipping container configuration |
+| [Subject Composition](subject-composition-report.md) | Where to place a subject: depth of field, magnification, framing and minimum distance |
 | [Container Selection & Construction](container-report.md) | Container options, US transport compliance, interior conversion, light-sealing |
 | [Lens Options](lens-options.md) | Coverage problem, thin lens equations, DoF, distortion, recommendations |
 | [Lens vs Pinhole](lens-vs-pinhole-exposure.md) | Why the exposure difference is ~5,500× — full derivation |
@@ -82,7 +82,7 @@ Getting it there is deliberately unremarkable: a commercial hire truck, no CDL, 
 | [Chemistry & Toxicology](chemistry-toxicology-report.md) | Every process compound: how it transforms from coating to waste, its toxicology and exposure limits, and the controls each task needs |
 | [Alternative Process](alternative-process.md) | The added-contrast (ammonium dichromate) variant the design leaves out: its hazards and every change needed to run it |
 | [Film Plane Mechanism](film-plane-mechanism-report.md) | 4-corner independent actuation — design, drawings, shopping list |
-| [Film Clamp Mechanism](film-clamp-mechanism-report.md) | Nylon spring-clamp muslin system — 58 clamps at <!-- BEGIN fact:clamp_spacing_mm -->150<!-- END fact:clamp_spacing_mm -->mm spacing, parts list |
+| [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — <!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> threaded encased magnets at <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm on a receptive strip, all four edges, parts list |
 | [Pinhole Report](pinhole-report.md) | Pinhole wall interface — the wall aperture and the adapter the front board bolts to |
 | [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) | Quick-change pinhole disc holder — retaining ring, thumb screws, interchangeable discs/lens, drawings |
 | [Cost Breakdown](project-cost-breakdown.md) | Full itemized build cost — three scenarios, all sources cited |
@@ -93,10 +93,10 @@ Getting it there is deliberately unremarkable: a commercial hire truck, no CDL, 
 | [Ventilation & Cooling](ventilation-report.md) | Fan system, evaporative cooler, light-safe baffle ducts, shade canopy, and operating modes |
 | [Master Shopping List](master-shopping-list.md) | All components consolidated by build area — electrical, water, chemistry, drum light trap, cooling |
 | [License](licensing.md) | GNU AGPLv3 — © 2026 Alvin Richards |
-| [Light Trap Selection](light-trap-selection.md) | Revolving light trap options, pricing, and custom fabrication specification |
+| [Light Trap Selection](light-trap-selection.md) | Revolving light trap requirements and the commercial-vs-custom comparison |
 | [Engineering Diagrams](engineering-diagrams.md) | All TBS-001 construction drawings — assembly overview, fabrication, subsystems |
 | [All Diagrams](all-diagrams.md) | Complete visual gallery of every engineering diagram on a single page |
-| [Distortion Renders](distortion-renders.md) | Ray-traced projections for the film-plane movement configurations |
+| [Film Plane Distortion](distortion-renders.md) | How tilt and swing change the image: projection geometry and ray-traced renders |
 | [Equipment Layout](equipment-layout-report.md) | Shadow-free end-zone layout — where each piece of equipment sits, and the optical clearance proof |
 
 ## See Also

@@ -31,7 +31,7 @@ All four totes are identical 1,000L caged IBCs; the fills above are working leve
 
 ### 2.1 Sensitizer
 
-The sensitizer is [Ware's New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html): ammonium iron(III) oxalate and potassium ferricyanide at 3:1 by mass. The chemistry is iron-only, and no compound in it is classified as a carcinogen ([Chemistry and Toxicology §4](chemistry-toxicology-report.md)).
+The sensitizer is [Ware's New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html): ferric ammonium oxalate and potassium ferricyanide at 3:1 by mass. The chemistry is iron-only, and no compound in it is classified as a carcinogen ([Chemistry and Toxicology §4](chemistry-toxicology-report.md)).
 
 ### 2.2 What is in the wash water
 
@@ -39,7 +39,7 @@ When a cyanotype print is washed, the water picks up:
 
 | Compound | Source | Notes |
 |----------|--------|-------|
-| Ammonium iron(III) oxalate | Unexposed sensitizer | Water-soluble, pale yellow-green; low toxicity |
+| Ferric ammonium oxalate | Unexposed sensitizer | Water-soluble, pale yellow-green; low toxicity |
 | Potassium ferricyanide | Unexposed sensitizer | Water-soluble, yellow-orange; an iron-cyanide complex, low acute toxicity |
 | Prussian blue particles | Image pigment wash-off | Fine blue solid particles, ~1–10 micron |
 | Iron(III) compounds | Oxidation products | Color the water blue-gray |
@@ -53,7 +53,7 @@ The wash-1 bath carries most of the dissolved sensitizer: it is the leaching was
 ### 2.3 Waste classification
 
 The classification of the collected water, and its regulatory basis, is in the
-[Wash-Water Classification](wash-water-classification.md) report. The collected water is **non-hazardous**, confirmed once by a bench test and a tote sample ([Sensitizer Trials](sensitizer-trials.md) T5). Both totes therefore leave by the same route (§4.3).
+[Wash-Water Classification](wash-water-classification.md) report. The collected water is **non-hazardous**, confirmed by a bench test before the build ([Sensitizer Trials](sensitizer-trials.md) T5) and a tote sample before the first disposal ([Operating Manual §5.4](operating-manual.md)). Both totes therefore leave by the same route (§4.3).
 
 ### 2.4 What filtration can and cannot do
 
@@ -234,7 +234,7 @@ larger pipe is used only for the gravity fill/drain lines at the bulkhead ports 
 
 All five pumps are Shurflo 2088s drawing <!-- BEGIN fact:pump_current_a -->5.2<!-- END fact:pump_current_a -->A at 12V on Circuit C
 ([Electrical Report §7.3](electrical-report.md)). Per-print pump energy is budgeted in the
-[Daily Energy Report](daily-energy-report.md).
+[Daily Consumption Report](daily-consumption-report.md).
 
 **Continuous flow-through wash.** The supply pump (P-01 Blue or P-02 Brown) and the tray-drain pump P-04
 run **concurrently** at the same 3.5 GPM, so the drain keeps pace with the spray bar and the tray holds a

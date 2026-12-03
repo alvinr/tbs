@@ -15,13 +15,14 @@ import os as _os, sys as _sys
 _sys.path.insert(0, _os.path.dirname(_os.path.abspath(__file__)))
 from tbs_constants import (  # noqa: E402
     EVAP_COOLER_W_BUS, PUMP_DRAW_W, SAFELIGHT_W, BATTERY_AH_PER_PACK as _BATTERY_AH_PER_PACK, DC_BUS_V,
+    FAN_DRAW_W,
 )
 
 # ── Circuit power ratings (watts) ─────────────────────────────────────────────
 # From electrical-report.md §3 Power Budget table
 
-FAN_EXHAUST_W   = 60    # Circuit A — 6" exhaust fan, far end wall high (AC Infinity S6)
-FAN_INTAKE_W    = 60    # Circuit B — 6" intake fan, cargo door panel low (AC Infinity S6)
+FAN_EXHAUST_W   = FAN_DRAW_W   # Circuit A — exhaust fan, sealed end wall high (Orion OD172SAP-12HB); source: tbs_constants
+FAN_INTAKE_W    = FAN_DRAW_W   # Circuit B — intake fan, cargo door panel low (Orion OD172SAP-12HB)
 PUMP_W          = PUMP_DRAW_W    # Circuit C — Shurflo 2088 datasheet peak current × 12V (one pump at a time); source: tbs_constants
 COOLER_W        = EVAP_COOLER_W_BUS   # Circuit E — Hessaire MC18M 85W AC ÷ 0.88 inverter = 97W on the 12V bus
 WHITE_LIGHT_W   = 106   # Circuit F — 12V COB LED strip (HitLights 4000K): 3× 2.16m tray + 1× 1.18m corridor ≈ 7.7m @ 4.2 W/ft ≈ 106W / 8.8A (12 AWG / 15A)
@@ -40,7 +41,25 @@ DOD             = 1.0   # LiFePO4: 100% depth of discharge usable
 # ── Solar array ───────────────────────────────────────────────────────────────
 
 SOLAR_W         = 600   # 3× 200W panels
-PEAK_SUN_HOURS  = 5.5   # Palm Springs annual average
+# Yield from NLR (ex-NREL) PVWatts v8 for THIS array — 0.6 kW, fixed 30° tilt, due south, standard module, 14% system
+# losses (heat, soiling, wiring, mismatch) + 96% conversion — on NSRDB PSM V3 tmy-2020 weather (station 81645, Palm
+# Springs, CA). Queried 2026-11-30 at developer.nlr.gov/api/pvwatts/v8. Annual output + the monthly plane-of-array sun.
+PVWATTS_AC_KWH_YEAR = 1082.37
+PVWATTS_POA_MONTHLY = (5.381, 5.767, 6.812, 7.305, 7.525, 7.547, 7.052, 7.201, 7.082, 6.920, 5.542, 5.024)  # kWh/m²/day
+PVWATTS_POA_ANNUAL  = 6.597
+SOLAR_WH_DAY     = PVWATTS_AC_KWH_YEAR * 1000 / 365                                  # annual-average day
+SOLAR_WH_DAY_MIN = SOLAR_WH_DAY * min(PVWATTS_POA_MONTHLY) / PVWATTS_POA_ANNUAL     # worst month (December), scaled
+
+# ── Season: the evaporative cooler runs only in months that need it ──────────────
+# Palm Springs, CA 1991–2020 normals, average daily HIGH by month (°F), usclimatedata.com (location USCA0828).
+# With the 70% shade canopy the container interior runs a few °C above ambient (ventilation-report §3); work needs it
+# below 30°C, so the cooler is ON in any month whose average high exceeds COOLER_ON_C. Below that the fans alone ventilate.
+MONTHS          = ("Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec")
+PS_HIGH_F       = (71, 74, 80, 88, 96, 104, 108, 107, 102, 91, 78, 69)
+COOLER_ON_C     = 22
+PS_HIGH_C       = tuple((f - 32) * 5 / 9 for f in PS_HIGH_F)
+COOLER_MONTH    = tuple(c > COOLER_ON_C for c in PS_HIGH_C)
+SOLAR_WH_MONTH  = tuple(SOLAR_WH_DAY * poa / PVWATTS_POA_ANNUAL for poa in PVWATTS_POA_MONTHLY)   # PVWatts, per month
 
 # ── Phase durations (minutes) ─────────────────────────────────────────────────
 # From operating-manual.md phase table and step-level timings.
@@ -97,65 +116,22 @@ WASTE_CAP_L = 600   # 1× Black (waste) tote — parallel out-flow constraint
 # Each phase specifies which circuits are ON and for how long.
 # Pumps are itemized separately (they don't run for the full phase duration).
 
+# Duty per ventilation-report §7: fans run whenever someone is inside or chemistry is handled; OFF for the exposure.
+# The cooler (marked COOLER) runs only in a cooler month; it is off for the exposure and the post-session flush.
+COOLER = "Evap cooler"
 phases = [
-    {
-        "name":     "1.6  Cooling warmup",
-        "minutes":  COOLING_WARMUP_MIN,
-        "loads": {
-            "Fan A (exhaust)":  FAN_EXHAUST_W,
-            "Fan B (intake)":   FAN_INTAKE_W,
-            "Evap cooler":      COOLER_W,
-        },
-    },
-    {
-        "name":     "1.7–1.8  Dark adaptation",
-        "minutes":  DARK_ADAPT_MIN,
-        "loads": {
-            "Fan A (exhaust)":  FAN_EXHAUST_W,
-            "Fan B (intake)":   FAN_INTAKE_W,
-            "Evap cooler":      COOLER_W,
-            "Safelight":        SAFELIGHT_W,
-        },
-    },
-    {
-        "name":     "2  Load image plane",
-        "minutes":  LOADING_MIN,
-        "loads": {
-            "Fan A (exhaust)":  FAN_EXHAUST_W,
-            "Fan B (intake)":   FAN_INTAKE_W,
-            "Evap cooler":      COOLER_W,
-            "Safelight":        SAFELIGHT_W,
-        },
-    },
-    {
-        "name":     "3  Exposure",
-        "minutes":  EXPOSURE_MIN,
-        "loads": {
-            "Fan A (exhaust)":  FAN_EXHAUST_W,
-            "Fan B (intake)":   FAN_INTAKE_W,
-            "Evap cooler":      COOLER_W,
-        },
-    },
-    {
-        "name":     "4  Development & wash",
-        "minutes":  DEVELOPMENT_MIN,
-        "loads": {
-            "Fan A (exhaust)":  FAN_EXHAUST_W,
-            "Fan B (intake)":   FAN_INTAKE_W,
-            "Evap cooler":      COOLER_W,
-            "White light":      WHITE_LIGHT_W,
-        },
-    },
-    {
-        "name":     "5  Cleanup",
-        "minutes":  CLEANUP_MIN,
-        "loads": {
-            "Fan A (exhaust)":  FAN_EXHAUST_W,
-            "Fan B (intake)":   FAN_INTAKE_W,
-            "Evap cooler":      COOLER_W,
-            "White light":      WHITE_LIGHT_W,
-        },
-    },
+    {"name": "1.6  Pre-cooling / pre-ventilation", "minutes": COOLING_WARMUP_MIN,
+     "loads": {"Fan A (exhaust)": FAN_EXHAUST_W, "Fan B (intake)": FAN_INTAKE_W, COOLER: COOLER_W}},
+    {"name": "1.7–1.8  Dark adaptation", "minutes": DARK_ADAPT_MIN,
+     "loads": {"Fan A (exhaust)": FAN_EXHAUST_W, "Fan B (intake)": FAN_INTAKE_W, COOLER: COOLER_W, "Safelight": SAFELIGHT_W}},
+    {"name": "2  Load image plane", "minutes": LOADING_MIN,
+     "loads": {"Fan A (exhaust)": FAN_EXHAUST_W, "Fan B (intake)": FAN_INTAKE_W, COOLER: COOLER_W, "Safelight": SAFELIGHT_W}},
+    {"name": "3  Exposure", "minutes": EXPOSURE_MIN,
+     "loads": {}},
+    {"name": "4  Development & wash", "minutes": DEVELOPMENT_MIN,
+     "loads": {"Fan A (exhaust)": FAN_EXHAUST_W, "Fan B (intake)": FAN_INTAKE_W, COOLER: COOLER_W, "White light": WHITE_LIGHT_W}},
+    {"name": "5  Cleanup / post-session flush", "minutes": CLEANUP_MIN,
+     "loads": {"Fan A (exhaust)": FAN_EXHAUST_W, "Fan B (intake)": FAN_INTAKE_W, "White light": WHITE_LIGHT_W}},
 ]
 
 # Standalone items that span multiple phases (runtime is total, not per-phase)
@@ -205,7 +181,7 @@ def compute():
 
     battery_wh = BATTERY_AH * BATTERY_V * DOD
     sessions_per_charge = battery_wh / total_wh
-    solar_wh_day = SOLAR_W * PEAK_SUN_HOURS
+    solar_wh_day = SOLAR_WH_DAY
 
     summary = {
         "total_continuous_min": total_min,
@@ -224,8 +200,13 @@ def compute():
 
 # ── Daily roll-up + disconnected-endurance (autonomy) model ───────────────────
 
-def _phase_wh(ph):
-    return sum(ph["loads"].values()) * ph["minutes"] / 60.0
+def _loads(ph, hot=True):
+    """A phase's active loads — the cooler only in a cooler (hot) month."""
+    return {n: w for n, w in ph["loads"].items() if hot or n != COOLER}
+
+
+def _phase_wh(ph, hot=True):
+    return sum(_loads(ph, hot).values()) * ph["minutes"] / 60.0
 
 
 def peak_w():
@@ -233,14 +214,14 @@ def peak_w():
     return FAN_EXHAUST_W + FAN_INTAKE_W + 2 * PUMP_W + SAFELIGHT_W + COOLER_W + WHITE_LIGHT_W
 
 
-def warmup_wh():
-    """One-time-per-day cooling warmup (Phase 1.6)."""
-    return _phase_wh(phases[0])
+def warmup_wh(hot=True):
+    """One-time-per-day pre-cooling (pre-ventilation only in a cool month) — Phase 1.6."""
+    return _phase_wh(phases[0], hot)
 
 
-def per_print_wh():
+def per_print_wh(hot=True):
     """Energy for one print cycle EXCLUDING the one-time morning warmup."""
-    cont = sum(_phase_wh(ph) for ph in phases[1:])            # dark-adapt … cleanup
+    cont = sum(_phase_wh(ph, hot) for ph in phases[1:])       # dark-adapt … cleanup
     pumps = sum(w * m / 60.0 for n, w, m in standalone_items)
     return cont + pumps
 
@@ -254,21 +235,49 @@ def resupply_drain_wh():
     return pump_wh + light_wh
 
 
-def compute_daily(n=PRINTS_PER_DAY):
+def compute_daily(n=PRINTS_PER_DAY, hot=True):
     """Energy for one full operating day of `n` sequential prints: the once-daily morning
     cooling warmup + the n print cycles. The Brown/Waste dump is a per-resupply servicing
     event (resupply_drain_wh), not a daily one, so it is deliberately excluded here."""
-    w = warmup_wh()
-    pp = per_print_wh()
+    w = warmup_wh(hot)
+    pp = per_print_wh(hot)
     return {"n": n, "warmup_wh": w, "per_print_wh": pp,
             "daily_wh": w + n * pp}
+
+
+def monthly():
+    """Per month: average high, cooler on/off, PVWatts solar, and the daily draw + solar net at 2/3/4 prints."""
+    rows = []
+    for m, hi, hot, sol in zip(MONTHS, PS_HIGH_C, COOLER_MONTH, SOLAR_WH_MONTH):
+        draw = {n: compute_daily(n, hot)["daily_wh"] for n in (2, 3, 4)}
+        rows.append({"month": m, "high_c": hi, "cooler": hot, "solar": sol,
+                     "draw": draw, "net": {n: sol - draw[n] for n in draw}})
+    return rows
+
+
+def worst_month(n):
+    """The month with the smallest solar surplus at n prints/day."""
+    return min(monthly(), key=lambda r: r["net"][n])
+
+
+def monthly_table():
+    """Markdown table for the Daily Consumption report (§7) — generated, injected as energy-table:monthly."""
+    c = lambda v: f"{round(v):,}"
+    out = ["| Month | Avg high | Cooler | Solar (Wh/day) | Draw 2 / 3 / 4 prints | Net 2 / 3 / 4 prints |",
+           "|---|--:|:-:|--:|--:|--:|"]
+    for r in monthly():
+        d, n = r["draw"], r["net"]
+        sg = lambda v: ("+" if v >= 0 else "−") + c(abs(v))
+        out.append(f"| {r['month']} | {r['high_c']:.1f}°C | {'on' if r['cooler'] else 'off'} | {c(r['solar'])} | "
+                   f"{c(d[2])} / {c(d[3])} / {c(d[4])} | {sg(n[2])} / {sg(n[3])} / {sg(n[4])} |")
+    return "\n".join(out)
 
 
 def compute_autonomy(battery_ah, prints_per_day=PRINTS_PER_DAY):
     """Disconnected (no AC charge) endurance: power vs clean-water limited."""
     daily = compute_daily(prints_per_day)["daily_wh"]
     battery_wh = battery_ah * BATTERY_V * DOD
-    solar = SOLAR_W * PEAK_SUN_HOURS
+    solar = SOLAR_WH_DAY
     prints_water = BLUE_SUPPLY_L / BLUE_PER_PRINT_L
     return {
         "battery_ah": battery_ah, "battery_wh": battery_wh,
@@ -302,6 +311,7 @@ def print_daily_report():
           f" → {prints_water:.1f} prints"
           f" ≈ {prints_water/PRINTS_PER_DAY:.1f} days @ {PRINTS_PER_DAY}/day")
     print(f"  WASTE OUT (Black {WASTE_CAP_L}L) — must be emptied at resupply (parallel limit)\n")
+    print(monthly_table() + "\n")
     for ah, label in [(100, "1 pack (100Ah)"), (200, "2 packs (200Ah)")]:
         a = compute_autonomy(ah)
         sun = "INDEFINITE (solar-positive)" if a["solar_net_wh"] > 0 else "solar-negative"
@@ -349,7 +359,7 @@ def print_report():
     print(f"|-----------|-------|")
     print(f"| Battery capacity | {BATTERY_AH} Ah × {BATTERY_V}V = {s['battery_wh']:.0f} Wh |")
     print(f"| Sessions per full charge | {s['sessions_per_charge']:.1f} |")
-    print(f"| Solar generation | {SOLAR_W}W × {PEAK_SUN_HOURS}h = {s['solar_wh_day']:.0f} Wh/day |")
+    print(f"| Solar generation | {SOLAR_W}W PVWatts = {s['solar_wh_day']:.0f} Wh/day (worst month {SOLAR_WH_DAY_MIN:.0f}) |")
     print(f"| Solar sessions/day | {s['recharge_prints_day']:.1f} |")
 
 
@@ -388,8 +398,8 @@ def generate_markdown():
                  f" = {s['battery_wh']:.0f} Wh (LiFePO4, 100% DoD)"
                  f" → **{s['sessions_per_charge']:.1f} full sessions per charge**.")
 
-    lines.append(f"\n**Solar recharge:** {SOLAR_W}W array × {PEAK_SUN_HOURS} peak sun hours"
-                 f" (Palm Springs) = {s['solar_wh_day']:.0f} Wh/day"
+    lines.append(f"\n**Solar recharge:** {SOLAR_W}W array, PVWatts (Palm Springs, 30° tilt, 14% losses)"
+                 f" = {s['solar_wh_day']:.0f} Wh/day average, {SOLAR_WH_DAY_MIN:.0f} Wh/day in December"
                  f" → supports {s['recharge_prints_day']:.1f} sessions/day from solar alone.")
 
     return "\n".join(lines)
@@ -402,7 +412,7 @@ def generate_markdown():
 import re as _re
 
 _REPO = _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
-_ENERGY_DOCS = ["electrical-report.md", "daily-energy-report.md"]
+_ENERGY_DOCS = ["electrical-report.md", "daily-consumption-report.md"]
 
 
 def _energy_values() -> dict:
@@ -422,6 +432,17 @@ def _energy_values() -> dict:
         "pump-w":             c(PUMP_W),
         "peak-w":             c(peak_w()),
         **{f"phase{i}-w": c(sum(ph["loads"].values())) for i, ph in enumerate(phases)},
+        "fan-w":              f1(FAN_DRAW_W),
+        "climate-w":          c(FAN_EXHAUST_W + FAN_INTAKE_W + COOLER_W),
+        "cooler-on-c":        c(COOLER_ON_C),
+        "per-print-wh-cool":  c(per_print_wh(False)),
+        "daily-wh-3-cool":    c(compute_daily(3, False)["daily_wh"]),
+        "worst-month-3":      worst_month(3)["month"],
+        "worst-net-3":        c(worst_month(3)["net"][3]),
+        "worst-month-4":      worst_month(4)["month"],
+        "worst-net-4":        c(worst_month(4)["net"][4]),
+        "worst-month-2":      worst_month(2)["month"],
+        "worst-net-2":        c(worst_month(2)["net"][2]),
         **{f"phase{i}-wh": c(_phase_wh(ph)) for i, ph in enumerate(phases)},
         "pump-p01-wh":        f1(pwh(P01_BLUE_MIN)),
         "pump-p02-wh":        f1(pwh(P02_BROWN_MIN)),
@@ -455,6 +476,10 @@ def _energy_values() -> dict:
         "solar-net-2":        c(s["solar_wh_day"] - d2["daily_wh"]),
         "solar-net-3":        c(a1["solar_net_wh"]),
         "solar-net-4":        c(s["solar_wh_day"] - d4["daily_wh"]),
+        "solar-wh-day-min":   c(SOLAR_WH_DAY_MIN),
+        "solar-net-min-2":    c(SOLAR_WH_DAY_MIN - d2["daily_wh"]),
+        "solar-net-min-3":    c(SOLAR_WH_DAY_MIN - d3["daily_wh"]),
+        "solar-net-min-4":    c(SOLAR_WH_DAY_MIN - d4["daily_wh"]),
         "reserve-1pack-day":  f1(a1["battery_only_days"]),
         "reserve-2pack-day":  f1(a2["battery_only_days"]),
     }
@@ -491,14 +516,35 @@ def inject(write: bool = True) -> list:
     return out
 
 
+_TABLE_PAT = _re.compile(r"(<!-- BEGIN energy-table:monthly -->\n)(.*?)(\n<!-- END energy-table:monthly -->)", _re.S)
+
+
+def _inject_table(write: bool = True) -> list:
+    out, table = [], monthly_table()
+    for rel in _ENERGY_DOCS:
+        path = _os.path.join(_REPO, "docs", rel)
+        text = open(path, encoding="utf-8").read()
+        m = _TABLE_PAT.search(text)
+        if not m:
+            continue
+        if m.group(2) == table:
+            out.append((rel, "table:monthly", "ok")); continue
+        if write:
+            open(path, "w", encoding="utf-8").write(text[:m.start(2)] + table + text[m.end(2):])
+            out.append((rel, "table:monthly", "updated"))
+        else:
+            out.append((rel, "table:monthly", "STALE"))
+    return out
+
+
 def check_blocks() -> list:
     """Linter helper: list of stale energy blocks (run --inject to fix)."""
-    return [f"{rel}  energy:{key} -> {st}" for rel, key, st in inject(write=False) if st != "ok"]
+    return [f"{rel}  energy:{key} -> {st}" for rel, key, st in inject(write=False) + _inject_table(write=False) if st != "ok"]
 
 
 if __name__ == "__main__":
     if "--inject" in _sys.argv:
-        for rel, key, st in inject(write=True):
+        for rel, key, st in inject(write=True) + _inject_table(write=True):
             print(f"  [{st:>7}] {rel}  energy:{key}")
         _sys.exit(0)
     if "--check-blocks" in _sys.argv:

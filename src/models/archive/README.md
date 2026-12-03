@@ -8,7 +8,7 @@ Superseded SketchUp study models — kept for reference, NOT part of the active 
 - **`generate_right_cantilever_study.py` / `right-cantilever-study.rb`** — the right-walkway
   cantilever-rectangle study model (film-plane Option-A era). Archived 2026-07-02: it drew the
   old single-portal `ibc_rack()` (X4734), not the current deep-box `cp.frame()` (X4654), so it no
-  longer matches the as-built design. The adopted design + load check live in the still-active
-  decision record **`right-walkway-cantilever-study.md`**, and the built geometry is in
+  longer matches the as-built design. The rationale is in Walkway Report §4.4, the load check in
+  `ibc_frame_load.py` (Walkway §9, IBC Stacking §3.4), and the built geometry is in
   `walkway.skp` / `overview.skp`. To revive: re-point the frame to `cp.frame()` and fix the
   `import generate_sketchup_model` path (it expects to run from `src/models/`).

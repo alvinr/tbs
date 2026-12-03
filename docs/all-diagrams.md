@@ -52,9 +52,9 @@
 
 ![TBS-001 Film Plane Mechanism — Sheet 5: Movement Specification and BOM](assets/film-plane-sheet5.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 6: Muslin Clamp Spec (Off-the-Shelf Nylon Clamp + HDPE Filler)](assets/film-plane-sheet6.png)
+![TBS-001 Film Plane Mechanism — Sheet 6: Muslin Magnetic Mount (receptive strip + disc magnets)](assets/film-plane-sheet6.png)
 
-![TBS-001 Muslin Clamp Layout — top + 2 sides at 150mm centers (Operating Manual §2.2)](assets/film-plane-muslin-clamp-layout.png)
+![TBS-001 Muslin Magnet Layout — all four edges at 150mm (Operating Manual §2.2)](assets/film-plane-muslin-magnet-layout.png)
 
 ![TBS-001 Film Plane Mechanism — Sheet 7: System Schematic, Front Elevation](assets/film-plane-sheet7.png)
 
@@ -326,9 +326,9 @@
 
 **Tray material research (decision record — evaluated, not adopted):**
 
-![TBS-001 — Tray research: welded-PP construction cross-section (evaluated)](assets/tray-redesign-sheet1.png)
+![TBS-001 — Tray research: welded-PP construction cross-section (evaluated)](assets/tray-research-sheet1.png)
 
-![TBS-001 — Tray research: PP sheet layout / seam vs retained SS (evaluated)](assets/tray-redesign-sheet2.png)
+![TBS-001 — Tray research: PP sheet layout / seam vs retained SS (evaluated)](assets/tray-research-sheet2.png)
 
 ---
 
@@ -348,17 +348,17 @@
 
 ## 19. Film Plane Distortion Renders
 
-![Film Plane Distortion — Configuration 0](assets/film-plane-distortion-c0.png)
+![Film Plane Distortion — R0 Flat at the far wall](assets/film-plane-distortion-r0.png)
 
-![Film Plane Distortion — Configuration 1](assets/film-plane-distortion-c1.png)
+![Film Plane Distortion — R1 Flat at mid-rail](assets/film-plane-distortion-r1.png)
 
-![Film Plane Distortion — Configuration 2](assets/film-plane-distortion-c2.png)
+![Film Plane Distortion — R2 Mild tilt](assets/film-plane-distortion-r2.png)
 
-![Film Plane Distortion — Configuration 3](assets/film-plane-distortion-c3.png)
+![Film Plane Distortion — R3 Max tilt](assets/film-plane-distortion-r3.png)
 
-![Film Plane Distortion — Configuration 4](assets/film-plane-distortion-c4.png)
+![Film Plane Distortion — R4 Mild swing](assets/film-plane-distortion-r4.png)
 
-![Film Plane Distortion — Configuration 5](assets/film-plane-distortion-c5.png)
+![Film Plane Distortion — R5 Max swing](assets/film-plane-distortion-r5.png)
 
 ![Film Plane Distortion — Summary Grid](assets/film-plane-distortion-summary.png)
 
@@ -366,11 +366,9 @@
 
 ## 20. Optics Visualization
 
-![TBS-001 — Portrait Camera Schematic](assets/portrait-camera-schematic.png)
+![TBS-001 — Camera and Subject Distances (top-down)](assets/portrait-camera-schematic.png)
 
-![TBS-001 — Portrait at Optimal 3m Distance](assets/portrait-optimal-3m.png)
-
-![TBS-001 — Portrait Scale Comparison](assets/portrait-scale-comparison.png)
+![TBS-001 — Subject Size at Scale](assets/portrait-scale-comparison.png)
 
 ---
 

@@ -9,6 +9,12 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ---
 
+## 🌀 Ventilation fans → Orion OD172SAP-12HB (2026-11-30)
+The energy model, parts list (Digi-Key), ventilation + electrical reports and diagrams now carry the Orion OD172SAP-12HB (12V DC, 1.9 A / 22.8 W, 230 CFM, 2-lead, no speed control).
+- [x] Datasheet confirmed (eng-specs/OD172SAP.pdf, 2026-11-30): 23.0 W input, 1.90 A, 230 CFM, 0.77in H₂O, 172 × 150 × 51mm, 8× Ø4.3 holes, venturi Ø144.5, 1.8 lb. `FAN_DRAW_W` = 23.0 W. Price still the Digi-Key search figure — confirm at order.
+- [x] (DONE 2026-11-30 — source, 2D, and electrical/lighttrap/overview/construction re-sent, saved, uploaded) Geometry: the fan frame is 172 × 150 × 51mm, not the modeled 150 × 150 × 50 (`FAN_DIAM` / `FAN_BODY_D`). Update the fan bodies, mounting cut-outs and the 150mm round-duct adapter in the 3D models (overview, lighttrap, electrical, construction) and the ventilation / hinged-panel / cut-sheet 2D — a model cascade — datasheet now confirmed; awaiting the go to start.
+- [ ] The ventilation report's ~14 air changes per hour rests on ~200 CFM through-flow; re-check against the datasheet's fan curve at the duct + baffle pressure drop.
+
 ## 🔩 film-plane-mechanism.skp — open bolt flags (2026-11-30) — closed
 The `--bolts` pass on the live film-plane-mechanism model shows 6 open advisory flags (the same before and after the 2026-11-30 checker changes). Triage each: fix, or sanction in `_SANCTIONED_BOLT` with a reason.
 - [x] 4× Frame-corner bolt (the whole-plane Tilt/Swing demo copies, e.g. "(293,160)"): edge 4.8mm < 9mm in the Output stub 3/8. The stub is a shaft (a mechanism part), not a gripped plate, so this is likely a sanction (or add "stub" to `_MECH_KEYS`).
@@ -83,6 +89,7 @@ The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows
 
 ## 🛒 Parts to source (SKU + price)
 
+- [x] Process Comparison (research record, not a build part) — gum bichromate re-priced 2026-12-02, all firm: Bostick & Sullivan dichromate 1 kg $79.95; Chem-Impex dichromate 1 kg $142.41 / 25 kg $2,089.73 (alternatives); Jedwards G2200 gum arabic 25 kg $217.50 (food-grade bulk is quote-only everywhere); Natural Pigments 461-461K raw umber 1 kg $47.50.
 - [~] Consolidate suppliers (2026-11-23). Duplicate names merged 2026-11-23 (~70 → 56: Metals Depot,
   US Plastic Corp, Amazon sellers, all local fabrication → "Local fab", generic hardware → Home Depot,
   stub-shaft stock → Metal Supermarkets). Remaining moves need a re-sourced SKU + price (each lands on
@@ -107,7 +114,7 @@ The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows
 - [ ] Source SKUs for the 16 tool and safety parts added 2026-11-23 (`print-*`, `safety-*`, SKU pending).
 - [x] Dropped 2026-11-21: the separate drum-exit GRP grating purchase (`walkway-drum-exit-grp`, costing $50–65) — the punch-out is integral to the left lift-out piece and nests on the 2 stock panels.
 
-Spec'd 2026-11-20, priced as estimates in `parts.py`; rows are in `src/generators/parts-worklist.csv` (fill `new_*`, then `apply_parts_csv.py`):
+Spec'd 2026-11-20, priced as estimates in `parts.py` (generate the worklist to source them; see *Source the genuinely-open parts rows* below):
 
 - [ ] `drain-pump-switches` — S-05 / S-03: 1-pole (SPST) IP67 sealed rocker, 12V ≥10A, in a ~50×75mm surface box (×2; $10–20 ea est)
 - [ ] `pump-switches` — master pump switch: 2-pole (DPST) IP67 sealed rocker/disconnect, 12V ≥10A/pole (×1; ~$13 est)
@@ -190,15 +197,13 @@ Deferred until after the editorial review: it reworks the water system and plumb
 - Generated SketchUp `.rb` scripts are build artifacts: `src/models/*.rb` is gitignored and `dependencies.yml` `source_hash` is the drift tripwire. One `.rb` is still tracked: `src/models/archive/right-cantilever-study.rb` (a frozen historical study with no generator). Decide: delete it (git history keeps it) or keep it as an archived record; if deleted, drop the `archive/*.rb` exception note in `.gitignore`.
 - The working tree also accumulates the untracked regenerated `src/models/*.rb` (several MB each); consider writing them to the scratch/temp area instead of `src/models/` so they never sit in the repo tree.
 
-## 🧲 Muslin mounting — replace the spring clamps with magnets (2026-11-21) — PARKED (editorial first)
-- **Gap:** the clamp report + Operating Manual §2.2 grip the muslin by wrapping it over the frame edge (58 nylon spring clamps + HDPE filler), but the muslin is cut to the tray (4,249 × 2,000) and sits ~70mm inside the frame on every side, so the clamps can't reach it (`tbs_constants` calls it "inboard on the ACM face (field detail)" — undesigned).
-- **Proposed fix (owner leaning yes):** ACM isn't magnetic, so bond a ferritic **430 stainless receiver strip** (~25 × 0.5mm, VHB) to the ACM face under the muslin edges — top, both sides and the bottom — and hold the muslin with **rubber-coated neodymium pot magnets** (~Ø22 × 6mm) every ~150mm. Removes the 58 clamps, the HDPE filler and the reach problem; the bottom edge can be held too (~6mm proud clears the walkway); positive snap for safelight loading.
-- **Watch:** sensitizer is brushed on the mounted muslin — keep bare steel/neodymium out of the chemistry (rubber-coated magnets; seal the strip under black vinyl, or use rubber-faced magnetic-receptive tape instead). Confirm the wet-muslin hold at 40° tilt against a datasheet for the actual strip + magnet pair (pull force drops sharply on a thin strip).
-- **Cascade when picked up:** film-clamp report rewrite, Operating Manual §2.2 + maintenance rows, film-plane Sheet 6, `CLAMP_*` constants, parts (clamps + filler out; strip + magnets in, SKUs owner-sourced), costing.
+## 🧲 Muslin mounting — magnets (2026-11-21) — DESIGNED 2026-12-02
+- [x] Design: receptive strip (McMaster 1086N12, rubber + iron oxide, cut to 2in) bonded to the ACM under all four muslin edges; 82 (+8 spare) threaded encased ceramic magnets (McMaster 5819K127, 42mm, powder-coated steel case, M6 stud, 21 lbf) at 150mm, each with a plastic knob. Clamps + HDPE filler removed. Report, Operating Manual, Sheet 6 + layout + Sheet 7, parts, costing, weight updated. Print border (~40mm, magnet marks) accepted 2026-12-02.
+- [x] **Knob:** McMaster 65035K26 two-arm knob, M6 × 1 blind thread 12mm deep, $1.80 (2026-12-02).
 
 ## 🚰 End-wall ports
 
-- [x] **Energy model: tote pump-out assumes gravity drain that the design doesn't have.** `calculate_energy_budget.py` (`DRAIN_RESIDUAL_L = 120`, "gravity-drains through its low Z=200mm port") and Daily Energy §6 assume each tote gravity-drains and the pump lifts only ~120 L. X3/X4 sit at 1,502/1,620mm, above the bottom-tier totes, so P-05/P-03 pump the whole contents (~622 L per tote over a run; 555/690 L with the dichromate option). The report's own "worst case" (~45 min/tote, ~94 Wh) is the real case. Fix: drive the volume from `COLLECTION_FILL_L` (and the dichromate split), drop the gravity wording, re-inject the energy blocks. Done 2026-11-20: pumped volume = RECOVERED_L (622 L per tote), 115 Wh per dump run.
+- [x] **Energy model: tote pump-out assumes gravity drain that the design doesn't have.** `calculate_energy_budget.py` (`DRAIN_RESIDUAL_L = 120`, "gravity-drains through its low Z=200mm port") and Daily Consumption §6 assume each tote gravity-drains and the pump lifts only ~120 L. X3/X4 sit at 1,502/1,620mm, above the bottom-tier totes, so P-05/P-03 pump the whole contents (~622 L per tote over a run; 555/690 L with the dichromate option). The report's own "worst case" (~45 min/tote, ~94 Wh) is the real case. Fix: drive the volume from `COLLECTION_FILL_L` (and the dichromate split), drop the gravity wording, re-inject the energy blocks. Done 2026-11-20: pumped volume = RECOVERED_L (622 L per tote), 115 Wh per dump run.
 - [ ] Lockable steel cover box over the X1/X3/X4 end-wall ports — shields the dust caps from weather, tampering and transport knocks without putting a valve outside (decided 2026-11-20: no external ball valves; X3/X4 isolation is BV-02/BV-07 + caps). Design (stays inside the end-frame/corner-casting envelope), parts, cost.
 - [ ] Confirm the 2" camlock dust-cap SKU (registry `camlock-dust-cap-2in`, SKU pending, $6–15 ea est).
 
@@ -638,14 +643,21 @@ walkway, hinged panel, light lock, electrical, optics, …)._
   neoprene seal) + **3 SOURCE-PRICE** (`spray-retainer-clips`, `cooler-power-cable`, `water-powerpole`) —
   `interior-ventilation` was **retired** 2026-10-02 (vestigial double-count). The SKU↔supplier flags were false positives (Grainger SKUs share McMaster's format)
   and are resolved — the worklist now carries the lint's URL exemption.
-  Workflow: `build_parts_worklist.py` → fill `parts-worklist.csv` (new_* cols, merges on re-run) →
-  `apply_parts_csv.py src/generators/parts-worklist.csv` → `parts.py --inject` + `costing.py --inject` + `lint.py`.
+  Workflow: `build_parts_worklist.py` generates `src/generators/parts-worklist.csv` from the registry — a
+  temporary, gitignored sourcing aid (2026-12-02), not a source of record → fill its new_* cols (merges on
+  re-run) → `apply_parts_csv.py src/generators/parts-worklist.csv` writes them into `parts.py` (the record) →
+  `parts.py --inject` + `costing.py --inject` + `lint.py`. Regenerate it freely; it is never committed.
   **Near-fab re-price:** `build_parts_worklist.py --all` regenerates the full ~113-row price-verify sweep;
   fill at the owner's own cadence from logged-in supplier sessions.
 
-## Material validation — soak tests (deferred)
-Physical coupon soaks in the actual potassium-ferricyanide / citric-acid wash, deferred until the
-bath is available. Both are cheap; nothing downstream is finalized until they pass.
+## Physical validation tests (deferred — after parts are ordered / on hand)
+Cheap physical checks run once the materials, parts or bath are in hand. Nothing downstream is
+finalized until they pass.
+- [ ] **Muslin magnet pull test** (film-clamp-mechanism-report §3.3) — with the first McMaster 5819K127
+  magnets and a length of 1086N12 receptive sheet: bond a 2in strip to an ACM offcut, lay one layer of
+  muslin over it, pull each magnet straight off with a spring scale, dry and with the muslin wetted.
+  Pass = every reading ≥7 N (1.6 lbf). Wide margin → also test the 32mm 5819K118 (9 lbf, smaller border);
+  fail → stronger magnet or a steel receiver strip. The magnet choice is provisional until this passes.
 - [ ] **UHMW pad coupon soak** — confirm virgin UHMW-PE survives the wash. It is the one
   medium-confidence item in the Option-B film-plane slide (UHMW pads on 316 flat-bar ways):
   compatibility charts list citric acid explicitly, but potassium ferricyanide is only *inferred*
@@ -653,4 +665,4 @@ bath is available. Both are cheap; nothing downstream is finalized until they pa
   discoloration, and mass change. Fallback if it fails: acetal copolymer (POM-C) pads.
 - [ ] **Muslin soak test** — validate the muslin (cyanotype substrate) in the wash: dimensional
   stability when wet, adhesion to the ACM backing sheet, and whether it holds under the perimeter
-  cam clamps. (Paired with the UHMW test — same bath, same session.)
+  magnets. (Paired with the UHMW test — same bath, same session.)

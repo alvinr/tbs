@@ -31,7 +31,7 @@ ASSETS_DIR = DOCS_DIR / "assets"
 
 SITE_NAME = "The Big Shoebox — Research & Build"
 SITE_DESCRIPTION = (
-    "A rigorous, source-backed design and build guide for a 20 ft × 7 ft pinhole camera."
+    "A rigorous, source-backed design and build guide for a pinhole camera built in a 20 ft × 8 ft shipping container."
 )
 # Public site URL (custom domain; the alvinr.github.io/tbs Pages URL redirects here).
 SITE_URL = "https://thebigshoebox.org"
@@ -45,7 +45,6 @@ MD_FILES = [
     ("tray-research.md",                 (".",           "Tray Material Research")),
     ("container-report.md",              (".",           "Container")),
     ("pinhole-optics-report.md",         (".",           "Optics Report")),
-    ("pinhole-option-b-optics.md",       (".",           "Container Optics")),
     ("lens-vs-pinhole-exposure.md",      (".",           "Lens vs Pinhole")),
     ("lens-options.md",                  (".",           "Lens Options")),
     ("container-transport-options.md",   (".",           "Transportation")),
@@ -53,8 +52,7 @@ MD_FILES = [
     ("photosensitive-plane-options.md",  (".",           "Photosensitive Materials")),
     ("water-system-report.md",           (".",           "Processing System")),
     ("film-plane-mechanism-report.md",   (".",           "Film Plane Mechanism")),
-    ("film-plane-mechanism-analysis.md", (".",           "Film Plane Distortion Analysis")),
-    ("film-clamp-mechanism-report.md",   (".",           "Film Clamp Mechanism")),
+    ("film-clamp-mechanism-report.md",   (".",           "Muslin Magnetic Mount")),
     ("pinhole-disc-holder-report.md",    (".",           "Pinhole Disc Holder")),
     ("chemistry-shopping-list.md",       (".",           "Chem Shopping List")),
     ("sensitizer-trials.md",             (".",           "Sensitizer Trials")),
@@ -62,15 +60,15 @@ MD_FILES = [
     ("chemistry-toxicology-report.md",   (".",           "Chemistry & Toxicology")),
     ("alternative-process.md",           (".",           "Alternative Process")),
     ("operating-manual.md",             (".",           "Operating Manual")),
+    ("subject-composition-report.md",   (".",           "Subject Composition")),
     ("electrical-report.md",            (".",           "Electrical & Systems")),
     ("electrical-safety-report.md",     (".",           "Electrical Safety")),
-    ("daily-energy-report.md",          (".",           "Daily Energy Use")),
+    ("daily-consumption-report.md",          (".",           "Daily Consumption")),
     ("master-shopping-list.md",         (".",           "Master Shopping List")),
     ("licensing.md",                      (".",           "License")),
     ("light-trap-selection.md",           (".",           "Light Trap Selection")),
     ("engineering-diagrams.md",           (".",           "Engineering Diagrams")),
-    ("portrait-photography.md",           (".",           "Portrait Photography")),
-    ("distortion-renders.md",      (".",           "Distortion Renders")),
+    ("distortion-renders.md",      (".",           "Film Plane Distortion")),
     ("equipment-layout-report.md",        (".",           "Equipment Layout")),
     ("component-dependency-map.md",       (".",           "Component Dependency Map")),
     ("component-dimension-audit.md",      (".",           "Component Dimension Audit")),
@@ -82,13 +80,12 @@ MD_FILES = [
     ("ibc-stacking-report.md",            (".",           "IBC Stacking System")),
     ("ventilation-report.md",             (".",           "Ventilation & Cooling")),
     ("walkway-report.md",                 (".",           "Walkway")),
-    ("right-walkway-cantilever-study.md", (".",           "Right Walkway Cantilever (decision record)")),
     ("process-comparison.md",            (".",           "Process Comparison (alt processes)")),
     ("plumbing-report.md",              (".",           "Plumbing")),
     ("walkway-routing-sections.md",     (".",           "Walkway Pipe Routing")),
     ("all-diagrams.md",                   (".",           "All Diagrams")),
     ("construction-report.md",            (".",           "Construction Sequence")),
-    ("mini-tbs/mini-tbs-poc.md",          ("mini-tbs",    "Mini-TBS PoC")),
+    ("mini-tbs/mini-tbs.md",          ("mini-tbs",    "Mini-TBS")),
     ("mini-tbs/mini-tbs-shopping-list.md",("mini-tbs",    "Mini-TBS Shopping List")),
 ]
 
@@ -105,7 +102,6 @@ ASSET_IMAGE_FILES = [
 # Generated diagram images (all live in docs/assets/)
 DIAG_IMAGE_FILES = [
     "portrait-camera-schematic.png",
-    "portrait-optimal-3m.png",
     "portrait-scale-comparison.png",
     "water-system-sheet1.png",
     "water-system-sheet2.png",
@@ -117,7 +113,7 @@ DIAG_IMAGE_FILES = [
     "film-plane-sheet4.png",
     "film-plane-sheet5.png",
     "film-plane-sheet6.png",
-    "film-plane-muslin-clamp-layout.png",
+    "film-plane-muslin-magnet-layout.png",
     "film-plane-sheet7.png",
     "film-plane-sheet9.png",
     "film-plane-sheet10.png",
@@ -132,12 +128,12 @@ DIAG_IMAGE_FILES = [
     "film-joint-options.png",
     "film-joint-study-gimbal.png",
     "film-joint-study-ujoint.png",
-    "film-plane-distortion-c0.png",
-    "film-plane-distortion-c1.png",
-    "film-plane-distortion-c2.png",
-    "film-plane-distortion-c3.png",
-    "film-plane-distortion-c4.png",
-    "film-plane-distortion-c5.png",
+    "film-plane-distortion-r0.png",
+    "film-plane-distortion-r1.png",
+    "film-plane-distortion-r2.png",
+    "film-plane-distortion-r3.png",
+    "film-plane-distortion-r4.png",
+    "film-plane-distortion-r5.png",
     "film-plane-distortion-summary.png",
     "pinhole-disc-holder-sheet1.png",
     "pinhole-disc-holder-sheet2.png",
@@ -243,8 +239,8 @@ DIAG_IMAGE_FILES = [
     "walkway-sections-sheet4.png",
     "walkway-sections-sheet5.png",
     "walkway-sections-sheet6.png",
-    "tray-redesign-sheet1.png",
-    "tray-redesign-sheet2.png",
+    "tray-research-sheet1.png",
+    "tray-research-sheet2.png",
     "tray-slope-sheet1.png",
     "tray-slope-sheet2.png",
     "tray-slope-sheet3.png",
@@ -339,7 +335,7 @@ nav:
     - Film Plane & Pinhole:
       - "Pinhole Report": pinhole-report.md
       - "Film Plane Mechanism": film-plane-mechanism-report.md
-      - "Film Clamp Mechanism": film-clamp-mechanism-report.md
+      - "Muslin Magnetic Mount": film-clamp-mechanism-report.md
       - "Pinhole Disc Holder": pinhole-disc-holder-report.md
     - Misc:
       - "Walkway": walkway-report.md
@@ -355,12 +351,13 @@ nav:
   - "Transportation":
     - "Options": container-transport-options.md
     - "Weight Distribution": weight-distribution-report.md
-  - "Operating Manual": operating-manual.md
+  - "Operating Manual":
+    - "Operating Manual": operating-manual.md
+    - "Subject Composition": subject-composition-report.md
   - Research:
-    - "Daily Energy Use": daily-energy-report.md
+    - "Daily Consumption": daily-consumption-report.md
     - "Container Basics": container-report.md
     - "Optics Report": pinhole-optics-report.md
-    - "Container Optics": pinhole-option-b-optics.md
     - "Lens vs Pinhole": lens-vs-pinhole-exposure.md
     - "Lens Options": lens-options.md
     - "Photosensitive Materials": photosensitive-plane-options.md
@@ -368,15 +365,12 @@ nav:
     - "Wash-Water Classification": wash-water-classification.md
     - "Chemistry & Toxicology": chemistry-toxicology-report.md
     - "Alternative Process": alternative-process.md
-    - "Portrait Photography": portrait-photography.md
-    - "Distortion Renders": distortion-renders.md
-    - "Film Plane Distortion Analysis": film-plane-mechanism-analysis.md
+    - "Film Plane Distortion": distortion-renders.md
     - "Light Trap Selection": light-trap-selection.md
     - "Cost Analysis": cost-analysis-report.md
-    - "Right Walkway Cantilever (decision record)": right-walkway-cantilever-study.md
     - "Process Comparison (alt processes)": process-comparison.md
   - "Educational Program":
-    - "TBS-002 Design": mini-tbs/mini-tbs-poc.md
+    - "TBS-002 Design": mini-tbs/mini-tbs.md
     - "TBS-002 Shopping List": mini-tbs/mini-tbs-shopping-list.md
     - "Printable Instructions": assets/tbs-002-brochure.pdf
   - Appendix:
@@ -417,9 +411,9 @@ A fully operational pinhole camera built inside a standard 20-foot ISO shipping 
 |-----------|-------|
 | Image plane | 5893 × 2388mm (~19'4" × 7'10") |
 | Image area | ~101 sq ft |
-| Focal length | 2,338mm (pinhole to the far wall) |
+| Focal length | 2,238mm (pinhole to the film, racked fully back) |
 | Optimal pinhole | Ø2.15mm (Lord Rayleigh formula, λ = 550 nm) |
-| f-number | f/1087 |
+| f-number | f/1041 |
 | Baseline exposure | ~43 min (ISO 6 paper, full sun, Schwarzschild-corrected) |
 | Process | Cyanotype — water-based, non-toxic, no silver |
 | Per-print cost | ~$57 |
@@ -447,7 +441,7 @@ Every specification traces to a peer-reviewed source or manufacturer datasheet. 
 
 ## The Process
 
-Cyanotype on cotton muslin. The sensitiser (ferric ammonium citrate + potassium ferricyanide) is coated onto fabric, exposed by contact with the image-plane, and developed in plain cold water. No silver, no hazardous chemistry, no darkroom registration required.
+Cyanotype on cotton muslin. The sensitizer (ferric ammonium oxalate + potassium ferricyanide) is coated onto the fabric, exposed in the camera, and developed in plain cold water. No silver, no hazardous chemistry, no darkroom registration required.
 
 The container travels by commercial hire truck. No CDL required for the operator. No oversize permits required for an empty 20ft standard container on Interstate highways.
 
@@ -459,15 +453,14 @@ The container travels by commercial hire truck. No CDL required for the operator
 |----------|-------------|
 | [Proposal](funding-proposal.md) | Structured pitch outline for arts foundations, MFA boards, residency programs |
 | [Pinhole Optics Report](pinhole-optics-report.md) | Lord Rayleigh formula, f-numbers, exposure calculations |
-| [Container Optics](pinhole-option-b-optics.md) | Detailed optics for the shipping container configuration |
+| [Subject Composition](subject-composition-report.md) | Where to place a subject: depth of field, magnification, framing and minimum distance |
 | [Lens vs Pinhole](lens-vs-pinhole-exposure.md) | Why the exposure difference is ~5,500× — full derivation |
 | [Lens Options](lens-options.md) | Coverage problem, thin lens equations, DoF, distortion, recommendations |
 | [Lens vs Pinhole](lens-vs-pinhole-exposure.md) | Why the exposure difference is ~5,500× — full derivation |
 | [Photosensitive Materials](photosensitive-plane-options.md) | All process options, ISO equivalents, spectral response, per-image costs |
 | [Processing System](water-system-report.md) | Off-grid three-circuit water system design and Bill of Materials |
 | [Film Plane Mechanism](film-plane-mechanism-report.md) | 4-corner independent actuation — design, drawings, shopping list |
-| [Film Plane Distortion Analysis](film-plane-mechanism-analysis.md) | Optical-distortion physics of a tilted film plane — tilted-plane projection, keystone/foreshortening by configuration; the mechanism itself is the [Film Plane Mechanism](film-plane-mechanism-report.md) |
-| [Film Clamp Mechanism](film-clamp-mechanism-report.md) | Muslin spring-clip system — 90 clips at 150mm spacing, parts list |
+| [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — 82 threaded encased magnets at 150mm on a receptive strip, all four edges, parts list |
 | [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) | Quick-change pinhole disc holder — retaining ring, thumb screws, interchangeable discs/lens, drawings |
 | [Pinhole Report](pinhole-report.md) | Pinhole wall interface — the wall aperture and the adapter the front board bolts to |
 | [Container Selection & Construction](container-report.md) | Container options, US transport compliance, interior conversion, light-sealing |
@@ -483,14 +476,13 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Operating Manual](operating-manual.md) | Single-operator step-by-step workflow — coating, exposure, development, cleanup |
 | [Electrical & Systems](electrical-report.md) | Power architecture, lighting, wiring diagrams |
 | [Electrical Safety](electrical-safety-report.md) | 12V DC hazard assessment — fire/arc/corrosion risks, existing controls, and the protective measures added |
-| [Daily Energy Use](daily-energy-report.md) | One-day-of-daylight consumption — prints, cooling, wash pumping, the per-resupply tank pump-out, and the solar/battery balance |
+| [Daily Consumption](daily-consumption-report.md) | One day of printing: power by month (solar/battery balance) and the clean-water and waste limits that bound a deployment |
 | [Ventilation & Cooling](ventilation-report.md) | Fan system, evaporative cooler, light-safe baffle ducts, shade canopy, and operating modes |
 | [Master Shopping List](master-shopping-list.md) | All components consolidated by build area — electrical, water, chemistry, light trap, cooling |
 | [License](licensing.md) | GNU AGPLv3 — © 2026 Alvin Richards |
-| [Light Trap Selection](light-trap-selection.md) | Revolving light trap options, pricing, and custom fabrication specification |
+| [Light Trap Selection](light-trap-selection.md) | Revolving light trap requirements and the commercial-vs-custom comparison |
 | [Engineering Diagrams](engineering-diagrams.md) | All TBS-001 construction drawings — assembly overview, fabrication, subsystems |
-| [Portrait Photography](portrait-photography.md) | Portrait framing — field of view (~86°), subject size vs distance, and the optimal portrait distance |
-| [Distortion Renders](distortion-renders.md) | Ray-traced projections for all film-plane and tilt-swing configurations |
+| [Film Plane Distortion](distortion-renders.md) | How tilt and swing change the image: projection geometry and ray-traced renders |
 | [Equipment Layout](equipment-layout-report.md) | Shadow-free end-zone layout — optical clearance proof, IBC Y-stacking, new rail positions |
 | [Component Dependency Map](component-dependency-map.md) | System component registry, diagram index, and change propagation guide |
 | [Component Dimension Audit](component-dimension-audit.md) | Purchased-part dimensional reconciliation — real product sizes vs as-drawn, with datasheet links |
@@ -501,7 +493,6 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Hinged Light-Trap Panel](hinged-panel-report.md) | Stepped cargo-door panel with revolving drum light trap, ~56° transport swing about the pivot, and light seal design |
 | [IBC Stacking System](ibc-stacking-report.md) | 2×2 IBC stack with welded stacking frame, external bulkhead ports, and internal pipe routing |
 | [Perimeter Walkway](walkway-report.md) | 4-section walkway system — wall-cantilevered, right-end cantilever rectangle, and lift-out designs with zero tray contact |
-| [Right Walkway Cantilever (decision record)](right-walkway-cantilever-study.md) | Decision record (adopted, rev12): why the ceiling-hung right walkway was replaced by a cantilever rectangle tied to the IBC frame + side walls — and the first-order load check. As-built in [Walkway §4](walkway-report.md). |
 | [Process Comparison (alt processes)](process-comparison.md) | Cost comparison of the alternative photographic processes considered and rejected (gum bichromate, Van Dyke Brown, salt, Ilford RC, Liquid Light) vs the chosen cyanotype — the procurement is in the [Chemistry Shopping List](chemistry-shopping-list.md). |
 | [Plumbing](plumbing-report.md) | Two plumbing panels &mdash; the Corridor Plumbing Panel (pumps, accumulator, diverters, valves in the IBC corridor) and the Pinhole Wall Plumbing Panel (wet-end 3-stage filter loop), with pipe routing and the interactive 3D water model |
 | [Walkway Pipe Routing](walkway-routing-sections.md) | Five cross-sections scanning pinhole wall &rarr; corridor, showing the pipe-routing envelope under and around the right walkway and the clearance/interference points they surface |

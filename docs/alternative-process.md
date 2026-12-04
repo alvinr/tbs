@@ -376,7 +376,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] A0.3.3 — Stir until fully dissolved (yellow-orange).
 - [ ] A0.3.4 — Label it **PART B — POTASSIUM FERRICYANIDE**.
 
-> **Storage:** Part A and Part B keep 6–8 weeks in sealed dark bottles. Mixed together, the working sensitizer lasts 4–6 hours — mix only what the session needs.
+> **Storage:** Part A and Part B keep 6–8 weeks in sealed dark bottles. Mixed together, the working sensitizer lasts 4–6 hours, including its 2-hour chill (A2.4) — mix only what the session needs.
 
 #### A0.4 Equipment Checklist
 Everything below is in the [Master Shopping List](master-shopping-list.md?system=print-tools,safety) (print-tools + safety).
@@ -385,7 +385,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] A0.4.1 — Part A bottle (with dichromate), sealed and labeled ◆
 - [ ] A0.4.2 — Part B bottle, sealed and labeled
 - [ ] A0.4.3 — 3 × 2-liter graduated mixing jugs
-- [ ] A0.4.4 — Funnel, stirring rod and paper filters
+- [ ] A0.4.4 — Funnel, stirring rod, paper filters, a dark sealable container (≥3 L) for the mixed sensitizer and an ice chest with ice packs (sundries, bought locally)
 - [ ] A0.4.5 — Digital scale (1 g resolution)
 - [ ] A0.4.6 — 18" foam rollers + 2 roller trays (one set per coat)
 - [ ] A0.4.7 — 4" foam brushes (edges)
@@ -495,13 +495,15 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 | **Working sensitizer** | **~<!-- BEGIN fact:sensitizer_l_per_print -->2.2<!-- END fact:sensitizer_l_per_print --> L** |
 
 - [ ] A2.4.1 — Put on gloves, goggles, face shield and chemical-resistant clothing. ◆
-- [ ] A2.4.2 — Pour equal volumes of Part A and Part B (from the chemistry prep shelf) into the third jug.
-- [ ] A2.4.3 — Stir gently (it turns yellow-green).
-- [ ] A2.4.4 — Check the mix for green crystals: potassium ferric oxalate, which Ware filters out of his sensitizer ([Ware, *Cyanomicon* pp219–222](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)).
-- [ ] A2.4.5 — Crystals present: pour the mix through a paper filter in the funnel into the roller tray; the used filter goes with the chromium waste (§6.6). ◆
-- [ ] A2.4.6 — No crystals: pour it into the roller tray.
+*Mix at least 2 hours before coating: the mix is chilled so potassium ferric oxalate crystallizes out, then filtered off, per Ware ([Ware, *Cyanomicon* pp219–222](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)).*
 
-> **Mixed sensitizer:** work quickly; coat straight away.
+- [ ] A2.4.2 — Pour equal volumes of Part A and Part B (from the chemistry prep shelf) into the dark sealable container.
+- [ ] A2.4.3 — Stir gently (it turns yellow-green).
+- [ ] A2.4.4 — Seal the container and set it in the ice chest, packed with ice packs, for at least 2 hours.
+- [ ] A2.4.5 — Pour the chilled mix through a paper filter in the funnel into the roller tray; the green crystals stay in the filter.
+- [ ] A2.4.6 — Put the used filter and its crystals with the chromium waste (§6.6). ◆
+
+> **Mixed sensitizer:** once filtered, work quickly; coat straight away.
 
 #### A2.5 Applying the Sensitizer
 **Aim to finish within 20 minutes.**

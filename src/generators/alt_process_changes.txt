@@ -44,8 +44,8 @@
 == phase2
 >> replace: - [ ] Put on nitrile gloves, UV-blocking glasses and the apron.
 - [ ] Put on gloves, goggles, face shield and chemical-resistant clothing. ◆
->> replace: - [ ] Crystals present: pour the mix through a paper filter in the funnel into the roller tray.
-- [ ] Crystals present: pour the mix through a paper filter in the funnel into the roller tray; the used filter goes with the chromium waste (§6.6). ◆
+>> replace: - [ ] Seal the used filter and its crystals in a waste bag.
+- [ ] Put the used filter and its crystals with the chromium waste (§6.6). ◆
 >> replace: - [ ] Keep the gloves, glasses and apron on through coating.
 - [ ] Keep the gloves, goggles, face shield and chemical-resistant clothing on through coating. ◆
 >> after: - [ ] Set the **tray** and **roller** aside for cleanup (§5.1.5) — never pour leftover sensitizer down a drain.

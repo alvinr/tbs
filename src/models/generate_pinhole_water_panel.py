@@ -405,6 +405,8 @@ def kit(part="all", p02_on_corridor=False, ibc3_cap_split=False):
 DIST_BLOCK_Z = cp.PANEL_TOP_Z + 150   # Cct-C busbar center: on the rear panel's FRONT face above the pump shirt (top Z1900),
 #   facing the operator; its cables run down the shirt/rear-panel chase
 DIST_BLOCK_X = cp.BACK_X - 24          # busbar center X (48 deep off the rear panel's front face)
+P04_DROP_X = ov.PWP_PANEL_X0 + 20       # P-04's Cct-C2 branch drops at the skid backing's pinhole-side edge, clear of the filters
+P04_BODY_X = ov.PWP_FILTER_X1 + 30      # P-04 body-center X on the filter skid
 TAP_YD = ov.PROC_TRAY_YD_NEAR - 11     # 69 — blue trunk / TAP-01 / BV-04 lane: butts the tray near rim (Yd80)
 BV04_Z = 1010                          # BV-04 (TAP-01 isolation) center Z
 
@@ -633,7 +635,8 @@ def panel_power(include_switch=True, part="all"):
     single feed run + everything, byte-identical."""
     do_corr = part in ("all", "corridor")
     do_link = part in ("all", "ep_link")
-    PWR = "#2980B9"                                 # Cct-C color (blue) — matches fuse C (was purple = same as Cct-D, confusing)
+    from tbs_constants import C_CCT_C1
+    PWR = C_CCT_C1                                  # Cct-C color (magenta) — matches fuse C; distinct from every water color
     cr = 4                                          # thin 16 AWG conductor (was 7 — too fat; crowded the fuse-D feed + battery − riser)
     p = []
     TY, TZ = 20, ov.C_HGT - 13                       # pinhole-wall ceiling trunking line (Yd20), per electrical.skp
@@ -641,8 +644,8 @@ def panel_power(include_switch=True, part="all"):
     BKX = (cp.SHIRT_X + cp.EQT + cp.BACK_X) / 2       # bus lane: the middle of the shirt / rear-panel chase
     by  = cp.CTR_Y                                    # 1181 — corridor center (tote-free, between back uprights)
     fr = ov.BB_OD / 2
-    pwr_edge_x = ov.PWP_PANEL_X0 + 20                # pinhole-side plywood edge — P-04's Cct-C drops here, clear of the filters (X3161+); then runs across to the pump
-    p04_body_x = ov.PWP_FILTER_X1 + 30               # P-04 body-center X on the filter skid (tray-drain pump relocated here from the corridor)
+    pwr_edge_x = P04_DROP_X
+    p04_body_x = P04_BODY_X
     epx = 1979                                       # EP fuse-block C X (electrical.skp)
     swx = epx + 200                                  # 2179 — master switch 200mm toward the IBC end (clear of the EP kit)
     z_lo = cp.PSTACK['P-01'] + 90                     # 705  — lowest pump tap
@@ -673,7 +676,7 @@ def panel_power(include_switch=True, part="all"):
     jog_yd = cp.SPINE_RISER_YD - cp.RP - 8            # the bus passes the X4 leg on its −Yd side (the S-05 / S-03 lines hold the +Yd side)
     def _jog(top, bot):                               # a vertical drop at (BKX, by) from top to bot, dog-legged around the X4 leg
         return [(BKX, by, x4z + 40), (BKX, jog_yd, x4z + 40), (BKX, jog_yd, x4z - 40), (BKX, by, x4z - 40)] if bot < x4z < top else []
-    feed = [(fx, fy, fz), (_rx, fy, fz), (_rx, 65, fz), (_rx, 65, TZ), (_rx, TY, TZ), (pwr_edge_x, TY, TZ),   # exit the switch REAR, jog −X clear of the battery − riser (at Yd100), tuck to Yd65 (front of fuses/busbar, behind the MPPT cross member), rise
+    feed = [(fx, fy, fz), (fx, 60, fz), (_rx, 60, fz), (_rx, 60, TZ), (_rx, TY, TZ), (pwr_edge_x, TY, TZ),   # straight back off the switch LOAD terminal through its fascia hole to Yd60 (behind the C1/C2 line lane at Yd75), jog −X, rise behind the MPPT cross member (under the Yd85 AC line)
             (cx_clear, TY, TZ), (cx_clear, by, TZ), (cx_clear, by, urz),   # ceiling to the clear drop lane, +Yd to the block Yd, DROP to under the rail
             (cx_clear, by, zc + 45)]                       # straight down the chase onto the busbar top
     if part == "all":
@@ -687,7 +690,7 @@ def panel_power(include_switch=True, part="all"):
     if part == "all" or do_corr:
         # P-clip supports on the corridor-exposed part of the feed (the Yd-traverse + the drop onto the
         # dist block, out past the ceiling trunk) — mirrors the plumbing pipe-support-clips.
-        p.append(draw.ruby_clip_run("Cct C feed", feed[6:], spacing=450))
+        p.append(draw.ruby_clip_run("Cct C feed", feed[6:]))
     # ── P-04 (tray-drain pump, relocated to the filter skid) taps the trunk off the master-switch
     #    feed → drops down the pinhole wall (Yd20, behind the skid) → into P-04's body from the wall
     #    side.  (P-02 is now a corridor-column pump — wired off the corridor bus below.) ──
@@ -697,10 +700,11 @@ def panel_power(include_switch=True, part="all"):
         # Route AROUND the filters: -X to the pinhole-side plywood edge, DROP the edge at the Yd20 wall
         # lane (clear of F-1/F-2/F-3 at X3161+), run +X below the filter sumps to under P-04, then tap
         # +Yd into P-04's body.  Never passes through a filter or the Yd104 skid-plumbing plane.
-        _p04br = [(pwr_edge_x, TY, TZ), (pwr_edge_x, TY, p4z),
-                  (p04_body_x, TY, p4z), (p04_body_x, p4ty, p4z)]
+        fy04 = ov.EQPANEL_T + cr                      # on the backing's face (the Yd20 wall lane would sink 2mm into the 18mm ply)
+        _p04br = [(pwr_edge_x, fy04, TZ), (pwr_edge_x, fy04, p4z),
+                  (p04_body_x, fy04, p4z), (p04_body_x, p4ty, p4z)]
         p.append(draw.ruby_pipe_run("Cct C branch P-04 (filter skid)", _p04br, cr, color=PWR))
-        p.append(draw.ruby_clip_run("Cct C branch P-04", _p04br, spacing=400))
+        p.append(draw.ruby_clip_run("Cct C branch P-04", _p04br, avoid=draw.run_boxes(p04_suction_pts(), HOSE_HYDROMAXX_OD / 2)))
         # ── 12V DISTRIBUTION BLOCK on the REVERSE of the corridor panel + bus + back-taps to pumps ──
         _ys = [by] + [cp.DSW_LINE_YD[k] for k in ("P-05", "P-03")]       # every cable lane leaving the busbar's bottom face
         _y0, _y1 = min(_ys) - 25, max(_ys) + 12
@@ -711,11 +715,13 @@ def panel_power(include_switch=True, part="all"):
         bus_pts = [(BKX, by, zc)] + _jog(zc, z_lo) + [(BKX, by, z_lo), (xin, by, z_lo)]   # block → down the chase (around the X4 crossing) to P-01 (P-02 tees off below)
         p.append(draw.ruby_pipe_run("Cct C bus + P-01 elbow tap (rear)", bus_pts, cr, color=PWR))
         # P-clips carrying the pump-feed bus down the rear of the corridor plumbing panel.
-        p.append(draw.ruby_clip_run("Cct C pump bus", bus_pts, spacing=380))
+        p.append(draw.ruby_clip_run("Cct C pump bus", bus_pts))
         # Drain pumps P-05 / P-03 are switched locally: bus → through the panel + shirt → the S-05 / S-03
         # switch on the near-upper board (line) → back behind the pump → pump tap (load).
         p += cp.drain_pump_switches()
         sw_x = cp.DSW_X + cp.DSW_W                        # switch box +X face — cables enter here
+        pump_bodies = [((cp.PXC - cp.PVB_R, cp.CTR_Y - cp.PVB_R, z0), (cp.PXC + cp.PVB_R, cp.CTR_Y + cp.PVB_R, z0 + cp.PVB_H + cp.PCAP_H))
+                       for z0 in cp.PSTACK.values()]          # clip keep-outs: the pump bodies the switch cables run beside
         for pump in ("P-05", "P-03"):
             ly = cp.DSW_LINE_YD[pump]                     # own riser lane off the block, clear of the feed drop (by)
             zl = cp.DSW_Z0[pump] + cp.DSW_LINE_DZ[pump]
@@ -732,13 +738,14 @@ def panel_power(include_switch=True, part="all"):
             load.append((xin, cp.DSW_LOAD_YD, ztap))
             p.append(draw.ruby_pipe_run(f"Cct C {pump} switch line (bus -> {pump.replace('P', 'S')})", line, cr, color=PWR))
             p.append(draw.ruby_pipe_run(f"Cct C {pump} switch load ({pump.replace('P', 'S')} -> {pump})", load, cr, color=PWR))
-            p.append(draw.ruby_clip_run(f"Cct C {pump} switch cables", line[-2:], spacing=60))
+            p.append(draw.ruby_clip_run(f"Cct C {pump} switch line", line, avoid=pump_bodies))
+            p.append(draw.ruby_clip_run(f"Cct C {pump} switch load", load, avoid=pump_bodies))
         # corridor branch tap: P-02 (in P-04's vacated slot)
         for label, key in (("P-02", "P-04"),):
             z = cp.PSTACK[key] + 90
             _br = [(BKX, by, z), (xin, by, z)]
             p.append(draw.ruby_pipe_run(f"Cct C branch {label}", _br, cr, color=PWR))
-            p.append(draw.ruby_clip_run(f"Cct C branch {label}", _br, spacing=100))
+            p.append(draw.ruby_clip_run(f"Cct C branch {label}", _br))
     return "\n".join(p)
 
 
@@ -746,6 +753,24 @@ def panel_power(include_switch=True, part="all"):
 # P-04 (sump pump) · SV-02 (sample tap) · 3W-DV-02 diverter, in a row under F1 / F2 / F3.
 # Facing the pinhole wall, right→left = P-04 (low X, beside F1) → SV-02 → DV-02 (high X).
 # The sump pickup feeds P-04 directly here.  SROW_YD/SROW_Z0 single-sourced above (near LABEL_POINTS).
+def p04_suction_pts():
+    """Tray sump → P-04 IN route (the 1in suction hose) — the run and the clip keep-outs both use THIS."""
+    sfz = ov.PROC_TRAY_FLOOR_Z_LOW - ov.PROC_TRAY_SUMP_Z + 3
+    rh, rp = HOSE_HYDROMAXX_OD / 2, cp.RP
+    HOSE_YD = SKID_CLIP_YD + rh - rp                     # its wall lane: one clip block off the ply at its own radius
+    p04_in = cp.pump_in(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)
+    riser_top_z = ov.WALKWAY_H                           # reach the wall at the walkway deck level, then rise up the wall
+    wall_run_z = ov.SUMP_SUCTION_WALL_RUN_Z              # along-wall run ABOVE the near-walkway cantilever wall-plates
+    return [(ov.PROC_TRAY_DRAIN_X, SROW_YD, sfz),       # strainer foot at the sump bottom
+            (ov.PROC_TRAY_DRAIN_X, SROW_YD, riser_top_z),
+            (ov.PROC_TRAY_DRAIN_X, HOSE_YD, riser_top_z),
+            (ov.PROC_TRAY_DRAIN_X, HOSE_YD, wall_run_z),
+            (p04_in[0] - 40, HOSE_YD, wall_run_z),
+            (p04_in[0] - 40, HOSE_YD, p04_in[2]),
+            (p04_in[0] - 40, SROW_YD, p04_in[2]),
+            p04_in]
+
+
 def skid_row():
     """The relocated tray-sump processing row on the filter skid (P-04 · SV-02 · 3W-DV-02).
     Bodies only for now — plumbing (sump→P-04→SV-02→DV-02→F1 / waste) follows in Increment 2."""
@@ -789,22 +814,9 @@ def skid_plumbing(part="all"):
     rp = ov.PUMP_PIPE_OD / 2
     lz = SROW_Z0 + 162                                   # 1312 — row line AT P-04's OUT-port height (straight run, no dog-leg)
     # ── Leg 1: tray sump pickup → P-04 IN  (DIRECT — deletes the long corridor ribbon) ──
-    sfz = ov.PROC_TRAY_FLOOR_Z_LOW - ov.PROC_TRAY_SUMP_Z + 3
-    rh = HOSE_HYDROMAXX_OD / 2                           # the 1in suction hose (OD 1.29in)
-    HOSE_YD = SKID_CLIP_YD + rh - rp                     # its wall lane: one clip block off the ply at its own radius
     p04_in = cp.pump_in(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)   # (3220,130,1312)
-    sfoot = (ov.PROC_TRAY_DRAIN_X, SROW_YD, sfz)                         # (2399, 104, 3) — strainer in the well, DIRECTLY under the riser (Yd104 also clears the blue trunk at Yd69)
-    riser_top_z = ov.WALKWAY_H                                          # 140 — reach the wall at the walkway deck level (the −Yd turn), then rise up the wall before turning to the panel
-    wall_run_z  = ov.SUMP_SUCTION_WALL_RUN_Z                            # along-wall horizontal height — ABOVE the near-walkway cantilever wall-plates (top Z200) so neither the pipe nor its clips foul a cantilever (single-sourced; the pinhole-wall elevation reads the same constant)
-    p.append(draw.ruby_pipe_run("Tray sump -> P-04 suction",
-        [sfoot,                                                          # strainer foot at the sump bottom
-         (ov.PROC_TRAY_DRAIN_X, SROW_YD, riser_top_z),                   # RISER up through the walkway grate to 150mm above the deck (no tall wall riser)
-         (ov.PROC_TRAY_DRAIN_X, HOSE_YD, riser_top_z),             # 90° TURN toward the pinhole wall (−Yd to the clip plane) at the walkway deck level
-         (ov.PROC_TRAY_DRAIN_X, HOSE_YD, wall_run_z),              # RISE vertically up the wall to clear the cantilever wall-plates (top Z200) BEFORE turning to the panel
-         (p04_in[0] - 40, HOSE_YD, wall_run_z),                   # 90° TURN along the pinhole wall: +X above the plates, hugging the ply, toward P-04
-         (p04_in[0] - 40, HOSE_YD, p04_in[2]),                     # climb the panel face to P-04's IN height
-         (p04_in[0] - 40, SROW_YD, p04_in[2]),                          # +Yd back to the P-04 IN lane
-         p04_in], rh, color=draw.C_IBC_BROWN, elbow_r=rh))                           # short lead into P-04's IN port
+    rh = HOSE_HYDROMAXX_OD / 2                           # the 1in suction hose (OD 1.29in)
+    p.append(draw.ruby_pipe_run("Tray sump -> P-04 suction", p04_suction_pts(), rh, color=draw.C_IBC_BROWN, elbow_r=rh))                           # short lead into P-04's IN port
     p.append(cp.sump_strainer_foot())                                  # shared single source (same part in the corridor sump)
     # ── Leg 2: P-04 OUT → (SV-02 tap) → DV-02 IN, along the row at lz ──
     p04_out = cp.pump_out(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)   # (3380,130,1312)
@@ -924,7 +936,7 @@ def skid_plumbing(part="all"):
     # clips sit in the clear gaps BETWEEN the near-walkway cantilevers (Near 5 X2576-2696,
     # Near 6 X3033-3153) so no support bracket lands on a cantilever arm/plate.
     for rx in (2520, 2830, 2980):                         # along-wall horizontal run (at wall_run_z)
-        p.append(wall_clip(rx, wall_run_z, SKID_CLIP_YD + HOSE_HYDROMAXX_OD / 2 - rp, False, HOSE_HYDROMAXX_OD / 2))
+        p.append(wall_clip(rx, ov.SUMP_SUCTION_WALL_RUN_Z, SKID_CLIP_YD + HOSE_HYDROMAXX_OD / 2 - rp, False, HOSE_HYDROMAXX_OD / 2))
     p.append(cp.clip_on_block("Skid riser P-clip", p04_in[0] - 40, 340, skid_face, SKID_CLIP_YD + HOSE_HYDROMAXX_OD / 2 - rp, True, rp=HOSE_HYDROMAXX_OD / 2))   # P-04 climb, low (joins the 600/1080 clips)
     # Corridor-drop riser clips (SV-01→DV-01, DV-02 waste, P-02→ACC-02) — on the extended skid ply.
     for rx, ryd, r in ((4400, DROP_YD, rp), (4434, DROP_YD, rp), (4503, DROP_YD, rp)):   # SV-01→DV-01, DV-02 waste, P-02→ACC-02 — the 3 corridor-drop risers

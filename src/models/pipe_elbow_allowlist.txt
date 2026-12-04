@@ -1,6 +1,5 @@
 # Pre-existing short elbow legs + ply penetrations (ratchet baseline — shrink this, never grow it)
 ACC-02 -> BV-05 (recycled spray) @vertex 8
-Battery + cable (2/0 AWG, MRBF → main disconnect) @diagonal leg 4
 Battery + cable (2/0 AWG, MRBF → main disconnect) @vertex 1
 DV-02 waste -> IBC-4 @vertex 15
 DV-02 waste -> IBC-4 @vertex 3
@@ -12,11 +11,3 @@ IBC-3 (Brown) tap -> ribbon (under-grate, to P-02) @vertex 2
 P-01 -> ACC-01 (in) @vertex 2
 P-02 -> ACC-02 (recycle spray) @vertex 10
 PV- feed (MC4 -> MPPT -) @vertex 3
-ply: Battery + cable (2/0 AWG, MRBF → main disconnect) → EP access panel (18mm ply, rebated to EP sides)
-ply: Cct C branch P-04 (filter skid) → Wall backing (18mm ply)
-ply: Cct C feed (EP master sw -> corridor dist block) → EP access panel (18mm ply, rebated to EP sides)
-ply: Main feed (disconnect → busbar +) → EP access panel (18mm ply, rebated to EP sides)
-ply: PV feed (MC4 -> array disconnect, top) → EP access panel (18mm ply, rebated to EP sides)
-ply: PV feed (array disconnect -> MPPT, top) → EP access panel (18mm ply, rebated to EP sides)
-ply: PV feed (array disconnect -> MPPT, top) → MPPT cross-member (18mm ply, spans EP sides, rebated)
-ply: PV- feed (MC4 -> MPPT -) → MPPT cross-member (18mm ply, spans EP sides, rebated)

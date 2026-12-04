@@ -794,13 +794,23 @@ def ruby_flex_run(name, waypoints, r, color=None, alpha=None,
                               r, color, alpha, n, seg, mute=mute))
         start = B
     return '\n'.join(out)
-def ruby_clip_run(name, waypoints, spacing=450.0, band=30.0, thick=12.0,
-                  color="#55575e", mute=0.0):
+def run_boxes(waypoints, r):
+    """Axis-aligned boxes (lo, hi) around each leg of a run of radius r — keep-out zones for ruby_clip_run."""
+    V = [tuple(float(c) for c in p) for p in waypoints]
+    return [(tuple(min(a[k], b[k]) - r for k in range(3)), tuple(max(a[k], b[k]) + r for k in range(3)))
+            for a, b in zip(V, V[1:])]
+
+
+def ruby_clip_run(name, waypoints, spacing=None, band=30.0, thick=12.0,
+                  color="#55575e", mute=0.0, avoid=()):
     """Saddle / P-clip pipe supports every ~`spacing` mm along a run's polyline, each thin along
     the LOCAL pipe axis and wider across (⊥ the run), bridging the run to its backing. Mirrors the
     plumbing-panel pipe-support-clips. Call it with the SAME point-list the run is drawn from, so
     the clips can never drift off the pipe. (The interference check treats 'clip' solids as intended
     pipe contact, not a clash.)"""
+    if spacing is None:
+        from tbs_constants import CABLE_CLIP_SP
+        spacing = CABLE_CLIP_SP
     V = [tuple(float(c) for c in p) for p in waypoints]
     out = []
     carry = spacing * 0.5
@@ -815,11 +825,25 @@ def ruby_clip_run(name, waypoints, spacing=450.0, band=30.0, thick=12.0,
         hi = L - band if k < last else L
         t = carry
         while t <= L:
-            c = _vadd(a, _vscale(u, min(max(t, lo), hi) if lo <= hi else L / 2))
             ax = max(abs(u[0]), abs(u[1]), abs(u[2]))
             sx = thick if abs(u[0]) == ax else band
             sy = thick if abs(u[1]) == ax else band
             sz = thick if abs(u[2]) == ax else band
+            half = (sx / 2, sy / 2, sz / 2)
+
+            def _clear(tt):          # the clip at tt overlaps no keep-out box (by more than 0.5mm)
+                cc = _vadd(a, _vscale(u, tt))
+                return all(any(cc[k] + half[k] <= lo_[k] + 0.5 or cc[k] - half[k] >= hi_[k] - 0.5 for k in range(3))
+                           for lo_, hi_ in avoid)
+            t0 = min(max(t, lo), hi) if lo <= hi else L / 2
+            if avoid and not _clear(t0):     # slide along the run (nearest first) until clear of every keep-out
+                for step in range(1, int(spacing / 10)):
+                    cand = [tt for tt in (t0 - step * 10, t0 + step * 10) if (lo if lo <= hi else 0) <= tt <= (hi if lo <= hi else L)]
+                    ok = [tt for tt in cand if _clear(tt)]
+                    if ok:
+                        t0 = ok[0]
+                        break
+            c = _vadd(a, _vscale(u, t0))
             out.append(ruby_box(f"{name} P-clip", c[0] - sx / 2, c[1] - sy / 2, c[2] - sz / 2,
                                 sx, sy, sz, color=color, mute=mute))
             t += spacing

@@ -743,6 +743,8 @@ BA_W       = 260     # battery bank width (mm) — 1× Renogy 100Ah Core (260 lo
 BA_H_LO    = 160     # battery bank bottom Z (mm) — sits on a 20mm pad on the Z140 grate deck [+10 for 25mm grate; was 150]
 BA_H_HI    = BA_H_LO + 211   # LOWER pack top Z (mm) = 160 + 211 (real Renogy 100Ah Core height); the upper pack stacks above (BA_STACK_TOP)
 BA_D       = 169     # battery bank depth from wall (mm) — real Renogy 100Ah Core width (side busbar terminals; the rev7 'slim-profile 120mm' assumption was wrong — see component-dimension-audit.md)
+BA_TERM_INSET = (30, 25)   # M8 terminal center inset from the case END (along BA_W) and from its long EDGE — ESTIMATE from the Renogy Core manual drawing (+ and − at opposite ends, on opposite long edges); confirm on the delivered battery
+CABLE_CLIP_SP = 450   # max cable support spacing (mm) — ABYC E-11: conductors supported at least every 18in; every cable P-clip run uses this
 
 # ── EP skinny-column layout (2026-07-06) — the EP is a tall NARROW column shifted left so it fits
 # inside the cantilever-limited widened walkway (column right edge = cantilever X2069 + 100mm = X2169);
@@ -1788,6 +1790,9 @@ C_PIPE_FRESH   = "#2979B8"   # Blue circuit — fresh water
 C_PIPE_RECYCLE = "#6B4A2E"   # Brown circuit — used / filtered-recycled water
 C_PIPE_WASTE   = "#2B2B2B"   # Black circuit — waste water
 C_PIPE_FITTING = "#9AA0A8"   # neutral PVC fitting / port-stub grey
+C_CCT_C1 = "#D81B7A"   # Circuit C1 (corridor pumps) cable — magenta: no water color is pink, so pump power never reads as a pipe
+C_CCT_C2 = "#F06EAA"   # Circuit C2 (tray-drain P-04) — the light tint of C1
+C_CCT_C_DK = "#9C1257" # darker magenta edge for Circuit C in 2D
 
 # ── Convenience summary (printed on import in debug mode) ────────────────────
 if __name__ == "__main__":

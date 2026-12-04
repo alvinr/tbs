@@ -83,24 +83,17 @@ def draw_bolt(ax, cx, cz, length, *, d=10, vertical=True, head=-1, end="nut", cs
         ax.add_patch(mpatches.Polygon(dome, closed=True, fc=RN, ec=C_OUT, lw=0.9, zorder=zb + 3))
 
 
-def tek_screw(ax, cx, cz, length, *, d=5, head=-1, csk=False, zb=11):
+def tek_screw(ax, cx, cz, length, *, d=5, head=-1, zb=11):
     """Self-drilling TEK screw in section (horizontal): small hex/washer head at the `head` end + a
-    tapered self-drill point at the far end. d = nominal Ø (M5 ~ to scale). csk = True → flush
-    countersunk flat head recessed into the face at the head end (no protruding head)."""
+    tapered self-drill point at the far end. d = nominal Ø (M5 ~ to scale)."""
     SHK = "#8A8F98"
     g = length / 2
     hu = -g if head < 0 else g
     ftip = g if head < 0 else -g
     into = 1 if head < 0 else -1
-    if csk:                                                                                                  # flared flat head → shank, one shape
-        tu = hu + into * d * 0.85
-        ax.add_patch(mpatches.Polygon([(cx + hu, cz - d), (cx + hu, cz + d), (cx + tu, cz + d / 2),
-                                       (cx + ftip, cz + d / 2), (cx + ftip, cz - d / 2), (cx + tu, cz - d / 2)],
-                                      closed=True, fc=SHK, ec=C_OUT, lw=0.7, zorder=zb))
-    else:
-        ax.add_patch(mpatches.Rectangle((cx - g, cz - d / 2), length, d, fc=SHK, ec=C_OUT, lw=0.6, zorder=zb))  # shank
-        ax.add_patch(mpatches.Rectangle((cx + hu - (d * 1.7 if head < 0 else 0), cz - d * 0.9),             # washer/hex head
-                                        d * 1.7, d * 1.8, fc=C_STEEL, ec=C_OUT, lw=0.7, zorder=zb + 1))
+    ax.add_patch(mpatches.Rectangle((cx - g, cz - d / 2), length, d, fc=SHK, ec=C_OUT, lw=0.6, zorder=zb))  # shank
+    ax.add_patch(mpatches.Rectangle((cx + hu - (d * 1.7 if head < 0 else 0), cz - d * 0.9),                 # washer/hex head
+                                    d * 1.7, d * 1.8, fc=C_STEEL, ec=C_OUT, lw=0.7, zorder=zb + 1))
     ax.add_patch(mpatches.Polygon([(cx + ftip, cz - d / 2), (cx + ftip, cz + d / 2),                        # drill point
                                    (cx + ftip + into * d * 1.2, cz)], closed=True, fc=SHK, ec=C_OUT, lw=0.5, zorder=zb))
 
@@ -508,8 +501,8 @@ def draw_sheet2():
     PLT_H   = (HT + FR_MARG) - PLT_Z
     for z0, z1 in [(PLT_Z, HB), (HT, PLT_Z + PLT_H)]:        # frame — open at the Ø150 hole for airflow
         draw_rect(ax, WALL_X - PLT_T, z0, PLT_T, z1 - z0, fc=C_ALUM, lw=1.3, zorder=5)
-    for tz in (PLT_Z + 16, PLT_Z + PLT_H - 16):             # FRAME → wall CRESTS: #14 TEK, CSK flush in the frame, OUTBOARD of the grille
-        tek_screw(ax, WALL_X - PLT_T + 11, tz, 22, d=5, head=-1, csk=True)
+    for tz in (PLT_Z + 16, PLT_Z + PLT_H - 16):             # FRAME → wall CRESTS: #14 TEK, OUTBOARD of the grille
+        tek_screw(ax, WALL_X - PLT_T + 11, tz, 22, d=5, head=-1)
     # ── Weatherproof louvre grille — screws to the AL frame (narrower than the frame) ──
     GX   = WALL_X - PLT_T                                    # grille mounts on the frame's exterior face
     GL_Z = HB - GL_MARG
@@ -528,7 +521,7 @@ def draw_sheet2():
         (GX - GL_W / 2, HT + 4), (GX - GL_W / 2 - 95, HT + 58))
     ann(ax, "4× M4 flat-ended screws — grille → tapped in the AL frame\n(short · flat end must NOT project past the frame back)",
         (GX - GL_W, GL_Z + 16), (GX - GL_W - 128, GL_Z - 6))
-    ann(ax, "Exterior AL frame (5mm · wider than the grille) — flat seat;\n4× #14 CSK TEK (flush) → corrugation CRESTS OUTBOARD of the grille,\nsealed over the valleys (blueprint: Sheet 4)",
+    ann(ax, "Exterior AL frame (5mm · wider than the grille) — flat seat;\n4× #14 TEK → corrugation CRESTS OUTBOARD of the grille,\nsealed over the valleys (blueprint: Sheet 4)",
         (WALL_X - PLT_T / 2, PLT_Z + 16), (WALL_X - PLT_T - 108, PLT_Z - 36))
 
     # ── Baffle duct housing — the top & bottom walls TURN OUT 90° at the fan end to form the duct flange ──
@@ -885,7 +878,7 @@ def draw_sheet4():
     draw_dim_v(ax, FR_W / 2 + 20, -FR_W / 2, FR_W / 2, f"{FR_W}mm", fs=9, color=C)
     leader(ax, br * 0.7, br * 0.7, FR_W - 50, 0, f"Ø{BORE}\nAIRFLOW BORE", fs=8, color=C, arrow_style="->", ha="right")
     leader(ax, M4_P, M4_P, FR_W / 2 + 60, M4_P - 60, f"4× M4 TAP (grille)\n{2 * M4_P}mm sq. pattern", fs=8, color=C, arrow_style="->", ha="left")
-    leader(ax, TEK_P, -TEK_P, FR_W / 2 + 60, -TEK_P + 60, f"4× Ø5.5 CLR + 90° CSK — #14 flat-head TEK → crests\n{2 * TEK_P}mm sq. (OUTBOARD of the grille)", fs=8, color=C, arrow_style="->", ha="left")
+    leader(ax, TEK_P, -TEK_P, FR_W / 2 + 60, -TEK_P + 60, f"4× Ø5.5 CLR — #14 TEK → crests\n{2 * TEK_P}mm sq. (OUTBOARD of the grille)", fs=8, color=C, arrow_style="->", ha="left")
     # ── SECTION A-A (thickness ×T_EXAG) ──────────────────────────────────────
     ax.text(SX + TSd / 2, FR_W / 2 + 48, "SECTION A–A", ha="center", fontsize=12, fontweight="bold", color=C)
     ax.text(SX + TSd / 2, FR_W / 2 + 26, "(frame thickness · fixings)", ha="center", fontsize=8, style="italic", color=C)
@@ -894,22 +887,20 @@ def draw_sheet4():
     for sgy in (-1, 1):
         ax.add_patch(mpatches.Rectangle((SX, sgy * M4_P - 5), TSd, 10, fc="white", ec=C, lw=1.0))                 # M4 TAP (solid = tapped; may be through)
         ax.add_patch(mpatches.Rectangle((SX, sgy * TEK_P - 4.5), TSd, 9, fc="white", ec=C, lw=1.0, ls=(0, (4, 2))))  # TEK — THROUGH the full thickness
-        for sv in (-1, 1):                                                                                          # 90° countersink at the exterior face (×T_EXAG deep)
-            ax.plot([SX, SX + 2.75 * T_EXAG], [sgy * TEK_P + sv * 11, sgy * TEK_P + sv * 4.5], color=C, lw=1.0)
     draw_dim_h(ax, SX, SX + TSd, -FR_W / 2 - 16, f"{FR_T}mm", fs=9, color=C, above=False)
     ax.text(SX - 12, FR_W / 2 - 8, "EXTERIOR\n(grille side)", ha="right", va="top", fontsize=7, color=C)
     ax.text(SX + TSd + 12, FR_W / 2 - 30, "→ to\ncorrugated\nwall", ha="left", va="top", fontsize=7, color=C)
     ax.text(SX + TSd / 2, 0, "Ø150\nBORE\n(open)", ha="center", va="center", fontsize=7, style="italic", color=C)
     leader(ax, SX + TSd * 0.55, M4_P, SX + 75, M4_P - 42, "M4 TAP (grille screw) — SHORT screw:\nflat end must NOT project past the frame back", fs=7, color=C, arrow_style="->", ha="left")
-    leader(ax, SX + TSd, TEK_P, SX + 115, TEK_P + 20, "Ø5.5 THROUGH + 90° CSK (frame → wall)\n#14 flat-head TEK, flush, into the crest", fs=7, color=C, arrow_style="->", ha="left")
+    leader(ax, SX + TSd, TEK_P, SX + 115, TEK_P + 20, "Ø5.5 THROUGH (frame → wall)\n#14 TEK into the corrugation crest", fs=7, color=C, arrow_style="->", ha="left")
     draw_notes(ax, [
         "Material: 6061-T6 aluminum · 380×380×5mm · Ø150 airflow bore (deburr all edges). Seats an 8in louvre grille (flange ≤280mm square).",
         "GRILLE → FRAME: 4× M4 tapped holes (may be through); flat-ended M4 screws SHORT so the flat end does NOT project past the frame's back face onto the corrugation.",
-        "FRAME → WALL: 4× Ø5.5 clearance, 90° countersunk on the exterior face (corners, outboard of the grille) for #14 flat-head TEK self-drilling screws, flush into the corrugation CRESTS; silicone/flashing bead over the valleys (no through-bolt).",
+        "FRAME → WALL: 4× Ø5.5 clearance (corners, outboard of the grille) for #14 TEK self-drilling screws into the corrugation CRESTS; silicone/flashing bead over the valleys (no through-bolt).",
     ], -235, -262, 26, fs=8, color=C)
     title_block(ax, "SHEET 4 OF 4",
                 drawing_title="FAN-A GRILLE AL MOUNTING FRAME",
-                subtitle="6061-T6 · 380×380×5mm · Ø150 bore · 4× M4 tap (grille) · 4× Ø5.5 CSK (#14 flat-head TEK → crests) · monochrome",
+                subtitle="6061-T6 · 380×380×5mm · Ø150 bore · 4× M4 tap (grille) · 4× Ø5.5 (#14 TEK → crests) · monochrome",
                 scale_note=f"FRONT VIEW 1:1 (holes shown for clarity) · SECTION thickness ×{T_EXAG} · mm",
                 doc_id="TBS-LT · Light Trap & Ventilation")
     plt.savefig(os.path.join(DIAGRAMS_DIR, "ventilation-sheet4.png"), dpi=DIAGRAM_DPI, bbox_inches="tight",

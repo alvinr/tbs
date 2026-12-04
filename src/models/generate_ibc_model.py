@@ -262,7 +262,7 @@ def cap_ports(yd, z0):
 def top_caps(fitted=(), fitted_out=()):
     """Cary 26WA34 two-port top cap on every tote. Each port carries a line fitting (named in `fitted` for the
     corridor-side port, `fitted_out` for the outer port) or a plug (the outer one is the Cary 26WA41, its manual vent
-    kept shut). Every tote breathes through a Cary 26WA46 pressure/vacuum vent in a hole cut in the bottle top
+    kept shut). Every tote breathes through a Cary 26BX34 pressure/vacuum vent in a hole cut in the bottle top
     beside the cap, toward the outer wall, held by a locknut inside."""
     parts = []
     for nm, yd, z0, _ in TOTES:
@@ -270,7 +270,7 @@ def top_caps(fitted=(), fitted_out=()):
         parts.append(draw.ruby_cylinder(f"{nm} top cap (Cary 26WA34)", ix, yd + IBC_D / 2, zt - IBC_CAP_H,
                                         IBC_CAP_D / 2, IBC_CAP_H, color="#2F6FB5", axis="z"))
         to_corr = 1 if yd < IBC_FAR_Y else -1
-        parts.append(draw.ruby_cylinder(f"{nm} breather hole (Cary 26WA46, 2-1/2in cut)", ix,
+        parts.append(draw.ruby_cylinder(f"{nm} breather hole (Cary 26BX34, 2-1/2in cut)", ix,
                                         yd + IBC_D / 2 - to_corr * IBC_BREATHER_OFF, z0 + IBC_BOTTLE_TOP_Z,
                                         IBC_BREATHER_HOLE_D / 2, 1, color="#E02020", axis="z"))
         if nm not in fitted_out:

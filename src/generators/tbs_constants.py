@@ -1711,6 +1711,8 @@ FAN_FRAME_W = 172    # fan frame width (mm), across the duct — datasheet
 FAN_FRAME_H = 150    # fan frame height (mm) — datasheet drawing (150 ±0.5)
 FAN_VENTURI_D = 144.5  # fan venturi (bore) diameter (mm) — datasheet
 FAN_HOLE_SP = 162    # mounting-hole spacing across the frame (mm), 8× Ø4.3 — datasheet
+FAN_HOLE_SP_V = 133.3  # mounting-hole spacing up the frame (mm) — datasheet
+FAN_FLANGE_T = 3     # fan frame end-flange thickness (mm) carrying the Ø4.3 holes (4 per face) — datasheet side view
 FAN_A_H     = 2000   # fan A center height AFF (mm) — below the X1 fill port (Z2250) on the sealed end wall, in the clear plumbing corridor (was 2200, which the taller 1000L stack would have buried)
 FAN_B_H     = 700    # fan B center height AFF (mm — LOW; intake near floor). Raised 600→700 (2026-08-31, +100mm).
 # Yd (width) positions — cross-ventilation diagonal: low intake (cargo-door

@@ -24,7 +24,7 @@ from tbs_constants import (
 )
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_rect, leader, draw_notes
 from tbs_title_block import title_block
-from tbs_constants import DIAGRAM_DPI, RAIL_X_L, FAN_DRAW_W, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
+from tbs_constants import DIAGRAM_DPI, RAIL_X_L, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, FAN_DRAW_W, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
 
 # ── Local palette (not in tbs_constants — specific to this diagram) ──────────
 C_SOLAR = "#D4EDDA"   # evap cooler fill
@@ -573,40 +573,46 @@ def draw_sheet2():
 
     # ── Fan flange (blue) simply BUTTS UP against the turned-out duct flange; M4 screws through the fan's Ø4.3
     #    screws pass through both flanges ──
-    for z0, z1 in [(wz0, HB), (HT, wz1)]:                    # fan flange face — butts the grey duct flange at FX
+    for z0, z1 in [(wz0, HB), (HT, wz1)]:                    # fan ADAPTER plate (Ø150 bore) — butts the grey duct flange at FX
         draw_rect(ax, FX, z0, FL_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
-    for bz in (DZ - FL_OH / 2, DZ + DH + FL_OH / 2):        # M4 through the butted flanges (grey duct flange + blue fan flange)
-        draw_bolt(ax, FX - (SK - FL_T) / 2, bz, SK + FL_T, d=4, vertical=False, head=-1, end="nut", zb=7)
-    ann(ax, "Duct walls TURN OUT 90° into the duct flange; the fan\nflange simply BUTTS UP — M4 screws through the fan's\n8× Ø4.3 holes pass through both flanges · same both fans",
+    for bz in (DZ - FL_OH / 2, DZ + DH + FL_OH / 2):        # M5 + nut through the butted duct flange + adapter plate
+        draw_bolt(ax, FX - (SK - FL_T) / 2, bz, SK + FL_T, d=5, vertical=False, head=-1, end="nut", zb=7)
+    FB = FX + FL_T                                           # fan body seats on the adapter plate
+    for sz in (FCZ - FAN_HOLE_SP / 2, FCZ + FAN_HOLE_SP / 2):   # fan → plate: M4 through the fan's 3mm front flange, into M4 taps
+        draw_bolt(ax, FB - (FL_T - FAN_FLANGE_T) / 2, sz, FL_T + FAN_FLANGE_T, d=4, vertical=False, head=1, end="tapped", zb=9)
+        draw_rect(ax, FB, sz - 5, FAN_FLANGE_T, 10, fc="#9AA4B0", lw=0.6, zorder=8)                                   # fan flange ear
+    ann(ax, "Duct walls TURN OUT 90° into the duct flange; the 5mm fan\nADAPTER plate butts it — 4× M5 + nut through both · same both fans",
         (FX + FL_T / 2, DZ + DH + FL_OH / 2), (FX + 30, wz1 + 20))
+    ann(ax, f"Fan → adapter plate: 4× M4 through the fan's 3mm front-flange\nØ4.3 holes ({FAN_HOLE_SP}×{FAN_HOLE_SP_V}mm) into M4 taps in the plate",
+        (FB + FAN_FLANGE_T, FCZ - FAN_HOLE_SP / 2), (FB + 300, DZ - 25))
 
     # ── Panel fan body ────────────────────────────────────────────────────────
-    draw_rect(ax, FX, FCZ - FAN_FRAME_W / 2, PF_BD, FAN_FRAME_W,
+    draw_rect(ax, FB, FCZ - FAN_FRAME_W / 2, PF_BD, FAN_FRAME_W,
               fc=C_ALUM, lw=1.8, zorder=5)
     # Fan shown IN PROFILE (axis horizontal, air flows L→R along X) — consistent
     # with this section and the 3D model. (Was a face-on circle, which read as a
     # vertical axis.)
-    draw_rect(ax, FX, FCZ - FAN_VENTURI_D / 2, PF_BD, FAN_VENTURI_D, fc="#E8EEF4", lw=0.8, zorder=5.5)  # venturi
-    ax.plot([FX - 10, FX + PF_BD + 10], [FCZ, FCZ],
+    draw_rect(ax, FB, FCZ - FAN_VENTURI_D / 2, PF_BD, FAN_VENTURI_D, fc="#E8EEF4", lw=0.8, zorder=5.5)  # venturi
+    ax.plot([FB - 10, FB + PF_BD + 10], [FCZ, FCZ],
             color=C_CL, lw=0.9, ls=(0, (6, 3)), zorder=7)                              # axis CL
     hub_d, hub_l = PF_R * 0.40, PF_BD * 0.58                                           # motor hub
-    draw_rect(ax, FX + (PF_BD - hub_l) / 2, FCZ - hub_d / 2, hub_l, hub_d,
+    draw_rect(ax, FB + (PF_BD - hub_l) / 2, FCZ - hub_d / 2, hub_l, hub_d,
               fc=C_STEEL, lw=1.0, zorder=8)
     for sgn in (-1, 1):                                                                # impeller blades
         for bxo in (0.32, 0.50, 0.68):                                                 # (pitched, in profile)
-            xb = FX + PF_BD * bxo
+            xb = FB + PF_BD * bxo
             ax.plot([xb - 5, xb + 5], [FCZ + sgn * hub_d / 2, FCZ + sgn * (PF_R - 6)],
                     color=C_DIM, lw=1.3, alpha=0.55, zorder=7)
-    ax.text(FX, FCZ + PF_R + 10, "INLET\n(air enters)",
+    ax.text(FB, FCZ + PF_R + 10, "INLET\n(air enters)",
             ha="center", va="bottom", fontsize=7.0, color=C_CL, fontweight="bold", zorder=10)
-    ax.text(FX + PF_BD, FCZ + PF_R + 10, "OUTLET\n(air exits)",
+    ax.text(FB + PF_BD, FCZ + PF_R + 10, "OUTLET\n(air exits)",
             ha="center", va="bottom", fontsize=7.0, color="#D32F2F", fontweight="bold", zorder=10)
-    ax.text(FX + PF_BD / 2, FCZ - PF_R - 10,
+    ax.text(FB + PF_BD / 2, FCZ - PF_R - 10,
             "← FAN AXIS HORIZONTAL →\nair flows along this axis",
             ha="center", va="top", fontsize=7.0, color=C_DIM, style="italic", zorder=10)
 
     # ── Wiring run ────────────────────────────────────────────────────────────
-    wr_x = FX + PF_BD + 5
+    wr_x = FB + PF_BD + 5
     wr_z = FCZ - PF_R * 0.35
     ax.plot([wr_x, wr_x + 80], [wr_z, wr_z],
             color=C_PIPE, lw=2.5, solid_capstyle="round", zorder=5)
@@ -614,7 +620,7 @@ def draw_sheet2():
             "16 AWG wiring → Cct A/B\n→ electrical panel\n(all inside container)",
             ha="left", va="center", fontsize=7.5, color=C_PIPE, zorder=10)
 
-    ax.text(FX + PF_BD + 25, FCZ + FAN_FRAME_W / 2 + 10,
+    ax.text(FB + PF_BD + 25, FCZ + FAN_FRAME_W / 2 + 10,
             f"AXIAL FAN — Orion OD172SAP-12HB, {FAN_FRAME_W}×{FAN_FRAME_H}×{FAN_BODY_D}mm · Cct A/B · {FAN_DRAW_W:g}W · 230 CFM\n"
             f"Fan A (exhaust, this sheet): L-bracket wraps the hole edge + Tek screws · Fan B: plywood panel via tee-nuts (SHEET 3)",
             ha="left", va="bottom", fontsize=8.0, fontweight="bold", color=C_OUT, zorder=10)
@@ -644,19 +650,19 @@ def draw_sheet2():
                 arrowprops=dict(arrowstyle="-|>", color=pc, lw=plw), zorder=7)
     ax.annotate("", xy=(FX - 3, mid_z), xytext=(B2_X + BF_T + 18, mid_z),
                 arrowprops=dict(arrowstyle="-|>", color=pc, lw=plw), zorder=7)
-    ax.annotate("", xy=(FX + PF_BD + 60, mid_z),
-                xytext=(FX + PF_BD + 8, mid_z),
+    ax.annotate("", xy=(FB + PF_BD + 60, mid_z),
+                xytext=(FB + PF_BD + 8, mid_z),
                 arrowprops=dict(arrowstyle="-|>", color=pc, lw=2.5), zorder=8)
-    ax.text(FX + PF_BD + 65, mid_z, "INTO\nCONTAINER",
+    ax.text(FB + PF_BD + 65, mid_z, "INTO\nCONTAINER",
             ha="left", va="center", fontsize=9.0, color=pc, fontweight="bold", zorder=10)
-    ax.text(FX + PF_BD + 65, mid_z - PF_R - 10,
+    ax.text(FB + PF_BD + 65, mid_z - PF_R - 10,
             "(exhaust: flow reversed — same assembly)",
             ha="left", va="top", fontsize=7.0, color=C_DIM, style="italic", zorder=10)
 
     # ── Zone labels ───────────────────────────────────────────────────────────
     ax.text(-70, wz0 - 10, "EXTERIOR",
             ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
-    ax.text(DX + (FX + PF_BD - DX) / 2, wz0 + 15,
+    ax.text(DX + (FB + PF_BD - DX) / 2, wz0 + 15,
             "INTERIOR (container)",
             ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
     ax.plot([WALL_X + WALL_T / 2, WALL_X + WALL_T / 2], [wz0 - 20, wz0 - 5],
@@ -673,7 +679,7 @@ def draw_sheet2():
             color=C_DIM, lw=0.5, ls=":")
     ax.plot([WALL_X + WALL_T, WALL_X + WALL_T], [DZ + DH, DZ + DH + 30],
             color=C_DIM, lw=0.5, ls=":")
-    draw_dim_h(ax, FX, FX + PF_BD, DZ - 30, f"{FAN_BODY_D}mm\n(fan body)",
+    draw_dim_h(ax, FB, FB + PF_BD, DZ - 30, f"{FAN_BODY_D}mm\n(fan body)",
                offset=10, fs=7.5, zorder=10, color=C_DIM)
 
     # ── Notes ─────────────────────────────────────────────────────────────────
@@ -806,9 +812,12 @@ def draw_sheet3():
     draw_rect(ax, FX - SK, DZ - FL_OH, SK, FL_OH, fc=C_STEEL, lw=0.9, zorder=4)
     for z0, z1 in [(wz0, bore0), (bore1, wz1)]:
         draw_rect(ax, FX, z0, FL_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
-    for bz in (DZ - FL_OH / 2, DZ + DH + FL_OH / 2):
-        draw_bolt(ax, FX - (SK - FL_T) / 2, bz, SK + FL_T, d=4, vertical=False, head=-1, end="nut", zb=7)
+    for bz in (DZ - FL_OH / 2, DZ + DH + FL_OH / 2):        # adapter plate ↔ duct flange: M5 + nut
+        draw_bolt(ax, FX - (SK - FL_T) / 2, bz, SK + FL_T, d=5, vertical=False, head=-1, end="nut", zb=7)
     fanx0 = FX + FL_T
+    for sz in (FCZ - FAN_HOLE_SP / 2, FCZ + FAN_HOLE_SP / 2):   # fan → plate: M4 through the 3mm front flange into taps
+        draw_bolt(ax, fanx0 - (FL_T - FAN_FLANGE_T) / 2, sz, FL_T + FAN_FLANGE_T, d=4, vertical=False, head=1, end="tapped", zb=9)
+        draw_rect(ax, fanx0, sz - 5, FAN_FLANGE_T, 10, fc="#9AA4B0", lw=0.6, zorder=8)
     draw_rect(ax, fanx0, FCZ - FAN_FRAME_W / 2, PF_BD, FAN_FRAME_W, fc=C_ALUM, lw=1.8, zorder=5)
     draw_rect(ax, fanx0, FCZ - FAN_VENTURI_D / 2, PF_BD, FAN_VENTURI_D, fc="#E8EEF4", lw=0.8, zorder=5.5)     # venturi
     ax.plot([fanx0 - 10, fanx0 + PF_BD + 10], [FCZ, FCZ], color=C_CL, lw=0.9, ls=(0, (6, 3)), zorder=7)       # axis CL
@@ -819,7 +828,7 @@ def draw_sheet3():
             xb = fanx0 + PF_BD * bxo
             ax.plot([xb - 5, xb + 5], [FCZ + sgn * hub_d / 2, FCZ + sgn * (PF_R - 6)],
                     color=C_DIM, lw=1.3, alpha=0.55, zorder=7)
-    ann(ax, f"{FAN_FRAME_W}×{FAN_FRAME_H}mm AXIAL FAN (Orion OD172SAP-12HB) — Fan B (intake)\nINSIDE, at the duct's interior mouth · SAME fan + flange joint as Fan A · Cct B · {FAN_DRAW_W:g}W",
+    ann(ax, f"{FAN_FRAME_W}×{FAN_FRAME_H}mm AXIAL FAN (Orion OD172SAP-12HB) — Fan B (intake)\nINSIDE, on the adapter plate at the duct mouth (4× M4 into taps) · SAME joint as Fan A · Cct B · {FAN_DRAW_W:g}W",
         (fanx0 + PF_BD / 2, FCZ + FAN_FRAME_W / 2 + 4), (fanx0 + PF_BD / 2 + 20, FCZ + FAN_FRAME_W / 2 + 120))
 
     # ── Airflow (intake): outside → grille → ply bore → baffle S-path → fan → into container ──

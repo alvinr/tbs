@@ -717,22 +717,26 @@ def draw_sheet3():
     BF_T  = 6                       # baffle plate (exaggerated)
     PF_BD = FAN_BODY_D              # fan body depth (51)
     PF_R  = FAN_DIAM / 2            # 75
-    FL_OH = 30                      # flange overhang past the bore
-    FL_T  = 5                       # fan flange plate thickness
+    FL_OH = 30                      # flange overhang past the duct
+    FL_T  = 5                       # flange plate thickness
     PLY_T = 18                      # plywood band
     SKIN_T = 6                      # 1/8" HDPE skin (exaggerated for legibility)
+    GL_W, GL_H = 40, 280            # 8in louvre grille depth + square flange
 
     # X = 0 at the plywood band's EXTERIOR face. Exterior (air in) on −X, interior on +X.
     PLY_X0 = 0
-    PLY_X1 = PLY_T                   # 18 — ply interior face (tee-nut flange sits here)
-    DX     = PLY_X1                  # baffle duct starts at the ply interior face
-    FX     = DX + DD                 # duct right / fan inlet region
+    PLY_X1 = PLY_T                   # 18 — ply interior face
+    MFX    = PLY_X1 + SKIN_T         # 24 — interior skin face: the duct's mounting flange seats here
+    DX     = MFX + FL_T              # 29 — baffle duct starts behind its mounting flange
+    FX     = DX + DD                 # duct interior mouth — the fan butts its turned-out flange here
     DZ     = 150                     # duct bottom
     FCZ    = DZ + DH / 2             # fan / duct center
     int_h  = DH - 2 * SK
     int_d  = DD - SK
     wz0    = DZ - FL_OH
     wz1    = DZ + DH + FL_OH
+    pz0, pz1 = FCZ - GL_H / 2 - 30, FCZ + GL_H / 2 + 30     # panel drawn past the grille
+    GX     = PLY_X0 - SKIN_T          # grille seats on the exterior skin
 
     fig, ax = plt.subplots(figsize=(24, 14), dpi=DIAGRAM_DPI)
     fig.patch.set_facecolor("white"); ax.set_facecolor("white")
@@ -743,52 +747,45 @@ def draw_sheet3():
     ax.text(300, 488, "FAN B MOUNT — PLAN (LOOKING DOWN)",
             ha="center", va="center", fontsize=13, fontweight="bold", color=TITLE_COL)
     ax.text(300, 475,
-            "TBS-001  ·  Fan B (intake) on the SWINGING cargo-door panel — bolts to the 18mm PLYWOOD band via "
+            "TBS-001  ·  Fan B (intake) on the SWINGING cargo-door panel — the duct bolts to the 18mm PLYWOOD band via "
             "captive tee-nuts (hingepanel Sheet 14), NOT the container wall  ·  Exterior left → Interior right  ·  Dimensions in mm",
             ha="center", va="center", fontsize=8.0, color=C_DIM)
 
     # ── Hinge PANEL at the Fan-B corner: 1/8" HDPE skin · 18mm PT plywood band · 1/8" HDPE skin ──
-    #    (the fan bolts to the ply band; the Ø150 bore passes air through all three layers)
+    #    (the Ø150 bore passes air through all three layers)
     bore0, bore1 = FCZ - PF_R, FCZ + PF_R
-    for x0, w, fc, lbl in [(PLY_X0 - SKIN_T, SKIN_T, C_HDPE, None),   # exterior HDPE skin
-                           (PLY_X0, PLY_T, C_WOOD, None),             # 18mm plywood band
-                           (PLY_X1, SKIN_T, C_HDPE, None)]:           # interior HDPE skin
-        draw_rect(ax, x0, wz0, w, bore0 - wz0, fc=fc, lw=1.3, zorder=5)      # below the bore
-        draw_rect(ax, x0, bore1, w, wz1 - bore1, fc=fc, lw=1.3, zorder=5)    # above the bore
+    for x0, w, fc in [(PLY_X0 - SKIN_T, SKIN_T, C_HDPE),             # exterior HDPE skin
+                      (PLY_X0, PLY_T, C_WOOD),                       # 18mm plywood band
+                      (PLY_X1, SKIN_T, C_HDPE)]:                     # interior HDPE skin
+        draw_rect(ax, x0, pz0, w, bore0 - pz0, fc=fc, lw=1.3, zorder=5)      # below the bore
+        draw_rect(ax, x0, bore1, w, pz1 - bore1, fc=fc, lw=1.3, zorder=5)    # above the bore
     ann(ax, "18mm PT PLYWOOD band\n(Fan-B mount — hingepanel Sheet 12)",
-        (PLY_X0 + PLY_T / 2, wz1 - 5), (PLY_X0 - 30, wz1 + 30))
+        (PLY_X0 + PLY_T / 2, pz1 - 5), (PLY_X0 + 90, pz1 + 22))
     ann(ax, "1/8\" HDPE skin\n(each face)",
-        (PLY_X1 + SKIN_T / 2, bore0 - 12), (PLY_X1 + 60, bore0 - 55))
+        (PLY_X1 + SKIN_T / 2, pz0 + 12), (PLY_X1 + 70, pz0 - 22))
+    draw_dim_v(ax, PLY_X0 + 40, bore0, bore1, f"Ø{FAN_DIAM}\nbore", offset=8, fs=6.5, zorder=10, color=C_DIM)
 
-    # ── Fan mounting flange plate (Ø150 bore cutout) — butts the ply/skin; the fan body is exterior of it ──
+    # ── 8in louvre grille on the exterior skin (the fan's only external part) ──
+    gz0 = FCZ - GL_H / 2
+    draw_rect(ax, GX - GL_W, gz0, GL_W, GL_H, fc="#D0D8C8", lw=1.2, zorder=6)
+    for i in range(7):
+        sz = gz0 + GL_H / 7 * (i + 0.5)
+        ax.add_patch(mpatches.FancyBboxPatch((GX - GL_W + 3, sz - 2), GL_W - 6, 4,
+                     boxstyle="round,pad=0.3", fc=C_DIM, ec="none", zorder=7, alpha=0.75))
+    ann(ax, "Weatherproof 8in louvre grille (passive)\non the exterior skin",
+        (GX - GL_W / 2, gz0 + GL_H - 4), (GX - GL_W / 2 - 120, gz0 + GL_H + 30))
+
+    # ── Duct MOUNTING FLANGE on the interior skin; 2× M8 from the interior through flange + skin into captive
+    #    TEE-NUTS in the ply — barrel spans the 18mm ply, flange on the ply's exterior face (set before the skin) ──
     for z0, z1 in [(wz0, bore0), (bore1, wz1)]:
-        draw_rect(ax, PLY_X0 - SKIN_T - FL_T, z0, FL_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
-    ann(ax, "fan MOUNTING FLANGE plate\n(butts the ply / skin)",
-        (PLY_X0 - SKIN_T - FL_T / 2, wz0 - 5), (PLY_X0 - SKIN_T - FL_T - 10, wz0 - 45))
-
-    # ── 2× M8 (to scale, project convention) through the flange + skin into a captive TEE-NUT — drawn with
-    #    the rivnut convention: bronze barrel spanning the 18mm ply, flange/head on the far (interior) face ──
+        draw_rect(ax, MFX, z0, FL_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
+    ann(ax, "duct MOUNTING FLANGE\n(on the interior skin)",
+        (MFX + FL_T / 2, wz0 + 4), (MFX + 70, wz0 - 45))
     for bz in (wz0 + FL_OH * 0.5, wz1 - FL_OH * 0.5):
-        draw_bolt(ax, PLY_X0 - (SKIN_T + FL_T) / 2, bz, SKIN_T + FL_T,
-                  d=8, vertical=False, head=-1, end="rivnut", wall=PLY_T, zb=8)
-    ann(ax, "2× M8 → captive TEE-NUT in the ply\n(flange on the interior face)",
-        (PLY_X1 + 1, wz1 - FL_OH * 0.5), (PLY_X1 + 70, wz1 + 20))
-
-    # ── Panel fan body (exterior of the flange) ──
-    fanx0 = PLY_X0 - SKIN_T - FL_T - PF_BD
-    draw_rect(ax, fanx0, FCZ - FAN_FRAME_W / 2, PF_BD, FAN_FRAME_W, fc=C_ALUM, lw=1.8, zorder=5)
-    draw_rect(ax, fanx0, FCZ - FAN_VENTURI_D / 2, PF_BD, FAN_VENTURI_D, fc="#E8EEF4", lw=0.8, zorder=5.5)     # venturi
-    ax.plot([fanx0 - 10, fanx0 + PF_BD + 10], [FCZ, FCZ],                                   # axis CL
-            color=C_CL, lw=0.9, ls=(0, (6, 3)), zorder=7)
-    hub_d, hub_l = PF_R * 0.40, PF_BD * 0.58                                                # motor hub
-    draw_rect(ax, fanx0 + (PF_BD - hub_l) / 2, FCZ - hub_d / 2, hub_l, hub_d, fc=C_STEEL, lw=1.0, zorder=8)
-    for sgn in (-1, 1):                                                                     # impeller blades (pitched, in profile) — same convention as Sheet 2
-        for bxo in (0.32, 0.50, 0.68):
-            xb = fanx0 + PF_BD * bxo
-            ax.plot([xb - 5, xb + 5], [FCZ + sgn * hub_d / 2, FCZ + sgn * (PF_R - 6)],
-                    color=C_DIM, lw=1.3, alpha=0.55, zorder=7)
-    ann(ax, f"{FAN_FRAME_W}×{FAN_FRAME_H}mm AXIAL FAN (Orion OD172SAP-12HB) — Fan B (intake)\nSAME fan body as Fan A · Cct B · {FAN_DRAW_W:g}W · 230 CFM",
-        (fanx0 + PF_BD / 2, FCZ - FAN_FRAME_W / 2 - 4), (fanx0 + PF_BD / 2 - 90, FCZ - FAN_FRAME_W / 2 - 125))
+        draw_bolt(ax, MFX + FL_T - (SKIN_T + FL_T) / 2, bz, SKIN_T + FL_T,
+                  d=8, vertical=False, head=1, end="rivnut", wall=PLY_T, zb=8)
+    ann(ax, "2× M8 from the interior → captive TEE-NUT in the ply\n(set from the ply's exterior face, under the skin)",
+        (MFX + FL_T, wz1 - FL_OH * 0.5), (MFX + 150, wz1 + 30))
 
     # ── Baffle duct (interior of the ply) — light-trap, same as Fan A ──
     draw_rect(ax, DX, DZ, DD, DH, fc="#F5F5F5", lw=2.0, zorder=3)
@@ -803,34 +800,56 @@ def draw_sheet3():
     ax.text(DX + DD / 2, DZ + SK + int_h * 0.5, "BAFFLE DUCT\nFLAT BLACK\n(light-tight S-path)",
             ha="center", va="center", fontsize=7.0, color="#808080", style="italic", alpha=0.85, zorder=9)
 
-    # ── Airflow (intake): outside → fan → through the ply bore → baffle S-path → into container ──
+    # ── Fan at the duct's INTERIOR mouth (as Sheet 2): duct walls turn out 90° into a flange, the fan flange butts it,
+    #    M4 through the fan's Ø4.3 holes and both flanges ──
+    draw_rect(ax, FX - SK, DZ + DH, SK, FL_OH, fc=C_STEEL, lw=0.9, zorder=4)
+    draw_rect(ax, FX - SK, DZ - FL_OH, SK, FL_OH, fc=C_STEEL, lw=0.9, zorder=4)
+    for z0, z1 in [(wz0, bore0), (bore1, wz1)]:
+        draw_rect(ax, FX, z0, FL_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
+    for bz in (DZ - FL_OH / 2, DZ + DH + FL_OH / 2):
+        draw_bolt(ax, FX - (SK - FL_T) / 2, bz, SK + FL_T, d=4, vertical=False, head=-1, end="nut", zb=7)
+    fanx0 = FX + FL_T
+    draw_rect(ax, fanx0, FCZ - FAN_FRAME_W / 2, PF_BD, FAN_FRAME_W, fc=C_ALUM, lw=1.8, zorder=5)
+    draw_rect(ax, fanx0, FCZ - FAN_VENTURI_D / 2, PF_BD, FAN_VENTURI_D, fc="#E8EEF4", lw=0.8, zorder=5.5)     # venturi
+    ax.plot([fanx0 - 10, fanx0 + PF_BD + 10], [FCZ, FCZ], color=C_CL, lw=0.9, ls=(0, (6, 3)), zorder=7)       # axis CL
+    hub_d, hub_l = PF_R * 0.40, PF_BD * 0.58
+    draw_rect(ax, fanx0 + (PF_BD - hub_l) / 2, FCZ - hub_d / 2, hub_l, hub_d, fc=C_STEEL, lw=1.0, zorder=8)
+    for sgn in (-1, 1):
+        for bxo in (0.32, 0.50, 0.68):
+            xb = fanx0 + PF_BD * bxo
+            ax.plot([xb - 5, xb + 5], [FCZ + sgn * hub_d / 2, FCZ + sgn * (PF_R - 6)],
+                    color=C_DIM, lw=1.3, alpha=0.55, zorder=7)
+    ann(ax, f"{FAN_FRAME_W}×{FAN_FRAME_H}mm AXIAL FAN (Orion OD172SAP-12HB) — Fan B (intake)\nINSIDE, at the duct's interior mouth · SAME fan + flange joint as Fan A · Cct B · {FAN_DRAW_W:g}W",
+        (fanx0 + PF_BD / 2, FCZ + FAN_FRAME_W / 2 + 4), (fanx0 + PF_BD / 2 + 20, FCZ + FAN_FRAME_W / 2 + 120))
+
+    # ── Airflow (intake): outside → grille → ply bore → baffle S-path → fan → into container ──
     pc = C_CL
-    ax.annotate("", xy=(fanx0 - 5, FCZ), xytext=(fanx0 - 70, FCZ),
+    ax.annotate("", xy=(GX - GL_W - 5, FCZ), xytext=(GX - GL_W - 70, FCZ),
                 arrowprops=dict(arrowstyle="-|>", color=pc, lw=2.5), zorder=8)
-    ax.text(fanx0 - 75, FCZ, "OUTSIDE\nAIR IN", ha="right", va="center", fontsize=9.0, color=pc, fontweight="bold", zorder=10)
-    ax.annotate("", xy=(FX + PF_BD + 10, FCZ), xytext=(FX + PF_BD - 40, FCZ),
+    ax.text(GX - GL_W - 75, FCZ, "OUTSIDE\nAIR IN", ha="right", va="center", fontsize=9.0, color=pc, fontweight="bold", zorder=10)
+    ax.annotate("", xy=(fanx0 + PF_BD + 70, FCZ), xytext=(fanx0 + PF_BD + 5, FCZ),
                 arrowprops=dict(arrowstyle="-|>", color=pc, lw=2.5), zorder=8)
-    ax.text(FX + PF_BD + 15, FCZ, "INTO\nCONTAINER", ha="left", va="center", fontsize=9.0, color=pc, fontweight="bold", zorder=10)
+    ax.text(fanx0 + PF_BD + 75, FCZ, "INTO\nCONTAINER", ha="left", va="center", fontsize=9.0, color=pc, fontweight="bold", zorder=10)
 
-    ax.text(-160, wz0 - 10, "EXTERIOR", ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
-    ax.text(DX + DD / 2, wz0 + 15, "INTERIOR (container)", ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
+    ax.text(-160, pz0 - 10, "EXTERIOR", ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
+    ax.text(DX + DD * 0.65, DZ - 85, "INTERIOR (container)", ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
 
-    draw_dim_h(ax, DX, DX + DD, DZ - 35, f"{DUCT_DEPTH}mm  (baffle duct)", offset=10, fs=7.5, zorder=10, color=C_DIM)
-    draw_dim_h(ax, PLY_X0, PLY_X1, DZ + DH + 25, f"{PLY_T}mm ply", offset=10, fs=7, zorder=10, color=C_DIM)
+    draw_dim_h(ax, DX, DX + DD, DZ - 55, f"{DUCT_DEPTH}mm  (baffle duct)", offset=10, fs=7.5, zorder=10, color=C_DIM)
+    draw_dim_h(ax, PLY_X0, PLY_X1, pz1 + 8, f"{PLY_T}mm ply", offset=10, fs=7, zorder=10, color=C_DIM)
     draw_dim_h(ax, fanx0, fanx0 + PF_BD, DZ - 30, f"{FAN_BODY_D}mm\n(fan body)", offset=10, fs=7.5, zorder=10, color=C_DIM)
 
     draw_notes(ax, [
-        "FAN B — SAME FAN as Fan A, DIFFERENT FIXING",
+        "FAN B — SAME FAN, DUCT and FAN JOINT as Fan A, DIFFERENT FIXING",
         "Fan A (sheet 2) fixes to the container END WALL with an L-bracket + Tek screws (no through-bolt).",
-        "Fan B is on the SWINGING cargo-door panel — it bolts to the panel's 18mm PT PLYWOOD band with",
-        "2× M8 through a flange plate into captive TEE-NUTS in the ply (detailed on this sheet).",
-        "Identical fan body + baffle duct; only the mounting substrate (steel wall vs plywood panel) differs.",
-    ], x=350, y_top=80, spacing=15, fs=7.5, title_fs=8.5, title_color=C_CL, width=300,
+        "Fan B is on the SWINGING cargo-door panel — its duct flange bolts to the panel's 18mm PT PLYWOOD",
+        "band with 2× M8 from the interior into captive TEE-NUTS in the ply (detailed on this sheet).",
+        "Both fans sit INSIDE at the duct's interior mouth; only the 8in grille is on the exterior.",
+    ], x=480, y_top=60, spacing=15, fs=7.5, title_fs=8.5, title_color=C_CL, width=330,
        border_color=C_CL, border_lw=1.0)
 
     title_block(ax, "SHEET 3 OF 4",
                 drawing_title="FAN B MOUNT — PLYWOOD PANEL (TEE-NUT FIXING)",
-                subtitle="Fan B on the swinging cargo-door panel  ·  M8 into captive tee-nuts in the 18mm ply  ·  same fan + baffle as Fan A",
+                subtitle="Fan B on the swinging cargo-door panel  ·  fan INSIDE at the duct mouth  ·  M8 into captive tee-nuts in the 18mm ply  ·  8in grille outside",
                 scale_note="Dimensions in mm — skin/ply thickness exaggerated",
                 doc_id="TBS-LT · Light Trap & Ventilation")
     plt.savefig(os.path.join(DIAGRAMS_DIR, "ventilation-sheet3.png"), dpi=DIAGRAM_DPI, bbox_inches="tight",

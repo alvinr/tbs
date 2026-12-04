@@ -13,7 +13,8 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 The energy model, parts list (Digi-Key), ventilation + electrical reports and diagrams now carry the Orion OD172SAP-12HB (12V DC, 1.9 A / 22.8 W, 230 CFM, 2-lead, no speed control).
 - [x] Datasheet confirmed (eng-specs/OD172SAP.pdf, 2026-11-30): 23.0 W input, 1.90 A, 230 CFM, 0.77in H₂O, 172 × 150 × 51mm, 8× Ø4.3 holes, venturi Ø144.5, 1.8 lb. `FAN_DRAW_W` = 23.0 W. Price still the Digi-Key search figure — confirm at order.
 - [x] (DONE 2026-11-30 — source, 2D, and electrical/lighttrap/overview/construction re-sent, saved, uploaded) Geometry: the fan frame is 172 × 150 × 51mm, not the modeled 150 × 150 × 50 (`FAN_DIAM` / `FAN_BODY_D`). Update the fan bodies, mounting cut-outs and the 150mm round-duct adapter in the 3D models (overview, lighttrap, electrical, construction) and the ventilation / hinged-panel / cut-sheet 2D — a model cascade — datasheet now confirmed; awaiting the go to start.
-- [ ] The ventilation report's ~14 air changes per hour rests on ~200 CFM through-flow; re-check against the datasheet's fan curve at the duct + baffle pressure drop.
+- [x] The ventilation report's ~14 air changes per hour rests on ~200 CFM through-flow; re-check against the datasheet's fan curve at the duct + baffle pressure drop. (2026-12-04: ~125–165 CFM with 6in louvers; louvers → 8in, 150–180 CFM / 10–12 ACH.)
+- [ ] 3D louvre grille (electrical/overview models) is drawn 130mm tall, not the 8in (~280mm) grille; resize on the next electrical-model send.
 
 ## 🔩 film-plane-mechanism.skp — open bolt flags (2026-11-30) — closed
 The `--bolts` pass on the live film-plane-mechanism model shows 6 open advisory flags (the same before and after the 2026-11-30 checker changes). Triage each: fix, or sanction in `_SANCTIONED_BOLT` with a reason.

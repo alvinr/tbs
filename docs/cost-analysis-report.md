@@ -11,7 +11,7 @@ capital from recurring/consumable spend, and ranks the realistic savings levers.
 
 All figures are the **mid-column** estimates from the
 [Cost Breakdown](project-cost-breakdown.md) (the itemized source of truth); the build
-mid-total is **~<!-- BEGIN costing:ca-mid-total -->$34,247<!-- END costing:ca-mid-total -->**.
+mid-total is **~<!-- BEGIN costing:ca-mid-total -->$34,257<!-- END costing:ca-mid-total -->**.
 
 ---
 
@@ -24,13 +24,13 @@ recurs or is consumed — savings strategy is different for each.
 <!-- BEGIN costing:ca-buckets -->
 | Bucket | Mid | What it is |
 |---|--:|---|
-| **Capital build** (one-time hardware) | **$31,537** | The systems you build once — this is where build-savings live |
+| **Capital build** (one-time hardware) | **$31,547** | The systems you build once — this is where build-savings live |
 | Consumable (per 50-print batch) | $1,660 | Cyanotype chemistry + substrate (Standard ½-Ware) — recurs every batch |
 | Recurring (per deployment) | $750 | Commercial-hire transport |
 | Soft / regulatory | $300 | Licenses & permits |
 <!-- END costing:ca-buckets -->
 
-Build-savings work on the **<!-- BEGIN costing:ca-capital -->$31,537<!-- END costing:ca-capital --> capital**. The <!-- BEGIN costing:ca-consumable -->$1,660<!-- END costing:ca-consumable --> consumable is attacked
+Build-savings work on the **<!-- BEGIN costing:ca-capital -->$31,547<!-- END costing:ca-capital --> capital**. The <!-- BEGIN costing:ca-consumable -->$1,660<!-- END costing:ca-consumable --> consumable is attacked
 separately (bulk chemistry, cheaper substrate) because it repeats every batch and
 quickly dominates lifetime cost.
 
@@ -51,7 +51,7 @@ Capital systems ranked by mid cost:
 | **Perimeter walkway** | $2,722 | 9% | GRP grating + steel cantilevers |
 | **Swing pivot** | $1,796 | 6% | Pivot post + bearings + cage + fixed RHS door frame |
 | **Hinged panel structure** | $1,282 | 4% | Stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay |
-| **Ventilation & cooling** | $1,032 | 3% | Fans + cooler + inverter + baffle-duct fab + canopy |
+| **Ventilation & cooling** | $1,042 | 3% | Fans + cooler + inverter + baffle-duct fab + canopy |
 | **Interior conversion** | $505 | 2% | Insulation, sealing, safelight |
 | **Chemistry prep shelf** | $275 | 0.9% | Fold-down UV-white ply board + hinge/stays + tap extension |
 | **Optics — pinhole** | $52 | 0.2% | Trivial (it is a pinhole) |
@@ -73,7 +73,7 @@ Ranked by dollar potential and ease.
 | 3 | **Valves / fittings value-engineering** | Water | ~<!-- BEGIN costing:ca-lever-valves-low -->$100<!-- END costing:ca-lever-valves-low -->–<!-- BEGIN costing:ca-lever-valves-high -->$200<!-- END costing:ca-lever-valves-high --> | Medium | Available |
 | 4 | **Processing tray: 304 SS → poly** | Water | ~<!-- BEGIN costing:ca-lever-tray-low -->$600<!-- END costing:ca-lever-tray-low -->–<!-- BEGIN costing:ca-lever-tray-high -->$1,000<!-- END costing:ca-lever-tray-high --> | Medium | **Not taken** — 304 SS is kept (§5) |
 
-Levers 1 and 2 together save **~<!-- BEGIN costing:ca-savings-low -->$1,500<!-- END costing:ca-savings-low -->** off the <!-- BEGIN costing:ca-capital -->$31,537<!-- END costing:ca-capital --> capital build (**~<!-- BEGIN costing:ca-savings-pct-low -->5<!-- END costing:ca-savings-pct-low -->%**), plus ~<!-- BEGIN costing:ca-lever-valves-low -->$100<!-- END costing:ca-lever-valves-low -->–<!-- BEGIN costing:ca-lever-valves-high -->$200<!-- END costing:ca-lever-valves-high --> from lever 3.
+Levers 1 and 2 together save **~<!-- BEGIN costing:ca-savings-low -->$1,500<!-- END costing:ca-savings-low -->** off the <!-- BEGIN costing:ca-capital -->$31,547<!-- END costing:ca-capital --> capital build (**~<!-- BEGIN costing:ca-savings-pct-low -->5<!-- END costing:ca-savings-pct-low -->%**), plus ~<!-- BEGIN costing:ca-lever-valves-low -->$100<!-- END costing:ca-lever-valves-low -->–<!-- BEGIN costing:ca-lever-valves-high -->$200<!-- END costing:ca-lever-valves-high --> from lever 3.
 The battery is not a lever: the standard is already one 100 Ah pack, which suffices because a deployment
 is limited by clean water, not power ([Electrical Report §3](electrical-report.md)); a second pack is a +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> upgrade.
 

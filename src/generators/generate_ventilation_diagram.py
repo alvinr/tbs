@@ -480,8 +480,8 @@ def draw_sheet2():
     # ── Container wall — with the Ø150 airflow HOLE. Drawn tall enough to carry the grille FRAME and its
     #    OUTBOARD TEK fixings (the frame is wider than the hole, so the wall extends past the grille). ──
     HB, HT = FCZ - PF_R, FCZ + PF_R                          # Ø150 airflow hole (bottom / top)
-    GL_MARG = 30                                             # grille flange margin beyond the hole
-    FR_MARG = GL_MARG + 48                                   # frame margin beyond the hole — WIDER than the grille
+    GL_MARG = 65                                             # 8in louvre flange (280mm) margin beyond the hole
+    FR_MARG = GL_MARG + 50                                   # frame margin beyond the hole — WIDER than the grille
     WZB, WZT = HB - FR_MARG - 18, HT + FR_MARG + 18          # wall extent — covers the frame + its outboard TEK
     for z0, z1 in [(WZB, HB), (HT, WZT)]:                    # wall drawn ABOVE + BELOW the hole
         draw_rect(ax, WALL_X, z0, WALL_T, z1 - z0, fc=C_STEEL, lw=2.0, zorder=4)
@@ -489,7 +489,7 @@ def draw_sheet2():
             ax.plot([WALL_X, WALL_X + WALL_T], [zi, zi + 10],
                     color=C_OUT, lw=0.4, alpha=0.4, zorder=5)
     ann(ax, "CONTAINER WALL\ncorrugated steel\n(wall thickness exaggerated)",
-        (WALL_X + WALL_T / 2, wz1 - 5), (WALL_X - 40, WZT + 20))
+        (WALL_X + WALL_T / 2, wz1 - 5), (WALL_X - 130, WZT + 5))
     draw_dim_v(ax, WALL_X + WALL_T + 18, HB, HT, f"Ø{FAN_DIAM}\nwall hole", offset=8, fs=6.5, zorder=10, color=C_DIM)
 
     # ── Exterior AL mounting FRAME — a flat 5mm aluminum frame (WIDER than the grille) the louvre grille
@@ -517,8 +517,8 @@ def draw_sheet2():
     for tz in (GL_Z + 16, GL_Z + GL_H - 16):                # GRILLE → FRAME: M4 flat-ended, tapped (short — doesn't project past the frame back)
         ax.add_patch(mpatches.Rectangle((GX - GL_W - 5, tz - 3), 5, 6, fc="#404040", ec=C_OUT, lw=0.4, zorder=8))                     # screw head (exterior)
         ax.add_patch(mpatches.Rectangle((GX - GL_W, tz - 1.6), GL_W + (PLT_T - 3), 3.2, fc="#606068", ec=C_OUT, lw=0.3, zorder=7))    # shank → blind into frame (flat end stops inside it)
-    ann(ax, "Weatherproof louvre grille (passive)\nscrews to the AL frame",
-        (GX - GL_W / 2, HT + 4), (GX - GL_W / 2 - 50, HT + 58))
+    ann(ax, "Weatherproof 8in louvre grille (passive)\nscrews to the AL frame",
+        (GX - GL_W / 2, HT + 4), (GX - GL_W / 2 - 95, HT + 58))
     ann(ax, "4× M4 flat-ended screws — grille → tapped in the AL frame\n(short · flat end must NOT project past the frame back)",
         (GX - GL_W, GL_Z + 16), (GX - GL_W - 128, GL_Z - 6))
     ann(ax, "Exterior AL frame (5mm · wider than the grille) — flat seat;\n4× #14 TEK → corrugation CRESTS OUTBOARD of the grille,\nsealed over the valleys (blueprint: Sheet 4)",
@@ -846,8 +846,8 @@ def draw_sheet4():
     # All geometry is in MILLIMETRES: aspect-equal, mm view limits, no scale
     # factor. The FRONT VIEW is 1:1; the SECTION exaggerates the thin 5mm wall by T_EXAG so it reads.
     C = "#1A1A1A"; CL = "#2060A0"
-    FR_W, FR_T, BORE = 320, 5, 150         # frame 320×320×5mm · Ø150 airflow bore (mm)
-    M4_P, TEK_P = 100, 145                 # M4 grille-tap · #14-TEK corner half-pitch (mm; TEK is OUTBOARD of the grille)
+    FR_W, FR_T, BORE = 380, 5, 150         # frame 380×380×5mm · Ø150 airflow bore (mm)
+    M4_P, TEK_P = 125, 172                 # M4 grille-tap · #14-TEK corner half-pitch (mm; TEK is OUTBOARD of the grille)
     M4_DR, TEK_DR = 7, 8                   # drawn hole radii (enlarged for clarity; real Ø in the callouts)
     SX = 560                               # SECTION A-A exterior-face x (mm)
     T_EXAG = 9                             # section thickness exaggeration
@@ -855,7 +855,7 @@ def draw_sheet4():
     fig, ax = plt.subplots(figsize=(22, 13), dpi=DIAGRAM_DPI)
     fig.patch.set_facecolor("white"); ax.set_facecolor("white")
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(-250, 780); ax.set_ylim(-360, 240)
+    ax.set_xlim(-250, 780); ax.set_ylim(-420, 280)
     # ── FRONT VIEW (1:1) — frame centred on (0, 0) ───────────────────────────
     ax.text(0, FR_W / 2 + 48, "FRONT VIEW — EXTERIOR FACE", ha="center", fontsize=12, fontweight="bold", color=C)
     draw_rect(ax, -FR_W / 2, -FR_W / 2, FR_W, FR_W, fc="none", color=C, lw=2.2)        # frame outline (open centre)
@@ -889,18 +889,18 @@ def draw_sheet4():
         ax.add_patch(mpatches.Rectangle((SX, sgy * TEK_P - 4.5), TSd, 9, fc="white", ec=C, lw=1.0, ls=(0, (4, 2))))  # TEK — THROUGH the full thickness
     draw_dim_h(ax, SX, SX + TSd, -FR_W / 2 - 16, f"{FR_T}mm", fs=9, color=C, above=False)
     ax.text(SX - 12, FR_W / 2 - 8, "EXTERIOR\n(grille side)", ha="right", va="top", fontsize=7, color=C)
-    ax.text(SX + TSd + 12, FR_W / 2 - 8, "→ to\ncorrugated\nwall", ha="left", va="top", fontsize=7, color=C)
+    ax.text(SX + TSd + 12, FR_W / 2 - 30, "→ to\ncorrugated\nwall", ha="left", va="top", fontsize=7, color=C)
     ax.text(SX + TSd / 2, 0, "Ø150\nBORE\n(open)", ha="center", va="center", fontsize=7, style="italic", color=C)
     leader(ax, SX + TSd * 0.55, M4_P, SX + 75, M4_P - 42, "M4 TAP (grille screw) — SHORT screw:\nflat end must NOT project past the frame back", fs=7, color=C, arrow_style="->", ha="left")
-    leader(ax, SX + TSd, TEK_P, SX + 75, TEK_P + 46, "Ø5.5 THROUGH (frame → wall)\n#14 TEK into the corrugation crest", fs=7, color=C, arrow_style="->", ha="left")
+    leader(ax, SX + TSd, TEK_P, SX + 115, TEK_P + 20, "Ø5.5 THROUGH (frame → wall)\n#14 TEK into the corrugation crest", fs=7, color=C, arrow_style="->", ha="left")
     draw_notes(ax, [
-        "Material: 6061-T6 aluminum · 320×320×5mm · Ø150 airflow bore (deburr all edges).",
+        "Material: 6061-T6 aluminum · 380×380×5mm · Ø150 airflow bore (deburr all edges). Seats an 8in louvre grille (flange ≤280mm square).",
         "GRILLE → FRAME: 4× M4 tapped holes (may be through); flat-ended M4 screws SHORT so the flat end does NOT project past the frame's back face onto the corrugation.",
         "FRAME → WALL: 4× Ø5.5 clearance (corners, outboard of the grille) for #14 TEK self-drilling screws into the corrugation CRESTS; silicone/flashing bead over the valleys (no through-bolt).",
-    ], -235, -205, 26, fs=8, color=C)
+    ], -235, -262, 26, fs=8, color=C)
     title_block(ax, "SHEET 4 OF 4",
                 drawing_title="FAN-A GRILLE AL MOUNTING FRAME",
-                subtitle="6061-T6 · 320×320×5mm · Ø150 bore · 4× M4 tap (grille) · 4× Ø5.5 (#14 TEK → crests) · monochrome",
+                subtitle="6061-T6 · 380×380×5mm · Ø150 bore · 4× M4 tap (grille) · 4× Ø5.5 (#14 TEK → crests) · monochrome",
                 scale_note=f"FRONT VIEW 1:1 (holes shown for clarity) · SECTION thickness ×{T_EXAG} · mm",
                 doc_id="TBS-LT · Light Trap & Ventilation")
     plt.savefig(os.path.join(DIAGRAMS_DIR, "ventilation-sheet4.png"), dpi=DIAGRAM_DPI, bbox_inches="tight",

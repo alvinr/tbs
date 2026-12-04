@@ -92,7 +92,7 @@ Detail views of the L-shaped light-safe baffle duct construction for both the 6"
 
 ![TBS-001 Ventilation — Sheet 2: Fan & Baffle Duct Assembly](assets/ventilation-sheet2.png)
 
-The fan body and baffle duct are identical for both fans, but the **mounting substrate differs** — Fan A bolts to the steel container end wall, while Fan B bolts to the swinging cargo-door panel's plywood band (see Sheet 3). Both fans and ducts are fully interior-mounted — only the weatherproof louvre grille is on the exterior face.
+On both fans the duct walls turn out into a 10mm mouth flange; a **5mm aluminum adapter plate** (Ø150 bore) bolts to it with 4× M5 and nuts, and the fan screws to the plate through the four Ø4.3 holes in its 3mm front flange (4× M4 into tapped holes, [datasheet](https://www.mouser.com/datasheet/2/310/OD172SAP-1623536.pdf) pattern 162 × 133.3mm). The fan body and baffle duct are identical for both fans, but the **mounting substrate differs** — Fan A bolts to the steel container end wall, while Fan B bolts to the swinging cargo-door panel's plywood band (see Sheet 3). Both fans and ducts are fully interior-mounted — only the weatherproof louvre grille is on the exterior face.
 
 **Sheet 3 — Fan B Mount (plywood panel, tee-nut fixing)**
 Fan B is on the swinging cargo-door (hinge) panel, so it cannot use Fan A's steel-wall fixing (an L-bracket wrapping the hole edge + Tek self-drilling screws). Instead the baffle duct's mounting flange bolts to the interior face of the panel's **18mm PT plywood band** with **2× M8 from the interior into captive tee-nuts** set in the ply (detailed on this sheet). As on Fan A, the fan sits inside at the duct's interior mouth and only the 8in grille is on the exterior.

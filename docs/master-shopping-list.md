@@ -21,11 +21,11 @@ All prices USD.
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,290 | $3,177 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $1,195 | $1,368 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $268 | $280 |
-| 8. Cooling & ventilation | $982 | $1,132 |
+| 8. Cooling & ventilation | $1,012 | $1,162 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$30,165** | **~$38,394** |
+| **TOTAL (base build + 50-print run)** | **~$30,195** | **~$38,424** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -125,11 +125,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [200mm insulated flex duct](https://www.homedepot.com/p/314398619) (23-183-08-25) | 1 coil | Local fab | ventilation | $63 |
 | [Duct collar + hose clamp](https://www.homedepot.com/p/100211540) (DSCF8) | 1 set | Local fab | ventilation | $16 |
 | [Evaporative cooler](https://www.homedepot.com/p/321429692) (MC18MT) | 1 ea | Local fab | ventilation | $109 |
+| Fan adapter plate — 5mm aluminum on the duct mouth flange (Fan A + Fan B) | 2 ea | Steel service center | ventilation | $30–$50 |
 | Fan-A grille mounting frame — 5mm aluminum over the corrugated wall | 1 ea | Steel service center | ventilation | $20–$40 |
 | [Orion Fans OD172SAP-12HB 12V DC axial fan, 172×150×51mm](https://www.digikey.com/en/products/detail/orion-fans/OD172SAP-12HB/2621080) (OD172SAP-12HB) | 2 ea | Digi-Key | ventilation | $234 |
 | [Weatherproof duct cap](https://www.homedepot.com/p/100396923) (8DC) | 1 ea | Local fab | ventilation | $12 |
 | Weatherproof louvre grille, 8in (Fan A + Fan B exterior vents) | 2 ea | Local fab | ventilation | $30–$50 |
-| **ducting-ventilation subtotal** | | | | **$498–$538** |
+| **ducting-ventilation subtotal** | | | | **$528–$588** |
 
 ### electrical-distribution
 
@@ -546,7 +547,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Local fab | 88 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,424–$7,750 |
 | McMaster-Carr | 118 | adhesives-finishes, aluminum, bearings-motion, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,068–$4,076 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
-| Steel service center | 24 | aluminum, ducting-ventilation, steel-structural | $2,325–$3,122 |
+| Steel service center | 25 | aluminum, ducting-ventilation, steel-structural | $2,355–$3,172 |
 | Amazon | 51 | adhesives-finishes, aluminum, bearings-motion, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,458–$2,537 |
 | US Plastic Corp | 14 | plastics-sheet, plumbing-fittings | $2,503 |
 | Online Metals | 6 | aluminum, stainless-sheet, steel-structural | $1,229–$1,939 |

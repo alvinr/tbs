@@ -914,7 +914,7 @@ def fan_duct(tag, wall_x, ext, yc, zc):
                                               # sides so air winds left↔right (horizontal S-path)
                                               # while the overlap blocks the line of sight
     flo, flt = 30, 5                          # flange overhang past the duct, + plate thickness
-    gld, glh = 40, int(dh * 0.65)             # louvre grille depth + height
+    gld, glw = 40, 280                        # 8in louvre grille depth + square flange (ventilation-report §4.2)
 
     if True:
         mouth_x = wall_x - ext * dd
@@ -974,12 +974,12 @@ def fan_duct(tag, wall_x, ext, yc, zc):
                             axis="x", color="#3A3A42", head="base", nut="far"))
         # ── weatherproof louvre grille on the exterior wall face (slatted) ──
         gx0 = wall_x if ext > 0 else wall_x - gld
-        out.append(draw.ruby_box(f"{tag} louvre grille", gx0, yc - dw / 2,
-                            zc - glh / 2, gld, dw, glh, color=draw.C_DUCT, alpha=0.55))
-        for s in range(5):
-            sz = zc - glh / 2 + (s + 0.5) * glh / 5
-            out.append(draw.ruby_box(f"{tag} louvre slat", gx0 + 2, yc - dw / 2 + 4,
-                                sz - 1.5, gld - 4, dw - 8, 3, color=draw.C_STEEL))
+        out.append(draw.ruby_box(f"{tag} louvre grille (8in)", gx0, yc - glw / 2,
+                            zc - glw / 2, gld, glw, glw, color=draw.C_DUCT, alpha=0.55))
+        for s in range(7):
+            sz = zc - glw / 2 + (s + 0.5) * glw / 7
+            out.append(draw.ruby_box(f"{tag} louvre slat", gx0 + 2, yc - glw / 2 + 4,
+                                sz - 1.5, gld - 4, glw - 8, 3, color=draw.C_STEEL))
         return out
 
 

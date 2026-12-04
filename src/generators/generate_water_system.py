@@ -602,7 +602,7 @@ def draw_sheet1():
         (_sv,                                                                          "SV-xx  Sample tap (valve + open draw)"),
         (lambda x, y: ax1.add_patch(plt.Circle((x, y), 1.3, fc="white", ec=C_BLUE, lw=1.5, zorder=8)), "Open egress / draw point"),
         (lambda x, y: top_cap(ax1, x + 2, y - 1.8, C_FRAME, vent_dx=None),            "Tote top cap (two 2\" NPT ports)"),
-        (lambda x, y: breather(ax1, x, y - 1.8),                                       "Tote breather (2\" NPS P/V vent, 4 psi)"),
+        (lambda x, y: breather(ax1, x, y - 1.8),                                       "Tote breather (2\" NPS P/V vent, 1 psi)"),
         (_bridge,                                                                      "Pipe crossing (hump = the pipe in front)"),
     ]
     for i, (draw_sym, desc) in enumerate(syms):

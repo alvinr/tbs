@@ -596,8 +596,8 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 
 **3W-DV-01 (filter output)** — draw ~50 ml at SV-01 and read the pH:
 
-- **Brown buffer (default):** pH 6–7.5 and the water looks clean.
-- **Waste:** pH above 7.5, or visibly discolored after filtering.
+- **Brown buffer (default):** pH 6.5–7.5 and the water looks clean.
+- **Waste:** pH below 6.5 or above 7.5, or visibly discolored after filtering.
 
 **Correcting the Brown buffer pH** (SV-01 above pH 7.5, DV-01 on Brown):
 
@@ -605,7 +605,7 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.2.21 — From the walkway, pull the cork from the IBC-3 dosing hole (bottle top, walkway edge), pour the solution in through a funnel tube and refit the cork.
 - [ ] A4.2.22 — Stir.
 - [ ] A4.2.23 — Retest at **SV-01**.
-- [ ] A4.2.24 — Still above pH 7.5: set **DV-01** to Waste.
+- [ ] A4.2.24 — Still above pH 7.5, or dosed below pH 6.5: set **DV-01** to Waste.
 
 #### A4.3 Drying
 **White light or daylight.**

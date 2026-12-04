@@ -71,7 +71,7 @@ therefore carries:
 
 Prussian blue degrades at pH 7 and above ([Doveri et al. 2023](https://pubmed.ncbi.nlm.nih.gov/37257303/)), and
 alkaline or hard water degrades the image ([Ware](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html)).
-This is why the Brown buffer is held at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> ([Water System Report §2.2](water-system-report.md)).
+This is why the Brown buffer is held at pH <!-- BEGIN fact:brown_ph_lo -->6.5<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> ([Water System Report §2.2](water-system-report.md)).
 
 ### 2.3 Mass balance per print (derived)
 
@@ -187,7 +187,7 @@ hydrogen cyanide and cyanogen ([Cyanomicon p109](https://www.mikeware.co.uk/down
   ([Faust & Zepp 1993](https://www.osti.gov/biblio/5220020)). Citric acid dosed into a tote that holds
   dissolved iron(III) therefore makes a light-sensitive mixture; the opaque tote keeps it dark.
 - **Ammonium.** The pKa of ammonium is 9.25 ([PubChem 222](https://pubchem.ncbi.nlm.nih.gov/compound/222)). At
-  pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi -->, the Brown buffer range, only 0.06–1.75% is free ammonia (derived), so the Brown tote gives off negligible
+  pH <!-- BEGIN fact:brown_ph_lo -->6.5<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi -->, the Brown buffer range, only 0.18–1.75% is free ammonia (derived), so the Brown tote gives off negligible
   ammonia. The fraction rises steeply above pH 8; water above the buffer range goes to IBC-4, whose headspace vents into the container through its breather as it fills.
 
 ### 3.5 Filter train
@@ -195,7 +195,7 @@ hydrogen cyanide and cyanogen ([Cyanomicon p109](https://www.mikeware.co.uk/down
 | Stage | Effect on the process chemistry | Evidence |
 |---|---|---|
 | F-01, 5µm sediment | Captures Prussian blue particles | [Water System Report §2.4](water-system-report.md) |
-| F-02, KDF-55 (copper-zinc) | Its makers claim "heavy metals" removal; no study of chromium(VI) or iron-cyanide behavior exists. Its rated pH range is 6.5–8.5, and part of the Brown buffer target of pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> lies below it | [Kymera technical bulletin](https://kdf.kymerainternational.com/hubfs/Kymera_KDF_POE_TechnicalBulletin.pdf); [Water Technology 2014](https://www.watertechonline.com/process-medium) |
+| F-02, KDF-55 (copper-zinc) | Its makers claim "heavy metals" removal; no study of chromium(VI) or iron-cyanide behavior exists. Its rated pH range is 6.5–8.5; the Brown buffer's low limit of pH <!-- BEGIN fact:brown_ph_lo -->6.5<!-- END fact:brown_ph_lo --> is set at its bottom | [Kymera technical bulletin](https://kdf.kymerainternational.com/hubfs/Kymera_KDF_POE_TechnicalBulletin.pdf); [Water Technology 2014](https://www.watertechonline.com/process-medium) |
 | F-03, activated carbon | Adsorbs chromium(VI) and reduces it to chromium(III), at about 17–22 mg Cr per gram, with capacity falling at pH 7 as Cr₂O₃ coats the carbon. Granular carbon removed 50–86% of the cyanide from ferrocyanide solutions at pH 6 | [Fang et al. 2021](https://pubmed.ncbi.nlm.nih.gov/34810313/); [Fisher & Vreugdenhil 2022](https://pubmed.ncbi.nlm.nih.gov/36555811/); [Dash et al. 2008](https://pubmed.ncbi.nlm.nih.gov/17706348/) |
 
 The spent carbon and the sediment cartridge therefore carry iron cyanides. Under the Alternative Process they
@@ -311,15 +311,13 @@ controls chromium(VI) requires.
    belong on the hauler's waste profile. The one-time wash-water check on the tote sample before the first deployment
    ([Sensitizer Trials](sensitizer-trials.md) T5, [Operating Manual §5.4](operating-manual.md)) reports total and free
    cyanide and ammonia as nitrogen.
-4. **KDF-55 runs below its rated pH.** The Brown buffer target of pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> overlaps the bottom of KDF-55's rated range,
-   and no data covers its copper and zinc release at that pH.
-5. **Spent filters and sludge carry iron cyanides** (§3.5).
+4. **Spent filters and sludge carry iron cyanides** (§3.5).
 
 ---
 
 ## 7. Hazards Not Present
 
-- **Ammonia gas from the Brown tote:** negligible at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> (§3.4).
+- **Ammonia gas from the Brown tote:** negligible at pH <!-- BEGIN fact:brown_ph_lo -->6.5<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> (§3.4).
 - **Chromium(III) re-oxidizing to chromium(VI) in storage (Alternative Process):** no oxidant in the circuit is known to do it (§3.3).
 - **Free cyanide from swallowed ferricyanide:** the complex does not break down ([Fisher SDS §10](https://deca.upc.edu/en/laboratories/latem/security/reactius-quimics/potassium-hexacyanoferrate-iii-fisher-scientific.pdf)).
 
@@ -341,8 +339,7 @@ These points have no fetched source and are not relied on above:
 - the decomposition equation for ammonium dichromate;
 - the kinetics in Hug et al. 1997, Buerge & Hug 1997 and Fendorf & Li 1996, and the sunlight photolysis rates for
   iron cyanides in Rader et al. 1993 and Meeussen et al. 1992 (publisher-blocked);
-- how KDF-55 behaves with chromium(VI) and with iron cyanides, and how much copper and zinc it releases at
-  pH 6–6.5;
+- how KDF-55 behaves with chromium(VI) and with iron cyanides;
 - whether activated carbon catalyzes cyanide release;
 - hydrogen cyanide release from ferricyanide with citric acid at 10 g/L;
 - how much hydrogen cyanide and ammonia the tote breathers release into the container air;

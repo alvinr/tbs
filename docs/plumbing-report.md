@@ -282,8 +282,8 @@ OFF. Each diverter is fed through its bottom port and sends the flow out one sid
 the recycle loop entirely ([Water System Report §4.2](water-system-report.md)).
 Its settings are in the [Operating Manual §4.2](operating-manual.md).
 
-**3W-DV-01** is the pH-gated valve, set from the **SV-01** sample (below): filtered water at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> routes to
-recycle (IBC-3 Brown buffer, which P-02 later sprays back); pH ><!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> or discolored routes to Black (IBC-4).
+**3W-DV-01** is the pH-gated valve, set from the **SV-01** sample (below): filtered water at pH <!-- BEGIN fact:brown_ph_lo -->6.5<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> routes to
+recycle (IBC-3 Brown buffer, which P-02 later sprays back); pH <<!-- BEGIN fact:brown_ph_lo -->6.5<!-- END fact:brown_ph_lo -->, ><!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> or discolored routes to Black (IBC-4).
 Its settings are in the [Operating Manual §4.2](operating-manual.md).
 
 ### 3.3 Check Valves
@@ -318,7 +318,7 @@ on a 1/2" socket × FNPT female adapter ([McMaster 4880K81](https://www.mcmaster
 the panel face **above the spill line**, with room under the spout for a cup held from the right walkway. SV-02 is the same valve on the 1/2" P-04 discharge, ahead of 3W-DV-02.
 
 SV-01 draws while P-04 pressurizes the filtered line; a ~50 ml sample sets 3W-DV-01
-(recycle-return at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi -->, Black-waste above pH <!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> or on discoloration). The sampling
+(recycle-return at pH <!-- BEGIN fact:brown_ph_lo -->6.5<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi -->, Black-waste above pH <!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi --> or on discoloration). The sampling
 procedure is in the [Operating Manual §4.2](operating-manual.md).
 
 ---
@@ -468,9 +468,9 @@ Tray sump
     │
   SV-01  (pH sample)
     │
- 3W-DV-01 ──────────────→ IBC-4 waste (above pH 7.5, or discolored)
+ 3W-DV-01 ──────────────→ IBC-4 waste (below pH 6.5, above 7.5, or discolored)
     │
- IBC-3  Brown buffer (pH 6–7.5)
+ IBC-3  Brown buffer (pH 6.5–7.5)
 
 
 IBC-3  Brown buffer             (recycle spray, wash 1)

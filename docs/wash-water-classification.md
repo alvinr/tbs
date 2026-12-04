@@ -33,7 +33,7 @@ wash water is water with no alcohol or other flammable liquid.
 |----------------|--------|-------|
 | Metals (federal and California lists) | Not present | The sensitizer is ferric ammonium oxalate and potassium ferricyanide ([Ware](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html)): iron, potassium, carbon, hydrogen, nitrogen and oxygen. None is a listed metal. |
 | Fish toxicity (California) | Not settled by composition | Measured. |
-| Corrosivity | Not expected | The Brown buffer is held at pH <!-- BEGIN fact:brown_ph_lo -->6<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi -->; filtered water outside that range goes to IBC-4 ([Water System Report §4.2](water-system-report.md)). Measured. |
+| Corrosivity | Not expected | The Brown buffer is held at pH <!-- BEGIN fact:brown_ph_lo -->6.5<!-- END fact:brown_ph_lo -->–<!-- BEGIN fact:brown_ph_hi -->7.5<!-- END fact:brown_ph_hi -->; filtered water outside that range goes to IBC-4 ([Water System Report §4.2](water-system-report.md)). Measured. |
 | Reactivity (cyanide) | Not settled by composition | Ferricyanide is a tightly bound iron-cyanide complex, not free cyanide. It barely breaks down in the dark, and the totes are opaque ([Chemistry and Toxicology §3.1](chemistry-toxicology-report.md)). Measured. |
 
 The collected water is classified **non-hazardous**: both totes go to a liquid-waste hauler or a

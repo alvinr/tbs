@@ -778,6 +778,11 @@ def draw_sheet3():
         sz = gz0 + GL_H / 7 * (i + 0.5)
         ax.add_patch(mpatches.FancyBboxPatch((GX - GL_W + 3, sz - 2), GL_W - 6, 4,
                      boxstyle="round,pad=0.3", fc=C_DIM, ec="none", zorder=7, alpha=0.75))
+    for sz in (FCZ - 130, FCZ + 130):                # grille → ply: #10 304 SS pan-head wood screw at the grille corners (beyond the section)
+        L_ws = GL_W + SKIN_T + 14
+        draw_bolt(ax, GX - GL_W + L_ws / 2, sz, L_ws, d=4.8, vertical=False, head=-1, end="tapped", zb=9)
+    ann(ax, "4× #10 × 2-1/2in 304 SS pan-head wood screw\n(grille corners → ply band; beyond the section)",
+        (GX - GL_W - 3, FCZ - 130), (GX - GL_W - 150, FCZ - 150))
     ann(ax, "Weatherproof 8in louvre grille (passive)\non the exterior skin",
         (GX - GL_W / 2, gz0 + GL_H - 4), (GX - GL_W / 2 - 120, gz0 + GL_H + 30))
 
@@ -840,7 +845,7 @@ def draw_sheet3():
                 arrowprops=dict(arrowstyle="-|>", color=pc, lw=2.5), zorder=8)
     ax.text(fanx0 + PF_BD + 75, FCZ, "INTO\nCONTAINER", ha="left", va="center", fontsize=9.0, color=pc, fontweight="bold", zorder=10)
 
-    ax.text(-160, pz0 - 10, "EXTERIOR", ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
+    ax.text(-200, pz0 - 30, "EXTERIOR", ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
     ax.text(DX + DD * 0.65, DZ - 85, "INTERIOR (container)", ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
 
     draw_dim_h(ax, DX, DX + DD, DZ - 55, f"{DUCT_DEPTH}mm  (baffle duct)", offset=10, fs=7.5, zorder=10, color=C_DIM)

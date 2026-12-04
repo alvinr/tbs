@@ -38,7 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, BA_STACK_Z2, BA_STACK_TOP, EP_POST_Z, EP_RISE_X_M, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_W, BA_H_LO, BA_H_HI, BA_D, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_D, MRBF_H, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, PULL_CORD_BOTTOM_Z
+from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, BA_STACK_Z2, BA_STACK_TOP, EP_POST_Z, EP_RISE_X_M, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_W, BA_H_LO, BA_H_HI, BA_D, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_D, MRBF_H, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, PULL_CORD_BOTTOM_Z
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
         "Inverter", "Circuit Runs", "Clips", "Lighting", "Labels"]
@@ -99,8 +99,17 @@ PULL_SW_YD = 45
 
 # Fan A on the sealed end wall; Fan B terminates at a fixed WALL BOX (the fan itself is
 # on the swing panel, reached by a flex connector — not part of the rigid conduit).
-_FAN_A_X = (ov.C_LEN - DUCT_DEPTH) + FAN_BODY_D / 2     # 5618
-_FAN_A_TOP = FAN_A_H + DUCT_HEIGHT / 2                  # 2100
+FAN_B_BAND_T = 40   # Fan-B mount band as drawn (18mm ply + HDPE skins envelope); exterior face X=0
+_FAN_FLT, _FAN_PT = 5, 5   # duct mounting flange / fan adapter plate thickness (the fan_duct stack)
+
+
+def fan_body_x(wall_x, ext):
+    """X of the fan body's mid-depth: substrate interior face → duct flange → baffle duct → adapter plate → fan."""
+    return wall_x - ext * (_FAN_FLT + DUCT_DEPTH + _FAN_PT + FAN_BODY_D / 2)
+
+
+_FAN_A_X = fan_body_x(C_LEN, +1)
+_FAN_A_TOP = FAN_A_H + FAN_FRAME_H / 2                  # Cct A lands on the fan frame's top face
 _FANB_BOX_X = 420   # Fan B wall-box X — shifted +120mm toward the pinhole to clear the film-plane beams (box + flex + the Cct-B run all key off this; lt.fan_b_box matches)
 
 # Representative load endpoint for each single-load circuit (x, yd, z).
@@ -275,12 +284,14 @@ def context():
 
 
 def context_loads():
-    """Faint ghost LOADS at the far circuit ends (Fan A, the Fan B wall box) — on their own 'Context Loads'
+    """Faint ghost LOADS at the far circuit ends (Fan A, Fan B, the Fan B wall box) — on their own 'Context Loads'
     tag with the chem shelf, so the close-up Power Core / External Panel scenes keep the container but drop them."""
     p = []
     # Ghost loads (faint) — geometry identical to the overview's lighting_wiring().
-    p.append(draw.ruby_box("Fan A ghost (exhaust)", _FAN_A_X - 60, FAN_A_YD - 75,
-                         FAN_A_H - 75, 120, 150, 150, color=CCT["A"][0], alpha=0.18))
+    for nm, fx, fy, fz, col in (("Fan A ghost (exhaust)", _FAN_A_X, FAN_A_YD, FAN_A_H, CCT["A"][0]),
+                                ("Fan B ghost (intake)", fan_body_x(FAN_B_BAND_T, -1), FAN_B_YD, FAN_B_H, CCT["B"][0])):
+        p.append(draw.ruby_box(nm, fx - FAN_BODY_D / 2, fy - FAN_FRAME_W / 2, fz - FAN_FRAME_H / 2,
+                               FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, color=col, alpha=0.18))   # the fan body, where its cable lands
     p.append(draw.ruby_box("Fan B wall box ghost (Cct B)", _FANB_BOX_X - 40, 0,
                          FAN_B_H - 45, 80, 60, 90, color=CCT["B"][0], alpha=0.20))
     # (The Cct-C pump-zone ghost was removed: circuit_runs() now draws the REAL corridor pump
@@ -864,7 +875,8 @@ def fan_b_flex():
     the Cct-B conductor; the overview + construction models call THIS rather than keep a copy, so
     the flex can't drift from the box (`_FANB_BOX_X`) the way it did (overview at 420, em at 300)."""
     return draw.ruby_coil_cord("Fan B flex connector (box -> fan, Cct B)",
-                               [(_FANB_BOX_X, 55, FAN_B_H), (60, FAN_B_YD, FAN_B_H)],
+                               [(_FANB_BOX_X, 55, FAN_B_H),
+                                (fan_body_x(FAN_B_BAND_T, -1) + FAN_BODY_D / 4, FAN_B_YD - FAN_FRAME_W / 2, FAN_B_H)],   # fan frame's near face, clear of the adapter plate
                                r=5, color=CCT["B"][0])
 
 
@@ -873,7 +885,7 @@ def fans(which="both"):
     """Cross-ventilation fans + light-safe baffle ducts on OPPOSITE end walls,
     diagonal low-in / high-out:
       Fan A (exhaust) — sealed/IBC end wall (X=C_LEN), in the plumbing corridor
-        directly BELOW the X1 fill port (Yd=1181, Z=2000) — the only full-height
+        directly ABOVE the X1 fill port (Yd=1181, Z=2000) — the only full-height
         clear channel past the 1000L direct-stack.
       Fan B (intake)  — cargo-door panel (X=0, left), low (Z=600).
 
@@ -889,23 +901,27 @@ def fans(which="both"):
     # (before the far IBC column buries it) and Fan B later.
     out = []
     if which in ("both", "A"):
-        out += fan_duct("Fan A (exhaust)", C_LEN, +1, FAN_A_YD, FAN_A_H)
+        out += fan_duct("Fan A (exhaust)", C_LEN, +1, FAN_A_YD, FAN_A_H, WALL_T)
     if which in ("both", "B"):
-        out += fan_duct("Fan B (intake)", 0, -1, FAN_B_YD, FAN_B_H)
+        out += fan_duct("Fan B (intake)", FAN_B_BAND_T, -1, FAN_B_YD, FAN_B_H, FAN_B_BAND_T, mount="teenut")
     return '\n'.join(out)
 
 
-def fan_duct(tag, wall_x, ext, yc, zc):
+def fan_duct(tag, wall_x, ext, yc, zc, sub_t, mount="bracket"):
     """One axial panel fan + light-safe baffle duct opening into the container.
 
-    `ext` = +1 if the exterior is on +X, -1 on -X. The duct projects from the
-    wall interior face into the container; the fan sits at the interior mouth.
+    `ext` = +1 if the exterior is on +X, -1 on -X. `wall_x` is the substrate's INTERIOR face and `sub_t`
+    its thickness toward the exterior (Fan A: the end wall; Fan B: the ply band). Stack, interior →
+    exterior: fan on its adapter plate, duct, 5mm mount leg, substrate, 8in grille. mount="bracket" (Fan A,
+    ventilation Sheet 2): L-bracket leg + wrap lip through the hole, 4× #14 TEK from the interior; a 380mm
+    exterior frame (4× #14 TEK outboard of the grille) carries the grille on 4× M4. mount="teenut" (Fan B,
+    Sheet 3): duct mounting flange on the panel's interior face, 2× M8 into captive tee-nuts; grille on the skin.
     Returns a list of ruby strings. Shared single source of truth for the
     Overview fans() and the focused Light-Trap model (Fan B on the hinge panel).
     """
     r, bd = FAN_VENTURI_D / 2, FAN_BODY_D     # Ø144.5 venturi, 51mm body (Orion OD172SAP-12HB)
     fw, fh = FAN_FRAME_W, FAN_FRAME_H         # 172 × 150 frame
-    pt = 5                                    # mount plate closing the rest of the duct mouth
+    pt = _FAN_PT                              # fan adapter plate on the duct mouth flange
     dd, dh = DUCT_DEPTH, DUCT_HEIGHT          # 300 deep (axis), 200 tall (Z)
     dw = DUCT_HEIGHT                          # 200 wide (Yd) — square section
     bf, bft = 125, 8                          # baffle plates: FULL height (Z, welded top +
@@ -913,12 +929,14 @@ def fan_duct(tag, wall_x, ext, yc, zc):
                                               # gap on one SIDE; the two plates take opposite
                                               # sides so air winds left↔right (horizontal S-path)
                                               # while the overlap blocks the line of sight
-    flo, flt = 30, 5                          # flange overhang past the duct, + plate thickness
+    flo, flt = 30, _FAN_FLT                   # flange overhang past the duct, + plate thickness
     gld, glw = 40, 280                        # 8in louvre grille depth + square flange (ventilation-report §4.2)
+    epw, ept, ep_sp = 380, 5, 172             # exterior plate 380 sq × 5 + corner-screw half-pitch (ventilation Sheet 4)
+    xi, xo = wall_x, wall_x + ext * sub_t     # substrate interior / exterior faces
 
     if True:
-        mouth_x = wall_x - ext * dd
-        x0 = min(wall_x, mouth_x)
+        mouth_x = xi - ext * (flt + dd)
+        x0 = min(xi - ext * flt, mouth_x)
         out = [draw.ruby_box(f"{tag} baffle duct", x0, yc - dw / 2, zc - dh / 2,
                         dd, dw, dh, color=draw.C_DUCT, alpha=0.5)]
         # baffle plates — full height (welded top + bottom), offset left/right in Yd,
@@ -927,10 +945,29 @@ def fan_duct(tag, wall_x, ext, yc, zc):
                             yc - dw / 2, zc - dh / 2, bft, bf, dh, color=draw.C_FAN))
         out.append(draw.ruby_box(f"{tag} baffle plate 2", x0 + 2 * dd / 3 - bft / 2,
                             yc + dw / 2 - bf, zc - dh / 2, bft, bf, dh, color=draw.C_FAN))
-        # ── axial fan at the interior mouth, body set inside the duct: the 172 × 150 die-cast frame around
-        #    the Ø144.5 venturi + motor hub + 4-blade impeller; a 5mm plate behind it closes the rest of the
-        #    200mm duct mouth around the fan's Ø150 cut-out ──
-        fan_x = mouth_x if ext > 0 else mouth_x - bd   # interior face of fan body
+        # ── duct mouth: the duct walls turn out 90° into a 10mm flange; a 5mm ADAPTER plate (Ø150 bore) butts it
+        #    with 4× M5 + nut, and the fan's 3mm front flange screws to the plate with 4× M4 into taps through its
+        #    Ø4.3 holes (162 × 133.3) — the fan sits OUTSIDE the duct, on the plate (ventilation Sheets 2/3) ──
+        sk, fl_w, pr = 10, dw + 2 * flo, FAN_DIAM / 2
+        for nm, y0, z0, w, h in (("top", yc - fl_w / 2, zc + dh / 2, fl_w, flo), ("bottom", yc - fl_w / 2, zc - fl_w / 2, fl_w, flo),
+                                 ("left", yc - fl_w / 2, zc - dh / 2, flo, dh), ("right", yc + dw / 2, zc - dh / 2, flo, dh)):
+            out.append(draw.ruby_box(f"{tag} duct mouth flange {nm}", min(mouth_x, mouth_x + ext * sk), y0, z0,
+                                sk, w, h, color=draw.C_STEEL))
+        ax0 = min(mouth_x, mouth_x - ext * pt)
+        for nm, y0, z0, w, h in (("top", yc - fl_w / 2, zc + pr, fl_w, fl_w / 2 - pr), ("bottom", yc - fl_w / 2, zc - fl_w / 2, fl_w, fl_w / 2 - pr),
+                                 ("left", yc - fl_w / 2, zc - pr, fl_w / 2 - pr, 2 * pr), ("right", yc + pr, zc - pr, fl_w / 2 - pr, 2 * pr)):
+            out.append(draw.ruby_box(f"{tag} fan adapter plate {nm}", ax0, y0, z0, pt, w, h, color=draw.C_ALUM))
+        for by in (yc - dw / 2 - flo / 2, yc + dw / 2 + flo / 2):
+            for bz in (zc - dh / 2 - flo / 2, zc + dh / 2 + flo / 2):
+                out.append(draw.ruby_bolt(f"{tag} adapter bolt M5", min(mouth_x - ext * pt, mouth_x + ext * sk), by, bz,
+                                    pt + sk, radius=2.5, axis="x", color="#3A3A42",
+                                    head="far" if ext > 0 else "base", nut="base" if ext > 0 else "far"))
+        fan_x = mouth_x - pt - bd if ext > 0 else mouth_x + pt   # fan body seats on the adapter plate
+        for sy in (-1, 1):
+            for sz in (-1, 1):
+                out.append(draw.ruby_bolt(f"{tag} fan screw M4", min(mouth_x, mouth_x - ext * (pt + FAN_FLANGE_T)),
+                                    yc + sy * FAN_HOLE_SP / 2, zc + sz * FAN_HOLE_SP_V / 2, pt + FAN_FLANGE_T, radius=2,
+                                    axis="x", color="#3A3A42", head="base" if ext > 0 else "far", nut=None))
         fr_y0, fr_y1 = yc - fw / 2, yc + fw / 2
         fr_z0, fr_z1 = zc - fh / 2, zc + fh / 2
         out.append(draw.ruby_box(f"{tag} fan frame top", fan_x, fr_y0, zc + r,
@@ -941,13 +978,6 @@ def fan_duct(tag, wall_x, ext, yc, zc):
                             bd, (yc - r) - fr_y0, 2 * r, color=draw.C_FAN))
         out.append(draw.ruby_box(f"{tag} fan frame right", fan_x, yc + r, zc - r,
                             bd, fr_y1 - (yc + r), 2 * r, color=draw.C_FAN))
-        pr = FAN_DIAM / 2
-        px = fan_x + bd if ext > 0 else fan_x - pt     # behind the fan, deeper in the duct
-        dy0, dy1, dz0, dz1 = yc - dw / 2, yc + dw / 2, zc - dh / 2, zc + dh / 2
-        out.append(draw.ruby_box(f"{tag} fan mount plate top", px, dy0, zc + pr, pt, dw, dz1 - (zc + pr), color=draw.C_STEEL))
-        out.append(draw.ruby_box(f"{tag} fan mount plate bottom", px, dy0, dz0, pt, dw, (zc - pr) - dz0, color=draw.C_STEEL))
-        out.append(draw.ruby_box(f"{tag} fan mount plate left", px, dy0, zc - pr, pt, (yc - pr) - dy0, 2 * pr, color=draw.C_STEEL))
-        out.append(draw.ruby_box(f"{tag} fan mount plate right", px, yc + pr, zc - pr, pt, dy1 - (yc + pr), 2 * pr, color=draw.C_STEEL))
         hub_r = r * 0.26
         out.append(draw.ruby_cylinder(f"{tag} fan hub", fan_x, yc, zc, hub_r, bd,
                                  color=draw.C_STEEL, axis="x"))
@@ -961,19 +991,57 @@ def fan_duct(tag, wall_x, ext, yc, zc):
                             zc - bw / 2, bt, bl, bw, color=draw.C_ALUM))
         out.append(draw.ruby_box(f"{tag} fan blade right", bx, yc + hub_r,
                             zc - bw / 2, bt, bl, bw, color=draw.C_ALUM))
-        # ── wall mounting flange: 5mm plate on the interior wall face, overhanging
-        #    the duct opening, with 4 M10 bolts into the wall ──
-        out.append(draw.ruby_box(f"{tag} wall flange",
-                            wall_x - (flt if ext > 0 else 0), yc - dw / 2 - flo,
-                            zc - dh / 2 - flo, flt, dw + 2 * flo, dh + 2 * flo,
-                            color=draw.C_STEEL))
-        for fy in (yc - dw / 2 - flo / 2, yc + dw / 2 + flo / 2):
-            for fz in (zc - dh / 2 - flo / 2, zc + dh / 2 + flo / 2):
-                out.append(draw.ruby_bolt(f"{tag} flange bolt M10",
-                            wall_x - (flt + 8) / 2, fy, fz, flt + 8, radius=5,
-                            axis="x", color="#3A3A42", head="base", nut="far"))
-        # ── weatherproof louvre grille on the exterior wall face (slatted) ──
-        gx0 = wall_x if ext > 0 else wall_x - gld
+        # ── wall side, as ventilation Sheet 2 (Fan A, mount="bracket") / Sheet 3 (Fan B, mount="teenut") ──
+        fl_w, br = dw + 2 * flo, FAN_DIAM / 2
+        C_FIX, C_TEE = "#3A3A42", "#A8763A"
+
+        def ring(name, x0, t, half, color):           # square plate of half-width `half` with the Ø150 bore (square-cut)
+            for nm, y0, z0, w, h in (("top", yc - half, zc + br, 2 * half, half - br),
+                                     ("bottom", yc - half, zc - half, 2 * half, half - br),
+                                     ("left", yc - half, zc - br, half - br, 2 * br),
+                                     ("right", yc + br, zc - br, half - br, 2 * br)):
+                out.append(draw.ruby_box(f"{name} {nm}", x0, y0, z0, t, w, h, color=color))
+
+        def hex_screw(name, face_x, into, y, z, rad, length):   # shank `length` from face_x INTO the stack (`into` = ±1), hex head outside the face
+            out.append(draw.ruby_cylinder(name, min(face_x, face_x + into * length), y, z, rad, length,
+                                          color=C_FIX, axis="x"))
+            out.append(draw.ruby_cylinder(f"{name} head", min(face_x, face_x - into * rad * 1.35), y, z, rad * 1.65,
+                                          rad * 1.35, color=C_FIX, axis="x", n=6))
+
+        leg_face = xi - ext * flt                       # interior face of the bracket leg / duct mounting flange
+        corners = [(yc + sy * (dw / 2 + flo / 2), zc + sz * (dh / 2 + flo / 2)) for sy in (-1, 1) for sz in (-1, 1)]
+        if mount == "bracket":
+            ring(f"{tag} wall bracket leg", min(xi, leg_face), flt, fl_w / 2, draw.C_ALUM)
+            for nm, y0, z0, w, h in (("top", yc - br - flt, zc + br, 2 * (br + flt), flt),       # wrap lip lining the hole edge
+                                     ("bottom", yc - br - flt, zc - br - flt, 2 * (br + flt), flt),
+                                     ("left", yc - br - flt, zc - br, flt, 2 * br),
+                                     ("right", yc + br, zc - br, flt, 2 * br)):
+                out.append(draw.ruby_box(f"{tag} wall bracket wrap lip {nm}", min(xi, xo), y0, z0, sub_t, w, h,
+                                         color=draw.C_ALUM))
+            for y, z in corners:                        # bracket leg → wall: #14 TEK from the interior
+                hex_screw(f"{tag} wall bracket TEK #14", leg_face, ext, y, z, 3, flt + 20)
+            ring(f"{tag} grille frame", min(xo, xo + ext * ept), ept, epw / 2, draw.C_ALUM)
+            for sy in (-1, 1):                          # frame → wall crests: #14 TEK, outboard of the grille
+                for sz in (-1, 1):
+                    hex_screw(f"{tag} grille frame TEK #14", xo + ext * ept, -ext, yc + sy * ep_sp, zc + sz * ep_sp, 3, 25)
+            g_face = xo + ext * ept
+        else:
+            ring(f"{tag} duct mounting flange", min(xi, leg_face), flt, fl_w / 2, draw.C_STEEL)
+            for y in (yc - dw / 2 - flo / 2, yc + dw / 2 + flo / 2):     # 2× M8 from the interior into captive tee-nuts
+                tn = xo - ext * 3                                       # tee-nut flange seat, under the exterior skin
+                hex_screw(f"{tag} flange bolt M8", leg_face, ext, y, zc, 4, abs(tn - leg_face))
+                out.append(draw.ruby_cylinder(f"{tag} tee-nut M8 barrel", min(tn, tn - ext * 18), y, zc, 5.5, 18,
+                                              color=C_TEE, axis="x"))
+                out.append(draw.ruby_cylinder(f"{tag} tee-nut M8 flange", min(tn, tn + ext * 1.5), y, zc, 11, 1.5,
+                                              color=C_TEE, axis="x", n=16))
+            g_face = xo
+        gx0 = g_face if ext > 0 else g_face - gld
+        for sy in (-1, 1):                              # grille fixing: Fan A 4× M4 into frame taps (short); Fan B 4× #10 SS wood screw into the ply
+            for sz in (-1, 1):
+                if mount == "bracket":
+                    hex_screw(f"{tag} grille screw M4", g_face + ext * gld, -ext, yc + sy * 125, zc + sz * 125, 2, gld + 4)
+                else:
+                    hex_screw(f"{tag} grille screw #10 SS wood", g_face + ext * gld, -ext, yc + sy * 130, zc + sz * 130, 2.4, gld + 20)
         out.append(draw.ruby_box(f"{tag} louvre grille (8in)", gx0, yc - glw / 2,
                             zc - glw / 2, gld, glw, glw, color=draw.C_DUCT, alpha=0.55))
         for s in range(7):

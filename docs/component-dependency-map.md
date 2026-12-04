@@ -160,7 +160,7 @@ B2 punch-out bay.*
 | Panel fan body depth | <!-- BEGIN cdm:FAN_BODY_D -->51<!-- END cdm:FAN_BODY_D -->mm | `FAN_BODY_D` |
 | Fan A center height AFF (below X1, in corridor) | <!-- BEGIN cdm:FAN_A_H -->2,000<!-- END cdm:FAN_A_H -->mm | `FAN_A_H` |
 | Fan B center height AFF (low) | <!-- BEGIN cdm:FAN_B_H -->700<!-- END cdm:FAN_B_H -->mm | `FAN_B_H` |
-| Fan A Yd position (below the X1 fill port, plumbing corridor) | <!-- BEGIN cdm:FAN_A_YD -->1,181<!-- END cdm:FAN_A_YD -->mm | `FAN_A_YD` |
+| Fan A Yd position (above the X1 fill port, plumbing corridor) | <!-- BEGIN cdm:FAN_A_YD -->1,181<!-- END cdm:FAN_A_YD -->mm | `FAN_A_YD` |
 | Fan B Yd position (near pinhole wall, near corner — rev9/B2 swap) | <!-- BEGIN cdm:FAN_B_YD -->416.5<!-- END cdm:FAN_B_YD -->mm | `FAN_B_YD` |
 | Baffle duct depth | <!-- BEGIN cdm:DUCT_DEPTH -->300<!-- END cdm:DUCT_DEPTH -->mm | `DUCT_DEPTH` |
 | Baffle duct height | <!-- BEGIN cdm:DUCT_HEIGHT -->200<!-- END cdm:DUCT_HEIGHT -->mm | `DUCT_HEIGHT` |
@@ -168,7 +168,7 @@ B2 punch-out bay.*
 | Fan B shadow margin (from cone) | <!-- BEGIN cdm:FAN_B_MARGIN -->40<!-- END cdm:FAN_B_MARGIN -->mm | `FAN_B_MARGIN` |
 
 *Components: Fan A — 150mm compact axial panel fan, sealed end wall, exhaust, Circuit A,
-in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor directly **below the X1 fill port** — the only
+in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor directly **above the X1 fill port** — the only
 full-height clear channel past the 1,000L direct-stack. Fan B —
 identical fan, mounted on hinged panel (near corner zone by the pinhole wall,
  so its conduit runs along the pinhole wall near the pivot side), intake,

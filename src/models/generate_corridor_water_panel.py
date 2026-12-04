@@ -338,10 +338,9 @@ def tote_restraint():
 # generator derives the same piece sizes (single source; it can't drift from this model).
 SHIRT_Z0    = 325    # pump-shirt bottom Z (raised to clear the brown P-05 inlet elbow at z298-318)
 SPINE_Z0    = 280    # drain-riser spine bottom Z (clears the low waste pickup z247-268)
-X1_TEE_Z = EXT_FILL_1_H                                     # X1 fill run Z — rides the spine top, centered in its thickness (X1_TEE_Y below)
-SPINE_Z1    = X1_TEE_Z - ov.PUMP_PIPE_OD / 2       # 2239.5 — drain-riser spine top: the X1 fill run + tee REST on its top edge
-SPINE_X_END = 5780   # drain-riser spine far X — extended ~220mm toward the sealed end wall (X5893) so the two end-wall port runs (P-05→X3, P-03→X4) + their X5763 drops get a ply clip surface; still clears the wall
-X3_CROSS_X = SPINE_X_END - 100   # P-05→X3 crosses the spine here (100mm in from its X-edge), then runs the near-face clip lane to X3
+X1_TEE_Z = EXT_FILL_1_H                                     # X1 fill run Z — rides the spine top, centered in its thickness (X1_TEE_Y below); passes under Fan A
+SPINE_Z1    = X1_TEE_Z - ov.PUMP_PIPE_OD / 2       # drain-riser spine top: the X1 fill run + tee REST on its top edge; kept under Fan A's duct
+SPINE_X_END = 5780   # drain-riser spine far X — extended ~220mm toward the sealed end wall (X5893) so the two end-wall port runs (P-05→X3, P-03→X4) get a ply clip surface; still clears the wall
 
 
 
@@ -388,8 +387,7 @@ def rear_panel():
     p.append(draw.ruby_prism("Drain-riser backing spine (18mm ply)", spine_profile(), SPINE_FACE_NEAR, EQT,
                              color=draw.C_PLY, holes=SPINE_HOLES, axis="y"))   # −Yd face at 1206 = the grey
     #   X4-waste riser's far edge, so it CLAMPS to the face; bottom at 280 (clears the low waste pickup
-    #   z247-268).  Extended +X to 5560 (past the X1 cross at 5530) and UP to the rear-panel top
-    #   SPINE_Z1 (50mm under the frame top rail, so the X1 fill cross clears over it) to back the Blue equalization tie and the high fill/recycle runs.
+    #   z247-268).  Top at SPINE_Z1, under the X1 fill run, which passes under Fan A (the spine stays clear of the fan's duct).
     # (The X3 brown-pipe support shelf was removed — the P-05→X3 discharge now runs behind the panel on
     #  the Yd1245 lane, no longer crossing the rear corridor above the merge, so it needs no shelf.)
     # Spine riser P-clips (#29) — same cushioned-strap method as the side-board clips: hold the three
@@ -400,17 +398,12 @@ def rear_panel():
         for frac in (0.30, 0.70):
             cz = max(300, min(int(zb + (zt - zb) * frac), int(SPINE_Z1 - 20)))
             p.append(clip_on_block("Spine riser P-clip", rx, cz, SPINE_FACE_NEAR, SPINE_RISER_YD - (r - RP), True, rp=r))
-    p.append(clip_on_block("Spine near-side P-clip", (X3_CROSS_X + SPINE_X_END) / 2 + 10,
-                           _piz("P-05"), SPINE_FACE_NEAR, SPINE_RISER_YD, False))
     # FAR (+Yd) side of the spine — the grey/brown X-port lines run along it toward the end wall:
-    # P-05→X3 (brown, Z1502) and P-03→X4 (waste, Z1902), both on the COL_R lane. Clamps to the +Yd face.
+    # P-05→X3 (brown, Z1502) and P-03→X4 (waste, at the X4 port height), both on the COL_R lane. Clamps to the +Yd face.
     spine_far_face = SPINE_FACE_NEAR + EQT
-    for px, pyd, pz in ((5250, COL_R, 1502), (5450, COL_R, 1502), (5650, COL_R, 1502),                       # P-05 → X3 (brown) — run ends at the X5680 crossing
-                        (5250, COL_R, 1902), (5450, COL_R, 1902), (5650, COL_R, 1902), (5730, COL_R, 1902)):  # P-03 → X4 (grey) — +2 over the extended spine
+    for px, pyd, pz in ((5250, COL_R, 1502), (5450, COL_R, 1502), (5650, COL_R, 1502), (5730, COL_R, 1502),  # P-05 → X3 (brown), straight to the wall under X4
+                        (5250, COL_R, EXT_DRAIN_4_H), (5450, COL_R, EXT_DRAIN_4_H), (5650, COL_R, EXT_DRAIN_4_H), (5730, COL_R, EXT_DRAIN_4_H)):  # P-03 → X4 (grey)
         p.append(clip_on_block("Spine far-side P-clip", px, pz, spine_far_face, pyd, False, flush_ok=SPINE_FAR_FLUSH_OK))
-    # P-03→X4 end-wall DROP (vertical at X5763, on COL_R) — now backed by the extended spine; clamp to the +Yd face
-    for dz in (1700, 1850):
-        p.append(clip_on_block("Spine far-side P-clip", 5763, dz, spine_far_face, COL_R, True, flush_ok=SPINE_FAR_FLUSH_OK))
     return "\n".join(p)
 
 
@@ -971,7 +964,7 @@ SB_NEAR_UP_Z = (1260, 1950)                   # UPPER near board — backs BV-02
 def _r5dn(v): v = round(v); return v - v % 5
 YW_CUT = _r5dn((YD_FAR - S) - (YD_NEAR + S))   # 165 — rear-panel + shirt board Yd width (opening 168)
 REAR_TOP_Z = 2225                               # rear panel runs up to just under the frame's rear Yd rail (Z2229): the Cct-C
-#   busbar mounts on its front face above the pump shirt (top PANEL_TOP_Z), and P-03 -> X4 (Z1902) gets a full hole
+#   busbar mounts on its front face above the pump shirt (top PANEL_TOP_Z), and P-03 -> X4 gets a full hole (at the X4 port height)
 PH_CUT = _r5dn(REAR_TOP_Z - S)                 # rear-panel board height
 BW_CUT = _r5dn(SB_X1 - SB_X0)                  # 395 — pump-run board X length (opening 399)
 # Riser planes — the pipe back sits ~2.5mm off each board's corridor face (RP + gap), i.e. flush on it.
@@ -1134,13 +1127,12 @@ SHIRT_HOLES = [(COL_R, 1502, RPH),    # P-05 -> X3 end-wall port
 REAR_HOLES = [(DV01_WASTE_YD, 235, RPH),      # DV-01 -> IBC-4 merge
               (ov.RWK_RIBBON_NOTCH_YDS[2], WASTE_PANEL_Z, RPH),   # DV-02 waste -> IBC-4
               (COL_R, 1502, RPH),     # P-05 -> X3 end-wall port
-              (COL_R, 1902, RPH),     # P-03 -> X4 end-wall port
+              (COL_R, EXT_DRAIN_4_H, RPH),     # P-03 -> X4 end-wall port (drops in the chase first)
               (SPINE_RISER_YD, X4_WRAP_Z, RPH)]     # X4 Waste (P-03) pickup
 #   (the Cct-C cables run down the shirt/rear-panel chase from the busbar on the rear panel's front face, so they
 #   pass through the shirt only)
 SPINE_HOLES = [               (ov.IBC_COL_X + 830, WASTE_ENTRY_Z, RPH),  # IBC-4 (Waste) tote entry (xe4) off the merge tee
-               (IBC4_DRAW_X, STACK_IN_Z, RPH),     # IBC-4 dip-tube draw → spine riser
-               (X3_CROSS_X, _piz("P-05"), RPH)]   # P-05 → X3 brown crossing
+               (IBC4_DRAW_X, STACK_IN_Z, RPH)]     # IBC-4 dip-tube draw → spine riser
 
 
 def valve_riser(tag, x, z):
@@ -1651,15 +1643,14 @@ def drains_ports(sump_on_skid=False, tote_side=None):
     p.append(ball_valve("BV-02 (P-05 suction)", rx, BV02_YD, BV02_Z, "z", hdir="+y", close_dir=-1))   # closes toward −X, clear of the S-05 switch
     if abs(p5o[2] - EXT_DRAIN_3_H) > 0.5:
         raise ValueError(f"X3 port Z{EXT_DRAIN_3_H} must equal the P-05 discharge Z{p5o[2]} (the X3 run is straight)")
-    p.append(draw.ruby_cylinder("X3 Brown drain port (end wall)", ew - 60, SPINE_RISER_YD, EXT_DRAIN_3_H, 22, 60, color=draw.C_STEEL, axis="x"))
+    p.append(draw.ruby_cylinder("X3 Brown drain port (end wall)", ew - 60, COL_R, EXT_DRAIN_3_H, 22, 60, color=draw.C_STEEL, axis="x"))   # stacked under X4
     # P-05 OUT → +Yd stub → step onto a clear back lane (between the spine +Yd face 1224 and the far
     # upright 1266; +Yd of the pump body 1231) — the −Yd step is done in the OPEN −X of the shirt, NOT in
-    # the chase — then STRAIGHT +X through the shirt + panel (round holes) and behind the panel all the way
-    # toward the end wall, then −Yd through the spine onto its near-face clip lane and +X to X3.
+    # the chase — then STRAIGHT +X through the shirt + panel (round holes) and along the spine's far face to X3,
+    # stacked directly under X4 on the same lane.
     x3lane = COL_R
     _p05 = [p5o, (PXC, PORT_TURN_YD_OUT, p5o[2]), (SHIRT_X - 21.5, PORT_TURN_YD_OUT, p5o[2]), (SHIRT_X - 21.5, x3lane, p5o[2]),
-            (X3_CROSS_X, x3lane, p5o[2]), (X3_CROSS_X, SPINE_RISER_YD, p5o[2]),
-            (ew - 60, SPINE_RISER_YD, p5o[2])]
+            (ew - 60, x3lane, p5o[2])]
     pipe("P-05 -> X3 end-wall port", _p05, draw.C_IBC_BROWN)   # OUT turns one elbow out of the port
     port_jumper(p, "P-05 discharge jumper", _p05)
 
@@ -1706,8 +1697,9 @@ def drains_ports(sump_on_skid=False, tote_side=None):
     port_jumper(p, "P-03 suction jumper", [p3i, (PXC, BV02_YD, z03), (rx6, BV02_YD, z03), (rx6, BV02_YD, turn6)])
     p.append(ball_valve("BV-07 (P-03 suction)", rx6, BV02_YD, BV07_Z, "z", hdir="+y", close_dir=-1))   # closes toward −X, clear of the S-03 switch
     p.append(draw.ruby_cylinder("X4 Waste drain port (end wall)", ew - 60, COL_R, EXT_DRAIN_4_H, 22, 60, color=draw.C_STEEL, axis="x"))
+    #   drops to the X4 port height in the shirt↔panel chase, then runs straight to the wall — under Fan A and the X1 run
     _p03 = [p3o, (PXC, PORT_TURN_YD_OUT, p3o[2]), (BACK_X - 14, PORT_TURN_YD_OUT, p3o[2]), (BACK_X - 14, COL_R, p3o[2]),
-            (ew - 130, COL_R, p3o[2]), (ew - 130, COL_R, EXT_DRAIN_4_H), (ew - 60, COL_R, EXT_DRAIN_4_H)]
+            (BACK_X - 14, COL_R, EXT_DRAIN_4_H), (ew - 60, COL_R, EXT_DRAIN_4_H)]
     pipe("P-03 -> X4 end-wall port", _p03, draw.C_PIPE_WASTE)   # OUT turns one elbow out of the port
     port_jumper(p, "P-03 discharge jumper", _p03)
     return "\n".join(_tote_pick(p, sides, tote_side))

@@ -908,23 +908,13 @@ def fan_b_mount_panel(alpha=0.5):
     """SWINGING Fan-B plywood mount panel (Yd CUT→PANEL_CORNER_YD_L = 473×943, fan CENTERED on it,
     floor-gap line → band top). SHARED single source: lighttrap dc_body (swings) + overview (static,
     in place) both emit THIS, so the band can't drift between the two models."""
-    return ruby_box("Fan B mount band (18mm ply)", 0, CUT, PANEL_FLOOR_GAP_SIDE, 40,
+    return ruby_box("Fan B mount band (18mm ply)", 0, CUT, PANEL_FLOOR_GAP_SIDE, em.FAN_B_BAND_T,
                     FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT,   # 470×940 cut (shrinks into the 473×943 opening); single source
                     color=C_PLY, alpha=alpha)
 
 
 def fan_b():
-    return '\n'.join(em.fan_duct("Fan B (intake)", 0, -1, FAN_B_YD, FAN_B_H))
-
-
-def fan_b_cable():
-    """Fan B flexible connector (orange curly coil) — wall plug -> Fan B on the swing panel.
-    The SOFT jumper that is plugged in when the door is CLOSED and unplugged before the panel
-    swings open; lives in a child DC shown only at swing≈0. Reuses the shared draw.ruby_coil_cord
-    (Cct B colour), matching the overview/electrical models."""
-    return draw.ruby_coil_cord("Fan B flex connector (box -> fan, Cct B)",
-                             [(300, 18, FAN_B_H), (60, FAN_B_YD, FAN_B_H)],
-                             r=5, color="#E67E22")
+    return '\n'.join(em.fan_duct("Fan B (intake)", em.FAN_B_BAND_T, -1, FAN_B_YD, FAN_B_H, em.FAN_B_BAND_T, mount="teenut"))
 
 
 def fan_b_box():
@@ -1663,7 +1653,7 @@ sr_inst.set_attribute("dynamic_attributes", "_hidden_formula", "PanelSwing!swing
 #    hides past swing 0.5. Same child-DC + hidden-formula pattern as the lift-out walkways. ──
 fbc_defn = model.definitions.add("Fan B Cable")
 ents = fbc_defn.entities
-{fan_b_cable()}
+{em.fan_b_flex()}
 ents = defn.entities
 fbc_inst = ents.add_instance(fbc_defn, Geom::Transformation.new)
 fbc_inst.name = "Fan B Cable"

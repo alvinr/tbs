@@ -1683,8 +1683,8 @@ SPRAY_BAR_SLIT_W     = 30          # walkway slit width for pole passage (mm)
 # External bulkhead ports — 3 ports (X1/X3/X4) stacked vertically on end wall centerline
 # X1 fill tees internally to BOTH Blue totes (parallel fill, no X2 port, no cross-connect)
 EXT_PANEL_YD = C_WID // 2   # = 1181mm — panel centered on container width
-EXT_FILL_1_H = 2250    # X1: Blue fill port height (mm) — X1 camlock → CV-1 → IBC-2's top cap
-EXT_DRAIN_3_H = 1502   # X3: Brown drain port height (mm) — P-05 discharge level; the run goes straight out along the spine near face to the wall
+EXT_FILL_1_H = 1760    # X1: Blue fill port height (mm) — X1 camlock → CV-1 → IBC-2's top cap; below Fan A's exterior grille frame (bottom Z1810), the run passing under the fan
+EXT_DRAIN_3_H = 1502   # X3: Brown drain port height (mm) — P-05 discharge level; the run goes straight out along the spine far face to the wall, stacked under X4
 EXT_DRAIN_4_H = 1620   # X4: Waste drain port height (mm) — P-03 discharge drops to it at the end wall, on the spine far face
 # Legacy aliases for downstream code
 EXT_FILL_H   = EXT_FILL_1_H
@@ -1713,7 +1713,7 @@ FAN_VENTURI_D = 144.5  # fan venturi (bore) diameter (mm) — datasheet
 FAN_HOLE_SP = 162    # mounting-hole spacing across the frame (mm), 8× Ø4.3 — datasheet
 FAN_HOLE_SP_V = 133.3  # mounting-hole spacing up the frame (mm) — datasheet
 FAN_FLANGE_T = 3     # fan frame end-flange thickness (mm) carrying the Ø4.3 holes (4 per face) — datasheet side view
-FAN_A_H     = 2000   # fan A center height AFF (mm) — below the X1 fill port (Z2250) on the sealed end wall, in the clear plumbing corridor (was 2200, which the taller 1000L stack would have buried)
+FAN_A_H     = 2000   # fan A center height AFF (mm) — above the X1 fill port (EXT_FILL_1_H) on the sealed end wall, in the clear plumbing corridor (was 2200, which the taller 1000L stack would have buried)
 FAN_B_H     = 700    # fan B center height AFF (mm — LOW; intake near floor). Raised 600→700 (2026-08-31, +100mm).
 # Yd (width) positions — cross-ventilation diagonal: low intake (cargo-door
 # panel) to high exhaust (far end wall), diagonally across the volume.
@@ -1721,7 +1721,7 @@ FAN_B_H     = 700    # fan B center height AFF (mm — LOW; intake near floor). 
 # intake fan (Fan B, on the swinging panel) sits in the NEAR corner by the pinhole
 # wall — its conduit then runs along that wall; only a flex whip (with swing slack)
 # bridges to the swinging panel so it follows the ~56° transport rotation.
-FAN_A_YD    = EXT_FILL_YD  # = 1181mm — directly BELOW the X1 fill port, in the 270mm plumbing corridor (clear full-height of the 1000L stack; relocated from Yd1996, which the taller 1000L totes buried — see ibc-reconfig-v2)
+FAN_A_YD    = EXT_FILL_YD  # = 1181mm — directly ABOVE the X1 fill port, in the 270mm plumbing corridor (clear full-height of the 1000L stack; relocated from Yd1996, which the taller 1000L totes buried — see ibc-reconfig-v2)
 FAN_B_YD    = (PANEL_CUT_YD + PANEL_CORNER_YD_L) / 2   # 416.5 — CENTERED on the swinging Fan-B mount panel (Yd PANEL_CUT_YD→PANEL_CORNER_YD_L); derived so the fan tracks the panel.
 
 # Baffle duct (one per fan, welded galvanized steel)

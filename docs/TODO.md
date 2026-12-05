@@ -479,7 +479,9 @@ Sheet 16 draws the **pull-out corner apron** (fixed full-width base + removable 
     per-sub-model pass:** ~~`lighttrap`~~ **CLOSED 2026-12-05 — 0 OPEN / 115 sanctioned** (the last 5 were
     real: a duplicate near opening-edge stile coincident with the leaf free-edge stile — removed — and the
     near/far bay top+bottom beams running 50mm into the stiles — now butt their faces). Still to do, each as
-    its own `--solids` pass against that live doc: overview (re-check), film-plane-mechanism (~165),
+    its own `--solids` pass against that live doc: ~~overview~~ (re-check CLOSED 2026-12-05 — 0 OPEN / 169;
+    the 25 new hits were sub-features of one valve/fitting, now matched by the same-tag `_COTS_SUBFEATURE`
+    rule), film-plane-mechanism (~165),
     ibc-stack (9), walkway, spraybar, electrical, water, construction, mini-tbs, pinhole-disc-holder.
   - **Film-plane blueprint Phase-0 triage (2026-09-05, `filmplane-bp`).** Ran `check_interference.py`
     against the live `film-plane-mechanism` model. **Pipe/solid OPEN = 0.** `--solids` = **165 OPEN**,

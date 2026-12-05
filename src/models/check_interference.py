@@ -480,15 +480,26 @@ _SANCTIONED_SOLID = [
     ("apron span latch", "strip batten", "the exterior span-latch lever body surface-mounts (screws) to the strip's exterior batten B2 — intended mounting contact, not a fused defect"),
     ("apron span latch", "leaf lip cleat", "the exterior span-latch keeper surface-mounts (screws) to the leaf's lip batten B1 (the lip cleat) — intended mounting contact, not a fused defect"),
     ("strip batten", "pull-out apron strip", "the exterior batten B2 is lapped + screwed to the pull-out strip's exterior face (coplanar with the lip batten) — intended, not a fused defect"),
-    ("bay", "opening-edge stile", "welded bay-frame joint — the opening-edge stile meets the bay top/bottom beam at the corner"),
     ("fixed left box", "strike face", "one-piece fixed left box — flanges + web (strike face) drawn as separate primitives"),
     ("slot l-strip", "upstand", "one formed Slot L-strip — base leg + upstand leg (box-model L self-overlap)"),
     ("stay lug", "stay clevis", "the stay clevis hook engages the stay lug — a clevis/pin fit, intended contact"),
 ]
 
 
+# Sub-features of ONE purchased valve/fitting (body + body block + outlet + handle + its swing marker;
+# a tee's run + socket cuff) — one molded/cast part, so overlaps between features of the SAME tag are
+# not seams. Matched only when both names reduce to the same part tag, never across two parts.
+_COTS_SUBFEATURE = re.compile(r" (body block|sampling outlet|handle swing|handle lever|handle|socket cuff|run)\b.*$")
+
+
+def _cots_base(n):
+    return _COTS_SUBFEATURE.sub("", n)
+
+
 def is_sanctioned_solid(a_name, b_name):
     na, nb = a_name.lower(), b_name.lower()
+    if na != nb and _cots_base(na) == _cots_base(nb) and (_COTS_SUBFEATURE.search(na) or _COTS_SUBFEATURE.search(nb)):
+        return True
     for pa, pb, _r in _SANCTIONED_SOLID:
         if (pa in na and (pb == "" or pb in nb)) or (pa in nb and (pb == "" or pb in na)):
             return True

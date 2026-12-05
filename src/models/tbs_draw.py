@@ -418,7 +418,7 @@ def ruby_tri(name, p1, p2, p3, thick, color=None, alpha=None, mute=None):
     out.append('')
     return '\n'.join(out)
 def ruby_arc_wall(name, cx, cy, r, wall_t, height, gap_center_deg, gap_deg,
-                  color=None, alpha=None, n=48, z0=0, mute=0.0):
+                  color=None, alpha=None, n=48, z0=0, mute=None):
     """Hollow curved wall (annular sector, extruded in +Z) with a gap.
 
     The gap (an opening of `gap_deg` centerd on `gap_center_deg`) reads as a
@@ -446,6 +446,7 @@ def ruby_arc_wall(name, cx, cy, r, wall_t, height, gap_center_deg, gap_deg,
         f'  face.reverse! if face.normal.z < 0',
         f'  face.pushpull({mm(height)})',
     ]
+    mute, alpha = _mute_ctx(mute, alpha)   # honor a muted()/ghost context like ruby_box
     if color:
         color = mute_hex(color, mute)
         r_, g_, b_ = hex_to_rgb(color)
@@ -457,7 +458,7 @@ def ruby_arc_wall(name, cx, cy, r, wall_t, height, gap_center_deg, gap_deg,
         lines.append(f'  grp.material = mat')
     lines.append('')
     return '\n'.join(lines)
-def tilted_slab(name, x, y_near, z_base, w, length, t, tilt_deg, color, alpha=None, mute=0.0):
+def tilted_slab(name, x, y_near, z_base, w, length, t, tilt_deg, color, alpha=None, mute=None):
     """Flat slab tilted up from its near-bottom edge, rising in +Z and -Y (faces
     away from the container, toward the sun). length runs up the tilt."""
     th = math.radians(tilt_deg)
@@ -465,6 +466,7 @@ def tilted_slab(name, x, y_near, z_base, w, length, t, tilt_deg, color, alpha=No
     corners = [(x, y_near, z_base), (x + w, y_near, z_base),
                (x + w, y_near + dy, z_base + dz), (x, y_near + dy, z_base + dz)]
     pts = ', '.join(f'[{mm(px)},{mm(py)},{mm(pz)}]' for px, py, pz in corners)
+    mute, alpha = _mute_ctx(mute, alpha)   # honor a muted()/ghost context like ruby_box
     color = mute_hex(color, mute)
     r, g, b = hex_to_rgb(color)
     mat_nm = shared_mat_name(name, color, alpha)
@@ -478,7 +480,7 @@ def tilted_slab(name, x, y_near, z_base, w, length, t, tilt_deg, color, alpha=No
         f'  mat.color = Sketchup::Color.new({r}, {g}, {b})',
         f'  mat.alpha = {alpha if alpha is not None else 1.0}',
         '  grp.material = mat', ''])
-def ruby_pipe(name, p1, p2, r, color=None, alpha=None, n=16, mute=0.0):
+def ruby_pipe(name, p1, p2, r, color=None, alpha=None, n=16, mute=None):
     """Straight cylindrical pipe between two arbitrary points p1, p2 (mm)."""
     x1, y1, z1 = p1
     x2, y2, z2 = p2
@@ -493,6 +495,7 @@ def ruby_pipe(name, p1, p2, r, color=None, alpha=None, n=16, mute=0.0):
         f'  pf.reverse! if pf.normal.dot(vec) < 0',
         f'  pf.pushpull(vec.length)',
     ]
+    mute, alpha = _mute_ctx(mute, alpha)   # honor a muted()/ghost context like ruby_box
     if color:
         color = mute_hex(color, mute)
         rr, gg, bb = hex_to_rgb(color)
@@ -504,7 +507,7 @@ def ruby_pipe(name, p1, p2, r, color=None, alpha=None, n=16, mute=0.0):
         lines.append(f'  grp.material = mat')
     lines.append('')
     return '\n'.join(lines)
-def ruby_flex_duct(name, p1, p2, r, color=None, alpha=None, ribs=None, mute=0.0):
+def ruby_flex_duct(name, p1, p2, r, color=None, alpha=None, ribs=None, mute=None):
     """Corrugated flex duct between p1 and p2 — a run of short pipe segments with
     alternating crest/valley radii so it reads as a ribbed flexible duct."""
     L = math.sqrt(sum((p2[i] - p1[i]) ** 2 for i in range(3)))
@@ -519,7 +522,7 @@ def ruby_flex_duct(name, p1, p2, r, color=None, alpha=None, ribs=None, mute=0.0)
         out.append(ruby_pipe(name, a, b, rr, color=color, alpha=alpha, n=14, mute=mute))
     return '\n'.join(out)
 def ruby_coil_cord(name, waypoints, r=5.0, color=None, alpha=None,
-                   coil_r=None, pitch=None, pts_per_turn=8, mute=0.0, color2=None):
+                   coil_r=None, pitch=None, pts_per_turn=8, mute=None, color2=None):
     """A 'soft' flexible cord — the visual opposite of the rigid `ruby_pipe_run`:
     a thin conductor that runs as a HELICAL COIL ('curly cord') along each straight
     leg, with short straight stubs at the ends / at each waypoint for termination.
@@ -576,7 +579,7 @@ def _vunit(a):
     L = _vlen(a)
     return (a[0]/L, a[1]/L, a[2]/L) if L > 1e-9 else (0.0, 0.0, 0.0)
 def ruby_elbow(name, A, O, Rc, normal, d_in, theta, r,
-               color=None, alpha=None, n=16, seg=8, mute=0.0):
+               color=None, alpha=None, n=16, seg=8, mute=None):
     """Swept-torus elbow fitting: a pipe cross-section circle (radius r) at A is
     swept along an arc (centerline radius Rc, center O, plane normal `normal`,
     sweep `theta` rad) — a real 90deg/45deg elbow body, not a butt corner."""
@@ -608,6 +611,7 @@ def ruby_elbow(name, A, O, Rc, normal, d_in, theta, r,
         # mitre rings between sweep legs read as a smooth bend; only the two end rings stay hard
         '  ge.grep(Sketchup::Edge).each { |e| fs = e.faces; if fs.size == 2 && fs[0].normal.angle_between(fs[1].normal) < 0.5 then e.soft = true; e.smooth = true end }',
     ]
+    mute, alpha = _mute_ctx(mute, alpha)   # honor a muted()/ghost context like ruby_box
     if color:
         color = mute_hex(color, mute)
         rr, gg, bb = hex_to_rgb(color)
@@ -698,7 +702,7 @@ def ruby_component_label(name, text, dx, dy, dz):
 
 
 def ruby_pipe_run(name, waypoints, r, color=None, alpha=None,
-                  elbow_r=None, n=16, seg=8, mute=0.0):
+                  elbow_r=None, n=16, seg=8, mute=None):
     """Pipe run through axis-aligned `waypoints`: straight segments joined by a
     swept-torus elbow fitting at every interior vertex (short-radius elbow,
     centerline radius = 1x pipe diameter per skill_plumbing_drawing). Direction
@@ -757,7 +761,7 @@ def ruby_mixed_pipe_run(name, waypoints, r, band=60, pitch=120, **kw):
 
 
 def ruby_flex_run(name, waypoints, r, color=None, alpha=None,
-                  elbow_r=None, n=16, seg=8, mute=0.0):
+                  elbow_r=None, n=16, seg=8, mute=None):
     """Like ruby_pipe_run but the straight legs are corrugated flex duct
     (ruby_flex_duct); bends use the same swept-torus elbow fitting so the run
     stays orthogonal (per skill_plumbing_drawing) — right-angle connections."""
@@ -802,7 +806,7 @@ def run_boxes(waypoints, r):
 
 
 def ruby_clip_run(name, waypoints, spacing=None, band=30.0, thick=12.0,
-                  color="#55575e", mute=0.0, avoid=()):
+                  color="#55575e", mute=None, avoid=()):
     """Saddle / P-clip pipe supports every ~`spacing` mm along a run's polyline, each thin along
     the LOCAL pipe axis and wider across (⊥ the run), bridging the run to its backing. Mirrors the
     plumbing-panel pipe-support-clips. Call it with the SAME point-list the run is drawn from, so
@@ -849,7 +853,7 @@ def ruby_clip_run(name, waypoints, spacing=None, band=30.0, thick=12.0,
             t += spacing
         carry = t - L
     return '\n'.join(out)
-def ruby_tee(name, node, run_dir, branch_dir, r, color=None, alpha=None, n=16, mute=0.0):
+def ruby_tee(name, node, run_dir, branch_dir, r, color=None, alpha=None, n=16, mute=None):
     """Tee fitting body at a branch point: a fat run-through stub (along
     run_dir) plus a fat branch stub (along branch_dir), OD slightly larger than
     the pipe — a real tee, not a butt junction. The three pipe runs plug into

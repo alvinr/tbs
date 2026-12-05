@@ -1305,6 +1305,8 @@ STUB_BLANK = (PIVOT_YD - (C_WID - APRON_FIX_W), CORNER_BOT - APRON_BASE_TOP)    
 def _prism_xz(name, xz, y0, ylen, color, alpha=1.0):
     """Prism from an (X,Z) polygon in the plane Yd=y0, pushpulled ylen in +Yd. For the 45° chamfer + strips."""
     pts = ", ".join(f"[{draw.mm(x)},{draw.mm(y0)},{draw.mm(z)}]" for (x, z) in xz)
+    mute, alpha = draw._mute_ctx(None, alpha)          # honor a muted()/ghost context like ruby_box does
+    color = draw.mute_hex(color, mute)
     r, g, b = draw.hex_to_rgb(color)
     mat = draw.shared_mat_name(name, color, alpha)
     return '\n'.join([

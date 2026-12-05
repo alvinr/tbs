@@ -485,7 +485,7 @@ Sheet 16 draws the **pull-out corner apron** (fixed full-width base + removable 
     Movement and Shell scenes re-drawing the same rails — the check now skips pairs whose tags never share a
     scene; the rest were one formed channel's web/flanges + the 4040N12 clamp on its input stub),
     ~~ibc-stack~~ (CLOSED 2026-12-05 — 0 OPEN / 30, already covered by the existing classes), ~~walkway~~ (CLOSED
-    2026-12-05 — 0 OPEN / 16), ~~spraybar~~ (CLOSED 2026-12-05 — 0 OPEN / 6), spraybar, electrical, water, construction, mini-tbs, pinhole-disc-holder.
+    2026-12-05 — 0 OPEN / 16), ~~spraybar~~ (CLOSED 2026-12-05 — 0 OPEN / 6), ~~electrical~~ (CLOSED 2026-12-05 — 0 OPEN / 5), spraybar, electrical, water, construction, mini-tbs, pinhole-disc-holder.
   - **Film-plane blueprint Phase-0 triage (2026-09-05, `filmplane-bp`).** Ran `check_interference.py`
     against the live `film-plane-mechanism` model. **Pipe/solid OPEN = 0.** `--solids` = **165 OPEN**,
     dominated by U-channel **web↔flange self-overlap** (one-piece extrusion modeled as boxes — intentional),

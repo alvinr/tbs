@@ -476,10 +476,11 @@ Sheet 16 draws the **pull-out corner apron** (fixed full-width base + removable 
     carriage plate (SPRAY BAR Sheet 10), bolted stack → sanctioned. The review also fixed two real 2D
     drawing bugs (light-trap Sheet 4 shell overshoot, Sheet 10 beam-notch rivet) + added the beam-notch
     light-seal. **`--solids` is PER-ACTIVE-MODEL**, so this cleared the OVERVIEW doc only. **REMAINING — a
-    per-sub-model pass:** the live `lighttrap` doc shows **18 of its own** OPEN (hinged-panel bay beams /
-    stiles, fold-down aprons, pivot-post↔hub, stay lug↔clevis, slot L-strip, fixed-box flange↔web — mostly
-    the same welded/one-piece/bearing classes); the film-plane-mechanism + other sub-models likely similar.
-    Do each as its own `--solids` pass against that live doc.
+    per-sub-model pass:** ~~`lighttrap`~~ **CLOSED 2026-12-05 — 0 OPEN / 115 sanctioned** (the last 5 were
+    real: a duplicate near opening-edge stile coincident with the leaf free-edge stile — removed — and the
+    near/far bay top+bottom beams running 50mm into the stiles — now butt their faces). Still to do, each as
+    its own `--solids` pass against that live doc: overview (re-check), film-plane-mechanism (~165),
+    ibc-stack (9), walkway, spraybar, electrical, water, construction, mini-tbs, pinhole-disc-holder.
   - **Film-plane blueprint Phase-0 triage (2026-09-05, `filmplane-bp`).** Ran `check_interference.py`
     against the live `film-plane-mechanism` model. **Pipe/solid OPEN = 0.** `--solids` = **165 OPEN**,
     dominated by U-channel **web↔flange self-overlap** (one-piece extrusion modeled as boxes — intentional),

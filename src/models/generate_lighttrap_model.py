@@ -1212,8 +1212,8 @@ def far_bay_wall_frame():
         # (4/5) TOP + BOTTOM beams running in Yd from the drum cage across to the pivot frame — the visible
         #       horizontal beams of Sheet 8; the far HDPE top/bottom edges rivet to them. Just inboard of
         #       the skin (xb2), lapping the far cage-post top/bottom so they tie the wall to the drum cage.
-        ruby_box("Far bay top beam (50 RHS)", xb2, yR, zt, RS, yf - yR, RS, color=c),
-        ruby_box("Far bay bottom beam (50 RHS)", xb2, yR, zb, RS, yf - yR, RS, color=c),
+        ruby_box("Far bay top beam (50 RHS)", xb2, yR, zt, RS, (yf - 50) - yR, RS, color=c),      # butts the leaf pivot-edge stile (Yd yf-50..yf)
+        ruby_box("Far bay bottom beam (50 RHS)", xb2, yR, zb, RS, (yf - 50) - yR, RS, color=c),
         # (3) at the MOUTH edge the HDPE blind-rivets STRAIGHT into the front cage post — no L-angle (Sheet 2)
     ]
     # rivet heads on the door skin (exterior face) along the top + bottom beams (in Yd) — point 5
@@ -1237,6 +1237,7 @@ def near_bay_wall_frame():
     (extended down to CORNER_BOT to match the left side); rivets land on it + the HDPE above."""
     yL = ov.DRUM_CAGE_YD_L                 # 700 — near cage face
     yn = CUT                               # 180 — near frame edge (left swing stile)
+    ys = LOCK_BOLT[1] + STILE_RHS / 2      # the free-edge stile's inner face — the near beams start here
     xf = ov.BAY_FRONT_X                    # -890 — bay mouth
     z0, z1 = PANEL_FLOOR_GAP_SIDE, LT_CAGE_TOP   # 282 .. 2217 — bay-wall bottom RAISED to the leaf-bottom line, ABOVE the fold-down apron's seal gap (Sheet 16: the apron's gap + fold path are clear)
     t = ov.BAY_WALL_T
@@ -1246,11 +1247,9 @@ def near_bay_wall_frame():
     zt = LT_CAGE_TOP - RS                  # top beam Z2217..2267 (cage top)
     zb = PANEL_FLOOR_GAP_SIDE              # bottom RAIL raised to the leaf-bottom line, above the apron (was LT_CAGE_BOT=140, inside the apron's seal gap)
     p = [
-        ruby_box("Near bay top beam (50 RHS)", xb2, yn, zt, RS, yL - yn, RS, color=c),
-        ruby_box("Near bay bottom beam (50 RHS)", xb2, yn, zb, RS, yL - yn, RS, color=c),
-        # VERTICAL opening-edge stile (Sheet 8 "left swing stile") tying the top + bottom beams at the near
-        # frame edge — the far wall's equivalent is the pivot post/stile; the near side had none.
-        ruby_box("Near opening-edge stile (50 RHS)", xb2, yn, zb, RS, RS, (zt + RS) - zb, color=c),
+        # the beams BUTT the leaf's free-edge stile (Sheet 8 "left swing stile", drawn by frame_hooks — one member)
+        ruby_box("Near bay top beam (50 RHS)", xb2, ys, zt, RS, yL - ys, RS, color=c),
+        ruby_box("Near bay bottom beam (50 RHS)", xb2, ys, zb, RS, yL - ys, RS, color=c),
         # at the MOUTH edge the HDPE blind-rivets STRAIGHT into the near cage post — no L-angle (Sheet 2)
     ]
     # rivet heads on the door skin (exterior face) along the top + bottom beams (in Yd)

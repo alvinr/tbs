@@ -53,15 +53,17 @@ require 'json'
 m = Sketchup.active_model
 out = []
 walk = nil
-walk = lambda { |ents, t, parent|
+l0 = m.layers[0]
+walk = lambda { |ents, t, parent, tg|
   ents.each { |e|
+    etg = (e.respond_to?(:layer) && e.layer && e.layer != l0) ? e.layer.name : tg
     if e.is_a?(Sketchup::ComponentInstance)
       pn = (e.name.nil? || e.name.empty?) ? parent : e.name
-      walk.call(e.definition.entities, t * e.transformation, pn)
+      walk.call(e.definition.entities, t * e.transformation, pn, etg)
     elsif e.is_a?(Sketchup::Group)
       has_geom = e.entities.any? { |x| x.is_a?(Sketchup::Face) }
       has_sub  = e.entities.any? { |x| x.is_a?(Sketchup::Group) || x.is_a?(Sketchup::ComponentInstance) }
-      walk.call(e.entities, t * e.transformation, parent) if has_sub
+      walk.call(e.entities, t * e.transformation, parent, etg) if has_sub
       if has_geom
         xs = []; ys = []; zs = []
         if e.name.to_s =~ /\A(BV-\d\d \(|3W-[A-Z]{2}-\d\d |CV-\d \(|SV-\d\d |X1 one-way valve)/
@@ -81,14 +83,17 @@ walk = lambda { |ents, t, parent|
           mt = f ? f.material : nil
         end
         co = (mt && mt.color) ? [mt.color.red, mt.color.green, mt.color.blue] : nil
-        out << {n: e.name.to_s, p: parent.to_s, co: co,
+        out << {n: e.name.to_s, p: parent.to_s, tg: etg.to_s, co: co,
                 mn: [xs.min, ys.min, zs.min], mx: [xs.max, ys.max, zs.max]}
       end
     end
   }
 }
-walk.call(m.entities, Geom::Transformation.new, "root")
-({title: m.title.to_s, g: out}).to_json
+walk.call(m.entities, Geom::Transformation.new, "root", "")
+# per scene: the tags it shows (a scene with use_hidden_layers lists its HIDDEN tags in page.layers)
+names = m.layers.to_a.reject { |l| l == l0 }.map(&:name)
+sc = m.pages.to_a.select(&:use_hidden_layers?).map { |pg| hid = pg.layers.map(&:name); names - hid }
+({title: m.title.to_s, g: out, scenes: sc}).to_json
 '''
 
 # Canonical audit artifact — the lint gate requires this refreshed whenever a plumbing routing
@@ -482,6 +487,10 @@ _SANCTIONED_SOLID = [
     ("strip batten", "pull-out apron strip", "the exterior batten B2 is lapped + screwed to the pull-out strip's exterior face (coplanar with the lip batten) — intended, not a fused defect"),
     ("fixed left box", "strike face", "one-piece fixed left box — flanges + web (strike face) drawn as separate primitives"),
     ("slot l-strip", "upstand", "one formed Slot L-strip — base leg + upstand leg (box-model L self-overlap)"),
+    # — Film-plane mechanism (2026-12-05, film-plane-mechanism doc --solids pass):
+    ("depth rail", "depth rail", "one formed depth-rail U-channel (web + flanges + lips drawn as boxes)"),
+    ("u-channel rail", "u-channel rail", "one formed Movement-demo U-channel (web + flanges drawn as boxes)"),
+    ("shaft support", "input stub", "the 4040N12 shaft-support clamp grips the 3/8 input stub in its bore — clamped bore fit"),
     ("stay lug", "stay clevis", "the stay clevis hook engages the stay lug — a clevis/pin fit, intended contact"),
 ]
 
@@ -506,7 +515,16 @@ def is_sanctioned_solid(a_name, b_name):
     return False
 
 
-def solids_pass(data, min_overlap_mm=2.0, min_vol_mm3=1000.0):
+def co_visible(A, B, scenes):
+    """True unless the two parts' tags are never shown together in any scene (e.g. the film-plane
+    Movement demos and whole-plane Shell re-draw the Corners rails in scenes of their own)."""
+    ta, tb = A.get("tg", ""), B.get("tg", "")
+    if not scenes or not ta or not tb or ta == tb:
+        return True
+    return any(ta in sc and tb in sc for sc in scenes)
+
+
+def solids_pass(data, min_overlap_mm=2.0, min_vol_mm3=1000.0, scenes=None):
     """SAME-color solid<->solid interpenetrations (a member passing THROUGH another, not merely
     butting a face) above a volume threshold.  Butted joints touch on one axis only (overlap ~0 on the
     mating axis) so they don't flag; a bar run THROUGH a post overlaps on all three axes and does.
@@ -525,6 +543,8 @@ def solids_pass(data, min_overlap_mm=2.0, min_vol_mm3=1000.0):
                 continue                              # different color → the seam already reads
             if run_base(A["n"]) == run_base(B["n"]):
                 continue                              # parts of one logical member
+            if not co_visible(A, B, scenes):
+                continue                              # never on screen together
             if not overlap(A, B, min_overlap_mm):     # true 3-axis interpenetration, not a butt
                 continue
             vol = _ovl_vol(A, B)
@@ -1276,7 +1296,7 @@ def _readability(which):
     print(f"model={title}  leaves={len(data)}")
     n = 0
     if which in ("solids", "all"):
-        n += solids_pass(data)
+        n += solids_pass(data, scenes=payload.get("scenes"))
     if which in ("pipes", "all"):
         n += pipes_pass(data)
     if which in ("bolts", "all"):

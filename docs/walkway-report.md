@@ -310,8 +310,9 @@ The operator steps out of the revolving-door light lock at its interior face, wh
 300mm walkway would leave only ~20mm of landing before the processing-tray basin. The left
 walkway is therefore **deepened to 600mm over the drum opening** (Yd 800–1,560) — a ~600 × 760mm
 landing centered on the exit, the counterpart of the near-walkway widened section (§3.2). It is
-carried by the 3 middle floor-leg brackets on their extended 4×1 arms (§5.1) and lifts out with the
-rest of the left walkway; no separate sub-frame or edge beam is needed.
+carried by the 3 middle floor-leg brackets on their extended 4×1 arms (§5.1). Its grate lifts out with the
+rest of the left walkway grate; the brackets and arms stay fixed to the floor, and the hinged panel swings over
+them. No separate sub-frame or edge beam is needed.
 
 **Optical clearance.** The punch-out lies within the film plane's X span, but its deck sits
 below the film's bottom edge, so every pinhole sight line to the film passes above it

@@ -333,7 +333,7 @@ Sheet 16 draws the **pull-out corner apron** (fixed full-width base + removable 
   phasing (`generate_construction_model.py`; the apron is built in `generate_lighttrap_model.py` and reused)
   so it dims in the phases where it isn't the active build — then re-send + save + Sketchfab-push +
   `manifest --update` + commit per the model workflow.
-- [ ] **lighttrap.skp — the left-walkway floor-leg cantilevers are not shown (2026-11-13).** The 5
+- [x] (2026-12-05: drawn from `left_floor_cantilevers()` with the floor-anchor sub-plate; walkway §5.2 wording tightened — only the grate lifts out) **lighttrap.skp — the left-walkway floor-leg cantilevers are not shown (2026-11-13).** The 5
   floor-leg cantilever brackets (fixed posts on the floor + arms cantilevering over the tray) that carry the
   left walkway / drum-exit punch-out sit in the cargo-door zone the lighttrap model covers, but the model
   doesn't draw them — so the hinge-panel-swing-clears-the-fixed-cantilevers relationship (walkway §5.4:

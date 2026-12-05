@@ -39,6 +39,7 @@ is no separate publish step to run afterward.
 - **Electrical drawings show every circuit's run.** Electrical Sheets 2 and 3 draw each circuit's cable from the 3D model's own route points, in its circuit color: Fan A and the corridor block across the ceiling, the Fan B wall box and coiled cord, the P-04 branch, the inverter's AC line to the external panel's GFCI, and a drop to every light. Sheet 3 also puts the external power panel at its real height. Label clashes on Sheets 2, 5, 6 and 8 are tidied, and every electrical part in the 3D model now carries a label anchored on the part.
 - **Earlier construction phases ghost completely.** In the construction model, the light-trap apron and every pipe and cable stayed at full color in the ghosted earlier phases; they now fade with the rest of the built context, so only the current phase's new parts show in color.
 - **Pipe drawings no longer break straight runs.** The 2D pipe helper treated a waypoint on a straight run as a 180° U-turn, so some runs were drawn as separate pieces with fake hooked elbows (IBC Stacking Sheets 4–5, corridor spine view A, walkway section 4). Straight runs are now continuous, and bends are drawn at their true angle.
+- **Light-trap model shows the left-walkway cantilevers.** The 5 fixed floor-leg brackets and their floor-anchor sub-plate are now drawn in the light-trap model, so the hinged panel's cage can be seen passing over the bracket posts. Walkway Report §5.2 now says only the grate lifts out; the brackets stay fixed.
 
 ## [0.20] — 2026-12-03
 

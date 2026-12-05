@@ -1478,6 +1478,7 @@ def light_trap_bay(part="all"):
 
 
 def generate_ruby():
+    import generate_walkway_model as wm   # owns left_floor_cantilevers() (late: walkway pulls in ov)
     # Fixed subsystems (do NOT swing). Context reaches WALL_FAR so the near wall carries
     # the transport-stay anchor (X≈1694, beyond the PARTIAL_X tray/walkway crop).
     static_comps = [
@@ -1497,6 +1498,9 @@ def generate_ruby():
         component("Transport stay wall anchors", "Lock anchor", wall_anchors()),
         component("Fan B electrical box", "Fan B Cable", fan_b_box()),
         component("Apron fixed full-width base", "Bottom Apron", apron_base_geom()),
+        # The FIXED left-walkway floor-leg cantilevers + the floor-anchor sub-plate they (and the pivot post + apron base)
+        # bolt to — the swinging panel's cage underside (Z130) passes over the post tops (Z115). Shared walkway builder.
+        component("Left-walkway floor-leg cantilevers + sub-plate", "Walkways", '\n'.join(wm.left_floor_cantilevers())),
     ]
     static_body = '\n'.join(static_comps)
 

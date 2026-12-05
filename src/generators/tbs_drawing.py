@@ -703,6 +703,18 @@ def draw_pipe_path(ax, x_pts, z_pts, od_mm, wall_mm, fc="#B0B0B8", *,
     """
     _sx = sx if sx is not None else (lambda v: v)
     _sz = sz if sz is not None else (lambda v: v)
+    pts = []                     # drop repeated points, then merge straight-through (collinear, same-direction) vertices
+    for q in zip(x_pts, z_pts):
+        if not pts or math.hypot(q[0] - pts[-1][0], q[1] - pts[-1][1]) > 1e-6:
+            pts.append(q)
+    k = 1
+    while k < len(pts) - 1:
+        (ax_, az_), (bx_, bz_), (cx_, cz_) = pts[k - 1], pts[k], pts[k + 1]
+        if abs((bx_ - ax_) * (cz_ - bz_) - (bz_ - az_) * (cx_ - bx_)) < 1e-6 and (bx_ - ax_) * (cx_ - bx_) + (bz_ - az_) * (cz_ - bz_) > 0:
+            del pts[k]
+        else:
+            k += 1
+    x_pts, z_pts = [q[0] for q in pts], [q[1] for q in pts]
     n = len(x_pts)
     if n < 2:
         return
@@ -726,10 +738,9 @@ def draw_pipe_path(ax, x_pts, z_pts, od_mm, wall_mm, fc="#B0B0B8", *,
         d2x, d2z, _ = segs[i]
 
         cos_a = max(-1.0, min(1.0, d1x * d2x + d1z * d2z))
-        alpha = math.acos(cos_a)          # angle between direction vectors
-        turn  = math.pi - alpha           # actual bend angle
+        turn = math.acos(cos_a)           # bend (deflection) angle = the angle between the two leg directions
 
-        if turn < 0.01:                   # nearly straight — skip
+        if turn < 0.01 or turn > math.pi - 0.01:   # straight-through (collinear) or a projected reversal — no elbow
             elbows.append(None)
             continue
 

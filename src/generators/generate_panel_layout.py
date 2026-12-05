@@ -787,12 +787,6 @@ def draw_pinhole_panel():
                 if xs and abs(q[0] - xs[-1]) < 0.5 and abs(q[2] - zs[-1]) < 0.5:
                     continue
                 xs.append(q[0]); zs.append(q[2])
-            k = 1
-            while k < len(xs) - 1:     # drop collinear waypoints (draw_pipe_path reads them as a U-turn)
-                if abs((xs[k] - xs[k - 1]) * (zs[k + 1] - zs[k]) - (zs[k] - zs[k - 1]) * (xs[k + 1] - xs[k])) < 1e-6:
-                    del xs[k], zs[k]
-                else:
-                    k += 1
             if len(xs) >= 2:
                 res.append((xs, zs))
         return res
@@ -1156,12 +1150,6 @@ def spine_view(side):
                 if xs and abs(q[0] - xs[-1]) < 0.5 and abs(q[2] - zs[-1]) < 0.5:
                     continue
                 xs.append(q[0]); zs.append(q[2])
-            k = 1
-            while k < len(xs) - 1:     # drop collinear waypoints (draw_pipe_path reads them as a U-turn)
-                if abs((xs[k] - xs[k - 1]) * (zs[k + 1] - zs[k]) - (zs[k] - zs[k - 1]) * (xs[k + 1] - xs[k])) < 1e-6:
-                    del xs[k], zs[k]
-                else:
-                    k += 1
             if len(xs) >= 2:
                 res.append((xs, zs))
         return res

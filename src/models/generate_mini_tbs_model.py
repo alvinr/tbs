@@ -89,7 +89,7 @@ def internal_walls():
         parts += [
             draw.ruby_box(f"{nm} (below window)", wx, 0, 0, WALL_T, BOX_W, z0,
                         color=C_CARD, alpha=a, both_sides=True),
-            draw.ruby_box(f"{nm} (above window)", wx, 0, z1, WALL_T, BOX_W, BOX_H - z1,
+            draw.ruby_box(f"{nm} (above window)", wx, 0, z1, WALL_T, BOX_W, BOX_H - FLAP_T - z1,   # stops under the top flaps
                         color=C_CARD, alpha=a, both_sides=True),
             draw.ruby_box(f"{nm} (left of window)", wx, 0, z0, WALL_T, y0, z1 - z0,
                         color=C_CARD, alpha=a, both_sides=True),

@@ -398,6 +398,18 @@ SWING_LOCK_DEG = 56     # transport swing angle, locked (clears the door plane; 
                         # clearance is computed as SWUNG_DOOR_CLEARANCE_MM, below)
 PANEL_CUT_YD   = 180    # fixed-left-panel width / swing cut (mm) — 160 min to clear the near
                         # upright at Yd100, 180 for margin. Swinging part runs PANEL_CUT_YD→PIVOT_YD.
+# Hinge-panel cam latches (McMaster 1619A74, ×2, interior face). Each mounts through a 6mm BRIDGE TAB
+# welded (via a stand-off bar) to the leaf free-edge stile's interior face; the tab reaches back over the
+# swing cut onto the fixed left box, so the cam hooks behind the box's interior flange (+ a strike doubler)
+# through a vertical slot and draws the leaf outward onto its frame stop. 1619A74 grip ≤6mm, cam 45–55mm
+# below the handle-side face (adjustable), 34mm reach (McMaster drawing).
+HP_LATCH_YD      = PANEL_CUT_YD - 30   # 150 — latch axis Yd, over the fixed left box
+HP_LATCH_ZS      = (500, 1900)         # latch heights (mm AFF) — comfortable standing operation
+HP_LATCH_TAB_T   = 6                   # bridge tab thickness (within the 1619A74 0.24in grip)
+HP_LATCH_FACE_X  = 70                  # handle-side face of the bridge tab (X, interior of the stile face X50.8)
+HP_LATCH_CAM_D   = 50                  # face → cam bearing face (mid of the 45–55mm adjustment)
+HP_LATCH_STRIKE_T = 4                  # strike doubler under the fixed box's interior flange
+HP_LATCH_SLOT    = (18, 52)            # W × H vertical slot (ply + flange + doubler) the cam turns up into to release
 # Transport-stay wall anchor (top + bottom): the near wall can't be welded to, so each stay eye
 # reacts into an inside + outside plate pair bolted through the wall (4× M16). Shared by the 3D
 # wall_anchors() and hingepanel Sheet 12 Detail D so the plate size + bolt pattern single-source.

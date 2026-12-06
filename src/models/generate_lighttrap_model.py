@@ -50,6 +50,7 @@ PANEL_CENTER_T = ov.PANEL_CENTER_T            # 120 — center-zone thickness (X
 PANEL_CORNER_T = ov.PANEL_CORNER_T            # corner-zone thickness (report §2.1)
 PANEL_FLOOR_GAP = ov.PANEL_FLOOR_GAP          # 217 — center-zone leaf-bottom (= tbs_constants, via ov)
 from tbs_constants import PANEL_FLOOR_GAP_SIDE, FLOOR_PLATE_T
+from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T
 from tbs_constants import PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CUT_YD, PANEL_FAN_BAND_Z   # panel_pivot (Phase 1)
 from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T
 
@@ -309,20 +310,28 @@ def door_frame(include_seal=True):
 
 # ── Hinged stepped panel (3 zones, drum aperture, seal, hinges, latches) ─────
 
-def cam_latch(yl, zl):
-    """Lift-and-turn cam latch (McMaster 1619A74): a barrel THROUGH the panel edge (along X) + an
-    L-SHAPED handle on the interior face — a stem out along X with the grip BENT UP 90° (along Z),
-    so the operator lifts + turns it to swing the cam behind the fixed jamb and hook the strike plate
-    on the jamb's vertical short-end face (hingepanel Sheet 12 Detail A). Olive-yellow C_VALVE."""
-    r, L = 20, 32                    # latch body barrel (Ø40) through the opening-edge zone, along X
-    HSr, HS, GRIP = 6, 44, 60        # handle-arm radius + arm length (out interior) + grip length (bent up)
-    x0 = PANEL_CORNER_T              # 40 — interior face of the opening-edge zone
-    xarm = x0 + L - 10 + HS          # tip of the handle arm, where the grip bends up
+def cam_latch(zl):
+    """Lift-and-turn cam latch (McMaster 1619A74) on a 6mm BRIDGE TAB: a stand-off bar welded to the leaf
+    free-edge stile's interior face carries the tab back over the swing cut onto the fixed left box. The
+    latch mounts through the tab (handle interior, body toward the door); its cam sits behind the box's
+    interior flange + strike doubler and draws the leaf outward onto its frame stop. Released, the cam turns
+    up into a vertical slot so the leaf swings clear (hingepanel Sheet 12 Detail A). Swings with the leaf."""
+    yl, xf = HP_LATCH_YD, HP_LATCH_FACE_X
+    xs = STILE_RHS                                          # 50.8 — stile interior face (frame_hooks draws it from X0)
+    xt = xf - HP_LATCH_TAB_T                                # tab exterior face
+    ys0, ys1 = LOCK_BOLT[1] - STILE_RHS / 2, LOCK_BOLT[1] + STILE_RHS / 2
+    xc = xf - HP_LATCH_CAM_D                                # cam bearing face (on the strike doubler)
+    HB, HSr, HS, GRIP = 32, 6, 44, 60                       # head (1.26in) + handle arm radius/length + grip
+    xarm = xf + HB - 10 + HS
     return '\n'.join([
-        draw.ruby_cylinder("Cam latch 1619A74", x0 - 10, yl, zl, r, L, axis="x", color=C_VALVE),
-        draw.ruby_cylinder("Cam latch handle arm", x0 + L - 10, yl, zl, HSr, HS, axis="x", color=C_VALVE),
+        ruby_box("Cam latch stand-off bar", xs, ys1 - 40, zl - 35, xt - xs, 40, 70, color=C_STEEL),
+        ruby_box("Cam latch bridge tab", xt, yl - 30, zl - 35, HP_LATCH_TAB_T, ys1 - (yl - 30), 70, color=C_STEEL),
+        draw.ruby_cylinder("Cam latch 1619A74", xf, yl, zl, 10, HB, axis="x", color=C_VALVE),
+        draw.ruby_cylinder("Cam latch 1619A74 shank", xc, yl, zl, 8, xt - xc, axis="x", color=C_VALVE),
+        ruby_box("Cam latch 1619A74 cam", xc - 6, yl - 34 - 8, zl - 8, 6, 34 + 16, 16, color=C_VALVE),
+        draw.ruby_cylinder("Cam latch handle arm", xf + HB - 10, yl, zl, HSr, HS, axis="x", color=C_VALVE),
         draw.ruby_cylinder("Cam latch grip (bent up)", xarm, yl, zl, HSr, GRIP, axis="z", color=C_VALVE),
-        draw.ruby_sphere("Cam latch handle elbow", xarm, yl, zl, HSr, color=C_VALVE),  # right-angle joint — blends arm↔grip into one continuous L
+        draw.ruby_sphere("Cam latch handle elbow", xarm, yl, zl, HSr, color=C_VALVE),
     ])
 
 
@@ -382,8 +391,8 @@ def hinge_panel(seals=True):
     # 2 × lift-and-turn cam latches (McMaster 1619A74) — interior face, OPENING edge only
     # (the pivot edge is hinged; a frame stop takes the outward direction — report §4.2).
     # Heights set for comfortable standing operation: top LOWERED, bottom RAISED (2026-08-31).
-    for lz in (500, 1900):
-        parts.append(cam_latch(210, lz))
+    for lz in HP_LATCH_ZS:
+        parts.append(cam_latch(lz))
 
     # Interior pull handle — off-the-shelf McMaster 1871A65 round pull handle (the SAME part as the
     # drum handle; ~308mm grip, 52mm standoff), screwed into 1/4"-20 rivet-nuts in the structural
@@ -672,9 +681,10 @@ def near_leaf():
         ruby_box("Fixed left box interior flange", PLY_X0 - FWT, 0, z0, FWT, CUT, z1 - z0, color=C_STEEL, alpha=1.0),
         ruby_box("Fixed left box web (strike face)", 0, CUT - FWT, z0, PLY_X0, FWT, z1 - z0, color=C_STEEL, alpha=1.0),
     ]
-    # cam-latch STRIKE PLATES on the web, at the 2 latch heights (swing panel latches at Z500/1900)
-    for lz in (500, 1900):
-        box.append(ruby_box("Cam-latch strike plate", 0, CUT - 4, lz - 35, PLY_X0, 10, 70, color="#8890A0"))
+    # cam-latch STRIKE DOUBLERS under the interior flange at the 2 latch heights — the cam bears on them
+    for lz in HP_LATCH_ZS:
+        box.append(ruby_box("Cam-latch strike doubler", PLY_X0 - FWT - HP_LATCH_STRIKE_T, HP_LATCH_YD - 50, lz - 35,
+                            HP_LATCH_STRIKE_T, CUT - FWT - (HP_LATCH_YD - 50), 70, color="#8890A0"))
     return '\n'.join(box + [
         # 12mm ply with a 45° chamfered inboard edge (Yd CUT) — the swing panel butts + the cut EPDM seals it.
         draw.ruby_prism(f"Fixed left ply (Yd0-{CUT})", [(PLY_X0, 0), (PLY_X0, CUT), (40, CUT - CHAM), (40, 0)],

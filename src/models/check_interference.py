@@ -491,6 +491,7 @@ _SANCTIONED_SOLID = [
     ("depth rail", "depth rail", "one formed depth-rail U-channel (web + flanges + lips drawn as boxes)"),
     ("u-channel rail", "u-channel rail", "one formed Movement-demo U-channel (web + flanges drawn as boxes)"),
     ("shaft support", "input stub", "the 4040N12 shaft-support clamp grips the 3/8 input stub in its bore — clamped bore fit"),
+    ("cam latch 1619a74", "cam latch handle", "one 1619A74 lift-and-turn latch — head + handle arm are one part"),
     ("acetal roller", "wheel axle", "the acetal roller turns on its Ø10 axle — bearing bore fit"),
     ("locating pin", "welded bridge", "the locating pin sits in its drilled hole through the welded bridge — pin fit"),
     ("stay lug", "stay clevis", "the stay clevis hook engages the stay lug — a clevis/pin fit, intended contact"),

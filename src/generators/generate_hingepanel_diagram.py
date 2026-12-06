@@ -33,6 +33,7 @@ from tbs_constants import LT_PASSAGE_W, C_LT_DRUM, WALKWAY_H, WALKWAY_GRATE_T, W
 from tbs_title_block import title_block
 import tbs_drawing
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_notes, draw_legend
+from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T, HP_LATCH_SLOT
 from tbs_constants import (DIAGRAM_DPI, FONT, BG,
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WOOD, C_PLASTIC)
 
@@ -262,8 +263,8 @@ def sheet1():
     # engineering convention for features on the far/hidden face. Interior mounting
     # enables emergency egress: if the drum jams, operators release them and push the
     # panel open INWARD (into the container about the pivot), clearing the door plane.
-    LATCH_XS = [210]                       # opening edge only (pivot is on the far edge)
-    LATCH_YS = [220, PH - 220]
+    LATCH_XS = [HP_LATCH_YD]               # opening edge only (pivot is on the far edge)
+    LATCH_YS = list(HP_LATCH_ZS)
     for lx in LATCH_XS:
         for ly in LATCH_YS:
             ax.add_patch(Rectangle((lx - 35, ly - 35), 70, 70,
@@ -2217,7 +2218,7 @@ def sheet11():
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 12  —  Frame Hardware Attachments (three details)
-#   A — Southco C2-33 cam latch: through-bolt + backing plate to the frame.
+#   A — 1619A74 lift-and-turn cam latch on a bridge tab over the fixed left box (plan section).
 #   B — transport-stay hook: welded to the left perimeter RHS stile (§5.2).
 #   C — top/bottom brush strip: McMaster 74405T12 brush in an 8813T53 Al holder,
 #       screwed to the FIXED door frame.
@@ -2229,38 +2230,61 @@ def sheet12():
     ax.set_xlim(0, 470)
     ax.set_ylim(-70, 220)
 
-    # ═══ DETAIL A — 1619A74 lift-and-turn cam latch (SIDE SECTION through the latch axis) ══════
-    #   The shaft runs HORIZONTALLY through the panel stile, so the L-shaped LIFT-AND-TURN handle shows in
-    #   profile on the interior face; the cam behind hooks the strike welded to the adjacent (fixed) jamb.
-    #   EXTERIOR at LEFT (cam + jamb) → INTERIOR at RIGHT (handle).
+    # ═══ DETAIL A — 1619A74 lift-and-turn cam latch on its BRIDGE TAB (PLAN SECTION at a latch, 1:1 mm) ═══
+    #   X across (door/exterior LEFT → interior RIGHT), Yd up. The leaf free-edge stile carries a stand-off bar +
+    #   6mm bridge tab back over the swing cut onto the fixed left box; the latch mounts through the tab and its
+    #   cam bears on a strike doubler behind the box's interior flange, drawing the leaf outward onto its stop.
     Ax = 6
-    ax.text(Ax + 92, 206, "DETAIL A — LIFT-AND-TURN CAM LATCH (McMaster 1619A74)", ha="center", fontsize=8.3, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(Ax + 92, 194, "side section · the two stiles are STACKED (short ends aligned); the latch crosses both", ha="center", fontsize=6.0, color=C_DIM, **FONT)
-    # Two stiles STACKED vertically (short ends aligned): FIXED jamb (lower) + SWINGING panel (upper).
-    ax.add_patch(Rectangle((Ax + 26, 24), 92, 42, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=4))    # FIXED jamb stile (LOWER)
-    ax.add_patch(Rectangle((Ax + 29, 27), 86, 36, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
-    ax.add_patch(Rectangle((Ax + 26, 74), 92, 42, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="\\\\", zorder=4))   # SWINGING panel stile (UPPER)
-    ax.add_patch(Rectangle((Ax + 29, 77), 86, 36, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
-    ax.add_patch(Rectangle((Ax + 26, 66), 92, 8, fc=C_GASKT, ec=C_OUT, lw=0.8, zorder=5))                  # 20mm EPDM between (compressed)
-    leader(ax, (Ax + 72, 40), (Ax + 40, 4), "FIXED jamb stile (lower)\n(welded to the stub wall)", col=C_OUT, fs=6)
-    leader(ax, (Ax + 78, 104), (Ax + 92, 132), "SWINGING panel stile (upper)\n(2\u00d72\u00d70.120 RHS)", col=C_OUT, fs=6)
-    leader(ax, (Ax + 100, 70), (Ax + 150, 44), "20mm EPDM\n(cam draws it tight)", col=C_OUT, fs=6)
-    # clamp SHAFT \u2014 horizontal, through the UPPER stile and extended LEFT past the stiles to carry the cam
-    ax.add_patch(Rectangle((Ax + 4, 90), 120, 8, fc="#8A8F98", ec=C_OUT, lw=1.0, zorder=7))
-    # cam arm drops from the shaft's left end; the catch hooks the STRIKE on the lower stile's VERTICAL short-end face
-    ax.add_patch(Rectangle((Ax + 8, 48), 8, 46, fc="#7A6A9A", ec=C_OUT, lw=1.1, zorder=8))                 # cam arm (down)
-    ax.add_patch(Rectangle((Ax + 8, 48), 16, 8, fc="#7A6A9A", ec=C_OUT, lw=1.0, zorder=8))                 # catch hooking the strike
-    ax.add_patch(Rectangle((Ax + 20, 30), 6, 30, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=6))                  # STRIKE plate on the vertical short-end face
-    ax.add_patch(Polygon([(Ax + 26, 34), (Ax + 26, 42), (Ax + 32, 38)], closed=True, fc=C_OUT, ec="none", zorder=7))  # weld to the vertical face
-    leader(ax, (Ax + 18, 50), (Ax + 18, 150), "catch hooks the STRIKE PLATE\n(welded to the lower stile's\nvertical short-end face) \u2014\ndraws the two tight", col=C_OUT, fw="bold", fs=6)
-    # escutcheon on the interior face of the UPPER stile
-    ax.add_patch(Rectangle((Ax + 118, 80), 12, 28, fc="#8A8F98", ec=C_OUT, lw=1.1, zorder=7))
-    # L-SHAPED lift-and-turn HANDLE \u2014 arm out (right) + grip bent UP 90\u00b0
-    ax.add_patch(Rectangle((Ax + 130, 90), 40, 8, fc="#6E5E90", ec=C_OUT, lw=1.1, zorder=9))               # handle arm
-    ax.add_patch(Rectangle((Ax + 162, 90), 8, 46, fc="#6E5E90", ec=C_OUT, lw=1.1, zorder=9))               # grip bent UP
-    ax.annotate("", xy=(Ax + 166, 150), xytext=(Ax + 166, 138), arrowprops=dict(arrowstyle="-|>", color=C_OUT, lw=1.6), zorder=10)  # LIFT
-    ax.annotate("", xy=(Ax + 154, 82), xytext=(Ax + 174, 82), arrowprops=dict(arrowstyle="-|>", color=C_OUT, lw=1.3, connectionstyle="arc3,rad=0.4"), zorder=10)  # TURN
-    leader(ax, (Ax + 150, 92), (Ax + 150, 165), "LIFT-AND-TURN HANDLE (interior face,\negress) \u2014 L-arm bends up 90\u00b0; lift + turn\nto engage/release the cam", col=C_OUT, fw="bold", fs=6)
+    def P(xm, ym):
+        return Ax + 14 + xm, ym - 85
+    def box(x0, y0, x1, y1, **kw):
+        (a, b), (c, d) = P(x0, y0), P(x1, y1)
+        ax.add_patch(Rectangle((a, b), c - a, d - b, **kw))
+    ax.text(Ax + 92, 206, "DETAIL A — LIFT-AND-TURN CAM LATCH (McMaster 1619A74) ON A BRIDGE TAB", ha="center", fontsize=7.6, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(Ax + 92, 194, "plan section at a latch (looking down) · 1:1 · exterior/door LEFT → interior RIGHT", ha="center", fontsize=6.0, color=C_DIM, **FONT)
+    ST, FW = 50.8, 4                                             # stile RHS, fixed-box plate
+    yc, xf = HP_LATCH_YD, HP_LATCH_FACE_X
+    xt, xc = xf - HP_LATCH_TAB_T, xf - HP_LATCH_CAM_D
+    cut = PANEL_CUT_YD
+    # fixed left box (exterior flange, interior flange, strike web) + fixed ply
+    box(0, 95, FW, cut, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="///", zorder=4)
+    box(24, 95, 28, cut, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="///", zorder=4)
+    box(0, cut - FW, 28, cut, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="///", zorder=4)
+    box(28, 95, 40, cut, fc="#E8DCC0", ec=C_OUT, lw=0.8, zorder=4)
+    box(24 - HP_LATCH_STRIKE_T, yc - 50, 24, cut - FW, fc="#8890A0", ec=C_OUT, lw=1.0, zorder=5)    # strike doubler
+    sw = HP_LATCH_SLOT[0]
+    box(24 - HP_LATCH_STRIKE_T, yc - sw / 2, 40, yc + sw / 2, fc=BG, ec=C_OUT, lw=0.6, ls=(0, (2, 1.5)), zorder=6)  # slot
+    # leaf stile (hollow RHS) + stand-off bar + bridge tab
+    box(0, cut, ST, cut + ST, fc=C_STEEL, ec=C_OUT, lw=1.3, hatch="\\\\", zorder=4)
+    box(3, cut + 3, ST - 3, cut + ST - 3, fc=BG, ec=C_OUT, lw=0.5, zorder=4)
+    box(ST, cut + ST - 40, xt, cut + ST, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=5)
+    box(xt, yc - 30, xf, cut + ST, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=5)
+    for (wx, wy) in ((ST, cut + ST - 40), (xt, cut + ST - 40)):
+        a, b = P(wx, wy)
+        ax.add_patch(Polygon([(a, b), (a + 4, b), (a, b - 4)], closed=True, fc=C_OUT, ec="none", zorder=7))   # fillet welds
+    # latch: head (interior) · shank through tab + slot · cam behind the doubler · L-handle
+    box(xc, yc - 8, xt, yc + 8, fc="#8A8F98", ec=C_OUT, lw=1.0, zorder=8)
+    box(xf, yc - 10, xf + 32, yc + 10, fc="#8A8F98", ec=C_OUT, lw=1.1, zorder=8)
+    box(xc - 6, yc - 34 - 8, xc, yc + 8, fc="#7A6A9A", ec=C_OUT, lw=1.1, zorder=9)
+    box(xf + 22, yc - 6, xf + 66, yc + 6, fc="#6E5E90", ec=C_OUT, lw=1.1, zorder=9)
+    gx, gy = P(xf + 66, yc)
+    ax.add_patch(Circle((gx, gy), 6, fc="#6E5E90", ec=C_OUT, lw=1.1, zorder=10))
+    a, b = P(-12, cut); c, _ = P(150, cut)
+    ax.plot([a, c], [b, b], color=C_CL, lw=0.8, ls=(0, (6, 3)), zorder=3)
+    ax.text(c, b + 2, "SWING CUT", ha="right", va="bottom", fontsize=5.4, color=C_CL, **FONT)
+    # dimensions
+    draw_dim_h(ax, *[P(x, 0)[0] for x in (xt, xf)], P(0, cut + ST)[1] + 4, f"{HP_LATCH_TAB_T}mm", offset=6, fs=5.4, font=FONT)
+    draw_dim_h(ax, *[P(x, 0)[0] for x in (ST, xt)], P(0, cut + ST)[1] + 4, f"{xt - ST:.0f}mm", offset=16, fs=5.4, font=FONT)
+    draw_dim_h(ax, *[P(x, 0)[0] for x in (xc, xf)], P(0, 95)[1], f"{HP_LATCH_CAM_D}mm (45–55mm ADJ.)", offset=14, above=False, fs=5.4, font=FONT)
+    draw_dim_v(ax, P(xf + 80, 0)[0], P(0, yc)[1], P(0, cut)[1], f"{cut - yc}mm", offset=6, fs=5.4, font=FONT)
+    # leaders
+    leader(ax, P(2, 120), (Ax + 2, 2), "FIXED LEFT BOX (4mm welded plate)", col=C_OUT, fs=5.6)
+    leader(ax, P(22, 112), (Ax + 64, -14), f"STRIKE DOUBLER {HP_LATCH_STRIKE_T}mm under the\ninterior flange — the cam bears on it", col=C_OUT, fs=5.6)
+    leader(ax, P(34, yc + sw / 2), (Ax + 150, -40), f"{HP_LATCH_SLOT[0]} × {HP_LATCH_SLOT[1]}mm VERTICAL SLOT (ply + flange + doubler):\nreleased, the cam turns UP into it and the leaf swings clear", col=C_OUT, fs=5.6)
+    leader(ax, P(12, cut + 40), (Ax - 2, 168), "LEAF FREE-EDGE STILE\n(2×2×0.120 RHS)", col=C_OUT, fs=5.6)
+    leader(ax, P(67, cut + 45), (Ax + 130, 170), "STAND-OFF BAR + 6mm BRIDGE TAB\n(steel, welded to the stile; swings with the leaf)", col=C_OUT, fs=5.6)
+    leader(ax, P(xc - 3, yc - 20), (Ax - 16, 44), "CAM (34mm reach) —\ndraws the leaf\nOUTWARD onto its stop", col=C_OUT, fw="bold", fs=5.6)
+    leader(ax, P(xf + 50, yc + 6), (Ax + 176, 120), "LIFT-AND-TURN HANDLE\n(interior face — egress)", col=C_OUT, fw="bold", fs=5.6)
 
     # ═══ DETAIL B — brush strip in Al holder (door frame) ════════════════════
     Cx = 250

@@ -370,7 +370,8 @@ and its bearing + weld pattern require a structural engineer's sign-off** before
 |-----------|-------|
 | Model | McMaster 1619A74 lift-and-turn cam latch |
 | Quantity | 2 (both on the opening/free edge — top + bottom) |
-| Positions | 210mm from the opening edge; 220mm and 2,168mm from floor (the pivot edge is hinged and needs no latch — a frame stop takes the outward direction) |
+| Positions | 30mm onto the fixed strip from the swing cut (Yd 150); 500mm and 1,900mm from floor, for standing operation (the pivot edge is hinged and needs no latch — a frame stop takes the outward direction) |
+| Mounting | Through a 6mm steel **bridge tab** welded via a stand-off bar to the leaf's free-edge stile; the tab reaches back over the cut onto the fixed left box. The cam bears on a 4mm strike doubler behind the box's interior flange and draws the leaf outward onto its stop; released, it turns up into an 18 × 52mm vertical slot so the leaf swings clear (Sheet 12 Detail A) |
 | Mounting face | **Interior** — deliberate safety design for emergency egress |
 | Seal compression | Compresses EPDM perimeter gasket against fixed door frame |
 

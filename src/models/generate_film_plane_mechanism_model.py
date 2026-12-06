@@ -49,7 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
-from tbs_constants import (C_WID, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL,
+from tbs_constants import (C_WID, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL,
                            UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN,
                            CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE)   # film-plane builders moved from overview (Phase 1)
 
@@ -258,9 +258,10 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     if side == "R":                                     # RIGHT: continuous, flanged wall-to-wall
         if is_bot:                                       # BOTTOM-RIGHT (BR): combined corner plates at both walls
             ef_t = 12                                    # rail end-flange thickness (bolts to the IBC combined corner plate at the wall)
-            P += rail("U-rail (FLANGED)", ef_t, ov.C_WID - 2 * ef_t)   # rail web/flange BUTTS the end-flange inner faces — it no longer runs THROUGH the combined corner plate at the wall
-            for fy in (0, ov.C_WID - ef_t):              # end flange trimmed 35mm on the OUTBOARD (+X) side to clear the IBC frame
-                P.append(draw.ruby_box(f"Rail end flange (outboard-trimmed) {tag} {int(fy)}", cx - 55, fy, botf - 5, 75, ef_t, sec_h + 10, color=C_CROSS))
+            cp_t = WALKWAY_WIDE_BRACKET_T                # the combined corner plate on the wall — the end flange bolts to its inboard face
+            P += rail("U-rail (FLANGED)", cp_t + ef_t, ov.C_WID - 2 * (cp_t + ef_t))   # rail web/flange BUTTS the end-flange inner faces
+            for fy in (cp_t, ov.C_WID - cp_t - ef_t):    # end flange trimmed 35mm on the OUTBOARD (+X) side to clear the IBC frame
+                P.append(draw.ruby_box(f"Rail end flange (outboard-trimmed) {tag} {int(fy)}", cx - 55, fy, botf, 75, ef_t, sec_h + 5, color=C_CROSS))   # bottom on the rail seat top
         else:                                            # TOP-RIGHT (TR): budgeted wall-seat saddle at BOTH walls; the rail
             spt = ov.FP_CORNER_SEAT_PLATE_T              # ENDS align to the saddle plate INNER faces (butt the upstand) — no end flange (the saddle mounts + caps it)
             P += rail("U-rail (FLANGED)", spt, ov.C_WID - 2 * spt)

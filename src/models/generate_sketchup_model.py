@@ -400,8 +400,8 @@ def shelf():
         parts.append(ruby_box("Chem Shelf lip (end)",
                               ex, SHELF_YD_NEAR, SHELF_H, 6, SHELF_DEPTH, lip, color=C_SHELF))
     # piano hinge along the back edge on the pinhole wall
-    parts.append(ruby_cylinder("Chem Shelf piano hinge",
-                               SHELF_X_L, SHELF_YD_NEAR, SHELF_H - 6, 6, SHELF_W,
+    parts.append(ruby_cylinder("Chem Shelf piano hinge",                    # barrel under the board's back-bottom corner
+                               SHELF_X_L, SHELF_YD_NEAR + 6, SHELF_H - SHELF_T - 6, 6, SHELF_W,
                                color=C_STEEL, axis="x"))
     # two SS chain stays — wall eye bolt (above the hinge) down to a front-corner eye bolt (tension)
     stay_z = SHELF_H + 230

@@ -491,14 +491,16 @@ _SANCTIONED_SOLID = [
     ("depth rail", "depth rail", "one formed depth-rail U-channel (web + flanges + lips drawn as boxes)"),
     ("u-channel rail", "u-channel rail", "one formed Movement-demo U-channel (web + flanges drawn as boxes)"),
     ("shaft support", "input stub", "the 4040N12 shaft-support clamp grips the 3/8 input stub in its bore — clamped bore fit"),
+    ("acetal roller", "wheel axle", "the acetal roller turns on its Ø10 axle — bearing bore fit"),
+    ("locating pin", "welded bridge", "the locating pin sits in its drilled hole through the welded bridge — pin fit"),
     ("stay lug", "stay clevis", "the stay clevis hook engages the stay lug — a clevis/pin fit, intended contact"),
 ]
 
 
-# Sub-features of ONE purchased valve/fitting (body + body block + outlet + handle + its swing marker;
-# a tee's run + socket cuff) — one molded/cast part, so overlaps between features of the SAME tag are
-# not seams. Matched only when both names reduce to the same part tag, never across two parts.
-_COTS_SUBFEATURE = re.compile(r" (body block|sampling outlet|handle swing|handle lever|handle|socket cuff|run)\b.*$")
+# Sub-features of ONE purchased valve/fitting (body + body block + outlet/spout + handle + its swing
+# marker; a tee's run + socket cuff), plus the threaded adapters screwed into its ports — overlaps between
+# features of the SAME tag are not seams. Matched only when both names reduce to the same part tag, never across two parts.
+_COTS_SUBFEATURE = re.compile(r" (body block|sampling outlet|spout|handle swing|handle lever|handle|socket cuff|run|(?:recycle |waste )?(?:male|female) adapter)\b.*$")
 
 
 def _cots_base(n):

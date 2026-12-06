@@ -1886,7 +1886,7 @@ def _corner_elevation(ax):
 def _corner_section(ax):
     """VIEW B — CROSS-SECTION, TO SCALE (mm). Yd × X, looking down Z. The X (swing) slide runs vertical
     (along X, broken); the corner stacks 90° toward the PINHOLE (right): X-carriage → U-joint (Ø19 × 68) →
-    304 SS corner plate (¼") → 6061 angle L (2") with the ACM (4mm) + muslin nested inside → muslin."""
+    304 SS corner plate (¼") → 6061 angle L (2") with the ACM (4mm) nested inside; muslin face-mounted on the ACM."""
     AL, AW = 50.8, 4.8
     ax.set_xlim(-52, 252); ax.set_ylim(-96, 108); ax.set_aspect("equal"); ax.axis("off")
     ax.invert_xaxis(); ax.invert_yaxis()   # turn the whole section 180° (pinhole to the left)
@@ -1906,12 +1906,12 @@ def _corner_section(ax):
     ax.add_patch(plt.Rectangle((140, -4.75), 26, 9.5, fc=C_STEEL, ec=OUT, lw=1.0, zorder=6))
     # 304 flat L-GUSSET — ¼"(6) thick, laser-cut (section cuts ONE arm; L-profile on Sheet 16)
     ax.add_patch(plt.Rectangle((166, -70), 6, 140, fc=C_STEEL, ec=OUT, lw=1.0, zorder=6)); _hatch_xs(ax, 166, -70, 6, 140)
-    # 6061 angle L (2", 1/8" wall): in-plane leg + perp leg; ACM (4mm) + muslin NEST inside
+    # 6061 angle L (2", 1/8" wall): in-plane leg + perp leg; ACM (4mm) NESTS inside
     ax.add_patch(plt.Rectangle((172, -56), AW, 112, fc=C_FRAME, ec=OUT, lw=1.2, zorder=7))        # in-plane leg
     ax.add_patch(plt.Rectangle((172, -56), AW + AL, AW, fc=C_FRAME, ec=OUT, lw=1.2, zorder=7))    # perp leg → pinhole
     ax.add_patch(plt.Rectangle((172 + AW, -56 + AW), 4, 108, fc=C_ACM, ec=OUT, lw=0.9, zorder=7)) # ACM 4mm, in the L
-    ax.plot([180.8, 180.8, 172 + AW + AL, 172 + AW + AL], [56, -51.2, -51.2, -60],
-            color=C_MUSLIN, lw=2.6, alpha=0.95, zorder=12)                                        # muslin — front, wraps the perp leg
+    ax.plot([180.8, 180.8], [52, -46],
+            color=C_MUSLIN, lw=2.6, alpha=0.95, zorder=12)                                        # muslin — face-mounted on the ACM front (magnets, Sheet 6), stops short of the frame
     # retaining bolts — COUNTERSUNK (M6). J5: angle → 304 SS plate; and angle → ACM (flush).
     for by in (-24, 24):                                            # J5 frame → SS corner plate — secured FROM THE PLATE side
         ax.fill([166, 166, 168.5, 168.5], [by - 3, by + 3, by + 1.1, by - 1.1], color=C_PIN, zorder=12)  # countersunk head in the plate back (U-joint side)
@@ -1953,7 +1953,7 @@ def _corner_section(ax):
     leader(ax, 167, 24, 160, 56, "J5 COUNTERSUNK from the gusset side → frame (M6 ×2 per member)", ha="left", fs=5.0, color=C_PIN, font=FONT, bbox=LBL_BG)
     leader(ax, 174, 10, 252, 38, "ACM secured FROM the frame INTO the ACM\n(countersunk in the frame back; front face clean)", ha="left", fs=5.0, color=C_PIN, font=FONT, bbox=LBL_BG)
     leader(ax, 170, -1.2, 148, -36, "countersunk cap screw:\ncorner plate → output stub (secures the shaft)", ha="left", fs=5.0, color=C_PIN, font=FONT, bbox=LBL_BG)
-    leader(ax, 178, 40, 252, 60, "6061 angle L cradles the ACM (4mm) + muslin;\nACM on the pinhole face — Sheet 6", ha="left", fs=5.2, color=DIM, font=FONT, bbox=LBL_BG)
+    leader(ax, 178, 40, 252, 60, "6061 angle L cradles the ACM (4mm);\nmuslin face-mounted by magnets — Sheet 6", ha="left", fs=5.2, color=DIM, font=FONT, bbox=LBL_BG)
     ax.text(170, -92, "B — CROSS-SECTION  (Yd × X, to scale)",
             fontsize=7.0, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
     ax.text(170, -85, "pinhole at left · X-slide at right (90° to it). Kinematic chain shown UNFOLDED along Yd;\nassembled depth behind the frame ≈87mm — the skate carriage NESTS around the U-joint (not stacked\nbehind it), so it clears the ~100mm to the container back wall at the deepest focus.",
@@ -1971,8 +1971,8 @@ def sheet9():
     axN = fig.add_axes([0.05, 0.08, 0.90, 0.26]); axN.set_xlim(0, 100); axN.set_ylim(0, 100); axN.axis("off")
     draw_notes(axN, [
         "HOW THE FILM PLANE HANGS OFF THE X (SWING) SLIDE — ONE OF FOUR CORNERS:",
-        "The ACM backing board is captured in the 2x2 6061 Al angle perimeter frame (the muslin wraps + "
-        "clamps to the angle's perp leg — Sheet 6). At each corner the angle bolts to a 304 SS CORNER PLATE "
+        "The ACM backing board is captured in the 2x2 6061 Al angle perimeter frame (the muslin is face-mounted on "
+        "the ACM by magnets — Sheet 6). At each corner the angle bolts to a 304 SS CORNER PLATE "
         "(steel, not the expendable aluminum: the U-joint funnels the whole corner load into a few bolts — "
         "too concentrated for 6061 — and stainless matches the 303 SS U-joint in the wet zone).",
         "The corner plate carries a single U-JOINT (Belden SSNBUJ750x3/8KB). The U-joint's other yoke bolts to "

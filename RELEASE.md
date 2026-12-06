@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **Film-plane Sheet 9 shows the magnetic muslin mount.** The corner section and its note no longer show the muslin wrapping the frame's angle leg; it is face-mounted on the ACM by magnets, as on Sheet 6.
 - **Light-trap bay frame cleaned up.** The near bay wall drew a second left swing stile in the same place as the swinging leaf's own free-edge stile; it is removed, so there is one stile, as on Hinged Panel Sheet 8. The near and far bay top and bottom beams now butt against the stile faces instead of running into them. The light-trap model has no unsanctioned same-color overlaps.
 - **Overlap check recognizes one-piece valves and fittings.** A valve's body block, sampling outlet, handle and handle-swing marker, and a tee's run and socket cuff, are parts of one purchased item, so they are no longer flagged when they share a tag. The match never spans two different parts. The overview model has no unsanctioned same-color overlaps.
 - **Overlap check is scene-aware.** It now reads which tags each scene shows and skips two parts that are never on screen together. Without this, the film-plane model's Movement and whole-plane demos, which re-draw the corner rails in their own scenes, were flagged against the corner rails. The film-plane mechanism model has no unsanctioned same-color overlaps.

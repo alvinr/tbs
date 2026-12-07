@@ -666,7 +666,6 @@ def panel_power(include_switch=True, part="all"):
     # The busbar sits on the rear panel's FRONT face above the pump shirt, facing the corridor.  The feed crosses at
     # the ceiling, passes UNDER the frame's top ring rail at the busbar Yd, and drops straight onto the busbar top.
     cx_clear = DIST_BLOCK_X                           # drop lane: over the busbar, just −X of the rear uprights (5104+)
-    fdy = min(by, cp.X1_OVER_YD - cp.RP - cr - 5)       # feed drop Yd: on the block, −Yd of the X1 run where it crosses over the rear panel
     urz      = cp.TOP_Z - ov.IBC_FRAME_RHS - 60       # 2185 — under the top ring rail (bottom 2245), above the panel/pumps
     _rx = fx - 19                                                                           # riser X, clear LEFT of the battery − cable (X1958-1980) AND clear of the Cct-D feed at fuse D (X1926)
     # The X4 waste pickup (P-03 suction) crosses the back of the panel at Z1700 on the spine lane (Yd1167-1188),
@@ -677,8 +676,8 @@ def panel_power(include_switch=True, part="all"):
         hit = bot < x4z < top and abs(by - cp.IBC4_DRAW_YD) < cp.RP + 8
         return [(BKX, by, x4z + 40), (BKX, jog_yd, x4z + 40), (BKX, jog_yd, x4z - 40), (BKX, by, x4z - 40)] if hit else []
     feed = [(fx, fy, fz), (fx, 60, fz), (_rx, 60, fz), (_rx, 60, TZ), (_rx, TY, TZ), (pwr_edge_x, TY, TZ),   # straight back off the switch LOAD terminal through its fascia hole to Yd60 (behind the C1/C2 line lane at Yd75), jog −X, rise behind the MPPT cross member (under the Yd85 AC line)
-            (cx_clear, TY, TZ), (cx_clear, fdy, TZ), (cx_clear, fdy, urz),   # ceiling to the clear drop lane, +Yd to the block, DROP to under the rail
-            (cx_clear, fdy, zc + 45)]                       # straight down the chase onto the busbar top
+            (cx_clear, TY, TZ), (cx_clear, by, TZ), (cx_clear, by, urz),   # ceiling to the clear drop lane, +Yd to the block Yd, DROP to under the rail
+            (cx_clear, by, zc + 45)]                       # straight down the chase onto the busbar top
     if part == "all":
         p.append(draw.ruby_pipe_run("Cct C feed (EP master sw -> corridor dist block)", feed, cr, color=PWR))
     else:

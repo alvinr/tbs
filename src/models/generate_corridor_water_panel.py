@@ -911,7 +911,6 @@ X1_RISE_CLIP_ZS = (1950, 2150)      # X1 riser clips, flush on the upper spine's
 X1_TAB_X1 = X1_RISE_X + 50          # upper spine's riser tab: rises beside the X1 riser (on the spine's near-face lane) ...
 X1_TAB_Z1 = 2215                    # ... to just under the rear frame's top Yd rail (Z2229)
 X1_OVER_Z = 2280 + RP + 10           # 2300.5 — crosses OVER that rail (top Z2280) to reach the station
-X1_OFS_Z = X1_OVER_Z - 2 * RP - 10   # 2269.5 — the X1 drop's 45° offset onto the station plane starts here
 VALVE_CLIP_OFF = round(BV_367G78["L"] / 2 + 26)   # 70 — riser clips straddling a 1in valve clear its body ends
 STN_CLIP_ZS = (1700, 2100)    # riser clips on the far-upper board, above the valves
 # Valve heights: BV-16 at STN_VALVE_Z, BV-17 90mm above it (one plane — clear of BV-16); BV-12 higher (clear of BV-16's clips); BV-13 between the P-05 and
@@ -1001,8 +1000,8 @@ LOW_SPINE_X = (BACK_X + EQT, ov.IBC_COL_X + 880)   # from the rear panel's back 
 LOW_SPINE_CLEAT_Z = (350, 1450)                     # two cleats tie it to the rear panel's back face
 X1_TEE_Y = COL_R                     # 1241 — X1 run + riser on the X-port lane, flush (nylon washers) to the upper spine's far face with
 #   P-05→X3 / P-03→X4; CV-1 (fatter than the pipe) sits in the spine's top-edge notch
-X1_OVER_YD = SPINE_FACE_NEAR - (SB_RISER_YD_NEAR - YD_NEAR - EQT)   # 1190 — the run over the rear panel steps back over the spine's
-#   riser tab to the near side: on the far side it would cross the IBC-2 draw riser on the valve-station plane (Yd1250)
+X1_OVER_YD = STN_FILL_YD + 4 * RP    # 1293 — the run over the rear panel: on the IBC-2 side of the valve-station plane (passing
+#   the IBC-2 draw riser), one elbow-pair leg out so it steps straight back onto the plane at the X1 drop; under IBC-2's cage rail
 X1_SPINE_CLIP_XS = (5300, 5480, 5760)   # X1 run clips on the upper spine: either side of CV-1 (X5659–5727) and toward the rise
 MOUTH_SPINE_YD0 = GAP_CORR_Y + (SB_RISER_YD_NEAR - YD_NEAR - EQT)   # board −Yd (clip) face — flush like the side boards (tabs on nylon washers), keeping DV-01's handle clear
 SPINE_FAR_FLUSH_OK = True              # spine +Yd face only: COL_R is fixed by the pump-port turn, so its clips get 6.5mm shims, not 18mm
@@ -1606,7 +1605,7 @@ def drains_ports(sump_on_skid=False, tote_side=None):
             sides.setdefault(nm, []).append(p[-1])
     oy = X1_OVER_YD
     fill1 = [(ew - 60, ty, x1z), (X1_RISE_X, ty, x1z), (X1_RISE_X, ty, X1_OVER_Z), (X1_RISE_X, oy, X1_OVER_Z), (xd, oy, X1_OVER_Z),
-             (xd, oy, X1_OFS_Z), (xd, fy, X1_OFS_Z - (fy - oy)),          # 45° offset off the over-run lane onto the station plane
+             (xd, fy, X1_OVER_Z),                                          # back onto the station plane, then straight down
              (xd, fy, STN_TEE_Z), (x1r, fy, STN_TEE_Z), (x1r, y1r, X1_HI_Z)]
     fill1_tote = [(x1r, c1y, X1_HI_Z), (c1x, c1y, X1_HI_Z), (c1x, c1y, c1t + CAP_BUSH_H)]
     if not _tote_split(tote_side, "IBC-1"):

@@ -247,7 +247,7 @@ bushing (hard elbow, then the flex jumper), crosses the cage rail and runs to th
 upper-far support board at the corridor front. X1 rises behind the panel, steps over the rear frame rail and drops
 to the station's fill tee; risers go up from it through **BV-16** (IBC-1) and **BV-17** (IBC-2) to the caps. The dip
 tubes come down through **BV-12** (IBC-1) and **BV-13** (IBC-2) into the draw tee, which drops to BV-01 and P-01.
-All five station risers share one plane, as close to the far board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. X1 crosses over the rear panel and along the far-upper board's corridor face just under its top, then takes a 45° offset onto that plane at the top of its drop. The four valves sit side by side at hand height, each held by a P-clip 70mm below and above, clear of the valve body; the lanes are spaced so each valve's union nut clears the neighboring riser, BV-17 sits 90mm above BV-16, and BV-12 (nearest the corridor mouth) sits lowest, below BV-16, so it hides none of the valves behind it. BV-12 and BV-17 are fitted with the union at the top. All four
+All five station risers share one plane, as close to the far board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. X1 crosses over the rear panel and rests along the far-upper board's top edge, then steps back onto that plane and drops. The four valves sit side by side at hand height, each held by a P-clip 70mm below and above, clear of the valve body; the lanes are spaced so each valve's union nut clears the neighboring riser, BV-17 sits 90mm above BV-16, and BV-12 (nearest the corridor mouth) sits lowest, below BV-16, so it hides none of the valves behind it. BV-12 and BV-17 are fitted with the union at the top. All four
 have their handles pointing straight at the operator, closing toward −X (out toward the corridor mouth).
 The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
 confirmed on a measured tote.
@@ -406,7 +406,9 @@ board face by **cushioned P-clips**.
   (P-05 / P-03 suction). Each riser is pulled flush onto its board plane, and the DV-01 recycle
   line runs down the far board between DV-01 and IBC-3. The near-lower board reaches down past the
   IBC-3 tee, so the lower legs of the P-02 suction, the IBC-3 draw and the P-05 inlet clamp to it
-  below BV-03. Its bottom corner at the pump column is notched around the ACC-01 Blue outlet drop.
+  below BV-03. Its bottom corner at the pump column is notched around the ACC-01 Blue outlet drop. The far
+  board has a slot up from its foot at the pump column for the P-01 → ACC-01 drop, which stands one full
+  elbow off ACC-01's inlet port so the turn into it is a real elbow.
 - **Mouth spine** — an 18mm ply board on edge along the corridor floor at the mouth. The DV-01 waste
   crossing and the ACC-01 Blue outlet crossing share one lane 35mm apart and clamp to its face.
   It is one plain piece standing on the floor-anchor sub-plate, cleated to the rear panel. The DV-02
@@ -414,8 +416,8 @@ board face by **cushioned P-clips**.
   through the rear panel; P-02 → ACC-02 crosses over it through a drilled hole in the spine.
 - **X1 fill riser** — where the X1 run climbs over the rear frame, it clamps flush to the far face of a tab
   the upper drain-riser spine carries up beside it at the rear-panel end. It then crosses over the rear
-  panel, whose top stops just under it (no hole), and clamps flush to the far-upper board's corridor face
-  on its way to the valve station.
+  panel, whose top stops just under it (no hole), and rests on the far-upper board's top edge on its way to
+  the valve station, held by its clipped riser and the station drop at each end.
 - **Clip spacers** — where a pump lane leaves only 1–3mm between a clip tab and its board (the
   corridor side boards, the lower spine and the upper spine's far face), the tab sits on nylon washers on its screw
   ([McMaster 90295A218](https://www.mcmaster.com/90295A218/), 1/4in, 0.375in OD): one on the side

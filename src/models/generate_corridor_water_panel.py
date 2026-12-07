@@ -909,7 +909,6 @@ STN_TEE_Z, STN_VALVE_Z = 1340, 1450
 X1_RISE_X = BACK_X + S + 26          # X1 steps up off the spine top just behind the rear frame top rail (X≤BACK_X+S)
 X1_RISE_CLIP_ZS = (1900, 2100)      # X1 riser clips, flush on the upper spine's riser tab
 X1_TAB_X1 = X1_RISE_X + 50          # upper spine's riser tab: rises beside the X1 riser (on the spine's near-face lane) ...
-X1_TAB_Z1 = 2149                    # ... to just under the X1 crossing's turn (X1_CROSS_Z)
 VALVE_CLIP_OFF = round(BV_367G78["L"] / 2 + 26)   # 70 — riser clips straddling a 1in valve clear its body ends
 STN_CLIP_ZS = (1700, 2100)    # riser clips on the far-upper board, above the valves
 # Valve heights: BV-16 at STN_VALVE_Z, BV-17 90mm above it (one plane — clear of BV-16); BV-12 higher (clear of BV-16's clips); BV-13 between the P-05 and
@@ -919,8 +918,9 @@ STN_DRAW_TEE_X = FRONT_X + 221     # 4875 — the draw tee sits right over BV-01
 STN_DRAW_TEE_Z = STN_TEE_Z - TEE_ELBOW_GAP     # the draw tee (branch down) a full fitting gap below the fill tee (branch up)
 DIP_FOOT_Z = IBC_H_1000 + ov.IBC_PALLET_H + 30   # dip-tube foot, 30mm above the Blue bottle floor — design choice
 SB_FAR_UP_Z = (1310, 2200)    # UPPER far board — backs the Blue valve-station risers; starts above the IBC-2 pallet top (Z1310) so its lower bracket clears it
-X1_CROSS_Z = SB_FAR_UP_Z[1] - 30    # 2170 — the X1 crossing toward the station: over the (lowered) rear panel, then along the far-upper
-                                    # board's corridor face just under its top, under the frame's top rails
+X1_CROSS_Z = SB_FAR_UP_Z[1] + RP    # 2211 — the X1 crossing toward the station: over the (lowered) rear panel, then RESTING on the
+                                    # far-upper board's top edge, under the frame's top rail (Z2229)
+X1_TAB_Z1 = X1_CROSS_Z - RP - 10    # upper spine's riser tab top: just under the X1 crossing's turn
 
 # Shared SURFACE perimeter lane for the two pipes that can't pass under the IBC tote / walkway grate
 # (the tray-sump→P-04 suction and the DV-01 blue recycle): both run ON the walkway surface along the
@@ -971,6 +971,8 @@ SHIRT_CLEAT_N = 2 * len(SHIRT_CLEAT_Z)  # 2 Yd edges × 3 stations = 6 blocks, c
 SB_X0, SB_X1 = FRONT_X + S, BACK_X           # board X span (front post inner +X face → back post inner −X face)
 SB_FAR_Z  = (400, 1020)                       # far board Z extent (620mm — raised 200mm to back more of the rising pipes; tabs auto-relocate to z0+35 / z1-35)
 SB_NEAR_Z = (270, 1080)                       # near board Z extent — top raised to back BV-14's upper clip; bottom down to under the IBC-3 tee (Z290) so the lower Brown riser legs clip to it; tabs auto-relocate to z0+35 / z1-35
+SB_FAR_NOTCH = (PXC - RP - 12, PXC + RP + 12, SB_FAR_Z[0], _piz("P-01") + RP + 12)   # far board slot up from its foot: the
+#   P-01 → ACC-01 drop stands one elbow off ACC-01's IN port (Yd1296), 8mm into the board line, so it passes through the slot
 SB_NEAR_NOTCH = (PXC - RP - 12, SB_X1, SB_NEAR_Z[0], 480)   # (x0, x1, z0, z1) — bottom +X corner notched around the ACC-01 Blue outlet drop (X=PXC)
 P05_LIFT_X, P05_CROSS_Z = 4900, 450   # P-05 inlet riser: rise before the pump column (the Blue trunk drops at X=PXC from Z383 to Z200)
 SB_NEAR_UP_Z = (1260, 1950)                   # UPPER near board — backs BV-02 (P-05) + BV-07 (P-03) valves + risers; extended DOWN to the Z1300 P-05-inlet brown horizontal and UP to the Z1902 P-03 grey horizontal
@@ -1001,9 +1003,8 @@ LOW_SPINE_X = (BACK_X + EQT, ov.IBC_COL_X + 880)   # from the rear panel's back 
 LOW_SPINE_CLEAT_Z = (350, 1450)                     # two cleats tie it to the rear panel's back face
 X1_TEE_Y = COL_R                     # 1241 — X1 run + riser on the X-port lane, flush (nylon washers) to the upper spine's far face with
 #   P-05→X3 / P-03→X4; CV-1 (fatter than the pipe) sits in the spine's top-edge notch
-X1_OVER_YD = X1_TEE_Y + 4 * RP       # 1284 — the X1 crossing's lane: one elbow-pair leg out from the riser lane, flush (nylon washers)
-#   to the far-upper board's corridor face; 34mm off the valve-station plane, so the drop takes a 45° offset onto it
-X1_CROSS_CLIP_XS = (5040,)           # X1 crossing clip on the far-upper board (between the X1 drop and the turn in front of the rear panel)
+X1_OVER_YD = STN_FILL_YD + 50       # 1300 — the X1 crossing's lane, on the far-upper board's top edge (Yd1298–1316): far enough off the
+#   valve-station plane for a 90° step back onto it, and off the riser lane (1241) for the step out in front of the rear panel
 X1_SPINE_CLIP_XS = (5300, 5480, 5760)   # X1 run clips on the upper spine: either side of CV-1 (X5659–5727) and toward the rise
 MOUTH_SPINE_YD0 = GAP_CORR_Y + (SB_RISER_YD_NEAR - YD_NEAR - EQT)   # board −Yd (clip) face — flush like the side boards (tabs on nylon washers), keeping DV-01's handle clear
 SPINE_FAR_FLUSH_OK = True              # spine +Yd face only: COL_R is fixed by the pump-port turn, so its clips get 6.5mm shims, not 18mm
@@ -1195,6 +1196,8 @@ def board_cutouts(side):
            if b > x0 and a < x1 and d > z0 and c < z1]
     if side == "near":
         win.append(SB_NEAR_NOTCH)
+    if side == "far":
+        win.append(SB_FAR_NOTCH)
     merged = True
     while merged:
         merged = False
@@ -1544,7 +1547,8 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
     # ACC OUT (−Yd) → trunk out the mouth to the spray bar.
     # The ACC-IN elbow goes OUT HORIZONTALLY (+Yd into the aisle, clear of the P-01 head below) before
     # dropping to the P-01 OUT blue riser — NOT straight down over the pump.
-    inby = SB_RISER_YD_FAR                                 # 1285 — #29: IN riser sits on the FAR support board (flush), still +Yd of the ACC-IN port (1274.5) for a clean drop-in and clear of the Blue #2 IBC near face (1316)
+    inby = acc_in()[1] + 2 * RP                            # 1296 — one full elbow off the ACC-IN port tip, so the turn into it is a real elbow;
+    #   it stands in the far board's slot (SB_FAR_NOTCH), clear of the Blue #2 IBC near face (1316)
     _p01 = [pout("P-01"), (PXC, inby, _piz("P-01")), (PXC, inby, ACC_PZ), acc_in()]
     pipe("P-01 -> ACC-01 (in)", _p01, draw.C_BLUE)
     port_jumper(p, "P-01 discharge jumper", _p01)
@@ -1606,9 +1610,8 @@ def drains_ports(sump_on_skid=False, tote_side=None):
         if _tote_split(tote_side, nm):
             sides.setdefault(nm, []).append(p[-1])
     oy, cz, xj = X1_OVER_YD, X1_CROSS_Z, BACK_X - RP - 5      # xj: the step out turns in front of the rear panel, −X of the far upright
-    ofs = cz - 2 * RP - 10
     fill1 = [(ew - 60, ty, x1z), (X1_RISE_X, ty, x1z), (X1_RISE_X, ty, cz), (xj, ty, cz), (xj, oy, cz), (xd, oy, cz),
-             (xd, oy, ofs), (xd, fy, ofs - (oy - fy)),                     # 45° offset off the crossing lane onto the station plane
+             (xd, fy, cz),                                                 # step back onto the station plane, then straight down
              (xd, fy, STN_TEE_Z), (x1r, fy, STN_TEE_Z), (x1r, y1r, X1_HI_Z)]
     fill1_tote = [(x1r, c1y, X1_HI_Z), (c1x, c1y, X1_HI_Z), (c1x, c1y, c1t + CAP_BUSH_H)]
     if not _tote_split(tote_side, "IBC-1"):
@@ -1620,8 +1623,6 @@ def drains_ports(sump_on_skid=False, tote_side=None):
         sides["IBC-1"].append(p[-1])
     for cx in X1_SPINE_CLIP_XS:   # the X1 run clamps flush to the upper spine's far face (tab down, under the run)
         p.append(clip_on_block("X1 spine P-clip", cx, x1z, SPINE_FACE_NEAR + EQT, ty, False, tab=-1, flush_ok=True))
-    for cx in X1_CROSS_CLIP_XS:   # the X1 crossing clamps flush to the far-upper board's corridor face (tab down)
-        p.append(clip_on_block("X1 crossing P-clip", cx, X1_CROSS_Z, YD_FAR - EQT, X1_OVER_YD, False, tab=-1, flush_ok=True))
     for cz in X1_RISE_CLIP_ZS:   # the X1 riser clamps flush to the upper spine's riser tab
         p.append(clip_on_block("X1 riser spine P-clip", X1_RISE_X, cz, SPINE_FACE_NEAR + EQT, ty, True, flush_ok=True))
     p.append(tee("X1 fill tee", x2r, fy, STN_TEE_Z, run="x", branch="z+"))

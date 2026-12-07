@@ -102,7 +102,8 @@ def corridor_panel_mass() -> dict:
         "shirt standoff cleats": board(cwp.SHIRT_CLEAT_W, cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H),
         "pump-run side boards": sum(board(cwp.BW_CUT, z1 - z0) for z0, z1 in
                                     (cwp.SB_FAR_Z, cwp.SB_NEAR_Z, cwp.SB_NEAR_UP_Z))
-                                - board(cwp.SB_NEAR_NOTCH[1] - cwp.SB_NEAR_NOTCH[0], cwp.SB_NEAR_NOTCH[3] - cwp.SB_NEAR_NOTCH[2]),
+                                - board(cwp.SB_NEAR_NOTCH[1] - cwp.SB_NEAR_NOTCH[0], cwp.SB_NEAR_NOTCH[3] - cwp.SB_NEAR_NOTCH[2])
+                                - board(cwp.SB_FAR_NOTCH[1] - cwp.SB_FAR_NOTCH[0], cwp.SB_FAR_NOTCH[3] - cwp.SB_FAR_NOTCH[2]),
         "mouth spine + cleat": board(cwp.MOUTH_SPINE_X[1] - cwp.MOUTH_SPINE_X[0], cwp.MOUTH_SPINE_Z[1] - cwp.MOUTH_SPINE_Z[0])
                                + board(*cwp.MOUTH_CLEAT),
     }

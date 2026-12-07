@@ -6,5 +6,4 @@ Feed Hose (lower) @diagonal leg 1
 Feed Hose (upper) @diagonal leg 1
 IBC-3 (Brown) tap -> P-02 inlet @vertex 2
 IBC-3 (Brown) tap -> ribbon (under-grate, to P-02) @vertex 2
-P-01 -> ACC-01 (in) @vertex 2
 PV- feed (MC4 -> MPPT -) @vertex 3

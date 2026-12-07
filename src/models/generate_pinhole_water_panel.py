@@ -836,9 +836,7 @@ def skid_plumbing(part="all"):
         [dv_feed,
          (ov.PWP_FILTER_X3, ov.PWP_FILTER_YD, 1450),      # up just clear of the skid-row tops (~1360)
          (edge_x, ov.PWP_FILTER_YD, 1450),                # −X to the pinhole edge (Yd104)
-         (edge_x, SKID_CLIP_YD, 1450),                    # −Yd onto the skid clip plane (#29: flush on the panel)
-         (edge_x, SKID_CLIP_YD, f1_in[2]),                # VERTICAL UP on the panel face to F1-IN height
-         (edge_x, ov.PWP_FILTER_YD, f1_in[2]),            # +Yd back to the filter lane
+         (edge_x, ov.PWP_FILTER_YD, f1_in[2]),            # VERTICAL UP on the filter lane (standoff clips) to F1-IN height
          f1_in], rp, color=draw.C_IBC_BROWN))               # +X into F1's −X IN port
     # ── Leg 3b: DV-02 waste (+X port) → IBC-4 (corridor), UNDER THE WALKWAY via the ribbon ──
     # Mirrors the (now-freed) tray-sump ribbon path: out to the near-rim lane FIRST (clear of the tray
@@ -910,11 +908,11 @@ def skid_plumbing(part="all"):
          (b5rx, 69, 700)], rp, color=draw.C_IBC_BROWN))       # −X into the +X recycled port
     # ── #29: skid-panel riser P-clips — hold the nudged vertical runs flush to the ply (face Yd18) ──
     skid_face = SKID_FACE_YD
-    for rx, cz_lo, cz_hi, r in ((edge_x, 1520, 1820, rp), (edge_x, 2120, 2120, rp),   # DV-02 feed → F1 riser (X2830) — 300mm pitch
-                                (p04_in[0] - 40, 600, 1080, HOSE_HYDROMAXX_OD / 2),   # tray sump → P-04 hose riser (X3180)
-                                (ov.PWP_SV01_X - SV01_DROP_DX, 1780, 2160, rp)):  # F3 → SV-01 wall drop
+    for rx, cz_lo, cz_hi, r, ryd in ((edge_x, 1520, 1820, rp, ov.PWP_FILTER_YD), (edge_x, 2120, 2120, rp, ov.PWP_FILTER_YD),   # DV-02 feed → F1 riser (X2830, filter lane) — 300mm pitch
+                                     (p04_in[0] - 40, 600, 1080, HOSE_HYDROMAXX_OD / 2, SKID_CLIP_YD + HOSE_HYDROMAXX_OD / 2 - rp),   # tray sump → P-04 hose riser (X3180)
+                                     (ov.PWP_SV01_X - SV01_DROP_DX, 1780, 2160, rp, SKID_CLIP_YD)):  # F3 → SV-01 wall drop
         for cz in sorted({cz_lo, cz_hi}):
-            p.append(cp.clip_on_block("Skid riser P-clip", rx, cz, skid_face, SKID_CLIP_YD + r - rp, True, rp=r))
+            p.append(cp.clip_on_block("Skid riser P-clip", rx, cz, skid_face, ryd, True, rp=r))
     # horizontal-run clamps flagged in review — brown ± ACC-02 (on the panel-bottom lane), blue ±
     # SV-01, and the brown row line → DV-02.  Same clip, bridging each run back to the ply face.
     for rx, ryd, cz, *rr in ((acc2_out[0] - 95, SKID_CLIP_YD, 948), (acc2_in[0] + 95, SKID_CLIP_YD, 948),   # brown ± ACC-02: PAST the 55mm port jog, on the clip-lane run (panel-bottom lane, flush)

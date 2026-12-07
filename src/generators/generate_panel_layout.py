@@ -1271,7 +1271,7 @@ def spine_view(side):
             else:
                 valve_check(axb, c[0], c[2], 14, C_WASTEB, flow="up", zorder=18)
                 axb.text(c[0] + 20, c[2], cv, fontsize=4.6, ha=_ha("left"), va="center", color=C_WASTEB, zorder=15, **FB)
-        # merge → ONE riser up the spine → +X, down, +Yd under the cage rail, −X over the bottle top, up and down into the cap
+        # merge → ONE riser up the spine → +X at the spine-hole height, +Yd under the cage rail, −X over the bottle top, up and down into the cap
         ent = run3d("Waste merge -> IBC-4 top cap", C_WASTEB, zorder=11)
         ex, ez = ent[0][0][-1], ent[0][1][-1]
         note(ex + 20, ez - 60, "→ IBC-4 top cap (+Yd in under\nthe cage rail, flex jumper)", C_WASTEB, va="top", fs=4.4)

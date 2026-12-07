@@ -64,7 +64,7 @@ APR_B2_H    = 46                                        # strip batten B2 height
 #    the cut sizes TRACK the model and can't drift). yw = corridor clear Yd width; bw = board X length.
 _YW = cwp.YW_CUT                                                # 165  — shirt + rear-panel board Yd width (single source: cwp.YW_CUT)
 _BW = cwp.BW_CUT                                                # 395  — pump-run board length (single source: cwp.BW_CUT)
-BACK_H = cwp.PH_CUT                                            # 1845 — rear backing board height (single source: cwp.PH_CUT)
+BACK_H = cwp.PH_CUT                                            # rear backing board height (single source: cwp.PH_CUT)
 SHIRT_H = round(cwp.PANEL_TOP_Z - cwp.SHIRT_Z0)               # 1575 — shirt height (top at the Fan-A window)
 SPINE_W = _r5up(cwp.SPINE_X_END - cwp.BACK_X)                # 680  — overlay fin blank (rounds up, trimmed on the panel)
 SPINE_H = round(cwp.X1_TAB_Z1 - cwp.SPINE_Z0)                 # drain-riser UPPER spine blank height (to the top of its X1 riser tab)

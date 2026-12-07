@@ -988,7 +988,7 @@ SHIRTX0, SHIRTX1 = cwp.SHIRT_X, cwp.SHIRT_X + cwp.EQT   # 18mm pump-mount shirt 
 SHIRT_ZB, SHIRT_ZT = cwp.SHIRT_Z0, cwp.PANEL_TOP_Z      # shirt Z extent (bottom clears the raised P-05 elbow; top at the fan baffle)
 SPX1   = cwp.SPINE_X_END                   # drain-riser spine rear
 SPINE_ZB, SPINE_ZT = cwp.SPINE_Z0, cwp.X1_TAB_Z1    # upper spine Z extent (top of its X1 riser tab)
-PAN_ZB, PAN_ZT = cwp.S, cwp.S + cwp.PH_CUT  # rear-panel BOARD Z extent (cut height PH_CUT=1845; the opening top is PANEL_TOP_Z 1900)
+PAN_ZB, PAN_ZT = cwp.S, cwp.S + cwp.PH_CUT  # rear-panel BOARD Z extent (cut height PH_CUT, its top just under the X1 crossing)
 WALLX  = C_LEN                    # 5893 — sealed end wall
 X1X    = cwp.STN_X["X1 drop"]   # X1 fill drop X at the Blue valve station (corridor front)
 # End-wall port heights (3D drains_ports): X1 fill run Z; X3 / X4 from the discharge runs' last points
@@ -1221,7 +1221,7 @@ def spine_view(side):
              color=C_BLUEB, zorder=15, **FB)
     # X1 fill steps over the rear frame rail, drops at the corridor-front valve station to the fill tee, and the
     # two fill risers (BV-16 / BV-17) climb back up and run along Yd (end-on here) to the Blue top caps.
-    axb.text(X1X + 40, cwp.X1_OVER_Z + 20, "X1 FILL → VALVE STATION\n(BV-16 IBC-1 · BV-17 IBC-2)", fontsize=5, ha="left",
+    axb.text(X1X + 40, cwp.X1_CROSS_Z + 20, "X1 FILL → VALVE STATION\n(BV-16 IBC-1 · BV-17 IBC-2)", fontsize=5, ha="left",
              va="bottom", color=C_BLUEB, zorder=14, **FB)
     # IBC-4 merge tee — LOW on the DV-01 lane: run along Z (DV-02 in at the bottom, the waste riser out the top), branch −X (DV-01).
     mx, _, mz = cwp.MERGE4

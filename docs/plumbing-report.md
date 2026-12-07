@@ -424,7 +424,8 @@ board face by **cushioned P-clips**.
   boards and the lower spine, two on the upper spine. Every other clip stands on a ply-offcut block.
 - **Drain-riser spine** — two pieces, so neither needs a hand reaching behind it past a tote. The **lower spine** stands on the near side of the IBC-4 draw riser and the single waste
   riser (one lane, the DV-01 lane, so DV-01 runs straight into the merge tee below it), cleated to the rear
-  panel; both risers and the waste line's run toward IBC-4 clamp flush to its far face. The **upper spine**,
+  panel; both risers clamp flush to its far face. The waste riser stands where it turns straight into IBC-4 at the
+  crossing height, so it has no run along the spine. The **upper spine**,
   cut just under the X3 line, carries the P-05→X3 and P-03→X4 lines on its far face toward the end wall and
   the X1 run beside them (CV-1 in a notch in its top edge).
 - **Filter skid** — the vertical skid runs (DV-02→F1, tray-sump→P-04, F3→SV-01) are pulled onto

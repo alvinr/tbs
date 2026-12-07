@@ -447,7 +447,7 @@ DV01_WASTE_YD = IBC4_DRAW_YD          # DV-01 waste lane across the corridor —
                                      # near face); the merge tee and the single waste riser sit ON it, so DV-01 needs no turn.
                                      # The ACC-01 Blue outlet shares this lane (GAP_CORR_Y) so both clip to the mouth spine.
 MOUTH_WASTE_Z = 235    # DV-01 port Z = the DV-01 waste crossing (pinhole kit DV01_CZ reads this)
-MERGE4 = (ov.IBC_COL_X + 615, DV01_WASTE_YD, MOUTH_WASTE_Z)   # (5308,1152,235) LOW waste merge tee ON the DV-01 lane (run along Z,
+MERGE4 = (ov.IBC_COL_X + 750, DV01_WASTE_YD, MOUTH_WASTE_Z)   # (5443,1152,235) LOW waste merge tee ON the DV-01 lane (run along Z,
                        # branch −X): DV-01 waste runs straight into the branch, DV-02 waste rises into the bottom; ONE riser climbs to IBC-4
 MERGE_CV_DX = 90       # CV-2 sits on the DV-01 leg this far −X of the merge tee; CV-3 on DV-02's short rise under it (MERGE_CV3_Z) —
                        # each leg is one-way into the tee, so one leg can't back-feed the other and the IBC-4 riser
@@ -1225,8 +1225,6 @@ def lower_spine():
     for rx, zb, zt in ((IBC4_DRAW_X, STACK_IN_Z, z1), (MERGE4[0], z0, WASTE_ENTRY_Z)):
         for frac in (0.25, 0.75):
             p.append(clip_on_block("Spine riser P-clip", rx, int(zb + (zt - zb) * frac), face, IBC4_DRAW_YD, True, flush_ok=True))
-    p.append(clip_on_block("Spine riser P-clip", (MERGE4[0] + ov.IBC_COL_X + 830) / 2, WASTE_ENTRY_Z, face, IBC4_DRAW_YD,
-                           False, flush_ok=True))
     return "\n".join(p)
 
 
@@ -1495,9 +1493,8 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
     #   a horizontal +x run that SEATS on the merge's −x run port (was dropping inside the tee body)
     # 3-way merge: tote entry on +x (run), DV-02 waste on −x (run), DV-01 waste rises into the z− branch
     p.append(tee("IBC-4 waste merge tee", MERGE4[0], MERGE4[1], MERGE4[2], run="z", branch="x-"))
-    xe4 = ov.IBC_COL_X + 830                              # 5504 — entry +130 toward the sealed end
     sides = {"IBC-4": _cap_inflow(p, "Waste merge -> IBC-4 top cap", WASTE_IBC_Y,
-                [MERGE4, (MERGE4[0], MERGE4[1], WASTE_ENTRY_Z), (xe4, MERGE4[1], WASTE_ENTRY_Z)], draw.C_PIPE_WASTE,
+                [MERGE4, (MERGE4[0], MERGE4[1], WASTE_ENTRY_Z)], draw.C_PIPE_WASTE,
                 split=_tote_split(tote_side, "IBC-4"))}   # no CV-4 — P-02/P-04 have integral check valves
 
     # BLUE DRAW: a dip tube in each Blue cap (IBC-1 outer port, IBC-2 corridor-side port) → hard elbow → flex

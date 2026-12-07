@@ -1609,7 +1609,7 @@ RWK_J6_EP_H    = 190.0                                       # end-plate height:
 # generate_sketchup_model.right_walkway_cantilever), so the pipes cross in the clear — no beam notch.  These
 # Yds are the single source the corridor pipe routing (cp.ribbon_run / the sump line) reads back for its
 # crossing Yd, so the routing stays inside the open bay (the lane crossings all fall in ~1097-1266).
-RWK_RIBBON_NOTCH_YDS = [1110, 1132, 1194, 1241]        # lanes 0,1,2,3 corridor-crossing Yd (index-matched to cp.RIBBON_LANE_X)
+RWK_RIBBON_NOTCH_YDS = [1110, 1132, 1202, 1241]        # lanes 0,1,2,3 corridor-crossing Yd (index-matched to cp.RIBBON_LANE_X); lane 2 (DV-02 waste) runs on under the mouth spine, clear of its floor tab
 RWK_NOTCH_FLOOR      = RWK_GRATE_Z - PUMP_PIPE_OD - 2  # 92 — flush-pipe soffit datum (Z94−2); retained as the generic open-top slot floor in _rwk_long_beam
 
 # ── Walkway grate pipe-clearance cutouts (ov.ruby_prism holes=) ───────────────────────────────────────

@@ -468,13 +468,13 @@ GAPX  = ov.PROC_TRAY_X_R + 12             # 4641 — in the gap between the tray
 TRAY_STRIP_Y = 60                         # outside the tray near rim (Yd80): the around-the-rim run lane
 GAP_CORR_Y = DV01_WASTE_YD                # corridor-side Blue approach Yd — the DV-01 waste lane, so the two mouth crossings
                                           #   (Blue Z200, waste Z235) clip to ONE spine board
-# Mouth spine: an 18mm ply board on edge along the corridor (+X) behind the two mouth crossings; far end
-# cleated to the rear panel's −X face, near end on a ply leg standing on the floor-anchor sub-plate (the leg
-# sits −Yd of the board, under the pipes, clear of the DV-02 waste run at Yd1194 under the board).
+# Mouth spine: ONE 18mm ply board on edge along the corridor (+X) behind the two mouth crossings; far end
+# cleated to the rear panel's −X face, a floor tab at the near end stands on the floor-anchor sub-plate.  The
+# rest of its bottom is notched up to MOUTH_SPINE_Z[0] over the P-02→ACC-02 crossing (X4900, Z104); the DV-02
+# waste run passes under the board just +Yd of its plane (lane-2 Yd, RWK_RIBBON_NOTCH_YDS[2]).
 MOUTH_SPINE_X   = (FRONT_X + S + 6, BACK_X)     # clear of the front frame's Yd rail → rear-panel face
-MOUTH_SPINE_Z   = (120, 280)                    # bottom clears the P-02→ACC-02 crossing (X4900, Z104); top above the waste clips
-MOUTH_LEG_TOP_Z = MOUTH_BLUE_Z - RP - 4         # leg stops under the Blue crossing
-MOUTH_LEG_W     = 60                            # leg X width (screwed to the board's −Yd face over its 65mm lap)
+MOUTH_SPINE_Z   = (120, 280)                    # notched bottom clears the P-02→ACC-02 crossing (X4900, Z104); top above the waste clips
+MOUTH_TAB_W     = 60                            # floor-tab X width at the near end (down to the sub-plate)
 MOUTH_CLEAT     = (2 * EQT, 100)                # rear cleat X × Z (screwed to the board's +Yd face and the rear panel)
 MOUTH_CLIPS = ((4790, MOUTH_WASTE_Z, 1), (5060, MOUTH_WASTE_Z, 1), (4760, MOUTH_BLUE_Z, -1), (4960, MOUTH_BLUE_Z, -1))   # (X, Z, tab)
 BROWN_TAP = (4880, CTR_Y - PORT_REACH - PORT_ADAPTER_L, ov.IBC_PALLET_H + 140)   # (4880,1101,308) — the SINGLE shared
@@ -1203,10 +1203,11 @@ def board_cutouts(side):
 
 def mouth_spine():
     """The corridor-mouth spine board: the DV-01 waste (Z235) and ACC-01 Blue outlet (Z200) crossings clip to its
-    −Yd face; cleated to the rear panel at +X, a ply leg to the floor-anchor sub-plate at −X."""
+    −Yd face; cleated to the rear panel at +X, its −X floor tab on the floor-anchor sub-plate."""
     (x0, x1), (z0, z1), y0 = MOUTH_SPINE_X, MOUTH_SPINE_Z, MOUTH_SPINE_YD0
-    p = [draw.ruby_box("Mouth spine board (18mm ply)", x0, y0, z0, x1 - x0, EQT, z1 - z0, color=draw.C_PLY),
-         draw.ruby_box("Mouth spine leg (18mm ply)", x0, y0 - EQT, ov.FLOOR_PLATE_T, MOUTH_LEG_W, EQT, MOUTH_LEG_TOP_Z - ov.FLOOR_PLATE_T, color=draw.C_PLY),
+    zf = ov.FLOOR_PLATE_T
+    p = [draw.ruby_box("Mouth spine board (18mm ply)", x0, y0, zf, x1 - x0, EQT, z1 - zf, color=draw.C_PLY,
+                       cutouts=[(x0 + MOUTH_TAB_W, x1, zf, z0)], hole_axis="y"),
          draw.ruby_box("Mouth spine rear cleat (18mm ply)", x1 - MOUTH_CLEAT[0], y0 + EQT, z0 + 30, MOUTH_CLEAT[0], EQT, MOUTH_CLEAT[1], color=draw.C_PLY)]
     for cx, cz, tb in MOUTH_CLIPS:
         p.append(clip_on_block("Mouth spine P-clip", cx, cz, y0, GAP_CORR_Y, False, tab=tb, flush_ok=SB_FLUSH_OK))
@@ -1394,7 +1395,7 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
     xlane = SUCT_XLANE                   # 4643 — tray–IBC gap lane, clear of the corridor-frame front upright
     xrise = PXC - 84                    # 4900 — rise lane −X of the pump column / ACC body & blue out-trunk (PXC)
     ybr   = PIY - 4                     # 1097 — port-approach Yd into the −Yd-facing IN port (clear of the P-01 suction Yd1071)
-    gapyd = ov.RWK_RIBBON_NOTCH_YDS[2]  # 1194 — the lane-2 outer-beam notch Yd (single-sourced so the pipe crosses
+    gapyd = ov.RWK_RIBBON_NOTCH_YDS[2]  # the lane-2 outer-beam notch Yd (single-sourced so the pipe crosses
     #   exactly where the beam is slotted); threads the GAP between the DV-01 grey-waste (Yd1147) and blue-recycle
     #   (Yd1241) floor lanes — clear of the P-05 brown feed (Yd1101, z258).
     # Sump pickup (rev 2026-08-03 — CENTER pickup): the foot sits DOWN IN the near-rim gutter's center

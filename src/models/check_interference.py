@@ -616,6 +616,7 @@ _SANCTIONED_PIPE = [
     ("cct c bus + p-01",       "rear panel"),
     ("blue equalization",      "drain-riser backing spine"),
     ("tray sump -> p-04",      "processing tray floor"),   # BY-DESIGN sump drain through the 2mm pan
+    ("p-02 -> acc-02",         "mouth spine board"),       # crosses in the board's routed bottom notch (the pass sees only its box)
     ("",                       "p-clip"),                  # a P-clip's loop wraps the pipe it carries (an X-face clip reads as a slab across it)
 ]
 

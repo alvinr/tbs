@@ -102,8 +102,8 @@ def corridor_panel_mass() -> dict:
         "pump-run side boards": sum(board(cwp.BW_CUT, z1 - z0) for z0, z1 in
                                     (cwp.SB_FAR_Z, cwp.SB_NEAR_Z, cwp.SB_NEAR_UP_Z))
                                 - board(cwp.SB_NEAR_NOTCH[1] - cwp.SB_NEAR_NOTCH[0], cwp.SB_NEAR_NOTCH[3] - cwp.SB_NEAR_NOTCH[2]),
-        "mouth spine + leg + cleat": board(cwp.MOUTH_SPINE_X[1] - cwp.MOUTH_SPINE_X[0], cwp.MOUTH_SPINE_Z[1] - cwp.MOUTH_SPINE_Z[0])
-                                     + board(cwp.MOUTH_LEG_W, cwp.MOUTH_LEG_TOP_Z) + board(*cwp.MOUTH_CLEAT),
+        "mouth spine + cleat": board(cwp.MOUTH_SPINE_X[1] - cwp.MOUTH_SPINE_X[0], cwp.MOUTH_SPINE_Z[1] - cwp.MOUTH_SPINE_Z[0])
+                               + board(cwp.MOUTH_TAB_W, cwp.MOUTH_SPINE_Z[0]) + board(*cwp.MOUTH_CLEAT),
     }
     pipe_m = {"half": 0.0, "one": 0.0}
     for _, wps, r in runs:

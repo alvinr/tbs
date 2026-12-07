@@ -845,7 +845,7 @@ def skid_plumbing(part="all"):
     # then rise onto the IBC-4 merge tee.
     RZ, OVZ = cp.RIBBON_Z, cp.RIBBON_OVER_Z
     wlx   = cp.RIBBON_LANE_X[2]                           # lane 2 — freed now the sump goes direct to P-04
-    gapyd = ov.RWK_RIBBON_NOTCH_YDS[2]                    # 1194 — lane-2 outer-beam notch Yd (single-sourced)
+    gapyd = ov.RWK_RIBBON_NOTCH_YDS[2]                    # lane-2 outer-beam notch Yd (single-sourced)
     CLIPY = SKID_CLIP_YD                                  # clip plane — one block off the ply (= the F3→SV-01 filtered-line Yd)
     dv_waste = (ov.PWP_FILTER_X3, SROW_YD, lz - cp.DV_REACH)   # DV-02 −Z waste side port
     riseX = cp.MERGE4[0] - 115                            # 5289 — seat-approach X (= old DV-02→IBC-4 drop lane, −x of the tee)

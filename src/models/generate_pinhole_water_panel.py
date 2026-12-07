@@ -883,26 +883,20 @@ def skid_plumbing(part="all"):
              cpt]                                                       # −X STRAIGHT back to the 90° ribbon-entry turn — no duck (the lowered blue trunk at z210 clears it)
     cross = cp.ribbon_run(0, cpt, npt)                                  # cpt → over the cantilever → npt
     cp.port_jumper(p, "P-02 discharge jumper", lead)
-    tail  = [npt, (L0, DROP_YD, acc2_in[2]), (L0, CLIPY, acc2_in[2]),
-             (acc2_in[0] + 55, CLIPY, acc2_in[2]),
-             (acc2_in[0] + 55, ov.PWP_FILTER_YD, acc2_in[2]), acc2_in]
+    tail  = [npt, (L0, DROP_YD, acc2_in[2]), (L0, ov.PWP_FILTER_YD, acc2_in[2]),   # up the drop, then +Yd onto ACC-02's own (filter) lane
+             acc2_in]                                                             # −X straight into the IN port (standoff clips, in front of the corridor drops)
     p.append(cp.pvc_run("P-02 -> ACC-02 (recycle spray)",
         lead[:-1] + cross + tail[1:], rp, color=draw.C_IBC_BROWN))
     # ── Leg 5: ACC-02 OUT (−X) → 3W-BV-05 recycled port — closes the recycle-spray loop ──
     acc2_out = (ACC2_X - cp.ACC_R - 30, ov.PWP_FILTER_YD, ACC2_Z0 + 28)   # ACC-02 −X OUT tip (3583.5,104,948)
     b5rx = ov.BV05_X + cp.DV_REACH                             # BV-05 +X recycled port tip X (2282)
     zb = acc2_out[2]                                        # 948 — panel-bottom run height (= ACC-02 OUT)
+    b5_drop_x = b5rx + 138                                  # 2420 — on the filter lane the drop must clear BV-06's handle sweep (to X2371)
     p.append(cp.pvc_run("ACC-02 -> BV-05 (recycled spray)",
         [acc2_out,                                          # off ACC-02's −X OUT port (collinear −X)
-         (acc2_out[0] - 55, ov.PWP_FILTER_YD, zb),          # −X lead-out off the OUT port
-         (acc2_out[0] - 55, CLIPY, zb),                     # −Yd onto the ply clip plane — CLAMPED to the panel face
-         (p04_in[0] - 10, CLIPY, zb),                       # −X toward BV-05, to just +X of the P-04 suction riser (p04_in − 40)
-         (p04_in[0] - 10, CLIPY + 40, zb),                            # +Yd HUMP out over the P-04 suction riser (now nudged to Yd35, #29) — passes in front
-         (p04_in[0] - 70, CLIPY + 40, zb),                  # −X across, clear of the riser
-         (p04_in[0] - 70, CLIPY, zb),                                 # −Yd back onto the ply clip plane
-         (b5rx + 40, CLIPY, zb),                            # −X along the panel bottom, HUGGING the ply, to BV-05
-         (b5rx + 40, CLIPY, 700),                           # DROP to the BV-05 recycled-port height
-         (b5rx + 40, 69, 700),                              # +Yd to the BV-05 lane (Yd69)
+         (b5_drop_x, ov.PWP_FILTER_YD, zb),                 # −X straight along ACC-02's own (filter) lane, in front of the P-04 suction riser (standoff clips)
+         (b5_drop_x, ov.PWP_FILTER_YD, 700),                # DROP to the BV-05 recycled-port height
+         (b5_drop_x, 69, 700),                              # −Yd to the BV-05 lane (Yd69)
          (b5rx, 69, 700)], rp, color=draw.C_IBC_BROWN))       # −X into the +X recycled port
     # ── #29: skid-panel riser P-clips — hold the nudged vertical runs flush to the ply (face Yd18) ──
     skid_face = SKID_FACE_YD
@@ -913,10 +907,11 @@ def skid_plumbing(part="all"):
             p.append(cp.clip_on_block("Skid riser P-clip", rx, cz, skid_face, ryd, True, rp=r))
     # horizontal-run clamps flagged in review — brown ± ACC-02 (on the panel-bottom lane), blue ±
     # SV-01, and the brown row line → DV-02.  Same clip, bridging each run back to the ply face.
-    for rx, ryd, cz, *rr in ((acc2_out[0] - 95, SKID_CLIP_YD, 948), (acc2_in[0] + 95, SKID_CLIP_YD, 948),   # brown ± ACC-02: PAST the 55mm port jog, on the clip-lane run (panel-bottom lane, flush)
-                        (2500, SKID_CLIP_YD, 948), (2800, SKID_CLIP_YD, 948), (3100, SKID_CLIP_YD, 948),   # ACC-02→BV-05 recycle run (−X toward BV-05, ~300mm)
-                        (3370, SKID_CLIP_YD, 948),                                      # ACC-02→BV-05 run (+X segment, past the P-04 riser hump)
-                        (4150, SKID_CLIP_YD, 948), (4380, SKID_CLIP_YD, 948),                     # P-02→ACC-02 recycle run (panel-bottom lane)
+    fy = ov.PWP_FILTER_YD                                   # the ACC-02 lines run on its own (filter) lane — deep standoff blocks
+    for rx, ryd, cz, *rr in ((acc2_out[0] - 95, fy, 948), (acc2_in[0] + 95, fy, 948),   # brown ± ACC-02, just past its ports
+                        (2500, fy, 948), (2800, fy, 948), (3100, fy, 948),   # ACC-02→BV-05 recycle run (−X toward BV-05, ~300mm)
+                        (3370, fy, 948),                                      # ACC-02→BV-05 run, +X of the P-04 riser
+                        (4150, fy, 948), (4300, fy, 948),                     # P-02→ACC-02 recycle run (block −X of the SV-01→DV-01 drop at X4400)
                         (4150, SKID_CLIP_YD, 1050), (4350, SKID_CLIP_YD, 1050),                   # DV-02 waste → IBC-4 run (higher lane, Z1050)
                         (3050, 104, 1450), (3350, 104, 1450), (3650, 104, 1450), (3900, 104, 1450),  # DV-02 feed → F1 recycle run (Z1450, filter lane — 1104mm, ~300mm)
                         (3000, 104, ov.PWP_FILTER_TOP_Z - 39),   # DV-02 feed → F1: the top run +X into F1's IN port

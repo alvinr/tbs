@@ -471,7 +471,6 @@ GAP_CORR_Y = DV01_WASTE_YD                # corridor-side Blue approach Yd — t
 # Mouth spine: an 18mm ply board on edge along the corridor (+X) behind the two mouth crossings; far end
 # cleated to the rear panel's −X face, near end on a ply leg standing on the floor-anchor sub-plate (the leg
 # sits −Yd of the board, under the pipes, clear of the DV-02 waste run at Yd1194 under the board).
-MOUTH_SPINE_YD0 = GAP_CORR_Y + RP + CLIP_SHIM   # board −Yd (clip) face
 MOUTH_SPINE_X   = (FRONT_X + S + 6, BACK_X)     # clear of the front frame's Yd rail → rear-panel face
 MOUTH_SPINE_Z   = (120, 280)                    # bottom clears the P-02→ACC-02 crossing (X4900, Z104); top above the waste clips
 MOUTH_LEG_TOP_Z = MOUTH_BLUE_Z - RP - 4         # leg stops under the Blue crossing
@@ -994,6 +993,7 @@ PORT_TURN_YD_OUT = POY + PORT_ADAPTER_L + PORT_ELBOW + 1   # 1283 — OUT-side (
 SB_RISER_YD_FAR  = PORT_TURN_YD_OUT    # far risers, 5.5mm off the far board
 SB_RISER_YD_NEAR = PORT_TURN_YD_IN     # near risers, 5.5mm off the near board
 SB_FLUSH_OK = True                     # side-board clips: 5.5mm block (pump-column limit), not 18mm
+MOUTH_SPINE_YD0 = GAP_CORR_Y + (SB_RISER_YD_NEAR - YD_NEAR - EQT)   # board −Yd (clip) face — flush like the side boards (tabs on nylon washers), keeping DV-01's handle clear
 SPINE_FAR_FLUSH_OK = True              # spine +Yd face only: COL_R is fixed by the pump-port turn, so its clips get 6.5mm shims, not 18mm
 BV02_YD = PORT_TURN_YD_IN              # BV-02/BV-07 suction risers — also the 3D callout anchor
 # IBC-3 draw: a dip tube in the cap's outer port → under the upper pallet → into the corridor above the near board →
@@ -1209,7 +1209,7 @@ def mouth_spine():
          draw.ruby_box("Mouth spine leg (18mm ply)", x0, y0 - EQT, ov.FLOOR_PLATE_T, MOUTH_LEG_W, EQT, MOUTH_LEG_TOP_Z - ov.FLOOR_PLATE_T, color=draw.C_PLY),
          draw.ruby_box("Mouth spine rear cleat (18mm ply)", x1 - MOUTH_CLEAT[0], y0 + EQT, z0 + 30, MOUTH_CLEAT[0], EQT, MOUTH_CLEAT[1], color=draw.C_PLY)]
     for cx, cz, tb in MOUTH_CLIPS:
-        p.append(clip_on_block("Mouth spine P-clip", cx, cz, y0, GAP_CORR_Y, False, tab=tb))
+        p.append(clip_on_block("Mouth spine P-clip", cx, cz, y0, GAP_CORR_Y, False, tab=tb, flush_ok=SB_FLUSH_OK))
     return "\n".join(p)
 
 

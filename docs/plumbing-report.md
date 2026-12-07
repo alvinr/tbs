@@ -149,9 +149,9 @@ own pipe runs appear on its own sheet, projected from the 3D model.
 (P-01 off the Blue draw tee fed by the IBC-1/IBC-2 cap draws through BV-12/BV-13;
 P-02 and P-05 off the IBC-3 cap draw through BV-14; P-03 off the IBC-4 cap draw
 through BV-15, up the lower spine), the
-DV-01 and DV-02 waste legs through CV-2 / CV-3 into the low IBC-4 merge tee under the lower spine, with one waste riser from there to IBC-4, the X1 fill rising
-off the upper spine's top to IBC-2's top cap, and the Blue supply trunk. The X1 run rests on the upper spine's top edge
-and still needs hold-down clips (part to be chosen).
+DV-01 and DV-02 waste legs through CV-2 / CV-3 into the low IBC-4 merge tee under the lower spine, with one waste riser from there to IBC-4, the X1 fill running
+along the upper spine and rising to IBC-2's top cap, and the Blue supply trunk. The X1 run clamps flush to the upper spine's
+near face, with CV-1 sitting in a notch in its top edge.
 ![TBS-001 — Corridor Plumbing Panel Spine View A (−Yd intake face)](assets/panel-spine-view-a.png)
 
 **Spine View B — discharge face (a mirror of A):** the X3 brown (P-05) and X4
@@ -412,18 +412,17 @@ board face by **cushioned P-clips**.
   It is one plain piece standing on the floor-anchor sub-plate, cleated to the rear panel. The DV-02
   waste run passes straight along its other face at the ribbon height, clipped to it, and out
   through the rear panel; P-02 → ACC-02 crosses over it through a drilled hole in the spine.
-- **X1 fill riser** — where the X1 run leaves the upper drain-riser spine top and climbs over the rear
+- **X1 fill riser** — where the X1 run leaves the upper drain-riser spine and climbs over the rear
   frame, it clamps to the outside face of the rear panel on standoff blocks.
 - **Clip spacers** — where a pump lane leaves only 1–3mm between a clip tab and its board (the
   corridor side boards, the lower spine and the upper spine's far face), the tab sits on nylon washers on its screw
   ([McMaster 90295A218](https://www.mcmaster.com/90295A218/), 1/4in, 0.375in OD): one on the side
   boards and the lower spine, two on the upper spine. Every other clip stands on a ply-offcut block.
-- **Drain-riser spine** — two pieces, each with one working face, so neither needs a hand behind it once
-  the totes are in. The **lower spine** stands on the near side of the IBC-4 draw riser and the single waste
+- **Drain-riser spine** — two pieces, so neither needs a hand reaching behind it past a tote. The **lower spine** stands on the near side of the IBC-4 draw riser and the single waste
   riser (one lane, the DV-01 lane, so DV-01 runs straight into the merge tee below it), cleated to the rear
   panel; both risers and the waste line's run toward IBC-4 clamp flush to its far face. The **upper spine**,
   cut just under the X3 line, carries the P-05→X3 and P-03→X4 lines on its far face toward the end wall and
-  the X1 run on its top edge.
+  the X1 run flush on its near face (CV-1 in a notch in its top edge).
 - **Filter skid** — the vertical skid runs (DV-02→F1, tray-sump→P-04, F3→SV-01) are pulled onto
   the backing panel and clamped, with the ACC-02 / SV-01 / DV-02-row horizontals held to the panel.
 

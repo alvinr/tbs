@@ -1109,11 +1109,11 @@ def spine_view(side):
     # The spine plane separates the two faces: VIEW A draws the −Yd intake runs,
     # VIEW B (mirror) draws the +Yd discharge runs.
     axb.add_patch(mpatches.Polygon(cwp.spine_profile(), closed=True, facecolor=C_PLYB, edgecolor=C_OUT,
-                                   lw=1.2, zorder=8, alpha=0.55))   # same outline as the 3D: X1 tee saddle + check-valve seat on the top edge
+                                   lw=1.2, zorder=8, alpha=0.55))   # same outline as the 3D: CV-1 notch in the top edge
     leader(axb, SPX1 - 60, (SPINE_ZB + SPINE_ZT) / 2, 6050, 1640,
            f"DRAIN-RISER UPPER SPINE\n18mm ply, teed perpendicular off the rear\n"
            f"panel (a T in plan) — X={PANX:.0f}–{SPX1:.0f}, Z={SPINE_ZB:.0f}–{SPINE_ZT:.0f};\n"
-           "the X3 / X4 lines P-clip to its far face",
+           "X3 / X4 P-clip to its far face, the X1 run to its near face",
            color=C_OUT, fs=6, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
     (lx0, lx1), (lz0, lz1) = cwp.LOW_SPINE_X, cwp.LOW_SPINE_Z
     _rect(lx0, lz0, lx1 - lx0, lz1 - lz0, C_PLYB, ec=C_OUT, lw=1.0, z0=7, alpha=0.55)
@@ -1368,7 +1368,7 @@ def spine_view(side):
         cross_note,
         f"1. Pumps + ACC-01 mount on the FRONT (−X) of the rear panel, cam-clamped to a {SHIRTX1 - SHIRTX0:.0f}mm pump-mount shirt that backs the bodies (X={SHIRTX0:.0f}–{SHIRTX1:.0f}, Z={SHIRT_ZB:.0f}–{SHIRT_ZT:.0f}).",
         f"2. A ~{PANX - SHIRTX1:.0f}mm chase gap separates the shirt back (X={SHIRTX1:.0f}) and the rear-panel front (X={PANX:.0f}); six ply spacer blocks bridge it.",
-        f"3. Rear panel: 18mm ply, X={PANX:.0f}–{PANX1:.0f}, Z={PAN_ZB:.0f}–{PAN_ZT:.0f}. The drain-riser spine is two 18mm ply pieces behind it in the rear corridor: the upper fin teed perpendicular off it (X={PANX:.0f}–{SPX1:.0f}, Z={SPINE_ZB:.0f}–{SPINE_ZT:.0f}) for the X3 / X4 lines, and the lower board on the near side of the risers (X={cwp.LOW_SPINE_X[0]:.0f}–{cwp.LOW_SPINE_X[1]:.0f}, Z={cwp.LOW_SPINE_Z[0]:.0f}–{cwp.LOW_SPINE_Z[1]:.0f}).",
+        f"3. Rear panel: 18mm ply, X={PANX:.0f}–{PANX1:.0f}, Z={PAN_ZB:.0f}–{PAN_ZT:.0f}. The drain-riser spine is two 18mm ply pieces behind it in the rear corridor: the upper fin teed perpendicular off it (X={PANX:.0f}–{SPX1:.0f}, Z={SPINE_ZB:.0f}–{SPINE_ZT:.0f}) for the X3 / X4 lines and the X1 run, and the lower board on the near side of the risers (X={cwp.LOW_SPINE_X[0]:.0f}–{cwp.LOW_SPINE_X[1]:.0f}, Z={cwp.LOW_SPINE_Z[0]:.0f}–{cwp.LOW_SPINE_Z[1]:.0f}).",
         "4. View A (−Yd intake face): the four pump suctions (BV-01/03/02/06), the IBC-4 draw riser up the spine (BV-15 on its wrap), DV-01 + DV-02 waste → IBC-4 merge, the IBC-1 fill and the Blue supply trunk.",
         f"5. View B (+Yd discharge face): P-05 → X3 (Z={X3_PORT_Z:.0f}) and P-03 → X4 (Z={X4_PORT_Z:.0f}) along the spine to the end-wall ports, P-01 → ACC-01, P-02 → ACC-02 (skid), and the DV-01 recycle → IBC-3 (Brown buffer).",
         f"6. IBC-4 merge tee, low at the foot of the spine (Z{cwp.MERGE4[2]:.0f}, on the DV-01 lane): DV-01 waste runs straight into its branch through CV-2, DV-02 waste (from the skid, under the walkway) rises into its bottom through CV-3, so one leg can't back-feed the other; ONE riser climbs the spine to IBC-4.",

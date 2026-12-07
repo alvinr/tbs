@@ -341,8 +341,8 @@ SPINE_Z0    = EXT_DRAIN_3_H - 40   # UPPER drain-riser spine bottom Z: cut just 
                                    # X3 / X4 clips + the X1 run on its top edge (the risers moved to the lower spine on the near side)
 LOW_SPINE_Z = (280, 1600)          # LOWER drain-riser spine Z: bottom over the low waste merge tee (top Z267); top under the IBC-4
                                    # draw riser's turn into the panel (X4_WRAP_Z)
-X1_TEE_Z = EXT_FILL_1_H                                     # X1 fill run Z — rides the spine top, centered in its thickness (X1_TEE_Y below); passes under Fan A
-SPINE_Z1    = X1_TEE_Z - ov.PUMP_PIPE_OD / 2       # drain-riser spine top: the X1 fill run + tee REST on its top edge; kept under Fan A's duct
+X1_TEE_Z = EXT_FILL_1_H                                     # X1 fill run Z — clipped flush to the upper spine's near face (X1_TEE_Y below); passes under Fan A
+SPINE_Z1    = X1_TEE_Z + ov.PUMP_PIPE_OD / 2 + 5   # drain-riser spine top: just over the X1 fill run clipped to its near face; kept under Fan A's duct
 SPINE_X_END = 5780   # drain-riser spine far X — extended ~220mm toward the sealed end wall (X5893) so the two end-wall port runs (P-05→X3, P-03→X4) get a ply clip surface; still clears the wall
 
 
@@ -884,7 +884,6 @@ def _piz(key): return PSTACK[key] + PVB_H - 18                    # port Z for a
 # X1 fresh-fill distribution fitting (top of the corridor, near the sealed end): a TEE —
 # +X X1 inlet (branch), ±Yd run to both Blue totes (IBC-1/IBC-2).  Blue is fill-only fresh water.
 X1_CV_X  = ov.C_LEN - 200              # X1 in-line check valve, just after the end-wall camlock (seats in the spine top)
-X1_TEE_Y = SPINE_FACE_NEAR + EQT / 2   # 1215 — centered on the spine, so the run rides its top edge
 X1_HI_Z  = IBC_H_STK_1000 + RP + 15  # 2345.5 — the X1 run crosses IBC-2's cage top rail 15mm clear (ceiling 2388)
 CAP_BUSH_H = 12                        # 2in×1in bushing proud of the cap port (mm) — PLACEHOLDER
 CAP_FITTED = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)", "IBC Waste")          # totes whose cap inflow port carries a line fitting (no plug drawn)
@@ -998,6 +997,9 @@ LOW_SPINE_YD0 = IBC4_DRAW_YD - (SB_RISER_YD_NEAR - YD_NEAR - EQT) - EQT   # LOWE
 #   the risers so its +Yd face sits flush under their clips (tabs on nylon washers, as the side boards)
 LOW_SPINE_X = (BACK_X + EQT, ov.IBC_COL_X + 880)   # from the rear panel's back face to just past the waste line's turn into IBC-4
 LOW_SPINE_CLEAT_Z = (350, 1450)                     # two cleats tie it to the rear panel's back face
+X1_TEE_Y = SPINE_FACE_NEAR - (SB_RISER_YD_NEAR - YD_NEAR - EQT)   # 1190 — X1 run flush (tabs on nylon washers) to the upper spine's near face;
+#   CV-1 (fatter than the pipe) sits in the spine's top-edge notch
+X1_SPINE_CLIP_XS = (5300, 5480, 5760)   # X1 run clips on the upper spine: either side of CV-1 (X5659–5727) and toward the rise
 MOUTH_SPINE_YD0 = GAP_CORR_Y + (SB_RISER_YD_NEAR - YD_NEAR - EQT)   # board −Yd (clip) face — flush like the side boards (tabs on nylon washers), keeping DV-01's handle clear
 SPINE_FAR_FLUSH_OK = True              # spine +Yd face only: COL_R is fixed by the pump-port turn, so its clips get 6.5mm shims, not 18mm
 BV02_YD = PORT_TURN_YD_IN              # BV-02/BV-07 suction risers — also the 3D callout anchor
@@ -1609,6 +1611,8 @@ def drains_ports(sump_on_skid=False, tote_side=None):
         pipe("X1 fill -> IBC-1 top cap", fill1 + [sf], draw.C_BLUE)
         pipe("X1 fill (tote side) -> IBC-1 top cap", [sf] + fill1_tote, draw.C_BLUE)
         sides["IBC-1"].append(p[-1])
+    for cx in X1_SPINE_CLIP_XS:   # the X1 run clamps flush to the upper spine's near face (tab down, under the run)
+        p.append(clip_on_block("X1 spine P-clip", cx, x1z, SPINE_FACE_NEAR, ty, False, tab=-1, flush_ok=True))
     for cz in X1_RISE_CLIP_ZS:   # the X1 riser clamps back to the rear panel's +X face
         p.append(clip_on_block("X1 riser rear-panel P-clip", ty, cz, BACK_X + EQT, X1_RISE_X, True, face_axis="x"))
     p.append(tee("X1 fill tee", x2r, fy, STN_TEE_Z, run="x", branch="z+"))

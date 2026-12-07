@@ -205,7 +205,7 @@ FROM 3W-DV-02 (heavily contaminated drain water)
 ```
 
 - The merged waste enters IBC-4 through its top cap; P-03 draws through a dip tube in the second cap port and **BV-15**
-- The DV-01 and DV-02 waste legs join at a tee just before IBC-4. Each leg carries a check valve below the tee — **CV-2** (DV-01) and **CV-3** (DV-02) — so one leg cannot back-feed the other and the IBC-4 riser cannot drain back through DV-01 into the filter train
+- The DV-01 and DV-02 waste legs join at a tee at the foot of the drain-riser spine, and one riser carries the combined waste up into IBC-4. Each leg carries a check valve just before the tee — **CV-2** (DV-01) and **CV-3** (DV-02) — so one leg cannot back-feed the other and the IBC-4 riser cannot drain back through DV-01 into the filter train
 - IBC-4 stays in the stacking frame. It is pumped out by **P-03**, through its dip tube and BV-15, then **X4** into the hauler's tanker, without opening the cargo doors. Brown (IBC-3) leaves the same way through **X3** by **P-05**
 - **Disposal route:** both totes go to a liquid-waste hauler or a wastewater plant that accepts the water (non-hazardous, confirmed once, §2.3)
 

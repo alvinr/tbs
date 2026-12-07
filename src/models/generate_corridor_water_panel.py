@@ -391,13 +391,12 @@ def rear_panel():
     # (The X3 brown-pipe support shelf was removed — the P-05→X3 discharge now runs behind the panel on
     #  the Yd1245 lane, no longer crossing the rear corridor above the merge, so it needs no shelf.)
     # Spine riser P-clips (#29) — same cushioned-strap method as the side-board clips: hold the three
-    # back-of-panel WASTE risers flush to the spine's −Yd face (Yd1206).
-    for rx, zb, zt, r in ((IBC4_DRAW_X, STACK_IN_Z, X4_WRAP_Z - 11, RP),      # IBC-4 draw (P-03) riser
-                          (MERGE4[0] - 115, 65, 1209, RP),   # DV-02 waste → IBC-4 (= the pinhole-panel riseX)
-                          (MERGE4[0], 242, 1230, RP)):       # DV-01 → IBC-4 merge
+    # back-of-panel WASTE risers to the spine's −Yd face (Yd1206).
+    for rx, ryd, zb, zt in ((IBC4_DRAW_X, SPINE_RISER_YD, STACK_IN_Z, X4_WRAP_Z - 11),   # IBC-4 draw (P-03) riser
+                            (MERGE4[0], MERGE4[1], MERGE4[2], WASTE_TOP_Z)):           # the single waste riser (merge → IBC-4), on the DV-01 lane: deep blocks
         for frac in (0.30, 0.70):
             cz = max(300, min(int(zb + (zt - zb) * frac), int(SPINE_Z1 - 20)))
-            p.append(clip_on_block("Spine riser P-clip", rx, cz, SPINE_FACE_NEAR, SPINE_RISER_YD - (r - RP), True, rp=r))
+            p.append(clip_on_block("Spine riser P-clip", rx, cz, SPINE_FACE_NEAR, ryd, True))
     # FAR (+Yd) side of the spine — the grey/brown X-port lines run along it toward the end wall:
     # P-05→X3 (brown, Z1502) and P-03→X4 (waste, at the X4 port height), both on the COL_R lane. Clamps to the +Yd face.
     spine_far_face = SPINE_FACE_NEAR + EQT
@@ -437,7 +436,6 @@ PORT_ADAPTER_L = 16.5                    # 1/2in FNPT×slip adapter threaded ont
 PXC     = FACE_X - 120                    # pump body center X (upright, in front of the panel)
 BV_FWD_X = 4770                           # BV-02/BV-07 forward-loop riser X — pulled toward the walkway edge (near the front post inner face 4704.8) for operator reach (#29)
 Z_ACC0  = 1780                            # ACC-01 BOTTOM — raised clear of the pipe runs below it
-MERGE4  = (ov.IBC_COL_X + 730, SPINE_RISER_YD, ov.IBC_PALLET_H + ov.IBC_H_1000 - 106)  # (5404,1177.5,1230)
 # Bottom-tier cap inflow: in through the cage mesh midway between the bottle top and the cage top rail, then up into
 # the open underside of the upper pallet and down into the cap port (IBC_STACK_CAP_CLEAR over the cap).
 STACK_IN_Z = (IBC_BOTTLE_TOP_Z + IBC_H_1000 - IBC_CAGE_RAIL_W) / 2   # 1107.5
@@ -447,14 +445,18 @@ IBC4_DRAW_X = 5192          # IBC-4 draw lane: between the rear frame upright (X
 BV15_X = 4900               # BV-15 on the IBC-4 draw's Z1700 run toward the mouth, +X of the drain-pump switch boxes (X4810–4860)
 WASTE_ENTRY_Z = STACK_IN_Z   # IBC-4 inflow corridor crossing (the spine hole follows it)
                                      #   top (z1148); the merge Z (1230) is in the IBC-2 pallet band above it
-MERGE_CV_DZ = 150      # CV-2 / CV-3 sit on each inbound waste riser this far below the merge tee —
-                       # each leg is one-way into the tee, so one leg can't back-feed the other and the
-                       # IBC-4 riser column can't drain back through DV-01 into the filter train.
-DV01_WASTE_YD = SPINE_RISER_YD - 25   # DV-01 waste lane across the corridor — 25mm −Yd of the riser plane so it
-                                     # passes in FRONT of the DV-02 waste riser, then jogs onto the merge riser.
+DV01_WASTE_YD = SPINE_RISER_YD - 25   # DV-01 waste lane across the corridor — 25mm −Yd of the riser plane (the mouth spine's
+                                     # near face); the merge tee and the single waste riser sit ON it, so DV-01 needs no turn.
                                      # The ACC-01 Blue outlet shares this lane (GAP_CORR_Y) so both clip to the mouth spine.
 MOUTH_WASTE_Z = 235    # DV-01 port Z = the DV-01 waste crossing (pinhole kit DV01_CZ reads this)
+MERGE4 = (ov.IBC_COL_X + 615, DV01_WASTE_YD, MOUTH_WASTE_Z)   # (5308,1152,235) LOW waste merge tee ON the DV-01 lane (run along Z,
+                       # branch −X): DV-01 waste runs straight into the branch, DV-02 waste rises into the bottom; ONE riser climbs to IBC-4
+WASTE_TOP_Z = ov.IBC_PALLET_H + ov.IBC_H_1000 - 106   # 1204 — the riser's top run (+X to the IBC-4 entry lane), in the IBC-2 pallet band
+MERGE_CV_DX = 90       # CV-2 sits on the DV-01 leg this far −X of the merge tee; CV-3 on DV-02's short rise under it (MERGE_CV3_Z) —
+                       # each leg is one-way into the tee, so one leg can't back-feed the other and the IBC-4 riser
+                       # can't drain back through DV-01 (SMC 685 spring poppet: any orientation — eng-specs/PVDFCHK685-8F8F-B_0_33LB.pdf)
 MOUTH_BLUE_Z  = 200    # ACC-01 Blue outlet crossing — 35mm under the waste crossing, same Yd lane
+MERGE_CV3_Z = MERGE4[2] - TEE40_HALF["HALF"] - CV_SMC685["L"] / 2 - 4   # CV-3 center on DV-02's rise, just under the tee's bottom socket
 WASTE_PANEL_Z = RIBBON_Z   # DV-02 waste leg runs STRAIGHT at the flush ribbon Z from the walkway crossing through
                            # the rear panel (over the frame's rear ring-rail) — the pipe (pinhole kit) AND its
                            # rear-panel clearance hole read this one value.
@@ -1382,7 +1384,7 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
     bz  = ov.IBC_H_1000 - 38                             # 1130 — Brown entry, threaded into the TOP of the brown
     #   bottle (z168–1148): above the P-04 suction approach (tops at z1102) and below the bottle top.
     #   (The old 1276 sat 128mm ABOVE the brown tote, at the Blue #1 pallet level — looked like the blue IBC.)
-    wz  = MERGE4[2]                                       # 1230 — Waste merge level
+    wz  = WASTE_TOP_Z                                     # 1204 — waste riser top run
 
     # P-04 SUCTION ← processing-tray SUMP (near-right corner).  COMPROMISE: this run can't pass under
     # the IBC tote (it sits on its pallet on the floor — no room under it) and there isn't room under
@@ -1464,13 +1466,13 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
          [(DV02X, dvp, DV_Z), (DV02X, dvp + 31, DV_Z), (DV02X, dvp + 31, DV_Z - 45),   # +Yd stub EXTENDED (+40) so the panel
           #   penetration + the +X run clear the spine root (Yd1206-1224) at the panel-spine join, then drop below the rear-panel
           (dvwx, dvp + 31, DV_Z - 45), (dvwx, MERGE4[1], DV_Z - 45),                    # +X, then −Yd to the spine lane
-          (dvwx, MERGE4[1], wz), MERGE4], draw.C_PIPE_WASTE)   # high (round-hole spine crossing); DROP on the spine, then
+          (dvwx, MERGE4[1], wz), (MERGE4[0], MERGE4[1], wz)], draw.C_PIPE_WASTE)   # high (round-hole spine crossing); DROP on the spine, then
     #   a horizontal +x run that SEATS on the merge's −x run port (was dropping inside the tee body)
     # 3-way merge: tote entry on +x (run), DV-02 waste on −x (run), DV-01 waste rises into the z− branch
-    p.append(tee("IBC-4 waste merge tee", MERGE4[0], MERGE4[1], MERGE4[2], run="x", branch="z-"))
+    p.append(tee("IBC-4 waste merge tee", MERGE4[0], MERGE4[1], MERGE4[2], run="z", branch="x-"))
     xe4 = ov.IBC_COL_X + 830                              # 5504 — entry +130 toward the sealed end
     sides = {"IBC-4": _cap_inflow(p, "Waste merge -> IBC-4 top cap", WASTE_IBC_Y,
-                [MERGE4, (xe4, MERGE4[1], wz), (xe4, MERGE4[1], STACK_IN_Z)], draw.C_PIPE_WASTE,
+                [MERGE4, (MERGE4[0], MERGE4[1], wz), (xe4, MERGE4[1], wz), (xe4, MERGE4[1], STACK_IN_Z)], draw.C_PIPE_WASTE,
                 split=_tote_split(tote_side, "IBC-4"))}   # no CV-4 — P-02/P-04 have integral check valves
 
     # BLUE DRAW: a dip tube in each Blue cap (IBC-1 outer port, IBC-2 corridor-side port) → hard elbow → flex

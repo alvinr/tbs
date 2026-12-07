@@ -1,6 +1,5 @@
 # Pre-existing short elbow legs + ply penetrations (ratchet baseline — shrink this, never grow it)
 Battery + cable (2/0 AWG, MRBF → main disconnect) @vertex 1
-DV-02 waste -> IBC-4 @vertex 11
 DV-02 waste -> IBC-4 @vertex 3
 E-stop parallel link (interior -> exterior E-stop) @vertex 2
 Feed Hose (lower) @diagonal leg 1

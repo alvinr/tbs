@@ -1113,7 +1113,7 @@ def spine_view(side):
     leader(axb, (PANX + SPX1) / 2, 1180, 6050, 1140,
            f"DRAIN-RISER SPINE\n18mm ply, teed perpendicular off the rear\n"
            f"panel (a T in plan) — X={PANX:.0f}–{SPX1:.0f}, Z={SPINE_ZB:.0f}–{SPINE_ZT:.0f};\n"
-           "the drain risers P-clip to it on 18mm offcut blocks",
+           "the drain risers P-clip to it on offcut blocks",
            color=C_OUT, fs=6, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
 
     # ── Pipe runs, projected from the live 3D build (water_3d) onto X×Z ──────
@@ -1216,11 +1216,11 @@ def spine_view(side):
     # two fill risers (BV-16 / BV-17) climb back up and run along Yd (end-on here) to the Blue top caps.
     axb.text(X1X + 40, cwp.X1_OVER_Z + 20, "X1 FILL → VALVE STATION\n(BV-16 IBC-1 · BV-17 IBC-2)", fontsize=5, ha="left",
              va="bottom", color=C_BLUEB, zorder=14, **FB)
-    # IBC-4 merge tee (run along X, branch z− from CV-2 / DV-01).
+    # IBC-4 merge tee — LOW on the DV-01 lane: run along Z (DV-02 in at the bottom, the waste riser out the top), branch −X (DV-01).
     mx, _, mz = cwp.MERGE4
-    _rect(mx - 30, mz - 15, 60, 30, "white", ec=C_WASTEB, lw=1.4, z0=13)
-    _rect(mx - 15, mz - 36, 30, 21, "white", ec=C_WASTEB, lw=1.4, z0=13)
-    leader(axb, mx + 30, mz, 5620, 1110,
+    _rect(mx - 15, mz - 32, 30, 64, "white", ec=C_WASTEB, lw=1.4, z0=13)
+    _rect(mx - 36, mz - 15, 21, 30, "white", ec=C_WASTEB, lw=1.4, z0=13)
+    leader(axb, mx + 15, mz, 5640, 640,
            "IBC-4 MERGE TEE\n(DV-01 + DV-02 waste,\none-way legs:\nCV-2 / CV-3)",
            color="#555", fs=5.5, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
     # DV-01 — pH-gated filtered-line diverter at the corridor mouth (input from SV-01 on the −X
@@ -1258,16 +1258,20 @@ def spine_view(side):
         # filtered line (SV-01, pinhole skid) → under-walkway ribbon → rises at the mouth → DV-01 −X port
         run3d("SV-01 -> DV-01 (single filtered line)", "#8A8A8A", zorder=11, xmin=GAPX)
         note(GAPX - 10, cwp.RIBBON_Z + 40, "from SV-01 (filtered)\nunder-walkway ribbon", "#777", ha="right")
-        # DV-01 WASTE → −Yd lane across the corridor at Z235 → up the merge riser (CV-2) into the tee
+        # DV-01 WASTE → −Yd lane across the corridor at Z235 → CV-2 → straight into the low merge tee's branch
         run3d("DV-01 -> IBC-4 merge", C_WASTEB, zorder=8)
-        # DV-02 WASTE (pinhole skid) → ribbon → corridor floor Z65 → hop to the rear-panel hole → up (CV-3)
+        # DV-02 WASTE (pinhole skid) → ribbon → straight at the ribbon Z through the rear-panel hole → short rise (CV-3) into the tee
         run3d("DV-02 waste -> IBC-4", C_WASTEB, zorder=14, xmin=GAPX + 1)
         note(GAPX + 20, 40, "from DV-02 (skid) waste,\nunder-walkway ribbon", C_WASTEB, va="top")
         for cv in ("CV-2", "CV-3"):
             c = W["checks"][cv]
-            valve_check(axb, c[0], c[2], 14, C_WASTEB, flow="up", zorder=18)
-            axb.text(c[0] + 20, c[2], cv, fontsize=4.6, ha=_ha("left"), va="center", color=C_WASTEB, zorder=15, **FB)
-        # merge → IBC-4 top cap (+X, down, +Yd under the cage rail, −X over the bottle top, up and down into the cap)
+            if cv == "CV-2":
+                valve_check(axb, c[0], c[2], 14, C_WASTEB, flow="right", zorder=18)
+                axb.text(c[0], c[2] + 22, cv, fontsize=4.6, ha="center", va="bottom", color=C_WASTEB, zorder=15, **FB)
+            else:
+                valve_check(axb, c[0], c[2], 14, C_WASTEB, flow="up", zorder=18)
+                axb.text(c[0] + 20, c[2], cv, fontsize=4.6, ha=_ha("left"), va="center", color=C_WASTEB, zorder=15, **FB)
+        # merge → ONE riser up the spine → +X, down, +Yd under the cage rail, −X over the bottle top, up and down into the cap
         ent = run3d("Waste merge -> IBC-4 top cap", C_WASTEB, zorder=11)
         ex, ez = ent[0][0][-1], ent[0][1][-1]
         note(ex + 20, ez - 60, "→ IBC-4 top cap (+Yd in under\nthe cage rail, flex jumper)", C_WASTEB, va="top", fs=4.4)
@@ -1303,7 +1307,7 @@ def spine_view(side):
             else:
                 axb.text(c[0] - 22, c[2], bv, fontsize=4.6, ha=_ha("right"), va="center", color=col, zorder=13, **FB)
         leader(axb, cwp.MERGE4[0], 700, 6050, 880,
-               "FRONT of spine (−Yd face), P-clipped on blocks:\nIBC-4 draw riser (→ BV-15 → P-03), DV-01 waste\n(CV-2) + DV-02 waste (CV-3) merge risers",
+               "FRONT of spine (−Yd face), P-clipped on blocks:\nIBC-4 draw riser (→ BV-15 → P-03) and the\nsingle waste riser (merge → IBC-4)",
                color="#555", fs=5.2, ha="left", va="top", arrow_style="-|>", font=FB)
 
     gap_breaks() if _NEAR == '-Yd' else None
@@ -1352,7 +1356,6 @@ def spine_view(side):
     else:
         cross_note = ("Suctions, waste legs, fills + merge are on Spine View A "
                       "(−Yd face).")
-    cv_dz = cwp.MERGE_CV_DZ
     draw_notes(axb, [
         "CORRIDOR PLUMBING PANEL — SPINE SIDE SECTION (looking along Yd):",
         cross_note,
@@ -1361,11 +1364,11 @@ def spine_view(side):
         f"3. Rear panel: 18mm ply, X={PANX:.0f}–{PANX1:.0f}, Z={PAN_ZB:.0f}–{PAN_ZT:.0f}. The drain-riser spine is an 18mm ply fin teed perpendicular off it into the rear corridor (X={PANX:.0f}–{SPX1:.0f}, Z={SPINE_ZB:.0f}–{SPINE_ZT:.0f}).",
         "4. View A (−Yd intake face): the four pump suctions (BV-01/03/02/06), the IBC-4 draw riser up the spine (BV-15 on its wrap), DV-01 + DV-02 waste → IBC-4 merge, the IBC-1 fill and the Blue supply trunk.",
         f"5. View B (+Yd discharge face): P-05 → X3 (Z={X3_PORT_Z:.0f}) and P-03 → X4 (Z={X4_PORT_Z:.0f}) along the spine to the end-wall ports, P-01 → ACC-01, P-02 → ACC-02 (skid), and the DV-01 recycle → IBC-3 (Brown buffer).",
-        f"6. IBC-4 merge tee on the spine: DV-01 waste rises into its branch through CV-2, DV-02 waste (from the skid, under the walkway) joins its run through CV-3 — each check {cv_dz:.0f}mm below the tee, so one leg can't back-feed the other.",
+        f"6. IBC-4 merge tee, low at the foot of the spine (Z{cwp.MERGE4[2]:.0f}, on the DV-01 lane): DV-01 waste runs straight into its branch through CV-2, DV-02 waste (from the skid, under the walkway) rises into its bottom through CV-3, so one leg can't back-feed the other; ONE riser climbs the spine to IBC-4.",
         "7. Circuit C1 (15A, pole 1 of the 2-pole EP master pump switch) feeds the four corridor pumps from the distribution block on the rear panel's front face (above the pump shirt); they run one at a time by valve selection. The tray-drain P-04 (pinhole skid) is on its own fuse, C2 (pole 2).",
-        f"8. Spine riser X-lanes (3D): IBC-4 draw {cwp.IBC4_DRAW_X:.0f}, DV-02 waste / CV-3 {W['checks']['CV-3'][0]:.0f}, DV-01 waste / CV-2 + merge {cwp.MERGE4[0]:.0f}, X1 station drop {X1X:.0f}. End-wall ports: X1 fill Z{X1_PORT_Z:.0f}, X3 Z{X3_PORT_Z:.0f}, X4 Z{X4_PORT_Z:.0f}.",
+        f"8. Spine riser X-lanes (3D): IBC-4 draw {cwp.IBC4_DRAW_X:.0f}, waste merge + riser {cwp.MERGE4[0]:.0f}, X1 station drop {X1X:.0f}. End-wall ports: X1 fill Z{X1_PORT_Z:.0f}, X3 Z{X3_PORT_Z:.0f}, X4 Z{X4_PORT_Z:.0f}.",
         "9. X1 fill runs 2\" DC camlock → CV-1 → over the rear frame rail → the corridor-front valve station → fill tee → BV-16 (IBC-1) / BV-17 (IBC-2) → both Blue top caps. The DV-01 recycle and the IBC-4 waste merge enter IBC-3 / IBC-4 top caps: in under the cage rail, over the bottle top, up into the upper pallet's open underside and down into the cap.",
-        f"10. PIPE: 1\" PVC Sch-40 (IBC fill/drain + recycle) and 1/2\" PVC (pump runs), threaded at components. Risers P-clip to the spine on {cwp.CLIP_SHIM:.0f}mm ply-offcut blocks (pipe {cwp.CLIP_SHIM:.0f}mm off the face). ⊙ = a leg along Yd toward you, ⊗ = away; gold = braided flex jumper.",
+        f"10. PIPE: 1\" PVC Sch-40 (IBC fill/drain + recycle) and 1/2\" PVC (pump runs), threaded at components. Risers P-clip to the spine on ply-offcut blocks: the IBC-4 draw riser {cwp.CLIP_SHIM:.0f}mm off the face, the waste riser {cwp.SPINE_FACE_NEAR - cwp.MERGE4[1] - cwp.RP:.0f}mm (it stands on the DV-01 lane, so DV-01 enters the merge tee straight). ⊙ = a leg along Yd toward you, ⊗ = away; gold = braided flex jumper.",
     ], mxa(6800), 2440, spacing=34, fs=9.3, ha="left", width=950, wrap=45, font=FB)
 
     # ── SYMBOL KEY (top-left screen corner; mxa anchors the screen-left edge,

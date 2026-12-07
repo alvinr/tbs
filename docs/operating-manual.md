@@ -703,7 +703,7 @@ fine Prussian blue particles irritate skin and eyes.
 | Every ~50 prints | Replace F-01 (5μm sediment) cartridge |
 | Every ~60 prints | Replace F-02 (KDF-55) cartridge |
 | Quarterly | Check accumulator pre-charge pressure (should hold 30 PSI) |
-| Quarterly | Inspect check valves CV-1 (X1 fill line) and CV-2 / CV-3 (IBC-4 merge risers) for proper seating |
+| Quarterly | Inspect check valves CV-1 (X1 fill line) and CV-2 / CV-3 (the two waste legs, at the foot of the drain-riser spine) for proper seating |
 | Annually | Inspect plywood panel for delamination or moisture damage; reseal if needed |
 
 **Filter replacement:** with the master pump switch off (P-04 stopped), set 3W-DV-02 to Waste so nothing flows to the filters. Place a bucket under the housing. Turn the sump

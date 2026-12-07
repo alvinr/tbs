@@ -16,6 +16,10 @@ Three checks, all run against an in-process build of generate_pinhole_water_pane
                      so the run no longer meets its port/fitting cleanly (how the pump connections broke
                      when the riser planes crowded the pump ports, 2026-11-18).  Ratchet: legs that were
                      already short are listed in pipe_elbow_allowlist.txt; anything NEW fails.
+  fitting_spacing  — fittings need real pipe between them (they cannot overlap): a run that ends in a tee must
+                     enter along one of the tee's port axes, with its last elbow clear of the tee's socket
+                     (tee port reach + elbow tangent); a check valve must sit on straight pipe clear of the
+                     elbows and tees at both ends of its leg.  Same ratchet allowlist ("fitting: …").
 
     python3 src/models/check_pipe_supports.py            # report; exit 1 on a failure
     python3 src/models/check_pipe_supports.py --baseline # rewrite the collapsed-elbow allowlist
@@ -35,8 +39,20 @@ def build_instrumented():
     """Build water.rb in-process, recording every elbow whose legs are too short for it, every
     straight pipe segment, and every plywood part (with its drilled holes)."""
     import tbs_draw as d
+    import generate_corridor_water_panel as cp
     short = set()
     segs, plies = [], []
+    runs, tees, cvs = [], [], []
+    orig_tee, orig_cv = cp.tee, cp.check_valve
+
+    def wrap_tee(nm, cx, cy, cz, run="x", branch="z-", color=None, r=cp.RP):
+        half, bl = (cp.TEE40_1IN["HALF"], cp.TEE40_1IN["H"]) if r > cp.RP else (cp.TEE40_HALF["HALF"], cp.TEE40_HALF["H"])
+        tees.append((nm, (float(cx), float(cy), float(cz)), run, branch, half, bl))
+        return orig_tee(nm, cx, cy, cz, run, branch, color, r)
+
+    def wrap_cv(nm, px, py, pz, axis, color=None, size="1/2"):
+        cvs.append((nm, (float(px), float(py), float(pz)), axis, cp.CV_SMC685["L"]))
+        return orig_cv(nm, px, py, pz, axis, color, size)
     orig = d.ruby_pipe_run
     orig_pipe, orig_box = d.ruby_pipe, d.ruby_box
 
@@ -82,15 +98,81 @@ def build_instrumented():
         for i in range(1, len(V)):                     # each leg must hold the elbows at both of its ends
             if math.dist(V[i], V[i - 1]) < 0.98 * (Tn[i - 1] + Tn[i]):
                 short.add(f"{name} @vertex {i - 1 if Tn[i - 1] >= Tn[i] else i}")
+        runs.append((name, V, Tn))
         return orig(name, waypoints, r, color, alpha, elbow_r, n, seg, mute)
 
     d.ruby_pipe_run, d.ruby_pipe, d.ruby_box = wrap, wrap_pipe, wrap_box
+    cp.tee, cp.check_valve = wrap_tee, wrap_cv
     try:
         import generate_pinhole_water_panel as pw
         ruby = pw.build()
     finally:
         d.ruby_pipe_run, d.ruby_pipe, d.ruby_box = orig, orig_pipe, orig_box
-    return ruby, short, segs, plies
+        cp.tee, cp.check_valve = orig_tee, orig_cv
+    emitted = [(n, V, Tn) for n, V, Tn in runs if f'"{n}' in ruby]
+    return ruby, short, segs, plies, fitting_spacing(emitted, [t for t in tees if f'"{t[0]}' in ruby],
+                                                      [c for c in cvs if f'"{c[0]}' in ruby])
+
+
+def fitting_spacing(runs, tees, cvs, tol=0.5):
+    """Fittings that overlap: a run entering a tee off the tee's port axes or with its last elbow inside the
+    tee's socket, and a check valve that runs into an elbow or tee at either end of its straight leg."""
+    AX = {"x": 0, "y": 1, "z": 2}
+    out = set()
+
+    def tee_at(p):
+        for t in tees:
+            if math.dist(p, t[1]) <= t[4] + tol:
+                return t
+        return None
+
+    def reach(t, u):                                   # the tee's port reach along unit vector u (out of the tee), None = no port there
+        nm, c, run, branch, half, bl = t
+        k = max(range(3), key=lambda i: abs(u[i]))
+        if abs(u[k]) < 0.999:
+            return None
+        if k == AX[run]:
+            return half
+        if k == AX[branch[0]] and (u[k] > 0) == ("+" in branch):
+            return bl
+        return None
+    for name, V, Tn in runs:
+        if len(V) < 2:
+            continue
+        for e, prev in ((0, 1), (len(V) - 1, len(V) - 2)):
+            t = tee_at(V[e])
+            if not t:
+                continue
+            L = math.dist(t[1], V[prev])
+            u = [(V[prev][i] - t[1][i]) / (L or 1e-9) for i in range(3)]
+            rr = reach(t, u)
+            if rr is None:
+                out.add(f"{name} → {t[0]}: enters off the tee's port axes")
+            elif L < 0.98 * (rr + (Tn[prev] if 0 < prev < len(V) - 1 else 0)):
+                out.add(f"{name} → {t[0]}: elbow inside the tee socket ({L:.0f}mm, needs {rr + Tn[prev]:.0f}mm)")
+    for nm, c, axis, cl in cvs:
+        k = AX[axis]
+        hit = None
+        for name, V, Tn in runs:
+            for i in range(1, len(V)):
+                a, b = V[i - 1], V[i]
+                if abs(abs(b[k] - a[k]) - math.dist(a, b)) > tol or _dseg(c, a, b) > tol:
+                    continue
+                hit = (name, V, Tn, i)
+                break
+            if hit:
+                break
+        if not hit:
+            out.add(f"{nm}: not on a straight pipe leg along {axis}")
+            continue
+        name, V, Tn, i = hit
+        for j in (i - 1, i):
+            t = tee_at(V[j]) if j in (0, len(V) - 1) else None
+            need = cl / 2 + (Tn[j] if 0 < j < len(V) - 1 else 0) + (t[4] if t else 0)
+            if math.dist(c, V[j]) < 0.98 * need:
+                out.add(f"{nm}: overlaps the {'tee ' + t[0] if t else 'elbow'} at the end of its leg on {name} "
+                        f"({math.dist(c, V[j]):.0f}mm, needs {need:.0f}mm)")
+    return sorted(out)
 
 
 def ply_penetrations(segs, plies, bite=1.0):
@@ -211,12 +293,12 @@ def floating_clips(ruby, tol=3.0):
 
 
 def run(baseline=False):
-    ruby, short, segs, plies = build_instrumented()
+    ruby, short, segs, plies, fits = build_instrumented()
     if baseline:
         ply = [f"ply: {m.split(' at (')[0]}" for m in ply_penetrations(segs, plies)]
         with open(ALLOWLIST, "w") as f:
             f.write("# Pre-existing short elbow legs + ply penetrations (ratchet baseline — shrink this, never grow it)\n")
-            f.write("\n".join(sorted(short) + sorted(ply)) + "\n")
+            f.write("\n".join(sorted(short) + sorted(ply) + sorted(f"fitting: {m.split(' (')[0]}" for m in fits)) + "\n")
         return []
     allowed = set()
     if os.path.exists(ALLOWLIST):
@@ -226,6 +308,7 @@ def run(baseline=False):
              if f"ply: {m.split(' at (')[0]}" not in allowed]
     msgs += [f"collapsed elbow (leg shorter than its elbow — bad connection): {s}"
              for s in sorted(short - allowed)]
+    msgs += [f"fitting overlap: {m}" for m in fits if f"fitting: {m.split(' (')[0]}" not in allowed]
     return msgs
 
 

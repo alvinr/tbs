@@ -373,11 +373,9 @@ def kit(part="all", p02_on_corridor=False, ibc3_cap_split=False):
     waste_pipe = cp.pvc_run("DV-01 -> IBC-4 merge",
          [dv_ws_pe, (ma_ws_mouth[0] - cp.EL_H - 2, DCY, DCZ),   # −X out of the waste port's male adapter
           (ma_ws_mouth[0] - cp.EL_H - 2, cp.DV01_WASTE_YD, DCZ),  # −Yd to the waste lane
-          (mx, cp.DV01_WASTE_YD, DCZ),                                            # +X across the corridor on the mouth-spine lane
-          #   (shared with the ACC-01 Blue outlet 35mm below); clipped to the mouth spine, then through the rear panel
-          (mx, my, DCZ),                                              # +Yd jog onto the merge riser plane
-          (mx, my, mz)], rp, color=draw.C_PIPE_WASTE)                    # rise into the merge tee's z− branch
-    waste_pipe += "\n" + cp.check_valve("CV-2 (DV-01 reject, one-way into the IBC-4 merge)", mx, my, mz - cp.MERGE_CV_DZ, "z")
+          (mx, my, mz)], rp, color=draw.C_PIPE_WASTE)    # +X STRAIGHT across the corridor on the mouth-spine lane (shared with the
+          #   ACC-01 Blue outlet 35mm below), clipped to the mouth spine, through the rear panel, into the low merge tee's −X branch
+    waste_pipe += "\n" + cp.check_valve("CV-2 (DV-01 reject, one-way into the IBC-4 merge)", mx - cp.MERGE_CV_DX, my, mz, "x")
     p.append(waste_pipe)
     if part == "all":
         return "\n".join(p)
@@ -845,7 +843,7 @@ def skid_plumbing(part="all"):
     gapyd = ov.RWK_RIBBON_NOTCH_YDS[2]                    # lane-2 outer-beam notch Yd (single-sourced)
     CLIPY = SKID_CLIP_YD                                  # clip plane — one block off the ply (= the F3→SV-01 filtered-line Yd)
     dv_waste = (ov.PWP_FILTER_X3, SROW_YD, lz - cp.DV_REACH)   # DV-02 −Z waste side port
-    riseX = cp.MERGE4[0] - 115                            # 5289 — seat-approach X (= old DV-02→IBC-4 drop lane, −x of the tee)
+    mx4, my4, mz4 = cp.MERGE4                             # the LOW merge tee (DV-02 rises into its bottom port)
     p.append(cp.pvc_run("DV-02 waste -> IBC-4",
         [dv_waste,
          (dv_waste[0], SROW_YD, 1050),                    # straight DOWN off the −Z waste port to the raised panel-bottom grey lane (Z1050 — 100mm above the brown bottom run Z948)
@@ -858,11 +856,10 @@ def skid_plumbing(part="all"):
          (wlx, cp.RIBBON_YD_DOWN, OVZ),                   # +Yd past the cantilever
          (wlx, cp.RIBBON_YD_DOWN, RZ),                    # DOWN through the grate into the corridor
          (wlx, gapyd, RZ),                                # +Yd to the notch Yd (flush under the grate)
-         (riseX, gapyd, cp.WASTE_PANEL_Z),                # +X STRAIGHT at the flush Z, over the rear ring-rail and THROUGH the rear-panel hole, to the merge-approach lane (the front rail is already low at Z49 and clears)
-         (riseX, cp.MERGE4[1], cp.WASTE_PANEL_Z),         # jog to the merge Yd, still above the ring-rail
-         (riseX, cp.MERGE4[1], cp.MERGE4[2]),             # RISE to the merge Z (1230)
-         cp.MERGE4], rp, color=draw.C_PIPE_WASTE))           # +X onto the tee's −x run port
-    p.append(cp.check_valve("CV-3 (DV-02 waste, one-way into the IBC-4 merge)", riseX, cp.MERGE4[1], cp.MERGE4[2] - cp.MERGE_CV_DZ, "z"))
+         (mx4, gapyd, cp.WASTE_PANEL_Z),                  # +X STRAIGHT at the flush Z, over the rear ring-rail and THROUGH the rear-panel hole, to the merge X (the front rail is already low at Z49 and clears)
+         (mx4, my4, cp.WASTE_PANEL_Z),                    # −Yd 50mm onto the merge lane, still above the ring-rail
+         cp.MERGE4], rp, color=draw.C_PIPE_WASTE))           # short RISE into the tee's bottom port
+    p.append(cp.check_valve("CV-3 (DV-02 waste, one-way into the IBC-4 merge)", mx4, my4, cp.MERGE_CV3_Z, "z"))
     # ── Leg 4: P-02 discharge (corridor) → ACC-02 (skid) — the recycle-spray feed, UNDER THE WALKWAY ──
     # Reverse of the waste leg: off P-02's +Yd OUT, drop into the corridor, ribbon lane 0 back under the
     # walkway to the near rim, then −X along the near rim to the skid and up into ACC-02's bottom IN.

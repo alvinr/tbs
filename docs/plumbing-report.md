@@ -149,7 +149,7 @@ own pipe runs appear on its own sheet, projected from the 3D model.
 (P-01 off the Blue draw tee fed by the IBC-1/IBC-2 cap draws through BV-12/BV-13;
 P-02 and P-05 off the IBC-3 cap draw through BV-14; P-03 off the IBC-4 cap draw
 through BV-15, up the spine), the
-DV-01 and DV-02 waste legs into the IBC-4 merge tee through CV-2 / CV-3, the X1 fill rising
+DV-01 and DV-02 waste legs through CV-2 / CV-3 into the low IBC-4 merge tee at the foot of the spine, with one waste riser from there to IBC-4, the X1 fill rising
 off the spine top to IBC-2's top cap, and the Blue supply trunk. The X1 run rests on the spine's top edge
 and still needs hold-down clips (part to be chosen).
 ![TBS-001 — Corridor Plumbing Panel Spine View A (−Yd intake face)](assets/panel-spine-view-a.png)
@@ -291,8 +291,8 @@ Its settings are in the [Operating Manual §4.2](operating-manual.md).
 | Valve | Size | Position | Function |
 |-------|------|----------|----------|
 | CV-1 | 1/2" | X1 bulkhead fill line | Prevents backflow from the Blue totes to the external fill port |
-| CV-2 | 1/2" | DV-01 reject riser, just below the IBC-4 merge tee | One-way into the merge — stops the IBC-4 riser draining back through DV-01 into the filter train |
-| CV-3 | 1/2" | DV-02 waste riser, just below the IBC-4 merge tee | One-way into the merge — stops the DV-01 reject leg back-feeding the DV-02 leg |
+| CV-2 | 1/2" | DV-01 reject leg, just before the IBC-4 merge tee (foot of the drain-riser spine) | One-way into the merge — stops the IBC-4 riser draining back through DV-01 into the filter train |
+| CV-3 | 1/2" | DV-02 waste leg, on its short rise into the IBC-4 merge tee (foot of the drain-riser spine) | One-way into the merge — stops the DV-01 reject leg back-feeding the DV-02 leg |
 
 The Shurflo 2088 pumps carry integral check valves, but those sit upstream of the diverters. CV-1
 guards the one non-pumped path, the X1 fresh fill from a pressurized supply. CV-2 and CV-3 make the two waste legs
@@ -418,7 +418,8 @@ board face by **cushioned P-clips**.
   corridor side boards and the spine's far face), the tab sits on nylon washers on its screw
   ([McMaster 90295A218](https://www.mcmaster.com/90295A218/), 1/4in, 0.375in OD): one on the side
   boards, two on the spine. Every other clip stands on a ply-offcut block.
-- **Drain-riser spine** — the three gray/brown waste risers clamp to the spine's near face; the
+- **Drain-riser spine** — the IBC-4 draw riser and the single waste riser clamp to the spine's near face (the waste riser
+  on deeper blocks: it stands on the DV-01 lane so DV-01 runs straight into the merge tee); the
   P-05→X3 and P-03→X4 lines running along the spine's far face toward the end wall clamp to it too.
 - **Filter skid** — the vertical skid runs (DV-02→F1, tray-sump→P-04, F3→SV-01) are pulled onto
   the backing panel and clamped, with the ACC-02 / SV-01 / DV-02-row horizontals held to the panel.

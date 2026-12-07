@@ -759,12 +759,10 @@ def p04_suction_pts():
     rh, rp = HOSE_HYDROMAXX_OD / 2, cp.RP
     HOSE_YD = SKID_CLIP_YD + rh - rp                     # its wall lane: one clip block off the ply at its own radius
     p04_in = cp.pump_in(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)
-    riser_top_z = ov.WALKWAY_H                           # reach the wall at the walkway deck level, then rise up the wall
     wall_run_z = ov.SUMP_SUCTION_WALL_RUN_Z              # along-wall run ABOVE the near-walkway cantilever wall-plates
     return [(ov.PROC_TRAY_DRAIN_X, SROW_YD, sfz),       # strainer foot at the sump bottom
-            (ov.PROC_TRAY_DRAIN_X, SROW_YD, riser_top_z),
-            (ov.PROC_TRAY_DRAIN_X, HOSE_YD, riser_top_z),
-            (ov.PROC_TRAY_DRAIN_X, HOSE_YD, wall_run_z),
+            (ov.PROC_TRAY_DRAIN_X, SROW_YD, wall_run_z),  # straight up out of the sump to the wall-run height
+            (ov.PROC_TRAY_DRAIN_X, HOSE_YD, wall_run_z),  # −Yd onto the wall lane
             (p04_in[0] - 40, HOSE_YD, wall_run_z),
             (p04_in[0] - 40, HOSE_YD, p04_in[2]),
             (p04_in[0] - 40, SROW_YD, p04_in[2]),

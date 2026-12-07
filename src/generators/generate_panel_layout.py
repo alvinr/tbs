@@ -1113,7 +1113,7 @@ def spine_view(side):
     leader(axb, SPX1 - 60, (SPINE_ZB + cwp.SPINE_Z1) / 2, 6050, 1640,
            f"DRAIN-RISER UPPER SPINE\n18mm ply, teed perpendicular off the rear\n"
            f"panel (a T in plan) — X={PANX:.0f}–{SPX1:.0f}, Z={SPINE_ZB:.0f}–{SPINE_ZT:.0f};\n"
-           "X3 / X4 P-clip to its far face, the X1 run to its near face",
+           "X1 / X3 / X4 P-clip to its far face",
            color=C_OUT, fs=6, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
     (lx0, lx1), (lz0, lz1) = cwp.LOW_SPINE_X, cwp.LOW_SPINE_Z
     _rect(lx0, lz0, lx1 - lx0, lz1 - lz0, C_PLYB, ec=C_OUT, lw=1.0, z0=7, alpha=0.55)

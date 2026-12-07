@@ -341,7 +341,7 @@ SPINE_Z0    = EXT_DRAIN_3_H - 40   # UPPER drain-riser spine bottom Z: cut just 
                                    # X3 / X4 clips + the X1 run on its top edge (the risers moved to the lower spine on the near side)
 LOW_SPINE_Z = (280, 1600)          # LOWER drain-riser spine Z: bottom over the low waste merge tee (top Z267); top under the IBC-4
                                    # draw riser's turn into the panel (X4_WRAP_Z)
-X1_TEE_Z = EXT_FILL_1_H                                     # X1 fill run Z — clipped flush to the upper spine's near face (X1_TEE_Y below); passes under Fan A
+X1_TEE_Z = EXT_FILL_1_H                                     # X1 fill run Z — clipped flush to the upper spine's far face with the X3 / X4 lines (X1_TEE_Y below); passes under Fan A
 SPINE_Z1    = X1_TEE_Z + ov.PUMP_PIPE_OD / 2 + 5   # drain-riser spine top: just over the X1 fill run clipped to its near face; kept under Fan A's duct
 SPINE_X_END = 5780   # drain-riser spine far X — extended ~220mm toward the sealed end wall (X5893) so the two end-wall port runs (P-05→X3, P-03→X4) get a ply clip surface; still clears the wall
 
@@ -999,8 +999,10 @@ LOW_SPINE_YD0 = IBC4_DRAW_YD - (SB_RISER_YD_NEAR - YD_NEAR - EQT) - EQT   # LOWE
 #   the risers so its +Yd face sits flush under their clips (tabs on nylon washers, as the side boards)
 LOW_SPINE_X = (BACK_X + EQT, ov.IBC_COL_X + 880)   # from the rear panel's back face to just past the waste line's turn into IBC-4
 LOW_SPINE_CLEAT_Z = (350, 1450)                     # two cleats tie it to the rear panel's back face
-X1_TEE_Y = SPINE_FACE_NEAR - (SB_RISER_YD_NEAR - YD_NEAR - EQT)   # 1190 — X1 run flush (tabs on nylon washers) to the upper spine's near face;
-#   CV-1 (fatter than the pipe) sits in the spine's top-edge notch
+X1_TEE_Y = COL_R                     # 1241 — X1 run + riser on the X-port lane, flush (nylon washers) to the upper spine's far face with
+#   P-05→X3 / P-03→X4; CV-1 (fatter than the pipe) sits in the spine's top-edge notch
+X1_OVER_YD = SPINE_FACE_NEAR - (SB_RISER_YD_NEAR - YD_NEAR - EQT)   # 1190 — the run over the rear panel steps back over the spine's
+#   riser tab to the near side: on the far side it would cross the IBC-2 draw riser on the valve-station plane (Yd1250)
 X1_SPINE_CLIP_XS = (5300, 5480, 5760)   # X1 run clips on the upper spine: either side of CV-1 (X5659–5727) and toward the rise
 MOUTH_SPINE_YD0 = GAP_CORR_Y + (SB_RISER_YD_NEAR - YD_NEAR - EQT)   # board −Yd (clip) face — flush like the side boards (tabs on nylon washers), keeping DV-01's handle clear
 SPINE_FAR_FLUSH_OK = True              # spine +Yd face only: COL_R is fixed by the pump-port turn, so its clips get 6.5mm shims, not 18mm
@@ -1602,8 +1604,9 @@ def drains_ports(sump_on_skid=False, tote_side=None):
                                     IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
         if _tote_split(tote_side, nm):
             sides.setdefault(nm, []).append(p[-1])
-    fill1 = [(ew - 60, ty, x1z), (X1_RISE_X, ty, x1z), (X1_RISE_X, ty, X1_OVER_Z), (xd, ty, X1_OVER_Z),
-             (xd, ty, X1_OFS_Z), (xd, fy, X1_OFS_Z - (fy - ty)),          # 45° offset off the spine line onto the station plane
+    oy = X1_OVER_YD
+    fill1 = [(ew - 60, ty, x1z), (X1_RISE_X, ty, x1z), (X1_RISE_X, ty, X1_OVER_Z), (X1_RISE_X, oy, X1_OVER_Z), (xd, oy, X1_OVER_Z),
+             (xd, oy, X1_OFS_Z), (xd, fy, X1_OFS_Z - (fy - oy)),          # 45° offset off the over-run lane onto the station plane
              (xd, fy, STN_TEE_Z), (x1r, fy, STN_TEE_Z), (x1r, y1r, X1_HI_Z)]
     fill1_tote = [(x1r, c1y, X1_HI_Z), (c1x, c1y, X1_HI_Z), (c1x, c1y, c1t + CAP_BUSH_H)]
     if not _tote_split(tote_side, "IBC-1"):
@@ -1613,10 +1616,10 @@ def drains_ports(sump_on_skid=False, tote_side=None):
         pipe("X1 fill -> IBC-1 top cap", fill1 + [sf], draw.C_BLUE)
         pipe("X1 fill (tote side) -> IBC-1 top cap", [sf] + fill1_tote, draw.C_BLUE)
         sides["IBC-1"].append(p[-1])
-    for cx in X1_SPINE_CLIP_XS:   # the X1 run clamps flush to the upper spine's near face (tab down, under the run)
-        p.append(clip_on_block("X1 spine P-clip", cx, x1z, SPINE_FACE_NEAR, ty, False, tab=-1, flush_ok=True))
+    for cx in X1_SPINE_CLIP_XS:   # the X1 run clamps flush to the upper spine's far face (tab down, under the run)
+        p.append(clip_on_block("X1 spine P-clip", cx, x1z, SPINE_FACE_NEAR + EQT, ty, False, tab=-1, flush_ok=True))
     for cz in X1_RISE_CLIP_ZS:   # the X1 riser clamps flush to the upper spine's riser tab
-        p.append(clip_on_block("X1 riser spine P-clip", X1_RISE_X, cz, SPINE_FACE_NEAR, ty, True, flush_ok=True))
+        p.append(clip_on_block("X1 riser spine P-clip", X1_RISE_X, cz, SPINE_FACE_NEAR + EQT, ty, True, flush_ok=True))
     p.append(tee("X1 fill tee", x2r, fy, STN_TEE_Z, run="x", branch="z+"))
     fill2 = [(x2r, fy, STN_TEE_Z), (x2r, fy, X1_HI_Z)]
     fill2_tote = [(x2r, c2y, X1_HI_Z), (c2x, c2y, X1_HI_Z), (c2x, c2y, c2t + CAP_BUSH_H)]

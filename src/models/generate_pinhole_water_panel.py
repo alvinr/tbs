@@ -666,7 +666,7 @@ def panel_power(include_switch=True, part="all"):
     # The busbar sits on the rear panel's FRONT face above the pump shirt, facing the corridor.  The feed crosses at
     # the ceiling, passes UNDER the frame's top ring rail at the busbar Yd, and drops straight onto the busbar top.
     cx_clear = DIST_BLOCK_X                           # drop lane: over the busbar, just −X of the rear uprights (5104+)
-    fdy = min(by, cp.X1_TEE_Y - cp.RP - cr - 5)       # feed drop Yd: on the block, −Yd of the X1 run where it crosses over the rear panel
+    fdy = min(by, cp.X1_OVER_YD - cp.RP - cr - 5)       # feed drop Yd: on the block, −Yd of the X1 run where it crosses over the rear panel
     urz      = cp.TOP_Z - ov.IBC_FRAME_RHS - 60       # 2185 — under the top ring rail (bottom 2245), above the panel/pumps
     _rx = fx - 19                                                                           # riser X, clear LEFT of the battery − cable (X1958-1980) AND clear of the Cct-D feed at fuse D (X1926)
     # The X4 waste pickup (P-03 suction) crosses the back of the panel at Z1700 on the spine lane (Yd1167-1188),

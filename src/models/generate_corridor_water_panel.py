@@ -455,8 +455,10 @@ DV01_WASTE_YD = SPINE_RISER_YD - 25   # DV-01 waste lane across the corridor —
                                      # The ACC-01 Blue outlet shares this lane (GAP_CORR_Y) so both clip to the mouth spine.
 MOUTH_WASTE_Z = 235    # DV-01 port Z = the DV-01 waste crossing (pinhole kit DV01_CZ reads this)
 MOUTH_BLUE_Z  = 200    # ACC-01 Blue outlet crossing — 35mm under the waste crossing, same Yd lane
-WASTE_PANEL_Z = 90     # DV-02 waste leg's rear-panel crossing Z (hops over the frame's rear ring-rail) — the
-                       # pipe (pinhole kit) AND its rear-panel clearance hole read this one value.
+WASTE_PANEL_Z = RIBBON_Z   # DV-02 waste leg runs STRAIGHT at the flush ribbon Z from the walkway crossing through
+                           # the rear panel (over the frame's rear ring-rail) — the pipe (pinhole kit) AND its
+                           # rear-panel clearance hole read this one value.
+MOUTH_RECYCLE_Z = 160  # P-02→ACC-02 crossing of the corridor mouth: over the DV-02 waste run, through the mouth spine
                                           # shared IBC-4 waste merge — now SURFACE-MOUNTED on the drain-riser
                                           # spine (Yd1195 ≈ spine −Yd face 1206 − pipe radius), so the DV-01
                                           # riser + DV-02 drop both clamp to the spine and only the tote-entry
@@ -468,13 +470,13 @@ GAPX  = ov.PROC_TRAY_X_R + 12             # 4641 — in the gap between the tray
 TRAY_STRIP_Y = 60                         # outside the tray near rim (Yd80): the around-the-rim run lane
 GAP_CORR_Y = DV01_WASTE_YD                # corridor-side Blue approach Yd — the DV-01 waste lane, so the two mouth crossings
                                           #   (Blue Z200, waste Z235) clip to ONE spine board
-# Mouth spine: ONE 18mm ply board on edge along the corridor (+X) behind the two mouth crossings; far end
-# cleated to the rear panel's −X face, a floor tab at the near end stands on the floor-anchor sub-plate.  The
-# rest of its bottom is notched up to MOUTH_SPINE_Z[0] over the P-02→ACC-02 crossing (X4900, Z104); the DV-02
-# waste run passes under the board just +Yd of its plane (lane-2 Yd, RWK_RIBBON_NOTCH_YDS[2]).
+# Mouth spine: ONE 18mm ply board on edge along the corridor (+X), standing on the floor-anchor sub-plate behind
+# the two mouth crossings (clipped flush to its −Yd face); far end cleated to the rear panel's −X face.  The
+# P-02→ACC-02 crossing passes through a drilled hole in it; the DV-02 waste run passes just +Yd of its plane.
 MOUTH_SPINE_X   = (FRONT_X + S + 6, BACK_X)     # clear of the front frame's Yd rail → rear-panel face
-MOUTH_SPINE_Z   = (120, 280)                    # notched bottom clears the P-02→ACC-02 crossing (X4900, Z104); top above the waste clips
-MOUTH_TAB_W     = 60                            # floor-tab X width at the near end (down to the sub-plate)
+MOUTH_SPINE_Z   = (ov.FLOOR_PLATE_T, 280)       # on the sub-plate; top above the waste clips
+MOUTH_WASTE_CLIP_XS = (4800, 5040)              # DV-02 waste clips on the +Yd face, either side of the P-02→ACC-02 hole
+MOUTH_RECYCLE_X = 4900                          # P-02→ACC-02 crossing X (−X of the ACC-01/P-01 column) — drilled through the spine
 MOUTH_CLEAT     = (2 * EQT, 100)                # rear cleat X × Z (screwed to the board's +Yd face and the rear panel)
 MOUTH_CLIPS = ((4790, MOUTH_WASTE_Z, 1), (5060, MOUTH_WASTE_Z, 1), (4760, MOUTH_BLUE_Z, -1), (4960, MOUTH_BLUE_Z, -1))   # (X, Z, tab)
 BROWN_TAP = (4880, CTR_Y - PORT_REACH - PORT_ADAPTER_L, ov.IBC_PALLET_H + 140)   # (4880,1101,308) — the SINGLE shared
@@ -1203,14 +1205,15 @@ def board_cutouts(side):
 
 def mouth_spine():
     """The corridor-mouth spine board: the DV-01 waste (Z235) and ACC-01 Blue outlet (Z200) crossings clip to its
-    −Yd face; cleated to the rear panel at +X, its −X floor tab on the floor-anchor sub-plate."""
+    −Yd face; on the floor-anchor sub-plate, cleated to the rear panel at +X; P-02→ACC-02 passes through its hole."""
     (x0, x1), (z0, z1), y0 = MOUTH_SPINE_X, MOUTH_SPINE_Z, MOUTH_SPINE_YD0
-    zf = ov.FLOOR_PLATE_T
-    p = [draw.ruby_box("Mouth spine board (18mm ply)", x0, y0, zf, x1 - x0, EQT, z1 - zf, color=draw.C_PLY,
-                       cutouts=[(x0 + MOUTH_TAB_W, x1, zf, z0)], hole_axis="y"),
-         draw.ruby_box("Mouth spine rear cleat (18mm ply)", x1 - MOUTH_CLEAT[0], y0 + EQT, z0 + 30, MOUTH_CLEAT[0], EQT, MOUTH_CLEAT[1], color=draw.C_PLY)]
+    p = [draw.ruby_box("Mouth spine board (18mm ply)", x0, y0, z0, x1 - x0, EQT, z1 - z0, color=draw.C_PLY,
+                       holes=[(MOUTH_RECYCLE_X, MOUTH_RECYCLE_Z, RPH)], hole_axis="y"),
+         draw.ruby_box("Mouth spine rear cleat (18mm ply)", x1 - MOUTH_CLEAT[0], y0 + EQT, 150, MOUTH_CLEAT[0], EQT, MOUTH_CLEAT[1], color=draw.C_PLY)]
     for cx, cz, tb in MOUTH_CLIPS:
         p.append(clip_on_block("Mouth spine P-clip", cx, cz, y0, GAP_CORR_Y, False, tab=tb, flush_ok=SB_FLUSH_OK))
+    for cx in MOUTH_WASTE_CLIP_XS:   # the DV-02 waste run passes the board's +Yd face
+        p.append(clip_on_block("Mouth spine P-clip (DV-02 waste)", cx, WASTE_PANEL_Z, y0 + EQT, ov.RWK_RIBBON_NOTCH_YDS[2], False, flush_ok=SB_FLUSH_OK))
     return "\n".join(p)
 
 

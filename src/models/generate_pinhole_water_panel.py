@@ -547,6 +547,7 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
     (3976, _FILT_FCY, _FILT_CZ, "F3 (GAC)",    0, 560, 215),
     (SV01_X, 110, SV01_CZ, "SV-01\n(sample)", -430, 430, 250),   # relocated under DV-02, raised
     (DV01_CX, DV01_CY, DV01_CZ, "DV-01\n(3-way)",  -700, 0, 650),   # relocated to the corridor mouth (see kit())
+    ((cp.MOUTH_SPINE_X[0] + cp.MOUTH_SPINE_X[1]) / 2, cp.MOUTH_SPINE_YD0 + cp.EQT / 2, 60, "Mouth spine", -900, 0, -40),   # low on the board, under the two mouth crossings
     # ── Phase-2 skid row under the filters (P-04 · SV-02 · DV-02, relocated from the corridor) — leaders +Yd ──
     (ov.PWP_FILTER_X1, SROW_YD, SROW_Z0 + cp.PVB_H / 2, "P-04\n(tray drain)", 0, 470, -180),
     (ov.PWP_FILTER_X2, SROW_YD, SROW_Z0 + 162, "SV-02\n(sample)", 0, 470, -120),
@@ -861,11 +862,7 @@ def skid_plumbing(part="all"):
          (wlx, cp.RIBBON_YD_DOWN, OVZ),                   # +Yd past the cantilever
          (wlx, cp.RIBBON_YD_DOWN, RZ),                    # DOWN through the grate into the corridor
          (wlx, gapyd, RZ),                                # +Yd to the notch Yd (flush under the grate)
-         (cp.RIBBON_SLOT_X, gapyd, RZ),                   # +X through the outer-beam notch to the drop slot
-         (cp.RIBBON_SLOT_X, gapyd, 65),                   # DOWN the slot to the corridor-entry Z (Z65)
-         (cp.BACK_X - 44, gapyd, 65),                     # +X at the low floor Z PAST the P-02->ACC-02 recycle crossing (X4900, Z97) — stays ~32mm below it, no crossing
-         (cp.BACK_X - 44, gapyd, cp.WASTE_PANEL_Z),       # HOP UP just before the IBC frame's REAR bottom ring-rail (full-height, top Z65) — the corridor is open above here (between the tote columns), clear headroom
-         (riseX, gapyd, cp.WASTE_PANEL_Z),                # +X OVER the rear ring-rail (and THROUGH the rear-panel hole) to the merge-approach lane (the front rail is already low at Z49 and clears)
+         (riseX, gapyd, cp.WASTE_PANEL_Z),                # +X STRAIGHT at the flush Z, over the rear ring-rail and THROUGH the rear-panel hole, to the merge-approach lane (the front rail is already low at Z49 and clears)
          (riseX, cp.MERGE4[1], cp.WASTE_PANEL_Z),         # jog to the merge Yd, still above the ring-rail
          (riseX, cp.MERGE4[1], cp.MERGE4[2]),             # RISE to the merge Z (1230)
          cp.MERGE4], rp, color=draw.C_PIPE_WASTE))           # +X onto the tee's −x run port
@@ -877,15 +874,16 @@ def skid_plumbing(part="all"):
     L0  = cp.RIBBON_LANE_X[0]                                           # lane 0
     g0  = ov.RWK_RIBBON_NOTCH_YDS[0]                                    # lane-0 outer-beam notch Yd (1110)
     acc2_in = (ACC2_X + cp.ACC_R + 30, ov.PWP_FILTER_YD, ACC2_Z0 + 28)   # ACC-02 +X IN-port tip (3950.5,104,948)
-    exitX = 4900                                                        # −X of the ACC-01/P-01 column (bodies X≥4921) so the drop clears them
+    exitX = cp.MOUTH_RECYCLE_X                                          # −X of the ACC-01/P-01 column (bodies X≥4921) so the drop clears them
     cpt = (4616, g0 + 13, RZ)                                           # ribbon entry at flush Z (flush branch); Yd1123 — nudged +Yd toward the film-plane wall so the flush run + hump-rise clear the cantilever +Yd edge (Yd1097) by ~15mm; X pulled −X to clear the CJ end-plate (−X face X4646)
     npt = (L0, DROP_YD, RZ)                                                  # near-rim junction (Yd65, clear of the end beam)
     rpy = cp.SB_RISER_YD_FAR                                            # 1285 — P-02 discharge riser on the FAR support board (flush)
     midz = RZ                                                          # flush ribbon Z
     lead  = [p2o, (p2o[0], rpy, p2o[2]),                                # +Yd OUT of the +Yd OUT port onto the board riser plane
              (exitX, rpy, p2o[2]),                                      # −X OUT of the pump column (+Yd side, above P-01/ACC-01)
-             (exitX, rpy, midz),                                        # DROP to the flush ribbon Z
-             (exitX, cpt[1], midz),                                     # −Yd to the ribbon-entry Yd (1123)
+             (exitX, rpy, cp.MOUTH_RECYCLE_Z),                          # DROP to the mouth crossing Z (over the DV-02 waste run)
+             (exitX, cpt[1], cp.MOUTH_RECYCLE_Z),                       # −Yd through the mouth spine's hole to the ribbon-entry Yd (1123)
+             (exitX, cpt[1], midz),                                     # DROP to the flush ribbon Z
              cpt]                                                       # −X STRAIGHT back to the 90° ribbon-entry turn — no duck (the lowered blue trunk at z210 clears it)
     cross = cp.ribbon_run(0, cpt, npt)                                  # cpt → over the cantilever → npt
     cp.port_jumper(p, "P-02 discharge jumper", lead)

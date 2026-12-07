@@ -409,9 +409,9 @@ board face by **cushioned P-clips**.
   below BV-03. Its bottom corner at the pump column is notched around the ACC-01 Blue outlet drop.
 - **Mouth spine** — an 18mm ply board on edge along the corridor floor at the mouth. The DV-01 waste
   crossing and the ACC-01 Blue outlet crossing share one lane 35mm apart and clamp to its face.
-  It is one piece: cleated to the rear panel at one end, and standing on the floor-anchor sub-plate
-  on a tab cut at the other, its bottom notched over the P-02 → ACC-02 crossing. The DV-02 waste
-  run passes under the notch, just beside the board.
+  It is one plain piece standing on the floor-anchor sub-plate, cleated to the rear panel. The DV-02
+  waste run passes straight along its other face at the ribbon height, clipped to it, and out
+  through the rear panel; P-02 → ACC-02 crosses over it through a drilled hole in the spine.
 - **X1 fill riser** — where the X1 run leaves the drain-riser spine top and climbs over the rear
   frame, it clamps to the outside face of the rear panel on standoff blocks.
 - **Clip spacers** — where a pump lane leaves only 1–3mm between a clip tab and its board (the

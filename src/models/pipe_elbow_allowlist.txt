@@ -1,7 +1,7 @@
 # Pre-existing short elbow legs + ply penetrations (ratchet baseline — shrink this, never grow it)
 ACC-02 -> BV-05 (recycled spray) @vertex 8
 Battery + cable (2/0 AWG, MRBF → main disconnect) @vertex 1
-DV-02 waste -> IBC-4 @vertex 15
+DV-02 waste -> IBC-4 @vertex 11
 DV-02 waste -> IBC-4 @vertex 3
 E-stop parallel link (interior -> exterior E-stop) @vertex 2
 Feed Hose (lower) @diagonal leg 1
@@ -9,5 +9,5 @@ Feed Hose (upper) @diagonal leg 1
 IBC-3 (Brown) tap -> P-02 inlet @vertex 2
 IBC-3 (Brown) tap -> ribbon (under-grate, to P-02) @vertex 2
 P-01 -> ACC-01 (in) @vertex 2
-P-02 -> ACC-02 (recycle spray) @vertex 10
+P-02 -> ACC-02 (recycle spray) @vertex 11
 PV- feed (MC4 -> MPPT -) @vertex 3

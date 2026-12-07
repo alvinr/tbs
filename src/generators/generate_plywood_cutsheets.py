@@ -73,8 +73,7 @@ PUMPRUN_NEAR_H = round(cwp.SB_NEAR_Z[1] - cwp.SB_NEAR_Z[0])    # 420
 PUMPRUN_UP_H = round(cwp.SB_NEAR_UP_Z[1] - cwp.SB_NEAR_UP_Z[0])  # 690
 PUMPRUN_FAR_UP_H = round(cwp.SB_FAR_UP_Z[1] - cwp.SB_FAR_UP_Z[0])  # Blue valve-station board
 MOUTH_W = _r5dn(cwp.MOUTH_SPINE_X[1] - cwp.MOUTH_SPINE_X[0])     # mouth spine board length
-MOUTH_H = round(cwp.MOUTH_SPINE_Z[1] - FLOOR_PLATE_T)            # mouth spine height incl. its floor tab
-MOUTH_NOTCH = (MOUTH_W - cwp.MOUTH_TAB_W, round(cwp.MOUTH_SPINE_Z[0] - FLOOR_PLATE_T))   # bottom notch beside the tab
+MOUTH_H = round(cwp.MOUTH_SPINE_Z[1] - cwp.MOUTH_SPINE_Z[0])      # mouth spine height (floor-standing)
 
 
 def _board_cuts(side):
@@ -92,8 +91,7 @@ def _cuts_note(cuts):
 CUTOUTS = {"EP electrical backboard": [(max(a0, em.EP_PLY_X0) - em.EP_PLY_X0, min(a1, em.EP_PLY_X1) - em.EP_PLY_X0, b0 - em.EP_PLY_Z0,
                                        b1 - em.EP_PLY_Z0) for a0, a1, b0, b1 in em.ep_backing_notches()],
            "Pump-run side board (far)": _board_cuts("far"), "Pump-run side board (near-lo)": _board_cuts("near"),
-           "Pump-run side board (near-hi)": _board_cuts("near-upper"), "Pump-run side board (far-hi)": _board_cuts("far-upper"),
-           "Mouth spine board": [(cwp.MOUTH_TAB_W, MOUTH_W, 0, MOUTH_NOTCH[1])]}
+           "Pump-run side board (near-hi)": _board_cuts("near-upper"), "Pump-run side board (far-hi)": _board_cuts("far-upper")}
 
 # ── EP electrical backboard — DERIVED from the electrical model's ply extents (single source: the
 #    gear-column geometry + a 12mm ply margin each side, matching generate_electrical_model.py).
@@ -115,7 +113,7 @@ GROUPS = [
             ("Pump-run side board (far)", _BW, PUMPRUN_FAR_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (far)"])),
             ("Pump-run side board (near-lo)", _BW, PUMPRUN_NEAR_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (near-lo)"])),
             ("Pump-run side board (near-hi)", _BW, PUMPRUN_UP_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (near-hi)"])),
-            ("Mouth spine board", MOUTH_W, MOUTH_H, 1, f"corridor-mouth crossings (DV-01 waste + ACC-01 Blue outlet) P-clip board; one piece: {cwp.MOUTH_TAB_W}mm floor tab, bottom notched {MOUTH_NOTCH[0]}×{MOUTH_NOTCH[1]}; cleated to the rear panel"),
+            ("Mouth spine board", MOUTH_W, MOUTH_H, 1, f"corridor-mouth crossings (DV-01 waste + ACC-01 Blue outlet) P-clip board; stands on the floor sub-plate, cleated to the rear panel; 1 drilled Ø{2 * cwp.HOLE_R_PIPE:.0f} hole (P-02→ACC-02)"),
             ("Mouth spine rear cleat", cwp.MOUTH_CLEAT[0], cwp.MOUTH_CLEAT[1], 1, "mouth spine → rear panel cleat"),
             ("Pump-run side board (far-hi)", _BW, PUMPRUN_FAR_UP_H, 1, "Blue valve-station risers (BV-12/13/16/17 + X1 drop)" + _cuts_note(CUTOUTS["Pump-run side board (far-hi)"])),
         ]),

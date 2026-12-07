@@ -80,7 +80,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.1.34 — Switch **P-01** OFF.
 - [ ] 0.1.35 — Close **BV-06**.
 - [ ] 0.1.36 — Check the P-04 **suction pickup** is seated in the sump well.
-- [ ] 0.1.37 — Check the P-04 **suction hose** is connected over the tray rim.
+- [ ] 0.1.37 — Check the P-04 **foot valve** stands upright in the tray sump.
 
 ### 0.2 Chemistry — Part A (Ferric Ammonium Oxalate)
 **Lighting: white light.**
@@ -717,7 +717,7 @@ for disposal.
 | Task | Frequency | Procedure |
 |------|-----------|-----------|
 | Tray wipe-down | After each session | Remove LDPE liner, wipe tray with damp cloth, inspect sump for debris |
-| Sump pickup clean | Monthly | Lift pickup tube, rinse strainer screen, check foot valve seal |
+| Sump pickup clean | Monthly | Unscrew the foot valve, rinse its screen, check the poppet seal |
 | Spray nozzles | Monthly | Flush beam bore with clean water; remove and soak nozzles in vinegar to clear mineral deposits |
 | Wheel inspection | Quarterly | Check for flat spots, debris in tread, axle pin retention |
 | Hose inspection | Quarterly | Check for kinks, abrasion, fitting tightness |

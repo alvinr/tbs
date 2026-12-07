@@ -132,6 +132,7 @@ Spec'd 2026-11-20, priced as estimates in `parts.py` (generate the worklist to s
 - [x] Pipe clips sized per pipe and firmed (McMaster 3225T27 / 3225T34 / 3225T251), 2026-11-30.
 - [x] Clips drawn at the McMaster clamp drawings' size (3225T27 / 3225T34 / 3225T251), 2026-11-30.
 - [x] Tray-sump suction hose drawn at its 1.29in OD (HYDROMAXX spec), 2026-11-30.
+- [x] Tray-sump suction → ½in Sch40 on a Boshart 17FVSS-050 ½in 304SS foot valve (US Plastic 20155) + a braided flex jumper at P-04's suction; 1in hose coil + 1in clip pack retired, 2026-12-07.
 - [x] `ibc-flex-clamp`: the hose is 1.29in OD, over the Apollo #12's 1¼in max — pick a larger SS hose clamp (#16/#20) that closes over hose + barb. — Everbilt 6720595 3/4–1-3/4in, 2026-11-30.
 - [x] `check-valve-half` — CV-2 / CV-3: SMC Series 685 (US Plastic 22210, $11.07 ea; 2026-11-29; CV-1 → McMaster 4721K15 $81.62).
 - [x] SMC valves modeled at drawing size in water.skp; the clash check covers diverters and check valves (2026-11-29).

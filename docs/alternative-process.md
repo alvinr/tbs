@@ -328,7 +328,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] A0.1.34 — Switch **P-01** OFF.
 - [ ] A0.1.35 — Close **BV-06**.
 - [ ] A0.1.36 — Check the P-04 **suction pickup** is seated in the sump well.
-- [ ] A0.1.37 — Check the P-04 **suction hose** is connected over the tray rim.
+- [ ] A0.1.37 — Check the P-04 **foot valve** stands upright in the tray sump.
 
 #### Stock solution (only when a new batch is needed)
 - [ ] S.1 — Put on gloves, goggles, face shield and chemical-resistant clothing (§6.2). ◆

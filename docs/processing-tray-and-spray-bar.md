@@ -82,9 +82,9 @@ skid — no penetration of the tray or container floor.
 | Sump dimensions | 180mm (X) × 100mm (Yd) × 20mm deep |
 | Pickup location | near-rim gutter low point, **X=2,386 (center)** |
 | Forming | Pressed/stamped into tray panel during fabrication |
-| Pickup tube | 1" PVC dip tube, stainless foot valve with strainer screen |
-| Pickup height | Tube bottom 5mm above sump floor (leaves ~0.75 L residual) |
-| Suction line | 1" flexible reinforced hose — rises through the walkway grate, turns to the pinhole wall, up the wall clear of the cantilever brackets, then along the wall → P-04 on the filter skid |
+| Pickup | Boshart 17FVSS-050 ½" 304 stainless foot valve with strainer screen, standing upright in the well on a ½" male adapter ([datasheet](https://www.usplastic.com/catalog/item.aspx?itemid=144696)) |
+| Pickup height | Screen end 3mm above the sump floor |
+| Suction line | ½" PVC Sch-40 — rises through the walkway grate, turns to the pinhole wall, up the wall clear of the cantilever brackets, then along the wall → a braided ½" flex jumper → P-04 on the filter skid |
 | Pump | P-04 (Shurflo 2088, 12V DC, 3.5 GPM, 45 PSI, self-priming) |
 | Discharge | P-04 → SV-02 → 3W-DV-02 → filter train → IBC-3 (Brown buffer), or straight to IBC-4 (Waste) ([Water System Report §4.2](water-system-report.md)) |
 
@@ -111,7 +111,7 @@ folded around the sump pickup tube ([Operating Manual §0.5](operating-manual.md
 | Film plane rails at X=<!-- BEGIN fact:film_plane_left_x_mm -->260<!-- END fact:film_plane_left_x_mm --> and X=<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm --> | 20mm gap between tray edge and rail | Clear |
 | Spray-bar carriage (rides on the raised/sloped tray floor beneath the walkway grating) | ~30mm at the worst (far-left) carriage — Ø32 wheels + 1½in-square SS beam, (see [Walkway Routing Sections](walkway-routing-sections.md) §H-H) | Clear |
 | IBCs (X=4,693+, right end zone) | Tray ends — 64mm gap | Clear |
-| Tray-sump suction hose | Routes exterior to the tray basin (up the walkway grate + pinhole wall) | Clear |
+| Tray-sump suction pipe | Routes exterior to the tray basin (up the walkway grate + pinhole wall) | Clear |
 
 ### 2.6 Permanent Installation
 
@@ -585,9 +585,9 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Subsystem | Cost Range |
 |-----------|-----------|
-| Processing tray | <!-- BEGIN costing:tray-low -->$1,473<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$2,121<!-- END costing:tray-high --> |
+| Processing tray | <!-- BEGIN costing:tray-low -->$1,417<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$2,065<!-- END costing:tray-high --> |
 | Spray bar assembly | <!-- BEGIN costing:spray-low -->$599<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$617<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$2,072<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$2,738<!-- END costing:tray-spray-total-high -->** |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$2,016<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$2,682<!-- END costing:tray-spray-total-high -->** |
 
 ---
 

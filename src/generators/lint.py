@@ -864,7 +864,7 @@ _EMITTER_DUP_ALLOW = {
     "Floor": "context ghost — featureless per-model floor slab, no drift risk",
     "Floor (context)": "context ghost — featureless per-model floor slab, no drift risk",
     # (Fan B mount band + Tray sump strainer foot CONSOLIDATED 2026-10-01 → single shared builders
-    #  lt.fan_b_mount_panel / cp.sump_strainer_foot; both removed from the allowlist.)
+    #  lt.fan_b_mount_panel / cp.sump_foot_valve; both removed from the allowlist.)
     "Pinhole wall": "ACCEPTED — pw draws a standalone-panel wall SECTION, mini_tbs a SCALE-TOY miniature "
         "(BOX_W×BOX_H); different representations for different focused models, not a shared component "
         "(same class as the context floors).",

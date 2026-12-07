@@ -377,7 +377,7 @@ service the deciding factors are **buildability and cost**, not the toughness wh
 for a transported system. Both risks are mitigated operationally: the system is **drained for
 transport** (no freeze-crack, less vibration mass) and every pump is de-coupled from the rigid
 run on **both ports** — a **braided ½" flex jumper on the suction *and* discharge of all five
-pumps** (P-04's suction is the 1" tray-drain hose), barb-coupled and SS-clamped, so pump vibration
+pumps**, barb-coupled and SS-clamped, so pump vibration
 can't fatigue-crack a solvent-weld joint; rigid runs are clipped at
 close intervals. Runs stay off the sunniest wall face — PVC softens near 60 °C, though it
 retains > 200 PSI hot, far above service.

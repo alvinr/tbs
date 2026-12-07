@@ -22,7 +22,7 @@ import generate_walkway_model as wm   # walkway builders (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 import generate_corridor_water_panel as cp
 import generate_spraybar_model as sb        # owns spray_bar() (Phase 1)
-from tbs_constants import PRINTS_NO_RECYCLE, PRINTS_PER_RESUPPLY, RECYCLE_SUPPLY_GAIN_PCT, PWP_SV02_Z, HOSE_HYDROMAXX_OD
+from tbs_constants import PRINTS_NO_RECYCLE, PRINTS_PER_RESUPPLY, RECYCLE_SUPPLY_GAIN_PCT, PWP_SV02_Z
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)        # the new corridor plumbing panel (same connected system)
 
 # ── Sketchfab upload metadata (stamped onto the model on every --send) ────────
@@ -703,7 +703,7 @@ def panel_power(include_switch=True, part="all"):
         _p04br = [(pwr_edge_x, fy04, TZ), (pwr_edge_x, fy04, p4z),
                   (p04_body_x, fy04, p4z), (p04_body_x, p4ty, p4z)]
         p.append(draw.ruby_pipe_run("Cct C branch P-04 (filter skid)", _p04br, cr, color=PWR))
-        p.append(draw.ruby_clip_run("Cct C branch P-04", _p04br, avoid=draw.run_boxes(p04_suction_pts(), HOSE_HYDROMAXX_OD / 2)))
+        p.append(draw.ruby_clip_run("Cct C branch P-04", _p04br, avoid=draw.run_boxes(p04_suction_pts(), cp.RP)))
         # ── 12V DISTRIBUTION BLOCK on the REVERSE of the corridor panel + bus + back-taps to pumps ──
         _ys = [by] + [cp.DSW_LINE_YD[k] for k in ("P-05", "P-03")]       # every cable lane leaving the busbar's bottom face
         _y0, _y1 = min(_ys) - 25, max(_ys) + 12
@@ -753,17 +753,15 @@ def panel_power(include_switch=True, part="all"):
 # Facing the pinhole wall, right→left = P-04 (low X, beside F1) → SV-02 → DV-02 (high X).
 # The sump pickup feeds P-04 directly here.  SROW_YD/SROW_Z0 single-sourced above (near LABEL_POINTS).
 def p04_suction_pts():
-    """Tray sump → P-04 IN route (the 1in suction hose) — the run and the clip keep-outs both use THIS."""
-    sfz = ov.PROC_TRAY_FLOOR_Z_LOW - ov.PROC_TRAY_SUMP_Z + 3
-    rh, rp = HOSE_HYDROMAXX_OD / 2, cp.RP
-    HOSE_YD = SKID_CLIP_YD + rh - rp                     # its wall lane: one clip block off the ply at its own radius
+    """Tray sump → P-04 IN route (1/2in Sch40) — the run and the clip keep-outs both use THIS."""
+    fv_top = cp.sump_foot_valve()[1]
     p04_in = cp.pump_in(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)
     wall_run_z = ov.SUMP_SUCTION_WALL_RUN_Z              # along-wall run ABOVE the near-walkway cantilever wall-plates
-    return [(ov.PROC_TRAY_DRAIN_X, SROW_YD, sfz),       # strainer foot at the sump bottom
+    return [fv_top,                                      # out of the foot valve's male adapter in the sump
             (ov.PROC_TRAY_DRAIN_X, SROW_YD, wall_run_z),  # straight up out of the sump to the wall-run height
-            (ov.PROC_TRAY_DRAIN_X, HOSE_YD, wall_run_z),  # −Yd onto the wall lane
-            (p04_in[0] - 40, HOSE_YD, wall_run_z),
-            (p04_in[0] - 40, HOSE_YD, p04_in[2]),
+            (ov.PROC_TRAY_DRAIN_X, SKID_CLIP_YD, wall_run_z),  # −Yd onto the wall lane
+            (p04_in[0] - 40, SKID_CLIP_YD, wall_run_z),
+            (p04_in[0] - 40, SKID_CLIP_YD, p04_in[2]),
             (p04_in[0] - 40, SROW_YD, p04_in[2]),
             p04_in]
 
@@ -773,8 +771,8 @@ def skid_row():
     Bodies only for now — plumbing (sump→P-04→SV-02→DV-02→F1 / waste) follows in Increment 2."""
     p = []
     p += cp.pump_unit("Pump P-04 (Tray drain)", ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, axis="x", face=+1)
-    # #29 — P-04 DISCHARGE braided ½" flex jumper (+X toward SV-02); its SUCTION is the 1" tray-drain
-    #   hose (already a flexible connection), so only the discharge port needs a jumper here.
+    _p4i = cp.pump_in(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, axis="x", face=+1)
+    cp._flex_jumper(p, "P-04 suction jumper", _p4i, (_p4i[0] - 40, _p4i[1], _p4i[2]), draw.C_IBC_BROWN, start=2, maxlen=24)
     _p4o = cp.pump_out(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, axis="x", face=+1)
     cp._flex_jumper(p, "P-04 discharge jumper", _p4o, (_p4o[0] + 40, _p4o[1], _p4o[2]), draw.C_IBC_BROWN, start=2, maxlen=24)
     p.append(cp.sampling_valve("SV-02 sample valve", ov.PWP_FILTER_X2, SROW_YD, PWP_SV02_Z, run="x", outlet="-z", handle="+y"))   # IN-LINE: row line runs THROUGH the body (center Z1312 = P-04 OUT), spout straight down to the cup, lever toward the operator
@@ -812,9 +810,8 @@ def skid_plumbing(part="all"):
     lz = SROW_Z0 + 162                                   # 1312 — row line AT P-04's OUT-port height (straight run, no dog-leg)
     # ── Leg 1: tray sump pickup → P-04 IN  (DIRECT — deletes the long corridor ribbon) ──
     p04_in = cp.pump_in(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)   # (3220,130,1312)
-    rh = HOSE_HYDROMAXX_OD / 2                           # the 1in suction hose (OD 1.29in)
-    p.append(draw.ruby_pipe_run("Tray sump -> P-04 suction", p04_suction_pts(), rh, color=draw.C_IBC_BROWN, elbow_r=rh))                           # short lead into P-04's IN port
-    p.append(cp.sump_strainer_foot())                                  # shared single source (same part in the corridor sump)
+    p.append(cp.pvc_run("Tray sump -> P-04 suction", p04_suction_pts(), rp, color=draw.C_IBC_BROWN))
+    p.append(cp.sump_foot_valve()[0])
     # ── Leg 2: P-04 OUT → (SV-02 tap) → DV-02 IN, along the row at lz ──
     p04_out = cp.pump_out(ov.PWP_FILTER_X1, SROW_YD, SROW_Z0, "x", face=+1)   # (3380,130,1312)
     dv_in = (ov.PWP_FILTER_X3 - cp.DV_REACH, SROW_YD, lz)     # DV-02 −X bottom (inlet) port
@@ -899,7 +896,7 @@ def skid_plumbing(part="all"):
     # ── #29: skid-panel riser P-clips — hold the nudged vertical runs flush to the ply (face Yd18) ──
     skid_face = SKID_FACE_YD
     for rx, cz_lo, cz_hi, r, ryd in ((edge_x, 1520, 1820, rp, ov.PWP_FILTER_YD), (edge_x, 2120, 2120, rp, ov.PWP_FILTER_YD),   # DV-02 feed → F1 riser (X2830, filter lane) — 300mm pitch
-                                     (p04_in[0] - 40, 600, 1080, HOSE_HYDROMAXX_OD / 2, SKID_CLIP_YD + HOSE_HYDROMAXX_OD / 2 - rp),   # tray sump → P-04 hose riser (X3180)
+                                     (p04_in[0] - 40, 600, 1080, rp, SKID_CLIP_YD),   # tray sump → P-04 riser (X3180)
                                      (ov.PWP_SV01_X - SV01_DROP_DX, 1780, 2160, rp, SKID_CLIP_YD)):  # F3 → SV-01 wall drop
         for cz in sorted({cz_lo, cz_hi}):
             p.append(cp.clip_on_block("Skid riser P-clip", rx, cz, skid_face, ryd, True, rp=r))
@@ -923,8 +920,8 @@ def skid_plumbing(part="all"):
     # clips sit in the clear gaps BETWEEN the near-walkway cantilevers (Near 5 X2576-2696,
     # Near 6 X3033-3153) so no support bracket lands on a cantilever arm/plate.
     for rx in (2520, 2830, 2980):                         # along-wall horizontal run (at wall_run_z)
-        p.append(wall_clip(rx, ov.SUMP_SUCTION_WALL_RUN_Z, SKID_CLIP_YD + HOSE_HYDROMAXX_OD / 2 - rp, False, HOSE_HYDROMAXX_OD / 2))
-    p.append(cp.clip_on_block("Skid riser P-clip", p04_in[0] - 40, 340, skid_face, SKID_CLIP_YD + HOSE_HYDROMAXX_OD / 2 - rp, True, rp=HOSE_HYDROMAXX_OD / 2))   # P-04 climb, low (joins the 600/1080 clips)
+        p.append(wall_clip(rx, ov.SUMP_SUCTION_WALL_RUN_Z, SKID_CLIP_YD, False, rp))
+    p.append(cp.clip_on_block("Skid riser P-clip", p04_in[0] - 40, 340, skid_face, SKID_CLIP_YD, True, rp=rp))   # P-04 climb, low (joins the 600/1080 clips)
     # Corridor-drop riser clips (SV-01→DV-01, DV-02 waste, P-02→ACC-02) — on the extended skid ply.
     for rx, ryd, r in ((4400, DROP_YD, rp), (4434, DROP_YD, rp), (4503, DROP_YD, rp)):   # SV-01→DV-01, DV-02 waste, P-02→ACC-02 — the 3 corridor-drop risers
         for cz in (300, 550, 800):                    # ~300mm down the drop, all below the panel bottom (Z920)

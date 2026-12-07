@@ -1035,9 +1035,10 @@ LC_3225T27 = {"ID": 22.2, "H": 28.9, "L": 43.1, "W": 12.7, "T": 0.8, "HOLE": 6.8
 WASHER_90295A218 = {"ID": 7.14, "OD": 9.53, "T_MIN": 1.30, "T_MAX": 2.03}
 LC_3225T251 = {"ID": 28.6, "H": 36.2, "L": 53.0, "W": 15.9, "T": 1.3, "HOLE": 10.3, "HOLE_C": 28.6}
 LC_3225T34 = {"ID": 31.75, "H": 38.9, "L": 54.4, "W": 12.7, "T": 1.0, "HOLE": 6.7, "HOLE_C": 28.6}
-# HYDROMAXX 6213100025 1in clear reinforced PVC suction hose (Home Depot spec): ID 1in, OD 1.29in. Tray sump -> P-04 and
-# the IBC flex jumpers.
-HOSE_HYDROMAXX_OD = 32.8
+# Boshart 17FVSS-050 1/2in FPT 304SS foot valve, Viton O-ring (eng-specs/boshart-foot-valve.pdf): body/hex OD B 32.0, overall
+# G 85.59, screen length E 50.8, Cv 5.0, cracking <= 0.5 psi. The tray-sump pickup on P-04's 1/2in Sch40 suction. Screen OD is
+# scaled from the datasheet section (not tabulated).
+FV_17FVSS050 = {"OD": 32.0, "L": 85.59, "SCREEN_L": 50.8, "SCREEN_D": 27.0}
 # McMaster 4880K61 — 1/2in Sch40 PVC straight adapter, cement socket female x NPT male (eng-specs/4880K61...pdf). 3W-DV-01
 # ports. Labeled: 1.573in long, socket OD 1.08in, socket depth 0.77in, hex 1.111in. Scaled: socket body 0.655in, hex 0.26in.
 MA_4880K61 = {"L": 40.0, "SOCK_L": 16.6, "D_SOCK": 27.4, "HEX_T": 6.6, "D_HEX": 28.2, "D_THR": 21.3, "SOCK_DEPTH": 19.6,

@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -1355,13 +1355,19 @@ def equipment(sump_on_skid=False, boards=("far", "near", "near-upper", "far-uppe
     return "\n".join(p)
 
 
-def sump_strainer_foot():
-    """Ø14×36 strainer foot welded at the processing-tray sump pickup. SHARED single source — the
-    corridor sump run (plumbing(), when not on-skid) AND the pw/water.skp tray plumbing both emit THIS,
-    so the strainer can't drift between the two models."""
-    z = ov.PROC_TRAY_FLOOR_Z_LOW - ov.PROC_TRAY_SUMP_Z + 3
-    return draw.ruby_cylinder("Tray sump strainer foot", ov.PROC_TRAY_DRAIN_X, ov.PWP_FILTER_YD, z,
-                            14, 36, color="#222228", axis="z")
+SUMP_FV_Z0 = ov.PROC_TRAY_FLOOR_Z_LOW - ov.PROC_TRAY_SUMP_Z + 3   # foot valve screen end, just off the sump-well bottom
+
+
+def sump_foot_valve():
+    """The tray-sump pickup: Boshart 17FVSS-050 1/2in foot valve standing in the sump well, a 4880K61 male adapter in its
+    FPT top. SHARED single source for the corridor sump run and the pw/water.skp tray plumbing.
+    Returns (ruby, pipe end) — the suction pipe starts at the adapter's socket bottom."""
+    fv, x, y, z0 = FV_17FVSS050, ov.PROC_TRAY_DRAIN_X, ov.PWP_FILTER_YD, SUMP_FV_Z0
+    body = fv["L"] - fv["SCREEN_L"]
+    rb = [draw.ruby_cylinder("Tray sump foot valve screen (304SS)", x, y, z0, fv["SCREEN_D"] / 2, fv["SCREEN_L"], color=C_PIPE_FITTING, axis="z"),
+          draw.ruby_cylinder("Tray sump foot valve body (Boshart 17FVSS-050)", x, y, z0 + fv["SCREEN_L"], fv["OD"] / 2, body, color=C_PIPE_FITTING, axis="z")]
+    ma, _, pe = male_adapter("Tray sump foot valve male adapter", (x, y, z0 + fv["L"]), (0, 0, 1))
+    return "\n".join(rb + [ma]), pe
 
 
 def dosing_plug():
@@ -1416,8 +1422,6 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
     # pump bodies) and up into P-04.  The surface run sits ABOVE the FP bottom rail (z190), so it stands
     # ~75mm proud of the deck and the operator steps over it.
     sumpX, sumpY = ov.PROC_TRAY_DRAIN_X, ov.PWP_FILTER_YD                    # 2399,104 — pickup UNDER THE RISER (= pw filter/P-02 wall lane, Yd104); clears the blue supply trunk at Yd69
-    sump_foot_z  = ov.PROC_TRAY_FLOOR_Z_LOW - ov.PROC_TRAY_SUMP_Z + 3        # 3 — pickup foot near the sump-well bottom (Z0),
-    #   so the suction actually evacuates the 20mm-deep well (was Z20 = the floor lip, above the well)
     z04   = _piz("P-04")
     srz   = SUCT_SURF_Z                  # 205 — surface run: above the deck (130) AND the FP bottom rail (190)
     xlane = SUCT_XLANE                   # 4643 — tray–IBC gap lane, clear of the corridor-frame front upright
@@ -1434,7 +1438,7 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
     # the tray-edge slot, and into the P-04 rise/port approach.  (The old routing put the pickup at the CORNER
     # ribbon lane — stale from the pre-relocation dual-axis sump.)
     slx = RIBBON_LANE_X[2]                              # lane-2 X (the IBC-end ribbon lane the suction joins)
-    sump_foot = (sumpX, sumpY, sump_foot_z)             # pipe intake == strainer point at the CENTER pickup (X=PROC_TRAY_DRAIN_X); SINGLE SOURCE so the strainer stays welded to the pipe's foot
+    sump_foot = sump_foot_valve()[1]                    # out of the foot valve's male adapter in the center pickup well
     spipe("Tray sump -> P-04 suction",
          [sump_foot,                                   # pickup foot DOWN IN the center pickup well — STRAIGHT down, no jog
           (sumpX, sumpY, RIBBON_Z),                    # straight UP out of the center well to flush/under-grate height
@@ -1453,7 +1457,7 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
           (PXC, ybr, z04), pin("P-04")],                # +X straight into the −Yd-facing IN port
          draw.C_IBC_BROWN)
     if not sump_on_skid:
-        sump.append(sump_strainer_foot())              # shared single source (same part in pw/water.skp)
+        sump.append(sump_foot_valve()[0])              # shared single source (same part in pw/water.skp)
     # P-04 DISCHARGE → up the BACK of the panel (clear of the OUT-port stack), back to the front
     # ABOVE the pumps where it's clear → SV-02 (in-line) → DV-02 underside branch.
     # P-04 OUT leaves convention-style: a short +Yd stub straight OUT of the +Yd-facing OUT port to a

@@ -366,7 +366,7 @@ plates, 4× drop-in rail saddles + tapered dowels (for the removable left film r
 
 *Components: 304 SS sheet (16-ga, 1.5mm), 2 panels field-bolted at center flange,
 pressed sump well (150x100x20mm), 5x tapered HDPE shim strips (50mm wide, 0-10mm),
-1" SS foot valve w/ strainer, 1" reinforced suction hose, silicone gasket strip,
+½" SS foot valve w/ strainer on ½" Sch-40 suction pipe, silicone gasket strip,
 M6x16 SS fasteners. No penetration of tray or container floor.
 Permanently installed — no removal for transport mode conversion.*
 

@@ -67,7 +67,7 @@ _BW = cwp.BW_CUT                                                # 395  — pump-
 BACK_H = cwp.PH_CUT                                            # 1845 — rear backing board height (single source: cwp.PH_CUT)
 SHIRT_H = round(cwp.PANEL_TOP_Z - cwp.SHIRT_Z0)               # 1575 — shirt height (top at the Fan-A window)
 SPINE_W = _r5up(cwp.SPINE_X_END - cwp.BACK_X)                # 680  — overlay fin blank (rounds up, trimmed on the panel)
-SPINE_H = round(cwp.SPINE_Z1 - cwp.SPINE_Z0)                  # drain-riser UPPER spine height (cut under the X3 clip)
+SPINE_H = round(cwp.X1_TAB_Z1 - cwp.SPINE_Z0)                 # drain-riser UPPER spine blank height (to the top of its X1 riser tab)
 LOWSP_W = _r5dn(cwp.LOW_SPINE_X[1] - cwp.LOW_SPINE_X[0])        # drain-riser LOWER spine length
 LOWSP_H = round(cwp.LOW_SPINE_Z[1] - cwp.LOW_SPINE_Z[0])        # drain-riser LOWER spine height
 PUMPRUN_FAR_H = round(cwp.SB_FAR_Z[1] - cwp.SB_FAR_Z[0])       # 420
@@ -111,7 +111,7 @@ GROUPS = [
          sku="Home Depot 303564747", stock=STOCK_8x4, parts=[
         dict(key="corridor-panel-ply-18", stock=STOCK_8x4, pieces=[
             ("Corridor rear backing board", _YW, BACK_H, 1, f"IBC-corridor plumbing panel rear face; {len(cwp.REAR_HOLES)} drilled clearance holes (pipe Ø{2 * cwp.HOLE_R_PIPE:.0f} / cable Ø{2 * cwp.HOLE_R_CABLE:.0f}, positions on the panel-layout spine views)"),
-            ("Drain-riser upper spine", SPINE_W, SPINE_H, 1, "X-port P-clip spine (P-05→X3 / P-03→X4 on its far face, the X1 fill flush on its near face); top edge notched for the X1 check valve"),
+            ("Drain-riser upper spine", SPINE_W, SPINE_H, 1, "X-port P-clip spine (P-05→X3 / P-03→X4 on its far face, the X1 fill flush on its near face); stepped up at the rear-panel end into a tab for the X1 riser, top edge notched for the X1 check valve"),
             ("Drain-riser lower spine", LOWSP_W, LOWSP_H, 1, "IBC-4 draw riser + waste riser P-clip board (flush clips on its far face); cleated to the rear panel"),
             ("Drain-riser lower spine cleat", 2 * cwp.EQT, 100, len(cwp.LOW_SPINE_CLEAT_Z), "lower spine → rear panel cleats"),
             ("Pump-run side board (far)", _BW, PUMPRUN_FAR_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (far)"])),

@@ -412,8 +412,8 @@ board face by **cushioned P-clips**.
   It is one plain piece standing on the floor-anchor sub-plate, cleated to the rear panel. The DV-02
   waste run passes straight along its other face at the ribbon height, clipped to it, and out
   through the rear panel; P-02 → ACC-02 crosses over it through a drilled hole in the spine.
-- **X1 fill riser** — where the X1 run leaves the upper drain-riser spine and climbs over the rear
-  frame, it clamps to the outside face of the rear panel on standoff blocks.
+- **X1 fill riser** — where the X1 run climbs over the rear frame, it clamps flush to a tab the upper
+  drain-riser spine carries up beside it at the rear-panel end.
 - **Clip spacers** — where a pump lane leaves only 1–3mm between a clip tab and its board (the
   corridor side boards, the lower spine and the upper spine's far face), the tab sits on nylon washers on its screw
   ([McMaster 90295A218](https://www.mcmaster.com/90295A218/), 1/4in, 0.375in OD): one on the side

@@ -355,7 +355,7 @@ def spine_profile():
     vx0, vx1, vz = X1_CV_X - vl / 2 - clr, X1_CV_X + vl / 2 + clr, X1_TEE_Z - vr - clr
     return [(BACK_X, SPINE_Z0), (SPINE_X_END, SPINE_Z0), (SPINE_X_END, zt),
             (vx1, zt), (vx1, vz), (vx0, vz), (vx0, zt),
-            (BACK_X, zt)]
+            (X1_TAB_X1, zt), (X1_TAB_X1, X1_TAB_Z1), (BACK_X, X1_TAB_Z1)]
 
 def rear_panel():
     """The 18mm exterior-ply REAR panel (recessed into the back-wall opening, flush with the back
@@ -907,7 +907,9 @@ STN_YD = {"draw IBC-1": STN_DRAW_YD, "fill IBC-1": STN_DRAW_YD, "fill IBC-2": ST
           "draw IBC-2": STN_DRAW_YD}
 STN_TEE_Z, STN_VALVE_Z = 1340, 1450
 X1_RISE_X = BACK_X + S + 26          # X1 steps up off the spine top just behind the rear frame top rail (X≤BACK_X+S)
-X1_RISE_CLIP_ZS = (1950, 2150)      # on the rear panel (top Z2221), above the spine top where the X1 run turns up
+X1_RISE_CLIP_ZS = (1950, 2150)      # X1 riser clips, flush on the upper spine's riser tab
+X1_TAB_X1 = X1_RISE_X + 50          # upper spine's riser tab: rises beside the X1 riser (on the spine's near-face lane) ...
+X1_TAB_Z1 = 2215                    # ... to just under the rear frame's top Yd rail (Z2229)
 X1_OVER_Z = 2280 + RP + 10           # 2300.5 — crosses OVER that rail (top Z2280) to reach the station
 X1_OFS_Z = X1_OVER_Z - 2 * RP - 10   # 2269.5 — the X1 drop's 45° offset onto the station plane starts here
 VALVE_CLIP_OFF = round(BV_367G78["L"] / 2 + 26)   # 70 — riser clips straddling a 1in valve clear its body ends
@@ -1613,8 +1615,8 @@ def drains_ports(sump_on_skid=False, tote_side=None):
         sides["IBC-1"].append(p[-1])
     for cx in X1_SPINE_CLIP_XS:   # the X1 run clamps flush to the upper spine's near face (tab down, under the run)
         p.append(clip_on_block("X1 spine P-clip", cx, x1z, SPINE_FACE_NEAR, ty, False, tab=-1, flush_ok=True))
-    for cz in X1_RISE_CLIP_ZS:   # the X1 riser clamps back to the rear panel's +X face
-        p.append(clip_on_block("X1 riser rear-panel P-clip", ty, cz, BACK_X + EQT, X1_RISE_X, True, face_axis="x"))
+    for cz in X1_RISE_CLIP_ZS:   # the X1 riser clamps flush to the upper spine's riser tab
+        p.append(clip_on_block("X1 riser spine P-clip", X1_RISE_X, cz, SPINE_FACE_NEAR, ty, True, flush_ok=True))
     p.append(tee("X1 fill tee", x2r, fy, STN_TEE_Z, run="x", branch="z+"))
     fill2 = [(x2r, fy, STN_TEE_Z), (x2r, fy, X1_HI_Z)]
     fill2_tote = [(x2r, c2y, X1_HI_Z), (c2x, c2y, X1_HI_Z), (c2x, c2y, c2t + CAP_BUSH_H)]

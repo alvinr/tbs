@@ -987,7 +987,7 @@ PANX1  = cwp.BACK_X + cwp.EQT              # rear-panel rear face (18mm ply)
 SHIRTX0, SHIRTX1 = cwp.SHIRT_X, cwp.SHIRT_X + cwp.EQT   # 18mm pump-mount shirt (in FRONT of the panel)
 SHIRT_ZB, SHIRT_ZT = cwp.SHIRT_Z0, cwp.PANEL_TOP_Z      # shirt Z extent (bottom clears the raised P-05 elbow; top at the fan baffle)
 SPX1   = cwp.SPINE_X_END                   # drain-riser spine rear
-SPINE_ZB, SPINE_ZT = cwp.SPINE_Z0, cwp.SPINE_Z1    # spine Z extent
+SPINE_ZB, SPINE_ZT = cwp.SPINE_Z0, cwp.X1_TAB_Z1    # upper spine Z extent (top of its X1 riser tab)
 PAN_ZB, PAN_ZT = cwp.S, cwp.S + cwp.PH_CUT  # rear-panel BOARD Z extent (cut height PH_CUT=1845; the opening top is PANEL_TOP_Z 1900)
 WALLX  = C_LEN                    # 5893 — sealed end wall
 X1X    = cwp.STN_X["X1 drop"]   # X1 fill drop X at the Blue valve station (corridor front)
@@ -1110,7 +1110,7 @@ def spine_view(side):
     # VIEW B (mirror) draws the +Yd discharge runs.
     axb.add_patch(mpatches.Polygon(cwp.spine_profile(), closed=True, facecolor=C_PLYB, edgecolor=C_OUT,
                                    lw=1.2, zorder=8, alpha=0.55))   # same outline as the 3D: CV-1 notch in the top edge
-    leader(axb, SPX1 - 60, (SPINE_ZB + SPINE_ZT) / 2, 6050, 1640,
+    leader(axb, SPX1 - 60, (SPINE_ZB + cwp.SPINE_Z1) / 2, 6050, 1640,
            f"DRAIN-RISER UPPER SPINE\n18mm ply, teed perpendicular off the rear\n"
            f"panel (a T in plan) — X={PANX:.0f}–{SPX1:.0f}, Z={SPINE_ZB:.0f}–{SPINE_ZT:.0f};\n"
            "X3 / X4 P-clip to its far face, the X1 run to its near face",

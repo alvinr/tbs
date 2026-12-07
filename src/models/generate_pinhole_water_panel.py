@@ -546,6 +546,16 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
     (SV01_X, 110, SV01_CZ, "SV-01\n(sample)", -430, 430, 250),   # relocated under DV-02, raised
     (DV01_CX, DV01_CY, DV01_CZ, "DV-01\n(3-way)",  -700, 0, 650),   # relocated to the corridor mouth (see kit())
     ((cp.MOUTH_SPINE_X[0] + cp.MOUTH_SPINE_X[1]) / 2, cp.MOUTH_SPINE_YD0 + cp.EQT / 2, 60, "Mouth spine", -900, 0, -40),   # low on the board, under the two mouth crossings
+    # ── plywood boards (tip on the board's open face) ──
+    ((ov.PWP_PANEL_X0 + ov.PWP_PANEL_X1) / 2, SKID_FACE_YD, ov.PWP_PANEL_Z0 + 120, "Wall backing\n(filter skid)", 0, 500, -150),   # low strip, under the skid row
+    (cp.BACK_X, cp.YD_NEAR + cp.S + cp.YW_CUT / 2, cp.PANEL_TOP_Z + 150, "Rear panel", -700, 0, 350),   # above the pump shirt, the panel's only open face
+    (cp.SHIRT_X, cp.YD_NEAR + cp.S + 20, (cp.SHIRT_Z0 + cp.PANEL_TOP_Z) / 2, "Pump-mount shirt", -900, 0, 0),   # near edge, beside the pump column
+    ((cp.BACK_X + cp.SPINE_X_END) / 2, cp.SPINE_FACE_NEAR, (cp.SPINE_Z0 + cp.SPINE_Z1) / 2, "Drain-riser\nupper spine", 300, 0, 450),
+    ((cp.LOW_SPINE_X[0] + cp.LOW_SPINE_X[1]) / 2, cp.LOW_SPINE_YD0, sum(cp.LOW_SPINE_Z) / 2, "Drain-riser\nlower spine", 300, 0, 400),
+    (cp.SB_X0 + cp.BW_CUT / 2, cp.YD_NEAR + cp.EQT, sum(cp.SB_NEAR_Z) / 2, "Pump-run board\n(near)", -700, 0, -250),
+    (cp.SB_X0 + cp.BW_CUT / 2, cp.YD_NEAR + cp.EQT, sum(cp.SB_NEAR_UP_Z) / 2, "Pump-run board\n(near-upper)", -700, 0, 250),
+    (cp.SB_X0 + cp.BW_CUT / 2, cp.YD_FAR - cp.EQT, sum(cp.SB_FAR_Z) / 2, "Pump-run board\n(far)", -800, 0, -200),
+    (cp.SB_X0 + cp.BW_CUT / 2, cp.YD_FAR - cp.EQT, sum(cp.SB_FAR_UP_Z) / 2, "Pump-run board\n(far-upper)", -800, 0, 300),
     # ── Phase-2 skid row under the filters (P-04 · SV-02 · DV-02, relocated from the corridor) — leaders +Yd ──
     (ov.PWP_FILTER_X1, SROW_YD, SROW_Z0 + cp.PVB_H / 2, "P-04\n(tray drain)", 0, 470, -180),
     (ov.PWP_FILTER_X2, SROW_YD, SROW_Z0 + 162, "SV-02\n(sample)", 0, 470, -120),

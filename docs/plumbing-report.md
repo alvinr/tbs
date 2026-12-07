@@ -138,9 +138,9 @@ master switch is on the EP, clear of the wet zone.
 ![TBS-001 — Corridor Plumbing Panel Layout](assets/panel-layout.png)
 
 **Spine side-sections (corridor side section) — two sheets, opposite
-faces of the drain-riser spine** (18mm ply teed off the panel). Pumps mount on
+faces of the drain-riser spine** (two 18mm ply pieces behind the panel). Pumps mount on
 the front face; the drain runs hang on the spine in the corridor gap clear of
-both tote columns, each P-clipped on an 18mm ply-offcut block. Circuit C1 feeds
+both tote columns. Circuit C1 feeds
 the four corridor pumps; P-04 lives on the Pinhole Wall filter skid on its own
 fuse, C2. The two views share all structure + fittings as landmarks; each face's
 own pipe runs appear on its own sheet, projected from the 3D model.
@@ -148,14 +148,14 @@ own pipe runs appear on its own sheet, projected from the 3D model.
 **Spine View A — intake face:** the four pump suctions through BV-01/03/02/07
 (P-01 off the Blue draw tee fed by the IBC-1/IBC-2 cap draws through BV-12/BV-13;
 P-02 and P-05 off the IBC-3 cap draw through BV-14; P-03 off the IBC-4 cap draw
-through BV-15, up the spine), the
-DV-01 and DV-02 waste legs through CV-2 / CV-3 into the low IBC-4 merge tee at the foot of the spine, with one waste riser from there to IBC-4, the X1 fill rising
-off the spine top to IBC-2's top cap, and the Blue supply trunk. The X1 run rests on the spine's top edge
+through BV-15, up the lower spine), the
+DV-01 and DV-02 waste legs through CV-2 / CV-3 into the low IBC-4 merge tee under the lower spine, with one waste riser from there to IBC-4, the X1 fill rising
+off the upper spine's top to IBC-2's top cap, and the Blue supply trunk. The X1 run rests on the upper spine's top edge
 and still needs hold-down clips (part to be chosen).
 ![TBS-001 — Corridor Plumbing Panel Spine View A (−Yd intake face)](assets/panel-spine-view-a.png)
 
 **Spine View B — discharge face (a mirror of A):** the X3 brown (P-05) and X4
-black (P-03) pump discharges running along the spine to the sealed end-wall
+black (P-03) pump discharges running along the upper spine to the sealed end-wall
 ports, P-01 → ACC-01, P-02 → ACC-02 (down the far board to the under-walkway
 ribbon), the DV-01 recycle → IBC-3, and the IBC-2 fill.
 ![TBS-001 — Corridor Plumbing Panel Spine View B (+Yd discharge face)](assets/panel-spine-view-b.png)
@@ -213,8 +213,8 @@ opened to drain the residue and sediment below the dip tube's foot.
 
 **IBC-4 draw.** A dip tube in IBC-4's outer cap port reaches to just above the bottle floor. Its line leaves the cap
 toward the walkway at X5192 — clear of the cap rim, the rear frame upright and the waste inflow, so the two cap lines
-never cross — drops to Z1107.5 and runs over the bottle top (flex jumper on that run) into the corridor, through the
-spine, and rises up the spine's walkway-side face to the pump-gap wrap. It runs back toward the walkway at Z1690
+never cross — drops to Z1107.5 and runs over the bottle top (flex jumper on that run) into the corridor and rises up the lower spine's far face to the
+pump-gap wrap. It runs back toward the walkway at Z1690
 through **BV-15** (X4900, at the corridor mouth beside BV-07), then up through BV-07 to P-03. P-03 pumps it out through X4. The dip tube leaves about 36 L in the tote at each pump-out.
 
 **Tote top caps.** Every tote's inflow enters through its 6" top cap, a two-port cap with two 2" NPT
@@ -412,15 +412,18 @@ board face by **cushioned P-clips**.
   It is one plain piece standing on the floor-anchor sub-plate, cleated to the rear panel. The DV-02
   waste run passes straight along its other face at the ribbon height, clipped to it, and out
   through the rear panel; P-02 → ACC-02 crosses over it through a drilled hole in the spine.
-- **X1 fill riser** — where the X1 run leaves the drain-riser spine top and climbs over the rear
+- **X1 fill riser** — where the X1 run leaves the upper drain-riser spine top and climbs over the rear
   frame, it clamps to the outside face of the rear panel on standoff blocks.
 - **Clip spacers** — where a pump lane leaves only 1–3mm between a clip tab and its board (the
-  corridor side boards and the spine's far face), the tab sits on nylon washers on its screw
+  corridor side boards, the lower spine and the upper spine's far face), the tab sits on nylon washers on its screw
   ([McMaster 90295A218](https://www.mcmaster.com/90295A218/), 1/4in, 0.375in OD): one on the side
-  boards, two on the spine. Every other clip stands on a ply-offcut block.
-- **Drain-riser spine** — the IBC-4 draw riser and the single waste riser clamp to the spine's near face (the waste riser
-  on deeper blocks: it stands on the DV-01 lane so DV-01 runs straight into the merge tee); the
-  P-05→X3 and P-03→X4 lines running along the spine's far face toward the end wall clamp to it too.
+  boards and the lower spine, two on the upper spine. Every other clip stands on a ply-offcut block.
+- **Drain-riser spine** — two pieces, each with one working face, so neither needs a hand behind it once
+  the totes are in. The **lower spine** stands on the near side of the IBC-4 draw riser and the single waste
+  riser (one lane, the DV-01 lane, so DV-01 runs straight into the merge tee below it), cleated to the rear
+  panel; both risers and the waste line's run toward IBC-4 clamp flush to its far face. The **upper spine**,
+  cut just under the X3 line, carries the P-05→X3 and P-03→X4 lines on its far face toward the end wall and
+  the X1 run on its top edge.
 - **Filter skid** — the vertical skid runs (DV-02→F1, tray-sump→P-04, F3→SV-01) are pulled onto
   the backing panel and clamped, with the ACC-02 / SV-01 / DV-02-row horizontals held to the panel.
 

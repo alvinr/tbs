@@ -93,10 +93,11 @@ def corridor_panel_mass() -> dict:
     prof = cwp.spine_profile()
     spine_a = abs(sum(prof[i][0] * prof[i - 1][1] - prof[i - 1][0] * prof[i][1]
                       for i in range(len(prof)))) / 2
-    spine_a -= sum(math.pi * r * r for _, _, r in cwp.SPINE_HOLES)
     ply = {
         "rear backing board": board(cwp.YW_CUT, cwp.PH_CUT),
-        "drain-riser spine": spine_a * 1e-6 * t * rho,
+        "drain-riser spines": spine_a * 1e-6 * t * rho
+                              + board(cwp.LOW_SPINE_X[1] - cwp.LOW_SPINE_X[0], cwp.LOW_SPINE_Z[1] - cwp.LOW_SPINE_Z[0])
+                              + len(cwp.LOW_SPINE_CLEAT_Z) * board(2 * cwp.EQT, 100),
         "pump-mount shirt": board(cwp.YW_CUT, cwp.PANEL_TOP_Z - cwp.SHIRT_Z0),
         "shirt standoff cleats": board(cwp.SHIRT_CLEAT_W, cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H),
         "pump-run side boards": sum(board(cwp.BW_CUT, z1 - z0) for z0, z1 in

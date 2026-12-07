@@ -1,5 +1,5 @@
-routing-sources-sha: bc1ce858c726
-model=water  pipes=682 solids=813  interferences=0
+routing-sources-sha: d1ef1ea21cd4
+model=water  pipes=672 solids=813  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0

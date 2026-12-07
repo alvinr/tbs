@@ -614,7 +614,7 @@ _SANCTIONED_PIPE = [
     ("cct c p-05 switch line", "rear panel"),
     ("cct c p-03 switch line", "rear panel"),
     ("cct c bus + p-01",       "rear panel"),
-    ("blue equalization",      "drain-riser backing spine"),
+    ("blue equalization",      "drain-riser upper spine"),
     ("tray sump -> p-04",      "processing tray floor"),   # BY-DESIGN sump drain through the 2mm pan
     ("p-02 -> acc-02",         "mouth spine board"),       # crosses through the board's drilled clearance hole (supported by it)
     ("",                       "p-clip"),                  # a P-clip's loop wraps the pipe it carries (an X-face clip reads as a slab across it)
@@ -1203,7 +1203,7 @@ _VALVE_RE = re.compile(r"^(BV-\d\d(?= \()|3W-[A-Z]{2}-\d\d(?= )|CV-\d(?= \()|SV-
 # hub ("run +", "run -", "branch") is that port's connection; a pipe glued into a reducing adapter's "socket" likewise.
 _PORT_RE = re.compile(r" (run [+-]|branch|socket)$")
 # A valve seated in a notch cut for it: the board is one prism, so its box still covers the notch.
-_VALVE_SEATED = {("X1 one-way valve", "Drain-riser backing spine (18mm ply)")}   # spine_profile() top notch
+_VALVE_SEATED = {("X1 one-way valve", "Drain-riser upper spine (18mm ply)")}   # spine_profile() top notch
 # Not obstacles for a valve: annotation/context, the totes (their AABB is the whole cage), and the room shell.
 _VALVE_SKIP = ("label", "context", "scale", "person", "depth ref", "ghost", "ibc ", "tote", "cage", "pallet",
                "floor", "ceiling", "end wall", "pinhole wall", "tray", "print on", "cantilever types")

@@ -671,9 +671,10 @@ def panel_power(include_switch=True, part="all"):
     # The X4 waste pickup (P-03 suction) crosses the back of the panel at Z1700 on the spine lane (Yd1167-1188),
     # right through the BKX/by cable drop: the feed + bus jog +Yd around it, between that pipe and the spine face (Yd1206).
     x4z = cp.X4_WRAP_Z
-    jog_yd = cp.SPINE_RISER_YD - cp.RP - 8            # the bus passes the X4 leg on its −Yd side (the S-05 / S-03 lines hold the +Yd side)
-    def _jog(top, bot):                               # a vertical drop at (BKX, by) from top to bot, dog-legged around the X4 leg
-        return [(BKX, by, x4z + 40), (BKX, jog_yd, x4z + 40), (BKX, jog_yd, x4z - 40), (BKX, by, x4z - 40)] if bot < x4z < top else []
+    jog_yd = cp.IBC4_DRAW_YD - cp.RP - 8              # the bus passes the X4 leg on its −Yd side (the S-05 / S-03 lines hold the +Yd side)
+    def _jog(top, bot):                               # a vertical drop at (BKX, by) from top to bot, dog-legged around the X4 leg if it is in the way
+        hit = bot < x4z < top and abs(by - cp.IBC4_DRAW_YD) < cp.RP + 8
+        return [(BKX, by, x4z + 40), (BKX, jog_yd, x4z + 40), (BKX, jog_yd, x4z - 40), (BKX, by, x4z - 40)] if hit else []
     feed = [(fx, fy, fz), (fx, 60, fz), (_rx, 60, fz), (_rx, 60, TZ), (_rx, TY, TZ), (pwr_edge_x, TY, TZ),   # straight back off the switch LOAD terminal through its fascia hole to Yd60 (behind the C1/C2 line lane at Yd75), jog −X, rise behind the MPPT cross member (under the Yd85 AC line)
             (cx_clear, TY, TZ), (cx_clear, by, TZ), (cx_clear, by, urz),   # ceiling to the clear drop lane, +Yd to the block Yd, DROP to under the rail
             (cx_clear, by, zc + 45)]                       # straight down the chase onto the busbar top

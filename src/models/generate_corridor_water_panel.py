@@ -337,7 +337,10 @@ def tote_restraint():
 # Cut-defining Z/X bounds of the ply shirt + drain-riser spine — named so the Plywood Cut Sheets
 # generator derives the same piece sizes (single source; it can't drift from this model).
 SHIRT_Z0    = 325    # pump-shirt bottom Z (raised to clear the brown P-05 inlet elbow at z298-318)
-SPINE_Z0    = 280    # drain-riser spine bottom Z (clears the low waste pickup z247-268)
+SPINE_Z0    = EXT_DRAIN_3_H - 40   # UPPER drain-riser spine bottom Z: cut just under the X3 clip — it carries only the far-face
+                                   # X3 / X4 clips + the X1 run on its top edge (the risers moved to the lower spine on the near side)
+LOW_SPINE_Z = (280, 1600)          # LOWER drain-riser spine Z: bottom over the low waste merge tee (top Z267); top under the IBC-4
+                                   # draw riser's turn into the panel (X4_WRAP_Z)
 X1_TEE_Z = EXT_FILL_1_H                                     # X1 fill run Z — rides the spine top, centered in its thickness (X1_TEE_Y below); passes under Fan A
 SPINE_Z1    = X1_TEE_Z - ov.PUMP_PIPE_OD / 2       # drain-riser spine top: the X1 fill run + tee REST on its top edge; kept under Fan A's duct
 SPINE_X_END = 5780   # drain-riser spine far X — extended ~220mm toward the sealed end wall (X5893) so the two end-wall port runs (P-05→X3, P-03→X4) get a ply clip surface; still clears the wall
@@ -384,19 +387,13 @@ def rear_panel():
     # risers (X4 waste at x≈5200, blue recycle at x≈5440) so they P-clip to it; tied to the frame
     # top/bottom rings.  Placed at Yd1183 (between the two risers) — clear of the merge (Yd1116) and
     # the X1 cross (x>5470).
-    p.append(draw.ruby_prism("Drain-riser backing spine (18mm ply)", spine_profile(), SPINE_FACE_NEAR, EQT,
-                             color=draw.C_PLY, holes=SPINE_HOLES, axis="y"))   # −Yd face at 1206 = the grey
+    p.append(draw.ruby_prism("Drain-riser upper spine (18mm ply)", spine_profile(), SPINE_FACE_NEAR, EQT,
+                             color=draw.C_PLY, axis="y"))   # −Yd face at 1206 = the grey
     #   X4-waste riser's far edge, so it CLAMPS to the face; bottom at 280 (clears the low waste pickup
     #   z247-268).  Top at SPINE_Z1, under the X1 fill run, which passes under Fan A (the spine stays clear of the fan's duct).
     # (The X3 brown-pipe support shelf was removed — the P-05→X3 discharge now runs behind the panel on
     #  the Yd1245 lane, no longer crossing the rear corridor above the merge, so it needs no shelf.)
-    # Spine riser P-clips (#29) — same cushioned-strap method as the side-board clips: hold the three
-    # back-of-panel WASTE risers to the spine's −Yd face (Yd1206).
-    for rx, ryd, zb, zt in ((IBC4_DRAW_X, SPINE_RISER_YD, STACK_IN_Z, X4_WRAP_Z - 11),   # IBC-4 draw (P-03) riser
-                            (MERGE4[0], MERGE4[1], MERGE4[2], WASTE_ENTRY_Z)):         # the single waste riser (merge → IBC-4), on the DV-01 lane: deep blocks
-        for frac in (0.30, 0.70):
-            cz = max(300, min(int(zb + (zt - zb) * frac), int(SPINE_Z1 - 20)))
-            p.append(clip_on_block("Spine riser P-clip", rx, cz, SPINE_FACE_NEAR, ryd, True))
+    p.append(lower_spine())
     # FAR (+Yd) side of the spine — the grey/brown X-port lines run along it toward the end wall:
     # P-05→X3 (brown, Z1502) and P-03→X4 (waste, at the X4 port height), both on the COL_R lane. Clamps to the +Yd face.
     spine_far_face = SPINE_FACE_NEAR + EQT
@@ -445,7 +442,8 @@ IBC4_DRAW_X = 5192          # IBC-4 draw lane: between the rear frame upright (X
 BV15_X = 4900               # BV-15 on the IBC-4 draw's Z1700 run toward the mouth, +X of the drain-pump switch boxes (X4810–4860)
 WASTE_ENTRY_Z = STACK_IN_Z   # IBC-4 inflow corridor crossing (the spine hole follows it)
                                      #   top (z1148); the merge Z (1230) is in the IBC-2 pallet band above it
-DV01_WASTE_YD = SPINE_RISER_YD - 25   # DV-01 waste lane across the corridor — 25mm −Yd of the riser plane (the mouth spine's
+IBC4_DRAW_YD = SPINE_RISER_YD - 25    # IBC-4 draw riser + the single waste riser: one lane, clipped flush to the lower spine
+DV01_WASTE_YD = IBC4_DRAW_YD          # DV-01 waste lane across the corridor — 25mm −Yd of the riser plane (the mouth spine's
                                      # near face); the merge tee and the single waste riser sit ON it, so DV-01 needs no turn.
                                      # The ACC-01 Blue outlet shares this lane (GAP_CORR_Y) so both clip to the mouth spine.
 MOUTH_WASTE_Z = 235    # DV-01 port Z = the DV-01 waste crossing (pinhole kit DV01_CZ reads this)
@@ -996,6 +994,10 @@ PORT_TURN_YD_OUT = POY + PORT_ADAPTER_L + PORT_ELBOW + 1   # 1283 — OUT-side (
 SB_RISER_YD_FAR  = PORT_TURN_YD_OUT    # far risers, 5.5mm off the far board
 SB_RISER_YD_NEAR = PORT_TURN_YD_IN     # near risers, 5.5mm off the near board
 SB_FLUSH_OK = True                     # side-board clips: 5.5mm block (pump-column limit), not 18mm
+LOW_SPINE_YD0 = IBC4_DRAW_YD - (SB_RISER_YD_NEAR - YD_NEAR - EQT) - EQT   # LOWER drain-riser spine −Yd face: on the near side of
+#   the risers so its +Yd face sits flush under their clips (tabs on nylon washers, as the side boards)
+LOW_SPINE_X = (BACK_X + EQT, ov.IBC_COL_X + 880)   # from the rear panel's back face to just past the waste line's turn into IBC-4
+LOW_SPINE_CLEAT_Z = (350, 1450)                     # two cleats tie it to the rear panel's back face
 MOUTH_SPINE_YD0 = GAP_CORR_Y + (SB_RISER_YD_NEAR - YD_NEAR - EQT)   # board −Yd (clip) face — flush like the side boards (tabs on nylon washers), keeping DV-01's handle clear
 SPINE_FAR_FLUSH_OK = True              # spine +Yd face only: COL_R is fixed by the pump-port turn, so its clips get 6.5mm shims, not 18mm
 BV02_YD = PORT_TURN_YD_IN              # BV-02/BV-07 suction risers — also the 3D callout anchor
@@ -1137,7 +1139,7 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
 HOLE_R_PIPE, HOLE_R_CABLE = RP + 3, 7
 RPH, CBH = HOLE_R_PIPE, HOLE_R_CABLE
 SHIRT_HOLES = [(COL_R, 1502, RPH),    # P-05 -> X3 end-wall port
-               (SPINE_RISER_YD, X4_WRAP_Z, RPH),    # X4 Waste (P-03) pickup
+               (IBC4_DRAW_YD, X4_WRAP_Z, RPH),    # X4 Waste (P-03) pickup
                (CTR_Y, 1030, CBH),   # Cct-C branch -> P-02 (power cable)
                (DSW_LINE_YD["P-05"], DSW_PANEL_Z["P-05"], CBH),   # Cct-C line -> S-05
                (DSW_LINE_YD["P-03"], DSW_PANEL_Z["P-03"], CBH),   # Cct-C line -> S-03
@@ -1146,12 +1148,9 @@ REAR_HOLES = [(DV01_WASTE_YD, MOUTH_WASTE_Z, RPH),      # DV-01 -> IBC-4 merge
               (ov.RWK_RIBBON_NOTCH_YDS[2], WASTE_PANEL_Z, RPH),   # DV-02 waste -> IBC-4
               (COL_R, 1502, RPH),     # P-05 -> X3 end-wall port
               (COL_R, EXT_DRAIN_4_H, RPH),     # P-03 -> X4 end-wall port (drops in the chase first)
-              (SPINE_RISER_YD, X4_WRAP_Z, RPH)]     # X4 Waste (P-03) pickup
+              (IBC4_DRAW_YD, X4_WRAP_Z, RPH)]     # X4 Waste (P-03) pickup
 #   (the Cct-C cables run down the shirt/rear-panel chase from the busbar on the rear panel's front face, so they
 #   pass through the shirt only)
-SPINE_HOLES = [               (ov.IBC_COL_X + 830, WASTE_ENTRY_Z, RPH),  # IBC-4 (Waste) tote entry (xe4) off the merge tee
-               (IBC4_DRAW_X, STACK_IN_Z, RPH)]     # IBC-4 dip-tube draw → spine riser
-
 
 def valve_riser(tag, x, z):
     """Ply riser block (18mm offcuts) from the near board face out to a stand-off valve's lugged body (SMC 250,
@@ -1202,6 +1201,23 @@ def board_cutouts(side):
             if merged:
                 break
     return win
+
+
+def lower_spine():
+    """The LOWER drain-riser spine: an 18mm ply board on the near side of the IBC-4 draw riser + the single waste riser,
+    cleated to the rear panel's back face; both risers and the waste line's run toward IBC-4 clip flush to its +Yd face.
+    Only one face carries clips, so it is fitted and clipped from the corridor before IBC-4 goes in."""
+    (x0, x1), (z0, z1), y0 = LOW_SPINE_X, LOW_SPINE_Z, LOW_SPINE_YD0
+    face = y0 + EQT
+    p = [draw.ruby_box("Drain-riser lower spine (18mm ply)", x0, y0, z0, x1 - x0, EQT, z1 - z0, color=draw.C_PLY)]
+    for cz in LOW_SPINE_CLEAT_Z:
+        p.append(draw.ruby_box("Drain-riser lower spine cleat (18mm ply)", x0, y0 - EQT, cz, 2 * EQT, EQT, 100, color=draw.C_PLY))
+    for rx, zb, zt in ((IBC4_DRAW_X, STACK_IN_Z, z1), (MERGE4[0], z0, WASTE_ENTRY_Z)):
+        for frac in (0.25, 0.75):
+            p.append(clip_on_block("Spine riser P-clip", rx, int(zb + (zt - zb) * frac), face, IBC4_DRAW_YD, True, flush_ok=True))
+    p.append(clip_on_block("Spine riser P-clip", (MERGE4[0] + ov.IBC_COL_X + 830) / 2, WASTE_ENTRY_Z, face, IBC4_DRAW_YD,
+                           False, flush_ok=True))
+    return "\n".join(p)
 
 
 def mouth_spine():
@@ -1705,8 +1721,8 @@ def drains_ports(sump_on_skid=False, tote_side=None):
     turn6 = X4_WRAP_Z
     corr_x = SHIRT_X - 31.5        # −Yd-jog X — pulled IN close to the shirt face (5051.5), just −X of it, so the
     #   grey loop sits tight to the shirt instead of bulging toward the walkway (jog is in the P-05↔P-03 gap)
-    spine_yd = SPINE_RISER_YD       # grey-riser lane, one clip block off the spine −Yd face; also the
-                                   #   bottom-pickup approach Yd, so the riser rises STRAIGHT up the spine
+    spine_yd = IBC4_DRAW_YD         # draw-riser lane, flush on the lower spine's +Yd face; also the
+                                   #   bottom-pickup approach Yd, so the riser rises STRAIGHT up it
     (_, _, _), (d4x, d4y, _) = ib.cap_ports(WASTE_IBC_Y, 0)
     n4 = len(p)
     p.append(draw.ruby_cylinder("IBC-4 cap draw bushing (2in MNPT x 1/2in FNPT)", d4x, d4y, IBC_CAP_TOP_Z,

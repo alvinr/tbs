@@ -67,7 +67,9 @@ _BW = cwp.BW_CUT                                                # 395  — pump-
 BACK_H = cwp.PH_CUT                                            # 1845 — rear backing board height (single source: cwp.PH_CUT)
 SHIRT_H = round(cwp.PANEL_TOP_Z - cwp.SHIRT_Z0)               # 1575 — shirt height (top at the Fan-A window)
 SPINE_W = _r5up(cwp.SPINE_X_END - cwp.BACK_X)                # 680  — overlay fin blank (rounds up, trimmed on the panel)
-SPINE_H = round(cwp.SPINE_Z1 - cwp.SPINE_Z0)                  # 1915 — drain-riser spine height
+SPINE_H = round(cwp.SPINE_Z1 - cwp.SPINE_Z0)                  # drain-riser UPPER spine height (cut under the X3 clip)
+LOWSP_W = _r5dn(cwp.LOW_SPINE_X[1] - cwp.LOW_SPINE_X[0])        # drain-riser LOWER spine length
+LOWSP_H = round(cwp.LOW_SPINE_Z[1] - cwp.LOW_SPINE_Z[0])        # drain-riser LOWER spine height
 PUMPRUN_FAR_H = round(cwp.SB_FAR_Z[1] - cwp.SB_FAR_Z[0])       # 420
 PUMPRUN_NEAR_H = round(cwp.SB_NEAR_Z[1] - cwp.SB_NEAR_Z[0])    # 420
 PUMPRUN_UP_H = round(cwp.SB_NEAR_UP_Z[1] - cwp.SB_NEAR_UP_Z[0])  # 690
@@ -109,7 +111,9 @@ GROUPS = [
          sku="Home Depot 303564747", stock=STOCK_8x4, parts=[
         dict(key="corridor-panel-ply-18", stock=STOCK_8x4, pieces=[
             ("Corridor rear backing board", _YW, BACK_H, 1, f"IBC-corridor plumbing panel rear face; {len(cwp.REAR_HOLES)} drilled clearance holes (pipe Ø{2 * cwp.HOLE_R_PIPE:.0f} / cable Ø{2 * cwp.HOLE_R_CABLE:.0f}, positions on the panel-layout spine views)"),
-            ("Drain-riser spine", SPINE_W, SPINE_H, 1, f"waste-riser / X-port P-clip spine; {len(cwp.SPINE_HOLES)} drilled clearance holes for the pipes crossing it (oversize to the pipe OD, positions on the panel-layout spine views)"),
+            ("Drain-riser upper spine", SPINE_W, SPINE_H, 1, "X-port P-clip spine (P-05→X3 / P-03→X4 on its far face, the X1 fill on its top edge); top edge notched for the X1 check valve"),
+            ("Drain-riser lower spine", LOWSP_W, LOWSP_H, 1, "IBC-4 draw riser + waste riser P-clip board (flush clips on its far face); cleated to the rear panel"),
+            ("Drain-riser lower spine cleat", 2 * cwp.EQT, 100, len(cwp.LOW_SPINE_CLEAT_Z), "lower spine → rear panel cleats"),
             ("Pump-run side board (far)", _BW, PUMPRUN_FAR_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (far)"])),
             ("Pump-run side board (near-lo)", _BW, PUMPRUN_NEAR_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (near-lo)"])),
             ("Pump-run side board (near-hi)", _BW, PUMPRUN_UP_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (near-hi)"])),
@@ -156,7 +160,7 @@ GROUPS = [
 # dims that DERIVE from a tbs_constants value (shown with a ᴰ marker in the schedule)
 _DERIVED = {PINHOLE_W, PINHOLE_HALF, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NEAR_W, APR_FAR_W, APR_STRIP_H,
             SHELF_W, SHELF_DEPTH, EP_BACK_W, EP_BACK_H,
-            _YW, _BW, BACK_H, SHIRT_H, SPINE_W, SPINE_H,
+            _YW, _BW, BACK_H, SHIRT_H, SPINE_W, SPINE_H, LOWSP_W, LOWSP_H,
             cwp.SHIRT_CLEAT_W, cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H,
             PUMPRUN_FAR_H, PUMPRUN_NEAR_H, PUMPRUN_UP_H, PUMPRUN_FAR_UP_H, MOUTH_W, MOUTH_H, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W}
 

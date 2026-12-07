@@ -199,7 +199,7 @@ diverter = cp.diverter
 
 # 3W-DV-01 center — single source for the geometry (kit()) AND the label anchor, so the
 # callout can never drift off the diverter again when DV-01 is relocated.
-DV01_CX, DV01_CY, DV01_CZ = 4775, cp.CTR_Y + 60, 235   # nudged 25mm −X toward the walkway; still +X enough that the port turns run square (DCY drives the filtered-line ribbon notch — don't nudge in Yd without decoupling it)
+DV01_CX, DV01_CY, DV01_CZ = 4775, cp.CTR_Y + 60, cp.MOUTH_WASTE_Z   # nudged 25mm −X toward the walkway; still +X enough that the port turns run square (DCY drives the filtered-line ribbon notch — don't nudge in Yd without decoupling it)
 
 
 def kit(part="all", p02_on_corridor=False, ibc3_cap_split=False):
@@ -373,9 +373,8 @@ def kit(part="all", p02_on_corridor=False, ibc3_cap_split=False):
     waste_pipe = cp.pvc_run("DV-01 -> IBC-4 merge",
          [dv_ws_pe, (ma_ws_mouth[0] - cp.EL_H - 2, DCY, DCZ),   # −X out of the waste port's male adapter
           (ma_ws_mouth[0] - cp.EL_H - 2, cp.DV01_WASTE_YD, DCZ),  # −Yd to the waste lane
-          (mx, cp.DV01_WASTE_YD, DCZ),                                            # +X across the corridor at Yd1165 — SHIFTED +Yd (toward the
-          #   film plane, was 1147) to open a lane for the blue supply trunk; still clears the brown P-02 riser below and
-          #   the blue recycle elbow above (−Yd edge 1185)
+          (mx, cp.DV01_WASTE_YD, DCZ),                                            # +X across the corridor on the mouth-spine lane
+          #   (shared with the ACC-01 Blue outlet 35mm below); clipped to the mouth spine, then through the rear panel
           (mx, my, DCZ),                                              # +Yd jog onto the merge riser plane
           (mx, my, mz)], rp, color=draw.C_PIPE_WASTE)                    # rise into the merge tee's z− branch
     waste_pipe += "\n" + cp.check_valve("CV-2 (DV-01 reject, one-way into the IBC-4 merge)", mx, my, mz - cp.MERGE_CV_DZ, "z")
@@ -913,10 +912,10 @@ def skid_plumbing(part="all"):
          (b5rx, 69, 700)], rp, color=draw.C_IBC_BROWN))       # −X into the +X recycled port
     # ── #29: skid-panel riser P-clips — hold the nudged vertical runs flush to the ply (face Yd18) ──
     skid_face = SKID_FACE_YD
-    for rx, cz_lo, cz_hi, r in ((edge_x, 1520, 2120, rp),               # DV-02 feed → F1 riser (X2830)
+    for rx, cz_lo, cz_hi, r in ((edge_x, 1520, 1820, rp), (edge_x, 2120, 2120, rp),   # DV-02 feed → F1 riser (X2830) — 300mm pitch
                                 (p04_in[0] - 40, 600, 1080, HOSE_HYDROMAXX_OD / 2),   # tray sump → P-04 hose riser (X3180)
                                 (ov.PWP_SV01_X - SV01_DROP_DX, 1780, 2160, rp)):  # F3 → SV-01 wall drop
-        for cz in (cz_lo, cz_hi):
+        for cz in sorted({cz_lo, cz_hi}):
             p.append(cp.clip_on_block("Skid riser P-clip", rx, cz, skid_face, SKID_CLIP_YD + r - rp, True, rp=r))
     # horizontal-run clamps flagged in review — brown ± ACC-02 (on the panel-bottom lane), blue ±
     # SV-01, and the brown row line → DV-02.  Same clip, bridging each run back to the ply face.
@@ -926,6 +925,7 @@ def skid_plumbing(part="all"):
                         (4150, SKID_CLIP_YD, 948), (4380, SKID_CLIP_YD, 948),                     # P-02→ACC-02 recycle run (panel-bottom lane)
                         (4150, SKID_CLIP_YD, 1050), (4350, SKID_CLIP_YD, 1050),                   # DV-02 waste → IBC-4 run (higher lane, Z1050)
                         (3050, 104, 1450), (3350, 104, 1450), (3650, 104, 1450), (3900, 104, 1450),  # DV-02 feed → F1 recycle run (Z1450, filter lane — 1104mm, ~300mm)
+                        (3000, 104, ov.PWP_FILTER_TOP_Z - 39),   # DV-02 feed → F1: the top run +X into F1's IN port
                         (4370, SV01_Y, 1610),  # +X of SV-01 (forward valve lane, 1/2in past the reducer — standoff); its −X side is the wall-drop elbow off the valve, held by the riser clips
                         (3560, 104, 1312), (3820, 104, 1312)): # brown row line → DV-02 (kit-row lane — standoff)
         p.append(cp.clip_on_block("Skid pipe P-clip", rx, cz, skid_face, ryd, False, rp=rr[0] if rr else rp))   # horizontal run
@@ -942,6 +942,8 @@ def skid_plumbing(part="all"):
     for rx, ryd, r in ((4400, DROP_YD, rp), (4434, DROP_YD, rp), (4503, DROP_YD, rp)):   # SV-01→DV-01, DV-02 waste, P-02→ACC-02 — the 3 corridor-drop risers
         for cz in (300, 550, 800):                    # ~300mm down the drop, all below the panel bottom (Z920)
             p.append(wall_clip(rx, cz, ryd, True, r))
+    for cz in (1200, 1420):                           # SV-01→DV-01 riser above the Z948/Z1050 crossings behind it, up to the SV-01 turn
+        p.append(wall_clip(4400, cz, DROP_YD, True, rp))
     if part == "all":
         return "\n".join(p)
     # Partition legs by the construction-model phase they install in, matched on each pipe's own

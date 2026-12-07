@@ -1,5 +1,5 @@
-routing-sources-sha: 8c803efed7c1
-model=construction  pipes=1786 solids=1177  interferences=0
+routing-sources-sha: b718938f4500
+model=water  pipes=714 solids=813  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
@@ -9,27 +9,16 @@ pipes through an electrical part=0
 parts inside a walkway cantilever=0
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 23  (0 OPEN, 23 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 12  (0 OPEN, 12 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
   EDGE      Flange Self-Tapping Screw                axis Z  D4  edge 3.0mm < 5mm  in Spray Beam 38×38×1.6 304-SS   [OK] self-tapping flange screw into the thin 1.6mm RHS wall — a thread-former, not an edge-distance grip bolt
-  EDGE      FP combined beam TEK screw (near)        axis X  D6  edge 3.3mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
-  EDGE      FP combined beam TEK screw (far)         axis X  D6  edge 3.3mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
-  EDGE      Fan B (intake) fan screw M4              axis X  D4  edge 5.0mm < 6mm  in Fan B (intake) fan frame rig  [OK] the fan's own Ø4.3 holes sit 5mm from its frame edge (datasheet 172 vs 162mm pattern) — the manufacturer's hole, not a drilled joint
   EDGE      Foot→plate bolt M12                      axis X  D12  edge 6.0mm < 18mm  in Foot plate                    [OK] short vertical anchor bolt — AABB axis/edge artifact; nominal edge = 25mm ≥ 1.5·D both ways ((IBC_FOOT_PLATE−PCD)/2 in X, IBC_FOOT_TAB/2 in Yd)
   EDGE      M6×25 mount bolt 3                       axis Yd D6  edge 7.0mm < 9mm  in Disc-holder retaining ring    [OK] AABB artifact — the Ø150 mount bolts sit at r75, outside the Ø120 retaining ring (r60); the ring's square bounding box corners onto the bolt circle
   EDGE      M6×25 mount bolt 4                       axis Yd D6  edge 7.0mm < 9mm  in Disc-holder retaining ring    [OK] AABB artifact — the Ø150 mount bolts sit at r75, outside the Ø120 retaining ring (r60); the ring's square bounding box corners onto the bolt circle
   EDGE      M6×25 mount bolt 1                       axis Yd D6  edge 7.0mm < 9mm  in Disc-holder retaining ring    [OK] AABB artifact — the Ø150 mount bolts sit at r75, outside the Ø120 retaining ring (r60); the ring's square bounding box corners onto the bolt circle
   EDGE      M6×25 mount bolt 2                       axis Yd D6  edge 7.0mm < 9mm  in Disc-holder retaining ring    [OK] AABB artifact — the Ø150 mount bolts sit at r75, outside the Ø120 retaining ring (r60); the ring's square bounding box corners onto the bolt circle
-  EDGE      Door frame anchor M10                    axis X  D12  edge 15.0mm < 18mm  in EPDM Seal Left                [OK] worst edge measured to the EPDM seal (non-structural); the M10 anchors into the door frame with full edge
-  EDGE      Door frame anchor M10                    axis X  D12  edge 15.0mm < 18mm  in EPDM Seal Right               [OK] worst edge measured to the EPDM seal (non-structural); the M10 anchors into the door frame with full edge
   EDGE      IBC Wall Through-Bolt M12                axis Yd D14  edge 18.0mm < 21mm  in Wall Hanger Plate             [OK] drawn-D14 conservative; at nominal M12 the 18mm edge = 1.5·D exactly — OK
-  FLOATING  Fan B (intake) tee-nut M8 barrel         axis X   pierces no structural member @ (12,302,700)  [OK] captive tee-nut set in the Fan-B ply band, which is not in the structural solid set
-  FLOATING  Cage roof rivet                          axis Yd  pierces no structural member @ (-850,708,2220)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
-  FLOATING  Cage floor rivet                         axis Yd  pierces no structural member @ (-850,708,137)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
-  FLOATING  Near wall cage rivet                     axis Z   pierces no structural member @ (-865,697,200)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
-  FLOATING  Far wall cage rivet                      axis Z   pierces no structural member @ (-865,1671,200)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
+  FLOATING  Frame-corner bolt M6 J5 (angle frame → c axis Yd  pierces no structural member @ (4495,2239,185)  [OK] film-plane corner bracket is a precision-mechanism member excluded from the structural solid set → reads floating
+  FLOATING  Frame-corner bolt M6 J5 (angle frame → c axis Yd  pierces no structural member @ (4495,2239,2227)  [OK] film-plane corner bracket is a precision-mechanism member excluded from the structural solid set → reads floating
   PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 48mm past the grip @ (4663,-19,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design
-  PROJECT   Fan B (intake) flange bolt M8            axis X   shank 37mm past the grip @ (24,302,700)  [OK] Fan-B duct flange M8 threads into the captive tee-nut through the 40mm ply band (band not in the structural solid set)
-  PROJECT   Thumb screw BL near                      axis Z   shank 33mm past the grip @ (260,33,288)  [OK] muslin-clamp thumb screw — the projecting stem/knob is the hand-grip, by design
-  PROJECT   Thumb screw TL near                      axis Z   shank 33mm past the grip @ (260,33,2318)  [OK] muslin-clamp thumb screw — the projecting stem/knob is the hand-grip, by design
   PROJECT   Rail fixing bolt TR near                 axis Z   shank 33mm past the grip @ (4624,33,2318)  [OK] rail-fixing bolt — the projecting stem is thread length, by design
   PROJECT   Rail fixing bolt TR far                  axis Z   shank 33mm past the grip @ (4624,2269,2318)  [OK] rail-fixing bolt — the projecting stem is thread length, by design

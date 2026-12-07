@@ -28,7 +28,7 @@ from matplotlib.patches import Circle, Rectangle
 
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
-from tbs_constants import DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_WOOD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_H, PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR, SHELF_W, SHELF_DEPTH, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W, EP_COL_W, EP_H_HI, BA_H_LO
+from tbs_constants import DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_WOOD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_H, PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR, SHELF_W, SHELF_DEPTH, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W, EP_COL_W, EP_H_HI, BA_H_LO, FLOOR_PLATE_T
 import generate_corridor_water_panel as cwp                    # noqa: E402  (corridor ply piece dims — single source)
 import generate_electrical_model as em                          # noqa: E402  (EP backboard notches — single source)
 import generate_lighttrap_model as lt                          # noqa: E402  (apron/stub bounding blanks — single source; 3D is authoritative)
@@ -72,6 +72,9 @@ PUMPRUN_FAR_H = round(cwp.SB_FAR_Z[1] - cwp.SB_FAR_Z[0])       # 420
 PUMPRUN_NEAR_H = round(cwp.SB_NEAR_Z[1] - cwp.SB_NEAR_Z[0])    # 420
 PUMPRUN_UP_H = round(cwp.SB_NEAR_UP_Z[1] - cwp.SB_NEAR_UP_Z[0])  # 690
 PUMPRUN_FAR_UP_H = round(cwp.SB_FAR_UP_Z[1] - cwp.SB_FAR_UP_Z[0])  # Blue valve-station board
+MOUTH_W = _r5dn(cwp.MOUTH_SPINE_X[1] - cwp.MOUTH_SPINE_X[0])     # mouth spine board length
+MOUTH_H = round(cwp.MOUTH_SPINE_Z[1] - cwp.MOUTH_SPINE_Z[0])      # mouth spine board height
+MOUTH_LEG_H = round(cwp.MOUTH_LEG_TOP_Z - FLOOR_PLATE_T)          # mouth spine leg height
 
 
 def _board_cuts(side):
@@ -81,7 +84,7 @@ def _board_cuts(side):
 
 
 def _cuts_note(cuts):
-    return (f"; ONE sheet with {len(cuts)} routed valve cutout{'s' if len(cuts) != 1 else ''} ("
+    return (f"; ONE sheet with {len(cuts)} routed cutout{'s' if len(cuts) != 1 else ''} ("
             + ", ".join(f"{u1 - u0:.0f}×{v1 - v0:.0f}" for u0, u1, v0, v1 in cuts) + ")") if cuts else ""
 
 
@@ -111,6 +114,9 @@ GROUPS = [
             ("Pump-run side board (far)", _BW, PUMPRUN_FAR_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (far)"])),
             ("Pump-run side board (near-lo)", _BW, PUMPRUN_NEAR_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (near-lo)"])),
             ("Pump-run side board (near-hi)", _BW, PUMPRUN_UP_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (near-hi)"])),
+            ("Mouth spine board", MOUTH_W, MOUTH_H, 1, "corridor-mouth crossings (DV-01 waste + ACC-01 Blue outlet) P-clip board; cleated to the rear panel"),
+            ("Mouth spine leg", cwp.MOUTH_LEG_W, MOUTH_LEG_H, 1, "mouth spine near-end leg, on the floor-anchor sub-plate"),
+            ("Mouth spine rear cleat", cwp.MOUTH_CLEAT[0], cwp.MOUTH_CLEAT[1], 1, "mouth spine → rear panel cleat"),
             ("Pump-run side board (far-hi)", _BW, PUMPRUN_FAR_UP_H, 1, "Blue valve-station risers (BV-12/13/16/17 + X1 drop)" + _cuts_note(CUTOUTS["Pump-run side board (far-hi)"])),
         ]),
         dict(key="corridor-panel-shirt-ply", stock=STOCK_8x4, pieces=[
@@ -154,7 +160,7 @@ _DERIVED = {PINHOLE_W, PINHOLE_HALF, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NE
             SHELF_W, SHELF_DEPTH, EP_BACK_W, EP_BACK_H,
             _YW, _BW, BACK_H, SHIRT_H, SPINE_W, SPINE_H,
             cwp.SHIRT_CLEAT_W, cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H,
-            PUMPRUN_FAR_H, PUMPRUN_NEAR_H, PUMPRUN_UP_H, PUMPRUN_FAR_UP_H, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W}
+            PUMPRUN_FAR_H, PUMPRUN_NEAR_H, PUMPRUN_UP_H, PUMPRUN_FAR_UP_H, MOUTH_W, MOUTH_H, MOUTH_LEG_H, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W}
 
 CUT_MARGIN = 6       # saw kerf reserved between adjacent pieces (mm)
 FIT_TOL = 5          # plywood cut tolerance — a piece up to 5mm over a free rect still fits (a full-width
@@ -448,7 +454,8 @@ def draw_sheet1():
     ax.plot([1, 99], [HDR_Y - 0.9, HDR_Y - 0.9], color=C_OUT, lw=1.1)
 
     y = HDR_Y - 2.6
-    ROW = 1.95
+    n_rows = sum(1 + sum(len(p["pieces"]) + 0.85 for p in g["parts"]) for g in GROUPS)
+    ROW = min(1.95, (y - 31) / n_rows)          # shrink the pitch so the last row stays above the notes box
     for g in GROUPS:
         # group band
         ax.plot([1, 99], [y + 1.1, y + 1.1], color=C_DIM, lw=0.5)

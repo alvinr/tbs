@@ -121,6 +121,11 @@ def ply_penetrations(segs, plies, bite=1.0):
                         inside &= lo[i] - (r - bite) < q[i] < hi[i] + (r - bite)
                 if not inside:
                     continue
+                if hax and cuts:                       # inside a routed cutout / edge notch: no ply there
+                    i0, i1 = PLANE[hax]
+                    sp = [(q[i], q[i]) if abs(dirv[i]) > 0.99 else (q[i] - r + 0.5, q[i] + r - 0.5) for i in (i0, i1)]
+                    if any(a0 <= sp[0][0] and sp[0][1] <= a1 and b0 <= sp[1][0] and sp[1][1] <= b1 for a0, a1, b0, b1 in cuts):
+                        continue
                 ok = False
                 if hax and abs(dirv[AX[hax]]) > 0.99:
                     i0, i1 = PLANE[hax]

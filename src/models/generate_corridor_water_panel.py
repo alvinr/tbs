@@ -450,8 +450,11 @@ WASTE_ENTRY_Z = STACK_IN_Z   # IBC-4 inflow corridor crossing (the spine hole fo
 MERGE_CV_DZ = 150      # CV-2 / CV-3 sit on each inbound waste riser this far below the merge tee —
                        # each leg is one-way into the tee, so one leg can't back-feed the other and the
                        # IBC-4 riser column can't drain back through DV-01 into the filter train.
-DV01_WASTE_YD = SPINE_RISER_YD - 30   # DV-01 waste lane across the corridor — 30mm −Yd of the riser plane so it
-                                     # passes in FRONT of the DV-02 waste riser, then jogs onto the merge riser
+DV01_WASTE_YD = SPINE_RISER_YD - 25   # DV-01 waste lane across the corridor — 25mm −Yd of the riser plane so it
+                                     # passes in FRONT of the DV-02 waste riser, then jogs onto the merge riser.
+                                     # The ACC-01 Blue outlet shares this lane (GAP_CORR_Y) so both clip to the mouth spine.
+MOUTH_WASTE_Z = 235    # DV-01 port Z = the DV-01 waste crossing (pinhole kit DV01_CZ reads this)
+MOUTH_BLUE_Z  = 200    # ACC-01 Blue outlet crossing — 35mm under the waste crossing, same Yd lane
 WASTE_PANEL_Z = 90     # DV-02 waste leg's rear-panel crossing Z (hops over the frame's rear ring-rail) — the
                        # pipe (pinhole kit) AND its rear-panel clearance hole read this one value.
                                           # shared IBC-4 waste merge — now SURFACE-MOUNTED on the drain-riser
@@ -463,9 +466,18 @@ GAPX  = ov.PROC_TRAY_X_R + 12             # 4641 — in the gap between the tray
                                           # outside-rim strip (Yd<80) and the corridor (Rule 5a, around the
                                           # tray).  Cross HORIZONTALLY here at a z clear of the FP rail (z510).
 TRAY_STRIP_Y = 60                         # outside the tray near rim (Yd80): the around-the-rim run lane
-GAP_CORR_Y = 1161                         # corridor-side approach Yd — MATCHED to the brown P-02 lead Yd (midy=1161) so the
-                                          #   blue and brown corridor-entry runs share a center line (the blue run is at trz=235,
-                                          #   the brown lead at RIBBON_Z, so they stack clear in Z); −Yd of the grey merge run (1165)
+GAP_CORR_Y = DV01_WASTE_YD                # corridor-side Blue approach Yd — the DV-01 waste lane, so the two mouth crossings
+                                          #   (Blue Z200, waste Z235) clip to ONE spine board
+# Mouth spine: an 18mm ply board on edge along the corridor (+X) behind the two mouth crossings; far end
+# cleated to the rear panel's −X face, near end on a ply leg standing on the floor-anchor sub-plate (the leg
+# sits −Yd of the board, under the pipes, clear of the DV-02 waste run at Yd1194 under the board).
+MOUTH_SPINE_YD0 = GAP_CORR_Y + RP + CLIP_SHIM   # board −Yd (clip) face
+MOUTH_SPINE_X   = (FRONT_X + S + 6, BACK_X)     # clear of the front frame's Yd rail → rear-panel face
+MOUTH_SPINE_Z   = (120, 280)                    # bottom clears the P-02→ACC-02 crossing (X4900, Z104); top above the waste clips
+MOUTH_LEG_TOP_Z = MOUTH_BLUE_Z - RP - 4         # leg stops under the Blue crossing
+MOUTH_LEG_W     = 60                            # leg X width (screwed to the board's −Yd face over its 65mm lap)
+MOUTH_CLEAT     = (2 * EQT, 100)                # rear cleat X × Z (screwed to the board's +Yd face and the rear panel)
+MOUTH_CLIPS = ((4790, MOUTH_WASTE_Z, 1), (5060, MOUTH_WASTE_Z, 1), (4760, MOUTH_BLUE_Z, -1), (4960, MOUTH_BLUE_Z, -1))   # (X, Z, tab)
 BROWN_TAP = (4880, CTR_Y - PORT_REACH - PORT_ADAPTER_L, ov.IBC_PALLET_H + 140)   # (4880,1101,308) — the SINGLE shared
 #   tap RAISED +50mm (was +90/z258) to lift the P-02/P-05 brown inlet runs clear of the blue supply trunk's
 #   low-lane crossing (z225-246); the dip tube below is extended +50mm to keep the same in-tote pickup depth
@@ -896,6 +908,7 @@ STN_YD = {"draw IBC-1": STN_DRAW_YD, "fill IBC-1": STN_DRAW_YD, "fill IBC-2": ST
           "draw IBC-2": STN_DRAW_YD}
 STN_TEE_Z, STN_VALVE_Z = 1340, 1450
 X1_RISE_X = BACK_X + S + 26          # X1 steps up off the spine top just behind the rear frame top rail (X≤BACK_X+S)
+X1_RISE_CLIP_ZS = (1950, 2150)      # on the rear panel (top Z2221), above the spine top where the X1 run turns up
 X1_OVER_Z = 2280 + RP + 10           # 2300.5 — crosses OVER that rail (top Z2280) to reach the station
 X1_OFS_Z = X1_OVER_Z - 2 * RP - 10   # 2269.5 — the X1 drop's 45° offset onto the station plane starts here
 VALVE_CLIP_OFF = round(BV_367G78["L"] / 2 + 26)   # 70 — riser clips straddling a 1in valve clear its body ends
@@ -956,7 +969,9 @@ SHIRT_CLEAT_N = 2 * len(SHIRT_CLEAT_Z)  # 2 Yd edges × 3 stations = 6 blocks, c
 # discharge + P-01→ACC-01.  NEAR: P-02 suction (BV-03 mid) + P-05 inlet.
 SB_X0, SB_X1 = FRONT_X + S, BACK_X           # board X span (front post inner +X face → back post inner −X face)
 SB_FAR_Z  = (400, 1020)                       # far board Z extent (620mm — raised 200mm to back more of the rising pipes; tabs auto-relocate to z0+35 / z1-35)
-SB_NEAR_Z = (480, 1080)                       # near board Z extent (600mm — top raised to back BV-14's upper clip; tabs auto-relocate to z0+35 / z1-35)
+SB_NEAR_Z = (270, 1080)                       # near board Z extent — top raised to back BV-14's upper clip; bottom down to under the IBC-3 tee (Z290) so the lower Brown riser legs clip to it; tabs auto-relocate to z0+35 / z1-35
+SB_NEAR_NOTCH = (PXC - RP - 12, SB_X1, SB_NEAR_Z[0], 480)   # (x0, x1, z0, z1) — bottom +X corner notched around the ACC-01 Blue outlet drop (X=PXC)
+P05_LIFT_X, P05_CROSS_Z = 4900, 450   # P-05 inlet riser: rise before the pump column (the Blue trunk drops at X=PXC from Z383 to Z200)
 SB_NEAR_UP_Z = (1260, 1950)                   # UPPER near board — backs BV-02 (P-05) + BV-07 (P-03) valves + risers; extended DOWN to the Z1300 P-05-inlet brown horizontal and UP to the Z1902 P-03 grey horizontal
 
 # ── 5mm ply-board CUT sizes (single source for every consumer: this model, the cut sheet, panel_layout).
@@ -1124,7 +1139,7 @@ SHIRT_HOLES = [(COL_R, 1502, RPH),    # P-05 -> X3 end-wall port
                (DSW_LINE_YD["P-05"], DSW_PANEL_Z["P-05"], CBH),   # Cct-C line -> S-05
                (DSW_LINE_YD["P-03"], DSW_PANEL_Z["P-03"], CBH),   # Cct-C line -> S-03
                (CTR_Y, 705, CBH)]    # Cct-C pump bus (P-01 elbow tap)
-REAR_HOLES = [(DV01_WASTE_YD, 235, RPH),      # DV-01 -> IBC-4 merge
+REAR_HOLES = [(DV01_WASTE_YD, MOUTH_WASTE_Z, RPH),      # DV-01 -> IBC-4 merge
               (ov.RWK_RIBBON_NOTCH_YDS[2], WASTE_PANEL_Z, RPH),   # DV-02 waste -> IBC-4
               (COL_R, 1502, RPH),     # P-05 -> X3 end-wall port
               (COL_R, EXT_DRAIN_4_H, RPH),     # P-03 -> X4 end-wall port (drops in the chase first)
@@ -1169,6 +1184,8 @@ def board_cutouts(side):
     win = [(max(a, x0), min(b, x1), max(c, z0), min(d, z1)) for a, b, c, d in
            (_valve_window(vx, vz, ax, sz) for sd, _, vx, vz, ax, sz in board_valves() if sd == side)
            if b > x0 and a < x1 and d > z0 and c < z1]
+    if side == "near":
+        win.append(SB_NEAR_NOTCH)
     merged = True
     while merged:
         merged = False
@@ -1182,6 +1199,18 @@ def board_cutouts(side):
             if merged:
                 break
     return win
+
+
+def mouth_spine():
+    """The corridor-mouth spine board: the DV-01 waste (Z235) and ACC-01 Blue outlet (Z200) crossings clip to its
+    −Yd face; cleated to the rear panel at +X, a ply leg to the floor-anchor sub-plate at −X."""
+    (x0, x1), (z0, z1), y0 = MOUTH_SPINE_X, MOUTH_SPINE_Z, MOUTH_SPINE_YD0
+    p = [draw.ruby_box("Mouth spine board (18mm ply)", x0, y0, z0, x1 - x0, EQT, z1 - z0, color=draw.C_PLY),
+         draw.ruby_box("Mouth spine leg (18mm ply)", x0, y0 - EQT, ov.FLOOR_PLATE_T, MOUTH_LEG_W, EQT, MOUTH_LEG_TOP_Z - ov.FLOOR_PLATE_T, color=draw.C_PLY),
+         draw.ruby_box("Mouth spine rear cleat (18mm ply)", x1 - MOUTH_CLEAT[0], y0 + EQT, z0 + 30, MOUTH_CLEAT[0], EQT, MOUTH_CLEAT[1], color=draw.C_PLY)]
+    for cx, cz, tb in MOUTH_CLIPS:
+        p.append(clip_on_block("Mouth spine P-clip", cx, cz, y0, GAP_CORR_Y, False, tab=tb))
+    return "\n".join(p)
 
 
 def support_boards(sides=("far", "near", "near-upper", "far-upper")):
@@ -1209,6 +1238,8 @@ def support_boards(sides=("far", "near", "near-upper", "far-upper")):
                                color=draw.C_PLY, cutouts=wins, hole_axis="y"))   # ONE sheet, valve windows routed out
         for px, xdir in ((SB_X0, +1), (SB_X1, -1)):        # front / back post inner face
             for bz in (z0 + 35, z1 - 35):
+                if side == "near" and SB_NEAR_NOTCH[0] <= px and bz < SB_NEAR_NOTCH[3]:
+                    bz = SB_NEAR_NOTCH[3] + 35          # back post: the board starts above the notch
                 # ONE piece of 1×1×3/16 angle: a leg flat on the post inner face (TEK-screwed, SP2) and a
                 # landing leg behind the ply back face (the ply bolts to it, SP1).
                 yc = back_yd + (T if ddir < 0 else -T)      # landing leg's outer face
@@ -1227,8 +1258,10 @@ def support_boards(sides=("far", "near", "near-upper", "far-upper")):
     # near board also backs the IBC-3 draw riser: BV-14 straddled at BV14_Z ± 50, one more row on the upper leg,
     # one on the lower leg below the −X jog
     if "near" in sides:
-        for rx, cz in ((IBC3_DRAW_X, 820), (IBC3_DRAW_X, BV14_Z - VALVE_CLIP_OFF), (IBC3_DRAW_X, BV14_Z + VALVE_CLIP_OFF), (IBC3_LOW_X, 560)):
+        for rx, cz in ((IBC3_DRAW_X, 820), (IBC3_DRAW_X, BV14_Z - VALVE_CLIP_OFF), (IBC3_DRAW_X, BV14_Z + VALVE_CLIP_OFF), (IBC3_LOW_X, 560),
+                       (IBC3_LOW_X, 410), (IBC3_TEE[0], 410), (P05_LIFT_X, 370)):   # lower legs, on the extended board under BV-03's jog
             p.append(clip_on_block("Riser P-clip (near, IBC-3 draw)", rx, cz, YD_NEAR + EQT, SB_RISER_YD_NEAR, True, flush_ok=SB_FLUSH_OK))
+        p.append(mouth_spine())
     # far-upper board: the Blue valve-station risers, each on its own plane's standoff
     if "far-upper" in sides:
         for lane, rx in STN_X.items():
@@ -1492,7 +1525,7 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
     # Leave the −Yd OUT port OUTWARD (−Yd), then run +Yd to the gap in the clear band BETWEEN the P-01 head
     # top (z490) and the ACC body bottom (z540) — z515 clears both by ~15mm.  (The old route ran +Yd at the
     # port's z568 and TUNNELED through the ACC body; z490 then grazed the P-01 head top.)
-    trz = 200     # corridor-entry crossing height — 35mm under the DV-01 waste lane (Z235); lowered from 235 before the trunk turns into the corridor;
+    trz = MOUTH_BLUE_Z     # corridor-entry crossing height — 35mm under the DV-01 waste lane (Z235); lowered from 235 before the trunk turns into the corridor;
     #   OUT of the operator's way at the mouth; −Yd of the ACC/pump bodies so it clears them
     pipe("Blue supply trunk -> spray bar / TAP-01 (off-panel)",
          [acc_out(), (PXC, CTR_Y - ACC_R - 50, ACC_PZ), (PXC, CTR_Y - ACC_R - 50, trz),
@@ -1500,7 +1533,7 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
           (BLUE_TRUNK_HANDOFF_X, GAP_CORR_Y, BLUE_TRUNK_HANDOFF_Z)], draw.C_BLUE)   # drop to the FLUSH ribbon Z — blue runs straight back (the brown P-02 ducks under it)
     # Blue trunk clip on ply: the trunk's +Yd hop at the pump column (X=PXC, Z=trz) runs parallel to the rear panel's
     # front face (X=FACE_X), so it clamps there on a standoff block — no clip on the IBC frame.
-    p.append(clip_on_block("Blue trunk rear-panel P-clip", GAP_CORR_Y - 43, trz, FACE_X, PXC,   # Yd1118: the 40mm block sits inside the panel's −Yd edge (Yd1097)
+    p.append(clip_on_block("Blue trunk rear-panel P-clip", YD_NEAR + S + 21, trz, FACE_X, PXC,   # Yd1118: the 40mm block sits inside the panel's −Yd edge (Yd1097)
                            False, face_axis="x"))
     if tote_side is not None and tote_side[0] == "only":
         return "\n".join(_tote_pick(p, sides, tote_side))
@@ -1555,6 +1588,8 @@ def drains_ports(sump_on_skid=False, tote_side=None):
         pipe("X1 fill -> IBC-1 top cap", fill1 + [sf], draw.C_BLUE)
         pipe("X1 fill (tote side) -> IBC-1 top cap", [sf] + fill1_tote, draw.C_BLUE)
         sides["IBC-1"].append(p[-1])
+    for cz in X1_RISE_CLIP_ZS:   # the X1 riser clamps back to the rear panel's +X face
+        p.append(clip_on_block("X1 riser rear-panel P-clip", ty, cz, BACK_X + EQT, X1_RISE_X, True, face_axis="x"))
     p.append(tee("X1 fill tee", x2r, fy, STN_TEE_Z, run="x", branch="z+"))
     fill2 = [(x2r, fy, STN_TEE_Z), (x2r, fy, X1_HI_Z)]
     fill2_tote = [(x2r, c2y, X1_HI_Z), (c2x, c2y, X1_HI_Z), (c2x, c2y, c2t + CAP_BUSH_H)]
@@ -1631,7 +1666,6 @@ def drains_ports(sump_on_skid=False, tote_side=None):
     #   the shirt (P-clipped for support) exactly as it did before the b492a2a9 flip; BV-02 then sits on a
     #   FORWARD loop stepped −X off that shirt riser.  (The flip had dropped the shirt run and backtracked the
     #   leg over the tee — this restores the clean tee join AND keeps BV-02 forward.)
-    P05_LIFT_X, P05_CROSS_Z = 4900, 450   # rise before the pump column: the Blue trunk drops at X{PXC} from Z383 to Z200
     zloop = 1300        # loop level (P-04↔P-05 gap): step −X from the shirt riser to the BV-02 riser, below the valve
     _p05i = [(tx3 + 30, ty3, tz3), (P05_LIFT_X, ty3, tz3), (P05_LIFT_X, ty3, P05_CROSS_Z), (shirt_rx, ty3, P05_CROSS_Z),
              (shirt_rx, BV02_YD, P05_CROSS_Z), (shirt_rx, BV02_YD, zloop),

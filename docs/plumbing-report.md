@@ -404,7 +404,15 @@ board face by **cushioned P-clips**.
   blocks straddling the valve and its body bearing on a ply riser block; the P-02 riser jogs off just around BV-03 and back onto the board above it, the valve's lugged body
   bearing on a ply riser block (18mm offcuts) screwed to the board. The near-upper board carries BV-02 / BV-07
   (P-05 / P-03 suction). Each riser is pulled flush onto its board plane, and the DV-01 recycle
-  line runs down the far board between DV-01 and IBC-3.
+  line runs down the far board between DV-01 and IBC-3. The near-lower board reaches down past the
+  IBC-3 tee, so the lower legs of the P-02 suction, the IBC-3 draw and the P-05 inlet clamp to it
+  below BV-03. Its bottom corner at the pump column is notched around the ACC-01 Blue outlet drop.
+- **Mouth spine** — an 18mm ply board on edge along the corridor floor at the mouth. The DV-01 waste
+  crossing and the ACC-01 Blue outlet crossing share one lane 35mm apart and clamp to its face.
+  It is cleated to the rear panel at one end and stands on a ply leg on the floor-anchor sub-plate
+  at the other.
+- **X1 fill riser** — where the X1 run leaves the drain-riser spine top and climbs over the rear
+  frame, it clamps to the outside face of the rear panel on standoff blocks.
 - **Clip spacers** — where a pump lane leaves only 1–3mm between a clip tab and its board (the
   corridor side boards and the spine's far face), the tab sits on nylon washers on its screw
   ([McMaster 90295A218](https://www.mcmaster.com/90295A218/), 1/4in, 0.375in OD): one on the side

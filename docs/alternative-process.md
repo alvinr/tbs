@@ -733,8 +733,8 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.7 — Fold up and latch the **chemistry prep shelf**.
 - [ ] A5.5.8 — Park the **drum** in its closed position.
 - [ ] A5.5.9 — Pin its rotation.
-- [ ] A5.5.10 — Release the **hose clamp** and disconnect the flex duct from the wall stub.
-- [ ] A5.5.11 — Refit the **weatherproof cap** on the stub.
+- [ ] A5.5.10 — Pull the **flex duct's coupling** out of the cooler inlet.
+- [ ] A5.5.11 — Push the **gasketed end cap** into the cooler inlet until it sits flush.
 - [ ] A5.5.12 — Cap the other exterior **ventilation duct stubs**.
 - [ ] A5.5.13 — Drain the **cooler reservoir** completely.
 - [ ] A5.5.14 — Unplug and stow the **cooler's cord**.

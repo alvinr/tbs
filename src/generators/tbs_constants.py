@@ -693,12 +693,14 @@ EVAP_DUCT_X  = 1000    # duct penetration center X (mm) — 150mm left of ext po
 EVAP_DUCT_Z  = 1900    # duct penetration center Z (mm) — Z-centered with ext power panel
 EVAP_DUCT_D  = 200     # duct outer diameter (mm)
 # Cooler inlet = a Master Flow ATTO8 Air-Tite take-off screwed to the pinhole wall's INSIDE face (collar into the room), so
-# nothing projects past the wall skin; the cooler flex passes through the wall hole and clamps over the collar.
+# nothing projects past the wall skin; the cooler flex plugs in from outside on a gasketed push-in coupling, and a
+# gasketed push-in end cap closes the inlet flush for transport.
 EVAP_TAKEOFF_FLANGE = 279   # flange, square (11in — retailer listings; the Master Flow catalog gives no dimensions)
 EVAP_TAKEOFF_DEPTH  = 140   # overall depth, flange + collar (5.5in)
 EVAP_TAKEOFF_COLLAR = 203   # collar OD (8in)
 EVAP_WALL_HOLE_D    = 210   # hole through the wall for the flex duct
-EVAP_COVER_PLATE    = 260   # flush exterior cover plate, square — closes the hole for transport / no cooler
+EVAP_COUPLING_L     = 108   # gasketed 8in push-in coupling on the flex end (spiral coupling, 4-1/4in long)
+EVAP_COUPLING_IN    = 58    # how far it pushes in past the wall's outer skin (through the 40mm wall, ~16mm into the take-off collar)
 # Physical dimensions (used for transport stowage sizing) — real Hessaire MC18M
 EVAP_W     = 508     # cooler width along X (mm)  — 20 in
 EVAP_D     = 254     # cooler depth along Yd (mm) — 10 in

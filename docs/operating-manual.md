@@ -209,9 +209,9 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.4 — Swing the bottom **stay** clear (or unpin both ends and stow it).
 - [ ] 1.3.5 — Release the 2 **ratchet straps** on the evaporative cooler (near-walkway stowage).
 - [ ] 1.3.6 — Carry the **cooler** out through the door opening (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb, one person).
-- [ ] 1.3.7 — Set the **cooler** on the ground beside the pinhole wall, near the Ø200mm duct stub.
-- [ ] 1.3.8 — Remove the **weatherproof cap** from the wall stub.
-- [ ] 1.3.9 — Connect the **flex duct** from the cooler outlet to the wall stub collar.
+- [ ] 1.3.7 — Set the **cooler** on the ground beside the pinhole wall, below the Ø200mm cooler inlet.
+- [ ] 1.3.8 — Pull the **gasketed end cap** out of the cooler inlet.
+- [ ] 1.3.9 — Push the **flex duct's gasketed coupling** into the cooler inlet until it seats.
 - [ ] 1.3.10 — Tighten the **hose clamp**.
 - [ ] 1.3.11 — Fill the **cooler reservoir** (~18 L) from TAP-01 (open **BV-04**, then close it).
 - [ ] 1.3.12 — Carry the three **solar panels** out through the door opening.
@@ -630,8 +630,8 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.7 — Fold up and latch the **chemistry prep shelf**.
 - [ ] 5.5.8 — Park the **drum** in its closed position.
 - [ ] 5.5.9 — Pin its rotation.
-- [ ] 5.5.10 — Release the **hose clamp** and disconnect the flex duct from the wall stub.
-- [ ] 5.5.11 — Refit the **weatherproof cap** on the stub.
+- [ ] 5.5.10 — Pull the **flex duct's coupling** out of the cooler inlet.
+- [ ] 5.5.11 — Push the **gasketed end cap** into the cooler inlet until it sits flush.
 - [ ] 5.5.12 — Cap the other exterior **ventilation duct stubs**.
 - [ ] 5.5.13 — Drain the **cooler reservoir** completely.
 - [ ] 5.5.14 — Unplug and stow the **cooler's cord**.

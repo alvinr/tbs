@@ -124,7 +124,7 @@ The Fan-A grille can't seat on the corrugated wall, so it mounts to a flat 6061-
 
 ### 5.2 Light-Safe Cooler Intake
 
-The cooler sits on the ground outside the container, adjacent to the pinhole wall. A Ø200mm flexible insulated duct rises vertically from the cooler outlet, turns through a 90° elbow, passes through a Ø210mm hole in the wall and clamps over the collar of a **Master Flow ATTO8 Air-Tite take-off** screwed to the wall's inside face. Nothing projects past the wall skin, so the container keeps its ISO shipping envelope. Whether the inlet needs a light baffle depends on the flex duct: it must not carry light from the cooler into the container (a shiny foil liner can pass light around the elbow); that is being settled with the duct choice. Power (Circuit E) is **120V AC** from the interior inverter, presented at a **GFCI-fed weatherproof outlet (in-use cover)** on the external power panel — the same flush-mount panel that carries the solar and shore power inputs. A 1.5m outdoor SJOOW cord connects the panel outlet to the cooler; both the cord and flex duct are disconnected and stowed inside the container for transport. The AC isolation/GFCI/equipotential-bonding design is in [Electrical Report §7.6](electrical-report.md#ac-safety); the full wire path is in §7.3.
+The cooler sits on the ground outside the container, adjacent to the pinhole wall. A Ø200mm flexible insulated duct rises vertically from the cooler outlet, turns through a 90° elbow, and plugs into a **Master Flow ATTO8 Air-Tite take-off** screwed to the wall's inside face: the flex is clamped onto a gasketed 8in push-in coupling, which pushes from outside through a Ø210mm hole in the wall into the take-off's collar and pulls straight back out. Nothing projects past the wall skin, so the container keeps its ISO shipping envelope. Whether the inlet needs a light baffle depends on the flex duct: it must not carry light from the cooler into the container (a shiny foil liner can pass light around the elbow); that is being settled with the duct choice. Power (Circuit E) is **120V AC** from the interior inverter, presented at a **GFCI-fed weatherproof outlet (in-use cover)** on the external power panel — the same flush-mount panel that carries the solar and shore power inputs. A 1.5m outdoor SJOOW cord connects the panel outlet to the cooler; both the cord and flex duct are disconnected and stowed inside the container for transport. The AC isolation/GFCI/equipotential-bonding design is in [Electrical Report §7.6](electrical-report.md#ac-safety); the full wire path is in §7.3.
 
 This arrangement requires no permanent external mounting — the cooler is simply placed, connected (duct + power), and removed each session.
 
@@ -135,8 +135,9 @@ This arrangement requires no permanent external mounting — the cooler is simpl
 | Flexible duct | Ø200mm insulated flex, ~1.2m length, aluminum foil jacket |
 | Elbow | Ø200mm (8") 90° galvanized elbow — vertical riser to horizontal wall entry |
 | Light path | The flex duct must not carry light (pending the duct choice); a baffle stub is added only if it does |
-| Wall inlet | Master Flow ATTO8 Air-Tite take-off on the inside face (~11 × 11in flange with tacky gasket, Ø8in collar ~5.5in into the room) over a Ø210mm hole; the flex clamps over the collar with a band clamp |
-| Exterior closure | Flush gasketed cover plate over the hole for transport and whenever the cooler is not connected |
+| Wall inlet | Master Flow ATTO8 Air-Tite take-off on the inside face (~11 × 11in flange with tacky gasket, Ø8in collar ~5.5in into the room) over a Ø210mm hole |
+| Duct connection | Gasketed 8in push-in coupling (EPDM lip seal) on the flex end, band-clamped to the flex; pushes into the take-off collar from outside |
+| Exterior closure | Gasketed 8in push-in end cap, pushed into the inlet from outside — sits within the wall thickness, nothing projects |
 
 ### 5.3 Transport Stowage
 

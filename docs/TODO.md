@@ -13,7 +13,6 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 Groups over the items below; each line names the item's section. P1 done (2026-12-07).
 
 **P2 — 3D model + drawing defects** (in progress)
-- [ ] BV-01 / BV-03 positive fixing (stainless strap?) — *Pipe clips on standoff blocks*
 - [ ] Taller corridor side boards: far + near-upper (near done 2026-12-06) — *Pipe clips on standoff blocks*
 - [ ] X1 free span between the spine end and the Blue valve station — *Pipe clips on standoff blocks*
 - [ ] Blue outlet cap dimensions — DEFERRED on Snyder (drawing request or measure)
@@ -28,7 +27,7 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 **P4 — Design explorations (start only on request)**
 - [ ] Externally mounted components inside the shipping envelope · solar-panel stowage + tie-downs · lockable cover over X1/X3/X4 · parts.py zone tags + BOM zone filter
 
-**Deferred (needs parts / container / build):** tote measurements · container corrugation + floor-anchor sub-plates · physical validation tests · firm-at-build prices · blueprint leftovers (front-bar joint crush, right-walkway wall-cleat blank)
+**Deferred (needs parts / container / build):** BV-01 / BV-03 positive fixing (decide at construction, 2026-12-07) · tote measurements · container corrugation + floor-anchor sub-plates · physical validation tests · firm-at-build prices · blueprint leftovers (front-bar joint crush, right-walkway wall-cleat blank)
 
 **Housekeeping:** brochure `#section-total` link → unpin fpdf2 · delete `.venv-py39` · remove dead legacy water branches (`_side_entry`, `BROWN_TAP`, …)
 

@@ -692,15 +692,21 @@ SWUNG_DOOR_CLEARANCE_MM = round(SWUNG_FRAME_MIN_X - CARGO_DOOR_LEAF_T / 2)
 EVAP_DUCT_X  = 1000    # duct penetration center X (mm) — 150mm left of ext power panel edge
 EVAP_DUCT_Z  = 1900    # duct penetration center Z (mm) — Z-centered with ext power panel
 EVAP_DUCT_D  = 200     # duct outer diameter (mm)
-# Cooler inlet = a Master Flow ATTO8 Air-Tite take-off screwed to the pinhole wall's INSIDE face (collar into the room), so
-# nothing projects past the wall skin; the cooler flex plugs in from outside on a gasketed push-in coupling, and a
-# gasketed push-in end cap closes the inlet flush for transport.
-EVAP_TAKEOFF_FLANGE = 279   # flange, square (11in — retailer listings; the Master Flow catalog gives no dimensions)
-EVAP_TAKEOFF_DEPTH  = 140   # overall depth, flange + collar (5.5in)
-EVAP_TAKEOFF_COLLAR = 203   # collar OD (8in)
-EVAP_WALL_HOLE_D    = 210   # hole through the wall for the flex duct
+# Cooler inlet = a fabricated light-trap BAFFLE BOX on the pinhole wall's inside face (Ventilation Sheet 5): the cooler flex
+# plugs in from outside on a gasketed push-in coupling seated in the box's back plate; inside, air hits a baffle hung from the
+# lid, runs DOWN the back channel, under the baffle and UP the front channel, out a slot in the top (two 180° turns — no line
+# of sight for light). A gasketed push-in end cap closes the inlet flush for transport. Sized to stay clear of the hinged
+# panel's 56° transport swing (check_swing_sweep.py): its tightest bands are Z1800–2000 and Z2200 up.
+EVAP_BOX_X0, EVAP_BOX_X1 = 850, 1140    # box width (X) — right of it the pull cords (X1170) + power panel (X1250)
+EVAP_BOX_Z0, EVAP_BOX_Z1 = 1550, 2150   # box height (Z) — top 50mm under the Z2200 swing band
+EVAP_BOX_D        = 180     # depth off the wall (Yd)
+EVAP_BOX_T        = 1.0     # galvanized sheet (20 ga), matte black inside
+EVAP_BAFFLE_YD    = 75      # baffle plane off the wall: back channel 0–75 (down), front channel 75–180 (up)
+EVAP_BAFFLE_GAP   = 80      # baffle stops this far above the box floor (the turn under it)
+EVAP_SEAT_L       = 20      # Ø8in gasket seat in the back plate, projecting into the back channel
+EVAP_WALL_HOLE_D  = 210     # hole through the wall for the coupling
 EVAP_COUPLING_L     = 108   # gasketed 8in push-in coupling on the flex end (spiral coupling, 4-1/4in long)
-EVAP_COUPLING_IN    = 58    # how far it pushes in past the wall's outer skin (through the 40mm wall, ~16mm into the take-off collar)
+EVAP_COUPLING_IN    = WALL_T + EVAP_SEAT_L   # 60 — pushes in past the wall's outer skin, through the wall into the box's seat
 # Physical dimensions (used for transport stowage sizing) — real Hessaire MC18M
 EVAP_W     = 508     # cooler width along X (mm)  — 20 in
 EVAP_D     = 254     # cooler depth along Yd (mm) — 10 in

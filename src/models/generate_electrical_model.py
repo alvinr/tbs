@@ -38,7 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, BA_STACK_Z2, BA_STACK_TOP, EP_POST_Z, EP_RISE_X_M, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_W, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_D, MRBF_H, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, PULL_CORD_BOTTOM_Z
+from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, BA_STACK_Z2, BA_STACK_TOP, EP_POST_Z, EP_RISE_X_M, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_W, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_D, MRBF_H, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
         "Inverter", "Circuit Runs", "Clips", "Lighting", "Labels"]
@@ -936,6 +936,36 @@ def fan_b_flex_points():
 
 
 # ── Ventilation fans + light-safe baffle ducts (Phase 1: owner = electrical; Cct A/B) ──
+def cooler_inlet():
+    """The evaporative cooler's supply inlet on the pinhole wall — owned here like the fans' baffle ducts (fans() /
+    fan_duct()); the overview composes it. A fabricated light-trap BAFFLE BOX on the wall's inside face (Ventilation
+    Sheet 5): air enters through the gasket seat in the back plate, hits the baffle hung from the lid, runs DOWN the
+    back channel, under the baffle and UP the front channel, out a slot in the top — two 180° turns, no line of sight.
+    Outside: the Ø200 flex rises off the cooler, turns 90° and plugs into the seat on a gasketed push-in coupling."""
+    x0, x1, z0, z1 = EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1
+    d, t, by, w = EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BOX_X1 - EVAP_BOX_X0
+    cx, cz, r = EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D / 2
+    C = draw.C_DUCT
+    sq = 2 * r + 24                                         # gasket-seat collar block (square, round bore)
+    p = [draw.ruby_box("Cooler baffle box back plate", x0, 0, z0, w, t, z1 - z0, color=C, hole_axis="y", holes=[(cx, cz, r + 2)]),
+         draw.ruby_box("Cooler baffle box side (left)", x0, t, z0, t, d - t, z1 - z0, color=C),
+         draw.ruby_box("Cooler baffle box side (right)", x1 - t, t, z0, t, d - t, z1 - z0, color=C),
+         draw.ruby_box("Cooler baffle box floor", x0 + t, t, z0, w - 2 * t, d - 2 * t, t, color=C),
+         draw.ruby_box("Cooler baffle box front", x0 + t, d - t, z0, w - 2 * t, t, z1 - z0, color=C),
+         draw.ruby_box("Cooler baffle box lid (over the back channel)", x0 + t, t, z1 - t, w - 2 * t, by, t, color=C),
+         draw.ruby_box("Cooler baffle box baffle", x0 + t, by, z0 + EVAP_BAFFLE_GAP, w - 2 * t, t, z1 - z0 - EVAP_BAFFLE_GAP, color=C),
+         draw.ruby_box("Cooler baffle box gasket seat (Ø8in)", cx - sq / 2, t, cz - sq / 2, sq, EVAP_SEAT_L, sq, color=C,
+                       hole_axis="y", holes=[(cx, cz, r + 2)])]
+    # Outside: Ø200 flex off the cooler top → 90° → plugs into the seat on the gasketed push-in coupling.
+    ext, cd, ch = -WALL_T, EVAP_D, EVAP_H
+    cpl_y0 = ext - (EVAP_COUPLING_L - EVAP_COUPLING_IN)
+    p.append(draw.ruby_cylinder("Cooler flex push-in coupling (8in, gasketed)", cx, cpl_y0, cz, r - 1, EVAP_COUPLING_L,
+                                color=draw.C_STEEL, axis="y"))
+    p.append(draw.ruby_flex_run("Evap Flex Duct", [(cx, ext - 100 - cd / 2, ch), (cx, ext - 100 - cd / 2, cz), (cx, cpl_y0, cz)],
+                                r, color=C))
+    return '\n'.join(p)
+
+
 def fans(which="both"):
     """Cross-ventilation fans + light-safe baffle ducts on OPPOSITE end walls,
     diagonal low-in / high-out:

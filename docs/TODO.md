@@ -26,10 +26,10 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 **P4 — Design explorations (start only on request)**
 - [x] Externally mounted components inside the shipping envelope (X-ports + EP box done 2026-12-08; the rest parked by decision)
 - [ ] Solar-panel stowage + tie-downs · parts.py zone tags + BOM zone filter
-- [ ] Cooler inlet (2026-12-08): ATTO8 take-off on the inside face + gasketed push-in coupling on the flex + gasketed push-in end cap are in.
-  - [ ] Test-fit an 8in gasketed spiral coupling (ECMDI 351924A) and end cap in the ATTO8 collar — they are spiral-duct parts in a flex-duct collar; confirm the gasket grips and seals. Firm both SKUs + prices and the ATTO8 price.
-  - [ ] Flex duct: F6IFD8X300 (silver jacket) is catalog-rated indoor-only; the run is outside in the sun — pick an outdoor-rated 8in black-jacket duct or accept the silver jacket.
-  - [ ] Fabricated light-trap baffle box at the inlet (decided 2026-12-08) — design pending approval; must stay inside the transport-swing clearance (tight bands Z1200–1300, Z1800–2000, Z2200+; check_swing_sweep.py).
+- [~] Cooler inlet (2026-12-08): fabricated two-turn light-trap baffle box on the pinhole wall's inside face (Ventilation Sheet 5, owned by em.cooler_inlet() like the fans) + gasketed push-in coupling on the flex + gasketed push-in end cap. Clears the 56° transport swing (check_swing_sweep.py).
+  - [ ] Firm the 8in gasketed coupling + end cap SKUs/prices (ECMDI 351924A family) and size the box's seat ring to the coupling as bought.
+  - [ ] Flex duct: F6IFD8X300 (silver jacket) is catalog-rated indoor-only; ThermoHose 1399 (outdoor, UV) is the candidate — confirm it is opaque in sun.
+  - [ ] Commissioning light test: cooler running in sun, duct plugged in, cyanotype strip at the box outlet in the closed container for a session — expect no exposure.
 - [x] Lockable cover over X1/X3/X4 — closed 2026-12-08: the ports sit in a recess box inside the envelope; no cover
 
 **Deferred (needs parts / container / build):** BV-01 / BV-03 positive fixing (decide at construction, 2026-12-07) · tote measurements · container corrugation + floor-anchor sub-plates · physical validation tests · firm-at-build prices · blueprint leftovers (front-bar joint crush, right-walkway wall-cleat blank)

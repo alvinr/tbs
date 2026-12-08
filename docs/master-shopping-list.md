@@ -21,11 +21,11 @@ All prices USD.
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,290 | $3,177 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $1,195 | $1,368 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $268 | $280 |
-| 8. Cooling & ventilation | $1,026 | $1,176 |
+| 8. Cooling & ventilation | $1,021 | $1,171 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$30,199** | **~$38,468** |
+| **TOTAL (base build + 50-print run)** | **~$30,194** | **~$38,463** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -125,13 +125,13 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [200mm insulated flex duct](https://www.homedepot.com/p/314398619) (23-183-08-25) | 1 coil | Local fab | ventilation | $63 |
 | [8in gasketed push-in coupling (flex duct end)](https://www.ecmdi.com/8-spiral-coupling-with-gasket-351924a/) (351924A) | 1 ea | ECMDI | ventilation | $10–$20 |
 | 8in gasketed push-in end cap (cooler inlet closure) | 1 ea | ECMDI | ventilation | $10–$20 |
-| [Air-Tite take-off (Master Flow ATTO8) + hose clamp](https://www.homedepot.com/p/Master-Flow-8-in-Air-Tite-Take-Off-ATTO8/100151342) (ATTO8) | 1 set | Local fab | ventilation | $22–$32 |
 | [Evaporative cooler](https://www.homedepot.com/p/321429692) (MC18MT) | 1 ea | Local fab | ventilation | $109 |
 | Fan adapter plate — 5mm aluminum on the duct mouth flange (Fan A + Fan B) | 2 ea | Steel service center | ventilation | $30–$50 |
 | Fan-A grille mounting frame — 5mm aluminum over the corrugated wall | 1 ea | Steel service center | ventilation | $20–$40 |
+| [Hose clamp (cooler flex → push-in coupling)](https://www.mcmaster.com/4866N35/) (4866N35) | 1 ea | McMaster-Carr | ventilation | $7 |
 | [Orion Fans OD172SAP-12HB 12V DC axial fan, 172×150×51mm](https://www.digikey.com/en/products/detail/orion-fans/OD172SAP-12HB/2621080) (OD172SAP-12HB) | 2 ea | Digi-Key | ventilation | $234 |
 | Weatherproof louvre grille, 8in (Fan A + Fan B exterior vents) | 2 ea | Local fab | ventilation | $30–$50 |
-| **ducting-ventilation subtotal** | | | | **$542–$632** |
+| **ducting-ventilation subtotal** | | | | **$527–$607** |
 
 ### electrical-distribution
 
@@ -427,12 +427,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | 50×20×3 RHS (6 m bulk lengths) | 3 ea | Steel service center | door | $90–$120 |
 | 75mm Ø × 150mm steel stub shaft | 2 ea | Steel service center | lightlock | $30–$50 |
 | Aperture dark slide / cap | 1 ea | Local fab | optics | $15–$30 |
-| Baffle duct sheet metal (cooler) | 1 lot | Local fab | ventilation | $20 |
 | Baffle duct sheet metal (fans) | 1 lot | Local fab | ventilation | $30 |
 | Bearing mount plates — 2× Ø240×12 steel disc | 2 ea | Online Metals | lightlock | $24–$44 |
 | Cantilever bracket — standard (near/far) | 11 ea | Local fab | walkway | $330–$550 |
 | Cantilever bracket — widened (near) | 5 ea | Local fab | walkway | $200–$350 |
 | Combined corner plate (right corners) | 2 ea | Local fab | walkway | $50–$80 |
+| Cooler-inlet light-trap baffle box (fabricated) | 1 lot | Local fab | ventilation | $30–$60 |
 | Corner gusset 304 SS (U-joint mount) — ¼in flat L-plate | 4 ea | Steel service center | film | $100–$160 |
 | Drop-in rail saddles + tapered dowels | 4 ea | Local fab | swing | $80–$130 |
 | Drum support cage, 2×2×0.120in steel SHS | 1 lot | Local fab | swing | $70–$120 |
@@ -464,7 +464,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | $160 |
 | Ø89×8mm CHS pivot post + machined hub / thrust collar | 1 ea | Steel service center | swing | $180–$300 |
-| **steel-structural subtotal** | | | | **$3,577–$5,294** |
+| **steel-structural subtotal** | | | | **$3,587–$5,334** |
 
 ### substrate-fabric
 
@@ -543,8 +543,8 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 85 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,368–$7,714 |
-| McMaster-Carr | 117 | adhesives-finishes, aluminum, bearings-motion, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,068–$4,076 |
+| Local fab | 84 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,356–$7,722 |
+| McMaster-Carr | 118 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,075–$4,083 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 26 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,385–$3,232 |
 | Amazon | 51 | adhesives-finishes, aluminum, bearings-motion, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,458–$2,537 |

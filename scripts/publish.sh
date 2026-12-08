@@ -372,6 +372,7 @@ DIAG_FILES=(
     "ventilation-sheet2.png"
     "ventilation-sheet3.png"
     "ventilation-sheet4.png"
+    "ventilation-sheet5.png"
     "lighttrap-sheet1.png"
     "lighttrap-sheet2.png"
     "lighttrap-sheet3.png"

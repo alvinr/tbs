@@ -88,7 +88,7 @@ Both fan penetrations include L-shaped offset baffles inside a duct stub to prev
 - **Airflow resistance:** The two 75 × 200mm gaps are the largest single loss on each fan's path (air through them at ~6 m/s); the gap width sets the light-tightness, so the flow margin comes from the 8in louvers instead (§7)
 
 **Sheet 2 — Fan & Baffle Duct Assembly**
-Detail views of the L-shaped light-safe baffle duct construction for both the 6" ventilation fans and the 8" cooler intake duct. Shows offset baffle geometry, duct stub dimensions, and light path verification.
+Detail views of the L-shaped light-safe baffle duct construction for the 6" ventilation fans. Shows offset baffle geometry, duct stub dimensions, and light path verification. (The 8" cooler inlet's baffle box is on Sheet 5.)
 
 ![TBS-001 Ventilation — Sheet 2: Fan & Baffle Duct Assembly](assets/ventilation-sheet2.png)
 
@@ -104,6 +104,12 @@ Fan B is on the swinging cargo-door (hinge) panel, so it cannot use Fan A's stee
 The Fan-A grille can't seat on the corrugated wall, so it mounts to a flat 6061-T6 aluminum frame (380×380×5mm, Ø150 bore) sized for the 8in grille. The frame carries **4× M4 tapped holes** for the grille (short flat-ended screws that must not project past the frame back) and **4× Ø5.5 clearance holes at the corners** — outboard of the grille — for the #14 TEK screws that fix it to the corrugation crests.
 
 ![TBS-001 Ventilation — Sheet 4: Fan-A Grille AL Mounting Frame (fab blueprint)](assets/ventilation-sheet4.png)
+
+**Sheet 5 — Cooler-Inlet Light-Trap Baffle Box (fab blueprint)**
+
+The cooler's supply inlet: a 290 × 600 × 180mm box of 1mm galvanized sheet, matte black inside, screwed to the pinhole wall over the Ø210mm hole. The push-in coupling on the cooler duct seats in the Ø8in gasket seat in its back plate. A baffle hung from the lid splits the box into a 75mm back channel and a front channel, with an 80mm gap under it, so the air makes two 180° turns and leaves through the top slot. Section, front view and cut list are on the sheet.
+
+![TBS-001 Ventilation — Sheet 5: Cooler-Inlet Light-Trap Baffle Box (fab blueprint)](assets/ventilation-sheet5.png)
 
 ---
 
@@ -124,7 +130,7 @@ The Fan-A grille can't seat on the corrugated wall, so it mounts to a flat 6061-
 
 ### 5.2 Light-Safe Cooler Intake
 
-The cooler sits on the ground outside the container, adjacent to the pinhole wall. A Ø200mm flexible insulated duct rises vertically from the cooler outlet, turns through a 90° elbow, and plugs into a **Master Flow ATTO8 Air-Tite take-off** screwed to the wall's inside face: the flex is clamped onto a gasketed 8in push-in coupling, which pushes from outside through a Ø210mm hole in the wall into the take-off's collar and pulls straight back out. Nothing projects past the wall skin, so the container keeps its ISO shipping envelope. Whether the inlet needs a light baffle depends on the flex duct: it must not carry light from the cooler into the container (a shiny foil liner can pass light around the elbow); that is being settled with the duct choice. Power (Circuit E) is **120V AC** from the interior inverter, presented at a **GFCI-fed weatherproof outlet (in-use cover)** on the external power panel — the same flush-mount panel that carries the solar and shore power inputs. A 1.5m outdoor SJOOW cord connects the panel outlet to the cooler; both the cord and flex duct are disconnected and stowed inside the container for transport. The AC isolation/GFCI/equipotential-bonding design is in [Electrical Report §7.6](electrical-report.md#ac-safety); the full wire path is in §7.3.
+The cooler sits on the ground outside the container, adjacent to the pinhole wall. A Ø200mm flexible insulated duct rises vertically from the cooler outlet, turns through a 90° elbow, and plugs into a fabricated **light-trap baffle box** on the wall's inside face (Sheet 5): the flex is clamped onto a gasketed 8in push-in coupling, which pushes from outside through a Ø210mm hole in the wall into the box's gasket seat and pulls straight back out. Inside the box the air hits a baffle hung from the lid, runs down the back channel, under the baffle and up the front channel, and leaves through a slot in the top — two 180° turns, so no straight path lets light through, and the cool air enters high and sinks through the room. The box is sized to stay clear of the hinged panel's transport swing. Nothing projects past the wall skin, so the container keeps its ISO shipping envelope. Power (Circuit E) is **120V AC** from the interior inverter, presented at a **GFCI-fed weatherproof outlet (in-use cover)** on the external power panel — the same flush-mount panel that carries the solar and shore power inputs. A 1.5m outdoor SJOOW cord connects the panel outlet to the cooler; both the cord and flex duct are disconnected and stowed inside the container for transport. The AC isolation/GFCI/equipotential-bonding design is in [Electrical Report §7.6](electrical-report.md#ac-safety); the full wire path is in §7.3.
 
 This arrangement requires no permanent external mounting — the cooler is simply placed, connected (duct + power), and removed each session.
 
@@ -134,9 +140,9 @@ This arrangement requires no permanent external mounting — the cooler is simpl
 | Penetration location | Pinhole wall at X=1,000mm, Z=1,900mm |
 | Flexible duct | Ø200mm insulated flex, ~1.2m length, aluminum foil jacket |
 | Elbow | Ø200mm (8") 90° galvanized elbow — vertical riser to horizontal wall entry |
-| Light path | The flex duct must not carry light (pending the duct choice); a baffle stub is added only if it does |
-| Wall inlet | Master Flow ATTO8 Air-Tite take-off on the inside face (~11 × 11in flange with tacky gasket, Ø8in collar ~5.5in into the room) over a Ø210mm hole |
-| Duct connection | Gasketed 8in push-in coupling (EPDM lip seal) on the flex end, band-clamped to the flex; pushes into the take-off collar from outside |
+| Light path | Two 180° turns inside the box (baffle hung from the lid) — no line of sight from the inlet to the top outlet |
+| Wall inlet | Light-trap baffle box on the inside face, 290 × 600 × 180mm, 1mm galvanized, matte black inside, Ø8in gasket seat in its back plate (Sheet 5) |
+| Duct connection | Gasketed 8in push-in coupling (EPDM lip seal) on the flex end, band-clamped to the flex; pushes into the box's seat from outside |
 | Exterior closure | Gasketed 8in push-in end cap, pushed into the inlet from outside — sits within the wall thickness, nothing projects |
 
 ### 5.3 Transport Stowage

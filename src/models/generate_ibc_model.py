@@ -130,7 +130,7 @@ def ibc_labels():
 
 def context():
     """Low-alpha stub of the container around the IBC end zone (X≈4300–5893):
-    floor + both side walls only — so the stack, frame and plumbing read in place
+    floor + the far side wall only (the pinhole-side wall is full length, `pinhole_wall`) — so the stack, frame and plumbing read in place
     without modeling the whole container (mirrors the lighttrap ghost context).
     The CEILING (roof) and the sealed END WALL are omitted: they boxed the model in
     and blocked a smooth Sketchfab orbit (2026-08-17); the fill/drain ports
@@ -141,11 +141,16 @@ def context():
     return '\n'.join([
         draw.ruby_box("Floor (context)", x0, 0, -t, xlen, ov.C_WID, t,
                     color=draw.C_SHELL, alpha=0.25),
-        draw.ruby_box("Side Wall near (context)", x0, -t, 0, xlen, t, ov.C_HGT,
-                    color=draw.C_SHELL, alpha=0.16),
         draw.ruby_box("Side Wall far (context)", x0, ov.C_WID, 0, xlen, t, ov.C_HGT,
                     color=draw.C_SHELL, alpha=0.16),
     ])
+
+
+def pinhole_wall():
+    """Full-length ghost of the pinhole-side wall (X 0–C_LEN), kept out of the container stub so the
+    opening camera still frames the IBC end."""
+    return draw.ruby_box("Side Wall near (context)", 0, -ov.WALL_T, 0, ov.C_LEN, ov.WALL_T, ov.C_HGT,
+                         color=draw.C_SHELL, alpha=0.16)
 
 
 def spray_wall_trunk():
@@ -307,6 +312,7 @@ def generate_ruby():
     import generate_pinhole_water_panel as pw
     comps = [
         draw.component("Container (ghost)", "Context", context()),
+        draw.component("Pinhole Wall (ghost)", "Context", pinhole_wall()),
         draw.component("IBC Tanks", "IBC Tanks", ibc_stack(alpha=0.25)),
         draw.component("Corridor Frame (deep box)", "IBC Frame", cp.frame()),
         draw.component("IBC Tote Restraint", "IBC Frame", cp.tote_restraint()),

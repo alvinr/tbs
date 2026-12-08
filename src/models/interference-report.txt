@@ -1,5 +1,5 @@
-routing-sources-sha: 319135063b47
-model=construction  pipes=1718 solids=1177  interferences=0
+routing-sources-sha: 04270c8e2bcd
+model=construction  pipes=1720 solids=1177  interferences=0
 pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0

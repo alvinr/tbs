@@ -852,8 +852,7 @@ def skid_plumbing(part="all"):
     CLIPY = SKID_CLIP_YD                                  # clip plane — one block off the ply (= the F3→SV-01 filtered-line Yd)
     dv_waste = (ov.PWP_FILTER_X3, SROW_YD, lz - cp.DV_REACH)   # DV-02 −Z waste side port
     mx4, my4, mz4 = cp.MERGE4                             # the LOW merge tee (DV-02 rises into its bottom port)
-    p.append(cp.pvc_run("DV-02 waste -> IBC-4",
-        [dv_waste,
+    _dvw = [dv_waste,
          (dv_waste[0], SROW_YD, 1050),                    # straight DOWN off the −Z waste port to the raised panel-bottom grey lane (Z1050 — 100mm above the brown bottom run Z948)
          (dv_waste[0], CLIPY, 1050),                      # −Yd onto the clip plane (clamped to the ply)
          (wlx, CLIPY, 1050),                              # +X along the ply to lane 2 (clear of the relocated SV-01 at X3976)
@@ -866,8 +865,20 @@ def skid_plumbing(part="all"):
          (wlx, gapyd, RZ),                                # +Yd to the notch Yd (flush under the grate)
          (mx4, gapyd, cp.WASTE_PANEL_Z),                  # +X STRAIGHT at the flush Z, over the rear ring-rail and THROUGH the rear-panel hole, to the merge X (the front rail is already low at Z49 and clears)
          (mx4, my4, cp.WASTE_PANEL_Z),                    # −Yd 50mm onto the merge lane, still above the ring-rail
-         cp.MERGE4], rp, color=draw.C_PIPE_WASTE))           # short RISE into the tee's bottom port
-    p.append(cp.check_valve("CV-3 (DV-02 waste, one-way into the IBC-4 merge)", mx4, my4, cp.MERGE_CV3_Z, "z"))
+         cp.MERGE4]                                       # short RISE into the tee's bottom port
+    if part == "all":
+        p.append(cp.pvc_run("DV-02 waste -> IBC-4", _dvw, rp, color=draw.C_PIPE_WASTE))
+    else:    # construction: the in-frame end (mouth-spine clips, rear panel, CV-3, rise into the tee) goes in with the tee (1.4)
+        hx = cp.FRONT_X - 40
+        k = next(i for i in range(len(_dvw) - 1) if _dvw[i][0] < hx < _dvw[i + 1][0])
+        hp = (hx, _dvw[k][1], _dvw[k][2])
+        p.append(cp.pvc_run("DV-02 waste -> IBC-4", _dvw[:k + 1] + [hp], rp, color=draw.C_PIPE_WASTE))
+        merge_stub = [cp.pvc_run("DV-02 waste -> IBC-4 (merge stub)", [hp] + _dvw[k + 1:], rp, color=draw.C_PIPE_WASTE)]
+    cv3 = cp.check_valve("CV-3 (DV-02 waste, one-way into the IBC-4 merge)", mx4, my4, cp.MERGE_CV3_Z, "z")
+    if part == "all":
+        p.append(cv3)
+    else:
+        merge_stub.append(cv3)
     # ── Leg 4: P-02 discharge (corridor) → ACC-02 (skid) — the recycle-spray feed, UNDER THE WALKWAY ──
     # Reverse of the waste leg: off P-02's +Yd OUT, drop into the corridor, ribbon lane 0 back under the
     # walkway to the near rim, then −X along the near rim to the skid and up into ACC-02's bottom IN.
@@ -944,6 +955,9 @@ def skid_plumbing(part="all"):
     # embedded name (no re-ordering — keeps the 'all' path byte-identical to water.skp).
     #   'skid'   (3.5): the on-panel skid-side legs — P-04->SV-02->DV-02, DV-02 recycle-feed->F1, ACC-02->BV-05
     #   'ribbon' (3.2): the under-walkway / corridor legs — tray-sump suction (+strainer), DV-02 waste, P-02->ACC-02
+    #   'merge'  (1.4): the DV-02 waste's corridor end + CV-3, plumbed into the IBC-4 merge tee with it
+    if part == "merge":
+        return "\n".join(merge_stub)
     SKID_LEGS = ("P-04 -> SV-02", "DV-02 feed -> F1", "ACC-02 -> BV-05")
     def _is_skid(s): return any(k in s for k in SKID_LEGS)
     return "\n".join(s for s in p if (part == "skid") == _is_skid(s))

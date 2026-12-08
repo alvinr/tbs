@@ -407,8 +407,9 @@ board face by **cushioned P-clips**.
   line runs down the far board between DV-01 and IBC-3. The near-lower board reaches down past the
   IBC-3 tee, so the lower legs of the P-02 suction, the IBC-3 draw and the P-05 inlet clamp to it
   below BV-03. Its bottom corner at the pump column is notched around the ACC-01 Blue outlet drop. The far
-  board has a slot up from its foot at the pump column for the P-01 → ACC-01 drop, which stands one full
-  elbow off ACC-01's inlet port so the turn into it is a real elbow.
+  board reaches down level with the pump-mount shirt's bottom; the P-01 → ACC-01 drop, which stands one full
+  elbow off ACC-01's inlet port so the turn into it is a real elbow, passes through a closed slit at the pump
+  column, so a strip of board below it ties the two halves together.
 - **Mouth spine** — an 18mm ply board on edge along the corridor floor at the mouth. The DV-01 waste
   crossing and the ACC-01 Blue outlet crossing share one lane 35mm apart and clamp to its face.
   It is one plain piece standing on the floor-anchor sub-plate, cleated to the rear panel. The DV-02

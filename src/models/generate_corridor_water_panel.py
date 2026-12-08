@@ -974,10 +974,11 @@ SHIRT_CLEAT_N = 2 * len(SHIRT_CLEAT_Z)  # 2 Yd edges × 3 stations = 6 blocks, c
 # pump risers on that wall P-clip to the board.  FAR (film-plane side): DV-01 recycle + P-02
 # discharge + P-01→ACC-01.  NEAR: P-02 suction (BV-03 mid) + P-05 inlet.
 SB_X0, SB_X1 = FRONT_X + S, BACK_X           # board X span (front post inner +X face → back post inner −X face)
-SB_FAR_Z  = (400, 1020)                       # far board Z extent (620mm — raised 200mm to back more of the rising pipes; tabs auto-relocate to z0+35 / z1-35)
+SB_FAR_Z  = (SHIRT_Z0, 1020)                  # far board Z extent — bottom level with the pump-mount shirt's; tabs auto-relocate to z0+35 / z1-35
 SB_NEAR_Z = (270, 1080)                       # near board Z extent — top raised to back BV-14's upper clip; bottom down to under the IBC-3 tee (Z290) so the lower Brown riser legs clip to it; tabs auto-relocate to z0+35 / z1-35
-SB_FAR_NOTCH = (PXC - RP - 12, PXC + RP + 12, SB_FAR_Z[0], _piz("P-01") + RP + 12)   # far board slot up from its foot: the
-#   P-01 → ACC-01 drop stands one elbow off ACC-01's IN port (Yd1296), 8mm into the board line, so it passes through the slot
+SB_FAR_NOTCH = (PXC - RP - 12, PXC + RP + 12, ACC_PZ - RP - 12, _piz("P-01") + RP + 12)   # far board CLOSED slit: the
+#   P-01 → ACC-01 drop stands one elbow off ACC-01's IN port (Yd1296), 8mm into the board line, so it passes through the slit;
+#   the strip below it (from the board foot) ties the two halves together
 SB_NEAR_NOTCH = (PXC - RP - 12, SB_X1, SB_NEAR_Z[0], 480)   # (x0, x1, z0, z1) — bottom +X corner notched around the ACC-01 Blue outlet drop (X=PXC)
 P05_LIFT_X, P05_CROSS_Z = 4900, 450   # P-05 inlet riser: rise before the pump column (the Blue trunk drops at X=PXC from Z383 to Z200)
 SB_NEAR_UP_Z = (1260, 1950)                   # UPPER near board — backs BV-02 (P-05) + BV-07 (P-03) valves + risers; extended DOWN to the Z1300 P-05-inlet brown horizontal and UP to the Z1902 P-03 grey horizontal

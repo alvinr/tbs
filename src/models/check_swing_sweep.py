@@ -1,0 +1,169 @@
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+"""Transport-swing clearance check: the hinged panel + drum bay swing SWING_LOCK_DEG about the pivot post for
+transport, but every model draws them deployed, so the clash checker never sees the swept volume.
+
+Builds the swinging assembly in-process (generate_lighttrap_model — the "Panel Swing" dynamic component), samples
+its faces into a point cloud, and sweeps every point through 0..SWING_LOCK_DEG about (PIVOT_X, PIVOT_YD). Each FIXED
+part near the pinhole wall (built in-process from the overview) is tested against the sweep; a part is hit when
+any swept point passes inside its box. Parts that are removed, stowed or folded for transport are excluded by name.
+
+    python3 src/models/check_swing_sweep.py            # report; exit 1 on a hit
+    python3 src/models/check_swing_sweep.py --margin 25  # also flag parts the sweep passes within 25mm of
+"""
+import math
+import os
+import re
+import sys
+
+_HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path[:0] = [_HERE, os.path.join(_HERE, "..", "generators")]
+_NUM = r"(-?[\d.]+?)\.mm"
+
+# Overview components holding FIXED parts that live in the swing's reach (pinhole wall / ceiling / floor near the
+# cargo-door end). The swinging assembly itself, its door frame + seals, and the shell are not obstacles.
+OBSTACLE_COMPONENTS = ("Lighting & Wiring", "Electrical", "EP External Wiring (PV + E-stop)", "Evap Cooler & Duct",
+                       "TAP-01 + Spray Supply", "Skid plumbing", "Pinhole Assembly", "Corridor Pump Wiring (Cct C)",
+                       "Processing Tray", "Walkways", "Film Plane Mechanism", "Chemistry Shelf")
+# Removed, stowed or folded for transport (operating manual §5.5) — not in the room when the panel swings.
+TRANSPORT_AWAY = re.compile(r"removable|evap cooler \(|flex duct|push-in coupling|cooler cord|lift-?out|left walkway|"
+                            r"\bTL\b|\bBL\b|film rail .*left|shelf board|shelf lip|chem.*shelf (board|top)|"
+                            r"apron strip|label|ghost|leader", re.I)
+# Parts drawn inside the swing component that are NOT on the panel while it swings: the removable walkway grates and
+# pull-out apron strips (+ their latches) come out first, and the transport stays go on only once it is swung.
+SWING_NOT_MOVING = re.compile(r"removable|apron strip|draw latch|latch keeper|latch bail|\bstay\b|clevis|turnbuckle", re.I)
+_REGION = (-1000, 2700, -45, 1200, 0, 2400)   # X, Yd, Z window that the swing can reach near the door end
+
+
+def _faces(ruby):
+    """(name, [corner points], extrude_vec) for every ruby_box/prism face + circles as polygons."""
+    out, name = [], None
+    lines = ruby.split("\n")
+    for i, line in enumerate(lines):
+        m = re.search(r'grp\.name = "([^"]*)"', line)
+        if m:
+            name = m.group(1); continue
+        if name is None:
+            continue
+        m = re.search(r"add_face\((\[.*\])\)", line)
+        if m:
+            P = [tuple(map(float, t)) for t in re.findall(r"\[\s*" + _NUM + r"\s*,\s*" + _NUM + r"\s*,\s*" + _NUM + r"\s*\]", m.group(1))]
+            ax, d = None, 0.0
+            for nxt in lines[i + 1:i + 4]:
+                a = re.search(r"face\.normal\.([xyz]) < 0", nxt)
+                if a: ax = "xyz".index(a.group(1))
+                p = re.search(r"pushpull\((-?[\d.]+)\.mm\)", nxt)
+                if p: d = float(p.group(1)); break
+            v = [0.0, 0.0, 0.0]
+            if ax is not None: v[ax] = d
+            if len(P) >= 3: out.append((name, P, tuple(v)))
+            continue
+        m = re.search(r"add_circle\(\[([^\]]*)\],\s*\[([^\]]*)\],\s*([\d.]+)\.mm", line)
+        if m:
+            c = [float(v) for v in re.findall(_NUM, m.group(1))]
+            n = [float(v) for v in m.group(2).split(",")]
+            r = float(m.group(3))
+            k = max(range(3), key=lambda j: abs(n[j]))
+            u, w = [j for j in range(3) if j != k]
+            P = []
+            for a in range(0, 360, 15):
+                q = list(c); q[u] += r * math.cos(math.radians(a)); q[w] += r * math.sin(math.radians(a)); P.append(tuple(q))
+            h = 0.0
+            for nxt in lines[i + 1:i + 6]:
+                p = re.search(r"pushpull\((-?[\d.]+)\.mm\)", nxt)
+                if p: h = float(p.group(1)); break
+            v = [0.0, 0.0, 0.0]; v[k] = h * (1 if n[k] >= 0 else -1)
+            out.append((name, P, tuple(v)))
+    return out
+
+
+def _sample(P, v, step=40.0):
+    """Points over a planar polygon (fan-triangulated) and its extruded copy."""
+    pts = []
+    for off in (0.0, 1.0):
+        Q = [tuple(p[i] + v[i] * off for i in range(3)) for p in P]
+        for a, b in zip(Q, Q[1:] + Q[:1]):
+            n = max(1, int(math.dist(a, b) / 15))
+            pts += [tuple(a[i] + (b[i] - a[i]) * k / n for i in range(3)) for k in range(n)]
+        o = Q[0]
+        for j in range(1, len(Q) - 1):
+            b, c = Q[j], Q[j + 1]
+            nb, nc = max(1, int(math.dist(o, b) / step)), max(1, int(math.dist(o, c) / step))
+            for s in range(nb + 1):
+                for t in range(nc + 1 - int(s * nc / nb)):
+                    pts.append(tuple(o[i] + (b[i] - o[i]) * s / nb + (c[i] - o[i]) * t / nc for i in range(3)))
+    return pts
+
+
+def _bbox(P, v):
+    Q = P + [tuple(p[i] + v[i] for i in range(3)) for p in P]
+    return [min(q[i] for q in Q) for i in range(3)] + [max(q[i] for q in Q) for i in range(3)]
+
+
+def swing_points():
+    import generate_lighttrap_model as lt
+    ruby = lt.generate_ruby()
+    blk = ruby[ruby.index("# ═══ Panel Swing — DYNAMIC COMPONENT"):ruby.index("# ═══ Cargo Doors — DYNAMIC COMPONENT")]
+    pts = []
+    for name, P, v in _faces(blk):
+        if not SWING_NOT_MOVING.search(name):
+            pts += _sample(P, v)
+    return pts
+
+
+def obstacles():
+    import generate_sketchup_model as ov
+    import tbs_constants as t
+    ruby = ov.generate_ruby()
+    comp_of, comp = {}, None
+    for line in ruby.split("\n"):
+        m = re.match(r"\s*# ═══ (.*) ═══", line)
+        if m: comp = m.group(1)
+        m = re.search(r'grp\.name = "([^"]*)"', line)
+        if m: comp_of.setdefault(m.group(1), comp)
+    boxes = {}
+    for name, P, v in _faces(ruby):
+        if comp_of.get(name) not in OBSTACLE_COMPONENTS or TRANSPORT_AWAY.search(name):
+            continue
+        b = _bbox(P, v)
+        if name.startswith("Walkway Near"):                  # its door-end lift-out section is out for transport
+            b[0] = max(b[0], t.WALKWAY_NEAR_LIFTOUT_X_R)
+            if b[0] >= b[3]: continue
+        x0, x1, y0, y1, z0, z1 = _REGION
+        if b[3] < x0 or b[0] > x1 or b[4] < y0 or b[1] > y1 or b[5] < z0 or b[2] > z1:
+            continue
+        key = (comp_of[name], name, round(b[0]), round(b[1]), round(b[2]))
+        boxes[key] = b
+    return boxes
+
+
+def run(margin=0.0):
+    import tbs_constants as t
+    px, py, ang = t.PIVOT_X, t.PIVOT_YD, math.radians(t.SWING_LOCK_DEG)
+    pts = swing_points()
+    polar = [(math.hypot(x - px, y - py), math.atan2(y - py, x - px), z) for x, y, z in pts]
+    hits = []
+    for (comp, name, *_), b in obstacles().items():
+        x0, y0, z0, x1, y1, z1 = b[0] - margin, b[1] - margin, b[2], b[3] + margin, b[4] + margin, b[5]
+        cs = [(x0, y0), (x0, y1), (x1, y0), (x1, y1)]
+        rmax = max(math.hypot(cx - px, cy - py) for cx, cy in cs)
+        dx = max(x0 - px, 0, px - x1); dy = max(y0 - py, 0, py - y1)
+        rmin = math.hypot(dx, dy)
+        for r, a0, z in polar:
+            if not (z0 <= z <= z1 and rmin <= r <= rmax):
+                continue
+            n = max(2, int(r * ang / 4))                     # ≤4mm of arc per step
+            if any(x0 <= px + r * math.cos(a0 + ang * k / n) <= x1 and y0 <= py + r * math.sin(a0 + ang * k / n) <= y1
+                   for k in range(n + 1)):
+                hits.append((comp, name, b)); break
+    return hits
+
+
+if __name__ == "__main__":
+    margin = float(sys.argv[sys.argv.index("--margin") + 1]) if "--margin" in sys.argv else 0.0
+    hits = run(margin)
+    for comp, name, b in hits:
+        print(f"  SWING HIT  {name:52.52s} [{comp}]  X{b[0]:.0f}-{b[3]:.0f} Yd{b[1]:.0f}-{b[4]:.0f} Z{b[2]:.0f}-{b[5]:.0f}")
+    print(f"transport-swing hits (fixed parts the {int(__import__('tbs_constants').SWING_LOCK_DEG)}° panel swing passes through"
+          f"{f', +{margin:g}mm margin' if margin else ''})={len(hits)}")
+    sys.exit(1 if hits else 0)

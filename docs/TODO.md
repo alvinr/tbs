@@ -29,7 +29,7 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 - [ ] Cooler inlet (2026-12-08): ATTO8 take-off on the inside face + gasketed push-in coupling on the flex + gasketed push-in end cap are in.
   - [ ] Test-fit an 8in gasketed spiral coupling (ECMDI 351924A) and end cap in the ATTO8 collar — they are spiral-duct parts in a flex-duct collar; confirm the gasket grips and seals. Firm both SKUs + prices and the ATTO8 price.
   - [ ] Flex duct: F6IFD8X300 (silver jacket) is catalog-rated indoor-only; the run is outside in the sun — pick an outdoor-rated 8in black-jacket duct or accept the silver jacket.
-  - [ ] Light path: with the cooler running in sun and the duct plugged in, leave a cyanotype test strip at the take-off in the closed container for a session; if it blues, add the baffle stub (parts: baffle-metal-cooler, pending) or a black-lined duct.
+  - [ ] Fabricated light-trap baffle box at the inlet (decided 2026-12-08) — design pending approval; must stay inside the transport-swing clearance (tight bands Z1200–1300, Z1800–2000, Z2200+; check_swing_sweep.py).
 - [x] Lockable cover over X1/X3/X4 — closed 2026-12-08: the ports sit in a recess box inside the envelope; no cover
 
 **Deferred (needs parts / container / build):** BV-01 / BV-03 positive fixing (decide at construction, 2026-12-07) · tote measurements · container corrugation + floor-anchor sub-plates · physical validation tests · firm-at-build prices · blueprint leftovers (front-bar joint crush, right-walkway wall-cleat blank)

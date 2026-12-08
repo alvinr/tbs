@@ -1345,6 +1345,18 @@ def gate_power_panel_layout() -> tuple[bool, list[str]]:
     return (not msgs), (msgs or ["3D panel + Sheets 6/8 all draw the PP_* face layout"])
 
 
+def gate_transport_swing() -> tuple[bool, list[str]]:
+    """The hinged panel + drum bay swing SWING_LOCK_DEG inward for transport, but every model draws them deployed, so
+    the clash checker never sees the swept volume. check_swing_sweep sweeps the swinging assembly (built in-process)
+    and fails any FIXED near-wall part it passes through (transport-removed parts excluded by name)."""
+    sys.path[:0] = [_MODELS]
+    import check_swing_sweep as cs
+    hits = cs.run(0.0)
+    msgs = [f"transport swing passes through {name!r} ({comp}) — move it clear (python3 src/models/check_swing_sweep.py)"
+            for comp, name, _ in hits]
+    return (not msgs), (msgs or ["the 56-degree transport swing clears every fixed near-wall part"])
+
+
 GATES = [
     ("diagrams authored in mm (no canvas scale factor)", gate_diagram_mm_native),
     ("model --send only into its own SketchUp doc; no scripted .skp save", gate_send_guard),
@@ -1371,6 +1383,7 @@ GATES = [
     ("overview defines no re-grown owned builder (aggregation ratchet)", gate_overview_aggregation),
     ("hand-typed money only goes down (raw $ ratchet)", gate_money_ratchet),
     ("external power panel face layout: 3D + Sheets 6/8 == PP_* (one source)", gate_power_panel_layout),
+    ("transport swing (hinged panel + drum, 56 deg) clears fixed near-wall parts", gate_transport_swing),
 ]
 WARNINGS = [
     ("facts-registry agreement", warn_facts),

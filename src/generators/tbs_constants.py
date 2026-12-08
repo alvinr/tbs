@@ -909,8 +909,9 @@ SHELF_STOW_TOP_Z = SHELF_H + SHELF_DEPTH  # 1375 — folded-up (transport) top; 
 # with clearance instead of dropping through it. Shared by the overview 3D model + the
 # 2D pinhole-wall elevation + electrical Sheet 3 so the cord length stays in sync.
 PULL_CORD_BOTTOM_Z = SHELF_H + 105   # 1180 — pull-cord bottom Z (clears the shelf)
-PULL_SW_X  = (780, 840)   # ceiling pull-cord switches D / F, X of each switch body's left edge — the 3D model and every 2D sheet read this;
-                          # in the clear band ahead of the pinhole wall, left of the cooler-inlet take-off flange (X860–1140)
+PULL_SW_X  = (1150, 1205)  # ceiling pull-cord switches D / F, X of each switch body's left edge — the 3D model and every 2D sheet read this;
+                           # between the cooler-inlet take-off (X≤1140) and the power panel (X≥1250), clear of the 56° transport swing
+                           # (which passes within ~60–80mm of the wall at the ceiling left of X~900 — check_swing_sweep.py)
 PULL_SW_YD = 45           # switch body Yd (cords hang 20mm further out)
 
 # ── Chemistry prep tap (pinhole wall, tees off blue supply line) ─────────────

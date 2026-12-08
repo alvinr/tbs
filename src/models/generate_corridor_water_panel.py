@@ -933,7 +933,10 @@ STN_VALVE_ZS = {"fill IBC-1": STN_VALVE_Z, "fill IBC-2": STN_VALVE_Z + 90, "draw
 STN_DRAW_TEE_X = FRONT_X + 221     # 4875 — the draw tee sits right over BV-01's riser (its line rises straight into it)
 STN_DRAW_TEE_Z = STN_TEE_Z - TEE_ELBOW_GAP     # the draw tee (branch down) a full fitting gap below the fill tee (branch up)
 DIP_FOOT_Z = IBC_H_1000 + ov.IBC_PALLET_H + 30   # dip-tube foot, 30mm above the Blue bottle floor — design choice
-SB_FAR_UP_Z = (1310, 2200)    # UPPER far board — backs the Blue valve-station risers; starts above the IBC-2 pallet top (Z1310) so its lower bracket clears it
+SB_NEAR_UP_Z = (1260, 1950)                   # UPPER near board — backs BV-02 (P-05) + BV-07 (P-03) valves + risers; extended DOWN to the Z1300 P-05-inlet brown horizontal and UP to the Z1902 P-03 grey horizontal
+SB_FAR_UP_Z = (SB_NEAR_UP_Z[0], 2200)    # UPPER far board — backs the Blue valve-station risers; bottom level with the near-upper board's
+SB_FAR_UP_BRK_Z0 = IBC_H_1000 + ov.IBC_PALLET_H + 5 + 25   # 1340 — its lower brackets' center: the board foot sits beside the IBC-2
+#   pallet deck (top Z1310), and the bracket's landing leg behind the ply would cut into it, so those brackets sit 5mm above the deck
 X1_CROSS_Z = SB_FAR_UP_Z[1] + RP    # 2211 — the X1 crossing toward the station: over the (lowered) rear panel, then RESTING on the
                                     # far-upper board's top edge, under the frame's top rail (Z2229)
 X1_TAB_Z1 = X1_CROSS_Z - RP - 10    # upper spine's riser tab top: just under the X1 crossing's turn
@@ -988,8 +991,8 @@ SHIRT_CLEAT_N = 2 * len(SHIRT_CLEAT_Z) * SHIRT_CLEAT_PLIES   # 2 Yd edges × 3 s
 # pump risers on that wall P-clip to the board.  FAR (film-plane side): DV-01 recycle + P-02
 # discharge + P-01→ACC-01.  NEAR: P-02 suction (BV-03 mid) + P-05 inlet.
 SB_X0, SB_X1 = FRONT_X + S, BACK_X           # board X span (front post inner +X face → back post inner −X face)
-SB_FAR_Z  = (SHIRT_Z0, 1020)                  # far board Z extent — bottom level with the pump-mount shirt's; tabs auto-relocate to z0+35 / z1-35
 SB_NEAR_Z = (270, 1080)                       # near board Z extent — top raised to back BV-14's upper clip; bottom down to under the IBC-3 tee (Z290) so the lower Brown riser legs clip to it; tabs auto-relocate to z0+35 / z1-35
+SB_FAR_Z  = SB_NEAR_Z                          # far board Z extent — the same size as the near board (one cut); tabs auto-relocate to z0+35 / z1-35
 SB_FAR_SLIT_R = RP + (LC_3225T27["H"] - LC_3225T27["ID"]) / 2 + 3   # 17 — the drop's P-clip loop + 3mm
 SB_FAR_NOTCH = (PXC - SB_FAR_SLIT_R, PXC + SB_FAR_SLIT_R, ACC_PZ - RP - 12, _piz("P-01") + RP + 12)   # far board CLOSED slit: the
 #   P-01 → ACC-01 drop stands one elbow off ACC-01's IN port (Yd1296), 8mm into the board line, so it passes through the slit;
@@ -998,7 +1001,6 @@ SB_FAR_NOTCH = (PXC - SB_FAR_SLIT_R, PXC + SB_FAR_SLIT_R, ACC_PZ - RP - 12, _piz
 SB_FAR_SLIT_CLIP_Z = (500, 700)
 SB_NEAR_NOTCH = (PXC - RP - 12, SB_X1, SB_NEAR_Z[0], 480)   # (x0, x1, z0, z1) — bottom +X corner notched around the ACC-01 Blue outlet drop (X=PXC)
 P05_LIFT_X, P05_CROSS_Z = 4900, 450   # P-05 inlet riser: rise before the pump column (the Blue trunk drops at X=PXC from Z383 to Z200)
-SB_NEAR_UP_Z = (1260, 1950)                   # UPPER near board — backs BV-02 (P-05) + BV-07 (P-03) valves + risers; extended DOWN to the Z1300 P-05-inlet brown horizontal and UP to the Z1902 P-03 grey horizontal
 
 # ── 5mm ply-board CUT sizes (single source for every consumer: this model, the cut sheet, panel_layout).
 #    The board shrinks DOWN into its opening (frame/openings unchanged); positions stay on the opening edge.
@@ -1301,6 +1303,8 @@ def support_boards(sides=("far", "near", "near-upper", "far-upper")):
                                color=draw.C_PLY, cutouts=wins, hole_axis="y"))   # ONE sheet, valve windows routed out
         for px, xdir in ((SB_X0, +1), (SB_X1, -1)):        # front / back post inner face
             for bz in (z0 + 35, z1 - 35):
+                if side == "far-upper" and bz < SB_FAR_UP_BRK_Z0:
+                    bz = SB_FAR_UP_BRK_Z0
                 if side == "near" and SB_NEAR_NOTCH[0] <= px and bz < SB_NEAR_NOTCH[3]:
                     bz = SB_NEAR_NOTCH[3] + 35          # back post: the board starts above the notch
                 # ONE piece of 1×1×3/16 angle: a leg flat on the post inner face (TEK-screwed, SP2) and a

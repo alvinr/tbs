@@ -96,9 +96,8 @@ LED_ENDS = [(620, 100, ov.C_HGT - 40),
             (ov.IBC_COL_X + 60, EQPANEL_YD, ov.C_HGT - 40)]
 SAFE_ENDS = [(sx + 20, 100, ov.C_HGT - 25) for sx in SAFE_XS]
 # Ceiling pull-cord switches (D, G) — in the ~80mm clear band ahead of the pinhole wall, left of the
-# EP + transport-stay anchor. Single-sourced so electrical + overview draw the SAME switches.
-PULL_SW_X = (950, 1030)
-PULL_SW_YD = 45
+# cooler-inlet take-off flange (X860–1140; its collar reaches 140mm into the room). Single-sourced so electrical + overview draw the SAME switches.
+from tbs_constants import PULL_SW_X, PULL_SW_YD    # noqa: E402 — single-sourced (3D + every 2D sheet)
 
 # Fan A on the sealed end wall; Fan B terminates at a fixed WALL BOX (the fan itself is
 # on the swing panel, reached by a flex connector — not part of the rigid conduit).

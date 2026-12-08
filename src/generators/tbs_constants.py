@@ -692,6 +692,13 @@ SWUNG_DOOR_CLEARANCE_MM = round(SWUNG_FRAME_MIN_X - CARGO_DOOR_LEAF_T / 2)
 EVAP_DUCT_X  = 1000    # duct penetration center X (mm) — 150mm left of ext power panel edge
 EVAP_DUCT_Z  = 1900    # duct penetration center Z (mm) — Z-centered with ext power panel
 EVAP_DUCT_D  = 200     # duct outer diameter (mm)
+# Cooler inlet = a Master Flow ATTO8 Air-Tite take-off screwed to the pinhole wall's INSIDE face (collar into the room), so
+# nothing projects past the wall skin; the cooler flex passes through the wall hole and clamps over the collar.
+EVAP_TAKEOFF_FLANGE = 279   # flange, square (11in — retailer listings; the Master Flow catalog gives no dimensions)
+EVAP_TAKEOFF_DEPTH  = 140   # overall depth, flange + collar (5.5in)
+EVAP_TAKEOFF_COLLAR = 203   # collar OD (8in)
+EVAP_WALL_HOLE_D    = 210   # hole through the wall for the flex duct
+EVAP_COVER_PLATE    = 260   # flush exterior cover plate, square — closes the hole for transport / no cooler
 # Physical dimensions (used for transport stowage sizing) — real Hessaire MC18M
 EVAP_W     = 508     # cooler width along X (mm)  — 20 in
 EVAP_D     = 254     # cooler depth along Yd (mm) — 10 in
@@ -900,6 +907,9 @@ SHELF_STOW_TOP_Z = SHELF_H + SHELF_DEPTH  # 1375 — folded-up (transport) top; 
 # with clearance instead of dropping through it. Shared by the overview 3D model + the
 # 2D pinhole-wall elevation + electrical Sheet 3 so the cord length stays in sync.
 PULL_CORD_BOTTOM_Z = SHELF_H + 105   # 1180 — pull-cord bottom Z (clears the shelf)
+PULL_SW_X  = (780, 840)   # ceiling pull-cord switches D / F, X of each switch body's left edge — the 3D model and every 2D sheet read this;
+                          # in the clear band ahead of the pinhole wall, left of the cooler-inlet take-off flange (X860–1140)
+PULL_SW_YD = 45           # switch body Yd (cords hang 20mm further out)
 
 # ── Chemistry prep tap (pinhole wall, tees off blue supply line) ─────────────
 TAP_X          = 1130    # tap X (mm) — relocated LEFT of the shelf (battery bank is to the right) [rev13; was 3729]

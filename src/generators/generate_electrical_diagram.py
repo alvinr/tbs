@@ -27,7 +27,7 @@ from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
                               draw_wr_duplex_outlet, draw_estop_22mm)
 from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W, FAN_DRAW_W, FAN_FRAME_W, FAN_FRAME_H
 from tbs_constants import PH_FNO  # noqa: E402
-from tbs_constants import DIAGRAM_DPI, FONT, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WALL
+from tbs_constants import PULL_SW_X, PULL_SW_YD, DIAGRAM_DPI, FONT, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WALL
 
 # ── Palette ───────────────────────────────────────────────────────────────────
 # All shared palette names (C_OUT/C_CL/C_DIM/C_STEEL/C_ALUM/C_GASKT/C_WALL + equipment
@@ -779,8 +779,8 @@ def draw_sheet2():
             color=C_OUT, zorder=6)
 
     # ── Pull-cord switches — pinhole wall side, near EP ────────────────────
-    PS_X_MM = EP_X - 110   # X position — ceiling-mounted, left of EP (cleared)
-    PS_YD   = 50     # just off pinhole wall
+    PS_X_MM = (PULL_SW_X[0] + PULL_SW_X[1]) / 2 + 20   # pair center (cords at switch X + 20)
+    PS_YD   = PULL_SW_YD     # just off pinhole wall
     PS_SZ   = 80     # symbol radius (mm)
     C_SWITCH = "#E0E0FF"
     for si, (sw_label, sw_x_off) in enumerate([("D", -40), ("F", 40)]):
@@ -1241,7 +1241,7 @@ def draw_sheet3():
            fs=7.0, ha="center")
 
     # ── Pull-cord switches ────────────────────────────────────────────────────
-    PS_X_MM = EP_X - 110   # X position — ceiling-mounted, left of EP (cleared)
+    PS_X_MM = (PULL_SW_X[0] + PULL_SW_X[1]) / 2 + 20   # pair center (cords at switch X + 20)
     PS_Z_MM = C_HGT - 60   # just below trunking
     CORD_HANG_Z = PULL_CORD_BOTTOM_Z  # 1180mm AFF — cord bottom clears the deployed chem shelf
 

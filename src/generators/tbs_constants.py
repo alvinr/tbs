@@ -804,16 +804,18 @@ EP_DISC_Z    = 1045                        # disconnect cluster row Z — main +
 PV_DISC_Z    = EP_DISC_Z                    # PV array-disconnect — in the disconnect cluster row
 
 # ── Solar array — 3× 200W mono on a 30° ground tilt frame (electrical 3D model) ──
-# Ground-placed on the pinhole-wall exterior side (Yd<0), toward the door end so the
-# right edge (X≈2350) stays clear of the pinhole sightline at X=2399. Panels portrait
-# (680 along X), 1480 up the tilt.  Consumed by generate_electrical_model.py.
-SOLAR_PANEL_L  = 1480    # panel long dim (mm) — up the tilt
-SOLAR_PANEL_W  = 680     # panel short dim (mm) — along X
-SOLAR_PANEL_T  = 35      # panel thickness (mm)
+# Ground-placed on the pinhole-wall exterior side (Yd<0), right edge held at SOLAR_ARRAY_X_R (clear of the pinhole
+# sightline at X=2399) and running toward the door end. Renogy RSP200DC (24V-class, eng-specs/RSP200DC-G1_Datasheet.pdf):
+# 1262 × 764 × 30mm, 10.6kg — portrait, 764 along X, 1262 up the tilt, each on a Renogy 50in tilt-mount kit + ground base.
+# Consumed by generate_electrical_model.py.
+SOLAR_PANEL_L  = 1262    # panel long dim (mm) — up the tilt
+SOLAR_PANEL_W  = 764     # panel short dim (mm) — along X
+SOLAR_PANEL_T  = 30      # panel thickness (mm)
 SOLAR_N        = 3       # number of panels
 SOLAR_TILT_DEG = 30      # tilt from horizontal (facing away from the container)
 SOLAR_GAP      = 30      # gap between panels along X (mm)
-SOLAR_ARRAY_X  = 250     # array left edge X (mm) — door end; right edge ≈2350 < pinhole 2399
+SOLAR_ARRAY_X_R = 2350   # array right edge X (mm) — held clear of the pinhole at X=2399
+SOLAR_ARRAY_X  = SOLAR_ARRAY_X_R - (SOLAR_N * SOLAR_PANEL_W + (SOLAR_N - 1) * SOLAR_GAP)   # −2 — left edge, at the door end
 SOLAR_ARRAY_YD = -900    # array near-edge stand-off from the pinhole wall (mm, exterior)
 SOLAR_ARRAY_Z  = 0       # array base on the ground
 

@@ -2058,7 +2058,7 @@ def draw_sheet6():
     sarrow(ax_c, 33, row_top + 4.5, 45, col=C_MC4)
     ax_c.text(39, row_top + 6.5, "MC4", fontsize=6, color=C_MC4,
               ha="center", **FONT)
-    ax_c.text(39, row_top + 9.6, "30A fuse / string · 3-way combiner", fontsize=4.6,
+    ax_c.text(39, row_top + 9.6, "15A fuse / string · 3 strings to the wall", fontsize=4.6,
               color=C_MC4, ha="center", va="bottom", **FONT)
 
     sbox(ax_c, 45, row_top, 30, 9,

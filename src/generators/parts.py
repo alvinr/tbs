@@ -627,9 +627,10 @@ PARTS: list[Part] = [
     # (reconciles to EXPECTED['power'] $2,350 within tolerance). Demonstrates the procurement-real
     # granularity the by-type/by-supplier BOM needs. ═══
     # — Solar & battery (primary power), ≈$1,329 —
-    Part("solar-panel-200w", "Solar panel, 200W monocrystalline 12V (Renogy RSP200D)", "electrical-power",
-         "electrical", 3, "ea", 169.99, 169.99, "Off Grid Stores", "Renogy", part_no="RSP200D-US",
-         url="https://offgridstores.com/products/renogy-200-watt-12-volt-monocrystalline-solar-panel"),
+    Part("solar-panel-200w", "Solar panel, 200W N-type monocrystalline 24V (Renogy RSP200DC)", "electrical-power",
+         "electrical", 3, "ea", 179.99, 179.99, "Renogy", "Off Grid Stores", part_no="RSP200DC-US",
+         spec="Renogy RSP200DC (eng-specs/RSP200DC-G1_Datasheet.pdf): 1262 × 764 × 30mm, 10.6kg; Vmp 31.03V / Imp 6.45A, Voc 37.44V / Isc 6.85A, max series fuse 15A, 700mm 14 AWG leads with solar connectors. 24V-class so the Victron MPPT keeps its ~5V start-up headroom over a LiFePO4 bank in desert heat; 3 in parallel = ~20.6A Isc, Voc ~41V cold (< the MPPT's 100V). Renogy $179.99 (2026-12-08).",
+         url="https://renogy.com/products/200w-n-type-high-efficiency-solar-panel"),
     Part("mppt-100-50", "Victron SmartSolar MPPT 100/50 charge controller", "electrical-power",
          "electrical", 1, "ea", 193.80, 193.80, "Powerwerx", "altE Store", part_no="SCC110050210",
          url="https://powerwerx.com/victron-scc110050210-smartsolar-mppt-10050"),
@@ -646,16 +647,18 @@ PARTS: list[Part] = [
     Part("cooler-ac-outlet", "Cooler AC outlet — WR duplex receptacle + in-use cover", "electrical-distribution",
          "electrical", 1, "set", 24.51, 24.51, "Home Depot", part_no="W5320-T0W", url="https://www.homedepot.com/p/202078774",
          spec="Circuit-E cooler outlet on the ep-ext-enclosure — the cooler plugs in here. Leviton W5320-T0W 15A/125V tamper+weather-resistant duplex receptacle ($5.43) + Leviton 5981-UCL raintight while-in-use device-mount cover ($19.08) = $24.51. NOT a GFCI receptacle — the GFCI is upstream at the Victron inverter. Mounts through a 1-gang cutout in the enclosure wall (device-mount cover, no box needed)."),
-    Part("solar-mount-frame", "Solar panel adjustable tilt mount set (per panel)", "electrical-power",
-         "electrical", 3, "ea", 35.99, 35.99, "Amazon", "Renogy", part_no="RNG-MTS-TMB-G1-US",
-         url="https://www.amazon.com/Renogy-Adjustable-Solar-Panel-Brackets/dp/B07CSKFWK7", spec="One adjustable tilt-bracket set per 200W panel (4 fixed + 2 tilt L-brackets, rated to 220W) — 3 sets for the 3-panel array."),
+    Part("pv-string-fuse", "In-line MC4 PV fuse holder + 15A fuse (per string)", "electrical-power",
+         "electrical", 3, "ea", 8, 15, "Renogy", "Amazon", spec="One per panel on its + lead at the array: with 3 strings in parallel a faulted panel can be back-fed ~17A (2 × Isc × 1.25) by the others, above the RSP200DC's 15A max series fuse rating, so each string is fused at 15A (NEC 690.9). Est; SKU pending."),
+    Part("solar-mount-frame", "Solar panel tilt mount kit, 50in (per panel) + ground base", "electrical-power",
+         "electrical", 3, "ea", 60, 90, "Renogy", "Off Grid Stores", part_no="RNG-MTS-TMB (50in)",
+         url="https://www.renogy.com/collections/mounts-brackets/products/rv-tilt-mount-brackets", spec="One Renogy RV tilt-mount kit per panel, 50in length (4 fixed + 2 tilt L-brackets, M8 knobs/wing nuts, M6 bolts; 0–90° portrait) — the 28in kit's manual lists only ≤100W panels as compatible; Renogy lists the 50in for panels up to 550W (confirm the RSP200DC fit with Renogy). The kit is made for an RV roof (no surface bolts), so each panel also gets a ground base (2 × aluminum angle runners the brackets bolt to). 3 kits. Kit price pending (~$35–50) + base ~$25–40 est."),
     Part("pv-cable-10awg", "PV cable 10 AWG + MC4 connectors (11 ft extension pair)", "electrical-distribution",
          "electrical", 1, "lot", 30, 30, "Signature Solar", part_no="1534034", url="https://signaturesolar.com/11ft-10awg-pv-wire-extension-black-red/",
          spec="Signature Solar 1534034 — 11 ft 10 AWG PV wire extension (black + red), male/female MC4 both ends, 30A, outdoor/waterproof (Pacific Coast Wire). Array → MPPT. $30 firm (2026-07-30)."),
     Part("pv-array-disconnect", "PV array disconnect — Blue Sea 6006 DC battery switch (NEC 690.13)",
          "electrical-power", "electrical", 1, "ea", 33.60, 33.60, "Waytek Wire", part_no="6006",
          url="https://www.waytekwire.com/product/blue-sea-systems-6006-m-series-battery-switch",
-         spec="Blue Sea 6006 m-Series single-circuit ON/OFF DC battery switch — load-break disconnect on the PV array + (array → MPPT). 300A / 48V DC (≫ our ~22V Voc / ~30A Isc = ~38A required; the array is 3×200W in PARALLEL, 12V nominal, not a high-V string). 2× M10 tin-copper studs (ring lugs), 55×55mm face × 64mm deep, isolating cover with snap-off sides = wire access any direction. Mounts on the EP backboard's IP65 disconnect cluster (with the main disconnect + master pump switch) — the array cables run from the power-panel-box MC4 bulkheads to here."),
+         spec="Blue Sea 6006 m-Series single-circuit ON/OFF DC battery switch — load-break disconnect on the PV array + (array → MPPT). 300A / 48V DC (≫ our ~37V Voc / ~21A Isc; the array is 3× 200W 24V-class panels in PARALLEL, not a high-V string). 2× M10 tin-copper studs (ring lugs), 55×55mm face × 64mm deep, isolating cover with snap-off sides = wire access any direction. Mounts on the EP backboard's IP65 disconnect cluster (with the main disconnect + master pump switch) — the array cables run from the power-panel-box MC4 bulkheads to here."),
     # power-panel-plate + power-panel-gasket RETIRED 2026-07-28 — the external power panel is now a proper
     # IP-rated McMaster enclosure (ep-ext-enclosure) with its own sealed lid + gasket, superseding the
     # flush aluminum face plate + neoprene gasket. See ep-ext-enclosure.
@@ -679,7 +682,7 @@ PARTS: list[Part] = [
          "electrical", 8, "ea", 4.51 / 100, 4.51 / 100, "McMaster-Carr", part_no="91455A120", url="https://www.mcmaster.com/91455a120/", spec="Flat washers (2/bolt) — panel mount. $4.51/pack of 100."),
     Part("mc4-bulkhead", "MC4 bulkhead passthrough pairs, IP67 panel-mount", "electrical-distribution",
          "electrical", 3, "pair", 2.99, 2.99, "Powerwerx", part_no="MC4-Bulkhead", url="https://powerwerx.com/mc4-bulkhead-passthrough-solar-input",
-         spec="Powerwerx MC4 bulkhead passthrough (+/− pair), threaded panel-mount into the ep-ext-enclosure wall — one pair per panel (3× 200W parallel array enters on 3 separate MC4 pairs, each ~15A, within the 30A MC4 rating; combined inside on the disconnect/busbar, NOT on one over-rated MC4). Passthrough = MC4 both sides, so add short MC4→ring-lug pigtails inside to land on the Blue Sea studs."),
+         spec="Powerwerx MC4 bulkhead passthrough (+/− pair), threaded panel-mount into the ep-ext-enclosure wall — one pair per panel (3× 200W parallel array enters on 3 separate MC4 pairs, each ~7A, within the 30A MC4 rating; combined inside on the disconnect/busbar, NOT on one over-rated MC4). Passthrough = MC4 both sides, so add short MC4→ring-lug pigtails inside to land on the Blue Sea studs."),
     # — Distribution & wiring, ≈$1,016 —
     Part("fuse-block-5026", "Blue Sea 5026 fuse block, 12-circuit ST-blade", "electrical-distribution",
          "electrical", 1, "ea", 59.40, 59.40, "Off Grid Stores", "West Marine", part_no="5026",

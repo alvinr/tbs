@@ -25,7 +25,7 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 
 **P4 — Design explorations (start only on request)**
 - [x] Externally mounted components inside the shipping envelope (X-ports + EP box done 2026-12-08; the rest parked by decision)
-- [ ] Solar-panel stowage + tie-downs · parts.py zone tags + BOM zone filter
+- [~] Solar-panel stowage + tie-downs (2026-12-08: panels → RSP200DC 1262 × 764 × 30; stow leaning against the pinhole-wall filter skid — layout pending; confirm the 50in tilt-mount kit fits the RSP200DC with Renogy; firm the 15A string-fuse SKU) · parts.py zone tags + BOM zone filter
 - [~] Cooler inlet (2026-12-08): fabricated two-turn light-trap baffle box on the pinhole wall's inside face (Ventilation Sheet 5, owned by em.cooler_inlet() like the fans) + gasketed push-in coupling on the flex + gasketed push-in end cap. Clears the 56° transport swing (check_swing_sweep.py).
   - [ ] Firm the 8in gasketed coupling + end cap SKUs/prices (ECMDI 351924A family) and size the box's seat ring to the coupling as bought.
   - [ ] Flex duct: F6IFD8X300 (silver jacket) is catalog-rated indoor-only; ThermoHose 1399 (outdoor, UV) is the candidate — confirm it is opaque in sun.

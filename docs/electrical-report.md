@@ -61,15 +61,15 @@ The whole 12V DC system as a traditional symbol-based electrical schematic — e
 
 | Parameter | Specification |
 |-----------|--------------|
-| Panels | 3 × 200W monocrystalline, 12V nominal |
-| Configuration | 3 panels in parallel (12V, 30A combined Isc) |
-| Mounting | Ground-mounted tilt frame (30° from horizontal) or roof rack |
+| Panels | 3 × Renogy RSP200DC 200W N-type monocrystalline, 24V-class (Vmp 31V, Voc 37.4V, Isc 6.85A; 1262 × 764 × 30mm, 10.6kg) |
+| Configuration | 3 panels in parallel (~31V, ~20.6A combined Isc) into the Victron MPPT 100/50 — the 24V-class panels keep the MPPT's start-up headroom over the battery in desert heat |
+| Mounting | One Renogy 50in tilt-mount kit per panel on a ground base, 30° from horizontal; array right edge at X=2,350 (clear of the pinhole), running to the door end |
 | Orientation | Due south (azimuth 180°) |
 | Cable | 10 AWG PV cable, MC4 connectors |
-| Combiner | 3-way MC4 branch connector + 30A inline fuse per string |
-| **PV disconnect** | **Blue Sea 6006 DC battery switch (300 A / 48 V DC — sized against the array's ~30 A / ~22 V, since the panels are 3× parallel at 12 V nominal, not a high-voltage string), readily accessible at the power panel** — isolates the array from the MPPT for service/fault ([NEC 690.13](https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70)). MC4 connectors are **not** load-break rated, and the external E-stop kills only the battery side — this kills the charge side |
+| String fuses | 15A in-line MC4 fuse on each panel's + lead (the panel's max series fuse is 15A; 3 strings in parallel can back-feed a fault ~17A) — the strings stay separate to the wall on 3 MC4 bulkhead pairs |
+| **PV disconnect** | **Blue Sea 6006 DC battery switch (300 A / 48 V DC — sized against the array's ~21 A / ~37 V, since the panels are 3× parallel 24V-class, not a high-voltage string), readily accessible at the power panel** — isolates the array from the MPPT for service/fault ([NEC 690.13](https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70)). MC4 connectors are **not** load-break rated, and the external E-stop kills only the battery side — this kills the charge side |
 | Wall entry | Via the external power-panel enclosure (§5.4) — the PV cables join the single sealed wall-bundle penetration |
-| Approximate cost | ~$400 (panels) + ~$80 (mounting hardware) + ~$34 (PV disconnect — Blue Sea 6006) |
+| Approximate cost | ~$540 (panels) + ~$205–315 (tilt-mount kits, ground bases, string fuses) + ~$34 (PV disconnect — Blue Sea 6006) |
 
 **Siting:** the panels are ground-mounted on south-facing ground adjacent the container ([Operating Manual §1.5](operating-manual.md)). A 30° tilt is optimal at Palm Springs latitude (33°N) for the year-round average; a summer-only deployment gets higher peak output at 20°.
 
@@ -370,10 +370,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$3,612<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$3,793<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$262<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,110<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,291<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

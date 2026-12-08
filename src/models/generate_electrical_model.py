@@ -712,6 +712,7 @@ def cooler():
                        cw, cd, ch, color=draw.C_EVAP)]
     p.append(draw.ruby_coil_cord("Cct E cooler cord (panel GFCI -> cooler, flexible)",
                                [(gfci_x, face_y - 10, gfci_z),
+                                (gfci_x, -WALL - 60, gfci_z),          # straight out of the recessed pan first
                                 (inx, cyd + cd / 2, ch - 70)],
                                r=5, color="#E8884A"))
     return '\n'.join(p)

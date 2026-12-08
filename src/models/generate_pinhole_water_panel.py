@@ -22,7 +22,7 @@ import generate_walkway_model as wm   # walkway builders (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 import generate_corridor_water_panel as cp
 import generate_spraybar_model as sb        # owns spray_bar() (Phase 1)
-from tbs_constants import PRINTS_NO_RECYCLE, PRINTS_PER_RESUPPLY, RECYCLE_SUPPLY_GAIN_PCT, PWP_SV02_Z
+from tbs_constants import PRINTS_NO_RECYCLE, PRINTS_PER_RESUPPLY, RECYCLE_SUPPLY_GAIN_PCT, PWP_SV02_Z, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)        # the new corridor plumbing panel (same connected system)
 
 # ── Sketchfab upload metadata (stamped onto the model on every --send) ────────
@@ -556,6 +556,9 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
     (cp.SB_X0 + cp.BW_CUT / 2, cp.YD_NEAR + cp.EQT, sum(cp.SB_NEAR_UP_Z) / 2, "Pump-run board\n(near-upper)", -700, 0, 250),
     (cp.SB_X0 + cp.BW_CUT / 2, cp.YD_FAR - cp.EQT, sum(cp.SB_FAR_Z) / 2, "Pump-run board\n(far)", -800, 0, -200),
     (cp.SB_X0 + cp.BW_CUT / 2, cp.YD_FAR - cp.EQT, sum(cp.SB_FAR_UP_Z) / 2, "Pump-run board\n(far-upper)", -800, 0, 300),
+    # ── steel L-brackets (tip on the bracket) ──
+    (cp.BACK_X + cp.EQT + STEEL_ANGLE_LEG / 2, cp.YD_NEAR + cp.S + STEEL_ANGLE_T / 2, cp.SHIRT_CLEAT_Z[0] + cp.SHIRT_CLEAT_H / 2, "Rear-panel L-bracket\n(RP1-3, x6)", 300, 0, -400),
+    (cp.SB_X0 + STEEL_ANGLE_LEG / 2, cp.YD_NEAR - STEEL_ANGLE_T / 2, cp.SB_NEAR_Z[0] + 35, "Support L-bracket\n(SP1/SP2, x16)", -600, 0, -300),
     # ── Phase-2 skid row under the filters (P-04 · SV-02 · DV-02, relocated from the corridor) — leaders +Yd ──
     (ov.PWP_FILTER_X1, SROW_YD, SROW_Z0 + cp.PVB_H / 2, "P-04\n(tray drain)", 0, 470, -180),
     (ov.PWP_FILTER_X2, SROW_YD, SROW_Z0 + 162, "SV-02\n(sample)", 0, 470, -120),
@@ -988,8 +991,9 @@ def build():
                          ("Skid plumbing", "Kit", skid_plumbing),
                          ("Person (scale)", "Scale", person),
                          ("Other pinhole-wall equipment", "Pinhole Equipment", other_equipment),
-                         ("Corridor frame (deep box)", "Corridor Frame", cp.frame),
+                         ("Corridor frame (deep box)", "Corridor Frame", lambda: cp.frame(brackets=False)),
                          ("Corridor rear panel", "Corridor Panel", cp.rear_panel),
+                         ("Corridor rear-panel brackets", "Corridor Panel", cp.rear_panel_brackets),
                          ("Corridor equipment", "Corridor Equipment", lambda: cp.equipment(sump_on_skid=True)),
                          ("Corridor plumbing", "Corridor Plumbing", lambda: cp.plumbing(sump_on_skid=True)),
                          ("Corridor drains + X-ports", "Corridor Drains", lambda: cp.drains_ports(sump_on_skid=True)),
@@ -1031,9 +1035,10 @@ model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.era
 perim = model.layers["Walkway Perimeter"] || model.layers.add("Walkway Perimeter")
 model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.layer = perim if g.valid? && g.name =~ /^(Cantilever (Near|Far)|Left cantilever|Left floor-anchor|Walkway (Near|Left))/ }} }}
 # every plywood part (corridor rear panel, pump shirt, spine, support boards, skid backing, standoff / spacer /
-# mounting blocks) and the angle brackets that fix the ply to the frame on its own tag, so the "Plumbing" scene can show the routing without the ply in front of it
+# mounting blocks) on its own tag, so the "Plumbing" scene can show the routing without the ply in front of it; the steel
+# L-brackets stay on their component tags so that scene still shows what holds the ply
 ply = model.layers["Plywood"] || model.layers.add("Plywood")
-model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.layer = ply if g.valid? && g.name =~ /\\(\\d+mm( exterior)? ply|ply offcut|ply shirt|Shirt-to-panel spacer block|Pump-run support board|backing spine|Rear-panel bracket|Support L-bracket/ }} }}
+model.definitions.each {{ |d| d.entities.grep(Sketchup::Group).each {{ |g| g.layer = ply if g.valid? && g.name =~ /\\(\\d+mm( exterior)? ply|ply offcut|ply shirt|Shirt-to-panel spacer block|Pump-run support board|backing spine/ }} }}
 # in-model callout labels on the 'Labels' tag (shown only in the Labeled scene)
 {labels_ruby()}
 v = model.active_view

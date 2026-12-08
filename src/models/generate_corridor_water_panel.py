@@ -181,7 +181,7 @@ def diverter(name, cx, cy, cz, run="x", branch="z-", handle="y+", color=None):
     return "\n".join(p)
 
 
-def frame(part="all"):
+def frame(part="all", brackets=True):
     """Deep 4-leg box (uprights + butt-jointed rings + feet) with REAR-panel brackets only.
 
     part="posts" emits the skeleton (uprights + bottom ring + feet + rear-panel brackets);
@@ -237,17 +237,26 @@ def frame(part="all"):
             p.append(draw.ruby_box("Foot plate", px0, y0, pt, fp, fd, ft, color=draw.C_STEEL))   # foot ON the sub-plate
             for dx in (-bpc, bpc):
                 p.append(draw.ruby_bolt("Foot→plate bolt M12", px0 + fp / 2 + dx, by, pt, ft, radius=7, axis="z", color=C_BOLT, head="far", nut=None))  # FA2 into the sub-plate boss
-        # REAR-panel mount brackets (on the back uprights, behind the panel): ONE piece of 1×1×3/16 angle
-        # (the walkway bearer stock) — the upstand behind the ply and the leg running toward the sealed end, flat
-        # on the upright's inboard face (all of it on steel, welded RP2).  Each sits at a shirt spacer block's
-        # height: RP1 screws the upstand to the rear panel; RP3, from the corridor, runs shirt → block → rear panel.
-        bw, L, T = 60, STEEL_ANGLE_LEG, STEEL_ANGLE_T     # bracket height (Z) · leg · thickness
-        xc = BACK_X + EQT                                  # inner corner X — upstand directly behind the ply
-        for py, sy, zs in ((YD_NEAR + S, +1, SHIRT_CLEAT_Z), (YD_FAR - S, -1, SHIRT_CLEAT_Z_FAR)):
-            for bz in (z + SHIRT_CLEAT_H / 2 for z in zs):
-                prof = [(xc, py), (xc + L, py), (xc + L, py + sy * T), (xc + T, py + sy * T),
-                        (xc + T, py + sy * L), (xc, py + sy * L)]
-                p.append(draw.ruby_prism("Rear-panel bracket (1×1×3/16 angle)", prof, bz - bw / 2, bw, color=draw.C_STEEL))
+        if brackets:
+            p.append(rear_panel_brackets())
+    return "\n".join(p)
+
+
+def rear_panel_brackets():
+    """REAR-panel mount brackets (on the back uprights, behind the panel). Part of frame() by default;
+    a model that ghosts the frame builds these separately (frame(brackets=False)) so they stay solid."""
+    p = []
+    # REAR-panel mount brackets (on the back uprights, behind the panel): ONE piece of 1×1×3/16 angle
+    # (the walkway bearer stock) — the upstand behind the ply and the leg running toward the sealed end, flat
+    # on the upright's inboard face (all of it on steel, welded RP2).  Each sits at a shirt spacer block's
+    # height: RP1 screws the upstand to the rear panel; RP3, from the corridor, runs shirt → block → rear panel.
+    bw, L, T = 60, STEEL_ANGLE_LEG, STEEL_ANGLE_T     # bracket height (Z) · leg · thickness
+    xc = BACK_X + EQT                                  # inner corner X — upstand directly behind the ply
+    for py, sy, zs in ((YD_NEAR + S, +1, SHIRT_CLEAT_Z), (YD_FAR - S, -1, SHIRT_CLEAT_Z_FAR)):
+        for bz in (z + SHIRT_CLEAT_H / 2 for z in zs):
+            prof = [(xc, py), (xc + L, py), (xc + L, py + sy * T), (xc + T, py + sy * T),
+                    (xc + T, py + sy * L), (xc, py + sy * L)]
+            p.append(draw.ruby_prism("Rear-panel bracket (1×1×3/16 angle)", prof, bz - bw / 2, bw, color=draw.C_STEEL))
     return "\n".join(p)
 
 

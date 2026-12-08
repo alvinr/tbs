@@ -891,7 +891,8 @@ def solar_array():
                                  (jx + s * PAIR, SOLAR_ARRAY_YD - 50, SOLAR_ARRAY_Z + 60),  # converge into the pair
                                  (jx + s * PAIR, -WALL_T - 30,        SOLAR_ARRAY_Z + 60),  # bonded run toward panel
                                  (pmid + s * PAIR, -WALL_T - 30,      mc4_z),               # bonded, diagonal up
-                                 (PWR_PANEL_X + panel_uf * PWR_PANEL_W, -WALL_T - 30, mc4_z)],  # split to its MC4 column
+                                 (PWR_PANEL_X + panel_uf * PWR_PANEL_W, -WALL_T - 30, mc4_z),   # split to its MC4 column
+                                 (PWR_PANEL_X + panel_uf * PWR_PANEL_W, PWR_PANEL_FACE_Y - 20, mc4_z)],   # into the recess onto the MC4 stub tip
                                 r=5, coil_r=13, color=col))
     return '\n'.join(p)
 

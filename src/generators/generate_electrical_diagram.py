@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch
 import os
-from tbs_constants import IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
+from tbs_constants import IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, draw_pipe_path, LBL_BG
 from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
@@ -1769,28 +1769,23 @@ def draw_sheet6():
 
     # MC4 connector layout
     MC4_R    = 8              # MC4 bulkhead connector radius
-    MC4_X    = 70             # MC4 column X from panel left edge
-    MC4_GAP  = 25             # gap between + and - in a pair
+    MC4_X    = sum(PP_MC4_XS) / 2          # MC4 column X from panel left edge
+    MC4_GAP  = PP_MC4_XS[1] - PP_MC4_XS[0]  # gap between + and - in a pair
     MC4_PITCH = 0.14 * PWR_PANEL_H   # vertical pitch between pairs — matches the 3D MC4_PAIR_VF (0.36/0.5/0.64)
     MC4_DEPTH = 40            # MC4 bulkhead protrusion behind plate (mm)
 
     # NEMA inlet
-    NEMA_W   = 55             # NEMA receptacle width
-    NEMA_H   = 45             # NEMA receptacle height
-    NEMA_X   = 195            # NEMA left edge from panel left edge
-    NEMA_Y   = 153            # NEMA bottom edge (upper-right of the face, clear of the tightened MC4 column)
+    NEMA_X, NEMA_Y, NEMA_W, NEMA_H = PP_INLET   # shore-inlet cutout: left, bottom, w, h
     NEMA_DEPTH = 45           # NEMA body protrusion behind plate (mm)
 
     # AC outlet position (Circuit E — evap cooler, 120V) — repurposed DT_* anchors
     DT_R     = 10             # connector body radius (mm)
-    DT_X     = 230            # center X from panel left edge
-    DT_Y     = 90             # center Y — raised 25mm (clears the NEMA inlet above)
+    DT_X, DT_Y = PP_DUPLEX[0], PP_DUPLEX[1]   # duplex center
     DT_DEPTH = 30             # body protrusion behind plate (mm)
     C_DT     = "#E8884A"      # orange — matches pump/cooler circuit color
 
     # Emergency cut-off (E-stop) — external battery kill; trips the battery contactor
-    ESTOP_X      = 150        # center X from panel left edge (open plate center)
-    ESTOP_Y      = 100        # center Y — plate vertical center
+    ESTOP_X, ESTOP_Y = PP_ESTOP_XY   # E-stop center
     ESTOP_R      = 20         # red mushroom dome radius (≈40mm button)
     ESTOP_RING_R = 26         # safety-yellow collar radius
     ESTOP_DEPTH  = 55         # contact-block protrusion behind plate (mm)
@@ -1968,15 +1963,17 @@ def draw_sheet6():
     draw_rect(ax_b, face_x1, plate_h_draw - 3, hood_d, 3, fc=C_STEEL, color=C_OUT, lw=1.0, zorder=6)
 
     # ── Face-mounted devices: mate face OUT into the recess, body + wiring INTO the hood ──
-    def face_conn(cy, hh, body_fc, body_ec, lead_col, lead_ls="-", cover=False, out=conn_out):
+    lab_x = face_x1 + hood_d + 34                 # interior label column, right of the hood
+    def face_conn(cy, hh, body_fc, body_ec, lead_col, lead_ls="-", cover=False, out=conn_out, lead_dx=10, lead_y=-14, lead_lbl=""):
         draw_rect(ax_b, face_x0 - out * (0.7 if cover else 1.0), cy - hh / 2, out * (0.7 if cover else 1.0), hh,
                   fc=body_fc, color=body_ec, lw=1.0, zorder=5)
         draw_rect(ax_b, face_x1, cy - hh * 0.42, conn_in, hh * 0.84, fc=body_fc, color=body_ec, lw=0.8, zorder=4.5)
         if cover:
             ax_b.add_patch(mpatches.FancyBboxPatch((face_x0 - out, cy - hh * 0.72), out * 0.3, hh * 1.44,
                 boxstyle="round,pad=1,rounding_size=4", fc="#EAF4FF", ec="#5A7A9A", lw=1.2, alpha=0.6, zorder=5.6))
-        ax_b.plot([face_x1 + conn_in, face_x1 + conn_in + 10, face_x1 + conn_in + 10],
-                  [cy, cy, -30], color=lead_col, lw=2.4, ls=lead_ls, zorder=5)   # down and out the hood's open bottom
+        ax_b.plot([face_x1 + conn_in, face_x1 + conn_in + lead_dx, face_x1 + conn_in + lead_dx, lab_x - 4],
+                  [cy, cy, lead_y, lead_y], color=lead_col, lw=2.4, ls=lead_ls, zorder=5)   # down out the hood's open bottom
+        ax_b.text(lab_x, lead_y, lead_lbl, color=lead_col, fontsize=7, fontweight="bold", va="center", ha="left", **FONT, zorder=7)
 
     q = sec_h / 4
     mc4_cy = q * 1
@@ -1985,12 +1982,18 @@ def draw_sheet6():
         scy = mc4_cy + k * mc4_dz
         draw_rect(ax_b, face_x0 - conn_out * 0.5, scy - 3 * mm_v, conn_out * 0.5, 6 * mm_v, fc="#C0E8C0", color=C_MC4, lw=0.9, zorder=5)
         draw_rect(ax_b, face_x1, scy - 2.5 * mm_v, conn_in, 5 * mm_v, fc="#C0E8C0", color=C_MC4, lw=0.7, zorder=4.5)
-    ax_b.plot([face_x1 + conn_in + 20, face_x1 + conn_in + 20], [mc4_cy + mc4_dz, -30], color=C_MC4, lw=1.8, zorder=5)
+    bus_x = face_x1 + conn_in + 22                  # PV busbar: the 3 pairs converge, one combined feed out the bottom
+    for k in (-1, 0, 1):
+        ax_b.plot([face_x1 + conn_in, bus_x], [mc4_cy + k * mc4_dz, mc4_cy], color=C_MC4, lw=1.3, zorder=5)
+    ax_b.add_patch(mpatches.Circle((bus_x, mc4_cy), 4 * mm_v, fc=C_MC4, ec=C_OUT, lw=0.8, zorder=6))
+    ax_b.text(bus_x + 4, mc4_cy + 8, "PV busbar", color=C_MC4, fontsize=5.5, ha="left", va="bottom", **FONT, zorder=7)
+    ax_b.plot([bus_x, bus_x, lab_x - 4], [mc4_cy, -36, -36], color=C_MC4, lw=1.8, zorder=5)
+    ax_b.text(lab_x, -36, "→ MPPT", color=C_MC4, fontsize=7, fontweight="bold", va="center", ha="left", **FONT, zorder=7)
     C_SHORE, C_SHORE_BODY   = C_AC, "#EBD494"
     C_OUTLET, C_OUTLET_BODY = "#E8884A", "#F6C79E"
     inlet_cy, outlet_cy = q * 3.1, q * 2.1
-    face_conn(inlet_cy, 11 * mm_v, C_SHORE_BODY, C_SHORE, C_SHORE, cover=True)
-    face_conn(outlet_cy, 11 * mm_v, C_OUTLET_BODY, C_OUTLET, C_OUTLET, lead_ls="--", cover=True, out=conn_out * 0.9)
+    face_conn(inlet_cy, 11 * mm_v, C_SHORE_BODY, C_SHORE, C_SHORE, cover=True, lead_dx=8, lead_y=-14, lead_lbl="→ CHARGER")
+    face_conn(outlet_cy, 11 * mm_v, C_OUTLET_BODY, C_OUTLET, C_OUTLET, lead_ls="--", cover=True, out=conn_out * 0.9, lead_dx=15, lead_y=-25, lead_lbl="← CCT E (inverter)")
     es_cy = q * 0.4
     draw_rect(ax_b, face_x0 - conn_out * 0.85, es_cy - 4 * mm_v, conn_out * 0.85, 8 * mm_v, fc=C_ESTOP, color=C_OUT, lw=0.8, zorder=5.4)
     ax_b.add_patch(mpatches.Circle((face_x0 - conn_out * 0.85, es_cy), 5.5 * mm_v, fc=C_ESTOP, ec=C_OUT, lw=1.0, zorder=5.6))
@@ -2002,8 +2005,7 @@ def draw_sheet6():
     ax_b.text((crest_x + face_x1 + hood_d) / 2, sec_h + 80, "VIEW B — CROSS-SECTION (RECESSED PAN)",
               ha="center", va="bottom", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
     ax_b.text(face_x0 - conn_out - 4, es_cy, "E-STOP", color=C_ESTOP, fontsize=6.5, fontweight="bold", va="center", ha="right", **FONT, zorder=7)
-    ax_b.text(face_x1 + conn_in + 24, -26, "cables in from below\n(→ MPPT / charger / ← CCT E)", color=C_DIM, fontsize=6,
-              va="top", ha="left", **FONT, zorder=7)
+    ax_b.text(face_x1 + 2, -44, "cables enter the hood from below", color=C_DIM, fontsize=6, va="top", ha="left", **FONT, zorder=7)
     leader(ax_b, face_x0 + face_t / 2, plate_h_draw * 0.82, face_x1 + hood_d + 40, sec_h + 40,
            f"FACE PLATE {PLATE_T}mm — {PWR_PANEL_FACE_Y}mm inside the wall\n(devices surface-mounted + gasketed)",
            fs=6, color=C_OUT, ha="left", arrow_style="-|>", font=FONT)
@@ -2377,13 +2379,13 @@ _BOX_CW, _BOX_CH = PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H  # 280 × 180 wall cut
 _BOX_FL = (PWR_PANEL_W - PWR_PANEL_CUTOUT_W) // 2          # 30mm flange overlap / side
 # face cut layout (single source — MIRRORS draw_sheet6 View A; used by sheets 8 + 9)
 _BOX_MI, _BOX_MD = 15, 6                                   # 4× M6 mounting holes, corner inset / Ø
-_MC4_X, _MC4_GAP, _MC4_D = 70, 25, 17
+_MC4_X, _MC4_GAP, _MC4_D = sum(PP_MC4_XS) / 2, PP_MC4_XS[1] - PP_MC4_XS[0], 17
 _MC4_PITCH = 0.14 * PWR_PANEL_H                            # pitch between pairs — matches 3D MC4_PAIR_VF (0.36/0.5/0.64)
 _MC4_Y0 = PWR_PANEL_H / 2 - _MC4_PITCH                     # bottom row (= 0.36·H)
 _MC4_Y2 = PWR_PANEL_H / 2 + _MC4_PITCH                     # top row    (= 0.64·H)
-_NEMA_X, _NEMA_Y, _NEMA_W, _NEMA_H = 195, 153, 55, 45
-_DUP_X, _DUP_Y, _DUP_W, _DUP_H = 227, 90, 46, 84   # X set so the duplex right edge (250) aligns with the shore-inlet right edge
-_EST_X, _EST_Y, _EST_D = 150, 100, 22.5
+_NEMA_X, _NEMA_Y, _NEMA_W, _NEMA_H = PP_INLET
+_DUP_X, _DUP_Y, _DUP_W, _DUP_H = PP_DUPLEX
+_EST_X, _EST_Y, _EST_D = *PP_ESTOP_XY, 22.5
 
 
 def draw_sheet8():

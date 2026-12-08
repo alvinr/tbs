@@ -1296,6 +1296,55 @@ def gate_label_leaders() -> tuple[bool, list[str]]:
     return (not msgs), (msgs or ["every model label leader goes through draw.leader_vec"])
 
 
+def gate_power_panel_layout() -> tuple[bool, list[str]]:
+    """The external power panel's face layout has ONE source (tbs_constants PP_*). The 3D model (generate_electrical_model)
+    and both fabrication sheets (Electrical Sheets 6 + 8) must draw every device where those constants put it: builds
+    the 3D panel in-process and compares each device center (±0.5mm), and fails a sheet that re-types a layout literal
+    instead of reading PP_* (how the three copies drifted apart before 2026-12-08)."""
+    import re
+    sys.path[:0] = [_MODELS]
+    import tbs_constants as t
+    import tbs_draw as d
+    import generate_electrical_model as em
+    got = {}
+    ob, oc = d.ruby_box, d.ruby_cylinder
+    def box(name, x, y, z, w, dd, h, *a, **k):
+        got.setdefault(name, (x + w / 2, z + h / 2, w, h)); return ob(name, x, y, z, w, dd, h, *a, **k)
+    def cyl(name, cx, cy, cz, r, h, *a, **k):
+        got.setdefault(name, (cx, cz, 2 * r, 2 * r)); return oc(name, cx, cy, cz, r, h, *a, **k)
+    d.ruby_box, d.ruby_cylinder = box, cyl
+    try:
+        em.external_panel()
+    finally:
+        d.ruby_box, d.ruby_cylinder = ob, oc
+    X, Z, H = t.PWR_PANEL_X, t.PWR_PANEL_Z, t.PWR_PANEL_H
+    ix, iz = X + t.PP_INLET[0] + t.PP_INLET[2] / 2, Z + t.PP_INLET[1] + t.PP_INLET[3] / 2
+    want = {"NEMA 5-15 shore inlet": (ix, iz), "NEMA inlet weatherproof cover": (ix, iz),
+            "WR duplex outlet (Cct E cooler)": (X + t.PP_DUPLEX[0], Z + t.PP_DUPLEX[1]),
+            "WR duplex in-use cover": (X + t.PP_DUPLEX[0], Z + t.PP_DUPLEX[1]),
+            "E-stop collar (safety yellow)": (X + t.PP_ESTOP_XY[0], Z + t.PP_ESTOP_XY[1])}
+    for i, vf in enumerate(t.PP_MC4_VF):
+        want[f"MC4 PV{i + 1} (+)"] = (X + t.PP_MC4_XS[0], Z + vf * H)
+        want[f"MC4 PV{i + 1} (-)"] = (X + t.PP_MC4_XS[1], Z + vf * H)
+    msgs = []
+    for n, (wx, wz) in want.items():
+        if n not in got:
+            msgs.append(f"3D external panel draws no {n!r}")
+        elif abs(got[n][0] - wx) > 0.5 or abs(got[n][1] - wz) > 0.5:
+            msgs.append(f"3D {n!r} center ({got[n][0] - X:.1f}, {got[n][1] - Z:.1f}) != PP_* ({wx - X:.1f}, {wz - Z:.1f}) on the face")
+    if {"NEMA inlet weatherproof cover", "WR duplex in-use cover"} <= got.keys():
+        gap = (got["NEMA inlet weatherproof cover"][1] - got["NEMA inlet weatherproof cover"][3] / 2) - \
+              (got["WR duplex in-use cover"][1] + got["WR duplex in-use cover"][3] / 2)
+        if gap < t.PP_COVER_GAP - 0.5:
+            msgs.append(f"inlet/outlet covers only {gap:.1f}mm apart (PP_COVER_GAP {t.PP_COVER_GAP}mm)")
+    src = open(os.path.join(ROOT, "src", "generators", "generate_electrical_diagram.py"), encoding="utf-8").read()
+    for var in ("_MC4_X", "_NEMA_X", "_DUP_X", "_EST_X", "MC4_X", "NEMA_X", "DT_X", "ESTOP_X"):
+        for m in re.finditer(rf"^\s*{var}\b[^=\n]*=\s*([^#\n]*)", src, re.M):
+            if "PP_" not in m.group(1):
+                msgs.append(f"generate_electrical_diagram.py sets {var} from a literal ({m.group(1).strip()[:40]}) — read it from PP_*")
+    return (not msgs), (msgs or ["3D panel + Sheets 6/8 all draw the PP_* face layout"])
+
+
 GATES = [
     ("diagrams authored in mm (no canvas scale factor)", gate_diagram_mm_native),
     ("model --send only into its own SketchUp doc; no scripted .skp save", gate_send_guard),
@@ -1321,6 +1370,7 @@ GATES = [
     ("no NEW cross-file duplicate geometry emitter (ratchet)", gate_emitter_dups),
     ("overview defines no re-grown owned builder (aggregation ratchet)", gate_overview_aggregation),
     ("hand-typed money only goes down (raw $ ratchet)", gate_money_ratchet),
+    ("external power panel face layout: 3D + Sheets 6/8 == PP_* (one source)", gate_power_panel_layout),
 ]
 WARNINGS = [
     ("facts-registry agreement", warn_facts),

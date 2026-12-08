@@ -38,7 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, BA_STACK_Z2, BA_STACK_TOP, EP_POST_Z, EP_RISE_X_M, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_W, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_D, MRBF_H, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, PULL_CORD_BOTTOM_Z
+from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, BA_STACK_Z2, BA_STACK_TOP, EP_POST_Z, EP_RISE_X_M, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_W, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_D, MRBF_H, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, PULL_CORD_BOTTOM_Z
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
         "Inverter", "Circuit Runs", "Clips", "Lighting", "Labels"]
@@ -48,18 +48,19 @@ WALL = ov.WALL_T
 # WR duplex cooler-outlet vertical position on the panel face (fraction of
 # PWR_PANEL_H). Single-sourced: the outlet body, its in-use cover, and the two
 # cooler-cord connection points all key off this so they move together.
-_OUTLET_VF = 0.4292     # raised 25mm from 0.325 (0.325 + 25/240)
+_OUTLET_VF = PP_DUPLEX[1] / PWR_PANEL_H   # duplex outlet center height, fraction of the face plate
 
 # Interior PV bus/feed geometry — single-sourced so external_panel()'s inner buses and
 # power_core()'s PV feed take-offs stay aligned. The + and − buses run OUTBOARD of their
 # own stub columns (+ bus left of 0.192, − bus right of 0.275) and on separate Yd lanes,
 # so the green (+) and grey (−) collector never crowd each other at the bottom string pair.
-MC4_PLUS_X  = PWR_PANEL_X + 0.192 * PWR_PANEL_W + 6      # + bus X (just inboard of the + stubs — off the box side wall)
-MC4_MINUS_X = PWR_PANEL_X + 0.275 * PWR_PANEL_W + 16     # − bus X (outboard-right of the − stubs)
+_MC4P_X, _MC4M_X = PWR_PANEL_X + PP_MC4_XS[0], PWR_PANEL_X + PP_MC4_XS[1]   # + / − MC4 stub columns
+MC4_PLUS_X  = _MC4P_X + 6                               # + bus X (just inboard of the + stubs — off the box side wall)
+MC4_MINUS_X = _MC4M_X + 16                              # − bus X (outboard-right of the − stubs)
 PP_IN_Y = PWR_PANEL_FACE_Y + PWR_PANEL_D                 # the external panel's face-plate INNER surface (Y) — the device bodies + wiring sit behind it
 MC4_PLUS_Y, MC4_MINUS_Y = PP_IN_Y + 22, PP_IN_Y + 60     # +/− bus Yd lanes (feeds inherit these); the − lane runs behind the Cct C riser + inside the AC line
-_ESTOP_LINK_Z = PWR_PANEL_Z + PWR_PANEL_H / 2 - 75         # E-stop parallel link's crossing height into the panel hood
-MC4_PAIR_VF = (0.36, 0.5, 0.64)                          # the 3 string-pair heights (fraction of PWR_PANEL_H),
+_ESTOP_LINK_Z = PWR_PANEL_Z + 45         # E-stop parallel link's crossing height into the panel hood
+MC4_PAIR_VF = PP_MC4_VF                          # the 3 string-pair heights (fraction of PWR_PANEL_H),
                                                          # tightened about center to leave clear margin top & bottom
 MC4_BOT_Z   = PWR_PANEL_Z + MC4_PAIR_VF[0] * PWR_PANEL_H  # bottom string pair Z
 MC4_BUS_Z0  = MC4_BOT_Z - 10                            # bus bottom = feed take-off, below the bottom pigtail so it lands on the bus, not its end
@@ -496,7 +497,7 @@ def power_core(external_links=True, links_only=False):
     # In the skinny column the contactor sits at X1920-2040 (right of the transport anchor X1695-1895),
     # so the trip line runs straight up the column to the interior E-stop — no anchor dodge needed.
     _ctc_x, _ctc_z = EP_X + 10 + CONTACTOR_W / 2, EP_POST_Z + CONTACTOR_H    # contactor coil top (skinny column)
-    _ext_x, _ext_z = PWR_PANEL_X + PWR_PANEL_W / 2, PWR_PANEL_Z + PWR_PANEL_H / 2  # exterior E-stop
+    _ext_x, _ext_z = PWR_PANEL_X + PP_ESTOP_XY[0], PWR_PANEL_Z + PP_ESTOP_XY[1]  # exterior E-stop
     _est1 = _dedup([(_ctc_x, 45, _ctc_z), (_ctc_x, 45, _ctc_z + 20),   # straight UP off the contactor coil (no angled entry)
                     (_ctc_x, 10, _ctc_z + 20),                           # then −Yd (right-angle turn)
                     (ies_cx, 10, _ctc_z + 20), (ies_cx, 10, ies_cz),
@@ -582,8 +583,8 @@ def external_estop():
     Broken out so the construction sequence can reveal it WITH the interior EP rather than
     with the empty panel shell."""
     face_y = PWR_PANEL_FACE_Y
-    es_cx = PWR_PANEL_X + PWR_PANEL_W / 2
-    es_cz = PWR_PANEL_Z + PWR_PANEL_H / 2
+    es_cx = PWR_PANEL_X + PP_ESTOP_XY[0]
+    es_cz = PWR_PANEL_Z + PP_ESTOP_XY[1]
     return '\n'.join([
         draw.ruby_cylinder("E-stop collar (safety yellow)", es_cx, face_y - 12,
                          es_cz, 35, 12, color="#F2C200", axis="y"),
@@ -614,13 +615,13 @@ def pv_inner_terminals():
     def px(uf): return PWR_PANEL_X + uf * PWR_PANEL_W
     def pz(vf): return PWR_PANEL_Z + vf * PWR_PANEL_H
     for i, vf in enumerate(MC4_PAIR_VF):
-        p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (+) inner", px(0.192), PP_IN_Y, pz(vf), 8, 18, color="#2D7A2D", axis="y"))
-        p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (-) inner", px(0.275), PP_IN_Y, pz(vf), 8, 18, color="#9AA0A6", axis="y"))
+        p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (+) inner", _MC4P_X, PP_IN_Y, pz(vf), 8, 18, color="#2D7A2D", axis="y"))
+        p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (-) inner", _MC4M_X, PP_IN_Y, pz(vf), 8, 18, color="#9AA0A6", axis="y"))
         p.append(draw.ruby_pipe_run(f"PV+ pigtail {i + 1} (MC4 -> + bus)",
-                                  _dedup([(px(0.192), PP_IN_Y + 18, pz(vf)), (px(0.192), MC4_PLUS_Y, pz(vf)), (MC4_PLUS_X, MC4_PLUS_Y, pz(vf))]),
+                                  _dedup([(_MC4P_X, PP_IN_Y + 18, pz(vf)), (_MC4P_X, MC4_PLUS_Y, pz(vf)), (MC4_PLUS_X, MC4_PLUS_Y, pz(vf))]),
                                   CCT_WIRE_R, color="#2D7A2D"))
         p.append(draw.ruby_pipe_run(f"PV- pigtail {i + 1} (MC4 -> - bus)",
-                                  _dedup([(px(0.275), PP_IN_Y + 18, pz(vf)), (px(0.275), MC4_MINUS_Y, pz(vf)), (MC4_MINUS_X, MC4_MINUS_Y, pz(vf))]),
+                                  _dedup([(_MC4M_X, PP_IN_Y + 18, pz(vf)), (_MC4M_X, MC4_MINUS_Y, pz(vf)), (MC4_MINUS_X, MC4_MINUS_Y, pz(vf))]),
                                   CCT_WIRE_R, color="#9AA0A6"))
     p.append(draw.ruby_pipe_run("PV+ bus (3 strings)", _dedup([(MC4_PLUS_X, MC4_PLUS_Y, MC4_BUS_Z0), (MC4_PLUS_X, MC4_PLUS_Y, pz(MC4_PAIR_VF[-1]))]), CCT_WIRE_R, color="#2D7A2D"))
     p.append(draw.ruby_pipe_run("PV- bus (3 strings)", _dedup([(MC4_MINUS_X, MC4_MINUS_Y, MC4_BUS_Z0), (MC4_MINUS_X, MC4_MINUS_Y, pz(MC4_PAIR_VF[-1]))]), CCT_WIRE_R, color="#9AA0A6"))
@@ -665,22 +666,25 @@ def external_panel(include_estop=True, include_disconnect=True, include_inner=Tr
     # MC4 PV bulkheads — 3 pairs (+ green, − gray), bare (no cover): the EXTERIOR stubs mate the array;
     # the interior stubs + pigtails + collector buses are pv_inner_terminals().
     for i, vf in enumerate(MC4_PAIR_VF):
-        p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (+)", px(0.192), face_y - 20, pz(vf),
+        p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (+)", _MC4P_X, face_y - 20, pz(vf),
                                   8, 20, color="#2D7A2D", axis="y"))
-        p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (-)", px(0.275), face_y - 20, pz(vf),
+        p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (-)", _MC4M_X, face_y - 20, pz(vf),
                                   8, 20, color="#9AA0A6", axis="y"))
     if include_inner:
         p.append(pv_inner_terminals())
     # NEMA 5-15 weatherproof shore inlet + its translucent flip-cover, mounted proud
-    p.append(draw.ruby_box("NEMA 5-15 shore inlet", px(0.742) - 30, face_y - 30,
-                         pz(0.878) - 22, 60, 30, 45, color="#FFF0CC"))
-    p.append(draw.ruby_box("NEMA inlet weatherproof cover", px(0.742) - 36, face_y - 42,
-                         pz(0.878) - 28, 72, 12, 57, color="#D6E6F5", alpha=0.5))
+    ix, iz = PWR_PANEL_X + PP_INLET[0] + PP_INLET[2] / 2, PWR_PANEL_Z + PP_INLET[1] + PP_INLET[3] / 2   # inlet center
+    p.append(draw.ruby_box("NEMA 5-15 shore inlet", ix - 30, face_y - 30,
+                         iz - 22.5, 60, 30, 45, color="#FFF0CC"))
+    cw, ch = PP_INLET_COVER
+    p.append(draw.ruby_box("NEMA inlet weatherproof cover", ix - cw / 2, face_y - 42,
+                         iz - ch / 2, cw, 12, ch, color="#D6E6F5", alpha=0.5))
     # Cooler AC feed — Leviton W5320 WR duplex under a 5981-UCL bubble in-use cover
-    p.append(draw.ruby_box("WR duplex outlet (Cct E cooler)", px(0.767) - 23, face_y - 22,
+    p.append(draw.ruby_box("WR duplex outlet (Cct E cooler)", PWR_PANEL_X + PP_DUPLEX[0] - 23, face_y - 22,
                          pz(_OUTLET_VF) - 30, 46, 22, 60, color="#FFF0CC"))
-    p.append(draw.ruby_box("WR duplex in-use cover", px(0.767) - 29, face_y - 36,
-                         pz(_OUTLET_VF) - 36, 58, 14, 72, color="#D6E6F5", alpha=0.5))
+    dw, dh = PP_DUPLEX_COVER
+    p.append(draw.ruby_box("WR duplex in-use cover", PWR_PANEL_X + PP_DUPLEX[0] - dw / 2, face_y - 36,
+                         pz(_OUTLET_VF) - dh / 2, dw, 14, dh, color="#D6E6F5", alpha=0.5))
     # E-stop on the exterior face.
     if include_estop:
         p.append(external_estop())
@@ -705,7 +709,7 @@ def cooler():
     cx = EVAP_DUCT_X - cw / 2
     cyd = -WALL - cd - 100         # ground stand-off off the pinhole wall
     face_y = PWR_PANEL_FACE_Y      # exterior face of the panel's face plate
-    gfci_x = PWR_PANEL_X + 0.767 * PWR_PANEL_W
+    gfci_x = PWR_PANEL_X + PP_DUPLEX[0]
     gfci_z = PWR_PANEL_Z + _OUTLET_VF * PWR_PANEL_H
     inx = cx + cw - 80                    # cooler-top inlet
     p = [draw.ruby_box("Evap Cooler (Hessaire MC18M, external)", cx, cyd, 0,
@@ -738,7 +742,7 @@ def inverter():
 
 def cct_e_ac_points():
     """The inverter's 120V AC line → the external panel's GFCI (x, yd, z) — the 3D run and the 2D sheets draw THIS."""
-    gfci_x = PWR_PANEL_X + 0.767 * PWR_PANEL_W
+    gfci_x = PWR_PANEL_X + PP_DUPLEX[0]
     gfci_z = PWR_PANEL_Z + _OUTLET_VF * PWR_PANEL_H
     _ac_lane_x = EP_X + 249                    # clear riser slot between the PV riser (X≤2067) and the interior E-stop (X2099)
     _ac_top_z = EP_H_HI + 40                   # above the EP column top edge + clear of the cross-member top (penetrates the TOP, not the side)
@@ -883,17 +887,17 @@ def solar_array():
     # right of + clear of the evap cooler (X720-1280) — an angle a rigid conduit can't take.
     jx = SOLAR_ARRAY_X + span / 2
     mc4_z = MC4_BOT_Z                               # land on the BOTTOM MC4 pair (PV1) — single-sourced
-    pmid = PWR_PANEL_X + 0.2335 * PWR_PANEL_W          # midpoint of the two MC4 columns
+    pmid = (_MC4P_X + _MC4M_X) / 2                     # midpoint of the two MC4 columns
     PAIR, FAN = 8, 18                                  # bonded half-spacing / array-end fan-out
-    for s, panel_uf, col, sym in ((-1, 0.192, "#2D7A2D", "+"),     # (+) -> left MC4 column, green
-                                  (+1, 0.275, "#1A1A1A", "-")):    # (-) -> right MC4 column, black
+    for s, col_x, col, sym in ((-1, _MC4P_X, "#2D7A2D", "+"),     # (+) -> left MC4 column, green
+                               (+1, _MC4M_X, "#1A1A1A", "-")):    # (-) -> right MC4 column, black
         p.append(draw.ruby_coil_cord(f"PV cord ({sym}) (array -> panel MC4, bonded pair)",
                                 [(jx + s * FAN,  SOLAR_ARRAY_YD - 20, SOLAR_ARRAY_Z + 60),  # array terminal (fanned)
                                  (jx + s * PAIR, SOLAR_ARRAY_YD - 50, SOLAR_ARRAY_Z + 60),  # converge into the pair
                                  (jx + s * PAIR, -WALL_T - 30,        SOLAR_ARRAY_Z + 60),  # bonded run toward panel
                                  (pmid + s * PAIR, -WALL_T - 30,      mc4_z),               # bonded, diagonal up
-                                 (PWR_PANEL_X + panel_uf * PWR_PANEL_W, -WALL_T - 30, mc4_z),   # split to its MC4 column
-                                 (PWR_PANEL_X + panel_uf * PWR_PANEL_W, PWR_PANEL_FACE_Y - 20, mc4_z)],   # into the recess onto the MC4 stub tip
+                                 (col_x, -WALL_T - 30, mc4_z),   # split to its MC4 column
+                                 (col_x, PWR_PANEL_FACE_Y - 20, mc4_z)],   # into the recess onto the MC4 stub tip
                                 r=5, coil_r=13, color=col))
     return '\n'.join(p)
 

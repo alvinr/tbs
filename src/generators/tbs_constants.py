@@ -744,6 +744,17 @@ PWR_PANEL_CUTOUT_W = PWR_PANEL_W + 2 * PWR_PANEL_SHROUD_T   # 346 — wall cutou
 PWR_PANEL_CUTOUT_H = PWR_PANEL_H + 2 * PWR_PANEL_SHROUD_T   # 246
 PWR_PANEL_COVER_D  = 90    # interior cover hood depth behind the face plate (encloses the device bodies + terminals)
 PWR_PANEL_COVER_T  = 1.5   # hood sheet (16 ga), open at the bottom for the cable entries
+# Face-plate device layout (mm from the plate's lower-left corner, viewed from outside) — SINGLE SOURCE for the
+# 3D model and the face-plate fabrication sheet (Electrical Sheet 8):
+PP_MC4_XS   = (57.5, 82.5)          # + / − MC4 bulkhead columns (Ø17 holes)
+PP_MC4_VF   = (0.36, 0.5, 0.64)     # the 3 string pairs' heights, fraction of PWR_PANEL_H
+PP_ESTOP_XY = (150, 100)            # E-stop center (22mm mount)
+PP_INLET    = (195, 138, 55, 45)    # shore-inlet cutout: left, bottom, w, h — its cover top sits ~57mm below the plate top
+PP_INLET_COVER = (72, 57)           # shore-inlet weatherproof cover, w × h (centered on the inlet)
+PP_DUPLEX_COVER = (58, 72)          # duplex in-use cover, w × h (centered on the outlet)
+PP_COVER_GAP = 25                   # clear gap between the two covers (inlet above, outlet below)
+PP_DUPLEX   = (227, PP_INLET[1] + PP_INLET[3] / 2 - PP_INLET_COVER[1] / 2 - PP_COVER_GAP - PP_DUPLEX_COVER[1] / 2,
+               46, 84)              # 1-gang duplex cutout: CENTER x, y (71), w, h
 
 # ── Pinhole wall face (Y = 0, shadow-free) ────────────────────────────────────
 EP_X       = 1829    # electrical panel/column left edge X (mm) — set so the column right edge

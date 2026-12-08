@@ -14,9 +14,8 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 
 **P2 — 3D model + drawing defects** (in progress)
 - [ ] Taller corridor side boards: far + near-upper (near done 2026-12-06) — *Pipe clips on standoff blocks*
-- [ ] X1 free span between the spine end and the Blue valve station — *Pipe clips on standoff blocks*
 - [ ] Blue outlet cap dimensions — DEFERRED on Snyder (drawing request or measure)
-- [x] BV-01/BV-03 through the side boards · spine-top X1 clipping · cables inside ply · construction apron ghosting · light-trap left-walkway cantilevers · draw_pipe_path 180° elbow · `--solids` model-wide pass · label leader rule on every model
+- [x] X1 free span · BV-01/BV-03 through the side boards · spine-top X1 clipping · cables inside ply · construction apron ghosting · light-trap left-walkway cantilevers · draw_pipe_path 180° elbow · `--solids` model-wide pass · label leader rule on every model
 
 **P3 — Parts + sourcing (desk work)**
 - [ ] Spec sheets: Cary breather + 2in NPSL locknut; spec-sheet audit of every part vs the models
@@ -308,7 +307,7 @@ Every water-pipe P-clip now sits on a ply-offcut block with the pipe >= 18mm off
 - [x] **Blue cap vent hole — transport seal (DONE 2026-11-27):** ½in (12.7mm) drilled vent, closed for transport by a rubber stopper (McMaster 9277K33, $15.86/10) — in `parts.py`, costing and the operating manual (§0.1, §1.3, §5.5). Size confirmed vs the 9277K33 drawing in `eng-specs/` (fits 0.5–0.656in ID, 1.000in long).
 - [ ] **DEFERRED 2026-12-05 — Blue outlet cap dimensions (2026-11-27):** Snyder GEM 34700795 (2in NPS, EPDM, 1 lb) publishes no OD or height, so water.skp draws nothing on the capped top-tier outlets. Request a drawing from Snyder (800-625-7659) or measure at receipt, then model it.
 - [x] (superseded 2026-11-30 — every line except the filter-skid inter-stage is now ½in, drawn at 21.3mm) **1in tote lines drawn at ½in in water.skp (2026-11-27):** every IBC 1in line (X1, the Blue cap fill and dip-tube lines, the IBC-3/IBC-4 lines) is modeled at the ½in pipe OD (21mm, `RP`), while the BOM sizes them 1in (2in×1in bushings, V100FP valves, 1in PVC, OD 33.4mm). Redraw them at 1in OD and re-check clearances (e.g. BV-12 sits 7.5mm off the frame upright).
-- [ ] **X1 free span (2026-11-27):** X1 runs unsupported between the spine end and the Blue valve station (over the rear frame rail at Z2300). Add a clip (frame or ceiling) on that span.
+- [x] (2026-12-07: shallower step out onto the far-upper board's face, 2 flush clips there + 1 on the spine riser tab) **X1 free span (2026-11-27):** X1 runs unsupported between the spine end and the Blue valve station (over the rear frame rail at Z2300). Add a clip (frame or ceiling) on that span.
 - [x] (2026-12-07: X1 run moved to the upper spine's near face on three flush P-clips; the spine top rises over it; CV-1 keeps its top-edge notch, now drawn on the cut sheet) **Spine-top X1 run needs clipping (2026-11-26):** the X1 fill run (camlock → CV-1 → the rise to IBC-2's cap, X ≈ 5,200–5,833 at Z1,760, under Fan A) RESTS on the drain-riser spine's 18mm top edge with no hold-down. Find the part: a clip/strap that fixes a 1/2in (Ø21) PVC run to the top edge of 18mm ply (e.g. a one-hole strap or cushioned P-clip on a small block screwed into the edge), qty ~3 (either side of CV-1 + by the rise), and add it to parts.py + the 3D. Also decide whether the CV-1 seat notch (52 × 9mm) goes on the plywood cut sheet (the tee notch is gone).
 - [x] (2026-12-04: drilled cable holes in the EP fascia + MPPT cross-member on each cable's crossing; P-04 branch onto the backing face; Cct C feed straight back through its hole; `ply:` allowlist entries removed) Electrical cables drawn INSIDE ply (EP access panel, MPPT cross-member, the Cct C branch on the skid)
   — ratcheted in `pipe_elbow_allowlist.txt` (`ply:` lines); fix in the electrical pass.

@@ -1007,8 +1007,10 @@ LOW_SPINE_X = (BACK_X + EQT, ov.IBC_COL_X + 880)   # from the rear panel's back 
 LOW_SPINE_CLEAT_Z = (350, 1450)                     # two cleats tie it to the rear panel's back face
 X1_TEE_Y = COL_R                     # 1241 — X1 run + riser on the X-port lane, flush (nylon washers) to the upper spine's far face with
 #   P-05→X3 / P-03→X4; CV-1 (fatter than the pipe) sits in the spine's top-edge notch
-X1_OVER_YD = STN_FILL_YD + 50       # 1300 — the X1 crossing's lane, on the far-upper board's top edge (Yd1298–1316): far enough off the
-#   valve-station plane for a 90° step back onto it, and off the riser lane (1241) for the step out in front of the rear panel
+X1_OVER_YD = YD_FAR - EQT - (RP + (LC_3225T27["H"] - LC_3225T27["ID"]) / 2)   # 1284 — the X1 crossing's lane: its clip loop flush
+#   on the far-upper board's corridor face (tabs down onto the board, the run rides just over its top), clear of the draw IBC-2 riser
+X1_OVER_CLIP_XS = (5060, 4985)      # X1 crossing clips on the far-upper board face, clear of both step elbows
+X1_TAB_CLIP_X = 5165                # X1 run clip on the upper spine's riser tab, between the rear panel and the riser
 X1_SPINE_CLIP_XS = (5300, 5480, 5760)   # X1 run clips on the upper spine: either side of CV-1 (X5659–5727) and toward the rise
 MOUTH_SPINE_YD0 = GAP_CORR_Y + (SB_RISER_YD_NEAR - YD_NEAR - EQT)   # board −Yd (clip) face — flush like the side boards (tabs on nylon washers), keeping DV-01's handle clear
 SPINE_FAR_FLUSH_OK = True              # spine +Yd face only: COL_R is fixed by the pump-port turn, so its clips get 6.5mm shims, not 18mm
@@ -1633,6 +1635,9 @@ def drains_ports(sump_on_skid=False, tote_side=None):
         p.append(clip_on_block("X1 spine P-clip", cx, x1z, SPINE_FACE_NEAR + EQT, ty, False, tab=-1, flush_ok=True))
     for cz in X1_RISE_CLIP_ZS:   # the X1 riser clamps flush to the upper spine's riser tab
         p.append(clip_on_block("X1 riser spine P-clip", X1_RISE_X, cz, SPINE_FACE_NEAR + EQT, ty, True, flush_ok=True))
+    p.append(clip_on_block("X1 spine P-clip", X1_TAB_CLIP_X, X1_CROSS_Z, SPINE_FACE_NEAR + EQT, ty, False, tab=-1, flush_ok=True))
+    for cx in X1_OVER_CLIP_XS:
+        p.append(clip_on_block("X1 crossing P-clip (far-upper)", cx, X1_CROSS_Z, YD_FAR - EQT, X1_OVER_YD, False, tab=-1, flush_ok=True))
     p.append(tee("X1 fill tee", x2r, fy, STN_TEE_Z, run="x", branch="z+"))
     fill2 = [(x2r, fy, STN_TEE_Z), (x2r, fy, X1_HI_Z)]
     fill2_tote = [(x2r, c2y, X1_HI_Z), (c2x, c2y, X1_HI_Z), (c2x, c2y, c2t + CAP_BUSH_H)]

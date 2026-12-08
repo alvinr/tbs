@@ -380,6 +380,8 @@ If you found something unexpected, mention it.
 If you made a judgment call, explain your reasoning.
 Bullet out the decisions that are needed
 
+**Proposing a design change → show BEFORE and AFTER diagrams.** When proposing a change to geometry, routing or layout, render a quick before/after diagram (one panel per option, oriented like the user's view, the moved parts and clashes marked) to the scratchpad and send it with the proposal. Text alone is too easy to misread; the picture gets to a decision faster.
+
 
 ## Code Comments
 Default to writing no comments.

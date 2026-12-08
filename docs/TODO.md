@@ -95,8 +95,8 @@ The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows
     plate (+14 to +20mm), the Fan A grille (+5mm) and the cooler duct stub (+7mm). Deployed-only (fine): light-trap
     bay/drum/cage, Fan B, cooler + flex duct, solar array (separate stowage item).
   - [x] X1/X3/X4 (2026-12-08): welded 3mm mild-steel recess box, ports on one lane at a 160mm pitch (X3 Z1502 ·
-    X4 Z1662 · X1 Z1822), cam levers vertical; Fan A raised to clear it (Z2153). Adapter length is the Dixon
-    PPF200 equivalent — confirm against the US Plastic 30619 drawing.
+    X4 Z1662 · X1 Z1822), cam levers vertical; Fan A raised to clear it (Z2153). Adapter length from the
+    30619 (Banjo 200F) drawing; the upper spine end trimmed to X5755, CV-1 and its last clip moved 20–25mm inboard.
   - [ ] EP box + interfaces (near wall) — next.
   - Parked by decision (2026-12-08): the wall backing plates + bolt heads, the transport-stay plate, the Fan A
     grille (+5mm) and the cooler duct stub (+7mm).

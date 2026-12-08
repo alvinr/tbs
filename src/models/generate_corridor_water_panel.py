@@ -353,7 +353,7 @@ LOW_SPINE_Z = (280, 1600)          # LOWER drain-riser spine Z: bottom over the 
                                    # draw riser's turn into the panel (X4_WRAP_Z)
 X1_TEE_Z = EXT_FILL_1_H                                     # X1 fill run Z — clipped flush to the upper spine's far face with the X3 / X4 lines (X1_TEE_Y below); passes under Fan A
 SPINE_Z1    = X1_TEE_Z + ov.PUMP_PIPE_OD / 2 + 5   # drain-riser spine top: just over the X1 fill run clipped to its near face; kept under Fan A's duct
-SPINE_X_END = 5780   # drain-riser spine far X — extended ~220mm toward the sealed end wall (X5893) so the two end-wall port runs (P-05→X3, P-03→X4) get a ply clip surface; still clears the wall
+SPINE_X_END = 5755   # drain-riser spine far X — reaches toward the sealed end wall so the two end-wall port runs (P-05→X3, P-03→X4) get a ply clip surface; stops short of the X-port bulkheads' inner ends (XPORT_IN_X)
 
 
 
@@ -434,6 +434,7 @@ XPORT_ADAPTER_X1 = XPORT_BACK_X + XPORT_BULK_FLANGE_T + XPORT_ADAPTER_L - XPORT_
 XPORT_CAP_X = XPORT_ADAPTER_X1 - (XPORT_CAP_L - XPORT_CAP_BEYOND) / 2 + XPORT_CAP_BEYOND / 2   # cap mid-X (label tip)
 XPORT_BOX_Y1 = COL_R + XPORT_CAP_D / 2 + XPORT_BOX_CLR          # inner far side: cap edge + clearance (the far tote cage is at Yd1316)
 XPORT_BOX_Y0 = XPORT_BOX_Y1 - 150                               # 150 inner width — hand room on the near side for the hose coupler
+assert SPINE_X_END < XPORT_IN_X - 5, "upper spine end runs into the X-port bulkheads"
 CTR_Y  = (YD_NEAR + YD_FAR) / 2          # 1181 — corridor center
 RP     = ov.PUMP_PIPE_OD / 2            # 1/2" pipe radius
 EL_H   = PVC40_EL90_G["1/2"]             # 1/2" elbow: center to socket bottom
@@ -909,7 +910,7 @@ def _piz(key): return PSTACK[key] + PVB_H - 18                    # port Z for a
 
 # X1 fresh-fill distribution fitting (top of the corridor, near the sealed end): a TEE —
 # +X X1 inlet (branch), ±Yd run to both Blue totes (IBC-1/IBC-2).  Blue is fill-only fresh water.
-X1_CV_X  = ov.C_LEN - 200              # X1 in-line check valve, just after the end-wall camlock (seats in the spine top)
+X1_CV_X  = ov.C_LEN - 220              # X1 in-line check valve, just inboard of the X1 bulkhead + its last spine clip (seats in the spine top)
 X1_HI_Z  = IBC_H_STK_1000 + RP + 15  # 2345.5 — the X1 run crosses IBC-2's cage top rail 15mm clear (ceiling 2388)
 CAP_BUSH_H = 12                        # 2in×1in bushing proud of the cap port (mm) — PLACEHOLDER
 CAP_FITTED = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)", "IBC Waste")          # totes whose cap inflow port carries a line fitting (no plug drawn)
@@ -1042,7 +1043,7 @@ X1_OVER_YD = YD_FAR - EQT - (RP + (LC_3225T27["H"] - LC_3225T27["ID"]) / 2)   # 
 #   on the far-upper board's corridor face (tabs down onto the board, the run rides just over its top), clear of the draw IBC-2 riser
 X1_OVER_CLIP_XS = (5060, 4985)      # X1 crossing clips on the far-upper board face, clear of both step elbows
 X1_TAB_CLIP_X = 5165                # X1 run clip on the upper spine's riser tab, between the rear panel and the riser
-X1_SPINE_CLIP_XS = (5300, 5480, 5760)   # X1 run clips on the upper spine: either side of CV-1 (X5659–5727) and toward the rise
+X1_SPINE_CLIP_XS = (5300, 5480, 5735)   # X1 run clips on the upper spine: either side of CV-1 and toward the rise
 MOUTH_SPINE_YD0 = GAP_CORR_Y + (SB_RISER_YD_NEAR - YD_NEAR - EQT)   # board −Yd (clip) face — flush like the side boards (tabs on nylon washers), keeping DV-01's handle clear
 SPINE_FAR_FLUSH_OK = True              # spine +Yd face only: COL_R is fixed by the pump-port turn, so its clips get 6.5mm shims, not 18mm
 BV02_YD = PORT_TURN_YD_IN              # BV-02/BV-07 suction risers — also the 3D callout anchor

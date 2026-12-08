@@ -1701,7 +1701,7 @@ EXT_PANEL_YD = C_WID // 2   # = 1181mm — panel centered on container width
 # End-wall port hardware (per port, outward from the recess-box back plate) — validated vs the part drawings:
 XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T = 100, 6.35   # Banjo TF200 2in tank flange: Ø100 (3-15/16in) flange, 1/4in thick (eng-specs/Banjo 32200.pdf)
 XPORT_BULK_L, XPORT_BULK_NUT_T = 68.33, 19.05          # TF200 overall length 2-11/16in · nut 3/4in (same drawing)
-XPORT_ADAPTER_L, XPORT_ADAPTER_D = 60.3, 71.4          # 2in male cam × MNPT adapter (US Plastic 30619): Dixon PPF200 equivalent, 2-3/8in long × Ø2-13/16in — provisional until the 30619 drawing
+XPORT_ADAPTER_L, XPORT_ADAPTER_D = 92.1, 66.7          # 2in male cam × MNPT adapter (US Plastic 30619 = Banjo 200F): 3-5/8in overall (1-3/16in NPT thread), Ø2-5/8in collar (eng-specs/30619 - S200F.pdf)
 XPORT_NPT_ENGAGE = 19                                  # 2in NPT hand-tight + wrench engagement (~3/4in) of the adapter into the bulkhead
 XPORT_CAP_D, XPORT_CAP_L = 99.2, 70.6                  # McMaster 5535K44 2in dust cap: Ø3-29/32in body, 2-25/32in long incl. the lanyard lug (eng-specs/5535K44)
 XPORT_CAP_LEVER_SPAN = 194.5                           # its two cam levers swing open to 7-21/32in tip-to-tip (same drawing)

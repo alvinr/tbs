@@ -399,7 +399,7 @@ centerline — **X1** (Blue fill), **X3** (Brown drain), and **X4** (Waste drain
 so all four totes fill and drain without opening the cargo doors. X1 takes a pressurized supply
 hose to a fill tee at the Blue valve station, whose valves BV-16 and BV-17 fill each Blue tote through its top cap, so one external hose
 fills both. The three ports sit in a **recess box** welded into the end wall: a 3mm mild-steel
-box whose flat back plate (about 40mm inside the wall) carries the bulkheads, so the camlock
+box whose flat back plate (about 70mm inside the wall) carries the bulkheads, so the camlock
 adapters and dust caps stay behind the wall's outer skin and the container keeps its ISO shipping
 envelope. The ports stack on one lane at a 160mm pitch, so each cap's cam levers open vertically
 without fouling the next cap or the tote cages. Each port takes a tethered dust cap when no hose is

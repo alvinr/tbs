@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $446 | $563 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,475 | $4,835 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $7,847 | $9,111 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $7,841 | $9,105 |
 | 6. Electrical — power, circuits, wiring | $3,545 | $3,650 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$30,151** | **~$38,380** |
+| **TOTAL (base build + 50-print run)** | **~$30,145** | **~$38,374** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -238,7 +238,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [M8×1.25 hex nut, plain SS](https://www.mcmaster.com/90591A161/) (90591A161) | 40 ea | McMaster-Carr | film | $3 |
 | [M12 hex nut, plain](https://www.mcmaster.com/90591A181/) (90591A181) | 121 ea | McMaster-Carr | film, ibc-frame, walkway | $31 |
 | [M8×25mm knurled thumbscrew DIN 464](https://www.mcmaster.com/92581A540/) (92581A540) | 6 ea | McMaster-Carr | film | $71 |
-| [36× #14 self-drilling TEK screws (bracket → post, RP2/SP2)](https://www.mcmaster.com/90822A620/) (90822A620) | 36 ea | McMaster-Carr | water | $19 |
+| [24× #14 self-drilling TEK screws (side-board bracket → post, SP2)](https://www.mcmaster.com/90822A620/) (90822A620) | 24 ea | McMaster-Carr | water | $12 |
 | [Nylon flat washer, 1/4in screw, 0.375in OD — loop-clamp tab spacer (McMaster 90295A218) — 25-pack](https://www.mcmaster.com/90295A218/) (90295A218) | 3 25-pack | McMaster-Carr | water | $18 |
 | 58× conduit P-clips + PVC-trunk saddle straps | 58 ea | Local fab | electrical | $26–$46 |
 | 6× rear-panel brackets, 60mm lengths of 1×1×3/16 steel angle (corridor panel → IBC uprights) | 6 ea | (cut from walkway-right-bearer) | water | $0 |
@@ -315,7 +315,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Grating clips | 30 ea | McNichols | walkway | $30–$50 |
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped boss)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | $17 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T62-7767T236/) (7767T62) | 9 ft | McMaster-Carr | walkway | $116 |
-| **fasteners-hardware subtotal** | | | | **$3,199–$3,373** |
+| **fasteners-hardware subtotal** | | | | **$3,193–$3,367** |
 
 ### optics
 
@@ -542,7 +542,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 86 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,365–$7,690 |
-| McMaster-Carr | 117 | adhesives-finishes, aluminum, bearings-motion, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,074–$4,082 |
+| McMaster-Carr | 117 | adhesives-finishes, aluminum, bearings-motion, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,068–$4,076 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 25 | aluminum, ducting-ventilation, steel-structural | $2,355–$3,172 |
 | Amazon | 51 | adhesives-finishes, aluminum, bearings-motion, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,458–$2,537 |

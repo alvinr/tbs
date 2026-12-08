@@ -65,9 +65,10 @@ CLEAT_UP    = IBC_FRAME_RHS + CLEAT_T  # vertical-leg height (covers the bar fro
 CLEAT_W     = IBC_FRONT_BAR_D          # horizontal-leg reach under the bar (= bar depth) = 20
 CLEAT_BOLT_Z = IBC_FRONT_BAR_W / 2     # single horizontal bolt at the bar mid-height (25 → ~18mm edge in the 50mm web)
 
-# Rear-panel bracket / TAB (angle TEK-screwed to the post, RP2; RP1: 1× M8 into a tee-nut in the ply).
+# Rear-panel bracket / TAB (angle leg welded to the post, RP2/W7; RP1: 1× #10 wood screw through the tab, the rear
+# panel and the shirt spacer block into the shirt).
 TAB_LEG, TAB_T, TAB_H = STEEL_ANGLE_LEG, STEEL_ANGLE_T, 60   # 1×1×3/16 angle (walkway-bearer stock)
-TAB_HOLE_D            = 9         # Ø9 clearance for M8
+TAB_HOLE_D            = 5.5       # Ø5.5 clearance for a #10 wood screw
 
 # Side-panel pipe-run L-bracket (1×1×3/16 angle, walkway-bearer stock; SP1: 1× ¼-20 up into a captive tee-nut).
 PRUN_LEG, PRUN_T, PRUN_LEN = STEEL_ANGLE_LEG, STEEL_ANGLE_T, 50
@@ -259,12 +260,12 @@ def sheet2():
                            "the leg + the bar's 50mm web (~18mm edge)",
                            "end section (L) · drilled leg face (R) · plan (below)"])
 
-    # ── PLATE 5 — REAR-PANEL TAB (1×1×3/16 angle, 1× Ø9/M8) ──
+    # ── PLATE 5 — REAR-PANEL TAB (1×1×3/16 angle, 1× Ø5.5/#10) ──
     _panel(ax, 460, 40, 420, 340, "PLATE 5 — REAR-PANEL TAB", f"1×1×3/16 angle ({TAB_LEG:g}×{TAB_LEG:g}×{TAB_T:g}) · L{TAB_H} · ×6")
     tx, ty = 560, 130
     ax.add_patch(Rectangle((tx, ty), TAB_LEG, TAB_T, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))          # horizontal leg (weld to upright)
     ax.add_patch(Rectangle((tx + TAB_LEG - TAB_T, ty), TAB_T, TAB_LEG, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))  # vertical TAB (L-section end — one piece of angle)
-    ax.text(tx - 4, ty - 14, "screw leg — 2× #14 TEK to post (RP2)", fontsize=5, **FONT, zorder=6)
+    ax.text(tx - 4, ty - 14, "weld leg — fillet to post (W7)", fontsize=5, **FONT, zorder=6)
     draw_dim_v(ax, tx + TAB_LEG + TAB_T + 24, ty, ty + TAB_LEG, f"{TAB_LEG:g}mm", fs=5.5, font=FONT)          # vertical TAB (leg) outside length (label clear of the TAB; thickness is in the subtitle)
     draw_dim_h(ax, tx, tx + TAB_LEG, ty + 18, f"{TAB_LEG:g}mm", fs=5.5, font=FONT)                        # horizontal weld-leg outside length (in the L opening)
     # face of the TAB (with its Ø9 hole) — to the right
@@ -275,8 +276,8 @@ def sheet2():
     draw_dim_h(ax, fx2, fx2 + TAB_LEG, fy2 + TAB_H + 18, f"{TAB_LEG:g}mm", fs=6, font=FONT)
     draw_dim_v(ax, fx2 - 20, fy2 + TAB_H - 25, fy2 + TAB_H, "25mm", fs=5.5, font=FONT)
     ax.text(fx2 + TAB_LEG/2, fy2 - 16, "TAB face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    _specbox(ax, 560, 320, [f"1× Ø{TAB_HOLE_D} (M8) — RP1 bolt into a tee-nut in the ply",
-                            "25mm from the tab top; centered on the leg", "cut from the walkway-bearer 1×1×3/16 angle"])
+    _specbox(ax, 560, 320, [f"1× Ø{TAB_HOLE_D} (#10) — RP1 screw thru tab + ply",
+                            "→ spacer block → shirt; 25mm from the tab top,", "centered on the leg; walkway-bearer angle"])
 
     # ── PLATE 6 — PIPE-RUN L-BRACKET (1×1×⅛ angle, 1× Ø7/¼-20) ──
     _panel(ax, 900, 40, 440, 340, "PLATE 6 — PIPE-RUN L-BRACKET", f"1×1×3/16 angle ({PRUN_LEG:g}×{PRUN_LEG:g}×{PRUN_T:g}) · L{PRUN_LEN} · ×12")
@@ -298,9 +299,9 @@ def sheet2():
 
     _scale_bar(ax, 60, -70)
     draw_notes(ax, [
-        "• Holes: Plate 4 Ø14 (M12×65), Plate 5 Ø9 (M8), Plate 6 Ø7 (¼-20). Cut square, deburr all edges. A36.",
-        "• Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 upstand welds to the upright (W3); Plates 5/6",
-        "  TEK-screw to the post (RP2/SP2) — no weld.",
+        "• Holes: Plate 4 Ø14 (M12×65), Plate 5 Ø5.5 (#10 screw), Plate 6 Ø7 (¼-20). Cut square, deburr all edges. A36.",
+        "• Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 upstand welds to the upright (W3); Plate 5",
+        "  leg welds to the back upright (RP2/W7); Plate 6 TEK-screws to the post (SP2) — no weld.",
     ], 470, -40, spacing=18, fs=6.2, font=FONT, width=860)
 
     title_block(ax, "PLATE SHEET 2 OF 2", drawing_title="IBC SUPPORT FRAME",

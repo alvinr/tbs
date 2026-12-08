@@ -185,14 +185,14 @@ are the standard values for the grade.
 | FA2 | Foot-plate → sub-plate (tapped boss) — each 150×101×12 welded foot bolts down through its corridor-side tab into tapped bosses on the sub-plate (drive from above, no underside access) | M12×30 into tapped boss | Gr.8.8 zinc | 2 per foot × 4 = 8 | snug + locker (near-zero uplift demand) | split-lock under head | thread-locker (tapped boss) |
 | BC-C | Front-bar corridor end → upright **L-cleat** — the bar drops into the L, **1 HORIZONTAL** bolt through the vertical leg + the bar's tall 50 mm web (the L-corner carries the load; the bolt secures the unsupported direction) | M12×65 hex (92800A481, 18-8 SS) | A2-70 (18-8 SS) | 1 per bar × 8 = 8 | **~50 N·m** with anti-seize (stainless galls → torqued lower than 8.8; no impact driver) | flat | nyloc nut |
 | WH | Wall hanger → side wall → exterior backing plate | M12×70 through-bolt (91280A732) | Gr.8.8 zinc | 16 | **~90 N·m** (85–95 band) | flat (head, outside) + flat + split-lock (nut, inside) | plain nut + split-lock washer |
-| RP1 | Rear panel → L-bracket upstand (off the back upright) | M8 hex into captive 5/16 tee-nut set from the ply BACK face (tension pulls the flange against the wood) | zinc | 6 brackets | snug + locker (light static load) | flat washer under head | thread-locker |
+| RP1 | Rear panel + shirt → L-bracket upstand (off the back upright) — driven from the sealed-end side through the upstand → rear panel → shirt spacer block → shirt | #10 × 2-3/4in exterior wood screw through a Ø5.5 hole in the upstand | coated exterior | 1 per bracket × 6 = 6 | driven to seat (light static load) | — | — |
 | SP1 | Side-panel pipe-run boards → L-brackets | ¼-20 CSK machine screw into captive pronged tee-nut (rear-panel method) | zinc | 12 brackets | snug | — | pronged tee-nut (self-locking in ply) |
 | CJ | Walkway cantilever arm → front upright (arm end-plate → **rear backing plate**, bolted through the upright; **bearing-type — both bolts above the arm**, clear of the corridor bottom rail + the welded arm; internal crush sleeve per bolt) | M12×100 hex through-bolt | Gr.8.8 zinc | 2 arms × 2 bolts = 4 | **~90 N·m** (85–95 band) | flat both ends | nyloc nut |
 | BC-W | Front-bar wall end → wall-hanger **L-cleat** — the SAME joint as the post end: the bar drops into the L, **1 HORIZONTAL** M12×65 through the vertical leg + the bar's 50mm web (nut on a far-web backing plate). The L is welded to the inside wall plate; the inside + outside plates clamp the container wall via WH | M12×65 hex (92800A481, 18-8 SS) | A2-70 (18-8 SS) | 1 per bar × 8 = 8 | **~50 N·m** with anti-seize | flat | nyloc nut |
-| RP2 | Rear-panel L-bracket → back upright (post leg) | #14 self-drilling TEK screw, #4/5 point, HWH | 410 SS | 2 per bracket × 6 = 12 | driven to seat — no torque spec (self-drilling; light static panel load) | bonded washer | thread-forming, self-locking |
+| RP2 | Rear-panel L-bracket → back upright (the leg, toward the sealed end) | shop weld **W7** (no fastener) | — | 6 brackets | — | — | — |
 | SP2 | Side-panel pipe-run L-bracket → side post (screw leg) | #14 self-drilling TEK screw, #4/5 point, HWH | 410 SS | 2 per bracket × 12 = 24 | driven to seat — no torque spec (self-drilling; light pipe load) | bonded washer | thread-forming, self-locking |
 
-**Marks** (grouped by the part each joint belongs to): **FA** floor-anchor (1 sub-plate self-tap · 2 foot→boss) · **BC** front bar-cleat (**-C** corridor end · **-W** wall end, same detail) · **WH** wall-hanger · **CJ** cantilever-arm joint (walkway arm → upright, IBC-owned) · **RP** rear panel (1 panel→bracket · 2 bracket→post) · **SP** side-panel pipe-run (1 panel→bracket · 2 bracket→post). Welds carry their own **W1–W6** marks (below).
+**Marks** (grouped by the part each joint belongs to): **FA** floor-anchor (1 sub-plate self-tap · 2 foot→boss) · **BC** front bar-cleat (**-C** corridor end · **-W** wall end, same detail) · **WH** wall-hanger · **CJ** cantilever-arm joint (walkway arm → upright, IBC-owned) · **RP** rear panel (1 panel + shirt→bracket · 2 bracket→post, welded W7) · **SP** side-panel pipe-run (1 panel→bracket · 2 bracket→post). Welds carry their own **W1–W7** marks (below).
 
 Straps: 2 × 2″ ratchet strap per stack, ratcheted to the 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg) assembly WLL — no torque.
 
@@ -208,10 +208,11 @@ Torque sources: M12 8.8 zinc/dry ≈ 88 N·m ([Fastenal torque-tension, K = 0.20
 | W4 | Weld-on lashing ring ↔ front bar | 6 mm | all-around the ring base | **9.1** (demand = strap WLL 14.8 kN) |
 | W5 | Wall-hanger seat ↔ pocket back-plate (the hanger PLATE weldment — the bar is *bolted* to it via BC-W, not welded) | 4 mm | — | min fillet |
 | W6 | Ribbon cross-beam ↔ walkway bearer (×4 ends) | 4 mm | both ends | min fillet |
+| W7 | Rear-panel L-bracket leg ↔ back upright inboard face (RP2, ×6 — at the shirt spacer-block heights Z410–470 / 950–1010 both edges, Z1590–1650 near · Z1370–1430 far) | 4 mm | both leg edges | min fillet |
 
-The rear-panel bracket (**RP2**) and the side-panel pipe-run L-bracket (**SP2**) are **not welded** — they attach to the post with **#14 self-drilling TEK screws** (2 per bracket) so they can be added to a pre-finished, painted frame with no hot work and stay adjustable; both carry only light static loads (panel ~33 N/bracket; pipe runs lighter).
+The rear-panel bracket (**RP2**) is **shop-welded** (W7): its leg runs toward the sealed end, flat on the back upright's inboard face, and the upstand stands behind the rear panel at a shirt spacer-block height, so one RP1 screw from the sealed-end side clamps the bracket, rear panel, block and shirt together. The side-panel pipe-run L-bracket (**SP2**) is **not welded** — it attaches to the post with **#14 self-drilling TEK screws** (2 per bracket) so it can be added to the finished, painted frame with no hot work and stays adjustable; both carry only light static loads (panel ~33 N/bracket; pipe runs lighter).
 
-**Sheet 6** maps where each weld lands on the frame (a schematic front elevation with W1–W6 ticked) alongside the schedule:
+**Sheet 6** maps where each weld lands on the frame (a schematic front elevation with W1–W7 ticked) alongside the schedule:
 
 ![TBS-001 IBC Frame — Sheet 6: Weld Map](assets/ibc-frame-sheet6.png)
 
@@ -260,7 +261,7 @@ tolerances that actually matter for fit-up.
 | Front-bar seat / hanger-pocket Z position | ±2 mm | bars seat cleanly + the wall holes align |
 | Exterior backing-plate M12 holes (to its hanger) | ±1 mm | M12×70 through-bolt clearance |
 | Corridor clear width (between the inner uprights) | +2 / −0 mm | the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor must not pinch |
-| Rear-panel bracket Z position (on the back uprights) | ±2 mm | plumbing-panel mount aligns |
+| Rear-panel bracket Z position (on the back uprights) | ±2 mm | lines up with the shirt spacer blocks (one RP1 screw through all four) |
 | Side-panel pipe-run L-bracket landing (post inner face) | ±2 mm | the support boards seat flush |
 
 General (unspecified) dimensions: ISO 13920 Class B. Break sharp edges; deburr all drilled holes.
@@ -269,7 +270,7 @@ General (unspecified) dimensions: ISO 13920 Class B. Break sharp edges; deburr a
 
 ### 3.8 Assembly + Weld Sequence
 
-The frame is **shop-welded and bolts out in the field**. All hot work is done in the shop (§3.5, W1–W6): the
+The frame is **shop-welded and bolts out in the field**. All hot work is done in the shop (§3.5, W1–W7): the
 deep 4-leg box itself, plus the welded sub-parts — the bar-end cleats on the uprights (W3), the lashing rings on
 the front bars (W4), the wall-hanger weldments (W5) and the ribbon cross-beams on the walkway bearers (W6).
 Everything is then joined with fasteners (FA–SP2) — the wall hangers to the walls, the retaining bars, the
@@ -288,13 +289,14 @@ with no welding on-site.** Build in four phases:
 3. **Finish-weld in a balanced order:** ring-to-upright joints in a back-step / alternate-corner pattern so heat
    input stays symmetric about datum C; weld the four feet with the frame held down on the flat table so the
    undersides stay coplanar to A (the frame's seat). Then add the smaller weldments — the bar-end cleats (W3),
-   the weld-on lash-ring bases (W4), and the ribbon cross-beams (W6).
+   the weld-on lash-ring bases (W4), the ribbon cross-beams (W6) and the rear-panel brackets (W7).
 4. **Grind the zinc back at every weld zone** (galvanized/primed stock burns dirty), welds per §3.5 (E70xx).
 5. **Post-weld: re-check the §3.7 tolerances**, then coat (surface-finish spec is set at the fab/quoting stage).
 
-**Phase 2 — Bolt-on fit-out (no hot work, on the finished frame).** TEK-screw the corridor-panel and pipe-run
-L-brackets to the posts (RP2/SP2), then hang their ply boards (RP1/SP1). Because these are self-drillers into the
-post wall, the brackets can be located, adjusted, or replaced on the painted frame without touching a welder.
+**Phase 2 — Bolt-on fit-out (no hot work, on the finished frame).** TEK-screw the pipe-run L-brackets to the posts
+(SP2), then hang the side boards (SP1) and screw the rear panel + shirt to the welded rear-panel brackets (RP1). Because
+the SP2 screws are self-drillers into the post wall, those brackets can be located, adjusted, or replaced on the painted
+frame without touching a welder.
 
 **Phase 3 — Install + anchor in the container.** Survey the floor cross-member stations (§3.6), lay the floor-anchor
 sub-plate, drill its TEK clearance holes to the located members, and self-tap it down (FA1). Set the box on the
@@ -324,7 +326,7 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | Exterior wall backing plate | 8 mm plate | A36 plate | 60×204.8×8 mm | 8 | one per wall hanger; spreads the M12×70 load into the corrugated wall |
 | Wall joist hanger | 4 mm plate | A36 plate | back 205 + seat 70, ×60 wide | 8 | Simpson-style U-pocket; seat fillet-welded to the back-plate (W5) |
 | Front-bar cleat (BC-C/W3) | 8 mm angle | A36 plate | leg 90 + upstand 59, ×20 wide | 8 | L-angle: horizontal leg (bar sits on it) + upstand fillet-welded to the upright |
-| Rear-panel bracket (D) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 plate | 60 mm length | 6 | one piece of angle — walkway-bearer stock; TEK-screwed to the back uprights (RP2) + panel bolts (RP1) |
+| Rear-panel bracket (D) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 plate | 60 mm length | 6 | one piece of angle — walkway-bearer stock; leg welded to the back upright (RP2 / W7), upstand drilled Ø5.5 for the RP1 screw |
 | Weld-on lashing ring | forged ring + base | — | purchased | 8 | not a cut member — 2 per lower front bar (4 per tier), W4 |
 
 **Stock (buy sticks; add saw kerf + ~10% drop):**
@@ -472,7 +474,7 @@ relevant sections above; the full set is collected here and in the [diagram gall
 **Sheet 5 — Walkway cantilever arm fabrication (×2, off the IBC front uprights): VIEW A dimensioned side elevation (arm reaching 325 mm from the upright to the tip, half-lapping over both long beams — notch widths + gaps 50.8 / 198.4 / 50.8 / 17 arm-steel + 8 end-plate = 325 reach, half-lap depth 20 of the 25.4; CJ bolted end-plate), PLAN VIEW (each notch a full-width half-lap, beam width 50.8; the plate→post through-bolts shown at the upright end), and the END-PLATE / rear-backing-plate detail (65 × 190, 2× Ø13 for M12 **both above the arm** at 30 spacing — bearing-type; the corridor bottom frame rail is ghost-marked behind the plate's lower edge with no bolt near it — 5 mm fillet all round, arm weld footprint shadow-marked)**
 ![TBS-001 IBC Frame — Sheet 5](assets/ibc-frame-sheet5.png)
 
-**Sheet 6 — Weld map: a schematic front elevation with every fillet weld W1–W6 ticked to where it lands on the frame (W1 upright↔ring, W2 foot↔upright, W3 bar-end cleat↔upright, W4 lashing ring↔bar, W5 wall-hanger seat↔back-plate, W6 ribbon cross-beam↔walkway bearer), alongside the full weld schedule (size, all-around vs both-legs, qty, and the governing SF)**
+**Sheet 6 — Weld map: a schematic front elevation with every fillet weld W1–W7 ticked to where it lands on the frame (W1 upright↔ring, W2 foot↔upright, W3 bar-end cleat↔upright, W4 lashing ring↔bar, W5 wall-hanger seat↔back-plate, W6 ribbon cross-beam↔walkway bearer, W7 rear-panel bracket↔back upright), alongside the full weld schedule (size, all-around vs both-legs, qty, and the governing SF)**
 ![TBS-001 IBC Frame — Sheet 6](assets/ibc-frame-sheet6.png)
 
 **Plate Schedule Sheet 1 — Structural plates drawn 1:1 for the shop: PLATE 1 IBC floor foot (150×101×12, 2× Ø14 @ 100 in the corridor-side tab), PLATE 2 wall-hanger exterior backing (60×205×8, 2× Ø14 @ 169), PLATE 3 wall-hanger pocket (folded 4 mm back-plate + 70 seat, WH + BC-W holes) — each with outline dims, hole Ø + center positions, thickness, material, and qty**

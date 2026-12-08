@@ -409,7 +409,9 @@ board face by **cushioned P-clips**.
   below BV-03. Its bottom corner at the pump column is notched around the ACC-01 Blue outlet drop. The far
   board reaches down level with the pump-mount shirt's bottom; the P-01 → ACC-01 drop, which stands one full
   elbow off ACC-01's inlet port so the turn into it is a real elbow, passes through a closed slit at the pump
-  column, so a strip of board below it ties the two halves together.
+  column, so a strip of board below it ties the two halves together. Two P-clips hold the drop with the loop
+  in the slit and the tab screwed to a ply block on the board face beside it; the slit is the loop's width
+  plus 3mm.
 - **Mouth spine** — an 18mm ply board on edge along the corridor floor at the mouth. The DV-01 waste
   crossing and the ACC-01 Blue outlet crossing share one lane 35mm apart and clamp to its face.
   It is one plain piece standing on the floor-anchor sub-plate, cleated to the rear panel. The DV-02

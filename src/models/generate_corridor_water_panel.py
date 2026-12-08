@@ -238,14 +238,15 @@ def frame(part="all"):
             for dx in (-bpc, bpc):
                 p.append(draw.ruby_bolt("Foot→plate bolt M12", px0 + fp / 2 + dx, by, pt, ft, radius=7, axis="z", color=C_BOLT, head="far", nut=None))  # FA2 into the sub-plate boss
         # REAR-panel mount brackets (on the back uprights, behind the panel): ONE piece of 1×1×3/16 angle
-        # (the walkway bearer stock) — a leg flat on the upright's inboard face, TEK-screwed (RP2), and an
-        # upstand behind the ply that the rear panel bolts through (RP1).
+        # (the walkway bearer stock) — the upstand behind the ply and the leg running toward the sealed end, flat
+        # on the upright's inboard face (all of it on steel, welded RP2).  Each sits at a shirt spacer block's
+        # height, so one screw from the sealed-end side runs upstand → rear panel → block → shirt (RP1).
         bw, L, T = 60, STEEL_ANGLE_LEG, STEEL_ANGLE_T     # bracket height (Z) · leg · thickness
-        xc = BACK_X + EQT + T                              # outer corner X — upstand directly behind the ply
-        for py, sy in ((YD_NEAR + S, +1), (YD_FAR - S, -1)):
-            for bz in (120, TOP_Z / 2, PANEL_TOP_Z - 120):
-                prof = [(xc, py), (xc - L, py), (xc - L, py + sy * T), (xc - T, py + sy * T),
-                        (xc - T, py + sy * L), (xc, py + sy * L)]
+        xc = BACK_X + EQT                                  # inner corner X — upstand directly behind the ply
+        for py, sy, zs in ((YD_NEAR + S, +1, SHIRT_CLEAT_Z), (YD_FAR - S, -1, SHIRT_CLEAT_Z_FAR)):
+            for bz in (z + SHIRT_CLEAT_H / 2 for z in zs):
+                prof = [(xc, py), (xc + L, py), (xc + L, py + sy * T), (xc + T, py + sy * T),
+                        (xc + T, py + sy * L), (xc, py + sy * L)]
                 p.append(draw.ruby_prism("Rear-panel bracket (1×1×3/16 angle)", prof, bz - bw / 2, bw, color=draw.C_STEEL))
     return "\n".join(p)
 
@@ -378,9 +379,9 @@ def rear_panel(part="all"):
                          EQT, YW_CUT, PANEL_TOP_Z - SHIRT_Z0, color=draw.C_PLY, holes=SHIRT_HOLES, hole_axis="x"))   # top dropped 2191->1900 for the Fan A window (DV-02 is on the skid, Phase 2);
     #   bottom SHORTENED to 325 (was 275) to clear the brown P-05 inlet elbow now RAISED to z298-318; still backs the pumps
     # Spacer/cleat blocks tying the shirt BACK to the rear panel (and thus the frame) across the
-    # ~27mm chase — placed at the two Yd edges in the clear Z windows BETWEEN the horizontal X3/X4
+    # 34.5mm chase (filled: the shirt and the rear panel both screw into it) — placed at the two Yd edges in the clear Z windows BETWEEN the horizontal X3/X4
     # port runs that cross the chase (those sit at z≈1500 / 1820 / 1900).
-    blk_x0, blk_d = SHIRT_X + 25, BACK_X - (SHIRT_X + 25)   # shirt back → rear-panel front
+    blk_x0, blk_d = SHIRT_X + EQT, BACK_X - (SHIRT_X + EQT)   # shirt back face → rear-panel front face
     for byd, zs in ((YD_NEAR + S, SHIRT_CLEAT_Z), (YD_FAR - S - SHIRT_CLEAT_W, SHIRT_CLEAT_Z_FAR)):   # near + far edges, SHIRT_CLEAT_W wide
         for bz in zs:
             p.append(draw.ruby_box("Shirt-to-panel spacer block", blk_x0, byd, bz, blk_d, SHIRT_CLEAT_W, SHIRT_CLEAT_H, color=draw.C_PLY))
@@ -963,8 +964,8 @@ DV02X   = SHIRT_X - DVB / 2                  # 5028.5 — 3W-DV-02 box BACK moun
 # ── shirt-to-rear-panel standoff cleats (single source: drawn here + listed on the plywood cut sheet) ──
 SHIRT_CLEAT_W = 40                      # block Yd width (mm)
 SHIRT_CLEAT_H = 120                     # block Z height (mm)
-SHIRT_CLEAT_Z = (320, 920, 1560)        # block Z stations, clear of the X3/X4 port runs (z1492+)
-SHIRT_CLEAT_Z_FAR = (320, 920, 1340)    # far edge: the top block drops under the X3 run, clear of the P-03 -> X4 drop down the Yd1241 lane
+SHIRT_CLEAT_Z = (380, 920, 1560)        # block Z stations (= the rear-panel bracket heights), on the shirt (z325+), clear of the X3/X4 port runs (z1492+)
+SHIRT_CLEAT_Z_FAR = (380, 920, 1340)    # far edge: the top block drops under the X3 run, clear of the P-03 -> X4 drop down the Yd1241 lane
 SHIRT_CLEAT_N = 2 * len(SHIRT_CLEAT_Z)  # 2 Yd edges × 3 stations = 6 blocks, cut from one strip
 
 # ── #29 pump-flex run supports — two 18mm ply boards on the corridor SIDE walls ──────────────
@@ -976,9 +977,12 @@ SHIRT_CLEAT_N = 2 * len(SHIRT_CLEAT_Z)  # 2 Yd edges × 3 stations = 6 blocks, c
 SB_X0, SB_X1 = FRONT_X + S, BACK_X           # board X span (front post inner +X face → back post inner −X face)
 SB_FAR_Z  = (SHIRT_Z0, 1020)                  # far board Z extent — bottom level with the pump-mount shirt's; tabs auto-relocate to z0+35 / z1-35
 SB_NEAR_Z = (270, 1080)                       # near board Z extent — top raised to back BV-14's upper clip; bottom down to under the IBC-3 tee (Z290) so the lower Brown riser legs clip to it; tabs auto-relocate to z0+35 / z1-35
-SB_FAR_NOTCH = (PXC - RP - 12, PXC + RP + 12, ACC_PZ - RP - 12, _piz("P-01") + RP + 12)   # far board CLOSED slit: the
+SB_FAR_SLIT_R = RP + (LC_3225T27["H"] - LC_3225T27["ID"]) / 2 + 3   # 17 — the drop's P-clip loop + 3mm
+SB_FAR_NOTCH = (PXC - SB_FAR_SLIT_R, PXC + SB_FAR_SLIT_R, ACC_PZ - RP - 12, _piz("P-01") + RP + 12)   # far board CLOSED slit: the
 #   P-01 → ACC-01 drop stands one elbow off ACC-01's IN port (Yd1296), 8mm into the board line, so it passes through the slit;
-#   the strip below it (from the board foot) ties the two halves together
+#   the strip below it (from the board foot) ties the two halves together.  The drop P-clips with the loop in the slit
+#   and the tab on a block on the board face beside it (SB_FAR_SLIT_CLIP_Z)
+SB_FAR_SLIT_CLIP_Z = (500, 700)
 SB_NEAR_NOTCH = (PXC - RP - 12, SB_X1, SB_NEAR_Z[0], 480)   # (x0, x1, z0, z1) — bottom +X corner notched around the ACC-01 Blue outlet drop (X=PXC)
 P05_LIFT_X, P05_CROSS_Z = 4900, 450   # P-05 inlet riser: rise before the pump column (the Blue trunk drops at X=PXC from Z383 to Z200)
 SB_NEAR_UP_Z = (1260, 1950)                   # UPPER near board — backs BV-02 (P-05) + BV-07 (P-03) valves + risers; extended DOWN to the Z1300 P-05-inlet brown horizontal and UP to the Z1902 P-03 grey horizontal
@@ -1091,13 +1095,15 @@ def loop_clamp(rp):
     return LC_3225T27 if rp < 12 else LC_3225T251 if rp < 15 else LC_3225T34
 
 
-def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok=False, tab=1, face_axis="y"):
+def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok=False, tab=1, face_axis="y", in_slot=False):
     """A pipe loop clamp (loop_clamp(rp), at its drawing size) on a ply-offcut standoff block: the cushioned loop
     wraps the pipe, its tab lies flat on the block and screws into it; the block fills from the backing face to the
     loop's outside.  The backing face is a Yd plane (face_axis "y": `cx` = the pipe's X, `face_y`/`pipe_y` = Yd) or an
     X plane (face_axis "x": `cx` = the pipe's Yd, `face_y`/`pipe_y` = X).  The tab runs along the face off a vertical
     pipe (`vertical` = along Z), along Z off a horizontal one (running along the face), on the `tab` side (+1 / -1).
-    Refuses a pipe closer than CLIP_SHIM to its face unless `flush_ok` (a documented exception)."""
+    Refuses a pipe closer than CLIP_SHIM to its face unless `flush_ok` (a documented exception).
+    `in_slot`: the pipe stands IN a slot through the backing, so the loop sits in the slot, the tab lies on the
+    pipe's FRONT tangent and the block sits beside the loop (from its outside to past the screw), not under it."""
     if not flush_ok and abs(pipe_y - face_y) - rp < CLIP_SHIM - 0.5:
         raise ValueError(f"{nm}: pipe {abs(pipe_y - face_y) - rp:.1f}mm off its face — "
                          f"the clip standoff rule needs >= {CLIP_SHIM}mm")
@@ -1110,7 +1116,7 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
         x0, y0, zz = w(h0, n0, z0); sx, sy, sz = w(dh, dn, dz)
         return draw.ruby_box(name, x0, y0, zz, sx, sy, sz, color=color)
     c = loop_clamp(rp)
-    s = 1 if pipe_y > face_y else -1
+    s = (1 if pipe_y > face_y else -1) * (-1 if in_slot else 1)
     ro = rp + (c["H"] - c["ID"]) / 2               # loop outside radius on this pipe
     mount = pipe_y - s * ro                        # the tab's face (the loop's outside, toward the backing)
     reach = c["HOLE_C"] + c["HOLE"] / 2 + 4        # block runs past the screw hole
@@ -1126,7 +1132,11 @@ def clip_on_block(nm, cx, cz, face_y, pipe_y, vertical, rp=RP, foot=40, flush_ok
                                           axis="y" if face_axis == "y" else "x"))
     elif n1 - n0 > 0.5:
         ext = foot / 2 + max(foot / 2, reach)
-        lo = -foot / 2 if tab > 0 else foot / 2 - ext
+        if in_slot:
+            ext = reach + 10 - (ro + 1)
+            lo = ro + 1 if tab > 0 else -(reach + 10)
+        else:
+            lo = -foot / 2 if tab > 0 else foot / 2 - ext
         if vertical:
             out.append(box(nm + " shim block (ply offcut)", cx + lo, n0, cz - foot / 2, ext, n1 - n0, foot, draw.C_PLY))
         else:
@@ -1302,6 +1312,10 @@ def support_boards(sides=("far", "near", "near-upper", "far-upper")):
                        (IBC3_LOW_X, 410), (IBC3_TEE[0], 410), (P05_LIFT_X, 370)):   # lower legs, on the extended board under BV-03's jog
             p.append(clip_on_block("Riser P-clip (near, IBC-3 draw)", rx, cz, YD_NEAR + EQT, SB_RISER_YD_NEAR, True, flush_ok=SB_FLUSH_OK))
         p.append(mouth_spine())
+    if "far" in sides:                                # the P-01 -> ACC-01 drop in the far board's slit
+        for cz in SB_FAR_SLIT_CLIP_Z:
+            p.append(clip_on_block("Riser P-clip (far, slit)", PXC, cz, YD_FAR - EQT, acc_in()[1] + 2 * RP, True,
+                                   flush_ok=True, in_slot=True))
     # far-upper board: the Blue valve-station risers, each on its own plane's standoff
     if "far-upper" in sides:
         for lane, rx in STN_X.items():

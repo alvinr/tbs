@@ -123,7 +123,7 @@ GROUPS = [
         ]),
         dict(key="corridor-panel-shirt-ply", stock=STOCK_8x4, pieces=[
             ("Pump-mount shirt", _YW, SHIRT_H, 1, f"backs pumps P-01..P-05 on the corridor panel (vertical column); {len(cwp.SHIRT_HOLES)} drilled clearance holes"),
-            ("Shirt standoff cleat strip", cwp.SHIRT_CLEAT_W, cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H, 1, f"one {cwp.SHIRT_CLEAT_W}×{cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H} strip, cut to {cwp.SHIRT_CLEAT_N}× {cwp.SHIRT_CLEAT_H}mm shirt-to-rear-panel standoff blocks"),
+            ("Shirt standoff cleat strip", cwp.SHIRT_CLEAT_W, cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H, 1, f"one {cwp.SHIRT_CLEAT_W}×{cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H} strip, cut to {cwp.SHIRT_CLEAT_N}× {cwp.SHIRT_CLEAT_H}mm, glued in pairs into {cwp.SHIRT_CLEAT_N // cwp.SHIRT_CLEAT_PLIES} two-ply shirt-to-rear-panel spacer blocks"),
         ]),
         dict(key="pinhole-panel-ply-18", stock=STOCK_8x4, npieced=2, pieces=[
             ("Pinhole backing half", PINHOLE_HALF, PWP_PANEL_H, 2, f"3× Big Blue filters + P-04/SV-02/DV-02 skid row + the low runs (sump suction, corridor drops); 2 halves butt-jointed → the full {PINHOLE_W}×{PWP_PANEL_H} face (>1219 stock width); right half notched {PWP_PANEL_NOTCH_BR[0]}×{PWP_PANEL_NOTCH_BR[1]} bottom + {PWP_PANEL_NOTCH_TR[0]}×{PWP_PANEL_NOTCH_TR[1]} top corner (rail end flange / saddle plate)"),

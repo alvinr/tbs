@@ -21,7 +21,7 @@ import os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle, Circle
+from matplotlib.patches import Polygon, Rectangle, Circle
 
 from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T
 from tbs_constants import (IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD,
@@ -65,8 +65,8 @@ CLEAT_UP    = IBC_FRAME_RHS + CLEAT_T  # vertical-leg height (covers the bar fro
 CLEAT_W     = IBC_FRONT_BAR_D          # horizontal-leg reach under the bar (= bar depth) = 20
 CLEAT_BOLT_Z = IBC_FRONT_BAR_W / 2     # single horizontal bolt at the bar mid-height (25 → ~18mm edge in the 50mm web)
 
-# Rear-panel bracket / TAB (angle leg welded to the post, RP2/W7; RP1: 1× #10 wood screw through the tab, the rear
-# panel and the shirt spacer block into the shirt).
+# Rear-panel bracket / TAB (angle leg welded to the post, RP2/W7; RP1: 1× #10 × 3/4in wood screw through the tab into
+# the rear panel).
 TAB_LEG, TAB_T, TAB_H = STEEL_ANGLE_LEG, STEEL_ANGLE_T, 60   # 1×1×3/16 angle (walkway-bearer stock)
 TAB_HOLE_D            = 5.5       # Ø5.5 clearance for a #10 wood screw
 
@@ -263,8 +263,8 @@ def sheet2():
     # ── PLATE 5 — REAR-PANEL TAB (1×1×3/16 angle, 1× Ø5.5/#10) ──
     _panel(ax, 460, 40, 420, 340, "PLATE 5 — REAR-PANEL TAB", f"1×1×3/16 angle ({TAB_LEG:g}×{TAB_LEG:g}×{TAB_T:g}) · L{TAB_H} · ×6")
     tx, ty = 560, 130
-    ax.add_patch(Rectangle((tx, ty), TAB_LEG, TAB_T, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))          # horizontal leg (weld to upright)
-    ax.add_patch(Rectangle((tx + TAB_LEG - TAB_T, ty), TAB_T, TAB_LEG, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))  # vertical TAB (L-section end — one piece of angle)
+    ax.add_patch(Polygon([(tx, ty), (tx + TAB_LEG, ty), (tx + TAB_LEG, ty + TAB_LEG), (tx + TAB_LEG - TAB_T, ty + TAB_LEG),
+                          (tx + TAB_LEG - TAB_T, ty + TAB_T), (tx, ty + TAB_T)], closed=True, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))  # L-section end — one piece of angle
     ax.text(tx - 4, ty - 14, "weld leg — fillet to post (W7)", fontsize=5, **FONT, zorder=6)
     draw_dim_v(ax, tx + TAB_LEG + TAB_T + 24, ty, ty + TAB_LEG, f"{TAB_LEG:g}mm", fs=5.5, font=FONT)          # vertical TAB (leg) outside length (label clear of the TAB; thickness is in the subtitle)
     draw_dim_h(ax, tx, tx + TAB_LEG, ty + 18, f"{TAB_LEG:g}mm", fs=5.5, font=FONT)                        # horizontal weld-leg outside length (in the L opening)
@@ -276,14 +276,14 @@ def sheet2():
     draw_dim_h(ax, fx2, fx2 + TAB_LEG, fy2 + TAB_H + 18, f"{TAB_LEG:g}mm", fs=6, font=FONT)
     draw_dim_v(ax, fx2 - 20, fy2 + TAB_H - 25, fy2 + TAB_H, "25mm", fs=5.5, font=FONT)
     ax.text(fx2 + TAB_LEG/2, fy2 - 16, "TAB face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    _specbox(ax, 560, 320, [f"1× Ø{TAB_HOLE_D} (#10) — RP1 screw thru tab + ply",
-                            "→ spacer block → shirt; 25mm from the tab top,", "centered on the leg; walkway-bearer angle"])
+    _specbox(ax, 560, 320, [f"1× Ø{TAB_HOLE_D} (#10) — RP1 screw into the rear panel;",
+                            "25mm from the tab top,", "centered on the leg; walkway-bearer angle"])
 
     # ── PLATE 6 — PIPE-RUN L-BRACKET (1×1×⅛ angle, 1× Ø7/¼-20) ──
     _panel(ax, 900, 40, 440, 340, "PLATE 6 — PIPE-RUN L-BRACKET", f"1×1×3/16 angle ({PRUN_LEG:g}×{PRUN_LEG:g}×{PRUN_T:g}) · L{PRUN_LEN} · ×12")
     lx, ly = 1000, 150
-    ax.add_patch(Rectangle((lx, ly), PRUN_T, PRUN_LEG, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))        # weld leg (to post)
-    ax.add_patch(Rectangle((lx, ly), PRUN_LEG, PRUN_T, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))        # landing leg
+    ax.add_patch(Polygon([(lx, ly), (lx + PRUN_LEG, ly), (lx + PRUN_LEG, ly + PRUN_T), (lx + PRUN_T, ly + PRUN_T),
+                          (lx + PRUN_T, ly + PRUN_LEG), (lx, ly + PRUN_LEG)], closed=True, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))  # one piece of angle
     ax.text(lx - 6, ly + PRUN_LEG + 8, "screw leg\n2× TEK (SP2)", fontsize=5, **FONT, zorder=6)
     draw_dim_v(ax, lx - 13, ly, ly + PRUN_LEG, f"{int(PRUN_LEG)}mm", fs=5.5, font=FONT)                 # vertical weld-leg outside length
     draw_dim_h(ax, lx, lx + PRUN_LEG, ly - 13, f"{int(PRUN_LEG)}mm", fs=5.5, font=FONT, above=False)    # horizontal landing-leg outside length

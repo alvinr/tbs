@@ -40,7 +40,7 @@ import numpy as np
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
-from matplotlib.patches import Rectangle, Circle
+from matplotlib.patches import Rectangle, Circle, Polygon
 
 from tbs_constants import WALL_SLEEVE_OD, WALL_SLEEVE_ID, IBC_BOTTLE_TOP_Z
 from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, PANEL_FRAME_TOP_Z, WALKWAY_RIGHT_X, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
@@ -836,13 +836,13 @@ def sheet2():
            color=C_ARM, fs=5.5, ha="left", va="bottom", arrow_style="-|>", font=FONT)
 
     # ── Plywood mounting tabs on the BACK upright — the rear-panel brackets that carry the corridor
-    #    pump panel (note 5).  RP2: welded to the post (W7); RP1: screw through the ply into the shirt block. ──
+    #    pump panel (note 5).  RP2: welded to the post (W7); RP1: screw into the rear panel. ──
     for tz in (z + cwp.SHIRT_CLEAT_H / 2 for z in cwp.SHIRT_CLEAT_Z):     # near edge: the shirt spacer-block heights
         ax.add_patch(Rectangle((FX_BACK + cwp.EQT, tz - 30), STEEL_ANGLE_LEG, 60, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=8))   # leg on the upright face
         ax.add_patch(Circle((FX_BACK + cwp.EQT + STEEL_ANGLE_T / 2, tz), 4, fc=C_BOLT, ec=C_OUT, lw=0.6, zorder=9))         # RP1 screw head
         _weld_tick(ax, FX_BACK + cwp.EQT + STEEL_ANGLE_LEG, tz, side='right', size=5)                                       # RP2 weld (W7)
     leader(ax, (FX_BACK + cwp.EQT), 980, (FX_BACK - 350), 880,
-           "PLYWOOD MOUNTING TABS (×6)\nrear-panel brackets: RP2 welded to the post (W7)\n+ RP1 screw thru the ply into the shirt block\n— see Sheet 4 Det D / Plate 5",
+           "PLYWOOD MOUNTING TABS (×6)\nrear-panel brackets: RP2 welded to the post (W7)\n+ RP1 screw into the rear panel\n— see Sheet 4 Det D / Plate 5",
            color=C_OUT, fs=5.2, ha="left", va="bottom", arrow_style="-|>", font=FONT)
 
     # ── Dimensions ──────────────────────────────────────────────────────────
@@ -1261,11 +1261,12 @@ def sheet4():
     draw_dim_h(ax, lx0 + 250, lx0 + 336, bz - 32, "→ bar end")
     leader(ax, lx0 + 120, bz + 58, lx0 + 40, bz - 48, "weld-on ring: ring + base\nare ONE piece; base FILLET\n6mm to the bar (W4)", fs=6, font=FONT, ha="left")
 
-    # ── DETAIL D — REAR-PANEL BRACKET, PLAN SECTION at a bracket height: the angle's leg lies on the back upright's
-    #    inboard face toward the sealed end (welded W7), its upstand stands behind the rear panel; one RP1 screw from the
-    #    sealed-end side runs upstand → rear panel → spacer block → shirt.  Drawn from the corridor-panel constants. ──
+    # ── DETAIL D — REAR-PANEL BRACKET, PLAN SECTION at a bracket height: ONE piece of angle, its leg on the back
+    #    upright's inboard face toward the sealed end (welded W7), its upstand behind the rear panel.  RP1 screws the
+    #    upstand to the rear panel from the sealed-end side; RP3, from the corridor, runs shirt → 2-ply spacer block →
+    #    rear panel.  Drawn from the corridor-panel constants. ──
     dx0, dy0 = 20, 60
-    _dcell(ax, dx0, dy0, 420, 380, "DETAIL D — REAR-PANEL BRACKET, PLAN  (RP1/RP2 ×6)")
+    _dcell(ax, dx0, dy0, 420, 380, "DETAIL D — REAR-PANEL BRACKET, PLAN (RP1–3, ×6)")
     k, X0, Y0 = 2.0, cwp.SHIRT_X - 8, cwp.YD_NEAR + cwp.S
     ox, oy = dx0 + 20, dy0 + 150
 
@@ -1275,32 +1276,36 @@ def sheet4():
     def box(X0_, X1_, Y0_, Y1_, **kw):
         (u0, v0), (u1, v1) = P(X0_, Y0_), P(X1_, Y1_)
         ax.add_patch(Rectangle((u0, v0), u1 - u0, v1 - v0, **kw))
+
+    def screw(X_head, X_tip, Yd, head_dir):                     # wood screw in section: shank + head outside X_head
+        (hu_, hv_), (tu_, _) = P(X_head, Yd), P(X_tip, Yd)
+        ax.add_patch(Rectangle((min(hu_, tu_), hv_ - 2.5), abs(hu_ - tu_), 5, fc=C_SHANK, ec=C_OUT, lw=0.7, zorder=9))
+        ax.add_patch(Rectangle((hu_ if head_dir > 0 else hu_ - 5, hv_ - 6), 5, 12, fc=C_BOLT, ec=C_OUT, lw=0.7, zorder=9))
+        return hu_ + head_dir * 5, hv_
     sx0, sx1 = cwp.SHIRT_X, cwp.SHIRT_X + cwp.EQT
     rx0, rx1 = cwp.BACK_X, cwp.BACK_X + cwp.EQT
     bt, bl = STEEL_ANGLE_T, STEEL_ANGLE_LEG
     box(rx0, rx0 + cwp.S, Y0 - 32, Y0, fc=C_FRAME, ec=C_OUT, lw=1.2, alpha=0.5, zorder=5)            # back upright (part)
     box(sx0, sx1, Y0, Y0 + 70, fc=C_PALLET, ec=C_OUT, lw=1, alpha=0.6, zorder=5)                     # shirt
-    box(sx1, rx0, Y0, Y0 + cwp.SHIRT_CLEAT_W, fc="#E2C79A", ec=C_OUT, lw=1, hatch="//", zorder=5)   # spacer block
+    for j in range(cwp.SHIRT_CLEAT_PLIES):                                                         # 2-ply spacer block
+        box(sx1 + j * cwp.EQT, sx1 + (j + 1) * cwp.EQT, Y0, Y0 + cwp.SHIRT_CLEAT_W, fc="#E2C79A", ec=C_OUT, lw=1, hatch="//", zorder=5)
     box(rx0, rx1, Y0, Y0 + 70, fc=C_PALLET, ec=C_OUT, lw=1, alpha=0.6, zorder=5)                     # rear panel
-    box(rx1, rx1 + bl, Y0, Y0 + bt, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=7)                          # leg on the upright face
-    box(rx1, rx1 + bt, Y0, Y0 + bl, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=7)                          # upstand behind the ply
+    ax.add_patch(Polygon([P(rx1, Y0), P(rx1 + bl, Y0), P(rx1 + bl, Y0 + bt), P(rx1 + bt, Y0 + bt),
+                          P(rx1 + bt, Y0 + bl), P(rx1, Y0 + bl)], closed=True, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=7))   # ONE angle
     for X in (rx1, rx1 + bl):
         _weld_tick(ax, *P(X, Y0), side="down", size=5)                                              # W7 fillet, both leg edges
-    sy = Y0 + bl / 2
-    L = 70
-    hu, hv = P(rx1 + bt, sy)
-    tu, _ = P(rx1 + bt - L, sy)
-    ax.add_patch(Rectangle((tu, hv - 2.5), hu - tu, 5, fc=C_SHANK, ec=C_OUT, lw=0.7, zorder=9))      # screw shank
-    ax.add_patch(Rectangle((hu, hv - 6), 5, 12, fc=C_BOLT, ec=C_OUT, lw=0.7, zorder=9))              # head on the sealed-end side
-    for X, Y, t in ((sx0 + cwp.EQT / 2, Y0 + 62, "SHIRT"), (rx0 + cwp.EQT / 2, Y0 + 62, "REAR\nPANEL")):
+    rp1 = screw(rx1 + bt, rx1 + bt - 19, Y0 + bl / 2, +1)                                           # #10 × 3/4in → rear panel
+    rp3 = screw(sx0, sx0 + 63.5, Y0 + cwp.SHIRT_CLEAT_W - 8, -1)                                    # #10 × 2-1/2in → rear panel
+    for X, Y, t in ((sx0 + cwp.EQT / 2, Y0 + 58, "SHIRT"), (rx0 + cwp.EQT / 2, Y0 + 58, "REAR\nPANEL")):
         ax.text(*P(X, Y), t, fontsize=5.2, ha="center", va="center", **FONT, zorder=9)
     ax.text(*P(rx0 + cwp.S / 2, Y0 - 20), "BACK UPRIGHT", fontsize=5.2, ha="center", va="center", **FONT, zorder=9)
-    draw_dim_h(ax, *P(sx1, 0)[:1], P(rx0, 0)[0], P(0, Y0 - 8)[1], f"{rx0 - sx1:g}mm", fs=5, font=FONT, above=False)
-    leader(ax, *P(rx1 + bl - 4, Y0 + bt / 2), hu + 50, dy0 + 70,
-           "LEG on the upright face,\ntoward the sealed end —\nfillet both edges\n(RP2 / W7)", fs=5.4, font=FONT, ha="left")
-    leader(ax, hu + 5, hv, hu + 50, hv + 70,
-           f"RP1: #10 × 2-3/4in wood\nscrew from the sealed-end\nside: upstand (Ø{TAB_HOLE_D:g}) →\nrear panel → spacer\nblock → shirt",
-           fs=5.4, font=FONT, ha="left")
+    draw_dim_h(ax, *P(sx1, 0)[:1], P(rx0, 0)[0], P(0, Y0 - 8)[1], f"{rx0 - sx1:g}mm (2 PLY)", fs=5, font=FONT, above=False)
+    leader(ax, *P(rx1 + bl - 4, Y0 + bt / 2), rp1[0] + 25, dy0 + 40,
+           "ONE 1×1×3/16 ANGLE:\nleg on the upright\nface toward the sealed\nend, fillet both\nedges (RP2/W7)", fs=5.4, font=FONT, ha="left")
+    leader(ax, *rp1, rp1[0] + 25, rp1[1] + 60,
+           f"RP1: #10 × 3/4in\nwood screw from the\nsealed-end side:\nupstand (Ø{TAB_HOLE_D:g}) →\nrear panel", fs=5.4, font=FONT, ha="left")
+    leader(ax, *rp3, dx0 + 14, dy0 + 20,
+           "RP3: #10 × 2-1/2in wood\nscrew from the corridor:\nshirt → block → rear panel", fs=5.4, font=FONT, ha="left")
     ax.text(dx0 + 210, dy0 + 345, "corridor ← −X  ·  +X → sealed end", fontsize=5.2, ha="center", color=C_DIM, **FONT, zorder=6)
 
     # ── DETAIL E — SIDE-PANEL PIPE-RUN SUPPORT L-BRACKET (carries the pipe runs, NOT pumps) ──
@@ -1334,7 +1339,7 @@ def sheet4():
         "• All welds E70xx per §3.5 (W1–W7); grind zinc at weld zones. A36 plate; A500 Gr.B RHS. Deburr holes. Datums A/B/C + tolerances: sheet 1 + §3.6.",
         "• Hanger (A): 2 through-bolts fix the HANGER to the wall (not the bar), 50mm wrench clearance. BAR bolts DOWN to the seat — 1× vertical M12 (BC-W); W5 = seat↔plate weld.",
         "• Cleat (B): the bar bolts DOWN to the welded corridor cleat — 2× M12×65 (BC-C); the wall end drops into the hanger (A).",
-        "• Brackets: D rear-panel L welded to the back upright (RP2/W7), one RP1 screw through upstand + rear panel + spacer block into the shirt. E side pipe-board L TEK-screwed (SP2, 2× #14 — no weld) → tee-nut + CSK (SP1).",
+        "• Brackets: D rear-panel L welded to the back upright (RP2/W7); RP1 screws the upstand to the rear panel, RP3 (corridor side) shirt → 2-ply block → rear panel. E side pipe-board L TEK-screwed (SP2, 2× #14 — no weld) → tee-nut + CSK (SP1).",
         "• Walkway arm: bolted end-plate, BEARING-TYPE (2× M12 both above the arm), no frame weld → fully detailed on Sheet 5. Straps → stacking Sheet 2 (ops).",
         "• Where used: A/B 8 retaining-bar ends · C lash rings · D 6 rear-panel brackets · E 12 side-panel pipe-run brackets · walkway-arm CJ (4× M12) → Sheet 5.",
     ], 44, -52, spacing=40, fs=6.4, font=FONT, width=1300)

@@ -136,9 +136,9 @@ unrecovered residual — see [water-system report §3](water-system-report.md)).
 
 | State | Total (kg) | X_cg (mm) | Yd_cg (mm) | Z_cg (mm) | Front/Rear | Near/Far |
 |-------|-----------|-----------|------------|-----------|------------|----------|
-| Dry (Transport) | <!-- BEGIN weight:wt-dry-total -->3,545<!-- END weight:wt-dry-total --> | <!-- BEGIN weight:wt-dry-x -->2,740<!-- END weight:wt-dry-x --> | <!-- BEGIN weight:wt-dry-yd -->1,212<!-- END weight:wt-dry-yd --> | <!-- BEGIN weight:wt-dry-z -->1,114<!-- END weight:wt-dry-z --> | <!-- BEGIN weight:wt-dry-fr -->53.1<!-- END weight:wt-dry-fr -->/<!-- BEGIN weight:wt-dry-rr -->46.9<!-- END weight:wt-dry-rr -->% | <!-- BEGIN weight:wt-dry-nr -->48.1<!-- END weight:wt-dry-nr -->/<!-- BEGIN weight:wt-dry-fa -->51.9<!-- END weight:wt-dry-fa -->% |
+| Dry (Transport) | <!-- BEGIN weight:wt-dry-total -->3,545<!-- END weight:wt-dry-total --> | <!-- BEGIN weight:wt-dry-x -->2,741<!-- END weight:wt-dry-x --> | <!-- BEGIN weight:wt-dry-yd -->1,212<!-- END weight:wt-dry-yd --> | <!-- BEGIN weight:wt-dry-z -->1,114<!-- END weight:wt-dry-z --> | <!-- BEGIN weight:wt-dry-fr -->53.0<!-- END weight:wt-dry-fr -->/<!-- BEGIN weight:wt-dry-rr -->47.0<!-- END weight:wt-dry-rr -->% | <!-- BEGIN weight:wt-dry-nr -->48.2<!-- END weight:wt-dry-nr -->/<!-- BEGIN weight:wt-dry-fa -->51.8<!-- END weight:wt-dry-fa -->% |
 | Loaded Transport (Blue full) | <!-- BEGIN weight:wt-loadedtx-total -->5,345<!-- END weight:wt-loadedtx-total --> | <!-- BEGIN weight:wt-loadedtx-x -->3,601<!-- END weight:wt-loadedtx-x --> | <!-- BEGIN weight:wt-loadedtx-yd -->1,202<!-- END weight:wt-loadedtx-yd --> | <!-- BEGIN weight:wt-loadedtx-z -->1,332<!-- END weight:wt-loadedtx-z --> | <!-- BEGIN weight:wt-loadedtx-fr -->35.2<!-- END weight:wt-loadedtx-fr -->/<!-- BEGIN weight:wt-loadedtx-rr -->64.8<!-- END weight:wt-loadedtx-rr -->% | <!-- BEGIN weight:wt-loadedtx-nr -->48.8<!-- END weight:wt-loadedtx-nr -->/<!-- BEGIN weight:wt-loadedtx-fa -->51.2<!-- END weight:wt-loadedtx-fa -->% |
-| Camera Ready (Deployed) | <!-- BEGIN weight:wt-ready-total -->5,345<!-- END weight:wt-ready-total --> | <!-- BEGIN weight:wt-ready-x -->3,600<!-- END weight:wt-ready-x --> | <!-- BEGIN weight:wt-ready-yd -->1,188<!-- END weight:wt-ready-yd --> | <!-- BEGIN weight:wt-ready-z -->1,331<!-- END weight:wt-ready-z --> | <!-- BEGIN weight:wt-ready-fr -->35.2<!-- END weight:wt-ready-fr -->/<!-- BEGIN weight:wt-ready-rr -->64.8<!-- END weight:wt-ready-rr -->% | <!-- BEGIN weight:wt-ready-nr -->50.0<!-- END weight:wt-ready-nr -->/<!-- BEGIN weight:wt-ready-fa -->50.0<!-- END weight:wt-ready-fa -->% |
+| Camera Ready (Deployed) | <!-- BEGIN weight:wt-ready-total -->5,345<!-- END weight:wt-ready-total --> | <!-- BEGIN weight:wt-ready-x -->3,601<!-- END weight:wt-ready-x --> | <!-- BEGIN weight:wt-ready-yd -->1,188<!-- END weight:wt-ready-yd --> | <!-- BEGIN weight:wt-ready-z -->1,331<!-- END weight:wt-ready-z --> | <!-- BEGIN weight:wt-ready-fr -->35.2<!-- END weight:wt-ready-fr -->/<!-- BEGIN weight:wt-ready-rr -->64.8<!-- END weight:wt-ready-rr -->% | <!-- BEGIN weight:wt-ready-nr -->50.0<!-- END weight:wt-ready-nr -->/<!-- BEGIN weight:wt-ready-fa -->50.0<!-- END weight:wt-ready-fa -->% |
 | Materials Exhausted (Transport) | <!-- BEGIN weight:wt-exhausted-total -->4,805<!-- END weight:wt-exhausted-total --> | <!-- BEGIN weight:wt-exhausted-x -->3,410<!-- END weight:wt-exhausted-x --> | <!-- BEGIN weight:wt-exhausted-yd -->1,204<!-- END weight:wt-exhausted-yd --> | <!-- BEGIN weight:wt-exhausted-z -->944<!-- END weight:wt-exhausted-z --> | <!-- BEGIN weight:wt-exhausted-fr -->39.1<!-- END weight:wt-exhausted-fr -->/<!-- BEGIN weight:wt-exhausted-rr -->60.9<!-- END weight:wt-exhausted-rr -->% | <!-- BEGIN weight:wt-exhausted-nr -->48.6<!-- END weight:wt-exhausted-nr -->/<!-- BEGIN weight:wt-exhausted-fa -->51.4<!-- END weight:wt-exhausted-fa -->% |
 
 **Loaded Transport** is the camera-ready water load (full top-tier Blue IBCs,
@@ -193,7 +193,7 @@ is the densest zone.
 
 Weight distribution with full Blue IBCs (top tier) and hinged panel
 deployed to its operational position at the cargo door end.
-CG marker shows the loaded center of gravity at X=<!-- BEGIN weight:wt-ready-x -->3,600<!-- END weight:wt-ready-x -->, Yd=<!-- BEGIN weight:wt-ready-yd -->1,188<!-- END weight:wt-ready-yd -->.
+CG marker shows the loaded center of gravity at X=<!-- BEGIN weight:wt-ready-x -->3,601<!-- END weight:wt-ready-x -->, Yd=<!-- BEGIN weight:wt-ready-yd -->1,188<!-- END weight:wt-ready-yd -->.
 Quadrant weights show the rear-heavy bias from the IBC stack.
 
 ![TBS-001 — Weight Analysis: Camera Ready](assets/weight-analysis-sheet3.png)
@@ -239,8 +239,8 @@ There is no structural concern from a gross weight perspective.
 
 ### 6.2 Left-Right Balance (Near/Far)
 
-The near/far split stays close to balanced in all states (<!-- BEGIN weight:wt-near-lo -->48.1<!-- END weight:wt-near-lo -->–<!-- BEGIN weight:wt-near-hi -->50.0<!-- END weight:wt-near-hi -->% near). The
-transport states lean slightly far (up to ~<!-- BEGIN weight:wt-far-hi -->51.9<!-- END weight:wt-far-hi -->% far) because the swung panel + drum carry
+The near/far split stays close to balanced in all states (<!-- BEGIN weight:wt-near-lo -->48.2<!-- END weight:wt-near-lo -->–<!-- BEGIN weight:wt-near-hi -->50.0<!-- END weight:wt-near-hi -->% near). The
+transport states lean slightly far (up to ~<!-- BEGIN weight:wt-far-hi -->51.8<!-- END weight:wt-far-hi -->% far) because the swung panel + drum carry
 their mass toward the far/pivot side. This is by
 design: equipment on the pinhole wall (near side) is lightweight (electrical
 panel, battery, and solar controller totaling ~<!-- BEGIN weight:wt-near-elec -->28<!-- END weight:wt-near-elec --> kg), the pump manifold is on the Corridor Plumbing Panel
@@ -252,14 +252,14 @@ plumbing rather than a near-side counterweight board.
 
 ### 6.3 Front-Rear Balance
 
-The dry/transport state has a front-biased split (<!-- BEGIN weight:wt-dry-fr -->53.1<!-- END weight:wt-dry-fr -->/<!-- BEGIN weight:wt-dry-rr -->46.9<!-- END weight:wt-dry-rr -->%), with CG at
-X=<!-- BEGIN weight:wt-dry-x -->2,740<!-- END weight:wt-dry-x -->mm. This front bias comes from the cargo doors (<!-- BEGIN weight:wt-doors-total -->280<!-- END weight:wt-doors-total --> kg total) being
+The dry/transport state has a front-biased split (<!-- BEGIN weight:wt-dry-fr -->53.0<!-- END weight:wt-dry-fr -->/<!-- BEGIN weight:wt-dry-rr -->47.0<!-- END weight:wt-dry-rr -->%), with CG at
+X=<!-- BEGIN weight:wt-dry-x -->2,741<!-- END weight:wt-dry-x -->mm. This front bias comes from the cargo doors (<!-- BEGIN weight:wt-doors-total -->280<!-- END weight:wt-doors-total --> kg total) being
 in their closed position at X≈−70mm, pulling the CG toward the cargo door
 end. The hinged panel is also swung ~56° about the pivot, keeping its mass
 in the front (door-end) half.
 
 When liquids are added and the panel and doors are deployed (camera ready),
-the CG shifts rearward to X=<!-- BEGIN weight:wt-ready-x -->3,600<!-- END weight:wt-ready-x -->mm (~<!-- BEGIN weight:wt-cg-shift -->860<!-- END weight:wt-cg-shift -->mm past the dry CG). The doors
+the CG shifts rearward to X=<!-- BEGIN weight:wt-ready-x -->3,601<!-- END weight:wt-ready-x -->mm (~<!-- BEGIN weight:wt-cg-shift -->860<!-- END weight:wt-cg-shift -->mm past the dry CG). The doors
 swing open flat against the side walls (X=0–1,221mm), redistributing
 <!-- BEGIN weight:wt-doors-total -->280<!-- END weight:wt-doors-total --> kg from X≈−70 to X≈610, while 1,800 kg of water loads in the IBC stack
 zone (X=4,693–5,893mm). This creates a <!-- BEGIN weight:wt-ready-fr -->35.2<!-- END weight:wt-ready-fr -->/<!-- BEGIN weight:wt-ready-rr -->64.8<!-- END weight:wt-ready-rr -->% front/rear split — the heavy

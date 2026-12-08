@@ -219,11 +219,11 @@ PARTS: list[Part] = [
     # Corridor plumbing-panel mount, itemized 2026-07-27 from the $25–50 hardware lot:
     Part("corridor-panel-brackets", "6× rear-panel brackets, 60mm lengths of 1×1×3/16 steel angle (corridor panel → IBC uprights)", "fasteners-hardware",
          "water", 6, "ea", 0, 0, "(cut from walkway-right-bearer)",
-         spec="L-brackets fixing the corridor plumbing panel to the IBC-frame back uprights — the upstand behind the rear panel, the leg running toward the sealed end flat on the upright's inboard face and shop-WELDED to it (RP2 / W7), one at each shirt spacer-block height; the upstand is drilled Ø5.5 for the RP1 screw (sealed-end side → upstand → rear panel → spacer block → shirt), per ibc-stacking-report §3.5. Cut from the walkway-right-bearer 20 ft angle — its cost is carried there.",
+         spec="L-brackets fixing the corridor plumbing panel to the IBC-frame back uprights — the upstand behind the rear panel, the leg running toward the sealed end flat on the upright's inboard face and shop-WELDED to it (RP2 / W7), one piece of angle at each shirt spacer-block height; the upstand is drilled Ø5.5 for the RP1 screw into the rear panel, per ibc-stacking-report §3.5. Cut from the walkway-right-bearer 20 ft angle — its cost is carried there.",
          panel="Corridor"),
     Part("corridor-panel-fasteners", "Corridor panel mount fasteners (shirt-to-panel screws + lag bolts)", "fasteners-hardware",
          "water", 1, "lot", 10, 11, "Home Depot",
-         spec="RP1: 6× #10 × 2-3/4in exterior wood screws driven from the sealed-end side through each rear-panel bracket upstand → rear panel → shirt spacer block → shirt (4.8 + 18 + 34.5mm, ~13mm bite in the 18mm shirt), plus the shirt-to-block screws from the corridor face. Price est.",
+         spec="RP1: 6× #10 × 3/4in exterior wood screws, sealed-end side, each rear-panel bracket upstand into the rear panel. RP3: 12× #10 × 2-1/2in exterior wood screws from the corridor, shirt → 2-ply spacer block (2× 18mm) → rear panel (~9mm bite). Plus the spacer-block glue. Price est.",
          panel="Corridor"),
     Part("bracket-tek-screws", "24× #14 self-drilling TEK screws (side-board bracket → post, SP2)", "fasteners-hardware",
          "water", 24, "ea", 12.88 / 25, 12.88 / 25, "McMaster-Carr", part_no="90822A620", url="https://www.mcmaster.com/90822A620/",

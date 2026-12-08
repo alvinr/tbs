@@ -15,7 +15,6 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 **P2 — 3D model + drawing defects** (in progress)
 - [ ] Taller corridor side boards: far + near-upper (near done 2026-12-06) — *Pipe clips on standoff blocks*
 - [ ] Blue outlet cap dimensions — DEFERRED on Snyder (drawing request or measure)
-- [ ] Shirt spacer blocks are 34.5mm deep (fill the chase, 2026-12-07) — not an 18mm-ply multiple; pick the stock (ripped 2x lumber, or 2× 18mm ply = 36mm with the chase opened 1.5mm) and update the cut sheet's cleat strip
 - [x] X1 free span · BV-01/BV-03 through the side boards · spine-top X1 clipping · cables inside ply · construction apron ghosting · light-trap left-walkway cantilevers · draw_pipe_path 180° elbow · `--solids` model-wide pass · label leader rule on every model
 
 **P3 — Parts + sourcing (desk work)**

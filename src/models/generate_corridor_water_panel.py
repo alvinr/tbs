@@ -240,7 +240,7 @@ def frame(part="all"):
         # REAR-panel mount brackets (on the back uprights, behind the panel): ONE piece of 1×1×3/16 angle
         # (the walkway bearer stock) — the upstand behind the ply and the leg running toward the sealed end, flat
         # on the upright's inboard face (all of it on steel, welded RP2).  Each sits at a shirt spacer block's
-        # height, so one screw from the sealed-end side runs upstand → rear panel → block → shirt (RP1).
+        # height: RP1 screws the upstand to the rear panel; RP3, from the corridor, runs shirt → block → rear panel.
         bw, L, T = 60, STEEL_ANGLE_LEG, STEEL_ANGLE_T     # bracket height (Z) · leg · thickness
         xc = BACK_X + EQT                                  # inner corner X — upstand directly behind the ply
         for py, sy, zs in ((YD_NEAR + S, +1, SHIRT_CLEAT_Z), (YD_FAR - S, -1, SHIRT_CLEAT_Z_FAR)):
@@ -379,12 +379,14 @@ def rear_panel(part="all"):
                          EQT, YW_CUT, PANEL_TOP_Z - SHIRT_Z0, color=draw.C_PLY, holes=SHIRT_HOLES, hole_axis="x"))   # top dropped 2191->1900 for the Fan A window (DV-02 is on the skid, Phase 2);
     #   bottom SHORTENED to 325 (was 275) to clear the brown P-05 inlet elbow now RAISED to z298-318; still backs the pumps
     # Spacer/cleat blocks tying the shirt BACK to the rear panel (and thus the frame) across the
-    # 34.5mm chase (filled: the shirt and the rear panel both screw into it) — placed at the two Yd edges in the clear Z windows BETWEEN the horizontal X3/X4
+    # 36mm chase (filled by a 2-ply block: the rear panel and the shirt both screw into it) — placed at the two Yd edges in the clear Z windows BETWEEN the horizontal X3/X4
     # port runs that cross the chase (those sit at z≈1500 / 1820 / 1900).
-    blk_x0, blk_d = SHIRT_X + EQT, BACK_X - (SHIRT_X + EQT)   # shirt back face → rear-panel front face
+    blk_x0 = SHIRT_X + EQT                                  # shirt back face; the plies fill to the rear-panel front face
     for byd, zs in ((YD_NEAR + S, SHIRT_CLEAT_Z), (YD_FAR - S - SHIRT_CLEAT_W, SHIRT_CLEAT_Z_FAR)):   # near + far edges, SHIRT_CLEAT_W wide
         for bz in zs:
-            p.append(draw.ruby_box("Shirt-to-panel spacer block", blk_x0, byd, bz, blk_d, SHIRT_CLEAT_W, SHIRT_CLEAT_H, color=draw.C_PLY))
+            for k in range(SHIRT_CLEAT_PLIES):
+                p.append(draw.ruby_box(f"Shirt-to-panel spacer block (ply {k + 1})", blk_x0 + k * EQT, byd, bz, EQT,
+                                       SHIRT_CLEAT_W, SHIRT_CLEAT_H, color=draw.C_PLY))
     # Drain-riser backing SPINE — an 18mm ply fin teeing PERPENDICULAR off the rear panel into the
     # rear corridor (matches the documented exterior-ply spine), spanning the two tall back-of-panel
     # risers (X4 waste at x≈5200, blue recycle at x≈5440) so they P-clip to it; tied to the frame
@@ -957,7 +959,9 @@ ACC_PZ = ACC_Z0 + 28                        # ACC-01 IN/OUT port Z — at the BO
 def acc_in():  return (PXC, CTR_Y + ACC_R + 30, ACC_PZ)   # +Yd (from P-01 OUT)
 def acc_out(): return (PXC, CTR_Y - ACC_R - 30, ACC_PZ)   # −Yd (to the supply trunk)
 
-SHIRT_X = PXC + ACC_R + 4                   # 5051.5 — pump-mount shirt front face (just clear of the ACC back)
+SHIRT_CLEAT_PLIES = 2                       # spacer blocks = 2 laminated layers of the 18mm ply
+SHIRT_X = BACK_X - (1 + SHIRT_CLEAT_PLIES) * EQT   # 5069 — pump-mount shirt front face: the chase behind it is exactly the
+#   2-ply spacer block deep (36mm); 2.5mm clear of the ACC-01 back (PXC + ACC_R)
 DV02X   = SHIRT_X - DVB / 2                  # 5028.5 — 3W-DV-02 box BACK mounts FLUSH on the (raised) shirt front
 #   face, so the shirt SUPPORTS DV-02; its feed + both run legs nudge +X to follow (toward the sealed end)
 
@@ -966,7 +970,7 @@ SHIRT_CLEAT_W = 40                      # block Yd width (mm)
 SHIRT_CLEAT_H = 120                     # block Z height (mm)
 SHIRT_CLEAT_Z = (380, 920, 1560)        # block Z stations (= the rear-panel bracket heights), on the shirt (z325+), clear of the X3/X4 port runs (z1492+)
 SHIRT_CLEAT_Z_FAR = (380, 920, 1340)    # far edge: the top block drops under the X3 run, clear of the P-03 -> X4 drop down the Yd1241 lane
-SHIRT_CLEAT_N = 2 * len(SHIRT_CLEAT_Z)  # 2 Yd edges × 3 stations = 6 blocks, cut from one strip
+SHIRT_CLEAT_N = 2 * len(SHIRT_CLEAT_Z) * SHIRT_CLEAT_PLIES   # 2 Yd edges × 3 stations × 2 plies = 12 pieces, cut from one strip
 
 # ── #29 pump-flex run supports — two 18mm ply boards on the corridor SIDE walls ──────────────
 # Each board fills the WINDOW between the front and rear side-posts (X FRONT_X+S..BACK_X), recessed

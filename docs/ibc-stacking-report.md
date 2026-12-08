@@ -185,14 +185,15 @@ are the standard values for the grade.
 | FA2 | Foot-plate → sub-plate (tapped boss) — each 150×101×12 welded foot bolts down through its corridor-side tab into tapped bosses on the sub-plate (drive from above, no underside access) | M12×30 into tapped boss | Gr.8.8 zinc | 2 per foot × 4 = 8 | snug + locker (near-zero uplift demand) | split-lock under head | thread-locker (tapped boss) |
 | BC-C | Front-bar corridor end → upright **L-cleat** — the bar drops into the L, **1 HORIZONTAL** bolt through the vertical leg + the bar's tall 50 mm web (the L-corner carries the load; the bolt secures the unsupported direction) | M12×65 hex (92800A481, 18-8 SS) | A2-70 (18-8 SS) | 1 per bar × 8 = 8 | **~50 N·m** with anti-seize (stainless galls → torqued lower than 8.8; no impact driver) | flat | nyloc nut |
 | WH | Wall hanger → side wall → exterior backing plate | M12×70 through-bolt (91280A732) | Gr.8.8 zinc | 16 | **~90 N·m** (85–95 band) | flat (head, outside) + flat + split-lock (nut, inside) | plain nut + split-lock washer |
-| RP1 | Rear panel + shirt → L-bracket upstand (off the back upright) — driven from the sealed-end side through the upstand → rear panel → shirt spacer block → shirt | #10 × 2-3/4in exterior wood screw through a Ø5.5 hole in the upstand | coated exterior | 1 per bracket × 6 = 6 | driven to seat (light static load) | — | — |
+| RP1 | Rear panel → L-bracket upstand (off the back upright) — driven from the sealed-end side through the upstand into the rear panel | #10 × 3/4in exterior wood screw through a Ø5.5 hole in the upstand | coated exterior | 1 per bracket × 6 = 6 | driven to seat (light static load) | — | — |
+| RP3 | Pump-mount shirt → 2-ply spacer block → rear panel — driven from the corridor side at each block | #10 × 2-1/2in exterior wood screw (18 + 36mm, ~9mm into the rear panel) | coated exterior | 2 per block × 6 = 12 | driven to seat | — | — |
 | SP1 | Side-panel pipe-run boards → L-brackets | ¼-20 CSK machine screw into captive pronged tee-nut (rear-panel method) | zinc | 12 brackets | snug | — | pronged tee-nut (self-locking in ply) |
 | CJ | Walkway cantilever arm → front upright (arm end-plate → **rear backing plate**, bolted through the upright; **bearing-type — both bolts above the arm**, clear of the corridor bottom rail + the welded arm; internal crush sleeve per bolt) | M12×100 hex through-bolt | Gr.8.8 zinc | 2 arms × 2 bolts = 4 | **~90 N·m** (85–95 band) | flat both ends | nyloc nut |
 | BC-W | Front-bar wall end → wall-hanger **L-cleat** — the SAME joint as the post end: the bar drops into the L, **1 HORIZONTAL** M12×65 through the vertical leg + the bar's 50mm web (nut on a far-web backing plate). The L is welded to the inside wall plate; the inside + outside plates clamp the container wall via WH | M12×65 hex (92800A481, 18-8 SS) | A2-70 (18-8 SS) | 1 per bar × 8 = 8 | **~50 N·m** with anti-seize | flat | nyloc nut |
 | RP2 | Rear-panel L-bracket → back upright (the leg, toward the sealed end) | shop weld **W7** (no fastener) | — | 6 brackets | — | — | — |
 | SP2 | Side-panel pipe-run L-bracket → side post (screw leg) | #14 self-drilling TEK screw, #4/5 point, HWH | 410 SS | 2 per bracket × 12 = 24 | driven to seat — no torque spec (self-drilling; light pipe load) | bonded washer | thread-forming, self-locking |
 
-**Marks** (grouped by the part each joint belongs to): **FA** floor-anchor (1 sub-plate self-tap · 2 foot→boss) · **BC** front bar-cleat (**-C** corridor end · **-W** wall end, same detail) · **WH** wall-hanger · **CJ** cantilever-arm joint (walkway arm → upright, IBC-owned) · **RP** rear panel (1 panel + shirt→bracket · 2 bracket→post, welded W7) · **SP** side-panel pipe-run (1 panel→bracket · 2 bracket→post). Welds carry their own **W1–W7** marks (below).
+**Marks** (grouped by the part each joint belongs to): **FA** floor-anchor (1 sub-plate self-tap · 2 foot→boss) · **BC** front bar-cleat (**-C** corridor end · **-W** wall end, same detail) · **WH** wall-hanger · **CJ** cantilever-arm joint (walkway arm → upright, IBC-owned) · **RP** rear panel (1 panel→bracket · 2 bracket→post, welded W7 · 3 shirt→block→panel) · **SP** side-panel pipe-run (1 panel→bracket · 2 bracket→post). Welds carry their own **W1–W7** marks (below).
 
 Straps: 2 × 2″ ratchet strap per stack, ratcheted to the 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg) assembly WLL — no torque.
 
@@ -210,7 +211,7 @@ Torque sources: M12 8.8 zinc/dry ≈ 88 N·m ([Fastenal torque-tension, K = 0.20
 | W6 | Ribbon cross-beam ↔ walkway bearer (×4 ends) | 4 mm | both ends | min fillet |
 | W7 | Rear-panel L-bracket leg ↔ back upright inboard face (RP2, ×6 — at the shirt spacer-block heights Z410–470 / 950–1010 both edges, Z1590–1650 near · Z1370–1430 far) | 4 mm | both leg edges | min fillet |
 
-The rear-panel bracket (**RP2**) is **shop-welded** (W7): its leg runs toward the sealed end, flat on the back upright's inboard face, and the upstand stands behind the rear panel at a shirt spacer-block height, so one RP1 screw from the sealed-end side clamps the bracket, rear panel, block and shirt together. The side-panel pipe-run L-bracket (**SP2**) is **not welded** — it attaches to the post with **#14 self-drilling TEK screws** (2 per bracket) so it can be added to the finished, painted frame with no hot work and stays adjustable; both carry only light static loads (panel ~33 N/bracket; pipe runs lighter).
+The rear-panel bracket (**RP2**) is **shop-welded** (W7): its leg runs toward the sealed end, flat on the back upright's inboard face, and the upstand stands behind the rear panel at a shirt spacer-block height, so RP1 screws the upstand to the rear panel from the sealed-end side and RP3, from the corridor, runs through the shirt and the 2-ply block into the rear panel. The side-panel pipe-run L-bracket (**SP2**) is **not welded** — it attaches to the post with **#14 self-drilling TEK screws** (2 per bracket) so it can be added to the finished, painted frame with no hot work and stays adjustable; both carry only light static loads (panel ~33 N/bracket; pipe runs lighter).
 
 **Sheet 6** maps where each weld lands on the frame (a schematic front elevation with W1–W7 ticked) alongside the schedule:
 
@@ -261,7 +262,7 @@ tolerances that actually matter for fit-up.
 | Front-bar seat / hanger-pocket Z position | ±2 mm | bars seat cleanly + the wall holes align |
 | Exterior backing-plate M12 holes (to its hanger) | ±1 mm | M12×70 through-bolt clearance |
 | Corridor clear width (between the inner uprights) | +2 / −0 mm | the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor must not pinch |
-| Rear-panel bracket Z position (on the back uprights) | ±2 mm | lines up with the shirt spacer blocks (one RP1 screw through all four) |
+| Rear-panel bracket Z position (on the back uprights) | ±2 mm | lines up with the shirt spacer blocks |
 | Side-panel pipe-run L-bracket landing (post inner face) | ±2 mm | the support boards seat flush |
 
 General (unspecified) dimensions: ISO 13920 Class B. Break sharp edges; deburr all drilled holes.
@@ -294,7 +295,7 @@ with no welding on-site.** Build in four phases:
 5. **Post-weld: re-check the §3.7 tolerances**, then coat (surface-finish spec is set at the fab/quoting stage).
 
 **Phase 2 — Bolt-on fit-out (no hot work, on the finished frame).** TEK-screw the pipe-run L-brackets to the posts
-(SP2), then hang the side boards (SP1) and screw the rear panel + shirt to the welded rear-panel brackets (RP1). Because
+(SP2), then hang the side boards (SP1) screw the rear panel to the welded rear-panel brackets (RP1) and the shirt through its spacer blocks into the rear panel (RP3). Because
 the SP2 screws are self-drillers into the post wall, those brackets can be located, adjusted, or replaced on the painted
 frame without touching a welder.
 

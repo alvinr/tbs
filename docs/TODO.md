@@ -9,6 +9,31 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ---
 
+## 🗂️ Priority index (working order — update as items close)
+Groups over the items below; each line names the item's section. P1 done (2026-12-07).
+
+**P2 — 3D model + drawing defects** (in progress)
+- [ ] BV-01 / BV-03 positive fixing (stainless strap?) — *Pipe clips on standoff blocks*
+- [ ] Taller corridor side boards: far + near-upper (near done 2026-12-06) — *Pipe clips on standoff blocks*
+- [ ] X1 free span between the spine end and the Blue valve station — *Pipe clips on standoff blocks*
+- [ ] Blue outlet cap dimensions — DEFERRED on Snyder (drawing request or measure)
+- [x] BV-01/BV-03 through the side boards · spine-top X1 clipping · cables inside ply · construction apron ghosting · light-trap left-walkway cantilevers · draw_pipe_path 180° elbow · `--solids` model-wide pass · label leader rule on every model
+
+**P3 — Parts + sourcing (desk work)**
+- [ ] Spec sheets: Cary breather + 2in NPSL locknut; spec-sheet audit of every part vs the models
+- [ ] Whole-pack pricing audit
+- [ ] SKUs: 16 tool/safety parts · S-05/S-03 + master pump switch · spray-manifold clips · 10 AWG PV extension supplier · Master-BOM SKU backfill / genuinely open rows
+- [ ] Small adds: camlock dust-cap retaining chain (uncosted) · offcut shim blocks on the cut sheets
+
+**P4 — Design explorations (start only on request)**
+- [ ] Externally mounted components inside the shipping envelope · solar-panel stowage + tie-downs · lockable cover over X1/X3/X4 · parts.py zone tags + BOM zone filter
+
+**Deferred (needs parts / container / build):** tote measurements · container corrugation + floor-anchor sub-plates · physical validation tests · firm-at-build prices · blueprint leftovers (front-bar joint crush, right-walkway wall-cleat blank)
+
+**Housekeeping:** brochure `#section-total` link → unpin fpdf2 · delete `.venv-py39` · remove dead legacy water branches (`_side_entry`, `BROWN_TAP`, …)
+
+---
+
 ## 🌀 Ventilation fans → Orion OD172SAP-12HB (2026-11-30)
 The energy model, parts list (Digi-Key), ventilation + electrical reports and diagrams now carry the Orion OD172SAP-12HB (12V DC, 1.9 A / 22.8 W, 230 CFM, 2-lead, no speed control).
 - [x] Datasheet confirmed (eng-specs/OD172SAP.pdf, 2026-11-30): 23.0 W input, 1.90 A, 230 CFM, 0.77in H₂O, 172 × 150 × 51mm, 8× Ø4.3 holes, venturi Ø144.5, 1.8 lb. `FAN_DRAW_W` = 23.0 W. Price still the Digi-Key search figure — confirm at order.
@@ -121,7 +146,7 @@ Spec'd 2026-11-20, priced as estimates in `parts.py` (generate the worklist to s
 - [ ] `pump-switches` — master pump switch: 2-pole (DPST) IP67 sealed rocker/disconnect, 12V ≥10A/pole (×1; ~$13 est)
 - [x] `camlock-dust-cap-2in` → McMaster 5535K44 ×3 (2026-11-30). Tether: retaining chain 2084T629 not yet costed.
 - [x] `ibc-npt-bushing` → Charlotte PVC 08200 4400 ×8, `elbow-45-100` → Charlotte PVC023091000HD ×2, `ptfe-tape` → Harvey 178523 5-pack (2026-11-30).
-- [ ] **Held cascade — apply the label leader rule to every model:** route each model's label `add_text` through `draw.leader_vec()` (40% shorter, capped at `LEADER_MAX` 400mm) — overview, electrical, ibc-stack, lighttrap, mini-tbs, spraybar, walkway, film-plane-mechanism, pinhole-disc-holder (water done 2026-11-30); then a lint gate that every model label leader goes through it.
+- [x] (2026-12-07: closed — the lint gate "3D model label leaders via draw.leader_vec" passes on every model) **Held cascade — apply the label leader rule to every model:** route each model's label `add_text` through `draw.leader_vec()` (40% shorter, capped at `LEADER_MAX` 400mm) — overview, electrical, ibc-stack, lighttrap, mini-tbs, spraybar, walkway, film-plane-mechanism, pinhole-disc-holder (water done 2026-11-30); then a lint gate that every model label leader goes through it.
 - [x] water.skp draws every pipe at its true OD; 1in lines, reducers and clips sized (2026-11-30).
 - [x] **3W-DV-01 and 3W-DV-02 are fed into a SIDE port.** The SMC 639 connects the bottom port to one side or the other, so the feed must enter the bottom port and the two outlets leave the sides. Re-plumb both diverters (and check BV-05, a selector, which is correct as drawn). — done 2026-11-30.
 - [x] ½in pipe count: water.skp draws ~47.5m of 21mm line (incl. the HDPE trunk) against `pvc-half` 8 sticks (~24m) — recount from the model. — done 2026-11-30.
@@ -448,7 +473,7 @@ Sheet 16 draws the **pull-out corner apron** (fixed full-width base + removable 
   `_DUP_PAIRS` pair retired** (the aggregation refactor made `walkway_brackets()` a single shared builder — no
   re-implementation to compare). EP-core geometry agrees; alias net exercised (context-floor group).
 
-- [ ] **`--solids` larger sanctioning pass (model-wide, beyond the named categories).** The
+- [x] (2026-12-07: closed — every model's per-model pass is 0 OPEN, see below) **`--solids` larger sanctioning pass (model-wide, beyond the named categories).** The
   `check_interference.py --solids` sanctioned list currently covers only the categories triaged in the
   walkway/IBC/light-trap/fan/tray work (one-piece formed parts, compression seals, bearing fits, liquid
   contents, seated connections). Run model-wide it still surfaces **~164 OPEN in the film-plane corner

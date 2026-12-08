@@ -184,11 +184,11 @@ def diverter(name, cx, cy, cz, run="x", branch="z-", handle="y+", color=None):
 def frame(part="all"):
     """Deep 4-leg box (uprights + butt-jointed rings + feet) with REAR-panel brackets only.
 
-    part="posts" emits only the vertical skeleton (uprights + feet + rear-panel brackets);
-    part="rails" emits only the horizontal ring rails. The construction model installs the
-    posts BEFORE the IBC totes and the rails AFTER — the top-ring rails would otherwise trap
-    the totes and block the far column going in. part="all" (default) = both, byte-identical
-    to the original single-pass output (posts' uprights, then rails, then posts' feet/brackets)."""
+    part="posts" emits the skeleton (uprights + bottom ring + feet + rear-panel brackets);
+    part="rails" emits only the top ring. The construction model installs the posts BEFORE the
+    IBC totes and the top ring AFTER — it would otherwise trap the totes and block the far column
+    going in. part="all" (default) = both, byte-identical to the single-pass output (uprights,
+    bottom ring, top ring, then feet/brackets)."""
     posts = part in ("all", "posts")
     rails = part in ("all", "rails")
     p = []
@@ -204,8 +204,8 @@ def frame(part="all"):
         for ux in box_xs:                                  # 4 corner uprights
             for yd in up_yds:
                 p.append(draw.ruby_box("Frame upright", ux, yd, base, S, S, TOP_Z - base, color=draw.C_STEEL))
-    if rails:
-        for rz in (base, TOP_Z - S):                       # bottom ring on the foot plate + top ring, rails BUTT between uprights
+    for rz in (base, TOP_Z - S):                           # bottom ring on the foot plate + top ring, rails BUTT between uprights
+        if (posts if rz == base else rails):
             for ux in box_xs:
                 # The FRONT bottom Yd-rail is LOW (IBC_FRONT_RAIL_H) + NARROW (IBC_FRONT_RAIL_W), flush with the
                 # uprights' +X face so the front foot bolts straddle it with the heads clear (no access holes).  The corridor blue clears it
@@ -357,11 +357,13 @@ def spine_profile():
             (vx1, zt), (vx1, vz), (vx0, vz), (vx0, zt),
             (X1_TAB_X1, zt), (X1_TAB_X1, X1_TAB_Z1), (BACK_X, X1_TAB_Z1)]
 
-def rear_panel():
+def rear_panel(part="all"):
     """The 18mm exterior-ply REAR panel (recessed into the back-wall opening, flush with the back
     posts' −X inside face) PLUS the 18mm ply 'shirt' the pumps/ACC clamp to — a backing hard
     behind the bodies (deepest = the ACC), tied back to the rear-frame ring across the chase.
-    The pumps' integral cam-clamps grip onto it; only short port→riser connectors penetrate it."""
+    The pumps' integral cam-clamps grip onto it; only short port→riser connectors penetrate it.
+    part="boards" / "clips" split the ply from the spine P-clips (the construction model fits the clips with their pipes)."""
+    boards, clips = part in ("all", "boards"), part in ("all", "clips")
     pz0 = S                                      # board bottom = opening edge; board cut to YW_CUT × PH_CUT (shrinks into the opening)
     # DRILLED clearance holes — the "round holes" already called out where the port→riser connectors and
     # the Cct-C branches penetrate the ply (a void, not a part), so each reads as passing THROUGH a hole
@@ -393,12 +395,14 @@ def rear_panel():
     #   z247-268).  Top at SPINE_Z1, under the X1 fill run, which passes under Fan A (the spine stays clear of the fan's duct).
     # (The X3 brown-pipe support shelf was removed — the P-05→X3 discharge now runs behind the panel on
     #  the Yd1245 lane, no longer crossing the rear corridor above the merge, so it needs no shelf.)
-    p.append(lower_spine())
+    if not boards:
+        p = []
+    p.append(lower_spine(part))
     # FAR (+Yd) side of the spine — the grey/brown X-port lines run along it toward the end wall:
     # P-05→X3 (brown, Z1502) and P-03→X4 (waste, at the X4 port height), both on the COL_R lane. Clamps to the +Yd face.
     spine_far_face = SPINE_FACE_NEAR + EQT
     for px, pyd, pz in ((5250, COL_R, 1502), (5450, COL_R, 1502), (5650, COL_R, 1502), (5730, COL_R, 1502),  # P-05 → X3 (brown), straight to the wall under X4
-                        (5250, COL_R, EXT_DRAIN_4_H), (5450, COL_R, EXT_DRAIN_4_H), (5650, COL_R, EXT_DRAIN_4_H), (5730, COL_R, EXT_DRAIN_4_H)):  # P-03 → X4 (grey)
+                        (5250, COL_R, EXT_DRAIN_4_H), (5450, COL_R, EXT_DRAIN_4_H), (5650, COL_R, EXT_DRAIN_4_H), (5730, COL_R, EXT_DRAIN_4_H)) if clips else ():  # P-03 → X4 (grey)
         p.append(clip_on_block("Spine far-side P-clip", px, pz, spine_far_face, pyd, False, flush_ok=SPINE_FAR_FLUSH_OK))
     return "\n".join(p)
 
@@ -1213,16 +1217,19 @@ def board_cutouts(side):
     return win
 
 
-def lower_spine():
+def lower_spine(part="all"):
     """The LOWER drain-riser spine: an 18mm ply board on the near side of the IBC-4 draw riser + the single waste riser,
     cleated to the rear panel's back face; both risers and the waste line's run toward IBC-4 clip flush to its +Yd face.
-    Only one face carries clips, so it is fitted and clipped from the corridor before IBC-4 goes in."""
+    Only one face carries clips, so it is fitted and clipped from the corridor before IBC-4 goes in.
+    part = "all" | "boards" | "clips", as rear_panel()."""
     (x0, x1), (z0, z1), y0 = LOW_SPINE_X, LOW_SPINE_Z, LOW_SPINE_YD0
     face = y0 + EQT
-    p = [draw.ruby_box("Drain-riser lower spine (18mm ply)", x0, y0, z0, x1 - x0, EQT, z1 - z0, color=draw.C_PLY)]
-    for cz in LOW_SPINE_CLEAT_Z:
-        p.append(draw.ruby_box("Drain-riser lower spine cleat (18mm ply)", x0, y0 - EQT, cz, 2 * EQT, EQT, 100, color=draw.C_PLY))
-    for rx, zb, zt in ((IBC4_DRAW_X, STACK_IN_Z, z1), (MERGE4[0], z0, WASTE_ENTRY_Z)):
+    p = []
+    if part in ("all", "boards"):
+        p.append(draw.ruby_box("Drain-riser lower spine (18mm ply)", x0, y0, z0, x1 - x0, EQT, z1 - z0, color=draw.C_PLY))
+        for cz in LOW_SPINE_CLEAT_Z:
+            p.append(draw.ruby_box("Drain-riser lower spine cleat (18mm ply)", x0, y0 - EQT, cz, 2 * EQT, EQT, 100, color=draw.C_PLY))
+    for rx, zb, zt in () if part == "boards" else ((IBC4_DRAW_X, STACK_IN_Z, z1), (MERGE4[0], z0, WASTE_ENTRY_Z)):
         for frac in (0.25, 0.75):
             p.append(clip_on_block("Spine riser P-clip", rx, int(zb + (zt - zb) * frac), face, IBC4_DRAW_YD, True, flush_ok=True))
     return "\n".join(p)

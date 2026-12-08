@@ -65,8 +65,8 @@ TOTES = ("IBC-1", "IBC-2", "IBC-3", "IBC-4")   # each tote's cap plumbing goes i
 
 STEPS = [
     # ── Phase 1 — Geometry set-out ──
-    (1, "1.1", "P1 IBC Frame",     "IBC frame posts + plumbing-panel backing",   # [1.1] posts only — rails/restraint deferred to 1.7 so the far totes can go in
-        lambda: _join(cp.frame(part="posts"), cp.rear_panel())),
+    (1, "1.1", "P1 IBC Frame",     "IBC frame posts + bottom ring + plumbing-panel backing",   # [1.1] top ring/restraint deferred to 1.7 so the far totes can go in; the spine P-clips go in with their pipes (1.4)
+        lambda: _join(cp.frame(part="posts"), cp.rear_panel(part="boards"))),
     (1, "1.2", "P1 IBC-3",         "IBC-3 (Brown, near column bottom) + its top-cap plumbing out to the corridor face — draw dip tube + bushing, recycle cap inflow, flex jumpers, citric-acid dosing plug",   # [1.2] the runs under the upper pallet can't go in once Blue #1 is stacked
         lambda: _join(ib.ibc_stack(alpha=0.85, cols="near-bottom"), cp.drains_ports(sump_on_skid=True, tote_side=("only", ("IBC-3",))),
                       pw.kit(part="ibc3-cap", p02_on_corridor=True, ibc3_cap_split=True), cp.dosing_plug())),
@@ -74,15 +74,15 @@ STEPS = [
         lambda: _join(ib.ibc_stack(alpha=0.85, cols="near-top"), cp.plumbing(part="corridor", sump_on_skid=True, tote_side=("only", ("IBC-1",))),
                       cp.drains_ports(sump_on_skid=True, tote_side=("only", ("IBC-1",))))),
     (1, "1.4", "P1 IBC Plumbing",  "Corridor plumbing + equipment + NEAR support boards + drains + filter recycle/waste returns + Cct-C corridor wiring",  # [1.4] corridor plumbing (sump ribbon + skid ribbon legs→3.2), the DV-01 recycle→IBC-3 buffer + waste→IBC-4 returns, AND the purple Cct-C corridor pump wiring run to the pinhole wall (EP drop connected in Phase 4).  Only the NEAR-wall support boards land here; the FAR board is staged with Fan A (1.5)
-        lambda: _join(cp.equipment(sump_on_skid=True, boards=("near", "near-upper")), cp.plumbing(part="corridor", sump_on_skid=True, tote_side=("without", TOTES)), cp.drains_ports(sump_on_skid=True, tote_side=("without", TOTES)),
+        lambda: _join(cp.equipment(sump_on_skid=True, boards=("near", "near-upper")), cp.rear_panel(part="clips"), cp.plumbing(part="corridor", sump_on_skid=True, tote_side=("without", TOTES)), cp.drains_ports(sump_on_skid=True, tote_side=("without", TOTES)),
                       pw.kit(part="recycle", p02_on_corridor=True, ibc3_cap_split=True), pw.kit(part="waste", p02_on_corridor=True),
                       pw.panel_power(include_switch=False, part="corridor"))),
-    (1, "1.5", "P1 Fan A",         "Fan A (exhaust) + its Cct-A electrical run to the EP drop + far pump-run support board",  # before the far IBCs bury it; Cct-A pre-run down the pinhole wall to the EP drop (EP in Phase 4).  The FAR-wall support board (DV-01/P-02/P-01 risers) reveals here, one click after its risers
-        lambda: _join(em.fans(which="A"), ov.fan_wiring(which="A", a_to_ep=True), cp.support_boards(sides=("far",)))),
+    (1, "1.5", "P1 Fan A",         "Fan A (exhaust) + its Cct-A electrical run to the EP drop + far pump-run support boards",  # before the far IBCs bury it; Cct-A pre-run down the pinhole wall to the EP drop (EP in Phase 4).  The FAR-wall support board (DV-01/P-02/P-01 risers) reveals here, one click after its risers
+        lambda: _join(em.fans(which="A"), ov.fan_wiring(which="A", a_to_ep=True), cp.support_boards(sides=("far", "far-upper")))),
     (1, "1.6", "P1 IBC-4",         "IBC-4 (Waste, far column bottom) + its top-cap plumbing out to the corridor face — draw dip tube + waste-merge cap inflow, bushings, flex jumpers",   # [1.6] the runs under the upper pallet can't go in once Blue #2 is stacked
         lambda: _join(ib.ibc_stack(alpha=0.85, cols="far-bottom"), cp.plumbing(part="corridor", sump_on_skid=True, tote_side=("only", ("IBC-4",))),
                       cp.drains_ports(sump_on_skid=True, tote_side=("only", ("IBC-4",))))),
-    (1, "1.7", "P1 Blue IBC-2",    "Blue IBC-2 stacked on IBC-4 + its top-cap plumbing out to the corridor face (draw dip tube + X1 fill inflow), then frame rails + restraint bars",  # [1.7] the rails + retaining bars trap all four totes
+    (1, "1.7", "P1 Blue IBC-2",    "Blue IBC-2 stacked on IBC-4 + its top-cap plumbing out to the corridor face (draw dip tube + X1 fill inflow), then the frame top ring + restraint bars",  # [1.7] the top ring + retaining bars trap all four totes
         lambda: _join(ib.ibc_stack(alpha=0.85, cols="far-top"), cp.plumbing(part="corridor", sump_on_skid=True, tote_side=("only", ("IBC-2",))),
                       cp.drains_ports(sump_on_skid=True, tote_side=("only", ("IBC-2",))), cp.frame(part="rails"), cp.tote_restraint())),
     (1, "1.8", "P1 Floor Sub-Plate", "Left-walkway floor-anchor sub-plate (strongback) — survey the cross-members, then lay + self-tap it before the pivot and framing bolt to it",  # before the hinge panel: the swing-pivot floor plate bolts to it (1.9); the Phase-3 floor-leg brackets (3.7) bolt to it too.  The IBC-frame sub-plate rides in with the frame posts (1.1).

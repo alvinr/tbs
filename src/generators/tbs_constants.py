@@ -1698,9 +1698,23 @@ SPRAY_BAR_SLIT_W     = 30          # walkway slit width for pole passage (mm)
 # External bulkhead ports — 3 ports (X1/X3/X4) stacked vertically on end wall centerline
 # X1 fill tees internally to BOTH Blue totes (parallel fill, no X2 port, no cross-connect)
 EXT_PANEL_YD = C_WID // 2   # = 1181mm — panel centered on container width
-EXT_FILL_1_H = 1760    # X1: Blue fill port height (mm) — X1 camlock → CV-1 → IBC-2's top cap; below Fan A's exterior grille frame (bottom Z1810), the run passing under the fan
-EXT_DRAIN_3_H = 1502   # X3: Brown drain port height (mm) — P-05 discharge level; the run goes straight out along the spine far face to the wall, stacked under X4
-EXT_DRAIN_4_H = 1620   # X4: Waste drain port height (mm) — P-03 discharge drops to it at the end wall, on the spine far face
+# End-wall port hardware (per port, outward from the recess-box back plate) — validated vs the part drawings:
+XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T = 100, 6.35   # Banjo TF200 2in tank flange: Ø100 (3-15/16in) flange, 1/4in thick (eng-specs/Banjo 32200.pdf)
+XPORT_BULK_L, XPORT_BULK_NUT_T = 68.33, 19.05          # TF200 overall length 2-11/16in · nut 3/4in (same drawing)
+XPORT_ADAPTER_L, XPORT_ADAPTER_D = 60.3, 71.4          # 2in male cam × MNPT adapter (US Plastic 30619): Dixon PPF200 equivalent, 2-3/8in long × Ø2-13/16in — provisional until the 30619 drawing
+XPORT_NPT_ENGAGE = 19                                  # 2in NPT hand-tight + wrench engagement (~3/4in) of the adapter into the bulkhead
+XPORT_CAP_D, XPORT_CAP_L = 99.2, 70.6                  # McMaster 5535K44 2in dust cap: Ø3-29/32in body, 2-25/32in long incl. the lanyard lug (eng-specs/5535K44)
+XPORT_CAP_LEVER_SPAN = 194.5                           # its two cam levers swing open to 7-21/32in tip-to-tip (same drawing)
+XPORT_PITCH = 160      # port-to-port pitch (Z): cam levers set VERTICAL, so an opening lever (half-span 97) must clear the next cap (r 49.6) — 147 + clearance
+# Recess box (mild steel, welded into the sealed end wall) holding all three ports inside the ISO shipping envelope; no cover
+XPORT_BOX_T = 3        # 11 ga (1/8in) plate
+XPORT_BOX_FLANGE = 30  # exterior weld flange lapping the end-wall skin
+XPORT_BOX_CLR = 6      # inner clearance past an opened lever tip / cap edge
+EXT_DRAIN_3_H = 1502   # X3: Brown drain port height (mm) — P-05 discharge level; the run goes straight out along the spine far face to the wall (the bottom port)
+EXT_DRAIN_4_H = EXT_DRAIN_3_H + XPORT_PITCH   # 1662 — X4: Waste drain port; the P-03 discharge drops to it at the end wall, on the spine far face
+EXT_FILL_1_H = EXT_DRAIN_4_H + XPORT_PITCH    # 1822 — X1: Blue fill port (top); X1 camlock → CV-1 → IBC-2's top cap, the run passing under Fan A
+XPORT_BOX_Z0 = EXT_DRAIN_3_H - XPORT_CAP_LEVER_SPAN / 2 - XPORT_BOX_CLR   # box inner bottom: X3's lower lever tip + clearance
+XPORT_BOX_Z1 = EXT_FILL_1_H + XPORT_CAP_LEVER_SPAN / 2 + XPORT_BOX_CLR    # box inner top: X1's upper lever tip + clearance
 # Legacy aliases for downstream code
 EXT_FILL_H   = EXT_FILL_1_H
 EXT_FILL_YD  = EXT_PANEL_YD
@@ -1728,7 +1742,8 @@ FAN_VENTURI_D = 144.5  # fan venturi (bore) diameter (mm) — datasheet
 FAN_HOLE_SP = 162    # mounting-hole spacing across the frame (mm), 8× Ø4.3 — datasheet
 FAN_HOLE_SP_V = 133.3  # mounting-hole spacing up the frame (mm) — datasheet
 FAN_FLANGE_T = 3     # fan frame end-flange thickness (mm) carrying the Ø4.3 holes (4 per face) — datasheet side view
-FAN_A_H     = 2000   # fan A center height AFF (mm) — above the X1 fill port (EXT_FILL_1_H) on the sealed end wall, in the clear plumbing corridor (was 2200, which the taller 1000L stack would have buried)
+FAN_A_EXT_FRAME = 380   # Fan A exterior grille frame, square (ventilation Sheet 4)
+FAN_A_H     = round(XPORT_BOX_Z1 + XPORT_BOX_T + XPORT_BOX_FLANGE + 5 + FAN_A_EXT_FRAME / 2)   # 2150 — fan A center height AFF (mm): its exterior grille frame sits 5mm above the X-port recess box flange, on the sealed end wall in the clear plumbing corridor
 FAN_B_H     = 700    # fan B center height AFF (mm — LOW; intake near floor). Raised 600→700 (2026-08-31, +100mm).
 # Yd (width) positions — cross-ventilation diagonal: low intake (cargo-door
 # panel) to high exhaust (far end wall), diagonally across the volume.

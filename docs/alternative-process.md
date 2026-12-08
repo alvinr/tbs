@@ -307,7 +307,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] A0.1.19 — Fill IBC-2 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L (<!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L, <!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal in all).
 - [ ] A0.1.20 — Close **BV-17**.
 - [ ] A0.1.21 — Disconnect the **hose**.
-- [ ] A0.1.22 — Re-cap X1.
+- [ ] A0.1.22 — Re-cap X1, cam levers vertical.
 
 **Operating positions**
 
@@ -652,7 +652,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] ATU.7 — Fill and check the IBC-2 level.
 - [ ] ATU.8 — Close **BV-17**.
 - [ ] ATU.9 — Shut off at the bowser.
-- [ ] ATU.10 — Disconnect and re-cap X1.
+- [ ] ATU.10 — Disconnect and re-cap X1, cam levers vertical.
 - [ ] ATU.11 — Book the hazardous-waste transporter (§4.4). ◆
 - [ ] ATU.12 — Put on nitrile gloves and goggles. ◆
 - [ ] ATU.13 — Remove the **dust cap** on **X3** (Brown) or **X4** (Waste).
@@ -664,7 +664,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] ATU.19 — When the pump draws air (the dip tube leaves about 36 L in the tote), switch it OFF.
 - [ ] ATU.20 — Close **BV-02** / **BV-07**.
 - [ ] ATU.21 — Waste: close **BV-15**.
-- [ ] ATU.22 — Disconnect and re-cap the port.
+- [ ] ATU.22 — Disconnect and re-cap the port, cam levers vertical.
 - [ ] ATU.23 — Sign the manifest and keep a copy. ◆
 - [ ] ATU.24 — Resume from Phase 2 (§7.4). ◆
 
@@ -768,7 +768,7 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.42 — Switch off all circuits except the safelight standby.
 - [ ] A5.5.43 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
 - [ ] A5.5.44 — Re-check their tension after the first 50 km.
-- [ ] A5.5.45 — Check **dust caps** are on X1, X3 and X4.
+- [ ] A5.5.45 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
 - [ ] A5.5.46 — Check **BV-02** and **BV-07** are closed.
 - [ ] A5.5.47 — Check **S-05** and **S-03** are OFF.
 

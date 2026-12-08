@@ -59,7 +59,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 - [ ] 0.1.19 — Fill IBC-2 to <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L (<!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l --> L, <!-- BEGIN fact:blue_supply_gal -->476<!-- END fact:blue_supply_gal --> gal in all).
 - [ ] 0.1.20 — Close **BV-17**.
 - [ ] 0.1.21 — Disconnect the **hose**.
-- [ ] 0.1.22 — Re-cap X1.
+- [ ] 0.1.22 — Re-cap X1, cam levers vertical.
 
 **Operating positions**
 
@@ -549,7 +549,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] TU.7 — Fill and check the IBC-2 level.
 - [ ] TU.8 — Close **BV-17**.
 - [ ] TU.9 — Shut off at the bowser.
-- [ ] TU.10 — Disconnect and re-cap X1.
+- [ ] TU.10 — Disconnect and re-cap X1, cam levers vertical.
 - [ ] TU.11 — Book the hauler (§5.4.11).
 - [ ] TU.12 — Put on nitrile gloves.
 - [ ] TU.13 — Remove the **dust cap** on **X3** (Brown) or **X4** (Waste).
@@ -561,7 +561,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] TU.19 — When the pump draws air (the dip tube leaves about 36 L in the tote), switch it OFF.
 - [ ] TU.20 — Close **BV-02** / **BV-07**.
 - [ ] TU.21 — Waste: close **BV-15**.
-- [ ] TU.22 — Disconnect and re-cap the port.
+- [ ] TU.22 — Disconnect and re-cap the port, cam levers vertical.
 - [ ] TU.23 — File the hauler's paperwork.
 - [ ] TU.24 — Resume from [Phase 2](#5-phase-2-loading-the-image-plane).
 
@@ -665,7 +665,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.42 — Switch off all circuits except the safelight standby.
 - [ ] 5.5.43 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
 - [ ] 5.5.44 — Re-check their tension after the first 50 km.
-- [ ] 5.5.45 — Check **dust caps** are on X1, X3 and X4.
+- [ ] 5.5.45 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
 - [ ] 5.5.46 — Check **BV-02** and **BV-07** are closed.
 - [ ] 5.5.47 — Check **S-05** and **S-03** are OFF.
 

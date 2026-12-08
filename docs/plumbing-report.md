@@ -539,7 +539,9 @@ ACC-02, BV-05 and BV-06) — the recycle-spray loop.
 P-03 is dedicated to waste evacuation. X4 sits above the top of IBC-4, so the tote cannot drain
 through it by gravity: P-03 pumps the waste up and out to the hauler's tanker
 ([Water System Report §4.3](water-system-report.md)). The same holds for X3 and P-05 on IBC-3. Each
-port carries a tethered camlock dust cap whenever no hose is connected.
+port carries a tethered camlock dust cap whenever no hose is connected. The three ports sit in a
+welded mild-steel recess box in the end wall, so nothing projects past the container's ISO envelope
+([IBC Stacking Report §6](ibc-stacking-report.md#6-external-bulkhead-ports)).
 
 ---
 

@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $446 | $563 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,475 | $4,835 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $7,841 | $9,105 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $7,871 | $9,165 |
 | 6. Electrical — power, circuits, wiring | $3,545 | $3,650 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$30,145** | **~$38,374** |
+| **TOTAL (base build + 50-print run)** | **~$30,175** | **~$38,434** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -381,8 +381,9 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [pH sample valve (SV-01) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | $13 |
 | [pH sample valve (SV-02) — McMaster 3525N13 in-line sampling valve](https://www.mcmaster.com/3525N13/) (3525N13) | 1 ea | McMaster-Carr | water | $13 |
 | [Tapered rubber plug for the ½in IBC-3 citric-acid dosing hole (McMaster 9277K33 high-temperature tapered plug)](https://www.mcmaster.com/9277K33/) (9277K33) | 1 10-pack | McMaster-Carr | water | $16 |
+| X-port recess box — 3mm mild steel, welded into the sealed end wall | 1 ea | Steel service center | water | $30–$60 |
 | [½" PVC Sch-40 pipe (tap relocation)](https://www.homedepot.com/p/319692959) (30-05010HD) | 1 stick | Local fab | shelf | $5 |
-| **plumbing-fittings subtotal** | | | | **$2,151** |
+| **plumbing-fittings subtotal** | | | | **$2,181–$2,211** |
 
 ### seals-gaskets
 
@@ -544,7 +545,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Local fab | 86 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,365–$7,690 |
 | McMaster-Carr | 117 | adhesives-finishes, aluminum, bearings-motion, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,068–$4,076 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
-| Steel service center | 25 | aluminum, ducting-ventilation, steel-structural | $2,355–$3,172 |
+| Steel service center | 26 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,385–$3,232 |
 | Amazon | 51 | adhesives-finishes, aluminum, bearings-motion, electrical-distribution, electrical-power, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,458–$2,537 |
 | US Plastic Corp | 15 | plastics-sheet, plumbing-fittings | $2,527 |
 | Online Metals | 6 | aluminum, stainless-sheet, steel-structural | $1,229–$1,939 |

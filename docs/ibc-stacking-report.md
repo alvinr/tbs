@@ -398,15 +398,17 @@ Three 2" NPT bulkhead ports penetrate the sealed end wall on the container
 centerline — **X1** (Blue fill), **X3** (Brown drain), and **X4** (Waste drain) —
 so all four totes fill and drain without opening the cargo doors. X1 takes a pressurized supply
 hose to a fill tee at the Blue valve station, whose valves BV-16 and BV-17 fill each Blue tote through its top cap, so one external hose
-fills both. Each bulkhead clamps through the end wall over a flat steel backing doubler that
-bridges the corrugation and spreads its load (clamped, not welded — the same idea as the frame's
-exterior backing plates, [§3.2](#32-frame-specification)). Each port takes a tethered dust cap
-when no hose is connected.
+fills both. The three ports sit in a **recess box** welded into the end wall: a 3mm mild-steel
+box whose flat back plate (about 40mm inside the wall) carries the bulkheads, so the camlock
+adapters and dust caps stay behind the wall's outer skin and the container keeps its ISO shipping
+envelope. The ports stack on one lane at a 160mm pitch, so each cap's cam levers open vertically
+without fouling the next cap or the tote cages. Each port takes a tethered dust cap when no hose is
+connected.
 
 The port elevations are the diagram-of-record (see [§8 Sheet 3](#8-engineering-drawings)).
 The bulkhead fittings, camlock, and seals are specified in the
 [Water System Report](water-system-report.md) §7; the bulkhead BOM,
-including the reinforcing plates, is in the
+including the recess box, is in the
 [master shopping list](master-shopping-list.md). (These end-wall ports are
 distinct from the two equipment **Plumbing Panels** — Corridor and Pinhole Wall —
 in [§7](#7-internal-plumbing).)
@@ -502,7 +504,7 @@ Full drawings also appear in the [diagram gallery](all-diagrams.md) §14
 See the **[Master Shopping List, filtered to this report's systems](master-shopping-list.md?system=ibc-frame,water)** for the same parts — the frame hardware plus the 4 IBC totes (a water-system line) — with suppliers, current prices, and click-to-sort/filter.
 
 The corridor and bulkhead **plumbing parts** (pipe, valves, fittings, camlock,
-bulkhead unions, reinforcing plates) are budgeted in the
+bulkhead unions, the recess box) are budgeted in the
 [Water System Report](water-system-report.md) §8 and the
 [master shopping list](master-shopping-list.md), not here — this BOM covers only
 the stacking structure and the totes it restrains.

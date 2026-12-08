@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -26,7 +26,7 @@ TOP_Z   = 2 * ov.IBC_H_1000 - 40         # 2296 — frame reaches near the stack
 # Equipment-panel top — DROPPED to the underside of the Fan A exhaust baffle so the corridor is
 # open across the fan window (Z1900-2100), letting air pass THROUGH the panel to Fan A.  Tied to
 # the fan so it can't drift (was DV_Z+DVB=2191, a stale Phase-1 tie to the now-relocated DV-02).
-PANEL_TOP_Z = ov.FAN_A_H - ov.DUCT_HEIGHT // 2   # 1900 — fan-baffle underside
+PANEL_TOP_Z = 1900   # rear panel top: clear under Fan A's baffle duct and the ceiling cable lanes
 YD_NEAR, YD_FAR = 1046, 1316             # plumbing-corridor edges
 FRONT_X = ov.IBC_COL_X - 20              # 4654 — front uprights on the wall-bar line
 DEPTH   = 450                            # deep box (≈⅓ tote depth)
@@ -424,6 +424,16 @@ FACE_X = BACK_X                          # 5104 — rear-panel plane; equipment 
 COL_L  = YD_NEAR + 63                    # 1109 — left (Brown-side) pump column
 COL_R  = 1241                            # far-face X-port lane (P-05→X3 Brown + P-03→X4 waste) = PORT_TURN_YD_OUT − 2 elbows, so the
 #   port-turn → lane jog gets two full elbow tangents; 6.5mm block off the spine +Yd face (deferred: <18mm, spine review)
+# X1/X3/X4 recess box (mild steel, welded into the sealed end wall): the ports sit on its back plate, the bulkhead flange,
+# camlock adapter and dust cap inside it, so nothing projects past the wall's outer skin (inside the ISO envelope).
+XPORT_CAP_BEYOND = 24                   # dust cap past the adapter's cam end: lanyard lug (2-25/32 − 2-7/32in) + its end wall
+XPORT_STACK = XPORT_BULK_FLANGE_T + XPORT_ADAPTER_L - XPORT_NPT_ENGAGE + XPORT_CAP_BEYOND   # back plate → cap end
+XPORT_BACK_X = ov.C_LEN + ov.WALL_T - XPORT_STACK - 5          # back plate OUTER face: the cap ends 5mm inside the wall skin
+XPORT_IN_X = XPORT_BACK_X - (XPORT_BULK_L - XPORT_BULK_FLANGE_T)  # bulkhead's inner (FNPT) end — the 1/2in line lands here via the reducing bushing
+XPORT_ADAPTER_X1 = XPORT_BACK_X + XPORT_BULK_FLANGE_T + XPORT_ADAPTER_L - XPORT_NPT_ENGAGE
+XPORT_CAP_X = XPORT_ADAPTER_X1 - (XPORT_CAP_L - XPORT_CAP_BEYOND) / 2 + XPORT_CAP_BEYOND / 2   # cap mid-X (label tip)
+XPORT_BOX_Y1 = COL_R + XPORT_CAP_D / 2 + XPORT_BOX_CLR          # inner far side: cap edge + clearance (the far tote cage is at Yd1316)
+XPORT_BOX_Y0 = XPORT_BOX_Y1 - 150                               # 150 inner width — hand room on the near side for the hose coupler
 CTR_Y  = (YD_NEAR + YD_FAR) / 2          # 1181 — corridor center
 RP     = ov.PUMP_PIPE_OD / 2            # 1/2" pipe radius
 EL_H   = PVC40_EL90_G["1/2"]             # 1/2" elbow: center to socket bottom
@@ -1623,8 +1633,45 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
 def end_wall():
     """Faint sealed END WALL slice (X-ports live on it).  Built on the Context layer so it does
     NOT clutter the pipes-only 'Plumbing' scene."""
+    t = XPORT_BOX_T
     return draw.ruby_box("End wall (context)", ov.C_LEN, 0, 0, ov.WALL_T, ov.C_WID, ov.C_HGT,
-                       color=draw.C_SHELL, alpha=0.12)
+                       color=draw.C_SHELL, alpha=0.12, hole_axis="x",
+                       cutouts=[(XPORT_BOX_Y0 - t, XPORT_BOX_Y1 + t, XPORT_BOX_Z0 - t, XPORT_BOX_Z1 + t)])
+
+
+def xport_box():
+    """The welded mild-steel recess box in the sealed end wall: back plate (drilled for the 3 bulkheads), 4 walls
+    running out through the wall to its outer skin, and an exterior weld flange lapping the skin."""
+    t, f = XPORT_BOX_T, XPORT_BOX_FLANGE
+    y0, y1, z0, z1 = XPORT_BOX_Y0, XPORT_BOX_Y1, XPORT_BOX_Z0, XPORT_BOX_Z1
+    xb, xo = XPORT_BACK_X - t, ov.C_LEN + ov.WALL_T
+    r = XPORT_BULK_FLANGE_D / 2 - 11                               # thread-body clearance hole
+    p = [draw.ruby_box("X-port box back plate", xb, y0 - t, z0 - t, t, y1 - y0 + 2 * t, z1 - z0 + 2 * t, color=draw.C_STEEL,
+                       hole_axis="x", holes=[(COL_R, z, r) for z in (EXT_DRAIN_3_H, EXT_DRAIN_4_H, EXT_FILL_1_H)])]
+    L = xo - XPORT_BACK_X
+    p.append(draw.ruby_box("X-port box wall (bottom)", XPORT_BACK_X, y0 - t, z0 - t, L, y1 - y0 + 2 * t, t, color=draw.C_STEEL))
+    p.append(draw.ruby_box("X-port box wall (top)", XPORT_BACK_X, y0 - t, z1, L, y1 - y0 + 2 * t, t, color=draw.C_STEEL))
+    p.append(draw.ruby_box("X-port box wall (near)", XPORT_BACK_X, y0 - t, z0, L, t, z1 - z0, color=draw.C_STEEL))
+    p.append(draw.ruby_box("X-port box wall (far)", XPORT_BACK_X, y1, z0, L, t, z1 - z0, color=draw.C_STEEL))
+    p.append(draw.ruby_box("X-port box flange", xo, y0 - t - f, z0 - t - f, t, y1 - y0 + 2 * (t + f), z1 - z0 + 2 * (t + f),
+                           color=draw.C_STEEL, hole_axis="x", cutouts=[(y0 - t, y1 + t, z0 - t, z1 + t)]))
+    return p
+
+
+def xport(name, y, z):
+    """One end-wall port on the recess-box back plate, outward: bulkhead (body + inner nut, flange outside),
+    the camlock male adapter, and its dust cap (levers set vertical)."""
+    xb = XPORT_BACK_X
+    p = [draw.ruby_cylinder(f"{name} bulkhead body (TF200)", XPORT_IN_X, y, z, 38, xb - XPORT_IN_X, color=C_PIPE_FITTING, axis="x"),
+         draw.ruby_cylinder(f"{name} bulkhead nut", xb - XPORT_BOX_T - XPORT_BULK_NUT_T, y, z, XPORT_BULK_FLANGE_D / 2, XPORT_BULK_NUT_T,
+                            color=C_PIPE_FITTING, axis="x", n=6),
+         draw.ruby_cylinder(f"{name} bulkhead flange", xb, y, z, XPORT_BULK_FLANGE_D / 2, XPORT_BULK_FLANGE_T, color=C_PIPE_FITTING, axis="x"),
+         draw.ruby_cylinder(f"{name} camlock adapter", xb + XPORT_BULK_FLANGE_T, y, z, XPORT_ADAPTER_D / 2,
+                            XPORT_ADAPTER_X1 - xb - XPORT_BULK_FLANGE_T, color=C_PIPE_FITTING, axis="x")]
+    c0 = XPORT_ADAPTER_X1 - (XPORT_CAP_L - XPORT_CAP_BEYOND) / 2
+    p.append(draw.ruby_cylinder(f"{name} dust cap", c0, y, z, XPORT_CAP_D / 2, XPORT_ADAPTER_X1 + XPORT_CAP_BEYOND - c0,
+                                color=draw.C_STEEL, axis="x"))
+    return p
 
 
 def drains_ports(sump_on_skid=False, tote_side=None):
@@ -1641,7 +1688,7 @@ def drains_ports(sump_on_skid=False, tote_side=None):
     #    hand height → over the cage top rails at X1_HI_Z → along Yd, then +X over the tote top → a HARD elbow
     #    down into each cap's 2in×1in bushing; the flex jumper sits on the +X run just after that elbow. ──
     x1z, ty = X1_TEE_Z, X1_TEE_Y
-    p.append(draw.ruby_cylinder("X1 fill camlock (end wall)", ew - 60, ty, x1z, 26, 60, color=draw.C_STEEL, axis="x"))
+    p += xport_box() + xport("X1 fill", ty, x1z)
     p.append(check_valve("X1 one-way valve", X1_CV_X, ty, x1z, "x"))   # in-line, just after the camlock
     xd, x1r, x2r = STN_X["X1 drop"], STN_X["fill IBC-1"], STN_X["fill IBC-2"]
     y1r, fy = STN_YD["fill IBC-1"], STN_FILL_YD
@@ -1653,7 +1700,7 @@ def drains_ports(sump_on_skid=False, tote_side=None):
         if _tote_split(tote_side, nm):
             sides.setdefault(nm, []).append(p[-1])
     oy, cz, xj = X1_OVER_YD, X1_CROSS_Z, BACK_X - RP - 5      # xj: the step out turns in front of the rear panel, −X of the far upright
-    fill1 = [(ew - 60, ty, x1z), (X1_RISE_X, ty, x1z), (X1_RISE_X, ty, cz), (xj, ty, cz), (xj, oy, cz), (xd, oy, cz),
+    fill1 = [(XPORT_IN_X, ty, x1z), (X1_RISE_X, ty, x1z), (X1_RISE_X, ty, cz), (xj, ty, cz), (xj, oy, cz), (xd, oy, cz),
              (xd, fy, cz),                                                 # step back onto the station plane, then straight down
              (xd, fy, STN_TEE_Z), (x1r, fy, STN_TEE_Z), (x1r, y1r, X1_HI_Z)]
     fill1_tote = [(x1r, c1y, X1_HI_Z), (c1x, c1y, X1_HI_Z), (c1x, c1y, c1t + CAP_BUSH_H)]
@@ -1758,14 +1805,14 @@ def drains_ports(sump_on_skid=False, tote_side=None):
     p.append(ball_valve("BV-02 (P-05 suction)", rx, BV02_YD, BV02_Z, "z", hdir="+y", close_dir=-1))   # closes toward −X, clear of the S-05 switch
     if abs(p5o[2] - EXT_DRAIN_3_H) > 0.5:
         raise ValueError(f"X3 port Z{EXT_DRAIN_3_H} must equal the P-05 discharge Z{p5o[2]} (the X3 run is straight)")
-    p.append(draw.ruby_cylinder("X3 Brown drain port (end wall)", ew - 60, COL_R, EXT_DRAIN_3_H, 22, 60, color=draw.C_STEEL, axis="x"))   # stacked under X4
+    p += xport("X3 Brown drain", COL_R, EXT_DRAIN_3_H)   # the bottom port, under X4
     # P-05 OUT → +Yd stub → step onto a clear back lane (between the spine +Yd face 1224 and the far
     # upright 1266; +Yd of the pump body 1231) — the −Yd step is done in the OPEN −X of the shirt, NOT in
     # the chase — then STRAIGHT +X through the shirt + panel (round holes) and along the spine's far face to X3,
     # stacked directly under X4 on the same lane.
     x3lane = COL_R
     _p05 = [p5o, (PXC, PORT_TURN_YD_OUT, p5o[2]), (SHIRT_X - 21.5, PORT_TURN_YD_OUT, p5o[2]), (SHIRT_X - 21.5, x3lane, p5o[2]),
-            (ew - 60, x3lane, p5o[2])]
+            (XPORT_IN_X, x3lane, p5o[2])]
     pipe("P-05 -> X3 end-wall port", _p05, draw.C_IBC_BROWN)   # OUT turns one elbow out of the port
     port_jumper(p, "P-05 discharge jumper", _p05)
 
@@ -1811,10 +1858,10 @@ def drains_ports(sump_on_skid=False, tote_side=None):
     p.append(ball_valve("BV-15 (IBC-4 draw)", BV15_X, BV02_YD, turn6, "x"))
     port_jumper(p, "P-03 suction jumper", [p3i, (PXC, BV02_YD, z03), (rx6, BV02_YD, z03), (rx6, BV02_YD, turn6)])
     p.append(ball_valve("BV-07 (P-03 suction)", rx6, BV02_YD, BV07_Z, "z", hdir="+y", close_dir=-1))   # closes toward −X, clear of the S-03 switch
-    p.append(draw.ruby_cylinder("X4 Waste drain port (end wall)", ew - 60, COL_R, EXT_DRAIN_4_H, 22, 60, color=draw.C_STEEL, axis="x"))
+    p += xport("X4 Waste drain", COL_R, EXT_DRAIN_4_H)
     #   drops to the X4 port height in the shirt↔panel chase, then runs straight to the wall — under Fan A and the X1 run
     _p03 = [p3o, (PXC, PORT_TURN_YD_OUT, p3o[2]), (BACK_X - 14, PORT_TURN_YD_OUT, p3o[2]), (BACK_X - 14, COL_R, p3o[2]),
-            (BACK_X - 14, COL_R, EXT_DRAIN_4_H), (ew - 60, COL_R, EXT_DRAIN_4_H)]
+            (BACK_X - 14, COL_R, EXT_DRAIN_4_H), (XPORT_IN_X, COL_R, EXT_DRAIN_4_H)]
     pipe("P-03 -> X4 end-wall port", _p03, draw.C_PIPE_WASTE)   # OUT turns one elbow out of the port
     port_jumper(p, "P-03 discharge jumper", _p03)
     return "\n".join(_tote_pick(p, sides, tote_side))

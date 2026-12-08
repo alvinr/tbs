@@ -24,7 +24,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 
-from tbs_constants import C_LEN, C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, WALKWAY_W, WALKWAY_RIGHT_X, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, EQPANEL_X, EQPANEL_T, EQPANEL_YD, IBC_FRAME_RHS, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, IBC_FOOT_BOLT_N, BB_OD, DIAGRAMS_DIR
+from tbs_constants import C_LEN, C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, WALKWAY_W, WALKWAY_RIGHT_X, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_Z0, XPORT_BOX_Z1, XPORT_CAP_D, XPORT_CAP_LEVER_SPAN, XPORT_PITCH, EQPANEL_X, EQPANEL_T, EQPANEL_YD, IBC_FRAME_RHS, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, IBC_FOOT_BOLT_N, BB_OD, DIAGRAMS_DIR
 sys_models = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models")
 if sys_models not in os.sys.path:
     os.sys.path.insert(0, sys_models)
@@ -525,90 +525,57 @@ def sheet3():
             ha="center", va="bottom", fontsize=5.5, color=C_FRAME,
             fontstyle="italic", **FONT, zorder=2.8)
 
-    # ── Reinforcing plate ────────────────────────────────────────────────────
-    plate_w = 300   # plate width (mm)
-    plate_h = EXT_FILL_1_H - 100 + 100  # spans from below lowest port to above highest
-    plate_yd = cl_yd - plate_w / 2
-    plate_z = 100   # bottom edge
-    ax.add_patch(Rectangle(((plate_yd), (plate_z)),
-                            (plate_w), (plate_h),
-                            fc=C_STEEL, ec=C_OUT, lw=1.5, alpha=0.3,
-                            hatch="...", zorder=5))
-    leader(ax, (plate_yd), (plate_z + plate_h / 2),
-           (plate_yd - 300), (plate_z + plate_h / 2 + 100),
-           f"REINFORCING PLATE\n6mm MILD STEEL\n{plate_w}x{plate_h}mm\nWELDED TO WALL",
-           color=C_STEEL, fs=6,
-           ha="right", va="bottom", arrow_style="-|>", font=FONT)
+    # ── X-port recess box (welded into the end wall; exterior view, mirrored Yd) ──
+    t, fl = XPORT_BOX_T, XPORT_BOX_FLANGE
+    bx0, bx1 = C_WID - cp.XPORT_BOX_Y1, C_WID - cp.XPORT_BOX_Y0      # inner opening (exterior Yd)
+    bz0, bz1 = XPORT_BOX_Z0, XPORT_BOX_Z1
+    ax.add_patch(Rectangle((bx0 - t - fl, bz0 - t - fl), bx1 - bx0 + 2 * (t + fl), bz1 - bz0 + 2 * (t + fl),
+                           fc=C_STEEL, ec=C_OUT, lw=1.2, alpha=0.45, zorder=5))
+    ax.add_patch(Rectangle((bx0, bz0), bx1 - bx0, bz1 - bz0, fc="#F4F4F4", ec=C_OUT, lw=1.5, zorder=6))
+    port_y = C_WID - cp.COL_R                                         # the X-port lane (Yd1241), exterior Yd
+    leader(ax, bx1 + t + fl, (bz0 + bz1) / 2, bx1 + 420, (bz0 + bz1) / 2 - 260,
+           f"X-PORT RECESS BOX\n{t}mm MILD STEEL, WELDED IN\n{bx1 - bx0:.0f} x {bz1 - bz0:.0f}mm OPENING\n"
+           f"{fl}mm WELD FLANGE · NO COVER",
+           color=C_OUT, fs=6, ha="right", va="top", arrow_style="-|>", font=FONT)
 
-    # ── Port definitions ─────────────────────────────────────────────────────
-    port_r = PORT_DIA / 2
-    camlock_r = 38  # camlock fitting outer radius (visual)
-
+    # ── Ports: bulkhead flange Ø100 + dust cap Ø99, cam levers VERTICAL (dashed = swing when opened) ──
     ports = [
-        ("FILL — BLUE IBC-1 + IBC-2\n(CLEAN SUPPLY, TOP TIER)",
-         EXT_FILL_1_H, C_BLUE_IBC, "X1"),
-        ("DRAIN — BROWN IBC-3\n(RECYCLED, BOTTOM NEAR)",
-         EXT_DRAIN_3_H, C_BROWN_IBC, "X3"),
-        ("DRAIN — WASTE IBC-4\n(WASTE, BOTTOM FAR)",
-         EXT_DRAIN_4_H, C_WASTE_IBC, "X4"),
+        ("FILL — BLUE IBC-1 + IBC-2\n(CLEAN SUPPLY, TOP TIER)", EXT_FILL_1_H, C_BLUE_IBC, "X1"),
+        ("DRAIN — WASTE IBC-4\n(WASTE, BOTTOM FAR)", EXT_DRAIN_4_H, C_WASTE_IBC, "X4"),
+        ("DRAIN — BROWN IBC-3\n(RECYCLED, BOTTOM NEAR)", EXT_DRAIN_3_H, C_BROWN_IBC, "X3"),
     ]
-
     for label, port_z, color, tag in ports:
-        # Camlock fitting (outer ring)
-        ax.add_patch(Circle(((cl_yd), (port_z)),
-                             (camlock_r), fc="none", ec=C_OUT,
-                             lw=2.0, zorder=8))
-        # Port opening
-        ax.add_patch(Circle(((cl_yd), (port_z)),
-                             (port_r), fc=color, ec=C_OUT,
-                             lw=1.5, alpha=0.5, zorder=9))
-        # Port tag
-        ax.text((cl_yd), (port_z), tag,
-                ha="center", va="center", fontsize=7, color=C_OUT,
+        ax.add_patch(Circle((port_y, port_z), XPORT_CAP_D / 2, fc=color, ec=C_OUT, lw=1.5, alpha=0.5, zorder=9))
+        ax.plot([port_y, port_y], [port_z - XPORT_CAP_LEVER_SPAN / 2, port_z + XPORT_CAP_LEVER_SPAN / 2],
+                color=C_OUT, lw=0.8, ls="--", zorder=8)
+        ax.text(port_y, port_z, tag, ha="center", va="center", fontsize=7, color=C_OUT,
                 fontweight="bold", **FONT, zorder=12)
-
-        # Leader to the right
-        leader_x = cl_yd + plate_w / 2 + 300
-        leader(ax, (cl_yd + camlock_r + 5), (port_z),
-               (leader_x), (port_z),
-               f"{label}\n2\" CAMLOCK\nZ={port_z}mm",
-               color=color, fs=6,
+        leader(ax, port_y - XPORT_CAP_D / 2 - 5, port_z, bx0 - 380, port_z,
+               f"{label}\n2\" CAMLOCK · Z={port_z}mm", color=color, fs=6,
                ha="left", va="center", arrow_style="-|>", font=FONT)
 
     # ── Dimensions ───────────────────────────────────────────────────────────
-    dim_yd = cl_yd - plate_w / 2 - 80
-
-    # Individual port heights from ground
-    for port_z, label in [(EXT_FILL_1_H, f"{EXT_FILL_1_H}mm"),
-                           (EXT_DRAIN_3_H, f"{EXT_DRAIN_3_H}mm"),
-                           (EXT_DRAIN_4_H, f"{EXT_DRAIN_4_H}mm")]:
-        draw_dim_v(ax, (dim_yd), (0), (port_z),
-                   label, offset=(5), fs=5.5, font=FONT)
-        dim_yd -= 60  # stagger dimension lines
-
-    # Container height
-    draw_dim_v(ax, (C_WID + 80), (0), (C_HGT),
-               f"{C_HGT}mm\nCONTAINER HEIGHT", offset=(5), fs=6,
-               right=True, font=FONT)
-
-    # Container width
-    draw_dim_h(ax, (0), (C_WID), (-100),
-               f"{C_WID}mm  CONTAINER WIDTH", offset=(5), fs=6.5, font=FONT)
-
-    # Plate width
-    draw_dim_h(ax, (plate_yd), (plate_yd + plate_w), (plate_z - 30),
-               f"{plate_w}mm PLATE", offset=(5), fs=5.5, font=FONT)
+    dim_yd = bx0 - t - fl - 60
+    for port_z in (EXT_DRAIN_3_H, EXT_DRAIN_4_H, EXT_FILL_1_H):
+        draw_dim_v(ax, dim_yd, 0, port_z, f"{port_z}mm", offset=5, fs=5.5, font=FONT)
+        dim_yd -= 60
+    draw_dim_v(ax, bx1 + t + fl + 60, bz0, bz1, f"{bz1 - bz0:.0f}mm", offset=5, fs=5.5, right=True, font=FONT)
+    draw_dim_v(ax, bx1 + t + fl + 130, 0, bz0, f"{bz0:.0f}mm", offset=5, fs=5.5, right=True, font=FONT)
+    draw_dim_h(ax, bx0, bx1, bz0 - t - fl - 40, f"{bx1 - bx0:.0f}mm", offset=5, fs=5.5, font=FONT)
+    draw_dim_h(ax, port_y, cl_yd, bz1 + t + fl + 40, f"{abs(cl_yd - port_y):.0f}mm OFF CL", offset=5, fs=5.5, font=FONT)
+    draw_dim_v(ax, C_WID + 80, 0, C_HGT, f"{C_HGT}mm\nCONTAINER HEIGHT", offset=5, fs=6, right=True, font=FONT)
+    draw_dim_h(ax, 0, C_WID, -100, f"{C_WID}mm  CONTAINER WIDTH", offset=5, fs=6.5, font=FONT)
 
     # ── Notes ────────────────────────────────────────────────────────────────
     notes = [
         "EXTERNAL BULKHEAD PORT NOTES:",
-        "1. 3x 2\" NPT bulkhead unions through sealed end wall on container centerline.",
-        "2. 6mm mild steel reinforcing plate welded to wall interior before penetrations.",
-        "3. Type DC camlock fittings (2\" aluminum) on exterior face — quick-connect for fill hose (X1) and drain hose (X3/X4).",
-        "4. X1 fill tees to BOTH Blue totes through their TOP CAPS (BV-16 / BV-17).",
+        f"1. 3x 2\" PP bulkheads (Banjo TF200) clamp through the recess box's back plate, ~{C_LEN - cp.XPORT_BACK_X + t:.0f}mm inside the wall's interior face.",
+        "2. Recess box: 3mm mild steel, welded into a cut opening in the end wall, flange lapping the skin; paint to match. No cover.",
+        "3. 2\" PP camlock male adapters + tethered dust caps sit INSIDE the box — nothing projects past the wall skin (ISO envelope).",
+        f"4. Ports on the X-port lane at a {XPORT_PITCH}mm pitch: set each cap's cam levers VERTICAL so they open clear of the next cap.",
+        "5. X1 fill tees to BOTH Blue totes through their TOP CAPS (BV-16 / BV-17).",
         "   X3/X4 drains are PUMP-driven by design (P-05->X3, P-03->X4) — see Water System Report §7.",
-        "5. All penetrations sealed with neoprene gaskets — light-tight and watertight.",
-        "6. Interior connections routed through plumbing corridor (see Sheet 4).",
+        "6. Interior connections routed through the plumbing corridor (see Sheet 4).",
     ]
     draw_notes(ax, notes, (YD_HI - 25), (Z_LO + 350), spacing=(18),
                fs=7, font=FONT, width=1800)

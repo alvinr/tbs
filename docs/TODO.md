@@ -24,7 +24,8 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 - [ ] Small adds: camlock dust-cap retaining chain (uncosted) · offcut shim blocks on the cut sheets
 
 **P4 — Design explorations (start only on request)**
-- [ ] Externally mounted components inside the shipping envelope · solar-panel stowage + tie-downs · lockable cover over X1/X3/X4 · parts.py zone tags + BOM zone filter
+- [~] Externally mounted components inside the shipping envelope (X-ports done 2026-12-08; EP box next) · solar-panel stowage + tie-downs · parts.py zone tags + BOM zone filter
+- [x] Lockable cover over X1/X3/X4 — closed 2026-12-08: the ports sit in a recess box inside the envelope; no cover
 
 **Deferred (needs parts / container / build):** BV-01 / BV-03 positive fixing (decide at construction, 2026-12-07) · tote measurements · container corrugation + floor-anchor sub-plates · physical validation tests · firm-at-build prices · blueprint leftovers (front-bar joint crush, right-walkway wall-cleat blank)
 
@@ -37,7 +38,7 @@ The energy model, parts list (Digi-Key), ventilation + electrical reports and di
 - [x] Datasheet confirmed (eng-specs/OD172SAP.pdf, 2026-11-30): 23.0 W input, 1.90 A, 230 CFM, 0.77in H₂O, 172 × 150 × 51mm, 8× Ø4.3 holes, venturi Ø144.5, 1.8 lb. `FAN_DRAW_W` = 23.0 W. Price still the Digi-Key search figure — confirm at order.
 - [x] (DONE 2026-11-30 — source, 2D, and electrical/lighttrap/overview/construction re-sent, saved, uploaded) Geometry: the fan frame is 172 × 150 × 51mm, not the modeled 150 × 150 × 50 (`FAN_DIAM` / `FAN_BODY_D`). Update the fan bodies, mounting cut-outs and the 150mm round-duct adapter in the 3D models (overview, lighttrap, electrical, construction) and the ventilation / hinged-panel / cut-sheet 2D — a model cascade — datasheet now confirmed; awaiting the go to start.
 - [x] The ventilation report's ~14 air changes per hour rests on ~200 CFM through-flow; re-check against the datasheet's fan curve at the duct + baffle pressure drop. (2026-12-04: ~125–165 CFM with 6in louvers; louvers → 8in, 150–180 CFM / 10–12 ACH.)
-- [ ] 3D louvre grille (electrical/overview models) is drawn 130mm tall, not the 8in (~280mm) grille; resize on the next electrical-model send.
+- [x] (880f5364: 280mm square, 7 slats, in the shared fan_duct builder; every model re-sent since) 3D louvre grille (electrical/overview models) is drawn 130mm tall, not the 8in (~280mm) grille; resize on the next electrical-model send.
 
 ## 🔩 film-plane-mechanism.skp — open bolt flags (2026-11-30) — closed
 The `--bolts` pass on the live film-plane-mechanism model shows 6 open advisory flags (the same before and after the 2026-11-30 checker changes). Triage each: fix, or sanction in `_SANCTIONED_BOLT` with a reason.
@@ -88,6 +89,17 @@ The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows
   sits outside today (external power panel box, end-wall camlock ports X1/X3/X4 + dust caps, fan
   hoods/louvres and duct stubs, cooler wall stub, exterior stay/hanger backing plates, PV disconnect,
   solar mounts) and for each: recess, make removable for transport, or relocate inside.
+  - Audit (2026-12-08, every model part vs the ISO 6058 × 2438 × 2591 envelope, transport positions from the reports):
+    past the envelope in transport = the EP box + its interfaces (+24 to +69mm, near wall), the X-ports (done),
+    ~34 exterior wall backing plates + bolt heads (+8 to +20mm, both side walls), the transport-stay outside
+    plate (+14 to +20mm), the Fan A grille (+5mm) and the cooler duct stub (+7mm). Deployed-only (fine): light-trap
+    bay/drum/cage, Fan B, cooler + flex duct, solar array (separate stowage item).
+  - [x] X1/X3/X4 (2026-12-08): welded 3mm mild-steel recess box, ports on one lane at a 160mm pitch (X3 Z1502 ·
+    X4 Z1662 · X1 Z1822), cam levers vertical; Fan A raised to clear it (Z2153). Adapter length is the Dixon
+    PPF200 equivalent — confirm against the US Plastic 30619 drawing.
+  - [ ] EP box + interfaces (near wall) — next.
+  - Parked by decision (2026-12-08): the wall backing plates + bolt heads, the transport-stay plate, the Fan A
+    grille (+5mm) and the cooler duct stub (+7mm).
 
 ## 🔩 Light-trap pivot plate — clashes (2026-11-24)
 
@@ -229,7 +241,7 @@ Deferred until after the editorial review: it reworks the water system and plumb
 ## 🚰 End-wall ports
 
 - [x] **Energy model: tote pump-out assumes gravity drain that the design doesn't have.** `calculate_energy_budget.py` (`DRAIN_RESIDUAL_L = 120`, "gravity-drains through its low Z=200mm port") and Daily Consumption §6 assume each tote gravity-drains and the pump lifts only ~120 L. X3/X4 sit at 1,502/1,620mm, above the bottom-tier totes, so P-05/P-03 pump the whole contents (~622 L per tote over a run; 555/690 L with the dichromate option). The report's own "worst case" (~45 min/tote, ~94 Wh) is the real case. Fix: drive the volume from `COLLECTION_FILL_L` (and the dichromate split), drop the gravity wording, re-inject the energy blocks. Done 2026-11-20: pumped volume = RECOVERED_L (622 L per tote), 115 Wh per dump run.
-- [ ] Lockable steel cover box over the X1/X3/X4 end-wall ports — shields the dust caps from weather, tampering and transport knocks without putting a valve outside (decided 2026-11-20: no external ball valves; X3/X4 isolation is BV-02/BV-07 + caps). Design (stays inside the end-frame/corner-casting envelope), parts, cost.
+- [x] (2026-12-08: closed — the ports now sit in a welded recess box inside the ISO envelope; decided no cover) Lockable steel cover box over the X1/X3/X4 end-wall ports — shields the dust caps from weather, tampering and transport knocks without putting a valve outside (decided 2026-11-20: no external ball valves; X3/X4 isolation is BV-02/BV-07 + caps). Design (stays inside the end-frame/corner-casting envelope), parts, cost.
 - [ ] Confirm the 2" camlock dust-cap SKU (registry `camlock-dust-cap-2in`, SKU pending, $6–15 ea est).
 
 ## 📐 Layout diagrams

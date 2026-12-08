@@ -24,7 +24,7 @@ from tbs_constants import (
 )
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_rect, leader, draw_notes
 from tbs_title_block import title_block
-from tbs_constants import DIAGRAM_DPI, RAIL_X_L, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, FAN_DRAW_W, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
+from tbs_constants import FAN_A_H, DIAGRAM_DPI, RAIL_X_L, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, FAN_DRAW_W, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
 
 # ── Local palette (not in tbs_constants — specific to this diagram) ──────────
 C_SOLAR = "#D4EDDA"   # evap cooler fill
@@ -200,7 +200,7 @@ def draw_sheet1():
 
     ann(ax, f"Cct A  |  Orion OD172SAP-12HB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{FAN_BODY_D}mm · 5A / 16AWG / {FAN_DRAW_W:g}W / 230 CFM",
         (FA_X, FA_Y - R_PF), (FA_X + 35, FA_Y - 55), size=7.5)
-    ann(ax, "HIGH POSITION\n~2000mm AFF",
+    ann(ax, f"HIGH POSITION\n{FAN_A_H}mm AFF",
         (FA_X, FA_Y - R_PF), (FA_X + 30, FA_Y - 25), size=7.5)
 
     # ── INTAKE FAN B (right end wall — cargo door panel, identical compact axial panel fan, low position)

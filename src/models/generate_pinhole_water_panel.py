@@ -587,9 +587,9 @@ LABEL_POINTS = [  # (x, y, z, text, leader dx,dy,dz) — (x,y,z) is the arrow TI
     # ── per-tank anti-siphon check valves ──
     (ov.C_LEN - 200, cp.X1_TEE_Y, cp.X1_TEE_Z, "CV-1\n(X1 fill)", -600, 300, 0),   # only CV-1 — pumps' integral checks cover the returns
     # ── end-wall bulkhead ports (tip at the port-body center, 30mm in from the wall) ──
-    (ov.C_LEN - 30, cp.X1_TEE_Y, cp.X1_TEE_Z, "X1\n(fresh fill)", -550, 250, 0),
-    (ov.C_LEN - 30, cp.COL_R, cp.EXT_DRAIN_3_H, "X3\n(brown drain out)", -550, 0, -250),   # tip = the X3 end-wall port, stacked under X4
-    (ov.C_LEN - 30, cp.COL_R, cp.EXT_DRAIN_4_H, "X4\n(waste drain out)", -550, 0, 250),
+    (cp.XPORT_CAP_X, cp.X1_TEE_Y, cp.X1_TEE_Z, "X1\n(fresh fill)", -550, 250, 0),
+    (cp.XPORT_CAP_X, cp.COL_R, cp.EXT_DRAIN_3_H, "X3\n(brown drain out)", -550, 0, -250),   # tip = the X3 end-wall port, stacked under X4
+    (cp.XPORT_CAP_X, cp.COL_R, cp.EXT_DRAIN_4_H, "X4\n(waste drain out)", -550, 0, 250),
     (ov.BV05_X, ov.PROC_TRAY_YD_NEAR - 11, ov.BV05_Z, "3W-BV-05\n(Blue/Brown selector)", 0, 380, 250),   # the wall-mounted spray-bar source selector
     (ov.BV05_X, ov.PROC_TRAY_YD_NEAR - 11, ov.BV06_Z, "BV-06\n(spray on/off)", 0, 300, 200),   # the 2-way on/off, WALL-mounted above the selector
 ]

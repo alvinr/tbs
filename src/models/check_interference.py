@@ -610,6 +610,9 @@ _SANCTIONED_PIPE = [
     ("blue #1 -> p-01",        "rear panel"),
     ("p-05 -> x3 end-wall",    "rear panel"),
     ("x4 waste (p-03) pickup", "rear panel"),
+    ("ibc-4 dip tube -> bv-15", "rear panel"),
+    ("ibc-4 dip tube -> bv-15", "pump-mount ply shirt"),
+    ("p-03 -> x4 end-wall",    "rear panel"),
     ("cct c branch p-02",      "rear panel"),
     ("cct c p-05 switch line", "rear panel"),
     ("cct c p-03 switch line", "rear panel"),
@@ -632,7 +635,7 @@ def pipes_pass(data, margin=1.0):
     face is a clean butt.  Fix per hit: draw a short collar/grommet ring at the face, or split the pipe
     at the surface so each side butts it."""
     pipes = [g for g in data if classify(g["n"])[0] == "pipe"]
-    surfs = [g for g in data if is_surface(g["n"])]
+    surfs = [g for g in data if is_surface(g["n"]) and classify(g["n"])[0] != "pipe"]
     hits = []
     for p in pipes:
         rep = rep_of(p)
@@ -646,7 +649,14 @@ def pipes_pass(data, margin=1.0):
             dims = [s["mx"][k] - s["mn"][k] for k in range(3)]
             ta = min(range(3), key=lambda k: dims[k])         # surface thin axis
             if ta != la:
-                continue                              # pipe runs along the face, not through it
+                # a run ALONG the slab is fine beside it, but not with its centerline buried inside the slab
+                pc = [(A[k] + B[k]) / 2 for k in range(3)]
+                ob = [k for k in range(3) if k != la]
+                ov = min(pmax, s["mx"][la]) - max(pmin, s["mn"][la])
+                if ov > margin and all(s["mn"][k] + margin < pc[k] < s["mx"][k] - margin for k in ob):
+                    c = [round(pc[k]) if k != la else round((max(pmin, s["mn"][la]) + min(pmax, s["mx"][la])) / 2) for k in range(3)]
+                    hits.append((dims[ta], p, s, c))
+                continue
             # full-thickness crossing: pipe spans past BOTH faces on the thin axis
             if not (pmin < s["mn"][ta] - margin and pmax > s["mx"][ta] + margin):
                 continue

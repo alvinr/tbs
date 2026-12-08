@@ -381,8 +381,8 @@ def rear_panel(part="all"):
     # ~27mm chase — placed at the two Yd edges in the clear Z windows BETWEEN the horizontal X3/X4
     # port runs that cross the chase (those sit at z≈1500 / 1820 / 1900).
     blk_x0, blk_d = SHIRT_X + 25, BACK_X - (SHIRT_X + 25)   # shirt back → rear-panel front
-    for byd in (YD_NEAR + S, YD_FAR - S - SHIRT_CLEAT_W):   # near + far edges, SHIRT_CLEAT_W wide
-        for bz in SHIRT_CLEAT_Z:                            # all clear of the port runs (z1492+)
+    for byd, zs in ((YD_NEAR + S, SHIRT_CLEAT_Z), (YD_FAR - S - SHIRT_CLEAT_W, SHIRT_CLEAT_Z_FAR)):   # near + far edges, SHIRT_CLEAT_W wide
+        for bz in zs:
             p.append(draw.ruby_box("Shirt-to-panel spacer block", blk_x0, byd, bz, blk_d, SHIRT_CLEAT_W, SHIRT_CLEAT_H, color=draw.C_PLY))
     # Drain-riser backing SPINE — an 18mm ply fin teeing PERPENDICULAR off the rear panel into the
     # rear corridor (matches the documented exterior-ply spine), spanning the two tall back-of-panel
@@ -964,6 +964,7 @@ DV02X   = SHIRT_X - DVB / 2                  # 5028.5 — 3W-DV-02 box BACK moun
 SHIRT_CLEAT_W = 40                      # block Yd width (mm)
 SHIRT_CLEAT_H = 120                     # block Z height (mm)
 SHIRT_CLEAT_Z = (320, 920, 1560)        # block Z stations, clear of the X3/X4 port runs (z1492+)
+SHIRT_CLEAT_Z_FAR = (320, 920, 1340)    # far edge: the top block drops under the X3 run, clear of the P-03 -> X4 drop down the Yd1241 lane
 SHIRT_CLEAT_N = 2 * len(SHIRT_CLEAT_Z)  # 2 Yd edges × 3 stations = 6 blocks, cut from one strip
 
 # ── #29 pump-flex run supports — two 18mm ply boards on the corridor SIDE walls ──────────────

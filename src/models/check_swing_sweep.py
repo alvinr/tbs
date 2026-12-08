@@ -134,7 +134,20 @@ def obstacles():
             continue
         key = (comp_of[name], name, round(b[0]), round(b[1]), round(b[2]))
         boxes[key] = b
+    for name, b in stowed().items():                         # transport cargo no model draws in its stowed spot
+        boxes[("Transport stowage", name, round(b[0]), round(b[1]), round(b[2]))] = b
     return boxes
+
+
+def stowed():
+    """Items carried INSIDE for transport, at their stowed positions (tbs_constants) — the swing must clear them too."""
+    import tbs_constants as t
+    n, th, foam = t.SOLAR_N, t.SOLAR_PANEL_T, t.SOLAR_STOW_FOAM
+    sy0 = t.SOLAR_REST_FACE_YD
+    return {"Evap cooler (stowed)": [t.EVAP_STOW_X, t.EVAP_STOW_YD, t.EVAP_STOW_Z,
+                                     t.EVAP_STOW_X + t.EVAP_W, t.EVAP_STOW_YD + t.EVAP_D, t.EVAP_STOW_Z + t.EVAP_H],
+            "Solar panels (stowed, on edge)": [t.SOLAR_STOW_X0, sy0, t.SOLAR_STOW_Z0, t.SOLAR_STOW_X0 + t.SOLAR_PANEL_L,
+                                               sy0 + n * th + (n - 1) * foam, t.SOLAR_STOW_Z0 + t.SOLAR_PANEL_W]}
 
 
 def run(margin=0.0):

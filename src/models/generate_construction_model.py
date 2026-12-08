@@ -53,9 +53,9 @@ def _join(*parts):
 BACKDROP_MUTE, BACKDROP_ALPHA = 0.30, 0.35
 def _wall_backing_backdrop():
     if draw._CTX_FORCE:                        # inside a prior-phase forced ghost — let the ghost win (don't un-mute it)
-        return pw.backing()
+        return pw.backing() + "\n" + pw.solar_rest_rails()
     with draw.muted(BACKDROP_MUTE, BACKDROP_ALPHA):
-        return pw.backing()
+        return pw.backing() + "\n" + pw.solar_rest_rails()
 
 
 # ── Build steps, in install order ──────────────────────────────────────────────

@@ -61,6 +61,7 @@ import os
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_legend
 from tbs_constants import C_LEN, C_WID, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_GRATE_CLIP_PITCH, WALKWAY_BRACKET_H, WALKWAY_BRACKET_UPPER_BOLT_Z, WALKWAY_BRACKET_T, WALKWAY_BRACKET_SPACING, WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T, WALKWAY_REINF_W_WIDE, WALKWAY_REINF_H_WIDE, WALKWAY_GUSSET_REACH, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_DX_WIDE, WALKWAY_BRACKET_BOLT_Z_LO, WALKWAY_BRACKET_ARM_H, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, IBC_COL_X, IBC_W, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, RAIL_X_L, RAIL_X_R, PH_X, WALKWAY_BRACKET_ARM_Z0, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, NEAR_GRATE_HOLES, PROC_OPEN_X_L, PROC_OPEN_X_R, PROC_OPEN_YD_N, PROC_OPEN_YD_F, PROC_OPEN_AREA, PANEL_FLOOR_GAP, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_W, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_X0, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_FOOT_BOLT_DX, LEFT_WK_CANT_FOOT_BOLT_DY, FLOOR_PLATE_T, LEFT_WK_CANT_ARM_Z0, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, SPRAY_BAR_Z_BOT, SPRAY_BAR_Z_TOP, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_MAX_OVERHANG, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X0, SPRAY_BAR_SLIT_W, EP_X, EP_W, BA_X, BA_W, EVAP_W, EVAP_D, EVAP_STOW_X, EVAP_STOW_YD, DIAGRAMS_DIR
+from tbs_constants import SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_W, SOLAR_PANEL_T, SOLAR_STOW_X0, SOLAR_STOW_FOAM, SOLAR_REST_FACE_YD, SOLAR_REST_RAIL_T, SOLAR_REST_RAIL_OVER, SOLAR_REST_LOW_X0, EVAP_WEIGHT_KG
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
 from tbs_constants import tray_rim_top_z, spray_beam_top_z, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T, WALL_SLEEVE_OD, WALL_SLEEVE_ID, WALL_SLEEVE_L
 
@@ -393,6 +394,16 @@ def sheet1():
             ha="left", va="center", fontsize=4.5, color="#CC6600",
             **FONT, bbox=bbox, zorder=8)
 
+    # ── Solar panels transport stowage (on edge against the filter-skid rest rails) ──
+    _sy0 = SOLAR_REST_FACE_YD
+    _sd = SOLAR_N * SOLAR_PANEL_T + (SOLAR_N - 1) * SOLAR_STOW_FOAM
+    ax.add_patch(Rectangle((SOLAR_STOW_X0, _sy0), SOLAR_PANEL_L, _sd, fc="#3A4A6A", ec=C_OUT, lw=1.2, alpha=0.6, zorder=7))
+    ax.add_patch(Rectangle((SOLAR_REST_LOW_X0, _sy0 - SOLAR_REST_RAIL_T), SOLAR_STOW_X0 + SOLAR_PANEL_L + SOLAR_REST_RAIL_OVER - SOLAR_REST_LOW_X0,
+                           SOLAR_REST_RAIL_T, fc="#E8D9B5", ec=C_OUT, lw=0.8, zorder=7))
+    leader(ax, SOLAR_STOW_X0 + SOLAR_PANEL_L * 0.75, _sy0 + _sd, SOLAR_STOW_X0 + SOLAR_PANEL_L * 0.75, _sy0 + _sd + 820,
+           f"SOLAR PANELS TRANSPORT STOW\n{SOLAR_N}× on edge {SOLAR_PANEL_L}×{SOLAR_PANEL_W}mm, foam between,\nagainst 2 rest rails on the filter-skid ply",
+           color=C_OUT, fs=4.8, ha="center", va="bottom", arrow_style="-|>", font=FONT)
+
     # ── Panel swing sweep (dashed red) ───────────────────────────────────────
     # rev10: the cargo panel + drum SWING ~56° about the Ø89 pivot (PIVOT_X, PIVOT_YD),
     # they no longer slide. The left walkway must lift out before the swing so the
@@ -503,7 +514,9 @@ def sheet1():
         f"8. SPRAY BAR SLIT: {SPRAY_BAR_SLIT_W}mm slot at beam center X={int((PROC_OPEN_X_L + PROC_OPEN_X_R) / 2)} in near + far walkway"
         f"   grating for telescoping pole passage. See Spray Bar Assembly drawings.",
         f"9. EVAP COOLER TRANSPORT: stow on near walkway (X={EVAP_STOW_X}–{EVAP_STOW_X + EVAP_W}mm),"
-        f"   ply base plate on grating, 2× ratchet straps to wall brackets. ~20 kg dry.",
+        f"   ply base plate on grating, 2× ratchet straps to wall brackets. ~{EVAP_WEIGHT_KG} kg dry."
+        f" SOLAR PANELS: {SOLAR_N}× on edge on the deck at X={SOLAR_STOW_X0}–{SOLAR_STOW_X0 + SOLAR_PANEL_L}mm against the filter-skid rest rails,"
+        f"   strapped round the rails + down to the cantilever arms.",
         f"10. WIDENED BRACKETS ({len(_wide_brkt)}): {WALKWAY_WIDE_BRACKET_T}mm plate, {WALKWAY_WIDE_BRACKET_H}mm vert leg, 4× M12 rectangular"
         f"    pattern. 500mm arm reach for EP + battery access. See Sheet 2 View C.",
         f"11. LOWERED DECK: deck top at Z={WALKWAY_H}mm; {WALKWAY_GRATE_T}mm grate bottom at Z=65, bracket arm"

@@ -818,6 +818,17 @@ SOLAR_ARRAY_X_R = 2350   # array right edge X (mm) — held clear of the pinhole
 SOLAR_ARRAY_X  = SOLAR_ARRAY_X_R - (SOLAR_N * SOLAR_PANEL_W + (SOLAR_N - 1) * SOLAR_GAP)   # −2 — left edge, at the door end
 SOLAR_ARRAY_YD = -900    # array near-edge stand-off from the pinhole wall (mm, exterior)
 SOLAR_ARRAY_Z  = 0       # array base on the ground
+# Transport stowage: the 3 panels stand on their long edge on the near-walkway deck in front of the pinhole-wall filter
+# skid, leaning against two timber REST RAILS fixed to the skid's ply backing (so the glass never touches the pipes), foam
+# between panels, end chocks on the deck, straps round the rails + stack and down to the walkway cantilever arms.
+SOLAR_STOW_X0      = 2950    # stack left edge X (mm) — clear of the transport swing (check_swing_sweep.py)
+SOLAR_STOW_Z0      = 140     # stands on the near-walkway deck top (WALKWAY_H)
+SOLAR_STOW_FOAM    = 6       # foam sheet between panels
+SOLAR_REST_RAIL_Z  = (420, 780)   # rail centers — in the skid's clear band Z380–880 (pipes below, pumps/ACC-02 above)
+SOLAR_REST_RAIL_T, SOLAR_REST_RAIL_H = 89, 38   # 2×4 timber ON EDGE, screwed straight to the ply: 89 deep (Yd) × 38 tall
+SOLAR_REST_FACE_YD = 18 + SOLAR_REST_RAIL_T   # 107 — rail face on the 18mm skid ply (EQPANEL_T, defined later); 46mm proud of the deepest skid pipe clip (Yd61) below Z880
+SOLAR_REST_RAIL_OVER = 50    # rail runs this far past each end of the stack
+SOLAR_REST_LOW_X0  = 3225    # both rails start here — right of the vertical brown + tray-sump risers (X2960 / X3196) that run up the skid
 
 # ── Main enclosure internals — shown in the electrical model's "Power Core" scene ──
 # Placed within the EP volume (EP_X..EP_X+EP_W, Yd 0..ENCL_SHELL_D, EP_H_LO..EP_H_HI).
@@ -974,7 +985,7 @@ PWP_SROW_Z0       = 1150                          # skid-row base Z (P-04·SV-02
 PWP_SV02_Z        = PWP_SROW_Z0 + 162             # 1312 — SV-02 valve-center Z (in-line ON the P-04→DV-02 row line; 60mm body, base 1282)
 PWP_DV02_Z        = PWP_SROW_Z0 + 162             # 1312 — DV-02 valve-center Z (= P-04 OUT / row line)
 PWP_ACC2_X        = (PWP_PANEL_X0 + PWP_PANEL_X1) // 2 + 180   # 3857 — ACC-02 (recycle-spray damper) center X
-PWP_ACC2_Z0       = 920                           # ACC-02 base Z (was the old panel bottom; the panel now extends below it)
+PWP_ACC2_Z0       = 970                           # ACC-02 base Z — raised 50mm (2026-12-08) so the stowed solar panels (top Z904) clear it by 66mm
 
 # Pump manifold pipe (1/2" PVC Sch-40)
 # Sch40 PVC pipe OD by nominal size (Charlotte pressure dimensional catalog, eng-specs/charlotte-specs.pdf; ASTM D1785).

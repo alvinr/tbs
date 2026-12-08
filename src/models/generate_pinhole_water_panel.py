@@ -466,6 +466,22 @@ def tap01_supply():
     return "\n".join(p)
 
 
+def solar_rest_rails():
+    """Two timber rest rails on the filter-skid ply backing: the stowed solar panels (transport) lean against them, not
+    the skid pipes. Each is a 2×4 on edge screwed straight to the ply, its face at SOLAR_REST_FACE_YD."""
+    from tbs_constants import (SOLAR_STOW_X0, SOLAR_PANEL_L, SOLAR_REST_RAIL_Z, SOLAR_REST_RAIL_T,
+                               SOLAR_REST_RAIL_H, SOLAR_REST_FACE_YD, SOLAR_REST_RAIL_OVER, SOLAR_REST_LOW_X0)
+    t = ov.EQPANEL_T
+    x0, x1 = SOLAR_STOW_X0 - SOLAR_REST_RAIL_OVER, SOLAR_STOW_X0 + SOLAR_PANEL_L + SOLAR_REST_RAIL_OVER
+    y_rail = SOLAR_REST_FACE_YD - SOLAR_REST_RAIL_T
+    p = []
+    for zc in SOLAR_REST_RAIL_Z:
+        z0 = zc - SOLAR_REST_RAIL_H / 2
+        xa = SOLAR_REST_LOW_X0                                        # stops short of the skid risers at X2960 / X3196
+        p.append(draw.ruby_box("Solar rest rail (2x4)", xa, y_rail, z0, x1 - xa, SOLAR_REST_RAIL_T, SOLAR_REST_RAIL_H, color=draw.C_PLY))
+    return "\n".join(p)
+
+
 def backing():
     """18mm exterior-grade ply (BC/ACX) backing for the whole wall sub-loop — secured to the
     container wall; the pump, filters and valves mount on it and the pipes clamp to it for support
@@ -532,7 +548,7 @@ def wall_clip(x, z, pipe_y, vertical, rp):
            ("Wall-standoff riser P-clip" if vertical else "Wall-standoff pipe P-clip")
     return cp.clip_on_block(kind, x, z, SKID_FACE_YD if on_ply else 0, pipe_y, vertical, rp=rp)
 ACC2_X  = ov.PWP_ACC2_X                          # 3857 — panel center + 180 toward the IBCs (clears SV-02)
-ACC2_Z0 = ov.PWP_ACC2_Z0                         # ACC-02 base on the panel bottom (Z920)
+ACC2_Z0 = ov.PWP_ACC2_Z0                         # ACC-02 base (Z970 — clear of the stowed solar panels)
 SV01_DROP_DX = 95                                  # F3 wall drop −X of SV-01: clear of the −X reducing adapter's socket (−65)
 SV01_X  = ov.PWP_SV01_X                            # 4250 — SV-01: 300mm left toward F-3, then 300mm back toward the IBC totes
 SV01_CZ = ov.PWP_SV01_Z                            # 1610 — valve center = filtered-line in-line height (single-sourced)
@@ -888,7 +904,7 @@ def skid_plumbing(part="all"):
     p2o = cp.pump_out(cp.PXC, cp.CTR_Y, cp.PSTACK["P-04"], "y", 1)      # P-02 OUT (+Yd) (4984,1261,1102)
     L0  = cp.RIBBON_LANE_X[0]                                           # lane 0
     g0  = ov.RWK_RIBBON_NOTCH_YDS[0]                                    # lane-0 outer-beam notch Yd (1110)
-    acc2_in = (ACC2_X + cp.ACC_R + 30, ov.PWP_FILTER_YD, ACC2_Z0 + 28)   # ACC-02 +X IN-port tip (3950.5,104,948)
+    acc2_in = (ACC2_X + cp.ACC_R + 30, ov.PWP_FILTER_YD, ACC2_Z0 + 28)   # ACC-02 +X IN-port tip (3950.5,104,998)
     exitX = cp.MOUTH_RECYCLE_X                                          # −X of the ACC-01/P-01 column (bodies X≥4921) so the drop clears them
     cpt = (4616, g0 + 13, RZ)                                           # ribbon entry at flush Z (flush branch); Yd1123 — nudged +Yd toward the film-plane wall so the flush run + hump-rise clear the cantilever +Yd edge (Yd1097) by ~15mm; X pulled −X to clear the CJ end-plate (−X face X4646)
     npt = (L0, DROP_YD, RZ)                                                  # near-rim junction (Yd65, clear of the end beam)
@@ -907,9 +923,9 @@ def skid_plumbing(part="all"):
     p.append(cp.pvc_run("P-02 -> ACC-02 (recycle spray)",
         lead[:-1] + cross + tail[1:], rp, color=draw.C_IBC_BROWN))
     # ── Leg 5: ACC-02 OUT (−X) → 3W-BV-05 recycled port — closes the recycle-spray loop ──
-    acc2_out = (ACC2_X - cp.ACC_R - 30, ov.PWP_FILTER_YD, ACC2_Z0 + 28)   # ACC-02 −X OUT tip (3583.5,104,948)
+    acc2_out = (ACC2_X - cp.ACC_R - 30, ov.PWP_FILTER_YD, ACC2_Z0 + 28)   # ACC-02 −X OUT tip (3583.5,104,998)
     b5rx = ov.BV05_X + cp.DV_REACH                             # BV-05 +X recycled port tip X (2282)
-    zb = acc2_out[2]                                        # 948 — panel-bottom run height (= ACC-02 OUT)
+    zb = acc2_out[2]                                        # 998 — panel-bottom run height (= ACC-02 OUT)
     b5_drop_x = b5rx + 138                                  # 2420 — on the filter lane the drop must clear BV-06's handle sweep (to X2371)
     p.append(cp.pvc_run("ACC-02 -> BV-05 (recycled spray)",
         [acc2_out,                                          # off ACC-02's −X OUT port (collinear −X)
@@ -927,10 +943,10 @@ def skid_plumbing(part="all"):
     # horizontal-run clamps flagged in review — brown ± ACC-02 (on the panel-bottom lane), blue ±
     # SV-01, and the brown row line → DV-02.  Same clip, bridging each run back to the ply face.
     fy = ov.PWP_FILTER_YD                                   # the ACC-02 lines run on its own (filter) lane — deep standoff blocks
-    for rx, ryd, cz, *rr in ((acc2_out[0] - 95, fy, 948), (acc2_in[0] + 95, fy, 948),   # brown ± ACC-02, just past its ports
-                        (2500, fy, 948), (2800, fy, 948), (3100, fy, 948),   # ACC-02→BV-05 recycle run (−X toward BV-05, ~300mm)
-                        (3370, fy, 948),                                      # ACC-02→BV-05 run, +X of the P-04 riser
-                        (4150, fy, 948), (4300, fy, 948),                     # P-02→ACC-02 recycle run (block −X of the SV-01→DV-01 drop at X4400)
+    for rx, ryd, cz, *rr in ((acc2_out[0] - 95, fy, zb), (acc2_in[0] + 95, fy, zb),   # brown ± ACC-02, just past its ports
+                        (2500, fy, zb), (2800, fy, zb), (3100, fy, zb),   # ACC-02→BV-05 recycle run (−X toward BV-05, ~300mm)
+                        (3370, fy, zb),                                      # ACC-02→BV-05 run, +X of the P-04 riser
+                        (4150, fy, zb), (4300, fy, zb),                     # P-02→ACC-02 recycle run (block −X of the SV-01→DV-01 drop at X4400)
                         (4150, SKID_CLIP_YD, 1050), (4350, SKID_CLIP_YD, 1050),                   # DV-02 waste → IBC-4 run (higher lane, Z1050)
                         (3050, 104, 1450), (3350, 104, 1450), (3650, 104, 1450), (3900, 104, 1450),  # DV-02 feed → F1 recycle run (Z1450, filter lane — 1104mm, ~300mm)
                         (3000, 104, ov.PWP_FILTER_TOP_Z - 39),   # DV-02 feed → F1: the top run +X into F1's IN port
@@ -985,6 +1001,7 @@ def build():
                          ("End wall (context)", "Context", cp.end_wall),
                          ("Pinhole Assembly", "Pinhole", ov.pinhole_assembly),
                          ("Wall backing (ply)", "Backing", backing),
+                         ("Solar-panel rest rails (filter skid)", "Backing", solar_rest_rails),
                          ("TAP-01 + spray-bar supply", "Supply", tap01_supply),
                          ("Wet-end kit (raked)", "Kit", lambda: kit(p02_on_corridor=True)),
                          ("Skid row (P-04 · SV-02 · DV-02)", "Kit", skid_row),

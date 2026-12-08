@@ -701,7 +701,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] A5.2.8 — Leave the **shore charger** connected overnight if available.
 
 #### A5.3 Securing the Container Overnight
-- [ ] A5.3.1 — Bring the exterior equipment in: do A5.5.8 to A5.5.36 (cooler, solar panels and shade canopy in; top stay on).
+- [ ] A5.3.1 — Bring the exterior equipment in: do A5.5.8 to A5.5.38 (cooler, solar panels and shade canopy in; top stay on).
 - [ ] A5.3.2 — Close and latch the **cargo doors**.
 - [ ] A5.3.3 — Next session: set up again from A5.6.
 
@@ -758,19 +758,21 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.32 — Strap it down with the 2 ratchet straps.
 - [ ] A5.5.33 — Check the anti-slide cleats.
 - [ ] A5.5.34 — Stow the **flex duct** alongside.
-- [ ] A5.5.35 — Carry the three **solar panels** in and stow them.
-- [ ] A5.5.36 — Take down the **shade canopy** and carry it in.
-- [ ] A5.5.37 — Pin the bottom **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
-- [ ] A5.5.38 — Pin the other jaw to the bottom wall-anchor eye (spacer washers, cotter in).
-- [ ] A5.5.39 — Tension the bottom **turnbuckle**.
-- [ ] A5.5.40 — Tighten both **jam nuts** on the bottom turnbuckle.
-- [ ] A5.5.41 — Close and latch the **cargo doors**.
-- [ ] A5.5.42 — Switch off all circuits except the safelight standby.
-- [ ] A5.5.43 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
-- [ ] A5.5.44 — Re-check their tension after the first 50 km.
-- [ ] A5.5.45 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
-- [ ] A5.5.46 — Check **BV-02** and **BV-07** are closed.
-- [ ] A5.5.47 — Check **S-05** and **S-03** are OFF.
+- [ ] A5.5.35 — Carry the three **solar panels** in and stand them on their long edge on the near walkway, in front of the filter skid, against the two **rest rails**, a **foam sheet** between each panel ([Walkway Sheet 1](walkway-report.md)).
+- [ ] A5.5.36 — Set the two **end chocks** on the deck at each end of the stack.
+- [ ] A5.5.37 — Strap the stack to the **rest rails** (2 straps) and down through the grating to the **cantilever arms** (2 straps).
+- [ ] A5.5.38 — Take down the **shade canopy** and carry it in.
+- [ ] A5.5.39 — Pin the bottom **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
+- [ ] A5.5.40 — Pin the other jaw to the bottom wall-anchor eye (spacer washers, cotter in).
+- [ ] A5.5.41 — Tension the bottom **turnbuckle**.
+- [ ] A5.5.42 — Tighten both **jam nuts** on the bottom turnbuckle.
+- [ ] A5.5.43 — Close and latch the **cargo doors**.
+- [ ] A5.5.44 — Switch off all circuits except the safelight standby.
+- [ ] A5.5.45 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
+- [ ] A5.5.46 — Re-check their tension after the first 50 km.
+- [ ] A5.5.47 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
+- [ ] A5.5.48 — Check **BV-02** and **BV-07** are closed.
+- [ ] A5.5.49 — Check **S-05** and **S-03** are OFF.
 
 #### A5.6 Operational Mode Conversion (Setting Up)
 Follow [Operating Manual §1.3](operating-manual.md#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (Operating Manual §1.7.3) and do the dark-adaptation check (Operating Manual §1.4.5).

@@ -731,12 +731,19 @@ PWR_PANEL_W = 340    # face plate width (mm)
 PWR_PANEL_H = 240    # face plate height (mm)
 PWR_PANEL_Z = 1830   # face plate bottom Z (mm) — exterior; kept here (no beam clash). NOTE: the interior
                      # EP DROPPED 150 in rev11 for brace-beam clearance, so it's no longer co-centered.
-PWR_PANEL_D = 3      # front-face flange plate thickness (mm) — fabricated steel plate
-PWR_PANEL_CUTOUT_W = 280   # wall cutout width (mm) — 30mm flange overlap each side
-PWR_PANEL_CUTOUT_H = 180   # wall cutout height (mm)
-PWR_PANEL_BOX_D    = 90    # penetration-box shroud depth (mm) — flange face -> interior
-                           # opening; spans the corrugated wall + sits slightly proud inside
-PWR_PANEL_SHROUD_T = 8     # shroud side-wall thickness (mm)
+PWR_PANEL_D = 3      # face plate thickness (mm) — fabricated steel plate carrying the devices
+# The panel is a RECESSED steel pan so nothing projects past the ISO shipping envelope: the face plate sits just
+# inside the room, four pan walls run from its edge out through the wall to the skin, and a flange laps the skin.
+PWR_PANEL_PROUD    = 42    # deepest device proud of the face plate's exterior side: the NEMA inlet's weatherproof cover
+PWR_PANEL_SKIN_CLR = 5     # that cover stops this far inside the wall's outer skin
+PWR_PANEL_FACE_Y   = -WALL_T + PWR_PANEL_PROUD + PWR_PANEL_SKIN_CLR   # 7 — face plate EXTERIOR surface (Y; +Y = into the room)
+PWR_PANEL_SHROUD_T = 3     # pan wall thickness (mm), welded round the face plate's edge
+PWR_PANEL_BOX_D    = PWR_PANEL_FACE_Y + WALL_T     # 47 — pan wall depth: face plate → wall skin
+PWR_PANEL_FLANGE   = 30    # exterior flange round the pan mouth, lapping the corrugation crests
+PWR_PANEL_CUTOUT_W = PWR_PANEL_W + 2 * PWR_PANEL_SHROUD_T   # 346 — wall cutout (the pan's outside)
+PWR_PANEL_CUTOUT_H = PWR_PANEL_H + 2 * PWR_PANEL_SHROUD_T   # 246
+PWR_PANEL_COVER_D  = 90    # interior cover hood depth behind the face plate (encloses the device bodies + terminals)
+PWR_PANEL_COVER_T  = 1.5   # hood sheet (16 ga), open at the bottom for the cable entries
 
 # ── Pinhole wall face (Y = 0, shadow-free) ────────────────────────────────────
 EP_X       = 1829    # electrical panel/column left edge X (mm) — set so the column right edge

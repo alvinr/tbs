@@ -15,7 +15,7 @@ All prices USD.
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,475 | $4,835 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $7,871 | $9,165 |
-| 6. Electrical — power, circuits, wiring | $3,545 | $3,650 |
+| 6. Electrical — power, circuits, wiring | $3,555 | $3,670 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,290 | $3,177 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$30,175** | **~$38,434** |
+| **TOTAL (base build + 50-print run)** | **~$30,185** | **~$38,454** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -438,7 +438,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [EMT canopy base plates + ground stakes (×4)](https://www.homedepot.com/p/317889187) (PDB-F-1-4) | 1 4-pack | Local fab | ventilation | $16 |
 | [EMT canopy corner pull elbows (×4)](https://www.homedepot.com/p/203776547) (94510) | 4 ea | Local fab | ventilation | $47 |
 | [EMT canopy fittings (couplings, corner ells, connectors)](https://www.homedepot.com/p/100135091) (12210) | 8 ea | Local fab | ventilation | $12 |
-| Fabricated flanged wall-penetration box (front face + flange) | 1 lot | Local fab | electrical | $60–$100 |
+| Fabricated recessed wall pan (face plate + pan walls + flange) + interior cover hood | 1 lot | Local fab | electrical | $70–$120 |
 | Floor-anchor sub-plate (strongback) — steel ~2,170×280×8mm A36 | 1 ea | Steel service center | walkway | $90–$180 |
 | Floor-anchor sub-plate (strongback) — steel ~600×270×8mm A36 | 1 ea | Steel service center | ibc-frame | $25–$50 |
 | Floor-leg cantilever bracket (left walkway, ×5) | 5 ea | Metals Depot | walkway | $65–$105 |
@@ -463,7 +463,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | $160 |
 | Ø89×8mm CHS pivot post + machined hub / thrust collar | 1 ea | Steel service center | swing | $180–$300 |
-| **steel-structural subtotal** | | | | **$3,567–$5,274** |
+| **steel-structural subtotal** | | | | **$3,577–$5,294** |
 
 ### substrate-fabric
 
@@ -542,7 +542,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 86 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,365–$7,690 |
+| Local fab | 86 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,375–$7,710 |
 | McMaster-Carr | 117 | adhesives-finishes, aluminum, bearings-motion, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,068–$4,076 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 26 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,385–$3,232 |

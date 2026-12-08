@@ -38,7 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, BA_STACK_Z2, BA_STACK_TOP, EP_POST_Z, EP_RISE_X_M, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_W, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_D, MRBF_H, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, PULL_CORD_BOTTOM_Z
+from tbs_constants import IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, BA_STACK_Z2, BA_STACK_TOP, EP_POST_Z, EP_RISE_X_M, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_W, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_D, MRBF_H, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, PULL_CORD_BOTTOM_Z
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
         "Inverter", "Circuit Runs", "Clips", "Lighting", "Labels"]
@@ -56,7 +56,9 @@ _OUTLET_VF = 0.4292     # raised 25mm from 0.325 (0.325 + 25/240)
 # so the green (+) and grey (−) collector never crowd each other at the bottom string pair.
 MC4_PLUS_X  = PWR_PANEL_X + 0.192 * PWR_PANEL_W + 6      # + bus X (just inboard of the + stubs — off the box side wall)
 MC4_MINUS_X = PWR_PANEL_X + 0.275 * PWR_PANEL_W + 16     # − bus X (outboard-right of the − stubs)
-MC4_PLUS_Y, MC4_MINUS_Y = 22, 46                         # +/− bus Yd lanes (feeds inherit these)
+PP_IN_Y = PWR_PANEL_FACE_Y + PWR_PANEL_D                 # the external panel's face-plate INNER surface (Y) — the device bodies + wiring sit behind it
+MC4_PLUS_Y, MC4_MINUS_Y = PP_IN_Y + 22, PP_IN_Y + 60     # +/− bus Yd lanes (feeds inherit these); the − lane runs behind the Cct C riser + inside the AC line
+_ESTOP_LINK_Z = PWR_PANEL_Z + PWR_PANEL_H / 2 - 75         # E-stop parallel link's crossing height into the panel hood
 MC4_PAIR_VF = (0.36, 0.5, 0.64)                          # the 3 string-pair heights (fraction of PWR_PANEL_H),
                                                          # tightened about center to leave clear margin top & bottom
 MC4_BOT_Z   = PWR_PANEL_Z + MC4_PAIR_VF[0] * PWR_PANEL_H  # bottom string pair Z
@@ -403,7 +405,7 @@ def power_core(external_links=True, links_only=False):
     ext_links = []
     _pvp1 = _dedup([(MC4_PLUS_X, MC4_PLUS_Y, MC4_BUS_Z0),
                     (MC4_PLUS_X, MC4_PLUS_Y, MC4_FEED_Z),        # drop to the feed-run height, on the shallow Yd lane
-                    (_pvx - PV_LEG_DX, MC4_PLUS_Y, MC4_FEED_Z),         # run +x INSIDE the box, parallel to the grey feed, out the +x side toward the pinhole
+                    (_pvx - PV_LEG_DX, MC4_PLUS_Y, MC4_FEED_Z),  # run +x inside the hood, out its +x side toward the disconnect
                     (_pvx - PV_LEG_DX, MC4_PLUS_Y, _pvd_rz),
                     (_pvx - PV_LEG_DX, EP_CTRL_FACE_YD, _pvd_rz)])     # land LEFT of the box mid, on the REAR
     ext_links.append(draw.ruby_pipe_run("PV feed (MC4 -> array disconnect, top)", _pvp1, 6, color="#2D7A2D"))
@@ -501,14 +503,14 @@ def power_core(external_links=True, links_only=False):
                     (ies_cx, _ACCESS_YB, ies_cz)])               # land on the E-stop REAR terminal (behind the access panel)
     ext_links.append(draw.ruby_pipe_run("E-stop trip line (contactor coil -> interior E-stop)", _est1, 4, color="#586070"))
     # The link leaves the E-stop's SECOND terminal (+X of the trip line's) and crosses at Yd34 — behind the
-    # penetration box's open back (shroud ends Yd28), between the green PV+ (Yd22) and grey PV− (Yd46)
+    # panel inside its cover hood, between the green PV+ and grey PV− bus lanes
     # feeds — then turns in through the open back to the exterior E-stop.
     _lx = ies_cx + 16
     _est2 = _dedup([(_lx, _ACCESS_YB, ies_cz), (_lx, 10, ies_cz),
-                    (_lx, 10, _ext_z - 75),                  # rise 25mm lower than the GFCI jog
-                    (_lx, 34, _ext_z - 75),
-                    (_ext_x, 34, _ext_z - 75),
-                    (_ext_x, 34, _ext_z), (_ext_x, -WALL, _ext_z)])
+                    (_lx, 10, _ESTOP_LINK_Z),                # rise 25mm lower than the GFCI jog
+                    (_lx, PP_IN_Y + 34, _ESTOP_LINK_Z),
+                    (_ext_x, PP_IN_Y + 34, _ESTOP_LINK_Z),
+                    (_ext_x, PP_IN_Y + 34, _ext_z), (_ext_x, PP_IN_Y, _ext_z)])
     ext_links.append(draw.ruby_pipe_run("E-stop parallel link (interior -> exterior E-stop)", _est2, 4, color="#586070"))
     # P-clips on the interior E-stop feeds along the EP wall — ~350mm centres.
     for _lbl, _pp in (("E-stop trip line", _est1), ("E-stop link", _est2)):
@@ -579,7 +581,7 @@ def external_estop():
     """The exterior E-stop (safety-yellow collar + red mushroom button) on the panel face.
     Broken out so the construction sequence can reveal it WITH the interior EP rather than
     with the empty panel shell."""
-    face_y = -WALL - 25
+    face_y = PWR_PANEL_FACE_Y
     es_cx = PWR_PANEL_X + PWR_PANEL_W / 2
     es_cz = PWR_PANEL_Z + PWR_PANEL_H / 2
     return '\n'.join([
@@ -612,13 +614,13 @@ def pv_inner_terminals():
     def px(uf): return PWR_PANEL_X + uf * PWR_PANEL_W
     def pz(vf): return PWR_PANEL_Z + vf * PWR_PANEL_H
     for i, vf in enumerate(MC4_PAIR_VF):
-        p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (+) inner", px(0.192), 0, pz(vf), 8, 18, color="#2D7A2D", axis="y"))
-        p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (-) inner", px(0.275), 0, pz(vf), 8, 18, color="#9AA0A6", axis="y"))
+        p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (+) inner", px(0.192), PP_IN_Y, pz(vf), 8, 18, color="#2D7A2D", axis="y"))
+        p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (-) inner", px(0.275), PP_IN_Y, pz(vf), 8, 18, color="#9AA0A6", axis="y"))
         p.append(draw.ruby_pipe_run(f"PV+ pigtail {i + 1} (MC4 -> + bus)",
-                                  _dedup([(px(0.192), 18, pz(vf)), (px(0.192), MC4_PLUS_Y, pz(vf)), (MC4_PLUS_X, MC4_PLUS_Y, pz(vf))]),
+                                  _dedup([(px(0.192), PP_IN_Y + 18, pz(vf)), (px(0.192), MC4_PLUS_Y, pz(vf)), (MC4_PLUS_X, MC4_PLUS_Y, pz(vf))]),
                                   CCT_WIRE_R, color="#2D7A2D"))
         p.append(draw.ruby_pipe_run(f"PV- pigtail {i + 1} (MC4 -> - bus)",
-                                  _dedup([(px(0.275), 18, pz(vf)), (px(0.275), MC4_MINUS_Y, pz(vf)), (MC4_MINUS_X, MC4_MINUS_Y, pz(vf))]),
+                                  _dedup([(px(0.275), PP_IN_Y + 18, pz(vf)), (px(0.275), MC4_MINUS_Y, pz(vf)), (MC4_MINUS_X, MC4_MINUS_Y, pz(vf))]),
                                   CCT_WIRE_R, color="#9AA0A6"))
     p.append(draw.ruby_pipe_run("PV+ bus (3 strings)", _dedup([(MC4_PLUS_X, MC4_PLUS_Y, MC4_BUS_Z0), (MC4_PLUS_X, MC4_PLUS_Y, pz(MC4_PAIR_VF[-1]))]), CCT_WIRE_R, color="#2D7A2D"))
     p.append(draw.ruby_pipe_run("PV- bus (3 strings)", _dedup([(MC4_MINUS_X, MC4_MINUS_Y, MC4_BUS_Z0), (MC4_MINUS_X, MC4_MINUS_Y, pz(MC4_PAIR_VF[-1]))]), CCT_WIRE_R, color="#9AA0A6"))
@@ -633,24 +635,29 @@ def external_panel(include_estop=True, include_disconnect=True, include_inner=Tr
     reveals them a step later, with the interior EP).  include_inner=False leaves out the INTERIOR
     MC4 stubs + pigtails + PV buses (pv_inner_terminals()) so a model can tag them with the power core."""
     p = []
-    face_y = -WALL - 25                       # exterior surface of the box front face (flange)
-    # ── Fabricated penetration box: front-face flange (exterior, components mount to it)
-    #    + a shroud OPEN to the interior (4 side walls, no back) so it is wired from inside.
-    p.append(draw.ruby_box("EP box front face (flange)", PWR_PANEL_X, face_y,
-                         PWR_PANEL_Z, PWR_PANEL_W, PWR_PANEL_D, PWR_PANEL_H,
-                         color=draw.C_STEEL))
-    _cx0 = PWR_PANEL_X + (PWR_PANEL_W - PWR_PANEL_CUTOUT_W) / 2     # wall-opening corner
-    _cz0 = PWR_PANEL_Z + (PWR_PANEL_H - PWR_PANEL_CUTOUT_H) / 2
-    _sy0 = face_y + PWR_PANEL_D               # shroud starts behind the flange
-    _t   = PWR_PANEL_SHROUD_T
-    p.append(draw.ruby_box("EP box shroud (left)", _cx0 - _t, _sy0, _cz0 - _t,
-                         _t, PWR_PANEL_BOX_D, PWR_PANEL_CUTOUT_H + 2 * _t, color=draw.C_STEEL))
-    p.append(draw.ruby_box("EP box shroud (right)", _cx0 + PWR_PANEL_CUTOUT_W, _sy0, _cz0 - _t,
-                         _t, PWR_PANEL_BOX_D, PWR_PANEL_CUTOUT_H + 2 * _t, color=draw.C_STEEL))
-    p.append(draw.ruby_box("EP box shroud (bottom)", _cx0 - _t, _sy0, _cz0 - _t,
-                         PWR_PANEL_CUTOUT_W + 2 * _t, PWR_PANEL_BOX_D, _t, color=draw.C_STEEL))
-    p.append(draw.ruby_box("EP box shroud (top)", _cx0 - _t, _sy0, _cz0 + PWR_PANEL_CUTOUT_H,
-                         PWR_PANEL_CUTOUT_W + 2 * _t, PWR_PANEL_BOX_D, _t, color=draw.C_STEEL))
+    face_y = PWR_PANEL_FACE_Y                 # exterior surface of the face plate (just inside the room)
+    x0, z0, w, h, t = PWR_PANEL_X, PWR_PANEL_Z, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_SHROUD_T
+    # ── Recessed pan: the face plate (devices mount to it) + 4 walls welded round its edge out to the wall skin
+    #    + a flange lapping the skin, so every exterior device sits inside the ISO envelope.
+    p.append(draw.ruby_box("EP box front face (flange)", x0, face_y, z0, w, PWR_PANEL_D, h, color=draw.C_STEEL))
+    ys, d = -WALL, PWR_PANEL_BOX_D
+    p.append(draw.ruby_box("EP pan wall (left)", x0 - t, ys, z0 - t, t, d, h + 2 * t, color=draw.C_STEEL))
+    p.append(draw.ruby_box("EP pan wall (right)", x0 + w, ys, z0 - t, t, d, h + 2 * t, color=draw.C_STEEL))
+    p.append(draw.ruby_box("EP pan wall (bottom)", x0, ys, z0 - t, w, d, t, color=draw.C_STEEL))
+    p.append(draw.ruby_box("EP pan wall (top)", x0, ys, z0 + h, w, d, t, color=draw.C_STEEL))
+    f = PWR_PANEL_FLANGE
+    p.append(draw.ruby_box("EP pan flange", x0 - t - f, ys - PWR_PANEL_D, z0 - t - f, w + 2 * (t + f), PWR_PANEL_D,
+                           h + 2 * (t + f), color=draw.C_STEEL, hole_axis="y",
+                           cutouts=[(x0 - t, x0 + w + t, z0 - t, z0 + h + t)]))
+    # ── Interior cover hood (back + top + sides, OPEN at the bottom for the cable entries): encloses the device
+    #    bodies, MC4 stubs/pigtails/buses and the GFCI terminals behind the face plate.
+    ct, yi, cd = PWR_PANEL_COVER_T, PP_IN_Y, PWR_PANEL_COVER_D
+    p.append(draw.ruby_box("Power-panel cover hood (back)", x0, yi + cd - ct, z0, w, ct, h, color=draw.C_STEEL))
+    p.append(draw.ruby_box("Power-panel cover hood (top)", x0, yi, z0 + h - ct, w, cd - ct, ct, color=draw.C_STEEL))
+    p.append(draw.ruby_box("Power-panel cover hood (left)", x0, yi, z0, ct, cd - ct, h - ct, color=draw.C_STEEL))
+    p.append(draw.ruby_box("Power-panel cover hood (right)", x0 + w - ct, yi, z0, ct, cd - ct, h - ct, color=draw.C_STEEL,
+                           hole_axis="x", holes=[(MC4_PLUS_Y, MC4_FEED_Z, CCT_WIRE_R + 2), (MC4_MINUS_Y, MC4_FEED_Z, CCT_WIRE_R + 2),
+                                                 (PP_IN_Y + 34, _ESTOP_LINK_Z, 8)]))
 
     def px(uf): return PWR_PANEL_X + uf * PWR_PANEL_W
     def pz(vf): return PWR_PANEL_Z + vf * PWR_PANEL_H
@@ -697,7 +704,7 @@ def cooler():
     cw, cd, ch = EVAP_W, EVAP_D, EVAP_H
     cx = EVAP_DUCT_X - cw / 2
     cyd = -WALL - cd - 100         # ground stand-off off the pinhole wall
-    face_y = -WALL - 25            # exterior face of the EP box
+    face_y = PWR_PANEL_FACE_Y      # exterior face of the panel's face plate
     gfci_x = PWR_PANEL_X + 0.767 * PWR_PANEL_W
     gfci_z = PWR_PANEL_Z + _OUTLET_VF * PWR_PANEL_H
     inx = cx + cw - 80                    # cooler-top inlet
@@ -743,7 +750,7 @@ def cct_e_ac_points():
                       (_ac_lane_x, 85, _ac_top_z),                   # shift to Yd85 (clear of EVERY EP-top riser at Yd≤65: fan-feed, Cct-C, PV)
                       (gfci_x, 85, _ac_top_z),                       # across the top (over the cross member) to the GFCI X
                       (gfci_x, 85, gfci_z),                          # up to the GFCI height (Yd85 clears the green MC4 feed at Yd22)
-                      (gfci_x, 18, gfci_z)])                         # jog to the GFCI terminal (above the green)
+                      (gfci_x, PP_IN_Y + 18, gfci_z)])               # jog to the GFCI terminal (above the green)
     return _ac_pts
     return '\n'.join(p)
 
@@ -1129,7 +1136,7 @@ def generate_ruby():
         for n, tags in scenes) + ']'
     # Scenes that get a tight per-scene camera on a sub-volume (else shared extents).
     zoom = {"Power Core": (EP_X + EP_W / 2, 90, (EP_H_LO + EP_H_HI) / 2, 1400),
-            "External Panel": (PWR_PANEL_X + PWR_PANEL_W / 2, -WALL - 25,
+            "External Panel": (PWR_PANEL_X + PWR_PANEL_W / 2, PWR_PANEL_FACE_Y,
                                PWR_PANEL_Z + PWR_PANEL_H / 2, 1600)}
     zoom_ruby = '{' + ', '.join(
         '"%s" => [%s, %s, %s, %s]' % (n, draw.mm(x), draw.mm(y), draw.mm(z), draw.mm(d))

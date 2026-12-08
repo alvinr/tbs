@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch
 import os
-from tbs_constants import IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
+from tbs_constants import IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, draw_pipe_path, LBL_BG
 from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
@@ -1758,9 +1758,10 @@ def draw_sheet6():
     # ── Panel dimensions (mm) ───────────────────────────────────────────────────
     PLATE_W  = PWR_PANEL_W         # 300mm face plate
     PLATE_H  = PWR_PANEL_H         # 200mm face plate
-    PLATE_T  = PWR_PANEL_D         # 3mm aluminum plate thickness
-    CUT_W    = PWR_PANEL_CUTOUT_W  # 280mm wall cutout
-    CUT_H    = PWR_PANEL_CUTOUT_H  # 180mm wall cutout
+    PLATE_T  = PWR_PANEL_D         # 3mm steel face plate
+    CUT_W    = PWR_PANEL_CUTOUT_W  # wall cutout = the pan's outside
+    CUT_H    = PWR_PANEL_CUTOUT_H
+    PAN_T, PAN_FL = PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE
     WALL_T   = 3                   # container wall thickness (corrugated steel)
     GASKET_T = 3                   # neoprene gasket thickness
     MOUNT_HOLE_D = 6               # mounting bolt hole diameter
@@ -1819,15 +1820,13 @@ def draw_sheet6():
     draw_rect(ax_a, (0), (0), (PLATE_W), (PLATE_H),
               fc=C_ALUM, color=C_OUT, lw=2.0, zorder=3)
 
-    # Wall cutout visible behind plate (dashed, centered)
-    cut_off_x = (PLATE_W - CUT_W) / 2
-    cut_off_y = (PLATE_H - CUT_H) / 2
-    ax_a.add_patch(mpatches.Rectangle(
-        ((cut_off_x), (cut_off_y)), (CUT_W), (CUT_H),
-        fc="none", ec=C_DIM, lw=1.0, ls="--", zorder=4))
-    ax_a.text((PLATE_W - cut_off_x - 5), (cut_off_y + 5),
-              "WALL CUTOUT\n(HIDDEN)", ha="right", va="bottom",
-              fontsize=5.5, color=C_DIM, style="italic", **FONT, zorder=4)
+    # The face plate sits at the back of a recessed pan: pan walls round its edge + the flange lapping the skin
+    ax_a.add_patch(mpatches.Rectangle((-PAN_T - PAN_FL, -PAN_T - PAN_FL), PLATE_W + 2 * (PAN_T + PAN_FL),
+                                      PLATE_H + 2 * (PAN_T + PAN_FL), fc=C_STEEL, ec=C_OUT, lw=1.2, alpha=0.35, zorder=2))
+    ax_a.add_patch(mpatches.Rectangle((-PAN_T, -PAN_T), PLATE_W + 2 * PAN_T, PLATE_H + 2 * PAN_T,
+                                      fc="none", ec=C_OUT, lw=1.0, zorder=2.5))
+    ax_a.text(-PAN_T - PAN_FL + 4, -PAN_T - PAN_FL + 4, f"PAN FLANGE {PAN_FL}mm (on the wall skin)",
+              ha="left", va="bottom", fontsize=5.5, color=C_DIM, style="italic", **FONT, zorder=4)
 
     # Mounting holes (4 corners)
     for mx, my in [(MOUNT_INSET, MOUNT_INSET),
@@ -1894,7 +1893,7 @@ def draw_sheet6():
     leader(ax_a, (PLATE_W - MOUNT_INSET + MOUNT_HOLE_D),
            (PLATE_H - MOUNT_INSET),
            (PLATE_W + 25), (PLATE_H + 30),
-           f"M{MOUNT_HOLE_D} MOUNTING\nBOLTS (×4)",
+           f"M{MOUNT_HOLE_D} COVER-HOOD\nSTUDS (×4)",
            fs=6, color=C_DIM, arrow_style="-|>", font=FONT)
 
     # ═════════════════════════════════════════════════════════════════════════
@@ -1905,166 +1904,120 @@ def draw_sheet6():
     ax_b.axis("off")
 
     mm_v         = 0.7                      # drawing units per real mm (height axis)
-    plate_h_draw = PLATE_H * mm_v           # box front-face height
-    cut_h_draw   = CUT_H * mm_v             # wall opening height
-    cut_bot      = (plate_h_draw - cut_h_draw) / 2
-    cut_top      = cut_bot + cut_h_draw
+    plate_h_draw = PLATE_H * mm_v           # face plate height
+    pan_t_draw   = PAN_T * mm_v * 2         # pan wall (drawn 2× for legibility)
+    fl_draw      = PAN_FL * mm_v            # flange overhang
 
-    # Depth (horizontal) axis — exaggerated for readability
-    face_t    = 11         # box front-face thickness
-    box_depth = 52         # box shroud depth (front face -> wall crest)
-    corr_d    = 16         # corrugation crest->valley depth
-    sheet_t   = 7          # steel sheet thickness
-    conn_out  = 46         # connector protrusion OUTBOARD (exterior mate face)
-    conn_in   = 30         # connector body depth INBOARD (into the box)
-
-    face_x0  = 0                     # box front face — exterior surface
-    face_x1  = face_t                # box front face — inner surface
-    crest_x  = face_x1 + box_depth   # corrugation crest plane (flange seats here)
-    valley_x = crest_x + corr_d      # corrugation valley
+    # Depth (horizontal) axis — exaggerated for readability; real values in the leaders
+    flange_t = 5                     # flange plate (drawn)
+    corr_d   = 16                    # corrugation crest->valley depth
+    sheet_t  = 7                     # steel sheet thickness
+    crest_x  = 0                     # wall skin (corrugation crests) — the flange seats here
+    valley_x = crest_x + corr_d
     wall_int = valley_x + sheet_t    # wall interior face
+    face_x0  = wall_int + 5          # face plate EXTERIOR surface — just inside the room
+    face_t   = 8
+    face_x1  = face_x0 + face_t      # face plate inner surface
+    conn_out = (face_x0 - crest_x) * PWR_PANEL_PROUD / PWR_PANEL_BOX_D   # deepest device ends inside the skin
+    conn_in  = 30                    # device body depth behind the plate
+    hood_d   = 62                    # interior cover hood depth (drawn)
 
     sec_h   = plate_h_draw
-    ext_pad = 135
-    int_pad = 210
-    ax_b.set_xlim(-ext_pad, wall_int + int_pad)
+    ext_pad = 120
+    int_pad = 230
+    ax_b.set_xlim(-ext_pad, face_x1 + int_pad)
     ax_b.set_ylim(-48, sec_h + 92)
-
-    # Interior tint (right of the wall)
-    ax_b.add_patch(mpatches.Rectangle((wall_int, -28), int_pad, sec_h + 100,
+    ax_b.add_patch(mpatches.Rectangle((wall_int, -28), face_x1 + int_pad - wall_int, sec_h + 100,
                    fc=C_INT, ec="none", alpha=0.3, zorder=1))
 
-    # ── Corrugated container wall — trapezoid profile (flat crests + sloped webs + flat valleys),
-    #    proportioned ~72:68:70 like the ISO-typical flute; pitch is compressed + depth exaggerated for
-    #    this short schematic band so the flutes read (the to-scale profile is on Sheet 9). Exterior
-    #    crests at crest_x (the flange seats on them), interior face flat at wall_int. Bands above +
-    #    below the box opening each start on a crest at the opening edge.
+    # ── Corrugated wall bands above + below the pan (trapezoid flutes, crests at crest_x) ──
     CRv, WBv, VLv = 13.0, 12.0, 13.0
     def corr_band(y0, y1, up=True):
         steps = [(CRv, crest_x), (WBv, valley_x), (VLv, valley_x), (WBv, crest_x)]
-        s = 1 if up else -1
-        start, end = (y0, y1) if up else (y1, y0)      # walk away from the opening edge (start)
+        s_ = 1 if up else -1
+        start, end = (y0, y1) if up else (y1, y0)
         pts, y, i = [(crest_x, start)], start, 0
         while (y < end) if up else (y > end):
             dy, xend = steps[i % 4]
             x0 = pts[-1][0]
-            if (y + s * dy <= end) if up else (y + s * dy >= end):
-                pts.append((xend, y + s * dy))
+            if (y + s_ * dy <= end) if up else (y + s_ * dy >= end):
+                pts.append((xend, y + s_ * dy))
             else:
                 frac = abs(end - y) / dy
                 pts.append((x0 + (xend - x0) * frac, end))
                 break
-            y += s * dy; i += 1
+            y += s_ * dy; i += 1
         pts += [(wall_int, end), (wall_int, start)]
         ax_b.add_patch(mpatches.Polygon(pts, closed=True, fc=C_WALL, ec=C_OUT, lw=1.3, zorder=3))
-    corr_band(cut_top, sec_h + 24, up=True)            # above the opening — crest at cut_top, walk up
-    corr_band(-24, cut_bot, up=False)                  # below the opening — crest at cut_bot, walk down
+    cut_top, cut_bot = sec_h + pan_t_draw, -pan_t_draw
+    corr_band(cut_top, sec_h + 24 + fl_draw, up=True)
+    corr_band(-24 - fl_draw, cut_bot, up=False)
 
-    # ── Flashing + silicone bead — bridges the flange over the corrugation ──
-    for (yy0, yy1) in [(cut_top, plate_h_draw), (0, cut_bot)]:
-        ax_b.add_patch(mpatches.Rectangle((face_x1, yy0), crest_x - face_x1, yy1 - yy0,
+    # ── Flange (on the crests) + flashing/silicone in the valleys under it ──
+    for (yy0, yy1) in [(cut_top, cut_top + fl_draw), (cut_bot - fl_draw, cut_bot)]:
+        ax_b.add_patch(mpatches.Rectangle((crest_x, yy0), wall_int - crest_x, yy1 - yy0,
                        fc=C_GASKT, ec="none", alpha=0.55, zorder=3.5))
-
-    # ── Fabricated box: front face (full height = flange) + shroud, OPEN to interior ──
+    draw_rect(ax_b, crest_x - flange_t, cut_bot - fl_draw, flange_t, sec_h + 2 * (pan_t_draw + fl_draw),
+              fc=C_STEEL, color=C_OUT, lw=1.3, zorder=6)
+    # ── Pan walls (top + bottom) from the flange to the face plate, and the face plate ──
+    for yy in (sec_h, -pan_t_draw):
+        draw_rect(ax_b, crest_x, yy, face_x0 - crest_x, pan_t_draw, fc=C_STEEL, color=C_OUT, lw=1.0, zorder=6)
     draw_rect(ax_b, face_x0, 0, face_t, plate_h_draw, fc=C_BOX, color=C_OUT, lw=1.8, zorder=6)
-    draw_rect(ax_b, face_x1, cut_top, crest_x - face_x1, plate_h_draw - cut_top,
-              fc="none", color=C_OUT, lw=1.2, zorder=6)
-    draw_rect(ax_b, face_x1, 0, crest_x - face_x1, cut_bot,
-              fc="none", color=C_OUT, lw=1.2, zorder=6)
-    # box is OPEN across the opening (cut_bot..cut_top) toward the interior
+    # ── Interior cover hood: back + top, OPEN at the bottom (cables enter from below) ──
+    draw_rect(ax_b, face_x1 + hood_d - 3, 0, 3, plate_h_draw, fc=C_STEEL, color=C_OUT, lw=1.0, zorder=6)
+    draw_rect(ax_b, face_x1, plate_h_draw - 3, hood_d, 3, fc=C_STEEL, color=C_OUT, lw=1.0, zorder=6)
 
-    # ── Face-mounted components: mate face OUT (exterior), body/wire INTO the box ──
-    # cover=True adds the translucent weatherproof cover cap in profile (the
-    # covered-device family: NEMA inlet + WR duplex), matching VIEW A.
-    def face_conn(cy, hh, body_fc, body_ec, lead_col, lead_ls="-", cover=False):
-        draw_rect(ax_b, face_x0 - conn_out, cy - hh / 2, conn_out, hh,
+    # ── Face-mounted devices: mate face OUT into the recess, body + wiring INTO the hood ──
+    def face_conn(cy, hh, body_fc, body_ec, lead_col, lead_ls="-", cover=False, out=conn_out):
+        draw_rect(ax_b, face_x0 - out * (0.7 if cover else 1.0), cy - hh / 2, out * (0.7 if cover else 1.0), hh,
                   fc=body_fc, color=body_ec, lw=1.0, zorder=5)
-        draw_rect(ax_b, face_x1, cy - hh * 0.42, conn_in, hh * 0.84,
-                  fc=body_fc, color=body_ec, lw=0.8, zorder=4.5)
-        if cover:      # weatherproof cover cap over the protruding mate face
-            ax_b.add_patch(mpatches.FancyBboxPatch(
-                (face_x0 - conn_out - 9, cy - hh * 0.72), 12, hh * 1.44,
-                boxstyle="round,pad=1,rounding_size=4", fc="#EAF4FF", ec="#5A7A9A",
-                lw=1.2, alpha=0.6, zorder=5.6))
-        ax_b.plot([face_x1 + conn_in, wall_int + int_pad - 42], [cy, cy],
-                  color=lead_col, lw=2.4, ls=lead_ls, zorder=5)   # bold conductor
+        draw_rect(ax_b, face_x1, cy - hh * 0.42, conn_in, hh * 0.84, fc=body_fc, color=body_ec, lw=0.8, zorder=4.5)
+        if cover:
+            ax_b.add_patch(mpatches.FancyBboxPatch((face_x0 - out, cy - hh * 0.72), out * 0.3, hh * 1.44,
+                boxstyle="round,pad=1,rounding_size=4", fc="#EAF4FF", ec="#5A7A9A", lw=1.2, alpha=0.6, zorder=5.6))
+        ax_b.plot([face_x1 + conn_in, face_x1 + conn_in + 10, face_x1 + conn_in + 10],
+                  [cy, cy, -30], color=lead_col, lw=2.4, ls=lead_ls, zorder=5)   # down and out the hood's open bottom
 
-    q = cut_h_draw / 4
-    # MC4 group (bottom): all 3 PV pairs penetrate the face, each an uncovered
-    # bulkhead; their conductors converge on the interior PV busbar, which then
-    # makes the single combined feed to the MPPT (3-in -> busbar -> 1-out).
-    mc4_cy   = cut_bot + q * 1
-    busbar_x = wall_int + 30          # PV busbar node, just inside the interior
-    mc4_dz   = 11 * mm_v              # vertical spacing of the 3 pair stubs
+    q = sec_h / 4
+    mc4_cy = q * 1
+    mc4_dz = 11 * mm_v
     for k in (-1, 0, 1):
         scy = mc4_cy + k * mc4_dz
-        draw_rect(ax_b, face_x0 - conn_out * 0.7, scy - 3 * mm_v, conn_out * 0.7, 6 * mm_v,
-                  fc="#C0E8C0", color=C_MC4, lw=0.9, zorder=5)
-        draw_rect(ax_b, face_x1, scy - 2.5 * mm_v, conn_in, 5 * mm_v,
-                  fc="#C0E8C0", color=C_MC4, lw=0.7, zorder=4.5)
-        ax_b.plot([face_x1 + conn_in, busbar_x], [scy, mc4_cy],
-                  color=C_MC4, lw=1.3, zorder=5)      # converge on the busbar
-    ax_b.add_patch(mpatches.Circle((busbar_x, mc4_cy), 4 * mm_v,
-                   fc=C_MC4, ec=C_OUT, lw=0.8, zorder=6))
-    ax_b.text(busbar_x, mc4_cy - mc4_dz - 4 * mm_v, "PV busbar", color=C_MC4,
-              fontsize=5.5, ha="center", va="top", **FONT, zorder=7)
-    ax_b.plot([busbar_x, wall_int + int_pad - 42], [mc4_cy, mc4_cy],
-              color=C_MC4, lw=1.8, zorder=5)           # single combined feed -> MPPT
-    # AC devices — saturated bodies + bold, distinctly-colored conductors so their
-    # wiring reads as clearly as the green PV and red E-stop (gold = shore/charger,
-    # orange = Circuit E cooler, matching VIEW A + the 3D cooler cord).
+        draw_rect(ax_b, face_x0 - conn_out * 0.5, scy - 3 * mm_v, conn_out * 0.5, 6 * mm_v, fc="#C0E8C0", color=C_MC4, lw=0.9, zorder=5)
+        draw_rect(ax_b, face_x1, scy - 2.5 * mm_v, conn_in, 5 * mm_v, fc="#C0E8C0", color=C_MC4, lw=0.7, zorder=4.5)
+    ax_b.plot([face_x1 + conn_in + 20, face_x1 + conn_in + 20], [mc4_cy + mc4_dz, -30], color=C_MC4, lw=1.8, zorder=5)
     C_SHORE, C_SHORE_BODY   = C_AC, "#EBD494"
     C_OUTLET, C_OUTLET_BODY = "#E8884A", "#F6C79E"
-    inlet_cy = cut_bot + q * 2        # shore inlet -> charger (weatherproof cover)
+    inlet_cy, outlet_cy = q * 3.1, q * 2.1
     face_conn(inlet_cy, 11 * mm_v, C_SHORE_BODY, C_SHORE, C_SHORE, cover=True)
-    outlet_cy = cut_bot + q * 3       # cooler AC outlet <- inverter (CCT E, in-use cover)
-    face_conn(outlet_cy, 11 * mm_v, C_OUTLET_BODY, C_OUTLET, C_OUTLET, lead_ls="--", cover=True)
-
-    # E-stop on the face — red stub + dome protruding out, contact block into the box
-    es_cy = cut_bot + q * 0.45
-    draw_rect(ax_b, face_x0 - conn_out * 0.45, es_cy - 4 * mm_v, conn_out * 0.45, 8 * mm_v,
-              fc=C_ESTOP, color=C_OUT, lw=0.8, zorder=5.4)
-    ax_b.add_patch(mpatches.Circle((face_x0 - conn_out * 0.45, es_cy), 5.5 * mm_v,
-                   fc=C_ESTOP, ec=C_OUT, lw=1.0, zorder=5.6))
-    draw_rect(ax_b, face_x1, es_cy - 3 * mm_v, conn_in * 0.7, 6 * mm_v,
-              fc=C_ESTOP, color=C_OUT, lw=0.7, zorder=4.4)
+    face_conn(outlet_cy, 11 * mm_v, C_OUTLET_BODY, C_OUTLET, C_OUTLET, lead_ls="--", cover=True, out=conn_out * 0.9)
+    es_cy = q * 0.4
+    draw_rect(ax_b, face_x0 - conn_out * 0.85, es_cy - 4 * mm_v, conn_out * 0.85, 8 * mm_v, fc=C_ESTOP, color=C_OUT, lw=0.8, zorder=5.4)
+    ax_b.add_patch(mpatches.Circle((face_x0 - conn_out * 0.85, es_cy), 5.5 * mm_v, fc=C_ESTOP, ec=C_OUT, lw=1.0, zorder=5.6))
+    draw_rect(ax_b, face_x1, es_cy - 3 * mm_v, conn_in * 0.7, 6 * mm_v, fc=C_ESTOP, color=C_OUT, lw=0.7, zorder=4.4)
 
     # ── Labels ──
-    int_x = wall_int + int_pad - 38
-    ax_b.text(int_x, mc4_cy,   "→ MPPT", color=C_MC4, fontsize=7, fontweight="bold",
-              va="center", ha="left", **FONT, zorder=7)
-    ax_b.text(int_x, inlet_cy, "→ CHARGER", color=C_SHORE, fontsize=7, fontweight="bold",
-              va="center", ha="left", **FONT, zorder=7)
-    ax_b.text(int_x, outlet_cy,"← CCT E (inverter)", color=C_OUTLET, fontsize=7,
-              fontweight="bold", va="center", ha="left", **FONT, zorder=7)
-    ax_b.text(face_x0 - conn_out - 6, es_cy, "E-STOP", color=C_ESTOP, fontsize=6.5,
-              fontweight="bold", va="center", ha="right", **FONT, zorder=7)
-
-    ax_b.text(-ext_pad + 12, sec_h + 62, "EXTERIOR", fontsize=9, fontweight="bold",
-              color=C_DIM, ha="left", va="bottom", **FONT)
-    ax_b.text(wall_int + int_pad / 2, sec_h + 62, "INTERIOR", fontsize=9,
-              fontweight="bold", color=C_DIM, ha="center", va="bottom", **FONT)
-    ax_b.text((face_x0 + wall_int) / 2, sec_h + 80,
-              "VIEW B — CROSS-SECTION (PENETRATION-BOX DETAIL)",
+    ax_b.text(-ext_pad + 12, sec_h + 62, "EXTERIOR", fontsize=9, fontweight="bold", color=C_DIM, ha="left", va="bottom", **FONT)
+    ax_b.text(face_x1 + int_pad / 2, sec_h + 62, "INTERIOR", fontsize=9, fontweight="bold", color=C_DIM, ha="center", va="bottom", **FONT)
+    ax_b.text((crest_x + face_x1 + hood_d) / 2, sec_h + 80, "VIEW B — CROSS-SECTION (RECESSED PAN)",
               ha="center", va="bottom", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-
-    # Leaders
-    leader(ax_b, face_x0 + face_t / 2, plate_h_draw - 6,
-           face_x0 - 34, sec_h + 46,
-           "FABRICATED BOX FRONT FACE\n(components surface-mounted + sealed)",
-           fs=6, color=C_OUT, ha="center", arrow_style="-|>", font=FONT)
-    leader(ax_b, (face_x1 + crest_x) / 2, plate_h_draw - 3,
-           crest_x + 34, sec_h + 40,
-           "FLASHING + SILICONE\nover the corrugation crests\n(water- + light-tight)",
-           fs=6, color=C_GASKT, ha="left", arrow_style="-|>", font=FONT)
-    leader(ax_b, valley_x + 8, cut_top,
-           wall_int + 26, cut_top + 24,
-           "CORRUGATED WALL\n(box OPENS to interior;\nwired from inside)",
-           fs=6, color=C_WALL, ha="left", arrow_style="-|>", font=FONT)
-
-    # Dimensions
-    draw_dim_v(ax_b, wall_int + 8, cut_bot, cut_top,
-               f"{CUT_H}mm\nOPENING", offset=5, fs=6, right=True, font=FONT)
+    ax_b.text(face_x0 - conn_out - 4, es_cy, "E-STOP", color=C_ESTOP, fontsize=6.5, fontweight="bold", va="center", ha="right", **FONT, zorder=7)
+    ax_b.text(face_x1 + conn_in + 24, -26, "cables in from below\n(→ MPPT / charger / ← CCT E)", color=C_DIM, fontsize=6,
+              va="top", ha="left", **FONT, zorder=7)
+    leader(ax_b, face_x0 + face_t / 2, plate_h_draw * 0.82, face_x1 + hood_d + 40, sec_h + 40,
+           f"FACE PLATE {PLATE_T}mm — {PWR_PANEL_FACE_Y}mm inside the wall\n(devices surface-mounted + gasketed)",
+           fs=6, color=C_OUT, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax_b, (crest_x + face_x0) / 2, sec_h + pan_t_draw / 2, -ext_pad + 20, sec_h + 40,
+           f"PAN WALLS {PAN_T}mm × {PWR_PANEL_BOX_D}mm deep\nwelded round the plate edge;\nFLANGE {PAN_FL}mm on the crests",
+           fs=6, color=C_OUT, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax_b, face_x1 + hood_d - 1.5, plate_h_draw * 0.55, face_x1 + hood_d + 40, plate_h_draw * 0.62,
+           f"COVER HOOD {PWR_PANEL_COVER_T}mm, {PWR_PANEL_COVER_D}mm deep\n(back + top + sides; open bottom)",
+           fs=6, color=C_OUT, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax_b, (crest_x + wall_int) / 2, cut_bot - fl_draw * 0.5, -ext_pad + 20, cut_bot - fl_draw - 2,
+           "FLASHING + SILICONE in the valleys\n(water- + light-tight)", fs=6, color=C_GASKT, ha="left", va="top", arrow_style="-|>", font=FONT)
+    draw_dim_v(ax_b, face_x1 + hood_d + 12, 0, plate_h_draw, f"{PLATE_H}mm PLATE", offset=5, fs=6, right=True, font=FONT)
+    ax_b.text(-ext_pad + 12, -40, f"Deepest device (shore-inlet cover, {PWR_PANEL_PROUD}mm) ends {PWR_PANEL_SKIN_CLR}mm inside the skin — within the ISO envelope. Depth axis not to scale.",
+              fontsize=5.6, color=C_DIM, ha="left", va="bottom", **FONT)
 
     # ═════════════════════════════════════════════════════════════════════════
     # VIEW C — Simplified Wiring Schematic
@@ -2497,126 +2450,105 @@ def draw_sheet8():
     leader(ax, _EST_X + _EST_D / 2, _EST_Y, W + 22, H * 0.4, f"⌀{_EST_D} E-STOP (22mm mount)", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, _NEMA_X + _NEMA_W, _NEMA_Y + _NEMA_H / 2, W + 22, _NEMA_Y - 4, "SHORE-INLET CUTOUT\n(per inlet template)", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, _DUP_X + _DUP_W / 2, _DUP_Y, W + 22, _DUP_Y - 44, "1-GANG DUPLEX CUTOUT", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
-    leader(ax, W - MI, MI, W + 22, 6, f"4× ⌀{MD} (M{MD}) MOUNT · {MI}mm inset TYP", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, W - MI, MI, W + 22, 6, f"4× ⌀{MD} (M{MD}) HOOD STUD · {MI}mm inset TYP", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     ax.text(W / 2, H + 50, "FACE PLATE — FRONT (EXTERIOR) · every hole/cutout/bolt located X + Y from the datum", ha="center", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
 
     ax_tb = fig.add_axes([0.055, 0.025, 0.91, 0.085]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET 8 OF 9",
                 drawing_title="EXTERNAL POWER PANEL — FACE PLATE FABRICATION",
                 subtitle="Front-face cut layout · dim_h (X) + dim_v (Y) on every feature from the datum · monochrome",
-                scale_note="1:1 · mm · box pieces + wall mount on Sheet 9", height=0.85)
+                scale_note="1:1 · mm · pan, flange + hood pieces on Sheet 9", height=0.85)
     fig.savefig(f"{DIAGRAMS_DIR}/electrical-sheet8.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print("  → electrical-sheet8.png  Done.")
 
 
 def draw_sheet9():
-    """External Power Panel — BOX ASSEMBLY & WALL MOUNT (monochrome fab sheet).
-    Panel A: the box as separate pieces, each dimensioned (face/flange plate + shroud walls).
-    Panel B: a section through a mounting bolt showing how the box is secured through the wall."""
-    from tbs_constants import PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, CONTAINER_CORRUGATION_DEPTH
-    C_HID = "#8A8A8A"
-    W, H, CW, CH, FL = _BOX_W, _BOX_H, _BOX_CW, _BOX_CH, _BOX_FL
-    FT = PWR_PANEL_D            # 3mm face/flange plate
-    BD = PWR_PANEL_BOX_D        # 90mm box depth
-    ST = PWR_PANEL_SHROUD_T     # 8mm shroud wall
+    """External Power Panel — RECESSED PAN & WALL MOUNT (monochrome fab sheet).
+    Panel A: the pan, flange and hood as separate pieces, each dimensioned.
+    Panel B: a section at a pan side wall showing the pan through the corrugated wall."""
+    from tbs_constants import CONTAINER_CORRUGATION_DEPTH
+    W, H = _BOX_W, _BOX_H
+    FT, T, FL = PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE
+    BD, CD, CT = PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T
     MI, MD = _BOX_MI, _BOX_MD
 
     fig = plt.figure(figsize=(16, 8)); fig.patch.set_facecolor("white")
-    gs = fig.add_gridspec(1, 2, width_ratios=[1.25, 1], wspace=0.12, left=0.05, right=0.965, top=0.9, bottom=0.30)
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.35, 1], wspace=0.12, left=0.05, right=0.965, top=0.9, bottom=0.30)
 
-    # ══ PANEL A — box pieces (cut list), each dimensioned ══
+    # ══ PANEL A — pan, flange + hood pieces (cut list), each dimensioned ══
     ax = fig.add_subplot(gs[0, 0]); ax.set_aspect("equal"); ax.axis("off")
-    s = 0.5
-    ax.set_xlim(-40, 470); ax.set_ylim(-70, 470)
-    # 1) face / flange plate
-    fx, fy = 0, 300
-    draw_rect(ax, fx, fy, W * s, H * s, fc="white", color=C_OUT, lw=1.8, zorder=3)
-    ax.add_patch(mpatches.Rectangle((fx + FL * s, fy + FL * s), CW * s, CH * s, fc="none", ec=C_HID, lw=0.8, ls=(0, (5, 4)), zorder=3))
-    draw_dim_h(ax, fx, fx + W * s, fy - 16, f"{W}mm", offset=5, fs=6, above=False, font=FONT)
-    draw_dim_v(ax, fx - 16, fy, fy + H * s, f"{H}mm", offset=5, fs=6, font=FONT)
-    ax.text(fx + W * s / 2, fy + H * s + 14, "1) FACE / FLANGE PLATE — 340×240×3mm  (cutouts + mounts: Sheet 8)", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
-    # 2) shroud top / bottom (×2)
-    tx, ty = 0, 150
-    draw_rect(ax, tx, ty, CW * s, BD * s, fc="white", color=C_OUT, lw=1.6, zorder=3)
-    draw_dim_h(ax, tx, tx + CW * s, ty - 15, f"{CW}mm", offset=5, fs=6, above=False, font=FONT)
-    draw_dim_v(ax, tx - 15, ty, ty + BD * s, f"{BD}mm", offset=5, fs=6, font=FONT)
-    ax.text(tx + CW * s / 2, ty + BD * s + 12, "2) SHROUD TOP + BOTTOM — 280×90 (×2)", ha="center", fontsize=6.4, fontweight="bold", color=C_OUT, **FONT)
-    # 3) shroud side (×2)
-    ux, uy = 250, 150
-    draw_rect(ax, ux, uy, CH * s, BD * s, fc="white", color=C_OUT, lw=1.6, zorder=3)
-    draw_dim_h(ax, ux, ux + CH * s, uy - 15, f"{CH}mm", offset=5, fs=6, above=False, font=FONT)
-    draw_dim_v(ax, ux - 15, uy, uy + BD * s, f"{BD}mm", offset=5, fs=6, font=FONT)
-    ax.text(ux + CH * s / 2, uy + BD * s + 12, "3) SHROUD SIDE — 180×90 (×2)", ha="center", fontsize=6.4, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(15, 40, f"Shroud = a {CW}×{CH} collar, {BD}mm deep, from {ST}mm steel — welded to the\nface-plate back around the wall opening; OPEN at the interior end.\nFace/flange plate {FT}mm. All welds continuous + light-tight.", ha="left", va="top", fontsize=6.2, color=C_DIM, **FONT)
-    ax.text(235, 455, "PANEL A — BOX PIECES (CUT LIST)", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)
+    s_ = 0.42
+    ax.set_xlim(-30, 560); ax.set_ylim(-40, 470)
 
-    # ══ PANEL B — securing through the wall (horizontal section at a mounting bolt) ══
-    # The container side wall is corrugated, so a flat flange can't seat flat: per the
-    # established project detail (disc-holder wall adapter, IBC wall-hangers), the flange
-    # seats on the corrugation CRESTS, the seal beds the flange↔wall interface, and the
-    # through-bolt grip spans the ~30mm corrugation depth to an interior backing plate + nut.
+    def piece(x, y, w, h, title, hole=None):
+        draw_rect(ax, x, y, w * s_, h * s_, fc="white", color=C_OUT, lw=1.6, zorder=3)
+        if hole:
+            hx, hy, hw, hh = hole
+            draw_rect(ax, x + hx * s_, y + hy * s_, hw * s_, hh * s_, fc="#F4F4F4", color=C_OUT, lw=1.0, zorder=4)
+        draw_dim_h(ax, x, x + w * s_, y - 13, f"{w:g}mm", offset=4, fs=5.6, above=False, font=FONT)
+        draw_dim_v(ax, x - 13, y, y + h * s_, f"{h:g}mm", offset=4, fs=5.6, font=FONT)
+        ax.text(x + w * s_ / 2, y + h * s_ + 10, title, ha="center", fontsize=6.1, fontweight="bold", color=C_OUT, **FONT)
+
+    piece(0, 300, W, H, f"1) FACE PLATE — {W}×{H}×{FT}mm (cutouts: Sheet 8)")
+    piece(200, 300, W + 2 * (T + FL), H + 2 * (T + FL), f"2) FLANGE — {T}mm, {FL}mm wide",
+          hole=(FL, FL, W + 2 * T, H + 2 * T))
+    piece(0, 175, W, BD, f"3) PAN TOP + BOTTOM — {W}×{BD} (×2)")
+    piece(200, 175, H + 2 * T, BD, f"4) PAN SIDE — {H + 2 * T}×{BD} (×2)")
+    piece(0, 30, W, H, f"5) HOOD BACK — {W}×{H}×{CT}mm")
+    piece(170, 30, W, CD - CT, f"6) HOOD TOP — {W}×{CD - CT:g}")
+    piece(345, 30, H - CT, CD - CT, f"7) HOOD SIDE — {H - CT:g}×{CD - CT:g} (×2)")
+    ax.text(330, 175, f"Pan = face plate + 4 walls ({T}mm, {BD}mm deep) welded\nround its EDGE, out to the wall skin; flange welded\nto the pan mouth. Hood ({CT}mm) bolts to the plate's\n4× M{MD} studs ({MI}mm inset); bottom left OPEN.",
+            ha="left", va="bottom", fontsize=6.0, color=C_DIM, **FONT)
+    ax.text(265, 458, "PANEL A — PAN, FLANGE + HOOD PIECES (CUT LIST)", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)
+
+    # ══ PANEL B — the pan through the corrugated wall (horizontal section at a pan side wall) ══
+    # The flange seats on the corrugation CRESTS and is welded there; flashing + silicone fill the valleys
+    # under it. The pan wall passes through the wall cutout to the face plate, just inside the room.
     axb = fig.add_subplot(gs[0, 1]); axb.set_aspect("equal"); axb.axis("off")
-    fex = 4.0                                      # fastener/flange scale (thin metal exaggerated)
-    ts  = 4.0                                        # wall sheet thickness (drawn)
-    CD  = CONTAINER_CORRUGATION_DEPTH               # 30mm corrugation depth — TRUE 1:1 scale
-    CDi = CD + ts                                   # interior face of the troughs
-    FTs = FT * fex                                  # flange thickness drawn
-    # ISO-typical side-wall corrugation (trapezium): crest 72 · web 68 · valley 70 · pitch 278mm
-    # (shipped.com 20'GP wall section). Drawn to the real along-wall scale so the flange seats on the
-    # FLAT crests (not points); depth = the project's conservative CONTAINER_CORRUGATION_DEPTH. A crest
-    # is centered on the bolt; one full valley shows each side (next crests fall outside this window).
+    ts, fex = 4.0, 2.0
+    CDp = CONTAINER_CORRUGATION_DEPTH
     CR, WB, VL = 72.0, 68.0, 70.0
-    YV = VL / 2 + WB + CR                            # 175 — central valley (bolt) + a crest each side
-    axb.set_xlim(-95, 150); axb.set_ylim(-YV - 60, YV + 66)
-    # A VALLEY is centered on the bolt: the interior backing plate bears on the valley's interior face
-    # and the bolt grip spans the full corrugation depth; the flange seats on the flat crests each side.
-    half, yq, i = [(CD, VL / 2)], VL / 2, 0          # exterior surface (x, y) up from valley center
+    YV = 150.0
+    axb.set_xlim(-40, 150); axb.set_ylim(-95, YV + 50)
+    half, yq, i = [(0.0, 0.0)], 0.0, 0
     while yq < YV:
-        length, xend = [(WB, 0.0), (CR, 0.0), (WB, CD), (VL, CD)][i % 4]
+        length, xend = [(CR, 0.0), (WB, CDp), (VL, CDp), (WB, 0.0)][i % 4]
         yq += length; half.append((xend, min(yq, YV))); i += 1
-    ext = [(x, -y) for (x, y) in reversed(half)] + half   # valley-centered, flat crests + flat valleys
-    # corrugated wall sheet (constant thickness)
-    axb.add_patch(mpatches.Polygon(ext + [(x + ts, y) for (x, y) in ext][::-1],
-                                   closed=True, fc=C_STEEL, ec=C_OUT, lw=0.9, hatch="xx", zorder=3))
-    # flashing + silicone — fills the exterior valleys between the flat flange (x=0) and the receding wall
-    axb.add_patch(mpatches.Polygon(ext + [(0.0, YV), (0.0, -YV)],
-                                   closed=True, fc=C_GASKT, ec="none", alpha=0.8, zorder=2))
-    # flange / face plate — flat, seats on the exterior crests
-    axb.add_patch(mpatches.Rectangle((-FTs, -YV), FTs, 2 * YV, fc=C_STEEL, ec=C_OUT, lw=1.3, hatch="///", zorder=5))
-    # interior backing plate — bridges the troughs, spreads the nut load
-    axb.add_patch(mpatches.Rectangle((CDi, -20), 10, 40, fc=C_STEEL, ec=C_OUT, lw=0.9, zorder=5))
-    # M6 through-bolt (head exterior, nut interior) — matched hex pair, thin axial × tall across-flats
-    HEX_AF, HEAD_THK, NUT_THK, SHANK_D = 12, 6, 7, 6
-    axb.add_patch(mpatches.Rectangle((-FTs - HEAD_THK, -HEX_AF / 2), HEAD_THK, HEX_AF, fc="#404040", ec=C_OUT, lw=0.5, zorder=7))   # hex head
-    axb.add_patch(mpatches.Rectangle((-FTs, -SHANK_D / 2), (CDi + 10 + NUT_THK + 2) + FTs, SHANK_D, fc="#606068", ec=C_OUT, lw=0.4, zorder=6))  # shank
-    axb.add_patch(mpatches.Rectangle((CDi + 10, -HEX_AF / 2), NUT_THK, HEX_AF, fc="#404040", ec=C_OUT, lw=0.5, zorder=7))            # hex nut
-    axb.text(-92, YV + 20, "EXTERIOR", ha="left", fontsize=6.5, color=C_DIM, **FONT)
-    axb.text(146, YV + 20, "INTERIOR", ha="right", fontsize=6.5, color=C_DIM, **FONT)
-    leader(axb, -FTs - HEAD_THK / 2, 0, -88, 40, f"M{MD} THROUGH-BOLT\n(head + sealing washer)", fs=5.8, color=C_DIM, ha="right", arrow_style="-|>", font=FONT)
-    leader(axb, CDi + 10 + NUT_THK, 0, 88, -42, f"M{MD} NUT + backing plate\n(interior · grip spans the corrugation)", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
-    leader(axb, CD * 0.5, 28, 96, 96, "FLASHING + SILICONE\n(beds flange over the valley)", fs=5.8, color=C_GASKT, ha="left", arrow_style="-|>", font=FONT)
-    leader(axb, 0, VL / 2 + WB + CR / 2, -88, YV - 10, f"{FT}mm FLANGE PLATE\nseats on the flat 72mm CRESTS", fs=5.8, color=C_DIM, ha="right", arrow_style="-|>", font=FONT)
-    leader(axb, 0, -(VL / 2 + WB + CR / 2), 72, -YV - 26, f"CORRUGATED WALL — trapezoid\ncrest 72 · web 68 · valley 70 · pitch 278\n(depth {CONTAINER_CORRUGATION_DEPTH}mm, to scale)", fs=5.5, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
-    axb.text(27, YV + 54, "PANEL B — WALL-SECURING DETAIL (section at a mounting bolt · 4 places, flange corners)", ha="center", fontsize=7.4, fontweight="bold", color=C_OUT, **FONT)
+    axb.add_patch(mpatches.Polygon(half + [(x + ts, y) for (x, y) in half][::-1], closed=True,
+                                   fc=C_STEEL, ec=C_OUT, lw=0.9, hatch="xx", zorder=3))
+    axb.add_patch(mpatches.Polygon([(0, 0), (0, FL)] + [(x, y) for (x, y) in half if y <= FL] + [(0, 0)], closed=True,
+                                   fc=C_GASKT, ec="none", alpha=0.8, zorder=2))
+    axb.add_patch(mpatches.Rectangle((-T * fex, -T * fex), T * fex, FL + T * fex, fc=C_STEEL, ec=C_OUT, lw=1.2, hatch="///", zorder=5))   # flange
+    axb.add_patch(mpatches.Polygon([(0, FL), (0, FL + 6), (6, FL)], closed=True, fc=C_OUT, ec=C_OUT, zorder=6))                 # fillet weld
+    axb.add_patch(mpatches.Rectangle((-T * fex, -T * fex), BD + T * fex, T * fex, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=5))   # pan wall
+    axb.add_patch(mpatches.Rectangle((BD, -90), FT * fex, 90 - T * fex, fc=C_STEEL, ec=C_OUT, lw=1.2, hatch="///", zorder=5))  # face plate
+    axb.text(-36, YV + 32, "EXTERIOR", ha="left", fontsize=6.5, color=C_DIM, **FONT)
+    axb.text(146, YV + 32, "INTERIOR", ha="right", fontsize=6.5, color=C_DIM, **FONT)
+    leader(axb, -T * fex, FL * 0.6, -38, -40, f"{FL}mm FLANGE\non the crests,\nfillet-welded", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(axb, CDp * 0.6, FL * 0.5, 60, FL + 40, "FLASHING + SILICONE\n(fills the valley under the flange)", fs=5.8, color=C_GASKT, ha="left", arrow_style="-|>", font=FONT)
+    leader(axb, BD * 0.5, -T * fex / 2, 60, -40, f"PAN WALL {T}mm through the wall cutout\n({BD}mm: skin → face plate)", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(axb, BD + FT * fex / 2, -70, 75, -82, f"FACE PLATE — {PWR_PANEL_FACE_Y}mm inside the\nwall's interior face", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(axb, 0, YV * 0.75, 70, YV + 12, f"CORRUGATED WALL — crest 72 · web 68 · valley 70\n(depth {CDp}mm, to scale)", fs=5.5, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    axb.text(55, YV + 44, "PANEL B — PAN THROUGH THE WALL (section at a pan side wall)", ha="center", fontsize=7.4, fontweight="bold", color=C_OUT, **FONT)
 
     # ══ notes ══
     notes = [
         "GENERAL TOLERANCES (unless noted)",
         "Linear ±0.5mm · hole positions ±0.4mm · deburr all cut edges",
-        f"Material: fabricated steel — {FT}mm face/flange plate, {ST}mm shroud, {BD}mm deep · welds continuous",
-        "Finish: matte-black, LIGHT-TIGHT inside and out (pinhole camera — any leak fogs the print)",
-        "Mount: 4× M6 through-bolts at the flange corners (15mm inset), through the corrugation into interior nuts + backing plates",
-        "Wall seal: flange bedded on silicone + flashing over the corrugation crests — water- AND light-tight",
-        "Box OPENS to the interior; every device gasketed to the face with an opaque light-baffle behind its cavity.",
+        f"Material: mild steel — {FT}mm face plate, {T}mm pan walls + flange, {CT}mm hood · pan welds continuous",
+        f"Recess: the face plate sits {PWR_PANEL_FACE_Y}mm inside the room; the deepest device ({PWR_PANEL_PROUD}mm) stops {PWR_PANEL_SKIN_CLR}mm inside the wall skin (ISO envelope)",
+        f"Wall: cut a {W + 2 * T}×{H + 2 * T}mm opening; flange welded to the crests, flashing + silicone in the valleys — water- AND light-tight",
+        "Finish: matte-black, LIGHT-TIGHT inside and out (pinhole camera — any leak fogs the print); paint the exterior to match",
+        "Every device gasketed to the face plate with an opaque light-baffle behind its cavity; the hood closes the back.",
     ]
     draw_notes_panel(fig, [0.05, 0.10, 0.915, 0.17], notes, fs=6.7, font=FONT)
 
     ax_tb = fig.add_axes([0.05, 0.0, 0.915, 0.085]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET 9 OF 9",
-                drawing_title="EXTERNAL POWER PANEL — BOX ASSEMBLY & WALL MOUNT",
-                subtitle="Box pieces (cut list) · securing detail through the corrugated wall · monochrome",
-                scale_note="PANEL A 1:2 · PANEL B 1:1 corrugation (fastener thickness exaggerated) · mm", height=0.85)
+                drawing_title="EXTERNAL POWER PANEL — RECESSED PAN & WALL MOUNT",
+                subtitle="Pan, flange + hood pieces (cut list) · the pan through the corrugated wall · monochrome",
+                scale_note="PANEL A 1:2.4 · PANEL B 1:1 corrugation (plate thickness ×2) · mm", height=0.85)
     fig.savefig(f"{DIAGRAMS_DIR}/electrical-sheet9.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor="white")
     plt.close(fig)
     print("  → electrical-sheet9.png  Done.")

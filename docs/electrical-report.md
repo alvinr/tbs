@@ -127,29 +127,29 @@ The MPPT delivers up to 50A to the battery, so its battery lead carries far more
 The charger is a top-up input: wherever shore power is available at a deployment site (campground hookup, venue power, generator) it recharges the battery bank overnight ([Operating Manual §1.5](operating-manual.md)).
 
 ### 5.4 External Power Panel
-The solar PV inputs, shore power inlet, and the evaporative cooler's **120V AC output** are carried on a **fabricated flanged penetration box** let into the pinhole wall, close to the electrical panel and battery bank inside.
+The solar PV inputs, shore power inlet, and the evaporative cooler's **120V AC output** are carried on a **recessed steel pan** welded into the pinhole wall, close to the electrical panel and battery bank inside. The face plate sits just inside the room, so every exterior device stays behind the wall's outer skin and the container keeps its ISO shipping envelope.
 
 | Parameter | Specification |
 |-----------|--------------|
-| Box | Fabricated sheet-metal flanged box — front face (exterior) + exterior flange, **open to the container interior** |
+| Box | Mild-steel recessed pan: 3mm face plate 7mm inside the wall, 47mm pan walls out to the skin, 30mm flange welded to the corrugation crests; a closed interior cover hood (open at the bottom for the cables) behind the face plate |
 | Solar inputs | 3 × MC4 bulkhead pairs (IP67) — surface-mounted, sealed to the face |
 | Shore power | 1 × NEMA 5-15R weatherproof inlet |
 | Cooler output | 1 × NEMA 5-15R weatherproof duplex + in-use (bubble) cover (Circuit E — fed from the interior inverter, GFCI at the inverter §7.6) |
 | Emergency stop | 1 × exterior red mushroom E-stop (kills the battery contactor from outside, §7.5) |
-| Wall seal | Flashing + silicone bridging the corrugation crests around the flange — **water-tight AND light-tight** |
+| Wall seal | Flange welded to the crests; flashing + silicone in the valleys under it — **water-tight AND light-tight** |
 | PV disconnect | **On the EP backboard** (Blue Sea 6006, with the main disconnect + master pump switch) — *not* on this box |
 | Location | Pinhole wall, X ≈ 1,250–1,590mm (just left of EP) |
-| Approximate cost | ~$85 (fab box $60–100 + flashing/silicone $15–30) |
+| Approximate cost | ~$95 (fab pan + hood $70–120 + flashing/silicone $15–30) |
 
-All four interfaces are already weatherproof (MC4 IP67, WR shore inlet, WR duplex under an in-use cover, IP65 E-stop), so they mount **exposed** — surface-mounted and gasket-sealed to the box face, wired **from the interior side** (the box opens inward); no secondary IP enclosure is needed. The seal must be **light-tight as well as water-tight** (any perimeter gap or connector cavity fogs the print): the corrugated wall can't seat the flange flat, so it's **flashed over the corrugation crests + a silicone bead**, with an opaque face, gasketed opaque devices, and a light-baffle behind each socket cavity. Each device wires back to the EP — PV → the **Blue Sea 6006 disconnect**, shore inlet → charger, cooler outlet → inverter (Circuit E), E-stop loop → contactor. The cooler is unplugged and stowed inside for transport.
+All four interfaces are already weatherproof (MC4 IP67, WR shore inlet, WR duplex under an in-use cover, IP65 E-stop), so they mount **exposed** in the recess — surface-mounted and gasket-sealed to the face plate, wired **from the interior side** inside the cover hood; no secondary IP enclosure is needed. The deepest device (the shore-inlet cover, 42mm) stops 5mm inside the wall skin. The seal must be **light-tight as well as water-tight** (any perimeter gap or connector cavity fogs the print): the corrugated wall can't seat the flange flat, so it's **welded to the crests with flashing + silicone in the valleys**, with an opaque face, gasketed opaque devices, and a light-baffle behind each socket cavity. Each device wires back to the EP — PV → the **Blue Sea 6006 disconnect**, shore inlet → charger, cooler outlet → inverter (Circuit E), E-stop loop → contactor. The cooler is unplugged and stowed inside for transport.
 
 ![External Power Panel — Sheet 6: arrangement, wall section, wiring](assets/electrical-sheet6.png)
 
-Sheet 6 gives the box arrangement, the cross-section through the corrugated wall, and the wiring. The **fabrication detail** is on two sheets: **Sheet 8** — the fully-dimensioned front-face cut layout (every hole/cutout/bolt located by a dim_h and dim_v from the lower-left datum, with cut sizes), and **Sheet 9** — the box pieces as a cut list (face/flange plate + shroud walls, each dimensioned) plus the securing detail through the corrugated wall (the 4× M6 through-bolts + backing + flashing seal).
+Sheet 6 gives the panel arrangement, the cross-section through the recessed pan, and the wiring. The **fabrication detail** is on two sheets: **Sheet 8** — the fully-dimensioned front-face cut layout (every hole/cutout/bolt located by a dim_h and dim_v from the lower-left datum, with cut sizes), and **Sheet 9** — the pan, flange and hood pieces as a cut list (each dimensioned) plus the section through the corrugated wall (flange welded to the crests, flashing seal, pan wall to the face plate).
 
 ![External Power Panel — Sheet 8: face plate fabrication (dimensioned cut layout)](assets/electrical-sheet8.png)
 
-![External Power Panel — Sheet 9: box pieces (cut list) + wall-securing detail](assets/electrical-sheet9.png)
+![External Power Panel — Sheet 9: pan, flange + hood pieces (cut list) + wall section](assets/electrical-sheet9.png)
 
 ## 6. Interior Lighting
 
@@ -370,10 +370,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$3,597<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$3,612<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$262<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,095<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,110<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

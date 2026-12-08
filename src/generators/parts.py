@@ -663,9 +663,9 @@ PARTS: list[Part] = [
     # (all IP65-67), the box opens to the container interior for wiring, and its flange seals to the ribbed
     # wall with flashing + silicone. No IP enclosure needed (components are already weatherproof); the
     # non-weatherproof gear (Blue Sea disconnect + terminals) lives on the EP backboard's IP65 area instead.
-    Part("power-panel-box", "Fabricated flanged wall-penetration box (front face + flange)", "steel-structural",
-         "electrical", 1, "lot", 60, 100, "Local fab",
-         spec="Sheet-metal flanged box spanning the corrugations: front face (exterior) cut for the 4 weatherproof interfaces — 3× MC4 bulkhead pairs, shore NEMA inlet, cooler outlet (1-gang), 22mm E-stop — each surface-mounted + gasket-sealed; shallow surround; exterior flange; OPEN to the container interior for wiring. Front face + gasketed opaque components + flashed flange = light-tight (pinhole camera). Local fab (cut/brake/weld + cutouts)."),
+    Part("power-panel-box", "Fabricated recessed wall pan (face plate + pan walls + flange) + interior cover hood", "steel-structural",
+         "electrical", 1, "lot", 70, 120, "Local fab",
+         spec="Mild-steel RECESSED PAN welded into a 346×246mm pinhole-wall cutout so nothing projects past the ISO shipping envelope: 340×240×3mm face plate 7mm inside the room, cut for the 4 weatherproof interfaces — 3× MC4 bulkhead pairs, shore NEMA inlet, cooler outlet (1-gang), 22mm E-stop — each surface-mounted + gasket-sealed; 4× 3mm pan walls 47mm deep welded round its edge out to the skin; 30mm flange welded to the corrugation crests. Interior cover hood (1.5mm, 90mm deep, back + top + sides, open bottom for the cable entries) on 4× M6 studs. Gasketed opaque devices + flashed flange + hood = light-tight (pinhole camera). Electrical Sheets 6, 8, 9. Local fab (cut/brake/weld + cutouts)."),
     Part("power-panel-flashing", "Ribbed-wall flashing + silicone (power-panel box seal)", "seals-gaskets",
          "electrical", 1, "lot", 15, 30, "Home Depot",
          spec="Formed flashing to bridge the corrugation crests around the box flange + UV/weather silicone bead — seals the exterior box-to-wall interface WATER-tight AND LIGHT-tight (any perimeter gap = light into the container). Applied over the ribbed wall the box flange can't seat flat against."),

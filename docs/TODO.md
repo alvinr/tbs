@@ -24,7 +24,8 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 - [ ] Small adds: camlock dust-cap retaining chain (uncosted) · offcut shim blocks on the cut sheets
 
 **P4 — Design explorations (start only on request)**
-- [~] Externally mounted components inside the shipping envelope (X-ports done 2026-12-08; EP box next) · solar-panel stowage + tie-downs · parts.py zone tags + BOM zone filter
+- [x] Externally mounted components inside the shipping envelope (X-ports + EP box done 2026-12-08; the rest parked by decision)
+- [ ] Solar-panel stowage + tie-downs · parts.py zone tags + BOM zone filter
 - [x] Lockable cover over X1/X3/X4 — closed 2026-12-08: the ports sit in a recess box inside the envelope; no cover
 
 **Deferred (needs parts / container / build):** BV-01 / BV-03 positive fixing (decide at construction, 2026-12-07) · tote measurements · container corrugation + floor-anchor sub-plates · physical validation tests · firm-at-build prices · blueprint leftovers (front-bar joint crush, right-walkway wall-cleat blank)
@@ -97,7 +98,9 @@ The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows
   - [x] X1/X3/X4 (2026-12-08): welded 3mm mild-steel recess box, ports on one lane at a 160mm pitch (X3 Z1502 ·
     X4 Z1662 · X1 Z1822), cam levers vertical; Fan A raised to clear it (Z2153). Adapter length from the
     30619 (Banjo 200F) drawing; the upper spine end trimmed to X5755, CV-1 and its last clip moved 20–25mm inboard.
-  - [ ] EP box + interfaces (near wall) — next.
+  - [x] EP box + interfaces (2026-12-08): recessed mild-steel pan welded into the pinhole wall — face plate 7mm
+    inside the room, the deepest device (shore-inlet cover) 5mm inside the skin; closed interior cover hood (open
+    bottom) over the wiring, about as deep as the old open wiring. Electrical Sheets 6/8/9 redrawn.
   - Parked by decision (2026-12-08): the wall backing plates + bolt heads, the transport-stay plate, the Fan A
     grille (+5mm) and the cooler duct stub (+7mm).
 

@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- McMaster part numbers are the exact variant ordered (length/size), not the catalog family: 7767T236, 7767T761, 8992K797, 8992K317, 8497K273, 8576K232, 6775T373, 74405T126, 14835A33 — in the parts registry, the shopping list and the drawing callouts.
 - Spray arm tube is McMaster 9056K75 (1in × 0.065in wall 6061-T6, Ø22.1 bore) instead of the 1/8in-wall 9056K36 whose Ø19 bore could not pass the spigot; the turned adapter spigot is Ø22; the wet-location toggles link the 8002K43 family sheet.
 - **Fan louvres → McMaster 5708N17** (NEMA 3R, aluminum mesh filter, 262 × 229mm), $94.07 each (+$158). On Fan A it mounts on a new 25mm-deep 3mm 5052 aluminum box frame (hat section, 380mm back flange on the corrugation crests, 4× #14 TEK) that houses the louvre's 1/4in studs + nuts and its filter — ventilation Sheet 4 is now that frame's blueprint, Sheet 2 and the 3D follow.
 - **Fan B louvre mount:** the hinged panel at Fan B is only 24mm thick, so the 5708N17 bolts on the bench to a 3mm 5052 adapter plate (320 × 290mm, studs cut to 14mm). Its nuts drop into Ø14 × 12mm pockets in the ply band, and the plate fixes with 4× #10 stainless wood screws, so the louvre comes off from outside without disturbing the duct. The duct flange's M8 tee-nuts move to its top and bottom, clear of the louvre's mid studs, and the band gets the louvre's 197 × 159mm opening (+$15). Ventilation Sheet 3 and hinge-panel Sheets 1 and 11 (now fully dimensioned) follow.

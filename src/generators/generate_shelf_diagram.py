@@ -251,7 +251,7 @@ def sheet3():
 TNUT_HINGE_N  = 4                                  # hinge bolts (into tee-nuts) along the back edge
 TNUT_MARGIN_X = 75                                 # first/last hinge tee-nut inset from the board sides
 TNUT_HINGE_PITCH = (SHELF_W - 2 * TNUT_MARGIN_X) / (TNUT_HINGE_N - 1)   # = 150mm
-TNUT_HINGE_YD = 25                                 # hinge tee-nut row inset — 25mm ply edge distance (tee-nut flange fully on-board); mid-leaf of the 38.1mm extra-clearance hinge leaf (14835A77)
+TNUT_HINGE_YD = 25                                 # hinge tee-nut row inset — 25mm ply edge distance (tee-nut flange fully on-board); mid-leaf of the 38.1mm extra-clearance hinge leaf (14835A33)
 TNUT_EYE_X    = 30                                 # front-corner eye-bolt tee-nut inset from each side
 TNUT_EYE_YD   = SHELF_DEPTH - 20                   # eye-bolt tee-nut inset from the front edge
 TNUT_HOLE_D   = 8                                  # tee-nut barrel hole (5/16") — Ø8
@@ -286,7 +286,7 @@ def _tol_block(ax, x, y_top, *, width, spacing=24, fs=5.6):
     drawn in the sheet's data axes at (x, y_top) so it shares the page with the title block."""
     draw_notes(ax, _TOL_ROWS, x, y_top, spacing, fs=fs, width=width, font=FONT)
 
-# ── Piano hinge 14835A77 extra-clearance (blank) geometry — from the McMaster 14835A33 datasheet ──
+# ── Piano hinge 14835A33 extra-clearance (blank) geometry — from the McMaster 14835A33 datasheet ──
 HINGE_OPEN    = 76.2     # open width (3in) — both leaves flat
 HINGE_LEAF    = 38.1     # each leaf, pin-line to edge (1.5in)
 HINGE_BARREL  = 10.16    # knuckle barrel Ø (0.400in — extra-clearance)
@@ -351,7 +351,7 @@ def sheet4():
         "BOARD FAB — 18mm UV-coated white ply; ply-primary (NO steel frame). Seal all cut edges.",
         f"HINGE ROW (back/bottom edge): {TNUT_HINGE_N}× Ø{TNUT_HOLE_D} pronged tee-nut (825001) at "
         f"{int(TNUT_HINGE_PITCH)}mm pitch, {TNUT_MARGIN_X}mm side margin — seat from the BACK face.",
-        "Piano hinge 14835A77 (extra-clearance) supplied BLANK — 76.2mm open / 38.1mm leaf. Hinge row sits "
+        "Piano hinge 14835A33 (extra-clearance) supplied BLANK — 76.2mm open / 38.1mm leaf. Hinge row sits "
         "25mm off the back edge (full ply edge distance; the tee-nut flange seats clear of the edge); drill "
         "both leaves to this pitch. Pan/truss-head 1/4-20 machine screws into the tee-nuts.",
         "SPILL LIP — 15mm HDPE on all 4 edges (closed tray; inert in the splash zone). The back lip butts "
@@ -431,9 +431,9 @@ def sheet5():
            "TAPPED M8 —\nchain wall-anchor eye bolt", fs=5.6, font=FONT, ha="left")
     ax.text(abx, aby + AB + 44, "CHAIN-ANCHOR PLATE ×2 — 8mm steel", fontsize=6.2, color=C_OUT, ha="left", **FONT)
 
-    # ── piano hinge drilling (blank 14835A77 extra-clearance, opened flat — bottom zone) ──
+    # ── piano hinge drilling (blank 14835A33 extra-clearance, opened flat — bottom zone) ──
     HX0, HY0 = 60, 285                               # strip left x (aligned with the cleat + backing plate), pin-line y
-    ax.text(HX0, HY0 + 74, "PIANO HINGE DRILLING — blank 14835A77 extra-clearance, opened flat (drill BOTH leaves)",
+    ax.text(HX0, HY0 + 74, "PIANO HINGE DRILLING — blank 14835A33 extra-clearance, opened flat (drill BOTH leaves)",
             fontsize=6.5, color=C_OUT, ha="left", **FONT)
     ax.add_patch(Rectangle((HX0, HY0 - HINGE_LEAF), SHELF_W, HINGE_OPEN, fc="white", ec=C_OUT, lw=1.4, zorder=3))
     ax.add_patch(Rectangle((HX0, HY0 - HINGE_BARREL / 2), SHELF_W, HINGE_BARREL, fc="#EDEDED", ec="none", zorder=4))

@@ -2270,7 +2270,7 @@ def sheet11():
 # SHEET 12  —  Frame Hardware Attachments (three details)
 #   A — 1619A74 lift-and-turn cam latch on a bridge tab over the fixed left box (plan section).
 #   B — transport-stay hook: welded to the left perimeter RHS stile (§5.2).
-#   C — top/bottom brush strip: McMaster 74405T12 brush in an 8813T53 Al holder,
+#   C — top/bottom brush strip: McMaster 74405T126 brush in an 8813T53 Al holder,
 #       screwed to the FIXED door frame.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet12():
@@ -2339,7 +2339,7 @@ def sheet12():
     # ═══ DETAIL B — brush strip in Al holder (door frame) ════════════════════
     Cx = 250
     ax.text(Cx + 70, 205, "DETAIL B — TOP/BOTTOM BRUSH STRIP", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(Cx + 70, 192, "74405T12 brush in 8813T53 Al holder → door frame", ha="center", fontsize=6.6, color=C_DIM, **FONT)
+    ax.text(Cx + 70, 192, "74405T126 brush in 8813T53 Al holder → door frame", ha="center", fontsize=6.6, color=C_DIM, **FONT)
     ax.add_patch(Rectangle((Cx + 30, 100), 80, 40, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=4))   # fixed door frame RHS (outer)
     ax.add_patch(Rectangle((Cx + 33, 103), 74, 34, fc=BG, ec=C_OUT, lw=0.6, zorder=4))                     # hollow bore
     leader(ax, (Cx + 70, 140), (Cx + 60, 155), "FIXED door frame\n(50×50 RHS — hollow)", col=C_OUT, fs=6)
@@ -2357,7 +2357,7 @@ def sheet12():
         if Cx + 62 <= bxk <= Cx + 78:
             continue
         ax.plot([bxk, bxk], [82, 50], color="#3A3A3A", lw=0.8, zorder=6)
-    leader(ax, (Cx + 70, 60), (Cx + 118, 60), "74405T12 nylon\nstrip brush\n(panel sweeps through)", col=C_OUT, fs=6)
+    leader(ax, (Cx + 70, 60), (Cx + 118, 60), "74405T126 nylon\nstrip brush\n(panel sweeps through)", col=C_OUT, fs=6)
     # locate the mounting fastener: on the holder-channel (14mm from its edge) + on the 50×50 frame (25mm from its face)
     _fc = Cx + 70                                                   # fastener CL (= frame + holder centerline)
     _wl12 = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)

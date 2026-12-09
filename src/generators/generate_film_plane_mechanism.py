@@ -2327,7 +2327,7 @@ def sheet14():
         axA.add_patch(Rectangle((sx - 2.6, -4), 5.2, 4, fc="#6A6A72", ec=OUT, lw=0.5, zorder=8))                    # M6 nyloc under the plate
     draw_dim_v(axA, 30, 0, CARRIAGE_PLATE_T + 3.18, f"grip {CARRIAGE_PLATE_T + 3.18:.1f}mm\n(plate {CARRIAGE_PLATE_T} + saddle 3.18)", fs=5.0, font=FONT, offset=6, right=True)
     leader(axA, 0, az, -34, az + 4, f"Ø{SKATE_AXLE_OD:.0f} clevis-pin axle (B0816MQ5T6) —\nthe Delrin rollers spin on it", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axA, 7, az + r_ax + 2.6, -34, 24, "1/8×3/4in 304 flat-bar saddle (8992K794)\nwrapped over the axle END", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axA, 7, az + r_ax + 2.6, -34, 24, "1/8×3/4in 304 flat-bar saddle (8992K797)\nwrapped over the axle END", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     leader(axA, 13, -2, 20, -9, "2× M6×20 hex 304 + M6 nyloc through the FEET\n(clear of the saddle legs; retires M5 → bolt-m6x20, 91287A137)", ha="left", fs=5.2, color=C_PIN, font=FONT, bbox=LBL_BG)
     axA.text(-34, 28, "A — AXLE-SADDLE RETENTION  (end elevation; plate in section, 1:1)", fontsize=7.0, fontweight="bold", color=OUT, ha="left", **FONT)
 
@@ -2370,13 +2370,13 @@ def sheet14():
     draw_notes(ax_n, [
         "ACETAL SKATE — 4 OFF (one per corner), each a 4-wheel skate on a fab carriage plate:",
         f"CLEARANCE DRILLS (carriage plate, close fit UNO): M8→Ø9, M6→Ø6.5, M4→Ø4.5; axle bores Ø{SKATE_AXLE_OD} H9.",
-        f"1. LOAD rollers — 2/skate, Ø{SKATE_ROLLER_OD:.2f} ({SKATE_ROLLER_W}mm wide) cut from Delrin rod (McMaster 8576K23), "
+        f"1. LOAD rollers — 2/skate, Ø{SKATE_ROLLER_OD:.2f} ({SKATE_ROLLER_W}mm wide) cut from Delrin rod (McMaster 8576K232), "
         f"Ø{SKATE_AXLE_OD} bore. Gravity-seated on the U-channel bottom flange — they carry the corner weight.",
-        f"2. KEEPER rollers — 2/skate, Ø{SKATE_KEEPER_OD:.2f} ({SKATE_ROLLER_W}mm wide) Delrin (McMaster 8497K276), Ø{SKATE_AXLE_OD} bore. "
+        f"2. KEEPER rollers — 2/skate, Ø{SKATE_KEEPER_OD:.2f} ({SKATE_ROLLER_W}mm wide) Delrin (McMaster 8497K273), Ø{SKATE_AXLE_OD} bore. "
         "Captive under the top flange — they take uplift / tilt reaction only, not gravity.",
         f"3. Axles — Ø{SKATE_AXLE_OD}×{SKATE_AXLE_LEN}mm 304 clevis pins (uxcell B0816MQ5T6). Retained by a 1/8×3/4in 304 "
         "flat-bar saddle wrapped over each axle, 2× M6×20 through the plate + M6 nyloc (retires the M5 → shared "
-        "bolt-m6x20, McMaster 91287A137; saddle bar McMaster 8992K794). Detail: View A.",
+        "bolt-m6x20, McMaster 91287A137; saddle bar McMaster 8992K797). Detail: View A.",
         f"4. CARRIAGE PLATE — {CARRIAGE_PLATE_W}×{CARRIAGE_PLATE_H}×{CARRIAGE_PLATE_T}mm 6061-T6, cut from the 12×20×3/16in sheet. Axle "
         f"bores in 2 rows (load / keeper) at {SKATE_ROLLER_SP}mm pitch, {CARRIAGE_AXLE_ROW_SP}mm row gap; the J1 4×M8 pattern "
         f"({CARRIAGE_J1_SP_YD}×{CARRIAGE_J1_SP_Z}mm) hangs it on the Z (tilt) slide — Sheet 15.",

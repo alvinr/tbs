@@ -38,7 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H
+from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L
 from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T, FP_X_L, FP_X_R
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z
@@ -380,19 +380,36 @@ def busbar_lug(tag, x, z, wire_r, post_r=4.0):
         draw.ruby_cylinder(f"Lug: {tag} barrel", x, yf + 1.2, z, wire_r + 0.7, 9, color="#C9A227", axis="y")])
 
 
+def pull_switch_glands():
+    """(name, (x, yd, z) on the box face, axis, outward sign) — the D box's −X face (the loop cable in) and both boxes'
+    room-side faces (the F jumper), each 69915K47 centered below the mounting ears."""
+    gz = ov.C_HGT - MSW_BOX_D + CORD_GRIP_D / 2 + 3.5
+    (dx, fx), cy = [x + 20 for x in PULL_SW_X], PULL_SW_YD + 20
+    return [("Pull-switch cord grip (loop in, 69915K47)", (dx - MSW_BOX_W / 2, cy, gz), "x", -1),
+            ("Pull-switch cord grip (jumper, D box, 69915K47)", (dx, cy + MSW_BOX_H / 2, gz), "y", 1),
+            ("Pull-switch cord grip (jumper, F box, 69915K47)", (fx, cy + MSW_BOX_H / 2, gz), "y", 1)]
+
+
+def pull_switch_jumper_points():
+    """F's coil loop: out the D box's room-side cord grip, round a short U and in through the F box's."""
+    (_, (dx, y, z), _, _), (_, (fx, _, _), _, _) = pull_switch_glands()[1:]
+    yo = y + CORD_GRIP_L + 18
+    return [(dx, y + CORD_GRIP_L, z), (dx, yo, z), (fx, yo, z), (fx, y + CORD_GRIP_L, z)]
+
+
 def relay_coil_points():
     """{run: points} — the relay coils' wiring: the 2-relay block's coil ground onto a 5026 negative-bus terminal, and
     ONE 18/4 cable carrying both pull-switch loops: out the block's +X end, up out of the box top, back to the wall,
     up behind the PV / E-stop runs (X2105) into the ceiling trunk's back lane (Yd4) and along to the pull-switch box."""
     gx, gy, gz = neg_screw(*RELAY_GND_SCREW)
-    sx, sy = PULL_SW_X[0] + 20, PULL_SW_YD + 20            # the first (D) switch box
+    _, (gx, gy, gz), _, _ = pull_switch_glands()[0]          # the D box's loop cord grip
     lx = RM_X0 + RELAY_MOD_W
-    lz = ov.C_HGT - 21.5                                      # the trunk's floor, under the circuit lanes
+    lz = gz                                                   # along the trunk's floor, under the circuit lanes
     return {"Relay coil ground (relay block -> 5026 neg bus)": [(RM_X0, 120, gz), (gx, 120, gz), (gx, gy, gz)],
             "Pull-switch loop cable (18/4, relays -> pull-switch box)": [
                 (lx, 120, RM_Z0 + 23), (LOOP_X, 120, RM_Z0 + 23), (LOOP_X, 120, EP_RISER_JOG_Z + 3),
-                (LOOP_X, LOOP_YD, EP_RISER_JOG_Z + 3), (LOOP_X, LOOP_YD, lz), (sx, LOOP_YD, lz),
-                (sx, sy - MSW_BOX_H / 2 + 3, lz)]}                  # in through a gland in the box's wall-side face
+                (LOOP_X, LOOP_YD, EP_RISER_JOG_Z + 3), (LOOP_X, LOOP_YD, lz), (gx - 14, LOOP_YD, lz),
+                (gx - 14, gy, lz), (gx - CORD_GRIP_L, gy, lz)]}      # out under the trunk lanes, into the D box's −X cord grip
 
 
 def relays():
@@ -1016,9 +1033,11 @@ def light_fixtures():
             p.append(draw.ruby_box(f"{nm} mounting ear", cx - MSW_BOX_W / 2 + 6, min(y0, y0 + sgn * (MSW_BOX_EAR_SPAN - MSW_BOX_H) / 2),
                                    cz - MSW_BOX_EAR_T, MSW_BOX_W - 12, (MSW_BOX_EAR_SPAN - MSW_BOX_H) / 2, MSW_BOX_EAR_T,
                                    color=draw.C_SWITCH))
-    gx = (PULL_SW_X[0] + 20 + MSW_BOX_W / 2 + PULL_SW_X[1] + 20 - MSW_BOX_W / 2) / 2
-    p.append(draw.ruby_cylinder("Pull-switch box close nipple (loop link)", gx - 6, PULL_SW_YD + 20, cz - MSW_BOX_D / 2, 5, 12,
-                                color="#6B7280", axis="x"))
+    for nm, (x, y, z), ax_, sgn in pull_switch_glands():        # 69915K47 PG-7 cord grips
+        p.append(draw.ruby_cylinder(nm, x if sgn > 0 else x - CORD_GRIP_L, y if sgn > 0 or ax_ == "x" else y - CORD_GRIP_L,
+                                    z, CORD_GRIP_D / 2, CORD_GRIP_L, color="#2B2B30", axis=ax_, n=6))
+    p.append(draw.ruby_pipe_run("Pull-switch jumper (18/2, D box -> F box)", pull_switch_jumper_points(), 2.2,
+                                color="#6B7280", elbow_r=4.4))
     for swx in PULL_SW_X:
         cordx, cordy = swx + 20, PULL_SW_YD + 20
         z0, z1 = PULL_CORD_BOTTOM_Z, cz - MSW_BOX_D      # bottom clears the deployed chem shelf below

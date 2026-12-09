@@ -183,7 +183,7 @@ The two lighting circuits are relay-switched. Each circuit's fused output feeds 
 |-----------|--------------|
 | Switches | 2× [McMaster 6969N11](https://www.mcmaster.com/6969N11/) pull-chain switch, one per circuit, each in its own [McMaster 6515N11](https://www.mcmaster.com/6515N11/) box screwed to the ceiling, cover down, chain through a hole drilled in the cover |
 | Relays | 2× [McMaster 9672K112](https://www.mcmaster.com/9672K112/) (12V coil 155mA, 40A SPST-NO, partial surge suppression, tab mount) in [8228K14](https://www.mcmaster.com/8228K14/) wire-lead sockets, on the floor of the EP enclosure: fuse output → 30, 87 → lights, 86 jumpered to 30, 85 → switch → negative bus |
-| Loop wiring | One 18/4 AWG cable from the EP enclosure up the wall and along the ceiling trunk's floor into the first switch box (PG7 gland); a close nipple links the two boxes |
+| Loop wiring | One thin 18/4 AWG CL2 cable from the EP enclosure up the wall and along the ceiling trunk's floor into the D switch box; a short 18/2 jumper carries F's loop to the F box; each entry through a [McMaster 69915K47](https://www.mcmaster.com/69915K47/) PG-7 cord grip |
 | Circuits | D — safelight (red); F — white light |
 | Position | Pinhole wall, at the ceiling, reachable from the near walkway |
 

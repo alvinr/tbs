@@ -983,6 +983,7 @@ PULL_SW_YD = 65           # cord Yd − 20: each switch box is centered on its c
 # carries the circuit. Each switch sits in its own McMaster 6515N11 box (the master switch's enclosure, MSW_BOX_*)
 # screwed to the ceiling, cover down, the chain through a hole drilled in the cover. The 2 relays (McMaster 9672K112,
 # 40A SPST-NO, tab mount, on 8228K14 wire-lead sockets — eng-specs/) stand on the floor of the EP IP65 enclosure.
+CORD_GRIP_D, CORD_GRIP_L = 19, 21.1                     # McMaster 69915K47 PG-7 cord grip: hex across corners · length proud of the wall (eng-specs/)
 RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H = 77, 36, 49      # 2× 9672K112 in 8228K14 sockets side by side (socket 1.41×1.30in, relay+socket ~1.93in tall)
 # 8002K-series IP68 toggles (drain S-05/S-03 = 8002K71/K43 SPST, master = 8002K77/K53 DPST — one envelope, McMaster drawing
 # eng-specs/8002K43_Wet-Location Toggle Switch.pdf): body 0.62 × 1.12in, 1.16in behind the panel (screw terminals), 15/32in-32

@@ -20,7 +20,7 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 **P3 — Parts + sourcing (desk work)**
 - [ ] Spec sheets: Cary breather + 2in NPSL locknut; spec-sheet audit of every part vs the models
 - [ ] Whole-pack pricing audit
-- [ ] SKUs: 16 tool/safety parts · S-05/S-03 + master pump switch · spray-manifold clips · 10 AWG PV extension supplier · Master-BOM SKU backfill / genuinely open rows
+- [ ] SKUs: 16 tool/safety parts · S-05/S-03 box + master pump switch · spray-manifold clips · 10 AWG PV extension supplier · Master-BOM SKU backfill / genuinely open rows
 - [ ] Small adds: camlock dust-cap retaining chain (uncosted) · offcut shim blocks on the cut sheets
 
 **P4 — Design explorations (start only on request)**
@@ -161,7 +161,8 @@ The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows
 
 Spec'd 2026-11-20, priced as estimates in `parts.py` (generate the worklist to source them; see *Source the genuinely-open parts rows* below):
 
-- [ ] `drain-pump-switches` — S-05 / S-03: 1-pole (SPST) IP67 sealed rocker, 12V ≥10A, in a ~50×75mm surface box (×2; $10–20 ea est)
+- [x] `drain-pump-switches` — S-05 / S-03 switch: McMaster 8002K71 IP68 SPST On-Off toggle, $18.01 ea (2026-12-08)
+  - [ ] Sealed surface box for each (lid ≤3.3mm, ≥50mm inside depth, one cable gland in the bottom face) — SKU pending
 - [ ] `pump-switches` — master pump switch: 2-pole (DPST) IP67 sealed rocker/disconnect, 12V ≥10A/pole (×1; ~$13 est)
 - [x] `camlock-dust-cap-2in` → McMaster 5535K44 ×3 (2026-11-30). Tether: retaining chain 2084T629 not yet costed.
 - [x] `ibc-npt-bushing` → Charlotte PVC 08200 4400 ×8, `elbow-45-100` → Charlotte PVC023091000HD ×2, `ptfe-tape` → Harvey 178523 5-pack (2026-11-30).

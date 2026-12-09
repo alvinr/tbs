@@ -174,14 +174,16 @@ RIB_PITCH = 6
 RIB_X = {c: FUSE_POS["F"][0] - RIB_PITCH * k for c, k in (("A", 3), ("B", 2), ("D", 1), ("F", 0))}
 RIB_YD, RET_YD = 47, 41
 RIB_JOG_Z = {c: _FBLK_Z1 + dz for c, dz in (("D", 8), ("F", 8), ("B", 14), ("A", 20))}
-RET_Z = {c: _FBLK_Z1 + dz for c, dz in (("F", 5), ("D", 10), ("B", 15), ("A", 20))}
+RET_Z = {c: _FBLK_Z1 + dz for c, dz in (("D", 5), ("B", 10), ("A", 15), ("F", 20))}
 RET_SCREW = {"A": (2, 0), "B": (1, 0), "D": (0, 0), "F": (0, 1), "C": (2, 2)}   # (column, row) on the negative bus
 RET_R = 1.7                                # 12 AWG return conductor
+RET_BEND = 3 * RET_R                       # swept right-angle bend radius (an R = r bend renders as a ball)
 TRUNK_YD = 20                  # conductors hug the pinhole-wall ceiling line
 TRUNK_Z = ov.C_HGT - 13
 # Each ceiling circuit runs at its OWN Yd across the 40mm trunk (wall riser + ceiling), side by side. Lanes rise
 # with the ribbon order (A … F, then the Cct C pump feed — C1 — right of it), so no jog to the riser crosses another.
 CCT_TRUNK_YD = {"A": 6, "B": 13, "D": 20, "F": 27, "C1": 34}
+CCT_BEND = 3.2                 # ceiling-circuit bend radius: fits the ribbon's shortest jog (D, 6.8mm) with a swept elbow
 CCT_WIRE_R = 2.5               # thin 12V conductor (was 6 — too fat; made the bundle read as one pipe)
 from tbs_constants import (MSW_DX, MSW_BOX_W, MSW_BOX_H, MSW_BOX_D, MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T, MSW_BOX_ZC,
                            TOGGLE_BUSH_D, TOGGLE_BUSH_L, TOGGLE_D, TOGGLE_L)
@@ -292,9 +294,11 @@ def return_points():
     for c in ("A", "B", "D", "F"):
         sx, sy, sz = neg_screw(*RET_SCREW[c])
         zr, lane = RET_Z[c], RIB_X[c]
-        dx, dy = (sx - 5, 76) if c == "F" else (sx, 76)      # F shares D's column: drops 5mm left of it
-        out[f"Circuit {c} return (gland -> 5026 neg bus)"] = _dedup(
-            [(lane, RET_YD, top), (lane, RET_YD, zr), (dx, RET_YD, zr), (dx, dy, zr), (dx, dy, sz), (sx, dy, sz), (sx, sy, sz)])
+        if c == "F":      # shares D's column: runs along BEHIND the other returns (Yd30), drops in its own front lane (Yd82)
+            pts = [(lane, RET_YD, top), (lane, RET_YD, zr), (lane, 30, zr), (sx, 30, zr), (sx, 82, zr), (sx, 82, sz), (sx, sy, sz)]
+        else:
+            pts = [(lane, RET_YD, top), (lane, RET_YD, zr), (sx, RET_YD, zr), (sx, 76, zr), (sx, 76, sz), (sx, sy, sz)]
+        out[f"Circuit {c} return (gland -> 5026 neg bus)"] = _dedup(pts)
     sx, sy, sz = neg_screw(*RET_SCREW["C"])
     out["Cct C return, pump feed cable breakout to the 5026 neg bus"] = [(C_FEED_X, C_FEED_YD, sz), (sx, C_FEED_YD, sz), (sx, sy, sz)]
     return out
@@ -351,7 +355,7 @@ def circuit_returns():
     negative end onto its own screw."""
     p = []
     for nm, pts in return_points().items():
-        p.append(draw.ruby_pipe_run(nm, pts, RET_R, color="#202020", elbow_r=RET_R))
+        p.append(draw.ruby_pipe_run(nm, pts, RET_R, color="#202020", elbow_r=RET_BEND))
     (nn, npts), (jn, jpts) = bus_link_points().items()
     p.append(draw.ruby_pipe_run(nn, npts, 3.5, color="#202020"))
     p.append(busbar_lug("5026 neg link on the (-) busbar", npts[-1][0], npts[-1][2], 3.5))
@@ -367,7 +371,7 @@ def riser_points(x0, y0, lane, jz=EP_RISER_JOG_Z):
 
 def _run(cct, load):
     pts = _run_points(cct, load)
-    run = draw.ruby_pipe_run(f"Circuit {cct} ({CCT[cct][1]})", pts, CCT_WIRE_R, color=CCT[cct][0])
+    run = draw.ruby_pipe_run(f"Circuit {cct} ({CCT[cct][1]})", pts, CCT_WIRE_R, color=CCT[cct][0], elbow_r=CCT_BEND)
     # P-clips on the out-of-trunk part — the cross off the trunk lane + the drop to the load (the
     # Fan A far-end cross/drop, the Fan B wall drop). The along-ceiling leg sits in the trunk.
     clips = draw.ruby_clip_run(f"Circuit {cct}", pts[-3:])
@@ -385,7 +389,7 @@ def _multi_run(cct, ends):
     p = [
         draw.ruby_pipe_run(f"Circuit {cct} feed ({CCT[cct][1]})",
                          up_head(cct),
-                         CCT_WIRE_R, color=col),
+                         CCT_WIRE_R, color=col, elbow_r=CCT_BEND),
         draw.ruby_pipe_run(f"Circuit {cct} ceiling spine ({CCT[cct][1]})",     # the end fixtures' drops bend off the spine itself
                          _dedup(brs[0][::-1] + (brs[-1] if len(brs) > 1 else [])), CCT_WIRE_R, color=col),
     ]

@@ -292,7 +292,7 @@ def return_points():
     for c in ("A", "B", "D", "F"):
         sx, sy, sz = neg_screw(*RET_SCREW[c])
         zr, lane = RET_Z[c], RIB_X[c]
-        dx, dy = (sx - 5, 74) if c == "F" else (sx, 70)      # F shares D's column: drops 5mm left of it, in front
+        dx, dy = (sx - 5, 76) if c == "F" else (sx, 76)      # F shares D's column: drops 5mm left of it
         out[f"Circuit {c} return (gland -> 5026 neg bus)"] = _dedup(
             [(lane, RET_YD, top), (lane, RET_YD, zr), (dx, RET_YD, zr), (dx, dy, zr), (dx, dy, sz), (sx, dy, sz), (sx, sy, sz)])
     sx, sy, sz = neg_screw(*RET_SCREW["C"])
@@ -308,9 +308,31 @@ def bus_link_points():
     px, py, pz = POS_STUDS[0]
     pb = EP_H_LO + 170 + BUSBAR_H / 2                    # (+) busbar mid-height
     jx = EP_X + 15 + BUSBAR_L - 9                        # off the (+) busbar's +X end
-    return {"5026 neg stud -> (-) busbar link (6 AWG)": [(nx, ny, nz), (nx, 72, nz), (nx, 72, bz), (nx, 30 + BUSBAR_W / 2, bz)],
+    return {"5026 neg stud -> (-) busbar link (6 AWG)": [(nx, ny, nz), (nx, 80, nz), (nx, 80, bz), (nx, 30 + BUSBAR_W / 2, bz)],
             "(+) busbar -> 5026 + stud jumper (4 AWG)": [(jx, 30 + BUSBAR_W / 2, pb), (jx, 95, pb), (px + 13, 95, pb), (px + 13, 95, pz),
                                                   (px, 95, pz), (px, py, pz)]}
+
+
+def terminal_lugs():
+    """A right-angle (flag) ring terminal at every wire landing on the 5026: the ring flat on the terminal under its
+    screw head, the crimp barrel turned 90° along the wire's last leg (up / down off the output screws, out from the
+    face for the returns + bus links)."""
+    face, p = _FBLK_FACE, []
+    lands = [(c, FUSE_POS[c], ("z", 1 if FUSEBLK_SLOT[c] % 2 else -1), CCT_WIRE_R if c in "ABDF" else (5 if c == "E" else 6), 2.4)
+             for c in FUSEBLK_SLOT]
+    lands += [(nm.split(" return")[0].split(",")[0], pts[-1], ("y", 1), RET_R, 2.4) for nm, pts in return_points().items()]
+    lands += [("neg post", NEG_STUD, ("y", 1), 3.5, 3.2), ("+ post", POS_STUDS[0], ("y", 1), 5, 3.2)]
+    for tag, (x, _, z), (ax_, sgn), wr, pr in lands:
+        ring_r, br, bl = pr + 2.4, wr + 0.7, (6 if ax_ == "z" else 9)
+        p.append(draw.ruby_cylinder(f"5026 ring terminal ({tag}) ring", x, face, z, ring_r, 1.2, color="#C9A227", axis="y"))
+        if ax_ == "z":
+            z0 = z + pr if sgn > 0 else z - pr - bl
+            p.append(draw.ruby_box(f"5026 ring terminal ({tag}) tongue", x - br, face, min(z, z0 + bl if sgn < 0 else z0),
+                                   2 * br, 1.2, pr, color="#C9A227"))
+            p.append(draw.ruby_cylinder(f"5026 ring terminal ({tag}) barrel", x, _TERM_YD, z0, br, bl, color="#C9A227", axis="z"))
+        else:
+            p.append(draw.ruby_cylinder(f"5026 ring terminal ({tag}) barrel", x, face + 1.2, z, br, bl, color="#C9A227", axis="y"))
+    return '\n'.join(p)
 
 
 def circuit_returns():
@@ -536,6 +558,7 @@ def power_core(external_links=True, links_only=False):
             p.append(draw.ruby_cylinder("5026 neg bus terminal (#8-32)", x, bface - 9, z, 2.4, 9, color="#5A5A5A", axis="y"))
     for nm, (x, _, z), col in [("5026 neg terminal post (1/4in)", NEG_STUD, "#202020")] + [("5026 + terminal post (1/4in)", q, "#C0392B") for q in POS_STUDS]:
         p.append(draw.ruby_cylinder(nm, x, bface - 9, z, 3.2, 11, color=col, axis="y"))
+    p.append(terminal_lugs())
     # MASTER PUMP SWITCH — Cct-C single cutoff on the EP, at the Circuit-C fuse (red-lever disconnect,
     # mounted on the panel at Yd0). The switched Cct-C feed runs the ceiling trunk to the pump wireway.
     p.append(master_switch())

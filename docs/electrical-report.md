@@ -97,13 +97,13 @@ The MPPT delivers up to 50A to the battery, so its battery lead carries far more
 | Configuration | **1 × 100Ah 12V standard** (busbar provisioned for a 2nd in parallel → 200Ah; plug-in expansion, no rewiring) |
 | Usable energy | **<!-- BEGIN fact:battery_usable_wh -->1,200<!-- END fact:battery_usable_wh --> Wh standard** (2,400 Wh with the optional 2nd pack) |
 | Discharge temperature | −20°C to +60°C operating — suitable for the hot container interior |
-| **Charge temperature** | **0–45 °C — the BMS blocks charging above ~45 °C** (cell protection); this drives the thermal siting below |
-| Cycle life | 3,000–5,000 cycles to 80% capacity |
+| **Charge temperature** | **−30 to 55 °C — self-heating below 0 °C; the BMS blocks charging above 55 °C** (cell protection); this drives the thermal siting below |
+| Cycle life | 5,000 cycles at 80% depth of discharge (0.5C, 25 °C) |
 | BMS | Internal per-cell BMS (standard on Battle Born, Renogy LiFePO4 units) |
-| Recommended brands | Battle Born 100Ah, Renogy 100Ah (RBT12100LFP-TM-BT-US) |
+| Selected pack | Renogy Mini 100Ah self-heating (RBT12100LFP-H), 229 × 138 × 213mm, 9.7 kg, IP65, 100 A continuous — two stand side by side at the EP column foot |
 | Approximate cost | **~$350 (one unit)**; +$350 for the optional 2nd pack |
 
-**Thermal siting (required).** Because the BMS inhibits charging above ~45 °C while a sun-exposed steel container can reach 60 °C interior, the pack is **mounted low (floor level, in the coolest stratified air), shaded from the sun-baked shell, and kept in the evaporative-cooler / ventilation airflow path** — so it stays inside the charge window during peak sun rather than locking out the solar charge. A commissioning temperature check confirms the bay stays < 45 °C under load (see [Electrical Safety §4 #4](electrical-safety-report.md)).
+**Thermal siting (required).** Because the BMS inhibits charging above 55 °C while a sun-exposed steel container can reach 60 °C interior, the pack is **mounted low (floor level, in the coolest stratified air), shaded from the sun-baked shell, and kept in the evaporative-cooler / ventilation airflow path** — so it stays inside the charge window during peak sun rather than locking out the solar charge. A commissioning temperature check confirms the bay stays < 55 °C under load (see [Electrical Safety §4 #4](electrical-safety-report.md)).
 
 **One pack vs two — sizing rationale:** the standard build is **1 × 100 Ah** — a disconnected deployment is clean-water limited (not power limited) and the system is solar-positive, so one pack suffices (§3.1). The 2nd pack is a **resilience upgrade** (cloudy-day reserve + 4-print-day headroom), not an endurance requirement. It plugs onto the busbar via its **own terminal MRBF fuse** — each parallel pack fused at its own + post, so one pack's fault can't be back-fed by the other — and the 2/0 cable and main disconnect are already sized for 200 Ah, so it is added later without touching the wiring.
 
@@ -370,10 +370,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,031<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,069<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$262<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,529<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,567<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

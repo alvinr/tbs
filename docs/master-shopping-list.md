@@ -15,7 +15,7 @@ All prices USD.
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,475 | $4,835 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $7,871 | $9,165 |
-| 6. Electrical — power, circuits, wiring | $3,911 | $4,152 |
+| 6. Electrical — power, circuits, wiring | $3,949 | $4,190 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,290 | $3,177 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$30,550** | **~$38,945** |
+| **TOTAL (base build + 50-print run)** | **~$30,588** | **~$38,983** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -190,14 +190,14 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 |------|-----|----------|---------|-----------|
 | [Cooler inverter — Victron Phoenix 12/375 GFCI](https://www.invertersupply.com/index.php?main_page=product_info&products_id=200695) (PIN123750510) | 1 ea | Inverter Supply | ventilation | $133 |
 | In-line MC4 PV fuse holder + 15A fuse (per string) | 3 ea | Renogy | electrical | $24–$45 |
-| [LiFePO4 battery, 100Ah 12V (Renogy trolling-motor series, Bluetooth)](https://www.renogy.com/products/12v-100ah-trolling-motor-lithium-iron-phosphate-battery-with-bluetooth) (RBT12100LFP-TM-BT-US) | 1 ea | Renogy | electrical | $319 |
+| [LiFePO4 battery, 100Ah 12V (Renogy Mini, self-heating)](https://www.renogy.com/collections/100ah-batteries) (RBT12100LFP-H-US) | 1 ea | Renogy | electrical | $357 |
 | [PV array disconnect — Blue Sea 6006 DC battery switch (NEC 690.13)](https://www.waytekwire.com/product/blue-sea-systems-6006-m-series-battery-switch) (6006) | 1 ea | Waytek Wire | electrical | $34 |
 | [Solar panel tilt mount kit, 50in (per panel) + ground base](https://www.renogy.com/collections/mounts-brackets/products/rv-tilt-mount-brackets) (RNG-MTS-TMB (50in)) | 3 ea | Renogy | electrical | $180–$270 |
 | [Solar panel, 200W N-type monocrystalline 24V (Renogy RSP200DC)](https://renogy.com/products/200w-n-type-high-efficiency-solar-panel) (RSP200DC-US) | 3 ea | Renogy | electrical | $540 |
 | Solar-panel transport stowage kit (rest rails, foam, chocks, straps) | 1 lot | Local fab | electrical | $45–$80 |
 | [Victron Blue Smart IP65 12/15 shore backup charger](https://powerwerx.com/victron-bpc121531104r-bluesmart-ip65-1215) (BPC121531104R) | 1 ea | Powerwerx | electrical | $176 |
 | [Victron SmartSolar MPPT 100/50 charge controller](https://powerwerx.com/victron-scc110050210-smartsolar-mppt-10050) (SCC110050210) | 1 ea | Powerwerx | electrical | $194 |
-| **electrical-power subtotal** | | | | **$1,644–$1,790** |
+| **electrical-power subtotal** | | | | **$1,682–$1,828** |
 
 ### fabric-textile
 
@@ -557,7 +557,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Online Metals | 6 | aluminum, stainless-sheet, steel-structural | $1,229–$1,939 |
 | Grainger | 7 | aluminum, bearings-motion, electrical-distribution, fasteners-hardware, seals-gaskets, steel-structural | $1,537 |
 | Artcraft Chemicals | 2 | chemistry-reagents | $1,358 |
-| Renogy | 4 | electrical-power | $1,063–$1,174 |
+| Renogy | 4 | electrical-power | $1,101–$1,212 |
 | American Grating | 1 | plastics-sheet | $830–$1,050 |
 | Commercial tilt-bed hire | 1 | fabrication-labor | $300–$800 |
 | The Cary Company | 2 | plumbing-fittings | $677 |

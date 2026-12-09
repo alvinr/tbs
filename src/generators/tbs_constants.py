@@ -791,21 +791,25 @@ EP_H_LO    = 1150    # IP65 enclosure / fuse-busbar zone bottom Z (mm) — REACH
                      # disconnect cluster is below (EP_DISC_Z), the MPPT above (to EP_H_HI). [was 1500/1650/900]
 EP_H_HI    = 1560    # electrical panel top Z (mm) — REACH RE-LAY: MPPT top now no-stool reachable (was 2100)
 
-BA_X       = EP_X    # battery bank left edge X (mm) — in the EP skinny column (= EP_X); the 2 packs STACK vertically (was 1540, 680-wide side-by-side, before the skinny-column reorg)
-BA_W       = 260     # battery bank width (mm) — 1× Renogy 100Ah Core (260 long); the 2 packs STACK vertically (BA_STACK_Z2), not side-by-side
-BA_H_LO    = 160     # battery bank bottom Z (mm) — sits on a 20mm pad on the Z140 grate deck [+10 for 25mm grate; was 150]
-BA_H_HI    = BA_H_LO + 211   # LOWER pack top Z (mm) = 160 + 211 (real Renogy 100Ah Core height); the upper pack stacks above (BA_STACK_TOP)
-BA_D       = 169     # battery bank depth from wall (mm) — real Renogy 100Ah Core width (side busbar terminals; the rev7 'slim-profile 120mm' assumption was wrong — see component-dimension-audit.md)
-BA_TERM_INSET = (30, 25)   # M8 terminal center inset from the case END (along BA_W) and from its long EDGE — ESTIMATE from the Renogy Core manual drawing (+ and − at opposite ends, on opposite long edges); confirm on the delivered battery
+BA_X       = EP_X + 26   # 1855 — battery bank left edge X (mm): the 2 packs centered between the EP side lips (inside X+6..+334)
+# Battery bank: 2× Renogy RBT12100LFP-H Mini 100Ah (eng-specs/12V_20100Ah_20Self-Heating_20Mini_20Battery_20UM.pdf, p6/p20):
+# 229 × 138 × 213mm (±0.5mm), 9.7kg, M8 posts on the TOP at diagonal corners. The two packs stand SIDE BY SIDE on the
+# floor pad, 138mm along X, 229mm deep from the wall; pack 2 is the optional plug-in parallel pack (standard build = 1).
+BA_PACK_W, BA_PACK_KG = 138, 9.7   # one pack along X (mm) · mass (kg)
+BA_GAP     = 12      # air gap between the two packs (mm)
+BA_W       = 2 * BA_PACK_W + BA_GAP   # 288 — battery BANK width along X (mm)
+BA_H_LO    = 160     # battery bank bottom Z (mm) — sits on a 20mm pad on the Z140 grate deck
+BA_H_HI    = BA_H_LO + 213   # 373 — pack top Z (mm); 245mm clear above it to the contactor/MRBF for the post cables
+BA_D       = 229     # battery bank depth from wall (mm) — the pack's long side
+BA_TERM_INSET = (25, 28)   # M8 post center inset from the pack's short END (along BA_D) and from its long EDGE (along X) — scaled from the manual p6 drawing; + near the wall, − at the room end, diagonal
 CABLE_CLIP_SP = 450   # max cable support spacing (mm) — ABYC E-11: conductors supported at least every 18in; every cable P-clip run uses this
 
 # ── EP skinny-column layout (2026-07-06) — the EP is a tall NARROW column shifted left so it fits
 # inside the cantilever-limited widened walkway (column right edge = cantilever X2069 + 100mm = X2169);
-# the transport-stay anchor (X≤1814) follows it, the pinhole is at X2399. Packs STACK vertically (BA_W wide).
-EP_COL_W     = 340                         # EP column width (mm) — fits one stacked battery pack
-BA_STACK_Z2  = BA_H_HI + 16                # 380 — upper (2nd) pack bottom Z (stacked on the lower pack)
-BA_STACK_TOP = BA_STACK_Z2 + (BA_H_HI - BA_H_LO)  # 594 — battery stack top Z
-EP_POST_Z    = BA_STACK_TOP + 20           # 614 — contactor / MRBF sit above the battery stack
+# the transport-stay anchor (X≤1814) follows it, the pinhole is at X2399. The two packs stand side by side at its foot.
+EP_COL_W     = 340                         # EP column width (mm) — fits the two side-by-side battery packs between its lips
+EP_POST_Z    = 618                         # contactor / MRBF level above the battery bank (245mm over the pack tops for the post cables)
+assert EP_X + 6 <= BA_X and BA_X + BA_W <= EP_X + EP_COL_W - 6, "battery bank must sit between the EP side lips"
 PV_DISC_X    = EP_X + 165                  # PV array-disconnect X (operator-reach switch)
 EP_RISE_X_M  = PV_DISC_X + 35              # (−) 2/0 cable riser lane: under the PV disconnect's center, between its two PV feed legs and past fuse F (fuse E sits at the old EP_X+140 lane)
 EP_DISC_Z    = 1045                        # disconnect cluster row Z — main + master + PV disconnects grouped, reachable (~chest)

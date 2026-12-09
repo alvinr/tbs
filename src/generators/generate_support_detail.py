@@ -126,8 +126,8 @@ def draw_board(ax, spec):
     for i, (slabel, sz0) in enumerate(switches):
         pump = "P-05" if i == 0 else "P-03"
         _rect(ax, cp.DSW_X, sz0, cp.DSW_W, cp.DSW_H, "#8A8F94", ec=C_OUT, lw=1.0, z=7)
-        ax.add_patch(Circle((cp.DSW_X + cp.DSW_W / 2, sz0 + cp.DSW_H / 2), cp.DSW_TOGGLE_BUSH_D / 2, fc="#B8BCC0", ec=C_OUT, lw=0.8, zorder=8))
-        ax.add_patch(Circle((cp.DSW_X + cp.DSW_W / 2, sz0 + cp.DSW_H / 2), cp.DSW_TOGGLE_D / 2, fc="#C0392B", ec="none", zorder=9))
+        ax.add_patch(Circle((cp.DSW_X + cp.DSW_W / 2, sz0 + cp.DSW_H / 2), cp.TOGGLE_BUSH_D / 2, fc="#B8BCC0", ec=C_OUT, lw=0.8, zorder=8))
+        ax.add_patch(Circle((cp.DSW_X + cp.DSW_W / 2, sz0 + cp.DSW_H / 2), cp.TOGGLE_D / 2, fc="#C0392B", ec="none", zorder=9))
         for cable in ("line", "load"):
             gx = cp.dsw_gland_x(pump, cable)
             _rect(ax, gx - cp.DSW_GLAND_OD / 2, sz0 - cp.DSW_GLAND_L, cp.DSW_GLAND_OD, cp.DSW_GLAND_L, "#2C2C2C", ec=C_OUT, lw=0.6, z=7)

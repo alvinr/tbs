@@ -167,7 +167,8 @@ Spec'd 2026-11-20, priced as estimates in `parts.py` (generate the worklist to s
   - [ ] On arrival: confirm the MCB14-2 OD is round and 3.8–9.9mm (else 7310K33); cover ≤3.3mm at the switch; base center circle is a boss, not a hole
 - [x] `pump-switches` — master pump switch: McMaster 8002K77 IP68 DPST On-Off toggle, $36.35 (2026-12-08)
 - [x] S-05 / S-03 boxes drawn at the real 3831N13 size (90 × 90 × 90mm) with the 8002K71 toggle and 2 glands underneath, 3D + support detail; clash checks clean (2026-12-08)
-- [ ] Master pump switch 8002K77 needs a panel ≤3.3mm thick, but the EP fascia is 18mm ply — decide its mounting, then draw it at real size (3D model shows a 50 × 46 × 84mm placeholder)
+- [x] Master pump switch in a McMaster 6515N11 IP67 box ($14.77) on the EP fascia, ears up/down, window through the box back + fascia for the terminals; drawn at real size in the electrical model + Sheet 5 (2026-12-08)
+  - [ ] On arrival: 6515N11 and 3831N13 covers ≤3.3mm at the toggle
 - [x] `camlock-dust-cap-2in` → McMaster 5535K44 ×3 (2026-11-30). Tether: retaining chain 2084T629 not yet costed.
 - [x] `ibc-npt-bushing` → Charlotte PVC 08200 4400 ×8, `elbow-45-100` → Charlotte PVC023091000HD ×2, `ptfe-tape` → Harvey 178523 5-pack (2026-11-30).
 - [x] (2026-12-07: closed — the lint gate "3D model label leaders via draw.leader_vec" passes on every model) **Held cascade — apply the label leader rule to every model:** route each model's label `add_text` through `draw.leader_vec()` (40% shorter, capped at `LEADER_MAX` 400mm) — overview, electrical, ibc-stack, lighttrap, mini-tbs, spraybar, walkway, film-plane-mechanism, pinhole-disc-holder (water done 2026-11-30); then a lint gate that every model label leader goes through it.

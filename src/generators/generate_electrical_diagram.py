@@ -20,6 +20,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch
 import os
+from tbs_constants import MSW_DX, MSW_BOX_W, MSW_BOX_H, MSW_BOX_ZC, MSW_BOX_EAR_SPAN, TOGGLE_BUSH_D, TOGGLE_D
 from tbs_constants import IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, draw_pipe_path, LBL_BG
@@ -1647,10 +1648,16 @@ def draw_sheet5():
     dz = EP_DISC_Z
     ax.add_patch(mpatches.Circle((55, dz + 35), DISCONNECT_D / 2, fc="#D43A2F", ec=C_OUT, lw=1.1, zorder=5))
     ax.text(55, dz + 35, "MAIN\nDISC.", ha="center", va="center", fontsize=4.2, fontweight="bold", color="white", zorder=6)
-    msw_x, msw_w, msw_h = 105, 50, 84
-    ax.add_patch(R((msw_x, dz), msw_w, msw_h, fc="#202020", ec=C_OUT, lw=1.1, zorder=5))
-    ax.add_patch(R((msw_x + msw_w / 2 - 8, dz + 40), 16, 34, fc="#C0202A", ec=C_OUT, lw=0.7, zorder=6))
-    ax.text(msw_x + msw_w / 2, dz + msw_h - 9, "MSTR", ha="center", va="center", fontsize=4.0, color="white", fontweight="bold", zorder=7)
+    msw_w, msw_h = MSW_BOX_W, MSW_BOX_H                   # 6515N11 box, ears up/down, 8002K77 toggle seen end-on
+    msw_x, msw_z = MSW_DX - msw_w / 2, MSW_BOX_ZC - msw_h / 2
+    _ear = (MSW_BOX_EAR_SPAN - msw_h) / 2
+    for ez in (msw_z - _ear, msw_z + msw_h):
+        ax.add_patch(R((msw_x + 6, ez), msw_w - 12, _ear, fc="#8A8F94", ec=C_OUT, lw=0.6, zorder=5))
+    ax.add_patch(R((msw_x, msw_z), msw_w, msw_h, fc="#8A8F94", ec=C_OUT, lw=1.1, zorder=5))
+    ax.add_patch(mpatches.Circle((MSW_DX, MSW_BOX_ZC), TOGGLE_BUSH_D / 2, fc="#B8BCC0", ec=C_OUT, lw=0.6, zorder=6))
+    ax.add_patch(mpatches.Circle((MSW_DX, MSW_BOX_ZC), TOGGLE_D / 2, fc="#C0202A", ec="none", zorder=7))
+    ax.text(MSW_DX, msw_z + 7, "MSTR", ha="center", va="center", fontsize=4.0, color="white", fontweight="bold", zorder=7)
+    msw_h = msw_z + msw_h - dz                            # box top, measured from the cluster row (feed + riser land here)
     _pvx = PV_DISC_X - EP_X
     ax.add_patch(R((_pvx, PV_DISC_Z), 70, 70, fc="#D43A2F", ec=C_OUT, lw=1.0, zorder=5))
     ax.add_patch(R((_pvx + 28, PV_DISC_Z + 20), 14, 40, fc="#C0202A", ec=C_OUT, lw=0.7, zorder=6))

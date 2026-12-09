@@ -932,14 +932,26 @@ PULL_SW_X  = (1150, 1205)  # ceiling pull-cord switches D / F, X of each switch 
                            # between the cooler-inlet take-off (X≤1140) and the power panel (X≥1250), clear of the 56° transport swing
                            # (which passes within ~60–80mm of the wall at the ceiling left of X~900 — check_swing_sweep.py)
 PULL_SW_YD = 45           # switch body Yd (cords hang 20mm further out)
+# 8002K-series IP68 toggles (drain S-05/S-03 = 8002K71/K43 SPST, master = 8002K77/K53 DPST — one envelope, McMaster drawing
+# eng-specs/8002K43_Wet-Location Toggle Switch.pdf): body 0.62 × 1.12in, 1.16in behind the panel (screw terminals), 15/32in-32
+# bushing 0.47in long (~0.35in proud of a 0.13in panel), toggle 0.68in × Ø0.24in. Max panel 0.13in (3.3mm).
+TOGGLE_BUSH_D, TOGGLE_BUSH_L = 11.9, 9               # threaded bushing + nuts proud of the cover
+TOGGLE_D, TOGGLE_L = 6.1, 17.3                       # toggle lever Ø × reach beyond the bushing
+TOGGLE_BODY_W, TOGGLE_BODY_H, TOGGLE_BODY_D = 15.7, 28.4, 29.5   # body behind the panel (incl. terminal screws)
 # Drain-pump switch boxes S-05 / S-03 (corridor near-upper board): McMaster 3831N13 IP68 polycarbonate box (McMaster drawing:
-# 3.54 × 3.54in face, 3.56in deep) + 8002K71 IP68 toggle through the cover (15/32in bushing, 0.68in × Ø0.24in toggle) + 2 × 7310K53
-# M20 cord grips in the bottom face (gland envelope below the box is an estimate — no gland drawing on file).
+# 3.54 × 3.54in face, 3.56in deep) + toggle through the cover + 2 × 7310K53 M20 cord grips in the bottom face (gland envelope
+# below the box is an estimate — no gland drawing on file).
 DSW_BOX_W, DSW_BOX_H, DSW_BOX_D = 90, 90, 90.4       # box face width (X) × height (Z) × depth off the board (Yd)
-DSW_TOGGLE_BUSH_D, DSW_TOGGLE_BUSH_L = 11.9, 8       # threaded bushing + nut proud of the cover
-DSW_TOGGLE_D, DSW_TOGGLE_L = 6.1, 17.3               # toggle lever Ø × reach from the cover face
 DSW_GLAND_OD, DSW_GLAND_L = 24, 22                   # M20 cord grip body below the box (est.)
 DSW_GLAND_INSET = 22                                 # each gland's center this far in from the box's −X / +X edge
+# Master pump switch (EP fascia, between the main + PV disconnects): McMaster 6515N11 IP67 polycarbonate box (drawing
+# eng-specs/6515N11_Machine-Mount Submersible Enclosure.pdf: body 2.05 × 1.97in, 1.38in deep, 3.26in across the ears; inside
+# 1.58 × 1.50 × 1.16in) turned ears UP/DOWN so it fits the 75mm gap. Inside depth = the toggle body depth, so the terminals
+# reach the wiring through a window in the box back + fascia (C1/C2 feeds + the switched feed land behind the fascia).
+MSW_DX = 130                                         # box center X from EP_X
+MSW_BOX_W, MSW_BOX_H, MSW_BOX_D = 50, 52, 35         # body width (X) × height (Z) × depth off the fascia (Yd)
+MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T = 83, 5              # ear-to-ear (Z) · ear plate thickness at the back (est.)
+MSW_BOX_ZC = EP_DISC_Z + 42                          # box center Z (1087) — ears Z1046–1128 inside the fascia (Z1000–1145)
 
 # ── Chemistry prep tap (pinhole wall, tees off blue supply line) ─────────────
 TAP_X          = 1130    # tap X (mm) — relocated LEFT of the shelf (battery bank is to the right) [rev13; was 3729]

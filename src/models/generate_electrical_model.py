@@ -171,9 +171,12 @@ _CCT_RUN = ["A", "B", "C1", "C2", "D", "E", "F"]
 CCT_TRUNK_YD = {c: 10 + i * 6 for i, c in enumerate(_CCT_RUN)}   # A=10 … G=40, 6mm apart
 CCT_WIRE_R = 2.5               # thin 12V conductor (was 6 — too fat; made the bundle read as one pipe)
 EP_CTRL_FACE_YD = 100   # EP access-panel front face Yd — the E-stop + master switch SURFACE-MOUNT here (wired from behind)
-MSW_X = EP_X + 130                                    # master pump switch center X (surface-mounted on the access-panel front)
-MSW_LINE = {"C1": (MSW_X - 12, EP_DISC_Z + 64), "C2": (MSW_X + 12, EP_DISC_Z + 39)}   # 2-pole LINE terminals (x, z) on its rear
-MASTER_SW_POS = (MSW_X, EP_CTRL_FACE_YD, EP_DISC_Z + 14)   # its LOAD terminal (rear) — the switched Cct-C feed leaves here
+from tbs_constants import (MSW_DX, MSW_BOX_W, MSW_BOX_H, MSW_BOX_D, MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T, MSW_BOX_ZC,
+                           TOGGLE_BUSH_D, TOGGLE_BUSH_L, TOGGLE_D, TOGGLE_L)
+MSW_X = EP_X + MSW_DX                                 # master pump switch box center X (6515N11 on the access-panel front)
+# 2-pole LINE terminals (x, z) + the LOAD terminal, each through its own fascia hole inside the box-back window
+MSW_LINE = {"C1": (MSW_X - 10, MSW_BOX_ZC + 12), "C2": (MSW_X + 10, MSW_BOX_ZC + 3)}
+MASTER_SW_POS = (MSW_X, EP_CTRL_FACE_YD, MSW_BOX_ZC - 14)   # its LOAD terminal (rear) — the switched Cct-C feed leaves here
 MSW_LINE_YD = 75                                      # C1/C2 line lane just behind the fascia (back face Yd82)
 _DISC_X = EP_X + 55                       # main disconnect center X
 _PVX = PV_DISC_X + 35                     # PV-disconnect box center X — the green cables land aligned in the box
@@ -334,10 +337,15 @@ def master_switch():
     """The Cct-C master pump cutoff — body + red OFF lever — on the EP, in the reachable disconnect
     cluster (grouped with the main + PV disconnects). SINGLE OWNER — power_core() and the water
     plumbing-panel's standalone view both call this. `MASTER_SW_POS` is its top feed terminal."""
-    _msx, _msz = EP_X + 130, EP_DISC_Z
+    x0, z0, ear = MSW_X - MSW_BOX_W / 2, MSW_BOX_ZC - MSW_BOX_H / 2, (MSW_BOX_EAR_SPAN - MSW_BOX_H) / 2
+    lid = EP_CTRL_FACE_YD + MSW_BOX_D
     return '\n'.join([
-        draw.ruby_box("Master pump switch (Cct C, on EP)", _msx - 25, EP_CTRL_FACE_YD, _msz, 50, 46, 84, color="#202020"),   # SURFACE-mounted on the access-panel front
-        draw.ruby_box("Master switch lever (OFF cutoff)", _msx - 8, EP_CTRL_FACE_YD + 46, _msz + 40, 16, 20, 16, color="#C0202A"),
+        draw.ruby_box("Master pump switch (Cct C, on EP)", x0, EP_CTRL_FACE_YD, z0, MSW_BOX_W, MSW_BOX_D, MSW_BOX_H, color="#8A8F94"),
+        draw.ruby_box("Master switch box ear (upper)", x0, EP_CTRL_FACE_YD, z0 + MSW_BOX_H, MSW_BOX_W, MSW_BOX_EAR_T, ear, color="#8A8F94"),
+        draw.ruby_box("Master switch box ear (lower)", x0, EP_CTRL_FACE_YD, z0 - ear, MSW_BOX_W, MSW_BOX_EAR_T, ear, color="#8A8F94"),
+        draw.ruby_cylinder("Master switch toggle bushing", MSW_X, lid, MSW_BOX_ZC, TOGGLE_BUSH_D / 2, TOGGLE_BUSH_L, color="#B8BCC0", axis="y"),
+        draw.ruby_cylinder("Master switch toggle (OFF cutoff)", MSW_X, lid + TOGGLE_BUSH_L, MSW_BOX_ZC, TOGGLE_D / 2, TOGGLE_L,
+                           color="#C0202A", axis="y"),
     ])
 
 

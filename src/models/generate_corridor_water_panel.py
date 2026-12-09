@@ -1070,8 +1070,8 @@ BV14_Z = 995                          # clips at BV14_Z ± VALVE_CLIP_OFF, both 
 IBC3_TEE = (4835, PORT_TURN_YD_IN, ov.IBC_PALLET_H + 140)   # (4835,1080,290) — foot of the P-02 riser; X clears BV-14's union nut
 # Drain-pump switches S-05 (P-05) / S-03 (P-03) — IP68 toggles in sealed boxes on the near-upper board, each beside its
 # suction valve (they operate together): +X of the BV riser, level with BV-02 / BV-07, clear of their handles (which close toward −X).
-from tbs_constants import (DSW_BOX_W as DSW_W, DSW_BOX_H as DSW_H, DSW_BOX_D as DSW_D, DSW_TOGGLE_BUSH_D, DSW_TOGGLE_BUSH_L,
-                           DSW_TOGGLE_D, DSW_TOGGLE_L, DSW_GLAND_OD, DSW_GLAND_L, DSW_GLAND_INSET)
+from tbs_constants import (DSW_BOX_W as DSW_W, DSW_BOX_H as DSW_H, DSW_BOX_D as DSW_D, TOGGLE_BUSH_D, TOGGLE_BUSH_L,
+                           TOGGLE_D, TOGGLE_L, DSW_GLAND_OD, DSW_GLAND_L, DSW_GLAND_INSET)
 DSW_X = 4810                                           # box −X edge (clear of the BV riser P-clip X4799; pump bodies start X4953)
 DSW_Z0 = {"P-05": 1380, "P-03": 1765}                  # box bottom Z — level with BV-02 (Z1417) / BV-07 (Z1792)
 # Both cables enter through the two bottom-face glands; the one that runs HIGHER under the box takes the +X gland, so the two
@@ -1099,9 +1099,8 @@ def drain_pump_switches():
         z0 = DSW_Z0[pump]
         cx, cz, lid = DSW_X + DSW_W / 2, z0 + DSW_H / 2, face + DSW_D
         p.append(draw.ruby_box(f"{sw} drain-pump switch box ({pump})", DSW_X, face, z0, DSW_W, DSW_D, DSW_H, color="#8A8F94"))
-        p.append(draw.ruby_cylinder(f"{sw} toggle bushing ({pump})", cx, lid, cz, DSW_TOGGLE_BUSH_D / 2, DSW_TOGGLE_BUSH_L,
-                                    color="#B8BCC0", axis="y"))
-        p.append(draw.ruby_cylinder(f"{sw} toggle ({pump})", cx, lid, cz, DSW_TOGGLE_D / 2, DSW_TOGGLE_L, color=draw.C_VALVE, axis="y"))
+        p.append(draw.ruby_cylinder(f"{sw} toggle bushing ({pump})", cx, lid, cz, TOGGLE_BUSH_D / 2, TOGGLE_BUSH_L, color="#B8BCC0", axis="y"))
+        p.append(draw.ruby_cylinder(f"{sw} toggle ({pump})", cx, lid + TOGGLE_BUSH_L, cz, TOGGLE_D / 2, TOGGLE_L, color=draw.C_VALVE, axis="y"))
         for cable in ("line", "load"):
             p.append(draw.ruby_cylinder(f"{sw} cable gland ({cable}, {pump})", dsw_gland_x(pump, cable), DSW_CABLE_YD, z0 - DSW_GLAND_L,
                                         DSW_GLAND_OD / 2, DSW_GLAND_L, color="#2C2C2C"))

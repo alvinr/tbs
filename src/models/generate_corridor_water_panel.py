@@ -1068,11 +1068,16 @@ BV02_Z = _piz("P-05") - 123     # 1379
 BV07_Z = X4_WRAP_Z + 78        # its lower clip on straight pipe above the riser-foot elbow
 BV14_Z = 995                          # clips at BV14_Z ± VALVE_CLIP_OFF, both on the near board (top Z1080)
 IBC3_TEE = (4835, PORT_TURN_YD_IN, ov.IBC_PALLET_H + 140)   # (4835,1080,290) — foot of the P-02 riser; X clears BV-14's union nut
-# Drain-pump switches S-05 (P-05) / S-03 (P-03) — sealed rockers on the near-upper board, each beside its
+# Drain-pump switches S-05 (P-05) / S-03 (P-03) — IP68 toggles in sealed boxes on the near-upper board, each beside its
 # suction valve (they operate together): +X of the BV riser, level with BV-02 / BV-07, clear of their handles (which close toward −X).
-DSW_X, DSW_W, DSW_D, DSW_H = 4810, 50, 45, 75          # box −X edge · width (X) · depth off the board (Yd) · height (Z)
-DSW_Z0 = {"P-05": 1380, "P-03": 1765}                  # box bottom Z — level with BV-02 (Z1417) / BV-07 (Z1792); S-03's load lands level with the P-03 tap
-DSW_LINE_DZ, DSW_LOAD_DZ = {"P-05": 65, "P-03": 10}, {"P-05": 10, "P-03": 65}   # cable entry heights in each box
+from tbs_constants import (DSW_BOX_W as DSW_W, DSW_BOX_H as DSW_H, DSW_BOX_D as DSW_D, DSW_TOGGLE_BUSH_D, DSW_TOGGLE_BUSH_L,
+                           DSW_TOGGLE_D, DSW_TOGGLE_L, DSW_GLAND_OD, DSW_GLAND_L, DSW_GLAND_INSET)
+DSW_X = 4810                                           # box −X edge (clear of the BV riser P-clip X4799; pump bodies start X4953)
+DSW_Z0 = {"P-05": 1380, "P-03": 1765}                  # box bottom Z — level with BV-02 (Z1417) / BV-07 (Z1792)
+# Both cables enter through the two bottom-face glands; the one that runs HIGHER under the box takes the +X gland, so the two
+# never cross. P-05's line arrives from above (upper), P-03's from below (lower).
+DSW_UPPER = {"P-05": "line", "P-03": "load"}
+DSW_RUN_DZ = (30, 60)                                  # upper / lower cable run depth below the gland mouths
 DSW_PANEL_Z = {"P-05": 1445, "P-03": 1615}             # where each line crosses the shirt + rear panel (S-03's runs under the X4 wrap at Z1700)
 DSW_CABLE_YD = 1085                                   # switch-cable lane, in front of the board
 DSW_CABLE_X = SHIRT_X - 11.5                         # vertical lane between the pump backs and the shirt face
@@ -1080,14 +1085,26 @@ DSW_LOAD_YD = 1165                                    # load-lead vertical lane 
 DSW_LINE_YD = {"P-05": CTR_Y + 20, "P-03": CTR_Y + 32}   # line-lead lanes off the dist block, clear of the feed drop at CTR_Y
 
 
+def dsw_gland_x(pump, cable):
+    """X of the bottom-face gland a drain-switch cable ('line' / 'load') enters through."""
+    upper = DSW_UPPER[pump] == cable
+    return DSW_X + (DSW_W - DSW_GLAND_INSET if upper else DSW_GLAND_INSET)
+
+
 def drain_pump_switches():
-    """S-05 / S-03 sealed rocker switches (surface box + red rocker) on the near-upper board."""
+    """S-05 / S-03: McMaster 3831N13 box on the near-upper board, 8002K71 toggle out of the cover, 2 M20 glands underneath."""
     p = []
     face = YD_NEAR + EQT
     for pump, sw in (("P-05", "S-05"), ("P-03", "S-03")):
         z0 = DSW_Z0[pump]
-        p.append(draw.ruby_box(f"{sw} drain-pump switch box ({pump})", DSW_X, face, z0, DSW_W, DSW_D, DSW_H, color="#2C2C2C"))
-        p.append(draw.ruby_box(f"{sw} rocker ({pump})", DSW_X + 12, face + DSW_D, z0 + 20, DSW_W - 24, 6, DSW_H - 40, color=draw.C_VALVE))
+        cx, cz, lid = DSW_X + DSW_W / 2, z0 + DSW_H / 2, face + DSW_D
+        p.append(draw.ruby_box(f"{sw} drain-pump switch box ({pump})", DSW_X, face, z0, DSW_W, DSW_D, DSW_H, color="#8A8F94"))
+        p.append(draw.ruby_cylinder(f"{sw} toggle bushing ({pump})", cx, lid, cz, DSW_TOGGLE_BUSH_D / 2, DSW_TOGGLE_BUSH_L,
+                                    color="#B8BCC0", axis="y"))
+        p.append(draw.ruby_cylinder(f"{sw} toggle ({pump})", cx, lid, cz, DSW_TOGGLE_D / 2, DSW_TOGGLE_L, color=draw.C_VALVE, axis="y"))
+        for cable in ("line", "load"):
+            p.append(draw.ruby_cylinder(f"{sw} cable gland ({cable}, {pump})", dsw_gland_x(pump, cable), DSW_CABLE_YD, z0 - DSW_GLAND_L,
+                                        DSW_GLAND_OD / 2, DSW_GLAND_L, color="#2C2C2C"))
     return p
 
 

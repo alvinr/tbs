@@ -932,6 +932,14 @@ PULL_SW_X  = (1150, 1205)  # ceiling pull-cord switches D / F, X of each switch 
                            # between the cooler-inlet take-off (X≤1140) and the power panel (X≥1250), clear of the 56° transport swing
                            # (which passes within ~60–80mm of the wall at the ceiling left of X~900 — check_swing_sweep.py)
 PULL_SW_YD = 45           # switch body Yd (cords hang 20mm further out)
+# Drain-pump switch boxes S-05 / S-03 (corridor near-upper board): McMaster 3831N13 IP68 polycarbonate box (McMaster drawing:
+# 3.54 × 3.54in face, 3.56in deep) + 8002K71 IP68 toggle through the cover (15/32in bushing, 0.68in × Ø0.24in toggle) + 2 × 7310K53
+# M20 cord grips in the bottom face (gland envelope below the box is an estimate — no gland drawing on file).
+DSW_BOX_W, DSW_BOX_H, DSW_BOX_D = 90, 90, 90.4       # box face width (X) × height (Z) × depth off the board (Yd)
+DSW_TOGGLE_BUSH_D, DSW_TOGGLE_BUSH_L = 11.9, 8       # threaded bushing + nut proud of the cover
+DSW_TOGGLE_D, DSW_TOGGLE_L = 6.1, 17.3               # toggle lever Ø × reach from the cover face
+DSW_GLAND_OD, DSW_GLAND_L = 24, 22                   # M20 cord grip body below the box (est.)
+DSW_GLAND_INSET = 22                                 # each gland's center this far in from the box's −X / +X edge
 
 # ── Chemistry prep tap (pinhole wall, tees off blue supply line) ─────────────
 TAP_X          = 1130    # tap X (mm) — relocated LEFT of the shelf (battery bank is to the right) [rev13; was 3729]

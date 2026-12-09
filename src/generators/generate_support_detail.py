@@ -122,10 +122,15 @@ def draw_board(ax, spec):
         leader(ax, X0 + 40, hz, X0 - 30, hz, hlabel, fs=6.0, color=hc,
                ha="right", va="center", font=FONT, bbox=LBL_BG)
 
-    # drain-pump switches (sealed rocker in a surface box), located by their −X / bottom edges
+    # drain-pump switches (3831N13 box, 8002K71 toggle seen end-on, 2 M20 glands under), located by their −X / bottom edges
     for i, (slabel, sz0) in enumerate(switches):
-        _rect(ax, cp.DSW_X, sz0, cp.DSW_W, cp.DSW_H, "#2C2C2C", ec=C_OUT, lw=1.0, z=7)
-        _rect(ax, cp.DSW_X + 12, sz0 + 20, cp.DSW_W - 24, cp.DSW_H - 40, "#C0392B", ec="none", lw=0, z=8)
+        pump = "P-05" if i == 0 else "P-03"
+        _rect(ax, cp.DSW_X, sz0, cp.DSW_W, cp.DSW_H, "#8A8F94", ec=C_OUT, lw=1.0, z=7)
+        ax.add_patch(Circle((cp.DSW_X + cp.DSW_W / 2, sz0 + cp.DSW_H / 2), cp.DSW_TOGGLE_BUSH_D / 2, fc="#B8BCC0", ec=C_OUT, lw=0.8, zorder=8))
+        ax.add_patch(Circle((cp.DSW_X + cp.DSW_W / 2, sz0 + cp.DSW_H / 2), cp.DSW_TOGGLE_D / 2, fc="#C0392B", ec="none", zorder=9))
+        for cable in ("line", "load"):
+            gx = cp.dsw_gland_x(pump, cable)
+            _rect(ax, gx - cp.DSW_GLAND_OD / 2, sz0 - cp.DSW_GLAND_L, cp.DSW_GLAND_OD, cp.DSW_GLAND_L, "#2C2C2C", ec=C_OUT, lw=0.6, z=7)
         leader(ax, cp.DSW_X + cp.DSW_W, sz0 + cp.DSW_H / 2, X1 + 80, sz0 + cp.DSW_H / 2 + (25 if i else -25), slabel,
                fs=6.0, color=C_OUT, ha="left", va="center", font=FONT, bbox=LBL_BG)
         draw_dim_v(ax, cp.DSW_X + cp.DSW_W + 20 + 40 * i, z0, sz0, f"{sz0 - z0:.0f}mm", offset=10, fs=6.0, right=True, font=FONT)
@@ -173,7 +178,7 @@ def draw_sheet1():
         "2. Each board carried on 4 steel L-brackets — one-piece 1×1×3/16 angle, TEK-screwed to the post inner faces (top + bottom) — see Sheet 2.",
         "3. Risers clamped with cushioned 3/4\" P-clips at the marked rows (2 per riser; the near-upper board takes 4).",
         "4. Steel tab = L-bracket landing leg (face-on); brackets set 35mm in from each board edge.",
-        f"5. Near-upper board: drain-pump switches S-05 / S-03 — sealed IP67 rockers in {cp.DSW_W}×{cp.DSW_H}mm surface boxes, screwed to the ply beside the valve each one works with (S-05 level with BV-02, S-03 level with BV-07).",
+        f"5. Near-upper board: drain-pump switches S-05 / S-03 — McMaster 8002K71 IP68 toggles through the cover of {cp.DSW_W}×{cp.DSW_H}×{cp.DSW_D:.0f}mm-deep McMaster 3831N13 IP68 boxes (cables in through 2 × M20 7310K53 glands in the bottom face), screwed to the ply beside the valve each one works with (S-05 level with BV-02, S-03 level with BV-07).",
     ], 0.0, 1.0, 0.15, fs=7.2, title_fs=7.6, width=1.0, wrap=120, font=FONT)
 
     ax_tb = fig.add_axes([0.04, 0.008, 0.92, 0.045])

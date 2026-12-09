@@ -747,20 +747,21 @@ def panel_power(include_switch=True, part="all"):
         # Drain pumps P-05 / P-03 are switched locally: bus → through the panel + shirt → the S-05 / S-03
         # switch on the near-upper board (line) → back behind the pump → pump tap (load).
         p += cp.drain_pump_switches()
-        sw_x = cp.DSW_X + cp.DSW_W                        # switch box +X face — cables enter here
         pump_bodies = [((cp.PXC - cp.PVB_R, cp.CTR_Y - cp.PVB_R, z0), (cp.PXC + cp.PVB_R, cp.CTR_Y + cp.PVB_R, z0 + cp.PVB_H + cp.PCAP_H))
                        for z0 in cp.PSTACK.values()]          # clip keep-outs: the pump bodies the switch cables run beside
         for pump in ("P-05", "P-03"):
             ly = cp.DSW_LINE_YD[pump]                     # own riser lane off the block, clear of the feed drop (by)
-            zl = cp.DSW_Z0[pump] + cp.DSW_LINE_DZ[pump]
-            zd = cp.DSW_Z0[pump] + cp.DSW_LOAD_DZ[pump]
+            zg = cp.DSW_Z0[pump] - cp.DSW_GLAND_L          # gland mouths, under the box
+            zrun = {c: zg - cp.DSW_RUN_DZ[0 if cp.DSW_UPPER[pump] == c else 1] for c in ("line", "load")}
+            zl, zd = zrun["line"], zrun["load"]
             ztap = cp.PSTACK[pump] + 90
             zp = cp.DSW_PANEL_Z[pump]
+            gl, gd = cp.dsw_gland_x(pump, "line"), cp.dsw_gland_x(pump, "load")
             line = [(BKX, ly, zc - 45), (BKX, ly, zp), (cp.DSW_CABLE_X, ly, zp), (cp.DSW_CABLE_X, cp.DSW_CABLE_YD, zp)]
             if zl != zp:
                 line.append((cp.DSW_CABLE_X, cp.DSW_CABLE_YD, zl))
-            line.append((sw_x, cp.DSW_CABLE_YD, zl))
-            load = [(sw_x, cp.DSW_CABLE_YD, zd), (cp.DSW_CABLE_X, cp.DSW_CABLE_YD, zd), (cp.DSW_CABLE_X, cp.DSW_LOAD_YD, zd)]
+            line += [(gl, cp.DSW_CABLE_YD, zl), (gl, cp.DSW_CABLE_YD, zg)]
+            load = [(gd, cp.DSW_CABLE_YD, zg), (gd, cp.DSW_CABLE_YD, zd), (cp.DSW_CABLE_X, cp.DSW_CABLE_YD, zd), (cp.DSW_CABLE_X, cp.DSW_LOAD_YD, zd)]
             if ztap != zd:
                 load.append((cp.DSW_CABLE_X, cp.DSW_LOAD_YD, ztap))
             load.append((xin, cp.DSW_LOAD_YD, ztap))

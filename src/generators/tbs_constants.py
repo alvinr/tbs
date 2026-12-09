@@ -864,16 +864,24 @@ IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D = 290, 190, 140   # Gratury stainless IP65
 IP65_ENCL_X = 6                  # left edge, from EP_X — just inside the 18mm plywood side lip (lip interior = EP_X+6 .. EP_X+334)
 IP65_ENCL_Z0 = EP_H_LO + 15      # 1165 — bottom; clears the disconnect row (tops ≤ Z1129) and holds the fuse block / busbars / charge fuse (Z1190–1350)
 IP65_ENCL_YD = 12                # back face off the wall (on the EP plywood)
-# Ceiling-circuit wall riser: each circuit leaves its fuse forward inside the IP65 box (clear of the busbars above the
-# fuses), out through a gland in the box top, back across the box top under the MPPT cross-member, and up a vertical
-# 40×25 PVC trunk ON THE WALL (behind the MPPT) into the ceiling trunk — never a free span in the air.
+# Ceiling-circuit wall riser: the circuits leave the 5026 as a ribbon behind the battery − cable, out through glands in
+# the IP65 box top, back across the box top under the MPPT cross-member, and up a vertical 40×25 PVC trunk ON THE
+# WALL (behind the MPPT) into the ceiling trunk — never a free span in the air.
 EP_RISER_X = EP_X + 205                                  # vertical trunk centerline X (right of fuse F, left of the Cct E AC riser)
 EP_RISER_W, EP_RISER_D = 25, 40                          # trunk X width × Yd depth (the ceiling trunk's 40×25 section)
-EP_RISER_EXIT_YD = IP65_ENCL_YD + IP65_ENCL_D - 12       # cables rise inside the box this far out, to the top glands
 EP_RISER_JOG_Z = IP65_ENCL_Z0 + IP65_ENCL_H + 7          # cables cross the box top at this Z, back to the wall
 LED_CH_W, LED_CH_H = 14.9, 6.86   # LED Profiles / Alberko 981ASL ceiling LED channel section (eng-specs/Spec_Sheet_981_Series_NEW_A.pdf)
 MPPT_W, MPPT_D, MPPT_H          = 186, 70, 130   # Victron SmartSolar 100/50 MPPT: 130(h) × 186(w) × 70(d) mm per the Victron manual §9 technical specifications
 FUSEBLK_W, FUSEBLK_D, FUSEBLK_H = 164, 39, 84    # Blue Sea 5026: 6.472×1.518×3.315" = 164(X)×39(Yd,proud)×84(Z), 12-circuit, flip cover + neg bus [datasheet]
+# 5026 terminal layout, scaled from its dimensional drawing (eng-specs/5026.jpg), mounted long axis along X with the
+# NEGATIVE-bus end at −X: offsets along the length are from that end, across the width from the TOP edge (mm).
+FUSEBLK_SLOT_X = (78.5, 90.8, 103.6, 116.4, 129.8, 142.6)   # the 6 slot pairs (slots 1/2 … 11/12)
+FUSEBLK_SCREW_IN = 3.3                                     # #8-32 output screws inset from the long edges (odd top, even bottom)
+FUSEBLK_NEG_X = (36.0, 45.0, 54.6)                         # negative-bus #8-32 screw columns
+FUSEBLK_NEG_Z = (17.0, 25.5, 58.7, 67.2)                   # … and rows (two groups of 6)
+FUSEBLK_NEG_STUD = (14.5, FUSEBLK_H / 2)                   # negative stud
+FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z = 155.0, (21.0, 63.2)   # the two + studs
+FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "E": 8, "C2": 10}   # up circuits on the top edge, down circuits on the bottom
 BUSBAR_L, BUSBAR_W, BUSBAR_H    = 120, 20, 22    # + / − distribution busbars
 DISCONNECT_D, DISCONNECT_H      = 70, 60         # Blue Sea m-Series rotary disconnect (knob)
 CONTACTOR_W, CONTACTOR_D, CONTACTOR_H = 95.25, 51.56, 138.94  # Blue Sea ML-RBS 7700 (eng-specs/7700_7702_7622_7623.jpg), studs down

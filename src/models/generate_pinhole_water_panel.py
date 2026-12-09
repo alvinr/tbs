@@ -697,7 +697,6 @@ def panel_power(include_switch=True, part="all"):
     # the ceiling, passes UNDER the frame's top ring rail at the busbar Yd, and drops straight onto the busbar top.
     cx_clear = DIST_BLOCK_X                           # drop lane: over the busbar, just −X of the rear uprights (5104+)
     urz      = cp.TOP_Z - ov.IBC_FRAME_RHS - 60       # 2185 — under the top ring rail (bottom 2245), above the panel/pumps
-    _rx = fx - 19                                                                           # riser X, clear LEFT of the battery − cable (X1958-1980) AND clear of the Cct-D feed at fuse D (X1926)
     # The X4 waste pickup (P-03 suction) crosses the back of the panel at Z1700 on the spine lane (Yd1167-1188),
     # right through the BKX/by cable drop: the feed + bus jog +Yd around it, between that pipe and the spine face (Yd1206).
     x4z = cp.X4_WRAP_Z
@@ -705,7 +704,8 @@ def panel_power(include_switch=True, part="all"):
     def _jog(top, bot):                               # a vertical drop at (BKX, by) from top to bot, dog-legged around the X4 leg if it is in the way
         hit = bot < x4z < top and abs(by - cp.IBC4_DRAW_YD) < cp.RP + 8
         return [(BKX, by, x4z + 40), (BKX, jog_yd, x4z + 40), (BKX, jog_yd, x4z - 40), (BKX, by, x4z - 40)] if hit else []
-    feed = [(fx, fy, fz), (fx, 60, fz), (_rx, 60, fz), *em.riser_points(_rx, 60, TY), (pwr_edge_x, TY, TZ),   # straight back off the switch LOAD terminal through its fascia hole to Yd60 (behind the C1/C2 line lane at Yd75), jog −X, up through the IP65 box top and the wall riser trunk to the ceiling
+    feed = [(fx, fy, fz), (fx, em.C_FEED_YD, fz), (em.C_FEED_X, em.C_FEED_YD, fz),
+            *em.riser_points(em.C_FEED_X, em.C_FEED_YD, TY, em.C_FEED_JZ), (pwr_edge_x, TY, TZ),   # straight back off the switch LOAD terminal through its fascia hole to Yd60 (behind the C1/C2 line lane at Yd75), jog −X, up through the IP65 box top and the wall riser trunk to the ceiling
             (cx_clear, TY, TZ), (cx_clear, by, TZ), (cx_clear, by, urz),   # ceiling to the clear drop lane, +Yd to the block Yd, DROP to under the rail
             (cx_clear, by, zc + 45)]                       # straight down the chase onto the busbar top
     if part == "all":

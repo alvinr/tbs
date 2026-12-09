@@ -996,8 +996,10 @@ def main():
     label_hits = labels_pass()
     elec_hits = electrical_pass()
     cant_hits = cantilever_pass()
+    cable_hits = cable_pass()
     span_hits = span_pass()
-    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits or span_hits) else 0
+    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits or cable_hits
+                 or span_hits) else 0
 
 
 LABEL_RUBY = r"""
@@ -1127,6 +1129,40 @@ def span_pass():
         tag = "[SPAN-NEW]" if k in new else "[span-allowlisted]"
         print(f"  {tag} {k:48.48s} {L:5.0f}mm free from ({p[0]},{p[1]},{p[2]})")
     return new
+
+
+# ── cables through an electrical part ─────────────────────────────────────────
+# electrical_pass only tests WATER pipes against electrical parts; a cable driven through a fuse block, busbar or
+# contactor was invisible (the EP feeds ran through the 5026 until 2026-12-09).  A cable may only meet a part at its
+# END (landing on a terminal, or through a drilled panel hole next to one): an overlap more than _CABLE_END_MM from
+# both ends of the straight is a cable through the part.
+_CABLE_RUN = re.compile(r"^(Circuit |Cct |Main feed|Battery [+−]|Charge line|PV|5026 neg stud|\(\+\) busbar ->|E-stop)", re.I)
+_CABLE_PART = re.compile(r"fuse block|5026|fuse |busbar|charge-line fuse|mppt|master pump switch|disconnect|contactor|mrbf|"
+                         r"inverter|shore charger|battery \d|e-stop|access panel|cross-member", re.I)
+_CABLE_END_MM = 20.0
+
+
+def cable_pass(bite=1.0):
+    d = json.loads(send_ruby(LABEL_RUBY))
+    parts = [(n, b) for n, b in d["g"] if _CABLE_PART.search(n) and not _CABLE_RUN.search(n)
+             and not any(k in n.lower() for k in ("ghost", "label", "ip65"))]
+    out = {}
+    for cn, cb in d["g"]:
+        if not _CABLE_RUN.search(cn) or cn.endswith("elbow"):
+            continue
+        rep = rep_of({"n": cn, "mn": cb[:3], "mx": cb[3:]})
+        if rep[0] != "seg":
+            continue
+        for pn, pb in parts:
+            ov_ = [min(cb[i + 3], pb[i + 3]) - max(cb[i], pb[i]) for i in range(3)]
+            if all(o > bite for o in ov_):
+                c = tuple((max(cb[i], pb[i]) + min(cb[i + 3], pb[i + 3])) / 2 for i in range(3))
+                if min(_len(_sub(c, e)) for e in (rep[1], rep[2])) > _CABLE_END_MM:
+                    out.setdefault((cn, pn), (min(ov_), tuple(round(x) for x in c)))
+    print(f"cables through an electrical part={len(out)}")
+    for (cn, pn), (o, c) in out.items():
+        print(f"  CABLE {cn:44.44s}\n    x  ELEC  {pn:44.44s}  overlap {o:.0f}mm at ({c[0]},{c[1]},{c[2]})")
+    return out
 
 
 _CANT_PART = re.compile(r"^(Cantilever (Near|Far) \d|RWk center cantilever)")

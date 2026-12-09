@@ -478,7 +478,7 @@ def lighting_wiring():
 
     # Colour-coded branch circuits — OWNED by the electrical model (em's per-circuit routing), so the
     # overview matches electrical.skp instead of re-drawing grey conduits. Each circuit leaves the TOP of
-    # its own coloured fuse and routes to its load. D (safelight) + G (white LED) are the ceiling-lighting
+    # its own coloured fuse's output screw and routes to its load. D (safelight) + G (white LED) are the ceiling-lighting
     # circuits; A/B (fans) are on the Fan-Wiring tag, C (pumps) via the master switch + pw.panel_power,
     # E (cooler/inverter) on the Electrical tag.
     parts.append(em._multi_run("F", em.LED_ENDS))      # 3× white LED
@@ -486,6 +486,7 @@ def lighting_wiring():
     # Cct C: connect fuse C DOWN to the master switch (the switched feed onward to the pumps is drawn by
     # pw.panel_power), so fuse C isn't left unconnected. SINGLE OWNER — shared with the electrical model.
     parts.append(em.cct_c_feed())
+    parts.append(em.circuit_returns())   # − returns + bus links onto the 5026 (SINGLE OWNER — shared with the electrical model)
 
     return '\n'.join(parts)
 

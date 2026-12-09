@@ -18,7 +18,7 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
-from matplotlib.patches import FancyBboxPatch
+from matplotlib.patches import FancyBboxPatch, Circle
 import os
 from tbs_constants import MSW_DX, MSW_BOX_W, MSW_BOX_H, MSW_BOX_ZC, MSW_BOX_EAR_SPAN, TOGGLE_BUSH_D, TOGGLE_D
 from tbs_constants import ESTOP_BTN_D, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, EP_ESTOP_DX, EP_ESTOP_Z, IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
@@ -1682,17 +1682,44 @@ def draw_sheet5():
     # ── IP65 enclosure (fuse block 5026 + busbars + charge fuse) at chest height ──
     ax.add_patch(R((IP65_ENCL_X, IP65_ENCL_Z0), IP65_ENCL_W, IP65_ENCL_H, fc="none", ec="#8A9AA8", lw=1.0, ls=(0, (4, 2)), zorder=3))
     leader(ax, IP65_ENCL_X, IP65_ENCL_Z0 + IP65_ENCL_H - 20, LCX, 1395, f"IP65 enclosure (DC terminals)\n{IP65_ENCL_W}×{IP65_ENCL_H}×{IP65_ENCL_D}mm stainless", fs=5.6, color=C_DIM, ha="right")
-    fb_x0, base_z = 15, eh0 + 40                          # 1190
-    fbase_h, fuse_h = 28, 42
-    ax.add_patch(R((fb_x0, base_z), FUSEBLK_W, fbase_h, fc="#2B2B30", ec=C_OUT, lw=0.9, zorder=4))
-    pitch = FUSEBLK_W / len(CIRCUITS5)
-    bw = pitch * 0.55
-    for i, (lt, nm, fz, wr, ld, col) in enumerate(CIRCUITS5):
-        cx = fb_x0 + (i + 0.5) * pitch
-        ax.add_patch(R((cx - bw / 2, base_z + fbase_h), bw, fuse_h, fc=col, ec=C_OUT, lw=0.7, zorder=5))
-        ax.text(cx, base_z + fbase_h + fuse_h / 2, lt, ha="center", va="center", rotation=90, fontsize=4.6, fontweight="bold", color="white", zorder=6)
-    leader(ax, fb_x0 + 0.5 * pitch - bw / 2, base_z + fbase_h + fuse_h / 2, LCX, 1190, "A–G fuses → loads", fs=5.6, color=C_DIM, ha="right")
-    leader(ax, fb_x0 + 25, base_z, LCX, 1100, "Blue Sea 5026 fuse block\n12-circ (7 used + 5 spare)", fs=5.6, color=C_DIM, ha="right")
+    # ── Blue Sea 5026, COVER OFF — same geometry + terminal routes as the 3D model (em): negative bus (12 screws +
+    #    stud) at the left end, 12 ATO slots, an output screw per slot on its edge, two + studs at the right ──
+    import generate_electrical_model as em
+    from tbs_constants import FUSEBLK_SLOT, FUSEBLK_H
+    ox = -EP_X                                            # sheet X = world X − EP_X
+    fb_x0, base_z = em._FBLK_X0 + ox, em._FBLK_Z0
+    ax.add_patch(R((fb_x0, base_z), FUSEBLK_W, FUSEBLK_H, fc="#4A4A52", ec=C_OUT, lw=0.9, zorder=4))
+    zmid = base_z + FUSEBLK_H / 2
+    ax.add_patch(R((em._slot_xz(1)[0] + ox - 6, zmid - 4), em.POS_STUDS[0][0] - em._slot_xz(1)[0] + 12, 8, fc="#C0392B", ec="none", zorder=4.5))
+    used = {n: c for c, n in FUSEBLK_SLOT.items()}
+    ccol = {lt: col for lt, nm, fz, wr, ld, col in CIRCUITS5}
+    for n in range(1, 13):
+        x, zs = em._slot_xz(n)
+        zf = em._FBLK_Z1 - 18 if n % 2 else em._FBLK_Z0 + 18
+        c = used.get(n)
+        ax.add_patch(R((x + ox - 2.3, zf - 8.5), 4.6, 17, fc=ccol[c] if c else "#9A9A9A", ec=C_OUT, lw=0.4, zorder=5))
+        ax.add_patch(Circle((x + ox, zs), 2.4, fc="#D8D8D8", ec=C_OUT, lw=0.4, zorder=6))
+        if c:
+            ax.text(x + ox, zf, c, ha="center", va="center", rotation=90, fontsize=3.6, fontweight="bold", color="white", zorder=7)
+    for col_ in range(3):
+        for row in range(4):
+            x, _, z = em.neg_screw(col_, row)
+            ax.add_patch(Circle((x + ox, z), 2.4, fc="#202020", ec=C_OUT, lw=0.4, zorder=6))
+    ax.add_patch(Circle((em.NEG_STUD[0] + ox, em.NEG_STUD[2]), 3.2, fc="#202020", ec=C_OUT, lw=0.6, zorder=6))
+    for q in em.POS_STUDS:
+        ax.add_patch(Circle((q[0] + ox, q[2]), 3.2, fc="#C0392B", ec=C_OUT, lw=0.6, zorder=6))
+    top = IP65_ENCL_Z0 + IP65_ENCL_H
+    for c in ("A", "B", "D", "F"):                        # + ribbon off the top-edge screws, to the box-top glands
+        pts = [q for q in em.up_head(c) if q[2] <= top + 1] + [(em.RIB_X[c], em.RIB_YD, top)]
+        ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color=ccol[c], lw=1.1, zorder=7)
+    for pts in em.return_points().values():                # − returns onto the negative-bus screws
+        ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color="#202020", lw=0.6, ls=(0, (3, 1)), zorder=7)
+    for c in ("C1", "E", "C2"):                            # down circuits off the bottom-edge screws
+        x, _, z = em.FUSE_POS[c]
+        ax.plot([x + ox, x + ox], [z, IP65_ENCL_Z0], color=ccol[c], lw=1.1, zorder=7)
+    leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, "Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots (7 used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, em.RIB_X["A"] + ox, top - 25, LCX, 1290, "A·B·D·F out the top edge as a ribbon;\n− returns (dashed) onto the − bus", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, em.FUSE_POS["C1"][0] + ox, IP65_ENCL_Z0 + 6, LCX, 1135, "C1·E·C2 out the bottom edge", fs=5.6, color=C_DIM, ha="right")
     bbp, bbn = eh0 + 170, eh0 + 140
     ax.add_patch(R((15, bbp), BUSBAR_L, BUSBAR_H, fc="#C0392B", ec=C_OUT, lw=0.7, zorder=4))
     ax.add_patch(R((15, bbn), BUSBAR_L, BUSBAR_H, fc="#2C2C2C", ec=C_OUT, lw=0.7, zorder=4))
@@ -1722,11 +1749,15 @@ def draw_sheet5():
     ax.plot([_mcx, _mcx, 55], [MRBF_Z + MRBF_H, dz - 20, dz - 20], color="#8B1A1A", lw=1.5, zorder=3)   # batt(+) via MRBF → main disc
     varrow(ax, 55, dz - 20, dz + 35 - DISCONNECT_D / 2, col="#8B1A1A", lw=1.5)
     ax.text(_mcx + 8, (MRBF_Z + MRBF_H + dz) / 2, "(+) 2/0 · MRBF 200A", ha="left", va="center", fontsize=4.6, color="#8B1A1A", fontweight="bold", rotation=90, zorder=5)
-    ax.plot([55, 55, 15], [dz + 35 + DISCONNECT_D / 2, bbp + 70, bbp + BUSBAR_H], color="#8B1A1A", lw=1.3, zorder=3)  # disc → +bus
+    _mfx = em.MAIN_FEED_X + ox                            # disc → +bus: up under the block, across, up in front of it
+    ax.plot([55, 55, _mfx, _mfx, 15], [dz + 35 + DISCONNECT_D / 2, em._FBLK_Z0 - 18, em._FBLK_Z0 - 18, bbp + BUSBAR_H / 2,
+             bbp + BUSBAR_H / 2], color="#8B1A1A", lw=1.3, zorder=7.5)
     ax.text(24, bbp + 85, "→ (+) bus", ha="left", va="bottom", fontsize=4.6, color="#8B1A1A")
-    c_cx = fb_x0 + 2.5 * pitch                            # Cct-C blade
+    c_cx = em.FUSE_POS["C1"][0] + ox                      # Cct-C1 bottom-edge screw
     ax.plot([c_cx, c_cx, msw_x + msw_w / 2], [base_z, dz + msw_h, dz + msw_h], color=C_CCT_C1, lw=1.3, zorder=3)  # fuse C → master sw
-    varrow(ax, msw_x + msw_w / 2, dz + msw_h, eh1 + 18, col=C_CCT_C1, lw=1.4)
+    _cfx = em.C_FEED_X + ox                               # switched Cct C feed rises in front of the block to the riser
+    ax.plot([msw_x + msw_w / 2, _cfx], [dz + msw_h, dz + msw_h], color=C_CCT_C1, lw=1.4, zorder=7.5)
+    varrow(ax, _cfx, dz + msw_h, eh1 + 18, col=C_CCT_C1, lw=1.4)
     ax.text(EP_RISER_X - EP_X - EP_RISER_W / 2 - 6, eh1 + 62, "→ ceiling → pumps (Sheet 4)", ha="right", va="bottom", fontsize=5.0, color=C_CCT_C1, fontweight="bold")
 
     # ── Fuse schedule table (right, same mm coordinate space) ──

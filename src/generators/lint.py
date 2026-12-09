@@ -593,6 +593,21 @@ def gate_unsupported_spans() -> tuple[bool, list[str]]:
     return True, ["no new unsupported span"]
 
 
+def gate_cables_through_parts() -> tuple[bool, list[str]]:
+    rep = _index_text(_INTERFERENCE_REPORT)
+    if rep is None:
+        return True, ["no interference report yet (the routing gate handles its presence)"]
+    m = re.search(r"cables through an electrical part=(\d+)", rep)
+    if not m:
+        return False, [f"{_INTERFERENCE_REPORT} has no cable-through-part result — re-run the audit and stage it:",
+                       "    python3 src/models/check_interference.py --write && git add src/models/interference-report.txt"]
+    if int(m.group(1)):
+        lines = rep[m.start():].splitlines()[1:1 + 2 * int(m.group(1))]
+        return False, ["cable(s) driven through an electrical part mid-run (fuse block, busbar, contactor…) — re-route:"] + \
+                      ["  " + ln.strip() for ln in lines]
+    return True, ["no cable through an electrical part"]
+
+
 # ── WARNING: un-sanctioned grip-bolt orientation/grip flags ──────────────────
 # check_interference.py --bolts flags every structural through-bolt that is EDGE (< 1.5·D to a member
 # edge — the BC-C/BC-W 3mm-edge class), FLOATING (pierces nothing), or PROJECT (shank runs past the grip).
@@ -1398,6 +1413,7 @@ GATES = [
     ("report editorial gates (American spelling, sources hyperlinked)", gate_editorial),
     ("plumbing routing change ships a refreshed interference report", gate_interference_report),
     ("no pipe/cable hanging in free air (unsupported span > 500mm, via interference report)", gate_unsupported_spans),
+    ("no cable through an electrical part (via interference report)", gate_cables_through_parts),
     ("no NEW cross-file duplicate geometry emitter (ratchet)", gate_emitter_dups),
     ("overview defines no re-grown owned builder (aggregation ratchet)", gate_overview_aggregation),
     ("hand-typed money only goes down (raw $ ratchet)", gate_money_ratchet),

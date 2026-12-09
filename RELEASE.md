@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **Fan louvres → McMaster 5708N17** (NEMA 3R, aluminum mesh filter, 262 × 229mm), $94.07 each (+$158); geometry follows once its drawing is in.
 - **E-stops → McMaster 6741K41, both inside and out ($47.93 ea).** Drawn from its drawing (Ø32mm button 40mm proud, 30 × 46mm body 46mm deep) from one set of constants. The exterior one sits in the 3mm face plate and stops ~7mm inside the wall skin; the interior one now mounts the same way, on a 44 × 70 × 3mm steel plate over a window in the 18mm fascia. Sheet 5 had the interior E-stop 30mm off its 3D position; both now read `EP_ESTOP_DX`. Electrical Sheets 1, 5, 6, 8 and the report follow (+$64).
 - **Battery → Renogy Mini 100Ah self-heating (RBT12100LFP-H-US, $356.99).** 229 × 138 × 213mm, 9.7kg, M8 posts on the top (manual in eng-specs). The design keeps room for two: the packs now stand side by side at the EP column foot (138mm each, 12mm apart, 229mm deep) instead of stacked, leaving 245mm over the posts; the contactor, inverter and disconnect row don't move. Same 1,200Wh per pack, so prints per resupply are unchanged; it charges up to 55 °C (was ~45 °C), so the reports' charge-window figures follow. Electrical Sheets 2, 3, 5, pinhole-wall elevation, floor plan, assembly, line-of-sight, shelf, walkway and weight sheets follow (+$51 over the Core).
 - **S-03 lower cable run raised 10mm** (50mm under the glands) to clear BV-15's handle.

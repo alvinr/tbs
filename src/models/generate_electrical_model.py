@@ -38,8 +38,9 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
+from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_EXIT_YD, EP_RISER_JOG_Z
 from tbs_constants import FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
-from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
+from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
         "Inverter", "Circuit Runs", "Clips", "Lighting", "Labels"]
@@ -160,16 +161,15 @@ def _fuse_cx(i):
 
 
 FUSE_TOP_Z = _FBLK_Z0 + _FBASE_H + _FUSE_H            # cable exits each blade's top terminal
-ENCL_FRONT_YD = ENCL_SHELL_D + 10                    # risers run up the enclosure front (MPPT now sits forward of them, clear)
 # per-circuit fuse terminal (cable origin) = top-centre of that circuit's blade
 FUSE_POS = {c: (_fuse_cx(i), _FUSE_YD + _FUSE_T / 2, FUSE_TOP_Z)
             for i, c in enumerate(FUSE_ORDER)}
 TRUNK_YD = 20                  # conductors hug the pinhole-wall ceiling line
 TRUNK_Z = ov.C_HGT - 13
-# Each circuit runs at its OWN Yd across the width of the 40mm trunk, so they lie SIDE BY SIDE (a cable
-# bundle) instead of coincident on one centerline (which read as crossings).
-_CCT_RUN = ["A", "B", "C1", "C2", "D", "E", "F"]
-CCT_TRUNK_YD = {c: 10 + i * 6 for i, c in enumerate(_CCT_RUN)}   # A=10 … G=40, 6mm apart
+# Each ceiling circuit runs at its OWN Yd across the 40mm trunk (wall riser + ceiling), side by side. Lanes rise
+# with the fuse order (A … F, left → right), so no circuit's jog to the riser crosses another's. C1 = the Cct C
+# pump feed off the master switch (pw.panel_power).
+CCT_TRUNK_YD = {"A": 6, "B": 13, "C1": 20, "D": 27, "F": 34}
 CCT_WIRE_R = 2.5               # thin 12V conductor (was 6 — too fat; made the bundle read as one pipe)
 from tbs_constants import (MSW_DX, MSW_BOX_W, MSW_BOX_H, MSW_BOX_D, MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T, MSW_BOX_ZC,
                            TOGGLE_BUSH_D, TOGGLE_BUSH_L, TOGGLE_D, TOGGLE_L)
@@ -190,6 +190,10 @@ EP_FASCIA_HOLES = [(_DISC_X, EP_DISC_Z + 20, 14),                    # main feed
                    (_PVX - _PV_LEG_DX, _PVD_RZ, 9), (_PVX + _PV_LEG_DX, _PVD_RZ, 9),   # PV feeds in/out of the PV disconnect
                    (MASTER_SW_POS[0], MASTER_SW_POS[2], 7),          # Cct C feed off the master pump switch LOAD
                    (*MSW_LINE["C1"], 9), (*MSW_LINE["C2"], 9)]       # C1 / C2 lines into its two LINE terminals
+PV_JOG_X = _PVX - 42 - 27                 # PV+ steps forward here, short of the PV− drop (_PVX − 42)
+PV_FRONT_YD = MC4_MINUS_Y - 13           # PV+ crossing in front of the 12V riser trunk: between the E-stop link (Yd46) + the PV− (Yd70)
+PV_DROP_X = EP_X + IP65_ENCL_X + IP65_ENCL_W + 15   # PV+ drop: right of the IP65 box, inside the EP side lip
+PV_MPPT_YD = EP_RISER_D + 9               # disconnect → MPPT PV+ lane: clear of the riser trunk + the PV+ bottom run
 MPPT_XM_HOLES = [(_PVX - 4, _MPPT_PV_Z[0], 9), (_PVX - 20, _MPPT_PV_Z[1], 9)]   # PV+ / PV− into the MPPT
 
 
@@ -252,13 +256,19 @@ def _run_points(cct, load):
     tyd = CCT_TRUNK_YD[cct]         # this circuit's OWN lane across the trunk width (side-by-side bundle)
     return _dedup([
         (fx, fy, fz),               # this circuit's fuse top terminal (inside enclosure)
-        (fx, ENCL_FRONT_YD, fz),    # out to the enclosure front face (Yd) — clears the MPPT
-        (fx, ENCL_FRONT_YD, TRUNK_Z),  # rise up the enclosure front to the ceiling (Z)
-        (fx, tyd, TRUNK_Z),         # pull to this circuit's trunk lane (Yd)
+        (fx, EP_RISER_EXIT_YD, fz),   # forward inside the box, clear of the busbars above the fuses
+        *riser_points(fx, EP_RISER_EXIT_YD, tyd),   # out the box top, back to the wall, up the wall trunk
         (lx, tyd, TRUNK_Z),         # run ALONG the ceiling to the load's X (X)
         (lx, lyd, TRUNK_Z),         # cross out toward the load (Yd)
         (lx, lyd, lz),              # drop perpendicular to the load (Z)
     ])
+
+
+def riser_points(x0, y0, lane):
+    """From a cable at (x0, y0) inside the IP65 box: up through a box-top gland, back across the box top to its
+    wall lane, along to the wall trunk and up it to the ceiling — the shared wall riser (x, yd, z)."""
+    jz = EP_RISER_JOG_Z
+    return [(x0, y0, jz), (x0, lane, jz), (EP_RISER_X, lane, jz), (EP_RISER_X, lane, TRUNK_Z)]
 
 
 def _run(cct, load):
@@ -266,7 +276,7 @@ def _run(cct, load):
     run = draw.ruby_pipe_run(f"Circuit {cct} ({CCT[cct][1]})", pts, CCT_WIRE_R, color=CCT[cct][0])
     # P-clips on the out-of-trunk part — the cross off the trunk lane + the drop to the load (the
     # Fan A far-end cross/drop, the Fan B wall drop). The along-ceiling leg sits in the trunk.
-    clips = draw.ruby_clip_run(f"Circuit {cct}", pts[4:])
+    clips = draw.ruby_clip_run(f"Circuit {cct}", pts[-3:])
     return run + ("\n" + clips if clips else "")
 
 
@@ -280,8 +290,7 @@ def _multi_run(cct, ends):
     brs = [_dedup([(x, tyd, TRUNK_Z), (x, yd, TRUNK_Z), (x, yd, z)]) for x, yd, z in ends]
     p = [
         draw.ruby_pipe_run(f"Circuit {cct} feed ({CCT[cct][1]})",
-                         _dedup([(fx, fy, fz), (fx, ENCL_FRONT_YD, fz),
-                                 (fx, ENCL_FRONT_YD, TRUNK_Z), (fx, tyd, TRUNK_Z)]),
+                         _dedup([(fx, fy, fz), (fx, EP_RISER_EXIT_YD, fz), *riser_points(fx, EP_RISER_EXIT_YD, tyd)]),
                          CCT_WIRE_R, color=col),
         draw.ruby_pipe_run(f"Circuit {cct} ceiling spine ({CCT[cct][1]})",     # the end fixtures' drops bend off the spine itself
                          _dedup(brs[0][::-1] + (brs[-1] if len(brs) > 1 else [])), CCT_WIRE_R, color=col),
@@ -384,7 +393,7 @@ def power_core(external_links=True, links_only=False):
     # IP65 enclosure — ghosted weatherproof box over the fuse block + busbars + charge fuse (the DC
     # distribution terminals that need sealing), mounted ON the plywood (its back IS the plywood). The
     # MPPT, main disconnect, battery and inverter mount on the plywood outside it.
-    p.append(draw.ruby_box("IP65 enclosure (ghosted, fuse block + busbars)", EP_X + IP65_ENCL_X, 12, IP65_ENCL_Z0,
+    p.append(draw.ruby_box("IP65 enclosure (ghosted, fuse block + busbars)", EP_X + IP65_ENCL_X, IP65_ENCL_YD, IP65_ENCL_Z0,
                          IP65_ENCL_W, IP65_ENCL_D, IP65_ENCL_H, color=draw.C_STEEL, alpha=0.12))
     # MPPT mounts on a plywood CROSS MEMBER that SPANS the two EP side lips (housed in a 9mm rebate in
     # each), exactly like the access panel below — NOT its own little sub-panel. Transparent, so the gear
@@ -411,16 +420,23 @@ def power_core(external_links=True, links_only=False):
     # pairs + orange AC crossover). The two runs stay clear on their own Yd lanes: green shallow (22),
     # grey deep (46); both sit INSIDE the box, not along the bottom edge.
     ext_links = []
+    # The PV+ keeps OUT of the IP65 box and clear of the 12V wall riser trunk: it steps forward (PV_FRONT_YD) to
+    # cross in front of the trunk, drops on the wall RIGHT of the box (PV_DROP_X, inside the EP side lip), and
+    # runs back along the bottom to the disconnect.
     _pvp1 = _dedup([(MC4_PLUS_X, MC4_PLUS_Y, MC4_BUS_Z0),
                     (MC4_PLUS_X, MC4_PLUS_Y, MC4_FEED_Z),        # drop to the feed-run height, on the shallow Yd lane
-                    (_pvx - PV_LEG_DX, MC4_PLUS_Y, MC4_FEED_Z),  # run +x inside the hood, out its +x side toward the disconnect
-                    (_pvx - PV_LEG_DX, MC4_PLUS_Y, _pvd_rz),
+                    (PV_JOG_X, MC4_PLUS_Y, MC4_FEED_Z),          # run +x along the wall, short of the PV− drop
+                    (PV_JOG_X, PV_FRONT_YD, MC4_FEED_Z),         # step forward, in front of the riser trunk
+                    (PV_DROP_X, PV_FRONT_YD, MC4_FEED_Z),
+                    (PV_DROP_X, MC4_PLUS_Y, MC4_FEED_Z),         # back to the wall right of the IP65 box
+                    (PV_DROP_X, MC4_PLUS_Y, _pvd_rz),            # down the wall between the box and the side lip
+                    (_pvx - PV_LEG_DX, MC4_PLUS_Y, _pvd_rz),     # −x under the box to the disconnect
                     (_pvx - PV_LEG_DX, EP_CTRL_FACE_YD, _pvd_rz)])     # land LEFT of the box mid, on the REAR
     ext_links.append(draw.ruby_pipe_run("PV feed (MC4 -> array disconnect, top)", _pvp1, 6, color="#2D7A2D"))
     _pvp2 = _dedup([(_pvx + PV_LEG_DX, EP_CTRL_FACE_YD, _pvd_rz),      # off the disconnect REAR, RIGHT of the box mid
-                    (_pvx + PV_LEG_DX, 45, _pvd_rz),                   # back BEHIND the panel (leaves the switch from the rear, like the MC4 feed)
-                    (_pvx + PV_LEG_DX, 45, _MPPT_PV_Z[0]),     # up behind, to the MPPT height
-                    (_pvx - 4, 45, _MPPT_PV_Z[0]),      # −X behind, to the MPPT X
+                    (_pvx + PV_LEG_DX, PV_MPPT_YD, _pvd_rz),           # back BEHIND the panel (leaves the switch from the rear, like the MC4 feed)
+                    (_pvx + PV_LEG_DX, PV_MPPT_YD, _MPPT_PV_Z[0]),     # up behind, to the MPPT height
+                    (_pvx - 4, PV_MPPT_YD, _MPPT_PV_Z[0]),      # −X behind (in front of the riser trunk), to the MPPT X
                     (_pvx - 4, EP_CTRL_FACE_YD, _MPPT_PV_Z[0])])   # forward through the cross-member into the MPPT back
     ext_links.append(draw.ruby_pipe_run("PV feed (array disconnect -> MPPT, top)", _pvp2, 6, color="#2D7A2D"))
     # PV − feed (grey): the array negative from the MC4 − bus up to the MPPT PV− input (parallels the
@@ -838,8 +854,11 @@ def cable_trunking():
     cxs = [LOADS[c][0] for c in ("A", "B", "C1", "E")] + \
           [e[0] for e in LED_ENDS + SAFE_ENDS] + [_FBLK_X0, _FBLK_X0 + FUSEBLK_W]
     tx0, tx1 = min(cxs) - 40, max(cxs) + 40
-    return draw.ruby_box("Cable Trunking (40x25 PVC)", tx0, 0, ov.C_HGT - 25, tx1 - tx0, 40,
-                       25, color=draw.C_TRUNK)
+    return '\n'.join([draw.ruby_box("Cable Trunking (40x25 PVC)", tx0, 0, ov.C_HGT - 25, tx1 - tx0, 40,
+                                    25, color=draw.C_TRUNK),
+                      draw.ruby_box("Cable riser trunking (40x25 PVC, on the wall)", EP_RISER_X - EP_RISER_W / 2, 0,
+                                    EP_RISER_JOG_Z + 10, EP_RISER_W, EP_RISER_D, ov.C_HGT - 25 - (EP_RISER_JOG_Z + 10),
+                                    color=draw.C_TRUNK)])
 
 
 def conduit_clips():
@@ -859,6 +878,13 @@ def conduit_clips():
         sx = tx0 + (tx1 - tx0) * i / (n - 1)
         p.append(draw.ruby_box("Trunk saddle clip", sx - 6, -4, ov.C_HGT - 28,
                                12, 48, 31, color=C_CLIP))
+    # Wall riser trunk saddle straps — ~500mm centres up the wall from the IP65 box to the ceiling trunk.
+    rz0, rz1 = EP_RISER_JOG_Z + 40, ov.C_HGT - 60
+    n = max(2, round((rz1 - rz0) / 500.0) + 1)
+    for i in range(n):
+        sz = rz0 + (rz1 - rz0) * i / (n - 1)
+        p.append(draw.ruby_box("Riser trunk saddle clip", EP_RISER_X - EP_RISER_W / 2 - 3, -4, sz - 6,
+                               EP_RISER_W + 6, EP_RISER_D + 8, 12, color=C_CLIP))
     # (The circuit DROP clips — Fan A far-end cross/drop, Fan B wall drop — are emitted by _run()
     # itself, on the run's own point-list, so they can't drift off the conductor.)
     return '\n'.join(p)

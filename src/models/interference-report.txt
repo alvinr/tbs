@@ -1,5 +1,5 @@
-routing-sources-sha: 83b96a82ec6f
-model=overview  pipes=1552 solids=610  interferences=0
+routing-sources-sha: 40f6ce2ce32e
+model=overview  pipes=1582 solids=610  interferences=0
 pipe-on-pipe crossings=1
   PIPE  Brown tap -> P-05 inlet                     
     x  PIPE  Cct C P-05 switch load (S-05 -> P-05)         cross (4834,1082,1302)  centerline 7mm < 17mm
@@ -9,6 +9,11 @@ valve clashes (body, union nut, handle, closed-handle sweep)=0
 label tips off their part=0
 pipes through an electrical part=0
 parts inside a walkway cantilever=0
+unsupported spans (>500mm)=0 new, 4 allowlisted
+  [span-allowlisted] X1 fill -> IBC-1 top cap                           660mm free from (4798,597,2346)
+  [span-allowlisted] DV-01 recycle -> IBC-3 top cap                     630mm free from (4748,655,1108)
+  [span-allowlisted] Fill tee -> IBC-2 top cap                          590mm free from (4867,1263,2346)
+  [span-allowlisted] Waste merge -> IBC-4 top cap                       560mm free from (5443,1165,1108)
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
 grip-bolt orientation/grip flags: 23  (0 OPEN, 23 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)

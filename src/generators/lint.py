@@ -575,6 +575,24 @@ def gate_interference_report() -> tuple[bool, list[str]]:
     return True, [f"interference report current with routing sources (sha {expected})"]
 
 
+# ── GATE: no NEW unsupported span ────────────────────────────────────────────
+# check_interference.span_pass walks every straight pipe/cable leaf in the live model and reports any stretch
+# > 500mm that touches no clip, trunk, wall or board (a run hanging in free air — invisible to the clash
+# audit). The committed report must carry its result, and no span outside span_allowlist.txt.
+def gate_unsupported_spans() -> tuple[bool, list[str]]:
+    rep = _index_text(_INTERFERENCE_REPORT)
+    if rep is None:
+        return True, ["no interference report yet (the routing gate handles its presence)"]
+    if "unsupported spans (" not in rep:
+        return False, [f"{_INTERFERENCE_REPORT} has no unsupported-span result — re-run the audit and stage it:",
+                       "    python3 src/models/check_interference.py --write && git add src/models/interference-report.txt"]
+    new = [ln.strip() for ln in rep.splitlines() if "[SPAN-NEW]" in ln]
+    if new:
+        return False, ["pipe/cable run(s) hanging in free air (> 500mm with no clip, trunk, wall or board) — "
+                       "route them along a surface or add supports, then re-run --write:"] + ["  " + n for n in new]
+    return True, ["no new unsupported span"]
+
+
 # ── WARNING: un-sanctioned grip-bolt orientation/grip flags ──────────────────
 # check_interference.py --bolts flags every structural through-bolt that is EDGE (< 1.5·D to a member
 # edge — the BC-C/BC-W 3mm-edge class), FLOATING (pierces nothing), or PROJECT (shank runs past the grip).
@@ -1379,6 +1397,7 @@ GATES = [
     ("section totals reconcile with parts registry (source of record)", gate_registry_reconcile),
     ("report editorial gates (American spelling, sources hyperlinked)", gate_editorial),
     ("plumbing routing change ships a refreshed interference report", gate_interference_report),
+    ("no pipe/cable hanging in free air (unsupported span > 500mm, via interference report)", gate_unsupported_spans),
     ("no NEW cross-file duplicate geometry emitter (ratchet)", gate_emitter_dups),
     ("overview defines no re-grown owned builder (aggregation ratchet)", gate_overview_aggregation),
     ("hand-typed money only goes down (raw $ ratchet)", gate_money_ratchet),

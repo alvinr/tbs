@@ -236,7 +236,7 @@ Top-down floor plan (1:60 scale) showing all component positions, conduit routes
 
 **Single distribution gauge — 12 AWG.** Every load circuit (A, B, C1, C2, D, F) and the E-stop control loop are wired in **one hook-up gauge, 12 AWG**, deliberately over-rated for the low-current circuits (fans, safelight, pumps at ≤7.5 A) so the installer never has to decide which gauge goes where — one spool covers everything dry. The gauge is set by the two 15 A circuits (C1 feed, F), and the others simply carry it. The only exceptions are *specialized cables* (not gauge choices): Circuit **E**'s 40 A inverter DC feed stays **10 AWG** (ampacity); the battery main is **2/0** and the MPPT charge lead **6 AWG**; the wet-zone pump branches use **14 AWG tinned marine duplex**, the Fan-B swing jumper is a **16 AWG silicone-flex** coiled lead (for the repeated swing), and the exterior cooler cord is **SJOOW** — each a distinct cable type for its job.
 
-**Conduit:** All DC wiring in gray corrugated conduit (Panduit or equivalent). Route in flat-profile cable trunking along the top corner rail of the container (40 × 25mm PVC trunking, UV-stabilized). The flat profile is the compelling choice here because its 40mm width lets all **7 load circuits lie side-by-side in a single duct** along the corner rail — a round conduit sized for the same bundle would protrude much further into the already-tight interior — and the open channel with a snap-on cover lets the cables lay in (and be added or re-routed) without fishing.
+**Conduit:** All DC wiring in gray corrugated conduit (Panduit or equivalent). Route in flat-profile cable trunking along the top corner rail of the container (40 × 25mm PVC trunking, UV-stabilized). The flat profile is the compelling choice here because its 40mm width lets **every ceiling circuit lie side-by-side in a single duct** along the corner rail — a round conduit sized for the same bundle would protrude much further into the already-tight interior — and the open channel with a snap-on cover lets the cables lay in (and be added or re-routed) without fishing. From the EP, the ceiling circuits (A, B, C, D, F) leave the IP65 enclosure through cable glands in its top, cross the enclosure top back to the wall, and climb a vertical run of the same 40 × 25mm trunking fixed to the wall behind the MPPT into the ceiling trunk; no conductor spans free air. The PV feed from the MC4 inlet stays outside the enclosure: it crosses in front of that riser trunk and drops on the wall to the right of the enclosure to reach the PV disconnect (Sheet 5).
 
 **Connectors:**
 - Interior connections: Anderson Powerpole 30A (red/black) — tool-free, industry standard for 12V DC
@@ -370,10 +370,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,069<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,147<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$262<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,567<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,645<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

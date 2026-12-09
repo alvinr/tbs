@@ -1,0 +1,8 @@
+# Runs with an unsupported straight span > 500mm that predate the span check (2026-12-09).
+# check_interference.span_pass fails on any span NOT listed here. Remove a line once its run is supported.
+# Tote-top hoses: they cross the IBC tote tops / the gap between stacked totes clear of any solid
+# (docs/TODO.md: support or re-route).
+X1 fill -> IBC-1 top cap
+DV-01 recycle -> IBC-3 top cap
+Fill tee -> IBC-2 top cap
+Waste merge -> IBC-4 top cap

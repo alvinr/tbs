@@ -823,7 +823,8 @@ def draw_sheet2():
                 solid_capstyle="round", zorder=z)
 
     for cct in ("A", "B"):                                   # fans: fuse → trunk → across the ceiling → down onto the load
-        plan_run(em._run_points(cct, em.LOADS[cct])[3:], em.CCT[cct][0])
+        _pts = em._run_points(cct, em.LOADS[cct])
+        plan_run(_pts[next(k for k, q in enumerate(_pts) if q[2] == em.TRUNK_Z):], em.CCT[cct][0])
     plan_run([(FA_X - ix(0) - 110, FAN_A_YD), (em.LOADS["A"][0], FAN_A_YD)], em.CCT["A"][0])   # Fan A body → the wall symbol
     bx, by_, _ = em.fan_b_flex_points()[0]                   # Fan B: wall box + coiled cord out to the fan on the swinging panel
     ax.add_patch(mpatches.Rectangle((ix(bx - 40), OY + wt), 80, 60, fc=em.CCT["B"][0], ec=C_OUT, lw=0.8, zorder=6))
@@ -1598,6 +1599,7 @@ def draw_sheet5():
     internal feed one-line and a fuse schedule. BOTH axes are real mm: panel-relative X (0 = panel left = EP_X),
     Z = real height. Component sizes/positions read from tbs_constants (same as the 3D).
     """
+    from tbs_constants import EP_RISER_X, EP_RISER_W, EP_RISER_JOG_Z
     from tbs_constants import (IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_LO, EP_H_HI, EP_W, EP_COL_W, EP_X, MPPT_W, MPPT_H,
                                FUSEBLK_W, BUSBAR_L, BUSBAR_H, DISCONNECT_D, C_BATT,
                                BA_H_LO, BA_H_HI, BA_W, BA_X, BA_PACK_W, BA_STACK_Z2, BA_SHELF_T, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_H, CONTACTOR_X, MRBF_X, MRBF_Z, MRBF_L, INVERTER_X,
@@ -1707,6 +1709,14 @@ def draw_sheet5():
     varrow(ax, 60, eh1 + 30, mz + MPPT_H, col=C_GND)
     ax.text(60, eh1 + 36, "PV IN · 10 AWG", ha="center", va="bottom", fontsize=5.6, color=C_GND, fontweight="bold")
 
+    # ── ceiling-circuit wall riser: out the IP65 box-top glands, back across the box top, up a 40×25 PVC trunk
+    #    on the wall (behind the MPPT — hidden) to the ceiling trunk ──
+    _rx0, _rz0 = EP_RISER_X - EP_X - EP_RISER_W / 2, EP_RISER_JOG_Z + 10
+    ax.add_patch(R((_rx0, _rz0), EP_RISER_W, eh1 + 60 - _rz0, fc="#E8E8E8", ec=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=2.5))
+    varrow(ax, _rx0 + EP_RISER_W / 2, eh1 + 40, eh1 + 85, col=C_OUT, lw=1.0)
+    ax.text(_rx0 + EP_RISER_W + 8, eh1 - 20, "40×25 PVC riser\ntrunk on the wall\n(behind the MPPT)\n→ ceiling trunk:\nCct A, B, C, D, F", ha="left", va="center",
+            fontsize=4.8, color=C_DIM, zorder=6, bbox=dict(fc="white", ec="none", pad=0.5))
+
     # ── feed one-line ──
     _mcx = _mx + MRBF_L / 2
     ax.plot([_mcx, _mcx, 55], [MRBF_Z + MRBF_H, dz - 20, dz - 20], color="#8B1A1A", lw=1.5, zorder=3)   # batt(+) via MRBF → main disc
@@ -1717,7 +1727,7 @@ def draw_sheet5():
     c_cx = fb_x0 + 2.5 * pitch                            # Cct-C blade
     ax.plot([c_cx, c_cx, msw_x + msw_w / 2], [base_z, dz + msw_h, dz + msw_h], color=C_CCT_C1, lw=1.3, zorder=3)  # fuse C → master sw
     varrow(ax, msw_x + msw_w / 2, dz + msw_h, eh1 + 18, col=C_CCT_C1, lw=1.4)
-    ax.text(msw_x + msw_w / 2 + 6, eh1 + 40, "→ ceiling → pumps (Sheet 4)", ha="left", va="top", fontsize=5.0, color=C_CCT_C1, fontweight="bold")
+    ax.text(EP_RISER_X - EP_X - EP_RISER_W / 2 - 6, eh1 + 62, "→ ceiling → pumps (Sheet 4)", ha="right", va="bottom", fontsize=5.0, color=C_CCT_C1, fontweight="bold")
 
     # ── Fuse schedule table (right, same mm coordinate space) ──
     tx = 500

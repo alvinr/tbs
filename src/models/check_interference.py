@@ -996,7 +996,8 @@ def main():
     label_hits = labels_pass()
     elec_hits = electrical_pass()
     cant_hits = cantilever_pass()
-    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits) else 0
+    span_hits = span_pass()
+    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits or span_hits) else 0
 
 
 LABEL_RUBY = r"""
@@ -1049,6 +1050,83 @@ def electrical_pass(bite=0.5):
     for pn, en, o in uniq:
         print(f"  PIPE  {pn:44.44s}\n    x  ELEC  {en:44.44s}  overlap {o:.0f}mm")
     return uniq
+
+
+# ── unsupported spans ─────────────────────────────────────────────────────────
+# A clash audit can't see a run hanging in free air — it overlaps nothing (the EP ceiling-circuit risers climbed
+# 1.1m in the air, 175mm off the wall, from 2026-07-06 to 2026-12-09).  Every straight pipe/cable leaf longer than
+# _SPAN_MAX is walked in _SPAN_STEP steps; a point is SUPPORTED when it is inside a small solid (a clip, trunk,
+# enclosure, fitting: smallest side <= _SPAN_SMALL) or within its radius + _SPAN_GAP of any solid's surface (a
+# wall, panel or board it is fixed against).  Any unsupported stretch > _SPAN_MAX is reported; a run not in
+# span_allowlist.txt is NEW and fails.
+_SPAN_MAX, _SPAN_STEP, _SPAN_GAP, _SPAN_SMALL = 500.0, 10.0, 10.0, 200.0
+_SPAN_SUPPORT = re.compile(r"clip|saddle|strap|hanger|trunk|bracket|standoff|block|cleat|conduit", re.I)
+_SPAN_NOT_SUPPORT = re.compile(r"context|label|scale|person|zone|envelope|swing|depth ref|exclusion|sweep|"
+                               r"ghost load|clearance", re.I)
+_SPAN_EXEMPT = re.compile(r"dip tube", re.I)          # hangs inside its tote from the cap, by design
+SPAN_ALLOWLIST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "span_allowlist.txt")
+
+
+def _span_allowed():
+    if not os.path.exists(SPAN_ALLOWLIST):
+        return set()
+    return {ln.split("#")[0].strip() for ln in open(SPAN_ALLOWLIST, encoding="utf-8")} - {""}
+
+
+def span_pass():
+    d = json.loads(send_ruby(LABEL_RUBY))
+    leaves, sups = [], []
+    for n, b in d["g"]:
+        if _SPAN_SUPPORT.search(n) and not _SPAN_NOT_SUPPORT.search(n):
+            sups.append(b)
+            continue
+        if classify(n)[0] == "pipe" or is_run(n):
+            if not n.endswith("elbow") and not _SPAN_EXEMPT.search(n):
+                rep = rep_of({"n": n, "mn": b[:3], "mx": b[3:]})
+                if rep[0] == "seg":
+                    leaves.append((n, rep))
+        elif not _SPAN_NOT_SUPPORT.search(n):
+            sups.append(b)
+
+    def supported(p, r):
+        for b in sups:
+            out = [max(b[i] - p[i], 0, p[i] - b[i + 3]) for i in range(3)]
+            dist = sum(o * o for o in out) ** 0.5
+            if dist > 0:
+                if dist <= r + _SPAN_GAP:
+                    return True
+            elif (min(b[i + 3] - b[i] for i in range(3)) <= _SPAN_SMALL
+                  or min(min(p[i] - b[i], b[i + 3] - p[i]) for i in range(3)) <= r + _SPAN_GAP):
+                return True
+        return False
+
+    found = {}
+    for n, (_, A, B, r) in leaves:
+        L = _len(_sub(B, A))
+        if L <= _SPAN_MAX:
+            continue
+        run = best = 0.0
+        start = bstart = None
+        for j in range(int(L // _SPAN_STEP) + 2):
+            p = _add(A, _scl(_sub(B, A), min(j * _SPAN_STEP, L) / L))
+            if supported(p, r):
+                run, start = 0.0, None
+                continue
+            start = start or p
+            run += _SPAN_STEP
+            if run > best:
+                best, bstart = run, start
+        key = run_base(n)
+        if best > _SPAN_MAX and best > found.get(key, (0,))[0]:
+            found[key] = (best, tuple(round(x) for x in bstart))
+    allowed = _span_allowed()
+    new = {k: v for k, v in found.items() if k not in allowed}
+    print(f"unsupported spans (>{_SPAN_MAX:.0f}mm)={len(new)} new, {len(found) - len(new)} allowlisted")
+    for k in sorted(found, key=lambda k: -found[k][0]):
+        L, p = found[k]
+        tag = "[SPAN-NEW]" if k in new else "[span-allowlisted]"
+        print(f"  {tag} {k:48.48s} {L:5.0f}mm free from ({p[0]},{p[1]},{p[2]})")
+    return new
 
 
 _CANT_PART = re.compile(r"^(Cantilever (Near|Far) \d|RWk center cantilever)")

@@ -663,10 +663,11 @@ def panel_power(include_switch=True, part="all"):
     do_corr = part in ("all", "corridor")
     do_link = part in ("all", "ep_link")
     from tbs_constants import C_CCT_C1
+    import generate_electrical_model as em
     PWR = C_CCT_C1                                  # Cct-C color (magenta) — matches fuse C; distinct from every water color
     cr = 4                                          # thin 16 AWG conductor (was 7 — too fat; crowded the fuse-D feed + battery − riser)
     p = []
-    TY, TZ = 20, ov.C_HGT - 13                       # pinhole-wall ceiling trunking line (Yd20), per electrical.skp
+    TY, TZ = em.CCT_TRUNK_YD["C1"], em.TRUNK_Z      # pinhole-wall ceiling trunking line — the Cct C lane of electrical.skp's trunk
     ptop = cp.PSTACK['P-03'] + cp.PVB_H              # 1920 — top of the pump column
     BKX = (cp.SHIRT_X + cp.EQT + cp.BACK_X) / 2       # bus lane: the middle of the shirt / rear-panel chase
     by  = cp.CTR_Y                                    # 1181 — corridor center (tote-free, between back uprights)
@@ -704,21 +705,21 @@ def panel_power(include_switch=True, part="all"):
     def _jog(top, bot):                               # a vertical drop at (BKX, by) from top to bot, dog-legged around the X4 leg if it is in the way
         hit = bot < x4z < top and abs(by - cp.IBC4_DRAW_YD) < cp.RP + 8
         return [(BKX, by, x4z + 40), (BKX, jog_yd, x4z + 40), (BKX, jog_yd, x4z - 40), (BKX, by, x4z - 40)] if hit else []
-    feed = [(fx, fy, fz), (fx, 60, fz), (_rx, 60, fz), (_rx, 60, TZ), (_rx, TY, TZ), (pwr_edge_x, TY, TZ),   # straight back off the switch LOAD terminal through its fascia hole to Yd60 (behind the C1/C2 line lane at Yd75), jog −X, rise behind the MPPT cross member (under the Yd85 AC line)
+    feed = [(fx, fy, fz), (fx, 60, fz), (_rx, 60, fz), *em.riser_points(_rx, 60, TY), (pwr_edge_x, TY, TZ),   # straight back off the switch LOAD terminal through its fascia hole to Yd60 (behind the C1/C2 line lane at Yd75), jog −X, up through the IP65 box top and the wall riser trunk to the ceiling
             (cx_clear, TY, TZ), (cx_clear, by, TZ), (cx_clear, by, urz),   # ceiling to the clear drop lane, +Yd to the block Yd, DROP to under the rail
             (cx_clear, by, zc + 45)]                       # straight down the chase onto the busbar top
     if part == "all":
         p.append(draw.ruby_pipe_run("Cct C feed (EP master sw -> corridor dist block)", feed, cr, color=PWR))
     else:
-        mid = ((feed[4][0] + feed[5][0]) / 2, TY, TZ)     # hand off mid-span on the ceiling, not at the corner (no butt corner)
+        mid = ((feed[6][0] + feed[7][0]) / 2, TY, TZ)     # hand off mid-span on the ceiling, not at the corner (no butt corner)
         if do_link:
-            p.append(draw.ruby_pipe_run("Cct C feed (EP master sw -> pinhole-wall ceiling)", feed[:5] + [mid], cr, color=PWR))
+            p.append(draw.ruby_pipe_run("Cct C feed (EP master sw -> pinhole-wall ceiling)", feed[:7] + [mid], cr, color=PWR))
         if do_corr:
-            p.append(draw.ruby_pipe_run("Cct C feed (pinhole-wall ceiling -> corridor dist block)", [mid] + feed[5:], cr, color=PWR))
+            p.append(draw.ruby_pipe_run("Cct C feed (pinhole-wall ceiling -> corridor dist block)", [mid] + feed[7:], cr, color=PWR))
     if part == "all" or do_corr:
         # P-clip supports on the corridor-exposed part of the feed (the Yd-traverse + the drop onto the
         # dist block, out past the ceiling trunk) — mirrors the plumbing pipe-support-clips.
-        p.append(draw.ruby_clip_run("Cct C feed", feed[6:]))
+        p.append(draw.ruby_clip_run("Cct C feed", feed[8:]))
     # ── P-04 (tray-drain pump, relocated to the filter skid) taps the trunk off the master-switch
     #    feed → drops down the pinhole wall (Yd20, behind the skid) → into P-04's body from the wall
     #    side.  (P-02 is now a corridor-column pump — wired off the corridor bus below.) ──

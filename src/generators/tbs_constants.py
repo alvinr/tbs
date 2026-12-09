@@ -863,6 +863,14 @@ ENCL_SHELL_D   = 165     # ghosted IP65 enclosure depth into the container (Yd, 
 IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D = 290, 190, 140   # Gratury stainless IP65 box 290×190×140mm (Amazon B08282SQPT), mounted wide
 IP65_ENCL_X = 6                  # left edge, from EP_X — just inside the 18mm plywood side lip (lip interior = EP_X+6 .. EP_X+334)
 IP65_ENCL_Z0 = EP_H_LO + 15      # 1165 — bottom; clears the disconnect row (tops ≤ Z1129) and holds the fuse block / busbars / charge fuse (Z1190–1350)
+IP65_ENCL_YD = 12                # back face off the wall (on the EP plywood)
+# Ceiling-circuit wall riser: each circuit leaves its fuse forward inside the IP65 box (clear of the busbars above the
+# fuses), out through a gland in the box top, back across the box top under the MPPT cross-member, and up a vertical
+# 40×25 PVC trunk ON THE WALL (behind the MPPT) into the ceiling trunk — never a free span in the air.
+EP_RISER_X = EP_X + 205                                  # vertical trunk centerline X (right of fuse F, left of the Cct E AC riser)
+EP_RISER_W, EP_RISER_D = 25, 40                          # trunk X width × Yd depth (the ceiling trunk's 40×25 section)
+EP_RISER_EXIT_YD = IP65_ENCL_YD + IP65_ENCL_D - 12       # cables rise inside the box this far out, to the top glands
+EP_RISER_JOG_Z = IP65_ENCL_Z0 + IP65_ENCL_H + 7          # cables cross the box top at this Z, back to the wall
 LED_CH_W, LED_CH_H = 14.9, 6.86   # LED Profiles / Alberko 981ASL ceiling LED channel section (eng-specs/Spec_Sheet_981_Series_NEW_A.pdf)
 MPPT_W, MPPT_D, MPPT_H          = 186, 70, 130   # Victron SmartSolar 100/50 MPPT: 130(h) × 186(w) × 70(d) mm per the Victron manual §9 technical specifications
 FUSEBLK_W, FUSEBLK_D, FUSEBLK_H = 164, 39, 84    # Blue Sea 5026: 6.472×1.518×3.315" = 164(X)×39(Yd,proud)×84(Z), 12-circuit, flip cover + neg bus [datasheet]

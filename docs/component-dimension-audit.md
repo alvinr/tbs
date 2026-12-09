@@ -30,7 +30,7 @@ Modeled dimensions are the `tbs_constants.py` value(s) the generators draw. mm.
 | 2 | LiFePO4 battery, 100Ah 12V (Renogy Mini, self-heating) | 138×229×213 — eng-specs/12V_20100Ah_20Self-Heating_20Mini_20Battery_20UM.pdf | `BA_PACK_W/BA_D/BA_H_HI` | ✅ FIXED |
 | 3 | Shurflo 2088-554-144 pump (×5 — P-01 Blue supply / P-02 Brown recycle-spray / P-03 waste evac / P-04 tray drain / P-05 Brown drain) | 216×127×114 — Shurflo 2088-554-144 | `PUMP_D×PUMP_YD_SPAN×Z` | ✅ FIXED (minor) — protrusion PUMP_D 100→114 |
 | 4 | Big Blue filter housing 4.5"×20" (separate) | Ø184×594 — Pentek 4.5×20 BB | `BB_OD/BB_H` | 3-separate design of record (2026-07): combo → 3 separate housings + frame per plumbing-report §3.1/§7.2. Prices indicative — firm at the Aug-2026 re-price. |
-| 5 | Orion Fans OD172SAP-12HB 12V DC axial fan, 172×150×51mm | 150×150×50 | `FAN_DIAM/FAN_BODY_D` | ✅ FIXED |
+| 5 | Orion Fans OD172SAP-12HB 12V DC axial fan, 172×150×51mm | 150×150×50 — eng-specs/OD172SAP.pdf | `FAN_DIAM/FAN_BODY_D` | ✅ FIXED |
 | 6 | Evaporative cooler | 508×254×711 — Hessaire MC18M | `EVAP_W/EVAP_D/EVAP_H` | ✅ RESOLVED |
 | 7 | SeaFlo accumulator (0.75 L) | 200×127×125 — SeaFlo SFAT-075-125-01 | `Ø127×200 cyl` | ✅ FIXED — cylinder 150→200 |
 | 8 | 304 SS square tube 1½×1½×0.062in, single 17ft4in * | 38×38×1.6 | `SPRAY_BAR_BEAM_W/SPRAY_BAR_BEAM_H` |  |

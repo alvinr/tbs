@@ -107,6 +107,56 @@ OVERVIEW_POINT_LABELS = [
 ]
 
 
+# Sub-model callouts that anchor on geometry only their own model has (context doors, an off-panel arrow, the film
+# plane in its sub-model pose, a bottle tag placed for that model's camera) — left out of the overview scenes.
+SCENE_LABEL_SKIP = ("CARGO DOORS", "TO SPRAY BAR", "IBC-3 citric-acid", "UPPER rails (ceiling)", "HORIZONTAL slide (X")
+
+
+def scene_label_tag(scene):
+    return f"Labels {scene}"
+
+
+def scene_labels(scene_groups):
+    """{scene: ruby} — each grouped scene's own callouts, on its OWN tag so a scene names only what it shows. Reuses
+    each sub-model's label list (part- and point-anchored callouts land on the same geometry here; a sub-model's
+    instance-anchored callout whose instance doesn't exist in the overview is skipped by its own guard)."""
+    import generate_electrical_model as em
+    import generate_pinhole_water_panel as pw
+    import generate_ibc_model as ibc
+    import generate_spraybar_model as sb
+    import generate_lighttrap_model as lt
+    import generate_walkway_model as wk
+    import generate_film_plane_mechanism_model as fp
+
+    def pts(rows):
+        return '\n'.join(f'anc = Geom::Point3d.new({mm(x)}, {mm(y)}, {mm(z)})\n'
+                         f'txt = entities.add_text("{t}", anc, Geom::Vector3d.new({leader_vec(dx, dy, dz)}))\n'
+                         f'txt.layer = model.layers["Labels"] rescue nil' for x, y, z, t, dx, dy, dz in rows)
+    vent = [r for r in OVERVIEW_POINT_LABELS if r[3].startswith(("FAN A", "FAN B", "EVAP COOLER", "CCT-E INVERTER"))]
+    src = {
+        "Film Plane & Pinhole": [fp.labels(), ruby_component_label(*OVERVIEW_LABELS[0]), pts(OVERVIEW_POINT_LABELS[:1])],
+        "Water Systems": [pw.labels_ruby(), ibc.ibc_labels(), sb.spraybar_labels()],
+        "Electrical Systems": [em.elec_labels()],
+        "Hinge Panel & Drum": [lt.lighttrap_labels()],
+        "Ventilation": [pts(vent)],
+        "Walkways": [wk.walkway_labels()],
+    }
+    assert set(src) == {n for n, _ in scene_groups}, "every grouped scene names its components"
+
+    def keep(block):   # drop the callouts that anchor on geometry only their own sub-model has
+        return not any(f'"{t}' in block for t in SCENE_LABEL_SKIP)
+
+    def blocks(rb):    # one callout = one block: an anchor line … its add_text / layer lines
+        out, cur = [], []
+        for ln in rb.split('\n'):
+            if ln.startswith(("anc = ", "_g = nil", "inst = ")) and cur:
+                out.append('\n'.join(cur)); cur = []
+            cur.append(ln)
+        return out + (['\n'.join(cur)] if cur else [])
+    return {n: '\n'.join(b for b in blocks('\n'.join(src[n])) if keep(b))
+            .replace('model.layers["Labels"]', f'model.layers["{scene_label_tag(n)}"]') for n in src}
+
+
 def overview_labels():
     """Ruby that adds an in-model text callout (with leader) for each major system
     component, on the 'Labels' tag. Component labels anchor at the instance's bounds
@@ -691,8 +741,13 @@ def generate_ruby():
         ("Walkways", ["Walkways", "Combined Plate"]),
     ]
     scene_groups_ruby = '[' + ', '.join(
-        '["%s", [%s]]' % (n, ', '.join(f'"{t}"' for t in tags))
+        '["%s", [%s]]' % (n, ', '.join(f'"{t}"' for t in tags + [scene_label_tag(n)]))
         for n, tags in scene_groups) + ']'
+    label_tags = [scene_label_tag(n) for n, _ in scene_groups]
+    scene_label_ruby = '\n'.join(scene_labels(scene_groups).values())
+    tags_ruby += '\n' + '\n'.join(f'  model.layers.add("{t}") unless model.layers["{t}"]' for t in label_tags)
+    keep_tags_ruby = '[' + ', '.join(f'"{t}"' for t in TAGS + label_tags) + ']'
+    hide_scene_labels = ' '.join(f'model.layers["{t}"].visible = false if model.layers["{t}"];' for t in label_tags)
 
     sf_meta = sketchfab_meta_ruby(
         "TBS-001 Overview",
@@ -746,6 +801,9 @@ end
 # ── Major-component callouts (Labels tag — shown only in the "Labeled" scene) ──
 {overview_labels()}
 
+# ── Per-scene callouts: each grouped scene labels the components it shows (its own tag) ──
+{scene_label_ruby}
+
 {license_note()}
 
 model.definitions.purge_unused
@@ -770,8 +828,9 @@ eye = ctr.offset(dir, bb.diagonal * 1.5)
 model.active_view.camera = Sketchup::Camera.new(eye, ctr, Z_AXIS)
 model.active_view.zoom_extents
 
-# Overview — everything visible, Labels OFF; listed first.
+# Overview — everything visible, every label tag OFF; listed first.
 model.layers["Labels"].visible = false if model.layers["Labels"]
+{hide_scene_labels}
 ovp = model.pages.add("Overview"); ovp.use_camera = true
 
 # Grouped scenes — translucent Shell (context) + the group's subsystems.
@@ -785,6 +844,7 @@ ovp = model.pages.add("Overview"); ovp.use_camera = true
   page.use_camera = true
 }}
 model.layers.each {{ |l| l.visible = true }}
+{hide_scene_labels}
 
 # Labeled — Overview view + callouts on the major system components, listed LAST.
 model.active_view.camera = Sketchup::Camera.new(eye, ctr, Z_AXIS)

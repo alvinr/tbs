@@ -954,6 +954,8 @@ def gate_emitter_dups() -> tuple[bool, list[str]]:
 _OVERVIEW_BUILDER_ALLOW = {
     "generate_ruby":      "the AGGREGATOR — overview's one job (composes every sub-model builder)",
     "overview_labels":    "the overview-scene label set",
+    "scene_labels":       "the overview's per-scene label sets (composes each sub-model's own callouts per scene)",
+    "scene_label_tag":    "names the overview's per-scene label tags",
     "container_shell":    "container-level geometry — the camera's own shell; no sub-model owns it",
     "far_wall":           "container-level geometry (sealed end wall); overview-level",
     "pinhole_assembly":   "the camera's pinhole — no dedicated sub-model; overview-level",

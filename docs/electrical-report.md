@@ -159,7 +159,7 @@ TBS-001 requires two mutually exclusive lighting modes:
 - **Safelight (Circuit D):** Red 12V **COB** LED strip (Super Bright LEDs, in 981 channels + frosted diffuser), ceiling-mounted running near→far wall (X=520 / 2270 / 4170) plus the inner drum face, each shortened to clear the optical cone. Used during loading and development when photosensitive material is present. Red is cyanotype-safe (the process responds only to UV/blue). One 5m reel cut across the runs, <!-- BEGIN fact:safelight_w -->39<!-- END fact:safelight_w -->W total (16.4ft × 2.4 W/ft per the [SBL COB2 cut sheet](https://www.superbrightleds.com/led-strips-and-bars/5m-rgb-single-color-cob-led-strip-light-cob-series-led-tape-light-ip20-24v-red-green-blue+color-red+volts-12~vdc); 3.3A — within the 5A fuse; on the single 12 AWG distribution gauge), dimmable, always available.
 - **White light (Circuit F):** Four 12V COB LED strips (in aluminum channels + frosted diffusers) — three over the tray, plus one running the length of the IBC/plumbing corridor to light the plumbing panel — for setup, maintenance, cleaning, and any non-operational work. ~106W total. White light fogs the sensitizer, so Circuit F is off whenever photosensitive material is exposed.
 
-The two circuits are independently switched — they are **not** interlocked, so keeping Circuit F off during the light-sensitive phases is a procedural control ([Operating Manual Phases 2–4](operating-manual.md)). The pull-cord switches are positioned side by side for easy identification.
+Both circuits are switched from one two-circuit pull-chain switch (§6.3); they are **not** interlocked, so keeping Circuit F off during the light-sensitive phases is a procedural control ([Operating Manual Phases 2–4](operating-manual.md)).
 
 ### 6.2 White LED Strip Specification
 | Parameter | Specification |
@@ -176,18 +176,16 @@ The two circuits are independently switched — they are **not** interlocked, so
 
 The ~10,700 lumens over the ~14 m² floor give a **~330 lux maintained work-plane average** (the table's CU/LLF deration). The **matte-black interior** (0% sheen, [Container report](container-report.md)) kills the wall/ceiling bounce a normal room adds, yet the level still sits mid-range in the **250–300 lux workshop target**. The COB-in-channel strip gives an even, glare-free, dimmable wash that runs cool. The 3rd tray run pushes Circuit F to ~8.8A — past the 10A fuse's 8.0A derate — so its feed is **rewired 14 AWG/10A → 12 AWG/15A** (on the single 12 AWG distribution gauge; 15A fuses already stocked for Circuit C).
 
-### 6.3 Pull-Cord Switches
-Two ceiling-mounted pull-cord switches are installed on the pinhole wall side of the container, accessible from the near walkway. Each switch controls one lighting circuit.
+### 6.3 Pull-Cord Switches and Lighting Relays
+The two lighting circuits are relay-switched. Each circuit's fused output feeds a 12V relay standing on the floor of the EP's IP65 enclosure, and the relay carries the lighting current; a ceiling pull-chain switch only carries the relay coils (~0.15A each). Circuit F draws 8.8A, more than any pull-chain switch is rated for at 12V DC, so switching it directly is not an option.
 
 | Parameter | Specification |
 |-----------|--------------|
-| Type | 12V DC SPST pull-cord ceiling switch, 6A rated |
-| Quantity | 2 |
-| Position | Pinhole wall face, ceiling height |
-| Switch 1 | Circuit D — safelight (red). Cord labeled "RED" |
-| Switch 2 | Circuit F — white light. Cord labeled "WHITE" |
-| Wire | Inline on respective circuit, between fuse block and load |
-| Approximate cost | ~$8 each, ~$16 total |
+| Switch | [McMaster 6969N11](https://www.mcmaster.com/6969N11/) pull-chain switch (2 circuits, 18 AWG leads, 6A at 125V AC), in an IP65 junction box under the ceiling trunk, chain out through a drilled hole |
+| Relays | 2× 12V ISO-mini 40A SPST relay with socket and coil diode (SKU pending): fuse output → 30, 87 → lights, 86 jumpered to 30, 85 → switch → negative bus |
+| Loop wiring | One 18/4 AWG cable from the EP enclosure up the wall and along the ceiling trunk's back lane to the switch box |
+| Circuits | D — safelight (red); F — white light |
+| Position | Pinhole wall, at the ceiling, reachable from the near walkway |
 
 The switches are positioned near the electrical panel, accessible from the near walkway. Pull-cord length is set so the cord hangs at approximately 60 inches above the walkway deck — reachable without stretching.
 
@@ -370,10 +368,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,147<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$3,962<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$262<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,645<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,460<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

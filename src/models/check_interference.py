@@ -1025,7 +1025,7 @@ tx = m.entities.grep(Sketchup::Text).select { |t| t.vector.length > 0 }.map { |t
 
 _ELEC_PART = re.compile(r"distribution block|fuse|switch box|rocker|busbar|battery\b|contactor|disconnect|"
                         r"inverter|mppt|charger|junction box|terminal|breaker|\bEP\b|electrical panel", re.I)
-_ELEC_RUN = re.compile(r"^(Cct |Circuit |Battery|Charge line|PV|Main feed)|cable|conduit|AWG", re.I)
+_ELEC_RUN = re.compile(r"^(Cct |Circuit |Battery|Charge line|PV|Main feed|Relay|Pull-switch)|cable|conduit|AWG", re.I)
 
 
 def electrical_pass(bite=0.5):
@@ -1136,7 +1136,7 @@ def span_pass():
 # contactor was invisible (the EP feeds ran through the 5026 until 2026-12-09).  A cable may only meet a part at its
 # END (landing on a terminal, or through a drilled panel hole next to one): an overlap more than _CABLE_END_MM from
 # both ends of the straight is a cable through the part.
-_CABLE_RUN = re.compile(r"^(Circuit |Cct |Main feed|Battery [+−]|Charge line|PV|5026 neg stud|\(\+\) busbar ->|E-stop)", re.I)
+_CABLE_RUN = re.compile(r"^(Circuit |Cct |Main feed|Battery [+−]|Charge line|PV|5026 neg stud|\(\+\) busbar ->|E-stop|Relay coil|Pull-switch loop)", re.I)
 _CABLE_PART = re.compile(r"fuse block|5026|fuse |busbar|charge-line fuse|mppt|master pump switch|disconnect|contactor|mrbf|"
                          r"inverter|shore charger|battery \d|e-stop|access panel|cross-member", re.I)
 _CABLE_END_MM = 20.0

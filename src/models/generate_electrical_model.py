@@ -38,6 +38,8 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
+from tbs_constants import PSW_BOX_W, PSW_BOX_D, PSW_BOX_H, RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H
+from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T, FP_X_L, FP_X_R
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z
 from tbs_constants import FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
@@ -176,8 +178,20 @@ RIB_YD, RET_YD = 47, 41
 RIB_JOG_Z = {c: _FBLK_Z1 + dz for c, dz in (("D", 11.8), ("F", 11.8), ("B", 17.8), ("A", 23.8))}   # straight off the barrel, then a 2r bend
 RET_Z = {c: _FBLK_Z1 + dz for c, dz in (("B", 5), ("D", 10), ("A", 15), ("F", 20))}
 RET_SCREW = {"A": (2, 0), "B": (1, 0), "D": (0, 0), "F": (0, 1), "C": (2, 2)}   # (column, row) on the negative bus
+RELAY_GND_SCREW = (1, 2)                   # the relay coils' ground
+LOOP_X, LOOP_YD = EP_X + 271, 4            # pull-switch loop cable: up the wall here, then the trunk's back lane
 RET_R = 1.7                                # 12 AWG return conductor
 RET_BEND = 3 * RET_R                       # swept right-angle bend radius (an R = r bend renders as a ball)
+# D + F are RELAY-switched (the ceiling pull switches only carry the coils): each fuse output drops FORWARD into its relay
+# on the 2-relay block standing on the IP65 box floor in front of the bottom edge; the relay output climbs back into its
+# ribbon lane. Pins on the block top: power in at Yd110, out at Yd130.
+RM_X0 = EP_X + 111                         # relay block −X end
+RM_Y0, RM_Z0 = 100, IP65_ENCL_Z0 + 2
+RM_TOP = RM_Z0 + RELAY_MOD_H
+RELAY_IN = {"D": (RM_X0 + 16, 110), "F": (FUSE_POS["F"][0], 110)}          # relay 30 pins (F's sits under its screw column)
+RELAY_OUT = {"D": (RM_X0 + 16, 130), "F": (FUSE_POS["F"][0] + 12, 130)}    # relay 87 pins
+RELAY_FEED_Z = _FBLK_Z1 + 9                # fuse → relay legs step forward here, under B's jog
+RELAY_OUT_Z = {"D": _FBLK_Z1 + 24, "F": _FBLK_Z1 + 17}   # relay → ribbon legs come back here, D over B's jog, F under it
 TRUNK_YD = 20                  # conductors hug the pinhole-wall ceiling line
 TRUNK_Z = ov.C_HGT - 13
 # Each ceiling circuit runs at its OWN Yd across the 40mm trunk (wall riser + ceiling), side by side. Lanes rise
@@ -235,7 +249,7 @@ ELEC_POINT_LABELS = [   # (part name, text, leader) — tip at the part's center
     ("PV Array Disconnect (Blue Sea 6006)", "PV DISCONNECT\n(load-break, array->MPPT)", 300, 560, 320),
     ("Charge-line Fuse (60A, MPPT -> battery)", "60A CHARGE FUSE\n(MPPT -> battery)", 440, 680, 160),
     ("Interior E-stop button (red, 6741K41)", "INTERIOR E-STOP\n(parallel)", -340, 560, -160),
-    ("Pull Switch (ceiling)", "PULL-CORD SWITCHES\nD safelight / F white", 300, 560, -500),
+    ("Pull Switch (ceiling)", "PULL SWITCHES (IP65 box)\nD safelight / F white -> relays", 300, 560, -500),
     ("White LED Strip (Cct F)", "WHITE LED STRIP (Cct F)", 300, 520, -350),
     ("Safelight Strip (Cct D)", "SAFELIGHT STRIP (Cct D)", -300, 520, -350),
     ("Cable Trunking (40x25 PVC)", "CABLE TRUNK\n40x25 PVC, ceiling", 400, 420, -300),
@@ -280,11 +294,25 @@ def _run_points(cct, load):
     ])
 
 
-def up_head(cct):
-    """A ceiling circuit from its top-edge screw: up, jog +X into the ribbon (in front of the face), step back to
-    RIB_YD behind the battery − cable, then the shared wall riser — (x, yd, z) up to the ceiling trunk."""
+def relay_feed_points(cct):
+    """D / F: fuse output screw → up, forward over the block face, down onto its relay's 30 pin."""
     x, y, z = FUSE_POS[cct]
-    lane, zj = RIB_X[cct], RIB_JOG_Z[cct]
+    px, py = RELAY_IN[cct]
+    return _dedup([(x, y, z), (x, y, RELAY_FEED_Z), (x, py, RELAY_FEED_Z), (px, py, RELAY_FEED_Z), (px, py, RM_TOP)])
+
+
+def up_head(cct):
+    """A ceiling circuit into the ribbon: A / B straight off their top-edge screw (up, jog +X in front of the face), D / F
+    off their relay's 87 pin (up, over to the lane); then step back to RIB_YD behind the battery − cable and the shared
+    wall riser — (x, yd, z) up to the ceiling trunk."""
+    lane = RIB_X[cct]
+    if cct in RELAY_OUT:
+        px, py = RELAY_OUT[cct]
+        zo = RELAY_OUT_Z[cct]
+        return _dedup([(px, py, RM_TOP), (px, py, zo), (lane, py, zo), (lane, RIB_YD, zo),
+                       *riser_points(lane, RIB_YD, CCT_TRUNK_YD[cct])])
+    x, y, z = FUSE_POS[cct]
+    zj = RIB_JOG_Z[cct]
     return _dedup([(x, y, z), (x, y, zj), (lane, y, zj), (lane, RIB_YD, zj),
                    *riser_points(lane, RIB_YD, CCT_TRUNK_YD[cct])])
 
@@ -327,7 +355,8 @@ def terminal_lugs():
     lands = [(c, FUSE_POS[c], ("z", 1 if FUSEBLK_SLOT[c] % 2 else -1), CCT_WIRE_R if c in "ABDF" else (5 if c == "E" else 6), 2.4)
              for c in FUSEBLK_SLOT]
     lands += [(nm.split(" return")[0].split(",")[0], pts[-1], ("y", 1), RET_R, 2.4) for nm, pts in return_points().items()]
-    lands += [("neg post", NEG_STUD, ("y", 1), 3.5, 3.2), ("+ post", POS_STUDS[0], ("y", 1), 5, 3.2)]
+    lands += [("neg post", NEG_STUD, ("y", 1), 3.5, 3.2), ("+ post", POS_STUDS[0], ("y", 1), 5, 3.2),
+              ("relay coil gnd", neg_screw(*RELAY_GND_SCREW), ("y", 1), 1.2, 2.4)]
     for tag, (x, _, z), (ax_, sgn), wr, pr in lands:
         ring_r, br, bl = pr + 2.4, wr + 0.7, (5 if ax_ == "z" else 9)
         p.append(draw.ruby_cylinder(f"5026 ring terminal ({tag}) ring", x, face, z, ring_r, 1.2, color="#C9A227", axis="y"))
@@ -348,6 +377,34 @@ def busbar_lug(tag, x, z, wire_r, post_r=4.0):
     return '\n'.join([
         draw.ruby_cylinder(f"Lug: {tag} ring", x, yf, z, max(post_r + 2.4, wire_r + 1), 1.2, color="#C9A227", axis="y"),
         draw.ruby_cylinder(f"Lug: {tag} barrel", x, yf + 1.2, z, wire_r + 0.7, 9, color="#C9A227", axis="y")])
+
+
+def relay_coil_points():
+    """{run: points} — the relay coils' wiring: the 2-relay block's coil ground onto a 5026 negative-bus terminal, and
+    ONE 18/4 cable carrying both pull-switch loops: out the block's +X end, up out of the box top, back to the wall,
+    up behind the PV / E-stop runs (X2105) into the ceiling trunk's back lane (Yd4) and along to the pull-switch box."""
+    gx, gy, gz = neg_screw(*RELAY_GND_SCREW)
+    sx = PULL_SW_X[0] - 10 + PSW_BOX_W / 2
+    lx = RM_X0 + RELAY_MOD_W
+    return {"Relay coil ground (relay block -> 5026 neg bus)": [(RM_X0, 120, gz), (gx, 120, gz), (gx, gy, gz)],
+            "Pull-switch loop cable (18/4, relays -> pull-switch box)": [
+                (lx, 120, RM_Z0 + 23), (LOOP_X, 120, RM_Z0 + 23), (LOOP_X, 120, EP_RISER_JOG_Z + 3),
+                (LOOP_X, LOOP_YD, EP_RISER_JOG_Z + 3), (LOOP_X, LOOP_YD, TRUNK_Z), (sx, LOOP_YD, TRUNK_Z),
+                (sx, LOOP_YD, ov.C_HGT - PSW_BOX_H + 12), (sx, PULL_SW_YD + 5, ov.C_HGT - PSW_BOX_H + 12)]}
+
+
+def relays():
+    """The 2-relay block (D + F) on the IP65 box floor, its power legs (fuse → relay 30) and its coil wiring."""
+    p = [draw.ruby_box("Relay block (Cct D + F, 2x 12V ISO relays)", RM_X0, RM_Y0, RM_Z0, RELAY_MOD_W, RELAY_MOD_D,
+                       RELAY_MOD_H, color="#3A3F48")]
+    for c in ("D", "F"):
+        p.append(draw.ruby_pipe_run(f"Circuit {c} fuse -> relay", relay_feed_points(c), CCT_WIRE_R, color=CCT[c][0],
+                                    elbow_r=CCT_BEND))
+    (gn, gpts), (ln, lpts) = relay_coil_points().items()
+    p.append(draw.ruby_pipe_run(gn, gpts, 1.2, color="#202020", elbow_r=3.6))
+    p.append(draw.ruby_pipe_run(ln, lpts, 3, color="#6B7280", elbow_r=6))
+    p.append(draw.ruby_clip_run("Pull-switch loop", [lpts[3], lpts[4]], r=3))   # up the wall
+    return '\n'.join(p)
 
 
 def circuit_returns():
@@ -577,6 +634,7 @@ def power_core(external_links=True, links_only=False):
     for nm, (x, _, z), col in [("5026 neg terminal post (1/4in)", NEG_STUD, "#202020")] + [("5026 + terminal post (1/4in)", q, "#C0392B") for q in POS_STUDS]:
         p.append(draw.ruby_cylinder(nm, x, bface - 9, z, 3.2, 11, color=col, axis="y"))
     p.append(terminal_lugs())
+    p.append(relays())
     # MASTER PUMP SWITCH — Cct-C single cutoff on the EP, at the Circuit-C fuse (red-lever disconnect,
     # mounted on the panel at Yd0). The switched Cct-C feed runs the ceiling trunk to the pump wireway.
     p.append(master_switch())
@@ -944,10 +1002,12 @@ def light_fixtures():
     for sx in SAFE_XS:
         p.append(draw.ruby_box("Safelight Strip (Cct D)", sx + (40 - LED_CH_W) / 2, 100, cz - LED_CH_H, LED_CH_W, 1667,
                              LED_CH_H, color=draw.C_SAFE, alpha=0.4))
+    # both pull switches (relay coils only) in ONE IP65 box hung under the ceiling, chains through holes in its bottom
+    p.append(draw.ruby_box("Pull Switch (ceiling)", PULL_SW_X[0] - 10, PULL_SW_YD, cz - PSW_BOX_H, PSW_BOX_W, PSW_BOX_D,
+                           PSW_BOX_H, color=draw.C_SWITCH))
     for swx in PULL_SW_X:
-        p.append(draw.ruby_box("Pull Switch (ceiling)", swx, PULL_SW_YD, cz - 40, 40, 40, 40, color=draw.C_SWITCH))
         cordx, cordy = swx + 20, PULL_SW_YD + 20
-        z0, z1 = PULL_CORD_BOTTOM_Z, cz - 40             # bottom clears the deployed chem shelf below
+        z0, z1 = PULL_CORD_BOTTOM_Z, cz - PSW_BOX_H      # bottom clears the deployed chem shelf below
         nb = max(8, int((z1 - z0) / 20)); bh = (z1 - z0) / nb
         for k in range(nb):
             rr = 3.5 if k % 2 == 0 else 2.0
@@ -985,11 +1045,23 @@ def cable_trunking():
     cxs = [LOADS[c][0] for c in ("A", "B", "C1", "E")] + \
           [e[0] for e in LED_ENDS + SAFE_ENDS] + [_FBLK_X0, _FBLK_X0 + FUSEBLK_W]
     tx0, tx1 = min(cxs) - 40, max(cxs) + 40
-    return '\n'.join([draw.ruby_box("Cable Trunking (40x25 PVC)", tx0, 0, ov.C_HGT - 25, tx1 - tx0, 40,
-                                    25, color=draw.C_TRUNK),
-                      draw.ruby_box("Cable riser trunking (40x25 PVC, on the wall)", EP_RISER_X - EP_RISER_W / 2, 0,
+    segs, x = [], tx0                                   # step OUT over each film-plane saddle back-plate it meets
+    for j0, j1 in trunk_jogs(tx0, tx1):
+        segs += [(x, j0, 0), (j0, j1, FP_CORNER_SEAT_PLATE_T)]
+        x = j1
+    segs.append((x, tx1, 0))
+    return '\n'.join([draw.ruby_box("Cable Trunking (40x25 PVC)" + (" (jog over the rail seat)" if dy else ""), a, dy,
+                                    ov.C_HGT - 25, b - a, 40, 25, color=draw.C_TRUNK) for a, b, dy in segs if b > a] +
+                     [draw.ruby_box("Cable riser trunking (40x25 PVC, on the wall)", EP_RISER_X - EP_RISER_W / 2, 0,
                                     EP_RISER_JOG_Z + 10, EP_RISER_W, EP_RISER_D, ov.C_HGT - 25 - (EP_RISER_JOG_Z + 10),
                                     color=draw.C_TRUNK)])
+
+
+def trunk_jogs(tx0, tx1):
+    """X spans where the ceiling trunk steps out over a film-plane rail saddle's back-plate on the pinhole wall (the
+    plates rise to the ceiling under the trunk). Saddle centers: the left and right rail-end corners (film-plane model)."""
+    h = FP_CORNER_SEAT_PLATE_W / 2 + 10
+    return sorted((c - h, c + h) for c in (FP_X_L, FP_X_R - 25) if tx0 < c + h and c - h < tx1)
 
 
 def conduit_clips():
@@ -1007,7 +1079,8 @@ def conduit_clips():
     n = max(2, round((tx1 - tx0) / 500.0) + 1)
     for i in range(n):
         sx = tx0 + (tx1 - tx0) * i / (n - 1)
-        p.append(draw.ruby_box("Trunk saddle clip", sx - 6, -4, ov.C_HGT - 28,
+        dy = FP_CORNER_SEAT_PLATE_T if any(j0 <= sx <= j1 for j0, j1 in trunk_jogs(tx0, tx1)) else 0
+        p.append(draw.ruby_box("Trunk saddle clip", sx - 6, -4 + dy, ov.C_HGT - 28,
                                12, 48, 31, color=C_CLIP))
     # Wall riser trunk saddle straps — ~500mm centres up the wall from the IP65 box to the ceiling trunk.
     rz0, rz1 = EP_RISER_JOG_Z + 40, ov.C_HGT - 60

@@ -1690,7 +1690,7 @@ def draw_sheet5():
     # ── Blue Sea 5026, COVER OFF — same geometry + terminal routes as the 3D model (em): negative bus (12 screws +
     #    stud) at the left end, 12 ATO slots, an output screw per slot on its edge, two + studs at the right ──
     import generate_electrical_model as em
-    from tbs_constants import FUSEBLK_SLOT, FUSEBLK_H
+    from tbs_constants import FUSEBLK_SLOT, FUSEBLK_H, RELAY_MOD_W, RELAY_MOD_H
     ox = -EP_X                                            # sheet X = world X − EP_X
     fb_x0, base_z = em._FBLK_X0 + ox, em._FBLK_Z0
     ax.add_patch(R((fb_x0, base_z), FUSEBLK_W, FUSEBLK_H, fc="#4A4A52", ec=C_OUT, lw=0.9, zorder=4))
@@ -1722,6 +1722,9 @@ def draw_sheet5():
     for c in ("C1", "E", "C2"):                            # down circuits off the bottom-edge screws
         x, _, z = em.FUSE_POS[c]
         ax.plot([x + ox, x + ox], [z, IP65_ENCL_Z0], color=ccol[c], lw=1.1, zorder=7)
+    ax.add_patch(R((em.RM_X0 + ox, em.RM_Z0), RELAY_MOD_W, RELAY_MOD_H, fc="#3A3F48", ec=C_OUT, lw=0.8, alpha=0.85, zorder=7.6))
+    ax.text(em.RM_X0 + ox + RELAY_MOD_W / 2, em.RM_Z0 + RELAY_MOD_H / 2, "RELAYS D·F", ha="center", va="center", fontsize=3.6,
+            color="white", fontweight="bold", zorder=7.7)
     leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, "Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots (7 used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.RIB_X["A"] + ox, top - 25, LCX, 1290, "A·B·D·F out the top edge as a ribbon;\n− returns (dashed) onto the − bus", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.FUSE_POS["C1"][0] + ox, IP65_ENCL_Z0 + 6, LCX, 1135, "C1·E·C2 out the bottom edge", fs=5.6, color=C_DIM, ha="right")
@@ -2300,11 +2303,11 @@ def draw_sheet7():
             dot(x - 22, y); ax.plot([x - 22, x + 14], [y, y + 14], color=LN, lw=2.0, zorder=5); dot(x + 22, y)
             if label:
                 txt(x, y - 16, label, fs=6, ha="center", va="top")
-    def contactor(x, y, vert=True):                       # NO power contact of K1
+    def contactor(x, y, vert=True, label="K1"):           # NO power contact of K1 (or a lighting relay)
         if vert:
             dot(x, y - 22); ax.plot([x, x - 18], [y - 22, y + 20], color=LN, lw=2.0, zorder=5); dot(x, y + 22)
             ax.plot([x - 9, x - 9], [y - 4, y + 8], color=LN, lw=0.9, ls=(0, (2, 2)), zorder=5)  # actuation tie
-            txt(x - 30, y + 26, "K1", fs=6.3, ha="right", w="bold")
+            txt(x - 30, y + 26, label, fs=6.3, ha="right", w="bold")
         else:                                             # horizontal: terminals left/right, blade lifts up-right
             dot(x - 22, y); ax.plot([x - 22, x + 14], [y, y + 14], color=LN, lw=2.0, zorder=5); dot(x + 22, y)
             ax.plot([x - 4, x + 6], [y + 8, y + 8], color=LN, lw=0.9, ls=(0, (2, 2)), zorder=5)  # actuation tie
@@ -2404,7 +2407,11 @@ def draw_sheet7():
         dot(x, BUS_Y)
         wire([(x, BUS_Y), (x, 1090)]); fuse(x, 1064, fu)
         txt(x+15, 1112, c, fs=9, w="bold", c=BLU)
-        wire([(x, 1038), (x, 640)])
+        if kind == "L":                                     # lighting: relay-switched — the pull switch drives the relay coil
+            wire([(x, 1038), (x, 892)]); contactor(x, 870, label=f"K{c}"); wire([(x, 848), (x, 640)])
+            txt(x + 8, 826, "relay —\npull sw\n→ coil", fs=4.6, ha="left", va="top", c="#666")
+        else:
+            wire([(x, 1038), (x, 640)])
         txt(x + 16, 950, f"{awg} AWG", fs=5.2, ha="left", c="#666")
         if kind == "M":
             motor(x, 640); nb = 613

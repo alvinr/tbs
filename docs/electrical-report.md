@@ -100,7 +100,7 @@ The MPPT delivers up to 50A to the battery, so its battery lead carries far more
 | **Charge temperature** | **−30 to 55 °C — self-heating below 0 °C; the BMS blocks charging above 55 °C** (cell protection); this drives the thermal siting below |
 | Cycle life | 5,000 cycles at 80% depth of discharge (0.5C, 25 °C) |
 | BMS | Internal per-cell BMS (standard on Battle Born, Renogy LiFePO4 units) |
-| Selected pack | Renogy Mini 100Ah self-heating (RBT12100LFP-H), 229 × 138 × 213mm, 9.7 kg, IP65, 100 A continuous — two stand side by side at the EP column foot |
+| Selected pack | Renogy Mini 100Ah self-heating (RBT12100LFP-H), 229 × 138 × 213mm, 9.7 kg, IP65, 100 A continuous — two stack at the EP column foot (the 2nd on a ply shelf), the inverter beside them |
 | Approximate cost | **~$350 (one unit)**; +$350 for the optional 2nd pack |
 
 **Thermal siting (required).** Because the BMS inhibits charging above 55 °C while a sun-exposed steel container can reach 60 °C interior, the pack is **mounted low (floor level, in the coolest stratified air), shaded from the sun-baked shell, and kept in the evaporative-cooler / ventilation airflow path** — so it stays inside the charge window during peak sun rather than locking out the solar charge. A commissioning temperature check confirms the bay stays < 55 °C under load (see [Electrical Safety §4 #4](electrical-safety-report.md)).
@@ -206,7 +206,7 @@ An **18mm plywood backing panel** on the interior pinhole-wall face is the mount
 - **Circuit E inverter** — Victron Phoenix 12/375 (GFCI version) mounted on the EP plywood panel (below the fuse gear, above the battery), with a short fused DC feed and its own DC disconnect (§7.6). Converts 12V DC → 120V AC for the evaporative cooler only.
 
 **Sheet 5 — Main Panel Layout**
-Front elevation of the EP plywood panel (mirrors the 3D model), **reach-optimized so every service item is reachable without a stool**: bottom-to-top the battery pair (low, set-and-forget), the inverter, a grouped **disconnect cluster** at chest height (main disconnect · Circuit-C master pump switch · PV disconnect · interior E-stop), the Blue Sea 5026 fuse block + +/− busbars in the IP65 enclosure (also chest height), and the MPPT display at the top of the reachable stack. The internal feed one-line is **Battery(+) → 200A MRBF → main disconnect → (+) busbar → fuse stack → circuits** (and the PV-charge path through the MPPT). A fuse schedule lists each position's circuit, rating, wire gauge and load.
+Front elevation of the EP plywood panel (mirrors the 3D model), **reach-optimized so every service item is reachable without a stool**: bottom-to-top the stacked battery pair (low, set-and-forget) with the inverter beside it (terminals up) and the contactor, MRBF and shore charger above, a grouped **disconnect cluster** at chest height (main disconnect · Circuit-C master pump switch · PV disconnect · interior E-stop), the Blue Sea 5026 fuse block + +/− busbars in the IP65 enclosure (also chest height), and the MPPT display at the top of the reachable stack. The internal feed one-line is **Battery(+) → 200A MRBF → main disconnect → (+) busbar → fuse stack → circuits** (and the PV-charge path through the MPPT). A fuse schedule lists each position's circuit, rating, wire gauge and load.
 
 ![TBS-ELEC Sheet 5 — Main Panel Layout + Fuse Schedule](assets/electrical-sheet5.png)
 

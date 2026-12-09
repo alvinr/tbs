@@ -1013,7 +1013,7 @@ def draw_sheet3():
         C_LEN as TBS_C_LEN, C_HGT as TBS_C_HGT,
         PH_X as TBS_PH_X, PH_H, PH_D,
         EP_X, EP_W, EP_H_LO, EP_H_HI,
-        BA_X, BA_W, BA_H_LO, BA_H_HI,
+        BA_X, BA_W, BA_H_LO, BA_H_HI, BA_STACK_TOP,
         EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z,
         CORRIDOR_YD_NEAR, CORRIDOR_W,
         PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z,
@@ -1227,8 +1227,8 @@ def draw_sheet3():
                "ELECTRICAL\nPANEL (EP)", "MPPT + fuse block", C_ELEC)
 
     # ── Battery bank (wall-mounted) ───────────────────────────────────────────
-    wall_equip(BA_X, BA_H_LO, BA_H_HI, BA_W,
-               "BATTERY BANK", "2×100Ah LiFePO4 (side by side)", C_BATT)
+    wall_equip(BA_X, BA_H_LO, BA_STACK_TOP, BA_W,
+               "BATTERY BANK", "2×100Ah LiFePO4 (stacked)", C_BATT)
 
     # (Pump manifold removed from pinhole wall — now on plumbing panel in IBC corridor)
 
@@ -1376,8 +1376,8 @@ def draw_sheet3():
     ba_x_l = wx(BA_X)  # right edge in drawing (mirrored)
     draw_dim_v(ax, ba_x_l + 60, OY, (BA_H_LO),
                f"{BA_H_LO}\nmm", offset=20, fs=6.5)
-    draw_dim_v(ax, ba_x_l + 60, (BA_H_LO), (BA_H_HI),
-               f"{BA_H_HI - BA_H_LO}mm", offset=20, fs=6.5, right=True)
+    draw_dim_v(ax, ba_x_l + 60, (BA_H_LO), (BA_STACK_TOP),
+               f"{BA_STACK_TOP - BA_H_LO}mm", offset=20, fs=6.5, right=True)
 
     # Pinhole height
     draw_dim_v(ax, ph_x - 80, OY, (PH_H),
@@ -1414,7 +1414,7 @@ def draw_sheet3():
     key_items = [
         (C_PIPE,    "CABLE TRUNKING",    "40×25mm PVC  |  Ceiling corner rail  |  Full length"),
         (C_ELEC,    "ELECTRICAL PANEL",  f"EP  |  X={EP_X}–{EP_X+EP_W}  |  Z={EP_H_LO}–{EP_H_HI}mm"),
-        (C_BATT,    "BATTERY BANK",      f"BAT  |  X={BA_X}–{BA_X+BA_W}  |  Z={BA_H_LO}–{BA_H_HI}mm (2 side by side)"),
+        (C_BATT,    "BATTERY BANK",      f"BAT  |  X={BA_X}–{BA_X+BA_W}  |  Z={BA_H_LO}–{BA_STACK_TOP}mm (2 stacked)"),
         ("#F5C8A0", "WATER PUMPS",   f"Cct C1/C2  |  P-01/02/03/05 corridor (C1, Yd={CORRIDOR_YD_NEAR}–{CORRIDOR_YD_NEAR + CORRIDOR_W}) + P-04 tray drain (C2, filter skid)"),
         (C_EVAP,    "DUCT PENETRATION",  f"Cct E  |  Ø{EVAP_DUCT_D}mm at X={EVAP_DUCT_X}, Z={EVAP_DUCT_Z}mm  |  Evap cooler external"),
         (C_ALUM,    "EXT POWER PANEL",   f"Penetration box  |  X={PWR_PANEL_X}–{PWR_PANEL_X+PWR_PANEL_W}  |  3×MC4 + NEMA"),
@@ -1600,9 +1600,9 @@ def draw_sheet5():
     """
     from tbs_constants import (IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_LO, EP_H_HI, EP_W, EP_COL_W, EP_X, MPPT_W, MPPT_H,
                                FUSEBLK_W, BUSBAR_L, BUSBAR_H, DISCONNECT_D, C_BATT,
-                               BA_H_LO, BA_H_HI, BA_W, BA_X, BA_PACK_W, BA_GAP,
+                               BA_H_LO, BA_H_HI, BA_W, BA_X, BA_PACK_W, BA_STACK_Z2, BA_SHELF_T, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_H, CONTACTOR_X, MRBF_X, MRBF_Z, MRBF_L, INVERTER_X,
                                INVERTER_W, INVERTER_H, INVERTER_Z, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z,
-                               CONTACTOR_W, CONTACTOR_H, MRBF_D, MRBF_H)
+                               CONTACTOR_W, CONTACTOR_H, MRBF_H)
     R = mpatches.Rectangle
     # letter, circuit name, fuse, wire, load, color (= 3D model CCT color)
     CIRCUITS5 = [
@@ -1629,21 +1629,28 @@ def draw_sheet5():
     draw_dim_v(ax, EP_COL_W + 48, BA_H_LO, eh1, f"{eh1 - BA_H_LO}mm", right=True)
     draw_dim_h(ax, 0, EP_COL_W, BA_H_LO - 45, f"{EP_COL_W}mm", above=False)
 
-    # ── Battery stack (bottom, set-and-forget) ──
-    for _i, _lb in [(0, "BAT 1"), (1, "BAT 2\n(opt.)")]:
-        _bx = BA_X - EP_X + _i * (BA_PACK_W + BA_GAP)
-        ax.add_patch(R((_bx, BA_H_LO), BA_PACK_W, BA_H_HI - BA_H_LO, fc=C_BATT, ec=C_OUT, lw=1.0, zorder=4, alpha=1 if _i == 0 else 0.45))
-        ax.text(_bx + BA_PACK_W / 2, BA_H_LO + (BA_H_HI - BA_H_LO) / 2, _lb, ha="center", va="center",
+    # ── Battery stack (bottom-left, set-and-forget): pack 1 on the pad, optional pack 2 on a ply shelf ──
+    _bx = BA_X - EP_X
+    for _z, _lb, _a in [(BA_H_LO, "BAT 1", 1), (BA_STACK_Z2, "BAT 2\n(opt.)", 0.45)]:
+        ax.add_patch(R((_bx, _z), BA_PACK_W, BA_H_HI - BA_H_LO, fc=C_BATT, ec=C_OUT, lw=1.0, zorder=4, alpha=_a))
+        ax.text(_bx + BA_PACK_W / 2, _z + (BA_H_HI - BA_H_LO) / 2, _lb, ha="center", va="center",
                 fontsize=5.2, color="white", fontweight="bold", zorder=5)
-    leader(ax, BA_X - EP_X + 5, (BA_H_LO + BA_H_HI) / 2, LCX, 440, "2× 100Ah Mini packs, side by side", fs=5.6, color=C_DIM, ha="right")
-    # ── Contactor + MRBF ──
-    ax.add_patch(R((10, EP_POST_Z), CONTACTOR_W, CONTACTOR_H, fc="#C42B1C", ec=C_OUT, lw=0.9, zorder=4))
-    ax.text(10 + CONTACTOR_W / 2, EP_POST_Z + CONTACTOR_H / 2, "CONT.", ha="center", va="center", fontsize=4.5, color="white", fontweight="bold", zorder=5)
-    ax.add_patch(R((CONTACTOR_W + 30, EP_POST_Z), MRBF_D, MRBF_H, fc="#222222", ec=C_OUT, lw=0.8, zorder=4))
-    ax.text(CONTACTOR_W + 30 + MRBF_D / 2, EP_POST_Z + MRBF_H + 8, "MRBF", ha="center", va="bottom", fontsize=4.3, color=C_OUT)
-    # ── Inverter ──
-    ax.add_patch(R((0, INVERTER_Z), INVERTER_W, INVERTER_H, fc="#404848", ec=C_OUT, lw=1.0, zorder=4))
-    ax.text(INVERTER_W / 2, INVERTER_Z + INVERTER_H / 2, "INVERTER\n12->120V", ha="center", va="center", fontsize=5.0, color="white", fontweight="bold", zorder=5)
+    ax.add_patch(R((_bx, BA_STACK_Z2 - BA_SHELF_T), BA_PACK_W, BA_SHELF_T, fc="#D9B77E", ec=C_OUT, lw=0.7, zorder=4))
+    leader(ax, _bx + 5, (BA_H_LO + BA_H_HI) / 2, LCX, 440, "2× 100Ah Mini packs, stacked\n(pack 2 on a ply shelf)", fs=5.6, color=C_DIM, ha="right")
+    # ── Shore charger over the stack ──
+    ax.add_patch(R((SHORE_CHG_X - EP_X, SHORE_CHG_Z), SHORE_CHG_W, SHORE_CHG_H, fc="#2E7D5A", ec=C_OUT, lw=0.9, zorder=4))
+    ax.text(SHORE_CHG_X - EP_X + SHORE_CHG_W / 2, SHORE_CHG_Z + SHORE_CHG_H / 2, "SHORE\nCHARGER\n12/15", ha="center", va="center", fontsize=4.6, color="white", fontweight="bold", zorder=5)
+    # ── Contactor + MRBF (over the inverter) ──
+    _cx = CONTACTOR_X - EP_X
+    ax.add_patch(R((_cx, EP_POST_Z), CONTACTOR_W, CONTACTOR_H, fc="#C42B1C", ec=C_OUT, lw=0.9, zorder=4))
+    ax.text(_cx + CONTACTOR_W / 2, EP_POST_Z + CONTACTOR_H / 2, "CONT.", ha="center", va="center", fontsize=4.5, color="white", fontweight="bold", zorder=5)
+    _mx = MRBF_X - EP_X
+    ax.add_patch(R((_mx, MRBF_Z), MRBF_L, MRBF_H, fc="#222222", ec=C_OUT, lw=0.8, zorder=4))
+    ax.text(_mx - 4, MRBF_Z + MRBF_H / 2, "MRBF", ha="right", va="center", fontsize=4.3, color=C_OUT)
+    # ── Inverter beside the stack, terminals up ──
+    _ix = INVERTER_X - EP_X
+    ax.add_patch(R((_ix, INVERTER_Z), INVERTER_W, INVERTER_H, fc="#404848", ec=C_OUT, lw=1.0, zorder=4))
+    ax.text(_ix + INVERTER_W / 2, INVERTER_Z + INVERTER_H / 2, "INVERTER\n12->120V\n(terminals up)", ha="center", va="center", fontsize=5.0, color="white", fontweight="bold", zorder=5)
 
     # ── Disconnect cluster (EP_DISC_Z) — main · master · PV · interior E-stop, grouped + reachable ──
     dz = EP_DISC_Z
@@ -1701,8 +1708,10 @@ def draw_sheet5():
     ax.text(60, eh1 + 36, "PV IN · 10 AWG", ha="center", va="bottom", fontsize=5.6, color=C_GND, fontweight="bold")
 
     # ── feed one-line ──
-    varrow(ax, 55, BA_H_HI + 8, dz + 35 - DISCONNECT_D / 2, col="#8B1A1A", lw=1.5)   # batt(+) → main disc
-    ax.text(125, (BA_H_HI + dz) / 2, "(+) 2/0 · MRBF 200A", ha="left", va="center", fontsize=4.6, color="#8B1A1A", fontweight="bold", rotation=90, zorder=5)
+    _mcx = _mx + MRBF_L / 2
+    ax.plot([_mcx, _mcx, 55], [MRBF_Z + MRBF_H, dz - 20, dz - 20], color="#8B1A1A", lw=1.5, zorder=3)   # batt(+) via MRBF → main disc
+    varrow(ax, 55, dz - 20, dz + 35 - DISCONNECT_D / 2, col="#8B1A1A", lw=1.5)
+    ax.text(_mcx + 8, (MRBF_Z + MRBF_H + dz) / 2, "(+) 2/0 · MRBF 200A", ha="left", va="center", fontsize=4.6, color="#8B1A1A", fontweight="bold", rotation=90, zorder=5)
     ax.plot([55, 55, 15], [dz + 35 + DISCONNECT_D / 2, bbp + 70, bbp + BUSBAR_H], color="#8B1A1A", lw=1.3, zorder=3)  # disc → +bus
     ax.text(24, bbp + 85, "→ (+) bus", ha="left", va="bottom", fontsize=4.6, color="#8B1A1A")
     c_cx = fb_x0 + 2.5 * pitch                            # Cct-C blade

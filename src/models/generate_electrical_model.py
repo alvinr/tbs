@@ -38,7 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import BA_X, BA_PACK_W, BA_GAP, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, EP_RISE_X_M, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_D, MRBF_H, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
+from tbs_constants import EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
         "Inverter", "Circuit Runs", "Clips", "Lighting", "Labels"]
@@ -504,10 +504,10 @@ def power_core(external_links=True, links_only=False):
     # (interior -> exterior via the external panel) so pressing EITHER drops the contactor.
     # In the skinny column the contactor sits at X1920-2040 (right of the transport anchor X1695-1895),
     # so the trip line runs straight up the column to the interior E-stop — no anchor dodge needed.
-    _ctc_x, _ctc_z = EP_X + 10 + CONTACTOR_W / 2, EP_POST_Z + CONTACTOR_H    # contactor coil top (skinny column)
+    _ctc_x, _ctc_z = CONTACTOR_X + CONTACTOR_W / 2, EP_POST_Z + CONTACTOR_H    # contactor coil top
     _ext_x, _ext_z = PWR_PANEL_X + PP_ESTOP_XY[0], PWR_PANEL_Z + PP_ESTOP_XY[1]  # exterior E-stop
-    _est1 = _dedup([(_ctc_x, 45, _ctc_z), (_ctc_x, 45, _ctc_z + 20),   # straight UP off the contactor coil (no angled entry)
-                    (_ctc_x, 10, _ctc_z + 20),                           # then −Yd (right-angle turn)
+    _est1 = _dedup([(_ctc_x, 50, _ctc_z), (_ctc_x, 50, _ctc_z + 20),   # straight UP off the contactor coil (no angled entry)
+                    (ies_cx, 50, _ctc_z + 20),                           # +X at Yd50, in front of the inverter's AC riser (Yd15)
                     (ies_cx, 10, _ctc_z + 20), (ies_cx, 10, ies_cz),
                     (ies_cx, _ACCESS_YF - ESTOP_BODY_D, ies_cz)])   # land on the E-stop body's rear terminals (behind the fascia)
     ext_links.append(draw.ruby_pipe_run("E-stop trip line (contactor coil -> interior E-stop)", _est1, 4, color="#586070"))
@@ -535,54 +535,56 @@ def power_core(external_links=True, links_only=False):
 
 
 def battery():
-    """2x 100Ah Mini packs SIDE BY SIDE at the column foot (pack 2 = optional, ghosted) + contactor + MRBF
-    above them. The + 2/0 cable rises left-of-centre to the main disconnect in the reach cluster
-    (clear of the interior E-stop at the cluster's right end); the − cable runs up EP_RISE_X_M to the
-    (−) busbar."""
+    """2x 100Ah Mini packs STACKED at the column's left (pack 2 = optional, ghosted, on a ply shelf) with the
+    inverter beside them; contactor + MRBF above the inverter, shore charger above the stack. Both battery cables
+    leave pack 1's posts sideways under the shelf and rise in the 29mm stack↔inverter gap: + into the contactor,
+    − up to its riser lane (EP_RISE_X_M) and the (−) busbar. The + 2/0 then runs MRBF → main disconnect."""
     p = []
-    for i, nm, al in [(0, "Battery 1 (12V 100Ah LiFePO4)", 1.0),
-                      (1, "Battery 2 (optional 2nd pack, ghosted)", 0.28)]:
-        p.append(draw.ruby_box(nm, BA_X + i * (BA_PACK_W + BA_GAP), 0, BA_H_LO, BA_PACK_W, BA_D, BA_H_HI - BA_H_LO,
-                               color=draw.C_BATT, alpha=al))
-    p.append(draw.ruby_box("Battery Contactor (ML-RBS)", EP_X + 10, 15, EP_POST_Z,
+    for z0, nm, al in [(BA_H_LO, "Battery 1 (12V 100Ah LiFePO4)", 1.0),
+                       (BA_STACK_Z2, "Battery 2 (optional 2nd pack, ghosted)", 0.28)]:
+        p.append(draw.ruby_box(nm, BA_X, 0, z0, BA_PACK_W, BA_D, BA_H_HI - BA_H_LO, color=draw.C_BATT, alpha=al))
+    p.append(draw.ruby_box("Battery shelf (18mm ply, carries pack 2)", BA_X, 0, BA_STACK_Z2 - BA_SHELF_T,
+                           BA_PACK_W, BA_D, BA_SHELF_T, color=draw.C_PLY))
+    p.append(draw.ruby_box("Battery Contactor (ML-RBS)", CONTACTOR_X, 15, EP_POST_Z,
                          CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, color="#C42B1C"))
-    _mrbf_x = EP_X + CONTACTOR_W + 30
-    p.append(draw.ruby_box("MRBF Main Fuse (on + post)", _mrbf_x, 20, EP_POST_Z,
-                         MRBF_D, MRBF_D, MRBF_H, color="#222222"))
-    # Battery + path INTO the MRBF (so it isn't a pipe-to-nowhere): battery + terminal -> contactor ->
-    # MRBF; the red Battery+ cable below then runs MRBF -> main disconnect.
-    # Pack 1's posts (manual p6): + at the wall end on its −X long edge (under the contactor, so its link rises
-    # straight in); − diagonally opposite at the room end. The − lug lies flat on its post, so its cable leaves
-    # sideways (+X) just above the pack tops before turning to the riser lane.
+    p.append(draw.ruby_box("MRBF Main Fuse (5191 + 200A)", MRBF_X, 20, MRBF_Z, MRBF_L, MRBF_W, MRBF_H, color="#222222"))
+    p.append(draw.ruby_box("Shore charger (Victron Blue Smart IP65 12/15)", SHORE_CHG_X, 0, SHORE_CHG_Z,
+                           SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, color="#2E7D5A"))
+    # Pack 1's posts (manual p6): + at the wall end on its −X long edge, − diagonally opposite at the room end. Both
+    # lugs lie flat on their posts; the cables leave sideways (+X) under the shelf into the stack↔inverter gap.
     ie, iw = BA_TERM_INSET
     pos_x, pos_y = BA_X + iw, ie
     neg_x, neg_y = BA_X + BA_PACK_W - iw, BA_D - ie
     lug_z = BA_H_HI + 20
+    gap_x = (BA_X + BA_PACK_W + INVERTER_X) / 2
+    mrbf_cx = MRBF_X + MRBF_L / 2
     p.append(draw.ruby_pipe_run("Battery + link (battery -> contactor)",
-                              _dedup([(pos_x, pos_y, BA_H_HI),
-                                      (pos_x, pos_y, EP_POST_Z + 20)]), 11, color="#8B1A1A"))
+                              _dedup([(pos_x, pos_y, lug_z), (gap_x, pos_y, lug_z),      # lug flat on the + post, out sideways
+                                      (gap_x, pos_y, EP_POST_Z + 20)]), 11, color="#8B1A1A"))
     p.append(draw.ruby_pipe_run("Battery + link (contactor -> MRBF)",
-                              _dedup([(EP_X + 10 + CONTACTOR_W, 40, EP_POST_Z + 20),
-                                      (_mrbf_x + MRBF_D / 2, 40, EP_POST_Z + 20)]), 11, color="#8B1A1A"))
+                              _dedup([(mrbf_cx, 30, EP_POST_Z + CONTACTOR_H - 20),
+                                      (mrbf_cx, 30, MRBF_Z + 10)]), 11, color="#8B1A1A"))
     disc_x, disc_z = _DISC_X, EP_DISC_Z               # main disconnect center (matches power_core cluster)
     bus_x = EP_X + 20
     # + leaves the MRBF, rises just BELOW the cluster row, then runs LEFT to the disconnect LINE terminal.
     # The disc moved to the cluster's LEFT end, so the riser stays left-of-centre — clear of the interior
     # E-stop at the cluster's RIGHT end (X+270) that the old right-lane route used to cover.
     p.append(draw.ruby_pipe_run("Battery + cable (2/0 AWG, MRBF → main disconnect)",
-                              _dedup([(_mrbf_x + MRBF_D / 2, 45, EP_POST_Z + MRBF_H),
-                                      (_mrbf_x + MRBF_D / 2, 45, disc_z - 25),         # up at Yd45 (clears the orange AC line at Yd15)
-                                      (_mrbf_x + MRBF_D / 2, 35, disc_z - 25),         # drop to Yd35 for the −X run
+                              _dedup([(mrbf_cx, 45, MRBF_Z + MRBF_H),
+                                      (mrbf_cx, 45, disc_z - 25),         # up at Yd45 (clears the orange AC line at Yd15)
+                                      (mrbf_cx, 35, disc_z - 25),         # drop to Yd35 for the −X run
                                       (disc_x, 35, disc_z - 25),                       # −X to the disc (clears the battery − riser at Yd49-71)
                                       (disc_x, EP_CTRL_FACE_YD, disc_z - 25)]),   # straight forward through the fascia onto the disconnect LINE terminal (rear)
                               11, color="#8B1A1A"))
     p.append(draw.ruby_pipe_run("Battery − cable (2/0 AWG)",
-                              _dedup([(neg_x, neg_y, lug_z),                    # off the − lug, sideways
-                                      (EP_RISE_X_M, neg_y, lug_z),
-                                      (EP_RISE_X_M, 60, lug_z),                 # toward the wall, onto the riser lane
-                                      (EP_RISE_X_M, 60, EP_H_LO + 150),
-                                      (bus_x + 110, 60, EP_H_LO + 150),    # land near the (−) busbar +X END — SHORT horizontal, clear of the fan-feed + Cct-C risers it used to span
-                                      (bus_x + 110, 38, EP_H_LO + 150)]),   # jog FORWARD onto the (−) busbar (Yd30-50)
+                              _dedup([(neg_x, neg_y, lug_z),                    # off the − lug, sideways under the shelf
+                                      (gap_x, neg_y, lug_z),
+                                      (gap_x, neg_y, INVERTER_Z + INVERTER_H + 29),   # up the gap (room side) to just over the inverter
+                                      (EP_NEG_LANE_X, neg_y, INVERTER_Z + INVERTER_H + 29),   # +X over the inverter, under the contactor
+                                      (EP_NEG_LANE_X, 68, INVERTER_Z + INVERTER_H + 29),     # toward the wall onto the right-edge lane
+                                      (EP_NEG_LANE_X, 68, EP_H_LO + 150),
+                                      (bus_x + 110, 68, EP_H_LO + 150),    # −X into the IP65 box to the (−) busbar's +X end (clear of the Cct-C feed at X1941)
+                                      (bus_x + 110, 40, EP_H_LO + 150)]),  # onto the (−) busbar (Yd30-50)
                               11, color="#202020"))
     return '\n'.join(p)
 

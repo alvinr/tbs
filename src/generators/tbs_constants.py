@@ -727,11 +727,14 @@ EVAP_STOW_Z    = 160     # sits on raised grating surface (WALKWAY_H 140 + 20mm 
 # INSIDE the container on the pinhole wall, below the electrical panel (EP) and
 # above the battery bank — short DC run to the battery, GFCI AC out to the
 # external power panel.  See electrical-report.md §AC isolation & safety.
-INVERTER_X   = 1829    # left edge X (mm) — at the EP column left; keep synced with EP_X (defined below, so can't reference it here)
-INVERTER_Z   = 760     # bottom Z (mm) — reach re-lay: dropped into the reach zone just above the contactor (724); 235 tall → top 995
-INVERTER_W   = 120     # width along X (mm)
-INVERTER_H   = 235     # height (mm)
-INVERTER_D   = 72      # protrusion from pinhole wall (Yd, mm)
+# Victron Phoenix 12/375 120V VE.Direct (PIN123750510; eng-specs/Inverter-VE.Direct-...pdf): 161mm over the mounting feet
+# (146 body) × 246mm long incl. the DC terminals × 84mm deep. Stands beside the battery stack, flush with the EP column's
+# right lip, terminals UP (the processing tray is below).
+INVERTER_X   = 1829 + 173    # 2002 — left edge X (mm) = EP_X + 173 (EP_X defined below)
+INVERTER_Z   = 205     # bottom Z (mm) — clear of the near-walkway cantilever plate + M12 bolt (top Z200); top (terminals) Z451
+INVERTER_W   = 161     # width along X (mm), over the feet
+INVERTER_H   = 246     # height (mm), incl. the DC terminals at the top
+INVERTER_D   = 84      # protrusion from the backboard (Yd, mm)
 
 # Circuit E power — the Hessaire MC18M draws 85W AC; on the 12V battery bus through the
 # 12V→120V inverter that is 85 ÷ 0.88 efficiency = 97W. COMPUTED so the bus draw can't drift
@@ -791,27 +794,35 @@ EP_H_LO    = 1150    # IP65 enclosure / fuse-busbar zone bottom Z (mm) — REACH
                      # disconnect cluster is below (EP_DISC_Z), the MPPT above (to EP_H_HI). [was 1500/1650/900]
 EP_H_HI    = 1560    # electrical panel top Z (mm) — REACH RE-LAY: MPPT top now no-stool reachable (was 2100)
 
-BA_X       = EP_X + 26   # 1855 — battery bank left edge X (mm): the 2 packs centered between the EP side lips (inside X+6..+334)
+BA_X       = EP_X + 6    # 1835 — battery stack left edge X (mm): against the EP column's left lip
 # Battery bank: 2× Renogy RBT12100LFP-H Mini 100Ah (eng-specs/12V_20100Ah_20Self-Heating_20Mini_20Battery_20UM.pdf, p6/p20):
-# 229 × 138 × 213mm (±0.5mm), 9.7kg, M8 posts on the TOP at diagonal corners. The two packs stand SIDE BY SIDE on the
-# floor pad, 138mm along X, 229mm deep from the wall; pack 2 is the optional plug-in parallel pack (standard build = 1).
+# 229 × 138 × 213mm (±0.5mm), 9.7kg, M8 posts on the TOP at diagonal corners. The two packs STACK at the left of the EP
+# column, 138mm along X, 229mm deep from the wall: pack 1 on the floor pad, the optional pack 2 (standard build = 1) on an
+# 18mm ply shelf with Renogy's 50mm clear over pack 1's posts. The inverter stands beside the stack.
 BA_PACK_W, BA_PACK_KG = 138, 9.7   # one pack along X (mm) · mass (kg)
-BA_GAP     = 12      # air gap between the two packs (mm)
-BA_W       = 2 * BA_PACK_W + BA_GAP   # 288 — battery BANK width along X (mm)
-BA_H_LO    = 160     # battery bank bottom Z (mm) — sits on a 20mm pad on the Z140 grate deck
-BA_H_HI    = BA_H_LO + 213   # 373 — pack top Z (mm); 245mm clear above it to the contactor/MRBF for the post cables
+BA_W       = BA_PACK_W   # 138 — battery stack width along X (mm)
+BA_H_LO    = 160     # battery stack bottom Z (mm) — pack 1 sits on a 20mm pad on the Z140 grate deck
+BA_H_HI    = BA_H_LO + 213   # 373 — pack 1 top Z (mm)
+BA_POST_CLR = 50     # clear space over a pack's posts (Renogy fitting drawing, 1.97in)
+BA_SHELF_T = 18      # ply shelf carrying pack 2
+BA_STACK_Z2  = BA_H_HI + BA_POST_CLR + BA_SHELF_T   # 441 — pack 2 bottom Z
+BA_STACK_TOP = BA_STACK_Z2 + (BA_H_HI - BA_H_LO)    # 654 — battery stack top Z
 BA_D       = 229     # battery bank depth from wall (mm) — the pack's long side
 BA_TERM_INSET = (25, 28)   # M8 post center inset from the pack's short END (along BA_D) and from its long EDGE (along X) — scaled from the manual p6 drawing; + near the wall, − at the room end, diagonal
 CABLE_CLIP_SP = 450   # max cable support spacing (mm) — ABYC E-11: conductors supported at least every 18in; every cable P-clip run uses this
 
 # ── EP skinny-column layout (2026-07-06) — the EP is a tall NARROW column shifted left so it fits
 # inside the cantilever-limited widened walkway (column right edge = cantilever X2069 + 100mm = X2169);
-# the transport-stay anchor (X≤1814) follows it, the pinhole is at X2399. The two packs stand side by side at its foot.
+# the transport-stay anchor (X≤1814) follows it, the pinhole is at X2399. The packs stack at its foot, the inverter beside them.
 EP_COL_W     = 340                         # EP column width (mm) — fits the two side-by-side battery packs between its lips
-EP_POST_Z    = 618                         # contactor / MRBF level above the battery bank (245mm over the pack tops for the post cables)
-assert EP_X + 6 <= BA_X and BA_X + BA_W <= EP_X + EP_COL_W - 6, "battery bank must sit between the EP side lips"
+EP_POST_Z    = 520                         # contactor bottom Z: over the inverter's terminals (Z416), right of the battery stack
+CONTACTOR_X  = EP_X + 150                  # contactor left edge X — overhangs the 29mm stack↔inverter cable gap so the + link rises straight in
+SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H = 105, 60, 190   # Victron Blue Smart IP65 12/15 (eng-specs/Folder-A5-Blue-Smart-IP65-Charger-120V…pdf): 60 × 105 × 190mm
+SHORE_CHG_X, SHORE_CHG_Z = EP_X + 6, BA_STACK_TOP + 14 + BA_POST_CLR   # over the stack, 50mm above pack 2's posts
+assert EP_X + 6 <= BA_X and BA_X + BA_W < INVERTER_X and INVERTER_X + INVERTER_W <= EP_X + EP_COL_W - 6, "stack + inverter must sit between the EP side lips"
 PV_DISC_X    = EP_X + 165                  # PV array-disconnect X (operator-reach switch)
 EP_RISE_X_M  = PV_DISC_X + 35              # (−) 2/0 cable riser lane: under the PV disconnect's center, between its two PV feed legs and past fuse F (fuse E sits at the old EP_X+140 lane)
+EP_NEG_LANE_X = EP_X + 311                 # battery − 2/0 riser: right edge of the column, outside the IP65 box (X≤+296)
 EP_DISC_Z    = 1045                        # disconnect cluster row Z — main + master + PV disconnects grouped, reachable (~chest)
 PV_DISC_Z    = EP_DISC_Z                    # PV array-disconnect — in the disconnect cluster row
 EP_CTRL_FACE_YD = 100                       # EP access-panel (fascia) front face Yd — the E-stop + master switch mount here (wired from behind)
@@ -857,8 +868,9 @@ MPPT_W, MPPT_D, MPPT_H          = 186, 70, 130   # Victron SmartSolar 100/50 MPP
 FUSEBLK_W, FUSEBLK_D, FUSEBLK_H = 164, 39, 84    # Blue Sea 5026: 6.472×1.518×3.315" = 164(X)×39(Yd,proud)×84(Z), 12-circuit, flip cover + neg bus [datasheet]
 BUSBAR_L, BUSBAR_W, BUSBAR_H    = 120, 20, 22    # + / − distribution busbars
 DISCONNECT_D, DISCONNECT_H      = 70, 60         # Blue Sea m-Series rotary disconnect (knob)
-CONTACTOR_W, CONTACTOR_D, CONTACTOR_H = 120, 90, 100  # Blue Sea ML-RBS contactor
-MRBF_D, MRBF_H = 40, 38  # terminal-mount MRBF main fuse (on the battery + post)
+CONTACTOR_W, CONTACTOR_D, CONTACTOR_H = 95.25, 51.56, 138.94  # Blue Sea ML-RBS 7700 (eng-specs/7700_7702_7622_7623.jpg), studs down
+MRBF_L, MRBF_W, MRBF_H = 60.9, 20.0, 44.5   # Blue Sea 5191 MRBF holder + 5187 200A fuse (eng-specs/5191.jpg, 5175-5190_Dimensions.jpg): length X · width Yd · stud height
+MRBF_X, MRBF_Z = EP_X + 140, 672            # above the contactor; its + riser at X+170 stays clear of the − riser (X+200)
 
 # ── Equipment panel — IBC plumbing corridor (rev 7: walkway reorg) ───────
 # 18mm exterior ply panel spanning ACROSS the IBC plumbing corridor (Yd

@@ -22,7 +22,7 @@ from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_cl, draw_notes, dr
                          draw_pipe_path as _tbs_pipe_path)
 from tbs_title_block import title_block
 from tbs_constants import DIAGRAM_DPI, FONT, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_FITTING, PUMP_YD_SPAN
-from tbs_constants import PH_D  # noqa: E402
+from tbs_constants import PH_D, BA_STACK_TOP  # noqa: E402
 
 # ── Local constants (computed from tbs_constants) ────────────────────────────
 # Pipe colors for Blue circuit (only Blue supply remains on this wall)
@@ -173,7 +173,7 @@ conduit_drops = [
     # (X center mm, Z top of device mm)
     (EVAP_DUCT_X,          EVAP_DUCT_Z + EVAP_DUCT_D / 2),  # evap duct — circuit E
     (EP_X + EP_W / 2,      EP_H_HI),                 # electrical panel
-    (BA_X + BA_W / 2,      BA_H_HI),            # battery bank
+    (BA_X + BA_W / 2,      BA_STACK_TOP),            # battery bank
     (PWR_PANEL_X + PWR_PANEL_W / 2, PWR_PANEL_Z + PWR_PANEL_H),  # ext power panel
     (PS_X_D,               PS_Z + 15),                # pull-cord switch D
     (PS_X_G,               PS_Z + 15),                # pull-cord switch G
@@ -344,7 +344,7 @@ equip_block(EP_X, EP_H_LO, EP_W, EP_H_HI - EP_H_LO,
             "ELECTRICAL\nPANEL (EP)", C_ELEC, label_fs=5)
 
 # ── Battery bank (BAT) ────────────────────────────────────────────────────
-equip_block(BA_X, BA_H_LO, BA_W, BA_H_HI - BA_H_LO,
+equip_block(BA_X, BA_H_LO, BA_W, BA_STACK_TOP - BA_H_LO,
             "BATTERY\nBANK\n(2× stacked)", C_BATT, label_fs=4.5, label_color="white")
 
 # ── Pinhole aperture ──────────────────────────────────────────────────────
@@ -659,7 +659,7 @@ notes = [
     "4. Ext. power panel (dashed) is a penetration box on the EXTERIOR face — no interior conflict.",
     f"5. Chemistry shelf (dashed) is ceiling-hung, projecting Yd0–{SHELF_DEPTH}mm into the near walkway zone.",
     "6. Shelf hanger rods pass through cable trunking zone — requires grommets/slots in trunking lid.",
-    f"7. Battery bank: 2×100Ah LiFePO4 side by side, {BA_D}mm deep. Right edge (X={BA_X + BA_W}) clears the pinhole cone"
+    f"7. Battery bank: 2×100Ah LiFePO4 stacked, {BA_D}mm deep. Right edge (X={BA_X + BA_W}) clears the pinhole cone"
     f" left boundary (X=2319 at Yd=0) by {2319 - (BA_X + BA_W)}mm.",
     f"8. EP gear mounted high (Z={EP_H_LO}–{EP_H_HI}) to clear the {WALKWAY_NEAR_WIDE_W}mm widened walkway below.",
     f"9. Processing tray sump at the center pickup (X={PROC_TRAY_DRAIN_X}), floor sloped to the center drain.",

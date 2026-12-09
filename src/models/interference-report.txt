@@ -1,6 +1,8 @@
-routing-sources-sha: 159cf9096621
-model=overview  pipes=1533 solids=608  interferences=0
-pipe-on-pipe crossings=0
+routing-sources-sha: 2628c81a17af
+model=overview  pipes=1545 solids=608  interferences=0
+pipe-on-pipe crossings=1
+  PIPE  Brown tap -> P-05 inlet                     
+    x  PIPE  Cct C P-05 switch load (S-05 -> P-05)         cross (4834,1082,1300)  centerline 5mm < 17mm
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
 valve clashes (body, union nut, handle, closed-handle sweep)=0

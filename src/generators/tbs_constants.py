@@ -837,7 +837,8 @@ ENCL_SHELL_D   = 165     # ghosted IP65 enclosure depth into the container (Yd, 
 IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D = 290, 190, 140   # Gratury stainless IP65 box 290×190×140mm (Amazon B08282SQPT), mounted wide
 IP65_ENCL_X = 6                  # left edge, from EP_X — just inside the 18mm plywood side lip (lip interior = EP_X+6 .. EP_X+334)
 IP65_ENCL_Z0 = EP_H_LO + 15      # 1165 — bottom; clears the disconnect row (tops ≤ Z1129) and holds the fuse block / busbars / charge fuse (Z1190–1350)
-MPPT_W, MPPT_D, MPPT_H          = 185, 70, 100   # Victron SmartSolar 100/50 MPPT
+LED_CH_W, LED_CH_H = 14.9, 6.86   # LED Profiles / Alberko 981ASL ceiling LED channel section (eng-specs/Spec_Sheet_981_Series_NEW_A.pdf)
+MPPT_W, MPPT_D, MPPT_H          = 186, 70, 130   # Victron SmartSolar 100/50 MPPT: 130(h) × 186(w) × 70(d) mm per the Victron manual §9 technical specifications
 FUSEBLK_W, FUSEBLK_D, FUSEBLK_H = 164, 39, 84    # Blue Sea 5026: 6.472×1.518×3.315" = 164(X)×39(Yd,proud)×84(Z), 12-circuit, flip cover + neg bus [datasheet]
 BUSBAR_L, BUSBAR_W, BUSBAR_H    = 120, 20, 22    # + / − distribution busbars
 DISCONNECT_D, DISCONNECT_H      = 70, 60         # Blue Sea m-Series rotary disconnect (knob)
@@ -939,10 +940,10 @@ TOGGLE_BUSH_D, TOGGLE_BUSH_L = 11.9, 9               # threaded bushing + nuts p
 TOGGLE_D, TOGGLE_L = 6.1, 17.3                       # toggle lever Ø × reach beyond the bushing
 TOGGLE_BODY_W, TOGGLE_BODY_H, TOGGLE_BODY_D = 15.7, 28.4, 29.5   # body behind the panel (incl. terminal screws)
 # Drain-pump switch boxes S-05 / S-03 (corridor near-upper board): McMaster 3831N13 IP68 polycarbonate box (McMaster drawing:
-# 3.54 × 3.54in face, 3.56in deep) + toggle through the cover + 2 × 7310K53 M20 cord grips in the bottom face (gland envelope
-# below the box is an estimate — no gland drawing on file).
+# 3.54 × 3.54in face, 3.56in deep) + toggle through the cover + 2 × 7310K53 M20 cord grips in the bottom face (drawing
+# eng-specs/7310K53_Plastic Submersible Cord Grip.pdf: 25mm hex body, 1.457in overall incl. the inside locknut, ~1.10in outside).
 DSW_BOX_W, DSW_BOX_H, DSW_BOX_D = 90, 90, 90.4       # box face width (X) × height (Z) × depth off the board (Yd)
-DSW_GLAND_OD, DSW_GLAND_L = 24, 22                   # M20 cord grip body below the box (est.)
+DSW_GLAND_OD, DSW_GLAND_L = 25, 28                   # M20 cord grip body below the box (hex across flats × length outside)
 DSW_GLAND_INSET = 22                                 # each gland's center this far in from the box's −X / +X edge
 # Master pump switch (EP fascia, between the main + PV disconnects): McMaster 6515N11 IP67 polycarbonate box (drawing
 # eng-specs/6515N11_Machine-Mount Submersible Enclosure.pdf: body 2.05 × 1.97in, 1.38in deep, 3.26in across the ears; inside
@@ -950,7 +951,7 @@ DSW_GLAND_INSET = 22                                 # each gland's center this 
 # reach the wiring through a window in the box back + fascia (C1/C2 feeds + the switched feed land behind the fascia).
 MSW_DX = 130                                         # box center X from EP_X
 MSW_BOX_W, MSW_BOX_H, MSW_BOX_D = 50, 52, 35         # body width (X) × height (Z) × depth off the fascia (Yd)
-MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T = 83, 5              # ear-to-ear (Z) · ear plate thickness at the back (est.)
+MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T = 83, 6              # ear-to-ear (Z) · ear plate thickness at the back (scaled from the 6515N11 side view)
 MSW_BOX_ZC = EP_DISC_Z + 42                          # box center Z (1087) — ears Z1046–1128 inside the fascia (Z1000–1145)
 
 # ── Chemistry prep tap (pinhole wall, tees off blue supply line) ─────────────
@@ -1072,6 +1073,9 @@ IBC_CAP_VENT_H   = 14    # manual-vent plug (Cary 26WA41) head height above the 
 IBC_DOSE_HOLE_D = 12.7  # 1/2in drilled citric-acid dosing hole in the IBC-3 bottle top (mm) — imperial drill; a 9277K33 rubber stopper closes it
 IBC_DOSE_PLUG_D_TOP = 16.7  # 9277K33 tapered plug, large end Ø0.656in (McMaster drawing; small end Ø0.5in = the hole)
 IBC_DOSE_PLUG_L     = 25.4  # 9277K33 plug length 1.000in — seated small end in the hole, it stands proud of the bottle top
+# McMaster 4596K437 — 2in MNPT × 1/2in FNPT Sch80 PVC reducing bushing in each tote-cap port (eng-specs/4596K437...pdf):
+# octagon head 2.430in across flats, 0.370in thick (proud of the port), 1.400in overall.
+BUSH_4596K437 = {"AF": 61.7, "HEAD_T": 9.4, "L": 35.6}
 # SMC PVC250-8F8F-B — 1/2in PVC two-way ball valve, FNPT x FNPT (eng-specs/PVC250-8F8F-B.pdf, inches -> mm). BV-01..BV-07.
 # Held by the riser P-clips either side (no panel bracket). Labeled: length 2.63; center block (with the body's assembly
 # lugs) 1.63 wide x 1.65 tall, 0.88 of it above the centerline, 0.88 long; handle reach 2.62 from the stem axis, handle

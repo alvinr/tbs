@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_PORT_D, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
+from tbs_constants import BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -864,7 +864,7 @@ def _cap_inflow(p, nm, yd, approach, col, split=False):
         p.append(pvc_run(nm, list(approach) + [s0], RP, color=col))
         cap = [pvc_run(nm + " (tote side)", [s0, (x, yr, STACK_IN_Z)] + tail, RP, color=col)]
         p.extend(cap)
-    cap.append(draw.ruby_cylinder(nm + " cap inflow bushing (2in MNPT x 1/2in FNPT)", cx, cy, ctop, IBC_CAP_PORT_D / 2,
+    cap.append(draw.ruby_cylinder(nm + " cap inflow bushing (2in MNPT x 1/2in FNPT)", cx, cy, ctop, CAP_BUSH_R,
                                   CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
     p.append(cap[-1])
     n0 = len(p)
@@ -912,7 +912,8 @@ def _piz(key): return PSTACK[key] + PVB_H - 18                    # port Z for a
 # +X X1 inlet (branch), ±Yd run to both Blue totes (IBC-1/IBC-2).  Blue is fill-only fresh water.
 X1_CV_X  = ov.C_LEN - 220              # X1 in-line check valve, just inboard of the X1 bulkhead + its last spine clip (seats in the spine top)
 X1_HI_Z  = IBC_H_STK_1000 + RP + 15  # 2345.5 — the X1 run crosses IBC-2's cage top rail 15mm clear (ceiling 2388)
-CAP_BUSH_H = 12                        # 2in×1in bushing proud of the cap port (mm) — PLACEHOLDER
+CAP_BUSH_H = BUSH_4596K437["HEAD_T"]      # bushing head proud of the cap port
+CAP_BUSH_R = BUSH_4596K437["AF"] / 2
 CAP_FITTED = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)", "IBC Waste")          # totes whose cap inflow port carries a line fitting (no plug drawn)
 CAP_FITTED_OUT = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)", "IBC Waste")   # totes whose OUTER cap port carries a line (IBC-1/IBC-3 draw, IBC-2 fill)
 CAP_DRILLED = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)", "IBC Waste")   # totes drawn through the cap: both cap ports carry lines, bottom outlet capped
@@ -1592,7 +1593,7 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
         split = _tote_split(tote_side, nm)
         n0 = len(p)
         p.append(draw.ruby_cylinder(f"{nm} cap draw bushing (2in MNPT x 1/2in FNPT)", cx, cy, ctop,
-                                    IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
+                                    CAP_BUSH_R, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
         tote_wp = [(cx, cy, DIP_FOOT_Z), (cx, cy, X1_HI_Z), (rx, cy, X1_HI_Z)]
         corr_wp = [(rx, STN_DRAW_YD, X1_HI_Z), (rx, STN_DRAW_YD, STN_DRAW_TEE_Z), (STN_DRAW_TEE_X, STN_DRAW_YD, STN_DRAW_TEE_Z)]
         if not split:
@@ -1713,7 +1714,7 @@ def drains_ports(sump_on_skid=False, tote_side=None):
     _, (c2x, c2y, c2t) = ib.cap_ports(IBC_FAR_Y, ov.IBC_H_1000)               # IBC-2 outer port
     for nm, cx, cy, ctop in (("IBC-1", c1x, c1y, c1t), ("IBC-2", c2x, c2y, c2t)):
         p.append(draw.ruby_cylinder(f"{nm} cap fill bushing (2in MNPT x 1/2in FNPT)", cx, cy, ctop,
-                                    IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
+                                    CAP_BUSH_R, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
         if _tote_split(tote_side, nm):
             sides.setdefault(nm, []).append(p[-1])
     oy, cz, xj = X1_OVER_YD, X1_CROSS_Z, BACK_X - RP - 5      # xj: the step out turns in front of the rear panel, −X of the far upright
@@ -1761,7 +1762,7 @@ def drains_ports(sump_on_skid=False, tote_side=None):
         (_, _, _), (d3x, d3y, d3t) = ib.cap_ports(ib.BROWN_IBC_Y, 0)
         tx3, ty3, tz3 = IBC3_TEE
         cap3 = [draw.ruby_cylinder("IBC-3 cap draw bushing (2in MNPT x 1/2in FNPT)", d3x, d3y, d3t,
-                                   IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z")]
+                                   CAP_BUSH_R, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z")]
         p.append(cap3[0])
         if _tote_split(tote_side, "IBC-3"):
             sides["IBC-3"] = cap3
@@ -1850,7 +1851,7 @@ def drains_ports(sump_on_skid=False, tote_side=None):
     (_, _, _), (d4x, d4y, _) = ib.cap_ports(WASTE_IBC_Y, 0)
     n4 = len(p)
     p.append(draw.ruby_cylinder("IBC-4 cap draw bushing (2in MNPT x 1/2in FNPT)", d4x, d4y, IBC_CAP_TOP_Z,
-                                IBC_CAP_PORT_D / 2, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
+                                CAP_BUSH_R, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
     _flex_jumper(p, "IBC-4 draw (cap)", (IBC4_DRAW_X, d4y, STACK_IN_Z), (IBC4_DRAW_X, YD_FAR, STACK_IN_Z),
                  draw.C_PIPE_WASTE, start=2 * RP + 6)
     if _tote_split(tote_side, "IBC-4"):

@@ -38,6 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
+from tbs_constants import FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
 from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
@@ -1021,10 +1022,10 @@ def fan_duct(tag, wall_x, ext, yc, zc, sub_t, mount="bracket"):
 
     `ext` = +1 if the exterior is on +X, -1 on -X. `wall_x` is the substrate's INTERIOR face and `sub_t`
     its thickness toward the exterior (Fan A: the end wall; Fan B: the ply band). Stack, interior →
-    exterior: fan on its adapter plate, duct, 5mm mount leg, substrate, 8in grille. mount="bracket" (Fan A,
+    exterior: fan on its adapter plate, duct, 5mm mount leg, substrate, 5708N17 louvre. mount="bracket" (Fan A,
     ventilation Sheet 2): L-bracket leg + wrap lip through the hole, 4× #14 TEK from the interior; a 380mm
-    exterior frame (4× #14 TEK outboard of the grille) carries the grille on 4× M4. mount="teenut" (Fan B,
-    Sheet 3): duct mounting flange on the panel's interior face, 2× M8 into captive tee-nuts; grille on the skin.
+    exterior louvre box (Sheet 4) carries the louvre. mount="teenut" (Fan B, Sheet 3): duct mounting flange on the
+    panel's interior face, 2× M8 into captive tee-nuts; louvre on a 3mm adapter plate screwed to the ply.
     Returns a list of ruby strings. Shared single source of truth for the
     Overview fans() and the focused Light-Trap model (Fan B on the hinge panel).
     """
@@ -1039,7 +1040,6 @@ def fan_duct(tag, wall_x, ext, yc, zc, sub_t, mount="bracket"):
                                               # sides so air winds left↔right (horizontal S-path)
                                               # while the overlap blocks the line of sight
     flo, flt = 30, _FAN_FLT                   # flange overhang past the duct, + plate thickness
-    gld, glw = 40, 280                        # 8in louvre grille depth + square flange (ventilation-report §4.2)
     epw = FAN_A_EXT_FRAME                     # louvre box back flange, square (ventilation Sheet 4)
     xi, xo = wall_x, wall_x + ext * sub_t     # substrate interior / exterior faces
 
@@ -1149,46 +1149,44 @@ def fan_duct(tag, wall_x, ext, yc, zc, sub_t, mount="bracket"):
             g_face = xo + ext * bd_
         else:
             ring(f"{tag} duct mounting flange", min(xi, leg_face), flt, fl_w / 2, draw.C_STEEL)
-            for y in (yc - dw / 2 - flo / 2, yc + dw / 2 + flo / 2):     # 2× M8 from the interior into captive tee-nuts
+            for z in (zc - dh / 2 - flo / 2, zc + dh / 2 + flo / 2):     # 2× M8 into captive tee-nuts, top + bottom (clear of the louvre's mid studs)
                 tn = xo - ext * 3                                       # tee-nut flange seat, under the exterior skin
-                hex_screw(f"{tag} flange bolt M8", leg_face, ext, y, zc, 4, abs(tn - leg_face))
-                out.append(draw.ruby_cylinder(f"{tag} tee-nut M8 barrel", min(tn, tn - ext * 18), y, zc, 5.5, 18,
+                hex_screw(f"{tag} flange bolt M8", leg_face, ext, yc, z, 4, abs(tn - leg_face))
+                out.append(draw.ruby_cylinder(f"{tag} tee-nut M8 barrel", min(tn, tn - ext * 18), yc, z, 5.5, 18,
                                               color=C_TEE, axis="x"))
-                out.append(draw.ruby_cylinder(f"{tag} tee-nut M8 flange", min(tn, tn + ext * 1.5), y, zc, 11, 1.5,
+                out.append(draw.ruby_cylinder(f"{tag} tee-nut M8 flange", min(tn, tn + ext * 1.5), yc, z, 11, 1.5,
                                               color=C_TEE, axis="x", n=16))
-            g_face = xo
-        if mount == "bracket":                          # McMaster 5708N17 louvre on the box face: plate, hoods, 6 studs + nuts, filter
-            lw2, lh2 = LOUVRE_W / 2, LOUVRE_H / 2
-            out.append(draw.ruby_box(f"{tag} louvre plate (5708N17)", min(g_face, g_face + ext * LOUVRE_T), yc - lw2, zc - lh2,
-                                     LOUVRE_T, LOUVRE_W, LOUVRE_H, color="#8E9296"))
-            hood_x = g_face + ext * LOUVRE_T
-            for col in (-1, 1):
-                for k in range(7):
-                    hz = zc - lh2 + 40 + k * (LOUVRE_H - 80) / 6
-                    out.append(draw.ruby_box(f"{tag} louvre hood", min(hood_x, hood_x + ext * LOUVRE_HOOD), yc + col * 50 - 40, hz - 4,
-                                             LOUVRE_HOOD, 80, 8, color="#8E9296"))
-            out.append(draw.ruby_box(f"{tag} louvre mesh filter", min(g_face, g_face - ext * LOUVRE_FILTER_D), yc - LOUVRE_CUT_W / 2 + 2,
-                                     zc - LOUVRE_CUT_H / 2 + 2, LOUVRE_FILTER_D, LOUVRE_CUT_W - 4, LOUVRE_CUT_H - 4,
-                                     color="#B8BCC0", alpha=0.6))
-            for sy in (-1, 1):
-                for sz in (-1, 0, 1):
-                    y, z = yc + sy * LOUVRE_STUD_PX / 2, zc + sz * LOUVRE_STUD_PZ / 2
-                    out.append(draw.ruby_cylinder(f"{tag} louvre stud 1/4in", min(g_face, g_face - ext * LOUVRE_STUD_L), y, z,
-                                                  LOUVRE_STUD_D / 2, LOUVRE_STUD_L, color=C_FIX, axis="x"))
-                    nb = g_face - ext * FAN_A_BOX_T             # nut on the stud, against the back of the box face
-                    out.append(draw.ruby_cylinder(f"{tag} louvre stud nut", min(nb, nb - ext * 5.6), y, z, 5.6, 5.6,
-                                                  color=C_FIX, axis="x", n=6))
-            return out
-        gx0 = g_face if ext > 0 else g_face - gld
-        for sy in (-1, 1):                              # Fan B: 4× #10 SS wood screw into the ply
-            for sz in (-1, 1):
-                hex_screw(f"{tag} grille screw #10 SS wood", g_face + ext * gld, -ext, yc + sy * 130, zc + sz * 130, 2.4, gld + 20)
-        out.append(draw.ruby_box(f"{tag} louvre grille (8in)", gx0, yc - glw / 2,
-                            zc - glw / 2, gld, glw, glw, color=draw.C_DUCT, alpha=0.55))
-        for s in range(7):
-            sz = zc - glw / 2 + (s + 0.5) * glw / 7
-            out.append(draw.ruby_box(f"{tag} louvre slat", gx0 + 2, yc - glw / 2 + 4,
-                                sz - 1.5, gld - 4, glw - 8, 3, color=draw.C_STEEL))
+            aw, ah, at = FAN_B_ADAPT_W / 2, FAN_B_ADAPT_H / 2, FAN_B_ADAPT_T   # louvre adapter plate on the exterior skin
+            cw, ch = LOUVRE_CUT_W / 2, LOUVRE_CUT_H / 2
+            for nm, y0, z0, w, h in (("top", yc - aw, zc + ch, 2 * aw, ah - ch), ("bottom", yc - aw, zc - ah, 2 * aw, ah - ch),
+                                     ("left", yc - aw, zc - ch, aw - cw, 2 * ch), ("right", yc + cw, zc - ch, aw - cw, 2 * ch)):
+                out.append(draw.ruby_box(f"{tag} louvre adapter plate {nm}", min(xo, xo + ext * at), y0, z0, at, w, h, color=draw.C_ALUM))
+            for sy in (-1, 1):                          # adapter plate → ply: #10 SS wood screw at the corners
+                for sz in (-1, 1):
+                    hex_screw(f"{tag} adapter screw #10 SS wood", xo + ext * at, -ext, yc + sy * FAN_B_ADAPT_SCR_Y,
+                              zc + sz * FAN_B_ADAPT_SCR_Z, 2.4, at + 20)
+            g_face = xo + ext * at
+        plate_t, stud_l = (FAN_A_BOX_T, LOUVRE_STUD_L) if mount == "bracket" else (FAN_B_ADAPT_T, LOUVRE_STUD_TRIM)
+        lw2, lh2 = LOUVRE_W / 2, LOUVRE_H / 2           # McMaster 5708N17 louvre: plate, hoods, 6 studs + nuts, filter
+        out.append(draw.ruby_box(f"{tag} louvre plate (5708N17)", min(g_face, g_face + ext * LOUVRE_T), yc - lw2, zc - lh2,
+                                 LOUVRE_T, LOUVRE_W, LOUVRE_H, color="#8E9296"))
+        hood_x = g_face + ext * LOUVRE_T
+        for col in (-1, 1):
+            for k in range(7):
+                hz = zc - lh2 + 40 + k * (LOUVRE_H - 80) / 6
+                out.append(draw.ruby_box(f"{tag} louvre hood", min(hood_x, hood_x + ext * LOUVRE_HOOD), yc + col * 50 - 40, hz - 4,
+                                         LOUVRE_HOOD, 80, 8, color="#8E9296"))
+        out.append(draw.ruby_box(f"{tag} louvre mesh filter", min(g_face, g_face - ext * LOUVRE_FILTER_D), yc - LOUVRE_CUT_W / 2 + 2,
+                                 zc - LOUVRE_CUT_H / 2 + 2, LOUVRE_FILTER_D, LOUVRE_CUT_W - 4, LOUVRE_CUT_H - 4,
+                                 color="#B8BCC0", alpha=0.6))
+        for sy in (-1, 1):
+            for sz in (-1, 0, 1):
+                y, z = yc + sy * LOUVRE_STUD_PX / 2, zc + sz * LOUVRE_STUD_PZ / 2
+                out.append(draw.ruby_cylinder(f"{tag} louvre stud 1/4in", min(g_face, g_face - ext * stud_l), y, z,
+                                              LOUVRE_STUD_D / 2, stud_l, color=C_FIX, axis="x"))
+                nb = g_face - ext * plate_t             # nut on the stud, against the back of the box face / adapter plate
+                out.append(draw.ruby_cylinder(f"{tag} louvre stud nut", min(nb, nb - ext * 5.6), y, z, 5.6, 5.6,
+                                              color=C_FIX, axis="x", n=6))
         return out
 
 

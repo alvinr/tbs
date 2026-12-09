@@ -39,7 +39,7 @@ import tbs_draw as draw                          # shared drawing/material primi
 # metal-cap / rim-angle constants imported directly (ov re-exports the rest); keeps this
 # model self-contained so a lighttrap re-send doesn't force an edit to the plumbing-bearing
 # generate_sketchup_model.py (which would trip the interference-report gate).
-from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_BRG_STANDOFF, LT_BEAM_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT
+from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_BRG_STANDOFF, LT_BEAM_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, LOUVRE_CUT_W, LOUVRE_CUT_H
 
 # ── pull in shared helpers + constants ───────────────────────────────────────
 ruby_box, ruby_cylinder = draw.ruby_box, draw.ruby_cylinder
@@ -918,9 +918,12 @@ def fan_b_mount_panel(alpha=0.5):
     """SWINGING Fan-B plywood mount panel (Yd CUT→PANEL_CORNER_YD_L = 473×943, fan CENTERED on it,
     floor-gap line → band top). SHARED single source: lighttrap dc_body (swings) + overview (static,
     in place) both emit THIS, so the band can't drift between the two models."""
-    return ruby_box("Fan B mount band (18mm ply)", 0, CUT, PANEL_FLOOR_GAP_SIDE, em.FAN_B_BAND_T,
-                    FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT,   # 470×940 cut (shrinks into the 473×943 opening); single source
-                    color=C_PLY, alpha=alpha)
+    y0, z0, y1, z1 = CUT, PANEL_FLOOR_GAP_SIDE, CUT + FAN_B_BAND_W_CUT, PANEL_FLOOR_GAP_SIDE + FAN_B_BAND_H_CUT   # 470×940 cut
+    cy0, cy1 = FAN_B_YD - LOUVRE_CUT_W / 2, FAN_B_YD + LOUVRE_CUT_W / 2      # louvre opening cut through the band
+    cz0, cz1 = FAN_B_H - LOUVRE_CUT_H / 2, FAN_B_H + LOUVRE_CUT_H / 2
+    return '\n'.join(ruby_box(f"Fan B mount band (18mm ply) {nm}", 0, a, b, em.FAN_B_BAND_T, w, h, color=C_PLY, alpha=alpha)
+                     for nm, a, b, w, h in (("below", y0, z0, y1 - y0, cz0 - z0), ("above", y0, cz1, y1 - y0, z1 - cz1),
+                                            ("left", y0, cz0, cy0 - y0, cz1 - cz0), ("right", cy1, cz0, y1 - cy1, cz1 - cz0)))
 
 
 def fan_b():

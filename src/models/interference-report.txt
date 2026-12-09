@@ -1,5 +1,5 @@
-routing-sources-sha: a8a6210ac356
-model=overview  pipes=1552 solids=609  interferences=0
+routing-sources-sha: 83b96a82ec6f
+model=overview  pipes=1552 solids=610  interferences=0
 pipe-on-pipe crossings=1
   PIPE  Brown tap -> P-05 inlet                     
     x  PIPE  Cct C P-05 switch load (S-05 -> P-05)         cross (4834,1082,1302)  centerline 7mm < 17mm
@@ -28,9 +28,9 @@ grip-bolt orientation/grip flags: 23  (0 OPEN, 23 sanctioned)  (EDGE = hole < 1.
   FLOATING  Cage floor rivet                         axis Yd  pierces no structural member @ (-850,708,137)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Near wall cage rivet                     axis Z   pierces no structural member @ (-865,697,200)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Far wall cage rivet                      axis Z   pierces no structural member @ (-865,1671,200)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
-  FLOATING  Fan B (intake) tee-nut M8 barrel         axis X   pierces no structural member @ (12,302,700)  [OK] captive tee-nut set in the Fan-B ply band, which is not in the structural solid set
+  FLOATING  Fan B (intake) tee-nut M8 barrel         axis X   pierces no structural member @ (12,416,585)  [OK] captive tee-nut set in the Fan-B ply band, which is not in the structural solid set
   PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 48mm past the grip @ (4663,-19,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design
-  PROJECT   Fan B (intake) flange bolt M8            axis X   shank 37mm past the grip @ (24,302,700)  [OK] Fan-B duct flange M8 threads into the captive tee-nut through the 40mm ply band (band not in the structural solid set)
+  PROJECT   Fan B (intake) flange bolt M8            axis X   shank 37mm past the grip @ (24,416,585)  [OK] Fan-B duct flange M8 threads into the captive tee-nut through the 40mm ply band (band not in the structural solid set)
   PROJECT   Thumb screw BL near                      axis Z   shank 33mm past the grip @ (260,33,288)  [OK] muslin-clamp thumb screw — the projecting stem/knob is the hand-grip, by design
   PROJECT   Thumb screw TL near                      axis Z   shank 33mm past the grip @ (260,33,2318)  [OK] muslin-clamp thumb screw — the projecting stem/knob is the hand-grip, by design
   PROJECT   Rail fixing bolt TR near                 axis Z   shank 33mm past the grip @ (4624,33,2318)  [OK] rail-fixing bolt — the projecting stem is thread length, by design

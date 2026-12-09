@@ -1858,6 +1858,17 @@ LOUVRE_FILTER_D = 16                                # mesh filter + brackets beh
 FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE = 25, 3, 340
 FAN_A_BOX_TEK = 180     # #14 TEK half-pitch through the back flange corners (mm)
 assert LOUVRE_STUD_L < FAN_A_BOX_D and LOUVRE_FILTER_D < FAN_A_BOX_D   # studs (from the face front) + filter stay inside the box
+# Fan B louvre on the hinge-panel ply band (ventilation Sheet 3, hingepanel Sheet 11): the louvre bolts to a
+# 3mm 5052 adapter plate on the bench (studs trimmed, nuts behind the plate); the nuts drop into pockets routed
+# into the band and the plate screws to the ply at its corners — removable from outside, duct untouched.
+FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T = 320, 290, 3
+FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z = 145, 130       # #10 SS wood-screw half-pitch (outside the louvre plate)
+LOUVRE_STUD_TRIM = 14                                # Fan B studs cut to this length behind the louvre plate (mm)
+FAN_B_POCKET_D, FAN_B_POCKET_DEPTH = 14, 12          # nut pockets in the band (clear a 1/4-20 nut's corners)
+FAN_B_PANEL_T = 2 * PANEL_SKIN_T + PANEL_FAN_PLY_T    # real build at the fan: HDPE skin + 18mm ply + HDPE skin
+assert LOUVRE_STUD_TRIM - FAN_B_ADAPT_T < FAN_B_POCKET_DEPTH < FAN_B_PANEL_T - PANEL_SKIN_T
+assert FAN_B_ADAPT_SCR_Y > LOUVRE_W / 2 + 5 and FAN_B_ADAPT_SCR_Z > LOUVRE_H / 2 + 5
+assert LOUVRE_STUD_PX / 2 - FAN_B_POCKET_D / 2 - LOUVRE_CUT_W / 2 >= 5   # ply web between a pocket and the cutout
 FAN_A_H     = round(XPORT_BOX_Z1 + XPORT_BOX_T + XPORT_BOX_FLANGE + 5 + FAN_A_EXT_FRAME / 2)   # 2150 — fan A center height AFF (mm): its exterior grille frame sits 5mm above the X-port recess box flange, on the sealed end wall in the clear plumbing corridor
 FAN_B_H     = 700    # fan B center height AFF (mm — LOW; intake near floor). Raised 600→700 (2026-08-31, +100mm).
 # Yd (width) positions — cross-ventilation diagonal: low intake (cargo-door

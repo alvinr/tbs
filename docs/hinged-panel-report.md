@@ -161,7 +161,7 @@ Each sheet floats in its U-channel to absorb HDPE's higher thermal expansion, an
 line. The one exception is the Fan B corner, which carries an **18mm plywood band** (bottom
 up to 1,225mm) for rigid fan/duct mounting and screw retention.
 
-**Sheet 11 — Fan-B Mount Band: Fabrication (fan cutout, fan/duct bolt pattern, frame-tab tee-nut holes)**
+**Sheet 11 — Fan-B Mount Band: Fabrication (louvre opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes)**
 ![TBS-001 Hinged Panel — Sheet 11: Fan-B Mount Band Fabrication](assets/hingepanel-sheet11.png)
 
 The band's plywood stock and cut nesting are single-sourced on the

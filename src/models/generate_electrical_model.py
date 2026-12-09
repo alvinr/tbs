@@ -41,7 +41,7 @@ import tbs_draw as draw                          # shared drawing/material primi
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z
 from tbs_constants import FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
-from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
+from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
         "Inverter", "Circuit Runs", "Clips", "Lighting", "Labels"]
@@ -232,7 +232,7 @@ ELEC_POINT_LABELS = [   # (part name, text, leader) — tip at the part's center
     ("12V distribution block (Cct C, rear)", "CCT-C PUMP DISTRIBUTION\ndist block → pumps (master sw on EP)", -350, -700, 250),
     ("S-05 drain-pump switch box (P-05)", "S-05 DRAIN SWITCH (P-05)", -350, -500, 200),
     ("S-03 drain-pump switch box (P-03)", "S-03 DRAIN SWITCH (P-03)", -350, -500, 450),
-    ("PV disconnect lever (red switch)", "PV DISCONNECT\n(load-break, array->MPPT)", 300, 560, 320),
+    ("PV Array Disconnect (Blue Sea 6006)", "PV DISCONNECT\n(load-break, array->MPPT)", 300, 560, 320),
     ("Charge-line Fuse (60A, MPPT -> battery)", "60A CHARGE FUSE\n(MPPT -> battery)", 440, 680, 160),
     ("Interior E-stop button (red, 6741K41)", "INTERIOR E-STOP\n(parallel)", -340, 560, -160),
     ("Pull Switch (ceiling)", "PULL-CORD SWITCHES\nD safelight / F white", 300, 560, -500),
@@ -584,9 +584,7 @@ def power_core(external_links=True, links_only=False):
                          BUSBAR_L, BUSBAR_W, BUSBAR_H, color="#C0392B"))
     p.append(draw.ruby_box("Busbar (-)", EP_X + 15, 30, ez + 140,
                          BUSBAR_L, BUSBAR_W, BUSBAR_H, color="#2C2C2C"))
-    p.append(draw.ruby_cylinder("Main Disconnect (m-Series)", EP_X + 55, _ACCESS_YF,
-                              EP_DISC_Z, DISCONNECT_D / 2, DISCONNECT_H,   # SURFACE-mounted on the access panel, body on the front
-                              color="#D43A2F", axis="y"))
+    p.append(m6006("Main Disconnect (m-Series)", EP_X + 55, EP_DISC_Z, _ACCESS_YF))   # SURFACE-mounted on the access panel
     # Main disconnect → busbar(+) load link: the battery + feed lands on the disconnect LINE terminal
     # (battery()); it exits the LOAD terminal here to the (+) busbar. Both terminals are at the
     # disconnect REAR (Yd = EP_CTRL_FACE_YD) and the links run BEHIND the access panel.
@@ -755,17 +753,24 @@ def external_estop():
                          PWR_PANEL_D, -1)
 
 
-def pv_disconnect():
-    """PV array disconnect — red DC load-break isolator on the PV path (array -> MPPT), on
-    the skinny column at OPERATOR REACH (PV_DISC_Z), with a red switch LEVER on its face so
-    it reads as a switch (NEC 690.13). Broken out so the construction model reveals it with
-    the interior EP rather than with the empty panel shell."""
+def m6006(name, cx, cz, y0):
+    """Blue Sea 6006 m-Series ON/OFF switch, SURFACE-mounted on the access panel front (y0): the square body, then the
+    rotary knob — a dial with its grip paddle — in front (eng-specs/M_Switch_Knob.pdf)."""
+    h = M6006_FACE / 2
+    yk = y0 + M6006_BODY_D
     return '\n'.join([
-        draw.ruby_box("PV Array Disconnect (load-break isolator)",
-                    PV_DISC_X, EP_CTRL_FACE_YD, PV_DISC_Z, 70, 45, 70, color="#D43A2F"),   # SURFACE-mounted on the access panel
-        draw.ruby_box("PV disconnect lever (red switch)", PV_DISC_X + 28, EP_CTRL_FACE_YD + 45, PV_DISC_Z + 20,
-                    14, 40, 14, color="#C0202A"),
+        draw.ruby_box(name, cx - h, y0, cz - h, M6006_FACE, M6006_BODY_D, M6006_FACE, color="#D43A2F"),
+        draw.ruby_cylinder(f"{name} knob dial", cx, yk, cz, M6006_DIAL_D / 2, 10, color="#C0202A", axis="y"),
+        draw.ruby_box(f"{name} knob paddle", cx - M6006_PADDLE_W / 2, yk + 10, cz - M6006_DIAL_D / 2,
+                      M6006_PADDLE_W, M6006_KNOB_L - 10, M6006_DIAL_D, color="#C0202A"),
     ])
+
+
+def pv_disconnect():
+    """PV array disconnect — a Blue Sea 6006 load-break switch on the PV path (array -> MPPT), on
+    the skinny column at OPERATOR REACH (PV_DISC_Z) (NEC 690.13). Broken out so the construction model reveals it with
+    the interior EP rather than with the empty panel shell."""
+    return m6006("PV Array Disconnect (Blue Sea 6006)", _PVX, PV_DISC_Z + 35, EP_CTRL_FACE_YD)   # SURFACE-mounted on the access panel
 
 
 def pv_inner_terminals():

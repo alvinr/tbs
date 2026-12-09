@@ -1601,7 +1601,7 @@ def draw_sheet5():
     """
     from tbs_constants import EP_RISER_X, EP_RISER_W, EP_RISER_JOG_Z
     from tbs_constants import (IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_LO, EP_H_HI, EP_W, EP_COL_W, EP_X, MPPT_W, MPPT_H,
-                               FUSEBLK_W, BUSBAR_L, BUSBAR_H, DISCONNECT_D, C_BATT,
+                               FUSEBLK_W, BUSBAR_L, BUSBAR_H, DISCONNECT_D, M6006_DIAL_D, M6006_PADDLE_W, C_BATT,
                                BA_H_LO, BA_H_HI, BA_W, BA_X, BA_PACK_W, BA_STACK_Z2, BA_SHELF_T, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_H, CONTACTOR_X, MRBF_X, MRBF_Z, MRBF_L, INVERTER_X,
                                INVERTER_W, INVERTER_H, INVERTER_Z, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z,
                                CONTACTOR_W, CONTACTOR_H, MRBF_H)
@@ -1656,8 +1656,14 @@ def draw_sheet5():
 
     # ── Disconnect cluster (EP_DISC_Z) — main · master · PV · interior E-stop, grouped + reachable ──
     dz = EP_DISC_Z
-    ax.add_patch(mpatches.Circle((55, dz + 35), DISCONNECT_D / 2, fc="#D43A2F", ec=C_OUT, lw=1.1, zorder=5))
-    ax.text(55, dz + 35, "MAIN\nDISC.", ha="center", va="center", fontsize=4.2, fontweight="bold", color="white", zorder=6)
+    _h6 = DISCONNECT_D / 2                                # Blue Sea 6006: square body + rotary knob (dial + paddle)
+
+    def _m6006(cx, cz):
+        ax.add_patch(R((cx - _h6, cz - _h6), DISCONNECT_D, DISCONNECT_D, fc="#D43A2F", ec=C_OUT, lw=1.1, zorder=5))
+        ax.add_patch(mpatches.Circle((cx, cz), M6006_DIAL_D / 2, fc="#C0202A", ec=C_OUT, lw=0.7, zorder=5.5))
+        ax.add_patch(R((cx - M6006_PADDLE_W / 2, cz - M6006_DIAL_D / 2), M6006_PADDLE_W, M6006_DIAL_D, fc="#A81A22", ec=C_OUT, lw=0.5, zorder=5.6))
+    _m6006(55, dz)
+    ax.text(55, dz - _h6 - 4, "MAIN DISC.", ha="center", va="top", fontsize=4.2, fontweight="bold", color="#D43A2F", zorder=6)
     msw_w, msw_h = MSW_BOX_W, MSW_BOX_H                   # 6515N11 box, ears up/down, 8002K77 toggle seen end-on
     msw_x, msw_z = MSW_DX - msw_w / 2, MSW_BOX_ZC - msw_h / 2
     _ear = (MSW_BOX_EAR_SPAN - msw_h) / 2
@@ -1669,9 +1675,8 @@ def draw_sheet5():
     ax.text(MSW_DX, msw_z + 7, "MSTR", ha="center", va="center", fontsize=4.0, color="white", fontweight="bold", zorder=7)
     msw_h = msw_z + msw_h - dz                            # box top, measured from the cluster row (feed + riser land here)
     _pvx = PV_DISC_X - EP_X
-    ax.add_patch(R((_pvx, PV_DISC_Z), 70, 70, fc="#D43A2F", ec=C_OUT, lw=1.0, zorder=5))
-    ax.add_patch(R((_pvx + 28, PV_DISC_Z + 20), 14, 40, fc="#C0202A", ec=C_OUT, lw=0.7, zorder=6))
-    ax.text(_pvx + 35, PV_DISC_Z + 78, "PV DISC.", ha="center", va="bottom", fontsize=4.4, color="#D43A2F", fontweight="bold", zorder=6)
+    _m6006(_pvx + 35, PV_DISC_Z + 35)
+    ax.text(_pvx + 35, PV_DISC_Z + 35 + _h6 + 4, "PV DISC.", ha="center", va="bottom", fontsize=4.4, color="#D43A2F", fontweight="bold", zorder=6)
     ax.add_patch(R((EP_ESTOP_DX - ESTOP_PLATE_W / 2, EP_ESTOP_Z - ESTOP_PLATE_H / 2), ESTOP_PLATE_W, ESTOP_PLATE_H,
                    fc="#B0B0B8", ec=C_OUT, lw=0.8, zorder=5))
     ax.add_patch(mpatches.Circle((EP_ESTOP_DX, EP_ESTOP_Z), ESTOP_BTN_D / 2, fc="#C42B1C", ec=C_OUT, lw=1.0, zorder=6))
@@ -1746,11 +1751,11 @@ def draw_sheet5():
 
     # ── feed one-line ──
     _mcx = _mx + MRBF_L / 2
-    ax.plot([_mcx, _mcx, 55], [MRBF_Z + MRBF_H, dz - 20, dz - 20], color="#8B1A1A", lw=1.5, zorder=3)   # batt(+) via MRBF → main disc
-    varrow(ax, 55, dz - 20, dz + 35 - DISCONNECT_D / 2, col="#8B1A1A", lw=1.5)
+    ax.plot([_mcx, _mcx, 55], [MRBF_Z + MRBF_H, dz - _h6 - 20, dz - _h6 - 20], color="#8B1A1A", lw=1.5, zorder=3)   # batt(+) via MRBF → main disc
+    varrow(ax, 55, dz - _h6 - 20, dz - _h6, col="#8B1A1A", lw=1.5)
     ax.text(_mcx + 8, (MRBF_Z + MRBF_H + dz) / 2, "(+) 2/0 · MRBF 200A", ha="left", va="center", fontsize=4.6, color="#8B1A1A", fontweight="bold", rotation=90, zorder=5)
     _mfx = em.MAIN_FEED_X + ox                            # disc → +bus: up under the block, across, up in front of it
-    ax.plot([55, 55, _mfx, _mfx, 15], [dz + 35 + DISCONNECT_D / 2, em._FBLK_Z0 - 18, em._FBLK_Z0 - 18, bbp + BUSBAR_H / 2,
+    ax.plot([55, 55, _mfx, _mfx, 15], [dz + _h6, em._FBLK_Z0 - 18, em._FBLK_Z0 - 18, bbp + BUSBAR_H / 2,
              bbp + BUSBAR_H / 2], color="#8B1A1A", lw=1.3, zorder=7.5)
     ax.text(24, bbp + 85, "→ (+) bus", ha="left", va="bottom", fontsize=4.6, color="#8B1A1A")
     c_cx = em.FUSE_POS["C1"][0] + ox                      # Cct-C1 bottom-edge screw

@@ -883,7 +883,10 @@ FUSEBLK_NEG_STUD = (14.5, FUSEBLK_H / 2)                   # negative stud
 FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z = 155.0, (21.0, 63.2)   # the two + studs
 FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "E": 8, "C2": 10}   # up circuits on the top edge, down circuits on the bottom
 BUSBAR_L, BUSBAR_W, BUSBAR_H    = 120, 20, 22    # + / − distribution busbars
-DISCONNECT_D, DISCONNECT_H      = 70, 60         # Blue Sea m-Series rotary disconnect (knob)
+# Blue Sea 6006 m-Series ON/OFF switch (main + PV disconnects), eng-specs/M_Switch_Knob.pdf + 6006_web_version.pdf:
+M6006_FACE, M6006_BODY_D, M6006_KNOB_L = 74.93, 45.58, 38.76   # square face · body depth · knob proud of the body
+M6006_DIAL_D, M6006_PADDLE_W = 50, 16                          # knob dial Ø + grip paddle width (scaled from the knob drawing)
+DISCONNECT_D = M6006_FACE                                       # face size the 2D panel sheets draw
 CONTACTOR_W, CONTACTOR_D, CONTACTOR_H = 95.25, 51.56, 138.94  # Blue Sea ML-RBS 7700 (eng-specs/7700_7702_7622_7623.jpg), studs down
 MRBF_L, MRBF_W, MRBF_H = 60.9, 20.0, 44.5   # Blue Sea 5191 MRBF holder + 5187 200A fuse (eng-specs/5191.jpg, 5175-5190_Dimensions.jpg): length X · width Yd · stud height
 MRBF_X, MRBF_Z = EP_X + 140, 672            # above the contactor; its + riser at X+170 stays clear of the − riser (X+200)

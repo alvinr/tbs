@@ -38,7 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import PSW_BOX_W, PSW_BOX_D, PSW_BOX_H, RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H
+from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H
 from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T, FP_X_L, FP_X_R
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z
@@ -249,7 +249,8 @@ ELEC_POINT_LABELS = [   # (part name, text, leader) — tip at the part's center
     ("PV Array Disconnect (Blue Sea 6006)", "PV DISCONNECT\n(load-break, array->MPPT)", 300, 560, 320),
     ("Charge-line Fuse (60A, MPPT -> battery)", "60A CHARGE FUSE\n(MPPT -> battery)", 440, 680, 160),
     ("Interior E-stop button (red, 6741K41)", "INTERIOR E-STOP\n(parallel)", -340, 560, -160),
-    ("Pull Switch (ceiling)", "PULL SWITCHES (IP65 box)\nD safelight / F white -> relays", 300, 560, -500),
+    ("Relay block (Cct D + F, 2x 9672K112 in 8228K14 sockets)", "RELAYS D / F\n(2x 9672K112, coils on the pull switches)", -380, 720, -150),
+    ("Pull Switch (ceiling)", "PULL SWITCHES D / F (6969N11\nin 6515N11 boxes) -> relays", 300, 560, -500),
     ("White LED Strip (Cct F)", "WHITE LED STRIP (Cct F)", 300, 520, -350),
     ("Safelight Strip (Cct D)", "SAFELIGHT STRIP (Cct D)", -300, 520, -350),
     ("Cable Trunking (40x25 PVC)", "CABLE TRUNK\n40x25 PVC, ceiling", 400, 420, -300),
@@ -384,18 +385,19 @@ def relay_coil_points():
     ONE 18/4 cable carrying both pull-switch loops: out the block's +X end, up out of the box top, back to the wall,
     up behind the PV / E-stop runs (X2105) into the ceiling trunk's back lane (Yd4) and along to the pull-switch box."""
     gx, gy, gz = neg_screw(*RELAY_GND_SCREW)
-    sx = PULL_SW_X[0] - 10 + PSW_BOX_W / 2
+    sx, sy = PULL_SW_X[0] + 20, PULL_SW_YD + 20            # the first (D) switch box
     lx = RM_X0 + RELAY_MOD_W
+    lz = ov.C_HGT - 21.5                                      # the trunk's floor, under the circuit lanes
     return {"Relay coil ground (relay block -> 5026 neg bus)": [(RM_X0, 120, gz), (gx, 120, gz), (gx, gy, gz)],
             "Pull-switch loop cable (18/4, relays -> pull-switch box)": [
                 (lx, 120, RM_Z0 + 23), (LOOP_X, 120, RM_Z0 + 23), (LOOP_X, 120, EP_RISER_JOG_Z + 3),
-                (LOOP_X, LOOP_YD, EP_RISER_JOG_Z + 3), (LOOP_X, LOOP_YD, TRUNK_Z), (sx, LOOP_YD, TRUNK_Z),
-                (sx, LOOP_YD, ov.C_HGT - PSW_BOX_H + 12), (sx, PULL_SW_YD + 5, ov.C_HGT - PSW_BOX_H + 12)]}
+                (LOOP_X, LOOP_YD, EP_RISER_JOG_Z + 3), (LOOP_X, LOOP_YD, lz), (sx, LOOP_YD, lz),
+                (sx, sy - MSW_BOX_H / 2 + 3, lz)]}                  # in through a gland in the box's wall-side face
 
 
 def relays():
     """The 2-relay block (D + F) on the IP65 box floor, its power legs (fuse → relay 30) and its coil wiring."""
-    p = [draw.ruby_box("Relay block (Cct D + F, 2x 12V ISO relays)", RM_X0, RM_Y0, RM_Z0, RELAY_MOD_W, RELAY_MOD_D,
+    p = [draw.ruby_box("Relay block (Cct D + F, 2x 9672K112 in 8228K14 sockets)", RM_X0, RM_Y0, RM_Z0, RELAY_MOD_W, RELAY_MOD_D,
                        RELAY_MOD_H, color="#3A3F48")]
     for c in ("D", "F"):
         p.append(draw.ruby_pipe_run(f"Circuit {c} fuse -> relay", relay_feed_points(c), CCT_WIRE_R, color=CCT[c][0],
@@ -1002,12 +1004,24 @@ def light_fixtures():
     for sx in SAFE_XS:
         p.append(draw.ruby_box("Safelight Strip (Cct D)", sx + (40 - LED_CH_W) / 2, 100, cz - LED_CH_H, LED_CH_W, 1667,
                              LED_CH_H, color=draw.C_SAFE, alpha=0.4))
-    # both pull switches (relay coils only) in ONE IP65 box hung under the ceiling, chains through holes in its bottom
-    p.append(draw.ruby_box("Pull Switch (ceiling)", PULL_SW_X[0] - 10, PULL_SW_YD, cz - PSW_BOX_H, PSW_BOX_W, PSW_BOX_D,
-                           PSW_BOX_H, color=draw.C_SWITCH))
+    # each pull switch (relay coil only) in its own 6515N11 box screwed to the ceiling, cover down, ears along Yd (clear of
+    # the trunk), the chain through a hole drilled in the cover; a close nipple links the two boxes for the loop wiring
+    for k, swx in enumerate(PULL_SW_X):
+        cx, cy = swx + 20, PULL_SW_YD + 20
+        nm = "Pull Switch (ceiling)" + ("" if k == 0 else " F")
+        p.append(draw.ruby_box(nm, cx - MSW_BOX_W / 2, cy - MSW_BOX_H / 2, cz - MSW_BOX_D, MSW_BOX_W, MSW_BOX_H, MSW_BOX_D,
+                               color=draw.C_SWITCH))
+        for sgn in (-1, 1):
+            y0 = cy + sgn * MSW_BOX_H / 2
+            p.append(draw.ruby_box(f"{nm} mounting ear", cx - MSW_BOX_W / 2 + 6, min(y0, y0 + sgn * (MSW_BOX_EAR_SPAN - MSW_BOX_H) / 2),
+                                   cz - MSW_BOX_EAR_T, MSW_BOX_W - 12, (MSW_BOX_EAR_SPAN - MSW_BOX_H) / 2, MSW_BOX_EAR_T,
+                                   color=draw.C_SWITCH))
+    gx = (PULL_SW_X[0] + 20 + MSW_BOX_W / 2 + PULL_SW_X[1] + 20 - MSW_BOX_W / 2) / 2
+    p.append(draw.ruby_cylinder("Pull-switch box close nipple (loop link)", gx - 6, PULL_SW_YD + 20, cz - MSW_BOX_D / 2, 5, 12,
+                                color="#6B7280", axis="x"))
     for swx in PULL_SW_X:
         cordx, cordy = swx + 20, PULL_SW_YD + 20
-        z0, z1 = PULL_CORD_BOTTOM_Z, cz - PSW_BOX_H      # bottom clears the deployed chem shelf below
+        z0, z1 = PULL_CORD_BOTTOM_Z, cz - MSW_BOX_D      # bottom clears the deployed chem shelf below
         nb = max(8, int((z1 - z0) / 20)); bh = (z1 - z0) / nb
         for k in range(nb):
             rr = 3.5 if k % 2 == 0 else 2.0

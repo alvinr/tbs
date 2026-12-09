@@ -159,7 +159,7 @@ TBS-001 requires two mutually exclusive lighting modes:
 - **Safelight (Circuit D):** Red 12V **COB** LED strip (Super Bright LEDs, in 981 channels + frosted diffuser), ceiling-mounted running near→far wall (X=520 / 2270 / 4170) plus the inner drum face, each shortened to clear the optical cone. Used during loading and development when photosensitive material is present. Red is cyanotype-safe (the process responds only to UV/blue). One 5m reel cut across the runs, <!-- BEGIN fact:safelight_w -->39<!-- END fact:safelight_w -->W total (16.4ft × 2.4 W/ft per the [SBL COB2 cut sheet](https://www.superbrightleds.com/led-strips-and-bars/5m-rgb-single-color-cob-led-strip-light-cob-series-led-tape-light-ip20-24v-red-green-blue+color-red+volts-12~vdc); 3.3A — within the 5A fuse; on the single 12 AWG distribution gauge), dimmable, always available.
 - **White light (Circuit F):** Four 12V COB LED strips (in aluminum channels + frosted diffusers) — three over the tray, plus one running the length of the IBC/plumbing corridor to light the plumbing panel — for setup, maintenance, cleaning, and any non-operational work. ~106W total. White light fogs the sensitizer, so Circuit F is off whenever photosensitive material is exposed.
 
-Both circuits are switched from one two-circuit pull-chain switch (§6.3); they are **not** interlocked, so keeping Circuit F off during the light-sensitive phases is a procedural control ([Operating Manual Phases 2–4](operating-manual.md)).
+Each circuit has its own pull-chain switch (§6.3); they are **not** interlocked, so keeping Circuit F off during the light-sensitive phases is a procedural control ([Operating Manual Phases 2–4](operating-manual.md)).
 
 ### 6.2 White LED Strip Specification
 | Parameter | Specification |
@@ -181,9 +181,9 @@ The two lighting circuits are relay-switched. Each circuit's fused output feeds 
 
 | Parameter | Specification |
 |-----------|--------------|
-| Switch | [McMaster 6969N11](https://www.mcmaster.com/6969N11/) pull-chain switch (2 circuits, 18 AWG leads, 6A at 125V AC), in an IP65 junction box under the ceiling trunk, chain out through a drilled hole |
-| Relays | 2× 12V ISO-mini 40A SPST relay with socket and coil diode (SKU pending): fuse output → 30, 87 → lights, 86 jumpered to 30, 85 → switch → negative bus |
-| Loop wiring | One 18/4 AWG cable from the EP enclosure up the wall and along the ceiling trunk's back lane to the switch box |
+| Switches | 2× [McMaster 6969N11](https://www.mcmaster.com/6969N11/) pull-chain switch, one per circuit, each in its own [McMaster 6515N11](https://www.mcmaster.com/6515N11/) box screwed to the ceiling, cover down, chain through a hole drilled in the cover |
+| Relays | 2× [McMaster 9672K112](https://www.mcmaster.com/9672K112/) (12V coil 155mA, 40A SPST-NO, partial surge suppression, tab mount) in [8228K14](https://www.mcmaster.com/8228K14/) wire-lead sockets, on the floor of the EP enclosure: fuse output → 30, 87 → lights, 86 jumpered to 30, 85 → switch → negative bus |
+| Loop wiring | One 18/4 AWG cable from the EP enclosure up the wall and along the ceiling trunk's floor into the first switch box (PG7 gland); a close nipple links the two boxes |
 | Circuits | D — safelight (red); F — white light |
 | Position | Pinhole wall, at the ceiling, reachable from the near walkway |
 
@@ -368,10 +368,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$3,962<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,026<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$262<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,460<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,524<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

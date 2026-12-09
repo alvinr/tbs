@@ -978,13 +978,12 @@ PULL_CORD_BOTTOM_Z = SHELF_H + 105   # 1180 — pull-cord bottom Z (clears the s
 PULL_SW_X  = (1150, 1205)  # ceiling pull-cord switches D / F, X of each switch body's left edge — the 3D model and every 2D sheet read this;
                            # between the cooler-inlet take-off (X≤1140) and the power panel (X≥1250), clear of the 56° transport swing
                            # (which passes within ~60–80mm of the wall at the ceiling left of X~900 — check_swing_sweep.py)
-PULL_SW_YD = 45           # switch body Yd (cords hang 20mm further out)
-# D + F lighting are RELAY-switched: the pull switch only carries the relay coil (~0.15A), the relay carries the circuit.
-# Both pull switches sit in ONE IP65 box under the ceiling trunk, chains through holes drilled in its bottom
-# (SKU pending — a 115×65×55 IP65 ABS junction box class); the 2 relays (12V ISO-mini 40A SPST, on a socket strip,
-# SKU pending) stand on the floor of the EP IP65 enclosure, in front of the fuse block's bottom edge.
-PSW_BOX_W, PSW_BOX_D, PSW_BOX_H = 115, 65, 55
-RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H = 70, 40, 36      # the 2-relay block (2× 1in ISO-mini relays on their socket strip)
+PULL_SW_YD = 65           # cord Yd − 20: each switch box is centered on its cord, ears along Yd clear of the ceiling trunk (Yd ≤ 40)
+# D + F lighting are RELAY-switched: each pull switch (McMaster 6969N11) only carries a relay coil (~0.155A), the relay
+# carries the circuit. Each switch sits in its own McMaster 6515N11 box (the master switch's enclosure, MSW_BOX_*)
+# screwed to the ceiling, cover down, the chain through a hole drilled in the cover. The 2 relays (McMaster 9672K112,
+# 40A SPST-NO, tab mount, on 8228K14 wire-lead sockets — eng-specs/) stand on the floor of the EP IP65 enclosure.
+RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H = 77, 36, 49      # 2× 9672K112 in 8228K14 sockets side by side (socket 1.41×1.30in, relay+socket ~1.93in tall)
 # 8002K-series IP68 toggles (drain S-05/S-03 = 8002K71/K43 SPST, master = 8002K77/K53 DPST — one envelope, McMaster drawing
 # eng-specs/8002K43_Wet-Location Toggle Switch.pdf): body 0.62 × 1.12in, 1.16in behind the panel (screw terminals), 15/32in-32
 # bushing 0.47in long (~0.35in proud of a 0.13in panel), toggle 0.68in × Ø0.24in. Max panel 0.13in (3.3mm).

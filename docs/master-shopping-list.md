@@ -127,7 +127,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | 8in gasketed push-in end cap (cooler inlet closure) | 1 ea | ECMDI | ventilation | $10–$20 |
 | [Evaporative cooler](https://www.homedepot.com/p/321429692) (MC18MT) | 1 ea | Local fab | ventilation | $109 |
 | Fan adapter plate — 5mm aluminum on the duct mouth flange (Fan A + Fan B) | 2 ea | Steel service center | ventilation | $30–$50 |
-| Fan-A grille mounting frame — 5mm aluminum over the corrugated wall | 1 ea | Steel service center | ventilation | $20–$40 |
+| Fan-A louvre box frame — 3mm 5052 aluminum hat section over the corrugated wall | 1 ea | Steel service center | ventilation | $20–$40 |
 | [Hose clamp (cooler flex → push-in coupling)](https://www.mcmaster.com/4866N35/) (4866N35) | 1 ea | McMaster-Carr | ventilation | $7 |
 | [Orion Fans OD172SAP-12HB 12V DC axial fan, 172×150×51mm](https://www.digikey.com/en/products/detail/orion-fans/OD172SAP-12HB/2621080) (OD172SAP-12HB) | 2 ea | Digi-Key | ventilation | $234 |
 | [Weather-resistant louvre with aluminum mesh filter, McMaster 5708N17 (Fan A + Fan B exterior vents)](https://www.mcmaster.com/5708N17/) (5708N17) | 2 ea | McMaster-Carr | ventilation | $188 |

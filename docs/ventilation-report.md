@@ -99,11 +99,11 @@ Fan B is on the swinging cargo-door (hinge) panel, so it cannot use Fan A's stee
 
 ![TBS-001 Ventilation — Sheet 3: Fan B Mount (plywood panel, tee-nut fixing)](assets/ventilation-sheet3.png)
 
-**Sheet 4 — Fan-A Grille AL Mounting Frame (fab blueprint)**
+**Sheet 4 — Fan-A Louvre Box Frame (fab blueprint)**
 
-The Fan-A grille can't seat on the corrugated wall, so it mounts to a flat 6061-T6 aluminum frame (380×380×5mm, Ø150 bore) sized for the 8in grille. The frame carries **4× M4 tapped holes** for the grille (short flat-ended screws that must not project past the frame back) and **4× Ø5.5 clearance holes at the corners** — outboard of the grille — for the #14 TEK screws that fix it to the corrugation crests.
+The Fan-A louvre can't seat on the corrugated wall, so it mounts on a **25mm-deep aluminum box frame** (3mm 5052, hat section): a 380mm square back flange sits on the corrugation crests, fixed by **4× #14 TEK** through its corners and sealed over the valleys, and the 340mm square face carries the McMaster 5708N17 louvre. The louvre's six 1/4in studs pass through the face with their nuts inside the box, and its mesh filter sits in the box behind the 196.9 × 158.8mm face opening, drawn on Sheet 4 below.
 
-![TBS-001 Ventilation — Sheet 4: Fan-A Grille AL Mounting Frame (fab blueprint)](assets/ventilation-sheet4.png)
+![TBS-001 Ventilation — Sheet 4: Fan-A Louvre Box Frame (fab blueprint)](assets/ventilation-sheet4.png)
 
 **Sheet 5 — Cooler-Inlet Light-Trap Baffle Box (fab blueprint)**
 

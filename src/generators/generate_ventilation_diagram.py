@@ -15,6 +15,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import math
 import os
+from tbs_constants import FAN_A_EXT_FRAME, FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D
 from tbs_constants import (
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL,
     FAN_DIAM, DUCT_DEPTH, DUCT_HEIGHT,
@@ -443,7 +444,7 @@ def draw_sheet2():
     PF_R    = FAN_DIAM / 2           # 75
     FL_OH   = 30                     # flange overhang above/below duct
     FL_T    = 5                      # flange plate thickness
-    GL_W    = 40                     # louvre grille depth
+    GL_W    = FAN_A_BOX_D + LOUVRE_T + LOUVRE_HOOD   # louvre box + louvre, exterior of the wall
     GL_H    = int(DH * 0.65)         # 130
 
     # ── Reference coordinates (mm) ───────────────────────────────────────────
@@ -494,37 +495,35 @@ def draw_sheet2():
         (WALL_X + WALL_T / 2, wz1 - 5), (WALL_X - 130, WZT + 5))
     draw_dim_v(ax, WALL_X + WALL_T + 18, HB, HT, f"Ø{FAN_DIAM}\nwall hole", offset=8, fs=6.5, zorder=10, color=C_DIM)
 
-    # ── Exterior AL mounting FRAME — a flat 5mm aluminum frame (WIDER than the grille) the louvre grille
-    #    mounts to (a flat grille can't seat on corrugations). FRAME→WALL: #14 TEK into the corrugation
-    #    CRESTS, placed OUTBOARD of the grille + sealant over the valleys (no through-bolt). GRILLE→FRAME:
-    #    M4 flat-ended screws tapped into the frame (short — do NOT project past the frame back). Blueprint: Sheet 4. ──
-    PLT_T   = 8                                              # frame thickness (exaggerated; real ~5mm)
-    PLT_Z   = HB - FR_MARG                                   # GL_MARG / FR_MARG defined with the wall above
-    PLT_H   = (HT + FR_MARG) - PLT_Z
-    for z0, z1 in [(PLT_Z, HB), (HT, PLT_Z + PLT_H)]:        # frame — open at the Ø150 hole for airflow
-        draw_rect(ax, WALL_X - PLT_T, z0, PLT_T, z1 - z0, fc=C_ALUM, lw=1.3, zorder=5)
-    for tz in (PLT_Z + 16, PLT_Z + PLT_H - 16):             # FRAME → wall CRESTS: #14 TEK, OUTBOARD of the grille
-        tek_screw(ax, WALL_X - PLT_T + 11, tz, 22, d=5, head=-1)
-    # ── Weatherproof louvre grille — screws to the AL frame (narrower than the frame) ──
-    GX   = WALL_X - PLT_T                                    # grille mounts on the frame's exterior face
-    GL_Z = HB - GL_MARG
-    GL_H = (HT + GL_MARG) - GL_Z
-    draw_rect(ax, GX - GL_W, GL_Z, GL_W, GL_H, fc="#D0D8C8", lw=1.2, zorder=6)
-    slat_h = 4
-    for i in range(5):                                       # slats across the OPENING (hole) region
-        slat_z = HB + (HT - HB) / 6 * (i + 0.5)
-        ax.add_patch(mpatches.FancyBboxPatch(
-            (GX - GL_W + 3, slat_z - slat_h / 2), GL_W - 6, slat_h,
-            boxstyle="round,pad=0.3", fc=C_DIM, ec="none", zorder=7, alpha=0.75))
-    for tz in (GL_Z + 16, GL_Z + GL_H - 16):                # GRILLE → FRAME: M4 flat-ended, tapped (short — doesn't project past the frame back)
-        ax.add_patch(mpatches.Rectangle((GX - GL_W - 5, tz - 3), 5, 6, fc="#404040", ec=C_OUT, lw=0.4, zorder=8))                     # screw head (exterior)
-        ax.add_patch(mpatches.Rectangle((GX - GL_W, tz - 1.6), GL_W + (PLT_T - 3), 3.2, fc="#606068", ec=C_OUT, lw=0.3, zorder=7))    # shank → blind into frame (flat end stops inside it)
-    ann(ax, "Weatherproof 8in louvre grille (passive)\nscrews to the AL frame",
-        (GX - GL_W / 2, HT + 4), (GX - GL_W / 2 - 95, HT + 58))
-    ann(ax, "4× M4 flat-ended screws — grille → tapped in the AL frame\n(short · flat end must NOT project past the frame back)",
-        (GX - GL_W, GL_Z + 16), (GX - GL_W - 128, GL_Z - 6))
-    ann(ax, "Exterior AL frame (5mm · wider than the grille) — flat seat;\n4× #14 TEK → corrugation CRESTS OUTBOARD of the grille,\nsealed over the valleys (blueprint: Sheet 4)",
-        (WALL_X - PLT_T / 2, PLT_Z + 16), (WALL_X - PLT_T - 108, PLT_Z - 36))
+    # ── Exterior louvre BOX FRAME (hat section, 3mm 5052 Al): back flange on the corrugation crests (#14 TEK at its
+    #    corners, sealed over the valleys), 25mm walls, a face carrying the 5708N17 louvre. The louvre's 1/4in studs pass
+    #    through the face with nuts inside the box; its mesh filter sits in the box behind the face opening. Sheet 4. ──
+    BT, BD = FAN_A_BOX_T, FAN_A_BOX_D
+    HO, BFH = FAN_A_EXT_FRAME / 2, FAN_A_BOX_FACE / 2
+    HI = BFH - BT
+    CW = LOUVRE_CUT_W / 2
+    for sg in (-1, 1):
+        draw_rect(ax, WALL_X - BT, FCZ + (sg * HI if sg > 0 else -HO), BT, HO - HI, fc=C_ALUM, lw=1.1, zorder=5)          # back flange
+        draw_rect(ax, WALL_X - (BD - BT), FCZ + (HI if sg > 0 else -BFH), BD - 2 * BT, BT, fc=C_ALUM, lw=1.1, zorder=5)   # wall
+        draw_rect(ax, WALL_X - BD, FCZ + (CW if sg > 0 else -BFH), BT, BFH - CW, fc=C_ALUM, lw=1.1, zorder=5)             # face
+        tek_screw(ax, WALL_X - BT + 11, FCZ + sg * FAN_A_BOX_TEK, 22, d=5, head=-1)                                      # flange → crest
+    # ── McMaster 5708N17 louvre: plate on the box face, hoods outside, studs + nuts and the mesh filter inside ──
+    GX = WALL_X - BD
+    draw_rect(ax, GX - LOUVRE_T, FCZ - LOUVRE_W / 2, LOUVRE_T, LOUVRE_W, fc="#8E9296", lw=1.1, zorder=6)
+    for hz in (FCZ - 90, FCZ - 10, FCZ + 10, FCZ + 90):
+        ax.add_patch(mpatches.Rectangle((GX - LOUVRE_T - LOUVRE_HOOD, hz - (0 if hz in (FCZ - 90, FCZ + 10) else 80)), LOUVRE_HOOD, 80,
+                                        fc="#8E9296", ec=C_OUT, lw=0.6, zorder=6))
+    draw_rect(ax, GX, FCZ - CW + 2, LOUVRE_FILTER_D, LOUVRE_CUT_W - 4, fc="#D8DCE0", lw=0.8, zorder=5)
+    for sg in (-1, 1):
+        sz = FCZ + sg * LOUVRE_STUD_PX / 2
+        ax.add_patch(mpatches.Rectangle((GX, sz - LOUVRE_STUD_D / 2), LOUVRE_STUD_L, LOUVRE_STUD_D, fc="#606068", ec=C_OUT, lw=0.4, zorder=7))
+        ax.add_patch(mpatches.Rectangle((GX + BT, sz - 5.6), 5.6, 11.2, fc="#404040", ec=C_OUT, lw=0.4, zorder=7))
+    ann(ax, "McMaster 5708N17 louvre (NEMA 3R, mesh filter)\non the box face",
+        (GX - LOUVRE_T - LOUVRE_HOOD / 2, FCZ + 90), (GX - 150, FCZ + 175))
+    ann(ax, f"6× 1/4in louvre studs → Ø7 holes in the face,\nnuts inside the box (stud ends {BD - LOUVRE_STUD_L:g}mm short of the wall)",
+        (GX + LOUVRE_STUD_L / 2, FCZ - LOUVRE_STUD_PX / 2), (GX - 150, FCZ - 200))
+    ann(ax, f"Louvre box frame: 3mm 5052 Al hat section, {BD}mm deep —\nback flange {FAN_A_EXT_FRAME:g}mm sq. on the crests, 4× #14 TEK,\nsealed over the valleys (blueprint: Sheet 4)",
+        (WALL_X - BT / 2, FCZ + HO - 8), (WALL_X - 150, FCZ + 250))
 
     # ── Baffle duct housing — the top & bottom walls TURN OUT 90° at the fan end to form the duct flange ──
     draw_rect(ax, DX, DZ, DD, DH, fc="#F5F5F5", lw=2.0, zorder=3)
@@ -673,7 +672,7 @@ def draw_sheet2():
     # ── Dimension lines ───────────────────────────────────────────────────────
     draw_dim_h(ax, DX, DX + DD, DZ - 35, f"{DUCT_DEPTH}mm  (duct depth)",
                offset=10, fs=7.5, zorder=10, color=C_DIM)
-    draw_dim_v(ax, DX - 55, DZ, DZ + DH, f"{DUCT_HEIGHT}mm",
+    draw_dim_v(ax, DX + 30, DZ, DZ + DH, f"{DUCT_HEIGHT}mm",
                offset=10, fs=7.5, zorder=10, color=C_DIM)
     draw_dim_h(ax, WALL_X, WALL_X + WALL_T, DZ + DH + 25, "wall",
                offset=10, fs=7.5, zorder=10, color=C_DIM)
@@ -878,65 +877,67 @@ def draw_sheet3():
 # SHEET 4 — Fan-A grille AL mounting frame (fab blueprint · monochrome)
 # ═════════════════════════════════════════════════════════════════════════════
 def draw_sheet4():
-    # All geometry is in MILLIMETRES: aspect-equal, mm view limits, no scale
-    # factor. The FRONT VIEW is 1:1; the SECTION exaggerates the thin 5mm wall by T_EXAG so it reads.
-    C = "#1A1A1A"; CL = "#2060A0"
-    FR_W, FR_T, BORE = 380, 5, 150         # frame 380×380×5mm · Ø150 airflow bore (mm)
-    M4_P, TEK_P = 125, 172                 # M4 grille-tap · #14-TEK corner half-pitch (mm; TEK is OUTBOARD of the grille)
-    M4_DR, TEK_DR = 7, 8                   # drawn hole radii (enlarged for clarity; real Ø in the callouts)
-    SX = 560                               # SECTION A-A exterior-face x (mm)
-    T_EXAG = 9                             # section thickness exaggeration
-    TSd = FR_T * T_EXAG                     # 45mm drawn thickness
+    # All geometry in MILLIMETRES (aspect-equal, mm limits). FRONT VIEW 1:1; SECTION A–A 1:1 (3mm sheet drawn true).
+    C = "#1A1A1A"; CL = "#2060A0"; WIT = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
+    FL, FC, BD, BT = FAN_A_EXT_FRAME, FAN_A_BOX_FACE, FAN_A_BOX_D, FAN_A_BOX_T
+    CW, CH = LOUVRE_CUT_W, LOUVRE_CUT_H
+    SPX, SPZ, TEK = LOUVRE_STUD_PX / 2, LOUVRE_STUD_PZ / 2, FAN_A_BOX_TEK
+    SX = 470                               # SECTION A–A: wall-side (back flange) x
     fig, ax = plt.subplots(figsize=(22, 13), dpi=DIAGRAM_DPI)
     fig.patch.set_facecolor("white"); ax.set_facecolor("white")
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(-250, 780); ax.set_ylim(-420, 280)
-    # ── FRONT VIEW (1:1) — frame centred on (0, 0) ───────────────────────────
-    ax.text(0, FR_W / 2 + 48, "FRONT VIEW — EXTERIOR FACE", ha="center", fontsize=12, fontweight="bold", color=C)
-    draw_rect(ax, -FR_W / 2, -FR_W / 2, FR_W, FR_W, fc="none", color=C, lw=2.2)        # frame outline (open centre)
-    ax.add_patch(mpatches.Circle((0, 0), BORE / 2, fc="none", ec=C, lw=1.8))           # Ø150 airflow bore
-    br = BORE / 2
-    ax.plot([-br - 18, br + 18], [0, 0], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)), zorder=1)   # bore centre cross
-    ax.plot([0, 0], [-br - 18, br + 18], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)), zorder=1)
-    axx = -M4_P - 26                                                                   # section cut A-A (left column, looks right)
-    ax.plot([axx, axx], [-FR_W / 2 - 28, FR_W / 2 + 28], color=C, lw=0.9, ls=(0, (9, 3, 2, 3)), zorder=2)
-    for yy in (FR_W / 2 + 28, -FR_W / 2 - 28):
-        ax.annotate("", xy=(axx + 24, yy), xytext=(axx, yy), arrowprops=dict(arrowstyle="-|>", color=C, lw=1.1))
-        ax.text(axx - 9, yy, "A", ha="right", va="center", fontsize=9, fontweight="bold", color=C)
-    for sgx in (-1, 1):
-        for sgy in (-1, 1):
-            ax.add_patch(mpatches.Circle((sgx * M4_P, sgy * M4_P), M4_DR, fc="none", ec=C, lw=1.3))   # M4 tap (grille)
-            ax.plot([sgx * M4_P - 12, sgx * M4_P + 12], [sgy * M4_P] * 2, color=C, lw=0.6)
-            ax.plot([sgx * M4_P] * 2, [sgy * M4_P - 12, sgy * M4_P + 12], color=C, lw=0.6)
-            ax.add_patch(mpatches.Circle((sgx * TEK_P, sgy * TEK_P), TEK_DR, fc="none", ec=C, lw=1.3))  # TEK clearance (corner)
-    draw_dim_h(ax, -FR_W / 2, FR_W / 2, FR_W / 2 + 14, f"{FR_W}mm", fs=9, color=C)
-    draw_dim_v(ax, FR_W / 2 + 20, -FR_W / 2, FR_W / 2, f"{FR_W}mm", fs=9, color=C)
-    leader(ax, br * 0.7, br * 0.7, FR_W - 50, 0, f"Ø{BORE}\nAIRFLOW BORE", fs=8, color=C, arrow_style="->", ha="right")
-    leader(ax, M4_P, M4_P, FR_W / 2 + 60, M4_P - 60, f"4× M4 TAP (grille)\n{2 * M4_P}mm sq. pattern", fs=8, color=C, arrow_style="->", ha="left")
-    leader(ax, TEK_P, -TEK_P, FR_W / 2 + 60, -TEK_P + 60, f"4× Ø5.5 CLR — #14 TEK → crests\n{2 * TEK_P}mm sq. (OUTBOARD of the grille)", fs=8, color=C, arrow_style="->", ha="left")
-    # ── SECTION A-A (thickness ×T_EXAG) ──────────────────────────────────────
-    ax.text(SX + TSd / 2, FR_W / 2 + 48, "SECTION A–A", ha="center", fontsize=12, fontweight="bold", color=C)
-    ax.text(SX + TSd / 2, FR_W / 2 + 26, "(frame thickness · fixings)", ha="center", fontsize=8, style="italic", color=C)
-    for y0, y1 in [(-FR_W / 2, -BORE / 2), (BORE / 2, FR_W / 2)]:
-        draw_rect(ax, SX, y0, TSd, y1 - y0, fc="none", color=C, lw=1.8)
-    for sgy in (-1, 1):
-        ax.add_patch(mpatches.Rectangle((SX, sgy * M4_P - 5), TSd, 10, fc="white", ec=C, lw=1.0))                 # M4 TAP (solid = tapped; may be through)
-        ax.add_patch(mpatches.Rectangle((SX, sgy * TEK_P - 4.5), TSd, 9, fc="white", ec=C, lw=1.0, ls=(0, (4, 2))))  # TEK — THROUGH the full thickness
-    draw_dim_h(ax, SX, SX + TSd, -FR_W / 2 - 16, f"{FR_T}mm", fs=9, color=C, above=False)
-    ax.text(SX - 12, FR_W / 2 - 8, "EXTERIOR\n(grille side)", ha="right", va="top", fontsize=7, color=C)
-    ax.text(SX + TSd + 12, FR_W / 2 - 30, "→ to\ncorrugated\nwall", ha="left", va="top", fontsize=7, color=C)
-    ax.text(SX + TSd / 2, 0, "Ø150\nBORE\n(open)", ha="center", va="center", fontsize=7, style="italic", color=C)
-    leader(ax, SX + TSd * 0.55, M4_P, SX + 75, M4_P - 42, "M4 TAP (grille screw) — SHORT screw:\nflat end must NOT project past the frame back", fs=7, color=C, arrow_style="->", ha="left")
-    leader(ax, SX + TSd, TEK_P, SX + 115, TEK_P + 20, "Ø5.5 THROUGH (frame → wall)\n#14 TEK into the corrugation crest", fs=7, color=C, arrow_style="->", ha="left")
+    ax.set_xlim(-330, 760); ax.set_ylim(-470, 300)
+    # ── FRONT VIEW (exterior face) ──
+    ax.text(0, FL / 2 + 70, "FRONT VIEW — EXTERIOR FACE", ha="center", fontsize=12, fontweight="bold", color=C)
+    draw_rect(ax, -FL / 2, -FL / 2, FL, FL, fc="none", color=C, lw=2.2)                          # back flange outline
+    draw_rect(ax, -FC / 2, -FC / 2, FC, FC, fc="none", color=C, lw=1.4)                          # face (raised 25mm)
+    draw_rect(ax, -CW / 2, -CH / 2, CW, CH, fc="none", color=C, lw=1.8)                          # louvre opening
+    ax.plot([-CW / 2 - 18, CW / 2 + 18], [0, 0], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)))
+    ax.plot([0, 0], [-CH / 2 - 18, CH / 2 + 18], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)))
+    for sx in (-1, 1):
+        for sz in (-1, 0, 1):
+            ax.add_patch(mpatches.Circle((sx * SPX, sz * SPZ), 3.5, fc="none", ec=C, lw=1.3))      # Ø7 stud clearance
+        for sz in (-1, 1):
+            ax.add_patch(mpatches.Circle((sx * TEK, sz * TEK), 2.75, fc="none", ec=C, lw=1.3))      # Ø5.5 TEK clearance
+    draw_dim_h(ax, -FL / 2, FL / 2, FL / 2 + 40, f"{FL}mm (back flange)", fs=8, color=C)
+    draw_dim_h(ax, -FC / 2, FC / 2, FL / 2 + 16, f"{FC}mm (face)", fs=8, color=C)
+    draw_dim_h(ax, -CW / 2, CW / 2, -FL / 2 - 22, f"{CW:g}mm OPENING", fs=8, color=C, above=False)
+    draw_dim_h(ax, -SPX, SPX, -FL / 2 - 48, f"{2 * SPX:g}mm STUDS", fs=8, color=C, above=False)
+    draw_dim_h(ax, -TEK, TEK, -FL / 2 - 74, f"{2 * TEK:g}mm TEK", fs=8, color=C, above=False)
+    for x, z in ((-CW / 2, -CH / 2), (CW / 2, -CH / 2), (-SPX, -SPZ), (SPX, -SPZ), (-TEK, -TEK), (TEK, -TEK)):
+        ax.plot([x, x], [z, -FL / 2 - 74], **WIT)
+    draw_dim_v(ax, -FL / 2 - 22, -CH / 2, CH / 2, f"{CH:g}mm", fs=8, color=C)
+    draw_dim_v(ax, -FL / 2 - 52, -SPZ, SPZ, f"{2 * SPZ:g}mm", fs=8, color=C)
+    draw_dim_v(ax, -FL / 2 - 82, 0, SPZ, f"{SPZ:g}mm", fs=8, color=C)
+    for x, z in ((-CW / 2, CH / 2), (-CW / 2, -CH / 2), (-SPX, SPZ), (-SPX, -SPZ), (-SPX, 0)):
+        ax.plot([x, -FL / 2 - 82], [z, z], **WIT)
+    leader(ax, SPX, SPZ, FL / 2 + 30, FL / 2 - 10, "6× Ø7 THROUGH — louvre 1/4in studs\n(nuts inside the box)", fs=8, color=C, arrow_style="->", ha="left")
+    leader(ax, TEK, -TEK, FL / 2 + 30, -FL / 2 + 20, "4× Ø5.5 — #14 TEK → corrugation crests\n(back flange corners)", fs=8, color=C, arrow_style="->", ha="left")
+    axx = CW / 2 - 30                      # cut through the louvre opening
+    ax.plot([axx, axx], [-FL / 2 - 10, FL / 2 + 6], color=C, lw=0.9, ls=(0, (9, 3, 2, 3)))
+    ax.text(axx - 6, FL / 2 + 8, "A", ha="right", va="bottom", fontsize=9, fontweight="bold", color=C)
+    ax.text(axx - 6, -FL / 2 - 12, "A", ha="right", va="top", fontsize=9, fontweight="bold", color=C)
+    # ── SECTION A–A (hat profile; wall to the right) ──
+    ax.text(SX - BD / 2, FL / 2 + 70, "SECTION A–A", ha="center", fontsize=12, fontweight="bold", color=C)
+    HI = FC / 2 - BT
+    for sg in (-1, 1):
+        draw_rect(ax, SX - BT, (HI if sg > 0 else -FL / 2), BT, FL / 2 - HI, fc=C_ALUM, color=C, lw=1.2)          # back flange
+        draw_rect(ax, SX - BD + BT, (HI if sg > 0 else -FC / 2), BD - 2 * BT, BT, fc=C_ALUM, color=C, lw=1.2)     # wall
+        draw_rect(ax, SX - BD, (CH / 2 if sg > 0 else -FC / 2), BT, FC / 2 - CH / 2, fc=C_ALUM, color=C, lw=1.2)  # face, cut through the opening
+    ax.plot([SX, SX], [-FL / 2 - 30, FL / 2 + 30], color="#777", lw=1.0, ls=(0, (6, 3)))
+    ax.text(SX + 6, FL / 2 + 26, "wall crests", fontsize=7, color="#555", va="top")
+    draw_dim_h(ax, SX - BD, SX, -FL / 2 - 22, f"{BD}mm", fs=8, color=C, above=False)
+    leader(ax, SX - BT / 2, FL / 2 - 10, SX + 60, FL / 2 - 60, f"{BT}mm 5052-H32 Al, folded\n+ corners welded or riveted", fs=7.5, color=C, arrow_style="->", ha="left")
     draw_notes(ax, [
-        "Material: 6061-T6 aluminum · 380×380×5mm · Ø150 airflow bore (deburr all edges). Seats an 8in louvre grille (flange ≤280mm square).",
-        "GRILLE → FRAME: 4× M4 tapped holes (may be through); flat-ended M4 screws SHORT so the flat end does NOT project past the frame's back face onto the corrugation.",
-        "FRAME → WALL: 4× Ø5.5 clearance (corners, outboard of the grille) for #14 TEK self-drilling screws into the corrugation CRESTS; silicone/flashing bead over the valleys (no through-bolt).",
-    ], -235, -262, 26, fs=8, color=C)
+        f"Material: 3mm 5052-H32 aluminum sheet, hat section — {FL}mm sq. back flange, {BD}mm walls, {FC}mm sq. face. Deburr all edges.",
+        f"Face: {CW:g} × {CH:g}mm opening for the McMaster 5708N17 louvre (its mesh filter sits in the box behind it); 6× Ø7 for the louvre's 1/4in studs, nuts inside.",
+        f"The studs ({LOUVRE_STUD_L}mm) end {BD - LOUVRE_STUD_L}mm short of the wall; the filter ({LOUVRE_FILTER_D}mm deep) clears it by {BD - LOUVRE_FILTER_D}mm.",
+        "BOX → WALL: 4× #14 TEK self-drilling screws through the back flange corners into the corrugation crests; silicone bead over the valleys.",
+    ], -320, -330, 22, fs=8, color=C)
     title_block(ax, "SHEET 4 OF 5",
-                drawing_title="FAN-A GRILLE AL MOUNTING FRAME",
-                subtitle="6061-T6 · 380×380×5mm · Ø150 bore · 4× M4 tap (grille) · 4× Ø5.5 (#14 TEK → crests) · monochrome",
-                scale_note=f"FRONT VIEW 1:1 (holes shown for clarity) · SECTION thickness ×{T_EXAG} · mm",
+                drawing_title="FAN-A LOUVRE BOX FRAME",
+                subtitle=f"5052-H32 · {FL}mm sq. × {BD}mm hat section · {CW:g}×{CH:g} opening · 6× Ø7 (studs) · 4× Ø5.5 (TEK) · monochrome",
+                scale_note="FRONT VIEW 1:1 · SECTION A–A 1:1 · mm",
                 doc_id="TBS-LT · Light Trap & Ventilation")
     plt.savefig(os.path.join(DIAGRAMS_DIR, "ventilation-sheet4.png"), dpi=DIAGRAM_DPI, bbox_inches="tight",
                 pad_inches=0.10, facecolor="white")

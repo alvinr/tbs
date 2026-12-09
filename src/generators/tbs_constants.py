@@ -1843,7 +1843,21 @@ FAN_VENTURI_D = 144.5  # fan venturi (bore) diameter (mm) — datasheet
 FAN_HOLE_SP = 162    # mounting-hole spacing across the frame (mm), 8× Ø4.3 — datasheet
 FAN_HOLE_SP_V = 133.3  # mounting-hole spacing up the frame (mm) — datasheet
 FAN_FLANGE_T = 3     # fan frame end-flange thickness (mm) carrying the Ø4.3 holes (4 per face) — datasheet side view
-FAN_A_EXT_FRAME = 380   # Fan A exterior grille frame, square (ventilation Sheet 4)
+FAN_A_EXT_FRAME = 380   # Fan A exterior louvre box frame: back flange, square (ventilation Sheet 4)
+# McMaster 5708N17 weather-resistant louvre (eng-specs/5708N17_Weather-Resistant Louvers for Enclosures.pdf): 10.308 × 8.998in
+# plate (0.072in), for a 7.75 × 6.25in opening; 6× 1/4in plate studs on an 8.75 × 7.44in pattern (+ a mid stud each side);
+# hood depth, stud length and filter depth scaled from its side view. Both fans.
+LOUVRE_W, LOUVRE_H, LOUVRE_T = 261.8, 228.6, 1.83   # plate (mm)
+LOUVRE_CUT_W, LOUVRE_CUT_H = 196.9, 158.8           # opening it covers (mm)
+LOUVRE_STUD_PX, LOUVRE_STUD_PZ = 222.25, 189.0      # stud pattern, horizontal × vertical (mm); mid studs at Z 0
+LOUVRE_STUD_D, LOUVRE_STUD_L = 6.35, 24             # stud Ø · length behind the plate (scaled)
+LOUVRE_HOOD = 7                                     # louvre hoods stand proud of the plate (scaled)
+LOUVRE_FILTER_D = 16                                # mesh filter + brackets behind the plate (scaled)
+# Fan A box frame: hat section in 3mm 5052 aluminum — back flange (FAN_A_EXT_FRAME sq) on the corrugation crests, 25mm walls,
+# a 340mm square face carrying the louvre. Deep enough for the studs + nuts and the filter (1mm short of the wall).
+FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE = 25, 3, 340
+FAN_A_BOX_TEK = 180     # #14 TEK half-pitch through the back flange corners (mm)
+assert LOUVRE_STUD_L < FAN_A_BOX_D and LOUVRE_FILTER_D < FAN_A_BOX_D   # studs (from the face front) + filter stay inside the box
 FAN_A_H     = round(XPORT_BOX_Z1 + XPORT_BOX_T + XPORT_BOX_FLANGE + 5 + FAN_A_EXT_FRAME / 2)   # 2150 — fan A center height AFF (mm): its exterior grille frame sits 5mm above the X-port recess box flange, on the sealed end wall in the clear plumbing corridor
 FAN_B_H     = 700    # fan B center height AFF (mm — LOW; intake near floor). Raised 600→700 (2026-08-31, +100mm).
 # Yd (width) positions — cross-ventilation diagonal: low intake (cargo-door

@@ -142,7 +142,7 @@
 
 ![TBS-001 Ventilation — Sheet 3: Fan B Mount (plywood panel, tee-nut fixing)](assets/ventilation-sheet3.png)
 
-![TBS-001 Ventilation — Sheet 4: Fan-A Grille AL Mounting Frame (fab blueprint)](assets/ventilation-sheet4.png)
+![TBS-001 Ventilation — Sheet 4: Fan-A Louvre Box Frame (fab blueprint)](assets/ventilation-sheet4.png)
 
 ![TBS-001 Ventilation — Sheet 5: Cooler-Inlet Light-Trap Baffle Box (fab blueprint)](assets/ventilation-sheet5.png)
 

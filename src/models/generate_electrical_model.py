@@ -120,7 +120,7 @@ _FANB_BOX_X = 420   # Fan B wall-box X — shifted +120mm toward the pinhole to 
 # Representative load endpoint for each single-load circuit (x, yd, z).
 LOADS = {
     "A": (_FAN_A_X, FAN_A_YD, _FAN_A_TOP),                          # Fan A, end wall
-    "B": (_FANB_BOX_X, 20, FAN_B_H + 45),                          # Fan B wall box (entry on Cct B's trunk lane — no ceiling jog)
+    "B": (_FANB_BOX_X, 22.5, FAN_B_H + 45),                          # Fan B wall box (entry on Cct B's trunk lane — no ceiling jog)
     "C1": (EQPANEL_X, EQPANEL_YD + EQPANEL_YD_SPAN / 2, PUMP_H_HI),  # corridor pump zone @ panel
     "E": (INVERTER_X + INVERTER_W / 2, INVERTER_D / 2, INVERTER_Z + INVERTER_H / 2),
 }
@@ -182,7 +182,7 @@ TRUNK_YD = 20                  # conductors hug the pinhole-wall ceiling line
 TRUNK_Z = ov.C_HGT - 13
 # Each ceiling circuit runs at its OWN Yd across the 40mm trunk (wall riser + ceiling), side by side. Lanes rise
 # with the ribbon order (A … F, then the Cct C pump feed — C1 — right of it), so no jog to the riser crosses another.
-CCT_TRUNK_YD = {"A": 6, "D": 13, "B": 20, "F": 27, "C1": 34}
+CCT_TRUNK_YD = {"A": 10.5, "D": 16.5, "B": 22.5, "F": 28.5, "C1": 35}   # A clears the film-plane saddle back-plates (Yd ≤ 8)
 assert LOADS["B"][1] == CCT_TRUNK_YD["B"]          # Fan B box entry on its trunk lane
 CCT_WIRE_R = 2.5               # thin 12V conductor (was 6 — too fat; made the bundle read as one pipe)
 CCT_BEND = 2 * CCT_WIRE_R      # every ceiling-circuit bend: the 2r project standard
@@ -376,7 +376,8 @@ def _run(cct, load):
     run = draw.ruby_pipe_run(f"Circuit {cct} ({CCT[cct][1]})", pts, CCT_WIRE_R, color=CCT[cct][0], elbow_r=CCT_BEND)
     # P-clips on the out-of-trunk part — the cross off the trunk lane + the drop to the load (the
     # Fan A far-end cross/drop, the Fan B wall drop). The along-ceiling leg sits in the trunk.
-    clips = draw.ruby_clip_run(f"Circuit {cct}", pts[-3:])
+    i = next(k for k, q in enumerate(pts) if q[2] == TRUNK_Z and q[0] == load[0])   # off the trunk at the load X
+    clips = draw.ruby_clip_run(f"Circuit {cct}", pts[i:], r=CCT_WIRE_R)
     return run + ("\n" + clips if clips else "")
 
 
@@ -403,7 +404,7 @@ def _multi_run(cct, ends):
             # Clip only the LONG drops (the corridor light's cable crosses the corridor off the trunk);
             # the tray/safelight fixtures sit at the ceiling so their stubs need no support.
             if abs(yd - tyd) > 200:
-                p.append(draw.ruby_clip_run(f"Circuit {cct} drop", br))
+                p.append(draw.ruby_clip_run(f"Circuit {cct} drop", br, r=CCT_WIRE_R))
     return '\n'.join(p)
 
 
@@ -551,7 +552,7 @@ def power_core(external_links=True, links_only=False):
     ext_links.append(draw.ruby_pipe_run("PV- feed (MC4 -> MPPT -)", _pvm, 6, color="#9AA0A6", elbow_r=10))
     # P-clips on the interior PV feeds (routed behind the EP panel) — ~350mm centres.
     for _lbl, _pp in (("PV+ feed", _pvp1), ("PV+ feed", _pvp2), ("PV- feed", _pvm)):
-        ext_links.append(draw.ruby_clip_run(_lbl, _pp))
+        ext_links.append(draw.ruby_clip_run(_lbl, _pp, r=6))
     # Blue Sea 5026, cover off (eng-specs/5026.jpg): base, center + bus between the slot rows, 12 ATO slots (used ones
     # coloured to their circuit, spares grey), an output screw per slot on its edge, the 12-screw negative bus + stud at
     # −X, the two + studs at +X. Circuits land on the screws (circuit_runs / cct_c_feed / cct_e_feed / circuit_returns).
@@ -653,13 +654,13 @@ def power_core(external_links=True, links_only=False):
     _lx = ies_cx + 16
     _est2 = _dedup([(_lx, _ACCESS_YB, ies_cz), (_lx, 10, ies_cz),
                     (_lx, 10, _ESTOP_LINK_Z),                # rise 25mm lower than the GFCI jog
-                    (_lx, PP_IN_Y + 34, _ESTOP_LINK_Z),
-                    (_ext_x, PP_IN_Y + 34, _ESTOP_LINK_Z),
-                    (_ext_x, PP_IN_Y + 34, _ext_z), (_ext_x, PP_IN_Y, _ext_z)])
+                    (_lx, PP_IN_Y + 40, _ESTOP_LINK_Z),      # its own lane between the PV+ (Yd32) and PV− (Yd70) feeds — clips clear both
+                    (_ext_x, PP_IN_Y + 40, _ESTOP_LINK_Z),
+                    (_ext_x, PP_IN_Y + 40, _ext_z), (_ext_x, PP_IN_Y, _ext_z)])
     ext_links.append(draw.ruby_pipe_run("E-stop parallel link (interior -> exterior E-stop)", _est2, 4, color="#586070"))
     # P-clips on the interior E-stop feeds along the EP wall — ~350mm centres.
     for _lbl, _pp in (("E-stop trip line", _est1), ("E-stop link", _est2)):
-        ext_links.append(draw.ruby_clip_run(_lbl, _pp))
+        ext_links.append(draw.ruby_clip_run(_lbl, _pp, r=4))
     # ext_links = the two circuits OUT to the external panel (green PV + grey E-stop). links_only returns
     # JUST them (the overview's separate "EP Ext Wiring" component); external_links=False omits them
     # entirely (the water model); external_links=True folds them back inline (legacy default).
@@ -897,7 +898,7 @@ def inverter():
     _ac_pts = cct_e_ac_points()
     p.append(draw.ruby_pipe_run("Cct E AC line (inverter -> panel GFCI)", _ac_pts, 7, color="#E8884A"))
     # P-clips along the orange AC line, incl. where it lands at the GFCI inside the external EP.
-    p.append(draw.ruby_clip_run("Cct E AC line", _ac_pts))
+    p.append(draw.ruby_clip_run("Cct E AC line", _ac_pts, r=7))
     return '\n'.join(p)
 
 

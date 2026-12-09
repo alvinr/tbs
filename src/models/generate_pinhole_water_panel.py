@@ -719,7 +719,7 @@ def panel_power(include_switch=True, part="all"):
     if part == "all" or do_corr:
         # P-clip supports on the corridor-exposed part of the feed (the Yd-traverse + the drop onto the
         # dist block, out past the ceiling trunk) — mirrors the plumbing pipe-support-clips.
-        p.append(draw.ruby_clip_run("Cct C feed", feed[8:]))
+        p.append(draw.ruby_clip_run("Cct C feed", feed[8:], r=cr))
     # ── P-04 (tray-drain pump, relocated to the filter skid) taps the trunk off the master-switch
     #    feed → drops down the pinhole wall (Yd20, behind the skid) → into P-04's body from the wall
     #    side.  (P-02 is now a corridor-column pump — wired off the corridor bus below.) ──
@@ -733,7 +733,7 @@ def panel_power(include_switch=True, part="all"):
         _p04br = [(pwr_edge_x, fy04, TZ), (pwr_edge_x, fy04, p4z),
                   (p04_body_x, fy04, p4z), (p04_body_x, p4ty, p4z)]
         p.append(draw.ruby_pipe_run("Cct C branch P-04 (filter skid)", _p04br, cr, color=PWR))
-        p.append(draw.ruby_clip_run("Cct C branch P-04", _p04br, avoid=draw.run_boxes(p04_suction_pts(), cp.RP)))
+        p.append(draw.ruby_clip_run("Cct C branch P-04", _p04br, avoid=draw.run_boxes(p04_suction_pts(), cp.RP), r=cr))
         # ── 12V DISTRIBUTION BLOCK on the REVERSE of the corridor panel + bus + back-taps to pumps ──
         _ys = [by] + [cp.DSW_LINE_YD[k] for k in ("P-05", "P-03")]       # every cable lane leaving the busbar's bottom face
         _y0, _y1 = min(_ys) - 25, max(_ys) + 12
@@ -744,7 +744,7 @@ def panel_power(include_switch=True, part="all"):
         bus_pts = [(BKX, by, zc)] + _jog(zc, z_lo) + [(BKX, by, z_lo), (xin, by, z_lo)]   # block → down the chase (around the X4 crossing) to P-01 (P-02 tees off below)
         p.append(draw.ruby_pipe_run("Cct C bus + P-01 elbow tap (rear)", bus_pts, cr, color=PWR))
         # P-clips carrying the pump-feed bus down the rear of the corridor plumbing panel.
-        p.append(draw.ruby_clip_run("Cct C pump bus", bus_pts))
+        p.append(draw.ruby_clip_run("Cct C pump bus", bus_pts, r=cr))
         # Drain pumps P-05 / P-03 are switched locally: bus → through the panel + shirt → the S-05 / S-03
         # switch on the near-upper board (line) → back behind the pump → pump tap (load).
         p += cp.drain_pump_switches()
@@ -768,14 +768,14 @@ def panel_power(include_switch=True, part="all"):
             load.append((xin, cp.DSW_LOAD_YD, ztap))
             p.append(draw.ruby_pipe_run(f"Cct C {pump} switch line (bus -> {pump.replace('P', 'S')})", line, cr, color=PWR))
             p.append(draw.ruby_pipe_run(f"Cct C {pump} switch load ({pump.replace('P', 'S')} -> {pump})", load, cr, color=PWR))
-            p.append(draw.ruby_clip_run(f"Cct C {pump} switch line", line, avoid=pump_bodies))
-            p.append(draw.ruby_clip_run(f"Cct C {pump} switch load", load, avoid=pump_bodies))
+            p.append(draw.ruby_clip_run(f"Cct C {pump} switch line", line, avoid=pump_bodies, r=cr))
+            p.append(draw.ruby_clip_run(f"Cct C {pump} switch load", load, avoid=pump_bodies, r=cr))
         # corridor branch tap: P-02 (in P-04's vacated slot)
         for label, key in (("P-02", "P-04"),):
             z = cp.PSTACK[key] + 90
             _br = [(BKX, by, z), (xin, by, z)]
             p.append(draw.ruby_pipe_run(f"Cct C branch {label}", _br, cr, color=PWR))
-            p.append(draw.ruby_clip_run(f"Cct C branch {label}", _br))
+            p.append(draw.ruby_clip_run(f"Cct C branch {label}", _br, r=cr))
     return "\n".join(p)
 
 

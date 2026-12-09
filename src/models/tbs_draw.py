@@ -804,8 +804,8 @@ def run_boxes(waypoints, r):
             for a, b in zip(V, V[1:])]
 
 
-def ruby_clip_run(name, waypoints, spacing=None, band=30.0, thick=12.0,
-                  color="#55575e", mute=None, avoid=()):
+def ruby_clip_run(name, waypoints, spacing=None, band=None, thick=12.0,
+                  color="#55575e", mute=None, avoid=(), r=None):
     """Saddle / P-clip pipe supports every ~`spacing` mm along a run's polyline, each thin along
     the LOCAL pipe axis and wider across (⊥ the run), bridging the run to its backing. Mirrors the
     plumbing-panel pipe-support-clips. Call it with the SAME point-list the run is drawn from, so
@@ -814,6 +814,8 @@ def ruby_clip_run(name, waypoints, spacing=None, band=30.0, thick=12.0,
     if spacing is None:
         from tbs_constants import CABLE_CLIP_SP
         spacing = CABLE_CLIP_SP
+    if band is None:      # sized to what it holds: 4mm of strap round a cable of radius r; 30mm for a 1/2in pipe
+        band = 2.0 * (r + 4.0) if r is not None else 30.0
     V = [tuple(float(c) for c in p) for p in waypoints]
     out = []
     carry = spacing * 0.5

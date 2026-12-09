@@ -335,6 +335,15 @@ def terminal_lugs():
     return '\n'.join(p)
 
 
+def busbar_lug(tag, x, z, wire_r, post_r=4.0):
+    """Right-angle ring terminal on the (−)/(+) busbar's front face: ring flat on the bar, barrel along the wire as it
+    leaves the bar (+Yd)."""
+    yf = 30 + BUSBAR_W
+    return '\n'.join([
+        draw.ruby_cylinder(f"Lug: {tag} ring", x, yf, z, max(post_r + 2.4, wire_r + 1), 1.2, color="#C9A227", axis="y"),
+        draw.ruby_cylinder(f"Lug: {tag} barrel", x, yf + 1.2, z, wire_r + 0.7, 9, color="#C9A227", axis="y")])
+
+
 def circuit_returns():
     """The − return of each ceiling circuit + the Cct C pump feed onto the 5026 negative-bus screws (the schematic's
     negative bus), and the block's negative stud → the (−) busbar. Each ceiling return enters with its circuit at the
@@ -345,6 +354,7 @@ def circuit_returns():
         p.append(draw.ruby_pipe_run(nm, pts, RET_R, color="#202020", elbow_r=RET_R))
     (nn, npts), (jn, jpts) = bus_link_points().items()
     p.append(draw.ruby_pipe_run(nn, npts, 3.5, color="#202020"))
+    p.append(busbar_lug("5026 neg link on the (-) busbar", npts[-1][0], npts[-1][2], 3.5))
     p.append(draw.ruby_pipe_run(jn, jpts, 5, color="#C0392B"))
     return '\n'.join(p)
 
@@ -705,6 +715,13 @@ def battery():
                                       (bus_x + 103, 68, EP_H_LO + 150),    # −X into the IP65 box to the (−) busbar's +X end (clear of the Cct C feed + the circuit ribbon)
                                       (bus_x + 103, 40, EP_H_LO + 150)]),  # onto the (−) busbar (Yd30-50)
                               11, color="#202020"))
+    p.append(busbar_lug("battery - on the (-) busbar", bus_x + 103, EP_H_LO + 150, 11, post_r=5))
+    # lug flat on the battery − post (M8 post stub), the 2/0 barrel turned along the cable as it leaves sideways (+X)
+    _ring_z = lug_z - 11 - 1.2
+    p.append(draw.ruby_cylinder("Lug: battery - post stud", neg_x, neg_y, BA_H_HI, 4, _ring_z - BA_H_HI, color="#8A8A8A"))
+    p.append(draw.ruby_cylinder("Lug: battery - post ring", neg_x, neg_y, _ring_z, 12, 1.2, color="#C9A227"))
+    p.append(draw.ruby_box("Lug: battery - post tongue", neg_x - 4, neg_y - 6, _ring_z, 8, 12, 2.4, color="#C9A227"))
+    p.append(draw.ruby_cylinder("Lug: battery - post barrel", neg_x + 4, neg_y, lug_z, 11.7, 9, color="#C9A227", axis="x"))
     return '\n'.join(p)
 
 

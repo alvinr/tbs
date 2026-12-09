@@ -15,7 +15,7 @@ All prices USD.
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,475 | $4,835 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $7,871 | $9,165 |
-| 6. Electrical — power, circuits, wiring | $3,834 | $4,075 |
+| 6. Electrical — power, circuits, wiring | $3,911 | $4,152 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,290 | $3,177 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$30,473** | **~$38,868** |
+| **TOTAL (base build + 50-print run)** | **~$30,550** | **~$38,945** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -163,9 +163,9 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Drain-pump switch enclosures (S-05 / S-03) — McMaster 3831N13 polycarbonate submersible box, IP68](https://www.mcmaster.com/3831N13/) (3831N13) | 2 ea | McMaster-Carr | electrical | $36 |
 | [Drain-pump switches S-05 / S-03 — McMaster 8002K71 wet-location toggle, SPST On-Off maintained, IP68](https://www.mcmaster.com/8002K71-8002K43/) (8002K71) | 2 ea | McMaster-Carr | electrical | $36 |
 | [Equipotential bonding kit — 6 AWG jumper + ring lugs](https://www.grainger.com/product/PANDUIT-Grounding-Jumper-Wire-Kit-21WJ56) (21WJ56) | 1 ea | Grainger | electrical | $96 |
-| [External emergency cut-off — red mushroom switch](https://www.amazon.com/dp/B07VMT4JBN) (B07VMT4JBN) | 1 ea | Amazon | electrical | $16 |
+| [External emergency cut-off — red E-stop push button](https://www.mcmaster.com/6741K41/) (6741K41) | 1 ea | McMaster-Carr | electrical | $48 |
 | [HitLights 12V COB LED strip 4000K, 16.4ft reel (Circuit F, ×2)](https://hitlights.com/products/premium-12v-cob-led-strip-light-single-color-ul-listed-16-4ft-ip-20-white-pcb) (L2712V-40D3-1630-U) | 2 reel | HitLights | electrical | $75–$85 |
-| [Interior emergency cut-off — red mushroom switch (paralleled to exterior)](https://www.amazon.com/dp/B07VMT4JBN) (B07VMT4JBN) | 1 ea | Amazon | electrical | $16 |
+| [Interior emergency cut-off — red E-stop push button (paralleled to exterior)](https://www.mcmaster.com/6741K41/) (6741K41) | 1 ea | McMaster-Carr | electrical | $48 |
 | [Inverter DC protection — 40A ANL fuse + Blue Sea 5005 holder + Blue Sea 6006 disconnect (Circuit-E inverter feed)](https://powerwerx.com/blue-sea-5005-anl-fuse-block-cover) (5005-BSS + 6006) | 1 set | Powerwerx | electrical | $80 |
 | [IP65 enclosure 290×190×140mm, stainless (fuse block + busbars, on the plywood)](https://www.amazon.com/dp/B08282SQPT) (B08282SQPT) | 1 ea | Amazon | electrical | $25 |
 | [LED Profiles 981 slimline channel + diffuser, 8 ft (×7)](https://ledprofiles.com/collections/all-led-channels/products/slimline-ultra-low-profile-led-channel-981-series) (981ASL) | 7 8ft length | LED Profiles | electrical | $189 |
@@ -182,7 +182,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [SBL COB 12V red LED safelight strip, 5m reel (Circuit D)](https://www.superbrightleds.com/led-strips-and-bars/5m-rgb-single-color-cob-led-strip-light-cob-series-led-tape-light-ip20-24v-red-green-blue+color-red+volts-12~vdc) (STN-B-BRED-O12A-08F5M-12V) | 1 reel | Super Bright LEDs | electrical | $90 |
 | [Sealed wet-zone connectors — 6× Amphenol AT (Deutsch DT-compatible) 2-pin pairs (pump circuits)](https://www.waytekwire.com/product/amphenol-sine-systems-at04-2p-blu-2-way-connector) (AT04-2P-BLU / AT06-2S-BLU) | 1 lot | Waytek Wire | electrical | $42 |
 | [Shore-charger output fuse — 20A inline (sealed holder + fuse)](https://www.waytekwire.com/product/sealed-ato-atc-fuse-holder-assembly-46047) (46047) | 1 ea | Waytek Wire | electrical | $7 |
-| **electrical-distribution subtotal** | | | | **$2,299–$2,309** |
+| **electrical-distribution subtotal** | | | | **$2,363–$2,373** |
 
 ### electrical-power
 
@@ -190,14 +190,14 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 |------|-----|----------|---------|-----------|
 | [Cooler inverter — Victron Phoenix 12/375 GFCI](https://www.invertersupply.com/index.php?main_page=product_info&products_id=200695) (PIN123750510) | 1 ea | Inverter Supply | ventilation | $133 |
 | In-line MC4 PV fuse holder + 15A fuse (per string) | 3 ea | Renogy | electrical | $24–$45 |
-| [LiFePO4 battery, 100Ah 12V (Renogy Core Series)](https://offgridstores.com/products/renogy-12v-100ah-core-series-deep-cycle-lithium-iron-phosphate-battery) (RBT12100LFP-US) | 1 ea | Off Grid Stores | electrical | $306 |
+| [LiFePO4 battery, 100Ah 12V (Renogy trolling-motor series, Bluetooth)](https://www.renogy.com/products/12v-100ah-trolling-motor-lithium-iron-phosphate-battery-with-bluetooth) (RBT12100LFP-TM-BT-US) | 1 ea | Renogy | electrical | $319 |
 | [PV array disconnect — Blue Sea 6006 DC battery switch (NEC 690.13)](https://www.waytekwire.com/product/blue-sea-systems-6006-m-series-battery-switch) (6006) | 1 ea | Waytek Wire | electrical | $34 |
 | [Solar panel tilt mount kit, 50in (per panel) + ground base](https://www.renogy.com/collections/mounts-brackets/products/rv-tilt-mount-brackets) (RNG-MTS-TMB (50in)) | 3 ea | Renogy | electrical | $180–$270 |
 | [Solar panel, 200W N-type monocrystalline 24V (Renogy RSP200DC)](https://renogy.com/products/200w-n-type-high-efficiency-solar-panel) (RSP200DC-US) | 3 ea | Renogy | electrical | $540 |
 | Solar-panel transport stowage kit (rest rails, foam, chocks, straps) | 1 lot | Local fab | electrical | $45–$80 |
 | [Victron Blue Smart IP65 12/15 shore backup charger](https://powerwerx.com/victron-bpc121531104r-bluesmart-ip65-1215) (BPC121531104R) | 1 ea | Powerwerx | electrical | $176 |
 | [Victron SmartSolar MPPT 100/50 charge controller](https://powerwerx.com/victron-scc110050210-smartsolar-mppt-10050) (SCC110050210) | 1 ea | Powerwerx | electrical | $194 |
-| **electrical-power subtotal** | | | | **$1,631–$1,777** |
+| **electrical-power subtotal** | | | | **$1,644–$1,790** |
 
 ### fabric-textile
 
@@ -549,22 +549,21 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 85 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,401–$7,802 |
-| McMaster-Carr | 123 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,217–$4,225 |
+| McMaster-Carr | 125 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,312–$4,320 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 26 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,385–$3,232 |
 | US Plastic Corp | 15 | plastics-sheet, plumbing-fittings | $2,527 |
-| Amazon | 48 | adhesives-finishes, aluminum, bearings-motion, electrical-distribution, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,317–$2,376 |
+| Amazon | 46 | adhesives-finishes, aluminum, bearings-motion, electrical-distribution, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,286–$2,344 |
 | Online Metals | 6 | aluminum, stainless-sheet, steel-structural | $1,229–$1,939 |
 | Grainger | 7 | aluminum, bearings-motion, electrical-distribution, fasteners-hardware, seals-gaskets, steel-structural | $1,537 |
 | Artcraft Chemicals | 2 | chemistry-reagents | $1,358 |
+| Renogy | 4 | electrical-power | $1,063–$1,174 |
 | American Grating | 1 | plastics-sheet | $830–$1,050 |
-| Renogy | 3 | electrical-power | $744–$855 |
 | Commercial tilt-bed hire | 1 | fabrication-labor | $300–$800 |
 | The Cary Company | 2 | plumbing-fittings | $677 |
 | Powerwerx | 9 | electrical-distribution, electrical-power | $657 |
 | SoCal reconditioner | 1 | water-equipment | $600 |
 | Metals Depot | 4 | aluminum, steel-structural | $442–$510 |
-| Off Grid Stores | 3 | electrical-distribution, electrical-power | $402 |
 | Inverter Supply | 2 | electrical-distribution, electrical-power | $396 |
 | Central Coast Plastics | 1 | plastics-sheet | $380 |
 | Fictiv | 1 | fabrication-labor | $150–$350 |
@@ -579,6 +578,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Eagle Aluminum | 1 | aluminum | $152 |
 | Super Bright LEDs | 2 | electrical-distribution | $122 |
 | Lenox Laser | 1 | optics | $60–$120 |
+| Off Grid Stores | 2 | electrical-distribution | $96 |
 | HitLights | 1 | electrical-distribution | $75–$85 |
 | Uline | 1 | seals-gaskets | $40–$80 |
 | Pac-Nor Anodizing | 1 | adhesives-finishes | $40–$80 |

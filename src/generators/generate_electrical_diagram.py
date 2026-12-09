@@ -21,11 +21,11 @@ import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch
 import os
 from tbs_constants import MSW_DX, MSW_BOX_W, MSW_BOX_H, MSW_BOX_ZC, MSW_BOX_EAR_SPAN, TOGGLE_BUSH_D, TOGGLE_D
-from tbs_constants import IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
+from tbs_constants import ESTOP_BTN_D, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, EP_ESTOP_DX, EP_ESTOP_Z, IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, draw_pipe_path, LBL_BG
 from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
-                              draw_wr_duplex_outlet, draw_estop_22mm)
+                              draw_wr_duplex_outlet)
 from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W, FAN_DRAW_W, FAN_FRAME_W, FAN_FRAME_H
 from tbs_constants import PH_FNO  # noqa: E402
 from tbs_constants import PULL_SW_X, PULL_SW_YD, DIAGRAM_DPI, FONT, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WALL
@@ -220,7 +220,7 @@ def draw_sheet1():
     es_y, es_h = 158, 15
     rbox(ax, SC_X, es_y, SC_W, es_h,
          "EMERGENCY CUT-OFF  (E-STOP) — external panel",
-         "Red IP66 mushroom on power-panel face  →  trips contactor OFF (1 of 2)",
+         "Red 6741K41 E-stop on power-panel face  →  trips contactor OFF (1 of 2)",
          fc=C_WARN, ts=9.0, ss=7.0)
     # low-current control loop: contactor (left chain) → external E-stop
     ax.annotate("", xy=(SC_X, es_y + es_h / 2), xytext=(bx + bw, 193),
@@ -1662,8 +1662,10 @@ def draw_sheet5():
     ax.add_patch(R((_pvx, PV_DISC_Z), 70, 70, fc="#D43A2F", ec=C_OUT, lw=1.0, zorder=5))
     ax.add_patch(R((_pvx + 28, PV_DISC_Z + 20), 14, 40, fc="#C0202A", ec=C_OUT, lw=0.7, zorder=6))
     ax.text(_pvx + 35, PV_DISC_Z + 78, "PV DISC.", ha="center", va="bottom", fontsize=4.4, color="#D43A2F", fontweight="bold", zorder=6)
-    ax.add_patch(mpatches.Circle((300, dz + 25), 16, fc="#C42B1C", ec="#F2C200", lw=2.0, zorder=5))
-    ax.text(300, dz + 25, "E", ha="center", va="center", fontsize=4.6, color="white", fontweight="bold", zorder=6)
+    ax.add_patch(R((EP_ESTOP_DX - ESTOP_PLATE_W / 2, EP_ESTOP_Z - ESTOP_PLATE_H / 2), ESTOP_PLATE_W, ESTOP_PLATE_H,
+                   fc="#B0B0B8", ec=C_OUT, lw=0.8, zorder=5))
+    ax.add_patch(mpatches.Circle((EP_ESTOP_DX, EP_ESTOP_Z), ESTOP_BTN_D / 2, fc="#C42B1C", ec=C_OUT, lw=1.0, zorder=6))
+    ax.text(EP_ESTOP_DX, EP_ESTOP_Z, "E", ha="center", va="center", fontsize=4.6, color="white", fontweight="bold", zorder=7)
     ax.plot([20, 320], [dz - 8, dz - 8], color=C_OUT, lw=0.6, ls=(0, (3, 2)), zorder=3)
     leader(ax, 55, dz + 35, LCX, 1020, "Reachable disconnect cluster\n(main · master · PV · E-stop)", fs=5.6, color=C_DIM, ha="right")
 
@@ -1793,11 +1795,9 @@ def draw_sheet6():
 
     # Emergency cut-off (E-stop) — external battery kill; trips the battery contactor
     ESTOP_X, ESTOP_Y = PP_ESTOP_XY   # E-stop center
-    ESTOP_R      = 20         # red mushroom dome radius (≈40mm button)
-    ESTOP_RING_R = 26         # safety-yellow collar radius
-    ESTOP_DEPTH  = 55         # contact-block protrusion behind plate (mm)
+    ESTOP_R      = ESTOP_BTN_D / 2   # 6741K41 button
+    ESTOP_DEPTH  = ESTOP_BODY_D      # contact body behind the plate (mm)
     C_ESTOP      = "#C42B1C"  # emergency red
-    C_ESTOP_RING = "#F2C200"  # safety yellow collar
 
     fig = plt.figure(figsize=(22, 15))
     fig.patch.set_facecolor("white")
@@ -1856,8 +1856,10 @@ def draw_sheet6():
     # Leviton W5320 WR duplex under a 5981-UCL bubble in-use cover
     draw_wr_duplex_outlet(ax_a, DT_X, DT_Y)
 
-    # Emergency cut-off (E-stop) — 22mm red mushroom on yellow bezel
-    draw_estop_22mm(ax_a, ESTOP_X, ESTOP_Y, r=ESTOP_R)
+    # Emergency cut-off (E-stop) — McMaster 6741K41, 22mm mount
+    ax_a.add_patch(mpatches.Circle((ESTOP_X, ESTOP_Y), ESTOP_R, fc=C_ESTOP, ec="#7A1810", lw=1.4, zorder=6))
+    ax_a.text(ESTOP_X, ESTOP_Y - ESTOP_R - 4, "STOP", ha="center", va="top", fontsize=6.5, fontweight="bold",
+              color=C_ESTOP, zorder=7, **FONT)
 
     # Title
     ax_a.text((PLATE_W / 2), (PLATE_H + 55),
@@ -1887,9 +1889,9 @@ def draw_sheet6():
            "WEATHERPROOF AC OUTLET\n(120V WR duplex + in-use cover;\nGFCI at inverter) — CIRCUIT E COOLER",
            fs=6, color=C_AC, ha="left", arrow_style="-|>", font=FONT)
 
-    leader(ax_a, (ESTOP_X), (ESTOP_Y + ESTOP_RING_R + 3),
+    leader(ax_a, (ESTOP_X), (ESTOP_Y + ESTOP_R + 3),
            (ESTOP_X), (PLATE_H + 18),
-           "EMERGENCY CUT-OFF (E-STOP)\n22mm mount / ⌀40mm cap · IP66 · TRIPS BATTERY CONTACTOR",
+           f"EMERGENCY CUT-OFF (E-STOP)\nMcMaster 6741K41 · 22mm mount · Ø{ESTOP_BTN_D:g} button · TRIPS BATTERY CONTACTOR",
            fs=6.5, color=C_ESTOP, ha="center", arrow_style="-|>", font=FONT)
 
     leader(ax_a, (PLATE_W - MOUNT_INSET + MOUNT_HOLE_D),
@@ -2136,7 +2138,7 @@ def draw_sheet6():
                                     linestyle=(0, (4, 2))), zorder=3)
 
     sbox(ax_c, 5, row_es, 28, 9,
-         "EMERGENCY E-STOP", "red mushroom · IP66", fc="#F6D6D2", tc=C_ESTOP)
+         "EMERGENCY E-STOP", "McMaster 6741K41", fc="#F6D6D2", tc=C_ESTOP)
     carrow(ax_c, 33, row_es + 4.5, 45)
     sbox(ax_c, 45, row_es, 30, 9,
          "PENETRATION BOX", "E-stop button", fc=C_ALUM)
@@ -2392,7 +2394,7 @@ _MC4_Y0 = PWR_PANEL_H / 2 - _MC4_PITCH                     # bottom row (= 0.36�
 _MC4_Y2 = PWR_PANEL_H / 2 + _MC4_PITCH                     # top row    (= 0.64·H)
 _NEMA_X, _NEMA_Y, _NEMA_W, _NEMA_H = PP_INLET
 _DUP_X, _DUP_Y, _DUP_W, _DUP_H = PP_DUPLEX
-_EST_X, _EST_Y, _EST_D = *PP_ESTOP_XY, 22.5
+_EST_X, _EST_Y, _EST_D = *PP_ESTOP_XY, ESTOP_HOLE_D
 
 
 def draw_sheet8():

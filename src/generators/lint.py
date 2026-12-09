@@ -1322,7 +1322,7 @@ def gate_power_panel_layout() -> tuple[bool, list[str]]:
     want = {"NEMA 5-15 shore inlet": (ix, iz), "NEMA inlet weatherproof cover": (ix, iz),
             "WR duplex outlet (Cct E cooler)": (X + t.PP_DUPLEX[0], Z + t.PP_DUPLEX[1]),
             "WR duplex in-use cover": (X + t.PP_DUPLEX[0], Z + t.PP_DUPLEX[1]),
-            "E-stop collar (safety yellow)": (X + t.PP_ESTOP_XY[0], Z + t.PP_ESTOP_XY[1])}
+            "E-stop button (red, 6741K41)": (X + t.PP_ESTOP_XY[0], Z + t.PP_ESTOP_XY[1])}
     for i, vf in enumerate(t.PP_MC4_VF):
         want[f"MC4 PV{i + 1} (+)"] = (X + t.PP_MC4_XS[0], Z + vf * H)
         want[f"MC4 PV{i + 1} (-)"] = (X + t.PP_MC4_XS[1], Z + vf * H)

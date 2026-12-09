@@ -38,7 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, BA_STACK_Z2, BA_STACK_TOP, EP_POST_Z, EP_RISE_X_M, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_W, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_D, MRBF_H, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
+from tbs_constants import EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, BA_STACK_Z2, BA_STACK_TOP, EP_POST_Z, EP_RISE_X_M, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_W, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, ENCL_SHELL_D, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, DISCONNECT_D, DISCONNECT_H, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_D, MRBF_H, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
         "Inverter", "Circuit Runs", "Clips", "Lighting", "Labels"]
@@ -170,7 +170,6 @@ TRUNK_Z = ov.C_HGT - 13
 _CCT_RUN = ["A", "B", "C1", "C2", "D", "E", "F"]
 CCT_TRUNK_YD = {c: 10 + i * 6 for i, c in enumerate(_CCT_RUN)}   # A=10 … G=40, 6mm apart
 CCT_WIRE_R = 2.5               # thin 12V conductor (was 6 — too fat; made the bundle read as one pipe)
-EP_CTRL_FACE_YD = 100   # EP access-panel front face Yd — the E-stop + master switch SURFACE-MOUNT here (wired from behind)
 from tbs_constants import (MSW_DX, MSW_BOX_W, MSW_BOX_H, MSW_BOX_D, MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T, MSW_BOX_ZC,
                            TOGGLE_BUSH_D, TOGGLE_BUSH_L, TOGGLE_D, TOGGLE_L)
 MSW_X = EP_X + MSW_DX                                 # master pump switch box center X (6515N11 on the access-panel front)
@@ -212,7 +211,7 @@ ELEC_POINT_LABELS = [   # (part name, text, leader) — tip at the part's center
     ("S-03 drain-pump switch box (P-03)", "S-03 DRAIN SWITCH (P-03)", -350, -500, 450),
     ("PV disconnect lever (red switch)", "PV DISCONNECT\n(load-break, array->MPPT)", 300, 560, 320),
     ("Charge-line Fuse (60A, MPPT -> battery)", "60A CHARGE FUSE\n(MPPT -> battery)", 440, 680, 160),
-    ("Interior E-stop button (red mushroom)", "INTERIOR E-STOP\n(parallel)", -340, 560, -160),
+    ("Interior E-stop button (red, 6741K41)", "INTERIOR E-STOP\n(parallel)", -340, 560, -160),
     ("Pull Switch (ceiling)", "PULL-CORD SWITCHES\nD safelight / F white", 300, 560, -500),
     ("White LED Strip (Cct F)", "WHITE LED STRIP (Cct F)", 300, 520, -350),
     ("Safelight Strip (Cct D)", "SAFELIGHT STRIP (Cct D)", -300, 520, -350),
@@ -479,10 +478,10 @@ def power_core(external_links=True, links_only=False):
                                       (EP_X + 21, 95, ez + 181),             # −X clear of the fan-feed riser (X1868)
                                       (EP_X + 21, 40, ez + 181)]),            # straight back onto the (+) busbar (above the − busbar)
                               5, color="#8B1A1A"))
-    # Interior E-stop — red mushroom on the panel, paralleled with the exterior one (D5). Relocated to
+    # Interior E-stop — 6741K41 on a steel plate over a fascia window, paralleled with the exterior one (D5). Relocated to
     # a CLEAR spot (left-center, in the gap between the contactor top ~Z714 and the inverter ~Z1180,
     # left of the wiring risers) so it isn't buried under the cables.
-    ies_cx, ies_cz = EP_X + 270, EP_DISC_Z + 20
+    ies_cx, ies_cz = EP_X + EP_ESTOP_DX, EP_ESTOP_Z
     # EP access/control panel: a SINGLE ply fascia spanning the two EP side lips, housed in a 9mm rebate
     # in each lip, at the E-stop height. The E-stop, master lever + disconnect handle poke through its
     # front; all are WIRED FROM THE REAR (behind the fascia) — controls separated from the distribution
@@ -493,11 +492,13 @@ def power_core(external_links=True, links_only=False):
     p.append(draw.ruby_box("EP access panel (18mm ply, rebated to EP sides)",
                          _acc_l, _ACCESS_YB, _ACCESS_Z0, _acc_r - _acc_l,
                          _ACCESS_YF - _ACCESS_YB, _ACCESS_Z1 - _ACCESS_Z0, color=draw.C_PLY, alpha=0.3,
-                         holes=EP_FASCIA_HOLES, hole_axis="y"))   # transparent — see the wiring behind
-    p.append(draw.ruby_cylinder("Interior E-stop collar (safety yellow)",
-                              ies_cx, _ACCESS_YF, ies_cz, 30, 18, color="#F2C200", axis="y"))   # SURFACE-mounted base on the panel front
-    p.append(draw.ruby_cylinder("Interior E-stop button (red mushroom)",
-                              ies_cx, _ACCESS_YF + 18, ies_cz, 24, 26, color="#C42B1C", axis="y"))
+                         holes=EP_FASCIA_HOLES, hole_axis="y",
+                         cutouts=[(ies_cx - ESTOP_WINDOW_W / 2, ies_cx + ESTOP_WINDOW_W / 2,
+                                   ies_cz - ESTOP_WINDOW_H / 2, ies_cz + ESTOP_WINDOW_H / 2)]))
+    p.append(draw.ruby_box("Interior E-stop mounting plate (3mm steel)", ies_cx - ESTOP_PLATE_W / 2, _ACCESS_YF,
+                           ies_cz - ESTOP_PLATE_H / 2, ESTOP_PLATE_W, ESTOP_PLATE_T, ESTOP_PLATE_H, color=draw.C_STEEL,
+                           holes=[(ies_cx, ies_cz, ESTOP_HOLE_D / 2)], hole_axis="y"))
+    p.append(estop_6741k41("Interior E-stop", ies_cx, _ACCESS_YF + ESTOP_PLATE_T, ies_cz, ESTOP_PLATE_T, 1))
     # E-stop trip wiring (D5): both E-stops sit in the battery-contactor coil loop. A control pair
     # runs from the contactor coil up to the interior E-stop; the two E-stops are then paralleled
     # (interior -> exterior via the external panel) so pressing EITHER drops the contactor.
@@ -508,7 +509,7 @@ def power_core(external_links=True, links_only=False):
     _est1 = _dedup([(_ctc_x, 45, _ctc_z), (_ctc_x, 45, _ctc_z + 20),   # straight UP off the contactor coil (no angled entry)
                     (_ctc_x, 10, _ctc_z + 20),                           # then −Yd (right-angle turn)
                     (ies_cx, 10, _ctc_z + 20), (ies_cx, 10, ies_cz),
-                    (ies_cx, _ACCESS_YB, ies_cz)])               # land on the E-stop REAR terminal (behind the access panel)
+                    (ies_cx, _ACCESS_YF - ESTOP_BODY_D, ies_cz)])   # land on the E-stop body's rear terminals (behind the fascia)
     ext_links.append(draw.ruby_pipe_run("E-stop trip line (contactor coil -> interior E-stop)", _est1, 4, color="#586070"))
     # The link leaves the E-stop's SECOND terminal (+X of the trip line's) and crosses at Yd34 — behind the
     # panel inside its cover hood, between the green PV+ and grey PV− bus lanes
@@ -585,19 +586,27 @@ def battery():
     return '\n'.join(p)
 
 
-def external_estop():
-    """The exterior E-stop (safety-yellow collar + red mushroom button) on the panel face.
-    Broken out so the construction sequence can reveal it WITH the interior EP rather than
-    with the empty panel shell."""
-    face_y = PWR_PANEL_FACE_Y
-    es_cx = PWR_PANEL_X + PP_ESTOP_XY[0]
-    es_cz = PWR_PANEL_Z + PP_ESTOP_XY[1]
+def estop_6741k41(name, cx, y_face, cz, panel_t, out):
+    """McMaster 6741K41 22mm E-stop: neck + Ø1-1/4in button standing ESTOP_PROUD off the panel face at y_face
+    (`out` = +1/-1, the side the button faces), contact body behind the panel_t-thick panel."""
+    n0, n1 = y_face, y_face + out * (ESTOP_PROUD - ESTOP_BTN_L)
+    b1 = y_face + out * ESTOP_PROUD
+    k0, k1 = y_face - out * panel_t, y_face - out * (panel_t + ESTOP_BODY_D)
     return '\n'.join([
-        draw.ruby_cylinder("E-stop collar (safety yellow)", es_cx, face_y - 12,
-                         es_cz, 35, 12, color="#F2C200", axis="y"),
-        draw.ruby_cylinder("E-stop button (red mushroom)", es_cx, face_y - 40,
-                         es_cz, 26, 28, color="#C42B1C", axis="y"),
+        draw.ruby_cylinder(f"{name} neck + bezel", cx, min(n0, n1), cz, ESTOP_NECK_D / 2, abs(n1 - n0),
+                           color="#3A3A3A", axis="y"),
+        draw.ruby_cylinder(f"{name} button (red, 6741K41)", cx, min(n1, b1), cz, ESTOP_BTN_D / 2, ESTOP_BTN_L,
+                           color="#C42B1C", axis="y"),
+        draw.ruby_box(f"{name} contact body", cx - ESTOP_BODY_W / 2, min(k0, k1), cz - ESTOP_BODY_H / 2,
+                      ESTOP_BODY_W, ESTOP_BODY_D, ESTOP_BODY_H, color="#2E2E2E"),
     ])
+
+
+def external_estop():
+    """The exterior E-stop (McMaster 6741K41) in the recessed pan's face plate. Broken out so the construction
+    sequence can reveal it WITH the interior EP rather than with the empty panel shell."""
+    return estop_6741k41("E-stop", PWR_PANEL_X + PP_ESTOP_XY[0], PWR_PANEL_FACE_Y, PWR_PANEL_Z + PP_ESTOP_XY[1],
+                         PWR_PANEL_D, -1)
 
 
 def pv_disconnect():

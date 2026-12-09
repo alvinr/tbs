@@ -1078,7 +1078,7 @@ DSW_Z0 = {"P-05": 1380, "P-03": 1765}                  # box bottom Z — level 
 # Both cables enter through the two bottom-face glands; the one that runs HIGHER under the box takes the +X gland, so the two
 # never cross. P-05's line arrives from above (upper), P-03's from below (lower).
 DSW_UPPER = {"P-05": "line", "P-03": "load"}
-DSW_RUN_DZ = (30, 60)                                  # upper / lower cable run depth below the gland mouths
+DSW_RUN_DZ = (30, 50)                                  # upper / lower cable run depth below the gland mouths (lower clears BV-15's handle)
 DSW_PANEL_Z = {"P-05": 1445, "P-03": 1615}             # where each line crosses the shirt + rear panel (S-03's runs under the X4 wrap at Z1700)
 DSW_CABLE_YD = 1085                                   # switch-cable lane, in front of the board
 DSW_CABLE_X = SHIRT_X - 11.5                         # vertical lane between the pump backs and the shirt face

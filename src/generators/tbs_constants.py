@@ -764,6 +764,14 @@ PWR_PANEL_COVER_T  = 1.5   # hood sheet (16 ga), open at the bottom for the cabl
 PP_MC4_XS   = (57.5, 82.5)          # + / − MC4 bulkhead columns (Ø17 holes)
 PP_MC4_VF   = (0.36, 0.5, 0.64)     # the 3 string pairs' heights, fraction of PWR_PANEL_H
 PP_ESTOP_XY = (150, 100)            # E-stop center (22mm mount)
+# McMaster 6741K41 22mm panel-mount E-stop, both E-stops (eng-specs/6741K41...PDF): Ø1-1/4in button 1-9/16in proud of the
+# panel, body 1-3/16 × 1-13/16in and 1-13/16in deep behind it. Button length and neck Ø scaled from the drawing.
+ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD = 31.75, 25.7, 25.4, 39.7
+ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D = 30.2, 46.0, 46.0
+ESTOP_HOLE_D = 22.3                 # standard 22mm operator cutout
+ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T = 44, 70, 3   # interior E-stop's steel plate over a window in the 18mm EP fascia
+                                    # (a 22mm operator clamps ≤6mm; the exterior one mounts in the 3mm face plate)
+ESTOP_WINDOW_W, ESTOP_WINDOW_H = ESTOP_BODY_W + 4, ESTOP_BODY_H + 4   # fascia window the body passes through
 PP_INLET    = (195, 138, 55, 45)    # shore-inlet cutout: left, bottom, w, h — its cover top sits ~57mm below the plate top
 PP_INLET_COVER = (72, 57)           # shore-inlet weatherproof cover, w × h (centered on the inlet)
 PP_DUPLEX_COVER = (58, 72)          # duplex in-use cover, w × h (centered on the outlet)
@@ -802,6 +810,9 @@ PV_DISC_X    = EP_X + 165                  # PV array-disconnect X (operator-rea
 EP_RISE_X_M  = PV_DISC_X + 35              # (−) 2/0 cable riser lane: under the PV disconnect's center, between its two PV feed legs and past fuse F (fuse E sits at the old EP_X+140 lane)
 EP_DISC_Z    = 1045                        # disconnect cluster row Z — main + master + PV disconnects grouped, reachable (~chest)
 PV_DISC_Z    = EP_DISC_Z                    # PV array-disconnect — in the disconnect cluster row
+EP_CTRL_FACE_YD = 100                       # EP access-panel (fascia) front face Yd — the E-stop + master switch mount here (wired from behind)
+EP_ESTOP_DX  = 270                          # interior E-stop center X from EP_X (right of the PV disconnect, inside the right lip at +334)
+EP_ESTOP_Z   = EP_DISC_Z + 20               # interior E-stop center Z (in the disconnect cluster row)
 
 # ── Solar array — 3× 200W mono on a 30° ground tilt frame (electrical 3D model) ──
 # Ground-placed on the pinhole-wall exterior side (Yd<0), right edge held at SOLAR_ARRAY_X_R (clear of the pinhole

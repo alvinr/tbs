@@ -100,7 +100,7 @@ The MPPT delivers up to 50A to the battery, so its battery lead carries far more
 | **Charge temperature** | **0–45 °C — the BMS blocks charging above ~45 °C** (cell protection); this drives the thermal siting below |
 | Cycle life | 3,000–5,000 cycles to 80% capacity |
 | BMS | Internal per-cell BMS (standard on Battle Born, Renogy LiFePO4 units) |
-| Recommended brands | Battle Born 100Ah, Renogy 100Ah Core Series |
+| Recommended brands | Battle Born 100Ah, Renogy 100Ah (RBT12100LFP-TM-BT-US) |
 | Approximate cost | **~$350 (one unit)**; +$350 for the optional 2nd pack |
 
 **Thermal siting (required).** Because the BMS inhibits charging above ~45 °C while a sun-exposed steel container can reach 60 °C interior, the pack is **mounted low (floor level, in the coolest stratified air), shaded from the sun-baked shell, and kept in the evaporative-cooler / ventilation airflow path** — so it stays inside the charge window during peak sun rather than locking out the solar charge. A commissioning temperature check confirms the bay stays < 45 °C under load (see [Electrical Safety §4 #4](electrical-safety-report.md)).
@@ -135,13 +135,13 @@ The solar PV inputs, shore power inlet, and the evaporative cooler's **120V AC o
 | Solar inputs | 3 × MC4 bulkhead pairs (IP67) — surface-mounted, sealed to the face |
 | Shore power | 1 × NEMA 5-15R weatherproof inlet |
 | Cooler output | 1 × NEMA 5-15R weatherproof duplex + in-use (bubble) cover (Circuit E — fed from the interior inverter, GFCI at the inverter §7.6) |
-| Emergency stop | 1 × exterior red mushroom E-stop (kills the battery contactor from outside, §7.5) |
+| Emergency stop | 1 × exterior red E-stop push button, McMaster 6741K41 (kills the battery contactor from outside, §7.5) |
 | Wall seal | Flange welded to the crests; flashing + silicone in the valleys under it — **water-tight AND light-tight** |
 | PV disconnect | **On the EP backboard** (Blue Sea 6006, with the main disconnect + master pump switch) — *not* on this box |
 | Location | Pinhole wall, X ≈ 1,250–1,590mm (just left of EP) |
 | Approximate cost | ~$95 (fab pan + hood $70–120 + flashing/silicone $15–30) |
 
-All four interfaces are already weatherproof (MC4 IP67, WR shore inlet, WR duplex under an in-use cover, IP65 E-stop), so they mount **exposed** in the recess — surface-mounted and gasket-sealed to the face plate, wired **from the interior side** inside the cover hood; no secondary IP enclosure is needed. The deepest device (the shore-inlet cover, 42mm) stops 5mm inside the wall skin. The seal must be **light-tight as well as water-tight** (any perimeter gap or connector cavity fogs the print): the corrugated wall can't seat the flange flat, so it's **welded to the crests with flashing + silicone in the valleys**, with an opaque face, gasketed opaque devices, and a light-baffle behind each socket cavity. Each device wires back to the EP — PV → the **Blue Sea 6006 disconnect**, shore inlet → charger, cooler outlet → inverter (Circuit E), E-stop loop → contactor. The cooler is unplugged and stowed inside for transport.
+All four interfaces are already weatherproof (MC4 IP67, WR shore inlet, WR duplex under an in-use cover, sealed E-stop operator), so they mount **exposed** in the recess — surface-mounted and gasket-sealed to the face plate, wired **from the interior side** inside the cover hood; no secondary IP enclosure is needed. The deepest device (the shore-inlet cover, 42mm) stops 5mm inside the wall skin. The seal must be **light-tight as well as water-tight** (any perimeter gap or connector cavity fogs the print): the corrugated wall can't seat the flange flat, so it's **welded to the crests with flashing + silicone in the valleys**, with an opaque face, gasketed opaque devices, and a light-baffle behind each socket cavity. Each device wires back to the EP — PV → the **Blue Sea 6006 disconnect**, shore inlet → charger, cooler outlet → inverter (Circuit E), E-stop loop → contactor. The cooler is unplugged and stowed inside for transport.
 
 ![External Power Panel — Sheet 6: arrangement, wall section, wiring](assets/electrical-sheet6.png)
 
@@ -201,7 +201,7 @@ An **18mm plywood backing panel** on the interior pinhole-wall face is the mount
 - Blue Sea 5026 12-circuit fuse block with busbars (7 used: A, B, C1, C2, D, E, F)
 - Battery positive and negative busbars, fed from the battery through a terminal-mount **200A MRBF fuse** (on the battery + post, ≤180mm), a **remote battery contactor** (Blue Sea ML-RBS, tripped by **either the exterior power-panel E-stop or an interior E-stop on the EP face**, wired in parallel), and a **main disconnect switch** (Blue Sea m-Series 300A) — see §7.5
 - **MPPT charge-line fuse** — a 60A ANL/MIDI fuse on the MPPT→battery lead at the busbar (§5.1)
-- **Interior E-stop** — a red mushroom button (uxcell a19061100ux1510) on the EP face, paralleled with the exterior E-stop, so the contactor can also be tripped from inside the container (§7.5)
+- **Interior E-stop** — the same McMaster 6741K41 button on a 3mm steel plate over a window in the EP fascia, paralleled with the exterior E-stop, so the contactor can also be tripped from inside the container (§7.5)
 - Shore charger output terminals (with the 20A output fuse, §5.3)
 - **Circuit E inverter** — Victron Phoenix 12/375 (GFCI version) mounted on the EP plywood panel (below the fuse gear, above the battery), with a short fused DC feed and its own DC disconnect (§7.6). Converts 12V DC → 120V AC for the evaporative cooler only.
 
@@ -287,8 +287,8 @@ isolation/GFCI/bonding design in §7.6. The following protective measures are pa
 - **Emergency cut-off — two E-stops (inside + outside)** — a magnetic-latch battery
   contactor (Blue Sea ML-RBS, 500 A) sits in the battery (+) feed, downstream of the MRBF
   fuse and upstream of the internal disconnect. It is tripped by **either of two E-stop
-  push-buttons wired in parallel**: a **red weatherproof IP66 button on the external
-  power-panel face** (kills the DC system from outside, without entry) **and a red IP65
+  push-buttons wired in parallel**: a **red McMaster 6741K41 button on the external
+  power-panel face** (kills the DC system from outside, without entry) **and the same
   button on the EP face inside** (so an operator already in the container kills it without
   going out to the panel). Pressing either opens the contactor and de-energizes the entire
   DC system. The magnetic latch holds the contactor open at **zero standby current**; reset
@@ -370,10 +370,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$3,954<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,031<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$262<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,452<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,529<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

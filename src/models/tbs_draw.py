@@ -583,33 +583,28 @@ def ruby_elbow(name, A, O, Rc, normal, d_in, theta, r,
     """Swept-torus elbow fitting: a pipe cross-section circle (radius r) at A is
     swept along an arc (centerline radius Rc, center O, plane normal `normal`,
     sweep `theta` rad) — a real 90deg/45deg elbow body, not a butt corner."""
+    # Built as an explicit tube MESH: rings of n points placed exactly on the arc from A (k=0) to B (k=seg), every quad
+    # filled. (A followme sweep left missing quads + open seams at the ends — the elbow read as detached from its pipes.)
     xa = _vunit(_vsub(A, O))
     yb = _vcross(normal, xa)
-    # Sweep path = the polygon CIRCUMSCRIBING the arc: its first/last legs are tangent at A and B, so
-    # both end rings sit square to the adjoining straight pipe.  (An inscribed chord path leaves the
-    # far ring tilted by half a chord angle — half of it buries inside the next pipe and the joint
-    # line vanishes.)
     dl = theta / seg
-    ro = Rc / math.cos(dl / 2.0)
-    path = [A] + [_vadd(O, _vadd(_vscale(xa, ro * math.cos((k + 0.5) * dl)),
-                                 _vscale(yb, ro * math.sin((k + 0.5) * dl)))) for k in range(seg)]
-    path.append(_vadd(O, _vadd(_vscale(xa, Rc * math.cos(theta)), _vscale(yb, Rc * math.sin(theta)))))
-    pts = ", ".join(f"[{mm(p[0])},{mm(p[1])},{mm(p[2])}]" for p in path)
+    rings = []
+    for k in range(seg + 1):
+        u = _vadd(_vscale(xa, math.cos(k * dl)), _vscale(yb, math.sin(k * dl)))      # radial direction at this ring
+        c = _vadd(O, _vscale(u, Rc))
+        rings += [_vadd(c, _vadd(_vscale(u, r * math.cos(2 * math.pi * j / n)), _vscale(normal, r * math.sin(2 * math.pi * j / n))))
+                  for j in range(n)]
+    pts = ", ".join(f"[{mm(p[0])},{mm(p[1])},{mm(p[2])}]" for p in rings)
     out = [
         f'  # {name}',
         '  grp = ents.add_group',
         f'  grp.name = "{name}"',
         '  ge = grp.entities',
-        f'  arc = ge.add_edges({pts})',
-        (f'  circle = ge.add_circle([{mm(A[0])},{mm(A[1])},{mm(A[2])}], '
-         f'[{d_in[0]:.6f},{d_in[1]:.6f},{d_in[2]:.6f}], {mm(r)}, {n})'),
-        '  f = ge.add_face(circle)',
-        '  f.followme(arc)',
-        # followme leaves the path CENTERLINE behind as loose edges (no face) — they render as stray
-        # dashed/"perspective" lines all over the model. Drop them (they're inside the swept tube).
-        '  arc.each { |e| e.erase! if e && e.valid? && e.faces.empty? }',
-        # mitre rings between sweep legs read as a smooth bend; only the two end rings stay hard
-        '  ge.grep(Sketchup::Edge).each { |e| fs = e.faces; if fs.size == 2 && fs[0].normal.angle_between(fs[1].normal) < 0.5 then e.soft = true; e.smooth = true end }',
+        '  mesh = Geom::PolygonMesh.new',
+        f'  ix = [{pts}].map {{ |q| mesh.add_point(Geom::Point3d.new(*q)) }}',
+        f'  {seg}.times {{ |k| {n}.times {{ |j| a = k * {n} + j; b = k * {n} + (j + 1) % {n}; '
+        f'mesh.add_polygon(ix[a], ix[b], ix[b + {n}], ix[a + {n}]) }} }}',
+        '  ge.add_faces_from_mesh(mesh, 12)',     # AUTO_SOFTEN | SMOOTH_SOFT_EDGES — reads as one smooth bend
     ]
     mute, alpha = _mute_ctx(mute, alpha)   # honor a muted()/ghost context like ruby_box
     if color:
@@ -726,8 +721,10 @@ def ruby_pipe_run(name, waypoints, r, color=None, alpha=None,
         if theta < 1e-3:                 # collinear — keep running straight
             continue
         T = R * math.tan(theta / 2.0)
-        T = min(T, _vlen(_vsub(V[i], start)) * 0.49,
-                _vlen(_vsub(V[i+1], V[i])) * 0.49)
+        # each bend may take the leg left over by the previous bend, and at most half of the next leg (two bends that
+        # share a leg split it) — never 49% of a REMAINDER, which shrank the second of two bends below the pipe radius
+        T = min(T, _vlen(_vsub(V[i], start)),
+                _vlen(_vsub(V[i+1], V[i])) * (1.0 if i + 1 == len(V) - 1 else 0.5))
         Rc = T / math.tan(theta / 2.0)
         A = _vadd(V[i], _vscale(d_in, -T))
         B = _vadd(V[i], _vscale(d_out, T))
@@ -784,8 +781,10 @@ def ruby_flex_run(name, waypoints, r, color=None, alpha=None,
         if theta < 1e-3:
             continue
         T = R * math.tan(theta / 2.0)
-        T = min(T, _vlen(_vsub(V[i], start)) * 0.49,
-                _vlen(_vsub(V[i+1], V[i])) * 0.49)
+        # each bend may take the leg left over by the previous bend, and at most half of the next leg (two bends that
+        # share a leg split it) — never 49% of a REMAINDER, which shrank the second of two bends below the pipe radius
+        T = min(T, _vlen(_vsub(V[i], start)),
+                _vlen(_vsub(V[i+1], V[i])) * (1.0 if i + 1 == len(V) - 1 else 0.5))
         Rc = T / math.tan(theta / 2.0)
         A = _vadd(V[i], _vscale(d_in, -T))
         B = _vadd(V[i], _vscale(d_out, T))

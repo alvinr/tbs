@@ -120,7 +120,7 @@ _FANB_BOX_X = 420   # Fan B wall-box X — shifted +120mm toward the pinhole to 
 # Representative load endpoint for each single-load circuit (x, yd, z).
 LOADS = {
     "A": (_FAN_A_X, FAN_A_YD, _FAN_A_TOP),                          # Fan A, end wall
-    "B": (_FANB_BOX_X, 18, FAN_B_H + 45),                          # Fan B wall box
+    "B": (_FANB_BOX_X, 20, FAN_B_H + 45),                          # Fan B wall box (entry on Cct B's trunk lane — no ceiling jog)
     "C1": (EQPANEL_X, EQPANEL_YD + EQPANEL_YD_SPAN / 2, PUMP_H_HI),  # corridor pump zone @ panel
     "E": (INVERTER_X + INVERTER_W / 2, INVERTER_D / 2, INVERTER_Z + INVERTER_H / 2),
 }
@@ -132,7 +132,7 @@ FUSE_ORDER = ["A", "B", "C1", "C2", "D", "E", "F"]
 CCT_FUSE = {"A": "5A", "B": "5A", "C1": "15A", "C2": "10A", "D": "5A", "E": "40A", "F": "15A"}
 _FBLK_X0 = EP_X + 15                        # fuse-block negative end (X)
 _FBLK_YD = 25                              # block back Yd inside the enclosure
-_FBLK_Z0 = IP65_ENCL_Z0 + 15               # block bottom Z
+_FBLK_Z0 = IP65_ENCL_Z0 + 10               # block bottom Z (the main feed passes under it)
 _FBLK_Z1 = _FBLK_Z0 + FUSEBLK_H
 _FBLK_FACE = _FBLK_YD + FUSEBLK_D          # screw heads + fuse tops
 _TERM_YD = _FBLK_FACE + 2                  # every wire lands on its terminal from just in front of the face
@@ -170,11 +170,11 @@ POS_STUDS = [(_FBLK_X0 + FUSEBLK_POS_STUD_X, _TERM_YD, _FBLK_Z1 - dz) for dz in 
 # Ceiling circuits leave as a flat RIBBON: F rises straight off its top-edge screw; A, B, D rise, jog +X at staggered
 # heights to F's side, then step back (RIB_YD) behind the battery − cable. Their − returns form a second ribbon
 # directly behind (RET_YD) and drop down the block's negative end onto the bus screws.
-RIB_PITCH = 6
-RIB_X = {c: FUSE_POS["F"][0] - RIB_PITCH * k for c, k in (("A", 3), ("B", 2), ("D", 1), ("F", 0))}
+RIB_PITCH = (FUSEBLK_SLOT_X[5] - FUSEBLK_SLOT_X[4]) / 2   # 6.4 — half the slot pitch, so D's lane IS its screw
+RIB_X = {c: FUSE_POS["F"][0] - RIB_PITCH * k for c, k in (("A", 3), ("D", 2), ("B", 1), ("F", 0))}   # D rises straight off its screw
 RIB_YD, RET_YD = 47, 41
-RIB_JOG_Z = {c: _FBLK_Z1 + dz for c, dz in (("D", 8), ("F", 8), ("B", 14), ("A", 20))}
-RET_Z = {c: _FBLK_Z1 + dz for c, dz in (("D", 5), ("B", 10), ("A", 15), ("F", 20))}
+RIB_JOG_Z = {c: _FBLK_Z1 + dz for c, dz in (("D", 11.8), ("F", 11.8), ("B", 17.8), ("A", 23.8))}   # straight off the barrel, then a 2r bend
+RET_Z = {c: _FBLK_Z1 + dz for c, dz in (("B", 5), ("D", 10), ("A", 15), ("F", 20))}
 RET_SCREW = {"A": (2, 0), "B": (1, 0), "D": (0, 0), "F": (0, 1), "C": (2, 2)}   # (column, row) on the negative bus
 RET_R = 1.7                                # 12 AWG return conductor
 RET_BEND = 3 * RET_R                       # swept right-angle bend radius (an R = r bend renders as a ball)
@@ -182,9 +182,10 @@ TRUNK_YD = 20                  # conductors hug the pinhole-wall ceiling line
 TRUNK_Z = ov.C_HGT - 13
 # Each ceiling circuit runs at its OWN Yd across the 40mm trunk (wall riser + ceiling), side by side. Lanes rise
 # with the ribbon order (A … F, then the Cct C pump feed — C1 — right of it), so no jog to the riser crosses another.
-CCT_TRUNK_YD = {"A": 6, "B": 13, "D": 20, "F": 27, "C1": 34}
-CCT_BEND = 3.2                 # ceiling-circuit bend radius: fits the ribbon's shortest jog (D, 6.8mm) with a swept elbow
+CCT_TRUNK_YD = {"A": 6, "D": 13, "B": 20, "F": 27, "C1": 34}
+assert LOADS["B"][1] == CCT_TRUNK_YD["B"]          # Fan B box entry on its trunk lane
 CCT_WIRE_R = 2.5               # thin 12V conductor (was 6 — too fat; made the bundle read as one pipe)
+CCT_BEND = 2 * CCT_WIRE_R      # every ceiling-circuit bend: the 2r project standard
 from tbs_constants import (MSW_DX, MSW_BOX_W, MSW_BOX_H, MSW_BOX_D, MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T, MSW_BOX_ZC,
                            TOGGLE_BUSH_D, TOGGLE_BUSH_L, TOGGLE_D, TOGGLE_L)
 MSW_X = EP_X + MSW_DX                                 # master pump switch box center X (6515N11 on the access-panel front)
@@ -193,7 +194,7 @@ MSW_LINE = {"C1": (FUSE_POS["C1"][0], MSW_BOX_ZC + 12), "C2": (FUSE_POS["C2"][0]
 MASTER_SW_POS = (MSW_X, EP_CTRL_FACE_YD, MSW_BOX_ZC - 14)   # its LOAD terminal (rear) — the switched Cct-C feed leaves here
 MSW_LINE_YD = 75                                      # C1/C2 line lane just behind the fascia (back face Yd82)
 C_FEED_X, C_FEED_YD, C_FEED_JZ = MSW_X - 24, 76, EP_RISER_JOG_Z + 13
-MAIN_FEED_X, MAIN_FEED_YD = EP_X + 86, 92                      # main feed rises in front of the block, between the − returns and the Cct C feed   # Cct C pump feed: rises in front of the block, crosses over the ribbon jogs
+MAIN_FEED_X, MAIN_FEED_YD = EP_X + 87, 102                     # main feed rises in front of the block, between the − returns and the Cct C feed   # Cct C pump feed: rises in front of the block, crosses over the ribbon jogs
 _DISC_X = EP_X + 55                       # main disconnect center X
 _PVX = PV_DISC_X + 35                     # PV-disconnect box center X — the green cables land aligned in the box
 _PV_LEG_DX = 24                           # each PV feed lands this far either side of center (the battery − riser passes between)
@@ -209,6 +210,7 @@ EP_FASCIA_HOLES = [(_DISC_X, EP_DISC_Z + 20, 14),                    # main feed
 PV_JOG_X = _PVX - 42 - 27                 # PV+ steps forward here, short of the PV− drop (_PVX − 42)
 PV_FRONT_YD = MC4_MINUS_Y - 13           # PV+ crossing in front of the 12V riser trunk: between the E-stop link (Yd46) + the PV− (Yd70)
 PV_DROP_X = EP_X + IP65_ENCL_X + IP65_ENCL_W + 15   # PV+ drop: right of the IP65 box, inside the EP side lip
+PV_OVER_Z = MC4_FEED_Z + 24               # PV+ crosses forward above the E-stop link (2r bends fit the 24mm rise)
 PV_MPPT_YD = EP_RISER_D + 9               # disconnect → MPPT PV+ lane: clear of the riser trunk + the PV+ bottom run
 MPPT_XM_HOLES = [(_PVX - 4, _MPPT_PV_Z[0], 9), (_PVX - 20, _MPPT_PV_Z[1], 9)]   # PV+ / PV− into the MPPT
 
@@ -313,7 +315,7 @@ def bus_link_points():
     pb = EP_H_LO + 170 + BUSBAR_H / 2                    # (+) busbar mid-height
     jx = EP_X + 15 + BUSBAR_L - 9                        # off the (+) busbar's +X end
     return {"5026 neg stud -> (-) busbar link (6 AWG)": [(nx, ny, nz), (nx, 80, nz), (nx, 80, bz), (nx, 30 + BUSBAR_W / 2, bz)],
-            "(+) busbar -> 5026 + stud jumper (4 AWG)": [(jx, 30 + BUSBAR_W / 2, pb), (jx, 95, pb), (px + 13, 95, pb), (px + 13, 95, pz),
+            "(+) busbar -> 5026 + stud jumper (4 AWG)": [(jx, 30 + BUSBAR_W / 2, pb), (jx, 95, pb), (px + 20, 95, pb), (px + 20, 95, pz),
                                                   (px, 95, pz), (px, py, pz)]}
 
 
@@ -327,7 +329,7 @@ def terminal_lugs():
     lands += [(nm.split(" return")[0].split(",")[0], pts[-1], ("y", 1), RET_R, 2.4) for nm, pts in return_points().items()]
     lands += [("neg post", NEG_STUD, ("y", 1), 3.5, 3.2), ("+ post", POS_STUDS[0], ("y", 1), 5, 3.2)]
     for tag, (x, _, z), (ax_, sgn), wr, pr in lands:
-        ring_r, br, bl = pr + 2.4, wr + 0.7, (6 if ax_ == "z" else 9)
+        ring_r, br, bl = pr + 2.4, wr + 0.7, (5 if ax_ == "z" else 9)
         p.append(draw.ruby_cylinder(f"5026 ring terminal ({tag}) ring", x, face, z, ring_r, 1.2, color="#C9A227", axis="y"))
         if ax_ == "z":
             z0 = z + pr if sgn > 0 else z - pr - bl
@@ -524,9 +526,10 @@ def power_core(external_links=True, links_only=False):
     _pvp1 = _dedup([(MC4_PLUS_X, MC4_PLUS_Y, MC4_BUS_Z0),
                     (MC4_PLUS_X, MC4_PLUS_Y, MC4_FEED_Z),        # drop to the feed-run height, on the shallow Yd lane
                     (PV_JOG_X, MC4_PLUS_Y, MC4_FEED_Z),          # run +x along the wall, short of the PV− drop
-                    (PV_JOG_X, PV_FRONT_YD, MC4_FEED_Z),         # step forward, in front of the riser trunk
-                    (PV_DROP_X, PV_FRONT_YD, MC4_FEED_Z),
-                    (PV_DROP_X, MC4_PLUS_Y, MC4_FEED_Z),         # back to the wall right of the IP65 box
+                    (PV_JOG_X, MC4_PLUS_Y, PV_OVER_Z),           # up, to step over the E-stop link's lane (Yd44)
+                    (PV_JOG_X, PV_FRONT_YD, PV_OVER_Z),          # step forward, in front of the riser trunk
+                    (PV_DROP_X, PV_FRONT_YD, PV_OVER_Z),
+                    (PV_DROP_X, MC4_PLUS_Y, PV_OVER_Z),          # back to the wall right of the IP65 box
                     (PV_DROP_X, MC4_PLUS_Y, _pvd_rz),            # down the wall between the box and the side lip
                     (_pvx - PV_LEG_DX, MC4_PLUS_Y, _pvd_rz),     # −x under the box to the disconnect
                     (_pvx - PV_LEG_DX, EP_CTRL_FACE_YD, _pvd_rz)])     # land LEFT of the box mid, on the REAR
@@ -545,7 +548,7 @@ def power_core(external_links=True, links_only=False):
                    (_pvx - 42, MC4_MINUS_Y, _MPPT_PV_Z[1]),
                    (_pvx - 20, MC4_MINUS_Y, _MPPT_PV_Z[1]),
                    (_pvx - 20, EP_CTRL_FACE_YD, _MPPT_PV_Z[1])])
-    ext_links.append(draw.ruby_pipe_run("PV- feed (MC4 -> MPPT -)", _pvm, 6, color="#9AA0A6"))
+    ext_links.append(draw.ruby_pipe_run("PV- feed (MC4 -> MPPT -)", _pvm, 6, color="#9AA0A6", elbow_r=10))
     # P-clips on the interior PV feeds (routed behind the EP panel) — ~350mm centres.
     for _lbl, _pp in (("PV+ feed", _pvp1), ("PV+ feed", _pvp2), ("PV- feed", _pvm)):
         ext_links.append(draw.ruby_clip_run(_lbl, _pp))
@@ -590,12 +593,12 @@ def power_core(external_links=True, links_only=False):
     p.append(draw.ruby_pipe_run("Main feed (disconnect → busbar +)",
                               _dedup([(disc_x, _ACCESS_YF, EP_DISC_Z + 20),   # off the disconnect LOAD terminal (rear)
                                       (disc_x, _ACCESS_YB - 12, EP_DISC_Z + 20),   # back behind the access panel
-                                      (disc_x, _ACCESS_YB - 12, _FBLK_Z0 - 18),    # up to just under the fuse block
-                                      (disc_x, MAIN_FEED_YD, _FBLK_Z0 - 18),       # forward, in front of the block face
-                                      (MAIN_FEED_X, MAIN_FEED_YD, _FBLK_Z0 - 18),  # +X clear of the negative-bus returns
+                                      (disc_x, _ACCESS_YB - 12, _FBLK_Z0 - 13),    # up to just under the fuse block
+                                      (MAIN_FEED_X, _ACCESS_YB - 12, _FBLK_Z0 - 13),   # +X under the block, clear of the − returns
+                                      (MAIN_FEED_X, MAIN_FEED_YD, _FBLK_Z0 - 13),  # forward, in front of the block face
                                       (MAIN_FEED_X, MAIN_FEED_YD, ez + 170 + BUSBAR_H / 2),   # up in front of the block
                                       (MAIN_FEED_X, 30 + BUSBAR_W / 2, ez + 170 + BUSBAR_H / 2)]),   # back onto the (+) busbar
-                              11, color="#8B1A1A", elbow_r=11))   # 2/0 bent tight round the block corner
+                              11, color="#8B1A1A", elbow_r=16))   # 2/0 round the block corner; every leg ≥ 2R
     # MPPT charge-line fuse — 60A on the MPPT battery-output lead, in front of the busbars
     # (D2; protects the 6 AWG charge conductor the 200A main fuse is too large to cover).
     p.append(draw.ruby_box("Charge-line Fuse (60A, MPPT -> battery)",
@@ -703,9 +706,8 @@ def battery():
     # The disc moved to the cluster's LEFT end, so the riser stays left-of-centre — clear of the interior
     # E-stop at the cluster's RIGHT end (X+270) that the old right-lane route used to cover.
     p.append(draw.ruby_pipe_run("Battery + cable (2/0 AWG, MRBF → main disconnect)",
-                              _dedup([(mrbf_cx, 45, MRBF_Z + MRBF_H),
-                                      (mrbf_cx, 45, disc_z - 25),         # up at Yd45 (clears the orange AC line at Yd15)
-                                      (mrbf_cx, 35, disc_z - 25),         # drop to Yd35 for the −X run
+                              _dedup([(mrbf_cx, 35, MRBF_Z + MRBF_H),
+                                      (mrbf_cx, 35, disc_z - 25),         # straight up off the MRBF terminal at Yd35 (clears the orange AC line at Yd15)
                                       (disc_x, 35, disc_z - 25),                       # −X to the disc (clears the battery − riser at Yd49-71)
                                       (disc_x, EP_CTRL_FACE_YD, disc_z - 25)]),   # straight forward through the fascia onto the disconnect LINE terminal (rear)
                               11, color="#8B1A1A"))
@@ -778,7 +780,7 @@ def pv_inner_terminals():
         p.append(draw.ruby_cylinder(f"MC4 PV{i + 1} (-) inner", _MC4M_X, PP_IN_Y, pz(vf), 8, 18, color="#9AA0A6", axis="y"))
         p.append(draw.ruby_pipe_run(f"PV+ pigtail {i + 1} (MC4 -> + bus)",
                                   _dedup([(_MC4P_X, PP_IN_Y + 18, pz(vf)), (_MC4P_X, MC4_PLUS_Y, pz(vf)), (MC4_PLUS_X, MC4_PLUS_Y, pz(vf))]),
-                                  CCT_WIRE_R, color="#2D7A2D"))
+                                  CCT_WIRE_R, color="#2D7A2D", elbow_r=4))
         p.append(draw.ruby_pipe_run(f"PV- pigtail {i + 1} (MC4 -> - bus)",
                                   _dedup([(_MC4M_X, PP_IN_Y + 18, pz(vf)), (_MC4M_X, MC4_MINUS_Y, pz(vf)), (MC4_MINUS_X, MC4_MINUS_Y, pz(vf))]),
                                   CCT_WIRE_R, color="#9AA0A6"))
@@ -1021,10 +1023,10 @@ def cct_e_feed():
     fex, fey, fez = FUSE_POS["E"]
     invx = INVERTER_X + INVERTER_W / 2 + 30   # DC input 30mm +X of the inverter center — clear of the Battery + cable's drop to the disconnect (X1884)
     return draw.ruby_pipe_run("Cct E feed (fuse E -> inverter)",
-                            _dedup([(fex, fey, fez), (fex, fey, _FBLK_Z0 - 30), (fex, 55, _FBLK_Z0 - 30),   # down off its bottom-edge screw, then back
-                                    (fex, 55, INVERTER_Z + INVERTER_H + 10),
-                                    (invx, 55, INVERTER_Z + INVERTER_H + 10),
-                                    (invx, 55, INVERTER_Z + INVERTER_H)]), 5, color=CCT["E"][0])
+                            _dedup([(fex, fey, fez),                                  # straight down off its bottom-edge screw
+                                    (fex, fey, INVERTER_Z + INVERTER_H + 10),
+                                    (invx, fey, INVERTER_Z + INVERTER_H + 10),
+                                    (invx, fey, INVERTER_Z + INVERTER_H)]), 5, color=CCT["E"][0])
 
 
 def solar_array():

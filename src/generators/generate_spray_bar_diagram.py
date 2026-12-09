@@ -860,8 +860,8 @@ def draw_sheet2():
                   fc="#D0C8B0", ec=C_FRAME, lw=1.0, zorder=7.5))
 
     # ── Round tube arm ───────────────────────────────────────────────────
-    ARM_OD = 25
-    ARM_WALL = 2
+    ARM_OD = 25.4
+    ARM_WALL = 1.65
     ARM_ID = ARM_OD - 2 * ARM_WALL
     arm_base_z_bj = stud_top_z - STUD_EXT + 2
     arm_top_z_bj = arm_base_z_bj + 80
@@ -957,12 +957,12 @@ def draw_sheet2():
            fs=4.5, color=C_BOLT, font=FONT, zorder=20)
     leader(ax2, bj_yd + ADAPT_OD / 2, (adapt_bot_z + arm_base_z_bj) / 2,
            bj_yd + 40, (adapt_bot_z + arm_base_z_bj) / 2 - 4,
-           "TURNED AL ADAPTER\nM12 female → Ø21 spigot\n+ M12 jam nut",
+           "TURNED AL ADAPTER\nM12 female → Ø22 spigot\n+ M12 jam nut",
            fs=4.5, color=C_JOINT, font=FONT, zorder=20)
 
     leader(ax2, bj_yd - ARM_OD / 2, arm_base_z_bj + 50,
            bj_yd - 45, arm_base_z_bj + 62,
-           f"Ø{ARM_OD}mm AL TUBE\n(2mm WALL)",
+           f"Ø{ARM_OD}mm AL TUBE\n({ARM_WALL}mm WALL)",
            fs=5, color=C_FRAME, font=FONT, zorder=20)
 
     leader(ax2, hose_ctr_yd, arm_base_z_bj + 55,

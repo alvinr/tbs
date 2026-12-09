@@ -325,9 +325,9 @@ def build_feed_pole():
     # M12 stud emerging from the socket, angled toward the operator (articulated)
     parts.append(draw.ruby_pipe("Ball-Joint Stud (M12)",
                               (cx, by, ball_z), (cx, by - 28, ball_z + 24), 6, color=c_ss))
-    # Ø25 aluminum arm tube clamped onto the stud
+    # Ø25.4 aluminum arm tube clamped onto the stud
     parts.append(draw.ruby_pipe("Arm Tube (25 OD Al)",
-                              (cx, by - 24, ball_z + 20), (cx, mid_y, mid_z), 12.5, color=C_ALUM))
+                              (cx, by - 24, ball_z + 20), (cx, mid_y, mid_z), 12.7, color=C_ALUM))
     # pinch bolt clamping the arm onto the stud
     parts.append(draw.ruby_cylinder("Pinch Bolt",
                                   cx - 18, by - 26, ball_z + 26, 3, 36, color=c_bolt, axis="x"))

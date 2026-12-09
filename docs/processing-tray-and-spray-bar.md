@@ -203,8 +203,8 @@ manifold and spray straight down, at 100mm pitch along the beam.
 | Spacer blocks | 6061-T6 AL, between top & bottom clamp plates, one each side of beam | 4 | Set clamp gap to beam height so bolts grip the beam rather than bend the plates |
 | Ball joint | Ø20mm SS ball, zinc socket, M12 stud, 50mm flange base | 1 | Multi-axis arm articulation on beam top face |
 | Self-tapping screws | SS thread-forming, into the 1.6mm (0.062in) beam top wall (no internal access for nuts) | 4 | Fasten the ball-joint flange to the beam |
-| Arm tube | 6061-T6 AL round tube, 25mm OD × 2mm wall, ~500mm | 1 | Vertical arm from ball joint to pole |
-| Arm adapter | Turned 6061-T6 AL: M12 female bore (onto the stud + M12 jam nut) → Ø21 male spigot | 1 | Reduces the M12 stud to the Ø21 tube bore |
+| Arm tube | 6061-T6 AL round tube, 1in OD × 0.065in wall (25.4 × 1.65mm), ~500mm | 1 | Vertical arm from ball joint to pole |
+| Arm adapter | Turned 6061-T6 AL: M12 female bore (onto the stud + M12 jam nut) → Ø22 male spigot | 1 | Reduces the M12 stud to the Ø22.1 tube bore |
 | Clamp collar | 25mm/1" bore clamp-style shaft collar (SS), integral clamp screw | 1 | Pinches the slit arm-tube bottom onto the adapter spigot |
 | Push pole | Telescoping aluminum pool pole, 1.2–2.4 m | 1 | Operator controls bar position from walkway |
 | Flexible hose | 1/2" reinforced braided PVC, ~4 m coiled | 1 | Connects BV-06 to the manifold center inlet |
@@ -533,8 +533,8 @@ self-tapping stainless screws driven into the 1.6mm beam top wall — the
 beam is sealed, so there is no internal access to tighten nuts. Nothing overhangs the
 ball, so the arm articulates freely in every direction.
 
-A 25mm OD × 2mm wall aluminum round tube (~500mm long) connects from the ball joint
-stud to the telescoping pole. Because the M12 stud is too small to pinch inside the Ø21 tube bore, a **turned aluminum adapter** reduces the M12 stud to a **Ø21 spigot** (threaded onto the stud, locked with an M12 jam nut); the tube bottom is **slit ~30mm** and a **25mm clamp-style shaft collar** pinches the tube onto the spigot — rotationally adjustable, and it lifts off for transport. The
+A 1in OD × 0.065in wall (25.4 × 1.65mm) aluminum round tube (~500mm long) connects from the ball joint
+stud to the telescoping pole. Because the M12 stud is too small to pinch inside the Ø22.1 tube bore, a **turned aluminum adapter** reduces the M12 stud to a **Ø22 spigot** (threaded onto the stud, locked with an M12 jam nut); the tube bottom is **slit ~30mm** and a **25mm clamp-style shaft collar** pinches the tube onto the spigot — rotationally adjustable, and it lifts off for transport. The
 1/2" flexible hose is zip-tied to the arm tube at ~200mm intervals.
 
 ---
@@ -586,8 +586,8 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Subsystem | Cost Range |
 |-----------|-----------|
 | Processing tray | <!-- BEGIN costing:tray-low -->$1,417<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$2,065<!-- END costing:tray-high --> |
-| Spray bar assembly | <!-- BEGIN costing:spray-low -->$599<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$617<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$2,016<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$2,682<!-- END costing:tray-spray-total-high -->** |
+| Spray bar assembly | <!-- BEGIN costing:spray-low -->$595<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$613<!-- END costing:spray-high --> |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$2,012<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$2,678<!-- END costing:tray-spray-total-high -->** |
 
 ---
 

@@ -116,7 +116,7 @@ master pump switch on the Electrical Panel (EP)** ([Electrical Report §7.2–7.
 |------|------|
 | Feed | C1: 12 AWG, 15A fuse (four corridor pumps) · C2: 12 AWG, 10A fuse (P-04) |
 | Master switch | 1 × IP-rated 2-pole sealed switch, **mounted on the EP** — one cutoff for both legs |
-| Drain-pump switches | **S-05** (P-05) and **S-03** (P-03) — 1-pole IP67 sealed rockers on the near-upper side board, beside BV-02 / BV-07; OFF except during a pump-out |
+| Drain-pump switches | **S-05** (P-05) and **S-03** (P-03) — IP68 SPST toggles in sealed boxes on the near-upper side board, beside BV-02 / BV-07; OFF except during a pump-out |
 | Distribution | 12V DC + / − bus block on the rear of the plumbing panel, fed from C1 |
 | Branches | 14 AWG marine duplex, ~0.5–1m, block → pump, curved-elbow conduit (<!-- BEGIN fact:pump_current_a -->5.2<!-- END fact:pump_current_a -->A / <!-- BEGIN fact:pump_draw_w -->62<!-- END fact:pump_draw_w -->W per pump) |
 

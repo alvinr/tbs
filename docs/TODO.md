@@ -20,7 +20,7 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 **P3 — Parts + sourcing (desk work)**
 - [ ] Spec sheets: Cary breather + 2in NPSL locknut; spec-sheet audit of every part vs the models
 - [ ] Whole-pack pricing audit
-- [ ] SKUs: 16 tool/safety parts · master pump switch · spray-manifold clips · 10 AWG PV extension supplier · Master-BOM SKU backfill / genuinely open rows
+- [ ] SKUs: 16 tool/safety parts · spray-manifold clips · 10 AWG PV extension supplier · Master-BOM SKU backfill / genuinely open rows
 - [ ] Small adds: camlock dust-cap retaining chain (uncosted) · offcut shim blocks on the cut sheets
 
 **P4 — Design explorations (start only on request)**
@@ -165,7 +165,8 @@ Spec'd 2026-11-20, priced as estimates in `parts.py` (generate the worklist to s
   - [x] Box: McMaster 3831N13 IP68 polycarbonate, $18.15 ea (2026-12-08)
   - [x] Glands: McMaster 7310K53 M20 IP68 cord grip, 2 per box, $4.42 ea (2026-12-08)
   - [ ] On arrival: confirm the MCB14-2 OD is round and 3.8–9.9mm (else 7310K33); cover ≤3.3mm at the switch; base center circle is a boss, not a hole
-- [ ] `pump-switches` — master pump switch: 2-pole (DPST) IP67 sealed rocker/disconnect, 12V ≥10A/pole (×1; ~$13 est)
+- [x] `pump-switches` — master pump switch: McMaster 8002K77 IP68 DPST On-Off toggle, $36.35 (2026-12-08)
+- [ ] Re-size the S-05 / S-03 boxes in the corridor model + support detail to the 3831N13 (90 × 90 × 90mm, toggle out the front, 2 glands in the bottom; was a 50 × 75 × 45mm placeholder) and check clearance to BV-02 / BV-07 handles
 - [x] `camlock-dust-cap-2in` → McMaster 5535K44 ×3 (2026-11-30). Tether: retaining chain 2084T629 not yet costed.
 - [x] `ibc-npt-bushing` → Charlotte PVC 08200 4400 ×8, `elbow-45-100` → Charlotte PVC023091000HD ×2, `ptfe-tape` → Harvey 178523 5-pack (2026-11-30).
 - [x] (2026-12-07: closed — the lint gate "3D model label leaders via draw.leader_vec" passes on every model) **Held cascade — apply the label leader rule to every model:** route each model's label `add_text` through `draw.leader_vec()` (40% shorter, capped at `LEADER_MAX` 400mm) — overview, electrical, ibc-stack, lighttrap, mini-tbs, spraybar, walkway, film-plane-mechanism, pinhole-disc-holder (water done 2026-11-30); then a lint gate that every model label leader goes through it.

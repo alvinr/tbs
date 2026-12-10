@@ -1228,7 +1228,7 @@ _RAW_MONEY = re.compile(r"\$(\d[\d,]*)(?:\.\d+)?")
 # quote with no model home — be added here deliberately. Lower a count when a pass removes figures.
 _MONEY_RAW_BASELINE = {
     "alternative-process.md": 1, "chemistry-shopping-list.md": 5, "component-dimension-audit.md": 22, "container-report.md": 29,
-    "container-transport-options.md": 120, "cost-analysis-report.md": 0, "electrical-report.md": 16,
+    "container-transport-options.md": 120, "cost-analysis-report.md": 0, "electrical-report.md": 13,
     "film-plane-mechanism-report.md": 0, "funding-proposal.md": 15, 
     "lens-options.md": 25, "light-trap-selection.md": 0, "master-shopping-list.md": 5,
     "mini-tbs/mini-tbs.md": 22, "mini-tbs/mini-tbs-shopping-list.md": 75,
@@ -1281,6 +1281,7 @@ _MONEY_COINCIDENCE = {
     ("process-comparison.md", 1282): "Chem-Impex dichromate quote (alternative process)",
     ("process-comparison.md", 280): "Kodak Dektol quote (silver-gelatin alternative)",
     ("chemistry-shopping-list.md", 930): "ferric ammonium citrate, 31 lb (traditional-formula reference)",
+    ("process-comparison.md", 540): "Ilford Rapid Fixer run cost, 30 × 5L (silver-gelatin alternative)",
 }
 
 

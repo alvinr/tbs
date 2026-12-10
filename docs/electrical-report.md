@@ -69,7 +69,7 @@ The whole 12V DC system as a traditional symbol-based electrical schematic — e
 | String fuses | 15A in-line MC4 fuse on each panel's + lead (the panel's max series fuse is 15A; 3 strings in parallel can back-feed a fault ~17A) — the strings stay separate to the wall on 3 MC4 bulkhead pairs |
 | **PV disconnect** | **Blue Sea 6006 DC battery switch (300 A / 48 V DC — sized against the array's ~21 A / ~37 V, since the panels are 3× parallel 24V-class, not a high-voltage string), readily accessible at the power panel** — isolates the array from the MPPT for service/fault ([NEC 690.13](https://www.nfpa.org/codes-and-standards/nfpa-70-standard-development/70)). MC4 connectors are **not** load-break rated, and the external E-stop kills only the battery side — this kills the charge side |
 | Wall entry | Via the external power-panel enclosure (§5.4) — the PV cables join the single sealed wall-bundle penetration |
-| Approximate cost | ~$540 (panels) + ~$205–315 (tilt-mount kits, ground bases, string fuses) + ~$34 (PV disconnect — Blue Sea 6006) |
+| Cost | Panels, tilt-mount kits + ground bases, string fuses and the PV disconnect are priced in [§8 Parts List](#8-parts-list) |
 
 **Siting:** the panels are ground-mounted on south-facing ground adjacent the container ([Operating Manual §1.5](operating-manual.md)). A 30° tilt is optimal at Palm Springs latitude (33°N) for the year-round average; a summer-only deployment gets higher peak output at 20°.
 

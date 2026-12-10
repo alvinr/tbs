@@ -883,7 +883,8 @@ FUSEBLK_NEG_Z = (17.0, 25.5, 58.7, 67.2)                   # … and rows (two g
 FUSEBLK_NEG_STUD = (14.5, FUSEBLK_H / 2)                   # negative stud
 FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z = 155.0, (21.0, 63.2)   # the two + studs
 FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "E": 8, "C2": 10}   # up circuits on the top edge, down circuits on the bottom
-BUSBAR_L, BUSBAR_W, BUSBAR_H    = 120, 20, 22    # + / − distribution busbars
+BUSBAR_L, BUSBAR_W, BUSBAR_H    = 155, 20, 31.75    # + / − distribution busbars — Blue Sea 2301 / 2307 base 154.94 × 31.75mm (eng-specs/2301.jpg, 2307.jpg)
+BUSBAR_NEG_DZ, BUSBAR_POS_DZ   = 138.5, 172.5      # (−) / (+) busbar bottom above EP_H_LO: the ceiling ribbon jogs +X under the (−) bar (Z ≤ 1285), the (+) top ends 1mm inside the IP65 lid
 # Blue Sea 6006 m-Series ON/OFF switch (main + PV disconnects), eng-specs/M_Switch_Knob.pdf + 6006_web_version.pdf:
 M6006_FACE, M6006_BODY_D, M6006_KNOB_L = 74.93, 45.58, 38.76   # square face · body depth · knob proud of the body
 M6006_DIAL_D, M6006_PADDLE_W = 50, 16                          # knob dial Ø + grip paddle width (scaled from the knob drawing)

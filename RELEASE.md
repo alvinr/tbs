@@ -27,6 +27,7 @@ is no separate publish step to run afterward.
 ## [Unreleased]
 
 - Film-plane depth rails drawn to the Grainger 795M51 catalog profile: 0.2in (5.08mm) legs but a 0.13in (3.30mm) base — FP_RAIL_WEB_T splits the web from the flange thickness in the 3D corner rails and Sheet 13's section note.
+- EP busbars drawn at the true Blue Sea 154.94 × 31.75mm (3D + Sheet 5): the A·D·B·F ceiling ribbon now jogs +X under the (−) bar and rises clear of the bars' +X end (no crossings), the (+) → 5026 jumper drops on the stud's X, and Sheet 5's 60A charge fuse moves to where the 3D model has it.
 - DC busbars registered: Blue Sea 2303 4-stud (−) bar + 2715 cover and 2301 (+) bar (Waytek), with McMaster 1/4in-stud compression lugs for every busbar-end run (2/0 6926K324, 6 AWG 6926K75, 4 AWG 6926K51); +$86.
 - Equipotential bond is a made-up cable: ~1.5m of the spare 4 AWG green/yellow ground wire with a crimped 4 AWG ring lug each end, one on the battery-negative busbar, one on a #14 TEK into bare container steel. Replaces the Panduit 21WJ56 kit (factory lug one end only); −$92.
 - Spray-bar beam clamp plates cut from 1 ft of 1/4 × 1-1/2in 304 bar (McMaster 8992K581, $17.97): the bar width is the drawn 38.1mm plate width, so the four plates are square cross-cuts with no rip; −$17.

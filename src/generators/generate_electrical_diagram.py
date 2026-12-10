@@ -1601,7 +1601,7 @@ def draw_sheet5():
     """
     from tbs_constants import EP_RISER_X, EP_RISER_W, EP_RISER_JOG_Z
     from tbs_constants import (IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_LO, EP_H_HI, EP_W, EP_COL_W, EP_X, MPPT_W, MPPT_H,
-                               FUSEBLK_W, BUSBAR_L, BUSBAR_H, DISCONNECT_D, M6006_DIAL_D, M6006_PADDLE_W, C_BATT,
+                               FUSEBLK_W, BUSBAR_L, BUSBAR_H, BUSBAR_NEG_DZ, BUSBAR_POS_DZ, DISCONNECT_D, M6006_DIAL_D, M6006_PADDLE_W, C_BATT,
                                BA_H_LO, BA_H_HI, BA_W, BA_X, BA_PACK_W, BA_STACK_Z2, BA_SHELF_T, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_H, CONTACTOR_X, MRBF_X, MRBF_Z, MRBF_L, INVERTER_X,
                                INVERTER_W, INVERTER_H, INVERTER_Z, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z,
                                CONTACTOR_W, CONTACTOR_H, MRBF_H)
@@ -1728,14 +1728,14 @@ def draw_sheet5():
     leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, "Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots (7 used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.RIB_X["A"] + ox, top - 25, LCX, 1290, "A·B·D·F out the top edge as a ribbon;\n− returns (dashed) onto the − bus", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.FUSE_POS["C1"][0] + ox, IP65_ENCL_Z0 + 6, LCX, 1135, "C1·E·C2 out the bottom edge", fs=5.6, color=C_DIM, ha="right")
-    bbp, bbn = eh0 + 170, eh0 + 140
+    bbp, bbn = eh0 + BUSBAR_POS_DZ, eh0 + BUSBAR_NEG_DZ
     ax.add_patch(R((15, bbp), BUSBAR_L, BUSBAR_H, fc="#C0392B", ec=C_OUT, lw=0.7, zorder=4))
     ax.add_patch(R((15, bbn), BUSBAR_L, BUSBAR_H, fc="#2C2C2C", ec=C_OUT, lw=0.7, zorder=4))
     ax.text(15 + BUSBAR_L / 2, bbp + BUSBAR_H / 2, "+", ha="center", va="center", fontsize=6, color="white", fontweight="bold", zorder=5)
     ax.text(15 + BUSBAR_L / 2, bbn + BUSBAR_H / 2, "−", ha="center", va="center", fontsize=6, color="white", fontweight="bold", zorder=5)
     leader(ax, 15, (bbp + bbn) / 2 + BUSBAR_H / 2, LCX, 1330, "+ / − distribution busbars", fs=5.6, color=C_DIM, ha="right")
-    ax.add_patch(R((150, eh0 + 155), 45, 45, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))
-    leader(ax, 150, eh0 + 155 + 45, LCX, 1480, "60A charge fuse (MPPT → batt)", fs=5.6, color=C_DIM, ha="right")
+    ax.add_patch(R((15, eh0 + 155), 45, 45, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))   # in front of the busbars' −X end (3D: EP_X+15, Yd95)
+    leader(ax, 15, eh0 + 155 + 45, LCX, 1480, "60A charge fuse (MPPT → batt)", fs=5.6, color=C_DIM, ha="right")
 
     # ── MPPT (top of the reachable stack — was ~1970) ──
     mz = eh1 - MPPT_H                                     # 1460

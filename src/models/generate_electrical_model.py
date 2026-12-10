@@ -43,7 +43,7 @@ from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T, FP_X_L
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z
 from tbs_constants import FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
-from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
+from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, BUSBAR_NEG_DZ, BUSBAR_POS_DZ, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
         "Inverter", "Circuit Runs", "Clips", "Lighting", "Labels"]
@@ -173,10 +173,10 @@ POS_STUDS = [(_FBLK_X0 + FUSEBLK_POS_STUD_X, _TERM_YD, _FBLK_Z1 - dz) for dz in 
 # heights to F's side, then step back (RIB_YD) behind the battery − cable. Their − returns form a second ribbon
 # directly behind (RET_YD) and drop down the block's negative end onto the bus screws.
 RIB_PITCH = (FUSEBLK_SLOT_X[5] - FUSEBLK_SLOT_X[4]) / 2   # 6.4 — half the slot pitch, so D's lane IS its screw
-RIB_X = {c: FUSE_POS["F"][0] - RIB_PITCH * k for c, k in (("A", 3), ("D", 2), ("B", 1), ("F", 0))}   # D rises straight off its screw
+RIB_X = {c: EP_X + 15 + BUSBAR_L + 11 + RIB_PITCH * k for c, k in (("A", 0), ("D", 1), ("B", 2), ("F", 3))}   # rise clear of the busbars' +X end
 RIB_YD, RET_YD = 47, 41
-RIB_JOG_Z = {c: _FBLK_Z1 + dz for c, dz in (("D", 11.8), ("F", 11.8), ("B", 17.8), ("A", 23.8))}   # straight off the barrel, then a 2r bend
-RET_Z = {c: _FBLK_Z1 + dz for c, dz in (("B", 5), ("D", 10), ("A", 15), ("F", 20))}
+RIB_JOG_Z = {c: _FBLK_Z1 + dz for c, dz in (("D", 20), ("F", 11), ("B", 15.5), ("A", 24.5))}   # top→bottom A, D, B, F: the lowest jog takes the farthest-right lane, so no jog crosses a riser
+RET_Z = {c: _FBLK_Z1 + dz for c, dz in (("F", 5), ("B", 10), ("D", 15), ("A", 20))}   # farthest-right lane turns lowest
 RET_SCREW = {"A": (2, 0), "B": (1, 0), "D": (0, 0), "F": (0, 1), "C": (2, 2)}   # (column, row) on the negative bus
 RELAY_GND_SCREW = (1, 2)                   # the relay coils' ground
 LOOP_X, LOOP_YD = EP_X + 271, 4            # pull-switch loop cable: up the wall here, then the trunk's back lane
@@ -191,7 +191,7 @@ RM_TOP = RM_Z0 + RELAY_MOD_H
 RELAY_IN = {"D": (RM_X0 + 16, 110), "F": (FUSE_POS["F"][0], 110)}          # relay 30 pins (F's sits under its screw column)
 RELAY_OUT = {"D": (RM_X0 + 16, 130), "F": (FUSE_POS["F"][0] + 12, 130)}    # relay 87 pins
 RELAY_FEED_Z = _FBLK_Z1 + 9                # fuse → relay legs step forward here, under B's jog
-RELAY_OUT_Z = {"D": _FBLK_Z1 + 24, "F": _FBLK_Z1 + 17}   # relay → ribbon legs come back here, D over B's jog, F under it
+RELAY_OUT_Z = {c: RIB_JOG_Z[c] for c in ("D", "F")}   # relay → ribbon legs come back at the ribbon jog heights
 TRUNK_YD = 20                  # conductors hug the pinhole-wall ceiling line
 TRUNK_Z = ov.C_HGT - 13
 # Each ceiling circuit runs at its OWN Yd across the 40mm trunk (wall riser + ceiling), side by side. Lanes rise
@@ -339,13 +339,12 @@ def bus_link_points():
     """The 5026's own bus connections: its negative stud → the (−) busbar, and the (+) busbar → its + stud (in front
     of the circuit ribbon, Yd95). {run name: points}."""
     nx, ny, nz = NEG_STUD
-    bz = EP_H_LO + 140 + BUSBAR_H / 2                    # (−) busbar mid-height
+    bz = EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2                    # (−) busbar mid-height
     px, py, pz = POS_STUDS[0]
-    pb = EP_H_LO + 170 + BUSBAR_H / 2                    # (+) busbar mid-height
+    pb = EP_H_LO + BUSBAR_POS_DZ + BUSBAR_H / 2                    # (+) busbar mid-height
     jx = EP_X + 15 + BUSBAR_L - 9                        # off the (+) busbar's +X end
     return {"5026 neg stud -> (-) busbar link (6 AWG)": [(nx, ny, nz), (nx, 80, nz), (nx, 80, bz), (nx, 30 + BUSBAR_W / 2, bz)],
-            "(+) busbar -> 5026 + stud jumper (4 AWG)": [(jx, 30 + BUSBAR_W / 2, pb), (jx, 95, pb), (px + 20, 95, pb), (px + 20, 95, pz),
-                                                  (px, 95, pz), (px, py, pz)]}
+            "(+) busbar -> 5026 + stud jumper (4 AWG)": _dedup([(jx, 30 + BUSBAR_W / 2, pb), (jx, 95, pb), (px, 95, pb), (px, 95, pz), (px, py, pz)])}   # drops on the stud's X, left of the ribbon lanes
 
 
 def terminal_lugs():
@@ -657,9 +656,9 @@ def power_core(external_links=True, links_only=False):
     # MASTER PUMP SWITCH — Cct-C single cutoff on the EP, at the Circuit-C fuse (red-lever disconnect,
     # mounted on the panel at Yd0). The switched Cct-C feed runs the ceiling trunk to the pump wireway.
     p.append(master_switch())
-    p.append(draw.ruby_box("Busbar (+)", EP_X + 15, 30, ez + 170,
+    p.append(draw.ruby_box("Busbar (+)", EP_X + 15, 30, ez + BUSBAR_POS_DZ,
                          BUSBAR_L, BUSBAR_W, BUSBAR_H, color="#C0392B"))
-    p.append(draw.ruby_box("Busbar (-)", EP_X + 15, 30, ez + 140,
+    p.append(draw.ruby_box("Busbar (-)", EP_X + 15, 30, ez + BUSBAR_NEG_DZ,
                          BUSBAR_L, BUSBAR_W, BUSBAR_H, color="#2C2C2C"))
     p.append(m6006("Main Disconnect (m-Series)", EP_X + 55, EP_DISC_Z, _ACCESS_YF))   # SURFACE-mounted on the access panel
     # Main disconnect → busbar(+) load link: the battery + feed lands on the disconnect LINE terminal
@@ -672,8 +671,8 @@ def power_core(external_links=True, links_only=False):
                                       (disc_x, _ACCESS_YB - 12, _FBLK_Z0 - 13),    # up to just under the fuse block
                                       (MAIN_FEED_X, _ACCESS_YB - 12, _FBLK_Z0 - 13),   # +X under the block, clear of the − returns
                                       (MAIN_FEED_X, MAIN_FEED_YD, _FBLK_Z0 - 13),  # forward, in front of the block face
-                                      (MAIN_FEED_X, MAIN_FEED_YD, ez + 170 + BUSBAR_H / 2),   # up in front of the block
-                                      (MAIN_FEED_X, 30 + BUSBAR_W / 2, ez + 170 + BUSBAR_H / 2)]),   # back onto the (+) busbar
+                                      (MAIN_FEED_X, MAIN_FEED_YD, ez + BUSBAR_POS_DZ + BUSBAR_H / 2),   # up in front of the block
+                                      (MAIN_FEED_X, 30 + BUSBAR_W / 2, ez + BUSBAR_POS_DZ + BUSBAR_H / 2)]),   # back onto the (+) busbar
                               11, color="#8B1A1A", elbow_r=16))   # 2/0 round the block corner; every leg ≥ 2R
     # MPPT charge-line fuse — 60A on the MPPT battery-output lead, in front of the busbars
     # (D2; protects the 6 AWG charge conductor the 200A main fuse is too large to cover).
@@ -686,9 +685,9 @@ def power_core(external_links=True, links_only=False):
                                       (_clf_x, 110, ez + 200)]),              # down into the charge-fuse TOP terminal
                               5, color="#8B1A1A"))
     p.append(draw.ruby_pipe_run("Charge line (charge fuse -> busbar +)",
-                              _dedup([(_clf_x, 95, ez + 181),                # out the fuse BACK face, at the (+) busbar level (no fold back up through the fuse)
-                                      (EP_X + 21, 95, ez + 181),             # −X clear of the fan-feed riser (X1868)
-                                      (EP_X + 21, 40, ez + 181)]),            # straight back onto the (+) busbar (above the − busbar)
+                              _dedup([(_clf_x, 95, ez + BUSBAR_POS_DZ + BUSBAR_H / 2),                # out the fuse BACK face, at the (+) busbar level (no fold back up through the fuse)
+                                      (EP_X + 21, 95, ez + BUSBAR_POS_DZ + BUSBAR_H / 2),             # −X clear of the fan-feed riser (X1868)
+                                      (EP_X + 21, 40, ez + BUSBAR_POS_DZ + BUSBAR_H / 2)]),            # straight back onto the (+) busbar (above the − busbar)
                               5, color="#8B1A1A"))
     # Interior E-stop — 6741K41 on a steel plate over a fascia window, paralleled with the exterior one (D5). Relocated to
     # a CLEAR spot (left-center, in the gap between the contactor top ~Z714 and the inverter ~Z1180,
@@ -793,11 +792,11 @@ def battery():
                                       (gap_x, neg_y, INVERTER_Z + INVERTER_H + 29),   # up the gap (room side) to just over the inverter
                                       (EP_NEG_LANE_X, neg_y, INVERTER_Z + INVERTER_H + 29),   # +X over the inverter, under the contactor
                                       (EP_NEG_LANE_X, 68, INVERTER_Z + INVERTER_H + 29),     # toward the wall onto the right-edge lane
-                                      (EP_NEG_LANE_X, 68, EP_H_LO + 150),
-                                      (bus_x + 103, 68, EP_H_LO + 150),    # −X into the IP65 box to the (−) busbar's +X end (clear of the Cct C feed + the circuit ribbon)
-                                      (bus_x + 103, 40, EP_H_LO + 150)]),  # onto the (−) busbar (Yd30-50)
+                                      (EP_NEG_LANE_X, 68, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2),
+                                      (bus_x + 103, 68, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2),    # −X into the IP65 box to the (−) busbar's +X end (clear of the Cct C feed + the circuit ribbon)
+                                      (bus_x + 103, 40, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2)]),  # onto the (−) busbar (Yd30-50)
                               11, color="#202020"))
-    p.append(busbar_lug("battery - on the (-) busbar", bus_x + 103, EP_H_LO + 150, 11, post_r=5))
+    p.append(busbar_lug("battery - on the (-) busbar", bus_x + 103, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2, 11, post_r=5))
     # lug flat on the battery − post (M8 post stub), the 2/0 barrel turned along the cable as it leaves sideways (+X)
     _ring_z = lug_z - 11 - 1.2
     p.append(draw.ruby_cylinder("Lug: battery - post stud", neg_x, neg_y, BA_H_HI, 4, _ring_z - BA_H_HI, color="#8A8A8A"))

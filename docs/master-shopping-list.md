@@ -138,7 +138,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 
 | Item | Qty | Supplier | Systems | Est. cost |
 |------|-----|----------|---------|-----------|
-| (+) DC busbar — Blue Sea 2301, 150A, 2 × 1/4in-20 studs + 10 × #8 screws (2301) | 1 ea | Waytek Wire | electrical | $24 |
+| [(+) DC busbar — Blue Sea 2301, 150A, 2 × 1/4in-20 studs + 10 × #8 screws](https://www.waytekwire.com/product/blue-sea-systems-2301-common-busbar) (2301) | 1 ea | Waytek Wire | electrical | $24 |
 | (−) DC busbar — Blue Sea 2303, 150A, 4 × 1/4in-20 studs (2303) | 1 ea | Waytek Wire | electrical | $33 |
 | [10mm split corrugated wire loom, drop runs](https://www.amazon.com/Split-Wire-Loom-Tubing-Polyethylene/dp/B017L3GWIW) (B017L3GWIW) | 10 m | Amazon | electrical | $25 |
 | [12 AWG tinned hook-up wire, black — 100ft (ALL 12V DC distribution)](https://www.waytekwire.com/product/wrt12-0-hook-up-wire-tinned-copper) (WRT12-0) | 3 spool | Waytek Wire | electrical | $39 |
@@ -159,7 +159,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Battery main disconnect — Blue Sea 6006 m-Series (300A)](https://offgridstores.com/products/blue-sea-6006-m-series-mini-battery-switch-single-circuit-on-off-red) (6006) | 1 ea | Off Grid Stores | electrical | $36 |
 | [Battery terminal covers (pair), insulating boots](https://www.waytekwire.com/product/23501-straight-in-battery) (23501) | 1 pair | Waytek Wire | electrical | $3 |
 | [Blade fuses — 15A (C1) + 10A (C2)](https://www.amazon.com/dp/B07WP5FWJJ) (B07WP5FWJJ) | 1 pack | Amazon | water | $8 |
-| Blue Sea 2715 busbar cover (2715) | 1 ea | Waytek Wire | electrical | $5 |
+| [Blue Sea 2715 busbar cover](https://www.waytekwire.com/product/blue-sea-systems-2715-common-busbar-cover) (2715) | 1 ea | Waytek Wire | electrical | $5 |
 | [Blue Sea 5026 fuse block, 12-circuit ST-blade](https://offgridstores.com/products/blue-sea-5026-st-blade-fuse-block-w-cover-12-circuit-w-negative-bus) (5026) | 1 ea | Off Grid Stores | electrical | $59 |
 | [Brady M210 wire label printer kit](https://www.digikey.com/en/products/detail/brady-corporation/M210-KIT/16643735) (M210-KIT) | 1 ea | Amazon | electrical | $194 |
 | [Cable grommets / glands — steel-shell penetrations](https://www.amazon.com/YUFANNET-Assortment-Grommets-Automotive-Electrical/dp/B09K5GNFHF) (B09K5GNFHF) | 1 lot | Amazon | electrical | $28 |

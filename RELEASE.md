@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- Equipotential bonding kit firmed as Panduit RGCBNJ660P22 (Grainger 21WJ56, $99.11): factory lug on the container end only, so a crimped 6 AWG ring lug is added for the battery-negative busbar end; +$12.
 - Spray-bar beam clamp plates cut from 1 ft of 1/4 × 1-1/2in 304 bar (McMaster 8992K581, $17.97): the bar width is the drawn 38.1mm plate width, so the four plates are square cross-cuts with no rip; −$17.
 - McMaster part numbers are the exact variant ordered (length/size), not the catalog family: 7767T236, 7767T761, 8992K797, 8992K317, 8497K273, 8576K232, 6775T373, 74405T126, 14835A33 — in the parts registry, the shopping list and the drawing callouts.
 - Spray arm tube is McMaster 9056K754 (2 ft variant of 9056K75) (1in × 0.065in wall 6061-T6, Ø22.1 bore, a 2 ft length at $22.58) instead of the 1/8in-wall 9056K36 whose Ø19 bore could not pass the spigot; the turned adapter spigot is Ø22; the wet-location toggles link the 8002K43 family sheet.

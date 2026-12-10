@@ -315,7 +315,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Clamp-style shaft collar, 25mm/1" bore, SS](https://www.ruland.com/cl-16-st.html) (CL-16-ST) | 1 ea | Ruland | spray | $28–$33 |
 | [M12×1.75 jam nut, SS](https://www.mcmaster.com/90381A102/) (90381A102) | 1 ea | McMaster-Carr | spray | $1 |
 | [10mm × 60mm 304 SS axle pin (4-pack)](https://www.amazon.com/uxcell-Single-Hole-Clevis-Pins/dp/B0816MQ5T6) (B0816MQ5T6) | 1 pack | Amazon | spray | $5 |
-| [SS beam clamp plates (4, cut from 1× 1 ft 1/4 × 1-1/2in 304 flat bar)](https://www.mcmaster.com/8992K508/) (8992K508) | 1 1 ft bar | McMaster-Carr | spray | $18 |
+| [SS beam clamp plates (4, cut from 1× 1 ft 1/4 × 1-1/2in 304 flat bar)](https://www.mcmaster.com/8992K508-8992K581/) (8992K581) | 1 1 ft bar | McMaster-Carr | spray | $18 |
 | Cushioned pipe clips, 3/4in — spray manifold mount | 1 10-pack | McMaster-Carr | spray | $8–$15 |
 | [Figure-8 end clamps, 3/4in poly](https://www.dripdepot.com/figure-8-tubing-end-clamp-size-three-quarter-inch) (1533) | 1 10-pack | DripDepot | spray | $4 |
 | [Axle saddle clamps ×8 (304 SS flat-bar stock)](https://www.mcmaster.com/8992K797/) (8992K797) | 1 2 ft bar | McMaster-Carr | spray | $10 |

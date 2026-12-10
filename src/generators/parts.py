@@ -123,7 +123,7 @@ PARTS: list[Part] = [
          dims="508×254×711", datasheet="Hessaire MC18M", modeled_const="EVAP_W/EVAP_D/EVAP_H",
          audit_status="✅ RESOLVED"),
     Part("cooler-inverter", "Cooler inverter — Victron Phoenix 12/375 GFCI", "electrical-power", "ventilation", 1, "ea", 132.60, 132.60,
-         "Inverter Supply", "PKYS", part_no="PIN123750510", dims="161×84×246", datasheet="eng-specs/Inverter-VE.Direct-12V-24V-48V-250VA-375VA_0edd1be1-c4a1-4f18-bb2e-841949390c92.pdf", modeled_const="INVERTER_W/INVERTER_D/INVERTER_H", url="https://www.invertersupply.com/index.php?main_page=product_info&products_id=200695",
+         "Inverter Supply", "PKYS", part_no="PIN123750510", dims="161×84×246", datasheet="eng-specs/Inverter-VE.Direct-12V-24V-48V-375VA-120V-GFCI.pdf", modeled_const="INVERTER_W/INVERTER_D/INVERTER_H", url="https://www.invertersupply.com/index.php?main_page=product_info&products_id=200695",
          spec="Victron Phoenix 12/375 120V VE.Direct GFCI (12V→120V, 375VA/300W) — GFCI in the faceplate outlet satisfies the wet-cooler requirement (no separate GFCI needed). Firm $132.60."),
     Part("shade-cloth-80", "Shade cloth — 70% (10×20 ft)", "fabric-textile",
          "ventilation", 1, "ea", 30.50, 30.50, "Amazon", "Farm supply", part_no="B075J93DTJ", url="https://www.amazon.com/dp/B075J93DTJ",

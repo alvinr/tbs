@@ -826,7 +826,7 @@ PARTS: list[Part] = [
          spec="Equipotential bond (§7.6), made up on site: ~1.5m cut from the ground-wire-4awg spool (4 AWG green/yellow, ~17ft spare after the stake run) with one lug crimped at each end, heat-shrink over each barrel. Busbar end on a 1/4in-20 stud of the (−) busbar (dc-busbar-neg); container end on a bare-metal spot (ground off, star washer, re-painted over after) on one #14 TEK (bonding-screw). McMaster 6926K51: straight single-crimp, 1 hole, for 4 AWG stranded copper, 1/4in screw, 1.420 × 0.480in, tin-plated copper, UL/CSA. $3.49 (checked 2026-12-10).",
          note="2026-12-10 — replaces the Panduit 21WJ56 kit (factory lug one end only, H-tap unused)"),
     Part("dc-busbar-neg", "(−) DC busbar — Blue Sea 2303, 150A, 4 × 1/4in-20 studs", "electrical-distribution",
-         "electrical", 1, "ea", 32.64, 32.64, "Waytek Wire", part_no="2303",
+         "electrical", 1, "ea", 32.64, 32.64, "Waytek Wire", part_no="2303", url="https://www.waytekwire.com/product/blue-sea-systems-2303-common-busbar",
          spec="Battery-negative busbar in the IP65 enclosure: battery − (2/0), the 5026 negative-stud link (6 AWG), MPPT − (6 AWG) and the 4 AWG bonding cable each on their own 1/4in-20 stud. 154.94 × 31.75mm base, 2× #10 mounting screws on 133.35mm, 36.42mm high with the cover. Datasheet = the 2307 drawing: Blue Sea 2307 is this 2303 bar + the 2715 cover sold as one; Waytek lists the two separately. $32.64 (checked 2026-12-10).",
          datasheet="eng-specs/2307.jpg"),
     Part("dc-busbar-cover", "Blue Sea 2715 busbar cover", "electrical-distribution",

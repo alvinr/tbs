@@ -22,6 +22,8 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 
 **P3 — Parts + sourcing (desk work)**
 - [ ] Spec sheets: Cary breather (no sheet published — request with the order); spec-sheet audit of every part vs the models. 2026-12-09: 116 parts now link their eng-specs sheet; McMaster sheets are filed under the exact variant number, so a part can be on disk under a sibling number — 2026-12-09 peeked each family file and linked the ones whose dimensions match (7767T236, 7767T761, 8992K797, 8497K273, 8576K232, 6775T373, 14835A33, 74405T126). McMaster complete; 7467A36 + 1086N12 have no McMaster drawing (catalog spec recorded); Grainger 795M51, 2EYP1, 398ZW9; US Plastic 22136, 22365, 22210, 30754; Snyder 34700795; FM25W-KIT + the 3 cartridges; SKF 6215-2RS, 51118, igus JFM-9095-100; Blue Sea 5005 (MRBF fuse); Renogy 50in tilt mount; IP65 box B08282SQPT; MC4 bulkhead; HitLights LED strip; NEMA inlet; W5320 outlet
+- [ ] 795M51 depth-rail wall: Grainger lists legs 0.2in but the BASE (web) 0.13in (3.3mm); FP_RAIL_WALL_T models all walls 5.08mm — split into leg/web constants? (decision pending) — *Spec-sheet audit (2026-12-09)*
+- [ ] 21WJ56 bonding kit: confirm which Panduit number Grainger ships (60in #6 = RGCBNJ660P22 per the jumper-kit sheet, an H-tap kit — spec says ring lugs) — *Spec-sheet audit (2026-12-09)*
 - [ ] Lighting relay + pull-switch parts on arrival: drill each 6515N11 cover to the 6969N11 neck nut (thread not on the drawing); source the thin 18/4 CL2 cable (5–6mm OD, inside the 69915K47 grip range) + 18/2 jumper — *Lighting (2026-12-09)*
 - [ ] Whole-pack pricing audit
 - [ ] SKUs: 16 tool/safety parts · spray-manifold clips · 10 AWG PV extension supplier · Master-BOM SKU backfill / genuinely open rows

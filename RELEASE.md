@@ -28,6 +28,7 @@ is no separate publish step to run afterward.
 
 - Film-plane depth rails drawn to the Grainger 795M51 catalog profile: 0.2in (5.08mm) legs but a 0.13in (3.30mm) base — FP_RAIL_WEB_T splits the web from the flange thickness in the 3D corner rails and Sheet 13's section note.
 - EP busbars drawn at the true Blue Sea 154.94 × 31.75mm (3D + Sheet 5): the A·D·B·F ceiling ribbon now jogs +X under the (−) bar and rises clear of the bars' +X end (no crossings), the (+) → 5026 jumper drops on the stud's X, and Sheet 5's 60A charge fuse moves to where the 3D model has it.
+- Blue Sea 5005 ANL stud-end lugs registered (5/16in): McMaster 7113K208 nylon/brass-sleeve 10 AWG ring terminals (25-pack $13.81, inverter fuse) and 2× 6926K307 6 AWG compression lugs ($3.57, MPPT charge fuse).
 - 3/8in 10 AWG ring terminals registered for the Blue Sea 6006 M10 studs (inverter and PV disconnects): McMaster 7113K464 nylon/brass-sleeve, 25-pack $16.25.
 - 1/4in 10 AWG ring terminals registered for the inverter − lead on the (−) busbar stud: McMaster 7113K462 nylon/brass-sleeve, 25-pack $14.33.
 - #8 ring terminals registered for the 5026 fuse-block outputs/returns and busbar screws: McMaster 7113K459 nylon/brass-sleeve 12–10 AWG, 25-pack $13.54.

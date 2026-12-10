@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- Film-plane depth rails drawn to the Grainger 795M51 catalog profile: 0.2in (5.08mm) legs but a 0.13in (3.30mm) base — FP_RAIL_WEB_T splits the web from the flange thickness in the 3D corner rails and Sheet 13's section note.
 - Equipotential bonding kit firmed as Panduit RGCBNJ660P22 (Grainger 21WJ56, $99.11): factory lug on the container end only, so a crimped 6 AWG ring lug is added for the battery-negative busbar end; +$12.
 - Spray-bar beam clamp plates cut from 1 ft of 1/4 × 1-1/2in 304 bar (McMaster 8992K581, $17.97): the bar width is the drawn 38.1mm plate width, so the four plates are square cross-cuts with no rip; −$17.
 - McMaster part numbers are the exact variant ordered (length/size), not the catalog family: 7767T236, 7767T761, 8992K797, 8992K317, 8497K273, 8576K232, 6775T373, 74405T126, 14835A33 — in the parts registry, the shopping list and the drawing callouts.

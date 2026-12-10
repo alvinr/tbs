@@ -49,7 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
-from tbs_constants import (C_WID, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL,
+from tbs_constants import (C_WID, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL,
                            UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN,
                            CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE)   # film-plane builders moved from overview (Phase 1)
 
@@ -69,7 +69,7 @@ FP_Y_PARK = ov.PIVOT_YD - 50         # 2237 — the film-plane ASSEMBLY is DRAWN
                                      # + U-joint + film frame move together (they travel in Y for focus); the
                                      # depth rails run full-depth (y0..C_WID) and do NOT move.
 PH_X, PH_Z = ov.PH_X, ov.C_HGT // 2  # pinhole X (film-width centre) and Z (mid-height)
-# ── 6061 Al U-CHANNEL rails, BOTH 3"×1.5" (McMaster 1262T21, $352/6ft, 0.188" wall) — the deflection is
+# ── 6061 Al U-CHANNEL rails, BOTH 3"×1.5" (Grainger 795M51, legs 0.2" / base 0.13") — the deflection is
 # ~25× overkill even at 3×1.5, so the 4×2 is unnecessary weight/cost. Wheels ride the OPEN channel;
 # the CLOSED web-back is the splice face (one section does the H-bar's two-U job). ──
 # BOTH rails WEB-VERTICAL (2026-08-10 reconciliation): the deep web resists bending, and a CAPTURED
@@ -81,7 +81,8 @@ PH_X, PH_Z = ov.PH_X, ov.C_HGT // 2  # pinhole X (film-width centre) and Z (mid-
 #          removable drop-in.)
 CD_BOT, CW_BOT = ov.FP_RAIL_WEB, ov.FP_RAIL_FLANGE  # 76 × 38 — 3×1.5 web-vertical section (single-sourced from tbs_constants)
 CD_TOP, CW_TOP = CD_BOT, CW_BOT      # top = the SAME web-vertical section as the bottom
-HB_T = 5                             # web/flange wall = 0.188" (4.78mm)
+HB_T = FP_RAIL_WALL_T                # flange (leg) wall — 5.08mm
+WEB_T = FP_RAIL_WEB_T                # web (base) wall — 3.30mm
 
 # ── FILM-PLANE WIDTH INSET — the ghost panel edges land on the CARRIAGE line (inb), NOT the rail line.
 # At the rail line (X_L/X_R) the full-height panel skewers the bottom weight beam (which straddles cx by
@@ -117,9 +118,9 @@ def channel_v(name, cx, zc, y0, ylen, tag, cin, alpha=None):
     (CD_BOT) resists bending. zc = web-centre Z."""
     P = []
     outx = cx - cin * CW_BOT / 2                    # outboard face
-    web_x = min(outx, outx + cin * HB_T)
+    web_x = min(outx, outx + cin * WEB_T)
     fl_x = min(outx, outx + cin * CW_BOT)
-    P.append(draw.ruby_box(f"{name} web {tag}", web_x, y0, zc - CD_BOT / 2, HB_T, ylen, CD_BOT, color=draw.C_ALUM, alpha=alpha))
+    P.append(draw.ruby_box(f"{name} web {tag}", web_x, y0, zc - CD_BOT / 2, WEB_T, ylen, CD_BOT, color=draw.C_ALUM, alpha=alpha))
     for fz in (zc + CD_BOT / 2 - HB_T, zc - CD_BOT / 2):
         P.append(draw.ruby_box(f"{name} flange {tag} {int(fz)}", fl_x, y0, fz, CW_BOT, ylen, HB_T, color=draw.C_ALUM, alpha=alpha))
     # inboard LIP on the bottom flange — lateral keeper: stops the load roller walking off in X on swing

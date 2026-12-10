@@ -31,7 +31,7 @@ from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_TRAVEL, XSLIDE_X_
 from tbs_constants import PH_D, PH_FNO  # noqa: E402
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
-from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_STOCK_LEN, RAIL_LEN, FP_CORNER_SEAT_BOLT_D, FP_CORNER_SEAT_BOLT_N, SKATE_ROLLER_W, SKATE_AXLE_LEN, XSLIDE_GIB_T, XSLIDE_CARR_WALL, XSLIDE_STROKE, UJOINT_STUB_OD, DIBOND_T
+from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL_STOCK_LEN, RAIL_LEN, FP_CORNER_SEAT_BOLT_D, FP_CORNER_SEAT_BOLT_N, SKATE_ROLLER_W, SKATE_AXLE_LEN, XSLIDE_GIB_T, XSLIDE_CARR_WALL, XSLIDE_STROKE, UJOINT_STUB_OD, DIBOND_T
 from tbs_title_block import title_block
 from tbs_drawing import (leader, draw_notes, draw_dim_h, draw_dim_v,
                          draw_rect, draw_circle, hatch_rect, reset_label_registry)
@@ -2241,7 +2241,7 @@ def sheet13():
     axA.text(0, D + 58, "A — SIDE ELEVATION  (web face; length compressed — section = 795M51 catalog profile, skate on Sheet 14)",
              fontsize=7.6, fontweight="bold", color=OUT, ha="left", **FONT)
 
-    # (End-section removed — the 76×38×5.08 profile is the 795M51 catalog extrusion, not a fab feature;
+    # (End-section removed — the 76×38 (5.08 legs / 3.30 base) profile is the 795M51 catalog extrusion, not a fab feature;
     #  the skate riding inside it is detailed on Sheet 14. Section dims stay in the notes below.)
 
     # ── View C — end conditions: fixed-R vs drop-in-L ──────────────────────────
@@ -2277,7 +2277,7 @@ def sheet13():
         "DEPTH RAIL — 4 OFF (one per corner):",
         "GENERAL TOL: cut length ±1.5mm; U-channel section per the Grainger 795M51 extrusion; drilled end/skate features ±0.3mm.",
         f"1. Section: 3×1½in 6061-T6 aluminum U-channel — web {FP_RAIL_WEB}mm × flange {FP_RAIL_FLANGE}mm × "
-        f"{FP_RAIL_WALL_T}mm (0.2in) wall. Grainger 795M51, purchased in {FP_RAIL_STOCK_LEN}mm (8 ft) sticks.",
+        f"{FP_RAIL_WALL_T}mm (0.2in) legs, {FP_RAIL_WEB_T}mm (0.13in) base. Grainger 795M51, purchased in {FP_RAIL_STOCK_LEN}mm (8 ft) sticks.",
         f"2. Cut length {C_WID}mm — spans wall-to-wall (Yd0 → C_WID); ONE continuous piece per rail (the skate "
         f"cannot cross a splice), so one 8 ft stick = one rail with margin. Skate travel {RAIL_LEN}mm is the "
         "usable focus range, less than the full rail.",

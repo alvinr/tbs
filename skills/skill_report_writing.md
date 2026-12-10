@@ -237,7 +237,8 @@ paragraph with zero contractions in Track 2; a sentence that only restates its t
 - **Structure:** a short Purpose/Executive Summary up top; Source References at the end. Match the
   section pattern of sibling reports.
 - **Every `##` section is numbered** — `## 1. Purpose`, `## 2. …`, consecutive from 1, no gaps, no
-  repeats, no unnumbered `##` (Source References and See Also are numbered too). Generated blocks
+  repeats, no unnumbered `##` (Source References and See Also are numbered too; `## Appendix A.` back
+  matter may follow them; the Track 2 pages and `licensing.md` are not reports and stay unnumbered). Generated blocks
   emit `###` or lower so they nest under a hand-numbered `##`. Renumbering moves every `§N`
   cross-reference to that doc, in the doc and in the docs that point at it. Checked by
   `editorial_lint.py` (*`##` sections numbered 1…N*).

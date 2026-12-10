@@ -61,7 +61,7 @@ The whole 12V DC system as a traditional symbol-based electrical schematic — e
 
 | Parameter | Specification |
 |-----------|--------------|
-| Panels | 3 × Renogy RSP200DC 200W N-type monocrystalline, 24V-class (Vmp 31V, Voc 37.4V, Isc 6.85A; 1262 × 764 × 30mm, 10.6kg) |
+| Panels | 3 × Renogy RSP200DC 200W N-type monocrystalline, 24V-class (Vmp 31V, Voc 37.4V, Isc 6.85A; 1,262 × 764 × 30mm, 10.6kg) |
 | Configuration | 3 panels in parallel (~31V, ~20.6A combined Isc) into the Victron MPPT 100/50 — the 24V-class panels keep the MPPT's start-up headroom over the battery in desert heat |
 | Mounting | One Renogy 50in tilt-mount kit per panel on a ground base, 30° from horizontal; array right edge at X=2,350 (clear of the pinhole), running to the door end |
 | Orientation | Due south (azimuth 180°) |

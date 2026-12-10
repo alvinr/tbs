@@ -56,7 +56,7 @@ Two general-arrangement fabrication sheets dimension the whole installation for 
 
 ![Assembly Fab Sheet 2 — End Elevation, Cargo Door (1:20)](assets/assembly-fab-sheet2.png)
 
-## See Also
+## 2. See Also
 
 - [Equipment Layout](equipment-layout-report.md) · [Water System](water-system-report.md) · [Electrical](electrical-report.md) — the major system reports
 - [Film Plane Mechanism](film-plane-mechanism-report.md) · [Pinhole Report](pinhole-report.md) — the optical core

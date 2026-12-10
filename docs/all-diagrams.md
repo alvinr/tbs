@@ -414,7 +414,7 @@
 
 ![Plywood Cut Sheets — Sheet 2: Nesting layout (cut per stock sheet)](assets/plywood-cutsheets-sheet2.png)
 
-## See Also
+## 24. See Also
 
 - [Engineering Overview](engineering-diagrams.md) — the system assembly these diagrams detail
 - [Water System](water-system-report.md) · [Electrical](electrical-report.md) · [Film Plane Mechanism](film-plane-mechanism-report.md) — the reports each diagram set belongs to

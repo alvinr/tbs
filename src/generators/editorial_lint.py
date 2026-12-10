@@ -186,13 +186,15 @@ def warn_thousands_sep() -> list[str]:
     years, f-numbers — no unit) are not flagged. `_MODEL_NUMS` exempts model designations
     that collide with a unit ('Ecobulk MX 1000 L' — the 1000 is the model, not a volume)."""
     num = re.compile(r"(?<![#\d.,$A-Za-z])(\$?)(\d{4,})( ?)(mm|cm|kg|gal|Wh|W|V|A|L|g|°|sq ft|m²|km|hrs?|km/h|CFM)?(?![\w])")
-    _MODEL_NUMS = re.compile(r"MX $")          # Schütz Ecobulk MX 1000 — model name, not a quantity
+    _MODEL_NUMS = re.compile(r"(?:MX |Nikkor-T\\\*ED |Apo-Artar (?:\d+ / )?)$")   # Ecobulk MX 1000, Nikkor-T*ED 1200mm, Apo-Artar 1205mm — model names, not quantities
     issues = []
     for fn in _published_docs():
         text = _strip(open(os.path.join(ROOT, fn), encoding="utf-8").read())
         for m in num.finditer(text):
             pre, digits, sp, unit = m.group(1), m.group(2), m.group(3), m.group(4)
             if not (pre or unit):            # bare number (product/model/year) — not a quantity
+                continue
+            if unit == "A" and len(digits) >= 5:   # a catalog number ending in A (ECMDI 351924A), not amps
                 continue
             if _MODEL_NUMS.search(text[:m.start()]):
                 continue
@@ -205,6 +207,8 @@ def warn_thousands_sep() -> list[str]:
         for m in re.finditer(r"(?<![\d,.A-Za-z])(\d[\d,]*)\s*[×x]\s*(\d[\d,]*)(?:\s*[×x]\s*(\d[\d,]*))?", text):
             if m.end() < len(text) and text[m.end()] == ".":
                 continue                              # trailing operand is actually a decimal (formula)
+            if m.end() < len(text) and text[m.end()] == "-":
+                continue                              # "4× 6061-T6": a count × an alloy designation
             for op in (g for g in m.groups() if g):
                 if "," not in op and op.isdigit() and len(op) >= 4:
                     issues.append(f"{fn}:{_loc(text, m.start())}  "
@@ -224,13 +228,20 @@ def warn_source_refs_section() -> list[str]:
 
 
 def warn_section_numbering() -> list[str]:
-    """Every `##` heading is `## N. Title`, N consecutive from 1 (skill_report_writing.md §F2)."""
+    """Every `##` heading is `## N. Title`, N consecutive from 1 (skill_report_writing.md §F2).
+    Not applied to the Track 2 pages (Home, Proposal) or the license notice, which are not reports;
+    `## Appendix X.` back matter after the numbered sections is allowed."""
     issues = []
+    unnumbered_ok = {"docs/project-summary.md", "docs/funding-proposal.md", "docs/licensing.md"}
     for fn in _published_docs():
+        if fn in unnumbered_ok:
+            continue
         text = re.sub(r"```.*?```", _blank, open(os.path.join(ROOT, fn), encoding="utf-8").read(), flags=re.DOTALL)
         want = 1
         for m in re.finditer(r"^## (.*)$", text, re.MULTILINE):
             n = re.match(r"(\d+)\.\s", m.group(1))
+            if not n and re.match(r"Appendix [A-Z]\.\s", m.group(1)):
+                continue
             if not n:
                 issues.append(f"{fn}:{_loc(text, m.start())}  unnumbered '## {m.group(1)[:50]}'")
             elif int(n.group(1)) != want:

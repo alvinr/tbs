@@ -459,7 +459,7 @@ Every generator script, its output PNGs, and the subsystems it renders.
 
 ---
 
-## 3.1 SketchUp 3D models
+### 3.1 SketchUp 3D models
 
 Each subsystem is also built in the SketchUp 3D model(s). When a subsystem's
 constants change, **re-run the model(s) that contain it** (in addition to the 2D
@@ -519,7 +519,7 @@ the updated PNGs and `*.skp`/`*.rb` alongside the constant change.
 9. bash scripts/publish.sh                   # deploy
 ```
 
-## See Also
+## 5. See Also
 
 - [Dimension Audit](component-dimension-audit.md) — purchased-part vs datasheet reconciliation
 - [Plywood Cut Sheets](plywood-cut-sheets.md) — a worked single-source example (cut dims from `tbs_constants`)

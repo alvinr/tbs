@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- Spray-bar beam clamp plates cut from 1 ft of 1/4 × 1-1/2in 304 bar (McMaster 8992K508, $17.97): the bar width is the drawn 38.1mm plate width, so the four plates are square cross-cuts with no rip; −$17.
 - McMaster part numbers are the exact variant ordered (length/size), not the catalog family: 7767T236, 7767T761, 8992K797, 8992K317, 8497K273, 8576K232, 6775T373, 74405T126, 14835A33 — in the parts registry, the shopping list and the drawing callouts.
 - Spray arm tube is McMaster 9056K75 (1in × 0.065in wall 6061-T6, Ø22.1 bore) instead of the 1/8in-wall 9056K36 whose Ø19 bore could not pass the spigot; the turned adapter spigot is Ø22; the wet-location toggles link the 8002K43 family sheet.
 - **Fan louvres → McMaster 5708N17** (NEMA 3R, aluminum mesh filter, 262 × 229mm), $94.07 each (+$158). On Fan A it mounts on a new 25mm-deep 3mm 5052 aluminum box frame (hat section, 380mm back flange on the corrugation crests, 4× #14 TEK) that houses the louvre's 1/4in studs + nuts and its filter — ventilation Sheet 4 is now that frame's blueprint, Sheet 2 and the 3D follow.

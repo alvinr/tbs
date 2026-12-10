@@ -85,9 +85,8 @@ OVERVIEW_POINT_LABELS = [
     ((C_LEN - DUCT_DEPTH) + FAN_BODY_D / 2, FAN_A_YD, FAN_A_H, "FAN A\n(exhaust, IBC end)",  400,    0,  450),
     (275,   365,  680, "FAN B\n(intake, door end)", -820, -200,   80),  # out the cargo-door end (⊥ door), clear of drum
     (BA_X + BA_PACK_W / 2, BA_D, (BA_H_LO + BA_H_HI) / 2, "BATTERY 1× 100Ah\n(2nd pack ghosted = plug-in)",    -300, -600,  900),
-    # Cct-E inverter lives inside the "Evap Cooler & Duct" component (interior, on the
-    # pinhole wall below the EP), so it needs an explicit-point label. Anchor at its
-    # top-centre; fan up-left + pulled toward the viewer, clear of the battery/E-stop.
+    # Cct-E inverter (Electrical component, on the pinhole wall beside the battery stack): explicit-point label
+    # at its top-centre; fan up-left + pulled toward the viewer, clear of the battery/E-stop.
     (INVERTER_X + INVERTER_W // 2, INVERTER_D // 2, INVERTER_Z + INVERTER_H,
      "CCT-E INVERTER\n12->120V AC (cooler)", -430, -820, 480),
     (PWR_PANEL_X + PP_ESTOP_XY[0], PWR_PANEL_FACE_Y - 25, PWR_PANEL_Z + PP_ESTOP_XY[1], "EMERGENCY E-STOP\n(external panel — kills all DC)", -550, -450,  350),
@@ -412,9 +411,10 @@ def electrical():
     """EP + battery bank + external power panel. DELEGATES to the electrical model's builders
     (generate_electrical_model.power_core / battery / external_panel) so the overview's EP is IDENTICAL
     to electrical.skp by construction — no more hand-maintained duplicate that drifts (the skinny-column
-    reorg made two copies untenable). The Cct-E inverter stays a SEPARATE overview component (below)."""
+    reorg made two copies untenable). The Cct-E inverter + its DC feed and AC line ride on the Electrical tag
+    (the Electrical Systems scene hides the Evap Cooler tag)."""
     import generate_electrical_model as em
-    return '\n'.join([em.power_core(external_links=False), em.battery(), em.external_panel()])
+    return '\n'.join([em.power_core(external_links=False), em.battery(), em.external_panel(), em.inverter(), em.cct_e_feed()])
 
 
 def ep_external_wiring():
@@ -628,8 +628,6 @@ def evap_cooler():
     # from electrical.skp. (It HAD drifted: the overview's copy ran the AC line + cooler cord to a
     # stale GFCI height 0.325·PWR_PANEL_H vs em's _OUTLET_VF, so they didn't reach the real outlet.)
     import generate_electrical_model as em
-    parts.append(em.inverter())    # inverter box + Cct-E 120V AC line (inverter -> panel GFCI)
-    parts.append(em.cct_e_feed())  # Cct-E DC feed (fuse E -> inverter)
     parts.append(em.cooler())      # cooler body + Cct-E cooler cord (panel GFCI -> cooler)
 
     parts.append(em.cooler_inlet())   # light-trap baffle box + push-in coupling + flex duct (owned by em, like the fans)

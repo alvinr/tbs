@@ -1690,7 +1690,7 @@ def draw_sheet5():
     # ── Blue Sea 5026, COVER OFF — same geometry + terminal routes as the 3D model (em): negative bus (12 screws +
     #    stud) at the left end, 12 ATO slots, an output screw per slot on its edge, two + studs at the right ──
     import generate_electrical_model as em
-    from tbs_constants import FUSEBLK_SLOT, FUSEBLK_H, RELAY_MOD_W, RELAY_MOD_H
+    from tbs_constants import FUSEBLK_SLOT, FUSEBLK_H, RELAY_MOD_W, RELAY_MOD_H, ANL_BLK_W, ANL_BLK_L
     ox = -EP_X                                            # sheet X = world X − EP_X
     fb_x0, base_z = em._FBLK_X0 + ox, em._FBLK_Z0
     ax.add_patch(R((fb_x0, base_z), FUSEBLK_W, FUSEBLK_H, fc="#4A4A52", ec=C_OUT, lw=0.9, zorder=4))
@@ -1714,7 +1714,7 @@ def draw_sheet5():
     for q in em.POS_STUDS:
         ax.add_patch(Circle((q[0] + ox, q[2]), 3.2, fc="#C0392B", ec=C_OUT, lw=0.6, zorder=6))
     top = IP65_ENCL_Z0 + IP65_ENCL_H
-    for c in ("A", "B", "D", "F"):                        # + ribbon off the top-edge screws, to the box-top glands
+    for c in ("A", "B"):                                  # + ribbon off the top-edge screws, to the box-top glands
         pts = [q for q in em.up_head(c) if q[2] <= top + 1] + [(em.RIB_X[c], em.RIB_YD, top)]
         ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color=ccol[c], lw=1.1, zorder=7)
     for pts in em.return_points().values():                # − returns onto the negative-bus screws
@@ -1726,7 +1726,7 @@ def draw_sheet5():
     ax.text(em.RM_X0 + ox + RELAY_MOD_W / 2, em.RM_Z0 + RELAY_MOD_H / 2, "RELAYS D·F", ha="center", va="center", fontsize=3.6,
             color="white", fontweight="bold", zorder=7.7)
     leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, "Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots (7 used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
-    leader(ax, em.RIB_X["A"] + ox, top - 25, LCX, 1290, "A·B·D·F out the top edge as a ribbon;\n− returns (dashed) onto the − bus", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, em.RIB_X["A"] + ox, top - 25, LCX, 1290, "A·B out the top edge as a ribbon (D·F via the relays\non the MPPT cross-member); − returns (dashed) onto the − bus", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.FUSE_POS["C1"][0] + ox, IP65_ENCL_Z0 + 6, LCX, 1135, "C1·E·C2 out the bottom edge", fs=5.6, color=C_DIM, ha="right")
     bbp, bbn = eh0 + BUSBAR_POS_DZ, eh0 + BUSBAR_NEG_DZ
     ax.add_patch(R((15, bbp), BUSBAR_L, BUSBAR_H, fc="#C0392B", ec=C_OUT, lw=0.7, zorder=4))
@@ -1734,8 +1734,8 @@ def draw_sheet5():
     ax.text(15 + BUSBAR_L / 2, bbp + BUSBAR_H / 2, "+", ha="center", va="center", fontsize=6, color="white", fontweight="bold", zorder=5)
     ax.text(15 + BUSBAR_L / 2, bbn + BUSBAR_H / 2, "−", ha="center", va="center", fontsize=6, color="white", fontweight="bold", zorder=5)
     leader(ax, 15, (bbp + bbn) / 2 + BUSBAR_H / 2, LCX, 1330, "+ / − distribution busbars", fs=5.6, color=C_DIM, ha="right")
-    ax.add_patch(R((15, eh0 + 155), 45, 45, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))   # in front of the busbars' −X end (3D: EP_X+15, Yd95)
-    leader(ax, 15, eh0 + 155 + 45, LCX, 1480, "60A charge fuse (MPPT → batt)", fs=5.6, color=C_DIM, ha="right")
+    ax.add_patch(R((em.CHG_FUSE_X0 - EP_X, em.CHG_FUSE_Z0), ANL_BLK_W, ANL_BLK_L, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))   # 5005 on the box back plate
+    leader(ax, em.CHG_FUSE_X0 - EP_X + ANL_BLK_W / 2, em.CHG_FUSE_Z0 + ANL_BLK_L - 10, LCX, 1480, "60A charge fuse, Blue Sea 5005 (MPPT → batt)", fs=5.6, color=C_DIM, ha="right")
 
     # ── MPPT (top of the reachable stack — was ~1970) ──
     mz = eh1 - MPPT_H                                     # 1460

@@ -132,7 +132,7 @@ LOADS = {
 # the TOP edge, even slots on the BOTTOM edge — the ceiling circuits (A B D F) leave up, C1 C2 E leave down. ──
 FUSE_ORDER = ["A", "B", "C1", "C2", "D", "E", "F"]
 CCT_FUSE = {"A": "5A", "B": "5A", "C1": "15A", "C2": "10A", "D": "5A", "E": "40A", "F": "15A"}
-_FBLK_X0 = EP_X + 15                        # fuse-block negative end (X)
+_FBLK_X0 = EP_X + 27                        # fuse-block negative end (X); +12 is the most the C1/C2 drops to the master switch allow
 _FBLK_YD = 25                              # block back Yd inside the enclosure
 _FBLK_Z0 = IP65_ENCL_Z0 + 10               # block bottom Z (the main feed passes under it)
 _FBLK_Z1 = _FBLK_Z0 + FUSEBLK_H
@@ -192,19 +192,18 @@ RM_Y0 = EP_CTRL_FACE_YD                    # on the MPPT cross-member's front fa
 RM_Z0 = EP_H_HI - MPPT_H + 10              # level with the MPPT body
 RM_TOP = RM_Z0 + RELAY_MOD_H
 RM_FACE = RM_Y0 + RELAY_MOD_D
-RELAY_IN = {"F": (RM_X0 + 10, RM_Z0 + 37), "D": (RM_X0 + 48, RM_Z0 + 37)}    # relay 30 pins (x, z) on the face
-RELAY_OUT = {"F": (RM_X0 + 28, RM_Z0 + 22), "D": (RM_X0 + 66, RM_Z0 + 22)}   # relay 87 pins (x, z) on the face
+RELAY_IN = {"F": RM_X0 + 10, "D": RM_X0 + 48}      # relay 30 terminals (x), wired up into the block's underside
+RELAY_OUT = {"F": RM_X0 + 28, "D": RM_X0 + 66}     # relay 87 terminals (x), wired out of the underside
+RELAY_OUT_YD = RM_Y0 + 28                          # 87 legs leave the underside in front of the feed legs
 RELAY_FEED_YD = {"F": 116, "D": 108}       # fuse → relay legs: forward off the screw to this Yd, up out of the box top
 RELAY_FEED_Z = {"F": IP65_ENCL_Z0 + IP65_ENCL_H + 25, "D": IP65_ENCL_Z0 + IP65_ENCL_H + 17}   # +X under the cross-member
-RELAY_FEED_FRONT = {"F": RM_FACE + 14, "D": RM_FACE + 8}                     # ... and up in front of the block
-RELAY_OUT_FRONT = RM_FACE + 8              # 87 legs come off the face to here, then climb
 RELAY_OUT_BACK_YD = {"F": 66, "D": 60}     # 87 legs drop to the box-top jog height, come back under the cross-member to here,
 RELAY_OUT_STEP_X = {"F": EP_RISER_X + 29, "D": EP_RISER_X + 36}   # run −X in front of the AC riser, step back between the PV+ and AC
                                                                    # risers (F inside D, so they never cross) and join the trunk at the jog
 # 60A MPPT charge fuse (Blue Sea 5005) stands vertical on the IP65 back plate right of the fuse block, between the PV+
 # riser and the box's right wall; the charge line drops from the MPPT into its top stud, the bottom stud feeds the
 # (+) busbar's −X stud.
-CHG_FUSE_X0, CHG_FUSE_Z0 = _FBLK_X0 + FUSEBLK_W + 54, IP65_ENCL_Z0 + 5
+CHG_FUSE_X0, CHG_FUSE_Z0 = EP_X + 233, IP65_ENCL_Z0 + 5
 CHG_FUSE_XC = CHG_FUSE_X0 + ANL_BLK_W / 2
 CHG_FUSE_STUD_Z = [CHG_FUSE_Z0 + ANL_BLK_L / 2 + d * ANL_STUD_PITCH / 2 for d in (1, -1)]   # top (MPPT in), bottom (out)
 CHG_FUSE_STUD_YD = _FBLK_YD + ANL_BLK_H
@@ -225,6 +224,7 @@ MASTER_SW_POS = (MSW_X, EP_CTRL_FACE_YD, MSW_BOX_ZC - 14)   # its LOAD terminal 
 MSW_LINE_YD = 75                                      # C1/C2 line lane just behind the fascia (back face Yd82)
 C_FEED_X, C_FEED_YD, C_FEED_JZ = MSW_X - 24, 76, EP_RISER_JOG_Z + 13
 POS_BUS_STUD_X = (EP_X + 15 + 9, EP_X + 15 + BUSBAR_L - 9)   # the (+) 2301 busbar's two 1/4in studs (−X: main feed · +X: 5026 jumper + charge line)
+E_FEED_X, E_FEED_YD = EP_RISER_X + 34, 76                       # Cct E drop: right of the PV+ riser, in front of the contactor, behind the fascia
 MAIN_FEED_X, MAIN_FEED_YD = POS_BUS_STUD_X[0], 102              # main feed rises up the box's −X end, clear of the fuses, onto the −X stud   # Cct C pump feed: rises in front of the block, crosses over the ribbon jogs
 _DISC_X = EP_X + 55                       # main disconnect center X
 _PVX = PV_DISC_X + 35                     # PV-disconnect box center X — the green cables land aligned in the box
@@ -315,9 +315,8 @@ def _run_points(cct, load):
 def relay_feed_points(cct):
     """D / F: fuse output screw → up, forward over the block face, down onto its relay's 30 pin."""
     x, y, z = FUSE_POS[cct]
-    px, pz = RELAY_IN[cct]
-    fy, fz, ff = RELAY_FEED_YD[cct], RELAY_FEED_Z[cct], RELAY_FEED_FRONT[cct]
-    return _dedup([(x, y, z), (x, fy, z), (x, fy, fz), (px, fy, fz), (px, ff, fz), (px, ff, pz), (px, RM_FACE, pz)])
+    px, fy, fz = RELAY_IN[cct], RELAY_FEED_YD[cct], RELAY_FEED_Z[cct]
+    return _dedup([(x, y, z), (x, fy, z), (x, fy, fz), (px, fy, fz), (px, fy, RM_Z0)])   # straight up into the block's underside
 
 
 def up_head(cct):
@@ -326,9 +325,9 @@ def up_head(cct):
     wall riser — (x, yd, z) up to the ceiling trunk."""
     lane = RIB_X[cct]
     if cct in RELAY_OUT:
-        px, pz = RELAY_OUT[cct]
+        px, py = RELAY_OUT[cct], RELAY_OUT_YD
         zo, ty, by, sx = EP_RISER_JOG_Z, CCT_TRUNK_YD[cct], RELAY_OUT_BACK_YD[cct], RELAY_OUT_STEP_X[cct]
-        return _dedup([(px, RM_FACE, pz), (px, RELAY_OUT_FRONT, pz), (px, RELAY_OUT_FRONT, zo), (px, by, zo),
+        return _dedup([(px, py, RM_Z0), (px, py, zo), (px, by, zo),
                        (sx, by, zo), (sx, ty, zo), (EP_RISER_X, ty, zo), (EP_RISER_X, ty, TRUNK_Z)])
     x, y, z = FUSE_POS[cct]
     zj = RIB_JOG_Z[cct]
@@ -422,9 +421,9 @@ def relay_coil_points():
     _, (gx, gy, gz), _, _ = pull_switch_glands()[0]          # the D box's loop cord grip
     lx, ly = RM_X0 + RELAY_MOD_W, RM_Y0 + RELAY_MOD_D / 2
     lz = gz                                                   # along the trunk's floor, under the circuit lanes
-    cx, cz = RM_X0 + 3, RM_Z0 + 8                             # coil-ground terminal, low on the face's −X end
-    gyf, gzh, gyd = RM_FACE + 22, IP65_ENCL_Z0 + IP65_ENCL_H + 35, 120   # in front of the feeds, over the box top, down in front of the fuses
-    return {"Relay coil ground (relay block -> 5026 neg bus)": [(cx, RM_FACE, cz), (cx, gyf, cz), (cx, gyf, gzh), (nx, gyf, gzh),
+    cx, cy = RM_X0 + 6, RM_Y0 + 32                            # coil-ground terminal on the block's underside, −X end
+    gyf, gzh, gyd = RM_FACE + 9, IP65_ENCL_Z0 + IP65_ENCL_H + 35, 120   # in front of the charge line, over the box top, down in front of the fuses
+    return {"Relay coil ground (relay block -> 5026 neg bus)": [(cx, cy, RM_Z0), (cx, cy, gzh), (cx, gyf, gzh), (nx, gyf, gzh),
                                                                 (nx, gyd, gzh), (nx, gyd, nz), (nx, ny, nz)],
             "Pull-switch loop cable (18/4, relays -> pull-switch box)": [
                 (LOOP_X, RM_Y0 + RELAY_MOD_D / 2, RM_TOP), (LOOP_X, RM_Y0 + RELAY_MOD_D / 2, EP_H_HI + 60),
@@ -689,10 +688,9 @@ def power_core(external_links=True, links_only=False):
     p.append(draw.ruby_pipe_run("Main feed (disconnect → busbar +)",
                               _dedup([(disc_x, _ACCESS_YF, EP_DISC_Z + 20),   # off the disconnect LOAD terminal (rear)
                                       (disc_x, _ACCESS_YB - 12, EP_DISC_Z + 20),   # back behind the access panel
-                                      (disc_x, _ACCESS_YB - 12, _FBLK_Z0 - 13),    # up to just under the box
-                                      (disc_x, MAIN_FEED_YD, _FBLK_Z0 - 13),       # forward
-                                      (MAIN_FEED_X, MAIN_FEED_YD, _FBLK_Z0 - 13),  # −X to the box's −X end
-                                      (MAIN_FEED_X, MAIN_FEED_YD, ez + BUSBAR_POS_DZ + BUSBAR_H / 2),   # up the −X end, clear of the fuses
+                                      (disc_x, _ACCESS_YB - 12, IP65_ENCL_Z0 - 25),   # up behind the fascia to just under the box
+                                      (MAIN_FEED_X, _ACCESS_YB - 12, IP65_ENCL_Z0 - 25),   # −X under the box to its −X end
+                                      (MAIN_FEED_X, _ACCESS_YB - 12, ez + BUSBAR_POS_DZ + BUSBAR_H / 2),   # straight up through the box floor (gland) and the −X end, clear of the fuses
                                       (MAIN_FEED_X, 30 + BUSBAR_W / 2, ez + BUSBAR_POS_DZ + BUSBAR_H / 2)]),   # back onto the (+) busbar's −X stud
                               11, color="#8B1A1A", elbow_r=15))   # 2/0; every leg ≥ 2R
     # MPPT charge-line fuse — 60A Blue Sea 5005 on the MPPT battery-output lead, standing on the IP65 back plate
@@ -1160,10 +1158,12 @@ def cct_e_feed():
     fex, fey, fez = FUSE_POS["E"]
     invx = INVERTER_X + INVERTER_W / 2 + 30   # DC input 30mm +X of the inverter center — clear of the Battery + cable's drop to the disconnect (X1884)
     return draw.ruby_pipe_run("Cct E feed (fuse E -> inverter)",
-                            _dedup([(fex, fey, fez),                                  # straight down off its bottom-edge screw
-                                    (fex, fey, INVERTER_Z + INVERTER_H + 10),
-                                    (invx, fey, INVERTER_Z + INVERTER_H + 10),
-                                    (invx, fey, INVERTER_Z + INVERTER_H)]), 5, color=CCT["E"][0])
+                            _dedup([(fex, fey, fez), (fex, E_FEED_YD, fez),          # off its bottom-edge screw, forward
+                                    (fex, E_FEED_YD, IP65_ENCL_Z0 - 15),                # down out of the box floor
+                                    (E_FEED_X, E_FEED_YD, IP65_ENCL_Z0 - 15),           # +X under the box, between the PV+ and AC risers
+                                    (E_FEED_X, E_FEED_YD, INVERTER_Z + INVERTER_H + 10),   # down behind the fascia, in front of the contactor
+                                    (invx, E_FEED_YD, INVERTER_Z + INVERTER_H + 10),
+                                    (invx, E_FEED_YD, INVERTER_Z + INVERTER_H)]), 5, color=CCT["E"][0])
 
 
 def solar_array():

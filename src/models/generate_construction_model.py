@@ -115,9 +115,9 @@ STEPS = [
     # ── Phase 4 — Electrical ──
     (4, "4.1", "P4 External Panel",    "External power panel (yellow box)",      # shown by default = the click target (box only — no cables, E-stop, or PV disconnect)
         lambda: em.external_panel(include_estop=False, include_disconnect=False)),
-    (4, "4.2", "P4 Electrical Panel",  "Interior EP + E-stop + PV disconnect + cables + batteries",  # first click: interior core, links, E-stop, PV disconnect, batteries
+    (4, "4.2", "P4 Electrical Panel",  "Interior EP + E-stop + PV disconnect + cables + batteries + inverter",  # first click: interior core, links, E-stop, PV disconnect, batteries, Cct-E inverter
         lambda: _join(em.power_core(external_links=True), em.battery(),
-                      em.external_estop(), em.pv_disconnect())),
+                      em.external_estop(), em.pv_disconnect(), em.inverter(), em.cct_e_feed())),
     (4, "4.3", "P4 Corridor Wiring",   "Connect Cct-C corridor wiring to the EP (EP drop)",  # [4.3] the corridor run was pre-installed to the pinhole wall in Phase 1; this closes the EP drop
         lambda: pw.panel_power(include_switch=False, part="ep_link")),
     (4, "4.4", "P4 Lights",            "Lights",                                 # [4.4]

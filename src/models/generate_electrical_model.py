@@ -182,15 +182,19 @@ RELAY_GND_SCREW = (1, 2)                   # the relay coils' ground
 LOOP_X, LOOP_YD = EP_X + 271, 4            # pull-switch loop cable: up the wall here, then the trunk's back lane
 RET_R = 1.7                                # 12 AWG return conductor
 RET_BEND = 3 * RET_R                       # swept right-angle bend radius (an R = r bend renders as a ball)
-# D + F are RELAY-switched (the ceiling pull switches only carry the coils): each fuse output drops FORWARD into its relay
-# on the 2-relay block standing on the IP65 box floor in front of the bottom edge; the relay output climbs back into its
-# ribbon lane. Pins on the block top: power in at Yd110, out at Yd130.
-RM_X0 = EP_X + 111                         # relay block −X end
-RM_Y0, RM_Z0 = 100, IP65_ENCL_Z0 + 2
+# D + F are RELAY-switched (the ceiling pull switches only carry the coils). The 2-relay block (F left, D right) is screwed
+# to the IP65 box's back plate beside the fuse block's + end, under the ribbon jogs; its socket terminals face the room.
+# Each fuse output rises off its top-edge screw, steps forward over the block face, runs +X and drops onto its relay's
+# 30 pin; the 87 output leaves the face, steps further forward and climbs back to its ribbon lane at the jog height.
+RM_X0 = _FBLK_X0 + FUSEBLK_W + 4           # relay block −X end, 4mm clear of the fuse block
+RM_Y0, RM_Z0 = _FBLK_YD, IP65_ENCL_Z0 + 8  # on the back plate, like the fuse block
 RM_TOP = RM_Z0 + RELAY_MOD_H
-RELAY_IN = {"D": (RM_X0 + 16, 110), "F": (FUSE_POS["F"][0], 110)}          # relay 30 pins (F's sits under its screw column)
-RELAY_OUT = {"D": (RM_X0 + 16, 130), "F": (FUSE_POS["F"][0] + 12, 130)}    # relay 87 pins
-RELAY_FEED_Z = _FBLK_Z1 + 9                # fuse → relay legs step forward here, under B's jog
+RM_FACE = RM_Y0 + RELAY_MOD_D
+RELAY_IN = {"F": (RM_X0 + 10, RM_Z0 + 37), "D": (RM_X0 + 48, RM_Z0 + 37)}    # relay 30 pins (x, z) on the face
+RELAY_OUT = {"F": (RM_X0 + 28, RM_Z0 + 22), "D": (RM_X0 + 66, RM_Z0 + 22)}   # relay 87 pins (x, z) on the face
+RELAY_FEED_YD = {"F": 77, "D": 85}         # fuse → relay legs run +X in front of the fuse-block face, one Yd each
+RELAY_OUT_YD = {"F": 92, "D": 98}          # relay → ribbon legs climb in front of the feed legs
+RELAY_FEED_Z = {"F": _FBLK_Z1 + 6}         # F rises under B's jog; D runs out level with its screw, under F's output step
 RELAY_OUT_Z = {c: RIB_JOG_Z[c] for c in ("D", "F")}   # relay → ribbon legs come back at the ribbon jog heights
 TRUNK_YD = 20                  # conductors hug the pinhole-wall ceiling line
 TRUNK_Z = ov.C_HGT - 13
@@ -298,8 +302,9 @@ def _run_points(cct, load):
 def relay_feed_points(cct):
     """D / F: fuse output screw → up, forward over the block face, down onto its relay's 30 pin."""
     x, y, z = FUSE_POS[cct]
-    px, py = RELAY_IN[cct]
-    return _dedup([(x, y, z), (x, y, RELAY_FEED_Z), (x, py, RELAY_FEED_Z), (px, py, RELAY_FEED_Z), (px, py, RM_TOP)])
+    px, pz = RELAY_IN[cct]
+    fy, fz = RELAY_FEED_YD[cct], RELAY_FEED_Z.get(cct, z)
+    return _dedup([(x, y, z), (x, y, fz), (x, fy, fz), (px, fy, fz), (px, fy, pz), (px, RM_FACE, pz)])
 
 
 def up_head(cct):
@@ -308,9 +313,9 @@ def up_head(cct):
     wall riser — (x, yd, z) up to the ceiling trunk."""
     lane = RIB_X[cct]
     if cct in RELAY_OUT:
-        px, py = RELAY_OUT[cct]
-        zo = RELAY_OUT_Z[cct]
-        return _dedup([(px, py, RM_TOP), (px, py, zo), (lane, py, zo), (lane, RIB_YD, zo),
+        px, pz = RELAY_OUT[cct]
+        py, zo = RELAY_OUT_YD[cct], RELAY_OUT_Z[cct]
+        return _dedup([(px, RM_FACE, pz), (px, py, pz), (px, py, zo), (lane, py, zo), (lane, RIB_YD, zo),
                        *riser_points(lane, RIB_YD, CCT_TRUNK_YD[cct])])
     x, y, z = FUSE_POS[cct]
     zj = RIB_JOG_Z[cct]
@@ -400,19 +405,20 @@ def relay_coil_points():
     """{run: points} — the relay coils' wiring: the 2-relay block's coil ground onto a 5026 negative-bus terminal, and
     ONE 18/4 cable carrying both pull-switch loops: out the block's +X end, up out of the box top, back to the wall,
     up behind the PV / E-stop runs (X2105) into the ceiling trunk's back lane (Yd4) and along to the pull-switch box."""
-    gx, gy, gz = neg_screw(*RELAY_GND_SCREW)
+    nx, ny, nz = neg_screw(*RELAY_GND_SCREW)
     _, (gx, gy, gz), _, _ = pull_switch_glands()[0]          # the D box's loop cord grip
-    lx = RM_X0 + RELAY_MOD_W
+    lx, ly = RM_X0 + RELAY_MOD_W, RM_Y0 + RELAY_MOD_D / 2
     lz = gz                                                   # along the trunk's floor, under the circuit lanes
-    return {"Relay coil ground (relay block -> 5026 neg bus)": [(RM_X0, 120, gz), (gx, 120, gz), (gx, gy, gz)],
+    cx, cz = RM_X0 + 3, _FBLK_Z0 + 40                         # coil-ground terminal on the face's −X end; runs −X in front of the fuse feeds, between the output rows
+    return {"Relay coil ground (relay block -> 5026 neg bus)": [(cx, RM_FACE, cz), (cx, 84, cz), (nx, 84, cz), (nx, 84, nz), (nx, ny, nz)],
             "Pull-switch loop cable (18/4, relays -> pull-switch box)": [
-                (lx, 120, RM_Z0 + 23), (LOOP_X, 120, RM_Z0 + 23), (LOOP_X, 120, EP_RISER_JOG_Z + 3),
+                (lx, ly, RM_Z0 + 24), (LOOP_X, ly, RM_Z0 + 24), (LOOP_X, ly, EP_RISER_JOG_Z + 3),
                 (LOOP_X, LOOP_YD, EP_RISER_JOG_Z + 3), (LOOP_X, LOOP_YD, lz), (gx - 14, LOOP_YD, lz),
                 (gx - 14, gy, lz), (gx - CORD_GRIP_L, gy, lz)]}      # out under the trunk lanes, into the D box's −X cord grip
 
 
 def relays():
-    """The 2-relay block (D + F) on the IP65 box floor, its power legs (fuse → relay 30) and its coil wiring."""
+    """The 2-relay block (D + F) on the IP65 box back plate, its power legs (fuse → relay 30) and its coil wiring."""
     p = [draw.ruby_box("Relay block (Cct D + F, 2x 9672K112 in 8228K14 sockets)", RM_X0, RM_Y0, RM_Z0, RELAY_MOD_W, RELAY_MOD_D,
                        RELAY_MOD_H, color="#3A3F48")]
     for c in ("D", "F"):
@@ -748,7 +754,7 @@ def power_core(external_links=True, links_only=False):
 def battery():
     """2x 100Ah Mini packs STACKED at the column's left (pack 2 = optional, ghosted, on a ply shelf) with the
     inverter beside them; contactor + MRBF above the inverter, shore charger above the stack. Both battery cables
-    leave pack 1's posts sideways under the shelf and rise in the 29mm stack↔inverter gap: + into the contactor,
+    leave pack 1's posts under the shelf and rise just +X of the stack IN FRONT of the inverter: + into the contactor,
     − up to its riser lane (EP_RISE_X_M) and the (−) busbar. The + 2/0 then runs MRBF → main disconnect."""
     p = []
     for z0, nm, al in [(BA_H_LO, "Battery 1 (12V 100Ah LiFePO4)", 1.0),
@@ -767,11 +773,14 @@ def battery():
     pos_x, pos_y = BA_X + iw, ie
     neg_x, neg_y = BA_X + BA_PACK_W - iw, BA_D - ie
     lug_z = BA_H_HI + 20
-    gap_x = (BA_X + BA_PACK_W + INVERTER_X) / 2
+    riser_x = BA_X + BA_PACK_W + 12          # both 2/0s rise just +X of the stack, IN FRONT of the inverter (the stack↔inverter gap is only ~9mm)
+    front_yd = INVERTER_D + 16              # the + cable comes forward under the shelf to clear the inverter face
+    over_z = INVERTER_Z + INVERTER_H + 20   # ... and crosses back over the inverter top into the contactor
     mrbf_cx = MRBF_X + MRBF_L / 2
     p.append(draw.ruby_pipe_run("Battery + link (battery -> contactor)",
-                              _dedup([(pos_x, pos_y, lug_z), (gap_x, pos_y, lug_z),      # lug flat on the + post, out sideways
-                                      (gap_x, pos_y, EP_POST_Z + 20)]), 11, color="#8B1A1A"))
+                              _dedup([(pos_x, pos_y, lug_z), (pos_x, front_yd, lug_z),   # lug flat on the + post, forward under the shelf
+                                      (riser_x, front_yd, lug_z), (riser_x, front_yd, over_z),     # up in front of the inverter
+                                      (riser_x, pos_y, over_z), (riser_x, pos_y, EP_POST_Z + 20)]), 11, color="#8B1A1A"))
     p.append(draw.ruby_pipe_run("Battery + link (contactor -> MRBF)",
                               _dedup([(mrbf_cx, 30, EP_POST_Z + CONTACTOR_H - 20),
                                       (mrbf_cx, 30, MRBF_Z + 10)]), 11, color="#8B1A1A"))
@@ -788,8 +797,8 @@ def battery():
                               11, color="#8B1A1A"))
     p.append(draw.ruby_pipe_run("Battery − cable (2/0 AWG)",
                               _dedup([(neg_x, neg_y, lug_z),                    # off the − lug, sideways under the shelf
-                                      (gap_x, neg_y, lug_z),
-                                      (gap_x, neg_y, INVERTER_Z + INVERTER_H + 29),   # up the gap (room side) to just over the inverter
+                                      (riser_x, neg_y, lug_z),
+                                      (riser_x, neg_y, INVERTER_Z + INVERTER_H + 29),   # up in front of the inverter (room side) to just over it
                                       (EP_NEG_LANE_X, neg_y, INVERTER_Z + INVERTER_H + 29),   # +X over the inverter, under the contactor
                                       (EP_NEG_LANE_X, 68, INVERTER_Z + INVERTER_H + 29),     # toward the wall onto the right-edge lane
                                       (EP_NEG_LANE_X, 68, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2),
@@ -987,7 +996,7 @@ def cct_e_ac_points():
     """The inverter's 120V AC line → the external panel's GFCI (x, yd, z) — the 3D run and the 2D sheets draw THIS."""
     gfci_x = PWR_PANEL_X + PP_DUPLEX[0]
     gfci_z = PWR_PANEL_Z + _OUTLET_VF * PWR_PANEL_H
-    _ac_lane_x = INVERTER_X + INVERTER_W / 2   # straight up off the inverter: clear of the contactor's +X side, the PV risers (X≤2067) + the interior E-stop
+    _ac_lane_x = CONTACTOR_X + CONTACTOR_W + 8   # just +X of the contactor: clear of it, the PV risers (X≤2067) + the interior E-stop
     _ac_top_z = EP_H_HI + 40                   # above the EP column top edge + clear of the cross-member top (penetrates the TOP, not the side)
     _inv_top = INVERTER_Z + INVERTER_H
     _ac_pts = _dedup([(INVERTER_X + INVERTER_W / 2, 15, _inv_top),   # off the inverter at Yd15 (clear of the battery+ cable at Yd45)

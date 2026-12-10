@@ -728,14 +728,14 @@ EVAP_STOW_Z    = 160     # sits on raised grating surface (WALKWAY_H 140 + 20mm 
 # INSIDE the container on the pinhole wall, below the electrical panel (EP) and
 # above the battery bank — short DC run to the battery, GFCI AC out to the
 # external power panel.  See electrical-report.md §AC isolation & safety.
-# Victron Phoenix 12/375 120V VE.Direct (PIN123750510; eng-specs/Inverter-VE.Direct-...pdf): 161mm over the mounting feet
-# (146 body) × 246mm long incl. the DC terminals × 84mm deep. Stands beside the battery stack, flush with the EP column's
-# right lip, terminals UP (the processing tray is below).
-INVERTER_X   = 1829 + 173    # 2002 — left edge X (mm) = EP_X + 173 (EP_X defined below)
-INVERTER_Z   = 205     # bottom Z (mm) — clear of the near-walkway cantilever plate + M12 bolt (top Z200); top (terminals) Z451
-INVERTER_W   = 161     # width along X (mm), over the feet
-INVERTER_H   = 246     # height (mm), incl. the DC terminals at the top
-INVERTER_D   = 84      # protrusion from the backboard (Yd, mm)
+# Victron Phoenix 12/375 120V VE.Direct GFCI (PIN123750510; eng-specs/Inverter-VE.Direct-12V-24V-48V-375VA-120V-GFCI.pdf):
+# 181.3mm over the mounting feet (166 body) × 259.9mm long incl. the DC terminals × 84.4mm deep. Stands beside the battery
+# stack, flush with the EP column's right lip (9mm from the stack), terminals UP (the processing tray is below).
+INVERTER_Z   = 205     # bottom Z (mm) — clear of the near-walkway cantilever plate + M12 bolt (top Z200); top (terminals) Z465
+INVERTER_W   = 181.3   # width along X (mm), over the feet
+INVERTER_H   = 259.9   # height (mm), incl. the DC terminals at the top
+INVERTER_D   = 84.4    # protrusion from the backboard (Yd, mm)
+INVERTER_X   = 1829 + 340 - 6 - INVERTER_W   # 1981.7 — left edge X (mm): flush with the EP column's right lip = EP_X + EP_COL_W − 6 − W (EP_X/EP_COL_W defined below; asserted there)
 
 # Circuit E power — the Hessaire MC18M draws 85W AC; on the 12V battery bus through the
 # 12V→120V inverter that is 85 ÷ 0.88 efficiency = 97W. COMPUTED so the bus draw can't drift

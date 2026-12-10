@@ -15,6 +15,7 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 **P2 — 3D model + drawing defects** (in progress)
 - [x] Taller corridor side boards (2026-12-08: far boards match the near pair; near and near-upper stay two pieces) — *Pipe clips on standoff blocks*
 - [ ] Blue outlet cap dimensions — DEFERRED on Snyder (drawing request or measure)
+- [ ] Main DC busbars: register the Blue Sea 2301 (chosen 2026-12-10) once its sheet is in eng-specs — confirm the 1/4in-20 studs, decide whether a 150A bar under the 200A main fuse is acceptable, pick the +busbar; then pick the bonding-lug (4 AWG, 1/4in) SKU and the other negative-bus lugs (2/0 battery, 4 AWG block link, 6 AWG MPPT, 10 AWG inverter) — *EP / fuse block (2026-12-10)*
 - [ ] Inverter DC − return: no conductor in the 3D model; route a 40A cable from the inverter to the (−) busbar, clear of the PV + battery risers — *EP / fuse block (2026-12-09)*
 - [ ] Tote-top hoses with unsupported spans (X1 fill → IBC-1/2 caps, DV-01 recycle → IBC-3, waste merge → IBC-4; span_allowlist.txt): clip to the tote cage or re-route — *Unsupported spans (2026-12-09)*
 - [ ] Re-send the stale models: electrical, water, light-trap, ibc-stack, construction, spraybar, overview, walkway, film-plane-mechanism (elbow mesh + 2026-12-09 EP work + depth-rail web 3.30mm) — *Model cascade*

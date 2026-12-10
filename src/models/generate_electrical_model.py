@@ -224,7 +224,8 @@ MSW_LINE = {"C1": (FUSE_POS["C1"][0], MSW_BOX_ZC + 12), "C2": (FUSE_POS["C2"][0]
 MASTER_SW_POS = (MSW_X, EP_CTRL_FACE_YD, MSW_BOX_ZC - 14)   # its LOAD terminal (rear) — the switched Cct-C feed leaves here
 MSW_LINE_YD = 75                                      # C1/C2 line lane just behind the fascia (back face Yd82)
 C_FEED_X, C_FEED_YD, C_FEED_JZ = MSW_X - 24, 76, EP_RISER_JOG_Z + 13
-MAIN_FEED_X, MAIN_FEED_YD = EP_X + 87, 102                     # main feed rises in front of the block, between the − returns and the Cct C feed   # Cct C pump feed: rises in front of the block, crosses over the ribbon jogs
+POS_BUS_STUD_X = (EP_X + 15 + 9, EP_X + 15 + BUSBAR_L - 9)   # the (+) 2301 busbar's two 1/4in studs (−X: main feed · +X: 5026 jumper + charge line)
+MAIN_FEED_X, MAIN_FEED_YD = POS_BUS_STUD_X[0], 102              # main feed rises up the box's −X end, clear of the fuses, onto the −X stud   # Cct C pump feed: rises in front of the block, crosses over the ribbon jogs
 _DISC_X = EP_X + 55                       # main disconnect center X
 _PVX = PV_DISC_X + 35                     # PV-disconnect box center X — the green cables land aligned in the box
 _PV_LEG_DX = 24                           # each PV feed lands this far either side of center (the battery − riser passes between)
@@ -359,7 +360,7 @@ def bus_link_points():
     bz = EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2                    # (−) busbar mid-height
     px, py, pz = POS_STUDS[0]
     pb = EP_H_LO + BUSBAR_POS_DZ + BUSBAR_H / 2                    # (+) busbar mid-height
-    jx = EP_X + 15 + BUSBAR_L - 9                        # off the (+) busbar's +X end
+    jx = POS_BUS_STUD_X[1]                               # off the (+) busbar's +X stud
     return {"5026 neg stud -> (-) busbar link (6 AWG)": [(nx, ny, nz), (nx, 80, nz), (nx, 80, bz), (nx, 30 + BUSBAR_W / 2, bz)],
             "(+) busbar -> 5026 + stud jumper (4 AWG)": _dedup([(jx, 30 + BUSBAR_W / 2, pb), (jx, 95, pb), (px, 95, pb), (px, 95, pz), (px, py, pz)])}   # drops on the stud's X, left of the ribbon lanes
 
@@ -688,28 +689,28 @@ def power_core(external_links=True, links_only=False):
     p.append(draw.ruby_pipe_run("Main feed (disconnect → busbar +)",
                               _dedup([(disc_x, _ACCESS_YF, EP_DISC_Z + 20),   # off the disconnect LOAD terminal (rear)
                                       (disc_x, _ACCESS_YB - 12, EP_DISC_Z + 20),   # back behind the access panel
-                                      (disc_x, _ACCESS_YB - 12, _FBLK_Z0 - 13),    # up to just under the fuse block
-                                      (MAIN_FEED_X, _ACCESS_YB - 12, _FBLK_Z0 - 13),   # +X under the block, clear of the − returns
-                                      (MAIN_FEED_X, MAIN_FEED_YD, _FBLK_Z0 - 13),  # forward, in front of the block face
-                                      (MAIN_FEED_X, MAIN_FEED_YD, ez + BUSBAR_POS_DZ + BUSBAR_H / 2),   # up in front of the block
-                                      (MAIN_FEED_X, 30 + BUSBAR_W / 2, ez + BUSBAR_POS_DZ + BUSBAR_H / 2)]),   # back onto the (+) busbar
-                              11, color="#8B1A1A", elbow_r=16))   # 2/0 round the block corner; every leg ≥ 2R
+                                      (disc_x, _ACCESS_YB - 12, _FBLK_Z0 - 13),    # up to just under the box
+                                      (disc_x, MAIN_FEED_YD, _FBLK_Z0 - 13),       # forward
+                                      (MAIN_FEED_X, MAIN_FEED_YD, _FBLK_Z0 - 13),  # −X to the box's −X end
+                                      (MAIN_FEED_X, MAIN_FEED_YD, ez + BUSBAR_POS_DZ + BUSBAR_H / 2),   # up the −X end, clear of the fuses
+                                      (MAIN_FEED_X, 30 + BUSBAR_W / 2, ez + BUSBAR_POS_DZ + BUSBAR_H / 2)]),   # back onto the (+) busbar's −X stud
+                              11, color="#8B1A1A", elbow_r=15))   # 2/0; every leg ≥ 2R
     # MPPT charge-line fuse — 60A Blue Sea 5005 on the MPPT battery-output lead, standing on the IP65 back plate
     # (D2; protects the 6 AWG charge conductor the 200A main fuse is too large to cover).
     p.append(draw.ruby_box("Charge-line Fuse (60A, MPPT -> battery)",
                          CHG_FUSE_X0, _FBLK_YD, CHG_FUSE_Z0, ANL_BLK_W, ANL_BLK_H, ANL_BLK_L, color="#222222"))
-    _clf_x, (_st_in, _st_out) = EP_X + 15 + 22, CHG_FUSE_STUD_Z
+    _clf_x, (_st_out, _st_in) = EP_X + 15 + 22, CHG_FUSE_STUD_Z      # MPPT into the bottom stud, out of the top stud
     _cy, _cz = 130, IP65_ENCL_Z0 + IP65_ENCL_H + 40        # in front of the relay feeds, between the box top and the MPPT
     p.append(draw.ruby_pipe_run("Charge line (MPPT -> charge fuse)",
                               _dedup([(_clf_x, 110, EP_H_HI - MPPT_H),       # off the MPPT battery-output (bottom)
                                       (_clf_x, 110, _cz), (_clf_x, _cy, _cz), (CHG_FUSE_XC, _cy, _cz),
-                                      (CHG_FUSE_XC, _cy, _st_in), (CHG_FUSE_XC, CHG_FUSE_STUD_YD + 8, _st_in)]),   # onto the top stud
+                                      (CHG_FUSE_XC, _cy, _st_in), (CHG_FUSE_XC, CHG_FUSE_STUD_YD + 8, _st_in)]),   # onto the bottom stud
                               5, color="#8B1A1A"))
-    _bz = ez + BUSBAR_POS_DZ + BUSBAR_H / 2
+    _bz, _sx, _oz = ez + BUSBAR_POS_DZ + BUSBAR_H / 2, POS_BUS_STUD_X[1], IP65_ENCL_Z0 + IP65_ENCL_H + 35
     p.append(draw.ruby_pipe_run("Charge line (charge fuse -> busbar +)",
-                              _dedup([(CHG_FUSE_XC, CHG_FUSE_STUD_YD + 8, _st_out), (CHG_FUSE_XC, 140, _st_out),   # off the bottom stud, forward
-                                      (CHG_FUSE_XC, 140, ez + BUSBAR_NEG_DZ - 8), (EP_X + 21, 140, ez + BUSBAR_NEG_DZ - 8),   # −X under the (−) bar's level, in front of everything
-                                      (EP_X + 21, 140, _bz), (EP_X + 21, 40, _bz)]),            # up, then straight back onto the (+) busbar's −X stud
+                              _dedup([(CHG_FUSE_XC, CHG_FUSE_STUD_YD + 8, _st_out), (CHG_FUSE_XC, 90, _st_out),   # off the top stud, forward clear of the battery − cable
+                                      (CHG_FUSE_XC, 90, _oz), (_sx, 90, _oz),                  # up over the box top, −X under the MPPT cross-member
+                                      (_sx, 46, _oz), (_sx, 46, _bz)]),                        # back, then down onto the (+) busbar's +X stud (stacked on the 5026 jumper)
                               5, color="#8B1A1A"))
     # Interior E-stop — 6741K41 on a steel plate over a fascia window, paralleled with the exterior one (D5). Relocated to
     # a CLEAR spot (left-center, in the gap between the contactor top ~Z714 and the inverter ~Z1180,

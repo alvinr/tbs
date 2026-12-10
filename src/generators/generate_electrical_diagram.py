@@ -1757,7 +1757,7 @@ def draw_sheet5():
     ax.plot([_mcx, _mcx, 55], [MRBF_Z + MRBF_H, dz - _h6 - 20, dz - _h6 - 20], color="#8B1A1A", lw=1.5, zorder=3)   # batt(+) via MRBF → main disc
     varrow(ax, 55, dz - _h6 - 20, dz - _h6, col="#8B1A1A", lw=1.5)
     ax.text(_mcx + 8, (MRBF_Z + MRBF_H + dz) / 2, "(+) 2/0 · MRBF 200A", ha="left", va="center", fontsize=4.6, color="#8B1A1A", fontweight="bold", rotation=90, zorder=5)
-    _mfx = em.MAIN_FEED_X + ox                            # disc → +bus: up under the block, across, up in front of it
+    _mfx = em.MAIN_FEED_X + ox                            # disc → +bus: −X under the box, up its −X end onto the −X stud
     ax.plot([55, 55, _mfx, _mfx, 15], [dz + _h6, em._FBLK_Z0 - 18, em._FBLK_Z0 - 18, bbp + BUSBAR_H / 2,
              bbp + BUSBAR_H / 2], color="#8B1A1A", lw=1.3, zorder=7.5)
     ax.text(24, bbp + 85, "→ (+) bus", ha="left", va="bottom", fontsize=4.6, color="#8B1A1A")

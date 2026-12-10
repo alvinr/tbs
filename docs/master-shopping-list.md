@@ -74,7 +74,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | 1×1×1/8in 6061-T6 Al angle — channel-support beams (×4) + rivets | 4 4ft | Metals Depot | lightlock | $69 |
 | 25×25×3 6061-T6 Al angle — 2 rim rings (rolled R377.5) | 1 lot | Online Metals | lightlock | $45–$90 |
 | [6061-T6 AL plate 3/16" (5mm)](https://www.metalsupermarkets.com/product/aluminum-sheet-6061/) (6061-sheet-12x20x0.1875) | 1 ea | Steel service center | spray | $125 |
-| [6061-T6 AL round tube 1in OD × 0.065in wall (25.4 × 1.65mm), 2 ft](https://www.mcmaster.com/9056K75/) (9056K75) | 1 2 ft | McMaster-Carr | spray | $23 |
+| [6061-T6 AL round tube 1in OD × 0.065in wall (25.4 × 1.65mm), 2 ft](https://www.mcmaster.com/9056K75-9056K754/) (9056K754) | 1 2 ft | McMaster-Carr | spray | $23 |
 | [6061-T6 Al U-channel depth rail 3×1½"×0.2" (76×38mm), 8 ft](https://www.grainger.com/product/795M51) (795M51) | 4 ea | Grainger | film | $328 |
 | 6063-T5 Al U-channel — rotating-drum opening-edge stiffeners (×2) + rivets | 1 lot | Online Metals | lightlock | $30–$55 |
 | 8mm 6061-T6 aluminum plate — 2 drum caps (Ø755) | 1 lot | Online Metals | lightlock | $400–$700 |

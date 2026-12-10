@@ -534,7 +534,7 @@ beam is sealed, so there is no internal access to tighten nuts. Nothing overhang
 ball, so the arm articulates freely in every direction.
 
 A 1in OD × 0.065in wall (25.4 × 1.65mm) aluminum round tube (~500mm long) connects from the ball joint
-stud to the telescoping pole. Because the M12 stud is too small to pinch inside the Ø22.1 tube bore, a **turned aluminum adapter** reduces the M12 stud to a **Ø22 spigot** (threaded onto the stud, locked with an M12 jam nut); the tube bottom is **slit ~30mm** and a **25mm clamp-style shaft collar** pinches the tube onto the spigot — rotationally adjustable, and it lifts off for transport. The
+stud to the telescoping pole. Because the M12 stud is too small to pinch inside the Ø22.1 tube bore, a **turned aluminum adapter** reduces the M12 stud to a **Ø22 spigot**, turned to a slip fit on the measured tube bore (threaded onto the stud, locked with an M12 jam nut); the tube bottom is **slit ~30mm** and a **25mm clamp-style shaft collar** pinches the tube onto the spigot — rotationally adjustable, and it lifts off for transport. The
 1/2" flexible hose is zip-tied to the arm tube at ~200mm intervals.
 
 ---

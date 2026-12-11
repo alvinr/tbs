@@ -1010,17 +1010,6 @@ PARTS: list[Part] = [
     # (axial-fan-150 ×2 = Fan A + Fan B, baffle-metal-fan, baffle-metal-cooler, cooler + ducting),
     # and that cross-flow also serves operator comfort / fresh-air exchange — no separate interior vent.
     # Personnel-door hardware, itemized 2026-07-27 from the $50–100 "Door & access upgrades" lot:
-    Part("door-hinges", "Personnel-door hinges (heavy-duty, ×3)", "fasteners-hardware",
-         "interior", 3, "ea", 5, 8, "Home Depot", part_no="852631", url="https://www.homedepot.com/p/203810674", spec="Weather-rated butt hinges for the personnel access door. Price est. Candidate: Hardware Essentials 852631 4-1/2in plain-steel weldable surface hinge, 5-pack ($38.99) (search listing 2026-12-11 — confirm at order)."),
-    Part("door-latch-lock", "Weatherproof door latch/lock set", "fasteners-hardware",
-         "interior", 1, "ea", 20, 45, "Home Depot", spec="Lockable latch/handle set for the personnel door. Price est."),
-    Part("door-weatherseal", "Door perimeter weatherstrip + threshold", "adhesives-finishes",
-         "interior", 1, "lot", 10, 22, "Home Depot", part_no="01958", url="https://www.homedepot.com/p/100133154", spec="Light-tight/weather seal around the personnel door + threshold sweep. Price est. Candidate: M-D 01958 top-and-sides jamb weatherstrip set ($23.57) — threshold/sweep bought separately (search listing 2026-12-11 — confirm at order)."),
-    Part("door-handle-hw", "Door pull handle + misc mounting hardware", "fasteners-hardware",
-         "interior", 1, "ea", 39.10, 39.10, "McMaster-Carr", part_no="3570N12", url="https://www.mcmaster.com/3570N12/", spec="McMaster 3570N12 pull handle for the personnel door + mounting screws/anchors.",
-         datasheet="eng-specs/3570N12_Metal-Detectable Threaded Hole-Mount Pull Handle.pdf"),
-    # misc-conversion-hw kept as a CONTINGENCY BUFFER (not itemized) — a deliberate "unknown-unknowns"
-    # allowance for a first-of-kind container conversion; inventing line items here would be false precision.
     Part("misc-conversion-hw", "Misc. conversion hardware (contingency buffer)", "fasteners-hardware",
          "interior", 1, "lot", 80, 130, "Home Depot", spec="Deliberate contingency allowance for unforeseen conversion hardware — NOT itemized by design. Draw down as real needs surface during build."),
 

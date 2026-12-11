@@ -14,7 +14,7 @@
 | Category | Low | Mid | High |
 |----------|-----|-----|------|
 | **1. Container purchase & delivery** | $2,300 | $3,300 | $4,300 |
-| **2. Interior conversion** | $446 | $505 | $563 |
+| **2. Interior conversion** | $362 | $403 | $433 |
 | **3. Optics — pinhole wall interface** | $35 | $52 | $70 |
 | **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $4,527 | $4,704 | $4,887 |
 | **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $7,934 | $8,561 | $9,189 |
@@ -28,7 +28,7 @@
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,200 | $1,660 | $3,010 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$31,230** | **$35,661** | **$48,562** |
+| **TOTAL (excl. own transport, lens)** | **$31,146** | **$35,559** | **$48,432** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -83,9 +83,8 @@ Converting the container interior from cargo hold to pinhole camera. Includes li
 |----------|-----|-----|------|
 | Light-sealing materials | $157 | $168 | $178 |
 | Interior paint | $125 | $125 | $125 |
-| Door & access upgrades (hinges, latch/lock, weatherseal, pull handle) | $84 | $102 | $130 |
 | Misc. conversion hardware | $80 | $110 | $130 |
-| **Interior conversion total** | **$446** | **$505** | **$563** |
+| **Interior conversion total** | **$362** | **$403** | **$433** |
 <!-- END costing:interior -->
 
 ---
@@ -480,7 +479,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Item | Cost |
 |------|------|
 | Container (WWT) + delivery | $1,800 |
-| Interior conversion (minimal) | $446 |
+| Interior conversion (minimal) | $362 |
 | Pinhole plate | $35 |
 | Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $4,527 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $7,934 |
@@ -494,7 +493,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Cyanotype chemistry + substrate (50 prints) | $1,200 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$30,870** |
+| **Scenario A total** | **~$30,786** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -503,7 +502,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Item | Cost |
 |------|------|
 | Container (CW) + delivery | $3,150 |
-| Interior conversion (full) | $505 |
+| Interior conversion (full) | $403 |
 | Pinhole plate | $52 |
 | Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $4,704 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $8,561 |
@@ -518,7 +517,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$36,461** |
+| **Scenario B total (excl. CDL)** | **~$36,359** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -526,11 +525,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $35,561 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $35,459 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$127,131–$157,131** |
+| **Scenario C total** | **~$127,029–$157,029** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

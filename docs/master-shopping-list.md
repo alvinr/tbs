@@ -11,7 +11,7 @@ All prices USD.
 | Area | Low | High |
 |------|-----|------|
 | 1. Container & delivery | $2,300 | $4,300 |
-| 2. Interior conversion (light-seal, paint, ventilation) | $446 | $563 |
+| 2. Interior conversion (light-seal, paint, ventilation) | $362 | $433 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,527 | $4,887 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $7,934 | $9,189 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$31,518** | **~$39,840** |
+| **TOTAL (base build + 50-print run)** | **~$31,434** | **~$39,710** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -57,8 +57,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 87 | $5,451–$6,133 |
 | far-walkway | the film-plane wall, up to the far walkway | 38 | $4,827–$5,187 |
 | center | the processing tray + spray bar, print tools + process consumables | 56 | $2,702–$3,369 |
-| whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 48 | $6,374–$9,218 |
-| **Total** | | **415** | **$32,325–$39,109** |
+| whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 44 | $6,290–$9,088 |
+| **Total** | | **411** | **$32,241–$38,979** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -69,7 +69,6 @@ Where each part lives in the container — the pinhole wall between the left and
 | [3M Scotch-Weld DP8010 structural acrylic adhesive (1.52 fl oz / 45 mL cartridge)](https://www.mcmaster.com/7467A36/) (7467A36) | 1 ea | McMaster-Carr | lightlock | left | $76 |
 | Anodize — front plate + ring (service) | 1 job | Pac-Nor Anodizing | front-board | pinhole-wall | $40–$80 |
 | [Dielectric grease, marine-grade (terminal protection)](https://www.amazon.com/dp/B0D6R543V2) (B0D6R543V2) | 1 ea | Amazon | electrical | pinhole-wall | $9 |
-| [Door perimeter weatherstrip + threshold](https://www.homedepot.com/p/100133154) (01958) | 1 lot | Local fab | interior | whole-container | $10–$22 |
 | [Flat black paint (RAL 9005)](https://www.homedepot.com/b/Paint-Spray-Paint/N-5yc1vZbqxh) (7776502) | 1 qt | Local fab | panel | left | $10–$20 |
 | GRP grating edge-seal kit | 1 kit | Fibergrate | walkway | whole-container | $40–$60 |
 | [Interior matte-black paint](https://www.homedepot.com/p/316173659) (PR31301) | 5 gal | Local fab | interior | whole-container | $125 |
@@ -80,7 +79,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Primer + paint](https://www.homedepot.com/p/202056392) (7769830) | 1 lot | Local fab | ibc-frame | right | $30–$50 |
 | [Silicone bead sealant (black, UV-stable)](https://www.homedepot.com/p/331895623) (RDX1001bl) | 1 ea | Local fab | lightlock | left | $20 |
 | [Thread seal tape (PTFE)](https://www.homedepot.com/p/202280392) (178523) | 1 5-pack | Local fab | water | right | $2 |
-| **adhesives-finishes subtotal** | | | | | **$444–$576** |
+| **adhesives-finishes subtotal** | | | | | **$434–$554** |
 
 ### aluminum
 
@@ -292,9 +291,6 @@ Where each part lives in the container — the pinhole wall between the left and
 | [64× conduit P-clips + PVC-trunk saddle straps](https://www.homedepot.com/p/100172548) (100172548) | 64 ea | Local fab | electrical | whole-container | $29–$51 |
 | 6× rear-panel brackets, 60mm lengths of 1×1×3/16 steel angle (corridor panel → IBC uprights) | 6 ea | (cut from walkway-right-bearer) | water | right | $0 |
 | [Corridor panel mount fasteners (shirt-to-panel screws + lag bolts)](https://www.homedepot.com/b/Hardware-Fasteners-Screws/SPAX/N-5yc1vZc2b9Z1z0vxdw) (45818207007643) | 1 lot | Local fab | water | right | $10–$11 |
-| [Door pull handle + misc mounting hardware](https://www.mcmaster.com/3570N12/) (3570N12) | 1 ea | McMaster-Carr | interior | whole-container | $39 |
-| [Personnel-door hinges (heavy-duty, ×3)](https://www.homedepot.com/p/203810674) (852631) | 3 ea | Local fab | interior | whole-container | $15–$24 |
-| Weatherproof door latch/lock set | 1 ea | Local fab | interior | whole-container | $20–$45 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 4 ft | McMaster-Carr | film | far-walkway | $52 |
 | [Machine screws — filter housings to ply tee-nuts (1/4-20)](https://www.mcmaster.com/90272A552/) (90272A552) | 8 ea | McMaster-Carr | water | pinhole-wall | $10 |
 | [1/4" flat washer — filter-housing machine screws](https://www.mcmaster.com/90850A100/) (90850A100) | 8 ea | McMaster-Carr | water | pinhole-wall | $7 |
@@ -364,7 +360,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Grating clips](https://www.usplastic.com/catalog/item.aspx?sku=49307) (49307) | 30 ea | US Plastic Corp | walkway | whole-container | $338 |
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped boss)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | left | $30 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 9 ft | McMaster-Carr | walkway | whole-container | $116 |
-| **fasteners-hardware subtotal** | | | | | **$3,710–$3,868** |
+| **fasteners-hardware subtotal** | | | | | **$3,636–$3,759** |
 
 ### optics
 
@@ -591,8 +587,8 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 86 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,483–$7,860 |
-| McMaster-Carr | 148 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $5,058–$5,059 |
+| Local fab | 83 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,438–$7,769 |
+| McMaster-Carr | 147 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $5,019–$5,020 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 27 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,395–$3,252 |
 | US Plastic Corp | 16 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,865 |

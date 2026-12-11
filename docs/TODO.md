@@ -15,11 +15,14 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 **P2 — 3D model + drawing defects** (in progress)
 - [x] Taller corridor side boards (2026-12-08: far boards match the near pair; near and near-upper stay two pieces) — *Pipe clips on standoff blocks*
 - [ ] Blue outlet cap dimensions — DEFERRED on Snyder (drawing request or measure)
-- [ ] DC busbars (registered 2026-12-10; 2307 = 2303 + 2715 cover; model + Sheet 5 at the true 155 × 31.75mm, ribbon re-routed — re-send electrical): 150A bars sit under the 200A main fuse; still pending — model the shore-charger leads to 5026 slot 10 / neg bus (7113K459 #8 rings, lead gauge assumed 12–10 AWG — confirm at install) — *EP / fuse block (2026-12-10)*
-- [ ] Inverter DC − return: no conductor in the 3D model; route a 40A cable from the inverter to the (−) busbar, clear of the PV + battery risers — *EP / fuse block (2026-12-09)*
+- [ ] DC busbars (registered 2026-12-10; 2307 = 2303 + 2715 cover; model + Sheet 5 at the true 155 × 31.75mm, ribbon re-routed — re-send electrical): 150A bars sit under the 200A main fuse; shore-charger leads modeled 2026-12-11 (red up into slot 10, black onto neg-bus screw (0,3)); still pending — confirm the charger's factory lead gauge at install (7113K459 rings assume 12–10 AWG) — *EP / fuse block (2026-12-10)*
+- [x] Inverter DC − return (done 2026-12-10: 8 AWG − return at Yd48 down the battery − lane, in cct_e_feed); route a 40A cable from the inverter to the (−) busbar, clear of the PV + battery risers — *EP / fuse block (2026-12-09)*
 - [ ] Tote-top hoses with unsupported spans (X1 fill → IBC-1/2 caps, DV-01 recycle → IBC-3, waste merge → IBC-4; span_allowlist.txt): clip to the tote cage or re-route — *Unsupported spans (2026-12-09)*
-- [ ] Re-send the stale models: electrical, water, light-trap, ibc-stack, construction, spraybar, overview, walkway, film-plane-mechanism (elbow mesh + 2026-12-09 EP work + depth-rail web 3.30mm) — *Model cascade*
+- [ ] Re-send the stale models after the shore-charger leads + EP widening (2026-12-11): `manifest.py --check` lists them — *Model cascade*
 - [x] X1 free span · BV-01/BV-03 through the side boards · spine-top X1 clipping · cables inside ply · construction apron ghosting · light-trap left-walkway cantilevers · draw_pipe_path 180° elbow · `--solids` model-wide pass · label leader rule on every model
+
+- [ ] Spray-arm joint (igus GFSM-10-AG-ES, chosen 2026-12-11): source the M10×1.5 18-8 SS jam nut SKU; re-send spraybar (+ any model the cascade lists) — *Spray bar*
+
 
 **P3 — Parts + sourcing (desk work)**
 - [ ] Spec sheets: Cary breather (no sheet published — request with the order); spec-sheet audit of every part vs the models. 2026-12-09: 116 parts now link their eng-specs sheet; McMaster sheets are filed under the exact variant number, so a part can be on disk under a sibling number — 2026-12-09 peeked each family file and linked the ones whose dimensions match (7767T236, 7767T761, 8992K797, 8497K273, 8576K232, 6775T373, 14835A33, 74405T126). McMaster complete; 7467A36 + 1086N12 have no McMaster drawing (catalog spec recorded); Grainger 795M51, 2EYP1, 398ZW9; US Plastic 22136, 22365, 22210, 30754; Snyder 34700795; FM25W-KIT + the 3 cartridges; SKF 6215-2RS, 51118, igus JFM-9095-100; Blue Sea 5005 (MRBF fuse); Renogy 50in tilt mount; IP65 box B08282SQPT; MC4 bulkhead; HitLights LED strip; NEMA inlet; W5320 outlet

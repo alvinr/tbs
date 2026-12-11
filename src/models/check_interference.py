@@ -1264,7 +1264,7 @@ def labels_pass(tol=1.0):
     first word names no group (CV-1, IBCs, PINHOLE) must at least land on some part.  Catches a tip left behind
     when its part moved (a hard-coded label coordinate) or parked on the neighboring pipe."""
     d = json.loads(send_ruby(LABEL_RUBY))
-    groups = [(n, b) for n, b in d["g"] if not any(k in n.lower() for k in ("swing", "ghost"))]
+    groups = [(n, b) for n, b in d["g"] if "swing" not in n.lower()]   # a ghosted part (the IP65 box) is still a real, labeled part
 
     def dist(p, b):
         return math.sqrt(sum(max(b[i] - p[i], p[i] - b[i + 3], 0) ** 2 for i in range(3)))

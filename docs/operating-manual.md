@@ -35,7 +35,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 **Starting positions (before filling)**
 
-- [ ] 0.1.1 — Check the **master pump switch** (Electrical Panel) is OFF.
+- [ ] 0.1.1 — Check the **master pump switch** (EP fascia switch 4) is OFF.
 - [ ] 0.1.2 — Check drain-pump switches **S-05** and **S-03** (near-upper side board) are OFF.
 - [ ] 0.1.3 — Open the IBC-3 draw valve **BV-14**, on the near support board in the corridor.
 - [ ] 0.1.4 — Close **BV-15** (IBC-4 draw, at the corridor mouth, beside BV-07); it opens only to pump out Waste (TU.17).
@@ -248,21 +248,25 @@ The container arrives in transport mode: panel swung in and held by the two wall
 > **Safety:** step into the opening and turn the drum 180° until the opening faces the other side. Keep hands clear of the opening edges as they pass the housing.
 
 ### 1.5 Solar Power System
+> The EP fascia switches are numbered 1–4, left to right, in start-up order; shut down in reverse (4 → 1).
+
 - [ ] 1.5.1 — Set the **solar panels** on south-facing ground or a roof rack, at 30° from horizontal.
-- [ ] 1.5.2 — Connect the **panels** in parallel to the Victron SmartSolar MPPT 100/50.
-- [ ] 1.5.3 — Connect the **controller** to the battery bank. **Observe polarity.**
-- [ ] 1.5.4 — Connect the **Blue Sea fuse block** to the battery positive busbar.
-- [ ] 1.5.5 — Read the battery voltage on the controller: 12.6–13.2V.
-- [ ] 1.5.6 — Below 12.0V: charge before proceeding.
-- [ ] 1.5.7 — Check **fuses** A (exhaust fan) and B (intake fan) are seated.
-- [ ] 1.5.8 — Check **fuses** C1 (corridor pumps) and C2 (tray-drain pump P-04) are seated.
-- [ ] 1.5.9 — Check **fuses** D (red safelight) and F (white light) are seated.
-- [ ] 1.5.10 — Check the **Circuit-E 40A ANL fuse** is seated.
-- [ ] 1.5.11 — Close the **Circuit-E disconnect** (Blue Sea 6006, the red knob low on the EP's right edge).
-- [ ] 1.5.12 — Check drain-pump switches **S-05** and **S-03** are OFF.
-- [ ] 1.5.13 — Check the **main-panel bond lug** is tight.
-- [ ] 1.5.14 — On timber sleepers over soil only: drive the 8-ft earth stake beside the power panel ([Electrical Report §7.3](electrical-report.md)).
-- [ ] 1.5.15 — Clamp the **stake** to the main-panel earth terminal (or bond to a building ground or grounded water pipe instead).
+- [ ] 1.5.2 — Plug each **panel's MC4 leads** into its pair of MC4 bulkheads on the exterior power panel.
+- [ ] 1.5.3 — Check **fuses** A (exhaust fan) and B (intake fan) are seated.
+- [ ] 1.5.4 — Check **fuses** C1 (corridor pumps) and C2 (tray-drain pump P-04) are seated.
+- [ ] 1.5.5 — Check **fuses** D (red safelight) and F (white light) are seated.
+- [ ] 1.5.6 — Check the **Circuit-E 40A ANL fuse** (below the EP fascia) is seated.
+- [ ] 1.5.7 — Check both **E-stops** are released: the interior one below the fascia switch row, the exterior one on the power panel.
+- [ ] 1.5.8 — Close switch 1, the **main disconnect** (left end of the fascia switch row).
+- [ ] 1.5.9 — Close switch 2, the **PV disconnect**.
+- [ ] 1.5.10 — Read the battery voltage on the MPPT display: 12.6–13.2V.
+- [ ] 1.5.11 — Below 12.0V: charge before proceeding.
+- [ ] 1.5.12 — Close switch 3, the **Circuit-E disconnect** (cooler inverter).
+- [ ] 1.5.13 — Leave switch 4, the **master pump switch**, OFF (it goes ON at 4.2.6).
+- [ ] 1.5.14 — Check drain-pump switches **S-05** and **S-03** are OFF.
+- [ ] 1.5.15 — Check the **main-panel bond lug** is tight.
+- [ ] 1.5.16 — On timber sleepers over soil only: drive the 8-ft earth stake beside the power panel ([Electrical Report §7.3](electrical-report.md)).
+- [ ] 1.5.17 — Clamp the **stake** to the main-panel earth terminal (or bond to a building ground or grounded water pipe instead).
 
 > **Shore power:** only from an RCD/GFCI-protected supply, into the NEMA 5-15 inlet on the exterior (Victron IP65 charger). Never run an extension cord or generator into the wet interior. Leave it connected whenever available.
 
@@ -584,11 +588,11 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 ### 5.2 End of Day
 - [ ] 5.2.1 — Seal Part A and Part B in their dark bottles (they keep 6–8 weeks).
 - [ ] 5.2.2 — Switch OFF the **evaporative cooler** (circuit E).
-- [ ] 5.2.3 — Switch OFF the **master pump switch** (circuit C).
+- [ ] 5.2.3 — Switch OFF the **master pump switch** (switch 4, circuit C).
 - [ ] 5.2.4 — Switch OFF the **ventilation fans** (circuits A and B).
 - [ ] 5.2.5 — Switch OFF the **safelight** (circuit D).
 - [ ] 5.2.6 — Switch OFF the **white light** (circuit F).
-- [ ] 5.2.7 — Disconnect the **solar inputs** at the MPPT controller.
+- [ ] 5.2.7 — Open switch 2, the **PV disconnect**. Leave switch 1 (main) closed for the safelight standby and shore charging.
 - [ ] 5.2.8 — Leave the **shore charger** connected overnight if available.
 
 ### 5.3 Securing the Container Overnight
@@ -635,7 +639,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.12 — Cap the other exterior **ventilation duct stubs**.
 - [ ] 5.5.13 — Drain the **cooler reservoir** completely.
 - [ ] 5.5.14 — Unplug and stow the **cooler's cord**.
-- [ ] 5.5.15 — Open the **Circuit-E disconnect** (Blue Sea 6006, the red knob low on the EP's right edge).
+- [ ] 5.5.15 — Open switch 3, the **Circuit-E disconnect**.
 - [ ] 5.5.16 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] 5.5.17 — Release the **clamp bar** on each left film rail (TL + BL).
 - [ ] 5.5.18 — Lift each **rail** straight up out of its saddles.
@@ -815,7 +819,7 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Every 6 months | Clean solar panel surfaces; check MC4 connector seals |
 | Every 6 months | Inspect EPDM gasket on external power panel for compression set |
 | Annually | Test battery BMS function (charge/discharge cycle under monitoring) |
-| Annually | Inspect the ground-stake connection and measure earth resistance *(only if the optional earth stake is deployed — §1.5.13)* |
+| Annually | Inspect the ground-stake connection and measure earth resistance *(only if the optional earth stake is deployed — §1.5.16)* |
 | Annually | Check pull-cord switch mechanisms for wear |
 
 Use insulated tools at the busbar.

@@ -25,6 +25,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov          # ruby helpers + component()
 import tbs_draw as draw                          # shared drawing/material primitives
 
+from tbs_constants import SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T, SPRAY_JOINT_HOLE_PITCH, SPRAY_JOINT_STUD_D, SPRAY_JOINT_DOME_D, SPRAY_JOINT_BALL_Z
 from tbs_constants import SPRAY_BAR_BEAM, SPRAY_BAR_BEAM_H, SPRAY_BAR_POLY_OD, SPRAY_BAR_POLY_ID, SPRAY_BAR_Z_BOT, SPRAY_BAR_Z_TOP, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_WHEEL_W, SPRAY_BAR_WHEEL_SP, SPRAY_BAR_AXLE_Z, SPRAY_BAR_N_NOZZLES, SPRAY_BAR_NOZZLE_PITCH, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_X_L, PROC_TRAY_X_R, C_ALUM, C_STEEL
 
 TAGS = ["Beam", "Carriage L", "Carriage R", "Tray Ref", "Feed & Pole", "Tray", "Labels"]
@@ -264,7 +265,7 @@ SPRAYBAR_POINT_LABELS = [   # (x,y,z,text,Δx,Δy,Δz), or (part name,text,Δx,�
     (  XL, 1180,  60, "WHEEL CARRIAGE\n(saddle clamp + 2 wheels)", -750, -350, 600),
     (  XR, 1180,  60, "WHEEL CARRIAGE",                          700, -350,  600),  # 2nd (right) carriage
     ( 950, 1180,  18, "SPRAY NOZZLES\n(39 90-deg down-jets @ 100mm)", 250, -950,  380),
-    ("Ball-Joint Socket (20mm)", "FEED POLE + BALL JOINT",     700, -250,  800),
+    ("Ball-Joint Housing (igus GFSM-10)", "FEED POLE + BALL JOINT\n(igus GFSM-10, M10)",     700, -250,  800),
     ("Feed Flex Connector", "CENTER FEED\n(single inlet tee)", -600, -700,  650),   # where the feed enters the manifold
     (4550,   80,   0, "DRAIN SUMP",                             200, -600,  450),  # tray drain sump (near-right corner)
 ]
@@ -299,32 +300,32 @@ def build_feed_pole():
     parts = []
     cx = (XL + XR) / 2          # pole/joint X — beam center (POLE_X)
     by = GY                      # gantry Yd
-    c_joint = "#C8B070"          # zinc/brass ball-joint socket
     c_bolt = "#50505A"           # bolts / U-bolt
     c_ss = "#D8D0BC"             # SS ball + M12 stud
 
-    # ── pole connection: flange-base ball joint fastened to the beam TOP face ──
-    # flange (44×44×5) on the beam top, held by 4 self-tapping screws (no internal
-    # beam access for nuts) — nothing overhangs the ball, so the arm articulates free
-    parts.append(draw.ruby_box("Pole Mount Flange",
-                             cx - 22, by - 22, ZT, 44, 44, 5, color=C_STEEL))
-    for sxx in (cx - 16, cx + 16):
-        for syy in (by - 16, by + 16):
-            parts.append(draw.ruby_cylinder("Flange Self-Tapping Screw",
-                                          sxx, syy, ZT - 4, 1.8, 9, color=c_bolt, axis="z"))
+    # ── pole connection: igus igubal GFSM-10-AG-ES flange ball joint on the beam TOP face ──
+    # 38mm square flange (= the beam width), 4 #10 self-drilling screws on a 26mm square into the beam top wall (no
+    # internal beam access for nuts); M10 stainless ball stud, 40° pivot — nothing overhangs the ball.
+    fw, ft, hp = SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T, SPRAY_JOINT_HOLE_PITCH / 2
+    parts.append(draw.ruby_box("Pole Mount Flange (igus GFSM-10)",
+                             cx - fw / 2, by - fw / 2, ZT, fw, fw, ft, color="#3A3A40"))
+    for sxx in (cx - hp, cx + hp):
+        for syy in (by - hp, by + hp):
+            parts.append(draw.ruby_cylinder("Flange Self-Drilling Screw",
+                                          sxx, syy, ZT - 4, 1.8, 4 + ft, color=c_bolt, axis="z"))
             parts.append(draw.ruby_cylinder("Flange Screw Head",
-                                          sxx, syy, ZT + 5, 3, 2.5, color=c_bolt, axis="z"))
-    # socket housing — the ball-joint body, Ø36 × 28
-    parts.append(draw.ruby_cylinder("Ball-Joint Socket (20mm)",
-                                  cx, by, ZT + 5, 18, 28, color=c_joint, axis="z"))
+                                          sxx, syy, ZT + ft, 3, 2.5, color=c_bolt, axis="z"))
+    # housing dome around the ball (igumid G)
+    parts.append(draw.ruby_cylinder("Ball-Joint Housing (igus GFSM-10)",
+                                  cx, by, ZT + ft, SPRAY_JOINT_DOME_D / 2, SPRAY_JOINT_BALL_Z + 8 - ft, color="#3A3A40", axis="z"))
 
     # ── articulated stud + arm tube + telescoping pole to the operator ──
     op_y, op_z = 640, 1300             # operator hand — pole raised ~25° steeper (toward vertical) for coil separation
-    ball_z = ZT + 5 + 14 + 2           # ≈ 71 — ball center inside the socket
+    ball_z = ZT + SPRAY_JOINT_BALL_Z    # ball center inside the housing
     mid_y, mid_z = (by + op_y) / 2, (ball_z + op_z) / 2
-    # M12 stud emerging from the socket, angled toward the operator (articulated)
-    parts.append(draw.ruby_pipe("Ball-Joint Stud (M12)",
-                              (cx, by, ball_z), (cx, by - 28, ball_z + 24), 6, color=c_ss))
+    # M10 stud emerging from the housing, angled toward the operator (articulated)
+    parts.append(draw.ruby_pipe("Ball-Joint Stud (M10)",
+                              (cx, by, ball_z), (cx, by - 28, ball_z + 24), SPRAY_JOINT_STUD_D / 2, color=c_ss))
     # Ø25.4 aluminum arm tube clamped onto the stud
     parts.append(draw.ruby_pipe("Arm Tube (25 OD Al)",
                               (cx, by - 24, ball_z + 20), (cx, mid_y, mid_z), 12.7, color=C_ALUM))

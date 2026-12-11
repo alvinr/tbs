@@ -811,40 +811,35 @@ def draw_sheet2():
              "C", ha="center", va="bottom", fontsize=9, color="#008800",
              fontweight="bold", **FONT, zorder=20)
 
-    # ── Ball joint on beam top ──────────────────────────────────────────
-    BALL_DIA = 20
-    SOCKET_OD = 36
-    SOCKET_H = 28
-    FLANGE_W = 44
-    FLANGE_T = 5
-    STUD_DIA = 12
+    # ── Ball joint on beam top: igus igubal GFSM-10-AG-ES flange bearing (M10 stainless ball stud) ──
+    from tbs_constants import (SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T, SPRAY_JOINT_HOLE_PITCH, SPRAY_JOINT_H,
+                               SPRAY_JOINT_STUD_D, SPRAY_JOINT_DOME_D, SPRAY_JOINT_BALL_Z)
+    BALL_DIA = 16
+    STUD_DIA = SPRAY_JOINT_STUD_D
     STUD_EXT = 20
-    C_JOINT = "#C8B070"
+    C_JOINT = "#3A3A40"                                   # igumid G housing (black polymer)
 
     bj_yd = CARRIAGE_YD_CENTER
     flange_bot_z = BEAM_Z_TOP
-    socket_bot_z = flange_bot_z + FLANGE_T
-    ball_ctr_z = socket_bot_z + SOCKET_H / 2 + 2
-    socket_top_z = socket_bot_z + SOCKET_H
-    stud_top_z = socket_top_z + STUD_EXT
+    ball_ctr_z = flange_bot_z + SPRAY_JOINT_BALL_Z
+    socket_bot_z = flange_bot_z + SPRAY_JOINT_FLANGE_T
+    socket_top_z = ball_ctr_z + BALL_DIA / 2 + 2
+    stud_top_z = flange_bot_z + SPRAY_JOINT_H
 
-    ax2.add_patch(Rectangle((bj_yd - FLANGE_W / 2, flange_bot_z),
-                  FLANGE_W, FLANGE_T,
-                  fc="#B0B0B8", ec=C_FRAME, lw=1.2, zorder=7))
+    ax2.add_patch(Rectangle((bj_yd - SPRAY_JOINT_FLANGE / 2, flange_bot_z),
+                  SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T,
+                  fc=C_JOINT, ec=C_FRAME, lw=1.2, zorder=7))
 
-    # Flange fastened with self-tapping screws into the beam top wall (no internal
-    # access for nuts) — nothing overhangs the ball, so the arm pivots freely
-    for scr_yd in (bj_yd - 19.5, bj_yd + 19.5):
-        # shank: through the flange + threaded into the beam top wall
+    # Flange fastened with #10 self-drilling screws into the beam top wall (no internal access for nuts)
+    for scr_yd in (bj_yd - SPRAY_JOINT_HOLE_PITCH / 2, bj_yd + SPRAY_JOINT_HOLE_PITCH / 2):
         ax2.add_patch(Rectangle((scr_yd - 1.6, BEAM_Z_TOP - BEAM_T), 3.2,
-                      FLANGE_T + BEAM_T, fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=8))
-        # pan head on top of the flange
-        ax2.add_patch(Rectangle((scr_yd - 3, BEAM_Z_TOP + FLANGE_T), 6, 2.5,
+                      SPRAY_JOINT_FLANGE_T + BEAM_T, fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=8))
+        ax2.add_patch(Rectangle((scr_yd - 3, BEAM_Z_TOP + SPRAY_JOINT_FLANGE_T), 6, 2.5,
                       fc=C_BOLT, ec=C_FRAME, lw=0.6, zorder=9))
 
-    # Socket housing
-    ax2.add_patch(Rectangle((bj_yd - SOCKET_OD / 2, socket_bot_z),
-                  SOCKET_OD, SOCKET_H,
+    # Housing dome around the ball
+    ax2.add_patch(Rectangle((bj_yd - SPRAY_JOINT_DOME_D / 2, socket_bot_z),
+                  SPRAY_JOINT_DOME_D, socket_top_z - socket_bot_z,
                   fc=C_JOINT, ec=C_FRAME, lw=1.5, hatch="///", zorder=6))
     bore_r = BALL_DIA / 2 + 1
     ax2.add_patch(Circle((bj_yd, ball_ctr_z), bore_r,
@@ -854,7 +849,7 @@ def draw_sheet2():
     ax2.add_patch(Circle((bj_yd, ball_ctr_z), BALL_DIA / 2,
                  fc="#E0D8C0", ec=C_FRAME, lw=1.5, zorder=7))
 
-    # Stud
+    # Stud (M10 × 16 thread at the tip)
     ax2.add_patch(Rectangle((bj_yd - STUD_DIA / 2, ball_ctr_z),
                   STUD_DIA, stud_top_z - ball_ctr_z,
                   fc="#D0C8B0", ec=C_FRAME, lw=1.0, zorder=7.5))
@@ -876,14 +871,14 @@ def draw_sheet2():
                   ARM_ID, arm_top_z_bj - stud_top_z,
                   fc=C_BG, ec=C_FRAME, lw=0.5, zorder=8.5))
 
-    # ── Reducer adapter: M12-female body onto the stud (below the tube) + jam nut ──
+    # ── Reducer adapter: M10-female body onto the stud (below the tube) + jam nut ──
     ADAPT_OD = 18
     adapt_bot_z = ball_ctr_z + BALL_DIA / 2 + 8
     ax2.add_patch(Rectangle((bj_yd - ADAPT_OD / 2, adapt_bot_z),
                  ADAPT_OD, arm_base_z_bj - adapt_bot_z + 4,
                  fc="#C9C2A8", ec=C_FRAME, lw=1.0, zorder=7.6))
     ax2.add_patch(Rectangle((bj_yd - 9, adapt_bot_z - 6), 18, 6,
-                 fc=C_BOLT, ec=C_FRAME, lw=0.8, zorder=7.7))   # M12 jam nut
+                 fc=C_BOLT, ec=C_FRAME, lw=0.8, zorder=7.7))   # M10 jam nut
 
     # ── Clamp shaft collar over the slit tube bottom (pinches tube onto the spigot) ──
     pinch_z = arm_base_z_bj + 8
@@ -919,7 +914,7 @@ def draw_sheet2():
             arrowprops=dict(arrowstyle="->", color="#AA0000", lw=0.8,
                             connectionstyle=f"arc3,rad={0.3 if arc_ang > 0 else -0.3}"),
             zorder=12)
-    ax2.text(bj_yd + SOCKET_OD / 2 + 5, ball_ctr_z + 20,
+    ax2.text(bj_yd + SPRAY_JOINT_DOME_D / 2 + 5, ball_ctr_z + 20,
              "MULTI-AXIS\nARTICULATION",
              ha="left", va="center", fontsize=4.5, color="#AA0000",
              bbox=_bbox_cs, **FONT, zorder=15)
@@ -941,14 +936,14 @@ def draw_sheet2():
                      fc="#333333", ec="#222222", lw=0.5, zorder=11))
 
     # ── Labels ───────────────────────────────────────────────────────────
-    leader(ax2, bj_yd - SOCKET_OD / 2, ball_ctr_z,
-           bj_yd - SOCKET_OD / 2 - 40, ball_ctr_z,
-           f"Ø{BALL_DIA}mm FLANGE-BASE\nBALL JOINT",
+    leader(ax2, bj_yd - SPRAY_JOINT_DOME_D / 2, ball_ctr_z,
+           bj_yd - SPRAY_JOINT_DOME_D / 2 - 40, ball_ctr_z,
+           "igus GFSM-10-AG-ES\nFLANGE BALL JOINT (M10 SS stud)",
            fs=5, color=C_JOINT, font=FONT, zorder=20)
 
-    leader(ax2, bj_yd - 19.5, BEAM_Z_TOP + FLANGE_T,
-           bj_yd - 19.5 - 34, BEAM_Z_TOP - 6,
-           "4× SELF-TAPPING\nSCREW (FLANGE\n-> BEAM TOP WALL)",
+    leader(ax2, bj_yd - SPRAY_JOINT_HOLE_PITCH / 2, BEAM_Z_TOP + SPRAY_JOINT_FLANGE_T,
+           bj_yd - SPRAY_JOINT_HOLE_PITCH / 2 - 34, BEAM_Z_TOP - 6,
+           "4× #10 SELF-DRILLING\nSCREW (FLANGE\n-> BEAM TOP WALL)",
            fs=4.5, color=C_BOLT, font=FONT, zorder=20)
 
     leader(ax2, bj_yd - COLLAR_OD / 2, pinch_z + COLLAR_H / 2,
@@ -957,7 +952,7 @@ def draw_sheet2():
            fs=4.5, color=C_BOLT, font=FONT, zorder=20)
     leader(ax2, bj_yd + ADAPT_OD / 2, (adapt_bot_z + arm_base_z_bj) / 2,
            bj_yd + 40, (adapt_bot_z + arm_base_z_bj) / 2 - 4,
-           "TURNED AL ADAPTER\nM12 female → Ø22 spigot\n+ M12 jam nut",
+           "TURNED AL ADAPTER\nM10 female → Ø22 spigot\n+ M10 jam nut",
            fs=4.5, color=C_JOINT, font=FONT, zorder=20)
 
     leader(ax2, bj_yd - ARM_OD / 2, arm_base_z_bj + 50,
@@ -1012,8 +1007,8 @@ def draw_sheet2():
                f"{WALKWAY_H}mm\nDECK HGT",
                offset=6, fs=5, font=FONT, right=True)
 
-    draw_dim_v(ax2, bj_yd - SOCKET_OD / 2 - 10, BEAM_Z_TOP, socket_top_z,
-               f"{int(socket_top_z - BEAM_Z_TOP)}mm\nJOINT",
+    draw_dim_v(ax2, bj_yd - SPRAY_JOINT_DOME_D / 2 - 10, BEAM_Z_TOP, stud_top_z,
+               f"{SPRAY_JOINT_H:g}mm\nJOINT",
                offset=6, fs=4.5, font=FONT)
 
     # ── Notes ────────────────────────────────────────────────────────────
@@ -2280,7 +2275,7 @@ def draw_sheet9():
     ax.add_patch(Rectangle((sx(HALF) - sz(55), sz(bz_top)), sz(55), sz(60),
                            fill=False, ec=C_FRAME, lw=1.2, zorder=8))
     leader(ax, sx(HALF), sz(bz_top + 60), sx(HALF - 880), sz(bz_top + 210),
-           "BALL-JOINT MOUNT @ CL (beam centre)\nØ20 SS ball · 4× SS self-tap into 3mm top wall",
+           "BALL-JOINT MOUNT @ CL (beam center)\nigus GFSM-10 38mm flange · 4× #10 SS self-drill, 26mm square",
            fs=6.2, color=C_FRAME, font=FONT, zorder=15)
 
     # ── symmetry / break at the centreline ────────────────────────────────────

@@ -653,10 +653,10 @@ PARTS: list[Part] = [
          url="https://www.mcmaster.com/90415A129/",
          spec="Ball-joint flange to the beam top wall (4 used). McMaster 90415A129: #10 × 1in 18-8 SS Phillips rounded-head drilling screw, No. 3 drill point, drills up to 0.140in (90415A129 datasheet) — clears the 1.6mm beam wall. $6.23/25 firm (2026-11-23).",
          datasheet="eng-specs/90415A129_18-8 Stainless Steel Phillips Rounded Head Drilling Screws.pdf"),
-    Part("spray-ball-joint", "M12 rod-end bearing, 303 stainless, PTFE-lined — McMaster 2988K15", "bearings-motion",
-         "spray", 1, "ea", 69.85, 69.85, "McMaster-Carr", part_no="2988K15", url="https://www.mcmaster.com/2988K15/",
-         dims="54 ctr × 30 wd × 16 thk", datasheet="eng-specs/2988K151_Corrosion-Resistant Ball Joint Rod End.pdf",
-         spec="McMaster drawing on file is numbered 2988K151 (dims match the 2988K15 catalog row; the drawing gives 29° swivel) — confirm the SKU at order. Multi-axis spray-arm articulation — McMaster 2988K15 corrosion-resistant ball-joint rod end: 303 stainless, PTFE liner (no lubrication), M12×1.75 right-hand male shank 33mm, 12mm bore, 54mm shank-center length, 30mm wide × 16mm thick, 27° ball swivel, 3,900 lb static radial. Chosen 2026-12-11 over the zinc/alloy-steel and nylon rows: the only stainless, lube-free M12 option, for the wet spray zone. $69.85 (catalog page 2026-12-11)."),
+    Part("spray-ball-joint", "Flange ball joint — igus igubal GFSM-10-AG-ES (4-hole flange, M10 stainless ball stud)", "bearings-motion",
+         "spray", 1, "ea", 26.91, 26.91, "igus", part_no="GFSM-10-AG-ES", url="https://www.igus.com/product/igubal_GFSM?artnr=GFSM-10-AG-ES",
+         dims="38×38 flange × 43.5", datasheet="eng-specs/IGU_DATA_GFSM-10-AG-ES_EN.pdf", modeled_const="SPRAY_JOINT_*",
+         spec="Multi-axis spray-arm articulation on the beam top (processing-tray §3.12). igus igubal GFSM-10-AG-ES (drawing on file): igumid G polymer housing (corrosion-free, no grease), stainless M10 ball stud with 16mm of thread (SW13), 40° max pivot; 38mm square flange 6.5mm thick (= the 1.5in beam top), 4× Ø5.3 holes on a 26mm square for the #10 self-drilling screws (spray-self-tap); 43.5mm flange-bottom → stud tip. Ratings: 600 N long-term / 1,200 N short-term compression, but only 70 N long-term / 140 N short-term TENSION along the stud — ease the bar, don't yank it. Chosen 2026-12-11 over a stainless rod end on a clevis (McMaster 2988K15, 3,900 lb). $26.91 (igus 2026-12-11)."),
     Part("spray-beam-clamp", "SS beam clamp plates (4, cut from 1× 1 ft 1/4 × 1-1/2in 304 flat bar)", "fasteners-hardware",
          "spray", 1, "1 ft bar", 17.97, 17.97, "McMaster-Carr", part_no="8992K581",
          url="https://www.mcmaster.com/8992K508-8992K581/",
@@ -667,10 +667,10 @@ PARTS: list[Part] = [
          spec="Arm tube — cold-drawn 6061-T6 (ASTM B210), 1.000in OD × 0.065in wall, ID 0.870in (Ø22.1); slit ~30mm at the bottom for the clamp-collar pinch onto the adapter's Ø22 spigot. Closest McMaster 6061 wall to 2mm (0.083in exists only in 2024, which corrodes in the wash chemistry; the 1/8in-wall 9056K36 has a Ø19 bore that will not pass the spigot). 2 ft (610mm) length: the ~500mm arm + ~110mm for the slit end and squaring. $22.58/2 ft (checked 2026-12-09). Drawing 9056K754: 1.000 ±0.035in OD × 0.065 ±0.004in wall, 0.870in nominal ID, 2 ft — the bore can run Ø21.0–23.2mm, so the adapter spigot is turned to the measured bore.",
          datasheet="eng-specs/9056K754_Multipurpose 6061 Aluminum Round Tube.pdf", note="2026-12-09: 9056K36 (1in × 1/8in wall, Ø19 bore) → 9056K75 (0.065in wall, Ø22.1 bore) to match the 2mm-wall design + the spigot."),
     Part("spray-arm-adapter", "Arm-to-stud adapter, turned 6061-T6 AL (anodized)", "aluminum",
-         "spray", 1, "ea", 12, 18, "Local fab", spec="Reducer coupling: M12×1.75 tapped bore (onto the ball-joint stud, locked with an M12 jam nut) → Ø22 nominal male spigot the slit arm tube (Ø22.1 nominal bore) slips over — turned to a slip fit on the MEASURED tube bore (9056K754 OD ±0.035in puts the bore anywhere in Ø21.0–23.2mm). ~40mm long; anodized to match the AL tube (galvanic). Turned one-off / est."),
-    Part("spray-arm-jamnut", "M12×1.75 jam nut, SS", "fasteners-hardware",
-         "spray", 1, "ea", 8.38 / 10, 8.38 / 10, "McMaster-Carr", spec="Locks the arm adapter on the ball-joint M12 stud. McMaster 90381A102: 18-8 SS thin-profile hex nut, M12×1.75 coarse — confirmed vs the 90381A102 PDF 2026-07-29 (matches the stud + arm-adapter bore). $8.38/pack of 10.", part_no="90381A102", url="https://www.mcmaster.com/90381A102/",
-         datasheet="eng-specs/90381A102_18-8 Stainless Steel Thin-Profile Hex Nut.pdf"),
+         "spray", 1, "ea", 12, 18, "Local fab", spec="Reducer coupling: M10×1.5 tapped bore (onto the igus GFSM-10 ball stud's 16mm thread, locked with an M10 jam nut) → Ø22 nominal male spigot the slit arm tube (Ø22.1 nominal bore) slips over — turned to a slip fit on the MEASURED tube bore (9056K754 OD ±0.035in puts the bore anywhere in Ø21.0–23.2mm). ~40mm long; anodized to match the AL tube (galvanic). Turned one-off / est."),
+    Part("spray-arm-jamnut", "M10×1.5 jam nut, SS", "fasteners-hardware",
+         "spray", 1, "pack of 10", 6, 10, "McMaster-Carr",
+         spec="Locks the arm adapter on the igus GFSM-10 ball stud (M10). 18-8 SS thin-profile (jam) hex nut, M10×1.5 coarse, 17mm across flats, ~5mm thick — the M10 sibling of the 90381A102 (M12) used before; SKU pending, est. $6–10 per pack of 10."),
     Part("spray-arm-collar", "Clamp-style shaft collar, 25mm/1\" bore, SS", "fasteners-hardware",
          "spray", 1, "ea", 28, 33, "Ruland", datasheet="eng-specs/OF-CL-16-A.pdf", spec="Over the slit arm-tube bottom; its integral clamp screw squeezes the 1in × 0.065in tube onto the adapter's Ø22 spigot — rotational adjust + lift-off for transport. Replaces the loose M6 pinch bolt. Confirm SKU/bore/price at order.", part_no="CL-16-ST", url="https://www.ruland.com/cl-16-st.html"),
     Part("spray-zip-ties", "Nylon zip ties, 8in (200mm)", "fasteners-hardware",
@@ -883,9 +883,9 @@ PARTS: list[Part] = [
          "electrical", 1, "ea", 12.88 / 25, 12.88 / 25, "McMaster-Carr", part_no="90822A620", url="https://www.mcmaster.com/90822A620/",
          spec="Fixes the bonding cable's container-end lug to the shell steel at a ground-to-bare-metal spot; #14 (Ø6.1mm) passes the lug's 1/4in hole. Same SKU as the side-panel L-bracket screws.",
          datasheet="eng-specs/90822A620_410 Stainless Steel Flanged Hex Head Drilling Screw.pdf"),
-    Part("ep-backing-panel", "EP plywood backing panel (18mm, ~425×1,425mm)", "timber-ply",
+    Part("ep-backing-panel", "EP plywood set (18mm): backboard ~425×1,425mm + 2 side lips, fascia, MPPT cross-member, battery shelf", "timber-ply",
          "electrical", 1, "cut from the shelf sheet", 0.0, 0.0, "shared (Plywood Cut Sheets)", part_no="302874373", url="https://www.homedepot.com/p/302874373",
-         spec='18mm UV-coated white hardwood ply, ~425×1,425mm backboard — the wall-mounted surface every EP '
+         spec='18mm UV-coated white hardwood ply, all cut from the chem-shelf sheet (Plywood Cut Sheets, Sheet E): the ~425×1,425mm backboard, the two side lips (the shelf-side one 225mm deep, a splash wall beside the chem shelf), the fascia, the MPPT cross-member and the pack-2 battery shelf. The backboard is the wall-mounted surface every EP '
               'component fixes to (MPPT on its forward sub-panel, battery bank, inverter, main + PV disconnects); '
               'the DC-distribution terminals (fuse block + busbars) sit in a small IP65 enclosure bolted to it. '
               'Add DIN rail + standoffs for the DIN gear. A backboard is finish-agnostic, so it is CUT FROM THE '

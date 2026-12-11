@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
 from tbs_constants import DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_WOOD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_H, PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR, SHELF_W, SHELF_DEPTH, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W, EP_COL_W, EP_H_HI, BA_H_LO
 import generate_corridor_water_panel as cwp                    # noqa: E402  (corridor ply piece dims — single source)
+from tbs_constants import BA_PACK_W, BA_D  # noqa: E402
 import generate_electrical_model as em                          # noqa: E402  (EP backboard notches — single source)
 import generate_lighttrap_model as lt                          # noqa: E402  (apron/stub bounding blanks — single source; 3D is authoritative)
 from tbs_drawing import draw_notes, leader                     # noqa: E402
@@ -97,7 +98,7 @@ CUTOUTS = {"EP electrical backboard": [(max(a0, em.EP_PLY_X0) - em.EP_PLY_X0, mi
 
 # ── EP electrical backboard — DERIVED from the electrical model's ply extents (single source: the
 #    gear-column geometry + a 12mm ply margin each side, matching generate_electrical_model.py).
-EP_BACK_W = _r5up(EP_COL_W + 24)                         # 365  — overlay blank: EP column + 12mm margin each side (364), rounded up
+EP_BACK_W = _r5up(EP_COL_W + 24)                         # 425  — overlay blank: EP column + 12mm margin each side (424), rounded up
 EP_BACK_H = _r5up((EP_H_HI - BA_H_LO) + 24)              # 1425 — overlay blank: gear span + 12mm top/bottom (1424), rounded up
 
 STOCK_8x4 = (1219, 2438)     # nominal 4'×8' sheet
@@ -153,13 +154,19 @@ GROUPS = [
         ]),
         dict(key="ep-backing-panel", stock=STOCK_HD, pieces=[
             ("EP electrical backboard", EP_BACK_W, EP_BACK_H, 1, "interior wall electrical backboard — MPPT / battery / inverter / disconnects / IP65 box (gear-column ply from the electrical model; finish-agnostic → shares the chem-shelf UV-white sheet)" + _cuts_note(CUTOUTS["EP electrical backboard"]).replace("valve cutout", "cantilever-plate notch")),
+            ("EP side lip, shelf side (splash wall)", em.EP_SPLASH_D, em.EP_LIP_H, 1, "−X side lip beside the chem shelf, as deep as the shelf — splash wall between the shelf chemistry and the DC gear; UV-white face toward the shelf, edges sealed; 9mm rebates for the fascia + MPPT cross-member"),
+            ("EP side lip, far side", em.EP_LIP_D, em.EP_LIP_H, 1, "+X side lip; 9mm rebates for the fascia + MPPT cross-member"),
+            ("EP fascia (switch panel)", em.EP_XM_W, em.EP_FASCIA_H, 1, f"carries the switch row (main · PV · Cct-E · pumps) + the interior E-stop; seated 9mm into both lips; {len(em.EP_FASCIA_HOLES)} drilled cable holes + the E-stop window"),
+            ("EP MPPT cross-member", em.EP_XM_W, em.EP_MPPT_XM_H, 1, f"MPPT 100/50 + the D/F relay block surface-mount on it; seated 9mm into both lips; {len(em.MPPT_XM_HOLES)} drilled PV-lead holes"),
+            ("EP battery shelf", BA_PACK_W, BA_D, 1, "carries the optional 2nd battery pack over pack 1"),
         ]),
     ]),
 ]
 
 # dims that DERIVE from a tbs_constants value (shown with a ᴰ marker in the schedule)
 _DERIVED = {PINHOLE_W, PINHOLE_HALF, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NEAR_W, APR_FAR_W, APR_STRIP_H,
-            SHELF_W, SHELF_DEPTH, EP_BACK_W, EP_BACK_H,
+            SHELF_W, SHELF_DEPTH, EP_BACK_W, EP_BACK_H, em.EP_SPLASH_D, em.EP_LIP_H, em.EP_LIP_D, em.EP_XM_W, em.EP_FASCIA_H, em.EP_MPPT_XM_H,
+            BA_PACK_W, BA_D,
             _YW, _BW, BACK_H, SHIRT_H, SPINE_W, SPINE_H, LOWSP_W, LOWSP_H,
             cwp.SHIRT_CLEAT_W, cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H,
             PUMPRUN_FAR_H, PUMPRUN_NEAR_H, PUMPRUN_UP_H, PUMPRUN_FAR_UP_H, MOUTH_W, MOUTH_H, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W}

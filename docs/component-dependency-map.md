@@ -211,7 +211,7 @@ AC isolation/GFCI/equipotential-bonding: [Electrical §7.6](electrical-report.md
 | Parameter | Value | Constant |
 |-----------|-------|----------|
 | Electrical panel left edge X | <!-- BEGIN cdm:EP_X -->1,829<!-- END cdm:EP_X -->mm | `EP_X` |
-| Panel width | <!-- BEGIN cdm:EP_W -->300<!-- END cdm:EP_W -->mm | `EP_W` |
+| Panel width | <!-- BEGIN cdm:EP_W -->400<!-- END cdm:EP_W -->mm | `EP_W` |
 | Panel height range | 900–1,500mm | `EP_H_LO`, `EP_H_HI` |
 | Battery bank left edge X | <!-- BEGIN cdm:BA_X -->1,835<!-- END cdm:BA_X -->mm | `BA_X` |
 | Battery bank width | <!-- BEGIN cdm:BA_W -->138<!-- END cdm:BA_W -->mm | `BA_W` |

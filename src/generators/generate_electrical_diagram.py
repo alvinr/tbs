@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, Circle
 import os
-from tbs_constants import MSW_DX, MSW_BOX_W, MSW_BOX_H, MSW_BOX_ZC, MSW_BOX_EAR_SPAN, TOGGLE_BUSH_D, TOGGLE_D
+from tbs_constants import MSW_DX, MSW_BOX_ZC
 from tbs_constants import ESTOP_BTN_D, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, EP_ESTOP_DX, EP_ESTOP_Z, IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, draw_pipe_path, LBL_BG
@@ -1590,14 +1590,47 @@ def draw_sheet4():
     print("  → electrical-sheet4.png  Done.")
 
 
+def _mirror_panel(ax, x0, x1):
+    """Mirror everything drawn inside the panel band [x0, x1] about its center so the elevation reads as seen from INSIDE,
+    facing the board (the operator's view). Callout labels and the schedule outside the band stay put; a leader keeps its
+    label and only its tip moves; in-band text keeps its glyphs (only its anchor moves, ha swapped)."""
+    import matplotlib.transforms as mtrans
+    M = x0 + x1
+    inb = lambda x: x0 <= x <= x1
+    flip = mtrans.Affine2D().scale(-1, 1).translate(M, 0) + ax.transData
+    for ln in ax.lines:
+        xs = list(ln.get_xdata())
+        if any(inb(x) for x in xs):
+            ln.set_xdata([M - x if inb(x) else x for x in xs])
+    for pa in ax.patches:
+        ext = pa.get_path().get_extents(pa.get_patch_transform())
+        if inb((ext.x0 + ext.x1) / 2):
+            pa.set_transform(flip)
+    swap = {"left": "right", "right": "left"}
+    for t in ax.texts:
+        if hasattr(t, "xy"):                                    # annotation: tip + (optional) text anchor
+            tip_in = inb(t.xy[0])
+            if tip_in:
+                t.xy = (M - t.xy[0], t.xy[1])
+            tx, ty = t.xyann
+            if inb(tx) or (tip_in and tx < x0):                 # a callout of a panel part moves to the right of the panel with it
+                t.xyann = (M - tx, ty)
+                t.set_ha(swap.get(t.get_ha(), t.get_ha()))
+        else:
+            x, y = t.get_position()
+            if inb(x):
+                t.set_position((M - x, y))
+                t.set_ha(swap.get(t.get_ha(), t.get_ha()))
+
+
 def draw_sheet5():
     """SHEET 5 — Main Panel Layout + Fuse Schedule.
 
     TRUE-SCALE front elevation (mm, equal aspect) of the EP panel (plywood backboard; DC terminals in an IP65 enclosure) —
     mirrors the 3D model's `power_core` arrangement (MPPT, the A-G blade-fuse stack,
     +/- busbars, rotary main disconnect, Circuit-C master pump switch) — with the
-    internal feed one-line and a fuse schedule. BOTH axes are real mm: panel-relative X (0 = panel left = EP_X),
-    Z = real height. Component sizes/positions read from tbs_constants (same as the 3D).
+    internal feed one-line and a fuse schedule. BOTH axes are real mm: panel-relative X (0 = EP_X), Z = real height; drawn
+    in world X, then mirrored (_mirror_panel) so it reads as the operator sees it from inside. Component sizes/positions read from tbs_constants (same as the 3D).
     """
     from tbs_constants import EP_RISER_X, EP_RISER_W, EP_RISER_JOG_Z
     from tbs_constants import (IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_LO, EP_H_HI, EP_W, EP_COL_W, EP_X, MPPT_W, MPPT_H,
@@ -1629,7 +1662,7 @@ def draw_sheet5():
                                 fc="#F4F6F8", ec=C_OUT, lw=1.8, zorder=2))
     ax.text(EP_COL_W / 2, eh1 + 95, "EP PANEL — FRONT ELEVATION\n(reach-optimized · plywood backboard)",
             ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=TITLE_COL)
-    draw_dim_v(ax, EP_COL_W + 48, BA_H_LO, eh1, f"{eh1 - BA_H_LO}mm", right=True)
+    draw_dim_v(ax, -48, BA_H_LO, eh1, f"{eh1 - BA_H_LO}mm", right=False)   # left of the panel: the callouts sit right of it
     draw_dim_h(ax, 0, EP_COL_W, BA_H_LO - 45, f"{EP_COL_W}mm", above=False)
 
     # ── Battery stack (bottom-left, set-and-forget): pack 1 on the pad, optional pack 2 on a ply shelf ──
@@ -1655,7 +1688,8 @@ def draw_sheet5():
     ax.add_patch(R((_ix, INVERTER_Z), INVERTER_W, INVERTER_H, fc="#404848", ec=C_OUT, lw=1.0, zorder=4))
     ax.text(_ix + INVERTER_W / 2, INVERTER_Z + INVERTER_H / 2, "INVERTER\n12->120V\n(terminals up)", ha="center", va="center", fontsize=5.0, color="white", fontweight="bold", zorder=5)
 
-    # ── Disconnect cluster (EP_DISC_Z) — main · master · PV · interior E-stop, grouped + reachable ──
+    # ── Fascia switch row (EP_DISC_Z) — start-up order 1-4 facing the board: main · PV · Cct-E · pumps; E-stop below ──
+    from tbs_constants import EP_MAIN_DX, CCTE_DISC_DX
     dz = EP_DISC_Z
     _h6 = DISCONNECT_D / 2                                # Blue Sea 6006: square body + rotary knob (dial + paddle)
 
@@ -1663,27 +1697,21 @@ def draw_sheet5():
         ax.add_patch(R((cx - _h6, cz - _h6), DISCONNECT_D, DISCONNECT_D, fc="#D43A2F", ec=C_OUT, lw=1.1, zorder=5))
         ax.add_patch(mpatches.Circle((cx, cz), M6006_DIAL_D / 2, fc="#C0202A", ec=C_OUT, lw=0.7, zorder=5.5))
         ax.add_patch(R((cx - M6006_PADDLE_W / 2, cz - M6006_DIAL_D / 2), M6006_PADDLE_W, M6006_DIAL_D, fc="#A81A22", ec=C_OUT, lw=0.5, zorder=5.6))
-    _m6006(55, dz)
-    ax.text(55, dz - _h6 - 4, "MAIN DISC.", ha="center", va="top", fontsize=4.2, fontweight="bold", color="#D43A2F", zorder=6)
-    msw_w, msw_h = MSW_BOX_W, MSW_BOX_H                   # 6515N11 box, ears up/down, 8002K77 toggle seen end-on
-    msw_x, msw_z = MSW_DX - msw_w / 2, MSW_BOX_ZC - msw_h / 2
-    _ear = (MSW_BOX_EAR_SPAN - msw_h) / 2
-    for ez in (msw_z - _ear, msw_z + msw_h):
-        ax.add_patch(R((msw_x + 6, ez), msw_w - 12, _ear, fc="#8A8F94", ec=C_OUT, lw=0.6, zorder=5))
-    ax.add_patch(R((msw_x, msw_z), msw_w, msw_h, fc="#8A8F94", ec=C_OUT, lw=1.1, zorder=5))
-    ax.add_patch(mpatches.Circle((MSW_DX, MSW_BOX_ZC), TOGGLE_BUSH_D / 2, fc="#B8BCC0", ec=C_OUT, lw=0.6, zorder=6))
-    ax.add_patch(mpatches.Circle((MSW_DX, MSW_BOX_ZC), TOGGLE_D / 2, fc="#C0202A", ec="none", zorder=7))
-    ax.text(MSW_DX, msw_z + 7, "MSTR", ha="center", va="center", fontsize=4.0, color="white", fontweight="bold", zorder=7)
-    msw_h = msw_z + msw_h - dz                            # box top, measured from the cluster row (feed + riser land here)
+    _m6006(EP_MAIN_DX, dz)
+    ax.text(EP_MAIN_DX, dz - _h6 - 4, "MAIN DISC.", ha="center", va="top", fontsize=4.2, fontweight="bold", color="#D43A2F", zorder=6)
+    _m6006(MSW_DX, MSW_BOX_ZC)                            # master pump switch: Blue Sea 6010 dual circuit (same m-Series body)
+    ax.text(MSW_DX, MSW_BOX_ZC - _h6 - 4, "PUMPS", ha="center", va="top", fontsize=4.2, fontweight="bold", color="#D43A2F", zorder=6)
+    msw_x, msw_w, msw_h = MSW_DX - _h6, 2 * _h6, _h6         # body left edge / width; feed lands on its top (from the row)
     _pvx = PV_DISC_X - EP_X
-    _m6006(_pvx + 35, PV_DISC_Z + 35)
-    ax.text(_pvx + 35, PV_DISC_Z + 35 + _h6 + 4, "PV DISC.", ha="center", va="bottom", fontsize=4.4, color="#D43A2F", fontweight="bold", zorder=6)
+    _m6006(_pvx, PV_DISC_Z + 35)
+    ax.text(_pvx, PV_DISC_Z + 35 - _h6 - 4, "PV DISC.", ha="center", va="top", fontsize=4.4, color="#D43A2F", fontweight="bold", zorder=6)
     ax.add_patch(R((EP_ESTOP_DX - ESTOP_PLATE_W / 2, EP_ESTOP_Z - ESTOP_PLATE_H / 2), ESTOP_PLATE_W, ESTOP_PLATE_H,
                    fc="#B0B0B8", ec=C_OUT, lw=0.8, zorder=5))
     ax.add_patch(mpatches.Circle((EP_ESTOP_DX, EP_ESTOP_Z), ESTOP_BTN_D / 2, fc="#C42B1C", ec=C_OUT, lw=1.0, zorder=6))
     ax.text(EP_ESTOP_DX, EP_ESTOP_Z, "E", ha="center", va="center", fontsize=4.6, color="white", fontweight="bold", zorder=7)
-    ax.plot([20, 320], [dz - 8, dz - 8], color=C_OUT, lw=0.6, ls=(0, (3, 2)), zorder=3)
-    leader(ax, 55, dz + 35, LCX, 1020, "Reachable disconnect cluster\n(main · master · PV · E-stop)", fs=5.6, color=C_DIM, ha="right")
+    for n, sx in enumerate((EP_MAIN_DX, _pvx, CCTE_DISC_DX, MSW_DX), 1):     # start-up order, engraved on the fascia
+        ax.text(sx, dz + 48, str(n), ha="center", va="bottom", fontsize=6, fontweight="bold", color=C_OUT, zorder=6)
+    leader(ax, MSW_DX - 25, dz + 20, LCX, 1020, "Fascia switch row in start-up order\n1 main · 2 PV · 3 Cct-E · 4 pumps (shut down 4→1)", fs=5.6, color=C_DIM, ha="right")
 
     # ── IP65 enclosure (fuse block 5026 + busbars + charge fuse) at chest height ──
     ax.add_patch(R((IP65_ENCL_X, IP65_ENCL_Z0), IP65_ENCL_W, IP65_ENCL_H, fc="none", ec="#8A9AA8", lw=1.0, ls=(0, (4, 2)), zorder=3))
@@ -1720,19 +1748,18 @@ def draw_sheet5():
         ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color=ccol[c], lw=1.1, zorder=7)
     for pts in em.return_points().values():                # − returns onto the negative-bus screws
         ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color="#202020", lw=0.6, ls=(0, (3, 1)), zorder=7)
-    for c in ("C1", "C2"):                                 # down circuits off the bottom-edge screws
-        x, _, z = em.FUSE_POS[c]
-        ax.plot([x + ox, x + ox], [z, IP65_ENCL_Z0], color=ccol[c], lw=1.1, zorder=7)
-    ax.add_patch(R((em.INV_FUSE_X0 + ox, em.INV_FUSE_Z0), ANL_BLK_W, ANL_BLK_L, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))   # Cct E: own 5005 + 6006
+    for nm, pts in em.shore_lead_points().items():          # shore charger's factory leads → slot 10 + the − bus
+        ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color="#C0392B" if "red" in nm else "#202020", lw=0.9, zorder=7)
+    ax.add_patch(R((em.INV_FUSE_X0 + ox, em.INV_FUSE_Z0), ANL_BLK_W, ANL_BLK_L, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))   # Cct E: 5005 below the fascia, 6006 on it
     _h6e = M6006_FACE / 2
     ax.add_patch(R((em.INV_DISC_CX - _h6e + ox, em.INV_DISC_CZ - _h6e), M6006_FACE, M6006_FACE, fc="#D43A2F", ec=C_OUT, lw=0.7, zorder=5))
-    ax.plot([em.POS_BUS_STUD_X[1] + ox, em.INV_DOWN_X + ox, em.INV_DOWN_X + ox, em.INV_FUSE_XC + ox],
-            [em.EP_H_LO + BUSBAR_POS_DZ + BUSBAR_H / 2 - 10, em.EP_H_LO + BUSBAR_POS_DZ + BUSBAR_H / 2 - 10, em.INV_FUSE_STUD_Z[0], em.INV_FUSE_STUD_Z[0]], color=ccol["E"], lw=1.1, zorder=7)
-    leader(ax, em.INV_DISC_CX + ox, em.INV_DISC_CZ, LCX, 900, "Cct E: own 40A 5005 ANL + 6006 disconnect\n(sub-plate) → inverter, 8 AWG", fs=5.6, color=C_DIM, ha="right")
+    for pts in em.cct_e_pos_points().values():
+        ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color=ccol["E"], lw=1.1, zorder=7)
+    leader(ax, em.INV_DISC_CX + ox, em.INV_DISC_CZ, LCX, 900, "Cct E: 6006 disconnect (3rd in the row)\n+ 40A 5005 ANL below the fascia → inverter, 8 AWG", fs=5.6, color=C_DIM, ha="right")
     ax.add_patch(R((em.RM_X0 + ox, em.RM_Z0), RELAY_MOD_W, RELAY_MOD_H, fc="#3A3F48", ec=C_OUT, lw=0.8, alpha=0.85, zorder=7.6))
     ax.text(em.RM_X0 + ox + RELAY_MOD_W / 2, em.RM_Z0 + RELAY_MOD_H / 2, "RELAYS D·F", ha="center", va="center", fontsize=3.6,
             color="white", fontweight="bold", zorder=7.7)
-    leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, "Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots (6 used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, f"Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots ({len(FUSEBLK_SLOT)} used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.RIB_X["A"] + ox, top - 25, LCX, 1290, "A·B out the top edge as a ribbon (D·F via the relays\non the MPPT cross-member); − returns (dashed) onto the − bus", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.FUSE_POS["C1"][0] + ox, IP65_ENCL_Z0 + 6, LCX, 1135, "C1·C2 out the bottom edge", fs=5.6, color=C_DIM, ha="right")
     bbp, bbn = eh0 + BUSBAR_POS_DZ, eh0 + BUSBAR_NEG_DZ
@@ -1761,22 +1788,20 @@ def draw_sheet5():
 
     # ── feed one-line ──
     _mcx = _mx + MRBF_L / 2
-    ax.plot([_mcx, _mcx, 55], [MRBF_Z + MRBF_H, dz - _h6 - 20, dz - _h6 - 20], color="#8B1A1A", lw=1.5, zorder=3)   # batt(+) via MRBF → main disc
-    varrow(ax, 55, dz - _h6 - 20, dz - _h6, col="#8B1A1A", lw=1.5)
-    ax.text(_mcx + 8, (MRBF_Z + MRBF_H + dz) / 2, "(+) 2/0 · MRBF 200A", ha="left", va="center", fontsize=4.6, color="#8B1A1A", fontweight="bold", rotation=90, zorder=5)
-    _mfx = em.MAIN_FEED_X + ox                            # disc → +bus: −X under the box, up its −X end onto the −X stud
-    ax.plot([55, 55, _mfx, _mfx, 15], [dz + _h6, em._FBLK_Z0 - 18, em._FBLK_Z0 - 18, bbp + BUSBAR_H / 2,
-             bbp + BUSBAR_H / 2], color="#8B1A1A", lw=1.3, zorder=7.5)
+    for pts, lw in ((em.battery_pos_points(), 1.5), (em.main_feed_points(), 1.3)):   # batt(+) via MRBF → main disc → (+) bus
+        ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color="#8B1A1A", lw=lw, zorder=3)
+    ax.text(_mcx + 8, (MRBF_Z + MRBF_H + em.MAIN_RUN_Z) / 2, "(+) 2/0 · MRBF 200A", ha="left", va="center", fontsize=4.6, color="#8B1A1A", fontweight="bold", rotation=90, zorder=5)
     ax.text(24, bbp + 85, "→ (+) bus", ha="left", va="bottom", fontsize=4.6, color="#8B1A1A")
-    c_cx = em.FUSE_POS["C1"][0] + ox                      # Cct-C1 bottom-edge screw
-    ax.plot([c_cx, c_cx, msw_x + msw_w / 2], [base_z, dz + msw_h, dz + msw_h], color=C_CCT_C1, lw=1.3, zorder=3)  # fuse C → master sw
+    for cc in ("C1", "C2"):                                # fuse C1/C2 → master sw
+        pts = em.cct_c_line_points(cc)
+        ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color={"C1": C_CCT_C1, "C2": C_CCT_C2}[cc], lw=1.3, zorder=3)
     _cfx = em.C_FEED_X + ox                               # switched Cct C feed rises in front of the block to the riser
     ax.plot([msw_x + msw_w / 2, _cfx], [dz + msw_h, dz + msw_h], color=C_CCT_C1, lw=1.4, zorder=7.5)
     varrow(ax, _cfx, dz + msw_h, eh1 + 18, col=C_CCT_C1, lw=1.4)
     ax.text(EP_RISER_X - EP_X - EP_RISER_W / 2 - 6, eh1 + 62, "→ ceiling → pumps (Sheet 4)", ha="right", va="bottom", fontsize=5.0, color=C_CCT_C1, fontweight="bold")
 
     # ── Fuse schedule table (right, same mm coordinate space) ──
-    tx = 500
+    tx = EP_COL_W + 640                                  # right of the callout column
     th = eh1 - 50                                        # header Z
     ax.text(tx, eh1 + 80, "FUSE SCHEDULE — BLUE SEA 5026  (Cct A–G)", ha="left",
             va="bottom", fontsize=8.5, fontweight="bold", color=TITLE_COL)
@@ -1803,12 +1828,13 @@ def draw_sheet5():
         "· Charge: PV array → MPPT 100/50 → busbars.  Layout mirrors the 3D model; ratings per Sheet 1.",
     ], tx, botline - 50, spacing=32, fs=6, wrap=60, width=700)
 
-    ax.set_xlim(-600, 1230)
+    _mirror_panel(ax, -20, EP_COL_W + 20)                 # operator's view: from inside, facing the board
+    ax.set_xlim(-130, tx + 830)
     ax.set_ylim(-60, 1720)   # headroom below the panel (bottom at BA_H_LO-12=148) for the title block
 
     title_block(ax, "SHEET 5 OF 9",
                 drawing_title="MAIN PANEL — LAYOUT",
-                subtitle="True-scale front elevation · feed one-line · fuse schedule",
+                subtitle="True-scale front elevation, viewed from inside facing the board · feed one-line · fuse schedule",
                 scale_note="True scale · mm (equal aspect)",
                 doc_id="TBS-ELEC", height=0.07)
 

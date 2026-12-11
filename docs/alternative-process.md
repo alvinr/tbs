@@ -283,7 +283,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 **Starting positions (before filling)**
 
-- [ ] A0.1.1 — Check the **master pump switch** (Electrical Panel) is OFF.
+- [ ] A0.1.1 — Check the **master pump switch** (EP fascia switch 4) is OFF.
 - [ ] A0.1.2 — Check drain-pump switches **S-05** and **S-03** (near-upper side board) are OFF.
 - [ ] A0.1.3 — Open the IBC-3 draw valve **BV-14**, on the near support board in the corridor.
 - [ ] A0.1.4 — Close **BV-15** (IBC-4 draw, at the corridor mouth, beside BV-07); it opens only to pump out Waste (ATU.17).
@@ -693,11 +693,11 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 #### A5.2 End of Day
 - [ ] A5.2.1 — Seal Part A and Part B in their dark bottles, away from combustibles (§6.5). ◆
 - [ ] A5.2.2 — Switch OFF the **evaporative cooler** (circuit E).
-- [ ] A5.2.3 — Switch OFF the **master pump switch** (circuit C).
+- [ ] A5.2.3 — Switch OFF the **master pump switch** (switch 4, circuit C).
 - [ ] A5.2.4 — Switch OFF the **ventilation fans** (circuits A and B).
 - [ ] A5.2.5 — Switch OFF the **safelight** (circuit D).
 - [ ] A5.2.6 — Switch OFF the **white light** (circuit F).
-- [ ] A5.2.7 — Disconnect the **solar inputs** at the MPPT controller.
+- [ ] A5.2.7 — Open switch 2, the **PV disconnect**. Leave switch 1 (main) closed for the safelight standby and shore charging.
 - [ ] A5.2.8 — Leave the **shore charger** connected overnight if available.
 
 #### A5.3 Securing the Container Overnight
@@ -738,7 +738,7 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.12 — Cap the other exterior **ventilation duct stubs**.
 - [ ] A5.5.13 — Drain the **cooler reservoir** completely.
 - [ ] A5.5.14 — Unplug and stow the **cooler's cord**.
-- [ ] A5.5.15 — Open the **Circuit-E disconnect** (Blue Sea 6006, the red knob low on the EP's right edge).
+- [ ] A5.5.15 — Open switch 3, the **Circuit-E disconnect**.
 - [ ] A5.5.16 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] A5.5.17 — Release the **clamp bar** on each left film rail (TL + BL).
 - [ ] A5.5.18 — Lift each **rail** straight up out of its saddles.

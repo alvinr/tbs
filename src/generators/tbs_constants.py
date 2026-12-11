@@ -735,7 +735,7 @@ INVERTER_Z   = 205     # bottom Z (mm) — clear of the near-walkway cantilever 
 INVERTER_W   = 181.3   # width along X (mm), over the feet
 INVERTER_H   = 259.9   # height (mm), incl. the DC terminals at the top
 INVERTER_D   = 84.4    # protrusion from the backboard (Yd, mm)
-INVERTER_X   = 1829 + 340 - 6 - INVERTER_W   # 1981.7 — left edge X (mm): flush with the EP column's right lip = EP_X + EP_COL_W − 6 − W (EP_X/EP_COL_W defined below; asserted there)
+INVERTER_X   = 1829 + 400 - 6 - INVERTER_W   # 2041.7 — left edge X (mm): flush with the EP column's right lip = EP_X + EP_COL_W − 6 − W (EP_X/EP_COL_W defined below; asserted there)
 
 # Circuit E power — the Hessaire MC18M draws 85W AC; on the 12V battery bus through the
 # 12V→120V inverter that is 85 ÷ 0.88 efficiency = 97W. COMPUTED so the bus draw can't drift
@@ -784,12 +784,12 @@ PP_DUPLEX   = (227, PP_INLET[1] + PP_INLET[3] / 2 - PP_INLET_COVER[1] / 2 - PP_C
                46, 84)              # 1-gang duplex cutout: CENTER x, y (71), w, h
 
 # ── Pinhole wall face (Y = 0, shadow-free) ────────────────────────────────────
-EP_X       = 1829    # electrical panel/column left edge X (mm) — set so the column right edge
-                     # (EP_X + EP_COL_W = 2169) sits at the widened-walkway right overhang limit
-                     # (cantilever X2069 + 100mm max grate overhang); clears the pinhole (X2399).
+EP_X       = 1829    # electrical panel/column left edge X (mm). The column right edge (EP_X + EP_COL_W = 2229)
+                     # sits inside the widened walkway band (X1055–3083); the BV-05 handle swing (X2252) is the
+                     # next thing to the right, so the column can't grow past ~+20 more. Clears the pinhole (X2399).
                      # The transport-stay anchor follows: `wall_anchors()` clamps its right edge
                      # to ≤ EP_X−15 (X≤1814) so it stays clear of the column. [walkway-punchout fit]
-EP_W       = 300     # electrical panel width (mm)
+EP_W       = 400     # electrical panel width (mm) — the column, = EP_COL_W (asserted below)
 EP_H_LO    = 1150    # IP65 enclosure / fuse-busbar zone bottom Z (mm) — REACH RE-LAY: dropped from 1500
                      # so the Blue Sea 5026 fuse block sits at chest height (serviceable, no stool). The
                      # disconnect cluster is below (EP_DISC_Z), the MPPT above (to EP_H_HI). [was 1500/1650/900]
@@ -815,20 +815,17 @@ CABLE_CLIP_SP = 450   # max cable support spacing (mm) — ABYC E-11: conductors
 # ── EP skinny-column layout (2026-07-06) — the EP is a tall NARROW column shifted left so it fits
 # inside the cantilever-limited widened walkway (column right edge = cantilever X2069 + 100mm = X2169);
 # the transport-stay anchor (X≤1814) follows it, the pinhole is at X2399. The packs stack at its foot, the inverter beside them.
-EP_COL_W     = 340                         # EP column width (mm) — fits the two side-by-side battery packs between its lips
+EP_COL_W     = 400                         # EP column width (mm), 2026-12-11 widened 340 → 400 for working room (right edge X2229)
+assert EP_W == EP_COL_W
 EP_POST_Z    = 520                         # contactor bottom Z: over the inverter's terminals (Z416), right of the battery stack
 CONTACTOR_X  = EP_X + 150                  # contactor left edge X — overhangs the 29mm stack↔inverter cable gap so the + link rises straight in
 SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H = 105, 60, 190   # Victron Blue Smart IP65 12/15 (eng-specs/Folder-A5-Blue-Smart-IP65-Charger-120V…pdf): 60 × 105 × 190mm
 SHORE_CHG_X, SHORE_CHG_Z = EP_X + 6, BA_STACK_TOP + 14 + BA_POST_CLR   # over the stack, 50mm above pack 2's posts
 assert EP_X + 6 <= BA_X and BA_X + BA_W < INVERTER_X and INVERTER_X + INVERTER_W <= EP_X + EP_COL_W - 6, "stack + inverter must sit between the EP side lips"
-PV_DISC_X    = EP_X + 165                  # PV array-disconnect X (operator-reach switch)
-EP_RISE_X_M  = PV_DISC_X + 35              # (−) 2/0 cable riser lane: under the PV disconnect's center, between its two PV feed legs and past fuse F (fuse E sits at the old EP_X+140 lane)
-EP_NEG_LANE_X = EP_X + 311                 # battery − 2/0 riser: right edge of the column, outside the IP65 box (X≤+296)
-EP_DISC_Z    = 1045                        # disconnect cluster row Z — main + master + PV disconnects grouped, reachable (~chest)
-PV_DISC_Z    = EP_DISC_Z                    # PV array-disconnect — in the disconnect cluster row
+EP_NEG_LANE_X = EP_X + EP_COL_W - 29       # battery − 2/0 riser: right edge of the column, outside the IP65 box (X≤+296)
+EP_DISC_Z    = 1080                        # fascia switch row Z — main · PV · Cct-E · pumps in start-up order, chest height
+PV_DISC_Z    = EP_DISC_Z - 35               # PV array-disconnect mount Z (its body is centred at PV_DISC_Z + 35 = the row)
 EP_CTRL_FACE_YD = 100                       # EP access-panel (fascia) front face Yd — the E-stop + master switch mount here (wired from behind)
-EP_ESTOP_DX  = 270                          # interior E-stop center X from EP_X (right of the PV disconnect, inside the right lip at +334)
-EP_ESTOP_Z   = EP_DISC_Z + 20               # interior E-stop center Z (in the disconnect cluster row)
 
 # ── Solar array — 3× 200W mono on a 30° ground tilt frame (electrical 3D model) ──
 # Ground-placed on the pinhole-wall exterior side (Yd<0), right edge held at SOLAR_ARRAY_X_R (clear of the pinhole
@@ -891,6 +888,17 @@ BUSBAR_L, BUSBAR_W, BUSBAR_H    = 155, 20, 31.75    # + / − distribution busba
 BUSBAR_NEG_DZ, BUSBAR_POS_DZ   = 138.5, 172.5      # (−) / (+) busbar bottom above EP_H_LO: the ceiling ribbon jogs +X under the (−) bar (Z ≤ 1285), the (+) top ends 1mm inside the IP65 lid
 # Blue Sea 6006 m-Series ON/OFF switch (main + PV disconnects), eng-specs/M_Switch_Knob.pdf + 6006_web_version.pdf:
 M6006_FACE, M6006_BODY_D, M6006_KNOB_L = 74.93, 45.58, 38.76   # square face · body depth · knob proud of the body
+# EP fascia switch row (2026-12-11), one row in START-UP order read left → right facing the board (= −X): 1 main disconnect,
+# 2 PV disconnect, 3 Cct-E (cooler) disconnect, 4 Cct-C master pump switch (Blue Sea 6010 dual-circuit — the same m-Series body);
+# shut down 4 → 1. The E-stop sits alone below the row. Four 74.93mm bodies + 3 gaps, centered between the side lips.
+EP_SW_GAP    = 20                                                  # clear gap between switch bodies
+EP_SW_MARGIN = (EP_COL_W - 12 - 4 * M6006_FACE - 3 * EP_SW_GAP) / 2   # lip → first / last body
+EP_MAIN_DX   = EP_COL_W - 6 - EP_SW_MARGIN - M6006_FACE / 2        # 1 — main disconnect center X from EP_X
+PV_DISC_DX   = EP_MAIN_DX - M6006_FACE - EP_SW_GAP                 # 2 — PV disconnect
+PV_DISC_X    = EP_X + PV_DISC_DX
+CCTE_DISC_DX = PV_DISC_DX - M6006_FACE - EP_SW_GAP                 # 3 — Cct-E disconnect
+EP_ESTOP_DX  = PV_DISC_DX - 26                                     # interior E-stop, alone below the row (its trip line clear of the MRBF, its link clear of the AC line)
+EP_ESTOP_Z   = EP_H_LO - 230                                       # interior E-stop center Z
 M6006_DIAL_D, M6006_PADDLE_W = 50, 16                          # knob dial Ø + grip paddle width (scaled from the knob drawing)
 DISCONNECT_D = M6006_FACE                                       # face size the 2D panel sheets draw
 CONTACTOR_W, CONTACTOR_D, CONTACTOR_H = 95.25, 51.56, 138.94  # Blue Sea ML-RBS 7700 (eng-specs/7700_7702_7622_7623.jpg), studs down
@@ -1007,10 +1015,10 @@ DSW_GLAND_INSET = 22                                 # each gland's center this 
 # eng-specs/6515N11_Machine-Mount Submersible Enclosure.pdf: body 2.05 × 1.97in, 1.38in deep, 3.26in across the ears; inside
 # 1.58 × 1.50 × 1.16in) turned ears UP/DOWN so it fits the 75mm gap. Inside depth = the toggle body depth, so the terminals
 # reach the wiring through a window in the box back + fascia (C1/C2 feeds + the switched feed land behind the fascia).
-MSW_DX = 130                                         # box center X from EP_X
+MSW_DX = CCTE_DISC_DX - M6006_FACE - EP_SW_GAP          # 4 — master pump switch (Blue Sea 6010) center X from EP_X
 MSW_BOX_W, MSW_BOX_H, MSW_BOX_D = 50, 52, 35         # body width (X) × height (Z) × depth off the fascia (Yd)
 MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T = 83, 6              # ear-to-ear (Z) · ear plate thickness at the back (scaled from the 6515N11 side view)
-MSW_BOX_ZC = EP_DISC_Z + 42                          # box center Z (1087) — ears Z1046–1128 inside the fascia (Z1000–1145)
+MSW_BOX_ZC = EP_DISC_Z                               # master pump switch center Z — on the switch row
 
 # ── Chemistry prep tap (pinhole wall, tees off blue supply line) ─────────────
 TAP_X          = 1130    # tap X (mm) — relocated LEFT of the shelf (battery bank is to the right) [rev13; was 3729]
@@ -1823,6 +1831,14 @@ SPRAY_BAR_N_NOZZLES  = int(SPRAY_BEAM_SPAN // SPRAY_BAR_NOZZLE_PITCH) + 1  # = 4
 SPRAY_BAR_HOSE_L     = 4000        # flexible hose length BV-06 to bar (mm) — reserved (spec; shopping-list ref)
 SPRAY_BAR_FEED_Z     = SPRAY_BAR_Z_BOT + SPRAY_BAR_BEAM_H // 2  # = 41mm — feed end cap center @ low corner
 SPRAY_BAR_SLIT_W     = 30          # walkway slit width for pole passage (mm)
+# Spray-arm joint — igus igubal GFSM-10-AG-ES 4-hole flange bearing with a stainless M10 ball stud
+# (eng-specs/IGU_DATA_GFSM-10-AG-ES_EN.pdf): flange h 38 square (= the 1.5in beam top), A1 6.5 thick, holes N Ø5.3 on an
+# m 26 square (#10 self-drillers into the beam top wall), Ag 43.5 flange-bottom → stud tip, thread l6 16, 40° max pivot.
+# The housing dome + ball sizes are not on the drawing — scaled from the product image.
+SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T = 38, 6.5
+SPRAY_JOINT_HOLE_PITCH, SPRAY_JOINT_HOLE_D = 26, 5.3
+SPRAY_JOINT_H, SPRAY_JOINT_STUD_D, SPRAY_JOINT_THREAD_L = 43.5, 10, 16
+SPRAY_JOINT_DOME_D, SPRAY_JOINT_BALL_Z = 24, 13                    # dome Ø · ball center above the flange bottom (scaled)
 
 # ── External fill/drain ports — far end wall bulkhead fittings (rev 5) ───────
 # 2" NPT bulkhead unions through container far end wall (X=C_LEN face).

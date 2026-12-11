@@ -15,7 +15,7 @@ All prices USD.
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,475 | $4,835 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $7,881 | $9,176 |
-| 6. Electrical — power, circuits, wiring | $4,198 | $4,451 |
+| 6. Electrical — power, circuits, wiring | $4,193 | $4,446 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,598 | $3,465 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$31,323** | **~$39,711** |
+| **TOTAL (base build + 50-print run)** | **~$31,318** | **~$39,706** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -194,14 +194,13 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [LED Profiles 981 slimline channel + diffuser, 8 ft (×7)](https://ledprofiles.com/collections/all-led-channels/products/slimline-ultra-low-profile-led-channel-981-series) (981ASL) | 7 8ft length | LED Profiles | electrical | $189 |
 | [LED strip connectors + 12V PWM dimmers (Circuits G + D)](https://www.superbrightleds.com/ldk-8a-12-24-volt-dc-single-color-led-dimmer) (LDK-8A) | 1 lot | Super Bright LEDs | electrical | $32 |
 | [Lighting relay — McMaster 9672K112 (12V, 40A SPST-NO, tab mount, partial surge suppression)](https://www.mcmaster.com/9672K112/) (9672K112) | 2 ea | McMaster-Carr | electrical | $28 |
-| [Master pump switch (Circuit C) — McMaster 8002K77 wet-location toggle, DPST On-Off maintained, IP68](https://www.mcmaster.com/8002K77-8002K53/) (8002K77) | 1 ea | McMaster-Carr | electrical | $36 |
-| [Master pump switch enclosure — McMaster 6515N11 machine-mount polycarbonate box, IP67](https://www.mcmaster.com/6515N11/) (6515N11) | 1 ea | McMaster-Carr | electrical | $15 |
+| [Master pump switch (Circuit C) — Blue Sea 6010 m-Series dual-circuit ON/OFF battery switch](https://powerwerx.com/bluesea-6010-dual-battery-switch) (6010-BSS) | 1 ea | Powerwerx | electrical | $46 |
 | [MC4 bulkhead passthrough pairs, IP67 panel-mount](https://powerwerx.com/mc4-bulkhead-passthrough-solar-input) (MC4-Bulkhead) | 3 pair | Powerwerx | electrical | $9 |
 | [MPPT charge-line fuse — 60A ANL + holder](https://powerwerx.com/blue-sea-5005-anl-fuse-block-cover) (5005-BSS) | 1 ea | Powerwerx | electrical | $43 |
 | [NEMA 5-15R weatherproof inlet (flush power panel)](https://www.amazon.com/dp/B0CLDC8X5J) (B0CLDC8X5J) | 1 ea | Amazon | electrical | $10 |
 | [PG-7 cord grip — McMaster 69915K47 (pull-switch boxes)](https://www.mcmaster.com/69915K47/) (69915K47) | 3 ea | McMaster-Carr | electrical | $11 |
 | [Pull-chain ceiling switch — McMaster 6969N11 (one per lighting relay coil)](https://www.mcmaster.com/6969N11/) (6969N11) | 2 ea | McMaster-Carr | electrical | $19 |
-| [Pull-switch box — McMaster 6515N11 (same as the master switch enclosure)](https://www.mcmaster.com/6515N11/) (6515N11) | 2 ea | McMaster-Carr | electrical | $30 |
+| [Pull-switch box — McMaster 6515N11](https://www.mcmaster.com/6515N11/) (6515N11) | 2 ea | McMaster-Carr | electrical | $30 |
 | [Pump distribution block — Blue Sea 2312 Common 150A BusBar](https://powerwerx.com/blue-sea-2312-common-150a-busbar) (2312-BSS) | 1 ea | Powerwerx | electrical | $29 |
 | [PV cable 10 AWG + MC4 connectors (11 ft extension pair)](https://signaturesolar.com/11ft-10awg-pv-wire-extension-black-red/) (1534034) | 1 lot | Signature Solar | electrical | $30 |
 | [Relay socket with 5 wire leads — McMaster 8228K14](https://www.mcmaster.com/8228K14/) (8228K14) | 2 ea | McMaster-Carr | electrical | $25 |
@@ -209,7 +208,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [SBL COB 12V red LED safelight strip, 5m reel (Circuit D)](https://www.superbrightleds.com/led-strips-and-bars/5m-rgb-single-color-cob-led-strip-light-cob-series-led-tape-light-ip20-24v-red-green-blue+color-red+volts-12~vdc) (STN-B-BRED-O12A-08F5M-12V) | 1 reel | Super Bright LEDs | electrical | $90 |
 | [Sealed wet-zone connectors — 6× Amphenol AT (Deutsch DT-compatible) 2-pin pairs (pump circuits)](https://www.waytekwire.com/product/amphenol-sine-systems-at04-2p-blu-2-way-connector) (AT04-2P-BLU / AT06-2S-BLU) | 1 lot | Waytek Wire | electrical | $42 |
 | [Shore-charger output fuse — 20A ATO blade in the 5026's slot 10](https://www.waytekwire.com/item/47020/) (47020) | 1 ea | Waytek Wire | electrical | $0 |
-| **electrical-distribution subtotal** | | | | **$2,609–$2,629** |
+| **electrical-distribution subtotal** | | | | **$2,604–$2,624** |
 
 ### electrical-power
 
@@ -577,7 +576,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 85 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,398–$7,801 |
-| McMaster-Carr | 151 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,969–$4,970 |
+| McMaster-Carr | 149 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,918–$4,919 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 27 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,395–$3,252 |
 | US Plastic Corp | 16 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,865 |
@@ -588,8 +587,8 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Renogy | 3 | electrical-power | $1,077–$1,167 |
 | American Grating | 1 | plastics-sheet | $830–$1,050 |
 | Commercial tilt-bed hire | 1 | fabrication-labor | $300–$800 |
+| Powerwerx | 10 | electrical-distribution, electrical-power | $703 |
 | The Cary Company | 2 | plumbing-fittings | $677 |
-| Powerwerx | 9 | electrical-distribution, electrical-power | $657 |
 | SoCal reconditioner | 1 | water-equipment | $600 |
 | Metals Depot | 4 | aluminum, steel-structural | $442–$510 |
 | Inverter Supply | 2 | electrical-distribution, electrical-power | $396 |

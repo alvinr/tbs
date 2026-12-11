@@ -45,7 +45,7 @@ from tbs_draw import *            # shared drawing/material primitives (Phase 0 
 
 # Subsystem → tag map (also drives tag creation order).
 TAGS = ["Shell", "Shell Floor", "Shell Far", "Walkways", "Processing Tray",
-        "Pinhole", "Optical Cone", "Film Plane", "Combined Plate",
+        "Pinhole", "Optical Cone", "Image Cone", "Film Plane", "Combined Plate",
         "Pivot Axle", "Spray Bar", "Plumbing Panel",
         "IBC Stack", "IBC Rack", "Light Trap", "Electrical", "Shelf",
         "Light Seal", "Lighting", "Evap Cooler", "Water Hookups", "Fans",
@@ -115,6 +115,30 @@ def scene_label_tag(scene):
     return f"Labels {scene}"
 
 
+def image_cone_geom():
+    """(apex, circle center, radius) of the image cone: the pinhole to the circle on the film plane that just
+    circumscribes the film rectangle — the image circle the film actually needs (the pinhole's full image circle
+    is larger and fades at its edge)."""
+    apex = (PH_X, PH_INBOARD, PH_H)
+    corners = [(FP_X_L, 0), (FP_X_R, 0), (FP_X_R, FP_H), (FP_X_L, FP_H)]
+    r = max(math.hypot(x - PH_X, z - PH_H) for x, z in corners)
+    return apex, (PH_X, FP_Y, PH_H), r
+
+
+def image_cone(n=96):
+    """Dashed wireframe CONE (Film Plane scene only): the image circle on the film plane + 4 generator lines from the
+    pinhole, on its own "Image Cone" tag (dashed like the optical pyramid)."""
+    apex, (cx, cy, cz), r = image_cone_geom()
+    pts = [(cx + r * math.cos(2 * math.pi * i / n), cy, cz + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    ring = ", ".join(f"[{mm(x)},{mm(y)},{mm(z)}]" for x, y, z in pts + pts[:1])
+    gens = "\n".join(f"  edges << ge.add_line([{mm(apex[0])},{mm(apex[1])},{mm(apex[2])}], [{mm(x)},{mm(y)},{mm(z)}])"
+                     for x, y, z in pts[::n // 4])
+    return "\n".join([
+        "  # Image Cone", "  grp = ents.add_group", '  grp.name = "IMAGE CIRCLE cone"', "  ge = grp.entities", "  edges = []",
+        f"  edges.concat(ge.add_edges({ring}))", gens,
+        '  lyr = model.layers["Image Cone"]', "  edges.each { |e| e.layer = lyr if e.is_a?(Sketchup::Edge) }", ""])
+
+
 def scene_labels(scene_groups):
     """{scene: ruby} — each grouped scene's own callouts, on its OWN tag so a scene names only what it shows. Reuses
     each sub-model's label list (part- and point-anchored callouts land on the same geometry here; a sub-model's
@@ -131,9 +155,11 @@ def scene_labels(scene_groups):
         return '\n'.join(f'anc = Geom::Point3d.new({mm(x)}, {mm(y)}, {mm(z)})\n'
                          f'txt = entities.add_text("{t}", anc, Geom::Vector3d.new({leader_vec(dx, dy, dz)}))\n'
                          f'txt.layer = model.layers["Labels"] rescue nil' for x, y, z, t, dx, dy, dz in rows)
+    _, cone_c, cone_r = image_cone_geom()
     vent = [r for r in OVERVIEW_POINT_LABELS if r[3].startswith(("FAN A", "FAN B", "EVAP COOLER", "CCT-E INVERTER"))]
     src = {
-        "Film Plane & Pinhole": [fp.labels(), ruby_component_label(*OVERVIEW_LABELS[0]), pts(OVERVIEW_POINT_LABELS[:1])],
+        "Film Plane & Pinhole": [fp.labels(), ruby_component_label(*OVERVIEW_LABELS[0]), pts(OVERVIEW_POINT_LABELS[:1]),
+                                 pts([(cone_c[0], cone_c[1], cone_c[2] + cone_r, f"IMAGE CIRCLE (cone) — Ø{2 * cone_r:.0f}mm\\ncircumscribes the film; the pinhole's full\\nimage circle is larger + fades at its edge", 0, -300, 350)])],
         "Water Systems": [pw.labels_ruby(), ibc.ibc_labels(), sb.spraybar_labels()],
         "Electrical Systems": [em.elec_labels()],
         "Hinge Panel & Drum": [lt.lighttrap_labels()],
@@ -692,6 +718,7 @@ def generate_ruby():
         component("Processing Tray", "Processing Tray", pw.processing_tray()),
         component("Pinhole Assembly", "Pinhole", pinhole_assembly()),
         component("Optical Cone", "Optical Cone", optical_cone()),
+        component("Image Cone", "Image Cone", image_cone()),
         component("Film Plane Mechanism", "Film Plane", fp.film_plane_mechanism()),
         component("FP Combined Corner Plates", "Combined Plate", wm.fp_combined_corner_plates()),
         component("Panel & Pivot Axle", "Pivot Axle", lt.panel_pivot()),
@@ -733,7 +760,7 @@ def generate_ruby():
 
     # Grouped scenes — related subsystems together (Shell shown as context).
     scene_groups = [
-        ("Film Plane & Pinhole", ["Pinhole", "Optical Cone", "Film Plane", "Combined Plate"]),
+        ("Film Plane & Pinhole", ["Pinhole", "Optical Cone", "Image Cone", "Film Plane", "Combined Plate"]),
         ("Water Systems", ["Processing Tray", "Spray Bar", "Plumbing Panel",
                            "IBC Stack", "IBC Rack", "Shelf", "Water Hookups",
                            "Water Plumbing"]),
@@ -791,6 +818,7 @@ model.pages.to_a.each {{ |p| model.pages.erase(p) }}
 begin
   ds = model.line_styles["Dash"] || model.line_styles["Dot"]
   model.layers["Optical Cone"].line_style = ds if ds
+  model.layers["Image Cone"].line_style = ds if ds
 rescue StandardError
 end
 
@@ -831,6 +859,7 @@ model.active_view.camera = Sketchup::Camera.new(eye, ctr, Z_AXIS)
 # Overview — everything visible, every label tag OFF; listed first.
 model.layers["Labels"].visible = false if model.layers["Labels"]
 {hide_scene_labels}
+model.layers["Image Cone"].visible = false   # the image cone shows in the Film Plane scene only
 ovp = model.pages.add("Overview"); ovp.use_camera = true
 
 # Grouped scenes — just the group's subsystems: no container walls or floor (Overview + Labeled show the box).
@@ -845,6 +874,7 @@ model.layers.each {{ |l| l.visible = true }}
 # Labeled — Overview view + callouts on the major system components, listed LAST.
 model.active_view.camera = Sketchup::Camera.new(eye, ctr, Z_AXIS)
 model.layers["Labels"].visible = true if model.layers["Labels"]
+model.layers["Image Cone"].visible = false
 olp = model.pages.add("Labeled"); olp.use_camera = true
 model.layers["Labels"].visible = false if model.layers["Labels"]
 

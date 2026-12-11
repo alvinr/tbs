@@ -1014,6 +1014,7 @@ while (x = st.pop)
   unless e.name.to_s.empty? || e.hidden?
     b = Geom::BoundingBox.new
     ents.grep(Sketchup::Face).each { |f| f.vertices.each { |v| b.add(tt * v.position) } }
+    ents.grep(Sketchup::Edge).each { |g| g.vertices.each { |v| b.add(tt * v.position) } } if b.empty? && e.name.to_s =~ /cone/i   # wireframe guides (edges only)
     gs << [e.name, [b.min.x.to_mm, b.min.y.to_mm, b.min.z.to_mm, b.max.x.to_mm, b.max.y.to_mm, b.max.z.to_mm]] unless b.empty?
   end
   ents.each { |c| st << [c, tt] }

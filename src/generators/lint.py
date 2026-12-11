@@ -960,6 +960,8 @@ _OVERVIEW_BUILDER_ALLOW = {
     "far_wall":           "container-level geometry (sealed end wall); overview-level",
     "pinhole_assembly":   "the camera's pinhole — no dedicated sub-model; overview-level",
     "optical_cone":       "the camera's optical cone — overview-level",
+    "image_cone":         "the image-circle cone guide (Film Plane scene) — overview-level, like optical_cone",
+    "image_cone_geom":    "the image cone's apex / circle — feeds image_cone + its scene label",
     "electrical":         "COMPOSITION wrapper over em.* (target pattern — composes, not duplicates)",
     "ep_external_wiring": "COMPOSITION wrapper over em.*",
     "lighting_wiring":    "COMPOSITION wrapper over em.*",

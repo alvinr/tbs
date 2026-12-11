@@ -67,7 +67,8 @@ def pieces():
     x, _, l, d = wm.near_removable_rect()
     raw = [("Near — door-end removable band", _rect(l, d))]
     liftout_x = min(wm.ov.WALKWAY_NEAR_LIFTOUT_X_R, wm.WK_NEAR_WIDE_XL)
-    raw.append(("Near — fixed, bump-out integral", _norm(wm.near_fixed_deck_pts(liftout_x))))
+    for sfx, pts in wm.near_fixed_deck_panels(liftout_x):
+        raw.append((f"Near — fixed, {sfx}", _norm(pts)))
     _, _, l, d = wm.far_deck_rect()
     raw.append(("Far deck", _rect(l, d)))
     raw.append(("Left lift-out — punch-out + notch integral", _norm(wm.left_liftout_pts(), swap=True)))

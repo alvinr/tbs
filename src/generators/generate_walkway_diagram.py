@@ -62,6 +62,7 @@ from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_legend
 from tbs_constants import BA_D, C_LEN, C_WID, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_GRATE_CLIP_PITCH, WALKWAY_BRACKET_H, WALKWAY_BRACKET_UPPER_BOLT_Z, WALKWAY_BRACKET_T, WALKWAY_BRACKET_SPACING, WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T, WALKWAY_REINF_W_WIDE, WALKWAY_REINF_H_WIDE, WALKWAY_GUSSET_REACH, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_DX_WIDE, WALKWAY_BRACKET_BOLT_Z_LO, WALKWAY_BRACKET_ARM_H, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, IBC_COL_X, IBC_W, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, RAIL_X_L, RAIL_X_R, PH_X, WALKWAY_BRACKET_ARM_Z0, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, NEAR_GRATE_HOLES, PROC_OPEN_X_L, PROC_OPEN_X_R, PROC_OPEN_YD_N, PROC_OPEN_YD_F, PROC_OPEN_AREA, PANEL_FLOOR_GAP, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_W, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_X0, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_FOOT_BOLT_DX, LEFT_WK_CANT_FOOT_BOLT_DY, FLOOR_PLATE_T, LEFT_WK_CANT_ARM_Z0, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, SPRAY_BAR_Z_BOT, SPRAY_BAR_Z_TOP, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_MAX_OVERHANG, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X0, SPRAY_BAR_SLIT_W, EP_X, EP_W, BA_X, BA_W, EVAP_W, EVAP_D, EVAP_STOW_X, EVAP_STOW_YD, DIAGRAMS_DIR
 from tbs_constants import SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_W, SOLAR_PANEL_T, SOLAR_STOW_X0, SOLAR_STOW_FOAM, SOLAR_REST_FACE_YD, SOLAR_REST_RAIL_T, SOLAR_REST_RAIL_OVER, SOLAR_REST_LOW_X0, EVAP_WEIGHT_KG
+from tbs_constants import WALKWAY_TRANSITION_PLATE_W, WALKWAY_TRANSITION_PLATE_T
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
 from tbs_constants import tray_rim_top_z, spray_beam_top_z, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T, WALL_SLEEVE_OD, WALL_SLEEVE_ID, WALL_SLEEVE_L
 
@@ -148,7 +149,7 @@ def sheet1():
     WXR = WALKWAY_NEAR_WIDE_X_R
     WW  = WALKWAY_NEAR_WIDE_W    # 500
     # Snap bump-out edges to actual bracket positions (ribs)
-    _all_brkt = np.arange(LXR + WALKWAY_BRACKET_SPACING / 2,
+    _all_brkt = np.arange(LXR + WALKWAY_BRACKET_SPACING // 2,
                           TR + W, WALKWAY_BRACKET_SPACING)
     _wide_brkt = [bx for bx in _all_brkt if WXL <= bx <= WXR]
     WXL_B = _wide_brkt[0]  if _wide_brkt else WXL  # first widened bracket
@@ -179,7 +180,7 @@ def sheet1():
             # Near/far walkways: brackets along the long wall (Yd=0 or Yd=C_WID)
             x_start = wx
             x_end = wx + ww
-            brkt_xs = np.arange(x_start + WALKWAY_BRACKET_SPACING / 2,
+            brkt_xs = np.arange(x_start + WALKWAY_BRACKET_SPACING // 2,
                                 x_end, WALKWAY_BRACKET_SPACING)
             for bx in brkt_xs:
                 is_wide = (name == "NEAR"
@@ -472,7 +473,7 @@ def sheet1():
     # Find two adjacent bracket positions on near walkway for dimensioning
     # Match the drawn near-walkway bracket grid: markers start at LXR + spacing/2 (the walkway
     # origin, X=580), NOT the tray-left TL — otherwise the dim sits offset from the ribs.
-    brkt_x0 = LXR + WALKWAY_BRACKET_SPACING / 2
+    brkt_x0 = LXR + WALKWAY_BRACKET_SPACING // 2
     brkt_x1 = brkt_x0 + WALKWAY_BRACKET_SPACING
     draw_dim_h(ax, brkt_x0, brkt_x1, -40,
                f"{WALKWAY_BRACKET_SPACING}mm BRACKET SPACING (TYP.)",
@@ -493,7 +494,7 @@ def sheet1():
     ], C_LEN - 1525, C_WID + PAD_Y_TOP - 2850, pad=35, col_w=1400, font=FONT)
 
     # ── Notes ────────────────────────────────────────────────────────────────
-    n_brackets_near = len(np.arange(LXR + WALKWAY_BRACKET_SPACING / 2,
+    n_brackets_near = len(np.arange(LXR + WALKWAY_BRACKET_SPACING // 2,
                                      TR, WALKWAY_BRACKET_SPACING))
     n_brackets_total = n_brackets_near * 2  # near + far only (no right brackets)
     notes = [
@@ -2354,7 +2355,8 @@ def sheet8():
     GRATE_T  = WALKWAY_GRATE_T        # 25mm grating thickness
     CLIP_W   = 24                     # M saddle clip width in Yd
     CLIP_L   = 2 * BAR_PITCH + BAR_W  # clip spans 2 bearing bars
-    BEARING_PLATE_W = 40              # bearing plate width in X
+    BEARING_PLATE_W = WALKWAY_TRANSITION_PLATE_W   # bearing plate width in X
+    BEARING_PLATE_T = WALKWAY_TRANSITION_PLATE_T
     BEARING_PLATE_L = ARM_LEN         # bearing plate length in Yd (= arm)
     TRAY_LIP = PROC_TRAY_YD_NEAR     # 80mm
 
@@ -2404,7 +2406,7 @@ def sheet8():
                  (ARM_LEN), (BRKT_T),
                  fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))
     ax.text((ARM_LEN / 2), (-BRKT_T / 2 - 5),
-            f"BRACKET ARM (10mm × {ARM_LEN}mm)",
+            f"BRACKET ARM (3×1×0.120in TUBE × {ARM_LEN}mm)",
             ha="center", va="top", fontsize=5.5, color=C_DIM,
             **FONT, zorder=20)
 
@@ -2425,7 +2427,7 @@ def sheet8():
                  zorder=6))
     leader(ax, (BEARING_PLATE_L + 5), (bp_x0 + BEARING_PLATE_W / 2),
            (BEARING_PLATE_L + 20), (bp_x0 + BEARING_PLATE_W / 2 + 60),
-           f"BEARING PLATE\n{BEARING_PLATE_W}×{BEARING_PLATE_L}×5mm\n(WELDED TO ARM)",
+           f"BEARING PLATE\n{BEARING_PLATE_W}mm × {BEARING_PLATE_L}mm × {BEARING_PLATE_T}mm\n(WELDED TO ARM)",
            color=C_DIM, fs=5.5, ha="left", va="bottom",
            arrow_style="-|>", font=FONT)
 
@@ -2564,13 +2566,13 @@ def sheet8():
     # ── Notes ────────────────────────────────────────────────────────────────
     notes = [
         "NOTES:",
-        f"1. TRANSITION BRACKET: {BRKT_T}mm ARM PLATE, {ARM_LEN}mm REACH (WIDENED DESIGN)",
-        f"2. BEARING PLATE: {BEARING_PLATE_W}×{BEARING_PLATE_L}×5mm FLAT BAR WELDED TO ARM TOP",
+        f"1. TRANSITION BRACKET: WIDENED BRACKET, 3×1 TUBE ARM, {ARM_LEN}mm REACH, ARM SET DOWN {BEARING_PLATE_T}mm",
+        f"2. BEARING PLATE: {BEARING_PLATE_W}mm × {BEARING_PLATE_L}mm × {BEARING_PLATE_T}mm FLAT BAR WELDED TO ARM TOP (TOP = DECK SEAT LEVEL)",
         f"3. WIDENED GRATING (500mm) ENDS AT BRACKET — STANDARD (300mm) BEGINS",
         f"4. 316 SS HOLD-DOWN CLIPS CLAMP THE GRP PANEL, RETAINED BY SS BOLT",
         f"5. GRATING SECTIONS BUTT AT BEARING PLATE — NO OVERLAP",
         f"6. OUTER 200mm OF BRACKET ARM EXPOSED ON STANDARD SIDE",
-        f"7. TRANSITION BRACKETS AT X≈1156mm AND X≈2526mm",
+        f"7. TRANSITION BRACKETS AT X{WALKWAY_NEAR_WIDE_X_L}mm AND X{WALKWAY_NEAR_WIDE_X_R}mm",
     ]
     draw_notes(ax, notes, (YD_LO + 440), (SHOW_X - 10),
                spacing=(7), fs=5.5, title_fs=6, color=C_DIM,
@@ -2602,11 +2604,10 @@ def sheet9():
     nxl = WALKWAY_LEFT_X + WALKWAY_W                 # 470 — near deck start
     nxr = WALKWAY_RIGHT_X                            # 4329 — near deck end
     W, WW = WALKWAY_W, WALKWAY_NEAR_WIDE_W           # 300, 500
-    WXL, WXR = WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R   # 1055, 3083
+    WXL, WXR = WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R   # the two transition brackets
     slit_cx = int((PROC_OPEN_X_L + PROC_OPEN_X_R) / 2)       # 2399 — pole slit / pinhole X
-    stations = list(np.arange(nxl + WALKWAY_BRACKET_SPACING / 2, nxr, WALKWAY_BRACKET_SPACING))
+    stations = list(np.arange(nxl + WALKWAY_BRACKET_SPACING // 2, nxr, WALKWAY_BRACKET_SPACING))
     wide_st = [s for s in stations if WXL <= s <= WXR]        # the 5 widened ribs
-    ovh = WALKWAY_MAX_OVERHANG                       # 100 — deck overhang past the end bracket
 
     x0, x1 = 620, 3560
     fig, ax = plt.subplots(figsize=(17, 8.4))
@@ -2687,9 +2688,6 @@ def sheet9():
     draw_dim_v(ax, WXL - 90, 0, WW, f"{WW}mm", offset=20, fs=5.5, right=False, lbl_bg=True, font=FONT)
     draw_dim_v(ax, nxl + 100, 0, W, f"{W}mm", offset=20, fs=5.5, right=False, lbl_bg=True, font=FONT)
     draw_dim_h(ax, WXL, WXR, WW + 60, f"{int(WXR - WXL)}mm BUMP-OUT (X{WXL}-{WXR})", offset=6, fs=6.5, font=FONT)
-    # 100mm deck overhang past the end widened brackets
-    draw_dim_h(ax, WXL, wide_st[0], -110, f"{ovh}mm ovh", offset=20, fs=5.5, above=False, font=FONT)
-    draw_dim_h(ax, wide_st[-1], WXR, -110, f"{ovh}mm ovh", offset=20, fs=5.5, above=False, font=FONT)
     # rib spacing between two widened brackets
     draw_dim_h(ax, wide_st[0], wide_st[1], -110,
                f"{int(WALKWAY_BRACKET_SPACING)}mm rib", offset=20, fs=5.5, above=False, font=FONT)
@@ -2700,7 +2698,8 @@ def sheet9():
         f"1. Widens {W}->{WW}mm over X{WXL}-{WXR} ({int(WXR - WXL)}mm) — standing room at the",
         "   wall-mounted EP panel + battery bank and full room for spray-bar work.",
         f"2. Carried by {len(wide_st)} WIDENED wall-cantilever brackets (10mm plate, 500mm arm,",
-        f"   4× M12) at {int(WALKWAY_BRACKET_SPACING)}mm ribs; deck overhangs the end brackets {ovh}mm.",
+        f"   4× M12) at {int(WALKWAY_BRACKET_SPACING)}mm ribs; the end two are the TRANSITION brackets",
+        f"   (Sheet 8): the widened panel butts the standard panels on a {WALKWAY_TRANSITION_PLATE_W}mm bearing plate.",
         f"3. Extended a 2nd rib toward the IBC so the operator has a full bay PAST the",
         f"   spray-bar pole slit (X{slit_cx}).",
         "4. Standard 300mm-arm brackets flank it. Widened-bracket section on Sheet 7;",
@@ -2736,7 +2735,7 @@ def sheet10():
     GRP_MAX = 3048                                 # 10 ft molded panel length
     slit_c = PH_X - (WALKWAY_LEFT_X + WALKWAY_W)   # slit X within the near/far piece
     # Spray-slit support: the grate on EACH side of the slit bears on the flanking wall bracket.
-    _st = list(np.arange((WALKWAY_LEFT_X + WALKWAY_W) + WALKWAY_BRACKET_SPACING / 2,
+    _st = list(np.arange((WALKWAY_LEFT_X + WALKWAY_W) + WALKWAY_BRACKET_SPACING // 2,
                          PROC_TRAY_X_L + PROC_TRAY_W, WALKWAY_BRACKET_SPACING))
     flL = max(s for s in _st if s < PH_X) - (WALKWAY_LEFT_X + WALKWAY_W)   # left flanking bracket (within-piece X)
     flR = min(s for s in _st if s > PH_X) - (WALKWAY_LEFT_X + WALKWAY_W)   # right flanking bracket

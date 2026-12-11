@@ -1685,9 +1685,8 @@ WALKWAY_RIGHT_W   = WALKWAY_RIGHT_X_R - WALKWAY_RIGHT_X       # = 245mm  — act
 # operating room. CANTILEVER-LIMITED: the grate may overhang the outer widened brackets by at most
 # WALKWAY_MAX_OVERHANG. rev 2026-07-23b: extended a SECOND rib toward the IBC (cantilever X2983+100 =
 # 3083) so the operator has a full bay of standing room past the spray bar / pinhole (X2399) on the IBC
-# side. It now runs X1055–3083 (cantilever X1155−100 to X2983+100). This reclassifies the X2983 near
-# bracket std→widened (wide 4→5, near-std 4→3). The EP column right edge (EP_X + EP_COL_W = 2169) sits
-# INSIDE the band; the chem shelf (X1180-1780) sits inside with a 125mm margin on its left. The slit
+# side. The EP column (to X2229) sits INSIDE the band; the chem shelf's left 85mm (X1180–1265) sits over the
+# standard 300mm deck. The slit
 # cuts only to the tray lip (Yd=80), not the full depth.
 WALKWAY_NEAR_WIDE_W   = 500             # widened section width (mm)
 WALKWAY_MAX_OVERHANG  = 100             # max grate cantilever past an end bracket (deflection to be checked)
@@ -1697,8 +1696,12 @@ _SLIT_CX = (_NX0 + WALKWAY_RIGHT_X) // 2                # spray bar slit center 
 SPRAY_BEAM_X_L  = PROC_TRAY_X_L + 30                    # = 310mm — beam left end (30mm off the tray rim)
 SPRAY_BEAM_X_R  = PROC_TRAY_X_R - 30                    # = 4599mm — beam right end
 SPRAY_BEAM_SPAN = SPRAY_BEAM_X_R - SPRAY_BEAM_X_L       # = 4289mm — spray beam runs the FULL tray width; nozzles span it end-to-end (90° down-jets clear the overhead grate)
-WALKWAY_NEAR_WIDE_X_L = _CANT0 + CONTAINER_RIB_SPACING - WALKWAY_MAX_OVERHANG      # 1055 = cantilever 1155 − 100
-WALKWAY_NEAR_WIDE_X_R = _CANT0 + 5 * CONTAINER_RIB_SPACING + WALKWAY_MAX_OVERHANG  # 3083 = cantilever 2983 + 100 (rev 2026-07-23b: +2nd rib toward the IBC)
+# The widened section is its OWN grate panel, butted on the outer widened brackets: each width change lands ON a
+# bracket (2nd and 6th stations), carried by a transition bearing plate welded on that arm (rev 2026-12-11).
+WALKWAY_NEAR_WIDE_X_L = _CANT0 + CONTAINER_RIB_SPACING          # 1265 — left transition bracket
+WALKWAY_NEAR_WIDE_X_R = _CANT0 + 5 * CONTAINER_RIB_SPACING      # 3093 — right transition bracket
+WALKWAY_TRANSITION_PLATE_W = 40     # transition bearing plate, X (flat bar on the arm top; the two grate ends butt on it)
+WALKWAY_TRANSITION_PLATE_T = 5      # its thickness — the transition arm is set down by this so the deck stays level
 WALKWAY_WIDE_BRACKET_T = 10             # widened bracket plate thickness (mm) — heavier than std 8mm
 WALKWAY_WIDE_BRACKET_H = 200            # widened bracket vertical leg height (mm) — taller for 4-bolt pattern
 # ── Muslin-drop notches (rev 2026-07-23) ──

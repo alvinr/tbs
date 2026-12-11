@@ -210,12 +210,10 @@ def walkway_decks():
     # transport (distinct color) — the panel/cage underside sweeps the near deck there, so it
     # lifts out with the left walkway rather than dropping the grate (#8). The rest is fixed.
     # Removable door-end band (near_x_l..X950) lifts out for transport — its own piece by design.
-    # The rest of the near deck is ONE continuous fixed piece with the EP/battery bump-out
-    # integral (no butt joints at the widening) — shared helper so it can't drift from overview.
+    # The rest is three fixed panels butted on the transition brackets — shared helper with the overview.
     liftout_x = min(ov.WALKWAY_NEAR_LIFTOUT_X_R, WK_NEAR_WIDE_XL)   # X950 (sweep X≈896 +50mm)
     parts.append(near_removable_deck())
-    parts.append(near_fixed_deck_grate("Walkway Near (fixed, bump integral)",
-                                          liftout_x, GRATE_Z, t, C_WALKWAY))
+    parts.append(near_fixed_deck_grate("Walkway Near (fixed)", liftout_x, GRATE_Z, t, C_WALKWAY))
 
     # Far deck.
     parts.append(far_deck())
@@ -231,7 +229,7 @@ def walkway_decks():
 
 # ── Wall cantilever brackets, with the EXTERIOR brace + bolt-throughs ────────
 
-def _cantilever_parts(nm, x, wall_yd, sign, reach, wide):
+def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False):
     """Geometry for ONE wall-cantilever bracket: interior mounting plate + arm +
     under-gusset, an EXTERIOR reinforcing plate, and the M12 through-bolts (hex
     heads outside). `wide` selects the widened EP/battery-zone spec.
@@ -263,6 +261,8 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide):
     arm_w = k.WALKWAY_BRACKET_ARM_W_WIDE if wide else k.WALKWAY_BRACKET_ARM_W   # 76.2 / 50.8 (X)
     arm_d = k.WALKWAY_BRACKET_ARM_H                 # 25.4 (Z depth)
     arm_bot = k.WALKWAY_BRACKET_ARM_Z0             # 89.6 (grate bottom − arm depth)
+    if transition:                                   # set down so plate top = the other arms' tops (deck level)
+        arm_bot -= k.WALKWAY_TRANSITION_PLATE_T
     rch = WK_NEAR_WIDE_W if wide else reach         # arm reach (500mm widened deck)
     rw  = k.WALKWAY_REINF_W_WIDE if wide else REINF_W   # exterior reinf plate W
     rh  = k.WALKWAY_REINF_H_WIDE if wide else REINF_H   #                       H
@@ -280,6 +280,10 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide):
     y_arm = (wall_yd + b) if sign > 0 else (wall_yd - rch)   # plate front .. outboard
     parts.append(ruby_box(f"{nm} arm", x - arm_w / 2, y_arm, arm_bot,
                           arm_w, rch - b, arm_d, color=C_STEEL))
+    if transition:   # the two grate ends butt on this flat bar, welded centered on the arm top
+        pw = k.WALKWAY_TRANSITION_PLATE_W
+        parts.append(ruby_box(f"{nm} transition plate", x - pw / 2, y_arm, arm_bot + arm_d,
+                              pw, rch - b, k.WALKWAY_TRANSITION_PLATE_T, color=C_STEEL))
     # gusset triangle bracing the arm from below — same X as the arm (directly under
     # it, push −b), and its back edge butts the plate's container-facing face so the
     # gusset→plate joint reads as a clean edge (not passing through the plate)
@@ -349,8 +353,9 @@ def cantilevers(which="both"):
     for label, wall_yd, sign, reach in sides:
         for i, x in enumerate(stations, 1):
             wide = (label == "Near" and WK_NEAR_WIDE_XL <= x <= WK_NEAR_WIDE_XR)
-            nm = f"Cantilever {label} {i}" + (" (widened)" if wide else "")
-            parts += _cantilever_parts(nm, x, wall_yd, sign, reach, wide)
+            trans = label == "Near" and x in (WK_NEAR_WIDE_XL, WK_NEAR_WIDE_XR)
+            nm = f"Cantilever {label} {i}" + (" (transition)" if trans else " (widened)" if wide else "")
+            parts += _cantilever_parts(nm, x, wall_yd, sign, reach, wide, trans)
     return '\n'.join(parts)
 
 
@@ -728,25 +733,27 @@ def fp_combined_corner_plates():
     return '\n'.join(parts)
 
 
-def near_fixed_deck_pts(x0):
-    """Outline (x, yd) of the fixed near deck with its integral bump-out — shared by the 3D and the GRP cut plan."""
+def near_fixed_deck_panels(x0):
+    """[(suffix, outline (x, yd))] — the fixed near deck as THREE grate panels butted on the two transition brackets
+    (X WALKWAY_NEAR_WIDE_X_L / _R): standard 300mm left, the 500mm widened EP/battery section, standard right. Each
+    butt joint bears on a transition plate welded on that bracket's arm. Shared by the 3D and the GRP cut plan."""
     xr = WALKWAY_RIGHT_X
     wxl, wxr, ww = WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W
-    return [(x0, PLATE_BUTT), (xr, PLATE_BUTT), (xr, WALKWAY_W),
-            (wxr, WALKWAY_W), (wxr, ww), (wxl, ww), (wxl, WALKWAY_W),
-            (x0, WALKWAY_W)]
+    rect = lambda a, b, d: [(a, PLATE_BUTT), (b, PLATE_BUTT), (b, d), (a, d)]
+    return [("left", rect(x0, wxl, WALKWAY_W)), ("widened", rect(wxl, wxr, ww)), ("right", rect(wxr, xr, WALKWAY_W))]
 
 
 def near_fixed_deck_grate(name, x0, z, t, color, alpha=None):
-    """The FIXED near-walkway deck as ONE continuous piece: a WALKWAY_W-deep strip from x0 to
-    WALKWAY_RIGHT_X with the EP/battery bump-out (WALKWAY_NEAR_WIDE_W deep, over
-    [WALKWAY_NEAR_WIDE_X_L .. _X_R]) as an INTEGRAL inboard tab — not a separate butt-jointed
-    section. The wall edge is inset one standard bracket-plate thickness (the 2mm-heavier wide
-    plate is absorbed under the tab). The removable door-end lift-out band (near_x_l..X950) is a
-    SEPARATE piece by design (it lifts out for transport) and is drawn by the caller."""
-    # Wall edge held off at Yd=PLATE_BUTT (butts the wall plates — widened brackets are 10mm, not 8);
-    # inboard edge at Yd=WALKWAY_W, stepping out to Yd=WALKWAY_NEAR_WIDE_W over the bump span.
-    return ruby_prism(name, near_fixed_deck_pts(x0), z, t, color=color, alpha=alpha, holes=NEAR_GRATE_HOLES)   # sump / TAP-01 / BV-05 riser clearances
+    """The FIXED near-walkway deck: three panels (near_fixed_deck_panels) butted on the transition brackets. The wall
+    edge is inset one standard bracket-plate thickness. The removable door-end lift-out band (near_x_l..X950) is a
+    SEPARATE piece by design (it lifts out for transport) and is drawn by the caller. Each panel takes the sump /
+    TAP-01 / BV-05 riser clearance holes that fall inside it."""
+    out = []
+    for sfx, pts in near_fixed_deck_panels(x0):
+        xa, xb = pts[0][0], pts[1][0]
+        holes = [h for h in NEAR_GRATE_HOLES if xa < h[0] < xb]
+        out.append(ruby_prism(f"{name} — {sfx}", pts, z, t, color=color, alpha=alpha, holes=holes or None))
+    return "\n".join(out)
 
 
 def left_liftout_pts():
@@ -875,11 +882,9 @@ def walkways(include_right=True, include_right_hangers=None, grates_only=False):
 
     parts = []
 
-    # Near deck — ONE continuous fixed piece with the EP/battery bump-out integral (no butt
-    # joints at the widening). The whole-system view doesn't split off the removable door-end
-    # band (walkway.skp does); the >10ft sheet splice is a cut-plan detail, not modeled here.
-    parts.append(near_fixed_deck_grate("Walkway Near (fixed, bump integral)",
-                                       near_x_l, grate_z, t, C_WALKWAY))
+    # Near deck — three fixed panels butted on the transition brackets. The whole-system view doesn't
+    # split off the removable door-end band (walkway.skp does).
+    parts.append(near_fixed_deck_grate("Walkway Near (fixed)", near_x_l, grate_z, t, C_WALKWAY))
 
     # far deck — OWNED by the walkway model (far_deck), which insets the wall edge by the plate
     # thickness; call it so the two models can't diverge (was an in-sync copy here).

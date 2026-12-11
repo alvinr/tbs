@@ -49,7 +49,7 @@ tray's watertight seal.
 | Bracket arm height | 115mm above finished floor |
 | Bracket spacing (near/far) | 457mm (18") — one bracket per corrugation rib |
 | Container rib spacing | 457mm (18") nominal — not set by ISO; measured on the purchased container |
-| Near walkway widened section | <!-- BEGIN fact:walkway_near_wide_w_mm -->500<!-- END fact:walkway_near_wide_w_mm -->mm at X≈<!-- BEGIN fact:walkway_near_wide_x_l_mm -->1,165<!-- END fact:walkway_near_wide_x_l_mm -->–<!-- BEGIN fact:walkway_near_wide_x_r_mm -->3,193<!-- END fact:walkway_near_wide_x_r_mm -->mm (5 widened brackets) |
+| Near walkway widened section | <!-- BEGIN fact:walkway_near_wide_w_mm -->500<!-- END fact:walkway_near_wide_w_mm -->mm at X≈<!-- BEGIN fact:walkway_near_wide_x_l_mm -->1,265<!-- END fact:walkway_near_wide_x_l_mm -->–<!-- BEGIN fact:walkway_near_wide_x_r_mm -->3,093<!-- END fact:walkway_near_wide_x_r_mm -->mm (5 widened brackets) |
 | Spray bar slit width | 30mm (near and far walkways) |
 | Total walkway sections | 4 (all removable) |
 
@@ -108,12 +108,14 @@ next rib. It gives the operator full-width standing room in front of the electri
 panel, battery bank, and spray-bar slit — wall-mounted equipment that needs front
 access for operation and maintenance.
 
-Five heavier brackets carry the 500mm arm. The zone runs past the slit so a 500mm-arm
-bracket supports the grating on both sides of it — no unsupported overhang.
+Five heavier brackets carry the 500mm arm. The widened section is its own grate panel, spanning
+from the first widened bracket to the fifth, so each width change lands on a bracket — no
+unsupported overhang at the step. The zone runs past the slit so a 500mm-arm bracket supports the
+grating on both sides of it.
 
 **Sheet 9 — Detail F: Near-Walkway Bump-Out (pinhole wall, plan).** The 500mm-deep standing
-band over X<!-- BEGIN fact:walkway_near_wide_x_l_mm -->1,165<!-- END fact:walkway_near_wide_x_l_mm -->–<!-- BEGIN fact:walkway_near_wide_x_r_mm -->3,193<!-- END fact:walkway_near_wide_x_r_mm -->, its 5 widened wall-cantilever brackets on the ribs, the 100mm deck
-overhang past each end bracket, and the spray-bar pole slit at the pinhole (X2,454) — the
+band over X<!-- BEGIN fact:walkway_near_wide_x_l_mm -->1,265<!-- END fact:walkway_near_wide_x_l_mm -->–<!-- BEGIN fact:walkway_near_wide_x_r_mm -->3,093<!-- END fact:walkway_near_wide_x_r_mm -->, its 5 widened wall-cantilever brackets on the ribs (the two end ones are the
+transition brackets), and the spray-bar pole slit at the pinhole (X2,454) — the
 pinhole-side counterpart to the left drum-exit punch-out (Sheet 5).
 
 ![TBS-001 Walkway — Sheet 9: Near-Walkway Bump-Out (Pinhole Wall)](assets/walkway-sheet9.png)
@@ -140,13 +142,12 @@ engagement, and the additional bolt for higher moment capacity.
 pattern — two lower bolts straddling the 10mm gusset at ±32mm X, two upper 30mm above
 the deck — through a 120×200×6mm reinforcing plate. See Sheet 7, View B.
 
-**Width transition:** At the two transition brackets,
-the grating changes from 300mm to 500mm width (or vice versa). Both the
-narrow and wide grating sections rest on the same 500mm bracket arm. A
-40×500×5mm flat bearing plate is welded to the bracket arm top surface at each
-transition, providing a wider landing surface so both grating sections have
-adequate bearing. The narrow section occupies the inner 300mm of the plate;
-the wide section occupies the full 500mm. Stainless hold-down clips retain each grating
+**Width transition:** The near deck is three grate panels — standard, widened, standard — that
+butt at the two transition brackets (the end widened brackets), where the grating changes from
+300mm to 500mm width. Both panel ends rest on the same 500mm bracket arm. A 40×500×5mm flat
+bearing plate is welded centered on the arm top at each transition, and that arm is set down 5mm
+so the plate top sits at the deck seat level of the other arms. The narrow panel occupies the
+inner 300mm of the plate; the wide panel occupies the full 500mm. Stainless hold-down clips retain each grating
 section independently on either side of the transition.
 
 ![TBS-001 Walkway — Sheet 8: Width Transition Detail](assets/walkway-sheet8.png)

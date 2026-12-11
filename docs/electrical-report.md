@@ -121,8 +121,8 @@ The MPPT delivers up to 50A to the battery, so its battery lead carries far more
 | Output | 12V DC, 15A (180W) |
 | Full charge time from flat | ~7 hours standard (100Ah ÷ 15A); ~14h with the 2nd pack |
 | Inlet | NEMA 5-15R weatherproof inlet in external power panel (pinhole wall exterior) |
-| **Output protection** | **20 A fuse on the charger's DC output lead, close to the battery** |
-| Approximate cost | ~$150 + ~$5 (output fuse) |
+| **Output protection** | **20 A ATO fuse in the Blue Sea 5026's slot 10** — the charger's red lead lands on that slot's output screw (a blade fuse protects in both directions), the black lead on a 5026 negative-bus screw; factory leads cut to length, #8 ring terminals, no in-line holder |
+| Cost | Charger and its 20A fuse are priced in [§8 Parts List](#8-parts-list) |
 
 The charger is a top-up input: wherever shore power is available at a deployment site (campground hookup, venue power, generator) it recharges the battery bank overnight ([Operating Manual §1.5](operating-manual.md)).
 
@@ -196,11 +196,11 @@ An **18mm plywood backing panel** on the interior pinhole-wall face is the mount
 
 - Victron MPPT controller — on its own forward sub-panel, clear of the fuse-stack risers
 - **PV array disconnect** — DC load-break isolator in the PV path (array → MPPT), wired in-line on the panel (NEC 690.13)
-- Blue Sea 5026 12-circuit fuse block with busbars (6 used: A, B, C1, C2, D, F — Cct E's 40A is over the 5026's 30A per-circuit rating, so it has its own 5005 ANL branch)
+- Blue Sea 5026 12-circuit fuse block with busbars (7 used: A, B, C1, C2, D, F + the shore-charger input on slot 10 — Cct E's 40A is over the 5026's 30A per-circuit rating, so it has its own 5005 ANL branch)
 - Battery positive and negative busbars, fed from the battery through a terminal-mount **200A MRBF fuse** (on the battery + post, ≤180mm), a **remote battery contactor** (Blue Sea ML-RBS, tripped by **either the exterior power-panel E-stop or an interior E-stop on the EP face**, wired in parallel), and a **main disconnect switch** (Blue Sea m-Series 300A) — see §7.5
 - **MPPT charge-line fuse** — a 60A ANL/MIDI fuse on the MPPT→battery lead at the busbar (§5.1)
 - **Interior E-stop** — the same McMaster 6741K41 button on a 3mm steel plate over a window in the EP fascia, paralleled with the exterior E-stop, so the contactor can also be tripped from inside the container (§7.5)
-- Shore charger output terminals (with the 20A output fuse, §5.3)
+- Shore charger input — 20A fuse in the 5026's slot 10 (§5.3)
 - **Circuit E inverter** — Victron Phoenix 12/375 (GFCI version) mounted on the EP plywood panel (below the fuse gear, above the battery), with a short fused DC feed and its own DC disconnect (§7.6). Converts 12V DC → 120V AC for the evaporative cooler only.
 
 **Sheet 5 — Main Panel Layout**
@@ -368,10 +368,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,331<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,324<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$262<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,829<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,822<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

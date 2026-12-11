@@ -80,6 +80,7 @@ CCT = {
     "C2": (C_CCT_C2, "tray drain P-04"),
     "D": ("#8E44AD", "safelight"),
     "E": ("#16A085", "cooler / inverter"),
+    "SC": ("#2E7D5A", "shore charger in"),
     "F": ("#F1C40F", "white LED"),
 }
 
@@ -131,7 +132,7 @@ LOADS = {
 # (12 #8-32 screws + a stud), 12 ATO slots in 6 pairs, two + studs at +X. Odd slots land their circuit on a screw on
 # the TOP edge, even slots on the BOTTOM edge — the ceiling circuits (A B D F) leave up, C1 C2 E leave down. ──
 FUSE_ORDER = ["A", "B", "C1", "C2", "D", "E", "F"]
-CCT_FUSE = {"A": "5A", "B": "5A", "C1": "15A", "C2": "10A", "D": "5A", "E": "40A", "F": "15A"}
+CCT_FUSE = {"A": "5A", "B": "5A", "C1": "15A", "C2": "10A", "D": "5A", "E": "40A", "F": "15A", "SC": "20A"}
 _FBLK_X0 = EP_X + 27                        # fuse-block negative end (X); +12 is the most the C1/C2 drops to the master switch allow
 _FBLK_YD = 25                              # block back Yd inside the enclosure
 _FBLK_Z0 = IP65_ENCL_Z0 + 10               # block bottom Z (the main feed passes under it)

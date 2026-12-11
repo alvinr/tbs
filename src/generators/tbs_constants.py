@@ -886,7 +886,7 @@ FUSEBLK_NEG_X = (36.0, 45.0, 54.6)                         # negative-bus #8-32 
 FUSEBLK_NEG_Z = (17.0, 25.5, 58.7, 67.2)                   # … and rows (two groups of 6)
 FUSEBLK_NEG_STUD = (14.5, FUSEBLK_H / 2)                   # negative stud
 FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z = 155.0, (21.0, 63.2)   # the two + studs
-FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "C2": 8}   # up circuits on the top edge, down circuits on the bottom; C1/C2 side by side so both drop straight onto the master switch. Cct E (40A) is NOT on the 5026 (30A/circuit max): its own 5005 ANL + 6006 branch off the (+) busbar
+FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "C2": 8, "SC": 10}   # up circuits on the top edge, down circuits on the bottom; C1/C2 side by side so both drop straight onto the master switch; SC = the shore-charger INPUT, its 20A fuse protecting the factory lead. Cct E (40A) is NOT on the 5026 (30A/circuit max): its own 5005 ANL + 6006 branch off the (+) busbar
 BUSBAR_L, BUSBAR_W, BUSBAR_H    = 155, 20, 31.75    # + / − distribution busbars — Blue Sea 2301 / 2307 base 154.94 × 31.75mm (eng-specs/2301.jpg, 2307.jpg)
 BUSBAR_NEG_DZ, BUSBAR_POS_DZ   = 138.5, 172.5      # (−) / (+) busbar bottom above EP_H_LO: the ceiling ribbon jogs +X under the (−) bar (Z ≤ 1285), the (+) top ends 1mm inside the IP65 lid
 # Blue Sea 6006 m-Series ON/OFF switch (main + PV disconnects), eng-specs/M_Switch_Knob.pdf + 6006_web_version.pdf:

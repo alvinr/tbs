@@ -1615,6 +1615,7 @@ def draw_sheet5():
         ("D", "Safelight",           "5A",  "12 AWG", "15 W",   "#8E44AD"),
         ("E", "Evap cooler (inv.)",  "40A", "8 AWG", f"{EVAP_COOLER_W_BUS} W",   "#16A085"),
         ("F", "White LED strip ×4",  "15A", "12 AWG", "106 W",  "#F1C40F"),
+        ("SC", "Shore charger IN",   "20A", "factory", "180 W", "#2E7D5A"),
     ]
 
     fig, ax = plt.subplots(figsize=(16.5, 10.0))

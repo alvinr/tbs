@@ -15,7 +15,7 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 **P2 — 3D model + drawing defects** (in progress)
 - [x] Taller corridor side boards (2026-12-08: far boards match the near pair; near and near-upper stay two pieces) — *Pipe clips on standoff blocks*
 - [ ] Blue outlet cap dimensions — DEFERRED on Snyder (drawing request or measure)
-- [ ] DC busbars (registered 2026-12-10; 2307 = 2303 + 2715 cover; model + Sheet 5 at the true 155 × 31.75mm, ribbon re-routed — re-send electrical): 150A bars sit under the 200A main fuse; still pending — the shore-charger leads — *EP / fuse block (2026-12-10)*
+- [ ] DC busbars (registered 2026-12-10; 2307 = 2303 + 2715 cover; model + Sheet 5 at the true 155 × 31.75mm, ribbon re-routed — re-send electrical): 150A bars sit under the 200A main fuse; still pending — model the shore-charger leads to 5026 slot 10 / neg bus (7113K459 #8 rings, lead gauge assumed 12–10 AWG — confirm at install) — *EP / fuse block (2026-12-10)*
 - [ ] Inverter DC − return: no conductor in the 3D model; route a 40A cable from the inverter to the (−) busbar, clear of the PV + battery risers — *EP / fuse block (2026-12-09)*
 - [ ] Tote-top hoses with unsupported spans (X1 fill → IBC-1/2 caps, DV-01 recycle → IBC-3, waste merge → IBC-4; span_allowlist.txt): clip to the tote cage or re-route — *Unsupported spans (2026-12-09)*
 - [ ] Re-send the stale models: electrical, water, light-trap, ibc-stack, construction, spraybar, overview, walkway, film-plane-mechanism (elbow mesh + 2026-12-09 EP work + depth-rail web 3.30mm) — *Model cascade*

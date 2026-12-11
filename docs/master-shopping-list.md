@@ -15,7 +15,7 @@ All prices USD.
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,475 | $4,835 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $7,812 | $9,106 |
-| 6. Electrical — power, circuits, wiring | $4,157 | $4,410 |
+| 6. Electrical — power, circuits, wiring | $4,181 | $4,435 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,290 | $3,177 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$30,905** | **~$39,312** |
+| **TOTAL (base build + 50-print run)** | **~$30,929** | **~$39,337** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -164,6 +164,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [6 AWG compression lug, #10 hole — McMaster 6926K306](https://www.mcmaster.com/6926K306/) (6926K306) | 1 ea | McMaster-Carr | electrical | $3 |
 | [6 AWG compression lug, 5/16in hole — McMaster 6926K307](https://www.mcmaster.com/6926K307/) (6926K307) | 2 ea | McMaster-Carr | electrical | $7 |
 | [6 AWG tinned-copper compression lug, 1/4in stud — McMaster 6926K75](https://www.mcmaster.com/6926K75/) (6926K75) | 3 ea | McMaster-Carr | electrical | $9 |
+| [8 AWG battery wire, red + black, 10 ft each — McMaster 6948K89](https://www.mcmaster.com/6948K89/) (6948K89) | 2 10 ft | McMaster-Carr | electrical | $24 |
 | [8 AWG insulated wire ferrule, 0.71in pin — McMaster 7950K143 (10-pack)](https://www.mcmaster.com/7950K143/) (7950K143) | 1 10-pack | McMaster-Carr | electrical | $8 |
 | [Anderson Powerpole 30A connectors, 50 pairs (unassembled)](https://powerwerx.com/1327bk-anderson-powerpole-housing-red) (1327) | 1 kit | Powerwerx | electrical | $55 |
 | [Anderson Powerpole connectors 30A](https://powerwerx.com/anderson-powerpole-connectors-30amp-unassembled) (PP30-10) | 5 pair | Powerwerx | water | $6 |
@@ -206,7 +207,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [SBL COB 12V red LED safelight strip, 5m reel (Circuit D)](https://www.superbrightleds.com/led-strips-and-bars/5m-rgb-single-color-cob-led-strip-light-cob-series-led-tape-light-ip20-24v-red-green-blue+color-red+volts-12~vdc) (STN-B-BRED-O12A-08F5M-12V) | 1 reel | Super Bright LEDs | electrical | $90 |
 | [Sealed wet-zone connectors — 6× Amphenol AT (Deutsch DT-compatible) 2-pin pairs (pump circuits)](https://www.waytekwire.com/product/amphenol-sine-systems-at04-2p-blu-2-way-connector) (AT04-2P-BLU / AT06-2S-BLU) | 1 lot | Waytek Wire | electrical | $42 |
 | [Shore-charger output fuse — 20A inline (sealed holder + fuse)](https://www.waytekwire.com/product/sealed-ato-atc-fuse-holder-assembly-46047) (46047) | 1 ea | Waytek Wire | electrical | $7 |
-| **electrical-distribution subtotal** | | | | **$2,568–$2,588** |
+| **electrical-distribution subtotal** | | | | **$2,592–$2,612** |
 
 ### electrical-power
 
@@ -574,7 +575,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 85 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,384–$7,776 |
-| McMaster-Carr | 149 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,867–$4,875 |
+| McMaster-Carr | 150 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,891–$4,899 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 27 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,395–$3,252 |
 | US Plastic Corp | 15 | plastics-sheet, plumbing-fittings | $2,527 |

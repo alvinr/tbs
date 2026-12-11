@@ -28,7 +28,7 @@ is no separate publish step to run afterward.
 
 - Film-plane depth rails drawn to the Grainger 795M51 catalog profile: 0.2in (5.08mm) legs but a 0.13in (3.30mm) base — FP_RAIL_WEB_T splits the web from the flange thickness in the 3D corner rails and Sheet 13's section note.
 - EP busbars drawn at the true Blue Sea 154.94 × 31.75mm (3D + Sheet 5): the A·D·B·F ceiling ribbon now jogs +X under the (−) bar and rises clear of the bars' +X end (no crossings), the (+) → 5026 jumper drops on the stud's X, and Sheet 5's 60A charge fuse moves to where the 3D model has it.
-- Cct-E inverter DC feed going to 8 AWG (Victron recommends 6 mm² for ≤1.5 m); 8 AWG ferrules (McMaster 7950K143) registered for the inverter's screw-clamp DC terminals.
+- Cct-E inverter DC feed going to 8 AWG (Victron recommends 6 mm² for ≤1.5 m); 8 AWG battery wire (McMaster 6948K89, 10 ft red + 10 ft black) and 8 AWG ferrules (McMaster 7950K143) registered for the inverter's screw-clamp DC terminals.
 - 2/0 runs drawn at their true 0.61in OD (CABLE_2_0_R, from the 6948K851/K831 sheets; was a 22mm stand-in).
 - 2/0 battery cabling: bulk McMaster SAE J1127 battery wire (6948K851 red + 6948K831 black, 10 ft each, cut + crimped to the model's run lengths) with McMaster 2/0 lugs — 2× 6926K325 5/16in (battery posts), 4× 6926K56 3/8in (contactor in, MRBF out, main disconnect); the 43mm contactor → MRBF hop is a copper link bar cut from McMaster 8964K5 C110 1/8 × 3/4in bar ($7.44 / 1/2 ft) — replacing the pre-lugged Amazon B0B3HD7CWP lot.
 - The Cct-E inverter and its DC feed + AC line now appear in the overview's Electrical group (it was hidden with the Evap Cooler tag in the Electrical Systems scene) and in construction step 4.2 (it was never built there).

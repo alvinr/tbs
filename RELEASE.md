@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- Parts by zone: every part tagged pinhole-wall · left · right · far-walkway · center · whole-container; the master shopping list gains a Zones column and a cost-by-zone table, and `parts.py --zone <zone>` prints one area's buy list. Whole-pack pricing audit (+$110: single-system packs now costed whole). Renogy 50in tilt mount confirmed for the RSP200DC (check frame holes on the real parts); solar stowage kit firmed (foam sheets, rubber chocks, cam straps, ~$71).
 - Film-plane depth rails drawn to the Grainger 795M51 catalog profile: 0.2in (5.08mm) legs but a 0.13in (3.30mm) base — FP_RAIL_WEB_T splits the web from the flange thickness in the 3D corner rails and Sheet 13's section note.
 - EP busbars drawn at the true Blue Sea 154.94 × 31.75mm (3D + Sheet 5): the A·D·B·F ceiling ribbon now jogs +X under the (−) bar and rises clear of the bars' +X end (no crossings), the (+) → 5026 jumper drops on the stud's X, and Sheet 5's 60A charge fuse moves to where the 3D model has it.
 - Shore charger: its 20A fuse moves into the Blue Sea 5026's spare slot 10 (red factory lead on that slot's output screw, black on a negative-bus screw, #8 rings) — the Waytek 46047 in-line holder and its splices are gone.

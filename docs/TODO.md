@@ -28,15 +28,15 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 - [ ] Phone/quote items, DEFERRED until ordering (2026-12-11): ECMDI 8in gasketed end cap + 351924A price; Lenox Laser pinhole quote (SS-3/8-DISC ~2150/1500/3000µm); SK Grimes lens-board drilling
 - [ ] Spec sheets: Cary breather (no sheet published — request with the order); spec-sheet audit of every part vs the models. 2026-12-09: 116 parts now link their eng-specs sheet; McMaster sheets are filed under the exact variant number, so a part can be on disk under a sibling number — 2026-12-09 peeked each family file and linked the ones whose dimensions match (7767T236, 7767T761, 8992K797, 8497K273, 8576K232, 6775T373, 14835A33, 74405T126). McMaster complete; 7467A36 + 1086N12 have no McMaster drawing (catalog spec recorded); Grainger 795M51, 2EYP1, 398ZW9; US Plastic 22136, 22365, 22210, 30754; Snyder 34700795; FM25W-KIT + the 3 cartridges; SKF 6215-2RS, 51118, igus JFM-9095-100; Blue Sea 5005 (MRBF fuse); Renogy 50in tilt mount; IP65 box B08282SQPT; MC4 bulkhead; HitLights LED strip; NEMA inlet; W5320 outlet
 - [ ] Lighting relay + pull-switch parts on arrival: drill each 6515N11 cover to the 6969N11 neck nut (thread not on the drawing); cable sourced 2026-12-11 (Syston 5703-50WH 18/4, 5.0mm OD + 5602-SB-GY-50 18/2) — *Lighting (2026-12-09)*
-- [ ] Whole-pack pricing audit
+- [x] Whole-pack pricing audit — done 2026-12-11: 19 single-system pack-sold parts now cost whole packs (+$110)
 - [ ] SKUs: 16 tool/safety parts · 10 AWG PV extension supplier · Master-BOM SKU backfill / genuinely open rows (spray-manifold clips done 2026-12-11: Ancor 403892)
 - [ ] Small adds: camlock dust-cap retaining chain (uncosted) · offcut shim blocks on the cut sheets
 
 **P4 — Design explorations (start only on request)**
 - [x] Externally mounted components inside the shipping envelope (X-ports + EP box done 2026-12-08; the rest parked by decision)
 - [x] Solar-panel stowage + tie-downs (2026-12-08: on edge against two rest rails on the filter-skid ply, walkway Sheet 1; ACC-02 raised 50mm)
-  - [ ] Confirm the 50in tilt-mount kit fits the RSP200DC with Renogy; firm the stowage-kit parts. (15A string fuse done 2026-12-11: Renogy RNG-CNCT-FUSE15.)
-- [ ] parts.py zone tags + BOM zone filter
+  - [x] 50in tilt mount fits the RSP200DC (1262 × 764mm, in the 550W range; rails along the long edges) — check the frame holes vs the bracket slots on the real parts; stowage kit firmed (2026-12-11).
+- [x] parts.py zone tags + BOM zone filter — done 2026-12-11: 6 zones (pinhole-wall · left · right · far-walkway · center · whole-container), a Zones column in the master BOM, a cost-by-zone table, `parts.py --zone <zone>`
 - [~] Cooler inlet (2026-12-08): fabricated two-turn light-trap baffle box on the pinhole wall's inside face (Ventilation Sheet 5, owned by em.cooler_inlet() like the fans) + gasketed push-in coupling on the flex + gasketed push-in end cap. Clears the 56° transport swing (check_swing_sweep.py).
   - [ ] Firm the 8in gasketed coupling + end cap SKUs/prices (ECMDI 351924A family) and size the box's seat ring to the coupling as bought.
   - [ ] Flex duct: F6IFD8X300 (silver jacket) is catalog-rated indoor-only; ThermoHose 1399 (outdoor, UV) is the candidate — confirm it is opaque in sun.

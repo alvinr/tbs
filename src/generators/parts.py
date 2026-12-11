@@ -709,10 +709,10 @@ PARTS: list[Part] = [
     Part("pv-string-fuse", "In-line MC4 PV fuse holder + 15A fuse (per string)", "electrical-power",
          "electrical", 3, "ea", 8, 15, "Home Depot", "Off Grid Stores", part_no="RNG-CNCT-FUSE15", url="https://www.homedepot.com/p/303158837", spec="Renogy RNG-CNCT-FUSE15 in-line MC4 fuse holder with 15A fuse, 1000V DC, IP67 (search listings 2026-12-11: Home Depot $15.38, Off Grid Stores $14.65, Best Buy $15.99 — confirm at order; band kept until confirmed). One per panel on its + lead at the array: with 3 strings in parallel a faulted panel can be back-fed ~17A (2 × Isc × 1.25) by the others, above the RSP200DC's 15A max series fuse rating, so each string is fused at 15A (NEC 690.9). "),
     Part("solar-stow-kit", "Solar-panel transport stowage kit (rest rails, foam, chocks, straps)", "electrical-power",
-         "electrical", 1, "lot", 45, 80, "Home Depot", "Amazon", spec="Transport stowage of the 3 panels on edge in front of the pinhole-wall filter skid (walkway Sheet 1): 2 rest rails = one 8ft 2×4 cut to 2 × 1087mm (X3225–4262), screwed on edge to the skid ply at Z420 / Z780 (face 89mm proud, clear of the skid pipe clips; starts right of the risers at X2960/X3196); 2 closed-cell foam sheets between the panels; 2 ply end chocks on the deck; 4 ratchet straps (2 round rails + stack, 2 down through the grating to the cantilever arms). Est."),
+         "electrical", 1, "lot", 71, 80, "Home Depot", "Amazon", spec="Transport stowage of the 3 panels on edge in front of the pinhole-wall filter skid (walkway Sheet 1): 2 rest rails = one 8ft 2×4 cut to 2 × 1087mm (X3225–4262), screwed on edge to the skid ply at Z420 / Z780 (face 89mm proud, clear of the skid pipe clips; starts right of the risers at X2960/X3196); 2 closed-cell foam separators between the panels — 2× Rubber-Cal closed-cell polyethylene sheet ½ × 39 × 78in (model 02-236-0500, Home Depot 314709702, $20.61 ea; one 764 × 1262 piece + offcut per sheet); 2 rubber end chocks with strap eyelets — MaxxHaul 50011 2-pack ($13.99); 4 cam-buckle straps (gentler on the glass than ratchets: 2 round the rails + stack, 2 down through the grating to the cantilever arms) — Husky FH0898T 1in × 10ft 4-pack ($10.98); + the 2×4 (~$5). ≈ $71 (search-listing prices 2026-12-11 — confirm at order)."),
     Part("solar-mount-frame", "Solar panel tilt mount kit, 50in (per panel) + ground base", "electrical-power",
          "electrical", 3, "ea", 60, 90, "Renogy", "Off Grid Stores", part_no="RNG-MTS-TMB (50in)",
-         url="https://www.renogy.com/collections/mounts-brackets/products/rv-tilt-mount-brackets", datasheet="Renogy listing (2026-12-11)", spec="Renogy listing 50in: tilt bracket 22.64 × 1.18 × 0.79in, fixed bracket 50 × 1.97 × 0.98in, 7.2 lb. One Renogy RV tilt-mount kit per panel, 50in length (4 fixed + 2 tilt L-brackets, M8 knobs/wing nuts, M6 bolts; 0–90° portrait) — the 28in kit's manual lists only ≤100W panels as compatible; Renogy lists the 50in for panels up to 550W (confirm the RSP200DC fit with Renogy). The kit is made for an RV roof (no surface bolts), so each panel also gets a ground base (2 × aluminum angle runners the brackets bolt to). 3 kits. Kit price pending (~$35–50) + base ~$25–40 est."),
+         url="https://www.renogy.com/collections/mounts-brackets/products/rv-tilt-mount-brackets", datasheet="Renogy listing (2026-12-11)", spec="Renogy listing 50in: tilt bracket 22.64 × 1.18 × 0.79in, fixed bracket 50 × 1.97 × 0.98in, 7.2 lb. One Renogy RV tilt-mount kit per panel, 50in length (4 fixed + 2 tilt L-brackets, M8 knobs/wing nuts, M6 bolts; 0–90° portrait) — the 28in kit's manual lists only ≤100W panels as compatible; Renogy lists the 50in for panels up to 550W — FIT CHECKED 2026-12-11: the RSP200DC(-ASR) is 1262 × 764 × 30mm, 10.8 kg (Renogy datasheet), inside the 50in kit's stated range; the 50in fixed rails run along the panel's 49.69in long edges and the 22.64in tilt legs prop it, one kit per panel; large panels lose some of the 0–90° tilt. Confirm the frame holes line up with the bracket slots on the real parts before drilling (Renogy doesn't publish the hole spacing). The kit is made for an RV roof (no surface bolts), so each panel also gets a ground base (2 × aluminum angle runners the brackets bolt to). 3 kits. Kit price pending (~$35–50) + base ~$25–40 est."),
     Part("pv-cable-10awg", "PV cable 10 AWG + MC4 connectors (11 ft extension pair)", "electrical-distribution",
          "electrical", 1, "lot", 30, 30, "Signature Solar", part_no="1534034", url="https://signaturesolar.com/11ft-10awg-pv-wire-extension-black-red/",
          spec="Signature Solar 1534034 — 11 ft 10 AWG PV wire extension (black + red), male/female MC4 both ends, 30A, outdoor/waterproof (Pacific Coast Wire). Array → MPPT. $30 firm (2026-07-30)."),
@@ -1655,6 +1655,87 @@ def grand() -> tuple[int, int]:
             round(sum(line(p)[1] for p in PARTS if _in_build(p))))
 
 
+# ── Zones — WHERE in the container each part lives, so the BOM can be pulled per work area ──────────
+# The container splits at its walkways: the pinhole wall (between the left + right walkways, along Yd0), the left
+# (door) end up to the left walkway, the right (IBC) end up to the right walkway, the far (film-plane) wall up to
+# the far walkway, and the center (the processing tray + spray bar). "whole-container" is for what belongs to no
+# single area (the box itself, interior finishes, ceiling lighting + trunking, safety kit, generic walkway parts).
+ZONES = ("pinhole-wall", "left", "right", "far-walkway", "center", "whole-container")
+_ZONE_BY_SYSTEM = {
+    "electrical": "pinhole-wall", "shelf": "pinhole-wall", "optics": "pinhole-wall", "front-board": "pinhole-wall",
+    "chemistry": "pinhole-wall", "lightlock": "left", "panel": "left", "swing": "left", "door": "left",
+    "ibc-frame": "right", "water": "right", "film": "far-walkway", "clamp": "far-walkway", "tray": "center",
+    "spray": "center", "print-tools": "center", "ventilation": "whole-container", "walkway": "whole-container",
+    "container": "whole-container", "interior": "whole-container", "safety": "whole-container",
+}
+_ZONE_BY_KEY = {
+    # electrical parts that are not on the EP / pinhole wall
+    **{k: "whole-container" for k in ("led-strip", "led-channel", "led-connectors", "safelight-strip", "pullcord-switch",
+                                       "pullswitch-box", "pullswitch-glands", "switch-loop-cable", "wire-label-kit",
+                                       "pvc-trunking", "corrugated-conduit", "conduit-support-clips")},
+    **{k: "right" for k in ("drain-pump-switches", "pump-switch-enclosure", "pump-switch-gland", "pump-dist-block")},
+    # ventilation: Fan A at the sealed (right) end, Fan B on the hinged panel (left), the cooler at the pinhole wall
+    **{k: "right" for k in ("fan-grille-al-plate",)},
+    **{k: "left" for k in ("fan-b-louvre-adapter", "coiled-cable-16awg")},
+    **{k: "pinhole-wall" for k in ("evap-cooler-mc18m", "cooler-inverter", "baffle-metal-cooler", "flex-duct-200",
+                                    "duct-elbow-200", "duct-collar-clamp", "duct-cap-200", "duct-coupling-gasket-200",
+                                    "cooler-power-cable", "ratchet-strap-25", "shade-cloth-80", "canopy-emt-conduit",
+                                    "canopy-emt-fittings", "canopy-emt-base", "canopy-emt-elbows")},
+    # walkway sections that sit in one zone
+    **{k: "left" for k in ("walkway-floor-legs", "walkway-floor-plate", "walkway-floor-tek", "walkway-leg-bolt")},
+    **{k: "right" for k in ("walkway-cantilever-frame", "walkway-right-cleats", "walkway-corner-plates", "walkway-right-bearer")},
+    # the muslin goes on the film plane; the under-walkway ribbon + process consumables are not at the corridor
+    "muslin": "far-walkway",
+    **{k: "pinhole-wall" for k in ("ribbon-support-beam", "ribbon-pipe-clip")},
+    **{k: "center" for k in ("ldpe-sheeting", "ph-meter", "ph-calibration", "citric-acid", "ghs-labels", "nitrile-gloves",
+                              "trial-step-tablet", "trial-gray-scale")},
+}
+
+
+def zone(p: Part) -> str:
+    if p.key in _ZONE_BY_KEY:
+        return _ZONE_BY_KEY[p.key]
+    if p.system == "water" and p.panel == "Pinhole Wall":
+        return "pinhole-wall"
+    return _ZONE_BY_SYSTEM.get(p.system, "whole-container")
+
+
+def by_zone(z: str) -> list[Part]:
+    return [p for p in PARTS if _in_build(p) and zone(p) == z]
+
+
+def emit_zone(z: str) -> str:
+    """One zone's buy list (the BOM filtered to a work area): item, qty, supplier, system, cost + a zone total."""
+    rows = [f"### {z}\n", "| Item | Qty | Supplier | System | Est. cost |", "|------|-----|----------|--------|-----------|"]
+    lo_t = hi_t = 0.0
+    for p in sorted(by_zone(z), key=lambda q: (q.type, q.desc.lower())):
+        lo, hi = line(p); lo_t += lo; hi_t += hi
+        cost = _money(lo) if round(lo) == round(hi) else f"{_money(lo)}–{_money(hi)}"
+        rows.append(f"| {_item_cell(p)} | {p.qty:g} {p.unit} | {canon_supplier(p.supplier)} | {p.system} | {cost} |")
+    tot = _money(lo_t) if round(lo_t) == round(hi_t) else f"{_money(lo_t)}–{_money(hi_t)}"
+    rows.append(f"| **{z} total** | | | | **{tot}** |")
+    return "\n".join(rows)
+
+
+def emit_zone_summary() -> str:
+    """Cost by zone — where the money goes, area by area (sums to the registry grand total)."""
+    rows = ["| Zone | Where | Line items | Est. cost |", "|------|-------|-----------|-----------|"]
+    where = {"pinhole-wall": "along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics)",
+             "left": "the door end, up to the left walkway (light trap, hinged panel, swing pivot)",
+             "right": "the IBC end, up to the right walkway (totes, frame, corridor plumbing)",
+             "far-walkway": "the film-plane wall, up to the far walkway",
+             "center": "the processing tray + spray bar, print tools + process consumables",
+             "whole-container": "the box itself, interior finishes, lighting, safety kit, common walkway parts"}
+    for z in ZONES:
+        items = by_zone(z)
+        lo = sum(line(p)[0] for p in items); hi = sum(line(p)[1] for p in items)
+        cost = _money(lo) if round(lo) == round(hi) else f"{_money(lo)}–{_money(hi)}"
+        rows.append(f"| {z} | {where[z]} | {len(items)} | {cost} |")
+    lo, hi = grand()
+    rows.append(f"| **Total** | | **{sum(len(by_zone(z)) for z in ZONES)}** | **{_money(lo)}–{_money(hi)}** |")
+    return "\n".join(rows)
+
+
 def by_type() -> dict[str, list[Part]]:
     out: dict[str, list[Part]] = {}
     for p in PARTS:
@@ -1782,16 +1863,17 @@ def emit_master() -> str:
     for t in sorted(bt): # type sections A–Z
         items = bt[t]
         out.append(f"### {t}\n")
-        out.append("| Item | Qty | Supplier | Systems | Est. cost |")
-        out.append("|------|-----|----------|---------|-----------|")
+        out.append("| Item | Qty | Supplier | Systems | Zones | Est. cost |")
+        out.append("|------|-----|----------|---------|-------|-----------|")
         # aggregate the same key across systems (identity fields — desc/url/part_no/supplier — are
         # shared by every row of a key, so keep a representative Part `p` to render the item cell)
         agg: dict[str, dict] = {}
         for p in items:
             a = agg.setdefault(p.key, {"p": p, "qty": 0.0, "unit": p.unit,
-                                       "sup": canon_supplier(p.supplier), "sys": set(), "lo": 0.0, "hi": 0.0})
+                                       "sup": canon_supplier(p.supplier), "sys": set(), "zones": set(), "lo": 0.0, "hi": 0.0})
             a["qty"] += p.qty
             a["sys"].add(p.system)
+            a["zones"].add(zone(p))
             lo, hi = line(p); a["lo"] += lo; a["hi"] += hi
         sub_lo = sub_hi = 0.0
         # Fasteners read as a purchasing block: bolts (by size×length) → washers → nuts → other
@@ -1806,10 +1888,10 @@ def emit_master() -> str:
         for a in order: # rows A–Z by item name (fasteners: by class/size)
             cost = _money(a["lo"]) if round(a["lo"]) == round(a["hi"]) else f"{_money(a['lo'])}–{_money(a['hi'])}"
             out.append(f"| {_item_cell(a['p'])} | {a['qty']:g} {a['unit']} | {a['sup']} | "
-                       f"{', '.join(sorted(a['sys']))} | {cost} |")
+                       f"{', '.join(sorted(a['sys']))} | {', '.join(z for z in ZONES if z in a['zones'])} | {cost} |")
             sub_lo += a["lo"]; sub_hi += a["hi"]
         st = _money(sub_lo) if round(sub_lo) == round(sub_hi) else f"{_money(sub_lo)}–{_money(sub_hi)}"
-        out.append(f"| **{t} subtotal** | | | | **{st}** |\n")
+        out.append(f"| **{t} subtotal** | | | | | **{st}** |\n")
     # supplier consolidation
     out.append("### Supplier consolidation (largest orders first)\n")
     out.append("| Supplier | Line items | Types | Est. cost |")
@@ -1872,6 +1954,7 @@ def _block_pat(key: str) -> "re.Pattern":
 def _blocks() -> dict:
     """key -> (doc, emitter_fn). Only WIRED blocks are registered (added incrementally per phase)."""
     b = {"master": (_DOC_MASTER, emit_master),
+         "zones": (_DOC_MASTER, emit_zone_summary),
          "dimension-audit": ("component-dimension-audit.md", emit_dimension_audit),
          "chemistry": ("chemistry-shopping-list.md", emit_chemistry)}
     # per-system §Parts-List blocks: none are placed in a doc any more (reports reference the filtered
@@ -1993,6 +2076,7 @@ if __name__ == "__main__":
     ap.add_argument("--master", action="store_true", help="print the by-type procurement BOM")
     ap.add_argument("--inject", action="store_true", help="rewrite every placed parts: doc block")
     ap.add_argument("--check-blocks", action="store_true", help="list any stale parts: doc block")
+    ap.add_argument("--zone", choices=list(ZONES) + ["all"], help="print one zone's buy list (or 'all': the by-zone summary)")
     args = ap.parse_args()
     if args.inject:
         for rel, key, st in inject(write=True):
@@ -2002,6 +2086,9 @@ if __name__ == "__main__":
         probs = check_blocks()
         print("\n".join(f" STALE: {p}" for p in probs) if probs else "✓ all parts: doc blocks current")
         raise SystemExit(1 if probs else 0)
+    if args.zone:
+        print(emit_zone_summary() if args.zone == "all" else emit_zone(args.zone))
+        raise SystemExit(0)
     if args.check or not (args.system or args.master):
         errs = self_check()
         if errs:

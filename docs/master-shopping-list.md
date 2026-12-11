@@ -14,18 +14,18 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $446 | $563 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,475 | $4,835 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $7,812 | $9,106 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $7,830 | $9,125 |
 | 6. Electrical — power, circuits, wiring | $4,198 | $4,451 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
-| 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,290 | $3,177 |
+| 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,598 | $3,465 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $1,195 | $1,368 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $268 | $280 |
 | 8. Cooling & ventilation | $1,189 | $1,339 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$30,946** | **~$39,353** |
+| **TOTAL (base build + 50-print run)** | **~$31,272** | **~$39,660** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -338,7 +338,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [M12×1.75 jam nut, SS](https://www.mcmaster.com/90381A102/) (90381A102) | 1 ea | McMaster-Carr | spray | $1 |
 | [10mm × 60mm 304 SS axle pin (4-pack)](https://www.amazon.com/uxcell-Single-Hole-Clevis-Pins/dp/B0816MQ5T6) (B0816MQ5T6) | 1 pack | Amazon | spray | $5 |
 | [SS beam clamp plates (4, cut from 1× 1 ft 1/4 × 1-1/2in 304 flat bar)](https://www.mcmaster.com/8992K508-8992K581/) (8992K581) | 1 1 ft bar | McMaster-Carr | spray | $18 |
-| Cushioned pipe clips, 3/4in — spray manifold mount | 1 10-pack | McMaster-Carr | spray | $8–$15 |
+| [Cushioned pipe clips, 3/4in — spray manifold mount](https://festivewater.com/products/ancor-stainless-steel-cushion-clamp-1-10-pack-403892) (403892) | 1 10-pack | Festive Water | spray | $26–$34 |
 | [Figure-8 end clamps, 3/4in poly](https://www.dripdepot.com/figure-8-tubing-end-clamp-size-three-quarter-inch) (1533) | 1 10-pack | DripDepot | spray | $4 |
 | [Axle saddle clamps ×8 (304 SS flat-bar stock)](https://www.mcmaster.com/8992K797/) (8992K797) | 1 2 ft bar | McMaster-Carr | spray | $10 |
 | [#10 × 1in 18-8 SS self-drilling screws (25-pack)](https://www.mcmaster.com/90415A129/) (90415A129) | 1 25-pack | McMaster-Carr | spray | $6 |
@@ -346,10 +346,10 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [1/4"-20 pronged tee-nut (ply-mount interfaces)](https://www.homedepot.com/p/Everbilt-1-4-in-20-Zinc-Plated-Tee-Nut-4-Pack-825001/317478995) (825001) | 12 4-pack | Local fab | water | $19 |
 | [Half-lap hold-down screws (#14 TEK + washer)](https://www.mcmaster.com/90822A620/) (90822A620) | 4 ea | McMaster-Carr | ibc-frame | $3 |
 | [Self-drilling screw, #14×3½″ 410 SS (sub-plate → sill/cross-members)](https://www.mcmaster.com/90822A536/) (90822A536) | 20 ea | McMaster-Carr | walkway | $26 |
-| Grating clips | 30 ea | McNichols | walkway | $30–$50 |
+| [Grating clips](https://www.usplastic.com/catalog/item.aspx?sku=49307) (49307) | 30 ea | US Plastic Corp | walkway | $338 |
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped boss)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | $17 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 9 ft | McMaster-Carr | walkway | $116 |
-| **fasteners-hardware subtotal** | | | | **$3,179–$3,355** |
+| **fasteners-hardware subtotal** | | | | **$3,505–$3,662** |
 
 ### optics
 
@@ -577,10 +577,10 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 85 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,398–$7,801 |
-| McMaster-Carr | 151 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,907–$4,915 |
+| McMaster-Carr | 150 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,899–$4,900 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 27 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,395–$3,252 |
-| US Plastic Corp | 15 | plastics-sheet, plumbing-fittings | $2,527 |
+| US Plastic Corp | 16 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,865 |
 | Amazon | 44 | adhesives-finishes, aluminum, bearings-motion, electrical-distribution, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,318–$2,371 |
 | Online Metals | 6 | aluminum, stainless-sheet, steel-structural | $1,229–$1,939 |
 | Grainger | 6 | aluminum, bearings-motion, fasteners-hardware, seals-gaskets, steel-structural | $1,441 |
@@ -612,10 +612,10 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Fibergrate | 1 | adhesives-finishes | $40–$60 |
 | B&H | 1 | tools-safety | $58 |
 | AutomationDirect | 1 | electrical-distribution | $52 |
-| McNichols | 1 | fasteners-hardware | $30–$50 |
 | ECMDI | 2 | ducting-ventilation | $20–$40 |
 | DripDepot | 3 | fasteners-hardware, plumbing-fittings | $37 |
 | Fresh Water Systems | 1 | water-equipment | $36 |
+| Festive Water | 1 | fasteners-hardware | $26–$34 |
 | Ruland | 1 | fasteners-hardware | $28–$33 |
 | Signature Solar | 1 | electrical-distribution | $30 |
 | SK Grimes | 1 | optics | $10–$30 |

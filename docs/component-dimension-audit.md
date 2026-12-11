@@ -32,7 +32,7 @@ Modeled dimensions are the `tbs_constants.py` value(s) the generators draw. mm.
 | 4 | Big Blue filter housing 4.5"×20" (separate) | Ø184×594 — Pentek 4.5×20 BB | `BB_OD/BB_H` | 3-separate design of record (2026-07): combo → 3 separate housings + frame per plumbing-report §3.1/§7.2. Prices indicative — firm at the Aug-2026 re-price. |
 | 5 | Orion Fans OD172SAP-12HB 12V DC axial fan, 172×150×51mm | 150×150×50 — eng-specs/OD172SAP.pdf | `FAN_DIAM/FAN_BODY_D` | ✅ FIXED |
 | 6 | Evaporative cooler | 508×254×711 — Hessaire MC18M | `EVAP_W/EVAP_D/EVAP_H` | ✅ RESOLVED |
-| 7 | SeaFlo accumulator (0.75 L) | 200×127×125 — SeaFlo SFAT-075-125-01 | `Ø127×200 cyl` | ✅ FIXED — cylinder 150→200 |
+| 7 | SeaFlo accumulator (0.75 L) | 200×127×125 — eng-specs/1-220Z5092110458.pdf | `Ø127×200 cyl` | ✅ FIXED — cylinder 150→200 |
 | 8 | 304 SS square tube 1½×1½×0.062in, single 17ft4in * | 38×38×1.6 | `SPRAY_BAR_BEAM_W/SPRAY_BAR_BEAM_H` |  |
 <!-- END parts:dimension-audit -->
 

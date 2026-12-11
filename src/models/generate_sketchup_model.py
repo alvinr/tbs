@@ -125,18 +125,20 @@ def image_cone_geom():
     return apex, (PH_X, FP_Y, PH_H), r
 
 
-def image_cone(n=96):
-    """Dashed wireframe CONE (Film Plane scene only): the image circle on the film plane + 4 generator lines from the
-    pinhole, on its own "Image Cone" tag (dashed like the optical pyramid)."""
-    apex, (cx, cy, cz), r = image_cone_geom()
-    pts = [(cx + r * math.cos(2 * math.pi * i / n), cy, cz + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
-    ring = ", ".join(f"[{mm(x)},{mm(y)},{mm(z)}]" for x, y, z in pts + pts[:1])
-    gens = "\n".join(f"  edges << ge.add_line([{mm(apex[0])},{mm(apex[1])},{mm(apex[2])}], [{mm(x)},{mm(y)},{mm(z)}])"
-                     for x, y, z in pts[::n // 4])
-    return "\n".join([
-        "  # Image Cone", "  grp = ents.add_group", '  grp.name = "IMAGE CIRCLE cone"', "  ge = grp.entities", "  edges = []",
-        f"  edges.concat(ge.add_edges({ring}))", gens,
-        '  lyr = model.layers["Image Cone"]', "  edges.each { |e| e.layer = lyr if e.is_a?(Sketchup::Edge) }", ""])
+def image_cone(n=96, dash=120, r=5):
+    """Dashed ORANGE wireframe cone (Film Plane scene only) — the image circle on the film plane + 4 generator lines
+    from the pinhole — drawn as thin tubes so its color always reads (edge colors depend on the viewer's style) and it
+    stands apart from the black dashed optical pyramid. Its own "Image Cone" tag."""
+    apex, (cx, cy, cz), rad = image_cone_geom()
+    pts = [(cx + rad * math.cos(2 * math.pi * i / n), cy, cz + rad * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    segs = [(pts[i], pts[(i + 1) % n]) for i in range(0, n, 2)]            # every other arc chord = a dash
+    for q in pts[::n // 4]:                                                  # 4 generators, dashed
+        L = math.dist(apex, q)
+        k = max(1, int(L // (2 * dash)))
+        for m in range(k):
+            t0, t1 = (2 * m) * dash / L, min(1.0, (2 * m + 1) * dash / L)
+            segs.append((tuple(a + (b - a) * t0 for a, b in zip(apex, q)), tuple(a + (b - a) * t1 for a, b in zip(apex, q))))
+    return "\n".join(ruby_pipe("IMAGE CIRCLE cone", a, b, r, color="#E07A10") for a, b in segs)
 
 
 def scene_labels(scene_groups):

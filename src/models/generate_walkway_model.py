@@ -138,7 +138,10 @@ def walkway_labels():
         rows.append(draw.ruby_component_label(name, text, dx, dy, dz))
     near4 = cantilever_stations()[3]                     # on the Near 4 cantilever arm's top
     for x, y, z, text, dx, dy, dz in WALKWAY_POINT_LABELS + [
-            (near4, 30, k.WALKWAY_H - k.WALKWAY_GRATE_T, "NEAR/FAR CANTILEVERS", -300, -1000, 450)]:
+            (near4, 30, k.WALKWAY_H - k.WALKWAY_GRATE_T, "NEAR/FAR CANTILEVERS", -300, -1000, 450),
+            (WK_NEAR_WIDE_XL - k.WALKWAY_TRANSITION_PLATE_W / 4, (WK_W + WK_NEAR_WIDE_W) / 2, k.WALKWAY_H - k.WALKWAY_GRATE_T,
+             f"TRANSITION PLATE ×2 ({k.WALKWAY_TRANSITION_PLATE_W}×{WK_NEAR_WIDE_W}×{k.WALKWAY_TRANSITION_PLATE_T}mm)\\ngrate panels butt on it (X{WK_NEAR_WIDE_XL} / X{WK_NEAR_WIDE_XR})",
+             -350, 600, 500)]:
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
             f'txt = entities.add_text("{text}", anc, Geom::Vector3d.new({draw.leader_vec(dx, dy, dz)}))\n'

@@ -44,7 +44,7 @@ from tbs_draw import *            # shared drawing/material primitives (Phase 0 
 
 
 # Subsystem → tag map (also drives tag creation order).
-TAGS = ["Shell", "Shell Far", "Walkways", "Processing Tray",
+TAGS = ["Shell", "Shell Floor", "Shell Far", "Walkways", "Processing Tray",
         "Pinhole", "Optical Cone", "Film Plane", "Combined Plate",
         "Pivot Axle", "Spray Bar", "Plumbing Panel",
         "IBC Stack", "IBC Rack", "Light Trap", "Electrical", "Shelf",
@@ -235,7 +235,7 @@ def overview_labels():
 
 # ── Container shell ──────────────────────────────────────────────────────────
 
-def container_shell():
+def container_shell(floor=True, walls=True):
     """Container as 4 panels — floor + 3 walls (NO ceiling: removed for clear top-down
     orbiting; also no cargo-door end wall — that's the hinged light-trap panel).
 
@@ -244,10 +244,13 @@ def container_shell():
     w = C_SHELL
     parts = []
 
-    parts.append(ruby_box("Container Floor",
-                          0, 0, -WALL_T,
-                          C_LEN, C_WID, WALL_T,
-                          color=w, both_sides=True))
+    if floor:
+        parts.append(ruby_box("Container Floor",
+                              0, 0, -WALL_T,
+                              C_LEN, C_WID, WALL_T,
+                              color=w, both_sides=True))
+    if not walls:
+        return '\n'.join(parts)
 
     # (Container ceiling intentionally omitted — cleaner top-down orbiting without it.)
 
@@ -682,7 +685,8 @@ def generate_ruby():
     import generate_lighttrap_model as lt           # owns panel_pivot() (Phase 1)
     import generate_electrical_model as em          # owns fans()/fan_duct() (Phase 1)
     comps = [
-        component("Container Shell", "Shell", container_shell()),
+        component("Container Shell", "Shell", container_shell(floor=False)),
+        component("Container Floor", "Shell Floor", container_shell(walls=False)),
         component("Container Far Wall", "Shell Far", far_wall()),
         component("Walkways", "Walkways", wm.walkways()),
         component("Processing Tray", "Processing Tray", pw.processing_tray()),
@@ -816,28 +820,22 @@ model.layers.to_a.each {{ |l|
 }}
 
 # ── Scenes ──
-# One consistent iso camera, shared by every scene — switching scenes only
-# toggles visibility, never the viewpoint.
+# One camera for EVERY scene (incl. Labeled) — switching scenes only toggles visibility, never the viewpoint.
+# Framed on the CONTAINER, not model.bounds (the exterior array + far callouts made the bounds ~3× the box).
 model.layers.each {{ |l| l.visible = true }}
-bb = model.bounds
-ctr = bb.center
-dir = Geom::Vector3d.new(-0.72, 0.7, 0.5); dir.normalize!   # turned 180° about vertical — eye on the FAR-WALL side, looking INTO the container
-eye = ctr.offset(dir, bb.diagonal * 1.5)
+ctr = Geom::Point3d.new({mm(C_LEN / 2)}, {mm(C_WID / 2)}, {mm(C_HGT / 2)})
+dir = Geom::Vector3d.new(-0.72, 0.7, 0.5); dir.normalize!   # eye on the FAR-WALL side, looking INTO the container
+eye = ctr.offset(dir, {mm(1.55 * math.hypot(C_LEN, C_WID, C_HGT))})
 model.active_view.camera = Sketchup::Camera.new(eye, ctr, Z_AXIS)
-model.active_view.zoom_extents
 
 # Overview — everything visible, every label tag OFF; listed first.
 model.layers["Labels"].visible = false if model.layers["Labels"]
 {hide_scene_labels}
 ovp = model.pages.add("Overview"); ovp.use_camera = true
 
-# Grouped scenes — translucent Shell (context) + the group's subsystems.
+# Grouped scenes — just the group's subsystems: no container walls or floor (Overview + Labeled show the box).
 {scene_groups_ruby}.each {{ |name, tags|
-  # "Shell" is always shown as context; the far wall ("Shell Far") too EXCEPT in the Electrical scene,
-  # where it sits between the far-side camera and the pinhole-wall electrical panel and occludes it.
-  model.layers.each {{ |l| l.visible = (l == default_layer || l.name == "Shell" ||
-                                        (l.name == "Shell Far" && name != "Electrical Systems") ||
-                                        tags.include?(l.name)) }}
+  model.layers.each {{ |l| l.visible = (l == default_layer || tags.include?(l.name)) }}
   page = model.pages.add(name)
   page.use_camera = true
 }}
@@ -846,7 +844,6 @@ model.layers.each {{ |l| l.visible = true }}
 
 # Labeled — Overview view + callouts on the major system components, listed LAST.
 model.active_view.camera = Sketchup::Camera.new(eye, ctr, Z_AXIS)
-model.active_view.zoom_extents
 model.layers["Labels"].visible = true if model.layers["Labels"]
 olp = model.pages.add("Labeled"); olp.use_camera = true
 model.layers["Labels"].visible = false if model.layers["Labels"]

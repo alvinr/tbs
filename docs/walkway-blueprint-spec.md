@@ -115,8 +115,6 @@ confirms "saved + uploaded" for every re-sent model. Only then start Phase 1.
   - **Out of scope — IBC-frame-owned:** the arm end-plate blank (65×190×8) is the **CJ** joint (walkway
     arm → IBC upright), drawn on **IBC-frame Sheet 5**; the walkway blueprint cross-references it, does not
     re-dimension it. (Height already single-sourced as `RWK_J6_EP_H`.)
-  - **Retired:** the "transition bearing plate (40×500×5)" no longer exists — the left edge beam + wall
-    seats were replaced by the floor-leg cantilevers.
   - **Deferred to Phase D** (single-consumer detail dims → promote when their cut sheet is authored, per
     the "leave detail dims" rule): the **wall-cleat blank** and the **grate-clip pitch** (fix against the
     McNichols clip datasheet). Logged in TODO.

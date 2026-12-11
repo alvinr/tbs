@@ -135,11 +135,11 @@ MUTE_TAGS = ["Pinhole Equipment", "Processing Tray", "IBC Frame", "Corridor Fram
 
 
 def other_equipment():
-    # Interior EP (fuse block / busbars / MPPT / battery + contactor) as pinhole-wall context. The
-    # external power panel AND the evap cooler — both drawn by em.external_panel() — are DROPPED from
-    # the water model (cleanup 2026-07-07). The overview no longer calls this (it draws its own EP).
+    # The whole interior EP as pinhole-wall context — em.ep_interior() (the one EP list the overview + construction use, so
+    # every fascia switch and the Cct-E branch appear here too) + the PV disconnect. The external power panel AND the evap
+    # cooler (em.external_panel()) are DROPPED from the water model (cleanup 2026-07-07).
     import generate_electrical_model as em
-    return "\n".join([em.power_core(external_links=False), em.battery()])
+    return "\n".join([em.ep_interior(external_links=False), em.pv_disconnect()])
 
 
 # spray_bar() moved to generate_spraybar_model.py (sb.spray_bar()) — the single owner.

@@ -147,7 +147,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [12–10 AWG ring terminal, 3/8in stud, nylon-insulated w/ brass sleeve — McMaster 7113K464 (25-pack, PV disconnect)](https://www.mcmaster.com/7113K464/) (7113K464) | 1 25-pack | McMaster-Carr | electrical | $16 |
 | [14 AWG duplex marine wire](https://www.waytekwire.com/product/multi-conductor-marine-cable-mcb14-2) (MCB14-2) | 25 ft | Waytek Wire | water | $17 |
 | [16 AWG coiled (retractile) cable, 2-cond](https://www.amazon.com/dp/B0GYFNXM9Z) (B0GYFNXM9Z) | 1 ea | Amazon | ventilation | $26 |
-| 18/4 AWG CL2 alarm cable (~5–6mm OD), ~6m + 0.3m 18/2 jumper — relay coils ↔ pull switches | 1 lot | Local fab | electrical | $10–$20 |
+| [18/4 AWG CL2 alarm cable (~5–6mm OD), ~6m + 0.3m 18/2 jumper — relay coils ↔ pull switches](https://www.zoro.com/syston-cable-technology-184-fire-alarm-security-cable-100-stranded-copper-plenum-cmp-unshielded-low-voltage-use-50-ft-5703-50wh/i/G121723021/) (5703-50WH) | 1 lot | Zoro | electrical | $10–$20 |
 | [2/0 AWG battery wire, black, 10 ft — McMaster 6948K831](https://www.mcmaster.com/6948K831/) (6948K831) | 1 10 ft | McMaster-Carr | electrical | $73 |
 | [2/0 AWG battery wire, red, 10 ft — McMaster 6948K851](https://www.mcmaster.com/6948K851/) (6948K851) | 1 10 ft | McMaster-Carr | electrical | $73 |
 | [2/0 AWG tinned-copper compression lug, 1/4in stud — McMaster 6926K324](https://www.mcmaster.com/6926K324/) (6926K324) | 2 ea | McMaster-Carr | electrical | $15 |
@@ -216,7 +216,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Item | Qty | Supplier | Systems | Est. cost |
 |------|-----|----------|---------|-----------|
 | [Cooler inverter — Victron Phoenix 12/375 GFCI](https://www.invertersupply.com/index.php?main_page=product_info&products_id=200695) (PIN123750510) | 1 ea | Inverter Supply | ventilation | $133 |
-| In-line MC4 PV fuse holder + 15A fuse (per string) | 3 ea | Renogy | electrical | $24–$45 |
+| [In-line MC4 PV fuse holder + 15A fuse (per string)](https://www.homedepot.com/p/303158837) (RNG-CNCT-FUSE15) | 3 ea | Local fab | electrical | $24–$45 |
 | [LiFePO4 battery, 100Ah 12V (Renogy Mini, self-heating)](https://www.renogy.com/collections/100ah-batteries) (RBT12100LFP-H-US) | 1 ea | Renogy | electrical | $357 |
 | [PV array disconnect — Blue Sea 6006 DC battery switch (NEC 690.13)](https://www.waytekwire.com/product/blue-sea-systems-6006-m-series-battery-switch) (6006) | 1 ea | Waytek Wire | electrical | $34 |
 | [Solar panel tilt mount kit, 50in (per panel) + ground base](https://www.renogy.com/collections/mounts-brackets/products/rv-tilt-mount-brackets) (RNG-MTS-TMB (50in)) | 3 ea | Renogy | electrical | $180–$270 |
@@ -305,7 +305,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Threaded encased ceramic disc magnet, 42mm OD × 9mm, M6 × 1 stud, powder-coated steel case (McMaster 5819K127)](https://www.mcmaster.com/5819K127/) (5819K127) | 90 ea | McMaster-Carr | clamp | $505 |
 | [Two-arm knob, M6 × 1 female thread (McMaster 65035K26)](https://www.mcmaster.com/65035K26/) (65035K26) | 90 ea | McMaster-Carr | clamp | $162 |
 | [Draw latch — apron pull-out strips (McMaster 1590A13, 10-pack — 8 used)](https://www.mcmaster.com/1590A13/) (1590A13) | 1 10-pack | McMaster-Carr | panel | $10 |
-| Webbing stow strap w/ cam buckle — pull-out strips (×2) | 2 ea | Amazon | panel | $16–$22 |
+| [Webbing stow strap w/ cam buckle — pull-out strips (×2)](https://www.globalindustrial.com/p/s-hook-loop-cam-tie-down-strap-1500-lb-capacity-1-x-4-pack-of-2) (WBB3143311) | 2 ea | Global Industrial | panel | $16–$22 |
 | [Lift-and-turn tight-hold cam latch (McMaster 1619A74)](https://www.mcmaster.com/1619A74/) (1619A74) | 2 ea | McMaster-Carr | panel | $61 |
 | [12" round pull handle — McMaster 1871A65 (same as the drum handle) + 1/4" screws into rivnuts, matte-black](https://www.mcmaster.com/1871A65/) (1871A65) | 1 ea | McMaster-Carr | panel | $6 |
 | [1/4"-20 zinc machine screws (ply-mount interfaces)](https://www.homedepot.com/p/Everbilt-1-4-in-20-x-1-in-Combo-Truss-Head-Zinc-Plated-Machine-Screw-4-Pack-826771/317479749) (826771) | 10 4-pack | Local fab | water | $16 |
@@ -330,7 +330,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Jam nut, 3/4in-10 (RH + LH), turnbuckle lock](https://www.mcmaster.com/2995T902/) (2995T902) | 4 ea | McMaster-Carr | swing | $23 |
 | [Turnbuckle jaw end fitting, 3/4in-10 LH, 5/8in pin](https://www.mcmaster.com/3001T714/) (3001T714) | 2 ea | McMaster-Carr | swing | $75 |
 | [Turnbuckle jaw end fitting, 3/4in-10 RH, 5/8in pin](https://www.mcmaster.com/3001T514/) (3001T514) | 2 ea | McMaster-Carr | swing | $75 |
-| Spacer washer, 5/8in bore × 1/4in thick steel | 8 ea | McMaster-Carr | swing | $8 |
+| [Spacer washer, 5/8in bore × 1/4in thick steel](https://www.zoro.com/ampg-flat-washer-for-screw-size-58-in-steel-plain-finish-z9186/i/G8766646/) (Z9186) | 8 ea | Zoro | swing | $8 |
 | [Turnbuckle, 3/4in-10, 12in take-up (body; stub ends replaced by jaws)](https://www.mcmaster.com/2996T533/) (2996T533) | 2 ea | McMaster-Carr | swing | $148 |
 | [Stay-anchor crush sleeve stock — 1-3/8in OD × 1/4in wall DOM steel tube](https://www.mcmaster.com/7767T761/) (7767T761) | 1 ft | McMaster-Carr | swing | $36 |
 | Wall-stay lugs + 4-bolt anchor plates (fab, ×2 stays) | 2 set | Local fab | swing | $30–$60 |
@@ -576,16 +576,16 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 85 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,384–$7,776 |
-| McMaster-Carr | 152 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,915–$4,923 |
+| Local fab | 85 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,398–$7,801 |
+| McMaster-Carr | 151 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,907–$4,915 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 27 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,395–$3,252 |
 | US Plastic Corp | 15 | plastics-sheet, plumbing-fittings | $2,527 |
-| Amazon | 45 | adhesives-finishes, aluminum, bearings-motion, electrical-distribution, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,334–$2,393 |
+| Amazon | 44 | adhesives-finishes, aluminum, bearings-motion, electrical-distribution, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,318–$2,371 |
 | Online Metals | 6 | aluminum, stainless-sheet, steel-structural | $1,229–$1,939 |
 | Grainger | 6 | aluminum, bearings-motion, fasteners-hardware, seals-gaskets, steel-structural | $1,441 |
 | Artcraft Chemicals | 2 | chemistry-reagents | $1,358 |
-| Renogy | 4 | electrical-power | $1,101–$1,212 |
+| Renogy | 3 | electrical-power | $1,077–$1,167 |
 | American Grating | 1 | plastics-sheet | $830–$1,050 |
 | Commercial tilt-bed hire | 1 | fabrication-labor | $300–$800 |
 | The Cary Company | 2 | plumbing-fittings | $677 |
@@ -619,8 +619,10 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Ruland | 1 | fasteners-hardware | $28–$33 |
 | Signature Solar | 1 | electrical-distribution | $30 |
 | SK Grimes | 1 | optics | $10–$30 |
+| Zoro | 2 | electrical-distribution, fasteners-hardware | $18–$28 |
 | CountryMax (Aqueon) | 1 | seals-gaskets | $17–$25 |
 | Stouffer | 1 | tools-safety | $24 |
+| Global Industrial | 1 | fasteners-hardware | $16–$22 |
 | Harbor Freight | 1 | fasteners-hardware | $3 |
 | shared (Plywood Cut Sheets) | 3 | timber-ply | $0 |
 | (cut from walkway-right-bearer) | 2 | fasteners-hardware | $0 |

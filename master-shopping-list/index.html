@@ -1600,6 +1600,17 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
+  <a href="#cost-by-zone" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cost by zone
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
   <a href="#adhesives-finishes" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2948,8 +2959,8 @@ All prices USD.</p>
 </tr>
 <tr>
 <td>2. Interior conversion (light-seal, paint, ventilation)</td>
-<td>$446</td>
-<td>$563</td>
+<td>$205</td>
+<td>$255</td>
 </tr>
 <tr>
 <td>3. Pinhole optics plate</td>
@@ -2958,23 +2969,23 @@ All prices USD.</p>
 </tr>
 <tr>
 <td>4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles)</td>
-<td>$4,475</td>
-<td>$4,835</td>
+<td>$4,527</td>
+<td>$4,887</td>
 </tr>
 <tr>
 <td>5. Print washing — water system (incl. IBC stacking frame)</td>
-<td>$7,843</td>
-<td>$9,142</td>
+<td>$7,931</td>
+<td>$9,186</td>
 </tr>
 <tr>
 <td>6. Electrical — power, circuits, wiring</td>
-<td>$4,193</td>
-<td>$4,446</td>
+<td>$4,258</td>
+<td>$4,548</td>
 </tr>
 <tr>
 <td>7. Housed revolving-door light lock (plastic-skin custom fabrication)</td>
-<td>$3,384</td>
-<td>$4,220</td>
+<td>$3,370</td>
+<td>$4,206</td>
 </tr>
 <tr>
 <td>7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame)</td>
@@ -2983,8 +2994,8 @@ All prices USD.</p>
 </tr>
 <tr>
 <td>7b. Perimeter walkway (4 sections + drum-exit punch-out)</td>
-<td>$2,598</td>
-<td>$3,465</td>
+<td>$2,626</td>
+<td>$3,493</td>
 </tr>
 <tr>
 <td>7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)</td>
@@ -2993,13 +3004,13 @@ All prices USD.</p>
 </tr>
 <tr>
 <td>7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension)</td>
-<td>$268</td>
-<td>$280</td>
+<td>$294</td>
+<td>$306</td>
 </tr>
 <tr>
 <td>8. Cooling &amp; ventilation</td>
-<td>$1,189</td>
-<td>$1,339</td>
+<td>$1,169</td>
+<td>$1,319</td>
 </tr>
 <tr>
 <td>9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier)</td>
@@ -3018,8 +3029,8 @@ All prices USD.</p>
 </tr>
 <tr>
 <td><strong>TOTAL (base build + 50-print run)</strong></td>
-<td><strong>~$31,280</strong></td>
-<td><strong>~$39,672</strong></td>
+<td><strong>~$31,264</strong></td>
+<td><strong>~$39,582</strong></td>
 </tr>
 </tbody>
 </table>
@@ -3037,6 +3048,65 @@ indicative low–high estimates — get quotes before ordering. Printmaking tool
 <code>print-tools</code>) and operator safety gear (<code>safety</code>) are under <strong>tools-safety</strong>; their SKUs are still
 pending. The cyanotype recipe and per-print reagent basis are in the
 <a href="../chemistry-shopping-list/">Chemistry Shopping List</a>.</p>
+<h3 id="cost-by-zone">Cost by zone<a class="headerlink" href="#cost-by-zone" title="Permanent link">&para;</a></h3>
+<p>Where each part lives in the container — the pinhole wall between the left and right walkways, the left (door) end up to the left walkway, the right (IBC) end up to the right walkway, the far (film-plane) wall up to the far walkway, and the center (tray + spray bar). The <strong>Zones</strong> column in the tables below tags every item; sort on it to pull one area's buy list, or run <code>python3 src/generators/parts.py --zone &lt;zone&gt;</code>.</p>
+<!-- BEGIN parts:zones -->
+<table>
+<thead>
+<tr>
+<th>Zone</th>
+<th>Where</th>
+<th>Line items</th>
+<th>Est. cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>pinhole-wall</td>
+<td>along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics)</td>
+<td>121</td>
+<td>$6,558–$7,223</td>
+</tr>
+<tr>
+<td>left</td>
+<td>the door end, up to the left walkway (light trap, hinged panel, swing pivot)</td>
+<td>63</td>
+<td>$6,374–$8,004</td>
+</tr>
+<tr>
+<td>right</td>
+<td>the IBC end, up to the right walkway (totes, frame, corridor plumbing)</td>
+<td>86</td>
+<td>$5,477–$6,159</td>
+</tr>
+<tr>
+<td>far-walkway</td>
+<td>the film-plane wall, up to the far walkway</td>
+<td>38</td>
+<td>$4,827–$5,187</td>
+</tr>
+<tr>
+<td>center</td>
+<td>the processing tray + spray bar, print tools + process consumables</td>
+<td>56</td>
+<td>$2,702–$3,369</td>
+</tr>
+<tr>
+<td>whole-container</td>
+<td>the box itself, interior finishes, lighting, safety kit, common walkway parts</td>
+<td>43</td>
+<td>$6,133–$8,910</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td><strong>407</strong></td>
+<td><strong>$32,072–$38,851</strong></td>
+</tr>
+</tbody>
+</table>
+<!-- END parts:zones -->
+
 <!-- BEGIN parts:master -->
 <h3 id="adhesives-finishes">adhesives-finishes<a class="headerlink" href="#adhesives-finishes" title="Permanent link">&para;</a></h3>
 <table>
@@ -3046,6 +3116,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -3055,6 +3126,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$76</td>
 </tr>
 <tr>
@@ -3062,6 +3134,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 job</td>
 <td>Pac-Nor Anodizing</td>
 <td>front-board</td>
+<td>pinhole-wall</td>
 <td>$40–$80</td>
 </tr>
 <tr>
@@ -3069,20 +3142,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Amazon</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$9</td>
 </tr>
 <tr>
-<td>Door perimeter weatherstrip + threshold</td>
-<td>1 lot</td>
-<td>Local fab</td>
-<td>interior</td>
-<td>$10–$22</td>
-</tr>
-<tr>
-<td>Flat black paint (RAL 9005)</td>
+<td><a href="https://www.homedepot.com/b/Paint-Spray-Paint/N-5yc1vZbqxh">Flat black paint (RAL 9005)</a> (7776502)</td>
 <td>1 qt</td>
 <td>Local fab</td>
 <td>panel</td>
+<td>left</td>
 <td>$10–$20</td>
 </tr>
 <tr>
@@ -3090,6 +3158,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 kit</td>
 <td>Fibergrate</td>
 <td>walkway</td>
+<td>whole-container</td>
 <td>$40–$60</td>
 </tr>
 <tr>
@@ -3097,6 +3166,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>5 gal</td>
 <td>Local fab</td>
 <td>interior</td>
+<td>whole-container</td>
 <td>$125</td>
 </tr>
 <tr>
@@ -3104,6 +3174,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 tube</td>
 <td>Local fab</td>
 <td>tray</td>
+<td>center</td>
 <td>$12</td>
 </tr>
 <tr>
@@ -3111,6 +3182,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ft</td>
 <td>McMaster-Carr</td>
 <td>clamp</td>
+<td>far-walkway</td>
 <td>$20</td>
 </tr>
 <tr>
@@ -3118,20 +3190,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Local fab</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$40–$70</td>
 </tr>
 <tr>
-<td>Ply edge sealer + lip fixings</td>
+<td><a href="https://www.homedepot.com/p/100162024">Ply edge sealer + lip fixings</a> (250041H)</td>
 <td>1 lot</td>
 <td>Local fab</td>
 <td>shelf</td>
+<td>pinhole-wall</td>
 <td>$10</td>
 </tr>
 <tr>
-<td>Primer + paint</td>
+<td><a href="https://www.homedepot.com/p/202056392">Primer + paint</a> (7769830)</td>
 <td>1 lot</td>
 <td>Local fab</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$30–$50</td>
 </tr>
 <tr>
@@ -3139,6 +3214,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Local fab</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$20</td>
 </tr>
 <tr>
@@ -3146,6 +3222,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 5-pack</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$2</td>
 </tr>
 <tr>
@@ -3153,7 +3230,8 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td></td>
 <td></td>
 <td></td>
-<td><strong>$444–$576</strong></td>
+<td></td>
+<td><strong>$434–$554</strong></td>
 </tr>
 </tbody>
 </table>
@@ -3165,6 +3243,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -3174,6 +3253,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Grainger</td>
 <td>panel</td>
+<td>left</td>
 <td>$49</td>
 </tr>
 <tr>
@@ -3181,6 +3261,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 4ft</td>
 <td>Metals Depot</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$69</td>
 </tr>
 <tr>
@@ -3188,6 +3269,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Online Metals</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$45–$90</td>
 </tr>
 <tr>
@@ -3195,6 +3277,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Steel service center</td>
 <td>spray</td>
+<td>center</td>
 <td>$125</td>
 </tr>
 <tr>
@@ -3202,6 +3285,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 2 ft</td>
 <td>McMaster-Carr</td>
 <td>spray</td>
+<td>center</td>
 <td>$23</td>
 </tr>
 <tr>
@@ -3209,6 +3293,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Grainger</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$328</td>
 </tr>
 <tr>
@@ -3216,6 +3301,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Online Metals</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$30–$55</td>
 </tr>
 <tr>
@@ -3223,6 +3309,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Online Metals</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$400–$700</td>
 </tr>
 <tr>
@@ -3230,6 +3317,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 16 ft length</td>
 <td>Steel service center</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$528</td>
 </tr>
 <tr>
@@ -3237,6 +3325,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>40 m</td>
 <td>Online Metals</td>
 <td>panel</td>
+<td>left</td>
 <td>$120–$200</td>
 </tr>
 <tr>
@@ -3244,6 +3333,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Local fab</td>
 <td>spray</td>
+<td>center</td>
 <td>$12–$18</td>
 </tr>
 <tr>
@@ -3251,6 +3341,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 12ft</td>
 <td>Eagle Aluminum</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$152</td>
 </tr>
 <tr>
@@ -3258,6 +3349,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Steel service center</td>
 <td>front-board</td>
+<td>pinhole-wall</td>
 <td>$22</td>
 </tr>
 <tr>
@@ -3265,6 +3357,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Steel service center</td>
 <td>front-board</td>
+<td>pinhole-wall</td>
 <td>$8</td>
 </tr>
 <tr>
@@ -3272,10 +3365,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Amazon</td>
 <td>spray</td>
+<td>center</td>
 <td>$15</td>
 </tr>
 <tr>
 <td><strong>aluminum subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -3291,6 +3386,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -3300,6 +3396,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 1 ft rod</td>
 <td>McMaster-Carr</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$11</td>
 </tr>
 <tr>
@@ -3307,6 +3404,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 4 ft rod</td>
 <td>McMaster-Carr</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$15</td>
 </tr>
 <tr>
@@ -3314,6 +3412,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 1 ft rod</td>
 <td>McMaster-Carr</td>
 <td>spray</td>
+<td>center</td>
 <td>$11</td>
 </tr>
 <tr>
@@ -3321,6 +3420,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Grainger</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$1,009</td>
 </tr>
 <tr>
@@ -3328,6 +3428,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>igus</td>
 <td>spray</td>
+<td>center</td>
 <td>$27</td>
 </tr>
 <tr>
@@ -3335,6 +3436,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>igus</td>
 <td>swing</td>
+<td>left</td>
 <td>$261</td>
 </tr>
 <tr>
@@ -3342,6 +3444,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$232</td>
 </tr>
 <tr>
@@ -3349,6 +3452,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Bearings Direct</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$121</td>
 </tr>
 <tr>
@@ -3356,10 +3460,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Bearings Direct</td>
 <td>swing</td>
+<td>left</td>
 <td>$80</td>
 </tr>
 <tr>
 <td><strong>bearings-motion subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -3375,6 +3481,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -3384,6 +3491,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>16.7 kg</td>
 <td>Artcraft Chemicals</td>
 <td>chemistry</td>
+<td>pinhole-wall</td>
 <td>$1,072</td>
 </tr>
 <tr>
@@ -3391,10 +3499,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>5.6 kg</td>
 <td>Artcraft Chemicals</td>
 <td>chemistry</td>
+<td>pinhole-wall</td>
 <td>$286</td>
 </tr>
 <tr>
 <td><strong>chemistry-reagents subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -3410,6 +3520,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -3419,10 +3530,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>containermgt.com</td>
 <td>container</td>
+<td>whole-container</td>
 <td>$2,000–$3,500</td>
 </tr>
 <tr>
 <td><strong>container subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -3438,6 +3551,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -3447,6 +3561,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Local fab</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$15</td>
 </tr>
 <tr>
@@ -3454,6 +3569,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 coil</td>
 <td>Local fab</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$63</td>
 </tr>
 <tr>
@@ -3461,6 +3577,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>ECMDI</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$10–$20</td>
 </tr>
 <tr>
@@ -3468,6 +3585,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>ECMDI</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$10–$20</td>
 </tr>
 <tr>
@@ -3475,6 +3593,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Local fab</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$109</td>
 </tr>
 <tr>
@@ -3482,6 +3601,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Steel service center</td>
 <td>ventilation</td>
+<td>whole-container</td>
 <td>$30–$50</td>
 </tr>
 <tr>
@@ -3489,6 +3609,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Steel service center</td>
 <td>ventilation</td>
+<td>right</td>
 <td>$20–$40</td>
 </tr>
 <tr>
@@ -3496,6 +3617,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Steel service center</td>
 <td>ventilation</td>
+<td>left</td>
 <td>$10–$20</td>
 </tr>
 <tr>
@@ -3503,6 +3625,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$7</td>
 </tr>
 <tr>
@@ -3510,6 +3633,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Digi-Key</td>
 <td>ventilation</td>
+<td>whole-container</td>
 <td>$234</td>
 </tr>
 <tr>
@@ -3517,10 +3641,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>ventilation</td>
+<td>whole-container</td>
 <td>$188</td>
 </tr>
 <tr>
 <td><strong>ducting-ventilation subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -3536,6 +3662,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -3545,6 +3672,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Waytek Wire</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$24</td>
 </tr>
 <tr>
@@ -3552,6 +3680,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Waytek Wire</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$33</td>
 </tr>
 <tr>
@@ -3559,13 +3688,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>10 m</td>
 <td>Amazon</td>
 <td>electrical</td>
-<td>$25</td>
+<td>whole-container</td>
+<td>$30</td>
 </tr>
 <tr>
 <td><a href="https://www.waytekwire.com/product/wrt12-0-hook-up-wire-tinned-copper">12 AWG tinned hook-up wire, black — 100ft (ALL 12V DC distribution)</a> (WRT12-0)</td>
 <td>3 spool</td>
 <td>Waytek Wire</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$39</td>
 </tr>
 <tr>
@@ -3573,6 +3704,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 spool</td>
 <td>Waytek Wire</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$39</td>
 </tr>
 <tr>
@@ -3580,6 +3712,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 25-pack</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$14</td>
 </tr>
 <tr>
@@ -3587,6 +3720,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 25-pack</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$16</td>
 </tr>
 <tr>
@@ -3594,6 +3728,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>25 ft</td>
 <td>Waytek Wire</td>
 <td>water</td>
+<td>right</td>
 <td>$17</td>
 </tr>
 <tr>
@@ -3601,6 +3736,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Amazon</td>
 <td>ventilation</td>
+<td>left</td>
 <td>$26</td>
 </tr>
 <tr>
@@ -3608,6 +3744,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Zoro</td>
 <td>electrical</td>
+<td>whole-container</td>
 <td>$10–$20</td>
 </tr>
 <tr>
@@ -3615,6 +3752,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 10 ft</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$73</td>
 </tr>
 <tr>
@@ -3622,6 +3760,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 10 ft</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$73</td>
 </tr>
 <tr>
@@ -3629,6 +3768,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$15</td>
 </tr>
 <tr>
@@ -3636,6 +3776,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$28</td>
 </tr>
 <tr>
@@ -3643,6 +3784,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$16</td>
 </tr>
 <tr>
@@ -3650,6 +3792,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Powerwerx</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$65</td>
 </tr>
 <tr>
@@ -3657,6 +3800,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$3</td>
 </tr>
 <tr>
@@ -3664,6 +3808,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>AutomationDirect</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$52</td>
 </tr>
 <tr>
@@ -3671,6 +3816,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$3</td>
 </tr>
 <tr>
@@ -3678,6 +3824,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$7</td>
 </tr>
 <tr>
@@ -3685,6 +3832,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Amazon</td>
 <td>electrical</td>
+<td>whole-container</td>
 <td>$148</td>
 </tr>
 <tr>
@@ -3692,6 +3840,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$3</td>
 </tr>
 <tr>
@@ -3699,6 +3848,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$7</td>
 </tr>
 <tr>
@@ -3706,6 +3856,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$9</td>
 </tr>
 <tr>
@@ -3713,6 +3864,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 10 ft</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$12</td>
 </tr>
 <tr>
@@ -3720,6 +3872,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 10 ft</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$12</td>
 </tr>
 <tr>
@@ -3727,6 +3880,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 10-pack</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$8</td>
 </tr>
 <tr>
@@ -3734,6 +3888,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 25-pack</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$16</td>
 </tr>
 <tr>
@@ -3741,6 +3896,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 25-pack</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$18</td>
 </tr>
 <tr>
@@ -3748,27 +3904,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 25-pack</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$18</td>
-</tr>
-<tr>
-<td><a href="https://powerwerx.com/1327bk-anderson-powerpole-housing-red">Anderson Powerpole 30A connectors, 50 pairs (unassembled)</a> (1327)</td>
-<td>1 kit</td>
-<td>Powerwerx</td>
-<td>electrical</td>
-<td>$55</td>
-</tr>
-<tr>
-<td><a href="https://powerwerx.com/anderson-powerpole-connectors-30amp-unassembled">Anderson Powerpole connectors 30A</a> (PP30-10)</td>
-<td>5 pair</td>
-<td>Powerwerx</td>
-<td>water</td>
-<td>$6</td>
 </tr>
 <tr>
 <td><a href="https://offgridstores.com/products/blue-sea-6006-m-series-mini-battery-switch-single-circuit-on-off-red">Battery main disconnect — Blue Sea 6006 m-Series (300A)</a> (6006)</td>
 <td>1 ea</td>
 <td>Off Grid Stores</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$36</td>
 </tr>
 <tr>
@@ -3776,6 +3920,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 pair</td>
 <td>Waytek Wire</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$3</td>
 </tr>
 <tr>
@@ -3783,6 +3928,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 pack</td>
 <td>Amazon</td>
 <td>water</td>
+<td>right</td>
 <td>$8</td>
 </tr>
 <tr>
@@ -3790,6 +3936,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Waytek Wire</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$5</td>
 </tr>
 <tr>
@@ -3797,6 +3944,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Off Grid Stores</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$59</td>
 </tr>
 <tr>
@@ -3804,6 +3952,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Amazon</td>
 <td>electrical</td>
+<td>whole-container</td>
 <td>$194</td>
 </tr>
 <tr>
@@ -3811,6 +3960,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Amazon</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$28</td>
 </tr>
 <tr>
@@ -3818,20 +3968,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 set</td>
 <td>Local fab</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$25</td>
-</tr>
-<tr>
-<td>Cooler external power cable</td>
-<td>1 ea</td>
-<td>Waytek Wire</td>
-<td>ventilation</td>
-<td>$20</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/8964K505/">Copper link bar, contactor → MRBF — McMaster 8964K505 C110 1/8 × 3/4in, 1/2 ft</a> (8964K505)</td>
 <td>1 1/2 ft</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$7</td>
 </tr>
 <tr>
@@ -3839,6 +3984,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$27</td>
 </tr>
 <tr>
@@ -3846,20 +3992,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 set</td>
 <td>Waytek Wire</td>
 <td>ventilation</td>
+<td>whole-container</td>
 <td>$8</td>
-</tr>
-<tr>
-<td><a href="https://www.waytekwire.com/product/amphenol-sine-systems-at2ps-ckit-2-pin">Deutsch DT 2-pin connectors, IP67 (exterior penetrations)</a> (AT2PS-CKIT)</td>
-<td>10 set</td>
-<td>Waytek Wire</td>
-<td>electrical</td>
-<td>$30</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/7310K53/">Drain-pump switch box cable glands — McMaster 7310K53 M20 nylon cord grip, IP68</a> (7310K53)</td>
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>right</td>
 <td>$18</td>
 </tr>
 <tr>
@@ -3867,6 +4008,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>right</td>
 <td>$36</td>
 </tr>
 <tr>
@@ -3874,6 +4016,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>right</td>
 <td>$36</td>
 </tr>
 <tr>
@@ -3881,6 +4024,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$48</td>
 </tr>
 <tr>
@@ -3888,6 +4032,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 reel</td>
 <td>HitLights</td>
 <td>electrical</td>
+<td>whole-container</td>
 <td>$75–$85</td>
 </tr>
 <tr>
@@ -3895,6 +4040,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$48</td>
 </tr>
 <tr>
@@ -3902,6 +4048,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 set</td>
 <td>Powerwerx</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$80</td>
 </tr>
 <tr>
@@ -3909,6 +4056,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Amazon</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$25</td>
 </tr>
 <tr>
@@ -3916,13 +4064,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>7 8ft length</td>
 <td>LED Profiles</td>
 <td>electrical</td>
+<td>whole-container</td>
 <td>$189</td>
 </tr>
 <tr>
-<td><a href="https://www.superbrightleds.com/ldk-8a-12-24-volt-dc-single-color-led-dimmer">LED strip connectors + 12V PWM dimmers (Circuits G + D)</a> (LDK-8A)</td>
+<td><a href="https://www.superbrightleds.com/ldk-8a-12-24-volt-dc-single-color-led-dimmer">LED strip connectors + 12V PWM dimmers (Circuits F + D)</a> (LDK-8A)</td>
 <td>1 lot</td>
 <td>Super Bright LEDs</td>
 <td>electrical</td>
+<td>whole-container</td>
 <td>$32</td>
 </tr>
 <tr>
@@ -3930,6 +4080,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$28</td>
 </tr>
 <tr>
@@ -3937,6 +4088,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Powerwerx</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$46</td>
 </tr>
 <tr>
@@ -3944,20 +4096,31 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 pair</td>
 <td>Powerwerx</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$9</td>
+</tr>
+<tr>
+<td>MC4 male/female connector pairs, 10 AWG (field-crimped)</td>
+<td>1 pack</td>
+<td>Renogy</td>
+<td>electrical</td>
+<td>pinhole-wall</td>
+<td>$10–$18</td>
 </tr>
 <tr>
 <td><a href="https://powerwerx.com/blue-sea-5005-anl-fuse-block-cover">MPPT charge-line fuse — 60A ANL + holder</a> (5005-BSS)</td>
 <td>1 ea</td>
 <td>Powerwerx</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$43</td>
 </tr>
 <tr>
-<td><a href="https://www.amazon.com/dp/B0CLDC8X5J">NEMA 5-15R weatherproof inlet (flush power panel)</a> (B0CLDC8X5J)</td>
+<td><a href="https://www.amazon.com/dp/B0CLDC8X5J">NEMA 5-15P weatherproof flanged inlet — male, shore power (flush power panel)</a> (B0CLDC8X5J)</td>
 <td>1 ea</td>
 <td>Amazon</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$10</td>
 </tr>
 <tr>
@@ -3965,6 +4128,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>whole-container</td>
 <td>$11</td>
 </tr>
 <tr>
@@ -3972,6 +4136,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>whole-container</td>
 <td>$19</td>
 </tr>
 <tr>
@@ -3979,27 +4144,31 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>whole-container</td>
 <td>$30</td>
 </tr>
 <tr>
 <td><a href="https://powerwerx.com/blue-sea-2312-common-150a-busbar">Pump distribution block — Blue Sea 2312 Common 150A BusBar</a> (2312-BSS)</td>
-<td>1 ea</td>
+<td>2 ea</td>
 <td>Powerwerx</td>
 <td>electrical</td>
-<td>$29</td>
+<td>right</td>
+<td>$58</td>
 </tr>
 <tr>
-<td><a href="https://signaturesolar.com/11ft-10awg-pv-wire-extension-black-red/">PV cable 10 AWG + MC4 connectors (11 ft extension pair)</a> (1534034)</td>
-<td>1 lot</td>
-<td>Signature Solar</td>
+<td><a href="https://www.renogy.com/products/10awg-solar-extension-cable">PV cable 10 AWG, 40 ft MC4-terminated (black) — Renogy RNG-EXTCB-40FT-10-US ×2</a> (RNG-EXTCB-40FT-10-US)</td>
+<td>2 ea</td>
+<td>Renogy</td>
 <td>electrical</td>
-<td>$30</td>
+<td>pinhole-wall</td>
+<td>$80–$120</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/8228K14/">Relay socket with 5 wire leads — McMaster 8228K14</a> (8228K14)</td>
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$25</td>
 </tr>
 <tr>
@@ -4007,6 +4176,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Inverter Supply</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$264</td>
 </tr>
 <tr>
@@ -4014,6 +4184,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 reel</td>
 <td>Super Bright LEDs</td>
 <td>electrical</td>
+<td>whole-container</td>
 <td>$90</td>
 </tr>
 <tr>
@@ -4021,6 +4192,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Waytek Wire</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$42</td>
 </tr>
 <tr>
@@ -4028,6 +4200,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Waytek Wire</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$0</td>
 </tr>
 <tr>
@@ -4035,7 +4208,8 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td></td>
 <td></td>
 <td></td>
-<td><strong>$2,604–$2,624</strong></td>
+<td></td>
+<td><strong>$2,587–$2,655</strong></td>
 </tr>
 </tbody>
 </table>
@@ -4047,6 +4221,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -4056,6 +4231,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Inverter Supply</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$133</td>
 </tr>
 <tr>
@@ -4063,6 +4239,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>Local fab</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$24–$45</td>
 </tr>
 <tr>
@@ -4070,6 +4247,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Renogy</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$357</td>
 </tr>
 <tr>
@@ -4077,6 +4255,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Waytek Wire</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$34</td>
 </tr>
 <tr>
@@ -4084,6 +4263,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>Renogy</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$180–$270</td>
 </tr>
 <tr>
@@ -4091,6 +4271,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>Renogy</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$540</td>
 </tr>
 <tr>
@@ -4098,13 +4279,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>electrical</td>
-<td>$45–$80</td>
+<td>pinhole-wall</td>
+<td>$71–$80</td>
 </tr>
 <tr>
 <td><a href="https://powerwerx.com/victron-bpc121531104r-bluesmart-ip65-1215">Victron Blue Smart IP65 12/15 shore backup charger</a> (BPC121531104R)</td>
 <td>1 ea</td>
 <td>Powerwerx</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$176</td>
 </tr>
 <tr>
@@ -4112,6 +4295,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Powerwerx</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$194</td>
 </tr>
 <tr>
@@ -4119,7 +4303,8 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td></td>
 <td></td>
 <td></td>
-<td><strong>$1,682–$1,828</strong></td>
+<td></td>
+<td><strong>$1,708–$1,828</strong></td>
 </tr>
 </tbody>
 </table>
@@ -4131,6 +4316,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -4140,10 +4326,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Amazon</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$30</td>
 </tr>
 <tr>
 <td><strong>fabric-textile subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -4159,6 +4347,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -4168,6 +4357,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 job</td>
 <td>Fictiv</td>
 <td>front-board</td>
+<td>pinhole-wall</td>
 <td>$150–$350</td>
 </tr>
 <tr>
@@ -4175,6 +4365,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 job</td>
 <td>Commercial tilt-bed hire</td>
 <td>container</td>
+<td>whole-container</td>
 <td>$300–$800</td>
 </tr>
 <tr>
@@ -4182,6 +4373,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>tray</td>
+<td>center</td>
 <td>$450–$850</td>
 </tr>
 <tr>
@@ -4189,6 +4381,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$800–$1,150</td>
 </tr>
 <tr>
@@ -4196,6 +4389,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>door</td>
+<td>left</td>
 <td>$200–$350</td>
 </tr>
 <tr>
@@ -4203,10 +4397,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$688–$1,018</td>
 </tr>
 <tr>
 <td><strong>fabrication-labor subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -4222,6 +4418,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -4231,153 +4428,175 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>24 ea</td>
 <td>McMaster-Carr</td>
 <td>film</td>
-<td>$3</td>
+<td>far-walkway</td>
+<td>$11</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/93635A210/">M6×1.0 × 16 hex bolt, 316 SS — tray center-seam lap joint</a> (93635A210)</td>
 <td>12 ea</td>
 <td>McMaster-Carr</td>
 <td>tray</td>
-<td>$8</td>
+<td>center</td>
+<td>$16</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/91287A137/">M6×1.0 × 20 hex bolt, 304 SS (A2-70)</a> (91287A137)</td>
 <td>52 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical, film, spray</td>
-<td>$18</td>
+<td>pinhole-wall, far-walkway, center</td>
+<td>$36</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/92314A711/">M8×1.25 × 25 hex bolt, 304 SS (A2-70) — right-rail end fixing (ICP-14)</a> (92314A711)</td>
 <td>8 ea</td>
 <td>McMaster-Carr</td>
 <td>film</td>
-<td>$2</td>
+<td>far-walkway</td>
+<td>$0</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/91280A534/">M8×1.25 × 25 hex bolt, Grade 8.8 zinc — shelf hinge cleat</a> (91280A534)</td>
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>shelf</td>
-<td>$1</td>
+<td>pinhole-wall</td>
+<td>$19</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/92314A711/">M8×1.25 × 25 hex bolt, 304 SS (A2-70) — cross-slide joints J1/J2 + right-rail fixing</a> (92314A711)</td>
 <td>32 ea</td>
 <td>McMaster-Carr</td>
 <td>film</td>
-<td>$7</td>
+<td>far-walkway</td>
+<td>$11</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/91280A770/">M12×100 hex through-bolt, Grade 8.8 zinc</a> (91280A770)</td>
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>ibc-frame</td>
-<td>$15</td>
+<td>right</td>
+<td>$19</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/92800A481/">M12×65 hex bolt, 18-8 SS (partial thread)</a> (92800A481)</td>
 <td>16 ea</td>
 <td>McMaster-Carr</td>
 <td>ibc-frame</td>
-<td>$32</td>
+<td>right</td>
+<td>$40</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/91280A732/">M12×70 hex through-bolt, Grade 8.8 zinc, partial-thread</a> (91280A732)</td>
 <td>109 ea</td>
 <td>McMaster-Carr</td>
 <td>film, ibc-frame, walkway</td>
-<td>$189</td>
+<td>right, far-walkway, whole-container</td>
+<td>$191</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/91280A010/">M12×75 hex through-bolt, Grade 8.8 zinc, partial-thread</a> (91280A010)</td>
 <td>8 ea</td>
 <td>McMaster-Carr</td>
 <td>film</td>
-<td>$18</td>
+<td>far-walkway</td>
+<td>$23</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/91455a120/">M6 flat washer, SS</a> (91455A120)</td>
 <td>8 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
-<td>$0</td>
+<td>pinhole-wall</td>
+<td>$3</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/98689A673/">M8 flat washer, 304 SS</a> (98689A673)</td>
 <td>32 ea</td>
 <td>McMaster-Carr</td>
 <td>film</td>
-<td>$9</td>
+<td>far-walkway</td>
+<td>$12</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/98689A673/">M8 flat washer, SS</a> (98689A673)</td>
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>shelf</td>
-<td>$1</td>
+<td>pinhole-wall</td>
+<td>$2</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/91111A132/">M8 split lock washer, 304 SS</a> (91111A132)</td>
 <td>32 ea</td>
 <td>McMaster-Carr</td>
 <td>film</td>
-<td>$4</td>
+<td>far-walkway</td>
+<td>$11</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/91166a290/">M12 flat washer, zinc</a> (91166A290)</td>
 <td>484 ea</td>
 <td>McMaster-Carr</td>
 <td>film, ibc-frame, walkway</td>
-<td>$47</td>
+<td>right, far-walkway, whole-container</td>
+<td>$48</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/91202A246/">M12 split lock washer, zinc</a> (91202A246)</td>
 <td>129 ea</td>
 <td>McMaster-Carr</td>
 <td>film, ibc-frame, walkway</td>
-<td>$15</td>
+<td>right, far-walkway, whole-container</td>
+<td>$22</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/91828A231/">M4×0.7 hex nut, 304 SS</a> (91828A231)</td>
 <td>24 ea</td>
 <td>McMaster-Carr</td>
 <td>film</td>
-<td>$2</td>
+<td>far-walkway</td>
+<td>$7</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/96194A101/">M6×1.0 flange nut, serrated SS</a> (96194A101)</td>
 <td>12 ea</td>
 <td>McMaster-Carr</td>
 <td>tray</td>
-<td>$1</td>
+<td>center</td>
+<td>$5</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/90576A115/">M6×1.0 hex nut, nyloc SS</a> (90576A115)</td>
 <td>52 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical, film, spray</td>
-<td>$2</td>
+<td>pinhole-wall, far-walkway, center</td>
+<td>$5</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/90591A161/">M8×1.25 hex nut, plain SS</a> (90591A161)</td>
 <td>40 ea</td>
 <td>McMaster-Carr</td>
 <td>film</td>
-<td>$3</td>
+<td>far-walkway</td>
+<td>$8</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/90591A181/">M12 hex nut, plain</a> (90591A181)</td>
 <td>121 ea</td>
 <td>McMaster-Carr</td>
 <td>film, ibc-frame, walkway</td>
-<td>$31</td>
+<td>right, far-walkway, whole-container</td>
+<td>$37</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/92581A540/">M8×25mm knurled thumbscrew DIN 464</a> (92581A540)</td>
 <td>6 ea</td>
 <td>McMaster-Carr</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$71</td>
 </tr>
 <tr>
@@ -4385,6 +4604,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$1</td>
 </tr>
 <tr>
@@ -4392,20 +4612,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>24 ea</td>
 <td>McMaster-Carr</td>
 <td>water</td>
-<td>$12</td>
+<td>right</td>
+<td>$21</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/90295A218/">Nylon flat washer, 1/4in screw, 0.375in OD — loop-clamp tab spacer (McMaster 90295A218) — 25-pack</a> (90295A218)</td>
 <td>3 25-pack</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>right</td>
 <td>$18</td>
 </tr>
 <tr>
-<td>64× conduit P-clips + PVC-trunk saddle straps</td>
+<td><a href="https://www.homedepot.com/p/100172548">64× conduit P-clips + PVC-trunk saddle straps</a> (100172548)</td>
 <td>64 ea</td>
 <td>Local fab</td>
 <td>electrical</td>
+<td>whole-container</td>
 <td>$29–$51</td>
 </tr>
 <tr>
@@ -4413,41 +4636,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>6 ea</td>
 <td>(cut from walkway-right-bearer)</td>
 <td>water</td>
+<td>right</td>
 <td>$0</td>
 </tr>
 <tr>
-<td>Corridor panel mount fasteners (shirt-to-panel screws + lag bolts)</td>
+<td><a href="https://www.homedepot.com/b/Hardware-Fasteners-Screws/SPAX/N-5yc1vZc2b9Z1z0vxdw">Corridor panel mount fasteners (shirt-to-panel screws + lag bolts)</a> (45818207007643)</td>
 <td>1 lot</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$10–$11</td>
-</tr>
-<tr>
-<td><a href="https://www.mcmaster.com/3570N12/">Door pull handle + misc mounting hardware</a> (3570N12)</td>
-<td>1 ea</td>
-<td>McMaster-Carr</td>
-<td>interior</td>
-<td>$39</td>
-</tr>
-<tr>
-<td>Personnel-door hinges (heavy-duty, ×3)</td>
-<td>3 ea</td>
-<td>Local fab</td>
-<td>interior</td>
-<td>$15–$24</td>
-</tr>
-<tr>
-<td>Weatherproof door latch/lock set</td>
-<td>1 ea</td>
-<td>Local fab</td>
-<td>interior</td>
-<td>$20–$45</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/7767T236/">Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube</a> (7767T236)</td>
 <td>4 ft</td>
 <td>McMaster-Carr</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$52</td>
 </tr>
 <tr>
@@ -4455,20 +4660,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>8 ea</td>
 <td>McMaster-Carr</td>
 <td>water</td>
-<td>$1</td>
+<td>pinhole-wall</td>
+<td>$10</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/90850A100/">1/4" flat washer — filter-housing machine screws</a> (90850A100)</td>
 <td>8 ea</td>
 <td>McMaster-Carr</td>
 <td>water</td>
-<td>$1</td>
+<td>pinhole-wall</td>
+<td>$7</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/90599A716/">Stainless self-drilling (TEK) screw — ACM → 6061 frame</a> (90599A716)</td>
 <td>30 ea</td>
 <td>McMaster-Carr</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$19</td>
 </tr>
 <tr>
@@ -4476,6 +4684,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>12 ea</td>
 <td>McMaster-Carr</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$155</td>
 </tr>
 <tr>
@@ -4483,6 +4692,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 pack</td>
 <td>Amazon</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$20</td>
 </tr>
 <tr>
@@ -4490,6 +4700,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 2 ft bar</td>
 <td>McMaster-Carr</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$20</td>
 </tr>
 <tr>
@@ -4497,6 +4708,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Grainger</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$2</td>
 </tr>
 <tr>
@@ -4504,6 +4716,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>16 ea</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$40</td>
 </tr>
 <tr>
@@ -4511,6 +4724,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ft</td>
 <td>McMaster-Carr</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$39</td>
 </tr>
 <tr>
@@ -4518,6 +4732,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>8 ea</td>
 <td>McMaster-Carr</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$40</td>
 </tr>
 <tr>
@@ -4525,20 +4740,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>12 ea</td>
 <td>McMaster-Carr</td>
 <td>ibc-frame</td>
-<td>$16</td>
+<td>right</td>
+<td>$19</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/91280A716/">M12×30 hex bolt, Gr.8.8 zinc (foot → sub-plate tapped boss)</a> (91280A716)</td>
 <td>8 ea</td>
 <td>McMaster-Carr</td>
 <td>ibc-frame</td>
-<td>$7</td>
+<td>right</td>
+<td>$12</td>
 </tr>
 <tr>
 <td><a href="https://www.homedepot.com/p/331257450">2" (50mm) ratchet strap, 3,333 lb WLL</a> (82827)</td>
 <td>4 ea</td>
 <td>Local fab</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$68</td>
 </tr>
 <tr>
@@ -4546,6 +4764,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>McMaster-Carr</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$17–$18</td>
 </tr>
 <tr>
@@ -4553,6 +4772,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>McMaster-Carr</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$95</td>
 </tr>
 <tr>
@@ -4560,6 +4780,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$6</td>
 </tr>
 <tr>
@@ -4567,20 +4788,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>McMaster-Carr</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$16</td>
 </tr>
 <tr>
-<td><a href="https://www.mcmaster.com/97525A425/">1/8" 18-8 SS blind rivets — housing skin → outer beam face (100-pack)</a> (97525A425)</td>
+<td><a href="https://www.mcmaster.com/97525A435/">1/8" 18-8 SS blind rivets 97525A435 — housing skin → outer beam face (from the ll-rivets-housing pack)</a> (97525A435)</td>
 <td>1 pack-100</td>
 <td>McMaster-Carr</td>
 <td>lightlock</td>
-<td>$14</td>
+<td>left</td>
+<td>$0</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/97525A435/">1/8" 18-8 SS blind rivets — housing→frame lap (100-pack)</a> (97525A435)</td>
 <td>1 pack-100</td>
 <td>McMaster-Carr</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$15</td>
 </tr>
 <tr>
@@ -4588,6 +4812,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 pack-100</td>
 <td>McMaster-Carr</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$14</td>
 </tr>
 <tr>
@@ -4595,6 +4820,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>interior</td>
+<td>whole-container</td>
 <td>$80–$130</td>
 </tr>
 <tr>
@@ -4602,6 +4828,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>90 ea</td>
 <td>McMaster-Carr</td>
 <td>clamp</td>
+<td>far-walkway</td>
 <td>$505</td>
 </tr>
 <tr>
@@ -4609,6 +4836,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>90 ea</td>
 <td>McMaster-Carr</td>
 <td>clamp</td>
+<td>far-walkway</td>
 <td>$162</td>
 </tr>
 <tr>
@@ -4616,6 +4844,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 10-pack</td>
 <td>McMaster-Carr</td>
 <td>panel</td>
+<td>left</td>
 <td>$10</td>
 </tr>
 <tr>
@@ -4623,6 +4852,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Global Industrial</td>
 <td>panel</td>
+<td>left</td>
 <td>$16–$22</td>
 </tr>
 <tr>
@@ -4630,6 +4860,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>panel</td>
+<td>left</td>
 <td>$61</td>
 </tr>
 <tr>
@@ -4637,6 +4868,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>panel</td>
+<td>left</td>
 <td>$6</td>
 </tr>
 <tr>
@@ -4644,6 +4876,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>10 4-pack</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$16</td>
 </tr>
 <tr>
@@ -4651,6 +4884,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 pack</td>
 <td>McMaster-Carr</td>
 <td>panel</td>
+<td>left</td>
 <td>$29</td>
 </tr>
 <tr>
@@ -4658,20 +4892,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>front-board</td>
-<td>$1</td>
+<td>pinhole-wall</td>
+<td>$11</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/91455a120/">M6 flat washer, 18-8 SS, 4× (under the mount-bolt heads)</a> (91455A120)</td>
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>front-board</td>
-<td>$0</td>
+<td>pinhole-wall</td>
+<td>$2</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/99607A293/">M6 knurled thumb screws, 4× (retaining ring)</a> (99607A293)</td>
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>front-board</td>
+<td>pinhole-wall</td>
 <td>$35</td>
 </tr>
 <tr>
@@ -4679,6 +4916,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>5 25-pack</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>right</td>
 <td>$78</td>
 </tr>
 <tr>
@@ -4686,6 +4924,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 5-pack</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>right</td>
 <td>$10</td>
 </tr>
 <tr>
@@ -4693,6 +4932,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 10-pack</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$36</td>
 </tr>
 <tr>
@@ -4700,6 +4940,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>(cut from walkway-right-bearer)</td>
 <td>water</td>
+<td>right</td>
 <td>$0</td>
 </tr>
 <tr>
@@ -4707,6 +4948,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 4-pack</td>
 <td>Local fab</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$10</td>
 </tr>
 <tr>
@@ -4714,13 +4956,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>16 ea</td>
 <td>Amazon</td>
 <td>water</td>
-<td>$8</td>
+<td>pinhole-wall</td>
+<td>$10</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/3392T51-3392T512/">304 SS chain — 2 tension stays</a> (3392T51)</td>
 <td>1 3ft</td>
 <td>McMaster-Carr</td>
 <td>shelf</td>
+<td>pinhole-wall</td>
 <td>$24</td>
 </tr>
 <tr>
@@ -4728,6 +4972,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>shelf</td>
+<td>pinhole-wall</td>
 <td>$8</td>
 </tr>
 <tr>
@@ -4735,13 +4980,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>8 ea</td>
 <td>McMaster-Carr</td>
 <td>shelf</td>
-<td>$1</td>
+<td>pinhole-wall</td>
+<td>$14</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/14835A33/">Extra-clearance continuous (piano) hinge, 600 mm, SS</a> (14835A33)</td>
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>shelf</td>
+<td>pinhole-wall</td>
 <td>$56</td>
 </tr>
 <tr>
@@ -4749,6 +4996,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>shelf</td>
+<td>pinhole-wall</td>
 <td>$12</td>
 </tr>
 <tr>
@@ -4756,6 +5004,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 4-pack</td>
 <td>Local fab</td>
 <td>shelf</td>
+<td>pinhole-wall</td>
 <td>$3</td>
 </tr>
 <tr>
@@ -4763,6 +5012,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>shelf</td>
+<td>pinhole-wall</td>
 <td>$31</td>
 </tr>
 <tr>
@@ -4770,6 +5020,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>shelf</td>
+<td>pinhole-wall</td>
 <td>$16</td>
 </tr>
 <tr>
@@ -4777,6 +5028,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>swing</td>
+<td>left</td>
 <td>$23</td>
 </tr>
 <tr>
@@ -4784,6 +5036,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>swing</td>
+<td>left</td>
 <td>$75</td>
 </tr>
 <tr>
@@ -4791,6 +5044,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>swing</td>
+<td>left</td>
 <td>$75</td>
 </tr>
 <tr>
@@ -4798,6 +5052,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>8 ea</td>
 <td>Zoro</td>
 <td>swing</td>
+<td>left</td>
 <td>$8</td>
 </tr>
 <tr>
@@ -4805,6 +5060,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>swing</td>
+<td>left</td>
 <td>$148</td>
 </tr>
 <tr>
@@ -4812,6 +5068,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ft</td>
 <td>McMaster-Carr</td>
 <td>swing</td>
+<td>left</td>
 <td>$36</td>
 </tr>
 <tr>
@@ -4819,6 +5076,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 set</td>
 <td>Local fab</td>
 <td>swing</td>
+<td>left</td>
 <td>$30–$60</td>
 </tr>
 <tr>
@@ -4826,20 +5084,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Ruland</td>
 <td>spray</td>
+<td>center</td>
 <td>$28–$33</td>
 </tr>
 <tr>
-<td>M10×1.5 jam nut, SS</td>
-<td>1 pack of 10</td>
+<td><a href="https://www.mcmaster.com/90710A125/">M10×1.5 jam nut, SS — McMaster 90710A125 (pack of 25)</a> (90710A125)</td>
+<td>1 pack of 25</td>
 <td>McMaster-Carr</td>
 <td>spray</td>
-<td>$6–$10</td>
+<td>center</td>
+<td>$9</td>
 </tr>
 <tr>
 <td><a href="https://www.amazon.com/uxcell-Single-Hole-Clevis-Pins/dp/B0816MQ5T6">10mm × 60mm 304 SS axle pin (4-pack)</a> (B0816MQ5T6)</td>
 <td>1 pack</td>
 <td>Amazon</td>
 <td>spray</td>
+<td>center</td>
 <td>$5</td>
 </tr>
 <tr>
@@ -4847,6 +5108,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 1 ft bar</td>
 <td>McMaster-Carr</td>
 <td>spray</td>
+<td>center</td>
 <td>$18</td>
 </tr>
 <tr>
@@ -4854,6 +5116,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 10-pack</td>
 <td>Festive Water</td>
 <td>spray</td>
+<td>center</td>
 <td>$26–$34</td>
 </tr>
 <tr>
@@ -4861,6 +5124,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 10-pack</td>
 <td>DripDepot</td>
 <td>spray</td>
+<td>center</td>
 <td>$4</td>
 </tr>
 <tr>
@@ -4868,6 +5132,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 2 ft bar</td>
 <td>McMaster-Carr</td>
 <td>spray</td>
+<td>center</td>
 <td>$10</td>
 </tr>
 <tr>
@@ -4875,6 +5140,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 25-pack</td>
 <td>McMaster-Carr</td>
 <td>spray</td>
+<td>center</td>
 <td>$6</td>
 </tr>
 <tr>
@@ -4882,6 +5148,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 100-pack</td>
 <td>Harbor Freight</td>
 <td>spray</td>
+<td>center</td>
 <td>$3</td>
 </tr>
 <tr>
@@ -4889,6 +5156,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>12 4-pack</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$19</td>
 </tr>
 <tr>
@@ -4896,20 +5164,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>ibc-frame</td>
-<td>$3</td>
+<td>right</td>
+<td>$4</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/90822A536/">Self-drilling screw, #14×3½″ 410 SS (sub-plate → sill/cross-members)</a> (90822A536)</td>
 <td>20 ea</td>
 <td>McMaster-Carr</td>
 <td>walkway</td>
-<td>$26</td>
+<td>left</td>
+<td>$32</td>
 </tr>
 <tr>
 <td><a href="https://www.usplastic.com/catalog/item.aspx?sku=49307">Grating clips</a> (49307)</td>
 <td>30 ea</td>
 <td>US Plastic Corp</td>
 <td>walkway</td>
+<td>whole-container</td>
 <td>$338</td>
 </tr>
 <tr>
@@ -4917,13 +5188,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>20 ea</td>
 <td>McMaster-Carr</td>
 <td>walkway</td>
-<td>$17</td>
+<td>left</td>
+<td>$30</td>
 </tr>
 <tr>
 <td><a href="https://www.mcmaster.com/7767T236/">Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube</a> (7767T236)</td>
 <td>9 ft</td>
 <td>McMaster-Carr</td>
 <td>walkway</td>
+<td>whole-container</td>
 <td>$116</td>
 </tr>
 <tr>
@@ -4931,7 +5204,8 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td></td>
 <td></td>
 <td></td>
-<td><strong>$3,510–$3,671</strong></td>
+<td></td>
+<td><strong>$3,622–$3,746</strong></td>
 </tr>
 </tbody>
 </table>
@@ -4943,6 +5217,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -4952,6 +5227,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>Lenox Laser</td>
 <td>front-board</td>
+<td>pinhole-wall</td>
 <td>$60–$120</td>
 </tr>
 <tr>
@@ -4959,10 +5235,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>SK Grimes</td>
 <td>front-board</td>
+<td>pinhole-wall</td>
 <td>$10–$30</td>
 </tr>
 <tr>
 <td><strong>optics subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -4978,6 +5256,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -4987,6 +5266,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 sheet</td>
 <td>US Plastic Corp</td>
 <td>panel</td>
+<td>left</td>
 <td>$493</td>
 </tr>
 <tr>
@@ -4994,6 +5274,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 sheet</td>
 <td>US Plastic Corp</td>
 <td>panel</td>
+<td>left</td>
 <td>$247</td>
 </tr>
 <tr>
@@ -5001,6 +5282,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 sheet</td>
 <td>US Plastic Corp</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$370</td>
 </tr>
 <tr>
@@ -5008,6 +5290,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 sheet</td>
 <td>US Plastic Corp</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$555</td>
 </tr>
 <tr>
@@ -5015,6 +5298,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 sheet</td>
 <td>Central Coast Plastics</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$380</td>
 </tr>
 <tr>
@@ -5022,6 +5306,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>US Plastic Corp</td>
 <td>tray</td>
+<td>center</td>
 <td>$296</td>
 </tr>
 <tr>
@@ -5029,10 +5314,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>American Grating</td>
 <td>walkway</td>
+<td>whole-container</td>
 <td>$830–$1,050</td>
 </tr>
 <tr>
 <td><strong>plastics-sheet subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -5048,6 +5335,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -5057,6 +5345,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 stick</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$9</td>
 </tr>
 <tr>
@@ -5064,6 +5353,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$5</td>
 </tr>
 <tr>
@@ -5071,6 +5361,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 20-pack</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$12</td>
 </tr>
 <tr>
@@ -5078,6 +5369,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>8 ea</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>right</td>
 <td>$39</td>
 </tr>
 <tr>
@@ -5085,6 +5377,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>US Plastic Corp</td>
 <td>tray</td>
+<td>center</td>
 <td>$24</td>
 </tr>
 <tr>
@@ -5092,6 +5385,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>5 length</td>
 <td>US Plastic Corp</td>
 <td>water</td>
+<td>right</td>
 <td>$30</td>
 </tr>
 <tr>
@@ -5099,6 +5393,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>8 ea</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>right</td>
 <td>$13</td>
 </tr>
 <tr>
@@ -5106,20 +5401,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>US Plastic Corp</td>
 <td>water</td>
+<td>right</td>
 <td>$33</td>
 </tr>
 <tr>
 <td><a href="https://www.homedepot.com/p/319692959">1/2" PVC Sch-40 pipe</a> (30-05010HD)</td>
-<td>22 stick</td>
+<td>24 stick</td>
 <td>Local fab</td>
 <td>water</td>
-<td>$106</td>
+<td>right</td>
+<td>$115</td>
 </tr>
 <tr>
 <td><a href="https://www.homedepot.com/p/203812033">1/2" PVC Sch-40 slip 90° elbow</a> (PVC023000600HD)</td>
 <td>161 ea</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$119</td>
 </tr>
 <tr>
@@ -5127,6 +5425,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$3</td>
 </tr>
 <tr>
@@ -5134,6 +5433,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>10 ea</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$8</td>
 </tr>
 <tr>
@@ -5141,6 +5441,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>48 ea</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$38</td>
 </tr>
 <tr>
@@ -5148,6 +5449,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>right</td>
 <td>$3</td>
 </tr>
 <tr>
@@ -5155,6 +5457,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>right</td>
 <td>$2</td>
 </tr>
 <tr>
@@ -5162,6 +5465,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$10</td>
 </tr>
 <tr>
@@ -5169,6 +5473,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 10ft roll</td>
 <td>Local fab</td>
 <td>spray</td>
+<td>center</td>
 <td>$13</td>
 </tr>
 <tr>
@@ -5176,6 +5481,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$6</td>
 </tr>
 <tr>
@@ -5183,6 +5489,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>right</td>
 <td>$7</td>
 </tr>
 <tr>
@@ -5190,6 +5497,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>right</td>
 <td>$50</td>
 </tr>
 <tr>
@@ -5197,6 +5505,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 pair</td>
 <td>US Plastic Corp</td>
 <td>water</td>
+<td>right</td>
 <td>$92</td>
 </tr>
 <tr>
@@ -5204,6 +5513,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>11 ea</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>right</td>
 <td>$142</td>
 </tr>
 <tr>
@@ -5211,6 +5521,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>The Cary Company</td>
 <td>water</td>
+<td>right</td>
 <td>$611</td>
 </tr>
 <tr>
@@ -5218,6 +5529,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>right</td>
 <td>$44</td>
 </tr>
 <tr>
@@ -5225,6 +5537,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>US Plastic Corp</td>
 <td>water</td>
+<td>right</td>
 <td>$51</td>
 </tr>
 <tr>
@@ -5232,6 +5545,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>US Plastic Corp</td>
 <td>water</td>
+<td>pinhole-wall</td>
 <td>$26</td>
 </tr>
 <tr>
@@ -5239,6 +5553,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>DripDepot</td>
 <td>spray</td>
+<td>center</td>
 <td>$2</td>
 </tr>
 <tr>
@@ -5246,20 +5561,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 100ft roll</td>
 <td>DripDepot</td>
 <td>spray</td>
+<td>center</td>
 <td>$31</td>
 </tr>
 <tr>
 <td><a href="https://www.homedepot.com/p/100348472">3/4" PVC Sch-40 pipe</a> (PVC-04007-0600)</td>
-<td>2 stick</td>
+<td>1 stick</td>
 <td>Local fab</td>
 <td>water</td>
-<td>$12</td>
+<td>right</td>
+<td>$6</td>
 </tr>
 <tr>
 <td><a href="https://www.thecarycompany.com/6-inch-blue-top-fill-port-cap-two-2-inch-npt-plugs-for-ibc-totes">6in top fill cap with two 2in NPT ports, HDPE (Cary 26WA34)</a> (26WA34)</td>
 <td>4 ea</td>
 <td>The Cary Company</td>
 <td>water</td>
+<td>right</td>
 <td>$66</td>
 </tr>
 <tr>
@@ -5267,6 +5585,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>5 10-pack</td>
 <td>Local fab</td>
 <td>spray</td>
+<td>center</td>
 <td>$17</td>
 </tr>
 <tr>
@@ -5274,6 +5593,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>9 ea</td>
 <td>US Plastic Corp</td>
 <td>water</td>
+<td>right</td>
 <td>$185</td>
 </tr>
 <tr>
@@ -5281,6 +5601,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>US Plastic Corp</td>
 <td>water</td>
+<td>right</td>
 <td>$21</td>
 </tr>
 <tr>
@@ -5288,6 +5609,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>US Plastic Corp</td>
 <td>water</td>
+<td>right</td>
 <td>$41</td>
 </tr>
 <tr>
@@ -5295,6 +5617,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>US Plastic Corp</td>
 <td>water</td>
+<td>right</td>
 <td>$63</td>
 </tr>
 <tr>
@@ -5302,6 +5625,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Snyder Industries</td>
 <td>water</td>
+<td>right</td>
 <td>$171</td>
 </tr>
 <tr>
@@ -5309,6 +5633,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>pinhole-wall</td>
 <td>$13</td>
 </tr>
 <tr>
@@ -5316,6 +5641,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>pinhole-wall</td>
 <td>$13</td>
 </tr>
 <tr>
@@ -5323,6 +5649,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 10-pack</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>right</td>
 <td>$16</td>
 </tr>
 <tr>
@@ -5330,21 +5657,16 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Steel service center</td>
 <td>water</td>
+<td>right</td>
 <td>$30–$60</td>
-</tr>
-<tr>
-<td><a href="https://www.homedepot.com/p/319692959">½" PVC Sch-40 pipe (tap relocation)</a> (30-05010HD)</td>
-<td>1 stick</td>
-<td>Local fab</td>
-<td>shelf</td>
-<td>$5</td>
 </tr>
 <tr>
 <td><strong>plumbing-fittings subtotal</strong></td>
 <td></td>
 <td></td>
 <td></td>
-<td><strong>$2,181–$2,211</strong></td>
+<td></td>
+<td><strong>$2,180–$2,210</strong></td>
 </tr>
 </tbody>
 </table>
@@ -5356,6 +5678,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -5365,6 +5688,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>24 m</td>
 <td>Amazon</td>
 <td>panel</td>
+<td>left</td>
 <td>$27–$59</td>
 </tr>
 <tr>
@@ -5372,6 +5696,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 8ft</td>
 <td>McMaster-Carr</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$141</td>
 </tr>
 <tr>
@@ -5379,6 +5704,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 25 ft roll</td>
 <td>McMaster-Carr</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$29</td>
 </tr>
 <tr>
@@ -5386,6 +5712,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 10ft</td>
 <td>McMaster-Carr</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$87</td>
 </tr>
 <tr>
@@ -5393,20 +5720,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 10ft</td>
 <td>McMaster-Carr</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$52</td>
-</tr>
-<tr>
-<td>Light-sealing materials (interior conversion)</td>
-<td>1 lot</td>
-<td>Amazon</td>
-<td>interior</td>
-<td>$157–$178</td>
 </tr>
 <tr>
 <td><a href="https://www.grainger.com/product/Rubber-Strip-Neoprene-398ZW9">Neoprene light-seal washer (Ø82×Ø72×1.5) — cut from sheet</a> (398ZW9)</td>
 <td>1 6x6 sheet</td>
 <td>Grainger</td>
 <td>front-board</td>
+<td>pinhole-wall</td>
 <td>$2</td>
 </tr>
 <tr>
@@ -5414,27 +5736,31 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>McMaster-Carr</td>
 <td>front-board</td>
-<td>$4</td>
+<td>pinhole-wall</td>
+<td>$11</td>
 </tr>
 <tr>
-<td>Ribbed-wall flashing + silicone (power-panel box seal)</td>
+<td><a href="https://www.homedepot.com/p/302640122">Ribbed-wall flashing + silicone (power-panel box seal)</a> (BUTYL-001)</td>
 <td>1 lot</td>
 <td>Local fab</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$15–$30</td>
 </tr>
 <tr>
-<td>Rubber cargo friction matting</td>
-<td>4 ea</td>
-<td>Uline</td>
+<td><a href="https://www.homedepot.com/p/321004699">Rubber cargo friction matting</a> (MATT1006)</td>
+<td>1 mat</td>
+<td>Local fab</td>
 <td>ibc-frame</td>
-<td>$40–$80</td>
+<td>right</td>
+<td>$59</td>
 </tr>
 <tr>
 <td><a href="https://www.countrymax.com/aqueon-silicone-clear-aquarium-sealant-10oz-bottle/">Silicone gasket strip</a> (015952)</td>
 <td>1 ea</td>
 <td>CountryMax (Aqueon)</td>
 <td>tray</td>
+<td>center</td>
 <td>$17–$25</td>
 </tr>
 <tr>
@@ -5442,6 +5768,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>McMaster-Carr</td>
 <td>door</td>
+<td>left</td>
 <td>$129</td>
 </tr>
 <tr>
@@ -5449,6 +5776,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 8ft</td>
 <td>McMaster-Carr</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$116</td>
 </tr>
 <tr>
@@ -5456,7 +5784,8 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td></td>
 <td></td>
 <td></td>
-<td><strong>$816–$932</strong></td>
+<td></td>
+<td><strong>$684–$739</strong></td>
 </tr>
 </tbody>
 </table>
@@ -5468,6 +5797,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -5477,10 +5807,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Online Metals</td>
 <td>tray</td>
+<td>center</td>
 <td>$610–$850</td>
 </tr>
 <tr>
 <td><strong>stainless-sheet subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -5496,6 +5828,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -5505,6 +5838,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>6 stick</td>
 <td>Local fab</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$131</td>
 </tr>
 <tr>
@@ -5512,6 +5846,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Steel service center</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$20–$40</td>
 </tr>
 <tr>
@@ -5519,6 +5854,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Steel service center</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$120–$180</td>
 </tr>
 <tr>
@@ -5526,6 +5862,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Steel service center</td>
 <td>panel</td>
+<td>left</td>
 <td>$120–$160</td>
 </tr>
 <tr>
@@ -5533,6 +5870,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Grainger</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$52</td>
 </tr>
 <tr>
@@ -5540,6 +5878,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 set</td>
 <td>Steel service center</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$316–$516</td>
 </tr>
 <tr>
@@ -5547,6 +5886,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Metals Depot</td>
 <td>spray</td>
+<td>center</td>
 <td>$183</td>
 </tr>
 <tr>
@@ -5554,6 +5894,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Steel service center</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$50–$95</td>
 </tr>
 <tr>
@@ -5561,6 +5902,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>Steel service center</td>
 <td>door</td>
+<td>left</td>
 <td>$90–$120</td>
 </tr>
 <tr>
@@ -5568,6 +5910,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Steel service center</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$30–$50</td>
 </tr>
 <tr>
@@ -5575,6 +5918,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Local fab</td>
 <td>optics</td>
+<td>pinhole-wall</td>
 <td>$15–$30</td>
 </tr>
 <tr>
@@ -5582,6 +5926,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>ventilation</td>
+<td>whole-container</td>
 <td>$30</td>
 </tr>
 <tr>
@@ -5589,6 +5934,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Online Metals</td>
 <td>lightlock</td>
+<td>left</td>
 <td>$24–$44</td>
 </tr>
 <tr>
@@ -5596,6 +5942,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>11 ea</td>
 <td>Local fab</td>
 <td>walkway</td>
+<td>whole-container</td>
 <td>$330–$550</td>
 </tr>
 <tr>
@@ -5603,6 +5950,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>5 ea</td>
 <td>Local fab</td>
 <td>walkway</td>
+<td>whole-container</td>
 <td>$200–$350</td>
 </tr>
 <tr>
@@ -5610,6 +5958,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Local fab</td>
 <td>walkway</td>
+<td>right</td>
 <td>$50–$80</td>
 </tr>
 <tr>
@@ -5617,6 +5966,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$30–$60</td>
 </tr>
 <tr>
@@ -5624,6 +5974,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Steel service center</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$100–$160</td>
 </tr>
 <tr>
@@ -5631,6 +5982,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Local fab</td>
 <td>swing</td>
+<td>left</td>
 <td>$80–$130</td>
 </tr>
 <tr>
@@ -5638,6 +5990,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>swing</td>
+<td>left</td>
 <td>$70–$120</td>
 </tr>
 <tr>
@@ -5645,6 +5998,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 4-pack</td>
 <td>Local fab</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$16</td>
 </tr>
 <tr>
@@ -5652,6 +6006,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Local fab</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$47</td>
 </tr>
 <tr>
@@ -5659,6 +6014,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>8 ea</td>
 <td>Local fab</td>
 <td>ventilation</td>
+<td>pinhole-wall</td>
 <td>$12</td>
 </tr>
 <tr>
@@ -5666,6 +6022,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$70–$120</td>
 </tr>
 <tr>
@@ -5673,6 +6030,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Steel service center</td>
 <td>walkway</td>
+<td>left</td>
 <td>$90–$180</td>
 </tr>
 <tr>
@@ -5680,6 +6038,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Steel service center</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$25–$50</td>
 </tr>
 <tr>
@@ -5687,6 +6046,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>5 ea</td>
 <td>Metals Depot</td>
 <td>walkway</td>
+<td>left</td>
 <td>$65–$105</td>
 </tr>
 <tr>
@@ -5694,6 +6054,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>8 ea</td>
 <td>Steel service center</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$6–$20</td>
 </tr>
 <tr>
@@ -5701,6 +6062,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>shelf</td>
+<td>pinhole-wall</td>
 <td>$10</td>
 </tr>
 <tr>
@@ -5708,6 +6070,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>16 ea</td>
 <td>Steel service center</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$10–$19</td>
 </tr>
 <tr>
@@ -5715,6 +6078,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>swing</td>
+<td>left</td>
 <td>$70–$120</td>
 </tr>
 <tr>
@@ -5722,6 +6086,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>16 ea</td>
 <td>Local fab</td>
 <td>walkway</td>
+<td>whole-container</td>
 <td>$67–$116</td>
 </tr>
 <tr>
@@ -5729,6 +6094,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Metals Depot</td>
 <td>walkway</td>
+<td>right</td>
 <td>$125–$153</td>
 </tr>
 <tr>
@@ -5736,6 +6102,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Steel service center</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$91</td>
 </tr>
 <tr>
@@ -5743,6 +6110,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>Local fab</td>
 <td>shelf</td>
+<td>pinhole-wall</td>
 <td>$18–$30</td>
 </tr>
 <tr>
@@ -5750,6 +6118,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Local fab</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$136–$236</td>
 </tr>
 <tr>
@@ -5757,6 +6126,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 20ft length</td>
 <td>Steel service center</td>
 <td>walkway</td>
+<td>right</td>
 <td>$94</td>
 </tr>
 <tr>
@@ -5764,6 +6134,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>8 ea</td>
 <td>Steel service center</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$32–$56</td>
 </tr>
 <tr>
@@ -5771,6 +6142,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 3ft bar</td>
 <td>McMaster-Carr</td>
 <td>water</td>
+<td>pinhole-wall</td>
 <td>$35</td>
 </tr>
 <tr>
@@ -5778,6 +6150,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Local fab</td>
 <td>walkway</td>
+<td>whole-container</td>
 <td>$5–$10</td>
 </tr>
 <tr>
@@ -5785,6 +6158,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Local fab</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$3–$6</td>
 </tr>
 <tr>
@@ -5792,6 +6166,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>Local fab</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$12–$24</td>
 </tr>
 <tr>
@@ -5799,6 +6174,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Local fab</td>
 <td>walkway</td>
+<td>right</td>
 <td>$20–$35</td>
 </tr>
 <tr>
@@ -5806,6 +6182,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>8 ea</td>
 <td>Local fab</td>
 <td>ibc-frame</td>
+<td>right</td>
 <td>$60–$100</td>
 </tr>
 <tr>
@@ -5813,6 +6190,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Steel service center</td>
 <td>optics</td>
+<td>pinhole-wall</td>
 <td>$20–$40</td>
 </tr>
 <tr>
@@ -5820,6 +6198,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 sheet</td>
 <td>Steel service center</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$68</td>
 </tr>
 <tr>
@@ -5827,6 +6206,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 sheet</td>
 <td>Steel service center</td>
 <td>film</td>
+<td>far-walkway</td>
 <td>$160</td>
 </tr>
 <tr>
@@ -5834,10 +6214,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Steel service center</td>
 <td>swing</td>
+<td>left</td>
 <td>$180–$300</td>
 </tr>
 <tr>
 <td><strong>steel-structural subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -5853,6 +6235,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -5862,10 +6245,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 roll</td>
 <td>Fabric Direct</td>
 <td>chemistry</td>
+<td>far-walkway</td>
 <td>$300</td>
 </tr>
 <tr>
 <td><strong>substrate-fabric subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -5881,6 +6266,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -5890,6 +6276,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 sheet</td>
 <td>Local fab</td>
 <td>water</td>
+<td>right</td>
 <td>$59</td>
 </tr>
 <tr>
@@ -5897,6 +6284,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 cut from the shelf sheet</td>
 <td>shared (Plywood Cut Sheets)</td>
 <td>electrical</td>
+<td>pinhole-wall</td>
 <td>$0</td>
 </tr>
 <tr>
@@ -5904,6 +6292,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 cut from the SYP sheets A–C</td>
 <td>shared (Plywood Cut Sheets)</td>
 <td>panel</td>
+<td>left</td>
 <td>$0</td>
 </tr>
 <tr>
@@ -5911,6 +6300,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 sheet</td>
 <td>Local fab</td>
 <td>water</td>
+<td>pinhole-wall</td>
 <td>$59</td>
 </tr>
 <tr>
@@ -5918,6 +6308,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>Local fab</td>
 <td>panel</td>
+<td>left</td>
 <td>$6–$12</td>
 </tr>
 <tr>
@@ -5925,6 +6316,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 cut from the shared SYP sheets</td>
 <td>shared (Plywood Cut Sheets)</td>
 <td>water</td>
+<td>right</td>
 <td>$0</td>
 </tr>
 <tr>
@@ -5932,10 +6324,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 4'×8' 18mm sheet</td>
 <td>Local fab</td>
 <td>shelf</td>
+<td>pinhole-wall</td>
 <td>$73</td>
 </tr>
 <tr>
 <td><strong>timber-ply subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -5951,6 +6345,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -5960,6 +6355,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 roll</td>
 <td>Local fab</td>
 <td>water</td>
+<td>center</td>
 <td>$55</td>
 </tr>
 <tr>
@@ -5967,13 +6363,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Amazon</td>
 <td>water</td>
+<td>center</td>
 <td>$80</td>
 </tr>
 <tr>
-<td>Chemical-resistant apron, full length</td>
+<td><a href="https://www.amazon.com/dp/B0DGGB21R7">Chemical-resistant apron, full length</a> (B0DGGB21R7)</td>
 <td>2 ea</td>
 <td>Amazon</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$30</td>
 </tr>
 <tr>
@@ -5981,6 +6379,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 pack</td>
 <td>Amazon</td>
 <td>water</td>
+<td>center</td>
 <td>$24</td>
 </tr>
 <tr>
@@ -5988,6 +6387,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 bag</td>
 <td>Amazon</td>
 <td>water</td>
+<td>center</td>
 <td>$60</td>
 </tr>
 <tr>
@@ -5995,62 +6395,71 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 session</td>
 <td>Local fab</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$50</td>
 </tr>
 <tr>
-<td>Digital scale, 1 g resolution, ≥2 kg</td>
+<td><a href="https://www.amazon.com/dp/B07FWSZ56T">Digital scale, 1 g resolution, ≥2 kg</a> (B07FWSZ56T)</td>
 <td>1 ea</td>
 <td>Amazon</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$25</td>
 </tr>
 <tr>
-<td>Digital thermometer-hygrometer</td>
+<td><a href="https://www.amazon.com/dp/B01H1R0K68">Digital thermometer-hygrometer</a> (B01H1R0K68)</td>
 <td>1 ea</td>
 <td>Amazon</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$12</td>
 </tr>
 <tr>
-<td>Digital timer</td>
+<td><a href="https://www.amazon.com/dp/B08P576W9F">Digital timer</a> (B08P576W9F)</td>
 <td>1 ea</td>
 <td>Amazon</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$15</td>
 </tr>
 <tr>
-<td>Fire extinguisher, ABC, 5 lb</td>
+<td><a href="https://www.homedepot.com/p/303567108">Fire extinguisher, ABC, 5 lb</a> (FX340SC-2)</td>
 <td>1 ea</td>
 <td>Local fab</td>
 <td>safety</td>
+<td>whole-container</td>
 <td>$40</td>
 </tr>
 <tr>
-<td>First aid kit, ANSI Class A</td>
+<td><a href="https://www.staples.com/product_24542379">First aid kit, ANSI Class A</a> (91324)</td>
 <td>1 ea</td>
-<td>Amazon</td>
+<td>Staples</td>
 <td>safety</td>
+<td>whole-container</td>
 <td>$35</td>
 </tr>
 <tr>
-<td>Foam brush, 4in wide</td>
+<td><a href="https://www.homedepot.com/p/205034219">Foam brush, 4in wide</a> (4259)</td>
 <td>6 ea</td>
 <td>Local fab</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$15</td>
 </tr>
 <tr>
-<td>Foam roller, 18in wide</td>
+<td><a href="https://www.homedepot.com/p/204329821">Foam roller, 18in wide</a> (00R2320180)</td>
 <td>3 ea</td>
 <td>Local fab</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$30</td>
 </tr>
 <tr>
-<td>Folding step stool</td>
+<td><a href="https://www.homedepot.com/b/Tools-Ladders-Step-Stools/N-5yc1vZc5ts">Folding step stool</a> (GLS-2CS-2)</td>
 <td>1 ea</td>
 <td>Local fab</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$25</td>
 </tr>
 <tr>
@@ -6058,34 +6467,47 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 set</td>
 <td>Amazon</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$8</td>
 </tr>
 <tr>
-<td>Gaffer tape, black, 2in</td>
+<td><a href="https://www.amazon.com/dp/B00GZE3UJ8">Gaffer tape, black, 2in</a> (B00GZE3UJ8)</td>
 <td>1 roll</td>
 <td>Amazon</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$15</td>
 </tr>
 <tr>
-<td>GFCI outlet tester</td>
+<td><a href="https://www.homedepot.com/p/206517824">GFCI outlet tester</a> (RT210)</td>
 <td>1 ea</td>
 <td>Local fab</td>
 <td>safety</td>
+<td>whole-container</td>
 <td>$12</td>
 </tr>
 <tr>
-<td>Insulated drinking water jug, 1 gal</td>
+<td><a href="https://www.amazon.com/dp/B0D53GX8J1">Insulated drinking water jug, 1 gal</a> (B0D53GX8J1)</td>
 <td>2 ea</td>
 <td>Amazon</td>
 <td>safety</td>
+<td>whole-container</td>
 <td>$30</td>
 </tr>
 <tr>
-<td>Mixing jug, 2 L, graduated, HDPE/PP</td>
+<td>MC4 crimp tool + disconnect spanners</td>
+<td>1 kit</td>
+<td>Amazon</td>
+<td>electrical</td>
+<td>pinhole-wall</td>
+<td>$25–$40</td>
+</tr>
+<tr>
+<td><a href="https://www.amazon.com/dp/B08HNCWLQ7">Mixing jug, 2 L, graduated, HDPE/PP</a> (B08HNCWLQ7)</td>
 <td>3 ea</td>
 <td>Amazon</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$24</td>
 </tr>
 <tr>
@@ -6093,27 +6515,31 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 box</td>
 <td>Amazon</td>
 <td>water</td>
+<td>center</td>
 <td>$30</td>
 </tr>
 <tr>
-<td>Non-contact voltage tester</td>
+<td><a href="https://www.amazon.com/dp/B099SJ6469">Non-contact voltage tester</a> (B099SJ6469)</td>
 <td>1 ea</td>
 <td>Amazon</td>
 <td>safety</td>
+<td>whole-container</td>
 <td>$25</td>
 </tr>
 <tr>
-<td>Paint roller tray, 18in</td>
+<td><a href="https://www.homedepot.com/p/100670850">Paint roller tray, 18in</a> (MHT 18)</td>
 <td>2 ea</td>
 <td>Local fab</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$10</td>
 </tr>
 <tr>
-<td>Paper coffee filters, #4 cone (100-pack)</td>
+<td><a href="https://www.amazon.com/dp/B00KOAPUKQ">Paper coffee filters, #4 cone (100-pack)</a> (B00KOAPUKQ)</td>
 <td>1 pack</td>
 <td>Amazon</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$4</td>
 </tr>
 <tr>
@@ -6121,20 +6547,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 set</td>
 <td>Amazon</td>
 <td>water</td>
+<td>center</td>
 <td>$8</td>
 </tr>
 <tr>
-<td>pH test strips</td>
+<td><a href="https://www.amazon.com/dp/B07CZ1X7SB">pH test strips</a> (B07CZ1X7SB)</td>
 <td>1 pack</td>
 <td>Amazon</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$10</td>
 </tr>
 <tr>
-<td>Red LED safelight headlamp</td>
+<td><a href="https://www.amazon.com/dp/B0D6XXZMCG">Red LED safelight headlamp</a> (B0D6XXZMCG)</td>
 <td>2 ea</td>
 <td>Amazon</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$30</td>
 </tr>
 <tr>
@@ -6142,20 +6571,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>B&amp;H</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$58</td>
 </tr>
 <tr>
-<td>Spirit level, 24in</td>
+<td><a href="https://www.homedepot.com/b/Tools-Measuring-Tools-Levels/N-5yc1vZc254">Spirit level, 24in</a> (00146)</td>
 <td>1 ea</td>
 <td>Local fab</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$15</td>
 </tr>
 <tr>
-<td>Spray bottle, 1 liter</td>
+<td><a href="https://www.amazon.com/dp/B07VKBVDLP">Spray bottle, 1 liter</a> (B07VKBVDLP)</td>
 <td>2 ea</td>
 <td>Amazon</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$15</td>
 </tr>
 <tr>
@@ -6163,20 +6595,23 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Stouffer</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$24</td>
 </tr>
 <tr>
-<td>Sunscreen SPF 50+, pump bottle</td>
+<td><a href="https://www.amazon.com/dp/B004CDV7EY">Sunscreen SPF 50+, pump bottle</a> (B004CDV7EY)</td>
 <td>2 ea</td>
 <td>Amazon</td>
 <td>safety</td>
+<td>whole-container</td>
 <td>$20</td>
 </tr>
 <tr>
-<td>UV-blocking safety glasses</td>
+<td><a href="https://www.amazon.com/dp/B08B78Z4SQ">UV-blocking safety glasses</a> (B08B78Z4SQ)</td>
 <td>2 pair</td>
 <td>Amazon</td>
 <td>print-tools</td>
+<td>center</td>
 <td>$20</td>
 </tr>
 <tr>
@@ -6184,7 +6619,8 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td></td>
 <td></td>
 <td></td>
-<td><strong>$854</strong></td>
+<td></td>
+<td><strong>$879–$894</strong></td>
 </tr>
 </tbody>
 </table>
@@ -6196,6 +6632,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <th>Qty</th>
 <th>Supplier</th>
 <th>Systems</th>
+<th>Zones</th>
 <th>Est. cost</th>
 </tr>
 </thead>
@@ -6205,6 +6642,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>Amazon</td>
 <td>water</td>
+<td>pinhole-wall</td>
 <td>$250</td>
 </tr>
 <tr>
@@ -6212,6 +6650,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>3 ea</td>
 <td>Fresh Water Systems</td>
 <td>water</td>
+<td>right</td>
 <td>$36</td>
 </tr>
 <tr>
@@ -6219,6 +6658,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Amazon</td>
 <td>water</td>
+<td>pinhole-wall</td>
 <td>$80</td>
 </tr>
 <tr>
@@ -6226,6 +6666,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>4 ea</td>
 <td>SoCal reconditioner</td>
 <td>water</td>
+<td>right</td>
 <td>$600</td>
 </tr>
 <tr>
@@ -6233,6 +6674,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 ea</td>
 <td>Amazon</td>
 <td>water</td>
+<td>pinhole-wall</td>
 <td>$80</td>
 </tr>
 <tr>
@@ -6240,6 +6682,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Amazon</td>
 <td>water</td>
+<td>pinhole-wall</td>
 <td>$62</td>
 </tr>
 <tr>
@@ -6247,6 +6690,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1 lot</td>
 <td>offcuts</td>
 <td>water</td>
+<td>pinhole-wall</td>
 <td>$0</td>
 </tr>
 <tr>
@@ -6254,6 +6698,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>2 ea</td>
 <td>Amazon</td>
 <td>water</td>
+<td>right</td>
 <td>$72</td>
 </tr>
 <tr>
@@ -6261,10 +6706,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>5 ea</td>
 <td>Amazon</td>
 <td>water</td>
+<td>right</td>
 <td>$500</td>
 </tr>
 <tr>
 <td><strong>water-equipment subtotal</strong></td>
+<td></td>
 <td></td>
 <td></td>
 <td></td>
@@ -6285,15 +6732,15 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <tbody>
 <tr>
 <td>Local fab</td>
-<td>85</td>
+<td>82</td>
 <td>adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety</td>
-<td>$5,398–$7,801</td>
+<td>$5,437–$7,768</td>
 </tr>
 <tr>
 <td>McMaster-Carr</td>
-<td>148</td>
+<td>147</td>
 <td>adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural</td>
-<td>$4,853–$4,858</td>
+<td>$5,005–$5,006</td>
 </tr>
 <tr>
 <td>containermgt.com</td>
@@ -6315,9 +6762,9 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 </tr>
 <tr>
 <td>Amazon</td>
-<td>43</td>
+<td>42</td>
 <td>adhesives-finishes, aluminum, electrical-distribution, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment</td>
-<td>$2,298–$2,351</td>
+<td>$2,138–$2,185</td>
 </tr>
 <tr>
 <td>Online Metals</td>
@@ -6339,9 +6786,9 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 </tr>
 <tr>
 <td>Renogy</td>
-<td>3</td>
-<td>electrical-power</td>
-<td>$1,077–$1,167</td>
+<td>5</td>
+<td>electrical-distribution, electrical-power</td>
+<td>$1,167–$1,305</td>
 </tr>
 <tr>
 <td>American Grating</td>
@@ -6356,16 +6803,16 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>$300–$800</td>
 </tr>
 <tr>
-<td>Powerwerx</td>
-<td>10</td>
-<td>electrical-distribution, electrical-power</td>
-<td>$703</td>
-</tr>
-<tr>
 <td>The Cary Company</td>
 <td>2</td>
 <td>plumbing-fittings</td>
 <td>$677</td>
+</tr>
+<tr>
+<td>Powerwerx</td>
+<td>8</td>
+<td>electrical-distribution, electrical-power</td>
+<td>$671</td>
 </tr>
 <tr>
 <td>SoCal reconditioner</td>
@@ -6404,16 +6851,16 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>$300</td>
 </tr>
 <tr>
-<td>Waytek Wire</td>
-<td>13</td>
-<td>electrical-distribution, electrical-power</td>
-<td>$293</td>
-</tr>
-<tr>
 <td>igus</td>
 <td>2</td>
 <td>bearings-motion</td>
 <td>$288</td>
+</tr>
+<tr>
+<td>Waytek Wire</td>
+<td>11</td>
+<td>electrical-distribution, electrical-power</td>
+<td>$243</td>
 </tr>
 <tr>
 <td>Digi-Key</td>
@@ -6470,12 +6917,6 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>$75–$85</td>
 </tr>
 <tr>
-<td>Uline</td>
-<td>1</td>
-<td>seals-gaskets</td>
-<td>$40–$80</td>
-</tr>
-<tr>
 <td>Pac-Nor Anodizing</td>
 <td>1</td>
 <td>adhesives-finishes</td>
@@ -6518,6 +6959,12 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>$36</td>
 </tr>
 <tr>
+<td>Staples</td>
+<td>1</td>
+<td>tools-safety</td>
+<td>$35</td>
+</tr>
+<tr>
 <td>Festive Water</td>
 <td>1</td>
 <td>fasteners-hardware</td>
@@ -6528,12 +6975,6 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 <td>1</td>
 <td>fasteners-hardware</td>
 <td>$28–$33</td>
-</tr>
-<tr>
-<td>Signature Solar</td>
-<td>1</td>
-<td>electrical-distribution</td>
-<td>$30</td>
 </tr>
 <tr>
 <td>SK Grimes</td>

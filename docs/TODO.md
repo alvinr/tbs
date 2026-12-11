@@ -21,7 +21,7 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 - [x] Re-send the stale models after the EP rework — done 2026-12-11 (all 11 current) — *Model cascade*
 - [x] X1 free span · BV-01/BV-03 through the side boards · spine-top X1 clipping · cables inside ply · construction apron ghosting · light-trap left-walkway cantilevers · draw_pipe_path 180° elbow · `--solids` model-wide pass · label leader rule on every model
 
-- [ ] Spray-arm joint (igus GFSM-10-AG-ES, built 2026-12-11): source the M10×1.5 (coarse) 18-8 SS jam nut SKU — *Spray bar*
+- [x] Spray-arm joint (igus GFSM-10-AG-ES, built 2026-12-11): M10×1.5 18-8 SS jam nut = McMaster 90710A125 — *Spray bar*
 
 
 **P3 — Parts + sourcing (desk work)**

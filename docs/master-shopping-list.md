@@ -13,19 +13,19 @@ All prices USD.
 | 1. Container & delivery | $2,300 | $4,300 |
 | 2. Interior conversion (light-seal, paint, ventilation) | $446 | $563 |
 | 3. Pinhole optics plate | $35 | $70 |
-| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,475 | $4,835 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $7,846 | $9,141 |
-| 6. Electrical — power, circuits, wiring | $4,193 | $4,446 |
+| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,508 | $4,868 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $7,887 | $9,182 |
+| 6. Electrical — power, circuits, wiring | $4,198 | $4,452 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,384 | $4,220 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,598 | $3,465 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $1,195 | $1,368 |
-| 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $268 | $280 |
+| 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $299 | $311 |
 | 8. Cooling & ventilation | $1,189 | $1,339 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,200 | $3,010 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$31,283** | **~$39,671** |
+| **TOTAL (base build + 50-print run)** | **~$31,393** | **~$39,782** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -140,7 +140,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 |------|-----|----------|---------|-----------|
 | [(+) DC busbar — Blue Sea 2301, 150A, 2 × 1/4in-20 studs + 10 × #8 screws](https://www.waytekwire.com/product/blue-sea-systems-2301-common-busbar) (2301) | 1 ea | Waytek Wire | electrical | $24 |
 | [(−) DC busbar — Blue Sea 2303, 150A, 4 × 1/4in-20 studs](https://www.waytekwire.com/product/blue-sea-systems-2303-common-busbar) (2303) | 1 ea | Waytek Wire | electrical | $33 |
-| [10mm split corrugated wire loom, drop runs](https://www.amazon.com/Split-Wire-Loom-Tubing-Polyethylene/dp/B017L3GWIW) (B017L3GWIW) | 10 m | Amazon | electrical | $25 |
+| [10mm split corrugated wire loom, drop runs](https://www.amazon.com/Split-Wire-Loom-Tubing-Polyethylene/dp/B017L3GWIW) (B017L3GWIW) | 10 m | Amazon | electrical | $30 |
 | [12 AWG tinned hook-up wire, black — 100ft (ALL 12V DC distribution)](https://www.waytekwire.com/product/wrt12-0-hook-up-wire-tinned-copper) (WRT12-0) | 3 spool | Waytek Wire | electrical | $39 |
 | [12 AWG tinned hook-up wire, red — 100ft (ALL 12V DC distribution)](https://www.waytekwire.com/product/wrt12-2-hook-up-wire-tinned-copper) (WRT12-2) | 3 spool | Waytek Wire | electrical | $39 |
 | [12–10 AWG ring terminal, #8 stud, nylon-insulated w/ brass sleeve — McMaster 7113K459 (25-pack)](https://www.mcmaster.com/7113K459/) (7113K459) | 1 25-pack | McMaster-Carr | electrical | $14 |
@@ -208,7 +208,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [SBL COB 12V red LED safelight strip, 5m reel (Circuit D)](https://www.superbrightleds.com/led-strips-and-bars/5m-rgb-single-color-cob-led-strip-light-cob-series-led-tape-light-ip20-24v-red-green-blue+color-red+volts-12~vdc) (STN-B-BRED-O12A-08F5M-12V) | 1 reel | Super Bright LEDs | electrical | $90 |
 | [Sealed wet-zone connectors — 6× Amphenol AT (Deutsch DT-compatible) 2-pin pairs (pump circuits)](https://www.waytekwire.com/product/amphenol-sine-systems-at04-2p-blu-2-way-connector) (AT04-2P-BLU / AT06-2S-BLU) | 1 lot | Waytek Wire | electrical | $42 |
 | [Shore-charger output fuse — 20A ATO blade in the 5026's slot 10](https://www.waytekwire.com/item/47020/) (47020) | 1 ea | Waytek Wire | electrical | $0 |
-| **electrical-distribution subtotal** | | | | **$2,604–$2,624** |
+| **electrical-distribution subtotal** | | | | **$2,609–$2,629** |
 
 ### electrical-power
 
@@ -248,26 +248,26 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 
 | Item | Qty | Supplier | Systems | Est. cost |
 |------|-----|----------|---------|-----------|
-| [M4×0.7 × 12 hex bolt, 304 SS — cam-clamp base mount](https://www.mcmaster.com/91280A134/) (91280A134) | 24 ea | McMaster-Carr | film | $3 |
-| [M6×1.0 × 16 hex bolt, 316 SS — tray center-seam lap joint](https://www.mcmaster.com/93635A210/) (93635A210) | 12 ea | McMaster-Carr | tray | $8 |
+| [M4×0.7 × 12 hex bolt, 304 SS — cam-clamp base mount](https://www.mcmaster.com/91280A134/) (91280A134) | 24 ea | McMaster-Carr | film | $11 |
+| [M6×1.0 × 16 hex bolt, 316 SS — tray center-seam lap joint](https://www.mcmaster.com/93635A210/) (93635A210) | 12 ea | McMaster-Carr | tray | $16 |
 | [M6×1.0 × 20 hex bolt, 304 SS (A2-70)](https://www.mcmaster.com/91287A137/) (91287A137) | 52 ea | McMaster-Carr | electrical, film, spray | $18 |
-| [M8×1.25 × 25 hex bolt, 304 SS (A2-70) — right-rail end fixing (ICP-14)](https://www.mcmaster.com/92314A711/) (92314A711) | 8 ea | McMaster-Carr | film | $2 |
-| [M8×1.25 × 25 hex bolt, Grade 8.8 zinc — shelf hinge cleat](https://www.mcmaster.com/91280A534/) (91280A534) | 4 ea | McMaster-Carr | shelf | $1 |
-| [M8×1.25 × 25 hex bolt, 304 SS (A2-70) — cross-slide joints J1/J2 + right-rail fixing](https://www.mcmaster.com/92314A711/) (92314A711) | 32 ea | McMaster-Carr | film | $7 |
-| [M12×100 hex through-bolt, Grade 8.8 zinc](https://www.mcmaster.com/91280A770/) (91280A770) | 4 ea | McMaster-Carr | ibc-frame | $15 |
-| [M12×65 hex bolt, 18-8 SS (partial thread)](https://www.mcmaster.com/92800A481/) (92800A481) | 16 ea | McMaster-Carr | ibc-frame | $32 |
+| [M8×1.25 × 25 hex bolt, 304 SS (A2-70) — right-rail end fixing (ICP-14)](https://www.mcmaster.com/92314A711/) (92314A711) | 8 ea | McMaster-Carr | film | $0 |
+| [M8×1.25 × 25 hex bolt, Grade 8.8 zinc — shelf hinge cleat](https://www.mcmaster.com/91280A534/) (91280A534) | 4 ea | McMaster-Carr | shelf | $19 |
+| [M8×1.25 × 25 hex bolt, 304 SS (A2-70) — cross-slide joints J1/J2 + right-rail fixing](https://www.mcmaster.com/92314A711/) (92314A711) | 32 ea | McMaster-Carr | film | $11 |
+| [M12×100 hex through-bolt, Grade 8.8 zinc](https://www.mcmaster.com/91280A770/) (91280A770) | 4 ea | McMaster-Carr | ibc-frame | $19 |
+| [M12×65 hex bolt, 18-8 SS (partial thread)](https://www.mcmaster.com/92800A481/) (92800A481) | 16 ea | McMaster-Carr | ibc-frame | $40 |
 | [M12×70 hex through-bolt, Grade 8.8 zinc, partial-thread](https://www.mcmaster.com/91280A732/) (91280A732) | 109 ea | McMaster-Carr | film, ibc-frame, walkway | $189 |
-| [M12×75 hex through-bolt, Grade 8.8 zinc, partial-thread](https://www.mcmaster.com/91280A010/) (91280A010) | 8 ea | McMaster-Carr | film | $18 |
+| [M12×75 hex through-bolt, Grade 8.8 zinc, partial-thread](https://www.mcmaster.com/91280A010/) (91280A010) | 8 ea | McMaster-Carr | film | $23 |
 | [M6 flat washer, SS](https://www.mcmaster.com/91455a120/) (91455A120) | 8 ea | McMaster-Carr | electrical | $0 |
 | [M8 flat washer, 304 SS](https://www.mcmaster.com/98689A673/) (98689A673) | 32 ea | McMaster-Carr | film | $9 |
 | [M8 flat washer, SS](https://www.mcmaster.com/98689A673/) (98689A673) | 4 ea | McMaster-Carr | shelf | $1 |
-| [M8 split lock washer, 304 SS](https://www.mcmaster.com/91111A132/) (91111A132) | 32 ea | McMaster-Carr | film | $4 |
+| [M8 split lock washer, 304 SS](https://www.mcmaster.com/91111A132/) (91111A132) | 32 ea | McMaster-Carr | film | $11 |
 | [M12 flat washer, zinc](https://www.mcmaster.com/91166a290/) (91166A290) | 484 ea | McMaster-Carr | film, ibc-frame, walkway | $47 |
 | [M12 split lock washer, zinc](https://www.mcmaster.com/91202A246/) (91202A246) | 129 ea | McMaster-Carr | film, ibc-frame, walkway | $15 |
-| [M4×0.7 hex nut, 304 SS](https://www.mcmaster.com/91828A231/) (91828A231) | 24 ea | McMaster-Carr | film | $2 |
-| [M6×1.0 flange nut, serrated SS](https://www.mcmaster.com/96194A101/) (96194A101) | 12 ea | McMaster-Carr | tray | $1 |
+| [M4×0.7 hex nut, 304 SS](https://www.mcmaster.com/91828A231/) (91828A231) | 24 ea | McMaster-Carr | film | $7 |
+| [M6×1.0 flange nut, serrated SS](https://www.mcmaster.com/96194A101/) (96194A101) | 12 ea | McMaster-Carr | tray | $5 |
 | [M6×1.0 hex nut, nyloc SS](https://www.mcmaster.com/90576A115/) (90576A115) | 52 ea | McMaster-Carr | electrical, film, spray | $2 |
-| [M8×1.25 hex nut, plain SS](https://www.mcmaster.com/90591A161/) (90591A161) | 40 ea | McMaster-Carr | film | $3 |
+| [M8×1.25 hex nut, plain SS](https://www.mcmaster.com/90591A161/) (90591A161) | 40 ea | McMaster-Carr | film | $8 |
 | [M12 hex nut, plain](https://www.mcmaster.com/90591A181/) (90591A181) | 121 ea | McMaster-Carr | film, ibc-frame, walkway | $31 |
 | [M8×25mm knurled thumbscrew DIN 464](https://www.mcmaster.com/92581A540/) (92581A540) | 6 ea | McMaster-Carr | film | $71 |
 | [#14 × 1in 410 SS self-drilling TEK screw (bonding cable → container body)](https://www.mcmaster.com/90822A620/) (90822A620) | 1 ea | McMaster-Carr | electrical | $1 |
@@ -280,8 +280,8 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Personnel-door hinges (heavy-duty, ×3) | 3 ea | Local fab | interior | $15–$24 |
 | Weatherproof door latch/lock set | 1 ea | Local fab | interior | $20–$45 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 4 ft | McMaster-Carr | film | $52 |
-| [Machine screws — filter housings to ply tee-nuts (1/4-20)](https://www.mcmaster.com/90272A552/) (90272A552) | 8 ea | McMaster-Carr | water | $1 |
-| [1/4" flat washer — filter-housing machine screws](https://www.mcmaster.com/90850A100/) (90850A100) | 8 ea | McMaster-Carr | water | $1 |
+| [Machine screws — filter housings to ply tee-nuts (1/4-20)](https://www.mcmaster.com/90272A552/) (90272A552) | 8 ea | McMaster-Carr | water | $10 |
+| [1/4" flat washer — filter-housing machine screws](https://www.mcmaster.com/90850A100/) (90850A100) | 8 ea | McMaster-Carr | water | $7 |
 | [Stainless self-drilling (TEK) screw — ACM → 6061 frame](https://www.mcmaster.com/90599A716/) (90599A716) | 30 ea | McMaster-Carr | film | $19 |
 | [McMaster 5128A63 low-profile hold-down toggle clamp (rail brake)](https://www.mcmaster.com/5128A63/) (5128A63) | 12 ea | McMaster-Carr | film | $155 |
 | [10mm × 60mm 304 SS axle pins (4-pack) — skate axles](https://www.amazon.com/uxcell-Single-Hole-Clevis-Pins/dp/B0816MQ5T6) (B0816MQ5T6) | 4 pack | Amazon | film | $20 |
@@ -309,7 +309,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [12" round pull handle — McMaster 1871A65 (same as the drum handle) + 1/4" screws into rivnuts, matte-black](https://www.mcmaster.com/1871A65/) (1871A65) | 1 ea | McMaster-Carr | panel | $6 |
 | [1/4"-20 zinc machine screws (ply-mount interfaces)](https://www.homedepot.com/p/Everbilt-1-4-in-20-x-1-in-Combo-Truss-Head-Zinc-Plated-Machine-Screw-4-Pack-826771/317479749) (826771) | 10 4-pack | Local fab | water | $16 |
 | [1/8" 18-8 SS blind rivets — HDPE surround → frame lap (100-pack ×2)](https://www.mcmaster.com/97525A435/) (97525A435) | 2 pack | McMaster-Carr | panel | $29 |
-| [M6×25 SHCS 18-8 SS, 4× (plate → adapter)](https://www.mcmaster.com/92314A669/) (92314A669) | 4 ea | McMaster-Carr | front-board | $1 |
+| [M6×25 SHCS 18-8 SS, 4× (plate → adapter)](https://www.mcmaster.com/92314A669/) (92314A669) | 4 ea | McMaster-Carr | front-board | $11 |
 | [M6 flat washer, 18-8 SS, 4× (under the mount-bolt heads)](https://www.mcmaster.com/91455a120/) (91455A120) | 4 ea | McMaster-Carr | front-board | $0 |
 | [M6 knurled thumb screws, 4× (retaining ring)](https://www.mcmaster.com/99607A293/) (99607A293) | 4 ea | McMaster-Carr | front-board | $35 |
 | [Cushioned loop clamp, 7/8in ID (1/2in pipe), 304 SS / EPDM — 25-pack](https://www.mcmaster.com/3225T27/) (3225T27) | 5 25-pack | McMaster-Carr | water | $78 |
@@ -317,10 +317,10 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [1/2"–1 1/4" SS hose clamp (pump flex jumpers)](https://www.homedepot.com/p/Everbilt-1-2-1-1-4-in-Stainless-Steel-Hose-Clamp-10-Pack-671255E/202262870) (202262870) | 2 10-pack | Local fab | water | $36 |
 | 12× steel L-brackets (side-panel pipe-run boards) + 4 skid standoff clamps | 1 lot | (cut from walkway-right-bearer) | water | $0 |
 | [Ratchet straps, 25mm](https://www.homedepot.com/p/312994495) (FH0829) | 1 4-pack | Local fab | ventilation | $10 |
-| [Cushioned pipe clip](https://www.amazon.com/dp/B01HPE188Q) (B01HPE188Q) | 16 ea | Amazon | water | $8 |
+| [Cushioned pipe clip](https://www.amazon.com/dp/B01HPE188Q) (B01HPE188Q) | 16 ea | Amazon | water | $10 |
 | [304 SS chain — 2 tension stays](https://www.mcmaster.com/3392T51-3392T512/) (3392T51) | 1 3ft | McMaster-Carr | shelf | $24 |
 | [1/4"-20 steel shoulder eye bolt — shelf front-corner chain anchor](https://www.mcmaster.com/3014T45/) (3014T45) | 2 ea | McMaster-Carr | shelf | $8 |
-| [1/4"-20 SS machine screws — hinge leaves (both)](https://www.mcmaster.com/90272A540/) (90272A540) | 8 ea | McMaster-Carr | shelf | $1 |
+| [1/4"-20 SS machine screws — hinge leaves (both)](https://www.mcmaster.com/90272A540/) (90272A540) | 8 ea | McMaster-Carr | shelf | $14 |
 | [Extra-clearance continuous (piano) hinge, 600 mm, SS](https://www.mcmaster.com/14835A33/) (14835A33) | 1 ea | McMaster-Carr | shelf | $56 |
 | [304 SS quick-links](https://www.mcmaster.com/8947T25/) (8947T25) | 4 ea | McMaster-Carr | shelf | $12 |
 | [1/4"-20 pronged tee-nut (ply attach)](https://www.homedepot.com/p/Everbilt-1-4-in-20-Zinc-Plated-Tee-Nut-4-Pack-825001/317478995) (825001) | 2 4-pack | Local fab | shelf | $3 |
@@ -348,7 +348,7 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Grating clips](https://www.usplastic.com/catalog/item.aspx?sku=49307) (49307) | 30 ea | US Plastic Corp | walkway | $338 |
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped boss)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | $17 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 9 ft | McMaster-Carr | walkway | $116 |
-| **fasteners-hardware subtotal** | | | | **$3,513–$3,671** |
+| **fasteners-hardware subtotal** | | | | **$3,628–$3,786** |
 
 ### optics
 
@@ -429,13 +429,13 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | [Drum-end light seal, face layer — 1/4in × 1in black closed-cell foam strip, adhesive back](https://www.mcmaster.com/93375K27/) (93375K27) | 1 10ft | McMaster-Carr | lightlock | $52 |
 | Light-sealing materials (interior conversion) | 1 lot | Amazon | interior | $157–$178 |
 | [Neoprene light-seal washer (Ø82×Ø72×1.5) — cut from sheet](https://www.grainger.com/product/Rubber-Strip-Neoprene-398ZW9) (398ZW9) | 1 6x6 sheet | Grainger | front-board | $2 |
-| [O-ring, black NBR 70A, 170mm ID × 2.5mm section (plate → adapter seal)](https://www.mcmaster.com/93125K132/) (93125K132) | 2 ea | McMaster-Carr | front-board | $4 |
+| [O-ring, black NBR 70A, 170mm ID × 2.5mm section (plate → adapter seal)](https://www.mcmaster.com/93125K132/) (93125K132) | 2 ea | McMaster-Carr | front-board | $11 |
 | Ribbed-wall flashing + silicone (power-panel box seal) | 1 lot | Local fab | electrical | $15–$30 |
 | Rubber cargo friction matting | 4 ea | Uline | ibc-frame | $40–$80 |
 | [Silicone gasket strip](https://www.countrymax.com/aqueon-silicone-clear-aquarium-sealant-10oz-bottle/) (015952) | 1 ea | CountryMax (Aqueon) | tray | $17–$25 |
 | [Tight-seal nylon strip brush + aluminum holder (~4.7 m, top + bottom)](https://www.mcmaster.com/74405T126/) (74405T126) | 1 lot | McMaster-Carr | door | $129 |
 | [Tight-seal strip brush, 5/16in backing, black nylon — running-gap light-seal wiper (×4 lines)](https://www.mcmaster.com/74405T126/) (74405T126) | 4 8ft | McMaster-Carr | lightlock | $116 |
-| **seals-gaskets subtotal** | | | | **$816–$932** |
+| **seals-gaskets subtotal** | | | | **$822–$938** |
 
 ### stainless-sheet
 
@@ -576,11 +576,11 @@ pending. The cyanotype recipe and per-print reagent basis are in the
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 85 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,398–$7,801 |
-| McMaster-Carr | 148 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,857–$4,858 |
+| McMaster-Carr | 148 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural | $4,976–$4,977 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 27 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,395–$3,252 |
 | US Plastic Corp | 16 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,865 |
-| Amazon | 43 | adhesives-finishes, aluminum, electrical-distribution, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,298–$2,351 |
+| Amazon | 43 | adhesives-finishes, aluminum, electrical-distribution, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,305–$2,358 |
 | Online Metals | 6 | aluminum, stainless-sheet, steel-structural | $1,229–$1,939 |
 | Grainger | 6 | aluminum, bearings-motion, fasteners-hardware, seals-gaskets, steel-structural | $1,441 |
 | Artcraft Chemicals | 2 | chemistry-reagents | $1,358 |

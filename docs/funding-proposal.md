@@ -86,8 +86,8 @@ The container moves by commercial hire tilt-bed truck. No CDL is required for th
 ## 6. Budget and Use of Funds
 All figures are drawn from the [full cost breakdown](project-cost-breakdown.md). Per-item procurement details with supplier URLs are in the [master shopping list](master-shopping-list.md). Three funding levels are presented to allow partial or phased support.
 
-### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$38,208<!-- END costing:fund-l1-total -->, Standard scenario)
-Everything required to operate the camera for a first deployment. Figures are the Standard (Mid) column of the [cost breakdown](project-cost-breakdown.md); Low–High scenarios span ~<!-- BEGIN costing:fund-scenario-span -->$31,000–$48,000<!-- END costing:fund-scenario-span -->.
+### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$38,358<!-- END costing:fund-l1-total -->, Standard scenario)
+Everything required to operate the camera for a first deployment. Figures are the Standard (Mid) column of the [cost breakdown](project-cost-breakdown.md); Low–High scenarios span ~<!-- BEGIN costing:fund-scenario-span -->$31,000–$49,000<!-- END costing:fund-scenario-span -->.
 
 <!-- BEGIN costing:funding-level1 -->
 | Item | Cost |
@@ -95,19 +95,19 @@ Everything required to operate the camera for a first deployment. Figures are th
 | 20ft container (Cargo Worthy grade) + delivery | $3,300 |
 | Interior conversion (light-seal, paint, ventilation, door) | $505 |
 | Pinhole plate (precision laser-drilled, SS-302, interchangeable frame) | $52 |
-| Film plane mechanism (4-corner U-channel + acetal skate + Belden U-joint) | $4,652 |
-| Pinhole disc holder (front board) | $329 |
+| Film plane mechanism (4-corner U-channel + acetal skate + Belden U-joint) | $4,685 |
+| Pinhole disc holder (front board) | $349 |
 | Housed revolving-door light trap (plastic-skin Ø800 housing + C-shell drum, bearings, seals, fabrication) | $3,803 |
-| Processing water system (tray, spray bar, 3-stage filtration, IBC stacking frame) | $8,493 |
-| Power & electrical (600W solar · LiFePO4 · MPPT · distribution · protection · lighting) | $4,319 |
+| Processing water system (tray, spray bar, 3-stage filtration, IBC stacking frame) | $8,534 |
+| Power & electrical (600W solar · LiFePO4 · MPPT · distribution · protection · lighting) | $4,324 |
 | Ventilation & cooling (2 fans · evap cooler + 12V→120V inverter · light-safe ducting) | $1,249 |
 | Perimeter walkway (4 sections + drum-exit punch-out) | $3,023 |
 | Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $1,796 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $1,282 |
-| Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + tap trunk extension) | $275 |
+| Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + tap trunk extension) | $306 |
 | Cyanotype chemistry + muslin substrate (50-print run, Standard tier) | $1,660 |
-| Contingency (10%) | ~$3,470 |
-| **Level 1 total** | **~$38,208** |
+| Contingency (10%) | ~$3,490 |
+| **Level 1 total** | **~$38,358** |
 <!-- END costing:funding-level1 -->
 
 ### Level 2 — First Deployment (+$1,025–2,750)
@@ -130,7 +130,7 @@ Video documentation, process photography, and initial publication:
 | Publication design (zine or catalog, print run) | $500–1,500 |
 | **Level 3 total** | **~$2,000–5,000** |
 
-**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$41,233–45,958<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation.
+**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$41,383–46,108<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation.
 
 ## 7. Timeline
 A 12-month build and deployment program:

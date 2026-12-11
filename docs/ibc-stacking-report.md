@@ -513,9 +513,9 @@ the stacking structure and the totes it restrains.
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,408<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$2,005<!-- END costing:ibc-frame-high --> |
+| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,440<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$1,997<!-- END costing:ibc-frame-high --> |
 | IBC totes (4×) | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> |
-| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,008<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,605<!-- END costing:ibc-total-high -->** |
+| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,040<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,597<!-- END costing:ibc-total-high -->** |
 
 ---
 

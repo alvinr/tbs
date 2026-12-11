@@ -568,6 +568,13 @@ def master_switch():
     ])
 
 
+def ep_interior(external_links=True):
+    """The interior EP set — backboard core, battery bank, Cct-E inverter + its own 5005/6006 branch. SINGLE LIST that the
+    overview's Electrical group and construction step 4.2 both call, so a part added to the EP can't reach one and miss
+    the other (the inverter once went missing from construction that way)."""
+    return '\n'.join([power_core(external_links=external_links), battery(), inverter(), cct_e_feed()])
+
+
 def power_core(external_links=True, links_only=False):
     """EP internals on a PLYWOOD BACKING PANEL, with the DC gear inside a ghosted IP65 enclosure
     (its back IS the plywood): MPPT, fuse block,

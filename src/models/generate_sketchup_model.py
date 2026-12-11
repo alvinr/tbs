@@ -411,10 +411,10 @@ def electrical():
     """EP + battery bank + external power panel. DELEGATES to the electrical model's builders
     (generate_electrical_model.power_core / battery / external_panel) so the overview's EP is IDENTICAL
     to electrical.skp by construction — no more hand-maintained duplicate that drifts (the skinny-column
-    reorg made two copies untenable). The Cct-E inverter + its DC feed and AC line ride on the Electrical tag
-    (the Electrical Systems scene hides the Evap Cooler tag)."""
+    reorg made two copies untenable). em.ep_interior() is the one EP list shared with construction step 4.2; the Cct-E
+    inverter + its branch ride on the Electrical tag (the Electrical Systems scene hides the Evap Cooler tag)."""
     import generate_electrical_model as em
-    return '\n'.join([em.power_core(external_links=False), em.battery(), em.external_panel(), em.inverter(), em.cct_e_feed()])
+    return '\n'.join([em.ep_interior(external_links=False), em.external_panel()])
 
 
 def ep_external_wiring():

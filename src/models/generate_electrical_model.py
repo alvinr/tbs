@@ -38,7 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H, ANL_STUD_PITCH
+from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, CABLE_8AWG_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H, ANL_STUD_PITCH
 from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T, FP_X_L, FP_X_R
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z
@@ -224,7 +224,21 @@ MASTER_SW_POS = (MSW_X, EP_CTRL_FACE_YD, MSW_BOX_ZC - 14)   # its LOAD terminal 
 MSW_LINE_YD = 75                                      # C1/C2 line lane just behind the fascia (back face Yd82)
 C_FEED_X, C_FEED_YD, C_FEED_JZ = MSW_X - 24, 76, EP_RISER_JOG_Z + 13
 POS_BUS_STUD_X = (EP_X + 15 + 9, EP_X + 15 + BUSBAR_L - 9)   # the (+) 2301 busbar's two 1/4in studs (−X: main feed · +X: 5026 jumper + charge line)
-E_FEED_X, E_FEED_YD = EP_RISER_X + 34, 76                       # Cct E drop: right of the PV+ riser, in front of the contactor, behind the fascia
+# Cct E (inverter, 40A) has its own branch off the busbars — Blue Sea 5005 40A ANL + 6006 disconnect on a ply sub-plate at the EP's
+# right edge (below the fascia, above the MRBF), standing off the backboard on two battens so the AC line + E-stop trip line run behind it.
+INV_PLATE_X0, INV_PLATE_X1, INV_PLATE_Z0, INV_PLATE_Z1 = EP_X + 215, EP_X + 295, 725, 955
+INV_PLATE_YD0, INV_PLATE_T, INV_BATTEN_W = 30, 18, 16
+INV_PLATE_FACE = INV_PLATE_YD0 + INV_PLATE_T
+INV_FUSE_X0, INV_FUSE_Z0 = INV_PLATE_X0 + 4, INV_PLATE_Z0 + 10      # 5005 upright on the plate
+INV_FUSE_XC = INV_FUSE_X0 + ANL_BLK_W / 2
+INV_FUSE_STUD_Z = [INV_FUSE_Z0 + ANL_BLK_L / 2 + d * ANL_STUD_PITCH / 2 for d in (-1, 1)]   # bottom (busbar in), top (to the 6006)
+INV_STUD_YD = INV_PLATE_FACE + ANL_BLK_H + 8
+INV_DISC_CX, INV_DISC_CZ = INV_PLATE_X0 + 2 + M6006_FACE / 2, INV_PLATE_Z1 - 10 - M6006_FACE / 2   # 6006 above the 5005
+INV_POS_X, INV_NEG_X = INV_DISC_CX + 19, EP_NEG_LANE_X   # 6006 → inverter + drop · − lead down the battery − lane, BEHIND the 2/0 (Yd48)
+INV_RUN_YD = 65                                       # the + lead comes down behind the fascia at this Yd
+INV_DOWN_X = EP_X + 295                               # ... at this X: between the E-stop link (X≤2119) and the battery − lane
+EP_FASCIA_Z0 = EP_H_LO - 150                          # EP access panel (fascia) bottom Z
+NEG_BUS_STUD_X = EP_X + 20 + 103                      # the (−) busbar stud the battery − 2/0 lands on (the inverter − stacks on it)
 MAIN_FEED_X, MAIN_FEED_YD = POS_BUS_STUD_X[0], 102              # main feed rises up the box's −X end, clear of the fuses, onto the −X stud   # Cct C pump feed: rises in front of the block, crosses over the ribbon jogs
 _DISC_X = EP_X + 55                       # main disconnect center X
 _PVX = PV_DISC_X + 35                     # PV-disconnect box center X — the green cables land aligned in the box
@@ -1152,19 +1166,42 @@ def conduit_clips():
 
 
 def cct_e_feed():
-    """Cct E DC feed: fuse E -> inverter DC input. The inverter sits right BELOW the fuse block, so
-    this is a short local DOWN-feed — NOT the ceiling _run route (which looped back down through the
-    busbar/disconnect cluster and fouled the Main feed + Battery+ cable). SINGLE OWNER — circuit_runs()
-    and the overview's evap section both call this, so the Cct-E DC leg can't drift between models."""
-    fex, fey, fez = FUSE_POS["E"]
-    invx = INVERTER_X + INVERTER_W / 2 + 30   # DC input 30mm +X of the inverter center — clear of the Battery + cable's drop to the disconnect (X1884)
-    return draw.ruby_pipe_run("Cct E feed (fuse E -> inverter)",
-                            _dedup([(fex, fey, fez), (fex, E_FEED_YD, fez),          # off its bottom-edge screw, forward
-                                    (fex, E_FEED_YD, IP65_ENCL_Z0 - 15),                # down out of the box floor
-                                    (E_FEED_X, E_FEED_YD, IP65_ENCL_Z0 - 15),           # +X under the box, between the PV+ and AC risers
-                                    (E_FEED_X, E_FEED_YD, INVERTER_Z + INVERTER_H + 10),   # down behind the fascia, in front of the contactor
-                                    (invx, E_FEED_YD, INVERTER_Z + INVERTER_H + 10),
-                                    (invx, E_FEED_YD, INVERTER_Z + INVERTER_H)]), 5, color=CCT["E"][0])
+    """Cct E (inverter) DC branch, off the busbars: (+) busbar +X stud → 5005 40A ANL → 6006 disconnect → inverter +, and (−) busbar
+    → inverter −, 8 AWG. The 5005 + 6006 stand on a ply sub-plate at the EP right edge. SINGLE OWNER — the electrical model,
+    the overview's Electrical group and construction 4.2 all call this."""
+    col, r = CCT["E"][0], CABLE_8AWG_R
+    pb = EP_H_LO + BUSBAR_POS_DZ + BUSBAR_H / 2
+    nb = EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2
+    top = INVERTER_Z + INVERTER_H
+    s_in, s_out = INV_FUSE_STUD_Z
+    dz0, dz1 = INV_DISC_CZ - M6006_FACE / 2, INV_DISC_CZ + M6006_FACE / 2
+    p = [draw.ruby_box("Inverter DC sub-plate (18mm ply)", INV_PLATE_X0, INV_PLATE_YD0, INV_PLATE_Z0,
+                       INV_PLATE_X1 - INV_PLATE_X0, INV_PLATE_T, INV_PLATE_Z1 - INV_PLATE_Z0, color=draw.C_PLY)]
+    for i, x0 in enumerate((INV_PLATE_X0, INV_PLATE_X1 - INV_BATTEN_W)):
+        p.append(draw.ruby_box(f"Inverter sub-plate batten {i + 1} (18mm ply)", x0, 0, INV_PLATE_Z0, INV_BATTEN_W, INV_PLATE_YD0,
+                               INV_PLATE_Z1 - INV_PLATE_Z0, color=draw.C_PLY))
+    p.append(draw.ruby_box("Inverter fuse (Blue Sea 5005, 40A ANL)", INV_FUSE_X0, INV_PLATE_FACE, INV_FUSE_Z0,
+                           ANL_BLK_W, ANL_BLK_H, ANL_BLK_L, color="#222222"))
+    p.append(m6006("Inverter disconnect (Blue Sea 6006)", INV_DISC_CX, INV_DISC_CZ, INV_PLATE_FACE))
+    sx = POS_BUS_STUD_X[1]
+    p.append(draw.ruby_pipe_run("Cct E + feed (8 AWG, (+) busbar -> 5005 40A)",
+                                _dedup([(sx, 30 + BUSBAR_W, pb - 10), (sx, INV_RUN_YD, pb - 10),             # off the +X stud, under the 5026 jumper
+                                        (INV_DOWN_X, INV_RUN_YD, pb - 10),                                # +X to the right edge
+                                        (INV_DOWN_X, INV_RUN_YD, EP_FASCIA_Z0 - 10),                      # down behind the fascia
+                                        (INV_DOWN_X, INV_STUD_YD + 12, EP_FASCIA_Z0 - 10),                # forward below it
+                                        (INV_DOWN_X, INV_STUD_YD + 12, s_in), (INV_FUSE_XC, INV_STUD_YD + 12, s_in),
+                                        (INV_FUSE_XC, INV_STUD_YD, s_in)]), r, color=col))           # onto the 5005 bottom stud
+    p.append(draw.ruby_pipe_run("Cct E + link (8 AWG, 5005 -> 6006)",
+                                [(INV_FUSE_XC, INV_STUD_YD, s_out), (INV_FUSE_XC, INV_STUD_YD, dz0)], r, color=col))
+    p.append(draw.ruby_pipe_run("Cct E + feed (8 AWG, 6006 -> inverter +)",
+                                _dedup([(INV_POS_X, INV_STUD_YD, dz0), (INV_POS_X, INV_STUD_YD, top + 10),
+                                        (INV_POS_X, 60, top + 10), (INV_POS_X, 60, top)]), r, color=col))
+    p.append(draw.ruby_pipe_run("Cct E - return (8 AWG, (-) busbar -> inverter -)",
+                                _dedup([(NEG_BUS_STUD_X, 30 + BUSBAR_W, nb - 12), (NEG_BUS_STUD_X, 75, nb - 12),   # off the stud, under the battery − 2/0, in front of the 60A fuse
+                                        (EP_X + 281, 75, nb - 12), (EP_X + 281, 48, nb - 12),          # back, left of the + lead
+                                        (INV_NEG_X, 48, nb - 12), (INV_NEG_X, 48, top)]), r, color="#202020"))   # down behind the battery − 2/0
+    p.append(draw.ruby_clip_run("Cct E - return", [(INV_NEG_X, 48, nb - 12), (INV_NEG_X, 48, top)], r=r))   # P-clips down the drop
+    return '\n'.join(p)
 
 
 def solar_array():

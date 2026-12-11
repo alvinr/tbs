@@ -312,7 +312,7 @@ def draw_sheet1():
          "P-04, filter skid  |  own fuse  |  2-pole master switch gangs C1+C2", C_PUMP_TINT),
         ("D", "SAFELIGHT\ninterior + drum",  "5A",  "12 AWG", f"{SAFELIGHT_W}W",
          "3× red LED strips (ceiling, N–S)  |  pull-cord switch", "#FFEEDD"),
-        ("E", "EVAP COOLER\n(120V AC via inverter)",  "40A", "10 AWG", f"{EVAP_COOLER_W_BUS}W",
+        ("E", "EVAP COOLER\n(120V AC via inverter)",  "40A", "8 AWG", f"{EVAP_COOLER_W_BUS}W",
          "Inverter→AC unit  |  GFCI  |  200mm duct (see §7.6)", C_EVAP_TINT),
         ("F", "WHITE LED STRIPS ×4\n(general lighting)",  "15A", "12 AWG", "106W",
          "3 over tray (X=600/2350/2454) + 1 corridor COB strips  |  pull-cord switch  |  non-operational only", "#FFFFF0"),
@@ -1613,7 +1613,7 @@ def draw_sheet5():
         ("C1", "Corridor pumps",     "15A", "12 AWG", f"{PUMP_DRAW_W} W",   C_CCT_C1),
         ("C2", "Tray-drain P-04",    "10A", "12 AWG", f"{PUMP_DRAW_W} W",   C_CCT_C2),
         ("D", "Safelight",           "5A",  "12 AWG", "15 W",   "#8E44AD"),
-        ("E", "Evap cooler (inv.)",  "40A", "10 AWG", f"{EVAP_COOLER_W_BUS} W",   "#16A085"),
+        ("E", "Evap cooler (inv.)",  "40A", "8 AWG", f"{EVAP_COOLER_W_BUS} W",   "#16A085"),
         ("F", "White LED strip ×4",  "15A", "12 AWG", "106 W",  "#F1C40F"),
     ]
 
@@ -1690,7 +1690,7 @@ def draw_sheet5():
     # ── Blue Sea 5026, COVER OFF — same geometry + terminal routes as the 3D model (em): negative bus (12 screws +
     #    stud) at the left end, 12 ATO slots, an output screw per slot on its edge, two + studs at the right ──
     import generate_electrical_model as em
-    from tbs_constants import FUSEBLK_SLOT, FUSEBLK_H, RELAY_MOD_W, RELAY_MOD_H, ANL_BLK_W, ANL_BLK_L
+    from tbs_constants import FUSEBLK_SLOT, FUSEBLK_H, RELAY_MOD_W, RELAY_MOD_H, ANL_BLK_W, ANL_BLK_L, M6006_FACE
     ox = -EP_X                                            # sheet X = world X − EP_X
     fb_x0, base_z = em._FBLK_X0 + ox, em._FBLK_Z0
     ax.add_patch(R((fb_x0, base_z), FUSEBLK_W, FUSEBLK_H, fc="#4A4A52", ec=C_OUT, lw=0.9, zorder=4))
@@ -1719,15 +1719,21 @@ def draw_sheet5():
         ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color=ccol[c], lw=1.1, zorder=7)
     for pts in em.return_points().values():                # − returns onto the negative-bus screws
         ax.plot([q[0] + ox for q in pts], [q[2] for q in pts], color="#202020", lw=0.6, ls=(0, (3, 1)), zorder=7)
-    for c in ("C1", "E", "C2"):                            # down circuits off the bottom-edge screws
+    for c in ("C1", "C2"):                                 # down circuits off the bottom-edge screws
         x, _, z = em.FUSE_POS[c]
         ax.plot([x + ox, x + ox], [z, IP65_ENCL_Z0], color=ccol[c], lw=1.1, zorder=7)
+    ax.add_patch(R((em.INV_FUSE_X0 + ox, em.INV_FUSE_Z0), ANL_BLK_W, ANL_BLK_L, fc="#222222", ec=C_OUT, lw=0.7, zorder=5))   # Cct E: own 5005 + 6006
+    _h6e = M6006_FACE / 2
+    ax.add_patch(R((em.INV_DISC_CX - _h6e + ox, em.INV_DISC_CZ - _h6e), M6006_FACE, M6006_FACE, fc="#D43A2F", ec=C_OUT, lw=0.7, zorder=5))
+    ax.plot([em.POS_BUS_STUD_X[1] + ox, em.INV_DOWN_X + ox, em.INV_DOWN_X + ox, em.INV_FUSE_XC + ox],
+            [em.EP_H_LO + BUSBAR_POS_DZ + BUSBAR_H / 2 - 10, em.EP_H_LO + BUSBAR_POS_DZ + BUSBAR_H / 2 - 10, em.INV_FUSE_STUD_Z[0], em.INV_FUSE_STUD_Z[0]], color=ccol["E"], lw=1.1, zorder=7)
+    leader(ax, em.INV_DISC_CX + ox, em.INV_DISC_CZ, LCX, 900, "Cct E: own 40A 5005 ANL + 6006 disconnect\n(sub-plate) → inverter, 8 AWG", fs=5.6, color=C_DIM, ha="right")
     ax.add_patch(R((em.RM_X0 + ox, em.RM_Z0), RELAY_MOD_W, RELAY_MOD_H, fc="#3A3F48", ec=C_OUT, lw=0.8, alpha=0.85, zorder=7.6))
     ax.text(em.RM_X0 + ox + RELAY_MOD_W / 2, em.RM_Z0 + RELAY_MOD_H / 2, "RELAYS D·F", ha="center", va="center", fontsize=3.6,
             color="white", fontweight="bold", zorder=7.7)
-    leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, "Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots (7 used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, fb_x0 + 3, em._FBLK_Z1 - 30, LCX, 1235, "Blue Sea 5026, cover off: − bus (12 screws + stud)\n· 12 ATO slots (6 used) · 2× + stud", fs=5.6, color=C_DIM, ha="right")
     leader(ax, em.RIB_X["A"] + ox, top - 25, LCX, 1290, "A·B out the top edge as a ribbon (D·F via the relays\non the MPPT cross-member); − returns (dashed) onto the − bus", fs=5.6, color=C_DIM, ha="right")
-    leader(ax, em.FUSE_POS["C1"][0] + ox, IP65_ENCL_Z0 + 6, LCX, 1135, "C1·E·C2 out the bottom edge", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, em.FUSE_POS["C1"][0] + ox, IP65_ENCL_Z0 + 6, LCX, 1135, "C1·C2 out the bottom edge", fs=5.6, color=C_DIM, ha="right")
     bbp, bbn = eh0 + BUSBAR_POS_DZ, eh0 + BUSBAR_NEG_DZ
     ax.add_patch(R((15, bbp), BUSBAR_L, BUSBAR_H, fc="#C0392B", ec=C_OUT, lw=0.7, zorder=4))
     ax.add_patch(R((15, bbn), BUSBAR_L, BUSBAR_H, fc="#2C2C2C", ec=C_OUT, lw=0.7, zorder=4))
@@ -2399,7 +2405,7 @@ def draw_sheet7():
         ("C1", "15A", "12", "CORRIDOR\nPUMPS\n(S-03/05 on\ndrain pumps)", "M"),
         ("C2", "10A", "12", "TRAY\nDRAIN\nP-04", "M"),
         ("D", "5A", "12", "SAFELIGHT", "L"),
-        ("E", "40A", "10", "EVAP\nCOOLER", "INV"),
+        ("E", "40A", "8", "EVAP\nCOOLER", "INV"),
         ("F", "15A", "12", "WHITE\nLED", "L"),
     ]
     xs = [1110, 1225, 1340, 1455, 1570, 1685, 1800]

@@ -258,7 +258,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.5.8 — Check **fuses** C1 (corridor pumps) and C2 (tray-drain pump P-04) are seated.
 - [ ] 1.5.9 — Check **fuses** D (red safelight) and F (white light) are seated.
 - [ ] 1.5.10 — Check the **Circuit-E 40A ANL fuse** is seated.
-- [ ] 1.5.11 — Close the **Circuit-E disconnect** (Blue Sea 6006).
+- [ ] 1.5.11 — Close the **Circuit-E disconnect** (Blue Sea 6006, the red knob low on the EP's right edge).
 - [ ] 1.5.12 — Check drain-pump switches **S-05** and **S-03** are OFF.
 - [ ] 1.5.13 — Check the **main-panel bond lug** is tight.
 - [ ] 1.5.14 — On timber sleepers over soil only: drive the 8-ft earth stake beside the power panel ([Electrical Report §7.3](electrical-report.md)).
@@ -635,7 +635,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.12 — Cap the other exterior **ventilation duct stubs**.
 - [ ] 5.5.13 — Drain the **cooler reservoir** completely.
 - [ ] 5.5.14 — Unplug and stow the **cooler's cord**.
-- [ ] 5.5.15 — Open the **Circuit-E disconnect** (Blue Sea 6006).
+- [ ] 5.5.15 — Open the **Circuit-E disconnect** (Blue Sea 6006, the red knob low on the EP's right edge).
 - [ ] 5.5.16 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] 5.5.17 — Release the **clamp bar** on each left film rail (TL + BL).
 - [ ] 5.5.18 — Lift each **rail** straight up out of its saddles.

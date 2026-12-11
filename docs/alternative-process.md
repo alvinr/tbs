@@ -738,7 +738,7 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.12 — Cap the other exterior **ventilation duct stubs**.
 - [ ] A5.5.13 — Drain the **cooler reservoir** completely.
 - [ ] A5.5.14 — Unplug and stow the **cooler's cord**.
-- [ ] A5.5.15 — Open the **Circuit-E disconnect** (Blue Sea 6006).
+- [ ] A5.5.15 — Open the **Circuit-E disconnect** (Blue Sea 6006, the red knob low on the EP's right edge).
 - [ ] A5.5.16 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] A5.5.17 — Release the **clamp bar** on each left film rail (TL + BL).
 - [ ] A5.5.18 — Lift each **rail** straight up out of its saddles.

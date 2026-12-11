@@ -125,7 +125,7 @@ The cooler's supply inlet: a 290 × 600 × 180mm box of 1mm galvanized sheet, ma
 | Power draw | <!-- BEGIN fact:evap_cooler_w_ac -->85<!-- END fact:evap_cooler_w_ac -->W AC → **~<!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus -->W on the 12V bus** (÷0.88 inverter efficiency) |
 | Airflow | <!-- BEGIN fact:cooler_cfm_rated -->1,300<!-- END fact:cooler_cfm_rated --> CFM rated — **run on LOW** to match the Ø200 light-safe duct |
 | Water consumption | ~4.8 gal tank; ~3 L/hour evaporated |
-| Circuit | E — inverter DC feed 40A / 10 AWG; AC output GFCI-protected ([Electrical §7.6](electrical-report.md#ac-safety)) |
+| Circuit | E — inverter DC feed 40A / 8 AWG; AC output GFCI-protected ([Electrical §7.6](electrical-report.md#ac-safety)) |
 | Water source | Onboard 4.8 gal reservoir, topped up from the Blue circuit IBC tote |
 
 ### 5.2 Light-Safe Cooler Intake
@@ -201,7 +201,7 @@ The table sets the fan, cooler and shade duty for each phase of a session. The f
 |---------|--------|------|-----------|-----------|
 | A | Ventilation fan — exhaust (6", sealed end wall, corridor below X1) | 5A | 16 AWG | ~2.5m |
 | B | Ventilation fan — intake (6", panel-mounted, low) | 5A | 16 AWG | ~8m + flex connector |
-| E | Evaporative cooler (inverter DC feed) | 40A | 10 AWG | ~1m |
+| E | Evaporative cooler (inverter DC feed) | 40A | 8 AWG | ~1m |
 
 All circuits originate from the Blue Sea 5026 fuse block in the main electrical enclosure. See [Electrical Report](electrical-report.md) §10 for full wiring specification.
 

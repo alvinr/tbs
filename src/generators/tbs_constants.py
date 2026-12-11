@@ -873,6 +873,7 @@ EP_RISER_W, EP_RISER_D = 25, 40                          # trunk X width × Yd d
 EP_RISER_JOG_Z = IP65_ENCL_Z0 + IP65_ENCL_H + 7          # cables cross the box top at this Z, back to the wall
 LED_CH_W, LED_CH_H = 14.9, 6.86   # LED Profiles / Alberko 981ASL ceiling LED channel section (eng-specs/Spec_Sheet_981_Series_NEW_A.pdf)
 MPPT_W, MPPT_D, MPPT_H          = 186, 70, 130   # Victron SmartSolar 100/50 MPPT: 130(h) × 186(w) × 70(d) mm per the Victron manual §9 technical specifications
+CABLE_8AWG_R = 0.22 * 25.4 / 2   # 2.79 — 8 AWG battery wire radius: McMaster 6948K891 / 6948K892, 0.22in OD (Cct-E inverter feed)
 CABLE_2_0_R = 0.61 * 25.4 / 2    # 7.75 — 2/0 battery wire radius: McMaster 6948K851 / 6948K831, 0.61in OD (eng-specs)
 ANL_BLK_L, ANL_BLK_W, ANL_BLK_H = 114.3, 38.1, 41.87   # Blue Sea 5005 ANL fuse block + cover: 4.500 × 1.500 × 1.649in (eng-specs/5005.jpg)
 ANL_STUD_PITCH = 61.72          # 5005 stud centers, 5/16in-18 (M8) studs (eng-specs/5005.jpg)
@@ -885,7 +886,7 @@ FUSEBLK_NEG_X = (36.0, 45.0, 54.6)                         # negative-bus #8-32 
 FUSEBLK_NEG_Z = (17.0, 25.5, 58.7, 67.2)                   # … and rows (two groups of 6)
 FUSEBLK_NEG_STUD = (14.5, FUSEBLK_H / 2)                   # negative stud
 FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z = 155.0, (21.0, 63.2)   # the two + studs
-FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "C2": 8, "E": 10}   # up circuits on the top edge, down circuits on the bottom; C1/C2 side by side so both drop straight onto the master switch
+FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "C2": 8}   # up circuits on the top edge, down circuits on the bottom; C1/C2 side by side so both drop straight onto the master switch. Cct E (40A) is NOT on the 5026 (30A/circuit max): its own 5005 ANL + 6006 branch off the (+) busbar
 BUSBAR_L, BUSBAR_W, BUSBAR_H    = 155, 20, 31.75    # + / − distribution busbars — Blue Sea 2301 / 2307 base 154.94 × 31.75mm (eng-specs/2301.jpg, 2307.jpg)
 BUSBAR_NEG_DZ, BUSBAR_POS_DZ   = 138.5, 172.5      # (−) / (+) busbar bottom above EP_H_LO: the ceiling ribbon jogs +X under the (−) bar (Z ≤ 1285), the (+) top ends 1mm inside the IP65 lid
 # Blue Sea 6006 m-Series ON/OFF switch (main + PV disconnects), eng-specs/M_Switch_Knob.pdf + 6006_web_version.pdf:

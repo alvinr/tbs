@@ -14,21 +14,21 @@
 | Category | Low | Mid | High |
 |----------|-----|-----|------|
 | **1. Container purchase & delivery** | $2,300 | $3,300 | $4,300 |
-| **2. Interior conversion** | $362 | $403 | $433 |
+| **2. Interior conversion** | $205 | $235 | $255 |
 | **3. Optics — pinhole wall interface** | $35 | $52 | $70 |
 | **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $4,527 | $4,704 | $4,887 |
-| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $7,934 | $8,561 | $9,189 |
-| **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,229 | $4,342 | $4,456 |
-| **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,189 | $1,249 | $1,339 |
-| **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $3,384 | $3,803 | $4,220 |
+| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $7,931 | $8,558 | $9,186 |
+| **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,173 | $4,286 | $4,400 |
+| **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,169 | $1,229 | $1,319 |
+| **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $3,370 | $3,789 | $4,206 |
 | **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $2,626 | $3,051 | $3,493 |
 | **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles)** | $1,556 | $1,796 | $2,036 |
 | **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $1,195 | $1,282 | $1,368 |
-| **6d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension)** | $299 | $306 | $311 |
+| **6d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension)** | $294 | $301 | $306 |
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,200 | $1,660 | $3,010 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$31,146** | **$35,559** | **$48,432** |
+| **TOTAL (excl. own transport, lens)** | **$30,891** | **$35,293** | **$48,156** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -81,10 +81,9 @@ Converting the container interior from cargo hold to pinhole camera. Includes li
 <!-- BEGIN costing:interior -->
 | Category | Low | Mid | High |
 |----------|-----|-----|------|
-| Light-sealing materials | $157 | $168 | $178 |
 | Interior paint | $125 | $125 | $125 |
 | Misc. conversion hardware | $80 | $110 | $130 |
-| **Interior conversion total** | **$362** | **$403** | **$433** |
+| **Interior conversion total** | **$205** | **$235** | **$255** |
 <!-- END costing:interior -->
 
 ---
@@ -181,12 +180,12 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 | Valves and fittings (all 1/2in: BV ball valves incl. Blue station BV-12/13/16/17 + bottom-tier outlet shutoffs BV-14/15, CV-1 + CV-2/CV-3, SV-01 + SV-02 taps, PVC slip tees/elbows/couplings/transition adapters, 2× service unions, 3× X-port camlock dust caps) | $718 | $718 |
 | IBC tote connections (11× 2in MNPT×1/2in FNPT bushings — 8 tote-cap ports + the X1/X3/X4 bulkheads, 4× Snyder GEM 2in NPS outlet caps, 8× M / 8× F 1/2" hose barbs + SS clamps; 1/2in braided hose) | $405 | $405 |
 | Pump flexible connections (#29 — braided flex on BOTH ports of all 5 pumps + the 8 tote-cap jumpers: 5 braided lengths, 20× ½" barb couplings, 20× SS clamps) | $67 | $67 |
-| Pipe (PVC Sch-40 — spray bar + ½" runs + the 1" filter-skid inter-stage, firm at Home Depot) | $126 | $126 |
+| Pipe (PVC Sch-40 — spray bar + ½" runs + the 1" filter-skid inter-stage, firm at Home Depot) | $130 | $130 |
 | Processing tray (304 SS panels + fabrication, shim strips, sump pickup, liner, hardware) | $1,429 | $2,077 |
 | Spray bar assembly (1½×1½ SS square beam full-width, side LDPE manifold, 43 jets, single center feed, 4 Ø32 wheels, ball joint, arm + turned adapter + jam nut + clamp collar, hose) | $580 | $599 |
-| Electrical (wiring only — fuse block in Electrical Report) | $31 | $31 |
+| Electrical (wiring only — fuse block in Electrical Report) | $24 | $24 |
 | Processing consumables (6-mil poly, pH meter, citric acid, pH buffers, GHS labels, nitrile gloves) | $257 | $257 |
-| **Water system total** | **$7,934** | **$9,189** |
+| **Water system total** | **$7,931** | **$9,186** |
 <!-- END costing:water -->
 
 *The budget prices used IBC totes, sourced locally (Container Exchanger CA), well below new.*
@@ -224,11 +223,10 @@ Personnel enter through a **Ø800 fixed housing + single-opening C-shell drum** 
 | 40×40×5 SS RHS pull-handle stile (cap→cap) + M12 cap bolts | $50 | $73 | $95 | pull load into the Al caps (not the HDPE wall); est. |
 | Matte-black interior finish | $40 | $55 | $70 | scuff + flat-black touch-in |
 | Bolts/nuts/isolation washers — cap/ring/collar/stile/handle/edge/housing (SS) | $95 | $95 | $95 | ≈$91 firm, McMaster F1–F7 + W (one pack per line) |
-| SS blind rivets — housing skin→outer beam face (McMaster 97525A425, 100-pack) | $14 | $14 | $14 | 2026-09-08: rim-angle dropped, skin fixes directly to the outer beam face (Sheets 9/10); $13.83/100 firm |
 | Bearing mount plates ×2 — Ø230×12 steel disc, waterjet + welded | $24 | $34 | $44 | 2026-08-26: REPLACES the ring/collar rivet-nuts (−$53) — the ring's Ø165 bolt circle is far wider than the 50mm axle beam, so it taps into a Ø230×12 steel plate fillet-welded across the beam (the 12mm plate taps directly). ~3.4 kg ea; est. material + cut. |
 | Blind rivets + backup washers — brush-holder → drum OD (97447A015) | $16 | $16 | $16 | $10.78 rivets + ~$5 backup washers (blind side, no pull-through in the soft HDPE); the holder is primary-bonded with DP8010. |
 | Fabrication — roll + weld 2 cylinders, roll rim-angle, fit metal caps/bearings (16–22 hrs) | $800 | $975 | $1,150 | Local plastic + metal fab |
-| **Housing + drum total** | **$3,384** | **$3,803** | **$4,220** | |
+| **Housing + drum total** | **$3,370** | **$3,789** | **$4,206** | |
 <!-- END costing:lightlock -->
 
 *Note: the hinged panel that the housing mounts into (2×2×0.120in steel frame, 1/8" HDPE plastic skins (18mm-ply Fan-B mount band), EPDM perimeter gasket) is part of the interior conversion covered in Section 2.*
@@ -479,21 +477,21 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Item | Cost |
 |------|------|
 | Container (WWT) + delivery | $1,800 |
-| Interior conversion (minimal) | $362 |
+| Interior conversion (minimal) | $205 |
 | Pinhole plate | $35 |
 | Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $4,527 |
-| Water system (incl. processing tray, spray bar, IBC stacking frame) | $7,934 |
-| Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,229 |
-| Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,189 |
-| Revolving drum light trap (plastic-skin custom fabrication) | $3,384 |
+| Water system (incl. processing tray, spray bar, IBC stacking frame) | $7,931 |
+| Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,173 |
+| Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,169 |
+| Revolving drum light trap (plastic-skin custom fabrication) | $3,370 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $2,626 |
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + saddles + door frame) | $1,556 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $1,195 |
-| Chemistry prep shelf (fold-down board + tap trunk extension) | $299 |
+| Chemistry prep shelf (fold-down board + tap trunk extension) | $294 |
 | Cyanotype chemistry + substrate (50 prints) | $1,200 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$30,786** |
+| **Scenario A total** | **~$30,531** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -502,22 +500,22 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Item | Cost |
 |------|------|
 | Container (CW) + delivery | $3,150 |
-| Interior conversion (full) | $403 |
+| Interior conversion (full) | $235 |
 | Pinhole plate | $52 |
 | Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $4,704 |
-| Water system (incl. processing tray, spray bar, IBC stacking frame) | $8,561 |
-| Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,342 |
-| Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,249 |
-| Revolving drum light trap (plastic-skin custom fabrication) | $3,803 |
+| Water system (incl. processing tray, spray bar, IBC stacking frame) | $8,558 |
+| Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,286 |
+| Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,229 |
+| Revolving drum light trap (plastic-skin custom fabrication) | $3,789 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $3,051 |
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + saddles + door frame) | $1,796 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $1,282 |
-| Chemistry prep shelf (fold-down board + tap trunk extension) | $306 |
+| Chemistry prep shelf (fold-down board + tap trunk extension) | $301 |
 | Cyanotype chemistry + substrate (50 prints) | $1,660 |
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$36,359** |
+| **Scenario B total (excl. CDL)** | **~$36,093** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -525,11 +523,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $35,459 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $35,193 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$127,029–$157,029** |
+| **Scenario C total** | **~$126,763–$156,763** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

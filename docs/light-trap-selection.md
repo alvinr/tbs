@@ -64,7 +64,7 @@ cage's mount plates ([Hinged Panel Report §3.2](hinged-panel-report.md)). UV-st
 <!-- BEGIN fact:lt_run_gap_mm -->16<!-- END fact:lt_run_gap_mm -->mm running gap between drum and housing. Black-pigmented sheet with flat-black
 touch-in at the welds does not reflect visible light.
 
-Estimated cost <!-- BEGIN costing:hp-housing-low -->$3,384<!-- END costing:hp-housing-low -->–<!-- BEGIN costing:hp-housing-high -->$4,220<!-- END costing:hp-housing-high --> from a local plastics shop, 2–3 weeks.
+Estimated cost <!-- BEGIN costing:hp-housing-low -->$3,370<!-- END costing:hp-housing-low -->–<!-- BEGIN costing:hp-housing-high -->$4,206<!-- END costing:hp-housing-high --> from a local plastics shop, 2–3 weeks.
 
 ---
 
@@ -77,7 +77,7 @@ Estimated cost <!-- BEGIN costing:hp-housing-low -->$3,384<!-- END costing:hp-ho
 | Weather | Interior product | **Foam end seals + silicone bead** |
 | Transport | Static installation | **Sealed bearings, drum pinned for the move** |
 | Supply | Most sizes no longer listed | **Local plastics shop, 2–3 weeks** |
-| Cost (USD) | Not listed | **<!-- BEGIN costing:hp-housing-low -->$3,384<!-- END costing:hp-housing-low -->–<!-- BEGIN costing:hp-housing-high -->$4,220<!-- END costing:hp-housing-high -->** |
+| Cost (USD) | Not listed | **<!-- BEGIN costing:hp-housing-low -->$3,370<!-- END costing:hp-housing-low -->–<!-- BEGIN costing:hp-housing-high -->$4,206<!-- END costing:hp-housing-high -->** |
 
 Custom fabrication is the only option that fits the swinging panel and survives transport.
 

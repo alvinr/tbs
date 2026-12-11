@@ -812,9 +812,8 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Before each session | Test safelight (Circuit D) and white light (Circuit F) switches |
 | Before each session | Wet-zone connectors seated and dry; no liquid pooling at any connection |
 | Before each cooling session | Trip-test the Circuit-E cooler-outlet GFCI; cord and outlet undamaged |
-| Monthly | Inspect Anderson Powerpole connections for corrosion or looseness |
 | Monthly | Check cable trunking clips and conduit routing for chafe |
-| Monthly | Inspect Deutsch DT weatherproof connectors at fan penetrations |
+| Monthly | Inspect the sealed AT connectors at the corridor pumps for corrosion |
 | Monthly | Terminals for corrosion/discoloration (heat); re-grease as needed; fuse and disconnect tight |
 | Every 6 months | Clean solar panel surfaces; check MC4 connector seals |
 | Every 6 months | Inspect EPDM gasket on external power panel for compression set |

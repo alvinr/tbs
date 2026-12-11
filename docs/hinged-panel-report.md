@@ -290,7 +290,7 @@ Light-Trap Sheet 7 (§3.7) draws the enter / transit / exit verification.
 | Matte-black interior finish | Black-pigmented sheet; rattle-can / local shop | Touch-in at welds |
 | Plastic fabrication (rolling, hot-air / extrusion welding, fitting) | Local plastic shop | Estimate 16–22 hrs labor |
 
-**Total custom housing + drum estimate: <!-- BEGIN costing:hp-housing-low -->$3,384<!-- END costing:hp-housing-low -->–<!-- BEGIN costing:hp-housing-high -->$4,220<!-- END costing:hp-housing-high -->** — the priced line-item BOM is in §8 and the [Project Cost Breakdown](project-cost-breakdown.md) §7.
+**Total custom housing + drum estimate: <!-- BEGIN costing:hp-housing-low -->$3,370<!-- END costing:hp-housing-low -->–<!-- BEGIN costing:hp-housing-high -->$4,206<!-- END costing:hp-housing-high -->** — the priced line-item BOM is in §8 and the [Project Cost Breakdown](project-cost-breakdown.md) §7.
 
 ### 3.7 Light-Trap Fabrication Blueprints
 
@@ -600,10 +600,10 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$1,195<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$1,368<!-- END costing:hp-panel-high --> |
-| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$3,384<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,220<!-- END costing:hp-housing-high --> |
+| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$3,370<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,206<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,137<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$1,437<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$419<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$599<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,135<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$7,624<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,121<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$7,610<!-- END costing:hp-total-high -->** |
 
 ---
 

@@ -237,8 +237,8 @@ Top-down floor plan (1:60 scale) showing all component positions, conduit routes
 **Conduit:** All DC wiring in gray corrugated conduit (Panduit or equivalent). Route in flat-profile cable trunking along the top corner rail of the container (40 × 25mm PVC trunking, UV-stabilized). The flat profile is the compelling choice here because its 40mm width lets **every ceiling circuit lie side-by-side in a single duct** along the corner rail — a round conduit sized for the same bundle would protrude much further into the already-tight interior — and the open channel with a snap-on cover lets the cables lay in (and be added or re-routed) without fishing. At the Blue Sea 5026 each circuit lands on its own #8-32 output screw: the ceiling circuits (A, B, D, F) on the top-edge slots, C1, C2 and E on the bottom-edge slots, and every circuit's return on its own negative-bus screw. The block's negative stud links to the (−) busbar and a 4 AWG jumper from the (+) busbar feeds its + stud; the main feed and the Cct C pump feed rise in front of the block, never behind or through it (Sheet 5). From the EP, the ceiling circuits (A, B, C, D, F) leave the IP65 enclosure through cable glands in its top, cross the enclosure top back to the wall, and climb a vertical run of the same 40 × 25mm trunking fixed to the wall behind the MPPT into the ceiling trunk; no conductor spans free air. The PV feed from the MC4 inlet stays outside the enclosure: it crosses in front of that riser trunk and drops on the wall to the right of the enclosure to reach the PV disconnect (Sheet 5).
 
 **Connectors:**
-- Interior connections: Anderson Powerpole 30A (red/black) — tool-free, industry standard for 12V DC
-- Exterior penetrations (fans, shore inlet): Deutsch DT series 2-pin weatherproof connectors — IP67 rated. (The cooler is **120V AC** and terminates at the panel's GFCI-fed weatherproof outlet, **not** a DT connector — see Circuit E below and §7.6.)
+- Interior connections: ring terminals, compression lugs and ferrules on the fuse block, busbars, switch and device studs — no in-line plug connectors
+- Plug connectors: Deutsch DT-compatible 2-pin weatherproof connectors (IP67) on the Fan B flex cable, and sealed Amphenol AT pairs at each corridor pump (below). (The cooler is **120V AC** and terminates at the panel's GFCI-fed weatherproof outlet, **not** a DT connector — see Circuit E below and §7.6.)
 - **Circuit B flex connector (panel-mounted intake fan):** Fan B is mounted low on the swinging hinged panel. The wire run from the fuse block routes along the ceiling trunking to the fixed door frame, then crosses to the panel via a 1m coiled cable (16 AWG, 2-conductor, silicone-jacketed) with Deutsch DT 2-pin connectors at each end. Anchor the fixed end to the door frame top rail; anchor the panel end to the swinging frame near the pivot. The service loop hangs in the ceiling zone above and the wire drops down the panel to the low fan.
 - **Circuit E (evaporative cooler, via inverter):** The cooler is a 120V AC unit operating outside the container during sessions. The **DC side** is short: an 8 AWG feed (~1m) from the (+) busbar through its own 40A ANL fuse (Blue Sea 5005) and DC disconnect (Blue Sea 6006) — the switch third in the EP fascia switch row, the fuse on the backboard in the open slot just below the fascia (replaceable from the front) — to the wall-mounted inverter, with the − lead straight from the (−) busbar; the inverter end of each lead is a crimped ferrule in the inverter's screw-clamp terminal. The **AC side** runs from the inverter's GFCI output along the ceiling trunking, down the pinhole wall to the external power panel, and terminates at the panel's weatherproof GFCI-fed NEMA 5-15R outlet (in-use cover). On the exterior, a 1.5m outdoor-rated SJOOW cord (NEMA 5-15P each end) connects the outlet to the cooler. The cord is unplugged and stowed inside for transport. Full grounding/GFCI design in §7.6.
 - **Circuit C (water pumps P-01–P-05) — dual-fused, one 2-pole master switch.** The pump circuit splits into two independently-fused branches, both gated by a single **2-pole master pump switch on the EP** — a Blue Sea 6010 m-Series dual-circuit ON/OFF, the same body and red knob as the other fascia switches (switch 4 in the row) — one turn kills every pump (the single cutoff, upstream of everything), but each circuit carries only one pump, so nothing is uprated:
@@ -305,9 +305,8 @@ isolation/GFCI/bonding design in §7.6. The following protective measures are pa
   (≤180 mm, per ABYC E-11) protects the main cable along its whole length.
 - **Battery terminal covers** over both posts/busbar, so a dropped tool cannot bridge them.
 - **Sealed wet-zone connections** — pump circuits in the IBC corridor / tray end use
-  IP-rated connectors (Deutsch DT or adhesive-lined heat-shrink), tinned marine-grade wire,
-  and dielectric grease on terminals exposed to chemistry vapor. Anderson Powerpole is
-  reserved for dry interior circuits only.
+  sealed Amphenol AT (DT-compatible) 2-pin pairs, one per pump, tinned marine-grade wire,
+  and dielectric grease on terminals exposed to chemistry vapor.
 - **Chafe protection** — grommets / cable glands at every steel-shell penetration; + and −
   conductors paired/sheathed.
 - **Wet-zone wiring elevated** above the spill line, with drip loops and no connectors at
@@ -368,10 +367,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,342<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,286<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
-| **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$262<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,840<!-- END costing:elec-grand-total -->** |
+| **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$242<!-- END costing:elec-cooling-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,764<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

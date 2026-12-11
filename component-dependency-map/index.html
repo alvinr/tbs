@@ -2795,9 +2795,10 @@
     </span>
   </a>
   
-</li>
-      
-        <li class="md-nav__item">
+    <nav class="md-nav" aria-label="3. Dependency Matrix">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
   <a href="#31-sketchup-3d-models" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -2805,6 +2806,11 @@
       
     </span>
   </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2837,10 +2843,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#see-also" class="md-nav__link">
+  <a href="#5-see-also" class="md-nav__link">
     <span class="md-ellipsis">
       
-        See Also
+        5. See Also
       
     </span>
   </a>
@@ -3248,7 +3254,7 @@ B2 punch-out bay.</em></p>
 </tr>
 <tr>
 <td>Fan A center height AFF (below X1, in corridor)</td>
-<td><!-- BEGIN cdm:FAN_A_H -->2,000<!-- END cdm:FAN_A_H -->mm</td>
+<td><!-- BEGIN cdm:FAN_A_H -->2,153<!-- END cdm:FAN_A_H -->mm</td>
 <td><code>FAN_A_H</code></td>
 </tr>
 <tr>
@@ -3372,7 +3378,7 @@ AC isolation/GFCI/equipotential-bonding: <a href="../electrical-report/#ac-safet
 </tr>
 <tr>
 <td>Panel width</td>
-<td><!-- BEGIN cdm:EP_W -->300<!-- END cdm:EP_W -->mm</td>
+<td><!-- BEGIN cdm:EP_W -->400<!-- END cdm:EP_W -->mm</td>
 <td><code>EP_W</code></td>
 </tr>
 <tr>
@@ -3382,12 +3388,12 @@ AC isolation/GFCI/equipotential-bonding: <a href="../electrical-report/#ac-safet
 </tr>
 <tr>
 <td>Battery bank left edge X</td>
-<td><!-- BEGIN cdm:BA_X -->1,829<!-- END cdm:BA_X -->mm</td>
+<td><!-- BEGIN cdm:BA_X -->1,835<!-- END cdm:BA_X -->mm</td>
 <td><code>BA_X</code></td>
 </tr>
 <tr>
 <td>Battery bank width</td>
-<td><!-- BEGIN cdm:BA_W -->260<!-- END cdm:BA_W -->mm</td>
+<td><!-- BEGIN cdm:BA_W -->138<!-- END cdm:BA_W -->mm</td>
 <td><code>BA_W</code></td>
 </tr>
 <tr>
@@ -4225,7 +4231,7 @@ any section. 4 removable sections.*</p>
 </tbody>
 </table>
 <hr />
-<h2 id="31-sketchup-3d-models">3.1 SketchUp 3D models<a class="headerlink" href="#31-sketchup-3d-models" title="Permanent link">&para;</a></h2>
+<h3 id="31-sketchup-3d-models">3.1 SketchUp 3D models<a class="headerlink" href="#31-sketchup-3d-models" title="Permanent link">&para;</a></h3>
 <p>Each subsystem is also built in the SketchUp 3D model(s). When a subsystem's
 constants change, <strong>re-run the model(s) that contain it</strong> (in addition to the 2D
 scripts) so the 3D models stay in sync with the drawings — see the Workflow below.</p>
@@ -4311,7 +4317,7 @@ outputs and the <em>missing-cascade</em> check names the specific files you stil
 8. git add src/generators/tbs_constants.py docs/assets/*.png models/*.skp src/generators/dependencies.yml &amp;&amp; git commit -m "..."   # NOT the .rb (gitignored)
 9. bash scripts/publish.sh                   # deploy
 </code></pre></div>
-<h2 id="see-also">See Also<a class="headerlink" href="#see-also" title="Permanent link">&para;</a></h2>
+<h2 id="5-see-also">5. See Also<a class="headerlink" href="#5-see-also" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="../component-dimension-audit/">Dimension Audit</a> — purchased-part vs datasheet reconciliation</li>
 <li><a href="../plywood-cut-sheets/">Plywood Cut Sheets</a> — a worked single-source example (cut dims from <code>tbs_constants</code>)</li>

@@ -69,15 +69,15 @@ Where each part lives in the container — the pinhole wall between the left and
 | [3M Scotch-Weld DP8010 structural acrylic adhesive (1.52 fl oz / 45 mL cartridge)](https://www.mcmaster.com/7467A36/) (7467A36) | 1 ea | McMaster-Carr | lightlock | left | $76 |
 | Anodize — front plate + ring (service) | 1 job | Pac-Nor Anodizing | front-board | pinhole-wall | $40–$80 |
 | [Dielectric grease, marine-grade (terminal protection)](https://www.amazon.com/dp/B0D6R543V2) (B0D6R543V2) | 1 ea | Amazon | electrical | pinhole-wall | $9 |
-| Door perimeter weatherstrip + threshold | 1 lot | Local fab | interior | whole-container | $10–$22 |
-| Flat black paint (RAL 9005) | 1 qt | Local fab | panel | left | $10–$20 |
+| [Door perimeter weatherstrip + threshold](https://www.homedepot.com/p/100133154) (01958) | 1 lot | Local fab | interior | whole-container | $10–$22 |
+| [Flat black paint (RAL 9005)](https://www.homedepot.com/b/Paint-Spray-Paint/N-5yc1vZbqxh) (7776502) | 1 qt | Local fab | panel | left | $10–$20 |
 | GRP grating edge-seal kit | 1 kit | Fibergrate | walkway | whole-container | $40–$60 |
 | [Interior matte-black paint](https://www.homedepot.com/p/316173659) (PR31301) | 5 gal | Local fab | interior | whole-container | $125 |
 | [Loctite PL Premium construction adhesive](https://www.homedepot.com/p/319654545) (1390595) | 2 tube | Local fab | tray | center | $12 |
 | [Magnet-receptive sheet, rubber + iron oxide, adhesive back, 0.03in × 24-3/8in (McMaster 1086N12)](https://www.mcmaster.com/1086N12/) (1086N12) | 2 ft | McMaster-Carr | clamp | far-walkway | $20 |
 | Matte-black interior finish | 1 ea | Local fab | lightlock | left | $40–$70 |
-| Ply edge sealer + lip fixings | 1 lot | Local fab | shelf | pinhole-wall | $10 |
-| Primer + paint | 1 lot | Local fab | ibc-frame | right | $30–$50 |
+| [Ply edge sealer + lip fixings](https://www.homedepot.com/p/100162024) (250041H) | 1 lot | Local fab | shelf | pinhole-wall | $10 |
+| [Primer + paint](https://www.homedepot.com/p/202056392) (7769830) | 1 lot | Local fab | ibc-frame | right | $30–$50 |
 | [Silicone bead sealant (black, UV-stable)](https://www.homedepot.com/p/331895623) (RDX1001bl) | 1 ea | Local fab | lightlock | left | $20 |
 | [Thread seal tape (PTFE)](https://www.homedepot.com/p/202280392) (178523) | 1 5-pack | Local fab | water | right | $2 |
 | **adhesives-finishes subtotal** | | | | | **$444–$576** |
@@ -289,11 +289,11 @@ Where each part lives in the container — the pinhole wall between the left and
 | [#14 × 1in 410 SS self-drilling TEK screw (bonding cable → container body)](https://www.mcmaster.com/90822A620/) (90822A620) | 1 ea | McMaster-Carr | electrical | pinhole-wall | $1 |
 | [24× #14 self-drilling TEK screws (side-board bracket → post, SP2)](https://www.mcmaster.com/90822A620/) (90822A620) | 24 ea | McMaster-Carr | water | right | $12 |
 | [Nylon flat washer, 1/4in screw, 0.375in OD — loop-clamp tab spacer (McMaster 90295A218) — 25-pack](https://www.mcmaster.com/90295A218/) (90295A218) | 3 25-pack | McMaster-Carr | water | right | $18 |
-| 64× conduit P-clips + PVC-trunk saddle straps | 64 ea | Local fab | electrical | whole-container | $29–$51 |
+| [64× conduit P-clips + PVC-trunk saddle straps](https://www.homedepot.com/p/100172548) (100172548) | 64 ea | Local fab | electrical | whole-container | $29–$51 |
 | 6× rear-panel brackets, 60mm lengths of 1×1×3/16 steel angle (corridor panel → IBC uprights) | 6 ea | (cut from walkway-right-bearer) | water | right | $0 |
-| Corridor panel mount fasteners (shirt-to-panel screws + lag bolts) | 1 lot | Local fab | water | right | $10–$11 |
+| [Corridor panel mount fasteners (shirt-to-panel screws + lag bolts)](https://www.homedepot.com/b/Hardware-Fasteners-Screws/SPAX/N-5yc1vZc2b9Z1z0vxdw) (45818207007643) | 1 lot | Local fab | water | right | $10–$11 |
 | [Door pull handle + misc mounting hardware](https://www.mcmaster.com/3570N12/) (3570N12) | 1 ea | McMaster-Carr | interior | whole-container | $39 |
-| Personnel-door hinges (heavy-duty, ×3) | 3 ea | Local fab | interior | whole-container | $15–$24 |
+| [Personnel-door hinges (heavy-duty, ×3)](https://www.homedepot.com/p/203810674) (852631) | 3 ea | Local fab | interior | whole-container | $15–$24 |
 | Weatherproof door latch/lock set | 1 ea | Local fab | interior | whole-container | $20–$45 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 4 ft | McMaster-Carr | film | far-walkway | $52 |
 | [Machine screws — filter housings to ply tee-nuts (1/4-20)](https://www.mcmaster.com/90272A552/) (90272A552) | 8 ea | McMaster-Carr | water | pinhole-wall | $10 |
@@ -446,7 +446,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Light-sealing materials (interior conversion) | 1 lot | Amazon | interior | whole-container | $157–$178 |
 | [Neoprene light-seal washer (Ø82×Ø72×1.5) — cut from sheet](https://www.grainger.com/product/Rubber-Strip-Neoprene-398ZW9) (398ZW9) | 1 6x6 sheet | Grainger | front-board | pinhole-wall | $2 |
 | [O-ring, black NBR 70A, 170mm ID × 2.5mm section (plate → adapter seal)](https://www.mcmaster.com/93125K132/) (93125K132) | 2 ea | McMaster-Carr | front-board | pinhole-wall | $11 |
-| Ribbed-wall flashing + silicone (power-panel box seal) | 1 lot | Local fab | electrical | pinhole-wall | $15–$30 |
+| [Ribbed-wall flashing + silicone (power-panel box seal)](https://www.homedepot.com/p/302640122) (BUTYL-001) | 1 lot | Local fab | electrical | pinhole-wall | $15–$30 |
 | Rubber cargo friction matting | 4 ea | Uline | ibc-frame | right | $40–$80 |
 | [Silicone gasket strip](https://www.countrymax.com/aqueon-silicone-clear-aquarium-sealant-10oz-bottle/) (015952) | 1 ea | CountryMax (Aqueon) | tray | center | $17–$25 |
 | [Tight-seal nylon strip brush + aluminum holder (~4.7 m, top + bottom)](https://www.mcmaster.com/74405T126/) (74405T126) | 1 lot | McMaster-Carr | door | left | $129 |
@@ -540,36 +540,36 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-----|----------|---------|-------|-----------|
 | [6-mil black LDPE sheeting](https://www.homedepot.com/p/332821399) (59803) | 1 roll | Local fab | water | center | $55 |
 | [Apera Instruments AI311 PH60 pH meter](https://www.amazon.com/dp/B01ENFOIQE) (B01ENFOIQE) | 1 ea | Amazon | water | center | $80 |
-| Chemical-resistant apron, full length | 2 ea | Amazon | print-tools | center | $30 |
+| [Chemical-resistant apron, full length](https://www.amazon.com/dp/B0DGGB21R7) (B0DGGB21R7) | 2 ea | Amazon | print-tools | center | $30 |
 | [Chemical-resistant labels (GHS)](https://www.amazon.com/dp/B0BWFW5481) (B0BWFW5481) | 1 pack | Amazon | water | center | $24 |
 | [Citric acid, food grade, 6 lb](https://www.amazon.com/dp/B0F1CKRT7G) (B0F1CKRT7G) | 2 bag | Amazon | water | center | $60 |
 | Consumables restock — foam rollers, brushes, gloves | 1 session | Local fab | print-tools | center | $50 |
-| Digital scale, 1 g resolution, ≥2 kg | 1 ea | Amazon | print-tools | center | $25 |
-| Digital thermometer-hygrometer | 1 ea | Amazon | print-tools | center | $12 |
-| Digital timer | 1 ea | Amazon | print-tools | center | $15 |
-| Fire extinguisher, ABC, 5 lb | 1 ea | Local fab | safety | whole-container | $40 |
-| First aid kit, ANSI Class A | 1 ea | Amazon | safety | whole-container | $35 |
-| Foam brush, 4in wide | 6 ea | Local fab | print-tools | center | $15 |
-| Foam roller, 18in wide | 3 ea | Local fab | print-tools | center | $30 |
-| Folding step stool | 1 ea | Local fab | print-tools | center | $25 |
+| [Digital scale, 1 g resolution, ≥2 kg](https://www.amazon.com/dp/B07FWSZ56T) (B07FWSZ56T) | 1 ea | Amazon | print-tools | center | $25 |
+| [Digital thermometer-hygrometer](https://www.amazon.com/dp/B01H1R0K68) (B01H1R0K68) | 1 ea | Amazon | print-tools | center | $12 |
+| [Digital timer](https://www.amazon.com/dp/B08P576W9F) (B08P576W9F) | 1 ea | Amazon | print-tools | center | $15 |
+| [Fire extinguisher, ABC, 5 lb](https://www.homedepot.com/p/303567108) (FX340SC-2) | 1 ea | Local fab | safety | whole-container | $40 |
+| [First aid kit, ANSI Class A](https://www.staples.com/product_24542379) (91324) | 1 ea | Staples | safety | whole-container | $35 |
+| [Foam brush, 4in wide](https://www.homedepot.com/p/205034219) (4259) | 6 ea | Local fab | print-tools | center | $15 |
+| [Foam roller, 18in wide](https://www.homedepot.com/p/204329821) (00R2320180) | 3 ea | Local fab | print-tools | center | $30 |
+| [Folding step stool](https://www.homedepot.com/b/Tools-Ladders-Step-Stools/N-5yc1vZc5ts) (GLS-2CS-2) | 1 ea | Local fab | print-tools | center | $25 |
 | Funnel + stirring rod set | 1 set | Amazon | print-tools | center | $8 |
-| Gaffer tape, black, 2in | 1 roll | Amazon | print-tools | center | $15 |
-| GFCI outlet tester | 1 ea | Local fab | safety | whole-container | $12 |
-| Insulated drinking water jug, 1 gal | 2 ea | Amazon | safety | whole-container | $30 |
-| Mixing jug, 2 L, graduated, HDPE/PP | 3 ea | Amazon | print-tools | center | $24 |
+| [Gaffer tape, black, 2in](https://www.amazon.com/dp/B00GZE3UJ8) (B00GZE3UJ8) | 1 roll | Amazon | print-tools | center | $15 |
+| [GFCI outlet tester](https://www.homedepot.com/p/206517824) (RT210) | 1 ea | Local fab | safety | whole-container | $12 |
+| [Insulated drinking water jug, 1 gal](https://www.amazon.com/dp/B0D53GX8J1) (B0D53GX8J1) | 2 ea | Amazon | safety | whole-container | $30 |
+| [Mixing jug, 2 L, graduated, HDPE/PP](https://www.amazon.com/dp/B08HNCWLQ7) (B08HNCWLQ7) | 3 ea | Amazon | print-tools | center | $24 |
 | [Nitrile gloves, box of 100](https://www.amazon.com/dp/B0CMZ5VXMS) (B0CMZ5VXMS) | 2 box | Amazon | water | center | $30 |
-| Non-contact voltage tester | 1 ea | Amazon | safety | whole-container | $25 |
-| Paint roller tray, 18in | 2 ea | Local fab | print-tools | center | $10 |
-| Paper coffee filters, #4 cone (100-pack) | 1 pack | Amazon | print-tools | center | $4 |
+| [Non-contact voltage tester](https://www.amazon.com/dp/B099SJ6469) (B099SJ6469) | 1 ea | Amazon | safety | whole-container | $25 |
+| [Paint roller tray, 18in](https://www.homedepot.com/p/100670850) (MHT 18) | 2 ea | Local fab | print-tools | center | $10 |
+| [Paper coffee filters, #4 cone (100-pack)](https://www.amazon.com/dp/B00KOAPUKQ) (B00KOAPUKQ) | 1 pack | Amazon | print-tools | center | $4 |
 | [pH calibration solution set](https://www.amazon.com/dp/B09DCP4HNH) (B09DCP4HNH) | 1 set | Amazon | water | center | $8 |
-| pH test strips | 1 pack | Amazon | print-tools | center | $10 |
-| Red LED safelight headlamp | 2 ea | Amazon | print-tools | center | $30 |
+| [pH test strips](https://www.amazon.com/dp/B07CZ1X7SB) (B07CZ1X7SB) | 1 pack | Amazon | print-tools | center | $10 |
+| [Red LED safelight headlamp](https://www.amazon.com/dp/B0D6XXZMCG) (B0D6XXZMCG) | 2 ea | Amazon | print-tools | center | $30 |
 | [Reflection gray scale, Kodak/Tiffen Q-13](https://www.bhphotovideo.com/c/product/26662-REG/Kodak_1527654_Color_Separation_Guide_and.html) (041771527655) | 1 ea | B&H | print-tools | center | $58 |
-| Spirit level, 24in | 1 ea | Local fab | print-tools | center | $15 |
-| Spray bottle, 1 liter | 2 ea | Amazon | print-tools | center | $15 |
+| [Spirit level, 24in](https://www.homedepot.com/b/Tools-Measuring-Tools-Levels/N-5yc1vZc254) (00146) | 1 ea | Local fab | print-tools | center | $15 |
+| [Spray bottle, 1 liter](https://www.amazon.com/dp/B07VKBVDLP) (B07VKBVDLP) | 2 ea | Amazon | print-tools | center | $15 |
 | [Step tablet, 21-step transmission, calibrated (Stouffer T2115C)](https://www.stouffer.net/Productlist.htm) (T2115C) | 1 ea | Stouffer | print-tools | center | $24 |
-| Sunscreen SPF 50+, pump bottle | 2 ea | Amazon | safety | whole-container | $20 |
-| UV-blocking safety glasses | 2 pair | Amazon | print-tools | center | $20 |
+| [Sunscreen SPF 50+, pump bottle](https://www.amazon.com/dp/B004CDV7EY) (B004CDV7EY) | 2 ea | Amazon | safety | whole-container | $20 |
+| [UV-blocking safety glasses](https://www.amazon.com/dp/B08B78Z4SQ) (B08B78Z4SQ) | 2 pair | Amazon | print-tools | center | $20 |
 | **tools-safety subtotal** | | | | | **$854** |
 
 ### water-equipment
@@ -596,7 +596,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 27 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,395–$3,252 |
 | US Plastic Corp | 16 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,865 |
-| Amazon | 43 | adhesives-finishes, aluminum, electrical-distribution, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,305–$2,358 |
+| Amazon | 42 | adhesives-finishes, aluminum, electrical-distribution, fabric-textile, fasteners-hardware, seals-gaskets, tools-safety, water-equipment | $2,270–$2,323 |
 | Online Metals | 6 | aluminum, stainless-sheet, steel-structural | $1,229–$1,939 |
 | Grainger | 6 | aluminum, bearings-motion, fasteners-hardware, seals-gaskets, steel-structural | $1,441 |
 | Artcraft Chemicals | 2 | chemistry-reagents | $1,358 |
@@ -630,6 +630,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | ECMDI | 2 | ducting-ventilation | $20–$40 |
 | DripDepot | 3 | fasteners-hardware, plumbing-fittings | $37 |
 | Fresh Water Systems | 1 | water-equipment | $36 |
+| Staples | 1 | tools-safety | $35 |
 | Festive Water | 1 | fasteners-hardware | $26–$34 |
 | Ruland | 1 | fasteners-hardware | $28–$33 |
 | Signature Solar | 1 | electrical-distribution | $30 |

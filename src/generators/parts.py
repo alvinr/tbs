@@ -268,7 +268,7 @@ PARTS: list[Part] = [
          audit_status="3-separate design of record (2026-07): combo → 3 separate housings + frame per plumbing-report §3.1/§7.2. Prices indicative — firm at the Aug-2026 re-price.", panel="Pinhole Wall"),
     Part("ibc-top-cap", "6in top fill cap with two 2in NPT ports, HDPE (Cary 26WA34)", "plumbing-fittings",
          "water", 4, "ea", 16.62, 16.62, "The Cary Company", part_no="26WA34",
-         url="https://www.thecarycompany.com/6-inch-blue-top-fill-port-cap-two-2-inch-npt-plugs-for-ibc-totes",
+         url="https://www.thecarycompany.com/6-inch-blue-top-fill-port-cap-two-2-inch-npt-plugs-for-ibc-totes", datasheet="eng-specs/6_Inch_Fill_Cap_for_IBC_Tanks_HDPE.pdf",
          spec="One per tote (IBC-1 to IBC-4), replacing the tote's own top cap. Both ports carry a line on every tote (IBC-1/2: the X1 fill through BV-16/BV-17 and the dip-tube draw to BV-12/BV-13; IBC-3: the DV-01 recycle in and the dip-tube draw to BV-14; IBC-4: the waste-merge inflow and the dip-tube draw to BV-15), each through ibc-npt-bushing. Every tote breathes through a Cary 26BX34 vent (ibc-breather) in the bottle top beside the cap, not through the cap. 6in dia × 2in (51mm) high per Cary; fit on the chosen tote's 6in opening to be confirmed with the supplier.",
          note="price 2026-11-26 (Cary 26WA34, $16.62 ea at qty 1)"),
     Part("ibc-breather", "2in NPS low-profile pressure/vacuum relief vent, polypropylene, Viton O-ring, preset 1.0 psi (Cary 26BX34)", "plumbing-fittings",
@@ -295,7 +295,7 @@ PARTS: list[Part] = [
          note="price 2026-11-27 (Snyder online $42.76 ea)"),
     Part("filter-skid-frame", "Big Blue housing mounting bracket kits (×3)", "water-equipment",
          "water", 3, "ea", 11.95, 11.95, "Fresh Water Systems", "Amazon", part_no="FM25W-KIT",
-         url="https://www.freshwatersystems.com/products/mounting-bracket-with-hardware-for-10-20-large-diameter-filter-housing?variant=13249745158187",
+         url="https://www.freshwatersystems.com/products/mounting-bracket-with-hardware-for-10-20-large-diameter-filter-housing?variant=13249745158187", datasheet="no sheet published (Fresh Water Systems product page)",
          spec="FM25W-KIT single-housing mounting bracket with hardware for 10/20in large-diameter (4.5in Big Blue) housings, one per 4.5×20 Big Blue (×3), machine-screwed to the 18mm ply backing via back-face pronged tee-nuts (#30, re-torqueable) — the kit's own screws are not used (we supply 1/4-20 machine screws). Replaces the bracket-only Pentair 244718, no longer listed. Fresh Water Systems $11.95 each, firm (owner-sourced 2026-11-23)."),
     # filter-ubracket RETIRED 2026-07-22 — Big Blue housings have mounting-hole ears; lag-screw straight to the ply backing
     # ── #30 captive-tee-nut conversion (2026-08-07): every REMOVABLE ply-mount joint moves from a
@@ -775,7 +775,7 @@ PARTS: list[Part] = [
          "electrical", 1, "ea", 43.38, 43.38, "Powerwerx", "Amazon", part_no="5005-BSS", url="https://powerwerx.com/blue-sea-5005-anl-fuse-block-cover", datasheet="eng-specs/5005.jpg",
          spec="Blue Sea 5005 ANL fuse block + cover ($36.39, Powerwerx 5005-BSS) + BOJACK ANL-60 fuse 3-pack ($6.99, Amazon B08JPH6Q5H — 1 used, 2 spare). Protects the MPPT->battery 6 AWG charge lead close to the battery (§7.3). $43.38 firm (2026-07-31)."),
     Part("shore-output-fuse", "Shore-charger output fuse — 20A ATO blade in the 5026's slot 10", "electrical-distribution",
-         "electrical", 1, "ea", 0.17, 0.17, "Waytek Wire", part_no="47020", url="https://www.waytekwire.com/item/47020/",
+         "electrical", 1, "ea", 0.17, 0.17, "Waytek Wire", part_no="47020", url="https://www.waytekwire.com/item/47020/", datasheet="eng-specs/Littelfuse-Datasheet-287-ATOF-r4-2.pdf",
          spec="Waytek 47020 20A ATOF blade fuse (Littelfuse 0287020, $0.17). The charger's red factory lead lands (cut, #8 ring) on the Blue Sea 5026's slot-10 output screw, so this fuse in slot 10 protects the lead (a blade fuse is bidirectional) — no in-line holder or splices; the black lead lands on a 5026 negative-bus screw. $0.17 (2026-07-30)."),
     Part("inverter-dc-protection", "Inverter DC protection — 40A ANL fuse + Blue Sea 5005 holder + Blue Sea 6006 disconnect (Circuit-E inverter feed)", "electrical-distribution",
          "electrical", 1, "set", 79.64, 79.64, "Powerwerx", "Off Grid Stores", part_no="5005-BSS + 6006",
@@ -870,13 +870,13 @@ PARTS: list[Part] = [
          datasheet="eng-specs/6948K891_Battery Wire.pdf",
          spec="Cct-E inverter DC feed (−): (−) busbar → inverter −. Same wire as 6948K892 in black. $1.21/ft (checked 2026-12-10)."),
     Part("ring-term-8awg-1-4", "8 AWG ring terminal, 1/4in stud, nylon-insulated — McMaster 7113K444 (25-pack)", "electrical-distribution",
-         "electrical", 1, "25-pack", 16.1, 16.1, "McMaster-Carr", part_no="7113K444", url="https://www.mcmaster.com/7113K444/",
+         "electrical", 1, "25-pack", 16.1, 16.1, "McMaster-Carr", part_no="7113K444", url="https://www.mcmaster.com/7113K444/", datasheet="eng-specs/7113K444_Tin-Plated Copper Ring Terminals.pdf",
          spec="Cct-E 8 AWG inverter leads at the (+) busbar +X stud (stacked on the 5026 jumper + charge line) and the (−) busbar stud — the two busbar ends of the inverter leads — 2 used. McMaster 7113K444: straight, nylon insulation (red), for 8 AWG stranded Al/Cu, 1/4in screw, tin-plated copper, 600V AC/DC, UL/CSA (no brass-sleeve option at 8 AWG). Whole pack costed (used only here). $16.10 / 25 (checked 2026-12-10)."),
     Part("ring-term-8awg-5-16", "8 AWG ring terminal, 5/16in stud, nylon-insulated — McMaster 7113K443 (25-pack)", "electrical-distribution",
-         "electrical", 1, "25-pack", 17.63, 17.63, "McMaster-Carr", part_no="7113K443", url="https://www.mcmaster.com/7113K443/",
+         "electrical", 1, "25-pack", 17.63, 17.63, "McMaster-Carr", part_no="7113K443", url="https://www.mcmaster.com/7113K443/", datasheet="eng-specs/7113K443_Tin-Plated Copper Ring Terminals.pdf",
          spec="Cct-E 8 AWG inverter leads at the inverter 5005 40A ANL block's in + out studs (5/16in-18, eng-specs/5005.jpg) — 2 used. McMaster 7113K443: straight, nylon insulation (red), for 8 AWG stranded Al/Cu, 5/16in screw, tin-plated copper, 600V AC/DC, UL/CSA (no brass-sleeve option at 8 AWG). Whole pack costed (used only here). $17.63 / 25 (checked 2026-12-10)."),
     Part("ring-term-8awg-3-8", "8 AWG ring terminal, 3/8in stud, nylon-insulated — McMaster 7113K442 (25-pack)", "electrical-distribution",
-         "electrical", 1, "25-pack", 18.23, 18.23, "McMaster-Carr", part_no="7113K442", url="https://www.mcmaster.com/7113K442/",
+         "electrical", 1, "25-pack", 18.23, 18.23, "McMaster-Carr", part_no="7113K442", url="https://www.mcmaster.com/7113K442/", datasheet="eng-specs/7113K442_Tin-Plated Copper Ring Terminals.pdf",
          spec="Cct-E 8 AWG inverter leads at the inverter 6006 disconnect's in + out M10 studs — 2 used. McMaster 7113K442: straight, nylon insulation (red), for 8 AWG stranded Al/Cu, 3/8in screw, tin-plated copper, 600V AC/DC, UL/CSA (no brass-sleeve option at 8 AWG). Whole pack costed (used only here). $18.23 / 25 (checked 2026-12-10)."),
     Part("ferrule-8awg", "8 AWG insulated wire ferrule, 0.71in pin — McMaster 7950K143 (10-pack)", "electrical-distribution",
          "electrical", 1, "10-pack", 7.92, 7.92, "McMaster-Carr", part_no="7950K143", url="https://www.mcmaster.com/7950K143/", datasheet="eng-specs/7950K143_Insulated Wire Ferrules.pdf",
@@ -885,9 +885,9 @@ PARTS: list[Part] = [
          "electrical", 1, "ea", 12.88 / 25, 12.88 / 25, "McMaster-Carr", part_no="90822A620", url="https://www.mcmaster.com/90822A620/",
          spec="Fixes the bonding cable's container-end lug to the shell steel at a ground-to-bare-metal spot; #14 (Ø6.1mm) passes the lug's 1/4in hole. Same SKU as the side-panel L-bracket screws.",
          datasheet="eng-specs/90822A620_410 Stainless Steel Flanged Hex Head Drilling Screw.pdf"),
-    Part("ep-backing-panel", "EP plywood backing panel (18mm, ~365×1,425mm)", "timber-ply",
+    Part("ep-backing-panel", "EP plywood backing panel (18mm, ~425×1,425mm)", "timber-ply",
          "electrical", 1, "cut from the shelf sheet", 0.0, 0.0, "shared (Plywood Cut Sheets)", part_no="302874373", url="https://www.homedepot.com/p/302874373",
-         spec='18mm UV-coated white hardwood ply, ~365×1,425mm backboard — the wall-mounted surface every EP '
+         spec='18mm UV-coated white hardwood ply, ~425×1,425mm backboard — the wall-mounted surface every EP '
               'component fixes to (MPPT on its forward sub-panel, battery bank, inverter, main + PV disconnects); '
               'the DC-distribution terminals (fuse block + busbars) sit in a small IP65 enclosure bolted to it. '
               'Add DIN rail + standoffs for the DIN gear. A backboard is finish-agnostic, so it is CUT FROM THE '
@@ -917,9 +917,9 @@ PARTS: list[Part] = [
          "electrical", 1, "10 ft", 73.10, 73.10, "McMaster-Carr", part_no="6948K831", url="https://www.mcmaster.com/6948K831/",
          datasheet="eng-specs/6948K831_Battery Wire.pdf",
          spec="Bulk 2/0 battery wire (−): battery − → (−) busbar 1,458mm from the 3D model, cut + crimped. Same wire as 6948K851 in black. $7.31/ft (checked 2026-12-10)."),
-    Part("contactor-mrbf-link", "Copper link bar, contactor → MRBF — McMaster 8964K5 C110 1/8 × 3/4in, 1/2 ft", "electrical-distribution",
-         "electrical", 1, "1/2 ft", 7.44, 7.44, "McMaster-Carr", part_no="8964K5", url="https://www.mcmaster.com/8964K5/",
-         spec="Joins the battery contactor's output stud to the MRBF 5191 input stud (3/8in studs, ~43mm apart in the 3D model) — too short a hop for a 2/0 cable with two 2.1in lugs. McMaster 8964K5: multipurpose 110 copper bar, 1/8in thick (±0.005in) × 3/4in wide, H02, ASTM B187 — 0.094in² ≈ 120 kcmil, ~2/0. Cut ~70mm from the 6in length, 2× Ø10mm (3/8in clearance) holes at the stud spacing (measure on the installed parts), corners rounded + deburred, no-ox paste on the contact faces. $7.44 / 1/2 ft (checked 2026-12-10). (Rounded-edge 2557T51 is $19.76/ft — not needed for a single short link.)"),
+    Part("contactor-mrbf-link", "Copper link bar, contactor → MRBF — McMaster 8964K505 C110 1/8 × 3/4in, 1/2 ft", "electrical-distribution",
+         "electrical", 1, "1/2 ft", 7.44, 7.44, "McMaster-Carr", part_no="8964K505", url="https://www.mcmaster.com/8964K505/", datasheet="eng-specs/8964K505_Multipurpose 110 Copper Bar.pdf",
+         spec="Joins the battery contactor's output stud to the MRBF 5191 input stud (3/8in studs, ~43mm apart in the 3D model) — too short a hop for a 2/0 cable with two 2.1in lugs. McMaster 8964K505 (8964K5 family, 1/2 ft length): multipurpose 110 copper bar, 1/8in thick (±0.005in) × 3/4in wide, H02, ASTM B187 — 0.094in² ≈ 120 kcmil, ~2/0. Cut ~70mm from the 6in length, 2× Ø10mm (3/8in clearance) holes at the stud spacing (measure on the installed parts), corners rounded + deburred, no-ox paste on the contact faces. $7.44 / 1/2 ft (checked 2026-12-10). (Rounded-edge 2557T51 is $19.76/ft — not needed for a single short link.)"),
     Part("dc-lug-2-0-5-16", "2/0 compression lug, 5/16in hole — McMaster 6926K325", "electrical-distribution",
          "electrical", 2, "ea", 7.91, 7.91, "McMaster-Carr", part_no="6926K325", url="https://www.mcmaster.com/6926K325/", datasheet="eng-specs/6926K325_Tin-Plated Copper Compression Lug.pdf",
          spec="Battery-post ends of the two 2/0 runs (Renogy Mini M8 posts): battery + → contactor, battery − → (−) busbar. Straight single-crimp, 1 hole, 5/16in screw, 2.060 × 0.810in, black stripe, tin-plated copper, UL/CSA — same family as the 1/4in 6926K324. $7.91 (checked 2026-12-10)."),
@@ -1420,7 +1420,7 @@ PARTS: list[Part] = [
     # ═══ shelf (§7 chem-prep) — mirrors costing.SHELF → exact $203 ═══
     Part("shelf-phenolic-ply", "UV-coated white plywood (work surface)", "timber-ply",
          "shelf", 1, '4\'×8\' 18mm sheet', 73.28, 73.28, "Home Depot", part_no="BPI6WUV2I", url="https://www.homedepot.com/p/302874373",
-         spec='Swaner 18mm × 4\'×8\' UV-coated white hardwood ply (1,220×2,440mm), cut to 600×225 (W×deployed depth). UV-coated face gives a sealed, wipeable work surface — substitute for the phenolic concrete-form sheet (same purpose, readily stocked). This ONE sheet ALSO yields the EP electrical backboard (ep-backing-panel, ~365×1,425mm) — the two nest on the single UV-white sheet (Plywood Cut Sheets, sheet D), so no separate backboard sheet is bought.'),
+         spec='Swaner 18mm × 4\'×8\' UV-coated white hardwood ply (1,220×2,440mm), cut to 600×225 (W×deployed depth). UV-coated face gives a sealed, wipeable work surface — substitute for the phenolic concrete-form sheet (same purpose, readily stocked). This ONE sheet ALSO yields the EP electrical backboard (ep-backing-panel, ~425×1,425mm) — the two nest on the single UV-white sheet (Plywood Cut Sheets, sheet D), so no separate backboard sheet is bought.'),
     # Steel perimeter frame, folding stays, M5 CSK + corner gussets REMOVED — ply-primary redesign
     # (2026-09-07, chem-shelf-blueprint-spec.md): the plywood is the structure; attachments land in
     # ply tee-nuts (1/4-20 ply-mount standard); stays are SS chain. M5 family eliminated.

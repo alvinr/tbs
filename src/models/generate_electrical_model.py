@@ -38,7 +38,7 @@ import sys
 sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H, ANL_STUD_PITCH
+from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H, ANL_STUD_PITCH
 from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T, FP_X_L, FP_X_R
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z
@@ -692,7 +692,7 @@ def power_core(external_links=True, links_only=False):
                                       (MAIN_FEED_X, _ACCESS_YB - 12, IP65_ENCL_Z0 - 25),   # −X under the box to its −X end
                                       (MAIN_FEED_X, _ACCESS_YB - 12, ez + BUSBAR_POS_DZ + BUSBAR_H / 2),   # straight up through the box floor (gland) and the −X end, clear of the fuses
                                       (MAIN_FEED_X, 30 + BUSBAR_W / 2, ez + BUSBAR_POS_DZ + BUSBAR_H / 2)]),   # back onto the (+) busbar's −X stud
-                              11, color="#8B1A1A", elbow_r=15))   # 2/0; every leg ≥ 2R
+                              CABLE_2_0_R, color="#8B1A1A", elbow_r=2 * CABLE_2_0_R))   # 2/0; every leg ≥ 2R
     # MPPT charge-line fuse — 60A Blue Sea 5005 on the MPPT battery-output lead, standing on the IP65 back plate
     # (D2; protects the 6 AWG charge conductor the 200A main fuse is too large to cover).
     p.append(draw.ruby_box("Charge-line Fuse (60A, MPPT -> battery)",
@@ -795,10 +795,11 @@ def battery():
     p.append(draw.ruby_pipe_run("Battery + link (battery -> contactor)",
                               _dedup([(pos_x, pos_y, lug_z), (pos_x, front_yd, lug_z),   # lug flat on the + post, forward under the shelf
                                       (riser_x, front_yd, lug_z), (riser_x, front_yd, over_z),     # up in front of the inverter
-                                      (riser_x, pos_y, over_z), (riser_x, pos_y, EP_POST_Z + 20)]), 11, color="#8B1A1A"))
-    p.append(draw.ruby_pipe_run("Battery + link (contactor -> MRBF)",
-                              _dedup([(mrbf_cx, 30, EP_POST_Z + CONTACTOR_H - 20),
-                                      (mrbf_cx, 30, MRBF_Z + 10)]), 11, color="#8B1A1A"))
+                                      (riser_x, pos_y, over_z), (riser_x, pos_y, EP_POST_Z + 20)]), CABLE_2_0_R, color="#8B1A1A"))
+    # contactor output stud → MRBF input stud: a C110 copper link bar (1/8 × 3/4in), the hop is too short for a lugged 2/0
+    _lz0, _lz1, _lw, _lt = EP_POST_Z + CONTACTOR_H - 20, MRBF_Z + 10, 19.05, 3.18
+    p.append(draw.ruby_box("Battery + link bar (contactor -> MRBF, C110 1/8x3/4in)", mrbf_cx - _lw / 2, 30 - _lt / 2, _lz0 - 10,
+                           _lw, _lt, _lz1 - _lz0 + 20, color="#B87333"))
     disc_x, disc_z = _DISC_X, EP_DISC_Z               # main disconnect center (matches power_core cluster)
     bus_x = EP_X + 20
     # + leaves the MRBF, rises just BELOW the cluster row, then runs LEFT to the disconnect LINE terminal.
@@ -809,7 +810,7 @@ def battery():
                                       (mrbf_cx, 35, disc_z - 25),         # straight up off the MRBF terminal at Yd35 (clears the orange AC line at Yd15)
                                       (disc_x, 35, disc_z - 25),                       # −X to the disc (clears the battery − riser at Yd49-71)
                                       (disc_x, EP_CTRL_FACE_YD, disc_z - 25)]),   # straight forward through the fascia onto the disconnect LINE terminal (rear)
-                              11, color="#8B1A1A"))
+                              CABLE_2_0_R, color="#8B1A1A"))
     p.append(draw.ruby_pipe_run("Battery − cable (2/0 AWG)",
                               _dedup([(neg_x, neg_y, lug_z),                    # off the − lug, sideways under the shelf
                                       (riser_x, neg_y, lug_z),
@@ -819,14 +820,14 @@ def battery():
                                       (EP_NEG_LANE_X, 68, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2),
                                       (bus_x + 103, 68, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2),    # −X into the IP65 box to the (−) busbar's +X end (clear of the Cct C feed + the circuit ribbon)
                                       (bus_x + 103, 40, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2)]),  # onto the (−) busbar (Yd30-50)
-                              11, color="#202020"))
-    p.append(busbar_lug("battery - on the (-) busbar", bus_x + 103, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2, 11, post_r=5))
+                              CABLE_2_0_R, color="#202020"))
+    p.append(busbar_lug("battery - on the (-) busbar", bus_x + 103, EP_H_LO + BUSBAR_NEG_DZ + BUSBAR_H / 2, CABLE_2_0_R, post_r=5))
     # lug flat on the battery − post (M8 post stub), the 2/0 barrel turned along the cable as it leaves sideways (+X)
-    _ring_z = lug_z - 11 - 1.2
+    _ring_z = lug_z - CABLE_2_0_R - 1.2
     p.append(draw.ruby_cylinder("Lug: battery - post stud", neg_x, neg_y, BA_H_HI, 4, _ring_z - BA_H_HI, color="#8A8A8A"))
     p.append(draw.ruby_cylinder("Lug: battery - post ring", neg_x, neg_y, _ring_z, 12, 1.2, color="#C9A227"))
     p.append(draw.ruby_box("Lug: battery - post tongue", neg_x - 4, neg_y - 6, _ring_z, 8, 12, 2.4, color="#C9A227"))
-    p.append(draw.ruby_cylinder("Lug: battery - post barrel", neg_x + 4, neg_y, lug_z, 11.7, 9, color="#C9A227", axis="x"))
+    p.append(draw.ruby_cylinder("Lug: battery - post barrel", neg_x + 4, neg_y, lug_z, CABLE_2_0_R + 0.7, 9, color="#C9A227", axis="x"))
     return '\n'.join(p)
 
 

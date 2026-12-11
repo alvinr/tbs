@@ -809,7 +809,7 @@ def _ep_key(name: str):
     (cables, MRBF) are NOT shared — exclude them. Feeds are matched before their endpoint words
     (a 'PV feed -> MPPT' / 'main feed -> disconnect' name mentions the endpoint but isn't it)."""
     n = name.lower().strip()
-    if any(x in n for x in ("battery", "cable", "mrbf")):
+    if any(x in n for x in ("battery", "cable", "mrbf", "cct e feed")):   # the Cct-E feed names its fuse but isn't it
         return None
     if "pv feed" in n:
         return "pv-feed"

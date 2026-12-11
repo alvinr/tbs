@@ -873,6 +873,7 @@ EP_RISER_W, EP_RISER_D = 25, 40                          # trunk X width × Yd d
 EP_RISER_JOG_Z = IP65_ENCL_Z0 + IP65_ENCL_H + 7          # cables cross the box top at this Z, back to the wall
 LED_CH_W, LED_CH_H = 14.9, 6.86   # LED Profiles / Alberko 981ASL ceiling LED channel section (eng-specs/Spec_Sheet_981_Series_NEW_A.pdf)
 MPPT_W, MPPT_D, MPPT_H          = 186, 70, 130   # Victron SmartSolar 100/50 MPPT: 130(h) × 186(w) × 70(d) mm per the Victron manual §9 technical specifications
+CABLE_2_0_R = 0.61 * 25.4 / 2    # 7.75 — 2/0 battery wire radius: McMaster 6948K851 / 6948K831, 0.61in OD (eng-specs)
 ANL_BLK_L, ANL_BLK_W, ANL_BLK_H = 114.3, 38.1, 41.87   # Blue Sea 5005 ANL fuse block + cover: 4.500 × 1.500 × 1.649in (eng-specs/5005.jpg)
 ANL_STUD_PITCH = 61.72          # 5005 stud centers, 5/16in-18 (M8) studs (eng-specs/5005.jpg)
 FUSEBLK_W, FUSEBLK_D, FUSEBLK_H = 164, 39, 84    # Blue Sea 5026: 6.472×1.518×3.315" = 164(X)×39(Yd,proud)×84(Z), 12-circuit, flip cover + neg bus [datasheet]

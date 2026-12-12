@@ -51,7 +51,9 @@ C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
 from tbs_constants import (C_WID, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL,
                            UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN,
-                           CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE)   # film-plane builders moved from overview (Phase 1)
+                           CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE,
+                           FP_FRAME_SIDE_CLR, FP_FRAME_BOT_RAISE, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN,
+                           SHAFT_SUPPORT_L, SHAFT_SUPPORT_T, SHAFT_SUPPORT_H, SHAFT_SUPPORT_AXIS_H)   # film-plane builders moved from overview (Phase 1)
 
 C_FRAME = "#8FB0C8"   # film-plane 2x2 6061 Al angle perimeter frame (the ACM backing is captured in it)
 C_TILT = "#2E8B57"   # vertical (Z) slide — TILT accommodation (green)
@@ -88,13 +90,14 @@ WEB_T = FP_RAIL_WEB_T                # web (base) wall — 3.30mm
 # At the rail line (X_L/X_R) the full-height panel skewers the bottom weight beam (which straddles cx by
 # ±CW_BOT/2). Pulling each edge inboard to the carriage seats the corner IN its carrier (the frame bracket
 # already reaches here) and clears the bottom-beam inboard flange tip by HB_T+... ──
-FILM_INSET = CW_BOT / 2 + 14         # 33 — carriage line, inboard of the bottom (weight) beam by 14mm
-FCX_L = X_L + FILM_INSET             # 183 — film LEFT edge, seated in the left carrier (clear of the beam)
-FCX_R = X_R - FILM_INSET             # 4591 — film RIGHT edge, seated in the right carrier
+CARRIAGE_INSET = CW_BOT / 2 + 14     # 33 — skate carriage line, inboard of the bottom (weight) beam by 14mm
+FILM_INSET = CARRIAGE_INSET + FP_FRAME_SIDE_CLR   # 103 — frame edge, inboard of the carriage line so the green Z bar sits OUTSIDE the frame sweep
+FCX_L = X_L + FILM_INSET             # 363 — film LEFT edge
+FCX_R = X_R - FILM_INSET             # 4521 — film RIGHT edge
 FP_W_CORNER = FCX_R - FCX_L          # 4408 — active image width once the panel sits in the carriers
 
 # ── vertical layout (mm) — bottom pinned by the walkway; top pinned by the ceiling (web-vertical fit) ──
-PZ0 = ov.RAIL_OFF_BOT                # 160 — film BOTTOM edge, ABOVE the Z140 walkway (hard floor, +20mm)
+PZ0 = ov.RAIL_OFF_BOT + FP_FRAME_BOT_RAISE   # 260 — film BOTTOM edge; the bottom purple X bar + carriage fit under it, above the Z140 walkway
 BUILD_BOT = ov.FP_RAIL_BUILD_BOT     # 110 — bottom channel centre → film-corner stack (weight-bearing carriage)
 GUIDE_GAP = ov.FP_RAIL_GUIDE_GAP     # 10 — top guide-follower gap (film top just below the web-vertical guide channel)
 PZ_HB_BOT = ov.FP_RAIL_ZC_BOT        # 270 — bottom channel WEB-centre (bottom flange @220 clears the deck; film hangs below)
@@ -129,7 +132,7 @@ def channel_v(name, cx, zc, y0, ylen, tag, cin, alpha=None):
     return P
 
 
-def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty):
+def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
     """SINGLE source for the drift-prone corner assembly — the green Z / purple X cross-slide ways, the U-joint
     + its input/output stubs + 4040N12 shaft support, the frame-corner bolt, and the 304 corner plate. Returns
     absolute-coordinate part-specs keyed by name; the CALLER supplies its own label (emit_slide) and any
@@ -137,11 +140,11 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty):
     the corner's backing-side Y (FP_Y, or MID_Y for the whole plane). Positions/dims match the Movement +
     whole-plane scenes (Sheet-3 slide-clearance fixes); corner() re-syncs to these.
       spec = (kind, x, y, z, a, b, c, color, axis)   kind ∈ {box (a×b×c), cyl (Ø a, len b, axis)}."""
-    # GIMBAL mounted INBOARD at the film-frame corner (fcx), NOT out over the depth rail (cx) — only the
-    # skate reaches the rail. Depth datum = the frame back (ty): the ¼" 304 corner plate is a thin LEAF
-    # flat on it (Y[ty, ty+T]); the Belden U-joint (Ø19×68, through-axis Y) + keyed stubs + 304 flat-bar
-    # cross-slides all nest BEHIND the leaf, within the skate-carriage depth, so the corner fits the
-    # ~100mm from the deepest film (FP_Y) to the back wall (C_WID).
+    # The U-joint sits at the film-frame corner (fcx, fz), behind the ¼" 304 corner-plate leaf (Y[ty, ty+T]).
+    # The frame TURNS about it, so nothing that stays put may sit behind the frame: the green Z way + Z
+    # carriage run OUTBOARD of the frame side edge (in the FP_FRAME_SIDE_CLR band), and the purple X way +
+    # X carriage run OUTSIDE the film top/bottom edge (FP_XBAR_GAP). The 4040N12 + a 304 hanger carry the
+    # joint out to the X carriage. Gated by check_film_plane_motion.py (tilt × swing, both at full range).
     sz = 1 if is_bot else -1                             # +Z up (bottom corner) / down (top corner)
     T  = CORNER_PLATE_T                                  # plate-leaf thickness (6.35), stacked along +Y
     mech_y0 = ty + T + 1                                 # gimbal front — just behind the plate leaf
@@ -149,20 +152,40 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty):
     uj_r = UJOINT_OD / 2
     st_r = UJOINT_STUB_OD / 2
     bar_t, bar_w = XSLIDE_BAR_T, XSLIDE_BAR_W            # 304 flat bar 6.35 × 38.1
-    # Z (tilt) way — bar runs along Z, thin in X, nested just inboard of the U-joint
-    gx0 = min(fcx + cin * 22, fcx + cin * 22 + cin * bar_t) if cin > 0 else (fcx - 22 - bar_t)
-    gz0 = fz if sz > 0 else fz - XSLIDE_Z_BAR_LEN
-    # X (swing) way — bar runs along X, mounted DEEP (38.1 vertical in Z), thin in Y, behind the Z way
-    px0 = fcx if cin > 0 else fcx - XSLIDE_X_BAR_LEN
-    pz0 = (fz + sz * 22) - bar_w / 2
-    return {
+    W = XSLIDE_CARR_WALL
+    out = lambda a: fz - sz * a                          # Z measured OUTWARD from the film edge (above top / below bottom)
+    inb = cx + cin * CARRIAGE_INSET                      # skate carriage line (carriage-plate centre)
+    xr = lambda a, b: (min(a, b), abs(b - a))            # (x0, width) of an X span given two edges
+    # Z (tilt) way — edge-on (38.1 along Y), OUTBOARD of the frame edge, on a J1 spacer off the carriage plate.
+    # FIXED to the skate; the Z carriage rides it carrying the purple X way.
+    g_in, g_out = inb + cin * (22 + bar_t), inb + cin * 22
+    gy0 = mech_y0 + 2
+    g_top = out(FP_XBAR_GAP + bar_w + W + 5)             # bar end just past the Z carriage at rest
+    g_end = g_top + sz * XSLIDE_Z_BAR_LEN                # runs INTO the film height (the carriage travels this way)
+    # X (swing) way — OUTSIDE the film edge (above the top / below the bottom), mounted DEEP (38.1 in Z),
+    # thin in Y; rides the Z carriage and runs inboard XSLIDE_X_BAR_LEN.
+    zc_in = inb + cin * (22 + bar_t + W)                 # Z-carriage inboard face
+    py0 = gy0 + bar_w + 2
+    pz = sorted((out(FP_XBAR_GAP), out(FP_XBAR_GAP + bar_w)))
+    px = xr(zc_in, zc_in + cin * XSLIDE_X_BAR_LEN)
+    car_z = sorted((out(FP_XBAR_GAP - W), out(FP_XBAR_GAP + bar_w + W)))
+    # 4040N12 on the input stub right behind the U-joint, base PARALLEL to the stub and facing the X way;
+    # a 304 hanger joins its base to the X carriage, so the joint rides the X way OUTSIDE the frame.
+    ss_y0 = uj_y1 + 2
+    ss_z = sorted((out(SHAFT_SUPPORT_AXIS_H), out(SHAFT_SUPPORT_AXIS_H - SHAFT_SUPPORT_H)))
+    hz = sorted((out(SHAFT_SUPPORT_AXIS_H), out(FP_XBAR_GAP - W)))
+    hy0 = py0 + bar_t + W
+    parts = {
         "corner_plate":  ("lshape", fcx, ty, fz, CORNER_PLATE_LEG, CORNER_PLATE_CUT, T, C_STEEL, (cin, sz)),
         "output_stub":   ("cyl", fcx, ty - 3, fz, st_r, (uj_y0 + 3) - (ty - 3), None, C_STEEL, "y"),
         "ujoint":        ("cyl", fcx, uj_y0, fz, uj_r, UJOINT_LEN, None, C_CROSS, "y"),
         "input_stub":    ("cyl", fcx, uj_y1 - 15, fz, st_r, 30, None, C_STEEL, "y"),
-        "shaft_support": ("box", fcx - 11, uj_y1 - 8, fz - 11, 23, 18, 22, C_STEEL, None),
-        "green":         ("box", gx0, mech_y0 + 2, gz0, bar_t, bar_w, XSLIDE_Z_BAR_LEN, C_TILT, None),
-        "purple":        ("box", px0, mech_y0 + 2 + bar_w + 2, pz0, XSLIDE_X_BAR_LEN, bar_t, bar_w, C_SWING, None),
+        "shaft_support": ("box", fcx - SHAFT_SUPPORT_L / 2, ss_y0, ss_z[0], SHAFT_SUPPORT_L, SHAFT_SUPPORT_T, SHAFT_SUPPORT_H, C_STEEL, None),
+        "hanger":        ("box", fcx - SHAFT_SUPPORT_L / 2, hy0, hz[0], SHAFT_SUPPORT_L, ss_y0 + SHAFT_SUPPORT_T - hy0, hz[1] - hz[0], C_STEEL, None),
+        "x_carriage":    ("box", fcx - XSLIDE_CARR_LEN / 2, py0 - W, car_z[0], XSLIDE_CARR_LEN, bar_t + 2 * W, car_z[1] - car_z[0], C_CAR, None),
+        "z_carriage":    ("box", *xr(inb + cin * 22, zc_in)[:1], gy0 - W, car_z[0], abs(zc_in - (inb + cin * 22)), py0 + bar_t + W - (gy0 - W), car_z[1] - car_z[0], C_CAR, None),
+        "green":         ("box", min(g_in, g_out), gy0, min(g_top, g_end), bar_t, bar_w, XSLIDE_Z_BAR_LEN, C_TILT, None),
+        "purple":        ("box", px[0], py0, pz[0], px[1], bar_t, bar_w, C_SWING, None),
         # J5: 4× M6 countersunk from the plate side through the angle's in-plane leg, 2 per arm (flush both faces)
         "frame_bolts":   [("cyl", fcx + cin * u, ty - 3, fz + sz * v, 3, T + 3, None, C_STEEL, "y")
                           for u, v in ((CORNER_PLATE_HOLE_P0, CORNER_PLATE_HOLE_EDGE),
@@ -170,6 +193,13 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty):
                                        (CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_P0),
                                        (CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_P0 + CORNER_PLATE_HOLE_SP))],
     }
+    if zc is not None:                                   # J1 spacer: carriage plate → green way, over their shared Z span
+        kz = zc + CD_BOT / 2 - HB_T - 10
+        pl = (kz + CARRIAGE_PLATE_KEEPER_EDGE - CARRIAGE_PLATE_H, kz + CARRIAGE_PLATE_KEEPER_EDGE)
+        z0, z1 = max(pl[0], min(g_top, g_end)), min(pl[1], max(g_top, g_end))
+        sx = xr(inb + cin * CARRIAGE_PLATE_T / 2, g_out)
+        parts["z_spacer"] = ("box", sx[0], gy0 + bar_w / 2 - 10, z0, sx[1], 20, z1 - z0, C_CAR, None)
+    return parts
 
 
 def emit_slide(label, spec, ox=0, oy=0, oz=0, alpha=None):
@@ -199,7 +229,7 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
     ' (Movement BL)'). Returns a list of ruby strings."""
     botf = zc - CD_BOT / 2
     rz = botf + HB_T + 16                                 # roller-centre Z — on the bottom flange (both corners)
-    inb = cx + cin * (CW_BOT / 2 + 14)                   # carriage line — inboard of the channel opening (film side)
+    inb = cx + cin * CARRIAGE_INSET                      # carriage line — inboard of the channel opening (film side)
     kx, kz = cx - 6, zc + CD_BOT / 2 - HB_T - 10          # keeper (under the top flange); Ø20 on a stub axle
     r_x0, r_len = cx - 10, 20
     P = []
@@ -248,7 +278,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     ty = FP_Y_PARK                                       # film-plane assembly parked forward (display); rails don't use ty
     is_bot = fz < ov.C_HGT / 2
     fcx = cx + cin * FILM_INSET                          # film-plane corner (frame heel)
-    sp = corner_slide_parts(cx, fcx, fz, cin, is_bot, ty)  # SHARED corner assembly (slides/U-joint/stubs) — single source
+    sp = corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc)  # SHARED corner assembly (slides/U-joint/stubs) — single source
     # BOTH corners web-vertical now — same rail + captured skate; only the Z position + stack direction differ.
     rail = lambda nm, y0, yl, al=None: channel_v(nm, cx, zc, y0, yl, tag, cin, al)
     sec_h, chan_w = CD_BOT, CW_BOT
@@ -318,6 +348,10 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     P.append(emit_slide(f"U-joint (Belden SSNBUJ750x3/8KB, setscrew) {tag}", sp["ujoint"]))
     P.append(emit_slide(f"Input stub 3/8 (X slide → U-joint) {tag}", sp["input_stub"]))
     P.append(emit_slide(f"4040N12 304 shaft support (clamps input stub → X slide) {tag}", sp["shaft_support"]))
+    P.append(emit_slide(f"X-carriage hanger 304 (4040N12 base → X carriage) {tag}", sp["hanger"]))
+    P.append(emit_slide(f"X (swing) carriage (on the purple bar) {tag}", sp["x_carriage"]))
+    P.append(emit_slide(f"Z (tilt) carriage (on the green bar) {tag}", sp["z_carriage"]))
+    P.append(emit_slide(f"Z-bar spacer J1 (carriage plate → green bar) {tag}", sp["z_spacer"]))
     P.append(emit_slide(f"Output stub 3/8 (U-joint → corner plate) {tag}", sp["output_stub"]))
     P.append(emit_slide(f"Corner plate 304 SS (U-joint mount — angle frame → U-joint) {tag}", sp["corner_plate"]))
     P.extend(emit_slide(f"Frame-corner bolt M6 J5 (angle frame → corner plate) {tag}", fb) for fb in sp["frame_bolts"])
@@ -479,17 +513,19 @@ def movement(corner="BL", two_way=False):
     deploy = (cin * FORESHORTEN) if swing_corner else (sz * FORESHORTEN)
     # tilt about the U-JOINT CENTRE (not the film corner) so the frame + corner plate stay JOINED through the
     # tilt. U-joint box = (cx-12, ty-4, fz-14, 24³) → centre = (cx, ty+8, fz-2).
-    pivot = (cx, ty + 8, fz - 2)
+    pivot = (fcx, ty + CORNER_PLATE_T + 1 + UJOINT_LEN / 2, fz)   # the U-joint centre (corner_slide_parts)
     px, py, pz = pivot
     # Per Sheet 3 EACH corner carries BOTH cross-slides (green Z + purple X). The ACTIVE one (green for tilt,
     # purple for swing) is the base WAY the stack floats along; the OTHER rides the stack. Both come from the
     # SHARED corner_slide_parts (single source with corner() + the whole-plane scenes).
-    sp = corner_slide_parts(cx, fcx, fz, cin, is_bot, FP_Y)
-    green_way = emit_slide(f"Vertical Z cross-slide (TILT, green ~250) (Movement {corner})", sp["green"])
-    purple_way = emit_slide(f"Horizontal X cross-slide (SWING, purple ~260) (Movement {corner})", sp["purple"])
-    if swing_corner:   # purple X is the ACTIVE way; green Z rides the stack
-        deploy_rail, perp_slide = purple_way, green_way
-    else:              # green Z is the ACTIVE way; purple X rides the stack
+    sp = corner_slide_parts(cx, fcx, fz, cin, is_bot, FP_Y, zc)
+    green_way = "\n".join([emit_slide(f"Vertical Z cross-slide (TILT, green) (Movement {corner})", sp["green"]),
+                           emit_slide(f"Z-bar spacer J1 (Movement {corner})", sp["z_spacer"])])
+    purple_way = "\n".join([emit_slide(f"Horizontal X cross-slide (SWING, purple) (Movement {corner})", sp["purple"]),
+                            emit_slide(f"Z (tilt) carriage (Movement {corner})", sp["z_carriage"])])
+    if swing_corner:   # the X carriage slides along the purple way; green + Z carriage + purple stay on the skate
+        deploy_rail, perp_slide = green_way + "\n" + purple_way, ""
+    else:              # the Z carriage slides along the green way, carrying the purple way
         deploy_rail, perp_slide = green_way, purple_way
     # ── STATIC rail + CARRIAGE (skate + plate + the GREEN Z deploy rail) ──
     # two_way rolls the carriage -Y as well as +Y, so extend the rail toward the PINHOLE to keep it on-track.
@@ -511,6 +547,8 @@ def movement(corner="BL", two_way=False):
     GHOST = 0.3
     floatp = [
         perp_slide,
+        emit_slide(f"X (swing) carriage (Movement {corner})", sp["x_carriage"]),
+        emit_slide(f"X-carriage hanger 304 (Movement {corner})", sp["hanger"], alpha=GHOST),
         emit_slide(f"U-joint (Belden SSNBUJ750x3/8KB) (Movement {corner})", sp["ujoint"], alpha=GHOST),
         emit_slide(f"Input stub 3/8 (X slide → U-joint) (Movement {corner})", sp["input_stub"], alpha=GHOST),
         emit_slide(f"4040N12 304 shaft support (clamps stub → carrier) (Movement {corner})", sp["shaft_support"], alpha=GHOST),
@@ -662,9 +700,10 @@ def plane_frame(px, pz, yc):
     for (cx, fcx, fz, zc, cin, isb) in PLANE_CORNERS:
         t = f"({int(fcx)},{int(fz)})"
         # U-joint + stubs + shaft support + frame bolt + corner plate — SHARED (corner_slide_parts), offset -centre
-        sp = corner_slide_parts(cx, fcx, fz, cin, isb, yc)
+        sp = corner_slide_parts(cx, fcx, fz, cin, isb, yc, zc)
         for key, lbl in (("ujoint", "U-joint (Belden SSNBUJ750x3/8KB)"), ("input_stub", "Input stub 3/8"),
                          ("shaft_support", "4040N12 304 shaft support"), ("output_stub", "Output stub 3/8"),
+                         ("hanger", "X-carriage hanger 304"), ("x_carriage", "X (swing) carriage"),
                          ("corner_plate", "304 SS corner plate")):
             P.append(emit_slide(f"{lbl} {t}", sp[key], -px, -yc, -pz))
         P.extend(emit_slide(f"Frame-corner bolt M6 J5 {t}", fb, -px, -yc, -pz) for fb in sp["frame_bolts"])
@@ -679,7 +718,7 @@ def plane_carriage(cx, fz, zc, cin, isb, yc):
     frame moves relative to them — same rules as the Movement scene)."""
     ty = yc
     chan_w = CW_BOT
-    inb = cx + cin * (chan_w / 2 + 14)
+    inb = cx + cin * CARRIAGE_INSET
     fcx = cx + cin * FILM_INSET
     rz = zc - CD_BOT / 2 + HB_T + 16
     kz = zc + CD_BOT / 2 - HB_T - 10                      # keeper row — same Z datum as corner_skate_parts
@@ -693,8 +732,10 @@ def plane_carriage(cx, fz, zc, cin, isb, yc):
     P.append(draw.ruby_box(f"Carriage plate {t}", inb - CARRIAGE_PLATE_T / 2, (RY[0] + RY[1]) / 2 - CARRIAGE_PLATE_W / 2, kz + CARRIAGE_PLATE_KEEPER_EDGE - CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, color=C_CAR))
     # the two cross-slide ways, RAIL-ALIGNED (fixed to the carriage) — SHARED (corner_slide_parts); the
     # U-joint (in the frame) rides them, so they keep their positions and the frame moves relative to them.
-    sp = corner_slide_parts(cx, fcx, fz, cin, isb, yc)
+    sp = corner_slide_parts(cx, fcx, fz, cin, isb, yc, zc)
     P.append(emit_slide(f"Vertical Z cross-slide way (green) {t}", sp["green"]))
+    P.append(emit_slide(f"Z-bar spacer J1 {t}", sp["z_spacer"]))
+    P.append(emit_slide(f"Z (tilt) carriage {t}", sp["z_carriage"]))
     P.append(emit_slide(f"Horizontal X cross-slide way (purple) {t}", sp["purple"]))
     return "\n".join(P)
 

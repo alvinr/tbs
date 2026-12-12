@@ -12,9 +12,9 @@ an oriented-box separating-axis test.
 
 Each part near a corner is put in one group by its name:
   FRAME  — rotates with the plane: film frame angles, ACM, muslin, corner plate, output stub, frame bolts
-  JOINT  — rides the U-joint, no rotation: U-joint, input stub, 4040N12, X (swing) carriage
+  JOINT  — rides the U-joint, no rotation: U-joint, input stub, 4040N12, X-carriage hanger, X (swing) carriage
   ZCAR   — rides the joint in Z only: Z (tilt) carriage, X (purple) bar
-  FIXED  — stays with the depth rail / walls: everything else (Z bar, skate, carriage plate, rail, saddles)
+  FIXED  — stays with the depth rail / walls: everything else (Z bar + spacer, skate, carriage plate, rail, saddles)
 
 Two take-up cases:
   worst — the joint does not slide (nothing centres the plane), so the frame turns about a fixed point
@@ -57,9 +57,11 @@ TAGS = ("TL", "TR", "BL", "BR")
 DEMO = re.compile(r"Movement|whole plane|\(\d+,\d+\)|LABEL|Labels", re.I)
 FRAME_SHARED = re.compile(r"^(Film frame 2x2|Film-plane ACM|Film Plane Screen)")
 FRAME_CORNER = re.compile(r"^(Corner plate|Output stub|Frame-corner bolt)")
-JOINT = re.compile(r"^(U-joint|Input stub|4040N12|X \(swing\) carriage)")
+JOINT = re.compile(r"^(U-joint|Input stub|4040N12|X-carriage hanger|X \(swing\) carriage)")
 ZCAR = re.compile(r"^(Z \(tilt\) carriage|Horizontal X)")
-DESIGNED = [("Output stub", "U-joint")]        # the U-joint flexes about the output stub by design
+DESIGNED = [("Output stub", "U-joint"),        # the U-joint flexes about the output stub by design
+            ("Corner plate", "U-joint"),       # its output yoke turns WITH the plate (1mm gap); only the input half stays put
+            ("Z (tilt) carriage", "Vertical Z"), ("Z (tilt) carriage", "Z-bar spacer")]   # the Z carriage rides its way
 REGION = 450                                   # mm around the U-joint centre that can meet this corner's frame
 
 

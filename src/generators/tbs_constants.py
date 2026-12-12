@@ -187,6 +187,18 @@ XSLIDE_UHMW_T = 3.2    # UHMW self-lube pad thickness (mm, 1/8") between carriag
 XSLIDE_GIB_W  = 12     # adjustable gib width (mm) — brass-tipped taper strip on one bar edge (stock brass flat-bar width; 5mm-cut-rule exempt)
 XSLIDE_GIB_T  = 6.35   # gib thickness (mm) = 1/4"
 XSLIDE_CARR_WALL = 8   # cross-slide carriage wall thickness (mm) around the bar
+# Corner KINEMATIC clearance (2026-12-12): the frame turns about each corner's U-joint, so every part that does
+# not turn with it (green Z bar + Z carriage, purple X bar + X carriage) sits OUTSIDE the frame's swept footprint
+# for full tilt AND full swing together — sized + gated by src/models/check_film_plane_motion.py.
+FP_FRAME_SIDE_CLR  = 70   # frame side edge inboard of the skate carriage line (mm) — the green Z bar + Z carriage live here
+FP_FRAME_BOT_RAISE = 100  # film BOTTOM edge above RAIL_OFF_BOT (mm) — the bottom purple X bar + X carriage live under it, above the walkway
+FP_XBAR_GAP        = 62   # film top/bottom edge → near face of the purple X bar (mm) — clears the frame sweep at tilt+swing
+XSLIDE_CARR_LEN    = 60   # cross-slide carriage length along its bar (mm)
+# McMaster 4040N12 base-mount shaft support (datasheet eng-specs/4040N12_…PDF): base PARALLEL to the stub.
+SHAFT_SUPPORT_L      = 44.45   # base length across the shaft (mm) = 1.75"
+SHAFT_SUPPORT_T      = 9.65    # thickness along the shaft (mm) = 0.38"
+SHAFT_SUPPORT_H      = 25.4    # overall height (mm) = 1.00"
+SHAFT_SUPPORT_AXIS_H = 15.875  # base face → shaft axis (mm) = 0.625"
 # Belden SSNBUJ750x3/8KB needle-bearing U-joint (Grainger 41D816; datasheet eng-specs/grainger-41d816.pdf):
 UJOINT_BORE   = 9.53   # bore (mm) = 0.375" (3/8") keyway bore
 UJOINT_OD     = 19.05  # yoke OD (mm) = 0.75" nominal (0.745" actual)

@@ -28,7 +28,7 @@ import argparse, json, math, os, re, sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "generators"))
-from tbs_constants import MAX_TILT_DEG, MAX_SWING_DEG, FP_W, FP_H
+from tbs_constants import MAX_TILT_DEG, MAX_SWING_DEG, FP_W, FP_H, UJOINT_ANGLE
 
 RUBY = r'''
 require 'json'
@@ -193,8 +193,9 @@ def main():
         json.dump(data, open(a.dump, "w"))
     parts = data["g"]
     ang = lambda mx: sorted({round(mx * k / max(1, math.ceil(mx / a.step)), 1) for k in range(-math.ceil(mx / a.step), math.ceil(mx / a.step) + 1)})
-    poses = [(t, s) for t in ang(MAX_TILT_DEG) for s in ang(MAX_SWING_DEG)]
-    print(f"model={data['title']}  poses={len(poses)} (tilt ±{MAX_TILT_DEG}°, swing ±{MAX_SWING_DEG}°)")
+    poses = [(t, s) for t in ang(MAX_TILT_DEG) for s in ang(MAX_SWING_DEG)          # inside the published combined limit:
+             if math.cos(math.radians(t)) * math.cos(math.radians(s)) >= math.cos(math.radians(UJOINT_ANGLE)) - 1e-9]   # U-joint bend ≤ UJOINT_ANGLE
+    print(f"model={data['title']}  poses={len(poses)} (tilt ±{MAX_TILT_DEG}°, swing ±{MAX_SWING_DEG}°, combined bend ≤ {UJOINT_ANGLE}°)")
     bad = 0
     for mode in ("worst", "even"):
         for tag in TAGS:

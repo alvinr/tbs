@@ -284,6 +284,7 @@ ripple into both.
 | Board tilt 5° → image shift | 196mm | 2237.5 × tan(5°) |
 | Film plane max tilt | ±40° | Option A rigid-plane, single-axis (`MAX_TILT_DEG`, cross-slide-Z limit) |
 | Film plane max swing | ±28° | Option A rigid-plane, single-axis (`MAX_SWING_DEG`, rail-depth limit ~28.7°) |
+| Combined tilt + swing | cos(tilt)·cos(swing) ≥ cos 45° | U-joint bend limit (`UJOINT_ANGLE`): 40° tilt → ≤22° swing (`MAX_SWING_AT_FULL_TILT`), 28° swing → ≤36° tilt (`MAX_TILT_AT_FULL_SWING`) |
 
 ---
 

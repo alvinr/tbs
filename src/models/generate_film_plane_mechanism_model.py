@@ -33,7 +33,7 @@ import generate_walkway_model as wm   # walkway builders (Phase 1)          # ru
 import tbs_draw as draw                          # shared drawing/material primitives
 import generate_corridor_water_panel as cp    # IBC corridor deep-box frame + tote restraint (beams) — reused verbatim
 
-TAGS = ["Corners", "Film Plane", "Pinhole", "Context", "Movement", "Shell", "Plane Tilt", "Plane Swing", "Labels"]
+TAGS = ["Corners", "Film Plane", "Pinhole", "Context", "Movement", "Shell", "Plane Tilt", "Plane Swing", "Plane Combo", "Labels"]
 
 # Sketchfab identity — stamped on every --send (force_name) so the model never re-uploads blank.
 # Values are the ones already carried in the live .skp's `sketchfab` attribute dict (stable UID).
@@ -51,7 +51,7 @@ C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
 from tbs_constants import (C_WID, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
                            C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR,
-                           C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY)
+                           C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT)
 
 C_CLAMP = "#3A3A40"  # cam rail-brake (fp-cam-clamp, McMaster 5128A63)
 
@@ -770,70 +770,139 @@ def plane_joint(cx, fcx, fz, zc, cin, isb, yc):
         emit_slide(f"Hanger bolt M5 {t}", hb) for hb in sp["hanger_bolts"])
 
 
-def whole_plane_dc(mode):
-    """One-click DC (mode = 'Tilt'/'Swing'). The FRAME rotates (rotx/rotz) about the plane centre, while each
-    CARRIAGE stays on its rail and only ROLLS in Y — so the carriage is never dragged off the track; the
-    cross-slide takes up the perpendicular offset. Same rules as the Movement scene. Structure:
-    WholePlane<mode> (move, onclick) → PlaneFrame<mode> (rot) + 4× PlaneCar<mode><i> (y-roll)."""
-    rot_attr = "rotx" if mode == "Tilt" else "rotz"
-    rot_val = 15
+def _rot(axis, deg):
+    t = math.radians(deg); c, s_ = math.cos(t), math.sin(t)
+    return {"x": [[1, 0, 0], [0, c, -s_], [0, s_, c]], "y": [[c, 0, s_], [0, 1, 0], [-s_, 0, c]],
+            "z": [[c, -s_, 0], [s_, c, 0], [0, 0, 1]]}[axis]
+
+
+def _mul(A, B):
+    return [[sum(A[i][k] * B[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+
+
+def _app(M, v):
+    return [sum(M[i][k] * v[k] for k in range(3)) for i in range(3)]
+
+
+def plane_joint_offsets(cxr, czr):
+    """Each corner's U-joint centre relative to the plane centre (the frame datum Y = 0)."""
+    ujy = CORNER_PLATE_T + 1 + UJOINT_LEN / 2
+    return [(fcx + cin * FP_UJ_INSET - cxr, ujy, fz + (1 if isb else -1) * FP_UJ_INSET - czr)
+            for (cx, fcx, fz, zc, cin, isb) in PLANE_CORNERS]
+
+
+def plane_pose(tilt, swing, cxr, czr):
+    """The rigid plane at a COMBINED tilt + swing: R = Rz(swing)·Rx(tilt)·Ry(twist) plus a centre shift (p, q),
+    choosing the in-plane twist + shift that keeps every corner joint moving INWARD along its slides (the slides
+    have no outward travel) with the least travel. Single-axis poses need no twist or shift."""
+    E = plane_joint_offsets(cxr, czr)
+    best = None
+    for k in range(-120, 121):
+        phi = k / 10
+        M = _mul(_mul(_rot("z", swing), _rot("x", tilt)), _rot("y", phi))
+        D = [[a - b for a, b in zip(_app(M, e), e)] for e in E]
+        shift = []
+        for ax in (0, 2):
+            lo = [D[i][ax] for i, e in enumerate(E) if e[ax] < 0]      # left / bottom: inward = d + shift
+            hi = [-D[i][ax] for i, e in enumerate(E) if e[ax] > 0]     # right / top:   inward = −(d + shift)
+            sh = (max(hi) - max(lo)) / 2
+            if -min(lo) <= min(hi):                                     # a shift exists that keeps every corner inward
+                sh = min(max(sh, -min(lo)), min(hi))
+            shift.append((sh, min(min(lo) + sh, min(hi) - sh), max(max(lo) + sh, max(hi) - sh)))
+        feasible = all(f[1] >= -1.0 for f in shift)
+        score = (not feasible, max(f[2] for f in shift))
+        if best is None or score < best[0]:
+            best = (score, phi, shift[0][0], shift[1][0], M)
+    (infeasible, travel), phi, p, q, M = best
+    assert not infeasible, f"no inward-only pose at tilt {tilt} / swing {swing}"
+    return phi, p, q, M
+
+
+def _zxz(M):
+    """M = Rz(a)·Rx(b)·Rz(c) — nested rotz / rotx / rotz DC groups reproduce any frame orientation."""
+    b = math.degrees(math.acos(max(-1.0, min(1.0, M[2][2]))))
+    if abs(math.sin(math.radians(b))) < 1e-9:
+        return math.degrees(math.atan2(M[1][0], M[0][0])), 0.0, 0.0
+    return (math.degrees(math.atan2(M[0][2], -M[1][2])), b, math.degrees(math.atan2(M[2][0], M[2][1])))
+
+
+def whole_plane_dc(mode, tilt, swing, three_pos=True):
+    """One-click DC for the RIGID plane (mode = 'Tilt' / 'Swing' / 'Combo'). The FRAME turns about the plane
+    centre through nested rotz → rotx → rotz groups (any orientation, incl. the in-plane twist combined tilt +
+    swing needs) and shifts in X/Z; each corner's U-joint input side + X carriage (Joint) follows the joint centre
+    EXACTLY (DC trig, degrees), the Z carriage + purple way (ZCar) follow it in Y/Z, and the rail carriage
+    (skate + green way) only rolls in Y — so every joint stays connected through the whole animation.
+    three_pos: click cycles centre → + → − (like the corner Movement demos); else centre → pose."""
     cxr = (FCX_L + FCX_R) / 2.0
     czr = (PZ0 + PZ1) / 2.0
     yc = MID_Y
     tag = f"Plane {mode}"
-    s = math.sin(math.radians(rot_val))
+    phi, p, q, M = plane_pose(tilt, swing, cxr, czr)
+    za, xb, zc_ = _zxz(M)
+    m = f"WholePlane{mode}!move"
+    A, B, C = (f"({ang:.4f}*{m})" for ang in (za, xb, zc_))
+    def disp(e):
+        ex, ey, ez = e
+        v1x = f"({ex:.3f}*COS({C})-{ey:.3f}*SIN({C}))"
+        v1y = f"({ex:.3f}*SIN({C})+{ey:.3f}*COS({C}))"
+        v2y = f"({v1y}*COS({B})-{ez:.3f}*SIN({B}))"
+        v2z = f"({v1y}*SIN({B})+{ez:.3f}*COS({B}))"
+        return {"x": f"{v1x}*COS({A})-{v2y}*SIN({A})-{ex:.3f}+{p:.3f}*{m}",
+                "y": f"{v1x}*SIN({A})+{v2y}*COS({A})-{ey:.3f}",
+                "z": f"{v2z}-{ez:.3f}+{q:.3f}*{m}"}
     car_ruby = ""
-    c = math.cos(math.radians(rot_val))
-    ujy = CORNER_PLATE_T + 1 + UJOINT_LEN / 2                # U-joint centre behind the frame datum
-    for i, (cx, fcx, fz, zc, cin, isb) in enumerate(PLANE_CORNERS):
-        # where this corner's U-joint centre goes when the frame turns rot_val about the plane centre
-        ex, ey, ez = fcx + cin * FP_UJ_INSET - cxr, ujy, fz + (1 if isb else -1) * FP_UJ_INSET - czr
-        if mode == "Swing":
-            dxi, dyi, dzi = ex * c - ey * s - ex, ex * s + ey * c - ey, 0.0
-        else:
-            dxi, dyi, dzi = 0.0, ey * c - ez * s - ey, ey * s + ez * c - ez
-        for nm, body, frm in (("ZCar", plane_zcar(cx, fcx, fz, zc, cin, isb, yc), {"y": dyi, "z": dzi}),
-                              ("Joint", plane_joint(cx, fcx, fz, zc, cin, isb, yc), {"x": dxi, "y": dyi, "z": dzi})):
+    for i, ((cx, fcx, fz, zc, cin, isb), e) in enumerate(zip(PLANE_CORNERS, plane_joint_offsets(cxr, czr))):
+        d = disp(e)
+        for nm, body, frm in (("ZCar", plane_zcar(cx, fcx, fz, zc, cin, isb, yc), {"y": d["y"], "z": d["z"]}),
+                              ("Joint", plane_joint(cx, fcx, fz, zc, cin, isb, yc), d),
+                              ("Car", plane_carriage(cx, fz, zc, cin, isb, yc), {"y": d["y"]})):
+            v = f"{nm.lower()}{mode}{i}"
             car_ruby += f'''
-{nm.lower()}{mode}{i} = model.definitions.add("Plane {nm} {mode} {i}")
-ents = {nm.lower()}{mode}{i}.entities
+{v} = model.definitions.add("Plane {nm} {mode} {i}")
+ents = {v}.entities
 {body}
-{nm.lower()}{mode}{i}_inst = plw{mode}.entities.add_instance({nm.lower()}{mode}{i}, Geom::Transformation.new)
-{nm.lower()}{mode}{i}_inst.name = "Plane {nm} {mode} {i}"; {nm.lower()}{mode}{i}_inst.layer = model.layers["{tag}"]
-[{nm.lower()}{mode}{i}, {nm.lower()}{mode}{i}_inst].each {{ |e| e.set_attribute(da, "_name", "Plane{nm}{mode}{i}"); e.set_attribute(da, "_lengthunits", "MILLIMETERS"); {"; ".join(f'e.set_attribute(da, "{a}", 0.0)' for a in frm)} }}
-''' + "".join(f'{nm.lower()}{mode}{i}_inst.set_attribute(da, "_{a}_formula", "WholePlane{mode}!move * {v:.2f}")\n' for a, v in frm.items())
-        car_ruby += f'''
-car{mode}{i} = model.definitions.add("Plane carriage {mode} {i}")
-ents = car{mode}{i}.entities
-{plane_carriage(cx, fz, zc, cin, isb, yc)}
-car{mode}{i}_inst = plw{mode}.entities.add_instance(car{mode}{i}, Geom::Transformation.new)
-car{mode}{i}_inst.name = "Plane carriage {mode} {i}"; car{mode}{i}_inst.layer = model.layers["{tag}"]
-[car{mode}{i}, car{mode}{i}_inst].each {{ |e| e.set_attribute(da, "_name", "PlaneCar{mode}{i}"); e.set_attribute(da, "_lengthunits", "MILLIMETERS"); e.set_attribute(da, "y", 0.0) }}
-car{mode}{i}_inst.set_attribute(da, "_y_formula", "WholePlane{mode}!move * {dyi:.2f}")
-'''
+{v}_inst = plw{mode}.entities.add_instance({v}, Geom::Transformation.new)
+{v}_inst.name = "Plane {nm} {mode} {i}"; {v}_inst.layer = model.layers["{tag}"]
+[{v}, {v}_inst].each {{ |e| e.set_attribute(da, "_name", "Plane{nm}{mode}{i}"); e.set_attribute(da, "_lengthunits", "MILLIMETERS"); {"; ".join(f'e.set_attribute(da, "{a}", 0.0)' for a in frm)} }}
+''' + "".join(f'{v}_inst.set_attribute(da, "_{a}_formula", "{f}")\n' for a, f in frm.items())
+    clicks = "0, 1, -1" if three_pos else "0, 1"
+    label = {"Tilt": f"tilt ±{tilt:g}°", "Swing": f"swing ±{swing:g}°",
+             "Combo": f"tilt {tilt:g}° + swing {swing:g}° (the 45° U-joint limit; frame twists {phi:+.1f}° in its plane)"}[mode]
     return f'''
-# ═══ Whole plane — {mode}: FRAME rotates {rot_attr} about the centre; each CARRIAGE stays on its rail and
-# only ROLLS in Y (the cross-slide absorbs the perpendicular offset) — same rules as the Movement scene. ═══
+# ═══ Whole plane — {label}. Frame: nested rotz/rotx/rotz about the centre + X/Z shift; joints follow exactly. ═══
 plw{mode} = model.definitions.add("Whole plane {mode}")
 da = "dynamic_attributes"
-frm{mode} = model.definitions.add("Plane frame {mode}")
-ents = frm{mode}.entities
+fs{mode} = model.definitions.add("Plane frame {mode}")
+ft{mode} = model.definitions.add("Plane frame tilt {mode}")
+fr{mode} = model.definitions.add("Plane frame roll {mode}")
+ents = fr{mode}.entities
 {plane_frame(cxr, czr, yc)}
-frm{mode}_inst = plw{mode}.entities.add_instance(frm{mode}, Geom::Transformation.translation([{draw.mm(cxr)}, {draw.mm(yc)}, {draw.mm(czr)}]))
-frm{mode}_inst.name = "Plane frame {mode}"; frm{mode}_inst.layer = model.layers["{tag}"]
-[frm{mode}, frm{mode}_inst].each {{ |e| e.set_attribute(da, "_name", "PlaneFrame{mode}"); e.set_attribute(da, "_lengthunits", "MILLIMETERS"); e.set_attribute(da, "{rot_attr}", 0.0) }}
-frm{mode}_inst.set_attribute(da, "_{rot_attr}_formula", "WholePlane{mode}!move * {rot_val}")
+fr{mode}_inst = ft{mode}.entities.add_instance(fr{mode}, Geom::Transformation.new)
+ft{mode}_inst = fs{mode}.entities.add_instance(ft{mode}, Geom::Transformation.new)
+fs{mode}_inst = plw{mode}.entities.add_instance(fs{mode}, Geom::Transformation.translation([{draw.mm(cxr)}, {draw.mm(yc)}, {draw.mm(czr)}]))
+[[fs{mode}, fs{mode}_inst, "PlaneFS{mode}", "{m}", "rotz", "{za:.4f}"], [ft{mode}, ft{mode}_inst, "PlaneFT{mode}", "PlaneFS{mode}!drive", "rotx", "{xb:.4f}"],
+ [fr{mode}, fr{mode}_inst, "PlaneFR{mode}", "PlaneFT{mode}!drive", "rotz", "{zc_:.4f}"]].each do |dfn, inst, nm, src, rot, ang|
+  inst.name = "Plane frame {mode}"; inst.layer = model.layers["{tag}"]
+  [dfn, inst].each {{ |e| e.set_attribute(da, "_name", nm); e.set_attribute(da, "_lengthunits", "MILLIMETERS"); e.set_attribute(da, "drive", 0.0); e.set_attribute(da, rot, 0.0) }}
+  inst.set_attribute(da, "_drive_formula", src)
+  inst.set_attribute(da, "_#{{rot}}_formula", "drive * #{{ang}}")
+end
+[fs{mode}, fs{mode}_inst].each {{ |e| e.set_attribute(da, "x", 0.0); e.set_attribute(da, "y", 0.0); e.set_attribute(da, "z", 0.0) }}
+fs{mode}_inst.set_attribute(da, "_x_formula", "{cxr:.3f} + drive * {p:.3f}")
+fs{mode}_inst.set_attribute(da, "_y_formula", "{yc:.3f}")
+fs{mode}_inst.set_attribute(da, "_z_formula", "{czr:.3f} + drive * {q:.3f}")
 {car_ruby}
+''' + f'''
 plw{mode}_inst = entities.add_instance(plw{mode}, Geom::Transformation.new)
 plw{mode}_inst.name = "Whole plane {mode}"; plw{mode}_inst.layer = model.layers["{tag}"]
 [plw{mode}, plw{mode}_inst].each do |e|
   e.set_attribute(da, "_name", "WholePlane{mode}"); e.set_attribute(da, "_lengthunits", "MILLIMETERS"); e.set_attribute(da, "move", 0.0)
 end
 plw{mode}_inst.set_attribute(da, "_move_access", "VIEW")
-plw{mode}_inst.set_attribute(da, "_move_label", "{mode}: click — frame {rot_attr}s, carriages roll on the rails")
-plw{mode}_inst.set_attribute(da, "onclick", 'ANIMATE("move", 0, 1)')
+plw{mode}_inst.set_attribute(da, "_move_label", "{mode}: click — {label}")
+plw{mode}_inst.set_attribute(da, "onclick", 'ANIMATE("move", {clicks})')
 plw{mode}_inst.set_attribute(da, "_onclick_access", "NONE")
-pltxt{mode} = entities.add_text("CLICK: {mode} — the frame {rot_attr}s; each carriage stays on its rail and rolls in Y", Geom::Point3d.new({draw.mm(cxr)}, {draw.mm(yc + 300)}, {draw.mm(PZ1 + 150)}), Geom::Vector3d.new({draw.mm(300)}, {draw.mm(-300)}, {draw.mm(300)}))
+pltxt{mode} = entities.add_text("CLICK: {label} — the joints slide on their ways, each carriage rolls on its rail", Geom::Point3d.new({draw.mm(cxr)}, {draw.mm(yc + 300)}, {draw.mm(PZ1 + 150)}), Geom::Vector3d.new({draw.mm(300)}, {draw.mm(-300)}, {draw.mm(300)}))
 pltxt{mode}.layer = model.layers["{tag}"] rescue nil
 '''
 
@@ -975,9 +1044,11 @@ def generate_ruby():
         # container-depth MIDDLE, inside a ceiling-less shell.
         ("Whole plane — tilt", ["Shell", "Plane Tilt"], (2400, MID_Y, CH / 2, 6800)),
         ("Whole plane — swing", ["Shell", "Plane Swing"], (2400, MID_Y, CH / 2, 6800)),
+        ("Whole plane — tilt + swing", ["Shell", "Plane Combo"], (2400, MID_Y, CH / 2, 6800)),
     ]
     mv_dc = "".join(movement_dc(c, *mv[c][1:], two_way=(c in MOVEMENT_TWO_WAY)) for c in mv_corners)
-    mv_dc += whole_plane_dc("Tilt") + whole_plane_dc("Swing")
+    mv_dc += (whole_plane_dc("Tilt", MAX_TILT_DEG, 0) + whole_plane_dc("Swing", 0, MAX_SWING_DEG)
+              + whole_plane_dc("Combo", MAX_TILT_DEG, MAX_SWING_AT_FULL_TILT, three_pos=False))
 
     def scene_lit(n, tags, tgt):
         tg = "[" + ", ".join(f'"{t}"' for t in tags) + "]"

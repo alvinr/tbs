@@ -49,7 +49,7 @@ The four-corner mechanism provides tilt, swing and back focus. Corners are label
 | **Tilt (bottom)** | BL + BR together | 100–2,262mm | Perspective convergence, keystone |
 | **Swing (left)** | TL + BL together | 100–2,262mm | Left-right perspective skew |
 | **Swing (right)** | TR + BR together | 100–2,262mm | Left-right perspective skew |
-| **Compound (limited)** | Tilt + swing together | 100–2,262mm | Combined tilt+swing — limited range; plane stays **flat** (no twist) |
+| **Compound (limited)** | Tilt + swing together | 100–2,262mm | Combined tilt+swing within the U-joint bend limit (below); the plane twists a few degrees in its own plane, taken up by the spinning input stubs |
 | **Back focus** | All 4 together | 100–2,262mm | Uniform magnification change |
 
 **Maximum tilt angle** (single-axis): **<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->°** — set by the cross-slide Z travel (245mm); the depth rails alone would allow ~65°.
@@ -186,7 +186,7 @@ The plane stays flat at all times, so it is always a single tilt **or** swing (o
 *Depths in mm from the pinhole wall, about the mid-rail center (1,181mm). Each corner sits at 1,181 ∓ (FP_H/2)·sin(tilt) for tilt, or 1,181 ∓ (FP_W/2)·sin(swing) for swing (FP_H = 2,094, FP_W = 4,389): a rigid rotation about the plane center. Rail positions: left X=260mm, right X=4,649mm.*
 <!-- END filmpose:pose-table -->
 
-**Combined tilt+swing is limited** — the corners must all stay on the rails, so the full single-axis maxima cannot be used together.
+**Combined tilt+swing limit:** each corner's U-joint bends by acos(cos tilt · cos swing), and the joint is rated to <!-- BEGIN fact:ujoint_max_angle -->45<!-- END fact:ujoint_max_angle -->°, so a combined setting must keep **cos(tilt) · cos(swing) ≥ cos <!-- BEGIN fact:ujoint_max_angle -->45<!-- END fact:ujoint_max_angle -->°**. At full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt the swing is limited to <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->22<!-- END fact:film_plane_max_swing_at_full_tilt -->°; at full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing the tilt is limited to <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->36<!-- END fact:film_plane_max_tilt_at_full_swing -->°. Inside this limit the corners all move inward on their cross-slides, and the motion check (`check_film_plane_motion.py`) passes at every corner. At a combined setting the rigid plane also rotates a few degrees in its own plane (−8.5° at <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° + <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->22<!-- END fact:film_plane_max_swing_at_full_tilt -->°); each corner's U-joint input stub turns in its spin bushing to allow it.
 
 ---
 

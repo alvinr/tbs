@@ -266,21 +266,21 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M6×1.0 × 20 hex bolt, 304 SS (A2-70)](https://www.mcmaster.com/91287A137/) (91287A137) | 52 ea | McMaster-Carr | electrical, film, spray | pinhole-wall, far-walkway, center | $36 |
 | [M8×1.25 × 25 hex bolt, 304 SS (A2-70) — right-rail end fixing (ICP-14)](https://www.mcmaster.com/92314A711/) (92314A711) | 8 ea | McMaster-Carr | film | far-walkway | $0 |
 | [M8×1.25 × 25 hex bolt, Grade 8.8 zinc — shelf hinge cleat](https://www.mcmaster.com/91280A534/) (91280A534) | 4 ea | McMaster-Carr | shelf | pinhole-wall | $19 |
-| [M8×1.25 × 25 hex bolt, 304 SS (A2-70) — cross-slide joints J1/J2 + right-rail fixing](https://www.mcmaster.com/92314A711/) (92314A711) | 32 ea | McMaster-Carr | film | far-walkway | $11 |
+| [M8×1.25 × 25 hex bolt, 304 SS (A2-70) — cross-slide joint J1 + right-rail fixing](https://www.mcmaster.com/92314A711/) (92314A711) | 16 ea | McMaster-Carr | film | far-walkway | $11 |
 | [M12×100 hex through-bolt, Grade 8.8 zinc](https://www.mcmaster.com/91280A770/) (91280A770) | 4 ea | McMaster-Carr | ibc-frame | right | $19 |
 | [M12×65 hex bolt, 18-8 SS (partial thread)](https://www.mcmaster.com/92800A481/) (92800A481) | 16 ea | McMaster-Carr | ibc-frame | right | $40 |
 | [M12×70 hex through-bolt, Grade 8.8 zinc, partial-thread](https://www.mcmaster.com/91280A732/) (91280A732) | 109 ea | McMaster-Carr | film, ibc-frame, walkway | right, far-walkway, whole-container | $191 |
 | [M12×75 hex through-bolt, Grade 8.8 zinc, partial-thread](https://www.mcmaster.com/91280A010/) (91280A010) | 8 ea | McMaster-Carr | film | far-walkway | $23 |
 | [M6 flat washer, SS](https://www.mcmaster.com/91455a120/) (91455A120) | 8 ea | McMaster-Carr | electrical | pinhole-wall | $3 |
-| [M8 flat washer, 304 SS](https://www.mcmaster.com/98689A673/) (98689A673) | 32 ea | McMaster-Carr | film | far-walkway | $12 |
+| [M8 flat washer, 304 SS](https://www.mcmaster.com/98689A673/) (98689A673) | 16 ea | McMaster-Carr | film | far-walkway | $12 |
 | [M8 flat washer, SS](https://www.mcmaster.com/98689A673/) (98689A673) | 4 ea | McMaster-Carr | shelf | pinhole-wall | $2 |
-| [M8 split lock washer, 304 SS](https://www.mcmaster.com/91111A132/) (91111A132) | 32 ea | McMaster-Carr | film | far-walkway | $11 |
+| [M8 split lock washer, 304 SS](https://www.mcmaster.com/91111A132/) (91111A132) | 16 ea | McMaster-Carr | film | far-walkway | $11 |
 | [M12 flat washer, zinc](https://www.mcmaster.com/91166a290/) (91166A290) | 484 ea | McMaster-Carr | film, ibc-frame, walkway | right, far-walkway, whole-container | $48 |
 | [M12 split lock washer, zinc](https://www.mcmaster.com/91202A246/) (91202A246) | 129 ea | McMaster-Carr | film, ibc-frame, walkway | right, far-walkway, whole-container | $22 |
 | [M4×0.7 hex nut, 304 SS](https://www.mcmaster.com/91828A231/) (91828A231) | 24 ea | McMaster-Carr | film | far-walkway | $7 |
 | [M6×1.0 flange nut, serrated SS](https://www.mcmaster.com/96194A101/) (96194A101) | 12 ea | McMaster-Carr | tray | center | $5 |
 | [M6×1.0 hex nut, nyloc SS](https://www.mcmaster.com/90576A115/) (90576A115) | 52 ea | McMaster-Carr | electrical, film, spray | pinhole-wall, far-walkway, center | $5 |
-| [M8×1.25 hex nut, plain SS](https://www.mcmaster.com/90591A161/) (90591A161) | 40 ea | McMaster-Carr | film | far-walkway | $8 |
+| [M8×1.25 hex nut, plain SS](https://www.mcmaster.com/90591A161/) (90591A161) | 24 ea | McMaster-Carr | film | far-walkway | $8 |
 | [M12 hex nut, plain](https://www.mcmaster.com/90591A181/) (90591A181) | 121 ea | McMaster-Carr | film, ibc-frame, walkway | right, far-walkway, whole-container | $37 |
 | [M8×25mm knurled thumbscrew DIN 464](https://www.mcmaster.com/92581A540/) (92581A540) | 6 ea | McMaster-Carr | film | far-walkway | $71 |
 | [#14 × 1in 410 SS self-drilling TEK screw (bonding cable → container body)](https://www.mcmaster.com/90822A620/) (90822A620) | 1 ea | McMaster-Carr | electrical | pinhole-wall | $1 |

@@ -194,6 +194,7 @@ FP_FRAME_SIDE_CLR  = 56   # frame side edge inboard of the skate carriage line (
 FP_FRAME_BOT_RAISE = 95   # film BOTTOM edge above RAIL_OFF_BOT (mm) — the bottom purple X bar + X carriage live under it, above the walkway
 FP_XBAR_GAP        = 62   # film top/bottom edge → near face of the purple X bar (mm) — clears the frame sweep at tilt+swing
 XSLIDE_CARR_LEN    = 60   # cross-slide carriage length along its bar (mm)
+J2_FILLET          = 4    # J2 fillet-weld leg (mm): the purple X way welded all round to the Z carriage inboard face (304, 308L filler)
 FP_UJ_INSET        = 25   # U-joint centre inboard of the frame corner, both ways (mm) — on the 2in frame leg's centreline; the stub passes through the frame in-plane leg + the corner plate, leaving the film window clear
 FP_RAIL_X_R_TRIM   = 25   # right rail line pulled 25mm inboard of FP_X_R to clear the IBC frame (mm)
 FP_CARRIAGE_INSET  = FP_RAIL_FLANGE // 2 + 14  # 33 — skate carriage line, inboard of the rail centre (mm)

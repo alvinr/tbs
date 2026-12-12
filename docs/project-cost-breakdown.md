@@ -140,7 +140,7 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 | 304 flat-bar Z/X cross-slides (×4) + UHMW pads + gibs | $316 | $415 | $516 |
 | McMaster 5128A63 hold-down toggle clamps (×12, rail brake) | $155 | $155 | $155 |
 | Corner gusset, laser-cut ¼" 304 L-plate (×4) | $101 | $130 | $161 |
-| Corner mechanism fasteners — M4 cam-clamp (×24) + M8 J1/J2 cross-slide (×32) + ACM→frame TEK (×30) | $69 | $69 | $69 |
+| Corner mechanism fasteners — M4 cam-clamp (×24) + M8 J1 cross-slide (×16) + ACM→frame TEK (×30) | $69 | $69 | $69 |
 | Aluminum angle 2×2×1/8 (6061-T6 plain, expendable) 16 ft (×3) — weld-free frame | $528 | $528 | $528 |
 | Dibond ACM 3mm 4×8 black sheets (×4, Option A strips) — single rigid plane | $380 | $380 | $380 |
 | Rounding — cent fractions of the registry film-plane items | $1 | $1 | $1 |

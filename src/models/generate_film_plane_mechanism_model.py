@@ -368,7 +368,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     # (corner_slide_parts) — the single source these + the Movement + whole-plane scenes all draw from
     # (hoisted to the top of corner() so the TR saddle can cope to the input stub).
     P.append(emit_slide(f"Vertical Z slide rail (TILT, green) {tag}", sp["green"]))
-    P.append(emit_slide(f"Horizontal X slide rail (SWING, purple) {tag}", sp["purple"]))
+    P.append(emit_slide(f"Horizontal X slide rail (SWING, purple; J2 welded to the Z carriage) {tag}", sp["purple"]))
     P.append(emit_slide(f"U-joint output yoke (Belden SSNBUJ750x3/8KB) {tag}", sp["ujoint_out"]))
     P.append(emit_slide(f"U-joint input yoke (Belden SSNBUJ750x3/8KB) {tag}", sp["ujoint_in"]))
     P.append(emit_slide(f"Input stub 3/8 (X slide → U-joint) {tag}", sp["input_stub"]))

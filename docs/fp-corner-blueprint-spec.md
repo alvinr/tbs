@@ -76,7 +76,7 @@ mounts) to ≥2×Ø edge distance, then capture all as constants (Phase 1b).
 
 Existing J1–J5 (Sheet 8) carry size/thread only. Add per joint: **thread pitch + class**, **torque**
 (from the fastener's proof load), **washer** (flat/split), and **thread-locker** (Loctite grade) callout.
-- J1/J2 = M8 (carriage/plate); J3 = 3/8" stub → U-joint (key + clamp); J4 = shaft-support setscrew;
+- J1 = M8 (carriage/plate); J2 = purple X way welded to the Z carriage, 4mm fillet all round (Sheet F5); J3 = 3/8" stub → U-joint (key + clamp); J4 = shaft-support setscrew;
   J5 = M6 legs tapped into the frame angle. Verify each against its datasheet.
 
 ## Phase 4 — Datum + tolerance scheme

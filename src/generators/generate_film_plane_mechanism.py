@@ -29,7 +29,7 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_TRAVEL, XSLIDE_X_TRAVEL, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, UJOINT_LEN, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z
 from tbs_constants import PH_D, PH_FNO  # noqa: E402
-from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, UJOINT_OD, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1  # noqa: E402
+from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, UJOINT_OD, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET  # noqa: E402
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
 from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL_STOCK_LEN, RAIL_LEN, FP_CORNER_SEAT_BOLT_D, FP_CORNER_SEAT_BOLT_N, SKATE_ROLLER_W, SKATE_AXLE_LEN, XSLIDE_GIB_T, XSLIDE_CARR_WALL, XSLIDE_STROKE, UJOINT_STUB_OD, DIBOND_T
@@ -2190,7 +2190,7 @@ def sheet_f1():
     for i in range(len(stack) - 1):
         axA.plot([43, 43], [stack[i][4] - 4, stack[i + 1][4] + 4], color=OUT, lw=0.7, ls=(0, (2, 2)), zorder=3)
     axA.text(0, 99, "A — CORNER ASSEMBLY  (exploded; wall-seat saddle = Sheet F9)", fontsize=7.6, fontweight="bold", color=OUT, ha="left", **FONT)
-    axA.text(18, 0, "Positioning: roll skate to depth → set Z/X slides → throw cam clamp → U-joint twist-lock",
+    axA.text(18, 0, "Positioning: roll skate to depth → set Z/X slides → throw cam clamp → tighten the X, Z + twist locks",
              fontsize=5.8, ha="left", color=DIM, **FONT)
 
     # ── View B — fastener schedule ─────────────────────────────────────────────
@@ -2204,8 +2204,11 @@ def sheet_f1():
     rows = [
         ("M4×0.7", "cam-clamp base → mount tab", "6", "304", "Sheet E5"),
         ("M6×20", "axle-saddle retention", "8", "304", "Sheet F3"),
-        ("M6", "J5 corner gusset → 6061 frame", "4", "304", "25.4mm · Sh 16"),
+        ("M6", "J5 corner gusset → 6061 frame", "4", "304", "25.4mm · Sh F7"),
         ("M8", "J1 carriage → Z-slide", "4", "304", "Sheet F3/F4"),
+        (f"{J2_FILLET}mm fillet weld", "J2 X way → Z carriage", "all round", "308L", "Sheet F5"),
+        ("M5 flat-head", "hanger → X carriage notch", "2", "304", "Sheet F6"),
+        ("M6 thumb screw", "X / Z / twist locks", "3", "304", "Sheet F5/F6"),
         ("3/8 key + set screw", "U-joint stub → bore", "2+1", "304", "Sheet E6"),
         ("Collar set screw ¼-20", "input stub axial retention", "1", "304", "Sheet E5"),
         ("M12×70 + sleeve", "wall-seat saddle → wall", "4/seat", "8.8 zinc", "Sheet F9"),
@@ -2848,8 +2851,15 @@ def sheet_f5():
         draw_dim_h(ax, 0, zslot, zd + 8, f"{zslot:.2f}mm", fs=5.2, font=FONT)
         draw_dim_v(ax, zw + 10, gy0, gy0 + bw, f"{bw:g}mm", fs=5.2, font=FONT)
         draw_dim_v(ax, zw + 26, 0, gy0, f"{gy0:g}mm", fs=5.2, font=FONT)
-        leader(ax, zslot / 2, gy0 + bw / 2, zw + 34, zd + 14, "open U toward the J1 spacer:\ngreen bar edge-on + UHMW pad", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
-        leader(ax, zw, zd - 6, zw + 34, -16, "J2 face: purple bar end → Z carriage,\n4× M8 (joint detail to be confirmed)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, zslot / 2, gy0 + bw / 2, -26, zd + 22, "open U toward the J1 spacer:\ngreen bar edge-on + UHMW pad", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        jy = sp["purple"][2] - zc[2]                         # purple bar's front face, from the carriage front face
+        ax.add_patch(plt.Rectangle((zw, jy), 28, bt, fc="none", ec=OUT, lw=0.8, ls=(0, (4, 2)), zorder=4))
+        for fy, sgn in ((jy, -1), (jy + bt, 1)):             # J2 fillet, both faces of the bar
+            ax.add_patch(Polygon([(zw, fy), (zw + J2_FILLET, fy), (zw, fy + sgn * J2_FILLET)], closed=True, fc=OUT, ec=OUT, lw=0.5, zorder=5))
+        draw_dim_v(ax, zw + 40, jy, jy + bt, f"{bt}mm", fs=5.2, font=FONT)
+        draw_dim_v(ax, zw + 58, 0, jy, f"{jy:.2f}mm", fs=5.2, font=FONT)
+        leader(ax, zw + J2_FILLET / 3, jy - J2_FILLET / 3, zw + 30, -16,
+               f"J2: purple bar end butts the inboard face,\n{J2_FILLET}mm fillet weld ALL ROUND (dashed bar, F4)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
 
     notes = [
         f"X (SWING) CARRIAGE — 4 OFF · Z (TILT) CARRIAGE — 4 OFF · 304 SS (machined from bar) · UHMW pads {XSLIDE_UHMW_T}mm + brass-tip gib per F4:",
@@ -2859,15 +2869,17 @@ def sheet_f5():
         f"2. Through-slot {slot_w:.2f} × {slot_h:.2f}mm for the purple X way (304 flat bar {bt} × {bw}mm) + a UHMW pad on each face + the gib on the top edge.",
         f"3. Z carriage: {zw:.2f} × {zd:.2f} × {zh:.1f}mm, an open U wrapping the edge-on green Z way; the outboard side is open to clear the "
         "J1 spacer that holds the way off the skate carriage plate (F3/F4).",
-        "4. J2 (purple bar end → Z carriage, 4× M8 per the parts list) has no joint geometry yet — to be detailed before fabrication.",
+        f"4. J2 — the purple X way is WELDED to the Z carriage: the bar end butts the carriage's inboard face square, {J2_FILLET}mm TIG fillet all round "
+        "(308L filler). Weld first, then finish the green-way slot and check the bar square to it (±0.2mm over its length). "
+        "No bolts: the carriage is too narrow to take any, and a lap tongue would block the X carriage's rest position. Weld stress 23 MPa at the full-length lever (safety factor 7, 3.6 at 2× dynamic).",
         "5. LOCKS: M6 tapped through the X carriage FRONT wall onto the purple way (centered on the bar), and through the Z carriage INBOARD wall "
         "onto the green way (mid-height) — each takes a 99607A293 knurled thumb screw. Set the pose, then lock; the gibs only drag.",
         "6. Break all edges 0.5mm. General tolerance ±0.2mm; slot widths +0.1/−0mm over the pads. Corner = TL shown; the other three are identical (mirror the notch side for R corners).",
     ]
-    _fab_sheet("F5", "film-plane-f5.png", "X (swing) + Z (tilt) carriages — notched X block, open-U Z block, slots, M5 + J2 faces",
+    _fab_sheet("F5", "film-plane-f5.png", "X (swing) + Z (tilt) carriages — notched X block, open-U Z block, slots, M5 + J2 weld",
                [([0.04, 0.40, 0.36, 0.52], (-30, L + 70), (-30, D + 40), "A — X CARRIAGE, PLAN (notch at the back)", xplan),
                 ([0.40, 0.40, 0.28, 0.52], (-25, D + 50), (-25, H + 30), "B — X CARRIAGE, END VIEW (along the purple bar)", xelev),
-                ([0.70, 0.40, 0.28, 0.52], (-30, zw + 60), (-30, zd + 30), "C — Z CARRIAGE, PLAN", zplan)], notes)
+                ([0.70, 0.40, 0.28, 0.52], (-40, zw + 70), (-30, zd + 34), "C — Z CARRIAGE, PLAN + J2 WELD", zplan)], notes)
 
 
 def sheet_f6():

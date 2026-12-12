@@ -57,7 +57,7 @@ TAGS = ("TL", "TR", "BL", "BR")
 DEMO = re.compile(r"Movement|whole plane|\(\d+,\d+\)|LABEL|Labels", re.I)
 FRAME_SHARED = re.compile(r"^(Film frame 2x2|Film-plane ACM|Film Plane Screen)")
 FRAME_CORNER = re.compile(r"^(Corner plate|Output stub|Frame-corner bolt|U-joint output yoke)")
-JOINT = re.compile(r"^(U-joint|Input stub|Spin bushing|Shaft collar|X-carriage hanger|X \(swing\) carriage)")
+JOINT = re.compile(r"^(U-joint|Input stub|Spin bushing|Shaft collar|X-carriage hanger|Hanger bolt|X \(swing\) carriage)")
 ZCAR = re.compile(r"^(Z \(tilt\) carriage|Horizontal X)")
 DESIGNED = [("Output stub", "U-joint"),        # the U-joint flexes about the output stub by design
             ("Corner plate", "U-joint"),       # its output yoke turns WITH the plate (1mm gap); only the input half stays put

@@ -1949,6 +1949,10 @@ def _corner_side_section(ax):
     ax.add_patch(plt.Rectangle((ty, fz - 120), 4, 120, fc=C_ACM, ec=OUT, lw=0.6, zorder=4))
     for key in ("corner_plate", "output_stub", "ujoint_out", "ujoint_in", "input_stub", "spin_bush", "hanger", "collar", "x_carriage", "purple"):
         _draw_proj(ax, _proj(sp[key], "yz"), SLIDE_FILL[key], z=6 + (key in ("ujoint_out", "ujoint_in", "purple")))
+    for hb in sp["hanger_bolts"][:1]:                    # M5 flat-head, countersunk in the plate back, into the carriage boss
+        _draw_proj(ax, _proj(hb, "yz"), C_PIN, z=9)
+    hb = sp["hanger_bolts"][0]
+    leader(ax, hb[2] + hb[5] - 2, hb[3], y1 - 70, hb[3] + 22, "2× M5 flat-head, countersunk flush in the\nhanger back → tapped X-carriage boss", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG)
     ax.plot([y0, y1], [C_HGT, C_HGT], color=OUT, lw=1.4)
     ax.text(y1 - 2, C_HGT + 3, f"CEILING Z{C_HGT}", fontsize=5.0, ha="right", va="bottom", color=OUT, **FONT)
     T = CORNER_PLATE_T

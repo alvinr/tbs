@@ -174,7 +174,7 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
     hy0 = bush_y0 + SPIN_BUSH_FLANGE_T
     hy1 = hy0 + FP_HANGER_T
     col_y0 = hy1 + 0.5
-    hz = sorted((jz + sz * 15, out(FP_XBAR_GAP - W)))   # 15mm of plate past the bore on the frame side
+    hz = sorted((jz + sz * 15, out(FP_XBAR_GAP + bar_w + W)))   # 15mm past the bore on the frame side → laps the X carriage's full height
     parts = {
         "corner_plate":  ("lshape", fcx, ty, fz, CORNER_PLATE_LEG, CORNER_PLATE_CUT, T, C_STEEL, (cin, sz)),
         "output_stub":   ("cyl", jx, ty - 3, jz, st_r, (uj_y0 + 3) - (ty - 3), None, C_STEEL, "y"),
@@ -185,7 +185,9 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
         "spin_bush":     ("cyl", jx, bush_y0, jz, SPIN_BUSH_FLANGE_OD / 2, SPIN_BUSH_FLANGE_T, None, C_POLY, "y"),
         "collar":        ("cyl", jx, col_y0, jz, SHAFT_COLLAR_OD / 2, SHAFT_COLLAR_W, None, C_STEEL, "y"),
         "hanger":        ("box", jx - FP_HANGER_W / 2, hy0, hz[0], FP_HANGER_W, FP_HANGER_T, hz[1] - hz[0], C_STEEL, None),
-        "x_carriage":    ("box", jx - XSLIDE_CARR_LEN / 2, py0 - W, car_z[0], XSLIDE_CARR_LEN, hy1 - (py0 - W), car_z[1] - car_z[0], C_CAR, None),   # deepened to meet the hanger
+        "x_carriage":    ("box", jx - XSLIDE_CARR_LEN / 2, py0 - W, car_z[0], XSLIDE_CARR_LEN, hy0 - (py0 - W), car_z[1] - car_z[0], C_CAR, None),   # rear boss ends at the hanger's front face
+        # hanger → X carriage: 2× M5 flat-head, countersunk flush in the plate's back face, into the boss (tapped)
+        "hanger_bolts":  [("cyl", jx + dx, hy0 - 10, (car_z[0] + car_z[1]) / 2, 2.5, 10 + FP_HANGER_T, None, C_STEEL, "y") for dx in (-15, 15)],
         "z_carriage":    ("box", *xr(inb + cin * 22, zc_in)[:1], gy0 - W, car_z[0], abs(zc_in - (inb + cin * 22)), py0 + bar_t + W - (gy0 - W), car_z[1] - car_z[0], C_CAR, None),
         "green":         ("box", min(g_in, g_out), gy0, min(g_top, g_end), bar_t, bar_w, XSLIDE_Z_BAR_LEN, C_TILT, None),
         "purple":        ("box", px[0], py0, pz[0], px[1], bar_t, bar_w, C_SWING, None),
@@ -353,6 +355,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     P.append(emit_slide(f"Input stub 3/8 (X slide → U-joint) {tag}", sp["input_stub"]))
     P.append(emit_slide(f"Spin bushing 3/8in flanged polymer (input stub turns in the hanger) {tag}", sp["spin_bush"]))
     P.append(emit_slide(f"X-carriage hanger 304 3/8in plate (spin bushing → X carriage) {tag}", sp["hanger"]))
+    P.extend(emit_slide(f"Hanger bolt M5 flat-head (countersunk) → X carriage {tag}", hb) for hb in sp["hanger_bolts"])
     P.append(emit_slide(f"Shaft collar 3/8in 6462K14 (retains the input stub) {tag}", sp["collar"]))
     P.append(emit_slide(f"X (swing) carriage (on the purple bar) {tag}", sp["x_carriage"]))
     P.append(emit_slide(f"Z (tilt) carriage (on the green bar) {tag}", sp["z_carriage"]))
@@ -554,6 +557,7 @@ def movement(corner="BL", two_way=False):
         perp_slide,
         emit_slide(f"X (swing) carriage (Movement {corner})", sp["x_carriage"]),
         emit_slide(f"X-carriage hanger 304 (Movement {corner})", sp["hanger"], alpha=GHOST),
+        *[emit_slide(f"Hanger bolt M5 (Movement {corner})", hb, alpha=GHOST) for hb in sp["hanger_bolts"]],
         emit_slide(f"U-joint input yoke (Movement {corner})", sp["ujoint_in"], alpha=GHOST),
         emit_slide(f"Input stub 3/8 (X slide → U-joint) (Movement {corner})", sp["input_stub"], alpha=GHOST),
         emit_slide(f"Spin bushing (Movement {corner})", sp["spin_bush"], alpha=GHOST),
@@ -758,7 +762,8 @@ def plane_joint(cx, fcx, fz, zc, cin, isb, yc):
     t = f"({int(fcx)},{int(fz)})"
     return "\n".join(emit_slide(f"{lbl} {t}", sp[key]) for key, lbl in (
         ("ujoint_in", "U-joint input yoke"), ("input_stub", "Input stub 3/8"), ("spin_bush", "Spin bushing 3/8in"), ("collar", "Shaft collar 3/8in"),
-        ("hanger", "X-carriage hanger 304"), ("x_carriage", "X (swing) carriage")))
+        ("hanger", "X-carriage hanger 304"), ("x_carriage", "X (swing) carriage"))) + "\n" + "\n".join(
+        emit_slide(f"Hanger bolt M5 {t}", hb) for hb in sp["hanger_bolts"])
 
 
 def whole_plane_dc(mode):

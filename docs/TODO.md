@@ -56,11 +56,14 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [ ] Principle (decided): keep the purple and green bars OUTSIDE the frame footprint (as the pre-10-21 version did).
 - [ ] Work through layout alternatives with the real part sizes (Belden 68.3mm U-joint FIXED; 4040N12 base ∥ stub;
       ¼×1½in 304 bars); depth shortfall → reduce focal length, not engineering.
-- [ ] Chosen (2026-12-12): fix 1 (narrow the film) + fix 2 (raise the film bottom). Sized with the 3D box test
-      (pivot not sliding, 3mm clearance): one axis at a time = −56mm per side, bottom +50mm (frame 4298×2092 →
-      4186×2042); purple 16mm off the film edge, green edge-on outboard, top fits under the ceiling. Full tilt AND swing
-      together: the side is still 56mm, but the bottom needs ~+93mm and the frame side then hits the bottom depth rail.
-      Open: one-axis vs combined; a centring mechanism would reduce the loss.
+- [x] Chosen (2026-12-12): fix 1 (narrow the film) + fix 2 (raise the film bottom), sized for full tilt AND swing
+      together — frame 4158×1992 (`FP_FRAME_*`), ways X 420 / Z 545mm. Built on branch `film-plane-corner` (3D +
+      Sheets 3/7/9/15/17); motion check: centred 0 clashes, worst-case only the IBC retaining bars at 40°+28°.
+- [ ] Review 3D + 2D together; then save film-plane-mechanism.skp and re-send overview, construction, walkway,
+      lighttrap, water (all reuse the corner).
+- [ ] Muslin (MUSLIN_CUT 4249×2000, sized by the tray) is now larger than the frame (4158×1992) — resize.
+- [ ] FP_W/FP_H (4389×2094, the published image size) vs the real frame — decide + cascade (optics, reports, costing).
+- [ ] BOM: fp-cross-slide spec text (bar lengths, 4× 545 + 4× 420 ≈ 3.86m → still 2× 8ft), add X/Z carriages, hanger, J1 spacer.
 - [ ] Also: TR keeper rollers hit the far-saddle rail-fixing bolts at full rack-back; nothing centres the plane
       (X/Z take-up split indeterminate).
 - [ ] Rebuild 3D + Sheets 3/9/16 + BOM; motion check must PASS.

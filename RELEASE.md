@@ -14,6 +14,7 @@ file** — a release must not ship without a changelog entry:
 
 1. Make sure **[Unreleased]** captures everything since the last tag.
 2. Promote it: rename `## [Unreleased]` → `## [X.Y] — YYYY-MM-DD` and start a fresh empty
+- Film-plane corner rebuilt so the plane can tilt and swing at full range together: the green Z and purple X ways now sit outside the frame's sweep (frame 4158 × 1992mm, ways 545 / 420mm), the U-joint bends in the click demos, and Sheet 9 is drawn from the 3D corner.
    **[Unreleased]** above it.
 3. Commit, tag, and create the GitHub release from that section's notes.
 

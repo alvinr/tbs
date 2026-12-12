@@ -296,8 +296,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | M6×1.0 × 12 flat-head (countersunk) screw, A4 stainless — skate axle → carriage plate | 16 ea | McMaster-Carr | film | far-walkway | $9–$14 |
 | Ø10 ID × Ø14 OD acetal spacer sleeve — plate → roller (16, cut) | 1 ft tube | McMaster-Carr | film | far-walkway | $8–$15 |
 | DIN 433 M10 small-OD flat washer, stainless — under the axle circlip | 16 ea | McMaster-Carr | film | far-walkway | $6–$10 |
-| M8×1.25 × 20 flat-head (countersunk) screw, A4 stainless — every rail end → its seat | 12 ea | McMaster-Carr | film | far-walkway | $9–$14 |
-| M6×1.0 × 20 flat-head (countersunk) screw, A4 stainless — rail bridges | 8 ea | McMaster-Carr | film | far-walkway | $9–$14 |
+| M8×1.25 × 12 flat-head (countersunk) screw, A4 stainless — every rail end → its seat | 12 ea | McMaster-Carr | film | far-walkway | $9–$14 |
+| M6×1.0 × 25 flat-head (countersunk) screw, A4 stainless — rail bridges | 8 ea | McMaster-Carr | film | far-walkway | $9–$14 |
 | [McMaster 5128A63 low-profile hold-down toggle clamp (rail brake)](https://www.mcmaster.com/5128A63/) (5128A63) | 9 ea | McMaster-Carr | film | far-walkway | $116 |
 | M5×16 flat-head (countersunk) screw, 304 SS — hanger plate → X-carriage boss (25-pack) | 1 pk | McMaster-Carr | film | far-walkway | $8–$12 |
 | M6 adjustable clamping lever, stainless male stud M6×16 — X + Z slide locks (C2) | 3 ea | McMaster-Carr | film | far-walkway | $36–$66 |

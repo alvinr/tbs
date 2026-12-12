@@ -2220,9 +2220,9 @@ def sheet_f1():
         ("M12×70 + sleeve", "wall-seat saddle → wall", "4/seat", "8.8 zinc", "Sheet F9"),
         ("M12×75 + sleeve", "far-left flange → wall", "4/brkt", "8.8 zinc", "Sheet F10"),
         ("M12 + sleeve", "BR combined plate → wall", "4/plate", "8.8 zinc", "Sheet F11"),
-        ("M8×20 flat-head", "rail end → seat (flush)", "2/end", "A4", "Sheet F9/F11"),
+        ("M8×12 flat-head", "rail end → seat (flush)", "2/end", "A4", "Sheet F9/F11"),
         ("M4×6 flat-head + nut", "ACM → frame (flush both)", "~30", "A4", "Sheet F8"),
-        ("M6×20 flat-head", "left-rail bridges (flush)", "2/brdg", "A4", "Sheet F10"),
+        ("M6×25 flat-head", "left-rail bridges (flush)", "2/brdg", "A4", "Sheet F10"),
     ]
     ry = hdr_y - 8
     for fastener, joint, qty, grade, ref in rows:
@@ -2762,7 +2762,7 @@ def sheet_f9():
         "2. Weld seat, upstand and gusset to the back-plate (owner). Drill the 4× Ø13.5 through the back-plate and the exterior plate "
         "TOGETHER (clamped) so the pattern matches; zinc-rich prime after welding.",
         f"3. Installed with 4× M{FP_CORNER_SEAT_BOLT_D}×70 + crush sleeves through the wall, heads outside on the exterior plate (Sheet E7). "
-        "The rail sits on the seat, end against the upstand, and 2× M8×20 A4 flat-head screw it DOWN into the seat's tapped holes "
+        "The rail sits on the seat, end against the upstand, and 2× M8×12 A4 flat-head screw it DOWN into the seat's tapped holes "
         "(left drop-in seats too — undo 2 screws to lift the removable out).",
     ], 20, 98, 4.6, fs=6.2, title_fs=6.8, color=DIM, width=60, wrap=150, font=FONT)
 
@@ -3003,8 +3003,8 @@ def sheet_f10():
 
     notes = [
         "LEFT-RAIL DROP-IN + FAR-LEFT FIXING — per left rail (BL + TL = 2 sets) · A36 / 304 as noted:",
-        "1. TOP BRIDGE (304, 12mm): bolted to the REMOVABLE rail's top flange — 2× M6×20 A4 flat-head UP from inside the channel, countersunk flush (the keeper rollers roll across), nyloc on top; gravity bears it on the stub; the locating pin stops it lifting (E7).",
-        "2. BOTTOM SUPPORT BRIDGE (304, 12mm): bolted under the STUB — 2× M6×20 A4 flat-head DOWN from inside, flush on the load-roller track, nyloc below; carries the removable's end. (Steel can't be welded to the 6061 rail.)",
+        "1. TOP BRIDGE (304, 12mm): bolted to the REMOVABLE rail's top flange — 2× M6×25 A4 flat-head UP from inside the channel, countersunk flush (the keeper rollers roll across), nyloc on top; gravity bears it on the stub; the locating pin stops it lifting (E7).",
+        "2. BOTTOM SUPPORT BRIDGE (304, 12mm): bolted under the STUB — 2× M6×25 A4 flat-head DOWN from inside, flush on the load-roller track, nyloc below; carries the removable's end. (Steel can't be welded to the 6061 rail.)",
         "3. LOCATING PIN (304, Ø10): through the bridge into the stub's top flange, flush to the inner rail top.",
         f"4. FAR FLANGE (A36, {fl_t}mm) + EXTERIOR PLATE (A36, {ext_t}mm): same outline + 4× M12 pattern, through-bolted across the far wall "
         "(hex heads outside, nuts on the flange); both come out with the removable for transport (E8).",
@@ -3083,7 +3083,7 @@ def sheet_f11():
         f"1. PLATE {W:.1f}×{H:.1f}×10mm + EXTERIOR PLATE (same outline + holes) — 4× Ø13.5 for M12 through the wall, drilled TOGETHER.",
         f"2. Welded to the plate's inboard face (6mm fillet all round): walkway beam SHELF {bw:.1f}×55×12mm, beam UPSTAND 8×40×{RWK_AH:.1f}mm "
         "(1 TEK locks the beam to it), BR RAIL SEAT 60×55×12mm, 2× M8 tapped through on its centerline (View B).",
-        "3. The BR rail has NO end flange: its end butts the plate face and 2× M8×20 A4 flat-head screw it DOWN through the bottom flange (countersunk flush, Sheet F2) into the seat.",
+        "3. The BR rail has NO end flange: its end butts the plate face and 2× M8×12 A4 flat-head screw it DOWN through the bottom flange (countersunk flush, Sheet F2) into the seat.",
         "4. Walkway side of this plate: walkway Sheet 3 (WF3 bolts · WW9 welds). Zinc-rich prime after welding.",
     ]
     _fab_sheet("F11", "film-plane-f11.png", "BR combined corner plate — film rail + walkway right beam: plate, shelf, upstand, rail seat, exterior plate",

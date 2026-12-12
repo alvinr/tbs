@@ -375,7 +375,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
             P += rail("U-rail (on its seat)", cp_t, ov.C_WID - 2 * cp_t)
             for y0, din in ((cp_t, 1), (ov.C_WID - cp_t, -1)):   # 2× M8 flat-head DOWN through the bottom flange (flush), tapped into the 12mm seat
                 for dy in FP_BR_SEAT_SCREW_YD:
-                    P.append(draw.ruby_cylinder(f"BR rail screw M8 flat-head (flush) {tag} {int(y0)} {dy}", cx, y0 + din * dy, botf - 12, 4, 12 + HB_T, color=C_STEEL, axis="z"))
+                    P.append(draw.ruby_cylinder(f"BR rail screw M8 flat-head (flush) {tag} {int(y0)} {dy}", cx, y0 + din * dy, botf + HB_T - 12, 4, 12, color=C_STEEL, axis="z"))
         else:                                            # TOP-RIGHT (TR): budgeted wall-seat saddle at BOTH walls; the rail
             spt = ov.FP_CORNER_SEAT_PLATE_T              # ENDS align to the saddle plate INNER faces (butt the upstand) — no end flange (the saddle mounts + caps it)
             P += rail("U-rail (FLANGED)", spt, ov.C_WID - 2 * spt)
@@ -392,12 +392,12 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         P.append(draw.ruby_box(f"Top bridge 304 (bolted to REMOVABLE, bears on stub, ON TOP) {tag}", cx - CW_BOT / 2, LEFT_CUT_YD - 60, zc + CD_BOT / 2, CW_BOT, 150, 12, color=C_STEEL))
         tf0 = zc + CD_BOT / 2 - HB_T                       # top flange underside (keeper track)
         for by in FP_BRIDGE_SCREW_YD_TOP:                     # M6 flat-head UP from inside the channel (flush on the keeper track), nyloc on top
-            P.append(draw.ruby_cylinder(f"Bridge screw M6 flat-head (flush) {tag} {by}", cx, LEFT_CUT_YD + by, tf0, 3, HB_T + 12 + 2, color=C_STEEL, axis="z"))
+            P.append(draw.ruby_cylinder(f"Bridge screw M6 flat-head (flush) {tag} {by}", cx, LEFT_CUT_YD + by, tf0, 3, 25, color=C_STEEL, axis="z"))
             P.append(draw.ruby_cylinder(f"Bridge nut M6 nyloc {tag} {by}", cx, LEFT_CUT_YD + by, zc + CD_BOT / 2 + 12, 5, 6, color="#6A6A72", axis="z"))
         P.append(draw.ruby_cylinder(f"Locating pin (bridge↔STUB, flush to inner-rail top) {tag}", cx, LEFT_CUT_YD + 45, zc + CD_BOT / 2 - HB_T, 5, HB_T + 12, color=C_STEEL, axis="z"))
         P.append(draw.ruby_box(f"Bottom support bridge 304 (bolted under the STUB) {tag}", cx - CW_BOT / 2, LEFT_CUT_YD - 32, botf - 12, CW_BOT, 64, 12, color=C_STEEL))
         for by in FP_BRIDGE_SCREW_YD_BOT:                     # M6 flat-head DOWN from inside the stub (flush on the load-roller track), nyloc below
-            P.append(draw.ruby_cylinder(f"Bridge screw M6 flat-head (flush) {tag} {by}", cx, LEFT_CUT_YD + by, botf - 12 - 2, 3, HB_T + 12 + 2, color=C_STEEL, axis="z"))
+            P.append(draw.ruby_cylinder(f"Bridge screw M6 flat-head (flush) {tag} {by}", cx, LEFT_CUT_YD + by, botf + HB_T - 25, 3, 25, color=C_STEEL, axis="z"))
             P.append(draw.ruby_cylinder(f"Bridge nut M6 nyloc {tag} {by}", cx, LEFT_CUT_YD + by, botf - 12 - 8, 5, 6, color="#6A6A72", axis="z"))
         # No floor post at the cut: the stub (Yd LEFT_CUT_YD→C_WID) is anchored at the pivot post (= film
         # far-left post) + the far wall, and the cut is only ~197mm cantilevered from it — the removable's
@@ -1063,8 +1063,8 @@ def film_plane_saddles(corners, skip=(), walls=(0, C_WID), stub_clear=None, guss
                     parts.append(ruby_bolt(f"Saddle wall bolt M12 {tag}",
                                  bx, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL, head=hd, nut=nt))
             for dy in FP_BR_SEAT_SCREW_YD:                 # rail → seat: 2× M8 flat-head DOWN through the bottom flange (flush), tapped into the seat
-                parts.append(draw.ruby_cylinder(f"Rail seat screw M8 flat-head (flush) {tag} {dy}", x, face_in + din * dy, seat_top - st,
-                                                4, st + FP_RAIL_WALL_T, color=C_STEEL, axis="z"))
+                parts.append(draw.ruby_cylinder(f"Rail seat screw M8 flat-head (flush) {tag} {dy}", x, face_in + din * dy, seat_top + FP_RAIL_WALL_T - 12,
+                                                4, 12, color=C_STEEL, axis="z"))   # M8×12: thread stays inside the 10mm seat
     return '\n'.join(parts)
 def film_plane_mechanism(part="all"):
     """The film-plane corner mechanism — the REAL detailed assembly, reused verbatim from the dedicated

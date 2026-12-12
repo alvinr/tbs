@@ -755,6 +755,8 @@ _SANCTIONED_BOLT = [
      "captive tee-nut set in the Fan-B ply band, which is not in the structural solid set"),
     ("flange bolt M8", None, "PROJECT",
      "Fan-B duct flange M8 threads into the captive tee-nut through the 40mm ply band (band not in the structural solid set)"),
+    ("Hanger bolt M5", None, "FLOATING",
+     "film-plane hanger M5 flat-heads thread into the X carriage notch floor; carriages are mechanism parts excluded from the structural solid set"),
     ("Frame-corner bolt", None, "FLOATING",
      "film-plane corner bracket is a precision-mechanism member excluded from the structural solid set → reads floating"),
     ("Cage roof rivet", None, "FLOATING", "light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt"),

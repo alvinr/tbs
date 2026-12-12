@@ -839,7 +839,9 @@ def plane_joint(cx, fcx, fz, zc, cin, isb, yc):
     return "\n".join(emit_slide(f"{lbl} {t}", sp[key]) for key, lbl in (
         ("ujoint_in", "U-joint input yoke"), ("input_stub", "Input stub 3/8"), ("spin_bush", "Spin bushing 3/8in"), ("collar", "Shaft collar 3/8in"),
         ("hanger", "X-carriage hanger 304"), ("x_carriage", "X (swing) carriage"))) + "\n" + "\n".join(
-        emit_slide(f"Hanger bolt M5 {t}", hb) for hb in sp["hanger_bolts"] + sp["x_lock"] + sp["spin_lock"])
+        [emit_slide(f"Hanger bolt M5 {t}", hb) for hb in sp["hanger_bolts"]]
+        + [emit_slide(f"X (swing) carriage lock M6 thumb screw {t}", q) for q in sp["x_lock"]]
+        + [emit_slide(f"X-carriage hanger spin lock M6 thumb screw {t}", q) for q in sp["spin_lock"]])
 
 
 def _rot(axis, deg):

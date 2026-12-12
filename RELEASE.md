@@ -14,8 +14,6 @@ file** — a release must not ship without a changelog entry:
 
 1. Make sure **[Unreleased]** captures everything since the last tag.
 2. Promote it: rename `## [Unreleased]` → `## [X.Y] — YYYY-MM-DD` and start a fresh empty
-- Film-plane combined tilt + swing limit published — set by rail depth: 40° tilt allows up to 17° swing, 28° swing up to 6.5° tilt (table in the film-plane report). The input stubs spin so the plane can twist in its own plane. The 3D whole-plane demos show three positions, plus a new tilt + swing demo with every joint staying connected; the distortion renders use the real image size and add a combined render.
-- Film-plane corner rebuilt so the plane can tilt and swing at full range together: the green Z and purple X ways now sit outside the frame's sweep (frame 4158 × 1992mm, ways 545 / 420mm), the U-joint bends in the click demos, and Sheet 9 is drawn from the 3D corner.
    **[Unreleased]** above it.
 3. Commit, tag, and create the GitHub release from that section's notes.
 
@@ -28,6 +26,10 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- Film-plane combined tilt + swing limit published — set by rail depth: 40° tilt allows up to 17° swing, 28° swing up to 6.5° tilt (table in the film-plane report). The input stubs spin so the plane can twist in its own plane. The 3D whole-plane demos show three positions, plus a new tilt + swing demo with every joint staying connected; the distortion renders use the real image size and add a combined render.
+- Film-plane corner rebuilt so the plane can tilt and swing at full range together: the green Z and purple X ways now sit outside the frame's sweep (frame 4186 × 1997mm, ways 510 / 375mm), the U-joint bends in the click demos, and Sheet 9 is drawn from the 3D corner.
+- Film-plane muslin inset cut from 70mm to 20mm (the muslin is face-mounted, so only the magnet and knob clearance to the frame upstand limits it): image 4146 × 1957mm (87 sq ft), 80 magnets; chemistry, field of view and magnet count follow.
+- Film-plane U-joint stubs are 17-4PH H1150 (stub bending safety factor 3.6 at 2× dynamic load; new check on Sheet E10), and each corner has X, Z and twist locks: M6 knurled thumb screws (operating manual 1.9.2 / 1.9.5).
 - Parts by zone: every part tagged pinhole-wall · left · right · far-walkway · center · whole-container; the master shopping list gains a Zones column and a cost-by-zone table, and `parts.py --zone <zone>` prints one area's buy list. Whole-pack pricing audit (+$110: single-system packs now costed whole). Renogy 50in tilt mount confirmed for the RSP200DC (check frame holes on the real parts); solar stowage kit firmed (foam sheets, rubber chocks, cam straps, ~$71).
 - Shared fastener packs costed as whole packs bought across systems, each system carrying its share by quantity (M12 nuts/washers/bolts, M6, TEK screws, foot bolts, M8 washers: +$99 low); IBC anti-slip mat → one Home Depot MATT1006 stall mat cut into runner strips; candidate SKUs recorded for 31 tool/safety/door/paint/clip rows.
 - Personnel-door parts removed (hinges, lockset, pull handle, weatherseal, −$84/−$130): there is no personnel door in the design — access is through the light-trap drum opening in the hinged panel.

@@ -12,8 +12,8 @@ in [Process Comparison](process-comparison.md).
 
 | | |
 |---|---|
-| Image plane | <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,857<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:image_area_sqft -->81<!-- END fact:image_area_sqft --> sq ft) |
-| Muslin per print | ~<!-- BEGIN costing:csl-muslin-sqft-print -->81<!-- END costing:csl-muslin-sqft-print --> sq ft, cut to the washable tray area |
+| Image plane | <!-- BEGIN fact:film_plane_width_mm -->4,146<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:image_area_sqft -->87<!-- END fact:image_area_sqft --> sq ft) |
+| Muslin per print | ~<!-- BEGIN costing:csl-muslin-sqft-print -->87<!-- END costing:csl-muslin-sqft-print --> sq ft, cut to the washable tray area |
 | Run size | 50 prints |
 
 ## 2. Sensitizer — Ware New Cyanotype
@@ -42,23 +42,23 @@ The two reagents are the whole sensitizer: neither is classified as a carcinogen
 <!-- BEGIN parts:chemistry -->
 | Reagent | Supplier | Lean ⅓-Ware | Standard ½-Ware (default) | Rich full-Ware |
 |---|---|---|---|---|
-| Ferric ammonium oxalate | Artcraft Chemicals | 9.1 kg / $584 | 13.6 kg / $873 | 27.3 kg / $1,753 |
-| Potassium ferricyanide | Artcraft Chemicals | 3 kg / $153 | 4.5 kg / $230 | 9.1 kg / $464 |
-| **Chemistry subtotal** | | **$737** | **$1,103** | **$2,217** |
+| Ferric ammonium oxalate | Artcraft Chemicals | 9.8 kg / $629 | 14.7 kg / $944 | 29.4 kg / $1,887 |
+| Potassium ferricyanide | Artcraft Chemicals | 3.3 kg / $168 | 4.9 kg / $250 | 9.8 kg / $500 |
+| **Chemistry subtotal** | | **$797** | **$1,194** | **$2,387** |
 | Unbleached muslin (substrate) | Fabric Direct | $300 | $300 | $300 |
-| **Total (50 prints)** | | **$1,037** | **$1,403** | **$2,517** |
-| **Per print** | | **$21** | **$28** | **$50** |
+| **Total (50 prints)** | | **$1,097** | **$1,494** | **$2,687** |
+| **Per print** | | **$22** | **$30** | **$54** |
 <!-- END parts:chemistry -->
 
 ## 4. Substrate — Unbleached Cotton Muslin
 
-The run needs ~<!-- BEGIN costing:csl-muslin-sqft -->4,658<!-- END costing:csl-muslin-sqft --> sq ft of muslin (50 prints plus 15% waste): ~<!-- BEGIN costing:pcb-muslin-yd -->311<!-- END costing:pcb-muslin-yd --> linear yards of
+The run needs ~<!-- BEGIN costing:csl-muslin-sqft -->5,002<!-- END costing:csl-muslin-sqft --> sq ft of muslin (50 prints plus 15% waste): ~<!-- BEGIN costing:pcb-muslin-yd -->333<!-- END costing:pcb-muslin-yd --> linear yards of
 60in fabric, bought as <!-- BEGIN costing:csl-muslin-rolls -->3<!-- END costing:csl-muslin-rolls --> × 150-yd rolls from
 [Fabric Direct](https://www.fabricdirect.com/shop/craft-fabric/broadcloth-and-muslin-fabric/essence-60-medium-weight-muslin-fabric-unbleached-150-yard-roll/)
 (~$100/roll). [Fabric Wholesale Direct](https://fabricwholesaledirect.com/products/cotton-muslin-fabric-60-inches)
 sells the same width by the yard at ~$0.80–$1.20/yd as a fallback.
 
-Each print's muslin is cut to the tray area, <!-- BEGIN fact:muslin_cut_width_mm -->4,046<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,857<!-- END fact:muslin_cut_height_mm -->mm, which is
+Each print's muslin is cut to the tray area, <!-- BEGIN fact:muslin_cut_width_mm -->4,146<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,957<!-- END fact:muslin_cut_height_mm -->mm, which is
 taller than the 60in roll is wide, so two widths are joined with one horizontal seam per print.
 120in theatrical or backdrop muslin gives a single seamless panel instead.
 

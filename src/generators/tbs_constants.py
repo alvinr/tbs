@@ -197,20 +197,20 @@ XSLIDE_CARR_LEN    = 60   # cross-slide carriage length along its bar (mm)
 FP_UJ_INSET        = 25   # U-joint centre inboard of the frame corner, both ways (mm) — on the 2in frame leg's centreline; the stub passes through the frame in-plane leg + the corner plate, leaving the film window clear
 FP_RAIL_X_R_TRIM   = 25   # right rail line pulled 25mm inboard of FP_X_R to clear the IBC frame (mm)
 FP_CARRIAGE_INSET  = FP_RAIL_FLANGE // 2 + 14  # 33 — skate carriage line, inboard of the rail centre (mm)
-FP_FRAME_X_L = FP_X_L + FP_CARRIAGE_INSET + FP_FRAME_SIDE_CLR                       # 363 — film-frame LEFT edge X
-FP_FRAME_X_R = FP_X_R - FP_RAIL_X_R_TRIM - FP_CARRIAGE_INSET - FP_FRAME_SIDE_CLR    # 4521 — film-frame RIGHT edge X
-FP_FRAME_Z0  = RAIL_OFF_BOT + FP_FRAME_BOT_RAISE                                    # 260 — film-frame BOTTOM edge Z
+FP_FRAME_X_L = FP_X_L + FP_CARRIAGE_INSET + FP_FRAME_SIDE_CLR                       # 349 — film-frame LEFT edge X
+FP_FRAME_X_R = FP_X_R - FP_RAIL_X_R_TRIM - FP_CARRIAGE_INSET - FP_FRAME_SIDE_CLR    # 4535 — film-frame RIGHT edge X
+FP_FRAME_Z0  = RAIL_OFF_BOT + FP_FRAME_BOT_RAISE                                    # 255 — film-frame BOTTOM edge Z
 FP_FRAME_Z1  = FP_FILM_TOP                                                          # 2252 — film-frame TOP edge Z
-FP_FRAME_W   = FP_FRAME_X_R - FP_FRAME_X_L                                          # 4158 — film-frame outer width
-FP_FRAME_H   = FP_FRAME_Z1 - FP_FRAME_Z0                                            # 1992 — film-frame outer height
+FP_FRAME_W   = FP_FRAME_X_R - FP_FRAME_X_L                                          # 4186 — film-frame outer width
+FP_FRAME_H   = FP_FRAME_Z1 - FP_FRAME_Z0                                            # 1997 — film-frame outer height
 # The IMAGE is the sensitized muslin, face-mounted on the ACM inside the frame — the frame's in-plane leg + the
 # magnet strip set its inset. FP_W/FP_H stay the RAIL span (rails, pinhole X); the image is FP_IMAGE_*.
-MUSLIN_FRAME_INSET = 70                                                    # frame outer edge → muslin edge, all four sides (mm)
-MUSLIN_CUT_W = FP_FRAME_W - 2 * MUSLIN_FRAME_INSET                         # 4018 — muslin cut width = image width
-MUSLIN_CUT_H = FP_FRAME_H - 2 * MUSLIN_FRAME_INSET                         # 1852 — muslin cut height = image height
+MUSLIN_FRAME_INSET = 20                                                    # frame outer edge → muslin edge, all four sides (mm)
+MUSLIN_CUT_W = FP_FRAME_W - 2 * MUSLIN_FRAME_INSET                         # 4146 — muslin cut width = image width
+MUSLIN_CUT_H = FP_FRAME_H - 2 * MUSLIN_FRAME_INSET                         # 1957 — muslin cut height = image height
 FP_IMAGE_W, FP_IMAGE_H = MUSLIN_CUT_W, MUSLIN_CUT_H                        # active image (mm)
-FP_IMAGE_X_L = FP_FRAME_X_L + MUSLIN_FRAME_INSET                           # 433 — image left edge X
-FP_IMAGE_X_R = FP_FRAME_X_R - MUSLIN_FRAME_INSET                           # 4451 — image right edge X
+FP_IMAGE_X_L = FP_FRAME_X_L + MUSLIN_FRAME_INSET                           # 369 — image left edge X
+FP_IMAGE_X_R = FP_FRAME_X_R - MUSLIN_FRAME_INSET                           # 4515 — image right edge X
 # Input-stub SPIN bearing (2026-12-12): the U-joint's input stub turns freely in the hanger, so each corner is a
 # full 3-axis pivot (cross pins = tilt + swing, stub spin = the in-plane twist combined tilt + swing needs).
 FP_HANGER_W = 44.45          # 304 hanger plate width (mm)
@@ -1376,9 +1376,9 @@ SUMP_SUCTION_WALL_RUN_Z = 230   # P-04 suction along-wall horizontal height (mm)
 # the rims AND the near-rim sump well (asserted below).
 MUSLIN_TRAY_CLEAR = 50                                                       # wash clearance, each edge (mm)
 MUSLIN_YD_NEAR = PROC_TRAY_DRAIN_YD + PROC_TRAY_SUMP_D + MUSLIN_TRAY_CLEAR   # = 230mm — clears the sump well (Yd80..180)
-MUSLIN_YD_FAR  = MUSLIN_YD_NEAR + MUSLIN_CUT_H                               # = 2082mm — the frame-sized muslin laid flat from the near edge
+MUSLIN_YD_FAR  = MUSLIN_YD_NEAR + MUSLIN_CUT_H                               # = 2187mm — the frame-sized muslin laid flat from the near edge
 assert MUSLIN_CUT_W <= PROC_TRAY_W - 2 * MUSLIN_TRAY_CLEAR and MUSLIN_YD_FAR <= PROC_TRAY_YD_FAR - MUSLIN_TRAY_CLEAR, "muslin no longer washes flat in the tray"
-MUSLIN_AREA_SQFT = round(MUSLIN_CUT_W * MUSLIN_CUT_H / 1e6 * 10.7639)       # = 91 sq ft (captured print; < the 99 sqft film plane)
+MUSLIN_AREA_SQFT = round(MUSLIN_CUT_W * MUSLIN_CUT_H / 1e6 * 10.7639)       # = 87 sq ft (captured print)
 
 # ── Muslin magnetic mount (2026-12-02; replaces the 58 nylon spring clamps + HDPE filler, which could not
 # reach the muslin: it is cut to the tray and sits ~70mm inside the frame) ──
@@ -1396,10 +1396,10 @@ MAG_INSET    = 19       # magnet center inboard of the muslin edge (mm) — cent
 MAG_TAPE_W   = 50.8     # receptive strip width (mm) — 2in, cut across the 24-3/8in sheet (the 42mm face sits on it)
 MAG_TAPE_T   = 0.76     # receptive sheet thickness (mm) — 0.03in, McMaster 1086N12
 MAG_TAPE_OUT = 6        # tape runs this far outboard of the muslin edge (cutting/placement tolerance)
-MAG_N_LONG   = MUSLIN_CUT_W // MAG_SPACING + 1       # per top/bottom edge = 29
+MAG_N_LONG   = MUSLIN_CUT_W // MAG_SPACING + 1       # per top/bottom edge = 28
 MAG_N_SHORT  = MUSLIN_CUT_H // MAG_SPACING + 1 - 2   # per side, corners counted on top/bottom = 12
-MAG_N_TOTAL  = 2 * MAG_N_LONG + 2 * MAG_N_SHORT      # = 82
-MAG_TAPE_LEN = 2 * (MUSLIN_CUT_W + MUSLIN_CUT_H)     # = 12,498mm — the four edges
+MAG_N_TOTAL  = 2 * MAG_N_LONG + 2 * MAG_N_SHORT      # = 80
+MAG_TAPE_LEN = 2 * (MUSLIN_CUT_W + MUSLIN_CUT_H)     # = 12,206mm — the four edges
 
 # ── Tray floor surface — SINGLE SOURCE for the raised, dual-axis-sloped basin ────────
 # The basin floor is NOT flat at Z0.  Its low corner is RAISED to Z=PROC_TRAY_SUMP_Z so the

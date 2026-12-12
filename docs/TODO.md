@@ -59,10 +59,10 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [x] Chosen (2026-12-12): fix 1 (narrow the film) + fix 2 (raise the film bottom), sized for full tilt AND swing
       together. U-joint on the 2in frame-leg centreline (FP_UJ_INSET 25, stub through the leg + corner plate) — the
       film window stays clear. Side band 56, purple gap 62, bottom raise 95 → frame 4186×1997; ways X 430 / Z 545.
-      Motion check: centred 0; worst-case only the IBC retaining bars at 40°+28°. Image = muslin 4046×1857 (81 sq ft).
+      Motion check: centred 0; worst-case only the IBC retaining bars at 40°+28°. Image = muslin 4146×1957 (87 sq ft, 20mm inset).
 - [ ] Review 3D + 2D together; then save film-plane-mechanism.skp and re-send overview, construction, walkway,
       lighttrap, water (all reuse the corner).
-- [x] Muslin cut to the frame (70mm inset); image size + FOV + area + chemistry derive from it.
+- [x] Muslin cut to the frame (20mm inset, 2026-12-12); image size + FOV + area + chemistry derive from it.
 - [ ] Pose table (film-plane report) + CLAUDE.md still use FP_W/FP_H 4389×2094; pinhole X/Z re-centre once the frame is final.
 - [ ] BOM: fp-cross-slide spec text (bar lengths, 4× 545 + 4× 420 ≈ 3.86m → still 2× 8ft), add X/Z carriages, hanger, J1 spacer.
 - [ ] Also: TR keeper rollers hit the far-saddle rail-fixing bolts at full rack-back; nothing centres the plane

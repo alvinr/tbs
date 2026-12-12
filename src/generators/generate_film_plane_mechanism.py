@@ -1440,12 +1440,12 @@ def sheet_e9():
     _rect(ax, mag_cx - MAG_KNOB_W / 2, y_c + MAG_H, MAG_KNOB_W, MAG_KNOB_L, "#3A3A40", z=8)   # two-arm knob (65035K26)
     leader(ax, t, FP_ANGLE_LEG - 12, 14, 54, "frame angle (2×2×1/8 Al)", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax, 110, 1.5, 104, -10, f"ACM backing ({DIBOND_T}mm)", fs=6, font=FONT, bbox=LBL_BG)
-    leader(ax, tape_x0 + 3, DIBOND_T + MAG_TAPE_T / 2, 22, 24,
+    leader(ax, tape_x0 + MAG_TAPE_W - 3, DIBOND_T + MAG_TAPE_T / 2, 66, 14,
            f"receptive strip, rubber + iron oxide ({MAG_TAPE_W:g}mm)", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax, 120, y_m + MUSLIN_T / 2, 124, 26, "muslin", fs=6, font=FONT, bbox=LBL_BG)
-    leader(ax, mag_cx - 18, y_c + MAG_H, 56, 40,
+    leader(ax, mag_cx + MAG_D / 2, y_c + MAG_H / 2, 74, 28,
            f"encased ceramic magnet\nØ{MAG_D:g} × {MAG_H:g}mm", fs=6, font=FONT, bbox=LBL_BG)
-    leader(ax, mag_cx + 12, y_c + MAG_H + 10, 100, 44,
+    leader(ax, mag_cx + MAG_KNOB_W / 2, y_c + MAG_H + MAG_KNOB_L - 4, 96, 44,
            f"two-arm knob on the M6 stud\n(65035K26, {MAG_KNOB_W}×{MAG_KNOB_L}mm)", fs=6, font=FONT, bbox=LBL_BG)
     draw_dim_h(ax, 0, edge_x, -15, f"{edge_x:g}mm", fs=6, font=FONT, above=False)
     draw_dim_h(ax, edge_x, mag_cx, -8, f"{MAG_INSET}mm", fs=6, font=FONT, above=False)

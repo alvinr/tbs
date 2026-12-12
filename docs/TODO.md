@@ -49,6 +49,17 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 
 ---
 
+## 🎞️ Film-plane corner — must support tilt + swing (2026-12-11) — OPEN, redesign
+The 2026-10-21 corner rebuild moved the X (purple) and Z (green) slide bars + the U-joint INBOARD behind the frame;
+the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/models/check_film_plane_motion.py`
+(steps tilt ±40° × swing ±28° about each U-joint, worst + centred take-up) FAILS on main (566 pairs).
+- [ ] Principle (decided): keep the purple and green bars OUTSIDE the frame footprint (as the pre-10-21 version did).
+- [ ] Work through layout alternatives with the real part sizes (Belden 68.3mm U-joint FIXED; 4040N12 base ∥ stub;
+      ¼×1½in 304 bars); depth shortfall → reduce focal length, not engineering.
+- [ ] Also: TR keeper rollers hit the far-saddle rail-fixing bolts at full rack-back; nothing centres the plane
+      (X/Z take-up split indeterminate).
+- [ ] Rebuild 3D + Sheets 3/9/16 + BOM; motion check must PASS.
+
 ## 🌀 Ventilation fans → Orion OD172SAP-12HB (2026-11-30)
 The energy model, parts list (Digi-Key), ventilation + electrical reports and diagrams now carry the Orion OD172SAP-12HB (12V DC, 1.9 A / 22.8 W, 230 CFM, 2-lead, no speed control).
 - [x] Datasheet confirmed (eng-specs/OD172SAP.pdf, 2026-11-30): 23.0 W input, 1.90 A, 230 CFM, 0.77in H₂O, 172 × 150 × 51mm, 8× Ø4.3 holes, venturi Ø144.5, 1.8 lb. `FAN_DRAW_W` = 23.0 W. Price still the Digi-Key search figure — confirm at order.

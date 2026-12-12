@@ -25,6 +25,9 @@ import tbs_constants as c
 
 # 304 stainless (annealed) — parts.py fp-cross-slide note: yield ~215 MPa.
 SY_304 = 215.0        # MPa, annealed yield
+SY_316 = 205.0        # MPa, 316 annealed yield (the old keyed stub rod)
+SY_174 = 725.0        # MPa, 17-4PH H1150 yield (the U-joint stubs)
+KT_KEYSEAT = 1.6      # keyseat stress concentration in bending (Peterson, profile keyseat)
 E_304 = 193_000.0     # MPa, Young's modulus
 G = 9.81              # m/s²
 
@@ -58,6 +61,15 @@ def bending(P_N, L_mm):
     d_s = P_N * L_mm**3 / (3 * E_304 * I_strong)
     d_w = P_N * L_mm**3 / (3 * E_304 * I_weak)
     return sig_s, sig_w, d_s, d_w
+
+
+def stub_bending(P_N):
+    """Each 3/8in stub cantilevers from its support (corner plate / spin bushing) to the U-joint centre, which
+    carries no bending (it pivots). Returns (lever mm, nominal σ, keyseat σ) for the longer (input) side."""
+    d = c.UJOINT_STUB_OD
+    lever = c.UJOINT_LEN / 2 + 0.5 + c.SPIN_BUSH_FLANGE_T + c.FP_HANGER_T / 2
+    sig = P_N * lever / (math.pi * d ** 3 / 32)
+    return lever, sig, sig * KT_KEYSEAT
 
 
 def render_png(path=None):
@@ -167,14 +179,16 @@ def render_png(path=None):
 
     # ── standard note block (bottom-right quadrant) ──
     axN = fig.add_subplot(gs[1, 1]); axN.set_xlim(0, 100); axN.set_ylim(0, 100); axN.axis("off")
+    sl, ss, sk = stub_bending(P)
     notes = [
         "CORNER LOAD CASE — NOTES (all values from tbs_constants; cannot drift):",
         f"1. Moving mass {m:.1f} kg (frame + ACM + clamps + skates, weight model). Per-corner static gravity share P = W/4 = {P:.0f} N.",
-        f"2. C2 TRAVEL — the cross-slide stroke that absorbs the rigid-plane rotation arc about the plane center: Z = (FP_H/2)(1−cos {c.MAX_TILT_DEG:g}°) = {zr:.0f}mm, X = (FP_W/2)(1−cos {c.MAX_SWING_DEG:g}°) = {xr:.0f}mm — both matched by XSLIDE_Z/X_TRAVEL. Bars grown to {c.XSLIDE_Z_BAR_LEN}/{c.XSLIDE_X_BAR_LEN}mm (travel + carriage engagement).",
+        f"2. C2 TRAVEL — single-axis the corners take up Z = (FP_H/2)(1−cos {c.MAX_TILT_DEG:g}°) = {zr:.0f}mm and X = (FP_W/2)(1−cos {c.MAX_SWING_DEG:g}°) = {xr:.0f}mm; inside the rail-depth tilt + swing limit they need up to 444mm Z / 291mm X, so the ways are {c.XSLIDE_Z_BAR_LEN}/{c.XSLIDE_X_BAR_LEN}mm (travel + carriage).",
         f"3. C1 BENDING — the ¼×1½in 304 flat bar as a worst-case cantilever at full extension (L = {c.XSLIDE_X_TRAVEL}mm) carrying P. DEEP (38.1mm ⟂ load): σ≈{sig_s:.0f} MPa, SF≈{SY_304/sig_s:.0f}, δ≈{d_s:.2f}mm. FLAT: SF≈{SY_304/sig_w:.1f} — fails a 2× dynamic factor.",
         "4. DECISION: mount the cross-slide bars DEEP (strong axis). Deflection is not optically critical (flatness is carried by the ACM backing) but position error is not free.",
+        f"5. C3 STUB BENDING — each 3/8in stub cantilevers {sl:.0f}mm from its support to the U-joint centre (a pivot, no moment): σ≈{ss:.0f} MPa plain, {sk:.0f} MPa at the keyseat (Kt {KT_KEYSEAT}). 316 (Sy {SY_316:.0f}): SF≈{SY_316/sk:.1f}, ≈{SY_316/(2*sk):.1f} at 2× dynamic — marginal. 17-4PH H1150 (Sy {SY_174:.0f}): SF≈{SY_174/sk:.1f}, ≈{SY_174/(2*sk):.1f} at 2× → the stubs are 17-4PH.",
     ]
-    draw_notes(axN, notes, 3, 96, 7.0, fs=8, title_fs=8.6, color=C_DIM, title_color=C_OUT, font=FT, width=80, wrap=72)
+    draw_notes(axN, notes, 3, 96, 6.0, fs=7.2, title_fs=8.0, color=C_DIM, title_color=C_OUT, font=FT, width=80, wrap=72)
 
     fig.suptitle("FILM-PLANE CORNER LOAD CASE (Phase 1c)  ·  cross-slide travel + bending SF",
                  fontsize=12.5, fontweight="bold", color=C_OUT, y=0.955, **FT)

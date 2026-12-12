@@ -126,6 +126,17 @@ def channel_v(name, cx, zc, y0, ylen, tag, cin, alpha=None):
     return P
 
 
+def _thumb(axis, x, y, z, into, thread):
+    """A knurled-head M6 thumb screw seated on a face at (x, y, z): thread runs `into` (±1 along `axis`) the part,
+    collar + head stand proud of the face (McMaster 99607A293 head: Ø14.5 × 6.5, collar Ø12 × 4.5)."""
+    i = "xyz".index(axis)
+    def seg(a, b, r):
+        lo = min(a, b); p = [x, y, z]; p[i] = lo
+        return ("cyl", p[0], p[1], p[2], r, abs(b - a), None, C_STEEL, axis)
+    f = (x, y, z)[i]
+    return [seg(f, f + into * thread, 3.0), seg(f, f - into * 4.5, 6.0), seg(f - into * 4.5, f - into * 11.0, 7.25)]
+
+
 def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
     """SINGLE source for the drift-prone corner assembly — the green Z / purple X cross-slide ways, the U-joint
     + its input/output stubs + spin bushing + collar, the frame-corner bolt, and the 304 corner plate. Returns
@@ -190,6 +201,10 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
             (jx - FP_HANGER_W / 2, hy1), (jx - XSLIDE_CARR_LEN / 2, hy1)], None, car_z[1] - car_z[0], C_CAR, None),
         # hanger → X carriage: 2× M5 flat-head, countersunk flush in the plate's back face, into the notch floor (tapped)
         "hanger_bolts":  [("cyl", jx + dx, hy0 - 10, (car_z[0] + car_z[1]) / 2, 2.5, 10 + FP_HANGER_T, None, C_STEEL, "y") for dx in (-15, 15)],
+        # LOCKS — knurled M6 thumb screws: set the pose, then lock X, Z and the twist (gibs alone only drag).
+        "x_lock":        _thumb("y", jx, py0 - W, (pz[0] + pz[1]) / 2, 1, 16),   # front face, onto the purple bar's face
+        "z_lock":        _thumb("x", zc_in, gy0 + bar_w / 2, (car_z[0] + car_z[1]) / 2, -cin, 16),
+        "spin_lock":     _thumb("x", jx - cin * FP_HANGER_W / 2, (hy0 + hy1) / 2, jz, cin, 25),
         "z_carriage":    ("box", *xr(inb + cin * 22, zc_in)[:1], gy0 - W, car_z[0], abs(zc_in - (inb + cin * 22)), py0 + bar_t + W - (gy0 - W), car_z[1] - car_z[0], C_CAR, None),
         "green":         ("box", min(g_in, g_out), gy0, min(g_top, g_end), bar_t, bar_w, XSLIDE_Z_BAR_LEN, C_TILT, None),
         "purple":        ("box", px[0], py0, pz[0], px[1], bar_t, bar_w, C_SWING, None),
@@ -363,6 +378,9 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     P.append(emit_slide(f"Shaft collar 3/8in 6462K14 (retains the input stub) {tag}", sp["collar"]))
     P.append(emit_slide(f"X (swing) carriage (on the purple bar) {tag}", sp["x_carriage"]))
     P.append(emit_slide(f"Z (tilt) carriage (on the green bar) {tag}", sp["z_carriage"]))
+    P.extend(emit_slide(f"X (swing) carriage lock M6 thumb screw {tag}", t) for t in sp["x_lock"])
+    P.extend(emit_slide(f"Z (tilt) carriage lock M6 thumb screw {tag}", t) for t in sp["z_lock"])
+    P.extend(emit_slide(f"X-carriage hanger spin lock M6 thumb screw {tag}", t) for t in sp["spin_lock"])
     P.append(emit_slide(f"Z-bar spacer J1 (carriage plate → green bar) {tag}", sp["z_spacer"]))
     P.append(emit_slide(f"Output stub 3/8 (U-joint → corner plate) {tag}", sp["output_stub"]))
     P.append(emit_slide(f"Corner plate 304 SS (U-joint mount — angle frame → U-joint) {tag}", sp["corner_plate"]))
@@ -534,7 +552,8 @@ def movement(corner="BL", two_way=False):
     green_way = "\n".join([emit_slide(f"Vertical Z cross-slide (TILT, green) (Movement {corner})", sp["green"]),
                            emit_slide(f"Z-bar spacer J1 (Movement {corner})", sp["z_spacer"])])
     purple_way = "\n".join([emit_slide(f"Horizontal X cross-slide (SWING, purple) (Movement {corner})", sp["purple"]),
-                            emit_slide(f"Z (tilt) carriage (Movement {corner})", sp["z_carriage"])])
+                            emit_slide(f"Z (tilt) carriage (Movement {corner})", sp["z_carriage"])]
+                           + [emit_slide(f"Z (tilt) carriage lock M6 thumb screw (Movement {corner})", t) for t in sp["z_lock"]])
     if swing_corner:   # the X carriage slides along the purple way; green + Z carriage + purple stay on the skate
         deploy_rail, perp_slide = green_way + "\n" + purple_way, ""
     else:              # the Z carriage slides along the green way, carrying the purple way
@@ -560,6 +579,7 @@ def movement(corner="BL", two_way=False):
     floatp = [
         perp_slide,
         emit_slide(f"X (swing) carriage (Movement {corner})", sp["x_carriage"]),
+        *[emit_slide(f"X (swing) carriage lock M6 thumb screw (Movement {corner})", t) for t in sp["x_lock"] + sp["spin_lock"]],
         emit_slide(f"X-carriage hanger 304 (Movement {corner})", sp["hanger"], alpha=GHOST),
         *[emit_slide(f"Hanger bolt M5 (Movement {corner})", hb, alpha=GHOST) for hb in sp["hanger_bolts"]],
         emit_slide(f"U-joint input yoke (Movement {corner})", sp["ujoint_in"], alpha=GHOST),
@@ -756,7 +776,8 @@ def plane_zcar(cx, fcx, fz, zc, cin, isb, yc):
     sp = corner_slide_parts(cx, fcx, fz, cin, isb, yc, zc)
     t = f"({int(fcx)},{int(fz)})"
     return "\n".join([emit_slide(f"Z (tilt) carriage {t}", sp["z_carriage"]),
-                      emit_slide(f"Horizontal X cross-slide way (purple) {t}", sp["purple"])])
+                      emit_slide(f"Horizontal X cross-slide way (purple) {t}", sp["purple"])]
+                     + [emit_slide(f"Z (tilt) carriage lock M6 thumb screw {t}", q) for q in sp["z_lock"]])
 
 
 def plane_joint(cx, fcx, fz, zc, cin, isb, yc):
@@ -767,7 +788,7 @@ def plane_joint(cx, fcx, fz, zc, cin, isb, yc):
     return "\n".join(emit_slide(f"{lbl} {t}", sp[key]) for key, lbl in (
         ("ujoint_in", "U-joint input yoke"), ("input_stub", "Input stub 3/8"), ("spin_bush", "Spin bushing 3/8in"), ("collar", "Shaft collar 3/8in"),
         ("hanger", "X-carriage hanger 304"), ("x_carriage", "X (swing) carriage"))) + "\n" + "\n".join(
-        emit_slide(f"Hanger bolt M5 {t}", hb) for hb in sp["hanger_bolts"])
+        emit_slide(f"Hanger bolt M5 {t}", hb) for hb in sp["hanger_bolts"] + sp["x_lock"] + sp["spin_lock"])
 
 
 def _rot(axis, deg):

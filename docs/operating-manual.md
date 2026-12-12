@@ -306,13 +306,14 @@ The container arrives in transport mode: panel swung in and held by the two wall
 Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
 
 - [ ] 1.9.1 — At each corner, roll the **skate** along its U-channel to the target depth.
-- [ ] 1.9.2 — Slide the **Z and X cross-slides** to take up the arc.
+- [ ] 1.9.2 — Loosen the **X, Z and twist lock** thumb screws at each corner, then slide the **Z and X cross-slides** to take up the arc.
 - [ ] 1.9.3 — Throw the **cam clamp** to lock the skate.
   - **Pure tilt:** TL + TR to one depth, BL + BR to another.
   - **Pure swing:** TL + BL together, TR + BR together.
   - **Back focus:** all four by the same amount.
   - **Compound (limited):** a coordinated set of four depths, inside the rail-depth limit (full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt allows <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->° swing; full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing allows <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->6.5<!-- END fact:film_plane_max_tilt_at_full_swing -->° tilt) — the table in [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
 - [ ] 1.9.4 — Check all four **cam clamps** are locked.
+- [ ] 1.9.5 — At each corner, tighten the **X, Z and twist lock** thumb screws.
 
 ## 5. Phase 2 — Loading the Image Plane
 **Time: ~45 minutes. Red safelight only (circuit D) — no white light, no daylight.**

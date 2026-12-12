@@ -1065,7 +1065,7 @@ def _stub_carrier(ax):
     spin bushing pressed into the 3/8in 304 hanger plate, and the set-screw collar behind it. The stub TURNS
     in the bushing — the third (twist) axis that combined tilt + swing needs; the yoke face and the collar
     hold it axially. The output end is fixed (keyed + set screw) through the frame leg + corner plate."""
-    ax.set_xlim(-6, 62); ax.set_ylim(-34, 66); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-6, 62); ax.set_ylim(-46, 66); ax.set_aspect("equal"); ax.axis("off")
     r, fl, T, cw, co = UJOINT_STUB_OD / 2, SPIN_BUSH_FLANGE_T, FP_HANGER_T, SHAFT_COLLAR_W, SHAFT_COLLAR_OD / 2
     y_uj, y_b = 0, 0.5
     y_h = y_b + fl; y_c = y_h + T + 0.5
@@ -1086,6 +1086,7 @@ def _stub_carrier(ax):
     ax.plot([y_h - 2, y_h + T / 2, y_h + T / 2, y_h + T + 2], [FP_HANGER_W / 2 + 9, FP_HANGER_W / 2 + 11, FP_HANGER_W / 2 + 7, FP_HANGER_W / 2 + 9], color=OUT, lw=0.8, zorder=6)
     leader(ax, y_h + T / 2, -14, 28, -30, f"304 hanger {FP_HANGER_T}mm plate — continues up to the X carriage\n(seated in its notch, 2× M5 flat-head — Sheet E6)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, y_c + cw, co - 3, 40, 22, "set-screw collar\n(McMaster 6462K14)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    ax.text(-6, -40, "17-4PH stub (E10). TWIST LOCK: an M6 thumb screw through the hanger edge onto a flat on the stub — set, then lock (F6).", fontsize=4.8, color=OUT, ha="left", va="top", **FONT)
     ax.text(-6, 66, "INPUT STUB → HANGER (spin bearing)", fontsize=6.5, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
     ax.text(-6, 61.5, "section along the stub, to scale; yoke at left", fontsize=5.0, color=DIM, ha="left", va="top", **FONT)
 
@@ -2859,7 +2860,9 @@ def sheet_f5():
         f"3. Z carriage: {zw:.2f} × {zd:.2f} × {zh:.1f}mm, an open U wrapping the edge-on green Z way; the outboard side is open to clear the "
         "J1 spacer that holds the way off the skate carriage plate (F3/F4).",
         "4. J2 (purple bar end → Z carriage, 4× M8 per the parts list) has no joint geometry yet — to be detailed before fabrication.",
-        "5. Break all edges 0.5mm. General tolerance ±0.2mm; slot widths +0.1/−0mm over the pads. Corner = TL shown; the other three are identical (mirror the notch side for R corners).",
+        "5. LOCKS: M6 tapped through the X carriage FRONT wall onto the purple way (centered on the bar), and through the Z carriage INBOARD wall "
+        "onto the green way (mid-height) — each takes a 99607A293 knurled thumb screw. Set the pose, then lock; the gibs only drag.",
+        "6. Break all edges 0.5mm. General tolerance ±0.2mm; slot widths +0.1/−0mm over the pads. Corner = TL shown; the other three are identical (mirror the notch side for R corners).",
     ]
     _fab_sheet("F5", "film-plane-f5.png", "X (swing) + Z (tilt) carriages — notched X block, open-U Z block, slots, M5 + J2 faces",
                [([0.04, 0.40, 0.36, 0.52], (-30, L + 70), (-30, D + 40), "A — X CARRIAGE, PLAN (notch at the back)", xplan),
@@ -2882,6 +2885,8 @@ def sheet_f6():
         _hole(ax, Wd / 2, bore_z, bore_d / 2)
         for dx in (-15, 15):
             _hole(ax, Wd / 2 + dx, bolt_z, 2.75, csk=True)
+        ax.plot([0, Wd / 2 - bore_d / 2], [bore_z, bore_z], color=OUT, lw=0.8, ls=(0, (4, 2)), zorder=5)   # M6 twist-lock tapped hole (hidden)
+        leader(ax, Wd * 0.2, bore_z, -12, bore_z + 34, "M6 tapped from the edge into the bore\n(twist-lock thumb screw)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         for x, y in ((Wd / 2, bore_z), (Wd / 2 - 15, bolt_z), (Wd / 2 + 15, bolt_z)):
             ax.plot([x, x], [y, -14], **WIT); ax.plot([x, -14], [y, y], **WIT)
         draw_dim_h(ax, 0, Wd, -26, f"{Wd:g}mm", fs=5.8, font=FONT, above=False)
@@ -2905,7 +2910,9 @@ def sheet_f6():
         "2. The carriage end seats in the X carriage's notch (F5) — its edges bear on the notch cheeks — and 2× M5 flat-head screws "
         "pull it down; countersinks on the BACK face (the deepest point: ~2.6mm to the back wall at full depth, so heads must sit flush).",
         "3. Set-screw collar (McMaster 6462K14) on the stub behind the plate holds it axially.",
-        "4. Break edges 0.5mm; general tolerance ±0.2mm; bore position ±0.1mm to the countersink pair.",
+        "4. TWIST LOCK: M6 tapped from the plate's OUTBOARD edge into the bushing bore, on the bore's centre line (~17mm deep), for an M6 × 25 "
+        "knurled thumb screw onto a flat on the input stub — set the pose, then lock the in-plane twist. Drill it through the bushing after pressing it in.",
+        "5. Break edges 0.5mm; general tolerance ±0.2mm; bore position ±0.1mm to the countersink pair.",
     ]
     _fab_sheet("F6", "film-plane-f6.png", "X-carriage hanger plate — 3/8in 304, spin-bushing bore + 2× countersunk M5",
                [([0.06, 0.36, 0.55, 0.58], (-40, Wd + 90), (-40, Hh + 20), "A — FACE (from the U-joint side)", face),

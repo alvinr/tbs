@@ -34,7 +34,7 @@ The mounting sequence is [Operating Manual §2.2](operating-manual.md).
 
 ## 3. Mechanism
 
-![Muslin magnetic mount — Sheet 6](assets/film-plane-sheet6.png)
+![Muslin magnetic mount — Sheet E9](assets/film-plane-e9.png)
 
 ### 3.1 Receptive Strip
 

@@ -78,7 +78,7 @@ def render_png(path=None):
     C_OUT, C_CL, C_DIM, C_ALU = "#1A1A1A", "#2060A0", "#404040", "#C8D8E8"
     C_OK, C_BAD, C_LD = "#1E7A34", "#B22222", "#B8860B"
     FT = dict(family="DejaVu Sans Mono")
-    path = path or os.path.join(getattr(c, "DIAGRAMS_DIR", "diagrams"), "film-plane-sheet10.png")
+    path = path or os.path.join(getattr(c, "DIAGRAMS_DIR", "diagrams"), "film-plane-e10.png")
 
     m = moving_mass_kg(); W = m * G; P = W / 4.0
     zr, xr = travel_required()
@@ -182,7 +182,7 @@ def render_png(path=None):
              "DECISION: bars mounted DEEP (strong axis)", fontsize=9, color=C_DIM, ha="center", **FT)
     # ── standard title block (bottom) — consistent with the other film sheets ──
     ax_tb = fig.add_axes([0.03, 0.012, 0.94, 0.062]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
-    title_block(ax_tb, "SHEET 10 OF 18", drawing_title="MOVEABLE FILM PLANE",
+    title_block(ax_tb, "SHEET E10 OF E10", drawing_title="MOVEABLE FILM PLANE",
                 subtitle="Corner load case (Phase 1c) — cross-slide travel verification + bending safety factor",
                 scale_note="Analysis (mm)", doc_id="TBS-FM01 · Film Plane Mechanism", height=0.75)
     fig.savefig(path, dpi=c.DIAGRAM_DPI, facecolor="white", bbox_inches="tight")

@@ -249,7 +249,7 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
         P.append(draw.ruby_cylinder(f"Wheel axle Ø10{suffix} {int(ry)}", wax0, ry, rz, 5, max(r_x0 + r_len, inb + 6) - wax0, color=C_CROSS, axis="x"))
         P.append(draw.ruby_cylinder(f"Keeper roller Ø20 (anti-lift / anti-tip){suffix} {int(ry)}", kx, ry, kz, 10, 12, color=C_CAR, axis="x"))
         P.append(draw.ruby_cylinder(f"Keeper axle Ø8{suffix} {int(ry)}", min(kx, inb), ry, kz, 4, abs(inb - kx) + 10, color=C_CROSS, axis="x"))
-    # Carriage plate — the ONE fabricated part, CARRIAGE_PLATE_W×H×T (×4 identical; Sheet 3 View A fab truth).
+    # Carriage plate — the ONE fabricated part, CARRIAGE_PLATE_W×H×T (×4 identical; Sheet E5 View A fab truth).
     # Z-DATUM = the keeper row (topmost feature, kz): the plate top sits CARRIAGE_PLATE_KEEPER_EDGE above it
     # and the plate extends DOWN CARRIAGE_PLATE_H toward the film corner — the SAME 185mm part at every corner.
     # At a TOP corner it grows INTO the film (not up past the rail), so it clears the ceiling. Centered on the
@@ -403,7 +403,7 @@ def film_plane():
     # The film plane is NOT a bare sheet butted to the corner brackets. It is a rigid ACM BACKING captured in a
     # 2x2 6061 Al angle PERIMETER FRAME (plain 6061-T6, 2"×2"×1/8" — an EXPENDABLE part; plain Al in the
     # splash-not-immersed cyanotype zone, replaced on pitting, chosen over 304 SS for weight + cost):
-    # the ACM seats against the frame's in-plane leg; the muslin is clamped onto the ACM by spring clips on the upstand (Sheet 6); and
+    # the ACM seats against the frame's in-plane leg; the muslin is clamped onto the ACM by spring clips on the upstand (Sheet E9); and
     # the frame's four CORNERS bolt onto the frame
     # 304 SS corner plates — which carry it through the U-joint to the cross-slides. So the load path is
     # ACM → angle frame → 304 SS corner plate → U-joint, never a butt joint. The corner plate is STEEL
@@ -527,7 +527,7 @@ def movement(corner="BL", two_way=False):
     # tilt. U-joint box = (cx-12, ty-4, fz-14, 24³) → centre = (cx, ty+8, fz-2).
     pivot = (fcx + cin * FP_UJ_INSET, ty + CORNER_PLATE_T + 1 + UJOINT_LEN / 2, fz + sz * FP_UJ_INSET)   # the U-joint centre (corner_slide_parts)
     px, py, pz = pivot
-    # Per Sheet 3 EACH corner carries BOTH cross-slides (green Z + purple X). The ACTIVE one (green for tilt,
+    # Per Sheet E5 EACH corner carries BOTH cross-slides (green Z + purple X). The ACTIVE one (green for tilt,
     # purple for swing) is the base WAY the stack floats along; the OTHER rides the stack. Both come from the
     # SHARED corner_slide_parts (single source with corner() + the whole-plane scenes).
     sp = corner_slide_parts(cx, fcx, fz, cin, is_bot, FP_Y, zc)
@@ -611,7 +611,7 @@ def movement_dc(sfx, carr, floatp, panel, pivot, dy_fwd, deploy, rot_attr, rot_v
     ldx = 300 if sfx[1] == "L" else -300               # L=left → +X, R=right → -X
     ldz = 300 if sfx[0] == "B" else -300               # B=bottom → +Z, T=top → -Z
     return f'''
-# ═══ Movement — {sfx} corner (Sheet 3 model): ONE click — the depth-rail ROLL drives the {rot_label};
+# ═══ Movement — {sfx} corner (Sheet E5 model): ONE click — the depth-rail ROLL drives the {rot_label};
 # the {dep_color} cross-slide takes up the small foreshortening. One coordinated motion. ═══
 mvpan_{sfx} = model.definitions.add("Panel tilt {sfx}")
 ents = mvpan_{sfx}.entities
@@ -639,7 +639,7 @@ mvp_{sfx}_inst.set_attribute(da, "_move_access", "VIEW")
 mvp_{sfx}_inst.set_attribute(da, "_move_label", "{sfx}: depth-roll drives the {rot_label} ({dep_color} cross-slide absorbs foreshortening)")
 mvp_{sfx}_inst.set_attribute(da, "onclick", 'ANIMATE("move", {onclick_vals})')
 mvp_{sfx}_inst.set_attribute(da, "_onclick_access", "NONE")
-# carriage ROLLS along the depth rail (Y) — the DRIVER of {rot_label} (Sheet 3); one coordinated motion
+# carriage ROLLS along the depth rail (Y) — the DRIVER of {rot_label} (Sheet E5); one coordinated motion
 [mvo_{sfx}, mvo_{sfx}_inst].each do |e|
   e.set_attribute(da, "_name", "Carriage{sfx}"); e.set_attribute(da, "_lengthunits", "MILLIMETERS"); e.set_attribute(da, "drive", 0.0); e.set_attribute(da, "y", 0.0)
 end
@@ -741,7 +741,7 @@ def plane_carriage(cx, fz, zc, cin, isb, yc):
     for ry in RY:
         P.append(draw.ruby_cylinder(f"Acetal skate wheel Ø32 {t} {int(ry)}", cx - 8, ry, rz, 16, 16, color=C_CAR, axis="x"))
     # Carriage plate — the ONE fabricated part, CARRIAGE_PLATE_W×H×T (IDENTICAL to corner_skate_parts;
-    # Sheet 3 View A). Datum'd to the keeper row, extends DOWN CARRIAGE_PLATE_H toward the film corner.
+    # Sheet E5 View A). Datum'd to the keeper row, extends DOWN CARRIAGE_PLATE_H toward the film corner.
     P.append(draw.ruby_box(f"Carriage plate {t}", inb - CARRIAGE_PLATE_T / 2, (RY[0] + RY[1]) / 2 - CARRIAGE_PLATE_W / 2, kz + CARRIAGE_PLATE_KEEPER_EDGE - CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, color=C_CAR))
     # the two cross-slide ways, RAIL-ALIGNED (fixed to the carriage) — SHARED (corner_slide_parts); the
     # U-joint (in the frame) rides them, so they keep their positions and the frame moves relative to them.

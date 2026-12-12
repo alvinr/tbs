@@ -42,41 +42,45 @@
 
 ## 6. Film Plane Mechanism
 
-![TBS-001 Film Plane Mechanism — Sheet 1: Plan View, 4-Corner Rail Layout](assets/film-plane-sheet1.png)
+### Explain — how the mechanism works (FM-E)
 
-![TBS-001 Film Plane Mechanism — Sheet 2: Tilt Elevation and Swing Cross-Section](assets/film-plane-sheet2.png)
+![TBS-001 Film Plane — Sheet E1: Plan View, 4-Corner Rail Layout](assets/film-plane-e1.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 3: Corner Mechanism Detail (slide-and-clamp + U-joint)](assets/film-plane-sheet3.png)
+![TBS-001 Film Plane — Sheet E2: System Elevation, Front](assets/film-plane-e2.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 4: U-Joint Sections](assets/film-plane-sheet4.png)
+![TBS-001 Film Plane — Sheet E3: Tilt Elevation and Swing Cross-Section](assets/film-plane-e3.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 5: Movement Specification and BOM](assets/film-plane-sheet5.png)
+![TBS-001 Film Plane — Sheet E4: Movement Specification](assets/film-plane-e4.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 6: Muslin Magnetic Mount (receptive strip + disc magnets)](assets/film-plane-sheet6.png)
+![TBS-001 Film Plane — Sheet E5: Corner Mechanism (skate, ways, U-joint, spin bearing)](assets/film-plane-e5.png)
+
+![TBS-001 Film Plane — Sheet E6: Corner Connection — U-joint in the Corner Plate, Ways Outside the Frame Sweep](assets/film-plane-e6.png)
+
+![TBS-001 Film Plane — Sheet E7: Rail Mounting + Transport Drop-In](assets/film-plane-e7.png)
+
+![TBS-001 Film Plane — Sheet E8: Far-Left (Rear) Rail Bracket → Pivot Post + Far Wall](assets/film-plane-e8.png)
+
+![TBS-001 Film Plane — Sheet E9: Muslin Magnetic Mount](assets/film-plane-e9.png)
 
 ![TBS-001 Muslin Magnet Layout — all four edges at 150mm (Operating Manual §2.2)](assets/film-plane-muslin-magnet-layout.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 7: System Schematic, Front Elevation](assets/film-plane-sheet7.png)
+![TBS-001 Film Plane — Sheet E10: Corner Load Case](assets/film-plane-e10.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 9: Frame + ACM ↔ U-joint ↔ X-Slide Connection Detail](assets/film-plane-sheet9.png)
+### Fabrication pack — one part per sheet, for the fabricator (FM-F)
 
-![TBS-001 Film Plane Mechanism — Sheet 10: Corner Load Case (cross-slide travel + bending SF)](assets/film-plane-sheet10.png)
+![TBS-001 Film Plane — Sheet F1: Corner Assembly (Exploded) + Fastener Schedule + BOM](assets/film-plane-f1.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 11: Far-Left (Rear) Rail Bracket → Pivot-Post + Far-Wall Attachment](assets/film-plane-sheet11.png)
+![TBS-001 Film Plane — Sheet F2: Depth Rail (3×1½ 6061 U-Channel)](assets/film-plane-f2.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 12: Corner Assembly (Exploded) + Fastener Schedule](assets/film-plane-sheet12.png)
+![TBS-001 Film Plane — Sheet F3: Acetal Skate + Carriage Plate](assets/film-plane-f3.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 13: Depth Rail (3×1½ 6061 U-Channel) Fabrication Detail](assets/film-plane-sheet13.png)
+![TBS-001 Film Plane — Sheet F4: Cross-Slide Bars (Z + X) + J1 Spacer](assets/film-plane-f4.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 14: Acetal Skate (4-Wheel) Fabrication Detail](assets/film-plane-sheet14.png)
+![TBS-001 Film Plane — Sheet F7: 304 Corner Gusset (flat L-plate)](assets/film-plane-f7.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 15: Cross-Slide Stack (Z + X) Fabrication Detail](assets/film-plane-sheet15.png)
+![TBS-001 Film Plane — Sheet F8: Film-Plane Frame Weldment (2×2×⅛ 6061 Angle)](assets/film-plane-f8.png)
 
-![TBS-001 Film Plane Mechanism — Sheet 16: 304 Corner Angle (Stock 4×4×¼) Fabrication Detail](assets/film-plane-sheet16.png)
-
-![TBS-001 Film Plane Mechanism — Sheet 17: Film-Plane Frame Weldment (2×2×⅛ 6061 Angle) Fabrication Detail](assets/film-plane-sheet17.png)
-
-![TBS-001 Film Plane Mechanism — Sheet 18: Wall-Seat Saddle (ICP-11) Fabrication Detail](assets/film-plane-sheet18.png)
+![TBS-001 Film Plane — Sheet F9: Wall-Seat Saddle (ICP-11)](assets/film-plane-f9.png)
 
 ### Corner Joint — Design Study
 
@@ -85,8 +89,6 @@
 ![TBS-001 Corner-Joint Design Study — A: Gimbal (two offset through-pins, each in double shear)](assets/film-joint-study-gimbal.png)
 
 ![TBS-001 Corner-Joint Design Study — B: U-Joint (cross/spider between two yokes)](assets/film-joint-study-ujoint.png)
-
----
 
 ## 7. Pinhole Disc Holder (Front Board)
 

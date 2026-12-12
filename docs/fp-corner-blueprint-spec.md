@@ -41,19 +41,19 @@ _(The TODO's "Ruland US12-6-6-SS" is stale — the U-joint was changed to Belden
 - Rail **scheme**: adopt the 3D model's **two-orientation** build as the design of record (bottom web-vertical weight / top flat guide); fix the report/parts "uniform, one skate rides inside each" wording; drop stale "4×2" / "V-trolley" / "trolley" comments in constants + model.
 
 **1b. Promote/add constants to `tbs_constants.py`** (so the drawing is parametric, can't drift):
-- Promote `XSLIDE_Z_TRAVEL` / `XSLIDE_X_TRAVEL` / `XSLIDE_STROKE` / `XSLIDE_N` from **`reserved` → firm**. **FIRM (2026-08-13):** travel verified vs geometry on Sheet 10 — Z = (FP_H/2)(1−cos 40°) = 245 mm, X = (FP_W/2)(1−cos 28°) = 257 mm (exact match).
+- Promote `XSLIDE_Z_TRAVEL` / `XSLIDE_X_TRAVEL` / `XSLIDE_STROKE` / `XSLIDE_N` from **`reserved` → firm**. **FIRM (2026-08-13):** travel verified vs geometry on Sheet E10 — Z = (FP_H/2)(1−cos 40°) = 245 mm, X = (FP_W/2)(1−cos 28°) = 257 mm (exact match).
 - **New:** `XSLIDE_BAR_W=38.1`, `XSLIDE_BAR_T=6.35` (cross-slide bar section); `XSLIDE_UHMW_T`, `XSLIDE_GIB_*`.
 - **New:** `UJOINT_BORE=9.53`, `UJOINT_OD=19.05`, `UJOINT_ANGLE=45`, `UJOINT_LEN` (from the Belden datasheet).
 - **New:** `SKATE_ROLLER_OD=32`, `SKATE_KEEPER_OD=20`, `SKATE_AXLE_OD=10`, skate roller spacing / carriage-plate W×H×T.
 - **New:** `CORNER_PLATE_W=203.2`, `CORNER_PLATE_H=152.4`, `CORNER_PLATE_T=6.35`, bend line + leg lengths.
 - **New:** hole **PCDs / edge distances** — see Phase 2 (designed, then captured as constants).
 
-**1c. Firm the load — DONE (2026-08-13; `fp_corner_load.py` → Sheet 10).** Per-corner load = W/4 = **124 N**
+**1c. Firm the load — DONE (2026-08-13; `fp_corner_load.py` → Sheet E10).** Per-corner load = W/4 = **124 N**
 (moving mass ~51 kg, weight model). Governing case = the horizontal X (swing) slide in bending at full
 257 mm extension (the Z slide takes gravity axially, so it doesn't bend). **DECISION: the
 cross-slide bars are mounted DEEP** — the 38.1 mm dimension in the load direction — giving σ ≈ 21 MPa,
 **SF ≈ 10**, δ ≈ 0.1 mm. Flat mounting is marginal (SF ≈ 1.7, fails under a 2× dynamic/asymmetry factor)
-and is NOT used. See Sheet 10 (`film-plane-sheet10.png`).
+and is NOT used. See Sheet E10 (`film-plane-e10.png`).
 
 ## Phase 2 — Dimensioned drawing upgrades
 
@@ -61,15 +61,15 @@ and is NOT used. See Sheet 10 (`film-plane-sheet10.png`).
 base, U-joint bore); **design** the patterns on our fab plates (carriage plate, L-plate, cross-slide
 mounts) to ≥2×Ø edge distance, then capture all as constants (Phase 1b).
 
-- **Sheet 3** (corner carriage detail) → add hole PCDs + edge distances for the skate rollers/axles,
+- **Sheet E5** (corner carriage detail) → add hole PCDs + edge distances for the skate rollers/axles,
   carriage plate, and U-channel capture; add datum flags; dimension roller spacing.
-- **Sheet 4** (rail mounting + transport drop-in) → dimension the rail-end mount, the transport
+- **Sheet E7** (rail mounting + transport drop-in) → dimension the rail-end mount, the transport
   drop-in bridge, and the right-flange bolt pattern (PCD/edge distance).
 - **Sheet 8** (frame-corner ↔ cross-slide + J1–J5) → dimension the cross-slide **bar section + travel
   + gib/UHMW**; complete J1–J5 (below).
-- **Sheet 9** (frame + ACM ↔ U-joint ↔ X-slide) → make it a **dimensioned fabrication section**;
+- **Sheet E6** (frame + ACM ↔ U-joint ↔ X-slide) → make it a **dimensioned fabrication section**;
   add the **U-joint envelope** and the **L-plate bend** (bend line, radius, leg lengths, PCDs).
-- **NEW Sheet 10** (guide/top corner) → the mirror: rail laid flat, skate as guide (no load path),
+- **NEW Sheet E10** (guide/top corner) → the mirror: rail laid flat, skate as guide (no load path),
   same cross-slide/U-joint stack — call out only the **deltas** from the weight corner.
 
 ## Phase 3 — Fastener schedule (complete J1–J5)
@@ -92,7 +92,7 @@ block (general ±, then per-feature GD&T where it matters).
   cost move; new constants = no cost move).
 - Re-send the `film-plane-mechanism.skp` model so its (currently hardcoded) corner geometry reads the
   new constants; reconcile depmap §3.1.
-- Run the gates (`lint.py`, `check_consistency.py`), gallery + registration for the new Sheet 10.
+- Run the gates (`lint.py`, `check_consistency.py`), gallery + registration for the new Sheet E10.
 - Tick the milestone sub-items in `TODO.md`; RELEASE `[Unreleased]`.
 
 ## Acceptance criteria
@@ -112,8 +112,8 @@ reacts the plane's tip-force, not gravity). The transport swing does not constra
 are transport drop-ins (removed for the ~56° swing; door clearance `SWUNG_DOOR_CLEARANCE_MM`=29mm is
 unaffected).
 
-**The old Sheet 10 was reverted** (commit on this branch): its wheels-under-web section was wrong and it
-added nothing over Sheet 3 but a deltas note.
+**The old Sheet E10 was reverted** (commit on this branch): its wheels-under-web section was wrong and it
+added nothing over Sheet E5 but a deltas note.
 
 **FP_H reconciliation — the key result: NO `FP_H` change, NO headline cascade.** The flat top rail was
 letting the 3D model draw the film ~36 mm *taller* than the official constant ever claimed — a latent
@@ -138,12 +138,12 @@ slack exists between `RAIL_OFF_TOP`→2244 and `FP_H`→2254; optional future cl
 2. **Docs/comments** — "top laid FLAT / inverted-U / wheels under web" → "top web-vertical, captured guide
    skate (rollers grip both flanges; reacts tip-force, not gravity)" in `component-dependency-map.md`,
    `film-plane-mechanism-report.md`, and the model comments.
-3. **2D** — the guide-corner coverage folds into Sheet 3 as a captured-skate note (not a separate Sheet 10).
+3. **2D** — the guide-corner coverage folds into Sheet E5 as a captured-skate note (not a separate Sheet E10).
 4. **No** `FP_H` change (verified), so no cascade to facts/optics/ACM/muslin/weight/CLAUDE.md.
 
 ## Open items to settle during design
 
-- ~~Exact travel values for the promoted `XSLIDE_*`~~ **DONE 2026-08-13** — verified vs geometry (Sheet 10): Z 245 / X 257 mm.
-- ~~Belden U-joint booted length + bolt/key detail~~ **DONE 2026-08-13.** Reviewed the plain `UJ-SS750x375` datasheet (`eng-specs/UJ-SS750x375__ZE41.pdf`) — OD 19.05 / length 68.3 / yoke 34.2 / hub 24.1 / 45° confirmed — but it has no keyway/set-screw, so **selected the retained variant: Belden SSNBUJ750x3/8KB (Grainger 41D816, $252.13 ea)** — 3/8″ **keyway bore (3/32×3/64 key) + set screw**, needle-bearing, stainless, 45° max, and **factory-booted** (integral bellows `UJOINT_BOOT_OD` 32.54 / `UJOINT_BOOT_LEN` 31.75 — no separate boot). Cascaded to constants / parts (fp-ujoint + fp-ujoint-key, boot line dropped) / costing (+~$403) / Sheets 3·8·9 / report. (3D model label re-send pending.)
-- ~~Carriage-plate hole pattern~~ **DONE 2026-08-13** — plate firmed at **80×185×6mm 6061-T6** (`CARRIAGE_PLATE_*`, min 171 for keeper edge distance, rounded up to 185 per the 5mm cut rule); pattern **4× Ø10 stub-axle (40×38) + 4× M8 J1 + 2× M4 cam**, all ≥2×Ø from edges; drawn on Sheet 3 View A + firmed in `parts.py` fp-carriage-plate. (L-plate/corner-plate pattern already in `CORNER_PLATE_HOLE_*`.)
-- ~~Per-corner load + cross-slide bending SF~~ **DONE 2026-08-13** (Sheet 10): 124 N/corner; bars mounted **DEEP** → SF ≈ 10 (flat 1.7, not used).
+- ~~Exact travel values for the promoted `XSLIDE_*`~~ **DONE 2026-08-13** — verified vs geometry (Sheet E10): Z 245 / X 257 mm.
+- ~~Belden U-joint booted length + bolt/key detail~~ **DONE 2026-08-13.** Reviewed the plain `UJ-SS750x375` datasheet (`eng-specs/UJ-SS750x375__ZE41.pdf`) — OD 19.05 / length 68.3 / yoke 34.2 / hub 24.1 / 45° confirmed — but it has no keyway/set-screw, so **selected the retained variant: Belden SSNBUJ750x3/8KB (Grainger 41D816, $252.13 ea)** — 3/8″ **keyway bore (3/32×3/64 key) + set screw**, needle-bearing, stainless, 45° max, and **factory-booted** (integral bellows `UJOINT_BOOT_OD` 32.54 / `UJOINT_BOOT_LEN` 31.75 — no separate boot). Cascaded to constants / parts (fp-ujoint + fp-ujoint-key, boot line dropped) / costing (+~$403) / Sheets E5·8·9 / report. (3D model label re-send pending.)
+- ~~Carriage-plate hole pattern~~ **DONE 2026-08-13** — plate firmed at **80×185×6mm 6061-T6** (`CARRIAGE_PLATE_*`, min 171 for keeper edge distance, rounded up to 185 per the 5mm cut rule); pattern **4× Ø10 stub-axle (40×38) + 4× M8 J1 + 2× M4 cam**, all ≥2×Ø from edges; drawn on Sheet E5 View A + firmed in `parts.py` fp-carriage-plate. (L-plate/corner-plate pattern already in `CORNER_PLATE_HOLE_*`.)
+- ~~Per-corner load + cross-slide bending SF~~ **DONE 2026-08-13** (Sheet E10): 124 N/corner; bars mounted **DEEP** → SF ≈ 10 (flat 1.7, not used).

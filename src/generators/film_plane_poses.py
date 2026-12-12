@@ -11,7 +11,6 @@ here instead of drawing an impossible render.
   python3 src/generators/film_plane_poses.py            # check the doc tables (exit 1 if stale)
   python3 src/generators/film_plane_poses.py --inject   # rewrite them
 """
-import math
 import os
 import re
 import sys

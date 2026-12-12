@@ -1,6 +1,10 @@
 routing-sources-sha: d0352df39acd
-model=film-plane-mechanism  pipes=68 solids=532  interferences=0
-pipe-on-pipe crossings=0
+model=film-plane-mechanism  pipes=96 solids=532  interferences=0
+pipe-on-pipe crossings=2
+  PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4574,2268,177)  centerline 11mm < 16mm
+  PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4574,2268,2265)  centerline 11mm < 16mm
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
 valve clashes (body, union nut, handle, closed-handle sweep)=0

@@ -62,7 +62,8 @@ ZCAR = re.compile(r"^(Z \(tilt\) carriage|Horizontal X)")
 DESIGNED = [("Output stub", "U-joint"),        # the U-joint flexes about the output stub by design
             ("Corner plate", "U-joint"),       # its output yoke turns WITH the plate (1mm gap); only the input half stays put
             ("U-joint output yoke", "U-joint input yoke"),   # the two yokes flex about the joint centre
-            ("Z (tilt) carriage", "Vertical Z"), ("Z (tilt) carriage", "Z-bar spacer")]   # the Z carriage rides its way
+            ("Z (tilt) carriage", "Vertical Z"), ("Z (tilt) carriage", "Z-bar spacer"),   # the Z carriage rides its way
+            ("Z (tilt) carriage", "Z-bar screw")]   # flush flat-heads in the bar face it rides over (the box test ignores its open U)
 REGION = 450                                   # mm around the U-joint centre that can meet this corner's frame
 
 

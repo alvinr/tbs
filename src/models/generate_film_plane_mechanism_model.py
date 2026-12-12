@@ -49,7 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
-from tbs_constants import (C_WID, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
+from tbs_constants import (C_WID, FP_J1_SPACER_TRIM, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z, FP_BRIDGE_T, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
                            C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR,
                            C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT)
 
@@ -245,9 +245,17 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
     if zc is not None:                                   # J1 spacer: carriage plate → green way, over their shared Z span
         kz = zc + CD_BOT / 2 - HB_T - 10
         pl = (kz + CARRIAGE_PLATE_KEEPER_EDGE - CARRIAGE_PLATE_H, kz + CARRIAGE_PLATE_KEEPER_EDGE)
-        z0, z1 = max(pl[0], min(g_top, g_end)), min(pl[1], max(g_top, g_end))
+        z0, z1 = pl[0] + FP_J1_SPACER_TRIM, pl[1]        # ONE identical spacer at every corner; bottom trimmed clear of the BR walkway grating
         sx = xr(inb + cin * CARRIAGE_PLATE_T / 2, g_out)
-        parts["z_spacer"] = ("box", sx[0], gy0 + bar_w / 2 - 10, z0, sx[1], 20, z1 - z0, C_CAR, None)
+        pcy = ty + 33                                    # carriage-plate centre (Yd) = the J1 pattern centre (corner_skate_parts RY)
+        parts["z_spacer"] = ("box", sx[0], pcy - FP_J1_SPACER_W / 2, z0, sx[1], FP_J1_SPACER_W, z1 - z0, C_CAR, None)
+        zj = pl[0] + 40                                  # J1 rows centre: 40mm up from the plate's bottom edge (same part at every corner, Sheet F3)
+        p_rail = inb - cin * CARRIAGE_PLATE_T / 2        # plate rail-side face — J1 flat-heads go in from here, flush
+        parts["j1_screws"] = [("cyl", min(p_rail, p_rail + cin * 12), pcy + dy, zj + dz, 4, 12, None, C_STEEL, "x")
+                              for dy in (-CARRIAGE_J1_SP_YD / 2, CARRIAGE_J1_SP_YD / 2) for dz in (-CARRIAGE_J1_SP_Z / 2, CARRIAGE_J1_SP_Z / 2)]
+        gbar_end = min(g_top, g_end) if sz > 0 else max(g_top, g_end)
+        parts["zbar_screws"] = [("cyl", min(g_in, g_in - cin * 12), gy0 + bar_w / 2, gbar_end + sz * d, 3, 12, None, C_STEEL, "x")
+                                for d in FP_ZBAR_SCREW_Z]
     return parts
 
 
@@ -389,16 +397,16 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         # not the screw); a retaining SCREW into the STUB just holds it — drops straight in, then lock
         # BRIDGE welded to the REMOVABLE bears ON TOP of the stub (gravity-held) + a locating PIN (flush to the
         # inner-rail top) + a short bottom support bridge (~64mm) — web-vertical, SAME both corners.
-        P.append(draw.ruby_box(f"Top bridge 304 (bolted to REMOVABLE, bears on stub, ON TOP) {tag}", cx - CW_BOT / 2, LEFT_CUT_YD - 60, zc + CD_BOT / 2, CW_BOT, 150, 12, color=C_STEEL))
+        P.append(draw.ruby_box(f"Top bridge 304 (bolted to REMOVABLE, bears on stub, ON TOP) {tag}", cx - CW_BOT / 2, LEFT_CUT_YD - 60, zc + CD_BOT / 2, CW_BOT, 150, FP_BRIDGE_T, color=C_STEEL))
         tf0 = zc + CD_BOT / 2 - HB_T                       # top flange underside (keeper track)
         for by in FP_BRIDGE_SCREW_YD_TOP:                     # M6 flat-head UP from inside the channel (flush on the keeper track), nyloc on top
             P.append(draw.ruby_cylinder(f"Bridge screw M6 flat-head (flush) {tag} {by}", cx, LEFT_CUT_YD + by, tf0, 3, 25, color=C_STEEL, axis="z"))
-            P.append(draw.ruby_cylinder(f"Bridge nut M6 nyloc {tag} {by}", cx, LEFT_CUT_YD + by, zc + CD_BOT / 2 + 12, 5, 6, color="#6A6A72", axis="z"))
+            P.append(draw.ruby_cylinder(f"Bridge nut M6 nyloc {tag} {by}", cx, LEFT_CUT_YD + by, zc + CD_BOT / 2 + FP_BRIDGE_T, 5, 6, color="#6A6A72", axis="z"))
         P.append(draw.ruby_cylinder(f"Locating pin (bridge↔STUB, flush to inner-rail top) {tag}", cx, LEFT_CUT_YD + 45, zc + CD_BOT / 2 - HB_T, 5, HB_T + 12, color=C_STEEL, axis="z"))
-        P.append(draw.ruby_box(f"Bottom support bridge 304 (bolted under the STUB) {tag}", cx - CW_BOT / 2, LEFT_CUT_YD - 32, botf - 12, CW_BOT, 64, 12, color=C_STEEL))
+        P.append(draw.ruby_box(f"Bottom support bridge 304 (bolted under the STUB) {tag}", cx - CW_BOT / 2, LEFT_CUT_YD - 32, botf - FP_BRIDGE_T, CW_BOT, 64, FP_BRIDGE_T, color=C_STEEL))
         for by in FP_BRIDGE_SCREW_YD_BOT:                     # M6 flat-head DOWN from inside the stub (flush on the load-roller track), nyloc below
             P.append(draw.ruby_cylinder(f"Bridge screw M6 flat-head (flush) {tag} {by}", cx, LEFT_CUT_YD + by, botf + HB_T - 25, 3, 25, color=C_STEEL, axis="z"))
-            P.append(draw.ruby_cylinder(f"Bridge nut M6 nyloc {tag} {by}", cx, LEFT_CUT_YD + by, botf - 12 - 8, 5, 6, color="#6A6A72", axis="z"))
+            P.append(draw.ruby_cylinder(f"Bridge nut M6 nyloc {tag} {by}", cx, LEFT_CUT_YD + by, botf - FP_BRIDGE_T - 6, 5, 6, color="#6A6A72", axis="z"))
         # No floor post at the cut: the stub (Yd LEFT_CUT_YD→C_WID) is anchored at the pivot post (= film
         # far-left post) + the far wall, and the cut is only ~197mm cantilevered from it — the removable's
         # welded bridge BEARS on the stub, whose pivot-post anchor carries the reaction, so a floor post
@@ -448,6 +456,8 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     P.extend(emit_slide(f"Z (tilt) carriage lock lever M6 {tag}", t) for t in sp["z_lock"])
     P.extend(emit_slide(f"X-carriage hanger spin lock (none) {tag}", t) for t in sp["spin_lock"])
     P.append(emit_slide(f"Z-bar spacer J1 (carriage plate → green bar) {tag}", sp["z_spacer"]))
+    P.extend(emit_slide(f"J1 screw M8 flat-head (plate → spacer, flush) {tag}", q) for q in sp.get("j1_screws", []))
+    P.extend(emit_slide(f"Z-bar screw M6 flat-head (bar → spacer, flush) {tag}", q) for q in sp.get("zbar_screws", []))
     P.append(emit_slide(f"Output stub 3/8 (U-joint → corner plate) {tag}", sp["output_stub"]))
     P.append(emit_slide(f"Corner plate 304 SS (U-joint mount — angle frame → U-joint) {tag}", sp["corner_plate"]))
     P.extend(emit_slide(f"Frame-corner bolt M6 J5 (angle frame → corner plate) {tag}", fb) for fb in sp["frame_bolts"])

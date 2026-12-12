@@ -184,7 +184,7 @@ XSLIDE_BAR_T = 6.35    # cross-slide flat-bar thickness (mm) = 1/4"
 XSLIDE_Z_BAR_LEN = 510 # Z (tilt) slide bar cut length (mm) — 444mm max Z take-up inside the rail-depth combined limit (worst 40°+17°) + the 54mm carriage + its rest offset outside the film edge
 XSLIDE_X_BAR_LEN = 375 # X (swing) slide bar cut length (mm) — 291mm max X take-up inside the rail-depth combined limit (worst ~8°+27.5°) + the 60mm carriage + its ~15mm rest gap to the Z carriage
 XSLIDE_UHMW_T = 3.2    # UHMW self-lube pad thickness (mm, 1/8") between carriage and bar bearing faces
-XSLIDE_GIB_W  = 12     # adjustable gib width (mm) — brass-tipped taper strip on one bar edge (stock brass flat-bar width; 5mm-cut-rule exempt)
+XSLIDE_GIB_W  = 12.7   # adjustable gib width (mm) — ½ × ¼in 360 brass flat (McMaster 8954K411), on one bar edge
 XSLIDE_GIB_T  = 6.35   # gib thickness (mm) = 1/4"
 XSLIDE_CARR_WALL = 8   # cross-slide carriage wall thickness (mm) around the bar
 # Corner KINEMATIC clearance (2026-12-12): the frame turns about each corner's U-joint, so every part that does
@@ -262,13 +262,19 @@ _AXLE_CLIP_STACK = SKATE_AXLE_WASHER_T + SKATE_AXLE_CLIP_T + SKATE_AXLE_END
 SKATE_AXLE_LEN        = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_ROLLER_W / 2 + _AXLE_CLIP_STACK   # 43.6 load axle
 SKATE_KEEPER_AXLE_LEN = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_KEEPER_W / 2 + _AXLE_CLIP_STACK   # 39.6 keeper axle
 # Film-plane locks (C2): 3 rail brakes (BL, BR, TR) + 3 slide levers at the bottom (BL X, BL Z, BR Z).
-FP_LOCK_LEVER_HUB_D = 16   # M6 adjustable clamping lever — hub Ø (mm), SKU pending
-FP_LOCK_LEVER_HUB_H = 18   # hub height proud of the face (mm)
-FP_LOCK_LEVER_ARM   = 45   # handle reach from the stud axis (mm)
+FP_LOCK_LEVER_HUB_D = 16   # M6 adjustable clamping lever (McMaster 6267T43, 303 SS stud) — hub Ø (mm, est)
+FP_LOCK_LEVER_HUB_H = 25   # hub projection proud of the face (mm) — McMaster 6267T43
+FP_LOCK_LEVER_ARM   = 45   # handle length (mm) — 6267T43
 # Left-rail joint bridges (304, bolted — 2× M6 flat-head each, flush inside the channel): screw Yd from the cut
 FP_BRIDGE_SCREW_YD_TOP = (-45, -20)   # top bridge → the REMOVABLE's top flange
 FP_BRIDGE_SCREW_YD_BOT = (10, 24)     # bottom support bridge → the STUB's bottom flange
-FP_BR_SEAT_SCREW_YD    = (12, 37)     # BR rail → combined-plate seat: 2× M8 flat-head, Yd from the plate face
+FP_BR_SEAT_SCREW_YD    = (12, 37)     # rail end → seat: 2× M8 flat-head, Yd from the rail end
+FP_BRIDGE_T            = 12.7         # joint-bridge thickness (mm) — ½ × 1½in 304 flat bar (McMaster 8992K545)
+# J1 spacer (6061, between the carriage plate and the green Z way): the Z carriage's open face slides in the plane of the
+# spacer's front face, so the spacer may be WIDER than the bar — wide enough for the 4× M8 J1 pattern.
+FP_J1_SPACER_W         = 56           # spacer width along Yd (mm), centred on the carriage plate
+FP_J1_SPACER_TRIM      = 8            # spacer bottom edge sits this far above the plate bottom (mm) — clears the BR walkway grating (top Z140)
+FP_ZBAR_SCREW_Z        = (35, 100, 165)  # green bar → spacer: 3× M6 flat-head on the bar centerline, from the bar's outer end
                                  # Z DATUM: it hangs from the keeper (the topmost feature) and extends DOWN
                                  # CARRIAGE_PLATE_H toward the film corner — the SAME part at all 4 corners;
                                  # at a TOP corner it grows into the film (not up past the rail), so the 185mm

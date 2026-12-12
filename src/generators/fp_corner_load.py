@@ -26,7 +26,7 @@ import tbs_constants as c
 # 304 stainless (annealed) — parts.py fp-cross-slide note: yield ~215 MPa.
 SY_304 = 215.0        # MPa, annealed yield
 SY_316 = 205.0        # MPa, 316 annealed yield (the old keyed stub rod)
-SY_174 = 725.0        # MPa, 17-4PH H1150 yield (the U-joint stubs)
+SY_174 = 1000.0       # MPa, 17-4PH H1025 min yield (145 ksi, ASTM A564) — the U-joint stubs (McMaster 9755N13)
 KT_KEYSEAT = 1.6      # keyseat stress concentration in bending (Peterson, profile keyseat)
 E_304 = 193_000.0     # MPa, Young's modulus
 G = 9.81              # m/s²
@@ -188,7 +188,7 @@ def render_png(path=None):
         f"2. C2 TRAVEL — single-axis the corners take up Z = (FP_H/2)(1−cos {c.MAX_TILT_DEG:g}°) = {zr:.0f}mm and X = (FP_W/2)(1−cos {c.MAX_SWING_DEG:g}°) = {xr:.0f}mm; inside the rail-depth tilt + swing limit they need up to {tz:.0f}mm Z / {tx:.0f}mm X, so the ways are {c.XSLIDE_Z_BAR_LEN}/{c.XSLIDE_X_BAR_LEN}mm (travel + carriage).",
         f"3. C1 BENDING — the ¼×1½in 304 flat bar as a worst-case cantilever at full extension (L = {c.XSLIDE_X_TRAVEL}mm) carrying P. DEEP (38.1mm ⟂ load): σ≈{sig_s:.0f} MPa, SF≈{SY_304/sig_s:.0f}, δ≈{d_s:.2f}mm. FLAT: SF≈{SY_304/sig_w:.1f} — fails a 2× dynamic factor.",
         "4. DECISION: mount the cross-slide bars DEEP (strong axis). Deflection is not optically critical (flatness is carried by the ACM backing) but position error is not free.",
-        f"5. C3 STUB BENDING — each 3/8in stub cantilevers {sl:.0f}mm from its support to the U-joint centre (a pivot, no moment): σ≈{ss:.0f} MPa plain, {sk:.0f} MPa at the keyseat (Kt {KT_KEYSEAT}). 316 (Sy {SY_316:.0f}): SF≈{SY_316/sk:.1f}, ≈{SY_316/(2*sk):.1f} at 2× dynamic — marginal. 17-4PH H1150 (Sy {SY_174:.0f}): SF≈{SY_174/sk:.1f}, ≈{SY_174/(2*sk):.1f} at 2× → the stubs are 17-4PH.",
+        f"5. C3 STUB BENDING — each 3/8in stub cantilevers {sl:.0f}mm from its support to the U-joint centre (a pivot, no moment): σ≈{ss:.0f} MPa plain, {sk:.0f} MPa at the keyseat (Kt {KT_KEYSEAT}). 316 (Sy {SY_316:.0f}): SF≈{SY_316/sk:.1f}, ≈{SY_316/(2*sk):.1f} at 2× dynamic — marginal. 17-4PH H1025 (Sy {SY_174:.0f}): SF≈{SY_174/sk:.1f}, ≈{SY_174/(2*sk):.1f} at 2× → the stubs are 17-4PH.",
     ]
     draw_notes(axN, notes, 3, 96, 6.0, fs=7.2, title_fs=8.0, color=C_DIM, title_color=C_OUT, font=FT, width=80, wrap=72)
 

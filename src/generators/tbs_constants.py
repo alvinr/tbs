@@ -181,8 +181,8 @@ XSLIDE_STROKE   = 300   # specified linear cross-slide travel per axis (mm) — 
 # Cross-slide flat bar — 304 SS 1/4"x1-1/2" (parts.py fp-cross-slide):
 XSLIDE_BAR_W = 38.1    # cross-slide flat-bar width (mm) = 1-1/2"
 XSLIDE_BAR_T = 6.35    # cross-slide flat-bar thickness (mm) = 1/4"
-XSLIDE_Z_BAR_LEN = 345 # Z (tilt) slide bar cut length (mm) = XSLIDE_Z_TRAVEL 245 + ~carriage/margin — sized to hold MAX_TILT (corner blueprint 2026-08-10)
-XSLIDE_X_BAR_LEN = 365 # X (swing) slide bar cut length (mm) = XSLIDE_X_TRAVEL 257 + ~carriage/margin — sized to hold MAX_SWING
+XSLIDE_Z_BAR_LEN = 545 # Z (tilt) slide bar cut length (mm) — holds full tilt AND swing together: the corner takes up ~469mm in Z at 40°+28° (best in-plane twist) + the 54mm carriage + its rest offset outside the film edge (2026-12-12; was 345 for single-axis)
+XSLIDE_X_BAR_LEN = 420 # X (swing) slide bar cut length (mm) — ~344mm X take-up at 40°+28° + the 60mm carriage + its rest gap to the Z carriage (2026-12-12; was 365 for single-axis)
 XSLIDE_UHMW_T = 3.2    # UHMW self-lube pad thickness (mm, 1/8") between carriage and bar bearing faces
 XSLIDE_GIB_W  = 12     # adjustable gib width (mm) — brass-tipped taper strip on one bar edge (stock brass flat-bar width; 5mm-cut-rule exempt)
 XSLIDE_GIB_T  = 6.35   # gib thickness (mm) = 1/4"

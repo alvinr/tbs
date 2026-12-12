@@ -1952,7 +1952,7 @@ def _corner_side_section(ax):
     for hb in sp["hanger_bolts"][:1]:                    # M5 flat-head, countersunk in the plate back, into the carriage boss
         _draw_proj(ax, _proj(hb, "yz"), C_PIN, z=9)
     hb = sp["hanger_bolts"][0]
-    leader(ax, hb[2] + hb[5] - 2, hb[3], y1 - 70, hb[3] + 22, "2× M5 flat-head, countersunk flush in the\nhanger back → tapped X-carriage boss", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG)
+    leader(ax, hb[2] + hb[5] - 2, hb[3], y1 - 70, hb[3] + 22, "hanger sits in a NOTCH across the X carriage's back\n(the cheeks stop it twisting); 2× M5 flat-head,\ncountersunk flush, into the notch floor", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG)
     ax.plot([y0, y1], [C_HGT, C_HGT], color=OUT, lw=1.4)
     ax.text(y1 - 2, C_HGT + 3, f"CEILING Z{C_HGT}", fontsize=5.0, ha="right", va="bottom", color=OUT, **FONT)
     T = CORNER_PLATE_T

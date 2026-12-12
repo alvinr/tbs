@@ -186,7 +186,11 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
         "collar":        ("cyl", jx, col_y0, jz, SHAFT_COLLAR_OD / 2, SHAFT_COLLAR_W, None, C_STEEL, "y"),
         "hanger":        ("box", jx - FP_HANGER_W / 2, hy0, hz[0], FP_HANGER_W, FP_HANGER_T, hz[1] - hz[0], C_STEEL, None),
         "x_carriage":    ("box", jx - XSLIDE_CARR_LEN / 2, py0 - W, car_z[0], XSLIDE_CARR_LEN, hy0 - (py0 - W), car_z[1] - car_z[0], C_CAR, None),   # rear boss ends at the hanger's front face
-        # hanger → X carriage: 2× M5 flat-head, countersunk flush in the plate's back face, into the boss (tapped)
+        # notch: the carriage's two cheeks run back flush with the hanger and bear on its edges, so a side load at
+        # the U-joint cannot rotate the hanger about the bolts
+        "x_notch_cheeks": [("box", x0, hy0, car_z[0], abs(x1 - x0), FP_HANGER_T, car_z[1] - car_z[0], C_CAR, None)
+                           for x0, x1 in ((jx - XSLIDE_CARR_LEN / 2, jx - FP_HANGER_W / 2), (jx + FP_HANGER_W / 2, jx + XSLIDE_CARR_LEN / 2))],
+        # hanger → X carriage: 2× M5 flat-head, countersunk flush in the plate's back face, into the notch floor (tapped)
         "hanger_bolts":  [("cyl", jx + dx, hy0 - 10, (car_z[0] + car_z[1]) / 2, 2.5, 10 + FP_HANGER_T, None, C_STEEL, "y") for dx in (-15, 15)],
         "z_carriage":    ("box", *xr(inb + cin * 22, zc_in)[:1], gy0 - W, car_z[0], abs(zc_in - (inb + cin * 22)), py0 + bar_t + W - (gy0 - W), car_z[1] - car_z[0], C_CAR, None),
         "green":         ("box", min(g_in, g_out), gy0, min(g_top, g_end), bar_t, bar_w, XSLIDE_Z_BAR_LEN, C_TILT, None),
@@ -356,6 +360,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     P.append(emit_slide(f"Spin bushing 3/8in flanged polymer (input stub turns in the hanger) {tag}", sp["spin_bush"]))
     P.append(emit_slide(f"X-carriage hanger 304 3/8in plate (spin bushing → X carriage) {tag}", sp["hanger"]))
     P.extend(emit_slide(f"Hanger bolt M5 flat-head (countersunk) → X carriage {tag}", hb) for hb in sp["hanger_bolts"])
+    P.extend(emit_slide(f"X (swing) carriage notch cheek (locates the hanger) {tag}", ch) for ch in sp["x_notch_cheeks"])
     P.append(emit_slide(f"Shaft collar 3/8in 6462K14 (retains the input stub) {tag}", sp["collar"]))
     P.append(emit_slide(f"X (swing) carriage (on the purple bar) {tag}", sp["x_carriage"]))
     P.append(emit_slide(f"Z (tilt) carriage (on the green bar) {tag}", sp["z_carriage"]))
@@ -556,6 +561,7 @@ def movement(corner="BL", two_way=False):
     floatp = [
         perp_slide,
         emit_slide(f"X (swing) carriage (Movement {corner})", sp["x_carriage"]),
+        *[emit_slide(f"X (swing) carriage notch cheek (Movement {corner})", ch) for ch in sp["x_notch_cheeks"]],
         emit_slide(f"X-carriage hanger 304 (Movement {corner})", sp["hanger"], alpha=GHOST),
         *[emit_slide(f"Hanger bolt M5 (Movement {corner})", hb, alpha=GHOST) for hb in sp["hanger_bolts"]],
         emit_slide(f"U-joint input yoke (Movement {corner})", sp["ujoint_in"], alpha=GHOST),
@@ -763,7 +769,8 @@ def plane_joint(cx, fcx, fz, zc, cin, isb, yc):
     return "\n".join(emit_slide(f"{lbl} {t}", sp[key]) for key, lbl in (
         ("ujoint_in", "U-joint input yoke"), ("input_stub", "Input stub 3/8"), ("spin_bush", "Spin bushing 3/8in"), ("collar", "Shaft collar 3/8in"),
         ("hanger", "X-carriage hanger 304"), ("x_carriage", "X (swing) carriage"))) + "\n" + "\n".join(
-        emit_slide(f"Hanger bolt M5 {t}", hb) for hb in sp["hanger_bolts"])
+        emit_slide(f"Hanger bolt M5 {t}", hb) for hb in sp["hanger_bolts"]) + "\n" + "\n".join(
+        emit_slide(f"X (swing) carriage notch cheek {t}", ch) for ch in sp["x_notch_cheeks"])
 
 
 def whole_plane_dc(mode):

@@ -2283,8 +2283,8 @@ def sheet_f2():
         f"2. Cut lengths are wall-to-wall less the end hardware: BR less 2× (combined corner plate {WALKWAY_WIDE_BRACKET_T}mm + "
         f"end flange {ef_t}mm, Sheet F11); TR less 2× saddle plate {FP_CORNER_SEAT_PLATE_T}mm (Sheet F9); the left rail is "
         f"cut at Yd {LEFT_CUT_YD} into a REMOVABLE (near saddle → cut) and a fixed STUB (cut → far flange, Sheet F10).",
-        f"3. Skate travel {RAIL_LEN}mm needs one continuous length (the skate cannot cross a splice) — the left cut sits "
-        "beyond the skate's park position; the removable comes out only for transport.",
+        "3. The left skate parks on the STUB and rolls across the cut when focusing closer — the bridges (F10) hold the "
+        "two pieces in line, so nothing may stand proud inside the channel at the joint.",
     ], 10, 98, 3.6, fs=6.2, title_fs=6.8, color=DIM, width=55, wrap=140, font=FONT)
 
     ax_tb = fig.add_axes([0.06, 0.012, 0.88, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")

@@ -615,8 +615,8 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.3.1 — Park the **drum** in its closed position.
 - [ ] A4.3.2 — Pin its rotation.
 - [ ] A4.3.3 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] A4.3.4 — Release the **clamp bar** on each left film rail (TL + BL).
-- [ ] A4.3.5 — Lift each **rail** straight up out of its saddles.
+- [ ] A4.3.4 — On each left film rail (TL + BL), undo the two **M8 flat-head screws** at the near-wall saddle (5mm hex key) and pull the bridge's **locating pin**.
+- [ ] A4.3.5 — Lift each **removable rail section** straight up off its saddle seat and the stub.
 - [ ] A4.3.6 — Stow the **rails** clipped to the near wall.
 - [ ] A4.3.7 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] A4.3.8 — Lift each **strip** off its chamfer.
@@ -740,8 +740,8 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.14 — Unplug and stow the **cooler's cord**.
 - [ ] A5.5.15 — Open switch 3, the **Circuit-E disconnect**.
 - [ ] A5.5.16 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] A5.5.17 — Release the **clamp bar** on each left film rail (TL + BL).
-- [ ] A5.5.18 — Lift each **rail** straight up out of its saddles.
+- [ ] A5.5.17 — On each left film rail (TL + BL), undo the two **M8 flat-head screws** at the near-wall saddle (5mm hex key) and pull the bridge's **locating pin**.
+- [ ] A5.5.18 — Lift each **removable rail section** straight up off its saddle seat and the stub.
 - [ ] A5.5.19 — Stow the **rails** clipped to the near wall.
 - [ ] A5.5.20 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] A5.5.21 — Lift each **strip** off its chamfer.

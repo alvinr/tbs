@@ -1126,9 +1126,9 @@ PARTS: list[Part] = [
          "film", 8, "ea", 4.77 / 28, 4.77 / 28, "McMaster-Carr", part_no="90576A115", url="https://www.mcmaster.com/90576A115/",
          spec="Nyloc on the rail-bridge M6 flat-heads (8). Shared 100-pack with spray + electrical.",
          datasheet="eng-specs/90576A115_Medium-Strength Steel Nylon-Insert Locknut.pdf"),
-    Part("fp-br-rail-screw", "M8×1.25 × 20 flat-head (countersunk) screw, A4 stainless — BR rail → corner-plate seat", "fasteners-hardware",
-         "film", 4, "ea", 9 / 4, 14 / 4, "McMaster-Carr",
-         spec="SKU pending. 2 per BR rail end × 2 = 4: DOWN through the rail's bottom flange (countersunk flush — the roller track) into the combined corner plate's 12mm rail seat, tapped M8 (Sheet F11). The BR rail end flange is dropped (2026-12-12)."),
+    Part("fp-br-rail-screw", "M8×1.25 × 20 flat-head (countersunk) screw, A4 stainless — every rail end → its seat", "fasteners-hardware",
+         "film", 12, "ea", 9 / 12, 14 / 12, "McMaster-Carr",
+         spec="SKU pending. 2 per seated rail end: BR (both ends, combined-plate seats, F11) + TR (both ends, wall-seat saddles, F9) + the left REMOVABLES' near ends (BL/TL drop-in saddles — undo 2 screws to lift out) = 12. DOWN through the rail's bottom flange, countersunk flush (roller track), into the seat tapped M8. Replaces the M8 hex fixing bolts + the DIN 464 thumb screws (2026-12-12)."),
     Part("corner-l-plate", "Corner gusset 304 SS (U-joint mount) — ¼in flat L-plate", "steel-structural",
          "film", 4, "ea", 25, 40, "Metal Supermarkets", "Online Metals", dims='¼in 304 plate, L-gusset ~152×152mm (4in arms)',
          spec='LASER/WATERJET-CUT ¼" 304 SS FLAT L-GUSSET (two 4in/101.6mm arms, ~152mm/6in overall) — the frame-corner ↔ U-joint mount, lying FLAT on the film-frame back and bolting to BOTH frame members (both legs coplanar in the frame plane). Supersedes the stock 4×4×¼ bent ANGLE (2026-10-21): the angle\'s second leg fouled the cross-slide/carriage packaging, so the mount is a FLAT plate in the frame plane — the U-joint output stub passes THROUGH it (see the 3D corner reconcile). Carries the concentrated U-joint corner load in STEEL, not aluminum; stainless for the cyanotype splash zone + galvanic match to the 303 SS U-joint. NOT expendable (the perimeter angle stays expendable 6061). Cut J5 (2× M6 to frame, per member) + J4 (U-joint stub bore + 4040N12 mount). MATERIAL est: a ~152×152 blank of ¼" 304 plate ≈ 0.25 ft² (MetalsDepot ¼" 304 ≈ $30/ft² → ~$8/pc) + 2D laser/waterjet cut — re-quote the cut at purchase (fab deferred).'),
@@ -1141,14 +1141,12 @@ PARTS: list[Part] = [
     Part("dibond-acm-film", "Dibond ACM panel 3mm (black), 4×8 sheet", "plastics-sheet",
          "film", 4, "sheet", 95, 95, "Central Coast Plastics", "TAP Plastics",
          spec="4× 48×96\" black 3mm ACM sheets as full-height VERTICAL STRIPS (Option A) — 3 vertical butt seams, splice-battened behind; no horizontal seam (2,094mm plane height fits one 2,438mm sheet). Covers the {{fact:film_plane_width_mm}}×{{fact:film_plane_height_mm}}mm rigid backing (4389 ÷ 1219 = 4 strips). 3mm (the black-stocked thickness) is slightly less stiff but flatness is carried by the 6061 frame + clamps and is optically irrelevant at f/1088. SUPPLIER: Curbell Plastics does NOT stock black ACM/Dibond (confirmed 2026-08-03 — cannot supply; do not re-source there); black via Central Coast Plastics / TAP Plastics. Price TBC ($95/sheet placeholder, qty 4)."),
-    Part("fp-acm-tek-screw", "Stainless self-drilling (TEK) screw — ACM → 6061 frame", "fasteners-hardware",
-         "film", 30, "ea", 6.46 / 10, 6.46 / 10, "McMaster-Carr", part_no="90599A716",
-         url="https://www.mcmaster.com/90599A716/",
-         spec="Secures the ACM backing to the 6061 perimeter frame leg, driven ABOVE the frame's inside fillet ridge (Sheet F8 View C). Stainless self-drilling — drills the 3.2mm 6061 leg + the 3mm Dibond, no pilot. ~300mm pitch along the top + 2 side edges (~8.6 m; bottom edge = walkway/swing clearance) → ~29 + spares. Stainless for the wet cyanotype splash zone; the head sits on the frame BACK (not the image face). McMaster 90599A716 $6.46/pack of 10 (sourced 2026-09-06) → 3 packs = 30.",
-         datasheet="eng-specs/90599A716_18-8 Stainless Steel Flanged Hex Head Drilling Screws.pdf"),
-    # — Wall-Seat Saddles (ICP-11; ×4 = BL-near + TL-near [left, thumb-screw drop-in] + TR-near + TR-far
-    #   [right, permanent bolt]. The 2 BR ends are the walkway COMBINED plates; the 2 far-LEFT ends land on
-    #   the pivot-post floor/roof mount plates → NO saddle. Count firmed 6→4 (2026-08-19).) —
+    Part("fp-acm-screw", "M4×0.7 × 6 flat-head (countersunk 90°) screw, A4 stainless — ACM → 6061 frame", "fasteners-hardware",
+         "film", 30, "ea", 8 / 30, 12 / 30, "McMaster-Carr",
+         spec="SKU pending. ~300mm pitch along the top + 2 side edges (~29 + spares): from the IMAGE side, countersunk flush in the 3mm ACM (head 2.5mm), hidden under the steel magnet strip; into a flush press-fit nut in the frame leg's back face (fp-acm-nut). 6mm length ends inside the 3.2mm leg — nothing proud on either face (Sheet F8 View C)."),
+    Part("fp-acm-nut", "M4×0.7 flush-profile press-fit nut, 18-8 SS, for ≥2.32mm panel (PEM F-M4-2)", "fasteners-hardware",
+         "film", 30, "ea", 6.40 / 10, 6.40 / 10, "McMaster-Carr", part_no="94674A603", url="https://www.mcmaster.com/94674A603/",
+         spec="Pressed into the 3.2mm 6061 frame leg from the BACK, flush (Ø7.4 hole; head 7.9mm hex, 2.3mm tall < the 3.2mm leg, so flush both faces). Max panel hardness Rockwell B70 — 6061-T6 (~B60) is fine. Installs with an arbor press or a vise. $6.40/pack of 10 → 3 packs (catalog table, 2026-12-12)."),
     Part("wall-seat-saddle-8mm", "Wall-seat saddle 8mm A36 plate (ICP-11)", "steel-structural",
          "film", 1, "sheet", 160, 160, "Metal Supermarkets",
          dims="610×560×8mm (24×22in)",
@@ -1184,14 +1182,8 @@ PARTS: list[Part] = [
     # M12 nyloc nut — verified ALTERNATIVE locking (Option B), NOT USED (chose plain nut + split washer):
     # McMaster 94645A230, $10.08/pack of 10 = $1.008 ea. Swap in (and drop the split washers) if
     # adopting nyloc locking for the M12 through-bolts; ~+$70 over the 110 bolts. https://www.mcmaster.com/94645A230/
-    Part("saddle-m8-thumb", "M8×25mm knurled thumbscrew DIN 464", "fasteners-hardware",
-         "film", 6, "ea", 11.8, 11.8, "McMaster-Carr", "Maedler", spec="ICP-13: left-rail drop-in hold-down; 2/saddle ×2 left (BL-near, TL-near) + 2 spare", part_no="92581A540", url="https://www.mcmaster.com/92581A540/",
-         datasheet="eng-specs/92581A540_Steel Raised Knurled-Head Thumb Screw.pdf"),
-    Part("bolt-m8-fixing", "M8×1.25 × 25 hex bolt, 304 SS (A2-70) — right-rail end fixing (ICP-14)", "fasteners-hardware",
-         "film", 8, "ea", 0.0, 0.0, "McMaster-Carr", part_no="92314A711", url="https://www.mcmaster.com/92314A711/", spec="ICP-14: right depth-rail end flange → wall seat hold-down (does NOT cross the wall). Grip = 0.2\" (5.08mm) 795M51 channel base + 10mm seat ≈ 15mm → M8×25 (short → fully threaded). Pitch M8×1.25 coarse (matches the M8 plain nut). 304 SS A2-70 (the film plane wets during development; 304 is adequate, no chloride). MERGED 2026-11-09 onto the cross-slide M8×25 304 SS SKU 92314A711 — retired the duplicate steel SKU 91310A535 (the fixing is wet-zone, so SS, and 8+32=40 fit one 50-pack). Priced per-each off that shared pack (see bolt-m8x25). Whole pack costed on bolt-m8x25 (same 92314A711 50-pack, same system).",
-         datasheet="eng-specs/92314A711_18-8 Stainless Steel Hex Head Screws.pdf"),
     Part("nut-m8-plain", "M8×1.25 hex nut, plain SS", "fasteners-hardware",
-         "film", 24, "ea", 7.53 / 24, 7.53 / 24, "McMaster-Carr", part_no="90591A161", url="https://www.mcmaster.com/90591A161/", spec="Plain hex nut — M8 right-rail fixing (×8) + J1 cross-slide through-bolts (×16; J2 welded 2026-12-12). Pitch M8×1.25 coarse — confirmed vs 90591A161 PDF (matches the bolt). $7.53/pack of 100. Whole pack costed: 1× 100-pack = $7.53 (2026-12-11 pack audit).",
+         "film", 16, "ea", 7.53 / 16, 7.53 / 16, "McMaster-Carr", part_no="90591A161", url="https://www.mcmaster.com/90591A161/", spec="Plain hex nut — J1 cross-slide through-bolts (×16; J2 welded 2026-12-12). Pitch M8×1.25 coarse — confirmed vs 90591A161 PDF (matches the bolt). $7.53/pack of 100. Whole pack costed: 1× 100-pack = $7.53 (2026-12-11 pack audit).",
          datasheet="eng-specs/90591A161_Zinc-Plated Steel Hex Nut.PDF"),
     # ═══ clamp (film-clamp-mechanism-report §4) — the muslin MAGNETIC MOUNT; split out of FILM; itemized,
     # sums to the FILM muslin-mount lines. SKUs owner-sourced (estimate bands until firmed). ═══

@@ -27,12 +27,12 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
-from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_TRAVEL, XSLIDE_X_TRAVEL, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, UJOINT_LEN, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z
+from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, UJOINT_LEN, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z
 from tbs_constants import PH_D, RWK_BEARER_W, RWK_ARM_BOT, RWK_AH, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END  # noqa: E402
 from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, UJOINT_OD, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET, UJOINT_ANGLE  # noqa: E402
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
-from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL_STOCK_LEN, FP_CORNER_SEAT_BOLT_D, SKATE_ROLLER_W, SKATE_AXLE_LEN, FP_RAIL_END_FLANGE_T, WALKWAY_WIDE_BRACKET_T, XSLIDE_GIB_T, XSLIDE_CARR_WALL, XSLIDE_STROKE, UJOINT_STUB_OD, DIBOND_T
+from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL_STOCK_LEN, FP_CORNER_SEAT_BOLT_D, SKATE_ROLLER_W, SKATE_AXLE_LEN, FP_RAIL_END_FLANGE_T, WALKWAY_WIDE_BRACKET_T, XSLIDE_GIB_T, XSLIDE_CARR_WALL, UJOINT_STUB_OD, DIBOND_T
 from tbs_title_block import title_block
 from tbs_drawing import (leader, draw_notes, draw_dim_h, draw_dim_v,
                          draw_rect, draw_circle, hatch_rect, reset_label_registry)
@@ -805,6 +805,18 @@ def view_b(ax):
             fontsize=8, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
 
 
+def _uchannel(ax, xw, zb, W, D, T, WT, cin=1, fc=None, hatch=False, z=6, lw=0.9):
+    """The extruded U-channel as ONE section outline (it is one formed piece): web at xw (outboard), flanges T thick
+    projecting `cin` W wide, total depth D from zb."""
+    xi = xw + cin * WT
+    xo = xw + cin * W
+    pts = [(xw, zb), (xo, zb), (xo, zb + T), (xi, zb + T), (xi, zb + D - T), (xo, zb + D - T), (xo, zb + D), (xw, zb + D)]
+    ax.add_patch(Polygon(pts, closed=True, fc=fc or STRUCT2, ec=OUT, lw=lw, zorder=z))
+    if hatch:
+        ax.add_patch(Polygon(pts, closed=True, fc="none", ec="#9DB4CC", lw=0.0, hatch="///", zorder=z + 0.1))
+        ax.add_patch(Polygon(pts, closed=True, fc="none", ec=OUT, lw=lw, zorder=z + 0.2))
+
+
 def _uchan_hatch(ax, x, y, w, h, z=6):
     _rect(ax, x, y, w, h, STRUCT2, z=z)                                  # 6061 Al U-channel — aluminum tint (not steel grey)
     hatch_rect(ax, x, y, w, h, color="#9DB4CC", hatch="///", lw=0.0)
@@ -820,10 +832,8 @@ def section_aa(ax):
     carriage plate only (never cross the web); each is held by an M6 flat-head flush in the plate, washer + circlip on the free end."""
     ax.set_xlim(-26, 118); ax.set_ylim(-16, 108); ax.set_aspect("equal"); ax.axis("off")
     # ── U-channel, web-vertical (outboard web at left; flanges project inboard/right) ──
-    _uchan_hatch(ax, 0, 0, 5, 76)          # web = outboard back / splice face (76 tall)
-    _uchan_hatch(ax, 5, 0, 38, 5)          # BOTTOM flange (running surface)
+    _uchannel(ax, 0, 0, 43, 76, 5, 5, hatch=True)   # ONE extruded section: web = outboard back (76 tall), bottom + top flanges inboard
     _uchan_hatch(ax, 39, 5, 4, 9)          # inboard LIP on the bottom flange (lateral keeper, X)
-    _uchan_hatch(ax, 5, 71, 38, 5)         # top flange
     # ── Ø32 acetal LOAD roller, gravity-seated on the bottom flange (edge-on: axis = X, in-plane). WIDE
     #    FACE: nearly spans the flat running surface (web → lip = 34mm), ~4mm clearance to web + lip so it
     #    can't wander in X yet still rolls free. ──
@@ -886,9 +896,10 @@ def section_top(ax):
     nothing pierces a flange. Top rail carries NO weight (a depth/lateral guide); short in Z = minimum ceiling cost."""
     ax.set_xlim(-26, 122); ax.set_ylim(-66, 66); ax.set_aspect("equal"); ax.axis("off")
     # inverted-U: web on top (closed), flanges hang down — opening faces DOWN
-    _uchan_hatch(ax, 0, 33, 76, 5)          # web = closed top / splice face (76 wide)
-    for fx in (0, 71):
-        _uchan_hatch(ax, fx, 0, 5, 38)      # flanges hang down (38)
+    _pts = [(0, 0), (5, 0), (5, 33), (71, 33), (71, 0), (76, 0), (76, 38), (0, 38)]   # ONE inverted-U section
+    ax.add_patch(Polygon(_pts, closed=True, fc=STRUCT2, ec=OUT, lw=0.9, zorder=6))
+    ax.add_patch(Polygon(_pts, closed=True, fc="none", ec="#9DB4CC", lw=0.0, hatch="///", zorder=6.1))
+    ax.add_patch(Polygon(_pts, closed=True, fc="none", ec=OUT, lw=0.9, zorder=6.2))
     # WIDE Ø32 acetal guide WHEEL in the throat (Z guide, up against the web) — 40mm face, spins between the
     # yoke arms (arms at x9-15 / x61-67 → 46 inner span → 40 face → ~3mm clearance to each arm).
     _rect(ax, 18, 1, 40, 32, C_ACET, z=7)
@@ -1876,9 +1887,7 @@ def _corner_inside(ax, tag):
     ax.add_patch(plt.Rectangle((fcx, fz if is_bot else fz - 50), x1 - fcx, 50, fc=C_FRAME, ec=OUT, lw=0.8, zorder=3))
     # depth rail (section: web outboard, flanges inboard) + carriage plate on the skate axles
     W, T, WT, CD = fpm.CW_BOT, fpm.HB_T, fpm.WEB_T, fpm.CD_BOT
-    for zz in (zc - CD / 2, zc + CD / 2 - T):
-        ax.add_patch(plt.Rectangle((cx - W / 2, zz), W, T, fc=C_RAIL_AL, ec=OUT, lw=0.8, zorder=4))
-    ax.add_patch(plt.Rectangle((cx - W / 2, zc - CD / 2), WT, CD, fc=C_RAIL_AL, ec=OUT, lw=0.8, zorder=4))
+    _uchannel(ax, cx - W / 2, zc - CD / 2, W, CD, T, WT, fc=C_RAIL_AL, z=4, lw=0.8)   # one extruded section, not three plates
     kz = zc + CD / 2 - T - 10
     ptop = kz + CARRIAGE_PLATE_KEEPER_EDGE
     ax.add_patch(plt.Rectangle((inb - CARRIAGE_PLATE_T / 2, ptop - CARRIAGE_PLATE_H), CARRIAGE_PLATE_T, CARRIAGE_PLATE_H,
@@ -1932,8 +1941,8 @@ def _corner_side_section(ax):
     for key in ("green", "z_spacer", "z_carriage"):
         _draw_proj(ax, _proj(sp[key], "yz"), SLIDE_FILL[key], z=3, alpha=0.25, ls=(0, (3, 2)))
     # frame: upstand (toward the pinhole) + in-plane leg + ACM
-    ax.add_patch(plt.Rectangle((ty - 50, fz - 3), 50, 3, fc=C_FRAME, ec=OUT, lw=0.8, zorder=5))
-    ax.add_patch(plt.Rectangle((ty - 3, fz - 50), 3, 50, fc=C_FRAME, ec=OUT, lw=0.8, zorder=5))
+    ax.add_patch(Polygon([(ty - 50, fz - 3), (ty - 3, fz - 3), (ty - 3, fz - 50), (ty, fz - 50), (ty, fz), (ty - 50, fz)],
+                         closed=True, fc=C_FRAME, ec=OUT, lw=0.8, zorder=5))          # 2×2 angle: ONE rolled L section
     ax.add_patch(plt.Rectangle((ty, fz - 120), 4, 120, fc=C_ACM, ec=OUT, lw=0.6, zorder=4))
     for key in ("corner_plate", "output_stub", "ujoint_out", "ujoint_in", "input_stub", "spin_bush", "x_carriage", "hanger", "collar", "purple"):
         _draw_proj(ax, _proj(sp[key], "yz"), SLIDE_FILL[key], z=6 + (key in ("ujoint_out", "ujoint_in", "purple")))
@@ -2211,7 +2220,8 @@ def sheet_f1():
         ("M12×70 + sleeve", "wall-seat saddle → wall", "4/seat", "8.8 zinc", "Sheet F9"),
         ("M12×75 + sleeve", "far-left flange → wall", "4/brkt", "8.8 zinc", "Sheet F10"),
         ("M12 + sleeve", "BR combined plate → wall", "4/plate", "8.8 zinc", "Sheet F11"),
-        ("M8×20 flat-head", "BR rail → seat (flush)", "2/end", "A4", "Sheet F11"),
+        ("M8×20 flat-head", "rail end → seat (flush)", "2/end", "A4", "Sheet F9/F11"),
+        ("M4×6 flat-head + nut", "ACM → frame (flush both)", "~30", "A4", "Sheet F8"),
         ("M6×20 flat-head", "left-rail bridges (flush)", "2/brdg", "A4", "Sheet F10"),
     ]
     ry = hdr_y - 8
@@ -2221,7 +2231,7 @@ def sheet_f1():
         axB.text(56, ry, qty, fontsize=5.6, color=OUT, ha="left", **FONT)
         axB.text(68, ry, grade, fontsize=5.6, color=OUT, ha="left", **FONT)
         axB.text(84, ry, ref, fontsize=5.4, color="#777", ha="left", **FONT)
-        ry -= 5.4
+        ry -= 4.8
     axB.plot([0, 100], [ry + 3, ry + 3], color=OUT, lw=0.6)
     axB.text(0, ry - 3, "QTY = per corner unless noted. GRADE: 304 SS is the wet-zone default (no chloride → 316",
              fontsize=5.2, color=DIM, ha="left", **FONT)
@@ -2254,9 +2264,9 @@ def sheet_f2():
     cuts = [
         ("BR — bottom-right rail", 1, C_WID - 2 * WALKWAY_WIDE_BRACKET_T,
          br_csk[:1] + [(d, e, f, dd, None) for d, e, f, dd, _ in br_csk[1:]]),
-        ("TR — top-right rail", 1, C_WID - 2 * FP_CORNER_SEAT_PLATE_T, []),
+        ("TR — top-right rail", 1, C_WID - 2 * FP_CORNER_SEAT_PLATE_T, list(br_csk)),
         ("BL/TL — left REMOVABLE", 2, LEFT_CUT_YD - FP_CORNER_SEAT_PLATE_T,
-         [(-y, "R", "top", 6.6, None) for y in FP_BRIDGE_SCREW_YD_TOP]),
+         [(d, "L", "bot", 9, None) for d in FP_BR_SEAT_SCREW_YD] + [(-y, "R", "top", 6.6, "brg") for y in FP_BRIDGE_SCREW_YD_TOP]),
         ("BL/TL — left STUB", 2, (C_WID - ef_t) - LEFT_CUT_YD,
          [(pin_off, "L", "top", 10.4, "pin")] + [(y, "L", "bot", 6.6, None) for y in FP_BRIDGE_SCREW_YD_BOT]),
     ]
@@ -2289,12 +2299,18 @@ def sheet_f2():
             dims_done.add(key)
         if any(f[4] == "pin" for f in feats):
             leader(axA, pin_off, y0 + D, 420, y0 + D + 34, notes_hole["pin"], ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
+        for grp in ("brg",):
+            g = [f for f in feats if f[4] == grp]
+            if g:
+                xg = L - g[0][0] if g[0][1] == "R" else g[0][0]
+                leader(axA, xg, y0 + D, L - 900, y0 + D + 34, f"{len(g)}× M6: Ø6.6, 90° csk Ø12.4 — TOP flange, countersunk from INSIDE (bridge, F10)",
+                       ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
         csk = [f for f in feats if f[4] is None]
         if csk:
             f0 = csk[0]; x0 = f0[0] if f0[1] == "L" else L - f0[0]
             where = "TOP" if f0[2] == "top" else "BOTTOM"
             size = "M8: Ø9, 90° csk Ø18" if f0[3] == 9 else "M6: Ø6.6, 90° csk Ø12.4"
-            leader(axA, x0, y0 + (D if f0[2] == "top" else 0), (L - 900) if f0[1] == "R" else 420, y0 + (D + 34 if f0[2] == "top" else -46),
+            leader(axA, x0, y0 + (D if f0[2] == "top" else 0), (L - 900) if f0[1] == "R" else 420, y0 + (D + 34 if f0[2] == "top" else -50),
                    f"{len(csk)}× {size} — {where} flange, countersunk from INSIDE the channel (flush)",
                    ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     y_top = (len(cuts) - 1) * pitch
@@ -2310,7 +2326,8 @@ def sheet_f2():
         f"1. Section: 3×1½in 6061-T6 aluminum U-channel — web {FP_RAIL_WEB}mm × flange {FP_RAIL_FLANGE}mm × "
         f"{FP_RAIL_WALL_T}mm (0.2in) legs, {FP_RAIL_WEB_T}mm (0.13in) base. Grainger 795M51, {FP_RAIL_STOCK_LEN}mm (8 ft) sticks.",
         f"2. Cut lengths are wall-to-wall less the end hardware: BR less 2× combined corner plate {WALKWAY_WIDE_BRACKET_T}mm "
-        f"(no end flange; 2× M8 flat-head per end into the seat — drill + countersink Ø9 in the bottom flange to F11); TR less 2× saddle plate {FP_CORNER_SEAT_PLATE_T}mm (Sheet F9); the left rail is "
+        f"(no end flange). Every rail END that sits on a seat (BR, TR both ends; the left REMOVABLE's near end) takes 2× M8 flat-head "
+        f"DOWN through the bottom flange into the tapped seat (F9 / F11); TR less 2× saddle plate {FP_CORNER_SEAT_PLATE_T}mm (Sheet F9); the left rail is "
         f"cut at Yd {LEFT_CUT_YD} into a REMOVABLE (near saddle → cut) and a fixed STUB (cut → far flange, Sheet F10).",
         "3. The left skate parks on the STUB and rolls across the cut when focusing closer — the bridges (F10) hold the "
         "two pieces in line, so nothing may stand proud inside the channel at the joint.",
@@ -2449,41 +2466,23 @@ def sheet_f4():
     axB = fig.add_axes([0.06, 0.545, 0.60, 0.17])
     _bar(axB, XSLIDE_X_BAR_LEN, "white", f"B — X (SWING) SLIDE BAR  ·  304 flat ¼×1½in, {XSLIDE_X_BAR_LEN}mm ×4")   # single-part → monochrome
 
-    # ── View C — DEEP-MOUNT section (the load-case decision) ───────────────────
-    axC = fig.add_axes([0.06, 0.10, 0.42, 0.34]); axC.set_aspect("equal"); axC.axis("off")
-    axC.set_xlim(-50, 52); axC.set_ylim(-16, XSLIDE_BAR_W + 20)
-    wall, pad, gw, gt = XSLIDE_CARR_WALL, XSLIDE_UHMW_T, XSLIDE_GIB_W, XSLIDE_GIB_T
-    # bar section: bt (X, horizontal) × bw (Z, vertical) — DEEP = bw vertical in the load direction
-    x0 = 0
-    hatch_rect(axC, x0, 0, bt, bw)                                  # bar (deep: 38.1 vertical)
-    axC.add_patch(Rectangle((x0 - pad, 0), pad, bw, fc=C_POLY, ec=OUT, lw=0.8, zorder=4))       # UHMW pad L
-    axC.add_patch(Rectangle((x0 + bt, 0), pad, bw, fc=C_POLY, ec=OUT, lw=0.8, zorder=4))        # UHMW pad R
-    axC.add_patch(Rectangle((x0 - pad - wall, -wall), bt + 2 * pad + 2 * wall, wall, fc=C_STEEL, ec=OUT, lw=1.0, zorder=3))  # carriage base
-    axC.add_patch(Rectangle((x0 - pad - wall, -wall), wall, bw + wall, fc=C_STEEL, ec=OUT, lw=1.0, zorder=3))                # carriage wall L
-    axC.add_patch(Rectangle((x0 + bt + pad, -wall), gt, bw, fc="#C9A24A", ec=OUT, lw=1.0, zorder=5))    # brass-tip gib (adjustable) R
-    axC.add_patch(Rectangle((x0 + bt + pad + gt, -wall), wall, bw + wall, fc=C_STEEL, ec=OUT, lw=1.0, zorder=3))            # carriage wall R (holds gib)
-    draw_dim_v(axC, -pad - wall - 10, 0, bw, f"{bw}mm DEEP\n(load direction)", fs=5.6, font=FONT, offset=8)
-    draw_dim_h(axC, x0, x0 + bt, bw + 7, f"{bt}mm", fs=5.4, font=FONT, offset=5)
-    leader(axC, x0 + bt + pad / 2, bw * 0.72, 27, bw * 0.74, f"UHMW self-lube pad {pad}mm", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axC, x0 + bt + pad + gt / 2, bw * 0.40, 27, bw * 0.40, f"brass-tip GIB {gw}×{gt}mm\n(adjustable clearance)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axC, x0 - pad - wall / 2, bw * 0.4, -48, bw * 0.2, f"carriage wall {wall}mm", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
-    axC.text(-48, bw + 14, "C — DEEP-MOUNT SECTION", fontsize=7.4, fontweight="bold", color=OUT, ha="left", **FONT)
-
-    # ── stroke callout box ─────────────────────────────────────────────────────
-    axS = fig.add_axes([0.53, 0.30, 0.42, 0.16]); axS.set_xlim(0, 100); axS.set_ylim(0, 100); axS.axis("off")
-    axS.text(2, 92, "STROKE → BAR LENGTH", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
-    axS.text(2, 82, "why the bars are cut this long: the sliding travel each axis must reach —", fontsize=5.4, ha="left", color=DIM, **FONT)
-    axS.annotate("", xy=(78, 62), xytext=(10, 62), arrowprops=dict(arrowstyle="<->", color=DIM, lw=1.0))
-    axS.text(44, 70, f"specified stroke {XSLIDE_STROKE}mm / axis", fontsize=6.4, ha="center", color=OUT, **FONT)
-    axS.annotate("", xy=(64, 44), xytext=(10, 44), arrowprops=dict(arrowstyle="<->", color=C_TILT, lw=0.9))
-    axS.text(37, 36, f"Z tilt arc travel {XSLIDE_Z_TRAVEL}mm (±{MAX_TILT_DEG:.0f}°)", fontsize=5.8, ha="center", color=C_TILT, **FONT)
-    axS.annotate("", xy=(68, 22), xytext=(10, 22), arrowprops=dict(arrowstyle="<->", color=C_SWING, lw=0.9))
-    axS.text(39, 14, f"X swing arc travel {XSLIDE_X_TRAVEL}mm (±{MAX_SWING_DEG:.0f}°)", fontsize=5.8, ha="center", color=C_SWING, **FONT)
-    axS.text(2, 2, f"→ {XSLIDE_STROKE}mm stroke (covers both) + carriage engagement + end margin "
-             f"= {XSLIDE_Z_BAR_LEN}/{XSLIDE_X_BAR_LEN}mm cut (Views A/B)", fontsize=5.6, ha="left", color=DIM, **FONT)
+    # ── Views C/D/E — the liner parts that ride in the carriages (each a single cut part → monochrome) ──
+    zpad_h = bw + 2 * XSLIDE_CARR_WALL                              # Z-carriage pad runs the carriage's full height
+    def _strip(ax, L, H, title):
+        ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(-26, L + 30); ax.set_ylim(-26, H + 22)
+        ax.add_patch(Rectangle((0, 0), L, H, fc="white", ec=OUT, lw=1.3, zorder=3))
+        draw_dim_h(ax, 0, L, -8, f"{L:g}mm", fs=5.4, font=FONT, above=False, offset=6)
+        draw_dim_v(ax, -10, 0, H, f"{H:g}mm", fs=5.4, font=FONT, offset=6)
+        ax.text(0, H + 12, title, fontsize=6.8, fontweight="bold", color=OUT, ha="left", **FONT)
+    axC = fig.add_axes([0.06, 0.30, 0.20, 0.17])
+    _strip(axC, XSLIDE_CARR_LEN, XSLIDE_GIB_W, f"C — GIB · brass flat {XSLIDE_GIB_W}×{XSLIDE_GIB_T}mm ×4")
+    axD = fig.add_axes([0.30, 0.30, 0.20, 0.17])
+    _strip(axD, XSLIDE_CARR_LEN, bw, f"D — X PAD · UHMW {XSLIDE_UHMW_T}mm ×8")
+    axE = fig.add_axes([0.54, 0.30, 0.20, 0.17])
+    _strip(axE, zpad_h, bw, f"E — Z PAD · UHMW {XSLIDE_UHMW_T}mm ×4")
 
     # ── notes ──────────────────────────────────────────────────────────────────
-    ax_n = fig.add_axes([0.53, 0.075, 0.42, 0.20]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
+    ax_n = fig.add_axes([0.06, 0.075, 0.88, 0.20]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
     draw_notes(ax_n, [
         "CROSS-SLIDE STACK — 1 per corner (8 bars total):",
         "CLEARANCE DRILLS (bar end bolt-holes, close fit UNO): M6→Ø6.5; mount-hole position ±0.3mm.",
@@ -2491,16 +2490,17 @@ def sheet_f4():
         "(swing). ≈2.84m cut → 2× 8 ft lengths (Metal Supermarkets $134.73/8ft).",
         "2. MOUNT DEEP — the 38.1mm bar face runs in the gravity/load direction (Sheet E10 load case: SF≈10 deep vs "
         "≈1.7 flat, which fails a 2× dynamic factor).",
-        "3. Each bar rides on UHMW self-lube pads with a brass-tip adjustable GIB taking up the clearance; the gib "
-        "drag also holds the gravity (Z) axis while the cam clamp is thrown.",
+        "3. LINERS: the X carriage slot holds 2 UHMW pads (View D, one each bar face) + the brass GIB on the film-side edge "
+        "(View C, adjusts the clearance); the Z carriage's open U holds 1 UHMW pad (View E). Cut the pads from 1/8in UHMW "
+        f"sheet, the gib from {XSLIDE_GIB_W}×{XSLIDE_GIB_T}mm brass flat. The gib drag holds the gravity (Z) axis while the slide levers are set.",
         "4. Z carries X (stacked orthogonally): the Z-slide carriage bolts to the skate (J1, Sheet F3), the X-slide "
         "carries the U-joint + corner plate (Sheet F7).",
-    ], -10, 98, 4.6, fs=6.0, title_fs=6.6, color=DIM, width=100, wrap=120, font=FONT)
+    ], 2, 98, 4.6, fs=6.0, title_fs=6.6, color=DIM, width=100, wrap=170, font=FONT)
 
     ax_tb = fig.add_axes([0.06, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET F4 OF F11", drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Cross-slide stack (Z + X, 304 flat bar) — fabrication detail: bars, deep-mount section, gib, stroke",
-                scale_note="A/B compressed · C 1:1 (mm)",
+                subtitle="Cross-slide parts — Z + X 304 flat bars, brass gib, UHMW pads",
+                scale_note="A/B compressed · C–E 1:1 (mm)",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)
     fig.savefig(f"{DIAGRAMS_DIR}/film-plane-f4.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
@@ -2635,13 +2635,14 @@ def sheet_f8():
     # stainless self-drilling (TEK) screw — through the vertical leg straight into the ACM back face, above the fillet ridge
     sc = "#8A8A92"                                        # stainless fastener
     sy = acm_z0 + acm_h * 0.5                             # mid-height of the ACM, clear above the curved fillet ridge
-    # McMaster 90599A716 (datasheet): #12 × ¾in, Ø5.5 shank, flanged HEX-WASHER head — Ø11 flange, 5/16in (7.9mm) hex
-    sl, fl_d, fl_t, hx_af, hx_h = 19.05, 11.0, 1.0, 7.9, 4.0
-    axC.add_patch(Rectangle((0, sy - 2.75), sl - 2.5, 5.5, fc="white", ec=OUT, lw=0.7, zorder=8))                      # shank
-    axC.add_patch(Polygon([(sl - 2.5, sy - 2.75), (sl, sy), (sl - 2.5, sy + 2.75)], closed=True, fc="white", ec=OUT, lw=0.7, zorder=8))  # drill point
-    axC.add_patch(Rectangle((-fl_t, sy - fl_d / 2), fl_t, fl_d, fc="white", ec=OUT, lw=0.8, zorder=9))                 # washer flange
-    axC.add_patch(Rectangle((-fl_t - hx_h, sy - hx_af / 2), hx_h, hx_af, fc="white", ec=OUT, lw=0.8, zorder=9))       # hex
-    leader(axC, acm_x + DIBOND_T * 0.5, sy, leg + 6, 25.5, "#12×¾in SS flanged hex-washer-head drilling screw\n(90599A716) — frame → ACM, ABOVE the fillet ridge, ~300mm pitch", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    # ACM → frame: M4×6 A4 flat-head from the IMAGE side (countersunk flush in the ACM, hidden under the steel magnet
+    # strip) into a FLUSH press-fit nut in the leg's back face (McMaster 94674A603, PEM F-M4-2: Ø7.4 hole, 2.3mm tall).
+    nut_h, nut_d, sl = 2.3, 7.4, 6.0
+    xf = acm_x + DIBOND_T                                  # ACM image face
+    axC.add_patch(Rectangle((0, sy - nut_d / 2), nut_h, nut_d, fc="white", ec=OUT, lw=0.8, zorder=9))        # flush nut in the leg
+    axC.add_patch(Rectangle((xf - sl, sy - 2), sl - 2.3, 4, fc="white", ec=OUT, lw=0.7, zorder=10))          # M4 shank
+    axC.add_patch(Polygon([(xf, sy - 4), (xf - 2.3, sy - 2), (xf - 2.3, sy + 2), (xf, sy + 4)], closed=True, fc="white", ec=OUT, lw=0.8, zorder=10))  # 90° flat head, flush
+    leader(axC, xf - 1.5, sy, leg + 6, 25.5, "M4×6 A4 flat-head from the IMAGE side, flush in the ACM (under the magnet strip)\n→ flush press-fit nut in the leg back (94674A603), ~300mm pitch", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     draw_dim_v(axC, -10, 0, leg, f"{leg:.1f}mm", fs=5.6, font=FONT, offset=7)
     draw_dim_h(axC, 0, at, leg + 8, f"{at}mm", fs=5.4, font=FONT, offset=6)
     leader(axC, at + DIBOND_T / 2, leg * 0.6, leg + 6, leg * 0.7, f"ACM (Dibond) backing {DIBOND_T}mm\n— carries flatness", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
@@ -2732,6 +2733,12 @@ def sheet_f9():
     draw_dim_v(axB, -14, seat0 + st, seat0 + st + ush, f"upstand {ush}mm", fs=5.0, font=FONT)
     leader(axB, pt + proj * 0.35, seat0 - gh * 0.3, 60, 30, f"gusset {pt}mm, on the seat centerline", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
     leader(axB, pt * 1.5, seat0 + st + ush * 0.7, 40, bph - 10, "the rail END butts the upstand", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
+    for y in FP_BR_SEAT_SCREW_YD:                          # 2× M8 tapped THRU the seat, Yd from the upstand face (rail end)
+        for dx in (-3.4, 3.4):
+            axB.plot([2 * pt + y + dx] * 2, [seat0, seat0 + st], color=OUT, lw=0.6, ls=(0, (2, 1.5)), zorder=6)
+    draw_dim_h(axB, 2 * pt, 2 * pt + FP_BR_SEAT_SCREW_YD[0], seat0 + st + 6, f"{FP_BR_SEAT_SCREW_YD[0]}mm", fs=4.6, font=FONT, offset=4)
+    draw_dim_h(axB, 2 * pt + FP_BR_SEAT_SCREW_YD[0], 2 * pt + FP_BR_SEAT_SCREW_YD[1], seat0 + st + 6, f"{FP_BR_SEAT_SCREW_YD[1] - FP_BR_SEAT_SCREW_YD[0]}mm", fs=4.6, font=FONT, offset=4)
+    leader(axB, 2 * pt + FP_BR_SEAT_SCREW_YD[1], seat0 + st / 2, pt + proj + 20, seat0 + 30, "2× M8 tapped THRU the seat\n(rail screwed down, F2)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     axB.text(-40, bph + 22, "B — WELDMENT SIDE  (1:2)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── View C — exterior spreader plate (outside the wall) ──
@@ -2754,7 +2761,9 @@ def sheet_f9():
         f"upstand {sw}×{ush}×{pt}mm · gusset {proj}×{gh}×{pt}mm (right triangle).",
         "2. Weld seat, upstand and gusset to the back-plate (owner). Drill the 4× Ø13.5 through the back-plate and the exterior plate "
         "TOGETHER (clamped) so the pattern matches; zinc-rich prime after welding.",
-        f"3. Installed with 4× M{FP_CORNER_SEAT_BOLT_D}×70 + crush sleeves through the wall, heads outside on the exterior plate (Sheet E7).",
+        f"3. Installed with 4× M{FP_CORNER_SEAT_BOLT_D}×70 + crush sleeves through the wall, heads outside on the exterior plate (Sheet E7). "
+        "The rail sits on the seat, end against the upstand, and 2× M8×20 A4 flat-head screw it DOWN into the seat's tapped holes "
+        "(left drop-in seats too — undo 2 screws to lift the removable out).",
     ], 20, 98, 4.6, fs=6.2, title_fs=6.8, color=DIM, width=60, wrap=150, font=FONT)
 
     ax_tb = fig.add_axes([0.06, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
@@ -2952,6 +2961,9 @@ def sheet_f10():
         leader(ax, 105, CW / 2 + 5, 128, CW + 26, "Ø10.4 — locating pin\n(through the stub's top flange)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         for y in FP_BRIDGE_SCREW_YD_TOP:
             _hole(ax, 60 + y, CW / 2, 3.3)
+            ax.plot([60 + y] * 2, [CW / 2, CW + 18], **WIT)
+        ax.plot([105] * 2, [CW / 2, CW + 8], **WIT)
+        ax.plot([-6, 156], [CW / 2] * 2, color=DIM, lw=0.5, ls=(0, (8, 2, 1, 2)), zorder=4)   # bridge centerline (holes on it)
         draw_dim_h(ax, 0, 60 + FP_BRIDGE_SCREW_YD_TOP[0], CW + 18, f"{60 + FP_BRIDGE_SCREW_YD_TOP[0]}mm", fs=5.0, font=FONT)
         draw_dim_h(ax, 60 + FP_BRIDGE_SCREW_YD_TOP[0], 60 + FP_BRIDGE_SCREW_YD_TOP[1], CW + 18, f"{FP_BRIDGE_SCREW_YD_TOP[1] - FP_BRIDGE_SCREW_YD_TOP[0]}mm", fs=5.0, font=FONT)
         leader(ax, 60 + FP_BRIDGE_SCREW_YD_TOP[1], CW / 2 - 3, 70, -22, "2× Ø6.6 (M6 flat-head up from inside the rail, nyloc on top)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
@@ -2963,6 +2975,8 @@ def sheet_f10():
         draw_dim_v(ax, -10, 0, CW, f"{CW:g}mm", fs=5.6, font=FONT)
         for y in FP_BRIDGE_SCREW_YD_BOT:
             _hole(ax, 32 + y, CW / 2, 3.3)
+            ax.plot([32 + y] * 2, [CW / 2, CW + 8], **WIT)
+        ax.plot([-6, 70], [CW / 2] * 2, color=DIM, lw=0.5, ls=(0, (8, 2, 1, 2)), zorder=4)
         draw_dim_h(ax, 0, 32 + FP_BRIDGE_SCREW_YD_BOT[0], CW + 8, f"{32 + FP_BRIDGE_SCREW_YD_BOT[0]}mm", fs=5.0, font=FONT)
         draw_dim_h(ax, 32 + FP_BRIDGE_SCREW_YD_BOT[0], 32 + FP_BRIDGE_SCREW_YD_BOT[1], CW + 8, f"{FP_BRIDGE_SCREW_YD_BOT[1] - FP_BRIDGE_SCREW_YD_BOT[0]}mm", fs=5.0, font=FONT)
         ax.text(0, -30, "304, 12mm thick · bolted under the STUB (2× Ø6.6, M6 flat-head down from inside), carries the removable's end", fontsize=5.0, color=DIM, **FONT)

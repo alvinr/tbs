@@ -127,7 +127,6 @@ def channel_v(name, cx, zc, y0, ylen, tag, cin, alpha=None):
 
 
 C_GIB = "#B8963E"   # brass-tipped gib
-C_LEVER = "#2B2B30"  # clamping-lever handle
 
 
 def _lever(axis, x, y, z, into, thread, arm):
@@ -147,7 +146,9 @@ def _lever(axis, x, y, z, into, thread, arm):
     lo[k] = (x, y, z)[k] + min(0, sgn * FP_LOCK_LEVER_ARM); dims[k] = FP_LOCK_LEVER_ARM
     j = 3 - i - k
     lo[j] = (x, y, z)[j] - 5; dims[j] = 10
-    return [seg(f, f + into * thread, 3.0), hub, ("box", lo[0], lo[1], lo[2], dims[0], dims[1], dims[2], C_LEVER, None)]
+    eps = 1 if (i, k, j) in ((0, 1, 2), (1, 2, 0), (2, 0, 1)) else -1   # e_i × e_k = eps · e_j
+    arrow = ("arrow", (x, y, z), None, None, (i, -into, FP_LOCK_LEVER_HUB_H + 2, k, j, into * sgn * eps, sgn), 30, None, None, None)
+    return [seg(f, f + into * thread, 3.0), hub, ("box", lo[0], lo[1], lo[2], dims[0], dims[1], dims[2], cp.C_HANDLE, None), arrow]
 
 
 def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
@@ -255,6 +256,9 @@ def emit_slide(label, spec, ox=0, oy=0, oz=0, alpha=None):
     `alpha` (default None = opaque) ghosts the part — used by the Movement scene to make the fixed
     pivot hardware read as a reference the moving film plane sweeps past, not a solid clash."""
     kind, x, y, z, a, b, c, color, axis = spec
+    if kind == "arrow":                                  # ghost turn arrow: which way the lever tightens (as on the ball valves)
+        ui, us, h, fi, wi, ws, fs = a
+        return cp.turn_arrow(label, (x[0] + ox, x[1] + oy, x[2] + oz), ui, us, h, fi, wi, ws, R=b, fs=fs)
     if kind == "box" and isinstance(axis, dict):         # a block with an open-U notch along Z + its liner parts
         X0, X1, Y0, Y1 = x + ox, x + a + ox, y + oy, y + b + oy
         nx0, ny0, nx1, ny1 = axis["notch"]
@@ -440,9 +444,9 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     P.append(emit_slide(f"Shaft collar 3/8in 6462K14 (retains the input stub) {tag}", sp["collar"]))
     P.append(emit_slide(f"X (swing) carriage (on the purple bar) {tag}", sp["x_carriage"]))
     P.append(emit_slide(f"Z (tilt) carriage (on the green bar) {tag}", sp["z_carriage"]))
-    P.extend(emit_slide(f"X (swing) carriage lock M6 thumb screw {tag}", t) for t in sp["x_lock"])
-    P.extend(emit_slide(f"Z (tilt) carriage lock M6 thumb screw {tag}", t) for t in sp["z_lock"])
-    P.extend(emit_slide(f"X-carriage hanger spin lock M6 thumb screw {tag}", t) for t in sp["spin_lock"])
+    P.extend(emit_slide(f"X (swing) carriage lock lever M6 {tag}", t) for t in sp["x_lock"])
+    P.extend(emit_slide(f"Z (tilt) carriage lock lever M6 {tag}", t) for t in sp["z_lock"])
+    P.extend(emit_slide(f"X-carriage hanger spin lock (none) {tag}", t) for t in sp["spin_lock"])
     P.append(emit_slide(f"Z-bar spacer J1 (carriage plate → green bar) {tag}", sp["z_spacer"]))
     P.append(emit_slide(f"Output stub 3/8 (U-joint → corner plate) {tag}", sp["output_stub"]))
     P.append(emit_slide(f"Corner plate 304 SS (U-joint mount — angle frame → U-joint) {tag}", sp["corner_plate"]))
@@ -473,9 +477,8 @@ def corners():
         corner("TL", X_L, PZ1, PZ_HB_TOP, +1, "L"),   # top-left     — web-vertical guide, drop-in
         corner("TR", X_R, PZ1, PZ_HB_TOP, -1, "R"),   # top-right    — web-vertical guide, flanged
     ]
-    # faint floor + ceiling so the UPPER (ceiling) and LOWER (floor) rails read as mounted structure
+    # faint floor so the rails read as mounted structure (no ceiling slab — it hides the plane in the Overview)
     P.append(draw.ruby_box("Floor", X_L - 250, 0, -12, (X_R - X_L) + 500, FP_Y + 250, 12, color=C_STEEL, alpha=0.05))
-    P.append(draw.ruby_box("Ceiling", X_L - 250, 0, CH, (X_R - X_L) + 500, FP_Y + 250, 12, color=C_STEEL, alpha=0.05))
     return "\n".join(P)
 
 
@@ -615,7 +618,7 @@ def movement(corner="BL", two_way=False):
                            emit_slide(f"Z-bar spacer J1 (Movement {corner})", sp["z_spacer"])])
     purple_way = "\n".join([emit_slide(f"Horizontal X cross-slide (SWING, purple) (Movement {corner})", sp["purple"]),
                             emit_slide(f"Z (tilt) carriage (Movement {corner})", sp["z_carriage"])]
-                           + [emit_slide(f"Z (tilt) carriage lock M6 thumb screw (Movement {corner})", t) for t in sp["z_lock"]])
+                           + [emit_slide(f"Z (tilt) carriage lock lever M6 (Movement {corner})", t) for t in sp["z_lock"]])
     if swing_corner:   # the X carriage slides along the purple way; green + Z carriage + purple stay on the skate
         deploy_rail, perp_slide = green_way + "\n" + purple_way, ""
     else:              # the Z carriage slides along the green way, carrying the purple way
@@ -641,7 +644,7 @@ def movement(corner="BL", two_way=False):
     floatp = [
         perp_slide,
         emit_slide(f"X (swing) carriage (Movement {corner})", sp["x_carriage"]),
-        *[emit_slide(f"X (swing) carriage lock M6 thumb screw (Movement {corner})", t) for t in sp["x_lock"] + sp["spin_lock"]],
+        *[emit_slide(f"X (swing) carriage lock lever M6 (Movement {corner})", t) for t in sp["x_lock"] + sp["spin_lock"]],
         emit_slide(f"X-carriage hanger 304 (Movement {corner})", sp["hanger"], alpha=GHOST),
         *[emit_slide(f"Hanger bolt M5 (Movement {corner})", hb, alpha=GHOST) for hb in sp["hanger_bolts"]],
         emit_slide(f"U-joint input yoke (Movement {corner})", sp["ujoint_in"], alpha=GHOST),
@@ -839,7 +842,7 @@ def plane_zcar(cx, fcx, fz, zc, cin, isb, yc):
     t = f"({int(fcx)},{int(fz)})"
     return "\n".join([emit_slide(f"Z (tilt) carriage {t}", sp["z_carriage"]),
                       emit_slide(f"Horizontal X cross-slide way (purple) {t}", sp["purple"])]
-                     + [emit_slide(f"Z (tilt) carriage lock M6 thumb screw {t}", q) for q in sp["z_lock"]])
+                     + [emit_slide(f"Z (tilt) carriage lock lever M6 {t}", q) for q in sp["z_lock"]])
 
 
 def plane_joint(cx, fcx, fz, zc, cin, isb, yc):
@@ -851,8 +854,8 @@ def plane_joint(cx, fcx, fz, zc, cin, isb, yc):
         ("ujoint_in", "U-joint input yoke"), ("input_stub", "Input stub 3/8"), ("spin_bush", "Spin bushing 3/8in"), ("collar", "Shaft collar 3/8in"),
         ("hanger", "X-carriage hanger 304"), ("x_carriage", "X (swing) carriage"))) + "\n" + "\n".join(
         [emit_slide(f"Hanger bolt M5 {t}", hb) for hb in sp["hanger_bolts"]]
-        + [emit_slide(f"X (swing) carriage lock M6 thumb screw {t}", q) for q in sp["x_lock"]]
-        + [emit_slide(f"X-carriage hanger spin lock M6 thumb screw {t}", q) for q in sp["spin_lock"]])
+        + [emit_slide(f"X (swing) carriage lock lever M6 {t}", q) for q in sp["x_lock"]]
+        + [emit_slide(f"X-carriage hanger spin lock (none) {t}", q) for q in sp["spin_lock"]])
 
 
 def _rot(axis, deg):
@@ -1059,11 +1062,9 @@ def film_plane_saddles(corners, skip=(), walls=(0, C_WID), stub_clear=None, guss
                 for bz in (z - 50, z + 50):
                     parts.append(ruby_bolt(f"Saddle wall bolt M12 {tag}",
                                  bx, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL, head=hd, nut=nt))
-            hold_c = C_VALVE if left else C_STEEL
-            hold_nm = "Thumb screw" if left else "Rail fixing bolt"
-            for hy in (sy0 + 25, sy0 + proj - 25):
-                parts.append(ruby_bolt(f"{hold_nm} {tag}",
-                             x, hy, z, 36, radius=5, axis="z", color=hold_c, head="far", nut=None))
+            for dy in FP_BR_SEAT_SCREW_YD:                 # rail → seat: 2× M8 flat-head DOWN through the bottom flange (flush), tapped into the seat
+                parts.append(draw.ruby_cylinder(f"Rail seat screw M8 flat-head (flush) {tag} {dy}", x, face_in + din * dy, seat_top - st,
+                                                4, st + FP_RAIL_WALL_T, color=C_STEEL, axis="z"))
     return '\n'.join(parts)
 def film_plane_mechanism(part="all"):
     """The film-plane corner mechanism — the REAL detailed assembly, reused verbatim from the dedicated

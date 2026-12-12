@@ -227,8 +227,8 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.22 — Close the two bottom **1590A13 draw latches** on each strip (from inside).
 - [ ] 1.3.23 — Close the two **span draw latches** on each strip (from the door side).
 - [ ] 1.3.24 — Check the EPDM seals at the chamfer, lip and strip ends are seated.
-- [ ] 1.3.25 — Drop each **left film rail** (TL + BL) into its saddles.
-- [ ] 1.3.26 — Clamp each **rail** down.
+- [ ] 1.3.25 — Drop each **left removable rail section** (TL + BL) onto its near-wall saddle seat, its bridge over the stub.
+- [ ] 1.3.26 — Fit the bridge's **locating pin**, then drive the two **M8 flat-head screws** into the saddle seat (5mm hex key), heads flush.
 - [ ] 1.3.27 — Check the film plane is square and planar to datum.
 - [ ] 1.3.28 — Refit the **left walkway** and the door-end near-deck lift-out.
 - [ ] 1.3.29 — Un-pin the **revolving drum**.
@@ -522,8 +522,8 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 4.3.1 — Park the **drum** in its closed position.
 - [ ] 4.3.2 — Pin its rotation.
 - [ ] 4.3.3 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] 4.3.4 — Release the **clamp bar** on each left film rail (TL + BL).
-- [ ] 4.3.5 — Lift each **rail** straight up out of its saddles.
+- [ ] 4.3.4 — On each left film rail (TL + BL), undo the two **M8 flat-head screws** at the near-wall saddle (5mm hex key) and pull the bridge's **locating pin**.
+- [ ] 4.3.5 — Lift each **removable rail section** straight up off its saddle seat and the stub.
 - [ ] 4.3.6 — Stow the **rails** clipped to the near wall.
 - [ ] 4.3.7 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] 4.3.8 — Lift each **strip** off its chamfer.
@@ -642,8 +642,8 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.14 — Unplug and stow the **cooler's cord**.
 - [ ] 5.5.15 — Open switch 3, the **Circuit-E disconnect**.
 - [ ] 5.5.16 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] 5.5.17 — Release the **clamp bar** on each left film rail (TL + BL).
-- [ ] 5.5.18 — Lift each **rail** straight up out of its saddles.
+- [ ] 5.5.17 — On each left film rail (TL + BL), undo the two **M8 flat-head screws** at the near-wall saddle (5mm hex key) and pull the bridge's **locating pin**.
+- [ ] 5.5.18 — Lift each **removable rail section** straight up off its saddle seat and the stub.
 - [ ] 5.5.19 — Stow the **rails** clipped to the near wall.
 - [ ] 5.5.20 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] 5.5.21 — Lift each **strip** off its chamfer.
@@ -767,7 +767,7 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Annually | Inspect the wall-stay turnbuckles, jaw pins, cotters and anchor eyes; verify tension and jam nuts at the locked angle |
 | Annually | Grease the 51118 pivot thrust bearing; the iglide journal bushings run dry — do **not** oil/grease them — wipe the post journal bands clean and check for free, smooth rotation |
 | Annually | Check SKF 6215 bearings for roughness — sealed for life, replace only if failed |
-| Annually | Check the drop-in rail saddles + tapered dowels seat the left film rails square to datum |
+| Annually | Check the left film rails seat square to datum on their saddles and the M8 seat screws are tight |
 | Annually | Inspect the cam latches for clamp force; adjust the latching distance or replace the keeper |
 | Every 2 years | Replace the drum foam end seals and renew their silicone bead |
 | As needed | Re-apply flat black interior paint where scuffed or worn |

@@ -4,14 +4,15 @@ pipe-on-pipe crossings=0
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
 valve clashes (body, union nut, handle, closed-handle sweep)=0
-label tips off their part=0
+label tips off their part=1
+  LABEL UPPER rails (ceiling) — TOP co  tip (2400,1912,2388) 188mm off it — nearest: U-channel rail (Movement TR) flange Move
 pipes through an electrical part=0
 parts inside a walkway cantilever=0
 cables through an electrical part=0
 unsupported spans (>500mm)=0 new, 0 allowlisted
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 13  (0 OPEN, 13 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 9  (0 OPEN, 9 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
   EDGE      FP combined beam TEK screw (near)        axis X  D6  edge 3.3mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
   EDGE      FP combined beam TEK screw (far)         axis X  D6  edge 3.3mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
   EDGE      Foot→plate bolt M12                      axis X  D12  edge 6.0mm < 18mm  in Foot plate                    [OK] short vertical anchor bolt — AABB axis/edge artifact; nominal edge = 25mm ≥ 1.5·D both ways ((IBC_FOOT_PLATE−PCD)/2 in X, IBC_FOOT_TAB/2 in Yd)
@@ -21,7 +22,3 @@ grip-bolt orientation/grip flags: 13  (0 OPEN, 13 sanctioned)  (EDGE = hole < 1.
   FLOATING  Hanger bolt M5 (349,2252)                axis Yd  pierces no structural member @ (359,1259,2333)  [OK] film-plane hanger M5 flat-heads thread into the X carriage notch floor; carriages are mechanism parts excluded from the structural solid set
   FLOATING  Hanger bolt M5 (4535,2252)               axis Yd  pierces no structural member @ (4495,1259,2333)  [OK] film-plane hanger M5 flat-heads thread into the X carriage notch floor; carriages are mechanism parts excluded from the structural solid set
   PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 48mm past the grip @ (4663,-19,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design
-  PROJECT   Thumb screw TL near                      axis Z   shank 33mm past the grip @ (260,33,2318)  [OK] muslin-clamp thumb screw — the projecting stem/knob is the hand-grip, by design
-  PROJECT   Rail fixing bolt TR near                 axis Z   shank 33mm past the grip @ (4624,33,2318)  [OK] rail-fixing bolt — the projecting stem is thread length, by design
-  PROJECT   Rail fixing bolt TR far                  axis Z   shank 33mm past the grip @ (4624,2269,2318)  [OK] rail-fixing bolt — the projecting stem is thread length, by design
-  PROJECT   Thumb screw BL near                      axis Z   shank 33mm past the grip @ (260,33,288)  [OK] muslin-clamp thumb screw — the projecting stem/knob is the hand-grip, by design

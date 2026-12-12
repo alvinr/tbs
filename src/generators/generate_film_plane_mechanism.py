@@ -1135,20 +1135,22 @@ def transport_elev(ax):
     # pinhole-wall SADDLE — interior seat/gusset (Yd 0) + EXTERIOR plate + 2 M12 through-bolts (heads OUTSIDE, nuts inside)
     _rect(ax, 0, rz0 - 36, 44, (rz1 - rz0) + 42, C_STEEL, z=3)
     ax.add_patch(plt.Rectangle((-24, rz0 - 30), 8, (rz1 - rz0) + 52, fc=C_STEEL, ec=OUT, lw=0.9, zorder=4))
+    spt = FP_CORNER_SEAT_PLATE_T
+    ax.plot([spt, spt], [rz0 - 36, rz1 + 6], color=OUT, lw=0.7, zorder=5)                         # back-plate inner face
     for bz in (rz0 + 6, rz1 - 6):
-        ax.add_patch(plt.Rectangle((-28, bz - 1.8), 40, 3.6, fc="#3A3A42", ec="none", zorder=9))
-        ax.add_patch(plt.Rectangle((-31, bz - 5), 6, 10, fc="#3A3A42", ec=OUT, lw=0.5, zorder=10))     # HEX HEAD — outside
-        ax.add_patch(plt.Rectangle((7, bz - 4.5), 5, 9, fc="#6A6A72", ec=OUT, lw=0.6, zorder=10))      # NUT — inside
+        ax.add_patch(plt.Rectangle((-30, bz - 1.8), 30 + spt + 5, 3.6, fc="#3A3A42", ec="none", zorder=9))
+        ax.add_patch(plt.Rectangle((-30, bz - 5), 6, 10, fc="#3A3A42", ec=OUT, lw=0.5, zorder=10))     # HEX HEAD — on the exterior plate
+        ax.add_patch(plt.Rectangle((spt, bz - 4.5), 5, 9, fc="#6A6A72", ec=OUT, lw=0.6, zorder=10))    # NUT — on the back plate
     # pivot post down to floor (Ø89 CHS)
     _rect(ax, PIVOT_YD - PIVOT_POST_OD / 2, 0, PIVOT_POST_OD, rz0, C_STEEL, z=3)
     hatch_rect(ax, PIVOT_YD - PIVOT_POST_OD / 2, 0, PIVOT_POST_OD, rz0, color="#8A93A0", hatch="//", lw=0.0)
     # far-wall FLANGE BRACKET — interior flange (stub → far wall) + EXTERIOR plate + 2 M12 through-bolts
-    _rect(ax, C_WID - 42, rz0 - 8, 42, (rz1 - rz0) + 16, C_CAR, z=6)
+    _rect(ax, C_WID - 12, rz0 - 8, 12, (rz1 - rz0) + 16, C_CAR, z=6)                                # 12mm far flange (the stub butts it)
     ax.add_patch(plt.Rectangle((C_WID + 16, rz0 - 8), 8, (rz1 - rz0) + 16, fc=C_STEEL, ec=OUT, lw=0.9, zorder=4))
     for bz in (rz0 + 6, rz1 - 6):
-        ax.add_patch(plt.Rectangle((C_WID - 8, bz - 1.8), 40, 3.6, fc="#3A3A42", ec="none", zorder=9))
-        ax.add_patch(plt.Rectangle((C_WID + 25, bz - 5), 6, 10, fc="#3A3A42", ec=OUT, lw=0.5, zorder=10))   # HEX HEAD — outside
-        ax.add_patch(plt.Rectangle((C_WID - 12, bz - 4.5), 5, 9, fc="#6A6A72", ec=OUT, lw=0.6, zorder=10))  # NUT — inside
+        ax.add_patch(plt.Rectangle((C_WID - 17, bz - 1.8), 47, 3.6, fc="#3A3A42", ec="none", zorder=9))
+        ax.add_patch(plt.Rectangle((C_WID + 24, bz - 5), 6, 10, fc="#3A3A42", ec=OUT, lw=0.5, zorder=10))   # HEX HEAD — on the exterior plate
+        ax.add_patch(plt.Rectangle((C_WID - 17, bz - 4.5), 5, 9, fc="#6A6A72", ec=OUT, lw=0.6, zorder=10))  # NUT — on the flange
     # transport-fold note — the fold is about the VERTICAL pivot (a plan-view motion, 90° to this elevation),
     # so no in-plane arc; the removable simply lifts UP/out of the channel first. Placed below the rail.
     ax.text(1000, -20, "REMOVABLE lifts OUT (↑) for transport; the panel then folds about\nthe vertical pivot (a plan-view motion — see Sheet 1)",
@@ -1185,7 +1187,7 @@ def right_flanged(ax):
     _rail_band(ax, 0, C_WID, rz0, rz1, C_STEEL)
     # end brackets → each wall: interior flange/seat + EXTERIOR plate + 2 M12 through-bolts (heads OUTSIDE, nuts inside).
     # BR corner = the shared IBC COMBINED corner plate; TR corner = a wall-seat SADDLE — both 4× M12.
-    for yf, yext, yhd, ynt in ((0, -24, -31, 6), (C_WID - 40, C_WID + 16, C_WID + 25, C_WID - 12)):
+    for yf, yext, yhd, ynt in ((0, -24, -27, 42.5), (C_WID - 40, C_WID + 16, C_WID + 27, C_WID - 42.5)):   # head on the exterior plate, nut on the flange inner face
         _rect(ax, yf, rz0 - 8, 40, (rz1 - rz0) + 16, C_CAR, z=6)
         ax.add_patch(plt.Rectangle((yext, rz0 - 8), 8, (rz1 - rz0) + 16, fc=C_STEEL, ec=OUT, lw=0.9, zorder=4))
         for bz in (rz0 + 6, rz1 - 6):
@@ -2087,12 +2089,10 @@ def sheet11():
         ax.add_patch(Rectangle((2168, botf), (C_WID - fl_t) - 2168, web, fc=STRUCT2, ec=OUT, lw=1.0, zorder=5))   # 6061 Al rail — aluminum tint (broken off left)
         ax.add_patch(Rectangle((C_WID - fl_t, fz0), fl_t, fh, fc=C_PL, ec=OUT, lw=1.1, zorder=6))                 # flange (interior)
         ax.add_patch(Rectangle((C_WID + WALL_T, fz0), ext_t, fh, fc=C_PL, ec=OUT, lw=1.1, zorder=6))             # exterior plate
-        # The M12 bolts run in Yd through the flange plate + wall; at X222/X298 they STRADDLE the channel
-        # (clear in X — View C). In this Yd–Z side view they project onto the web, so the run past the web is
-        # drawn as a HIDDEN line (fore/aft of it), solid only through the wall + exterior plate.
+        # The M12 bolts run in Yd through the flange plate + wall + exterior plate; at X222/X298 they STRADDLE the
+        # channel (clear in X — View C), so the whole shank is drawn: nut on the flange, head on the exterior plate.
         for bz in (botf + 8, botf + web - 8):
-            ax.plot([C_WID - fl_t - 6, C_WID], [bz, bz], color=C_BOLT, lw=1.1, ls=(0, (3, 2)), zorder=7)                  # hidden — fore/aft of the web
-            ax.add_patch(Rectangle((C_WID, bz - 2.5), WALL_T + ext_t + 6, 5, fc=C_BOLT, ec="none", zorder=7))            # shank through the wall (solid)
+            ax.add_patch(Rectangle((C_WID - fl_t - 5.5, bz - 2.5), fl_t + WALL_T + ext_t + 5.5, 5, fc=C_BOLT, ec="none", zorder=7))   # shank: flange + wall + exterior plate
             ax.add_patch(Rectangle((C_WID + WALL_T + ext_t, bz - 5.5), 5.5, 11, fc=C_BOLT, ec=OUT, lw=0.5, zorder=8))     # HEX HEAD — OUTSIDE
             ax.add_patch(Rectangle((C_WID - fl_t - 5.5, bz - 5), 5.5, 10, fc="#6A6A72", ec=OUT, lw=0.6, zorder=8))        # NUT — INSIDE
         ax.text(2172, botf + web + 22, f"{tag} rail", fontsize=5.6, ha="left", color=OUT, **FONT, zorder=8)
@@ -2273,8 +2273,8 @@ def sheet13():
     axC.set_xlim(0, 100); axC.set_ylim(0, 100)
     # fixed-right end (top half)
     axC.text(2, 96, "FIXED — right rail (BR/TR): end flange bolted to wall seat", fontsize=6.6, fontweight="bold", color=OUT, ha="left", **FONT)
-    axC.add_patch(Rectangle((70, 60), 6, 26, fc=STRUCT, ec=OUT, lw=1.0, zorder=3))       # container wall
-    axC.add_patch(Rectangle((64, 58), 6, 30, fc=C_STEEL, ec=OUT, lw=1.0, zorder=4))      # seat / end plate
+    axC.add_patch(Rectangle((70, 54), 6, 38, fc=STRUCT, ec=OUT, lw=1.0, zorder=3))       # container wall
+    axC.add_patch(Rectangle((64, 56), 6, 34, fc=C_STEEL, ec=OUT, lw=1.0, zorder=4))      # seat / end plate
     axC.add_patch(Rectangle((20, 66), 44, 14, fc=STRUCT2, ec=OUT, lw=1.1, zorder=3))     # rail (broken off)
     for by in (61.5, 84.5):                                                             # 2 rows (above + below the rail), 2 bolts each — side view
         axC.add_patch(Rectangle((64, by - 1.2), 14, 2.4, fc=C_BOLT, ec=OUT, lw=0.4, zorder=6))     # shank through seat + wall

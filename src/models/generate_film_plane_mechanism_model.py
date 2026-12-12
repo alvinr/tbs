@@ -867,7 +867,7 @@ ents = {v}.entities
 ''' + "".join(f'{v}_inst.set_attribute(da, "_{a}_formula", "{f}")\n' for a, f in frm.items())
     clicks = "0, 1, -1" if three_pos else "0, 1"
     label = {"Tilt": f"tilt ±{tilt:g}°", "Swing": f"swing ±{swing:g}°",
-             "Combo": f"tilt {tilt:g}° + swing {swing:g}° (the 45° U-joint limit; frame twists {phi:+.1f}° in its plane)"}[mode]
+             "Combo": f"tilt ±{tilt:g}° + swing ±{swing:g}° (the 45° U-joint limit; frame twists {phi:+.1f}° in its plane)"}[mode]
     return f'''
 # ═══ Whole plane — {label}. Frame: nested rotz/rotx/rotz about the centre + X/Z shift; joints follow exactly. ═══
 plw{mode} = model.definitions.add("Whole plane {mode}")
@@ -1048,7 +1048,7 @@ def generate_ruby():
     ]
     mv_dc = "".join(movement_dc(c, *mv[c][1:], two_way=(c in MOVEMENT_TWO_WAY)) for c in mv_corners)
     mv_dc += (whole_plane_dc("Tilt", MAX_TILT_DEG, 0) + whole_plane_dc("Swing", 0, MAX_SWING_DEG)
-              + whole_plane_dc("Combo", MAX_TILT_DEG, MAX_SWING_AT_FULL_TILT, three_pos=False))
+              + whole_plane_dc("Combo", MAX_TILT_DEG, MAX_SWING_AT_FULL_TILT))   # − pose = the + pose mirrored through the centre (exact)
 
     def scene_lit(n, tags, tgt):
         tg = "[" + ", ".join(f'"{t}"' for t in tags) + "]"

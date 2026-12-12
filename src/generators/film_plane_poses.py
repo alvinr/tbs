@@ -88,6 +88,23 @@ def on_rails(tilt: float, swing: float) -> bool:
         return False
 
 
+def max_take_up() -> tuple:
+    """Largest in-plane (X, Z) travel any U-joint centre needs over every pose inside the rail-depth limit
+    (tilt 1° × swing 0.5° grid) — what the X and Z ways must absorb."""
+    mx = mz = 0.0
+    t = 0.0
+    while t <= MAX_TILT_DEG:
+        sw = 0.0
+        while sw <= MAX_SWING_DEG and on_rails(t, sw):
+            _, p, q, R = pose(t, sw)
+            for e in _fpm.plane_joint_offsets(_CX, _CZ):
+                mx = max(mx, abs(sum(R[0][k] * e[k] for k in range(3)) + p - e[0]))
+                mz = max(mz, abs(sum(R[2][k] * e[k] for k in range(3)) + q - e[2]))
+            sw += 0.5
+        t += 1.0
+    return mx, mz
+
+
 def max_swing_at(tilt: float) -> float:
     """Largest swing (0.5° grid, ≤ MAX_SWING_DEG) reachable on the rails at this tilt."""
     s = 0.0

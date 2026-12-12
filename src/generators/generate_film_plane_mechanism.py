@@ -719,12 +719,7 @@ def view_a(ax):
             ax.add_patch(plt.Circle((_hx, _hz), SKATE_AXLE_OD / 2, fc=BG, ec=C_PIN, lw=1.0, zorder=6))
             ax.plot([_hx - 8, _hx + 8], [_hz, _hz], color=C_PIN, lw=0.4, zorder=6)
             ax.plot([_hx, _hx], [_hz - 8, _hz + 8], color=C_PIN, lw=0.4, zorder=6)
-    draw_dim_v(ax, 122, _load_z, _keeper_z, f"{CARRIAGE_AXLE_ROW_SP:.0f}mm", offset=6, fs=4.8, color=C_PIN, font=FONT)
-    leader(ax, 190, _keeper_z, 300, 340,
-           f"CARRIAGE PLATE {CARRIAGE_PLATE_W:.0f}×{CARRIAGE_PLATE_H:.0f}×{CARRIAGE_PLATE_T:.0f}mm 6061-T6\n"
-           f"· 4× Ø{SKATE_AXLE_OD:.0f} STUB-AXLE holes, {SKATE_ROLLER_SP:.0f}(Yd)×{CARRIAGE_AXLE_ROW_SP:.0f}(Z) pattern\n"
-           f"· J1: 4× M8 to Z-slide ({CARRIAGE_J1_SP_YD:.0f}×{CARRIAGE_J1_SP_Z:.0f}) · 2× M4 cam base\n"
-           f"· all holes ≥2×Ø from edges (keeper row {CARRIAGE_PLATE_KEEPER_EDGE:.0f}mm to top)",
+    leader(ax, 204, _PLATE_Z0 + 120, 300, 340, "CARRIAGE PLATE 6061-T6 — the skate axles + J1 hang off it\n(hole pattern + dimensions: Sheet F3)",
            ha="left", fs=5.4, color=C_CAR, font=FONT, bbox=LBL_BG)
     _rect(ax, 161, 156, 18, 76, C_TILT, z=6); _hatch_xs(ax, 161, 156, 18, 76)        # Z (tilt) slide — centred, IN FRONT
     _rect(ax, 161, 156, 2.5, 76, C_POLY, z=7); _rect(ax, 176.5, 156, 2.5, 76, C_POLY, z=7)
@@ -752,8 +747,6 @@ def view_a(ax):
     ax.plot([176,186,176,186,176],[455,461,467,473,479], color=OUT, lw=0.6, zorder=6)  # break on the ACM
 
     # ── dimensions ──
-    draw_dim_h(ax, 130, 130 + CARRIAGE_PLATE_W, 126, f"{CARRIAGE_PLATE_W:.0f}mm", offset=5, fs=5.0, color=C_CAR, above=False, font=FONT)   # carriage plate width
-    draw_dim_v(ax, 219, _PLATE_Z0, _PLATE_Z0 + CARRIAGE_PLATE_H, f"{CARRIAGE_PLATE_H:.0f}mm", offset=5, fs=5.0, color=C_CAR, right=True, font=FONT)     # carriage plate height
     draw_dim_v(ax, -46, 232, 308, f"{FP_RAIL_WEB:.0f}mm\nweb", offset=5, fs=5.0, color=DIM, font=FONT)                                       # depth-rail web
     draw_dim_v(ax, 108, 160 + FP_FRAME_BOT_RAISE, 270, f"{270 - 160 - FP_FRAME_BOT_RAISE}mm\nfilm bottom\nvs rail\ncentre", offset=14, fs=5.4, color=DIM, font=FONT)
 
@@ -1189,8 +1182,6 @@ def right_flanged(ax):
             ax.add_patch(plt.Rectangle((min(yhd, ynt) - 2, bz - 1.8), abs(yhd - ynt) + 4, 3.6, fc="#3A3A42", ec="none", zorder=9))
             ax.add_patch(plt.Rectangle((yhd - 3, bz - 5), 6, 10, fc="#3A3A42", ec=OUT, lw=0.5, zorder=10))     # HEX HEAD — outside
             ax.add_patch(plt.Rectangle((ynt - 2.5, bz - 4.5), 5, 9, fc="#6A6A72", ec=OUT, lw=0.6, zorder=10))  # NUT — inside
-    draw_dim_v(ax, -52, rz0 + 6, rz1 - 6, f"{(rz1 - 6) - (rz0 + 6):.0f}mm", offset=8, fs=5.2, color=DIM, font=FONT)   # bolt vertical spacing
-    draw_dim_h(ax, 0, 40, rz1 + 20, "40mm", offset=6, fs=5.2, color=DIM, above=True, font=FONT)                       # flange width
     leader(ax, -20, rz1, 180, 138, "end bracket → wall — EXTERIOR plate + 4× M12 (hex heads OUTSIDE);\nBR = IBC combined corner plate · TR = wall-seat saddle", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, C_WID - 20, rz0 - 4, C_WID - 260, -44, "outboard end plate trimmed 35mm (IBC clearance);\nshares the IBC combined corner plate",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
@@ -1345,8 +1336,8 @@ def sheet_e4():
         "   for tilt / swing / back-focus — no drum interlock.",
         "TRANSPORT: the LEFT rails (top + bottom) LIFT OUT at the cut so the hinge panel folds (see Sheet E7).",
         f"DRUM: offset out via the hinge-panel punch-out bay (center X={DRUM_CX}mm), clearing the X={RAIL_X_L} left rail.",
-        f"WALKWAY: film-plane bottom RAISED to Z={RAIL_OFF_BOT}mm (RAIL_OFF_BOT) to clear the Z{WALKWAY_H} walkway deck;",
-        "   active image = the inter-rail span — the plane travels above the in-place walkway.",
+        f"WALKWAY: bottom rails at Z={RAIL_OFF_BOT}mm, film-frame bottom at Z={FP_FRAME_Z0}mm — clear of the Z{WALKWAY_H} walkway deck;",
+        f"   active image = the muslin, {MUSLIN_CUT_W} × {MUSLIN_CUT_H}mm — the plane travels above the in-place walkway.",
     ]
     line_h = 0.030
     block_top = 0.46
@@ -1365,13 +1356,9 @@ def sheet_e4():
                 transform=ax.transAxes, color=col, fontsize=7,
                 ha="left", va="top", fontweight=fw, **FONT)
 
-    # BOM detail lives in master-shopping-list.md §4 — sheet carries a per-corner summary
     hw_lines = [
-        "CORNER HARDWARE (per corner ×4 — acetal skate + cross-slides + single U-joint):",
-        "U-joint  1× Belden SSNBUJ750x3/8KB (stainless needle-bearing, keyed 3/8in stub + set screw, 45° max, FACTORY-BOOTED — integral bellows)",
-        "Input-stub spin bearing  1× flanged polymer bushing 3/8in ID (SKU pending) + 1× set-screw collar (McMaster 6462K14) in a 3/8in 304 hanger plate   ·   stub  2× 3/8\" keyed 316 SS",
-        "SKATE  Ø32 acetal rollers ×4 (2 load + 2 keeper) on Ø10 304 axles + carriage plate + inboard lip   ·   Z/X cross-slides  304 flat bar ¼\"×1.5\" + UHMW pads + adjustable gib   ·   cam clamp ×3",
-        "DEPTH RAIL  3×1.5 (76×38) 6061 Al U-channel, wall-to-wall   ·   RIGHT flanged   ·   LEFT transport drop-in (stub + removable + welded bridge + locating pin + bottom support bridge + pinhole gusset)",
+        "CORNER HARDWARE + FABRICATION:",
+        "Every corner part, fastener and bought item: fabrication pack Sheets F1–F10 (F1 = cover + index).",
         "Full bill of materials: master-shopping-list.md — §4 Film Plane Mechanism",
     ]
     hw_top, hw_lh = 0.205, 0.026
@@ -1386,7 +1373,7 @@ def sheet_e4():
     # Title block
     title_block(ax, "SHEET E4 OF E10",
                 drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Movement specification & BOM",
+                subtitle="Movement specification (corner hardware + BOM: Sheet F1)",
                 scale_note="Not to scale",
                 doc_id="TBS-FM01 · Film Plane Mechanism")
 
@@ -2122,13 +2109,11 @@ def sheet_e8():
         for bzc in (240, 300):
             axC.add_patch(Circle((bxc, bzc), 10, fc="none", ec=C_BOLT, lw=0.6, ls=(0, (2, 1.5)), zorder=4))   # nut across-flats ghost
             axC.add_patch(Circle((bxc, bzc), 6, fc=C_BOLT, ec=OUT, lw=0.8, zorder=5))                          # M12 shank
-    draw_dim_h(axC, 228, wx0, rz1 + 22, "13mm", fs=5.0, font=FONT, offset=8)                                   # left bolt edge → web
-    draw_dim_h(axC, fx1, 292, rz1 + 22, "13mm", fs=5.0, font=FONT, offset=8)                                   # flange tip → right bolt edge
     draw_dim_h(axC, PIVOT_X + PIVOT_POST_OD / 2, 216, rz0 - 22, "4mm", fs=5.0, font=FONT, above=False, offset=8)  # post → left bolt
     draw_dim_h(axC, 222, 298, rz0 - 34, f"{FP_RAIL_WEB}mm gauge", fs=5.2, font=FONT, above=False, offset=8)
     axC.text(120, rz1 + 34, "VIEW C — VERTICAL SECTION (X–Z at the bolt plane)",
              fontsize=6.6, ha="left", fontweight="bold", color=ANNO, **FONT)
-    axC.text(120, rz0 - 48, "bolts CLEAR the rail channel ~13mm each side + the Ø89 post ~4mm",
+    axC.text(120, rz0 - 48, "bolts CLEAR the rail channel ~13mm each side + the Ø89 post ~4mm (flange + plate fabrication: Sheet F10)",
              fontsize=5.4, ha="left", color=DIM, **FONT)
 
     # ── notes ──
@@ -2164,28 +2149,40 @@ def sheet_f1():
     fig = plt.figure(figsize=(15, 11)); fig.patch.set_facecolor(BG)
 
     # ── View A — exploded corner stack (balloons keyed to Sheets E5, E6, F1–F7) ───
-    axA = fig.add_axes([0.05, 0.30, 0.44, 0.60]); axA.set_xlim(0, 100); axA.set_ylim(0, 100); axA.axis("off")
+    axA = fig.add_axes([0.05, 0.30, 0.44, 0.60]); axA.set_xlim(0, 100); axA.set_ylim(-5, 100); axA.axis("off")
     stack = [
-        ("1", "Depth rail (3×1½ U-channel)", "Sheet F2", STRUCT2, 92),
-        ("2", "Acetal skate + carriage plate", "Sheet F3", C_CAR, 79),
-        ("3", "Cam rail-brake ×3", "Sheet E5", C_CLAMP, 66),
-        ("4", "Z (tilt) slide", "Sheet F4", C_TILT, 53),
-        ("5", "X (swing) slide", "Sheet F4", C_SWING, 40),
-        ("6", "U-joint (Belden)", "Sheet E6", C_UJ, 27),
-        ("7", "304 corner gusset (flat L)", "Sheet F7", C_STEEL, 16),
-        ("8", "6061 frame corner", "Sheet F8", C_FRAME, 6),
+        ("1", "Depth rail (3×1½ U-channel)", "Sheet F2 · left drop-in hardware F10", STRUCT2, 94),
+        ("2", "Acetal skate + carriage plate", "Sheet F3", C_CAR, 84),
+        ("3", "Cam rail-brake ×3", "bought — 5128A63", C_CLAMP, 74),
+        ("4", "Z (tilt) way", "Sheet F4", C_TILT, 64),
+        ("5", "Z carriage + X (swing) way, J2 welded", "Sheets F5 + F4", C_SWING, 54),
+        ("6", "X carriage (notched)", "Sheet F5", C_CAR, 44),
+        ("7", "Hanger plate + spin bushing + collar", "Sheet F6", C_STEEL, 34),
+        ("8", "U-joint (Belden) + 17-4PH stubs", "bought + stub keyway/flat, E5/E6", C_UJ, 24),
+        ("9", "304 corner gusset (flat L)", "Sheet F7", C_STEEL, 14),
+        ("10", "6061 frame corner", "Sheet F8", C_FRAME, 4),
     ]
     for num, name, sh, col, y in stack:
-        axA.add_patch(Rectangle((30, y - 4), 26, 8, fc=col, ec=OUT, lw=1.1, zorder=4))
-        axA.add_patch(Circle((22, y), 3.4, fc="white", ec=OUT, lw=1.0, zorder=5))
-        axA.text(22, y, num, fontsize=6.0, ha="center", va="center", color=OUT, **FONT, zorder=6)
-        axA.text(60, y, f"{name}", fontsize=6.2, ha="left", va="center", color=OUT, **FONT, zorder=5)
-        axA.text(60, y - 3.4, sh, fontsize=5.0, ha="left", va="center", color="#777", **FONT, zorder=5)
+        axA.add_patch(Rectangle((30, y - 3.2), 26, 6.4, fc=col, ec=OUT, lw=1.1, zorder=4))
+        axA.add_patch(Circle((22, y), 3.2, fc="white", ec=OUT, lw=1.0, zorder=5))
+        axA.text(22, y, num, fontsize=5.6, ha="center", va="center", color=OUT, **FONT, zorder=6)
+        axA.text(60, y + 0.8, f"{name}", fontsize=6.0, ha="left", va="center", color=OUT, **FONT, zorder=5)
+        axA.text(60, y - 2.6, sh, fontsize=5.0, ha="left", va="center", color="#777", **FONT, zorder=5)
     for i in range(len(stack) - 1):
-        axA.plot([43, 43], [stack[i][4] - 4, stack[i + 1][4] + 4], color=OUT, lw=0.7, ls=(0, (2, 2)), zorder=3)
+        axA.plot([43, 43], [stack[i][4] - 3.2, stack[i + 1][4] + 3.2], color=OUT, lw=0.7, ls=(0, (2, 2)), zorder=3)
     axA.text(0, 99, "A — CORNER ASSEMBLY  (exploded; wall-seat saddle = Sheet F9)", fontsize=7.6, fontweight="bold", color=OUT, ha="left", **FONT)
-    axA.text(18, 0, "Positioning: roll skate to depth → set Z/X slides → throw cam clamp → tighten the X, Z + twist locks",
+    axA.text(18, -3, "Positioning: roll skate to depth → set Z/X slides → throw cam clamp → tighten the X, Z + twist locks",
              fontsize=5.8, ha="left", color=DIM, **FONT)
+    axI = fig.add_axes([0.05, 0.08, 0.44, 0.19]); axI.set_xlim(0, 100); axI.set_ylim(0, 100); axI.axis("off")
+    draw_notes(axI, [
+        "FABRICATION PACK — SHEET INDEX (per corner ×4 unless noted):",
+        "F1 this cover · F2 depth rail · F3 skate + carriage plate · F4 cross-slide ways · F5 X + Z carriages (J2 weld) · "
+        "F6 hanger plate · F7 corner gusset · F8 frame · F9 wall-seat saddle · F10 left-rail drop-in + far-left fixing (×2).",
+        "BOUGHT PER CORNER: 1× Belden SSNBUJ750x3/8KB U-joint (booted, 45° max) · 2× 3/8in 17-4PH H1150 stubs (keyway + lock flat) · "
+        "1× flanged polymer bushing 3/8in ID + 1× McMaster 6462K14 collar · 4× Ø32 acetal rollers on Ø10 304 axles · "
+        "UHMW pads + brass-tip gib per way · 3× cam clamps (5128A63) · 2× knurled M6 thumb screws (99607A293) + 1× M6 × 25 twist lock.",
+        "Full bill of materials + prices: master-shopping-list.md §4 (Film Plane Mechanism). How it works: Sheets E1–E10.",
+    ], 1, 98, 13, fs=5.6, title_fs=6.4, color=DIM, title_color=ANNO, font=FONT, width=86, wrap=110)
 
     # ── View B — fastener schedule ─────────────────────────────────────────────
     axB = fig.add_axes([0.52, 0.20, 0.45, 0.70]); axB.set_xlim(0, 100); axB.set_ylim(0, 100); axB.axis("off")
@@ -2206,7 +2203,7 @@ def sheet_f1():
         ("3/8 key + set screw", "U-joint stub → bore", "2+1", "304", "Sheet E6"),
         ("Collar set screw ¼-20", "input stub axial retention", "1", "304", "Sheet E5"),
         ("M12×70 + sleeve", "wall-seat saddle → wall", "4/seat", "8.8 zinc", "Sheet F9"),
-        ("M12×75 + sleeve", "far-left flange → wall", "4/brkt", "8.8 zinc", "Sheet E8"),
+        ("M12×75 + sleeve", "far-left flange → wall", "4/brkt", "8.8 zinc", "Sheet F10"),
     ]
     ry = hdr_y - 8
     for fastener, joint, qty, grade, ref in rows:
@@ -2226,7 +2223,7 @@ def sheet_f1():
 
     ax_tb = fig.add_axes([0.05, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET F1 OF F10", drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Corner assembly (exploded) + fastener schedule — the build sequence + every corner fastener",
+                subtitle="Fabrication pack cover — corner assembly (exploded), sheet index, bought parts + every corner fastener",
                 scale_note="Schematic",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)

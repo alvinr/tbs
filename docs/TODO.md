@@ -58,16 +58,22 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
       ¼×1½in 304 bars); depth shortfall → reduce focal length, not engineering.
 - [x] Chosen (2026-12-12): fix 1 (narrow the film) + fix 2 (raise the film bottom), sized for full tilt AND swing
       together. U-joint on the 2in frame-leg centreline (FP_UJ_INSET 25, stub through the leg + corner plate) — the
-      film window stays clear. Side band 56, purple gap 62, bottom raise 95 → frame 4186×1997; ways X 430 / Z 545.
+      film window stays clear. Side band 56, purple gap 62, bottom raise 95 → frame 4186×1997; ways X 375 / Z 510 (rail-depth limit take-up 291 / 444).
       Motion check: centred 0; worst-case only the IBC retaining bars at 40°+28°. Image = muslin 4146×1957 (87 sq ft, 20mm inset).
 - [ ] Review 3D + 2D together; then save film-plane-mechanism.skp and re-send overview, construction, walkway,
       lighttrap, water (all reuse the corner).
 - [x] Muslin cut to the frame (20mm inset, 2026-12-12); image size + FOV + area + chemistry derive from it.
-- [ ] Pose table (film-plane report) + CLAUDE.md still use FP_W/FP_H 4389×2094; pinhole X/Z re-centre once the frame is final.
-- [ ] BOM: fp-cross-slide spec text (bar lengths, 4× 545 + 4× 420 ≈ 3.86m → still 2× 8ft), add X/Z carriages, hanger, J1 spacer.
+- [x] Pose table + CLAUDE.md on the image size (2026-12-12).
+- [ ] Pinhole X/Z re-centre on the image (X 369–4515) once the frame is final.
+- [x] BOM: cross-slide bar lengths (4× 510 + 4× 375), hanger plate, spin bushing, collar, locks, 17-4PH stubs.
+- [ ] BOM: add the X/Z carriages, J1 spacer and left-rail bridges as fab parts (drawn on F5/F10).
+- [x] J2 designed (2026-12-12): purple way TIG-welded to the Z carriage, F5.
+- [x] Drawing reorg phase 3 (2026-12-12): fab dims only on F sheets; F1 = fab-pack cover; E5 Diagram B = how the corner pivots.
+- [ ] Right-rail end flange (outboard-trimmed, 12mm) has no F-sheet view; its bolts belong to the IBC combined corner plate.
+- [ ] Ask Belden for the U-joint side-load / needle rating.
 - [ ] Also: TR keeper rollers hit the far-saddle rail-fixing bolts at full rack-back; nothing centres the plane
       (X/Z take-up split indeterminate).
-- [ ] Rebuild 3D + Sheets 3/9/16 + BOM; motion check must PASS.
+- [x] Rebuild 3D + sheets + BOM; motion check PASS (2026-12-12).
 
 ## 🌀 Ventilation fans → Orion OD172SAP-12HB (2026-11-30)
 The energy model, parts list (Digi-Key), ventilation + electrical reports and diagrams now carry the Orion OD172SAP-12HB (12V DC, 1.9 A / 22.8 W, 230 CFM, 2-lead, no speed control).

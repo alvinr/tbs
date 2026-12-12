@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- Film-plane drawings: fabrication dimensions now live only on the F sheets. E5 points to F3 for the carriage plate; E7/E8 drop the flange dimensions (F10 holds them); E4 drops its hardware list. F1 becomes the fabrication-pack cover, with a 10-part exploded stack, a sheet index and the bought-parts list. E10 computes the way take-up (444 / 291mm) from the rail-depth pose sweep (`film_plane_poses.max_take_up`).
 - Film-plane Sheet E5 Diagram B is now "how the corner pivots": the swing pin, the tilt pin and the input stub spinning in its bushing for twist, beside the generated rail-depth limit table. Its note no longer says the U-joint locks twist.
 - Film-plane J2 designed: the purple X way is TIG-welded to the Z carriage (4mm fillet all round; weld safety factor 7). The carriage is too narrow for bolts and a lap tongue would block the X carriage, so the 16 J2 M8 bolts are dropped. Sheet F5 draws it; the F1 fastener schedule adds J2, the hanger M5 screws and the X/Z/twist locks.
 - Film-plane combined tilt + swing limit published — set by rail depth: 40° tilt allows up to 17° swing, 28° swing up to 6.5° tilt (table in the film-plane report). The input stubs spin so the plane can twist in its own plane. The 3D whole-plane demos show three positions, plus a new tilt + swing demo with every joint staying connected; the distortion renders use the real image size and add a combined render.

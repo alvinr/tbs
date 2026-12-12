@@ -94,6 +94,8 @@ def render_png(path=None):
 
     m = moving_mass_kg(); W = m * G; P = W / 4.0
     zr, xr = travel_required()
+    import film_plane_poses
+    tx, tz = film_plane_poses.max_take_up()
     sig_s, sig_w, d_s, d_w = bending(P, c.XSLIDE_X_TRAVEL)
 
     fig = plt.figure(figsize=(15, 9)); fig.patch.set_facecolor("white")
@@ -183,7 +185,7 @@ def render_png(path=None):
     notes = [
         "CORNER LOAD CASE — NOTES (all values from tbs_constants; cannot drift):",
         f"1. Moving mass {m:.1f} kg (frame + ACM + clamps + skates, weight model). Per-corner static gravity share P = W/4 = {P:.0f} N.",
-        f"2. C2 TRAVEL — single-axis the corners take up Z = (FP_H/2)(1−cos {c.MAX_TILT_DEG:g}°) = {zr:.0f}mm and X = (FP_W/2)(1−cos {c.MAX_SWING_DEG:g}°) = {xr:.0f}mm; inside the rail-depth tilt + swing limit they need up to 444mm Z / 291mm X, so the ways are {c.XSLIDE_Z_BAR_LEN}/{c.XSLIDE_X_BAR_LEN}mm (travel + carriage).",
+        f"2. C2 TRAVEL — single-axis the corners take up Z = (FP_H/2)(1−cos {c.MAX_TILT_DEG:g}°) = {zr:.0f}mm and X = (FP_W/2)(1−cos {c.MAX_SWING_DEG:g}°) = {xr:.0f}mm; inside the rail-depth tilt + swing limit they need up to {tz:.0f}mm Z / {tx:.0f}mm X, so the ways are {c.XSLIDE_Z_BAR_LEN}/{c.XSLIDE_X_BAR_LEN}mm (travel + carriage).",
         f"3. C1 BENDING — the ¼×1½in 304 flat bar as a worst-case cantilever at full extension (L = {c.XSLIDE_X_TRAVEL}mm) carrying P. DEEP (38.1mm ⟂ load): σ≈{sig_s:.0f} MPa, SF≈{SY_304/sig_s:.0f}, δ≈{d_s:.2f}mm. FLAT: SF≈{SY_304/sig_w:.1f} — fails a 2× dynamic factor.",
         "4. DECISION: mount the cross-slide bars DEEP (strong axis). Deflection is not optically critical (flatness is carried by the ACM backing) but position error is not free.",
         f"5. C3 STUB BENDING — each 3/8in stub cantilevers {sl:.0f}mm from its support to the U-joint centre (a pivot, no moment): σ≈{ss:.0f} MPa plain, {sk:.0f} MPa at the keyseat (Kt {KT_KEYSEAT}). 316 (Sy {SY_316:.0f}): SF≈{SY_316/sk:.1f}, ≈{SY_316/(2*sk):.1f} at 2× dynamic — marginal. 17-4PH H1150 (Sy {SY_174:.0f}): SF≈{SY_174/sk:.1f}, ≈{SY_174/(2*sk):.1f} at 2× → the stubs are 17-4PH.",

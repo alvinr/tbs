@@ -216,7 +216,7 @@ def ruby_box(name, x, y, z, w, d, h, color=None, alpha=None, both_sides=False, m
 
     lines.append('')
     return '\n'.join(lines)
-def ruby_prism(name, pts, z, h, color=None, alpha=None, mute=None, holes=None, axis="z"):
+def ruby_prism(name, pts, z, h, color=None, alpha=None, mute=None, holes=None, axis="z", x_slot=None):
     """A prism from an arbitrary polygon, pushpulled by h. Same material handling as ruby_box. Used for
     NOTCHED grates so the deck is ONE continuous piece (a bite cut out of one edge), and for flat L-plates
     (e.g. the film-plane corner gusset) so a bent/cut part reads as a SINGLE piece, not overlapping boxes.
@@ -263,6 +263,11 @@ def ruby_prism(name, pts, z, h, color=None, alpha=None, mute=None, holes=None, a
                          f'[{mm(x0)},{mm(y0)},{z0}], [{mm(x1)},{mm(y0)},{z0}], '
                          f'[{mm(x1)},{mm(y1)},{z0}], [{mm(x0)},{mm(y1)},{z0}])')
         lines.append('  if hf; hf.reverse! if hf.normal.z < 0; hf.pushpull(%s); end' % h_mm)   # through to the far face → cutout
+    if x_slot is not None:                                   # Z prism only: a rectangular slot RUNNING ALONG X, end face → end face
+        sx, y0, y1, zs0, zs1, depth = x_slot                 # (end-face x, y0, y1, z0, z1, length through)
+        lines.append(f'  sf = grp.entities.add_face([{mm(sx)},{mm(y0)},{mm(zs0)}], [{mm(sx)},{mm(y1)},{mm(zs0)}], '
+                     f'[{mm(sx)},{mm(y1)},{mm(zs1)}], [{mm(sx)},{mm(y0)},{mm(zs1)}])')
+        lines.append(f'  if sf; sf.reverse! if sf.normal.x > 0; sf.pushpull(-{mm(depth)}); end')
     if color:
         color = mute_hex(color, mute)
         r, g, b = hex_to_rgb(color)

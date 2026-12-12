@@ -49,7 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
-from tbs_constants import (C_WID, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
+from tbs_constants import (C_WID, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
                            C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR,
                            C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT)
 
@@ -124,6 +124,9 @@ def channel_v(name, cx, zc, y0, ylen, tag, cin, alpha=None):
     in_edge = cx + cin * CW_BOT / 2
     P.append(draw.ruby_box(f"{name} bottom-flange lip {tag}", min(in_edge, in_edge - cin * 5), y0, zc - CD_BOT / 2 + HB_T, 5, ylen, 9, color=draw.C_ALUM, alpha=alpha))
     return P
+
+
+C_GIB = "#B8963E"   # brass-tipped gib
 
 
 def _thumb(axis, x, y, z, into, thread):
@@ -201,6 +204,17 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
     hy1 = hy0 + FP_HANGER_T
     col_y0 = hy1 + 0.5
     hz = sorted((jz + sz * 15, out(FP_XBAR_GAP + bar_w + W)))   # 15mm past the bore on the frame side → laps the X carriage's full height
+    # The ways run THROUGH their carriages with running clearance (F5): the X carriage has a through-slot = bar + a UHMW
+    # pad each face + the gib on the film-side edge; the Z carriage is an open U = green bar edge-on + one UHMW pad.
+    U, G = XSLIDE_UHMW_T, XSLIDE_GIB_T
+    xl0, xl1 = jx - XSLIDE_CARR_LEN / 2, jx + XSLIDE_CARR_LEN / 2
+    gz = (pz[1], pz[1] + G) if sz > 0 else (pz[0] - G, pz[0])      # gib on the bar edge facing the film
+    x_slot = (xl0, py0 - U, py0 + bar_t + U, min(pz[0], gz[0]), max(pz[1], gz[1]), XSLIDE_CARR_LEN)
+    x_liners = [("UHMW pad front", ("box", xl0, py0 - U, pz[0], XSLIDE_CARR_LEN, U, bar_w, C_POLY, None)),
+                ("UHMW pad back", ("box", xl0, py0 + bar_t, pz[0], XSLIDE_CARR_LEN, U, bar_w, C_POLY, None)),
+                ("gib", ("box", xl0, py0 - U, gz[0], XSLIDE_CARR_LEN, bar_t + 2 * U, G, C_GIB, None))]
+    z_pad_out = g_in + cin * U                                     # the pad sits behind the bar, toward the carriage wall
+    z_liners = [("UHMW pad", ("box", min(g_in, z_pad_out), gy0, car_z[0], U, bar_w, car_z[1] - car_z[0], C_POLY, None))]
     parts = {
         "corner_plate":  ("lshape", fcx, ty, fz, CORNER_PLATE_LEG, CORNER_PLATE_CUT, T, C_STEEL, (cin, sz)),
         "output_stub":   ("cyl", jx, ty - 3, jz, st_r, (uj_y0 + 3) - (ty - 3), None, C_STEEL, "y"),
@@ -213,17 +227,18 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
         "hanger":        ("box", jx - FP_HANGER_W / 2, hy0, hz[0], FP_HANGER_W, FP_HANGER_T, hz[1] - hz[0], C_STEEL, None),
         # ONE notched block: the hanger seats in a notch across its back, the cheeks bear on the hanger's edges so a
         # side load at the U-joint cannot rotate it about the bolts (plan profile, extruded through the carriage height)
-        "x_carriage":    ("uprism", None, None, car_z[0], [
+        "x_carriage":    ("uprism", x_slot, None, car_z[0], [
             (jx - XSLIDE_CARR_LEN / 2, py0 - W), (jx + XSLIDE_CARR_LEN / 2, py0 - W), (jx + XSLIDE_CARR_LEN / 2, hy1),
             (jx + FP_HANGER_W / 2, hy1), (jx + FP_HANGER_W / 2, hy0), (jx - FP_HANGER_W / 2, hy0),
-            (jx - FP_HANGER_W / 2, hy1), (jx - XSLIDE_CARR_LEN / 2, hy1)], None, car_z[1] - car_z[0], C_CAR, None),
+            (jx - FP_HANGER_W / 2, hy1), (jx - XSLIDE_CARR_LEN / 2, hy1)], None, car_z[1] - car_z[0], C_CAR, x_liners),
         # hanger → X carriage: 2× M5 flat-head, countersunk flush in the plate's back face, into the notch floor (tapped)
         "hanger_bolts":  [("cyl", jx + dx, hy0 - 10, (car_z[0] + car_z[1]) / 2, 2.5, 10 + FP_HANGER_T, None, C_STEEL, "y") for dx in (-15, 15)],
         # LOCKS — knurled M6 thumb screws: set the pose, then lock X, Z and the twist (gibs alone only drag).
         "x_lock":        _thumb("y", jx, py0 - W, (pz[0] + pz[1]) / 2, 1, 16),   # front face, onto the purple bar's face
         "z_lock":        _thumb("x", zc_in, gy0 + bar_w / 2, (car_z[0] + car_z[1]) / 2, -cin, 16),
         "spin_lock":     _thumb("x", jx - cin * FP_HANGER_W / 2, (hy0 + hy1) / 2, jz, cin, 25),
-        "z_carriage":    ("box", *xr(inb + cin * 22, zc_in)[:1], gy0 - W, car_z[0], abs(zc_in - (inb + cin * 22)), py0 + bar_t + W - (gy0 - W), car_z[1] - car_z[0], C_CAR, None),
+        "z_carriage":    ("box", *xr(inb + cin * 22, zc_in)[:1], gy0 - W, car_z[0], abs(zc_in - (inb + cin * 22)), py0 + bar_t + W - (gy0 - W), car_z[1] - car_z[0], C_CAR,
+                          {"notch": (min(g_out, z_pad_out), gy0, max(g_out, z_pad_out), gy0 + bar_w), "parts": z_liners}),
         "green":         ("box", min(g_in, g_out), gy0, min(g_top, g_end), bar_t, bar_w, XSLIDE_Z_BAR_LEN, C_TILT, None),
         "purple":        ("box", px[0], py0, pz[0], px[1], bar_t, bar_w, C_SWING, None),
         # J5: 4× M6 countersunk from the plate side through the angle's in-plane leg, 2 per arm (flush both faces)
@@ -247,13 +262,28 @@ def emit_slide(label, spec, ox=0, oy=0, oz=0, alpha=None):
     `alpha` (default None = opaque) ghosts the part — used by the Movement scene to make the fixed
     pivot hardware read as a reference the moving film plane sweeps past, not a solid clash."""
     kind, x, y, z, a, b, c, color, axis = spec
+    if kind == "box" and isinstance(axis, dict):         # a block with an open-U notch along Z + its liner parts
+        X0, X1, Y0, Y1 = x + ox, x + a + ox, y + oy, y + b + oy
+        nx0, ny0, nx1, ny1 = axis["notch"]
+        nx0, nx1, ny0, ny1 = nx0 + ox, nx1 + ox, ny0 + oy, ny1 + oy
+        if abs(nx0 - X0) < 1e-6:                         # notch opens on the low-X face
+            pts = [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1), (X0, ny1), (nx1, ny1), (nx1, ny0), (X0, ny0)]
+        else:
+            pts = [(X0, Y0), (X1, Y0), (X1, ny0), (nx0, ny0), (nx0, ny1), (X1, ny1), (X1, Y1), (X0, Y1)]
+        body = draw.ruby_prism(label, pts, z + oz, c, color=color, alpha=alpha)
+        return "\n".join([body] + [emit_slide(f"{label} — {nm}", s, ox, oy, oz, alpha) for nm, s in axis["parts"]])
     if kind == "box":
         return draw.ruby_box(label, x + ox, y + oy, z + oz, a, b, c, color=color, alpha=alpha)
     if kind == "prism":                                  # profile `a` in the plane normal to `axis`, extruded +b from x
         d = {"x": (ox, oy, oz), "y": (oy, ox, oz), "z": (oz, ox, oy)}[axis]
         return draw.ruby_prism(label, [(pu + d[1], pv + d[2]) for pu, pv in a], x + d[0], b, color=color, alpha=alpha, axis=axis)
     if kind == "uprism":                                 # plan (x, y) profile a, extruded +Z by c from z
-        return draw.ruby_prism(label, [(px + ox, py + oy) for px, py in a], z + oz, c, color=color, alpha=alpha)
+        slot = None
+        if x is not None:                                # x = (end-face x, y0, y1, z0, z1, length): a through-slot along X
+            sx, y0, y1, zs0, zs1, ln = x
+            slot = (sx + ox, y0 + oy, y1 + oy, zs0 + oz, zs1 + oz, ln)
+        body = draw.ruby_prism(label, [(px + ox, py + oy) for px, py in a], z + oz, c, color=color, alpha=alpha, x_slot=slot)
+        return "\n".join([body] + [emit_slide(f"{label} — {nm}", s, ox, oy, oz, alpha) for nm, s in (axis or [])])
     if kind == "lshape":                                 # 304 ¼" FLAT corner GUSSET — ONE laser-cut L-shaped plate
         leg, cut, th = a, b, c                           # in the X-Z plane flat on the frame back (th thin in +Y),
         cin, sz = axis                                   # bolted to BOTH frame members (J5); the output stub passes

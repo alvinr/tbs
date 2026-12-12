@@ -29,7 +29,7 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_TRAVEL, XSLIDE_X_TRAVEL, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, UJOINT_LEN, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z
 from tbs_constants import PH_D, PH_FNO  # noqa: E402
-from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, UJOINT_OD, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET  # noqa: E402
+from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, UJOINT_OD, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET, UJOINT_ANGLE  # noqa: E402
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
 from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL_STOCK_LEN, RAIL_LEN, FP_CORNER_SEAT_BOLT_D, FP_CORNER_SEAT_BOLT_N, SKATE_ROLLER_W, SKATE_AXLE_LEN, XSLIDE_GIB_T, XSLIDE_CARR_WALL, XSLIDE_STROKE, UJOINT_STUB_OD, DIBOND_T
@@ -775,48 +775,41 @@ def view_a(ax):
 
 
 def view_b(ax):
-    """U-joint detail (enlarged ~2:1). Belden SSNBUJ750x3/8KB; through-axis horizontal."""
+    """B — HOW THE CORNER PIVOTS: the three rotations at each corner + the rail-depth combined limit (generated)."""
+    import film_plane_poses as fpp
     ax.set_xlim(0, 200); ax.set_ylim(-10, 150); ax.set_aspect("equal"); ax.axis("off")
-    cy = 70
-    # through-axis centre line
-    ax.plot([8, 192], [cy, cy], color="#2060A0", lw=0.6, dashes=(8, 3, 2, 3), zorder=2)
-
-    # input shaft stub + hub (carrier side, left)
-    _rect(ax, 10, cy - 9, 26, 18, C_STEEL)
-    # input yoke — two ears (top + bottom) opening right, holding the vertical (SWING) pin
-    _rect(ax, 40, cy + 14, 40, 16, C_UJ); _rect(ax, 40, cy - 30, 40, 16, C_UJ)
-    ax.plot([70, 70], [cy - 34, cy + 34], color=C_PIN, lw=2.4, zorder=6)          # swing pin (vertical)
-    draw_circle(ax, 70, cy + 22, 4, color=C_PIN, fill=True, fc=C_PIN, lw=0.8, zorder=7)
-    draw_circle(ax, 70, cy - 22, 4, color=C_PIN, fill=True, fc=C_PIN, lw=0.8, zorder=7)
-    # cross / spider block
-    _rect(ax, 62, cy - 14, 30, 28, "#9AA0A8")
-    # output yoke — ears opening left (perpendicular, into page → ghost), holding the tilt pin
-    _rect(ax, 84, cy + 12, 40, 14, C_UJ, ec="#7A8290", lw=1.0)
-    _rect(ax, 84, cy - 26, 40, 14, C_UJ, ec="#7A8290", lw=1.0)
-    draw_circle(ax, 90, cy, 5, color=C_PIN, fill=True, fc=C_PIN, lw=0.8, zorder=7)  # tilt pin (into page)
-    # output shaft stub (frame side, right)
-    _rect(ax, 128, cy - 9, 26, 18, C_STEEL)
-
-    # ±45° articulation arc on the through-axis (schematic)
-    ax.add_patch(Arc((70, cy), 150, 150, angle=0, theta1=-45, theta2=45, color=DIM, lw=0.9, zorder=5))
-    for ang in (45, -45):
-        import math
-        ex = 70 + 75 * math.cos(math.radians(ang)); ey = cy + 75 * math.sin(math.radians(ang))
-        ax.plot([70, ex], [cy, ey], color=DIM, lw=0.5, dashes=(4, 3), zorder=4)
-    ax.text(150, cy + 40, "±45°\nmax swivel", fontsize=6, color=DIM, ha="left", va="center", **FONT)
-
-    # dims
-    draw_dim_h(ax, 10, 154, cy - 44, "68mm overall", offset=12, fs=6, color=DIM, above=False, font=FONT)
-    draw_dim_v(ax, 176, cy - 9, cy + 9, "19mm OD", offset=13, fs=6, color=DIM, right=True,
-               perpendicular=True, font=FONT)
-
-    # callouts
-    leader(ax, 70, cy + 30, 30, cy + 46, "SWING axis (vertical pin)", ha="left", fs=6, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, 90, cy, 120, cy + 30, "TILT axis (perpendicular pin, into page)", ha="left", fs=6, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, 23, cy - 9, 10, cy - 40, "to carrier / cross-slide", ha="left", fs=6, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, 141, cy + 9, 120, cy - 30, "to film-frame corner", ha="left", fs=6, color=OUT, font=FONT, bbox=LBL_BG)
-
-    ax.text(0, 146, "B — U-JOINT DETAIL  (Belden SSNBUJ750x3/8KB, enlarged)",
+    cy = 64
+    ax.plot([4, 132], [cy, cy], color="#2060A0", lw=0.6, dashes=(8, 3, 2, 3), zorder=2)
+    # hanger (fixed to the X carriage) + flanged bushing: the input stub SPINS in it
+    _rect(ax, 8, cy - 26, 8, 52, C_STEEL)
+    _rect(ax, 16, cy - 12, 3, 24, C_POLY, z=6)
+    _rect(ax, 4, cy - 6, 40, 12, C_STEEL, z=5)                                      # input stub
+    # U-joint: input yoke (swing pin, vertical) → cross → output yoke (tilt pin, into page)
+    _rect(ax, 44, cy + 12, 30, 12, C_UJ); _rect(ax, 44, cy - 24, 30, 12, C_UJ)
+    ax.plot([64, 64], [cy - 28, cy + 28], color=C_PIN, lw=2.4, zorder=6)
+    _rect(ax, 58, cy - 11, 22, 22, "#9AA0A8")
+    _rect(ax, 76, cy + 10, 30, 11, C_UJ, ec="#7A8290", lw=1.0); _rect(ax, 76, cy - 21, 30, 11, C_UJ, ec="#7A8290", lw=1.0)
+    draw_circle(ax, 82, cy, 4.5, color=C_PIN, fill=True, fc=C_PIN, lw=0.8, zorder=7)
+    _rect(ax, 106, cy - 6, 26, 12, C_STEEL)                                          # output stub → frame corner
+    # rotation arrows
+    ax.add_patch(Arc((64, cy + 34), 22, 8, theta1=200, theta2=340, color=C_SWING, lw=1.3, zorder=8))
+    ax.add_patch(Arc((82, cy), 18, 18, theta1=30, theta2=320, color=C_TILT, lw=1.3, zorder=8))
+    ax.add_patch(Arc((30, cy), 8, 24, theta1=100, theta2=260, color=C_UJ, lw=1.3, zorder=8))
+    leader(ax, 64, cy + 38, 40, cy + 62, "SWING — vertical pin (Z)", ha="left", fs=5.6, color=C_SWING, font=FONT, bbox=LBL_BG)
+    leader(ax, 88, cy + 7, 80, cy + 46, "TILT — pin into page (X)", ha="left", fs=5.6, color=C_TILT, font=FONT, bbox=LBL_BG)
+    leader(ax, 26, cy - 12, 2, cy - 44, "TWIST — the input stub spins in the\nbushing (combined tilt + swing rolls\nthe plane in its own plane)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, 12, cy + 26, 2, cy + 46, "hanger (on the X carriage)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, 128, cy - 6, 104, cy - 40, "to the frame corner", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    # combined limit — generated from the rail-depth check (film_plane_poses)
+    tx = 140
+    ax.text(tx, 128, "COMBINED LIMIT\n(rail depth)", fontsize=5.8, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
+    ax.text(tx, 110, "tilt   max swing", fontsize=5.4, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
+    ry = 102
+    for t in fpp.LIMIT_TILTS:
+        ax.text(tx, ry, f"{t:>3g}°   {fpp.max_swing_at(t):g}°", fontsize=5.4, color=DIM, ha="left", va="top", **FONT)
+        ry -= 8
+    ax.text(tx, ry - 2, f"U-joint bend\nnever binds\n(≤{UJOINT_ANGLE:g}° rating)", fontsize=5.0, color=DIM, ha="left", va="top", **FONT)
+    ax.text(0, 146, "B — HOW THE CORNER PIVOTS  (three rotations per corner)",
             fontsize=8, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
 
 
@@ -1021,8 +1014,9 @@ def sheet_e5():
         "bottom flange react the pinch, so it never unloads the skate). TOP (Section B-B): the flat channel opens "
         "down, so the clamp mounts on the OUTSIDE of the carriage — a UHMW pad grips the flange's OUTER face while "
         "the yoke arm on the inner face is the anvil, pinching the flange (taking up its 4mm clearance) to lock depth.",
-        "4. The U-joint (Belden SSNBUJ750x3/8KB, stainless needle-bearing, booted) gives "
-        "tilt + swing and locks twist so the flat plane stays square. The plane's WEIGHT is carried by "
+        "4. Each corner turns three ways (Diagram B): the U-joint (Belden SSNBUJ750x3/8KB, stainless needle-bearing, booted) "
+        "gives tilt + swing, and its input stub spins in a flanged bushing for the in-plane twist a combined pose needs. "
+        "Lock X, Z and twist with the thumb screws once set (Sheets F5/F6). The plane's WEIGHT is carried by "
         "the BOTTOM rail (web-vertical, load rollers gravity-seated on the bottom flange); the TOP rail "
         "is a GUIDE only (flat inverted-U, minimum ceiling cost).",
         "5. WHEEL CAPTURE: BOTTOM rail (opens inboard) — load rollers on the bottom flange, axle out the "
@@ -1041,7 +1035,7 @@ def sheet_e5():
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET E5 OF E10",
                 drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Corner carriage detail — acetal skate on 3×1.5 6061 Al U-channel + cross-slides + U-joint + stub clamp",
+                subtitle="Corner carriage detail — acetal skate on 3×1.5 6061 Al U-channel + cross-slides + how the corner pivots + spin bearing",
                 scale_note="Proportional (mm)",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)

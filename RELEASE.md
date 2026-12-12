@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- Film-plane Sheet E5 Diagram B is now "how the corner pivots": the swing pin, the tilt pin and the input stub spinning in its bushing for twist, beside the generated rail-depth limit table. Its note no longer says the U-joint locks twist.
 - Film-plane J2 designed: the purple X way is TIG-welded to the Z carriage (4mm fillet all round; weld safety factor 7). The carriage is too narrow for bolts and a lap tongue would block the X carriage, so the 16 J2 M8 bolts are dropped. Sheet F5 draws it; the F1 fastener schedule adds J2, the hanger M5 screws and the X/Z/twist locks.
 - Film-plane combined tilt + swing limit published — set by rail depth: 40° tilt allows up to 17° swing, 28° swing up to 6.5° tilt (table in the film-plane report). The input stubs spin so the plane can twist in its own plane. The 3D whole-plane demos show three positions, plus a new tilt + swing demo with every joint staying connected; the distortion renders use the real image size and add a combined render.
 - Film-plane corner rebuilt so the plane can tilt and swing at full range together: the green Z and purple X ways now sit outside the frame's sweep (frame 4186 × 1997mm, ways 510 / 375mm), the U-joint bends in the click demos, and Sheet 9 is drawn from the 3D corner.

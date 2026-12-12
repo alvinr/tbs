@@ -29,7 +29,7 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_TRAVEL, XSLIDE_X_TRAVEL, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, UJOINT_LEN, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z
 from tbs_constants import PH_D, PH_FNO  # noqa: E402
-from tbs_constants import MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, UJOINT_OD, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1  # noqa: E402
+from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, UJOINT_OD, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1  # noqa: E402
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
 from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL_STOCK_LEN, RAIL_LEN, FP_CORNER_SEAT_BOLT_D, FP_CORNER_SEAT_BOLT_N, SKATE_ROLLER_W, SKATE_AXLE_LEN, XSLIDE_GIB_T, XSLIDE_CARR_WALL, XSLIDE_STROKE, UJOINT_STUB_OD, DIBOND_T
@@ -2756,6 +2756,221 @@ def sheet_f9():
     plt.close(fig)
     print(f"  → {DIAGRAMS_DIR}/film-plane-f9.png")
 
+# ═══════════════════════════════════════════════════════════════════════════════
+# FABRICATION PACK — parts that had no drawing. Dimensions come from the 3D builder (corner_slide_parts /
+# corner) so the pack cannot drift from the model. Monochrome blueprints, every feature dimensioned.
+# ═══════════════════════════════════════════════════════════════════════════════
+WIT = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
+
+
+def _fab_corner():
+    fpm = _fpm()
+    return fpm, fpm.corner_slide_parts(fpm.X_L, fpm.FCX_L, fpm.PZ1, +1, False, fpm.FP_Y_PARK, fpm.PZ_HB_TOP)
+
+
+def _fab_sheet(sheet_id, fname, subtitle, views, notes):
+    """views: [(rect, xlim, ylim, title, draw_fn(ax))]; notes: list for draw_notes."""
+    reset_label_registry()
+    fig = plt.figure(figsize=(15, 11)); fig.patch.set_facecolor(BG)
+    for rect, xl, yl, title, fn in views:
+        ax = fig.add_axes(rect); ax.set_aspect("equal"); ax.axis("off"); ax.set_xlim(*xl); ax.set_ylim(*yl)
+        fn(ax)
+        ax.set_title(title, fontsize=7.4, fontweight="bold", color=OUT, loc="left", **FONT)
+    ax_n = fig.add_axes([0.05, 0.075, 0.90, 0.22]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
+    draw_notes(ax_n, notes, 1, 97, spacing=4.6, fs=6.6, title_fs=7.2, color=DIM, title_color=ANNO, font=FONT, width=96, wrap=170)
+    ax_tb = fig.add_axes([0.05, 0.008, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
+    title_block(ax_tb, f"SHEET {sheet_id} OF F10", drawing_title="MOVEABLE FILM PLANE — FABRICATION PACK",
+                subtitle=subtitle, scale_note="TO SCALE — mm", doc_id="TBS-FM01 · Film Plane Mechanism", height=0.75)
+    fig.savefig(f"{DIAGRAMS_DIR}/{fname}", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    plt.close(fig)
+    print(f"  → {DIAGRAMS_DIR}/{fname}")
+
+
+def _outline(ax, pts, lw=1.6):
+    ax.add_patch(Polygon(pts, closed=True, fc="white", ec=OUT, lw=lw, zorder=3))
+
+
+def _hole(ax, x, y, r, label=None, csk=False):
+    draw_circle(ax, x, y, r, lw=1.0, color=OUT, zorder=6)
+    if csk:
+        draw_circle(ax, x, y, r * 1.9, lw=0.6, color=OUT, zorder=6)
+
+
+def sheet_f5():
+    """X (swing) carriage — notched block on the purple way; Z (tilt) carriage — on the green way."""
+    fpm, sp = _fab_corner()
+    W, bt, bw = XSLIDE_CARR_WALL, XSLIDE_BAR_T, XSLIDE_BAR_W
+    L = XSLIDE_CARR_LEN
+    xc = sp["x_carriage"]; ys = [q[1] for q in xc[4]]
+    D = max(ys) - min(ys)                                    # depth along Y (front face → back face)
+    H = xc[6]                                                # height (Z)
+    slot_w = bt + 2 * XSLIDE_UHMW_T                          # bar + a UHMW pad each face
+    slot_h = bw + XSLIDE_GIB_T                               # bar + the gib on one edge
+    nf = sorted(set(ys))[1] - min(ys)                        # notch floor from the front face
+    zc = sp["z_carriage"]; zw, zd, zh = zc[4], zc[5], zc[6]
+    zslot = bt + XSLIDE_UHMW_T                               # edge-on green bar + one pad (open toward the J1 spacer)
+
+    def xplan(ax):                                           # X carriage, plan (looking down): X across, Y up = toward the wall
+        _outline(ax, [(0, 0), (L, 0), (L, D), ((L + FP_HANGER_W) / 2, D), ((L + FP_HANGER_W) / 2, nf),
+                      ((L - FP_HANGER_W) / 2, nf), ((L - FP_HANGER_W) / 2, D), (0, D)])
+        sy0 = (W - XSLIDE_UHMW_T) if False else (nf - slot_w) / 2
+        ax.add_patch(plt.Rectangle((0, sy0), L, slot_w, fc="none", ec=OUT, lw=0.8, ls=(0, (4, 2)), zorder=4))
+        for dx in (-15, 15):
+            _hole(ax, L / 2 + dx, nf, 2.1)                   # M5 tap drill Ø4.2 into the notch floor (seen end-on in plan as a mark)
+        draw_dim_h(ax, 0, L, -10, f"{L:g}mm", fs=5.6, font=FONT, above=False)
+        draw_dim_v(ax, -10, 0, D, f"{D:.1f}mm", fs=5.6, font=FONT)
+        draw_dim_h(ax, (L - FP_HANGER_W) / 2, (L + FP_HANGER_W) / 2, D + 8, f"NOTCH {FP_HANGER_W:g}mm", fs=5.4, font=FONT)
+        draw_dim_v(ax, L + 10, nf, D, f"{FP_HANGER_T:g}mm", fs=5.4, font=FONT)
+        draw_dim_v(ax, L + 26, sy0, sy0 + slot_w, f"SLOT {slot_w:.2f}mm", fs=5.2, font=FONT)
+        draw_dim_v(ax, L + 42, 0, sy0, f"{sy0:.2f}mm", fs=5.2, font=FONT)
+        draw_dim_h(ax, L / 2 - 15, L / 2 + 15, nf - 9, "30mm", fs=5.2, font=FONT, above=False)
+        leader(ax, L / 2 + 15, nf, L + 8, -14, "2× M5 tapped 10mm deep in the notch floor\n(hanger screws, countersunk in the hanger)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, 6, sy0 + slot_w / 2, -6, D + 22, "through-slot for the purple bar (dashed):\nbar + UHMW pad each face; gib on the bar's top edge (F4)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+
+    def xelev(ax):                                           # X carriage, end view looking along the purple bar (Y across, Z up)
+        _outline(ax, [(0, 0), (D, 0), (D, H), (0, H)])
+        sy0 = (nf - slot_w) / 2; sz0 = (H - slot_h) / 2
+        ax.add_patch(plt.Rectangle((sy0, sz0), slot_w, slot_h, fc="white", ec=OUT, lw=1.0, zorder=4))
+        ax.add_patch(plt.Rectangle((nf, 0), D - nf, H, fc="none", ec=OUT, lw=0.8, ls=(0, (4, 2)), zorder=4))
+        draw_dim_v(ax, -10, 0, H, f"{H:.1f}mm", fs=5.6, font=FONT)
+        draw_dim_v(ax, D + 10, sz0, sz0 + slot_h, f"SLOT {slot_h:.2f}mm", fs=5.2, font=FONT)
+        draw_dim_v(ax, D + 26, 0, sz0, f"{sz0:.2f}mm", fs=5.2, font=FONT)
+        draw_dim_h(ax, 0, D, -10, f"{D:.1f}mm", fs=5.6, font=FONT, above=False)
+        leader(ax, (nf + D) / 2, H * 0.8, D + 4, H + 14, "notch (dashed) runs the full height", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+
+    def zplan(ax):                                           # Z carriage, plan: X across (outboard at left), Y up
+        _outline(ax, [(0, 0), (zw, 0), (zw, zd), (0, zd)])
+        gy0 = W                                              # green bar sits a wall-thickness in from the front
+        ax.add_patch(plt.Rectangle((0, gy0), zslot, bw, fc="white", ec=OUT, lw=1.0, zorder=4))
+        draw_dim_h(ax, 0, zw, -10, f"{zw:.2f}mm", fs=5.6, font=FONT, above=False)
+        draw_dim_v(ax, -14, 0, zd, f"{zd:.2f}mm", fs=5.6, font=FONT)
+        draw_dim_h(ax, 0, zslot, zd + 8, f"{zslot:.2f}mm", fs=5.2, font=FONT)
+        draw_dim_v(ax, zw + 10, gy0, gy0 + bw, f"{bw:g}mm", fs=5.2, font=FONT)
+        draw_dim_v(ax, zw + 26, 0, gy0, f"{gy0:g}mm", fs=5.2, font=FONT)
+        leader(ax, zslot / 2, gy0 + bw / 2, zw + 34, zd + 14, "open U toward the J1 spacer:\ngreen bar edge-on + UHMW pad", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, zw, zd - 6, zw + 34, -16, "J2 face: purple bar end → Z carriage,\n4× M8 (joint detail to be confirmed)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+
+    notes = [
+        f"X (SWING) CARRIAGE — 4 OFF · Z (TILT) CARRIAGE — 4 OFF · 304 SS (machined from bar) · UHMW pads {XSLIDE_UHMW_T}mm + brass-tip gib per F4:",
+        f"1. X carriage: {L:g} × {D:.1f} × {H:.1f}mm block with a {FP_HANGER_W:g} × {FP_HANGER_T:g}mm NOTCH across its back face, full height. "
+        "The hanger plate (F6) seats in the notch; the two cheeks bear on its edges so a side load at the U-joint cannot "
+        "rotate it, and 2× M5 flat-head screws clamp it to the notch floor.",
+        f"2. Through-slot {slot_w:.2f} × {slot_h:.2f}mm for the purple X way (304 flat bar {bt} × {bw}mm) + a UHMW pad on each face + the gib on the top edge.",
+        f"3. Z carriage: {zw:.2f} × {zd:.2f} × {zh:.1f}mm, an open U wrapping the edge-on green Z way; the outboard side is open to clear the "
+        "J1 spacer that holds the way off the skate carriage plate (F3/F4).",
+        "4. J2 (purple bar end → Z carriage, 4× M8 per the parts list) has no joint geometry yet — to be detailed before fabrication.",
+        "5. Break all edges 0.5mm. General tolerance ±0.2mm; slot widths +0.1/−0mm over the pads. Corner = TL shown; the other three are identical (mirror the notch side for R corners).",
+    ]
+    _fab_sheet("F5", "film-plane-f5.png", "X (swing) + Z (tilt) carriages — notched X block, open-U Z block, slots, M5 + J2 faces",
+               [([0.04, 0.40, 0.36, 0.52], (-30, L + 70), (-30, D + 40), "A — X CARRIAGE, PLAN (notch at the back)", xplan),
+                ([0.40, 0.40, 0.28, 0.52], (-25, D + 50), (-25, H + 30), "B — X CARRIAGE, END VIEW (along the purple bar)", xelev),
+                ([0.70, 0.40, 0.28, 0.52], (-30, zw + 60), (-30, zd + 30), "C — Z CARRIAGE, PLAN", zplan)], notes)
+
+
+def sheet_f6():
+    """X-carriage hanger plate — 3/8in 304, bushing bore at the joint end, 2× countersunk M5 at the carriage end."""
+    fpm, sp = _fab_corner()
+    hg = sp["hanger"]; Wd, T, Hh = hg[4], hg[5], hg[6]
+    jz = sp["ujoint_out"][3]
+    z0 = hg[3]
+    bore_z = jz - z0                                          # bore centre from the plate's bottom (frame-side) end … top corner: plate runs UP from the joint
+    hb = sp["hanger_bolts"]; bolt_z = hb[0][3] - z0
+    bore_d = 12.7
+
+    def face(ax):
+        _outline(ax, [(0, 0), (Wd, 0), (Wd, Hh), (0, Hh)])
+        _hole(ax, Wd / 2, bore_z, bore_d / 2)
+        for dx in (-15, 15):
+            _hole(ax, Wd / 2 + dx, bolt_z, 2.75, csk=True)
+        for x, y in ((Wd / 2, bore_z), (Wd / 2 - 15, bolt_z), (Wd / 2 + 15, bolt_z)):
+            ax.plot([x, x], [y, -14], **WIT); ax.plot([x, -14], [y, y], **WIT)
+        draw_dim_h(ax, 0, Wd, -26, f"{Wd:g}mm", fs=5.8, font=FONT, above=False)
+        draw_dim_h(ax, 0, Wd / 2 - 15, -14, f"{Wd / 2 - 15:.2f}mm", fs=5.0, font=FONT, above=False)
+        draw_dim_h(ax, Wd / 2 - 15, Wd / 2 + 15, Hh + 8, "30mm", fs=5.2, font=FONT)
+        draw_dim_v(ax, -26, 0, Hh, f"{Hh:.1f}mm", fs=5.8, font=FONT)
+        draw_dim_v(ax, -14, 0, bore_z, f"{bore_z:.1f}mm", fs=5.0, font=FONT)
+        draw_dim_v(ax, Wd + 12, 0, bolt_z, f"{bolt_z:.1f}mm", fs=5.0, font=FONT)
+        leader(ax, Wd / 2, bore_z + bore_d / 2, Wd + 22, bore_z + 30, f"Ø{bore_d} H7 — press fit for the flanged\npolymer spin bushing (3/8in ID)", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, Wd / 2 + 15, bolt_z + 5, Wd + 22, bolt_z + 26, "2× Ø5.5 thru, 90° countersink Ø10.4\n(back face) — M5 flat-head into the X carriage", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
+
+    def edge(ax):
+        _outline(ax, [(0, 0), (T, 0), (T, Hh), (0, Hh)])
+        draw_dim_h(ax, 0, T, -14, f"{T:g}mm", fs=5.6, font=FONT, above=False)
+        ax.text(T + 6, Hh * 0.9, "← U-joint side (front)\n   countersinks on the back", fontsize=5.0, color=DIM, va="center", **FONT)
+
+    notes = [
+        f"HANGER PLATE — 4 OFF · 304 SS plate {T:g}mm (3/8in) · laser/waterjet cut, then drill + ream:",
+        f"1. {Wd:g} × {Hh:.1f} × {T:g}mm. The spin-bushing bore sits {FP_UJ_INSET}mm in from the frame corner in the assembly (on the U-joint axis); "
+        "the bushing flange faces the U-joint input yoke (thrust face).",
+        "2. The carriage end seats in the X carriage's notch (F5) — its edges bear on the notch cheeks — and 2× M5 flat-head screws "
+        "pull it down; countersinks on the BACK face (the deepest point: ~2.6mm to the back wall at full depth, so heads must sit flush).",
+        "3. Set-screw collar (McMaster 6462K14) on the stub behind the plate holds it axially.",
+        "4. Break edges 0.5mm; general tolerance ±0.2mm; bore position ±0.1mm to the countersink pair.",
+    ]
+    _fab_sheet("F6", "film-plane-f6.png", "X-carriage hanger plate — 3/8in 304, spin-bushing bore + 2× countersunk M5",
+               [([0.06, 0.36, 0.55, 0.58], (-40, Wd + 90), (-40, Hh + 20), "A — FACE (from the U-joint side)", face),
+                ([0.64, 0.36, 0.30, 0.58], (-20, T + 70), (-40, Hh + 20), "B — EDGE", edge)], notes)
+
+
+def sheet_f10():
+    """Left-rail drop-in hardware + far-left fixing: welded bridge, bottom support bridge, locating pin, far flange, exterior plate."""
+    fpm = _fpm()
+    CW, CD, HB = fpm.CW_BOT, fpm.CD_BOT, fpm.HB_T
+    fl_w, fl_h, fl_t = 120, CD + 24, 12
+    ext_t = FP_CORNER_SEAT_PLATE_T
+    bx, bz = (60 - 38, 60 + 38), (22, 22 + CD - 16)
+
+    def bridge(ax):                                          # welded bridge, plan: 150 × CW, 12 thick; pin hole
+        _outline(ax, [(0, 0), (150, 0), (150, CW), (0, CW)])
+        _hole(ax, 105, CW / 2, 5.2)
+        draw_dim_h(ax, 0, 150, -10, "150mm", fs=5.6, font=FONT, above=False)
+        draw_dim_v(ax, -10, 0, CW, f"{CW:g}mm", fs=5.6, font=FONT)
+        draw_dim_h(ax, 0, 105, CW + 8, "105mm", fs=5.0, font=FONT)
+        leader(ax, 105, CW / 2 + 5, 128, CW + 26, "Ø10.4 — locating pin\n(through the stub's top flange)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        ax.text(0, -30, "12mm thick · welded to the REMOVABLE rail's top flange, laps 60mm onto the stub", fontsize=5.0, color=DIM, **FONT)
+
+    def support(ax):
+        _outline(ax, [(0, 0), (64, 0), (64, CW), (0, CW)])
+        draw_dim_h(ax, 0, 64, -10, "64mm", fs=5.6, font=FONT, above=False)
+        draw_dim_v(ax, -10, 0, CW, f"{CW:g}mm", fs=5.6, font=FONT)
+        ax.text(0, -30, "12mm thick · welded under the STUB, carries the removable's end", fontsize=5.0, color=DIM, **FONT)
+
+    def flange(ax):                                          # far flange + exterior plate share the bolt pattern
+        _outline(ax, [(0, 0), (fl_w, 0), (fl_w, fl_h), (0, fl_h)])
+        for x in bx:
+            for z in bz:
+                _hole(ax, x, z, 6.75)
+                ax.plot([x, x], [z, -14], **WIT); ax.plot([x, -14], [z, z], **WIT)
+        draw_dim_h(ax, 0, fl_w, -28, f"{fl_w}mm", fs=5.8, font=FONT, above=False)
+        draw_dim_h(ax, 0, bx[0], -14, f"{bx[0]}mm", fs=5.0, font=FONT, above=False)
+        draw_dim_h(ax, bx[0], bx[1], fl_h + 8, f"{bx[1] - bx[0]}mm", fs=5.0, font=FONT)
+        draw_dim_v(ax, -28, 0, fl_h, f"{fl_h}mm", fs=5.8, font=FONT)
+        draw_dim_v(ax, -14, 0, bz[0], f"{bz[0]}mm", fs=5.0, font=FONT)
+        draw_dim_v(ax, fl_w + 10, bz[0], bz[1], f"{bz[1] - bz[0]}mm", fs=5.0, font=FONT)
+        leader(ax, bx[1], bz[1] + 7, fl_w + 22, fl_h + 10, "4× Ø13.5 — M12 through the far wall", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        ax.text(0, -46, f"FAR FLANGE {fl_t}mm (rail stub butts it) · EXTERIOR PLATE {ext_t}mm (outside the wall) — same outline + holes", fontsize=5.0, color=DIM, **FONT)
+
+    def pin(ax):
+        _outline(ax, [(-5, 0), (5, 0), (5, HB + 12), (-5, HB + 12)])
+        draw_dim_h(ax, -5, 5, -8, "Ø10mm", fs=5.4, font=FONT, above=False)
+        draw_dim_v(ax, -12, 0, HB + 12, f"{HB + 12:.1f}mm", fs=5.4, font=FONT)
+
+    notes = [
+        "LEFT-RAIL DROP-IN + FAR-LEFT FIXING — per left rail (BL + TL = 2 sets) · A36 / 304 as noted:",
+        "1. WELDED BRIDGE (A36, 12mm): welded to the REMOVABLE rail's top flange; gravity bears it on the stub; the locating pin stops it lifting (E7).",
+        "2. BOTTOM SUPPORT BRIDGE (A36, 12mm): welded under the STUB; carries the removable's end.",
+        "3. LOCATING PIN (304, Ø10): through the bridge into the stub's top flange, flush to the inner rail top.",
+        f"4. FAR FLANGE (A36, {fl_t}mm) + EXTERIOR PLATE (A36, {ext_t}mm): same outline + 4× M12 pattern, through-bolted across the far wall "
+        "(hex heads outside, nuts on the flange); both come out with the removable for transport (E8).",
+        "5. Weld per AWS D1.1, 6mm fillet all round where welded; break edges; hot-dip or zinc-rich prime after welding.",
+    ]
+    _fab_sheet("F10", "film-plane-f10.png", "Left-rail drop-in hardware + far-left fixing — bridges, locating pin, far flange + exterior plate",
+               [([0.03, 0.60, 0.42, 0.33], (-30, 200), (-40, CW + 40), "A — WELDED BRIDGE (plan)", bridge),
+                ([0.03, 0.34, 0.30, 0.24], (-30, 120), (-40, CW + 20), "B — BOTTOM SUPPORT BRIDGE (plan)", support),
+                ([0.47, 0.34, 0.40, 0.59], (-45, fl_w + 110), (-55, fl_h + 30), "C — FAR FLANGE / EXTERIOR PLATE", flange),
+                ([0.88, 0.40, 0.10, 0.40], (-25, 25), (-20, HB + 25), "D — PIN", pin)], notes)
+
+
 if __name__ == "__main__":
     print("Generating film plane mechanism drawings (rigid plane)...")
     sheet_e1()
@@ -2772,7 +2987,10 @@ if __name__ == "__main__":
     sheet_f2()
     sheet_f3()
     sheet_f4()
+    sheet_f5()
+    sheet_f6()
     sheet_f7()
     sheet_f8()
     sheet_f9()
+    sheet_f10()
     print("Done.")

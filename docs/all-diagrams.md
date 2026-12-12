@@ -76,11 +76,17 @@
 
 ![TBS-001 Film Plane — Sheet F4: Cross-Slide Bars (Z + X) + J1 Spacer](assets/film-plane-f4.png)
 
+![TBS-001 Film Plane — Sheet F5: X (swing) + Z (tilt) Carriages](assets/film-plane-f5.png)
+
+![TBS-001 Film Plane — Sheet F6: X-Carriage Hanger Plate](assets/film-plane-f6.png)
+
 ![TBS-001 Film Plane — Sheet F7: 304 Corner Gusset (flat L-plate)](assets/film-plane-f7.png)
 
 ![TBS-001 Film Plane — Sheet F8: Film-Plane Frame Weldment (2×2×⅛ 6061 Angle)](assets/film-plane-f8.png)
 
 ![TBS-001 Film Plane — Sheet F9: Wall-Seat Saddle (ICP-11)](assets/film-plane-f9.png)
+
+![TBS-001 Film Plane — Sheet F10: Left-Rail Drop-In Hardware + Far-Left Fixing](assets/film-plane-f10.png)
 
 ### Corner Joint — Design Study
 

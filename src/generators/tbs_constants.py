@@ -211,11 +211,14 @@ MUSLIN_CUT_H = FP_FRAME_H - 2 * MUSLIN_FRAME_INSET                         # 185
 FP_IMAGE_W, FP_IMAGE_H = MUSLIN_CUT_W, MUSLIN_CUT_H                        # active image (mm)
 FP_IMAGE_X_L = FP_FRAME_X_L + MUSLIN_FRAME_INSET                           # 433 — image left edge X
 FP_IMAGE_X_R = FP_FRAME_X_R - MUSLIN_FRAME_INSET                           # 4451 — image right edge X
-# McMaster 4040N12 base-mount shaft support (datasheet eng-specs/4040N12_…PDF): base PARALLEL to the stub.
-SHAFT_SUPPORT_L      = 44.45   # base length across the shaft (mm) = 1.75"
-SHAFT_SUPPORT_T      = 9.65    # thickness along the shaft (mm) = 0.38"
-SHAFT_SUPPORT_H      = 25.4    # overall height (mm) = 1.00"
-SHAFT_SUPPORT_AXIS_H = 15.875  # base face → shaft axis (mm) = 0.625"
+# Input-stub SPIN bearing (2026-12-12): the U-joint's input stub turns freely in the hanger, so each corner is a
+# full 3-axis pivot (cross pins = tilt + swing, stub spin = the in-plane twist combined tilt + swing needs).
+FP_HANGER_W = 44.45          # 304 hanger plate width (mm)
+FP_HANGER_T = 9.53           # 304 hanger plate thickness (mm) = 3/8in — square to the stub, carries the bushing
+SPIN_BUSH_FLANGE_OD = 19.05  # flanged polymer plain bushing, 3/8in ID — flange OD (mm) — SKU pending
+SPIN_BUSH_FLANGE_T  = 1.6    # bushing flange thickness (mm) = 1/16in — thrust face against the U-joint input yoke
+SHAFT_COLLAR_OD = 19.05      # 3/8in set-screw shaft collar (McMaster 6462K14, eng-specs datasheet) — OD (mm) = 0.75in
+SHAFT_COLLAR_W  = 9.65       # collar width (mm) = 0.38in — retains the stub axially behind the hanger
 # Belden SSNBUJ750x3/8KB needle-bearing U-joint (Grainger 41D816; datasheet eng-specs/grainger-41d816.pdf):
 UJOINT_BORE   = 9.53   # bore (mm) = 0.375" (3/8") keyway bore
 UJOINT_OD     = 19.05  # yoke OD (mm) = 0.75" nominal (0.745" actual)

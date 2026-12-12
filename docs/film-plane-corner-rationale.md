@@ -129,9 +129,11 @@ Per corner (×4):
 - **1 × single universal joint** — [Belden SSNBUJ750x3/8KB](https://www.grainger.com/product/BELDEN-Universal-Joint-Stainless-41D816): stainless
   stainless **needle bearing plain (friction) bearing**, **45° max articulation**, 3/8" bore,
   68 mm long, grease-free — the off-the-shelf 2-axis torsion-locked pivot (~$113, in stock)
-- **1 × base-mount shaft support** — [McMaster 4040N12](https://www.mcmaster.com/4040N12/), 304 SS,
-  clamps the 3/8" INPUT stub (removable cap + two 6-32 screws) to the floating X slide (off-the-shelf
-  clamp, not a precision-reamed gimbal). The OUTPUT stub is secured to the corner gusset by a countersunk
+- **1 × input-stub spin bearing** — a flanged polymer plain bushing (3/8" ID) pressed into a 3/8" 304
+  hanger plate on the X carriage, plus a [McMaster 6462K14](https://www.mcmaster.com/6462K14/) set-screw
+  collar. The INPUT stub turns in it, so the U-joint's two cross pins (tilt + swing) plus the stub spin
+  (twist) make the corner a full 3-axis pivot — combined tilt + swing needs the frame to twist slightly in
+  its own plane, which a stub clamped rigidly would block. The OUTPUT stub is secured to the corner gusset by a countersunk
   cap screw — so only one support per corner, not two.
 - **2 × stub shaft** — 3/8" (9.5 mm) 304 SS rod, ~60 mm each: one end into the U-joint hub (set-screw
   locked); the INPUT stub's other end is clamped in the shaft support, the OUTPUT stub passes through the

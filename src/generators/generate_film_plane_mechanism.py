@@ -29,7 +29,7 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_TRAVEL, XSLIDE_X_TRAVEL, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, UJOINT_LEN, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z
 from tbs_constants import PH_D, PH_FNO  # noqa: E402
-from tbs_constants import FP_FRAME_SIDE_CLR, FP_XBAR_GAP, SHAFT_SUPPORT_AXIS_H, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1  # noqa: E402
+from tbs_constants import FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, UJOINT_OD, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1  # noqa: E402
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
 from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL_STOCK_LEN, RAIL_LEN, FP_CORNER_SEAT_BOLT_D, FP_CORNER_SEAT_BOLT_N, SKATE_ROLLER_W, SKATE_AXLE_LEN, XSLIDE_GIB_T, XSLIDE_CARR_WALL, XSLIDE_STROKE, UJOINT_STUB_OD, DIBOND_T
@@ -1066,42 +1066,31 @@ def _body(ax, x, y, w, h, z=4):
 
 
 def _stub_carrier(ax):
-    """Section ACROSS the stub shaft (shaft end-on) at the 304 SS base-mount clamping shaft
-    support (McMaster 4040N12): the base flange bolts down to the X-slide carriage, the removable
-    cap is pulled onto the shaft by two clamp screws that flank it, and the shaft continues out of
-    the page into the U-joint hub. The frame end is identical."""
-    C_SS = "#7C7C86"
-    ax.set_xlim(-42, 96); ax.set_ylim(-40, 34); ax.set_aspect("equal"); ax.axis("off")
-    cx = 26
-    # carrier bracket (the X-slide carriage face the support bolts down to)
-    draw_rect(ax, -10, -34, 84, 14, fc=C_STEEL, color=OUT, lw=1.2, zorder=3)
-    hatch_rect(ax, -10, -34, 84, 14, color="#7A8AA0", hatch="////", lw=0.0)
-    # support base flange (on the carrier) + removable clamp cap on top, split at the shaft centre
-    _body(ax, 4, -20, 44, 20, z=5)      # base flange  x4..48, y-20..0
-    _body(ax, 12, 0, 28, 14, z=5)       # removable cap  x12..40, y0..14
-    ax.plot([12, 40], [0, 0], color=OUT, lw=0.6, zorder=8)   # cap/base parting line at the shaft centre
-    # stub shaft, END-ON (a circle) sitting in the bore on the parting line
-    draw_circle(ax, cx, 0, 6, color=OUT, fill=True, fc=C_STEEL, lw=1.2, zorder=7)
-    draw_circle(ax, cx, 0, 2, color=OUT, fill=True, fc="white", lw=0.6, zorder=8)
-    # 2 clamp screws — flank the shaft, from the cap top DOWN into the base (pull the cap onto the shaft)
-    for sx in (cx - 9, cx + 9):
-        draw_rect(ax, sx - 1.8, -3, 3.6, 17, fc=C_PIN, color=OUT, lw=0.7, zorder=6)   # y-3..14
-        ax.plot([sx - 2.6, sx + 2.6], [13, 13], color=OUT, lw=1.0, zorder=10)         # head slot
-    # 2 mounting bolts — flank the base, head on the flange top, one continuous shank into the carrier
-    for bx in (9, 43):
-        draw_rect(ax, bx - 1.9, -32, 3.8, 32, fc=C_SS, color=OUT, lw=0.7, zorder=6)   # shank y-32..0 (continuous)
-        ax.add_patch(plt.Rectangle((bx - 3, 0), 6, 3.4, fc=C_SS, ec=OUT, lw=0.7, zorder=9))  # head on the flange
-    draw_dim_v(ax, 56, -6, 6, "9.5mm\n(3/8)", offset=9, fs=5.0, color=DIM, right=True,
-               perpendicular=True, font=FONT)
-    leader(ax, cx, 4, cx - 26, 24, "STUB (end-on) →\nU-joint hub (view B)",
-           ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, cx + 9, 10, cx + 4, 30, "clamp screws pull the\nCAP onto the shaft",
-           ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, 30, -27, 34, -39, "base-mount clamp (4040N12, 304 SS)\nbolts to the X-slide carrier",
-           ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
-    ax.text(-42, 60, "STUB → CARRIER CLAMP", fontsize=6.5, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
-    ax.text(-42, 53, "section across the shaft; frame end identical", fontsize=4.9, color=DIM, ha="left", va="top", **FONT)
-    ax.text(-42, 55, "section ACROSS the shaft; the film-frame end is identical", fontsize=5.4, color=DIM, ha="left", va="top", **FONT)
+    """Section ALONG the input stub (Yd → right, to scale, mm): the U-joint input yoke, the flanged polymer
+    spin bushing pressed into the 3/8in 304 hanger plate, and the set-screw collar behind it. The stub TURNS
+    in the bushing — the third (twist) axis that combined tilt + swing needs; the yoke face and the collar
+    hold it axially. The output end is fixed (keyed + set screw) through the frame leg + corner plate."""
+    ax.set_xlim(-6, 62); ax.set_ylim(-34, 40); ax.set_aspect("equal"); ax.axis("off")
+    r, fl, T, cw, co = UJOINT_STUB_OD / 2, SPIN_BUSH_FLANGE_T, FP_HANGER_T, SHAFT_COLLAR_W, SHAFT_COLLAR_OD / 2
+    y_uj, y_b = 0, 0.5
+    y_h = y_b + fl; y_c = y_h + T + 0.5
+    ax.add_patch(plt.Rectangle((-6, -UJOINT_OD / 2), 6, UJOINT_OD, fc=C_UJ, ec=OUT, lw=1.0, zorder=5))        # input yoke (end of)
+    ax.add_patch(plt.Rectangle((-6, -r), y_c + cw + 6, 2 * r, fc=C_STEEL, ec=OUT, lw=0.9, zorder=4))          # 3/8 stub
+    ax.add_patch(plt.Rectangle((y_b, -SPIN_BUSH_FLANGE_OD / 2), fl, SPIN_BUSH_FLANGE_OD, fc=C_POLY, ec=OUT, lw=0.8, zorder=6))  # bushing flange
+    for sgn in (1, -1):
+        ax.add_patch(plt.Rectangle((y_h, sgn * r if sgn > 0 else -r - 1.6), T, 1.6, fc=C_POLY, ec=OUT, lw=0.6, zorder=6))     # bushing sleeve
+        z0 = r + 1.6 if sgn > 0 else -FP_HANGER_W / 2
+        ax.add_patch(plt.Rectangle((y_h, z0), T, FP_HANGER_W / 2 - r - 1.6, fc=C_STEEL, ec=OUT, lw=1.0, zorder=5))
+        _hatch_xs(ax, y_h, z0, T, FP_HANGER_W / 2 - r - 1.6)
+        ax.add_patch(plt.Rectangle((y_c, sgn * r if sgn > 0 else -co), cw, co - r, fc="#9A9AA2", ec=OUT, lw=0.9, zorder=5))   # collar
+    ax.add_patch(plt.Rectangle((y_c + cw / 2 - 1.2, co), 2.4, 3, fc=C_PIN, ec=OUT, lw=0.4, zorder=7))         # collar set screw
+    draw_dim_h(ax, y_h, y_h + T, -FP_HANGER_W / 2 - 4, f"{FP_HANGER_T}mm", fs=4.6, font=FONT, above=False)
+    draw_dim_h(ax, y_c, y_c + cw, co + 9, f"{SHAFT_COLLAR_W}mm", fs=4.6, font=FONT)
+    leader(ax, y_b + fl / 2, SPIN_BUSH_FLANGE_OD / 2, 2, 32, "flanged polymer bushing (3/8in ID) — the stub\nTURNS here; flange = thrust face vs the yoke", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, y_h + T / 2, -14, 28, -30, f"304 hanger {FP_HANGER_T}mm plate → X carriage", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, y_c + cw, co - 3, 40, 22, "set-screw collar\n(McMaster 6462K14)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    ax.text(-6, 40, "INPUT STUB → HANGER (spin bearing)", fontsize=6.5, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
+    ax.text(-6, 35.5, "section along the stub, to scale; yoke at left", fontsize=5.0, color=DIM, ha="left", va="top", **FONT)
 
 
 def _rail_band(ax, y0, ylen, z0, z1, fc, z=4):
@@ -1239,8 +1228,8 @@ def sheet4():
         "short BOTTOM support bridge (~64mm), welded to the stub, laps under to carry the removable's end. No "
         f"floor post at the cut — the stub cantilevers only ~{PIVOT_YD - LEFT_CUT_YD}mm from the pivot post, so nothing fouls the sliding carriage.",
         f"4. Each left rail (removable + stub) and each right rail is cut from one {FP_RAIL_STOCK_LEN}mm (8 ft) Grainger "
-        "795M51 stick — no length splice, so the skate rolls on an unbroken channel. U-joint stub→carrier clamp "
-        "(4040N12) + U-joint body: Sheet 3.",
+        "795M51 stick — no length splice, so the skate rolls on an unbroken channel. U-joint input stub spin "
+        "bushing + U-joint body: Sheet 3.",
     ], 2, 99, 4.1, fs=6.2, title_fs=6.8, color=DIM, width=48, wrap=132, font=FONT)
 
     ax_tb = fig.add_axes([0.03, 0.008, 0.94, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1)
@@ -1386,7 +1375,7 @@ def sheet5():
     hw_lines = [
         "CORNER HARDWARE (per corner ×4 — acetal skate + cross-slides + single U-joint):",
         "U-joint  1× Belden SSNBUJ750x3/8KB (stainless needle-bearing, keyed 3/8in stub + set screw, 45° max, FACTORY-BOOTED — integral bellows)",
-        "Shaft support  2× McMaster 4040N12 (304 SS)   ·   stub  2× 3/8\" 304 SS plain rod (McMaster; optional flat for the U-joint setscrew)",
+        "Input-stub spin bearing  1× flanged polymer bushing 3/8in ID (SKU pending) + 1× set-screw collar (McMaster 6462K14) in a 3/8in 304 hanger plate   ·   stub  2× 3/8\" keyed 316 SS",
         "SKATE  Ø32 acetal rollers ×4 (2 load + 2 keeper) on Ø10 304 axles + carriage plate + inboard lip   ·   Z/X cross-slides  304 flat bar ¼\"×1.5\" + UHMW pads + adjustable gib   ·   cam clamp ×3",
         "DEPTH RAIL  3×1.5 (76×38) 6061 Al U-channel, wall-to-wall   ·   RIGHT flanged   ·   LEFT transport drop-in (stub + removable + welded bridge + locating pin + bottom support bridge + pinhole gusset)",
         "Full bill of materials: master-shopping-list.md — §4 Film Plane Mechanism",
@@ -1846,7 +1835,7 @@ C_RAIL_AL = "#C8D8E8"   # 6061 depth-rail section
 C_ZCAR = "#BFE3CB"   # Z (tilt) carriage — light green
 C_XCAR = "#D8C8EE"   # X (swing) carriage — light purple
 SLIDE_FILL = {"green": C_TILT, "purple": C_SWING, "z_carriage": C_ZCAR, "x_carriage": C_XCAR, "z_spacer": "#B8B8B8",
-              "hanger": C_STEEL, "shaft_support": "#8A8A90", "ujoint_out": C_UJ, "ujoint_in": C_UJ, "input_stub": C_STEEL,
+              "hanger": C_STEEL, "spin_bush": C_POLY, "collar": "#8A8A90", "ujoint_out": C_UJ, "ujoint_in": C_UJ, "input_stub": C_STEEL,
               "output_stub": C_STEEL, "corner_plate": C_STEEL}
 
 
@@ -1906,7 +1895,7 @@ def _corner_inside(ax, tag):
     ptop = kz + CARRIAGE_PLATE_KEEPER_EDGE
     ax.add_patch(plt.Rectangle((inb - CARRIAGE_PLATE_T / 2, ptop - CARRIAGE_PLATE_H), CARRIAGE_PLATE_T, CARRIAGE_PLATE_H,
                                fc=C_CAR, ec=OUT, lw=0.8, zorder=6))
-    for key in ("z_spacer", "green", "purple", "z_carriage", "x_carriage", "hanger", "shaft_support", "corner_plate", "ujoint_out"):
+    for key in ("z_spacer", "green", "purple", "z_carriage", "x_carriage", "hanger", "corner_plate", "ujoint_out"):
         _draw_proj(ax, _proj(sp[key], "xz"), SLIDE_FILL[key], z=7 + (key in ("x_carriage", "z_carriage")) + 2 * (key == "ujoint_out"),
                    alpha=0.55 if key == "corner_plate" else 1.0)
     # floor / ceiling context
@@ -1935,7 +1924,7 @@ def _corner_inside(ax, tag):
     leader(ax, inb, fz + sz * 120, lx, ly(1), "carriage plate (on the skate)", fs=4.8, color=C_CAR, font=FONT, bbox=LBL_BG)
     leader(ax, zx[1] + zx[4] / 2, zx[3] + zx[6] / 2, lx, ly(2), "Z carriage — rides the green way, carries the purple way", fs=4.8, color=C_TILT, font=FONT, bbox=LBL_BG)
     leader(ax, p[1] + p[4] - 30, p[3] + p[6] / 2, lx, ly(3), f"purple X (swing) way {XSLIDE_X_BAR_LEN}mm — OUTSIDE the film edge", fs=4.8, color=C_SWING, font=FONT, bbox=LBL_BG)
-    leader(ax, xc[1] + xc[4], xc[3] + xc[6] / 2, lx, ly(4), "X carriage + 304 hanger → 4040N12 → U-joint\nat the frame corner (Section B)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, xc[1] + xc[4], xc[3] + xc[6] / 2, lx, ly(4), "X carriage + 304 hanger → spin bushing → U-joint\nat the frame corner (Section B)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, fcx + 25, fz + sz * 420, lx, ly(5), "film frame (2x2 6061) + ACM — turns with the plane", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     fb0 = sp["frame_bolts"][0]
     leader(ax, fb0[1], fb0[3], lx, ly(6), f"CORNER BRACKET — 304 ¼in L-plate flat on the frame back (Sheet 16): J5 4× M6 to BOTH\nframe members; the U-joint output stub bores through the frame leg + bracket, {FP_UJ_INSET}mm in from the corner", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
@@ -1958,7 +1947,7 @@ def _corner_side_section(ax):
     ax.add_patch(plt.Rectangle((ty - 50, fz - 3), 50, 3, fc=C_FRAME, ec=OUT, lw=0.8, zorder=5))
     ax.add_patch(plt.Rectangle((ty - 3, fz - 50), 3, 50, fc=C_FRAME, ec=OUT, lw=0.8, zorder=5))
     ax.add_patch(plt.Rectangle((ty, fz - 120), 4, 120, fc=C_ACM, ec=OUT, lw=0.6, zorder=4))
-    for key in ("corner_plate", "output_stub", "ujoint_out", "ujoint_in", "input_stub", "shaft_support", "hanger", "x_carriage", "purple"):
+    for key in ("corner_plate", "output_stub", "ujoint_out", "ujoint_in", "input_stub", "spin_bush", "hanger", "collar", "x_carriage", "purple"):
         _draw_proj(ax, _proj(sp[key], "yz"), SLIDE_FILL[key], z=6 + (key in ("ujoint_out", "ujoint_in", "purple")))
     ax.plot([y0, y1], [C_HGT, C_HGT], color=OUT, lw=1.4)
     ax.text(y1 - 2, C_HGT + 3, f"CEILING Z{C_HGT}", fontsize=5.0, ha="right", va="bottom", color=OUT, **FONT)
@@ -1968,15 +1957,14 @@ def _corner_side_section(ax):
     ax.add_patch(plt.Rectangle((ty - 3, sp["ujoint_out"][3] - 1.2), 14, 2.4, fc=C_PIN, ec=OUT, lw=0.4, zorder=13))   # cap screw, plate → output stub (axial)
     uo, ui = sp["ujoint_out"], sp["ujoint_in"]
     jz = uo[3]
-    uj = (uo[0], uo[1], uo[2], uo[3], uo[4], uo[5] + ui[5]); ss = sp["shaft_support"]; hg = sp["hanger"]; xc = sp["x_carriage"]; pu = sp["purple"]
+    uj = (uo[0], uo[1], uo[2], uo[3], uo[4], uo[5] + ui[5]); ss = sp["collar"]; hg = sp["hanger"]; xc = sp["x_carriage"]; pu = sp["purple"]
     draw_dim_h(ax, uj[2], uj[2] + uj[5], fz - 26, f"{UJOINT_LEN}mm", fs=5.0, font=FONT, above=False)
-    draw_dim_v(ax, ss[2] + ss[5] + 8, jz, jz + SHAFT_SUPPORT_AXIS_H, f"{SHAFT_SUPPORT_AXIS_H}mm", fs=4.6, font=FONT)
     draw_dim_v(ax, y1 - 12, fz, fz + FP_XBAR_GAP, f"{FP_XBAR_GAP}mm", fs=5.0, font=FONT)
     draw_dim_v(ax, y1 - 34, jz, fz, f"{FP_UJ_INSET}mm", fs=5.0, font=FONT)
     draw_dim_h(ax, ty, max(hg[2] + hg[5], ss[2] + ss[5]), fz - 70, f"{max(hg[2] + hg[5], ss[2] + ss[5]) - ty:.0f}mm behind the frame", fs=5.0, font=FONT, above=False)
     leader(ax, uj[2] + 20, jz - 8, y0 + 75, jz - 40, "U-joint (Belden SSNBUJ750x3/8KB, gold in the 3D) —\nthe frame turns about its centre", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, ss[2] + 4, fz - 5, y1 - 60, fz - 45, "4040N12 (304) — clamps the input stub;\nbase parallel to the stub, facing the X way", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, hg[2] + hg[5] / 2, fz + 40, y1 - 60, fz + 40, "304 hanger — 4040N12 base → X carriage", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, ss[2] + 4, jz - 8, y1 - 70, fz - 45, "spin bushing in the hanger + set-screw collar —\nthe input stub TURNS (twist axis), Sheet 3", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, hg[2] + hg[5] / 2, fz + 40, y1 - 60, fz + 40, "304 hanger plate — spin bushing → X carriage", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, pu[2] + 3, pu[3] + pu[6] - 6, y1 - 60, fz + 112, "purple X way (end-on) in the X carriage", fs=4.8, color=C_SWING, font=FONT, bbox=LBL_BG)
     leader(ax, ty + 3, fz - 60, y0 + 2, fz - 60, "CORNER BRACKET — 304 ¼in L-plate\nflat on the frame back (Sheet 16)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, ty, fz - CORNER_PLATE_HOLE_P0, y0 + 2, fz - CORNER_PLATE_HOLE_P0 - 8, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame member)", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
@@ -2005,12 +1993,13 @@ def sheet9():
         "too concentrated for 6061 — and stainless matches the 303 SS U-joint in the wet zone).",
         f"The corner plate carries a single U-JOINT (Belden SSNBUJ750x3/8KB) {FP_UJ_INSET}mm inside the frame corner, on the 2in leg's "
         "centreline: its output stub bores through the frame in-plane leg + the plate, so the film window stays clear. Its input stub is "
-        "clamped by a 4040N12 whose base (parallel to the stub) bolts to a 304 hanger on the X (SWING) carriage. "
+        "SPINS in a flanged polymer bushing in a 304 hanger plate on the X (SWING) carriage, held by a collar — so the corner "
+        "is a full 3-axis pivot (cross pins = tilt + swing, stub spin = the in-plane twist combined tilt + swing needs). "
         "The frame TURNS about the U-joint, so nothing that stays put sits behind the frame: the purple X way runs "
         f"{FP_XBAR_GAP}mm OUTSIDE the film top/bottom edge and the green Z way runs OUTBOARD of the frame side edge "
         f"({FP_FRAME_SIDE_CLR}mm band) — clear for full tilt AND swing together (check_film_plane_motion.py). "
         f"The ways ({XSLIDE_X_BAR_LEN}mm X, {XSLIDE_Z_BAR_LEN}mm Z) take the corner travel at full tilt + swing.",
-        "LOAD PATH, film → rail:  ACM board → 6061 angle frame → 304 SS corner plate → U-joint → 4040N12 → hanger → "
+        "LOAD PATH, film → rail:  ACM board → 6061 angle frame → 304 SS corner plate → U-joint → spin bushing → hanger → "
         "X carriage → X (swing) way → Z carriage → Z (tilt) way → J1 spacer → carriage plate → acetal skate → U-channel rail.",
     ], 1, 97, spacing=4.5, fs=7, title_fs=7.6, color=DIM, title_color=ANNO, font=FONT, width=42, wrap=100)
     # datum + tolerance scheme (Phase 4) — right half
@@ -2213,7 +2202,7 @@ def sheet12():
         ("M6", "J5 corner gusset → 6061 frame", "4", "304", "25.4mm · Sh 16"),
         ("M8", "J1 carriage → Z-slide", "4", "304", "Sheet 14/15"),
         ("3/8 key + set screw", "U-joint stub → bore", "2+1", "304", "Sheet 9"),
-        ("M6 (4040N12)", "U-joint input → X-slide", "2", "304", "Sheet 9"),
+        ("Collar set screw ¼-20", "input stub axial retention", "1", "304", "Sheet 3"),
         ("M12×70 + sleeve", "wall-seat saddle → wall", "4/seat", "8.8 zinc", "Sheet 18"),
         ("M12×75 + sleeve", "far-left flange → wall", "4/brkt", "8.8 zinc", "Sheet 11"),
     ]
@@ -2533,17 +2522,15 @@ def sheet16():
     j5_v = [(hc, b1), (hc, b2)]                                            # left-member bolts (vertical arm)
     for hx, hy in j5_h + j5_v:
         draw_circle(axA, hx, hy, 3.4, lw=1.1, color=C_FRAME, zorder=6)
-    ux = uz = hc                                                          # J4 U-joint stub bore + 4040N12 mount at the corner square
-    draw_circle(axA, ux, uz, UJOINT_STUB_OD / 2 + 1, lw=1.2, color=C_SWING, zorder=6)     # stub clearance
-    for dz in (-24, 24):
-        draw_circle(axA, ux, uz + dz, 3.0, lw=1.0, color=C_SWING, zorder=6)                # 4040N12 mount bolts
+    ux = uz = FP_UJ_INSET                                                 # J4 U-joint output-stub bore — on the 2in frame leg's centreline
+    draw_circle(axA, ux, uz, UJOINT_STUB_OD / 2, lw=1.2, color=C_SWING, zorder=6)
     # hole-locating dims OUTSIDE the piece — X-dims stacked BELOW, Z-dims stacked LEFT; overall outermost. Arm width on the right.
     draw_dim_v(axA, L + 22, 0, leg, f"{leg:.1f}mm arm (4in)", fs=5.4, font=FONT, offset=6)
-    draw_dim_h(axA, 0, hc, -12, f"{hc:.1f}mm", fs=5.0, font=FONT, above=False, offset=5)   # arm centerline / J4 X
+    draw_dim_h(axA, 0, ux, -12, f"{ux:.0f}mm", fs=5.0, font=FONT, above=False, offset=5)   # J4 X
     draw_dim_h(axA, 0, b1, -22, f"{b1:.1f}mm", fs=5.0, font=FONT, above=False, offset=5)   # J5 horiz X (near)
     draw_dim_h(axA, 0, b2, -32, f"{b2:.1f}mm", fs=5.0, font=FONT, above=False, offset=5)   # J5 horiz X (far)
     draw_dim_h(axA, 0, L,  -44, f"{L:.1f}mm (6in) overall", fs=5.8, font=FONT, above=False, offset=6)
-    draw_dim_v(axA, -12, 0, hc, f"{hc:.1f}mm", fs=5.0, font=FONT, offset=5)   # arm centerline / J4 Z
+    draw_dim_v(axA, -12, 0, uz, f"{uz:.0f}mm", fs=5.0, font=FONT, offset=5)   # J4 Z
     draw_dim_v(axA, -22, 0, b1, f"{b1:.1f}mm", fs=5.0, font=FONT, offset=5)   # J5 vert Z (near)
     draw_dim_v(axA, -32, 0, b2, f"{b2:.1f}mm", fs=5.0, font=FONT, offset=5)   # J5 vert Z (far)
     draw_dim_v(axA, -44, 0, L,  f"{L:.1f}mm (6in) overall", fs=5.8, font=FONT, offset=6)
@@ -2552,7 +2539,7 @@ def sheet16():
         axA.plot([hx, hx], [hy, -32], color=DIM, lw=0.3, ls=(0, (2, 2)), zorder=4)
         axA.plot([hx, -32], [hy, hy], color=DIM, lw=0.3, ls=(0, (2, 2)), zorder=4)
     leader(axA, b2, hc, L - 15, -10, f"J5: 2× M6 → 6061 frame\n(per member, ×2 members) · {sp}mm pitch", ha="left", fs=5.5, color=C_FRAME, font=FONT, bbox=LBL_BG)
-    leader(axA, ux, uz, L + 8, L * 0.8, f"J4: U-joint stub Ø{UJOINT_STUB_OD} + 4040N12 mount\n(at the corner, Sheet 9)", ha="left", fs=5.5, color=C_SWING, font=FONT, bbox=LBL_BG)
+    leader(axA, ux, uz, L + 8, L * 0.8, f"J4: U-joint output-stub bore Ø{UJOINT_STUB_OD} — through\nthe frame leg + gusset, keyed + set screw (Sheet 9)", ha="left", fs=5.5, color=C_SWING, font=FONT, bbox=LBL_BG)
     axA.text(-56, L + 26, "A — FLAT L-GUSSET  (laser/waterjet cut, ¼in 304 plate; datum = frame corner, dims to hole centers)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
@@ -2560,7 +2547,7 @@ def sheet16():
     draw_notes(ax_n, [
         "304 SS CORNER GUSSET — 4 OFF (L/R mirror pair: BL/TL handed opposite BR/TR):",
         "LASER/WATERJET CUT from ¼in 304 plate — ONE flat L-profile, NO forming/bend. Deburr edges + holes; "
-        "J5 M6→Ø6.5 close fit; J4 keyed-stub bore per the McMaster 4040N12 shaft clamp.",
+        "J5 M6→Ø6.5 close fit; J4 Ø9.53 bore for the keyed 3/8in output stub, line-drilled with the frame leg.",
         f"1. FLAT L-GUSSET: two {leg:.1f}mm (4in) arms, {L:.1f}mm (6in) overall, {t}mm (¼in) thick — lies FLAT on the "
         "film-frame back, both arms coplanar in the frame plane (supersedes the bent 4×4 angle 2026-10-21; the angle's "
         "second leg fouled the cross-slide/carriage packaging, so the mount is a flat plate the stub passes through).",
@@ -2568,7 +2555,7 @@ def sheet16():
         "whole corner load into a few bolts, so the gusset carries it in steel; 304 matches the SS U-joint galvanically "
         "in the cyanotype splash zone.",
         f"3. FRAME bolts — J5: 2× M6 into EACH 6061 frame member (×2 members) at {sp}mm spacing, {edge}mm edge distance "
-        f"(>2×M6 dia). U-JOINT — J4: the keyed 3/8in stub bore + the McMaster 4040N12 clamp mount at the corner (Sheet 9). "
+        f"(>2×M6 dia). U-JOINT — J4: the keyed 3/8in output-stub bore {FP_UJ_INSET}mm in from the corner both ways, through the frame leg + gusset (Sheet 9). "
         "Hole coordinates in View A.",
         "4. The corner is CARRIED BY the X-slide THROUGH the U-joint — the gusset is never bolted straight to the joint "
         "(Sheet 9 shows the square-on connection).",

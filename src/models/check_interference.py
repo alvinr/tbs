@@ -490,7 +490,9 @@ _SANCTIONED_SOLID = [
     # — Film-plane mechanism (2026-12-05, film-plane-mechanism doc --solids pass):
     ("depth rail", "depth rail", "one formed depth-rail U-channel (web + flanges + lips drawn as boxes)"),
     ("u-channel rail", "u-channel rail", "one formed Movement-demo U-channel (web + flanges drawn as boxes)"),
-    ("shaft support", "input stub", "the 4040N12 shaft-support clamp grips the 3/8 input stub in its bore — clamped bore fit"),
+    ("spin bushing", "input stub", "the 3/8 input stub turns in the flanged polymer bushing's bore — running fit"),
+    ("x-carriage hanger", "input stub", "the input stub passes through the hanger plate's bushing bore"),
+    ("shaft collar", "input stub", "the set-screw collar grips the 3/8 input stub — clamped bore fit"),
     ("cam latch 1619a74", "cam latch handle", "one 1619A74 lift-and-turn latch — head + handle arm are one part"),
     ("acetal roller", "wheel axle", "the acetal roller turns on its Ø10 axle — bearing bore fit"),
     ("locating pin", "welded bridge", "the locating pin sits in its drilled hole through the welded bridge — pin fit"),

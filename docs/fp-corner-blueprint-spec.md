@@ -57,7 +57,7 @@ and is NOT used. See Sheet 10 (`film-plane-sheet10.png`).
 
 ## Phase 2 — Dimensioned drawing upgrades
 
-**Hole positions** — take fixed patterns from datasheets (4040N12 shaft support, 5128A63 cam-clamp
+**Hole positions** — take fixed patterns from datasheets (6462K14 stub collar, 5128A63 cam-clamp
 base, U-joint bore); **design** the patterns on our fab plates (carriage plate, L-plate, cross-slide
 mounts) to ≥2×Ø edge distance, then capture all as constants (Phase 1b).
 

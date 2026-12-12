@@ -1842,6 +1842,9 @@ SLIDE_FILL = {"green": C_TILT, "purple": C_SWING, "z_carriage": C_ZCAR, "x_carri
 def _proj(spec, view):
     """One corner_slide_parts spec → a 2D patch-list in the X×Z ('xz') or Yd×Z ('yz') plane."""
     kind, x, y, z, a, b, c, _col, axis = spec
+    if kind == "uprism":                                  # plan profile a extruded +Z by c
+        xs, ys = [p[0] for p in a], [p[1] for p in a]
+        return [("rect", (min(xs), z, max(xs) - min(xs), c))] if view == "xz" else [("rect", (min(ys), z, max(ys) - min(ys), c))]
     if kind == "box":
         return [("rect", (x, z, a, c))] if view == "xz" else [("rect", (y, z, b, c))]
     if kind == "lshape":
@@ -1924,7 +1927,7 @@ def _corner_inside(ax, tag):
     leader(ax, inb, fz + sz * 120, lx, ly(1), "carriage plate (on the skate)", fs=4.8, color=C_CAR, font=FONT, bbox=LBL_BG)
     leader(ax, zx[1] + zx[4] / 2, zx[3] + zx[6] / 2, lx, ly(2), "Z carriage — rides the green way, carries the purple way", fs=4.8, color=C_TILT, font=FONT, bbox=LBL_BG)
     leader(ax, p[1] + p[4] - 30, p[3] + p[6] / 2, lx, ly(3), f"purple X (swing) way {XSLIDE_X_BAR_LEN}mm — OUTSIDE the film edge", fs=4.8, color=C_SWING, font=FONT, bbox=LBL_BG)
-    leader(ax, xc[1] + xc[4], xc[3] + xc[6] / 2, lx, ly(4), "X carriage + 304 hanger → spin bushing → U-joint\nat the frame corner (Section B)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, max(q[0] for q in xc[4]), xc[3] + xc[6] / 2, lx, ly(4), "X carriage + 304 hanger → spin bushing → U-joint\nat the frame corner (Section B)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, fcx + 25, fz + sz * 420, lx, ly(5), "film frame (2x2 6061) + ACM — turns with the plane", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     fb0 = sp["frame_bolts"][0]
     leader(ax, fb0[1], fb0[3], lx, ly(6), f"CORNER BRACKET — 304 ¼in L-plate flat on the frame back (Sheet 16): J5 4× M6 to BOTH\nframe members; the U-joint output stub bores through the frame leg + bracket, {FP_UJ_INSET}mm in from the corner", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)

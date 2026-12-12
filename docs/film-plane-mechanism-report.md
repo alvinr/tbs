@@ -154,9 +154,9 @@ The color assembly/mechanism views come first; the monochrome single-part dimens
 
 ![Sheet F1 — Corner assembly (exploded) + fastener schedule](assets/film-plane-f1.png)
 
-![Sheet F2 — Depth rail: 3×1½" 6061-T6 U-channel, cut wall-to-wall, section + end conditions](assets/film-plane-f2.png)
+![Sheet F2 — Depth rail: 3×1½" 6061-T6 U-channel cut list (6 pieces) + the stub pin hole](assets/film-plane-f2.png)
 
-![Sheet F3 — Acetal skate: axle-saddle retention + 6061 carriage-plate hole coordinates](assets/film-plane-f3.png)
+![Sheet F3 — Acetal skate: formed axle saddle + 6061 carriage-plate hole coordinates](assets/film-plane-f3.png)
 
 ![Sheet F4 — Cross-slide stack: Z + X 304 flat bars, deep-mount section, gib, stroke](assets/film-plane-f4.png)
 
@@ -164,7 +164,9 @@ The color assembly/mechanism views come first; the monochrome single-part dimens
 
 ![Sheet F8 — Frame weldment: 2×2×⅛" 6061 angle frame, the 4 corner welds, member section + ACM backing](assets/film-plane-f8.png)
 
-![Sheet F9 — Wall-seat saddle (ICP-11): A36 8/10mm plate saddle, cut pieces, M12 wall mount](assets/film-plane-f9.png)
+![Sheet F9 — Wall-seat saddle (ICP-11): A36 weldment front + side, exterior plate](assets/film-plane-f9.png)
+
+![Sheet F11 — BR combined corner plate: film rail + walkway right beam](assets/film-plane-f11.png)
 
 ---
 

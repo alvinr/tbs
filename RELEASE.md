@@ -26,6 +26,8 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- Film-plane fabrication pack is part-only and monochrome: F2 is the rail cut list (BR 2318, TR 2346, left removable 2082 ×2, left stub 260 ×2 with its Ø10.4 pin hole); F3 View A is the formed axle-saddle strap; F9 redrawn from the 3D saddle (back-plate 150×243 with the 100mm M12 square, seat + upstand + gusset, exterior plate). New Sheet F11: the BR combined corner plate (film rail + walkway right beam). F8 draws the 90599A716 flanged hex-washer-head screw. `FP_RAIL_END_FLANGE_T` single-sources the 12mm rail end flanges.
+- Film-plane lock thumb screws modeled from the 99607A293 datasheet: knurled Ø14.5 head, necked collar flaring to the Ø12 foot.
 - Film-plane drawings: fabrication dimensions now live only on the F sheets. E5 points to F3 for the carriage plate; E7/E8 drop the flange dimensions (F10 holds them); E4 drops its hardware list. F1 becomes the fabrication-pack cover, with a 10-part exploded stack, a sheet index and the bought-parts list. E10 computes the way take-up (444 / 291mm) from the rail-depth pose sweep (`film_plane_poses.max_take_up`).
 - Film-plane Sheet E5 Diagram B is now "how the corner pivots": the swing pin, the tilt pin and the input stub spinning in its bushing for twist, beside the generated rail-depth limit table. Its note no longer says the U-joint locks twist.
 - Film-plane J2 designed: the purple X way is TIG-welded to the Z carriage (4mm fillet all round; weld safety factor 7). The carriage is too narrow for bolts and a lap tongue would block the X carriage, so the 16 J2 M8 bolts are dropped. Sheet F5 draws it; the F1 fastener schedule adds J2, the hanger M5 screws and the X/Z/twist locks.

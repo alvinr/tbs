@@ -49,7 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
-from tbs_constants import (C_WID, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
+from tbs_constants import (C_WID, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
                            C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR,
                            C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT)
 
@@ -127,14 +127,32 @@ def channel_v(name, cx, zc, y0, ylen, tag, cin, alpha=None):
 
 
 def _thumb(axis, x, y, z, into, thread):
-    """A knurled-head M6 thumb screw seated on a face at (x, y, z): thread runs `into` (±1 along `axis`) the part,
-    collar + head stand proud of the face (McMaster 99607A293 head: Ø14.5 × 6.5, collar Ø12 × 4.5)."""
+    """McMaster 99607A293 flared-collar knurled-head M6 thumb screw seated on a face at (x, y, z): the thread runs
+    `into` (±1 along `axis`) the part; collar + head stand proud of the face. Datasheet: thread Ø6 (M6×1) ×
+    `thread`; collar 4.5 long — a Ø12 flared foot on the face, necked between; head Ø14.5 × 6.5, knurled, its
+    outer face Ø12 inside the edge chamfer."""
     i = "xyz".index(axis)
-    def seg(a, b, r):
-        lo = min(a, b); p = [x, y, z]; p[i] = lo
-        return ("cyl", p[0], p[1], p[2], r, abs(b - a), None, C_STEEL, axis)
     f = (x, y, z)[i]
-    return [seg(f, f + into * thread, 3.0), seg(f, f - into * 4.5, 6.0), seg(f - into * 4.5, f - into * 11.0, 7.25)]
+    def at(a, b):
+        lo = min(a, b); p = [x, y, z]; p[i] = lo
+        return lo, p, abs(b - a)
+    def seg(a, b, r):
+        _, p, h = at(a, b)
+        return ("cyl", p[0], p[1], p[2], r, h, None, C_STEEL, axis)
+    u, v = [(x, y, z)[k] for k in range(3) if k != i]   # profile plane, ruby_prism's axis convention
+    n, r_hi, r_lo = 30, 7.25, 6.8                        # knurl: 30 ridges, 0.45mm deep
+    star = [(u + (r_hi if k % 2 == 0 else r_lo) * math.cos(math.pi * k / n),
+             v + (r_hi if k % 2 == 0 else r_lo) * math.sin(math.pi * k / n)) for k in range(2 * n)]
+    o = lambda d: f - into * d                           # d mm out from the face
+    lo, _, h = at(o(5.0), o(10.3))
+    return [seg(f, f + into * thread, 3.0),              # M6 thread
+            seg(o(0), o(0.8), 6.0),                      # flared foot Ø12 on the face
+            seg(o(0.8), o(1.6), 4.8),                    # neck (concave, stepped)
+            seg(o(1.6), o(3.5), 4.0),
+            seg(o(3.5), o(4.5), 4.8),
+            seg(o(4.5), o(5.0), 6.6),                    # head inner chamfer
+            ("prism", lo, None, None, star, h, None, C_STEEL, axis),   # knurled head
+            seg(o(10.3), o(11.0), 6.6)]                  # head outer chamfer → Ø12 face
 
 
 def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
@@ -231,6 +249,9 @@ def emit_slide(label, spec, ox=0, oy=0, oz=0, alpha=None):
     kind, x, y, z, a, b, c, color, axis = spec
     if kind == "box":
         return draw.ruby_box(label, x + ox, y + oy, z + oz, a, b, c, color=color, alpha=alpha)
+    if kind == "prism":                                  # profile `a` in the plane normal to `axis`, extruded +b from x
+        d = {"x": (ox, oy, oz), "y": (oy, ox, oz), "z": (oz, ox, oy)}[axis]
+        return draw.ruby_prism(label, [(pu + d[1], pv + d[2]) for pu, pv in a], x + d[0], b, color=color, alpha=alpha, axis=axis)
     if kind == "uprism":                                 # plan (x, y) profile a, extruded +Z by c from z
         return draw.ruby_prism(label, [(px + ox, py + oy) for px, py in a], z + oz, c, color=color, alpha=alpha)
     if kind == "lshape":                                 # 304 ¼" FLAT corner GUSSET — ONE laser-cut L-shaped plate
@@ -312,7 +333,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     # ── U-CHANNEL DEPTH RAIL ──
     if side == "R":                                     # RIGHT: continuous, flanged wall-to-wall
         if is_bot:                                       # BOTTOM-RIGHT (BR): combined corner plates at both walls
-            ef_t = 12                                    # rail end-flange thickness (bolts to the IBC combined corner plate at the wall)
+            ef_t = FP_RAIL_END_FLANGE_T                                    # rail end-flange thickness (bolts to the IBC combined corner plate at the wall)
             cp_t = WALKWAY_WIDE_BRACKET_T                # the combined corner plate on the wall — the end flange bolts to its inboard face
             P += rail("U-rail (FLANGED)", cp_t + ef_t, ov.C_WID - 2 * (cp_t + ef_t))   # rail web/flange BUTTS the end-flange inner faces
             for fy in (cp_t, ov.C_WID - cp_t - ef_t):    # end flange trimmed 35mm on the OUTBOARD (+X) side to clear the IBC frame
@@ -324,7 +345,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
             # seat no longer needs the input-stub cope nor the gusset notch the OLD outboard gimbal forced.
             P.append(film_plane_saddles({tag: (cx, zc)}))
     else:                                              # LEFT: parking stub + removable + welded bridge + support + gusset
-        P += rail("U-rail STUB (fixed, parks corner)", LEFT_CUT_YD, (ov.C_WID - 12) - LEFT_CUT_YD)   # far end BUTTS the INNER face of the pivot-post flange plate (12mm), not through it (2026-08-19)
+        P += rail("U-rail STUB (fixed, parks corner)", LEFT_CUT_YD, (ov.C_WID - FP_RAIL_END_FLANGE_T) - LEFT_CUT_YD)   # far end BUTTS the INNER face of the pivot-post flange plate (12mm), not through it (2026-08-19)
         P += rail("U-rail REMOVABLE (out for transport)", ov.FP_CORNER_SEAT_PLATE_T, LEFT_CUT_YD - ov.FP_CORNER_SEAT_PLATE_T, 0.30)   # near end ALIGNED to the saddle plate INNER face (butts the upstand)
         # the bridge is WELDED to the REMOVABLE beam and LAPS + BEARS on the stub (weight rides the bridge,
         # not the screw); a retaining SCREW into the STUB just holds it — drops straight in, then lock
@@ -337,7 +358,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         # far-left post) + the far wall, and the cut is only ~197mm cantilevered from it — the removable's
         # welded bridge BEARS on the stub, whose pivot-post anchor carries the reaction, so a floor post
         # (which would foul the sliding carriage) is unnecessary.
-        P.append(draw.ruby_box(f"Rail far flange (pivot post) {tag}", cx - 60, ov.C_WID - 12, botf - 14, 120, 12, sec_h + 24, color=C_CROSS))
+        P.append(draw.ruby_box(f"Rail far flange (pivot post) {tag}", cx - 60, ov.C_WID - FP_RAIL_END_FLANGE_T, botf - 14, 120, FP_RAIL_END_FLANGE_T, sec_h + 24, color=C_CROSS))
         # FAR-LEFT (rear) bracket WALL FIXING — exterior backing plate + 4× M12 through the far wall (# 2026-08-19). The flange (above) is the interior plate the rail butts; this adds the exterior plate +
         # bolts. 120×100 (Z-extent botf-14 .. botf+86; 96→100 per the 5mm cut rule, grown DOWN) — sized so the
         # 4× M12 get ≥18mm edge distance (1.5·D, edge lint) AND the TL flange top (2348, UNCHANGED — the extra
@@ -347,7 +368,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         P.append(draw.ruby_box(f"FP far-left EXT plate {tag}", cx - 60, ov.C_WID + ov.WALL_T, botf - 14, 120, _fp_t, sec_h + 24, color=C_STEEL))
         for _bx in (cx - 38, cx + 38):
             for _bz in (botf + 8, botf + sec_h - 8):
-                P.append(draw.ruby_bolt(f"FP far-left bolt M12 {tag} X{int(_bx)} Z{int(_bz)}", _bx, ov.C_WID - 12, _bz, ov.WALL_T + _fp_t + 12, radius=6, axis="y", color=C_STEEL, head="far", nut="base"))   # hex head OUTSIDE (far wall), nut inside
+                P.append(draw.ruby_bolt(f"FP far-left bolt M12 {tag} X{int(_bx)} Z{int(_bz)}", _bx, ov.C_WID - FP_RAIL_END_FLANGE_T, _bz, ov.WALL_T + _fp_t + FP_RAIL_END_FLANGE_T, radius=6, axis="y", color=C_STEEL, head="far", nut="base"))   # hex head OUTSIDE (far wall), nut inside
         # WALL-SEAT SADDLES restored at BOTH left ends (items 330/336): the budgeted ICP-11 saddle
         # (back + exterior plate + seat + gusset + 4× M12 + M8 thumb-screw) the fpm redesign had dropped,
         # leaving a bare gusset/seat block with no wall fixing. Single-sourced from film_plane_saddles

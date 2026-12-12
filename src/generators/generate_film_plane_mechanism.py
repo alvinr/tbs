@@ -28,11 +28,11 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_TRAVEL, XSLIDE_X_TRAVEL, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, UJOINT_LEN, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z
-from tbs_constants import PH_D, PH_FNO  # noqa: E402
+from tbs_constants import PH_D, RWK_BEARER_W, RWK_ARM_BOT, RWK_AH  # noqa: E402
 from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, UJOINT_OD, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET, UJOINT_ANGLE  # noqa: E402
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
-from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL_STOCK_LEN, RAIL_LEN, FP_CORNER_SEAT_BOLT_D, FP_CORNER_SEAT_BOLT_N, SKATE_ROLLER_W, SKATE_AXLE_LEN, XSLIDE_GIB_T, XSLIDE_CARR_WALL, XSLIDE_STROKE, UJOINT_STUB_OD, DIBOND_T
+from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL_STOCK_LEN, RAIL_LEN, FP_CORNER_SEAT_BOLT_D, SKATE_ROLLER_W, SKATE_AXLE_LEN, FP_RAIL_END_FLANGE_T, WALKWAY_WIDE_BRACKET_T, XSLIDE_GIB_T, XSLIDE_CARR_WALL, XSLIDE_STROKE, UJOINT_STUB_OD, DIBOND_T
 from tbs_title_block import title_block
 from tbs_drawing import (leader, draw_notes, draw_dim_h, draw_dim_v,
                          draw_rect, draw_circle, hatch_rect, reset_label_registry)
@@ -2151,7 +2151,7 @@ def sheet_f1():
     # ── View A — exploded corner stack (balloons keyed to Sheets E5, E6, F1–F7) ───
     axA = fig.add_axes([0.05, 0.30, 0.44, 0.60]); axA.set_xlim(0, 100); axA.set_ylim(-5, 100); axA.axis("off")
     stack = [
-        ("1", "Depth rail (3×1½ U-channel)", "Sheet F2 · left drop-in hardware F10", STRUCT2, 94),
+        ("1", "Depth rail (3×1½ U-channel)", "Sheet F2 · end hardware F9–F11", STRUCT2, 94),
         ("2", "Acetal skate + carriage plate", "Sheet F3", C_CAR, 84),
         ("3", "Cam rail-brake ×3", "bought — 5128A63", C_CLAMP, 74),
         ("4", "Z (tilt) way", "Sheet F4", C_TILT, 64),
@@ -2177,7 +2177,7 @@ def sheet_f1():
     draw_notes(axI, [
         "FABRICATION PACK — SHEET INDEX (per corner ×4 unless noted):",
         "F1 this cover · F2 depth rail · F3 skate + carriage plate · F4 cross-slide ways · F5 X + Z carriages (J2 weld) · "
-        "F6 hanger plate · F7 corner gusset · F8 frame · F9 wall-seat saddle · F10 left-rail drop-in + far-left fixing (×2).",
+        "F6 hanger plate · F7 corner gusset · F8 frame · F9 wall-seat saddle · F10 left-rail drop-in + far-left fixing (×2) · F11 BR combined corner plate (×2).",
         "BOUGHT PER CORNER: 1× Belden SSNBUJ750x3/8KB U-joint (booted, 45° max) · 2× 3/8in 17-4PH H1150 stubs (keyway + lock flat) · "
         "1× flanged polymer bushing 3/8in ID + 1× McMaster 6462K14 collar · 4× Ø32 acetal rollers on Ø10 304 axles · "
         "UHMW pads + brass-tip gib per way · 3× cam clamps (5128A63) · 2× knurled M6 thumb screws (99607A293) + 1× M6 × 25 twist lock.",
@@ -2204,6 +2204,7 @@ def sheet_f1():
         ("Collar set screw ¼-20", "input stub axial retention", "1", "304", "Sheet E5"),
         ("M12×70 + sleeve", "wall-seat saddle → wall", "4/seat", "8.8 zinc", "Sheet F9"),
         ("M12×75 + sleeve", "far-left flange → wall", "4/brkt", "8.8 zinc", "Sheet F10"),
+        ("M12 + sleeve", "BR combined plate → wall", "4/plate", "8.8 zinc", "Sheet F11"),
     ]
     ry = hdr_y - 8
     for fastener, joint, qty, grade, ref in rows:
@@ -2222,7 +2223,7 @@ def sheet_f1():
              fontsize=5.2, color=DIM, ha="left", **FONT)
 
     ax_tb = fig.add_axes([0.05, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
-    title_block(ax_tb, "SHEET F1 OF F10", drawing_title="MOVEABLE FILM PLANE",
+    title_block(ax_tb, "SHEET F1 OF F11", drawing_title="MOVEABLE FILM PLANE",
                 subtitle="Fabrication pack cover — corner assembly (exploded), sheet index, bought parts + every corner fastener",
                 scale_note="Schematic",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
@@ -2237,82 +2238,59 @@ def sheet_f1():
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet_f2():
     reset_label_registry()
-    C_BOLT = "#3A3A42"
-    RAIL_CUT = C_WID                          # wall-to-wall cut length (Yd0 → C_WID)
     W, D, t = FP_RAIL_FLANGE, FP_RAIL_WEB, FP_RAIL_WALL_T
+    ef_t = FP_RAIL_END_FLANGE_T
+    pin_off = 45                                          # pin centre from the stub's cut end (3D: LEFT_CUT_YD + 45)
+    cuts = [                                              # (piece, qty, cut length, pin hole?)
+        ("BR — bottom-right rail", 1, C_WID - 2 * (WALKWAY_WIDE_BRACKET_T + ef_t), False),
+        ("TR — top-right rail", 1, C_WID - 2 * FP_CORNER_SEAT_PLATE_T, False),
+        ("BL/TL — left REMOVABLE", 2, LEFT_CUT_YD - FP_CORNER_SEAT_PLATE_T, False),
+        ("BL/TL — left STUB", 2, (C_WID - ef_t) - LEFT_CUT_YD, True),
+    ]
     fig = plt.figure(figsize=(15, 11)); fig.patch.set_facecolor(BG)
 
-    # ── View A — side elevation (looking at the web); length compressed ─────────
-    axA = fig.add_axes([0.06, 0.70, 0.88, 0.20]); axA.axis("off")
-    axA.set_xlim(-190, RAIL_CUT + 190); axA.set_ylim(-64, D + 76)
-    axA.add_patch(Rectangle((0, 0), RAIL_CUT, D, fc="white", ec=OUT, lw=1.3, zorder=3))          # single-part → monochrome
-    axA.add_patch(Rectangle((0, D - t), RAIL_CUT, t, fc="white", ec=OUT, lw=0.7, zorder=4))      # top flange edge
-    axA.add_patch(Rectangle((0, 0), RAIL_CUT, t, fc="white", ec=OUT, lw=0.7, zorder=4))          # bottom flange edge
-    trav0 = (RAIL_CUT - RAIL_LEN) / 2
-    axA.add_patch(Rectangle((trav0, t + 3), RAIL_LEN, D - 2 * t - 6, fc="none", ec=DIM,
-                            lw=1.0, ls=(0, (5, 3)), zorder=5))
-    axA.text(RAIL_CUT / 2, D / 2, "acetal skate travel zone", fontsize=6.4, ha="center",
-             va="center", color=DIM, **FONT, zorder=6)
-    draw_dim_h(axA, 0, RAIL_CUT, -32, f"CUT {RAIL_CUT}mm  (wall-to-wall, Yd0 → C_WID)",
-               fs=6.2, font=FONT, above=False, offset=14)
-    draw_dim_h(axA, trav0, trav0 + RAIL_LEN, D + 30, f"skate travel {RAIL_LEN}mm", fs=6.0, font=FONT, offset=12)
-    draw_dim_v(axA, -70, 0, D, f"{D}mm", fs=6.0, font=FONT, offset=10)
-    axA.text(0, D + 58, "A — SIDE ELEVATION  (web face; length compressed — section = 795M51 catalog profile, skate on Sheet F3)",
+    # ── View A — cut list: each piece in side elevation (web face), length compressed; single part → monochrome ──
+    axA = fig.add_axes([0.06, 0.36, 0.88, 0.56]); axA.axis("off")
+    pitch = D + 120
+    axA.set_xlim(-430, C_WID + 120); axA.set_ylim(-80, len(cuts) * pitch + 10)
+    for i, (name, qty, L, pin) in enumerate(cuts):
+        y0 = (len(cuts) - 1 - i) * pitch
+        axA.add_patch(Rectangle((0, y0), L, D, fc="white", ec=OUT, lw=1.3, zorder=3))
+        axA.plot([0, L], [y0 + D - t] * 2, color=OUT, lw=0.6, zorder=4)            # flange edges (seen edge-on)
+        axA.plot([0, L], [y0 + t] * 2, color=OUT, lw=0.6, zorder=4)
+        axA.text(-410, y0 + D / 2, f"{name}\n{qty} OFF", fontsize=6.2, fontweight="bold", color=OUT, ha="left", va="center", **FONT)
+        draw_dim_h(axA, 0, L, y0 - 12, f"CUT {L}mm", fs=6.0, font=FONT, above=False, offset=10)
+        if pin:                                            # Ø10.4 locating-pin hole, top flange — hidden in this view
+            for dx in (-5.2, 5.2):
+                axA.plot([pin_off + dx] * 2, [y0 + D - t, y0 + D], color=OUT, lw=0.6, ls=(0, (2, 1.5)), zorder=5)
+            axA.plot([pin_off] * 2, [y0 + D - t - 6, y0 + D + 6], color=DIM, lw=0.5, ls=(0, (6, 2, 1, 2)), zorder=5)
+            draw_dim_h(axA, 0, pin_off, y0 + D + 14, f"{pin_off}mm", fs=5.4, font=FONT, offset=6)
+            leader(axA, pin_off, y0 + D, 420, y0 + D + 34, "Ø10.4 THRU the TOP flange, on its centerline\n(locating pin, Sheet F10)",
+                   ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
+            axA.text(L + 20, y0 + D / 2, "← CUT end", fontsize=5.6, color=DIM, ha="left", va="center", **FONT)
+    y_top = (len(cuts) - 1) * pitch
+    draw_dim_v(axA, -50, y_top, y_top + D, f"{D}mm", fs=5.6, font=FONT, offset=8)
+    axA.text(-430, len(cuts) * pitch - 30, "A — CUT LIST  (web face; length compressed — section = 795M51 catalog profile, no fab)",
              fontsize=7.6, fontweight="bold", color=OUT, ha="left", **FONT)
-
-    # (End-section removed — the 76×38 (5.08 legs / 3.30 base) profile is the 795M51 catalog extrusion, not a fab feature;
-    #  the skate riding inside it is detailed on Sheet F3. Section dims stay in the notes below.)
-
-    # ── View C — end conditions: fixed-R vs drop-in-L ──────────────────────────
-    axC = fig.add_axes([0.28, 0.335, 0.46, 0.30]); axC.axis("off")
-    axC.set_xlim(0, 100); axC.set_ylim(0, 100)
-    # fixed-right end (top half)
-    axC.text(2, 96, "FIXED — right rail (BR/TR): end flange bolted to wall seat", fontsize=6.6, fontweight="bold", color=OUT, ha="left", **FONT)
-    axC.add_patch(Rectangle((70, 54), 6, 38, fc=STRUCT, ec=OUT, lw=1.0, zorder=3))       # container wall
-    axC.add_patch(Rectangle((64, 56), 6, 34, fc=C_STEEL, ec=OUT, lw=1.0, zorder=4))      # seat / end plate
-    axC.add_patch(Rectangle((20, 66), 44, 14, fc=STRUCT2, ec=OUT, lw=1.1, zorder=3))     # rail (broken off)
-    for by in (61.5, 84.5):                                                             # 2 rows (above + below the rail), 2 bolts each — side view
-        axC.add_patch(Rectangle((64, by - 1.2), 14, 2.4, fc=C_BOLT, ec=OUT, lw=0.4, zorder=6))     # shank through seat + wall
-        axC.add_patch(Rectangle((61.5, by - 2.4), 2.5, 4.8, fc=C_BOLT, ec=OUT, lw=0.5, zorder=7))  # hex head, inner face of the seat
-        axC.add_patch(Rectangle((76, by - 2.2), 2.5, 4.4, fc=C_BOLT, ec=OUT, lw=0.5, zorder=7))    # nut, outside the wall
-    leader(axC, 70, 84.5, 40, 92, f"{FP_CORNER_SEAT_BOLT_N}× M{FP_CORNER_SEAT_BOLT_D} through seat + wall, 2 above +\n2 below the rail (saddle fab — Sheet F9)", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axC, 22, 73, 6, 84, "rail END butts the seat/flange inner face", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
-    # drop-in-left end (bottom half)
-    axC.text(2, 44, "DROP-IN — left rail (BL/TL): transport lift-out at the cut", fontsize=6.6, fontweight="bold", color=OUT, ha="left", **FONT)
-    axC.add_patch(Rectangle((20, 20), 30, 14, fc=STRUCT2, ec=OUT, lw=1.1, zorder=3))     # removable
-    axC.add_patch(Rectangle((54, 20), 24, 14, fc="#B8C6D6", ec=OUT, lw=1.1, zorder=3))   # fixed stub
-    axC.add_patch(Rectangle((44, 34), 20, 4, fc=C_STEEL, ec=OUT, lw=0.9, zorder=5))      # top bridge (fishplate)
-    axC.add_patch(Rectangle((44, 16), 26, 4, fc=C_STEEL, ec=OUT, lw=0.9, zorder=5))      # bottom support bridge — laps under, welded to the stub (no gap)
-    for wx in (58, 66):                                                                  # weld ticks bridge → stub
-        axC.plot([wx - 1.5, wx + 1.5], [20, 20], color=C_CAR, lw=1.4, zorder=7)
-    axC.plot([52, 52], [20, 34], color=OUT, lw=0.8, ls=(0, (2, 2)), zorder=6)            # cut line
-    leader(axC, 54, 36, 30, 47, "top bridge (gravity-borne) + locating pin — Sheet E7", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axC, 60, 16, 30, 8, "bottom support bridge — WELDED to the stub (laps under, no gap)", ha="left", fs=5.6, color=C_CAR, font=FONT, bbox=LBL_BG)
-    leader(axC, 66, 27, 82, 34, "fixed stub\n(pivot post)", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
-    axC.text(0, 2, "C — END CONDITIONS  (schematic; mounting on Sheets E7 & F8)", fontsize=7.6, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
     ax_n = fig.add_axes([0.06, 0.085, 0.88, 0.22]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
     draw_notes(ax_n, [
-        "DEPTH RAIL — 4 OFF (one per corner):",
-        "GENERAL TOL: cut length ±1.5mm; U-channel section per the Grainger 795M51 extrusion; drilled end/skate features ±0.3mm.",
+        "DEPTH RAIL — 6 PIECES from 4 sticks (one stick per corner; the left stick yields its removable + stub):",
+        "GENERAL TOL: cut length ±1.0mm, ends square ±0.5°, deburr; pin hole ±0.3mm. No other machining.",
         f"1. Section: 3×1½in 6061-T6 aluminum U-channel — web {FP_RAIL_WEB}mm × flange {FP_RAIL_FLANGE}mm × "
-        f"{FP_RAIL_WALL_T}mm (0.2in) legs, {FP_RAIL_WEB_T}mm (0.13in) base. Grainger 795M51, purchased in {FP_RAIL_STOCK_LEN}mm (8 ft) sticks.",
-        f"2. Cut length {C_WID}mm — spans wall-to-wall (Yd0 → C_WID); ONE continuous piece per rail (the skate "
-        f"cannot cross a splice), so one 8 ft stick = one rail with margin. Skate travel {RAIL_LEN}mm is the "
-        "usable focus range, less than the full rail.",
-        "3. Web stands VERTICAL (Z); the flanges open toward the film (+X). The acetal skate rides inside — load "
-        "rollers gravity-seat on the bottom flange, keeper rollers captive under the top flange (Sheet F3).",
-        "4. RIGHT rails (BR/TR, X=C_WID side) are permanently flanged to their wall seats (Sheet F9). LEFT rails "
-        "(BL/TL) are transport drop-ins — the near length lifts out at the cut (Sheet E7).",
-        "5. 6061-T6 yield (~276 MPa) exceeds annealed 304 (~215 MPa); ~1mm sag over the 2.36m span is optically "
-        f"irrelevant at f/{PH_FNO} and flatness is carried by the ACM backing.",
+        f"{FP_RAIL_WALL_T}mm (0.2in) legs, {FP_RAIL_WEB_T}mm (0.13in) base. Grainger 795M51, {FP_RAIL_STOCK_LEN}mm (8 ft) sticks.",
+        f"2. Cut lengths are wall-to-wall less the end hardware: BR less 2× (combined corner plate {WALKWAY_WIDE_BRACKET_T}mm + "
+        f"end flange {ef_t}mm, Sheet F11); TR less 2× saddle plate {FP_CORNER_SEAT_PLATE_T}mm (Sheet F9); the left rail is "
+        f"cut at Yd {LEFT_CUT_YD} into a REMOVABLE (near saddle → cut) and a fixed STUB (cut → far flange, Sheet F10).",
+        f"3. Skate travel {RAIL_LEN}mm needs one continuous length (the skate cannot cross a splice) — the left cut sits "
+        "beyond the skate's park position; the removable comes out only for transport.",
     ], 10, 98, 3.6, fs=6.2, title_fs=6.8, color=DIM, width=55, wrap=140, font=FONT)
 
     ax_tb = fig.add_axes([0.06, 0.012, 0.88, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
-    title_block(ax_tb, "SHEET F2 OF F10", drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Depth rail (3×1½in 6061-T6 U-channel) — fabrication detail: cut length + end conditions",
-                scale_note="A compressed (mm)",
+    title_block(ax_tb, "SHEET F2 OF F11", drawing_title="MOVEABLE FILM PLANE",
+                subtitle="Depth rail (3×1½in 6061-T6 U-channel) — cut list: 6 pieces + the stub pin hole",
+                scale_note="A length compressed (mm)",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)
     fig.savefig(f"{DIAGRAMS_DIR}/film-plane-f2.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
@@ -2328,28 +2306,35 @@ def sheet_f3():
     C_BOLT = "#3A3A42"
     fig = plt.figure(figsize=(15, 11)); fig.patch.set_facecolor(BG)
 
-    # ── View A — AXLE-SADDLE RETENTION (the fab detail Sheet E5 omits; carries the M6) ─
+    # ── View A — AXLE SADDLE: formed 1/8×3/4in 304 flat-bar strap, end view; single part → monochrome ──
     axA = fig.add_axes([0.04, 0.36, 0.36, 0.54]); axA.set_aspect("equal"); axA.axis("off")
-    axA.set_xlim(-44, 36); axA.set_ylim(-11, 30)
-    r_ax = SKATE_AXLE_OD / 2                                          # Ø10 clevis-pin axle
-    axA.add_patch(Rectangle((-24, 0), 48, CARRIAGE_PLATE_T, fc=C_CAR, ec=OUT, lw=1.2, zorder=3))     # carriage plate, edge-on
-    az = CARRIAGE_PLATE_T + r_ax                                      # axle sits on the plate top
-    axA.add_patch(Circle((0, az), r_ax, fc=C_PIN, ec=OUT, lw=1.0, zorder=6))                         # axle end-on
-    # 1/8×3/4in 304 flat-bar saddle — feet on the plate, legs up + a cap over the axle
-    axA.add_patch(Rectangle((-17, CARRIAGE_PLATE_T), 10.7, 3.18, fc=C_STEEL, ec=OUT, lw=1.0, zorder=5))   # left foot
-    axA.add_patch(Rectangle((6.3, CARRIAGE_PLATE_T), 10.7, 3.18, fc=C_STEEL, ec=OUT, lw=1.0, zorder=5))   # right foot
-    axA.add_patch(Rectangle((-9.5, CARRIAGE_PLATE_T + 3.18), 3.2, 8.3, fc=C_STEEL, ec=OUT, lw=1.0, zorder=5))  # left leg
-    axA.add_patch(Rectangle((6.3, CARRIAGE_PLATE_T + 3.18), 3.2, 8.3, fc=C_STEEL, ec=OUT, lw=1.0, zorder=5))   # right leg
-    axA.add_patch(Rectangle((-9.5, az + r_ax + 1), 19, 3.2, fc=C_STEEL, ec=OUT, lw=1.0, zorder=5))    # cap over the axle
-    for sx in (-13, 13):                                             # 2× M6 through each foot (OUTBOARD of the saddle leg) + the plate
-        axA.add_patch(Rectangle((sx - 0.9, -4), 1.8, CARRIAGE_PLATE_T + 3.18 + 5, fc=C_PIN, ec="none", zorder=7))   # shank
-        axA.add_patch(Rectangle((sx - 2.2, CARRIAGE_PLATE_T + 3.18), 4.4, 2.6, fc=C_PIN, ec=OUT, lw=0.4, zorder=8)) # head on the foot
-        axA.add_patch(Rectangle((sx - 2.6, -4), 5.2, 4, fc="#6A6A72", ec=OUT, lw=0.5, zorder=8))                    # M6 nyloc under the plate
-    draw_dim_v(axA, 30, 0, CARRIAGE_PLATE_T + 3.18, f"grip {CARRIAGE_PLATE_T + 3.18:.1f}mm\n(plate {CARRIAGE_PLATE_T} + saddle 3.18)", fs=5.0, font=FONT, offset=6, right=True)
-    leader(axA, 0, az, -34, az + 4, f"Ø{SKATE_AXLE_OD:.0f} clevis-pin axle (B0816MQ5T6) —\nthe Delrin rollers spin on it", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axA, 7, az + r_ax + 2.6, -34, 24, "1/8×3/4in 304 flat-bar saddle (8992K797)\nwrapped over the axle END", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axA, 13, -2, 20, -9, "2× M6×20 hex 304 + M6 nyloc through the FEET\n(clear of the saddle legs; retires M5 → bolt-m6x20, 91287A137)", ha="left", fs=5.2, color=C_PIN, font=FONT, bbox=LBL_BG)
-    axA.text(-34, 28, "A — AXLE-SADDLE RETENTION  (end elevation; plate in section, 1:1)", fontsize=7.0, fontweight="bold", color=OUT, ha="left", **FONT)
+    axA.set_xlim(-30, 34); axA.set_ylim(-14, 30)
+    r_ax, st = SKATE_AXLE_OD / 2, 3.18                      # Ø10 axle · 1/8in strap
+    in_w = SKATE_AXLE_OD + 2.6                               # inside width between the legs (axle + 1.3mm a side)
+    in_h = SKATE_AXLE_OD + 1                                 # inside height under the cap (axle + 1mm)
+    foot = 10.7                                              # foot length outboard of each leg
+    xo, xi = in_w / 2 + st, in_w / 2                         # leg outer / inner x
+    H = in_h + st                                            # overall height, plate face → cap top
+    hat = [(-xo - foot, 0), (-xi, 0), (-xi, in_h), (xi, in_h), (xi, 0), (xo + foot, 0), (xo + foot, st),
+           (xo, st), (xo, H), (-xo, H), (-xo, st), (-xo - foot, st)]
+    axA.add_patch(Polygon(hat, closed=True, fc="white", ec=OUT, lw=1.3, zorder=3))
+    axA.add_patch(Circle((0, r_ax), r_ax, fill=False, ec=DIM, lw=0.7, ls=(0, (3, 2)), zorder=2))   # axle, phantom
+    hx = xo + foot / 2                                       # hole on the foot centre
+    for sx in (-hx, hx):
+        for dx in (-3.25, 3.25):
+            axA.plot([sx + dx] * 2, [0, st], color=OUT, lw=0.6, ls=(0, (2, 1.5)), zorder=5)
+        axA.plot([sx] * 2, [-2, st + 2], color=DIM, lw=0.5, ls=(0, (6, 2, 1, 2)), zorder=5)
+    draw_dim_h(axA, -xo - foot, xo + foot, -4, f"{2 * (xo + foot):.1f}mm", fs=5.0, font=FONT, above=False, offset=4)
+    draw_dim_h(axA, -hx, hx, -9.5, f"{2 * hx:.1f}mm holes", fs=5.0, font=FONT, above=False, offset=4)
+    draw_dim_h(axA, -xi, xi, H + 3, f"{in_w:.1f}mm inside", fs=5.0, font=FONT, offset=4)
+    draw_dim_v(axA, xo + foot + 4, 0, H, f"{H:.1f}mm", fs=5.0, font=FONT, offset=4, right=True)
+    draw_dim_v(axA, -xo - foot - 4, 0, in_h, f"{in_h:.0f}mm inside", fs=5.0, font=FONT, offset=4)
+    leader(axA, hx, st, 14, 22, "2× Ø6.5 THRU (M6), on the foot centers", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axA, -r_ax * 0.7, r_ax * 0.7, -26, 24, f"Ø{SKATE_AXLE_OD:.0f} axle (phantom)", ha="left", fs=5.2, color=DIM, font=FONT, bbox=LBL_BG)
+    blank = 2 * foot + 2 * in_h + in_w + 4 * st              # developed length on the inside line
+    axA.text(-30, -13.5, f"1/8×3/4in 304 flat bar (8992K797) · blank {blank:.0f}mm · 4 bends 90°, inside R ≈ 1/8in · 4 per skate",
+             fontsize=5.0, color=DIM, ha="left", **FONT)
+    axA.text(-30, 28, "A — AXLE SADDLE  (formed strap, end view, 1:1)", fontsize=7.0, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── View B — carriage plate, flat (Yd × Z) with FULL hole coordinates ───────
     axB = fig.add_axes([0.45, 0.30, 0.42, 0.62]); axB.set_aspect("equal"); axB.axis("off")
@@ -2404,8 +2389,8 @@ def sheet_f3():
     ], 10, 98, 3.4, fs=6.2, title_fs=6.8, color=DIM, width=50, wrap=135, font=FONT)
 
     ax_tb = fig.add_axes([0.05, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
-    title_block(ax_tb, "SHEET F3 OF F10", drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Acetal skate (4-wheel) — fabrication detail: skate-in-channel, carriage plate hole coordinates",
+    title_block(ax_tb, "SHEET F3 OF F11", drawing_title="MOVEABLE FILM PLANE",
+                subtitle="Acetal skate (4-wheel) — formed axle saddle + carriage-plate hole coordinates",
                 scale_note="1:1 (mm)",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)
@@ -2492,7 +2477,7 @@ def sheet_f4():
     ], -10, 98, 4.6, fs=6.0, title_fs=6.6, color=DIM, width=100, wrap=120, font=FONT)
 
     ax_tb = fig.add_axes([0.06, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
-    title_block(ax_tb, "SHEET F4 OF F10", drawing_title="MOVEABLE FILM PLANE",
+    title_block(ax_tb, "SHEET F4 OF F11", drawing_title="MOVEABLE FILM PLANE",
                 subtitle="Cross-slide stack (Z + X, 304 flat bar) — fabrication detail: bars, deep-mount section, gib, stroke",
                 scale_note="A/B compressed · C 1:1 (mm)",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
@@ -2562,7 +2547,7 @@ def sheet_f7():
     ], 20, 98, 4.6, fs=6.2, title_fs=6.8, color=DIM, width=58, wrap=150, font=FONT)
 
     ax_tb = fig.add_axes([0.06, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
-    title_block(ax_tb, "SHEET F7 OF F10", drawing_title="MOVEABLE FILM PLANE",
+    title_block(ax_tb, "SHEET F7 OF F11", drawing_title="MOVEABLE FILM PLANE",
                 subtitle="304 corner GUSSET (laser-cut ¼in flat L-plate, ×4) — fabrication detail: profile + drilling layout",
                 scale_note="A/B 1:1 (mm)",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
@@ -2629,9 +2614,13 @@ def sheet_f8():
     # stainless self-drilling (TEK) screw — through the vertical leg straight into the ACM back face, above the fillet ridge
     sc = "#8A8A92"                                        # stainless fastener
     sy = acm_z0 + acm_h * 0.5                             # mid-height of the ACM, clear above the curved fillet ridge
-    axC.add_patch(Rectangle((0, sy - 0.7), acm_x + DIBOND_T * 0.8, 1.4, fc=sc, ec="none", zorder=8))        # shank: through leg → into ACM back face
-    axC.add_patch(Rectangle((-4.5, sy - 2.1), 4.5, 4.2, fc=sc, ec=OUT, lw=0.5, zorder=9))                   # pan head, outboard of the leg
-    leader(axC, acm_x + DIBOND_T * 0.5, sy, leg + 6, 25.5, "stainless self-drilling (TEK) screw — ACM → 6061 frame,\nABOVE the fillet ridge (SS: wet cyanotype zone; ~300mm pitch)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    # McMaster 90599A716 (datasheet): #12 × ¾in, Ø5.5 shank, flanged HEX-WASHER head — Ø11 flange, 5/16in (7.9mm) hex
+    sl, fl_d, fl_t, hx_af, hx_h = 19.05, 11.0, 1.0, 7.9, 4.0
+    axC.add_patch(Rectangle((0, sy - 2.75), sl - 2.5, 5.5, fc="white", ec=OUT, lw=0.7, zorder=8))                      # shank
+    axC.add_patch(Polygon([(sl - 2.5, sy - 2.75), (sl, sy), (sl - 2.5, sy + 2.75)], closed=True, fc="white", ec=OUT, lw=0.7, zorder=8))  # drill point
+    axC.add_patch(Rectangle((-fl_t, sy - fl_d / 2), fl_t, fl_d, fc="white", ec=OUT, lw=0.8, zorder=9))                 # washer flange
+    axC.add_patch(Rectangle((-fl_t - hx_h, sy - hx_af / 2), hx_h, hx_af, fc="white", ec=OUT, lw=0.8, zorder=9))       # hex
+    leader(axC, acm_x + DIBOND_T * 0.5, sy, leg + 6, 25.5, "#12×¾in SS flanged hex-washer-head drilling screw\n(90599A716) — frame → ACM, ABOVE the fillet ridge, ~300mm pitch", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     draw_dim_v(axC, -10, 0, leg, f"{leg:.1f}mm", fs=5.6, font=FONT, offset=7)
     draw_dim_h(axC, 0, at, leg + 8, f"{at}mm", fs=5.4, font=FONT, offset=6)
     leader(axC, at + DIBOND_T / 2, leg * 0.6, leg + 6, leg * 0.7, f"ACM (Dibond) backing {DIBOND_T}mm\n— carries flatness", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
@@ -2641,7 +2630,7 @@ def sheet_f8():
     # ── notes ──────────────────────────────────────────────────────────────────
     ax_n = fig.add_axes([0.06, 0.075, 0.90, 0.015]); ax_n.axis("off")   # spacer
     ax_tb = fig.add_axes([0.06, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
-    title_block(ax_tb, "SHEET F8 OF F10", drawing_title="MOVEABLE FILM PLANE",
+    title_block(ax_tb, "SHEET F8 OF F11", drawing_title="MOVEABLE FILM PLANE",
                 subtitle=f"Film-plane frame weldment ({FP_FRAME_W}×{FP_FRAME_H}mm, 2×2×⅛in 6061 angle) — elevation, corner weld, member section",
                 scale_note="A to scale · B/C enlarged (mm)",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
@@ -2671,80 +2660,86 @@ def _round_hole(ax, cx, cy, r, color=None):
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet_f9():
     reset_label_registry()
-    C_BOLT = "#3A3A42"
-    pw, proj = FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ
-    bt, st = FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_T     # back-plate 8mm / seat 10mm
-    bph, gh = 250, FP_CORNER_SEAT_GUSSET_H                # back-plate height / gusset height (single-sourced)
+    pw, pt = FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T          # back-plate 150 wide · 8 thick
+    proj, st, gh = FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H
+    sw, ush = 48, FP_RAIL_WEB                                         # seat + upstand width (X) · upstand height = rail web
+    rc = st + gh + FP_RAIL_WEB / 2                                    # rail web centre above the back-plate bottom (3D: plate_z0 = z − 38 − st − gh)
+    bph = rc + pw / 2                                                 # back-plate height
+    seat0 = rc - FP_RAIL_WEB / 2 - st                                 # seat underside above the back-plate bottom
+    hx, hz = (pw / 2 - 50, pw / 2 + 50), (rc - 50, rc + 50)           # 4× M12 on a 100mm square about the rail centre
     fig = plt.figure(figsize=(15, 11)); fig.patch.set_facecolor(BG)
 
-    # ── View A — saddle side elevation (wall on the right) ─────────────────────
-    axA = fig.add_axes([0.06, 0.44, 0.42, 0.46]); axA.set_aspect("equal"); axA.axis("off")
-    axA.set_xlim(-proj - 74, 96); axA.set_ylim(-18, bph + 58)
-    axA.add_patch(Rectangle((0, -12), WALL_T, bph + 30, fc="#E6E6EA", ec=OUT, lw=1.0, zorder=2))     # container wall (light)
-    axA.text(WALL_T / 2, 30, "WALL", fontsize=5.2, ha="center", va="center", color="#888", rotation=90, **FONT, zorder=3)
-    axA.add_patch(Rectangle((-bt, 0), bt, bph, fc=C_STEEL, ec=OUT, lw=1.3, zorder=4))               # back-plate (8mm)
-    seat_z = bph - st                                     # seat FLUSH with the back-plate top; both wall bolts sit clear BELOW it
-    bz_hi, bz_lo = seat_z - 28, seat_z - 58              # the two wall-bolt rows — below the seat, not through it
-    axA.add_patch(Rectangle((-proj, seat_z), proj, st, fc="#8C8C94", ec=OUT, lw=1.3, zorder=4))     # seat plate (10mm)
-    axA.add_patch(plt.Polygon([(-bt, seat_z), (-bt, seat_z - gh), (-proj, seat_z)], closed=True, fc=C_STEEL, ec=OUT, lw=1.1, zorder=3))  # gusset
-    axA.add_patch(Rectangle((-proj + 6, seat_z + st), 60, 40, fc=STRUCT2, ec=OUT, lw=1.1, zorder=5))    # rail sits on seat
-    axA.text(-proj + 36, seat_z + st + 20, "RAIL", fontsize=5.6, ha="center", va="center", color=OUT, **FONT, zorder=6)
-    axA.add_patch(Rectangle((WALL_T, bz_lo - 8), 8, (bz_hi - bz_lo) + 16, fc=C_STEEL, ec=OUT, lw=1.0, zorder=4))  # exterior spreader plate — spans both bolt rows
-    # M12 through-bolts drawn per convention: HEX HEAD outside (right), NUT inside the container (left),
-    # shank gripping back-plate + corrugated wall + exterior spreader plate
-    def _wall_bolt(bz):
-        axA.add_patch(Rectangle((CONTAINER_WALL_SHEET_T, bz - WALL_SLEEVE_OD / 2), WALL_T - CONTAINER_WALL_SHEET_T, WALL_SLEEVE_OD,
-                                fc="#D0D0D8", ec=OUT, lw=0.6, zorder=5))                                  # crush sleeve in the corrugation hollow
-        axA.add_patch(Rectangle((-bt, bz - 2), WALL_T + 8 + bt, 4, fc=C_BOLT, ec="none", zorder=6))   # shank (grip)
-        axA.add_patch(Rectangle((-bt - 7, bz - 4), 7, 8, fc="#6A6A72", ec=OUT, lw=0.6, zorder=7))      # NUT — inside (container)
-        axA.add_patch(Rectangle((WALL_T + 8, bz - 4.5), 6, 9, fc=C_BOLT, ec=OUT, lw=0.6, zorder=7))    # HEX HEAD — outside
-    for bz in (bz_hi, bz_lo):
-        _wall_bolt(bz)
-    draw_dim_v(axA, -proj - 20, 0, bph, f"{bph}mm", fs=5.6, font=FONT, offset=8)
-    draw_dim_h(axA, -proj, 0, -24, f"seat proj {proj}mm", fs=5.6, font=FONT, above=False, offset=8)
-    leader(axA, -proj / 2, seat_z, -proj - 30, seat_z + 8, f"seat plate {st}mm A36 — the rail bears here\n(flush with the back-plate top)", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axA, -bt / 2, gh, -proj - 30, gh - 10, f"gusset (8mm) braces\nseat → back-plate", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axA, -bt - 6, bz_hi, -proj - 30, bz_hi - 4, f"M{FP_CORNER_SEAT_BOLT_D}×{FP_CORNER_SEAT_BOLT_N} — NUT inside (container);\nboth rows clear BELOW the seat", ha="left", fs=5.6, color=C_BOLT, font=FONT, bbox=LBL_BG)
-    leader(axA, WALL_T + 11, bz_lo, 30, bz_lo - 18, "HEX HEAD outside, on the\nexterior spreader plate", ha="left", fs=5.6, color=C_BOLT, font=FONT, bbox=LBL_BG)
-    leader(axA, WALL_T / 2, bz_hi + WALL_SLEEVE_OD / 2, 30, bz_hi + 46, f"M12×70 · CRUSH SLEEVE Ø{WALL_SLEEVE_OD}/Ø{WALL_SLEEVE_ID}\nin the corrugation hollow, cut to\nthe measured depth", ha="left", fs=5.6, color=C_BOLT, font=FONT, bbox=LBL_BG)
-    axA.text(-proj - 68, bph + 50, "A — SADDLE ELEVATION  (load-bearing seat; wall at right)", fontsize=7.4, fontweight="bold", color=OUT, ha="left", **FONT)
+    def holes(ax, xs, zs, x0=0, z0=0):
+        for x in xs:
+            for z in zs:
+                draw_circle(ax, x0 + x, z0 + z, 6.75, lw=1.1, color=OUT, zorder=6)
 
-    # ── View B — flat-pattern cut pieces (nesting) ─────────────────────────────
-    axB = fig.add_axes([0.53, 0.42, 0.44, 0.50]); axB.set_aspect("equal"); axB.axis("off")
-    axB.set_xlim(-24, 482); axB.set_ylim(-40, bph + 70)
-    def _piece(x, y, w, h, lbl, tri=False):
-        if tri:
-            axB.add_patch(plt.Polygon([(x, y), (x, y + h), (x + w, y)], closed=True, fc="white", ec=OUT, lw=1.2, zorder=3))
-            axB.text(x + w * 0.32, y + h * 0.32, lbl, fontsize=5.0, ha="center", va="center", color=OUT, **FONT, zorder=5)
-        else:
-            axB.add_patch(Rectangle((x, y), w, h, fc="white", ec=OUT, lw=1.2, zorder=3))
-            axB.text(x + w / 2, y + h / 2, lbl, fontsize=5.2, ha="center", va="center", color=OUT, **FONT, zorder=5)
-    _piece(0, 20, pw, bph, f"back-plate\n{pw:.0f}×{bph}\n8mm")                       # x 0-150,   y 20-263
-    _piece(pw + 24, 153, pw, pw, f"exterior\n{pw:.0f}×{pw:.0f}\n8mm")               # x 174-324, y 153-303
-    _piece(pw + 24, 20, pw, proj, f"seat\n{pw:.0f}×{proj}\n10mm")                   # x 174-324, y 20-130
-    _piece(2 * pw + 48, 20, proj, gh, f"gusset\n{proj}×{gh}\n8mm", tri=True)        # x 348-458, y 20-140
-    axB.text(-24, bph + 66, "B — CUT PIECES  (A36; nest per parts.py — 8mm + 10mm sheets)", fontsize=7.4, fontweight="bold", color=OUT, ha="left", **FONT)
-    axB.text(0, -30, "weld: seat + gusset + exterior → back-plate (owner)", fontsize=5.6, ha="left", color=C_CAR, **FONT)
+    # ── View A — weldment FRONT (looking at the wall): back-plate + seat/upstand + M12 pattern ──
+    axA = fig.add_axes([0.04, 0.34, 0.34, 0.58]); axA.set_aspect("equal"); axA.axis("off")
+    axA.set_xlim(-70, pw + 70); axA.set_ylim(-50, bph + 30)
+    axA.add_patch(Rectangle((0, 0), pw, bph, fc="white", ec=OUT, lw=1.4, zorder=3))
+    sx0 = (pw - sw) / 2
+    axA.add_patch(Rectangle((sx0, seat0), sw, st, fc="white", ec=OUT, lw=1.0, zorder=4))              # seat edge-on
+    axA.add_patch(Rectangle((sx0, seat0 + st), sw, ush, fc="white", ec=OUT, lw=1.0, zorder=4))        # upstand
+    holes(axA, hx, hz)
+    for x in hx:
+        axA.plot([x, x], [hz[0], -14], **WIT)
+    for z in hz:
+        axA.plot([pw, pw + 14], [z, z], **WIT)
+    draw_dim_h(axA, 0, pw, -34, f"{pw:.0f}mm", fs=5.6, font=FONT, above=False)
+    draw_dim_h(axA, 0, hx[0], -16, f"{hx[0]:.0f}mm", fs=5.0, font=FONT, above=False)
+    draw_dim_h(axA, hx[0], hx[1], -16, f"{hx[1] - hx[0]:.0f}mm", fs=5.0, font=FONT, above=False)
+    draw_dim_h(axA, sx0, sx0 + sw, bph + 10, f"seat/upstand {sw}mm, centered", fs=5.0, font=FONT)
+    draw_dim_v(axA, -40, 0, bph, f"{bph:.0f}mm", fs=5.6, font=FONT)
+    draw_dim_v(axA, -18, 0, seat0, f"{seat0:.0f}mm", fs=5.0, font=FONT)
+    draw_dim_v(axA, pw + 16, 0, hz[0], f"{hz[0]:.0f}mm", fs=5.0, font=FONT, right=True)
+    draw_dim_v(axA, pw + 16, hz[0], hz[1], f"{hz[1] - hz[0]:.0f}mm", fs=5.0, font=FONT, right=True)
+    leader(axA, hx[1] + 5, hz[1] + 5, pw + 30, bph + 4, "4× Ø13.5 (M12)", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
+    axA.text(-70, bph + 22, "A — WELDMENT FRONT  (back-plate face, 1:2)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
+
+    # ── View B — weldment SIDE: back-plate edge, seat, upstand, gusset ──
+    axB = fig.add_axes([0.40, 0.34, 0.30, 0.58]); axB.set_aspect("equal"); axB.axis("off")
+    axB.set_xlim(-40, proj + 60); axB.set_ylim(-50, bph + 30)
+    axB.add_patch(Rectangle((0, 0), pt, bph, fc="white", ec=OUT, lw=1.4, zorder=3))                   # back-plate
+    axB.add_patch(Rectangle((pt, seat0), proj, st, fc="white", ec=OUT, lw=1.2, zorder=4))             # seat
+    axB.add_patch(Rectangle((pt, seat0 + st), pt, ush, fc="white", ec=OUT, lw=1.2, zorder=4))         # upstand on the seat, at the plate face
+    axB.add_patch(Polygon([(pt, seat0), (pt, seat0 - gh), (pt + proj, seat0)], closed=True, fc="white", ec=OUT, lw=1.1, zorder=3))
+    draw_dim_h(axB, pt, pt + proj, seat0 - gh - 16, f"{proj}mm", fs=5.4, font=FONT, above=False)
+    draw_dim_h(axB, 0, pt, bph + 8, f"{pt}mm", fs=5.0, font=FONT)
+    draw_dim_v(axB, pt + proj + 12, seat0 - gh, seat0, f"gusset {gh}mm", fs=5.0, font=FONT, right=True)
+    draw_dim_v(axB, pt + proj + 12, seat0, seat0 + st, f"{st}mm", fs=5.0, font=FONT, right=True)
+    draw_dim_v(axB, -14, seat0 + st, seat0 + st + ush, f"upstand {ush}mm", fs=5.0, font=FONT)
+    leader(axB, pt + proj * 0.35, seat0 - gh * 0.3, 60, 30, f"gusset {pt}mm, on the seat centerline", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axB, pt * 1.5, seat0 + st + ush * 0.7, 40, bph - 10, "the rail END butts the upstand", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
+    axB.text(-40, bph + 22, "B — WELDMENT SIDE  (1:2)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
+
+    # ── View C — exterior spreader plate (outside the wall) ──
+    axC = fig.add_axes([0.74, 0.50, 0.24, 0.36]); axC.set_aspect("equal"); axC.axis("off")
+    axC.set_xlim(-40, pw + 30); axC.set_ylim(-50, pw + 30)
+    axC.add_patch(Rectangle((0, 0), pw, pw, fc="white", ec=OUT, lw=1.4, zorder=3))
+    holes(axC, hx, (pw / 2 - 50, pw / 2 + 50))
+    draw_dim_h(axC, 0, pw, -30, f"{pw:.0f}mm", fs=5.4, font=FONT, above=False)
+    draw_dim_h(axC, 0, hx[0], -14, f"{hx[0]:.0f}mm", fs=5.0, font=FONT, above=False)
+    draw_dim_v(axC, -26, 0, pw, f"{pw:.0f}mm", fs=5.4, font=FONT)
+    draw_dim_v(axC, -12, 0, pw / 2 - 50, f"{pw / 2 - 50:.0f}mm", fs=5.0, font=FONT)
+    axC.text(-40, pw + 22, f"C — EXTERIOR PLATE  ({pt}mm, 4× Ø13.5)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
     ax_n = fig.add_axes([0.06, 0.085, 0.90, 0.22]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
     draw_notes(ax_n, [
         "WALL-SEAT SADDLE (ICP-11) — 4 OFF (TR-near + TR-far right seats; BL-near + TL-near left drop-in seats):",
-        "GENERAL TOL: linear ±1.0mm; cut-piece dims ±1.0mm; welds per AWS D1.1 (5mm fillet UNO); mount-hole position ±0.5mm.",
-        f"1. A36 MILD STEEL (structural, behind the wall — not the wet-zone stainless). Back-plate {pw:.0f}×{bph}mm + "
-        f"exterior spreader {pw:.0f}×{pw:.0f}mm + gusset {proj}×{gh}mm all in 8mm; seat {pw:.0f}×{proj}mm in 10mm.",
-        "2. Laser/plasma cut to the piece dims (all 4 saddles + the 2 far-left flange-brackets nest in one 8mm sheet; "
-        "the 4 seats in one 10mm sheet — see parts.py). Welded by owner ($0 labor).",
-        f"3. The seat CARRIES the rail weight (contrast the far-left bracket on Sheet E8, which is a lateral tie only). "
-        f"M{FP_CORNER_SEAT_BOLT_D}×{FP_CORNER_SEAT_BOLT_N} through the back-plate into the wall, backed by the exterior spreader plate (corrugated wall pulls through under load).",
-        "4. The RIGHT seats (TR) are permanent; the LEFT seats (BL/TL) take the transport drop-in rails and are released "
-        "for lift-out (Sheet E7).",
+        "GENERAL TOL: linear ±1.0mm; hole position ±0.5mm; welds per AWS D1.1, 5mm fillet all round UNO.",
+        f"1. A36 MILD STEEL, cut: back-plate {pw:.0f}×{bph:.0f}×{pt}mm · exterior plate {pw:.0f}×{pw:.0f}×{pt}mm · seat {sw}×{proj}×{st}mm · "
+        f"upstand {sw}×{ush}×{pt}mm · gusset {proj}×{gh}×{pt}mm (right triangle).",
+        "2. Weld seat, upstand and gusset to the back-plate (owner). Drill the 4× Ø13.5 through the back-plate and the exterior plate "
+        "TOGETHER (clamped) so the pattern matches; zinc-rich prime after welding.",
+        f"3. Installed with 4× M{FP_CORNER_SEAT_BOLT_D}×70 + crush sleeves through the wall, heads outside on the exterior plate (Sheet E7).",
     ], 20, 98, 4.6, fs=6.2, title_fs=6.8, color=DIM, width=60, wrap=150, font=FONT)
 
     ax_tb = fig.add_axes([0.06, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
-    title_block(ax_tb, "SHEET F9 OF F10", drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Wall-seat saddle (ICP-11, ×4, A36) — fabrication detail: assembly, 8/10mm cut pieces, weld + M12 mount",
-                scale_note="A/B 1:1 (mm)",
+    title_block(ax_tb, "SHEET F9 OF F11", drawing_title="MOVEABLE FILM PLANE",
+                subtitle="Wall-seat saddle (ICP-11, ×4, A36) — weldment front + side, exterior plate, cut list",
+                scale_note="A/B/C (mm)",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)
     fig.savefig(f"{DIAGRAMS_DIR}/film-plane-f9.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
@@ -2774,7 +2769,7 @@ def _fab_sheet(sheet_id, fname, subtitle, views, notes):
     ax_n = fig.add_axes([0.05, 0.075, 0.90, 0.22]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
     draw_notes(ax_n, notes, 1, 97, spacing=4.6, fs=6.6, title_fs=7.2, color=DIM, title_color=ANNO, font=FONT, width=96, wrap=170)
     ax_tb = fig.add_axes([0.05, 0.008, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
-    title_block(ax_tb, f"SHEET {sheet_id} OF F10", drawing_title="MOVEABLE FILM PLANE — FABRICATION PACK",
+    title_block(ax_tb, f"SHEET {sheet_id} OF F11", drawing_title="MOVEABLE FILM PLANE — FABRICATION PACK",
                 subtitle=subtitle, scale_note="TO SCALE — mm", doc_id="TBS-FM01 · Film Plane Mechanism", height=0.75)
     fig.savefig(f"{DIAGRAMS_DIR}/{fname}", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
@@ -2926,7 +2921,7 @@ def sheet_f10():
     """Left-rail drop-in hardware + far-left fixing: welded bridge, bottom support bridge, locating pin, far flange, exterior plate."""
     fpm = _fpm()
     CW, CD, HB = fpm.CW_BOT, fpm.CD_BOT, fpm.HB_T
-    fl_w, fl_h, fl_t = 120, CD + 24, 12
+    fl_w, fl_h, fl_t = 120, CD + 24, FP_RAIL_END_FLANGE_T
     ext_t = FP_CORNER_SEAT_PLATE_T
     bx, bz = (60 - 38, 60 + 38), (22, 22 + CD - 16)
 
@@ -2981,6 +2976,79 @@ def sheet_f10():
                 ([0.88, 0.40, 0.10, 0.40], (-25, 25), (-20, HB + 25), "D — PIN", pin)], notes)
 
 
+def sheet_f11():
+    """BR combined corner plate (×2, near + far wall): the BR rail AND the walkway right beam share it. Values are the
+    walkway model's fp_combined_corner_plate(), relative to the plate's inboard-bottom corner."""
+    pw, bw = FP_CORNER_SEAT_PLATE_W, RWK_BEARER_W
+    W = pw + bw                                               # widened plate: rail seat + walkway beam
+    rail_bot, rail_top = FP_RAIL_ZC_BOT - FP_RAIL_WEB / 2, FP_RAIL_ZC_BOT + FP_RAIL_WEB / 2
+    z0 = RWK_ARM_BOT - 48
+    H = rail_top + 5 - z0
+    hx, hz = (20, W - 20), (RWK_ARM_BOT - 30 - z0, rail_top - 15 - z0)
+    shelf = (0, RWK_ARM_BOT - 12 - z0, bw, 12, 55)            # x, z, w, h, depth
+    upst = (bw, RWK_ARM_BOT - z0, 8, RWK_AH, 40)
+    rseat = (pw / 2 + bw - 30, rail_bot - 12 - z0, 60, 12, 55)
+    ef = (pw / 2 + bw - 55, rail_bot - z0, 75, rail_top + 5 - rail_bot)
+    ef_t = FP_RAIL_END_FLANGE_T
+
+    def front(ax):
+        _outline(ax, [(0, 0), (W, 0), (W, H), (0, H)])
+        for x, z, w, h, _ in (shelf, upst, rseat):
+            ax.add_patch(Rectangle((x, z), w, h, fc="white", ec=OUT, lw=1.0, zorder=4))
+        ax.add_patch(Rectangle(ef[:2], ef[2], ef[3], fill=False, ec=DIM, lw=0.8, ls=(0, (4, 2)), zorder=5))
+        for x in hx:
+            for z in hz:
+                _hole(ax, x, z, 6.75)
+                ax.plot([x, x], [z, -14], **WIT); ax.plot([x, W + 14], [z, z], **WIT)
+        draw_dim_h(ax, 0, W, -30, f"{W:.1f}mm", fs=5.6, font=FONT, above=False)
+        draw_dim_h(ax, 0, hx[0], -14, f"{hx[0]}mm", fs=5.0, font=FONT, above=False)
+        draw_dim_h(ax, hx[0], hx[1], -14, f"{hx[1] - hx[0]:.1f}mm", fs=5.0, font=FONT, above=False)
+        draw_dim_h(ax, 0, rseat[0], H + 10, f"{rseat[0]:.1f}mm", fs=5.0, font=FONT)
+        draw_dim_v(ax, -30, 0, H, f"{H:.1f}mm", fs=5.6, font=FONT)
+        draw_dim_v(ax, -14, 0, shelf[1], f"{shelf[1]:.1f}mm", fs=5.0, font=FONT)
+        draw_dim_v(ax, W + 14, 0, hz[0], f"{hz[0]:.0f}mm", fs=5.0, font=FONT, right=True)
+        draw_dim_v(ax, W + 14, hz[0], hz[1], f"{hz[1] - hz[0]:.0f}mm", fs=5.0, font=FONT, right=True)
+        draw_dim_v(ax, W + 34, 0, rseat[1], f"{rseat[1]:.1f}mm", fs=5.0, font=FONT, right=True)
+        leader(ax, shelf[0] + 10, shelf[1] + 6, -10, H * 0.45, "walkway beam SHELF", ha="right", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, upst[0] + 4, upst[1] + upst[3], 30, H * 0.62, "beam UPSTAND", ha="right", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, rseat[0] + 50, rseat[1] + 6, W + 10, H * 0.62, "BR RAIL SEAT", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, ef[0] + 6, ef[1] + ef[3] - 8, W + 10, H + 6, f"rail END FLANGE {ef[2]}×{ef[3]:.0f}×{ef_t}mm (phantom)\n— fixing to the plate: OPEN", ha="left", fs=5.0, color=DIM, font=FONT, bbox=LBL_BG)
+        leader(ax, hx[1] + 5, hz[0] + 5, W + 10, hz[0] + 30, "4× Ø13.5 (M12)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+
+    def side(ax):
+        _outline(ax, [(0, 0), (10, 0), (10, H), (0, H)])
+        for x, z, w, h, d in (shelf, rseat):
+            ax.add_patch(Rectangle((10, z), d, h, fc="white", ec=OUT, lw=1.0, zorder=4))
+        ax.add_patch(Rectangle((18, upst[1]), upst[4], upst[3], fc="white", ec=OUT, lw=1.0, zorder=3))
+        draw_dim_h(ax, 0, 10, H + 8, "10mm", fs=5.0, font=FONT)
+        draw_dim_h(ax, 10, 65, rseat[1] + 22, "55mm", fs=5.0, font=FONT)
+        draw_dim_h(ax, 18, 58, upst[1] + upst[3] + 8, "40mm", fs=5.0, font=FONT)
+        draw_dim_v(ax, 75, upst[1], upst[1] + upst[3], f"{RWK_AH:.1f}mm", fs=5.0, font=FONT, right=True)
+        draw_dim_v(ax, 75, rseat[1], rseat[1] + 12, "12mm", fs=5.0, font=FONT, right=True)
+
+    def ext(ax):
+        _outline(ax, [(0, 0), (W, 0), (W, H), (0, H)])
+        for x in hx:
+            for z in hz:
+                _hole(ax, x, z, 6.75)
+        draw_dim_h(ax, 0, W, -16, f"{W:.1f}mm", fs=5.4, font=FONT, above=False)
+        draw_dim_v(ax, -16, 0, H, f"{H:.1f}mm", fs=5.4, font=FONT)
+
+    notes = [
+        "BR COMBINED CORNER PLATE — 2 OFF (near + far wall, X = RAIL_X_R) · A36 · shared by the BR film rail and the walkway right beam:",
+        f"1. PLATE {W:.1f}×{H:.1f}×10mm + EXTERIOR PLATE (same outline + holes) — 4× Ø13.5 for M12 through the wall, drilled TOGETHER.",
+        f"2. Welded to the plate's inboard face (6mm fillet all round): walkway beam SHELF {bw:.1f}×55×12mm, beam UPSTAND 8×40×{RWK_AH:.1f}mm "
+        "(1 TEK locks the beam to it), BR RAIL SEAT 60×55×12mm (the rail and its end flange sit on it).",
+        f"3. The BR rail END FLANGE ({ef[2]}×{ef[3]:.0f}×{ef_t}mm, trimmed outboard to clear the IBC frame) bears on the plate face; how it is "
+        "fixed to the plate is OPEN (no holes drawn).",
+        "4. Walkway side of this plate: walkway Sheet 3 (WF3 bolts · WW9 welds). Zinc-rich prime after welding.",
+    ]
+    _fab_sheet("F11", "film-plane-f11.png", "BR combined corner plate — film rail + walkway right beam: plate, shelf, upstand, rail seat, exterior plate",
+               [([0.05, 0.36, 0.50, 0.57], (-150, W + 170), (-45, H + 30), "A — FRONT  (inboard face, 1:2)", front),
+                ([0.58, 0.36, 0.16, 0.57], (-10, 95), (-45, H + 30), "B — SIDE", side),
+                ([0.77, 0.50, 0.20, 0.40], (-30, W + 10), (-30, H + 10), "C — EXTERIOR PLATE", ext)], notes)
+
+
 if __name__ == "__main__":
     print("Generating film plane mechanism drawings (rigid plane)...")
     sheet_e1()
@@ -3003,4 +3071,5 @@ if __name__ == "__main__":
     sheet_f8()
     sheet_f9()
     sheet_f10()
+    sheet_f11()
     print("Done.")

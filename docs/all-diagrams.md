@@ -88,6 +88,8 @@
 
 ![TBS-001 Film Plane — Sheet F10: Left-Rail Drop-In Hardware + Far-Left Fixing](assets/film-plane-f10.png)
 
+![TBS-001 Film Plane — Sheet F11: BR Combined Corner Plate](assets/film-plane-f11.png)
+
 ### Corner Joint — Design Study
 
 ![TBS-001 Film-Plane Corner Joint — Concept Options (2 axes, ±45°, carries the plane)](assets/film-joint-options.png)

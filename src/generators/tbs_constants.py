@@ -1301,6 +1301,7 @@ IBC_FRONT_RAIL_W   = 20    # FRONT bottom Yd-rail WIDTH in X (mm, < the full RHS
 # the name misread as the IBC wall hanger, but this is the film-plane corner seat;
 # the IBC retaining-bar wall hanger is the separate 2-bolt / 60-wide unit in the
 # corridor model + the plate schedule, NOT these 150-wide / 4-bolt values).
+FP_RAIL_END_FLANGE_T     = 12    # rail end-flange plate thickness (mm): the BR rail end flanges on the combined corner plates + the far-left flange the left stub butts
 FP_CORNER_SEAT_PLATE_W   = 150   # back-plate width along X (mm)
 FP_CORNER_SEAT_PLATE_T   = 8     # back-plate / gusset web thickness (mm)
 FP_CORNER_SEAT_PROJ = 110   # horizontal seat projection into container (mm)

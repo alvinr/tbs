@@ -128,6 +128,7 @@ DIAG_IMAGE_FILES = [
     "film-plane-f8.png",
     "film-plane-f9.png",
     "film-plane-f10.png",
+    "film-plane-f11.png",
     "film-joint-options.png",
     "film-joint-study-gimbal.png",
     "film-joint-study-ujoint.png",

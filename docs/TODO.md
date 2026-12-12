@@ -72,7 +72,7 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [x] BR rail end: flange dropped — rail screwed down to the combined-plate seat (2× M8 flat-head, F2/F11) (2026-12-12).
 - [x] Skate axles: tapped Ø10 304 axle, M6 flat-head flush in the plate, spacer + washer + DIN 471 circlip (F3, 3D, BOM) (2026-12-12).
 - [x] ACM → frame: M4×6 A4 flat-head from the image side + 94674A603 flush press-fit nut (F8, BOM) (2026-12-12).
-- [ ] Film-plane SKUs still pending: spin bushing (re-pull McMaster sleeves for a 3/8in shaft, 1/2in housing, 3/8in long), J1 spacer bar (6061 ¾ × 2½in), circlip pliers if not on hand.
+- [x] Film-plane corner SKUs all firm (spin bushing 2705T55, J1 spacer bar 8975K624) (2026-12-12). Circlip pliers 5449A79 if not on hand.
 - [x] E5 Section B-B redrawn to the web-vertical top rail + skate (2026-12-12).
 - [x] Bar fixings defined: X bar plain (J2 weld); Z bar 3× M6 flat-head into a 56mm J1 spacer; J1 = 4× M8 flat-head (F3/F4, 3D, BOM) (2026-12-12).
 - [x] Left-rail bridges: 304, bolted with M6 flat-heads flush inside the channel (F10, E7, 3D, BOM) (2026-12-12).

@@ -216,7 +216,7 @@ FP_IMAGE_X_R = FP_FRAME_X_R - MUSLIN_FRAME_INSET                           # 451
 # full 3-axis pivot (cross pins = tilt + swing, stub spin = the in-plane twist combined tilt + swing needs).
 FP_HANGER_W = 44.45          # 304 hanger plate width (mm)
 FP_HANGER_T = 9.53           # 304 hanger plate thickness (mm) = 3/8in — square to the stub, carries the bushing
-SPIN_BUSH_FLANGE_OD = 19.05  # flanged polymer plain bushing, 3/8in ID — flange OD (mm) — SKU pending
+SPIN_BUSH_FLANGE_OD = 15.875 # flanged acetal sleeve bearing 3/8in ID × 1/2in OD × 3/8in (McMaster 2705T55) — flange OD 5/8in (mm)
 SPIN_BUSH_FLANGE_T  = 1.6    # bushing flange thickness (mm) = 1/16in — thrust face against the U-joint input yoke
 SHAFT_COLLAR_OD = 19.05      # 3/8in set-screw shaft collar (McMaster 6462K14, eng-specs datasheet) — OD (mm) = 0.75in
 SHAFT_COLLAR_W  = 9.65       # collar width (mm) = 0.38in — retains the stub axially behind the hanger
@@ -273,8 +273,9 @@ FP_BRIDGE_T            = 12.7         # joint-bridge thickness (mm) — ½ × 1�
 # J1 spacer (6061, between the carriage plate and the green Z way): the Z carriage's open face slides in the plane of the
 # spacer's front face, so the spacer may be WIDER than the bar — wide enough for the 4× M8 J1 pattern.
 FP_J1_SPACER_W         = 56           # spacer width along Yd (mm), centred on the carriage plate
+FP_J1_SPACER_L         = 148          # spacer length (mm) — 4 cut from ONE 24in bar (McMaster 8975K624: 4×148 + kerf = 601 < 610)
 FP_J1_SPACER_TRIM      = 8            # spacer bottom edge sits this far above the plate bottom (mm) — clears the BR walkway grating (top Z140)
-FP_ZBAR_SCREW_Z        = (35, 100, 165)  # green bar → spacer: 3× M6 flat-head on the bar centerline, from the bar's outer end
+FP_ZBAR_SCREW_Z        = (55, 97, 139)  # green bar → spacer: 3× M6 flat-head on the bar centerline, from the bar's outer end (inside the spacer at top AND bottom corners)
                                  # Z DATUM: it hangs from the keeper (the topmost feature) and extends DOWN
                                  # CARRIAGE_PLATE_H toward the film corner — the SAME part at all 4 corners;
                                  # at a TOP corner it grows into the film (not up past the rail), so the 185mm

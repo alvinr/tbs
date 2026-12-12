@@ -13,7 +13,7 @@ All prices USD.
 | 1. Container & delivery | $2,300 | $4,300 |
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $35 | $70 |
-| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,466 | $4,890 |
+| 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,515 | $4,904 |
 | 5. Print washing — water system (incl. IBC stacking frame) | $7,936 | $9,191 |
 | 6. Electrical — power, circuits, wiring | $4,258 | $4,548 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,370 | $4,206 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,100 | $2,690 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$31,108** | **~$39,270** |
+| **TOTAL (base build + 50-print run)** | **~$31,157** | **~$39,284** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -55,10 +55,10 @@ Where each part lives in the container — the pinhole wall between the left and
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 121 | $6,395–$7,060 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 63 | $6,374–$8,004 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 86 | $5,477–$6,159 |
-| far-walkway | the film-plane wall, up to the far walkway | 45 | $4,766–$5,190 |
+| far-walkway | the film-plane wall, up to the far walkway | 45 | $4,816–$5,204 |
 | center | the processing tray + spray bar, print tools + process consumables | 56 | $2,706–$3,373 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 43 | $6,133–$8,910 |
-| **Total** | | **414** | **$31,852–$38,696** |
+| **Total** | | **414** | **$31,902–$38,710** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -88,7 +88,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [1"×1"×1/8" Al angle, 8 ft — corner-zone stiffener grid](https://www.grainger.com/product/2EYP1) (2EYP1) | 4 ea | Grainger | panel | left | $49 |
 | 1×1×1/8in 6061-T6 Al angle — channel-support beams (×4) + rivets | 4 4ft | Metals Depot | lightlock | left | $69 |
 | 25×25×3 6061-T6 Al angle — 2 rim rings (rolled R377.5) | 1 lot | Online Metals | lightlock | left | $45–$90 |
-| 6061 bar ¾ × 2½in (est) — J1 spacers (4 × 177mm) | 1 lot | McMaster-Carr | film | far-walkway | $20–$40 |
+| [6061 aluminum bar ¾ × 2½in, 2 ft — J1 spacers (4 × 148mm)](https://www.mcmaster.com/8975K624/) (8975K624) | 1 2 ft bar | McMaster-Carr | film | far-walkway | $55 |
 | [6061-T6 AL plate 3/16" (5mm)](https://www.metalsupermarkets.com/product/aluminum-sheet-6061/) (6061-sheet-12x20x0.1875) | 1 ea | Steel service center | spray | center | $125 |
 | [6061-T6 AL round tube 1in OD × 0.065in wall (25.4 × 1.65mm), 2 ft](https://www.mcmaster.com/9056K75-9056K754/) (9056K754) | 1 2 ft | McMaster-Carr | spray | center | $23 |
 | [6061-T6 Al U-channel depth rail 3×1½"×0.2" (76×38mm), 8 ft](https://www.grainger.com/product/795M51) (795M51) | 4 ea | Grainger | film | far-walkway | $328 |
@@ -101,7 +101,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | ICP-01 front-plate stock — 6061-T6 round bar Ø190×22 | 1 ea | Steel service center | front-board | pinhole-wall | $22 |
 | ICP-03 retaining-ring stock — 6061-T6 | 1 ea | Steel service center | front-board | pinhole-wall | $8 |
 | [Telescoping aluminum pool pole, 4–8 ft](https://www.amazon.com/dp/B0FHPSPD4T) (B0FHPSPD4T) | 1 ea | Amazon | spray | center | $15 |
-| **aluminum subtotal** | | | | | **$1,945–$2,421** |
+| **aluminum subtotal** | | | | | **$1,980–$2,436** |
 
 ### bearings-motion
 
@@ -113,11 +113,11 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Acetal roller wheels ×4 (Delrin rod stock, Ø32×20, Ø10 bore)](https://www.mcmaster.com/8576K232/) (8576K232) | 1 1 ft rod | McMaster-Carr | spray | center | $11 |
 | [Belden SSNBUJ750x3/8KB needle-bearing U-joint (3/8" keyway bore, 45deg, SS, booted)](https://www.grainger.com/product/BELDEN-Universal-Joint-Stainless-41D816) (41D816) | 4 ea | Grainger | film | far-walkway | $1,009 |
 | [Flange ball joint — igus igubal GFSM-10-AG-ES (4-hole flange, M10 stainless ball stud)](https://www.igus.com/product/igubal_GFSM?artnr=GFSM-10-AG-ES) (GFSM-10-AG-ES) | 1 ea | igus | spray | center | $27 |
-| Flanged polymer plain bushing, 3/8in ID (U-joint input-stub spin bearing) | 4 ea | igus | film | far-walkway | $8–$24 |
+| [Flanged sleeve bearing, moisture-resistant acetal, 3/8in shaft × 1/2in OD × 3/8in, 5/8in × 1/16in flange](https://www.mcmaster.com/2705T55/) (2705T55) | 4 ea | McMaster-Carr | film | far-walkway | $23 |
 | [iglide J flange bushing, Ø90 bore (JFM-9095-100)](https://www.igus.com/iglide-ibh/flange-bearings/product-details/iglide-j-m?artnr=JFM-9095-100) (JFM-9095-100) | 2 ea | igus | swing | left | $261 |
 | [SKF 6215-2RS1 sealed bearing](https://bearingsdirect.com/6215-2rs-ball-bearing-75x130x25-sealed-6215-2nse/) (6215-2RS) | 2 ea | Bearings Direct | lightlock | left | $121 |
 | [Thrust ball bearing, 51118 (Ø90 bore, single-direction)](https://bearingsdirect.com/51118-thrust-ball-bearing-90x120x22-grooved-ubc-usbc/) (51118) | 1 ea | Bearings Direct | swing | left | $80 |
-| **bearings-motion subtotal** | | | | | **$1,554–$1,590** |
+| **bearings-motion subtotal** | | | | | **$1,569–$1,589** |
 
 ### chemistry-reagents
 
@@ -592,7 +592,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 82 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,437–$7,768 |
-| McMaster-Carr | 155 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural | $5,013–$5,062 |
+| McMaster-Carr | 156 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural | $5,070–$5,100 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 27 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,395–$3,252 |
 | US Plastic Corp | 16 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,865 |
@@ -610,8 +610,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | Inverter Supply | 2 | electrical-distribution, electrical-power | $396 |
 | Central Coast Plastics | 1 | plastics-sheet | $380 |
 | Fictiv | 1 | fabrication-labor | $150–$350 |
-| igus | 3 | bearings-motion | $296–$312 |
 | Fabric Direct | 1 | substrate-fabric | $300 |
+| igus | 2 | bearings-motion | $288 |
 | Waytek Wire | 11 | electrical-distribution, electrical-power | $243 |
 | Digi-Key | 1 | ducting-ventilation | $234 |
 | Bearings Direct | 2 | bearings-motion | $201 |

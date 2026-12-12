@@ -242,8 +242,11 @@ UJOINT_BOOT_OD  = 32.54  # integral-boot center OD (mm) = 1-9/32"
 SKATE_ROLLER_OD = 31.75  # load roller OD (mm) = 1-1/4" Delrin (rides the U-channel bottom flange)
 SKATE_KEEPER_OD = 19.05  # keeper roller OD (mm) = 3/4" Delrin (captive under the top flange)
 SKATE_ROLLER_W  = 20     # roller width (mm, cut)
-SKATE_AXLE_OD   = 10     # axle-pin OD (mm) — 10x60mm 304 clevis pin
-SKATE_AXLE_LEN  = 60     # axle-pin length (mm)
+SKATE_AXLE_OD   = 10     # axle OD (mm) — Ø10 304 shaft, M6 tapped one end, DIN 471 circlip groove the other (F3)
+SKATE_KEEPER_W  = 12     # keeper roller width (mm, cut)
+SKATE_AXLE_WASHER_T = 1.6   # DIN 433 M10 washer under the circlip (mm)
+SKATE_AXLE_CLIP_T   = 1.0   # DIN 471 Ø10 external circlip (mm)
+SKATE_AXLE_END      = 1.0   # shaft left beyond the circlip groove (mm)
 SKATE_ROLLER_SP = 40     # load-roller pitch along the rail (Yd) on the carriage plate (mm)
 # Skate carriage plate — 6mm 6061-T6; the MOVING part the 4-wheel skate + Z-slide + cam clamp mount to
 # (Sheet 3 View A). H needs ≥171 so the top keeper-axle row clears its ≥2×Ø10 edge distance; rounded UP
@@ -253,6 +256,19 @@ CARRIAGE_PLATE_H  = 185  # plate height along Z (mm) — keeper-axle edge distan
 CARRIAGE_PLATE_T  = 6    # plate thickness (mm) — 6061-T6
 CARRIAGE_AXLE_ROW_SP = 38  # Z gap between the load-axle row and the keeper-axle row (mm)
 CARRIAGE_PLATE_KEEPER_EDGE = 28  # keeper-axle row → plate TOP edge (mm, Sheet 3 View A), >2×Ø8. The plate's
+# Skate axle lengths (mm): plate rail-side face → past the circlip on the free end (the axle butts the plate; the M6
+# flat-head through the plate clamps it, head flush in the outer face). Load roller centred on the rail, keeper too.
+_AXLE_CLIP_STACK = SKATE_AXLE_WASHER_T + SKATE_AXLE_CLIP_T + SKATE_AXLE_END
+SKATE_AXLE_LEN        = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_ROLLER_W / 2 + _AXLE_CLIP_STACK   # 43.6 load axle
+SKATE_KEEPER_AXLE_LEN = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_KEEPER_W / 2 + _AXLE_CLIP_STACK   # 39.6 keeper axle
+# Film-plane locks (C2): 3 rail brakes (BL, BR, TR) + 3 slide levers at the bottom (BL X, BL Z, BR Z).
+FP_LOCK_LEVER_HUB_D = 16   # M6 adjustable clamping lever — hub Ø (mm), SKU pending
+FP_LOCK_LEVER_HUB_H = 18   # hub height proud of the face (mm)
+FP_LOCK_LEVER_ARM   = 45   # handle reach from the stud axis (mm)
+# Left-rail joint bridges (304, bolted — 2× M6 flat-head each, flush inside the channel): screw Yd from the cut
+FP_BRIDGE_SCREW_YD_TOP = (-45, -20)   # top bridge → the REMOVABLE's top flange
+FP_BRIDGE_SCREW_YD_BOT = (10, 24)     # bottom support bridge → the STUB's bottom flange
+FP_BR_SEAT_SCREW_YD    = (12, 37)     # BR rail → combined-plate seat: 2× M8 flat-head, Yd from the plate face
                                  # Z DATUM: it hangs from the keeper (the topmost feature) and extends DOWN
                                  # CARRIAGE_PLATE_H toward the film corner — the SAME part at all 4 corners;
                                  # at a TOP corner it grows into the film (not up past the rail), so the 185mm

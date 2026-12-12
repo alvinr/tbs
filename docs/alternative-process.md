@@ -727,7 +727,7 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.1 — Do the after-print and end-of-day steps (A5.1, A5.2).
 - [ ] A5.5.2 — Stow all interior items.
 - [ ] A5.5.3 — Return the **film-plane cross-slides** to datum.
-- [ ] A5.5.4 — Lock all four corners at matching depth with their cam clamps.
+- [ ] A5.5.4 — Set all four corners to matching depth, throw the three rail brakes (BL, BR, TR) and tighten the three slide levers.
 - [ ] A5.5.5 — Remove any mounted muslin and stow it rolled; close the **magnet box** and stow it.
 - [ ] A5.5.6 — Knock down the **demountable brace cage**.
 - [ ] A5.5.7 — Fold up and latch the **chemistry prep shelf**.

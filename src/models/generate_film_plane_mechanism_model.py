@@ -49,7 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
-from tbs_constants import (C_WID, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
+from tbs_constants import (C_WID, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
                            C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR,
                            C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT)
 
@@ -127,35 +127,27 @@ def channel_v(name, cx, zc, y0, ylen, tag, cin, alpha=None):
 
 
 C_GIB = "#B8963E"   # brass-tipped gib
+C_LEVER = "#2B2B30"  # clamping-lever handle
 
 
-def _thumb(axis, x, y, z, into, thread):
-    """McMaster 99607A293 flared-collar knurled-head M6 thumb screw seated on a face at (x, y, z): the thread runs
-    `into` (±1 along `axis`) the part; collar + head stand proud of the face. Datasheet: thread Ø6 (M6×1) ×
-    `thread`; collar 4.5 long — a Ø12 flared foot on the face, necked between; head Ø14.5 × 6.5, knurled, its
-    outer face Ø12 inside the edge chamfer."""
+def _lever(axis, x, y, z, into, thread, arm):
+    """M6 adjustable clamping lever (indexable handle, stainless male stud) seated on a face at (x, y, z): the stud runs
+    `into` (±1 along `axis`); the hub stands proud and the handle points along `arm` (axis letter, ±1)."""
     i = "xyz".index(axis)
     f = (x, y, z)[i]
-    def at(a, b):
-        lo = min(a, b); p = [x, y, z]; p[i] = lo
-        return lo, p, abs(b - a)
     def seg(a, b, r):
-        _, p, h = at(a, b)
-        return ("cyl", p[0], p[1], p[2], r, h, None, C_STEEL, axis)
-    u, v = [(x, y, z)[k] for k in range(3) if k != i]   # profile plane, ruby_prism's axis convention
-    n, r_hi, r_lo = 30, 7.25, 6.8                        # knurl: 30 ridges, 0.45mm deep
-    star = [(u + (r_hi if k % 2 == 0 else r_lo) * math.cos(math.pi * k / n),
-             v + (r_hi if k % 2 == 0 else r_lo) * math.sin(math.pi * k / n)) for k in range(2 * n)]
-    o = lambda d: f - into * d                           # d mm out from the face
-    lo, _, h = at(o(5.0), o(10.3))
-    return [seg(f, f + into * thread, 3.0),              # M6 thread
-            seg(o(0), o(0.8), 6.0),                      # flared foot Ø12 on the face
-            seg(o(0.8), o(1.6), 4.8),                    # neck (concave, stepped)
-            seg(o(1.6), o(3.5), 4.0),
-            seg(o(3.5), o(4.5), 4.8),
-            seg(o(4.5), o(5.0), 6.6),                    # head inner chamfer
-            ("prism", lo, None, None, star, h, None, C_STEEL, axis),   # knurled head
-            seg(o(10.3), o(11.0), 6.6)]                  # head outer chamfer → Ø12 face
+        p = [x, y, z]; p[i] = min(a, b)
+        return ("cyl", p[0], p[1], p[2], r, abs(b - a), None, C_STEEL, axis)
+    o = lambda d: f - into * d
+    hub = seg(o(0), o(FP_LOCK_LEVER_HUB_H), FP_LOCK_LEVER_HUB_D / 2)
+    ax, sgn = arm
+    k = "xyz".index(ax)
+    lo = [x, y, z]; dims = [0, 0, 0]
+    lo[i] = min(o(FP_LOCK_LEVER_HUB_H - 8), o(FP_LOCK_LEVER_HUB_H)); dims[i] = 8
+    lo[k] = (x, y, z)[k] + min(0, sgn * FP_LOCK_LEVER_ARM); dims[k] = FP_LOCK_LEVER_ARM
+    j = 3 - i - k
+    lo[j] = (x, y, z)[j] - 5; dims[j] = 10
+    return [seg(f, f + into * thread, 3.0), hub, ("box", lo[0], lo[1], lo[2], dims[0], dims[1], dims[2], C_LEVER, None)]
 
 
 def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
@@ -233,10 +225,11 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
             (jx - FP_HANGER_W / 2, hy1), (jx - XSLIDE_CARR_LEN / 2, hy1)], None, car_z[1] - car_z[0], C_CAR, x_liners),
         # hanger → X carriage: 2× M5 flat-head, countersunk flush in the plate's back face, into the notch floor (tapped)
         "hanger_bolts":  [("cyl", jx + dx, hy0 - 10, (car_z[0] + car_z[1]) / 2, 2.5, 10 + FP_HANGER_T, None, C_STEEL, "y") for dx in (-15, 15)],
-        # LOCKS — knurled M6 thumb screws: set the pose, then lock X, Z and the twist (gibs alone only drag).
-        "x_lock":        _thumb("y", jx, py0 - W, (pz[0] + pz[1]) / 2, 1, 16),   # front face, onto the purple bar's face
-        "z_lock":        _thumb("x", zc_in, gy0 + bar_w / 2, (car_z[0] + car_z[1]) / 2, -cin, 16),
-        "spin_lock":     _thumb("x", jx - cin * FP_HANGER_W / 2, (hy0 + hy1) / 2, jz, cin, 25),
+        # LOCKS (C2): the rigid plane needs 6 — rail brakes at BL, BR, TR + these 3 slide levers, all at the BOTTOM:
+        # X at BL, Z at BL + BR. Every carriage keeps its tapped hole (identical parts); only these get a lever.
+        "x_lock":        _lever("y", jx, py0 - W, (pz[0] + pz[1]) / 2, 1, 16, ("x", cin)) if (is_bot and cin > 0) else [],
+        "z_lock":        _lever("x", zc_in, gy0 + bar_w / 2, (car_z[0] + car_z[1]) / 2, -cin, 16, ("y", -1)) if is_bot else [],
+        "spin_lock":     [],
         "z_carriage":    ("box", *xr(inb + cin * 22, zc_in)[:1], gy0 - W, car_z[0], abs(zc_in - (inb + cin * 22)), py0 + bar_t + W - (gy0 - W), car_z[1] - car_z[0], C_CAR,
                           {"notch": (min(g_out, z_pad_out), gy0, max(g_out, z_pad_out), gy0 + bar_w), "parts": z_liners}),
         "green":         ("box", min(g_in, g_out), gy0, min(g_top, g_end), bar_t, bar_w, XSLIDE_Z_BAR_LEN, C_TILT, None),
@@ -309,12 +302,24 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
     r_x0, r_len = cx - 10, 20
     P = []
     RY = (ty + 13, ty + 53)                              # the two load/keeper axle Yd stations (skate nudged +5 in Y so the carriage/axle inboard ends sit BEHIND the ¼" gusset leaf on the frame back)
+    p_in, p_out = inb - cin * CARRIAGE_PLATE_T / 2, inb + cin * CARRIAGE_PLATE_T / 2   # plate rail-side / outer faces
+
+    def axle(nm, ra, rb, ry, z):
+        """Ø10 304 axle (Sheet F3): butts the plate's rail-side face, held by an M6 flat-head countersunk FLUSH in the
+        plate's outer face; spacer sleeve plate → roller; washer + DIN 471 circlip on the free end."""
+        near, far = (rb, ra) if cin > 0 else (ra, rb)
+        cyl = lambda n, a, b, r, col: draw.ruby_cylinder(f"{n}{suffix} {int(ry)}", min(a, b), ry, z, r, abs(b - a), color=col, axis="x")
+        return [cyl(f"{nm} axle Ø10 (tapped M6)", far - cin * (SKATE_AXLE_WASHER_T + SKATE_AXLE_CLIP_T + SKATE_AXLE_END), p_in, 5, C_CROSS),
+                cyl(f"{nm} axle spacer sleeve", near, p_in, 7, C_POLY),
+                cyl(f"{nm} axle washer", far - cin * SKATE_AXLE_WASHER_T, far, 9, C_STEEL),
+                cyl(f"{nm} axle circlip DIN 471", far - cin * (SKATE_AXLE_WASHER_T + SKATE_AXLE_CLIP_T), far - cin * SKATE_AXLE_WASHER_T, 7.5, "#3A3A42"),
+                cyl(f"{nm} axle screw M6 flat-head (flush)", p_out - cin * 3.3, p_out, 6, C_STEEL)]
+
     for ry in RY:
         P.append(draw.ruby_cylinder(f"Acetal roller Ø32 (wide face){suffix} {int(ry)}", r_x0, ry, rz, 16, r_len, color=C_CAR, axis="x"))
-        wax0 = min(r_x0, inb - 6)
-        P.append(draw.ruby_cylinder(f"Wheel axle Ø10{suffix} {int(ry)}", wax0, ry, rz, 5, max(r_x0 + r_len, inb + 6) - wax0, color=C_CROSS, axis="x"))
-        P.append(draw.ruby_cylinder(f"Keeper roller Ø20 (anti-lift / anti-tip){suffix} {int(ry)}", kx, ry, kz, 10, 12, color=C_CAR, axis="x"))
-        P.append(draw.ruby_cylinder(f"Keeper axle Ø8{suffix} {int(ry)}", min(kx, inb), ry, kz, 4, abs(inb - kx) + 10, color=C_CROSS, axis="x"))
+        P += axle("Load", r_x0, r_x0 + r_len, ry, rz)
+        P.append(draw.ruby_cylinder(f"Keeper roller Ø20 (anti-lift / anti-tip){suffix} {int(ry)}", kx, ry, kz, 10, SKATE_KEEPER_W, color=C_CAR, axis="x"))
+        P += axle("Keeper", kx, kx + SKATE_KEEPER_W, ry, kz)
     # Carriage plate — the ONE fabricated part, CARRIAGE_PLATE_W×H×T (×4 identical; Sheet E5 View A fab truth).
     # Z-DATUM = the keeper row (topmost feature, kz): the plate top sits CARRIAGE_PLATE_KEEPER_EDGE above it
     # and the plate extends DOWN CARRIAGE_PLATE_H toward the film corner — the SAME 185mm part at every corner.
@@ -324,12 +329,11 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
     plate_z0  = plate_top - CARRIAGE_PLATE_H
     plate_y0  = (RY[0] + RY[1]) / 2 - CARRIAGE_PLATE_W / 2
     P.append(draw.ruby_box(f"Carriage plate (bolted to skate axles){suffix}", inb - CARRIAGE_PLATE_T / 2, plate_y0, plate_z0, CARRIAGE_PLATE_T, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, color=C_CAR))
-    for ry in RY:
-        blen = min(44, plate_top - (rz - 22))                 # keep the retainer bolt within the plate
-        P.append(draw.ruby_cylinder(f"Axle retainer bolt (thru plate){suffix} {int(ry)}", inb, ry, rz - 22, 2.5, blen, color=C_CROSS, axis="z"))
     # CAM RAIL-BRAKE (fp-cam-clamp, 5128A63): base on the carriage-plate top; the hold-down arm reaches
     # OUTBOARD over the channel top flange + a UHMW pad presses DOWN on it (self-reacting against the Ø32
     # roller on the bottom flange). Thrown to lock depth for the shot + transport. One representative shown.
+    if cin > 0 and zc > ov.C_HGT / 2:                      # TL: no rail brake — three brakes (BL, BR, TR) fix the plane
+        return P
     tfz = zc + CD_BOT / 2                                  # top-flange top surface
     basex = inb - cin * 3                                  # base near the plate's outboard edge
     padx = cx + cin * 8                                    # pad over the (inboard part of the) top flange
@@ -363,11 +367,11 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     # ── U-CHANNEL DEPTH RAIL ──
     if side == "R":                                     # RIGHT: continuous, flanged wall-to-wall
         if is_bot:                                       # BOTTOM-RIGHT (BR): combined corner plates at both walls
-            ef_t = FP_RAIL_END_FLANGE_T                                    # rail end-flange thickness (bolts to the IBC combined corner plate at the wall)
-            cp_t = WALKWAY_WIDE_BRACKET_T                # the combined corner plate on the wall — the end flange bolts to its inboard face
-            P += rail("U-rail (FLANGED)", cp_t + ef_t, ov.C_WID - 2 * (cp_t + ef_t))   # rail web/flange BUTTS the end-flange inner faces
-            for fy in (cp_t, ov.C_WID - cp_t - ef_t):    # end flange trimmed 35mm on the OUTBOARD (+X) side to clear the IBC frame
-                P.append(draw.ruby_box(f"Rail end flange (outboard-trimmed) {tag} {int(fy)}", cx - 55, fy, botf, 75, ef_t, sec_h + 5, color=C_CROSS))   # bottom on the rail seat top
+            cp_t = WALKWAY_WIDE_BRACKET_T                # the combined corner plate on the wall — the rail END butts its inboard face
+            P += rail("U-rail (on its seat)", cp_t, ov.C_WID - 2 * cp_t)
+            for y0, din in ((cp_t, 1), (ov.C_WID - cp_t, -1)):   # 2× M8 flat-head DOWN through the bottom flange (flush), tapped into the 12mm seat
+                for dy in FP_BR_SEAT_SCREW_YD:
+                    P.append(draw.ruby_cylinder(f"BR rail screw M8 flat-head (flush) {tag} {int(y0)} {dy}", cx, y0 + din * dy, botf - 12, 4, 12 + HB_T, color=C_STEEL, axis="z"))
         else:                                            # TOP-RIGHT (TR): budgeted wall-seat saddle at BOTH walls; the rail
             spt = ov.FP_CORNER_SEAT_PLATE_T              # ENDS align to the saddle plate INNER faces (butt the upstand) — no end flange (the saddle mounts + caps it)
             P += rail("U-rail (FLANGED)", spt, ov.C_WID - 2 * spt)
@@ -381,9 +385,16 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         # not the screw); a retaining SCREW into the STUB just holds it — drops straight in, then lock
         # BRIDGE welded to the REMOVABLE bears ON TOP of the stub (gravity-held) + a locating PIN (flush to the
         # inner-rail top) + a short bottom support bridge (~64mm) — web-vertical, SAME both corners.
-        P.append(draw.ruby_box(f"Welded bridge (welded to REMOVABLE, bears on stub, ON TOP) {tag}", cx - CW_BOT / 2, LEFT_CUT_YD - 60, zc + CD_BOT / 2, CW_BOT, 150, 12, color=C_CROSS))
+        P.append(draw.ruby_box(f"Top bridge 304 (bolted to REMOVABLE, bears on stub, ON TOP) {tag}", cx - CW_BOT / 2, LEFT_CUT_YD - 60, zc + CD_BOT / 2, CW_BOT, 150, 12, color=C_STEEL))
+        tf0 = zc + CD_BOT / 2 - HB_T                       # top flange underside (keeper track)
+        for by in FP_BRIDGE_SCREW_YD_TOP:                     # M6 flat-head UP from inside the channel (flush on the keeper track), nyloc on top
+            P.append(draw.ruby_cylinder(f"Bridge screw M6 flat-head (flush) {tag} {by}", cx, LEFT_CUT_YD + by, tf0, 3, HB_T + 12 + 2, color=C_STEEL, axis="z"))
+            P.append(draw.ruby_cylinder(f"Bridge nut M6 nyloc {tag} {by}", cx, LEFT_CUT_YD + by, zc + CD_BOT / 2 + 12, 5, 6, color="#6A6A72", axis="z"))
         P.append(draw.ruby_cylinder(f"Locating pin (bridge↔STUB, flush to inner-rail top) {tag}", cx, LEFT_CUT_YD + 45, zc + CD_BOT / 2 - HB_T, 5, HB_T + 12, color=C_STEEL, axis="z"))
-        P.append(draw.ruby_box(f"Bottom support bridge (STUB → beam underside) {tag}", cx - CW_BOT / 2, LEFT_CUT_YD - 32, botf - 12, CW_BOT, 64, 12, color=C_CROSS))
+        P.append(draw.ruby_box(f"Bottom support bridge 304 (bolted under the STUB) {tag}", cx - CW_BOT / 2, LEFT_CUT_YD - 32, botf - 12, CW_BOT, 64, 12, color=C_STEEL))
+        for by in FP_BRIDGE_SCREW_YD_BOT:                     # M6 flat-head DOWN from inside the stub (flush on the load-roller track), nyloc below
+            P.append(draw.ruby_cylinder(f"Bridge screw M6 flat-head (flush) {tag} {by}", cx, LEFT_CUT_YD + by, botf - 12 - 2, 3, HB_T + 12 + 2, color=C_STEEL, axis="z"))
+            P.append(draw.ruby_cylinder(f"Bridge nut M6 nyloc {tag} {by}", cx, LEFT_CUT_YD + by, botf - 12 - 8, 5, 6, color="#6A6A72", axis="z"))
         # No floor post at the cut: the stub (Yd LEFT_CUT_YD→C_WID) is anchored at the pivot post (= film
         # far-left post) + the far wall, and the cut is only ~197mm cantilevered from it — the removable's
         # welded bridge BEARS on the stub, whose pivot-post anchor carries the reaction, so a floor post

@@ -306,14 +306,14 @@ The container arrives in transport mode: panel swung in and held by the two wall
 Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
 
 - [ ] 1.9.1 — At each corner, roll the **skate** along its U-channel to the target depth.
-- [ ] 1.9.2 — Loosen the **X, Z and twist lock** thumb screws at each corner, then slide the **Z and X cross-slides** to take up the arc.
-- [ ] 1.9.3 — Throw the **cam clamp** to lock the skate.
+- [ ] 1.9.2 — Release the three **slide levers** (X at BL, Z at BL and BR), then slide the **Z and X cross-slides** to take up the arc.
+- [ ] 1.9.3 — Throw the **rail brake** to lock the skate at BL, BR and TR (TL has none — it follows the plane).
   - **Pure tilt:** TL + TR to one depth, BL + BR to another.
   - **Pure swing:** TL + BL together, TR + BR together.
   - **Back focus:** all four by the same amount.
   - **Compound (limited):** a coordinated set of four depths, inside the rail-depth limit (full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt allows <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->° swing; full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing allows <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->6.5<!-- END fact:film_plane_max_tilt_at_full_swing -->° tilt) — the table in [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
-- [ ] 1.9.4 — Check all four **cam clamps** are locked.
-- [ ] 1.9.5 — At each corner, tighten the **X, Z and twist lock** thumb screws.
+- [ ] 1.9.4 — Check the three **rail brakes** are locked.
+- [ ] 1.9.5 — Tighten the three **slide levers** firmly (they hold the plane's weight); lift and turn a handle to point it clear of the walkway if needed.
 
 ## 5. Phase 2 — Loading the Image Plane
 **Time: ~45 minutes. Red safelight only (circuit D) — no white light, no daylight.**
@@ -629,7 +629,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.1 — Do the after-print and end-of-day steps (§5.1, §5.2).
 - [ ] 5.5.2 — Stow all interior items.
 - [ ] 5.5.3 — Return the **film-plane cross-slides** to datum.
-- [ ] 5.5.4 — Lock all four corners at matching depth with their cam clamps.
+- [ ] 5.5.4 — Set all four corners to matching depth, throw the three rail brakes (BL, BR, TR) and tighten the three slide levers.
 - [ ] 5.5.5 — Remove any mounted muslin and stow it rolled; close the **magnet box** and stow it.
 - [ ] 5.5.6 — Knock down the **demountable brace cage**.
 - [ ] 5.5.7 — Fold up and latch the **chemistry prep shelf**.
@@ -788,7 +788,7 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 
 | Interval | Task |
 |----------|------|
-| Before each session | Verify all four cam clamps are locked after repositioning |
+| Before each session | Verify the three rail brakes and three slide levers are locked after repositioning |
 | Monthly | Wipe the U-channel rails clean of grit — the acetal skate and UHMW pads run **dry** (no lubricant) |
 | Monthly | Inspect the acetal rollers and UHMW slide pads for wear or embedded grit |
 | Every 6 months | Check each U-joint for play and its nitrile boot for tears — replace the boot if split |

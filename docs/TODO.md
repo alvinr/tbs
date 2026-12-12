@@ -69,12 +69,12 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [ ] BOM: add the X/Z carriages, J1 spacer and left-rail bridges as fab parts (drawn on F5/F10).
 - [x] J2 designed (2026-12-12): purple way TIG-welded to the Z carriage, F5.
 - [x] Drawing reorg phase 3 (2026-12-12): fab dims only on F sheets; F1 = fab-pack cover; E5 Diagram B = how the corner pivots.
-- [ ] BR rail end flange (75×81×12mm, drawn phantom on F11): no fixing to the combined corner plate in 3D or 2D — decide how it is held.
-- [ ] Skate axle retention: F3/BOM say clevis pin + formed saddle over the axle (axle lying along the plate), but the plate is bored for the axle and the 3D shows a vertical Ø5 retainer bolt; nothing retains the roller on the free end; keeper axles Ø8 in 3D vs Ø10 bores on F3.
-- [ ] ACM screw (90599A716, ¾in) driven from the frame back exits the muslin face by ~13mm (F8 View C) — pick a fixing that stays behind the image face.
-- [ ] Left-rail bridges are A36 welded to the 6061 removable rail (F10) — steel cannot be welded to aluminum; respecify.
+- [x] BR rail end: flange dropped — rail screwed down to the combined-plate seat (2× M8 flat-head, F2/F11) (2026-12-12).
+- [x] Skate axles: tapped Ø10 304 axle, M6 flat-head flush in the plate, spacer + washer + DIN 471 circlip (F3, 3D, BOM) (2026-12-12).
+- [ ] ACM → frame: M4 A4 flat-head from the image side (approved) — pick the FLUSH back fixing (tapped leg / clinch nut / CSK rivnut, proposals 2026-12-12), then update F8 + BOM.
+- [x] Left-rail bridges: 304, bolted with M6 flat-heads flush inside the channel (F10, E7, 3D, BOM) (2026-12-12).
 - [ ] Wall-seat saddle "rail fixing bolt" / left thumb screw in 3D sits inside the rail at the web centre, not through the seat — define the rail-to-seat fixing.
-- [ ] Lock access: cam brakes + M6 thumb screws are hard to reach — choose a better lock (options given 2026-12-12).
+- [x] Locks C2: 3 rail brakes (BL, BR, TR) + 3 M6 clamping levers (BL X, BL/BR Z); thumb screws + twist locks retired; manual 1.9 updated (2026-12-12). Lever SKU pending.
 - [ ] Ask Belden for the U-joint side-load / needle rating.
 - [ ] Also: TR keeper rollers hit the far-saddle rail-fixing bolts at full rack-back; nothing centres the plane
       (X/Z take-up split indeterminate).

@@ -181,8 +181,8 @@ XSLIDE_STROKE   = 300   # specified linear cross-slide travel per axis (mm) — 
 # Cross-slide flat bar — 304 SS 1/4"x1-1/2" (parts.py fp-cross-slide):
 XSLIDE_BAR_W = 38.1    # cross-slide flat-bar width (mm) = 1-1/2"
 XSLIDE_BAR_T = 6.35    # cross-slide flat-bar thickness (mm) = 1/4"
-XSLIDE_Z_BAR_LEN = 545 # Z (tilt) slide bar cut length (mm) — 470mm max Z take-up inside the 45° combined limit (worst at 40°+22.6°) + the 54mm carriage + its rest offset outside the film edge
-XSLIDE_X_BAR_LEN = 460 # X (swing) slide bar cut length (mm) — 377mm max X take-up inside the 45° combined limit (worst at 28°+28°) + the 60mm carriage + its ~15mm rest gap to the Z carriage
+XSLIDE_Z_BAR_LEN = 510 # Z (tilt) slide bar cut length (mm) — 444mm max Z take-up inside the rail-depth combined limit (worst 40°+17°) + the 54mm carriage + its rest offset outside the film edge
+XSLIDE_X_BAR_LEN = 375 # X (swing) slide bar cut length (mm) — 291mm max X take-up inside the rail-depth combined limit (worst ~8°+27.5°) + the 60mm carriage + its ~15mm rest gap to the Z carriage
 XSLIDE_UHMW_T = 3.2    # UHMW self-lube pad thickness (mm, 1/8") between carriage and bar bearing faces
 XSLIDE_GIB_W  = 12     # adjustable gib width (mm) — brass-tipped taper strip on one bar edge (stock brass flat-bar width; 5mm-cut-rule exempt)
 XSLIDE_GIB_T  = 6.35   # gib thickness (mm) = 1/4"
@@ -225,10 +225,12 @@ UJOINT_OD     = 19.05  # yoke OD (mm) = 0.75" nominal (0.745" actual)
 UJOINT_LEN    = 68.3   # overall length (mm) = 2.690"
 UJOINT_YOKE_L = 34.2   # single-yoke length (mm) = 1.345" — reserved (catalog spec; the U-joint is shown in-assembly on Sheets 3/9, not as a standalone dimensioned part)
 UJOINT_ANGLE  = 45     # max operating angle per side (deg)
-# COMBINED tilt + swing limit (published 2026-12-12): the U-joint bend at a combined pose is acos(cos t · cos s), so
-# cos(tilt)·cos(swing) ≥ cos(UJOINT_ANGLE). Single-axis limits stay MAX_TILT_DEG / MAX_SWING_DEG.
-MAX_SWING_AT_FULL_TILT = math.floor(math.degrees(math.acos(math.cos(math.radians(UJOINT_ANGLE)) / math.cos(math.radians(MAX_TILT_DEG)))))   # 22°
-MAX_TILT_AT_FULL_SWING = math.floor(math.degrees(math.acos(math.cos(math.radians(UJOINT_ANGLE)) / math.cos(math.radians(MAX_SWING_DEG)))))   # 36°
+# COMBINED tilt + swing limit (published 2026-12-12) — set by RAIL DEPTH: with the plane centred at mid-rail, every
+# corner's skate must stay on its rail (FP_Y_MIN..FP_Y) for the rigid pose incl. its in-plane twist. The U-joint bend
+# (UJOINT_ANGLE) stays below ~43° inside this range, so it never binds. Values are the 0.5° grid limit; the
+# film_plane_poses.py gate recomputes them from the exact pose and fails if they drift.
+MAX_SWING_AT_FULL_TILT = 17.0   # max swing (°) at MAX_TILT_DEG
+MAX_TILT_AT_FULL_SWING = 6.5    # max tilt (°) at MAX_SWING_DEG
 UJOINT_STUB_OD = 9.53  # 3/8" 304 stub-shaft OD (mm) — matches bore (parts.py fp-stub-shaft)
 # RETENTION (J3/J4): 3/8" KEYWAY bore (3/32×3/64 key) + set screw — the stub is keyed (anti-rotation)
 # and the joint's set screw locks it axially. Needle-bearing, stainless, 45° confirmed (2026-08-13).

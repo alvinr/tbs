@@ -134,6 +134,7 @@ DIAG_IMAGE_FILES = [
     "film-plane-distortion-r3.png",
     "film-plane-distortion-r4.png",
     "film-plane-distortion-r5.png",
+    "film-plane-distortion-r6.png",
     "film-plane-distortion-summary.png",
     "pinhole-disc-holder-sheet1.png",
     "pinhole-disc-holder-sheet2.png",

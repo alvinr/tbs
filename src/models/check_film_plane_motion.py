@@ -193,9 +193,11 @@ def main():
         json.dump(data, open(a.dump, "w"))
     parts = data["g"]
     ang = lambda mx: sorted({round(mx * k / max(1, math.ceil(mx / a.step)), 1) for k in range(-math.ceil(mx / a.step), math.ceil(mx / a.step) + 1)})
+    from film_plane_poses import on_rails
     poses = [(t, s) for t in ang(MAX_TILT_DEG) for s in ang(MAX_SWING_DEG)          # inside the published combined limit:
-             if math.cos(math.radians(t)) * math.cos(math.radians(s)) >= math.cos(math.radians(UJOINT_ANGLE)) - 1e-9]   # U-joint bend ≤ UJOINT_ANGLE
-    print(f"model={data['title']}  poses={len(poses)} (tilt ±{MAX_TILT_DEG}°, swing ±{MAX_SWING_DEG}°, combined bend ≤ {UJOINT_ANGLE}°)")
+             if on_rails(abs(t), abs(s))                                             # every skate on its rail (rail depth)
+             and math.cos(math.radians(t)) * math.cos(math.radians(s)) >= math.cos(math.radians(UJOINT_ANGLE)) - 1e-9]
+    print(f"model={data['title']}  poses={len(poses)} (tilt ±{MAX_TILT_DEG}°, swing ±{MAX_SWING_DEG}°, inside the rail-depth combined limit)")
     bad = 0
     for mode in ("worst", "even"):
         for tag in TAGS:

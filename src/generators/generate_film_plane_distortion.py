@@ -19,14 +19,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import os
-from tbs_constants import FP_W, FP_H, DIAGRAMS_DIR
+from tbs_constants import FP_IMAGE_W, FP_IMAGE_H, DIAGRAMS_DIR
 from tbs_title_block import title_block
 from tbs_constants import DISTORTION_DPI
 from tbs_constants import PH_F  # noqa: E402
-from film_plane_poses import RENDERS, corners, pinhole_distance, render_edges  # noqa: E402
+from film_plane_poses import RENDERS, corners, pinhole_distance, render_edges, pose  # noqa: E402
 
-FILM_L = FP_W
-FILM_H = FP_H
+FILM_L = FP_IMAGE_W   # the image is the muslin inside the frame
+FILM_H = FP_IMAGE_H
 F_NOM  = PH_F
 
 # Cyanotype palette for renders
@@ -225,11 +225,10 @@ def project_onto_tilted_plane(center, tilt_deg, swing_deg, scene_func, D,
 
     s_in = (u - 0.5) * FILM_L                  # in-plane coordinates on the rigid plane
     t_in = (v_img - 0.5) * FILM_H
-    ct, st = np.cos(np.radians(tilt_deg)), np.sin(np.radians(tilt_deg))
-    cs, ss = np.cos(np.radians(swing_deg)), np.sin(np.radians(swing_deg))
-    F_X = s_in * cs
-    F_Y = t_in * ct
-    F_Z = pinhole_distance(center) - t_in * st + s_in * ss
+    _twist, p, q, R = pose(tilt_deg, swing_deg)   # exact rigid pose, incl. a combined pose's in-plane twist + shift
+    F_X = R[0][0] * s_in + R[0][2] * t_in + p
+    F_Y = R[2][0] * s_in + R[2][2] * t_in + q
+    F_Z = pinhole_distance(center) + R[1][0] * s_in + R[1][2] * t_in
 
     # Broadcast all grids to full (out_h, out_w) before projection
     F_X = np.broadcast_to(F_X, (out_h, out_w)).copy()
@@ -320,8 +319,8 @@ def render_summary():
     """Grid comparing every render pose on the checker scene."""
     n = len(RENDERS)
     ncols = 3
-    nrows = 2
-    fig, axes = plt.subplots(nrows, ncols, figsize=(16, 8))
+    nrows = -(-n // ncols)
+    fig, axes = plt.subplots(nrows, ncols, figsize=(16, 4 * nrows))
     fig.patch.set_facecolor("white")
 
     for i, (label, name, center, tilt, swing, desc) in enumerate(RENDERS):

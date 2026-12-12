@@ -14,7 +14,7 @@ file** — a release must not ship without a changelog entry:
 
 1. Make sure **[Unreleased]** captures everything since the last tag.
 2. Promote it: rename `## [Unreleased]` → `## [X.Y] — YYYY-MM-DD` and start a fresh empty
-- Film-plane combined tilt + swing limit published: cos(tilt)·cos(swing) ≥ cos 45° (the U-joint's bend rating), e.g. 40° tilt with up to 22° swing; the input stubs spin so the plane can twist in its own plane. The 3D whole-plane demos show three positions, plus a new tilt + swing demo with every joint staying connected.
+- Film-plane combined tilt + swing limit published — set by rail depth: 40° tilt allows up to 17° swing, 28° swing up to 6.5° tilt (table in the film-plane report). The input stubs spin so the plane can twist in its own plane. The 3D whole-plane demos show three positions, plus a new tilt + swing demo with every joint staying connected; the distortion renders use the real image size and add a combined render.
 - Film-plane corner rebuilt so the plane can tilt and swing at full range together: the green Z and purple X ways now sit outside the frame's sweep (frame 4158 × 1992mm, ways 545 / 420mm), the U-joint bends in the click demos, and Sheet 9 is drawn from the 3D corner.
    **[Unreleased]** above it.
 3. Commit, tag, and create the GitHub release from that section's notes.

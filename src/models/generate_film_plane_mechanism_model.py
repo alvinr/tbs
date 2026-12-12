@@ -809,7 +809,7 @@ def plane_pose(tilt, swing, cxr, czr):
             if -min(lo) <= min(hi):                                     # a shift exists that keeps every corner inward
                 sh = min(max(sh, -min(lo)), min(hi))
             shift.append((sh, min(min(lo) + sh, min(hi) - sh), max(max(lo) + sh, max(hi) - sh)))
-        feasible = all(f[1] >= -1.0 for f in shift)
+        feasible = all(f[1] >= -3.0 for f in shift)                   # ≤3mm outward sits in the slides' rest clearance
         score = (not feasible, max(f[2] for f in shift))
         if best is None or score < best[0]:
             best = (score, phi, shift[0][0], shift[1][0], M)

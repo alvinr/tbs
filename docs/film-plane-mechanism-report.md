@@ -49,7 +49,7 @@ The four-corner mechanism provides tilt, swing and back focus. Corners are label
 | **Tilt (bottom)** | BL + BR together | 100–2,262mm | Perspective convergence, keystone |
 | **Swing (left)** | TL + BL together | 100–2,262mm | Left-right perspective skew |
 | **Swing (right)** | TR + BR together | 100–2,262mm | Left-right perspective skew |
-| **Compound (limited)** | Tilt + swing together | 100–2,262mm | Combined tilt+swing within the U-joint bend limit (below); the plane twists a few degrees in its own plane, taken up by the spinning input stubs |
+| **Compound (limited)** | Tilt + swing together | 100–2,262mm | Combined tilt+swing within the rail-depth limit (below); the plane twists a few degrees in its own plane, taken up by the spinning input stubs |
 | **Back focus** | All 4 together | 100–2,262mm | Uniform magnification change |
 
 **Maximum tilt angle** (single-axis): **<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->°** — set by the cross-slide Z travel (245mm); the depth rails alone would allow ~65°.
@@ -77,7 +77,7 @@ Each corner of the film plane frame rides on its own carriage assembly - driven 
 - **4 depth rails** — 3×1½" (76×38mm) **6061-T6 aluminum U-channel** — its yield exceeds annealed 304 so strength holds, the ~1mm sag over 2.36m is optically irrelevant at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, and flatness is carried by the ACM backing — one at each corner, running wall-to-wall (<!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm) along the optical axis. An acetal skate rides inside each; sliding it sets that corner's **depth** (focus / back-focus). The **right** rails are permanently flanged to their wall seats; each **left** rail has a removable section that lifts out for transport. Every rail, removable section and stub included, is cut from one 8 ft stick with no length splice, so the skate rolls on an unbroken channel.
 - **4 acetal skates** — a 4-wheel skate per corner: **Ø32 acetal load rollers** gravity-seated on the channel's bottom flange plus **Ø20 keeper rollers** captive under the top flange, all on **Ø10 304 axles**, carrying the corner's carriage plate.
 - **12 cam clamps** — three per corner. Each corner is slid by hand into position, then a **cam-lever rail brake** locks the skate to the U-channel — there are no leadscrews. The lock holds for the exposure and for transport.
-- **8 corner cross-slides** — a **Z (tilt)** slide plus an **X (swing)** slide at each corner, each a **304 stainless flat bar (¼"×1½")** captured on **UHMW self-lube pads** with an adjustable brass-tip **gib**. The Z slide (~345mm) and X slide (~365mm) absorb the in-plane arc travel that a **rigid** rotation forces on each corner (≈245mm in Z at max tilt, ≈257mm in X at max swing — the bar length = that travel + the carriage, so it can reach the full ±40°/±28°), so the film plane stays a **fixed-size flat rectangle** instead of stretching; the gib drag holds the gravity-loaded vertical axis while the clamp is set.
+- **8 corner cross-slides** — a **Z (tilt)** slide plus an **X (swing)** slide at each corner, each a **304 stainless flat bar (¼"×1½")** captured on **UHMW self-lube pads** with an adjustable brass-tip **gib**. The Z slide (510mm) and X slide (375mm) absorb the in-plane travel that a **rigid** rotation forces on each corner — up to 444mm in Z and 291mm in X anywhere inside the rail-depth tilt + swing limit (§5); the bar length = that travel + the carriage + its rest offset. Both slides run **outside** the frame's swept footprint (the frame turns about each U-joint), so the film plane stays a **fixed-size flat rectangle** instead of stretching; the gib drag holds the gravity-loaded vertical axis while the clamp is set.
 - **Film plane frame** — welded 2"×2"×1/8" plain-6061 aluminum angle, kept as an **expendable part** (bare 6061 corrodes slowly in the splash-not-immersed cyanotype zone, so the angle is replaced when it pits; the ACM backing carries the flatness), a **FIXED-SIZE rigid rectangle, <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm -->mm × <!-- BEGIN fact:film_plane_height_mm -->1,857<!-- END fact:film_plane_height_mm -->mm** (rail span × film-plane height). Each corner connects to its cross-slide stack through a **single universal joint** (Belden SSNBUJ750x3/8KB, stainless, with an integral factory boot). The U-joint supplies the two angular degrees of freedom (tilt + swing) while the cross-slides supply the translation. The joint bolts to the frame through a **304 stainless corner gusset** (a flat ¼" L-plate, detailed below) and to the X-slide carriage on 3/8" 304 stub shafts held in McMaster 4040N12 supports (see Sheet 3). Together they let the rigid plane tilt and swing without the frame ever changing size. The following diagrams show the range of movements of the film plane.
 
 ![Sheet 1 — Plan view](assets/film-plane-sheet1.png)
@@ -173,26 +173,40 @@ The color assembly/mechanism views come first; the monochrome single-part dimens
 The plane stays flat at all times, so it is always a single tilt **or** swing (or a limited combination). Corner depths below are about the **mid-rail center (1,181mm)** — add the focus offset to reposition the whole plane. Film height is **constant**.
 
 <!-- BEGIN filmpose:pose-table -->
-| Config | Name | TL | TR | BL | BR | Tilt | Swing | Film Height |
-|--------|------|----|----|----|----|------|-------|-------------|
-| C0 | Flat | 1181 | 1181 | 1181 | 1181 | 0° | 0° | 2,094mm |
-| C1 | Mild tilt | 981 | 981 | 1381 | 1381 | 11° | 0° | 2,094mm |
-| C2 | Strong tilt | 634 | 634 | 1728 | 1728 | 31.5° | 0° | 2,094mm |
-| C3 | Max tilt | 508 | 508 | 1854 | 1854 | 40° | 0° | 2,094mm |
-| C4 | Mild swing | 929 | 1433 | 929 | 1433 | 0° | 6.6° | 2,094mm |
-| C5 | Strong swing | 430 | 1932 | 430 | 1932 | 0° | 20° | 2,094mm |
-| C6 | Max swing | 151 | 2211 | 151 | 2211 | 0° | 28° | 2,094mm |
+| Config | Name | TL | TR | BL | BR | Tilt | Swing | In-plane twist |
+|--------|------|----|----|----|----|------|-------|----------------|
+| C0 | Flat | 1181 | 1181 | 1181 | 1181 | 0° | 0° | +0.0° |
+| C1 | Mild tilt | 994 | 994 | 1366 | 1366 | 11° | 0° | +0.0° |
+| C2 | Strong tilt | 666 | 666 | 1684 | 1684 | 31.5° | 0° | +0.0° |
+| C3 | Max tilt | 546 | 546 | 1797 | 1797 | 40° | 0° | +0.0° |
+| C4 | Mild swing | 943 | 1418 | 943 | 1418 | 0° | 6.6° | +0.0° |
+| C5 | Strong swing | 471 | 1886 | 471 | 1886 | 0° | 20° | +0.0° |
+| C6 | Max swing | 205 | 2147 | 205 | 2147 | 0° | 28° | +0.0° |
+| C7 | Max tilt + swing | 108 | 970 | 1370 | 2232 | 40° | 17° | -7.6° |
+| C8 | Max swing + tilt | 107 | 2047 | 305 | 2245 | 6.5° | 28° | -0.2° |
 
-*Depths in mm from the pinhole wall, about the mid-rail center (1,181mm). Each corner sits at 1,181 ∓ (FP_H/2)·sin(tilt) for tilt, or 1,181 ∓ (FP_W/2)·sin(swing) for swing (FP_H = 2,094, FP_W = 4,389): a rigid rotation about the plane center. Rail positions: left X=260mm, right X=4,649mm.*
+*Skate depths in mm from the pinhole wall, about the mid-rail center (1,181mm): the depth of each corner's U-joint for the rigid plane turned about its center. A combined pose (C7, C8) also turns the plane a few degrees in its own plane so every corner moves inward on its cross-slides; the spinning U-joint input stubs allow it. Combined poses stay inside the rail-depth limit (§5). Rail positions: left X=260mm, right X=4,649mm.*
 <!-- END filmpose:pose-table -->
 
-**Combined tilt+swing limit:** each corner's U-joint bends by acos(cos tilt · cos swing), and the joint is rated to <!-- BEGIN fact:ujoint_max_angle -->45<!-- END fact:ujoint_max_angle -->°, so a combined setting must keep **cos(tilt) · cos(swing) ≥ cos <!-- BEGIN fact:ujoint_max_angle -->45<!-- END fact:ujoint_max_angle -->°**. At full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt the swing is limited to <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->22<!-- END fact:film_plane_max_swing_at_full_tilt -->°; at full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing the tilt is limited to <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->36<!-- END fact:film_plane_max_tilt_at_full_swing -->°. Inside this limit the corners all move inward on their cross-slides, and the motion check (`check_film_plane_motion.py`) passes at every corner. At a combined setting the rigid plane also rotates a few degrees in its own plane (−8.5° at <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° + <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->22<!-- END fact:film_plane_max_swing_at_full_tilt -->°); each corner's U-joint input stub turns in its spin bushing to allow it.
+**Combined tilt+swing limit — set by rail depth:** the plane is centered at mid-rail and turns as a rigid body, so at a combined setting one corner's skate runs out of rail first. At full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt the swing is limited to <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->°; at full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing the tilt is limited to <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->6.5<!-- END fact:film_plane_max_tilt_at_full_swing -->°. Inside this range every corner moves inward on its cross-slides, the U-joint bend stays below its <!-- BEGIN fact:ujoint_max_angle -->45<!-- END fact:ujoint_max_angle -->° rating, and the motion check (`check_film_plane_motion.py`) passes at every corner. A combined setting also turns the plane a few degrees in its own plane; each corner's U-joint input stub turns in its spin bushing to allow it.
+
+<!-- BEGIN filmpose:combined-limit -->
+| Tilt | Max swing | | Swing | Max tilt |
+|---|---|---|---|---|
+| 0° | 28° | | 28° | 6.5° |
+| 10° | 26.5° | | 25° | 13° |
+| 20° | 22° | | 20° | 25.5° |
+| 30° | 18.5° | | 15° | 40° |
+| 40° | 17° | | 10° | 40° |
+
+*Plane centered at mid-rail (1,181mm), corners following the U-joints exactly (incl. the in-plane twist). Rail travel 100–2,262mm sets the limit; the U-joint bend stays inside its rating.*
+<!-- END filmpose:combined-limit -->
 
 ---
 
 ## 6. Optical Distortion Summary
 
-The rigid plane on a checker grid at D = 8 m, in six poses (R0–R5): flat at the far wall and at mid-rail, a mild and the maximum tilt, and a mild and the maximum swing. Each pose is a flat tilt or swing; a rigid plane cannot twist.
+The rigid plane on a checker grid at D = 8 m, in seven poses (R0–R6): flat at the far wall and at mid-rail, a mild and the maximum tilt, a mild and the maximum swing, and tilt + swing together at the rail-depth limit. The plane stays flat in every pose; at the combined pose it also turns a few degrees in its own plane, so the image sits slightly rotated against the film edges.
 
 ![Distortion summary](assets/film-plane-distortion-summary.png)
 

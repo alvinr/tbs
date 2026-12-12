@@ -362,6 +362,8 @@
 
 ![Film Plane Distortion — R5 Max swing](assets/film-plane-distortion-r5.png)
 
+![Film Plane Distortion — R6 Max tilt + swing](assets/film-plane-distortion-r6.png)
+
 ![Film Plane Distortion — Summary Grid](assets/film-plane-distortion-summary.png)
 
 ---

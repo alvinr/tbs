@@ -311,7 +311,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
   - **Pure tilt:** TL + TR to one depth, BL + BR to another.
   - **Pure swing:** TL + BL together, TR + BR together.
   - **Back focus:** all four by the same amount.
-  - **Compound (limited):** a coordinated set of four depths, within cos(tilt) · cos(swing) ≥ cos <!-- BEGIN fact:ujoint_max_angle -->45<!-- END fact:ujoint_max_angle -->° (full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt allows <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->22<!-- END fact:film_plane_max_swing_at_full_tilt -->° swing; full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing allows <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->36<!-- END fact:film_plane_max_tilt_at_full_swing -->° tilt) — [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
+  - **Compound (limited):** a coordinated set of four depths, inside the rail-depth limit (full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt allows <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->° swing; full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing allows <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->6.5<!-- END fact:film_plane_max_tilt_at_full_swing -->° tilt) — the table in [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
 - [ ] 1.9.4 — Check all four **cam clamps** are locked.
 
 ## 5. Phase 2 — Loading the Image Plane

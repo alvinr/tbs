@@ -12,7 +12,7 @@ in the [Pinhole Disc Holder](pinhole-disc-holder-report.md) carrier. Focus is se
 travel ([Film Plane Report](film-plane-mechanism-report.md)). Why the exposure drops is derived in
 [Lens vs Pinhole Exposure](lens-vs-pinhole-exposure.md).
 
-**Camera:** f = <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm (pinhole to the film racked fully back), pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->); active image <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,862<!-- END fact:film_plane_height_mm -->mm
+**Camera:** f = <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm (pinhole to the film racked fully back), pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->); active image <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,857<!-- END fact:film_plane_height_mm -->mm
 (<!-- BEGIN fact:film_plane_width_ftin -->13'3"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'1"<!-- END fact:film_plane_height_ftin -->). Cyanotype baseline (Ware New Cyanotype on muslin, full sun): ~30–45 min.
 
 ---

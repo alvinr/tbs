@@ -26,7 +26,7 @@ film_x = −X · f / D        film_y = −Y · f / D
 
 The image is inverted and mirror-reversed.
 
-The plane is a fixed-size rigid rectangle, <!-- BEGIN fact:film_frame_width_mm -->4,186<!-- END fact:film_frame_width_mm --> × <!-- BEGIN fact:film_frame_height_mm -->2,002<!-- END fact:film_frame_height_mm -->mm, that rotates about its center. Take
+The plane is a fixed-size rigid rectangle, <!-- BEGIN fact:film_frame_width_mm -->4,186<!-- END fact:film_frame_width_mm --> × <!-- BEGIN fact:film_frame_height_mm -->1,997<!-- END fact:film_frame_height_mm -->mm, that rotates about its center. Take
 in-plane coordinates s (across the width) and t (up the height), both measured from the plane center, and
 a center at distance z₀ from the pinhole. A tilt θ and a swing φ place each film point at:
 

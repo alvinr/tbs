@@ -182,7 +182,7 @@ XSLIDE_STROKE   = 300   # specified linear cross-slide travel per axis (mm) — 
 XSLIDE_BAR_W = 38.1    # cross-slide flat-bar width (mm) = 1-1/2"
 XSLIDE_BAR_T = 6.35    # cross-slide flat-bar thickness (mm) = 1/4"
 XSLIDE_Z_BAR_LEN = 545 # Z (tilt) slide bar cut length (mm) — holds full tilt AND swing together: the corner takes up ~469mm in Z at 40°+28° (best in-plane twist) + the 54mm carriage + its rest offset outside the film edge (2026-12-12; was 345 for single-axis)
-XSLIDE_X_BAR_LEN = 460 # X (swing) slide bar cut length (mm) — ~344mm X take-up at 40°+28° + the 60mm carriage + its ~40mm rest gap to the Z carriage (U-joint FP_UJ_INSET inside the frame corner) (2026-12-12; was 365 for single-axis)
+XSLIDE_X_BAR_LEN = 430 # X (swing) slide bar cut length (mm) — ~344mm X take-up at 40°+28° + the 60mm carriage + its ~15mm rest gap to the Z carriage (U-joint FP_UJ_INSET inside the frame corner) (2026-12-12; was 365 for single-axis)
 XSLIDE_UHMW_T = 3.2    # UHMW self-lube pad thickness (mm, 1/8") between carriage and bar bearing faces
 XSLIDE_GIB_W  = 12     # adjustable gib width (mm) — brass-tipped taper strip on one bar edge (stock brass flat-bar width; 5mm-cut-rule exempt)
 XSLIDE_GIB_T  = 6.35   # gib thickness (mm) = 1/4"
@@ -191,10 +191,10 @@ XSLIDE_CARR_WALL = 8   # cross-slide carriage wall thickness (mm) around the bar
 # not turn with it (green Z bar + Z carriage, purple X bar + X carriage) sits OUTSIDE the frame's swept footprint
 # for full tilt AND full swing together — sized + gated by src/models/check_film_plane_motion.py.
 FP_FRAME_SIDE_CLR  = 56   # frame side edge inboard of the skate carriage line (mm) — the green Z bar + Z carriage live here
-FP_FRAME_BOT_RAISE = 90   # film BOTTOM edge above RAIL_OFF_BOT (mm) — the bottom purple X bar + X carriage live under it, above the walkway
-FP_XBAR_GAP        = 52   # film top/bottom edge → near face of the purple X bar (mm) — clears the frame sweep at tilt+swing
+FP_FRAME_BOT_RAISE = 95   # film BOTTOM edge above RAIL_OFF_BOT (mm) — the bottom purple X bar + X carriage live under it, above the walkway
+FP_XBAR_GAP        = 62   # film top/bottom edge → near face of the purple X bar (mm) — clears the frame sweep at tilt+swing
 XSLIDE_CARR_LEN    = 60   # cross-slide carriage length along its bar (mm)
-FP_UJ_INSET        = 50   # U-joint centre inboard of the frame corner, both ways (mm) — the stub bores through solid corner plate
+FP_UJ_INSET        = 25   # U-joint centre inboard of the frame corner, both ways (mm) — on the 2in frame leg's centreline; the stub passes through the frame in-plane leg + the corner plate, leaving the film window clear
 FP_RAIL_X_R_TRIM   = 25   # right rail line pulled 25mm inboard of FP_X_R to clear the IBC frame (mm)
 FP_CARRIAGE_INSET  = FP_RAIL_FLANGE // 2 + 14  # 33 — skate carriage line, inboard of the rail centre (mm)
 FP_FRAME_X_L = FP_X_L + FP_CARRIAGE_INSET + FP_FRAME_SIDE_CLR                       # 363 — film-frame LEFT edge X

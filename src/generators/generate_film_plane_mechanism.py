@@ -1938,7 +1938,7 @@ def _corner_inside(ax, tag):
     leader(ax, xc[1] + xc[4], xc[3] + xc[6] / 2, lx, ly(4), "X carriage + 304 hanger → 4040N12 → U-joint\nat the frame corner (Section B)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, fcx + 25, fz + sz * 420, lx, ly(5), "film frame (2x2 6061) + ACM — turns with the plane", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     fb0 = sp["frame_bolts"][0]
-    leader(ax, fb0[1], fb0[3], lx, ly(6), f"CORNER BRACKET — 304 ¼in L-plate flat on the frame back (Sheet 16): J5 4× M6 to BOTH\nframe members; the U-joint output stub bores through it {FP_UJ_INSET}mm in from the corner", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, fb0[1], fb0[3], lx, ly(6), f"CORNER BRACKET — 304 ¼in L-plate flat on the frame back (Sheet 16): J5 4× M6 to BOTH\nframe members; the U-joint output stub bores through the frame leg + bracket, {FP_UJ_INSET}mm in from the corner", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     ax.set_title(("A1 — TOP-LEFT" if not is_bot else "A2 — BOTTOM-LEFT") + " corner from INSIDE, looking at the back wall\n(X × Z, to scale; right-hand corners mirror)",
                  fontsize=6.6, fontweight="bold", color=OUT, loc="left", **FONT)
 
@@ -1980,7 +1980,7 @@ def _corner_side_section(ax):
     leader(ax, pu[2] + 3, pu[3] + pu[6] - 6, y1 - 60, fz + 112, "purple X way (end-on) in the X carriage", fs=4.8, color=C_SWING, font=FONT, bbox=LBL_BG)
     leader(ax, ty + 3, fz - 60, y0 + 2, fz - 60, "CORNER BRACKET — 304 ¼in L-plate\nflat on the frame back (Sheet 16)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, ty, fz - CORNER_PLATE_HOLE_P0, y0 + 2, fz - CORNER_PLATE_HOLE_P0 - 8, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame member)", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
-    leader(ax, ty + 8, jz, y0 + 2, jz + 30, "output stub THROUGH the bracket; countersunk\ncap screw from the frame side + keyed into\nthe U-joint output yoke (set screw)", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
+    leader(ax, ty + 8, jz, y0 + 2, jz + 30, "output stub THROUGH the frame leg + bracket;\ncountersunk cap screw from the frame face +\nkeyed into the U-joint output yoke (set screw)", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
     ax.annotate("", xy=(y0 + 4, fz + 125), xytext=(y0 + 34, fz + 125), arrowprops=dict(arrowstyle="-|>", color=DIM, lw=1.2))
     ax.text(y0 + 38, fz + 125, "TO PINHOLE", fontsize=5.2, color=DIM, va="center", **FONT)
     ax.set_title(f"B — SECTION through the TOP-LEFT U-joint, {FP_UJ_INSET}mm inside the frame corner (Yd × Z, to scale)\nZ way + carriage ghosted — they sit outboard of this cut", fontsize=6.6, fontweight="bold", color=OUT, loc="left", **FONT)
@@ -2003,8 +2003,8 @@ def sheet9():
         "the ACM by magnets — Sheet 6). At each corner the angle bolts to a 304 SS CORNER PLATE "
         "(steel, not the expendable aluminum: the U-joint funnels the whole corner load into a few bolts — "
         "too concentrated for 6061 — and stainless matches the 303 SS U-joint in the wet zone).",
-        f"The corner plate carries a single U-JOINT (Belden SSNBUJ750x3/8KB) {FP_UJ_INSET}mm inside the frame corner, its output "
-        "stub bored through the plate's solid corner square. Its input stub is "
+        f"The corner plate carries a single U-JOINT (Belden SSNBUJ750x3/8KB) {FP_UJ_INSET}mm inside the frame corner, on the 2in leg's "
+        "centreline: its output stub bores through the frame in-plane leg + the plate, so the film window stays clear. Its input stub is "
         "clamped by a 4040N12 whose base (parallel to the stub) bolts to a 304 hanger on the X (SWING) carriage. "
         "The frame TURNS about the U-joint, so nothing that stays put sits behind the frame: the purple X way runs "
         f"{FP_XBAR_GAP}mm OUTSIDE the film top/bottom edge and the green Z way runs OUTBOARD of the frame side edge "

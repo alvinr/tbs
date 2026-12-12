@@ -29,7 +29,7 @@ One thing up front. This isn't an installation that resembles a camera. It's a c
 
 | Parameter | Value |
 |-----------|-------|
-| Image plane (active) | <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,862<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:film_plane_width_ftin -->13'3"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'1"<!-- END fact:film_plane_height_ftin -->) |
+| Image plane (active) | <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,857<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:film_plane_width_ftin -->13'3"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'1"<!-- END fact:film_plane_height_ftin -->) |
 | Container interior | <!-- BEGIN fact:container_interior_length_mm -->5,893<!-- END fact:container_interior_length_mm --> × <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm (~19'4" × 7'10") |
 | Image area | ~<!-- BEGIN fact:image_area_sqft -->81<!-- END fact:image_area_sqft --> sq ft |
 | Focal length | <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm (container interior depth) |
@@ -38,7 +38,7 @@ One thing up front. This isn't an installation that resembles a camera. It's a c
 | Baseline exposure | ~30–45 min (Ware New Cyanotype on muslin, f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, full sun — no reciprocity correction) |
 | Process | Cyanotype (Ware formula) — water-based, non-toxic, no silver |
 | Per-print cost | ~<!-- BEGIN costing:summary-perprint -->$28<!-- END costing:summary-perprint --> |
-| 50-print run | ~<!-- BEGIN costing:summary-50run -->$1,410<!-- END costing:summary-50run --> |
+| 50-print run | ~<!-- BEGIN costing:summary-50run -->$1,400<!-- END costing:summary-50run --> |
 
 ---
 

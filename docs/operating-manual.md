@@ -90,7 +90,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 | Tier (per print) | Ferric ammonium oxalate (dry) | Part A water (warm) | mixed strength | For 50 prints |
 |---|---|---|---|---|
 | Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->182<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->9.1<!-- END costing:om-amfe-kg-lean --> kg |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->274<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->13.7<!-- END costing:om-amfe-kg-standard --> kg** |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->272<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->13.6<!-- END costing:om-amfe-kg-standard --> kg** |
 | Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->546<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->27.3<!-- END costing:om-amfe-kg-rich --> kg |
 
 - [ ] 0.2.1 — Heat the water to 50–60°C (a kettle left 2 minutes after boiling).
@@ -107,7 +107,7 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 | Tier (per print) | Potassium ferricyanide | Part B water |
 |---|---|---|
 | Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->60<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->92<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L** |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->90<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L** |
 | Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->182<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L |
 
 - [ ] 0.3.1 — Weigh the potassium ferricyanide into a second jug.
@@ -129,7 +129,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] 0.4.6 — 18" foam rollers + 2 roller trays (one set per coat)
 - [ ] 0.4.7 — 4" foam brushes (edges)
 - [ ] 0.4.8 — Spray bottle (low-humidity misting, §2.3)
-- [ ] 0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,046<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,862<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
+- [ ] 0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,046<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,857<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
 - [ ] 0.4.10 — Light-safe bag for the muslin
 
 **Measurement**
@@ -356,7 +356,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 ### 2.4 Mix the Working Sensitizer
 **At the chemistry prep shelf, under the safelight.**
 
-| For 1 print (<!-- BEGIN fact:image_area_m2 -->7.53<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
+| For 1 print (<!-- BEGIN fact:image_area_m2 -->7.51<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
 |------------------------|--------|
 | Part A | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L |
 | Part B | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L |

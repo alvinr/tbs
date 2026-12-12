@@ -30,7 +30,7 @@ All prices USD.
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
 
-*Line 9 (printmaking chemistry) is the **Mike Ware New Cyanotype** recipe (ferric ammonium oxalate sensitizer) with the corrected ~$300 substrate, re-summed into the TOTAL: **Low = Lean ⅓-Ware (~<!-- BEGIN costing:run-lean -->$1,040<!-- END costing:run-lean -->), High = Rich full-Ware (~<!-- BEGIN costing:run-rich -->$2,520<!-- END costing:run-rich -->)**, working default Standard ½-Ware (~<!-- BEGIN costing:run-standard -->$1,410<!-- END costing:run-standard -->). The tier is pinned by the [Sensitizer Trials](sensitizer-trials.md); the TOTAL spans that Lean–Rich range (<!-- BEGIN costing:run-lean -->$1,040<!-- END costing:run-lean -->–<!-- BEGIN costing:run-rich -->$2,520<!-- END costing:run-rich -->), narrowing once a tier is locked.*
+*Line 9 (printmaking chemistry) is the **Mike Ware New Cyanotype** recipe (ferric ammonium oxalate sensitizer) with the corrected ~$300 substrate, re-summed into the TOTAL: **Low = Lean ⅓-Ware (~<!-- BEGIN costing:run-lean -->$1,040<!-- END costing:run-lean -->), High = Rich full-Ware (~<!-- BEGIN costing:run-rich -->$2,520<!-- END costing:run-rich -->)**, working default Standard ½-Ware (~<!-- BEGIN costing:run-standard -->$1,400<!-- END costing:run-standard -->). The tier is pinned by the [Sensitizer Trials](sensitizer-trials.md); the TOTAL spans that Lean–Rich range (<!-- BEGIN costing:run-lean -->$1,040<!-- END costing:run-lean -->–<!-- BEGIN costing:run-rich -->$2,520<!-- END costing:run-rich -->), narrowing once a tier is locked.*
 
 ---
 
@@ -52,13 +52,13 @@ Where each part lives in the container — the pinhole wall between the left and
 <!-- BEGIN parts:zones -->
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
-| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 121 | $6,315–$6,980 |
+| pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 121 | $6,303–$6,968 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 63 | $6,374–$8,004 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 86 | $5,477–$6,159 |
 | far-walkway | the film-plane wall, up to the far walkway | 38 | $4,783–$5,143 |
 | center | the processing tray + spray bar, print tools + process consumables | 56 | $2,702–$3,369 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 43 | $6,133–$8,910 |
-| **Total** | | **407** | **$31,784–$38,563** |
+| **Total** | | **407** | **$31,772–$38,552** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -121,9 +121,9 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Item | Qty | Supplier | Systems | Zones | Est. cost |
 |------|-----|----------|---------|-------|-----------|
-| [Ferric ammonium oxalate](https://artcraftchemicals.com/products/ferric-ammonium-oxalate-part-1684?variant=42896857825527) | 13.7 kg | Artcraft Chemicals | chemistry | pinhole-wall | $880 |
-| [Potassium ferricyanide](https://artcraftchemicals.com/products/potassium-ferricyanide-part-1275) | 4.6 kg | Artcraft Chemicals | chemistry | pinhole-wall | $235 |
-| **chemistry-reagents subtotal** | | | | | **$1,114** |
+| [Ferric ammonium oxalate](https://artcraftchemicals.com/products/ferric-ammonium-oxalate-part-1684?variant=42896857825527) | 13.6 kg | Artcraft Chemicals | chemistry | pinhole-wall | $873 |
+| [Potassium ferricyanide](https://artcraftchemicals.com/products/potassium-ferricyanide-part-1275) | 4.5 kg | Artcraft Chemicals | chemistry | pinhole-wall | $230 |
+| **chemistry-reagents subtotal** | | | | | **$1,103** |
 
 ### container
 
@@ -592,7 +592,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Online Metals | 6 | aluminum, stainless-sheet, steel-structural | $1,229–$1,939 |
 | Grainger | 6 | aluminum, bearings-motion, fasteners-hardware, seals-gaskets, steel-structural | $1,441 |
 | Renogy | 5 | electrical-distribution, electrical-power | $1,167–$1,305 |
-| Artcraft Chemicals | 2 | chemistry-reagents | $1,114 |
+| Artcraft Chemicals | 2 | chemistry-reagents | $1,103 |
 | American Grating | 1 | plastics-sheet | $830–$1,050 |
 | Commercial tilt-bed hire | 1 | fabrication-labor | $300–$800 |
 | The Cary Company | 2 | plumbing-fittings | $677 |

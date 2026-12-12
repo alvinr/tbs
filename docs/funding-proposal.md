@@ -20,7 +20,7 @@ Not a reference to a camera. Not a metaphor. A working, optically precise, trans
 ## 2. Project Overview
 
 ### What
-TBS-001 is a 20-foot ISO shipping container converted into a functional large-format pinhole camera. The pinhole (about <!-- BEGIN fact:pinhole_diameter_in -->0.085<!-- END fact:pinhole_diameter_in --> in / <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm, precision laser-drilled, stainless steel) sits at one face of the container. The image plane — a stretched cotton muslin surface spanning roughly <!-- BEGIN fact:film_plane_width_feet -->13<!-- END fact:film_plane_width_feet --> × <!-- BEGIN fact:film_plane_height_feet -->6<!-- END fact:film_plane_height_feet --> feet (the active <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,862<!-- END fact:film_plane_height_mm -->mm film zone) — sits on the other face. Every exposure produces a latent cyanotype image on approximately <!-- BEGIN fact:image_area_sqft -->81<!-- END fact:image_area_sqft --> square feet of fabric, developed in plain water.
+TBS-001 is a 20-foot ISO shipping container converted into a functional large-format pinhole camera. The pinhole (about <!-- BEGIN fact:pinhole_diameter_in -->0.085<!-- END fact:pinhole_diameter_in --> in / <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm, precision laser-drilled, stainless steel) sits at one face of the container. The image plane — a stretched cotton muslin surface spanning roughly <!-- BEGIN fact:film_plane_width_feet -->13<!-- END fact:film_plane_width_feet --> × <!-- BEGIN fact:film_plane_height_feet -->6<!-- END fact:film_plane_height_feet --> feet (the active <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,857<!-- END fact:film_plane_height_mm -->mm film zone) — sits on the other face. Every exposure produces a latent cyanotype image on approximately <!-- BEGIN fact:image_area_sqft -->81<!-- END fact:image_area_sqft --> square feet of fabric, developed in plain water.
 
 ![TBS-001 Container Floor Plan](assets/container-floorplan.png)
 
@@ -73,7 +73,7 @@ frame takes 30 to 45 minutes in full sun. In a landscape, clouds drift and leave
 ### Chemistry
 Cyanotype uses the **Mike Ware New Cyanotype formula** — ferric ammonium oxalate and potassium ferricyanide. Neither requires DEA registration or hazmat shipping, and no compound in the process is classified as a carcinogen. The collected wash water is non-hazardous and leaves through a liquid-waste hauler. Development is plain cold water. The chemistry is mixed on-site; the substrate (unbleached cotton muslin) is coated by brush or roller in two wet-on-wet coats, dried, and loaded in darkness. The Ware formula is 4–8× more UV-sensitive than the classical Herschel formula, reducing baseline exposure from ~2 hours to ~30–45 minutes in full sun.
 
-Per-print cost: approximately <!-- BEGIN costing:fund-perprint -->$28<!-- END costing:fund-perprint --> (chemistry + fabric + water) at the Standard sensitizer strength — ranging <!-- BEGIN costing:fund-perprint-range -->$21–50<!-- END costing:fund-perprint-range --> by tier, to be pinned by post-build sensitizer trials. A 50-print run costs approximately <!-- BEGIN costing:fund-50run -->$1,410<!-- END costing:fund-50run -->. By comparison, the next cheapest alternative (gum bichromate) costs ~$103 per print and depends on bulk dichromate as its primary sensitizer, with full hazmat handling and disposal.
+Per-print cost: approximately <!-- BEGIN costing:fund-perprint -->$28<!-- END costing:fund-perprint --> (chemistry + fabric + water) at the Standard sensitizer strength — ranging <!-- BEGIN costing:fund-perprint-range -->$21–50<!-- END costing:fund-perprint-range --> by tier, to be pinned by post-build sensitizer trials. A 50-print run costs approximately <!-- BEGIN costing:fund-50run -->$1,400<!-- END costing:fund-50run -->. By comparison, the next cheapest alternative (gum bichromate) costs ~$103 per print and depends on bulk dichromate as its primary sensitizer, with full hazmat handling and disposal.
 
 ### Water System
 A self-contained three-circuit water system — Blue (wash), Brown (recycle), and Black (waste) — provides off-grid processing capability. Four 1,000L IBC totes in a 2×2 stack, 12V DC pumps, check valves on all external lines, and a 3-stage filtration skid. Capacity: ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full prints between resupply. Water recycling: the three-stage filter train extends usable supply by approximately 40%. Power: 12V DC from a 100Ah LiFePO4 battery (expandable to 200Ah with an optional second pack; ~2–3 prints per charge), with a 600W solar array for field recharging — the system is solar-positive in sun, so it runs indefinitely — plus shore-power input for overnight top-up.
@@ -86,7 +86,7 @@ The container moves by commercial hire tilt-bed truck. No CDL is required for th
 ## 6. Budget and Use of Funds
 All figures are drawn from the [full cost breakdown](project-cost-breakdown.md). Per-item procurement details with supplier URLs are in the [master shopping list](master-shopping-list.md). Three funding levels are presented to allow partial or phased support.
 
-### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$37,855<!-- END costing:fund-l1-total -->, Standard scenario)
+### Level 1 — Core Build (~<!-- BEGIN costing:fund-l1-total -->$37,845<!-- END costing:fund-l1-total -->, Standard scenario)
 Everything required to operate the camera for a first deployment. Figures are the Standard (Mid) column of the [cost breakdown](project-cost-breakdown.md); Low–High scenarios span ~<!-- BEGIN costing:fund-scenario-span -->$31,000–$48,000<!-- END costing:fund-scenario-span -->.
 
 <!-- BEGIN costing:funding-level1 -->
@@ -105,9 +105,9 @@ Everything required to operate the camera for a first deployment. Figures are th
 | Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $1,796 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $1,282 |
 | Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + tap trunk extension) | $301 |
-| Cyanotype chemistry + muslin substrate (50-print run, Standard tier) | $1,410 |
+| Cyanotype chemistry + muslin substrate (50-print run, Standard tier) | $1,400 |
 | Contingency (10%) | ~$3,440 |
-| **Level 1 total** | **~$37,855** |
+| **Level 1 total** | **~$37,845** |
 <!-- END costing:funding-level1 -->
 
 ### Level 2 — First Deployment (+$1,025–2,750)
@@ -130,7 +130,7 @@ Video documentation, process photography, and initial publication:
 | Publication design (zine or catalog, print run) | $500–1,500 |
 | **Level 3 total** | **~$2,000–5,000** |
 
-**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$40,880–45,605<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation.
+**Combined (Levels 1+2+3):** ~<!-- BEGIN costing:fund-combined -->$40,870–45,595<!-- END costing:fund-combined --> for a complete first-year program with three public deployments, 50-print edition, and full documentation.
 
 ## 7. Timeline
 A 12-month build and deployment program:
@@ -185,7 +185,7 @@ My practice since has moved between classical portraiture and abstract color in 
 |-----------|-------|
 | Container | 20ft ISO standard (6,058 × 2,438 × 2,591mm exterior) |
 | Focal length | <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm |
-| Image plane (active) | <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,862<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:film_plane_width_ftin -->13'3"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'1"<!-- END fact:film_plane_height_ftin -->) |
+| Image plane (active) | <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,857<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:film_plane_width_ftin -->13'3"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'1"<!-- END fact:film_plane_height_ftin -->) |
 | Container interior | 5,893 × 2,388mm (~19'4" × 7'10") |
 | Image area | ~<!-- BEGIN fact:image_area_sqft -->81<!-- END fact:image_area_sqft --> sq ft |
 | Optimal pinhole | Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (Rayleigh formula, λ=550nm) |

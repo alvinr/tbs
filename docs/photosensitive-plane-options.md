@@ -12,7 +12,7 @@ selected process** (§12). Per-print costs of the alternatives are in [Process C
 the cyanotype procurement is the [Chemistry Shopping List](chemistry-shopping-list.md); coating, loading and
 development are the [Operating Manual](operating-manual.md).
 
-**Image:** <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,862<!-- END fact:film_plane_height_mm -->mm (<!-- BEGIN fact:film_plane_width_ftin -->13'3"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'1"<!-- END fact:film_plane_height_ftin -->), ~<!-- BEGIN fact:image_area_sqft -->81<!-- END fact:image_area_sqft --> sq ft (<!-- BEGIN fact:image_area_m2 -->7.53<!-- END fact:image_area_m2 --> m²), at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> (f = <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm, pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm).
+**Image:** <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,857<!-- END fact:film_plane_height_mm -->mm (<!-- BEGIN fact:film_plane_width_ftin -->13'3"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'1"<!-- END fact:film_plane_height_ftin -->), ~<!-- BEGIN fact:image_area_sqft -->81<!-- END fact:image_area_sqft --> sq ft (<!-- BEGIN fact:image_area_m2 -->7.51<!-- END fact:image_area_m2 --> m²), at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> (f = <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm, pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm).
 
 ### 1.1 The Speed Problem
 
@@ -120,7 +120,7 @@ Science Museum, 1999; [New Cyanotype process](https://www.mikeware.co.uk/mikewar
 ### 3.3 Coverage on Muslin
 
 About **120 ml/m² per coat** (sources range 100–180; [Sensitizer Trials T1](sensitizer-trials.md) measures it on
-the project's pre-washed muslin). Double-coated for density, that is ~2.2 L of mixed sensitizer per <!-- BEGIN fact:image_area_m2 -->7.53<!-- END fact:image_area_m2 --> m²
+the project's pre-washed muslin). Double-coated for density, that is ~2.2 L of mixed sensitizer per <!-- BEGIN fact:image_area_m2 -->7.51<!-- END fact:image_area_m2 --> m²
 print — fabric takes up several times what rod-coated paper does.
 
 ### 3.4 Substrate
@@ -303,8 +303,8 @@ photographic look short of film.
 
 **Source:** [Ilford photographic paper](https://www.ilfordphoto.com/photographic-paper); ISO: [Renner (2009)](https://openlibrary.org/search?q=Renner+Pinhole+Photography).
 
-**Coverage:** ⌈<!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> / 1,270⌉ = **4 strips** <!-- BEGIN fact:film_plane_height_mm -->1,862<!-- END fact:film_plane_height_mm -->mm long, with **3 seams**. A 30.5 m roll yields
-⌊30,500 / <!-- BEGIN fact:film_plane_height_mm -->1,862<!-- END fact:film_plane_height_mm -->⌋ = 16 strips — **4 images per roll**.
+**Coverage:** ⌈<!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> / 1,270⌉ = **4 strips** <!-- BEGIN fact:film_plane_height_mm -->1,857<!-- END fact:film_plane_height_mm -->mm long, with **3 seams**. A 30.5 m roll yields
+⌊30,500 / <!-- BEGIN fact:film_plane_height_mm -->1,857<!-- END fact:film_plane_height_mm -->⌋ = 16 strips — **4 images per roll**.
 
 **Processing (per image):** developer (Dektol 1:2) 12–15 L, stop bath (1% acetic acid) 5 L, rapid fixer
 15–20 L, in floor trays; the chemistry is reusable with replenishment.

@@ -174,7 +174,7 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
     ss_y0 = uj_y1 + 2
     ss_z = sorted((jout(SHAFT_SUPPORT_AXIS_H), jout(SHAFT_SUPPORT_AXIS_H - SHAFT_SUPPORT_H)))
     hz = sorted((jout(SHAFT_SUPPORT_AXIS_H), out(FP_XBAR_GAP - W)))
-    hy0 = py0 + bar_t + W
+    hy0 = ss_y0                                          # hanger in line with the 4040N12 body — kept back, clear of the frame's corner sweep
     parts = {
         "corner_plate":  ("lshape", fcx, ty, fz, CORNER_PLATE_LEG, CORNER_PLATE_CUT, T, C_STEEL, (cin, sz)),
         "output_stub":   ("cyl", jx, ty - 3, jz, st_r, (uj_y0 + 3) - (ty - 3), None, C_STEEL, "y"),
@@ -184,7 +184,7 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
         "input_stub":    ("cyl", jx, uj_y1 - 15, jz, st_r, 30, None, C_STEEL, "y"),
         "shaft_support": ("box", jx - SHAFT_SUPPORT_L / 2, ss_y0, ss_z[0], SHAFT_SUPPORT_L, SHAFT_SUPPORT_T, SHAFT_SUPPORT_H, C_STEEL, None),
         "hanger":        ("box", jx - SHAFT_SUPPORT_L / 2, hy0, hz[0], SHAFT_SUPPORT_L, ss_y0 + SHAFT_SUPPORT_T - hy0, hz[1] - hz[0], C_STEEL, None),
-        "x_carriage":    ("box", jx - XSLIDE_CARR_LEN / 2, py0 - W, car_z[0], XSLIDE_CARR_LEN, bar_t + 2 * W, car_z[1] - car_z[0], C_CAR, None),
+        "x_carriage":    ("box", jx - XSLIDE_CARR_LEN / 2, py0 - W, car_z[0], XSLIDE_CARR_LEN, ss_y0 + SHAFT_SUPPORT_T - (py0 - W), car_z[1] - car_z[0], C_CAR, None),   # deepened to meet the hanger
         "z_carriage":    ("box", *xr(inb + cin * 22, zc_in)[:1], gy0 - W, car_z[0], abs(zc_in - (inb + cin * 22)), py0 + bar_t + W - (gy0 - W), car_z[1] - car_z[0], C_CAR, None),
         "green":         ("box", min(g_in, g_out), gy0, min(g_top, g_end), bar_t, bar_w, XSLIDE_Z_BAR_LEN, C_TILT, None),
         "purple":        ("box", px[0], py0, pz[0], px[1], bar_t, bar_w, C_SWING, None),

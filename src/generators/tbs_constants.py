@@ -2008,6 +2008,13 @@ C_WALL         = "#C0C0C8"   # container walls (lighter than C_STEEL so walls re
 C_HINGE_PANEL  = "#C8C8C0"   # hinge panel body (generic / schematic block)
 C_WOOD         = "#C9A36B"   # plywood — fan-mount band + equipment panel (rev11 material legend)
 C_PLASTIC      = "#6E8CA0"   # 1/8″ HDPE panel skins + B2 bay (rev11; differentiates plastic from wood)
+# Film-plane corner mechanism — shared by the 3D model and the 2D sheets so the two read alike
+C_FP_FRAME     = "#8FB0C8"   # film-plane 2x2 6061 angle frame
+C_FP_TILT      = "#2E8B57"   # green Z (tilt) way
+C_FP_SWING     = "#7B5EA7"   # purple X (swing) way
+C_FP_CARRIAGE  = "#C04010"   # skate carriage plate, X + Z carriages, Z-bar spacer
+C_FP_UJOINT    = "#FFC000"   # U-joint yokes (gold)
+C_FP_UHMW      = "#C9B78F"   # polymer: spin bushing, UHMW pads
 C_FILM         = "#2060A0"   # film plane / muslin
 C_PINHOLE_EQ   = "#CC6600"   # pinhole aperture
 C_FAN          = "#A0A0A8"   # fans (A and B)

@@ -29,7 +29,7 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_TRAVEL, XSLIDE_X_TRAVEL, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, UJOINT_LEN, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z
 from tbs_constants import PH_D, PH_FNO  # noqa: E402
-from tbs_constants import FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, UJOINT_OD, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1  # noqa: E402
+from tbs_constants import MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, UJOINT_OD, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1  # noqa: E402
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
 from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL_STOCK_LEN, RAIL_LEN, FP_CORNER_SEAT_BOLT_D, FP_CORNER_SEAT_BOLT_N, SKATE_ROLLER_W, SKATE_AXLE_LEN, XSLIDE_GIB_T, XSLIDE_CARR_WALL, XSLIDE_STROKE, UJOINT_STUB_OD, DIBOND_T
@@ -55,15 +55,9 @@ PINHOLE = "#CC6600"   # pinhole aperture (orange, visible on white)
 # ── Corner-detail palette (ported from the retired generate_corner_detail.py) ──
 # Sheets 3 (corner detail) & 4 (U-joint sections) use this richer, color-coded set.
 OUT     = "#1A1A1A"   # outlines / bold text
-C_CAR   = "#C04010"   # depth carriage (red)
-C_TILT  = "#2E8B57"   # vertical (tilt) slide — green
-C_SWING = "#7B5EA7"   # horizontal (swing) slide — purple
-C_UJ    = "#C8D8E8"   # U-joint body (light blue)
-C_PIN   = "#B07010"   # pins / set screws (gold)
-C_FRAME = "#8FB0C8"   # film-frame angle
+C_PIN   = "#B07010"   # pins / set screws (bronze — distinct from the gold U-joint)
 C_PANEL = "#1F3B66"   # film-plane panel ghost
 C_CLAMP = "#3A3A40"   # cam-clamp body
-C_POLY  = "#C9B78F"   # self-lube UHMW pad (tan)
 C_ACET  = "#ECE7DA"   # acetal roller (natural off-white)
 C_ACM   = "#E4E0D6"   # ACM backing board (warm grey)
 C_MUSLIN = "#D4B896"  # muslin fabric (warm tan)
@@ -76,6 +70,7 @@ H = C_HGT   # interior height
 from tbs_constants import WALL_T
 from tbs_constants import CONTAINER_WALL_SHEET_T, WALL_SLEEVE_OD, WALL_SLEEVE_ID
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_STEEL
+from tbs_constants import C_FP_CARRIAGE as C_CAR, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_UJOINT as C_UJ, C_FP_FRAME as C_FRAME, C_FP_UHMW as C_POLY  # noqa: E402 — same colours as the 3D model
 
 # Carriage travel limits (100mm clearance each end)
 D_NEAR = 100
@@ -1070,7 +1065,7 @@ def _stub_carrier(ax):
     spin bushing pressed into the 3/8in 304 hanger plate, and the set-screw collar behind it. The stub TURNS
     in the bushing — the third (twist) axis that combined tilt + swing needs; the yoke face and the collar
     hold it axially. The output end is fixed (keyed + set screw) through the frame leg + corner plate."""
-    ax.set_xlim(-6, 62); ax.set_ylim(-34, 40); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-6, 62); ax.set_ylim(-34, 66); ax.set_aspect("equal"); ax.axis("off")
     r, fl, T, cw, co = UJOINT_STUB_OD / 2, SPIN_BUSH_FLANGE_T, FP_HANGER_T, SHAFT_COLLAR_W, SHAFT_COLLAR_OD / 2
     y_uj, y_b = 0, 0.5
     y_h = y_b + fl; y_c = y_h + T + 0.5
@@ -1086,11 +1081,13 @@ def _stub_carrier(ax):
     ax.add_patch(plt.Rectangle((y_c + cw / 2 - 1.2, co), 2.4, 3, fc=C_PIN, ec=OUT, lw=0.4, zorder=7))         # collar set screw
     draw_dim_h(ax, y_h, y_h + T, -FP_HANGER_W / 2 - 4, f"{FP_HANGER_T}mm", fs=4.6, font=FONT, above=False)
     draw_dim_h(ax, y_c, y_c + cw, co + 9, f"{SHAFT_COLLAR_W}mm", fs=4.6, font=FONT)
-    leader(ax, y_b + fl / 2, SPIN_BUSH_FLANGE_OD / 2, 2, 32, "flanged polymer bushing (3/8in ID) — the stub\nTURNS here; flange = thrust face vs the yoke", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, y_h + T / 2, -14, 28, -30, f"304 hanger {FP_HANGER_T}mm plate → X carriage", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, y_b + fl / 2, SPIN_BUSH_FLANGE_OD / 2, 14, 46, "flanged polymer bushing (3/8in ID) — PRESS-FIT in the\nhanger bore (it does not turn); the stub TURNS inside it;\nflange = thrust face against the yoke", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    ax.add_patch(plt.Rectangle((y_h, FP_HANGER_W / 2), T, 9, fc=C_STEEL, ec=OUT, lw=1.0, zorder=5))
+    ax.plot([y_h - 2, y_h + T / 2, y_h + T / 2, y_h + T + 2], [FP_HANGER_W / 2 + 9, FP_HANGER_W / 2 + 11, FP_HANGER_W / 2 + 7, FP_HANGER_W / 2 + 9], color=OUT, lw=0.8, zorder=6)
+    leader(ax, y_h + T / 2, -14, 28, -30, f"304 hanger {FP_HANGER_T}mm plate — continues up to the X carriage\n(seated in its notch, 2× M5 flat-head — Sheet 9)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, y_c + cw, co - 3, 40, 22, "set-screw collar\n(McMaster 6462K14)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    ax.text(-6, 40, "INPUT STUB → HANGER (spin bearing)", fontsize=6.5, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
-    ax.text(-6, 35.5, "section along the stub, to scale; yoke at left", fontsize=5.0, color=DIM, ha="left", va="top", **FONT)
+    ax.text(-6, 66, "INPUT STUB → HANGER (spin bearing)", fontsize=6.5, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
+    ax.text(-6, 61.5, "section along the stub, to scale; yoke at left", fontsize=5.0, color=DIM, ha="left", va="top", **FONT)
 
 
 def _rail_band(ax, y0, ylen, z0, z1, fc, z=4):
@@ -1416,8 +1413,7 @@ def sheet6():
     )
     C_TAPE = "#3C3C44"
     C_MAG = "#B03A2E"
-    edge_x = (FP_W - MUSLIN_CUT_W) / 2          # frame edge → muslin edge, left/right
-    edge_z = (FP_H - MUSLIN_CUT_H) / 2          # frame edge → muslin edge, top/bottom
+    edge_x = edge_z = MUSLIN_FRAME_INSET         # frame edge → muslin edge, all four sides (muslin lies on the ACM)
     fig = plt.figure(figsize=(16, 9))
     fig.patch.set_facecolor(BG)
 
@@ -1832,9 +1828,7 @@ def _fpm():
 
 
 C_RAIL_AL = "#C8D8E8"   # 6061 depth-rail section
-C_ZCAR = "#BFE3CB"   # Z (tilt) carriage — light green
-C_XCAR = "#D8C8EE"   # X (swing) carriage — light purple
-SLIDE_FILL = {"green": C_TILT, "purple": C_SWING, "z_carriage": C_ZCAR, "x_carriage": C_XCAR, "z_spacer": "#B8B8B8",
+SLIDE_FILL = {"green": C_TILT, "purple": C_SWING, "z_carriage": C_CAR, "x_carriage": C_CAR, "z_spacer": C_CAR,
               "hanger": C_STEEL, "spin_bush": C_POLY, "collar": "#8A8A90", "ujoint_out": C_UJ, "ujoint_in": C_UJ, "input_stub": C_STEEL,
               "output_stub": C_STEEL, "corner_plate": C_STEEL}
 
@@ -1844,7 +1838,10 @@ def _proj(spec, view):
     kind, x, y, z, a, b, c, _col, axis = spec
     if kind == "uprism":                                  # plan profile a extruded +Z by c
         xs, ys = [p[0] for p in a], [p[1] for p in a]
-        return [("rect", (min(xs), z, max(xs) - min(xs), c))] if view == "xz" else [("rect", (min(ys), z, max(ys) - min(ys), c))]
+        if view == "xz":
+            return [("rect", (min(xs), z, max(xs) - min(xs), c))]
+        floor = sorted(set(ys))[1]                        # cut through the middle: the notch is open, solid only to its floor
+        return [("rect", (min(ys), z, floor - min(ys), c))]
     if kind == "box":
         return [("rect", (x, z, a, c))] if view == "xz" else [("rect", (y, z, b, c))]
     if kind == "lshape":
@@ -1950,7 +1947,7 @@ def _corner_side_section(ax):
     ax.add_patch(plt.Rectangle((ty - 50, fz - 3), 50, 3, fc=C_FRAME, ec=OUT, lw=0.8, zorder=5))
     ax.add_patch(plt.Rectangle((ty - 3, fz - 50), 3, 50, fc=C_FRAME, ec=OUT, lw=0.8, zorder=5))
     ax.add_patch(plt.Rectangle((ty, fz - 120), 4, 120, fc=C_ACM, ec=OUT, lw=0.6, zorder=4))
-    for key in ("corner_plate", "output_stub", "ujoint_out", "ujoint_in", "input_stub", "spin_bush", "hanger", "collar", "x_carriage", "purple"):
+    for key in ("corner_plate", "output_stub", "ujoint_out", "ujoint_in", "input_stub", "spin_bush", "x_carriage", "hanger", "collar", "purple"):
         _draw_proj(ax, _proj(sp[key], "yz"), SLIDE_FILL[key], z=6 + (key in ("ujoint_out", "ujoint_in", "purple")))
     for hb in sp["hanger_bolts"][:1]:                    # M5 flat-head, countersunk in the plate back, into the carriage boss
         _draw_proj(ax, _proj(hb, "yz"), C_PIN, z=9)
@@ -2279,10 +2276,11 @@ def sheet13():
     axC.add_patch(Rectangle((70, 60), 6, 26, fc=STRUCT, ec=OUT, lw=1.0, zorder=3))       # container wall
     axC.add_patch(Rectangle((64, 58), 6, 30, fc=C_STEEL, ec=OUT, lw=1.0, zorder=4))      # seat / end plate
     axC.add_patch(Rectangle((20, 66), 44, 14, fc=STRUCT2, ec=OUT, lw=1.1, zorder=3))     # rail (broken off)
-    for i in range(FP_CORNER_SEAT_BOLT_N):
-        by = 61 + i * 8
-        axC.add_patch(Rectangle((60, by - 1.2), 18, 2.4, fc=C_BOLT, ec=OUT, lw=0.4, zorder=6))
-    leader(axC, 67, 73, 40, 90, f"M{FP_CORNER_SEAT_BOLT_D}×{FP_CORNER_SEAT_BOLT_N} into wall seat\n(saddle fab — Sheet 18)", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
+    for by in (61.5, 84.5):                                                             # 2 rows (above + below the rail), 2 bolts each — side view
+        axC.add_patch(Rectangle((64, by - 1.2), 14, 2.4, fc=C_BOLT, ec=OUT, lw=0.4, zorder=6))     # shank through seat + wall
+        axC.add_patch(Rectangle((61.5, by - 2.4), 2.5, 4.8, fc=C_BOLT, ec=OUT, lw=0.5, zorder=7))  # hex head, inner face of the seat
+        axC.add_patch(Rectangle((76, by - 2.2), 2.5, 4.4, fc=C_BOLT, ec=OUT, lw=0.5, zorder=7))    # nut, outside the wall
+    leader(axC, 70, 84.5, 40, 92, f"{FP_CORNER_SEAT_BOLT_N}× M{FP_CORNER_SEAT_BOLT_D} through seat + wall, 2 above +\n2 below the rail (saddle fab — Sheet 18)", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
     leader(axC, 22, 73, 6, 84, "rail END butts the seat/flange inner face", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
     # drop-in-left end (bottom half)
     axC.text(2, 44, "DROP-IN — left rail (BL/TL): transport lift-out at the cut", fontsize=6.6, fontweight="bold", color=OUT, ha="left", **FONT)

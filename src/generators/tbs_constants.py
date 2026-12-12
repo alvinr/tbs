@@ -194,6 +194,14 @@ FP_FRAME_SIDE_CLR  = 70   # frame side edge inboard of the skate carriage line (
 FP_FRAME_BOT_RAISE = 100  # film BOTTOM edge above RAIL_OFF_BOT (mm) — the bottom purple X bar + X carriage live under it, above the walkway
 FP_XBAR_GAP        = 62   # film top/bottom edge → near face of the purple X bar (mm) — clears the frame sweep at tilt+swing
 XSLIDE_CARR_LEN    = 60   # cross-slide carriage length along its bar (mm)
+FP_RAIL_X_R_TRIM   = 25   # right rail line pulled 25mm inboard of FP_X_R to clear the IBC frame (mm)
+FP_CARRIAGE_INSET  = FP_RAIL_FLANGE // 2 + 14  # 33 — skate carriage line, inboard of the rail centre (mm)
+FP_FRAME_X_L = FP_X_L + FP_CARRIAGE_INSET + FP_FRAME_SIDE_CLR                       # 363 — film-frame LEFT edge X
+FP_FRAME_X_R = FP_X_R - FP_RAIL_X_R_TRIM - FP_CARRIAGE_INSET - FP_FRAME_SIDE_CLR    # 4521 — film-frame RIGHT edge X
+FP_FRAME_Z0  = RAIL_OFF_BOT + FP_FRAME_BOT_RAISE                                    # 260 — film-frame BOTTOM edge Z
+FP_FRAME_Z1  = FP_FILM_TOP                                                          # 2252 — film-frame TOP edge Z
+FP_FRAME_W   = FP_FRAME_X_R - FP_FRAME_X_L                                          # 4158 — film-frame outer width
+FP_FRAME_H   = FP_FRAME_Z1 - FP_FRAME_Z0                                            # 1992 — film-frame outer height
 # McMaster 4040N12 base-mount shaft support (datasheet eng-specs/4040N12_…PDF): base PARALLEL to the stub.
 SHAFT_SUPPORT_L      = 44.45   # base length across the shaft (mm) = 1.75"
 SHAFT_SUPPORT_T      = 9.65    # thickness along the shaft (mm) = 0.38"

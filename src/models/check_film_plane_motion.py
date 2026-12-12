@@ -11,7 +11,7 @@ steps the plane through tilt × swing about that corner's U-joint centre, testin
 an oriented-box separating-axis test.
 
 Each part near a corner is put in one group by its name:
-  FRAME  — rotates with the plane: film frame angles, ACM, muslin, corner plate, output stub, frame bolts
+  FRAME  — rotates with the plane: film frame angles, ACM, muslin, corner plate, output stub + U-joint output yoke, frame bolts
   JOINT  — rides the U-joint, no rotation: U-joint, input stub, 4040N12, X-carriage hanger, X (swing) carriage
   ZCAR   — rides the joint in Z only: Z (tilt) carriage, X (purple) bar
   FIXED  — stays with the depth rail / walls: everything else (Z bar + spacer, skate, carriage plate, rail, saddles)
@@ -56,11 +56,12 @@ walk.call(m.entities, Geom::Transformation.new)
 TAGS = ("TL", "TR", "BL", "BR")
 DEMO = re.compile(r"Movement|whole plane|\(\d+,\d+\)|LABEL|Labels", re.I)
 FRAME_SHARED = re.compile(r"^(Film frame 2x2|Film-plane ACM|Film Plane Screen)")
-FRAME_CORNER = re.compile(r"^(Corner plate|Output stub|Frame-corner bolt)")
+FRAME_CORNER = re.compile(r"^(Corner plate|Output stub|Frame-corner bolt|U-joint output yoke)")
 JOINT = re.compile(r"^(U-joint|Input stub|4040N12|X-carriage hanger|X \(swing\) carriage)")
 ZCAR = re.compile(r"^(Z \(tilt\) carriage|Horizontal X)")
 DESIGNED = [("Output stub", "U-joint"),        # the U-joint flexes about the output stub by design
             ("Corner plate", "U-joint"),       # its output yoke turns WITH the plate (1mm gap); only the input half stays put
+            ("U-joint output yoke", "U-joint input yoke"),   # the two yokes flex about the joint centre
             ("Z (tilt) carriage", "Vertical Z"), ("Z (tilt) carriage", "Z-bar spacer")]   # the Z carriage rides its way
 REGION = 450                                   # mm around the U-joint centre that can meet this corner's frame
 
@@ -132,8 +133,7 @@ def check_corner(parts, tag, mode, tol, poses):
     uj = [p for p in parts if p["n"].startswith("U-joint") and tag_of(p["n"]) == tag and "boot" not in p["n"]]
     if not uj:
         return None
-    b = uj[0]
-    C = [(b["mn"][i] + b["mx"][i]) / 2 for i in range(3)]
+    C = [(min(p["mn"][i] for p in uj) + max(p["mx"][i] for p in uj)) / 2 for i in range(3)]
     cin = 1 if tag[1] == "L" else -1
     sz = 1 if tag[0] == "B" else -1
     groups = {"FRAME": [], "JOINT": [], "ZCAR": [], "FIXED": []}

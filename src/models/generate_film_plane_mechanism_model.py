@@ -53,17 +53,19 @@ from tbs_constants import (C_WID, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BR
                            UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN,
                            CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE,
                            FP_FRAME_SIDE_CLR, FP_FRAME_BOT_RAISE, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN,
-                           SHAFT_SUPPORT_L, SHAFT_SUPPORT_T, SHAFT_SUPPORT_H, SHAFT_SUPPORT_AXIS_H)   # film-plane builders moved from overview (Phase 1)
+                           SHAFT_SUPPORT_L, SHAFT_SUPPORT_T, SHAFT_SUPPORT_H, SHAFT_SUPPORT_AXIS_H,
+                           FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0)   # film-plane builders moved from overview (Phase 1)
 
 C_FRAME = "#8FB0C8"   # film-plane 2x2 6061 Al angle perimeter frame (the ACM backing is captured in it)
 C_TILT = "#2E8B57"   # vertical (Z) slide — TILT accommodation (green)
 C_SWING = "#7B5EA7"  # horizontal (X) slide — SWING accommodation (purple)
 C_CLAMP = "#3A3A40"  # cam rail-brake (fp-cam-clamp, McMaster 5128A63)
-C_POLY = "#D8D4C8"   # UHMW pad (cam-brake pinch face)
+C_POLY = "#D8D4C8"
+C_UJOINT = "#FFC000"  # U-joint yokes — bright gold so the pivot reads at a glance   # UHMW pad (cam-brake pinch face)
 
 # real container/film layout (mm) — sourced from tbs_constants via ov (no hardcoded copies)
 CH = ov.C_HGT                        # interior height
-X_L, X_R = ov.FP_X_L, ov.FP_X_R - 25   # right edge trimmed 25mm (+ a 35mm end-plate trim) to clear the IBC frame → FP_W 4499→4474
+X_L, X_R = ov.FP_X_L, ov.FP_X_R - FP_RAIL_X_R_TRIM   # right edge trimmed 25mm (+ a 35mm end-plate trim) to clear the IBC frame → FP_W 4499→4474
 FP_Y = ov.FP_Y                       # film depth from the pinhole wall (Y) — the NOMINAL throw (optics)
 FP_Y_PARK = ov.PIVOT_YD - 50         # 2237 — the film-plane ASSEMBLY is DRAWN parked 50mm forward (pinhole
                                      # side) of the hinge post (ov.PIVOT_YD=2287) for a clearer read. DISPLAY
@@ -90,14 +92,14 @@ WEB_T = FP_RAIL_WEB_T                # web (base) wall — 3.30mm
 # At the rail line (X_L/X_R) the full-height panel skewers the bottom weight beam (which straddles cx by
 # ±CW_BOT/2). Pulling each edge inboard to the carriage seats the corner IN its carrier (the frame bracket
 # already reaches here) and clears the bottom-beam inboard flange tip by HB_T+... ──
-CARRIAGE_INSET = CW_BOT / 2 + 14     # 33 — skate carriage line, inboard of the bottom (weight) beam by 14mm
+CARRIAGE_INSET = FP_CARRIAGE_INSET  # 33 — skate carriage line, inboard of the bottom (weight) beam by 14mm
 FILM_INSET = CARRIAGE_INSET + FP_FRAME_SIDE_CLR   # 103 — frame edge, inboard of the carriage line so the green Z bar sits OUTSIDE the frame sweep
-FCX_L = X_L + FILM_INSET             # 363 — film LEFT edge
-FCX_R = X_R - FILM_INSET             # 4521 — film RIGHT edge
+FCX_L = FP_FRAME_X_L                 # 363 — film LEFT edge
+FCX_R = FP_FRAME_X_R                 # 4521 — film RIGHT edge
 FP_W_CORNER = FCX_R - FCX_L          # 4408 — active image width once the panel sits in the carriers
 
 # ── vertical layout (mm) — bottom pinned by the walkway; top pinned by the ceiling (web-vertical fit) ──
-PZ0 = ov.RAIL_OFF_BOT + FP_FRAME_BOT_RAISE   # 260 — film BOTTOM edge; the bottom purple X bar + carriage fit under it, above the Z140 walkway
+PZ0 = FP_FRAME_Z0                    # 260 — film BOTTOM edge; the bottom purple X bar + carriage fit under it, above the Z140 walkway
 BUILD_BOT = ov.FP_RAIL_BUILD_BOT     # 110 — bottom channel centre → film-corner stack (weight-bearing carriage)
 GUIDE_GAP = ov.FP_RAIL_GUIDE_GAP     # 10 — top guide-follower gap (film top just below the web-vertical guide channel)
 PZ_HB_BOT = ov.FP_RAIL_ZC_BOT        # 270 — bottom channel WEB-centre (bottom flange @220 clears the deck; film hangs below)
@@ -178,7 +180,9 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
     parts = {
         "corner_plate":  ("lshape", fcx, ty, fz, CORNER_PLATE_LEG, CORNER_PLATE_CUT, T, C_STEEL, (cin, sz)),
         "output_stub":   ("cyl", fcx, ty - 3, fz, st_r, (uj_y0 + 3) - (ty - 3), None, C_STEEL, "y"),
-        "ujoint":        ("cyl", fcx, uj_y0, fz, uj_r, UJOINT_LEN, None, C_CROSS, "y"),
+        # the joint flexes at its centre: the OUTPUT yoke turns WITH the corner plate, the INPUT yoke stays on the stub
+        "ujoint_out":    ("cyl", fcx, uj_y0, fz, uj_r, UJOINT_LEN / 2, None, C_UJOINT, "y"),
+        "ujoint_in":     ("cyl", fcx, uj_y0 + UJOINT_LEN / 2, fz, uj_r, UJOINT_LEN / 2, None, C_UJOINT, "y"),
         "input_stub":    ("cyl", fcx, uj_y1 - 15, fz, st_r, 30, None, C_STEEL, "y"),
         "shaft_support": ("box", fcx - SHAFT_SUPPORT_L / 2, ss_y0, ss_z[0], SHAFT_SUPPORT_L, SHAFT_SUPPORT_T, SHAFT_SUPPORT_H, C_STEEL, None),
         "hanger":        ("box", fcx - SHAFT_SUPPORT_L / 2, hy0, hz[0], SHAFT_SUPPORT_L, ss_y0 + SHAFT_SUPPORT_T - hy0, hz[1] - hz[0], C_STEEL, None),
@@ -345,7 +349,8 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     # (hoisted to the top of corner() so the TR saddle can cope to the input stub).
     P.append(emit_slide(f"Vertical Z slide rail (TILT, green) {tag}", sp["green"]))
     P.append(emit_slide(f"Horizontal X slide rail (SWING, purple) {tag}", sp["purple"]))
-    P.append(emit_slide(f"U-joint (Belden SSNBUJ750x3/8KB, setscrew) {tag}", sp["ujoint"]))
+    P.append(emit_slide(f"U-joint output yoke (Belden SSNBUJ750x3/8KB) {tag}", sp["ujoint_out"]))
+    P.append(emit_slide(f"U-joint input yoke (Belden SSNBUJ750x3/8KB) {tag}", sp["ujoint_in"]))
     P.append(emit_slide(f"Input stub 3/8 (X slide → U-joint) {tag}", sp["input_stub"]))
     P.append(emit_slide(f"4040N12 304 shaft support (clamps input stub → X slide) {tag}", sp["shaft_support"]))
     P.append(emit_slide(f"X-carriage hanger 304 (4040N12 base → X carriage) {tag}", sp["hanger"]))
@@ -549,7 +554,7 @@ def movement(corner="BL", two_way=False):
         perp_slide,
         emit_slide(f"X (swing) carriage (Movement {corner})", sp["x_carriage"]),
         emit_slide(f"X-carriage hanger 304 (Movement {corner})", sp["hanger"], alpha=GHOST),
-        emit_slide(f"U-joint (Belden SSNBUJ750x3/8KB) (Movement {corner})", sp["ujoint"], alpha=GHOST),
+        emit_slide(f"U-joint input yoke (Movement {corner})", sp["ujoint_in"], alpha=GHOST),
         emit_slide(f"Input stub 3/8 (X slide → U-joint) (Movement {corner})", sp["input_stub"], alpha=GHOST),
         emit_slide(f"4040N12 304 shaft support (clamps stub → carrier) (Movement {corner})", sp["shaft_support"], alpha=GHOST),
     ]
@@ -566,6 +571,7 @@ def movement(corner="BL", two_way=False):
     panel = [
         emit_slide(f"304 SS corner plate (Movement {corner})", sp["corner_plate"], -px, -py, -pz),
         emit_slide(f"Output stub 3/8 (U-joint → corner plate) (Movement {corner})", sp["output_stub"], -px, -py, -pz),
+        emit_slide(f"U-joint output yoke (Movement {corner})", sp["ujoint_out"], -px, -py, -pz),
         draw.ruby_box(f"ACM film-panel corner — partial ghost (Movement {corner})", ax0 - px, FP_Y - py, az0 - pz, plen, 4, plen, color=C_PANEL, alpha=0.30),
         draw.ruby_box(f"Film frame 2x2 6061 — {hlbl} upstand (Movement {corner})", ax0 - px, yperp - py, hz_up - pz, plen, AL, AT, color=C_FRAME),
         draw.ruby_box(f"Film frame 2x2 6061 — {hlbl} in-plane leg (Movement {corner})", ax0 - px, yin - py, hz_in - pz, plen, AT, AL, color=C_FRAME),
@@ -701,9 +707,7 @@ def plane_frame(px, pz, yc):
         t = f"({int(fcx)},{int(fz)})"
         # U-joint + stubs + shaft support + frame bolt + corner plate — SHARED (corner_slide_parts), offset -centre
         sp = corner_slide_parts(cx, fcx, fz, cin, isb, yc, zc)
-        for key, lbl in (("ujoint", "U-joint (Belden SSNBUJ750x3/8KB)"), ("input_stub", "Input stub 3/8"),
-                         ("shaft_support", "4040N12 304 shaft support"), ("output_stub", "Output stub 3/8"),
-                         ("hanger", "X-carriage hanger 304"), ("x_carriage", "X (swing) carriage"),
+        for key, lbl in (("ujoint_out", "U-joint output yoke"), ("output_stub", "Output stub 3/8"),
                          ("corner_plate", "304 SS corner plate")):
             P.append(emit_slide(f"{lbl} {t}", sp[key], -px, -yc, -pz))
         P.extend(emit_slide(f"Frame-corner bolt M6 J5 {t}", fb, -px, -yc, -pz) for fb in sp["frame_bolts"])
@@ -735,9 +739,25 @@ def plane_carriage(cx, fz, zc, cin, isb, yc):
     sp = corner_slide_parts(cx, fcx, fz, cin, isb, yc, zc)
     P.append(emit_slide(f"Vertical Z cross-slide way (green) {t}", sp["green"]))
     P.append(emit_slide(f"Z-bar spacer J1 {t}", sp["z_spacer"]))
-    P.append(emit_slide(f"Z (tilt) carriage {t}", sp["z_carriage"]))
-    P.append(emit_slide(f"Horizontal X cross-slide way (purple) {t}", sp["purple"]))
     return "\n".join(P)
+
+
+def plane_zcar(cx, fcx, fz, zc, cin, isb, yc):
+    """Rides the green way: the Z carriage + the purple X way it carries (DC: Y roll + Z take-up)."""
+    sp = corner_slide_parts(cx, fcx, fz, cin, isb, yc, zc)
+    t = f"({int(fcx)},{int(fz)})"
+    return "\n".join([emit_slide(f"Z (tilt) carriage {t}", sp["z_carriage"]),
+                      emit_slide(f"Horizontal X cross-slide way (purple) {t}", sp["purple"])])
+
+
+def plane_joint(cx, fcx, fz, zc, cin, isb, yc):
+    """Rides the purple way: the U-joint INPUT yoke + input stub + 4040N12 + hanger + X carriage (DC: follows the
+    frame-corner travel X/Y/Z without turning; the output yoke turns with the frame, so the joint stays whole)."""
+    sp = corner_slide_parts(cx, fcx, fz, cin, isb, yc, zc)
+    t = f"({int(fcx)},{int(fz)})"
+    return "\n".join(emit_slide(f"{lbl} {t}", sp[key]) for key, lbl in (
+        ("ujoint_in", "U-joint input yoke"), ("input_stub", "Input stub 3/8"), ("shaft_support", "4040N12 304 shaft support"),
+        ("hanger", "X-carriage hanger 304"), ("x_carriage", "X (swing) carriage")))
 
 
 def whole_plane_dc(mode):
@@ -753,9 +773,25 @@ def whole_plane_dc(mode):
     tag = f"Plane {mode}"
     s = math.sin(math.radians(rot_val))
     car_ruby = ""
+    c = math.cos(math.radians(rot_val))
+    ujy = CORNER_PLATE_T + 1 + UJOINT_LEN / 2                # U-joint centre behind the frame datum
     for i, (cx, fcx, fz, zc, cin, isb) in enumerate(PLANE_CORNERS):
-        # the carriage rolls in Y to track its U-joint's Y as the frame rotates (swing: dx·sinθ; tilt: -dz·sinθ)
-        dyi = (fcx - cxr) * s if mode == "Swing" else -(fz - czr) * s
+        # where this corner's U-joint centre goes when the frame turns rot_val about the plane centre
+        ex, ey, ez = fcx - cxr, ujy, fz - czr
+        if mode == "Swing":
+            dxi, dyi, dzi = ex * c - ey * s - ex, ex * s + ey * c - ey, 0.0
+        else:
+            dxi, dyi, dzi = 0.0, ey * c - ez * s - ey, ey * s + ez * c - ez
+        for nm, body, frm in (("ZCar", plane_zcar(cx, fcx, fz, zc, cin, isb, yc), {"y": dyi, "z": dzi}),
+                              ("Joint", plane_joint(cx, fcx, fz, zc, cin, isb, yc), {"x": dxi, "y": dyi, "z": dzi})):
+            car_ruby += f'''
+{nm.lower()}{mode}{i} = model.definitions.add("Plane {nm} {mode} {i}")
+ents = {nm.lower()}{mode}{i}.entities
+{body}
+{nm.lower()}{mode}{i}_inst = plw{mode}.entities.add_instance({nm.lower()}{mode}{i}, Geom::Transformation.new)
+{nm.lower()}{mode}{i}_inst.name = "Plane {nm} {mode} {i}"; {nm.lower()}{mode}{i}_inst.layer = model.layers["{tag}"]
+[{nm.lower()}{mode}{i}, {nm.lower()}{mode}{i}_inst].each {{ |e| e.set_attribute(da, "_name", "Plane{nm}{mode}{i}"); e.set_attribute(da, "_lengthunits", "MILLIMETERS"); {"; ".join(f'e.set_attribute(da, "{a}", 0.0)' for a in frm)} }}
+''' + "".join(f'{nm.lower()}{mode}{i}_inst.set_attribute(da, "_{a}_formula", "WholePlane{mode}!move * {v:.2f}")\n' for a, v in frm.items())
         car_ruby += f'''
 car{mode}{i} = model.definitions.add("Plane carriage {mode} {i}")
 ents = car{mode}{i}.entities

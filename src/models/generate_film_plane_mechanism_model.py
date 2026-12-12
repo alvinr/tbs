@@ -49,7 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
-from tbs_constants import C_WID, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, SHAFT_SUPPORT_L, SHAFT_SUPPORT_T, SHAFT_SUPPORT_H, SHAFT_SUPPORT_AXIS_H, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0
+from tbs_constants import C_WID, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, SHAFT_SUPPORT_L, SHAFT_SUPPORT_T, SHAFT_SUPPORT_H, SHAFT_SUPPORT_AXIS_H, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET
 
 C_FRAME = "#8FB0C8"   # film-plane 2x2 6061 Al angle perimeter frame (the ACM backing is captured in it)
 C_TILT = "#2E8B57"   # vertical (Z) slide — TILT accommodation (green)
@@ -137,7 +137,8 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
     the corner's backing-side Y (FP_Y, or MID_Y for the whole plane). Positions/dims match the Movement +
     whole-plane scenes (Sheet-3 slide-clearance fixes); corner() re-syncs to these.
       spec = (kind, x, y, z, a, b, c, color, axis)   kind ∈ {box (a×b×c), cyl (Ø a, len b, axis)}."""
-    # The U-joint sits at the film-frame corner (fcx, fz), behind the ¼" 304 corner-plate leaf (Y[ty, ty+T]).
+    # The U-joint sits FP_UJ_INSET inside the film-frame corner, behind the ¼" 304 corner-plate leaf (Y[ty, ty+T]),
+    # so its output stub bores through the plate's solid corner square.
     # The frame TURNS about it, so nothing that stays put may sit behind the frame: the green Z way + Z
     # carriage run OUTBOARD of the frame side edge (in the FP_FRAME_SIDE_CLR band), and the purple X way +
     # X carriage run OUTSIDE the film top/bottom edge (FP_XBAR_GAP). The 4040N12 + a 304 hanger carry the
@@ -168,20 +169,22 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
     car_z = sorted((out(FP_XBAR_GAP - W), out(FP_XBAR_GAP + bar_w + W)))
     # 4040N12 on the input stub right behind the U-joint, base PARALLEL to the stub and facing the X way;
     # a 304 hanger joins its base to the X carriage, so the joint rides the X way OUTSIDE the frame.
+    jx, jz = fcx + cin * FP_UJ_INSET, fz + sz * FP_UJ_INSET   # U-joint centre — inside the corner plate's solid corner square
+    jout = lambda a: jz - sz * a                         # Z measured outward from the joint centre
     ss_y0 = uj_y1 + 2
-    ss_z = sorted((out(SHAFT_SUPPORT_AXIS_H), out(SHAFT_SUPPORT_AXIS_H - SHAFT_SUPPORT_H)))
-    hz = sorted((out(SHAFT_SUPPORT_AXIS_H), out(FP_XBAR_GAP - W)))
+    ss_z = sorted((jout(SHAFT_SUPPORT_AXIS_H), jout(SHAFT_SUPPORT_AXIS_H - SHAFT_SUPPORT_H)))
+    hz = sorted((jout(SHAFT_SUPPORT_AXIS_H), out(FP_XBAR_GAP - W)))
     hy0 = py0 + bar_t + W
     parts = {
         "corner_plate":  ("lshape", fcx, ty, fz, CORNER_PLATE_LEG, CORNER_PLATE_CUT, T, C_STEEL, (cin, sz)),
-        "output_stub":   ("cyl", fcx, ty - 3, fz, st_r, (uj_y0 + 3) - (ty - 3), None, C_STEEL, "y"),
+        "output_stub":   ("cyl", jx, ty - 3, jz, st_r, (uj_y0 + 3) - (ty - 3), None, C_STEEL, "y"),
         # the joint flexes at its centre: the OUTPUT yoke turns WITH the corner plate, the INPUT yoke stays on the stub
-        "ujoint_out":    ("cyl", fcx, uj_y0, fz, uj_r, UJOINT_LEN / 2, None, C_UJOINT, "y"),
-        "ujoint_in":     ("cyl", fcx, uj_y0 + UJOINT_LEN / 2, fz, uj_r, UJOINT_LEN / 2, None, C_UJOINT, "y"),
-        "input_stub":    ("cyl", fcx, uj_y1 - 15, fz, st_r, 30, None, C_STEEL, "y"),
-        "shaft_support": ("box", fcx - SHAFT_SUPPORT_L / 2, ss_y0, ss_z[0], SHAFT_SUPPORT_L, SHAFT_SUPPORT_T, SHAFT_SUPPORT_H, C_STEEL, None),
-        "hanger":        ("box", fcx - SHAFT_SUPPORT_L / 2, hy0, hz[0], SHAFT_SUPPORT_L, ss_y0 + SHAFT_SUPPORT_T - hy0, hz[1] - hz[0], C_STEEL, None),
-        "x_carriage":    ("box", fcx - XSLIDE_CARR_LEN / 2, py0 - W, car_z[0], XSLIDE_CARR_LEN, bar_t + 2 * W, car_z[1] - car_z[0], C_CAR, None),
+        "ujoint_out":    ("cyl", jx, uj_y0, jz, uj_r, UJOINT_LEN / 2, None, C_UJOINT, "y"),
+        "ujoint_in":     ("cyl", jx, uj_y0 + UJOINT_LEN / 2, jz, uj_r, UJOINT_LEN / 2, None, C_UJOINT, "y"),
+        "input_stub":    ("cyl", jx, uj_y1 - 15, jz, st_r, 30, None, C_STEEL, "y"),
+        "shaft_support": ("box", jx - SHAFT_SUPPORT_L / 2, ss_y0, ss_z[0], SHAFT_SUPPORT_L, SHAFT_SUPPORT_T, SHAFT_SUPPORT_H, C_STEEL, None),
+        "hanger":        ("box", jx - SHAFT_SUPPORT_L / 2, hy0, hz[0], SHAFT_SUPPORT_L, ss_y0 + SHAFT_SUPPORT_T - hy0, hz[1] - hz[0], C_STEEL, None),
+        "x_carriage":    ("box", jx - XSLIDE_CARR_LEN / 2, py0 - W, car_z[0], XSLIDE_CARR_LEN, bar_t + 2 * W, car_z[1] - car_z[0], C_CAR, None),
         "z_carriage":    ("box", *xr(inb + cin * 22, zc_in)[:1], gy0 - W, car_z[0], abs(zc_in - (inb + cin * 22)), py0 + bar_t + W - (gy0 - W), car_z[1] - car_z[0], C_CAR, None),
         "green":         ("box", min(g_in, g_out), gy0, min(g_top, g_end), bar_t, bar_w, XSLIDE_Z_BAR_LEN, C_TILT, None),
         "purple":        ("box", px[0], py0, pz[0], px[1], bar_t, bar_w, C_SWING, None),
@@ -513,7 +516,7 @@ def movement(corner="BL", two_way=False):
     deploy = (cin * FORESHORTEN) if swing_corner else (sz * FORESHORTEN)
     # tilt about the U-JOINT CENTRE (not the film corner) so the frame + corner plate stay JOINED through the
     # tilt. U-joint box = (cx-12, ty-4, fz-14, 24³) → centre = (cx, ty+8, fz-2).
-    pivot = (fcx, ty + CORNER_PLATE_T + 1 + UJOINT_LEN / 2, fz)   # the U-joint centre (corner_slide_parts)
+    pivot = (fcx + cin * FP_UJ_INSET, ty + CORNER_PLATE_T + 1 + UJOINT_LEN / 2, fz + sz * FP_UJ_INSET)   # the U-joint centre (corner_slide_parts)
     px, py, pz = pivot
     # Per Sheet 3 EACH corner carries BOTH cross-slides (green Z + purple X). The ACTIVE one (green for tilt,
     # purple for swing) is the base WAY the stack floats along; the OTHER rides the stack. Both come from the
@@ -772,7 +775,7 @@ def whole_plane_dc(mode):
     ujy = CORNER_PLATE_T + 1 + UJOINT_LEN / 2                # U-joint centre behind the frame datum
     for i, (cx, fcx, fz, zc, cin, isb) in enumerate(PLANE_CORNERS):
         # where this corner's U-joint centre goes when the frame turns rot_val about the plane centre
-        ex, ey, ez = fcx - cxr, ujy, fz - czr
+        ex, ey, ez = fcx + cin * FP_UJ_INSET - cxr, ujy, fz + (1 if isb else -1) * FP_UJ_INSET - czr
         if mode == "Swing":
             dxi, dyi, dzi = ex * c - ey * s - ex, ex * s + ey * c - ey, 0.0
         else:

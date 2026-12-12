@@ -182,7 +182,7 @@ XSLIDE_STROKE   = 300   # specified linear cross-slide travel per axis (mm) — 
 XSLIDE_BAR_W = 38.1    # cross-slide flat-bar width (mm) = 1-1/2"
 XSLIDE_BAR_T = 6.35    # cross-slide flat-bar thickness (mm) = 1/4"
 XSLIDE_Z_BAR_LEN = 545 # Z (tilt) slide bar cut length (mm) — holds full tilt AND swing together: the corner takes up ~469mm in Z at 40°+28° (best in-plane twist) + the 54mm carriage + its rest offset outside the film edge (2026-12-12; was 345 for single-axis)
-XSLIDE_X_BAR_LEN = 420 # X (swing) slide bar cut length (mm) — ~344mm X take-up at 40°+28° + the 60mm carriage + its rest gap to the Z carriage (2026-12-12; was 365 for single-axis)
+XSLIDE_X_BAR_LEN = 460 # X (swing) slide bar cut length (mm) — ~344mm X take-up at 40°+28° + the 60mm carriage + its ~40mm rest gap to the Z carriage (U-joint FP_UJ_INSET inside the frame corner) (2026-12-12; was 365 for single-axis)
 XSLIDE_UHMW_T = 3.2    # UHMW self-lube pad thickness (mm, 1/8") between carriage and bar bearing faces
 XSLIDE_GIB_W  = 12     # adjustable gib width (mm) — brass-tipped taper strip on one bar edge (stock brass flat-bar width; 5mm-cut-rule exempt)
 XSLIDE_GIB_T  = 6.35   # gib thickness (mm) = 1/4"
@@ -190,10 +190,11 @@ XSLIDE_CARR_WALL = 8   # cross-slide carriage wall thickness (mm) around the bar
 # Corner KINEMATIC clearance (2026-12-12): the frame turns about each corner's U-joint, so every part that does
 # not turn with it (green Z bar + Z carriage, purple X bar + X carriage) sits OUTSIDE the frame's swept footprint
 # for full tilt AND full swing together — sized + gated by src/models/check_film_plane_motion.py.
-FP_FRAME_SIDE_CLR  = 70   # frame side edge inboard of the skate carriage line (mm) — the green Z bar + Z carriage live here
-FP_FRAME_BOT_RAISE = 100  # film BOTTOM edge above RAIL_OFF_BOT (mm) — the bottom purple X bar + X carriage live under it, above the walkway
-FP_XBAR_GAP        = 62   # film top/bottom edge → near face of the purple X bar (mm) — clears the frame sweep at tilt+swing
+FP_FRAME_SIDE_CLR  = 56   # frame side edge inboard of the skate carriage line (mm) — the green Z bar + Z carriage live here
+FP_FRAME_BOT_RAISE = 90   # film BOTTOM edge above RAIL_OFF_BOT (mm) — the bottom purple X bar + X carriage live under it, above the walkway
+FP_XBAR_GAP        = 52   # film top/bottom edge → near face of the purple X bar (mm) — clears the frame sweep at tilt+swing
 XSLIDE_CARR_LEN    = 60   # cross-slide carriage length along its bar (mm)
+FP_UJ_INSET        = 50   # U-joint centre inboard of the frame corner, both ways (mm) — the stub bores through solid corner plate
 FP_RAIL_X_R_TRIM   = 25   # right rail line pulled 25mm inboard of FP_X_R to clear the IBC frame (mm)
 FP_CARRIAGE_INSET  = FP_RAIL_FLANGE // 2 + 14  # 33 — skate carriage line, inboard of the rail centre (mm)
 FP_FRAME_X_L = FP_X_L + FP_CARRIAGE_INSET + FP_FRAME_SIDE_CLR                       # 363 — film-frame LEFT edge X
@@ -202,6 +203,14 @@ FP_FRAME_Z0  = RAIL_OFF_BOT + FP_FRAME_BOT_RAISE                                
 FP_FRAME_Z1  = FP_FILM_TOP                                                          # 2252 — film-frame TOP edge Z
 FP_FRAME_W   = FP_FRAME_X_R - FP_FRAME_X_L                                          # 4158 — film-frame outer width
 FP_FRAME_H   = FP_FRAME_Z1 - FP_FRAME_Z0                                            # 1992 — film-frame outer height
+# The IMAGE is the sensitized muslin, face-mounted on the ACM inside the frame — the frame's in-plane leg + the
+# magnet strip set its inset. FP_W/FP_H stay the RAIL span (rails, pinhole X); the image is FP_IMAGE_*.
+MUSLIN_FRAME_INSET = 70                                                    # frame outer edge → muslin edge, all four sides (mm)
+MUSLIN_CUT_W = FP_FRAME_W - 2 * MUSLIN_FRAME_INSET                         # 4018 — muslin cut width = image width
+MUSLIN_CUT_H = FP_FRAME_H - 2 * MUSLIN_FRAME_INSET                         # 1852 — muslin cut height = image height
+FP_IMAGE_W, FP_IMAGE_H = MUSLIN_CUT_W, MUSLIN_CUT_H                        # active image (mm)
+FP_IMAGE_X_L = FP_FRAME_X_L + MUSLIN_FRAME_INSET                           # 433 — image left edge X
+FP_IMAGE_X_R = FP_FRAME_X_R - MUSLIN_FRAME_INSET                           # 4451 — image right edge X
 # McMaster 4040N12 base-mount shaft support (datasheet eng-specs/4040N12_…PDF): base PARALLEL to the stub.
 SHAFT_SUPPORT_L      = 44.45   # base length across the shaft (mm) = 1.75"
 SHAFT_SUPPORT_T      = 9.65    # thickness along the shaft (mm) = 0.38"
@@ -330,8 +339,8 @@ YOUNG_R_MIN     = 0.8    # measured normalized resolution limit at φ ≈ 1 (You
 PH_RES_MM       = round(YOUNG_R_MIN * PH_D / 2, 2)                                 # = 0.86mm two-point limit at ∞
 PH_SHARP_VIEW_M = round(PH_RES_MM * 3438 / 1000, 1)                                # = 3.0 m — nearer viewers resolve the blur (1 arcmin)
 PH_RES_LPMM     = round(1 / (2 * PH_RES_MM), 2)                                    # = 0.58 lp/mm (line pair = 2 × limit)
-FOV_H_DEG       = round(2 * math.degrees(math.atan((FP_W / 2) / PH_F)))           # = 89° horizontal field of view
-FOV_V_DEG       = round(2 * math.degrees(math.atan((FP_H / 2) / PH_F)))           # = 50° vertical field of view
+FOV_H_DEG       = round(2 * math.degrees(math.atan((FP_IMAGE_W / 2) / PH_F)))     # horizontal field of view across the image
+FOV_V_DEG       = round(2 * math.degrees(math.atan((FP_IMAGE_H / 2) / PH_F)))     # vertical field of view across the image
 # Silver-gelatin RC paper reference exposure at the pinhole (the comparison baseline the lens/material
 # reports scale from): Sunny-16 ISO 100 film time scaled to paper speed, then Schwarzschild-corrected.
 PAPER_ISO          = 6      # Ilford Multigrade RC effective daylight speed (Stroebel et al. 2009)
@@ -349,8 +358,8 @@ PDH_LENS_COPAL3   = 65.0  # Copal / Compur 3 board hole (standard; Compur 3 = 65
 # ── Derived display figures (COMPUTED from their inputs so the prose figures can't drift) ────
 # These appear hand-computed across many reports; deriving them here (and registering as facts)
 # means a focal-length or film-size change ripples to every doc that restates them.
-IMAGE_AREA_M2        = round(FP_W * FP_H / 1e6, 2)                                 # = 9.19 m² (active film plane)
-IMAGE_AREA_SQFT      = round(FP_W * FP_H / 1e6 * 10.7639)                          # = 99 sq ft (active film plane)
+IMAGE_AREA_M2        = round(FP_IMAGE_W * FP_IMAGE_H / 1e6, 2)                     # active image (the muslin)
+IMAGE_AREA_SQFT      = round(FP_IMAGE_W * FP_IMAGE_H / 1e6 * 10.7639)              # active image (the muslin)
 XSLIDE_N        = 8     # 2 cross-slides (X + Z) per corner × 4 corners (firm per fp-corner-blueprint-spec; injected via component-dependency-map cdm:XSLIDE_N)
 
 # ── Equipment zones ───────────────────────────────────────────────────────────
@@ -1354,16 +1363,12 @@ SUMP_SUCTION_WALL_RUN_Z = 230   # P-04 suction along-wall horizontal height (mm)
                                 # before running +X to P-04. SHARED by the 3D routing + the pinhole-wall
                                 # elevation (single source so the 2D and 3D sump paths can't drift).
 
-# ── Muslin cut to fit the WASHABLE tray area (it is washed flat in the tray) ─────────
-# The muslin is cut NARROWER and SHORTER than the film-plane ACM+frame (see the film-plane §muslin
-# note) so it lies flat in the tray clear of the rims AND the near-rim sump well.  Width follows the
-# tray minus a wash clearance each side; height spans from just past the sump well (near) to the far
-# rim.  Muslin < washable tray area < tray < film plane (ACM+frame).
+# ── Muslin in the tray — cut to the FRAME (MUSLIN_CUT_*, above); it must still wash flat in the tray, clear of
+# the rims AND the near-rim sump well (asserted below).
 MUSLIN_TRAY_CLEAR = 50                                                       # wash clearance, each edge (mm)
-MUSLIN_CUT_W   = PROC_TRAY_W - 2 * MUSLIN_TRAY_CLEAR                         # = 4249mm
 MUSLIN_YD_NEAR = PROC_TRAY_DRAIN_YD + PROC_TRAY_SUMP_D + MUSLIN_TRAY_CLEAR   # = 230mm — clears the sump well (Yd80..180)
-MUSLIN_YD_FAR  = PROC_TRAY_YD_FAR - MUSLIN_TRAY_CLEAR                        # = 2230mm
-MUSLIN_CUT_H   = MUSLIN_YD_FAR - MUSLIN_YD_NEAR                             # = 2000mm (washable depth, clear of the sump)
+MUSLIN_YD_FAR  = MUSLIN_YD_NEAR + MUSLIN_CUT_H                               # = 2082mm — the frame-sized muslin laid flat from the near edge
+assert MUSLIN_CUT_W <= PROC_TRAY_W - 2 * MUSLIN_TRAY_CLEAR and MUSLIN_YD_FAR <= PROC_TRAY_YD_FAR - MUSLIN_TRAY_CLEAR, "muslin no longer washes flat in the tray"
 MUSLIN_AREA_SQFT = round(MUSLIN_CUT_W * MUSLIN_CUT_H / 1e6 * 10.7639)       # = 91 sq ft (captured print; < the 99 sqft film plane)
 
 # ── Muslin magnetic mount (2026-12-02; replaces the 58 nylon spring clamps + HDPE filler, which could not

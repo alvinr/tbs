@@ -16,7 +16,7 @@
 | **1. Container purchase & delivery** | $2,300 | $3,300 | $4,300 |
 | **2. Interior conversion** | $205 | $235 | $255 |
 | **3. Optics — pinhole wall interface** | $35 | $52 | $70 |
-| **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $4,527 | $4,704 | $4,887 |
+| **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $4,483 | $4,660 | $4,843 |
 | **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $7,931 | $8,558 | $9,186 |
 | **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,258 | $4,402 | $4,548 |
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,169 | $1,229 | $1,319 |
@@ -25,10 +25,10 @@
 | **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles)** | $1,556 | $1,796 | $2,036 |
 | **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $1,195 | $1,282 | $1,368 |
 | **6d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension)** | $294 | $301 | $306 |
-| **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,200 | $1,660 | $3,010 |
+| **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,040 | $1,410 | $2,520 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$30,976** | **$35,409** | **$48,304** |
+| **TOTAL (excl. own transport, lens)** | **$30,772** | **$35,115** | **$47,770** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -144,14 +144,14 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 | Aluminum angle 2×2×1/8 (6061-T6 plain, expendable) 16 ft (×3) — weld-free frame | $528 | $528 | $528 |
 | Dibond ACM 3mm 4×8 black sheets (×4, Option A strips) — single rigid plane | $380 | $380 | $380 |
 | Rounding — cent fractions of the registry film-plane items | $1 | $1 | $1 |
-| Muslin magnets — threaded ceramic disc 42mm, M6 stud, powder-coated case ×90 (McMaster 5819K127, 82 + 8 spare) | $505 | $505 | $505 |
-| Muslin magnet knobs — two-arm, M6 female ×90 (McMaster 65035K26) | $162 | $162 | $162 |
+| Muslin magnets — threaded ceramic disc 42mm, M6 stud, powder-coated case ×84 (McMaster 5819K127, 76 + 8 spare) | $471 | $471 | $471 |
+| Muslin magnet knobs — two-arm, M6 female ×84 (McMaster 65035K26) | $152 | $152 | $152 |
 | Muslin magnet receptive tape — rubber + iron-oxide sheet, 2 ft cut to 2in strips (McMaster 1086N12) | $20 | $20 | $20 |
 | Wall-seat saddles ×4 — 8mm + 10mm A36 plate, cut (weld by owner) (ICP-11) | $228 | $228 | $228 |
 | Saddle + far-left-bracket fasteners — M12×70 (×20) + M12×75 (×8) through-bolts + M8 thumbscrews (×6) + M8×25 hex bolts (×8) | $167 | $167 | $167 |
 | Film wall-bolt crush sleeves, 1in OD × 0.188in DOM tube (4 ft → 24 sleeves) | $52 | $52 | $52 |
 | M12×75 far-left flange bolts (×8) — premium over the M12×70 rate | $8 | $8 | $8 |
-| **Section total — film plane mechanism (U-channel + U-joint, incl. saddles)** | **$4,527** | **$4,704** | **$4,887** |
+| **Section total — film plane mechanism (U-channel + U-joint, incl. saddles)** | **$4,483** | **$4,660** | **$4,843** |
 <!-- END costing:film -->
 
 
@@ -161,7 +161,7 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 
 **Source document:** [Processing System](water-system-report.md)
 
-Self-contained three-circuit water system for remote/off-grid cyanotype processing. Provides ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full-size prints (~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft each) between water resupply runs, with Brown wash-1 recycling (~<!-- BEGIN fact:prints_no_recycle -->10<!-- END fact:prints_no_recycle --> on fresh Blue alone).
+Self-contained three-circuit water system for remote/off-grid cyanotype processing. Provides ~<!-- BEGIN fact:prints_per_resupply -->15<!-- END fact:prints_per_resupply --> full-size prints (~<!-- BEGIN fact:image_area_sqft -->81<!-- END fact:image_area_sqft --> sq ft each) between water resupply runs, with Brown wash-1 recycling (~<!-- BEGIN fact:prints_no_recycle -->10<!-- END fact:prints_no_recycle --> on fresh Blue alone).
 
 <!-- BEGIN costing:water -->
 | Category | Low† | High† |
@@ -305,41 +305,41 @@ Cyanotype is the chosen process: no silver, no DEA registration, no hazmat shipp
 
 > **⚠ Chemistry is a RANGE — pending [Sensitizer Trials](sensitizer-trials.md).** The
 > **Mike Ware New Cyanotype** formula: ferric ammonium oxalate and potassium ferricyanide,
-> **3:1 ratio by mass**, and **two wet-on-wet coats** over the <!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m² active plane.
-> Per-print ferric ammonium oxalate is **<!-- BEGIN costing:pcb-amfe-g-range -->222–668<!-- END costing:pcb-amfe-g-range --> g** by concentration tier (Lean ⅓-Ware / Standard ½-Ware / Rich full-Ware —
+> **3:1 ratio by mass**, and **two wet-on-wet coats** over the <!-- BEGIN fact:image_area_m2 -->7.53<!-- END fact:image_area_m2 --> m² active plane.
+> Per-print ferric ammonium oxalate is **<!-- BEGIN costing:pcb-amfe-g-range -->182–546<!-- END costing:pcb-amfe-g-range --> g** by concentration tier (Lean ⅓-Ware / Standard ½-Ware / Rich full-Ware —
 > operating-manual §0.2), so the chemistry cost spans a wide band until a tier is trialed. **Standard
 > (½-Ware) is the working default.**
 
 <!-- BEGIN costing:chemistry-7-1 -->
 | Item (50 prints) | Lean (⅓-Ware) | **Standard (½-Ware) — default** | Rich (full-Ware) | Source |
 |---|---|---|---|---|
-| Ferric ammonium oxalate | 11.1 kg / ~$710 | **16.7 kg / ~$1,070** | 33.4 kg / ~$2,140 | Artcraft Chemicals (~$64/kg) |
-| Potassium ferricyanide (3:1 ratio) | 3.7 kg / ~$189 | **5.6 kg / ~$286** | 11.1 kg / ~$566 | Artcraft Chemicals ($51/kg) |
-| Unbleached cotton muslin, 60″ — 3 × 150-yd rolls (~349 yd) | ~$300 | **~$300** | ~$300 | Fabric Direct (~$100/roll) |
-| **Cyanotype total — 50 prints** | **~$1,200** | **~$1,660** | **~$3,010** | |
+| Ferric ammonium oxalate | 9.1 kg / ~$580 | **13.7 kg / ~$880** | 27.3 kg / ~$1,750 | Artcraft Chemicals (~$64/kg) |
+| Potassium ferricyanide (3:1 ratio) | 3 kg / ~$153 | **4.6 kg / ~$235** | 9.1 kg / ~$464 | Artcraft Chemicals ($51/kg) |
+| Unbleached cotton muslin, 60″ — 3 × 150-yd rolls (~311 yd) | ~$300 | **~$300** | ~$300 | Fabric Direct (~$100/roll) |
+| **Cyanotype total — 50 prints** | **~$1,040** | **~$1,410** | **~$2,520** | |
 <!-- END costing:chemistry-7-1 -->
 
 *Note: development requires only plain cold water — no darkroom chemistry. The §6 water system provides all wash water.*
 
-*Muslin sizing: three 60″ strips cover the <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> mm width (× <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm --> mm tall = ~21 ft/print); 50 prints + 15% waste = ~<!-- BEGIN costing:pcb-muslin-yd -->349<!-- END costing:pcb-muslin-yd --> yd = **<!-- BEGIN costing:pcb-muslin-rolls -->3 × 150-yd rolls<!-- END costing:pcb-muslin-rolls --> ≈ <!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> (~<!-- BEGIN costing:pcb-pp-muslin -->$6<!-- END costing:pcb-pp-muslin -->/print)**.*
+*Muslin sizing: three 60″ strips cover the <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> mm width (× <!-- BEGIN fact:film_plane_height_mm -->1,862<!-- END fact:film_plane_height_mm --> mm tall = ~18 ft/print); 50 prints + 15% waste = ~<!-- BEGIN costing:pcb-muslin-yd -->311<!-- END costing:pcb-muslin-yd --> yd = **<!-- BEGIN costing:pcb-muslin-rolls -->3 × 150-yd rolls<!-- END costing:pcb-muslin-rolls --> ≈ <!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> (~<!-- BEGIN costing:pcb-pp-muslin -->$6<!-- END costing:pcb-pp-muslin -->/print)**.*
 
 ### 10.2 Per-print cost (cyanotype — Standard ½-Ware tier; range locked by trial)
 
 | Component | Cost per print (Standard) |
 |-----------|---------------|
-| Ferric ammonium oxalate (Part A) | ~<!-- BEGIN costing:pcb-pp-amfe -->$21<!-- END costing:pcb-pp-amfe --> |
-| Potassium ferricyanide (Part B) | ~<!-- BEGIN costing:pcb-pp-ferri -->$6<!-- END costing:pcb-pp-ferri --> |
-| Muslin substrate (~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft = ~9 yd of 60″ + 15% waste) | ~<!-- BEGIN costing:pcb-pp-muslin -->$6<!-- END costing:pcb-pp-muslin --> |
+| Ferric ammonium oxalate (Part A) | ~<!-- BEGIN costing:pcb-pp-amfe -->$18<!-- END costing:pcb-pp-amfe --> |
+| Potassium ferricyanide (Part B) | ~<!-- BEGIN costing:pcb-pp-ferri -->$5<!-- END costing:pcb-pp-ferri --> |
+| Muslin substrate (~<!-- BEGIN fact:image_area_sqft -->81<!-- END fact:image_area_sqft --> sq ft = ~9 yd of 60″ + 15% waste) | ~<!-- BEGIN costing:pcb-pp-muslin -->$6<!-- END costing:pcb-pp-muslin --> |
 | Water & consumables (6-mil liner, gloves) | ~<!-- BEGIN costing:pcb-pp-consumables -->$3<!-- END costing:pcb-pp-consumables --> |
-| **Total per print (Standard)** | **~<!-- BEGIN costing:pcb-pp-total -->$36<!-- END costing:pcb-pp-total -->** |
+| **Total per print (Standard)** | **~<!-- BEGIN costing:pcb-pp-total -->$31<!-- END costing:pcb-pp-total -->** |
 
-*Across tiers, chemistry moves the per-print total to ~**<!-- BEGIN costing:pcb-pp-range -->$27 (Lean) – $63 (Rich)<!-- END costing:pcb-pp-range -->**; the [Sensitizer Trials](sensitizer-trials.md) lock the tier. Muslin is ~<!-- BEGIN costing:pcb-pp-muslin -->$6<!-- END costing:pcb-pp-muslin -->/print (see §10.1), so the §10.1 totals = this per-print × 50, less the ~<!-- BEGIN costing:pcb-pp-consumables -->$3<!-- END costing:pcb-pp-consumables -->/print consumables that §10.1 excludes.*
+*Across tiers, chemistry moves the per-print total to ~**<!-- BEGIN costing:pcb-pp-range -->$24 (Lean) – $53 (Rich)<!-- END costing:pcb-pp-range -->**; the [Sensitizer Trials](sensitizer-trials.md) lock the tier. Muslin is ~<!-- BEGIN costing:pcb-pp-muslin -->$6<!-- END costing:pcb-pp-muslin -->/print (see §10.1), so the §10.1 totals = this per-print × 50, less the ~<!-- BEGIN costing:pcb-pp-consumables -->$3<!-- END costing:pcb-pp-consumables -->/print consumables that §10.1 excludes.*
 
 ### 10.3 Alternative process cost comparison
 
 | Process | 50-print total† | Per print | Key constraint |
 |---------|----------------|-----------|----------------|
-| **Cyanotype** | **~<!-- BEGIN costing:s73-50run-range -->$1,350–3,150<!-- END costing:s73-50run-range -->** (Std ~<!-- BEGIN costing:s73-50run-std -->$1,800<!-- END costing:s73-50run-std -->)‡ | **~<!-- BEGIN costing:s73-pp-range -->$27–63<!-- END costing:s73-pp-range -->** (Std ~<!-- BEGIN costing:s73-pp-std -->$36<!-- END costing:s73-pp-std -->)‡ | None — easiest |
+| **Cyanotype** | **~<!-- BEGIN costing:s73-50run-range -->$1,200–2,650<!-- END costing:s73-50run-range -->** (Std ~<!-- BEGIN costing:s73-50run-std -->$1,550<!-- END costing:s73-50run-std -->)‡ | **~<!-- BEGIN costing:s73-pp-range -->$24–53<!-- END costing:s73-pp-range -->** (Std ~<!-- BEGIN costing:s73-pp-std -->$31<!-- END costing:s73-pp-std -->)‡ | None — easiest |
 | Gum bichromate | ~$5,150 | ~$103 | Hazmat shipping (dichromate) |
 | Van Dyke Brown | ~$11,000 | ~$220 | DEA form; silver nitrate price volatility |
 | Ilford RC paper | ~$20,500 | ~$410 | Paper rolls very expensive at this size |
@@ -448,12 +448,12 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Item | Cost |
 |------|------|
 | Muslin substrate | ~$6 |
-| Sensitizer chemistry (Standard tier) | ~$27 |
+| Sensitizer chemistry (Standard tier) | ~$22 |
 | Water (30 gal Blue, tanker at ~$0.01/gal) | ~$0.30 |
 | Processing consumables (liner, gloves, citric acid, pH) | ~$3 |
 | Filter cartridges, amortized (est.) | ~$5 |
 | Roller, brush and glove restock (one printing session) | ~$50 |
-| **Per-print running cost** | **~$91** |
+| **Per-print running cost** | **~$87** |
 <!-- END costing:running-per-print -->
 
 ### Per deployment
@@ -479,7 +479,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Container (WWT) + delivery | $1,800 |
 | Interior conversion (minimal) | $205 |
 | Pinhole plate | $35 |
-| Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $4,527 |
+| Film plane mechanism (4-corner U-channel + U-joint, incl. wall-seat saddles) | $4,483 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $7,931 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,258 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,169 |
@@ -488,10 +488,10 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + saddles + door frame) | $1,556 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $1,195 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $294 |
-| Cyanotype chemistry + substrate (50 prints) | $1,200 |
+| Cyanotype chemistry + substrate (50 prints) | $1,040 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$30,616** |
+| **Scenario A total** | **~$30,412** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -502,7 +502,7 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Container (CW) + delivery | $3,150 |
 | Interior conversion (full) | $235 |
 | Pinhole plate | $52 |
-| Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $4,704 |
+| Film plane mechanism (4-corner U-channel + U-joint + wall-seat saddles) | $4,660 |
 | Water system (incl. processing tray, spray bar, IBC stacking frame) | $8,558 |
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,402 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,229 |
@@ -511,11 +511,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + saddles + door frame) | $1,796 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $1,282 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $301 |
-| Cyanotype chemistry + substrate (50 prints) | $1,660 |
+| Cyanotype chemistry + substrate (50 prints) | $1,410 |
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$36,209** |
+| **Scenario B total (excl. CDL)** | **~$35,915** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -523,11 +523,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $35,309 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $35,015 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$126,879–$156,879** |
+| **Scenario C total** | **~$126,585–$156,585** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

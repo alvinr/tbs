@@ -29,7 +29,7 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_TRAVEL, XSLIDE_X_TRAVEL, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, UJOINT_LEN, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z
 from tbs_constants import PH_D, PH_FNO  # noqa: E402
-from tbs_constants import FP_FRAME_SIDE_CLR, FP_XBAR_GAP, SHAFT_SUPPORT_AXIS_H, FP_FRAME_BOT_RAISE, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1  # noqa: E402
+from tbs_constants import FP_FRAME_SIDE_CLR, FP_XBAR_GAP, SHAFT_SUPPORT_AXIS_H, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1  # noqa: E402
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
 from tbs_constants import FP_RAIL_FLANGE, FP_RAIL_WALL_T, FP_RAIL_WEB_T, FP_RAIL_STOCK_LEN, RAIL_LEN, FP_CORNER_SEAT_BOLT_D, FP_CORNER_SEAT_BOLT_N, SKATE_ROLLER_W, SKATE_AXLE_LEN, XSLIDE_GIB_T, XSLIDE_CARR_WALL, XSLIDE_STROKE, UJOINT_STUB_OD, DIBOND_T
@@ -1919,6 +1919,8 @@ def _corner_inside(ax, tag):
     # dimensions — every value is the constant that sets it
     g, p, zx, xc = sp["green"], sp["purple"], sp["z_carriage"], sp["x_carriage"]
     draw_dim_h(ax, inb, fcx, fz + sz * 470, f"{FP_FRAME_SIDE_CLR}mm", fs=5.0, font=FONT)
+    uo = sp["ujoint_out"]
+    draw_dim_h(ax, fcx, uo[1], uo[3] - sz * 30, f"{FP_UJ_INSET}mm", fs=4.6, font=FONT)
     pz_near = fz - sz * FP_XBAR_GAP
     draw_dim_v(ax, fcx + 300, min(fz, pz_near), max(fz, pz_near), f"{FP_XBAR_GAP}mm", fs=5.0, font=FONT)
     draw_dim_v(ax, fcx + 360, p[3], p[3] + p[6], f"{XSLIDE_BAR_W}mm", fs=5.0, font=FONT)
@@ -1936,7 +1938,7 @@ def _corner_inside(ax, tag):
     leader(ax, xc[1] + xc[4], xc[3] + xc[6] / 2, lx, ly(4), "X carriage + 304 hanger → 4040N12 → U-joint\nat the frame corner (Section B)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, fcx + 25, fz + sz * 420, lx, ly(5), "film frame (2x2 6061) + ACM — turns with the plane", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     fb0 = sp["frame_bolts"][0]
-    leader(ax, fb0[1], fb0[3], lx, ly(6), "CORNER BRACKET — 304 ¼in L-plate flat on the frame back (Sheet 16):\nJ5 4× M6 to BOTH frame members; the U-joint output stub passes through it", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, fb0[1], fb0[3], lx, ly(6), f"CORNER BRACKET — 304 ¼in L-plate flat on the frame back (Sheet 16): J5 4× M6 to BOTH\nframe members; the U-joint output stub bores through it {FP_UJ_INSET}mm in from the corner", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     ax.set_title(("A1 — TOP-LEFT" if not is_bot else "A2 — BOTTOM-LEFT") + " corner from INSIDE, looking at the back wall\n(X × Z, to scale; right-hand corners mirror)",
                  fontsize=6.6, fontweight="bold", color=OUT, loc="left", **FONT)
 
@@ -1963,23 +1965,25 @@ def _corner_side_section(ax):
     T = CORNER_PLATE_T
     for zb in (fz - CORNER_PLATE_HOLE_EDGE, fz - CORNER_PLATE_HOLE_P0):     # J5 M6 through plate + in-plane leg (section cuts one per arm)
         ax.add_patch(plt.Rectangle((ty - 3, zb - 3), T + 3, 6, fc=C_PIN, ec=OUT, lw=0.4, zorder=12))
-    ax.add_patch(plt.Rectangle((ty - 3, fz - 1.2), 14, 2.4, fc=C_PIN, ec=OUT, lw=0.4, zorder=13))   # cap screw, plate → output stub (axial)
+    ax.add_patch(plt.Rectangle((ty - 3, sp["ujoint_out"][3] - 1.2), 14, 2.4, fc=C_PIN, ec=OUT, lw=0.4, zorder=13))   # cap screw, plate → output stub (axial)
     uo, ui = sp["ujoint_out"], sp["ujoint_in"]
+    jz = uo[3]
     uj = (uo[0], uo[1], uo[2], uo[3], uo[4], uo[5] + ui[5]); ss = sp["shaft_support"]; hg = sp["hanger"]; xc = sp["x_carriage"]; pu = sp["purple"]
     draw_dim_h(ax, uj[2], uj[2] + uj[5], fz - 26, f"{UJOINT_LEN}mm", fs=5.0, font=FONT, above=False)
-    draw_dim_v(ax, ss[2] + ss[5] + 8, fz, fz + SHAFT_SUPPORT_AXIS_H, f"{SHAFT_SUPPORT_AXIS_H}mm", fs=4.6, font=FONT)
+    draw_dim_v(ax, ss[2] + ss[5] + 8, jz, jz + SHAFT_SUPPORT_AXIS_H, f"{SHAFT_SUPPORT_AXIS_H}mm", fs=4.6, font=FONT)
     draw_dim_v(ax, y1 - 12, fz, fz + FP_XBAR_GAP, f"{FP_XBAR_GAP}mm", fs=5.0, font=FONT)
+    draw_dim_v(ax, y1 - 34, jz, fz, f"{FP_UJ_INSET}mm", fs=5.0, font=FONT)
     draw_dim_h(ax, ty, max(hg[2] + hg[5], ss[2] + ss[5]), fz - 70, f"{max(hg[2] + hg[5], ss[2] + ss[5]) - ty:.0f}mm behind the frame", fs=5.0, font=FONT, above=False)
-    leader(ax, uj[2] + 20, fz - uj[4] * 0 - 8, y0 + 75, fz - 32, "U-joint (Belden SSNBUJ750x3/8KB, gold in the 3D) —\nthe frame turns about its centre", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, uj[2] + 20, jz - 8, y0 + 75, jz - 40, "U-joint (Belden SSNBUJ750x3/8KB, gold in the 3D) —\nthe frame turns about its centre", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, ss[2] + 4, fz - 5, y1 - 60, fz - 45, "4040N12 (304) — clamps the input stub;\nbase parallel to the stub, facing the X way", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, hg[2] + hg[5] / 2, fz + 40, y1 - 60, fz + 40, "304 hanger — 4040N12 base → X carriage", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, pu[2] + 3, pu[3] + pu[6] - 6, y1 - 60, fz + 112, "purple X way (end-on) in the X carriage", fs=4.8, color=C_SWING, font=FONT, bbox=LBL_BG)
     leader(ax, ty + 3, fz - 60, y0 + 2, fz - 60, "CORNER BRACKET — 304 ¼in L-plate\nflat on the frame back (Sheet 16)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
-    leader(ax, ty, fz - CORNER_PLATE_HOLE_EDGE, y0 + 2, fz - CORNER_PLATE_HOLE_EDGE - 2, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame member)", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
-    leader(ax, ty + 8, fz, y0 + 2, fz + 30, "output stub THROUGH the bracket; countersunk\ncap screw from the frame side + keyed into\nthe U-joint output yoke (set screw)", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
+    leader(ax, ty, fz - CORNER_PLATE_HOLE_P0, y0 + 2, fz - CORNER_PLATE_HOLE_P0 - 8, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame member)", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
+    leader(ax, ty + 8, jz, y0 + 2, jz + 30, "output stub THROUGH the bracket; countersunk\ncap screw from the frame side + keyed into\nthe U-joint output yoke (set screw)", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
     ax.annotate("", xy=(y0 + 4, fz + 125), xytext=(y0 + 34, fz + 125), arrowprops=dict(arrowstyle="-|>", color=DIM, lw=1.2))
     ax.text(y0 + 38, fz + 125, "TO PINHOLE", fontsize=5.2, color=DIM, va="center", **FONT)
-    ax.set_title("B — SECTION at the TOP-LEFT frame corner (Yd × Z, to scale)\nZ way + carriage ghosted — they sit outboard of this cut", fontsize=6.6, fontweight="bold", color=OUT, loc="left", **FONT)
+    ax.set_title(f"B — SECTION through the TOP-LEFT U-joint, {FP_UJ_INSET}mm inside the frame corner (Yd × Z, to scale)\nZ way + carriage ghosted — they sit outboard of this cut", fontsize=6.6, fontweight="bold", color=OUT, loc="left", **FONT)
 
 
 def sheet9():
@@ -1999,7 +2003,8 @@ def sheet9():
         "the ACM by magnets — Sheet 6). At each corner the angle bolts to a 304 SS CORNER PLATE "
         "(steel, not the expendable aluminum: the U-joint funnels the whole corner load into a few bolts — "
         "too concentrated for 6061 — and stainless matches the 303 SS U-joint in the wet zone).",
-        "The corner plate carries a single U-JOINT (Belden SSNBUJ750x3/8KB) at the frame corner. Its input stub is "
+        f"The corner plate carries a single U-JOINT (Belden SSNBUJ750x3/8KB) {FP_UJ_INSET}mm inside the frame corner, its output "
+        "stub bored through the plate's solid corner square. Its input stub is "
         "clamped by a 4040N12 whose base (parallel to the stub) bolts to a 304 hanger on the X (SWING) carriage. "
         "The frame TURNS about the U-joint, so nothing that stays put sits behind the frame: the purple X way runs "
         f"{FP_XBAR_GAP}mm OUTSIDE the film top/bottom edge and the green Z way runs OUTBOARD of the frame side edge "
@@ -2022,7 +2027,7 @@ def sheet9():
     ax_tb = fig.add_axes([0.02, 0.0, 0.96, 0.055]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET 9 OF 18",
                 drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Corner connection — U-joint at the frame corner, X + Z ways outside the frame sweep",
+                subtitle="Corner connection — U-joint in the corner plate, X + Z ways outside the frame sweep",
                 scale_note="TO SCALE — SEE PANELS",
                 doc_id="TBS-FM01 · Film Plane Mechanism", height=0.75)
     fig.savefig(f"{DIAGRAMS_DIR}/film-plane-sheet9.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)

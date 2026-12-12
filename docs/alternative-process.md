@@ -75,13 +75,13 @@ ferricyanide is added
 ([Ware, New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html); [*Cyanomicon* p222](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)).
 
 **Dose.** Ware's 0.1 g per 100 ml is 0.1% of the working sensitizer; more is added for more contrast. Over the
-~<!-- BEGIN fact:sensitizer_l_per_print -->2.2<!-- END fact:sensitizer_l_per_print --> L of working sensitizer per print, 0.1–0.4% is
-**<!-- BEGIN fact:dichromate_g_lo -->2.2<!-- END fact:dichromate_g_lo -->–<!-- BEGIN fact:dichromate_g_hi -->8.8<!-- END fact:dichromate_g_hi --> g of ammonium dichromate per print**. All of it goes into the
+~<!-- BEGIN fact:sensitizer_l_per_print -->1.8<!-- END fact:sensitizer_l_per_print --> L of working sensitizer per print, 0.1–0.4% is
+**<!-- BEGIN fact:dichromate_g_lo -->1.8<!-- END fact:dichromate_g_lo -->–<!-- BEGIN fact:dichromate_g_hi -->7.2<!-- END fact:dichromate_g_hi --> g of ammonium dichromate per print**. All of it goes into the
 print's Part A.
 
 **Stock solution.** Ware offers a 20% w/v stock as an alternative to weighing the solid each time: 2 g made up
 to 10 ml ([New Cyanotype](https://www.mikeware.co.uk/mikeware/New_Cyanotype_Process.html)). At that strength the per-print dose is
-**<!-- BEGIN fact:dichromate_stock_ml_lo -->11<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->44<!-- END fact:dichromate_stock_ml_hi --> ml of stock** (derived). Making one stock batch
+**<!-- BEGIN fact:dichromate_stock_ml_lo -->9<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->36<!-- END fact:dichromate_stock_ml_hi --> ml of stock** (derived). Making one stock batch
 replaces weighing powder for every print, so the powder is handled once per batch, not per print (§6.1).
 
 **What happens to the chromium.** Light makes iron(II), and iron(II) reduces chromium(VI) to chromium(III)
@@ -117,20 +117,20 @@ filtering, so filtered wash water is compared directly against the limit. Califo
 
 It follows from four facts: the dose, where it goes, the dilution, and the limit.
 
-1. **Dose.** <!-- BEGIN fact:dichromate_g_lo -->2.2<!-- END fact:dichromate_g_lo -->–<!-- BEGIN fact:dichromate_g_hi -->8.8<!-- END fact:dichromate_g_hi --> g of dichromate per print (§3). Chromium is 41.3% of
-   (NH₄)₂Cr₂O₇ by mass, so each print carries **<!-- BEGIN fact:cr_g_lo -->0.91<!-- END fact:cr_g_lo -->–<!-- BEGIN fact:cr_g_hi -->3.63<!-- END fact:cr_g_hi --> g of chromium**.
+1. **Dose.** <!-- BEGIN fact:dichromate_g_lo -->1.8<!-- END fact:dichromate_g_lo -->–<!-- BEGIN fact:dichromate_g_hi -->7.2<!-- END fact:dichromate_g_hi --> g of dichromate per print (§3). Chromium is 41.3% of
+   (NH₄)₂Cr₂O₇ by mass, so each print carries **<!-- BEGIN fact:cr_g_lo -->0.74<!-- END fact:cr_g_lo -->–<!-- BEGIN fact:cr_g_hi -->2.97<!-- END fact:cr_g_hi --> g of chromium**.
 2. **Where it goes.** The wash exists to remove the soluble, unexposed sensitizer, and dichromate is fully
    water-soluble, so the classification takes all of it into the wash water. Part of the chromium(VI) may be
    reduced to chromium(III) during exposure. That does not change the result: both limits count chromium as
    the element, whatever its oxidation state.
 3. **Dilution.** Each print sends ~<!-- BEGIN fact:recovered_per_print_l -->83<!-- END fact:recovered_per_print_l --> L of water to the collection totes
    ([Water System Report §3](water-system-report.md)). Spread over all of it, the chromium is
-   **<!-- BEGIN fact:cr_waste_mg_l_lo -->11<!-- END fact:cr_waste_mg_l_lo -->–<!-- BEGIN fact:cr_waste_mg_l_hi -->43.7<!-- END fact:cr_waste_mg_l_hi --> mg/L**. A single all-Blue print on its own
-   (~<!-- BEGIN fact:first_print_recovered_l -->139<!-- END fact:first_print_recovered_l --> L recovered) reaches <!-- BEGIN fact:cr_first_print_mg_l -->6.5<!-- END fact:cr_first_print_mg_l --> mg/L. Evaporation, which
+   **<!-- BEGIN fact:cr_waste_mg_l_lo -->8.9<!-- END fact:cr_waste_mg_l_lo -->–<!-- BEGIN fact:cr_waste_mg_l_hi -->35.8<!-- END fact:cr_waste_mg_l_hi --> mg/L**. A single all-Blue print on its own
+   (~<!-- BEGIN fact:first_print_recovered_l -->139<!-- END fact:first_print_recovered_l --> L recovered) reaches <!-- BEGIN fact:cr_first_print_mg_l -->5.3<!-- END fact:cr_first_print_mg_l --> mg/L. Evaporation, which
    would concentrate it further, is not credited.
-4. **Limit.** That is **<!-- BEGIN fact:cr_limit_x_lo -->2.2<!-- END fact:cr_limit_x_lo -->–<!-- BEGIN fact:cr_limit_x_hi -->8.7<!-- END fact:cr_limit_x_hi -->× the 5 mg/L limit**: a federal D007 hazardous
+4. **Limit.** That is **<!-- BEGIN fact:cr_limit_x_lo -->1.8<!-- END fact:cr_limit_x_lo -->–<!-- BEGIN fact:cr_limit_x_hi -->7.2<!-- END fact:cr_limit_x_hi -->× the 5 mg/L limit**: a federal D007 hazardous
    waste, and so a California hazardous waste too. For it to pass at the lowest dose, less than
-   <!-- BEGIN fact:cr_washout_breakeven_pct -->45<!-- END fact:cr_washout_breakeven_pct -->% of the chromium would have to leave the print in the wash. No source supports
+   <!-- BEGIN fact:cr_washout_breakeven_pct -->56<!-- END fact:cr_washout_breakeven_pct -->% of the chromium would have to leave the print in the wash. No source supports
    that much retention on the print, so the classification rests on this calculation, not on testing each batch.
 
 **Where the chromium sits.** Wash 1 is the leaching wash and carries most of it, which is why pass 1 goes
@@ -213,7 +213,7 @@ binds an artist working alone. This section lists the controls the procedure (§
 
 ### 6.3 Spray-wash mist — a precondition
 
-The spray bar makes mist from water carrying an estimated <!-- BEGIN fact:cr_waste_mg_l_lo -->11<!-- END fact:cr_waste_mg_l_lo -->–<!-- BEGIN fact:cr_waste_mg_l_hi -->43.7<!-- END fact:cr_waste_mg_l_hi --> mg/L
+The spray bar makes mist from water carrying an estimated <!-- BEGIN fact:cr_waste_mg_l_lo -->8.9<!-- END fact:cr_waste_mg_l_lo -->–<!-- BEGIN fact:cr_waste_mg_l_hi -->35.8<!-- END fact:cr_waste_mg_l_hi --> mg/L
 chromium. No air measurement of this wash exists. **The Alternative Process is not run until one of these is
 in place:**
 
@@ -345,16 +345,16 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 | Tier (per print) | Ferric ammonium oxalate (dry) | Part A water (warm) | mixed strength | For 50 prints |
 |---|---|---|---|---|
-| Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->222<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->11.1<!-- END costing:om-amfe-kg-lean --> kg |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->334<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->16.7<!-- END costing:om-amfe-kg-standard --> kg** |
-| Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->668<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->33.4<!-- END costing:om-amfe-kg-rich --> kg |
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->182<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->9.1<!-- END costing:om-amfe-kg-lean --> kg |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->274<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->13.7<!-- END costing:om-amfe-kg-standard --> kg** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->546<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->27.3<!-- END costing:om-amfe-kg-rich --> kg |
 
 - [ ] A0.2.1 — Heat the water to 50–60°C (a kettle left 2 minutes after boiling).
 - [ ] A0.2.2 — Put on gloves, goggles and face shield (§6.2). ◆
 - [ ] A0.2.3 — Weigh the ferric ammonium oxalate into a mixing jug.
 - [ ] A0.2.4 — Pour the warm water over it.
 - [ ] A0.2.5 — Stir until fully dissolved: clear pale yellow-green, not cloudy (3–5 minutes).
-- [ ] A0.2.6 — Measure <!-- BEGIN fact:dichromate_stock_ml_lo -->11<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->44<!-- END fact:dichromate_stock_ml_hi --> ml of the 20% dichromate stock per print (the A1 dose). ◆
+- [ ] A0.2.6 — Measure <!-- BEGIN fact:dichromate_stock_ml_lo -->9<!-- END fact:dichromate_stock_ml_lo -->–<!-- BEGIN fact:dichromate_stock_ml_hi -->36<!-- END fact:dichromate_stock_ml_hi --> ml of the 20% dichromate stock per print (the A1 dose). ◆
 - [ ] A0.2.7 — Add it to the warm Part A jug. ◆
 - [ ] A0.2.8 — Stir until dissolved. ◆
 - [ ] A0.2.9 — Let it cool to room temperature.
@@ -367,9 +367,9 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 | Tier (per print) | Potassium ferricyanide | Part B water |
 |---|---|---|
-| Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->74<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->112<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L** |
-| Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->222<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->60<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->92<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->182<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L |
 
 - [ ] A0.3.1 — Weigh the potassium ferricyanide into a second jug.
 - [ ] A0.3.2 — Add room-temperature water.
@@ -390,7 +390,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] A0.4.6 — 18" foam rollers + 2 roller trays (one set per coat)
 - [ ] A0.4.7 — 4" foam brushes (edges)
 - [ ] A0.4.8 — Spray bottle (low-humidity misting, A2.3)
-- [ ] A0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
+- [ ] A0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,046<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,862<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
 - [ ] A0.4.10 — Light-safe bag for the muslin
 
 **Measurement**
@@ -464,7 +464,7 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 
 - [ ] A2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
 - [ ] A2.2.2 — Check the **receptive strip** lies flat along all four muslin edge lines, with no lifted ends.
-- [ ] A2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> magnets).
+- [ ] A2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->76<!-- END fact:magnet_count --> magnets).
 - [ ] A2.2.4 — Take out the pre-cut muslin.
 - [ ] A2.2.5 — **Top edge** first: lay it along the top strip and set a magnet, by its knob, every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
 - [ ] A2.2.6 — **Left edge** (12 magnets), pulling the fabric taut outward.
@@ -488,11 +488,11 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 #### A2.4 Mix the Working Sensitizer
 **At the chemistry prep shelf, under the safelight.**
 
-| For 1 print (<!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
+| For 1 print (<!-- BEGIN fact:image_area_m2 -->7.53<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
 |------------------------|--------|
-| Part A | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
-| Part B | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
-| **Working sensitizer** | **~<!-- BEGIN fact:sensitizer_l_per_print -->2.2<!-- END fact:sensitizer_l_per_print --> L** |
+| Part A | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L |
+| Part B | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L |
+| **Working sensitizer** | **~<!-- BEGIN fact:sensitizer_l_per_print -->1.8<!-- END fact:sensitizer_l_per_print --> L** |
 
 - [ ] A2.4.1 — Put on gloves, goggles, face shield and chemical-resistant clothing. ◆
 *Mix at least 2 hours before coating: the mix is chilled so potassium ferric oxalate crystallizes out, then filtered off, per Ware ([Ware, *Cyanomicon* pp219–222](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)).*
@@ -805,7 +805,7 @@ precaution: no source measures what the spent media release.
 ## 8. Trials
 
 These run alongside the [Sensitizer Trials](sensitizer-trials.md), at the same bench scale: one wash floods
-~<!-- BEGIN fact:wash_l_per_m2 -->6.2<!-- END fact:wash_l_per_m2 --> L per m² of image area, so 1 m² pieces washed in three baths of that volume give the
+~<!-- BEGIN fact:wash_l_per_m2 -->7.5<!-- END fact:wash_l_per_m2 --> L per m² of image area, so 1 m² pieces washed in three baths of that volume give the
 full-scale concentrations. Follow the T5 bench procedure and sample shipping there
 ([Sensitizer Trials §4.5.1–4.5.2](sensitizer-trials.md)), with the dichromate dose recorded. The one-time
 check on the real IBC-3 is an operating step (A5.4.6–A5.4.9).
@@ -829,10 +829,10 @@ route, and check the classification's assumption that all the dichromate washes 
   print carries, as in [HETA 81-171-880](https://www.cdc.gov/niosh/hhe/reports/pdfs/81-171-880.pdf).
 - **Pass (Brown non-hazardous):** the bath 2+3 mix is **below 5 mg/L with margin** (target ≤ 2.5 mg/L). In
   full-scale terms, washes 2–3 may carry at most ~<!-- BEGIN fact:brown_cr_max_g -->0.47<!-- END fact:brown_cr_max_g --> g of chromium per print (5 mg/L over the
-  ~<!-- BEGIN fact:brown_in_l_per_print -->93<!-- END fact:brown_in_l_per_print --> L they send to Brown). That is <!-- BEGIN fact:brown_cr_max_pct_lo -->52<!-- END fact:brown_cr_max_pct_lo -->% of the chromium at a
-  0.1% dose, but only <!-- BEGIN fact:brown_cr_max_pct_hi -->13<!-- END fact:brown_cr_max_pct_hi -->% at 0.4%.
+  ~<!-- BEGIN fact:brown_in_l_per_print -->93<!-- END fact:brown_in_l_per_print --> L they send to Brown). That is <!-- BEGIN fact:brown_cr_max_pct_lo -->64<!-- END fact:brown_cr_max_pct_lo -->% of the chromium at a
+  0.1% dose, but only <!-- BEGIN fact:brown_cr_max_pct_hi -->16<!-- END fact:brown_cr_max_pct_hi -->% at 0.4%.
 - **Mass balance:** the chromium in baths 1–3 together, compared with the dichromate applied, gives the
-  washout fraction. The D007 classification holds as long as more than <!-- BEGIN fact:cr_washout_breakeven_pct -->45<!-- END fact:cr_washout_breakeven_pct -->% washes out.
+  washout fraction. The D007 classification holds as long as more than <!-- BEGIN fact:cr_washout_breakeven_pct -->56<!-- END fact:cr_washout_breakeven_pct -->% washes out.
 - **Output:** the Brown route under the Alternative Process, and the measured washout fraction.
 
 **Sample handling** follows [40 CFR 136.3 Table II](https://www.law.cornell.edu/cfr/text/40/136.3), at a

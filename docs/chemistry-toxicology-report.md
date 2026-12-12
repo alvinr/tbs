@@ -89,11 +89,11 @@ makes them **upper bounds**: some iron and cyanide stays in the image, and some 
 <!-- BEGIN costing:ct-mass-balance -->
 | Per print | Lean | Standard (default) | Rich |
 |---|---|---|---|
-| Ferric ammonium oxalate | 222 g | 334 g | 668 g |
-| Potassium ferricyanide | 74 g | 112 g | 222 g |
-| Ammonium nitrogen → in the recovered water | 22 g → 263 mg/L | 33 g → 395 mg/L | 66 g → 790 mg/L |
-| Oxalate → in the recovered water | 137 g → 1.6 g/L | 206 g → 2.5 g/L | 412 g → 5.0 g/L |
-| Complexed (iron-bound) cyanide → in the recovered water | 35 g → 423 mg/L | 53 g → 640 mg/L | 105 g → 1,268 mg/L |
+| Ferric ammonium oxalate | 182 g | 274 g | 546 g |
+| Potassium ferricyanide | 60 g | 92 g | 182 g |
+| Ammonium nitrogen → in the recovered water | 18 g → 215 mg/L | 27 g → 324 mg/L | 54 g → 646 mg/L |
+| Oxalate → in the recovered water | 112 g → 1.4 g/L | 169 g → 2.0 g/L | 337 g → 4.1 g/L |
+| Complexed (iron-bound) cyanide → in the recovered water | 28 g → 343 mg/L | 44 g → 526 mg/L | 86 g → 1,040 mg/L |
 | Chromium (Alternative Process only) → in the recovered water | [Alternative Process §4](alternative-process.md) | | |
 <!-- END costing:ct-mass-balance -->
 

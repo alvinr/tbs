@@ -89,9 +89,9 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 | Tier (per print) | Ferric ammonium oxalate (dry) | Part A water (warm) | mixed strength | For 50 prints |
 |---|---|---|---|---|
-| Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->222<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->11.1<!-- END costing:om-amfe-kg-lean --> kg |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->334<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->16.7<!-- END costing:om-amfe-kg-standard --> kg** |
-| Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->668<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->33.4<!-- END costing:om-amfe-kg-rich --> kg |
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->182<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->9.1<!-- END costing:om-amfe-kg-lean --> kg |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->274<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->13.7<!-- END costing:om-amfe-kg-standard --> kg** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->546<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->27.3<!-- END costing:om-amfe-kg-rich --> kg |
 
 - [ ] 0.2.1 — Heat the water to 50–60°C (a kettle left 2 minutes after boiling).
 - [ ] 0.2.2 — Weigh the ferric ammonium oxalate into a mixing jug.
@@ -106,9 +106,9 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 | Tier (per print) | Potassium ferricyanide | Part B water |
 |---|---|---|
-| Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->74<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->112<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L** |
-| Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->222<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->60<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->92<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->182<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L |
 
 - [ ] 0.3.1 — Weigh the potassium ferricyanide into a second jug.
 - [ ] 0.3.2 — Add room-temperature water.
@@ -129,7 +129,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] 0.4.6 — 18" foam rollers + 2 roller trays (one set per coat)
 - [ ] 0.4.7 — 4" foam brushes (edges)
 - [ ] 0.4.8 — Spray bottle (low-humidity misting, §2.3)
-- [ ] 0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,249<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->2,000<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
+- [ ] 0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,046<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,862<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
 - [ ] 0.4.10 — Light-safe bag for the muslin
 
 **Measurement**
@@ -332,7 +332,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 
 - [ ] 2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
 - [ ] 2.2.2 — Check the **receptive strip** lies flat along all four muslin edge lines, with no lifted ends.
-- [ ] 2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> magnets).
+- [ ] 2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->76<!-- END fact:magnet_count --> magnets).
 - [ ] 2.2.4 — Take out the pre-cut muslin.
 - [ ] 2.2.5 — **Top edge** first: lay it along the top strip and set a magnet, by its knob, every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
 - [ ] 2.2.6 — **Left edge** (12 magnets), pulling the fabric taut outward.
@@ -356,11 +356,11 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 ### 2.4 Mix the Working Sensitizer
 **At the chemistry prep shelf, under the safelight.**
 
-| For 1 print (<!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
+| For 1 print (<!-- BEGIN fact:image_area_m2 -->7.53<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
 |------------------------|--------|
-| Part A | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
-| Part B | ~<!-- BEGIN fact:sensitizer_part_l -->1.1<!-- END fact:sensitizer_part_l --> L |
-| **Working sensitizer** | **~<!-- BEGIN fact:sensitizer_l_per_print -->2.2<!-- END fact:sensitizer_l_per_print --> L** |
+| Part A | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L |
+| Part B | ~<!-- BEGIN fact:sensitizer_part_l -->0.9<!-- END fact:sensitizer_part_l --> L |
+| **Working sensitizer** | **~<!-- BEGIN fact:sensitizer_l_per_print -->1.8<!-- END fact:sensitizer_l_per_print --> L** |
 
 - [ ] 2.4.1 — Put on nitrile gloves, UV-blocking glasses and the apron.
 *Mix at least 2 hours before coating: the mix is chilled so potassium ferric oxalate crystallizes out, then filtered off, per Ware ([Ware, *Cyanomicon* pp219–222](https://www.mikeware.co.uk/downloads/Cyanomicon.pdf)).*
@@ -799,7 +799,7 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Interval | Task |
 |----------|------|
 | After each session | Rinse the magnets and knobs in clean water and dry them (sensitizer residue); wipe the receptive strip |
-| Before each session | Count the magnets (<!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> + spares) and set aside any whose powder-coated case is chipped through to metal, or whose knob is loose |
+| Before each session | Count the magnets (<!-- BEGIN fact:magnet_count -->76<!-- END fact:magnet_count --> + spares) and set aside any whose powder-coated case is chipped through to metal, or whose knob is loose |
 | Monthly | Check the receptive strip is bonded flat on all four edges; re-press or replace any lifted length |
 | Every 6 months | Verify the magnets hold the muslin taut under gravity at <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt |
 

@@ -24,7 +24,7 @@ drain pan**, not a soaking basin:
 
 - **Contain** all wash water — no penetration of the container floor.
 - **Drain** through a near-rim gutter to a center pickup well for pump-out and recycling.
-- Provide a **rigid surface** that simplifies handling the large (<!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm) print.
+- Provide a **rigid surface** that simplifies handling the large (<!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,862<!-- END fact:film_plane_height_mm -->mm) print.
 - **Permanently installed**; a leak is a serious failure (water loose in the container).
 
 Prints are washed on the film plane by the spray bar; they are not soaked in the

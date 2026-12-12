@@ -166,8 +166,9 @@ focal_length_mm:
   aliases:
     - '\| [Ff]ocal length \| ~?(\d[\d,]{3,})\s*mm'
 
+# The ACTIVE IMAGE (the muslin, inside the frame) — FP_IMAGE_W/H. The frame is film_frame_*; the rail span stays FP_W.
 film_plane_width_mm:
-  constant: FP_W
+  constant: FP_IMAGE_W
   unit: mm
   owner: film-plane-mechanism-report.md
   display: comma
@@ -179,7 +180,7 @@ film_plane_width_mm:
 # value-equality alias-scan would false-positive. Used to FILL the '× 2388' placeholder in the
 # film-zone dimension (the injector doesn't need an alias).
 film_plane_height_mm:
-  constant: FP_H
+  constant: FP_IMAGE_H
   unit: mm
   owner: film-plane-mechanism-report.md
   display: comma
@@ -187,25 +188,37 @@ film_plane_height_mm:
 # Imperial renderings of the film-plane dimensions — INJECTION-ONLY, computed from FP_W/FP_H at inject
 # time (ftin = 14'5" for tables; feet = 14 for rounded reader prose). Never hand-write imperial.
 film_plane_width_ftin:
-  constant: FP_W
+  constant: FP_IMAGE_W
   unit: ftin
   owner: film-plane-mechanism-report.md
   display: ftin
 film_plane_height_ftin:
-  constant: FP_H
+  constant: FP_IMAGE_H
   unit: ftin
   owner: film-plane-mechanism-report.md
   display: ftin
 film_plane_width_feet:
-  constant: FP_W
+  constant: FP_IMAGE_W
   unit: ft
   owner: film-plane-mechanism-report.md
   display: feet
 film_plane_height_feet:
-  constant: FP_H
+  constant: FP_IMAGE_H
   unit: ft
   owner: film-plane-mechanism-report.md
   display: feet
+
+# Film-plane FRAME (2x2 6061 angle + ACM backing) outer size — INJECTION-ONLY.
+film_frame_width_mm:
+  constant: FP_FRAME_W
+  unit: mm
+  owner: film-plane-mechanism-report.md
+  display: comma
+film_frame_height_mm:
+  constant: FP_FRAME_H
+  unit: mm
+  owner: film-plane-mechanism-report.md
+  display: comma
 
 # Muslin cut size — INJECTION-ONLY. The muslin is cut to fit the WASHABLE tray area (narrower AND
 # shorter than the film-plane frame), so it differs from film_plane_width/height. No aliases (the

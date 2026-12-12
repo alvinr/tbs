@@ -98,7 +98,7 @@ The first print after a resupply finds IBC-3 empty, so it runs wash 1 on Blue; t
 **Water balance — recovered vs. consumed.** Of the <!-- BEGIN fact:blue_supply_l -->1,800<!-- END fact:blue_supply_l -->L Blue supply,
 ~<!-- BEGIN fact:recovered_l -->1,245<!-- END fact:recovered_l -->L is recovered into the collection totes (Brown + Waste,
 ~<!-- BEGIN fact:collection_fill_l -->622<!-- END fact:collection_fill_l -->L each) and ~<!-- BEGIN fact:lost_l -->465<!-- END fact:lost_l -->L (~<!-- BEGIN fact:loss_per_print_l -->31<!-- END fact:loss_per_print_l -->L per print) is open-process loss: water
-**carried out in the wet prints** (each full-plane muslin sheet, ~<!-- BEGIN fact:image_area_m2 -->9.19<!-- END fact:image_area_m2 --> m², leaves saturated),
+**carried out in the wet prints** (each full-plane muslin sheet, ~<!-- BEGIN fact:image_area_m2 -->7.53<!-- END fact:image_area_m2 --> m², leaves saturated),
 **evaporation** from the open spray-wash tray, and **unrecovered residual** (tray-surface film, the sump
 dead-volume below the P-04 pickup, hose and manifold hold-up). The loss is why two collection totes
 balance the supply — they are sized for the recovered fraction, not full throughput. The

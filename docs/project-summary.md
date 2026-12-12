@@ -10,7 +10,7 @@
 
 ## What Is It
 
-A pinhole camera the size of a shipping container — and I mean that literally. It's built inside a standard 20-foot ISO container: light comes in through a pinhole on one face, crosses the width of the box, and lands as an image roughly <!-- BEGIN fact:film_plane_width_feet -->14<!-- END fact:film_plane_width_feet --> feet wide on the far wall, caught as a cyanotype on cotton muslin. It's transportable, runs off-grid, and processes its own prints.
+A pinhole camera the size of a shipping container — and I mean that literally. It's built inside a standard 20-foot ISO container: light comes in through a pinhole on one face, crosses the width of the box, and lands as an image roughly <!-- BEGIN fact:film_plane_width_feet -->13<!-- END fact:film_plane_width_feet --> feet wide on the far wall, caught as a cyanotype on cotton muslin. It's transportable, runs off-grid, and processes its own prints.
 
 One thing up front. This isn't an installation that resembles a camera. It's a camera — and it makes photographs no other camera can.
 
@@ -29,16 +29,16 @@ One thing up front. This isn't an installation that resembles a camera. It's a c
 
 | Parameter | Value |
 |-----------|-------|
-| Image plane (active) | <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:film_plane_width_ftin -->14'5"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'10"<!-- END fact:film_plane_height_ftin -->) |
+| Image plane (active) | <!-- BEGIN fact:film_plane_width_mm -->4,046<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,862<!-- END fact:film_plane_height_mm -->mm (~<!-- BEGIN fact:film_plane_width_ftin -->13'3"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'1"<!-- END fact:film_plane_height_ftin -->) |
 | Container interior | <!-- BEGIN fact:container_interior_length_mm -->5,893<!-- END fact:container_interior_length_mm --> × <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm (~19'4" × 7'10") |
-| Image area | ~<!-- BEGIN fact:image_area_sqft -->99<!-- END fact:image_area_sqft --> sq ft |
+| Image area | ~<!-- BEGIN fact:image_area_sqft -->81<!-- END fact:image_area_sqft --> sq ft |
 | Focal length | <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm (container interior depth) |
 | Optimal pinhole | Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (Lord Rayleigh formula, λ = 550 nm) |
 | f-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> |
 | Baseline exposure | ~30–45 min (Ware New Cyanotype on muslin, f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, full sun — no reciprocity correction) |
 | Process | Cyanotype (Ware formula) — water-based, non-toxic, no silver |
-| Per-print cost | ~<!-- BEGIN costing:summary-perprint -->$33<!-- END costing:summary-perprint --> |
-| 50-print run | ~<!-- BEGIN costing:summary-50run -->$1,660<!-- END costing:summary-50run --> |
+| Per-print cost | ~<!-- BEGIN costing:summary-perprint -->$28<!-- END costing:summary-perprint --> |
+| 50-print run | ~<!-- BEGIN costing:summary-50run -->$1,410<!-- END costing:summary-50run --> |
 
 ---
 
@@ -82,7 +82,7 @@ Getting it there is deliberately unremarkable: a commercial hire truck, no CDL, 
 | [Chemistry & Toxicology](chemistry-toxicology-report.md) | Every process compound: how it transforms from coating to waste, its toxicology and exposure limits, and the controls each task needs |
 | [Alternative Process](alternative-process.md) | The added-contrast (ammonium dichromate) variant the design leaves out: its hazards and every change needed to run it |
 | [Film Plane Mechanism](film-plane-mechanism-report.md) | 4-corner independent actuation — design, drawings, shopping list |
-| [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — <!-- BEGIN fact:magnet_count -->82<!-- END fact:magnet_count --> threaded encased magnets at <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm on a receptive strip, all four edges, parts list |
+| [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — <!-- BEGIN fact:magnet_count -->76<!-- END fact:magnet_count --> threaded encased magnets at <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm on a receptive strip, all four edges, parts list |
 | [Pinhole Report](pinhole-report.md) | Pinhole wall interface — the wall aperture and the adapter the front board bolts to |
 | [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) | Quick-change pinhole disc holder — retaining ring, thumb screws, interchangeable discs/lens, drawings |
 | [Cost Breakdown](project-cost-breakdown.md) | Full itemized build cost — three scenarios, all sources cited |

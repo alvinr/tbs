@@ -260,14 +260,14 @@ See [Muslin Magnetic Mount — Mechanism Design](film-clamp-mechanism-report.md)
 
 - **Metal Supermarkets** — Anaheim (714-630-8463), Van Nuys (818-988-1301), San Diego (619-280-7600). Cut-to-length 304 flat bar and aluminum angle on-site, no minimum order.
 - **Grimco** — City of Industry, CA. Sign-industry ACM panel supplier, large sheet stock.
-- **McMaster-Carr** — 304 shaft supports, acetal rollers, 304 axle rod and cam clamps; ships nationally.
+- **McMaster-Carr** — 304 shaft supports, acetal rollers, 304 axle rod and the toggle rail brakes; ships nationally.
 - **Grainger** — the 3×1½" 6061-T6 U-channel depth rails (795M51, 8 ft sticks cut to the wall-to-wall length) and the Belden U-joints; branches throughout LA, Orange County and San Diego, same-day pickup.
 
 ---
 
 ## 8. Maintenance
 
-The mechanism runs **dry**: the acetal skates and UHMW slide pads take no lubricant, so grit on the rails — not lubrication — is the wear driver. The wear and expendable parts are the acetal rollers, the UHMW pads, the U-joint boots and the plain-6061 frame angle (bare 6061 pits sooner than anodized); the cam clamps hold a set position through transport. The recurring inspection schedule is in the [Operating Manual — Maintenance](operating-manual.md#10-maintenance).
+The mechanism runs **dry**: the acetal skates and UHMW slide pads take no lubricant, so grit on the rails — not lubrication — is the wear driver. The wear and expendable parts are the acetal rollers, the UHMW pads, the U-joint boots and the plain-6061 frame angle (bare 6061 pits sooner than anodized); the rail brakes and slide levers hold a set position through transport. The recurring inspection schedule is in the [Operating Manual — Maintenance](operating-manual.md#10-maintenance).
 
 ---
 

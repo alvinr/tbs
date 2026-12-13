@@ -8,7 +8,7 @@ OPTION A — RIGID PLANE: a fixed-size rigid rectangle whose ANGLE changes. The 
 SLIDE-AND-CLAMP corners (acetal skates on 6061 Al U-channel + UHMW-pad cross-slides) moved by hand in COORDINATED PAIRS —
 single-axis tilt (top vs bottom) or swing (left vs right); limited combined; NO compound twist
 (a rigid plane cannot warp). A pinhole has infinite depth of field, so this is scene control,
-not focus: push each corner into position, then lock the cam clamp. Each corner connects through
+not focus: push each corner into position, then lock it (rail brakes + slide levers). Each corner connects through
 a super-swivel rod end (McMaster 6960T25: bolt = tilt, ball = swing) — no leadscrews, no handwheels.
 
 Sheet E1 — Plan view (top-down): 4-corner rail layout, example configs
@@ -57,7 +57,7 @@ PINHOLE = "#CC6600"   # pinhole aperture (orange, visible on white)
 OUT     = "#1A1A1A"   # outlines / bold text
 C_PIN   = "#B07010"   # pins / set screws (bronze — distinct from the steel joint)
 C_PANEL = "#1F3B66"   # film-plane panel ghost
-C_CLAMP = "#3A3A40"   # cam-clamp body
+C_CLAMP = "#3A3A40"   # rail-brake body
 C_ACET  = "#ECE7DA"   # acetal roller (natural off-white)
 C_ACM   = "#E4E0D6"   # ACM backing board (warm grey)
 C_MUSLIN = "#D4B896"  # muslin fabric (warm tan)
@@ -469,11 +469,11 @@ def sheet_e3():
     RAIL_H = 28
     ax.add_patch(Rectangle((0, 0), C_WID, RAIL_H,
                            fc=RAIL, ec=WHITE, lw=0.8, zorder=5, alpha=0.9))
-    ax.text(W/2, RAIL_H/2, "FLOOR DEPTH RAIL  3×1.5 6061 Al U-channel + acetal skate  ×2  (BL  +  BR — roll, cam-clamp, moved as a pair)",
+    ax.text(W/2, RAIL_H/2, "FLOOR DEPTH RAIL  3×1.5 6061 Al U-channel + acetal skate  ×2  (BL  +  BR — roll, toggle rail brakes, moved as a pair)",
             color=BG, fontsize=5.5, ha="center", va="center", **FONT, zorder=6)
     ax.add_patch(Rectangle((0, H-RAIL_H), C_WID, RAIL_H,
                            fc=RAIL, ec=WHITE, lw=0.8, zorder=5, alpha=0.9))
-    ax.text(W/2, H-RAIL_H/2, "CEILING DEPTH RAIL  3×1.5 6061 Al U-channel + acetal skate  ×2  (TL  +  TR — roll, cam-clamp, moved as a pair)",
+    ax.text(W/2, H-RAIL_H/2, "CEILING DEPTH RAIL  3×1.5 6061 Al U-channel + acetal skate  ×2  (TL  +  TR — roll, TR knob brake, moved as a pair)",
             color=BG, fontsize=5.5, ha="center", va="center", **FONT, zorder=6)
 
     # ── RAIL END SEATS — side elevation (Yd on X-axis, Z on Y-axis) ──
@@ -658,7 +658,7 @@ def sheet_e3():
 
     ax.text(L/2, W+455, "VIEW B — CEILING CROSS-SECTION  (SWING)",
             color=WHITE, fontsize=9, ha="center", fontweight="bold", **FONT)
-    ax.text(L/2, W+375, "Section at ceiling height  ·  horizontal bridge = X cross-slide (304 flat bar + UHMW pads; floats then cam-clamps, absorbs swing foreshorten)  ·  left/right slide-and-clamp as pairs (rigid single-axis swing)",
+    ax.text(L/2, W+375, "Section at ceiling height  ·  horizontal bridge = X cross-slide (304 flat bar + UHMW pads; floats then lever-locks, absorbs swing foreshorten)  ·  left/right slide-and-clamp as pairs (rigid single-axis swing)",
             color=DIM, fontsize=6.5, ha="center", **FONT)
 
     # Combined title
@@ -889,7 +889,7 @@ def section_aa(ax, top=False):
         ax.plot([-26, 118], [126, 126], color=OUT, lw=1.4); ax.text(116, 127.5, "CEILING", fontsize=4.8, ha="right", color=OUT, **FONT)
         leader(ax, 44, lt + 15, 66, 106, "TR brake: star knob 2907T56 on a 6mm tapped\nledge; disc springs hold the pad at ≈200 N", ha="left", fs=4.9, color=C_CLAMP, font=FONT, bbox=LBL_BG)
     else:
-        # ── CAM RAIL-BRAKE (5128A63, to its drawing) — runs ALONG the rail (seen end-on here), base on a 304 seat
+        # ── TOGGLE RAIL-BRAKE (5128A63, to its drawing) — runs ALONG the rail (seen end-on here), base on a 304 seat
         #    angle off the plate's outboard face, ledge 10mm over the top flange; the lengthened M4 spindle's
         #    neoprene tip presses DOWN on the flange while the Ø32 load rollers on the bottom flange react it. ──
         pt = 89                                                             # plate top = seat-ledge top (flange top 76 + 13)
@@ -1284,11 +1284,11 @@ def sheet_e4():
     _tmax = rigid_corners3d(MAX_TILT_DEG, 0.0, D_CTR)
     _smax = rigid_corners3d(0.0, MAX_SWING_DEG, D_CTR)
     axes_rows = [
-        ["TILT (top)",    "Both top corners move equally",      "TL + TR together", f"0–{FP_Y}mm", "2× depth slide — push both", "2 cam clamps"],
-        ["TILT (bottom)", "Both bottom corners move equally",   "BL + BR together", f"0–{FP_Y}mm", "2× depth slide — push both", "2 cam clamps"],
-        ["SWING (left)",  "Both left corners move equally",     "TL + BL together", f"0–{FP_Y}mm", "2× depth slide — push both", "2 cam clamps"],
-        ["SWING (right)", "Both right corners move equally",    "TR + BR together", f"0–{FP_Y}mm", "2× depth slide — push both", "2 cam clamps"],
-        ["COMBINED",      "Limited tilt+swing — rigid, stays FLAT", "TL, TR, BL, BR", f"0–{FP_Y}mm", "4 depth slides, coordinated","4 cam clamps"],
+        ["TILT (top)",    "Both top corners move equally",      "TL + TR together", f"0–{FP_Y}mm", "2× depth slide — push both", "TR knob brake"],
+        ["TILT (bottom)", "Both bottom corners move equally",   "BL + BR together", f"0–{FP_Y}mm", "2× depth slide — push both", "2 toggle brakes"],
+        ["SWING (left)",  "Both left corners move equally",     "TL + BL together", f"0–{FP_Y}mm", "2× depth slide — push both", "BL toggle brake"],
+        ["SWING (right)", "Both right corners move equally",    "TR + BR together", f"0–{FP_Y}mm", "2× depth slide — push both", "TR knob + BR toggle"],
+        ["COMBINED",      "Limited tilt+swing — rigid, stays FLAT", "TL, TR, BL, BR", f"0–{FP_Y}mm", "4 depth slides, coordinated","3 rail brakes (BL, BR, TR)"],
         ["BACK FOCUS",    "All 4 corners together",             "All",              f"{FP_Y_MIN}–{FP_Y}mm","All 4 depth slides together", "All 4 clamps"],
         ["MAX TILT",      f"Top={_tmax['TL'][1]:.0f}mm, Bot={_tmax['BL'][1]:.0f}mm (axis tilt)",  "TL=TR, BL=BR",     f"{MAX_TILT_DEG:.0f}deg (Z-slide-lim.)",  "Top+top / Bot+bot",        "All 4 clamps"],
         ["MAX SWING",     f"Left={_smax['TL'][1]:.0f}mm, Right={_smax['TR'][1]:.0f}mm (axis swing)","TL=BL, TR=BR",    f"{MAX_SWING_DEG:.0f}deg (rail-lim.)", "Left+left / Right+right",  "All 4 clamps"],
@@ -1581,10 +1581,10 @@ def sheet_e2():
         leader(ax, rx, rail_h / 2, ldr_x, -120,
                f"FLOOR RAIL — {label}", color=RAIL, ha=ldr_ha, fs=6, font=FONT)
 
-    # ── Corner slide-and-clamp carriages + cam clamps ─────────────────────────
+    # ── Corner slide-and-clamp carriages + rail brakes ────────────────────────
     # Each corner = a 4-wheel acetal skate (the long depth rail runs into
-    # the page, so it reads end-on as a block) locked by a hand cam clamp. No
-    # leadscrews, no handwheels — push to position, flip the clamp to lock.
+    # the page, so it reads end-on as a block). Three corners carry a rail brake
+    # (BL/BR toggle, TR knob; TL none). No leadscrews — push to position, then lock.
     carr_w = 110      # acetal-skate carriage plate width (to scale)
     carr_h = 60       # skate carriage height (to scale — fits the true rail↔frame gap)
     x_mid = (RAIL_X_L + RAIL_X_R) / 2
@@ -1601,15 +1601,18 @@ def sheet_e2():
         # depth-slide carriage (seen end-on)
         ax.add_patch(Rectangle((cx - carr_w / 2, cy), carr_w, carr_h,
                                 fc=MECH, ec=WHITE, lw=1.2, zorder=6))
-        # hand cam clamp on the outboard face — pivot + lever handle pointing away
-        # from the frame (left carriages → left, right carriages → right)
+        # rail brake on the outboard face — pivot + handle pointing away
+        # from the frame (left carriages → left, right carriages → right); TL has none
         side = -1 if cx < x_mid else 1
         cam_cx = cx + side * carr_w / 2
         cam_cy = cy + carr_h / 2
+        if label == "TL":
+            ax.text(cx, cy + carr_h / 2, label, color=BG, fontsize=7, ha="center", va="center", fontweight="bold", **FONT, zorder=9)
+            continue
         ax.add_patch(Circle((cam_cx, cam_cy), 7, fc=C_T3, ec=WHITE, lw=0.9, zorder=8))
         ax.plot([cam_cx, cam_cx + side * 55], [cam_cy, cam_cy + 48],
                 color=C_T3, lw=2.4, solid_capstyle="round", zorder=8)
-        ax.text(cam_cx + side * 60, cam_cy + 55, f"CAM CLAMP {cl_id}",
+        ax.text(cam_cx + side * 60, cam_cy + 55, ("KNOB BRAKE " if label == "TR" else "TOGGLE BRAKE ") + cl_id,
                 color=DIM, fontsize=5.5, ha="left" if side > 0 else "right",
                 va="center", **FONT, zorder=8)
         # Corner label inside carriage block
@@ -1722,7 +1725,7 @@ def sheet_e2():
     # Depth-rail leader (from the TL trolley, end-on) — placed well below the rod-end label
     leader(ax, RAIL_X_L, tl_cy,
            RAIL_X_L + 470, tl_cy - 470,
-           "DEPTH RAIL — 3×1.5 6061 Al U-channel\nwall-to-wall (runs into page)\nacetal skate + cam clamp",
+           "DEPTH RAIL — 3×1.5 6061 Al U-channel\nwall-to-wall (runs into page)\nacetal skate + rail brake",
            color=RAIL, ha="left", fs=6.5, font=FONT)
 
     # Carriage leader (from TR carriage)
@@ -1774,7 +1777,7 @@ def sheet_e2():
             "SHEET E2 — SYSTEM ELEVATION, TO SCALE  (FRONT — LOOKING FROM PINHOLE SIDE)",
             color=WHITE, fontsize=9, ha="center", fontweight="bold", **FONT)
     ax.text(FW / 2, FH + 290,
-            "4 CORNER ACETAL SKATES (4-wheel on 6061 Al U-channel, COORDINATED PAIRS)  ·  CAM CLAMP + ROD END + X-Z UHMW-PAD CROSS-SLIDES AT EACH CORNER",
+            "4 CORNER ACETAL SKATES (4-wheel on 6061 Al U-channel, COORDINATED PAIRS)  ·  RAIL BRAKE (BL, BR, TR) + ROD END + X-Z UHMW-PAD CROSS-SLIDES AT EACH CORNER",
             color=DIM, fontsize=7, ha="center", **FONT)
 
     # ── Title block ───────────────────────────────────────────────────────────

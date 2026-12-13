@@ -262,7 +262,7 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Item | Qty | Supplier | Systems | Zones | Est. cost |
 |------|-----|----------|---------|-------|-----------|
-| [M4×0.7 × 12 hex bolt, 304 SS — cam-clamp base mount](https://www.mcmaster.com/91280A134/) (91280A134) | 24 ea | McMaster-Carr | film | far-walkway | $11 |
+| [M4×0.7 × 12 hex bolt, 304 SS — toggle-clamp base mount](https://www.mcmaster.com/91280A134/) (91280A134) | 24 ea | McMaster-Carr | film | far-walkway | $11 |
 | [M6×1.0 × 16 hex bolt, 316 SS — tray center-seam lap joint](https://www.mcmaster.com/93635A210/) (93635A210) | 12 ea | McMaster-Carr | tray | center | $16 |
 | [M6×1.0 × 20 hex bolt, 304 SS (A2-70)](https://www.mcmaster.com/91287A137/) (91287A137) | 20 ea | McMaster-Carr | electrical, spray | pinhole-wall, center | $18 |
 | [M8×1.25 × 25 hex bolt, Grade 8.8 zinc — shelf hinge cleat](https://www.mcmaster.com/91280A534/) (91280A534) | 4 ea | McMaster-Carr | shelf | pinhole-wall | $19 |

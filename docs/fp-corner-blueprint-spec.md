@@ -24,7 +24,7 @@ fabricator-ready** drawing — the **template** for rolling the same standard ac
 |---|---|---|
 | Depth rail | 3×1½" (76×38) **6061-T6 Al U-channel**, 8 ft (Grainger 795M51) | mill |
 | Carriage | 4-wheel **acetal skate** — Ø32 load + Ø20 keeper rollers on Ø10 **304** axles + fab carriage plate | — |
-| Cam clamp | 3/corner McMaster **5128A63** low-profile hold-down toggle | zinc |
+| Rail brake | McMaster **5128A63** low-profile hold-down toggle at BL + BR; TR star-knob brake (2907T56); TL none | zinc |
 | Z + X cross-slide | **304** flat-bar ¼"×1½" (6.35×38.1) on UHMW pad + brass-tip gib | — |
 | U-joint | **Belden SSNBUJ750x3/8KB** (Grainger 41D816; 3/8" keyway bore + set screw, 0.75" OD, 45°, needle-bearing, factory-booted); input stub in McMaster **4040N12** 304 shaft support; keyed 3/8" 304 stub | stainless |
 | Corner plate | ¼" **304 SS** 6×8" blank, press-brake **L-bracket** | 304 |
@@ -57,7 +57,7 @@ and is NOT used. See Sheet E10 (`film-plane-e10.png`).
 
 ## Phase 2 — Dimensioned drawing upgrades
 
-**Hole positions** — take fixed patterns from datasheets (6462K14 stub collar, 5128A63 cam-clamp
+**Hole positions** — take fixed patterns from datasheets (6462K14 stub collar, 5128A63 toggle-clamp
 base, U-joint bore); **design** the patterns on our fab plates (carriage plate, L-plate, cross-slide
 mounts) to ≥2×Ø edge distance, then capture all as constants (Phase 1b).
 

@@ -272,7 +272,7 @@ SKATE_AXLE_WASHER_T = 1.6   # DIN 433 M10 washer under the circlip (mm)
 SKATE_AXLE_CLIP_T   = 1.0   # DIN 471 Ø10 external circlip (mm)
 SKATE_AXLE_END      = 1.0   # shaft left beyond the circlip groove (mm)
 SKATE_ROLLER_SP = 40     # load-roller pitch along the rail (Yd) on the carriage plate (mm)
-# Skate carriage plate — 6mm 6061-T6; the MOVING part the 4-wheel skate + Z-slide + cam clamp mount to
+# Skate carriage plate — 6mm 6061-T6; the MOVING part the 4-wheel skate + Z-slide + rail brake mount to
 # (Sheet 3 View A). H needs ≥171 so the top keeper-axle row clears its ≥2×Ø10 edge distance; rounded UP
 # to 185 per the 5mm cut rule (sheared from a 12×20 sheet — the extra 4mm keeps the edge-distance margin).
 CARRIAGE_PLATE_W  = 80   # plate width along Yd (mm)

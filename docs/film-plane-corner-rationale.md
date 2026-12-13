@@ -14,7 +14,7 @@ the built corner — an off-the-shelf universal joint on a 2-axis cross-slide �
 
 The film plane is a **fixed-size rigid flat rectangle** (<!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm --> × <!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm --> mm). To act as a view-camera
 back it must **tilt** and **swing** — and also **focus** (move in depth) — while staying perfectly
-**flat**. It is supported at its **four corners**, each riding a **push-to-slide, cam-clamp** stage
+**flat**. It is supported at its **four corners**, each riding a **push-to-slide, lockable** stage
 (friction slides in depth-Y and vertical-Z, plus a floating X slide). The corner joint is the piece that
 connects the rigid frame to each moving carriage.
 Getting it right was hard until we grounded it; here is the reasoning, in order.
@@ -45,7 +45,7 @@ Getting it right was hard until we grounded it; here is the reasoning, in order.
 - **A pinhole has effectively infinite depth of field**, so positioning the plane is **scene /
   perspective control** (tilt, swing, rise, where the plane sits) — **not precise, repeatable focus.**
   Nothing here needs a leadscrew's micron-hold, so we don't pay for one: each corner is a **friction
-  slide you push into position and lock with a cam clamp.**
+  slide you push into position and lock.**
 - **Depth (Y) produces both tilt and swing.** Moving corners in depth is what articulates the plane: a
   top↔bottom depth difference gives **tilt**, a left↔right depth difference gives **swing** (all four
   together give focus / where the plane sits). This is the long ~2.2 m slide.
@@ -57,7 +57,7 @@ Getting it right was hard until we grounded it; here is the reasoning, in order.
   freely** as you set up (in exact-constraint terms, the "added freedom" that keeps four corners from
   over-constraining, research doc §2). The **Z (tilt)** slide is vertical → gravity-loaded (top corners
   *hang* in tension, bottom *bear* in compression) → it uses an **adjustable-friction slide** (igus
-  DryLin-style) that **stays where you leave it**. Both take a **cam clamp** that locks them for the shot
+  DryLin-style) that **stays where you leave it**. Both take a **lock** (rail brake or clamping lever) that holds them for the shot
   and for transport.
 - **This is kinematically cleaner than driven screws.** You position every corner while everything is
   free (compliant), then **clamp at the plane's *natural* pose** — you lock where it already sits, so
@@ -140,9 +140,9 @@ Per corner (×4):
   corner gusset (countersunk cap screw)
 - **Integral boot** — the SSNBUJ750x3/8KB is factory-booted (bellows over the needle bearings; no separate part):
   integral bellows sealing the needle bearings from the wash
-- **Depth (Y): friction slide (~2.2 m) + cam clamp** — produces tilt + swing (+ focus); push, then lock
-- **Vertical (Z): friction slide + cam clamp** — absorbs the **tilt** foreshortening; holds when released, then locks
-- **Horizontal (X): float/friction slide + cam clamp** — absorbs the **swing** foreshortening; floats free during setup, then locks
+- **Depth (Y): friction slide (~2.2 m) + rail brake** — produces tilt + swing (+ focus); push, then lock
+- **Vertical (Z): friction slide + clamping lever** — absorbs the **tilt** foreshortening; holds when released, then locks
+- **Horizontal (X): float/friction slide + clamping lever** — absorbs the **swing** foreshortening; floats free during setup, then locks
 
 The off-the-shelf single U-joint (~$451 for four) **replaces the earlier custom gimbal** (ring + two
 yokes + four reamed bores per corner), and **slide-and-clamp replaces the whole leadscrew/handwheel drive
@@ -159,7 +159,7 @@ train** — cheaper, simpler, factory-aligned, and in stock. The built U-joint c
 3. **Plain needle bearing joint, grease-free** — stainless pins-in-blocks, no needle/ball rollers to
    corrode or wash out; a static low-cycle joint so it needs no lubrication; stainless suits splash/rinse.
 4. **Position free, then clamp at the natural pose** — set every corner while the slides are free, then
-   lock the cam clamps where the rigid plane already sits, so four clamps never force it (no
+   lock the brakes and levers where the rigid plane already sits, so four clamps never force it (no
    over-constraint, no drive coordination to get wrong). A pinhole's infinite DoF is what lets us do this
    — it's scene control, not focus.
 

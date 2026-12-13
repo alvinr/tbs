@@ -93,7 +93,7 @@ def film_plane_beams(side="both"):
     """Film-plane corners — the REAL detailed mechanism reused verbatim from the dedicated model
     (fpm.corner()): web-vertical 3×1.5 U-channel rails (RIGHT = flanged wall-to-wall end-flanges; LEFT =
     drop-in stub + removable section + welded bridge for the transport swing) + skate/rollers + carriage
-    plate + cam-brake + green-Z/purple-X cross-slides + U-joint + 304 corner plate. ONE source with
+    plate + rail brake + green-Z/purple-X cross-slides + U-joint + 304 corner plate. ONE source with
     overview/water (fpm anchors with end-flanges, not the old IBC saddle). The BR corner's COMBINED corner
     plate is drawn separately (right_walkway_cantilever). `side` = 'right' (BR/TR — what the cantilever
     bolts to), 'left' (BL/TL — its own tag so the Right-Cantilever scene can drop it), or 'both'. Late

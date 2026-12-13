@@ -177,7 +177,7 @@ freedom at each corner**, not by dropping to three locating points.
   torsion-rigid joint §3–§4 demanded, not a plain spherical bearing or rod-end.
 - **A floating horizontal (X) cross-slide at every corner** — the gravity-neutral "added freedom" (§2)
   that lets four corners carry a rigid plane without racking; the vertical (Z) slide absorbs the tilt
-  foreshortening on adjustable friction. Each corner is **positioned free, then cam-clamped at its natural
+  foreshortening on adjustable friction. Each corner is **positioned free, then locked at its natural
   pose**, so four clamps never force the panel.
 - **Push-to-slide depth, no leadscrews** — a pinhole's effectively infinite depth of field makes corner
   positioning scene control, not repeatable focus, so friction slides replace the whole leadscrew/handwheel

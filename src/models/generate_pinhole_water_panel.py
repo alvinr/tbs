@@ -87,7 +87,7 @@ def walkway_full():
 def film_plane_beams():
     """The RIGHT-side (IBC-end) film-plane corners (BR + TR) — the REAL detailed mechanism reused verbatim
     from the dedicated model (fpm.corner()): web-vertical 3×1.5 U-channel rails (flanged, end-flanges) +
-    skate/rollers + carriage plate + cam-brake + cross-slides + U-joint + 304 corner plate. ONE source with
+    skate/rollers + carriage plate + rail brake + cross-slides + U-joint + 304 corner plate. ONE source with
     overview/walkway. The LEFT-side (cargo-door end) corners are omitted in this view to keep the wet end
     readable. Late import breaks the fpm→ov cycle; fpm.corner() emits ov.ruby_* at the shared coords."""
     import generate_film_plane_mechanism_model as fpm

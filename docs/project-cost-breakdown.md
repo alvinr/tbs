@@ -141,7 +141,7 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 | McMaster 5128A63 hold-down toggle clamps (×2, BL + BR) + seat angles, lengthened M4 spindles, seat screws; TR star-knob brake (2907T56 + 6mm seat + disc springs) | $72 | $85 | $106 |
 | Left-rail tool-free lift-out (304 L brackets + welded seat side gussets, Ø8 dowels, 4× M6 thumb screws into the tapped web, 4× M6 flat-head + nylocs); rail-seat + J1 screws (20× M8×12 flat-head) | $100 | $100 | $100 |
 | Corner gusset, laser-cut ¼" 304 L-plate (×4) | $101 | $130 | $161 |
-| Corner mechanism fasteners — M4 cam-clamp (×18) + ACM→frame M4 flat-head + flush press-fit nut (×30) | $49 | $49 | $49 |
+| Corner mechanism fasteners — M4 toggle-clamp (×18) + ACM→frame M4 flat-head + flush press-fit nut (×30) | $49 | $49 | $49 |
 | Aluminum angle 2×2×1/8 (6061-T6 plain, expendable) 16 ft (×3) — weld-free frame | $528 | $528 | $528 |
 | Dibond ACM 3mm 4×8 black sheets (×4, Option A strips) — single rigid plane | $380 | $380 | $380 |
 | Rounding — cent fractions of the registry film-plane items | $1 | $1 | $1 |

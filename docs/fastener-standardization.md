@@ -85,12 +85,12 @@ M12 (5)**. No M5 SKU remains in `parts.py`.
 - **Gate:** none — landed with the chem-shelf blueprint.
 
 ### M4 — itemize and keep — itemization blueprint-gated (see BOM gaps below)
-M4 is not a free choice: the cam-clamp base holes are **vendor-fixed** at M4×0.7 (McMaster 5128A63) and the
+M4 is not a free choice: the toggle-clamp (rail brake) base holes are **vendor-fixed** at M4×0.7 (McMaster 5128A63) and the
 pinhole grubs are an optical-precision detail. Not worth a vendor swap + optical redesign for ~31 tiny screws.
 **Decision:** close the BOM gap (itemize) and keep the family; merge the two M4 lengths if the grub + cam
 screw can share one.
 - **Gate:** both lengths are blueprint dims — the grub firms with the optics/pinhole ring counterbore, the
-  cam-clamp mount screws with the film-plane carriage mount detail. Itemize per those sheets.
+  toggle-clamp mount screws with the film-plane carriage mount detail. Itemize per those sheets.
 
 ---
 
@@ -135,7 +135,7 @@ the count/cost gap is tracked, not fabricated.
 | Thread | Where | Length blocked on |
 |--------|-------|-------------------|
 | M4 grub ×3 | pinhole retaining ring | the ring counterbore depth (optics detail) |
-| M4×0.7 ×24 | cam-clamp bases → carriage | the carriage mount detail (film-plane) |
+| M4×0.7 ×24 | toggle-clamp bases → carriage | the carriage mount detail (film-plane) |
 | M12 anchors ×12 | pivot floor/roof mount plates | the floor cross-member / roof-rail engagement (Sheet 10) |
 | M12 ×6 | pivot hinge brackets → jamb | likely an existing M12 length — confirm at blueprint |
 | M10 (all) | light-trap + door | **KEPT** (2026-09-07) — the light-trap's single CSK size; already itemized in the `ll-fasteners` lot |

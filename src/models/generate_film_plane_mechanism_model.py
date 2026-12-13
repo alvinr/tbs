@@ -424,7 +424,7 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
     P.append(draw.ruby_box(f"Carriage plate (bolted to skate axles){suffix}", inb - CARRIAGE_PLATE_T / 2, plate_y0, plate_z0, CARRIAGE_PLATE_T, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, color=C_CAR))
     # CAM RAIL-BRAKE (fp-cam-clamp, 5128A63): base on the carriage-plate top; the hold-down arm reaches
     # OUTBOARD over the channel top flange + a UHMW pad presses DOWN on it (self-reacting against the Ø32
-    # roller on the bottom flange). Thrown to lock depth for the shot + transport. One representative shown.
+    # roller on the bottom flange). Thrown to lock depth for the shot + transport. One per braked corner (BL, BR, TR).
     if cin > 0 and zc > ov.C_HGT / 2:                      # TL: no rail brake — three brakes (BL, BR, TR) fix the plane
         return P
     tfz = zc + CD_BOT / 2                                  # top-flange top surface

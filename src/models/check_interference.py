@@ -600,8 +600,8 @@ def is_surface(name):
 #     drain through the 2mm SS tray pan — a real drain fitting; the "13mm slab" --pipes sees is only the
 #     tilted pan's Z-AABB, not a real thickness, so a separate drawn hole adds nothing).
 _SANCTIONED_PIPE = [
-    ("lift-out dowel", "saddle seat"),                 # left-rail lift-out dowels are pressed into the saddle seat by design
-    ("lift-out dowel", "lift-out l bracket"),          # far-joint dowels are pressed into the L bracket by design
+    ("seat dowel", "saddle seat"),                     # left-rail lift-out dowels are pressed into the saddle seat by design
+    ("rail joint dowel", "rail joint l bracket"),      # far-joint dowels are pressed into the L bracket by design
     ("blue #1 -> p-01",        "pump-mount ply shirt"),
     ("p-05 -> x3 end-wall",    "pump-mount ply shirt"),
     ("x4 waste (p-03) pickup", "pump-mount ply shirt"),
@@ -741,7 +741,7 @@ def is_grip_bolt(name):
 _SANCTIONED_BOLT = [
     ("X-way stop set screw", None, "FLOATING",
      "M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set"),
-    ("Lift-out thumb screw", None, "FLOATING",
+    ("Rail joint thumb screw", None, "FLOATING",
      "left-rail lift-out thumb screw through the L bracket into a press-fit nut in the removable rail's web — rail + bracket are outside the structural solid set"),
     ("Rod end shank", "Rod end body", "EDGE",
      "the ½-20 shank is the rod end's own threaded stem — it grows out of the eye housing (one forged part), not a bolt through a plate edge"),

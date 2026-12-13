@@ -70,7 +70,7 @@ H = C_HGT   # interior height
 from tbs_constants import WALL_T
 from tbs_constants import (FP_LIFT_PIN_D, FP_LIFT_NEAR_PIN_YD, FP_LIFT_LATCH_YD, FP_LIFT_L_T, FP_LIFT_L_YD, FP_LIFT_FAR_PIN_YD, FP_LIFT_THUMB_YD,
                            FP_LIFT_NEAR_PIN_L, FP_LIFT_FAR_PIN_L, FP_LIFT_CLIP_T, FP_LIFT_CLIP_H, FP_LIFT_CLIP_X0, FP_LIFT_CLIP_SCREW_X,
-                           FP_LIFT_CLIP_SCREW_DY, FP_LIFT_LATCH_HOLE_U, FP_CORNER_SEAT_T)
+                           FP_LIFT_CLIP_SCREW_DY, FP_LIFT_LATCH_HOLE_U, FP_LIFT_CLIP_W, FP_LIFT_TAB_T, FP_LIFT_TAB_W, FP_LIFT_THUMB_HEAD_D, FP_LIFT_THUMB_L, FP_LIFT_NUT_HOLE, FP_CORNER_SEAT_T)
 from tbs_constants import CONTAINER_WALL_SHEET_T, WALL_SLEEVE_OD, WALL_SLEEVE_ID
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_STEEL
 from tbs_constants import C_FP_CARRIAGE as C_CAR, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_UJOINT as C_UJ, C_FP_FRAME as C_FRAME, C_FP_UHMW as C_POLY  # noqa: E402 — same colours as the 3D model
@@ -2189,7 +2189,7 @@ def sheet_f1():
     draw_notes(axI, [
         "FABRICATION PACK — SHEET INDEX (per corner ×4 unless noted):",
         "F1 this cover · F2 depth rail · F3 skate + carriage plate · F4 cross-slide ways · F5 X + Z carriages (J2 weld) · "
-        "F6 hanger plate · F7 corner gusset · F8 frame · F9 wall-seat saddle · F10 left-rail drop-in + far-left fixing (×2) · F11 BR combined corner plate (×2) · F12 corner clevis U.",
+        "F6 hanger plate · F7 corner gusset · F8 frame · F9 wall-seat saddle · F10 left-rail lift-out + far-left fixing (×2) · F11 BR combined corner plate (×2) · F12 corner clevis U.",
         "BOUGHT PER CORNER: 1× McMaster 6960T25 super-swivel rod end + 2435N203 boot · ½in bolt, 2 boot spacers, 2× ½-20 jam nuts · "
         "4× Ø32 acetal rollers on Ø10 304 axles · "
         "4× tapped Ø10 axles (M6 flat-head, spacer, DIN 433 washer, DIN 471 circlip) · UHMW pads + brass-tip gib per way · 2× toggle rail brakes (5128A63) + TR star-knob brake (2907T56; "
@@ -2222,16 +2222,20 @@ def sheet_f1():
         ("M12 + sleeve", "BR combined plate → wall", "4/plate", "8.8 zinc", "Sheet F11"),
         ("M8×12 flat-head", "rail end → seat (flush)", "2/end", "A4", "Sheet F9/F11"),
         ("M4×6 flat-head + nut", "ACM → frame (flush both)", "~30", "A4", "Sheet F8"),
-        ("M6×25 flat-head", "left-rail bridges (flush)", "2/brdg", "A4", "Sheet F10"),
+        ("M6×25 flat-head + nyloc", "lift-out L bracket → stub (flush)", "2/brkt", "18-8", "Sheet F10"),
+        ("Ø8×20 dowel, pressed", "lift-out: seat + L bracket → rail", "4/rail", "18-8", "Sheet F9/F10"),
+        ("M6×12 thumb screw", "L bracket → press-fit nut in web", "1/rail", "plastic/SS", "Sheet F10"),
+        ("M4×8 button-head", "keeper clip → rail flange", "2/clip", "18-8", "Sheet F10"),
+        ("M3×10 pan-head + nyloc", "1590A13 body → seat tab", "2/latch", "18-8", "Sheet F9"),
     ]
-    ry = hdr_y - 8
+    ry = hdr_y - 6
     for fastener, joint, qty, grade, ref in rows:
         axB.text(0, ry, fastener, fontsize=5.6, color=OUT, ha="left", **FONT)
         axB.text(20, ry, joint, fontsize=5.6, color=DIM, ha="left", **FONT)
         axB.text(56, ry, qty, fontsize=5.6, color=OUT, ha="left", **FONT)
         axB.text(68, ry, grade, fontsize=5.6, color=OUT, ha="left", **FONT)
         axB.text(84, ry, ref, fontsize=5.4, color="#777", ha="left", **FONT)
-        ry -= 4.8
+        ry -= 3.75
     axB.plot([0, 100], [ry + 3, ry + 3], color=OUT, lw=0.6)
     axB.text(0, ry - 3, "QTY = per corner unless noted. GRADE: 304 SS is the wet-zone default (no chloride → 316",
              fontsize=5.2, color=DIM, ha="left", **FONT)
@@ -2351,7 +2355,7 @@ def sheet_f2():
     leader(axN, FP_LIFT_LATCH_YD + FP_LIFT_CLIP_SCREW_DY, t, 100, 22, grp_txt["clip"].replace(", ", ",\n"), ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG)
     fh = [(remL + y, FP_LIFT_PIN_D + 0.2, "dwl") for y in FP_LIFT_FAR_PIN_YD]
     axF = _rem_detail([0.58, 0.265, 0.36, 0.15], "DETAIL F — REMOVABLE cut end (true scale)", remL - 80, remL + 10, fh, web=remL + FP_LIFT_THUMB_YD)
-    leader(axF, remL + FP_LIFT_THUMB_YD + 3, nut_z + 3, remL + 24, D - 4, "M6 flush press-fit nut in the WEB,\npressed from the cargo-door face;\nhole per the nut's datasheet", ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axF, remL + FP_LIFT_THUMB_YD + 3, nut_z + 3, remL + 24, D - 4, f"Ø{FP_LIFT_NUT_HOLE:g} — M6 flush press-fit nut\n94674A609 (F-M6-3), pressed from the\ncargo-door face, flush both faces", ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG)
     axA.text(-430, len(cuts) * pitch - 30, "A — CUT LIST  (web face; length compressed — section = 795M51 catalog profile, no fab)",
              fontsize=7.6, fontweight="bold", color=OUT, ha="left", **FONT)
 
@@ -2839,14 +2843,14 @@ def sheet_f9():
     for dy in FP_LIFT_NEAR_PIN_YD:
         draw_circle(axD, dy, 9, FP_LIFT_PIN_D / 2, lw=1.0, color=OUT, zorder=6)
         axD.plot([dy, dy], [9, -sw / 2 - 8], **WIT)
-    tw = 28
-    axD.add_patch(Rectangle((FP_LIFT_LATCH_YD - tw / 2, sw / 2 - 4), tw, 4, fc="none", ec=OUT, lw=0.8, ls=(0, (2, 1.5)), zorder=6))   # latch tab, under the seat
+    tw = FP_LIFT_TAB_W
+    axD.add_patch(Rectangle((FP_LIFT_LATCH_YD - tw / 2, sw / 2 - FP_LIFT_TAB_T), tw, FP_LIFT_TAB_T, fc="none", ec=OUT, lw=0.8, ls=(0, (2, 1.5)), zorder=6))   # latch tab, under the seat
     draw_dim_h(axD, 0, FP_LIFT_NEAR_PIN_YD[0], -sw / 2 - 8, f"{FP_LIFT_NEAR_PIN_YD[0]}mm", fs=4.8, font=FONT, above=False, offset=4)
     draw_dim_h(axD, FP_LIFT_NEAR_PIN_YD[0], FP_LIFT_NEAR_PIN_YD[1], -sw / 2 - 8, f"{FP_LIFT_NEAR_PIN_YD[1] - FP_LIFT_NEAR_PIN_YD[0]}mm", fs=4.8, font=FONT, above=False, offset=4)
     draw_dim_h(axD, 0, FP_LIFT_LATCH_YD, sw / 2 + 6, f"latch line {FP_LIFT_LATCH_YD}mm", fs=4.8, font=FONT, offset=4)
     draw_dim_v(axD, proj + 8, 0, 9, "9mm", fs=4.8, font=FONT, right=True)
     leader(axD, FP_LIFT_NEAR_PIN_YD[1] + 3, 6, proj + 20, -sw / 2 - 2, f"2× Ø{FP_LIFT_PIN_D:g} H7 THRU\n(dowels Ø{FP_LIFT_PIN_D:g}×{FP_LIFT_NEAR_PIN_L}, pressed)", ha="left", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axD, FP_LIFT_LATCH_YD + tw / 2, sw / 2 - 2, proj + 20, sw / 2 + 8, f"latch TAB 304, 4×{tw}×{52 - st}mm,\nwelded under the inboard edge (309L),\n2× Ø3.7 on the latch line, {FP_LIFT_LATCH_HOLE_U[0]:g} + {FP_LIFT_LATCH_HOLE_U[1]:g}mm\nbelow the seat top (1590A13 body)", ha="left", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axD, FP_LIFT_LATCH_YD + tw / 2, sw / 2 - 2, proj + 20, sw / 2 + 8, f"latch TAB 304, {FP_LIFT_TAB_T}×{tw}×{52 - st}mm (5378T13 bar),\nwelded under the inboard edge (309L),\n2× Ø3.7 on the latch line, {FP_LIFT_LATCH_HOLE_U[0]:g} + {FP_LIFT_LATCH_HOLE_U[1]:g}mm\nbelow the seat top (1590A13 body)", ha="left", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     axD.text(-30, sw / 2 + 16, "D — LEFT SEAT (BL/TL near), seat PLAN", fontsize=7.0, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
@@ -3119,15 +3123,16 @@ def sheet_f10():
         ax.text(-12, -17, "outer face flush with the seat's inboard edge;\n1590A13 keeper spot-welded on it (phantom)", fontsize=4.6, color=DIM, **FONT)
 
     def clip_plan(ax):                                       # horizontal leg from above: 2× M4 clearance
-        _outline(ax, [(0, 0), (reach, 0), (reach, 22), (0, 22)])
-        ax.plot([reach - ct] * 2, [0, 22], color=OUT, lw=0.8, zorder=5)
+        cw = FP_LIFT_CLIP_W
+        _outline(ax, [(0, 0), (reach, 0), (reach, cw), (0, cw)])
+        ax.plot([reach - ct] * 2, [0, cw], color=OUT, lw=0.8, zorder=5)
         hx_ = FP_LIFT_CLIP_SCREW_X - FP_LIFT_CLIP_X0
-        for y in (11 - FP_LIFT_CLIP_SCREW_DY, 11 + FP_LIFT_CLIP_SCREW_DY):
+        for y in (cw / 2 - FP_LIFT_CLIP_SCREW_DY, cw / 2 + FP_LIFT_CLIP_SCREW_DY):
             _hole(ax, hx_, y, 2.25)
         draw_dim_h(ax, 0, hx_, -4, f"{hx_}mm", fs=4.8, font=FONT, above=False)
-        draw_dim_v(ax, -4, 0, 22, "22mm", fs=4.8, font=FONT)
-        draw_dim_v(ax, reach + 5, 11 - FP_LIFT_CLIP_SCREW_DY, 11 + FP_LIFT_CLIP_SCREW_DY, f"{2 * FP_LIFT_CLIP_SCREW_DY}mm", fs=4.8, font=FONT, right=True)
-        ax.text(-12, -18, "2× Ø4.5 (M4×8 button-head into the\ntapped bottom flange, F2), centered", fontsize=4.6, color=DIM, **FONT)
+        draw_dim_v(ax, -4, 0, cw, f"{cw}mm", fs=4.8, font=FONT)
+        draw_dim_v(ax, reach + 5, cw / 2 - FP_LIFT_CLIP_SCREW_DY, cw / 2 + FP_LIFT_CLIP_SCREW_DY, f"{2 * FP_LIFT_CLIP_SCREW_DY}mm", fs=4.8, font=FONT, right=True)
+        ax.text(-12, -18, "2× Ø4.5 (M4×8 button-head 92095A189\ninto the tapped bottom flange, F2), centered", fontsize=4.6, color=DIM, **FONT)
 
     def flange(ax):                                          # far flange + exterior plate share the bolt pattern
         _outline(ax, [(0, 0), (fl_w, 0), (fl_w, fl_h), (0, fl_h)])
@@ -3146,14 +3151,14 @@ def sheet_f10():
 
     notes = [
         "LEFT-RAIL LIFT-OUT HARDWARE + FAR-LEFT FIXING — per left rail (BL + TL = 2 sets) · 304 / A36 as noted:",
-        f"1. L BRACKET (304 angle 2×2×¼in, {LL}mm; horizontal leg trimmed to {hw:.2f}mm, flush with the rail lip): bolted under the STUB — 2× M6×25 flat-head "
+        f"1. L BRACKET (304/304L angle 2×2×¼in, McMaster 8993K69, {LL}mm; horizontal leg trimmed to {hw:.2f}mm, flush with the rail lip): bolted under the STUB — 2× M6×25 flat-head "
         "DOWN from inside the stub (countersunk flush on the roller track, F2), nyloc below. Its horizontal leg laps "
         f"{c0}mm under the REMOVABLE; its vertical leg stands against the web's cargo-door face.",
-        f"2. DOWELS: far 2× Ø{FP_LIFT_PIN_D:g}×{FP_LIFT_FAR_PIN_L} stainless, pressed into the L (Ø{FP_LIFT_PIN_D:g} H7), chamfered tips 0.5mm under the roller track, "
-        f"engaging Ø{FP_LIFT_PIN_D + 0.2:g} holes in the removable's bottom flange (F2). Near 2× Ø{FP_LIFT_PIN_D:g}×{FP_LIFT_NEAR_PIN_L}, pressed through the saddle seat (F9 View D).",
-        "3. THUMB SCREW: M6 stainless, knurled head, ≈12mm, through the vertical leg's Ø6.6 into a flush press-fit nut pressed into the "
-        "removable's web from the cargo-door face (F2). Hand-tight — no tools.",
-        f"4. KEEPER CLIP (304 sheet {FP_LIFT_CLIP_T}mm, bent, 22mm wide): horizontal leg on the removable's bottom flange inside the channel, in the roller-free "
+        f"2. DOWELS (McMaster 91595A558, Ø{FP_LIFT_PIN_D:g} +0.006/+0.015 × {FP_LIFT_NEAR_PIN_L}, 18-8): far 2× pressed into the L (Ø{FP_LIFT_PIN_D:g} H7), tips 0.5mm under the roller track "
+        f"(~{FP_LIFT_FAR_PIN_L - FP_LIFT_L_T - FP_RAIL_WALL_T + 0.5:.0f}mm stands below the L), engaging Ø{FP_LIFT_PIN_D + 0.2:g} holes in the removable's bottom flange (F2). Near 2×, pressed through the saddle seat (F9 View D).",
+        f"3. THUMB SCREW (McMaster 96016A505): plastic knob Ø{FP_LIFT_THUMB_HEAD_D} × 12.2, M6 × {FP_LIFT_THUMB_L}, through the vertical leg's Ø6.6 into a flush press-fit nut "
+        f"(94674A609, F-M6-3, Ø{FP_LIFT_NUT_HOLE:g} hole) in the removable's web (F2); ~{FP_LIFT_THUMB_L - FP_LIFT_L_T - FP_RAIL_WEB_T:.1f}mm of thread passes inside the web. Hand-tight — no tools.",
+        f"4. KEEPER CLIP (304 bar {FP_LIFT_CLIP_W} × {FP_LIFT_CLIP_T}mm, McMaster 5378T13, bent — full bar width, no trimming): horizontal leg on the removable's bottom flange inside the channel, in the roller-free "
         "zone (the rollers never reach Yd < 97) — 2× M4×8 button-head into tapped holes (F2); the vertical leg's outer face is flush with the seat's inboard "
         "edge. The 1590A13 KEEPER is spot-welded to it; the latch BODY screws to the seat's tab (F9 View D).",
         f"5. FAR FLANGE (A36, {fl_t}mm) + EXTERIOR PLATE (A36, {ext_t}mm): same outline + 4× M12 pattern, through-bolted across the far wall "
@@ -3165,7 +3170,7 @@ def sheet_f10():
                 ([0.37, 0.34, 0.10, 0.25], (-24, hw + 12), (-20, CD + 24), "C — END", lend),
                 ([0.49, 0.48, 0.29, 0.45], (-45, fl_w + 110), (-55, fl_h + 30), "D — FAR FLANGE / EXTERIOR PLATE", flange),
                 ([0.80, 0.64, 0.18, 0.29], (-14, reach + 18), (-24, ch + 8), "E — KEEPER CLIP, end", clip_end),
-                ([0.80, 0.34, 0.18, 0.27], (-14, reach + 16), (-24, 28), "F — KEEPER CLIP, plan", clip_plan)], notes)
+                ([0.80, 0.34, 0.18, 0.27], (-14, reach + 16), (-24, FP_LIFT_CLIP_W + 6), "F — KEEPER CLIP, plan", clip_plan)], notes)
 
 
 def sheet_f11():

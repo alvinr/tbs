@@ -1801,7 +1801,7 @@ def _proj(spec, view):
                               (x + cin * leg, z + sz * cut), (x, z + sz * cut)])]
         return [("rect", (y, min(z, z + sz * cut), th, cut))]
     r, ln = a, b                                          # cylinder along `axis` (default Y)
-    ax_ = axis if axis in ("x", "y", "z") else "y"
+    ax_ = axis[0] if axis else "y"
     if view == "xz":
         return {"y": [("circle", (x, z, r))], "x": [("rect", (x, z - r, ln, 2 * r))], "z": [("rect", (x - r, z, 2 * r, ln))]}[ax_]
     return {"x": [("circle", (y, z, r))], "y": [("rect", (y, z - r, ln, 2 * r))], "z": [("rect", (y - r, z, 2 * r, ln))]}[ax_]

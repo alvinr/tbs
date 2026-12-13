@@ -278,6 +278,26 @@ def ruby_prism(name, pts, z, h, color=None, alpha=None, mute=None, holes=None, a
         lines.append(f'  grp.material = mat')
     lines.append('')
     return '\n'.join(lines)
+
+HEX_KEY_AF = {2.0: 2.5, 2.5: 3.0, 3.0: 4.0, 4.0: 5.0}      # flat-head socket key size (mm A/F) by shank radius (M4/M5/M6/M8)
+
+
+def ruby_flat_head(name, x, y, z, r, length, axis="z", head_end=1, color=None, mute=None):
+    """A countersunk flat-head screw seated flush: the shank (Ø2r × length along `axis`, from the min corner like
+    ruby_cylinder), a Ø4r head face on the `head_end` end (+1 = max, −1 = min) standing 0.2mm proud of the part,
+    and a dark hex socket on it so the screw reads as a flat-head at a glance."""
+    i = "xyz".index(axis)
+    start = (x, y, z)[i]
+    face = start + length if head_end > 0 else start
+    at = lambda v: tuple(v if k == i else (x, y, z)[k] for k in range(3))
+    out = [ruby_cylinder(name, x, y, z, r, length, color=color, axis=axis, mute=mute),
+           ruby_cylinder(f"{name} head", *at(face - 0.2), 2 * r, 0.4, color=color, axis=axis, mute=mute)]
+    rh = HEX_KEY_AF.get(r, 1.3 * r) / math.sqrt(3)
+    cu, cv = [(x, y, z)[k] for k in range(3) if k != i]
+    hexa = [(cu + rh * math.cos(math.radians(30 + 60 * n)), cv + rh * math.sin(math.radians(30 + 60 * n))) for n in range(6)]
+    out.append(ruby_prism(f"{name} socket", hexa, face + 0.2 if head_end > 0 else face - 0.25, 0.05, color="#1E1E22", axis=axis, mute=mute))
+    return "\n".join(out)
+
 def component(defn_name, tag, body):
     """Wrap a body of ruby_box calls into a ComponentDefinition + instance.
 

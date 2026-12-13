@@ -1,6 +1,14 @@
-routing-sources-sha: d0352df39acd
-model=film-plane-mechanism  pipes=80 solids=532  interferences=0
-pipe-on-pipe crossings=2
+routing-sources-sha: 7e8464b8da6c
+model=film-plane-mechanism  pipes=384 solids=532  interferences=0
+pipe-on-pipe crossings=6
+  PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2892,2268,545)  centerline 11mm < 16mm
+  PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2892,2268,1920)  centerline 11mm < 16mm
+  PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1992,2268,545)  centerline 11mm < 15mm
+  PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1992,2268,1920)  centerline 11mm < 15mm
   PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4574,2268,197)  centerline 11mm < 16mm
   PIPE  Z-bar screw M6 flat-head (bar → spacer, flus

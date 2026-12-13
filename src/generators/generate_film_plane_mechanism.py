@@ -3132,7 +3132,7 @@ def sheet_f12():
         f"1. Cut four {L}mm rings from the 1 ft tube; saw one wall off each (the WELD-SEAM wall) → a U: base {t}mm, legs {W:g}mm, inside {gap:.1f}mm.",
         f"2. Drill Ø{hole} through both legs in one pass, {hb:g}mm above the base underside, centred on the {L}mm length. Drill 2× Ø6.6 in the base at ±{FP_CLEVIS_SCREW_X}mm.",
         "3. Assembly: base on the corner gusset's back (Sheet F7), 2× M6×20 flat-head from the image side through the frame leg + gusset + base, M6 nyloc inside the U. "
-        "Rod end 6960T25 + boot 2435N203 between the legs on a ½-13 bolt (the TILT axis) with a ~5mm spacer each side of the ball, nyloc outside.",
+        "Rod end 6960T25 + boot 2435N203 between the legs on a ½-13 × 2¾in bolt (the TILT axis) with a 3/16in (4.8mm) spacer each side of the ball (cut from a ½in-long 0.508in-ID spacer), nylon-insert locknut outside.",
         f"4. The inside gap ({gap:.1f}mm) clears the boot ({FP_ROD_END_BOOT_W}mm); the legs turn with the frame, the rod end rides the X carriage (Sheet E6).",
     ]
     _fab_sheet("F12", "film-plane-f12.png", "Corner clevis U — 36mm ring of 2×2×0.18in 304 tube, one wall cut off: bolt hole + base screws",

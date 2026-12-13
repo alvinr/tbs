@@ -228,7 +228,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.23 — Close the two **span draw latches** on each strip (from the door side).
 - [ ] 1.3.24 — Check the EPDM seals at the chamfer, lip and strip ends are seated.
 - [ ] 1.3.25 — Lower each **left removable rail section** (BL, TL) onto its dowels — near end on the saddle seat, far end on the L bracket.
-- [ ] 1.3.26 — Hand-tighten each near-end **thumb screw** from the cargo-door side (through the saddle seat's side leg).
+- [ ] 1.3.26 — Hand-tighten each near-end **thumb screw** from the cargo-door side (through the saddle seat's side gusset).
 - [ ] 1.3.27 — Hand-tighten each far-end **thumb screw** from the cargo-door side.
 - [ ] 1.3.28 — Check the film plane is square and planar to datum.
 - [ ] 1.3.29 — Refit the **left walkway** and the door-end near-deck lift-out.

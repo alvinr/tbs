@@ -1167,7 +1167,7 @@ PARTS: list[Part] = [
          datasheet="eng-specs/91595A558_Dowel Pin.pdf"),
     Part("fp-liftout-thumb-screw", "Plastic-head thumb screw M6 × 12, knob Ø38 — left-rail near + far ties (cargo-door side), 10-pack", "fasteners-hardware",
          "film", 1, "10-pack", 10.54, 10.54, "McMaster-Carr", part_no="96016A505", url="https://www.mcmaster.com/96016A505/",
-         spec="4 of 10: 2 per left rail — near end through the saddle seat's welded side leg (6mm, F9 View D), far end through the L bracket (6.35mm, F10) — each into a flush press-fit nut in the removable's web; ~2.4–2.7mm of thread passes inside the web. Hand-tight, no tools. 2026-12-13: $10.54 / 10.",
+         spec="4 of 10: 2 per left rail — near end through the saddle seat's welded side gusset (6mm, F9 View D), far end through the L bracket (6.35mm, F10) — each into a flush press-fit nut in the removable's web; ~2.4–2.7mm of thread passes inside the web. Hand-tight, no tools. 2026-12-13: $10.54 / 10.",
          datasheet="eng-specs/96016A505_Plastic-Head Thumb Screws.pdf"),
     Part("fp-liftout-press-nut", "Flush-profile press-fit nut M6 × 1, 18-8 stainless, hex head (PEM F-M6-3) — left-rail web, 10-pack", "fasteners-hardware",
          "film", 1, "10-pack", 11.00, 11.00, "McMaster-Carr", part_no="94674A609", url="https://www.mcmaster.com/94674A609/",

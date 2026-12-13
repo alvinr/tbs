@@ -139,7 +139,7 @@ Line items (Option A, manual handwheel actuation) — **generated from `costing.
 | Acetal skates (×4) — Ø32/Ø20 acetal rollers + tapped Ø10 304 axles (M6 flat-head, spacer, washer, circlip) + fab carriage plates | $237 | $289 | $341 |
 | 304 flat-bar Z/X cross-slides (×4) + J1 spacers + UHMW pads + gibs + way end-stop set screws | $376 | $476 | $577 |
 | McMaster 5128A63 hold-down toggle clamps (×2, BL + BR) + seat angles, lengthened M4 spindles, seat screws; TR star-knob brake (2907T56 + 6mm seat + disc springs) | $71 | $85 | $106 |
-| Left-rail tool-free lift-out (304 L brackets + welded seat side legs, Ø8 dowels, 4× M6 thumb screws + press-fit nuts, 4× M6 flat-head + nylocs); rail-seat + J1 screws (20× M8×12 flat-head) | $124 | $129 | $135 |
+| Left-rail tool-free lift-out (304 L brackets + welded seat side gussets, Ø8 dowels, 4× M6 thumb screws + press-fit nuts, 4× M6 flat-head + nylocs); rail-seat + J1 screws (20× M8×12 flat-head) | $124 | $129 | $135 |
 | Corner gusset, laser-cut ¼" 304 L-plate (×4) | $101 | $130 | $161 |
 | Corner mechanism fasteners — M4 cam-clamp (×18) + ACM→frame M4 flat-head + flush press-fit nut (×30) | $49 | $49 | $49 |
 | Aluminum angle 2×2×1/8 (6061-T6 plain, expendable) 16 ft (×3) — weld-free frame | $528 | $528 | $528 |

@@ -2694,7 +2694,7 @@ pinhole, a scene point at height Y and lateral offset X, at subject distance D, 
 <div class="highlight"><pre><span></span><code>film_x = −X · f / D        film_y = −Y · f / D
 </code></pre></div>
 <p>The image is inverted and mirror-reversed.</p>
-<p>The plane is a fixed-size rigid rectangle, <!-- BEGIN fact:film_plane_width_mm -->4,389<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->2,094<!-- END fact:film_plane_height_mm -->mm, that rotates about its center. Take
+<p>The plane is a fixed-size rigid rectangle, <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm --> × <!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm, that rotates about its center. Take
 in-plane coordinates s (across the width) and t (up the height), both measured from the plane center, and
 a center at distance z₀ from the pinhole. A tilt θ and a swing φ place each film point at:</p>
 <div class="highlight"><pre><span></span><code>depth   z(s, t) = z₀ − t · sin θ + s · sin φ
@@ -2755,7 +2755,7 @@ end of the rail travel (R0) and at mid-rail (R1).</p>
 <td>Mild tilt</td>
 <td>11°</td>
 <td>0°</td>
-<td>top edge 957mm, bottom edge 1,356mm from the pinhole</td>
+<td>top edge 970mm, bottom edge 1,339mm from the pinhole</td>
 <td><img alt="R2" src="../assets/film-plane-distortion-r2.png" /></td>
 </tr>
 <tr>
@@ -2763,7 +2763,7 @@ end of the rail travel (R0) and at mid-rail (R1).</p>
 <td>Max tilt</td>
 <td>40°</td>
 <td>0°</td>
-<td>top edge 484mm, bottom edge 1,829mm from the pinhole</td>
+<td>top edge 521mm, bottom edge 1,765mm from the pinhole</td>
 <td><img alt="R3" src="../assets/film-plane-distortion-r3.png" /></td>
 </tr>
 <tr>
@@ -2771,7 +2771,7 @@ end of the rail travel (R0) and at mid-rail (R1).</p>
 <td>Mild swing</td>
 <td>0°</td>
 <td>6.6°</td>
-<td>left edge 904mm, right edge 1,409mm from the pinhole</td>
+<td>left edge 919mm, right edge 1,393mm from the pinhole</td>
 <td><img alt="R4" src="../assets/film-plane-distortion-r4.png" /></td>
 </tr>
 <tr>
@@ -2779,8 +2779,16 @@ end of the rail travel (R0) and at mid-rail (R1).</p>
 <td>Max swing</td>
 <td>0°</td>
 <td>28°</td>
-<td>left edge 126mm, right edge 2,187mm from the pinhole</td>
+<td>left edge 184mm, right edge 2,120mm from the pinhole</td>
 <td><img alt="R5" src="../assets/film-plane-distortion-r5.png" /></td>
+</tr>
+<tr>
+<td>R6</td>
+<td>Max tilt + swing</td>
+<td>40°</td>
+<td>17°</td>
+<td>corners TL 85, TR 945, BL 1,338, BR 2,198mm from the pinhole</td>
+<td><img alt="R6" src="../assets/film-plane-distortion-r6.png" /></td>
 </tr>
 </tbody>
 </table>
@@ -2803,6 +2811,10 @@ end of the rail travel (R0) and at mid-rail (R1).</p>
   side figure leans while the center figure stays upright.</li>
 <li><strong>R4 and R5, swing:</strong> the same effect across the width. The near edge compresses and the far edge
   stretches, so the side figure, on the near side, is squeezed narrower and shorter than the center figure.</li>
+<li><strong>R6, tilt + swing together</strong> (at the rail-depth limit): both keystones at once, so the grid converges
+  toward one top corner. The plane also turns a few degrees in its own plane to keep every corner on its
+  slides, so the horizon line sits tilted against the film edges — level it by rotating the print, or
+  account for it when composing.</li>
 </ul>
 <p>The renders and the pose table come from one set of poses (<code>src/generators/film_plane_poses.py</code>),
 derived from the film-plane constants and checked against the rail travel. A commit is blocked if this

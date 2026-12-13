@@ -228,7 +228,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.23 — Close the two **span draw latches** on each strip (from the door side).
 - [ ] 1.3.24 — Check the EPDM seals at the chamfer, lip and strip ends are seated.
 - [ ] 1.3.25 — Lower each **left removable rail section** (BL, TL) onto its dowels — near end on the saddle seat, far end on the L bracket.
-- [ ] 1.3.26 — Close each near-end **1590A13 draw latch** (under the saddle seat, inboard side).
+- [ ] 1.3.26 — Hand-tighten each near-end **thumb screw** from the cargo-door side (through the saddle seat's side leg).
 - [ ] 1.3.27 — Hand-tighten each far-end **thumb screw** from the cargo-door side.
 - [ ] 1.3.28 — Check the film plane is square and planar to datum.
 - [ ] 1.3.29 — Refit the **left walkway** and the door-end near-deck lift-out.
@@ -524,7 +524,7 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 4.3.2 — Pin its rotation.
 - [ ] 4.3.3 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] 4.3.4 — Unscrew each far-end **thumb screw** (cargo-door side) until it clears the rail web.
-- [ ] 4.3.5 — Open each near-end **1590A13 draw latch**.
+- [ ] 4.3.5 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web.
 - [ ] 4.3.6 — Lift each **left removable rail section** straight up off its dowels.
 - [ ] 4.3.7 — Stow the **rails** clipped to the near wall.
 - [ ] 4.3.8 — Release the four **1590A13 draw latches** on each apron strip.
@@ -645,7 +645,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.15 — Open switch 3, the **Circuit-E disconnect**.
 - [ ] 5.5.16 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] 5.5.17 — Unscrew each far-end **thumb screw** (cargo-door side) until it clears the rail web.
-- [ ] 5.5.18 — Open each near-end **1590A13 draw latch**.
+- [ ] 5.5.18 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web.
 - [ ] 5.5.19 — Lift each **left removable rail section** straight up off its dowels.
 - [ ] 5.5.20 — Stow the **rails** clipped to the near wall.
 - [ ] 5.5.21 — Release the four **1590A13 draw latches** on each apron strip.
@@ -770,7 +770,7 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Annually | Inspect the wall-stay turnbuckles, jaw pins, cotters and anchor eyes; verify tension and jam nuts at the locked angle |
 | Annually | Grease the 51118 pivot thrust bearing; the iglide journal bushings run dry — do **not** oil/grease them — wipe the post journal bands clean and check for free, smooth rotation |
 | Annually | Check SKF 6215 bearings for roughness — sealed for life, replace only if failed |
-| Annually | Check the left film rails seat square to datum on their dowels, and each draw latch and thumb screw holds firm |
+| Annually | Check the left film rails seat square to datum on their dowels, and all four thumb screws hold firm |
 | Annually | Inspect the cam latches for clamp force; adjust the latching distance or replace the keeper |
 | Every 2 years | Replace the drum foam end seals and renew their silicone bead |
 | As needed | Re-apply flat black interior paint where scuffed or worn |

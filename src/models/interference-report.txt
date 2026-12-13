@@ -1,5 +1,5 @@
 routing-sources-sha: b5e91f647b40
-model=film-plane-mechanism  pipes=368 solids=532  interferences=0
+model=film-plane-mechanism  pipes=368 solids=534  interferences=0
 pipe-on-pipe crossings=20
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4583,2265,176)  centerline 10mm < 16mm

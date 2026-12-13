@@ -3052,14 +3052,17 @@ def sheet_f11():
     z0 = RWK_ARM_BOT - 48
     H = rail_top + 5 - z0
     hx, hz = (20, W - 20), (RWK_ARM_BOT - 30 - z0, rail_top - 15 - z0)
-    shelf = (0, RWK_ARM_BOT - 12 - z0, bw, 12, 55)            # x, z, w, h, depth
-    upst = (bw, RWK_ARM_BOT - z0, 8, RWK_AH, 40)
+    sz0 = RWK_ARM_BOT - 12 - z0                               # beam seat + upstand: ONE L cleat, 55mm deep, bottoms aligned
+    cleat = [(0, sz0), (bw + 8, sz0), (bw + 8, sz0 + 12 + RWK_AH), (bw, sz0 + 12 + RWK_AH), (bw, sz0 + 12), (0, sz0 + 12)]
     rseat = (pw / 2 + bw - 30, rail_bot - 12 - z0, 60, 12, 55)
 
     def front(ax):
         _outline(ax, [(0, 0), (W, 0), (W, H), (0, H)])
-        for x, z, w, h, _ in (shelf, upst, rseat):
-            ax.add_patch(Rectangle((x, z), w, h, fc="white", ec=OUT, lw=1.0, zorder=4))
+        ax.add_patch(Polygon(cleat, closed=True, fc="white", ec=OUT, lw=1.0, zorder=4))
+        x, z, w, h, _ = rseat
+        ax.add_patch(Rectangle((x, z), w, h, fc="white", ec=OUT, lw=1.0, zorder=4))
+        draw_dim_h(ax, 0, bw + 8, sz0 - 6, f"{bw + 8:.1f}mm", fs=4.8, font=FONT, above=False, offset=4)
+        draw_dim_v(ax, bw + 8 + 6, sz0, sz0 + 12 + RWK_AH, f"{12 + RWK_AH:.1f}mm", fs=4.8, font=FONT, right=True)
         for x in hx:
             for z in hz:
                 _hole(ax, x, z, 6.75)
@@ -3069,25 +3072,24 @@ def sheet_f11():
         draw_dim_h(ax, hx[0], hx[1], -14, f"{hx[1] - hx[0]:.1f}mm", fs=5.0, font=FONT, above=False)
         draw_dim_h(ax, 0, rseat[0], H + 10, f"{rseat[0]:.1f}mm", fs=5.0, font=FONT)
         draw_dim_v(ax, -30, 0, H, f"{H:.1f}mm", fs=5.6, font=FONT)
-        draw_dim_v(ax, -14, 0, shelf[1], f"{shelf[1]:.1f}mm", fs=5.0, font=FONT)
+        draw_dim_v(ax, -14, 0, sz0, f"{sz0:.1f}mm", fs=5.0, font=FONT)
         draw_dim_v(ax, W + 14, 0, hz[0], f"{hz[0]:.0f}mm", fs=5.0, font=FONT, right=True)
         draw_dim_v(ax, W + 14, hz[0], hz[1], f"{hz[1] - hz[0]:.0f}mm", fs=5.0, font=FONT, right=True)
         draw_dim_v(ax, W + 34, 0, rseat[1], f"{rseat[1]:.1f}mm", fs=5.0, font=FONT, right=True)
-        leader(ax, shelf[0] + 10, shelf[1] + 6, -10, H * 0.45, "walkway beam SHELF", ha="right", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
-        leader(ax, upst[0] + 4, upst[1] + upst[3], 30, H * 0.62, "beam UPSTAND", ha="right", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, bw + 4, sz0 + 12 + RWK_AH - 4, bw + 30, sz0 + 70, "walkway beam SEAT + UPSTAND — one L cleat\n(12mm seat, 8mm upstand, 55mm deep; the\nbeam web TEK-screws to the upstand)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, rseat[0] + 50, rseat[1] + 6, W + 10, H * 0.62, "BR RAIL SEAT", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, rseat[0] + 30, rseat[1] + 12, W + 10, H + 6, "BR rail sits on the seat, end butting the plate;\n2× M8 flat-head down into the seat (Sheet F2)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, hx[1] + 5, hz[0] + 5, W + 10, hz[0] + 30, "4× Ø13.5 (M12)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
 
     def side(ax):
         _outline(ax, [(0, 0), (10, 0), (10, H), (0, H)])
-        for x, z, w, h, d in (shelf, rseat):
-            ax.add_patch(Rectangle((10, z), d, h, fc="white", ec=OUT, lw=1.0, zorder=4))
-        ax.add_patch(Rectangle((18, upst[1]), upst[4], upst[3], fc="white", ec=OUT, lw=1.0, zorder=3))
+        ax.add_patch(Rectangle((10, rseat[1]), rseat[4], rseat[3], fc="white", ec=OUT, lw=1.0, zorder=4))
+        ax.add_patch(Rectangle((10, sz0), 55, 12 + RWK_AH, fc="white", ec=OUT, lw=1.0, zorder=4))
+        ax.plot([10, 65], [sz0 + 12, sz0 + 12], color=OUT, lw=0.6, ls=(0, (3, 2)), zorder=5)   # seat / upstand (hidden edge)
         draw_dim_h(ax, 0, 10, H + 8, "10mm", fs=5.0, font=FONT)
         draw_dim_h(ax, 10, 65, rseat[1] + 22, "55mm", fs=5.0, font=FONT)
-        draw_dim_h(ax, 18, 58, upst[1] + upst[3] + 8, "40mm", fs=5.0, font=FONT)
-        draw_dim_v(ax, 75, upst[1], upst[1] + upst[3], f"{RWK_AH:.1f}mm", fs=5.0, font=FONT, right=True)
+        draw_dim_h(ax, 10, 65, sz0 + 12 + RWK_AH + 8, "55mm", fs=5.0, font=FONT)
+        draw_dim_v(ax, 75, sz0, sz0 + 12 + RWK_AH, f"{12 + RWK_AH:.1f}mm", fs=5.0, font=FONT, right=True)
         draw_dim_v(ax, 75, rseat[1], rseat[1] + 12, "12mm", fs=5.0, font=FONT, right=True)
         for y in FP_BR_SEAT_SCREW_YD:                      # 2× M8 tapped THRU the rail seat (hidden), Yd from the plate face
             for dx in (-3.4, 3.4):
@@ -3107,8 +3109,8 @@ def sheet_f11():
     notes = [
         "BR COMBINED CORNER PLATE — 2 OFF (near + far wall, X = RAIL_X_R) · A36 · shared by the BR film rail and the walkway right beam:",
         f"1. PLATE {W:.1f}×{H:.1f}×10mm + EXTERIOR PLATE (same outline + holes) — 4× Ø13.5 for M12 through the wall, drilled TOGETHER.",
-        f"2. Welded to the plate's inboard face (6mm fillet all round): walkway beam SHELF {bw:.1f}×55×12mm, beam UPSTAND 8×40×{RWK_AH:.1f}mm "
-        "(1 TEK locks the beam to it), BR RAIL SEAT 60×55×12mm, 2× M8 tapped through on its centerline (View B).",
+        f"2. Welded to the plate's inboard face (6mm fillet all round): walkway beam SEAT + UPSTAND as ONE L cleat 55mm deep — seat {bw + 8:.1f}×12mm, upstand 8×{RWK_AH:.1f}mm standing on the seat, bottoms aligned "
+        "(the beam sits on the seat; 1 TEK through its web locks it to the upstand), BR RAIL SEAT 60×55×12mm, 2× M8 tapped through on its centerline (View B).",
         "3. The BR rail has NO end flange: its end butts the plate face and 2× M8×12 A4 flat-head screw it DOWN through the bottom flange (countersunk flush, Sheet F2) into the seat.",
         "4. Walkway side of this plate: walkway Sheet 3 (WF3 bolts · WW9 welds). Zinc-rich prime after welding.",
     ]

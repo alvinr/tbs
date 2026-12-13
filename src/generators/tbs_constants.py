@@ -296,6 +296,27 @@ CORNER_PLATE_T   = 6.35    # plate thickness (mm) = 1/4"
 CORNER_PLATE_HOLE_EDGE = 25.4  # J5 bolt edge distance from the arm edge (mm, 1") — >2xM6 dia
 CORNER_PLATE_HOLE_SP   = 38     # J5 bolt pair spacing along each arm (mm)
 CORNER_PLATE_HOLE_P0   = 96     # J5 first bolt of each pair, from the frame corner along its arm (mm); 2nd at +HOLE_SP
+# Corner joint = super-swivel ROD END (McMaster 6960T25, datasheet 6960T251) — replaces the Belden U-joint + spin bushing +
+# collar + keyed stubs (2026-12-12). The bolt through the ball lies on the TILT axis (rotation about it is unlimited), so
+# the ±32.5° ball cone only takes swing: max 28.0° over every on-rail pose. The joint centre stays FP_UJ_INSET in.
+FP_ROD_END_SWIVEL    = 65      # max ball swivel, total (deg) → ±32.5°
+FP_ROD_END_EYE_OD    = 38.1    # eye Ø (mm) = 1.500in
+FP_ROD_END_HOUSING_T = 11.5    # housing thickness (mm) = 0.4531in
+FP_ROD_END_BALL_OD   = 28.6    # ball Ø (mm) = 1.125in
+FP_ROD_END_BALL_W    = 31.75   # ball width incl. the extended races (mm) = 1.250in
+FP_ROD_END_RACE_OD   = 19.0    # extended-race Ø (mm, est — not on the datasheet)
+FP_ROD_END_THREAD    = 12.7    # shank ½-20 UNF (mm)
+FP_ROD_END_THREAD_START = 25.4 # thread start from the ball centre (mm) = 2.625 − 1.625in
+FP_ROD_END_CTR_LEN   = 66.7    # ball centre → shank end (mm) = 2.625in
+FP_ROD_END_BOOT_D    = 43.4    # boot 2435N203 Ø (mm) = 1.71in
+FP_ROD_END_BOOT_W    = 39.1    # boot width (mm) = 1.54in — must fit between the clevis legs
+FP_ROD_END_BOLT_D    = 12.7    # ½in bolt through the ball (on the tilt axis)
+# Clevis = a 36mm ring of 2 × 2in × 0.18in 304 square tube (McMaster 89825K87) with one wall cut off → a U; its base
+# bolts to the corner gusset (2× M6×20 flat-head from the image side, nylocs inside the U, clear under the boot).
+FP_CLEVIS_W   = 50.8    # outside width (mm) = 2in
+FP_CLEVIS_T   = 4.57    # wall (mm) = 0.18in
+FP_CLEVIS_LEN = 36      # ring length = the clevis depth along Z (mm)
+FP_CLEVIS_SCREW_X = 13  # base screws at ±this from the joint centre (mm) — nylocs clear the rod-end housing (±5.75) and the legs (±20.8)
 
 # ── Pinhole disc holder (front board) — replaces the retired tilt-swing mechanism ─────────────
 # The interchangeable Ø80 carrier is clamped against a neoprene light-seal washer by a circular

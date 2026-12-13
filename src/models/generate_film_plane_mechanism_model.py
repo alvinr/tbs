@@ -49,7 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
-from tbs_constants import (C_WID, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z, FP_BRIDGE_T, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
+from tbs_constants import (C_WID, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_ANGLE_T, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z, FP_BRIDGE_T, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
                            C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR,
                            C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT)
 
@@ -127,16 +127,8 @@ def channel_v(name, cx, zc, y0, ylen, tag, cin, alpha=None):
 
 
 C_GIB = "#B8963E"   # brass-tipped gib
-# EVALUATION (2026-12-12): corners listed here use a super-swivel rod end (McMaster 6960T25) in place of the Belden
-# U-joint + spin bushing + collar + keyed stubs. The bolt through the ball lies on the TILT axis (rotation about it is
-# unlimited); the ±32.5° ball cone only has to take swing (+ twist) — max 28.0° over every on-rail pose.
-ROD_END_CORNERS = {"BL"}
-RE_EYE_OD, RE_HOUSING_T = 38.1, 11.5              # datasheet 6960T251: eye Ø1.500in, housing 0.4531in
-RE_BALL_OD, RE_BALL_W = 28.6, 31.75               # ball Ø1.125in, ball (extended races) 1.250in wide
-RE_RACE_OD = 19.0                                 # extended-race OD (est — the datasheet gives no figure; it passes the boot's 14mm opening stretched)
-RE_THREAD_D, RE_THREAD_START, RE_CTR_LEN = 12.7, 25.4, 66.7   # ½-20; thread from 1.000in to 2.625in off the ball centre
-RE_BOOT_D, RE_BOOT_W = 43.4, 39.1                 # cover 2435N203: Ø1.71in × 1.54in — sets the clevis ear gap
-RE_EAR_T, RE_EAR_H = 6.35, 36                     # ¼in 304 clevis ears (welded to the corner gusset)
+# Corner joint: super-swivel rod end at every corner (tbs_constants FP_ROD_END_*, FP_CLEVIS_*).
+ROD_END_CORNERS = {"BL", "BR", "TL", "TR"}
 C_ROD_END = "#9A9AA2"
 C_BOOT = "#222226"
 
@@ -144,21 +136,27 @@ C_BOOT = "#222226"
 def _rod_end_parts(jx, jz, cin, ty, T, hy0, hy1):
     """Rod-end corner: (joint-side parts [ride the X carriage], frame-side parts [turn with the plane], boot)."""
     yc = hy0 - 35                                     # ball centre: thread passes through the hanger, jam nut behind it
-    gap = RE_BOOT_W / 2                               # ear inner faces — the boot's side collars sit on the ball ends
-    cyl = lambda x0, y0, z0, r, ln, col, ax: ("cyl", x0, y0, z0, r, ln, None, col, ax)
-    joint = [("Rod end body 6960T25 (eye housing)", cyl(jx - RE_HOUSING_T / 2, yc, jz, RE_EYE_OD / 2, RE_HOUSING_T, C_ROD_END, "x")),
-             ("Rod end shank neck", cyl(jx, yc + RE_EYE_OD / 2, jz, 8.5, RE_THREAD_START - RE_EYE_OD / 2, C_ROD_END, "y")),
-             ("Rod end shank 1/2-20 (threads through the hanger)", cyl(jx, yc + RE_THREAD_START, jz, RE_THREAD_D / 2, RE_CTR_LEN - RE_THREAD_START, C_ROD_END, "y")),
+    gap = FP_CLEVIS_W / 2 - FP_CLEVIS_T               # clevis leg inner faces (41.7mm apart — the boot's 39.1 fits)
+    y0 = ty + T                                       # gusset back face = clevis base underside
+    cyl = lambda x0, y0_, z0, r, ln, col, ax: ("cyl", x0, y0_, z0, r, ln, None, col, ax)
+    joint = [("Rod end body 6960T25 (eye housing)", cyl(jx - FP_ROD_END_HOUSING_T / 2, yc, jz, FP_ROD_END_EYE_OD / 2, FP_ROD_END_HOUSING_T, C_ROD_END, "x")),
+             ("Rod end shank neck", cyl(jx, yc + FP_ROD_END_EYE_OD / 2, jz, 8.5, FP_ROD_END_THREAD_START - FP_ROD_END_EYE_OD / 2, C_ROD_END, "y")),
+             ("Rod end shank 1/2-20 (threads through the hanger)", cyl(jx, yc + FP_ROD_END_THREAD_START, jz, FP_ROD_END_THREAD / 2,
+                                                                     FP_ROD_END_CTR_LEN - FP_ROD_END_THREAD_START, C_ROD_END, "y")),
              ("Rod end jam nut 1/2-20", cyl(jx, hy1, jz, 11, 7.9, C_STEEL, "y"))]
-    frame = [("Rod end ball (turns with the plane on its bolt)", cyl(jx - RE_HOUSING_T / 2, yc, jz, RE_BALL_OD / 2, RE_HOUSING_T, C_STEEL, "x")),
-             ("Rod end ball race (extended)", cyl(jx - RE_BALL_W / 2, yc, jz, RE_RACE_OD / 2, RE_BALL_W, C_STEEL, "x")),
-             ("Rod end spacer", cyl(jx - gap, yc, jz, 6.5, gap - RE_BALL_W / 2, C_STEEL, "x")),
-             ("Rod end spacer", cyl(jx + RE_BALL_W / 2, yc, jz, 6.5, gap - RE_BALL_W / 2, C_STEEL, "x")),
-             ("Rod end bolt 1/2in (on the tilt axis)", cyl(jx - gap - RE_EAR_T - 6, yc, jz, 6.35, 2 * (gap + RE_EAR_T) + 18, C_STEEL, "x"))]
-    for sgn in (-1, 1):                               # clevis ears: ¼in 304, welded to the corner gusset's back face
-        x0 = jx + sgn * gap if sgn > 0 else jx - gap - RE_EAR_T
-        frame.append(("Rod end clevis ear 304", ("box", x0, ty + T, jz - RE_EAR_H / 2, RE_EAR_T, (yc + 15) - (ty + T), RE_EAR_H, C_STEEL, None)))
-    boot = ("Rod end boot 2435N203 (neoprene)", cyl(jx - RE_BOOT_W / 2, yc, jz, RE_BOOT_D / 2, RE_BOOT_W, C_BOOT, "x"))
+    frame = [("Rod end ball (turns with the plane on its bolt)", cyl(jx - FP_ROD_END_HOUSING_T / 2, yc, jz, FP_ROD_END_BALL_OD / 2, FP_ROD_END_HOUSING_T, C_STEEL, "x")),
+             ("Rod end ball race (extended)", cyl(jx - FP_ROD_END_BALL_W / 2, yc, jz, FP_ROD_END_RACE_OD / 2, FP_ROD_END_BALL_W, C_STEEL, "x")),
+             ("Rod end spacer", cyl(jx - gap, yc, jz, 6.5, gap - FP_ROD_END_BALL_W / 2, C_STEEL, "x")),
+             ("Rod end spacer", cyl(jx + FP_ROD_END_BALL_W / 2, yc, jz, 6.5, gap - FP_ROD_END_BALL_W / 2, C_STEEL, "x")),
+             ("Rod end bolt 1/2in (on the tilt axis)", cyl(jx - FP_CLEVIS_W / 2 - 8, yc, jz, FP_ROD_END_BOLT_D / 2, FP_CLEVIS_W + 22, C_STEEL, "x")),
+             ("Rod end clevis base (2x2 304 tube, U)", ("box", jx - FP_CLEVIS_W / 2, y0, jz - FP_CLEVIS_LEN / 2, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, C_STEEL, None))]
+    for x0 in (jx - FP_CLEVIS_W / 2, jx + gap):       # the two legs of the U = the clevis ears
+        frame.append(("Rod end clevis leg (2x2 304 tube, U)", ("box", x0, y0 + FP_CLEVIS_T, jz - FP_CLEVIS_LEN / 2, FP_CLEVIS_T,
+                                                                 FP_CLEVIS_W - FP_CLEVIS_T, FP_CLEVIS_LEN, C_STEEL, None)))
+    for dx in (-FP_CLEVIS_SCREW_X, FP_CLEVIS_SCREW_X):  # base → gusset: M6×20 flat-head from the image side, nyloc inside the U
+        frame.append(("Rod end clevis screw M6 flat-head (flush)", cyl(jx + dx, ty - FP_ANGLE_T, jz, 3, 20, C_STEEL, "y")))
+        frame.append(("Rod end clevis nut M6 nyloc", cyl(jx + dx, y0 + FP_CLEVIS_T, jz, 5, 6, "#6A6A72", "y")))
+    boot = ("Rod end boot 2435N203 (neoprene)", cyl(jx - FP_ROD_END_BOOT_W / 2, yc, jz, FP_ROD_END_BOOT_D / 2, FP_ROD_END_BOOT_W, C_BOOT, "x"))
     return joint, frame, boot
 
 

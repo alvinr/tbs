@@ -197,6 +197,13 @@ FP_FRAME_SIDE_CLR  = 62   # frame side edge inboard of the skate carriage line (
 FP_FRAME_BOT_RAISE = 107  # film BOTTOM edge above RAIL_OFF_BOT (mm) — the bottom purple X bar + X carriage live under it, above the walkway; >=10mm to the walkway cantilever plates at 40° tilt + 16° swing
 FP_FRAME_TOP_DROP  = 12   # frame TOP edge below FP_FILM_TOP (mm) — symmetric with the bottom, so the image centre (and the pinhole) don't move
 FP_XBAR_GAP        = 65   # film top/bottom edge → near face of the purple X bar (mm) — >=10mm to the frame sweep at tilt+swing
+FP_LIFT_PIN_D      = 8    # left-rail lift-out: Ø8 304 dowels, pressed in, chamfered — locate the removable section (mm)
+FP_LIFT_NEAR_PIN_YD = (22, 62)  # near-end dowels in the saddle seat, from the back-plate inboard face (mm) — before the rollers' reach (Yd≈97)
+FP_LIFT_LATCH_YD   = 42   # near-end 1590A13 draw latch, from the back-plate inboard face (mm)
+FP_LIFT_L_T        = 6.35 # far-joint L bracket: 304 angle 2 × 2 × ¼in (mm)
+FP_LIFT_L_YD       = (-75, 45)  # far-joint L bracket span about the cut (mm)
+FP_LIFT_FAR_PIN_YD = (-55, -20) # far-joint dowels (in the removable's bottom flange), about the cut (mm)
+FP_LIFT_THUMB_YD   = -38  # far-joint M6 thumb screw (cargo-door side, into a flush press-fit nut in the removable's web), about the cut (mm)
 FP_ZSTOP_ROOM      = 13   # green bar beyond the Z carriage's rest end (mm) — room for the rest-end stop screw (bar end stays 2.9mm above the BR grating)
 FP_STOP_EDGE       = 9    # stop set-screw centre from its bar end (mm): M6 set screw through the 6.35mm bar, 2.5mm proud on the pad side
 FP_STOP_PROUD      = 8 - 6.35  # M6×8 flat-tip set screw (92605A127) through the 6.35mm bar: 1.65mm proud into the carriage pad's path, flush behind (mm)

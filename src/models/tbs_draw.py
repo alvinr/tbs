@@ -288,6 +288,39 @@ def ruby_hex_nut(name, x, y, z, af, h, axis="z", color=None, alpha=None, mute=No
     return ruby_prism(name, hexa, (x, y, z)[i], h, color=color, alpha=alpha, axis=axis, mute=mute)
 
 
+def ruby_draw_latch_1590a13(name, x, y, z, along="z", asign=1, normal="x", nsign=1, color="#C0202A", mute=None, part="all"):
+    """McMaster 1590A13 low-profile draw latch, drawn to its datasheet (58mm overall, 12.7mm proud, 23mm wide, 27mm
+    latching distance): both halves screw FLAT to coplanar faces spanning a joint and the bail pulls them together.
+    (x, y, z) = the joint point on the mounting face. KEEPER (1.6mm catch plate) on the +`along`*asign side, the
+    BODY (2mm base + curved lever + wire bail) on the other; the latch stands proud along `normal`*nsign."""
+    iu, iw = "xyz".index(along), "xyz".index(normal)
+    iv = 3 - iu - iw
+    o = (x, y, z)
+    def W(u, v, w):                                   # local (along, width, proud) → world
+        p = list(o); p[iu] += asign * u; p[iv] += v; p[iw] += nsign * w
+        return p
+    def box(nm, u0, u1, v0, v1, w0, w1):
+        a, b = W(u0, v0, w0), W(u1, v1, w1)
+        lo = [min(a[k], b[k]) for k in range(3)]; hi = [max(a[k], b[k]) for k in range(3)]
+        return ruby_box(nm, *lo, *[hi[k] - lo[k] for k in range(3)], color=color, mute=mute)
+    keeper = [box(f"{name} keeper", 2, 15, -11, 11, 0, 1.6), box(f"{name} keeper catch", 12.5, 15, -9, 9, 1.6, 5)]
+    if part == "keeper":                              # the half on the part that comes away (emit it separately)
+        return "\n".join(keeper)
+    out = (keeper if part == "all" else []) + [box(f"{name} body base", -40, -2, -11.7, 11.7, 0, 2)]
+    lever = [(-6, 2), (-34, 2), (-40, 5), (-44, 10), (-42, 12.7), (-34, 9.5), (-8, 9.5), (-6, 6)]
+    pts = []
+    for u, w in lever:
+        p = W(u, 0, w)
+        pts.append(tuple(p[k] for k in range(3) if k != iv))
+    out.append(ruby_prism(f"{name} lever", pts, o[iv] - 8, 16, color=color, axis="xyz"[iv], mute=mute))
+    for v in (-9, 9):                                 # wire bail: two side rods + the cross rod that hooks the catch
+        a = W(-10, v, 5); b = W(13.5, v, 5)
+        out.append(ruby_cylinder(f"{name} bail", *[min(a[k], b[k]) if k == iu else a[k] for k in range(3)], 1.2, 23.5, color="#8A8A92", axis=along, mute=mute))
+    c0 = W(13.5, -9, 5)
+    out.append(ruby_cylinder(f"{name} bail", *[c0[k] if k != iv else o[iv] - 9 for k in range(3)], 1.2, 18, color="#8A8A92", axis="xyz"[iv], mute=mute))
+    return "\n".join(out)
+
+
 HEX_KEY_AF = {2.0: 2.5, 2.5: 3.0, 3.0: 4.0, 4.0: 5.0}      # flat-head socket key size (mm A/F) by shank radius (M4/M5/M6/M8)
 
 

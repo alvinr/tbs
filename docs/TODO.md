@@ -81,7 +81,9 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [x] Corner joint → super-swivel rod end 6960T25 + boot + clevis U from 89825K87 tube, all four corners (3D, E5/E6/F1/F6/F7, new F12, BOM, E10) (2026-12-12).
 - [x] Rod-end hardware SKUs firm: bolt 91247A723, locknut 97135A250, jam nut 92053A130, spacer 93441A473 (cut to 3/16in), clevis screw 92125A240, hanger screw 92125A212 (2026-12-13).
 - [ ] TR brake: size the disc springs (≈200 N at the stop) from a supplier chart + fab the 6mm seat/cup (2026-12-13).
-- [ ] LEFT rails (top + bottom) must lift out FAST for the hinge-panel transport swing — today's removable section is bolted at its joints (bridges M6 + far-left plate bolts), not a quick operation. Redesign the drop-in as tool-free (e.g. pins / over-centre latches) (2026-12-13).
+- [ ] Transport STORAGE for the two removable left rail sections (~2.08m each, TL + BL): find a place + design the clips/cradle (the manual says "stow clipped to the near wall" — no location or hardware designed yet) (2026-12-13).
+- [x] LEFT rails tool-free lift-out: dowels + 1590A13 latch (near), L bracket + dowels + thumb screw (far); 3D, manual, BOM (2026-12-13).
+- [ ] Lift-out 2D: redraw E7 (drop-in joint), F2 (rail holes), F9 (left near saddle: dowels + latch tab), F10 (bridges → L bracket); SKUs pending: Ø8×20 dowels, M6 thumb screw, M6 flush press-fit nut for 3mm Al, 304 angle 2×2×¼.
 - [ ] Re-send the frame-resize cascade (2026-12-13): overview, construction, walkway, lighttrap, water (film-plane-mechanism sent).
 - [ ] Rail-brake seat SKUs pending: 304 angle 1½ × ¾ × ⅛in (1 ft), M4 18-8 threaded rod (1 ft), M4×10 flat-heads (2026-12-13).
 - [ ] E5 View A still shows the rail brake schematically (Section A-A/B-B are to the drawing).
@@ -186,7 +188,7 @@ The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows
 
 ## ☀️ Solar panels — transport stowage + tie-downs (2026-11-24)
 
-- [ ] Choose where the three solar panels ride inside the container in transport and add tie-downs for them (anchor points + straps), in the 3D model, the right report and the BOM. The manual carries them out in §1.3.12 and back in at §5.5.35 ("stow them") — add the location and the tie-down step once decided.
+- [ ] Choose where the three solar panels ride inside the container in transport and add tie-downs for them (anchor points + straps), in the 3D model, the right report and the BOM. The manual carries them out in §1.3.12 and back in at §5.5.36 ("stow them") — add the location and the tie-down step once decided.
 
 ## 🛒 Parts to source (SKU + price)
 

@@ -1,30 +1,30 @@
-routing-sources-sha: 1c2bfc1f340b
-model=film-plane-mechanism  pipes=360 solids=532  interferences=0
+routing-sources-sha: 8dddfaf57351
+model=film-plane-mechanism  pipes=368 solids=532  interferences=0
 pipe-on-pipe crossings=20
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4583,2265,176)  centerline 10mm < 16mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4583,2265,2206)  centerline 10mm < 16mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1983,2265,524)  centerline 10mm < 15mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1983,2265,518)  centerline 10mm < 15mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1983,2265,1857)  centerline 10mm < 15mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1983,2265,1863)  centerline 10mm < 15mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2901,2265,524)  centerline 10mm < 16mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2901,2265,518)  centerline 10mm < 16mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2901,2265,1857)  centerline 10mm < 16mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2901,2265,1863)  centerline 10mm < 16mm
   PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2892,2265,545)  centerline 10mm < 16mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2892,2265,540)  centerline 10mm < 16mm
   PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2892,2265,1920)  centerline 10mm < 16mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2892,2265,1937)  centerline 10mm < 16mm
   PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1992,2265,545)  centerline 10mm < 15mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1992,2265,540)  centerline 10mm < 15mm
   PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1992,2265,1920)  centerline 10mm < 15mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1992,2265,1937)  centerline 10mm < 15mm
   PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4574,2265,197)  centerline 10mm < 16mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4574,2265,198)  centerline 10mm < 16mm
   PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4574,2265,2268)  centerline 10mm < 16mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4574,2265,2279)  centerline 10mm < 16mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (298,2265,176)  centerline 16mm < 18mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
@@ -34,13 +34,13 @@ pipe-on-pipe crossings=20
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4586,2265,2206)  centerline 16mm < 18mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1980,2265,524)  centerline 16mm < 18mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1980,2265,518)  centerline 16mm < 18mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1980,2265,1857)  centerline 16mm < 18mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (1980,2265,1863)  centerline 16mm < 18mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2904,2265,524)  centerline 16mm < 18mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2904,2265,518)  centerline 16mm < 18mm
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
-    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2904,2265,1857)  centerline 16mm < 18mm
+    x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (2904,2265,1863)  centerline 16mm < 18mm
 pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
 valve clashes (body, union nut, handle, closed-handle sweep)=0
@@ -52,29 +52,35 @@ cables through an electrical part=0
 unsupported spans (>500mm)=0 new, 0 allowlisted
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 25  (0 OPEN, 25 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 31  (0 OPEN, 31 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
   EDGE      FP combined beam TEK screw (near)        axis X  D6  edge 3.3mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
   EDGE      FP combined beam TEK screw (far)         axis X  D6  edge 3.3mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
   EDGE      Rod end shank 1/2-20 (through the hanger axis Yd D13  edge 5.8mm < 19mm  in Rod end body 6960T25 (eye ho  [OK] the ½-20 shank is the rod end's own threaded stem — it grows out of the eye housing (one forged part), not a bolt through a plate edge
   EDGE      Rod end shank 1/2-20 (through the hanger axis Yd D13  edge 5.8mm < 19mm  in Rod end body 6960T25 (eye ho  [OK] the ½-20 shank is the rod end's own threaded stem — it grows out of the eye housing (one forged part), not a bolt through a plate edge
   EDGE      Foot→plate bolt M12                      axis X  D12  edge 6.0mm < 18mm  in Foot plate                    [OK] short vertical anchor bolt — AABB axis/edge artifact; nominal edge = 25mm ≥ 1.5·D both ways ((IBC_FOOT_PLATE−PCD)/2 in X, IBC_FOOT_TAB/2 in Yd)
-  EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer (349,2252)     [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
-  EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer (4535,2252)    [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
-  EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer (349,255)      [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
-  EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer (4535,255)     [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
+  EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer (355,267)      [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
+  EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer (4529,267)     [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
+  EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer (355,2252)     [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
+  EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer (4529,2252)    [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BR             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer TL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer TR             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      IBC Wall Through-Bolt M12                axis Yd D14  edge 18.0mm < 21mm  in Wall Hanger Plate             [OK] drawn-D14 conservative; at nominal M12 the 18mm edge = 1.5·D exactly — OK
-  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4510,2326,280)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
-  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4510,2326,2227)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
-  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (374,1270,280)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
-  FLOATING  Hanger bolt M5 (349,255)                 axis Yd  pierces no structural member @ (359,1259,174)  [OK] film-plane hanger M5 flat-heads thread into the X carriage notch floor; carriages are mechanism parts excluded from the structural solid set
-  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4510,1270,280)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
-  FLOATING  Hanger bolt M5 (4535,255)                axis Yd  pierces no structural member @ (4495,1259,174)  [OK] film-plane hanger M5 flat-heads thread into the X carriage notch floor; carriages are mechanism parts excluded from the structural solid set
-  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (374,1270,2227)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
-  FLOATING  Hanger bolt M5 (349,2252)                axis Yd  pierces no structural member @ (359,1259,2333)  [OK] film-plane hanger M5 flat-heads thread into the X carriage notch floor; carriages are mechanism parts excluded from the structural solid set
-  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4510,1270,2227)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
-  FLOATING  Hanger bolt M5 (4535,2252)               axis Yd  pierces no structural member @ (4495,1259,2333)  [OK] film-plane hanger M5 flat-heads thread into the X carriage notch floor; carriages are mechanism parts excluded from the structural solid set
+  FLOATING  X-way stop set screw M6 BL 2             axis Yd  pierces no structural member @ (710,2289,183)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set
+  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4504,2326,292)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
+  FLOATING  X-way stop set screw M6 BR 2             axis Yd  pierces no structural member @ (4174,2289,183)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set
+  FLOATING  X-way stop set screw M6 TL 2             axis Yd  pierces no structural member @ (710,2289,2336)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set
+  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4504,2326,2227)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
+  FLOATING  X-way stop set screw M6 TR 2             axis Yd  pierces no structural member @ (4174,2289,2336)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set
+  FLOATING  Lift-out thumb screw M6 (cargo-door side axis Yd  pierces no structural member @ (229,2052,258)  [OK] left-rail lift-out thumb screw through the L bracket into a press-fit nut in the removable rail's web — rail + bracket are outside the structural solid set
+  FLOATING  Lift-out thumb screw M6 (cargo-door side axis Z   pierces no structural member @ (229,2052,2288)  [OK] left-rail lift-out thumb screw through the L bracket into a press-fit nut in the removable rail's web — rail + bracket are outside the structural solid set
+  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (380,1270,292)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
+  FLOATING  Hanger bolt M5 (355,267)                 axis Yd  pierces no structural member @ (365,1259,183)  [OK] film-plane hanger M5 flat-heads thread into the X carriage notch floor; carriages are mechanism parts excluded from the structural solid set
+  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4504,1270,292)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
+  FLOATING  Hanger bolt M5 (4529,267)                axis Yd  pierces no structural member @ (4489,1259,183)  [OK] film-plane hanger M5 flat-heads thread into the X carriage notch floor; carriages are mechanism parts excluded from the structural solid set
+  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (380,1270,2227)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
+  FLOATING  Hanger bolt M5 (355,2252)                axis Yd  pierces no structural member @ (365,1259,2336)  [OK] film-plane hanger M5 flat-heads thread into the X carriage notch floor; carriages are mechanism parts excluded from the structural solid set
+  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4504,1270,2227)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
+  FLOATING  Hanger bolt M5 (4529,2252)               axis Yd  pierces no structural member @ (4489,1259,2336)  [OK] film-plane hanger M5 flat-heads thread into the X carriage notch floor; carriages are mechanism parts excluded from the structural solid set
   PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 48mm past the grip @ (4663,-19,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design

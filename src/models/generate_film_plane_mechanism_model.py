@@ -49,7 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
-from tbs_constants import (C_WID, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_ANGLE_T, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z, FP_BRIDGE_T, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
+from tbs_constants import (C_WID, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_TONGUE_H, FP_J1_TONGUE_W, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_ANGLE_T, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z, FP_BRIDGE_T, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
                            C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR,
                            C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT)
 
@@ -135,14 +135,15 @@ C_BOOT = "#222226"
 
 def _rod_end_parts(jx, jz, cin, ty, T, hy0, hy1):
     """Rod-end corner: (joint-side parts [ride the X carriage], frame-side parts [turn with the plane], boot)."""
-    yc = hy0 - 35                                     # ball centre: thread passes through the hanger, jam nut behind it
+    yc = hy0 - 35                                     # ball centre: shank through a Ø13 clearance hole, a jam nut each side clamps the hanger
     gap = FP_CLEVIS_W / 2 - FP_CLEVIS_T               # clevis leg inner faces (41.7mm apart — the boot's 39.1 fits)
     y0 = ty + T                                       # gusset back face = clevis base underside
     cyl = lambda x0, y0_, z0, r, ln, col, ax: ("cyl", x0, y0_, z0, r, ln, None, col, ax)
     joint = [("Rod end body 6960T25 (eye housing)", cyl(jx - FP_ROD_END_HOUSING_T / 2, yc, jz, FP_ROD_END_EYE_OD / 2, FP_ROD_END_HOUSING_T, C_ROD_END, "x")),
              ("Rod end shank neck", cyl(jx, yc + FP_ROD_END_EYE_OD / 2, jz, 8.5, FP_ROD_END_THREAD_START - FP_ROD_END_EYE_OD / 2, C_ROD_END, "y")),
-             ("Rod end shank 1/2-20 (threads through the hanger)", cyl(jx, yc + FP_ROD_END_THREAD_START, jz, FP_ROD_END_THREAD / 2,
+             ("Rod end shank 1/2-20 (through the hanger, clamped by two jam nuts)", cyl(jx, yc + FP_ROD_END_THREAD_START, jz, FP_ROD_END_THREAD / 2,
                                                                      FP_ROD_END_CTR_LEN - FP_ROD_END_THREAD_START, C_ROD_END, "y")),
+             ("Rod end jam nut 1/2-20 (front)", cyl(jx, hy0 - 7.9, jz, 11, 7.9, C_STEEL, "y")),
              ("Rod end jam nut 1/2-20", cyl(jx, hy1, jz, 11, 7.9, C_STEEL, "y"))]
     frame = [("Rod end ball (turns with the plane on its bolt)", cyl(jx - FP_ROD_END_HOUSING_T / 2, yc, jz, FP_ROD_END_BALL_OD / 2, FP_ROD_END_HOUSING_T, C_STEEL, "x")),
              ("Rod end ball race (extended)", cyl(jx - FP_ROD_END_BALL_W / 2, yc, jz, FP_ROD_END_RACE_OD / 2, FP_ROD_END_BALL_W, C_STEEL, "x")),
@@ -287,7 +288,8 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
         "z_lock":        _lever("x", zc_in, gy0 + bar_w / 2, car_z[1] - FP_LOCK_LEVER_HUB_D / 2 - 3, -cin, 16, ("y", -1)) if is_bot else [],
         "spin_lock":     [],
         "z_carriage":    ("box", *xr(inb + cin * 22, zc_in)[:1], gy0 - W, car_z[0], abs(zc_in - (inb + cin * 22)), py0 + bar_t + W - (gy0 - W), car_z[1] - car_z[0], C_CAR,
-                          {"notch": (min(g_out, z_pad_out), gy0, max(g_out, z_pad_out), gy0 + bar_w), "parts": z_liners}),
+                          {"notch": (min(g_out, z_pad_out), gy0, max(g_out, z_pad_out), gy0 + bar_w), "parts": z_liners,
+                           "lips": (FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR)}),
         "green":         ("box", min(g_in, g_out), gy0, min(g_top, g_end), bar_t, bar_w, XSLIDE_Z_BAR_LEN, C_TILT, None),
         "purple":        ("box", px[0], py0, pz[0], px[1], bar_t, bar_w, C_SWING, None),
         # J5: 4× M6 countersunk from the plate side through the angle's in-plane leg, 2 per arm (flush both faces)
@@ -307,7 +309,12 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
         z1 = z0 + FP_J1_SPACER_L
         sx = xr(inb + cin * CARRIAGE_PLATE_T / 2, g_out)
         pcy = ty + 33                                    # carriage-plate centre (Yd) = the J1 pattern centre (corner_skate_parts RY)
-        parts["z_spacer"] = ("box", sx[0], pcy - FP_J1_SPACER_W / 2, z0, sx[1], FP_J1_SPACER_W, z1 - z0, C_CAR, None)
+        xb, d = g_out, -cin                              # bar-side face; +d runs into the spacer toward the plate
+        xp, xs = xb + d * sx[1], xb + d * FP_J1_TONGUE_H
+        ylo, yhi = pcy - FP_J1_SPACER_W / 2, pcy + FP_J1_SPACER_W / 2
+        t0, t1 = gy0 + bar_w / 2 - FP_J1_TONGUE_W / 2, gy0 + bar_w / 2 + FP_J1_TONGUE_W / 2
+        parts["z_spacer"] = ("uprism", None, None, z0, [(xs, ylo), (xp, ylo), (xp, yhi), (xs, yhi), (xs, t1), (xb, t1), (xb, t0), (xs, t0)],
+                             None, z1 - z0, C_CAR, None)   # edges milled down: a tongue under the bar, room for the carriage lips
         zj = pl[0] + 40                                  # J1 rows centre: 40mm up from the plate's bottom edge (same part at every corner, Sheet F3)
         p_rail = inb - cin * CARRIAGE_PLATE_T / 2        # plate rail-side face — J1 flat-heads go in from here, flush
         parts["j1_screws"] = [("cyl", min(p_rail, p_rail + cin * 12), pcy + dy, zj + dz, 4, 12, None, C_STEEL, "x-" if cin > 0 else "x+")
@@ -332,10 +339,21 @@ def emit_slide(label, spec, ox=0, oy=0, oz=0, alpha=None):
         X0, X1, Y0, Y1 = x + ox, x + a + ox, y + oy, y + b + oy
         nx0, ny0, nx1, ny1 = axis["notch"]
         nx0, nx1, ny0, ny1 = nx0 + ox, nx1 + ox, ny0 + oy, ny1 + oy
+        lt, lw, lc = axis.get("lips", (0, 0, 0))       # C carriage: lips reach lw behind the bar's edges, lc clear of its back
         if abs(nx0 - X0) < 1e-6:                         # notch opens on the low-X face
-            pts = [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1), (X0, ny1), (nx1, ny1), (nx1, ny0), (X0, ny0)]
+            if lt:
+                XL, XC = X0 - lc - lt, X0 - lc
+                pts = [(XL, Y0), (X1, Y0), (X1, Y1), (XL, Y1), (XL, ny1 - lw), (XC, ny1 - lw), (XC, ny1), (nx1, ny1),
+                       (nx1, ny0), (XC, ny0), (XC, ny0 + lw), (XL, ny0 + lw)]
+            else:
+                pts = [(X0, Y0), (X1, Y0), (X1, Y1), (X0, Y1), (X0, ny1), (nx1, ny1), (nx1, ny0), (X0, ny0)]
         else:
-            pts = [(X0, Y0), (X1, Y0), (X1, ny0), (nx0, ny0), (nx0, ny1), (X1, ny1), (X1, Y1), (X0, Y1)]
+            if lt:
+                XL, XC = X1 + lc + lt, X1 + lc
+                pts = [(X0, Y0), (XL, Y0), (XL, ny0 + lw), (XC, ny0 + lw), (XC, ny0), (nx0, ny0), (nx0, ny1), (XC, ny1),
+                       (XC, ny1 - lw), (XL, ny1 - lw), (XL, Y1), (X0, Y1)]
+            else:
+                pts = [(X0, Y0), (X1, Y0), (X1, ny0), (nx0, ny0), (nx0, ny1), (X1, ny1), (X1, Y1), (X0, Y1)]
         body = draw.ruby_prism(label, pts, z + oz, c, color=color, alpha=alpha)
         return "\n".join([body] + [emit_slide(f"{label} — {nm}", s, ox, oy, oz, alpha) for nm, s in axis["parts"]])
     if kind == "box":

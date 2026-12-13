@@ -1049,7 +1049,10 @@ PARTS: list[Part] = [
 
     Part("fp-rod-end-jam-nut", "½-20 thin hex jam nut, Grade 8 zinc-plated steel, ¾in wide × 5/16in — rod-end shank lock, 10-pack", "fasteners-hardware",
          "film", 1, "pk", 8.18, 8.18, "McMaster-Carr", part_no="92053A130", url="https://www.mcmaster.com/92053A130/",
-         spec="One per corner (4 of 10): locks the rod-end shank behind the hanger plate (tapped ½-20). Zinc steel like the shank (no stainless-on-zinc couple). (checked 2026-12-13)"),
+         spec="Two per corner (8 of 10): one each side of the hanger plate (Ø13 clearance hole) clamp the rod-end shank; slide the shank to set the corner depth, then torque both with Loctite 243. Zinc steel like the shank (no stainless-on-zinc couple). (checked 2026-12-13)"),
+    Part("fp-threadlocker", "Loctite 243 medium-strength (removable) threadlocker, 10 mL", "adhesives-finishes",
+         "film", 1, "bottle", 8, 14, "McMaster-Carr",
+         spec="SKU pending. On the rod-end jam nuts (both sides of each hanger) — removable with hand tools, oil-tolerant."),
 
     Part("fp-rod-end-spacer", "Unthreaded spacer, zinc-plated low-carbon steel, ½in screw (0.508in ID) × 23/32in OD × ½in — boot spacers (cut to 3/16in), 10-pack", "fasteners-hardware",
          "film", 1, "pk", 10.73, 10.73, "McMaster-Carr", part_no="93441A473", url="https://www.mcmaster.com/93441A473/",
@@ -1065,7 +1068,7 @@ PARTS: list[Part] = [
 
     Part("fp-hanger-plate", "304/304L SS plate 3/8in × 6 × 12in — hanger plates (×4 + 2 spare)", "steel-structural",
          "film", 1, "plate", 53.60, 53.60, "McMaster-Carr", part_no="8983K222", url="https://www.mcmaster.com/8983K222/",
-         spec="Cut across into six 44.45mm (FP_HANGER_W = 1¾in) strips, each ~120mm long: ½-20 tapped hole for the rod-end shank + 2× countersunk M5 (Sheet F6). Hot-rolled, ASTM A240. (A 3/8 × 1¾in 304 flat bar would cut waste if stocked.)",
+         spec="Cut across into six 44.45mm (FP_HANGER_W = 1¾in) strips, each ~120mm long: Ø13 clearance hole for the rod-end shank + 2× countersunk M5 (Sheet F6). Hot-rolled, ASTM A240. (A 3/8 × 1¾in 304 flat bar would cut waste if stocked.)",
          datasheet="eng-specs/8983K222_Multipurpose 304 Stainless Steel Sheet.pdf"),
     Part("fp-lock-lever", "Adjustable handle (clamping lever), nylon, 303 SS stud M6×1 × 16mm — X + Z slide locks (C2)", "fasteners-hardware",
          "film", 3, "ea", 11.60, 11.60, "McMaster-Carr", part_no="6267T43", url="https://www.mcmaster.com/6267T43/",
@@ -1107,7 +1110,7 @@ PARTS: list[Part] = [
          spec="One carriage plate per corner — carries the 4 rollers on their axles + the inboard lip; the U-joint/cross-slide stack bolts to it. The only fab piece of the skate. FIRM DESIGN (Sheet E5 View A): 80×185×6mm 6061-T6 (aluminum; min 171 tall so the top keeper-axle row clears its ≥2×Ø10 edge distance, rounded up to 185 per the 5mm cut rule). Hole pattern: 4× Ø10 stub-axle holes on a 40(Yd)×38(Z) grid + 4× M8 (J1) to the Z-slide (28×44) + 2× M4 for the cam-clamp base; all holes ≥2×Ø from the edges. Est. cost — firm at fab quote."),
     Part("fp-cross-slide", "304 flat-bar Z (tilt) + X (swing) cross-slides + UHMW pad + gib", "steel-structural",
          "film", 4, "set", 79, 129, "Metal Supermarkets", "McMaster-Carr",
-         spec="One 2-axis cross-slide stack per corner — 304 flat-bar Z (tilt) + X (swing) slides (gib + pad stock now fp-gib-stock / fp-pad-stock). MOUNT DEEP: the 38.1mm bar dimension runs in the gravity/load direction, NOT flat (Sheet E10 load case at W/2 per bottom corner — deep SF≈4.6, 2.3 at 2×; flat would fail; was quoted 10 vs flat 1.7; flat fails a 2× factor). FLAT-BAR STOCK: 304 SS ¼\"×1½\" (6.35×38.1mm); 8 pieces (4× 510mm Z-tilt + 4× 375mm X-swing, XSLIDE_*_BAR_LEN) ≈ 3.54m cut length → order 2× 8ft lengths (sized to the corner travel inside the rail-depth combined tilt+swing limit, 2026-12-12). 304 (not 316) — the cyanotype wash has no chloride, so 316's pitting resistance is unused; 304 is adequate in the splash zone. FLAT BAR FIRM: Metal Supermarkets ¼×1½×8ft 304 $134.73 (2026-08-01); 2× 8ft = $269.46 = ~$67/set of bar. UHMW pad + brass-tip gib + cut/assemble fab still est — the $316–516 range brackets bar + those adds; get a fab quote to firm the balance."),
+         spec="One 2-axis cross-slide stack per corner — 304 flat-bar Z (tilt) + X (swing) slides (gib + pad stock now fp-gib-stock / fp-pad-stock). MOUNT DEEP: the 38.1mm bar dimension runs in the gravity/load direction, NOT flat (Sheet E10 load case at W/2 per bottom corner — deep SF≈4.6, 2.3 at 2×; flat would fail; was quoted 10 vs flat 1.7; flat fails a 2× factor). FLAT-BAR STOCK: 304 SS ¼\"×1½\" (6.35×38.1mm); 8 pieces (4× 510mm Z-tilt + 4× 375mm X-swing, XSLIDE_*_BAR_LEN) ≈ 3.54m cut length → order 2× 8ft lengths (sized to the corner travel inside the rail-depth combined tilt+swing limit, 2026-12-12). 304 (not 316) — the cyanotype wash has no chloride, so 316's pitting resistance is unused; 304 is adequate in the splash zone. FLAT BAR FIRM: Metal Supermarkets ¼×1½×8ft 304 $134.73 (2026-08-01); 2× 8ft = $269.46 = ~$67/set of bar. UHMW pad + brass-tip gib + cut/assemble fab still est — the $316–516 range brackets bar + those adds; get a fab quote to firm the balance. The Z carriage is a C (T-slot): 3mm lips hook 5mm behind the green bar edges (F5)."),
     Part("fp-gib-stock", "360 brass flat bar ½ × ¼in, 2 ft — cross-slide gibs (4 × 60mm)", "steel-structural",
          "film", 1, "2 ft bar", 19.29, 19.29, "McMaster-Carr", part_no="8954K411", url="https://www.mcmaster.com/8954K411/",
          datasheet="eng-specs/8954K405_Ultra-Machinable 360 Brass Bar.pdf",
@@ -1119,7 +1122,7 @@ PARTS: list[Part] = [
     Part("fp-j1-spacer", "6061 aluminum bar ¾ × 2½in, 2 ft — J1 spacers (4 × 148mm)", "aluminum",
          "film", 1, "2 ft bar", 54.85, 54.85, "McMaster-Carr", part_no="8975K624", url="https://www.mcmaster.com/8975K624/",
          datasheet="eng-specs/9140T163_Multipurpose 6061 Aluminum Bar.pdf",
-         spec="4 spacers 19.05 × 56 × 148mm (FP_J1_SPACER_W / _L, Sheet F4 View F) from one 610mm bar (4 × 148 + kerf = 601). Mill the 63.5mm width to 56. 4× M8 tapped 12 deep from the back (J1) + 3× M6 transfer-tapped through the Z bar at assembly. Datasheet is the sibling 9140T163 (same ¾ × 2½in section, 0.750 ±0.010 × 2.500 ±0.034in)."),
+         spec="4 spacers 19.05 × 56 × 148mm (FP_J1_SPACER_W / _L, Sheet F4 View F) from one 610mm bar (4 × 148 + kerf = 601). Mill the 63.5mm width to 56. 4× M8 tapped 12 deep from the back (J1) + 3× M6 transfer-tapped through the Z bar at assembly. Datasheet is the sibling 9140T163 (same ¾ × 2½in section, 0.750 ±0.010 × 2.500 ±0.034in). Edges milled 4mm down on the bar face, leaving a 27.1mm tongue under the bar, so the Z carriage lips pass (F4 View F)."),
     Part("fp-cam-clamp", "McMaster 5128A63 low-profile hold-down toggle clamp (rail brake)", "fasteners-hardware",
          "film", 9, "ea", 12.93, 12.93, "McMaster-Carr", part_no="5128A63", url="https://www.mcmaster.com/5128A63/",
          spec="Cam rail-brake — 3 per corner at BL, BR + TR = 9 (TL has none: three corners fix the plane, locks C2 2026-12-12). Low-profile hold-down toggle clamp: base ~19×22mm (2× M4×0.7, ~15.7mm hole spacing), ~7.6mm profile closed, ~69mm handle, hold-down reach ~22mm, adjustable spindle. Mounts on the carriage plate (small mount tab/bracket to seat the base + aim the spindle); the UHMW-padded spindle pinches DOWN on the U-channel TOP FLANGE to lock the skate at depth for the shot + transport (self-reacting — load rollers react on the bottom flange, Section A-A / Sheet E5). $12.93 ea firm (2026-07-30). Handle needs swing clearance vs the rail/ACM — verify at the bench.",

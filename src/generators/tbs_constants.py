@@ -274,6 +274,11 @@ FP_BRIDGE_T            = 12.7         # joint-bridge thickness (mm) — ½ × 1�
 # spacer's front face, so the spacer may be WIDER than the bar — wide enough for the 4× M8 J1 pattern.
 FP_J1_SPACER_W         = 56           # spacer width along Yd (mm), centred on the carriage plate
 FP_J1_SPACER_L         = 148          # spacer length (mm) — 4 cut from ONE 24in bar (McMaster 8975K624: 4×148 + kerf = 601 < 610)
+FP_ZKEEP_LIP_T         = 3.0          # Z carriage is a C: lips this thick behind the green bar's edges (mm)
+FP_ZKEEP_LIP_W         = 5.0          # lip overlap behind each bar edge (mm)
+FP_ZKEEP_CLR           = 0.4          # running clearance between the lips and the bar's back face (mm)
+FP_J1_TONGUE_H         = 4.0          # J1 spacer edges milled down this far, leaving a tongue under the bar for the lips to pass (mm)
+FP_J1_TONGUE_W         = XSLIDE_BAR_W - 2 * FP_ZKEEP_LIP_W - 1.0   # tongue width: 0.5mm clear of each lip (mm)
 FP_J1_SPACER_TRIM      = 8            # spacer bottom edge sits this far above the plate bottom (mm) — clears the BR walkway grating (top Z140)
 FP_ZBAR_SCREW_Z        = (55, 97, 139)  # green bar → spacer: 3× M6 flat-head on the bar centerline, from the bar's outer end (inside the spacer at top AND bottom corners)
                                  # Z DATUM: it hangs from the keeper (the topmost feature) and extends DOWN

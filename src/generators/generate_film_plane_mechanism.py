@@ -28,7 +28,7 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z
-from tbs_constants import PH_D, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_BRIDGE_T, FP_ZBAR_SCREW_Z, RWK_BEARER_W, RWK_ARM_BOT, RWK_AH, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END  # noqa: E402
+from tbs_constants import PH_D, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_TONGUE_H, FP_J1_TONGUE_W, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_BRIDGE_T, FP_ZBAR_SCREW_Z, RWK_BEARER_W, RWK_ARM_BOT, RWK_AH, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END  # noqa: E402
 from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
@@ -1006,7 +1006,7 @@ def _body(ax, x, y, w, h, z=4):
 def _stub_carrier(ax):
     """ROD-END MOUNT — plan at a corner (X →, Yd ↑ away from the frame), to scale (mm): the corner gusset on the frame
     back, the clevis U (2×2×0.18in 304 tube ring) bolted to it, the ½in bolt + boot spacers through the ball, and the
-    ½-20 shank through the tapped hanger with a jam nut."""
+    ½-20 shank through a Ø13 hole in the hanger, a jam nut each side."""
     W, t, gap = FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_W / 2 - FP_CLEVIS_T
     ax.set_xlim(-50, 62); ax.set_ylim(-28, 118); ax.set_aspect("equal"); ax.axis("off")
     yc = 36.1                                                   # ball centre above the gusset back (3D: hanger − 35)
@@ -1022,14 +1022,15 @@ def _stub_carrier(ax):
     _rect(ax, -FP_ROD_END_THREAD / 2, yc + FP_ROD_END_THREAD_START, FP_ROD_END_THREAD, FP_ROD_END_CTR_LEN - FP_ROD_END_THREAD_START, "#9A9AA2", z=5)
     hy0 = yc + 35
     _rect(ax, -FP_HANGER_W / 2, hy0, FP_HANGER_W, FP_HANGER_T, C_STEEL, z=4); _hatch_xs(ax, -FP_HANGER_W / 2, hy0, FP_HANGER_W, FP_HANGER_T)
-    _rect(ax, -11, hy0 + FP_HANGER_T, 22, 7.9, "#6A6A72", z=6)                                  # jam nut
+    _rect(ax, -11, hy0 + FP_HANGER_T, 22, 7.9, "#6A6A72", z=6)                                  # rear jam nut
+    _rect(ax, -11, hy0 - 7.9, 22, 7.9, "#6A6A72", z=6)                                          # front jam nut
     for dx in (-FP_CLEVIS_SCREW_X, FP_CLEVIS_SCREW_X):
         _rect(ax, dx - 3, -9.5, 6, 9.5 + t + 6, C_PIN, z=7)                                    # M6 flat-head + nyloc
     draw_dim_h(ax, -W / 2, W / 2, -12, f"{W:g}mm (2in tube)", fs=4.4, font=FONT, above=False)
     draw_dim_h(ax, -gap, gap, t + 3, f"{2 * gap:.1f}mm inside", fs=4.4, font=FONT)
     draw_dim_v(ax, -W / 2 - 4, yc, yc + FP_ROD_END_CTR_LEN, f"{FP_ROD_END_CTR_LEN}mm ball → shank end", fs=4.4, font=FONT)
     leader(ax, gap + t / 2, W - 10, 30, 64, "clevis U: 36mm ring of\n2×2×0.18in 304 tube, one wall\ncut off (89825K87) — Sheet F12", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
-    leader(ax, 8, hy0 + FP_HANGER_T + 4, 16, 108, "shank ½-20 through the TAPPED\nhanger + jam nut", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
+    leader(ax, 8, hy0 + FP_HANGER_T + 4, 16, 108, "shank ½-20 through a Ø13 hole;\na jam nut each side", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, -FP_CLEVIS_SCREW_X, -6, -48, -26, "2× M6×20 flat-head from the image side (flush) + nyloc", fs=4.6, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
     ax.text(-50, 118, "ROD END → CLEVIS + HANGER (plan)", fontsize=6.5, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
 
@@ -1937,7 +1938,7 @@ def _corner_side_section(ax):
     draw_dim_v(ax, y1 - 34, jz, fz, f"{FP_UJ_INSET}mm", fs=5.0, font=FONT)
     draw_dim_h(ax, ty, y_end, fz - 70, f"{y_end - ty:.0f}mm behind the frame", fs=5.0, font=FONT, above=False)
     leader(ax, yc, jz - 12, y0 + 75, jz - 40, "ROD END 6960T25 (+ boot) — the ½in bolt (along X, into the page)\nis the TILT axis; the ball tips ±32.5° for swing", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, y_end - 6, jz - 6, y1 - 70, fz - 45, "½-20 shank threads through the tapped hanger;\njam nut behind", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, y_end - 6, jz - 6, y1 - 70, fz - 45, "½-20 shank through a Ø13 hole in the hanger;\na jam nut each side (Loctite 243)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, hg[2] + hg[5] / 2, fz + 40, y1 - 60, fz + 40, "304 hanger plate — rod end → X carriage", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, pu[2] + 3, pu[3] + pu[6] - 6, y1 - 60, fz + 112, "purple X way (end-on) in the X carriage", fs=4.8, color=C_SWING, font=FONT, bbox=LBL_BG)
     leader(ax, ty + 3, fz - 60, y0 + 2, fz - 60, "CORNER BRACKET — 304 ¼in L-plate\nflat on the frame back (Sheet F7)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
@@ -1968,7 +1969,7 @@ def sheet_e6():
         f"The corner plate carries a CLEVIS U (a 36mm ring of 2×2×0.18in 304 tube, one wall cut off) {FP_UJ_INSET}mm inside the frame "
         "corner, bolted with 2× M6 flat-heads; a ½in bolt through its legs and the ball of a super-swivel ROD END (McMaster 6960T25) "
         "lies on the TILT axis — the ball turns freely on it — and the ball tips ±32.5° in its housing for swing (28.0° max used). "
-        "The rod end's ½-20 shank threads through the 304 hanger plate on the X (SWING) carriage, locked by a jam nut; a neoprene "
+        "The rod end's ½-20 shank passes through a Ø13 hole in the 304 hanger plate on the X (SWING) carriage, clamped by a jam nut each side; a neoprene "
         "boot (2435N203) keeps the splash off. The frame TURNS about the ball, so nothing that stays put sits behind the frame: the purple X way runs "
         f"{FP_XBAR_GAP}mm OUTSIDE the film top/bottom edge and the green Z way runs OUTBOARD of the frame side edge "
         f"({FP_FRAME_SIDE_CLR}mm band) — clear for full tilt AND swing together (check_film_plane_motion.py). "
@@ -2143,7 +2144,7 @@ def sheet_f1():
         ("4", "Z (tilt) way", "Sheet F4", C_TILT, 64),
         ("5", "Z carriage + X (swing) way, J2 welded", "Sheets F5 + F4", C_SWING, 54),
         ("6", "X carriage (notched)", "Sheet F5", C_CAR, 44),
-        ("7", "Hanger plate (tapped ½-20) + jam nut", "Sheet F6", C_STEEL, 34),
+        ("7", "Hanger plate (Ø13) + 2 jam nuts", "Sheet F6", C_STEEL, 34),
         ("8", "Rod end 6960T25 + boot + clevis U", "bought + Sheet F12", C_UJ, 24),
         ("9", "304 corner gusset (flat L)", "Sheet F7", C_STEEL, 14),
         ("10", "6061 frame corner", "Sheet F8", C_FRAME, 4),
@@ -2164,7 +2165,7 @@ def sheet_f1():
         "FABRICATION PACK — SHEET INDEX (per corner ×4 unless noted):",
         "F1 this cover · F2 depth rail · F3 skate + carriage plate · F4 cross-slide ways · F5 X + Z carriages (J2 weld) · "
         "F6 hanger plate · F7 corner gusset · F8 frame · F9 wall-seat saddle · F10 left-rail drop-in + far-left fixing (×2) · F11 BR combined corner plate (×2) · F12 corner clevis U.",
-        "BOUGHT PER CORNER: 1× McMaster 6960T25 super-swivel rod end + 2435N203 boot · ½in bolt, 2 boot spacers, ½-20 jam nut · "
+        "BOUGHT PER CORNER: 1× McMaster 6960T25 super-swivel rod end + 2435N203 boot · ½in bolt, 2 boot spacers, 2× ½-20 jam nuts · "
         "4× Ø32 acetal rollers on Ø10 304 axles · "
         "4× tapped Ø10 axles (M6 flat-head, spacer, DIN 433 washer, DIN 471 circlip) · UHMW pads + brass-tip gib per way · 3× cam clamps (5128A63; "
         "none at TL). LOCKS for the whole plane (C2): 3× M6 clamping levers — X at BL, Z at BL + BR; no twist lock.",
@@ -2459,11 +2460,16 @@ def sheet_f4():
     # ── View F — J1 spacer (6061), front (bar side); J1 tapped from the BACK (plate side) ──
     fpm = _fpm()
     sp = fpm.corner_slide_parts(fpm.X_L, fpm.FCX_L, fpm.PZ0, +1, True, fpm.FP_Y_PARK, fpm.PZ_HB_BOT)
-    zs = sp["z_spacer"]; sT, sW, sL = zs[4], zs[5], zs[6]
-    j1z = sorted({q[3] - zs[3] for q in sp["j1_screws"]}); j1y = sorted({q[2] - zs[2] for q in sp["j1_screws"]})
+    zs = sp["z_spacer"]; sxs, sys_ = [p[0] for p in zs[4]], [p[1] for p in zs[4]]
+    sT, sW, sL, sy0 = max(sxs) - min(sxs), max(sys_) - min(sys_), zs[6], min(sys_)
+    j1z = sorted({q[3] - zs[3] for q in sp["j1_screws"]}); j1y = sorted({q[2] - sy0 for q in sp["j1_screws"]})
+    tg0, tg1 = (sW - FP_J1_TONGUE_W) / 2, (sW + FP_J1_TONGUE_W) / 2
     axF = fig.add_axes([0.70, 0.47, 0.26, 0.45]); axF.set_aspect("equal"); axF.axis("off")
     axF.set_xlim(-40, sW + 60); axF.set_ylim(-30, sL + 26)
     axF.add_patch(Rectangle((0, 0), sW, sL, fc="white", ec=OUT, lw=1.3, zorder=3))
+    for ty_ in (tg0, tg1):                                                            # tongue edges (the outer bands are milled down)
+        axF.plot([ty_, ty_], [0, sL], color=OUT, lw=0.9, zorder=4)
+    draw_dim_h(axF, tg0, tg1, sL - 18, f"TONGUE {FP_J1_TONGUE_W:g}mm", fs=4.8, font=FONT)
     for y in j1y:
         for z in j1z:
             draw_circle(axF, y, z, 3.4, lw=0.8, color=OUT, ls=(0, (3, 2)), zorder=5)      # M8 tapped from the back (hidden)
@@ -2475,7 +2481,7 @@ def sheet_f4():
     draw_dim_v(axF, sW + 12, 0, j1z[0], f"{j1z[0]:g}mm", fs=5.0, font=FONT, right=True)
     draw_dim_v(axF, sW + 12, j1z[0], j1z[1], f"{j1z[1] - j1z[0]:g}mm", fs=5.0, font=FONT, right=True)
     axF.text(0, sL + 14, f"F — J1 SPACER · 6061, {sT:g}mm thick ×4", fontsize=6.8, fontweight="bold", color=OUT, ha="left", **FONT)
-    axF.text(0, sL + 5, "4× M8 tapped 12 deep from the BACK (J1);\n3× M6 transfer-tapped through the bar holes", fontsize=4.8, color=DIM, ha="left", va="bottom", **FONT)
+    axF.text(0, sL + 5, f"4× M8 tapped 12 deep from the BACK (J1); 3× M6 transfer-\ntapped through the bar holes; outer bands milled {FP_J1_TONGUE_H:g}mm down", fontsize=4.8, color=DIM, ha="left", va="bottom", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
     ax_n = fig.add_axes([0.06, 0.075, 0.88, 0.20]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
@@ -2858,15 +2864,19 @@ def sheet_f5():
         leader(ax, (nf + D) / 2, H * 0.8, D + 4, H + 14, "notch (dashed) runs the full height", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
 
     def zplan(ax):                                           # Z carriage, plan: X across (outboard at left), Y up
-        _outline(ax, [(0, 0), (zw, 0), (zw, zd), (0, zd)])
         gy0 = W                                              # green bar sits a wall-thickness in from the front
-        ax.add_patch(plt.Rectangle((0, gy0), zslot, bw, fc="white", ec=OUT, lw=1.0, zorder=4))
+        lt, lw_, lc = FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR
+        XL, XC = -(lc + lt), -lc                             # the C: lips behind the bar's edges
+        _outline(ax, [(XL, 0), (zw, 0), (zw, zd), (XL, zd), (XL, gy0 + bw - lw_), (XC, gy0 + bw - lw_), (XC, gy0 + bw),
+                      (zslot, gy0 + bw), (zslot, gy0), (XC, gy0), (XC, gy0 + lw_), (XL, gy0 + lw_)])
+        draw_dim_h(ax, XL, XC, gy0 + bw + 10, f"LIP {lt:g}mm", fs=4.8, font=FONT)
+        draw_dim_v(ax, XL - 8, gy0, gy0 + lw_, f"{lw_:g}mm", fs=4.8, font=FONT)
         draw_dim_h(ax, 0, zw, -10, f"{zw:.2f}mm", fs=5.6, font=FONT, above=False)
         draw_dim_v(ax, -14, 0, zd, f"{zd:.2f}mm", fs=5.6, font=FONT)
         draw_dim_h(ax, 0, zslot, zd + 8, f"{zslot:.2f}mm", fs=5.2, font=FONT)
         draw_dim_v(ax, zw + 10, gy0, gy0 + bw, f"{bw:g}mm", fs=5.2, font=FONT)
         draw_dim_v(ax, zw + 26, 0, gy0, f"{gy0:g}mm", fs=5.2, font=FONT)
-        leader(ax, zslot / 2, gy0 + bw / 2, -26, zd + 22, "open U toward the J1 spacer:\ngreen bar edge-on + UHMW pad", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, zslot / 2, gy0 + bw / 2, -26, zd + 22, "C toward the J1 spacer: green bar edge-on\n+ UHMW pad; lips hook behind its edges", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         jy = sp["purple"][2] - zc[2]                         # purple bar's front face, from the carriage front face
         ax.add_patch(plt.Rectangle((zw, jy), 28, bt, fc="none", ec=OUT, lw=0.8, ls=(0, (4, 2)), zorder=4))
         for fy, sgn in ((jy, -1), (jy + bt, 1)):             # J2 fillet, both faces of the bar
@@ -2882,8 +2892,9 @@ def sheet_f5():
         "The hanger plate (F6) seats in the notch; the two cheeks bear on its edges so a side load at the rod end cannot "
         "rotate it, and 2× M5 flat-head screws clamp it to the notch floor.",
         f"2. Through-slot {slot_w:.2f} × {slot_h:.2f}mm for the purple X way (304 flat bar {bt} × {bw}mm) + a UHMW pad on each face + the gib on the top edge.",
-        f"3. Z carriage: {zw:.2f} × {zd:.2f} × {zh:.1f}mm, an open U wrapping the edge-on green Z way; the outboard side is open to clear the "
-        "J1 spacer that holds the way off the skate carriage plate (F3/F4).",
+        f"3. Z carriage: {zw + FP_ZKEEP_CLR + FP_ZKEEP_LIP_T:.2f} × {zd:.2f} × {zh:.1f}mm, a C (T-slot) wrapping the edge-on green Z way: "
+        f"{FP_ZKEEP_LIP_T:g}mm lips reach {FP_ZKEEP_LIP_W:g}mm behind its edges, {FP_ZKEEP_CLR}mm clear of its back, so it can't lift off "
+        "(the lock lever clamps against them). The lips run past the J1 spacer's tongue (F4 View F). Slide it on from the bar's free end.",
         f"4. J2 — the purple X way is WELDED to the Z carriage: the bar end butts the carriage's inboard face square, {J2_FILLET}mm TIG fillet all round "
         "(308L filler). Weld first, then finish the green-way slot and check the bar square to it (±0.2mm over its length). "
         "No bolts: the carriage is too narrow to take any, and a lap tongue would block the X carriage's rest position. Weld stress 23 MPa at the full-length lever (safety factor 7, 3.6 at 2× dynamic).",
@@ -2898,14 +2909,14 @@ def sheet_f5():
 
 
 def sheet_f6():
-    """X-carriage hanger plate — 3/8in 304, ½-20 tapped hole for the rod-end shank at the joint end, 2× countersunk M5 at the carriage end."""
+    """X-carriage hanger plate — 3/8in 304, Ø13 clearance hole for the rod-end shank at the joint end, 2× countersunk M5 at the carriage end."""
     fpm, sp = _fab_corner()
     hg = sp["hanger"]; Wd, T, Hh = hg[4], hg[5], hg[6]
     jz = sp["ujoint_out"][3]
     z0 = hg[3]
     bore_z = jz - z0                                          # bore centre from the plate's bottom (frame-side) end … top corner: plate runs UP from the joint
     hb = sp["hanger_bolts"]; bolt_z = hb[0][3] - z0
-    bore_d = 12.7
+    bore_d = 13.0
 
     def face(ax):
         _outline(ax, [(0, 0), (Wd, 0), (Wd, Hh), (0, Hh)])
@@ -2920,7 +2931,7 @@ def sheet_f6():
         draw_dim_v(ax, -26, 0, Hh, f"{Hh:.1f}mm", fs=5.8, font=FONT)
         draw_dim_v(ax, -14, 0, bore_z, f"{bore_z:.1f}mm", fs=5.0, font=FONT)
         draw_dim_v(ax, Wd + 12, 0, bolt_z, f"{bolt_z:.1f}mm", fs=5.0, font=FONT)
-        leader(ax, Wd / 2, bore_z + bore_d / 2, Wd + 22, bore_z + 30, "½-20 UNF tapped THRU — the rod-end shank\n(locked by a ½-20 jam nut behind)", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, Wd / 2, bore_z + bore_d / 2, Wd + 22, bore_z + 30, f"Ø{bore_d:g} THRU — clearance for the rod-end shank\n(a ½-20 jam nut each side, Loctite 243)", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, Wd / 2 + 15, bolt_z + 5, Wd + 22, bolt_z + 26, "2× Ø5.5 thru, 90° countersink Ø10.4\n(back face) — M5 flat-head into the X carriage", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
 
     def edge(ax):
@@ -2930,15 +2941,16 @@ def sheet_f6():
 
     notes = [
         f"HANGER PLATE — 4 OFF · 304 SS plate {T:g}mm (3/8in) · laser/waterjet cut, then drill + ream:",
-        f"1. {Wd:g} × {Hh:.1f} × {T:g}mm. The ½-20 tapped hole sits on the rod-end axis, {FP_UJ_INSET}mm in from the frame corner in the "
-        "assembly; the shank threads in from the frame side and a jam nut locks it behind.",
+        f"1. {Wd:g} × {Hh:.1f} × {T:g}mm. The Ø{bore_d:g} clearance hole sits on the rod-end axis, {FP_UJ_INSET}mm in from the frame corner in the "
+        "assembly; the shank passes through and a ½-20 jam nut each side clamps the plate — slide the shank to set the corner's depth "
+        "(1.6mm closer to 14mm further), then torque both nuts with Loctite 243.",
         "2. The carriage end seats in the X carriage's notch (F5) — its edges bear on the notch cheeks — and 2× M5 flat-head screws "
         "pull it down; countersinks on the BACK face (the deepest point: ~2.6mm to the back wall at full depth, so heads must sit flush).",
         "3. Set-screw collar (McMaster 6462K14) on the stub behind the plate holds it axially.",
         "4. No twist lock: the stub spins freely; the 3 rail brakes + 3 slide levers fix the whole plane (Sheet F1).",
         "5. Break edges 0.5mm; general tolerance ±0.2mm; bore position ±0.1mm to the countersink pair.",
     ]
-    _fab_sheet("F6", "film-plane-f6.png", "X-carriage hanger plate — 3/8in 304, ½-20 tapped for the rod end + 2× countersunk M5",
+    _fab_sheet("F6", "film-plane-f6.png", "X-carriage hanger plate — 3/8in 304, Ø13 clearance for the rod end + 2× countersunk M5",
                [([0.06, 0.36, 0.55, 0.58], (-40, Wd + 90), (-40, Hh + 20), "A — FACE (from the rod-end side)", face),
                 ([0.64, 0.36, 0.30, 0.58], (-20, T + 70), (-40, Hh + 20), "B — EDGE", edge)], notes)
 

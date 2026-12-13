@@ -482,7 +482,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Cantilever bracket — widened (near) | 5 ea | Local fab | walkway | whole-container | $200–$350 |
 | Combined corner plate (right corners) | 2 ea | Local fab | walkway | right | $50–$80 |
 | Cooler-inlet light-trap baffle box (fabricated) | 1 lot | Local fab | ventilation | pinhole-wall | $30–$60 |
-| Corner gusset 304 SS (U-joint mount) — ¼in flat L-plate | 4 ea | Steel service center | film | far-walkway | $100–$160 |
+| Corner gusset 304 SS (clevis mount) — ¼in flat L-plate | 4 ea | Steel service center | film | far-walkway | $100–$160 |
 | Drop-in rail saddles + tapered dowels | 4 ea | Local fab | swing | left | $80–$130 |
 | Drum support cage, 2×2×0.120in steel SHS | 1 lot | Local fab | swing | left | $70–$120 |
 | [EMT canopy base plates + ground stakes (×4)](https://www.homedepot.com/p/317889187) (PDB-F-1-4) | 1 4-pack | Local fab | ventilation | pinhole-wall | $16 |

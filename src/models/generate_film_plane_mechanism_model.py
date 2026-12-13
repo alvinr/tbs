@@ -49,7 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
-from tbs_constants import (C_WID, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_TONGUE_H, FP_J1_TONGUE_W, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_ANGLE_T, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z, FP_BRIDGE_T, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
+from tbs_constants import (C_WID, FP_LOCK_LEVER_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_PAD_H, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_TONGUE_H, FP_J1_TONGUE_W, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_ANGLE_T, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z, FP_BRIDGE_T, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
                            C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR,
                            C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT)
 
@@ -185,23 +185,21 @@ def _lever(axis, x, y, z, into, thread, arm):
         p = [x, y, z]; p[i] = min(a, b)
         return ("cyl", p[0], p[1], p[2], r, abs(b - a), None, C_STEEL, axis)
     o = lambda d: f - into * d
-    PADDLE_T, TIP_R = 8, 4
     R = FP_LOCK_LEVER_HUB_D / 2
-    hub = seg(o(0), o(FP_LOCK_LEVER_HUB_H - PADDLE_T), R)
+    hub = seg(o(0), o(FP_LOCK_LEVER_HUB_H), R)
     hub = hub[:7] + (cp.C_HANDLE,) + hub[8:]
     ax, sgn = arm
     k = "xyz".index(ax)
     j = 3 - i - k
-    D = FP_LOCK_LEVER_ARM - TIP_R                        # hub centre → tip-arc centre
-    al = math.acos((R - TIP_R) / D)
-    ring = ([(R * math.cos(t), R * math.sin(t)) for t in [al + (2 * math.pi - 2 * al) * n / 24 for n in range(25)]] +
-            [(D + TIP_R * math.cos(t), TIP_R * math.sin(t)) for t in [-al + 2 * al * n / 12 for n in range(13)]])
+    W, T0 = 10, 8                                        # handle width; thickness at the hub
+    L, HT = FP_LOCK_LEVER_ARM, FP_LOCK_LEVER_H
+    prof = [(0, FP_LOCK_LEVER_HUB_H - T0), (L - 4, HT - T0), (L, HT - T0 + 2), (L, HT), (0, FP_LOCK_LEVER_HUB_H)]   # (along the arm, proud of the face)
     c3 = (x, y, z)
     pts = []
-    for u, v in ring:                                    # u along the arm, v across it — one hub + paddle outline
-        p3 = list(c3); p3[k] += sgn * u; p3[j] += v
-        pts.append(tuple(p3[m] for m in range(3) if m != i))
-    paddle = ("prism", min(o(FP_LOCK_LEVER_HUB_H - PADDLE_T), o(FP_LOCK_LEVER_HUB_H)), None, None, pts, PADDLE_T, None, cp.C_HANDLE, axis)
+    for u, w in prof:                                    # side profile in the stud × arm plane: the handle rises to 35mm at its tip
+        p3 = list(c3); p3[k] += sgn * u; p3[i] = o(w)
+        pts.append(tuple(p3[m] for m in range(3) if m != j))
+    paddle = ("prism", c3[j] - W / 2, None, None, pts, W, None, cp.C_HANDLE, "xyz"[j])
     eps = 1 if (i, k, j) in ((0, 1, 2), (1, 2, 0), (2, 0, 1)) else -1   # e_i × e_k = eps · e_j
     arrow = ("arrow", (x, y, z), None, None, (i, -into, FP_LOCK_LEVER_HUB_H + 2, k, j, into * sgn * eps, sgn), 30, None, None, None)
     return [seg(f, f + into * thread, 3.0), hub, paddle, arrow]
@@ -428,6 +426,29 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
     if cin > 0 and zc > ov.C_HGT / 2:                      # TL: no rail brake — three brakes (BL, BR, TR) fix the plane
         return P
     tfz = zc + CD_BOT / 2                                  # top-flange top surface
+    if zc > ov.C_HGT / 2:                                  # TR: 50mm to the ceiling — a star knob with a force-limited pad
+        sy = ty + 44
+        padx = cx + cin * 8
+        xo = inb - cin * CARRIAGE_PLATE_T / 2
+        d = -cin
+        stop = tfz + FP_TR_BRAKE_PAD_H + FP_TR_BRAKE_SPRING_H   # stud tip when the hub bottoms on the ledge
+        lt = stop + FP_TR_BRAKE_STUD                           # ledge top
+        lb = lt - FP_TR_BRAKE_LEDGE_T
+        ox = padx + d * 14
+        seat = [(xo, lt), (ox, lt), (ox, lb), (xo + d * 4, lb), (xo + d * 4, tfz - 3), (xo, tfz - 3)]
+        P.append(draw.ruby_prism(f"TR brake seat 304 (6mm ledge, tapped M6){suffix}", seat, sy - 15, 30, color=C_STEEL, axis="y"))
+        P.append(draw.ruby_cylinder(f"TR brake spring cup 304 (welded under the ledge){suffix}", padx, sy, tfz + 1, 8, lb - tfz - 1, color=C_STEEL, axis="z"))
+        P.append(draw.ruby_cylinder(f"TR brake disc springs (≈200 N at the stop){suffix}", padx, sy, tfz + FP_TR_BRAKE_PAD_H, 6.4, FP_TR_BRAKE_SPRING_H, color="#6A6A72", axis="z"))
+        P.append(draw.ruby_cylinder(f"TR brake pad UHMW (on the top flange){suffix}", padx, sy, tfz, 6, FP_TR_BRAKE_PAD_H, color=C_POLY, axis="z"))
+        P.append(draw.ruby_cylinder(f"TR brake star knob stud M6{suffix}", padx, sy, stop, 3, FP_TR_BRAKE_STUD, color=C_STEEL, axis="z"))
+        P.append(draw.ruby_cylinder(f"TR brake star knob 2907T56 hub{suffix}", padx, sy, lt, 7, FP_TR_BRAKE_KNOB_H / 2, color="#2A2A2A", axis="z"))
+        lobes = []
+        for n in range(14):                                  # 7-lobe star outline
+            r = FP_TR_BRAKE_KNOB_D / 2 if n % 2 == 0 else FP_TR_BRAKE_KNOB_D / 2 - 5
+            t = math.radians(n * 360 / 14)
+            lobes.append((padx + r * math.cos(t), sy + r * math.sin(t)))
+        P.append(draw.ruby_prism(f"TR brake star knob 2907T56{suffix}", lobes, lt + FP_TR_BRAKE_KNOB_H / 2, FP_TR_BRAKE_KNOB_H / 2, color="#2A2A2A"))
+        return P
     # 5128A63 to its drawing, turned to run ALONG the rail: base on a 304 seat angle off the plate's outboard face
     # (ledge 10mm over the flange), spindle (M4, lengthened) down to the flange, handle pointing toward the pinhole.
     IN = 25.4

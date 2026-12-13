@@ -28,7 +28,7 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z
-from tbs_constants import PH_D, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_TONGUE_H, FP_J1_TONGUE_W, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_BRIDGE_T, FP_ZBAR_SCREW_Z, RWK_BEARER_W, RWK_ARM_BOT, RWK_AH, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END  # noqa: E402
+from tbs_constants import PH_D, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_TONGUE_H, FP_J1_TONGUE_W, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_BRIDGE_T, FP_ZBAR_SCREW_Z, RWK_BEARER_W, RWK_ARM_BOT, RWK_AH, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END  # noqa: E402
 from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
@@ -826,7 +826,7 @@ def section_aa(ax, top=False):
     anti-lift capture for transport shock / load reversal — and a shallow LIP on the bottom flange's inboard
     edge stops the roller walking off in X when the plane swings. Ø10 axles cantilever INBOARD to the
     carriage plate only (never cross the web); each is held by an M6 flat-head flush in the plate, washer + circlip on the free end."""
-    ax.set_xlim(-26, 118); ax.set_ylim(-60 if top else -16, 124); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-26, 118); ax.set_ylim(-60 if top else -16, 142); ax.set_aspect("equal"); ax.axis("off")
     # ── U-channel, web-vertical (outboard web at left; flanges project inboard/right) ──
     _uchannel(ax, 0, 0, 43, 76, 5, 5, hatch=True)   # ONE extruded section: web = outboard back (76 tall), bottom + top flanges inboard
     _uchan_hatch(ax, 39, 5, 4, 9)          # inboard LIP on the bottom flange (lateral keeper, X)
@@ -852,23 +852,39 @@ def section_aa(ax, top=False):
     # ── the stack inboard: green Z slide begins on the plate ──
     _rect(ax, 64, -40 if top else 10, 12, 46, C_TILT, z=5)
     ax.annotate("", xy=(108, -17 if top else 33), xytext=(76, -17 if top else 33), arrowprops=dict(arrowstyle="->", color=DIM, lw=1.0))
-    # ── CAM RAIL-BRAKE (5128A63, to its drawing) — runs ALONG the rail (seen end-on here), base on a 304 seat
-    #    angle off the plate's outboard face, ledge 10mm over the top flange; the lengthened M4 spindle's
-    #    neoprene tip presses DOWN on the flange while the Ø32 load rollers on the bottom flange react it. ──
-    pt = 89                                                             # plate top = seat-ledge top (flange top 76 + 13)
-    ax.add_patch(Polygon([(50, pt), (18, pt), (18, pt - 3), (47, pt - 3), (47, 73), (50, 73)], closed=True,
-                         fc=C_STEEL, ec=OUT, lw=0.6, zorder=8))         # seat angle (ONE bent piece)
-    _rect(ax, 18, pt, 24, 1.5, C_CLAMP, z=9)                            # clamp base
-    for bx in (22.5, 36):
-        _rect(ax, bx, pt + 1.5, 1.5, 17.5, C_CLAMP, z=9)                # side brackets
-    _rect(ax, 28, 80, 4, pt + 22 - 80, "#B8B8C0", z=10)                 # M4 spindle (lengthened)
-    for nz in (pt + 10.5, pt + 15.5):
-        _rect(ax, 26.5, nz, 7, 2.5, C_STEEL, z=11)                      # spindle nuts either side of the arm
-    _rect(ax, 27, pt + 13, 6, 2.5, C_CLAMP, z=12)                       # strap arm (end-on)
-    _rect(ax, 25.5, 76, 9, 4, "#2A2A2A", z=10)                          # neoprene tip on the flange
-    ax.annotate("", xy=(38, 76), xytext=(38, 84), arrowprops=dict(arrowstyle="->", color=C_CAR, lw=1.3, zorder=11))
-    leader(ax, 37, pt + 14, 66, 98, "cam brake 5128A63 — along the rail, on a 304\nseat angle; M4 spindle lengthened to the flange",
-           ha="left", fs=4.9, color=C_CLAMP, font=FONT, bbox=LBL_BG)
+    if top:
+        # ── TR RAIL-BRAKE — 50mm to the ceiling: a star knob (2907T56) on a 6mm tapped 304 ledge; disc springs under it
+        #    limit the UHMW pad to ≈200 N on the top flange (the keeper roller under the flange reacts it). ──
+        lt = 76 + FP_TR_BRAKE_PAD_H + FP_TR_BRAKE_SPRING_H + FP_TR_BRAKE_STUD
+        lb = lt - FP_TR_BRAKE_LEDGE_T
+        ax.add_patch(Polygon([(50, lt), (16, lt), (16, lb), (46, lb), (46, 73), (50, 73)], closed=True, fc=C_STEEL, ec=OUT, lw=0.6, zorder=8))
+        _rect(ax, 22, 77, 16, lb - 77, "white", z=8)                                     # spring cup (cut)
+        ax.add_patch(plt.Rectangle((22, 77), 16, lb - 77, fc="none", ec=OUT, lw=0.8, zorder=9))
+        _rect(ax, 24, 76, 12, FP_TR_BRAKE_PAD_H, C_POLY, z=10)                          # UHMW pad
+        _rect(ax, 23.6, 76 + FP_TR_BRAKE_PAD_H, 12.8, FP_TR_BRAKE_SPRING_H, "#6A6A72", z=10)   # disc springs
+        _rect(ax, 27, 76 + FP_TR_BRAKE_PAD_H + FP_TR_BRAKE_SPRING_H, 6, FP_TR_BRAKE_STUD, "#B8B8C0", z=10)   # M6 stud
+        _rect(ax, 23, lt, 14, FP_TR_BRAKE_KNOB_H / 2, "#2A2A2A", z=10)                   # knob hub (bottoms on the ledge = the force stop)
+        _rect(ax, 30 - FP_TR_BRAKE_KNOB_D / 2, lt + FP_TR_BRAKE_KNOB_H / 2, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_KNOB_H / 2, "#2A2A2A", z=10)
+        ax.plot([-26, 118], [126, 126], color=OUT, lw=1.4); ax.text(116, 127.5, "CEILING", fontsize=4.8, ha="right", color=OUT, **FONT)
+        leader(ax, 44, lt + 15, 66, 106, "TR brake: star knob 2907T56 on a 6mm tapped\nledge; disc springs hold the pad at ≈200 N", ha="left", fs=4.9, color=C_CLAMP, font=FONT, bbox=LBL_BG)
+    else:
+        # ── CAM RAIL-BRAKE (5128A63, to its drawing) — runs ALONG the rail (seen end-on here), base on a 304 seat
+        #    angle off the plate's outboard face, ledge 10mm over the top flange; the lengthened M4 spindle's
+        #    neoprene tip presses DOWN on the flange while the Ø32 load rollers on the bottom flange react it. ──
+        pt = 89                                                             # plate top = seat-ledge top (flange top 76 + 13)
+        ax.add_patch(Polygon([(50, pt), (18, pt), (18, pt - 3), (47, pt - 3), (47, 73), (50, 73)], closed=True,
+                             fc=C_STEEL, ec=OUT, lw=0.6, zorder=8))         # seat angle (ONE bent piece)
+        _rect(ax, 18, pt, 24, 1.5, C_CLAMP, z=9)                            # clamp base
+        for bx in (22.5, 36):
+            _rect(ax, bx, pt + 1.5, 1.5, 17.5, C_CLAMP, z=9)                # side brackets
+        _rect(ax, 28, 80, 4, pt + 22 - 80, "#B8B8C0", z=10)                 # M4 spindle (lengthened)
+        for nz in (pt + 10.5, pt + 15.5):
+            _rect(ax, 26.5, nz, 7, 2.5, C_STEEL, z=11)                      # spindle nuts either side of the arm
+        _rect(ax, 27, pt + 13, 6, 2.5, C_CLAMP, z=12)                       # strap arm (end-on)
+        _rect(ax, 25.5, 76, 9, 4, "#2A2A2A", z=10)                          # neoprene tip on the flange
+        ax.annotate("", xy=(38, 76), xytext=(38, 84), arrowprops=dict(arrowstyle="->", color=C_CAR, lw=1.3, zorder=11))
+        leader(ax, 37, pt + 14, 66, 98, "cam brake 5128A63 — along the rail, on a 304\nseat angle; M4 spindle lengthened to the flange",
+               ha="left", fs=4.9, color=C_CLAMP, font=FONT, bbox=LBL_BG)
     # seating + lift arrows
     if not top:
         ax.annotate("", xy=(17, 42), xytext=(17, 52), arrowprops=dict(arrowstyle="->", color=OUT, lw=1.4))
@@ -889,9 +905,9 @@ def section_aa(ax, top=False):
     if not top:
         leader(ax, 57, 2, 80, -12, "M6 flat-head FLUSH in the plate → tapped axle;\nwasher + circlip on the free end (F3)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, 104, -17 if top else 33, 96, 0 if top else 50, "→ cross-slide stack (Z/X)\n→ rod end → film corner", ha="left", fs=5.0, color=DIM, font=FONT, bbox=LBL_BG)
-    ax.text(-26, 124, "SECTION B-B — TOP carriage (TR; TL no brake)" if top else "SECTION A-A — BOTTOM (weight) carriage",
+    ax.text(-26, 142, "SECTION B-B — TOP carriage (TR knob brake; TL none)" if top else "SECTION A-A — BOTTOM (weight) carriage",
             fontsize=6.8, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
-    ax.text(-26, 117, "as A-A; the carriage plate grows DOWN" if top else "web-vertical channel",
+    ax.text(-26, 135, "as A-A; the carriage plate grows DOWN" if top else "web-vertical channel",
             fontsize=5.0 if top else 5.4, color=DIM, ha="left", va="top", **FONT)
 
 
@@ -963,7 +979,7 @@ def sheet_e5():
         "absorb the tilt/swing foreshortening for full tilt AND swing together. Both ways sit OUTSIDE the frame's "
         "swept footprint (the frame turns about the rod end) — Sheet E6.",
         "3. Roll the skate / push each cross-slide into position; the gib drag holds the vertical, then "
-        "throw the cam rail-brake (McMaster 5128A63; BL, BR + TR — none at TL) to lock depth for the shot + transport. "
+        "lock depth with the rail brakes — toggle clamps (5128A63) at BL + BR, a spring-limited star knob (2907T56) at TR, none at TL — for the shot + transport. "
         "Its UHMW pad pinches DOWN on the TOP FLANGE (~22mm reach; the load rollers on the bottom flange react the "
         "pinch, so it never unloads the skate) — the same at the top corners (Section B-B).",
         "4. Each corner pivots on a super-swivel ROD END (McMaster 6960T25, Diagram B): the ½in bolt through the ball lies on "
@@ -2140,7 +2156,7 @@ def sheet_f1():
     stack = [
         ("1", "Depth rail (3×1½ U-channel)", "Sheet F2 · end hardware F9–F11", STRUCT2, 94),
         ("2", "Acetal skate + carriage plate", "Sheet F3", C_CAR, 84),
-        ("3", "Cam rail-brake ×3 (not at TL)", "bought — 5128A63", C_CLAMP, 74),
+        ("3", "Rail brakes: 2 toggle (BL, BR) + TR knob", "bought — 5128A63 / 2907T56", C_CLAMP, 74),
         ("4", "Z (tilt) way", "Sheet F4", C_TILT, 64),
         ("5", "Z carriage + X (swing) way, J2 welded", "Sheets F5 + F4", C_SWING, 54),
         ("6", "X carriage (notched)", "Sheet F5", C_CAR, 44),
@@ -2167,7 +2183,7 @@ def sheet_f1():
         "F6 hanger plate · F7 corner gusset · F8 frame · F9 wall-seat saddle · F10 left-rail drop-in + far-left fixing (×2) · F11 BR combined corner plate (×2) · F12 corner clevis U.",
         "BOUGHT PER CORNER: 1× McMaster 6960T25 super-swivel rod end + 2435N203 boot · ½in bolt, 2 boot spacers, 2× ½-20 jam nuts · "
         "4× Ø32 acetal rollers on Ø10 304 axles · "
-        "4× tapped Ø10 axles (M6 flat-head, spacer, DIN 433 washer, DIN 471 circlip) · UHMW pads + brass-tip gib per way · 3× cam clamps (5128A63; "
+        "4× tapped Ø10 axles (M6 flat-head, spacer, DIN 433 washer, DIN 471 circlip) · UHMW pads + brass-tip gib per way · 2× toggle rail brakes (5128A63) + TR star-knob brake (2907T56; "
         "none at TL). LOCKS for the whole plane (C2): 3× M6 clamping levers — X at BL, Z at BL + BR; no twist lock.",
         "Full bill of materials + prices: master-shopping-list.md §4 (Film Plane Mechanism). How it works: Sheets E1–E10.",
     ], 1, 98, 9.5, fs=5.4, title_fs=6.4, color=DIM, title_color=ANNO, font=FONT, width=86, wrap=118)
@@ -2398,7 +2414,7 @@ def sheet_f3():
         f"4. CARRIAGE PLATE — {CARRIAGE_PLATE_W}×{CARRIAGE_PLATE_H}×{CARRIAGE_PLATE_T}mm 6061-T6, cut from the 12×20×3/16in sheet. Axle "
         f"holes in 2 rows (load / keeper) at {SKATE_ROLLER_SP}mm pitch, {CARRIAGE_AXLE_ROW_SP}mm row gap; the J1 4×M8 pattern "
         f"({CARRIAGE_J1_SP_YD}×{CARRIAGE_J1_SP_Z}mm) hangs it on the Z (tilt) slide — Sheet F4.",
-        "5. The cam-lever rail brake (Sheet E5, Sections A-A/B-B) locks the skate to the rail once the plane is set — BL, BR + TR only (none at TL).",
+        "5. The rail brakes (Sheet E5, Sections A-A/B-B) lock the skate to the rail once the plane is set — toggle clamps at BL + BR, a spring-limited star knob at TR (none at TL).",
     ], 10, 98, 3.4, fs=6.2, title_fs=6.8, color=DIM, width=50, wrap=135, font=FONT)
 
     ax_tb = fig.add_axes([0.05, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")

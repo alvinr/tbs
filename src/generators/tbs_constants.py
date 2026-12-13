@@ -263,7 +263,14 @@ SKATE_AXLE_LEN        = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_ROLLER_
 SKATE_KEEPER_AXLE_LEN = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_KEEPER_W / 2 + _AXLE_CLIP_STACK   # 39.6 keeper axle
 # Film-plane locks (C2): 3 rail brakes (BL, BR, TR) + 3 slide levers at the bottom (BL X, BL Z, BR Z).
 FP_LOCK_LEVER_HUB_D = 16   # M6 adjustable clamping lever (McMaster 6267T43, 303 SS stud) — hub Ø (mm, est)
-FP_LOCK_LEVER_HUB_H = 25   # hub projection proud of the face (mm) — McMaster 6267T43
+FP_LOCK_LEVER_HUB_H = 24.5 # hub projection proud of the face (mm) — McMaster 6267T43 drawing
+FP_LOCK_LEVER_H     = 35   # overall projection at the handle tip (the handle rises toward its tip) (mm) — 6267T43 drawing
+FP_TR_BRAKE_KNOB_D  = 32   # TR rail brake: DIN 6336 star knob (McMaster 2907T56) head Ø (mm)
+FP_TR_BRAKE_KNOB_H  = 20   # knob head + hub height (mm) — 2907T56
+FP_TR_BRAKE_STUD    = 16   # knob stud length, M6 (mm) — 2907T56
+FP_TR_BRAKE_LEDGE_T = 6    # TR seat ledge thickness, tapped M6 — the knob hub bottoms on it (the force stop) (mm)
+FP_TR_BRAKE_SPRING_H = 2.0  # disc-spring stack height at the set (≈200 N) compression (mm)
+FP_TR_BRAKE_PAD_H   = 4.0  # UHMW pad + plunger under the springs (mm)
 FP_LOCK_LEVER_ARM   = 45   # handle length (mm) — 6267T43
 # Left-rail joint bridges (304, bolted — 2× M6 flat-head each, flush inside the channel): screw Yd from the cut
 FP_BRIDGE_SCREW_YD_TOP = (-45, -20)   # top bridge → the REMOVABLE's top flange

@@ -307,7 +307,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 
 - [ ] 1.9.1 — At each corner, roll the **skate** along its U-channel to the target depth.
 - [ ] 1.9.2 — Release the three **slide levers** (X at BL, Z at BL and BR), then slide the **Z and X cross-slides** to take up the arc.
-- [ ] 1.9.3 — Throw the **rail brake** to lock the skate at BL, BR and TR (TL has none — it follows the plane).
+- [ ] 1.9.3 — Throw the **rail brake** to lock the skate at BL and BR, and turn the TR **star knob** down until it stops (step stool; TL has none — it follows the plane).
   - **Pure tilt:** TL + TR to one depth, BL + BR to another.
   - **Pure swing:** TL + BL together, TR + BR together.
   - **Back focus:** all four by the same amount.

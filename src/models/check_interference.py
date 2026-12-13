@@ -737,6 +737,8 @@ def is_grip_bolt(name):
 # entry = (bolt-name substring, member substring | None, kind, reason).  member=None matches any member
 # (FLOATING/PROJECT have no gripped member).  Triaged 2026-10-22 against the live overview model.
 _SANCTIONED_BOLT = [
+    ("Rod end bolt", "Rod end spacer", "EDGE",
+     "film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule"),
     ("Flange Self-Tapping Screw", "Spray Beam", "EDGE",
      "self-tapping flange screw into the thin 1.6mm RHS wall — a thread-former, not an edge-distance grip bolt"),
     ("FP combined beam TEK screw", "RWk Long beam", "EDGE",

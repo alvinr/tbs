@@ -199,7 +199,7 @@ FP_FRAME_TOP_DROP  = 12   # frame TOP edge below FP_FILM_TOP (mm) — symmetric 
 FP_XBAR_GAP        = 65   # film top/bottom edge → near face of the purple X bar (mm) — >=10mm to the frame sweep at tilt+swing
 FP_ZSTOP_ROOM      = 13   # green bar beyond the Z carriage's rest end (mm) — room for the rest-end stop screw (bar end stays 2.9mm above the BR grating)
 FP_STOP_EDGE       = 9    # stop set-screw centre from its bar end (mm): M6 set screw through the 6.35mm bar, 2.5mm proud on the pad side
-FP_STOP_PROUD      = 8 - 6.35  # M6×8 cup-point set screw through the 6.35mm bar: 1.65mm proud into the carriage pad's path, flush behind (mm)
+FP_STOP_PROUD      = 8 - 6.35  # M6×8 flat-tip set screw (92605A127) through the 6.35mm bar: 1.65mm proud into the carriage pad's path, flush behind (mm)
 XSLIDE_CARR_LEN    = 60   # cross-slide carriage length along its bar (mm)
 J2_FILLET          = 6    # J2 fillet-weld leg (mm) — 6 since locks C2 put W/2 on each bottom corner (E10 C4): the purple X way welded all round to the Z carriage inboard face (304, 308L filler)
 FP_UJ_INSET        = 25   # U-joint centre inboard of the frame corner, both ways (mm) — on the 2in frame leg's centreline; the stub passes through the frame in-plane leg + the corner plate, leaving the film window clear

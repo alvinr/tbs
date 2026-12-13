@@ -2207,7 +2207,7 @@ def sheet_f1():
         ("M6 clamping lever", "X / Z slide lock (BL, BR)", "1–2", "SS stud", "Sheet F5"),
         ("½-13 bolt + nyloc", "rod end → clevis (tilt axis)", "1", "18-8", "Sheet F12"),
         ("M6×20 flat-head + nyloc", "clevis U → gusset (flush)", "2", "18-8", "Sheet F12"),
-        ("M6×8 set screw, cup point", "way end stops (Z ×2, X ×1)", "3", "18-8", "Sheet F4"),
+        ("M6×8 set screw, flat tip", "way end stops (Z ×2, X ×1)", "3", "18-8", "Sheet F4"),
         ("M12×70 + sleeve", "wall-seat saddle → wall", "4/seat", "8.8 zinc", "Sheet F9"),
         ("M12×75 + sleeve", "far-left flange → wall", "4/brkt", "8.8 zinc", "Sheet F10"),
         ("M12 + sleeve", "BR combined plate → wall", "4/plate", "8.8 zinc", "Sheet F11"),
@@ -2449,13 +2449,13 @@ def sheet_f4():
             ax.plot([hx, hx], [bw / 2, bw + 6], **WIT)
             draw_dim_h(ax, prev, hx, bw + 6, f"{hx - prev}mm", fs=5.0, font=FONT, offset=6)
             prev = hx
-        for tx in taps:                             # M6 tapped THRU for the end-stop set screw (M6×8, proud on the pad side)
+        for tx in taps:                             # M6 tapped THRU for the end-stop set screw (M6×8 flat tip, proud on the pad side)
             draw_circle(ax, tx, bw / 2, 2.5, lw=0.9, color=OUT, zorder=5)
             draw_circle(ax, tx, bw / 2, 3.0, lw=0.5, color=OUT, ls=(0, (2, 1.5)), zorder=5)
             ref = 0 if tx < length / 2 else length
             draw_dim_h(ax, min(ref, tx), max(ref, tx), -8, f"{abs(tx - ref):g}mm", fs=4.8, font=FONT, above=False, offset=4)
         if taps:
-            leader(ax, taps[-1], bw / 2 + 3, taps[-1] - 40, bw + 14, f"{len(taps)}× M6 tapped THRU — end-stop set screw\n(M6×8 cup point, {FP_STOP_PROUD:.2f}mm proud on the pad side)",
+            leader(ax, taps[-1], bw / 2 + 3, taps[-1] - 40, bw + 14, f"{len(taps)}× M6 tapped THRU — end-stop set screw\n(M6×8 flat tip 92605A127, {FP_STOP_PROUD:.2f}mm proud on the pad side)",
                    ha="right", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
         if holes or taps:
             draw_dim_v(ax, length + 22, 0, bw / 2, f"{bw/2:.2f}mm", fs=5.4, font=FONT, offset=6, right=True)

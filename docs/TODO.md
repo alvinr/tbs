@@ -82,7 +82,6 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [x] Rod-end hardware SKUs firm: bolt 91247A723, locknut 97135A250, jam nut 92053A130, spacer 93441A473 (cut to 3/16in), clevis screw 92125A240, hanger screw 92125A212 (2026-12-13).
 - [ ] TR brake: size the disc springs (≈200 N at the stop) from a supplier chart + fab the 6mm seat/cup (2026-12-13).
 - [ ] LEFT rails (top + bottom) must lift out FAST for the hinge-panel transport swing — today's removable section is bolted at its joints (bridges M6 + far-left plate bolts), not a quick operation. Redesign the drop-in as tool-free (e.g. pins / over-centre latches) (2026-12-13).
-- [ ] Way end-stop set screws SKU pending: M6×8 cup point 18-8 (12 used) (2026-12-13).
 - [ ] Re-send the frame-resize cascade (2026-12-13): overview, construction, walkway, lighttrap, water (film-plane-mechanism sent).
 - [ ] Rail-brake seat SKUs pending: 304 angle 1½ × ¾ × ⅛in (1 ft), M4 18-8 threaded rod (1 ft), M4×10 flat-heads (2026-12-13).
 - [ ] E5 View A still shows the rail brake schematically (Section A-A/B-B are to the drawing).

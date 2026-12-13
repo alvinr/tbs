@@ -55,10 +55,10 @@ Where each part lives in the container — the pinhole wall between the left and
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 121 | $6,396–$7,061 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 63 | $6,374–$8,004 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 86 | $5,477–$6,159 |
-| far-walkway | the film-plane wall, up to the far walkway | 56 | $3,921–$4,326 |
+| far-walkway | the film-plane wall, up to the far walkway | 56 | $3,920–$4,326 |
 | center | the processing tray + spray bar, print tools + process consumables | 56 | $2,708–$3,375 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 43 | $6,133–$8,910 |
-| **Total** | | **425** | **$31,009–$37,835** |
+| **Total** | | **425** | **$31,009–$37,834** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -301,9 +301,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M6×1 × 20 flat-head (90° countersunk) hex-drive screw, 18-8 SS — clevis base → gusset, 25-pack](https://www.mcmaster.com/92125A240/) (92125A240) | 1 pk | McMaster-Carr | film | far-walkway | $8 |
 | [M5×0.8 × 16 flat-head (90° countersunk) hex-drive screw, 18-8 SS — hanger plate → X-carriage boss, 50-pack](https://www.mcmaster.com/92125A212/) (92125A212) | 1 pk | McMaster-Carr | film | far-walkway | $10 |
 | [Adjustable handle (clamping lever), nylon, 303 SS stud M6×1 × 16mm — X + Z slide locks (C2)](https://www.mcmaster.com/6267T43/) (6267T43) | 3 ea | McMaster-Carr | film | far-walkway | $35 |
-| [½-13 × 2¾in hex head screw, Grade 5 zinc-plated steel, 1¼in min thread — rod end → clevis (tilt axis), 10-pack](https://www.mcmaster.com/91247A723/) (91247A723) | 1 pk | McMaster-Carr | film | far-walkway | $14 |
+| [½-13 × 2½in hex head screw, Grade 5 zinc-plated steel, 1¼in min thread — rod end → clevis (tilt axis), 10-pack](https://www.mcmaster.com/91247A722/) (91247A722) | 1 pk | McMaster-Carr | film | far-walkway | $13 |
 | [½-20 thin hex jam nut, Grade 8 zinc-plated steel, ¾in wide × 5/16in — rod-end shank lock, 10-pack](https://www.mcmaster.com/92053A130/) (92053A130) | 1 pk | McMaster-Carr | film | far-walkway | $8 |
-| [½-13 nylon-insert locknut, high-strength steel (Grade 8), zinc — rod-end bolt, 10-pack](https://www.mcmaster.com/97135A250/) (97135A250) | 1 pk | McMaster-Carr | film | far-walkway | $6 |
+| [½-13 THIN nylon-insert locknut, 18-8 SS, ¾in wide × 5/16in — rod-end bolt, 10-pack](https://www.mcmaster.com/90101A252/) (90101A252) | 1 pk | McMaster-Carr | film | far-walkway | $7 |
 | [Unthreaded spacer, zinc-plated low-carbon steel, ½in screw (0.508in ID) × 23/32in OD × ½in — boot spacers (cut to 3/16in), 10-pack](https://www.mcmaster.com/93441A473/) (93441A473) | 1 pk | McMaster-Carr | film | far-walkway | $11 |
 | [Ø10mm 304 SS rod, −0.036/0 (h9), 1½ ft — skate axles (fab: tapped M6 one end, DIN 471 groove the other)](https://www.mcmaster.com/1272T41/) (1272T41) | 2 1.5 ft rod | McMaster-Carr | film | far-walkway | $53 |
 | [Star knob DIN 6336, Ø32, M6×1 × 16mm 18-8 stud — TR rail brake](https://www.mcmaster.com/2907T56/) (2907T56) | 1 ea | McMaster-Carr | film | far-walkway | $3 |
@@ -603,7 +603,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 83 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,449–$7,793 |
-| McMaster-Carr | 168 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $5,177–$5,210 |
+| McMaster-Carr | 168 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $5,176–$5,210 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 27 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,395–$3,252 |
 | US Plastic Corp | 16 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,865 |

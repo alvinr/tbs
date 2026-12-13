@@ -149,9 +149,10 @@ def _rod_end_parts(jx, jz, cin, ty, T, hy0, hy1):
              ("Rod end ball race (extended)", cyl(jx - FP_ROD_END_BALL_W / 2, yc, jz, FP_ROD_END_RACE_OD / 2, FP_ROD_END_BALL_W, C_STEEL, "x")),
              ("Rod end spacer", cyl(jx - gap, yc, jz, 6.5, gap - FP_ROD_END_BALL_W / 2, C_STEEL, "x")),
              ("Rod end spacer", cyl(jx + FP_ROD_END_BALL_W / 2, yc, jz, 6.5, gap - FP_ROD_END_BALL_W / 2, C_STEEL, "x")),
-             ("Rod end bolt 1/2-13 x 2-3/4 (on the tilt axis)", cyl(jx - FP_CLEVIS_W / 2, yc, jz, FP_ROD_END_BOLT_D / 2, 69.85, C_STEEL, "x")),
-             ("Rod end bolt head 1/2-13 hex", ("hex", jx - FP_CLEVIS_W / 2 - 7.95, yc, jz, 19.05, 7.95, None, C_STEEL, "x")),
-             ("Rod end bolt locknut 1/2-13 nylon-insert", ("hex", jx + FP_CLEVIS_W / 2, yc, jz, 19.05, 15.1, None, "#6A6A72", "x")),
+             # head outboard, thin locknut INBOARD (+cin) at every corner — the right corners mirror the left
+             ("Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis)", cyl(min(jx - cin * FP_CLEVIS_W / 2, jx - cin * FP_CLEVIS_W / 2 + cin * 63.5), yc, jz, FP_ROD_END_BOLT_D / 2, 63.5, C_STEEL, "x")),
+             ("Rod end bolt head 1/2-13 hex", ("hex", min(jx - cin * FP_CLEVIS_W / 2, jx - cin * (FP_CLEVIS_W / 2 + 7.95)), yc, jz, 19.05, 7.95, None, C_STEEL, "x")),
+             ("Rod end bolt locknut 1/2-13 thin nylon-insert", ("hex", min(jx + cin * FP_CLEVIS_W / 2, jx + cin * (FP_CLEVIS_W / 2 + 7.94)), yc, jz, 19.05, 7.94, None, "#6A6A72", "x")),
              ("Rod end clevis U (2x2 304 tube ring, one wall cut off)", ("uprism", None, None, jz - FP_CLEVIS_LEN / 2,
                   [(jx - FP_CLEVIS_W / 2, y0), (jx + FP_CLEVIS_W / 2, y0), (jx + FP_CLEVIS_W / 2, y0 + FP_CLEVIS_W),
                    (jx + gap, y0 + FP_CLEVIS_W), (jx + gap, y0 + FP_CLEVIS_T), (jx - gap, y0 + FP_CLEVIS_T),

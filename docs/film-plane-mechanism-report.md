@@ -110,7 +110,7 @@ Sheet E7 sections the universal joint itself — the yokes, the cross/trunnion, 
 The cross-slide travel and load follow from the rotation geometry and the moving mass (Sheet E10):
 
 - **Travel** — the Z (tilt) and X (swing) strokes = (half-dimension) × (1 − cos angle), rotating about the plane center: Z = (FP_H/2)(1 − cos 40°) = **245 mm** and X = (FP_W/2)(1 − cos 28°) = **257 mm**, matching `XSLIDE_Z_TRAVEL` / `XSLIDE_X_TRAVEL` exactly.
-- **Load** — the ~51 kg moving plane puts ~W/4 = **124 N** on each corner. The governing case is the horizontal X (swing) slide in bending at full extension (the Z slide takes gravity axially). **The cross-slide bars are mounted deep** — the 38.1 mm dimension in the load direction — giving σ ≈ 21 MPa, **safety factor ≈ 10**, deflection ≈ 0.1 mm. Mounted flat the bar is marginal (SF ≈ 1.7, failing under a 2× dynamic/asymmetry factor), so **deep mounting is specified**.
+- **Load** — the ~56 kg moving plane (frame, ACM, magnets, wet muslin, corner gussets) hangs on the two **bottom** corners: with the C2 locks only the bottom Z levers hold Z, so each bottom corner carries **W/2 ≈ 277 N** and the top corners carry no weight. The governing case is the horizontal X (swing) slide in bending at full extension (the Z slide takes gravity axially). **The cross-slide bars are mounted deep** — the 38.1 mm dimension in the load direction — giving **safety factor ≈ 4.6 (2.3 at 2×)**, deflection ≈ 0.3 mm; mounted flat the bar would fail. The **J2 weld** (X bar → Z carriage) is a **6 mm fillet all round**: SF ≈ 5.3, 2.7 at 2× (Sheet E10, C4).
 
 ![Sheet E10 — Corner load case: cross-slide travel + bending safety factor](assets/film-plane-e10.png)
 
@@ -147,7 +147,7 @@ The color assembly/mechanism views come first; the monochrome single-part dimens
 - **Sheet F1 — Corner assembly:** the exploded build sequence and the full corner fastener schedule.
 - **Sheet F2 — Depth rail:** 3×1½" 6061-T6 U-channel (Grainger 795M51) cut list — 6 pieces from 4 sticks, with the pin and countersunk screw holes.
 - **Sheet F3 — Acetal skate:** the tapped Ø10 axles (M6 flat-head flush in the plate, circlip on the free end) + the 6061 carriage-plate hole coordinates.
-- **Sheet F4 — Cross-slide stack:** the Z (tilt) and X (swing) 304 flat bars, the deep-mount section (SF≈10 vs 1.7 flat), gib, and stroke.
+- **Sheet F4 — Cross-slide parts:** the Z (tilt) and X (swing) 304 flat bars, the brass gib, the UHMW pads and the J1 spacer.
 - **Sheet F7 — Corner gusset:** the laser-cut ¼" 304 flat L-plate profile + drilling layout with hole coordinates — the U-joint mount (lies flat on the frame back, bolts to both frame members).
 - **Sheet F8 — Frame weldment:** the 2×2×⅛" 6061 angle frame to scale, the 4 corner welds (the only joints), and the member section with ACM backing.
 - **Sheet F5 — X + Z carriages:** the notched X block and open-U Z block, slots, J2 weld and lever tapping.

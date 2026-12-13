@@ -979,7 +979,7 @@ def sheet_e5():
         "6. OVERTURNING COUPLE: the film-corner load is ~50mm INBOARD of the rail (via the stack) — a moment "
         "about the rollers. The load↓ / keeper↑ pair, spaced by the channel depth, reacts it — so the keepers "
         "carry this static couple too. Tightest link: the 304 cross-slide bar in bending — MOUNT DEEP "
-        "(the 38.1mm dimension ⟂ to the load, SF≈10; NOT flat/1.7 — Sheet E10 load case); keep the stack compact.",
+        f"(the 38.1mm dimension ⟂ to the load, SF≈{_XBAR_SF[0]:.1f}, {_XBAR_SF[1]:.1f} at 2×; NOT flat — Sheet E10 load case); keep the stack compact.",
     ], 2, 99, 3.6, fs=5.4, title_fs=6.6, color=DIM, width=68, wrap=115, font=FONT)
 
     ax_tb = fig.add_axes([0.03, 0.008, 0.94, 0.06])
@@ -1763,6 +1763,16 @@ def _hatch_xs(ax, x, y, w, h, z=6):
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET E6 — CORNER CONNECTION DETAIL  (frame + ACM ↔ U-joint ↔ X swing slide)
 # ═══════════════════════════════════════════════════════════════════════════════
+def _xbar_sf():
+    """(static, 2× dynamic) bending SF of the X bar mounted deep at a BOTTOM corner (W/2, locks C2) — E10's own numbers."""
+    import fp_corner_load as fl
+    P = fl.moving_mass_kg() * fl.G / 2.0
+    return tuple(fl.SY_304 / fl.bending(P * k, fl.c.XSLIDE_X_TRAVEL)[0] for k in (1, 2))
+
+
+_XBAR_SF = _xbar_sf()
+
+
 def _fpm():
     """The 3D corner builder — Sheet E6 projects ITS part specs, so the 2D corner cannot drift from the model."""
     import os, sys
@@ -2457,7 +2467,7 @@ def sheet_f4():
         f"X bar plain. J1 spacer 4× M8 tapped from the back (plate side, Sheet F3) + 3× M6 tapped through the bar holes at assembly.",
         f"1. 304 SS flat bar ¼×1½in ({XSLIDE_BAR_T}×{XSLIDE_BAR_W}mm): 4× {XSLIDE_Z_BAR_LEN}mm Z (tilt) + 4× {XSLIDE_X_BAR_LEN}mm X "
         "(swing). ≈2.84m cut → 2× 8 ft lengths (Metal Supermarkets $134.73/8ft).",
-        "2. MOUNT DEEP — the 38.1mm bar face runs in the gravity/load direction (Sheet E10 load case: SF≈10 deep vs "
+        f"2. MOUNT DEEP — the 38.1mm bar face runs in the gravity/load direction (Sheet E10 load case: SF≈{_XBAR_SF[0]:.1f} deep at W/2 vs "
         "≈1.7 flat, which fails a 2× dynamic factor).",
         "3. LINERS: the X carriage slot holds 2 UHMW pads (View D, one each bar face) + the brass GIB on the film-side edge "
         "(View C, adjusts the clearance); the Z carriage's open U holds 1 UHMW pad (View E). Cut the pads from 1/8in UHMW "

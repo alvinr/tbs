@@ -26,6 +26,7 @@ import tbs_constants as c
 # 304 stainless (annealed) — parts.py fp-cross-slide note: yield ~215 MPa.
 SY_304 = 215.0        # MPa, annealed yield
 SY_316 = 205.0        # MPa, 316 annealed yield (the old keyed stub rod)
+WELD_ALLOW = 0.3 * 552.0   # MPa, AWS fillet allowable on the throat, E308L (80 ksi)
 SY_174 = 1000.0       # MPa, 17-4PH H1025 min yield (145 ksi, ASTM A564) — the U-joint stubs (McMaster 9755N13)
 KT_KEYSEAT = 1.6      # keyseat stress concentration in bending (Peterson, profile keyseat)
 E_304 = 193_000.0     # MPa, Young's modulus
@@ -92,7 +93,7 @@ def render_png(path=None):
     FT = dict(family="DejaVu Sans Mono")
     path = path or os.path.join(getattr(c, "DIAGRAMS_DIR", "diagrams"), "film-plane-e10.png")
 
-    m = moving_mass_kg(); W = m * G; P = W / 4.0
+    m = moving_mass_kg(); W = m * G; P = W / 2.0          # locks C2: only the BOTTOM Z levers hold Z → each bottom corner carries W/2
     zr, xr = travel_required()
     import film_plane_poses
     tx, tz = film_plane_poses.max_take_up()
@@ -148,7 +149,7 @@ def render_png(path=None):
     axB.add_patch(Rectangle((-45, -70), 45, 140, fc="#888", ec=C_OUT, lw=1.2, hatch="////"))  # support
     axB.add_patch(Rectangle((0, -19), L, 38, fc=C_ALU, ec=C_OUT, lw=1.5))                     # bar (deep, edge-on)
     axB.annotate("", xy=(L, -150), xytext=(L, -19), arrowprops=dict(arrowstyle="->", color=C_BAD, lw=2.4))
-    axB.text(L, -185, f"P = W/4 = {P:.0f} N", color=C_BAD, fontsize=10, ha="center", **FT)
+    axB.text(L, -185, f"P = W/2 = {P:.0f} N (bottom corner)", color=C_BAD, fontsize=10, ha="center", **FT)
     axB.plot([0, L], [95, 95], color=C_DIM, lw=0.8)
     axB.annotate("", xy=(0, 95), xytext=(L, 95), arrowprops=dict(arrowstyle="<->", color=C_DIM, lw=1.2))
     axB.text(L / 2, 120, f"cantilever L = max travel {L} mm", color=C_DIM, fontsize=9, ha="center", **FT)
@@ -184,7 +185,7 @@ def render_png(path=None):
     sl, ss, sk = stub_bending(P)
     notes = [
         "CORNER LOAD CASE — NOTES (all values from tbs_constants; cannot drift):",
-        f"1. Moving mass {m:.1f} kg (frame + ACM + clamps + skates, weight model). Per-corner static gravity share P = W/4 = {P:.0f} N.",
+        f"1. Moving mass {m:.1f} kg (frame + ACM + magnets + wet muslin + corner gussets, weight model). Locks C2: only the BOTTOM Z levers hold Z, so each BOTTOM corner carries P = W/2 = {P:.0f} N; the top corners carry no weight (their Z carriages slide).",
         f"2. C2 TRAVEL — single-axis the corners take up Z = (FP_H/2)(1−cos {c.MAX_TILT_DEG:g}°) = {zr:.0f}mm and X = (FP_W/2)(1−cos {c.MAX_SWING_DEG:g}°) = {xr:.0f}mm; inside the rail-depth tilt + swing limit they need up to {tz:.0f}mm Z / {tx:.0f}mm X, so the ways are {c.XSLIDE_Z_BAR_LEN}/{c.XSLIDE_X_BAR_LEN}mm (travel + carriage).",
         f"3. C1 BENDING — the ¼×1½in 304 flat bar as a worst-case cantilever at full extension (L = {c.XSLIDE_X_TRAVEL}mm) carrying P. DEEP (38.1mm ⟂ load): σ≈{sig_s:.0f} MPa, SF≈{SY_304/sig_s:.0f}, δ≈{d_s:.2f}mm. FLAT: SF≈{SY_304/sig_w:.1f} — fails a 2× dynamic factor.",
         "4. DECISION: mount the cross-slide bars DEEP (strong axis). Deflection is not optically critical (flatness is carried by the ACM backing) but position error is not free.",
@@ -207,10 +208,23 @@ def render_png(path=None):
     return path
 
 
+def j2_weld(P_N):
+    """C4 — J2: the purple X bar's end fillet-welded all round to the Z carriage. Worst case: the X carriage at the
+    bar's far end (lever = bar length − half a carriage). Weld treated as a line around the 6.35 × 38.1 bar end
+    (S_w = b·d + d²/3, d = 38.1 in the load plane); stress = M / (S_w · throat), throat = 0.707·leg.
+    Allowable: 0.3 × 552 MPa (308L / E308L-xx, 80 ksi) ≈ 166 MPa."""
+    lever = c.XSLIDE_X_BAR_LEN - c.XSLIDE_CARR_LEN / 2
+    b, d = c.XSLIDE_BAR_T, c.XSLIDE_BAR_W
+    s_w = b * d + d * d / 3.0
+    throat = 0.707 * c.J2_FILLET
+    sig = P_N * lever / (s_w * throat)
+    return sig, WELD_ALLOW / sig, lever
+
+
 def main():
     m = moving_mass_kg()
     W = m * G
-    P = W / 4.0                                  # per-corner static gravity share (4 corners)
+    P = W / 2.0                                  # locks C2: each BOTTOM corner carries half; the top Z carriages slide free (no weight)
 
     zr, xr = travel_required()
 
@@ -223,20 +237,25 @@ def main():
     print(f"  Bar lengths: Z {c.XSLIDE_Z_BAR_LEN} mm (= {zr:.0f} travel + {c.XSLIDE_Z_BAR_LEN-zr:.0f} carriage/gib), "
           f"X {c.XSLIDE_X_BAR_LEN} mm (= {xr:.0f} + {c.XSLIDE_X_BAR_LEN-xr:.0f})")
 
-    print(f"\nC1 — PER-CORNER LOAD + BENDING SF   (moving mass {m:.1f} kg, W={W:.0f} N, per corner W/4={P:.0f} N)")
+    print(f"\nC1 — BOTTOM-CORNER LOAD + BENDING SF   (moving mass {m:.1f} kg, W={W:.0f} N, bottom corner W/2={P:.0f} N — locks C2)")
     print(f"  Governing case: X (swing) slide horizontal, gravity transverse, worst-case cantilever L = "
           f"max travel {c.XSLIDE_X_TRAVEL} mm.  Bar {c.XSLIDE_BAR_T:g}×{c.XSLIDE_BAR_W:g} mm 304 (Sy {SY_304:.0f} MPa).")
     print("  (The Z slide travels vertically → gravity is AXIAL on it, not bending.)\n")
-    for label, Pmult in (("nominal (W/4)", 1.0), ("+2× asymmetry/dynamic", 2.0)):
+    for label, Pmult in (("nominal (W/2)", 1.0), ("+2× asymmetry/dynamic", 2.0)):
         sig_s, sig_w, d_s, d_w = bending(P * Pmult, c.XSLIDE_X_TRAVEL)
         print(f"  {label}: P = {P*Pmult:.0f} N")
         print(f"     strong axis (38.1 mm deep):  σ={sig_s:5.1f} MPa  SF={SY_304/sig_s:4.1f}   δ={d_s:.2f} mm")
         print(f"     weak axis  (bar lies flat):  σ={sig_w:5.1f} MPa  SF={SY_304/sig_w:4.1f}   δ={d_w:.2f} mm")
 
+    sn, sw_, dn, dw_ = bending(P, c.XSLIDE_X_TRAVEL)
     print("\n  → Recommendation: mount the cross-slide bars DEEP (38.1 mm in the gravity direction) —")
-    print("    SF ≈ 10 / δ ≈ 0.1 mm. Flat mounting drops SF to ~1.7 (marginal) / δ ~4.5 mm; if the way")
+    print(f"    SF ≈ {SY_304/sn:.1f} / δ ≈ {dn:.2f} mm. Flat mounting drops SF to ~{SY_304/sw_:.1f} / δ ~{dw_:.1f} mm; if the way")
     print("    must run the bar flat, deepen the section or add a mid-span pad. Deflection is not")
     print("    optically critical (flatness carried by the ACM backing) but position error is not free.")
+
+    for label, Pmult in (("nominal", 1.0), ("+2× dynamic", 2.0)):
+        sig, sf, lever = j2_weld(P * Pmult)
+        print(f"\nC4 — J2 WELD ({c.J2_FILLET}mm fillet all round, lever {lever:.0f}mm) {label}: σ={sig:.0f} MPa  SF={sf:.1f}")
 
     print("\nRendering review sheet:")
     render_png()

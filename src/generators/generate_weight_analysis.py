@@ -41,7 +41,8 @@ try:                                    # drawing helper (imports numpy) — opt
 except ImportError:
     leader = None
 from plumbing_panel_mass import corridor_panel_mass  # noqa: E402
-from tbs_constants import BA_PACK_KG, BA_PACK_W, BA_D, C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_W, FP_Y, FP_H, FP_ANGLE_LEG, FP_ANGLE_T, MAG_N_TOTAL, MAG_TAPE_LEN, PH_X, PH_H, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, IBC_PALLET_H, BLUE_IBC_Y, BROWN_IBC_Y, IBC_FAR_Y, WASTE_IBC_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_OPEN_X_L, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_BRACKET_SPACING, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_LEFT_X, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_T, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_YD_NEAR, SHELF_STOW_TOP_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_D, PUMP_H_LO, PUMP_H_HI, CORRIDOR_YD_NEAR, PANEL_CENTER_T, PANEL_CENTER_W, PANEL_FLOOR_GAP, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_SKIN_T, PANEL_FAN_BAND_Z, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, DRUM_D, DRUM_R, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_SHELL_ARC, LT_OPENING_DEG, BAY_FRONT_X, BAY_BACK_X, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, FAN_A_YD, FAN_B_YD, C_OUT, C_DIM, C_STEEL, C_ALUM, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_LT_DRUM, C_PROC_ZONE, C_WALL, C_FAN, DIAGRAMS_DIR
+from tbs_constants import FP_FRAME_W, FP_FRAME_H, MUSLIN_CUT_W, MUSLIN_CUT_H, CORNER_PLATE_CUT, CORNER_PLATE_LEG, CORNER_PLATE_T  # noqa: E402
+from tbs_constants import BA_PACK_KG, BA_PACK_W, BA_D, C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_ANGLE_LEG, FP_ANGLE_T, MAG_N_TOTAL, MAG_TAPE_LEN, PH_X, PH_H, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, IBC_PALLET_H, BLUE_IBC_Y, BROWN_IBC_Y, IBC_FAR_Y, WASTE_IBC_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_OPEN_X_L, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_BRACKET_SPACING, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_LEFT_X, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_T, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_YD_NEAR, SHELF_STOW_TOP_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_D, PUMP_H_LO, PUMP_H_HI, CORRIDOR_YD_NEAR, PANEL_CENTER_T, PANEL_CENTER_W, PANEL_FLOOR_GAP, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_SKIN_T, PANEL_FAN_BAND_Z, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, DRUM_D, DRUM_R, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_SHELL_ARC, LT_OPENING_DEG, BAY_FRONT_X, BAY_BACK_X, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, FAN_A_YD, FAN_B_YD, C_OUT, C_DIM, C_STEEL, C_ALUM, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_LT_DRUM, C_PROC_ZONE, C_WALL, C_FAN, DIAGRAMS_DIR
 try:                                    # drawing helper (imports matplotlib) — optional, see above
     from tbs_title_block import title_block
 except ImportError:
@@ -294,22 +295,25 @@ def _shelf_weight():
 
 
 def _film_plane_carriage_weight():
-    """Film plane MOVING mass: Dibond ACM backing + plain 6061 Al angle frame (EXPENDABLE)
-    + muslin spring clips + carriages — everything that travels with the plane through tilt/swing."""
+    """Film plane MOVING mass: Dibond ACM backing + plain 6061 Al angle frame (EXPENDABLE) + magnets/strip
+    + wet muslin + the corner gussets/joint parts that turn with it — everything carried by the corner joints."""
     # Perimeter frame: 2"×2"×1/8" plain 6061 Al angle (50.8×50.8×3.175mm) — kept aluminum as an expendable
     # part (weight + cost) rather than 304 SS; a 304 SS swap (~2.9× the mass) was evaluated and rejected.
-    perimeter = 2 * (FP_W + FP_H) / 1000  # m
+    perimeter = 2 * (FP_FRAME_W + FP_FRAME_H) / 1000  # m — the real frame, not the rail span
     angle_area = (2 * FP_ANGLE_LEG * FP_ANGLE_T - FP_ANGLE_T**2) * 1e-6  # m²
     frame_kg = perimeter * angle_area * RHO_ALUM
     # Dibond ACM backing (dibond-acm-film) — the rigid sheet the muslin is held to; it MOVES with the
-    # plane, so it belongs in the moving mass. 3mm black ACM ≈ 3.80 kg/m² over the FP_W×FP_H face.
-    acm_kg = (FP_W / 1000) * (FP_H / 1000) * RHO_ACM_3MM   # ≈ 35.7 kg
+    # plane, so it belongs in the moving mass. 3mm black ACM ≈ 3.80 kg/m² over the frame face.
+    acm_kg = (FP_FRAME_W / 1000) * (FP_FRAME_H / 1000) * RHO_ACM_3MM
     # muslin magnetic mount: 42mm encased ceramic magnet + knob (~55 g est.) + 0.76mm × 2in receptive strip
     # (~116 g/m at ~3 g/cm³ rubber + iron oxide, est.)
     clamp_kg = MAG_N_TOTAL * 0.055 + MAG_TAPE_LEN / 1000 * 0.116
-    # 4× HGH20CA carriage blocks: ~0.5 kg each
-    carriage_kg = 4 * 0.5
-    return frame_kg + acm_kg + clamp_kg + carriage_kg
+    # wet muslin: ~150 g/m² dry cotton, ~2.5× when saturated after the wash (est.)
+    muslin_kg = (MUSLIN_CUT_W / 1000) * (MUSLIN_CUT_H / 1000) * 0.150 * 2.5
+    # parts that turn WITH the plane at each corner: the ¼in 304 flat-L gusset (+ ~0.3 kg joint hardware, est.)
+    gusset_area = (CORNER_PLATE_CUT * CORNER_PLATE_LEG + (CORNER_PLATE_CUT - CORNER_PLATE_LEG) * CORNER_PLATE_LEG) * 1e-6
+    corner_kg = 4 * (gusset_area * CORNER_PLATE_T / 1000 * RHO_SS304 + 0.3)
+    return frame_kg + acm_kg + clamp_kg + muslin_kg + corner_kg
 
 def _bay_weight():
     """B2 punch-out bay carried on the swinging leaf: a 6mm exterior-ply 4-wall

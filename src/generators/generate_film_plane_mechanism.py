@@ -2802,7 +2802,7 @@ def _fab_sheet(sheet_id, fname, subtitle, views, notes):
         fn(ax)
         ax.set_title(title, fontsize=7.4, fontweight="bold", color=OUT, loc="left", **FONT)
     ax_n = fig.add_axes([0.05, 0.075, 0.90, 0.22]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
-    draw_notes(ax_n, notes, 1, 97, spacing=4.6, fs=6.6, title_fs=7.2, color=DIM, title_color=ANNO, font=FONT, width=96, wrap=170)
+    draw_notes(ax_n, notes, 5, 97, spacing=4.6, fs=6.6, title_fs=7.2, color=DIM, title_color=ANNO, font=FONT, width=90, wrap=170)
     ax_tb = fig.add_axes([0.05, 0.008, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET {sheet_id} OF F12", drawing_title="MOVEABLE FILM PLANE — FABRICATION PACK",
                 subtitle=subtitle, scale_note="TO SCALE — mm", doc_id="TBS-FM01 · Film Plane Mechanism", height=0.75)
@@ -3129,7 +3129,7 @@ def sheet_f12():
         ax.plot([L / 2, L / 2], [hb, -12], **WIT); ax.plot([L / 2, L + 12], [hb, hb], **WIT)
         draw_dim_h(ax, 0, L, -12, f"{L}mm", fs=5.4, font=FONT, above=False)
         draw_dim_v(ax, L + 12, 0, hb, f"{hb:g}mm", fs=5.0, font=FONT, right=True)
-        leader(ax, L / 2 + 4, hb + 5, L + 4, W + 10, f"Ø{hole} THRU both legs —\ndrill in ONE pass (aligned)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, L / 2 + 4, hb + 5, L * 0.5, W + 10, f"Ø{hole} THRU both legs —\ndrill in ONE pass (aligned)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
 
     def base(ax):                                 # base underside (X across × Z up), 2 countersunk screw holes
         _outline(ax, [(0, 0), (W, 0), (W, L), (0, L)])
@@ -3139,7 +3139,7 @@ def sheet_f12():
         draw_dim_h(ax, 0, W / 2 - FP_CLEVIS_SCREW_X, -12, f"{W / 2 - FP_CLEVIS_SCREW_X:.1f}mm", fs=5.0, font=FONT, above=False)
         draw_dim_h(ax, W / 2 - FP_CLEVIS_SCREW_X, W / 2 + FP_CLEVIS_SCREW_X, -12, f"{2 * FP_CLEVIS_SCREW_X}mm", fs=5.0, font=FONT, above=False)
         draw_dim_v(ax, -10, 0, L / 2, f"{L / 2:g}mm", fs=5.0, font=FONT)
-        leader(ax, W / 2 + FP_CLEVIS_SCREW_X + 3, L / 2 + 3, W + 4, L + 10, "2× Ø6.6 — M6×20 flat-head from the image\nside (csk in the frame leg), nyloc inside the U", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, W / 2 + FP_CLEVIS_SCREW_X , L / 2 + 3, W * 0.3, L + 10, "2× Ø6.6 — M6×20 flat-head from the image\nside (csk in the frame leg), nyloc inside the U", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
 
     notes = [
         "CORNER CLEVIS U — 4 OFF (one per corner) · 304/304L square tube 2 × 2 × 0.18in (McMaster 89825K87):",

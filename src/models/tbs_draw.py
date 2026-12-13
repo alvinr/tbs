@@ -279,6 +279,15 @@ def ruby_prism(name, pts, z, h, color=None, alpha=None, mute=None, holes=None, a
     lines.append('')
     return '\n'.join(lines)
 
+def ruby_hex_nut(name, x, y, z, af, h, axis="z", color=None, alpha=None, mute=None):
+    """A hex nut: across-flats `af`, height `h` along `axis`, from the min face at (x, y, z) (like ruby_cylinder)."""
+    i = "xyz".index(axis)
+    cu, cv = [(x, y, z)[k] for k in range(3) if k != i]
+    rc = af / math.sqrt(3)
+    hexa = [(cu + rc * math.cos(math.radians(60 * n)), cv + rc * math.sin(math.radians(60 * n))) for n in range(6)]
+    return ruby_prism(name, hexa, (x, y, z)[i], h, color=color, alpha=alpha, axis=axis, mute=mute)
+
+
 HEX_KEY_AF = {2.0: 2.5, 2.5: 3.0, 3.0: 4.0, 4.0: 5.0}      # flat-head socket key size (mm A/F) by shank radius (M4/M5/M6/M8)
 
 

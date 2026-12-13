@@ -143,20 +143,20 @@ def _rod_end_parts(jx, jz, cin, ty, T, hy0, hy1):
              ("Rod end shank neck", cyl(jx, yc + FP_ROD_END_EYE_OD / 2, jz, 8.5, FP_ROD_END_THREAD_START - FP_ROD_END_EYE_OD / 2, C_ROD_END, "y")),
              ("Rod end shank 1/2-20 (through the hanger, clamped by two jam nuts)", cyl(jx, yc + FP_ROD_END_THREAD_START, jz, FP_ROD_END_THREAD / 2,
                                                                      FP_ROD_END_CTR_LEN - FP_ROD_END_THREAD_START, C_ROD_END, "y")),
-             ("Rod end jam nut 1/2-20 (front)", cyl(jx, hy0 - 7.9, jz, 11, 7.9, C_STEEL, "y")),
-             ("Rod end jam nut 1/2-20", cyl(jx, hy1, jz, 11, 7.9, C_STEEL, "y"))]
+             ("Rod end jam nut 1/2-20 (front)", ("hex", jx, hy0 - 7.9, jz, 19.05, 7.9, None, C_STEEL, "y")),
+             ("Rod end jam nut 1/2-20", ("hex", jx, hy1, jz, 19.05, 7.9, None, C_STEEL, "y"))]
     frame = [("Rod end ball (turns with the plane on its bolt)", cyl(jx - FP_ROD_END_HOUSING_T / 2, yc, jz, FP_ROD_END_BALL_OD / 2, FP_ROD_END_HOUSING_T, C_STEEL, "x")),
              ("Rod end ball race (extended)", cyl(jx - FP_ROD_END_BALL_W / 2, yc, jz, FP_ROD_END_RACE_OD / 2, FP_ROD_END_BALL_W, C_STEEL, "x")),
              ("Rod end spacer", cyl(jx - gap, yc, jz, 6.5, gap - FP_ROD_END_BALL_W / 2, C_STEEL, "x")),
              ("Rod end spacer", cyl(jx + FP_ROD_END_BALL_W / 2, yc, jz, 6.5, gap - FP_ROD_END_BALL_W / 2, C_STEEL, "x")),
              ("Rod end bolt 1/2in (on the tilt axis)", cyl(jx - FP_CLEVIS_W / 2 - 8, yc, jz, FP_ROD_END_BOLT_D / 2, FP_CLEVIS_W + 22, C_STEEL, "x")),
-             ("Rod end clevis base (2x2 304 tube, U)", ("box", jx - FP_CLEVIS_W / 2, y0, jz - FP_CLEVIS_LEN / 2, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, C_STEEL, None))]
-    for x0 in (jx - FP_CLEVIS_W / 2, jx + gap):       # the two legs of the U = the clevis ears
-        frame.append(("Rod end clevis leg (2x2 304 tube, U)", ("box", x0, y0 + FP_CLEVIS_T, jz - FP_CLEVIS_LEN / 2, FP_CLEVIS_T,
-                                                                 FP_CLEVIS_W - FP_CLEVIS_T, FP_CLEVIS_LEN, C_STEEL, None)))
+             ("Rod end clevis U (2x2 304 tube ring, one wall cut off)", ("uprism", None, None, jz - FP_CLEVIS_LEN / 2,
+                  [(jx - FP_CLEVIS_W / 2, y0), (jx + FP_CLEVIS_W / 2, y0), (jx + FP_CLEVIS_W / 2, y0 + FP_CLEVIS_W),
+                   (jx + gap, y0 + FP_CLEVIS_W), (jx + gap, y0 + FP_CLEVIS_T), (jx - gap, y0 + FP_CLEVIS_T),
+                   (jx - gap, y0 + FP_CLEVIS_W), (jx - FP_CLEVIS_W / 2, y0 + FP_CLEVIS_W)], None, FP_CLEVIS_LEN, C_STEEL, None))]
     for dx in (-FP_CLEVIS_SCREW_X, FP_CLEVIS_SCREW_X):  # base → gusset: M6×20 flat-head from the image side, nyloc inside the U
         frame.append(("Rod end clevis screw M6 flat-head (flush)", cyl(jx + dx, ty - FP_ANGLE_T, jz, 3, 20, C_STEEL, "y-")))
-        frame.append(("Rod end clevis nut M6 nyloc", cyl(jx + dx, y0 + FP_CLEVIS_T, jz, 5, 6, "#6A6A72", "y")))
+        frame.append(("Rod end clevis nut M6 nyloc", ("hex", jx + dx, y0 + FP_CLEVIS_T, jz, 10, 6, None, "#6A6A72", "y")))
     boot = ("Rod end boot 2435N203 (neoprene)", cyl(jx - FP_ROD_END_BOOT_W / 2, yc, jz, FP_ROD_END_BOOT_D / 2, FP_ROD_END_BOOT_W, C_BOOT, "x"))
     return joint, frame, boot
 
@@ -368,6 +368,8 @@ def emit_slide(label, spec, ox=0, oy=0, oz=0, alpha=None):
         pts = [(X, Z), (X + cin * cut, Z), (X + cin * cut, Z + sz * leg),   # (not two overlapping boxes) so it reads
                (X + cin * leg, Z + sz * leg), (X + cin * leg, Z + sz * cut), (X, Z + sz * cut)]  # as a single part.
         return draw.ruby_prism(label, pts, y + oy, th, color=color, alpha=alpha, axis="y")
+    if kind == "hex":                                    # hex nut: a = across flats, b = height along `axis`
+        return draw.ruby_hex_nut(label, x + ox, y + oy, z + oz, a, b, axis=axis, color=color, alpha=alpha)
     if axis and len(axis) == 2:                          # "x+"/"x-" …: a countersunk flat-head, head on the max/min end
         return draw.ruby_flat_head(label, x + ox, y + oy, z + oz, a, b, axis=axis[0], head_end=1 if axis[1] == "+" else -1, color=color)
     return draw.ruby_cylinder(label, x + ox, y + oy, z + oz, a, b, color=color, axis=axis, alpha=alpha)
@@ -517,12 +519,12 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         tf0 = zc + CD_BOT / 2 - HB_T                       # top flange underside (keeper track)
         for by in FP_BRIDGE_SCREW_YD_TOP:                     # M6 flat-head UP from inside the channel (flush on the keeper track), nyloc on top
             P.append(draw.ruby_flat_head(f"Bridge screw M6 flat-head (flush) {tag} {by}", cx, LEFT_CUT_YD + by, tf0, 3, 25, axis="z", head_end=-1, color=C_STEEL))
-            P.append(draw.ruby_cylinder(f"Bridge nut M6 nyloc {tag} {by}", cx, LEFT_CUT_YD + by, zc + CD_BOT / 2 + FP_BRIDGE_T, 5, 6, color="#6A6A72", axis="z"))
+            P.append(draw.ruby_hex_nut(f"Bridge nut M6 nyloc {tag} {by}", cx, LEFT_CUT_YD + by, zc + CD_BOT / 2 + FP_BRIDGE_T, 10, 6, axis="z", color="#6A6A72"))
         P.append(draw.ruby_cylinder(f"Locating pin (bridge↔STUB, flush to inner-rail top) {tag}", cx, LEFT_CUT_YD + 45, zc + CD_BOT / 2 - HB_T, 5, HB_T + 12, color=C_STEEL, axis="z"))
         P.append(draw.ruby_box(f"Bottom support bridge 304 (bolted under the STUB) {tag}", cx - CW_BOT / 2, LEFT_CUT_YD - 32, botf - FP_BRIDGE_T, CW_BOT, 64, FP_BRIDGE_T, color=C_STEEL))
         for by in FP_BRIDGE_SCREW_YD_BOT:                     # M6 flat-head DOWN from inside the stub (flush on the load-roller track), nyloc below
             P.append(draw.ruby_flat_head(f"Bridge screw M6 flat-head (flush) {tag} {by}", cx, LEFT_CUT_YD + by, botf + HB_T - 25, 3, 25, axis="z", head_end=1, color=C_STEEL))
-            P.append(draw.ruby_cylinder(f"Bridge nut M6 nyloc {tag} {by}", cx, LEFT_CUT_YD + by, botf - FP_BRIDGE_T - 6, 5, 6, color="#6A6A72", axis="z"))
+            P.append(draw.ruby_hex_nut(f"Bridge nut M6 nyloc {tag} {by}", cx, LEFT_CUT_YD + by, botf - FP_BRIDGE_T - 6, 10, 6, axis="z", color="#6A6A72"))
         # No floor post at the cut: the stub (Yd LEFT_CUT_YD→C_WID) is anchored at the pivot post (= film
         # far-left post) + the far wall, and the cut is only ~197mm cantilevered from it — the removable's
         # welded bridge BEARS on the stub, whose pivot-post anchor carries the reaction, so a floor post

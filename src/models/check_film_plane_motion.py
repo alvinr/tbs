@@ -66,6 +66,7 @@ DESIGNED = [("Output stub", "U-joint"),        # the U-joint flexes about the ou
             ("Z (tilt) carriage", "Z-bar screw"),
             ("Rod end ball", "Rod end body"), ("Rod end bolt", "Rod end body"), ("Rod end ball race", "Rod end body"),   # the ball turns inside its housing (the ±32.5° cone is checked analytically)
             ("Rod end spacer", "Rod end body"), ("Rod end bolt", "X-carriage hanger"),
+            ("Rod end clevis U", "Rod end body"), ("Rod end clevis U", "Rod end shank neck"),   # one U prism: its BOX encloses the rod end by design; legs vs housing/neck checked analytically (≥6.8mm at 28° swing, neck starts beyond the legs)
             ("Rod end ball", "Rod end shank")]   # a Ø28.6 sphere spinning on its own bolt axis; the neck starts 19.05 off-centre (4.75mm clear) — the box test can't see round   # flush flat-heads in the bar face it rides over (the box test ignores its open U)
 REGION = 450                                   # mm around the U-joint centre that can meet this corner's frame
 

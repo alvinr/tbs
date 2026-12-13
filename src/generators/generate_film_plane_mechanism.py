@@ -1817,7 +1817,7 @@ def _proj(spec, view):
             return [("poly", [(x, z), (x + cin * cut, z), (x + cin * cut, z + sz * leg), (x + cin * leg, z + sz * leg),
                               (x + cin * leg, z + sz * cut), (x, z + sz * cut)])]
         return [("rect", (y, min(z, z + sz * cut), th, cut))]
-    r, ln = a, b                                          # cylinder along `axis` (default Y)
+    r, ln = (a / 3 ** 0.5, b) if kind == "hex" else (a, b)   # cylinder (or hex nut, as its circumcircle) along `axis`
     ax_ = axis[0] if axis else "y"
     if view == "xz":
         return {"y": [("circle", (x, z, r))], "x": [("rect", (x, z - r, ln, 2 * r))], "z": [("rect", (x - r, z, 2 * r, ln))]}[ax_]

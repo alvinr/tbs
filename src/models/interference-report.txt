@@ -1,5 +1,5 @@
 routing-sources-sha: b5e91f647b40
-model=overview  pipes=1896 solids=616  interferences=0
+model=construction  pipes=2476 solids=1193  interferences=0
 pipe-on-pipe crossings=12
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4583,2265,176)  centerline 10mm < 16mm
@@ -29,14 +29,14 @@ pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
 valve clashes (body, union nut, handle, closed-handle sweep)=0
 label tips off their part=0
-pipes through an electrical part=0
+pipes through an electrical part=1
+  PIPE  E-stop parallel link (interior -> exterior E
+    x  ELEC  Fan A EP drop (down the pinhole wall to the   overlap 5mm
 parts inside a walkway cantilever=0
 cables through an electrical part=0
-unsupported spans (>500mm)=0 new, 4 allowlisted
-  [span-allowlisted] X1 fill -> IBC-1 top cap                           660mm free from (4798,597,2346)
-  [span-allowlisted] DV-01 recycle -> IBC-3 top cap                     630mm free from (4748,655,1108)
-  [span-allowlisted] Fill tee -> IBC-2 top cap                          590mm free from (4867,1263,2346)
-  [span-allowlisted] Waste merge -> IBC-4 top cap                       560mm free from (5443,1165,1108)
+unsupported spans (>500mm)=0 new, 2 allowlisted
+  [span-allowlisted] X1 fill (tote side) -> IBC-2 top cap               540mm free from (4867,1316,2346)
+  [span-allowlisted] DV-01 recycle -> IBC-3 top cap (tote side)         530mm free from (4761,643,1108)
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
 grip-bolt orientation/grip flags: 30  (0 OPEN, 30 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
@@ -63,10 +63,10 @@ grip-bolt orientation/grip flags: 30  (0 OPEN, 30 sanctioned)  (EDGE = hole < 1.
   FLOATING  X-way stop set screw M6 TL 2             axis Yd  pierces no structural member @ (710,2289,2336)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set
   FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4504,2326,2227)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
   FLOATING  X-way stop set screw M6 TR 2             axis Yd  pierces no structural member @ (4174,2289,2336)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set
+  FLOATING  Fan B (intake) tee-nut M8 barrel         axis X   pierces no structural member @ (12,416,585)  [OK] captive tee-nut set in the Fan-B ply band, which is not in the structural solid set
   FLOATING  Cage roof rivet                          axis Yd  pierces no structural member @ (-850,708,2220)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Cage floor rivet                         axis Yd  pierces no structural member @ (-850,708,137)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Near wall cage rivet                     axis Z   pierces no structural member @ (-865,697,200)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Far wall cage rivet                      axis Z   pierces no structural member @ (-865,1671,200)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
-  FLOATING  Fan B (intake) tee-nut M8 barrel         axis X   pierces no structural member @ (12,416,585)  [OK] captive tee-nut set in the Fan-B ply band, which is not in the structural solid set
   PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 48mm past the grip @ (4663,-19,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design
   PROJECT   Fan B (intake) flange bolt M8            axis X   shank 37mm past the grip @ (24,416,585)  [OK] Fan-B duct flange M8 threads into the captive tee-nut through the 40mm ply band (band not in the structural solid set)

@@ -6,3 +6,6 @@ X1 fill -> IBC-1 top cap
 DV-01 recycle -> IBC-3 top cap
 Fill tee -> IBC-2 top cap
 Waste merge -> IBC-4 top cap
+# construction.skp names the same tote-top hoses with a "(tote side)" tag (its report section first refreshed 2026-12-13)
+X1 fill (tote side) -> IBC-2 top cap
+DV-01 recycle -> IBC-3 top cap (tote side)

@@ -279,13 +279,11 @@ FP_BR_SEAT_SCREW_YD    = (12, 37)     # rail end → seat: 2× M8 flat-head, Yd 
 FP_BRIDGE_T            = 12.7         # joint-bridge thickness (mm) — ½ × 1½in 304 flat bar (McMaster 8992K545)
 # J1 spacer (6061, between the carriage plate and the green Z way): the Z carriage's open face slides in the plane of the
 # spacer's front face, so the spacer may be WIDER than the bar — wide enough for the 4× M8 J1 pattern.
-FP_J1_SPACER_W         = 56           # spacer width along Yd (mm), centred on the carriage plate
+FP_J1_SPACER_W         = 25.4         # spacer width along Yd (mm) — plain ¾ × 1in 6061 bar, centred on the green bar; narrower than the gap between the Z-carriage lips
 FP_J1_SPACER_L         = 148          # spacer length (mm) — 4 cut from ONE 24in bar (McMaster 8975K624: 4×148 + kerf = 601 < 610)
 FP_ZKEEP_LIP_T         = 3.0          # Z carriage is a C: lips this thick behind the green bar's edges (mm)
 FP_ZKEEP_LIP_W         = 5.0          # lip overlap behind each bar edge (mm)
 FP_ZKEEP_CLR           = 0.4          # running clearance between the lips and the bar's back face (mm)
-FP_J1_TONGUE_H         = 4.0          # J1 spacer edges milled down this far, leaving a tongue under the bar for the lips to pass (mm)
-FP_J1_TONGUE_W         = XSLIDE_BAR_W - 2 * FP_ZKEEP_LIP_W - 1.0   # tongue width: 0.5mm clear of each lip (mm)
 FP_J1_SPACER_TRIM      = 8            # spacer bottom edge sits this far above the plate bottom (mm) — clears the BR walkway grating (top Z140)
 FP_ZBAR_SCREW_Z        = (55, 97, 139)  # green bar → spacer: 3× M6 flat-head on the bar centerline, from the bar's outer end (inside the spacer at top AND bottom corners)
                                  # Z DATUM: it hangs from the keeper (the topmost feature) and extends DOWN
@@ -294,8 +292,8 @@ FP_ZBAR_SCREW_Z        = (55, 97, 139)  # green bar → spacer: 3× M6 flat-head
                                  # plate clears the ceiling (top ~37mm under the lid). Single-sources the 2D
                                  # hole pattern (Sheet 3) + the 3D carriage-plate placement so they can't drift.
 # 4 SHORT STUB axles (Ø SKATE_AXLE_OD) at ±SKATE_ROLLER_SP/2 (Yd) × 2 rows (load / keeper).
-CARRIAGE_J1_SP_YD = 28   # J1 4×M8 Z-slide-mount hole pattern width (Yd, mm)
-CARRIAGE_J1_SP_Z  = 44   # J1 4×M8 Z-slide-mount hole pattern height (Z, mm)
+FP_J1_SCREW_Z = (10, 32, 74)    # J1: 3× M8 in ONE column on the bar centreline, from the spacer bottom (mm) — between the M6 bar screws, clear of the plate's lower axle row
+FP_ZLOCK_OFFSET = 11   # Z-lock stud offset from the green bar centreline (toward the pinhole), clear of the Ø12 M6 bar-screw heads (mm)
 # Corner U-joint mount — LASER/WATERJET-CUT ¼in 304 FLAT L-GUSSET, lying flat on the film-frame back,
 # both arms coplanar in the frame plane (parts.py corner-l-plate; was a press-brake 6×8 L-plate until
 # 2026-09-05, then a stock 4×4×¼ bent ANGLE until 2026-10-21 — the bent leg fouled the cross-slide/carriage

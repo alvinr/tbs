@@ -97,7 +97,7 @@ Sheet E5 is the master hardware drawing; the sections below cover each part.
 
 The film plane is a **fixed-size rigid rectangle**; tilt and swing are a true **rigid-body rotation** of that rectangle. A rigid rotation moves each corner along an arc — partly along its depth rail and partly *across* it (in X and Z). The **2-axis cross-slide** absorbs that across-rail travel, and a **super-swivel rod end** (McMaster 6960T25) at each corner takes up the angular change so nothing binds. The ½in bolt through the rod end's ball lies on the **tilt** axis, so tilt turns freely on it; the ball tips up to ±32.5° in its housing for **swing**, which never exceeds 28° inside the rail limit. The rod end is a part made to carry load while it articulates (16,200 lb static rating, PTFE-lined, no lubrication) — a power-transmission universal joint was the earlier choice and was retired for this reason. A neoprene boot keeps the cyanotype splash off its zinc plating.
 
-Each corner connects through a **304 stainless corner gusset** — a flat ¼" L-plate lying on the frame back, bolted to both 6061 frame members. A **clevis U**, cut from 2 × 2in 304 square tube, bolts to the gusset; the rod end's ball sits between its legs on the bolt, and its ½-20 shank passes through a Ø13 hole in the hanger plate on the **X (swing) slide**, clamped by a jam nut each side (sliding the shank before tightening sets each corner's depth for plane flatness) — so the corner is *carried by* the slide **through** the rod end. The gusset is steel because the joint funnels the whole corner load into a few bolts. The **Z carriage** is a C: two 3mm lips hook behind the green bar's edges so it can't lift off the bar, and the J1 spacer is milled to a tongue so the lips run past where the bar is screwed down. Sheet E6 details this connection square-on and in section; Sheet F12 is the clevis.
+Each corner connects through a **304 stainless corner gusset** — a flat ¼" L-plate lying on the frame back, bolted to both 6061 frame members. A **clevis U**, cut from 2 × 2in 304 square tube, bolts to the gusset; the rod end's ball sits between its legs on the bolt, and its ½-20 shank passes through a Ø13 hole in the hanger plate on the **X (swing) slide**, clamped by a jam nut each side (sliding the shank before tightening sets each corner's depth for plane flatness) — so the corner is *carried by* the slide **through** the rod end. The gusset is steel because the joint funnels the whole corner load into a few bolts. The **Z carriage** is a C: two 3mm lips hook behind the green bar's edges so it can't lift off the bar, and the J1 spacer is a plain ¾ × 1in bar, narrower than the gap between the lips, so they run past where the bar is screwed down. Sheet E6 details this connection square-on and in section; Sheet F12 is the clevis.
 
 ![Sheet E6 — Frame + ACM ↔ rod end ↔ X-slide connection detail](assets/film-plane-e6.png)
 
@@ -253,7 +253,7 @@ The muslin is cut to the **washable tray area** (<!-- BEGIN fact:muslin_cut_widt
 
 See [Muslin Magnetic Mount — Mechanism Design](film-clamp-mechanism-report.md) for the specification, parts list and drawing (Sheet E9).
 
-**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$3,651<!-- END costing:film-total -->**
+**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$3,620<!-- END costing:film-total -->**
 *Excludes fasteners and fabrication labor.*
 
 ### 7.3 Local SoCal Metal Sourcing

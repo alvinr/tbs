@@ -49,7 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
-from tbs_constants import (C_WID, FP_LOCK_LEVER_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_PAD_H, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_TONGUE_H, FP_J1_TONGUE_W, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_ANGLE_T, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z, FP_BRIDGE_T, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
+from tbs_constants import (C_WID, FP_LOCK_LEVER_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_PAD_H, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_ZLOCK_OFFSET, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_ANGLE_T, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, FP_BRIDGE_T, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
                            C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR,
                            C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT)
 
@@ -283,7 +283,7 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
         # LOCKS (C2): the rigid plane needs 6 — rail brakes at BL, BR, TR + these 3 slide levers, all at the BOTTOM:
         # X at BL, Z at BL + BR. Every carriage keeps its tapped hole (identical parts); only these get a lever.
         "x_lock":        _lever("y", jx, py0 - W, (pz[0] + pz[1]) / 2, 1, 16, ("x", cin)) if (is_bot and cin > 0) else [],
-        "z_lock":        _lever("x", zc_in, gy0 + bar_w / 2, car_z[1] - FP_LOCK_LEVER_HUB_D / 2 - 3, -cin, 16, ("y", -1)) if is_bot else [],
+        "z_lock":        _lever("x", zc_in, gy0 + bar_w / 2 - FP_ZLOCK_OFFSET, car_z[1] - FP_LOCK_LEVER_HUB_D / 2 - 3, -cin, 16, ("y", -1)) if is_bot else [],
         "spin_lock":     [],
         "z_carriage":    ("box", *xr(inb + cin * 22, zc_in)[:1], gy0 - W, car_z[0], abs(zc_in - (inb + cin * 22)), py0 + bar_t + W - (gy0 - W), car_z[1] - car_z[0], C_CAR,
                           {"notch": (min(g_out, z_pad_out), gy0, max(g_out, z_pad_out), gy0 + bar_w), "parts": z_liners,
@@ -307,16 +307,11 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
         z1 = z0 + FP_J1_SPACER_L
         sx = xr(inb + cin * CARRIAGE_PLATE_T / 2, g_out)
         pcy = ty + 33                                    # carriage-plate centre (Yd) = the J1 pattern centre (corner_skate_parts RY)
-        xb, d = g_out, -cin                              # bar-side face; +d runs into the spacer toward the plate
-        xp, xs = xb + d * sx[1], xb + d * FP_J1_TONGUE_H
-        ylo, yhi = pcy - FP_J1_SPACER_W / 2, pcy + FP_J1_SPACER_W / 2
-        t0, t1 = gy0 + bar_w / 2 - FP_J1_TONGUE_W / 2, gy0 + bar_w / 2 + FP_J1_TONGUE_W / 2
-        parts["z_spacer"] = ("uprism", None, None, z0, [(xs, ylo), (xp, ylo), (xp, yhi), (xs, yhi), (xs, t1), (xb, t1), (xb, t0), (xs, t0)],
-                             None, z1 - z0, C_CAR, None)   # edges milled down: a tongue under the bar, room for the carriage lips
-        zj = pl[0] + 40                                  # J1 rows centre: 40mm up from the plate's bottom edge (same part at every corner, Sheet F3)
+        bc = gy0 + bar_w / 2                             # green-bar centreline: the plain spacer + J1 column sit on it, between the carriage lips
+        parts["z_spacer"] = ("box", sx[0], bc - FP_J1_SPACER_W / 2, z0, sx[1], FP_J1_SPACER_W, z1 - z0, C_CAR, None)
         p_rail = inb - cin * CARRIAGE_PLATE_T / 2        # plate rail-side face — J1 flat-heads go in from here, flush
-        parts["j1_screws"] = [("cyl", min(p_rail, p_rail + cin * 12), pcy + dy, zj + dz, 4, 12, None, C_STEEL, "x-" if cin > 0 else "x+")
-                              for dy in (-CARRIAGE_J1_SP_YD / 2, CARRIAGE_J1_SP_YD / 2) for dz in (-CARRIAGE_J1_SP_Z / 2, CARRIAGE_J1_SP_Z / 2)]
+        parts["j1_screws"] = [("cyl", min(p_rail, p_rail + cin * 12), bc, z0 + dz, 4, 12, None, C_STEEL, "x-" if cin > 0 else "x+")
+                              for dz in FP_J1_SCREW_Z]
         gbar_end = min(g_top, g_end) if sz > 0 else max(g_top, g_end)
         parts["zbar_screws"] = [("cyl", min(g_in, g_in - cin * 12), gy0 + bar_w / 2, gbar_end + sz * d, 3, 12, None, C_STEEL, "x+" if cin > 0 else "x-")
                                 for d in FP_ZBAR_SCREW_Z]

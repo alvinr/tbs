@@ -27,8 +27,8 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
-from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, CARRIAGE_J1_SP_YD, CARRIAGE_J1_SP_Z
-from tbs_constants import PH_D, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_TONGUE_H, FP_J1_TONGUE_W, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_BRIDGE_T, FP_ZBAR_SCREW_Z, RWK_BEARER_W, RWK_ARM_BOT, RWK_AH, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END  # noqa: E402
+from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE
+from tbs_constants import PH_D, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_BRIDGE_T, FP_ZBAR_SCREW_Z, RWK_BEARER_W, RWK_ARM_BOT, RWK_AH, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END  # noqa: E402
 from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
@@ -2375,13 +2375,13 @@ def sheet_f3():
         for zc in (zK2, zL2):
             draw_circle(axB, dx, zc, 3.3, lw=1.1, color=OUT, zorder=5)
             draw_circle(axB, dx, zc, 6.2, lw=0.6, color=OUT, zorder=5)
-    zJ = 40
-    j1_cols = (cxp - CARRIAGE_J1_SP_YD / 2, cxp + CARRIAGE_J1_SP_YD / 2)
-    j1_rows = (zJ - CARRIAGE_J1_SP_Z / 2, zJ + CARRIAGE_J1_SP_Z / 2)
-    for dx in j1_cols:
-        for dz in j1_rows:
-            draw_circle(axB, dx, dz, 4.5, lw=1.1, color=OUT, zorder=5)
-            draw_circle(axB, dx, dz, 9, lw=0.6, color=OUT, ls=(0, (3, 2)), zorder=5)   # csk on the RAIL-side (far) face
+    fpm3 = _fpm()
+    sp3 = fpm3.corner_slide_parts(fpm3.X_L, fpm3.FCX_L, fpm3.PZ0, +1, True, fpm3.FP_Y_PARK, fpm3.PZ_HB_BOT)
+    j1x = cxp + (sp3["j1_screws"][0][2] - (fpm3.FP_Y_PARK + 33))   # the J1 column sits on the green-bar centreline
+    j1_rows = [FP_J1_SPACER_TRIM + z for z in FP_J1_SCREW_Z]
+    for dz in j1_rows:
+        draw_circle(axB, j1x, dz, 4.5, lw=1.1, color=OUT, zorder=5)
+        draw_circle(axB, j1x, dz, 9, lw=0.6, color=OUT, ls=(0, (3, 2)), zorder=5)   # csk on the RAIL-side (far) face
     # overall
     draw_dim_h(axB, 0, PW, -8, f"{PW}mm", fs=5.6, font=FONT, above=False, offset=8)
     draw_dim_v(axB, -16, 0, PH, f"{PH}mm", fs=5.6, font=FONT, offset=8)
@@ -2391,12 +2391,13 @@ def sheet_f3():
     draw_dim_v(axB, PW + 10, 0, zL2, f"{zL2:.0f}mm", fs=5.0, font=FONT, offset=6, right=True)
     draw_dim_v(axB, PW + 10, zL2, zK2, f"{CARRIAGE_AXLE_ROW_SP}mm", fs=5.0, font=FONT, offset=6, right=True)
     # J1 hole coordinates
-    draw_dim_h(axB, 0, j1_cols[0], -16, f"{j1_cols[0]:.0f}mm", fs=5.0, font=FONT, above=False, offset=6)
-    draw_dim_h(axB, j1_cols[0], j1_cols[1], -16, f"{CARRIAGE_J1_SP_YD}mm", fs=5.0, font=FONT, above=False, offset=6)
-    draw_dim_v(axB, -8, 0, j1_rows[0], f"{j1_rows[0]:.0f}mm", fs=5.0, font=FONT, offset=6)
-    draw_dim_v(axB, -8, j1_rows[0], j1_rows[1], f"{CARRIAGE_J1_SP_Z}mm", fs=5.0, font=FONT, offset=6)
+    draw_dim_h(axB, 0, j1x, -16, f"{j1x:.1f}mm", fs=5.0, font=FONT, above=False, offset=6)
+    prev = 0
+    for dz in j1_rows:
+        draw_dim_v(axB, -8, prev, dz, f"{dz - prev:g}mm", fs=5.0, font=FONT, offset=6)
+        prev = dz
     leader(axB, ax_cols[1], zK2, PW + 30, zK2 + 6, "4× Ø6.6, 90° csk Ø12.4 on the OUTER face\n(M6 flat-head → axle; 2 load + 2 keeper)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axB, j1_cols[1], j1_rows[1], PW + 30, zJ, "J1: 4× Ø9, 90° csk Ø18 on the RAIL-side face\n(M8×12 flat-head → J1 spacer, Sheet F4)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axB, j1x, j1_rows[1], PW + 30, j1_rows[1], "J1: 3× Ø9 in one column, 90° csk Ø18 on the RAIL-side\nface (M8×12 flat-head → J1 spacer, Sheet F4)", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     axB.text(-58, PH + 14, "B — CARRIAGE PLATE  (6061-T6; datum = bottom-left, all dims to hole centers)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
@@ -2412,8 +2413,8 @@ def sheet_f3():
         "rail-side face; an M6×12 A4 flat-head from the OUTER face clamps it, head flush (Loctite 243). Stack on the axle: spacer "
         "sleeve (Ø14 × Ø10) → roller → DIN 433 M10 washer → DIN 471 Ø10 circlip.",
         f"4. CARRIAGE PLATE — {CARRIAGE_PLATE_W}×{CARRIAGE_PLATE_H}×{CARRIAGE_PLATE_T}mm 6061-T6, cut from the 12×20×3/16in sheet. Axle "
-        f"holes in 2 rows (load / keeper) at {SKATE_ROLLER_SP}mm pitch, {CARRIAGE_AXLE_ROW_SP}mm row gap; the J1 4×M8 pattern "
-        f"({CARRIAGE_J1_SP_YD}×{CARRIAGE_J1_SP_Z}mm) hangs it on the Z (tilt) slide — Sheet F4.",
+        f"holes in 2 rows (load / keeper) at {SKATE_ROLLER_SP}mm pitch, {CARRIAGE_AXLE_ROW_SP}mm row gap; the J1 3×M8 column "
+        "(on the green-bar centreline) hangs it on the Z (tilt) slide — Sheet F4.",
         "5. The rail brakes (Sheet E5, Sections A-A/B-B) lock the skate to the rail once the plane is set — toggle clamps at BL + BR, a spring-limited star knob at TR (none at TL).",
     ], 10, 98, 3.4, fs=6.2, title_fs=6.8, color=DIM, width=50, wrap=135, font=FONT)
 
@@ -2476,28 +2477,26 @@ def sheet_f4():
     # ── View F — J1 spacer (6061), front (bar side); J1 tapped from the BACK (plate side) ──
     fpm = _fpm()
     sp = fpm.corner_slide_parts(fpm.X_L, fpm.FCX_L, fpm.PZ0, +1, True, fpm.FP_Y_PARK, fpm.PZ_HB_BOT)
-    zs = sp["z_spacer"]; sxs, sys_ = [p[0] for p in zs[4]], [p[1] for p in zs[4]]
-    sT, sW, sL, sy0 = max(sxs) - min(sxs), max(sys_) - min(sys_), zs[6], min(sys_)
-    j1z = sorted({q[3] - zs[3] for q in sp["j1_screws"]}); j1y = sorted({q[2] - sy0 for q in sp["j1_screws"]})
-    tg0, tg1 = (sW - FP_J1_TONGUE_W) / 2, (sW + FP_J1_TONGUE_W) / 2
+    zs = sp["z_spacer"]; sT, sW, sL, sy0 = zs[4], zs[5], zs[6], zs[2]
+    j1z = sorted({q[3] - zs[3] for q in sp["j1_screws"]}); jy = sp["j1_screws"][0][2] - sy0
+    bz = sorted({q[3] - zs[3] for q in sp["zbar_screws"] if 0 < q[3] - zs[3] < sL})
     axF = fig.add_axes([0.70, 0.47, 0.26, 0.45]); axF.set_aspect("equal"); axF.axis("off")
-    axF.set_xlim(-40, sW + 60); axF.set_ylim(-30, sL + 26)
+    axF.set_xlim(-40, sW + 70); axF.set_ylim(-30, sL + 26)
     axF.add_patch(Rectangle((0, 0), sW, sL, fc="white", ec=OUT, lw=1.3, zorder=3))
-    for ty_ in (tg0, tg1):                                                            # tongue edges (the outer bands are milled down)
-        axF.plot([ty_, ty_], [0, sL], color=OUT, lw=0.9, zorder=4)
-    draw_dim_h(axF, tg0, tg1, sL - 18, f"TONGUE {FP_J1_TONGUE_W:g}mm", fs=4.8, font=FONT)
-    for y in j1y:
-        for z in j1z:
-            draw_circle(axF, y, z, 3.4, lw=0.8, color=OUT, ls=(0, (3, 2)), zorder=5)      # M8 tapped from the back (hidden)
-            axF.plot([y, y], [z, -12], **WIT); axF.plot([y, sW + 12], [z, z], **WIT)
+    for z in j1z:
+        draw_circle(axF, jy, z, 3.4, lw=0.8, color=OUT, ls=(0, (3, 2)), zorder=5)          # M8 tapped from the back (hidden)
+        axF.plot([jy, sW + 12], [z, z], **WIT)
+    for z in bz:
+        draw_circle(axF, jy, z, 2.5, lw=0.8, color=OUT, zorder=5)                          # M6 transfer-tapped from the bar face
     draw_dim_h(axF, 0, sW, -22, f"{sW:g}mm", fs=5.4, font=FONT, above=False)
-    draw_dim_h(axF, 0, j1y[0], -12, f"{j1y[0]:g}mm", fs=5.0, font=FONT, above=False)
-    draw_dim_h(axF, j1y[0], j1y[1], -12, f"{j1y[1] - j1y[0]:g}mm", fs=5.0, font=FONT, above=False)
+    draw_dim_h(axF, 0, jy, -12, f"{jy:g}mm", fs=5.0, font=FONT, above=False)
     draw_dim_v(axF, -22, 0, sL, f"{sL:g}mm", fs=5.4, font=FONT)
-    draw_dim_v(axF, sW + 12, 0, j1z[0], f"{j1z[0]:g}mm", fs=5.0, font=FONT, right=True)
-    draw_dim_v(axF, sW + 12, j1z[0], j1z[1], f"{j1z[1] - j1z[0]:g}mm", fs=5.0, font=FONT, right=True)
+    prev = 0
+    for k, z in enumerate(j1z):
+        draw_dim_v(axF, sW + 12, prev, z, f"{z - prev:g}mm", fs=5.0, font=FONT, right=True)
+        prev = z
     axF.text(0, sL + 14, f"F — J1 SPACER · 6061, {sT:g}mm thick ×4", fontsize=6.8, fontweight="bold", color=OUT, ha="left", **FONT)
-    axF.text(0, sL + 5, f"4× M8 tapped 12 deep from the BACK (J1); 3× M6 transfer-\ntapped through the bar holes; outer bands milled {FP_J1_TONGUE_H:g}mm down", fontsize=4.8, color=DIM, ha="left", va="bottom", **FONT)
+    axF.text(0, sL + 5, "3× M8 tapped 12 deep from the BACK (J1, dashed); 3× M6\ntransfer-tapped from the bar face (solid), between them", fontsize=4.8, color=DIM, ha="left", va="bottom", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
     ax_n = fig.add_axes([0.06, 0.075, 0.88, 0.20]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
@@ -2910,7 +2909,7 @@ def sheet_f5():
         f"2. Through-slot {slot_w:.2f} × {slot_h:.2f}mm for the purple X way (304 flat bar {bt} × {bw}mm) + a UHMW pad on each face + the gib on the top edge.",
         f"3. Z carriage: {zw + FP_ZKEEP_CLR + FP_ZKEEP_LIP_T:.2f} × {zd:.2f} × {zh:.1f}mm, a C (T-slot) wrapping the edge-on green Z way: "
         f"{FP_ZKEEP_LIP_T:g}mm lips reach {FP_ZKEEP_LIP_W:g}mm behind its edges, {FP_ZKEEP_CLR}mm clear of its back, so it can't lift off "
-        "(the lock lever clamps against them). The lips run past the J1 spacer's tongue (F4 View F). Slide it on from the bar's free end.",
+        "(the lock lever clamps against them). The plain J1 spacer (25.4mm, F4 View F) runs between the lips. The lock stud sits 11mm off the bar centreline, clear of the bar screws. Slide it on from the bar's free end.",
         f"4. J2 — the purple X way is WELDED to the Z carriage: the bar end butts the carriage's inboard face square, {J2_FILLET}mm TIG fillet all round "
         "(308L filler). Weld first, then finish the green-way slot and check the bar square to it (±0.2mm over its length). "
         "No bolts: the carriage is too narrow to take any, and a lap tongue would block the X carriage's rest position. Weld stress 23 MPa at the full-length lever (safety factor 7, 3.6 at 2× dynamic).",

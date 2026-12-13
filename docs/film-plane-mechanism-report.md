@@ -145,7 +145,7 @@ Sheets F1–F12 take each corner-mechanism part to shop-buildable detail — cut
 The color assembly/mechanism views come first; the monochrome single-part dimensional layouts close the set (Sheets F4–F9 are the pure single-part fab sheets).
 
 - **Sheet F1 — Corner assembly:** the exploded build sequence and the full corner fastener schedule.
-- **Sheet F2 — Depth rail:** 3×1½" 6061-T6 U-channel (Grainger 795M51) cut list — 6 pieces from 4 sticks, with the dowel, press-nut and countersunk screw holes.
+- **Sheet F2 — Depth rail:** 3×1½" 6061-T6 U-channel (Grainger 795M51) cut list — 6 pieces from 4 sticks, with the dowel, tapped and countersunk screw holes.
 - **Sheet F3 — Acetal skate:** the tapped Ø10 axles (M6 flat-head flush in the plate, circlip on the free end) + the 6061 carriage-plate hole coordinates.
 - **Sheet F4 — Cross-slide parts:** the Z (tilt) and X (swing) 304 flat bars, the brass gib, the UHMW pads and the J1 spacer.
 - **Sheet F7 — Corner gusset:** the laser-cut ¼" 304 flat L-plate profile + drilling layout with hole coordinates — the U-joint mount (lies flat on the frame back, bolts to both frame members).
@@ -253,7 +253,7 @@ The muslin is cut to the **washable tray area** (<!-- BEGIN fact:muslin_cut_widt
 
 See [Muslin Magnetic Mount — Mechanism Design](film-clamp-mechanism-report.md) for the specification, parts list and drawing (Sheet E9).
 
-**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$3,634<!-- END costing:film-total -->**
+**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$3,611<!-- END costing:film-total -->**
 *Excludes fasteners and fabrication labor.*
 
 ### 7.3 Local SoCal Metal Sourcing

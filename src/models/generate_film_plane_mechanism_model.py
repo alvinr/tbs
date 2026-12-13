@@ -530,7 +530,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         # inner-rail top) + a short bottom support bridge (~64mm) — web-vertical, SAME both corners.
         # LEFT lift-out (2026-12-13; both rails): nothing on the top flange (the rail brake passes the joint). A 304 L
         # bracket bolted under the STUB laps under the REMOVABLE's end: 2 dowels locate it, and an M6 thumb screw
-        # from the cargo-door side (into a flush press-fit nut in the removable's web) ties them — no tools.
+        # from the cargo-door side (into an M6 thread tapped in the removable's web) ties them — no tools.
         web_out = cx - CW_BOT / 2                      # the web's outer (cargo-door-side) face
         lt = FP_LIFT_L_T
         ly0, ly1 = LEFT_CUT_YD + FP_LIFT_L_YD[0], LEFT_CUT_YD + FP_LIFT_L_YD[1]
@@ -547,7 +547,6 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         P.append(draw.ruby_cylinder(f"Rail joint thumb screw M6 knob 96016A505 (cargo-door side) {tag}", web_out - lt - FP_LIFT_THUMB_HEAD_H, ty_, tz_,
                                     FP_LIFT_THUMB_HEAD_D / 2, FP_LIFT_THUMB_HEAD_H, color="#2A2A2A", axis="x"))
         P.append(draw.ruby_cylinder(f"Rail joint thumb screw M6 stud {tag}", web_out - lt, ty_, tz_, 3, FP_LIFT_THUMB_L, color=C_STEEL, axis="x"))
-        P.append(draw.ruby_hex_nut(f"Lift-out press-fit nut M6 94674A609 (removable web) {tag}", web_out + FP_RAIL_WEB_T, ty_, tz_, 9.5, 0.3, axis="x", color="#6A6A72"))   # flush F-M6-3 (3.05 in the 3.3 web) — a 0.3mm marker on the inner face
         # No floor post at the cut: the stub (Yd LEFT_CUT_YD→C_WID) is anchored at the pivot post (= film
         # far-left post) + the far wall, and the cut is only ~197mm cantilevered from it — the removable's
         # welded bridge BEARS on the stub, whose pivot-post anchor carries the reaction, so a floor post
@@ -570,9 +569,6 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         # projection (336), and the through-bolted interior+exterior plates are the standard wall fixing
         # (330). BOM unchanged — parts.py already carries these ends in the 4-saddle wall-seat-saddle line.
         P.append(film_plane_saddles({tag: (cx, zc)}, walls=(0,), liftout=(tag,)))
-        _st = zc - FP_RAIL_WEB / 2
-        P.append(draw.ruby_hex_nut(f"Lift-out press-fit nut M6 94674A609 (removable web, near) {tag}", cx - CW_BOT / 2 + FP_RAIL_WEB_T, FP_CORNER_SEAT_PLATE_T + FP_LIFT_NEAR_THUMB_YD,
-                                   _st + FP_LIFT_NEAR_THUMB_Z, 9.5, 0.3, axis="x", color="#6A6A72"))
   # NEAR (pinhole-wall) only — the far end is the pivot post
 
     # ── SKATE + CAM RAIL-BRAKE — captured Ø32 rollers / Ø10 axles / Ø20 keepers / carriage plate +

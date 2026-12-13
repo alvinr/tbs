@@ -25,10 +25,7 @@ import tbs_constants as c
 
 # 304 stainless (annealed) — parts.py fp-cross-slide note: yield ~215 MPa.
 SY_304 = 215.0        # MPa, annealed yield
-SY_316 = 205.0        # MPa, 316 annealed yield (the old keyed stub rod)
 WELD_ALLOW = 0.3 * 552.0   # MPa, AWS fillet allowable on the throat, E308L (80 ksi)
-SY_174 = 1000.0       # MPa, 17-4PH H1025 min yield (145 ksi, ASTM A564) — the U-joint stubs (McMaster 9755N13)
-KT_KEYSEAT = 1.6      # keyseat stress concentration in bending (Peterson, profile keyseat)
 E_304 = 193_000.0     # MPa, Young's modulus
 G = 9.81              # m/s²
 
@@ -64,13 +61,17 @@ def bending(P_N, L_mm):
     return sig_s, sig_w, d_s, d_w
 
 
-def stub_bending(P_N):
-    """Each 3/8in stub cantilevers from its support (corner plate / spin bushing) to the U-joint centre, which
-    carries no bending (it pivots). Returns (lever mm, nominal σ, keyseat σ) for the longer (input) side."""
-    d = c.UJOINT_STUB_OD
-    lever = c.UJOINT_LEN / 2 + 0.5 + c.SPIN_BUSH_FLANGE_T + c.FP_HANGER_T / 2
-    sig = P_N * lever / (math.pi * d ** 3 / 32)
-    return lever, sig, sig * KT_KEYSEAT
+ROD_END_STATIC_LB = 16200   # McMaster 6960T25 static radial load capacity (catalog)
+SY_BOLT = 207.0             # MPa, 18-8 SS bolt yield (ASTM F593 condition A, ~30 ksi min)
+
+
+def rod_end_check(P_N):
+    """C3 — the corner joint: the 6960T25 rod end against its static rating, and the ½in bolt through the ball in
+    DOUBLE shear between the clevis legs. Returns (rating SF, bolt τ MPa, bolt SF on 0.577·Sy)."""
+    rating_sf = ROD_END_STATIC_LB * 4.448 / P_N
+    a_bolt = math.pi * (c.FP_ROD_END_BOLT_D / 2) ** 2
+    tau = P_N / (2 * a_bolt)
+    return rating_sf, tau, 0.577 * SY_BOLT / tau
 
 
 def render_png(path=None):
@@ -182,14 +183,14 @@ def render_png(path=None):
 
     # ── standard note block (bottom-right quadrant) ──
     axN = fig.add_subplot(gs[1, 1]); axN.set_xlim(0, 100); axN.set_ylim(0, 100); axN.axis("off")
-    sl, ss, sk = stub_bending(P)
+    r_sf, tau, b_sf = rod_end_check(2 * P)
     notes = [
         "CORNER LOAD CASE — NOTES (all values from tbs_constants; cannot drift):",
         f"1. Moving mass {m:.1f} kg (frame + ACM + magnets + wet muslin + corner gussets, weight model). Locks C2: only the BOTTOM Z levers hold Z, so each BOTTOM corner carries P = W/2 = {P:.0f} N; the top corners carry no weight (their Z carriages slide).",
         f"2. C2 TRAVEL — single-axis the corners take up Z = (FP_H/2)(1−cos {c.MAX_TILT_DEG:g}°) = {zr:.0f}mm and X = (FP_W/2)(1−cos {c.MAX_SWING_DEG:g}°) = {xr:.0f}mm; inside the rail-depth tilt + swing limit they need up to {tz:.0f}mm Z / {tx:.0f}mm X, so the ways are {c.XSLIDE_Z_BAR_LEN}/{c.XSLIDE_X_BAR_LEN}mm (travel + carriage).",
         f"3. C1 BENDING — the ¼×1½in 304 flat bar as a worst-case cantilever at full extension (L = {c.XSLIDE_X_TRAVEL}mm) carrying P. DEEP (38.1mm ⟂ load): σ≈{sig_s:.0f} MPa, SF≈{SY_304/sig_s:.0f}, δ≈{d_s:.2f}mm. FLAT: SF≈{SY_304/sig_w:.1f} — fails a 2× dynamic factor.",
         "4. DECISION: mount the cross-slide bars DEEP (strong axis). Deflection is not optically critical (flatness is carried by the ACM backing) but position error is not free.",
-        f"5. C3 STUB BENDING — each 3/8in stub cantilevers {sl:.0f}mm from its support to the U-joint centre (a pivot, no moment): σ≈{ss:.0f} MPa plain, {sk:.0f} MPa at the keyseat (Kt {KT_KEYSEAT}). 316 (Sy {SY_316:.0f}): SF≈{SY_316/sk:.1f}, ≈{SY_316/(2*sk):.1f} at 2× dynamic — marginal. 17-4PH H1025 (Sy {SY_174:.0f}): SF≈{SY_174/sk:.1f}, ≈{SY_174/(2*sk):.1f} at 2× → the stubs are 17-4PH.",
+        f"5. C3 CORNER JOINT — super-swivel rod end 6960T25 ({ROD_END_STATIC_LB:,} lb static) at 2× P: SF≈{r_sf:.0f}. The ½in bolt through the ball in double shear: τ≈{tau:.1f} MPa, SF≈{b_sf:.0f}. Neither is close to limiting; the ball cone (±32.5°) vs swing (≤28°) is the real check (E5).",
     ]
     draw_notes(axN, notes, 3, 96, 6.0, fs=7.2, title_fs=8.0, color=C_DIM, title_color=C_OUT, font=FT, width=80, wrap=72)
 

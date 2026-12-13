@@ -1284,6 +1284,7 @@ _MONEY_COINCIDENCE = {
     ("process-comparison.md", 280): "Kodak Dektol quote (silver-gelatin alternative)",
     ("chemistry-shopping-list.md", 930): "ferric ammonium citrate, 31 lb (traditional-formula reference)",
     ("process-comparison.md", 540): "Ilford Rapid Fixer run cost, 30 × 5L (silver-gelatin alternative)",
+    ("process-comparison.md", 1250): "gum bichromate setup estimate (alternative process), not the 50-run range",
     ("component-dimension-audit.md", 830): "historical cost-breakdown 5b mid ($769→$830) in an audit note, not the GRP grating low",
 }
 

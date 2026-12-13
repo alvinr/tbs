@@ -791,7 +791,7 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Before each session | Verify the three rail brakes and three slide levers are locked after repositioning |
 | Monthly | Wipe the U-channel rails clean of grit — the acetal skate and UHMW pads run **dry** (no lubricant) |
 | Monthly | Inspect the acetal rollers and UHMW slide pads for wear or embedded grit |
-| Every 6 months | Check each U-joint for play and its nitrile boot for tears — replace the boot if split |
+| Every 6 months | Check each corner rod end for play and its neoprene boot for tears — replace the boot if split, the rod end if it shows rust |
 | Annually | Inspect the plain-6061 frame angle and corner L-brackets for pitting; replace on pitting |
 | Annually | Verify rail mounting bolts for torque at all four rail positions |
 

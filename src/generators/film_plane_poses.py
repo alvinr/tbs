@@ -138,8 +138,8 @@ def emit_combined_limit() -> str:
     for t, sw in zip(LIMIT_TILTS, LIMIT_SWINGS):
         rows.append(f"| {t:g}° | {max_swing_at(t):g}° | | {sw:g}° | {max_tilt_at(sw):g}° |")
     rows.append("")
-    rows.append(f"*Plane centered at mid-rail ({MID_DEPTH:,.0f}mm), corners following the U-joints exactly (incl. the in-plane "
-                f"twist). Rail travel {FP_Y_MIN}–{FP_Y:,}mm sets the limit; the U-joint bend stays inside its rating.*")
+    rows.append(f"*Plane centered at mid-rail ({MID_DEPTH:,.0f}mm), corners following the corner joints exactly (incl. the in-plane "
+                f"twist). Rail travel {FP_Y_MIN}–{FP_Y:,}mm sets the limit; the rod end's ball cone (swing ≤ {MAX_SWING_DEG:g}° of ±32.5°) never binds.*")
     return "\n".join(rows)
 
 
@@ -157,9 +157,9 @@ def emit_pose_table() -> str:
                     f"{tilt:g}° | {swing:g}° | {pose(tilt, swing)[0]:+.1f}° |")
     rows.append("")
     rows.append(f"*Skate depths in mm from the pinhole wall, about the mid-rail center ({MID_DEPTH:,.0f}mm): the depth of "
-                f"each corner's U-joint for the rigid plane turned about its center. A combined pose (C7, C8) also turns "
+                f"each corner joint for the rigid plane turned about its center. A combined pose (C7, C8) also turns "
                 f"the plane a few degrees in its own plane so every corner moves inward on its cross-slides; the spinning "
-                f"U-joint input stubs allow it. Combined poses stay inside the rail-depth limit (§5). Rail "
+                f"rod-end balls allow it. Combined poses stay inside the rail-depth limit (§5). Rail "
                 f"positions: left X={FP_X_L}mm, right X={FP_X_R:,}mm.*")
     return "\n".join(rows)
 

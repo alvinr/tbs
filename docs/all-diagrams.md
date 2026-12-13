@@ -90,6 +90,8 @@
 
 ![TBS-001 Film Plane — Sheet F11: BR Combined Corner Plate](assets/film-plane-f11.png)
 
+![TBS-001 Film Plane — Sheet F12: Corner Clevis U](assets/film-plane-f12.png)
+
 ### Corner Joint — Design Study
 
 ![TBS-001 Film-Plane Corner Joint — Concept Options (2 axes, ±45°, carries the plane)](assets/film-joint-options.png)

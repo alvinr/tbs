@@ -12,7 +12,7 @@ The floor plan below shows the film plane rail positions in the context of the c
 ![TBS-001 Container Floor Plan — All Systems](assets/container-floorplan.png)
 
 <!-- brochure:skip -->
-**Interactive 3D model** — the fixed-size rigid film plane on its four slide-and-clamp corner carriages, shown against a ghost of the perimeter walkway and the IBC frame. Drag to orbit, scroll to zoom; the **Movement** and **whole-plane** scenes let you click a corner — or the whole frame — to cycle it through a tilt or swing, and the per-corner detail scenes show each 6061 Al U-channel depth rail, acetal skate, Z/X cross-slide, and the single U-joint.
+**Interactive 3D model** — the fixed-size rigid film plane on its four slide-and-clamp corner carriages, shown against a ghost of the perimeter walkway and the IBC frame. Drag to orbit, scroll to zoom; the **Movement** and **whole-plane** scenes let you click a corner — or the whole frame — to cycle it through a tilt or swing, and the per-corner detail scenes show each 6061 Al U-channel depth rail, acetal skate, Z/X cross-slide, and the rod-end corner joint.
 
 <div class="sketchfab-embed-wrapper">
   <div style="position:relative;width:100%;padding-bottom:56.25%;">
@@ -93,13 +93,13 @@ Sheet E5 is the master hardware drawing; the sections below cover each part.
 
 ![Sheet E5 — Hardware detail](assets/film-plane-e5.png)
 
-### 4.3 Why a U-Joint + Cross-Slides
+### 4.3 Why a Rod End + Cross-Slides
 
-The film plane is a **fixed-size rigid rectangle**; tilt and swing are a true **rigid-body rotation** of that rectangle. A rigid rotation moves each corner along an arc — partly along its depth rail and partly *across* it (in X and Z). The **2-axis cross-slide** absorbs that across-rail travel, and the **single universal joint** (Belden SSNBUJ750x3/8KB, 45° per axis) takes up the angular change so nothing binds. This pairing is what lets a rigid plane tilt and swing **without stretching**, and keeps the plane a single flat rectangle at every angle.
+The film plane is a **fixed-size rigid rectangle**; tilt and swing are a true **rigid-body rotation** of that rectangle. A rigid rotation moves each corner along an arc — partly along its depth rail and partly *across* it (in X and Z). The **2-axis cross-slide** absorbs that across-rail travel, and a **super-swivel rod end** (McMaster 6960T25) at each corner takes up the angular change so nothing binds. The ½in bolt through the rod end's ball lies on the **tilt** axis, so tilt turns freely on it; the ball tips up to ±32.5° in its housing for **swing**, which never exceeds 28° inside the rail limit. The rod end is a part made to carry load while it articulates (16,200 lb static rating, PTFE-lined, no lubrication) — a power-transmission universal joint was the earlier choice and was retired for this reason. A neoprene boot keeps the cyanotype splash off its zinc plating.
 
-Each corner connects to that mechanism through a **304 stainless corner gusset** — a flat ¼" L-plate lying on the frame back, bolted to both 6061 frame members; it carries the U-joint, whose other yoke mounts on the **X (swing) slide** — so the corner is *carried by* the slide **through** the U-joint, never bolted to it directly. The gusset is steel because the U-joint funnels the whole corner load into a few bolts, and stainless for a galvanic/wet-zone match to the 303 SS U-joint. It is a flat laser-cut plate with both legs in the frame plane, so nothing projects into the cross-slide and carriage space. Sheet E6 details this connection square-on and in section.
+Each corner connects through a **304 stainless corner gusset** — a flat ¼" L-plate lying on the frame back, bolted to both 6061 frame members. A **clevis U**, cut from 2 × 2in 304 square tube, bolts to the gusset; the rod end's ball sits between its legs on the bolt, and its ½-20 shank threads through the hanger plate on the **X (swing) slide**, locked by a jam nut — so the corner is *carried by* the slide **through** the rod end. The gusset is steel because the joint funnels the whole corner load into a few bolts. Sheet E6 details this connection square-on and in section; Sheet F12 is the clevis.
 
-![Sheet E6 — Frame + ACM ↔ U-joint ↔ X-slide connection detail](assets/film-plane-e6.png)
+![Sheet E6 — Frame + ACM ↔ rod end ↔ X-slide connection detail](assets/film-plane-e6.png)
 
 Sheet E7 sections the universal joint itself — the yokes, the cross/trunnion, and the factory boot — showing how the two angular axes (tilt + swing) both pass through the one joint.
 
@@ -140,7 +140,7 @@ Because the plane is a **fixed-size rigid rectangle**, its physical dimensions n
 
 ### 4.7 Fabrication Detail Sheets
 
-Sheets F1–F11 take each corner-mechanism part to shop-buildable detail — cut lengths, section profiles, hole coordinates, weld schedules, and the corner fastener schedule. (The cam rail-brake and the U-joint are purchased parts already detailed in-assembly on Sheets E5 and E6, so they get no standalone sheet.)
+Sheets F1–F12 take each corner-mechanism part to shop-buildable detail — cut lengths, section profiles, hole coordinates, weld schedules, and the corner fastener schedule. (The cam rail-brake and the U-joint are purchased parts already detailed in-assembly on Sheets E5 and E6, so they get no standalone sheet.)
 
 The color assembly/mechanism views come first; the monochrome single-part dimensional layouts close the set (Sheets F4–F9 are the pure single-part fab sheets).
 
@@ -155,6 +155,7 @@ The color assembly/mechanism views come first; the monochrome single-part dimens
 - **Sheet F9 — Wall-seat saddle (ICP-11):** the A36 weldment (back-plate, seat, upstand, gusset) and exterior plate.
 - **Sheet F10 — Left-rail drop-in hardware:** the bolted 304 joint bridges, locating pin, far flange and exterior plate.
 - **Sheet F11 — BR combined corner plate:** plate, walkway shelf + upstand, the tapped BR rail seat, exterior plate.
+- **Sheet F12 — Corner clevis U:** a 36mm ring of 2×2×0.18in 304 tube with one wall cut off — the bolt hole and base screws.
 
 ![Sheet F1 — Corner assembly (exploded) + fastener schedule](assets/film-plane-f1.png)
 
@@ -168,7 +169,7 @@ The color assembly/mechanism views come first; the monochrome single-part dimens
 
 ![Sheet F6 — X-carriage hanger plate](assets/film-plane-f6.png)
 
-![Sheet F7 — Corner gusset: laser-cut ¼" 304 flat L-plate drilling layout — the U-joint mount](assets/film-plane-f7.png)
+![Sheet F7 — Corner gusset: laser-cut ¼" 304 flat L-plate drilling layout — the clevis mount](assets/film-plane-f7.png)
 
 ![Sheet F8 — Frame weldment: 2×2×⅛" 6061 angle frame, the 4 corner welds, member section + ACM backing](assets/film-plane-f8.png)
 
@@ -177,6 +178,8 @@ The color assembly/mechanism views come first; the monochrome single-part dimens
 ![Sheet F10 — Left-rail drop-in hardware: bolted 304 bridges, locating pin, far flange](assets/film-plane-f10.png)
 
 ![Sheet F11 — BR combined corner plate: film rail + walkway right beam](assets/film-plane-f11.png)
+
+![Sheet F12 — Corner clevis U: 2×2×0.18in 304 tube ring, bolt hole + base screws](assets/film-plane-f12.png)
 
 ---
 
@@ -197,7 +200,7 @@ The plane stays flat at all times, so it is always a single tilt **or** swing (o
 | C7 | Max tilt + swing | 108 | 970 | 1370 | 2232 | 40° | 17° | -7.6° |
 | C8 | Max swing + tilt | 107 | 2047 | 305 | 2245 | 6.5° | 28° | -0.2° |
 
-*Skate depths in mm from the pinhole wall, about the mid-rail center (1,181mm): the depth of each corner's U-joint for the rigid plane turned about its center. A combined pose (C7, C8) also turns the plane a few degrees in its own plane so every corner moves inward on its cross-slides; the spinning U-joint input stubs allow it. Combined poses stay inside the rail-depth limit (§5). Rail positions: left X=260mm, right X=4,649mm.*
+*Skate depths in mm from the pinhole wall, about the mid-rail center (1,181mm): the depth of each corner joint for the rigid plane turned about its center. A combined pose (C7, C8) also turns the plane a few degrees in its own plane so every corner moves inward on its cross-slides; the spinning rod-end balls allow it. Combined poses stay inside the rail-depth limit (§5). Rail positions: left X=260mm, right X=4,649mm.*
 <!-- END filmpose:pose-table -->
 
 **Combined tilt+swing limit — set by rail depth:** the plane is centered at mid-rail and turns as a rigid body, so at a combined setting one corner's skate runs out of rail first. At full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt the swing is limited to <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->°; at full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing the tilt is limited to <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->6.5<!-- END fact:film_plane_max_tilt_at_full_swing -->°. Inside this range every corner moves inward on its cross-slides, the U-joint bend stays below its <!-- BEGIN fact:ujoint_max_angle -->45<!-- END fact:ujoint_max_angle -->° rating, and the motion check (`check_film_plane_motion.py`) passes at every corner. A combined setting also turns the plane a few degrees in its own plane; each corner's U-joint input stub turns in its spin bushing to allow it.
@@ -211,7 +214,7 @@ The plane stays flat at all times, so it is always a single tilt **or** swing (o
 | 30° | 18.5° | | 15° | 40° |
 | 40° | 17° | | 10° | 40° |
 
-*Plane centered at mid-rail (1,181mm), corners following the U-joints exactly (incl. the in-plane twist). Rail travel 100–2,262mm sets the limit; the U-joint bend stays inside its rating.*
+*Plane centered at mid-rail (1,181mm), corners following the corner joints exactly (incl. the in-plane twist). Rail travel 100–2,262mm sets the limit; the rod end's ball cone (swing ≤ 28° of ±32.5°) never binds.*
 <!-- END filmpose:combined-limit -->
 
 ---
@@ -250,7 +253,7 @@ The muslin is cut to the **washable tray area** (<!-- BEGIN fact:muslin_cut_widt
 
 See [Muslin Magnetic Mount — Mechanism Design](film-clamp-mechanism-report.md) for the specification, parts list and drawing (Sheet E9).
 
-**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$4,515<!-- END costing:film-total -->**
+**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$3,664<!-- END costing:film-total -->**
 *Excludes fasteners and fabrication labor.*
 
 ### 7.3 Local SoCal Metal Sourcing
@@ -271,6 +274,6 @@ The mechanism runs **dry**: the acetal skates and UHMW slide pads take no lubric
 ## 9. Source References
 
 1. [Grainger 795M51 Aluminum U-Channel](https://www.grainger.com/product/795M51) — 3×1½" (76×38mm) 6061-T6 Al U-channel, the depth rail the acetal skate runs in.
-2. [Belden SSNBUJ750x3/8KB Universal Joint](https://www.grainger.com/product/BELDEN-Universal-Joint-Stainless-41D816) — single universal joint, 3/8" bore, stainless needle-bearing, 45° per axis — the per-corner tilt+swing joint (factory-booted, integral bellows).
+2. [McMaster-Carr 6960T25 Super-Swivel Ball Joint Rod End](https://www.mcmaster.com/6960T25/) — ½-20 male, ½in bore, 65° ball swivel, PTFE liner, 16,200 lb static.
 3. [Pinhole Disc Holder (Front Board) Report](pinhole-disc-holder-report.md) — Quick-change pinhole disc holder in the pinhole wall (fixed board; all movement is in the film plane).
 4. [Equipment Layout Report](equipment-layout-report.md) — Rail positions and shadow-free zone verification.

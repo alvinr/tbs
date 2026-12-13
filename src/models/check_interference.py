@@ -737,6 +737,12 @@ def is_grip_bolt(name):
 # entry = (bolt-name substring, member substring | None, kind, reason).  member=None matches any member
 # (FLOATING/PROJECT have no gripped member).  Triaged 2026-10-22 against the live overview model.
 _SANCTIONED_BOLT = [
+    ("Rod end shank", "Rod end body", "EDGE",
+     "the ½-20 shank is the rod end's own threaded stem — it grows out of the eye housing (one forged part), not a bolt through a plate edge"),
+    ("Rod end shank", None, "FLOATING",
+     "the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set"),
+    ("Rod end bolt locknut", None, "FLOATING",
+     "a hex locknut, not a bolt — its name contains 'bolt'; it sits on the rod-end bolt outside the clevis leg"),
     ("Rod end bolt", "Rod end spacer", "EDGE",
      "film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule"),
     ("Flange Self-Tapping Screw", "Spray Beam", "EDGE",

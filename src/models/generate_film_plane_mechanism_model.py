@@ -1268,7 +1268,7 @@ def film_plane_saddles(corners, skip=(), walls=(0, C_WID), stub_clear=None, guss
                 for hu in FP_LIFT_LATCH_HOLE_U:            # 2× M3 pan-head on the body centerline through the base + tab (head under the lever), nyloc behind
                     zz = seat_top - hu
                     parts.append(draw.ruby_cylinder(f"Seat latch screw M3 {tag} {hu}", xi - FP_LIFT_TAB_T, yl, zz, 1.5, FP_LIFT_TAB_T + 2, color=C_STEEL, axis="x"))
-                    parts.append(draw.ruby_hex_nut(f"Seat latch nut M3 nyloc {tag} {hu}", xi - FP_LIFT_TAB_T - 4, yl, zz, 5.5, 4, axis="x", color="#6A6A72"))
+                    parts.append(draw.ruby_hex_nut(f"Seat latch nut M3 nyloc {tag} {hu}", xi - FP_LIFT_TAB_T - 4, yl, zz, 6, 4, axis="x", color="#6A6A72"))   # 94205A220: 6 wide × 4 tall
             else:
                 for dy in FP_BR_SEAT_SCREW_YD:                 # rail → seat: 2× M8 flat-head DOWN through the bottom flange (flush), tapped into the seat
                     parts.append(draw.ruby_flat_head(f"Rail seat screw M8 flat-head (flush) {tag} {dy}", x, face_in + din * dy, seat_top + FP_RAIL_WALL_T - 12,

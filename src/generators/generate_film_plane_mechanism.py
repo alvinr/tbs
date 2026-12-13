@@ -726,10 +726,26 @@ def view_a(ax):
            ha="left", fs=5.4, color=C_CAR, font=FONT, bbox=LBL_BG)
     _rect(ax, 161, 156, 18, 76, C_TILT, z=6); _hatch_xs(ax, 161, 156, 18, 76)        # Z (tilt) slide — centred, IN FRONT
     _rect(ax, 161, 156, 2.5, 76, C_POLY, z=7); _rect(ax, 176.5, 156, 2.5, 76, C_POLY, z=7)
-    # cam rail-brake (detailed + dimensioned in Section A-A): base on the plate + lever + pad up onto the top flange
-    _rect(ax, 196, 282, 16, 14, C_CLAMP, z=7)                                        # clamp base on the plate
-    ax.plot([204, 216], [296, 314], color=C_CLAMP, lw=2.0, zorder=8)                 # cam lever (thrown = locked)
-    _rect(ax, 197, 299, 13, 5, C_POLY, z=8)                                          # UHMW pad on the top flange (Z≈303)
+    # RAIL BRAKE — 5128A63 hold-down toggle clamp in SIDE view (its datasheet side elevation), running ALONG the rail:
+    # base on a 304 seat angle 13mm over the top flange, M4 spindle (lengthened) down to the flange, handle toward the
+    # pinhole. Positions from the 3D builder: spindle 44mm past the skate centre; base 0.75in back from the spindle.
+    IN = 25.4
+    _tf = 308                                                                         # top-flange top (rail band 232 + 76)
+    _bb = _tf + 13                                                                    # seat-ledge top = clamp base underside
+    _sx = 170 + 44                                                                    # spindle Yd
+    _b1 = _sx - 0.75 * IN; _b0 = _b1 - 0.94 * IN                                      # base span
+    _rect(ax, _b0 - 2, _tf - 3, 0.94 * IN + 4, _bb - _tf + 3, C_STEEL, z=7)           # seat angle (vertical leg face + ledge)
+    _rect(ax, _b0, _bb, 0.94 * IN, 0.06 * IN, C_CLAMP, z=8)                          # base plate
+    ax.add_patch(Polygon([(_b0 + 2, _bb + 1.5), (_b1 - 2, _bb + 1.5), (_b1 - 5, _bb + 0.75 * IN), (_b0 + 5, _bb + 0.75 * IN)],
+                         closed=True, fc=C_CLAMP, ec=OUT, lw=0.6, zorder=8))          # side bracket (pivots)
+    _rect(ax, (_b0 + _b1) / 2, _bb + 13, _sx + 4 - (_b0 + _b1) / 2, 2.5, C_CLAMP, z=9)  # hold-down arm
+    _rect(ax, _sx - 2, _tf + 4, 4, _bb + 0.87 * IN - _tf - 4, "#B8B8C0", z=9)        # M4 spindle (lengthened)
+    for _nz in (_bb + 10.5, _bb + 15.5):
+        _rect(ax, _sx - 3.5, _nz, 7, 2.5, C_STEEL, z=10)                             # spindle nuts either side of the arm
+    _rect(ax, _sx - 4.5, _tf, 9, 4, "#2A2A2A", z=10)                                  # neoprene tip on the flange
+    _hy0, _hy1 = (_b0 + _b1) / 2, _sx - 2.71 * IN + 4.7
+    ax.add_patch(Polygon([(_hy0, _bb + 15), (_hy1, _bb + 22), (_hy1, _bb + 25.5), (_hy0, _bb + 19)],
+                         closed=True, fc=C_CLAMP, ec=OUT, lw=0.6, zorder=9))         # handle (thrown = locked)
     # 4-wheel skate — GHOSTED (dotted), hidden behind the plate: 2 LOAD rollers + 2 KEEPER rollers + the axle.
     # Roller pitch driven from SKATE_ROLLER_SP (to scale, mm).
     _rc, _sp = 170, SKATE_ROLLER_SP
@@ -737,7 +753,7 @@ def view_a(ax):
         ax.add_patch(plt.Circle((wx, _load_z), 16, fc="none", ec=OUT, lw=0.7, ls=(0, (3, 2)), zorder=10))  # load roller
         ax.add_patch(plt.Circle((wx, _keeper_z), 10, fc="none", ec=OUT, lw=0.6, ls=(0, (3, 2)), zorder=10))  # keeper
     ax.plot([_rc - _sp / 2, _rc + _sp / 2], [_load_z, _load_z], color=OUT, lw=0.6, dashes=(3, 2), zorder=10)   # axle (ghost)
-    draw_dim_h(ax, _rc - _sp / 2, _rc + _sp / 2, 325, f"{SKATE_ROLLER_SP:.0f}mm roller pitch", offset=7, fs=5.2, color=DIM, above=True, font=FONT)
+    draw_dim_h(ax, _rc - _sp / 2, _rc + _sp / 2, 356, f"{SKATE_ROLLER_SP:.0f}mm roller pitch", offset=7, fs=5.2, color=DIM, above=True, font=FONT)
     # section A-A cut through the bottom carriage
     ax.plot([170, 170], [232, 250], color=OUT, lw=0.6, zorder=11)
     ax.plot([170, 170], [120, 134], color=OUT, lw=0.6, zorder=11)
@@ -755,7 +771,9 @@ def view_a(ax):
     # ── leaders ──
     leader(ax, 60, 270, -30, 350, "DEPTH RAIL (Y) — 3×1.5 6061 Al U-channel, web-vertical,\nruns in Yd; the traverse (~2.4 m floor rail)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, 190, 253, 232, 262, f"4-wheel acetal skate — Ø{SKATE_ROLLER_OD:.1f} LOAD rollers on the bottom flange\n+ Ø{SKATE_KEEPER_OD:.1f} KEEPER rollers under the top flange (captive)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, 210, 210, 232, 210, "wide carriage plate (red) + cam clamp — hangs from the skate axles", ha="left", fs=5.8, color=C_CAR, font=FONT, bbox=LBL_BG)
+    leader(ax, 210, 210, 232, 210, "wide carriage plate (red) — hangs from the skate axles", ha="left", fs=5.8, color=C_CAR, font=FONT, bbox=LBL_BG)
+    leader(ax, _hy1 + 6, _bb + 23, 232, 440, "RAIL BRAKE (BL, BR) — 5128A63 hold-down toggle clamp along the rail:\nbase on a 304 seat angle, M4 spindle lengthened to the top flange,\nhandle toward the pinhole (end view: Section A-A)",
+           ha="left", fs=5.4, color=C_CLAMP, font=FONT, bbox=LBL_BG)
     leader(ax, 170, 200, 232, 186, f"Z (TILT) way {XSLIDE_Z_BAR_LEN}mm — 304 flat bar on a J1 spacer, in front of the plate (green)", ha="left", fs=5.8, color=C_TILT, font=FONT, bbox=LBL_BG)
     ax.text(232, 140, f"Rod end, X (swing) way + both carriages and the frame corner are\n{FP_FRAME_SIDE_CLR}mm INBOARD of this cut, outside the frame sweep — Sheet E6", ha="left", va="center", fontsize=5.8, color=OUT, **FONT)
     leader(ax, 181, 300, 232, 375, "2x2 6061 Al frame angle + ACM/muslin — rises UP (the rigid plane)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
@@ -886,7 +904,7 @@ def section_aa(ax, top=False):
         _rect(ax, 27, pt + 13, 6, 2.5, C_CLAMP, z=12)                       # strap arm (end-on)
         _rect(ax, 25.5, 76, 9, 4, "#2A2A2A", z=10)                          # neoprene tip on the flange
         ax.annotate("", xy=(38, 76), xytext=(38, 84), arrowprops=dict(arrowstyle="->", color=C_CAR, lw=1.3, zorder=11))
-        leader(ax, 37, pt + 14, 66, 98, "cam brake 5128A63 — along the rail, on a 304\nseat angle; M4 spindle lengthened to the flange",
+        leader(ax, 37, pt + 14, 66, 98, "toggle-clamp brake 5128A63 (end view) — along the\nrail, on a 304 seat angle; M4 spindle lengthened",
                ha="left", fs=4.9, color=C_CLAMP, font=FONT, bbox=LBL_BG)
     # seating + lift arrows
     if not top:
@@ -983,8 +1001,8 @@ def sheet_e5():
         "swept footprint (the frame turns about the rod end) — Sheet E6.",
         "3. Roll the skate / push each cross-slide into position; the gib drag holds the vertical, then "
         "lock depth with the rail brakes — toggle clamps (5128A63) at BL + BR, a spring-limited star knob (2907T56) at TR, none at TL — for the shot + transport. "
-        "Its UHMW pad pinches DOWN on the TOP FLANGE (~22mm reach; the load rollers on the bottom flange react the "
-        "pinch, so it never unloads the skate) — the same at the top corners (Section B-B).",
+        "Each pinches DOWN on the TOP FLANGE — the toggle's neoprene spindle tip, the knob's UHMW pad — and the load rollers on the "
+        "bottom flange react the pinch, so it never unloads the skate (Sections A-A, B-B).",
         "4. Each corner pivots on a super-swivel ROD END (McMaster 6960T25, Diagram B): the ½in bolt through the ball lies on "
         "the TILT axis and turns freely; the ball tips ±32.5° in its housing for swing (max 28.0° used); boot 2435N203. "
         "Once set: throw the rail brakes (BL, BR, TR) and lock the 3 slide levers — X at BL, Z at BL + BR (Sheet F5); six locks fix the rigid plane, so the twist needs none. The plane's WEIGHT is carried by "
@@ -2206,7 +2224,7 @@ def sheet_f1():
         axB.text(cx, hdr_y, t, fontsize=5.8, fontweight="bold", color=OUT, ha="left", **FONT)
     axB.plot([0, 100], [hdr_y - 2, hdr_y - 2], color=OUT, lw=0.8)
     rows = [
-        ("M4×0.7", "cam-clamp base → mount tab", "6", "304", "Sheet E5"),
+        ("M4×0.7", "toggle-clamp base → seat angle", "4", "304", "Sheet E5"),
         ("M6×12 flat-head", "axle → carriage plate (flush)", "4", "A4", "Sheet F3"),
         ("DIN 471 Ø10 + washer", "axle free end → roller", "4", "SS", "Sheet F3"),
         ("M6", "J5 corner gusset → 6061 frame", "4", "304", "25.4mm · Sh F7"),

@@ -84,7 +84,6 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [ ] Transport STORAGE for the two removable left rail sections (~2.08m each, TL + BL): find a place + design the clips/cradle (the manual says "stow clipped to the near wall" — no location or hardware designed yet) (2026-12-13).
 - [x] LEFT rails tool-free lift-out: dowels + 1590A13 latch (near), L bracket + dowels + thumb screw (far); 3D, manual, BOM (2026-12-13).
 - [x] Lift-out 2D: E7, F2 (end details), F9 View D, F10 redrawn (2026-12-13).
-- [ ] Lift-out: M3 nylon-insert locknut 18-8 SKU pending (4 used; all other lift-out SKUs firm 2026-12-13).
 - [ ] Re-send the frame-resize cascade (2026-12-13): overview, construction, walkway, lighttrap, water (film-plane-mechanism sent).
 - [ ] Rail-brake seat SKUs pending: 304 angle 1½ × ¾ × ⅛in (1 ft), M4 18-8 threaded rod (1 ft), M4×10 flat-heads (2026-12-13).
 - [ ] E5 View A still shows the rail brake schematically (Section A-A/B-B are to the drawing).

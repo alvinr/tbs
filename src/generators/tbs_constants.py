@@ -204,6 +204,14 @@ FP_LIFT_L_T        = 6.35 # far-joint L bracket: 304 angle 2 × 2 × ¼in (mm)
 FP_LIFT_L_YD       = (-75, 45)  # far-joint L bracket span about the cut (mm)
 FP_LIFT_FAR_PIN_YD = (-55, -20) # far-joint dowels (in the removable's bottom flange), about the cut (mm)
 FP_LIFT_THUMB_YD   = -38  # far-joint M6 thumb screw (cargo-door side, into a flush press-fit nut in the removable's web), about the cut (mm)
+FP_LIFT_NEAR_PIN_L = 20   # near dowels Ø8 × 20: pressed through the 10mm seat, 4.9mm proud above the bottom flange (mm)
+FP_LIFT_FAR_PIN_L  = 12   # far dowels Ø8 × 12: pressed into the L, tip 0.5mm under the roller track (mm)
+FP_LIFT_CLIP_T     = 3    # near keeper clip: bent 304 sheet, 22mm wide (mm)
+FP_LIFT_CLIP_H     = 15   # keeper clip vertical leg, from 1mm above the seat (mm)
+FP_LIFT_CLIP_X0    = 4    # keeper clip horizontal leg starts this far inboard of the rail flange centerline (mm)
+FP_LIFT_CLIP_SCREW_X  = 12  # keeper clip M4 screws: inboard of the flange centerline (mm)
+FP_LIFT_CLIP_SCREW_DY = 5   # keeper clip M4 screws: ± about the latch line (clear of the near dowels) (mm)
+FP_LIFT_LATCH_HOLE_U = (25.8, 36.9)  # 1590A13 body: 2 mounting holes on its centerline, 1.469 / 1.906in from the keeper holes (datasheet) → below the seat top (mm)
 FP_ZSTOP_ROOM      = 13   # green bar beyond the Z carriage's rest end (mm) — room for the rest-end stop screw (bar end stays 2.9mm above the BR grating)
 FP_STOP_EDGE       = 9    # stop set-screw centre from its bar end (mm): M6 set screw through the 6.35mm bar, 2.5mm proud on the pad side
 FP_STOP_PROUD      = 8 - 6.35  # M6×8 flat-tip set screw (92605A127) through the 6.35mm bar: 1.65mm proud into the carriage pad's path, flush behind (mm)
@@ -286,11 +294,8 @@ FP_TR_BRAKE_LEDGE_T = 6    # TR seat ledge thickness, tapped M6 — the knob hub
 FP_TR_BRAKE_SPRING_H = 2.0  # disc-spring stack height at the set (≈200 N) compression (mm)
 FP_TR_BRAKE_PAD_H   = 4.0  # UHMW pad + plunger under the springs (mm)
 FP_LOCK_LEVER_ARM   = 45   # handle length (mm) — 6267T43
-# Left-rail joint bridges (304, bolted — 2× M6 flat-head each, flush inside the channel): screw Yd from the cut
-FP_BRIDGE_SCREW_YD_TOP = (-45, -20)   # top bridge → the REMOVABLE's top flange
-FP_BRIDGE_SCREW_YD_BOT = (10, 24)     # bottom support bridge → the STUB's bottom flange
+FP_BRIDGE_SCREW_YD_BOT = (10, 24)     # left-rail lift-out L bracket → the STUB's bottom flange: 2× M6 flat-head, Yd from the cut
 FP_BR_SEAT_SCREW_YD    = (12, 37)     # rail end → seat: 2× M8 flat-head, Yd from the rail end
-FP_BRIDGE_T            = 12.7         # joint-bridge thickness (mm) — ½ × 1½in 304 flat bar (McMaster 8992K545)
 # J1 spacer (6061, between the carriage plate and the green Z way): the Z carriage's open face slides in the plane of the
 # spacer's front face, so the spacer may be WIDER than the bar — wide enough for the 4× M8 J1 pattern.
 FP_J1_SPACER_W         = 25.4         # spacer width along Yd (mm) — plain ¾ × 1in 6061 bar, centred on the green bar; narrower than the gap between the Z-carriage lips

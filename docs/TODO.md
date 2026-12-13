@@ -83,7 +83,8 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [ ] TR brake: size the disc springs (≈200 N at the stop) from a supplier chart + fab the 6mm seat/cup (2026-12-13).
 - [ ] Transport STORAGE for the two removable left rail sections (~2.08m each, TL + BL): find a place + design the clips/cradle (the manual says "stow clipped to the near wall" — no location or hardware designed yet) (2026-12-13).
 - [x] LEFT rails tool-free lift-out: dowels + 1590A13 latch (near), L bracket + dowels + thumb screw (far); 3D, manual, BOM (2026-12-13).
-- [ ] Lift-out 2D: redraw E7 (drop-in joint), F2 (rail holes), F9 (left near saddle: dowels + latch tab), F10 (bridges → L bracket); SKUs pending: Ø8×20 dowels, M6 thumb screw, M6 flush press-fit nut for 3mm Al, 304 angle 2×2×¼.
+- [x] Lift-out 2D: E7, F2 (end details), F9 View D, F10 redrawn (2026-12-13).
+- [ ] Lift-out SKUs pending (user sourcing): Ø8×20 + Ø8×12 dowels, M6 thumb screw ≈12mm, M6 flush press-fit nut for 3mm Al (+ its hole size → F2 Detail F), 304 angle 2×2×¼, 304 sheet 3mm, M4×8 button-head, M3×10 pan-head + nyloc.
 - [ ] Re-send the frame-resize cascade (2026-12-13): overview, construction, walkway, lighttrap, water (film-plane-mechanism sent).
 - [ ] Rail-brake seat SKUs pending: 304 angle 1½ × ¾ × ⅛in (1 ft), M4 18-8 threaded rod (1 ft), M4×10 flat-heads (2026-12-13).
 - [ ] E5 View A still shows the rail brake schematically (Section A-A/B-B are to the drawing).

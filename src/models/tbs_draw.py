@@ -306,7 +306,7 @@ def ruby_draw_latch_1590a13(name, x, y, z, along="z", asign=1, normal="x", nsign
     keeper = [box(f"{name} keeper", 2, 15, -11, 11, 0, 1.6), box(f"{name} keeper catch", 12.5, 15, -9, 9, 1.6, 5)]
     if part == "keeper":                              # the half on the part that comes away (emit it separately)
         return "\n".join(keeper)
-    out = (keeper if part == "all" else []) + [box(f"{name} body base", -40, -2, -11.7, 11.7, 0, 2)]
+    out = (keeper if part == "all" else []) + [box(f"{name} body base", -43, -2, -11.7, 11.7, 0, 2)]
     lever = [(-6, 2), (-34, 2), (-40, 5), (-44, 10), (-42, 12.7), (-34, 9.5), (-8, 9.5), (-6, 6)]
     pts = []
     for u, w in lever:

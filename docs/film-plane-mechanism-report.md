@@ -101,9 +101,9 @@ Each corner connects through a **304 stainless corner gusset** — a flat ¼" L-
 
 ![Sheet E6 — Frame + ACM ↔ rod end ↔ X-slide connection detail](assets/film-plane-e6.png)
 
-Sheet E7 sections the universal joint itself — the yokes, the cross/trunnion, and the factory boot — showing how the two angular axes (tilt + swing) both pass through the one joint.
+Sheet E7 shows how the depth rails mount: the right rails run fixed wall to wall, and each left rail splits into a fixed stub and a removable section that lifts out for transport.
 
-![Sheet E7 — Universal-joint sections (yokes, cross, boot)](assets/film-plane-e7.png)
+![Sheet E7 — Rail mounting and the left-rail transport lift-out](assets/film-plane-e7.png)
 
 ### 4.4 Cross-Slide Load Case
 
@@ -145,21 +145,21 @@ Sheets F1–F12 take each corner-mechanism part to shop-buildable detail — cut
 The color assembly/mechanism views come first; the monochrome single-part dimensional layouts close the set (Sheets F4–F9 are the pure single-part fab sheets).
 
 - **Sheet F1 — Corner assembly:** the exploded build sequence and the full corner fastener schedule.
-- **Sheet F2 — Depth rail:** 3×1½" 6061-T6 U-channel (Grainger 795M51) cut list — 6 pieces from 4 sticks, with the pin and countersunk screw holes.
+- **Sheet F2 — Depth rail:** 3×1½" 6061-T6 U-channel (Grainger 795M51) cut list — 6 pieces from 4 sticks, with the dowel, keeper-clip, press-nut and countersunk screw holes.
 - **Sheet F3 — Acetal skate:** the tapped Ø10 axles (M6 flat-head flush in the plate, circlip on the free end) + the 6061 carriage-plate hole coordinates.
 - **Sheet F4 — Cross-slide parts:** the Z (tilt) and X (swing) 304 flat bars, the brass gib, the UHMW pads and the J1 spacer.
 - **Sheet F7 — Corner gusset:** the laser-cut ¼" 304 flat L-plate profile + drilling layout with hole coordinates — the U-joint mount (lies flat on the frame back, bolts to both frame members).
 - **Sheet F8 — Frame weldment:** the 2×2×⅛" 6061 angle frame to scale, the 4 corner welds (the only joints), and the member section with ACM backing.
 - **Sheet F5 — X + Z carriages:** the notched X block and open-U Z block, slots, J2 weld and lever tapping.
 - **Sheet F6 — Hanger plate:** the 3/8in 304 plate with the spin-bushing bore.
-- **Sheet F9 — Wall-seat saddle (ICP-11):** the A36 weldment (back-plate, seat, upstand, gusset) and exterior plate.
-- **Sheet F10 — Left-rail drop-in hardware:** the bolted 304 joint bridges, locating pin, far flange and exterior plate.
+- **Sheet F9 — Wall-seat saddle (ICP-11):** the A36 weldment (back-plate, seat, upstand, gusset), exterior plate, and the left drop-in seat variant (dowels + latch tab).
+- **Sheet F10 — Left-rail lift-out hardware:** the 304 L bracket (dowels + thumb screw), the latch keeper clip, the far flange and exterior plate.
 - **Sheet F11 — BR combined corner plate:** plate, walkway shelf + upstand, the tapped BR rail seat, exterior plate.
 - **Sheet F12 — Corner clevis U:** a 36mm ring of 2×2×0.18in 304 tube with one wall cut off — the bolt hole and base screws.
 
 ![Sheet F1 — Corner assembly (exploded) + fastener schedule](assets/film-plane-f1.png)
 
-![Sheet F2 — Depth rail: 3×1½" 6061-T6 U-channel cut list (6 pieces) + pin and countersunk screw holes](assets/film-plane-f2.png)
+![Sheet F2 — Depth rail: 3×1½" 6061-T6 U-channel cut list (6 pieces) + dowel, clip and screw holes](assets/film-plane-f2.png)
 
 ![Sheet F3 — Acetal skate: tapped Ø10 axles + 6061 carriage-plate hole coordinates](assets/film-plane-f3.png)
 
@@ -175,7 +175,7 @@ The color assembly/mechanism views come first; the monochrome single-part dimens
 
 ![Sheet F9 — Wall-seat saddle (ICP-11): A36 weldment front + side, exterior plate](assets/film-plane-f9.png)
 
-![Sheet F10 — Left-rail drop-in hardware: bolted 304 bridges, locating pin, far flange](assets/film-plane-f10.png)
+![Sheet F10 — Left-rail lift-out hardware: 304 L bracket, keeper clip, far flange](assets/film-plane-f10.png)
 
 ![Sheet F11 — BR combined corner plate: film rail + walkway right beam](assets/film-plane-f11.png)
 
@@ -239,7 +239,7 @@ See the **[Master Shopping List, filtered to the film-plane system](master-shopp
 
 Each of the **8 rail ends** anchors to the container — **4 of them** with a standalone **IBC-style wall-seat saddle** (a back-plate + horizontal seat the rail end rests on + triangular gusset, dims reused from the IBC frame wall seats, **through-bolted with a 4-bolt pattern to an exterior wall plate**), and **the 2 bottom-right ends (BR, near + far)** with a **combined corner plate shared with the right walkway** (see below), and **the 2 far-left ends** on the pivot post (the rear-corner attachment, §4.4). The container shell carries the lateral rigidity, so no cross-cage is needed. The wall is one 1.6mm corrugated sheet, so every wall through-bolt (M12×70 on the saddles, M12×75 on the far-left flanges) carries a steel **crush sleeve** (1in OD × 0.188in wall) that fills the corrugation hollow behind the exterior plate; without it the bolt preload would collapse the corrugation. Each sleeve is cut to the hollow measured on the purchased container (the shared detail and check are in [Walkway §3.1](walkway-report.md#31-cantilever-bracket-design)). The saddles cost ~110mm of carriage travel at each end, which the design does not need. The rails run the full width **saddle-to-saddle** (Yd 0 → C_WID).
 
-**Right vs left.** The **right** rails (TR + BR) are **permanently bolted** into place. Each **left** rail (TL + BL) is split near the pivot post: a fixed **stub** (about 272mm) stays anchored at the pivot post and far wall, and the **removable section** (about 2,090mm) drops onto its near-wall saddle seat, held by **two M8 flat-head screws** (Sheet F9), and onto the stub through a bolted 304 bridge and locating pin (Sheet E7). The removal section is to allow the hinge panel to swing for transportation.
+**Right vs left.** The **right** rails (TR + BR) are **permanently bolted** into place. Each **left** rail (TL + BL) is split near the pivot post: a fixed **stub** (about 272mm) stays anchored at the pivot post and far wall, and the **removable section** (about 2,090mm) lifts out with no tools so the hinge panel can swing for transport. Its near end drops onto two Ø8 dowels in the saddle seat and a 1590A13 draw latch pulls it down (Sheet F9 View D). Its far end sits in a 304 L bracket under the stub, located by two dowels and tied by an M6 thumb screw from the cargo-door side (Sheets E7, F10).
 
 **Combined corner plate.** At each bottom-right corner (near and far) the film plane and the right walkway terminate at the same wall station, so a single **10mm combined corner plate** seats both — the **bottom film rail (BR) on a 150mm seat** and the **right walkway long beam on a 70mm seat** — bolted through the wall with a shared interior/exterior plate pair. The BR rail has **no separate wall-seat saddle** at these corners and no end flange: its end butts the plate and two M8 flat-heads screw it down to the seat (Sheet F11). The plate is single-sourced in the overview generator (`fp_combined_corner_plate`) and reused by both the film-plane and walkway 3D models; the film-plane model draws the combined plate at the BR corners. See [Walkway Report](walkway-report.md) §4.3.
 
@@ -253,7 +253,7 @@ The muslin is cut to the **washable tray area** (<!-- BEGIN fact:muslin_cut_widt
 
 See [Muslin Magnetic Mount — Mechanism Design](film-clamp-mechanism-report.md) for the specification, parts list and drawing (Sheet E9).
 
-**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$3,594<!-- END costing:film-total -->**
+**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$3,618<!-- END costing:film-total -->**
 *Excludes fasteners and fabrication labor.*
 
 ### 7.3 Local SoCal Metal Sourcing

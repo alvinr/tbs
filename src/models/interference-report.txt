@@ -1,4 +1,4 @@
-routing-sources-sha: 8dddfaf57351
+routing-sources-sha: b5e91f647b40
 model=film-plane-mechanism  pipes=368 solids=532  interferences=0
 pipe-on-pipe crossings=20
   PIPE  J1 screw M8 flat-head (plate → spacer, flush

@@ -1038,6 +1038,7 @@ PARTS: list[Part] = [
          datasheet="eng-specs/grainger-5uy75.pdf"),
     Part("fp-spin-bushing", "Flanged sleeve bearing, moisture-resistant acetal, 3/8in shaft × 1/2in OD × 3/8in, 5/8in × 1/16in flange", "bearings-motion",
          "film", 4, "ea", 5.71, 5.71, "McMaster-Carr", part_no="2705T55", url="https://www.mcmaster.com/2705T55/",
+         datasheet="eng-specs/2705T55_Moisture-Resistant Dry-Running Flanged Sleeve Bearing.pdf",
          spec="One per corner, pressed into the 3/8in 304 hanger plate's Ø12.7 bore: the U-joint INPUT stub turns in it (the twist axis); flange = thrust face against the input yoke. Acetal won't swell in the wet zone (nylon does); no copper alloy near the cyanotype chemistry. Rating 32 lb @ 120 rpm is a continuous-running PV figure — the stub only turns while a pose is set; bearing stress at 2× load ≈ 430 psi. Upgrade path: PEEK 6627K415 ($15.41, 290 lb)."),
     Part("fp-stub-collar", "3/8in set-screw shaft collar (McMaster 6462K14) — U-joint input-stub axial retention", "bearings-motion",
          "film", 4, "ea", 3, 8, "McMaster-Carr", part_no="6462K14", url="https://www.mcmaster.com/6462K14/",

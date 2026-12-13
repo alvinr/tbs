@@ -227,11 +227,11 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.22 — Close the two bottom **1590A13 draw latches** on each strip (from inside).
 - [ ] 1.3.23 — Close the two **span draw latches** on each strip (from the door side).
 - [ ] 1.3.24 — Check the EPDM seals at the chamfer, lip and strip ends are seated.
-- [ ] 1.3.25 — Lower each **left removable rail section** (BL, TL) onto its dowels — near end on the saddle seat, far end on the L bracket.
-- [ ] 1.3.26 — Hand-tighten each near-end **thumb screw** from the cargo-door side (through the saddle seat's side gusset).
-- [ ] 1.3.27 — Hand-tighten each far-end **thumb screw** from the cargo-door side.
-- [ ] 1.3.28 — Check the film plane is square and planar to datum.
-- [ ] 1.3.29 — Refit the **left walkway** and the door-end near-deck lift-out.
+- [ ] 1.3.25 — Refit the **left walkway** and the door-end near-deck lift-out.
+- [ ] 1.3.26 — Lower each **left removable rail section** (BL, TL) onto its dowels — near end on the saddle seat, far end on the L bracket.
+- [ ] 1.3.27 — Hand-tighten each near-end **thumb screw** from the cargo-door side (through the saddle seat's side gusset; TL from a step stool on the walkway).
+- [ ] 1.3.28 — Hand-tighten each far-end **thumb screw** up through the L bracket's bottom leg (check the rail's tapped hole is lined up first; TL from a step stool on the walkway).
+- [ ] 1.3.29 — Check the film plane is square and planar to datum.
 - [ ] 1.3.30 — Un-pin the **revolving drum**.
 - [ ] 1.3.31 — Do the dark-adaptation check (§1.4.5).
 
@@ -522,11 +522,11 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 
 - [ ] 4.3.1 — Park the **drum** in its closed position.
 - [ ] 4.3.2 — Pin its rotation.
-- [ ] 4.3.3 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] 4.3.4 — Unscrew each far-end **thumb screw** (cargo-door side) until it clears the rail web.
-- [ ] 4.3.5 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web.
-- [ ] 4.3.6 — Lift each **left removable rail section** straight up off its dowels.
-- [ ] 4.3.7 — Stow the **rails** clipped to the near wall.
+- [ ] 4.3.3 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
+- [ ] 4.3.4 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
+- [ ] 4.3.5 — Lift each **left removable rail section** straight up off its dowels.
+- [ ] 4.3.6 — Stow the **rails** clipped to the near wall.
+- [ ] 4.3.7 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] 4.3.8 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] 4.3.9 — Lift each **strip** off its chamfer.
 - [ ] 4.3.10 — Stow both **strips** inside.
@@ -643,11 +643,11 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.13 — Drain the **cooler reservoir** completely.
 - [ ] 5.5.14 — Unplug and stow the **cooler's cord**.
 - [ ] 5.5.15 — Open switch 3, the **Circuit-E disconnect**.
-- [ ] 5.5.16 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] 5.5.17 — Unscrew each far-end **thumb screw** (cargo-door side) until it clears the rail web.
-- [ ] 5.5.18 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web.
-- [ ] 5.5.19 — Lift each **left removable rail section** straight up off its dowels.
-- [ ] 5.5.20 — Stow the **rails** clipped to the near wall.
+- [ ] 5.5.16 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
+- [ ] 5.5.17 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
+- [ ] 5.5.18 — Lift each **left removable rail section** straight up off its dowels.
+- [ ] 5.5.19 — Stow the **rails** clipped to the near wall.
+- [ ] 5.5.20 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] 5.5.21 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] 5.5.22 — Lift each **strip** off its chamfer.
 - [ ] 5.5.23 — Stow both **strips** strapped inside.

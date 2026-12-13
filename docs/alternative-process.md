@@ -614,11 +614,11 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 
 - [ ] A4.3.1 — Park the **drum** in its closed position.
 - [ ] A4.3.2 — Pin its rotation.
-- [ ] A4.3.3 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] A4.3.4 — Unscrew each far-end **thumb screw** (cargo-door side) until it clears the rail web.
-- [ ] A4.3.5 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web.
-- [ ] A4.3.6 — Lift each **left removable rail section** straight up off its dowels.
-- [ ] A4.3.7 — Stow the **rails** clipped to the near wall.
+- [ ] A4.3.3 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
+- [ ] A4.3.4 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
+- [ ] A4.3.5 — Lift each **left removable rail section** straight up off its dowels.
+- [ ] A4.3.6 — Stow the **rails** clipped to the near wall.
+- [ ] A4.3.7 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] A4.3.8 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] A4.3.9 — Lift each **strip** off its chamfer.
 - [ ] A4.3.10 — Stow both **strips** inside.
@@ -740,11 +740,11 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.13 — Drain the **cooler reservoir** completely.
 - [ ] A5.5.14 — Unplug and stow the **cooler's cord**.
 - [ ] A5.5.15 — Open switch 3, the **Circuit-E disconnect**.
-- [ ] A5.5.16 — Lift out the **left walkway** and the door-end near-deck section.
-- [ ] A5.5.17 — Unscrew each far-end **thumb screw** (cargo-door side) until it clears the rail web.
-- [ ] A5.5.18 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web.
-- [ ] A5.5.19 — Lift each **left removable rail section** straight up off its dowels.
-- [ ] A5.5.20 — Stow the **rails** clipped to the near wall.
+- [ ] A5.5.16 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
+- [ ] A5.5.17 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
+- [ ] A5.5.18 — Lift each **left removable rail section** straight up off its dowels.
+- [ ] A5.5.19 — Stow the **rails** clipped to the near wall.
+- [ ] A5.5.20 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] A5.5.21 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] A5.5.22 — Lift each **strip** off its chamfer.
 - [ ] A5.5.23 — Stow both **strips** strapped inside.

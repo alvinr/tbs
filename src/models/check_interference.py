@@ -744,7 +744,7 @@ _SANCTIONED_BOLT = [
     ("Seat thumb screw", None, "FLOATING",
      "left-rail near-end thumb screw through the seat side gusset into the tapped web of the removable rail — outside the structural solid set"),
     ("Rail joint thumb screw", None, "FLOATING",
-     "left-rail lift-out thumb screw through the L bracket into the tapped web of the removable rail — rail + bracket are outside the structural solid set"),
+     "left-rail lift-out thumb screw up through the L bracket into the tapped bottom flange of the removable rail — rail + bracket are outside the structural solid set"),
     ("Rod end shank", "Rod end body", "EDGE",
      "the ½-20 shank is the rod end's own threaded stem — it grows out of the eye housing (one forged part), not a bolt through a plate edge"),
     ("Rod end shank", None, "FLOATING",

@@ -33,7 +33,7 @@ import generate_walkway_model as wm   # walkway builders (Phase 1)          # ru
 import tbs_draw as draw                          # shared drawing/material primitives
 import generate_corridor_water_panel as cp    # IBC corridor deep-box frame + tote restraint (beams) — reused verbatim
 
-TAGS = ["Corners", "Film Plane", "Pinhole", "Context", "Movement", "Shell", "Plane Tilt", "Plane Swing", "Plane Combo", "Labels"]
+TAGS = ["Corners", "Rails", "Film Plane", "Pinhole", "Context", "Movement", "Shell", "Plane Tilt", "Plane Swing", "Plane Combo", "Labels"]
 
 # Sketchfab identity — stamped on every --send (force_name) so the model never re-uploads blank.
 # Values are the ones already carried in the live .skp's `sketchfab` attribute dict (stable UID).
@@ -184,17 +184,26 @@ def _lever(axis, x, y, z, into, thread, arm):
         p = [x, y, z]; p[i] = min(a, b)
         return ("cyl", p[0], p[1], p[2], r, abs(b - a), None, C_STEEL, axis)
     o = lambda d: f - into * d
-    hub = seg(o(0), o(FP_LOCK_LEVER_HUB_H), FP_LOCK_LEVER_HUB_D / 2)
+    PADDLE_T, TIP_R = 8, 4
+    R = FP_LOCK_LEVER_HUB_D / 2
+    hub = seg(o(0), o(FP_LOCK_LEVER_HUB_H - PADDLE_T), R)
+    hub = hub[:7] + (cp.C_HANDLE,) + hub[8:]
     ax, sgn = arm
     k = "xyz".index(ax)
-    lo = [x, y, z]; dims = [0, 0, 0]
-    lo[i] = min(o(FP_LOCK_LEVER_HUB_H - 8), o(FP_LOCK_LEVER_HUB_H)); dims[i] = 8
-    lo[k] = (x, y, z)[k] + min(0, sgn * FP_LOCK_LEVER_ARM); dims[k] = FP_LOCK_LEVER_ARM
     j = 3 - i - k
-    lo[j] = (x, y, z)[j] - 5; dims[j] = 10
+    D = FP_LOCK_LEVER_ARM - TIP_R                        # hub centre → tip-arc centre
+    al = math.acos((R - TIP_R) / D)
+    ring = ([(R * math.cos(t), R * math.sin(t)) for t in [al + (2 * math.pi - 2 * al) * n / 24 for n in range(25)]] +
+            [(D + TIP_R * math.cos(t), TIP_R * math.sin(t)) for t in [-al + 2 * al * n / 12 for n in range(13)]])
+    c3 = (x, y, z)
+    pts = []
+    for u, v in ring:                                    # u along the arm, v across it — one hub + paddle outline
+        p3 = list(c3); p3[k] += sgn * u; p3[j] += v
+        pts.append(tuple(p3[m] for m in range(3) if m != i))
+    paddle = ("prism", min(o(FP_LOCK_LEVER_HUB_H - PADDLE_T), o(FP_LOCK_LEVER_HUB_H)), None, None, pts, PADDLE_T, None, cp.C_HANDLE, axis)
     eps = 1 if (i, k, j) in ((0, 1, 2), (1, 2, 0), (2, 0, 1)) else -1   # e_i × e_k = eps · e_j
     arrow = ("arrow", (x, y, z), None, None, (i, -into, FP_LOCK_LEVER_HUB_H + 2, k, j, into * sgn * eps, sgn), 30, None, None, None)
-    return [seg(f, f + into * thread, 3.0), hub, ("box", lo[0], lo[1], lo[2], dims[0], dims[1], dims[2], cp.C_HANDLE, None), arrow]
+    return [seg(f, f + into * thread, 3.0), hub, paddle, arrow]
 
 
 def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
@@ -482,6 +491,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
 
     # ── SKATE + CAM RAIL-BRAKE — captured Ø32 rollers / Ø10 axles / Ø20 keepers / carriage plate +
     # retainer bolts + cam-clamp (5128A63). SINGLE source shared with the Movement scene. ──
+    mech0 = len(P)                                       # rails + seats above; the corner mechanism below
     P.extend(corner_skate_parts(cx, zc, fz, cin, ty, f" {tag}"))
 
     # ── mechanism, inboard: Z slide (tilt) → X slide (swing) → U-joint → the FILM-PLANE CORNER ──
@@ -517,6 +527,8 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         P.append(emit_slide(f"Output stub 3/8 (U-joint → corner plate) {tag}", sp["output_stub"]))
     P.append(emit_slide(f"Corner plate 304 SS (U-joint mount — angle frame → U-joint) {tag}", sp["corner_plate"]))
     P.extend(emit_slide(f"Frame-corner bolt M6 J5 (angle frame → corner plate) {tag}", fb) for fb in sp["frame_bolts"])
+    if keep in ("mech", "rails"):                        # standalone model: mechanism vs rails on separate tags
+        return "\n".join(P[mech0:] if keep == "mech" else P[:mech0])
     if keep != "all":
         # the transport lift-out = the REMOVABLE rail section + its welded bridge (both carry "REMOVABLE"
         # in the part NAME); everything else (stub, carriage/skate/U-joint, support brackets, gussets,
@@ -536,13 +548,20 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     return "\n".join(P)
 
 
+CORNER_ARGS = [("BL", X_L, PZ0, PZ_HB_BOT, +1, "L"),   # bottom-left  — web-vertical (weight), drop-in
+               ("BR", X_R, PZ0, PZ_HB_BOT, -1, "R"),   # bottom-right — web-vertical (weight), flanged (IBC plate)
+               ("TL", X_L, PZ1, PZ_HB_TOP, +1, "L"),   # top-left     — web-vertical guide, drop-in
+               ("TR", X_R, PZ1, PZ_HB_TOP, -1, "R")]   # top-right    — web-vertical guide, flanged
+
+
 def corners():
-    P = [
-        corner("BL", X_L, PZ0, PZ_HB_BOT, +1, "L"),   # bottom-left  — web-vertical (weight), drop-in
-        corner("BR", X_R, PZ0, PZ_HB_BOT, -1, "R"),   # bottom-right — web-vertical (weight), flanged (IBC plate)
-        corner("TL", X_L, PZ1, PZ_HB_TOP, +1, "L"),   # top-left     — web-vertical guide, drop-in
-        corner("TR", X_R, PZ1, PZ_HB_TOP, -1, "R"),   # top-right    — web-vertical guide, flanged
-    ]
+    """The four corner MECHANISMS (skate, carriage, cross-slides, rod end, gusset, locks) — no rails."""
+    return "\n".join(corner(*a, keep="mech") for a in CORNER_ARGS)
+
+
+def rails():
+    """The four depth rails + seats, bridges and saddles the corners ride on, and a faint floor."""
+    P = [corner(*a, keep="rails") for a in CORNER_ARGS]
     # faint floor so the rails read as mounted structure (no ceiling slab — it hides the plane in the Overview)
     P.append(draw.ruby_box("Floor", X_L - 250, 0, -12, (X_R - X_L) + 500, FP_Y + 250, 12, color=C_STEEL, alpha=0.05))
     return "\n".join(P)
@@ -1167,6 +1186,7 @@ def generate_ruby():
     mv = {c: movement(c, two_way=(c in MOVEMENT_TWO_WAY)) for c in mv_corners}
     comps = [
         draw.component("Corners", "Corners", corners()),
+        draw.component("Rails", "Rails", rails()),
         draw.component("Film Plane", "Film Plane", film_plane()),
         draw.component("Pinhole", "Pinhole", pinhole()),
         draw.component("Context (walkway + IBC cantilever/beams)", "Context", context()),
@@ -1176,7 +1196,7 @@ def generate_ruby():
     body = "\n".join(comps)
     tags_ruby = "\n".join(f'  model.layers.add("{t}") unless model.layers["{t}"]' for t in TAGS)
     keep = "[" + ", ".join(f'"{t}"' for t in TAGS) + "]"
-    show = ["Corners", "Film Plane", "Pinhole"]
+    show = ["Corners", "Rails", "Film Plane", "Pinhole"]
     show_ctx = show + ["Context"]
     # ONE Movement scene framing all four corner demos (2×2 grid: left column @X_L, right column display-
     # shifted to MV_TARGET_X). Centre on the grid mid-point, wide enough to hold all four + their motion.
@@ -1185,6 +1205,7 @@ def generate_ruby():
     iso = [
         ("Overview", show_ctx, (2400, FP_Y - 700, CH / 2, 9500)),
         ("Corner detail", show, (X_L, FP_Y, PZ0 + 30, 620)),
+        ("Corner mechanisms", ["Corners"], ((X_L + X_R) / 2, FP_Y_PARK, CH / 2, 7800)),
         ("Movement", ["Movement"], (mv_cx, FP_Y + 250, CH / 2, 4400)),
         # Whole-plane tilt / swing — the clickable rigid plane (with all 4 corner mechanisms) at the
         # container-depth MIDDLE, inside a ceiling-less shell.
@@ -1201,8 +1222,8 @@ def generate_ruby():
         cam = f"[{draw.mm(tgt[0])}, {draw.mm(tgt[1])}, {draw.mm(tgt[2])}, {draw.mm(tgt[3])}]"
         return f'["{n}", {tg}, {cam}]'
     # Overview + Corner detail come first; Movement + the two Whole-plane scenes are created AFTER Swing (top)
-    iso_first_ruby = "[" + ", ".join(scene_lit(*s) for s in iso[:2]) + "]"
-    iso_last_ruby = "[" + ", ".join(scene_lit(*s) for s in iso[2:]) + "]"
+    iso_first_ruby = "[" + ", ".join(scene_lit(*s) for s in iso[:3]) + "]"
+    iso_last_ruby = "[" + ", ".join(scene_lit(*s) for s in iso[3:]) + "]"
     show_ruby = "[" + ", ".join(f'"{t}"' for t in show) + "]"
     lbl_show_ruby = "[" + ", ".join(f'"{t}"' for t in show + ["Labels"]) + "]"
 

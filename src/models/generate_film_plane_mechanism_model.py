@@ -149,7 +149,9 @@ def _rod_end_parts(jx, jz, cin, ty, T, hy0, hy1):
              ("Rod end ball race (extended)", cyl(jx - FP_ROD_END_BALL_W / 2, yc, jz, FP_ROD_END_RACE_OD / 2, FP_ROD_END_BALL_W, C_STEEL, "x")),
              ("Rod end spacer", cyl(jx - gap, yc, jz, 6.5, gap - FP_ROD_END_BALL_W / 2, C_STEEL, "x")),
              ("Rod end spacer", cyl(jx + FP_ROD_END_BALL_W / 2, yc, jz, 6.5, gap - FP_ROD_END_BALL_W / 2, C_STEEL, "x")),
-             ("Rod end bolt 1/2in (on the tilt axis)", cyl(jx - FP_CLEVIS_W / 2 - 8, yc, jz, FP_ROD_END_BOLT_D / 2, FP_CLEVIS_W + 22, C_STEEL, "x")),
+             ("Rod end bolt 1/2-13 x 2-3/4 (on the tilt axis)", cyl(jx - FP_CLEVIS_W / 2, yc, jz, FP_ROD_END_BOLT_D / 2, 69.85, C_STEEL, "x")),
+             ("Rod end bolt head 1/2-13 hex", ("hex", jx - FP_CLEVIS_W / 2 - 7.95, yc, jz, 19.05, 7.95, None, C_STEEL, "x")),
+             ("Rod end bolt locknut 1/2-13 nylon-insert", ("hex", jx + FP_CLEVIS_W / 2, yc, jz, 19.05, 15.1, None, "#6A6A72", "x")),
              ("Rod end clevis U (2x2 304 tube ring, one wall cut off)", ("uprism", None, None, jz - FP_CLEVIS_LEN / 2,
                   [(jx - FP_CLEVIS_W / 2, y0), (jx + FP_CLEVIS_W / 2, y0), (jx + FP_CLEVIS_W / 2, y0 + FP_CLEVIS_W),
                    (jx + gap, y0 + FP_CLEVIS_W), (jx + gap, y0 + FP_CLEVIS_T), (jx - gap, y0 + FP_CLEVIS_T),
@@ -564,7 +566,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     P.append(emit_slide(f"Horizontal X slide rail (SWING, purple; J2 welded to the Z carriage) {tag}", sp["purple"]))
     if sp.get("rod_end"):
         P.extend(emit_slide(f"{lbl} {tag}", q) for lbl, q in joint_side(sp) + frame_side(sp))
-        P.append(emit_slide(f"{sp['rod_end'][2][0]} {tag}", sp["rod_end"][2][1], alpha=0.35))
+        P.append(emit_slide(f"{sp['rod_end'][2][0]} {tag}", sp["rod_end"][2][1], alpha=0.6))
     else:
         P.append(emit_slide(f"U-joint output yoke (Belden SSNBUJ750x3/8KB) {tag}", sp["ujoint_out"]))
         P.append(emit_slide(f"U-joint input yoke (Belden SSNBUJ750x3/8KB) {tag}", sp["ujoint_in"]))

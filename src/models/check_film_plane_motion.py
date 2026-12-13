@@ -34,10 +34,12 @@ RUBY = r'''
 require 'json'
 m = Sketchup.active_model
 out = []
+demo_tags = ["Movement", "Shell", "Plane Tilt", "Plane Swing", "Plane Combo", "Corner Display", "Labels"]
 walk = lambda { |ents, t|
   ents.each { |e|
     next unless e.is_a?(Sketchup::Group) || e.is_a?(Sketchup::ComponentInstance)
     next if e.respond_to?(:hidden?) && e.hidden?
+    next if demo_tags.include?(e.layer.name)          # demo copies (whole-plane DCs may sit posed) — not the real corners
     tt = t * e.transformation
     sub = e.is_a?(Sketchup::Group) ? e.entities : e.definition.entities
     pts = []

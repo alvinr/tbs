@@ -1,5 +1,5 @@
 routing-sources-sha: d0352df39acd
-model=film-plane-mechanism  pipes=96 solids=532  interferences=0
+model=film-plane-mechanism  pipes=86 solids=532  interferences=0
 pipe-on-pipe crossings=2
   PIPE  Z-bar screw M6 flat-head (bar → spacer, flus
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4574,2268,197)  centerline 11mm < 16mm
@@ -16,7 +16,9 @@ cables through an electrical part=0
 unsupported spans (>500mm)=0 new, 0 allowlisted
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 9  (0 OPEN, 9 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 11  (2 OPEN, 9 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+  EDGE      Rod end bolt 1/2in (on the tilt axis) (3 axis X  D13  edge 6.5mm < 19mm  in Rod end spacer (349,255)      [OPEN]
+  EDGE      Rod end bolt 1/2in (on the tilt axis) BL axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BL             [OPEN]
   EDGE      FP combined beam TEK screw (near)        axis X  D6  edge 3.3mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
   EDGE      FP combined beam TEK screw (far)         axis X  D6  edge 3.3mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
   EDGE      Foot→plate bolt M12                      axis X  D12  edge 6.0mm < 18mm  in Foot plate                    [OK] short vertical anchor bolt — AABB axis/edge artifact; nominal edge = 25mm ≥ 1.5·D both ways ((IBC_FOOT_PLATE−PCD)/2 in X, IBC_FOOT_TAB/2 in Yd)

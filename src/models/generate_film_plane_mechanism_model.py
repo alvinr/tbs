@@ -127,6 +127,54 @@ def channel_v(name, cx, zc, y0, ylen, tag, cin, alpha=None):
 
 
 C_GIB = "#B8963E"   # brass-tipped gib
+# EVALUATION (2026-12-12): corners listed here use a super-swivel rod end (McMaster 6960T25) in place of the Belden
+# U-joint + spin bushing + collar + keyed stubs. The bolt through the ball lies on the TILT axis (rotation about it is
+# unlimited); the ±32.5° ball cone only has to take swing (+ twist) — max 28.0° over every on-rail pose.
+ROD_END_CORNERS = {"BL"}
+RE_EYE_OD, RE_HOUSING_T = 38.1, 11.5              # datasheet 6960T251: eye Ø1.500in, housing 0.4531in
+RE_BALL_OD, RE_BALL_W = 28.6, 31.75               # ball Ø1.125in, ball (extended races) 1.250in wide
+RE_RACE_OD = 19.0                                 # extended-race OD (est — the datasheet gives no figure; it passes the boot's 14mm opening stretched)
+RE_THREAD_D, RE_THREAD_START, RE_CTR_LEN = 12.7, 25.4, 66.7   # ½-20; thread from 1.000in to 2.625in off the ball centre
+RE_BOOT_D, RE_BOOT_W = 43.4, 39.1                 # cover 2435N203: Ø1.71in × 1.54in — sets the clevis ear gap
+RE_EAR_T, RE_EAR_H = 6.35, 36                     # ¼in 304 clevis ears (welded to the corner gusset)
+C_ROD_END = "#9A9AA2"
+C_BOOT = "#222226"
+
+
+def _rod_end_parts(jx, jz, cin, ty, T, hy0, hy1):
+    """Rod-end corner: (joint-side parts [ride the X carriage], frame-side parts [turn with the plane], boot)."""
+    yc = hy0 - 35                                     # ball centre: thread passes through the hanger, jam nut behind it
+    gap = RE_BOOT_W / 2                               # ear inner faces — the boot's side collars sit on the ball ends
+    cyl = lambda x0, y0, z0, r, ln, col, ax: ("cyl", x0, y0, z0, r, ln, None, col, ax)
+    joint = [("Rod end body 6960T25 (eye housing)", cyl(jx - RE_HOUSING_T / 2, yc, jz, RE_EYE_OD / 2, RE_HOUSING_T, C_ROD_END, "x")),
+             ("Rod end shank neck", cyl(jx, yc + RE_EYE_OD / 2, jz, 8.5, RE_THREAD_START - RE_EYE_OD / 2, C_ROD_END, "y")),
+             ("Rod end shank 1/2-20 (threads through the hanger)", cyl(jx, yc + RE_THREAD_START, jz, RE_THREAD_D / 2, RE_CTR_LEN - RE_THREAD_START, C_ROD_END, "y")),
+             ("Rod end jam nut 1/2-20", cyl(jx, hy1, jz, 11, 7.9, C_STEEL, "y"))]
+    frame = [("Rod end ball (turns with the plane on its bolt)", cyl(jx - RE_HOUSING_T / 2, yc, jz, RE_BALL_OD / 2, RE_HOUSING_T, C_STEEL, "x")),
+             ("Rod end ball race (extended)", cyl(jx - RE_BALL_W / 2, yc, jz, RE_RACE_OD / 2, RE_BALL_W, C_STEEL, "x")),
+             ("Rod end spacer", cyl(jx - gap, yc, jz, 6.5, gap - RE_BALL_W / 2, C_STEEL, "x")),
+             ("Rod end spacer", cyl(jx + RE_BALL_W / 2, yc, jz, 6.5, gap - RE_BALL_W / 2, C_STEEL, "x")),
+             ("Rod end bolt 1/2in (on the tilt axis)", cyl(jx - gap - RE_EAR_T - 6, yc, jz, 6.35, 2 * (gap + RE_EAR_T) + 18, C_STEEL, "x"))]
+    for sgn in (-1, 1):                               # clevis ears: ¼in 304, welded to the corner gusset's back face
+        x0 = jx + sgn * gap if sgn > 0 else jx - gap - RE_EAR_T
+        frame.append(("Rod end clevis ear 304", ("box", x0, ty + T, jz - RE_EAR_H / 2, RE_EAR_T, (yc + 15) - (ty + T), RE_EAR_H, C_STEEL, None)))
+    boot = ("Rod end boot 2435N203 (neoprene)", cyl(jx - RE_BOOT_W / 2, yc, jz, RE_BOOT_D / 2, RE_BOOT_W, C_BOOT, "x"))
+    return joint, frame, boot
+
+
+def joint_side(sp):
+    """Parts that ride the X carriage (no rotation): rod-end body/shank/nut, or the U-joint input half."""
+    if sp.get("rod_end"):
+        return sp["rod_end"][0]
+    return [("U-joint input yoke", sp["ujoint_in"]), ("Input stub 3/8", sp["input_stub"]),
+            ("Spin bushing 3/8in", sp["spin_bush"]), ("Shaft collar 3/8in", sp["collar"])]
+
+
+def frame_side(sp):
+    """Parts that turn with the plane: rod-end ball/bolt/clevis, or the U-joint output half + output stub."""
+    if sp.get("rod_end"):
+        return sp["rod_end"][1]
+    return [("U-joint output yoke", sp["ujoint_out"]), ("Output stub 3/8", sp["output_stub"])]
 
 
 def _lever(axis, x, y, z, into, thread, arm):
@@ -242,6 +290,9 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
                                        (CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_P0),
                                        (CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_P0 + CORNER_PLATE_HOLE_SP))],
     }
+    corner_id = ("B" if is_bot else "T") + ("L" if cin > 0 else "R")
+    if corner_id in ROD_END_CORNERS:
+        parts["rod_end"] = _rod_end_parts(jx, jz, cin, ty, T, hy0, hy1)
     if zc is not None:                                   # J1 spacer: carriage plate → green way, over their shared Z span
         kz = zc + CD_BOT / 2 - HB_T - 10
         pl = (kz + CARRIAGE_PLATE_KEEPER_EDGE - CARRIAGE_PLATE_H, kz + CARRIAGE_PLATE_KEEPER_EDGE)
@@ -444,13 +495,18 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     # (hoisted to the top of corner() so the TR saddle can cope to the input stub).
     P.append(emit_slide(f"Vertical Z slide rail (TILT, green) {tag}", sp["green"]))
     P.append(emit_slide(f"Horizontal X slide rail (SWING, purple; J2 welded to the Z carriage) {tag}", sp["purple"]))
-    P.append(emit_slide(f"U-joint output yoke (Belden SSNBUJ750x3/8KB) {tag}", sp["ujoint_out"]))
-    P.append(emit_slide(f"U-joint input yoke (Belden SSNBUJ750x3/8KB) {tag}", sp["ujoint_in"]))
-    P.append(emit_slide(f"Input stub 3/8 (X slide → U-joint) {tag}", sp["input_stub"]))
-    P.append(emit_slide(f"Spin bushing 3/8in flanged polymer (input stub turns in the hanger) {tag}", sp["spin_bush"]))
+    if sp.get("rod_end"):
+        P.extend(emit_slide(f"{lbl} {tag}", q) for lbl, q in joint_side(sp) + frame_side(sp))
+        P.append(emit_slide(f"{sp['rod_end'][2][0]} {tag}", sp["rod_end"][2][1], alpha=0.35))
+    else:
+        P.append(emit_slide(f"U-joint output yoke (Belden SSNBUJ750x3/8KB) {tag}", sp["ujoint_out"]))
+        P.append(emit_slide(f"U-joint input yoke (Belden SSNBUJ750x3/8KB) {tag}", sp["ujoint_in"]))
+        P.append(emit_slide(f"Input stub 3/8 (X slide → U-joint) {tag}", sp["input_stub"]))
+        P.append(emit_slide(f"Spin bushing 3/8in flanged polymer (input stub turns in the hanger) {tag}", sp["spin_bush"]))
     P.append(emit_slide(f"X-carriage hanger 304 3/8in plate (spin bushing → X carriage) {tag}", sp["hanger"]))
     P.extend(emit_slide(f"Hanger bolt M5 flat-head (countersunk) → X carriage {tag}", hb) for hb in sp["hanger_bolts"])
-    P.append(emit_slide(f"Shaft collar 3/8in 6462K14 (retains the input stub) {tag}", sp["collar"]))
+    if not sp.get("rod_end"):
+        P.append(emit_slide(f"Shaft collar 3/8in 6462K14 (retains the input stub) {tag}", sp["collar"]))
     P.append(emit_slide(f"X (swing) carriage (on the purple bar) {tag}", sp["x_carriage"]))
     P.append(emit_slide(f"Z (tilt) carriage (on the green bar) {tag}", sp["z_carriage"]))
     P.extend(emit_slide(f"X (swing) carriage lock lever M6 {tag}", t) for t in sp["x_lock"])
@@ -459,7 +515,8 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
     P.append(emit_slide(f"Z-bar spacer J1 (carriage plate → green bar) {tag}", sp["z_spacer"]))
     P.extend(emit_slide(f"J1 screw M8 flat-head (plate → spacer, flush) {tag}", q) for q in sp.get("j1_screws", []))
     P.extend(emit_slide(f"Z-bar screw M6 flat-head (bar → spacer, flush) {tag}", q) for q in sp.get("zbar_screws", []))
-    P.append(emit_slide(f"Output stub 3/8 (U-joint → corner plate) {tag}", sp["output_stub"]))
+    if not sp.get("rod_end"):
+        P.append(emit_slide(f"Output stub 3/8 (U-joint → corner plate) {tag}", sp["output_stub"]))
     P.append(emit_slide(f"Corner plate 304 SS (U-joint mount — angle frame → U-joint) {tag}", sp["corner_plate"]))
     P.extend(emit_slide(f"Frame-corner bolt M6 J5 (angle frame → corner plate) {tag}", fb) for fb in sp["frame_bolts"])
     if keep != "all":
@@ -658,10 +715,7 @@ def movement(corner="BL", two_way=False):
         *[emit_slide(f"X (swing) carriage lock lever M6 (Movement {corner})", t) for t in sp["x_lock"] + sp["spin_lock"]],
         emit_slide(f"X-carriage hanger 304 (Movement {corner})", sp["hanger"], alpha=GHOST),
         *[emit_slide(f"Hanger bolt M5 (Movement {corner})", hb, alpha=GHOST) for hb in sp["hanger_bolts"]],
-        emit_slide(f"U-joint input yoke (Movement {corner})", sp["ujoint_in"], alpha=GHOST),
-        emit_slide(f"Input stub 3/8 (X slide → U-joint) (Movement {corner})", sp["input_stub"], alpha=GHOST),
-        emit_slide(f"Spin bushing (Movement {corner})", sp["spin_bush"], alpha=GHOST),
-        emit_slide(f"Shaft collar (Movement {corner})", sp["collar"], alpha=GHOST),
+        *[emit_slide(f"{lbl} (Movement {corner})", q, alpha=GHOST) for lbl, q in joint_side(sp)],
     ]
     # PANEL (corner plate + frame + ACM) — relative to the U-joint-centre pivot so it TILTS about the U-joint;
     # the 304 corner plate + frame bolt (shared parts, offset -pivot) live HERE so they stay bolted through the tilt.
@@ -675,8 +729,7 @@ def movement(corner="BL", two_way=False):
     vlbl = "left" if cin > 0 else "right"
     panel = [
         emit_slide(f"304 SS corner plate (Movement {corner})", sp["corner_plate"], -px, -py, -pz),
-        emit_slide(f"Output stub 3/8 (U-joint → corner plate) (Movement {corner})", sp["output_stub"], -px, -py, -pz),
-        emit_slide(f"U-joint output yoke (Movement {corner})", sp["ujoint_out"], -px, -py, -pz),
+        *[emit_slide(f"{lbl} (Movement {corner})", q, -px, -py, -pz) for lbl, q in frame_side(sp)],
         draw.ruby_box(f"ACM film-panel corner — partial ghost (Movement {corner})", ax0 - px, FP_Y - py, az0 - pz, plen, 4, plen, color=C_PANEL, alpha=0.30),
         draw.ruby_box(f"Film frame 2x2 6061 — {hlbl} upstand (Movement {corner})", ax0 - px, yperp - py, hz_up - pz, plen, AL, AT, color=C_FRAME),
         draw.ruby_box(f"Film frame 2x2 6061 — {hlbl} in-plane leg (Movement {corner})", ax0 - px, yin - py, hz_in - pz, plen, AT, AL, color=C_FRAME),
@@ -812,9 +865,8 @@ def plane_frame(px, pz, yc):
         t = f"({int(fcx)},{int(fz)})"
         # U-joint + stubs + shaft support + frame bolt + corner plate — SHARED (corner_slide_parts), offset -centre
         sp = corner_slide_parts(cx, fcx, fz, cin, isb, yc, zc)
-        for key, lbl in (("ujoint_out", "U-joint output yoke"), ("output_stub", "Output stub 3/8"),
-                         ("corner_plate", "304 SS corner plate")):
-            P.append(emit_slide(f"{lbl} {t}", sp[key], -px, -yc, -pz))
+        for lbl, q in frame_side(sp) + [("304 SS corner plate", sp["corner_plate"])]:
+            P.append(emit_slide(f"{lbl} {t}", q, -px, -yc, -pz))
         P.extend(emit_slide(f"Frame-corner bolt M6 J5 {t}", fb, -px, -yc, -pz) for fb in sp["frame_bolts"])
     return "\n".join(P)
 
@@ -861,9 +913,8 @@ def plane_joint(cx, fcx, fz, zc, cin, isb, yc):
     frame-corner travel X/Y/Z without turning; the output yoke turns with the frame, so the joint stays whole)."""
     sp = corner_slide_parts(cx, fcx, fz, cin, isb, yc, zc)
     t = f"({int(fcx)},{int(fz)})"
-    return "\n".join(emit_slide(f"{lbl} {t}", sp[key]) for key, lbl in (
-        ("ujoint_in", "U-joint input yoke"), ("input_stub", "Input stub 3/8"), ("spin_bush", "Spin bushing 3/8in"), ("collar", "Shaft collar 3/8in"),
-        ("hanger", "X-carriage hanger 304"), ("x_carriage", "X (swing) carriage"))) + "\n" + "\n".join(
+    return "\n".join(emit_slide(f"{lbl} {t}", q) for lbl, q in joint_side(sp) + [
+        ("X-carriage hanger 304", sp["hanger"]), ("X (swing) carriage", sp["x_carriage"])]) + "\n" + "\n".join(
         [emit_slide(f"Hanger bolt M5 {t}", hb) for hb in sp["hanger_bolts"]]
         + [emit_slide(f"X (swing) carriage lock lever M6 {t}", q) for q in sp["x_lock"]]
         + [emit_slide(f"X-carriage hanger spin lock (none) {t}", q) for q in sp["spin_lock"]])

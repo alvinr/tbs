@@ -54,16 +54,19 @@ walk.call(m.entities, Geom::Transformation.new)
 '''
 
 TAGS = ("TL", "TR", "BL", "BR")
-DEMO = re.compile(r"Movement|whole plane|\(\d+,\d+\)|LABEL|Labels", re.I)
+DEMO = re.compile(r"Movement|whole plane|\(\d+,\d+\)|LABEL|Labels|Rod end boot", re.I)
 FRAME_SHARED = re.compile(r"^(Film frame 2x2|Film-plane ACM|Film Plane Screen)")
-FRAME_CORNER = re.compile(r"^(Corner plate|Output stub|Frame-corner bolt|U-joint output yoke)")
-JOINT = re.compile(r"^(U-joint|Input stub|Spin bushing|Shaft collar|X-carriage hanger|Hanger bolt|X \(swing\) carriage)")
+FRAME_CORNER = re.compile(r"^(Corner plate|Output stub|Frame-corner bolt|U-joint output yoke|Rod end (ball|spacer|bolt|clevis))")
+JOINT = re.compile(r"^(U-joint|Input stub|Spin bushing|Shaft collar|X-carriage hanger|Hanger bolt|X \(swing\) carriage|Rod end (body|shank|jam))")
 ZCAR = re.compile(r"^(Z \(tilt\) carriage|Horizontal X)")
 DESIGNED = [("Output stub", "U-joint"),        # the U-joint flexes about the output stub by design
             ("Corner plate", "U-joint"),       # its output yoke turns WITH the plate (1mm gap); only the input half stays put
             ("U-joint output yoke", "U-joint input yoke"),   # the two yokes flex about the joint centre
             ("Z (tilt) carriage", "Vertical Z"), ("Z (tilt) carriage", "Z-bar spacer"),   # the Z carriage rides its way
-            ("Z (tilt) carriage", "Z-bar screw")]   # flush flat-heads in the bar face it rides over (the box test ignores its open U)
+            ("Z (tilt) carriage", "Z-bar screw"),
+            ("Rod end ball", "Rod end body"), ("Rod end bolt", "Rod end body"), ("Rod end ball race", "Rod end body"),   # the ball turns inside its housing (the ±32.5° cone is checked analytically)
+            ("Rod end spacer", "Rod end body"), ("Rod end bolt", "X-carriage hanger"),
+            ("Rod end ball", "Rod end shank")]   # a Ø28.6 sphere spinning on its own bolt axis; the neck starts 19.05 off-centre (4.75mm clear) — the box test can't see round   # flush flat-heads in the bar face it rides over (the box test ignores its open U)
 REGION = 450                                   # mm around the U-joint centre that can meet this corner's frame
 
 
@@ -131,7 +134,7 @@ def designed(a, b):
 
 
 def check_corner(parts, tag, mode, tol, poses):
-    uj = [p for p in parts if p["n"].startswith("U-joint") and tag_of(p["n"]) == tag and "boot" not in p["n"]]
+    uj = [p for p in parts if (p["n"].startswith("U-joint") or p["n"].startswith("Rod end ball")) and tag_of(p["n"]) == tag and "boot" not in p["n"]]
     if not uj:
         return None
     C = [(min(p["mn"][i] for p in uj) + max(p["mx"][i] for p in uj)) / 2 for i in range(3)]

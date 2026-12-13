@@ -69,7 +69,7 @@ W = C_WID   # interior width = optical axis = focal length
 H = C_HGT   # interior height
 from tbs_constants import WALL_T
 from tbs_constants import (FP_LIFT_PIN_D, FP_LIFT_NEAR_PIN_YD, FP_LIFT_NEAR_THUMB_YD, FP_LIFT_L_T, FP_LIFT_L_YD, FP_LIFT_FAR_PIN_YD, FP_LIFT_THUMB_YD,
-                           FP_LIFT_NEAR_PIN_L, FP_LIFT_FAR_PIN_L, FP_LIFT_NEAR_LEG_T, FP_LIFT_NEAR_LEG_L, FP_LIFT_NEAR_LEG_H, FP_LIFT_THUMB_Z, FP_LIFT_NEAR_THUMB_Z,
+                           FP_LIFT_NEAR_PIN_L, FP_LIFT_FAR_PIN_L, FP_LIFT_NEAR_LEG_T, FP_LIFT_NEAR_LEG_L, FP_LIFT_NEAR_LEG_H, FP_LIFT_THUMB_Z,
                            FP_LIFT_THUMB_HEAD_D, FP_LIFT_THUMB_L, FP_CORNER_SEAT_T)
 from tbs_constants import CONTAINER_WALL_SHEET_T, WALL_SLEEVE_OD, WALL_SLEEVE_ID
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_STEEL
@@ -1121,7 +1121,7 @@ def transport_elev(ax):
     yl = spt + FP_LIFT_NEAR_THUMB_YD
     ax.add_patch(Polygon([(2 * spt, rz0), (2 * spt + FP_LIFT_NEAR_LEG_L, rz0), (2 * spt, rz0 + FP_LIFT_NEAR_LEG_H * zs)], closed=True,
                          fc=C_STEEL, ec=OUT, lw=0.9, alpha=0.55, zorder=8))  # side leg (welded on the seat)
-    ax.plot([yl], [rz0 + FP_LIFT_NEAR_THUMB_Z * zs], marker="o", ms=6.5, mfc="#2A2A2A", mec=OUT, mew=0.6, zorder=12)                               # thumb-screw knob
+    ax.plot([yl], [rz0 + FP_LIFT_THUMB_Z * zs], marker="o", ms=6.5, mfc="#2A2A2A", mec=OUT, mew=0.6, zorder=12)                               # thumb-screw knob
     # pinhole-wall SADDLE — interior seat/gusset (Yd 0) + EXTERIOR plate + 2 M12 through-bolts (heads OUTSIDE, nuts inside)
     _rect(ax, 0, rz0 - 36, spt, (rz1 - rz0) + 42, C_STEEL, z=3)
     ax.add_patch(plt.Rectangle((-24, rz0 - 30), 8, (rz1 - rz0) + 52, fc=C_STEEL, ec=OUT, lw=0.9, zorder=4))
@@ -2341,7 +2341,7 @@ def sheet_f2():
 
     # ── DETAILS — the left REMOVABLE's two ends, web face, true scale ──
     remL = LEFT_CUT_YD - FP_CORNER_SEAT_PLATE_T
-    def _rem_detail(rect, title, x0, x1, holes, web=None, web_z=None):
+    def _rem_detail(rect, title, x0, x1, holes, web=None):
         ax = fig.add_axes(rect); ax.set_aspect("equal"); ax.axis("off")
         ax.set_xlim(x0 - 20, x1 + 40); ax.set_ylim(-46, D + 26)
         xa, xb = max(x0, 0), min(x1, remL)
@@ -2358,7 +2358,7 @@ def sheet_f2():
             ax.plot([x] * 2, [-6 - 8 * k, t + 4], **WIT)
             draw_dim_h(ax, min(ref, x), max(ref, x), -6 - 8 * k, f"{abs(x - ref):g}mm", fs=4.6, font=FONT, above=False, offset=3)
         if web:
-            wz = web_z or nut_z
+            wz = nut_z
             draw_circle(ax, web, wz, 3, lw=0.9, color=OUT, zorder=6)
             draw_circle(ax, web, wz, 2.5, lw=0.5, color=OUT, zorder=6)                       # tapped: major + minor
             ax.plot([web] * 2, [wz, D + 8], **WIT)
@@ -2367,9 +2367,9 @@ def sheet_f2():
         ax.set_title(title, fontsize=6.6, fontweight="bold", color=OUT, loc="left", **FONT)
         return ax
     nh = [(d, FP_LIFT_PIN_D + 0.2, "dwl") for d in FP_LIFT_NEAR_PIN_YD]
-    axN = _rem_detail([0.18, 0.265, 0.36, 0.15], "DETAIL N — REMOVABLE near end (true scale)", -10, 90, nh, web=FP_LIFT_NEAR_THUMB_YD, web_z=FP_LIFT_NEAR_THUMB_Z)
+    axN = _rem_detail([0.18, 0.265, 0.36, 0.15], "DETAIL N — REMOVABLE near end (true scale)", -10, 90, nh, web=FP_LIFT_NEAR_THUMB_YD)
     leader(axN, FP_LIFT_NEAR_PIN_YD[1], t, 100, D - 6, grp_txt["dwl"].replace(" THRU", "\nTHRU").split(" (")[0] + "\n(2 near + 2 far)", ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axN, FP_LIFT_NEAR_THUMB_YD + 3, FP_LIFT_NEAR_THUMB_Z + 3, 100, 22, "M6×1 tapped THRU the web\n(thumb screw, as Detail F)", ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axN, FP_LIFT_NEAR_THUMB_YD + 3, FP_LIFT_THUMB_Z + 3, 100, 22, "M6×1 tapped THRU the web\n(thumb screw, as Detail F)", ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG)
     fh = [(remL + y, FP_LIFT_PIN_D + 0.2, "dwl") for y in FP_LIFT_FAR_PIN_YD]
     axF = _rem_detail([0.58, 0.265, 0.36, 0.15], "DETAIL F — REMOVABLE cut end (true scale)", remL - 80, remL + 10, fh, web=remL + FP_LIFT_THUMB_YD)
     leader(axF, remL + FP_LIFT_THUMB_YD + 3, nut_z + 3, remL + 24, D - 4, "M6×1 tapped THRU the 3.3mm web\n(Ø5.0 drill) — the thumb screw\nthreads straight into the rail", ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG)
@@ -2868,13 +2868,13 @@ def sheet_f9():
     axD.add_patch(Rectangle((0, ze - FP_CORNER_SEAT_T), proj, FP_CORNER_SEAT_T, fc="white", ec=OUT, lw=0.8, zorder=3))      # seat (edge)
     axD.add_patch(Rectangle((0, ze), pt, FP_RAIL_WEB, fc="white", ec=OUT, lw=0.8, zorder=3))                               # upstand (edge)
     axD.add_patch(Polygon([(pt, ze), (pt + FP_LIFT_NEAR_LEG_L, ze), (pt, ze + FP_LIFT_NEAR_LEG_H)], closed=True, fc="white", ec=OUT, lw=1.3, zorder=5))
-    hx_, hz_ = FP_LIFT_NEAR_THUMB_YD, ze + FP_LIFT_NEAR_THUMB_Z
+    hx_, hz_ = FP_LIFT_NEAR_THUMB_YD, ze + FP_LIFT_THUMB_Z
     draw_circle(axD, hx_, hz_, 3.3, lw=1.0, color=OUT, zorder=6)
     axD.plot([hx_] * 2, [hz_, ze - FP_CORNER_SEAT_T - 6], **WIT)
     draw_dim_h(axD, pt, pt + FP_LIFT_NEAR_LEG_L, ze - FP_CORNER_SEAT_T - 18, f"{FP_LIFT_NEAR_LEG_L}mm", fs=4.8, font=FONT, above=False, offset=4)
     draw_dim_h(axD, pt, hx_, ze - FP_CORNER_SEAT_T - 6, f"{hx_ - pt:g}mm", fs=4.6, font=FONT, above=False, offset=3)
     draw_dim_v(axD, -8, ze, ze + FP_LIFT_NEAR_LEG_H, f"{FP_LIFT_NEAR_LEG_H}mm", fs=4.8, font=FONT)
-    draw_dim_v(axD, hx_ + 14, ze, hz_, f"{FP_LIFT_NEAR_THUMB_Z}mm", fs=4.6, font=FONT, right=True)
+    draw_dim_v(axD, hx_ + 14, ze, hz_, f"{FP_LIFT_THUMB_Z}mm", fs=4.6, font=FONT, right=True)
     axD.plot([hx_, hx_ + 14], [hz_] * 2, **WIT)
     axD.text(pt + FP_LIFT_NEAR_LEG_L + 6, ze + 4, "weld: bottom (outer side only)\n+ the upstand edge", fontsize=4.6, color=DIM, **FONT)
     axD.text(-30, ze + FP_LIFT_NEAR_LEG_H + 8, "side gusset, from the cargo-door side", fontsize=5.4, fontweight="bold", color=OUT, **FONT)
@@ -3101,7 +3101,7 @@ def sheet_f10():
     scr_w = CW / 2 + lt                                      # M6 screw line = the flange centerline
     pins = [c0 + y for y in FP_LIFT_FAR_PIN_YD]
     scrs = [c0 + y for y in FP_BRIDGE_SCREW_YD_BOT]
-    thumb, thumb_z = c0 + FP_LIFT_THUMB_YD, 26 + lt          # thumb hole above the L's underside (3D: botf + 26)
+    thumb, thumb_z = c0 + FP_LIFT_THUMB_YD, FP_LIFT_THUMB_Z + lt  # thumb hole above the L's underside
 
     def lplan(ax):                                           # horizontal leg, seen from above
         _outline(ax, [(0, 0), (LL, 0), (LL, hw), (0, hw)])

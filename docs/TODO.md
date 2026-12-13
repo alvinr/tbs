@@ -60,8 +60,8 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
       together. U-joint on the 2in frame-leg centreline (FP_UJ_INSET 25, stub through the leg + corner plate) — the
       film window stays clear. Side band 56, purple gap 62, bottom raise 95 → frame 4186×1997; ways X 375 / Z 510 (rail-depth limit take-up 291 / 444).
       Motion check: centred 0; worst-case only the IBC retaining bars at 40°+28°. Image = muslin 4146×1957 (87 sq ft, 20mm inset).
-- [ ] Review 3D + 2D together; then save film-plane-mechanism.skp and re-send overview, construction, walkway,
-      lighttrap, water (all reuse the corner).
+- [x] Review 3D + 2D together; then save film-plane-mechanism.skp and re-send overview, construction, walkway,
+      lighttrap, water (all reuse the corner) — done 2026-12-13.
 - [x] Muslin cut to the frame (20mm inset, 2026-12-12); image size + FOV + area + chemistry derive from it.
 - [x] Pose table + CLAUDE.md on the image size (2026-12-12).
 - [ ] Pinhole X/Z re-centre on the image (X 375–4509, centre X2442 — unchanged by the 2026-12-13 clearance resize) once the frame is final.
@@ -84,7 +84,7 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [ ] Transport STORAGE for the two removable left rail sections (~2.08m each, TL + BL): find a place + design the clips/cradle (the manual says "stow clipped to the near wall" — no location or hardware designed yet) (2026-12-13).
 - [x] LEFT rails tool-free lift-out: dowels + 1590A13 latch (near), L bracket + dowels + thumb screw (far); 3D, manual, BOM (2026-12-13).
 - [x] Lift-out 2D: E7, F2 (end details), F9 View D, F10 redrawn (2026-12-13).
-- [ ] Re-send the frame-resize cascade (2026-12-13): overview, construction, walkway, lighttrap, water (film-plane-mechanism sent).
+- [x] Re-send the frame-resize + left-rail lift-out cascade — done 2026-12-13 (all 11 models current, pushed to Sketchfab).
 - [ ] Rail-brake seat SKUs pending: 304 angle 1½ × ¾ × ⅛in (1 ft), M4 18-8 threaded rod (1 ft), M4×10 flat-heads (2026-12-13).
 - [ ] E5 View A still shows the rail brake schematically (Section A-A/B-B are to the drawing).
 - [ ] Optional: ask Aurora for a stainless high-misalignment rod end (HXAM is ±20° — too little) to replace the zinc 6960T25.

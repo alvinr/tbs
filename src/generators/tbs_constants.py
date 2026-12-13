@@ -181,37 +181,44 @@ XSLIDE_STROKE   = 300   # specified linear cross-slide travel per axis (mm) — 
 # Cross-slide flat bar — 304 SS 1/4"x1-1/2" (parts.py fp-cross-slide):
 XSLIDE_BAR_W = 38.1    # cross-slide flat-bar width (mm) = 1-1/2"
 XSLIDE_BAR_T = 6.35    # cross-slide flat-bar thickness (mm) = 1/4"
-XSLIDE_Z_BAR_LEN = 510 # Z (tilt) slide bar cut length (mm) — 444mm max Z take-up inside the rail-depth combined limit (worst 40°+17°) + the 54mm carriage + its rest offset outside the film edge
-XSLIDE_X_BAR_LEN = 375 # X (swing) slide bar cut length (mm) — 291mm max X take-up inside the rail-depth combined limit (worst ~8°+27.5°) + the 60mm carriage + its ~15mm rest gap to the Z carriage
+XSLIDE_Z_BAR_LEN = 530 # Z (tilt) slide bar cut length (mm) — max Z take-up inside the rail-depth combined limit (worst 40°+17°) + the 54mm carriage + the rest-end stop room + a free-end stop
+XSLIDE_X_BAR_LEN = 390 # X (swing) slide bar cut length (mm) — max X take-up inside the rail-depth combined limit (worst ~8°+27.5°) + the 60mm carriage + its ~15mm rest gap to the Z carriage + a free-end stop
 XSLIDE_UHMW_T = 3.2    # UHMW self-lube pad thickness (mm, 1/8") between carriage and bar bearing faces
 XSLIDE_GIB_W  = 12.7   # adjustable gib width (mm) — ½ × ¼in 360 brass flat (McMaster 8954K411), on one bar edge
 XSLIDE_GIB_T  = 6.35   # gib thickness (mm) = 1/4"
 XSLIDE_CARR_WALL = 8   # cross-slide carriage wall thickness (mm) around the bar
 # Corner KINEMATIC clearance (2026-12-12): the frame turns about each corner's U-joint, so every part that does
 # not turn with it (green Z bar + Z carriage, purple X bar + X carriage) sits OUTSIDE the frame's swept footprint
-# for full tilt AND full swing together — sized + gated by src/models/check_film_plane_motion.py.
-FP_FRAME_SIDE_CLR  = 56   # frame side edge inboard of the skate carriage line (mm) — the green Z bar + Z carriage live here
-FP_FRAME_BOT_RAISE = 95   # film BOTTOM edge above RAIL_OFF_BOT (mm) — the bottom purple X bar + X carriage live under it, above the walkway
-FP_XBAR_GAP        = 62   # film top/bottom edge → near face of the purple X bar (mm) — clears the frame sweep at tilt+swing
+# for full tilt AND full swing together — sized + gated by src/models/check_film_plane_motion.py. Sized 2026-12-13 for
+# >=10mm worst-case clearance (box test, both take-up modes): covers the skate's +/-4mm float in its rail, frame
+# squareness, deflection and thermal growth. The whole moving corner (frame, rod end, X carriage, purple bar,
+# Z carriage) follows the frame edge; skates, green bars, rails and walkway stay put.
+FP_FRAME_SIDE_CLR  = 62   # frame side edge inboard of the skate carriage line (mm) — the green Z bar + Z carriage live here; >=10mm to the green bar at full swing
+FP_FRAME_BOT_RAISE = 107  # film BOTTOM edge above RAIL_OFF_BOT (mm) — the bottom purple X bar + X carriage live under it, above the walkway; >=10mm to the walkway cantilever plates at 40° tilt + 16° swing
+FP_FRAME_TOP_DROP  = 12   # frame TOP edge below FP_FILM_TOP (mm) — symmetric with the bottom, so the image centre (and the pinhole) don't move
+FP_XBAR_GAP        = 65   # film top/bottom edge → near face of the purple X bar (mm) — >=10mm to the frame sweep at tilt+swing
+FP_ZSTOP_ROOM      = 13   # green bar beyond the Z carriage's rest end (mm) — room for the rest-end stop screw (bar end stays 2.9mm above the BR grating)
+FP_STOP_EDGE       = 9    # stop set-screw centre from its bar end (mm): M6 set screw through the 6.35mm bar, 2.5mm proud on the pad side
+FP_STOP_PROUD      = 8 - 6.35  # M6×8 cup-point set screw through the 6.35mm bar: 1.65mm proud into the carriage pad's path, flush behind (mm)
 XSLIDE_CARR_LEN    = 60   # cross-slide carriage length along its bar (mm)
 J2_FILLET          = 6    # J2 fillet-weld leg (mm) — 6 since locks C2 put W/2 on each bottom corner (E10 C4): the purple X way welded all round to the Z carriage inboard face (304, 308L filler)
 FP_UJ_INSET        = 25   # U-joint centre inboard of the frame corner, both ways (mm) — on the 2in frame leg's centreline; the stub passes through the frame in-plane leg + the corner plate, leaving the film window clear
 FP_RAIL_X_R_TRIM   = 25   # right rail line pulled 25mm inboard of FP_X_R to clear the IBC frame (mm)
 FP_CARRIAGE_INSET  = FP_RAIL_FLANGE // 2 + 14  # 33 — skate carriage line, inboard of the rail centre (mm)
-FP_FRAME_X_L = FP_X_L + FP_CARRIAGE_INSET + FP_FRAME_SIDE_CLR                       # 349 — film-frame LEFT edge X
-FP_FRAME_X_R = FP_X_R - FP_RAIL_X_R_TRIM - FP_CARRIAGE_INSET - FP_FRAME_SIDE_CLR    # 4535 — film-frame RIGHT edge X
-FP_FRAME_Z0  = RAIL_OFF_BOT + FP_FRAME_BOT_RAISE                                    # 255 — film-frame BOTTOM edge Z
-FP_FRAME_Z1  = FP_FILM_TOP                                                          # 2252 — film-frame TOP edge Z
-FP_FRAME_W   = FP_FRAME_X_R - FP_FRAME_X_L                                          # 4186 — film-frame outer width
-FP_FRAME_H   = FP_FRAME_Z1 - FP_FRAME_Z0                                            # 1997 — film-frame outer height
+FP_FRAME_X_L = FP_X_L + FP_CARRIAGE_INSET + FP_FRAME_SIDE_CLR                       # 355 — film-frame LEFT edge X
+FP_FRAME_X_R = FP_X_R - FP_RAIL_X_R_TRIM - FP_CARRIAGE_INSET - FP_FRAME_SIDE_CLR    # 4529 — film-frame RIGHT edge X
+FP_FRAME_Z0  = RAIL_OFF_BOT + FP_FRAME_BOT_RAISE                                    # 267 — film-frame BOTTOM edge Z
+FP_FRAME_Z1  = FP_FILM_TOP - FP_FRAME_TOP_DROP                                      # 2240 — film-frame TOP edge Z
+FP_FRAME_W   = FP_FRAME_X_R - FP_FRAME_X_L                                          # 4174 — film-frame outer width
+FP_FRAME_H   = FP_FRAME_Z1 - FP_FRAME_Z0                                            # 1973 — film-frame outer height
 # The IMAGE is the sensitized muslin, face-mounted on the ACM inside the frame — the frame's in-plane leg + the
 # magnet strip set its inset. FP_W/FP_H stay the RAIL span (rails, pinhole X); the image is FP_IMAGE_*.
 MUSLIN_FRAME_INSET = 20                                                    # frame outer edge → muslin edge, all four sides (mm)
-MUSLIN_CUT_W = FP_FRAME_W - 2 * MUSLIN_FRAME_INSET                         # 4146 — muslin cut width = image width
-MUSLIN_CUT_H = FP_FRAME_H - 2 * MUSLIN_FRAME_INSET                         # 1957 — muslin cut height = image height
+MUSLIN_CUT_W = FP_FRAME_W - 2 * MUSLIN_FRAME_INSET                         # 4134 — muslin cut width = image width
+MUSLIN_CUT_H = FP_FRAME_H - 2 * MUSLIN_FRAME_INSET                         # 1933 — muslin cut height = image height
 FP_IMAGE_W, FP_IMAGE_H = MUSLIN_CUT_W, MUSLIN_CUT_H                        # active image (mm)
-FP_IMAGE_X_L = FP_FRAME_X_L + MUSLIN_FRAME_INSET                           # 369 — image left edge X
-FP_IMAGE_X_R = FP_FRAME_X_R - MUSLIN_FRAME_INSET                           # 4515 — image right edge X
+FP_IMAGE_X_L = FP_FRAME_X_L + MUSLIN_FRAME_INSET                           # 375 — image left edge X
+FP_IMAGE_X_R = FP_FRAME_X_R - MUSLIN_FRAME_INSET                           # 4509 — image right edge X
 # Input-stub SPIN bearing (2026-12-12): the U-joint's input stub turns freely in the hanger, so each corner is a
 # full 3-axis pivot (cross pins = tilt + swing, stub spin = the in-plane twist combined tilt + swing needs).
 FP_HANGER_W = 44.45          # 304 hanger plate width (mm)
@@ -231,7 +238,7 @@ UJOINT_ANGLE  = 45     # max operating angle per side (deg)
 # (UJOINT_ANGLE) stays below ~43° inside this range, so it never binds. Values are the 0.5° grid limit; the
 # film_plane_poses.py gate recomputes them from the exact pose and fails if they drift.
 MAX_SWING_AT_FULL_TILT = 17.0   # max swing (°) at MAX_TILT_DEG
-MAX_TILT_AT_FULL_SWING = 6.5    # max tilt (°) at MAX_SWING_DEG
+MAX_TILT_AT_FULL_SWING = 7.0    # max tilt (°) at MAX_SWING_DEG
 UJOINT_STUB_OD = 9.53  # 3/8" 304 stub-shaft OD (mm) — matches bore (parts.py fp-stub-shaft)
 # RETENTION (J3/J4): 3/8" KEYWAY bore (3/32×3/64 key) + set screw — the stub is keyed (anti-rotation)
 # and the joint's set screw locks it axially. Needle-bearing, stainless, 45° confirmed (2026-08-13).
@@ -1434,7 +1441,7 @@ MUSLIN_TRAY_CLEAR = 50                                                       # w
 MUSLIN_YD_NEAR = PROC_TRAY_DRAIN_YD + PROC_TRAY_SUMP_D + MUSLIN_TRAY_CLEAR   # = 230mm — clears the sump well (Yd80..180)
 MUSLIN_YD_FAR  = MUSLIN_YD_NEAR + MUSLIN_CUT_H                               # = 2187mm — the frame-sized muslin laid flat from the near edge
 assert MUSLIN_CUT_W <= PROC_TRAY_W - 2 * MUSLIN_TRAY_CLEAR and MUSLIN_YD_FAR <= PROC_TRAY_YD_FAR - MUSLIN_TRAY_CLEAR, "muslin no longer washes flat in the tray"
-MUSLIN_AREA_SQFT = round(MUSLIN_CUT_W * MUSLIN_CUT_H / 1e6 * 10.7639)       # = 87 sq ft (captured print)
+MUSLIN_AREA_SQFT = round(MUSLIN_CUT_W * MUSLIN_CUT_H / 1e6 * 10.7639)       # = 86 sq ft (captured print)
 
 # ── Muslin magnetic mount (2026-12-02; replaces the 58 nylon spring clamps + HDPE filler, which could not
 # reach the muslin: it is cut to the tray and sits ~70mm inside the frame) ──

@@ -12,8 +12,8 @@ in the [Pinhole Disc Holder](pinhole-disc-holder-report.md) carrier. Focus is se
 travel ([Film Plane Report](film-plane-mechanism-report.md)). Why the exposure drops is derived in
 [Lens vs Pinhole Exposure](lens-vs-pinhole-exposure.md).
 
-**Camera:** f = <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm (pinhole to the film racked fully back), pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->); active image <!-- BEGIN fact:film_plane_width_mm -->4,146<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->mm
-(<!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'5"<!-- END fact:film_plane_height_ftin -->). Cyanotype baseline (Ware New Cyanotype on muslin, full sun): ~30–45 min.
+**Camera:** f = <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm (pinhole to the film racked fully back), pinhole Ø <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm (f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->); active image <!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm
+(<!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin -->). Cyanotype baseline (Ware New Cyanotype on muslin, full sun): ~30–45 min.
 
 ---
 
@@ -246,7 +246,7 @@ A biconvex or plano-convex crown-glass lens of ~1,400mm focal length can be made
 
 ## 8. Materials for the Lens Image
 
-The pinhole's <!-- BEGIN fact:image_area_sqft -->87<!-- END fact:image_area_sqft --> sq ft image forces a material that can be coated or tiled at mural scale — hence cyanotype on
+The pinhole's <!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft --> sq ft image forces a material that can be coated or tiled at mural scale — hence cyanotype on
 muslin. A lens projects a cone that lands as one circle about 479mm across (Nikkor-T\*ED 1200mm at 3.4 m, §7.1).
 That fits on **a single standard sheet**, so the materials ruled out for the full plane on cost, seams and handling
 come back into play — from silver-gelatin RC paper through X-ray film to sheet film. Their specifications, spectral
@@ -305,7 +305,7 @@ at f/64.
 
 An ideal lens images a flat subject plane onto a flat image plane: a wall at 3.4 m is sharp everywhere on the
 flat muslin. What limits a real lens is its **image circle** and its **off-axis aberrations** (field curvature,
-astigmatism), which grow quickly at this camera's <!-- BEGIN fact:fov_h_deg -->86<!-- END fact:fov_h_deg -->° × <!-- BEGIN fact:fov_v_deg -->47<!-- END fact:fov_v_deg -->° field. That is why every option above is a central
+astigmatism), which grow quickly at this camera's <!-- BEGIN fact:fov_h_deg -->85<!-- END fact:fov_h_deg -->° × <!-- BEGIN fact:fov_v_deg -->47<!-- END fact:fov_v_deg -->° field. That is why every option above is a central
 medallion.
 
 ### 9.2 Illumination Falloff — cos⁴
@@ -394,7 +394,7 @@ a grid of sharp windows over a dark or pinhole ground.
 
 | | Pinhole | Nikkor-T\*ED 1200mm | Telescope objective | Fresnel lens |
 |---|---|---|---|---|
-| Coverage | ~<!-- BEGIN fact:image_area_sqft -->87<!-- END fact:image_area_sqft --> sq ft (active) | Ø ~479mm circle | Ø ~200–250mm circle | ~600mm square |
+| Coverage | ~<!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft --> sq ft (active) | Ø ~479mm circle | Ø ~200–250mm circle | ~600mm square |
 | Sharpness | <!-- BEGIN fact:pinhole_resolution_lpmm -->0.58<!-- END fact:pinhole_resolution_lpmm --> lp/mm at ∞ | 15–25+ lp/mm | 20–40 lp/mm on axis | 2–8 lp/mm |
 | Depth of field | Deep, no focus plane; near subjects soften | f/32: **0.49 m** at 3.4 m | Similar at the same f-number | Shallow, soft |
 | Cyanotype exposure, wide open | ~30–45 min | 1.2–1.8 sec (f/18, 3.4 m) | 0.37–0.55 sec (f/10, 4.2 m) | 0.27–0.41 sec (f/8, 3.5 m) |

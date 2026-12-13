@@ -28,7 +28,7 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE
-from tbs_constants import PH_D, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_BRIDGE_T, FP_ZBAR_SCREW_Z, RWK_BEARER_W, RWK_ARM_BOT, RWK_AH, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END  # noqa: E402
+from tbs_constants import PH_D, FP_STOP_EDGE, FP_STOP_PROUD, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_BRIDGE_T, FP_ZBAR_SCREW_Z, RWK_BEARER_W, RWK_ARM_BOT, RWK_AH, FP_BRIDGE_SCREW_YD_TOP, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END  # noqa: E402
 from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
@@ -2207,6 +2207,7 @@ def sheet_f1():
         ("M6 clamping lever", "X / Z slide lock (BL, BR)", "1–2", "SS stud", "Sheet F5"),
         ("½-13 bolt + nyloc", "rod end → clevis (tilt axis)", "1", "18-8", "Sheet F12"),
         ("M6×20 flat-head + nyloc", "clevis U → gusset (flush)", "2", "18-8", "Sheet F12"),
+        ("M6×8 set screw, cup point", "way end stops (Z ×2, X ×1)", "3", "18-8", "Sheet F4"),
         ("M12×70 + sleeve", "wall-seat saddle → wall", "4/seat", "8.8 zinc", "Sheet F9"),
         ("M12×75 + sleeve", "far-left flange → wall", "4/brkt", "8.8 zinc", "Sheet F10"),
         ("M12 + sleeve", "BR combined plate → wall", "4/plate", "8.8 zinc", "Sheet F11"),
@@ -2439,7 +2440,7 @@ def sheet_f4():
     fig = plt.figure(figsize=(15, 11)); fig.patch.set_facecolor(BG)
 
     # ── View A — Z (tilt) bar, flat elevation ──────────────────────────────────
-    def _bar(ax, length, color, title, holes=()):
+    def _bar(ax, length, color, title, holes=(), taps=()):
         ax.set_xlim(-44, length + 70); ax.set_ylim(-34, bw + 40); ax.axis("off")
         ax.add_patch(Rectangle((0, 0), length, bw, fc=color, ec=OUT, lw=1.3, zorder=3))
         prev = 0
@@ -2448,16 +2449,26 @@ def sheet_f4():
             ax.plot([hx, hx], [bw / 2, bw + 6], **WIT)
             draw_dim_h(ax, prev, hx, bw + 6, f"{hx - prev}mm", fs=5.0, font=FONT, offset=6)
             prev = hx
-        if holes:
+        for tx in taps:                             # M6 tapped THRU for the end-stop set screw (M6×8, proud on the pad side)
+            draw_circle(ax, tx, bw / 2, 2.5, lw=0.9, color=OUT, zorder=5)
+            draw_circle(ax, tx, bw / 2, 3.0, lw=0.5, color=OUT, ls=(0, (2, 1.5)), zorder=5)
+            ref = 0 if tx < length / 2 else length
+            draw_dim_h(ax, min(ref, tx), max(ref, tx), -8, f"{abs(tx - ref):g}mm", fs=4.8, font=FONT, above=False, offset=4)
+        if taps:
+            leader(ax, taps[-1], bw / 2 + 3, taps[-1] - 40, bw + 14, f"{len(taps)}× M6 tapped THRU — end-stop set screw\n(M6×8 cup point, {FP_STOP_PROUD:.2f}mm proud on the pad side)",
+                   ha="right", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+        if holes or taps:
             draw_dim_v(ax, length + 22, 0, bw / 2, f"{bw/2:.2f}mm", fs=5.4, font=FONT, offset=6, right=True)
         draw_dim_h(ax, 0, length, -18, f"{length}mm", fs=6.0, font=FONT, above=False, offset=9)
         draw_dim_v(ax, -24, 0, bw, f"{bw}mm", fs=5.8, font=FONT, offset=8)
         ax.text(0, bw + 22, title, fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     axA = fig.add_axes([0.06, 0.74, 0.60, 0.17])
-    _bar(axA, XSLIDE_Z_BAR_LEN, "white", f"A — Z (TILT) SLIDE BAR  ·  304 flat ¼×1½in, {XSLIDE_Z_BAR_LEN}mm ×4 · 3× Ø6.6 csk (M6 → J1 spacer)", holes=FP_ZBAR_SCREW_Z)   # single-part → monochrome
+    _bar(axA, XSLIDE_Z_BAR_LEN, "white", f"A — Z (TILT) SLIDE BAR  ·  304 flat ¼×1½in, {XSLIDE_Z_BAR_LEN}mm ×4 · 3× Ø6.6 csk (M6 → J1 spacer) · 2 end stops", holes=FP_ZBAR_SCREW_Z,
+         taps=(FP_STOP_EDGE, XSLIDE_Z_BAR_LEN - FP_STOP_EDGE))   # single-part → monochrome
     axB = fig.add_axes([0.06, 0.545, 0.60, 0.17])
-    _bar(axB, XSLIDE_X_BAR_LEN, "white", f"B — X (SWING) SLIDE BAR  ·  304 flat ¼×1½in, {XSLIDE_X_BAR_LEN}mm ×4 · plain (one end J2-welded, F5)")   # single-part → monochrome
+    _bar(axB, XSLIDE_X_BAR_LEN, "white", f"B — X (SWING) SLIDE BAR  ·  304 flat ¼×1½in, {XSLIDE_X_BAR_LEN}mm ×4 · J2-welded end at x=0 (F5) · free-end stop",
+         taps=(XSLIDE_X_BAR_LEN - FP_STOP_EDGE,))   # single-part → monochrome
 
     # ── Views C/D/E — the liner parts that ride in the carriages (each a single cut part → monochrome) ──
     zpad_h = bw + 2 * XSLIDE_CARR_WALL                              # Z-carriage pad runs the carriage's full height

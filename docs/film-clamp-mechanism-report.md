@@ -8,7 +8,7 @@ The photosensitive muslin must be held taut against the [film plane's](film-plan
 backing through exposures of 30–45 minutes, at any tilt up to ±<!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° and any swing up to
 ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°. Loading and unloading happen under the red safelight, so the mount must be easy to place by feel.
 
-The muslin is cut to the processing tray, <!-- BEGIN fact:muslin_cut_width_mm -->4,146<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,957<!-- END fact:muslin_cut_height_mm -->mm, and lies on the ACM backing
+The muslin is cut to the processing tray, <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm, and lies on the ACM backing
 47–70mm inside the film-plane frame on every side. It is held on the ACM face: a **magnet-receptive
 strip** is bonded to the ACM under each muslin edge, and **threaded encased magnets**, each with a knob,
 press the muslin onto it.
@@ -17,16 +17,16 @@ press the muslin onto it.
 
 ## 2. Layout
 
-<!-- BEGIN fact:magnet_count -->80<!-- END fact:magnet_count --> magnets at <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm pitch hold **all four edges**, each magnet centered 19mm in from the muslin edge.
+<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> magnets at <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm pitch hold **all four edges**, each magnet centered 19mm in from the muslin edge.
 Nothing wraps the frame edge, so the bottom edge, beside the walkway, is held like the others.
 
 | Edge | Length | Magnets |
 |------|--------|---------|
-| Top | <!-- BEGIN fact:muslin_cut_width_mm -->4,146<!-- END fact:muslin_cut_width_mm -->mm | 29 |
-| Bottom | <!-- BEGIN fact:muslin_cut_width_mm -->4,146<!-- END fact:muslin_cut_width_mm -->mm | 29 |
-| Left | <!-- BEGIN fact:muslin_cut_height_mm -->1,957<!-- END fact:muslin_cut_height_mm -->mm | 12 (corners counted on top and bottom) |
-| Right | <!-- BEGIN fact:muslin_cut_height_mm -->1,957<!-- END fact:muslin_cut_height_mm -->mm | 12 |
-| **Total** | | **<!-- BEGIN fact:magnet_count -->80<!-- END fact:magnet_count -->** |
+| Top | <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm -->mm | 29 |
+| Bottom | <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm -->mm | 29 |
+| Left | <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm | 12 (corners counted on top and bottom) |
+| Right | <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm | 12 |
+| **Total** | | **<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count -->** |
 
 The mounting sequence is [Operating Manual §2.2](operating-manual.md).
 
@@ -64,7 +64,7 @@ plane is upright:
 
 | Quantity | Value | Basis |
 |---|---|---|
-| Muslin area | 8.5 m² | <!-- BEGIN fact:muslin_cut_width_mm -->4,146<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,957<!-- END fact:muslin_cut_height_mm -->mm |
+| Muslin area | 8.5 m² | <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm |
 | Dry muslin | ~1.3 kg | ~150 g/m², medium-weight cotton (assumed) |
 | Wet sensitizer | ~2.0 kg | ~0.24 kg/m², double-coated ([Photosensitive Plane Options §3](photosensitive-plane-options.md)) |
 | Weight, wet | ~32 N | |
@@ -101,7 +101,7 @@ as part of the print; the edge brushing works around the magnets, and the image 
 See the **[Master Shopping List, filtered to the muslin mount](master-shopping-list.md?system=clamp)** for the
 parts with suppliers, prices and SKUs.
 
-**Muslin mount cost:** <!-- BEGIN costing:clamp-system-low -->$672<!-- END costing:clamp-system-low --> (90 magnets, 90 knobs and 2 ft of receptive sheet).
+**Muslin mount cost:** <!-- BEGIN costing:clamp-system-low -->$657<!-- END costing:clamp-system-low --> (90 magnets, 90 knobs and 2 ft of receptive sheet).
 
 ---
 

@@ -42,7 +42,7 @@ the area of the hole:
 A_pinhole = π × (d/2)² = π × 1.075² = 3.63mm²
 ```
 
-Every photon on the <!-- BEGIN fact:image_area_sqft -->87<!-- END fact:image_area_sqft --> sq ft image has passed through that opening.
+Every photon on the <!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft --> sq ft image has passed through that opening.
 
 **Source:** [Born, M. & Wolf, E., *Principles of Optics*](https://openlibrary.org/search?q=Born+Wolf+Principles+of+Optics), 7th ed., 1999 — image irradiance and aperture stops;
 [Hecht, E., *Optics*](https://openlibrary.org/search?q=Hecht+Optics), 5th ed., 2017, §5.1.
@@ -221,11 +221,11 @@ At f/32–f/64 a paper exposure runs <!-- BEGIN optics:lvp-f32-64 -->2.0 sec to 
 - Reciprocity failure is small, so exposure is predictable and repeatable
 
 The trade-off is coverage: a lens fills only a central circle about 300–600mm across, out of the
-<!-- BEGIN fact:film_plane_width_mm -->4,146<!-- END fact:film_plane_width_mm -->mm-wide active image ([Lens Options](lens-options.md)).
+<!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm -->mm-wide active image ([Lens Options](lens-options.md)).
 
 ### 8.3 Two Cameras in One Box
 
-- **Pinhole mode:** the full <!-- BEGIN fact:image_area_sqft -->87<!-- END fact:image_area_sqft --> sq ft image, uniformly soft, long exposures. For
+- **Pinhole mode:** the full <!-- BEGIN fact:image_area_sqft -->86<!-- END fact:image_area_sqft --> sq ft image, uniformly soft, long exposures. For
   scenes that do not move — landscape, architecture, long-duration light painting.
 - **Lens mode:** a sharp central medallion (Ø 300–600mm) in seconds. For portraits and anything that
   moves; the rest of the plane stays dark.

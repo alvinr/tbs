@@ -64,7 +64,7 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
       lighttrap, water (all reuse the corner).
 - [x] Muslin cut to the frame (20mm inset, 2026-12-12); image size + FOV + area + chemistry derive from it.
 - [x] Pose table + CLAUDE.md on the image size (2026-12-12).
-- [ ] Pinhole X/Z re-centre on the image (X 369–4515) once the frame is final.
+- [ ] Pinhole X/Z re-centre on the image (X 375–4509, centre X2442 — unchanged by the 2026-12-13 clearance resize) once the frame is final.
 - [x] BOM: cross-slide bar lengths (4× 510 + 4× 375), hanger plate, spin bushing, collar, locks, 17-4PH stubs.
 - [ ] BOM: add the X/Z carriages, J1 spacer and left-rail bridges as fab parts (drawn on F5/F10).
 - [x] J2 designed (2026-12-12): purple way TIG-welded to the Z carriage, F5.
@@ -82,6 +82,8 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [x] Rod-end hardware SKUs firm: bolt 91247A723, locknut 97135A250, jam nut 92053A130, spacer 93441A473 (cut to 3/16in), clevis screw 92125A240, hanger screw 92125A212 (2026-12-13).
 - [ ] TR brake: size the disc springs (≈200 N at the stop) from a supplier chart + fab the 6mm seat/cup (2026-12-13).
 - [ ] LEFT rails (top + bottom) must lift out FAST for the hinge-panel transport swing — today's removable section is bolted at its joints (bridges M6 + far-left plate bolts), not a quick operation. Redesign the drop-in as tool-free (e.g. pins / over-centre latches) (2026-12-13).
+- [ ] Way end-stop set screws SKU pending: M6×8 cup point 18-8 (12 used) (2026-12-13).
+- [ ] Re-send the frame-resize cascade (2026-12-13): overview, construction, walkway, lighttrap, water (film-plane-mechanism sent).
 - [ ] Rail-brake seat SKUs pending: 304 angle 1½ × ¾ × ⅛in (1 ft), M4 18-8 threaded rod (1 ft), M4×10 flat-heads (2026-12-13).
 - [ ] E5 View A still shows the rail brake schematically (Section A-A/B-B are to the drawing).
 - [ ] Optional: ask Aurora for a stainless high-misalignment rod end (HXAM is ±20° — too little) to replace the zinc 6960T25.

@@ -28,7 +28,7 @@ fabricator-ready** drawing — the **template** for rolling the same standard ac
 | Z + X cross-slide | **304** flat-bar ¼"×1½" (6.35×38.1) on UHMW pad + brass-tip gib | — |
 | U-joint | **Belden SSNBUJ750x3/8KB** (Grainger 41D816; 3/8" keyway bore + set screw, 0.75" OD, 45°, needle-bearing, factory-booted); input stub in McMaster **4040N12** 304 shaft support; keyed 3/8" 304 stub | stainless |
 | Corner plate | ¼" **304 SS** 6×8" blank, press-brake **L-bracket** | 304 |
-| Frame angle | 2×2×⅛" **6061-Al** angle, welded rigid rectangle <!-- BEGIN fact:film_frame_width_mm -->4,186<!-- END fact:film_frame_width_mm -->×<!-- BEGIN fact:film_frame_height_mm -->1,997<!-- END fact:film_frame_height_mm --> | mill |
+| Frame angle | 2×2×⅛" **6061-Al** angle, welded rigid rectangle <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm -->×<!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm --> | mill |
 
 _(The TODO's "Ruland US12-6-6-SS" is stale — the U-joint was changed to Belden. "Wheels/trolley on
 316 pipe" is a superseded concept — the built design is the U-channel + acetal skate.)_

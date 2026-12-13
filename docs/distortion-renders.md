@@ -26,7 +26,7 @@ film_x = −X · f / D        film_y = −Y · f / D
 
 The image is inverted and mirror-reversed.
 
-The plane is a fixed-size rigid rectangle, <!-- BEGIN fact:film_frame_width_mm -->4,186<!-- END fact:film_frame_width_mm --> × <!-- BEGIN fact:film_frame_height_mm -->1,997<!-- END fact:film_frame_height_mm -->mm, that rotates about its center. Take
+The plane is a fixed-size rigid rectangle, <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm --> × <!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm, that rotates about its center. Take
 in-plane coordinates s (across the width) and t (up the height), both measured from the plane center, and
 a center at distance z₀ from the pinhole. A tilt θ and a swing φ place each film point at:
 
@@ -65,11 +65,11 @@ end of the rail travel (R0) and at mid-rail (R1).
 |---|---|---|---|---|---|
 | R0 | Flat — far wall | 0° | 0° | whole plane 2,238mm from the pinhole | ![R0](assets/film-plane-distortion-r0.png) |
 | R1 | Flat — mid-rail | 0° | 0° | whole plane 1,156mm from the pinhole | ![R1](assets/film-plane-distortion-r1.png) |
-| R2 | Mild tilt | 11° | 0° | top edge 970mm, bottom edge 1,341mm from the pinhole | ![R2](assets/film-plane-distortion-r2.png) |
-| R3 | Max tilt | 40° | 0° | top edge 521mm, bottom edge 1,773mm from the pinhole | ![R3](assets/film-plane-distortion-r3.png) |
-| R4 | Mild swing | 0° | 6.6° | left edge 919mm, right edge 1,394mm from the pinhole | ![R4](assets/film-plane-distortion-r4.png) |
-| R5 | Max swing | 0° | 28° | left edge 181mm, right edge 2,123mm from the pinhole | ![R5](assets/film-plane-distortion-r5.png) |
-| R6 | Max tilt + swing | 40° | 17° | corners TL 83, TR 946, BL 1,345, BR 2,207mm from the pinhole | ![R6](assets/film-plane-distortion-r6.png) |
+| R2 | Mild tilt | 11° | 0° | top edge 970mm, bottom edge 1,339mm from the pinhole | ![R2](assets/film-plane-distortion-r2.png) |
+| R3 | Max tilt | 40° | 0° | top edge 521mm, bottom edge 1,765mm from the pinhole | ![R3](assets/film-plane-distortion-r3.png) |
+| R4 | Mild swing | 0° | 6.6° | left edge 919mm, right edge 1,393mm from the pinhole | ![R4](assets/film-plane-distortion-r4.png) |
+| R5 | Max swing | 0° | 28° | left edge 184mm, right edge 2,120mm from the pinhole | ![R5](assets/film-plane-distortion-r5.png) |
+| R6 | Max tilt + swing | 40° | 17° | corners TL 85, TR 945, BL 1,338, BR 2,198mm from the pinhole | ![R6](assets/film-plane-distortion-r6.png) |
 <!-- END filmpose:render-table -->
 <!-- brochure:endskip -->
 

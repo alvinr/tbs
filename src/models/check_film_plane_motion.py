@@ -60,12 +60,13 @@ DEMO = re.compile(r"Movement|whole plane|\(\d+,\d+\)|LABEL|Labels|Rod end boot",
 FRAME_SHARED = re.compile(r"^(Film frame 2x2|Film-plane ACM|Film Plane Screen)")
 FRAME_CORNER = re.compile(r"^(Corner plate|Output stub|Frame-corner bolt|U-joint output yoke|Rod end (ball|spacer|bolt|clevis))")
 JOINT = re.compile(r"^(U-joint|Input stub|Spin bushing|Shaft collar|X-carriage hanger|Hanger bolt|X \(swing\) carriage|Rod end (body|shank|jam))")
-ZCAR = re.compile(r"^(Z \(tilt\) carriage|Horizontal X)")
+ZCAR = re.compile(r"^(Z \(tilt\) carriage|Horizontal X|X-way stop)")
 DESIGNED = [("Output stub", "U-joint"),        # the U-joint flexes about the output stub by design
             ("Corner plate", "U-joint"),       # its output yoke turns WITH the plate (1mm gap); only the input half stays put
             ("U-joint output yoke", "U-joint input yoke"),   # the two yokes flex about the joint centre
             ("Z (tilt) carriage", "Vertical Z"), ("Z (tilt) carriage", "Z-bar spacer"),   # the Z carriage rides its way
             ("Z (tilt) carriage", "Z-bar screw"),
+            ("Horizontal X", "X-way stop"), ("Vertical Z", "Z-way stop"),   # the end-stop set screws thread through their own ways
             ("Rod end ball", "Rod end body"), ("Rod end bolt", "Rod end body"), ("Rod end ball race", "Rod end body"),   # the ball turns inside its housing (the ±32.5° cone is checked analytically)
             ("Rod end spacer", "Rod end body"), ("Rod end bolt", "X-carriage hanger"),
             ("Rod end clevis U", "Rod end body"), ("Rod end clevis U", "Rod end shank neck"),   # one U prism: its BOX encloses the rod end by design; legs vs housing/neck checked analytically (≥6.8mm at 28° swing, neck starts beyond the legs)

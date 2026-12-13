@@ -345,9 +345,9 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 | Tier (per print) | Ferric ammonium oxalate (dry) | Part A water (warm) | mixed strength | For 50 prints |
 |---|---|---|---|---|
-| Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->196<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->9.8<!-- END costing:om-amfe-kg-lean --> kg |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->294<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->14.7<!-- END costing:om-amfe-kg-standard --> kg** |
-| Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->588<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->29.4<!-- END costing:om-amfe-kg-rich --> kg |
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->194<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->9.7<!-- END costing:om-amfe-kg-lean --> kg |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->290<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->14.5<!-- END costing:om-amfe-kg-standard --> kg** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->580<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->29<!-- END costing:om-amfe-kg-rich --> kg |
 
 - [ ] A0.2.1 — Heat the water to 50–60°C (a kettle left 2 minutes after boiling).
 - [ ] A0.2.2 — Put on gloves, goggles and face shield (§6.2). ◆
@@ -367,9 +367,9 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 | Tier (per print) | Potassium ferricyanide | Part B water |
 |---|---|---|
-| Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->66<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->98<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L** |
-| Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->196<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->64<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->96<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->194<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
 
 - [ ] A0.3.1 — Weigh the potassium ferricyanide into a second jug.
 - [ ] A0.3.2 — Add room-temperature water.
@@ -390,7 +390,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] A0.4.6 — 18" foam rollers + 2 roller trays (one set per coat)
 - [ ] A0.4.7 — 4" foam brushes (edges)
 - [ ] A0.4.8 — Spray bottle (low-humidity misting, A2.3)
-- [ ] A0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,146<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,957<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
+- [ ] A0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
 - [ ] A0.4.10 — Light-safe bag for the muslin
 
 **Measurement**
@@ -464,7 +464,7 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 
 - [ ] A2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
 - [ ] A2.2.2 — Check the **receptive strip** lies flat along all four muslin edge lines, with no lifted ends.
-- [ ] A2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->80<!-- END fact:magnet_count --> magnets).
+- [ ] A2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> magnets).
 - [ ] A2.2.4 — Take out the pre-cut muslin.
 - [ ] A2.2.5 — **Top edge** first: lay it along the top strip and set a magnet, by its knob, every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
 - [ ] A2.2.6 — **Left edge** (12 magnets), pulling the fabric taut outward.
@@ -488,7 +488,7 @@ Unchanged: follow [Operating Manual Phase 1](operating-manual.md#4-phase-1-site-
 #### A2.4 Mix the Working Sensitizer
 **At the chemistry prep shelf, under the safelight.**
 
-| For 1 print (<!-- BEGIN fact:image_area_m2 -->8.11<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
+| For 1 print (<!-- BEGIN fact:image_area_m2 -->7.99<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
 |------------------------|--------|
 | Part A | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
 | Part B | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
@@ -805,7 +805,7 @@ precaution: no source measures what the spent media release.
 ## 8. Trials
 
 These run alongside the [Sensitizer Trials](sensitizer-trials.md), at the same bench scale: one wash floods
-~<!-- BEGIN fact:wash_l_per_m2 -->7<!-- END fact:wash_l_per_m2 --> L per m² of image area, so 1 m² pieces washed in three baths of that volume give the
+~<!-- BEGIN fact:wash_l_per_m2 -->7.1<!-- END fact:wash_l_per_m2 --> L per m² of image area, so 1 m² pieces washed in three baths of that volume give the
 full-scale concentrations. Follow the T5 bench procedure and sample shipping there
 ([Sensitizer Trials §4.5.1–4.5.2](sensitizer-trials.md)), with the dichromate dose recorded. The one-time
 check on the real IBC-3 is an operating step (A5.4.6–A5.4.9).

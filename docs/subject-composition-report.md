@@ -17,7 +17,7 @@ stand — for TBS-001's fixed geometry. The operator applies it at site setup
 | Focal length (f) | **<!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm** | Container interior width less the 24.5mm pinhole inset |
 | Pinhole (d) | **<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm** | Rayleigh, d = 1.9 × √(fλ) ([Pinhole Optics §5](pinhole-optics-report.md)) |
 | f-number (N) | **f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->** | N = f / d |
-| Active image | <!-- BEGIN fact:film_plane_width_mm -->4,146<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->mm (<!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'5"<!-- END fact:film_plane_height_ftin -->) | The film plane |
+| Active image | <!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm (<!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin -->) | The film plane |
 | Wavelength (λ) | 0.00055mm (550nm) | Green-light reference |
 
 ---
@@ -182,7 +182,7 @@ The image is **inverted** (upside down and mirror-reversed); |M| gives the size 
 
 ### 6.2 What Fits in the Frame
 
-The active image is <!-- BEGIN fact:film_plane_width_mm -->4,146<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->mm. The slice of the world it captures at distance u is:
+The active image is <!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm. The slice of the world it captures at distance u is:
 
 ```
 Scene width = image width × (u / f)        Scene height = image height × (u / f)
@@ -221,8 +221,8 @@ The angle the camera takes in is set by the active image and the focal length:
 Field of view = 2 × atan((image size / 2) / f)
 ```
 
-- **Horizontal:** **<!-- BEGIN fact:fov_h_deg -->86<!-- END fact:fov_h_deg -->°**, across the <!-- BEGIN fact:film_plane_width_mm -->4,146<!-- END fact:film_plane_width_mm -->mm width.
-- **Vertical:** **<!-- BEGIN fact:fov_v_deg -->47<!-- END fact:fov_v_deg -->°**, across the <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->mm height.
+- **Horizontal:** **<!-- BEGIN fact:fov_h_deg -->85<!-- END fact:fov_h_deg -->°**, across the <!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm -->mm width.
+- **Vertical:** **<!-- BEGIN fact:fov_v_deg -->47<!-- END fact:fov_v_deg -->°**, across the <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm height.
 
 The pinhole sits on the long wall at the center of the active image, so the field is centered on it.
 
@@ -298,7 +298,7 @@ The DoF near limit (§5.2), set by how close the viewer stands:
 
 ### 7.4 Fitting the Frame
 
-A subject of height h fills the <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->mm image height when h × f / u ≤ <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->, i.e. u ≥ h × f / <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->:
+A subject of height h fills the <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm image height when h × f / u ≤ <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->, i.e. u ≥ h × f / <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->:
 
 <!-- BEGIN optics:sc-fit -->
 | Subject | Height | Minimum distance to fit |

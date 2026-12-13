@@ -12,7 +12,7 @@ the built corner — an off-the-shelf universal joint on a 2-axis cross-slide �
 
 ## The job of a corner
 
-The film plane is a **fixed-size rigid flat rectangle** (<!-- BEGIN fact:film_frame_width_mm -->4,186<!-- END fact:film_frame_width_mm --> × <!-- BEGIN fact:film_frame_height_mm -->1,997<!-- END fact:film_frame_height_mm --> mm). To act as a view-camera
+The film plane is a **fixed-size rigid flat rectangle** (<!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm --> × <!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm --> mm). To act as a view-camera
 back it must **tilt** and **swing** — and also **focus** (move in depth) — while staying perfectly
 **flat**. It is supported at its **four corners**, each riding a **push-to-slide, cam-clamp** stage
 (friction slides in depth-Y and vertical-Z, plus a floating X slide). The corner joint is the piece that

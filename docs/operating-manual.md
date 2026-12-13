@@ -89,9 +89,9 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 | Tier (per print) | Ferric ammonium oxalate (dry) | Part A water (warm) | mixed strength | For 50 prints |
 |---|---|---|---|---|
-| Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->196<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->9.8<!-- END costing:om-amfe-kg-lean --> kg |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->294<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->14.7<!-- END costing:om-amfe-kg-standard --> kg** |
-| Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->588<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->29.4<!-- END costing:om-amfe-kg-rich --> kg |
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-amfe-g-lean -->194<!-- END costing:om-amfe-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L | 10 g/100 ml | <!-- BEGIN costing:om-amfe-kg-lean -->9.7<!-- END costing:om-amfe-kg-lean --> kg |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-amfe-g-standard -->290<!-- END costing:om-amfe-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L** | **15 g/100 ml** | **<!-- BEGIN costing:om-amfe-kg-standard -->14.5<!-- END costing:om-amfe-kg-standard --> kg** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-amfe-g-rich -->580<!-- END costing:om-amfe-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L | 30 g/100 ml | <!-- BEGIN costing:om-amfe-kg-rich -->29<!-- END costing:om-amfe-kg-rich --> kg |
 
 - [ ] 0.2.1 — Heat the water to 50–60°C (a kettle left 2 minutes after boiling).
 - [ ] 0.2.2 — Weigh the ferric ammonium oxalate into a mixing jug.
@@ -106,9 +106,9 @@ Valve and pump tags are on the panel labels; the layout is in the [Plumbing Repo
 
 | Tier (per print) | Potassium ferricyanide | Part B water |
 |---|---|---|
-| Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->66<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
-| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->98<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L** |
-| Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->196<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
+| Lean (⅓-Ware) | <!-- BEGIN costing:om-ferri-g-lean -->64<!-- END costing:om-ferri-g-lean --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
+| **Standard (½-Ware) — default** | **<!-- BEGIN costing:om-ferri-g-standard -->96<!-- END costing:om-ferri-g-standard --> g** | **~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L** |
+| Rich (full-Ware) | <!-- BEGIN costing:om-ferri-g-rich -->194<!-- END costing:om-ferri-g-rich --> g | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
 
 - [ ] 0.3.1 — Weigh the potassium ferricyanide into a second jug.
 - [ ] 0.3.2 — Add room-temperature water.
@@ -129,7 +129,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] 0.4.6 — 18" foam rollers + 2 roller trays (one set per coat)
 - [ ] 0.4.7 — 4" foam brushes (edges)
 - [ ] 0.4.8 — Spray bottle (low-humidity misting, §2.3)
-- [ ] 0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,146<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,957<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
+- [ ] 0.4.9 — Pre-cut muslin, <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm, pre-washed twice in hot water with no detergent and fully dry
 - [ ] 0.4.10 — Light-safe bag for the muslin
 
 **Measurement**
@@ -306,12 +306,12 @@ The container arrives in transport mode: panel swung in and held by the two wall
 Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
 
 - [ ] 1.9.1 — At each corner, roll the **skate** along its U-channel to the target depth.
-- [ ] 1.9.2 — Release the three **slide levers** (X at BL, Z at BL and BR), then slide the **Z and X cross-slides** to take up the arc.
+- [ ] 1.9.2 — Release the three **slide levers** (X at BL, Z at BL and BR) — at tilt 0 the plane settles 1mm onto the bottom way stops — then slide the **Z and X cross-slides** to take up the arc.
 - [ ] 1.9.3 — Throw the **rail brake** to lock the skate at BL and BR, and turn the TR **star knob** down until it stops (step stool; TL has none — it follows the plane).
   - **Pure tilt:** TL + TR to one depth, BL + BR to another.
   - **Pure swing:** TL + BL together, TR + BR together.
   - **Back focus:** all four by the same amount.
-  - **Compound (limited):** a coordinated set of four depths, inside the rail-depth limit (full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt allows <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->° swing; full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing allows <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->6.5<!-- END fact:film_plane_max_tilt_at_full_swing -->° tilt) — the table in [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
+  - **Compound (limited):** a coordinated set of four depths, inside the rail-depth limit (full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt allows <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->° swing; full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing allows <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->7<!-- END fact:film_plane_max_tilt_at_full_swing -->° tilt) — the table in [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
 - [ ] 1.9.4 — Check the three **rail brakes** are locked.
 - [ ] 1.9.5 — Tighten the three **slide levers** firmly (they hold the plane's weight); lift and turn a handle to point it clear of the walkway if needed.
 
@@ -333,7 +333,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 
 - [ ] 2.2.1 — Switch ON the **safelight** (circuit D, electrical panel). **Red only.**
 - [ ] 2.2.2 — Check the **receptive strip** lies flat along all four muslin edge lines, with no lifted ends.
-- [ ] 2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->80<!-- END fact:magnet_count --> magnets).
+- [ ] 2.2.3 — Set the **magnet box** within reach (<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> magnets).
 - [ ] 2.2.4 — Take out the pre-cut muslin.
 - [ ] 2.2.5 — **Top edge** first: lay it along the top strip and set a magnet, by its knob, every <!-- BEGIN fact:magnet_spacing_mm -->150<!-- END fact:magnet_spacing_mm -->mm, from the center out (29 magnets).
 - [ ] 2.2.6 — **Left edge** (12 magnets), pulling the fabric taut outward.
@@ -357,7 +357,7 @@ Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-
 ### 2.4 Mix the Working Sensitizer
 **At the chemistry prep shelf, under the safelight.**
 
-| For 1 print (<!-- BEGIN fact:image_area_m2 -->8.11<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
+| For 1 print (<!-- BEGIN fact:image_area_m2 -->7.99<!-- END fact:image_area_m2 --> m², **2 coats**) | Volume |
 |------------------------|--------|
 | Part A | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
 | Part B | ~<!-- BEGIN fact:sensitizer_part_l -->0.95<!-- END fact:sensitizer_part_l --> L |
@@ -800,7 +800,7 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Interval | Task |
 |----------|------|
 | After each session | Rinse the magnets and knobs in clean water and dry them (sensitizer residue); wipe the receptive strip |
-| Before each session | Count the magnets (<!-- BEGIN fact:magnet_count -->80<!-- END fact:magnet_count --> + spares) and set aside any whose powder-coated case is chipped through to metal, or whose knob is loose |
+| Before each session | Count the magnets (<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> + spares) and set aside any whose powder-coated case is chipped through to metal, or whose knob is loose |
 | Monthly | Check the receptive strip is bonded flat on all four edges; re-press or replace any lifted length |
 | Every 6 months | Verify the magnets hold the muslin taut under gravity at <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt |
 

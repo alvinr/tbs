@@ -4,7 +4,7 @@
 
 ## 1. Purpose
 
-Cyanotype prints on muslin substrate (<!-- BEGIN fact:film_plane_width_mm -->4,146<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->mm) require a controlled flood wash
+Cyanotype prints on muslin substrate (<!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm) require a controlled flood wash
 to remove unexposed sensitizer chemistry after UV exposure. The processing tray provides
 the containment surface and the spray bar delivers even water distribution across the
 full print width. Together they form the print washing subsystem of the
@@ -154,7 +154,7 @@ support arms the beam clears — see the sections below.
 
 ### 2.8 Muslin Fit — Cut to the Washable Tray Area
 
-The muslin is cut to the **film-plane frame**: <!-- BEGIN fact:muslin_cut_width_mm -->4,146<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,957<!-- END fact:muslin_cut_height_mm -->mm, 70mm inside the <!-- BEGIN fact:film_frame_width_mm -->4,186<!-- END fact:film_frame_width_mm --> × <!-- BEGIN fact:film_frame_height_mm -->1,997<!-- END fact:film_frame_height_mm -->mm frame on every side, clamped **inboard on the ACM face**. That is the active image. It still washes flat in the tray: it sits 50mm or more inside each side rim and the far rim, and its near edge clears the near-rim **sump well** (Yd 80–180), so no edge drapes a rim or sags into the sump.
+The muslin is cut to the **film-plane frame**: <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm, 70mm inside the <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm --> × <!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm frame on every side, clamped **inboard on the ACM face**. That is the active image. It still washes flat in the tray: it sits 50mm or more inside each side rim and the far rim, and its near edge clears the near-rim **sump well** (Yd 80–180), so no edge drapes a rim or sags into the sump.
 
 ---
 

@@ -98,11 +98,11 @@ Container doors (for loading) are on the SHORT ENDS — completely separate from
 - Maximum image plane = the whole interior of one long wall
 - Maximum image width = container interior length (~19'4" for 20 ft; ~39'5" for 40 ft)
 - Field of view = <!-- BEGIN optics:ct-wall-fov -->106° horizontal across the full 20 ft wall (139° for 40 ft)<!-- END optics:ct-wall-fov -->; TBS-001's active image
-  (§5) spans <!-- BEGIN fact:fov_h_deg -->86<!-- END fact:fov_h_deg -->° × <!-- BEGIN fact:fov_v_deg -->47<!-- END fact:fov_v_deg -->°
+  (§5) spans <!-- BEGIN fact:fov_h_deg -->85<!-- END fact:fov_h_deg -->° × <!-- BEGIN fact:fov_v_deg -->47<!-- END fact:fov_v_deg -->°
 - Result: large panoramic image, practical exposure times
 
 **TBS-001 uses Orientation B.** The container length sets the *maximum* image width — the full long wall.
-The active image is smaller: <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'5"<!-- END fact:film_plane_height_ftin --> (<!-- BEGIN fact:film_plane_width_mm -->4,146<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->mm), inset from the wall ends by the
+The active image is smaller: <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin --> (<!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm), inset from the wall ends by the
 light-trap and IBC end zones (§5). The access doors stay on the short ends, clear of the optical path.
 
 ---
@@ -122,7 +122,7 @@ major systems in their installed positions. The layout ensures the central span 
 | Optical zone | Clear — no equipment; optical cone from pinhole traverses this central span unobstructed |
 | Cargo door end | Hinged panel with integrated revolving light-trap drum |
 | Pinhole aperture | Aperture Ø<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm at Y_depth=0 |
-| Film plane | Sensitized muslin over the active <!-- BEGIN fact:film_plane_width_mm -->4,146<!-- END fact:film_plane_width_mm -->mm × <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->mm image |
+| Film plane | Sensitized muslin over the active <!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm -->mm × <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm image |
 
 See [Engineering Diagrams](engineering-diagrams.md) §3 for the full floor plan drawing,
 and §13 for the optical line-of-sight clearance analysis.
@@ -182,7 +182,7 @@ that chose it.
 | Parameter | Value | Formula |
 |-----------|-------|---------|
 | Maximum image plane | 19 ft 4 in × 7 ft 10 in (5,893mm × 2,388mm) | The whole interior long wall |
-| TBS-001 active image | <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'5"<!-- END fact:film_plane_height_ftin --> (<!-- BEGIN fact:film_plane_width_mm -->4,146<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->mm) | Inset by the end zones (§5) |
+| TBS-001 active image | <!-- BEGIN fact:film_plane_width_ftin -->13'7"<!-- END fact:film_plane_width_ftin --> × <!-- BEGIN fact:film_plane_height_ftin -->6'4"<!-- END fact:film_plane_height_ftin --> (<!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm) | Inset by the end zones (§5) |
 | Focal length | <!-- BEGIN optics:ct-f-ftin -->7 ft 4 in<!-- END optics:ct-f-ftin --> = **<!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm** | Pinhole to the film racked fully back (the far rail limit), less the 24.5mm pinhole inset |
 | Pinhole | **<!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm** | Rayleigh optimum d = 1.9 × √(f × 0.00055) = <!-- BEGIN fact:pinhole_rayleigh_mm -->2.11<!-- END fact:pinhole_rayleigh_mm -->mm |
 | Quadrature-minimum pinhole | <!-- BEGIN fact:pinhole_quadrature_mm -->1.73<!-- END fact:pinhole_quadrature_mm -->mm | d = 1.56 × √(f × 0.00055) |
@@ -190,7 +190,7 @@ that chose it.
 | F-number (at <!-- BEGIN fact:pinhole_diameter_mm -->2.15<!-- END fact:pinhole_diameter_mm -->mm) | **f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->** | f/d |
 | Horizontal field of view (full wall) | **<!-- BEGIN optics:ct-wall-fov-h -->106°<!-- END optics:ct-wall-fov-h -->** | 2 × arctan(wall length / 2f) |
 | Vertical field of view (full wall) | **<!-- BEGIN optics:ct-wall-fov-v -->56°<!-- END optics:ct-wall-fov-v -->** | 2 × arctan(wall height / 2f) |
-| Field of view, TBS-001 active image | **<!-- BEGIN fact:fov_h_deg -->86<!-- END fact:fov_h_deg -->° × <!-- BEGIN fact:fov_v_deg -->47<!-- END fact:fov_v_deg -->°** | 2 × arctan(half-width / f), <!-- BEGIN fact:film_plane_width_mm -->4,146<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->mm at <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm |
+| Field of view, TBS-001 active image | **<!-- BEGIN fact:fov_h_deg -->85<!-- END fact:fov_h_deg -->° × <!-- BEGIN fact:fov_v_deg -->47<!-- END fact:fov_v_deg -->°** | 2 × arctan(half-width / f), <!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm --> × <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm at <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm |
 | Resolution | **<!-- BEGIN fact:pinhole_resolution_lpmm -->0.58<!-- END fact:pinhole_resolution_lpmm --> lp/mm** (<!-- BEGIN fact:pinhole_resolution_mm -->0.86<!-- END fact:pinhole_resolution_mm -->mm two-point limit) | Measured, [Young (1972)](https://doi.org/10.1119/1.1986624); [Pinhole Optics §9](pinhole-optics-report.md) |
 
 #### Exposure Times (Bright Sunlight, Sunny-16 conditions)

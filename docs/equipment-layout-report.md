@@ -9,7 +9,7 @@ film plane. Any equipment standing inside the cone casts a shadow on the film pl
 unexposed void in the image. The layout follows one governing rule: **keep the cone clear,
 and put everything else outside of the cone.**
 
-Holding the active film plane to a <!-- BEGIN fact:film_plane_width_mm -->4,146<!-- END fact:film_plane_width_mm -->mm
+Holding the active film plane to a <!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm -->mm
 span inside the <!-- BEGIN fact:container_interior_length_mm -->5,893<!-- END fact:container_interior_length_mm -->mm
 container width opens two **provably shadow-free end zones**, one at each end of the container, where
 equipment sits at any depth without entering the cone. The pinhole wall face is shadow-free

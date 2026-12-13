@@ -32,7 +32,7 @@ The floor plan below shows the film plane rail positions in the context of the c
 | Interior width | <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm (7 ft 9 in) | Optical axis runs across it |
 | Focal length | <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm | Pinhole (24.5mm inboard of the pinhole wall) to the film, racked fully back to the far rail limit |
 | Interior height | <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm (7 ft 10 in) | |
-| Film plane height | <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->mm (6 ft 10 in) | |
+| Film plane height | <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm (6 ft 10 in) | |
 | Pinhole position | X = <!-- BEGIN fact:pinhole_x_mm -->2,454<!-- END fact:pinhole_x_mm -->mm on one 20ft long-side wall, centered on the active film plane | |
 | Nominal film plane | Opposite 20ft long-side wall | flush to wall |
 | Structural ribs | Every <!-- BEGIN fact:container_rib_spacing_mm -->457<!-- END fact:container_rib_spacing_mm -->mm (18 in) along length | Rail mounting points |
@@ -56,9 +56,9 @@ The four-corner mechanism provides tilt, swing and back focus. Corners are label
 
 **Maximum swing angle** (single-axis): **<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°** — rail-depth limited ≈ 28.7°.
 
-Swing is the binding limit because the plane is <!-- BEGIN fact:film_frame_width_mm -->4,186<!-- END fact:film_frame_width_mm -->mm wide — the same depth travel over a wider span sweeps the corner further along the rail. Combined tilt+swing is further limited — see §5.
+Swing is the binding limit because the plane is <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm -->mm wide — the same depth travel over a wider span sweeps the corner further along the rail. Combined tilt+swing is further limited — see §5.
 
-Because the plane is a **fixed-size rigid rectangle**, its physical height stays **<!-- BEGIN fact:film_frame_height_mm -->1,997<!-- END fact:film_frame_height_mm -->mm at every angle** — it does not grow. Corner **cross-slides** absorb the rigid-rotation arc travel instead, so a single rigid backing panel suffices.
+Because the plane is a **fixed-size rigid rectangle**, its physical height stays **<!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm at every angle** — it does not grow. Corner **cross-slides** absorb the rigid-rotation arc travel instead, so a single rigid backing panel suffices.
 
 ![Sheet E4 — Movement specification table + bill of materials (Option A rigid plane)](assets/film-plane-e4.png)
 
@@ -77,8 +77,8 @@ Each corner of the film plane frame rides on its own carriage assembly - driven 
 - **4 depth rails** — 3×1½" (76×38mm) **6061-T6 aluminum U-channel** — its yield exceeds annealed 304 so strength holds, the ~1mm sag over 2.36m is optically irrelevant at f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number -->, and flatness is carried by the ACM backing — one at each corner, running wall-to-wall (<!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm) along the optical axis. An acetal skate rides inside each; sliding it sets that corner's **depth** (focus / back-focus). The **right** rails are permanently flanged to their wall seats; each **left** rail has a removable section that lifts out for transport. Every rail, removable section and stub included, is cut from one 8 ft stick with no length splice, so the skate rolls on an unbroken channel.
 - **4 acetal skates** — a 4-wheel skate per corner: **Ø32 acetal load rollers** gravity-seated on the channel's bottom flange plus **Ø20 keeper rollers** captive under the top flange, all on **Ø10 304 axles**, carrying the corner's carriage plate.
 - **Six locks for the whole plane** — a rigid plane has six degrees of freedom, so it needs six locks, not four per corner. **Rail brakes** lock the skate to the U-channel at **BL, BR and TR**; TL has none and follows the plane. BL and BR are toggle clamps (5128A63) on a seat angle, pinching the top flange against the load rollers. TR has only 50mm to the ceiling, so it is a star knob (2907T56) turned down to a stop, with disc springs holding its pad at about 200 N — the toggle's force, and within the acetal keeper roller's contact limit. Three **M6 clamping levers**, all at the bottom within reach, lock the cross-slides: **X at BL, Z at BL and BR**. There are no leadscrews and no twist locks. The two Z levers hold the plane's weight (263 N each) by friction; a lever tightened by hand grips about 825 N (safety factor about 3), which a finger-tight thumb screw cannot. The locks hold for the exposure and for transport.
-- **8 corner cross-slides** — a **Z (tilt)** slide plus an **X (swing)** slide at each corner, each a **304 stainless flat bar (¼"×1½")** captured on **UHMW self-lube pads** with an adjustable brass-tip **gib**. The Z slide (510mm) and X slide (375mm) absorb the in-plane travel that a **rigid** rotation forces on each corner — up to 444mm in Z and 291mm in X anywhere inside the rail-depth tilt + swing limit (§5); the bar length = that travel + the carriage + its rest offset. Both slides run **outside** the frame's swept footprint (the frame turns about each U-joint), so the film plane stays a **fixed-size flat rectangle** instead of stretching; the gib drag holds the gravity-loaded vertical axis while the clamp is set.
-- **Film plane frame** — welded 2"×2"×1/8" plain-6061 aluminum angle, kept as an **expendable part** (bare 6061 corrodes slowly in the splash-not-immersed cyanotype zone, so the angle is replaced when it pits; the ACM backing carries the flatness), a **FIXED-SIZE rigid rectangle, <!-- BEGIN fact:film_plane_width_mm -->4,146<!-- END fact:film_plane_width_mm -->mm × <!-- BEGIN fact:film_plane_height_mm -->1,957<!-- END fact:film_plane_height_mm -->mm** (rail span × film-plane height). Each corner connects to its cross-slide stack through a **single universal joint** (Belden SSNBUJ750x3/8KB, stainless, with an integral factory boot). The U-joint supplies the two angular degrees of freedom (tilt + swing) while the cross-slides supply the translation. The joint bolts to the frame through a **304 stainless corner gusset** (a flat ¼" L-plate, detailed below) and to the X-slide carriage on 3/8" 304 stub shafts held in McMaster 4040N12 supports (see Sheet E5). Together they let the rigid plane tilt and swing without the frame ever changing size. The following diagrams show the range of movements of the film plane.
+- **8 corner cross-slides** — a **Z (tilt)** slide plus an **X (swing)** slide at each corner, each a **304 stainless flat bar (¼"×1½")** captured on **UHMW self-lube pads** with an adjustable brass-tip **gib**. The Z slide (530mm) and X slide (390mm) absorb the in-plane travel that a **rigid** rotation forces on each corner — up to 444mm in Z and 291mm in X anywhere inside the rail-depth tilt + swing limit (§5); the bar length = that travel + the carriage + its rest offset. Both slides run **outside** the frame's swept footprint (the frame turns about each U-joint), so the film plane stays a **fixed-size flat rectangle** instead of stretching; the gib drag holds the gravity-loaded vertical axis while the clamp is set.
+- **Film plane frame** — welded 2"×2"×1/8" plain-6061 aluminum angle, kept as an **expendable part** (bare 6061 corrodes slowly in the splash-not-immersed cyanotype zone, so the angle is replaced when it pits; the ACM backing carries the flatness), a **FIXED-SIZE rigid rectangle, <!-- BEGIN fact:film_plane_width_mm -->4,134<!-- END fact:film_plane_width_mm -->mm × <!-- BEGIN fact:film_plane_height_mm -->1,933<!-- END fact:film_plane_height_mm -->mm** (rail span × film-plane height). Each corner connects to its cross-slide stack through a **single universal joint** (Belden SSNBUJ750x3/8KB, stainless, with an integral factory boot). The U-joint supplies the two angular degrees of freedom (tilt + swing) while the cross-slides supply the translation. The joint bolts to the frame through a **304 stainless corner gusset** (a flat ¼" L-plate, detailed below) and to the X-slide carriage on 3/8" 304 stub shafts held in McMaster 4040N12 supports (see Sheet E5). Together they let the rigid plane tilt and swing without the frame ever changing size. The following diagrams show the range of movements of the film plane.
 
 ![Sheet E1 — Plan view](assets/film-plane-e1.png)
 
@@ -134,9 +134,9 @@ The three rail brakes and three slide levers fix the plane completely, so a set 
 
 ### 4.6 Fixed-Size Plane — No Variable Geometry
 
-Because the plane is a **fixed-size rigid rectangle**, its physical dimensions never change: the along-plane height stays **<!-- BEGIN fact:film_frame_height_mm -->1,997<!-- END fact:film_frame_height_mm -->mm at every tilt angle**. The arc travel that the rotation forces on each corner is taken up entirely by the **cross-slides** (≈245mm Z at max tilt, ≈257mm X at max swing), not by the frame.
+Because the plane is a **fixed-size rigid rectangle**, its physical dimensions never change: the along-plane height stays **<!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm at every tilt angle**. The arc travel that the rotation forces on each corner is taken up entirely by the **cross-slides** (≈245mm Z at max tilt, ≈257mm X at max swing), not by the frame.
 
-**Single rigid backing panel:** the backing is **one flat ACM (aluminum composite) sheet, <!-- BEGIN fact:film_frame_width_mm -->4,186<!-- END fact:film_frame_width_mm -->mm × <!-- BEGIN fact:film_frame_height_mm -->1,997<!-- END fact:film_frame_height_mm -->mm**, bonded to the rear of the angle frame — the panel simply rotates with the rigid plane.
+**Single rigid backing panel:** the backing is **one flat ACM (aluminum composite) sheet, <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm -->mm × <!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm**, bonded to the rear of the angle frame — the panel simply rotates with the rigid plane.
 
 ### 4.7 Fabrication Detail Sheets
 
@@ -191,24 +191,24 @@ The plane stays flat at all times, so it is always a single tilt **or** swing (o
 | Config | Name | TL | TR | BL | BR | Tilt | Swing | In-plane twist |
 |--------|------|----|----|----|----|------|-------|----------------|
 | C0 | Flat | 1181 | 1181 | 1181 | 1181 | 0° | 0° | +0.0° |
-| C1 | Mild tilt | 994 | 994 | 1366 | 1366 | 11° | 0° | +0.0° |
-| C2 | Strong tilt | 666 | 666 | 1684 | 1684 | 31.5° | 0° | +0.0° |
-| C3 | Max tilt | 546 | 546 | 1797 | 1797 | 40° | 0° | +0.0° |
-| C4 | Mild swing | 943 | 1418 | 943 | 1418 | 0° | 6.6° | +0.0° |
-| C5 | Strong swing | 471 | 1886 | 471 | 1886 | 0° | 20° | +0.0° |
-| C6 | Max swing | 205 | 2147 | 205 | 2147 | 0° | 28° | +0.0° |
-| C7 | Max tilt + swing | 108 | 970 | 1370 | 2232 | 40° | 17° | -7.6° |
-| C8 | Max swing + tilt | 107 | 2047 | 305 | 2245 | 6.5° | 28° | -0.2° |
+| C1 | Mild tilt | 994 | 994 | 1364 | 1364 | 11° | 0° | +0.0° |
+| C2 | Strong tilt | 666 | 666 | 1677 | 1677 | 31.5° | 0° | +0.0° |
+| C3 | Max tilt | 546 | 546 | 1789 | 1789 | 40° | 0° | +0.0° |
+| C4 | Mild swing | 944 | 1418 | 944 | 1418 | 0° | 6.6° | +0.0° |
+| C5 | Strong swing | 473 | 1884 | 473 | 1884 | 0° | 20° | +0.0° |
+| C6 | Max swing | 208 | 2144 | 208 | 2144 | 0° | 28° | +0.0° |
+| C7 | Max tilt + swing | 109 | 969 | 1363 | 2223 | 40° | 17° | -7.6° |
+| C8 | Max swing + tilt | 102 | 2037 | 314 | 2248 | 7° | 28° | -0.2° |
 
 *Skate depths in mm from the pinhole wall, about the mid-rail center (1,181mm): the depth of each corner joint for the rigid plane turned about its center. A combined pose (C7, C8) also turns the plane a few degrees in its own plane so every corner moves inward on its cross-slides; the spinning rod-end balls allow it. Combined poses stay inside the rail-depth limit (§5). Rail positions: left X=260mm, right X=4,649mm.*
 <!-- END filmpose:pose-table -->
 
-**Combined tilt+swing limit — set by rail depth:** the plane is centered at mid-rail and turns as a rigid body, so at a combined setting one corner's skate runs out of rail first. At full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt the swing is limited to <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->°; at full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing the tilt is limited to <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->6.5<!-- END fact:film_plane_max_tilt_at_full_swing -->°. Inside this range every corner moves inward on its cross-slides, the U-joint bend stays below its <!-- BEGIN fact:ujoint_max_angle -->45<!-- END fact:ujoint_max_angle -->° rating, and the motion check (`check_film_plane_motion.py`) passes at every corner. A combined setting also turns the plane a few degrees in its own plane; each corner's U-joint input stub turns in its spin bushing to allow it.
+**Combined tilt+swing limit — set by rail depth:** the plane is centered at mid-rail and turns as a rigid body, so at a combined setting one corner's skate runs out of rail first. At full <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt the swing is limited to <!-- BEGIN fact:film_plane_max_swing_at_full_tilt -->17<!-- END fact:film_plane_max_swing_at_full_tilt -->°; at full <!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->° swing the tilt is limited to <!-- BEGIN fact:film_plane_max_tilt_at_full_swing -->7<!-- END fact:film_plane_max_tilt_at_full_swing -->°. Inside this range every corner moves inward on its cross-slides, the U-joint bend stays below its <!-- BEGIN fact:ujoint_max_angle -->45<!-- END fact:ujoint_max_angle -->° rating, and the motion check (`check_film_plane_motion.py`) passes at every corner. A combined setting also turns the plane a few degrees in its own plane; each corner's U-joint input stub turns in its spin bushing to allow it.
 
 <!-- BEGIN filmpose:combined-limit -->
 | Tilt | Max swing | | Swing | Max tilt |
 |---|---|---|---|---|
-| 0° | 28° | | 28° | 6.5° |
+| 0° | 28° | | 28° | 7° |
 | 10° | 26.5° | | 25° | 13° |
 | 20° | 22° | | 20° | 25.5° |
 | 30° | 18.5° | | 15° | 40° |
@@ -249,11 +249,11 @@ Each of the **8 rail ends** anchors to the container — **4 of them** with a st
 
 ### 7.2 Muslin Magnetic Mount
 
-The muslin is cut to the **washable tray area** (<!-- BEGIN fact:muslin_cut_width_mm -->4,146<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,957<!-- END fact:muslin_cut_height_mm -->mm), smaller than this frame, so it lies on the ACM inside the frame and is held there: a magnet-receptive strip bonded to the ACM under each muslin edge, and <!-- BEGIN fact:magnet_count -->80<!-- END fact:magnet_count --> threaded encased magnets pressing the muslin onto it, on all four edges. The tray, not the frame, sets the muslin size ([Processing Tray report §2.8](processing-tray-and-spray-bar.md)).
+The muslin is cut to the **washable tray area** (<!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm), smaller than this frame, so it lies on the ACM inside the frame and is held there: a magnet-receptive strip bonded to the ACM under each muslin edge, and <!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> threaded encased magnets pressing the muslin onto it, on all four edges. The tray, not the frame, sets the muslin size ([Processing Tray report §2.8](processing-tray-and-spray-bar.md)).
 
 See [Muslin Magnetic Mount — Mechanism Design](film-clamp-mechanism-report.md) for the specification, parts list and drawing (Sheet E9).
 
-**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$3,620<!-- END costing:film-total -->**
+**Estimated materials total (incl. wall-seat saddles): ~<!-- BEGIN costing:film-total -->$3,610<!-- END costing:film-total -->**
 *Excludes fasteners and fabrication labor.*
 
 ### 7.3 Local SoCal Metal Sourcing

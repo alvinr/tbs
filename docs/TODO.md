@@ -80,6 +80,8 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [x] Locks C2: 3 rail brakes (BL, BR, TR) + 3 M6 clamping levers (BL X, BL/BR Z); thumb screws + twist locks retired; manual 1.9 updated (2026-12-12). Lever SKU pending.
 - [x] Corner joint → super-swivel rod end 6960T25 + boot + clevis U from 89825K87 tube, all four corners (3D, E5/E6/F1/F6/F7, new F12, BOM, E10) (2026-12-12).
 - [x] Rod-end hardware SKUs firm: bolt 91247A723, locknut 97135A250, jam nut 92053A130, spacer 93441A473 (cut to 3/16in), clevis screw 92125A240, hanger screw 92125A212 (2026-12-13).
+- [ ] Rail-brake seat SKUs pending: 304 angle 1½ × ¾ × ⅛in (1 ft), M4 18-8 threaded rod (1 ft), M4×10 flat-heads (2026-12-13).
+- [ ] E5 View A still shows the rail brake schematically (Section A-A/B-B are to the drawing).
 - [ ] Optional: ask Aurora for a stainless high-misalignment rod end (HXAM is ±20° — too little) to replace the zinc 6960T25.
 - [ ] Also: TR keeper rollers hit the far-saddle rail-fixing bolts at full rack-back; nothing centres the plane
       (X/Z take-up split indeterminate).

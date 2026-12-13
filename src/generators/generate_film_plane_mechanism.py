@@ -826,7 +826,7 @@ def section_aa(ax, top=False):
     anti-lift capture for transport shock / load reversal — and a shallow LIP on the bottom flange's inboard
     edge stops the roller walking off in X when the plane swings. Ø10 axles cantilever INBOARD to the
     carriage plate only (never cross the web); each is held by an M6 flat-head flush in the plate, washer + circlip on the free end."""
-    ax.set_xlim(-26, 118); ax.set_ylim(-60 if top else -16, 108); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-26, 118); ax.set_ylim(-60 if top else -16, 124); ax.set_aspect("equal"); ax.axis("off")
     # ── U-channel, web-vertical (outboard web at left; flanges project inboard/right) ──
     _uchannel(ax, 0, 0, 43, 76, 5, 5, hatch=True)   # ONE extruded section: web = outboard back (76 tall), bottom + top flanges inboard
     _uchan_hatch(ax, 39, 5, 4, 9)          # inboard LIP on the bottom flange (lateral keeper, X)
@@ -843,7 +843,7 @@ def section_aa(ax, top=False):
     _rect(ax, 8, 58, 42, 8, C_STEEL, z=8)                                           # keeper stub axle — THROUGH the wheel to the carriage
     draw_circle(ax, 17, 62, 2.6, color=OUT, fill=True, fc="#9AA0A8", lw=0.5, zorder=9)  # hub at the keeper centre
     # ── carriage plate (inboard, close to the channel opening) — the MOVING part; both axles land on it ──
-    _rect(ax, 50, -46 if top else -2, 14, 118 if top else 74, C_CAR, z=6)   # top corner: the plate grows DOWN into the film
+    _rect(ax, 50, -46 if top else -2, 14, 135 if top else 91, C_CAR, z=6)   # top corner: the plate grows DOWN into the film
     for az in (21, 62):                                                            # M6 flat-head, countersunk FLUSH in the outer face → tapped axle
         ax.add_patch(Polygon([(64, az - 4.5), (59, az - 1.8), (50, az - 1.8), (50, az + 1.8), (59, az + 1.8), (64, az + 4.5)],
                              closed=True, fc=C_PIN, ec=OUT, lw=0.6, zorder=9))
@@ -852,21 +852,23 @@ def section_aa(ax, top=False):
     # ── the stack inboard: green Z slide begins on the plate ──
     _rect(ax, 64, -40 if top else 10, 12, 46, C_TILT, z=5)
     ax.annotate("", xy=(108, -17 if top else 33), xytext=(76, -17 if top else 33), arrowprops=dict(arrowstyle="->", color=DIM, lw=1.0))
-    # ── CAM RAIL-BRAKE (fp-cam-clamp) — bolted to the carriage-plate top; the arm reaches ~30mm
-    #    OUTBOARD over the channel and a UHMW pad presses DOWN on the TOP FLANGE. Top-flange PINCH:
-    #    the pad brakes on the flange while the Ø32 load rollers on the bottom flange react the
-    #    pinch (self-reacting — never unloads the skate). Thrown to lock depth for the shot + transport. ──
-    _rect(ax, 48, 72, 16, 9, C_CLAMP, z=9)                              # clamp BASE on the plate top
-    for _mbx in (51, 61):
-        ax.plot([_mbx, _mbx], [72, 81], color=C_PIN, lw=0.7, zorder=10)  # 2× M4 cam-clamp base bolts (5128A63) into the plate
-    _rect(ax, 24, 79, 30, 4, C_CLAMP, z=9)                             # clamp ARM (reaches over the flange)
-    draw_circle(ax, 30, 82, 2.4, color=C_PIN, fill=True, fc=C_PIN, lw=0.6, zorder=11)  # cam pivot — over the pad
-    ax.plot([30, 36], [82, 94], color=C_CLAMP, lw=2.4, zorder=10)      # cam LEVER handle (over the rubber; thrown = locked)
-    _rect(ax, 24, 75, 13, 4, C_POLY, z=10)                             # UHMW pad — bites DOWN on the top flange
-    ax.annotate("", xy=(30, 75), xytext=(30, 83), arrowprops=dict(arrowstyle="->", color=C_CAR, lw=1.3, zorder=11))
-    if not top:
-        draw_dim_h(ax, 30, 52, 87, "~22mm reach", offset=5, fs=5.0, color=DIM, font=FONT)  # mount → pad (5128A63)
-    leader(ax, 34, 93, 62 if top else 44, 92 if top else 101, "cam brake (5128A63)", ha="left", fs=4.9, color=C_CLAMP, font=FONT, bbox=LBL_BG)
+    # ── CAM RAIL-BRAKE (5128A63, to its drawing) — runs ALONG the rail (seen end-on here), base on a 304 seat
+    #    angle off the plate's outboard face, ledge 10mm over the top flange; the lengthened M4 spindle's
+    #    neoprene tip presses DOWN on the flange while the Ø32 load rollers on the bottom flange react it. ──
+    pt = 89                                                             # plate top = seat-ledge top (flange top 76 + 13)
+    ax.add_patch(Polygon([(50, pt), (18, pt), (18, pt - 3), (47, pt - 3), (47, 73), (50, 73)], closed=True,
+                         fc=C_STEEL, ec=OUT, lw=0.6, zorder=8))         # seat angle (ONE bent piece)
+    _rect(ax, 18, pt, 24, 1.5, C_CLAMP, z=9)                            # clamp base
+    for bx in (22.5, 36):
+        _rect(ax, bx, pt + 1.5, 1.5, 17.5, C_CLAMP, z=9)                # side brackets
+    _rect(ax, 28, 80, 4, pt + 22 - 80, "#B8B8C0", z=10)                 # M4 spindle (lengthened)
+    for nz in (pt + 10.5, pt + 15.5):
+        _rect(ax, 26.5, nz, 7, 2.5, C_STEEL, z=11)                      # spindle nuts either side of the arm
+    _rect(ax, 27, pt + 13, 6, 2.5, C_CLAMP, z=12)                       # strap arm (end-on)
+    _rect(ax, 25.5, 76, 9, 4, "#2A2A2A", z=10)                          # neoprene tip on the flange
+    ax.annotate("", xy=(38, 76), xytext=(38, 84), arrowprops=dict(arrowstyle="->", color=C_CAR, lw=1.3, zorder=11))
+    leader(ax, 37, pt + 14, 66, 98, "cam brake 5128A63 — along the rail, on a 304\nseat angle; M4 spindle lengthened to the flange",
+           ha="left", fs=4.9, color=C_CLAMP, font=FONT, bbox=LBL_BG)
     # seating + lift arrows
     if not top:
         ax.annotate("", xy=(17, 42), xytext=(17, 52), arrowprops=dict(arrowstyle="->", color=OUT, lw=1.4))
@@ -881,15 +883,15 @@ def section_aa(ax, top=False):
     if not top:
         leader(ax, 11, 6, -26, -10, f"Ø{SKATE_ROLLER_OD:.1f} LOAD roller on Ø{SKATE_AXLE_OD:.0f} axle —\nwide face, ~4mm\nto web + lip", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
-        leader(ax, 17, 68, -26, 84, f"KEEPER roller Ø{SKATE_KEEPER_OD:.1f} — runs under\nthe top flange = anti-lift\n(shock / reversal)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, 23, 63, 80, 74, f"KEEPER roller Ø{SKATE_KEEPER_OD:.1f} — runs under\nthe top flange = anti-lift\n(shock / reversal)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
         leader(ax, 41, 12, 72, 5, "LIP on the bottom flange —\nstops X walk-off on swing", ha="left", fs=5.0, color=C_TILT, font=FONT, bbox=LBL_BG)
     if not top:
         leader(ax, 57, 2, 80, -12, "M6 flat-head FLUSH in the plate → tapped axle;\nwasher + circlip on the free end (F3)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, 104, -17 if top else 33, 96, 0 if top else 50, "→ cross-slide stack (Z/X)\n→ rod end → film corner", ha="left", fs=5.0, color=DIM, font=FONT, bbox=LBL_BG)
-    ax.text(-26, 107, "SECTION B-B — TOP carriage (TR; TL no brake)" if top else "SECTION A-A — BOTTOM (weight) carriage",
+    ax.text(-26, 124, "SECTION B-B — TOP carriage (TR; TL no brake)" if top else "SECTION A-A — BOTTOM (weight) carriage",
             fontsize=6.8, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
-    ax.text(-26, 100, "as A-A; the carriage plate grows DOWN" if top else "web-vertical channel",
+    ax.text(-26, 117, "as A-A; the carriage plate grows DOWN" if top else "web-vertical channel",
             fontsize=5.0 if top else 5.4, color=DIM, ha="left", va="top", **FONT)
 
 

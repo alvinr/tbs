@@ -284,7 +284,7 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
         # LOCKS (C2): the rigid plane needs 6 — rail brakes at BL, BR, TR + these 3 slide levers, all at the BOTTOM:
         # X at BL, Z at BL + BR. Every carriage keeps its tapped hole (identical parts); only these get a lever.
         "x_lock":        _lever("y", jx, py0 - W, (pz[0] + pz[1]) / 2, 1, 16, ("x", cin)) if (is_bot and cin > 0) else [],
-        "z_lock":        _lever("x", zc_in, gy0 + bar_w / 2, (car_z[0] + car_z[1]) / 2, -cin, 16, ("y", -1)) if is_bot else [],
+        "z_lock":        _lever("x", zc_in, gy0 + bar_w / 2, car_z[1] - FP_LOCK_LEVER_HUB_D / 2 - 3, -cin, 16, ("y", -1)) if is_bot else [],
         "spin_lock":     [],
         "z_carriage":    ("box", *xr(inb + cin * 22, zc_in)[:1], gy0 - W, car_z[0], abs(zc_in - (inb + cin * 22)), py0 + bar_t + W - (gy0 - W), car_z[1] - car_z[0], C_CAR,
                           {"notch": (min(g_out, z_pad_out), gy0, max(g_out, z_pad_out), gy0 + bar_w), "parts": z_liners}),
@@ -323,6 +323,8 @@ def emit_slide(label, spec, ox=0, oy=0, oz=0, alpha=None):
     `alpha` (default None = opaque) ghosts the part — used by the Movement scene to make the fixed
     pivot hardware read as a reference the moving film plane sweeps past, not a solid clash."""
     kind, x, y, z, a, b, c, color, axis = spec
+    if color == cp.C_HANDLE:                             # materials are shared by first-user NAME: a handle labelled like its steel stud would share its material
+        label = f"{label} handle"
     if kind == "arrow":                                  # ghost turn arrow: which way the lever tightens (as on the ball valves)
         ui, us, h, fi, wi, ws, fs = a
         return cp.turn_arrow(label, (x[0] + ox, x[1] + oy, x[2] + oz), ui, us, h, fi, wi, ws, R=b, fs=fs)
@@ -406,13 +408,32 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
     if cin > 0 and zc > ov.C_HGT / 2:                      # TL: no rail brake — three brakes (BL, BR, TR) fix the plane
         return P
     tfz = zc + CD_BOT / 2                                  # top-flange top surface
-    basex = inb - cin * 3                                  # base near the plate's outboard edge
-    padx = cx + cin * 8                                    # pad over the (inboard part of the) top flange
-    cby = ty + 33
-    P.append(draw.ruby_box(f"Cam-brake base (5128A63){suffix}", basex - 5, cby, plate_top, 10, 22, 8, color=C_CLAMP))
-    P.append(draw.ruby_box(f"Cam-brake hold-down arm{suffix}", min(basex, padx), cby + 7, tfz + 4, abs(basex - padx), 8, 4, color=C_CLAMP))
-    P.append(draw.ruby_box(f"Cam-brake UHMW pad{suffix}", padx - 6, cby + 6, tfz, 12, 10, 4, color=C_POLY))
-    P.append(draw.ruby_cylinder(f"Cam-brake lever{suffix}", padx, cby + 11, tfz + 4, 2, 20, color=C_CLAMP, axis="z"))  # lever OVER the pad
+    # 5128A63 to its drawing, turned to run ALONG the rail: base on a 304 seat angle off the plate's outboard face
+    # (ledge 10mm over the flange), spindle (M4, lengthened) down to the flange, handle pointing toward the pinhole.
+    IN = 25.4
+    padx = cx + cin * 8                                    # spindle over the (inboard part of the) top flange
+    sy = ty + 44                                           # spindle Y
+    xo = inb - cin * CARRIAGE_PLATE_T / 2                  # plate outboard face
+    bw, bl, bt = 0.93 * IN, 0.94 * IN, 0.06 * IN           # base width (X) × length (Y) × thickness
+    by0, by1 = sy - 0.75 * IN - bl, sy - 0.75 * IN         # base Y span (toward the pinhole from the spindle)
+    bb = plate_top                                         # base underside = seat-ledge top
+    d = -cin                                               # outboard direction (toward the rail)
+    ox = padx + d * bw / 2                                 # base outboard edge X
+    st = 3.0                                               # seat angle thickness
+    seat = [(xo, bb), (ox, bb), (ox, bb - st), (xo + d * st, bb - st), (xo + d * st, tfz - 3), (xo, tfz - 3)]
+    P.append(draw.ruby_prism(f"Cam-brake seat angle 304 (on the plate face){suffix}", seat, by0 - 2, bl + 4, color=C_STEEL, axis="y"))
+    P.append(draw.ruby_box(f"Cam-brake base (5128A63){suffix}", padx - bw / 2, by0, bb, bw, bl, bt, color=C_CLAMP))
+    for dx in (-7.5, 6.0):
+        P.append(draw.ruby_box(f"Cam-brake bracket (5128A63){suffix} {dx:+.0f}", padx + dx, by0 + 3, bb + bt, 1.5, bl - 6, 0.75 * IN - bt, color=C_CLAMP))
+    P.append(draw.ruby_box(f"Cam-brake hold-down arm{suffix}", padx - 3, by0 + bl / 2, bb + 13, 6, sy + 4 - (by0 + bl / 2), 2.5, color=C_CLAMP))
+    sp_bot = tfz + 4
+    P.append(draw.ruby_cylinder(f"Cam-brake spindle M4 (lengthened){suffix}", padx, sy, sp_bot, 2, bb + 0.87 * IN - sp_bot, color=C_STEEL, axis="z"))
+    for nz in (bb + 15.5, bb + 10.5):
+        P.append(draw.ruby_cylinder(f"Cam-brake spindle nut M4{suffix} {nz:.0f}", padx, sy, nz, 3.5, 2.5, color=C_STEEL, axis="z"))
+    P.append(draw.ruby_cylinder(f"Cam-brake spindle tip cap (neoprene){suffix}", padx, sy, tfz, 4.5, 4, color="#2A2A2A", axis="z"))
+    hy0, hy1 = by0 + bl / 2, sy - 2.71 * IN + 4.7          # handle: pivot over the base → tip toward the pinhole
+    P.append(draw.ruby_prism(f"Cam-brake handle{suffix}", [(hy0, bb + 15), (hy1, bb + 22), (hy1, bb + 25.5), (hy0, bb + 19)],
+                             padx - 4, 8, color=C_CLAMP, axis="x"))
     return P
 
 

@@ -26,6 +26,8 @@ either wall-mounted, carried on the cantilever frame off the IBC frame, or place
 prevents chemical contamination of walkway structures and avoids disrupting the
 tray's watertight seal.
 
+The body of the report covers what the walkway is and why; the shop drawings for every fabricated part are in [Appendix A](#appendix-a-fabrication-drawings).
+
 <!-- brochure:skip -->
 **Interactive 3D model** — the four removable grated sections, the wall-cantilevered near/far brackets, the right walkway on its cantilever frame, the removable left lift-out grate on 5 floor-leg cantilever brackets, and the processing tray, inside a ghost of the container. Drag to orbit, scroll to zoom.
 
@@ -61,9 +63,7 @@ The 300mm width is kept for now. Widening to 457mm would cover more of the open 
 every wall-bracket arm (the 500mm widened arm already needs the 3×1 tube at SF 1.83), so it would
 mean re-sizing the brackets and re-checking tray access.
 
-The grating is cut as nine pieces from two molded GRP stock panels (2× 36″×120″). The cut plan below takes each piece outline from the walkway 3D model and nests them; the near and far decks each carry one seam at the 10 ft panel length, landed over a support bracket.
-
-![GRP grating cut plan — 2× 36×120 panels](assets/grp-cutplan.png)
+The grating is cut as nine pieces from two molded GRP stock panels (2× 36″×120″); the near and far decks each carry one seam at the 10 ft panel length, landed over a support bracket. The nesting cut plan is in [Appendix A](#appendix-a-fabrication-drawings).
 
 ---
 
@@ -393,10 +393,8 @@ All four walkway sections use the same grating:
 | Surface finish | Grit top (slip-resistant) |
 
 The four sections' overall sizes, cut features, GRP panel seams, and
-hold-down-clip positions are dimensioned on the **Sheet 10 grate cut-plan**
-— a nesting/fabricator drawing:
-
-![TBS-001 Walkway — Sheet 10: Grate Cut-Plan (GRP Nesting)](assets/walkway-sheet10.png)
+hold-down-clip positions are dimensioned on the Sheet 10 grate cut-plan
+([Appendix A](#appendix-a-fabrication-drawings)).
 
 ### 8.1 Grating Retention by Walkway Section
 
@@ -519,7 +517,7 @@ practical fillets for the plate thickness.
 **Weld-location map** — each mark is ticked at its joint on the detail sheets: **WW1/WW3** on Sheet 2
 (standard bracket), **WW2/WW3** on Sheet 7 (widened), **WW6/WW7** on Sheet 6 (floor-leg), and
 **WW5/WW8/WW9** on Sheet 3 (right cantilever rectangle). **WF1–WF5** land on the same sheets; **WF5**
-(grating clips) is dimensioned on the Sheet 10 cut-plan.
+(grating clips) is dimensioned on the Sheet 10 cut-plan ([Appendix A](#appendix-a-fabrication-drawings)).
 
 All M12 Gr.8.8 wall bolts torque to **~90 N·m** with a
 flat washer each end, a plain nut, and a split-lock washer. The floor-anchor sub-plate's self-drillers
@@ -644,3 +642,18 @@ The walkway is a bolted steel structure with GRP grating, so its upkeep is faste
     (box/C/Z/I cross-member sections); [CIMC cross-member spec](https://www.cimc-equilink.com/media/3659.html)
     (C-section SPA-H Corten ~4–4.5mm, ~45mm flange, ~122mm high); [Discover Containers](https://www.discovercontainers.com/shipping-container-components-classifications/)
     (cross-member size + spacing not standardized, varies by manufacturer).
+
+---
+
+## Appendix A. Fabrication Drawings
+
+Shop drawings for the GRP grating: section outlines, cut features, seams and clip positions. The steel brackets, plates and members are scheduled in §10; their bolt patterns and foot plate are drawn beside the bracket sections on Sheets 2, 6 and 7.
+
+| Sheet | Part | What it gives the shop |
+|-------|------|------------------------|
+| 10 | Grate cut-plan | Overall size of the four molded-FRP sections, the drum-exit punch-out, near bump-out, spray-bar slits, muslin notches, the near/far panel seams, and the WF5 hold-down-clip positions |
+| Cut plan | GRP stock nesting | Every grate piece nested on the two 36″×120″ stock panels, with piece sizes in mm and inches |
+
+![TBS-001 Walkway — Sheet 10: Grate Cut-Plan (GRP Nesting)](assets/walkway-sheet10.png)
+
+![GRP grating cut plan — 2× 36×120 panels](assets/grp-cutplan.png)

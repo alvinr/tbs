@@ -35,6 +35,8 @@ three functions:
 3. **Accessibility** — the panel faces the open end of the container. The operator approaches from the right walkway
    and reaches into the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor to access the valves (the pumps are switched at the EP — §2.2).
 
+The body of the report covers what the plumbing is and why; the shop drawings for the fabricated pump-run support boards are in [Appendix A](#appendix-a-fabrication-drawings).
+
 ---
 
 ## 2. Equipment Layout
@@ -100,6 +102,32 @@ through the plywood. They sit in a single vertical column in the <!-- BEGIN fact
 P-01 draws both top-tier Blue totes through dip tubes in their top caps, P-02 and P-05 share IBC-3's dip-tube draw (near
 column), and P-03 draws IBC-4's dip tube (far column).
 
+**Corridor Plumbing Panel — Front elevation: the four transfer pumps (P-01/P-02/P-03/P-05), ACC-01, and full pipe routing**
+![TBS-001 — Corridor Plumbing Panel Layout](assets/panel-layout.png)
+
+**Spine side-sections (corridor side section) — two sheets, opposite
+faces of the drain-riser spine** (two 18mm ply pieces behind the panel). Pumps mount on
+the front face; the drain runs hang on the spine in the corridor gap clear of
+both tote columns. Circuit C1 feeds
+the four corridor pumps; P-04 lives on the Pinhole Wall filter skid on its own
+fuse, C2. The two views share all structure + fittings as landmarks; each face's
+own pipe runs appear on its own sheet, projected from the 3D model.
+
+**Spine View A — intake face:** the four pump suctions through BV-01/03/02/07
+(P-01 off the Blue draw tee fed by the IBC-1/IBC-2 cap draws through BV-12/BV-13;
+P-02 and P-05 off the IBC-3 cap draw through BV-14; P-03 off the IBC-4 cap draw
+through BV-15, up the lower spine), the
+DV-01 and DV-02 waste legs through CV-2 / CV-3 into the low IBC-4 merge tee under the lower spine, with one waste riser from there to IBC-4, the X1 fill running
+along the upper spine and rising to IBC-2's top cap, and the Blue supply trunk. The X1 run clamps flush to the upper spine's
+far face beside the X3 / X4 lines, with CV-1 sitting in a notch in its top edge.
+![TBS-001 — Corridor Plumbing Panel Spine View A (−Yd intake face)](assets/panel-spine-view-a.png)
+
+**Spine View B — discharge face (a mirror of A):** the X3 brown (P-05) and X4
+black (P-03) pump discharges running along the upper spine to the sealed end-wall
+ports, P-01 → ACC-01, P-02 → ACC-02 (down the far board to the under-walkway
+ribbon), the DV-01 recycle → IBC-3, and the IBC-2 fill.
+![TBS-001 — Corridor Plumbing Panel Spine View B (+Yd discharge face)](assets/panel-spine-view-b.png)
+
 #### Pump electrical — Circuit C1 (corridor) / C2 (tray drain)
 
 The pump circuit is **dual-fused** off the Blue Sea fuse block, both legs under one **2-pole
@@ -133,32 +161,6 @@ pump with margin; C2 carries P-04 alone.
 The distribution block sits **above the spill line**, IP-rated and sealed, with drip
 loops, per the wet-zone rules in [Electrical Report §7.5](electrical-report.md); the
 master switch is on the EP, clear of the wet zone.
-
-**Corridor Plumbing Panel — Front elevation: the four transfer pumps (P-01/P-02/P-03/P-05), ACC-01, and full pipe routing**
-![TBS-001 — Corridor Plumbing Panel Layout](assets/panel-layout.png)
-
-**Spine side-sections (corridor side section) — two sheets, opposite
-faces of the drain-riser spine** (two 18mm ply pieces behind the panel). Pumps mount on
-the front face; the drain runs hang on the spine in the corridor gap clear of
-both tote columns. Circuit C1 feeds
-the four corridor pumps; P-04 lives on the Pinhole Wall filter skid on its own
-fuse, C2. The two views share all structure + fittings as landmarks; each face's
-own pipe runs appear on its own sheet, projected from the 3D model.
-
-**Spine View A — intake face:** the four pump suctions through BV-01/03/02/07
-(P-01 off the Blue draw tee fed by the IBC-1/IBC-2 cap draws through BV-12/BV-13;
-P-02 and P-05 off the IBC-3 cap draw through BV-14; P-03 off the IBC-4 cap draw
-through BV-15, up the lower spine), the
-DV-01 and DV-02 waste legs through CV-2 / CV-3 into the low IBC-4 merge tee under the lower spine, with one waste riser from there to IBC-4, the X1 fill running
-along the upper spine and rising to IBC-2's top cap, and the Blue supply trunk. The X1 run clamps flush to the upper spine's
-far face beside the X3 / X4 lines, with CV-1 sitting in a notch in its top edge.
-![TBS-001 — Corridor Plumbing Panel Spine View A (−Yd intake face)](assets/panel-spine-view-a.png)
-
-**Spine View B — discharge face (a mirror of A):** the X3 brown (P-05) and X4
-black (P-03) pump discharges running along the upper spine to the sealed end-wall
-ports, P-01 → ACC-01, P-02 → ACC-02 (down the far board to the under-walkway
-ribbon), the DV-01 recycle → IBC-3, and the IBC-2 fill.
-![TBS-001 — Corridor Plumbing Panel Spine View B (+Yd discharge face)](assets/panel-spine-view-b.png)
 
 ### 2.3 Accumulator
 
@@ -389,11 +391,7 @@ tote taps, so each is backed and clamped rather than left hanging on its solvent
 The method mirrors the rear panel: **18mm exterior-ply boards recessed flush** into the window
 between the IBC-frame front and rear side-posts, carried on **steel L-brackets** — each one piece of
 1×1×3/16 angle, one leg TEK-screwed to the post inner face, the ply bolted to the other — with the runs held to the
-board face by **cushioned P-clips**.
-
-![TBS-001 — Pump-Run Support Detail — Sheet 1: Board Elevations (far / near / near-upper)](assets/support-detail-sheet1.png)
-
-![TBS-001 — Pump-Run Support Detail — Sheet 2: L-bracket flush-mount section, P-clip detail, and fabrication schedule](assets/support-detail-sheet2.png)
+board face by **cushioned P-clips**. The board elevations and the L-bracket, P-clip and fabrication-schedule detail are Support Sheets 1 and 2 in [Appendix A](#appendix-a-fabrication-drawings).
 
 - **Corridor side walls** — one board per wall, each tall enough to carry a **third clamp row**
   on its risers. The far (film-plane) side backs the DV-01
@@ -670,3 +668,18 @@ inspection schedule and service procedures are in the
 9. [Walkway Pipe Routing](walkway-routing-sections.md) — Cross-sections of the
    corridor↔pinhole-wall ribbon under the right walkway: routing envelope,
    clearances, the open-bay corridor entry, and the spray-carriage clearance (§7.1).
+
+---
+
+## Appendix A. Fabrication Drawings
+
+Shop drawings for the pump-run support boards (§4.3). The panels, pumps, filters and valves are placed per the elevations in §2.
+
+| Sheet | Part | What it gives the shop |
+|-------|------|------------------------|
+| Support 1 | Pump-run support boards (far / near / near-upper) | Board elevations: 18mm ply board sizes, L-bracket positions, P-clip rows per riser, and the S-05 / S-03 switch-box positions on the near-upper board |
+| Support 2 | L-bracket mount + P-clip | Plan section of the L-bracket flush mount, the P-clip detail, and the fabrication schedule (boards, L-brackets, P-clips, screws) |
+
+![TBS-001 — Pump-Run Support Detail — Sheet 1: Board Elevations (far / near / near-upper)](assets/support-detail-sheet1.png)
+
+![TBS-001 — Pump-Run Support Detail — Sheet 2: L-bracket flush-mount section, P-clip detail, and fabrication schedule](assets/support-detail-sheet2.png)

@@ -6,6 +6,8 @@
 
 This report specifies the complete electrical and environmental control systems for TBS-001: solar power architecture, battery bank, cooling, ventilation, interior lighting, and wiring. All systems run at 12V DC from a solar array with optional shore power backup, enabling fully off-grid operation.
 
+The body of the report covers what the system is and why; the shop drawings for the fabricated external power panel are in [Appendix A](#appendix-a-fabrication-drawings).
+
 See also: [Operating Manual](operating-manual.md) for step-by-step operational procedures.
 
 ---
@@ -32,6 +34,11 @@ All loads run at **12V DC** - the one exception is the dedicated Circuit-E coole
 The whole 12V DC system as a traditional symbol-based electrical schematic — every conductor traced from the PV array through the MPPT, battery, 200A MRBF, contactor K1, and main disconnect to the Blue Sea 5026 bus and the six load circuits (A–F), with the NC E-stop loop and shore charger shown explicitly.
 
 ![TBS-ELEC Sheet 7 — System Schematic (Symbol Diagram)](assets/electrical-sheet7.png)
+
+**Sheet 1 — System One-Line Diagram**
+Complete power flow from solar panels through controller, battery bank, fuse block, and out to each circuit. Wire gauges, fuse ratings, and component models labeled.
+
+![TBS-ELEC Sheet 1 — System One-Line Diagram](assets/electrical-sheet1.png)
 
 ## 3. Power Budget
 | Circuit | Device | Peak draw | Duty cycle |
@@ -145,11 +152,7 @@ All four interfaces are already weatherproof (MC4 IP67, WR shore inlet, WR duple
 
 ![External Power Panel — Sheet 6: arrangement, wall section, wiring](assets/electrical-sheet6.png)
 
-Sheet 6 gives the panel arrangement, the cross-section through the recessed pan, and the wiring. The **fabrication detail** is on two sheets: **Sheet 8** — the fully-dimensioned front-face cut layout (every hole/cutout/bolt located by a dim_h and dim_v from the lower-left datum, with cut sizes), and **Sheet 9** — the pan, flange and hood pieces as a cut list (each dimensioned) plus the section through the corrugated wall (flange welded to the crests, flashing seal, pan wall to the face plate).
-
-![External Power Panel — Sheet 8: face plate fabrication (dimensioned cut layout)](assets/electrical-sheet8.png)
-
-![External Power Panel — Sheet 9: pan, flange + hood pieces (cut list) + wall section](assets/electrical-sheet9.png)
+Sheet 6 gives the panel arrangement, the cross-section through the recessed pan, and the wiring. The face-plate cut layout and the pan, flange and hood cut list are Sheets 8 and 9 in [Appendix A](#appendix-a-fabrication-drawings).
 
 ## 6. Interior Lighting
 
@@ -208,12 +211,6 @@ Front elevation of the EP plywood panel (mirrors the 3D model), **reach-optimize
 
 ![TBS-ELEC Sheet 5 — Main Panel Layout + Fuse Schedule](assets/electrical-sheet5.png)
 
-**Sheet 2 — Container Wiring Layout**
-Top-down floor plan (1:60 scale) showing all component positions, conduit routes, penetrations, drum panel, and connection points.
-
-![TBS-ELEC Sheet 2 — Container Wiring Layout](assets/electrical-sheet2.png)
-
-
 ### 7.2 Circuit List
 | Circuit | Device | Fuse | Wire gauge | Run length |
 |---------|--------|------|-----------|-----------|
@@ -247,31 +244,27 @@ Top-down floor plan (1:60 scale) showing all component positions, conduit routes
 
     Putting P-04 on its own fuse (each branch ≤<!-- BEGIN fact:pump_current_a -->5.2<!-- END fact:pump_current_a -->A) removes the single-fuse limit, so the tray drain (C2) can run **concurrently** with a supply pump (C1) — headroom for a continuous flow-through wash — with no fuse at 100% of rating. The wash is run this way — a **continuous flow-through** cycle (supply + drain together, [Operating Manual §4.2](operating-manual.md)); P-04 then drains across the whole wash, which is the ~30 Wh/session the energy budget reflects. The supply pumps run on their **internal demand/pressure switches**. The drain pumps also have the local switches S-05 / S-03: with their suction valves closed during a wash they could not build pressure, so their pressure switches would never stop them, and the C1 fuse would carry three running pumps. The distribution block is in the wet zone — IP-rated, sealed, mounted above the spill line with drip loops (§7.5); the master switch is on the EP, clear of the wet zone.
 
+**Sheet 4 — Plumbing-Panel Pump Power (Circuit C1 — corridor)**
+Scale engineering elevation of the corridor-pump (C1) distribution on the plumbing panel (matches the panel-layout elevation in the [Plumbing Panel report §2.2](plumbing-report.md)): the switched 12 AWG / 15A C1 feed (from pole 1 of the **2-pole master pump switch on the EP** — Sheet 5) → 12V distribution block → a 14 AWG marine-duplex **curved-elbow** branch to each of the four column pumps (bottom→top ACC-01, P-01, P-02, P-05, P-03). The tray-drain P-04 is **not** on this panel — it is on its own fuse C2, fed separately from pole 2 of the master switch to the Pinhole-Wall filter skid. The EP master switch is the circuit cutoff; the drain-pump branches (P-05, P-03) also pass through the local switches S-05 / S-03 on the near-upper side board.
+
+![TBS-ELEC Sheet 4 — Plumbing-Panel Pump Power (Circuit C1 — corridor)](assets/electrical-sheet4.png)
+
 **Grounding:** the protective ground is **equipotential bonding, not a site earth electrode**. The container steel shell, the inverter and cooler chassis, the AC equipment-ground, and the DC negative are all **permanently bonded to one point** at the main panel (4 AWG green/yellow to the battery-negative busbar). This bonding is what clears a fault — any positive-to-metal or AC-line-to-metal fault becomes a low-impedance short back to that point that opens the fuse or trips the GFCI — and it works **on any surface**, so the system does not depend on a ground driven into the earth (the same way an RV, boat, or portable generator is grounded; see §7.6).
 
 An **8-foot copper earth stake is optional, not a requirement** — its one practical benefit is **static dissipation**: a sun-baked steel box in a dry desert can build a static charge, and bleeding it to earth cuts nuisance zaps and settles less dust on drying prints. It is **not** lightning protection, and it is **not** part of the electrical-safety design (that's the bonding above). It is therefore a **soil-site option**: driven beside the power panel and clamped to the main-panel earth terminal; **on a hard surface (concrete, asphalt), or any deployment where static isn't a concern, it is omitted** — the bonding provides the full fault protection regardless. A convenient existing earth (building ground, grounded metal water pipe) serves in its place ([Operating Manual §1.5.13](operating-manual.md)). When the container is set **directly on bare soil** its own steel corner castings are in contact with earth and bleed static on their own — so even on soil the stake is only worth driving if the container is leveled up on **timber sleepers** ([Operating Manual §1.2.2](operating-manual.md)), which insulate the castings from the ground. Either way the inverter chassis, AC equipment-ground, and cooler ground tie to the same single point.
 
 **Labelling:** Brady M210 wire labels at every terminal and every connector. Labels follow the circuit letter scheme (A–F; the pump circuit is dual-fused **C1**/**C2**) plus device description, and are part of the as-built record — they change with the wiring.
 
-### 7.4 Electrical Diagrams
-**Sheet 1 — System One-Line Diagram**
-Complete power flow from solar panels through controller, battery bank, fuse block, and out to each circuit. Wire gauges, fuse ratings, and component models labeled.
+### 7.4 Container Wiring Layout
+**Sheet 2 — Container Wiring Layout**
+Top-down floor plan (1:60 scale) showing all component positions, conduit routes, penetrations, drum panel, and connection points.
 
-![TBS-ELEC Sheet 1 — System One-Line Diagram](assets/electrical-sheet1.png)
+![TBS-ELEC Sheet 2 — Container Wiring Layout](assets/electrical-sheet2.png)
 
 **Sheet 3 — Pinhole Wall Interior Elevation**
 Interior elevation of the pinhole wall face, looking from inside the container. Shows equipment mounting heights, cable trunking at the ceiling corner rail, drop conduits to each device, pull-cord switch positions with cord lengths, and ceiling-mounted LED panel locations.
 
 ![TBS-ELEC Sheet 3 — Pinhole Wall Interior Elevation](assets/electrical-sheet3.png)
-
-**Sheet 4 — Plumbing-Panel Pump Power (Circuit C1 — corridor)**
-Scale engineering elevation of the corridor-pump (C1) distribution on the plumbing panel (matches the panel-layout elevation in the [Plumbing Panel report §2.2](plumbing-report.md)): the switched 12 AWG / 15A C1 feed (from pole 1 of the **2-pole master pump switch on the EP** — Sheet 5) → 12V distribution block → a 14 AWG marine-duplex **curved-elbow** branch to each of the four column pumps (bottom→top ACC-01, P-01, P-02, P-05, P-03). The tray-drain P-04 is **not** on this panel — it is on its own fuse C2, fed separately from pole 2 of the master switch to the Pinhole-Wall filter skid. The EP master switch is the circuit cutoff; the drain-pump branches (P-05, P-03) also pass through the local switches S-05 / S-03 on the near-upper side board. See §7.3 (Circuit C) and the [Plumbing Panel report §2.2](plumbing-report.md).
-
-![TBS-ELEC Sheet 4 — Plumbing-Panel Pump Power (Circuit C1 — corridor)](assets/electrical-sheet4.png)
-
-**Sheet 5 — Main Panel Layout** — the reach-optimized EP panel elevation + fuse schedule (fully described in §7.1).
-
-![TBS-ELEC Sheet 5 — Main Panel Layout + Fuse Schedule](assets/electrical-sheet5.png)
 
 ### 7.5 Circuit Protection & Electrical Safety
 
@@ -398,3 +391,18 @@ The system is built for inspection rather than routine intervention: every conne
 7. [Water System Report](water-system-report.md) — Pump circuits and water system electrical integration.
 8. [Equipment Layout Report](equipment-layout-report.md) — Component positions and shadow-free zone verification.
 9. National Laboratory of the Rockies (NLR) [PVWatts v8](https://developer.nlr.gov/api/pvwatts/v8.json?api_key=DEMO_KEY&lat=33.83&lon=-116.55&system_capacity=0.6&azimuth=180&tilt=30&array_type=0&module_type=0&losses=14) — solar yield of the 600 W array (30° tilt, south, 14% losses) on NSRDB PSM V3 typical-year weather for Palm Springs.
+
+---
+
+## Appendix A. Fabrication Drawings
+
+Shop drawings for the external power panel (§5.4), the one fabricated part of the electrical system. Every other component is purchased and placed per Sheets 2, 3 and 5.
+
+| Sheet | Part | What it gives the shop |
+|-------|------|------------------------|
+| 8 | External power panel face plate | Front-face cut layout: every MC4 hole, the E-stop hole, the shore-inlet and duplex cutouts and the hood studs, each located X + Y from the lower-left datum |
+| 9 | External power panel pan, flange + hood | Cut list for the face plate, flange, pan walls and hood pieces; section of the pan through the corrugated wall (flange welded to the crests, flashing seal); tolerances, material and finish |
+
+![External Power Panel — Sheet 8: face plate fabrication (dimensioned cut layout)](assets/electrical-sheet8.png)
+
+![External Power Panel — Sheet 9: pan, flange + hood pieces (cut list) + wall section](assets/electrical-sheet9.png)

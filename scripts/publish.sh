@@ -443,6 +443,7 @@ DIAG_FILES=(
     "ibc-frame-load-case.png"
     "ibc-plate-schedule-sheet1.png"
     "ibc-plate-schedule-sheet2.png"
+    "ibc-plate-schedule-sheet3.png"
     "water-system-sheet3.png"
     "water-system-sheet4.png"
     "mini-tbs-sheet1.png"

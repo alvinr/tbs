@@ -32,7 +32,8 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tbs_constants as k  # noqa: E402
-from ibc_frame_load import z_rhs, AS_M12, FUB_88, arm_notch_check, outer_beam_frame_check, service_loads
+from ibc_frame_load import (z_rhs, AS_M12, FUB_88, arm_notch_check, outer_beam_frame_check, service_loads,  # noqa: E402
+                            service_results, notch_results, beam_results)
 
 _ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 _REPORT = os.path.join(_ROOT, "docs", "walkway-report.md")
@@ -247,11 +248,12 @@ def soffit_clearance_check():
 
 
 def cross_refs():
-    _row("RWK long beam (cross-ref)", "person + grate", "SF 7.1", "7.1",
+    bm, nt, svc = beam_results(), notch_results(), service_results()
+    _row("RWK long beam (cross-ref)", "person + grate", f"SF {bm['sf']:.1f}", f"{bm['sf']:.1f}",
          "ibc_frame_load.outer_beam_frame_check — two SS segments (open corridor bay), full section")
-    _row("RWK arm half-lap notch (cross-ref)", "334 N·m", "SF 2.03", "2.03",
+    _row("RWK arm half-lap notch (cross-ref)", f"{nt['m_outer']:.0f} N·m", f"SF {nt['sf_post']:.2f}", f"{nt['sf_post']:.2f}",
          "ibc_frame_load.arm_notch_check — solid-bar rebalanced split")
-    _row("Arm→upright CJ (IBC-owned)", "395 N·m", "SF 20", "20",
+    _row("Arm→upright CJ (IBC-owned)", f"{svc['m_conn']:.0f} N·m", f"SF {svc['sf_bolt']:.0f}", f"{svc['sf_bolt']:.0f}",
          "ibc_frame_load.service_loads — drawn on IBC-frame Sheet 5, cross-ref only")
     return ("\n## 11-12. RIGHT CANTILEVER RECTANGLE + ARM→UPRIGHT CJ (cross-referenced) ##\n"
             "  The right-walkway long/end beams + the arm half-lap notch are validated in\n"

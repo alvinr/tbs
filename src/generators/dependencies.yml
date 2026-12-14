@@ -21,7 +21,7 @@ generators:
   floor_anchor_map: {script: src/generators/generate_floor_anchor_map.py, outputs: [docs/assets/floor-anchor-map.png]}
   ibc_frame_drawing: {script: src/generators/generate_ibc_frame_drawing.py, outputs: [docs/assets/ibc-frame-sheet1.png, docs/assets/ibc-frame-sheet2.png, docs/assets/ibc-frame-sheet3.png, docs/assets/ibc-frame-sheet4.png, docs/assets/ibc-frame-sheet5.png, docs/assets/ibc-frame-sheet6.png, docs/assets/ibc-frame-sheet7.png]}
   ibc_frame_load: {script: src/generators/ibc_frame_load.py, outputs: [docs/assets/ibc-frame-load-case.png]}
-  ibc_plate_schedule: {script: src/generators/generate_ibc_plate_schedule.py, outputs: [docs/assets/ibc-plate-schedule-sheet1.png, docs/assets/ibc-plate-schedule-sheet2.png]}
+  ibc_plate_schedule: {script: src/generators/generate_ibc_plate_schedule.py, outputs: [docs/assets/ibc-plate-schedule-sheet1.png, docs/assets/ibc-plate-schedule-sheet2.png, docs/assets/ibc-plate-schedule-sheet3.png]}
   ibc_stacking_diagram: {script: src/generators/generate_ibc_stacking_diagram.py, outputs: [docs/assets/ibc-stacking-sheet1.png, docs/assets/ibc-stacking-sheet2.png, docs/assets/ibc-stacking-sheet3.png, docs/assets/ibc-stacking-sheet4.png, docs/assets/ibc-stacking-sheet5.png]}
   joint_options: {script: src/generators/generate_joint_options.py, outputs: [docs/assets/film-joint-options.png]}
   joint_study: {script: src/generators/generate_joint_study.py, outputs: [docs/assets/film-joint-study-gimbal.png, docs/assets/film-joint-study-ujoint.png]}

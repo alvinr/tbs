@@ -50,6 +50,8 @@ from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, hatch_rect
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
 from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, STRAP_ASSY_WLL_KG, STRAP_ASSY_WLL_LB, IBC_CEILING_CLEARANCE_MM
+from tbs_constants import (RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_XS, RWK_BEARER_W, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W,
+                           RWK_AH, RWK_J6_EP_H, RWK_J6_BOLT_ZS)
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
 import generate_corridor_water_panel as cwp                    # noqa: E402  (rear-panel bracket heights + chase — single source)
@@ -121,6 +123,7 @@ ARM_Z1      = WALKWAY_H - WALKWAY_GRATE_T           # arm top Z (= grate bottom,
 ARM_W       = 40                                   # 2×1 solid steel bar
 ARM_YDS     = (CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR - IBC_FRAME_RHS)  # 1046, 1266 (= POST_NEAR/FAR_YD)
 C_ARM       = "#9098A0"                            # walkway-steel (distinct from frame)
+ARM_EP_T, ARM_EP_W = 8, 65                         # CJ end-plate thickness (X) / width (Yd) — as ibc_cantilever_arms (ep_t, ep_w)
 
 # Floor flange foot (under each corridor upright)
 FOOT_PLATE   = IBC_FOOT_PLATE     # 150mm along X
@@ -1143,7 +1146,7 @@ def sheet4():
 
     # ── DETAIL E — SIDE-PANEL PIPE-RUN SUPPORT L-BRACKET (carries the pipe runs, NOT pumps) ──
     ex0, ey0 = 470, 60
-    _dcell(ax, ex0, ey0, 420, 380, "DETAIL E — SIDE-PANEL PIPE-RUN L-BRACKET (SP1/SP2, ×12)")
+    _dcell(ax, ex0, ey0, 420, 380, f"DETAIL E — SIDE-PANEL PIPE-RUN L-BRACKET (SP1/SP2, ×{ibc_frame_cutlist.geometry()['n_side_brk']})")
     ax.text(ex0 + 210, ey0 + 338, "side-wall boards carry PIPE runs, NOT pumps",
             fontsize=5.6, ha="center", **FONT, zorder=6)
     qx, qy = ex0 + 60, ey0 + 110
@@ -1174,7 +1177,7 @@ def sheet4():
         "• Cleat (B): the corridor end drops into the L-cleat welded to the upright (W3) — the SAME joint as the wall end: 1× HORIZONTAL M12×65 (BC-C).",
         "• Brackets: D rear-panel L welded to the back upright (RP2/W7); RP1 screws the upstand to the rear panel, RP3 (corridor side) shirt → 2-ply block → rear panel. E side pipe-board L TEK-screwed (SP2, 2× #14 — no weld) → tee-nut + CSK (SP1).",
         "• Walkway arm: bolted end-plate, BEARING-TYPE (2× M12 both above the arm), no frame weld → fully detailed on Sheet 5. Straps → stacking Sheet 2 (ops).",
-        "• Where used: A/B 8 retaining-bar ends · C lash rings · D 6 rear-panel brackets · E 12 side-panel pipe-run brackets · walkway-arm CJ (4× M12) → Sheet 5.",
+        f"• Where used: A/B {ibc_frame_cutlist.geometry()['n_bars']} retaining-bar ends · C lash rings · D {ibc_frame_cutlist.geometry()['n_rear_brk']} rear-panel brackets · E {ibc_frame_cutlist.geometry()['n_side_brk']} side-panel pipe-run brackets · walkway-arm CJ (4× M12) → Sheet 5.",
     ], 44, 40, spacing=24, fs=6.4, font=FONT, width=1300, wrap=150)
 
     title_block(ax, f"SHEET 4 OF {TOTAL_SHEETS}",
@@ -1196,14 +1199,18 @@ def sheet5():
     ax.text(680, 1132, "WALKWAY CANTILEVER ARM — FABRICATION  (×2, off the IBC front uprights)",
             fontsize=13, fontweight="bold", ha="center", **FONT)
 
-    # ── schematic X map along the arm: tip (inner-beam L edge) → upright face, reach 325 ──
+    # ── schematic X map along the arm: tip (inner-beam left edge, RWK_X_L) → upright face (RWK_X_UP) ──
     XT, XUP = 120, 1180
-    SCL = (XUP - XT) / 325.0                                    # px per mm along the arm
+    REACH = RWK_X_UP - RWK_X_L                                  # arm reach, upright face → tip (incl. the end-plate)
+    SCL = (XUP - XT) / REACH                                    # px per mm along the arm
     def axm(mm): return XT + mm * SCL                           # mm from the tip → schematic X
-    EP_MM = 8.0                                                 # end-plate thickness (mm) — welded to the arm END, so it is INCLUDED in the 325 reach
-    ep_x = EP_MM * SCL                                          # end-plate drawn to scale: the arm STEEL stops 8mm short of the upright face
-    XIN0, XIN1 = axm(0.0),   axm(50.8)                          # inner notch — LEFT long beam (at the arm tip)
-    XOUT0, XOUT1 = axm(249.2), axm(300.0)                       # outer notch — RIGHT long beam
+    EP_MM = ARM_EP_T                                            # end-plate welded to the arm END, so it is INCLUDED in the reach
+    ep_x = EP_MM * SCL                                          # end-plate drawn to scale: the arm STEEL stops EP_MM short of the upright face
+    N_IN0, N_IN1 = RWK_BEARER_XS[0] - RWK_X_L, RWK_BEARER_XS[0] - RWK_X_L + RWK_BEARER_W     # inner notch (mm from the tip)
+    N_OUT0, N_OUT1 = RWK_BEARER_XS[1] - RWK_X_L, RWK_BEARER_XS[1] - RWK_X_L + RWK_BEARER_W   # outer notch
+    GAP, STUB = N_OUT0 - N_IN1, REACH - EP_MM - N_OUT1           # clear gap between the notches · arm-steel stub (outer notch → arm end)
+    XIN0, XIN1 = axm(N_IN0), axm(N_IN1)                         # inner notch — LEFT long beam (at the arm tip)
+    XOUT0, XOUT1 = axm(N_OUT0), axm(N_OUT1)                     # outer notch — RIGHT long beam
     _hatch = dict(fc=C_FRAME, ec=C_OUT, alpha=0.5, hatch="xx")
 
     # ── VIEW A — SIDE ELEVATION (looking along Yd): SOLID bar, half-laps rebalanced to the moment ──
@@ -1224,12 +1231,12 @@ def sheet5():
     leader(ax, (XIN0 + XIN1) / 2, az - ah/2 - 10, XT + 120, az - ah/2 - 60,
            "#14 TEK hold-down\n(×4 — 1 per lap; see detail)", fs=5.3, font=FONT, ha="left")
     for n0, n1 in ((XIN0, XIN1), (XOUT0, XOUT1)):                                          # LOCATE each TEK clearance hole: dim_h along the arm (from the notch edge → CL)
-        draw_dim_h(ax, n0, (n0 + n1) / 2, az + ah/2 + 15, "25.4mm", fs=4.6, font=FONT, above=True)
+        draw_dim_h(ax, n0, (n0 + n1) / 2, az + ah/2 + 15, f"{RWK_BEARER_W / 2:g}mm", fs=4.6, font=FONT, above=True)
     draw_dim_v(ax, (XIN0 + XIN1) / 2 - 24, az - ah/2, az + ah/2, "25.4mm", fs=4.6, font=FONT)  # dim_v: the Ø7 hole runs THRU the 25.4 arm depth
     ax.text((XIN0 + XIN1) / 2 - 24, az - ah/2 - 9, "Ø7 thru", fontsize=4.4, ha="center", color=C_DIM, **FONT)
     ax.text((XIN1 + XOUT0)/2, az, "2×1 SOLID STEEL BAR", fontsize=7.5, ha="center", va="center", **FONT, zorder=8)
     leader(ax, (XIN0+XIN1)/2, az + ah/2, (XIN0+XIN1)/2 + 55, az + 84, "inner long beam\n(at the arm tip)", fs=6, font=FONT, ha="left")
-    leader(ax, (XOUT0+XOUT1)/2, az + ah/2, (XOUT0+XOUT1)/2 - 55, az + 84, "outer long beam\n(post end)", fs=6, font=FONT, ha="right")
+    leader(ax, (XOUT0+XOUT1)/2, az + ah/2, XOUT1 + 30, az + 48, "outer long beam\n(post end)", fs=6, font=FONT, ha="left")
     # notch depths are sub-30mm → stated as notes (not stacked micro-dims, which crowd the 25.4mm arm); the
     # half-lap line already shows the split visually.
     ax.text(XT - 20, az + ah/2 + 35, "TIP notch\narm 5.4mm / beam 20mm", fontsize=5.0, ha="center", color=C_DIM, **FONT)
@@ -1241,12 +1248,12 @@ def sheet5():
         _bolt(ax, XUP - ep_x, bz, 60 + 2 * ep_x, d=8, nut=True)
     leader(ax, XUP + 60 + ep_x, az + ah/2 + 52, XUP - 40, az + 100, "CJ (bearing-type)\n2 bolts ABOVE arm →\nEND-PLATE detail", fs=5.6, font=FONT, ha="right")
     zc = az - ah/2 - 32                                                                  # longitudinal chain-dim line
-    draw_dim_h(ax, XT, XIN1, zc, "50.8mm", fs=5.5, font=FONT, above=False)                   # inner notch width
-    draw_dim_h(ax, XIN1, XOUT0, zc, "198.4mm", fs=5.5, font=FONT, above=False)               # clear gap
-    draw_dim_h(ax, XOUT0, XOUT1, zc, "50.8mm", fs=5.5, font=FONT, above=False)               # outer notch width
-    draw_dim_h(ax, XOUT1, XUP - ep_x, zc, "17mm", fs=5.5, font=FONT, above=False)            # arm-STEEL stub (outer notch → arm end = 25 − 8mm plate)
-    draw_dim_h(ax, XUP - ep_x, XUP, zc, "8mm", fs=5.0, font=FONT, above=False)               # end-plate (welded to the arm end; fills to the upright face — part of the 325)
-    draw_dim_h(ax, XT, XUP, zc - 42, "reach 325  (incl. 8 end-plate)", fs=5.5, font=FONT, above=False)
+    draw_dim_h(ax, XT, XIN1, zc, f"{RWK_BEARER_W:g}mm", fs=5.5, font=FONT, above=False)          # inner notch width
+    draw_dim_h(ax, XIN1, XOUT0, zc, f"{GAP:g}mm", fs=5.5, font=FONT, above=False)                 # clear gap
+    draw_dim_h(ax, XOUT0, XOUT1, zc, f"{RWK_BEARER_W:g}mm", fs=5.5, font=FONT, above=False)      # outer notch width
+    draw_dim_h(ax, XOUT1, XUP - ep_x, zc, f"{STUB:g}mm", fs=5.5, font=FONT, above=False)         # arm-STEEL stub (outer notch → arm end)
+    draw_dim_h(ax, XUP - ep_x, XUP, zc, f"{EP_MM:g}mm", fs=5.0, font=FONT, above=False)          # end-plate (welded to the arm end; fills to the upright face — part of the reach)
+    draw_dim_h(ax, XT, XUP, zc - 42, f"REACH {REACH:g}mm (incl. {EP_MM:g}mm end-plate)", fs=5.5, font=FONT, above=False)
 
     # ── PLAN VIEW — top-down: each half-lap is a full-width crossing (notch = beam width) ──
     _dcell(ax, 20, 500, 1320, 280, "PLAN VIEW (top-down)  ·  each notch is a FULL-WIDTH half-lap (beam width 50.8)")
@@ -1260,7 +1267,7 @@ def sheet5():
         ax.add_patch(Circle((xc, py), 6, fc=BG, ec=C_OUT, lw=1.3, zorder=9))
         ax.plot([xc - 9, xc + 9], [py, py], color=C_CL, lw=0.5, zorder=9)
         ax.plot([xc, xc], [py - 9, py + 9], color=C_CL, lw=0.5, zorder=9)
-        draw_dim_h(ax, n0, xc, py - dw/2 - 10, "25.4mm", fs=4.6, font=FONT, above=False)               # hole CL from the notch edge
+        draw_dim_h(ax, n0, xc, py - dw/2 - 10, f"{RWK_BEARER_W / 2:g}mm", fs=4.6, font=FONT, above=False)  # hole CL from the notch edge
     ax.text(XT - 8, py, "TIP", fontsize=5.5, ha="right", va="center", color=C_DIM, **FONT)
     leader(ax, (XIN0 + XIN1) / 2, py + 6, (XIN0 + XIN1) / 2 - 40, py + dw/2 + 46, "Ø7 TEK clearance\n(1 per notch)", fs=5, font=FONT, ha="right")
     # CJ connection (top-down): the through-bolts run from the end-plate, through the POST, into the rear
@@ -1272,39 +1279,41 @@ def sheet5():
     leader(ax, XUP + 25, py, XUP + 40, py + dw/2 + 30, "2× M12 through-bolts\n(both project here —\nZ's on the end-plate detail)", fs=5.2, font=FONT, ha="center")
     draw_dim_v(ax, XUP - ep_x - 18, py - dw/2, py + dw/2, "50.8mm", fs=5.6, font=FONT)                # arm width = beam width
     zcp = py - dw/2 - 32                                                                            # chain-dim line (mirrors VIEW A)
-    draw_dim_h(ax, XT, XIN1, zcp, "50.8mm", fs=5.5, font=FONT, above=False)                           # inner notch width
-    draw_dim_h(ax, XIN1, XOUT0, zcp, "198.4mm", fs=5.5, font=FONT, above=False)                       # clear gap
-    draw_dim_h(ax, XOUT0, XOUT1, zcp, "50.8mm", fs=5.5, font=FONT, above=False)                       # outer notch width
-    draw_dim_h(ax, XOUT1, XUP - ep_x, zcp, "17mm", fs=5.5, font=FONT, above=False)                     # arm-STEEL stub (outer notch → arm end = 25 − 8mm plate)
-    draw_dim_h(ax, XUP - ep_x, XUP, zcp, "8mm", fs=5.0, font=FONT, above=False)                        # end-plate (part of the 325)
-    draw_dim_h(ax, XT, XUP, zcp - 34, "reach 325  (incl. 8 end-plate)", fs=5.5, font=FONT, above=False)
+    draw_dim_h(ax, XT, XIN1, zcp, f"{RWK_BEARER_W:g}mm", fs=5.5, font=FONT, above=False)          # inner notch width
+    draw_dim_h(ax, XIN1, XOUT0, zcp, f"{GAP:g}mm", fs=5.5, font=FONT, above=False)                 # clear gap
+    draw_dim_h(ax, XOUT0, XOUT1, zcp, f"{RWK_BEARER_W:g}mm", fs=5.5, font=FONT, above=False)      # outer notch width
+    draw_dim_h(ax, XOUT1, XUP - ep_x, zcp, f"{STUB:g}mm", fs=5.5, font=FONT, above=False)         # arm-STEEL stub (outer notch → arm end)
+    draw_dim_h(ax, XUP - ep_x, XUP, zcp, f"{EP_MM:g}mm", fs=5.0, font=FONT, above=False)          # end-plate (part of the reach)
+    draw_dim_h(ax, XT, XUP, zcp - 34, f"REACH {REACH:g}mm (incl. {EP_MM:g}mm end-plate)", fs=5.5, font=FONT, above=False)
 
     # ── END-PLATE — BEARING-TYPE, both bolts ABOVE the arm; rail ghosted below (no bolt near it) ──
     _dcell(ax, 20, 40, 500, 440, "END-PLATE + REAR BACKING PLATE (×2)  ·  2× M12 ABOVE the arm")
-    cx, pw2 = 270, 84                                           # plate center X / half width drawn (65 real)
-    zb, zt, yb, yt = 37.0, 192.0, 92, 430                       # plate spans Z37..192 (155 tall) → drawing y 92..430
+    cx, pw2 = 270, 84                                           # plate center X / half width drawn (ARM_EP_W real)
+    zb = (RWK_ARM_BOT + RWK_ARM_TOP) / 2.0 - 65.0               # end-plate bottom Z (as ibc_cantilever_arms: arm mid-Z − 65)
+    zt, yb, yt = zb + RWK_J6_EP_H, 92, 405                      # plate top → drawing y yb..yt
     def zmap(z): return yb + (z - zb) * (yt - yb) / (zt - zb)
     ax.add_patch(Rectangle((cx - 65, yb - 8), 130, (yt - yb) + 16, fc="none", ec=C_DIM, lw=1.1, ls=(0, (5, 3)), zorder=6))  # GHOST post behind (hidden-line)
-    leader(ax, cx + 65, yt - 6, cx + 150, yt + 2, "post behind\n(50.8 sq)", fs=5.0, font=FONT, ha="left")
+    leader(ax, cx + 65, yt - 150, cx + 140, yt - 160, "post behind\n(50.8 sq)", fs=5.0, font=FONT, ha="left")
     ax.add_patch(Rectangle((cx - pw2, yb), 2 * pw2, yt - yb, fc=C_STEEL, ec=C_OUT, alpha=0.6, lw=1.6, zorder=5))            # the plate
-    yf0, yf1 = zmap(89.6), zmap(115.0)                                                                                     # arm weld footprint (Z89.6..115)
+    yf0, yf1 = zmap(RWK_ARM_BOT), zmap(RWK_ARM_TOP)                                                                       # arm weld footprint
     ax.add_patch(Rectangle((cx - 65, yf0), 130, yf1 - yf0, fc=C_OUT, ec=C_OUT, alpha=0.12, ls=(0, (4, 2)), lw=1.2, zorder=6))
-    ax.text(cx, (yf0 + yf1) / 2, "arm weld\nfootprint 50.8×25.4", fontsize=4.9, ha="center", va="center", color=C_DIM, **FONT, zorder=8)
-    # GHOST of the corridor bottom frame rail (Z12..63) behind the plate's LOWER edge — WHY the bolts sit high
-    yr1 = zmap(63.0)
-    ax.add_patch(Rectangle((cx - 55, 58), 110, yr1 - 58, fc="none", ec=C_FRAME, lw=1.1, ls=(0, (4, 2)), alpha=0.9, zorder=6))
-    leader(ax, cx + 55, (58 + yr1) / 2, cx + 118, (58 + yr1) / 2 - 16, "corridor bottom frame\nrail (behind) — no bolt\nnear it", fs=4.7, font=FONT, ha="left")
-    for z in (140.0, 170.0):                                                                                              # 2 bolt holes — BOTH above the arm (bearing-type)
+    ax.text(cx, (yf0 + yf1) / 2, f"arm weld\nfootprint {RWK_ARM_W:g}×{RWK_AH:g}", fontsize=4.9, ha="center", va="center", color=C_DIM, **FONT, zorder=8)
+    # GHOST of the corridor bottom frame rail behind the plate's LOWER edge — WHY the bolts sit high
+    yr0, yr1 = zmap(cwp.FRAME_BASE_Z), zmap(cwp.FRAME_BASE_Z + FRAME_RHS)
+    ax.add_patch(Rectangle((cx - 55, yr0), 110, yr1 - yr0, fc="none", ec=C_FRAME, lw=1.1, ls=(0, (4, 2)), alpha=0.9, zorder=6))
+    leader(ax, cx + 55, (yr0 + yr1) / 2, cx + 118, (yr0 + yr1) / 2 - 16, "corridor bottom frame\nrail (behind) — no bolt\nnear it", fs=4.7, font=FONT, ha="left")
+    z_lo, z_hi = sorted(RWK_J6_BOLT_ZS)
+    for z in (z_lo, z_hi):                                                                                                # 2 bolt holes — BOTH above the arm (bearing-type)
         by = zmap(z)
         ax.add_patch(Circle((cx, by), 8, fc=BG, ec=C_OUT, lw=1.3, zorder=7))
         ax.plot([cx - 13, cx + 13], [by, by], color=C_OUT, lw=0.6, zorder=7)
         ax.plot([cx, cx], [by - 13, by + 13], color=C_OUT, lw=0.6, zorder=7)
-    draw_dim_h(ax, cx - pw2, cx + pw2, yb - 20, "65mm", fs=5.8, font=FONT, above=False)                                     # plate width
-    draw_dim_v(ax, cx - pw2 - 22, yb, yt, "155mm", fs=5.8, font=FONT)                                                       # plate height (top clears the upper bolt by ≥1.5·D)
+    draw_dim_h(ax, cx - pw2, cx + pw2, yt + 22, f"{ARM_EP_W:g}mm", fs=5.8, font=FONT, above=True)                            # plate width
+    draw_dim_v(ax, cx - pw2 - 22, yb, yt, f"{RWK_J6_EP_H:g}mm", fs=5.8, font=FONT)                                          # plate height (top clears the upper bolt by ≥1.5·D)
     # hole centres: horizontally centred (left edge → centreline), and located VERTICALLY off the plate-TOP datum
-    draw_dim_h(ax, cx - pw2, cx, zmap(170) + 22, "32.5mm", fs=5.6, font=FONT, above=True)                                   # left edge → hole centreline
-    draw_dim_v(ax, cx + pw2 + 22, zmap(170), yt, "22mm", fs=5.6, font=FONT)                                                 # plate top → UPPER hole centre (≥1.5·D M12 edge)
-    draw_dim_v(ax, cx + pw2 + 48, zmap(140), yt, f"{zt - 140:.0f}mm", fs=5.6, font=FONT)                                                 # plate top → LOWER hole centre
+    draw_dim_h(ax, cx - pw2, cx, zmap(z_lo) - 24, f"{ARM_EP_W / 2:g}mm", fs=5.6, font=FONT, above=False, lbl_bg=True)                     # left edge → hole centreline
+    draw_dim_v(ax, cx + pw2 + 22, zmap(z_hi), yt, f"{zt - z_hi:.1f}mm", fs=5.6, font=FONT)                                     # plate top → UPPER hole centre (≥1.5·D M12 edge)
+    draw_dim_v(ax, cx + pw2 + 48, zmap(z_lo), yt, f"{zt - z_lo:.1f}mm", fs=5.6, font=FONT)                                     # plate top → LOWER hole centre
     ax.text(cx, yb - 44, "2× M12 ABOVE the arm (bearing-type) — 5mm fillet ALL ROUND",
             fontsize=5.1, ha="center", color=C_DIM, **FONT)
 
@@ -1349,8 +1358,8 @@ def sheet5():
     # ── NOTES — standard block along the bottom, above the title block (single bordered box) ──
     draw_notes(ax, [
         "NOTES — WALKWAY CANTILEVER ARM (×2, one per IBC FRONT upright; 2×1 SOLID steel bar, 50.8×25.4):",
-        "• Reach 325mm = arm length (upright FACE → tip), INCL. the 8mm end-plate; the arm-steel stub from the outer notch to the arm end = 17mm.",
-        "• Crosses BOTH long beams → TWO half-lap notches (X-located on VIEW A): outer 25mm from the post, inner at the tip, 198.4 clear.",
+        f"• Reach {REACH:g}mm = arm length (upright FACE → tip), INCL. the {EP_MM:g}mm end-plate; the arm-steel stub from the outer notch to the arm end = {STUB:g}mm.",
+        f"• Crosses BOTH long beams → TWO half-lap notches (X-located on VIEW A): outer {RWK_X_UP - RWK_X_R:g}mm from the post, inner at the tip, {GAP:g}mm clear.",
         f"• Notch REBALANCED to the moment (solid bar): TIP (M≈{m_tip:.0f} N·m) arm keeps {ARM_KEEP['inner']:g} / beam 20;  POST (M≈{m_post:.0f} N·m) arm keeps {ARM_KEEP['outer']:g} (SF≈{sf_post:.1f}) — the beam's 9.4 notch is a BEARING SEAT, so the beam spans simply-supported on its full section.",
         "• HOLD-DOWN: 1× #14 TEK per lap (×4), from the UNDERSIDE through the beam into the solid arm (locks the beam to the seat). Arm underside Z90; top Z115 (grate).",
         "• CJ (bearing-type): an end-plate WELDED to the arm end → 2× M12 (central column, BOTH above the arm) → REAR backing plate — drawn on the END-PLATE detail.",
@@ -1485,7 +1494,7 @@ def sheet6():
 def _cut_list_table(ax, x0, y_top, w):
     """Member cut list + stock summary, rendered from ibc_frame_cutlist (the report's cutlist source)."""
     import textwrap
-    cols = (x0 + 10, x0 + 190, x0 + 385, x0 + 460, x0 + 655, x0 + 690)
+    cols = (x0 + 10, x0 + 225, x0 + 420, x0 + 495, x0 + 640, x0 + 675)
     heads = ("MEMBER", "SECTION / PLATE", "MATERIAL", "CUT SIZE", "QTY", "NOTE")
     row_h, fs = 15, 5.9
     ax.text(x0 + 10, y_top - 4, "MEMBER CUT LIST — cut sizes are member-to-member butt lengths; add saw kerf",
@@ -1506,9 +1515,9 @@ def _cut_list_table(ax, x0, y_top, w):
     y -= 6
     ax.text(x0 + 10, y, "STOCK (buy sticks; add saw kerf + ~10% drop):", fontsize=fs, fontweight="bold", va="top", **FONT, zorder=6)
     y -= row_h + 2
-    for sec, L in ibc_frame_cutlist.stock_summary():
+    for sec, L, stick in ibc_frame_cutlist.stock_summary():
         ft = L / ibc_frame_cutlist.MM_PER_FT
-        ax.text(x0 + 10, y, f"{sec}:  {L / 1000:.2f} m ({ft:.1f} ft)  ≈ {int(-(-ft // 24))} × 24 ft sticks",
+        ax.text(x0 + 10, y, f"{sec}:  {L / 1000:.2f} m ({ft:.1f} ft)  ≈ {int(-(-ft // stick))} × {stick} ft sticks",
                 fontsize=fs, va="top", **FONT, zorder=6)
         y -= row_h
     ax.add_patch(Rectangle((x0, y - 4), w, y_top - (y - 4), fc="none", ec=C_OUT, lw=1.2, zorder=3))
@@ -1538,8 +1547,8 @@ def _datum_tol_block(ax, x, y):
 
 def sheet7():
     """Sheet 7 — member cut list, datums + tolerances, fab notes, corner-joint weld + lashing-ring details."""
-    fig, ax = plt.subplots(figsize=(16.5, 13.2))
-    ax.set_xlim(-20, 1360); ax.set_ylim(-20, 1160); ax.set_aspect("equal"); ax.axis("off")
+    fig, ax = plt.subplots(figsize=(16.5, 15.8))
+    ax.set_xlim(-20, 1360); ax.set_ylim(-250, 1160); ax.set_aspect("equal"); ax.axis("off")
     ax.text(670, 1132, "CUT LIST, TOLERANCES + WELD / LASHING DETAILS", fontsize=13, fontweight="bold", ha="center", **FONT)
 
     r2 = _cut_list_table(ax, 20, 1105, 1320) - 20                                       # top of the datum / detail row

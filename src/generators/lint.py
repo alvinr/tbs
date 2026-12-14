@@ -1405,6 +1405,21 @@ def gate_support_boards() -> tuple[bool, list[str]]:
     return (not probs), (probs or ["support boards: 3D spec, 2D sheets and parts.py agree"])
 
 
+def gate_ibc_frame() -> tuple[bool, list[str]]:
+    """The IBC frame's cut list (report §3.9, frame Sheet 7, plate schedule) and load figures (report §3.4/§3.5, Sheet 5)
+    are generated: the cut list must match the 3D frame built in-process, and the ibcload: report blocks must be current."""
+    import ibc_frame_cutlist as cl
+    import ibc_frame_load as fl
+    probs = list(cl.check_against_model())
+    probs += [f"ibc-stacking-report ibcload:{k} is {st} — run ibc_frame_load.py --inject"
+              for k, st in fl.inject_blocks(write=False) if st != "ok"]
+    rep = open(cl.REPORT, encoding="utf-8").read()
+    m = re.search(r"<!-- BEGIN cutlist -->\n(.*?)\n<!-- END cutlist -->", rep, re.S)
+    if not m or m.group(1) != cl.render_md():
+        probs.append("ibc-stacking-report cutlist block is stale — run ibc_frame_cutlist.py --inject")
+    return (not probs), (probs or ["IBC frame: cut list == 3D model; cut-list + load blocks current"])
+
+
 GATES = [
     ("diagrams authored in mm (no canvas scale factor)", gate_diagram_mm_native),
     ("model --send only into its own SketchUp doc; no scripted .skp save", gate_send_guard),
@@ -1435,6 +1450,7 @@ GATES = [
     ("external power panel face layout: 3D + Sheets 6/8 == PP_* (one source)", gate_power_panel_layout),
     ("transport swing (hinged panel + drum, 56 deg) clears fixed near-wall parts", gate_transport_swing),
     ("pump-run support boards: 3D spec == 2D sheets == parts.py quantities", gate_support_boards),
+    ("IBC frame: cut list == 3D model, load blocks current", gate_ibc_frame),
 ]
 WARNINGS = [
     ("facts-registry agreement", warn_facts),

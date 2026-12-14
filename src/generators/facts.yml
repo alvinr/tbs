@@ -54,10 +54,6 @@ film_plane_max_tilt_at_full_swing:
   constant: MAX_TILT_AT_FULL_SWING
   unit: deg
   owner: film-plane-mechanism-report.md
-ujoint_max_angle:
-  constant: UJOINT_ANGLE
-  unit: deg
-  owner: film-plane-mechanism-report.md
 
 # Prints between resupply — drifted 10 vs 13. Aliases match the OPERATIONAL claim only, not the
 # water-report's "8-10 ... on fresh Blue alone" baseline nor "per charge" (battery).

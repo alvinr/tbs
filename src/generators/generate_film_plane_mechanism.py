@@ -29,7 +29,7 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, SKATE_LOAD_Z, SKATE_KEEPER_Z, SKATE_KEEPER_CLR, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H
-from tbs_constants import PH_D, FP_STOP_EDGE, FP_STOP_PROUD, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_ZBAR_SCREW_Z, RWK_AH, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END  # noqa: E402
+from tbs_constants import PH_D, FP_STOP_EDGE, FP_STOP_PROUD, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_CLEVIS_LEG_H, FP_CLEVIS_END_R, clevis_leg_profile, FP_ZBAR_SCREW_Z, RWK_AH, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END  # noqa: E402
 from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
@@ -1849,6 +1849,9 @@ def _proj(spec, view):
         return [("rect", (min(ys), z, floor - min(ys), c))]
     if kind == "box":
         return [("rect", (x, z, a, c))] if view == "xz" else [("rect", (y, z, b, c))]
+    if kind == "prism" and axis == "x":                   # (y, z) profile a, extruded +X by b
+        zs = [p[1] for p in a]
+        return [("rect", (x, min(zs), b, max(zs) - min(zs)))] if view == "xz" else [("poly", list(a))]
     if kind == "lshape":
         leg, cut, th = a, b, c
         cin, sz = axis
@@ -2768,6 +2771,7 @@ def sheet_f6():
     def edge(ax):
         _outline(ax, [(0, 0), (T, 0), (T, Hh), (0, Hh)])
         draw_dim_h(ax, 0, T, -14, fmt_stock(T), fs=5.6, font=FONT, above=False)
+        draw_dim_v(ax, -10, 0, Hh, fmt_mm(Hh), fs=5.6, font=FONT)
         ax.text(T + 6, Hh * 0.9, "← rod-end side (front)\n   countersinks on the back", fontsize=5.0, color=DIM, va="center", **FONT)
 
     notes = [
@@ -2783,7 +2787,7 @@ def sheet_f6():
     ]
     _fab_sheet("F6", "film-plane-f6.png", "X-carriage hanger plate — 3/8in 304, Ø13 clearance for the rod end + 2× countersunk M5",
                [([0.06, 0.36, 0.55, 0.58], (-40, Wd + 90), (-40, Hh + 20), "A — FACE (from the rod-end side)", face),
-                ([0.64, 0.36, 0.30, 0.58], (-20, T + 70), (-40, Hh + 20), "B — EDGE", edge)], notes)
+                ([0.64, 0.36, 0.30, 0.58], (-30, T + 70), (-40, Hh + 20), "B — EDGE", edge)], notes)
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET F7 — 304 CORNER GUSSET (flat L-plate) — FABRICATION DETAIL
@@ -3331,28 +3335,32 @@ def sheet_f12():
     gap = W - 2 * t
     hb = FP_CLEVIS_BOLT_H                         # bolt centre above the base underside (3D: _rod_end_parts ball centre)
     hole = 12.9                                   # ½in bolt clearance
+    LH, ER = FP_CLEVIS_LEG_H, FP_CLEVIS_END_R     # legs cut down from the tube's 2in, end radiused about the hole
 
     def profile(ax):                              # the U, end view (X across, Y up from the gusset)
-        _outline(ax, [(0, 0), (W, 0), (W, W), (W - t, W), (W - t, t), (t, t), (t, W), (0, W)])
+        _outline(ax, [(0, 0), (W, 0), (W, LH), (W - t, LH), (W - t, t), (t, t), (t, LH), (0, LH)])
         for x0 in (0, W - t):
+            ax.add_patch(Rectangle((x0, LH), t, W - LH, fc="none", ec=DIM, lw=0.5, ls=(0, (3, 2)), zorder=3))   # cut off
             for dx in (0, t):
                 ax.plot([x0 + dx] * 2, [hb - hole / 2, hb + hole / 2], color=OUT, lw=0.6, ls=(0, (2, 1.5)), zorder=5)
         ax.plot([-6, W + 6], [hb, hb], color=DIM, lw=0.5, ls=(0, (6, 2, 1, 2)), zorder=4)
         draw_dim_h(ax, 0, W, -10, fmt_stock(W), fs=5.4, font=FONT, above=False)
         draw_dim_h(ax, t, W - t, W + 8, f"{fmt_mm(gap)} inside (ref)", fs=5.0, font=FONT)
-        draw_dim_v(ax, -10, 0, W, fmt_stock(W), fs=5.4, font=FONT)
+        draw_dim_v(ax, -10, 0, LH, fmt_mm(LH), fs=5.4, font=FONT)
         draw_dim_v(ax, W + 10, 0, hb, fmt_mm(hb), fs=5.0, font=FONT, right=True)
         draw_dim_h(ax, W - t, W, 4, fmt_mm(t), fs=4.6, font=FONT)
         ax.text(0, -26, "saw off the WELD-SEAM wall of the tube; break the cut edges", fontsize=5.0, color=DIM, **FONT)
 
     def leg(ax):                                  # a leg face (Y up × Z across), bolt hole
-        _outline(ax, [(0, 0), (L, 0), (L, W), (0, W)])
+        _outline(ax, [(L / 2 + w, h) for h, w in clevis_leg_profile()])
+        ax.add_patch(Rectangle((0, hb), L, W - hb, fc="none", ec=DIM, lw=0.5, ls=(0, (3, 2)), zorder=3))      # tube before cutting
         _hole(ax, L / 2, hb, hole / 2)
         ax.plot([L / 2, L / 2], [hb, -12], **WIT); ax.plot([L / 2, L + 12], [hb, hb], **WIT)
         draw_dim_h(ax, 0, L, -12, fmt_mm(L), fs=5.4, font=FONT, above=False)
         draw_dim_v(ax, L + 12, 0, hb, fmt_mm(hb), fs=5.0, font=FONT, right=True)
-        draw_dim_v(ax, -10, 0, W, fmt_stock(W), fs=5.4, font=FONT)
-        leader(ax, L / 2 + 4, hb + 5, L * 0.5, W + 10, f"{fmt_dia(hole)} THRU both legs —\ndrill in ONE pass (aligned)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        draw_dim_v(ax, -10, 0, LH, fmt_mm(LH), fs=5.4, font=FONT)
+        leader(ax, L / 2 - 4, hb + 5, -8, W + 14, f"{fmt_dia(hole)} THRU both legs —\ndrill in ONE pass (aligned)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, L / 2 + ER * 0.6, hb + ER * 0.8, L + 6, W + 8, f"R{ER} about the hole centre,\nsides blended tangent", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
 
     def base(ax):                                 # base underside (X across × Z up), 2 countersunk screw holes
         _outline(ax, [(0, 0), (W, 0), (W, L), (0, L)])
@@ -3368,15 +3376,16 @@ def sheet_f12():
 
     notes = [
         "CORNER CLEVIS U — 4 OFF (one per corner) · 304/304L square tube 2 × 2 × 0.18in (McMaster 89825K87):",
-        f"1. Cut four {L}mm rings from the 1 ft tube; saw one wall off each (the WELD-SEAM wall) → a U: base {fmt_mm(t)}, legs {fmt_stock(W)}, inside {fmt_mm(gap)}.",
-        f"2. Drill {fmt_dia(hole)} through both legs in one pass, {fmt_mm(hb)} above the base underside, centred on the {L}mm length. Drill 2× Ø6.6 in the base at ±{FP_CLEVIS_SCREW_X}mm on its centreline.",
+        f"1. Cut four {L}mm rings from the 1 ft tube; saw one wall off each (the WELD-SEAM wall) → a U: base {fmt_mm(t)}, inside {fmt_mm(gap)}; cut the legs down to {fmt_mm(LH)} from the base underside.",
+        f"2. Drill {fmt_dia(hole)} through both legs in one pass, {fmt_mm(hb)} above the base underside, centred on the {L}mm length. Then radius each leg end R{ER} about the hole "
+        f"(pin in the hole, sand round it) and blend the sides tangent — the leg tips clear the X-carriage hanger over the whole tilt × swing range. Drill 2× Ø6.6 in the base at ±{FP_CLEVIS_SCREW_X}mm on its centreline.",
         "3. Assembly: base on the corner gusset's back (Sheet F7), 2× M6×20 flat-head from the image side through the frame leg + gusset + base, M6 nyloc inside the U. "
         "Rod end 6960T25 + boot 2435N203 between the legs on a ½-13 × 2½in bolt (the TILT axis) with a 3/16in (4.8mm) spacer each side of the ball (cut from a ½in-long 0.508in-ID spacer), THIN nylon-insert locknut outside (clearance).",
         f"4. The inside gap ({fmt_mm(gap)}) clears the boot ({fmt_mm(FP_ROD_END_BOOT_W)}); the legs turn with the frame, the rod end rides the X carriage (Sheet E6).",
     ]
-    _fab_sheet("F12", "film-plane-f12.png", "Corner clevis U — 36mm ring of 2×2×0.18in 304 tube, one wall cut off: bolt hole + base screws",
-               [([0.05, 0.40, 0.36, 0.52], (-26, W + 30), (-30, W + 22), "A — U PROFILE (end view)", profile),
-                ([0.44, 0.40, 0.24, 0.52], (-26, L + 46), (-22, W + 22), "B — LEG FACE", leg),
+    _fab_sheet("F12", "film-plane-f12.png", f"Corner clevis U — 36mm ring of 2×2×0.18in 304 tube, one wall cut off, legs {fmt_mm(LH)} with an R{ER} end: bolt hole + base screws",
+               [([0.05, 0.40, 0.34, 0.52], (-26, W + 30), (-30, W + 22), "A — U PROFILE (end view)", profile),
+                ([0.40, 0.40, 0.30, 0.52], (-40, L + 70), (-22, W + 30), "B — LEG FACE", leg),
                 ([0.70, 0.40, 0.28, 0.52], (-22, W + 48), (-36, L + 24), "C — BASE (underside)", base)], notes)
 
 

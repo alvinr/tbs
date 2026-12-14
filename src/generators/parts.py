@@ -1040,7 +1040,7 @@ PARTS: list[Part] = [
          spec="McMaster: the covers install with lubricant and this tool."),
     Part("fp-clevis-tube", "304/304L square tube 2 × 2in × 0.18in wall (7 ga), 1 ft — corner clevises", "steel-structural",
          "film", 1, "1 ft tube", 66.29, 66.29, "McMaster-Carr", part_no="89825K87", url="https://www.mcmaster.com/89825K87/",
-         spec="Four 36mm rings (FP_CLEVIS_LEN), one wall sawn off each (take the WELD-SEAM wall) → a U: base 4.57mm, legs 50.8mm, inside 41.7mm (Sheet F12). Ø12.9 bolt hole through both legs in one pass; 2× Ø6.6 countersunk in the base. ASTM A554 welded tube."),
+         spec="Four 36mm rings (FP_CLEVIS_LEN), one wall sawn off each (take the WELD-SEAM wall) → a U: base 4.57mm, inside 41.7mm, legs cut down to 48mm (Sheet F12). Ø12.9 bolt hole through both legs in one pass, then each leg end radiused R12 about the hole; 2× Ø6.6 countersunk in the base. ASTM A554 welded tube."),
     Part("fp-rod-end-bolt", "½-13 × 2½in hex head screw, Grade 5 zinc-plated steel, 1¼in min thread — rod end → clevis (tilt axis), 10-pack", "fasteners-hardware",
          "film", 1, "pk", 12.89, 12.89, "McMaster-Carr", part_no="91247A722", url="https://www.mcmaster.com/91247A722/",
          spec="One per corner (4 of 10): through both clevis legs, the two boot spacers and the ball — stack 50.9mm (2× 4.57 leg + 2× 4.76 spacer + 31.75 ball). Plain shank 31.75mm, so the ball's last ~9mm sits on thread (it's clamped by the spacers, never turns on the bolt). 2½in (not 2¾) with the THIN locknut keeps the nut side ~10mm clear of the walkway, saddle and wall-bolt parts. Zinc to match the zinc rod end. The bolt IS the tilt axis. $12.89 / 10 (checked 2026-12-13).",

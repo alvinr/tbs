@@ -375,6 +375,21 @@ FP_CLEVIS_T   = 4.57    # wall (mm) = 0.18in
 FP_CLEVIS_LEN = 36      # ring length = the clevis depth along Z (mm)
 FP_CLEVIS_BOLT_H  = 36  # rod-end bolt (tilt axis) above the clevis base underside = the gusset's back face (mm); the shank's set in the hanger takes up the rest
 FP_CLEVIS_SCREW_X = 13  # base screws at ±this from the joint centre (mm) — nylocs clear the rod-end housing (±5.75) and the legs (±20.8)
+FP_CLEVIS_LEG_H   = 48  # legs cut down from the tube's 2in to this, from the base underside (mm) — with the R end, the leg tips clear the X-carriage hanger ≥10mm over the whole tilt × swing envelope (2026-12-14 true-shape sweep: 12mm)
+FP_CLEVIS_END_R   = FP_CLEVIS_LEG_H - FP_CLEVIS_BOLT_H   # 12 — leg end radiused about the bolt-hole centre, blended tangent into the leg sides
+
+
+def clevis_leg_profile(n=12):
+    """The clevis leg outline in (height from the base underside, across the 36mm ring length from its centre):
+    square sides up to the bolt centre, then straight lines tangent to the R end about the bolt-hole centre."""
+    import math as _m
+    h, r, half = FP_CLEVIS_BOLT_H, FP_CLEVIS_END_R, FP_CLEVIS_LEN / 2
+    t = _m.asin(r / half) if half > r else _m.pi / 2              # tangent point angle off the leg axis (T·P = r²)
+    pts = [(0, -half), (h, -half)]
+    for k in range(n + 1):
+        th = -t + 2 * t * k / n
+        pts.append((h + r * _m.cos(th), r * _m.sin(th)))
+    return pts + [(h, half), (0, half)]
 
 # ── Pinhole disc holder (front board) — replaces the retired tilt-swing mechanism ─────────────
 # The interchangeable Ø80 carrier is clamped against a neoprene light-seal washer by a circular

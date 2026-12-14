@@ -16,6 +16,8 @@ supplies filtered Blue water for mixing and wash-down. Its riser tops at the sto
 and the spout reaches over the board; ball valve BV-04 on the ¾" branch shuts it off from the
 prep position.
 
+The body of the report covers what the shelf is and why; the shop drawings for the board, wall plates and hinge are in [Appendix A](#appendix-a-fabrication-drawings).
+
 ---
 
 ## 2. Location and Spatial Constraints
@@ -80,7 +82,8 @@ inert in the splash zone.
 ![Chemistry Prep Shelf — Sheet 2: Section (fold-down mechanism)](assets/shelf-sheet2.png)
 
 **Piano hinge:** a 304 SS extra-clearance continuous hinge runs the full 600 mm back edge. The shelf leaf screws (1/4-20 SS) into a row of ply
-tee-nuts; the wall leaf is tapped 1/4-20 into a 6 mm cleat. The wide hinge leaf puts the tee-nut row
+tee-nuts; the wall leaf is tapped 1/4-20 into a 6 mm cleat. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch (25 mm
+off the pin line), so hinge, tee-nuts and cleat align, 8 screws in all. The wide hinge leaf puts the tee-nut row
 **25 mm** in from the board edge; a 1 in-open hinge would leave only ~7 mm of ply. The pinhole wall is
 corrugated, so the cleat and both chain anchors bolt (M8×25) into **flat 8 mm steel backing plates
 welded to the wall crests and tapped M8**, giving flat anchors with nothing loose behind the wall.
@@ -119,16 +122,6 @@ margins of 44 and 20 a capacity several times lower would still clear.
 
 Each chain sets its own front corner, so the board is leveled at install by choosing the link each
 quick-link engages.
-
-### 3.5 Fabrication Detail
-
-Sheet 4 gives the board cut and tee-nut positions; Sheet 5 the wall plates, hinge cleat and hinge
-drilling. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch (25 mm
-off the pin line), so hinge, tee-nuts and cleat align, 8 screws in all.
-
-![Chemistry Prep Shelf — Sheet 4: Board fabrication (cut + tee-nut drill)](assets/shelf-sheet4.png)
-
-![Chemistry Prep Shelf — Sheet 5: Wall plates + hinge cleat + piano hinge drilling](assets/shelf-sheet5.png)
 
 ---
 
@@ -198,3 +191,18 @@ the [Operating Manual](operating-manual.md).
 4. [Walkway System Report](walkway-report.md) — walkway deck height and the widened near-walkway section.
 5. [Equipment Layout Report](equipment-layout-report.md) — optical cone clearance and pinhole-wall zones.
 6. [Bob Vila — Standard Countertop Height](https://www.bobvila.com/articles/standard-countertop-height/) — 36in standard (34.5in base cabinet + 1.5in top).
+
+---
+
+## Appendix A. Fabrication Drawings
+
+Shop drawings for the fabricated shelf parts: cut sizes, hole positions, tapping and tolerances.
+
+| Sheet | Part | What it gives the shop |
+|-------|------|------------------------|
+| 4 | Shelf board | 18 mm UV-coated ply cut, hinge-row and front-corner tee-nut positions, HDPE spill lip, tolerances and datums |
+| 5 | Wall plates, hinge cleat, piano hinge | 8 mm hinge-backing and chain-anchor plates (tapped M8), 6 mm hinge cleat, and the drilling of both leaves of the blank 14835A33 hinge |
+
+![Chemistry Prep Shelf — Sheet 4: Board fabrication (cut + tee-nut drill)](assets/shelf-sheet4.png)
+
+![Chemistry Prep Shelf — Sheet 5: Wall plates + hinge cleat + piano hinge drilling](assets/shelf-sheet5.png)

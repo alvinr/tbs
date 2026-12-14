@@ -8,6 +8,8 @@ The front board carries the pinhole in the scene-facing long side wall of the co
 
 There is **no tilt or swing**. A pinhole is a point aperture: the image is a central projection *through the pinhole point*, determined only by the pinhole's position and the film plane, and is completely independent of the orientation of the plate that holds it. Tilting a pinhole board therefore does nothing to the image (it only moves the pinhole point by the small pivot offset). All perspective and keystone control lives in the **film-plane mechanism** (the rear standard), where tilting the *film* plane genuinely changes the projection.
 
+The body of the report covers what the holder is and why; the shop drawing for the front plate, retaining ring and carrier is in [Appendix A](#appendix-a-fabrication-drawings).
+
 ---
 
 ## 2. Mechanism Overview
@@ -33,15 +35,7 @@ The holder is a compact front board mounted to the wall-frame adapter with a sma
 </div>
 <!-- brochure:endskip -->
 
-The drawing set (TBS-PDH, 4 sheets): **Sheet 1** — general arrangement; **Sheet 2** — fabrication blueprints; **Sheet 3** — wall-frame adapter + a section through the container wall; **Sheet 4** — the Copal/Compur lens board. Sheets 2–4 carry the CNC‑shop tolerance block (§8).
-
 ![Pinhole Disc Holder — Sheet 1: General Arrangement](assets/pinhole-disc-holder-sheet1.png)
-
-![Pinhole Disc Holder — Sheet 2: Fabrication](assets/pinhole-disc-holder-sheet2.png)
-
-![Pinhole Disc Holder — Sheet 3: Wall-Frame Adapter & Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
-
-![Pinhole Disc Holder — Sheet 4: Copal/Compur Lens Board](assets/pinhole-disc-holder-sheet4.png)
 
 ---
 
@@ -71,6 +65,8 @@ The same Ø80 carrier accepts a lens board drilled for a standard large-format s
 
 Board-hole diameters per [lensnotes.com](https://lensnotes.com/photography/lens-board/) (Copal 3 = 65.0mm, matching Compur 3) and the [Intrepid Camera Large-Format Lens Explorer](https://intrepidcamera.co.uk/blogs/guides/the-large-format-lens-explorer) for 0/1 (§11). The lens board (drill one hole to suit) and how a Copal/Compur shutter mounts in it are drawn on **Sheet 4**.
 
+![Pinhole Disc Holder — Sheet 4: Copal/Compur Lens Board](assets/pinhole-disc-holder-sheet4.png)
+
 **Carrying a lens's weight.** A large-format lens is cantilevered forward of the board, so the retention is designed to react its weight and tipping moment: the board seats **6mm deep** in the Ø82 counterbore (which takes the shear and the moment against its wall — not the clamp), and the Ø120 × 6mm ring is drawn down by **four M6 knurled thumb screws** for axial clamp force. For a heavy, permanently-mounted Copal 3 lens the thumb screws are simply run down firm; the seat, not the screws, carries the load.
 
 ---
@@ -96,6 +92,8 @@ The neoprene washer, seated on the floor of the Ø82 counterbore, seals the carr
 ## 6. Wall Mounting
 
 The pinhole wall (the scene-facing long side wall) is corrugated steel, so the front plate cannot seat on it directly. A flat steel **wall-frame adapter** — **Ø240 × 6mm S275**, welded to the interior crests of the corrugation — presents the machined flat datum; every alignment reference starts from its face. It carries **4× M6 tapped holes on the Ø150 circle** (matching the plate), a **Ø120 aperture** (clearing the Ø110 taper bore), and sits over a **Ø150 aperture** cut through the corrugation. The Ø180 front plate bolts to it with **4× M6×25 SHCS** at Ø150, each with a flat washer under the head. Fabrication and the full through-wall stack (weld, bolts, apertures, light path) are on **Sheet 3**.
+
+![Pinhole Disc Holder — Sheet 3: Wall-Frame Adapter & Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
 
 ---
 
@@ -142,3 +140,15 @@ The neoprene washer is the holder's main wearing part: it seals only while its s
 6. [Pinhole Wall & Front-Board Mount](pinhole-report.md) — the wall aperture and wall-frame adapter interface; pinhole optics are in the [Pinhole Optics Report](pinhole-optics-report.md).
 7. [McMaster-Carr — Knurled Thumb Screws](https://www.mcmaster.com/products/thumb-screws/) — M6 knurled thumb screws for the retaining ring.
 8. [McMaster-Carr — Neoprene Washers / Rubber Sheet](https://www.mcmaster.com/products/rubber/) — Light-seal washer stock.
+
+---
+
+## Appendix A. Fabrication Drawings
+
+Shop drawing for the machined holder parts. The wall-frame adapter and the lens-board hole options are drawn beside their sections on Sheets 3 and 4 (§6, §3).
+
+| Sheet | Part | What it gives the shop |
+|-------|------|------------------------|
+| 2 | Front plate (ICP-01), retaining ring (ICP-03), carrier (ICP-02) | Ø180 plate: Ø72 aperture, Ø82 × 6 seat, Ø100 thumb-screw and Ø150 mount PCDs, Ø171 O-ring groove; Ø120 ring: Ø70 bore, Ø7 clearance holes; Ø80 carrier: pinhole bore and countersink |
+
+![Pinhole Disc Holder — Sheet 2: Fabrication](assets/pinhole-disc-holder-sheet2.png)

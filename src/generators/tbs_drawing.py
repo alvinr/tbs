@@ -38,6 +38,48 @@ LBL_BG = dict(
 
 # ── Dimension lines ─────────────────────────────────────────────────────────
 
+# ── Shared number formatting for drawing labels — every generator uses these, never its own :.1f/:.2f ─────────
+# Rule (fractional-mm audit 2026-12-14): a fabricated size or position is a whole mm, or x.5 where a fit needs it;
+# never print more than one decimal; purchased imperial stock is labelled by its inch size (fmt_in / fmt_stock).
+_FRAC = {0: "", 1: "⅛", 2: "¼", 3: "⅜", 4: "½", 5: "⅝", 6: "¾", 7: "⅞"}
+_FRAC16 = {1: "1/16", 3: "3/16", 5: "5/16", 7: "7/16", 9: "9/16", 11: "11/16", 13: "13/16", 15: "15/16"}
+
+
+def fmt_num(v: float) -> str:
+    """A length in mm without the unit: whole → '45', half → '22.5', otherwise one decimal ('7.2')."""
+    if abs(v - round(v)) < 0.05:
+        return f"{round(v):,}".replace(",", "")
+    if abs(2 * v - round(2 * v)) < 0.05:
+        return f"{round(2 * v) / 2:.1f}"
+    return f"{math.floor(v * 10 + 0.5) / 10:.1f}"
+
+
+def fmt_mm(v: float) -> str:
+    """'45mm', '22.5mm', '7.2mm' — the one way a drawing prints a length."""
+    return fmt_num(v) + "mm"
+
+
+def fmt_dia(v: float) -> str:
+    """'Ø13', 'Ø6.6' — Ø already denotes mm (CLAUDE.md dimension-unit rule)."""
+    return "Ø" + fmt_num(v)
+
+
+def fmt_in(mm: float) -> str:
+    """An imperial stock size from its mm value, to the nearest 1/16in: 44.45 → '1¾in', 4.7625 → '3/16in'."""
+    sixteenths = round(mm / 25.4 * 16)
+    whole, rem = divmod(sixteenths, 16)
+    if rem % 2:
+        frac = _FRAC16[rem]
+        return (f"{whole} {frac}in" if whole else f"{frac}in")
+    frac = _FRAC[rem // 2]
+    return f"{whole}{frac}in" if whole else f"{frac}in"
+
+
+def fmt_stock(mm: float) -> str:
+    """A purchased-stock dimension, inch size first so the shop reads the stock: 44.45 → '1¾in (44.5mm)'."""
+    return f"{fmt_in(mm)} ({fmt_mm(mm)})"
+
+
 def draw_dim_h(ax, x1, x2, y, label, *, offset=12, fs=6.5, color=C_DIM,
                lw=0.8, tick_lw=0.6, zorder=15, above=True, font=None,
                perpendicular=False, lbl_bg=False):

@@ -2575,13 +2575,14 @@ def sheet_f4():
     j1z = sorted({q[3] - zs[3] for q in sp["j1_screws"]}); jy = sp["j1_screws"][0][2] - sy0
     bz = sorted({q[3] - zs[3] for q in sp["zbar_screws"] if 0 < q[3] - zs[3] < sL})
     axF = fig.add_axes([0.70, 0.47, 0.26, 0.45]); axF.set_aspect("equal"); axF.axis("off")
-    axF.set_xlim(-40, sW + 70); axF.set_ylim(-30, sL + 26)
+    axF.set_xlim(-40, sW + 80); axF.set_ylim(-30, sL + 26)
     axF.add_patch(Rectangle((0, 0), sW, sL, fc="white", ec=OUT, lw=1.3, zorder=3))
     for z in j1z:
         draw_circle(axF, jy, z, 3.4, lw=0.8, color=OUT, ls=(0, (3, 2)), zorder=5)          # M8 tapped from the back (hidden)
         axF.plot([jy, sW + 12], [z, z], **WIT)
     for z in bz:
         draw_circle(axF, jy, z, 2.5, lw=0.8, color=OUT, zorder=5)                          # M6 transfer-tapped from the bar face
+        axF.plot([jy, sW + 30], [z, z], **WIT)
     draw_dim_h(axF, 0, sW, -22, fmt_stock(sW), fs=5.4, font=FONT, above=False)
     axF.plot([jy] * 2, [-8, sL + 8], color=DIM, lw=0.5, ls=(0, (6, 2, 1, 2)), zorder=4)   # holes on the bar centreline
     axF.text(jy, -10, "CL", fontsize=4.8, color=DIM, ha="center", va="top", **FONT)
@@ -2590,6 +2591,12 @@ def sheet_f4():
     for k, z in enumerate(j1z):
         draw_dim_v(axF, sW + 12, prev, z, fmt_mm(z - prev), fs=5.0, font=FONT, right=True)
         prev = z
+    prev = 0
+    for z in bz:                                                                           # M6: set by the bar's holes (transfer-tapped) — reference
+        draw_dim_v(axF, sW + 30, prev, z, f"{fmt_mm(z - prev)} (ref)", fs=4.8, font=FONT, right=True)
+        prev = z
+    axF.text(sW + 12, -14, "M8 (J1)", fontsize=4.6, color=DIM, ha="center", **FONT)
+    axF.text(sW + 30, -14, "M6 (ref)", fontsize=4.6, color=DIM, ha="center", **FONT)
     axF.text(0, sL + 14, f"F — J1 SPACER · 6061, {fmt_stock(sT)} thick ×4", fontsize=6.8, fontweight="bold", color=OUT, ha="left", **FONT)
     axF.text(0, sL + 5, "3× M8 tapped 12 deep from the BACK (J1, dashed); 3× M6\ntransfer-tapped from the bar face (solid), between them", fontsize=4.8, color=DIM, ha="left", va="bottom", **FONT)
 

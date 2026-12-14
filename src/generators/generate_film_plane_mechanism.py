@@ -3201,7 +3201,7 @@ def sheet_f11():
         ax.add_patch(Polygon(cleat, closed=True, fc="white", ec=OUT, lw=1.0, zorder=4))
         x, z, w, h, _ = rseat
         ax.add_patch(Rectangle((x, z), w, h, fc="white", ec=OUT, lw=1.0, zorder=4))
-        draw_dim_h(ax, 0, bw + 8, sz0 - 6, f"{bw + 8:.1f}mm", fs=4.8, font=FONT, above=False, offset=4)
+        draw_dim_h(ax, 0, bw + 8, sz0 - 4, f"{bw + 8:.1f}mm", fs=4.8, font=FONT, above=False, offset=3)
         draw_dim_v(ax, bw + 8 + 6, sz0, sz0 + 12 + RWK_AH, f"{12 + RWK_AH:.1f}mm", fs=4.8, font=FONT, right=True)
         for x in hx:
             for z in hz:
@@ -3216,9 +3216,9 @@ def sheet_f11():
         draw_dim_v(ax, W + 14, 0, hz[0], f"{hz[0]:.0f}mm", fs=5.0, font=FONT, right=True)
         draw_dim_v(ax, W + 14, hz[0], hz[1], f"{hz[1] - hz[0]:.0f}mm", fs=5.0, font=FONT, right=True)
         draw_dim_v(ax, W + 34, 0, rseat[1], f"{rseat[1]:.1f}mm", fs=5.0, font=FONT, right=True)
-        leader(ax, bw + 4, sz0 + 12 + RWK_AH - 4, bw + 30, sz0 + 70, "walkway beam SEAT + UPSTAND — one L cleat\n(12mm seat, 8mm upstand, 55mm deep; the\nbeam web TEK-screws to the upstand)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
-        leader(ax, rseat[0] + 50, rseat[1] + 6, W + 10, H * 0.62, "BR RAIL SEAT", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
-        leader(ax, rseat[0] + 30, rseat[1] + 12, W + 10, H + 6, "BR rail sits on the seat, end butting the plate;\n2× M8 flat-head down into the seat (Sheet F2)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, bw + 4, sz0 + 12 + RWK_AH - 4, bw, sz0 + 70, "walkway beam SEAT + UPSTAND — one L cleat\n(12mm seat, 8mm upstand, 55mm deep; the\nbeam web TEK-screws to the upstand)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, rseat[0] + 50, rseat[1] + 6, W + 20, H * 0.8, "BR RAIL SEAT", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, rseat[0] + 30, rseat[1] + 12, W * 0.5, H + 12, "BR rail sits on the seat, end butting the plate;\n2× M8 flat-head down into the seat (Sheet F2)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, hx[1] + 5, hz[0] + 5, W + 10, hz[0] + 30, "4× Ø13.5 (M12)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
 
     def side(ax):
@@ -3256,8 +3256,8 @@ def sheet_f11():
     ]
     _fab_sheet("F11", "film-plane-f11.png", "BR combined corner plate — film rail + walkway right beam: plate, shelf, upstand, rail seat, exterior plate",
                [([0.05, 0.36, 0.50, 0.57], (-150, W + 170), (-45, H + 30), "A — FRONT  (inboard face, 1:2)", front),
-                ([0.58, 0.36, 0.16, 0.57], (-10, 95), (-45, H + 30), "B — SIDE", side),
-                ([0.77, 0.50, 0.20, 0.40], (-30, W + 10), (-30, H + 10), "C — EXTERIOR PLATE", ext)], notes)
+                ([0.53, 0.36, 0.16, 0.57], (-10, 95), (-45, H + 30), "B — SIDE", side),
+                ([0.74, 0.50, 0.20, 0.40], (-30, W + 10), (-30, H + 10), "C — EXTERIOR PLATE", ext)], notes)
 
 
 def sheet_f12():

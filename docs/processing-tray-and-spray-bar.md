@@ -10,6 +10,8 @@ the containment surface and the spray bar delivers even water distribution acros
 full print width. Together they form the print washing subsystem of the
 [water system](water-system-report.md).
 
+The body of the report covers what the tray and spray bar are and why; the shop drawings for every fabricated part are in [Appendix A](#appendix-a-fabrication-drawings).
+
 **Design goals:**
 
 - Flood the entire print surface uniformly in a single pass (~44 seconds)
@@ -47,7 +49,7 @@ full print width. Together they form the print washing subsystem of the
 | Weight (empty) | ~114 kg (2 panels × ~57 kg) | 304 SS, 1.5mm × 4.78 m² per panel × 7.93 kg/m² per mm |
 | Weight (operating, 6mm flood) | ~171 kg | Tray + ~57 kg water (6mm over the 4,349 × 2,200mm tray ≈ 57 L) |
 
-![Processing-Tray Pan — Sheet 11: fabrication (304 SS 1.5mm, 2-panel; rim fold, pressed sump, seam-bolt pattern)](assets/spray-bar-sheet11.png)
+The pan fabrication drawing is Sheet 11 in [Appendix A](#appendix-a-fabrication-drawings).
 
 ### 2.2 Slope Support — Tapered HDPE Shim Strips
 
@@ -252,8 +254,10 @@ drilling is needed; the tees plus cushioned pipe clips locate the manifold along
 The SS RHS ends are simply capped (welded or plug). The side 3/4" LDPE manifold
 terminates just outside each beam end with a standard fold-back closure: the pipe
 folds 180° back on itself and is secured with a stainless steel or nylon retainer
-clip (see Sheet 4, Detail A). The fold-back and retainer clip provide a watertight
+clip (Sheet 4, Detail A). The fold-back and retainer clip provide a watertight
 seal; the SS beam is purely structural.
+
+![Sheet 4 — Detail A: Beam End](assets/spray-bar-sheet4.png)
 
 - **Feed point (1, at the beam center):** A single barbed feed tee taps the side manifold
   at the beam center, connecting the flex supply hose to the poly pipe bore; the
@@ -261,7 +265,7 @@ seal; the SS beam is purely structural.
   multi-point feeding needed.
 - **Both ends (X=310 and X=4,599, the beam ends):** LDPE fold-back with retainer clip — fully sealed.
 
-![Spray Beam + Manifold — Sheet 9: full-length station layout (cut length, nozzle + feed-tee pitch, carriage-clamp + ball-joint stations)](assets/spray-bar-sheet9.png)
+The full-length station layout (cut length, nozzle and feed-tee pitch, carriage-clamp and ball-joint stations) is Sheet 9 in [Appendix A](#appendix-a-fabrication-drawings).
 
 ### 3.4 Wheel Carriage Assemblies
 
@@ -346,16 +350,12 @@ structure. The 200mm wheel spacing in Yd prevents significant skew.
 Each carriage is built from two sub-assemblies: a carriage plate, and wheel-and-axle
 units retained by curved saddle clamps. The beam is then sandwiched between a top and
 bottom clamp plate bolted through the carriage plate. Two identical carriages are
-required (left end and right end of beam).
-
-![Sheet 2 — Cross Section: Beam Assembly](assets/spray-bar-sheet2.png)
+required (left end and right end of beam). The assembled stack is Sheet 2 (§3.1).
 
 **Carriage plate (2 required).** A flat 5mm 6061-T6 aluminum plate, cut from a 280 × 60mm blank, whose
 wings meet the beam faces. It sits 2mm above the wheel axle; the beam clamp bolts pass through it,
 capturing it between the top and bottom clamp plates. Each plate takes 12 Ø5.5mm holes: 8 for the
-axle saddles and 4 for the beam clamp.
-
-![Wheel-Carriage Plate — Sheet 10: fabrication (5mm 6061-T6, 2 req; notch + 12-hole drilling)](assets/spray-bar-sheet10.png)
+axle saddles and 4 for the beam clamp. The plate drawing is Sheet 10 in [Appendix A](#appendix-a-fabrication-drawings).
 
 **Wheel units (2 per carriage, 4 total).** Each axle is retained by a curved 3.18mm (1/8") 304 SS
 saddle strap (formed), bolted to the carriage plate underside with 2× M5 and nyloc nuts. The saddle
@@ -379,7 +379,7 @@ top and bottom.
 
 **Build steps** (two identical carriages, one at each end of the beam):
 
-**Carriage plate (×2), Sheet 10**
+**Carriage plate (×2), Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings))**
 
 1. Scribe the central notch so the wings butt the 38mm beam faces, outer edge flush with the beam end.
 2. Jigsaw or bandsaw the notch from one long edge.
@@ -463,7 +463,13 @@ spans the full 4,289mm width with margin, so there is **no butt weld and no spli
 mid-span would sit at the point of maximum bending moment. The **~12mm pre-camber**
 is set over the full length in the fabrication jig.
 
-### 3.9 Flow Analysis
+---
+
+## 4. Water Feed and Operator Control
+
+The supply feed to the bar, and the pole and arm the operator drives it with from the walkway.
+
+### 4.1 Flow Analysis
 
 | Parameter | Value |
 |-----------|-------|
@@ -483,7 +489,7 @@ than spraying sideways (180°) or up and away (360°), which wastes water and we
 A 90° cone at the ~50mm nozzle height footprints ~100mm, so the nozzles sit at 100mm pitch
 (<!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_count --> across the full beam width) for edge-to-edge coverage along the <!-- BEGIN fact:spray_beam_span_mm -->4,289<!-- END fact:spray_beam_span_mm -->mm beam span; the traverse sweeps the other axis.
 
-### 3.10 Water Connection
+### 4.2 Water Connection
 
 BV-06 (1/2" ball valve, spray-bar on/off) is mounted on the pinhole wall, at waist height from the walkway deck,
 directly above the Blue/Brown selector BV-05. A 1/2" PVC riser runs up from BV-05 to BV-06. A 4 m length of 1/2"
@@ -514,7 +520,7 @@ P-01 → ACC-01 (Blue)      P-02 → ACC-02 (Brown)
            43 × spray nozzles
 ```
 
-### 3.11 Walkway Slit
+### 4.3 Walkway Slit
 
 The operator controls the spray bar position from the near walkway using a telescoping
 aluminum pool pole (1.2–2.4 m). The pole passes through a 30mm wide slit cut into the
@@ -524,7 +530,7 @@ walkway grating at the same X position. The slit positions are shown on the
 
 ![Sheet 3 — Plan View: Walkways & Slit Positions](assets/spray-bar-sheet3.png)
 
-### 3.12 Ball Joint and Arm
+### 4.4 Ball Joint and Arm
 
 An igus igubal GFSM-10-AG-ES flange ball joint ([datasheet](https://www.igus.com/product/igubal_GFSM?artnr=GFSM-10-AG-ES)) on the
 beam top face provides multi-axis articulation (40° pivot) between the beam and the operator's pole. Its 38mm square
@@ -537,44 +543,6 @@ tension along the stud, so the bar is eased along with the pole, not yanked.
 A 1in OD × 0.065in wall (25.4 × 1.65mm) aluminum round tube (~500mm long) connects from the ball joint
 stud to the telescoping pole. Because the M10 stud is too small to pinch inside the Ø22.1 tube bore, a **turned aluminum adapter** reduces the M10 stud to a **Ø22 spigot**, turned to a slip fit on the measured tube bore (threaded onto the stud, locked with an M10 jam nut); the tube bottom is **slit ~30mm** and a **25mm clamp-style shaft collar** pinches the tube onto the spigot — rotationally adjustable, and it lifts off for transport. The
 1/2" flexible hose is zip-tied to the arm tube at ~200mm intervals.
-
----
-
-## 4. Engineering Drawings
-
-Eleven sheets cover the spray bar assembly and processing tray:
-
-| Sheet | Title | Content |
-|-------|-------|---------|
-| 1 | Gantry Elevation | X-Z section from film plane (4× vert exag) — beam, BV-06, pole, walkway slit, operator silhouette |
-| 2 | Cross Section — Beam Assembly | Yd-Z composite at 1:1 — wheels, carriage plate, beam clamp plates, saddle clamps, ball joint, arm, hose |
-| 3 | Plan View | Container floor plan — walkways, slit positions, beam travel range |
-| 4 | Detail A — Beam End | Longitudinal section at 2:1 — LDPE fold-back end closure with retainer clip |
-| 5 | Detail C — Wheel Attachment | Section along axle at 4:1 — carriage plate, acetal wheel, axle pin, saddle clamp |
-| 6 | Detail D — Wheel Plan | Plan view of carriage — beam, carriage plate, beam clamp plate, saddle clamps, wheels |
-| 7 | Detail B — Manifold Feed | Longitudinal section at 2:1 — single center-feed barbed connection and nozzle connection details |
-| 8 | Center-seam lap joint | Shingle-oriented lap joint of the two tray panels (§2.6) |
-| 9 | Beam + manifold stations | Full-length station layout — cut length, nozzle + feed-tee pitch, carriage-clamp + ball-joint stations (§3.3) |
-| 10 | Wheel-carriage plate | Carriage plate fabrication — notch + drilling (§3.6) |
-| 11 | Processing-tray pan | Pan fabrication — rim fold, pressed sump, seam-bolt pattern (§2.1) |
-
-![Sheet 1 — Gantry Elevation](assets/spray-bar-sheet1.png)
-
-![Sheet 2 — Cross Section: Beam Assembly](assets/spray-bar-sheet2.png)
-
-![Sheet 3 — Plan View: Walkways & Slit Positions](assets/spray-bar-sheet3.png)
-
-![Sheet 4 — Detail A: Beam End](assets/spray-bar-sheet4.png)
-
-![Sheet 5 — Detail C: Wheel Attachment](assets/spray-bar-sheet5.png)
-
-![Sheet 6 — Detail D: Wheel Plan](assets/spray-bar-sheet6.png)
-
-![Sheet 7 — Detail B: Manifold Feed & Nozzle Connections](assets/spray-bar-sheet7.png)
-
-Additional processing tray drainage detail is shown in the
-[water system drawings](all-diagrams.md#8-processing-water-system) (sheets 3–4:
-tray drainage plan and sump cross-section).
 
 ---
 
@@ -610,3 +578,21 @@ schedule is in the [Operating Manual — Maintenance](operating-manual.md#10-mai
 - [304 stainless steel sheet](https://www.onlinemetals.com/en/buy/stainless-steel/304-stainless-steel-sheet) — AK Steel Product Data Bulletin. Chemical resistance, mechanical properties per [ASTM A240](https://www.astm.org/a0240_a0240m-22a.html).
 - [HDPE chemical resistance](https://www.cpchem.com/what-we-do/solutions/polyethylene/polyethylene-resources) — Chevron Phillips Chemical Company. Flat bar available from [McMaster-Carr (catalog #8619K)](https://www.mcmaster.com/8619K).
 - **Cyanotype chemistry** — Ware, Mike. [*Cyanotype: The History, Science & Art of Photographic Printing in Prussian Blue*](https://www.mikeware.co.uk/mikeware/Cyanotype_Monograph.html) (2014). Wash water composition and pH requirements.
+
+---
+
+## Appendix A. Fabrication Drawings
+
+Shop drawings for the fabricated parts: cut lengths, station layouts, profiles and hole coordinates. The assemblies and details they fit into are Sheets 1–8, in the body.
+
+| Sheet | Part | What it gives the shop |
+|-------|------|------------------------|
+| 9 | Spray beam + manifold | Beam cut length, nozzle and feed-tee pitch, carriage-clamp and ball-joint stations, datums and tolerances |
+| 10 | Wheel-carriage plate (2 req) | 5mm 6061-T6 plate: central notch and the 12-hole drilling (axle saddles + beam clamp) |
+| 11 | Processing-tray pan | 304 SS 1.5mm, 2 panels: rim fold, pressed sump well, center-seam bolt pattern |
+
+![Spray Beam + Manifold — Sheet 9: full-length station layout (cut length, nozzle + feed-tee pitch, carriage-clamp + ball-joint stations)](assets/spray-bar-sheet9.png)
+
+![Wheel-Carriage Plate — Sheet 10: fabrication (5mm 6061-T6, 2 req; notch + 12-hole drilling)](assets/spray-bar-sheet10.png)
+
+![Processing-Tray Pan — Sheet 11: fabrication (304 SS 1.5mm, 2-panel; rim fold, pressed sump, seam-bolt pattern)](assets/spray-bar-sheet11.png)

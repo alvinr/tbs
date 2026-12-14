@@ -17,7 +17,7 @@
 | **2. Interior conversion** | $205 | $235 | $255 |
 | **3. Optics — pinhole wall interface** | $35 | $52 | $70 |
 | **4. Film plane mechanism (4-corner U-channel + acetal skate + U-joint, incl. wall-seat saddles)** | $3,614 | $3,812 | $4,019 |
-| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $7,938 | $8,565 | $9,193 |
+| **5. Processing water system (incl. tray, spray bar, IBC stacking frame)** | $7,938 | $8,565 | $9,194 |
 | **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,258 | $4,402 | $4,548 |
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,169 | $1,229 | $1,319 |
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $3,370 | $3,789 | $4,206 |
@@ -28,7 +28,7 @@
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,090 | $1,480 | $2,660 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$29,960** | **$34,344** | **$47,093** |
+| **TOTAL (excl. own transport, lens)** | **$29,960** | **$34,344** | **$47,094** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -175,7 +175,7 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 | Corridor plumbing panel structure (23/32" exterior ply backing + drain-riser spine, pump-mount shirt, mount brackets + fasteners) | $69 | $69 |
 | Pinhole-wall filter-skid backing ply (23/32" exterior, pieced from 2 sheets) | $58 | $58 |
 | Under-walkway pipe-ribbon supports (4× welded cross-braces + 16 pipe clips) | $45 | $45 |
-| Pump-run support boards + L-brackets + P-clips + TEK screws (#29 — corridor side boards, spine, skid, Blue valve station) | $124 | $123 |
+| Pump-run support boards + L-brackets + P-clips + TEK screws (#29 — corridor side boards, spine, skid, Blue valve station) | $124 | $124 |
 | Filter skid (3× Big Blue 4.5×20 separate housings on mounting brackets + cartridges) | $545 | $547 |
 | Captive tee-nut ply-mount hardware (#30 — ¼-20 pronged tee-nuts + machine screws + washers, all ply interfaces) | $37 | $37 |
 | Valves and fittings (all 1/2in: BV ball valves incl. Blue station BV-12/13/16/17 + bottom-tier outlet shutoffs BV-14/15, CV-1 + CV-2/CV-3, SV-01 + SV-02 taps, PVC slip tees/elbows/couplings/transition adapters, 2× service unions, 3× X-port camlock dust caps) | $718 | $718 |
@@ -186,7 +186,7 @@ Self-contained three-circuit water system for remote/off-grid cyanotype processi
 | Spray bar assembly (1½×1½ SS square beam full-width, side LDPE manifold, 43 jets, single center feed, 4 Ø32 wheels, ball joint, arm + turned adapter + jam nut + clamp collar, hose) | $587 | $606 |
 | Electrical (wiring only — fuse block in Electrical Report) | $24 | $24 |
 | Processing consumables (6-mil poly, pH meter, citric acid, pH buffers, GHS labels, nitrile gloves) | $257 | $257 |
-| **Water system total** | **$7,938** | **$9,193** |
+| **Water system total** | **$7,938** | **$9,194** |
 <!-- END costing:water -->
 
 *The budget prices used IBC totes, sourced locally (Container Exchanger CA), well below new.*

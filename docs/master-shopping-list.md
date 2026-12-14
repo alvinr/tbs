@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $3,614 | $4,019 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $7,938 | $9,193 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $7,938 | $9,194 |
 | 6. Electrical — power, circuits, wiring | $4,258 | $4,548 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,370 | $4,206 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,556 | $2,036 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$30,248** | **~$38,371** |
+| **TOTAL (base build + 50-print run)** | **~$30,248** | **~$38,372** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -279,7 +279,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M6×1.0 nylon-insert locknut, 18-8 SS, 10mm × 6mm](https://www.mcmaster.com/93625A250/) (93625A250) | 36 ea | McMaster-Carr | electrical, film, spray | pinhole-wall, far-walkway, center | $11 |
 | [M12 hex nut, plain](https://www.mcmaster.com/90591A181/) (90591A181) | 121 ea | McMaster-Carr | film, ibc-frame, walkway | right, far-walkway, whole-container | $37 |
 | [#14 × 1in 410 SS self-drilling TEK screw (bonding cable → container body)](https://www.mcmaster.com/90822A620/) (90822A620) | 1 ea | McMaster-Carr | electrical | pinhole-wall | $1 |
-| [24× #14 self-drilling TEK screws (side-board bracket → post, SP2)](https://www.mcmaster.com/90822A620/) (90822A620) | 24 ea | McMaster-Carr | water | right | $21 |
+| [32× #14 self-drilling TEK screws (side-board bracket → post, SP2)](https://www.mcmaster.com/90822A620/) (90822A620) | 32 ea | McMaster-Carr | water | right | $22 |
 | [Nylon flat washer, 1/4in screw, 0.375in OD — loop-clamp tab spacer (McMaster 90295A218) — 25-pack](https://www.mcmaster.com/90295A218/) (90295A218) | 3 25-pack | McMaster-Carr | water | right | $18 |
 | [64× conduit P-clips + PVC-trunk saddle straps](https://www.homedepot.com/p/100172548) (100172548) | 64 ea | Local fab | electrical | whole-container | $29–$51 |
 | 6× rear-panel brackets, 60mm lengths of 1×1×3/16 steel angle (corridor panel → IBC uprights) | 6 ea | (cut from walkway-right-bearer) | water | right | $0 |
@@ -340,7 +340,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Cushioned loop clamp, 7/8in ID (1/2in pipe), 304 SS / EPDM — 25-pack](https://www.mcmaster.com/3225T27/) (3225T27) | 5 25-pack | McMaster-Carr | water | right | $78 |
 | [Cushioned loop clamp, 1-1/8in ID (3/4in pipe), 304 SS / EPDM — 5-pack](https://www.mcmaster.com/3225T251/) (3225T251) | 1 5-pack | McMaster-Carr | water | right | $10 |
 | [1/2"–1 1/4" SS hose clamp (pump flex jumpers)](https://www.homedepot.com/p/Everbilt-1-2-1-1-4-in-Stainless-Steel-Hose-Clamp-10-Pack-671255E/202262870) (202262870) | 2 10-pack | Local fab | water | right | $36 |
-| 12× steel L-brackets (side-panel pipe-run boards) + 4 skid standoff clamps | 1 lot | (cut from walkway-right-bearer) | water | right | $0 |
+| 16× steel L-brackets (side-panel pipe-run boards) + 4 skid standoff clamps | 1 lot | (cut from walkway-right-bearer) | water | right | $0 |
 | [Ratchet straps, 25mm](https://www.homedepot.com/p/312994495) (FH0829) | 1 4-pack | Local fab | ventilation | pinhole-wall | $10 |
 | [Cushioned pipe clip](https://www.amazon.com/dp/B01HPE188Q) (B01HPE188Q) | 16 ea | Amazon | water | pinhole-wall | $10 |
 | [304 SS chain — 2 tension stays](https://www.mcmaster.com/3392T51-3392T512/) (3392T51) | 1 3ft | McMaster-Carr | shelf | pinhole-wall | $24 |
@@ -368,7 +368,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [#10 × 1in 18-8 SS self-drilling screws (25-pack)](https://www.mcmaster.com/90415A129/) (90415A129) | 1 25-pack | McMaster-Carr | spray | center | $6 |
 | [Nylon zip ties, 8in (200mm)](https://www.harborfreight.com/8-inch-black-cable-ties-pack-of-100-34635.html) (34635) | 1 100-pack | Harbor Freight | spray | center | $3 |
 | [1/4"-20 pronged tee-nut (ply-mount interfaces)](https://www.homedepot.com/p/Everbilt-1-4-in-20-Zinc-Plated-Tee-Nut-4-Pack-825001/317478995) (825001) | 12 4-pack | Local fab | water | right | $19 |
-| [Half-lap hold-down screws (#14 TEK + washer)](https://www.mcmaster.com/90822A620/) (90822A620) | 4 ea | McMaster-Carr | ibc-frame | right | $4 |
+| [Half-lap hold-down screws (#14 TEK + washer)](https://www.mcmaster.com/90822A620/) (90822A620) | 4 ea | McMaster-Carr | ibc-frame | right | $3 |
 | [Self-drilling screw, #14×3½″ 410 SS (sub-plate → sill/cross-members)](https://www.mcmaster.com/90822A536/) (90822A536) | 20 ea | McMaster-Carr | walkway | left | $32 |
 | [Grating clips](https://www.usplastic.com/catalog/item.aspx?sku=49307) (49307) | 30 ea | US Plastic Corp | walkway | whole-container | $338 |
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped boss)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | left | $30 |

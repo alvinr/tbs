@@ -3,18 +3,20 @@
 # © 2026 Alvin Richards
 """generate_support_detail.py — pump-run support-board fabrication detail (#29).
 
-The corridor pump risers, drain-riser spine, and filter-skid runs land on three flush
-18mm-ply support boards, each recessed in a post window on TEK-screwed steel L-brackets and
-clamped with cushioned P-clips.  The panel-layout elevation shows the boards EDGE-ON only;
-this is the dedicated fabrication sheet a shop builds from:
+The corridor pump risers, the drain runs and the Blue valve-station risers land on four flush 18mm-ply
+support boards (far-lower, near-lower, near-upper, far-upper), each recessed in a post window on
+TEK-screwed steel L-brackets and clamped with cushioned P-clips.  The panel-layout elevation shows the
+boards EDGE-ON only; this is the dedicated fabrication sheet a shop builds from:
 
-    Sheet 1  BOARD ELEVATIONS   — far / near / near-upper boards, face-on, fully dimensioned
+    Sheet 1  BOARD ELEVATIONS   — the four boards, face-on, dimensioned
     Sheet 2  MOUNTING DETAILS   — L-bracket flush-mount section + P-clip detail + schedule
 
-Geometry is imported from generate_corridor_water_panel (the model's SB_* constants) so the
-drawing tracks the 3D model and cannot drift.
+Every board, bracket, cutout and clip is read from generate_corridor_water_panel.support_board_specs()
+— the list the 3D builder support_boards() is built from — so the drawing cannot drift from the model.
+check_support_boards() compares that list against the parts.py quantities.
 """
 import os
+import re
 import sys
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Arc, Polygon
@@ -37,33 +39,84 @@ C_PLY_E = "#A9843F"
 C_BLUE = C_PIPE_FRESH
 C_BROWN = C_PIPE_RECYCLE
 C_WASTE = C_PIPE_WASTE
+C_FLUID = {"blue": C_BLUE, "brown": C_BROWN, "waste": C_WASTE}
 C_CLIP = "#55575E"
 C_CUSH = "#2E2E34"
 LBL_BG = dict(fc="white", ec="none", alpha=0.85, pad=1)
 
 # ── geometry pulled from the model (no drift) ──────────────────────────────────
-X0, X1 = cp.SB_X0, cp.SB_X1                 # board X window (post inner faces): 4704.8 → 5104
-BW = X1 - X0                                # 399.2mm board width
+X0, X1 = cp.SB_X0, cp.SB_X1                 # post window (post inner faces) — the flush-section datum
 EQT = cp.EQT                               # 18mm ply
 S = cp.S                                   # 50.8mm post (2×2×0.120 RHS)
 RP = cp.RP                                 # 10.5mm  (Ø21 riser)
-YD_NEAR, YD_FAR = cp.YD_NEAR, cp.YD_FAR    # 1046 / 1316 corridor side walls
-LT, LL, LH = STEEL_ANGLE_T, STEEL_ANGLE_LEG, 50   # 1×1×3/16 angle thickness / leg / bracket height
+YD_NEAR, YD_FAR = cp.YD_NEAR, cp.YD_FAR    # corridor side walls
+LT, LL, LH = STEEL_ANGLE_T, STEEL_ANGLE_LEG, cp.SB_BRK_H   # 1×1×3/16 angle thickness / leg / bracket height
+TEK_PER_BRACKET = 2                        # #14 TEK screws per L-bracket (SP2)
+BOARDS = cp.support_board_specs()          # the 3D builder's own list — far-lower, near-lower, near-upper, far-upper
+SHEET1_ORDER = ("far", "far-upper", "near", "near-upper")   # grouped by wall on Sheet 1
 
-# board face-on specs: (title, subtitle, (z0,z1), risers[(x,label,color)], clamp_zs, horizontals[(z,label,color)], switches[(label,z0)])
-BOARDS = [
-    ("FAR BOARD", "film-plane wall (Yd 1298–1316)", cp.SB_FAR_Z,
-     [(cp.SB_FAR_RISERS_X[0], "DV-01 recycle", C_BROWN), (cp.SB_FAR_RISERS_X[1], "P-02 discharge", C_BROWN), (cp.SB_FAR_RISERS_X[2], "P-01→ACC-01", C_BLUE)],
-     cp.SB_FAR_CLAMP_Z, [], []),
-    ("NEAR-LOWER BOARD", "walkway wall (Yd 1046–1064)", cp.SB_NEAR_Z,
-     [(4825, "P-02 suction", C_BROWN), (5070, "P-05 inlet", C_BROWN)],
-     cp.SB_NEAR_CLAMP_Z, [], []),
-    ("NEAR-UPPER BOARD", "walkway wall — backs BV-02 / BV-07 + drain-pump switches S-05 / S-03", cp.SB_NEAR_UP_Z,
-     [(cp.BV_FWD_X, "BV-02 / BV-07 risers", C_BROWN)],
-     (1370, 1440, 1770, 1840),
-     [(1300, "P-05-inlet brown", C_BROWN), (1902, "P-03 waste", C_WASTE)],
-     [("S-05 (P-05 drain switch)", cp.DSW_Z0["P-05"]), ("S-03 (P-03 drain switch)", cp.DSW_Z0["P-03"])]),
-]
+
+def board_clips(b):
+    """Every P-clip on a board: its riser clamp rows, the other clips support_boards() builds, and the run clips."""
+    return b["clips"] + b["extra_clips"] + b["run_clips"]
+
+
+def board_totals():
+    """(boards, L-brackets, P-clips) implied by support_board_specs()."""
+    return len(BOARDS), sum(len(b["brackets"]) for b in BOARDS), sum(len(board_clips(b)) for b in BOARDS)
+
+
+def _washered(b):
+    """Clips on a board whose tab stands on nylon spacer washers (the 3D clip builder decides)."""
+    return sum("spacer washer" in cp.clip_on_block(c["name"], c["x"], c["z"], c["face"], c["pipe"], c["vertical"], **c["kw"])
+               for c in board_clips(b))
+
+
+def check_support_boards():
+    """Problems where parts.py disagrees with support_board_specs(): board count (corridor-panel-ply-18 spec),
+    L-bracket count (pump-support-brackets desc + spec), TEK screws (bracket-tek-screws qty = 2 per bracket),
+    the 3225T27 clip packs covering the board clips (pipe-support-clips), and the nylon spacer-washer split
+    (clip-spacer-washer spec).  Empty list = in step."""
+    import parts
+    pk = {p.key: p for p in parts.PARTS}
+    n_boards, n_brk, n_clips = board_totals()
+    by = {b["side"]: b for b in BOARDS}
+    probs = []
+
+    def num(key, field, pat):
+        m = re.search(pat, getattr(pk[key], field)) if key in pk else None
+        if not m:
+            probs.append(f"parts.py {key}.{field}: pattern {pat!r} not found")
+        return int(m.group(1)) if m else None
+
+    v = num("corridor-panel-ply-18", "spec", r"(\d+)× pump-run side support boards")
+    if v is not None and v != n_boards:
+        probs.append(f"corridor-panel-ply-18 spec: {v}× pump-run side boards, model has {n_boards}")
+    v = num("pump-support-brackets", "desc", r"^(\d+)× steel L-brackets")
+    if v is not None and v != n_brk:
+        probs.append(f"pump-support-brackets desc: {v}× L-brackets, model has {n_brk} ({n_boards} boards)")
+    v = num("pump-support-brackets", "spec", r"^(\d+)× steel L-brackets")
+    if v is not None and v != n_brk:
+        probs.append(f"pump-support-brackets spec: {v}× L-brackets, model has {n_brk}")
+    v = num("pump-support-brackets", "spec", r"× (\d+) side-panel boards")
+    if v is not None and v != n_boards:
+        probs.append(f"pump-support-brackets spec: {v} side-panel boards, model has {n_boards}")
+    if "bracket-tek-screws" in pk and pk["bracket-tek-screws"].qty != TEK_PER_BRACKET * n_brk:
+        probs.append(f"bracket-tek-screws qty {pk['bracket-tek-screws'].qty:g}, model needs {TEK_PER_BRACKET} × {n_brk} = {TEK_PER_BRACKET * n_brk}")
+    v = num("bracket-tek-screws", "desc", r"^(\d+)× #14")
+    if v is not None and v != TEK_PER_BRACKET * n_brk:
+        probs.append(f"bracket-tek-screws desc: {v}×, model needs {TEK_PER_BRACKET * n_brk}")
+    clip_pack = num("pipe-support-clips", "desc", r"(\d+)-pack")
+    if clip_pack and pk["pipe-support-clips"].qty * clip_pack < n_clips:
+        probs.append(f"pipe-support-clips: {pk['pipe-support-clips'].qty:g} × {clip_pack} < the {n_clips} clips on the support boards alone")
+    v = num("clip-spacer-washer", "spec", r"far side board \((\d+) clips\)")
+    if v is not None and v != _washered(by["far"]):
+        probs.append(f"clip-spacer-washer spec: far side board {v} clips on washers, model has {_washered(by['far'])}")
+    v = num("clip-spacer-washer", "spec", r"near / near-upper side boards \((\d+)\)")
+    nn = _washered(by["near"]) + _washered(by["near-upper"])
+    if v is not None and v != nn:
+        probs.append(f"clip-spacer-washer spec: near / near-upper side boards {v} clips on washers, model has {nn}")
+    return probs
 
 
 def _save(fig, filename):
@@ -74,120 +127,138 @@ def _save(fig, filename):
     print(f"  {png} saved")
 
 
-def _rect(ax, x, y, w, h, fc, ec=C_OUT, lw=1.4, z=3, hatch=None):
-    ax.add_patch(Rectangle((x, y), w, h, facecolor=fc, edgecolor=ec, linewidth=lw, zorder=z, hatch=hatch))
+def _rect(ax, x, y, w, h, fc, ec=C_OUT, lw=1.4, z=3, hatch=None, ls="-"):
+    ax.add_patch(Rectangle((x, y), w, h, facecolor=fc, edgecolor=ec, linewidth=lw, zorder=z, hatch=hatch, linestyle=ls))
 
 
 # ─────────────────────────────────────────────────────────────────────────────
-def draw_board(ax, spec):
-    """One board, face-on (X across, Z up): ply + 4 L-brackets + risers + P-clips, dimensioned."""
-    title, subtitle, (z0, z1), risers, clamp_zs, horizontals, switches = spec
-    h = z1 - z0
-    mx, mz = 120, 95
-    ax.set_xlim(X0 - mx, X1 + mx)
-    ax.set_ylim(z0 - mz, z1 + mz + 120)
+MX_L, MX_R, MZ_LO, MZ_HI = 200, 200, 250, 170
+SIDE_LABEL = {"BV-02 riser (P-05 suction)"}   # low risers labelled from the left, clear of the windows above them   # panel margins around each board (mm)
+
+
+def draw_board(ax, b):
+    """One board, face-on (X across, Z up), straight from its spec: ply + routed windows + L-brackets +
+    pipe runs + every P-clip, dimensioned."""
+    (bx0, bx1), (z0, z1) = b["x"], b["z"]
+    bw, h = bx1 - bx0, z1 - z0
+    ax.set_xlim(bx0 - MX_L, bx1 + MX_R)
+    ax.set_ylim(z0 - MZ_LO, z1 + MZ_HI)
     ax.set_aspect("equal")
     ax.axis("off")
 
-    # ply board
-    _rect(ax, X0, z0, BW, h, C_PLY, ec=C_PLY_E, lw=1.6, z=2)
-    cx = (X0 + X1) / 2
-    if not any(abs(r[0] - cx) < 60 for r in risers):   # skip the center label if a riser sits on it
-        ax.text(cx, z0 + h / 2, "18mm ply", ha="center", va="center",
-                fontsize=7, color="#5C4A28", zorder=4, **FONT)
+    _rect(ax, bx0, z0, bw, h, C_PLY, ec=C_PLY_E, lw=1.6, z=2)
+    for a0, a1, c0, c1 in b["cutouts"]:            # routed windows (through)
+        _rect(ax, a0, c0, a1 - a0, c1 - c0, C_BG, ec=C_PLY_E, lw=1.0, z=3)
+        ax.text((a0 + a1) / 2, c0 - 6, f"{a1 - a0:.0f}×{c1 - c0:.0f}", ha="center", va="top",
+                fontsize=4.8, color=C_PLY_E, zorder=9, bbox=LBL_BG, **FONT)
 
-    # 4 L-brackets (steel tabs) at the post inner faces, top & bottom
-    for bx in (X0, X1):
-        for bz in (z0 + 35, z1 - 35):
-            tab_x = bx if bx == X0 else bx - 34
-            _rect(ax, tab_x, bz - LH / 2, 34, LH, C_STEEL, ec=C_STEEL_D, lw=1.2, z=5)
+    for px, xdir, bz in b["brackets"]:             # L-bracket landing legs (steel tabs)
+        _rect(ax, px if xdir > 0 else px - LL, bz - LH / 2, LL, LH, C_STEEL, ec=C_STEEL_D, lw=1.2, z=5)
 
-    # risers (vertical pipes) + P-clips at each clamp row
-    n = len(risers)
-    for i, (rx, rlabel, rc) in enumerate(risers):
-        ax.add_patch(Rectangle((rx - RP, z0 - 8), 2 * RP, h + 16, facecolor=rc,
-                               edgecolor=C_OUT, linewidth=0.9, zorder=6, alpha=0.92))
-        for cz in clamp_zs:
-            _rect(ax, rx - RP - 5, cz - 8, 2 * RP + 10, 16, C_CLIP, ec=C_OUT, lw=0.8, z=8)
-        # fan the labels across the top (spread X + alternate tier) so close risers don't collide
-        tx = X0 + (i + 0.5) * BW / n
-        ty = z1 + (72 if i % 2 == 0 else 112)
-        leader(ax, rx, z1 + 6, tx, ty, rlabel, fs=6.2, color=rc,
-               ha="center", va="bottom", font=FONT, bbox=LBL_BG)
+    clips = board_clips(b)
+    runs = {}                                     # (vertical, x or z, line) -> [clip]
+    for c in clips:
+        runs.setdefault((c["vertical"], round(c["x"]) if c["vertical"] else round(c["z"]), c["line"]), []).append(c)
+    for (vert, pos, line), cs in runs.items():
+        col = C_FLUID[cs[0]["fluid"]]
+        if vert:
+            lo = max(min(c["z"] for c in cs) - 60, z0 - 8)
+            hi = min(max(c["z"] for c in cs) + 60, z1 + 8)
+            ax.add_patch(Rectangle((pos - RP, lo), 2 * RP, hi - lo, facecolor=col, edgecolor=C_OUT, linewidth=0.9, zorder=6, alpha=0.92))
+        else:
+            ax.add_patch(Rectangle((bx0 + 20, pos - RP), bw - 40, 2 * RP, facecolor=col, edgecolor=C_OUT, linewidth=0.9, zorder=6, alpha=0.92))
+    for c in clips:
+        if c["vertical"]:
+            _rect(ax, c["x"] - RP - 5, c["z"] - 8, 2 * RP + 10, 16, C_CLIP, ec=C_OUT, lw=0.8, z=8)
+        else:
+            _rect(ax, c["x"] - 8, c["z"] - RP - 5, 16, 2 * RP + 10, C_CLIP, ec=C_OUT, lw=0.8, z=8)
 
-    # horizontal runs on the near-upper board
-    for hz, hlabel, hc in horizontals:
-        ax.add_patch(Rectangle((X0 + 20, hz - RP), BW - 40, 2 * RP, facecolor=hc,
-                               edgecolor=C_OUT, linewidth=0.9, zorder=6, alpha=0.92))
-        leader(ax, X0 + 40, hz, X0 - 30, hz, hlabel, fs=6.0, color=hc,
+    # one callout per line: risers fanned across the top (two tiers), horizontals to the left
+    vlines, hlines = {}, {}
+    for (vert, pos, line), cs in runs.items():
+        (vlines if vert else hlines).setdefault(line, (pos, max(c["z"] for c in cs) if vert else min(c["x"] for c in cs), cs[0]["fluid"]))
+    for line in SIDE_LABEL & set(vlines):
+        rx, ztop, fl = vlines.pop(line)
+        leader(ax, rx - RP, ztop - 40, bx0 - 30, ztop - 40, line.replace(" (", "\n("), fs=6.0, color=C_FLUID[fl],
                ha="right", va="center", font=FONT, bbox=LBL_BG)
+    vl = sorted(vlines.items(), key=lambda kv: kv[1][0])
+    for i, (line, (rx, ztop, fl)) in enumerate(vl):
+        tx = bx0 + (i + 0.5) * bw / len(vl)
+        ty = z1 + (55 if i % 2 == 0 else 105)
+        leader(ax, rx, min(ztop + 60, z1 + 8), tx, ty, line, fs=6.0, color=C_FLUID[fl], ha="center", va="bottom", font=FONT, bbox=LBL_BG)
+    for line, (hz, hx, fl) in sorted(hlines.items(), key=lambda kv: kv[1][0]):
+        leader(ax, bx0 + 30, hz, bx0 - 30, hz, line, fs=6.0, color=C_FLUID[fl], ha="right", va="center", font=FONT, bbox=LBL_BG)
 
-    # drain-pump switches (3831N13 box, 8002K71 toggle seen end-on, 2 M20 glands under), located by their −X / bottom edges
-    for i, (slabel, sz0) in enumerate(switches):
-        pump = "P-05" if i == 0 else "P-03"
-        _rect(ax, cp.DSW_X, sz0, cp.DSW_W, cp.DSW_H, "#8A8F94", ec=C_OUT, lw=1.0, z=7)
-        ax.add_patch(Circle((cp.DSW_X + cp.DSW_W / 2, sz0 + cp.DSW_H / 2), cp.TOGGLE_BUSH_D / 2, fc="#B8BCC0", ec=C_OUT, lw=0.8, zorder=8))
-        ax.add_patch(Circle((cp.DSW_X + cp.DSW_W / 2, sz0 + cp.DSW_H / 2), cp.TOGGLE_D / 2, fc="#C0392B", ec="none", zorder=9))
-        for cable in ("line", "load"):
-            gx = cp.dsw_gland_x(pump, cable)
-            _rect(ax, gx - cp.DSW_GLAND_OD / 2, sz0 - cp.DSW_GLAND_L, cp.DSW_GLAND_OD, cp.DSW_GLAND_L, "#2C2C2C", ec=C_OUT, lw=0.6, z=7)
-        leader(ax, cp.DSW_X + cp.DSW_W, sz0 + cp.DSW_H / 2, X1 + 80, sz0 + cp.DSW_H / 2 + (25 if i else -25), slabel,
-               fs=6.0, color=C_OUT, ha="left", va="center", font=FONT, bbox=LBL_BG)
-        draw_dim_v(ax, cp.DSW_X + cp.DSW_W + 20 + 40 * i, z0, sz0, f"{sz0 - z0:.0f}mm", offset=10, fs=6.0, right=True, font=FONT)
-    if switches:
-        draw_dim_h(ax, X0, cp.DSW_X, z0 - 30, f"{cp.DSW_X - X0:.0f}mm", offset=12, fs=6.0, above=False, font=FONT)
+    if b["side"] == "near-upper":
+        # drain-pump switches (3831N13 box, 8002K71 toggle end-on, 2 M20 glands under), located by their −X / bottom edges
+        for i, (pump, slabel) in enumerate((("P-05", "S-05 (P-05 drain switch)"), ("P-03", "S-03 (P-03 drain switch)"))):
+            sz0 = cp.DSW_Z0[pump]
+            _rect(ax, cp.DSW_X, sz0, cp.DSW_W, cp.DSW_H, "#8A8F94", ec=C_OUT, lw=1.0, z=7)
+            ax.add_patch(Circle((cp.DSW_X + cp.DSW_W / 2, sz0 + cp.DSW_H / 2), cp.TOGGLE_BUSH_D / 2, fc="#B8BCC0", ec=C_OUT, lw=0.8, zorder=8))
+            ax.add_patch(Circle((cp.DSW_X + cp.DSW_W / 2, sz0 + cp.DSW_H / 2), cp.TOGGLE_D / 2, fc="#C0392B", ec="none", zorder=9))
+            for cable in ("line", "load"):
+                gx = cp.dsw_gland_x(pump, cable)
+                _rect(ax, gx - cp.DSW_GLAND_OD / 2, sz0 - cp.DSW_GLAND_L, cp.DSW_GLAND_OD, cp.DSW_GLAND_L, "#2C2C2C", ec=C_OUT, lw=0.6, z=7)
+            leader(ax, cp.DSW_X + cp.DSW_W, sz0 + cp.DSW_H / 2, bx1 + 175, sz0 + cp.DSW_H / 2 + (25 if i else -25), slabel,
+                   fs=6.0, color=C_OUT, ha="left", va="center", font=FONT, bbox=LBL_BG)
+            draw_dim_v(ax, bx1 + 95 + 45 * i, z0, sz0, f"{sz0 - z0:.0f}mm", offset=10, fs=6.0, right=True, font=FONT)
+        draw_dim_h(ax, bx0, cp.DSW_X, z0 - 30, f"{cp.DSW_X - bx0:.0f}mm", offset=12, fs=6.0, above=False, font=FONT)
         draw_dim_h(ax, cp.DSW_X, cp.DSW_X + cp.DSW_W, z0 - 30, f"{cp.DSW_W}mm", offset=12, fs=6.0, above=False, font=FONT)
 
-    # dimensions
-    draw_dim_h(ax, X0, X1, z1 + 40, f"{BW:.0f}mm", offset=15, fs=6.6, above=True, font=FONT)
-    draw_dim_v(ax, X0 - 62, z0, z1, f"{h:.0f}mm", offset=16, fs=6.6, right=False, font=FONT)
-    # clamp-row Z dimension (first riser)
-    if clamp_zs and risers:
-        cz_lo, cz_hi = min(clamp_zs), max(clamp_zs)
-        if cz_hi != cz_lo:
-            draw_dim_v(ax, X1 + 40, cz_lo, cz_hi, f"{cz_hi - cz_lo:.0f}mm", offset=16, fs=6.2, right=True, font=FONT)
+    # dimensions: board size + the clip-row span
+    draw_dim_h(ax, bx0, bx1, z0 - (80 if b["side"] == "near-upper" else 35), f"{bw:.0f}mm", offset=15, fs=6.6, above=False, font=FONT)
+    draw_dim_v(ax, bx0 - 165, z0, z1, f"{h:.0f}mm", offset=16, fs=6.6, right=False, font=FONT)
+    czs = [c["z"] for c in clips if c["vertical"]]
+    if czs and max(czs) != min(czs):
+        draw_dim_v(ax, bx1 + 45, min(czs), max(czs), f"{max(czs) - min(czs):.0f}mm", offset=16, fs=6.2, right=True, font=FONT)
 
-    ax.text((X0 + X1) / 2, z0 - mz - 42, title, ha="center", va="top",
+    wall = "film-plane wall" if b["ddir"] < 0 else "walkway wall"
+    ax.text((bx0 + bx1) / 2, z0 - 135, f"{b['name'].upper()} BOARD", ha="center", va="top",
             fontsize=9.5, fontweight="bold", color=C_OUT, zorder=10, **FONT)
-    ax.text((X0 + X1) / 2, z0 - mz - 78, subtitle, ha="center", va="top",
+    ax.text((bx0 + bx1) / 2, z0 - 190, f"{wall} · {len(b['brackets'])} L-brackets · {len(clips)} P-clips", ha="center", va="top",
             fontsize=6.8, color=C_DIM, zorder=10, **FONT)
 
 
 def draw_sheet1():
     fig = plt.figure(figsize=(20, 13))
     fig.patch.set_facecolor(C_BG)
-    # three panels, bottom-aligned; near-upper is taller so its axes box is taller
-    boxes = [(0.045, 0.20, 0.27, 0.52),
-             (0.365, 0.20, 0.27, 0.52),
-             (0.685, 0.20, 0.27, 0.72)]
-    for spec, box in zip(BOARDS, boxes):
-        ax = fig.add_axes(box)
+    # four panels at ONE scale (each axes box sized to its data range), bottom-aligned, grouped by wall
+    by = {b["side"]: b for b in BOARDS}
+    order = [by[s] for s in SHEET1_ORDER if s in by] + [b for b in BOARDS if b["side"] not in SHEET1_ORDER]
+    spans = [((b["x"][1] - b["x"][0]) + MX_L + MX_R, (b["z"][1] - b["z"][0]) + MZ_LO + MZ_HI) for b in order]
+    fw, fh, gap = 20.0, 13.0, 0.015                  # figure inches · gap between panels (figure fraction)
+    k = min(fw * (0.96 - gap * (len(order) - 1)) / sum(w for w, _ in spans), fh * 0.64 / max(h for _, h in spans))   # inches per mm
+    x = (1 - k * sum(w for w, _ in spans) / fw - gap * (len(order) - 1)) / 2
+    for b, (w, h) in zip(order, spans):
+        ax = fig.add_axes([x, 0.235, k * w / fw, k * h / fh])
         ax.set_facecolor(C_BG)
-        draw_board(ax, spec)
+        draw_board(ax, b)
+        x += k * w / fw + gap
 
-    # header
+    n_boards, n_brk, n_clips = board_totals()
     fig.text(0.5, 0.955, "PUMP-RUN SUPPORT BOARDS — BOARD ELEVATIONS", ha="center",
              fontsize=15, fontweight="bold", color=C_OUT, **FONT)
-    fig.text(0.5, 0.925, "Face-on (looking at the corridor side wall) · each board 18mm ply · X–Z · all dims in mm",
+    fig.text(0.5, 0.925, f"Face-on (looking at the corridor side wall) · {n_boards} boards, each 18mm ply · X–Z · all dims in mm",
              ha="center", fontsize=8.5, color=C_DIM, **FONT)
 
-    ax_n = fig.add_axes([0.045, 0.065, 0.91, 0.10]); ax_n.axis("off")
+    bw = BOARDS[0]["w"]
+    ax_n = fig.add_axes([0.045, 0.08, 0.91, 0.14]); ax_n.axis("off")
     draw_notes(ax_n, [
         "NOTES:",
-        "1. Board = 18mm exterior BC/ACX plywood, cut 399mm wide to fill the post window (X4705–5104); back face flush with the post wall-side face.",
-        "2. Each board carried on 4 steel L-brackets — one-piece 1×1×3/16 angle, TEK-screwed to the post inner faces (top + bottom) — see Sheet 2.",
-        "3. Risers clamped with cushioned 1/2\" loop clamps (P-clips, McMaster 3225T27) at the marked rows (" + f"{len(cp.SB_FAR_CLAMP_Z)} per riser on the far and near-lower boards; the near-upper board takes 4).",
-        "4. Steel tab = L-bracket landing leg (face-on); brackets set 35mm in from each board edge.",
+        f"1. Board = 18mm exterior BC/ACX plywood, cut {bw:.0f}mm long to fit the {X1 - X0:.0f}mm post window; back face flush with the post wall-side face. Routed windows (marked W×H) clear the valves and the P-01 → ACC-01 drop; positions on the Plywood Cut Sheets.",
+        f"2. {n_brk} steel L-brackets in all — one-piece 1×1×3/16 angle, {LH}mm long, TEK-screwed to the post inner faces, 35mm in from each board edge (the near-lower board's back-post lower bracket sits above its notch; the far-upper board's lower pair sits beside the IBC-2 pallet deck) — see Sheet 2.",
+        f"3. {n_clips} cushioned 1/2in loop clamps (P-clips, McMaster 3225T27) at the marked positions; pipes are drawn over their clamped length.",
+        f"4. Far-upper board: the Blue valve-station risers (BV-12 / BV-13 / BV-16 / BV-17 lanes + the X1 drop), each on its own standoff block; the X1 fill run rides just over its top edge on {len(by['far-upper']['run_clips'])} flush P-clips." if "far-upper" in by else "4. —",
         f"5. Near-upper board: drain-pump switches S-05 / S-03 — McMaster 8002K71 IP68 toggles through the cover of {cp.DSW_W}×{cp.DSW_H}×{cp.DSW_D:.0f}mm-deep McMaster 3831N13 IP68 boxes (cables in through 2 × M20 7310K53 glands in the bottom face), screwed to the ply beside the valve each one works with (S-05 level with BV-02, S-03 level with BV-07).",
-    ], 0.0, 1.0, 0.15, fs=7.2, title_fs=7.6, width=1.0, wrap=175, font=FONT)
+    ], 0.0, 1.0, 0.125, fs=7.0, title_fs=7.6, width=1.0, wrap=240, font=FONT)
 
     ax_tb = fig.add_axes([0.04, 0.008, 0.92, 0.045])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 1 OF {TOTAL_SHEETS}",
                 drawing_title="PUMP-RUN SUPPORT DETAIL",
-                subtitle="BOARD ELEVATIONS (far / near-lower / near-upper)",
+                subtitle="BOARD ELEVATIONS (" + " / ".join(b["name"] for b in order) + ")",
                 doc_id="TBS-001 · IBC Plumbing Corridor · #29",
-                scale_note="EACH PANEL TO SCALE — ALL DIMS IN mm", height=0.7)
+                scale_note="ALL PANELS ONE SCALE — ALL DIMS IN mm", height=0.7)
     _save(fig, "support-detail-sheet1.png")
 
 
@@ -212,8 +283,8 @@ def draw_flush_section(ax):
 
     # post (50.8 square, section — hatched steel)
     _rect(ax, px0, yd_back, S, S, C_STEEL, ec=C_OUT, lw=1.6, z=3, hatch="////")
-    ax.text(px0 + S / 2, yd_back + S / 2, "post\n50.8", ha="center", va="center",
-            fontsize=6.4, color="#2A2A2A", zorder=6, **FONT)
+    ax.text(px0 + 0.74 * S, yd_back + 0.8 * S, "post\n50.8", ha="center", va="center",
+            fontsize=6.4, color="#2A2A2A", zorder=6, bbox=LBL_BG, **FONT)
 
     # ply board (18mm), sits in the window (X ≥ X0), back face flush at yd_back
     _rect(ax, px1, yd_back, 150, EQT, C_PLY, ec=C_PLY_E, lw=1.6, z=3)
@@ -244,7 +315,7 @@ def draw_flush_section(ax):
 
     # callouts
     leader(ax, px1 + 3, yd_back + EQT - 3, X0 + 120, yd_post_far + 20,
-           f"screw leg {LT}mm thick\n(2× #14 TEK to post, SP2)", fs=6.0, color=C_OUT, ha="left", va="center", font=FONT, bbox=LBL_BG)
+           f"screw leg {LT}mm thick\n({TEK_PER_BRACKET}× #14 TEK to post, SP2)", fs=6.0, color=C_OUT, ha="left", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, px1 + LL - 4, yd_back - LT + 3, X0 + 120, yd_back - 40,
            f"landing leg {LL}mm\n(ply bolts here, SP1)", fs=6.0, color=C_OUT, ha="left", va="top", font=FONT, bbox=LBL_BG)
     leader(ax, bx, yd_back - LT + 1, px0 - 10, yd_back - 34,
@@ -320,29 +391,35 @@ def draw_sheet2():
     ax_clip = fig.add_axes([0.60, 0.50, 0.34, 0.38]); ax_clip.set_facecolor(C_BG)
     draw_pclip(ax_clip)
 
-    # schedule table
-    ax_t = fig.add_axes([0.05, 0.10, 0.52, 0.24]); ax_t.axis("off")
+    # schedule table — every row from support_board_specs()
+    n_boards, n_brk, n_clips = board_totals()
+    ax_t = fig.add_axes([0.05, 0.08, 0.48, 0.30]); ax_t.axis("off")
     ax_t.set_xlim(0, 1); ax_t.set_ylim(0, 1)
-    rows = [
-        ("ITEM", "QTY", "SIZE / MATERIAL"),
-        ("Support board", f"{len(BOARDS)}", f"18mm exterior BC/ACX ply, {BW:.0f}mm × ("
-         + " / ".join(f"{b[2][1] - b[2][0]:.0f}" for b in BOARDS) + ")mm"),
-        ("L-bracket", f"{4 * len(BOARDS)}", f"1×1×3/16in steel angle ({LL}mm leg, {LT}mm thick), {LH}mm long, 4 per board"),
-        ("P-clip (cushioned)", "39", '1/2" loop clamp, EPDM-lined (McMaster 3225T27)'),
+    rows = [("ITEM", "QTY", "SIZE / MATERIAL")]
+    for b in BOARDS:
+        nw = len(b["cutouts"])
+        rows.append((f"Support board — {b['name']}", "1",
+                     f"18mm exterior BC/ACX ply, {b['w']:.0f}mm × {b['z'][1] - b['z'][0]:.0f}mm; {len(b['brackets'])} L-brackets, "
+                     f"{len(board_clips(b))} P-clips" + (f", {nw} routed window{'s' if nw != 1 else ''}" if nw else "")))
+    rows += [
+        ("L-bracket", f"{n_brk}", f"1×1×3/16in steel angle ({LL}mm leg, {LT}mm thick), {LH}mm long"),
+        ("Bracket TEK screw", f"{TEK_PER_BRACKET * n_brk}", f"#14 × 1in HWH self-drilling, {TEK_PER_BRACKET} per bracket (SP2)"),
         ("Board mount screw", "—", "1/4-20 CSK machine screw + captive pronged tee-nut (SP1, board->bracket)"),
-        ("P-clip screw", "39", '#10 x 1" wood screw, one per clip (pipe restraint only — no tee-nut)'),
+        ("P-clip (cushioned)", f"{n_clips}", '1/2" loop clamp, EPDM-lined (McMaster 3225T27)'),
+        ("P-clip screw", f"{n_clips}", '#10 x 1" wood screw, one per clip (pipe restraint only — no tee-nut)'),
     ]
-    y = 0.94
+    y = 0.93
+    step = 0.86 / len(rows)
     ax_t.text(0.0, 1.0, "FABRICATION SCHEDULE", fontsize=8.6, fontweight="bold", color=C_OUT, **FONT)
-    cols = (0.0, 0.34, 0.44)
+    cols = (0.0, 0.30, 0.37)
     for i, (a, b, c) in enumerate(rows):
-        yy = y - i * 0.135
+        yy = y - i * step
         fw = "bold" if i == 0 else "normal"
-        ax_t.text(cols[0], yy, a, fontsize=7.2, fontweight=fw, color=C_OUT, va="top", **FONT)
-        ax_t.text(cols[1], yy, b, fontsize=7.2, fontweight=fw, color=C_OUT, va="top", **FONT)
-        ax_t.text(cols[2], yy, c, fontsize=7.2, fontweight=fw, color=C_DIM, va="top", **FONT)
+        ax_t.text(cols[0], yy, a, fontsize=7.0, fontweight=fw, color=C_OUT, va="top", **FONT)
+        ax_t.text(cols[1], yy, b, fontsize=7.0, fontweight=fw, color=C_OUT, va="top", **FONT)
+        ax_t.text(cols[2], yy, c, fontsize=7.0, fontweight=fw, color=C_DIM, va="top", **FONT)
         if i == 0:
-            ax_t.plot([0.0, 1.0], [yy - 0.055, yy - 0.055], color=C_OUT, lw=0.8)
+            ax_t.plot([0.0, 1.0], [yy - step * 0.55, yy - step * 0.55], color=C_OUT, lw=0.8)
 
     ax_nt = fig.add_axes([0.60, 0.14, 0.36, 0.30]); ax_nt.axis("off")
     draw_notes(ax_nt, [
@@ -364,5 +441,9 @@ def draw_sheet2():
 
 
 if __name__ == "__main__":
+    if "--check" in sys.argv:
+        problems = check_support_boards()
+        print("\n".join(problems) if problems else "support boards: parts.py in step")
+        sys.exit(1 if problems else 0)
     draw_sheet1()
     draw_sheet2()

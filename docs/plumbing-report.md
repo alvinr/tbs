@@ -249,7 +249,7 @@ bushing (hard elbow, then the flex jumper), crosses the cage rail and runs to th
 upper-far support board at the corridor front. X1 rises behind the panel, steps over the rear frame rail and drops
 to the station's fill tee; risers go up from it through **BV-16** (IBC-1) and **BV-17** (IBC-2) to the caps. The dip
 tubes come down through **BV-12** (IBC-1) and **BV-13** (IBC-2) into the draw tee, which drops to BV-01 and P-01.
-All five station risers share one plane, as close to the far board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. X1 crosses over the rear panel, steps out just far enough to pass the draw IBC-2 riser and runs along the far-upper board's corridor face, then steps back onto that plane and drops. The four valves sit side by side at hand height, each held by a P-clip 70mm below and above, clear of the valve body; the lanes are spaced so each valve's union nut clears the neighboring riser, BV-17 sits 90mm above BV-16, and BV-12 (nearest the corridor mouth) sits lowest, below BV-16, so it hides none of the valves behind it. BV-12 and BV-17 are fitted with the union at the top. All four
+All five station risers share one plane, as close to the far-upper board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. X1 crosses over the rear panel, steps out just far enough to pass the draw IBC-2 riser and runs along the far-upper board's corridor face, then steps back onto that plane and drops. The four valves sit side by side at hand height, each held by a P-clip 70mm below and above, clear of the valve body; the lanes are spaced so each valve's union nut clears the neighboring riser, BV-17 sits 90mm above BV-16, and BV-12 (nearest the corridor mouth) sits lowest, below BV-16, so it hides none of the valves behind it. BV-12 and BV-17 are fitted with the union at the top. All four
 have their handles pointing straight at the operator, closing toward −X (out toward the corridor mouth).
 The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
 confirmed on a measured tote.
@@ -393,18 +393,19 @@ between the IBC-frame front and rear side-posts, carried on **steel L-brackets**
 1×1×3/16 angle, one leg TEK-screwed to the post inner face, the ply bolted to the other — with the runs held to the
 board face by **cushioned P-clips** (1/2" EPDM-lined loop clamps). The board elevations and the L-bracket, P-clip and fabrication-schedule detail are Support Sheets 1 and 2 in [Appendix A](#appendix-a-fabrication-drawings).
 
-- **Corridor side walls** — one board per wall, each tall enough to carry a **third clamp row**
-  on its risers. The far (film-plane) side backs the DV-01
+- **Corridor side walls** — two boards per wall, a lower and an upper. Each lower board is tall enough
+  to carry a **third clamp row** on its risers. The far-lower (film-plane) board backs the DV-01
   recycle, P-02 discharge, and P-01→ACC-01 risers (3 clamp rows); the near-lower board carries the
   P-02 suction riser (BV-03) **and the P-01 suction riser (BV-01)**. Both valves stand 69mm off the
   board (two 1/2" elbows back to back) so they sit clear of the pipes on the board for hand access:
   the P-01 suction steps off below BV-01 and stays off up to the draw tee, with two clamps on deep
   blocks straddling the valve and its body bearing on a ply riser block; the P-02 riser jogs off just around BV-03 and back onto the board above it, the valve's lugged body
   bearing on a ply riser block (18mm offcuts) screwed to the board. The near-upper board carries BV-02 / BV-07
-  (P-05 / P-03 suction). Each riser is pulled flush onto its board plane, and the DV-01 recycle
-  line runs down the far board between DV-01 and IBC-3. The near-lower board reaches down past the
+  (P-05 / P-03 suction) and the S-05 / S-03 pump switches. The far-upper board backs the Blue valve-station
+  risers (§3.1), each clipped to it on its own standoff block, and the X1 fill run rides over its top edge. Each riser is pulled flush onto its board plane, and the DV-01 recycle
+  line runs down the far-lower board between DV-01 and IBC-3. The near-lower board reaches down past the
   IBC-3 tee, so the lower legs of the P-02 suction, the IBC-3 draw and the P-05 inlet clamp to it
-  below BV-03. Its bottom corner at the pump column is notched around the ACC-01 Blue outlet drop. The far
+  below BV-03. Its bottom corner at the pump column is notched around the ACC-01 Blue outlet drop. The far-lower
   board reaches down level with the pump-mount shirt's bottom; the P-01 → ACC-01 drop, which stands one full
   elbow off ACC-01's inlet port so the turn into it is a real elbow, passes through a closed slit at the pump
   column, so a strip of board below it ties the two halves together. Two P-clips hold the drop with the loop
@@ -433,11 +434,11 @@ board face by **cushioned P-clips** (1/2" EPDM-lined loop clamps). The board ele
 - **Filter skid** — the vertical skid runs (DV-02→F1, tray-sump→P-04, F3→SV-01) are pulled onto
   the backing panel and clamped, with the ACC-02 / SV-01 / DV-02-row horizontals held to the panel.
 
-The corridor ball valves (BV-01 / BV-03 on the lower boards, BV-02 / BV-07 on the upper board) sit
+The corridor ball valves (BV-01 / BV-03 on the near-lower board, BV-02 / BV-07 on the near-upper board) sit
 below the clamp row above them, square to their risers: BV-01 / BV-03 / BV-14 handles point −X toward the
-corridor mouth, BV-02 / BV-07 point into the corridor and close toward −X, clear of the S-05 / S-03 pump switches. Hardware: 3 side boards
-(cut from the corridor ply sheet), 12 angle L-brackets, and 46 cushioned 1/2"
-P-clips (§8).
+corridor mouth, BV-02 / BV-07 point into the corridor and close toward −X, clear of the S-05 / S-03 pump switches. Hardware: four side boards cut from the corridor ply sheet,
+with their angle L-brackets, TEK screws and cushioned 1/2" P-clips counted in the Support Sheet 2
+fabrication schedule (§8).
 
 ---
 
@@ -677,9 +678,9 @@ Shop drawings for the pump-run support boards (§4.3). The panels, pumps, filter
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| Support 1 | Pump-run support boards (far / near-lower / near-upper) | Board elevations: 18mm ply board sizes, L-bracket positions, P-clip rows per riser, and the S-05 / S-03 switch-box positions on the near-upper board |
+| Support 1 | Pump-run support boards (far-lower / far-upper / near-lower / near-upper) | Board elevations: 18mm ply board sizes, routed windows, L-bracket positions, every P-clip on its pipe, and the S-05 / S-03 switch-box positions on the near-upper board |
 | Support 2 | L-bracket mount + P-clip | Plan section of the L-bracket flush mount, the P-clip detail, and the fabrication schedule (boards, L-brackets, P-clips, screws) |
 
-![TBS-001 — Pump-Run Support Detail — Sheet 1: Board Elevations (far / near-lower / near-upper)](assets/support-detail-sheet1.png)
+![TBS-001 — Pump-Run Support Detail — Sheet 1: Board Elevations (far-lower / far-upper / near-lower / near-upper)](assets/support-detail-sheet1.png)
 
 ![TBS-001 — Pump-Run Support Detail — Sheet 2: L-bracket flush-mount section, P-clip detail, and fabrication schedule](assets/support-detail-sheet2.png)

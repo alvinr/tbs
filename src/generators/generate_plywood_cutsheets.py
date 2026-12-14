@@ -71,18 +71,23 @@ SPINE_W = _r5up(cwp.SPINE_X_END - cwp.BACK_X)                # 680  — overlay 
 SPINE_H = round(cwp.X1_TAB_Z1 - cwp.SPINE_Z0)                 # drain-riser UPPER spine blank height (to the top of its X1 riser tab)
 LOWSP_W = _r5dn(cwp.LOW_SPINE_X[1] - cwp.LOW_SPINE_X[0])        # drain-riser LOWER spine length
 LOWSP_H = round(cwp.LOW_SPINE_Z[1] - cwp.LOW_SPINE_Z[0])        # drain-riser LOWER spine height
-PUMPRUN_FAR_H = round(cwp.SB_FAR_Z[1] - cwp.SB_FAR_Z[0])       # 420
-PUMPRUN_NEAR_H = round(cwp.SB_NEAR_Z[1] - cwp.SB_NEAR_Z[0])    # 420
-PUMPRUN_UP_H = round(cwp.SB_NEAR_UP_Z[1] - cwp.SB_NEAR_UP_Z[0])  # 690
-PUMPRUN_FAR_UP_H = round(cwp.SB_FAR_UP_Z[1] - cwp.SB_FAR_UP_Z[0])  # Blue valve-station board
+SUPPORT_BOARDS = cwp.support_board_specs()                     # pump-run side boards — the 3D builder's own list
+PUMPRUN_H = {b["side"]: round(b["z"][1] - b["z"][0]) for b in SUPPORT_BOARDS}
 MOUTH_W = _r5dn(cwp.MOUTH_SPINE_X[1] - cwp.MOUTH_SPINE_X[0])     # mouth spine board length
 MOUTH_H = round(cwp.MOUTH_SPINE_Z[1] - cwp.MOUTH_SPINE_Z[0])      # mouth spine height (floor-standing)
 
 
-def _board_cuts(side):
+def _board_label(b):
+    return f"Pump-run side board ({b['tag']})"
+
+
+def _board_cuts(b):
     """A side board's routed valve windows, relative to the piece (u along its length, v up its height)."""
-    z0 = {"far": cwp.SB_FAR_Z, "near": cwp.SB_NEAR_Z, "near-upper": cwp.SB_NEAR_UP_Z, "far-upper": cwp.SB_FAR_UP_Z}[side][0]
-    return [(a0 - cwp.SB_X0, a1 - cwp.SB_X0, b0 - z0, b1 - z0) for a0, a1, b0, b1 in cwp.board_cutouts(side)]
+    return [(a0 - b["x"][0], a1 - b["x"][0], c0 - b["z"][0], c1 - b["z"][0]) for a0, a1, c0, c1 in b["cutouts"]]
+
+
+def _board_where(b):
+    return "#29 pump-run pipe support" + _cuts_note(_board_cuts(b))
 
 
 def _cuts_note(cuts):
@@ -93,8 +98,7 @@ def _cuts_note(cuts):
 # routed cutouts drawn on their piece in the nest (label -> [(u0, u1, v0, v1)])
 CUTOUTS = {"EP electrical backboard": [(max(a0, em.EP_PLY_X0) - em.EP_PLY_X0, min(a1, em.EP_PLY_X1) - em.EP_PLY_X0, b0 - em.EP_PLY_Z0,
                                        b1 - em.EP_PLY_Z0) for a0, a1, b0, b1 in em.ep_backing_notches()],
-           "Pump-run side board (far)": _board_cuts("far"), "Pump-run side board (near-lo)": _board_cuts("near"),
-           "Pump-run side board (near-hi)": _board_cuts("near-upper"), "Pump-run side board (far-hi)": _board_cuts("far-upper")}
+           **{_board_label(b): _board_cuts(b) for b in SUPPORT_BOARDS}}
 
 # ── EP electrical backboard — DERIVED from the electrical model's ply extents (single source: the
 #    gear-column geometry + a 12mm ply margin each side, matching generate_electrical_model.py).
@@ -115,12 +119,9 @@ GROUPS = [
             ("Drain-riser upper spine", SPINE_W, SPINE_H, 1, "X-port P-clip spine (P-05→X3 / P-03→X4 on its far face, the X1 fill beside them); stepped up at the rear-panel end into a tab for the X1 riser, top edge notched for the X1 check valve"),
             ("Drain-riser lower spine", LOWSP_W, LOWSP_H, 1, "IBC-4 draw riser + waste riser P-clip board (flush clips on its far face); cleated to the rear panel"),
             ("Drain-riser lower spine cleat", 2 * cwp.EQT, 100, len(cwp.LOW_SPINE_CLEAT_Z), "lower spine → rear panel cleats"),
-            ("Pump-run side board (far)", _BW, PUMPRUN_FAR_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (far)"])),
-            ("Pump-run side board (near-lo)", _BW, PUMPRUN_NEAR_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (near-lo)"])),
-            ("Pump-run side board (near-hi)", _BW, PUMPRUN_UP_H, 1, "#29 pump-run pipe support" + _cuts_note(CUTOUTS["Pump-run side board (near-hi)"])),
+            *((_board_label(b), _BW, PUMPRUN_H[b["side"]], 1, _board_where(b)) for b in SUPPORT_BOARDS),
             ("Mouth spine board", MOUTH_W, MOUTH_H, 1, f"corridor-mouth crossings (DV-01 waste + ACC-01 Blue outlet) P-clip board; stands on the floor sub-plate, cleated to the rear panel; 1 drilled Ø{2 * cwp.HOLE_R_PIPE:.0f} hole (P-02→ACC-02)"),
             ("Mouth spine rear cleat", cwp.MOUTH_CLEAT[0], cwp.MOUTH_CLEAT[1], 1, "mouth spine → rear panel cleat"),
-            ("Pump-run side board (far-hi)", _BW, PUMPRUN_FAR_UP_H, 1, "Blue valve-station risers (BV-12/13/16/17 + X1 drop)" + _cuts_note(CUTOUTS["Pump-run side board (far-hi)"])),
         ]),
         dict(key="corridor-panel-shirt-ply", stock=STOCK_8x4, pieces=[
             ("Pump-mount shirt", _YW, SHIRT_H, 1, f"backs pumps P-01..P-05 on the corridor panel (vertical column); {len(cwp.SHIRT_HOLES)} drilled clearance holes"),
@@ -169,7 +170,7 @@ _DERIVED = {PINHOLE_W, PINHOLE_HALF, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NE
             BA_PACK_W, BA_D,
             _YW, _BW, BACK_H, SHIRT_H, SPINE_W, SPINE_H, LOWSP_W, LOWSP_H,
             cwp.SHIRT_CLEAT_W, cwp.SHIRT_CLEAT_N * cwp.SHIRT_CLEAT_H,
-            PUMPRUN_FAR_H, PUMPRUN_NEAR_H, PUMPRUN_UP_H, PUMPRUN_FAR_UP_H, MOUTH_W, MOUTH_H, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W}
+            *PUMPRUN_H.values(), MOUTH_W, MOUTH_H, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W}
 
 CUT_MARGIN = 6       # saw kerf reserved between adjacent pieces (mm)
 FIT_TOL = 5          # plywood cut tolerance — a piece up to 5mm over a free rect still fits (a full-width

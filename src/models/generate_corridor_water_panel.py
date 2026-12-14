@@ -1306,80 +1306,125 @@ def mouth_spine():
     return "\n".join(p)
 
 
-def support_boards(sides=("far", "near", "near-upper", "far-upper")):
-    """The side-wall ply run-support boards + welded L-brackets + riser P-clips (#29).
+SB_SIDES = ("far", "near", "near-upper", "far-upper")   # the pump-run support boards, in build order
+SB_BRK_H = 50                                            # L-bracket height (a 50mm length of 1×1×3/16 angle)
 
-    `sides` selects which boards to emit (far / near / near-upper) so the construction
-    sequence can stage the FAR board on a later click; defaults to all (overview/water)."""
-    p = []
-    L, T, LH = STEEL_ANGLE_LEG, STEEL_ANGLE_T, 50   # 1×1×3/16 angle leg · thickness · bracket height
-    for side, wall_yd, ddir, (z0, z1), ryd, risers_x, clamp_z in (
-            ("far",  YD_FAR,  -1, SB_FAR_Z,  SB_RISER_YD_FAR,  SB_FAR_RISERS_X,  SB_FAR_CLAMP_Z),
-            ("near", YD_NEAR, +1, SB_NEAR_Z, SB_RISER_YD_NEAR, SB_NEAR_RISERS_X, SB_NEAR_CLAMP_Z),
+
+def _sb_clip(name, line, fluid, x, z, face, pipe, vertical, **kw):
+    return dict(name=name, line=line, fluid=fluid, x=x, z=z, face=face, pipe=pipe, vertical=vertical, kw=kw)
+
+
+def support_board_specs():
+    """The pump-run support boards as plain data — the ONE list the 3D (support_boards) is built from and the 2D
+    (support detail, plywood cut sheet) and the BOM check read.  Per board: side, wall Yd + direction, the ply's Yd
+    origin / back / corridor face, display name + cut-list tag, X and Z extent, cut width + thickness, routed cutouts, L-brackets
+    [(post X, direction, center Z)], and its P-clips: `clips` (the riser clamp rows), `extra_clips` (the rest
+    support_boards() builds) and `run_clips` (built with their pipe run in plumbing()), each
+    dict(name, line, fluid, x, z, face, pipe, vertical, kw) — the line it holds ("blue" / "brown" / "waste") + the
+    clip_on_block() arguments."""
+    specs = []
+    for side, wall_yd, ddir, (z0, z1), ryd, risers_x, clamp_z, line_of in (
+            ("far",  YD_FAR,  -1, SB_FAR_Z,  SB_RISER_YD_FAR,  SB_FAR_RISERS_X,  SB_FAR_CLAMP_Z,
+             lambda rx, cz: dict(zip(SB_FAR_RISERS_X, (("DV-01 recycle", "brown"), ("P-02 discharge", "brown"),
+                                                        ("P-01 → ACC-01", "blue"))))[rx]),
+            ("near", YD_NEAR, +1, SB_NEAR_Z, SB_RISER_YD_NEAR, SB_NEAR_RISERS_X, SB_NEAR_CLAMP_Z,
+             lambda rx, cz: dict(zip(SB_NEAR_RISERS_X, (("P-02 suction", "brown"), ("P-05 inlet", "brown"))))[rx]),
             # UPPER near board — two X4898 segments: BV-02 (P-05) Z1321-1481 + BV-07 (P-03) Z1721-1881.
             # 2 clip rows land on EACH segment (the 240mm gap between them carries no pipe).
             ("near-upper", YD_NEAR, +1, SB_NEAR_UP_Z, SB_RISER_YD_NEAR, (BV_FWD_X,),
-             tuple(z + o for z in (BV02_Z, BV07_Z) for o in (-VALVE_CLIP_OFF_H, VALVE_CLIP_OFF_H))),
-            ("far-upper", YD_FAR, -1, SB_FAR_UP_Z, None, (), ())):
-        if side not in sides:
-            continue
-        by = wall_yd - EQT if ddir < 0 else wall_yd        # ply origin Yd (flush with the wall-side post face)
-        back_yd = wall_yd                                   # ply back face = the post wall-side face
+             tuple(z + o for z in (BV02_Z, BV07_Z) for o in (-VALVE_CLIP_OFF_H, VALVE_CLIP_OFF_H)),
+             lambda rx, cz: ("BV-02 riser (P-05 suction)", "brown") if cz < (BV02_Z + BV07_Z) / 2 else ("BV-07 riser (P-03 suction)", "waste")),
+            ("far-upper", YD_FAR, -1, SB_FAR_UP_Z, None, (), (), None)):
         face_yd = wall_yd - EQT if ddir < 0 else wall_yd + EQT   # ply CORRIDOR face (clips attach here)
         wins = board_cutouts(side)
-        p.append(draw.ruby_box(f"Pump-run support board ({side}, 18mm ply)", SB_X0, by, z0, BW_CUT, EQT, z1 - z0,
-                               color=draw.C_PLY, cutouts=wins, hole_axis="y"))   # ONE sheet, valve windows routed out
+        brackets = []
         for px, xdir in ((SB_X0, +1), (SB_X1, -1)):        # front / back post inner face
             for bz in (z0 + 35, z1 - 35):
                 if side == "far-upper" and bz < SB_FAR_UP_BRK_Z0:
                     bz = SB_FAR_UP_BRK_Z0
                 if side == "near" and SB_NEAR_NOTCH[0] <= px and bz < SB_NEAR_NOTCH[3]:
                     bz = SB_NEAR_NOTCH[3] + 35          # back post: the board starts above the notch
-                # ONE piece of 1×1×3/16 angle: a leg flat on the post inner face (TEK-screwed, SP2) and a
-                # landing leg behind the ply back face (the ply bolts to it, SP1).
-                yc = back_yd + (T if ddir < 0 else -T)      # landing leg's outer face
-                sy = ddir                                    # from the corner toward the ply
-                prof = [(px, yc), (px + xdir * L, yc), (px + xdir * L, yc + sy * T), (px + xdir * T, yc + sy * T),
-                        (px + xdir * T, yc + sy * L), (px, yc + sy * L)]
-                p.append(draw.ruby_prism(f"Support L-bracket ({side}, 1×1×3/16 angle)", prof, bz - LH / 2, LH, color=draw.C_STEEL))
+                brackets.append((px, xdir, bz))
         # riser P-clips — one per riser at each clamp row, bridging the riser back to the board face
+        clips = []
         for rx in risers_x:
             z_lo, z_hi = RISER_Z_SPAN.get(rx, (-1e9, 1e9))
             for cz in clamp_z:
                 on_valve = any(wx0 - 20 < rx < wx1 + 20 and wz0 - 12 < cz < wz1 + 12 for wx0, wx1, wz0, wz1 in wins)
                 on_jog = rx == IBC3_TEE[0] and BV03_JOG_Z[0] - 25 <= cz <= BV03_JOG_Z[1] + 25   # off the board there
                 if z_lo + 25 <= cz <= z_hi - 25 and not on_valve and not on_jog:   # only where the riser runs, never on a valve
-                    p.append(clip_on_block(f"Riser P-clip ({side})", rx, cz, face_yd, ryd, True, flush_ok=SB_FLUSH_OK))
+                    clips.append(_sb_clip(f"Riser P-clip ({side})", *line_of(rx, cz), rx, cz, face_yd, ryd, True, flush_ok=SB_FLUSH_OK))
+        name, tag = {"far": ("far-lower", "far"), "near": ("near-lower", "near-lo"),
+                     "near-upper": ("near-upper", "near-hi"), "far-upper": ("far-upper", "far-hi")}[side]
+        specs.append(dict(side=side, name=name, tag=tag, wall_yd=wall_yd, ddir=ddir, by=wall_yd - EQT if ddir < 0 else wall_yd,
+                          back_yd=wall_yd, face_yd=face_yd, x=(SB_X0, SB_X0 + BW_CUT), z=(z0, z1), w=BW_CUT, t=EQT,
+                          cutouts=wins, brackets=brackets, risers_x=tuple(risers_x), clamp_z=tuple(clamp_z),
+                          clips=clips, extra_clips=[], run_clips=[]))
+    sb = {s["side"]: s for s in specs}
     # near board also backs the IBC-3 draw riser: BV-14 straddled at BV14_Z ± 50, one more row on the upper leg,
     # one on the lower leg below the −X jog
-    if "near" in sides:
-        for rx, cz in ((IBC3_DRAW_X, 820), (IBC3_DRAW_X, BV14_Z - VALVE_CLIP_OFF), (IBC3_DRAW_X, BV14_Z + VALVE_CLIP_OFF), (IBC3_LOW_X, 560),
-                       (IBC3_LOW_X, 410), (IBC3_TEE[0], 410), (P05_LIFT_X, 370)):   # lower legs, on the extended board under BV-03's jog
-            p.append(clip_on_block("Riser P-clip (near, IBC-3 draw)", rx, cz, YD_NEAR + EQT, SB_RISER_YD_NEAR, True, flush_ok=SB_FLUSH_OK))
-        p.append(mouth_spine())
-    if "far" in sides:                                # the P-01 -> ACC-01 drop in the far board's slit
-        for cz in SB_FAR_SLIT_CLIP_Z:
-            p.append(clip_on_block("Riser P-clip (far, slit)", PXC, cz, YD_FAR - EQT, acc_in()[1] + 2 * RP, True,
-                                   flush_ok=True, in_slot=True))
+    for line, rx, cz in (("IBC-3 draw", IBC3_DRAW_X, 820), ("IBC-3 draw", IBC3_DRAW_X, BV14_Z - VALVE_CLIP_OFF),
+                         ("IBC-3 draw", IBC3_DRAW_X, BV14_Z + VALVE_CLIP_OFF), ("IBC-3 draw", IBC3_LOW_X, 560),
+                         ("IBC-3 draw", IBC3_LOW_X, 410), ("P-02 suction", IBC3_TEE[0], 410),
+                         ("P-05 inlet", P05_LIFT_X, 370)):   # lower legs, on the extended board under BV-03's jog
+        sb["near"]["extra_clips"].append(_sb_clip("Riser P-clip (near, IBC-3 draw)", line, "brown", rx, cz, YD_NEAR + EQT, SB_RISER_YD_NEAR, True,
+                                                  flush_ok=SB_FLUSH_OK))
+    for cz in SB_FAR_SLIT_CLIP_Z:                     # the P-01 -> ACC-01 drop in the far board's slit
+        sb["far"]["extra_clips"].append(_sb_clip("Riser P-clip (far, slit)", "P-01 → ACC-01", "blue", PXC, cz, YD_FAR - EQT, acc_in()[1] + 2 * RP, True,
+                                                 flush_ok=True, in_slot=True))
     # far-upper board: the Blue valve-station risers, each on its own plane's standoff
-    if "far-upper" in sides:
-        for lane, rx in STN_X.items():
-            ryd = STN_YD[lane]
-            vz = STN_VALVE_ZS.get(lane)
-            zs = tuple(z for z in ((vz - VALVE_CLIP_OFF_H, vz + VALVE_CLIP_OFF_H) if vz else ())
-                       if z >= SB_FAR_UP_Z[0] + 20)   # a clip below the board's foot is dropped (BV-12 sits low)
-            for cz in zs + tuple(z for z in STN_CLIP_ZS if not vz or abs(z - vz) > 100):
-                # tab away from a neighbor lane's valve at this height (the tab reaches ~35mm along X)
-                near = [(STN_X[o] - rx, oz) for o, oz in STN_VALVE_ZS.items() if o != lane and abs(STN_X[o] - rx) < 80 and abs(oz - cz) < 70]
-                if any(d > 0 for d, _ in near) and any(d < 0 for d, _ in near):   # valves both sides: step past them
-                    cz = (max(oz for _, oz in near) + 70) if cz > (vz or cz) else (min(oz for _, oz in near) - 70)
-                    near = []
-                tb = -1 if any(d > 0 for d, _ in near) else 1
-                p.append(clip_on_block(f"Station riser P-clip ({lane})", rx, cz, YD_FAR - EQT, ryd, True, tab=tb))
+    for lane, rx in STN_X.items():
+        ryd = STN_YD[lane]
+        vz = STN_VALVE_ZS.get(lane)
+        zs = tuple(z for z in ((vz - VALVE_CLIP_OFF_H, vz + VALVE_CLIP_OFF_H) if vz else ())
+                   if z >= SB_FAR_UP_Z[0] + 20)   # a clip below the board's foot is dropped (BV-12 sits low)
+        for cz in zs + tuple(z for z in STN_CLIP_ZS if not vz or abs(z - vz) > 100):
+            # tab away from a neighbor lane's valve at this height (the tab reaches ~35mm along X)
+            near = [(STN_X[o] - rx, oz) for o, oz in STN_VALVE_ZS.items() if o != lane and abs(STN_X[o] - rx) < 80 and abs(oz - cz) < 70]
+            if any(d > 0 for d, _ in near) and any(d < 0 for d, _ in near):   # valves both sides: step past them
+                cz = (max(oz for _, oz in near) + 70) if cz > (vz or cz) else (min(oz for _, oz in near) - 70)
+                near = []
+            tb = -1 if any(d > 0 for d, _ in near) else 1
+            sb["far-upper"]["extra_clips"].append(_sb_clip(f"Station riser P-clip ({lane})", lane, "blue", rx, cz, YD_FAR - EQT, ryd, True, tab=tb))
+    for cx in X1_OVER_CLIP_XS:   # the X1 crossing rides the far-upper board's top edge (emitted with the run, plumbing())
+        sb["far-upper"]["run_clips"].append(_sb_clip("X1 crossing P-clip (far-upper)", "X1 fill", "blue", cx, X1_CROSS_Z, YD_FAR - EQT, X1_OVER_YD, False,
+                                                     tab=-1, flush_ok=True))
     # near-upper board also backs two HORIZONTALS: P-05-inlet brown (Z1300) + P-03 grey (Z1902)
-    if "near-upper" in sides:
-        for hx, hz in ((PXC - 24, 1300), (PXC + 36, 1300), (PXC - 39, 1902)):
-            p.append(clip_on_block("Horizontal P-clip (near-upper)", hx, hz, YD_NEAR + EQT, SB_RISER_YD_NEAR, False, flush_ok=SB_FLUSH_OK))
+    for line, fluid, hx, hz in (("P-05 inlet", "brown", PXC - 24, 1300), ("P-05 inlet", "brown", PXC + 36, 1300),
+                                ("P-03 suction", "waste", PXC - 39, 1902)):
+        sb["near-upper"]["extra_clips"].append(_sb_clip("Horizontal P-clip (near-upper)", line, fluid, hx, hz, YD_NEAR + EQT, SB_RISER_YD_NEAR, False, flush_ok=SB_FLUSH_OK))
+    return specs
+
+
+def support_boards(sides=SB_SIDES):
+    """The side-wall ply run-support boards + TEK-screwed L-brackets + riser P-clips (#29), built from
+    support_board_specs().
+
+    `sides` selects which boards to emit (far / near / near-upper / far-upper) so the construction
+    sequence can stage the FAR boards on a later click; defaults to all (overview/water)."""
+    p = []
+    L, T = STEEL_ANGLE_LEG, STEEL_ANGLE_T            # 1×1×3/16 angle leg · thickness
+    sb = {s["side"]: s for s in support_board_specs() if s["side"] in sides}
+    for s in sb.values():
+        side, ddir, back_yd, (z0, z1) = s["side"], s["ddir"], s["back_yd"], s["z"]
+        p.append(draw.ruby_box(f"Pump-run support board ({side}, 18mm ply)", SB_X0, s["by"], z0, s["w"], s["t"], z1 - z0,
+                               color=draw.C_PLY, cutouts=s["cutouts"], hole_axis="y"))   # ONE sheet, valve windows routed out
+        for px, xdir, bz in s["brackets"]:
+            # ONE piece of 1×1×3/16 angle: a leg flat on the post inner face (TEK-screwed, SP2) and a
+            # landing leg behind the ply back face (the ply bolts to it, SP1).
+            yc = back_yd + (T if ddir < 0 else -T)      # landing leg's outer face
+            sy = ddir                                    # from the corner toward the ply
+            prof = [(px, yc), (px + xdir * L, yc), (px + xdir * L, yc + sy * T), (px + xdir * T, yc + sy * T),
+                    (px + xdir * T, yc + sy * L), (px, yc + sy * L)]
+            p.append(draw.ruby_prism(f"Support L-bracket ({side}, 1×1×3/16 angle)", prof, bz - SB_BRK_H / 2, SB_BRK_H, color=draw.C_STEEL))
+        for c in s["clips"]:
+            p.append(clip_on_block(c["name"], c["x"], c["z"], c["face"], c["pipe"], c["vertical"], **c["kw"]))
+    for side in ("near", "far", "far-upper", "near-upper"):
+        if side in sb:
+            for c in sb[side]["extra_clips"]:
+                p.append(clip_on_block(c["name"], c["x"], c["z"], c["face"], c["pipe"], c["vertical"], **c["kw"]))
+            if side == "near":
+                p.append(mouth_spine())
     return "\n".join(p)
 
 
@@ -1734,8 +1779,8 @@ def drains_ports(sump_on_skid=False, tote_side=None):
     for cz in X1_RISE_CLIP_ZS:   # the X1 riser clamps flush to the upper spine's riser tab
         p.append(clip_on_block("X1 riser spine P-clip", X1_RISE_X, cz, SPINE_FACE_NEAR + EQT, ty, True, flush_ok=True))
     p.append(clip_on_block("X1 spine P-clip", X1_TAB_CLIP_X, X1_CROSS_Z, SPINE_FACE_NEAR + EQT, ty, False, tab=-1, flush_ok=True))
-    for cx in X1_OVER_CLIP_XS:
-        p.append(clip_on_block("X1 crossing P-clip (far-upper)", cx, X1_CROSS_Z, YD_FAR - EQT, X1_OVER_YD, False, tab=-1, flush_ok=True))
+    for c in next(s for s in support_board_specs() if s["side"] == "far-upper")["run_clips"]:   # X1 crossing on the far-upper board
+        p.append(clip_on_block(c["name"], c["x"], c["z"], c["face"], c["pipe"], c["vertical"], **c["kw"]))
     p.append(tee("X1 fill tee", x2r, fy, STN_TEE_Z, run="x", branch="z+"))
     fill2 = [(x2r, fy, STN_TEE_Z), (x2r, fy, X1_HI_Z)]
     fill2_tote = [(x2r, c2y, X1_HI_Z), (c2x, c2y, X1_HI_Z), (c2x, c2y, c2t + CAP_BUSH_H)]

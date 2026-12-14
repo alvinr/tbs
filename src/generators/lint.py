@@ -1397,6 +1397,14 @@ def gate_transport_swing() -> tuple[bool, list[str]]:
     return (not msgs), (msgs or ["the 56-degree transport swing clears every fixed near-wall part"])
 
 
+def gate_support_boards() -> tuple[bool, list[str]]:
+    """The pump-run support boards are built from ONE list (corridor-panel support_board_specs()); the 2D sheets and the
+    plywood cut sheet read it, and this checks parts.py's board / bracket / TEK / clip quantities still match it."""
+    import generate_support_detail as sd
+    probs = sd.check_support_boards()
+    return (not probs), (probs or ["support boards: 3D spec, 2D sheets and parts.py agree"])
+
+
 GATES = [
     ("diagrams authored in mm (no canvas scale factor)", gate_diagram_mm_native),
     ("model --send only into its own SketchUp doc; no scripted .skp save", gate_send_guard),
@@ -1426,6 +1434,7 @@ GATES = [
     ("hand-typed money only goes down (raw $ ratchet)", gate_money_ratchet),
     ("external power panel face layout: 3D + Sheets 6/8 == PP_* (one source)", gate_power_panel_layout),
     ("transport swing (hinged panel + drum, 56 deg) clears fixed near-wall parts", gate_transport_swing),
+    ("pump-run support boards: 3D spec == 2D sheets == parts.py quantities", gate_support_boards),
 ]
 WARNINGS = [
     ("facts-registry agreement", warn_facts),

@@ -342,6 +342,8 @@ FP_ZBAR_SCREW_Z        = (55, 97, 139)  # green bar → spacer: 3× M6 flat-head
 # 4 SHORT STUB axles (Ø SKATE_AXLE_OD) at ±SKATE_ROLLER_SP/2 (Yd) × 2 rows (load / keeper).
 FP_J1_SCREW_Z = (10, 32, 74)    # J1: 3× M8 in ONE column on the bar centreline, from the spacer bottom (mm) — between the M6 bar screws, clear of the plate's lower axle row
 FP_ZLOCK_OFFSET = 11   # Z-lock stud offset from the green bar centreline (toward the pinhole), clear of the Ø12 M6 bar-screw heads (mm)
+FP_ZLOCK_Y      = 16   # Z-lock M6 tap from the Z carriage's front face (mm, whole) — lands ~11mm off the green bar centreline
+FP_XLOCK_FROM_FILM = 29  # X-lock M6 tap from the X carriage's film-side face (mm, whole) — on the purple bar's centre (29.1)
 # Corner U-joint mount — LASER/WATERJET-CUT ¼in 304 FLAT L-GUSSET, lying flat on the film-frame back,
 # both arms coplanar in the frame plane (parts.py corner-l-plate; was a press-brake 6×8 L-plate until
 # 2026-09-05, then a stock 4×4×¼ bent ANGLE until 2026-10-21 — the bent leg fouled the cross-slide/carriage

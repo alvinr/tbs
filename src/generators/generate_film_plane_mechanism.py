@@ -40,7 +40,7 @@ from tbs_drawing import (leader, draw_notes, draw_dim_h, draw_dim_v,
                          fmt_num, fmt_mm, fmt_dia, fmt_in, fmt_stock)
 from tbs_constants import (XSLIDE_CARR_H, XSLIDE_X_NOTCH_D, FP_HANGER_BOLT_X, FP_CLEVIS_BOLT_H,
                            FP_J1_COL_X, FP_LIFT_L_W, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, RWK_ARM_TOP, RWK_X_R,
-                           FP_ZLOCK_OFFSET, FP_J1_SPACER_W)
+                           FP_ZLOCK_OFFSET, FP_LOCK_LEVER_HUB_D, FP_ZLOCK_Y, FP_XLOCK_FROM_FILM, FP_J1_SPACER_W)
 
 # ── Palette (white engineering style) ────────────────────────────────────────
 GRID    = "#FFFFFF"   # container interior (white)
@@ -2640,6 +2640,16 @@ def sheet_f5():
     zslot = abs(zc[8]["notch"][2] - zc[8]["notch"][0])       # open slot across X: edge-on green bar + one pad
     lbl_offset = 6
     HID = dict(color=OUT, lw=0.6, ls=(0, (2, 1.5)), zorder=5)
+    xlock_z = FP_XLOCK_FROM_FILM                                   # X lock: M6 through the front wall, on the purple bar (film side = z 0 here)
+    zlock_y = FP_ZLOCK_Y                                           # Z lock: M6 through the inboard wall, off the green bar centreline
+    zlock_e = FP_LOCK_LEVER_HUB_D / 2 + 3                          # … and this far from the lever-side end face
+
+    def m6_thru(ax, u, v0, v1, horiz=False):                 # M6 tapped THRU a wall, side view (hidden)
+        for du in (-2.5, 2.5, -3.0, 3.0):
+            if horiz:
+                ax.plot([v0, v1], [u + du] * 2, **HID)
+            else:
+                ax.plot([u + du] * 2, [v0, v1], **HID)
 
     def tapped_hidden(ax, x, y_face, sgn, horiz=False):      # M5 blind tap, side view (hidden): Ø4.2 drill 12 deep + 118° tip, Ø5 thread 10 deep
         r_d, r_t, d_d, d_t = 2.1, 2.5, 12, 10
@@ -2659,7 +2669,7 @@ def sheet_f5():
         ax.plot([L / 2] * 2, [-6, D + 6], color=DIM, lw=0.5, ls=(0, (6, 2, 1, 2)), zorder=4)
         for dx in (-FP_HANGER_BOLT_X, FP_HANGER_BOLT_X):
             tapped_hidden(ax, L / 2 + dx, nf, -1)            # the M5 axis runs along Y, in this view's plane
-        draw_dim_h(ax, 0, L, -10, fmt_mm(L), fs=5.6, font=FONT, above=False, offset=lbl_offset)
+        draw_dim_h(ax, 0, L, -38, fmt_mm(L), fs=5.6, font=FONT, above=False, offset=lbl_offset)
         draw_dim_v(ax, -10, 0, D, fmt_mm(D), fs=5.6, font=FONT, offset=lbl_offset)
         draw_dim_h(ax, (L - FP_HANGER_W) / 2, (L + FP_HANGER_W) / 2, D + 8, f"NOTCH {fmt_mm(FP_HANGER_W)}", fs=5.4, font=FONT, offset=lbl_offset)
         draw_dim_v(ax, L + 10, 0, sy0, "", fs=5.2, font=FONT, offset=lbl_offset, right=True)
@@ -2667,23 +2677,37 @@ def sheet_f5():
         draw_dim_v(ax, L + 10, sy0, sy0 + slot_w, f"SLOT {fmt_mm(slot_w)}", fs=5.2, font=FONT, offset=lbl_offset, right=True)
         draw_dim_v(ax, L + 10, nf, D, fmt_mm(D - nf), fs=5.4, font=FONT, offset=lbl_offset, right=True)
         draw_dim_v(ax, L + 30, 0, nf, fmt_mm(nf), fs=5.2, font=FONT, offset=lbl_offset, right=True)
-        draw_dim_h(ax, L / 2 - FP_HANGER_BOLT_X, L / 2 + FP_HANGER_BOLT_X, nf - 22, f"{fmt_mm(2 * FP_HANGER_BOLT_X)} (±{fmt_mm(FP_HANGER_BOLT_X)} on CL)",
-                   fs=5.2, font=FONT, above=False, offset=lbl_offset)
-        leader(ax, L / 2 + FP_HANGER_BOLT_X + 2.1, nf - 6, L + 8, -20, "2× M5 × 10 deep (Ø4.2 drill × 12)\nin the notch floor, hidden — hanger screws", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
-        leader(ax, 6, sy0 + slot_w / 2, -6, -D, "through-slot for the purple bar (dashed):\nbar + UHMW pad each face; gib on the film-side edge (F4)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        draw_dim_h(ax, L / 2 - FP_HANGER_BOLT_X, L / 2 + FP_HANGER_BOLT_X, -12, f"{fmt_mm(2 * FP_HANGER_BOLT_X)} (±{fmt_mm(FP_HANGER_BOLT_X)} on CL)",
+                   fs=5.0, font=FONT, above=False, offset=lbl_offset)
+        draw_dim_h(ax, 0, L / 2 - FP_HANGER_BOLT_X, -12, fmt_mm(L / 2 - FP_HANGER_BOLT_X), fs=5.0, font=FONT, above=False, offset=lbl_offset)
+        for x in (L / 2 - FP_HANGER_BOLT_X, L / 2 + FP_HANGER_BOLT_X):
+            ax.plot([x, x], [nf - 12, -12], **WIT)
+        draw_dim_v(ax, L / 2 + FP_HANGER_BOLT_X + 6, nf - 12, nf, "12mm", fs=4.6, font=FONT, offset=4, right=True)
+        m6_thru(ax, L / 2, 0, sy0)
+        draw_dim_h(ax, 0, L / 2, -24, fmt_mm(L / 2), fs=5.2, font=FONT, above=False, offset=lbl_offset)
+        leader(ax, L / 2 + 3, sy0 / 2, L + 8, -30, "M6 tapped THRU the front wall, on CL\n(X lock — Views A + B)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, L / 2 + FP_HANGER_BOLT_X + 2.1, nf - 6, L + 8, D + 30, "2× M5 × 10 deep (Ø4.2 drill × 12)\nin the notch floor, hidden — hanger screws", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, 6, sy0 + slot_w / 2, -6, -D - 14, "through-slot for the purple bar (dashed):\nbar + UHMW pad each face; gib on the film-side edge (F4)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
 
     def xelev(ax):                                           # X carriage, end view looking along the purple bar (Y across, Z up)
         _outline(ax, [(0, 0), (D, 0), (D, H), (0, H)])
         ax.add_patch(plt.Rectangle((sy0, sz0), slot_w, slot_h, fc="white", ec=OUT, lw=1.0, zorder=4))
         ax.add_patch(plt.Rectangle((nf, 0), D - nf, H, fc="none", ec=OUT, lw=0.8, ls=(0, (4, 2)), zorder=4))
         tapped_hidden(ax, bolt_z, nf, -1, horiz=True)
+        draw_dim_h(ax, nf - 12, nf, bolt_z + 8, "12mm", fs=4.6, font=FONT, offset=3)
+        draw_dim_h(ax, nf - 10, nf, bolt_z - 8, "10mm", fs=4.6, font=FONT, above=False, offset=3)
+        leader(ax, nf - 6, bolt_z - 2.5, D * 0.3, -24, "M5 × 10mm thread, Ø4.2 drill × 12mm (118° tip)", ha="center", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        m6_thru(ax, xlock_z, 0, sy0, horiz=True)
+        draw_dim_v(ax, -24, 0, xlock_z, fmt_mm(xlock_z), fs=5.2, font=FONT, offset=lbl_offset)
+        ax.plot([-24, 0], [xlock_z] * 2, **WIT)
+        leader(ax, sy0 / 2, xlock_z + 3.5, 8, H + 14, f"M6 tapped THRU ({fmt_mm(sy0)} wall)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         draw_dim_v(ax, -10, 0, H, fmt_mm(H), fs=5.6, font=FONT, offset=lbl_offset)
         draw_dim_v(ax, D + 10, 0, sz0, fmt_mm(sz0), fs=5.2, font=FONT, offset=lbl_offset, right=True)
         draw_dim_v(ax, D + 10, sz0, sz0 + slot_h, f"SLOT {fmt_mm(slot_h)}", fs=5.2, font=FONT, offset=lbl_offset, right=True)
         draw_dim_v(ax, D + 10, sz0 + slot_h, H, fmt_mm(H - sz0 - slot_h), fs=5.2, font=FONT, offset=lbl_offset, right=True)
         draw_dim_v(ax, D + 32, 0, bolt_z, f"{fmt_mm(bolt_z)} (M5 row)", fs=5.0, font=FONT, offset=lbl_offset, right=True)
         draw_dim_h(ax, 0, D, -10, fmt_mm(D), fs=5.6, font=FONT, above=False, offset=lbl_offset)
-        leader(ax, (nf + D) / 2, H * 0.8, D * 0.7, H + 14, "notch (dashed) runs the full height", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, (nf + D) / 2, H * 0.8, D * 0.9, H + 24, "notch (dashed) runs the full height", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
 
     def zplan(ax):                                           # Z carriage, plan: X across (open face at x=0, outboard at left), Y up
         lt, lw_, lc = FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR
@@ -2701,6 +2725,10 @@ def sheet_f5():
         draw_dim_v(ax, XL - 16, 0, zd, fmt_mm(zd), fs=5.6, font=FONT, offset=lbl_offset)
         draw_dim_v(ax, zw + 10, 0, gy0, fmt_mm(gy0), fs=5.2, font=FONT, offset=lbl_offset)
         draw_dim_v(ax, zw + 10, gy0, gy0 + bw, fmt_mm(bw), fs=5.2, font=FONT, offset=lbl_offset)
+        m6_thru(ax, zlock_y, zslot, zw, horiz=True)
+        draw_dim_v(ax, XL - 28, 0, zlock_y, fmt_mm(zlock_y), fs=5.0, font=FONT, offset=lbl_offset)
+        ax.plot([XL - 28, zw], [zlock_y] * 2, **WIT)
+        leader(ax, (zslot + zw) / 2, zlock_y - 3.5, zw + 6, -14, "M6 tapped THRU the inboard wall\n(Z lock, View D)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, zslot / 2, gy0 + bw * 0.9, 26, zd + 12, "C toward the J1 spacer: green bar edge-on\n+ UHMW pad; lips hook behind its edges", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         jy = sp["purple"][2] - zc[2]                         # purple bar's front face, from the carriage front face
         ax.add_patch(plt.Rectangle((zw, jy), 28, bt, fc="none", ec=OUT, lw=0.8, ls=(0, (4, 2)), zorder=4))
@@ -2708,8 +2736,20 @@ def sheet_f5():
             ax.add_patch(Polygon([(zw, fy), (zw + J2_FILLET, fy), (zw, fy + sgn * J2_FILLET)], closed=True, fc=OUT, ec=OUT, lw=0.5, zorder=5))
         draw_dim_v(ax, zw + 40, 0, jy, fmt_mm(jy), fs=5.2, font=FONT, offset=lbl_offset)
         draw_dim_v(ax, zw + 40, jy, jy + bt, fmt_in(bt), fs=5.2, font=FONT, offset=lbl_offset)
-        leader(ax, zw + J2_FILLET / 3, jy - J2_FILLET / 3, zw + 30, -16,
+        leader(ax, zw + J2_FILLET / 3, jy - J2_FILLET / 3, zw + 6, -40,
                f"J2: purple bar end butts the inboard\nface, {J2_FILLET}mm fillet weld ALL ROUND\n(dashed bar, F4)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+
+    def zside(ax):                                           # Z carriage, inboard face (Y across, Z up): overall size + the Z-lock tap
+        _outline(ax, [(0, 0), (zd, 0), (zd, zh), (0, zh)])
+        ax.add_patch(plt.Rectangle((gy0, 0), bw, zh, fc="none", ec=OUT, lw=0.6, ls=(0, (4, 2)), zorder=4))   # green-bar slot behind
+        _hole(ax, zlock_y, zh - zlock_e, 2.5)
+        ax.plot([zlock_y] * 2, [zh - zlock_e, -12], **WIT); ax.plot([zlock_y, zd + 10], [zh - zlock_e] * 2, **WIT)
+        draw_dim_h(ax, 0, zd, -26, fmt_mm(zd), fs=5.6, font=FONT, above=False, offset=lbl_offset)
+        draw_dim_h(ax, 0, zlock_y, -12, fmt_mm(zlock_y), fs=5.0, font=FONT, above=False, offset=lbl_offset)
+        draw_dim_v(ax, -10, 0, zh, fmt_mm(zh), fs=5.6, font=FONT, offset=lbl_offset)
+        draw_dim_v(ax, zd + 10, zh - zlock_e, zh, fmt_mm(zlock_e), fs=5.0, font=FONT, offset=lbl_offset, right=True)
+        leader(ax, zlock_y + 2, zh - zlock_e + 2, zd * 0.5, zh + 14, "M6 THRU (Z lock)", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        ax.text(gy0 + bw / 2, zh / 2, "green-bar slot\n(behind, dashed)", ha="center", va="center", fontsize=4.6, color=DIM, **FONT)
 
     film_wall = sz0
     notes = [
@@ -2720,19 +2760,20 @@ def sheet_f5():
         f"2. Through-slot {fmt_num(slot_w)} × {fmt_mm(slot_h)} (+0.1/0) for the purple X way ({fmt_in(bt)} × {fmt_in(bw)} 304 flat) + a UHMW pad on each face + the gib on its "
         f"film-side edge: {fmt_mm(sy0)} from the front face; in Z the wall under the gib is {fmt_mm(film_wall)}.",
         f"3. Z carriage: {fmt_num(zw + FP_ZKEEP_CLR + FP_ZKEEP_LIP_T)} × {fmt_num(zd)} × {fmt_mm(zh)}, a C (T-slot) wrapping the edge-on green Z way: "
-        f"{fmt_mm(FP_ZKEEP_LIP_T)} lips reach {fmt_mm(FP_ZKEEP_LIP_W)} behind its edges, {fmt_mm(FP_ZKEEP_CLR)} clear of its back, so it can't lift off "
-        f"(the lock lever clamps against them). The plain J1 spacer ({fmt_in(FP_J1_SPACER_W)} bar, F4 View F) runs between the lips. The lock stud sits {FP_ZLOCK_OFFSET}mm off the bar centreline, clear of the bar screws. Slide it on from the bar's free end.",
+        f"{fmt_mm(FP_ZKEEP_LIP_T)} lips reach {fmt_mm(FP_ZKEEP_LIP_W)} behind its edges with {fmt_mm(FP_ZKEEP_CLR)} running clearance off its back — the pad carries the "
+        f"load, the lips only catch the bar if the carriage tries to lift off, so they never drag (the lock lever pulls the bar onto them). The plain J1 spacer ({fmt_in(FP_J1_SPACER_W)} bar, F4 View F) runs between the lips. The lock stud sits {FP_ZLOCK_OFFSET}mm off the bar centreline, clear of the bar screws. Slide it on from the bar's free end.",
         f"4. J2 — the purple X way is WELDED to the Z carriage: the bar end butts the carriage's inboard face square, {J2_FILLET}mm TIG fillet all round "
         "(308L filler). Weld first, then finish the green-way slot and check the bar square to it (±0.2mm over its length). "
         "No bolts: the carriage is too narrow to take any, and a lap tongue would block the X carriage's rest position. Weld stress 23 MPa at the full-length lever (safety factor 7, 3.6 at 2× dynamic).",
-        "5. LOCKS: M6 tapped through the X carriage FRONT wall onto the purple way (centered on the bar), and through the Z carriage INBOARD wall "
-        "onto the green way (mid-height) — tapped on EVERY carriage (identical parts), but only BL X, BL Z and BR Z take an M6 clamping lever (locks C2). Set the pose, then lock; the gibs only drag.",
+        f"5. LOCKS: M6 tapped through the X carriage FRONT wall onto the purple way (on CL, centered on the bar — Views A/B), and through the Z carriage INBOARD wall "
+        f"onto the green way ({fmt_mm(FP_ZLOCK_Y)} from its front face, {fmt_mm(zlock_e)} from the lever-side end face — Views C/D) — tapped on EVERY carriage (identical parts), but only BL X, BL Z and BR Z take an M6 clamping lever (locks C2). Set the pose, then lock; the gibs only drag.",
         "6. Break all edges 0.5mm. General tolerance ±0.2mm; slot widths +0.1/−0mm over the pads. Corner = TL shown; the other three are identical (mirror the notch side for R corners).",
     ]
     _fab_sheet("F5", "film-plane-f5.png", "X (swing) + Z (tilt) carriages — notched X block, open-U Z block, slots, M5 + J2 weld",
-               [([0.04, 0.40, 0.36, 0.52], (-30, L + 70), (-30, D + 40), "A — X CARRIAGE, PLAN (notch at the back)", xplan),
-                ([0.38, 0.40, 0.28, 0.52], (-25, D + 60), (-25, H + 30), "B — X CARRIAGE, END VIEW (along the purple bar)", xelev),
-                ([0.65, 0.40, 0.28, 0.52], (-46, zw + 70), (-48, zd + 34), "C — Z CARRIAGE, PLAN + J2 WELD", zplan)], notes)
+               [([0.02, 0.40, 0.30, 0.52], (-30, L + 80), (-56, D + 40), "A — X CARRIAGE, PLAN (notch at the back)", xplan),
+                ([0.31, 0.40, 0.22, 0.52], (-40, D + 60), (-30, H + 34), "B — X CARRIAGE, END VIEW (along the purple bar)", xelev),
+                ([0.52, 0.40, 0.25, 0.52], (-58, zw + 70), (-48, zd + 34), "C — Z CARRIAGE, PLAN + J2 WELD", zplan),
+                ([0.78, 0.40, 0.20, 0.52], (-22, zd + 30), (-40, zh + 26), "D — Z CARRIAGE, INBOARD FACE (lever end up)", zside)], notes)
 
 def sheet_f6():
     """X-carriage hanger plate — 3/8in 304, Ø13 clearance hole for the rod-end shank at the joint end, 2× countersunk M5 at the carriage end."""

@@ -1451,7 +1451,7 @@ def sheet_e9():
     draw_dim_h(ax2, mx + MAG_INSET, mx + MAG_INSET + MAG_SPACING, mz + 30, f"{MAG_SPACING}mm", fs=6, font=FONT)
     draw_dim_v(ax2, -48, mz - MAG_INSET - 2 * MAG_SPACING, mz - MAG_INSET - MAG_SPACING, f"{MAG_SPACING}mm", fs=6, font=FONT)
     draw_dim_h(ax2, -30, mx, 70, f"{edge_x:g}mm", fs=6, font=FONT)
-    leader(ax2, 300, -200, 330, -260, "muslin (cut to the tray)", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax2, 300, -200, 330, -260, f"muslin (cut to the frame less {MUSLIN_FRAME_INSET}mm a side)", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax2, 400, mz - MAG_TAPE_W / 2 + MAG_TAPE_OUT, 420, mz + 40, "strip under the muslin edge", fs=6, font=FONT, bbox=LBL_BG)
     leader(ax2, 0, -400, 40, -420, "frame edge / ACM", fs=6, font=FONT, bbox=LBL_BG)
     ax2.text(250, 88, "VIEW B — TOP-LEFT CORNER (PLAN · mm)", ha="center", fontsize=8,
@@ -1462,7 +1462,7 @@ def sheet_e9():
     notes = [
         "MUSLIN MAGNETIC MOUNT — SPEC:",
         f"1. {MAG_N_TOTAL} threaded encased ceramic magnets (Ø{MAG_D:g} × {MAG_H:g}mm, powder-coated steel case, M6 stud — McMaster 5819K127) at {MAG_SPACING}mm pitch on ALL FOUR muslin edges: {MAG_N_LONG} per top/bottom edge, {MAG_N_SHORT} per side (corners on the top/bottom count), {MAG_INSET}mm in from the muslin edge.",
-        f"2. Magnet-receptive sheet (rubber + iron oxide, 0.76mm, McMaster 1086N12) cut into {MAG_TAPE_W:g}mm strips and bonded to the ACM under each edge ({MAG_TAPE_LEN/1000:.1f} m), running {MAG_TAPE_OUT}mm outboard of the muslin edge. Rubber faces on both parts keep metal out of the sensitizer.",
+        f"2. Magnet-receptive sheet (rubber + iron oxide, 0.76mm, McMaster 1086N12) cut into {MAG_TAPE_W:g}mm strips and bonded to the ACM under each edge ({MAG_TAPE_LEN/1000:.1f} m), running {MAG_TAPE_OUT}mm outboard of the muslin edge. The strip is rubber-faced and the magnets powder-coated, so no bare metal touches the sensitizer.",
         "3. Pull requirement: ≥7 N (1.6 lbf) per magnet on the receptive strip through one layer of muslin (report §3.3). The 21 lbf rating is on bare iron in direct contact; pull-test a sample on the strip before buying the full set. A two-arm knob (McMaster 65035K26) on each stud places and lifts the magnet by feel.",
         f"4. Face-mounted: nothing wraps the frame edge, so the bottom (walkway) edge is held too. Magnet + knob stand {MAG_H + MAG_KNOB_L:g}mm proud of the muslin, toward the pinhole, inside the frame upstand.",
     ]

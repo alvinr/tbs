@@ -1222,7 +1222,7 @@ def gate_pipe_supports() -> tuple[bool, list[str]]:
 # (costs are deliberately not in facts.yml, and costing.py only checks the blocks it writes). Two
 # layers: a GATE ratchet on the per-doc count, and a WARNING when a raw figure equals a value the
 # cost model owns (it should be a costing placeholder). ──
-_GEN_BLOCK = re.compile(r"<!-- BEGIN (\w+):([\w.-]+) -->.*?<!-- END \1:\2 -->", re.S)
+_GEN_BLOCK = re.compile(r"<!-- BEGIN (\w+):([\w.+:-]+) -->.*?<!-- END \1:\2 -->", re.S)
 _RAW_MONEY = re.compile(r"\$(\d[\d,]*)(?:\.\d+)?")
 
 # Raw $ figures per published doc (outside generated blocks), 2026-11-20. RATCHET: a doc may only go
@@ -1230,7 +1230,7 @@ _RAW_MONEY = re.compile(r"\$(\d[\d,]*)(?:\.\d+)?")
 # quote with no model home — be added here deliberately. Lower a count when a pass removes figures.
 _MONEY_RAW_BASELINE = {
     "alternative-process.md": 1, "chemistry-shopping-list.md": 5, "component-dimension-audit.md": 22, "container-report.md": 29,
-    "container-transport-options.md": 120, "cost-analysis-report.md": 0, "electrical-report.md": 11,
+    "container-transport-options.md": 120, "cost-analysis-report.md": 0, "electrical-report.md": 0,
     "film-plane-mechanism-report.md": 0, "funding-proposal.md": 15, 
     "lens-options.md": 25, "light-trap-selection.md": 0, "master-shopping-list.md": 5,
     "mini-tbs/mini-tbs.md": 22, "mini-tbs/mini-tbs-shopping-list.md": 75,

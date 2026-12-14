@@ -2031,6 +2031,42 @@ def inject(write: bool = True) -> list:
             out.append((rel, key, "updated"))
         else:
             out.append((rel, key, "STALE"))
+    out += _inject_inline_costs(write)
+    return out
+
+
+# Inline cost quotes: `<!-- BEGIN parts:cost:KEY+KEY -->$N<!-- END parts:cost:KEY+KEY -->` anywhere in a doc is
+# replaced by the registry sum (qty × unit price) of the listed part keys — "$N", or "$LO–HI" for a range — so a
+# price quoted in prose can never drift from the BOM.
+_INLINE_COST = re.compile(r"(<!-- BEGIN parts:cost:([a-z0-9+\-]+) -->)(.*?)(<!-- END parts:cost:\2 -->)")
+
+
+def cost_quote(keys: str) -> str:
+    by = {p.key: p for p in PARTS}
+    missing = [k for k in keys.split("+") if k not in by]
+    if missing:
+        raise KeyError(f"parts:cost: unknown part key(s) {missing}")
+    lo = round(sum(by[k].qty * by[k].low for k in keys.split("+")))
+    hi = round(sum(by[k].qty * by[k].high for k in keys.split("+")))
+    return f"${lo:,}" if lo == hi else f"${lo:,}–{hi:,}"
+
+
+def _inject_inline_costs(write: bool) -> list:
+    out = []
+    docs = os.path.join(ROOT, "docs")
+    for name in sorted(os.listdir(docs)):
+        if not name.endswith(".md"):
+            continue
+        path = os.path.join(docs, name)
+        text = open(path, encoding="utf-8").read()
+        if "parts:cost:" not in text:
+            continue
+        new = _INLINE_COST.sub(lambda m: m.group(1) + cost_quote(m.group(2)) + m.group(4), text)
+        for m in _INLINE_COST.finditer(text):
+            st = "ok" if m.group(3) == cost_quote(m.group(2)) else ("updated" if write else "STALE")
+            out.append((name, "cost:" + m.group(2), st))
+        if write and new != text:
+            open(path, "w", encoding="utf-8").write(new)
     return out
 
 

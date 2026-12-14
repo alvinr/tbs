@@ -91,7 +91,7 @@ Complete power flow from solar panels through controller, battery bank, fuse blo
 | Communication | Bluetooth (Victron Connect app) |
 | Mounting | Interior short wall, adjacent main panel |
 | **Charge-line protection** | **60 A ANL/MIDI fuse on the MPPT→battery lead, close to the battery; charge conductor sized 6 AWG** |
-| Approximate cost | ~$200 + ~$15 (charge fuse) |
+| Approximate cost | <!-- BEGIN parts:cost:mppt-100-50 -->$194<!-- END parts:cost:mppt-100-50 --> + <!-- BEGIN parts:cost:mppt-charge-fuse -->$43<!-- END parts:cost:mppt-charge-fuse --> (charge fuse) |
 
 The SmartSolar has a built-in load output (30A) for direct low-power 12V loads. The main high-current loads connect via the Blue Sea fuse block (see Section 7).
 
@@ -108,7 +108,7 @@ The MPPT delivers up to 50A to the battery, so its battery lead carries far more
 | Cycle life | 5,000 cycles at 80% depth of discharge (0.5C, 25 °C) |
 | BMS | Internal per-cell BMS |
 | Selected pack | Renogy Mini 100Ah self-heating (RBT12100LFP-H), 229 × 138 × 213mm, 9.7 kg, IP65, 100 A continuous — at the EP column foot, the inverter beside it; the optional 2nd pack stacks above it on a ply shelf |
-| Approximate cost | **~$350 (one unit)**; +$350 for the optional 2nd pack |
+| Approximate cost | **<!-- BEGIN parts:cost:lifepo4-100ah -->$357<!-- END parts:cost:lifepo4-100ah --> (one unit)**; the optional 2nd pack adds +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> with its fuse |
 
 **Thermal siting (required).** Because the BMS inhibits charging above 55 °C while a sun-exposed steel container can reach 60 °C interior, the pack is **mounted low (floor level, in the coolest stratified air), shaded from the sun-baked shell, and kept in the evaporative-cooler / ventilation airflow path** — so it stays inside the charge window during peak sun rather than locking out the solar charge. A commissioning temperature check confirms the bay stays < 55 °C under load (see [Electrical Safety §4 #4](electrical-safety-report.md)).
 
@@ -146,7 +146,7 @@ The solar PV inputs, shore power inlet, and the evaporative cooler's **120V AC o
 | Wall seal | Flange welded to the crests; flashing + silicone in the valleys under it — **water-tight AND light-tight** |
 | PV disconnect | **On the EP fascia** (Blue Sea 6006, switch 2 in the switch row) — *not* on this box |
 | Location | Pinhole wall, X ≈ 1,250–1,590mm (just left of EP) |
-| Approximate cost | ~$95 (fab pan + hood $70–120 + flashing/silicone $15–30) |
+| Approximate cost | <!-- BEGIN parts:cost:power-panel-box+power-panel-flashing -->$85–150<!-- END parts:cost:power-panel-box+power-panel-flashing --> (fab pan + hood <!-- BEGIN parts:cost:power-panel-box -->$70–120<!-- END parts:cost:power-panel-box --> + flashing/silicone <!-- BEGIN parts:cost:power-panel-flashing -->$15–30<!-- END parts:cost:power-panel-flashing -->) |
 
 All four interfaces are already weatherproof (MC4 IP67, WR shore inlet, WR duplex under an in-use cover, sealed E-stop operator), so they mount **exposed** in the recess — surface-mounted and gasket-sealed to the face plate, wired **from the interior side** inside the cover hood; no secondary IP enclosure is needed. The deepest device (the shore-inlet cover, 42mm) stops 5mm inside the wall skin. The seal must be **light-tight as well as water-tight** (any perimeter gap or connector cavity fogs the print): the corrugated wall can't seat the flange flat, so it's **welded to the crests with flashing + silicone in the valleys**, with an opaque face, gasketed opaque devices, and a light-baffle behind each socket cavity. Each device wires back to the EP — PV → the **Blue Sea 6006 disconnect**, shore inlet → charger, cooler outlet → inverter (Circuit E), E-stop loop → contactor. The cooler is unplugged and stowed inside for transport.
 
@@ -175,7 +175,7 @@ Each circuit has its own pull-chain switch (§6.3); they are **not** interlocked
 | Mounting | Surface aluminum channels (LED Profiles 981) on the ceiling |
 | Dimmable | Yes (inline 12V PWM dimmer) |
 | Circuit | F (15A fuse, 12 AWG) — 8.8A draw |
-| Approximate cost | ~$84 (2 reels) + ~$81 (3× 8 ft channel) + ~$15 connectors/dimmer |
+| Approximate cost | <!-- BEGIN parts:cost:led-strip -->$75–85<!-- END parts:cost:led-strip --> (2 reels) + <!-- BEGIN parts:cost:led-channel -->$189<!-- END parts:cost:led-channel --> (8 ft channel lengths) + <!-- BEGIN parts:cost:led-connectors -->$32<!-- END parts:cost:led-connectors --> connectors/dimmers |
 
 The ~10,700 lumens over the ~14 m² floor give a **~330 lux maintained work-plane average** (the table's CU/LLF deration). The **matte-black interior** (0% sheen, [Container report](container-report.md)) kills the wall/ceiling bounce a normal room adds, yet the level still sits mid-range in the **250–300 lux workshop target**. The COB-in-channel strip gives an even, glare-free, dimmable wash that runs cool. At ~8.8A, Circuit F exceeds a 10A fuse's 8.0A derate, so it runs on a **15A fuse and 12 AWG** (the single distribution gauge; the same 15A fuse as Circuit C).
 
@@ -367,7 +367,7 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative
-electrical BOM). The optional 2nd battery pack adds +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> (its own MRBF fuse). The total carries ~$450 of
+electrical BOM). The optional 2nd battery pack adds +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> (its own MRBF fuse). The total carries <!-- BEGIN parts:cost:estop-external+estop-internal+ml-rbs-contactor+battery-disconnect+mrbf-200a+pv-array-disconnect+mppt-charge-fuse+shore-output-fuse+inverter-dc-protection+wet-zone-connectors+bonding-lug+cable-grommets+pump-switches+drain-pump-switches+pump-switch-enclosure+pump-switch-gland+pump-dist-block -->$889<!-- END parts:cost:estop-external+estop-internal+ml-rbs-contactor+battery-disconnect+mrbf-200a+pv-array-disconnect+mppt-charge-fuse+shore-output-fuse+inverter-dc-protection+wet-zone-connectors+bonding-lug+cable-grommets+pump-switches+drain-pump-switches+pump-switch-enclosure+pump-switch-gland+pump-dist-block --> of
 circuit-protection / wet-zone-sealing hardware per the [Electrical Safety Report](electrical-safety-report.md)
 §5 (interior **+** exterior emergency cut-offs, battery contactor, disconnect switch, terminal-mount fuse,
 PV array disconnect, MPPT charge-line + shore-charger fuses, **inverter DC fuse + disconnect**, sealed

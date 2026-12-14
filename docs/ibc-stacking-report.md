@@ -123,7 +123,7 @@ and the walkway-arm connection are validated and scheduled in §3.4–3.5 alongs
 | Exterior backing plates | 8 × 60 × 205 × 8mm steel (one per hanger), on the **outside** of the container side walls (hex heads outside) — spread the totes' transport thrust into the thin corrugated wall so the bolts can't pull through |
 | Weld-on lashing rings | 8 on the front bars (4 per tier); 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg) assembly WLL (2" strap-limited), 2 straps per stack |
 | Panel mount | the box carries the Corridor (pump) Plumbing Panel + drain-riser spine on the back uprights, and the right-walkway cantilever arms on the front uprights |
-| Frame weight | ~123 kg (4 uprights + rings + 4 feet + 8 front bars + 8 hangers + 8 exterior plates + rear-panel brackets + 4 mats — see [weight report](weight-distribution-report.md)) |
+| Frame weight | ~<!-- BEGIN weight:wt-c-ibc-restraint-frame -->137<!-- END weight:wt-c-ibc-restraint-frame --> kg — every cut member in the [cut list](#39-member-cut-list) (section × length × 7,850 kg/m³) + the M12 hardware + 8% weld/primer + the 4 friction mats; see the [weight report](weight-distribution-report.md) |
 | Joints | Welded (fillet weld throughout — sizes scheduled in §3.5); the walkway-arm connection is a bolted end-plate (CJ), not a frame weld |
 
 ![TBS-001 IBC Frame — Sheet 2: Side Elevation](assets/ibc-frame-sheet2.png)
@@ -320,12 +320,12 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | Floor-anchor sub-plate | 8 mm plate | A36 | 619.4×270×8 mm | 1 | 8× M12 tapped (FA2); TEK holes drilled to the surveyed cross-members (FA1, Plate 8) |
 | Exterior wall backing plate | 8 mm plate | A36 | 60×204.8×8 mm | 8 | one per wall hanger, outside the side wall; spreads the M12×70 (WH) load into the corrugated wall (Plate 2) |
 | Wall-hanger inside plate | 4 mm plate | A36 | 60×204.8×4 mm | 8 | inside the side wall; the wall-end L-cleat is welded to it (W5) (Plate 3) |
-| Bar-end L-cleat — corridor (BC-C) | 8 mm plate L (28×58.8) | A36 | 90 mm long | 8 | bar drops into the L; 1× Ø14 at 45 mm; upstand welded to the upright (W3) (Plate 4) |
-| Bar-end L-cleat — wall (BC-W) | 8 mm plate L (28×58.8) | A36 | 70 mm long | 8 | bar drops into the L; 1× Ø14 at 28 mm from the wall end; welded to the inside plate (W5) (Plate 7) |
+| Bar-end L-cleat — corridor (BC-C) | 8 mm plate L (28×58) | A36 | 90 mm long | 8 | bar drops into the L; 1× Ø14 at 45 mm; upstand welded to the upright (W3) (Plate 4) |
+| Bar-end L-cleat — wall (BC-W) | 8 mm plate L (28×58) | A36 | 66 mm long | 8 | starts at the inside plate's face; bar drops into the L; 1× Ø14 at 24 mm from the plate end; welded to the inside plate (W5) (Plate 7) |
 | L-cleat nut backing plate | 8 mm plate | A36 | 50×40×8 mm | 16 | 1 per L-cleat (BC-C + BC-W) on the bar's far web, 1× Ø14 (Plate 10) |
 | Rear-panel bracket (RP) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 | 60 mm long | 6 | leg welded to the back upright (RP2 / W7), upstand drilled Ø5.5 for the RP1 screw (Plate 5) |
 | Side-panel L-bracket (SP) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 | 50 mm long | 16 | 2 per post per side board; TEK-screwed to the post (SP2), board bolts to the landing leg (SP1) (Plate 6) |
-| Ribbon cross-beam | 25×3 flat bar | A36 | 245 mm | 4 | across the right-walkway long beams under the pipe ribbon, welded W6 (Plate 9) |
+| Ribbon cross-beam | 25×3 flat bar | A36 | 143.4 mm | 4 | butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9) |
 | Weld-on lashing ring | forged ring + base | — | purchased | 8 | not a cut member — on the lower front bar of each tier, W4 |
 
 **Stock (buy sticks; add saw kerf + ~10% drop):**
@@ -335,7 +335,7 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | 50.8×50.8×3 SHS (uprights + rings) | 11.14 m (36.6 ft) | 2 × 24 ft |
 | 50×20×3 RHS (front bars) | 8.34 m (27.3 ft) | 2 × 24 ft |
 | 1×1×3/16 angle (rear-panel + side-panel brackets; walkway-bearer stock) | 1.16 m (3.8 ft) | 1 × 20 ft |
-| 25×3 flat bar (ribbon cross-beams) | 0.98 m (3.2 ft) | 2 × 3 ft |
+| 25×3 flat bar (ribbon cross-beams) | 0.57 m (1.9 ft) | 1 × 3 ft |
 <!-- END cutlist -->
 
 Frame Sheet 7 carries this cut list for the shop, with the fabrication notes and the corner-joint and lashing-ring weld details ([Appendix A](#appendix-a-fabrication-drawings)). The fabricated (non-stick) parts are dimensioned 1:1 with their hole patterns and J/W callouts on the Plate Fabrication Schedule (Plates 1–10, [Appendix A](#appendix-a-fabrication-drawings)); each cut-list row names its plate.

@@ -339,42 +339,12 @@ def _swing_hardware_weight():
 
 
 def _ibc_stacking_frame_weight():
-    """Steel RESTRAINT-ONLY frame for the direct-stacked 2×2 IBC stack
-    (ibc-reconfig-v2) — a DEEP 4-LEG BOX (matches cp.frame() + cp.tote_restraint()).
-
-    The 1000L caged totes stack cage-on-cage (no room for a load-bearing deck —
-    ~52mm headroom), so the frame only RESTRAINS. It is a deep 4-leg box at the
-    corridor mouth:
-      • 4 full-height uprights — a FRONT pair (X4654) + a BACK pair 450mm behind
-        (X5104), ~2.30m, 2×2×0.120in steel
-      • top + bottom rings (butt-jointed Yd-rails + X-rails tying the 4 legs)
-      • 4 floor feet, 150×101×12mm + 8 M12 into the corridor-only sub-plate
-      • 6 rear-panel mount brackets on the back uprights
-      • front retaining bars (8: 2 bars/face × 2 tiers × 2 columns, 50×20×3 RHS) trap the totes
-        — two per face for the loaded-transport case (ibc_frame_load.py)
-      • 8 identical 2-bolt Simpson-style wall joist hangers (one per bar), through-bolted to 8
-        exterior backing plates (60×205×8mm) + 16 M12 bolts (wall penetrations unchanged)
-      • 4 rubber friction mats under the tote interfaces (49 CFR 393.108(g) credit)
-    Total ≈ 115 kg (was ~178 kg for the retired 8-upright load-bearing rack).
-    """
-    rhs   = 4.4                                    # 2×2×0.120in steel, kg/m (#26)
-    barhs = 3.07                                   # 50×20×3 RHS front bars, kg/m
-    up_h  = (IBC_H_STK_1000 - 40) / 1000.0         # 2.296 m full-height upright
-    # cp.frame(): the deep 4-leg box
-    uprights_kg = 4 * up_h * rhs                   # front pair + back pair
-    yd_rail, x_rail = 0.170, 0.400                 # ring rails (cp.frame geometry, m)
-    rings_kg = 2 * (2 * yd_rail + 2 * x_rail) * rhs   # bottom + top rings
-    feet_kg = 4 * (0.150 * 0.150 * 0.012) * RHO_STEEL
-    brackets_kg = 6 * 0.30                         # rear-panel mount brackets
-    # cp.tote_restraint(): front bars + wall hangers + exterior plates
-    front_bars_kg = 8 * 1.096 * barhs              # R5: 2 bars/face (doubled from 4)
-    hangers_kg = 8 * 0.7                           # 8 identical 2-bolt folded joist hangers (one per bar)
-    ext_plates_kg = 8 * (0.060 * 0.205 * 0.008) * RHO_STEEL  # 8 small exterior wall backing plates
-    anchors_kg = (16 + 16) * 0.10                  # 16 floor + 16 wall M12
-    steel = (uprights_kg + rings_kg + feet_kg + brackets_kg
-             + front_bars_kg + hangers_kg + ext_plates_kg + anchors_kg)
-    mats_kg = 4 * 3.0                              # 4 friction mats (~3 kg rubber each)
-    return steel * 1.08 + mats_kg                  # +8% weld metal / gussets / primer, + mats
+    """Steel RESTRAINT-ONLY deep 4-leg box for the direct-stacked 2×2 IBC stack — taken from the
+    member cut list (ibc_frame_cutlist.frame_weight_kg: every cut member's section × length ×
+    7,850 kg/m³, policed against the 3D frame, + M12 hardware, weld/primer allowance and the 4
+    friction mats), so the weight follows the frame as members are added."""
+    import ibc_frame_cutlist as cl
+    return cl.frame_weight_kg()
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -578,9 +548,9 @@ def build_components():
                   IBC_COL_X - 20, IBC_COL_X - 20 + 450,   # 4654–5104: deep-box front↔back (cp.frame)
                   BLUE_IBC_Y + IBC_D, IBC_FAR_Y,          # 1046–1316: the plumbing-corridor box
                   0, IBC_H_STK_1000 - 40, color=C_STEEL,
-                  calc_note="2×2×0.120in steel restraint deep 4-leg box: 4 uprights "
-                            "(front + back pair) + top/bottom rings + 4 feet + front "
-                            "bars + wall hangers + exterior backing plates"),
+                  calc_note="2×2×0.120in steel restraint deep 4-leg box, from the member "
+                            "cut list (ibc_frame_cutlist): uprights + rings + feet + sub-plate + "
+                            "front bars + L-cleats + wall hangers + backing plates + brackets + mats"),
 
         # ── Liquids — Camera Ready state (water in top-tier Blue IBCs) ───
         # Blue holds 1800L TOTAL across the two top totes (~900L each). Water
@@ -1271,7 +1241,7 @@ from tbs_constants import DIAGRAM_DPI
 
 _DOCS = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), "docs")
 _REPORT = os.path.join(_DOCS, "weight-distribution-report.md")
-_REPORTS = [_REPORT, os.path.join(_DOCS, "container-transport-options.md")]
+_REPORTS = [_REPORT, os.path.join(_DOCS, "container-transport-options.md"), os.path.join(_DOCS, "ibc-stacking-report.md")]
 _LB_PER_KG = 2.20462
 
 _STATES = {"dry": "dry", "loaded_transport": "loadedtx",

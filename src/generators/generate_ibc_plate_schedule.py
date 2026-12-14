@@ -53,20 +53,20 @@ BACK_BOLT_PITCH        = round(BACK_H - 2 * BACK_EDGE, 1)   # vertical center-to
 # Wall hanger = a 4mm INSIDE plate (60 wide — the Plate 2 backing stock) + the bar's 8mm L-cleat welded to it
 # (W5). The L matches the corridor-end cleat section (Plate 4) but runs HANGER_L_LEN along the bar; the bar drops
 # into its corner and ONE horizontal BC-W M12×65 runs through the upstand + the bar's 50mm web, HANGER_L_BOLT
-# from the plate (3D: generate_corridor_water_panel.tote_restraint).
+# from the plate; the L starts at the plate's face (3D: generate_corridor_water_panel.tote_restraint).
 POCK_W, POCK_H, POCK_T = cl.WH_PLATE_W, _G["wh_plate_h"], cl.HANGER_T
 HANGER_L_LEN  = cl.CLEAT_LEN_W   # L-cleat length along the bar (Yd), from the inside plate
 HANGER_L_BOLT = cl.CLEAT_BOLT_W  # BC-W hole centre from the plate end of the L
 POCK_BP_HOLE_EDGE = cl.WH_EDGE   # WH holes on the inside plate, from each end (align with the Plate 2 backing)
 
 # Bar-end cleat — an L-ANGLE, corridor end. Matches the 3D model (generate_corridor_water_panel.py
-# tote_restraint: lt=8 plate, llen=90 legs, vertical leg on the bar FRONT −X, IBC_FRAME_RHS+8 tall).
+# tote_restraint: lt=8 plate, llen=90 legs, vertical leg on the bar FRONT −X, IBC_FRONT_BAR_W+8 tall).
 # The 50×20 bar DROPS INTO the L corner; a SINGLE horizontal M12×65 (BC-C) runs through the vertical leg +
 # the bar's TALL 50mm web (so the Ø14 hole gets ~18mm edge, not the 3mm a 20mm-wide face gave). W3 welds
 # the L to the upright. (Redesigned to an L + single horizontal bolt — 2026-08-18.)
 CLEAT_LEG   = cl.CLEAT_LEN_C           # leg length ALONG the bar (Yd)
 CLEAT_T     = cl.CLEAT_T               # angle thickness
-CLEAT_UP    = IBC_FRAME_RHS + CLEAT_T  # vertical-leg height (covers the bar front) = 58
+CLEAT_UP    = _G["cleat_legs"][1]      # vertical-leg height (covers the 50mm bar front) = 58
 CLEAT_W     = IBC_FRONT_BAR_D          # horizontal-leg reach under the bar (= bar depth) = 20
 CLEAT_BOLT_Z = IBC_FRONT_BAR_W / 2     # single horizontal bolt at the bar mid-height (25 → ~18mm edge in the 50mm web)
 
@@ -355,10 +355,10 @@ def sheet3():
     draw_dim_h(ax, fx, fx + cl.CLEAT_LEN_W, fy + lv + 16, f"{cl.CLEAT_LEN_W}mm", fs=5.5, font=FONT)
     draw_dim_h(ax, fx, hx, fy - 18, f"{cl.CLEAT_BOLT_W}mm", fs=5.5, font=FONT, above=False)
     draw_dim_v(ax, fx + cl.CLEAT_LEN_W + 18, fy, hy, f"{hole_z:g}mm", fs=5.5, font=FONT, right=True)
-    ax.text(fx + cl.CLEAT_LEN_W / 2, fy - 50, "UPSTAND FACE (wall end left)", fontsize=5.2, ha="center", **FONT, zorder=6)
+    ax.text(fx + cl.CLEAT_LEN_W / 2, fy - 50, "UPSTAND FACE (plate end left)", fontsize=5.2, ha="center", **FONT, zorder=6)
     _specbox(ax, 40, 690, [f"1× Ø{HOLE_CLR} (M12×65, BC-W) — horizontal, through the",
-                           "upstand + the bar's 50mm web; wall end of the L",
-                           "fillet-welded to the 4mm inside plate (W5, PLATE 3)"])
+                           "upstand + the bar's 50mm web; the L starts at the",
+                           "4mm inside plate's face, fillet-welded to it (W5, PLATE 3)"])
 
     # ── PLATE 9 — RIBBON CROSS-BEAM ──
     rw, rt = cl.RIBBON_BAR
@@ -374,8 +374,8 @@ def sheet3():
     leader(ax, bx + rL, by - 70 + rt / 2, bx + rL + 24, by - 58, f"{rt}mm THK", fs=5, font=FONT)
     ax.text(bx + rL / 2, by - 88, "EDGE", fontsize=5.2, ha="center", **FONT, zorder=6)
     _specbox(ax, 480, 690, ["plain bar — no holes; square-cut both ends",
-                            "spans the right-walkway long beams under the pipe",
-                            "ribbon; welded W6 (4mm fillet) at both ends"])
+                            "butts between the right-walkway long beams' inner",
+                            "faces; the ribbon lines rest on it; welded W6 both ends"])
 
     # ── PLATE 10 — L-CLEAT NUT BACKING PLATE ──
     sw, sh = cl.SPREADER
@@ -428,7 +428,7 @@ def sheet3():
         "NOTES:",
         f"1. All holes Ø{HOLE_CLR} = M12 clearance (Plates 7, 10); Plate 8 holes are TAPPED M12×1.75 for the foot bolts (FA2). Deburr; break sharp edges. A36.",
         "2. Plate 8: hole positions from the FRONT edge and the NEAR-COLUMN edge, ±0.5mm on each foot's 2-hole pitch (§3.7). The FA1 TEK clearance holes are drilled on site to the surveyed cross-members — not located here (§3.6).",
-        "3. Plate 7 is the Plate 4 L section, cut shorter; its hole is located from the wall (welded) end.",
+        "3. Plate 7 is the Plate 4 L section, cut shorter; its hole is located from the plate (welded) end.",
         "4. Plate 9 ends weld to the long beams (W6); no holes.",
     ], 930, 380, spacing=17, fs=6.2, font=FONT, width=400, wrap=62)
 

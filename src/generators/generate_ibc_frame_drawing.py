@@ -45,7 +45,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Polygon
 
 from tbs_constants import WALL_SLEEVE_OD, WALL_SLEEVE_ID, IBC_BOTTLE_TOP_Z
-from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, IBC_FRONT_BAR_W, PANEL_FRAME_TOP_Z, WALKWAY_RIGHT_X, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
+from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, PANEL_FRAME_TOP_Z, WALKWAY_RIGHT_X, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, hatch_rect
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
@@ -468,14 +468,14 @@ def sheet1():
                                fc=C_CAGE, ec=C_CAGE, lw=0.8, alpha=0.15, zorder=1))
     for bz in (500, 950, 1500, 1950):
         for y0, y1 in ((0, NEAR_COL_R), (FAR_COL_L, C_WID)):
-            _rhs_rect(ax, y0, bz, y1 - y0, FRAME_RHS,
+            _rhs_rect(ax, y0, bz, y1 - y0, IBC_FRONT_BAR_W,
                       fc=C_STEEL, alpha=0.55, lw=1.0, zo=9)
     # Wall hangers: the bar's wall end is secured by the SAME L-cleat as the post end (horizontal leg the bar
     # sits on + vertical leg on the bar front, 1 horizontal BC-W bolt through the leg + the bar web), welded to an
     # INSIDE plate.  That inside plate + an OUTSIDE backing plate clamp the container wall (shown as the GAP
     # between them) with 2× M12 (WH) through-bolts run HORIZONTALLY through both plates (head out, nut in).
     def _wall_hanger(wall_yd, din, bz):
-        bmid = bz + FRAME_RHS / 2
+        bmid = bz + IBC_FRONT_BAR_W / 2
         wo = wall_yd - din * WALL_T                    # wall OUTER face
         bpo = wo - din * BPT                           # backing-plate OUTER face
         ipf = wall_yd + din * 8                        # INSIDE plate inner face
@@ -487,7 +487,7 @@ def sheet1():
         # SAME L-cleat as the post end (welded to the inside plate): horizontal leg (bar sits on it) + vertical
         # leg on the bar FRONT, with 1 HORIZONTAL BC-W bolt through the leg + the bar web (end-on in this view).
         _seg(ipf, lout, bz - 11, 11, fc=C_FRAME, ec=C_OUT, lw=0.9, zorder=8)                            # L horizontal leg (shelf, edge-on)
-        _seg(ipf, lout, bz - 2, FRAME_RHS + 4, fc=C_FRAME, ec=C_OUT, lw=0.9, alpha=0.45, zorder=11)     # L vertical leg (bar FRONT, welded to the inside plate)
+        _seg(ipf, lout, bz - 2, IBC_FRONT_BAR_W + 4, fc=C_FRAME, ec=C_OUT, lw=0.9, alpha=0.45, zorder=11)     # L vertical leg (bar FRONT, welded to the inside plate)
         for zz in (bz - 24, bz + FRAME_RHS + 24):      # 2× WH through-bolts — HORIZONTAL, STACKED, through both plates + wall
             _seg(bpo, ipf + din * 6, zz - 4.5, 9, fc=C_SHANK, ec=C_OUT, lw=0.7, zorder=12)              # shank (protrudes past the inside plate for the nut)
             _seg(bpo, bpo - din * 6, zz - 7.5, 15, fc=C_BOLT, ec=C_OUT, lw=0.7, zorder=13)              # hex head (OUTSIDE)
@@ -501,19 +501,19 @@ def sheet1():
         _wall_hanger(C_WID, -1, bz)
     for ydh in LASH_RING_YDS:    # D-ring lashing holders (4 per tier, 8 total) — clear of the corridor cleats (matches 3D)
         for bz in (500, 1500):
-            ax.add_patch(Circle(((ydh), (bz + FRAME_RHS / 2)), (15),
+            ax.add_patch(Circle(((ydh), (bz + IBC_FRONT_BAR_W / 2)), (15),
                                 fc="none", ec=C_STEEL, lw=2.0, zorder=11))
 
     # ── Each bar's CORRIDOR-END connection: a BC-C cleat welded to the upright's outside face (W3) + 2 vertical
     #    bolts down through the bar into the cleat leg.  (The wall end is drawn above; details on Sheet 4.)
     for bz in (500, 950, 1500, 1950):
-        bmid = bz + FRAME_RHS / 2
+        bmid = bz + IBC_FRONT_BAR_W / 2
         # corridor ends — cleat on the upright's OUTSIDE edge: near at NEAR_COL_R (leg runs −Yd toward the wall),
         # far at FAR_COL_L (leg runs +Yd toward the wall)
         for post_face, din in ((NEAR_COL_R, -1), (FAR_COL_L, +1)):
             legx = min(post_face, post_face + din * 45)                             # L reaches ~45 along the bar (toward the wall)
             ax.add_patch(Rectangle((legx, bz - 11), 45, 11, fc=C_FRAME, ec=C_OUT, lw=0.9, zorder=8))            # horizontal leg (edge-on, under the bar)
-            ax.add_patch(Rectangle((legx, bz - 2), 45, FRAME_RHS + 4, fc=C_FRAME, ec=C_OUT, lw=0.9, alpha=0.45, zorder=11))  # vertical leg (on the bar FRONT −X, welded to the upright — W3)
+            ax.add_patch(Rectangle((legx, bz - 2), 45, IBC_FRONT_BAR_W + 4, fc=C_FRAME, ec=C_OUT, lw=0.9, alpha=0.45, zorder=11))  # vertical leg (on the bar FRONT −X, welded to the upright — W3)
             _weld_tick(ax, post_face, bmid, side=('left' if din < 0 else 'right'), size=10)   # W3 weld
             bxc = post_face + din * 22                                              # 1× BC-C bolt — HORIZONTAL (along X, into the page here): drawn END-ON (circle + cross) at the bar mid-height
             ax.add_patch(Circle((bxc, bmid), 9, fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=13))
@@ -747,7 +747,7 @@ def sheet2():
 
     # ── Front retaining bars (end-on at the IBC front, both tiers) ──────────
     for bz in (500, 1500):
-        _rhs_rect(ax, FX_FRONT, bz, FRAME_RHS, FRAME_RHS,
+        _rhs_rect(ax, FX_FRONT, bz, IBC_FRONT_BAR_D, IBC_FRONT_BAR_W,
                   fc=C_STEEL, alpha=0.6, lw=1.0, zo=8)
 
     # ── W1 ring↔upright welds: top + bottom ring × front + back upright × near+far leg = 8 ──
@@ -906,7 +906,7 @@ def sheet3():
                       fc=C_FRAME, alpha=0.85, lw=1.4)
     # Front retaining bars run in Yd at the IBC front (wall -> upright per column).
     for y0, y1 in ((0, POST_NEAR_YD + FRAME_RHS), (POST_FAR_YD, FRAME_FOOTPRINT_W)):
-        _rhs_rect(ax, FX_FRONT, y0, FRAME_RHS, y1 - y0,
+        _rhs_rect(ax, FX_FRONT, y0, IBC_FRONT_BAR_D, y1 - y0,
                   fc=C_STEEL, alpha=0.55, lw=1.0)
 
     # ── IBC footprint ghost outlines (with cage/pallet anatomy) ──────────────
@@ -986,10 +986,10 @@ def sheet3():
     draw_dim_v(ax, (dim_x + 80), (IBC_FAR_Y), (IBC_FAR_Y + IBC_D),
                f"{IBC_D}mm", offset=(8), fs=5.5, right=True, font=FONT)
 
-    # RHS member size
-    draw_dim_h(ax, (FX_FRONT), (FX_FRONT + FRAME_RHS),
+    # Front retaining bar depth
+    draw_dim_h(ax, (FX_FRONT), (FX_FRONT + IBC_FRONT_BAR_D),
                (FRAME_FOOTPRINT_W + 80),
-               f"{FRAME_RHS}mm", offset=(8), fs=5.5, font=FONT)
+               f"{IBC_FRONT_BAR_D}mm BAR", offset=(8), fs=5.5, font=FONT)
 
     # ── Notes ───────────────────────────────────────────────────────────────
     notes = [
@@ -1614,7 +1614,7 @@ def sheet7():
         f"4. Wall hangers (×8): the inside plate + a 60×205×8mm EXTERIOR backing plate clamp the container wall with 2× M12×70 (WH, hex heads outside, {BACK_BOLT_PITCH}mm pitch); a steel crush sleeve on each bolt fills the corrugation hollow so the preload cannot collapse it.",
         f"5. Weld-on lashing rings (×8) on the lower front bar of each tier (Detail B); 2× 2\" ratchet straps over each stack, {STRAP_ASSY_WLL_KG:,} kg assembly WLL.",
         "6. Grind zinc back at every weld zone. Deburr all holes; break sharp edges. Surface finish is set at the fab/quoting stage (§3.8).",
-        "7. Total frame weight: ~123 kg (incl. 4 feet + rings + 8 front bars + 8 hangers + 8 exterior plates + rear-panel brackets + 4 friction mats).",
+        f"7. Total frame weight: ~{int(ibc_frame_cutlist.frame_weight_kg() + 0.5)} kg — every cut member in the table above (section × length × {ibc_frame_cutlist.RHO_STEEL:,} kg/m³) + M12 hardware + 8% weld/primer + 4 friction mats.",
     ], 30, r2 - 400, spacing=24, fs=6.6, font=FONT, width=1300, wrap=200)
 
     title_block(ax, f"SHEET 7 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",

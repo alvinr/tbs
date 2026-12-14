@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
+from tbs_constants import IBC_FRONT_BAR_W, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -66,6 +66,9 @@ RIBBON_YD_UP   = 1000                           # up-through-grate Yd — just B
 RIBBON_YD_DOWN = 1110                           # down-through-grate Yd — just PAST the cantilever (Yd1086); = lane-0 crest far-end (RWK_RIBBON_NOTCH_YDS[0]) so the sump over-crest length matches pipe 1 (2026-07-24)
 RIBBON_OVER_Z  = ov.WALKWAY_H + 12              # 142 — loop crest, just above the grate (130) / cantilever top (115) — kept low
 RIBBON_SUP_YD  = [200, 450, 700, 950]           # welded cross-beam supports along the under-grate ribbon span
+RIBBON_SUP_BAR = (25, 3)                        # cross-beam flat bar: width (Yd) × thickness
+RIBBON_SUP_X   = (ov.RWK_X_L + ov.RWK_BEARER_W, ov.RWK_X_R - ov.RWK_BEARER_W)   # butts BETWEEN the long beams' inner faces (W6)
+RIBBON_SUP_TOP_Z = round(RIBBON_Z - ov.PUMP_PIPE_OD / 2, 2)  # bar top = the flush ribbon lines' soffit: the pipes rest on it
 # Corridor exit: the flush ribbon crosses the OUTER long beam (X4589-4629, Z80-115) through an OPEN-TOP NOTCH at
 # each lane (the beam's grate-bearing web is kept; a shallow slot from the top clears the OD21 pipe at RIBBON_Z),
 # stays flush PAST the tray edge, and only THEN drops down the tray-edge↔upright slot (clear of the carriage,
@@ -122,15 +125,15 @@ def ribbon_run(i, corridor_pt, near_pt, up_yd=None, lane_x=None):
 
 
 def ribbon_supports():
-    """Welded cross-beams spanning between the two right-walkway long bearers, carrying the
-    under-walkway pipe ribbon (the four lines clip to them).  Small flat bars at intervals
-    in Yd, their tops just under the ribbon Z."""
+    """Welded cross-beams butted between the two right-walkway long bearers' inner faces (W6),
+    carrying the under-walkway pipe ribbon (the four lines rest on them and clip to them).  Flat
+    bars at intervals in Yd, their tops at the flush ribbon's pipe soffit."""
     p = []
-    x0, x1 = ov.RWK_X_L, ov.RWK_X_R              # bearer span across the walkway (4329..4629)
-    ztop = RIBBON_Z - 8                          # ~96 — bar top just under the flush pipes (ribbon Z104.5)
+    x0, x1 = RIBBON_SUP_X
+    w, t = RIBBON_SUP_BAR
     for yd in RIBBON_SUP_YD:
-        p.append(draw.ruby_box("Ribbon support cross-beam (welded 25x3 flat bar)",
-                             x0, yd - 12.5, ztop - 3, x1 - x0, 25, 3, color=draw.C_STEEL))
+        p.append(draw.ruby_box(f"Ribbon support cross-beam (welded {w}x{t} flat bar)",
+                             x0, yd - w / 2, RIBBON_SUP_TOP_Z - t, x1 - x0, w, t, color=draw.C_STEEL))
     return "\n".join(p)
 
 
@@ -268,6 +271,7 @@ def tote_restraint():
     p = []
     front_x = ov.IBC_COL_X - 20            # 4654 — bars in the gap just in front of the tote face
     bar_d = ov.IBC_FRONT_BAR_D             # 20 — 50×20×3 RHS, slot-constrained depth in -X
+    bar_h = IBC_FRONT_BAR_W                # 50 — the bar's tall (vertical) web
     # TWO bars per tote face (upper + lower), both in the slot → share the forward thrust (49 CFR 393.102
     # loaded case: 1/tier fails SF 0.75, 2/tier gives SF 1.49 bar-alone / 3.97 with the friction mat).
     bar_zs = (500, 950, 1500, 1950)        # bottom tier (500,950) + top tier (1500,1950); each bar has its
@@ -280,7 +284,7 @@ def tote_restraint():
         cor_yd = y1 if i == 0 else y0          # the bar's CORRIDOR (upright) end
         wdir = -1 if i == 0 else 1             # toward-wall direction the cleat leg extends UNDER the bar
         for bz in bar_zs:
-            p.append(draw.ruby_box("Front Retaining Bar", front_x, y0, bz, bar_d, y1 - y0, S, color=draw.C_STEEL))
+            p.append(draw.ruby_box("Front Retaining Bar", front_x, y0, bz, bar_d, y1 - y0, bar_h, color=draw.C_STEEL))
             # BC-C/W3 corridor-end connection (Detail B): an L-ANGLE fillet-welded to the upright — a horizontal
             # leg the bar sits on + a vertical leg on the bar's FRONT (−X) face — the bar drops into the corner
             # and a SINGLE horizontal M12 (BC-C) runs through the vertical leg + the bar's tall (50mm) web, so the
@@ -288,9 +292,9 @@ def tote_restraint():
             lt, llen = 8, 90                                                     # leg thickness / reach along the bar (Yd)
             leg_y0 = cor_yd - llen if wdir < 0 else cor_yd
             p.append(draw.ruby_box("Bar cleat leg (BC-C)", front_x, leg_y0, bz - lt, bar_d, llen, lt, color=draw.C_STEEL))          # horizontal leg UNDER the bar
-            p.append(draw.ruby_box("Bar cleat upstand (BC-C/W3)", front_x - lt, leg_y0, bz - lt, lt, llen, S + lt, color=draw.C_STEEL))  # vertical leg on the bar FRONT (−X), welded to the upright
+            p.append(draw.ruby_box("Bar cleat upstand (BC-C/W3)", front_x - lt, leg_y0, bz - lt, lt, llen, bar_h + lt, color=draw.C_STEEL))  # vertical leg on the bar FRONT (−X), welded to the upright
             p.append(draw.ruby_box("Bar cleat backing plate (BC-C)", front_x + bar_d, cor_yd + wdir * 45 - 25, bz + 5, lt, 50, 40, color=draw.C_STEEL))  # nut-side spreader on the bar's far web
-            p.append(draw.ruby_bolt("IBC Bar Cleat Bolt M12x65 (BC-C)", front_x - lt, cor_yd + wdir * 45, bz + S / 2,
+            p.append(draw.ruby_bolt("IBC Bar Cleat Bolt M12x65 (BC-C)", front_x - lt, cor_yd + wdir * 45, bz + bar_h / 2,
                                   bar_d + 2 * lt, radius=6, axis="x", color=C_BOLT, head="base", nut="far"))                 # SINGLE horizontal bolt: leg + bar web + backing plate
     # D-ring lashing holders — 4 per tier × 2 tiers = 8 (matches ibc-frame drawing §4.1); on the LOWER
     # bar of each tier (one per tier) so the ring count stays 8 despite the doubled bars.
@@ -298,7 +302,7 @@ def tote_restraint():
     # D-ring holders don't intersect them (was 520/940/1422/1842 — the 940 + 1422 rings touched the cleats).
     for ydh in (520, 900, 1462, ov.C_WID - 520):
         for bz in tier_zs:
-            p.append(draw.ruby_cylinder("D-Ring Holder", front_x - 6, ydh, bz + S / 2, 16, 10,
+            p.append(draw.ruby_cylinder("D-Ring Holder", front_x - 6, ydh, bz + bar_h / 2, 16, 10,
                                       color=draw.C_STEEL, axis="x"))
     # Wall joist hangers — ONE identical 2-bolt hanger per bar (symmetric pair, fab-identical), each
     # through-bolted (2× M12×65) to its own exterior backing plate. 8 hangers × 2 bolts = 16 wall
@@ -311,13 +315,13 @@ def tote_restraint():
     ext_pt, ext_pw = 8, 60                 # backing plate: 8 thick (Yd), 60 wide (X)
     for wall_yd, din in ((0, 1), (ov.C_WID, -1)):
         for bz in bar_zs:                  # 8 identical hangers — one per bar
-            ht, dep = hp_t, 70
+            ht, dep = hp_t, 70             # inside-plate thickness · L-cleat seat end, from the wall face
             bolt_lo = bz - 61             # bottom bolt: 50mm clear GAP below the seat (seat = bz-4..bz)
-            bolt_hi = bz + S + 57          # top bolt: 50mm clear GAP above the bar top (bz+S)
+            bolt_hi = bz + S + 57          # top bolt: ≥50mm clear GAP above the bar top (bz + bar_h); the pattern spans an S-tall window, so the plates stay 60×205
             plate_z0 = bolt_lo - 18        # plate spans both bolts + edge margin (~191mm tall)
             ext_ph = (bolt_hi + 18) - plate_z0
             p_y = wall_yd if din > 0 else wall_yd - ht
-            s_y = wall_yd if din > 0 else wall_yd - dep
+            s_y = wall_yd + ht if din > 0 else wall_yd - dep   # the L starts at the inside plate's face (welded W5), not the wall
             pocket_w = 60                  # back-plate + seat both 60mm wide — REUSE the exterior backing stock (2026-08-15; was S+16/S+8)
             # Clamp assembly sits on the INSIDE (corridor) side of the bar — its back edge flush with the bar
             # back (= tote front), NOT projecting into the tote (was front_x−8 → +52, 32mm into the tote).
@@ -326,8 +330,8 @@ def tote_restraint():
             # SAME L-cleat as the post end (welded to the inside plate): a horizontal leg the bar sits on +
             # a vertical leg on the bar FRONT, with 1 HORIZONTAL BC-W bolt through the leg + the bar's 50mm web.
             lt2 = 8
-            p.append(draw.ruby_box("Wall Hanger L-leg (BC-W)", front_x, s_y, bz - lt2, bar_d, dep, lt2, color=draw.C_STEEL))          # horizontal leg (bar sits on it)
-            p.append(draw.ruby_box("Wall Hanger L-upstand (BC-W/W)", front_x - lt2, s_y, bz - lt2, lt2, dep, S + lt2, color=draw.C_STEEL))  # vertical leg on the bar FRONT
+            p.append(draw.ruby_box("Wall Hanger L-leg (BC-W)", front_x, s_y, bz - lt2, bar_d, dep - ht, lt2, color=draw.C_STEEL))          # horizontal leg (bar sits on it)
+            p.append(draw.ruby_box("Wall Hanger L-upstand (BC-W/W)", front_x - lt2, s_y, bz - lt2, lt2, dep - ht, bar_h + lt2, color=draw.C_STEEL))  # vertical leg on the bar FRONT
             p.append(draw.ruby_box("Wall Hanger backing plate (BC-W)", front_x + bar_d, wall_yd + din * 28 - 25, bz + 5, lt2, 50, 40, color=draw.C_STEEL))  # nut-side spreader on the bar's far web
             ecx = hx0 + pocket_w / 2
             plate_y = (-ov.WALL_T - ext_pt) if din > 0 else (ov.C_WID + ov.WALL_T)
@@ -340,7 +344,7 @@ def tote_restraint():
             # BC-W retention bolt: ONE HORIZONTAL M12 through the L's vertical leg + the bar's 50mm web (like BC-C at
             # the post) — good edge distance; the L-corner carries the load, the bolt secures the unsupported direction.
             p.append(draw.ruby_bolt("IBC Bar Retention Bolt M12 (BC-W)", front_x - lt2, wall_yd + din * 28,
-                                  bz + S / 2, bar_d + 2 * lt2, radius=6, axis="x", color=C_BOLT, head="base", nut="far"))
+                                  bz + bar_h / 2, bar_d + 2 * lt2, radius=6, axis="x", color=C_BOLT, head="base", nut="far"))
     return "\n".join(p)
 
 

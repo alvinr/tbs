@@ -70,6 +70,9 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 - [ ] Ribbon pipe clips: the pipe tops sit flush under the walkway grating (Z115) and a loop clip (3225T27) needs ~3.4mm above the pipe — clip from below, or lower the ribbon slightly (pre-existing).
 - [ ] IBC wall-hanger plate height still derives from the frame tube size (204.8mm, docs say 205); deriving it from the bar would make it 204 — decide.
 - [ ] Re-send after the IBC 3D fixes + rail-brake rename: overview, ibc-stack, film-plane-mechanism, water (construction re-sent 2026-12-14 — awaiting save); walkway + lighttrap carry only the rail-brake rename.
+- [ ] Fractional-mm leftovers (2026-12-14 audit): walkway half-lap depths 5.4 / 9.4 (RWK_HL_*), the 143.4 bearer gap + ribbon brace (RWK_BEARER_XS / cp.RIBBON_SUP_X — floor + center like the IBC rails), tray halves 2,174.5 (PROC_TRAY_W odd), the 399.2 post window (2in posts — reference).
+- [ ] Film plane decisions: X-carriage film-side wall under the gib is 1.6mm (3D too) — move the carriage ~2mm toward the film (frame-sweep clearance) or accept; F3 carriage-plate axle rows — 2D 38 gap / keeper 24 from top vs 3D 39.84 / CARRIAGE_PLATE_KEEPER_EDGE 28, pick one; clevis base overhangs the gusset heel by 0.4mm; F1 — slim to the fastener schedule, keep, or move the schedule into Appendix A.
+- [ ] Re-send all 9 stale models (overview, spraybar, ibc-stack, construction — re-sent 2026-12-14, awaiting save — walkway, film-plane-mechanism, lighttrap, electrical, water), then run check_film_plane_motion.py after the film-plane send; publish is blocked until then.
 - [ ] Pre-existing CROWDED label overlaps flagged by tidy_labels --overflow on hinged-panel 1,2,3,7,8,9,10,16; light-trap 1,4,5,10,11; IBC frame 2,4,5,6; walkway 2,3,9; pinhole-panel inset; spray-bar Sheet 7 left panel.
 
 ## 🎞️ Film-plane corner — must support tilt + swing (2026-12-11) — OPEN, redesign

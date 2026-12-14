@@ -2533,8 +2533,8 @@ def sheet_f4():
             draw_dim_h(ax, prev, hx, bw + 6, fmt_mm(hx - prev), fs=5.0, font=FONT, offset=6)
             prev = hx
         for tx in taps:                             # M6 tapped THRU for the end-stop set screw (M6×8 flat tip, proud on the pad side)
-            draw_circle(ax, tx, bw / 2, 2.5, lw=0.9, color=OUT, zorder=5)
-            draw_circle(ax, tx, bw / 2, 3.0, lw=0.5, color=OUT, ls=(0, (2, 1.5)), zorder=5)
+            _round_hole(ax, tx, bw / 2, 2.5, lw=0.9, cross=False)
+            _round_hole(ax, tx, bw / 2, 3.0, lw=0.5, ls=(0, (2, 1.5)), cross=False)
             ref = 0 if tx < length / 2 else length
             draw_dim_h(ax, min(ref, tx), max(ref, tx), -8, fmt_mm(abs(tx - ref)), fs=4.8, font=FONT, above=False, offset=4)
         if taps:
@@ -2809,7 +2809,11 @@ def sheet_f6():
         for x, y in ((Wd / 2, bore_z), (Wd / 2 - bx, bolt_z), (Wd / 2 + bx, bolt_z)):
             ax.plot([x, -14], [y, y], **WIT)
         draw_dim_h(ax, 0, Wd, -16, fmt_mm(Wd), fs=5.8, font=FONT, above=False)
-        draw_dim_h(ax, Wd / 2 - bx, Wd / 2 + bx, Hh + 8, f"{fmt_mm(2 * bx)} (±{fmt_mm(bx)} on CL)", fs=5.2, font=FONT)
+        draw_dim_h(ax, Wd / 2 - bx, Wd / 2 + bx, Hh + 22, f"{fmt_mm(2 * bx)} (±{fmt_mm(bx)} on CL)", fs=5.2, font=FONT)
+        draw_dim_h(ax, 0, Wd / 2 - bx, Hh + 8, fmt_mm(Wd / 2 - bx), fs=5.0, font=FONT)
+        draw_dim_h(ax, Wd / 2 + bx, Wd, Hh + 8, fmt_mm(Wd / 2 - bx), fs=5.0, font=FONT)
+        for dx in (-bx, bx):
+            ax.plot([Wd / 2 + dx] * 2, [bolt_z, Hh + 22], **WIT)
         draw_dim_v(ax, -26, 0, Hh, fmt_mm(Hh), fs=5.8, font=FONT)
         draw_dim_v(ax, -14, 0, bore_z, fmt_mm(bore_z), fs=5.0, font=FONT)
         draw_dim_v(ax, Wd + 12, 0, bolt_z, fmt_mm(bolt_z), fs=5.0, font=FONT)
@@ -2834,7 +2838,7 @@ def sheet_f6():
         "4. Break edges 0.5mm; general tolerance ±0.2mm; bore position ±0.1mm to the countersink pair.",
     ]
     _fab_sheet("F6", "film-plane-f6.png", "X-carriage hanger plate — 3/8in 304, Ø13 clearance for the rod end + 2× countersunk M5",
-               [([0.06, 0.36, 0.55, 0.58], (-40, Wd + 90), (-40, Hh + 20), "A — FACE (from the rod-end side)", face),
+               [([0.06, 0.36, 0.55, 0.58], (-40, Wd + 90), (-40, Hh + 34), "A — FACE (from the rod-end side)", face),
                 ([0.64, 0.36, 0.30, 0.58], (-30, T + 70), (-40, Hh + 20), "B — EDGE", edge)], notes)
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -2848,7 +2852,7 @@ def sheet_f7():
 
     # ── View A — flat L-gusset profile + drilling layout (datum = frame corner, bottom-left) ──
     axA = fig.add_axes([0.08, 0.40, 0.74, 0.52]); axA.set_aspect("equal"); axA.axis("off")
-    axA.set_xlim(-72, L + 170); axA.set_ylim(-70, L + 40)
+    axA.set_xlim(-72, L + 170); axA.set_ylim(-70, L + 52)
     Lpath = [(0, 0), (L, 0), (L, leg), (leg, leg), (leg, L), (0, L)]       # flat L outline: two 'leg'-wide arms, 'L' overall
     axA.add_patch(Polygon(Lpath, closed=True, fc="white", ec=OUT, lw=1.6, zorder=3))   # blueprint — no fill color
     b1, b2 = p0, p0 + sp                                                   # J5 pair along each arm (3D: corner_slide_parts frame_bolts)
@@ -2862,6 +2866,13 @@ def sheet_f7():
         draw_circle(axA, ux + dx, uz, 6.2, lw=0.5, color=OUT, zorder=6)
     # hole-locating dims OUTSIDE the piece — X-dims stacked BELOW, Z-dims stacked LEFT; overall outermost. Arm width on the right.
     draw_dim_v(axA, L + 22, 0, leg, f"{fmt_mm(leg)} arm", fs=5.4, font=FONT, offset=6)
+    draw_dim_v(axA, L + 22, leg, L, f"{fmt_mm(L - leg)} cut-out", fs=5.4, font=FONT, offset=6)
+    draw_dim_h(axA, 0, leg, L + 10, f"{fmt_mm(leg)} arm", fs=5.4, font=FONT, offset=6)
+    draw_dim_h(axA, leg, L, L + 10, f"{fmt_mm(L - leg)} cut-out", fs=5.4, font=FONT, offset=6)
+    axA.plot([L, L + 22], [L, L], **WIT); axA.plot([L, L], [leg, L + 10], **WIT)
+    draw_dim_h(axA, ux - FP_CLEVIS_SCREW_X, ux + FP_CLEVIS_SCREW_X, uz + 14, f"{fmt_mm(2 * FP_CLEVIS_SCREW_X)} (±{fmt_mm(FP_CLEVIS_SCREW_X)})", fs=4.8, font=FONT, offset=4)
+    for dx in (-FP_CLEVIS_SCREW_X, FP_CLEVIS_SCREW_X):
+        axA.plot([ux + dx] * 2, [uz + 6, uz + 14], **WIT)
     draw_dim_h(axA, 0, ux, -12, fmt_mm(ux), fs=5.0, font=FONT, above=False, offset=5)   # rod-end joint X
     draw_dim_h(axA, 0, b1, -22, fmt_mm(b1), fs=5.0, font=FONT, above=False, offset=5)   # J5 horiz X (near)
     draw_dim_h(axA, 0, b2, -32, fmt_mm(b2), fs=5.0, font=FONT, above=False, offset=5)   # J5 horiz X (far)
@@ -2875,8 +2886,8 @@ def sheet_f7():
         axA.plot([hx, hx], [hy, -32], color=DIM, lw=0.3, ls=(0, (2, 2)), zorder=4)
         axA.plot([hx, -32], [hy, hy], color=DIM, lw=0.3, ls=(0, (2, 2)), zorder=4)
     leader(axA, b2, edge, L - 15, -10, f"J5: 2× M6 → 6061 frame\n(per member, ×2 members) · {sp}mm pitch", ha="left", fs=5.5, color=C_FRAME, font=FONT, bbox=LBL_BG)
-    leader(axA, ux, uz, L * 0.8, L, f"2× Ø6.6 at ±{FP_CLEVIS_SCREW_X}mm — clevis-U base screws (M6×20\nflat-head from the image side, through the frame leg; F12)", ha="left", fs=5.5, color=C_SWING, font=FONT, bbox=LBL_BG)
-    axA.text(-56, L + 26, "A — FLAT L-GUSSET  (laser/waterjet cut, ¼in 304 plate; datum = frame corner, dims to hole centers)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
+    leader(axA, ux + FP_CLEVIS_SCREW_X + 3, uz + 3, 45, 62, f"2× Ø6.6 at ±{FP_CLEVIS_SCREW_X}mm —\nclevis-U base screws\n(M6×20 flat-head from the\nimage side, through the\nframe leg; F12)", ha="left", fs=5.5, color=C_SWING, font=FONT, bbox=LBL_BG)
+    axA.text(-56, L + 40, "A — FLAT L-GUSSET  (laser/waterjet cut, ¼in 304 plate; datum = frame corner, dims to hole centers)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
     ax_n = fig.add_axes([0.06, 0.085, 0.90, 0.22]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
@@ -2990,7 +3001,7 @@ def sheet_f8():
     plt.close(fig)
     print(f"  → {DIAGRAMS_DIR}/film-plane-f8.png")
 
-def _round_hole(ax, cx, cy, r, color=None):
+def _round_hole(ax, cx, cy, r, color=None, ls="-", lw=1.1, cross=True):
     """A drilled hole that RENDERS circular on a non-aspect-equal axis (the flat-bar
     views are length-compressed, so a plain Circle would come out elliptical). Reads
     the live data-per-inch on each axis and stretches the marker to cancel it."""
@@ -3001,9 +3012,10 @@ def _round_hole(ax, cx, cy, r, color=None):
     xpi = (x1 - x0) / (bb.width * fig.get_figwidth())
     ypi = (y1 - y0) / (bb.height * fig.get_figheight())
     k = ypi / xpi                                   # >1 ⇒ x LESS compressed → narrow the x marker to render circular
-    ax.add_patch(Ellipse((cx, cy), 2 * r / k, 2 * r, fill=False, ec=color, lw=1.1, zorder=5))
-    ax.plot([cx - r / k * 1.4, cx + r / k * 1.4], [cy, cy], color=color, lw=0.5, zorder=6)
-    ax.plot([cx, cx], [cy - r * 1.4, cy + r * 1.4], color=color, lw=0.5, zorder=6)
+    ax.add_patch(Ellipse((cx, cy), 2 * r / k, 2 * r, fill=False, ec=color, lw=lw, ls=ls, zorder=5))
+    if cross:
+        ax.plot([cx - r / k * 1.4, cx + r / k * 1.4], [cy, cy], color=color, lw=0.5, zorder=6)
+        ax.plot([cx, cx], [cy - r * 1.4, cy + r * 1.4], color=color, lw=0.5, zorder=6)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -3050,7 +3062,7 @@ def sheet_f9():
 
     # ── View B — weldment SIDE: back-plate edge, seat, upstand, gusset ──
     axB = fig.add_axes([0.35, 0.34, 0.30, 0.58]); axB.set_aspect("equal"); axB.axis("off")
-    axB.set_xlim(-40, proj + 60); axB.set_ylim(-50, bph + 30)
+    axB.set_xlim(-46, proj + 60); axB.set_ylim(-50, bph + 30)
     axB.add_patch(Rectangle((0, 0), pt, bph, fc="white", ec=OUT, lw=1.4, zorder=3))                   # back-plate
     axB.add_patch(Rectangle((pt, seat0), proj, st, fc="white", ec=OUT, lw=1.2, zorder=4))             # seat
     axB.add_patch(Rectangle((pt, seat0 + st), pt, ush, fc="white", ec=OUT, lw=1.2, zorder=4))         # upstand on the seat, at the plate face
@@ -3060,6 +3072,7 @@ def sheet_f9():
     draw_dim_v(axB, pt + proj + 12, seat0 - gh, seat0, f"gusset {gh}mm", fs=5.0, font=FONT, right=True)
     draw_dim_v(axB, pt + proj + 12, seat0, seat0 + st, f"{st}mm", fs=5.0, font=FONT, right=True)
     draw_dim_v(axB, -14, seat0 + st, seat0 + st + ush, f"upstand {ush}mm", fs=5.0, font=FONT)
+    draw_dim_v(axB, -30, 0, bph, fmt_mm(bph), fs=5.6, font=FONT)
     leader(axB, pt + proj * 0.35, seat0 - gh * 0.3, 60, 30, f"gusset {pt}mm, on the\nseat centerline", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
     leader(axB, pt * 1.5, seat0 + st + ush * 0.7, 40, bph - 10, "the rail END butts the upstand", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
     for y in FP_BR_SEAT_SCREW_YD:                          # 2× M8 tapped THRU the seat, Yd from the upstand face (rail end)
@@ -3079,6 +3092,11 @@ def sheet_f9():
     draw_dim_h(axC, 0, hx[0], -14, f"{fmt_mm(hx[0])}", fs=5.0, font=FONT, above=False)
     draw_dim_v(axC, -26, 0, pw, f"{fmt_mm(pw)}", fs=5.4, font=FONT)
     draw_dim_v(axC, -12, 0, pw / 2 - 50, f"{fmt_mm(pw / 2 - 50)}", fs=5.0, font=FONT)
+    draw_dim_v(axC, -12, pw / 2 - 50, pw / 2 + 50, "100mm", fs=5.0, font=FONT)
+    draw_dim_h(axC, hx[0], hx[1], -14, f"{fmt_mm(hx[1] - hx[0])}", fs=5.0, font=FONT, above=False)
+    for x in hx:
+        for z in (pw / 2 - 50, pw / 2 + 50):
+            axC.plot([x, x], [z, -14], **WIT); axC.plot([x, -12], [z, z], **WIT)
     axC.text(-40, pw + 22, f"C — EXTERIOR PLATE  ({pt}mm, 4× Ø13.5)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── View D — LEFT drop-in seat variant (BL/TL near), seat PLAN + side gusset: dowels + gusset instead of the M8 holes ──

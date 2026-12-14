@@ -527,7 +527,7 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 4.3.4 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
 - [ ] 4.3.5 — Lift each **left removable rail section** straight up off its dowels.
 - [ ] 4.3.6 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
-- [ ] 4.3.7 — Bungee each **rail section** to the grating (two cords per rail).
+- [ ] 4.3.7 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
 - [ ] 4.3.8 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] 4.3.9 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] 4.3.10 — Lift each **strip** off its chamfer.
@@ -649,7 +649,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.17 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
 - [ ] 5.5.18 — Lift each **left removable rail section** straight up off its dowels.
 - [ ] 5.5.19 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
-- [ ] 5.5.20 — Bungee each **rail section** to the grating (two cords per rail).
+- [ ] 5.5.20 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
 - [ ] 5.5.21 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] 5.5.22 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] 5.5.23 — Lift each **strip** off its chamfer.

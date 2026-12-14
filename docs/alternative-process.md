@@ -618,7 +618,7 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.3.4 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
 - [ ] A4.3.5 — Lift each **left removable rail section** straight up off its dowels.
 - [ ] A4.3.6 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
-- [ ] A4.3.7 — Bungee each **rail section** to the grating (two cords per rail).
+- [ ] A4.3.7 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
 - [ ] A4.3.8 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] A4.3.9 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] A4.3.10 — Lift each **strip** off its chamfer.
@@ -745,7 +745,7 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.17 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
 - [ ] A5.5.18 — Lift each **left removable rail section** straight up off its dowels.
 - [ ] A5.5.19 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
-- [ ] A5.5.20 — Bungee each **rail section** to the grating (two cords per rail).
+- [ ] A5.5.20 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
 - [ ] A5.5.21 — Lift out the **left walkway** and the door-end near-deck section.
 - [ ] A5.5.22 — Release the four **1590A13 draw latches** on each apron strip.
 - [ ] A5.5.23 — Lift each **strip** off its chamfer.

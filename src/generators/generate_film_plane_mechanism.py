@@ -3191,8 +3191,9 @@ def sheet_f10():
         _outline(ax, [(0, 0), (hw, 0), (hw, lt), (lt, lt), (lt, FP_ANGLE_LEG), (0, FP_ANGLE_LEG)])
         ax.add_patch(Rectangle((lt, lt), CW, CD, fc="none", ec=DIM, lw=0.6, ls=(0, (5, 2)), zorder=3))   # rail (phantom)
         draw_dim_h(ax, 0, hw, -10, fmt_mm(hw), fs=5.0, font=FONT, above=False, offset=lbl_offset)
-        draw_dim_v(ax, -10, 0, FP_ANGLE_LEG, fmt_in(FP_ANGLE_LEG), fs=5.0, font=FONT, offset=lbl_offset)
-        draw_dim_h(ax, 0, lt, FP_ANGLE_LEG + 6, fmt_in(lt), fs=4.6, font=FONT, offset=lbl_offset)
+        draw_dim_v(ax, -10, 0, FP_ANGLE_LEG, fmt_stock(FP_ANGLE_LEG), fs=5.0, font=FONT, offset=lbl_offset)
+        draw_dim_h(ax, 0, lt, FP_ANGLE_LEG + 6, "", fs=4.6, font=FONT)
+        ax.text(-2, FP_ANGLE_LEG + 6, fmt_stock(lt), fontsize=4.6, color=DIM, ha="right", va="center", **FONT)
         ax.text(lt + 3, lt + CD + 3, "rail (phantom)", fontsize=4.6, color=DIM, **FONT)
 
     def flange(ax):                                          # far flange + exterior plate share the bolt pattern
@@ -3226,7 +3227,7 @@ def sheet_f10():
     _fab_sheet("F10", "film-plane-f10.png", "Left-rail lift-out hardware + far-left fixing — 304 L bracket (dowels + thumb screw), far flange + exterior plate",
                [([0.03, 0.62, 0.42, 0.31], (-50, LL + 60), (-52, hw + 40), "A — L BRACKET, horizontal leg (plan)", lplan),
                 ([0.03, 0.34, 0.33, 0.25], (-30, LL + 40), (-40, FP_ANGLE_LEG + 24), "B — L BRACKET, vertical leg (cargo-door side)", lfront),
-                ([0.37, 0.34, 0.10, 0.25], (-24, hw + 12), (-20, CD + 24), "C — END", lend),
+                ([0.37, 0.34, 0.12, 0.25], (-24, hw + 22), (-20, CD + 24), "C — END", lend),
                 ([0.52, 0.40, 0.44, 0.53], (-45, fl_w + 110), (-55, fl_h + 30), "D — FAR FLANGE / EXTERIOR PLATE", flange)], notes)
 
 

@@ -3059,7 +3059,7 @@ def sheet_f6():
             _hole(ax, Wd / 2 + dx, bolt_z, 2.75, csk=True)
         for x, y in ((Wd / 2, bore_z), (Wd / 2 - 15, bolt_z), (Wd / 2 + 15, bolt_z)):
             ax.plot([x, x], [y, -14], **WIT); ax.plot([x, -14], [y, y], **WIT)
-        draw_dim_h(ax, 0, Wd, -26, f"{Wd:g}mm", fs=5.8, font=FONT, above=False)
+        draw_dim_h(ax, 0, Wd, -30, f"{Wd:g}mm", fs=5.8, font=FONT, above=False)
         draw_dim_h(ax, 0, Wd / 2 - 15, -14, f"{Wd / 2 - 15:.2f}mm", fs=5.0, font=FONT, above=False)
         draw_dim_h(ax, Wd / 2 - 15, Wd / 2 + 15, Hh + 8, "30mm", fs=5.2, font=FONT)
         draw_dim_v(ax, -26, 0, Hh, f"{Hh:.1f}mm", fs=5.8, font=FONT)

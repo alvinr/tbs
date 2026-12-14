@@ -707,7 +707,7 @@ def pipes_pass(data, margin=1.0):
 # skate/clamp precision mechanism and liquid vessels are out of scope on either the bolt OR the member.
 _NON_BOLT_FASTENER = ("u-joint", "u joint", "gib", " pad", "shim", "dowel", "washer", "threaded rod",
                       "stud")
-_MECH_KEYS = ("axle", "wheel", "skate", "carriage", "cam-brake", "cam brake", "ball-joint", "ball joint",
+_MECH_KEYS = ("axle", "wheel", "skate", "carriage", "rail-brake", "rail brake", "ball-joint", "ball joint",
               "clamp bolt", "clamp csk", "roller", "socket", "manifold", "water in", "bath", "lever",
               "u-joint", "u joint", "gib", "cam ")
 # Floor-level steel the pipe passes skip (a pipe may cross the floor) or misread as a fastener ("floor-anchor"),

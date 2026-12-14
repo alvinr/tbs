@@ -54,7 +54,7 @@ from tbs_constants import (C_WID, FP_LIFT_PIN_D, FP_LIFT_NEAR_PIN_L, FP_LIFT_FAR
                            C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR,
                            C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT)
 
-C_CLAMP = "#3A3A40"  # cam rail-brake (fp-cam-clamp, McMaster 5128A63)
+C_CLAMP = "#3A3A40"  # toggle rail-brake (fp-cam-clamp, McMaster 5128A63)
 
 # real container/film layout (mm) — sourced from tbs_constants via ov (no hardcoded copies)
 CH = ov.C_HGT                        # interior height
@@ -391,7 +391,7 @@ def emit_slide(label, spec, ox=0, oy=0, oz=0, alpha=None):
 def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
     """SINGLE source for the captured-skate carriage (spray-bar pattern): Ø32 acetal load rollers +
     cantilevered Ø10 axles, Ø20 keeper rollers (anti-lift/anti-tip) + Ø8 axles, the carriage plate +
-    axle-retainer bolts, and the cam rail-brake (5128A63, base/arm/UHMW pad/lever). Both corner() (flat
+    axle-retainer bolts, and the toggle rail-brake (5128A63, base/arm/spindle/handle). Both corner() (flat
     install) and movement() (the Carriage DC group) draw from this so the two can't drift. The Ø10 axle
     is cantilevered from the inboard carriage and exits the channel opening — it never crosses a flange.
     `ty` = the backing-side Y (FP_Y_PARK install / FP_Y schematic); `suffix` = the label tail (' BL' /
@@ -430,7 +430,7 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
     plate_z0  = plate_top - CARRIAGE_PLATE_H
     plate_y0  = (RY[0] + RY[1]) / 2 - CARRIAGE_PLATE_W / 2
     P.append(draw.ruby_box(f"Carriage plate (bolted to skate axles){suffix}", inb - CARRIAGE_PLATE_T / 2, plate_y0, plate_z0, CARRIAGE_PLATE_T, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, color=C_CAR))
-    # CAM RAIL-BRAKE (fp-cam-clamp, 5128A63): base on the carriage-plate top; the hold-down arm reaches
+    # TOGGLE RAIL-BRAKE (fp-cam-clamp, 5128A63): base on the carriage-plate top; the hold-down arm reaches
     # OUTBOARD over the channel top flange + a UHMW pad presses DOWN on it (self-reacting against the Ø32
     # roller on the bottom flange). Thrown to lock depth for the shot + transport. One per braked corner (BL, BR, TR).
     if cin > 0 and zc > ov.C_HGT / 2:                      # TL: no rail brake — three brakes (BL, BR, TR) fix the plane
@@ -472,18 +472,18 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
     ox = padx + d * bw / 2                                 # base outboard edge X
     st = 3.0                                               # seat angle thickness
     seat = [(xo, bb), (ox, bb), (ox, bb - st), (xo + d * st, bb - st), (xo + d * st, tfz - 3), (xo, tfz - 3)]
-    P.append(draw.ruby_prism(f"Cam-brake seat angle 304 (on the plate face){suffix}", seat, by0 - 2, bl + 4, color=C_STEEL, axis="y"))
-    P.append(draw.ruby_box(f"Cam-brake base (5128A63){suffix}", padx - bw / 2, by0, bb, bw, bl, bt, color=C_CLAMP))
+    P.append(draw.ruby_prism(f"Rail-brake seat angle 304 (on the plate face){suffix}", seat, by0 - 2, bl + 4, color=C_STEEL, axis="y"))
+    P.append(draw.ruby_box(f"Rail-brake toggle clamp base (5128A63){suffix}", padx - bw / 2, by0, bb, bw, bl, bt, color=C_CLAMP))
     for dx in (-7.5, 6.0):
-        P.append(draw.ruby_box(f"Cam-brake bracket (5128A63){suffix} {dx:+.0f}", padx + dx, by0 + 3, bb + bt, 1.5, bl - 6, 0.75 * IN - bt, color=C_CLAMP))
-    P.append(draw.ruby_box(f"Cam-brake hold-down arm{suffix}", padx - 3, by0 + bl / 2, bb + 13, 6, sy + 4 - (by0 + bl / 2), 2.5, color=C_CLAMP))
+        P.append(draw.ruby_box(f"Rail-brake toggle clamp bracket (5128A63){suffix} {dx:+.0f}", padx + dx, by0 + 3, bb + bt, 1.5, bl - 6, 0.75 * IN - bt, color=C_CLAMP))
+    P.append(draw.ruby_box(f"Rail-brake toggle clamp hold-down arm{suffix}", padx - 3, by0 + bl / 2, bb + 13, 6, sy + 4 - (by0 + bl / 2), 2.5, color=C_CLAMP))
     sp_bot = tfz + 4
-    P.append(draw.ruby_cylinder(f"Cam-brake spindle M4 (lengthened){suffix}", padx, sy, sp_bot, 2, bb + 0.87 * IN - sp_bot, color=C_STEEL, axis="z"))
+    P.append(draw.ruby_cylinder(f"Rail-brake toggle clamp spindle M4 (lengthened){suffix}", padx, sy, sp_bot, 2, bb + 0.87 * IN - sp_bot, color=C_STEEL, axis="z"))
     for nz in (bb + 15.5, bb + 10.5):
-        P.append(draw.ruby_cylinder(f"Cam-brake spindle nut M4{suffix} {nz:.0f}", padx, sy, nz, 3.5, 2.5, color=C_STEEL, axis="z"))
-    P.append(draw.ruby_cylinder(f"Cam-brake spindle tip cap (neoprene){suffix}", padx, sy, tfz, 4.5, 4, color="#2A2A2A", axis="z"))
+        P.append(draw.ruby_cylinder(f"Rail-brake toggle clamp spindle nut M4{suffix} {nz:.0f}", padx, sy, nz, 3.5, 2.5, color=C_STEEL, axis="z"))
+    P.append(draw.ruby_cylinder(f"Rail-brake toggle clamp spindle tip cap (neoprene){suffix}", padx, sy, tfz, 4.5, 4, color="#2A2A2A", axis="z"))
     hy0, hy1 = by0 + bl / 2, sy - 2.71 * IN + 4.7          # handle: pivot over the base → tip toward the pinhole
-    P.append(draw.ruby_prism(f"Cam-brake handle{suffix}", [(hy0, bb + 15), (hy1, bb + 22), (hy1, bb + 25.5), (hy0, bb + 19)],
+    P.append(draw.ruby_prism(f"Rail-brake toggle clamp handle{suffix}", [(hy0, bb + 15), (hy1, bb + 22), (hy1, bb + 25.5), (hy0, bb + 19)],
                              padx - 4, 8, color=C_CLAMP, axis="x"))
     return P
 
@@ -571,7 +571,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         P.append(film_plane_saddles({tag: (cx, zc)}, walls=(0,), liftout=(tag,)))
   # NEAR (pinhole-wall) only — the far end is the pivot post
 
-    # ── SKATE + CAM RAIL-BRAKE — captured Ø32 rollers / Ø10 axles / Ø20 keepers / carriage plate +
+    # ── SKATE + TOGGLE RAIL-BRAKE — captured Ø32 rollers / Ø10 axles / Ø20 keepers / carriage plate +
     # retainer bolts + cam-clamp (5128A63). SINGLE source shared with the Movement scene. ──
     mech0 = len(P)                                       # rails + seats above; the corner mechanism below
     P.extend(corner_skate_parts(cx, zc, fz, cin, ty, f" {tag}"))
@@ -821,7 +821,7 @@ def movement(corner="BL", two_way=False):
         rail_len += dy_fwd + 40
     carr = []
     static_ruby = "\n".join(channel_v(f"U-channel rail (Movement {corner})", cx, zc, rail_y0, rail_len, f"Move{corner}", cin))
-    # captured skate + carriage plate + axles + keepers + cam-brake — SINGLE source shared with corner()
+    # captured skate + carriage plate + axles + keepers + rail brake — SINGLE source shared with corner()
     carr.extend(corner_skate_parts(cx, zc, fz, cin, FP_Y, f" (Movement {corner})"))
     # the ACTIVE cross-slide way (fixed to the carriage); the stack floats a SMALL foreshortening along it
     carr.append(deploy_rail)
@@ -1268,7 +1268,7 @@ def film_plane_saddles(corners, skip=(), walls=(0, C_WID), stub_clear=None, guss
 def film_plane_mechanism(part="all"):
     """The film-plane corner mechanism — the REAL detailed assembly, reused verbatim from the dedicated
     model (generate_film_plane_mechanism_model.corner()/film_plane()) so overview shows the SAME
-    web-vertical rails + skate/rollers/carriage-plate + cam-brake + green-Z/purple-X cross-slides +
+    web-vertical rails + skate/rollers/carriage-plate + rail brake + green-Z/purple-X cross-slides +
     U-joint + 304 corner-plate + 2×2 angle film frame as film-plane-mechanism.skp — one source, no
     duplication (2026-08-11; superseded the coarse rail-box + runner-block stand-in).
     `part`: "all" (default), "beams" (the 4 corner rails + carriages — the structural support installed
@@ -1281,7 +1281,7 @@ def film_plane_mechanism(part="all"):
     parts = []
     if part in ("all", "beams"):
         # the 4 DETAILED corners — web-vertical U-channel rails (end-flanges R / drop-in stub+bridge L)
-        # + skate/rollers + carriage plate + cam-brake + green-Z/purple-X cross-slides + U-joint + 304
+        # + skate/rollers + carriage plate + rail brake + green-Z/purple-X cross-slides + U-joint + 304
         # corner plate. Reused verbatim from the dedicated model (same absolute coords + args as
         # corners()); corner() emits ov.ruby_* so the parts land in this component directly.
         parts.append(corner("BL", X_L, PZ0, PZ_HB_BOT, +1, "L"))

@@ -147,7 +147,10 @@ def stowed():
     return {"Evap cooler (stowed)": [t.EVAP_STOW_X, t.EVAP_STOW_YD, t.EVAP_STOW_Z,
                                      t.EVAP_STOW_X + t.EVAP_W, t.EVAP_STOW_YD + t.EVAP_D, t.EVAP_STOW_Z + t.EVAP_H],
             "Solar panels (stowed, on edge)": [t.SOLAR_STOW_X0, sy0, t.SOLAR_STOW_Z0, t.SOLAR_STOW_X0 + t.SOLAR_PANEL_L,
-                                               sy0 + n * th + (n - 1) * foam, t.SOLAR_STOW_Z0 + t.SOLAR_PANEL_W]}
+                                               sy0 + n * th + (n - 1) * foam, t.SOLAR_STOW_Z0 + t.SOLAR_PANEL_W],
+            "Left rail sections (stowed on the far walkway)": [t.FP_RAIL_STOW_X0, t.FP_RAIL_STOW_YD[0], t.WALKWAY_H,
+                                                              t.FP_RAIL_STOW_X0 + 2090 - t.FP_CORNER_SEAT_PLATE_T, t.FP_RAIL_STOW_YD[1] + t.FP_RAIL_WEB,
+                                                              t.WALKWAY_H + t.FP_RAIL_FLANGE]}
 
 
 def run(margin=0.0):

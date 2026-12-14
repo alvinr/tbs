@@ -1365,7 +1365,7 @@ FLOOR_PLATE_T      = 8     # floor-anchor sub-plate (strongback) thickness (mm) 
                            # members aren't standardized; ISO 1496-1). The feet sit ON this plate, so the
                            # upright base rises by FLOOR_PLATE_T and the post is cut shorter by the same
                            # amount — the frame TOP (TOP_Z, tote-stack-derived) and everything above are
-                           # unchanged. Shared IBC + walkway. See ibc-stacking §3.4a / walkway §5.1a.
+                           # unchanged. Shared IBC + walkway. See ibc-stacking §3.6 / walkway §5.2.
 IBC_FOOT_BOLT_D    = 12    # M12 floor anchor bolt
 IBC_FOOT_BOLT_PCD  = 100   # X pitch of the foot's bolt pair (mm) — ±50mm from the plate CL, in the tab
 IBC_FOOT_BOLT_N    = 2     # foot→sub-plate bolts per foot (one row, in the corridor-side tab)

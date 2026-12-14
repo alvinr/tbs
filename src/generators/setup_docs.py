@@ -467,7 +467,7 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Photosensitive Materials](photosensitive-plane-options.md) | All process options, ISO equivalents, spectral response, per-image costs |
 | [Processing System](water-system-report.md) | Off-grid three-circuit water system design and Bill of Materials |
 | [Film Plane Mechanism](film-plane-mechanism-report.md) | 4-corner independent actuation — design, drawings, shopping list |
-| [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — 82 threaded encased magnets at 150mm on a receptive strip, all four edges, parts list |
+| [Muslin Magnetic Mount](film-clamp-mechanism-report.md) | Magnetic muslin mount — 78 threaded encased magnets at 150mm on a receptive strip, all four edges, parts list |
 | [Pinhole Disc Holder (Front Board)](pinhole-disc-holder-report.md) | Quick-change pinhole disc holder — retaining ring, thumb screws, interchangeable discs/lens, drawings |
 | [Pinhole Report](pinhole-report.md) | Pinhole wall interface — the wall aperture and the adapter the front board bolts to |
 | [Container Selection & Construction](container-report.md) | Container options, US transport compliance, interior conversion, light-sealing |
@@ -494,7 +494,7 @@ The container travels by commercial hire truck. No CDL required for the operator
 | [Component Dependency Map](component-dependency-map.md) | System component registry, diagram index, and change propagation guide |
 | [Component Dimension Audit](component-dimension-audit.md) | Purchased-part dimensional reconciliation — real product sizes vs as-drawn, with datasheet links |
 | [Weight Distribution](weight-distribution-report.md) | Container weight analysis — dry, camera ready, materials exhausted — CG positions and ISO compliance |
-| [Chemistry Prep Shelves](chemistry-prep-shelves.md) | Two fold-down shelves on pinhole wall for cyanotype chemistry mixing and materials staging |
+| [Chemistry Prep Shelves](chemistry-prep-shelves.md) | A fold-down shelf on the pinhole wall for cyanotype chemistry mixing and materials staging |
 | [Plywood Cut Sheets](plywood-cut-sheets.md) | Single plywood schedule + nesting layout for every subsystem — one buyer/fabricator cut sheet, grouped by grade and thickness |
 | [Processing Tray & Spray Bar](processing-tray-and-spray-bar.md) | 304 SS processing tray and telescoping spray bar gantry — construction, operation, and parts list |
 | [Hinged Light-Trap Panel](hinged-panel-report.md) | Stepped cargo-door panel with revolving drum light trap, ~56° transport swing about the pivot, and light seal design |

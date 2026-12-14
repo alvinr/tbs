@@ -210,7 +210,7 @@ CONTAINER = [
 ]
 
 # §6 Housed revolving-door light lock (plastic-skin) — detail already = scenario.
-# §6 = hinged-panel-report.md §8.2 (housing + drum). Line items mirror that BOM.
+# §6 = hinged-panel-report.md §8 housing + drum row (housing + drum). Line items mirror that BOM.
 LIGHTLOCK = [
     LineItem("3/16\" UV-stab HDPE — Ø800 housing shell (3× 4×8 ft, ~65 ft²)", 555, 555, 555, "rolled + extrusion-welded; US Plastics 46685 @ $184.99/sheet"),
     LineItem("1/8\" HDPE — Ø864 drum shell (3× 4×8 ft)", 370, 370, 370, "US Plastics 46684 @ $123.34/sheet; caps are now Al (separate line)"),
@@ -239,9 +239,9 @@ LIGHTLOCK = [
     LineItem("Fabrication — roll + weld 2 cylinders, roll rim-angle, fit metal caps/bearings (16–22 hrs)", 800, 975, 1150, "Local plastic + metal fab"),
 ]
 
-# §6b = hinged-panel-report.md §8.3 (swing pivot) + §8.4 (fixed door frame). Line items mirror both.
+# §6b = hinged-panel-report.md §8 swing-pivot row (swing pivot) + §8 door-frame row (fixed door frame). Line items mirror both.
 SWINGPIVOT = [
-    # §8.3 swing pivot hardware
+    # §8 swing-pivot row swing pivot hardware
     LineItem("Ø89×8 CHS pivot post + machined hub / thrust collar", 180, 240, 300, "carries ~3.6 kN·m swing cantilever; Metal Supermarkets / local fab"),
     LineItem("Pivot floor/roof mount plates + anchor bolts + 3 hinge brackets", 70, 95, 120, "2026-11-22: 200×140×20 rectangular plates (post 75mm off the wall), floor plate into the left floor-anchor sub-plate, 8× M12; 2026-08-28: + 3 welded hub brackets (previously uncosted); local fab / McMaster — Sheet 10"),
     LineItem("Thrust ball bearing, 51118 (Ø90 bore, single-direction)", 80, 80, 80, "Bearings Direct $80.03 firm; SF>50 on the 3.24 kN axial"),
@@ -250,13 +250,13 @@ SWINGPIVOT = [
     LineItem("Top + bottom wall stays (3/4in turnbuckle + jaw ends + jam nuts + spacers) + lugs + 4-bolt anchor plates", 360, 375, 390, "2026-11-23: 2× McMaster 2996T533 + 3001T514/714 jaws + 2995T902 jam nuts (firm) + spacers / lugs + anchor plates (est) — was a 5/8in jaw-eye (JETBGV58X6) + eye rods est $90–120; the stay spans 883mm pin to pin, which a 6in turnbuckle could not reach"),
     LineItem("Stay-anchor crush sleeves, 1-3/8in OD × 1/4in DOM tube (1 ft → 8 sleeves)", 36, 36, 36, "2026-11-22: one per M16 stay-anchor wall bolt, cut to the measured corrugation hollow; McMaster 7767T761 $35.88/ft firm"),
     LineItem("Drop-in rail saddles + tapered dowels (×4, removable left film rails)", 80, 105, 130, "Local fab / McMaster"),
-    # §8.4 fixed door frame
+    # §8 door-frame row fixed door frame
     LineItem("Fixed door frame — 50×20×3 RHS members (×3)", 90, 105, 120, "Metal Supermarkets — reuses the IBC retaining-bar section; lighter (frame no longer weight-bearing, only seal + latch load)"),
     LineItem("Fixed door frame — top/bottom strip-brush light seals (2× 74405T126 brush + 2× 8813T53 holder)", 129, 129, 129, "McMaster $28.88+$35.37/8ft ×2 = $128.50 firm; seal paths #3–#4 — panel sweeps through the bristles"),
     LineItem("Fixed door frame — welding/fabrication + BOLTED wall attachment (M10 @ ~300 into the container door opening) + opening-edge U-channel", 200, 275, 350, "Local fab"),
 ]
 
-# §6c = hinged-panel-report.md §8.1 (panel structure). Line items mirror that BOM. This section was
+# §6c = hinged-panel-report.md §8 panel-structure row (panel structure). Line items mirror that BOM. This section was
 # MISSING from the model — the stepped panel itself (frame, skins, EPDM, latches, B2 bay, handle) had
 # no home, so the grand total undercounted the hinged panel by its full cost.
 PANEL = [
@@ -996,7 +996,7 @@ def _inline_blocks() -> dict:
         "ibc-totes":      (_IBC, lambda: f"${IBC_TOTES_COST:,}"),
         "ibc-total-low":  (_IBC, lambda: f"${_ibc_frame().low + IBC_TOTES_COST:,}"),
         "ibc-total-high": (_IBC, lambda: f"${_ibc_frame().high + IBC_TOTES_COST:,}"),
-        # processing-tray-and-spray-bar.md §6 BOM subtotals (from the WATER line items).
+        # processing-tray-and-spray-bar.md §5 BOM subtotals (from the WATER line items).
         # Shared across the dedicated report + the two docs that summarize/point to it.
         "tray-low": ([_PT, _CA, "tray-research.md"], lambda: f"${_pt_line('Processing tray').low:,}"),
         "tray-high": ([_PT, _CA, "tray-research.md"], lambda: f"${_pt_line('Processing tray').high:,}"),
@@ -1035,10 +1035,10 @@ def _inline_blocks() -> dict:
         "clamp-system-low": (_FC, lambda: f"${_clamp_system('low'):,}"),
         # (The front-board total is single-sourced in pinhole-disc-holder-report.md §9 via the
         # parts:front-board block; FRONT_BOARD_MID/HIGH remain the scenario model's EXPECTED['front-board'].)
-        # hinged-panel-report.md §8.1–8.5 — the panel's four assemblies (§6c / §6 / §6b-split) + total.
+        # hinged-panel-report.md §8 rows — the panel's four assemblies (§6c / §6 / §6b-split) + total.
         "hp-panel-low": (_HP, lambda: f"${total(PANEL)[0]:,}"),
         "hp-panel-high": (_HP, lambda: f"${total(PANEL)[2]:,}"),
-        # LIGHTLOCK total (= §6) — owned by hinged-panel §8.2; also single-sources the custom-fab
+        # LIGHTLOCK total (= §6) — owned by hinged-panel §8 housing + drum row; also single-sources the custom-fab
         # cost restated in light-trap-selection.md §3.2/§4 (a key may live in several docs).
         "hp-housing-low": ((_HP, _LTS), lambda: f"${total(LIGHTLOCK)[0]:,}"),
         "hp-housing-high": ((_HP, _LTS), lambda: f"${total(LIGHTLOCK)[2]:,}"),
@@ -1107,7 +1107,7 @@ def _ibc_frame() -> LineItem:
     return next(li for li in WATER if li.label.startswith("IBC stacking frame"))
 
 
-# processing-tray-and-spray-bar.md §6 — the tray + spray-bar line items own their price bands.
+# processing-tray-and-spray-bar.md §5 — the tray + spray-bar line items own their price bands.
 def _pt_line(prefix: str) -> LineItem:
     return next(li for li in WATER if li.label.startswith(prefix))
 
@@ -1126,8 +1126,8 @@ def _clamp_system(which: str) -> int: # which = 'low' | 'high'
     return sum(getattr(_film_line(p), which) for p in ("Muslin magnets", "Muslin magnet knobs", "Muslin magnet receptive tape"))
 
 
-# hinged-panel-report.md §8.3/§8.4 — §6b SWINGPIVOT bundles the swing pivot (§8.3) + door frame (§8.4);
-# split them out for the report's separate §8.3/§8.4/§8.5 rows.
+# hinged-panel-report.md §8 swing-pivot row/§8 door-frame row — §6b SWINGPIVOT bundles the swing pivot (§8 swing-pivot row) + door frame (§8 door-frame row);
+# split them out for the report's separate §8 rows rows.
 def _swing_only(which: str) -> int:
     return sum(getattr(li, which) for li in SWINGPIVOT if not li.label.startswith("Fixed door frame"))
 
@@ -1136,7 +1136,7 @@ def _door_only(which: str) -> int:
     return sum(getattr(li, which) for li in SWINGPIVOT if li.label.startswith("Fixed door frame"))
 
 
-def _panel_grand(which: str) -> int: # §8.5 total = §6 + §6b + §6c
+def _panel_grand(which: str) -> int: # §8 total row total = §6 + §6b + §6c
     return getattr(_sec("6"), which) + getattr(_sec("6b"), which) + getattr(_sec("6c"), which)
 
 
@@ -1358,7 +1358,7 @@ EXPECTED = { # the figures the docs are reconciled to (this session)
     # 2026-08-29: −$61 cam latch qty 4→2 (opening edge only). 2026-08-28: −$64/$74/$84 pull handle D-grab → McMaster 1871A65 ($6.43, same as drum
     # handle). +$47/$33/$19 cam latch Southco C2-33 → McMaster 1619A74 ($30.57 ea ×4). +$29 surround→frame blind rivets (2× 100-pack 97525A435;
     # hingepanel-bp surround round). 2026-07-27: Fan B ply → full ¾" PT 4×8 sheet $69.68 (+$40/+$20, also yields cooler base — plywood-base-12
-    # retired). 2026-07-23: corner core plates 5052-H32 $293.16/sheet ×2. §6c = hinged-panel §8.1
+    # retired). 2026-07-23: corner core plates 5052-H32 $293.16/sheet ×2. §6c = hinged-panel §8 panel-structure row
     "print-tools": (436, 436, 436), # 2026-12-02e: calibrated T2115C $24.25. 2026-12-02d: step tablet firmed $9.25–20 (Stouffer). 2026-12-02c: +$4 paper filters. 2026-12-02b: Q-13 firmed $58.50 (B&H). 2026-12-02: +$58/$68/$79 sensitizer-trial test targets (step tablet + Q-13). 2026-11-23: registry-backed tools (SKUs pending) + $50 consumables restock.
     "safety": (162, 162, 162), # 2026-11-23: registry-backed safety & PPE (SKUs pending).
     "shelf": (294, 301, 306), # 2026-12-11 reconcile (stragglers removed): TAP-01 trunk pipe merged into the water ½in pipe −5. 2026-12-11 pack audit (single-system packs costed whole): +31 (hinge screws 100-pack, M8 wall bolts 50-pack). 2026-11-09: +$1 — M8 hinge-cleat washer merged onto the film SS M8-flat pack 98689A673 (retired dup 91166A270). 2026-09-08: piano hinge

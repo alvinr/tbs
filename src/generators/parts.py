@@ -495,7 +495,7 @@ PARTS: list[Part] = [
          "safety", 2, "ea", 10, 10, "Amazon", part_no="B004CDV7EY", url="https://www.amazon.com/dp/B004CDV7EY", supplier_alt="Costco", spec="Exterior deployment in hot climate. Candidate: Banana Boat Sport SPF 50, 12oz (not a pump; no SPF 50 pump bottle found) ($9.32) (search listing 2026-12-11 — confirm at order).", note="SKU candidate 2026-12-11 (search listing) — confirm at order"),
     Part("safety-water-jug", "Insulated drinking water jug, 1 gal", "tools-safety",
          "safety", 2, "ea", 15, 15, "Amazon", part_no="B0D53GX8J1", url="https://www.amazon.com/dp/B0D53GX8J1", supplier_alt="REI", spec="Operator hydration in desert heat. Candidate: Igloo Laguna 1 gal 00031381 (price not seen) (search listing 2026-12-11 — confirm at order).", note="SKU candidate 2026-12-11 (search listing) — confirm at order"),
-    # — ibc-frame (ibc-stacking-report §9.1) — itemized, sums to costing frame (955–1,455) —
+    # — ibc-frame (ibc-stacking-report §9 Cost Summary) — itemized, sums to costing frame (955–1,455) —
     Part("ibcf-rhs", "2×2×0.120in steel SHS (6 m bulk lengths)", "steel-structural",
          "ibc-frame", 4, "ea", 30, 45, "Metal Supermarkets", spec="Deep 4-leg box uprights (front + back pair) + top/bottom rings + front retaining bars + panel-mount rail (~24 m; front retaining bars: 8 (2/tote face, 50×20×3, ~8.8 m) for the loaded-transport case — ibc_frame_load.py; the 50×20×3 bars are a separate section from the 2×2 uprights, lumped here as bulk steel pending the Phase-D split). MATERIAL = 2×2×⅛in A500 square tube (US equiv, confirmed 2026-08-01). SOURCING: full 6m/20-24ft sticks minimize splices but ship only by freight — online cut-to-size shops cap at 96in (UPS max: AllMetals/InchOfMetal 96in, Speedy $7.27/ft cut-retail ≤90in). So the ~$120-180 (4×$30-45) est is realistic BULK full-length pricing (~$1.50-2.50/ft); firm it from a local steel-yard / MetalsDepot 24ft freight quote — NOT an online cut-to-size lookup (which overprices bulk ~3×)."),
     Part("ibcf-feet", "12mm steel plate, 150 × 101 cut", "steel-structural",
@@ -1257,7 +1257,7 @@ PARTS: list[Part] = [
          spec=f"Cut with scissors into 2in strips across the 24-3/8in width (one foot of sheet = 12 strips × 619mm); ~21 strips laid end to end cover the {MAG_TAPE_LEN/1000:.1f} m of muslin edge on the ACM. Smooth black rubber face (nonmetallic) — no steel in the sensitizer. Indoor-rated, 0–160 °F. 2 ft = 24 strips. $10.05/ft (checked 2026-12-09, catalog spec: 0.03 ±0.002in × 24-3/8in, black, adhesive back, 50 ft max continuous).",
          datasheet="eng-specs/1086N12_Magnet-Receptive Sheet (catalog page).png"),
 
-    # ═══ lightlock (hinged-panel §8.2) — housing + drum + metal caps + lap joints + seals + handle;
+    # ═══ lightlock (hinged-panel §8 housing + drum row) — housing + drum + metal caps + lap joints + seals + handle;
     # sums to costing.LIGHTLOCK. Metal-cap / lap-joint / edge-channel / drum-brush redesign 2026-08 —
     # the Al-plate / rim-angle / DP8010 / edge-channel / stile prices are flagged ESTIMATES (firm at
     # the Aug-2026 re-price); rivets + drum-brush are confirmed SKUs. ═══
@@ -1359,7 +1359,7 @@ PARTS: list[Part] = [
     Part("ll-fabrication", "Fabrication — roll + weld 2 HDPE cylinders, roll rim-angle, fit metal caps/bearings", "fabrication-labor",
          "lightlock", 1, "lot", 800, 1150, "Local fab", spec="~16–22 hrs: roll + hot-air/extrusion-weld the 2 HDPE cylinders, roll the Al rim-angle rings, fit the metal caps + SKF 6215 bearings + stub shafts, rivet the lap joints, rivet the 4 channel-support strips to the frame beams, mount the drum brush holders + edge channels + pull-handle stile."),
 
-    # ═══ swing (hinged-panel §8.3) — swing pivot hardware; sums to SWINGPIVOT minus door ($520–$880) ═══
+    # ═══ swing (hinged-panel §8 swing-pivot row) — swing pivot hardware; sums to SWINGPIVOT minus door ($520–$880) ═══
     Part("sp-pivot-post", "Ø89×8mm CHS pivot post + machined hub / thrust collar", "steel-structural",
          "swing", 1, "ea", 180, 300, "Metal Supermarkets", "Speedy Metals",
          spec="Upgrades the reused film far-left upright; carries the ~3.6 kN·m swing cantilever — SF 3.7 in S355. PIPE sourced: 3\" NPS Sch 80 (Ø88.9 OD × 7.6mm wall), 36\" ≈ $135 (Speedy Metals). The machined hub / thrust collar + 2 journal bands (Ra ~0.4 µm, iglide runs on soft shafts) are FAB → pending blueprints. Band held est pending the fab quote."),
@@ -1404,7 +1404,7 @@ PARTS: list[Part] = [
          datasheet="eng-specs/7767T761_Low-Carbon Steel Round Tube.pdf"),
     Part("sp-rail-saddles", "Drop-in rail saddles + tapered dowels", "steel-structural",
          "swing", 4, "ea", 20, 32.5, "Local fab", "McMaster-Carr", spec="For the 2 removable left film rails (TL + BL); dowels set the film datum"),
-    # ═══ door (hinged-panel §8.4) — fixed door frame; sums to the SWINGPIVOT door lines ($335–$550) ═══
+    # ═══ door (hinged-panel §8 door-frame row) — fixed door frame; sums to the SWINGPIVOT door lines ($335–$550) ═══
     Part("sp-door-frame-rhs", "50×20×3 RHS (6 m bulk lengths)", "steel-structural",
          "door", 3, "ea", 30, 40, "Metal Supermarkets", spec="Frame members — 50×20×3 RHS (50mm FACE = the seal landing, 20mm depth). REUSES the IBC retaining-bar section (ibcf-rhs, 50×20×3) so it needs no bespoke order. Non-weight-bearing (the pivot post carries the hinge panel) — the frame only takes seal-compression + cam-latch load."),
     Part("sp-door-seal-lips", "Tight-seal nylon strip brush + aluminum holder (~4.7 m, top + bottom)", "seals-gaskets",
@@ -1413,7 +1413,7 @@ PARTS: list[Part] = [
     Part("sp-door-fab", "Welding / fabrication", "fabrication-labor",
          "door", 1, "lot", 200, 350, "Local fab", spec="Frame assembly + BOLTED wall attachment (M10 @ ~300mm through the frame into the container's steel cargo-door opening — reversible, no hot work on the container) + the welded opening-edge U-channel (Yd0–180) that carries the 2 cam-latch strike plates and welds to the door-frame left stile."),
 
-    # ═══ panel (hinged-panel §8.1) — panel structure; sums to costing.PANEL ($1,124–$1,691) ═══
+    # ═══ panel (hinged-panel §8 panel-structure row) — panel structure; sums to costing.PANEL ($1,124–$1,691) ═══
     Part("panel-rhs-frame", "2×2×0.120in steel SHS (6 m bulk lengths)", "steel-structural",
          "panel", 4, "ea", 30, 40, "Metal Supermarkets", spec="Frame perimeter + internal members"),
     Part("panel-pp-skins", "1/8\" black HDPE sheet (48×96)", "plastics-sheet",

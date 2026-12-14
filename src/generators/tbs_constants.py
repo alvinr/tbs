@@ -221,12 +221,14 @@ FP_ZSTOP_ROOM      = 13   # green bar beyond the Z carriage's rest end (mm) — 
 FP_STOP_EDGE       = 9    # stop set-screw centre from its bar end (mm): M6 set screw through the 6.35mm bar, 2.5mm proud on the pad side
 FP_STOP_PROUD      = 8 - 6.35  # M6×8 flat-tip set screw (92605A127) through the 6.35mm bar: 1.65mm proud into the carriage pad's path, flush behind (mm)
 XSLIDE_CARR_LEN    = 60   # cross-slide carriage length along its bar (mm)
-XSLIDE_CARR_H      = 54   # X + Z carriage height (Z) (mm): from XSLIDE_CARR_WALL on the film side of the purple bar, past its far edge (7.9mm wall)
+XSLIDE_CARR_H      = 54   # X + Z carriage height (Z) (mm): the Z carriage from XSLIDE_CARR_WALL on the film side of the purple bar, the X carriage from XSLIDE_X_CARR_FILM
 XSLIDE_SLOT_CLR    = 0.05 # running clearance in each machined slot over the bar + its pads / gib (mm); slots toleranced +0.1/0
 XSLIDE_X_SLOT_W    = XSLIDE_BAR_T + 2 * XSLIDE_UHMW_T + XSLIDE_SLOT_CLR   # 12.8 — X-carriage through-slot across Y: bar + a pad each face
 XSLIDE_X_SLOT_H    = XSLIDE_BAR_W + XSLIDE_GIB_T + XSLIDE_SLOT_CLR        # 44.5 — X-carriage through-slot in Z: bar + the gib
 XSLIDE_Z_SLOT_W    = XSLIDE_BAR_T + XSLIDE_UHMW_T + XSLIDE_SLOT_CLR       # 9.6 — Z-carriage open slot across X: edge-on green bar + one pad
 XSLIDE_X_CARR_D    = 46   # X carriage depth along Y, front face → back face (mm)
+XSLIDE_X_CARR_FILM = 10   # X carriage film-side face → the purple bar's film-side edge (mm): the gib + slot clearance leave a
+                          # 3.6mm wall under the gib, 5.9mm past the bar's far edge (F5)
 XSLIDE_X_SLOT_WALL = 5    # X carriage front face → its through-slot (mm)
 XSLIDE_X_NOTCH_D   = 10   # hanger notch depth from the X carriage's back face (mm) — the 9.53 hanger sits 0.47 below the cheeks
 XSLIDE_Z_CARR_W    = 14   # Z carriage body across X, from its open face (the green bar's outboard face) to its inboard face (mm)
@@ -294,10 +296,17 @@ CARRIAGE_PLATE_W  = 80   # plate width along Yd (mm)
 CARRIAGE_PLATE_H  = 185  # plate height along Z (mm) — keeper-axle edge distance (min 171), rounded up to the 5mm cut
 CARRIAGE_PLATE_T  = 6    # plate thickness (mm) — 6061-T6
 CARRIAGE_AXLE_ROW_SP = 38  # Z gap between the load-axle row and the keeper-axle row (mm)
-CARRIAGE_PLATE_KEEPER_EDGE = 28  # keeper-axle row → plate TOP edge (mm, Sheet 3 View A), >2×Ø8. The plate's
+CARRIAGE_PLATE_KEEPER_EDGE = 24  # keeper-axle row → plate TOP edge (mm, Sheet F3 View B), >2×Ø10. The plate's
 # Skate axle lengths (mm): plate rail-side face → past the circlip on the free end (the axle butts the plate; the M6
 # flat-head through the plate clamps it, head flush in the outer face). Load roller centred on the rail, keeper too.
 _AXLE_CLIP_STACK = SKATE_AXLE_WASHER_T + SKATE_AXLE_CLIP_T + SKATE_AXLE_END
+# Skate Z stack, from the rail WEB-CENTRE (mm): the load rollers bear on the bottom flange, the keeper row sits
+# CARRIAGE_AXLE_ROW_SP above them, captive under the top flange; the carriage plate hangs off the keeper row.
+SKATE_LOAD_Z         = -FP_RAIL_WEB / 2 + FP_RAIL_WALL_T + SKATE_ROLLER_OD / 2                     # -17.0 load-axle row
+SKATE_KEEPER_Z       = SKATE_LOAD_Z + CARRIAGE_AXLE_ROW_SP                                         # 21.0 keeper-axle row
+SKATE_KEEPER_CLR     = FP_RAIL_WEB / 2 - FP_RAIL_WALL_T - SKATE_KEEPER_Z - SKATE_KEEPER_OD / 2     # 2.4 keeper → top-flange underside (lift)
+CARRIAGE_PLATE_TOP_Z = SKATE_KEEPER_Z + CARRIAGE_PLATE_KEEPER_EDGE                                 # 45.0 carriage-plate top edge
+assert 0 < SKATE_KEEPER_CLR < 5, "keeper rollers no longer captive under the top flange"
 SKATE_AXLE_LEN        = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_ROLLER_W / 2 + _AXLE_CLIP_STACK   # 44 load axle
 SKATE_KEEPER_AXLE_LEN = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_KEEPER_W / 2 + _AXLE_CLIP_STACK   # 40 keeper axle
 # Film-plane locks (C2): 3 rail brakes (BL, BR, TR) + 3 slide levers at the bottom (BL X, BL Z, BR Z).
@@ -310,6 +319,8 @@ FP_TR_BRAKE_STUD    = 16   # knob stud length, M6 (mm) — 2907T56
 FP_TR_BRAKE_LEDGE_T = 6    # TR seat ledge thickness, tapped M6 — the knob hub bottoms on it (the force stop) (mm)
 FP_TR_BRAKE_SPRING_H = 2.0  # disc-spring stack height at the set (≈200 N) compression (mm)
 FP_TR_BRAKE_PAD_H   = 4.0  # UHMW pad + plunger under the springs (mm)
+FP_RAIL_BRAKE_LEDGE_H = 13  # BL/BR toggle brake: seat-ledge top (= clamp base underside) above the top-flange top (mm) — the
+                            # spindle's neoprene tip lifts ~6mm under the ledge on release; the ledge stands proud of the carriage-plate top
 FP_LOCK_LEVER_ARM   = 45   # handle length (mm) — 6267T43
 FP_BRIDGE_SCREW_YD_BOT = (10, 24)     # left-rail lift-out L bracket → the STUB's bottom flange: 2× M6 flat-head, Yd from the cut
 FP_BR_SEAT_SCREW_YD    = (12, 37)     # rail end → seat: 2× M8 flat-head, Yd from the rail end
@@ -321,7 +332,7 @@ FP_J1_SPACER_L         = 148         # spacer length (mm) — 4 cut from ONE 24i
 FP_ZKEEP_LIP_T         = 3.0          # Z carriage is a C: lips this thick behind the green bar's edges (mm)
 FP_ZKEEP_LIP_W         = 5.0          # lip overlap behind each bar edge (mm)
 FP_ZKEEP_CLR           = 0.4          # running clearance between the lips and the bar's back face (mm)
-FP_J1_SPACER_TRIM      = 8            # spacer bottom edge sits this far above the plate bottom (mm) — clears the BR walkway grating (top Z140)
+FP_J1_SPACER_TRIM      = 14           # spacer bottom edge sits this far above the plate bottom (mm) — clears the BR walkway grating (top Z140)
 FP_ZBAR_SCREW_Z        = (55, 97, 139)  # green bar → spacer: 3× M6 flat-head on the bar centerline, from the bar's outer end (inside the spacer at top AND bottom corners)
                                  # Z DATUM: it hangs from the keeper (the topmost feature) and extends DOWN
                                  # CARRIAGE_PLATE_H toward the film corner — the SAME part at all 4 corners;

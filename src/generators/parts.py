@@ -1069,7 +1069,7 @@ PARTS: list[Part] = [
 
     Part("fp-hanger-plate", "304/304L SS plate 3/8in × 6 × 12in — hanger plates (×4 + 2 spare)", "steel-structural",
          "film", 1, "plate", 53.60, 53.60, "McMaster-Carr", part_no="8983K222", url="https://www.mcmaster.com/8983K222/",
-         spec="Cut across into six 45mm strips, each 151mm long (the plate's 6in width; 1.4mm to trim): Ø13 clearance hole for the rod-end shank + 2× countersunk M5 (Sheet F6). Hot-rolled, ASTM A240. (A 3/8 × 1¾in 304 flat bar would cut waste if stocked.)",
+         spec="Cut across into six 45mm strips, each 149mm long (the plate's 6in width; 3.4mm to trim): Ø13 clearance hole for the rod-end shank + 2× countersunk M5 (Sheet F6). Hot-rolled, ASTM A240. (A 3/8 × 1¾in 304 flat bar would cut waste if stocked.)",
          datasheet="eng-specs/8983K222_Multipurpose 304 Stainless Steel Sheet.pdf"),
     Part("fp-lock-lever", "Adjustable handle (clamping lever), nylon, 303 SS stud M6×1 × 16mm — X + Z slide locks (C2)", "fasteners-hardware",
          "film", 3, "ea", 11.60, 11.60, "McMaster-Carr", part_no="6267T43", url="https://www.mcmaster.com/6267T43/",

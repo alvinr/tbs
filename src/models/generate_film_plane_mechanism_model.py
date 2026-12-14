@@ -50,7 +50,7 @@ ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
 from tbs_constants import (C_WID, FP_LIFT_PIN_D, FP_LIFT_NEAR_PIN_L, FP_LIFT_FAR_PIN_L, FP_LIFT_THUMB_HEAD_D, FP_LIFT_THUMB_HEAD_H, FP_LIFT_THUMB_L, FP_LIFT_FAR_THUMB_X, FP_LIFT_NEAR_LEG_T, FP_LIFT_NEAR_LEG_L, FP_LIFT_NEAR_LEG_H, FP_LIFT_THUMB_Z,
-                           FP_LIFT_NEAR_PIN_YD, FP_LIFT_NEAR_THUMB_YD, FP_LIFT_L_T, FP_LIFT_L_YD, FP_LIFT_FAR_PIN_YD, FP_LIFT_THUMB_YD, FP_ZSTOP_ROOM, FP_STOP_EDGE, FP_STOP_PROUD, FP_LOCK_LEVER_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_PAD_H, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_ZLOCK_OFFSET, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_CLEVIS_BOLT_H, FP_ANGLE_T, FP_J1_COL_X, FP_HANGER_BOLT_X, XSLIDE_CARR_H, XSLIDE_X_SLOT_W, XSLIDE_X_SLOT_H, XSLIDE_Z_SLOT_W, XSLIDE_X_CARR_D, XSLIDE_X_SLOT_WALL, XSLIDE_X_NOTCH_D, XSLIDE_Z_CARR_W, XSLIDE_Z_CARR_D, XSLIDE_XBAR_Y, FP_LIFT_L_W, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_KEEPER_EDGE, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
+                           FP_LIFT_NEAR_PIN_YD, FP_LIFT_NEAR_THUMB_YD, FP_LIFT_L_T, FP_LIFT_L_YD, FP_LIFT_FAR_PIN_YD, FP_LIFT_THUMB_YD, FP_ZSTOP_ROOM, FP_STOP_EDGE, FP_STOP_PROUD, FP_LOCK_LEVER_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_PAD_H, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_ZLOCK_OFFSET, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_CLEVIS_BOLT_H, FP_ANGLE_T, FP_J1_COL_X, FP_HANGER_BOLT_X, XSLIDE_CARR_H, XSLIDE_X_SLOT_W, XSLIDE_X_SLOT_H, XSLIDE_Z_SLOT_W, XSLIDE_X_CARR_D, XSLIDE_X_SLOT_WALL, XSLIDE_X_NOTCH_D, XSLIDE_Z_CARR_W, XSLIDE_Z_CARR_D, XSLIDE_XBAR_Y, FP_LIFT_L_W, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_LOAD_Z, SKATE_KEEPER_Z, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H, XSLIDE_X_CARR_FILM, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET,
                            C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR,
                            C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT)
 
@@ -240,7 +240,8 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
     pcy = ty + 33                                        # carriage-plate centre (Yd) = the J1 pattern centre (corner_skate_parts RY)
     bc = pcy - CARRIAGE_PLATE_W / 2 + FP_J1_COL_X        # green-bar centreline = the J1 column, a whole mm off the plate edge
     gy0 = bc - bar_w / 2
-    car_z = sorted((out(FP_XBAR_GAP - W), out(FP_XBAR_GAP - W + XSLIDE_CARR_H)))   # X + Z carriages, W on the film side of the purple bar
+    car_z = sorted((out(FP_XBAR_GAP - W), out(FP_XBAR_GAP - W + XSLIDE_CARR_H)))   # Z carriage, W on the film side of the purple bar
+    xcar_z = sorted((out(FP_XBAR_GAP - XSLIDE_X_CARR_FILM), out(FP_XBAR_GAP - XSLIDE_X_CARR_FILM + XSLIDE_CARR_H)))   # X carriage: a thicker wall under the gib
     g_top = out(FP_XBAR_GAP - W + XSLIDE_CARR_H + FP_ZSTOP_ROOM)   # rest end: room past the Z carriage for the stop screw
     g_end = g_top + sz * XSLIDE_Z_BAR_LEN                # runs INTO the film height (the carriage travels this way)
     # X (swing) way — OUTSIDE the film edge (above the top / below the bottom), mounted DEEP (38.1 in Z),
@@ -260,7 +261,7 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
     hy1 = hy0 + FP_HANGER_T
     bush_y0 = hy0 - SPIN_BUSH_FLANGE_T
     col_y0 = hy1 + 0.5
-    hz = sorted((jz + sz * 15, car_z[0] if sz > 0 else car_z[1]))   # 15mm past the bore on the frame side → laps the X carriage's full height
+    hz = sorted((jz + sz * 15, xcar_z[0] if sz > 0 else xcar_z[1]))   # 15mm past the bore on the frame side → laps the X carriage's full height
     # The ways run THROUGH their carriages with running clearance (F5): the X carriage has a through-slot = bar + a UHMW
     # pad each face + the gib on the film-side edge; the Z carriage is an open U = green bar edge-on + one UHMW pad.
     xl0, xl1 = jx - XSLIDE_CARR_LEN / 2, jx + XSLIDE_CARR_LEN / 2
@@ -285,12 +286,12 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
         "hanger":        ("box", jx - FP_HANGER_W / 2, hy0, hz[0], FP_HANGER_W, FP_HANGER_T, hz[1] - hz[0], C_STEEL, None),
         # ONE notched block: the hanger seats in a notch across its back, the cheeks bear on the hanger's edges so a
         # side load at the U-joint cannot rotate it about the bolts (plan profile, extruded through the carriage height)
-        "x_carriage":    ("uprism", x_slot, None, car_z[0], [
+        "x_carriage":    ("uprism", x_slot, None, xcar_z[0], [
             (jx - XSLIDE_CARR_LEN / 2, xc_y0), (jx + XSLIDE_CARR_LEN / 2, xc_y0), (jx + XSLIDE_CARR_LEN / 2, xc_y1),
             (jx + FP_HANGER_W / 2, xc_y1), (jx + FP_HANGER_W / 2, hy0), (jx - FP_HANGER_W / 2, hy0),
-            (jx - FP_HANGER_W / 2, xc_y1), (jx - XSLIDE_CARR_LEN / 2, xc_y1)], None, car_z[1] - car_z[0], C_CAR, x_liners),
+            (jx - FP_HANGER_W / 2, xc_y1), (jx - XSLIDE_CARR_LEN / 2, xc_y1)], None, xcar_z[1] - xcar_z[0], C_CAR, x_liners),
         # hanger → X carriage: 2× M5 flat-head, countersunk flush in the plate's back face, into the notch floor (tapped)
-        "hanger_bolts":  [("cyl", jx + dx, hy0 - 10, (car_z[0] + car_z[1]) / 2, 2.5, 10 + FP_HANGER_T, None, C_STEEL, "y+") for dx in (-FP_HANGER_BOLT_X, FP_HANGER_BOLT_X)],
+        "hanger_bolts":  [("cyl", jx + dx, hy0 - 10, (xcar_z[0] + xcar_z[1]) / 2, 2.5, 10 + FP_HANGER_T, None, C_STEEL, "y+") for dx in (-FP_HANGER_BOLT_X, FP_HANGER_BOLT_X)],
         # LOCKS (C2): the rigid plane needs 6 — rail brakes at BL, BR, TR + these 3 slide levers, all at the BOTTOM:
         # X at BL, Z at BL + BR. Every carriage keeps its tapped hole (identical parts); only these get a lever.
         "x_lock":        _lever("y", jx, xc_y0, (pz[0] + pz[1]) / 2, 1, 16, ("x", cin)) if (is_bot and cin > 0) else [],
@@ -319,8 +320,7 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
     if corner_id in ROD_END_CORNERS:
         parts["rod_end"] = _rod_end_parts(jx, jz, cin, ty, T, hy0, hy1)
     if zc is not None:                                   # J1 spacer: carriage plate → green way, over their shared Z span
-        kz = zc + CD_BOT / 2 - HB_T - 10
-        pl = (kz + CARRIAGE_PLATE_KEEPER_EDGE - CARRIAGE_PLATE_H, kz + CARRIAGE_PLATE_KEEPER_EDGE)
+        pl = (zc + CARRIAGE_PLATE_TOP_Z - CARRIAGE_PLATE_H, zc + CARRIAGE_PLATE_TOP_Z)
         z0 = pl[0] + FP_J1_SPACER_TRIM                   # ONE identical spacer at every corner; bottom clear of the BR walkway grating
         z1 = z0 + FP_J1_SPACER_L
         sx = xr(inb + cin * CARRIAGE_PLATE_T / 2, g_out)
@@ -401,10 +401,9 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
     is cantilevered from the inboard carriage and exits the channel opening — it never crosses a flange.
     `ty` = the backing-side Y (FP_Y_PARK install / FP_Y schematic); `suffix` = the label tail (' BL' /
     ' (Movement BL)'). Returns a list of ruby strings."""
-    botf = zc - CD_BOT / 2
-    rz = botf + HB_T + 16                                 # roller-centre Z — on the bottom flange (both corners)
+    rz = zc + SKATE_LOAD_Z                                # roller-centre Z — bears on the bottom flange (both corners)
     inb = cx + cin * CARRIAGE_INSET                      # carriage line — inboard of the channel opening (film side)
-    kx, kz = cx - 6, zc + CD_BOT / 2 - HB_T - 10          # keeper (under the top flange); Ø20 on a stub axle
+    kx, kz = cx - 6, zc + SKATE_KEEPER_Z                  # keeper row, CARRIAGE_AXLE_ROW_SP above — captive under the top flange
     r_x0, r_len = cx - 10, 20
     P = []
     RY = (ty + 13, ty + 53)                              # the two load/keeper axle Yd stations (skate nudged +5 in Y so the carriage/axle inboard ends sit BEHIND the ¼" gusset leaf on the frame back)
@@ -422,16 +421,16 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
                 draw.ruby_flat_head(f"{nm} axle screw M6 flat-head (flush){suffix} {int(ry)}", min(p_out - cin * 3.3, p_out), ry, z, 3, 3.3, axis="x", head_end=1 if cin > 0 else -1, color=C_STEEL)]
 
     for ry in RY:
-        P.append(draw.ruby_cylinder(f"Acetal roller Ø32 (wide face){suffix} {int(ry)}", r_x0, ry, rz, 16, r_len, color=C_CAR, axis="x"))
+        P.append(draw.ruby_cylinder(f"Acetal roller Ø32 (wide face){suffix} {int(ry)}", r_x0, ry, rz, SKATE_ROLLER_OD / 2, r_len, color=C_CAR, axis="x"))
         P += axle("Load", r_x0, r_x0 + r_len, ry, rz)
-        P.append(draw.ruby_cylinder(f"Keeper roller Ø20 (anti-lift / anti-tip){suffix} {int(ry)}", kx, ry, kz, 10, SKATE_KEEPER_W, color=C_CAR, axis="x"))
+        P.append(draw.ruby_cylinder(f"Keeper roller Ø20 (anti-lift / anti-tip){suffix} {int(ry)}", kx, ry, kz, SKATE_KEEPER_OD / 2, SKATE_KEEPER_W, color=C_CAR, axis="x"))
         P += axle("Keeper", kx, kx + SKATE_KEEPER_W, ry, kz)
     # Carriage plate — the ONE fabricated part, CARRIAGE_PLATE_W×H×T (×4 identical; Sheet E5 View A fab truth).
     # Z-DATUM = the keeper row (topmost feature, kz): the plate top sits CARRIAGE_PLATE_KEEPER_EDGE above it
     # and the plate extends DOWN CARRIAGE_PLATE_H toward the film corner — the SAME 185mm part at every corner.
     # At a TOP corner it grows INTO the film (not up past the rail), so it clears the ceiling. Centered on the
     # roller pair in Yd for the ≥2×Ø10 axle edge distance. Axle-retainer bolts drop DOWN through it (saddle-clamp).
-    plate_top = kz + CARRIAGE_PLATE_KEEPER_EDGE
+    plate_top = zc + CARRIAGE_PLATE_TOP_Z
     plate_z0  = plate_top - CARRIAGE_PLATE_H
     plate_y0  = (RY[0] + RY[1]) / 2 - CARRIAGE_PLATE_W / 2
     P.append(draw.ruby_box(f"Carriage plate (bolted to skate axles){suffix}", inb - CARRIAGE_PLATE_T / 2, plate_y0, plate_z0, CARRIAGE_PLATE_T, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, color=C_CAR))
@@ -465,14 +464,14 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
         P.append(draw.ruby_prism(f"TR brake star knob 2907T56{suffix}", lobes, lt + FP_TR_BRAKE_KNOB_H / 2, FP_TR_BRAKE_KNOB_H / 2, color="#2A2A2A"))
         return P
     # 5128A63 to its drawing, turned to run ALONG the rail: base on a 304 seat angle off the plate's outboard face
-    # (ledge 10mm over the flange), spindle (M4, lengthened) down to the flange, handle pointing toward the pinhole.
+    # (ledge FP_RAIL_BRAKE_LEDGE_H over the flange), spindle (M4, lengthened) down to the flange, handle pointing toward the pinhole.
     IN = 25.4
     padx = cx + cin * 8                                    # spindle over the (inboard part of the) top flange
     sy = ty + 44                                           # spindle Y
     xo = inb - cin * CARRIAGE_PLATE_T / 2                  # plate outboard face
     bw, bl, bt = 0.93 * IN, 0.94 * IN, 0.06 * IN           # base width (X) × length (Y) × thickness
     by0, by1 = sy - 0.75 * IN - bl, sy - 0.75 * IN         # base Y span (toward the pinhole from the spindle)
-    bb = plate_top                                         # base underside = seat-ledge top
+    bb = tfz + FP_RAIL_BRAKE_LEDGE_H                       # base underside = seat-ledge top
     d = -cin                                               # outboard direction (toward the rail)
     ox = padx + d * bw / 2                                 # base outboard edge X
     st = 3.0                                               # seat angle thickness
@@ -1008,16 +1007,15 @@ def plane_carriage(cx, fz, zc, cin, isb, yc):
     chan_w = CW_BOT
     inb = cx + cin * CARRIAGE_INSET
     fcx = cx + cin * FILM_INSET
-    rz = zc - CD_BOT / 2 + HB_T + 16
-    kz = zc + CD_BOT / 2 - HB_T - 10                      # keeper row — same Z datum as corner_skate_parts
+    rz = zc + SKATE_LOAD_Z
     t = f"({int(cx)},{int(fz)})"
     P = []
     RY = (ty + 8, ty + 48)
     for ry in RY:
-        P.append(draw.ruby_cylinder(f"Acetal skate wheel Ø32 {t} {int(ry)}", cx - 8, ry, rz, 16, 16, color=C_CAR, axis="x"))
+        P.append(draw.ruby_cylinder(f"Acetal skate wheel Ø32 {t} {int(ry)}", cx - 8, ry, rz, SKATE_ROLLER_OD / 2, 16, color=C_CAR, axis="x"))
     # Carriage plate — the ONE fabricated part, CARRIAGE_PLATE_W×H×T (IDENTICAL to corner_skate_parts;
     # Sheet E5 View A). Datum'd to the keeper row, extends DOWN CARRIAGE_PLATE_H toward the film corner.
-    P.append(draw.ruby_box(f"Carriage plate {t}", inb - CARRIAGE_PLATE_T / 2, (RY[0] + RY[1]) / 2 - CARRIAGE_PLATE_W / 2, kz + CARRIAGE_PLATE_KEEPER_EDGE - CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, color=C_CAR))
+    P.append(draw.ruby_box(f"Carriage plate {t}", inb - CARRIAGE_PLATE_T / 2, (RY[0] + RY[1]) / 2 - CARRIAGE_PLATE_W / 2, zc + CARRIAGE_PLATE_TOP_Z - CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, color=C_CAR))
     # the two cross-slide ways, RAIL-ALIGNED (fixed to the carriage) — SHARED (corner_slide_parts); the
     # U-joint (in the frame) rides them, so they keep their positions and the frame moves relative to them.
     sp = corner_slide_parts(cx, fcx, fz, cin, isb, yc, zc)

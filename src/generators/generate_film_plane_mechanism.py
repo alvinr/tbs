@@ -28,7 +28,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
-from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE
+from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, SKATE_LOAD_Z, SKATE_KEEPER_Z, SKATE_KEEPER_CLR, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H
 from tbs_constants import PH_D, FP_STOP_EDGE, FP_STOP_PROUD, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_ZBAR_SCREW_Z, RWK_AH, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END  # noqa: E402
 from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
@@ -715,9 +715,9 @@ def view_a(ax):
         ax.plot([p[0] for p in zz],[p[1] for p in zz], color=OUT, lw=0.7, zorder=4)
     # ── WIDE carriage plate (red) — the MOVING part, drawn FULLY and IN FRONT: it extends UP over the skate, so
     #    the 4 wheels sit BEHIND it and are shown ghosted (dotted). The Z-slide (green) runs up its centre. ──
-    _PLATE_Z0 = 134                                                                 # plate bottom edge (View A local Z, drawing frame)
-    _keeper_z = _PLATE_Z0 + CARRIAGE_PLATE_H - CARRIAGE_PLATE_KEEPER_EDGE            # keeper axle row — datum'd off the plate TOP (single source w/ the 3D)
-    _load_z   = _keeper_z - CARRIAGE_AXLE_ROW_SP                                     # load axle row
+    _PLATE_Z0 = FP_RAIL_ZC_BOT + CARRIAGE_PLATE_TOP_Z - CARRIAGE_PLATE_H             # plate bottom edge (true Z, single source w/ the 3D)
+    _keeper_z = FP_RAIL_ZC_BOT + SKATE_KEEPER_Z                                      # keeper axle row — under the top flange
+    _load_z   = FP_RAIL_ZC_BOT + SKATE_LOAD_Z                                        # load axle row — on the bottom flange
     _rect(ax, 130, _PLATE_Z0, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, C_CAR, z=5)        # carriage plate 80×185×6mm 6061-T6 (keeper-axle edge dist, rounded up to the 5mm cut)
     # ── carriage-plate HOLE PATTERN (located, ≥2×Ø edge distance) ─────────────────
     _ax_yd = (170 - SKATE_ROLLER_SP / 2, 170 + SKATE_ROLLER_SP / 2)                  # ±SKATE_ROLLER_SP/2
@@ -732,11 +732,11 @@ def view_a(ax):
     _rect(ax, 161, 156, 18, 76, C_TILT, z=6); _hatch_xs(ax, 161, 156, 18, 76)        # Z (tilt) slide — centred, IN FRONT
     _rect(ax, 161, 156, 2.5, 76, C_POLY, z=7); _rect(ax, 176.5, 156, 2.5, 76, C_POLY, z=7)
     # RAIL BRAKE — 5128A63 hold-down toggle clamp in SIDE view (its datasheet side elevation), running ALONG the rail:
-    # base on a 304 seat angle 13mm over the top flange, M4 spindle (lengthened) down to the flange, handle toward the
+    # base on a 304 seat angle FP_RAIL_BRAKE_LEDGE_H over the top flange, M4 spindle (lengthened) down to the flange, handle toward the
     # pinhole. Positions from the 3D builder: spindle 44mm past the skate centre; base 0.75in back from the spindle.
     IN = 25.4
     _tf = 308                                                                         # top-flange top (rail band 232 + 76)
-    _bb = _tf + 13                                                                    # seat-ledge top = clamp base underside
+    _bb = _tf + FP_RAIL_BRAKE_LEDGE_H                                                 # seat-ledge top = clamp base underside
     _sx = 170 + 44                                                                    # spindle Yd
     _b1 = _sx - 0.75 * IN; _b0 = _b1 - 0.94 * IN                                      # base span
     _rect(ax, _b0 - 2, _tf - 3, 0.94 * IN + 4, _bb - _tf + 3, C_STEEL, z=7)           # seat angle (vertical leg face + ledge)
@@ -755,13 +755,13 @@ def view_a(ax):
     # Roller pitch driven from SKATE_ROLLER_SP (to scale, mm).
     _rc, _sp = 170, SKATE_ROLLER_SP
     for wx in (_rc - _sp / 2, _rc + _sp / 2):
-        ax.add_patch(plt.Circle((wx, _load_z), 16, fc="none", ec=OUT, lw=0.7, ls=(0, (3, 2)), zorder=10))  # load roller
-        ax.add_patch(plt.Circle((wx, _keeper_z), 10, fc="none", ec=OUT, lw=0.6, ls=(0, (3, 2)), zorder=10))  # keeper
+        ax.add_patch(plt.Circle((wx, _load_z), SKATE_ROLLER_OD / 2, fc="none", ec=OUT, lw=0.7, ls=(0, (3, 2)), zorder=10))  # load roller
+        ax.add_patch(plt.Circle((wx, _keeper_z), SKATE_KEEPER_OD / 2, fc="none", ec=OUT, lw=0.6, ls=(0, (3, 2)), zorder=10))  # keeper
     ax.plot([_rc - _sp / 2, _rc + _sp / 2], [_load_z, _load_z], color=OUT, lw=0.6, dashes=(3, 2), zorder=10)   # axle (ghost)
     draw_dim_h(ax, _rc - _sp / 2, _rc + _sp / 2, 356, f"{fmt_mm(SKATE_ROLLER_SP)} roller pitch", offset=7, fs=5.2, color=DIM, above=True, font=FONT)
     # section A-A cut through the bottom carriage
     ax.plot([170, 170], [232, 250], color=OUT, lw=0.6, zorder=11)
-    ax.plot([170, 170], [120, 134], color=OUT, lw=0.6, zorder=11)
+    ax.plot([170, 170], [120, _PLATE_Z0], color=OUT, lw=0.6, zorder=11)
     ax.text(170, 254, "A", fontsize=6.5, ha="center", va="bottom", color=OUT, **FONT)
     ax.text(170, 116, "A", fontsize=6.5, ha="center", va="top", color=OUT, **FONT)
     # Rod end, X way + carriages and the frame corner sit FP_FRAME_SIDE_CLR inboard of this cut (Sheet E6); only the
@@ -852,28 +852,33 @@ def section_aa(ax, top=False):
     anti-lift capture for transport shock / load reversal — and a shallow LIP on the bottom flange's inboard
     edge stops the roller walking off in X when the plane swings. Ø10 axles cantilever INBOARD to the
     carriage plate only (never cross the web); each is held by an M6 flat-head flush in the plate, washer + circlip on the free end."""
-    ax.set_xlim(-26, 118); ax.set_ylim(-60 if top else -16, 142); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-26, 118); ax.set_ylim(-60 if top else -40, 142); ax.set_aspect("equal"); ax.axis("off")
     # ── U-channel, web-vertical (outboard web at left; flanges project inboard/right) ──
-    _uchannel(ax, 0, 0, 43, 76, 5, 5, hatch=True)   # ONE extruded section: web = outboard back (76 tall), bottom + top flanges inboard
-    _uchan_hatch(ax, 39, 5, 4, 9)          # inboard LIP on the bottom flange (lateral keeper, X)
+    T = FP_RAIL_WALL_T
+    zl, zk = FP_RAIL_WEB / 2 + SKATE_LOAD_Z, FP_RAIL_WEB / 2 + SKATE_KEEPER_Z      # load / keeper axle rows above the rail bottom
+    rl, rk = SKATE_ROLLER_OD / 2, SKATE_KEEPER_OD / 2
+    ptop = FP_RAIL_WEB / 2 + CARRIAGE_PLATE_TOP_Z                                  # carriage-plate top
+    pt = FP_RAIL_WEB + FP_RAIL_BRAKE_LEDGE_H                                       # brake seat-ledge top
+    _uchannel(ax, 0, 0, 43, FP_RAIL_WEB, T, 5, hatch=True)   # ONE extruded section: web = outboard back (76 tall), bottom + top flanges inboard
+    _uchan_hatch(ax, 39, T, 4, 9)          # inboard LIP on the bottom flange (lateral keeper, X)
     # ── Ø32 acetal LOAD roller, gravity-seated on the bottom flange (edge-on: axis = X, in-plane). WIDE
     #    FACE: nearly spans the flat running surface (web → lip = 34mm), ~4mm clearance to web + lip so it
     #    can't wander in X yet still rolls free. ──
-    _rect(ax, 9, 5, 26, 32, C_ACET, z=7)                                            # Ø32 LOAD roller (rim, cut) — wide face
-    _rect(ax, 9, 16, 41, 10, C_STEEL, z=8)                                          # Ø10 axle/shaft — cantilevered from the carriage THROUGH the wheel; free end flush with the wheel face (~4mm off the web)
-    draw_circle(ax, 22, 21, 3.2, color=OUT, fill=True, fc="#9AA0A8", lw=0.5, zorder=9)  # hub at the wheel centre (shaft goes through)
+    _rect(ax, 9, zl - rl, 26, 2 * rl, C_ACET, z=7)                                  # Ø32 LOAD roller (rim, cut) — wide face
+    _rect(ax, 9, zl - 5, 41, 10, C_STEEL, z=8)                                      # Ø10 axle/shaft — cantilevered from the carriage THROUGH the wheel; free end flush with the wheel face (~4mm off the web)
+    draw_circle(ax, 22, zl, 3.2, color=OUT, fill=True, fc="#9AA0A8", lw=0.5, zorder=9)  # hub at the wheel centre (shaft goes through)
     for gx0, gx1 in ((5, 9), (35, 39)):                                             # ~4mm running clearance, web + lip
         ax.annotate("", xy=(gx1, 10), xytext=(gx0, 10), arrowprops=dict(arrowstyle="<->", color=DIM, lw=0.5))
     # ── KEEPER roller, just under the top flange (anti-lift), on its own stub axle ──
-    _rect(ax, 11, 55, 13, 15, C_ACET, z=7)                                          # keeper roller (rim, cut)
-    _rect(ax, 8, 58, 42, 8, C_STEEL, z=8)                                           # keeper stub axle — THROUGH the wheel to the carriage
-    draw_circle(ax, 17, 62, 2.6, color=OUT, fill=True, fc="#9AA0A8", lw=0.5, zorder=9)  # hub at the keeper centre
+    _rect(ax, 11, zk - rk, 13, 2 * rk, C_ACET, z=7)                                 # keeper roller (rim, cut)
+    _rect(ax, 8, zk - 4, 42, 8, C_STEEL, z=8)                                       # keeper stub axle — THROUGH the wheel to the carriage
+    draw_circle(ax, 17, zk, 2.6, color=OUT, fill=True, fc="#9AA0A8", lw=0.5, zorder=9)  # hub at the keeper centre
     # ── carriage plate (inboard, close to the channel opening) — the MOVING part; both axles land on it ──
-    _rect(ax, 50, -46 if top else -2, 14, 135 if top else 91, C_CAR, z=6)   # top corner: the plate grows DOWN into the film
-    for az in (21, 62):                                                            # M6 flat-head, countersunk FLUSH in the outer face → tapped axle
+    _rect(ax, 50, -46 if top else -2, 14, ptop + (46 if top else 2), C_CAR, z=6)   # top corner: the plate grows DOWN into the film
+    for az in (zl, zk):                                                            # M6 flat-head, countersunk FLUSH in the outer face → tapped axle
         ax.add_patch(Polygon([(64, az - 4.5), (59, az - 1.8), (50, az - 1.8), (50, az + 1.8), (59, az + 1.8), (64, az + 4.5)],
                              closed=True, fc=C_PIN, ec=OUT, lw=0.6, zorder=9))
-    for ax0, az in ((9, 21), (8, 62)):                                             # washer + DIN 471 circlip on the free end
+    for ax0, az in ((9, zl), (8, zk)):                                             # washer + DIN 471 circlip on the free end
         _rect(ax, ax0 - 2.5, az - 6, 2.5, 12, OUT, z=9)
     # ── the stack inboard: green Z slide begins on the plate ──
     _rect(ax, 64, -40 if top else 10, 12, 46, C_TILT, z=5)
@@ -895,9 +900,8 @@ def section_aa(ax, top=False):
         leader(ax, 44, lt + 15, 66, 106, "TR brake: star knob 2907T56 on a 6mm tapped\nledge; disc springs hold the pad at ≈200 N", ha="left", fs=4.9, color=C_CLAMP, font=FONT, bbox=LBL_BG)
     else:
         # ── TOGGLE RAIL-BRAKE (5128A63, to its drawing) — runs ALONG the rail (seen end-on here), base on a 304 seat
-        #    angle off the plate's outboard face, ledge 10mm over the top flange; the lengthened M4 spindle's
+        #    angle off the plate's outboard face, ledge FP_RAIL_BRAKE_LEDGE_H over the top flange; the lengthened M4 spindle's
         #    neoprene tip presses DOWN on the flange while the Ø32 load rollers on the bottom flange react it. ──
-        pt = 89                                                             # plate top = seat-ledge top (flange top 76 + 13)
         ax.add_patch(Polygon([(50, pt), (18, pt), (18, pt - 3), (47, pt - 3), (47, 73), (50, 73)], closed=True,
                              fc=C_STEEL, ec=OUT, lw=0.6, zorder=8))         # seat angle (ONE bent piece)
         _rect(ax, 18, pt, 24, 1.5, C_CLAMP, z=9)                            # clamp base
@@ -913,19 +917,19 @@ def section_aa(ax, top=False):
                ha="left", fs=4.9, color=C_CLAMP, font=FONT, bbox=LBL_BG)
     # seating + lift arrows
     if not top:
-        ax.annotate("", xy=(17, 42), xytext=(17, 52), arrowprops=dict(arrowstyle="->", color=OUT, lw=1.4))
-        ax.text(6, 47, "WEIGHT", fontsize=5.4, ha="right", va="center", color=OUT, **FONT)
+        ax.annotate("", xy=(17, zl + rl + 1.5), xytext=(17, zk - rk - 1.5), arrowprops=dict(arrowstyle="->", color=OUT, lw=1.4))
+        ax.text(20, (zl + rl + zk - rk) / 2, "WEIGHT", fontsize=5.4, ha="left", va="center", color=OUT, **FONT)
     # dims
     draw_dim_v(ax, -14, 0, FP_RAIL_WEB, f"{FP_RAIL_WEB}mm\n(3\")", offset=9, fs=5.4, color=DIM, font=FONT)
     if not top:
-        draw_dim_h(ax, 5, 43, -10, "38mm flange", offset=7, fs=5.4, color=DIM, above=False, font=FONT)
+        draw_dim_h(ax, 5, 43, -10, fmt_mm(FP_RAIL_FLANGE), offset=7, fs=5.4, color=DIM, above=False, font=FONT)
     # leaders
     if not top:
         leader(ax, 2, 38, -25, 28, "WEB (outboard,\nsplice face)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
-        leader(ax, 11, 6, -26, -10, f"{fmt_dia(SKATE_ROLLER_OD)} LOAD roller on {fmt_dia(SKATE_AXLE_OD)} axle —\nwide face, ~4mm\nto web + lip", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, 11, 6, -26, -28, f"{fmt_dia(SKATE_ROLLER_OD)} LOAD roller on {fmt_dia(SKATE_AXLE_OD)} axle —\nwide face, ~4mm\nto web + lip", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
-        leader(ax, 23, 63, 80, 74, f"KEEPER roller {fmt_dia(SKATE_KEEPER_OD)} — runs under\nthe top flange = anti-lift\n(shock / reversal)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, 23, zk + 1, 80, 74, f"KEEPER roller {fmt_dia(SKATE_KEEPER_OD)} — runs {fmt_mm(SKATE_KEEPER_CLR)} under\nthe top flange = anti-lift\n(shock / reversal)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
         leader(ax, 41, 12, 72, 5, "LIP on the bottom flange —\nstops X walk-off on swing", ha="left", fs=5.0, color=C_TILT, font=FONT, bbox=LBL_BG)
     if not top:
@@ -1910,8 +1914,7 @@ def _corner_inside(ax, tag):
     # depth rail (section: web outboard, flanges inboard) + carriage plate on the skate axles
     W, T, WT, CD = fpm.CW_BOT, fpm.HB_T, fpm.WEB_T, fpm.CD_BOT
     _uchannel(ax, cx - W / 2, zc - CD / 2, W, CD, T, WT, fc=C_RAIL_AL, z=4, lw=0.8)   # one extruded section, not three plates
-    kz = zc + CD / 2 - T - 10
-    ptop = kz + CARRIAGE_PLATE_KEEPER_EDGE
+    ptop = zc + CARRIAGE_PLATE_TOP_Z
     ax.add_patch(plt.Rectangle((inb - CARRIAGE_PLATE_T / 2, ptop - CARRIAGE_PLATE_H), CARRIAGE_PLATE_T, CARRIAGE_PLATE_H,
                                fc=C_CAR, ec=OUT, lw=0.8, zorder=6))
     for lbl, q, fill in _rod_parts(sp):
@@ -1975,7 +1978,7 @@ def _corner_side_section(ax):
     for hb in sp["hanger_bolts"][:1]:                    # M5 flat-head, countersunk in the plate back, into the carriage boss
         _draw_proj(ax, _proj(hb, "yz"), C_PIN, z=9)
     hb = sp["hanger_bolts"][0]
-    leader(ax, hb[2] + hb[5] - 2, hb[3], y1 - 70, hb[3] + 22, "hanger sits in a NOTCH across the X carriage's back\n(the cheeks stop it twisting); 2× M5 flat-head,\ncountersunk flush, into the notch floor", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG)
+    leader(ax, hb[2] + hb[5] - 2, hb[3], y1 - 46, hb[3] + 18, "hanger sits in a NOTCH across\nthe X carriage's back (the cheeks\nstop it twisting); 2× M5 flat-head,\ncountersunk flush, into the notch floor", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG)
     ax.plot([y0, y1], [C_HGT, C_HGT], color=OUT, lw=1.4)
     ax.text(y1 - 2, C_HGT + 3, f"CEILING Z{C_HGT}", fontsize=5.0, ha="right", va="bottom", color=OUT, **FONT)
     T = CORNER_PLATE_T
@@ -1984,14 +1987,16 @@ def _corner_side_section(ax):
     _, yc, jz = _joint_centre(sp)
     hg = sp["hanger"]; pu = sp["purple"]
     y_end = yc + FP_ROD_END_CTR_LEN
-    draw_dim_h(ax, yc, y_end, fz - 26, f"{FP_ROD_END_CTR_LEN}mm ball → shank end", fs=5.0, font=FONT, above=False)
+    draw_dim_h(ax, yc, y_end, fz - 100, f"{FP_ROD_END_CTR_LEN}mm ball → shank end", fs=5.0, font=FONT, above=False)
+    for yw in (yc, y_end):
+        ax.plot([yw, yw], [jz, fz - 100], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
     draw_dim_v(ax, y1 - 12, fz, fz + FP_XBAR_GAP, f"{FP_XBAR_GAP}mm", fs=5.0, font=FONT)
     draw_dim_v(ax, y1 - 34, jz, fz, f"{FP_UJ_INSET}mm", fs=5.0, font=FONT)
-    draw_dim_h(ax, ty, y_end, fz - 70, f"{fmt_mm(y_end - ty)} behind the frame", fs=5.0, font=FONT, above=False)
+    draw_dim_h(ax, ty, y_end, fz - 80, f"{fmt_mm(y_end - ty)} behind the frame", fs=5.0, font=FONT, above=False)
     leader(ax, yc, jz - 12, y0 + 75, jz - 40, "ROD END 6960T25 (+ boot) — the ½in bolt (along X, into the page)\nis the TILT axis; the ball tips ±32.5° for swing", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, y_end - 6, jz - 6, y1 - 70, fz - 45, "½-20 shank through a Ø13 hole in the hanger;\na jam nut each side (Loctite 243)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, hg[2] + hg[5] / 2, fz + 40, y1 - 60, fz + 40, "304 hanger plate — rod end → X carriage", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, pu[2] + 3, pu[3] + pu[6] - 6, y1 - 60, fz + 112, "purple X way (end-on) in the X carriage", fs=4.8, color=C_SWING, font=FONT, bbox=LBL_BG)
+    leader(ax, pu[2] + 3, pu[3] + pu[6] - 6, y1 - 60, fz + 130, "purple X way (end-on) in the X carriage", fs=4.8, color=C_SWING, font=FONT, bbox=LBL_BG)
     leader(ax, ty + 3, fz - 60, y0 + 2, fz - 60, "CORNER BRACKET — 304 ¼in L-plate\nflat on the frame back (Sheet F7)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, ty, fz - CORNER_PLATE_HOLE_P0, y0 + 2, fz - CORNER_PLATE_HOLE_P0 - 8, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame member)", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, ty + CORNER_PLATE_T + 4, jz + 14, y0 + 2, jz + 30, "CLEVIS U (2×2 304 tube ring, F12) on the bracket;\n2× M6×20 flat-head from the image side + nyloc", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
@@ -2447,7 +2452,7 @@ def sheet_f3():
     axB.set_xlim(-58, PW + 74); axB.set_ylim(-44, PH + 26)
     axB.add_patch(Rectangle((0, 0), PW, PH, fc="white", ec=OUT, lw=1.4, zorder=3))   # single-part dimensional view — monochrome
     cxp = PW / 2
-    zK2, zL2 = PH - 24, PH - 24 - CARRIAGE_AXLE_ROW_SP     # keeper row / load row (upper)
+    zK2, zL2 = PH - CARRIAGE_PLATE_KEEPER_EDGE, PH - CARRIAGE_PLATE_KEEPER_EDGE - CARRIAGE_AXLE_ROW_SP     # keeper row / load row (upper)
     ax_cols = (cxp - SKATE_ROLLER_SP / 2, cxp + SKATE_ROLLER_SP / 2)
     for dx in ax_cols:
         for zc in (zK2, zL2):

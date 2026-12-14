@@ -39,7 +39,7 @@ from tbs_drawing import (leader, draw_notes, draw_dim_h, draw_dim_v,
                          draw_rect, draw_circle, hatch_rect, reset_label_registry,
                          fmt_num, fmt_mm, fmt_dia, fmt_in, fmt_stock)
 from tbs_constants import (XSLIDE_CARR_H, XSLIDE_X_NOTCH_D, FP_HANGER_BOLT_X, FP_CLEVIS_BOLT_H,
-                           FP_J1_COL_X, FP_LIFT_L_W, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, RWK_ARM_TOP, RWK_X_R,
+                           FP_J1_COL_X, FP_LIFT_L_W, FP_BR_CLEAT_UP_H, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, RWK_ARM_TOP, RWK_X_R,
                            FP_ZLOCK_OFFSET, FP_LOCK_LEVER_HUB_D, FP_ZLOCK_Y, FP_XLOCK_FROM_FILM, FP_J1_SPACER_W)
 
 # ── Palette (white engineering style) ────────────────────────────────────────
@@ -3317,7 +3317,8 @@ def sheet_f11():
     ctop = RWK_ARM_TOP - z0                                   # upstand top = walkway arm top
     seat_t, cleat_d = 12, 55
     sz0 = ctop - RWK_AH - seat_t                              # seat underside: the beam (1in deep) sits on the seat
-    cleat = [(0, sz0), (cw, sz0), (cw, ctop), (up_x, ctop), (up_x, sz0 + seat_t), (0, sz0 + seat_t)]
+    utop = sz0 + seat_t + FP_BR_CLEAT_UP_H                    # upstand top — whole-mm cleat, just under the beam top
+    cleat = [(0, sz0), (cw, sz0), (cw, utop), (up_x, utop), (up_x, sz0 + seat_t), (0, sz0 + seat_t)]
     rseat = ((RAIL_X_R - 30) - x_in, rail_bot - 12 - z0, 60, 12, 55)
 
     def front(ax):
@@ -3326,7 +3327,10 @@ def sheet_f11():
         x, z, w, h, _ = rseat
         ax.add_patch(Rectangle((x, z), w, h, fc="white", ec=OUT, lw=1.0, zorder=4))
         draw_dim_h(ax, 0, cw, sz0 - 4, fmt_mm(cw), fs=4.8, font=FONT, above=False, offset=3)
-        draw_dim_v(ax, cw + 6, sz0 + seat_t, ctop, fmt_stock(RWK_AH), fs=4.8, font=FONT, right=True)
+        ax.add_patch(Rectangle((0, sz0 + seat_t), up_x, RWK_AH, fc="none", ec=DIM, lw=0.6, ls=(0, (5, 2)), zorder=3))   # walkway beam end (phantom)
+        draw_dim_v(ax, cw + 6, sz0 + seat_t, utop, fmt_mm(FP_BR_CLEAT_UP_H), fs=4.8, font=FONT, right=True)
+        draw_dim_v(ax, cw + 22, sz0 + seat_t, ctop, f"beam {fmt_stock(RWK_AH)}", fs=4.6, font=FONT, right=True)
+        ax.plot([up_x, cw + 22], [ctop, ctop], **WIT)
         for x in hx:
             for z in hz:
                 _hole(ax, x, z, 6.75)
@@ -3340,7 +3344,7 @@ def sheet_f11():
         draw_dim_v(ax, W + 14, 0, hz[0], fmt_mm(hz[0]), fs=5.0, font=FONT, right=True)
         draw_dim_v(ax, W + 14, hz[0], hz[1], fmt_mm(hz[1] - hz[0]), fs=5.0, font=FONT, right=True)
         draw_dim_v(ax, W + 34, 0, rseat[1], fmt_mm(rseat[1]), fs=5.0, font=FONT, right=True)
-        leader(ax, up_x + 4, ctop - 4, up_x, sz0 + 70, f"walkway beam SEAT + UPSTAND — one L cleat\n({seat_t}mm seat, 8mm upstand, {cleat_d}mm deep; the\nbeam web TEK-screws to the upstand)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, up_x + 4, ctop - 4, up_x, sz0 + 70, f"walkway beam SEAT + UPSTAND —\none L cleat ({seat_t}mm seat, 8 × {FP_BR_CLEAT_UP_H}mm\nupstand, {cleat_d}mm deep); the beam\n(dashed) sits on the seat, its web\nTEK-screws to the upstand", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, rseat[0] + 50, rseat[1] + 6, W + 20, H * 0.8, "BR RAIL SEAT", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, rseat[0] + 30, rseat[1] + 12, W * 0.5, H + 12, "BR rail sits on the seat, end butting the plate;\n2× M8 flat-head down into the seat (Sheet F2)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, hx[1] + 5, hz[0] + 5, W + 10, hz[0] + 30, "4× Ø13.5 (M12)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
@@ -3348,12 +3352,15 @@ def sheet_f11():
     def side(ax):
         _outline(ax, [(0, 0), (10, 0), (10, H), (0, H)])
         ax.add_patch(Rectangle((10, rseat[1]), rseat[4], rseat[3], fc="white", ec=OUT, lw=1.0, zorder=4))
-        ax.add_patch(Rectangle((10, sz0), cleat_d, ctop - sz0, fc="white", ec=OUT, lw=1.0, zorder=4))
+        ax.add_patch(Rectangle((10, sz0), cleat_d, utop - sz0, fc="white", ec=OUT, lw=1.0, zorder=4))
+        ax.add_patch(Rectangle((10, sz0 + seat_t), cleat_d + 14, RWK_AH, fc="none", ec=DIM, lw=0.6, ls=(0, (5, 2)), zorder=5))   # walkway beam (phantom)
         ax.plot([10, 10 + cleat_d], [sz0 + seat_t, sz0 + seat_t], color=OUT, lw=0.6, ls=(0, (3, 2)), zorder=5)   # seat / upstand (hidden edge)
         draw_dim_h(ax, 0, 10, H + 8, "10mm", fs=5.0, font=FONT)
         draw_dim_h(ax, 10, 10 + rseat[4], rseat[1] + 22, fmt_mm(rseat[4]), fs=5.0, font=FONT)
         draw_dim_h(ax, 10, 10 + cleat_d, ctop + 8, fmt_mm(cleat_d), fs=5.0, font=FONT)
-        draw_dim_v(ax, 75, sz0, ctop, fmt_mm(ctop - sz0), fs=5.0, font=FONT, right=True)
+        draw_dim_v(ax, 75, sz0, utop, fmt_mm(utop - sz0), fs=5.0, font=FONT, right=True)
+        draw_dim_v(ax, 90, sz0 + seat_t, ctop, fmt_stock(RWK_AH), fs=4.6, font=FONT, right=True)
+        ax.plot([10 + cleat_d + 14, 90], [sz0 + seat_t] * 2, **WIT)
         draw_dim_v(ax, 75, rseat[1], rseat[1] + 12, "12mm", fs=5.0, font=FONT, right=True)
         for y in FP_BR_SEAT_SCREW_YD:                      # 2× M8 tapped THRU the rail seat (hidden), Yd from the plate face
             for dx in (-3.4, 3.4):
@@ -3361,10 +3368,10 @@ def sheet_f11():
         draw_dim_h(ax, 10, 10 + FP_BR_SEAT_SCREW_YD[0], rseat[1] - 8, f"{FP_BR_SEAT_SCREW_YD[0]}mm", fs=4.6, font=FONT, above=False, offset=4)
         draw_dim_h(ax, 10 + FP_BR_SEAT_SCREW_YD[0], 10 + FP_BR_SEAT_SCREW_YD[1], rseat[1] - 8, f"{FP_BR_SEAT_SCREW_YD[1] - FP_BR_SEAT_SCREW_YD[0]}mm", fs=4.6, font=FONT, above=False, offset=4)
         ax.text(12, rseat[1] - 26, "2× M8 tapped THRU\nthe rail seat", fontsize=4.8, color=OUT, **FONT)
-        ax.plot([10 + cleat_d, 90], [ctop, ctop], **WIT); ax.plot([10 + rseat[4], 102], [rseat[1], rseat[1]], **WIT)
-        draw_dim_v(ax, 90, 0, ctop, f"{fmt_mm(ctop)} (arm top)", fs=5.0, font=FONT, right=True)
-        draw_dim_v(ax, 102, 0, rseat[1], fmt_mm(rseat[1]), fs=5.0, font=FONT, right=True)
-        draw_dim_v(ax, 114, 0, H, fmt_mm(H), fs=5.4, font=FONT, right=True)
+        ax.plot([10 + cleat_d + 14, 108], [ctop, ctop], **WIT); ax.plot([10 + rseat[4], 120], [rseat[1], rseat[1]], **WIT)
+        draw_dim_v(ax, 108, 0, ctop, f"{fmt_mm(ctop)} (arm top)", fs=5.0, font=FONT, right=True)
+        draw_dim_v(ax, 120, 0, rseat[1], fmt_mm(rseat[1]), fs=5.0, font=FONT, right=True)
+        draw_dim_v(ax, 132, 0, H, fmt_mm(H), fs=5.4, font=FONT, right=True)
 
     def ext(ax):
         _outline(ax, [(0, 0), (W, 0), (W, H), (0, H)])
@@ -3384,14 +3391,14 @@ def sheet_f11():
         "BR COMBINED CORNER PLATE — 2 OFF (near + far wall, X = RAIL_X_R) · A36 · shared by the BR film rail and the walkway right beam:",
         f"1. PLATE {fmt_num(W)}×{fmt_num(H)}×10mm + EXTERIOR PLATE (same outline + holes) — 4× Ø13.5 for M12 through the wall, drilled TOGETHER.",
         f"2. Welded to the plate's inboard face (6mm fillet all round): walkway beam SEAT + UPSTAND as ONE L cleat 55mm deep — seat {fmt_num(cw)}×{seat_t}mm, "
-        f"upstand 8×{fmt_mm(RWK_AH)} (the 1in beam's depth) standing on the seat, bottoms aligned, the upstand top level with the walkway arm top "
+        f"upstand 8×{fmt_mm(FP_BR_CLEAT_UP_H)} standing on the seat, bottoms aligned; weld it with the seat top one beam depth — {fmt_stock(RWK_AH)} — under the walkway arm top "
         "(the beam sits on the seat; 1 TEK through its web locks it to the upstand), BR RAIL SEAT 60×55×12mm, 2× M8 tapped through on its centerline (View B).",
         "3. The BR rail has NO end flange: its end butts the plate face and 2× M8×12 A4 flat-head screw it DOWN through the bottom flange (countersunk flush, Sheet F2) into the seat.",
         "4. Walkway side of this plate: walkway Sheet 3 (WF3 bolts · WW9 welds). Zinc-rich prime after welding.",
     ]
     _fab_sheet("F11", "film-plane-f11.png", "BR combined corner plate — film rail + walkway right beam: plate, shelf, upstand, rail seat, exterior plate",
                [([0.05, 0.36, 0.50, 0.57], (-150, W + 170), (-45, H + 30), "A — FRONT  (inboard face, 1:2)", front),
-                ([0.53, 0.36, 0.18, 0.57], (-10, 130), (-45, H + 30), "B — SIDE", side),
+                ([0.53, 0.36, 0.18, 0.57], (-10, 148), (-45, H + 30), "B — SIDE", side),
                 ([0.74, 0.46, 0.22, 0.44], (-30, W + 40), (-40, H + 10), "C — EXTERIOR PLATE", ext)], notes)
 
 

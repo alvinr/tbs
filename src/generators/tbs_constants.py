@@ -1436,6 +1436,7 @@ FP_CORNER_SEAT_BOLT_N    = 4     # wall bolts per bracket — reserved (seat spe
 FP_BR_PLATE_W        = 201   # plate width (mm): outboard edge RAIL_X_R + 75, inboard edge 0.2mm past the walkway beam's inboard face
 FP_BR_PLATE_ARM_DROP = 73    # plate bottom below the walkway arm top (mm) — the low bolt pair clears under the beam seat
 FP_BR_PLATE_BOLT_DROP = 55   # low wall-bolt row below the walkway arm top (mm) — 18mm above the plate bottom
+FP_BR_CLEAT_UP_H = 25   # BR corner plate: walkway-beam cleat upstand height above its 12mm seat (mm, whole — 0.4 under the 1in beam's top)
 
 # Equipment-panel support frame — the wet-end panel is pushed back to butt the
 # film-plane (-X) face of the MIDDLE corridor upright station, which is extended

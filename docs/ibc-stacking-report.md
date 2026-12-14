@@ -11,6 +11,8 @@ totes (IBC-1 and IBC-2) sit on top; one Brown recycle tote (IBC-3) and one Waste
 between the near and far columns for internal pipe routing, valves, and the Corridor
 Plumbing Panel.
 
+The body of the report covers what the stacking system is and why; the shop drawings for every fabricated part are in [Appendix A](#appendix-a-fabrication-drawings).
+
 **Design goals:**
 
 - Restrain 4× 1,000 L caged totes in a 2×2 direct-stack (2 columns × 2 tiers)
@@ -213,19 +215,9 @@ Torque sources: M12 8.8 zinc/dry ≈ 88 N·m ([Fastenal torque-tension, K = 0.20
 
 The rear-panel bracket (**RP2**) is **shop-welded** (W7): its leg runs toward the sealed end, flat on the back upright's inboard face, and the upstand stands behind the rear panel at a shirt spacer-block height, so RP1 screws the upstand to the rear panel from the sealed-end side and RP3, from the corridor, runs through the shirt and the 2-ply block into the rear panel. The side-panel pipe-run L-bracket (**SP2**) is **not welded** — it attaches to the post with **#14 self-drilling TEK screws** (2 per bracket) so it can be added to the finished, painted frame with no hot work and stays adjustable; both carry only light static loads (panel ~33 N/bracket; pipe runs lighter).
 
-**Sheet 6** maps where each weld lands on the frame (a schematic front elevation with W1–W7 ticked) alongside the schedule:
-
-![TBS-001 IBC Frame — Sheet 6: Weld Map](assets/ibc-frame-sheet6.png)
-
 The wall joist hangers are 4 mm plate weldments (seat welded to the back-plate, W5); the exterior backing plates are loose (bolted, not welded). The corridor-panel and side-board brackets are single pieces of 1×1×3/16 angle — the same stock as the right-walkway grating bearer — TEK-screwed, not welded. The corridor-panel + side-panel pipe-run brackets and the ribbon cross-beams are the **plumbing-corridor metal** that shares this frame; the walkway cantilever arms **bolt** to the front uprights (CJ, an end-plate welded to the arm + a rear backing plate, 4× M12 through-bolts — not a frame weld) and are fabricated per Sheet 5.
 
-These joints are drawn on **Sheet 4** (each with its weld + fastener callout):
-
-![TBS-001 IBC Frame — Sheet 4: Fabrication Details](assets/ibc-frame-sheet4.png)
-
-The walkway cantilever arms — how each arm is cut (the **two half-laps** where it crosses the walkway's inner + outer long beams, dimensioned on the side elevation) and the end-plate bolt-hole pattern — are drawn on **Sheet 5** (VIEW A side elevation of the CJ joint, the END-PLATE detail, and the PLAN VIEW showing the plate→post through-bolts):
-
-![TBS-001 IBC Frame — Sheet 5: Walkway Cantilever Arm Fabrication](assets/ibc-frame-sheet5.png)
+The joint details (Sheet 4), the walkway cantilever arm (Sheet 5) and the weld map (Sheet 6) are in [Appendix A](#appendix-a-fabrication-drawings).
 
 ### 3.6 Floor Anchoring — Sub-Plate (Strongback) Standard
 
@@ -266,8 +258,6 @@ tolerances that actually matter for fit-up.
 | Side-panel pipe-run L-bracket landing (post inner face) | ±2 mm | the support boards seat flush |
 
 General (unspecified) dimensions: ISO 13920 Class B. Break sharp edges; deburr all drilled holes.
-
----
 
 ### 3.8 Assembly + Weld Sequence
 
@@ -338,7 +328,7 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | 50×20×3 RHS (front bars) | 8.34 m (27.3 ft) | 2 |
 <!-- END cutlist -->
 
-The fabricated (non-stick) parts — the foot plate, the exterior wall backing plate, the folded wall joist hanger, and the front-bar cleat — are dimensioned 1:1 with their hole patterns and J/W callouts on the [Plate Fabrication Schedule](#8-engineering-drawings) (Plates 1–4).
+The fabricated (non-stick) parts — the foot plate, the exterior wall backing plate, the folded wall joist hanger, and the front-bar cleat — are dimensioned 1:1 with their hole patterns and J/W callouts on the Plate Fabrication Schedule (Plates 1–4, [Appendix A](#appendix-a-fabrication-drawings)).
 
 ---
 
@@ -405,7 +395,7 @@ envelope. The ports stack on one lane at a 160mm pitch, so each cap's cam levers
 without fouling the next cap or the tote cages. Each port takes a tethered dust cap when no hose is
 connected.
 
-The port elevations are the diagram-of-record (see [§8 Sheet 3](#8-engineering-drawings)).
+The port elevations are the diagram-of-record (Sheet 3, below).
 The bulkhead fittings, camlock, and seals are specified in the
 [Water System Report](water-system-report.md) §7; the bulkhead BOM,
 including the recess box, is in the
@@ -436,70 +426,7 @@ and both panels only as loads the stacking frame carries.
 
 ---
 
-## 8. Engineering Drawings
-
-The construction drawings cover the IBC system across two drawing sets. They are shown inline in the
-relevant sections above; the full set is collected here and in the [diagram gallery](all-diagrams.md).
-
-<!-- brochure:skip -->
-
-### IBC Stacking & Securing (5 sheets)
-
-**Sheet 1 — Cross-section elevation: 2-tier direct-stack, restraint deep 4-leg box, front retaining bars + wall hangers, direct-stack junction, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm clearance**
-![TBS-001 IBC Stacking — Sheet 1](assets/ibc-stacking-sheet1.png)
-
-**Sheet 2 — Securing arrangement: the 8 lash-point locations + strap routing over each stack (rigger's plan; fastening + weld construction details → IBC Support Frame Sheet 4)**
-![TBS-001 IBC Stacking — Sheet 2: Securing Arrangement](assets/ibc-stacking-sheet2.png)
-
-**Sheet 3 — External bulkhead ports: Sealed end wall elevation with 3× ports**
-![TBS-001 IBC Stacking — Sheet 3](assets/ibc-stacking-sheet3.png)
-
-**Sheet 4 — Internal plumbing plan view: IBC layout, pipe routing, valves, Corridor Plumbing Panel**
-![TBS-001 IBC Stacking — Sheet 4](assets/ibc-stacking-sheet4.png)
-
-**Sheet 5 — Internal plumbing elevation: Pipe routing from IBCs to bulkhead unions**
-![TBS-001 IBC Stacking — Sheet 5](assets/ibc-stacking-sheet5.png)
-
-### IBC Support Frame Fabrication (6 sheets + 2 plate-schedule sheets + load case + floor anchoring)
-
-**Sheet 1 — Front elevation: deep-box uprights (front pair, back pair 450mm behind), floor feet, front retaining bars with their BC-C corridor-end L-cleats (1 horizontal bolt) and WH/BC-W wall-hanger bolts, weld-on lashing rings, direct-stack junction**
-![TBS-001 IBC Frame — Sheet 1](assets/ibc-frame-sheet1.png)
-
-**Sheet 2 — Side elevation: deep 4-leg box (front + back uprights + top/bottom rings) + front bars (end-on) + the walkway cantilever arm with its CJ bearing-type connection (2× M12 run through the post ABOVE the arm — end-plate + rear backing plate) + the plywood mounting tabs on the back upright**
-![TBS-001 IBC Frame — Sheet 2](assets/ibc-frame-sheet2.png)
-
-**Sheet 3 — Plan view: deep 4-leg box (4 legs + ring perimeter) + retaining bars + 4 floor feet + IBC footprints + corridor + walkway arms**
-![TBS-001 IBC Frame — Sheet 3](assets/ibc-frame-sheet3.png)
-
-**Sheet 4 — Fabrication details: DETAIL A wall joist hanger (per-bar, 2-bolt, 50mm clearance), B bar→upright cleat, C weld-on lashing ring, D rear-panel bracket, E side-panel pipe-run L-bracket — each with weld (W) + fastener callouts. (The walkway arm→upright CJ connection is drawn in full on Sheet 5.)**
-![TBS-001 IBC Frame — Sheet 4](assets/ibc-frame-sheet4.png)
-
-**Sheet 5 — Walkway cantilever arm fabrication (×2, off the IBC front uprights): VIEW A dimensioned side elevation (arm reaching 325 mm from the upright to the tip, half-lapping over both long beams — notch widths + gaps 50.8 / 198.4 / 50.8 / 17 arm-steel + 8 end-plate = 325 reach, half-lap depth 20 of the 25.4; CJ bolted end-plate), PLAN VIEW (each notch a full-width half-lap, beam width 50.8; the plate→post through-bolts shown at the upright end), and the END-PLATE / rear-backing-plate detail (65 × 190, 2× Ø13 for M12 **both above the arm** at 30 spacing — bearing-type; the corridor bottom frame rail is ghost-marked behind the plate's lower edge with no bolt near it — 5 mm fillet all round, arm weld footprint shadow-marked)**
-![TBS-001 IBC Frame — Sheet 5](assets/ibc-frame-sheet5.png)
-
-**Sheet 6 — Weld map: a schematic front elevation with every fillet weld W1–W7 ticked to where it lands on the frame (W1 upright↔ring, W2 foot↔upright, W3 bar-end cleat↔upright, W4 lashing ring↔bar, W5 wall-hanger seat↔back-plate, W6 ribbon cross-beam↔walkway bearer, W7 rear-panel bracket↔back upright), alongside the full weld schedule (size, all-around vs both-legs, qty, and the governing SF)**
-![TBS-001 IBC Frame — Sheet 6](assets/ibc-frame-sheet6.png)
-
-**Plate Schedule Sheet 1 — Structural plates drawn 1:1 for the shop: PLATE 1 IBC floor foot (150×101×12, 2× Ø14 @ 100 in the corridor-side tab), PLATE 2 wall-hanger exterior backing (60×205×8, 2× Ø14 @ 169), PLATE 3 wall-hanger pocket (folded 4 mm back-plate + 70 seat, WH + BC-W holes) — each with outline dims, hole Ø + center positions, thickness, material, and qty**
-![TBS-001 IBC Frame — Plate Schedule Sheet 1](assets/ibc-plate-schedule-sheet1.png)
-
-**Plate Schedule Sheet 2 — Bar-end L-cleat + welded angle brackets drawn 1:1: PLATE 4 bar-end L-cleat (8 mm L-angle, 90 long; the bar drops into the corner, 1 horizontal Ø14 for M12×65 through the vertical leg + the bar's 50 mm web, BC-C/W3), PLATE 5 rear-panel tab (50×50×5, Ø9/M8, RP1), PLATE 6 side-panel pipe-run L-bracket (1×1×⅛, Ø7/¼-20, SP1) — L-section end + drilled-leg face for each**
-![TBS-001 IBC Frame — Plate Schedule Sheet 2](assets/ibc-plate-schedule-sheet2.png)
-
-**Load Case — transport restraint: load path, the 49 CFR 393.102 method, and the demand / capacity / SF matrix for every restraint element (§3.4)**
-![TBS-001 IBC Frame — Load Case](assets/ibc-frame-load-case.png)
-
-**Floor Anchoring — sub-plate (strongback) standard: container cross-member map, plate footprints and the anchor stack (§3.6)**
-![TBS-001 Floor Anchoring — Sub-Plate Standard](assets/floor-anchor-map.png)
-
-<!-- brochure:endskip -->
-
-Full drawings also appear in the [diagram gallery](all-diagrams.md) §14
-(stacking) and §15 (frame fabrication).
-
----
-
-## 9. Parts List
+## 8. Parts List
 
 See the **[Master Shopping List, filtered to this report's systems](master-shopping-list.md?system=ibc-frame,water)** for the same parts — the frame hardware plus the 4 IBC totes (a water-system line) — with suppliers, current prices, and click-to-sort/filter.
 
@@ -509,7 +436,9 @@ bulkhead unions, the recess box) are budgeted in the
 [master shopping list](master-shopping-list.md), not here — this BOM covers only
 the stacking structure and the totes it restrains.
 
-### Cost Summary
+---
+
+## 9. Cost Summary
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
@@ -539,5 +468,29 @@ the [Operating Manual — Maintenance](operating-manual.md#10-maintenance).
 | Plumbing fittings, pipe, valves, camlock, pumps | Specified in the [Plumbing Report](plumbing-report.md); sourced in the [Master Shopping List](master-shopping-list.md?system=water) |
 | Water system architecture | [Water System Report](water-system-report.md) §4 |
 | IBC layout and placement | [Equipment Layout Report](equipment-layout-report.md) §2.4 (right end zone) |
-| Frame fabrication drawings | [§8 — Engineering Drawings](#8-engineering-drawings) (this report) · [All Diagrams](all-diagrams.md) |
+| Frame fabrication drawings | [Appendix A — Fabrication Drawings](#appendix-a-fabrication-drawings) (this report) · [All Diagrams](all-diagrams.md) |
 | Plumbing panel specification | [Plumbing Report](plumbing-report.md) |
+
+---
+
+## Appendix A. Fabrication Drawings
+
+Shop drawings for the restraint frame: joint details, the walkway cantilever arm, the weld map and the 1:1 plate schedule. The assembly views (Frame Sheets 1–3) sit with §3.1–3.2; every sheet is also in the [diagram gallery](all-diagrams.md).
+
+| Sheet | Part | What it gives the shop |
+|-------|------|------------------------|
+| Frame Sheet 4 | Frame joints | DETAIL A wall joist hanger, B bar→upright L-cleat, C weld-on lashing rings, D rear-panel bracket, E side-panel pipe-run L-bracket — each with its weld (W) and fastener callouts |
+| Frame Sheet 5 | Walkway cantilever arm (×2) | VIEW A side elevation with the two half-lap notches dimensioned, PLAN VIEW with the plate→post through-bolts, the END-PLATE + rear backing plate (2× M12 both above the arm, 5 mm fillet all round), and the half-lap TEK hold-down section |
+| Frame Sheet 6 | Frame weldment | Weld map: W1–W7 ticked on a schematic front elevation, with the weld schedule (size, extent, qty, SF) |
+| Plate Schedule Sheet 1 | Plates 1–3 | 1:1 PLATE 1 floor foot, PLATE 2 wall-hanger exterior backing plate, PLATE 3 wall-hanger pocket — outline dims, hole Ø + centers, thickness, material, qty |
+| Plate Schedule Sheet 2 | Plates 4–6 | 1:1 PLATE 4 bar-end L-cleat, PLATE 5 rear-panel tab, PLATE 6 side-panel pipe-run L-bracket — L-section end + drilled-leg face for each |
+
+![TBS-001 IBC Frame — Sheet 4: Fabrication Details](assets/ibc-frame-sheet4.png)
+
+![TBS-001 IBC Frame — Sheet 5: Walkway Cantilever Arm Fabrication](assets/ibc-frame-sheet5.png)
+
+![TBS-001 IBC Frame — Sheet 6: Weld Map](assets/ibc-frame-sheet6.png)
+
+![TBS-001 IBC Frame — Plate Schedule Sheet 1: Structural Plates](assets/ibc-plate-schedule-sheet1.png)
+
+![TBS-001 IBC Frame — Plate Schedule Sheet 2: Bar-End L-Cleat + Angle Brackets](assets/ibc-plate-schedule-sheet2.png)

@@ -37,7 +37,7 @@ from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes,
                          valve_ball, valve_check,
                          draw_pipe_path as _tbs_pipe_path,
                          draw_pipe_end as _tbs_pipe_end)
-from tbs_constants import PUMP_PIPE_OD, PUMP_PIPE_WALL, IBC_CAP_D
+from tbs_constants import PUMP_PIPE_OD, PUMP_PIPE_WALL, IBC_CAP_D, STRAP_ASSY_WLL_KG, BLUE_SUPPLY_L
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL, C_WALL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
 
 # ── Palette ───────────────────────────────────────────────────────────────────
@@ -63,7 +63,6 @@ FRAME_WEIGHT   = 123    # kg (restraint deep 4-leg box: 4 uprights + rings + 4 f
 # D-ring lashing
 DRING_SIZE     = 25     # D-ring strap width (mm)
 DRING_STANDOFF = 30     # standoff from frame corner
-DRING_WLL      = 1100   # working load limit per ring (kg)
 
 # Access gate
 GATE_H         = 300    # gate panel height (mm)
@@ -290,13 +289,13 @@ def sheet1():
     notes = [
         "CROSS-SECTION NOTES:",
         "1. Section through IBC stack, looking +X toward sealed end (near/pinhole wall at right, far wall at left).",
-        f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: 65kg tare, {IBC_W}x{IBC_D}x{IBC_H_1000}mm. v2 layout: Brown/Waste bottom, Blue on top (clean supply, 1600 L total).",
+        f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: 65kg tare, {IBC_W}x{IBC_D}x{IBC_H_1000}mm. Brown/Waste bottom, Blue on top (clean supply, {BLUE_SUPPLY_L} L total).",
         f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, 450mm apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{IBC_FOOT_PLATE_D:.0f}x{IBC_FOOT_PLATE_T} floor feet",
         f"   ({IBC_FOOT_BOLT_N}x M12 each, in the corridor-side tab — nothing under a pallet). The totes DIRECT-STACK (no deck) so no platform/wall-seat brackets are needed. ~{FRAME_WEIGHT}kg.",
         f"4. {IBC_GAP}mm plumbing corridor between columns for internal pipe routing.",
-        "5. Front retaining bars (8x, 2/tote face, Z500/950 + Z1500/1950 — two per face for the loaded-transport case) at the IBC front stop the totes sliding out; wall ends drop into Simpson-style joist hangers.",
-        f"6. D-ring lashing holders on the front bars ({DRING_WLL}kg WLL); ratchet straps over each stack tie down to them.",
-        f"7. Corridor Plumbing Panel moved forward to the corridor mouth for operator access (see Sheets 3-5).",
+        "5. Front retaining bars (8x, 2/tote face, Z500/950 + Z1500/1950) at the IBC front stop the totes sliding out; wall ends drop into the wall-hanger L-cleats.",
+        f"6. Weld-on lashing rings on the front bars; ratchet straps over each stack tie down to them ({STRAP_ASSY_WLL_KG:,}kg assembly WLL).",
+        "7. Corridor Plumbing Panel at the corridor mouth, reached from the right walkway (see Sheets 4-5).",
     ]
     draw_notes(ax, notes, (C_WID), (Z_LO + 425), spacing=(22),
                fs=7, ha="left", font=FONT, width=1800)
@@ -367,7 +366,7 @@ def sheet2():
             ax.plot([cr[0], cr[0], cr[1], cr[1]], [bz + 25, top_z, top_z, bz + 25],
                     color=C_STRAP, lw=2.6, zorder=7)
     leader(ax, cols[1][1] - 106, 2360, 2470, 2250,
-           "2× 2\" ratchet strap / stack\nover the top → lash rings\n(1,512 kg WLL each)",
+           f"2× 2\" ratchet strap / stack\nover the top → lash rings\n({STRAP_ASSY_WLL_KG:,} kg WLL each)",
            color=C_STRAP, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, ring_yds[0], 525, ring_yds[0] - 60, 300,
            "8 weld-on lash rings\n(4/tier, on the lower bar)", color=C_STRAP, fs=6.5, ha="right",
@@ -380,13 +379,11 @@ def sheet2():
 
     draw_notes(ax, [
         "SECURING NOTES:",
-        "1. Fastening + weld CONSTRUCTION details (cleat, wall hanger, lash-ring weld, brackets) →",
-        "   see IBC SUPPORT FRAME fabrication set, Sheet 4.",
+        "1. Fastening + weld CONSTRUCTION details (cleat, wall hanger, lash-ring weld, brackets) → see IBC SUPPORT FRAME fabrication set, Sheets 4 + 7.",
         "2. The 8 weld-on lash rings sit on the lower retaining bar of each tier (4 per tier).",
-        "3. Two 2\" ratchet straps per stack pass over the tote top and ratchet down to the lash rings;",
-        "   re-check tension after 50 km. Friction mats sit under each tote.",
+        "3. Two 2\" ratchet straps per stack pass over the tote top and ratchet down to the lash rings; re-check tension after 50 km. Friction mats sit under each tote.",
         "4. The totes are otherwise trapped by the side walls (30mm gap) + the sealed end wall.",
-    ], -240, -150, spacing=66, fs=7, font=FONT, width=3000)
+    ], -240, -150, spacing=66, fs=7, font=FONT, width=3000, wrap=120)
 
     title_block(ax, "SHEET 2 OF 5",
                 drawing_title="IBC STACKING & SECURING",
@@ -770,7 +767,7 @@ def sheet4():
 
     # ── Deep 4-leg box frame (plan): 4 uprights (front X4654 + back X5104) tied
     #    by top + bottom rings — the horizontal ring perimeter — per cp.frame(). ──
-    box_front_x = cp.FRONT_X                 # 4654 — front upright pair (corridor mouth; walkway arms clamp here)
+    box_front_x = cp.FRONT_X                 # front upright pair (corridor mouth; walkway arms bolt here)
     box_back_x  = cp.BACK_X                  # 5104 — back upright pair (carries the corridor pump panel + spine)
     box_yds = [near_col_r, far_col_l - FRAME_RHS]   # 1046 / 1266 — near + far corridor edges
     # ring perimeter (top + bottom rings project together in plan): X-rails front↔back + Yd-rails near↔far

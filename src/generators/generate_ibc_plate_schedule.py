@@ -7,7 +7,7 @@ Every plate/bracket in the IBC + corridor metal, drawn 1:1 (verify against the 1
 scale bar) with its outline dimensions, hole diameters, and hole-center positions from a
 datum edge — a shop can cut/drill each from this sheet.
 
-Sheet 1 — structural plates: IBC foot, wall-hanger backing, wall-hanger pocket (welded).
+Sheet 1 — structural plates: IBC foot, wall-hanger backing, wall hanger (inside plate + welded L-cleat).
 Sheet 2 — bar-end cleat (fabricated 8mm-plate L) + welded angle brackets: rear-panel tab, side-panel pipe-run L.
 
 Hole POSITIONS are the diagram-of-record here (per CLAUDE.md: exact coordinates a reader would
@@ -45,14 +45,14 @@ BACK_W, BACK_H, BACK_T = 60, 205, 8
 BACK_BOLT_PITCH        = 169     # vertical center-to-center (bolt_hi − bolt_lo; ≥50 mm clear of the seat/bar)
 BACK_EDGE              = 18      # hole center inset from each end
 
-# Wall-hanger POCKET weldment. Back-plate + seat standardized to 60mm wide (2026-08-15) to REUSE the
-# Plate 2 backing stock (was RHS+16≈67 / RHS+8≈59 in the model — model to be reconciled). Seat carries
-# ONE centered BC-W retention bolt (reverted from 2: redundancy, not strength — the pocket + the fixed 2-bolt
-# corridor cleat already stop the bar rotating; 1 centered bolt clears the seat edges cleanly).
+# Wall hanger = a 4mm INSIDE plate (60 wide — the Plate 2 backing stock) + the bar's 8mm L-cleat welded to it
+# (W5). The L matches the corridor-end cleat section (Plate 4) but runs HANGER_L_LEN along the bar; the bar drops
+# into its corner and ONE horizontal BC-W M12×65 runs through the upstand + the bar's 50mm web, HANGER_L_BOLT
+# from the plate (3D: generate_corridor_water_panel.tote_restraint).
 POCK_W, POCK_H, POCK_T = 60, 205, 4
-POCK_SEAT_W, POCK_SEAT_PROJ = 60, 70
-POCK_SEAT_HOLE_D = HOLE_CLR      # Ø14 for the single BC-W vertical retention bolt through bar + seat (centered)
-POCK_BP_HOLE_EDGE = 18           # WH holes on the back-plate: 18 from each end (aligns with Plate 2 backing, 169 apart)
+HANGER_L_LEN  = 70               # L-cleat length along the bar (Yd), from the inside plate
+HANGER_L_BOLT = 28               # BC-W hole centre from the plate end of the L
+POCK_BP_HOLE_EDGE = 18           # WH holes on the inside plate: 18 from each end (aligns with Plate 2 backing, 169 apart)
 
 # Bar-end cleat — an L-ANGLE, corridor end. Matches the 3D model (generate_corridor_water_panel.py
 # tote_restraint: lt=8 plate, llen=90 legs, vertical leg on the bar FRONT −X, IBC_FRAME_RHS+8 tall).
@@ -163,9 +163,9 @@ def sheet1():
     _specbox(ax, 720, 300, [f"2× Ø{HOLE_CLR} (M12) —", "vertical CL,", f"{BACK_BOLT_PITCH} apart,", f"{BACK_EDGE} from each end",
                             "WH wall through-bolts", "(hex heads OUTSIDE)"])
 
-    # ── PLATE 3 — WALL-HANGER POCKET (folded 4mm: two FACE views — back-plate + seat/fillet, holes spec'd) ──
-    _panel(ax, 900, 40, 440, 340, "PLATE 3 — WALL-HANGER POCKET", "A36 · 4 mm plate weldment · ×8")
-    # (1) BACK-PLATE face (60×205) — 2× WH holes on the vertical CL, SAME stock as Plate 2
+    # ── PLATE 3 — WALL HANGER (4mm inside plate face + the welded L-cleat's drilled upstand face) ──
+    _panel(ax, 900, 40, 440, 340, "PLATE 3 — WALL HANGER", f"A36 · {POCK_T}mm inside plate + {CLEAT_T}mm L-cleat (W5) · ×8")
+    # (1) INSIDE-PLATE face (60×205) — 2× WH holes on the vertical CL, SAME stock as Plate 2
     bpx, bpy = 950, 110
     ax.add_patch(Rectangle((bpx, bpy), POCK_W, POCK_H, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
     hbx = bpx + POCK_W/2
@@ -174,26 +174,28 @@ def sheet1():
     draw_dim_v(ax, bpx + POCK_W + 16, bpy, bpy + POCK_H, f"{POCK_H}mm", fs=5.5, font=FONT)
     draw_dim_h(ax, bpx, bpx + POCK_W, bpy - 16, f"{POCK_W}mm", fs=5.5, font=FONT, above=False)
     draw_dim_v(ax, bpx - 16, bpy + POCK_BP_HOLE_EDGE, bpy + POCK_H - POCK_BP_HOLE_EDGE, f"{BACK_BOLT_PITCH}mm", fs=5.5, font=FONT)
-    ax.text(bpx + POCK_W/2, bpy + POCK_H + 12, "BACK-PLATE FACE", fontsize=6.5, ha="center", fontweight="bold", **FONT, zorder=6)
-    ax.text(bpx + POCK_W/2, bpy - 40, "2× Ø14 (WH) — same stock as Plate 2", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    # (2) SEAT / FILLET face (60×70) — ONE centered BC-W hole (reverted from 2: redundancy, not strength)
-    spx, spy = 1170, 158
-    ax.add_patch(Rectangle((spx, spy), POCK_SEAT_W, POCK_SEAT_PROJ, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
-    hsx, hsy = spx + POCK_SEAT_W/2, spy + POCK_SEAT_PROJ/2
-    _hole(ax, hsx, hsy, POCK_SEAT_HOLE_D, cl=12)
-    draw_dim_h(ax, spx, spx + POCK_SEAT_W, spy - 16, f"{POCK_SEAT_W}mm", fs=5.5, font=FONT, above=False)
-    draw_dim_v(ax, spx + POCK_SEAT_W + 16, spy, spy + POCK_SEAT_PROJ, f"{POCK_SEAT_PROJ}mm", fs=5.5, font=FONT)
-    draw_dim_v(ax, spx - 16, spy, hsy, f"{int(POCK_SEAT_PROJ/2)}mm", fs=5.5, font=FONT)                 # hole center from the near edge
-    draw_dim_h(ax, spx, hsx, spy - 36, f"{int(POCK_SEAT_W/2)}mm", fs=5, font=FONT, above=False)          # hole center from the side edge
-    ax.text(spx + POCK_SEAT_W/2, spy + POCK_SEAT_PROJ + 22, "SEAT (FILLET) FACE", fontsize=6.5, ha="center", fontweight="bold", **FONT, zorder=6)
-    ax.text(spx + POCK_SEAT_W/2, spy + POCK_SEAT_PROJ + 10, f"1× Ø{POCK_SEAT_HOLE_D} (BC-W) — bar bolts down, centered", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    ax.text(1120, 62, "seat fillet-welded to the back-plate (W5)", fontsize=5, ha="center", color=C_CL, **FONT, zorder=6)
+    ax.text(bpx + POCK_W/2, bpy + POCK_H + 12, "INSIDE-PLATE FACE", fontsize=6.5, ha="center", fontweight="bold", **FONT, zorder=6)
+    ax.text(bpx + POCK_W/2, bpy - 36, "2× Ø14 (WH) —\nsame stock as Plate 2", fontsize=5, ha="center", va="top", color=C_DIM, **FONT, zorder=6)
+    # (2) L-CLEAT upstand face (HANGER_L_LEN × CLEAT_UP) — the welded end on the LEFT, 1 BC-W hole at the bar mid-height
+    spx, spy = 1160, 158
+    ax.add_patch(Rectangle((spx, spy), HANGER_L_LEN, CLEAT_UP, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
+    hsx, hsy = spx + HANGER_L_BOLT, spy + CLEAT_T + CLEAT_BOLT_Z
+    _hole(ax, hsx, hsy, HOLE_CLR, cl=10)
+    draw_dim_h(ax, spx, spx + HANGER_L_LEN, spy + CLEAT_UP + 14, f"{HANGER_L_LEN}mm", fs=5.5, font=FONT)
+    draw_dim_v(ax, spx + HANGER_L_LEN + 16, spy, spy + CLEAT_UP, f"{CLEAT_UP:.0f}mm", fs=5.5, font=FONT)
+    draw_dim_v(ax, spx - 16, spy + CLEAT_T, hsy, f"{int(CLEAT_BOLT_Z)}mm", fs=5.5, font=FONT)               # hole up from the bar seat
+    draw_dim_h(ax, spx, hsx, spy - 16, f"{HANGER_L_BOLT}mm", fs=5, font=FONT, above=False)                 # hole from the welded (plate) end
+    ax.text(spx + HANGER_L_LEN/2, spy + CLEAT_UP + 42, "L-CLEAT UPSTAND FACE", fontsize=6.5, ha="center", fontweight="bold", **FONT, zorder=6)
+    ax.text(spx + HANGER_L_LEN/2, spy - 40, f"1× Ø{HOLE_CLR} (BC-W) — HORIZONTAL M12×65", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
+    ax.text(spx + HANGER_L_LEN/2, spy - 52, f"L section as Plate 4 ({CLEAT_T}mm, {CLEAT_T + CLEAT_W}mm leg)", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
+    ax.text(spx + HANGER_L_LEN/2, spy - 70, "L plate end fillet-welded\nto the inside plate (W5)", fontsize=5, ha="center", va="top", color=C_CL, **FONT, zorder=6)
 
     _scale_bar(ax, 60, -70)
     draw_notes(ax, [
+        "NOTES:",
         "• All holes Ø14 = M12 clearance (Plates 1–3). Deburr both faces. A36 mild-steel plate.",
-        "• Datums: hole centers ±1 mm, PCD ±0.5 mm (§3.6). Backing (2) + pocket (3) share the 60mm stock; their WH holes align through the wall.",
-    ], 470, -40, spacing=18, fs=6.2, font=FONT, width=860)
+        "• Datums: hole centers ±1 mm, foot bolt pitch ±0.5 mm (§3.7). Backing (2) + inside plate (3) share the 60mm stock; their WH holes align through the wall.",
+    ], 470, 0, spacing=16, fs=6.2, font=FONT, width=860, wrap=140)
 
     title_block(ax, "PLATE SHEET 1 OF 2", drawing_title="IBC SUPPORT FRAME",
                 subtitle="PLATE FABRICATION SCHEDULE — STRUCTURAL PLATES",

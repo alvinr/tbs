@@ -2818,11 +2818,11 @@ def sheet_f9():
     draw_dim_v(axA, -18, 0, seat0, f"{seat0:.0f}mm", fs=5.0, font=FONT)
     draw_dim_v(axA, pw + 16, 0, hz[0], f"{hz[0]:.0f}mm", fs=5.0, font=FONT, right=True)
     draw_dim_v(axA, pw + 16, hz[0], hz[1], f"{hz[1] - hz[0]:.0f}mm", fs=5.0, font=FONT, right=True)
-    leader(axA, hx[1] + 5, hz[1] + 5, pw + 30, bph + 4, "4× Ø13.5 (M12)", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
-    axA.text(-70, bph + 22, "A — WELDMENT FRONT  (back-plate face, 1:2)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
+    leader(axA, hx[1] + 5, hz[1] + 5, pw + 10, bph + 4, "4× Ø13.5 (M12)", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
+    axA.text(-70, bph + 42, "A — WELDMENT FRONT  (back-plate face, 1:2)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── View B — weldment SIDE: back-plate edge, seat, upstand, gusset ──
-    axB = fig.add_axes([0.40, 0.34, 0.30, 0.58]); axB.set_aspect("equal"); axB.axis("off")
+    axB = fig.add_axes([0.35, 0.34, 0.30, 0.58]); axB.set_aspect("equal"); axB.axis("off")
     axB.set_xlim(-40, proj + 60); axB.set_ylim(-50, bph + 30)
     axB.add_patch(Rectangle((0, 0), pt, bph, fc="white", ec=OUT, lw=1.4, zorder=3))                   # back-plate
     axB.add_patch(Rectangle((pt, seat0), proj, st, fc="white", ec=OUT, lw=1.2, zorder=4))             # seat
@@ -2833,18 +2833,18 @@ def sheet_f9():
     draw_dim_v(axB, pt + proj + 12, seat0 - gh, seat0, f"gusset {gh}mm", fs=5.0, font=FONT, right=True)
     draw_dim_v(axB, pt + proj + 12, seat0, seat0 + st, f"{st}mm", fs=5.0, font=FONT, right=True)
     draw_dim_v(axB, -14, seat0 + st, seat0 + st + ush, f"upstand {ush}mm", fs=5.0, font=FONT)
-    leader(axB, pt + proj * 0.35, seat0 - gh * 0.3, 60, 30, f"gusset {pt}mm, on the seat centerline", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axB, pt + proj * 0.35, seat0 - gh * 0.3, 60, 30, f"gusset {pt}mm, on the\nseat centerline", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
     leader(axB, pt * 1.5, seat0 + st + ush * 0.7, 40, bph - 10, "the rail END butts the upstand", ha="left", fs=5.2, color=OUT, font=FONT, bbox=LBL_BG)
     for y in FP_BR_SEAT_SCREW_YD:                          # 2× M8 tapped THRU the seat, Yd from the upstand face (rail end)
         for dx in (-3.4, 3.4):
             axB.plot([2 * pt + y + dx] * 2, [seat0, seat0 + st], color=OUT, lw=0.6, ls=(0, (2, 1.5)), zorder=6)
     draw_dim_h(axB, 2 * pt, 2 * pt + FP_BR_SEAT_SCREW_YD[0], seat0 + st + 6, f"{FP_BR_SEAT_SCREW_YD[0]}mm", fs=4.6, font=FONT, offset=4)
     draw_dim_h(axB, 2 * pt + FP_BR_SEAT_SCREW_YD[0], 2 * pt + FP_BR_SEAT_SCREW_YD[1], seat0 + st + 6, f"{FP_BR_SEAT_SCREW_YD[1] - FP_BR_SEAT_SCREW_YD[0]}mm", fs=4.6, font=FONT, offset=4)
-    leader(axB, 2 * pt + FP_BR_SEAT_SCREW_YD[1], seat0 + st / 2, pt + proj + 20, seat0 + 30, "2× M8 tapped THRU the seat\n(rail screwed down, F2)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axB, 2 * pt + FP_BR_SEAT_SCREW_YD[1], seat0 + st / 2, proj - pt, seat0 + 40, "2× M8 tapped THRU the seat\n(rail screwed down, F2)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     axB.text(-40, bph + 22, "B — WELDMENT SIDE  (1:2)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── View C — exterior spreader plate (outside the wall) ──
-    axC = fig.add_axes([0.76, 0.62, 0.22, 0.30]); axC.set_aspect("equal"); axC.axis("off")
+    axC = fig.add_axes([0.65, 0.62, 0.22, 0.30]); axC.set_aspect("equal"); axC.axis("off")
     axC.set_xlim(-40, pw + 30); axC.set_ylim(-50, pw + 30)
     axC.add_patch(Rectangle((0, 0), pw, pw, fc="white", ec=OUT, lw=1.4, zorder=3))
     holes(axC, hx, (pw / 2 - 50, pw / 2 + 50))
@@ -2855,7 +2855,7 @@ def sheet_f9():
     axC.text(-40, pw + 22, f"C — EXTERIOR PLATE  ({pt}mm, 4× Ø13.5)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── View D — LEFT drop-in seat variant (BL/TL near), seat PLAN + side gusset: dowels + gusset instead of the M8 holes ──
-    axD = fig.add_axes([0.72, 0.335, 0.27, 0.28]); axD.set_aspect("equal"); axD.axis("off")
+    axD = fig.add_axes([0.65, 0.335, 0.27, 0.28]); axD.set_aspect("equal"); axD.axis("off")
     ze = -sw / 2 - 28 - FP_LIFT_NEAR_LEG_H                                                                 # gusset elevation: seat-top line
     axD.set_xlim(-30, proj + 70); axD.set_ylim(ze - 34, sw / 2 + 22)
     axD.add_patch(Rectangle((0, -sw / 2), proj, sw, fc="white", ec=OUT, lw=1.2, zorder=3))                # seat, from the back-plate face
@@ -2887,7 +2887,7 @@ def sheet_f9():
     draw_dim_v(axD, -26, lo, 0, f"{-lo:g}mm", fs=4.6, font=FONT)
     draw_dim_v(axD, proj + 8, 0, 9, "9mm", fs=4.8, font=FONT, right=True)
     leader(axD, FP_LIFT_NEAR_PIN_YD[1] + 3, 12, proj + 20, sw / 2 + 8, f"2× Ø{FP_LIFT_PIN_D:g} H7 THRU\n(dowels Ø{FP_LIFT_PIN_D:g}×{FP_LIFT_NEAR_PIN_L}, pressed)", ha="left", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axD, pt + FP_LIFT_NEAR_LEG_L * 0.6, ze + FP_LIFT_NEAR_LEG_H * 0.25, proj + 20, ze + FP_LIFT_NEAR_LEG_H - 4, f"SIDE GUSSET — new A36 plate, {FP_LIFT_NEAR_LEG_T}mm, right\ntriangle {FP_LIFT_NEAR_LEG_L} × {FP_LIFT_NEAR_LEG_H}mm in the seat/upstand corner at\nthe cargo-door edge; inner face flush with the\nrail web (plan above). Ø6.6 = M6 thumb screw,\nits edge ≥20mm from the sloped edge.", ha="left", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axD, pt + FP_LIFT_NEAR_LEG_L * 0.6, ze + FP_LIFT_NEAR_LEG_H * 0.25, proj + 5, ze + FP_LIFT_NEAR_LEG_H - 12, f"SIDE GUSSET — new A36 plate, {FP_LIFT_NEAR_LEG_T}mm, right\ntriangle {FP_LIFT_NEAR_LEG_L} × {FP_LIFT_NEAR_LEG_H}mm in the seat/upstand corner at\nthe cargo-door edge; inner face flush with the\nrail web (plan above). Ø6.6 = M6 thumb screw,\nits edge ≥20mm from the sloped edge.", ha="left", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     axD.text(-30, sw / 2 + 16, "D — LEFT SEAT (BL/TL near), seat PLAN", fontsize=7.0, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
@@ -3105,6 +3105,7 @@ def sheet_f10():
     pins = [c0 + y for y in FP_LIFT_FAR_PIN_YD]
     scrs = [c0 + y for y in FP_BRIDGE_SCREW_YD_BOT]
     thumb, thumb_w = c0 + FP_LIFT_THUMB_YD, scr_w + FP_LIFT_FAR_THUMB_X   # vertical thumb screw, through the bottom leg
+    lbl_offset=6
 
     def lplan(ax):                                           # horizontal leg, seen from above
         _outline(ax, [(0, 0), (LL, 0), (LL, hw), (0, hw)])
@@ -3117,35 +3118,35 @@ def sheet_f10():
         for x in scrs:
             _hole(ax, x, scr_w, 3.3)
             ax.plot([x, x], [scr_w, -14], **WIT)
-        draw_dim_h(ax, 0, LL, -26, f"{LL}mm", fs=5.6, font=FONT, above=False)
-        draw_dim_h(ax, 0, pins[0], hw + 10, f"{pins[0]:g}mm", fs=5.0, font=FONT)
-        draw_dim_h(ax, pins[0], pins[1], hw + 10, f"{pins[1] - pins[0]:g}mm", fs=5.0, font=FONT)
-        draw_dim_h(ax, 0, scrs[0], -14, f"{scrs[0]:g}mm", fs=5.0, font=FONT, above=False)
-        draw_dim_h(ax, scrs[0], scrs[1], -14, f"{scrs[1] - scrs[0]:g}mm", fs=5.0, font=FONT, above=False)
-        draw_dim_v(ax, LL + 8, 0, hw, f"{hw:.2f}mm", fs=5.0, font=FONT, right=True)
-        draw_dim_v(ax, -8, 0, pin_w, f"{pin_w:.1f}mm", fs=5.0, font=FONT)
-        draw_dim_v(ax, -22, 0, scr_w, f"{scr_w:.1f}mm", fs=5.0, font=FONT)
+        draw_dim_h(ax, 0, LL, -26, f"{LL}mm", fs=5.6, font=FONT, above=False, offset=lbl_offset)
+        draw_dim_h(ax, 0, pins[0], hw + 10, f"{pins[0]:g}mm", fs=5.0, font=FONT, offset=lbl_offset)
+        draw_dim_h(ax, pins[0], pins[1], hw + 10, f"{pins[1] - pins[0]:g}mm", fs=5.0, font=FONT, offset=lbl_offset)
+        draw_dim_h(ax, 0, scrs[0], -14, f"{scrs[0]:g}mm", fs=5.0, font=FONT, above=False, offset=lbl_offset)
+        draw_dim_h(ax, scrs[0], scrs[1], -14, f"{scrs[1] - scrs[0]:g}mm", fs=5.0, font=FONT, above=False, offset=lbl_offset)
+        draw_dim_v(ax, LL + 8, 0, hw, f"{hw:.2f}mm", fs=5.0, font=FONT, right=True, offset=lbl_offset)
+        draw_dim_v(ax, -8, 0, pin_w, f"{pin_w:.1f}mm", fs=5.0, font=FONT, offset=lbl_offset)
+        draw_dim_v(ax, -22, 0, scr_w, f"{scr_w:.1f}mm", fs=5.0, font=FONT, offset=lbl_offset)
         _hole(ax, thumb, thumb_w, 3.3)
         ax.plot([thumb] * 2, [thumb_w, hw + 22], **WIT); ax.plot([thumb, -36], [thumb_w] * 2, **WIT)
-        draw_dim_h(ax, 0, thumb, hw + 22, f"{thumb:g}mm", fs=5.0, font=FONT)
-        draw_dim_v(ax, -36, 0, thumb_w, f"{thumb_w:.1f}mm", fs=5.0, font=FONT)
-        leader(ax, thumb - 3, thumb_w - 3, LL + 14, -44, "Ø6.6 — M6 thumb screw up into the rail's\ntapped bottom flange (hole edge 21.6mm off the free edge)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        draw_dim_h(ax, 0, thumb, hw + 22, f"{thumb:g}mm", fs=5.0, font=FONT, offset=lbl_offset)
+        draw_dim_v(ax, -36, 0, thumb_w, f"{thumb_w:.1f}mm", fs=5.0, font=FONT, offset=lbl_offset)
+        leader(ax, thumb + 3, thumb_w - 3, LL + 14, -44, "Ø6.6 — M6 thumb screw up into the rail's\ntapped bottom flange (hole edge 21.6mm off the free edge)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, pins[1] + 3, pin_w + 3, LL - 20, hw + 26, f"2× Ø{FP_LIFT_PIN_D:g} H7 (dowels Ø{FP_LIFT_PIN_D:g}×{FP_LIFT_FAR_PIN_L}, pressed)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         leader(ax, scrs[1] + 3, scr_w - 3, LL + 14, -18, "2× Ø6.6 (M6 flat-head\ndown from the stub, nyloc below)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
 
     def lfront(ax):                                          # vertical leg, seen from the cargo-door side
         _outline(ax, [(0, 0), (LL, 0), (LL, 50.8), (0, 50.8)])
         ax.plot([0, LL], [lt] * 2, color=OUT, lw=0.6, ls=(0, (2, 1.5)), zorder=5)             # horizontal leg behind
-        draw_dim_h(ax, 0, LL, -26, f"{LL}mm", fs=5.6, font=FONT, above=False)
-        draw_dim_v(ax, LL + 8, 0, 50.8, "50.8mm", fs=5.0, font=FONT, right=True)
+        draw_dim_h(ax, 0, LL, -10, f"{LL}mm", fs=5.6, font=FONT, above=False, offset=lbl_offset)
+        draw_dim_v(ax, LL + 8, 0, 50.8, "50.8mm", fs=5.0, font=FONT, right=True, offset=lbl_offset)
         ax.text(LL / 2, 28, "no holes — it locates the rail web", fontsize=5.0, color=DIM, ha="center", **FONT)
 
     def lend(ax):                                            # end profile, the rail phantom seated in it
         _outline(ax, [(0, 0), (hw, 0), (hw, lt), (lt, lt), (lt, 50.8), (0, 50.8)])
         ax.add_patch(Rectangle((lt, lt), CW, CD, fc="none", ec=DIM, lw=0.6, ls=(0, (5, 2)), zorder=3))   # rail (phantom)
-        draw_dim_h(ax, 0, hw, -10, f"{hw:.2f}mm", fs=5.0, font=FONT, above=False)
-        draw_dim_v(ax, -10, 0, 50.8, "50.8mm", fs=5.0, font=FONT)
-        draw_dim_h(ax, 0, lt, 50.8 + 6, f"{lt}mm", fs=4.6, font=FONT)
+        draw_dim_h(ax, 0, hw, -10, f"{hw:.2f}mm", fs=5.0, font=FONT, above=False, offset=lbl_offset)
+        draw_dim_v(ax, -10, 0, 50.8, "50.8mm", fs=5.0, font=FONT, offset=lbl_offset)
+        draw_dim_h(ax, 0, lt, 50.8 + 6, f"{lt}mm", fs=4.6, font=FONT, offset=lbl_offset)
         ax.text(lt + 3, lt + CD + 3, "rail (phantom)", fontsize=4.6, color=DIM, **FONT)
 
     def flange(ax):                                          # far flange + exterior plate share the bolt pattern
@@ -3154,13 +3155,13 @@ def sheet_f10():
             for z in bz:
                 _hole(ax, x, z, 6.75)
                 ax.plot([x, x], [z, -14], **WIT); ax.plot([x, -14], [z, z], **WIT)
-        draw_dim_h(ax, 0, fl_w, -28, f"{fl_w}mm", fs=5.8, font=FONT, above=False)
-        draw_dim_h(ax, 0, bx[0], -14, f"{bx[0]}mm", fs=5.0, font=FONT, above=False)
-        draw_dim_h(ax, bx[0], bx[1], fl_h + 8, f"{bx[1] - bx[0]}mm", fs=5.0, font=FONT)
-        draw_dim_v(ax, -28, 0, fl_h, f"{fl_h}mm", fs=5.8, font=FONT)
-        draw_dim_v(ax, -14, 0, bz[0], f"{bz[0]}mm", fs=5.0, font=FONT)
-        draw_dim_v(ax, fl_w + 10, bz[0], bz[1], f"{bz[1] - bz[0]}mm", fs=5.0, font=FONT)
-        leader(ax, bx[1], bz[1] + 7, fl_w + 22, fl_h + 10, "4× Ø13.5 — M12 through the far wall", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        draw_dim_h(ax, 0, fl_w, -28, f"{fl_w}mm", fs=5.8, font=FONT, above=False, offset=lbl_offset)
+        draw_dim_h(ax, 0, bx[0], -14, f"{bx[0]}mm", fs=5.0, font=FONT, above=False, offset=lbl_offset)
+        draw_dim_h(ax, bx[0], bx[1], fl_h + 8, f"{bx[1] - bx[0]}mm", fs=5.0, font=FONT, offset=lbl_offset)
+        draw_dim_v(ax, -28, 0, fl_h, f"{fl_h}mm", fs=5.8, font=FONT, offset=lbl_offset)
+        draw_dim_v(ax, -14, 0, bz[0], f"{bz[0]}mm", fs=5.0, font=FONT, offset=lbl_offset)
+        draw_dim_v(ax, fl_w + 10, bz[0], bz[1], f"{bz[1] - bz[0]}mm", fs=5.0, font=FONT, offset=lbl_offset)
+        leader(ax, bx[1] +7 , bz[1], fl_w + 5, fl_h + 10, "4× Ø13.5 — M12 through the far wall", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
         ax.text(0, -46, f"FAR FLANGE {fl_t}mm (rail stub butts it) · EXTERIOR PLATE {ext_t}mm (outside the wall) — same outline + holes", fontsize=5.0, color=DIM, **FONT)
 
     notes = [

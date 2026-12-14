@@ -365,7 +365,7 @@ DIAG_FILES=(
     "pinhole-disc-holder-sheet1.png"
     "pinhole-disc-holder-sheet2.png"
     "pinhole-disc-holder-sheet3.png"
-    "pinhole-disc-holder-sheet4.png"    "electrical-sheet1.png"
+    "pinhole-disc-holder-sheet4.png"    "pinhole-disc-holder-sheet5.png"    "electrical-sheet1.png"
     "electrical-sheet2.png"
     "electrical-sheet3.png"
     "electrical-sheet4.png"

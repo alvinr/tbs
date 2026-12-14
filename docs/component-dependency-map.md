@@ -425,7 +425,7 @@ Every generator script, its output PNGs, and the subsystems it renders.
 | **WS** | `generate_water_system.py` | `diagrams/water-system-sheet1.png`<br>`diagrams/water-system-sheet2.png`<br>`diagrams/water-system-sheet3.png`<br>`diagrams/water-system-sheet4.png` | 1, 10, 11, 12, 13, 16 |
 | **HP** | `generate_hingepanel_diagram.py` | `diagrams/hingepanel-sheet1.png`<br>`diagrams/hingepanel-sheet2.png`<br>`diagrams/hingepanel-sheet3.png`<br>`diagrams/hingepanel-sheet4.png` | 1, 5, 6, 17 |
 | **LT** | `generate_ventilation_diagram.py` | `diagrams/ventilation-sheet1.png`<br>`diagrams/ventilation-sheet2.png` | 1, 5, 6, 7, 8 |
-| **PDH** | `generate_pinhole_disc_holder.py` | `diagrams/pinhole-disc-holder-sheet1.png`<br>`diagrams/pinhole-disc-holder-sheet2.png` | 2, 4 |
+| **PDH** | `generate_pinhole_disc_holder.py` | `diagrams/pinhole-disc-holder-sheet1.png` … `sheet5.png` | 2, 4 |
 | **WK** | `generate_walkway_diagram.py` | `diagrams/walkway-sheet1.png`<br>`diagrams/walkway-sheet2.png`<br>`diagrams/walkway-sheet3.png`<br>`diagrams/walkway-sheet4.png`<br>`diagrams/walkway-sheet5.png`<br>`diagrams/walkway-sheet6.png` | 1, 16, 17 |
 | **SC** | `generate_portrait_viz.py` | `diagrams/portrait-camera-schematic.png`<br>`diagrams/portrait-scale-comparison.png` | 1, 2 (optical visualization) |
 

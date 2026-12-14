@@ -106,9 +106,11 @@
 
 ![TBS-001 Pinhole Disc Holder — Sheet 2: Fabrication (front plate · retaining ring · disc)](assets/pinhole-disc-holder-sheet2.png)
 
-![TBS-001 Pinhole Disc Holder — Sheet 3: Wall-Frame Adapter & Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
+![TBS-001 Pinhole Disc Holder — Sheet 3: Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
 
-![TBS-001 Pinhole Disc Holder — Sheet 4: Copal/Compur Lens Board](assets/pinhole-disc-holder-sheet4.png)
+![TBS-001 Pinhole Disc Holder — Sheet 4: Copal/Compur Lens Mount](assets/pinhole-disc-holder-sheet4.png)
+
+![TBS-001 Pinhole Disc Holder — Sheet 5: Fabrication (wall-frame adapter · lens board)](assets/pinhole-disc-holder-sheet5.png)
 
 ---
 

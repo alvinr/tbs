@@ -11,7 +11,7 @@ Cyanotype processing requires a clean, stable work surface for:
 - Staging materials (bottles, pH meter, gloves, timer)
 - Post-exposure citric acid wash preparation
 
-The chemistry shelves provides a counter height place to mix chemistry before appliying. It is folded up for transport and during exposures. Water tap TAP-01, on the pinhole wall left of the shelf,
+The shelf is a counter-height surface for mixing the chemistry before it is applied. It folds up for transport and during exposures. Water tap TAP-01, on the pinhole wall left of the shelf,
 supplies filtered Blue water for mixing and wash-down. Its riser tops at the stowed-shelf height
 and the spout reaches over the board; ball valve BV-04 on the ¾" branch shuts it off from the
 prep position.

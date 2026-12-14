@@ -26,7 +26,7 @@ Corrugated steel cannot seat a machined plate, so a flat **Ø240 × 6mm S275 ste
 
 The adapter is drawn with the through-wall section on Disc Holder Sheet 3:
 
-![Pinhole Disc Holder — Sheet 3: Wall-Frame Adapter & Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
+![Pinhole Disc Holder — Sheet 3: Container-Wall Section](assets/pinhole-disc-holder-sheet3.png)
 
 ---
 

@@ -1455,7 +1455,7 @@ SUMP_SUCTION_WALL_RUN_Z = 230   # P-04 suction along-wall horizontal height (mm)
 # the rims AND the near-rim sump well (asserted below).
 MUSLIN_TRAY_CLEAR = 50                                                       # wash clearance, each edge (mm)
 MUSLIN_YD_NEAR = PROC_TRAY_DRAIN_YD + PROC_TRAY_SUMP_D + MUSLIN_TRAY_CLEAR   # = 230mm — clears the sump well (Yd80..180)
-MUSLIN_YD_FAR  = MUSLIN_YD_NEAR + MUSLIN_CUT_H                               # = 2187mm — the frame-sized muslin laid flat from the near edge
+MUSLIN_YD_FAR  = MUSLIN_YD_NEAR + MUSLIN_CUT_H                               # the frame-sized muslin laid flat from the near edge
 assert MUSLIN_CUT_W <= PROC_TRAY_W - 2 * MUSLIN_TRAY_CLEAR and MUSLIN_YD_FAR <= PROC_TRAY_YD_FAR - MUSLIN_TRAY_CLEAR, "muslin no longer washes flat in the tray"
 MUSLIN_AREA_SQFT = round(MUSLIN_CUT_W * MUSLIN_CUT_H / 1e6 * 10.7639)       # = 86 sq ft (captured print)
 
@@ -1476,9 +1476,9 @@ MAG_TAPE_W   = 50.8     # receptive strip width (mm) — 2in, cut across the 24-
 MAG_TAPE_T   = 0.76     # receptive sheet thickness (mm) — 0.03in, McMaster 1086N12
 MAG_TAPE_OUT = 6        # tape runs this far outboard of the muslin edge (cutting/placement tolerance)
 MAG_N_LONG   = MUSLIN_CUT_W // MAG_SPACING + 1       # per top/bottom edge = 28
-MAG_N_SHORT  = MUSLIN_CUT_H // MAG_SPACING + 1 - 2   # per side, corners counted on top/bottom = 12
-MAG_N_TOTAL  = 2 * MAG_N_LONG + 2 * MAG_N_SHORT      # = 80
-MAG_TAPE_LEN = 2 * (MUSLIN_CUT_W + MUSLIN_CUT_H)     # = 12,206mm — the four edges
+MAG_N_SHORT  = MUSLIN_CUT_H // MAG_SPACING + 1 - 2   # per side, corners counted on top/bottom
+MAG_N_TOTAL  = 2 * MAG_N_LONG + 2 * MAG_N_SHORT
+MAG_TAPE_LEN = 2 * (MUSLIN_CUT_W + MUSLIN_CUT_H)     # the four edges
 
 # ── Tray floor surface — SINGLE SOURCE for the raised, dual-axis-sloped basin ────────
 # The basin floor is NOT flat at Z0.  Its low corner is RAISED to Z=PROC_TRAY_SUMP_Z so the
@@ -2123,7 +2123,7 @@ if __name__ == "__main__":
     print("TBS-001 Constants (rev 7)")
     print(f"  Container:      {C_LEN} × {C_WID} × {C_HGT}mm")
     print(f"  Film plane:     {FP_W} × {FP_H}mm  (X={FP_X_L}–{FP_X_R})")
-    print(f"  Muslin mount:   {MAG_N_TOTAL} rubber-coated pot magnets Ø{MAG_D} at {MAG_SPACING}mm on {MAG_TAPE_LEN/1000:.1f} m of receptive tape (all 4 edges)")
+    print(f"  Muslin mount:   {MAG_N_TOTAL} threaded encased magnets Ø{MAG_D} at {MAG_SPACING}mm on {MAG_TAPE_LEN/1000:.1f} m of receptive tape (all 4 edges)")
     print(f"  Pinhole:        X={PH_X}  H={PH_H}  Ø{PH_D}mm  f/{PH_FNO}")
     print(f"  Rails:          X={RAIL_X_L} – {RAIL_X_R}  span={RAIL_SPAN}mm")
     print(f"  Max tilt:       {MAX_TILT_DEG:.1f}°")

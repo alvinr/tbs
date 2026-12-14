@@ -134,7 +134,7 @@ def sheet2():
     ax.plot([Y_LO, Y_HI], [0, 0], color=C_OUT, lw=1.2, zorder=3)
     ax.add_patch(Rectangle((0, DECK_Z - WALKWAY_GRATE_T), WALKWAY_NEAR_WIDE_W, WALKWAY_GRATE_T,
                            fc=C_WALK, ec=C_OUT, lw=0.7, alpha=0.7, zorder=3))
-    ax.text(WALKWAY_NEAR_WIDE_W + 50, DECK_Z + 30, "walkway deck Z130", fontsize=5, color=C_DIM,
+    ax.text(WALKWAY_NEAR_WIDE_W + 50, DECK_Z + 30, f"walkway deck Z{DECK_Z}", fontsize=5, color=C_DIM,
             ha="right", **FONT)
 
     # evap cooler ghost (slides under)

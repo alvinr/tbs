@@ -312,12 +312,12 @@ def draw_corridor_panel():
 
     # ── #29 pump-run SIDE SUPPORT BOARDS — edge-on at the near/far corridor walls (this
     #    front-elevation plane cuts through them); each is an 18mm ply board recessed flush on
-    #    welded steel L-brackets, the risers P-clipped to it. NEAR wall = local Yd 0 (lower board
-    #    Z480-900 + upper board Z1260-1950, backing BV-02/BV-07); FAR wall = local Yd PANEL_W (Z400-820).
+    #    TEK-screwed steel L-brackets (SP2), the risers P-clipped to it. NEAR wall = local Yd 0 (lower +
+    #    upper board, the upper backing BV-02/BV-07); FAR wall = local Yd PANEL_W. Z extents from cwp.SB_*.
     SB_T = 18
     for xb, z0b, z1b in ((0, cwp.SB_NEAR_Z[0], cwp.SB_NEAR_Z[1]), (0, cwp.SB_NEAR_UP_Z[0], cwp.SB_NEAR_UP_Z[1]), (PANEL_W - SB_T, cwp.SB_FAR_Z[0], cwp.SB_FAR_Z[1])):
         rect(xb, z0b - PANEL_Z_AFF, SB_T, z1b - z0b, C_PLY, C_PLY_EC, lw=1.0, zorder=6, alpha=0.9)   # 3D AFF → panel Z
-    ax.text(sx(SB_T + 6), sz(1450), "NEAR SIDE\nSUPPORT BOARDS\n(edge-on, on\nwelded L-brackets)",
+    ax.text(sx(SB_T + 6), sz(1450), "NEAR SIDE\nSUPPORT BOARDS\n(edge-on, on\nTEK-screwed\nL-brackets)",
             ha="left", va="center", fontsize=4.0, color=C_PLY_EC, zorder=9, **FONT)
     ax.text(sx(PANEL_W + 8), sz(560), "FAR SIDE\nSUPPORT BOARD\n(edge-on)",
             ha="left", va="center", fontsize=4.0, color=C_PLY_EC, zorder=9, **FONT)
@@ -424,11 +424,13 @@ def draw_corridor_panel():
              "TO SPRAY BAR / TAP-01\n−X, under-walkway ribbon", "left", ACC_Z - 60)
 
     # ── Isolation ball valves on the near-board suction risers (3D centers, Yd1080 lane) ──
-    for bv, fc in (("BV-01", C_BLUE), ("BV-03", C_BROWN), ("BV-02", C_BROWN), ("BV-07", C_BLACK_EC)):
+    #    Each sits on its own pump's suction riser, so in this elevation BV-01 (P-01, riser rising to the draw tee)
+    #    lands beside P-02 and BV-03 (P-02, riser dropping to the IBC-3 tee) beside P-01 — labeled with the pump served.
+    for bv, fc, pump in (("BV-01", C_BLUE, "P-01"), ("BV-03", C_BROWN, "P-02"), ("BV-02", C_BROWN, "P-05"), ("BV-07", C_BLACK_EC, "P-03")):
         y, z = py(W["checks"][bv])
         draw_pipe_path(ax, [y, y], [z - BV_R - 8, z + BV_R + 8], PIPE_OD, PIPE_WALL, fc=fc, zorder=Z_DISCH)
         valve_ball(ax, sx(y), sz(z), BV_R, fc, vert=True)
-        ax.text(sx(y + BV_R) + 4, sz(z), bv, ha="left", va="center",
+        ax.text(sx(y + BV_R) + 4, sz(z), f"{bv}\n({pump} IN)", ha="left", va="center",
                 fontsize=4.6, color=fc, fontweight="bold", zorder=14, **FONT)
 
     # ── Flex jumpers (from the 3D): a gold band along an in-plane leg, a gold ring on an X leg
@@ -902,8 +904,8 @@ def draw_pinhole_panel():
         "8. Flow: sump → P-04 → SV-02 → DV-02 → F-01 → F-02 → F-03 → SV-01 → DV-01.",
         f"9. Filters at {PWP_FILTER_X2 - PWP_FILTER_X1}mm centers (X{PWP_FILTER_X1}/{PWP_FILTER_X2}/{PWP_FILTER_X3});"
         f" heads Z≈{(PWP_FILTER_HEAD_Z + PWP_FILTER_TOP_Z) / 2:.0f}, sump bottoms Z≈{PWP_FILTER_BOT_Z} AFF (4.5×20).",
-        "10. PIPE: 1\" PVC Sch-40 (filter loop) / ½\" (recycle-spray); housings on their"
-        " integral brackets through-bolted to the ply board. Routes are projected from the 3D; every pipe"
+        "10. PIPE: 1\" PVC Sch-40 (filter loop) / ½\" (recycle-spray); housings in FM25W-KIT"
+        " brackets, machine-screwed to the ply (detail). Routes are projected from the 3D; every pipe"
         f" clips to the ply on a {cwp.CLIP_SHIM:.0f}mm offcut block (grey), incl. the Z230 tray-suction run and"
         " the three corridor drops (SV-01→DV-01, DV-02 waste, P-02→ACC-02) on the extended board.",
     ]
@@ -922,30 +924,32 @@ def draw_pinhole_panel():
                 height=0.05)
 
     # ── MOUNTING DETAIL (side section) — how each Big Blue head fixes to the ply ──
-    #   Replaces the retired steel U-bracket: the head's own mounting ear lag-screws
-    #   through a 25mm HDPE standoff straight into the 18mm ply; the Ø184 sump hangs
-    #   below and clears the wall.
+    #   Each housing head sits in an FM25W-KIT bracket; its ear takes a 1/4-20 machine screw
+    #   through a 25mm ply-offcut standoff and the 18mm ply into a back-face pronged tee-nut
+    #   (parts filter-skid-frame / filter-machine-screws / filter-hdpe-spacer); the Ø184 sump
+    #   hangs below and clears the wall.
     axd = fig.add_axes([0.725, 0.60, 0.20, 0.30])
     axd.set_facecolor("white")
     axd.set_xlim(-50, 160); axd.set_ylim(-165, 150); axd.set_aspect("equal"); axd.axis("off")
-    C_HDPE = "#7FBF8A"
     axd.text(55, 138, "DETAIL — HOUSING MOUNT (section)", ha="center", va="bottom",
              fontsize=7, color=C_DIM, fontweight="bold", **FONT)
     axd.add_patch(mpatches.Rectangle((-18, -150), 18, 268, fc=C_PLY, ec=C_OUT, lw=1.3,
                   hatch="////", zorder=3))                                             # 18mm ply
     axd.text(-9, -142, "18mm\nply", ha="center", va="bottom", fontsize=5.5, color=C_PLY_EC, zorder=7, **FONT)
-    axd.add_patch(mpatches.Rectangle((0, 40), 25, 55, fc=C_HDPE, ec=C_OUT, lw=1.1, zorder=5))   # 25mm HDPE standoff
+    axd.add_patch(mpatches.Rectangle((0, 40), 25, 55, fc=C_PLY, ec=C_OUT, lw=1.1, zorder=5))    # 25mm ply-offcut standoff
     axd.add_patch(mpatches.Rectangle((25, 48), 9, 40, fc="#3A70B0", ec=C_OUT, lw=1.0, zorder=6)) # head mounting ear
     axd.add_patch(mpatches.Rectangle((34, 40), 95, 60, fc="#3A70B0", ec=C_OUT, lw=1.0, alpha=0.85, zorder=6))  # head
     axd.add_patch(mpatches.Rectangle((45, -150), 90, 190, fc=C_FILTER, ec=C_OUT, lw=1.2, alpha=0.5, zorder=4))  # Ø184 sump
     axd.text(90, -55, "Ø184\nsump", ha="center", va="center", fontsize=6, color=C_OUT, zorder=7, **FONT)
-    axd.plot([-14, 34], [66, 66], color="#505058", lw=2.6, zorder=8, solid_capstyle="butt")     # lag/wood screw
+    axd.plot([-18, 34], [66, 66], color="#505058", lw=2.6, zorder=8, solid_capstyle="butt")     # 1/4-20 machine screw
+    axd.add_patch(mpatches.Rectangle((-21, 57), 3, 18, fc="#808088", ec=C_OUT, lw=0.5, zorder=9))  # tee-nut flange (back face)
+    axd.add_patch(mpatches.Rectangle((-18, 62), 10, 8, fc="#808088", ec=C_OUT, lw=0.5, zorder=9))  # tee-nut barrel
     axd.add_patch(mpatches.Rectangle((30, 62), 5, 8, fc="#505058", ec=C_OUT, lw=0.5, zorder=9))  # screw head
-    leader(axd, 14, 67, 52, 116, "SS lag screw into the ply\n(no bracket)",
+    leader(axd, 14, 67, 52, 116, "1/4-20 machine screw\ninto back-face tee-nut",
            color="#505058", fs=5.3, ha="left", va="top", arrow_style="-|>", font=FONT)
-    leader(axd, 12, 55, -36, 96, "25mm HDPE\nstandoff",
-           color="#2e7d32", fs=5.3, ha="right", va="bottom", arrow_style="-|>", font=FONT)
-    leader(axd, 30, 55, 74, 24, "head mounting ear",
+    leader(axd, 12, 55, -36, 96, "25mm ply\nstandoff",
+           color=C_PLY_EC, fs=5.3, ha="right", va="bottom", arrow_style="-|>", font=FONT)
+    leader(axd, 30, 55, 74, 24, "FM25W-KIT bracket ear",
            color="#3A70B0", fs=5.3, ha="left", va="center", arrow_style="-|>", font=FONT)
     axd.annotate("", xy=(45, -105), xytext=(0, -105), arrowprops=dict(arrowstyle="<|-|>", color=C_DIM, lw=0.9), zorder=8)
     axd.text(22, -99, "sump hangs\nclear of the ply", ha="center", va="bottom", fontsize=5, color=C_DIM, zorder=8, **FONT)

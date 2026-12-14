@@ -154,9 +154,9 @@ support arms the beam clears — see the sections below.
 
 ![Tray drainage — Details: near-rim fall-off + gutter inward slope](assets/tray-slope-sheet4.png)
 
-### 2.8 Muslin Fit — Cut to the Washable Tray Area
+### 2.8 Muslin Fit
 
-The muslin is cut to the **film-plane frame**: <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm, 70mm inside the <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm --> × <!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm frame on every side, clamped **inboard on the ACM face**. That is the active image. It still washes flat in the tray: it sits 50mm or more inside each side rim and the far rim, and its near edge clears the near-rim **sump well** (Yd 80–180), so no edge drapes a rim or sags into the sump.
+The muslin is cut to the **active image**: <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm, 20mm inside the <!-- BEGIN fact:film_frame_width_mm -->4,174<!-- END fact:film_frame_width_mm --> × <!-- BEGIN fact:film_frame_height_mm -->1,973<!-- END fact:film_frame_height_mm -->mm film-plane frame on every side, held by magnets **inboard on the ACM face**. It still washes flat in the tray: it sits 50mm or more inside each side rim and the far rim, and its near edge clears the near-rim **sump well** (Yd 80–180), so no edge drapes a rim or sags into the sump.
 
 ---
 
@@ -195,7 +195,7 @@ manifold and spray straight down, at 100mm pitch along the beam.
 | Beam | 304 SS 1½×1½×0.062in square tube, <!-- BEGIN fact:spray_beam_span_mm -->4,289<!-- END fact:spray_beam_span_mm -->mm long (single 17ft4in length, no weld); ~12mm pre-camber | 1 | Full-width structural beam; carries the side manifold |
 | Side spray manifold | 3/4" LDPE irrigation poly pipe (OD 25mm, ID 19mm) | 1 | Water distribution; clipped to the beam's inboard side face |
 | 90° down-jets | DIG 110B barbed saddle-tee inlet, irrigation-type, 90° cone (spray straight down) | <!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_count --> | Side-tapped into the manifold, spray straight down (100mm pitch) |
-| Center-feed inlet | 1/2" PVC barbed tee (DripDepot 1084), flex hose → manifold center | 1 | Single feed point at the beam center (the over-bored manifold needs no multi-point distribution) |
+| Center-feed inlet | 3/4 × 3/4 × 1/2" PVC reducing barbed tee (DripDepot 14683), flex hose → manifold center | 1 | Single feed point at the beam center (the over-bored manifold needs no multi-point distribution) |
 | Retainer clips | SS or nylon, for 3/4" LDPE fold-back closure | 2 | Seal both ends of poly pipe (fold-back termination) |
 | [Acetal (Delrin) roller wheels](https://www.mcmaster.com/products/acetal-round-stock/) | Ø32 × 20mm wide, Ø10 plain bore, flat tread | 4 | Low-profile, roll on tray floor beneath walkway grating (2 per carriage, 200mm Yd spacing) |
 | [Axle pins (4-pack)](https://www.amazon.com/uxcell-Single-Hole-Clevis-Pins/dp/B0816MQ5T6) | 10mm × 60mm 304 SS axle pin, flat head | 4 (1 pack) | Wheel spindles |
@@ -249,7 +249,7 @@ The <!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_c
 manifold and grip it by their barb ridges. Because the manifold is external, no beam-wall
 drilling is needed; the tees plus cushioned pipe clips locate the manifold along the beam.
 
-**Beam ends (open):**
+**Beam ends (capped):**
 
 The SS RHS ends are simply capped (welded or plug). The side 3/4" LDPE manifold
 terminates just outside each beam end with a standard fold-back closure: the pipe
@@ -318,7 +318,7 @@ The saddle cradles the axle pin with 1mm clearance; two M5 bolts pass up through
 feet and carriage plate to lock the axle in position. All eight saddles are cut from one 18"
 (457mm) length of flat bar (~48mm developed each).
 
-**Clearance over the laid muslin.** The wheels run on the bare tray floor at the X-edges (centers X≈310 / 4,599), about 20mm outboard of the muslin's X≈330 / 4,579 edges. The beam body sits 9mm above the floor (wheel radius 16 − bracket drop 7, constant across the traverse), so it clears the 0.5mm muslin by about 8.5mm. The beam therefore parks at the pinhole-wall end while the muslin is drawn in through the far drop slot, then rolls back over it to wash, with no lift mechanism. The loading steps are in the [Operating Manual §4.1](operating-manual.md).
+**Clearance over the laid muslin.** The wheels run on the bare tray floor at the beam ends, outboard of the muslin: each wheel's inboard face sits 36mm (left) and 61mm (right) clear of the muslin's side edges. The beam body sits 9mm above the floor (wheel radius 16 − bracket drop 7, constant across the traverse), so it clears the 0.5mm muslin by about 8.5mm. The beam therefore parks at the pinhole-wall end while the muslin is drawn in through the far drop slot, then rolls back over it to wash, with no lift mechanism. The loading steps are in the [Operating Manual §4.1](operating-manual.md).
 
 ### 3.5 Carriage Plate Design
 
@@ -435,8 +435,8 @@ clearance** (deflection is zero at the supports, where the ~30mm clearance is me
 and the sagged midspan beam bottom still clears the thin wash film.
 
 **Pre-camber (required):** Fabricate the beam with **~12mm upward pre-camber** at midspan
-so it deflects to flat under full water load. Method: hold the two halves at a shallow
-upward angle in the fabrication jig (the tube is a single length — no midspan joint). With ~9mm beam-to-floor
+so it deflects to flat under full water load. Method: cold-set the single length over its full span in the
+fabrication jig, ends supported and midspan raised, until it holds the ~12mm rise. With ~9mm beam-to-floor
 clearance at the supports and the camber applied, the beam runs level under load.
 
 **Weight summary:**

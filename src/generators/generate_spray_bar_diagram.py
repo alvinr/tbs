@@ -630,7 +630,7 @@ def draw_sheet2():
            "Ø10mm SS\nAXLE PIN",
            fs=6, color=C_DIM, font=FONT, zorder=15, bbox=LBL_BG)
 
-    # NYLON WHEEL + SADDLE CLAMP (below) both label the left wheel (detail C); flow their
+    # ACETAL WHEEL + SADDLE CLAMP (below) both label the left wheel (detail C); flow their
     # text LEFT into the open floor zone and stack them clear of each other — the raised-tray
     # shim crosshatch (starts Yd=PROC_TRAY_YD_NEAR) now reaches under the wheel, so on-hatch
     # labels get a white backing (LBL_BG).
@@ -1653,7 +1653,7 @@ def draw_sheet6():
     leader(ax_d, CARRIAGE_OFFSET_X + WHEEL_WIDTH / 2,
            -WHEEL_SPACING_YD / 2,
            CARRIAGE_OFFSET_X + 40, -WHEEL_SPACING_YD / 2 ,
-           f"Ø{WHEEL_DIA}mm NYLON WHEEL\n({WHEEL_WIDTH}mm WIDE)\n2 PER CARRIAGE",
+           f"Ø{WHEEL_DIA}mm ACETAL WHEEL\n({WHEEL_WIDTH}mm WIDE)\n2 PER CARRIAGE",
            fs=5, color=C_WHEEL, font=FONT, zorder=20)
 
     # wheel TREAD WIDTH dim on the top wheel (X extent = 20mm); the Ø32 diameter is
@@ -1887,7 +1887,7 @@ def draw_sheet7():
            fs=5, color=C_POLY, font=FONT, zorder=20)
     leader(ax_cf, FITTING_BODY_OD / 2 + 2, (poly_top + body_top) / 2,
            d_xr - 25, poly_top + 8,
-           "BARBED TEE\n(BRASS, 1/2\" NPT)",
+           "3/4×3/4×1/2\" PVC\nBARBED TEE\n(DRIPDEPOT 14683)",
            fs=5, color=C_BRASS, font=FONT, zorder=20)
     leader(ax_cf, HOSE_OD / 2, hose_top - 3,
            d_xr - 5, hose_top,
@@ -2000,7 +2000,7 @@ def draw_sheet7():
            fs=5, color=C_POLY, font=FONT, zorder=20)
     leader(ax_nz, FITTING_BODY_OD / 2 + 2, poly_bot - 3,
            n_xr - 30, poly_bot - 6,
-           "BARBED SADDLE-TEE\n(BRASS)",
+           "BARBED SADDLE-TEE\n(DIG 110B)",
            fs=5, color=C_BRASS, font=FONT, zorder=20)
     leader(ax_nz, NZ_BODY_OD / 2, nz_bot + NZ_BODY_H / 2,
            n_xr - 30, nz_bot + NZ_BODY_H / 2,
@@ -2024,72 +2024,84 @@ def draw_sheet7():
                **FONT, zorder=20)
 
     # ─────────────────────────────────────────────────────────────────────
-    # RIGHT PANEL — FEED POLE: HOSE ZIP-TIE BUNDLING (elevation)
-    # The 1/2" feed hose runs tangent down the Ø25 telescoping push pole and is
-    # bound to it by grey zip-tie loops at ~200mm intervals (matches the 3D
-    # model / report §3.12). Pole shown straight; it articulates at the ball
-    # joint on the beam top.
+    # RIGHT PANEL — ARM TUBE: HOSE ZIP-TIE BUNDLING (elevation)
+    # The 1/2" feed hose runs tangent up the 1in 6061 arm tube (ball joint → pool
+    # pole) and is bound to it by zip-tie loops at ~200mm (report §4.4). Shown
+    # straight; the arm articulates at the ball joint on the beam top.
     # ─────────────────────────────────────────────────────────────────────
     p_xl, p_xr = -78, 96
     ax_pole.set_xlim(p_xl, p_xr)
     ax_pole.set_ylim(-72, 1010)
 
-    POLE_OD = 25
+    ARM_OD = 25.4                            # 1in OD × 0.065in wall 6061-T6 (spray-arm-tube)
+    ARM_L = 500                              # ~500mm arm, ball joint → pole
     HOSE_OD2 = 16
-    pole_z0, pole_z1 = 30, 905              # pole bottom (ball joint) → handle base
-    hose_x = POLE_OD / 2 + HOSE_OD2 / 2      # 20.5 — hose center, tangent to the pole
-    hose_l = hose_x - HOSE_OD2 / 2           # 12.5 — hose left edge
-    hose_r = hose_x + HOSE_OD2 / 2           # 28.5 — hose right edge
-    zt_zs = [150, 350, 550, 750]             # zip-tie loops @ ~200mm
+    arm_z0 = 30                              # arm bottom (ball joint)
+    arm_z1 = arm_z0 + ARM_L                  # arm top → pole
+    pole_z1 = 905                            # pole drawn to here (handle base)
+    hose_x = ARM_OD / 2 + HOSE_OD2 / 2       # hose center, tangent to the arm
+    hose_l = hose_x - HOSE_OD2 / 2
+    hose_r = hose_x + HOSE_OD2 / 2
+    hose_top = arm_z1 + 40                   # hose leaves the arm here, back to BV-06
+    zt_zs = [130, 330, 510]                  # zip-tie loops @ ~200mm along the arm
 
     # beam-top reference strip + manifold + ball joint at the base
     ax_pole.add_patch(Rectangle((p_xl + 5, -60), p_xr - p_xl - 10, 12,
                       fc=C_ALUM_FILL, ec=C_FRAME, lw=0.8, hatch="///", zorder=2))
     ax_pole.add_patch(Rectangle((hose_x - 17, -46), 36, 34,
                       fc=C_WATER, ec=C_FRAME, lw=1.0, alpha=0.85, zorder=4))   # manifold
-    ax_pole.plot([hose_x, hose_x, hose_x + 1], [pole_z0 + 8, -10, -12],
+    ax_pole.plot([hose_x, hose_x, hose_x + 1], [arm_z0 + 8, -10, -12],
                  color=C_BLUE, lw=2.2, alpha=0.6, zorder=5)                    # flex into manifold
-    ax_pole.add_patch(Circle((0, pole_z0), 12, fc="#C8B070", ec=C_FRAME, lw=1.0, zorder=6))  # ball joint
+    ax_pole.add_patch(Circle((0, arm_z0), 12, fc="#C8B070", ec=C_FRAME, lw=1.0, zorder=6))  # ball joint
 
-    # telescoping pole (Ø25 Al) + tangent feed hose
-    ax_pole.add_patch(Rectangle((-POLE_OD / 2, pole_z0), POLE_OD, pole_z1 - pole_z0,
+    # arm tube + telescoping pool pole above it + tangent feed hose
+    ax_pole.add_patch(Rectangle((-ARM_OD / 2, arm_z0), ARM_OD, ARM_L,
                       fc=C_ALUM_FILL, ec=C_FRAME, lw=1.2, zorder=4))
-    for zz in (560, 575):                                                      # telescope break
-        ax_pole.plot([-POLE_OD / 2, POLE_OD / 2], [zz, zz + 8], color=C_FRAME, lw=0.7, zorder=4.6)
-    ax_pole.add_patch(Rectangle((hose_l, pole_z0 + 8), HOSE_OD2, (pole_z1 - 35) - (pole_z0 + 8),
+    ax_pole.add_patch(Rectangle((-ARM_OD / 2, arm_z1), ARM_OD, pole_z1 - arm_z1,
+                      fc="#DDE4EA", ec=C_FRAME, lw=1.2, zorder=4))
+    for zz in (720, 735):                                                      # telescope break
+        ax_pole.plot([-ARM_OD / 2, ARM_OD / 2], [zz, zz + 8], color=C_FRAME, lw=0.7, zorder=4.6)
+    ax_pole.add_patch(Rectangle((hose_l, arm_z0 + 8), HOSE_OD2, hose_top - (arm_z0 + 8),
                       fc=C_HOSE, ec=C_BLUE, lw=1.0, alpha=0.6, zorder=5))
+    ax_pole.plot([hose_x, hose_x + 20, p_xr - 8], [hose_top, hose_top + 30, hose_top + 50],
+                 color=C_BLUE, lw=6, alpha=0.45, solid_capstyle="butt", zorder=5)  # hose leaves toward BV-06
 
-    # grey zip-tie loops binding pole + hose
+    # grey zip-tie loops binding arm + hose
     for zt in zt_zs:
-        ax_pole.add_patch(Rectangle((-POLE_OD / 2 - 5, zt - 3),
-                          (hose_r + 5) - (-POLE_OD / 2 - 5), 6,
+        ax_pole.add_patch(Rectangle((-ARM_OD / 2 - 5, zt - 3),
+                          (hose_r + 5) - (-ARM_OD / 2 - 5), 6,
                           fc="#9A9A9A", ec=C_FRAME, lw=0.7, zorder=7))
         ax_pole.add_patch(Rectangle((hose_r + 4, zt - 5), 6, 10,
                           fc="#6E6E6E", ec=C_FRAME, lw=0.5, zorder=7.5))        # tie head
 
     # T-handle at the operator end
-    ax_pole.add_patch(Rectangle((-POLE_OD / 2, pole_z1 - 6), POLE_OD, 12,
+    ax_pole.add_patch(Rectangle((-ARM_OD / 2, pole_z1 - 6), ARM_OD, 12,
                       fc=C_ALUM_FILL, ec=C_FRAME, lw=1.0, zorder=5))
     ax_pole.add_patch(Rectangle((-55, pole_z1 + 6), 110, 12,
                       fc="#B0B0B8", ec=C_FRAME, lw=1.0, zorder=5))
 
-    # labels + spacing dim
-    leader(ax_pole, 0, 660, p_xl + 30, 720,
-           f"Ø{POLE_OD}mm AL\nTELESCOPING POLE", fs=5, color=C_FRAME, font=FONT, zorder=20)
-    leader(ax_pole, hose_x, 470, p_xr - 50, 540,
-           "1/2\" FEED HOSE\n(TANGENT TO POLE)", fs=5, color=C_BLUE, font=FONT, zorder=20)
-    leader(ax_pole, hose_r + 7, zt_zs[1], p_xr - 50, zt_zs[1] + 45,
+    # labels + dims
+    leader(ax_pole, 0, 420, p_xl + 24, 470,
+           f"Ø{ARM_OD}mm\n(1in) 6061 AL\nARM TUBE", fs=5, color=C_FRAME, font=FONT, zorder=20)
+    leader(ax_pole, 0, 800, p_xl + 30, 840,
+           "TELESCOPING\nPOOL POLE", fs=5, color=C_FRAME, font=FONT, zorder=20)
+    leader(ax_pole, hose_x, 240, p_xr - 50, 270,
+           "1/2\" FEED HOSE\n(TANGENT TO ARM)", fs=5, color=C_BLUE, font=FONT, zorder=20)
+    leader(ax_pole, p_xr - 20, hose_top + 46, p_xr - 50, hose_top + 110,
+           "TO BV-06", fs=5, color=C_BLUE, font=FONT, zorder=20)
+    leader(ax_pole, hose_r + 7, zt_zs[1], p_xr - 50, zt_zs[1] + 85,
            "GRAY ZIP-TIE LOOP\n(@ ~200mm)", fs=5, color="#707070", font=FONT, zorder=20)
     leader(ax_pole, 0, pole_z1 + 12, p_xl + 30, pole_z1 - 30,
            "T-HANDLE", fs=5, color=C_FRAME, font=FONT, zorder=20)
-    leader(ax_pole, 0, pole_z0, p_xl + 40, 80,
+    leader(ax_pole, 0, arm_z0, p_xl + 40, 80,
            "BALL JOINT +\nMANIFOLD\n(BEAM TOP)", fs=5, color="#A06000", font=FONT, zorder=20,)
     draw_dim_v(ax_pole, p_xl + 34, zt_zs[0], zt_zs[1], "~200mm", offset=2, fs=5, font=FONT)
+    draw_dim_v(ax_pole, p_xl + 14, arm_z0, arm_z1, f"~{ARM_L}mm ARM", offset=2, fs=5, font=FONT)
 
-    ax_pole.text((p_xl + p_xr) / 2, 1002, "FEED POLE — HOSE BUNDLING",
+    ax_pole.text((p_xl + p_xr) / 2, 1002, "ARM TUBE — HOSE BUNDLING",
                  ha="center", va="top", fontsize=7, color="#CC6600",
                  fontweight="bold", **FONT, zorder=20)
-    ax_pole.text((p_xl + p_xr) / 2, 960, "(zip-tie loops @ ~200mm · pole shown straight)",
+    ax_pole.text((p_xl + p_xr) / 2, 960, "(zip-tie loops @ ~200mm · arm shown straight)",
                  ha="center", va="top", fontsize=5, color=C_DIM, **FONT, zorder=20)
 
     # ── Title block ──────────────────────────────────────────────────────
@@ -2097,7 +2109,7 @@ def draw_sheet7():
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 7 OF {TOTAL_SHEETS}",
                 drawing_title="SPRAY BAR ASSEMBLY",
-                subtitle="DETAIL B — CENTER FEED · NOZZLE · FEED-POLE HOSE BUNDLING",
+                subtitle="DETAIL B — CENTER FEED · NOZZLE · ARM-TUBE HOSE BUNDLING",
                 scale_note="SCALE 2:1 — AXES IN mm",
                 height=0.7)
 
@@ -2157,8 +2169,8 @@ def draw_sheet8():
            "M6×16 316-SS + serrated\nflange nut, ×12 along the seam", fs=6.5, color=C_BOLT_L, font=FONT)
 
     # Dims
-    draw_dim_h(ax, seam, seam + LAP, z_l + T + 7, "~40 LAP", fs=6, font=FONT)
-    draw_dim_v(ax, seam - 82, z_l, z_l + T, "1.5", fs=5.5, font=FONT)
+    draw_dim_h(ax, seam, seam + LAP, z_l + T + 7, "~40mm LAP", fs=6, font=FONT)
+    draw_dim_v(ax, seam - 82, z_l, z_l + T, "1.5mm", fs=5.5, font=FONT)
 
     ax.text(seam, 42, "TRAY CENTER-SEAM LAP JOINT — SECTION ACROSS THE SEAM",
             ha="center", va="top", fontsize=8, color=C_FRAME, fontweight="bold", **FONT)
@@ -2268,7 +2280,7 @@ def draw_sheet9():
     ax.add_patch(Rectangle((sx(CLAMP_X) - sz(70), sz(bz_top)), sz(140), sz(70),
                            fill=False, ec=C_FRAME, lw=1.2, zorder=8))
     leader(ax, sx(CLAMP_X), sz(bz_top + 70), sx(CLAMP_X + 130), sz(bz_top + 200),
-           "WHEEL-CARRIAGE CLAMP STATION\n(1/4\" SS top+bottom clamp plates — Sheet 10)",
+           "WHEEL-CARRIAGE CLAMP STATION\n1/4\" SS top+bottom clamp plates\n+ spacers (fab sheet not yet drawn)\ncarriage plate — Sheet 10",
            fs=6.2, color=C_FRAME, font=FONT, zorder=15)
 
     # ── ball-joint mount at the centreline (top face, 4 self-tap screws) ───────

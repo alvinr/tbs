@@ -55,7 +55,7 @@ BOARDS = [
     ("FAR BOARD", "film-plane wall (Yd 1298–1316)", cp.SB_FAR_Z,
      [(cp.SB_FAR_RISERS_X[0], "DV-01 recycle", C_BROWN), (cp.SB_FAR_RISERS_X[1], "P-02 discharge", C_BROWN), (cp.SB_FAR_RISERS_X[2], "P-01→ACC-01", C_BLUE)],
      cp.SB_FAR_CLAMP_Z, [], []),
-    ("NEAR BOARD", "walkway wall (Yd 1046–1064)", cp.SB_NEAR_Z,
+    ("NEAR-LOWER BOARD", "walkway wall (Yd 1046–1064)", cp.SB_NEAR_Z,
      [(4825, "P-02 suction", C_BROWN), (5070, "P-05 inlet", C_BROWN)],
      cp.SB_NEAR_CLAMP_Z, [], []),
     ("NEAR-UPPER BOARD", "walkway wall — backs BV-02 / BV-07 + drain-pump switches S-05 / S-03", cp.SB_NEAR_UP_Z,
@@ -171,23 +171,23 @@ def draw_sheet1():
     fig.text(0.5, 0.925, "Face-on (looking at the corridor side wall) · each board 18mm ply · X–Z · all dims in mm",
              ha="center", fontsize=8.5, color=C_DIM, **FONT)
 
-    ax_n = fig.add_axes([0.045, 0.075, 0.62, 0.09]); ax_n.axis("off")
+    ax_n = fig.add_axes([0.045, 0.065, 0.91, 0.10]); ax_n.axis("off")
     draw_notes(ax_n, [
         "NOTES:",
         "1. Board = 18mm exterior BC/ACX plywood, cut 399mm wide to fill the post window (X4705–5104); back face flush with the post wall-side face.",
         "2. Each board carried on 4 steel L-brackets — one-piece 1×1×3/16 angle, TEK-screwed to the post inner faces (top + bottom) — see Sheet 2.",
-        "3. Risers clamped with cushioned 3/4\" P-clips at the marked rows (2 per riser; the near-upper board takes 4).",
+        "3. Risers clamped with cushioned 1/2\" loop clamps (P-clips, McMaster 3225T27) at the marked rows (" + f"{len(cp.SB_FAR_CLAMP_Z)} per riser on the far and near-lower boards; the near-upper board takes 4).",
         "4. Steel tab = L-bracket landing leg (face-on); brackets set 35mm in from each board edge.",
         f"5. Near-upper board: drain-pump switches S-05 / S-03 — McMaster 8002K71 IP68 toggles through the cover of {cp.DSW_W}×{cp.DSW_H}×{cp.DSW_D:.0f}mm-deep McMaster 3831N13 IP68 boxes (cables in through 2 × M20 7310K53 glands in the bottom face), screwed to the ply beside the valve each one works with (S-05 level with BV-02, S-03 level with BV-07).",
-    ], 0.0, 1.0, 0.15, fs=7.2, title_fs=7.6, width=1.0, wrap=120, font=FONT)
+    ], 0.0, 1.0, 0.15, fs=7.2, title_fs=7.6, width=1.0, wrap=175, font=FONT)
 
     ax_tb = fig.add_axes([0.04, 0.008, 0.92, 0.045])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 1 OF {TOTAL_SHEETS}",
                 drawing_title="PUMP-RUN SUPPORT DETAIL",
-                subtitle="BOARD ELEVATIONS (far / near / near-upper)",
+                subtitle="BOARD ELEVATIONS (far / near-lower / near-upper)",
                 doc_id="TBS-001 · IBC Plumbing Corridor · #29",
-                scale_note="EACH PANEL TO SCALE — ALL DIMS IN mm")
+                scale_note="EACH PANEL TO SCALE — ALL DIMS IN mm", height=0.7)
     _save(fig, "support-detail-sheet1.png")
 
 
@@ -225,7 +225,7 @@ def draw_flush_section(ax):
                           (px1 + LT, yd_back - LT + LL), (px1, yd_back - LT + LL)], closed=True,
                          facecolor=C_STEEL_D, edgecolor=C_OUT, linewidth=1.2, zorder=5))
 
-    # fastener (our conventional #30 ply-mount joint): M6 FLAT-HEAD machine screw from the
+    # fastener (our conventional #30 ply-mount joint, SP1): 1/4-20 FLAT-HEAD machine screw from the
     # landing-leg side → captive pronged TEE-NUT in the ply corridor face.  Screw clamps leg→ply.
     bx = px1 + 26
     # shank through the landing leg + into the ply to the tee-nut barrel
@@ -248,7 +248,7 @@ def draw_flush_section(ax):
     leader(ax, px1 + LL - 4, yd_back - LT + 3, X0 + 120, yd_back - 40,
            f"landing leg {LL}mm\n(ply bolts here, SP1)", fs=6.0, color=C_OUT, ha="left", va="top", font=FONT, bbox=LBL_BG)
     leader(ax, bx, yd_back - LT + 1, px0 - 10, yd_back - 34,
-           "M6 flat-head screw\n(countersunk in leg)", fs=6.0, color=C_CUSH, ha="right", va="center", font=FONT, bbox=LBL_BG)
+           "1/4-20 flat-head screw\n(countersunk in leg, SP1)", fs=6.0, color=C_CUSH, ha="right", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, bx + 9, yd_face + 1.3, X0 + 132, yd_face + 30,
            "pronged tee-nut\n(captive in ply)", fs=6.0, color=C_STEEL_D, ha="left", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, X0, yd_back, px0 - 10, yd_post_far + 20,
@@ -263,7 +263,7 @@ def draw_flush_section(ax):
 def draw_pclip(ax):
     """P-clip cross-section, drawn with the clip at RIGHT ANGLES to the board (board shown
     horizontal for the detail): cushioned clip around the Ø21 riser, screwed straight down to
-    the ply with a flat-head machine screw into a captive pronged tee-nut."""
+    the ply with a #10 wood screw (pipe restraint only)."""
     ax.set_xlim(-42, 96)
     ax.set_ylim(-60, 46)
     ax.set_aspect("equal")
@@ -300,7 +300,7 @@ def draw_pclip(ax):
 
     leader(ax, pcx, pcz, pcx + 30, pcz + 26, "Ø21 riser", fs=6.2, color=C_BROWN, ha="left", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, pcx + RP + 2, pcz - 4, pcx + 34, pcz - 2, "EPDM cushion", fs=6.2, color=C_CUSH, ha="left", va="center", font=FONT, bbox=LBL_BG)
-    leader(ax, pcx - rb, pcz + 4, pcx - 8, pcz + 30, '3/4" P-clip', fs=6.2, color=C_CLIP, ha="left", va="center", font=FONT, bbox=LBL_BG)
+    leader(ax, pcx - rb, pcz + 4, pcx - 8, pcz + 30, '1/2" loop clamp\n(3225T27)', fs=6.2, color=C_CLIP, ha="left", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, footx + 2, bz0 + 8, footx - 28, bz0 - 4, "#10 wood screw\n(pipe restraint only —\nno tee-nut needed)", fs=6.0, color=C_CUSH, ha="right", va="center", font=FONT, bbox=LBL_BG)
     ax.text(34, 40, "P-CLIP DETAIL — MOUNTED AT RIGHT ANGLES TO THE BOARD", ha="center", va="bottom", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
 
@@ -325,10 +325,11 @@ def draw_sheet2():
     ax_t.set_xlim(0, 1); ax_t.set_ylim(0, 1)
     rows = [
         ("ITEM", "QTY", "SIZE / MATERIAL"),
-        ("Support board", "3", "18mm exterior BC/ACX ply, 399mm × (420 / 420 / 690)mm"),
-        ("L-bracket", "12", "6mm steel angle, 45mm landing leg × 50mm tall (4 per board)"),
-        ("P-clip (cushioned)", "39", '3/4" cushioned pipe clip, EPDM-lined'),
-        ("Board mount screw", "—", "M6 flat-head machine screw + captive pronged tee-nut (weight-bearing board→bracket)"),
+        ("Support board", f"{len(BOARDS)}", f"18mm exterior BC/ACX ply, {BW:.0f}mm × ("
+         + " / ".join(f"{b[2][1] - b[2][0]:.0f}" for b in BOARDS) + ")mm"),
+        ("L-bracket", f"{4 * len(BOARDS)}", f"1×1×3/16in steel angle ({LL}mm leg, {LT}mm thick), {LH}mm long, 4 per board"),
+        ("P-clip (cushioned)", "39", '1/2" loop clamp, EPDM-lined (McMaster 3225T27)'),
+        ("Board mount screw", "—", "1/4-20 CSK machine screw + captive pronged tee-nut (SP1, board->bracket)"),
         ("P-clip screw", "39", '#10 x 1" wood screw, one per clip (pipe restraint only — no tee-nut)'),
     ]
     y = 0.94
@@ -343,11 +344,11 @@ def draw_sheet2():
         if i == 0:
             ax_t.plot([0.0, 1.0], [yy - 0.055, yy - 0.055], color=C_OUT, lw=0.8)
 
-    ax_nt = fig.add_axes([0.60, 0.085, 0.36, 0.33]); ax_nt.axis("off")
+    ax_nt = fig.add_axes([0.60, 0.14, 0.36, 0.30]); ax_nt.axis("off")
     draw_notes(ax_nt, [
         "NOTES:",
-        "1. L-brackets fillet-welded to the post inner faces (rear-panel method); ply back face seats flush with the post wall-side face.",
-        "2. The weight-bearing board->L-bracket mounts use M6 machine screws into captive tee-nuts (re-torqueable); the P-clips carry only pipe restraint, so they take a simple #10 wood screw.",
+        "1. L-brackets TEK-screwed to the post inner faces (2× #14 self-drilling, SP2; no weld); ply back face seats flush with the post wall-side face.",
+        "2. The weight-bearing board->L-bracket mounts use 1/4-20 machine screws into captive tee-nuts (SP1, re-torqueable); the P-clips carry only pipe restraint, so they take a simple #10 wood screw.",
         "3. P-clip cushion (EPDM) isolates the Ø21 riser and takes the pump vibration off the ply.",
         "4. All steel hot-dip galvanized or painted; the splash zone is chloride-free (no 316 needed).",
     ], 0.0, 1.0, 0.10, fs=6.9, title_fs=7.4, width=1.0, wrap=64, font=FONT)
@@ -358,7 +359,7 @@ def draw_sheet2():
                 drawing_title="PUMP-RUN SUPPORT DETAIL",
                 subtitle="FLUSH-MOUNT SECTION + P-CLIP + SCHEDULE",
                 doc_id="TBS-001 · IBC Plumbing Corridor · #29",
-                scale_note="DETAILS NTS — ALL DIMS IN mm")
+                scale_note="DETAILS NTS — ALL DIMS IN mm", height=0.7)
     _save(fig, "support-detail-sheet2.png")
 
 

@@ -44,8 +44,8 @@ The body of the report covers what the plumbing is and why; the shop drawings fo
 The **Pinhole Wall Filter Skid** carries the
 3-stage filter train + the tray-drain skid row P-04·SV-02·DV-02 (§2.1); the **Corridor Plumbing
 Panel** carries the four corridor pumps (P-01/P-02/P-03/P-05) and the accumulator (§2.2–§2.3). Each panel has its
-own front-elevation drawing; the corridor backside (drain-riser spine + Circuit-C power) is a
-third sheet.
+own front-elevation drawing; the drain-riser spine behind the corridor panel is two side-section sheets (Spine
+Views A and B, §2.2), and the corridor pump power is [Electrical Sheet 4](electrical-report.md#73-wiring-construction).
 
 ### 2.1 Pinhole Wall Filter Skid — Filter Train + Tray-Drain Row
 
@@ -68,14 +68,14 @@ panel's center-bottom.
 | F-03 (carbon) | CTO coconut-shell activated carbon | 4.5"×20" Big Blue |
 
 Each housing has 1" NPT inlet and outlet on the head; the heads sit on a common
-line and the sumps hang below, each housing carried on its own Pentair 244718 single-housing bracket.
+line and the sumps hang below, each housing carried in its own FM25W-KIT single-housing bracket.
 Inter-housing piping connects F-01 OUT → F-02 IN and F-02 OUT → F-03 IN using
 1" PVC pipe (threaded at the filter ports) with 90° elbows routed outside the housing
 bodies. Each bracket machine-screws through 25mm plywood-offcut standoff blocks into back-face pronged
 tee-nuts in the 18mm ply backing, giving sump-bowl clearance — no fabricated bracket (see the
 **DETAIL — HOUSING MOUNT (section)** inset on the panel elevation above).
 
-**Head clearance:** the 20" sumps hang at roughly shoulder height for the 1.75m scale operator. 10" cartiridges would proved head clearance, but a 50% of the change interval.
+**Head clearance:** the 20" sumps hang at roughly shoulder height for the 1.75m scale operator. 10" cartridges would clear the head, but at half the change interval.
 
 | Stage | Cartridge | Removes | Replace every |
 |-------|-----------|---------|--------------|
@@ -391,7 +391,7 @@ tote taps, so each is backed and clamped rather than left hanging on its solvent
 The method mirrors the rear panel: **18mm exterior-ply boards recessed flush** into the window
 between the IBC-frame front and rear side-posts, carried on **steel L-brackets** — each one piece of
 1×1×3/16 angle, one leg TEK-screwed to the post inner face, the ply bolted to the other — with the runs held to the
-board face by **cushioned P-clips**. The board elevations and the L-bracket, P-clip and fabrication-schedule detail are Support Sheets 1 and 2 in [Appendix A](#appendix-a-fabrication-drawings).
+board face by **cushioned P-clips** (1/2" EPDM-lined loop clamps). The board elevations and the L-bracket, P-clip and fabrication-schedule detail are Support Sheets 1 and 2 in [Appendix A](#appendix-a-fabrication-drawings).
 
 - **Corridor side walls** — one board per wall, each tall enough to carry a **third clamp row**
   on its risers. The far (film-plane) side backs the DV-01
@@ -436,7 +436,7 @@ board face by **cushioned P-clips**. The board elevations and the L-bracket, P-c
 The corridor ball valves (BV-01 / BV-03 on the lower boards, BV-02 / BV-07 on the upper board) sit
 below the clamp row above them, square to their risers: BV-01 / BV-03 / BV-14 handles point −X toward the
 corridor mouth, BV-02 / BV-07 point into the corridor and close toward −X, clear of the S-05 / S-03 pump switches. Hardware: 3 side boards
-(cut from the corridor ply sheet), 12 angle L-brackets, and 46 cushioned 3/4"
+(cut from the corridor ply sheet), 12 angle L-brackets, and 46 cushioned 1/2"
 P-clips (§8).
 
 ---
@@ -552,8 +552,8 @@ The **Corridor Plumbing Panel** is secured to the IBC restraint front-portal fra
 The frame provides rigid lateral restraint — the panel does not contact the
 container walls directly.
 
-The **Pinhole Wall Filter Skid** uses no separate frame: each housing is carried on its own **Pentair 244718
-zinc single-housing bracket** carrying the ~5kg filled housing. Each bracket fixes with **two 1/4"-20 zinc machine screws** (+ a washer spanning the 5/16-sized ear
+The **Pinhole Wall Filter Skid** uses no separate frame: each housing is carried in its own **FM25W-KIT
+single-housing bracket** carrying the ~5kg filled housing. Each bracket fixes with **two 1/4"-20 zinc machine screws** (+ a washer spanning the 5/16-sized ear
 bore) through its ears into **back-face pronged tee-nuts in the 18mm plywood backing** — a
 re-torqueable joint, not wood or lag screws. 25mm plywood-offcut standoff blocks behind each ear
 space the housing off the ply so the sump bowl hangs free and clears for cartridge changes.
@@ -677,9 +677,9 @@ Shop drawings for the pump-run support boards (§4.3). The panels, pumps, filter
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| Support 1 | Pump-run support boards (far / near / near-upper) | Board elevations: 18mm ply board sizes, L-bracket positions, P-clip rows per riser, and the S-05 / S-03 switch-box positions on the near-upper board |
+| Support 1 | Pump-run support boards (far / near-lower / near-upper) | Board elevations: 18mm ply board sizes, L-bracket positions, P-clip rows per riser, and the S-05 / S-03 switch-box positions on the near-upper board |
 | Support 2 | L-bracket mount + P-clip | Plan section of the L-bracket flush mount, the P-clip detail, and the fabrication schedule (boards, L-brackets, P-clips, screws) |
 
-![TBS-001 — Pump-Run Support Detail — Sheet 1: Board Elevations (far / near / near-upper)](assets/support-detail-sheet1.png)
+![TBS-001 — Pump-Run Support Detail — Sheet 1: Board Elevations (far / near-lower / near-upper)](assets/support-detail-sheet1.png)
 
 ![TBS-001 — Pump-Run Support Detail — Sheet 2: L-bracket flush-mount section, P-clip detail, and fabrication schedule](assets/support-detail-sheet2.png)

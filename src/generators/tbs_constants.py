@@ -1459,8 +1459,7 @@ MUSLIN_YD_FAR  = MUSLIN_YD_NEAR + MUSLIN_CUT_H                               # t
 assert MUSLIN_CUT_W <= PROC_TRAY_W - 2 * MUSLIN_TRAY_CLEAR and MUSLIN_YD_FAR <= PROC_TRAY_YD_FAR - MUSLIN_TRAY_CLEAR, "muslin no longer washes flat in the tray"
 MUSLIN_AREA_SQFT = round(MUSLIN_CUT_W * MUSLIN_CUT_H / 1e6 * 10.7639)       # = 86 sq ft (captured print)
 
-# ── Muslin magnetic mount (2026-12-02; replaces the 58 nylon spring clamps + HDPE filler, which could not
-# reach the muslin: it is cut to the tray and sits ~70mm inside the frame) ──
+# ── Muslin magnetic mount (2026-12-02): magnets hold the muslin, which sits MUSLIN_FRAME_INSET inside the frame ──
 # Rubber-faced magnetic-receptive strip (rubber + iron oxide sheet, cut to 2in) is bonded to the ACM face under
 # all FOUR muslin edges; threaded, powder-coated-case ceramic disc magnets (knob on the stud) press the muslin onto it. Rubber strip + coated case keep bare steel out of the
 # sensitizer. Face-mounted, nothing wraps the frame edge, so the bottom (walkway) edge is held too.
@@ -1912,7 +1911,7 @@ PROC_OPEN_AREA = (PROC_OPEN_X_R - PROC_OPEN_X_L) * (PROC_OPEN_YD_F - PROC_OPEN_Y
 # — the depth needed so the full-width span sags only ~11mm (L/395, flattened by
 # ~12mm pre-camber), where the old 40×25 sagged 25mm.  The poly manifold is
 # side-mounted on the beam's inboard face with the barbed 90° down-jets tapping it.
-# Ø32 nylon wheels keep the carriage low.  Beam-top-vs-walkway-arm clearance is
+# Ø32 acetal wheels keep the carriage low.  Beam-top-vs-walkway-arm clearance is
 # resolved by the Yd-only tray slope (see spray-tray-redesign-plan.md / Commit B).
 SPRAY_BAR_SPAN       = SPRAY_BEAM_SPAN  # nozzle span = full beam width (4,289mm); 90° down-jets fire down onto the print, so the overhead grate is no obstruction
 SPRAY_BAR_BEAM_W     = 38.1        # beam footprint in Yd (mm) — 1½×1½×0.062in 304-SS SQUARE tube
@@ -1921,7 +1920,7 @@ SPRAY_BAR_BEAM       = SPRAY_BAR_BEAM_W   # legacy alias → the square section 
 SPRAY_BAR_BEAM_T     = 1.575       # wall thickness (mm) — 0.062in; single 17ft4in Metals Depot stick (no butt weld); wall barely affects sag (self-weight-dominated)
 SPRAY_BAR_POLY_OD    = 25          # 3/4" LDPE irrigation poly pipe OD (mm) — SIDE-mounted on the beam's inboard face
 SPRAY_BAR_POLY_ID    = 19          # poly pipe ID (mm)
-SPRAY_BAR_WHEEL_DIA  = 32          # nylon wheel diameter (mm) — shrunk from 50 for grate clearance on the raised tray
+SPRAY_BAR_WHEEL_DIA  = 32          # acetal wheel diameter (mm) — shrunk from 50 for grate clearance on the raised tray
 SPRAY_BAR_WHEEL_W    = 20          # wheel width (mm)
 SPRAY_BAR_WHEELS_PER_SIDE = 2      # wheels per carriage (spaced in Yd direction) — reserved (spec; 2D/3D draw wheels via WHEEL_SP)
 SPRAY_BAR_WHEEL_SP   = 200         # wheel center-to-center spacing in Yd (mm)

@@ -564,7 +564,7 @@ PARTS: list[Part] = [
          "ibc-frame", 1, "lot", 688, 1018, "Local fab", spec="~14–20 hrs labor (deep 4-leg box — the ring/back-upright welds sit at the upper end of the range)"),
     Part("ibcf-paint", "Primer + paint", "adhesives-finishes",
          "ibc-frame", 1, "lot", 30, 50, "Home Depot", part_no="7769830", url="https://www.homedepot.com/p/202056392", spec="Anti-corrosion coating Candidate: Rust-Oleum Stops Rust rusty-metal primer spray 7769830 (clean-metal 7780830) ($6.48–7.48) + enamel (search listing 2026-12-11 — confirm at order)."),
-    # — tray (processing-tray-and-spray-bar §6.1) — itemized, sums to costing tray (1,300–2,015) —
+    # — tray (processing-tray-and-spray-bar §5) — itemized, sums to costing tray (1,300–2,015) —
     Part("tray-ss-sheet", "304 SS sheet, 16-gauge (1.5mm), 2B mill finish", "stainless-sheet",
          "tray", 2, "ea", 305, 425, "Online Metals", spec="2,195 × 2,200mm panels. 2B mill finish (dropped from #4 brushed 2026-08-02 — the brush is a cosmetic upcharge, unneeded for a drain pan; ~15% est saving vs #4, keeps 16-ga rigidity + 304). Firm at a 2B quote. See tray-research.md."),
     Part("tray-fabrication", "Fabrication (cut, brake, weld, press sump)", "fabrication-labor",
@@ -589,7 +589,7 @@ PARTS: list[Part] = [
     # tray-liner RETIRED 2026-07-27 — the per-session containment liner is cut from the same
     # 6-mil black poly roll as ldpe-sheeting (Film-Gard 8 ft × 100 ft, ~10 liners/roll); a
     # separate $8 line double-counted the material. See ldpe-sheeting.
-    # — spray (processing-tray-and-spray-bar §6.2) — itemized, sums to costing spray (287–375;
+    # — spray (processing-tray-and-spray-bar §5) — itemized, sums to costing spray (287–375;
     # the $1/$3 report-subtotal rounding is absorbed into the AL-plate estimate so the block total
     # matches the canonical figure) —
     Part("spray-al-shs", '304 SS square tube 1½×1½×0.062in, single 17ft4in *', "steel-structural",
@@ -603,7 +603,7 @@ PARTS: list[Part] = [
     Part("spray-ldpe-pipe", '3/4" LDPE irrigation poly pipe, 100 ft', "plumbing-fittings",
          "spray", 1, "100ft roll", 31.24, 31.24, "DripDepot", part_no="3552", url="https://www.dripdepot.com/polyethylene-tubing-size-three-quarter-inch-0-820-inch-inside-diameter-by-0-940-inch-od-length-100-feet", spec="Side-mounted spray manifold, clipped to the beam's inboard face. DripDepot 3552 ¾\" poly tubing (0.820\" ID × 0.940\" OD ≈ 20.8×23.9mm); 100 ft roll, ~15 ft used on the ~3.86m beam (balance spare). $31.24 firm 2026-07-28."),
     Part("spray-nozzles", "90° spray jets, barbed", "plumbing-fittings",
-         "spray", 5, "10-pack", 3.47, 3.47, "Home Depot", part_no="110B", url="https://www.homedepot.com/p/302581648", spec="DIG 110B 90° spray jets, 10-pack ×5 = 50 (43 used, 7 spare); side-tapped into the poly manifold, spray straight down. Nozzles now run the FULL beam width (4,289mm) — 90° down-jets clear the overhead grate, so no reason to stop at the open zone. Pitch 100mm → 43 jets edge-to-edge — see processing-tray §3.9."),
+         "spray", 5, "10-pack", 3.47, 3.47, "Home Depot", part_no="110B", url="https://www.homedepot.com/p/302581648", spec="DIG 110B 90° spray jets, 10-pack ×5 = 50 (43 used, 7 spare); side-tapped into the poly manifold, spray straight down. Nozzles now run the FULL beam width (4,289mm) — 90° down-jets clear the overhead grate, so no reason to stop at the open zone. Pitch 100mm → 43 jets edge-to-edge — see processing-tray §4.1."),
     # spray-manifold + spray-feed-tube + spray-barbed-feed RETIRED 2026-07-28 (— Option 1,
     # single center feed). The ¾" side manifold (ID ~20mm) is hugely over-bored for 3.5 GPM feeding
     # 39 small jets — pressure is uniform end-to-end (~0.1 PSI drop over 3.86m) from a single center
@@ -651,7 +651,7 @@ PARTS: list[Part] = [
     Part("spray-ball-joint", "Flange ball joint — igus igubal GFSM-10-AG-ES (4-hole flange, M10 stainless ball stud)", "bearings-motion",
          "spray", 1, "ea", 26.91, 26.91, "igus", part_no="GFSM-10-AG-ES", url="https://www.igus.com/product/igubal_GFSM?artnr=GFSM-10-AG-ES",
          dims="38×38 flange × 43.5", datasheet="eng-specs/IGU_DATA_GFSM-10-AG-ES_EN.pdf", modeled_const="SPRAY_JOINT_*",
-         spec="Multi-axis spray-arm articulation on the beam top (processing-tray §3.12). igus igubal GFSM-10-AG-ES (drawing on file): igumid G polymer housing (corrosion-free, no grease), stainless M10 ball stud with 16mm of thread (SW13), 40° max pivot; 38mm square flange 6.5mm thick (= the 1.5in beam top), 4× Ø5.3 holes on a 26mm square for the #10 self-drilling screws (spray-self-tap); 43.5mm flange-bottom → stud tip. Ratings: 600 N long-term / 1,200 N short-term compression, but only 70 N long-term / 140 N short-term TENSION along the stud — ease the bar, don't yank it. Chosen 2026-12-11 over a stainless rod end on a clevis (McMaster 2988K15, 3,900 lb). $26.91 (igus 2026-12-11)."),
+         spec="Multi-axis spray-arm articulation on the beam top (processing-tray §4.4). igus igubal GFSM-10-AG-ES (drawing on file): igumid G polymer housing (corrosion-free, no grease), stainless M10 ball stud with 16mm of thread (SW13), 40° max pivot; 38mm square flange 6.5mm thick (= the 1.5in beam top), 4× Ø5.3 holes on a 26mm square for the #10 self-drilling screws (spray-self-tap); 43.5mm flange-bottom → stud tip. Ratings: 600 N long-term / 1,200 N short-term compression, but only 70 N long-term / 140 N short-term TENSION along the stud — ease the bar, don't yank it. Chosen 2026-12-11 over a stainless rod end on a clevis (McMaster 2988K15, 3,900 lb). $26.91 (igus 2026-12-11)."),
     Part("spray-beam-clamp", "SS beam clamp plates (4, cut from 1× 1 ft 1/4 × 1-1/2in 304 flat bar)", "fasteners-hardware",
          "spray", 1, "1 ft bar", 17.97, 17.97, "McMaster-Carr", part_no="8992K581",
          url="https://www.mcmaster.com/8992K508-8992K581/",

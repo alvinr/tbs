@@ -123,7 +123,7 @@ def draw_sheet1():
     # 1b. PV array disconnect — load-break isolator between array and MPPT (NEC 690.13)
     rbox(ax, LX + 30, 301, LW - 60, 11.5,
          "PV ARRAY DISCONNECT  (load-break)",
-         "DC 50A / 150VDC  |  array → MPPT, on the EP interior (NEC 690.13)",
+         "Blue Sea 6006  300A / 48V DC  |  array → MPPT, on the EP fascia (NEC 690.13)",
          fc=C_WARN, ts=8.3, ss=6.4)
     varrow(ax, CX, 319.5, 312.5, col=C_SOLAR)
     wlabel(ax, CX + 4.5, 316, "10 AWG PV  |  via power panel", size=6.8)
@@ -1471,7 +1471,7 @@ def draw_sheet4():
     the EP (electrical panel) via the ceiling trunk → curved-elbow branches to each
     pump. The two drain pumps (P-05, P-03) are switched locally by S-05 / S-03 on the
     near-upper side board, so they are off during a wash. P-04 (Tray drain) is on
-    the pinhole-wall filter skid, shown as an off-panel branch. Routing follows pipe
+    its own circuit C2 to the pinhole-wall filter skid (not drawn here). Routing follows pipe
     conventions (parallel-wall conduit + curved elbow fittings, never hard corners).
     """
     from tbs_constants import DIAGRAMS_DIR
@@ -1540,10 +1540,6 @@ def draw_sheet4():
         leader(ax, ln - 8, sz, -95, lz, f"{sw} — {nm} drain switch\n(near-upper side board,\nbeside {side})",
                fs=5.6, color=C_OUT, ha="right")
 
-    # ── P-04 branch leaving the panel toward the pinhole-wall filter skid (short tag; detail at right) ──
-    draw_pipe_path(ax, [12, -60], [1907, 1907], 12, 1.8, fc=CC, ec=CDK, zorder=4)
-    ax.text(-70, 1907, "→ P-04", ha="right", va="center", fontsize=6.4, color=CDK, fontweight="bold")
-
     # ── Right-side callouts ──
     draw_notes(ax, [
         "12V DIST. BLOCK",
@@ -1554,7 +1550,7 @@ def draw_sheet4():
         "",
         "14 AWG marine-duplex branches — curved elbow fittings (pipe convention), one per pump.",
         "",
-        "P-04 (Tray drain) is fed by a Circuit-C branch off this block, on the pinhole-wall filter skid.",
+        "P-04 (Tray drain) is on its own circuit C2 from the EP, on the pinhole-wall filter skid.",
         "",
         "ACC-01 is a passive accumulator — unpowered.",
     ], PW + 90, 1500, spacing=32, fs=6.2, width=740, wrap=44)
@@ -1570,7 +1566,7 @@ def draw_sheet4():
         "The 12 AWG / 15A Circuit-C feed is switched at the MASTER pump switch on the EP (Sheet 5),",
         "runs the ceiling trunk to this panel's 12V distribution block, then a 14 AWG marine branch to each",
         "pump. The four corridor pumps stack in a single column (bottom→top: ACC-01, P-01, P-02, P-05,",
-        "P-03); P-04 (Tray drain) taps the switched feed on the pinhole-wall filter skid. The EP master",
+        "P-03); P-04 (Tray drain) is on its own C2 feed (pole 2) to the pinhole-wall filter skid. The EP master",
         "switch is the circuit cutoff; the drain pumps also have local switches S-05 / S-03 (IP68 toggles",
         "in sealed boxes on the near-upper side board) so they stay off during a wash. C1 runs one pump at a",
         f"time ({PUMP_DRAW_A}A) on its 15A fuse; C2 carries P-04 alone. Curved elbow fittings (pipe",

@@ -106,8 +106,8 @@ The MPPT delivers up to 50A to the battery, so its battery lead carries far more
 | Discharge temperature | −20°C to +60°C operating — suitable for the hot container interior |
 | **Charge temperature** | **−30 to 55 °C — self-heating below 0 °C; the BMS blocks charging above 55 °C** (cell protection); this drives the thermal siting below |
 | Cycle life | 5,000 cycles at 80% depth of discharge (0.5C, 25 °C) |
-| BMS | Internal per-cell BMS (standard on Battle Born, Renogy LiFePO4 units) |
-| Selected pack | Renogy Mini 100Ah self-heating (RBT12100LFP-H), 229 × 138 × 213mm, 9.7 kg, IP65, 100 A continuous — two stack at the EP column foot (the 2nd on a ply shelf), the inverter beside them |
+| BMS | Internal per-cell BMS |
+| Selected pack | Renogy Mini 100Ah self-heating (RBT12100LFP-H), 229 × 138 × 213mm, 9.7 kg, IP65, 100 A continuous — at the EP column foot, the inverter beside it; the optional 2nd pack stacks above it on a ply shelf |
 | Approximate cost | **~$350 (one unit)**; +$350 for the optional 2nd pack |
 
 **Thermal siting (required).** Because the BMS inhibits charging above 55 °C while a sun-exposed steel container can reach 60 °C interior, the pack is **mounted low (floor level, in the coolest stratified air), shaded from the sun-baked shell, and kept in the evaporative-cooler / ventilation airflow path** — so it stays inside the charge window during peak sun rather than locking out the solar charge. A commissioning temperature check confirms the bay stays < 55 °C under load (see [Electrical Safety §4 #4](electrical-safety-report.md)).
@@ -117,7 +117,7 @@ The MPPT delivers up to 50A to the battery, so its battery lead carries far more
 **Why LiFePO4 and not NMC or lead-acid:**
 - LiFePO4 does not exhibit thermal runaway — safe in an enclosed steel container that may reach 60°C interior
 - Full 100% depth of discharge usable (vs. 50% for lead-acid, 80% for NMC)
-- 3,000+ cycle life supports frequent deployments without degradation
+- 5,000-cycle life (80% depth of discharge) supports frequent deployments without degradation
 - No outgassing — can be used in an enclosed space without ventilation dedicated to the battery
 
 ### 5.3 Shore Power Backup Charger
@@ -174,10 +174,10 @@ Each circuit has its own pull-chain switch (§6.3); they are **not** interlocked
 | Illuminance | **~330 lux maintained** work-plane average (760 lux lumens-to-area × CU ≈ 0.55 × LLF ≈ 0.80 — see below) |
 | Mounting | Surface aluminum channels (LED Profiles 981) on the ceiling |
 | Dimmable | Yes (inline 12V PWM dimmer) |
-| Circuit | F (15A fuse, 12 AWG) — 8.8A draw (rewired from 10A / 14 AWG for the 3rd tray run) |
+| Circuit | F (15A fuse, 12 AWG) — 8.8A draw |
 | Approximate cost | ~$84 (2 reels) + ~$81 (3× 8 ft channel) + ~$15 connectors/dimmer |
 
-The ~10,700 lumens over the ~14 m² floor give a **~330 lux maintained work-plane average** (the table's CU/LLF deration). The **matte-black interior** (0% sheen, [Container report](container-report.md)) kills the wall/ceiling bounce a normal room adds, yet the level still sits mid-range in the **250–300 lux workshop target**. The COB-in-channel strip gives an even, glare-free, dimmable wash that runs cool. The 3rd tray run pushes Circuit F to ~8.8A — past the 10A fuse's 8.0A derate — so its feed is **rewired 14 AWG/10A → 12 AWG/15A** (on the single 12 AWG distribution gauge; 15A fuses already stocked for Circuit C).
+The ~10,700 lumens over the ~14 m² floor give a **~330 lux maintained work-plane average** (the table's CU/LLF deration). The **matte-black interior** (0% sheen, [Container report](container-report.md)) kills the wall/ceiling bounce a normal room adds, yet the level still sits mid-range in the **250–300 lux workshop target**. The COB-in-channel strip gives an even, glare-free, dimmable wash that runs cool. At ~8.8A, Circuit F exceeds a 10A fuse's 8.0A derate, so it runs on a **15A fuse and 12 AWG** (the single distribution gauge; the same 15A fuse as Circuit C).
 
 ### 6.3 Pull-Cord Switches and Lighting Relays
 The two lighting circuits are relay-switched. Each circuit's fused output feeds a 12V relay standing on the floor of the EP's IP65 enclosure, and the relay carries the lighting current; a ceiling pull-chain switch only carries the relay coils (~0.15A each). Circuit F draws 8.8A, more than any pull-chain switch is rated for at 12V DC, so switching it directly is not an option.
@@ -262,7 +262,7 @@ Top-down floor plan (1:60 scale) showing all component positions, conduit routes
 ![TBS-ELEC Sheet 2 — Container Wiring Layout](assets/electrical-sheet2.png)
 
 **Sheet 3 — Pinhole Wall Interior Elevation**
-Interior elevation of the pinhole wall face, looking from inside the container. Shows equipment mounting heights, cable trunking at the ceiling corner rail, drop conduits to each device, pull-cord switch positions with cord lengths, and ceiling-mounted LED panel locations.
+Interior elevation of the pinhole wall face, looking from inside the container. Shows equipment mounting heights, cable trunking at the ceiling corner rail, drop conduits to each device, pull-cord switch positions with cord lengths, and the ceiling LED strip runs.
 
 ![TBS-ELEC Sheet 3 — Pinhole Wall Interior Elevation](assets/electrical-sheet3.png)
 
@@ -289,8 +289,8 @@ isolation/GFCI/bonding design in §7.6. The following protective measures are pa
 - **Battery main disconnect switch** (Blue Sea m-Series 300A) between the contactor and
   the distribution busbar — a manual isolator for maintenance / service
   de-energization (the 200A fuse is overcurrent protection, not a switch).
-- **PV array disconnect** — a DC load-break isolator (50A / 150 VDC) on the array→MPPT
-  line at the power panel isolates the *charge* side (which the battery-side E-stops do not
+- **PV array disconnect** — a Blue Sea 6006 DC battery switch (300 A / 48 V DC) on the array→MPPT
+  line, on the EP fascia, isolates the *charge* side (which the battery-side E-stops do not
   reach) for service or fault; MC4 connectors are not load-break rated (NEC 690.13).
 - **MPPT charge-line fuse** — a 60A ANL/MIDI fuse on the MPPT→battery lead (6 AWG) close to
   the battery protects the charge conductor, which the 200 A main fuse is too large to cover.
@@ -330,8 +330,8 @@ code-anchored rules:
    ground point (§7.3/§7.5). Any AC line-to-metal fault then has a low-impedance return that
    trips the GFCI/breaker instantly, so the **steel shell can never become energized**
    ([NEC 250.110 / Art. 250 Part V](https://www.electricallicenserenewal.com/Electrical-Continuing-Education-Courses/NEC-Content.php?sectionID=870)).
-4. **DC-side protection + positive isolation.** The inverter's 12V feed is fused at the
-   battery (40A, 8 AWG, ~1 m) with a **dedicated DC disconnect**, so the entire AC
+4. **DC-side protection + positive isolation.** The inverter's 12V feed is fused off the
+   (+) busbar on the backboard (40A ANL, 8 AWG, ~1 m) with a **dedicated DC disconnect**, so the entire AC
    subsystem is hard-isolated whenever the cooler is not running — which is most of the time.
    The external E-stop (§7.5) also kills it with everything else.
 5. **Galvanic isolation vs. bonding — by design.** A transformer pure-sine inverter already
@@ -376,7 +376,7 @@ switches S-05 / S-03, distribution block).*
 
 ## 9. Maintenance
 
-The system is built for inspection rather than routine intervention: every connection is labeled and reachable from the EP or the trunking, the battery state of charge reads remotely over Bluetooth (Victron Connect), and the wear items are the connectors (Anderson Powerpole, Deutsch DT, MC4), the power-panel gasket, the pull-cord switches and the solar panel surfaces. The Circuit-E GFCI carries a periodic trip test ([Electrical Safety Report §7](electrical-safety-report.md)). The power-down order is [Operating Manual §5.3](operating-manual.md); the recurring inspection schedule is in the [Operating Manual — Maintenance](operating-manual.md#10-maintenance).
+The system is built for inspection rather than routine intervention: every connection is labeled and reachable from the EP or the trunking, the battery state of charge reads remotely over Bluetooth (Victron Connect), and the wear items are the connectors (Amphenol AT / Deutsch DT, MC4), the power-panel gasket, the pull-cord switches and the solar panel surfaces. The Circuit-E GFCI carries a periodic trip test ([Electrical Safety Report §7](electrical-safety-report.md)). The power-down order is [Operating Manual §5.3](operating-manual.md); the recurring inspection schedule is in the [Operating Manual — Maintenance](operating-manual.md#10-maintenance).
 
 ---
 
@@ -385,7 +385,7 @@ The system is built for inspection rather than routine intervention: every conne
 1. [Victron SmartSolar MPPT 100/50](https://www.victronenergy.com/solar-charge-controllers/smartsolar-100-30-100-50) — MPPT charge controller specifications.
 2. [Victron Blue Smart IP65 12/15](https://www.victronenergy.com/chargers/blue-smart-ip65-charger) — Shore power backup charger specifications.
 3. [Blue Sea 5026 ST Blade Fuse Block](https://www.bluesea.com/products/5026/ST_Blade_Fuse_Block_-_12_Circuits_with_Negative_Bus_and_Cover) — 12-circuit fuse block specifications.
-4. [Battle Born 100Ah LiFePO4](https://battlebornbatteries.com/product/100ah-12v-lifepo4-deep-cycle-battery/) — LiFePO4 battery specifications.
+4. [Renogy 12V 100Ah Self-Heating Mini LiFePO4 (RBT12100LFP-H)](https://www.renogy.com/collections/100ah-batteries) — selected battery pack specifications.
 5. [Hinged Panel Report §3](hinged-panel-report.md) — revolving drum light lock (the drum-interior safelight).
 6. [Hinged Panel Report](hinged-panel-report.md) — Panel construction, pivot, latch, and swing-mechanism specification.
 7. [Water System Report](water-system-report.md) — Pump circuits and water system electrical integration.

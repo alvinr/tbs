@@ -630,7 +630,7 @@ LT_HOUSING_RIVET_N = round((LT_HOUSING_ARC / 360) * math.pi * 2 * LT_HOUSING_R /
 # ── Running-gap light-seal WIPER (2026-08-24) — nylon strip brushes on the ROTATING drum.
 # Vertical brush strips on the drum OD, bristles wiping the FIXED housing bore.
 # Spaced ≤100° (the housing material-arc width) so a strip always sits in each 100° arc at
-# every drum rotation → guaranteed gap-light block (hinged-panel-report §3.7, Light-Trap Sheet 7 study).
+# every drum rotation → guaranteed gap-light block (hinged-panel-report §3.5, Light-Trap Sheet 7 study).
 # McMaster 74405T126 tight-seal strip brush — 5/16in (7.94mm) square metal backing, 1in overall,
 # 0.010in BLACK nylon; black bristles absorb stray light, the dense fill blocks it. Each strip
 # slides into a McMaster 8813T426 center-channel aluminum holder: a 1.25in flat flange BONDED

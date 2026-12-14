@@ -10,6 +10,8 @@ The hinged light-trap panel fills both roles: it seals the full cargo door openi
 light trap that permits operators to enter and exit the darkened interior at any
 time without opening the panel or breaking the light seal. For emergency egress, or to load and unload equipment, the whole panel unlatches from the inside and swings open.
 
+The body of the report covers what the panel and light lock are and why; the shop drawings for every fabricated part are in [Appendix A](#appendix-a-fabrication-drawings).
+
 **Sheet 1 — Front Elevation (1:20): Panel Dimensions, Drum, Hinges, Latches (interior face)**
 ![TBS-001 Hinged Panel — Sheet 1: Front Elevation](assets/hingepanel-sheet1.png)
 
@@ -66,14 +68,7 @@ zones are flush-faced panels that seal against the fixed door frame.
 | Frame perimeter | Welded corners, mitered joints |
 | Panel weight (full panel: skins + Ø800 housing + B2 bay, excl. drum) | ~139 kg (first-principles: 96 kg framed skins + 22 kg housing + 21 kg B2 bay). See §2.4–2.5 for the movable breakdown + trade study |
 
-**Sheet 8 — Steel Frame General Arrangement (interior front elevation): member sizes, weld schedule, corner detail**
-![TBS-001 Hinged Panel — Sheet 8: Steel Frame GA (interior)](assets/hingepanel-sheet8.png)
-
-**Sheet 9 — Steel Frame General Arrangement (exterior mirror): fastener/hardware face**
-![TBS-001 Hinged Panel — Sheet 9: Steel Frame GA (exterior mirror)](assets/hingepanel-sheet9.png)
-
-**Sheet 13 — Plywood → Frame Attachment (enlarged): welded tab + captive tee-nut**
-![TBS-001 Hinged Panel — Sheet 13: Plywood → Frame Attachment](assets/hingepanel-sheet13.png)
+The frame weldment is drawn on Sheets 8–9 and the plywood-band attachment on Sheet 13 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 ### 2.3 Perimeter Seals
 
@@ -159,16 +154,14 @@ wet darkroom, and weld-sealed with the same material and process as the drum and
 Each sheet floats in its U-channel to absorb HDPE's higher thermal expansion, and a
 1"×1"×⅛" aluminum stiffener grid at ~400–450mm centers keeps the sheet flat at the EPDM seal
 line. The one exception is the Fan B corner, which carries an **18mm plywood band** (bottom
-up to 1,225mm) for rigid fan/duct mounting and screw retention.
-
-**Sheet 11 — Fan-B Mount Band: Fabrication (louvre opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes)**
-![TBS-001 Hinged Panel — Sheet 11: Fan-B Mount Band Fabrication](assets/hingepanel-sheet11.png)
+up to 1,225mm) for rigid fan/duct mounting and screw retention; its openings, pockets and
+pilot holes are on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 The band's plywood stock and cut nesting are single-sourced on the
 [Plywood Cut Sheets](plywood-cut-sheets.md) — it is cut, with the corridor and pinhole-wall
 panels, from the shared 18mm exterior sheets rather than a dedicated sheet.
 
-### 2.6 HDPE Surround Fabrication
+### 2.6 HDPE Surround
 
 The center-zone HDPE surround — the skin that wraps the Ø800 light-trap housing and the
 forward B2 punch-out bay — is a corner-welded 1/8" HDPE assembly of six pieces: the two
@@ -176,7 +169,7 @@ center-zone panel-face skins (carrying the personnel light-lock opening), the tw
 side walls, and the upper and lower floor/roof caps. The caps are **plain plates (no
 cut-out)**: each sits on the **outside** of the top/bottom frame beams and **blind-rivets to
 them**. The Ø800 housing **outer skin** extends to the beam outer faces (see
-Light-Trap Sheet 9, §3.7), and its top/bottom edge **butts the
+Light-Trap Sheet 9), and its top/bottom edge **butts the
 cap underside**, sealed by a **silicone caulk bead** (no weld, no neoprene). The
 surround is fastened to the **drum cage** (50×50×3 RHS) by a **lapped, blind-riveted joint**
 — the HDPE laps the cage posts/rails (front + side faces) and is set with 1/8" 18-8
@@ -185,16 +178,9 @@ light-tightness. Because the **cage is welded into the panel top/bottom rails** 
 weldment), riveting to the cage ties the surround to the panel structure — it is not a
 floating skin. The same rivet family is used on the light-trap shell.
 
-The flat-pattern cut sheets for all six pieces are **Sheet 6**; the housing-join and
-frame-rivet lap sections are **Sheet 7**. The housing cut geometry is shared with
-Light-Trap Sheet 2 (§3.7) so the surround↔housing
+The flat patterns and the join sections are Sheets 6–7 ([Appendix A](#appendix-a-fabrication-drawings)).
+The housing cut geometry is shared with Light-Trap Sheet 2, so the surround↔housing
 interface stays single-sourced.
-
-**Sheet 6 — HDPE Surround Flat-Pattern Cut Sheets (6 pieces)**
-![TBS-001 Hinged Panel — Sheet 6: HDPE Surround Cut Sheets](assets/hingepanel-sheet6.png)
-
-**Sheet 7 — HDPE Surround: Housing Join & Frame Rivet Details**
-![TBS-001 Hinged Panel — Sheet 7: Surround Join & Rivet Details](assets/hingepanel-sheet7.png)
 
 ---
 
@@ -208,6 +194,10 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 ![TBS-001 Hinged Panel — Sheet 3: Drum Elevation](assets/hingepanel-sheet3.png)
 
 ### 3.1 Housing and Drum
+
+**Light-Trap Sheet 1 — General Arrangement.** Vertical section on the drum axis: housing, drum, bearings, stub shafts, caps, pull handle and the cage envelope, keyed to the assembly BOM.
+
+![TBS-001 Light-Trap — Sheet 1: General Arrangement](assets/lighttrap-sheet1.png)
 
 | Item | Specification |
 |------|--------------|
@@ -223,6 +213,10 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Stub shafts (×2) | 75mm Ø × 75mm steel, bolted to the aluminum cap hubs (nylon-isolated); carry the drum in the upper + lower SKF 6215 bearings. The upper stub carries the hang (bearing sits above the cap on it, below the top axle beam); the lower is a short locating stub |
 | Surface treatment | Interior: black-pigmented sheet + flat-black at welds; exterior: UV-stabilized sheet (no primer) |
 
+**Light-Trap Sheet 10 — Combined top-end assembly.** A half-section showing the rotating shell-to-cap joint and the fixed housing-to-frame joint nested at one level, with the upper bearing and the running gap between them.
+
+![TBS-001 Light-Trap — Sheet 10: Combined Top-End Assembly](assets/lighttrap-sheet10.png)
+
 ### 3.2 Bearings and Mounting
 
 | Item | Specification |
@@ -231,6 +225,10 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Upper bearing mount | Isolated aluminum top ring, 6×M10 into the Ø240×12 steel mount plate welded across the frame top beam (the drum hangs from it) |
 | Lower bearing mount | Bolted steel floor collar, 8×M10 into the Ø240×12 steel mount plate welded across the frame bottom beam (collar bolted, not welded) |
 | Axial retention | INNER race: LOWER (floating) shaft — DIN 471 circlip each side. UPPER (located) shaft, which carries the drum's hanging weight — a drum-side DIN 471 circlip + a bolted END-RETAINER PLATE (Ø90×4 steel, central M10 CSK screw into the shaft end) whose rim clamps the inner-race face, so the hang runs through a positive bolted member rather than a single circlip. OUTER race: upper bearing LOCATED (seats on a Ø122 machined shoulder, drum side, + a DIN 472 retaining ring, beam side); lower bearing FLOATING (plain Ø130 H7 bore, outer race free to slide) |
+
+**Light-Trap Sheet 5 — Bearing hub and stub shaft (assembly).** How the parts stack at the top and bottom bearings, and how each race is retained axially.
+
+![TBS-001 Light-Trap — Sheet 5: Bearing Hub & Stub-Shaft — Assembly](assets/lighttrap-sheet5.png)
 
 ### 3.3 Seals
 
@@ -241,6 +239,10 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Drum-to-housing running gap | <!-- BEGIN fact:lt_run_gap_mm -->16<!-- END fact:lt_run_gap_mm -->mm radial clearance, closed by **4 vertical strip brushes** ([McMaster 74405T126](https://www.mcmaster.com/74405T126/) — 5/16″ metal backing, 0.010″ black nylon, 17.5mm bristle), each in a **center-channel aluminum holder** ([McMaster 8813T426](https://www.mcmaster.com/8813T42-8813T426/), 0.480″ / 12.2mm tall, 1.25″ flange) whose flange is **DP8010-bonded + blind-riveted** either side of the channel (backup washers on the inside face) to the rotating drum OD at 93° spacing. The bond is the primary attachment (it spreads the load so nothing pulls through the soft HDPE); the rivets clamp during cure and back it up. The channel hangs into the gap, 3.8mm clear of the bore, and the bristles lay over onto the fixed housing bore. One continuous 8 ft piece per line, stopping short of the end-seal bands. Strip count set by the Light-Trap Sheet 7 light-path study (93° ≤ the 100° housing material arc, so a strip always seals each arc between the openings at every rotation) — see Light-Trap Sheets 4 and 7 |
 | Housing-to-panel gap (top/bottom caps) | The floor/roof caps are plain plates riveted to the outside of the top/bottom frame beams; the housing outer skin extends to the beam outer faces and its edge butts the cap underside, closed by a silicone caulk bead (Sheet 7 Detail A) |
 | Weather | Sealed against splash and rain |
+
+**Light-Trap Sheet 12 — Top-end seal detail.** The end seal from Sheet 7 drawn large and schematic (the gap is exaggerated): the foam band on the housing bore, compressed by the drum, closes the end of the running gap.
+
+![TBS-001 Light-Trap — Sheet 12: Top-End Seal Detail (enlarged)](assets/lighttrap-sheet12.png)
 
 ### 3.4 Drum Hardware
 
@@ -272,79 +274,9 @@ meets the standing-space requirement ([Light Trap Selection §2](light-trap-sele
 ≥700mm, which is accepted for occasional single-operator field use. Emergency egress remains the
 whole panel swinging open.
 
-Light-Trap Sheet 7 (§3.7) draws the enter / transit / exit verification.
-
-### 3.6 Raw Material Suppliers (US / SoCal)
-
-| Item | Supplier | Part / Notes |
-|------|----------|-------------|
-| 5mm (3/16in) UV-HDPE sheet (housing, ~7 m²) + 1/8" HDPE sheet (drum, ~7 m²) | [TAP Plastics](https://www.tapplastics.com/) / Curbell Plastics (SoCal); or Online Metals plastics | Housing = 2 rolled arc panels (H-mullion joints, no weld); drum = rolled + extrusion-welded C-shell |
-| 8mm 6061-T6 aluminum plate (2 caps, Ø755) + 25×25×3 6061-T6 Al angle (2 rim rings) | [Online Metals](https://www.onlinemetals.com/) / Industrial Metal Supply (SoCal) | Water-jet the cap discs + hub bolt circle; roll the angle to R427 |
-| 1/8" 18-8 SS blind rivets — [97525A425](https://www.mcmaster.com/97525A425/) (shell→cap) + [97525A435](https://www.mcmaster.com/97525A435/) (housing→frame) — + 3M Scotch-Weld DP8010 adhesive | [McMaster-Carr](https://www.mcmaster.com/); [3M DP8010](https://www.3m.com/3M/en_US/p/d/b40071180/) | ~35/cap + ~26/edge @ ~60mm pitch, drill Ø3.3 (#30); DP8010 is the structural bond + light seal for HDPE (low surface energy) |
-| SKF 6215-2RS1 bearing (×2) | Bearing World — Anaheim CA; or Applied Industrial Technologies | 75mm ID, sealed, C3 clearance |
-| 75mm × 75mm steel stub shaft (×2) | Pacific Coast Steel or any steel service center | 75mm Ø solid round bar, cut to length |
-| Running-gap wiper — strip brush (4 lines × 8 ft) + center-channel Al holders (4 × 8 ft) | [McMaster 74405T126](https://www.mcmaster.com/74405T126/) / [McMaster 8813T426](https://www.mcmaster.com/8813T42-8813T426/) | 5/16″ backing, 0.010″ black nylon, 17.5mm bristle; brush slides into the holder, holder DP8010-bonded + riveted (backup washers) to the drum OD; one 8 ft piece per line |
-| Drum-end foam seal, 1/2″ + 1/4″ stacked × 1″ (~2.8m) | [McMaster 93375K29](https://www.mcmaster.com/93375K29/) + [93375K27](https://www.mcmaster.com/93375K27/) | Black closed-cell, soft, acrylic adhesive back, −70 to 200°F; 10 ft each |
-| Silicone bead sealant | McMaster-Carr #7587A3 or equivalent | Black, UV-stable |
-| Round pull handle — 12″ (×1) | [McMaster-Carr 1871A65](https://www.mcmaster.com/1871A65/) | Off-the-shelf Ø0.5″ bar, 12.13″, 1/4″ through-hole feet; bolts to the stile (interior face only) |
-| Matte-black interior finish | Black-pigmented sheet; rattle-can / local shop | Touch-in at welds |
-| Plastic fabrication (rolling, hot-air / extrusion welding, fitting) | Local plastic shop | Estimate 16–22 hrs labor |
-
-**Total custom housing + drum estimate: <!-- BEGIN costing:hp-housing-low -->$3,370<!-- END costing:hp-housing-low -->–<!-- BEGIN costing:hp-housing-high -->$4,206<!-- END costing:hp-housing-high -->** — the priced line-item BOM is in §8 and the [Project Cost Breakdown](project-cost-breakdown.md) §7.
-
-### 3.7 Light-Trap Fabrication Blueprints
-
-These sheets are the fabrication source of record for the revolving assembly: a plastics and metal shop
-builds the housing, drum, end caps, bearing hubs, seals and support cage from them. Every dimension is
-driven from `tbs_constants.py`; the sheets, not this text, carry the exact geometry and fastener patterns.
-
-**Light-Trap Sheet 1 — General Arrangement.** Vertical section on the drum axis: housing, drum, bearings, stub shafts, caps, pull handle and the cage envelope, keyed to the assembly BOM.
-
-![TBS-001 Light-Trap — Sheet 1: General Arrangement](assets/lighttrap-sheet1.png)
-
-**Light-Trap Sheet 2 — Housing cut sheet.** The fixed housing developed flat: two 100° arc panels, the axle-beam notch in each, the H-mullion edges and the sill/header band pieces.
-
-![TBS-001 Light-Trap — Sheet 2: Housing Cylinder Cut Sheet](assets/lighttrap-sheet2.png)
-
-**Light-Trap Sheet 3 — Drum shell cut sheet.** The C-shell as a developed flat pattern (single 80° opening), the plastics shop's cutting and rolling template, with the rivet line for the jamb-edge Al U-channels.
-
-![TBS-001 Light-Trap — Sheet 3: Drum — Cut](assets/lighttrap-sheet3.png)
-
-**Light-Trap Sheet 4 — Drum shell-to-cap joint.** The rolled rim-angle lip, the stainless blind-rivet pattern and the DP8010 bond that makes the joint light-tight; the inset shows the brush-holder mount.
-
-![TBS-001 Light-Trap — Sheet 4: Drum — Secure](assets/lighttrap-sheet4.png)
-
-**Light-Trap Sheet 5 — Bearing hub and stub shaft (assembly).** How the parts stack at the top and bottom bearings, and how each race is retained axially (§3.2).
-
-![TBS-001 Light-Trap — Sheet 5: Bearing Hub & Stub-Shaft — Assembly](assets/lighttrap-sheet5.png)
-
-**Light-Trap Sheet 6 — Machined components.** Single-part drawings of the end cap, the upper Al bearing ring, the lower steel collar and the stub shaft with its flange: fits, bolt patterns and materials.
-
-![TBS-001 Light-Trap — Sheet 6: Machined Components — Bearing Seats & Stub-Shaft](assets/lighttrap-sheet6.png)
-
 **Light-Trap Sheet 7 — Seals and light-path verification.** The brush strips and foam end seals, the enter / transit / exit proof that no light path exists at any rotation, and the strip-count study: the brushes seal the running gap around its circumference, the foam bands seal its ends.
 
 ![TBS-001 Light-Trap — Sheet 7: Seals & Light-Path Verification](assets/lighttrap-sheet7.png)
-
-**Light-Trap Sheet 8 — Support frame general arrangement.** The welded steel cage that carries the bearings and the housing, with the axle beams and the four Al support strips across the openings.
-
-![TBS-001 Light-Trap — Sheet 8: Support Frame General Arrangement](assets/lighttrap-sheet8.png)
-
-**Light-Trap Sheet 9 — Housing-to-frame attachment.** The housing skin riveted directly to the top and bottom frame beams, and Detail B: the H-mullion that caps each opening edge and ties to the support strips.
-
-![TBS-001 Light-Trap — Sheet 9: Housing → Frame Attachment](assets/lighttrap-sheet9.png)
-
-**Light-Trap Sheet 10 — Combined top-end assembly.** A half-section showing the rotating shell-to-cap joint and the fixed housing-to-frame joint nested at one level, with the upper bearing and the running gap between them.
-
-![TBS-001 Light-Trap — Sheet 10: Combined Top-End Assembly](assets/lighttrap-sheet10.png)
-
-**Light-Trap Sheet 11 — Pull-handle mount.** The stile's tapped end plugs, grub screws and cap bolts (View A), and the handle on the stile (View B): the pull load goes into the caps, not the HDPE wall.
-
-![TBS-001 Light-Trap — Sheet 11: Pull-Handle Mount](assets/lighttrap-sheet11.png)
-
-**Light-Trap Sheet 12 — Top-end seal detail.** The end seal from Sheet 7 drawn large and schematic (the gap is exaggerated): the foam band on the housing bore, compressed by the drum, closes the end of the running gap.
-
-![TBS-001 Light-Trap — Sheet 12: Top-End Seal Detail (enlarged)](assets/lighttrap-sheet12.png)
 
 ---
 
@@ -399,13 +331,8 @@ mechanisms and are drawn on their own blueprints.
 | Finish | **Matte-black powder-coat** — the interior must stay optically dead (stray-light control for the pinhole), so the handle is not left bare/reflective |
 
 See the [Master Shopping List](master-shopping-list.md?system=panel) for the part; the handle is also shown on the interior-face
-**Sheet 1** front elevation.
-
-**Sheet 5 — Interior Pull Handle: mounting detail (handle on rivet-nuts in the RHS frame jamb)**
-![TBS-001 Hinged Panel — Sheet 5: Pull Handle Mounting Detail](assets/hingepanel-sheet5.png)
-
-**Sheet 12 — Door-Frame Hardware: cam-latch keeper + brush-strip holder (two details)** — the transport lock is drawn on Sheet 17.
-![TBS-001 Hinged Panel — Sheet 12: Frame Hardware Attachments](assets/hingepanel-sheet12.png)
+**Sheet 1** front elevation. The mounting detail is Sheet 5, and the cam-latch bridge tab and brush-strip holder are
+Sheet 12 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 ### 4.4 Emergency Egress — Path Clearance
 
@@ -543,12 +470,10 @@ bushings** (JFM-9095-100, top + bottom) take the radial load and the overturning
 hub ties to the panel through **three welded hinge brackets** bolting to the steel center-zone
 jamb (2× M12 each, through the RHS into a backing plate — not the HDPE skin). The pivot post,
 its bearings, and the frame→hub bracket still require a **structural sign-off** before fab.
+The hinge-bracket weldment is Sheet 14 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 **Sheet 10 — Pivot-Post Assembly (section + frame→hub bracket + floor anchor plate)**
 ![TBS-001 Hinged Panel — Sheet 10: Pivot-Post Assembly](assets/hingepanel-sheet10.png)
-
-**Sheet 14 — Frame → Pivot-Post Connection: the 3 welded hinge brackets tying the moving hub to the center-zone jamb**
-![TBS-001 Hinged Panel — Sheet 14: Frame → Pivot-Post Connection](assets/hingepanel-sheet14.png)
 
 ---
 
@@ -605,6 +530,24 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$419<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$599<!-- END costing:hp-doorframe-high --> |
 | **Total** | **<!-- BEGIN costing:hp-total-low -->$6,121<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$7,610<!-- END costing:hp-total-high -->** |
 
+### Light-Lock Raw Material Suppliers (US / SoCal)
+
+| Item | Supplier | Part / Notes |
+|------|----------|-------------|
+| 5mm (3/16in) UV-HDPE sheet (housing, ~7 m²) + 1/8" HDPE sheet (drum, ~7 m²) | [TAP Plastics](https://www.tapplastics.com/) / Curbell Plastics (SoCal); or Online Metals plastics | Housing = 2 rolled arc panels (H-mullion joints, no weld); drum = rolled + extrusion-welded C-shell |
+| 8mm 6061-T6 aluminum plate (2 caps, Ø755) + 25×25×3 6061-T6 Al angle (2 rim rings) | [Online Metals](https://www.onlinemetals.com/) / Industrial Metal Supply (SoCal) | Water-jet the cap discs + hub bolt circle; roll the angle to R427 |
+| 1/8" 18-8 SS blind rivets — [97525A425](https://www.mcmaster.com/97525A425/) (shell→cap) + [97525A435](https://www.mcmaster.com/97525A435/) (housing→frame) — + 3M Scotch-Weld DP8010 adhesive | [McMaster-Carr](https://www.mcmaster.com/); [3M DP8010](https://www.3m.com/3M/en_US/p/d/b40071180/) | ~35/cap + ~26/edge @ ~60mm pitch, drill Ø3.3 (#30); DP8010 is the structural bond + light seal for HDPE (low surface energy) |
+| SKF 6215-2RS1 bearing (×2) | Bearing World — Anaheim CA; or Applied Industrial Technologies | 75mm ID, sealed, C3 clearance |
+| 75mm × 75mm steel stub shaft (×2) | Pacific Coast Steel or any steel service center | 75mm Ø solid round bar, cut to length |
+| Running-gap wiper — strip brush (4 lines × 8 ft) + center-channel Al holders (4 × 8 ft) | [McMaster 74405T126](https://www.mcmaster.com/74405T126/) / [McMaster 8813T426](https://www.mcmaster.com/8813T42-8813T426/) | 5/16″ backing, 0.010″ black nylon, 17.5mm bristle; brush slides into the holder, holder DP8010-bonded + riveted (backup washers) to the drum OD; one 8 ft piece per line |
+| Drum-end foam seal, 1/2″ + 1/4″ stacked × 1″ (~2.8m) | [McMaster 93375K29](https://www.mcmaster.com/93375K29/) + [93375K27](https://www.mcmaster.com/93375K27/) | Black closed-cell, soft, acrylic adhesive back, −70 to 200°F; 10 ft each |
+| Silicone bead sealant | McMaster-Carr #7587A3 or equivalent | Black, UV-stable |
+| Round pull handle — 12″ (×1) | [McMaster-Carr 1871A65](https://www.mcmaster.com/1871A65/) | Off-the-shelf Ø0.5″ bar, 12.13″, 1/4″ through-hole feet; bolts to the stile (interior face only) |
+| Matte-black interior finish | Black-pigmented sheet; rattle-can / local shop | Touch-in at welds |
+| Plastic fabrication (rolling, hot-air / extrusion welding, fitting) | Local plastic shop | Estimate 16–22 hrs labor |
+
+**Total custom housing + drum estimate: <!-- BEGIN costing:hp-housing-low -->$3,370<!-- END costing:hp-housing-low -->–<!-- BEGIN costing:hp-housing-high -->$4,206<!-- END costing:hp-housing-high -->** — the priced line items are in the Master Shopping List above and the [Project Cost Breakdown](project-cost-breakdown.md) §7.
+
 ---
 
 ## 9. Maintenance
@@ -632,3 +575,83 @@ The inspection and service schedule is in the [Operating Manual — Maintenance]
 | Drum-end foam seal | 1/2in + 1/4in stacked × 1in black closed-cell foam, adhesive back ([McMaster 93375K29](https://www.mcmaster.com/93375K29/) + [93375K27](https://www.mcmaster.com/93375K27/)) |
 | 3M Scotch-Weld DP8010 | [3M DP8010 datasheet](https://www.3m.com/3M/en_US/p/d/b40071180/) — structural acrylic for low-surface-energy plastics (HDPE): the drum shell-to-cap and brush-holder bonds |
 | Revolving light-trap selection | [Light Trap Selection](light-trap-selection.md) — requirements and the commercial comparison |
+
+---
+
+## Appendix A. Fabrication Drawings
+
+Shop drawings for every fabricated part: cut patterns, weldments, joints, hole patterns and fasteners, all driven from `tbs_constants.py` — the sheets, not this text, carry the exact geometry.
+
+| Sheet | Part | What it gives the shop |
+|-------|------|------------------------|
+| 5 | Interior pull handle mount | McMaster 1871A65 handle on 1/4"-20 rivet-nuts in the 2×2 RHS drum-aperture jamb: section and standoff |
+| 6 | HDPE surround | Flat-pattern cut sheets for the six 1/8" HDPE pieces (two face skins, two bay side walls, floor and roof caps) |
+| 7 | HDPE surround joins | Detail A: cap → frame and housing-skin butt with caulk bead; Detail B: surround → cage rivet lap (rivet, drill, pitch, DP8010) |
+| 8 | Swinging-panel steel frame (interior) | Front elevation, zone widths, member schedule with cut lengths, corner and cage welds |
+| 9 | Swinging-panel steel frame (exterior) | Mirror elevation from outside the door: the fastener/hardware face |
+| 11 | Fan-B mount band | 18mm ply band: louvre opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes |
+| 12 | Door-frame hardware | Detail A: cam-latch bridge tab, stand-off bar, strike doubler and release slot; Detail B: top/bottom brush strip in its Al holder |
+| 13 | Plywood → frame attachment | Welded L-tab and captive tee-nut: tab, upstand plate and M8 bolt position |
+| 14 | Hub hinge brackets | Heights of the three brackets up the hub, bracket plate section and fillet welds to the hub and pivot-edge stile |
+| Light-Trap 2 | Fixed housing | Developed flat: two 100° arc panels, the axle-beam notch in each, the H-mullion edges and the sill/header band pieces |
+| Light-Trap 3 | Drum shell | C-shell flat pattern (single 80° opening) — cutting and rolling template — with the rivet line for the jamb-edge Al U-channels |
+| Light-Trap 4 | Drum shell-to-cap joint | Rolled rim-angle lip, stainless blind-rivet pattern and DP8010 bond; inset: brush-holder mount |
+| Light-Trap 6 | Machined components | End cap, upper Al bearing ring, lower steel collar and stub shaft with flange: fits, bolt patterns and materials |
+| Light-Trap 8 | Drum support cage | Welded steel box cage carrying the bearings and housing: axle beams, Ø240×12 mount plates, Al support strips, welds |
+| Light-Trap 9 | Housing → frame attachment | Housing skin riveted directly to the top and bottom frame beams; Detail B: opening-edge H-mullion and its tie to the support strips |
+| Light-Trap 11 | Drum pull-handle mount | Stile end plugs, grub screws and cap bolts (View A); handle on the stile (View B) |
+
+**Sheet 5 — Interior Pull Handle: mounting detail (handle on rivet-nuts in the RHS frame jamb)**
+![TBS-001 Hinged Panel — Sheet 5: Pull Handle Mounting Detail](assets/hingepanel-sheet5.png)
+
+**Sheet 6 — HDPE Surround Flat-Pattern Cut Sheets (6 pieces)**
+![TBS-001 Hinged Panel — Sheet 6: HDPE Surround Cut Sheets](assets/hingepanel-sheet6.png)
+
+**Sheet 7 — HDPE Surround: Housing Join & Frame Rivet Details**
+![TBS-001 Hinged Panel — Sheet 7: Surround Join & Rivet Details](assets/hingepanel-sheet7.png)
+
+**Sheet 8 — Steel Frame General Arrangement (interior front elevation): member sizes, weld schedule, corner detail**
+![TBS-001 Hinged Panel — Sheet 8: Steel Frame GA (interior)](assets/hingepanel-sheet8.png)
+
+**Sheet 9 — Steel Frame General Arrangement (exterior mirror): fastener/hardware face**
+![TBS-001 Hinged Panel — Sheet 9: Steel Frame GA (exterior mirror)](assets/hingepanel-sheet9.png)
+
+**Sheet 11 — Fan-B Mount Band: Fabrication (louvre opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes)**
+![TBS-001 Hinged Panel — Sheet 11: Fan-B Mount Band Fabrication](assets/hingepanel-sheet11.png)
+
+**Sheet 12 — Door-Frame Hardware: cam-latch keeper + brush-strip holder (two details)** — the transport lock is drawn on Sheet 17.
+![TBS-001 Hinged Panel — Sheet 12: Frame Hardware Attachments](assets/hingepanel-sheet12.png)
+
+**Sheet 13 — Plywood → Frame Attachment (enlarged): welded tab + captive tee-nut**
+![TBS-001 Hinged Panel — Sheet 13: Plywood → Frame Attachment](assets/hingepanel-sheet13.png)
+
+**Sheet 14 — Frame → Pivot-Post Connection: the 3 welded hinge brackets tying the moving hub to the center-zone jamb**
+![TBS-001 Hinged Panel — Sheet 14: Frame → Pivot-Post Connection](assets/hingepanel-sheet14.png)
+
+**Light-Trap Sheet 2 — Housing cut sheet.**
+
+![TBS-001 Light-Trap — Sheet 2: Housing Cylinder Cut Sheet](assets/lighttrap-sheet2.png)
+
+**Light-Trap Sheet 3 — Drum shell cut sheet.**
+
+![TBS-001 Light-Trap — Sheet 3: Drum — Cut](assets/lighttrap-sheet3.png)
+
+**Light-Trap Sheet 4 — Drum shell-to-cap joint.**
+
+![TBS-001 Light-Trap — Sheet 4: Drum — Secure](assets/lighttrap-sheet4.png)
+
+**Light-Trap Sheet 6 — Machined components.**
+
+![TBS-001 Light-Trap — Sheet 6: Machined Components — Bearing Seats & Stub-Shaft](assets/lighttrap-sheet6.png)
+
+**Light-Trap Sheet 8 — Support frame general arrangement.**
+
+![TBS-001 Light-Trap — Sheet 8: Support Frame General Arrangement](assets/lighttrap-sheet8.png)
+
+**Light-Trap Sheet 9 — Housing-to-frame attachment.**
+
+![TBS-001 Light-Trap — Sheet 9: Housing → Frame Attachment](assets/lighttrap-sheet9.png)
+
+**Light-Trap Sheet 11 — Pull-handle mount.**
+
+![TBS-001 Light-Trap — Sheet 11: Pull-Handle Mount](assets/lighttrap-sheet11.png)

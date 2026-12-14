@@ -833,7 +833,7 @@ EVAP_WEIGHT_LB = 16    # Hessaire MC18M assembled/dry weight (lb) — datasheet;
 EVAP_WEIGHT_KG = round(EVAP_WEIGHT_LB * 0.4536)   # = 7 kg (derived; cooler_weight_kg)
 # Transport stowage — on near walkway grating, in the widened section.
 # rev10: moved deeper (was 1200) to clear the panel SWING sweep, which reaches
-# X≈1395 in the near-walkway Yd band; 1450 gives margin (cooler X1450–2009,
+# X≈1395 in the near-walkway Yd band; 1450 gives margin (cooler X1450–1958,
 # inside the wide section X1155–2629).  Lighter unit now (16 lb / Hessaire MC18M).
 EVAP_STOW_X    = 1450    # stowage left edge X (mm)
 EVAP_STOW_YD   = 0       # against pinhole wall (Yd=0)
@@ -1706,8 +1706,8 @@ WALKWAY_REINF_T = 6      # exterior reinforcing-plate thickness (mm)
 WALKWAY_REINF_W_WIDE = 120   # widened-bracket reinforcing-plate width  (mm) — larger blank for the 4-bolt rectangular pattern
 WALKWAY_REINF_H_WIDE = 200   # widened-bracket reinforcing-plate height (mm) — = the widened vertical leg (WALKWAY_WIDE_BRACKET_H) so the interior mounting plate + exterior reinforcing plate are the SAME footprint (2026-08-19); covers the raised upper bolt Z175 with 25mm edge
 WALKWAY_GUSSET_REACH = 70    # gusset triangle reach from the wall face (mm) — < the 80mm tray-rim standoff so the gusset clears the rim
-WALKWAY_BRACKET_BOLT_DX = 27        # STANDARD-bracket wall-bolt X offset from CL (mm) — flanks the 8mm gusset; ±27 keeps 23mm edge to the 100mm reinforcing-plate edge (vs only 18mm = 1.5·D at ±32). Drawn on Sheet 2 View B.
-WALKWAY_BRACKET_BOLT_DX_WIDE = 32   # WIDENED-bracket wall-bolt X offset from CL (mm) — the wider 120mm reinforcing plate carries ±32 at 28mm edge. Drawn on Sheet 7 View B.
+WALKWAY_BRACKET_BOLT_DX = 27        # STANDARD-bracket wall-bolt X offset from CL (mm) — flanks the 8mm gusset; ±27 keeps 23mm edge to the 100mm reinforcing-plate edge (vs only 18mm = 1.5·D at ±32). Drawn on Sheet 11.
+WALKWAY_BRACKET_BOLT_DX_WIDE = 32   # WIDENED-bracket wall-bolt X offset from CL (mm) — the wider 120mm reinforcing plate carries ±32 at 28mm edge. Drawn on Sheet 11.
 WALKWAY_BRACKET_BOLT_Z_LO = 42       # standard bracket: lower-pair bolt Z (mm) — the 2 bolts flanking the gusset
 WALKWAY_BRACKET_BOLT_Z_LO_WIDE = 35  # widened bracket:  lower-pair bolt Z (mm)
 # rev10: the panel + drum SWING ~56° about the pivot for transport and the swinging cage
@@ -2056,7 +2056,7 @@ FAN_A_MARGIN = C_LEN - ZONE_R_START - FAN_DIAM // 2 - DUCT_DEPTH   # = 869mm ✓
 # Fan at Yd=365mm (rev9/B2 swap, near pinhole wall): still at X=0, behind the
 # X=260–4649 active image-plane zone, so no cone intrusion (and still in a 40mm
 # corner zone — now the NEAR corner instead of the far one).
-FAN_B_MARGIN = PANEL_CORNER_T   # = 40mm (fan flush with panel inner face)
+FAN_B_MARGIN = PANEL_CORNER_T   # the corner-zone panel thickness
 
 # ── Output directories ────────────────────────────────────────────────────────
 DIAGRAMS_DIR = os.environ.get("TBS_DIAGRAMS_DIR") or os.path.join(PROJECT_ROOT, "docs", "assets")  # co-located with the docs that cite them (assets/<name>) so GitHub renders them in-repo; env override: lint regenerates to a temp dir to byte-diff the cascade

@@ -49,6 +49,24 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 
 ---
 
+
+## Report restructure follow-ups (2026-12-14) — open items the cleanup couldn't settle without a decision or a constant/3D change
+- [ ] IBC `ibc_frame_cutlist.py` is stale (feeds the report's cutlist block + frame Sheet 7): upright 2,268/2,284 vs 3D 2,260 (foot on the 8mm sub-plate); foot plate still 150×150 4×Ø12 (should be 150×100.8×12, 2×Ø14 at 100mm); "Wall joist hanger" row still Simpson U-pocket (now 4mm inside plate + 8mm L-cleat); missing the 8 wall-end L-cleats (16 total — parts.py says "confirm 8 vs 16"), the sub-plate, 12 side-panel L-brackets, 4 ribbon cross-beams.
+- [ ] IBC `ibc_frame_load.service_loads()` hardcodes walkway-arm reach 325mm; constants give RWK_X_UP − RWK_X_L = 344mm (its own arm_notch_check uses 344) → §3.4 figures + Sheet 5 dim chain understate the moment.
+- [ ] IBC front feet: report says they reach ~25mm under the tray edge; generators/Plate 1 shift them +11mm (IBC_FRONT_FOOT_DX) to clear it — which is right?
+- [ ] IBC 3D: the wall-end L-cleat (Yd 0–70) overlaps the 4mm inside plate in `tote_restraint`.
+- [ ] Walkway plate holes: plate schedule (walkway_load.py) + tolerances say Ø13; Sheet 11 draws 14mm clearance — pick one.
+- [ ] `LEFT_WK_CANT_FOOT_BOLT_N` comment says M10 floor anchors; drawings + WF4b say M12.
+- [ ] Operating manual 5.5.12 "Cap the other exterior ventilation duct stubs" — there are no exterior fan duct stubs (louvres only); reword.
+- [ ] Plumbing: the 3D builds a 4th (far-upper) pump-support board (16 brackets); parts.py + Support Sheet 1 have 3 boards / 12 — decide; P-clip count 46 (report) vs 39 (Sheet 2) unverified.
+- [ ] Spray bar: no fab drawing for the beam clamp plates + spacer blocks (Sheet 9 notes it).
+- [ ] Light trap: housing rivet pitch needs `LT_HOUSING_RIVET_PITCH` (150) in tbs_constants and `LT_HOUSING_RIVET_N` re-derived (stopgap constant in generate_lighttrap_diagram.py) — touches the 3D light-trap model.
+- [ ] Light trap: drum clear height between cap inner faces is 1,867mm (not 1,883) → the "operator by 103mm" margin is 87mm; wall-anchor stay eye has no defined geometry (3D 30×55×30 block).
+- [ ] Sheet E9 (generate_film_plane_mechanism.py): "rubber faces on both parts" (magnets are powder-coated steel); View B "cut to the tray" (cut to the frame less 20mm a side).
+- [ ] Electrical raw $ in prose → costing placeholders: §5.1 ~$200/+$15, §5.2 ~$350/+$350, §5.4 ~$95, §6.2 ~$84/~$81/~$15 (channel figure stale for 4 runs), §8 ~$450.
+- [ ] Possible new facts for the muslin mount: MAG_N_LONG, MAG_N_SHORT, MAG_TAPE_LEN, MUSLIN_FRAME_INSET (film-clamp + tray reports carry raw 28/11/12.1 m/20mm).
+- [ ] Pre-existing CROWDED label overlaps flagged by tidy_labels --overflow on hinged-panel 1,2,3,7,8,9,10,16; light-trap 1,4,5,10,11; IBC frame 2,4,5,6; walkway 2,3,9; pinhole-panel inset; spray-bar Sheet 7 left panel.
+
 ## 🎞️ Film-plane corner — must support tilt + swing (2026-12-11) — OPEN, redesign
 The 2026-10-21 corner rebuild moved the X (purple) and Z (green) slide bars + the U-joint INBOARD behind the frame;
 the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/models/check_film_plane_motion.py`

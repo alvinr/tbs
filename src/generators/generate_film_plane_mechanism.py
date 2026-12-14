@@ -2744,11 +2744,11 @@ def sheet_f8():
     axC.add_patch(Rectangle((0, sy - nut_d / 2), nut_h, nut_d, fc="white", ec=OUT, lw=0.8, zorder=9))        # flush nut in the leg
     axC.add_patch(Rectangle((xf - sl, sy - 2), sl - 2.3, 4, fc="white", ec=OUT, lw=0.7, zorder=10))          # M4 shank
     axC.add_patch(Polygon([(xf, sy - 4), (xf - 2.3, sy - 2), (xf - 2.3, sy + 2), (xf, sy + 4)], closed=True, fc="white", ec=OUT, lw=0.8, zorder=10))  # 90° flat head, flush
-    leader(axC, xf - 1.5, sy, leg + 6, 25.5, "M4×6 A4 flat-head from the IMAGE side, flush in the ACM (under the magnet strip)\n→ flush press-fit nut in the leg back (94674A603), ~300mm pitch", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axC, xf - 1.5, sy, leg + 6, sy, "M4×6 A4 flat-head from the IMAGE side, flush in the\nACM (under the magnet strip) → flush press-fit nut in\nthe leg back (94674A603), ~300mm pitch", ha="left", fs=5.4, color=OUT, font=FONT, bbox=LBL_BG)
     draw_dim_v(axC, -10, 0, leg, f"{leg:.1f}mm", fs=5.6, font=FONT, offset=7)
     draw_dim_h(axC, 0, at, leg + 8, f"{at}mm", fs=5.4, font=FONT, offset=6)
-    leader(axC, at + DIBOND_T / 2, leg * 0.6, leg + 6, leg * 0.7, f"ACM (Dibond) backing {DIBOND_T}mm\n— carries flatness", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axC, at + DIBOND_T, leg * 0.4, leg + 6, leg * 0.3, "muslin — clamped on the ACM face\n(clamp: Sheet E9)", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axC, at + DIBOND_T / 2, leg * 0.7, leg + 6, leg * 0.7, f"ACM (Dibond) backing {DIBOND_T}mm\n— carries flatness", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axC, at + DIBOND_T, leg * 0.3, leg + 6, leg * 0.3, "muslin — clamped on the ACM face\n(clamp: Sheet E9)", ha="left", fs=5.6, color=OUT, font=FONT, bbox=LBL_BG)
     axC.text(-18, leg + 22, "C — MEMBER SECTION  (angle + ACM backing)", fontsize=7.4, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────

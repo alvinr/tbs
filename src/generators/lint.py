@@ -1420,6 +1420,20 @@ def gate_ibc_frame() -> tuple[bool, list[str]]:
     return (not probs), (probs or ["IBC frame: cut list == 3D model; cut-list + load blocks current"])
 
 
+def gate_label_decimals() -> tuple[bool, list[str]]:
+    """Every STAGED diagram generator is run with its dimension/leader calls hooked (check_dims.py): no label may print
+    a length to more than one decimal — fabricated sizes are whole mm (or x.5), purchased stock is labelled by its
+    inch size via tbs_drawing.fmt_mm / fmt_dia / fmt_stock (fractional-mm audit 2026-12-14)."""
+    import check_dims
+    staged = set(_git(["diff", "--cached", "--name-only"]).split())
+    scripts = sorted(os.path.join(ROOT, f) for f in staged
+                     if re.match(r"src/generators/generate_[\w]+\.py$", f) and os.path.exists(os.path.join(ROOT, f)))
+    if not scripts:
+        return True, ["no staged diagram generator"]
+    dec, _span = check_dims.check(scripts)
+    return (not dec), (dec or [f"{len(scripts)} staged generator(s): no label prints more than one decimal"])
+
+
 GATES = [
     ("diagrams authored in mm (no canvas scale factor)", gate_diagram_mm_native),
     ("model --send only into its own SketchUp doc; no scripted .skp save", gate_send_guard),
@@ -1451,6 +1465,7 @@ GATES = [
     ("transport swing (hinged panel + drum, 56 deg) clears fixed near-wall parts", gate_transport_swing),
     ("pump-run support boards: 3D spec == 2D sheets == parts.py quantities", gate_support_boards),
     ("IBC frame: cut list == 3D model, load blocks current", gate_ibc_frame),
+    ("drawing labels: no length printed to more than one decimal (staged generators)", gate_label_decimals),
 ]
 WARNINGS = [
     ("facts-registry agreement", warn_facts),

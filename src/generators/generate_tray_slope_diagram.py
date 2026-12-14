@@ -19,7 +19,7 @@ from matplotlib.patches import Rectangle, Polygon, FancyArrow, Circle
 
 from tbs_constants import PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_D, PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_FLOOR_Z_HIGH, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_Z, PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_GUTTER_Z_END, tray_floor_z, tray_gutter_floor_z, SPRAY_BEAM_X_L, SPRAY_BEAM_X_R, SPRAY_BAR_BEAM_BOT_RISE, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_TOP_RISE, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, LEFT_WK_CANT_ARM_Z0, DIAGRAMS_DIR, DIAGRAM_DPI, C_STEEL
 from tbs_title_block import title_block
-from tbs_drawing import leader, draw_dim_v
+from tbs_drawing import leader, draw_dim_v, fmt_mm, fmt_num
 
 TOTAL_SHEETS = 4
 XC = PROC_TRAY_DRAIN_X                       # 2399 — center pickup
@@ -95,7 +95,7 @@ def sheet2():
                  facecolor=C_BEAM, edgecolor="#111"))
     ax.text(yb, tray_floor_z(XC, yb) + SPRAY_BAR_BEAM_TOP_RISE + 3, "spray beam\n(rides the surface)", ha="center", fontsize=7.5)
     leader(ax, PROC_TRAY_YD_FAR, PROC_TRAY_FLOOR_Z_HIGH, 1200, 55,
-           f"{PROC_TRAY_FLOOR_Z_HIGH - PROC_TRAY_FLOOR_Z_LOW:.0f}mm fall over {PROC_TRAY_D}mm (1:200)",
+           f"{fmt_mm(PROC_TRAY_FLOOR_Z_HIGH - PROC_TRAY_FLOOR_Z_LOW)} fall over {fmt_mm(PROC_TRAY_D)} (1:200)",
            fs=8.5, color=C_SURF, ha="left", va="baseline", arrow_style="->")
     ax.set_xlim(0, PROC_TRAY_YD_FAR + 60); ax.set_ylim(0, 80)
     ax.set_xlabel("Yd (mm):  near rim (L) → far rim (R)"); ax.set_ylabel("Z (mm), exaggerated")
@@ -120,11 +120,11 @@ def sheet3():
                  SPRAY_BEAM_X_R - SPRAY_BEAM_X_L, SPRAY_BAR_BEAM_H, facecolor=C_BEAM, edgecolor="#111"))
     ax.text(XC, PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_TOP_RISE + 5, "spray beam — LEVEL across X", ha="center", fontsize=8.5, color="#111")
     ax.add_patch(Rectangle((WALKWAY_LEFT_X, L_ARM_Z), WALKWAY_W, GRATE_B - L_ARM_Z, facecolor=C_WK, edgecolor="#204060"))
-    ax.text(WALKWAY_LEFT_X + WALKWAY_W / 2, L_ARM_Z + 6, f"L arm Z{L_ARM_Z}", ha="center", fontsize=7.5, color="#204060")
+    ax.text(WALKWAY_LEFT_X + WALKWAY_W / 2, L_ARM_Z + 6, f"L arm Z{fmt_num(L_ARM_Z)}–{fmt_num(GRATE_B)}", ha="center", fontsize=7.5, color="#204060")
     ax.add_patch(Rectangle((WALKWAY_RIGHT_X, R_ARM_Z), WALKWAY_W, GRATE_B - R_ARM_Z, facecolor=C_WK, edgecolor="#204060"))
-    ax.text(WALKWAY_RIGHT_X + WALKWAY_W / 2, R_ARM_Z + 6, f"R arm Z{R_ARM_Z}", ha="center", fontsize=7.5, color="#204060")
+    ax.text(WALKWAY_RIGHT_X + WALKWAY_W / 2, R_ARM_Z + 6, f"R arm Z{fmt_num(R_ARM_Z)}–{fmt_num(GRATE_B)}", ha="center", fontsize=7.5, color="#204060")
     beam_top = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_TOP_RISE
-    leader(ax, 1200, beam_top, 1500, beam_top + 22, f"beam top Z{beam_top:.0f} — clears the arms",
+    leader(ax, 1200, beam_top, 1500, beam_top + 22, f"beam top Z{fmt_num(beam_top)} — clears the arms",
            fs=8, color="#2E8B57", ha="left", va="baseline", arrow_style="->")
     ax.set_xlim(XL - 100, XR + 100); ax.set_ylim(-6, GRATE_B + 8)
     ax.set_xlabel("X (mm):  left end → center pickup → right end"); ax.set_ylabel("Z (mm), exaggerated")
@@ -145,7 +145,7 @@ def sheet4():
     ax.add_patch(Polygon([(160, PROC_TRAY_FLOOR_Z_LOW), (160, PROC_TRAY_GUTTER_Z_CENTER),
                  (95, PROC_TRAY_GUTTER_Z_CENTER), (80, PROC_TRAY_FLOOR_Z_LOW)], closed=True, facecolor=C_GUT, edgecolor="#204060"))
     ax.add_patch(Rectangle((100, 0), 40, PROC_TRAY_GUTTER_Z_CENTER, facecolor=C_WATER))
-    draw_dim_v(ax, 60, 0, PROC_TRAY_FLOOR_Z_LOW, f"{PROC_TRAY_SUMP_Z}mm\nbudget",
+    draw_dim_v(ax, 60, 0, PROC_TRAY_FLOOR_Z_LOW, f"{fmt_mm(PROC_TRAY_SUMP_Z)}\nbudget",
                offset=13, fs=8, color="#B00", lw=1.3, perpendicular=True, font=dict(fontweight="bold"))
     ax.text(300, 40, "fall-off into the gutter", fontsize=8.5, color=C_WATER)
     ax.set_xlim(40, 510); ax.set_ylim(-8, 150); ax.set_xlabel("Yd (mm): near rim → inboard"); ax.set_ylabel("Z (mm), exag.")
@@ -157,7 +157,7 @@ def sheet4():
     ax2.axhline(0, color="#333", lw=2); ax2.axhline(PROC_TRAY_FLOOR_Z_LOW, color=C_SURF, lw=1.8)
     ax2.plot(xs, [tray_gutter_floor_z(x) for x in xs], color=C_WATER, lw=2.2)
     ax2.fill_between(xs, [tray_gutter_floor_z(x) for x in xs], [PROC_TRAY_FLOOR_Z_LOW] * len(xs), color="#CFE0F2", alpha=.6)
-    ax2.text(XC, PROC_TRAY_GUTTER_Z_CENTER + 2.6, f"gutter falls 1:200 → center ({PROC_TRAY_GUTTER_Z_END - PROC_TRAY_GUTTER_Z_CENTER:.0f}mm)",
+    ax2.text(XC, PROC_TRAY_GUTTER_Z_CENTER + 2.6, f"gutter falls 1:200 → center ({fmt_mm(PROC_TRAY_GUTTER_Z_END - PROC_TRAY_GUTTER_Z_CENTER)})",
              ha="center", fontsize=8, color=C_WATER, fontweight="bold")
     ax2.text(XC, PROC_TRAY_FLOOR_Z_LOW + 3, "tray surface Z20 (level across X)", ha="center", fontsize=8, color=C_SURF)
     ax2.set_xlim(0, XR + 100); ax2.set_ylim(-4, 28); ax2.set_xlabel("X (mm): end → center pickup → end"); ax2.set_ylabel("Z (mm), exag.")

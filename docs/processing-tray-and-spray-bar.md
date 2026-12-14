@@ -41,7 +41,7 @@ The body of the report covers what the tray and spray bar are and why; the shop 
 |-----------|-------|-----------|
 | Material | 16-gauge (1.5mm) 304 stainless steel, 2B mill finish | Chemically inert to ferricyanide wash water; resists pitting from citric acid pH adjustment. 2B (not #4 brushed) — the brush is a cosmetic upcharge unneeded for a drain pan ([tray research](tray-research.md)) |
 | Overall footprint | 4,349 × 2,200mm (2 panels, field-bolted) | Fits inside film plane rails (X=<!-- BEGIN fact:film_plane_left_x_mm -->260<!-- END fact:film_plane_left_x_mm -->–<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm -->) with 20mm clearance per side |
-| Panel size (each) | 2,195 × 2,200mm | Two equal panels ((4,349 + 40mm lap)/2), joined at the midpoint by a ~40mm shingle-oriented lap (silicone-sealed, 12× M6×16). Each panel fits through the cargo door opening (2,340 × 2,280mm) |
+| Panel size (each) | 2,195 × 2,200mm | Two equal panels (4,349mm tray + a 41mm lap, halved to whole mm), joined at the midpoint by a 41mm shingle-oriented lap (silicone-sealed, 12× M6×16). Each panel fits through the cargo door opening (2,340 × 2,280mm) |
 | Rim height | 50mm (all four sides) | Contains 6mm flood depth with margin; constrained to ≤75mm by film plane carriage clearance |
 | Floor-to-rim height | 50mm | Tray sits on tapered HDPE shim strips on the container floor |
 | Fall | 1:200 **Yd-only** (10mm over 2,200mm, far rim → near rim); level across X | Level-across-X keeps the full-width spray beam level so it clears the walkway arms; lateral drainage is off the surface via the near-rim gutter |
@@ -118,7 +118,7 @@ folded around the sump pickup tube ([Operating Manual §0.5](operating-manual.md
 ### 2.6 Permanent Installation
 
 The processing tray is permanently installed. The two panels are positioned between the film plane
-rails and joined at the center seam by a **~40mm lap** — the uphill panel laps *over* the
+rails and joined at the center seam by a **41mm lap** (bolt row 20mm in from the over-panel edge) — the uphill panel laps *over* the
 downhill one (shingle-oriented) so water sheets down over the step without damming on the
 sloped floor — bedded in silicone and bolted with 12× M6×16 + serrated flange nuts on the
 underside, with a silicone bead along the top lap edge. The P-04 suction pickup sits in the
@@ -133,7 +133,7 @@ The drainage geometry is set by one requirement chain:
 
 1. **The spray nozzles run the full print width.** They are 90° down-jets firing *down* onto the
    print, and the walkway grate sits *above* the beam — so there is no reason to stop the jets at
-   the open zone. The beam therefore spans the full tray width (X=310–4,599).
+   the open zone. The beam therefore spans the full tray width (X=310–4,598).
 2. **A full-width beam that rides the tray floor must stay level across X.** The beam is rigid and
    its wheels ride the floor. If the floor slopes across X (a dual-axis fall to one corner), the
    beam's far end rides up ~24mm into the *level* walkway support arms. So the surface **falls in Yd
@@ -169,7 +169,7 @@ first wash, clean Blue for the rest. The operator slides the bar along the tray,
 
 ![Sheet 1 — Gantry Elevation](assets/spray-bar-sheet1.png)
 
-The beam spans <!-- BEGIN fact:spray_beam_span_mm -->4,289<!-- END fact:spray_beam_span_mm -->mm between the inner edges of the left and right walkways, extending under the walkway grating at each end. At each end, a
+The beam spans <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm between the inner edges of the left and right walkways, extending under the walkway grating at each end. At each end, a
 two-wheel carriage rolls on the processing tray floor beneath the grating. A 3/4" LDPE irrigation poly pipe clipped to the beam's inboard side face serves as the
 spray manifold — the supply hose feeds it at its center through a single barbed inlet tee by
 the ball joint. The 3/4" bore is far larger than the 3.5 GPM flow demands, so pressure holds
@@ -192,7 +192,7 @@ manifold and spray straight down, at 100mm pitch along the beam.
 
 | Component | Specification | Qty | Purpose |
 |-----------|--------------|-----|---------|
-| Beam | 304 SS 1½×1½×0.062in square tube, <!-- BEGIN fact:spray_beam_span_mm -->4,289<!-- END fact:spray_beam_span_mm -->mm long (single 17ft4in length, no weld); ~12mm pre-camber | 1 | Full-width structural beam; carries the side manifold |
+| Beam | 304 SS 1½×1½×0.062in square tube, <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm long (single 17ft4in length, no weld); ~12mm pre-camber | 1 | Full-width structural beam; carries the side manifold |
 | Side spray manifold | 3/4" LDPE irrigation poly pipe (OD 25mm, ID 19mm) | 1 | Water distribution; clipped to the beam's inboard side face |
 | 90° down-jets | DIG 110B barbed saddle-tee inlet, irrigation-type, 90° cone (spray straight down) | <!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_count --> | Side-tapped into the manifold, spray straight down (100mm pitch) |
 | Center-feed inlet | 3/4 × 3/4 × 1/2" PVC reducing barbed tee (DripDepot 14683), flex hose → manifold center | 1 | Single feed point at the beam center (the over-bored manifold needs no multi-point distribution) |
@@ -215,7 +215,7 @@ manifold and spray straight down, at 100mm pitch along the beam.
 ### 3.3 Beam / Spray Pipe
 
 The structural beam carries a 3/4" LDPE irrigation poly manifold clipped to its inboard side face. A 304 SS
-square tube (1½×1½×0.062in) spans <!-- BEGIN fact:spray_beam_span_mm -->4,289<!-- END fact:spray_beam_span_mm -->mm — the full tray width (X=310 to X=4,599).
+square tube (1½×1½×0.062in) spans <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm — the full tray width (X=310 to X=4,598).
 
 **Beam properties:**
 
@@ -224,15 +224,15 @@ square tube (1½×1½×0.062in) spans <!-- BEGIN fact:spray_beam_span_mm -->4,28
 | Material | 304 stainless steel |
 | Section | 1½×1½×0.062in (38×38×1.6mm) square tube |
 | Internal bore | ~35×35mm |
-| Span | <!-- BEGIN fact:spray_beam_span_mm -->4,289<!-- END fact:spray_beam_span_mm -->mm (X=310 to X=4,599, the full tray width) |
+| Span | <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm (X=310 to X=4,598, the full tray width) |
 | Second moment of area (I) | 51,300mm⁴ |
 | Cross-sectional area | 241mm² |
 | Linear mass (beam only) | 1.93 kg/m |
-| Beam mass (<!-- BEGIN fact:spray_beam_span_mm -->4,289<!-- END fact:spray_beam_span_mm -->mm) | 8.5 kg |
+| Beam mass (<!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm) | 8.5 kg |
 | Bending stiffness (EI) | 9.9×10⁹ N·mm² |
 | Pre-camber | ~12mm up at mid-span (offsets the wet self-weight sag, L/378, so the beam runs flat under load) |
 
-**Sourcing:** A **single 17 ft 4 in (5,283mm)** length of 304-SS 1½×1½×0.062in square tube (Metals Depot) spans the full-width <!-- BEGIN fact:spray_beam_span_mm -->4,289<!-- END fact:spray_beam_span_mm -->mm beam with margin — **no butt weld, no splice** (§3.8).
+**Sourcing:** A **single 17 ft 4 in (5,283mm)** length of 304-SS 1½×1½×0.062in square tube (Metals Depot) spans the full-width <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm beam with margin — **no butt weld, no splice** (§3.8).
 
 **Spray nozzles:**
 
@@ -263,7 +263,7 @@ seal; the SS beam is purely structural.
   at the beam center, connecting the flex supply hose to the poly pipe bore; the
   over-bored 3/4" manifold distributes the supply evenly along the pipe with no
   multi-point feeding needed.
-- **Both ends (X=310 and X=4,599, the beam ends):** LDPE fold-back with retainer clip — fully sealed.
+- **Both ends (X=310 and X=4,598, the beam ends):** LDPE fold-back with retainer clip — fully sealed.
 
 The full-length station layout (cut length, nozzle and feed-tee pitch, carriage-clamp and ball-joint stations) is Sheet 9 in [Appendix A](#appendix-a-fabrication-drawings).
 
@@ -408,7 +408,7 @@ top and bottom.
 
 ### 3.7 Structural Analysis
 
-**Loading (simply supported, uniform distributed load across <!-- BEGIN fact:spray_beam_span_mm -->4,289<!-- END fact:spray_beam_span_mm -->mm span):**
+**Loading (simply supported, uniform distributed load across <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm span):**
 
 | Component | Linear mass (kg/m) | Linear weight (N/m) |
 |-----------|-------------------|---------------------|
@@ -417,7 +417,7 @@ top and bottom.
 | Water in manifold (19mm ID bore) | 0.283 | 2.78 |
 | **Total UDL** | **2.406** | **23.60** |
 
-Water volume in the manifold: π × 9.5² × 4,289 = 1.22 L (1.22 kg), carried in the LDPE
+Water volume in the manifold: π × 9.5² × 4,288 = 1.22 L (1.22 kg), carried in the LDPE
 manifold, not the beam.
 
 **Deflection — δ = 5wL⁴ / 384EI, E = 193,000 MPa (304 SS), I = 51,300mm⁴:**
@@ -443,8 +443,8 @@ clearance at the supports and the camber applied, the beam runs level under load
 
 | Component | Mass (kg) |
 |-----------|-----------|
-| Beam (1½×1½×0.062in 304 SS × <!-- BEGIN fact:spray_beam_span_mm -->4,289<!-- END fact:spray_beam_span_mm -->mm) | 8.5 |
-| LDPE manifold (OD 25mm × <!-- BEGIN fact:spray_beam_span_mm -->4,289<!-- END fact:spray_beam_span_mm -->mm) | 0.74 |
+| Beam (1½×1½×0.062in 304 SS × <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm) | 8.5 |
+| LDPE manifold (OD 25mm × <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm) | 0.74 |
 | Water in manifold | 1.22 |
 | Carriage plates (2×) | 0.35 |
 | Wheel assemblies (4× Ø32 wheel + axle + 8 saddle clamps) | 0.45 |
@@ -459,7 +459,7 @@ The assembly mass is carried into the walkway/CG budget in [Weight Distribution]
 ### 3.8 Beam — Single Length, No Splice
 
 The beam is a **single 17 ft 4 in (5,283mm) length** of 1½×1½×0.062in 304-SS square tube — it
-spans the full 4,289mm width with margin, so there is **no butt weld and no splice**. A joint at
+spans the full 4,288mm width with margin, so there is **no butt weld and no splice**. A joint at
 mid-span would sit at the point of maximum bending moment. The **~12mm pre-camber**
 is set over the full length in the fabrication jig.
 
@@ -487,7 +487,7 @@ flow regardless of its distance from the inlet, with no multi-point feeding need
 straight down** — chosen over a flat-fan/180° pattern so the wash lands on the print rather
 than spraying sideways (180°) or up and away (360°), which wastes water and wets the container.
 A 90° cone at the ~50mm nozzle height footprints ~100mm, so the nozzles sit at 100mm pitch
-(<!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_count --> across the full beam width) for edge-to-edge coverage along the <!-- BEGIN fact:spray_beam_span_mm -->4,289<!-- END fact:spray_beam_span_mm -->mm beam span; the traverse sweeps the other axis.
+(<!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_count --> across the full beam width) for edge-to-edge coverage along the <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm beam span; the traverse sweeps the other axis.
 
 ### 4.2 Water Connection
 

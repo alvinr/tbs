@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import IBC_FRONT_BAR_W, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
+from tbs_constants import IBC_FRONT_BAR_W, IBC_FOOT_BOLT_EDGE, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -39,6 +39,12 @@ EQT     = ov.EQPANEL_T                    # 18mm ply
 # (not on the floor); the front rail is narrowed + flush with the front uprights' +X face.
 FRAME_BASE_Z  = ov.FLOOR_PLATE_T + ov.IBC_FOOT_PLATE_T          # 20 — upright/rail base Z
 FRONT_RAIL_CX = FRONT_X + S - ov.IBC_FRONT_RAIL_W / 2           # 4694.8 — narrowed front-rail center
+# Ring rails butt between the 2in uprights, so the clear span is fractional; the CUT is whole mm and the
+# sub-mm remainder closes in the end welds (centered — half each end).
+RAIL_YD_L = math.floor((YD_FAR - S) - (YD_NEAR + S))            # 168 — Yd ring rail (clear 168.4)
+RAIL_X_L  = math.floor(BACK_X - (FRONT_X + S))                  # 399 — X ring rail (clear 399.2)
+RAIL_YD_Y0 = YD_NEAR + S + ((YD_FAR - S) - (YD_NEAR + S) - RAIL_YD_L) / 2
+RAIL_X_X0  = FRONT_X + S + (BACK_X - (FRONT_X + S) - RAIL_X_L) / 2
 C_BOLT  = "#3A3A42"
 C_HANDLE = "#C0202A"                      # red diverter handle
 C_SPOUT = "#3C3F44"                       # dark-gray Sch80 PVC sample spout
@@ -216,12 +222,12 @@ def frame(part="all", brackets=True):
                 # −X of the rail face — there is no low Z50 crossing.
                 front_bot = rz == base and ux == FRONT_X
                 rx, rw, rh = (front_rail_cx - ov.IBC_FRONT_RAIL_W / 2, ov.IBC_FRONT_RAIL_W, ov.IBC_FRONT_RAIL_H) if front_bot else (ux, S, S)
-                p.append(draw.ruby_box("Frame rail (Yd)", rx, YD_NEAR + S, rz, rw, (YD_FAR - S) - (YD_NEAR + S), rh, color=draw.C_STEEL))
+                p.append(draw.ruby_box("Frame rail (Yd)", rx, RAIL_YD_Y0, rz, rw, RAIL_YD_L, rh, color=draw.C_STEEL))
             for yd in up_yds:
-                p.append(draw.ruby_box("Frame rail (X)", FRONT_X + S, yd, rz, BACK_X - (FRONT_X + S), S, S, color=draw.C_STEEL))
+                p.append(draw.ruby_box("Frame rail (X)", RAIL_X_X0, yd, rz, RAIL_X_L, S, S, color=draw.C_STEEL))
     if posts:
         # Floor feet: each upright stands on a foot plate that runs from its outer (tote-side) face INBOARD
-        # only — a corridor-side tab (IBC_FOOT_TAB) carries the 2× M12 into the sub-plate's tapped bosses, so
+        # only — its corridor-side tab carries the 2× M12 into the sub-plate's tapped bosses, so
         # neither plate reaches under a bottom-tote pallet.  The FRONT feet shift +X (IBC_FRONT_FOOT_DX) to
         # clear the processing-tray basin.  The sub-plate spans the corridor between the uprights' outer faces
         # and self-taps into the cross-members (FA1 — winged TEKs are a container-dependent fab detail, drawn
@@ -232,7 +238,7 @@ def frame(part="all", brackets=True):
             cx = ux + S / 2 + (ov.IBC_FRONT_FOOT_DX if ux == FRONT_X else 0.0)
             for yd, sy in ((YD_NEAR, +1), (YD_FAR, -1)):
                 y0 = yd if sy > 0 else yd - fd
-                feet.append((cx - fp / 2, y0, yd + sy * (S + ov.IBC_FOOT_TAB / 2)))
+                feet.append((cx - fp / 2, y0, yd + sy * (fd - IBC_FOOT_BOLT_EDGE)))
         sx0 = min(f[0] for f in feet)
         sx1 = max(f[0] for f in feet) + fp + 30
         p.append(draw.ruby_box("Floor-anchor sub-plate", sx0, YD_NEAR, 0, sx1 - sx0, YD_FAR - YD_NEAR, pt, color=draw.C_STEEL))
@@ -317,8 +323,8 @@ def tote_restraint():
         for bz in bar_zs:                  # 8 identical hangers — one per bar
             ht, dep = hp_t, 70             # inside-plate thickness · L-cleat seat end, from the wall face
             bolt_lo = bz - 61             # bottom bolt: 50mm clear GAP below the seat (seat = bz-4..bz)
-            bolt_hi = bz + S + 57          # top bolt: ≥50mm clear GAP above the bar top (bz + bar_h); the pattern spans an S-tall window, so the plates stay 60×205
-            plate_z0 = bolt_lo - 18        # plate spans both bolts + edge margin (~191mm tall)
+            bolt_hi = bz + bar_h + 58      # top bolt: ≥50mm clear GAP above the bar top (bz + bar_h) → 169 pitch, 60×205 plates
+            plate_z0 = bolt_lo - 18        # plate spans both bolts + 18mm edge margin each end
             ext_ph = (bolt_hi + 18) - plate_z0
             p_y = wall_yd if din > 0 else wall_yd - ht
             s_y = wall_yd + ht if din > 0 else wall_yd - dep   # the L starts at the inside plate's face (welded W5), not the wall
@@ -1077,7 +1083,7 @@ IBC3_TEE = (4835, PORT_TURN_YD_IN, ov.IBC_PALLET_H + 140)   # (4835,1080,290) �
 # suction valve (they operate together): +X of the BV riser, level with BV-02 / BV-07, clear of their handles (which close toward −X).
 from tbs_constants import (DSW_BOX_W as DSW_W, DSW_BOX_H as DSW_H, DSW_BOX_D as DSW_D, TOGGLE_BUSH_D, TOGGLE_BUSH_L,
                            TOGGLE_D, TOGGLE_L, DSW_GLAND_OD, DSW_GLAND_L, DSW_GLAND_INSET)
-DSW_X = 4810                                           # box −X edge (clear of the BV riser P-clip X4799; pump bodies start X4953)
+DSW_X = SB_X0 + 86                                     # box −X edge, 86 from the near-upper board's −X edge (clear of the BV riser P-clip X4799; pump bodies start X4953)
 DSW_Z0 = {"P-05": 1380, "P-03": 1765}                  # box bottom Z — level with BV-02 (Z1417) / BV-07 (Z1792)
 # Both cables enter through the two bottom-face glands; the one that runs HIGHER under the box takes the +X gland, so the two
 # never cross. P-05's line arrives from above (upper), P-03's from below (lower).
@@ -1275,7 +1281,8 @@ def board_cutouts(side):
                     break
             if merged:
                 break
-    return win
+    # routed to whole mm from the board's −X edge + its bottom, rounded outward so the valve clearance is kept
+    return [(x0 + math.floor(a - x0), x0 + math.ceil(b - x0), math.floor(c), math.ceil(d)) for a, b, c, d in win]
 
 
 def lower_spine(part="all"):

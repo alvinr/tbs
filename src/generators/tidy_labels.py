@@ -79,7 +79,7 @@ UNIT_RE = re.compile(r"(mm|cm|°|deg|m²|mm²|²|kg)")
 RANGE_RE = re.compile(r"\s*\((?:X|Yd|Z)=[^)]*\)(?=[\"'])")
 # a dim label we should NOT flag as unit-less — conventional diameter (Ø), a multi-dim/thread
 # spec (×), or a coordinate/station reference (X= / Yd= / Z=). Those legitimately omit "mm".
-NOUNIT_SKIP_RE = re.compile(r"Ø|×|\bX=|\bYd=|\bZ=")
+NOUNIT_SKIP_RE = re.compile(r"Ø|×|\bX=|\bYd=|\bZ=|\bfmt_(?:dia|stock|in)\(")
 # a label whose FIRST token is a measured value — a bare number (opt. ~ / decimals) or a single
 # f-expr — captured so we can insert "mm" right after it: f?  quote  value  rest…quote
 LEADING_VAL_RE = re.compile(r"""^(f?)(["'])(~?\d[\d.]*|\{[^{}]*\})(.*)\2$""", re.S)

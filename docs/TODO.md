@@ -23,7 +23,6 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 
 - [x] Spray-arm joint (igus GFSM-10-AG-ES, built 2026-12-11): M10×1.5 18-8 SS jam nut = McMaster 90710A125 — *Spray bar*
 
-
 **P3 — Parts + sourcing (desk work)**
 - [ ] Phone/quote items, DEFERRED until ordering (2026-12-11): ECMDI 8in gasketed end cap + 351924A price; Lenox Laser pinhole quote (SS-3/8-DISC ~2150/1500/3000µm); SK Grimes lens-board drilling
 - [ ] Spec sheets: Cary breather (no sheet published — request with the order); spec-sheet audit of every part vs the models. 2026-12-09: 116 parts now link their eng-specs sheet; McMaster sheets are filed under the exact variant number, so a part can be on disk under a sibling number — 2026-12-09 peeked each family file and linked the ones whose dimensions match (7767T236, 7767T761, 8992K797, 8497K273, 8576K232, 6775T373, 14835A33, 74405T126). McMaster complete; 7467A36 + 1086N12 have no McMaster drawing (catalog spec recorded); Grainger 795M51, 2EYP1, 398ZW9; US Plastic 22136, 22365, 22210, 30754; Snyder 34700795; FM25W-KIT + the 3 cartridges; SKF 6215-2RS, 51118, igus JFM-9095-100; Blue Sea 5005 (MRBF fuse); Renogy 50in tilt mount; IP65 box B08282SQPT; MC4 bulkhead; HitLights LED strip; NEMA inlet; W5320 outlet
@@ -48,7 +47,6 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 **Housekeeping:** brochure `#section-total` link → unpin fpdf2 · delete `.venv-py39` · remove dead legacy water branches (`_side_entry`, `BROWN_TAP`, …)
 
 ---
-
 
 ## Report restructure follow-ups (2026-12-14) — open items the cleanup couldn't settle without a decision or a constant/3D change
 - [x] (2026-12-14, gated) IBC `ibc_frame_cutlist.py` is stale (feeds the report's cutlist block + frame Sheet 7): upright 2,268/2,284 vs 3D 2,260 (foot on the 8mm sub-plate); foot plate still 150×150 4×Ø12 (should be 150×100.8×12, 2×Ø14 at 100mm); "Wall joist hanger" row still Simpson U-pocket (now 4mm inside plate + 8mm L-cleat); missing the 8 wall-end L-cleats (16 total — parts.py says "confirm 8 vs 16"), the sub-plate, 12 side-panel L-brackets, 4 ribbon cross-beams.
@@ -118,25 +116,6 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
       (X/Z take-up split indeterminate).
 - [x] Rebuild 3D + sheets + BOM; motion check PASS (2026-12-12).
 
-## 🌀 Ventilation fans → Orion OD172SAP-12HB (2026-11-30)
-The energy model, parts list (Digi-Key), ventilation + electrical reports and diagrams now carry the Orion OD172SAP-12HB (12V DC, 1.9 A / 22.8 W, 230 CFM, 2-lead, no speed control).
-- [x] Datasheet confirmed (eng-specs/OD172SAP.pdf, 2026-11-30): 23.0 W input, 1.90 A, 230 CFM, 0.77in H₂O, 172 × 150 × 51mm, 8× Ø4.3 holes, venturi Ø144.5, 1.8 lb. `FAN_DRAW_W` = 23.0 W. Price still the Digi-Key search figure — confirm at order.
-- [x] (DONE 2026-11-30 — source, 2D, and electrical/lighttrap/overview/construction re-sent, saved, uploaded) Geometry: the fan frame is 172 × 150 × 51mm, not the modeled 150 × 150 × 50 (`FAN_DIAM` / `FAN_BODY_D`). Update the fan bodies, mounting cut-outs and the 150mm round-duct adapter in the 3D models (overview, lighttrap, electrical, construction) and the ventilation / hinged-panel / cut-sheet 2D — a model cascade — datasheet now confirmed; awaiting the go to start.
-- [x] The ventilation report's ~14 air changes per hour rests on ~200 CFM through-flow; re-check against the datasheet's fan curve at the duct + baffle pressure drop. (2026-12-04: ~125–165 CFM with 6in louvers; louvers → 8in, 150–180 CFM / 10–12 ACH.)
-- [x] (880f5364: 280mm square, 7 slats, in the shared fan_duct builder; every model re-sent since) 3D louvre grille (electrical/overview models) is drawn 130mm tall, not the 8in (~280mm) grille; resize on the next electrical-model send.
-
-## 🔩 film-plane-mechanism.skp — open bolt flags (2026-11-30) — closed
-The `--bolts` pass on the live film-plane-mechanism model shows 6 open advisory flags (the same before and after the 2026-11-30 checker changes). Triage each: fix, or sanction in `_SANCTIONED_BOLT` with a reason.
-- [x] 4× Frame-corner bolt (the whole-plane Tilt/Swing demo copies, e.g. "(293,160)"): edge 4.8mm < 9mm in the Output stub 3/8. The stub is a shaft (a mechanism part), not a gripped plate, so this is likely a sanction (or add "stub" to `_MECH_KEYS`).
-- [x] 2× FP combined beam TEK screw (near/far) at X4553: shank 55mm past the grip. The context here may lack the beam it screws into; check against overview, where it reads clean.
-
-## 🧭 overview.skp — interference-check findings outside the water panel (2026-11-30) — closed
-The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows overview-only findings that the water-only report never covered. None comes from the cascade; each needs a decision before it is fixed:
-- [x] 7 cable butt corners with no bend: PV− pigtail/feed, both PV cords at the array, and the Circuit D / F ceiling spine → drop corners.
-- [x] BV-04 (chem tap isolation) closed-handle sweep hits the deployed Chem Shelf board and its end lip.
-- [x] The E-stop parallel link passes through the EP box shroud (right) and the E-stop trip line (8mm).
-- [x] 11 overview label tips sit off their part (12V DIST BLOCK 737mm off, CHEMISTRY SHELF 110mm, 3-STAGE FILTER SKID 76mm, IBC WATER STORAGE 64mm, …).
-
 ## 📑 Parts spec-sheet audit + real-dimension impact (2026-11-27)
 - [x] **Breather 4 psi vs tote collapse/bulge (2026-11-28):** closed 2026-12-04 — breathers changed to 4× Cary 26BX34 (2in NPS low profile, polypropylene, Viton), ordered preset 1.0 psi pressure / 0.5 psi vacuum, inside the ≤2 psi / ≤0.5 psi band from the 2026-11-26 vent research; no spare. Original item: the Cary 26WA46 breathers only exhale at 4.0 psi, so every fill pressurizes the tote toward 4 psi, and a pump draw-down pulls a vacuum until the (unpublished) vacuum setting opens. Research what a 1000L composite IBC (Schütz MX 1000) tolerates in pressure and vacuum — bottle bulge/collapse limits, the UN hydraulic test pressure — and whether the X1 fill pump can push against 4 psi. Pick a lower-setting vent if the margin is thin.
 - [ ] **Spec sheets: Cary 26BX34 breather + 2in NPSL locknut (2026-11-28; vent changed 2026-12-04):** Cary publishes no spec sheet for the 26BX34 (checked 2026-12-04) — request the drawing from Cary when ordering (state the 1.0 psi preset on the order) and the drawing for the locknut (ibc-breather-locknut, firmed 2026-11-30 as McMaster 3185K117), and save both to eng-specs. From them confirm body height/Ø, flange/gasket Ø, thread gender and usable thread length (it must pass the bottle wall plus the locknut) and the vacuum setting; check the body fits the ~100mm under the upper pallet deck on IBC-3/IBC-4. Then firm both parts in parts.py and model the vent body (only the 2-1/2in hole is drawn).
@@ -158,14 +137,6 @@ The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows
 - [x] **Tote-top hoses with unsupported spans (2026-12-09, span_allowlist.txt):** X1 fill → IBC-1 cap, Fill tee → IBC-2 cap (over the top totes, Z2346) and DV-01 recycle → IBC-3 cap, Waste merge → IBC-4 cap (in the gap between stacked totes, Z1108) run 560–660mm clear of any solid. Clip them to the tote cage / top bars or re-route, then drop them from the allowlist. — **Accepted as-is 2026-12-11.**
 - [ ] **Placeholder audit (2026-12-08):** group A redrawn from drawings on file (MPPT, 981ASL channel, 4596K437 bushing, 6515N11 ears; the 5535K44 dust cap already was). E-stops resolved 2026-12-09 (McMaster 6741K41, interior on a steel plate). Still open: battery resolved 2026-12-09 (2× Renogy Mini side by side, manual on file); IBC sub-dimensions (the Graf 874720 sketch gives only L/B/H, Ø150 fill and Ø48 outlet; its details aren't to scale — its own Ø48 callout scales to ~80mm); the group B electrical/ventilation/water parts.
 - [ ] **Impact analysis — real dimensions in 2D + 3D:** for each part whose modeled size is a placeholder or estimate, find every model (`dependencies.yml` / `lint.py --cascade`) and 2D sheet that draws it, and what moves when the real dimensions go in (clearances, pipe routes, clip positions, cut sheets). Rank by risk (e.g. anything near the film-plane envelope or the corridor mouth first).
-
-## 💲 Hand-typed money — worklist (2026-11-20)
-
-- [x] Work the `lint.py` warning *hand-typed $ that equals a cost-model value* (~20 hits): each one
-  is either a stale restatement (e.g. the $1,250 Lean run cost in process-comparison / master list,
-  now $1,230) or a coincidence. Convert the real ones to costing placeholders, and lower
-  `_MONEY_RAW_BASELINE` as each doc's count drops. Done 2026-11-20: stale ones placeholdered (tier run costs, Lean chemistry, per-print, tray, 2nd battery pack); coincidences listed in `lint.py` `_MONEY_COINCIDENCE`; warning clean.
-- [x] Cost breakdown §9: the summary row is now computed from all its lines (CDL + permits), 2026-11-20.
 
 ## 🐍 Python environment (switched to Homebrew 3.14 venv, 2026-11-20)
 
@@ -193,14 +164,6 @@ The first full `check_interference.py overview` run (PUMP_PIPE_OD cascade) shows
     bottom) over the wiring, about as deep as the old open wiring. Electrical Sheets 6/8/9 redrawn.
   - Parked by decision (2026-12-08): the wall backing plates + bolt heads, the transport-stay plate, the Fan A
     grille (+5mm) and the cooler duct stub (+7mm).
-
-## 🔩 Light-trap pivot plate — clashes (2026-11-24)
-
-- [x] **Pivot plate → sub-plate bolt (M12) inside the tray exclusion zone** — false alarm: the checker's tray box was the stale X170; now from `PROC_TRAY_*` (2026-11-24).
-- [x] **Apron vs floor sub-plate** — the sub-plate (X0, anchored on the door sill) ran through the apron base; the base is now notched 8mm to sit on it (2026-11-25).
-- [x] **Pivot plate → sub-plate bolt (M12) pierces no structural member** — the overview `--bolts` pass flags it FLOATING at (115, 2,242, 18) (2026-11-30). **Done 2026-11-30:** the bolts run through the 20mm plate into the tapped 8mm sub-plate (kept, confirmed), and the checker now counts both plates as gripped members.
-- [x] **Pivot plate to processing tray distance** — plate 200→170mm, 20mm off the tray (2026-11-24).
-- [x] **Bottom IBC pallets sit on the corridor-frame feet** — the new floor sub-plate check flags it: the frame's sub-plate (Yd 966–1,396) and foot plates (Yd 996–1,146 / 1,216–1,366, bolt heads to Z29) reach 80mm / 50mm under the IBC-3 and IBC-4 pallets (Yd ≤1,046 / ≥1,316), which are drawn on the floor at Z0. Decide: pull the plate + feet inside the corridor, or raise the totes. **Done 2026-11-25:** feet and sub-plate are corridor-only. Each foot (150×101×12) runs from its upright's tote-side face inboard, and its 50mm corridor-side tab carries 2× M12. The sub-plate spans only Yd 1,046–1,316 (X 4,634–5,234). Live check: 0 sub-plate penetrations.
 
 ## 📏 Measure a supplied IBC tote (2026-11-24)
 
@@ -323,50 +286,15 @@ Deferred until after the editorial review: it reworks the water system and plumb
 ## 🏷️ SketchUp file metadata — set Author on every .skp (2026-11-21)
 - The .skp files carry an Author field that is currently unset. Set it on all 11 models from the generators (the same place name/description are force-stamped on `--send`), so it survives a regen. Check whether SketchUp persists it across save → reopen (name/description do not; see the Sketchfab notes) before relying on it.
 
-## 🔩 Front plate → wall adapter (2026-11-21) — closed
-- ~~Source the mount bolts~~ — DONE 2026-11-21: McMaster 92314A669 M6×25, $11.11/50.
-- ~~Source the O-ring~~ — DONE 2026-11-21: McMaster 93125K132, 170 ID × 2.5mm 70A, $10.56/5.
-- ~~3D vs 2D mounting side~~ — DONE 2026-11-21: interior (adapter welded to the interior crests); overview `pinhole_assembly()` moved inside, stale 100×100 mount plate removed. Re-send overview + construction (water done).
-- ~~Bolt length single-sourced~~ — DONE 2026-11-21: `PDH_MOUNT_BOLT_L` / `PDH_MOUNT_WASHER_T` / `PDH_MOUNT_ENGAGE` in tbs_constants (an assert fails the build if the thread in the adapter drops below 0.8·D or passes the wall face); the Sheet 3 label, the parts spec and the 3D bolts (`ruby_bolt` shank + socket head + washer) all read them, so `--bolts` now audits the grip.
-
 ## 🧹 Generated .rb files are transitory — clear out what's left (2026-11-21)
 - Generated SketchUp `.rb` scripts are build artifacts: `src/models/*.rb` is gitignored and `dependencies.yml` `source_hash` is the drift tripwire. One `.rb` is still tracked: `src/models/archive/right-cantilever-study.rb` (a frozen historical study with no generator). Decide: delete it (git history keeps it) or keep it as an archived record; if deleted, drop the `archive/*.rb` exception note in `.gitignore`.
 - The working tree also accumulates the untracked regenerated `src/models/*.rb` (several MB each); consider writing them to the scratch/temp area instead of `src/models/` so they never sit in the repo tree.
-
-## 🧲 Muslin mounting — magnets (2026-11-21) — DESIGNED 2026-12-02
-- [x] Design: receptive strip (McMaster 1086N12, rubber + iron oxide, cut to 2in) bonded to the ACM under all four muslin edges; 82 (+8 spare) threaded encased ceramic magnets (McMaster 5819K127, 42mm, powder-coated steel case, M6 stud, 21 lbf) at 150mm, each with a plastic knob. Clamps + HDPE filler removed. Report, Operating Manual, Sheet 6 + layout + Sheet 7, parts, costing, weight updated. Print border (~40mm, magnet marks) accepted 2026-12-02.
-- [x] **Knob:** McMaster 65035K26 two-arm knob, M6 × 1 blind thread 12mm deep, $1.80 (2026-12-02).
 
 ## 🚰 End-wall ports
 
 - [x] **Energy model: tote pump-out assumes gravity drain that the design doesn't have.** `calculate_energy_budget.py` (`DRAIN_RESIDUAL_L = 120`, "gravity-drains through its low Z=200mm port") and Daily Consumption §6 assume each tote gravity-drains and the pump lifts only ~120 L. X3/X4 sit at 1,502/1,620mm, above the bottom-tier totes, so P-05/P-03 pump the whole contents (~622 L per tote over a run; 555/690 L with the dichromate option). The report's own "worst case" (~45 min/tote, ~94 Wh) is the real case. Fix: drive the volume from `COLLECTION_FILL_L` (and the dichromate split), drop the gravity wording, re-inject the energy blocks. Done 2026-11-20: pumped volume = RECOVERED_L (622 L per tote), 115 Wh per dump run.
 - [x] (2026-12-08: closed — the ports now sit in a welded recess box inside the ISO envelope; decided no cover) Lockable steel cover box over the X1/X3/X4 end-wall ports — shields the dust caps from weather, tampering and transport knocks without putting a valve outside (decided 2026-11-20: no external ball valves; X3/X4 isolation is BV-02/BV-07 + caps). Design (stays inside the end-frame/corner-casting envelope), parts, cost.
 - [ ] Confirm the 2" camlock dust-cap SKU (registry `camlock-dust-cap-2in`, SKU pending, $6–15 ea est).
-
-## 📐 Layout diagrams
-
-- [x] `container-floorplan.png` + `line-of-sight.png` draw the fold-down chemistry prep shelf on the pinhole wall (X≤1,780, Yd≤225 deployed); the Equipment Layout report now lists it in that zone. Needs a generator change (ask first).
-
-## 🧪 Wash-water classification — open checks (2026-11-20)
-
-- [x] **T5 — wash water, one-time check:** moved 2026-12-03 to *Before the first deployment* (needs the built system run; bench test optional).
-- [x] **T7 — Brown chromium under the dichromate option.** Closed 2026-11-29: dichromate dropped from
-  the design; it is Alternative Process trial A2 ([alternative-process.md](alternative-process.md) §8).
-- [x] **Lab quotes for T5:** moved 2026-12-03 to *Before the first deployment*.
-- [x] **California episodic-generation rule / full-mass counting.** Closed 2026-11-29 for the design:
-  they bear only on a hazardous wash water, i.e. the Alternative Process, where they stay recorded as
-  unconfirmed (alternative-process.md §4.3).
-- [x] **Sensitizer working volume aligned to the computed 2.2 L** (`SENSITIZER_L_PER_PRINT`; Part A/B 1.1 L each) across the manual and master list (2026-11-20).
-
-## 🚰 X3/X4 drain ports vs gravity drain — energy budget (2026-11-19)
-
-- [x] **Decide the X3/X4 end-wall port heights for a gravity drain.** DECIDED 2026-12-03: fully pumped
-  drains; the ports stay where the P-05 / P-03 discharge runs put them. The totes can never drain fully by
-  gravity, so the pump is needed to finish every drain; the on-site emptying logistics are unknown, so the
-  pump is assumed to run; a gravity assist would need the ports and routing changed significantly.
-  Rationale recorded in Water System Report §7.
-- [x] **Energy budget follows that decision.** `calculate_energy_budget.py` already pumps the full
-  volume per tote (Daily Consumption report §6); no change needed.
 
 ## 🏷️ parts.py — tag each part with a layout ZONE, add a zone filter to the BOM page (2026-11-18)
 
@@ -424,67 +352,6 @@ Every water-pipe P-clip now sits on a ply-offcut block with the pipe >= 18mm off
   — ratcheted in `pipe_elbow_allowlist.txt` (`ply:` lines); fix in the electrical pass.
 
 ---
-
-## 🎨 water.skp — DV-01 recycle leg drawn BLUE (should be Brown) (2026-11-18) — closed
-
-The routing is correct (DV-01 → IBC-3 Brown buffer on a pH pass, → IBC-4 Black on a fail, per
-water-system-sheet1), but the **recycle leg is colored `draw.C_BLUE`**, and it climbs the FAR support
-board beside IBC-4 before crossing the corridor into IBC-3's corridor face. The result reads as a blue
-pipe running from DV-01 into IBC-4. Filtered used water bound for the Brown buffer is Brown-circuit.
-
-- [x] `generate_pinhole_water_panel.py` (`cp._side_entry(... "DV-01 recycle -> IBC-3 (buffer)" ...)`):
-  recolor the leg to the Brown-circuit pipe color (add a shared `C_BROWN` to `tbs_draw.py` if none
-  exists — 2D uses `#8B5E3C`); regenerate → `--send` into water.skp → save → `push_sketchfab.py water`.
-- [x] Recolored in water.skp (2026-11-18).
-- [x] Re-send the other models that reuse this leg (and the color pass) — **spraybar, ibc-stack,
-  construction, overview** — done in the 2026-11-30 cascade (all 11 models re-sent, saved, committed).
-- [x] Pipe-color convention applied to 3D (water/corridor/spraybar) + 2D (17 sheets); lint GATE added (2026-11-18).
-- [x] (2026-11-19 — redrawn) **ibc-stacking Sheet 5 still draws the retired topology** — "FILTER RETURN → IBC-2 SIDE-ENTRY
-  (recycle to Blue)" + note 11 (recolored Brown, not redrawn). Redraw: DV-01 recycle → IBC-3.
-- [x] CV-2 / CV-3 on the two waste legs into the IBC-4 merge — schematic was right; added to the 3D, BOM and reports (2026-11-18). Spine views A/B + pinhole-wall elevation still need the CV marks (with the spine redraw above).
-- [x] X1 4-way cross → TEE in `generate_corridor_water_panel.py` + BOM (cross-100 → 4th tee-100, −$4) (2026-11-18).
-- [x] (2026-11-19 — redrawn from the 3D; §3.2 caveat dropped) **panel-spine-view-a/b (`generate_panel_layout.py`) still draw the retired DV-01 BLUE-RECYCLE riser
-  up the spine into the "X1 FILL CROSS (4-way)"** (`RX_BLUE` lane, the leader label, notes 4/8/9) and
-  note 7 says the pumps "run one at a time" (they don't — C1/C2). Redraw View A with DV-01 recycle →
-  IBC-3 per the 3D, relabel the X1 fitting a tee, and drop the "pending topology update" caveat in
-  plumbing-report §3.2.
-
----
-
-## 🔧 Light-trap PULL-OUT corner apron — cascade from the Sheet 16 redesign (2026-11-05)
-
-Sheet 16 draws the **pull-out corner apron** (fixed full-width base + removable corner strips, 1590A13 draw latches, leaf lip cleat, strapped stow) — it REPLACES the fold-down apron. The 2D + procurement + report + 3D-source are committed; only the SketchUp save + Sketchfab push of the latch change remain:
-
-- [x] **Apron latch → draw latch, with an exterior batten-pair top clamp.** *DONE 2026-11-06.* Changed the apron latch from the heavy-duty 1619A74 cam latch to a **McMaster 1590A13 surface-mounted draw latch**, **4 per strip**: 2 bottom (interior, one at each strip END, strip↔base, draw DOWN onto the chamfer) + **2 exterior SPAN latches** (one at each strip END) that bridge the leaf lip batten **B1** and a **new strip batten B2** (coplanar, on the strip's exterior face) on the **door side**, drawing the strip UP to the leaf/lip. 8 installed, one 10-pack $9.85 (panel −$122 → 1195/1282/1368, no change from the batten addition — nests in the SYP offcut). **The span pair replaces an interior top latch that projected into the darkroom and fouled the left lift-out film beam** (X25–145 at the corner; confirmed in the live model). The coplanar battens give the latch a flat common plane with no 105 mm shim and no darkroom reach — verified clear, interference=0. Chamfer kept (the flat-seat attempt was reverted — the chamfer removes fine). Cascaded `parts.py`/`costing.py`/cut-sheets + Sheet 16 (ELEVATION + Section A + Detail F) + `check_interference.py` + manual + report + 3D source (`apron_span_latch` + `Strip batten B2`).
-- [x] **parts.py / costing.py** — retired the piano-hinge/foam/lapping-board/catch lot; added pull-out base + strips + lip cleats (ply) + CSK screws + 4× cam latches + 2× stow straps + 3 m EPDM; reconciled `EXPECTED[panel]`/`grand_total`; injected `master-shopping-list` + `project-cost-breakdown` (commit `f373537d`). **2026-11-05b:** apron latch → reuse 1619A74 ($48–72 est → $122 firm), re-reconciled.
-- [x] **Report** — `hinged-panel-report.md` §5.3/§6 path #3/§7 + Sheet-16 heading rewritten fold-down → pull-out (`f373537d`).
-- [x] **plywood-cut-sheets.md** — apron ply → full-width base + 2 strips + 2 lip cleats; re-nested, still **4 sheets** (50 cuts); generator + PNG + prose updated.
-- [x] **3D model source** — `generate_lighttrap_model.py` rebuilt: fixed full-width base (static) + removable corner strips (hide-on-swing DC child, `swing>0.5`); fold UP/FOLDED states + hinge lapping-board/foam + edge brushes + center baffle retired; DESIGN-CONSTRAINT block rewritten; `check_interference.py` apron exemptions updated; `APRON_IN_L/R`/`APRON_CAGE_GAP` retired. Sent to the live model + verified (base Z0–130 full width; strips Z130–282 at Yd0–653 / 1709–2162).
-- [x] **SketchUp save + Sketchfab** — *DONE 2026-11-06.* `lighttrap` + `overview` + `construction` re-sent, saved, pushed in place (uids a4f73191 / e624e210 / dcc54fb3, same URLs), `manifest --update` → all 11 models current, `.skp` + `dependencies.yml` committed (`b8d522a9`, `71b2b569`). Site + brochure published. (overview/construction were stale from the rail-raise; neither aggregates the apron.)
-- [x] **Strip removal-path kinematics** — *RESOLVED 2026-11-06.* A flat-seat redesign was tried (on a wrong "trapped strip" assessment) and REVERTED — owner confirmed the strip slips out of the 45° chamfer fine; the real change was the latch (cam → draw latch, above), which no longer passes through the strip/lip, so release + lift-out of the chamfer is clean.
-- [x] **Near-stile clearance at Yd0** — *RESOLVED 2026-11-06: NO notch needed.* Verified in the live model: the left door-frame stile (50×20×3) + perimeter EPDM sit exterior of X0, while the near strip (X22–40) and its battens B1/B2 (X4–22) sit interior of X0 — no overlap (clearances: strip 22mm, battens 4mm). The exterior span latch is at Yd99–121 (~50mm clear of the stile's Yd0–50 span). Lift-out moves the strip up/interior, away from the exterior stile; the M10 door anchor (Z294–306) is above the strip top (Z282). Tightest gap = 4mm batten↔stile/EPDM (adequate; the EPDM compresses toward the frame).
-- [x] (2026-12-05: `_prism_xz` and the whole pipe family in `tbs_draw` — pipe, elbow, tee, flex, coil cord, clip run, arc wall — now honor the muted()/ghost context like `ruby_box`; every ghosted construction phase is uniformly ghosted, and water's muted EP context cables fade with it) **construction.skp — apron under the hinge panel ignores the phase-alpha convention (2026-11-13).**
-  Noticed in the live construction model: the light-trap pull-out apron stays **full alpha** (fully opaque)
-  in the subsequent build phases, instead of ghosting/dimming the way the other components do under the
-  construction-sequence phase-alpha rules. Wire the apron's per-phase `alpha=` into the construction DC
-  phasing (`generate_construction_model.py`; the apron is built in `generate_lighttrap_model.py` and reused)
-  so it dims in the phases where it isn't the active build — then re-send + save + Sketchfab-push +
-  `manifest --update` + commit per the model workflow.
-- [x] (2026-12-05: drawn from `left_floor_cantilevers()` with the floor-anchor sub-plate; walkway §5.2 wording tightened — only the grate lifts out) **lighttrap.skp — the left-walkway floor-leg cantilevers are not shown (2026-11-13).** The 5
-  floor-leg cantilever brackets (fixed posts on the floor + arms cantilevering over the tray) that carry the
-  left walkway / drum-exit punch-out sit in the cargo-door zone the lighttrap model covers, but the model
-  doesn't draw them — so the hinge-panel-swing-clears-the-fixed-cantilevers relationship (walkway §5.4:
-  cage underside Z130 passes over the Z115 posts) isn't visible. Add the floor-leg brackets to
-  `generate_lighttrap_model.py` (reuse `generate_walkway_model.py`'s builder if practical) → re-send + save +
-  Sketchfab-push + `manifest --update` + commit. *(Design note to reconcile in walkway §5.2 "Support": the
-  cantilever posts+arms are FIXED — only the grate lifts out; the panel swings over them — so the wording
-  "[the arm] lifts out with the rest of the left walkway" should be tightened to the grate lifting out.)*
-
----
-
-## 📐 electrical-sheet1 — ENERGY SUMMARY is hand-keyed (drifts) (2026-11-16)
-
-- [x] (2026-11-19 — wired to `calculate_energy_budget._energy_values()`; shore-recharge hours still a literal) The Sheet-1 ENERGY SUMMARY block (`summary = [...]` in `draw_sheet1`) hard-codes session Wh / sessions-per-charge / solar-sessions / peak-load with a "update when specs change" comment — it had gone stale (780 Wh / 492 W / 1.5) and was hand-reconciled to 837 Wh / 543 W / 1.4 on 2026-11-16. Wire these to the injected `energy:`/`fact:` values (or a small shared constant) so the diagram can't drift from the report.
 
 ## ⏳ Light-trap parts-quote — pending research (2026-08-24)
 

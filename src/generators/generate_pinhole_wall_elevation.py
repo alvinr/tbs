@@ -18,7 +18,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
 from tbs_constants import PULL_SW_X, C_LEN, C_HGT, PH_X, PH_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_STOW_X, EVAP_W, EVAP_D, EVAP_H, EVAP_STOW_Z, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_W, BA_H_LO, BA_H_HI, BA_D, PUMP_PIPE_OD, PUMP_PIPE_WALL, TAP_X, TAP_Z, SHELF_X_L, SHELF_X_R, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_YD_NEAR, SHELF_DEPTH, PULL_CORD_BOTTOM_Z, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_W, WALKWAY_BRACKET_T, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, CONTAINER_RIB_SPACING, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, SPRAY_BAR_FEED_Z, BV05_X, BV05_Z, BV06_Z, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_EVAP, C_ELEC, C_BATT, C_PINHOLE_EQ, ZONE_R_START, BB_OD, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z, PWP_FILTER_CAP_Z, PWP_SV01_X, PWP_SV01_Z, PWP_SROW_Z0, PWP_SV02_Z, PWP_DV02_Z, PWP_ACC2_X, PWP_ACC2_Z0, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, DIAGRAMS_DIR
-from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_cl, draw_notes, draw_mixed_pipe,
+from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_cl, draw_notes, draw_mixed_pipe, fmt_mm, fmt_dia,
                          draw_pipe_path as _tbs_pipe_path)
 from tbs_title_block import title_block
 from tbs_constants import DIAGRAM_DPI, FONT, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_FITTING, PUMP_YD_SPAN
@@ -321,7 +321,7 @@ duct_r = EVAP_DUCT_D / 2
 ax.add_patch(plt.Circle((sx(EVAP_DUCT_X), sz(EVAP_DUCT_Z)), duct_r,
              fill=True, facecolor=C_DUCT, edgecolor=C_OUT,
              linewidth=1.2, zorder=8, alpha=0.6))
-ax.text(sx(EVAP_DUCT_X), sz(EVAP_DUCT_Z), f"DUCT\nØ{EVAP_DUCT_D}",
+ax.text(sx(EVAP_DUCT_X), sz(EVAP_DUCT_Z), f"DUCT\n{fmt_dia(EVAP_DUCT_D)}",
         ha="center", va="center", fontsize=4.0, color=C_OUT, zorder=9, **FONT)
 leader(ax, sx(EVAP_DUCT_X), sz(EVAP_DUCT_Z - duct_r),
        sx(EVAP_DUCT_X + 100), sz(EVAP_DUCT_Z - 200),
@@ -354,7 +354,7 @@ draw_cl(ax, sx(PH_X), sz(PH_H), ph_r,
 ax.add_patch(plt.Circle((sx(PH_X), sz(PH_H)), ph_r,
              fill=True, facecolor=C_PINHOLE_EQ, edgecolor=C_OUT,
              linewidth=1.2, zorder=8))
-ax.text(sx(PH_X), sz(PH_H - 80), f"PINHOLE\nØ{PH_D}mm",
+ax.text(sx(PH_X), sz(PH_H - 80), f"PINHOLE\nØ{PH_D}",
         ha="center", va="top", fontsize=5, color=C_PINHOLE_EQ,
         zorder=10, **FONT)
 
@@ -585,15 +585,15 @@ rx1 = rx0 - 150  # second, 150mm further right
 
 # Full container height
 draw_dim_v(ax, rx0, sz(0), sz(C_HGT),
-           f"{C_HGT}mm", offset=60, fs=5, right=False)
+           f"{fmt_mm(C_HGT)}", offset=60, fs=5, right=False)
 
 # Walkway deck height
 draw_dim_v(ax, rx1, sz(0), sz(WALKWAY_H),
-           f"{WALKWAY_H}mm", offset=60, fs=5, right=False)
+           f"{fmt_mm(WALKWAY_H)}", offset=60, fs=5, right=False)
 
 # Electrical panel Z range
 draw_dim_v(ax, rx1, sz(EP_H_LO), sz(EP_H_HI),
-           f"{EP_H_HI - EP_H_LO}mm\nEP Height", offset=120, fs=5, right=False)
+           f"{fmt_mm(EP_H_HI - EP_H_LO)}\nEP Height", offset=120, fs=5, right=False)
 
 # Left-side vertical dims (IBC end = X=C_LEN, left in display)
 # With inverted axis, higher X = further left in display
@@ -601,7 +601,7 @@ lx0 = C_LEN + 45
 
 # Pinhole height
 draw_dim_v(ax, lx0, sz(0), sz(PH_H),
-           f"{PH_H}mm\nContainer floor to Pinhole", offset=120, fs=5, right=True)
+           f"{fmt_mm(PH_H)}\nContainer floor to Pinhole", offset=120, fs=5, right=True)
 
 # ── Horizontal dims below floor ─────────────────────────────────────────────
 row1_z = -60     # first dim row, 60mm below floor
@@ -611,20 +611,20 @@ ba_r = BA_X + BA_W
 
 # Duct → EP gap
 draw_dim_h(ax, sx(EVAP_DUCT_X), sx(EP_X), row1_z,
-           f"{EP_X - EVAP_DUCT_X}mm", offset=45, fs=4.5, above=False)
+           f"{fmt_mm(EP_X - EVAP_DUCT_X)}", offset=45, fs=4.5, above=False)
 
 # BAT right → Pinhole
 draw_dim_h(ax, sx(ba_r), sx(PH_X), row1_z,
-           f"{PH_X - ba_r}mm", offset=45, fs=4.5, above=False)
+           f"{fmt_mm(PH_X - ba_r)}", offset=45, fs=4.5, above=False)
 
 # Full container length (below all)
 draw_dim_h(ax, sx(0), sx(C_LEN), row2_z,
-           f"{C_LEN}mm", offset=45, fs=5, above=False)
+           f"{fmt_mm(C_LEN)}", offset=45, fs=5, above=False)
 
 # ── EP top → ceiling clearance — DIMENSIONED at rx1, continuing the EP chain
 #    (1500→2100→2388). A ≥30mm clearance is a dimension, not a leader callout (skill P7). ──
 draw_dim_v(ax, rx1, sz(EP_H_HI), sz(C_HGT),
-           f"{C_HGT - EP_H_HI}mm\nEP to Ceiling", offset=120, fs=5, right=False)
+           f"{fmt_mm(C_HGT - EP_H_HI)}\nEP to Ceiling", offset=120, fs=5, right=False)
 
 # ═══════════════════════════════════════════════════════════════════════════
 # 6. X-POSITION ANNOTATIONS (absolute positions along top)
@@ -649,19 +649,19 @@ for ix_mm, ilabel in items:
 notes = [
     "NOTES",
     f"1. Blue supply pipe: ½\" PVC Sch-40 (OD=21mm) at Z={SUPPLY_Z} (below walkway grating),"
-    f" from IBC zone to spray bar. BV-05 selector at Z={BV05_Z}, BV-06 on/off above it at Z={BV06_Z} (waist height), {PH_X - BV05_X}mm toward the EP of the pinhole centerline."
+    f" from IBC zone to spray bar. BV-05 selector at Z={BV05_Z}, BV-06 on/off above it at Z={BV06_Z} (waist height), {fmt_mm(PH_X - BV05_X)} toward the EP of the pinhole centerline."
     " Chemistry tap branch (¾\") rises to shelf.",
-    f"2. Evap cooler is EXTERNAL — its only presence on this wall is the Ø{EVAP_DUCT_D}mm duct penetration at X={EVAP_DUCT_X}, Z={EVAP_DUCT_Z}.",
+    f"2. Evap cooler is EXTERNAL — its only presence on this wall is the {fmt_dia(EVAP_DUCT_D)}mm duct penetration at X={EVAP_DUCT_X}, Z={EVAP_DUCT_Z}.",
     "3. Pinhole wall carries the FILTER SKID: tray-drain P-04 + SV-02 + DV-02 (skid row under the filters),"
     " the 3-stage Big Blue bank (F-01/F-02/F-03) high under the ceiling, SV-01 (raised beside F-03), and the",
     " recycle-spray damper ACC-02 (center-bottom). Corridor pumps P-01/P-02/P-03/P-05 + ACC-01 + DV-01 are",
     " in the IBC corridor. See panel-layout / pinhole-panel detail.",
     "4. Ext. power panel (dashed) is a penetration box on the EXTERIOR face — no interior conflict.",
-    f"5. Chemistry shelf (dashed) is ceiling-hung, projecting Yd0–{SHELF_DEPTH}mm into the near walkway zone.",
+    f"5. Chemistry shelf (dashed) is ceiling-hung, projecting Yd0–{fmt_mm(SHELF_DEPTH)} into the near walkway zone.",
     "6. Shelf hanger rods pass through cable trunking zone — requires grommets/slots in trunking lid.",
-    f"7. Battery bank: 2×100Ah LiFePO4 stacked, {BA_D}mm deep. Right edge (X={BA_X + BA_W}) clears the pinhole cone"
+    f"7. Battery bank: 2×100Ah LiFePO4 stacked, {fmt_mm(BA_D)} deep. Right edge (X={BA_X + BA_W}) clears the pinhole cone"
     f" left boundary (X=2319 at Yd=0) by {2319 - (BA_X + BA_W)}mm.",
-    f"8. EP gear mounted high (Z={EP_H_LO}–{EP_H_HI}) to clear the {WALKWAY_NEAR_WIDE_W}mm widened walkway below.",
+    f"8. EP gear mounted high (Z={EP_H_LO}–{EP_H_HI}) to clear the {fmt_mm(WALKWAY_NEAR_WIDE_W)} widened walkway below.",
     f"9. Processing tray sump at the center pickup (X={PROC_TRAY_DRAIN_X}), floor sloped to the center drain.",
 ]
 draw_notes(ax, notes, C_LEN - 70, -210, spacing=45,
@@ -790,7 +790,7 @@ ax2.add_patch(mpatches.FancyBboxPatch(
     lw=1.0, ls="--", alpha=0.4, zorder=2))
 ax2.text((WALKWAY_NEAR_WIDE_X_L + WALKWAY_NEAR_WIDE_X_R) / 2,
         plan_sy((WALKWAY_W + WALKWAY_NEAR_WIDE_W) / 2),
-        f"WIDENED TO {WALKWAY_NEAR_WIDE_W}mm", ha="center", va="center",
+        f"WIDENED TO {fmt_mm(WALKWAY_NEAR_WIDE_W)}", ha="center", va="center",
         fontsize=4, color="#448844", fontweight="bold", zorder=10, **FONT)
 
 # ── Evap cooler transport stowage ghost (plan view) ───────────────────────
@@ -801,8 +801,8 @@ plan_block(EVAP_STOW_X, EVAP_STOW_X + EVAP_W, 0, EVAP_D,
 
 # ── Depth dimension lines ───────────────────────────────────────────────────
 _dim_items = [
-    (EP_X + EP_W * 0.75, EP_DEPTH_YD, f"{EP_DEPTH_YD}mm", C_ELEC),
-    (BA_X + BA_W * 0.75, BA_DEPTH_YD, f"{BA_DEPTH_YD}mm", C_BATT),
+    (EP_X + EP_W * 0.75, EP_DEPTH_YD, f"{fmt_mm(EP_DEPTH_YD)}", C_ELEC),
+    (BA_X + BA_W * 0.75, BA_DEPTH_YD, f"{fmt_mm(BA_DEPTH_YD)}", C_BATT),
 ]
 for _dx_mm, _yd_max, _dlabel, _dcolor in _dim_items:
     draw_dim_v(ax2, _dx_mm, plan_sy(0), plan_sy(_yd_max),

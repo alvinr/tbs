@@ -25,7 +25,7 @@ from matplotlib.patches import Rectangle, Circle, Polygon
 import tbs_constants as k
 import generate_ibc_frame_drawing as ibc
 from tbs_title_block import title_block
-from tbs_drawing import leader, hatch_rect, draw_notes, draw_dim_h
+from tbs_drawing import leader, hatch_rect, draw_notes, draw_dim_h, fmt_dia, fmt_mm
 
 FONT = k.FONT
 C_OUT, C_DIM, C_CL, C_STEEL = k.C_OUT, k.C_DIM, k.C_CL, k.C_STEEL
@@ -45,13 +45,13 @@ IBC_FRONT_X = k.IBC_COL_X - 20            # front upright pair's −X face (= th
 
 
 def ibc_feet():
-    """Each foot runs from its upright's tote-side face inboard; the 2 bolts sit mid-tab."""
+    """Each foot runs from its upright's tote-side face inboard; the 2 bolts sit IBC_FOOT_BOLT_EDGE in from its corridor-side edge."""
     out = []
     for fx, dx in ((ibc.FX_FRONT, k.IBC_FRONT_FOOT_DX), (ibc.FX_BACK, 0)):
         cx = IBC_FRONT_X + fx + rhs / 2 + dx
         for yd, sy in ((ibc.POST_NEAR_YD, +1), (ibc.POST_FAR_YD + rhs, -1)):
             cy = yd + sy * FD / 2
-            by = yd + sy * (rhs + k.IBC_FOOT_TAB / 2)
+            by = yd + sy * (FD - k.IBC_FOOT_BOLT_EDGE)
             out.append((cx, cy, FP, FD, [(cx - PCD / 2, by), (cx + PCD / 2, by)]))
     return out
 
@@ -168,7 +168,7 @@ def sheet(fig):
     ax_plan.text(k.C_LEN, k.C_WID + 190, "SEALED-END SILL", fontsize=6.5, color=C_DIM, ha="right", **FONT)
     ax_plan.text(k.C_LEN*0.5, -320,
                  "PLAN (looking down) — the two sub-plate footprints (dashed) over a REPRESENTATIVE "
-                 f"~{int(PITCH)}mm cross-member grid; stations vary by maker, verify on the box",
+                 f"~{fmt_mm(PITCH)} cross-member grid; stations vary by maker, verify on the box",
                  ha="center", fontsize=7, color=C_DIM, **FONT)
 
     # ── MID: two cluster zooms, each with its plate footprint ──────────────────
@@ -214,7 +214,7 @@ def sheet(fig):
     for s in (-1, 1):                                                                                     # reaming wings (snap off at the steel)
         ax.plot([tek_x+s*dia/2, tek_x+s*(dia/2+8)], [base_y+16, base_y+22], color=C_BOLT, lw=1.2, zorder=6)
     ax.add_patch(Polygon([(tek_x-dia/2, body_bot), (tek_x+dia/2, body_bot), (tek_x, tip_z)], closed=True, fc="#6E6E78", ec=C_OUT, lw=1.0, zorder=6))  # drill point
-    draw_dim_h(ax, tek_x-dia/2, tek_x+dia/2, head_z+13, f"Ø{dia:g}", offset=3, fs=5.5, above=True, font=FONT)  # the SCREW DIAMETER
+    draw_dim_h(ax, tek_x-dia/2, tek_x+dia/2, head_z+13, f"{fmt_dia(dia)}", offset=3, fs=5.5, above=True, font=FONT)  # the SCREW DIAMETER
     leader(ax, tek_x-dia/2-1, base_y+10, tek_x-108, base_y-24,
            "FA1 / WF4a  winged #14×3.25\" TEK\n(self-taps the member; wings ream the ply)",
            fs=6, color=C_BOLT, font=FONT, ha="center")

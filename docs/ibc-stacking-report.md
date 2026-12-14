@@ -116,7 +116,7 @@ and the walkway-arm connection are validated and scheduled in §3.4–3.5 alongs
 |-----------|-------|
 | Material | 2×2×0.120in RHS mild steel (A500 Grade B) |
 | Uprights | 4 full-height (deep 4-leg box: front pair at the corridor mouth + back pair ~450mm behind), tied by butt-jointed top + bottom rings |
-| Floor anchorage | 4 × 150 × 101 × 12mm flange-plate feet (the upright plus a 50mm corridor-side tab), each bolting (2 × M12 in the tab) to a shared steel **floor-anchor sub-plate** that self-taps into the container's cross-members (§3.6); the two front feet are shifted toward the sealed end so the plate clears the processing-tray rim |
+| Floor anchorage | 4 × 150 × 100 × 12mm flange-plate feet (the upright plus a corridor-side tab), each bolting (2 × M12 in the tab) to a shared steel **floor-anchor sub-plate** that self-taps into the container's cross-members (§3.6); the two front feet are shifted toward the sealed end so the plate clears the processing-tray rim |
 | Front retaining bars | **8 × 50×20×3 RHS** — **two per tote face** (upper + lower), both seated in the 25mm gap to the film rail, wall → upright per column. Two per face so the loaded-transport case passes (§3.4) |
 | Friction matting | **4 × rubber friction mat** under the tote interfaces (2 on the floor + 2 on the lower-tote cage tops) — resists half the tote weight against the forward thrust (§3.4) |
 | Wall joist hangers | **8 × identical 2-bolt wall hanger** — a 4 mm inside plate with the bar's 8 mm L-cleat welded to it (W5) — one per bar, each **through-bolted (2 × M12×70) to an exterior backing plate** (M12×70 spans the 8mm plate + corrugation + 4mm hanger grip), each with a steel **crush sleeve** filling the corrugation hollow; 16 wall penetrations in all |
@@ -164,7 +164,7 @@ The two bars give **defense in depth**: as positive blocking they pass on their 
 - **Wall joist hangers** — **one identical 2-bolt hanger per bar**, each **through-bolted (2 × M12×70) to a 60×205×8mm exterior backing plate** on the outside of each side wall — the plate spreads the bolt load so the thin corrugated wall cannot pull through. That is 16 wall penetrations in all (8 hangers × 2 bolts). M12×70 (partial thread, the single standardized zinc wall length) spans the ~42–54mm sandwich (8mm plate + corrugation + 4mm hanger). The wall is one 1.6mm corrugated sheet, so a 1in OD × 0.188in wall steel **crush sleeve** on each bolt fills the corrugation hollow behind the backing plate; without it the bolt preload would collapse the corrugation. Each sleeve is cut to the hollow measured on the purchased container (see [Walkway §3.1](walkway-report.md#31-cantilever-bracket-design) for the shared detail and check). **Both ends of the bar use the same L-cleat** — the corridor-end **BC-C** and the wall-end **BC-W** each drop the bar into an L-angle and run a single horizontal M12×65 through the L's vertical leg + the bar's 50mm web, with a small nut-side **backing plate** spreading the load into the bar's far web.
 - **Friction matting** under each tote interface is the primary friction lever — it resists half the tote weight, lifting the bar margin about 2.7× and directly answering the "totes must not shift" requirement.
 - **Weld-on lashing rings + 2 straps/stack** (3,333 lb / ~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg per strap) provide vertical tie-down against the forward-tipping mode of the tall loaded stack (CG Z≈1,345mm) and supplement lateral restraint; the totes are otherwise wall-trapped.
-- **Floor feet** (150×101×12, 2 × M12 each) bolt to a shared floor-anchor sub-plate (§3.6) that self-taps into the steel cross-members, anchoring the uprights against uplift and transferring loads into the container structure.
+- **Floor feet** (150×100×12, 2 × M12 each) bolt to a shared floor-anchor sub-plate (§3.6) that self-taps into the steel cross-members, anchoring the uprights against uplift and transferring loads into the container structure.
 
 **Service + walkway load cases** (the same frame also carries the plumbing panel and the walkway — both **non-governing** vs the transport case):
 
@@ -186,7 +186,7 @@ are the standard values for the grade.
 | ID | Joint | Fastener | Grade | Qty | Torque | Washers | Locking |
 |----|-------|----------|-------|-----|--------|---------|---------|
 | FA1 | Floor-anchor sub-plate → cross-members (self-tap) — a shared steel plate (§3.6) spanning the members the 4 feet cross; self-drillers fix it down through the plate + ply into each member flange, driven from above | #14×3½″ self-driller (90822A536) | 410 SS | container-dependent (~12; 2–3 per member spanned) | driven to seat — no torque (self-drilling) | bonded washer | thread-forming, self-locking |
-| FA2 | Foot-plate → sub-plate (tapped boss) — each 150×101×12 welded foot bolts down through its corridor-side tab into tapped bosses on the sub-plate (drive from above, no underside access) | M12×30 into tapped boss | Gr.8.8 zinc | 2 per foot × 4 = 8 | snug + locker (near-zero uplift demand) | split-lock under head | thread-locker (tapped boss) |
+| FA2 | Foot-plate → sub-plate (tapped boss) — each 150×100×12 welded foot bolts down through its corridor-side tab into tapped bosses on the sub-plate (drive from above, no underside access) | M12×30 into tapped boss | Gr.8.8 zinc | 2 per foot × 4 = 8 | snug + locker (near-zero uplift demand) | split-lock under head | thread-locker (tapped boss) |
 | BC-C | Front-bar corridor end → upright **L-cleat** — the bar drops into the L, **1 HORIZONTAL** bolt through the vertical leg + the bar's tall 50 mm web (the L-corner carries the load; the bolt secures the unsupported direction) | M12×65 hex (92800A481, 18-8 SS) | A2-70 (18-8 SS) | 1 per bar × 8 = 8 | **~50 N·m** with anti-seize (stainless galls → torqued lower than 8.8; no impact driver) | flat | nyloc nut |
 | WH | Wall hanger → side wall → exterior backing plate | M12×70 through-bolt (91280A732) | Gr.8.8 zinc | 16 | **~90 N·m** (85–95 band) | flat (head, outside) + flat + split-lock (nut, inside) | plain nut + split-lock washer |
 | RP1 | Rear panel → L-bracket upstand (off the back upright) — driven from the sealed-end side through the upstand into the rear panel | #10 × 3/4in exterior wood screw through a Ø5.5 hole in the upstand | coated exterior | 1 per bracket × 6 = 6 | driven to seat (light static load) | — | — |
@@ -227,7 +227,7 @@ The four feet do **not** bolt straight to the container floor. They bolt to a sh
 
 The sub-plate exists because the container floor cross-members are **not dimensionally standardized**. [ISO 1496-1](https://law.resource.org/pub/us/cfr/ibr/004/iso.1496-1.1990.pdf) — the series-1 freight-container standard — fixes only that intermediate transverse members sit **≤1,000mm apart** (or the container has a flat underside); it never prescribes a pitch or station. In practice the largest builder, [CIMC](https://www.cimc-equilink.com/media/3659.html), uses a stamped C-section SPA-H Corten member ~4–4.5mm thick with a ~45mm top flange at ~300mm pitch, but [the pitch, count, and stations vary by maker](https://www.discovercontainers.com/shipping-container-components-classifications/) and any forklift pockets interrupt the pattern. Bolting the fixed foot pattern (2 bolts at 100mm pitch per foot) straight down therefore cannot guarantee a member under each bolt — mapped on Sheet 1, the feet land in the gaps. The strongback decouples the foot pattern from the unknown pitch: a plate ≥1,000mm long is geometrically certain to cross a member, and self-drillers ([#14×3½″, 410 SS](https://www.cedengineering.com/userfiles/D06-006%20-%20Shipping%20Containers%20-%20US.pdf) — the point drills the ~4mm member flange) fix it down wherever the members fall. Each screw develops ~5.3 kN pull-out in 4mm steel, far above the near-zero FA uplift demand.
 
-Both the sub-plate and the feet stay inside the corridor. Each foot runs from its upright's tote-side face inboard: the upright sits on the outer part of the plate and a 50mm corridor-side tab carries the two bolts. The sub-plate spans only between the uprights' outer faces (Yd 1,046–1,316). Nothing sits under a bottom-tote pallet, so the totes stand directly on the floor.
+Both the sub-plate and the feet stay inside the corridor. Each foot runs from its upright's tote-side face inboard: the upright sits on the outer part of the plate and a corridor-side tab carries the two bolts, 25mm in from its edge. The sub-plate spans only between the uprights' outer faces (Yd 1,046–1,316). Nothing sits under a bottom-tote pallet, so the totes stand directly on the floor.
 
 > **Plate dimensions are container-dependent.** The sub-plate outline (§3.9 cut list, Plate 8), the number of members spanned, and the TEK count are **finalized against the actual acquired container** — survey the cross-member stations (and any forklift pockets) on receipt, then cut the plate and drill its TEK clearance holes to the surveyed members. The feet and their bolt pattern (2 per foot, 100mm pitch) do **not** change — only the plate adapts to the box.
 
@@ -312,14 +312,14 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | Member | Section / plate | Material | Cut size | Qty | Note |
 |--------|-----------------|----------|----------|-----|------|
 | Corner upright | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 2,260 mm | 4 | full height; stands on the foot plate (which sits on the floor sub-plate) |
-| Ring rail — Yd (cross) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 168.4 mm | 3 | top ring ×2 + back bottom rail; butts between uprights |
-| Front bottom rail — Yd (narrowed) | 20×35 bar | A36 | 168.4 mm | 1 | 20 mm wide × 35 mm tall, flush with the front uprights' +X face — runs between the front foot bolts |
-| Ring rail — X (deep) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 399.2 mm | 4 | 2 rings × 2 Yd-faces; ties front↔back uprights |
+| Ring rail — Yd (cross) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 168 mm | 3 | top ring ×2 + back bottom rail; butts between uprights |
+| Front bottom rail — Yd (narrowed) | 20×35 bar | A36 | 168 mm | 1 | 20 mm wide × 35 mm tall, flush with the front uprights' +X face — runs between the front foot bolts |
+| Ring rail — X (deep) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 399 mm | 4 | 2 rings × 2 Yd-faces; ties front↔back uprights |
 | Front retaining bar | 50×20×3 RHS | A500 Gr.B | 1,042 mm | 8 | 2 per tote face; inside wall plate → upright (near + far columns identical length) |
-| Foot plate | 12 mm plate | A36 | 150×100.8×12 mm | 4 | 2× Ø14mm holes, 100mm apart, mid-way along the 50mm corridor-side tab (Plate 1) |
-| Floor-anchor sub-plate | 8 mm plate | A36 | 619.4×270×8 mm | 1 | 8× M12 tapped (FA2); TEK holes drilled to the surveyed cross-members (FA1, Plate 8) |
-| Exterior wall backing plate | 8 mm plate | A36 | 60×204.8×8 mm | 8 | one per wall hanger, outside the side wall; spreads the M12×70 (WH) load into the corrugated wall (Plate 2) |
-| Wall-hanger inside plate | 4 mm plate | A36 | 60×204.8×4 mm | 8 | inside the side wall; the wall-end L-cleat is welded to it (W5) (Plate 3) |
+| Foot plate | 12 mm plate | A36 | 150×100×12 mm | 4 | 2× Ø14 holes, 100mm apart, 25mm in from the corridor-side edge (Plate 1) |
+| Floor-anchor sub-plate | 8 mm plate | A36 | 619×270×8 mm | 1 | 8× M12 tapped (FA2); TEK holes drilled to the surveyed cross-members (FA1, Plate 8) |
+| Exterior wall backing plate | 8 mm plate | A36 | 60×205×8 mm | 8 | one per wall hanger, outside the side wall; spreads the M12×70 (WH) load into the corrugated wall (Plate 2) |
+| Wall-hanger inside plate | 4 mm plate | A36 | 60×205×4 mm | 8 | inside the side wall; the wall-end L-cleat is welded to it (W5) (Plate 3) |
 | Bar-end L-cleat — corridor (BC-C) | 8 mm plate L (28×58) | A36 | 90 mm long | 8 | bar drops into the L; 1× Ø14 at 45 mm; upstand welded to the upright (W3) (Plate 4) |
 | Bar-end L-cleat — wall (BC-W) | 8 mm plate L (28×58) | A36 | 66 mm long | 8 | starts at the inside plate's face; bar drops into the L; 1× Ø14 at 24 mm from the plate end; welded to the inside plate (W5) (Plate 7) |
 | L-cleat nut backing plate | 8 mm plate | A36 | 50×40×8 mm | 16 | 1 per L-cleat (BC-C + BC-W) on the bar's far web, 1× Ø14 (Plate 10) |
@@ -332,7 +332,7 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 
 | Section | Total cut length | ≈ sticks |
 |---------|------------------|----------|
-| 50.8×50.8×3 SHS (uprights + rings) | 11.14 m (36.6 ft) | 2 × 24 ft |
+| 50.8×50.8×3 SHS (uprights + rings) | 11.14 m (36.5 ft) | 2 × 24 ft |
 | 50×20×3 RHS (front bars) | 8.34 m (27.3 ft) | 2 × 24 ft |
 | 1×1×3/16 angle (rear-panel + side-panel brackets; walkway-bearer stock) | 1.16 m (3.8 ft) | 1 × 20 ft |
 | 25×3 flat bar (ribbon cross-beams) | 0.57 m (1.9 ft) | 1 × 3 ft |

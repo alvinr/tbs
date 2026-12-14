@@ -185,7 +185,7 @@ the [Operating Manual](operating-manual.md).
 
 ## 9. Source References
 
-1. [McMaster-Carr 14835A33](https://www.mcmaster.com/14835A33/) — 304 SS extra-clearance continuous hinge, 76.2 mm open, 38.1 mm leaf.
+1. [McMaster-Carr 14835A33](https://www.mcmaster.com/14835A33/) — 304 SS extra-clearance continuous hinge, 3in open, 1½in leaf.
 2. [McMaster-Carr 1619A74](https://www.mcmaster.com/1619A74/) — lift-and-turn cam latch (transport latch).
 3. [Home Depot BPI6WUV2I](https://www.homedepot.com/p/302874373) — 18 mm UV-coated white plywood (work surface).
 4. [Walkway System Report](walkway-report.md) — walkway deck height and the widened near-walkway section.

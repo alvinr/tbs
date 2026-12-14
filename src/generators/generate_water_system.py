@@ -29,7 +29,7 @@ from tbs_title_block import title_block
 import sys as _sys
 _sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
 import generate_corridor_water_panel as cwp
-from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes, draw_mixed_pipe,
+from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes, draw_mixed_pipe, fmt_mm, fmt_num,
                          draw_pipe_path as _tbs_pipe_path,
                          draw_pipe_end as _tbs_pipe_end)
 from tbs_constants import DIAGRAM_DPI, C_DIM, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
@@ -513,7 +513,7 @@ def draw_sheet1():
     ax1.text(390, 220, "PROCESSING TRAY (304 SS)", ha="center", fontsize=7.5, fontweight="bold", color="#2E7D32")
     ax1.text(390, 212.5, "(50mm rim, 1:200 pitch, permanent)", ha="center", fontsize=6.5, color="#388E3C")
     ax1.add_patch(plt.Rectangle((357.5, 125), 72.5, 77.5, fc="white", ec="#66BB6A", lw=1.2, ls="--", alpha=0.8, zorder=3))
-    ax1.text(393.75, 163.75, f"PRINT\n({C_LEN} × {C_HGT}mm)", ha="center", va="center", fontsize=7, color="#388E3C", style="italic", zorder=4)
+    ax1.text(393.75, 163.75, f"PRINT\n({fmt_num(C_LEN)} × {fmt_mm(C_HGT)})", ha="center", va="center", fontsize=7, color="#388E3C", style="italic", zorder=4)
     ax1.add_patch(plt.Circle((390, 103.75), 3.75, fc="white", ec="#388E3C", lw=1.5, zorder=4))
     ax1.plot([386.25, 393.75], [103.75, 103.75], color="#388E3C", lw=1.2, zorder=5); ax1.plot([390, 390], [100, 107.5], color="#388E3C", lw=1.2, zorder=5)
     ax1.text(390, 110.5, "TRAY DRAIN", ha="center", fontsize=6, color="#388E3C")
@@ -641,18 +641,18 @@ def draw_sheet2():
     ax2.add_patch(plt.Rectangle((0, 0), C_LEN, C_WID, fc="white", ec=C_FRAME, lw=3, zorder=1))
     ax2.add_patch(plt.Rectangle((-WALL_T, -WALL_T), C_LEN + 2 * WALL_T, C_WID + 2 * WALL_T,
                                 fc="none", ec="#777", lw=1.2, ls="--", zorder=0))
-    ax2.text(C_LEN / 2, -640, f"CONTAINER INTERIOR — PLAN VIEW  ({C_LEN} × {C_WID}mm)",
+    ax2.text(C_LEN / 2, -640, f"CONTAINER INTERIOR — PLAN VIEW  ({fmt_num(C_LEN)} × {fmt_mm(C_WID)})",
              ha="center", fontsize=8, color=C_FRAME)
 
     # ── End zones ─────────────────────────────────────────────────────────────────
     ax2.add_patch(plt.Rectangle((0, 0), ZONE_L_END, C_WID, fc="#FFF3E0", ec="none", alpha=0.45, zorder=0))
     ax2.plot([ZONE_L_END, ZONE_L_END], [0, C_WID], color="#805000", lw=1.5, ls="--", zorder=6)
-    ax2.text(ZONE_L_END - 25, C_WID + 470, f"LEFT END ZONE\nX=0–{ZONE_L_END}mm\n(light trap only)",
+    ax2.text(ZONE_L_END - 25, C_WID + 470, f"LEFT END ZONE\nX=0–{fmt_mm(ZONE_L_END)}\n(light trap only)",
              ha="right", va="top", fontsize=6.5, color="#805000", fontweight="bold")
     ax2.add_patch(plt.Rectangle((ZONE_R_START, 0), C_LEN - ZONE_R_START, C_WID,
                                 fc="#E8F0FF", ec="none", alpha=0.45, zorder=0))
     ax2.plot([ZONE_R_START, ZONE_R_START], [0, C_WID], color="#004080", lw=1.5, ls="--", zorder=6)
-    ax2.text(ZONE_R_START + 25, C_WID + 470, f"RIGHT END ZONE\nX={ZONE_R_START}–{C_LEN}mm\n(4× IBC 2×2 stack)",
+    ax2.text(ZONE_R_START + 25, C_WID + 470, f"RIGHT END ZONE\nX={ZONE_R_START}–{fmt_mm(C_LEN)}\n(4× IBC 2×2 stack)",
              ha="left", va="top", fontsize=6.5, color="#004080", fontweight="bold")
 
     # ── IBC stack (plan sees the top tier of each column) ─────────────────────────
@@ -695,18 +695,18 @@ def draw_sheet2():
     ax2.plot([tray_mid_x, tray_mid_x], [PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR],
              color="#388E3C", lw=1.2, ls="--", zorder=2)
     ax2.text(tray_mid_x - PROC_TRAY_W / 4, PROC_TRAY_YD_FAR - 90,
-             f"PROCESSING TRAY (304 SS, {PROC_TRAY_RIM}mm RIM, 2 PANELS)",
+             f"PROCESSING TRAY (304 SS, {fmt_mm(PROC_TRAY_RIM)} RIM, 2 PANELS)",
              ha="center", va="top", fontsize=7, color="#2E7D32")
     for sgn, nm in ((-1, "A"), (1, "B")):
         ax2.text(tray_mid_x + sgn * PROC_TRAY_W / 4, tray_mid_y,
-                 f"PANEL {nm}\n{PROC_TRAY_W / 2:.0f} × {PROC_TRAY_D}mm", ha="center", va="center",
+                 f"PANEL {nm}\n{fmt_num(PROC_TRAY_W / 2)} × {fmt_mm(PROC_TRAY_D)}", ha="center", va="center",
                  fontsize=6, color="#388E3C")
 
     # Spray bar — a full-width beam that slides in Yd over the tray depth (single center feed)
     SB_YD = PROC_TRAY_YD_FAR - 420
     draw_mixed_pipe(ax2, [SPRAY_BEAM_X_L, SPRAY_BEAM_X_R], [SB_YD, SB_YD], 3)   # Blue OR Brown (BV-05 selector)
     ax2.text(tray_mid_x - PROC_TRAY_W / 4, SB_YD + 70,
-             f"SPRAY BAR (3/4\" LDPE manifold on a {SPRAY_BEAM_SPAN}mm beam · single center feed)",
+             f"SPRAY BAR (3/4\" LDPE manifold on a {fmt_mm(SPRAY_BEAM_SPAN)} beam · single center feed)",
              ha="center", fontsize=7, color=C_BLUE)
     SB_ARR_X = PROC_TRAY_X_L + 350
     ax2.annotate("", xy=(SB_ARR_X, PROC_TRAY_YD_NEAR + 450), xytext=(SB_ARR_X, SB_YD - 40),
@@ -744,11 +744,11 @@ def draw_sheet2():
              ha="center", va="center", fontsize=6, color="#333", zorder=6)
 
     # Dimensions — using shared helpers from tbs_drawing.
-    draw_dim_h(ax2, 0, C_LEN, -300, f"{C_LEN}mm (CONTAINER INTERIOR)", offset=100, fs=6.5, above=False)
-    draw_dim_v(ax2, -200, 0, C_WID, f"{C_WID}mm", offset=120, fs=6.5, right=False)
-    draw_dim_h(ax2, IBC_COL_X, IBC_COL_X + IBC_W, C_WID + 120, f"IBC col: {IBC_W}mm", offset=100, fs=6.5, above=True)
-    draw_dim_h(ax2, 0, ZONE_L_END, C_WID + 120, f"LEFT END ZONE: {ZONE_L_END}mm", offset=100, fs=6.5, color="#805000", above=True)
-    draw_dim_h(ax2, ZONE_R_START, C_LEN, C_WID + 560, f"RIGHT END ZONE: {C_LEN - ZONE_R_START}mm", offset=100, fs=6.5, color="#004080", above=True)
+    draw_dim_h(ax2, 0, C_LEN, -300, f"{fmt_mm(C_LEN)} (CONTAINER INTERIOR)", offset=100, fs=6.5, above=False)
+    draw_dim_v(ax2, -200, 0, C_WID, f"{fmt_mm(C_WID)}", offset=120, fs=6.5, right=False)
+    draw_dim_h(ax2, IBC_COL_X, IBC_COL_X + IBC_W, C_WID + 120, f"IBC col: {fmt_mm(IBC_W)}", offset=100, fs=6.5, above=True)
+    draw_dim_h(ax2, 0, ZONE_L_END, C_WID + 120, f"LEFT END ZONE: {fmt_mm(ZONE_L_END)}", offset=100, fs=6.5, color="#805000", above=True)
+    draw_dim_h(ax2, ZONE_R_START, C_LEN, C_WID + 560, f"RIGHT END ZONE: {fmt_mm(C_LEN - ZONE_R_START)}", offset=100, fs=6.5, color="#004080", above=True)
 
     # Orientation arrow — points toward pinhole wall (bottom, Yd=0)
     ax2.annotate("", xy=(C_LEN + 250, 200), xytext=(C_LEN + 250, 800),
@@ -873,7 +873,7 @@ def draw_sheet3():
            (drain_local_x + 250), (drain_local_yd + 450),
            f"SUMP WELL (P-04 PICKUP)\n"
            f"X={PROC_TRAY_DRAIN_X}  Yd={PROC_TRAY_DRAIN_YD}\n"
-           f"{PROC_TRAY_SUMP_W}x{PROC_TRAY_SUMP_D}x{PROC_TRAY_SUMP_Z}mm",
+           f"{PROC_TRAY_SUMP_W}x{PROC_TRAY_SUMP_D}x{fmt_mm(PROC_TRAY_SUMP_Z)}",
            fs=7, color="#D32F2F", ha="left")
 
     # ── Slope annotations ────────────────────────────────────────────────────────
@@ -884,14 +884,14 @@ def draw_sheet3():
 
     # Main-surface Yd-slope annotation
     ax3.text((PROC_TRAY_W * 0.5), (PROC_TRAY_D * 0.55),
-             f"Yd-SLOPE 1:200 (far → near rim)\n({yd_fall:.0f}mm fall over {PROC_TRAY_D}mm) — LEVEL across X",
+             f"Yd-SLOPE 1:200 (far → near rim)\n({fmt_mm(yd_fall)} fall over {fmt_mm(PROC_TRAY_D)}) — LEVEL across X",
              ha="center", va="center", fontsize=7, color="#0D47A1",
              bbox=dict(fc="white", ec="#0D47A1", lw=0.8, pad=3, alpha=0.9),
              zorder=8)
 
     # Near-rim gutter X-slope annotation
     ax3.text((PROC_TRAY_W * 0.5), (PROC_TRAY_D * 0.10),
-             f"NEAR-RIM GUTTER 1:200 → center pickup\n(~{gutter_fall:.0f}mm fall over {PROC_TRAY_W/2:.0f}mm each side)",
+             f"NEAR-RIM GUTTER 1:200 → center pickup\n(~{round(gutter_fall)}mm fall over {fmt_mm(PROC_TRAY_W/2)} each side)",
              ha="center", va="center", fontsize=6.5, color="#0D47A1",
              bbox=dict(fc="white", ec="#0D47A1", lw=0.8, pad=2, alpha=0.9),
              zorder=8)
@@ -899,7 +899,7 @@ def draw_sheet3():
     # ── Dimensions ───────────────────────────────────────────────────────────────
     # Tray width (X direction)
     draw_dim_h(ax3, (0), (PROC_TRAY_W), (PROC_TRAY_D + 310),
-               f"{PROC_TRAY_W}mm", offset=93, fs=6.5, above=True)
+               f"{fmt_mm(PROC_TRAY_W)}", offset=93, fs=6.5, above=True)
 
 
     # ax3.annotate("", xy=(OX + TRAY_DRAW_W, OY + TRAY_DRAW_H + 0.6),
@@ -907,16 +907,16 @@ def draw_sheet3():
     #              arrowprops=dict(arrowstyle="<->", color=C_DIM, lw=1.2,
     #                              mutation_scale=10))
     # ax3.text(OX + TRAY_DRAW_W/2, OY + TRAY_DRAW_H + 0.75,
-    #          f"{PROC_TRAY_W}mm (X={PROC_TRAY_X_L}–{PROC_TRAY_X_R})",
+    #          f"{fmt_mm(PROC_TRAY_W)} (X={PROC_TRAY_X_L}–{PROC_TRAY_X_R})",
     #          ha="center", fontsize=7, color=C_DIM)
 
     # Tray depth (Yd direction)
     draw_dim_v(ax3, (-310), (PROC_TRAY_D), (0),
-               f"{PROC_TRAY_D}mm", offset=93, fs=6.5, right=False)
+               f"{fmt_mm(PROC_TRAY_D)}", offset=93, fs=6.5, right=False)
 
     # Drain X position dimension
     draw_dim_h(ax3, (drain_local_x), (0), (-170),
-               f"{drain_local_x}mm from left edge", offset=58, fs=6.5, above=False)
+               f"{fmt_mm(drain_local_x)} from left edge", offset=58, fs=6.5, above=False)
 
     # ── Walkway positions (dashed outlines) ──────────────────────────────────────
     WK_COLOR = "#8D6E63"
@@ -961,9 +961,9 @@ def draw_sheet3():
     notes = [
         "NOTES:",
         f"1. Yd-only pitch 1:200 (far → near rim, LEVEL across X); the near-rim gutter falls 1:200 in X to the center pickup at X={PROC_TRAY_DRAIN_X}, Yd={PROC_TRAY_DRAIN_YD}.",
-        f"2. Maximum fall: {PROC_TRAY_PITCH}mm (Yd axis, far → near rim) + ~{gutter_fall:.0f}mm (near-rim gutter, X edge → center pickup).",
-        f"3. Sump well ({PROC_TRAY_SUMP_W}x{PROC_TRAY_SUMP_D}x{PROC_TRAY_SUMP_Z}mm) at the gutter low point — the P-04 suction pops UP through the walkway to P-04 on the filter skid.",
-        f"4. Tray: 304 SS, {PROC_TRAY_RIM}mm rim, on tapered HDPE shim strips. No tray floor penetration.",
+        f"2. Maximum fall: {fmt_mm(PROC_TRAY_PITCH)} (Yd axis, far → near rim) + ~{round(gutter_fall)}mm (near-rim gutter, X edge → center pickup).",
+        f"3. Sump well ({PROC_TRAY_SUMP_W}x{PROC_TRAY_SUMP_D}x{fmt_mm(PROC_TRAY_SUMP_Z)}) at the gutter low point — the P-04 suction pops UP through the walkway to P-04 on the filter skid.",
+        f"4. Tray: 304 SS, {fmt_mm(PROC_TRAY_RIM)} rim, on tapered HDPE shim strips. No tray floor penetration.",
         f"5. Wall-cantilevered walkway — no legs or structure on tray floor near sump.",
     ]
     draw_notes(ax3, notes, (-410), (-890), spacing=(70), fs=7,
@@ -1003,7 +1003,7 @@ def draw_sheet4():
     ax4_tb.axis("off")
     title_block(ax4_tb, f"SHEET 4 OF {TOTAL_SHEETS}",
                 drawing_title="PROCESSING TRAY DRAIN — SUMP PICKUP CROSS-SECTION",
-                subtitle=f"Section A-A at X={PROC_TRAY_DRAIN_X}mm (through sump) + plan view: sump pickup -> P-04 on the filter skid",
+                subtitle=f"Section A-A at X={fmt_mm(PROC_TRAY_DRAIN_X)} (through sump) + plan view: sump pickup -> P-04 on the filter skid",
                 scale_note="AXES IN mm — MULTIPLE PANELS",
                 doc_id="TBS-001 · Water System",
                 height=0.75)
@@ -1209,22 +1209,22 @@ def draw_sheet4():
     # ── Detail dimensions ────────────────────────────────────────────────────────
     # Rim top to floor
     draw_dim_v(ax4a, (tray_yd_near - 45), (0), (RIM_TOP),
-               f"{int(RIM_TOP)}mm\nRIM TOP AFF", offset=3, fs=7, right=False)
+               f"{fmt_mm(RIM_TOP)}\nRIM TOP AFF", offset=3, fs=7, right=False)
 
     # Tray floor height (20mm — too short for dim_v label, use leader)
     leader(ax4a, (sump_yd_end + 20), (TRAY_BASE_Z),
            (sump_yd_end + 40), (TRAY_BASE_Z + 30),
-           f"{PROC_TRAY_SUMP_Z}mm TRAY FLOOR AFF", fs=6.5, color=C_DIM)
+           f"{fmt_mm(PROC_TRAY_SUMP_Z)} TRAY FLOOR AFF", fs=6.5, color=C_DIM)
 
     # Sump depth (20mm — too short for dim_v label, use leader)
     leader(ax4a, (sump_yd_end + 5), (sump_z_floor + TRAY_BASE_Z / 2),
            (sump_yd_end + 100), (-15),
-           f"{PROC_TRAY_SUMP_Z}mm SUMP DEPTH", fs=6.5, color=C_DIM)
+           f"{fmt_mm(PROC_TRAY_SUMP_Z)} SUMP DEPTH", fs=6.5, color=C_DIM)
 
     # Sump width (Yd extent)
     draw_dim_h(ax4a, (sump_yd_start), (sump_yd_end),
                (sump_z_floor - 8),
-               f"{PROC_TRAY_SUMP_D}mm", offset=1.6, fs=7, above=False)
+               f"{fmt_mm(PROC_TRAY_SUMP_D)}", offset=1.6, fs=7, above=False)
 
     # Pickup clearance from sump floor
     draw_dim_v(ax4a, (tube_yd + TUBE_OD/2 + 8), (sump_z_floor), (tube_z_bot),
@@ -1232,11 +1232,11 @@ def draw_sheet4():
 
     # Sump to wall
     draw_dim_h(ax4a, (0), (sump_yd_start), (FLOOR_T - 12),
-               f"{sump_yd_start}mm", offset=1.6, fs=7, above=False)
+               f"{fmt_mm(sump_yd_start)}", offset=1.6, fs=7, above=False)
 
     # Walkway deck height
     draw_dim_v(ax4a, (WALKWAY_W + 105), (0), (WK_DECK_H),
-               f"{WK_DECK_H}mm DECK", offset=2, fs=6.5, right=True)
+               f"{fmt_mm(WK_DECK_H)} DECK", offset=2, fs=6.5, right=True)
 
     # ── Detail leaders ───────────────────────────────────────────────────────────
     leader(ax4a, (tube_yd), (tube_z_bot + foot_valve_h/2),
@@ -1253,7 +1253,7 @@ def draw_sheet4():
 
     leader(ax4a, (sump_yd_start + PROC_TRAY_SUMP_D/4), (TRAY_BASE_Z / 2),
            (150), (-30),
-           f"SUMP WELL\n({PROC_TRAY_SUMP_W}x{PROC_TRAY_SUMP_D}x{PROC_TRAY_SUMP_Z}mm)\nBOTTOM ON CONTAINER FLOOR", fs=6.5, color="#0D47A1")
+           f"SUMP WELL\n({PROC_TRAY_SUMP_W}x{PROC_TRAY_SUMP_D}x{fmt_mm(PROC_TRAY_SUMP_Z)})\nBOTTOM ON CONTAINER FLOOR", fs=6.5, color="#0D47A1")
 
     leader(ax4a, (250), (water_z_left),
            (350), (TRAY_BASE_Z + rim_h + 10),
@@ -1265,11 +1265,11 @@ def draw_sheet4():
 
     leader(ax4a, (250), (TRAY_BASE_Z / 2),
            (350), (TRAY_BASE_Z + rim_h /2 + 10),
-           f"HDPE SHIM STRIP\n({PROC_TRAY_SHIM_W}mm WIDE,\n{PROC_TRAY_SUMP_Z}-{PROC_TRAY_SUMP_Z + PROC_TRAY_SHIM_H}mm)", fs=6, color="#A09070")
+           f"HDPE SHIM STRIP\n({fmt_mm(PROC_TRAY_SHIM_W)} WIDE,\n{PROC_TRAY_SUMP_Z}-{fmt_mm(PROC_TRAY_SUMP_Z + PROC_TRAY_SHIM_H)})", fs=6, color="#A09070")
 
     # Slope note
     ax4a.text((360), (-40),
-              f"FALL: {PROC_TRAY_PITCH}mm / {PROC_TRAY_D}mm (1:220)\n"
+              f"FALL: {fmt_mm(PROC_TRAY_PITCH)} / {fmt_mm(PROC_TRAY_D)} (1:220)\n"
               f"SLOPE EXAGGERATED {SLOPE_EXAG_A:.0f}x",
               ha="center", va="center", fontsize=6, color="#0D47A1",
               bbox=dict(fc="white", ec="#0D47A1", lw=0.5, pad=2, alpha=0.9),
@@ -1378,11 +1378,11 @@ def draw_sheet4():
     # ── Dimensions ───────────────────────────────────────────────────────────────
     # Rim top above floor
     draw_dim_v(ax4b, (tray_yd_near - 50), (0), (RIM_TOP_B),
-               f"{int(RIM_TOP_B)}mm", offset=4.8, fs=6.5, right=False)
+               f"{fmt_mm(RIM_TOP_B)}", offset=4.8, fs=6.5, right=False)
 
     # Walkway
     draw_dim_v(ax4b, (WALKWAY_W + 265), (0), (WK_DECK_H),
-               f"{WK_DECK_H}mm", offset=4.8, fs=6, right=True)
+               f"{fmt_mm(WK_DECK_H)}", offset=4.8, fs=6, right=True)
 
     # ── Labels ───────────────────────────────────────────────────────────────────
     leader(ax4b, (WALKWAY_W/2), (WK_DECK_H),
@@ -1479,7 +1479,7 @@ def draw_sheet4():
     # ── Dimension: sump → P-04 (X distance) ─────────────────────────────────────
     draw_dim_h(ax4c, (SUMP_X), (P04_SKID_X),
                (SKID_YD - 62),
-               f"{P04_SKID_X - SUMP_X}mm", offset=4, fs=6)
+               f"{fmt_mm(P04_SKID_X - SUMP_X)}", offset=4, fs=6)
 
     # ── Notes axes (full-width strip above title block) ─────────────────────────
     ax4_notes = fig4.add_axes([0.04, 0.06, 0.92, 0.10])

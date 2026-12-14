@@ -25,7 +25,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models"))
 
 from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, DIAGRAMS_DIR, DIAGRAM_DPI, FONT, C_OUT, C_DIM, C_STEEL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_in, fmt_stock
 from tbs_title_block import title_block
 import generate_corridor_water_panel as cp
 
@@ -149,7 +149,7 @@ def draw_board(ax, b):
     _rect(ax, bx0, z0, bw, h, C_PLY, ec=C_PLY_E, lw=1.6, z=2)
     for a0, a1, c0, c1 in b["cutouts"]:            # routed windows (through)
         _rect(ax, a0, c0, a1 - a0, c1 - c0, C_BG, ec=C_PLY_E, lw=1.0, z=3)
-        ax.text((a0 + a1) / 2, c0 - 6, f"{a1 - a0:.0f}×{c1 - c0:.0f}", ha="center", va="top",
+        ax.text((a0 + a1) / 2, c0 - 6, f"{fmt_num(a1 - a0)}×{fmt_num(c1 - c0)}", ha="center", va="top",
                 fontsize=4.8, color=C_PLY_E, zorder=9, bbox=LBL_BG, **FONT)
 
     for px, xdir, bz in b["brackets"]:             # L-bracket landing legs (steel tabs)
@@ -201,16 +201,16 @@ def draw_board(ax, b):
                 _rect(ax, gx - cp.DSW_GLAND_OD / 2, sz0 - cp.DSW_GLAND_L, cp.DSW_GLAND_OD, cp.DSW_GLAND_L, "#2C2C2C", ec=C_OUT, lw=0.6, z=7)
             leader(ax, cp.DSW_X + cp.DSW_W, sz0 + cp.DSW_H / 2, bx1 + 175, sz0 + cp.DSW_H / 2 + (25 if i else -25), slabel,
                    fs=6.0, color=C_OUT, ha="left", va="center", font=FONT, bbox=LBL_BG)
-            draw_dim_v(ax, bx1 + 95 + 45 * i, z0, sz0, f"{sz0 - z0:.0f}mm", offset=10, fs=6.0, right=True, font=FONT)
-        draw_dim_h(ax, bx0, cp.DSW_X, z0 - 30, f"{cp.DSW_X - bx0:.0f}mm", offset=12, fs=6.0, above=False, font=FONT)
-        draw_dim_h(ax, cp.DSW_X, cp.DSW_X + cp.DSW_W, z0 - 30, f"{cp.DSW_W}mm", offset=12, fs=6.0, above=False, font=FONT)
+            draw_dim_v(ax, bx1 + 95 + 45 * i, z0, sz0, f"{fmt_mm(sz0 - z0)}", offset=10, fs=6.0, right=True, font=FONT)
+        draw_dim_h(ax, bx0, cp.DSW_X, z0 - 30, f"{fmt_mm(cp.DSW_X - bx0)}", offset=12, fs=6.0, above=False, font=FONT)
+        draw_dim_h(ax, cp.DSW_X, cp.DSW_X + cp.DSW_W, z0 - 30, f"{fmt_mm(cp.DSW_W)}", offset=12, fs=6.0, above=False, font=FONT)
 
     # dimensions: board size + the clip-row span
-    draw_dim_h(ax, bx0, bx1, z0 - (80 if b["side"] == "near-upper" else 35), f"{bw:.0f}mm", offset=15, fs=6.6, above=False, font=FONT)
-    draw_dim_v(ax, bx0 - 165, z0, z1, f"{h:.0f}mm", offset=16, fs=6.6, right=False, font=FONT)
+    draw_dim_h(ax, bx0, bx1, z0 - (80 if b["side"] == "near-upper" else 35), f"{fmt_mm(bw)}", offset=15, fs=6.6, above=False, font=FONT)
+    draw_dim_v(ax, bx0 - 165, z0, z1, f"{fmt_mm(h)}", offset=16, fs=6.6, right=False, font=FONT)
     czs = [c["z"] for c in clips if c["vertical"]]
     if czs and max(czs) != min(czs):
-        draw_dim_v(ax, bx1 + 45, min(czs), max(czs), f"{max(czs) - min(czs):.0f}mm", offset=16, fs=6.2, right=True, font=FONT)
+        draw_dim_v(ax, bx1 + 45, min(czs), max(czs), f"{fmt_mm(max(czs) - min(czs))}", offset=16, fs=6.2, right=True, font=FONT)
 
     wall = "film-plane wall" if b["ddir"] < 0 else "walkway wall"
     ax.text((bx0 + bx1) / 2, z0 - 135, f"{b['name'].upper()} BOARD", ha="center", va="top",
@@ -245,11 +245,11 @@ def draw_sheet1():
     ax_n = fig.add_axes([0.045, 0.08, 0.91, 0.14]); ax_n.axis("off")
     draw_notes(ax_n, [
         "NOTES:",
-        f"1. Board = 18mm exterior BC/ACX plywood, cut {bw:.0f}mm long to fit the {X1 - X0:.0f}mm post window; back face flush with the post wall-side face. Routed windows (marked W×H) clear the valves and the P-01 → ACC-01 drop; positions on the Plywood Cut Sheets.",
-        f"2. {n_brk} steel L-brackets in all — one-piece 1×1×3/16 angle, {LH}mm long, TEK-screwed to the post inner faces, 35mm in from each board edge (the near-lower board's back-post lower bracket sits above its notch; the far-upper board's lower pair sits beside the IBC-2 pallet deck) — see Sheet 2.",
+        f"1. Board = 18mm exterior BC/ACX plywood, cut {fmt_mm(bw)} long to fit the {fmt_mm(X1 - X0)} post window; back face flush with the post wall-side face. Routed windows (marked W×H) clear the valves and the P-01 → ACC-01 drop; positions on the Plywood Cut Sheets.",
+        f"2. {n_brk} steel L-brackets in all — one-piece 1×1×3/16 angle, {fmt_mm(LH)} long, TEK-screwed to the post inner faces, 35mm in from each board edge (the near-lower board's back-post lower bracket sits above its notch; the far-upper board's lower pair sits beside the IBC-2 pallet deck) — see Sheet 2.",
         f"3. {n_clips} cushioned 1/2in loop clamps (P-clips, McMaster 3225T27) at the marked positions; pipes are drawn over their clamped length.",
         f"4. Far-upper board: the Blue valve-station risers (BV-12 / BV-13 / BV-16 / BV-17 lanes + the X1 drop), each on its own standoff block; the X1 fill run rides just over its top edge on {len(by['far-upper']['run_clips'])} flush P-clips." if "far-upper" in by else "4. —",
-        f"5. Near-upper board: drain-pump switches S-05 / S-03 — McMaster 8002K71 IP68 toggles through the cover of {cp.DSW_W}×{cp.DSW_H}×{cp.DSW_D:.0f}mm-deep McMaster 3831N13 IP68 boxes (cables in through 2 × M20 7310K53 glands in the bottom face), screwed to the ply beside the valve each one works with (S-05 level with BV-02, S-03 level with BV-07).",
+        f"5. Near-upper board: drain-pump switches S-05 / S-03 — McMaster 8002K71 IP68 toggles through the cover of {cp.DSW_W}×{fmt_num(cp.DSW_H)}×{fmt_mm(cp.DSW_D)}-deep McMaster 3831N13 IP68 boxes (cables in through 2 × M20 7310K53 glands in the bottom face), screwed to the ply beside the valve each one works with (S-05 level with BV-02, S-03 level with BV-07).",
     ], 0.0, 1.0, 0.125, fs=7.0, title_fs=7.6, width=1.0, wrap=240, font=FONT)
 
     ax_tb = fig.add_axes([0.04, 0.008, 0.92, 0.045])
@@ -315,9 +315,9 @@ def draw_flush_section(ax):
 
     # callouts
     leader(ax, px1 + 3, yd_back + EQT - 3, X0 + 120, yd_post_far + 20,
-           f"screw leg {LT}mm thick\n({TEK_PER_BRACKET}× #14 TEK to post, SP2)", fs=6.0, color=C_OUT, ha="left", va="center", font=FONT, bbox=LBL_BG)
+           f"screw leg {fmt_in(LT)} thick\n({TEK_PER_BRACKET}× #14 TEK to post, SP2)", fs=6.0, color=C_OUT, ha="left", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, px1 + LL - 4, yd_back - LT + 3, X0 + 120, yd_back - 40,
-           f"landing leg {LL}mm\n(ply bolts here, SP1)", fs=6.0, color=C_OUT, ha="left", va="top", font=FONT, bbox=LBL_BG)
+           f"landing leg {fmt_in(LL)}\n(ply bolts here, SP1)", fs=6.0, color=C_OUT, ha="left", va="top", font=FONT, bbox=LBL_BG)
     leader(ax, bx, yd_back - LT + 1, px0 - 10, yd_back - 34,
            "1/4-20 flat-head screw\n(countersunk in leg, SP1)", fs=6.0, color=C_CUSH, ha="right", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, bx + 9, yd_face + 1.3, X0 + 132, yd_face + 30,
@@ -325,8 +325,8 @@ def draw_flush_section(ax):
     leader(ax, X0, yd_back, px0 - 10, yd_post_far + 20,
            "ply back face FLUSH\nwith post wall-side face", fs=6.0, color=C_PLY_E, ha="right", va="center", font=FONT, bbox=LBL_BG)
 
-    draw_dim_v(ax, X0 + 165, yd_back, yd_face, f"{EQT}mm", offset=13, fs=6.2, right=True, font=FONT)
-    draw_dim_h(ax, px1, px1 + LL, yd_back - LT - 30, f"{LL}mm", offset=12, fs=6.2, above=False, font=FONT)
+    draw_dim_v(ax, X0 + 165, yd_back, yd_face, f"{fmt_mm(EQT)}", offset=13, fs=6.2, right=True, font=FONT)
+    draw_dim_h(ax, px1, px1 + LL, yd_back - LT - 30, fmt_stock(LL), offset=12, fs=6.2, above=False, font=FONT)
     ax.text((px0 + X0 + 120) / 2, yd_post_far + 46, "L-BRACKET FLUSH-MOUNT — PLAN SECTION (near wall; far wall mirrored)",
             ha="center", va="bottom", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
 
@@ -399,10 +399,10 @@ def draw_sheet2():
     for b in BOARDS:
         nw = len(b["cutouts"])
         rows.append((f"Support board — {b['name']}", "1",
-                     f"18mm exterior BC/ACX ply, {b['w']:.0f}mm × {b['z'][1] - b['z'][0]:.0f}mm; {len(b['brackets'])} L-brackets, "
+                     f"18mm exterior BC/ACX ply, {fmt_mm(b['w'])} × {fmt_mm(b['z'][1] - b['z'][0])}; {len(b['brackets'])} L-brackets, "
                      f"{len(board_clips(b))} P-clips" + (f", {nw} routed window{'s' if nw != 1 else ''}" if nw else "")))
     rows += [
-        ("L-bracket", f"{n_brk}", f"1×1×3/16in steel angle ({LL}mm leg, {LT}mm thick), {LH}mm long"),
+        ("L-bracket", f"{n_brk}", f"{fmt_in(LL).removesuffix('in')}×{fmt_in(LL).removesuffix('in')}×{fmt_in(LT)} steel angle, {fmt_mm(LH)} long"),
         ("Bracket TEK screw", f"{TEK_PER_BRACKET * n_brk}", f"#14 × 1in HWH self-drilling, {TEK_PER_BRACKET} per bracket (SP2)"),
         ("Board mount screw", "—", "1/4-20 CSK machine screw + captive pronged tee-nut (SP1, board->bracket)"),
         ("P-clip (cushioned)", f"{n_clips}", '1/2" loop clamp, EPDM-lined (McMaster 3225T27)'),

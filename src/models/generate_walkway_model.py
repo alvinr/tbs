@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov
 import tbs_draw as draw                          # shared drawing/material primitives
 import tbs_constants as k                       # right-hanger constants ov doesn't re-export
-from tbs_constants import (FP_CORNER_SEAT_PLATE_W, FP_RAIL_WEB, FP_RAIL_ZC_BOT, IBC_FOOT_PLATE_T, FLOOR_PLATE_T, IBC_FRAME_RHS, NEAR_GRATE_HOLES, RAIL_X_R, RWK_AH, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, RWK_CRANK_DX, RWK_CRANK_N0, RWK_CRANK_N1, RWK_CRANK_Y0, RWK_CRANK_Y1, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z, RWK_HL_POST, RWK_HL_TIP, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_NOTCH_FLOOR, RWK_UP_YDS, RWK_X_L, RWK_X_R, RWK_X_UP, WALKWAY_BRACKET_T, WALKWAY_GRATE_T, WALKWAY_H, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_LEFT_X, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X1, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_W)   # walkway builders (Phase 1, moved from overview)
+from tbs_constants import (FP_CORNER_SEAT_PLATE_W, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, FP_RAIL_WEB, FP_RAIL_ZC_BOT, IBC_FOOT_PLATE_T, FLOOR_PLATE_T, IBC_FRAME_RHS, NEAR_GRATE_HOLES, RAIL_X_R, RWK_AH, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, RWK_CRANK_DX, RWK_CRANK_N0, RWK_CRANK_N1, RWK_CRANK_Y0, RWK_CRANK_Y1, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z, RWK_HL_POST, RWK_HL_TIP, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_NOTCH_FLOOR, RWK_UP_YDS, RWK_X_L, RWK_X_R, RWK_X_UP, WALKWAY_BRACKET_T, WALKWAY_GRATE_T, WALKWAY_H, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_LEFT_X, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X1, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_W)   # walkway builders (Phase 1, moved from overview)
 
 ruby_box = draw.ruby_box
 ruby_cylinder = draw.ruby_cylinder
@@ -671,24 +671,23 @@ def fp_combined_corner_plate(wall_yd, din, cx=None):
     # by 2 TEK screws (not bolted through). The plate's 4 wall through-bolts sit at the plate CORNERS, the
     # LOW pair dropped BELOW the beam so they don't foul it; the outboard region carries the BR film rail
     # (seated + end-flanged). (F2 rework, 2026-08-18.)
-    x_in = cx - pw / 2 - RWK_BEARER_W                      # 4523.2 — plate inboard edge (= walkway beam inboard edge)
+    x_in = cx + pw / 2 - FP_BR_PLATE_W                     # plate inboard edge — whole-mm plate width, backs the walkway beam
     x_out = cx + pw / 2                                    # 4724 — plate outboard edge
-    plate_w = pw + RWK_BEARER_W                            # 200.8 — widened plate width
-    beam_cx = x_in + RWK_BEARER_W / 2                      # 4548.6 — walkway beam centre
-    z0, z1 = RWK_ARM_BOT - 48, rail_top + 5                 # plate bottom dropped so the LOW corner bolts clear the beam; top backs the rail end flange
+    plate_w = FP_BR_PLATE_W                                # widened plate width (150 + the 2in beam, rounded to whole mm)
+    z0, z1 = RWK_ARM_TOP - FP_BR_PLATE_ARM_DROP, rail_top + 5   # plate bottom located from the arm top (whole mm); top backs the rail end flange
     out = [
         ruby_box(f"FP combined corner plate ({tag})", x_in, piy, z0, plate_w, 10, z1 - z0, color=C_STEEL),
         ruby_box(f"FP combined corner ext plate ({tag})", x_in, poy, z0, plate_w, 10, z1 - z0, color=C_STEEL),
         ruby_prism(f"FP combined beam seat + upstand ({tag})",   # ONE L cleat: the shelf the beam sits on runs under the upstand its web screws to
-                   [(x_in, RWK_ARM_BOT - 12), (x_in + RWK_BEARER_W + 8, RWK_ARM_BOT - 12), (x_in + RWK_BEARER_W + 8, RWK_ARM_BOT + RWK_AH),
-                    (x_in + RWK_BEARER_W, RWK_ARM_BOT + RWK_AH), (x_in + RWK_BEARER_W, RWK_ARM_BOT), (x_in, RWK_ARM_BOT)],
+                   [(x_in, RWK_ARM_BOT - 12), (RWK_X_R + 8, RWK_ARM_BOT - 12), (RWK_X_R + 8, RWK_ARM_BOT + RWK_AH),
+                    (RWK_X_R, RWK_ARM_BOT + RWK_AH), (RWK_X_R, RWK_ARM_BOT), (x_in, RWK_ARM_BOT)],
                    sy, 55, color=C_STEEL, axis="y"),
         ruby_box(f"FP combined BR rail seat ({tag})", cx - 30, sy, rail_bot - 12, 60, 55, 12, color=C_STEEL),
     ]
     blo, bhi = min(piy, poy), max(piy, poy) + 10
     # 4 wall through-bolts at the plate CORNERS — LOW pair BELOW the beam, HIGH pair near the top.
     for bx in (x_in + 20, x_out - 20):
-        for bz in (RWK_ARM_BOT - 30, rail_top - 15):
+        for bz in (RWK_ARM_TOP - FP_BR_PLATE_BOLT_DROP, rail_top - 15):
             out.append(ruby_bolt(f"FP combined bolt M12 ({tag}) X{int(bx)} Z{int(bz)}", bx, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL, head="base", nut="far"))
     # Beam locked to the upstand by 1 HORIZONTAL TEK screw (axis X) through the beam web + the upstand.
     out.append(ruby_bolt(f"FP combined beam TEK screw ({tag})", x_in - 4, sy + 28, (RWK_ARM_BOT + RWK_ARM_TOP) / 2,
@@ -705,7 +704,7 @@ def ibc_cantilever_arms(x_to=None):
     `x_to` is how far the arm reaches inward (default RWK_X_L — the inner long beam)."""
     x_to = RWK_X_L if x_to is None else x_to
     ac_z, ep_t, ep_w, ep_h = (RWK_ARM_BOT + RWK_ARM_TOP) / 2.0, 8, 65, RWK_J6_EP_H   # arm mid-Z / end-plate thickness, width(Yd = arm 50.8 + weld toe) / height(Z, taller for bolts above)
-    ep_bz = ac_z - 65.0                                                     # end-plate (FRONT) bottom Z37 — covers the arm weld + bears against the upright front face (clear of any rail)
+    ep_bz = RWK_ARM_TOP - 78.0                                              # end-plate (FRONT) bottom Z37 (whole mm from the arm top) — covers the arm weld + bears against the upright front face (clear of any rail)
     # The REAR backing plate sits in the box-interior corner, where the corridor bottom-ring X-rail also
     # starts — so its bottom is raised to BUTT the rail top (no interpenetration, no fused seam). The bolt
     # group is at Z175/205, so the shorter plate still fully spreads it. (CJ rail clash fix, 2026-08-17.)

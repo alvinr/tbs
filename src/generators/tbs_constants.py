@@ -201,6 +201,7 @@ FP_LIFT_PIN_D      = 8    # left-rail lift-out: Ø8 304 dowels, pressed in, cham
 FP_LIFT_NEAR_PIN_YD = (22, 62)  # near-end dowels in the saddle seat, from the back-plate inboard face (mm) — before the rollers' reach (Yd≈97)
 FP_LIFT_NEAR_THUMB_YD = 34  # near-end M6 thumb screw (cargo-door side, through the seat's side gusset into an M6 thread tapped in the web), from the back-plate inboard face (mm)
 FP_LIFT_L_T        = 6.35 # far-joint L bracket: 304 angle 2 × 2 × ¼in (mm)
+FP_LIFT_L_W        = 44   # far-joint L bracket: horizontal leg trimmed to this from the vertical leg's outer face (mm) — 0.35mm short of the rail lip
 FP_LIFT_L_YD       = (-75, 45)  # far-joint L bracket span about the cut (mm)
 FP_LIFT_FAR_PIN_YD = (-55, -20) # far-joint dowels (in the removable's bottom flange), about the cut (mm)
 FP_LIFT_THUMB_YD   = -38  # far-joint M6 thumb screw (up from below, into an M6 thread tapped in the removable's bottom flange), about the cut (mm)
@@ -220,6 +221,17 @@ FP_ZSTOP_ROOM      = 13   # green bar beyond the Z carriage's rest end (mm) — 
 FP_STOP_EDGE       = 9    # stop set-screw centre from its bar end (mm): M6 set screw through the 6.35mm bar, 2.5mm proud on the pad side
 FP_STOP_PROUD      = 8 - 6.35  # M6×8 flat-tip set screw (92605A127) through the 6.35mm bar: 1.65mm proud into the carriage pad's path, flush behind (mm)
 XSLIDE_CARR_LEN    = 60   # cross-slide carriage length along its bar (mm)
+XSLIDE_CARR_H      = 54   # X + Z carriage height (Z) (mm): from XSLIDE_CARR_WALL on the film side of the purple bar, past its far edge (7.9mm wall)
+XSLIDE_SLOT_CLR    = 0.05 # running clearance in each machined slot over the bar + its pads / gib (mm); slots toleranced +0.1/0
+XSLIDE_X_SLOT_W    = XSLIDE_BAR_T + 2 * XSLIDE_UHMW_T + XSLIDE_SLOT_CLR   # 12.8 — X-carriage through-slot across Y: bar + a pad each face
+XSLIDE_X_SLOT_H    = XSLIDE_BAR_W + XSLIDE_GIB_T + XSLIDE_SLOT_CLR        # 44.5 — X-carriage through-slot in Z: bar + the gib
+XSLIDE_Z_SLOT_W    = XSLIDE_BAR_T + XSLIDE_UHMW_T + XSLIDE_SLOT_CLR       # 9.6 — Z-carriage open slot across X: edge-on green bar + one pad
+XSLIDE_X_CARR_D    = 46   # X carriage depth along Y, front face → back face (mm)
+XSLIDE_X_SLOT_WALL = 5    # X carriage front face → its through-slot (mm)
+XSLIDE_X_NOTCH_D   = 10   # hanger notch depth from the X carriage's back face (mm) — the 9.53 hanger sits 0.47 below the cheeks
+XSLIDE_Z_CARR_W    = 14   # Z carriage body across X, from its open face (the green bar's outboard face) to its inboard face (mm)
+XSLIDE_Z_CARR_D    = 62   # Z carriage depth along Y (mm)
+XSLIDE_XBAR_Y      = 48   # purple X bar's front face, from the Z carriage's front face (mm) — the J2 weld station
 J2_FILLET          = 6    # J2 fillet-weld leg (mm) — 6 since locks C2 put W/2 on each bottom corner (E10 C4): the purple X way welded all round to the Z carriage inboard face (304, 308L filler)
 FP_UJ_INSET        = 25   # U-joint centre inboard of the frame corner, both ways (mm) — on the 2in frame leg's centreline; the stub passes through the frame in-plane leg + the corner plate, leaving the film window clear
 FP_RAIL_X_R_TRIM   = 25   # right rail line pulled 25mm inboard of FP_X_R to clear the IBC frame (mm)
@@ -240,8 +252,9 @@ FP_IMAGE_X_L = FP_FRAME_X_L + MUSLIN_FRAME_INSET                           # 375
 FP_IMAGE_X_R = FP_FRAME_X_R - MUSLIN_FRAME_INSET                           # 4509 — image right edge X
 # Input-stub SPIN bearing (2026-12-12): the U-joint's input stub turns freely in the hanger, so each corner is a
 # full 3-axis pivot (cross pins = tilt + swing, stub spin = the in-plane twist combined tilt + swing needs).
-FP_HANGER_W = 44.45          # 304 hanger plate width (mm)
+FP_HANGER_W = 45             # 304 hanger plate width (mm) — cut from the 3/8 × 6 × 12in plate; sets the X-carriage notch
 FP_HANGER_T = 9.53           # 304 hanger plate thickness (mm) = 3/8in — square to the stub, carries the bushing
+FP_HANGER_BOLT_X = 12        # hanger → X carriage M5 pair at ±this from the plate centreline (mm) — the Ø10.4 countersink rim stays 5.3mm off the 45mm plate's edge
 SPIN_BUSH_FLANGE_OD = 15.875 # flanged acetal sleeve bearing 3/8in ID × 1/2in OD × 3/8in (McMaster 2705T55) — flange OD 5/8in (mm)
 SPIN_BUSH_FLANGE_T  = 1.6    # bushing flange thickness (mm) = 1/16in — thrust face against the U-joint input yoke
 SHAFT_COLLAR_OD = 19.05      # 3/8in set-screw shaft collar (McMaster 6462K14, eng-specs datasheet) — OD (mm) = 0.75in
@@ -272,7 +285,7 @@ SKATE_AXLE_OD   = 10     # axle OD (mm) — Ø10 304 shaft, M6 tapped one end, D
 SKATE_KEEPER_W  = 12     # keeper roller width (mm, cut)
 SKATE_AXLE_WASHER_T = 1.6   # DIN 433 M10 washer under the circlip (mm)
 SKATE_AXLE_CLIP_T   = 1.0   # DIN 471 Ø10 external circlip (mm)
-SKATE_AXLE_END      = 1.0   # shaft left beyond the circlip groove (mm)
+SKATE_AXLE_END      = 1.4   # shaft left beyond the circlip groove (mm) — sized so the turned axles cut to whole mm (44 / 40)
 SKATE_ROLLER_SP = 40     # load-roller pitch along the rail (Yd) on the carriage plate (mm)
 # Skate carriage plate — 6mm 6061-T6; the MOVING part the 4-wheel skate + Z-slide + rail brake mount to
 # (Sheet 3 View A). H needs ≥171 so the top keeper-axle row clears its ≥2×Ø10 edge distance; rounded UP
@@ -285,8 +298,8 @@ CARRIAGE_PLATE_KEEPER_EDGE = 28  # keeper-axle row → plate TOP edge (mm, Sheet
 # Skate axle lengths (mm): plate rail-side face → past the circlip on the free end (the axle butts the plate; the M6
 # flat-head through the plate clamps it, head flush in the outer face). Load roller centred on the rail, keeper too.
 _AXLE_CLIP_STACK = SKATE_AXLE_WASHER_T + SKATE_AXLE_CLIP_T + SKATE_AXLE_END
-SKATE_AXLE_LEN        = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_ROLLER_W / 2 + _AXLE_CLIP_STACK   # 43.6 load axle
-SKATE_KEEPER_AXLE_LEN = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_KEEPER_W / 2 + _AXLE_CLIP_STACK   # 39.6 keeper axle
+SKATE_AXLE_LEN        = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_ROLLER_W / 2 + _AXLE_CLIP_STACK   # 44 load axle
+SKATE_KEEPER_AXLE_LEN = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_KEEPER_W / 2 + _AXLE_CLIP_STACK   # 40 keeper axle
 # Film-plane locks (C2): 3 rail brakes (BL, BR, TR) + 3 slide levers at the bottom (BL X, BL Z, BR Z).
 FP_LOCK_LEVER_HUB_D = 16   # M6 adjustable clamping lever (McMaster 6267T43, 303 SS stud) — hub Ø (mm, est)
 FP_LOCK_LEVER_HUB_H = 24.5 # hub projection proud of the face (mm) — McMaster 6267T43 drawing
@@ -303,7 +316,8 @@ FP_BR_SEAT_SCREW_YD    = (12, 37)     # rail end → seat: 2× M8 flat-head, Yd 
 # J1 spacer (6061, between the carriage plate and the green Z way): the Z carriage's open face slides in the plane of the
 # spacer's front face, so the spacer may be WIDER than the bar — wide enough for the 4× M8 J1 pattern.
 FP_J1_SPACER_W         = 25.4         # spacer width along Yd (mm) — plain ¾ × 1in 6061 bar, centred on the green bar; narrower than the gap between the Z-carriage lips
-FP_J1_SPACER_L         = 148          # spacer length (mm) — 4 cut from ONE 24in bar (McMaster 8975K624: 4×148 + kerf = 601 < 610)
+FP_J1_COL_X            = 35           # J1 column (= the green bar centreline) from the carriage plate's frame-side edge (mm) — sets the whole Y stack of the cross-slides
+FP_J1_SPACER_L         = 148         # spacer length (mm) — 4 cut from ONE 24in bar (McMaster 8975K624: 4×148 + kerf = 601 < 610)
 FP_ZKEEP_LIP_T         = 3.0          # Z carriage is a C: lips this thick behind the green bar's edges (mm)
 FP_ZKEEP_LIP_W         = 5.0          # lip overlap behind each bar edge (mm)
 FP_ZKEEP_CLR           = 0.4          # running clearance between the lips and the bar's back face (mm)
@@ -321,12 +335,11 @@ FP_ZLOCK_OFFSET = 11   # Z-lock stud offset from the green bar centreline (towar
 # both arms coplanar in the frame plane (parts.py corner-l-plate; was a press-brake 6×8 L-plate until
 # 2026-09-05, then a stock 4×4×¼ bent ANGLE until 2026-10-21 — the bent leg fouled the cross-slide/carriage
 # packaging, so the mount is now a FLAT L-plate with both legs in the frame plane). LEG/CUT define the L: two
-# 4in arms, ~6in overall span, ¼in thick. (5mm-cut-rule EXEMPT: a laser/waterjet DXF profile, not a
-# saw/shear-fence cut — the round 4in/6in imperial gains nothing from a metric 5mm round.)
-CORNER_PLATE_LEG = 101.6   # L-gusset arm width (mm) = 4"
-CORNER_PLATE_CUT = 152.4   # L-gusset overall span along each frame member (mm) = 6"
+# 100mm arms, 150mm overall span, ¼in thick — a laser/waterjet DXF profile in metric (only the plate is imperial stock).
+CORNER_PLATE_LEG = 100     # L-gusset arm width (mm)
+CORNER_PLATE_CUT = 150     # L-gusset overall span along each frame member (mm)
 CORNER_PLATE_T   = 6.35    # plate thickness (mm) = 1/4"
-CORNER_PLATE_HOLE_EDGE = 25.4  # J5 bolt edge distance from the arm edge (mm, 1") — >2xM6 dia
+CORNER_PLATE_HOLE_EDGE = 25    # J5 bolts: from the gusset's outer (frame-heel) edge, on the 2in frame leg (mm) — 75mm to the arm's inner edge, 16mm end distance at the far bolt
 CORNER_PLATE_HOLE_SP   = 38     # J5 bolt pair spacing along each arm (mm)
 CORNER_PLATE_HOLE_P0   = 96     # J5 first bolt of each pair, from the frame corner along its arm (mm); 2nd at +HOLE_SP
 # Corner joint = super-swivel ROD END (McMaster 6960T25, datasheet 6960T251) — replaces the Belden U-joint + spin bushing +
@@ -349,6 +362,7 @@ FP_ROD_END_BOLT_D    = 12.7    # ½in bolt through the ball (on the tilt axis)
 FP_CLEVIS_W   = 50.8    # outside width (mm) = 2in
 FP_CLEVIS_T   = 4.57    # wall (mm) = 0.18in
 FP_CLEVIS_LEN = 36      # ring length = the clevis depth along Z (mm)
+FP_CLEVIS_BOLT_H  = 36  # rod-end bolt (tilt axis) above the clevis base underside = the gusset's back face (mm); the shank's set in the hanger takes up the rest
 FP_CLEVIS_SCREW_X = 13  # base screws at ±this from the joint centre (mm) — nylocs clear the rod-end housing (±5.75) and the legs (±20.8)
 
 # ── Pinhole disc holder (front board) — replaces the retired tilt-swing mechanism ─────────────
@@ -396,7 +410,7 @@ PDH_TS_D          = 6     # M6 knurled thumb screws (clamp force for a lens boar
 # clipped by the 5mm carrier (a straight Ø6 bore cut off everything beyond ~21° off-axis).
 PDH_CARRIER_BORE  = 3     # Ø bore at the shim (camera) face — > the pinhole, inside the shim footprint
 PDH_CARRIER_CSK   = 100   # countersink included angle (°) — 50° half-angle > the ~47° film-corner ray at nominal depth
-PDH_CARRIER_CSK_D = round(PDH_CARRIER_BORE + 2 * PDH_DISC_T * math.tan(math.radians(PDH_CARRIER_CSK / 2)), 1)  # = 14.9 at the scene face
+PDH_CARRIER_CSK_D = round(PDH_CARRIER_BORE + 2 * PDH_DISC_T * math.tan(math.radians(PDH_CARRIER_CSK / 2)))  # = 15 at the scene face (14.9 exact; the csk is called up to a whole Ø)
 # Wall-frame adapter — the flat steel plate welded to the interior crests of the corrugated pinhole wall (a long side wall); the Ø180 front plate
 # bolts to it (4× M6 @ PDH_MOUNT_BC). It presents the machined flat datum; every alignment starts here.
 PDH_ADAPT_OD      = 240   # adapter plate Ø (S275 steel, welded to the wall crests)
@@ -523,7 +537,7 @@ PANEL_CUT_YD   = 180    # fixed-left-panel width / swing cut (mm) — 160 min to
 HP_LATCH_YD      = PANEL_CUT_YD - 30   # 150 — latch axis Yd, over the fixed left box
 HP_LATCH_ZS      = (500, 1900)         # latch heights (mm AFF) — comfortable standing operation
 HP_LATCH_TAB_T   = 6                   # bridge tab thickness (within the 1619A74 0.24in grip)
-HP_LATCH_FACE_X  = 70                  # handle-side face of the bridge tab (X, interior of the stile face X50.8)
+HP_LATCH_STANDOFF = 13                 # stand-off bar thickness (X): stile interior face → bridge tab
 HP_LATCH_CAM_D   = 50                  # face → cam bearing face (mid of the 45–55mm adjustment)
 HP_LATCH_STRIKE_T = 4                  # strike doubler under the fixed box's interior flange
 HP_LATCH_SLOT    = (18, 52)            # W × H vertical slot (ply + flange + doubler) the cam turns up into to release
@@ -620,13 +634,13 @@ LT_LAP_H       = 25       # shell lap over each cap rim (mm)
 LT_RIVET_D     = 3.18     # 1/8" 18-8 SS blind rivet, low-profile head (McMaster 97525A425 shell→cap / 97525A435 housing→frame)
 LT_RIVET_HOLE  = 3.3      # drill hole Ø (mm) — #30 drill, 0.129–0.133" per the rivet datasheet
 LT_RIVET_PITCH = 60       # rivet pitch around the cap rim (mm)
-LT_RIVET_N     = round((LT_SHELL_ARC / 360) * math.pi * LT_CAP_OD / LT_RIVET_PITCH)   # ≈ 35 rivets per cap (280° shell arc)
+LT_RIVET_N     = round((LT_SHELL_ARC / 360) * math.pi * LT_CAP_OD / LT_RIVET_PITCH)   # ≈ 31 rivets per cap (280° shell arc)
 LT_RIM_RIVET_PITCH = 120  # rim-angle flat-leg → cap rivet pitch (mm; coarser than the shell rivets)
 # ── Housing (outer skin) → FRAME attachment (2026-08-21). The fixed housing laps a
 # rolled rim-angle welded to the frame top/bottom beams (opening edges stiffened by Al
 # edge channels, not jamb posts); SS rivets + DP8010.
 LT_HOUSING_ARC     = 360 - 2 * LT_OPENING_DEG   # 200 — housing material arc (two 100° arcs; two 80° openings)
-LT_HOUSING_RIVET_N = round((LT_HOUSING_ARC / 360) * math.pi * 2 * LT_HOUSING_R / LT_RIVET_PITCH)  # ≈ 26 per top/bottom edge
+LT_HOUSING_RIVET_N = round((LT_HOUSING_ARC / 360) * math.pi * 2 * LT_HOUSING_R / LT_RIVET_PITCH)  # ≈ 23 per top/bottom edge
 # ── Running-gap light-seal WIPER (2026-08-24) — nylon strip brushes on the ROTATING drum.
 # Vertical brush strips on the drum OD, bristles wiping the FIXED housing bore.
 # Spaced ≤100° (the housing material-arc width) so a strip always sits in each 100° arc at
@@ -662,6 +676,7 @@ BAY_WALL_T  = 3.18                     # bay box wall thickness (mm) — 1/8" HD
 
 # ── Film-plane demountable brace cage (rev: rigidity + drum + walkway) ────────
 BRACE_RHS   = 50.8                   # brace member section 2×2×0.120in steel SHS (50.8mm; #26 — 50mm nominal isn't stock, 2in is)
+HP_LATCH_FACE_X = BRACE_RHS + HP_LATCH_STANDOFF + HP_LATCH_TAB_T   # 69.8 — handle-side face of the bridge tab (X from the stile exterior face; the stile is 2in SHS)
 # Container cargo-door frame section — 50×20×3 RHS (reuses the IBC retaining-bar section, ibcf-rhs),
 # lighter than the old 2×2×0.120 tube: the frame is NO LONGER weight-bearing (the pivot post carries the
 # hinge panel), it only takes seal-compression + cam-latch load. 50mm FACE = the seal landing; 20mm DEPTH.
@@ -748,12 +763,12 @@ LT_BRG_STANDOFF  = LT_STUB_SHAFT_L - 20 - 25   # 30 — cap top → upper-bearin
 LT_BEAM_STANDOFF = LT_STUB_SHAFT_L - 8         # 67 — cap top → top-axle-beam underside (mount plate fills the 12mm below it)
 LT_TBEAM_Z0      = DRUM_H_LT + LT_BEAM_STANDOFF          # 2167 — top-beam underside (= housing top)
 LT_CAGE_TOP      = LT_TBEAM_Z0 + LT_AXLE_BEAM_H          # 2217 — cage/beam TOP (clears 2388 by 171)
-LT_LBRG_Z0       = PANEL_FLOOR_GAP - 25                  # 105 — lower-bearing bottom (short stub below the Z130 cap)
-LT_BBEAM_Z1      = LT_LBRG_Z0 - LT_BRG_PLATE_T           # 93 — bottom-beam top (mount plate 93..105 sits above it)
+LT_LBRG_Z0       = PANEL_FLOOR_GAP - 25                  # 192 — lower-bearing bottom (short stub below the bottom cap)
+LT_BBEAM_Z1      = LT_LBRG_Z0 - LT_BRG_PLATE_T           # 180 — bottom-beam top (the mount plate sits on it, up to LT_LBRG_Z0)
 LT_CAGE_BOT      = LT_BBEAM_Z1 - LT_BBEAM_H              # bottom-beam bottom Z (40mm beam → 25mm post clr)
 # Fixed housing (outer light-seal skin) spans BEAM-TO-BEAM (top-beam under face → bottom-beam top
 # face): it laps + rivets to rim-angle on the two beams (which cross it) and skirts the hub gaps.
-LT_HOUSING_Z_BOT = LT_BBEAM_Z1                  # 93 — bottom-beam top face (housing bottom)
+LT_HOUSING_Z_BOT = LT_BBEAM_Z1                  # 180 — bottom-beam top face (housing bottom)
 LT_HOUSING_Z_TOP = LT_TBEAM_Z0                  # 2167 — top-beam under face (housing top)
 # Housing OPENING-EDGE stiffener (2026-08-23; RIVET-ONLY 2026-09-08) — replaces the steel
 # jamb posts. Each of the fixed housing's two openings (EXT+INT) leaves two free vertical
@@ -846,12 +861,12 @@ EVAP_STOW_Z    = 160     # sits on raised grating surface (WALKWAY_H 140 + 20mm 
 # external power panel.  See electrical-report.md §AC isolation & safety.
 # Victron Phoenix 12/375 120V VE.Direct GFCI (PIN123750510; eng-specs/Inverter-VE.Direct-12V-24V-48V-375VA-120V-GFCI.pdf):
 # 181.3mm over the mounting feet (166 body) × 259.9mm long incl. the DC terminals × 84.4mm deep. Stands beside the battery
-# stack, flush with the EP column's right lip (9mm from the stack), terminals UP (the processing tray is below).
+# stack, against the EP column's right lip, terminals UP (the processing tray is below).
 INVERTER_Z   = 205     # bottom Z (mm) — clear of the near-walkway cantilever plate + M12 bolt (top Z200); top (terminals) Z465
 INVERTER_W   = 181.3   # width along X (mm), over the feet
 INVERTER_H   = 259.9   # height (mm), incl. the DC terminals at the top
 INVERTER_D   = 84.4    # protrusion from the backboard (Yd, mm)
-INVERTER_X   = 1829 + 400 - 6 - INVERTER_W   # 2041.7 — left edge X (mm): flush with the EP column's right lip = EP_X + EP_COL_W − 6 − W (EP_X/EP_COL_W defined below; asserted there)
+INVERTER_X   = math.floor(1829 + 400 - 6 - INVERTER_W)   # 2041 — left edge X (mm): against the EP column's right lip (EP_X + EP_COL_W − 6 − W), down to whole mm (EP_X/EP_COL_W defined below; asserted there)
 
 # Circuit E power — the Hessaire MC18M draws 85W AC; on the 12V battery bus through the
 # 12V→120V inverter that is 85 ÷ 0.88 efficiency = 97W. COMPUTED so the bus draw can't drift
@@ -881,8 +896,10 @@ PWR_PANEL_COVER_D  = 90    # interior cover hood depth behind the face plate (en
 PWR_PANEL_COVER_T  = 1.5   # hood sheet (16 ga), open at the bottom for the cable entries
 # Face-plate device layout (mm from the plate's lower-left corner, viewed from outside) — SINGLE SOURCE for the
 # 3D model and the face-plate fabrication sheet (Electrical Sheet 8):
-PP_MC4_XS   = (57.5, 82.5)          # + / − MC4 bulkhead columns (Ø17 holes)
-PP_MC4_VF   = (0.36, 0.5, 0.64)     # the 3 string pairs' heights, fraction of PWR_PANEL_H
+PP_MC4_XS   = (57, 83)              # + / − MC4 bulkhead columns (Ø17 holes)
+PP_MC4_PITCH = 34                   # row pitch of the 3 string pairs, the middle pair on the plate's mid-height
+PP_MC4_ZS   = tuple(PWR_PANEL_H // 2 + k * PP_MC4_PITCH for k in (-1, 0, 1))   # (86, 120, 154) — string-pair row heights
+PP_MC4_VF   = tuple(z / PWR_PANEL_H for z in PP_MC4_ZS)                         # … as a fraction of PWR_PANEL_H (3D + lint)
 PP_ESTOP_XY = (150, 100)            # E-stop center (22mm mount)
 # McMaster 6741K41 22mm panel-mount E-stop, both E-stops (eng-specs/6741K41...PDF): Ø1-1/4in button 1-9/16in proud of the
 # panel, body 1-3/16 × 1-13/16in and 1-13/16in deep behind it. Button length and neck Ø scaled from the drawing.
@@ -1006,13 +1023,13 @@ BUSBAR_NEG_DZ, BUSBAR_POS_DZ   = 138.5, 172.5      # (−) / (+) busbar bottom a
 M6006_FACE, M6006_BODY_D, M6006_KNOB_L = 74.93, 45.58, 38.76   # square face · body depth · knob proud of the body
 # EP fascia switch row (2026-12-11), one row in START-UP order read left → right facing the board (= −X): 1 main disconnect,
 # 2 PV disconnect, 3 Cct-E (cooler) disconnect, 4 Cct-C master pump switch (Blue Sea 6010 dual-circuit — the same m-Series body);
-# shut down 4 → 1. The E-stop sits alone below the row. Four 74.93mm bodies + 3 gaps, centered between the side lips.
-EP_SW_GAP    = 20                                                  # clear gap between switch bodies
-EP_SW_MARGIN = (EP_COL_W - 12 - 4 * M6006_FACE - 3 * EP_SW_GAP) / 2   # lip → first / last body
-EP_MAIN_DX   = EP_COL_W - 6 - EP_SW_MARGIN - M6006_FACE / 2        # 1 — main disconnect center X from EP_X
-PV_DISC_DX   = EP_MAIN_DX - M6006_FACE - EP_SW_GAP                 # 2 — PV disconnect
+# shut down 4 → 1. The E-stop sits alone below the row. Four 74.93mm bodies on a whole-mm pitch (≈20mm clear between
+# bodies), the row near-centered between the side lips (≈14mm lip → body each end) so the fascia cut-outs land on whole mm.
+EP_SW_PITCH  = 95                                                  # switch center pitch
+EP_MAIN_DX   = 342                                                 # 1 — main disconnect center X from EP_X
+PV_DISC_DX   = EP_MAIN_DX - EP_SW_PITCH                            # 2 — PV disconnect (247)
 PV_DISC_X    = EP_X + PV_DISC_DX
-CCTE_DISC_DX = PV_DISC_DX - M6006_FACE - EP_SW_GAP                 # 3 — Cct-E disconnect
+CCTE_DISC_DX = PV_DISC_DX - EP_SW_PITCH                            # 3 — Cct-E disconnect (152)
 EP_ESTOP_DX  = PV_DISC_DX - 26                                     # interior E-stop, alone below the row (its trip line clear of the MRBF, its link clear of the AC line)
 EP_ESTOP_Z   = EP_H_LO - 230                                       # interior E-stop center Z
 M6006_DIAL_D, M6006_PADDLE_W = 50, 16                          # knob dial Ø + grip paddle width (scaled from the knob drawing)
@@ -1098,7 +1115,7 @@ SHELF_YD_FAR   = SHELF_YD_NEAR + SHELF_DEPTH   # front edge when deployed (= 225
 SHELF_H        = 1075    # deployed work-surface (board top) height AFF (mm) — 935mm above the Z140 walkway deck; ~36.8in, just over the 36in US counter standard
 SHELF_T        = 18      # shelf board thickness (mm) — 18mm ply, ply-primary (steel frame removed 2026-09-07, chem-shelf-blueprint-spec.md)
 SHELF_STAY_N   = 2       # support stays (wall-above to front corners; carry the load)
-SHELF_STOW_TOP_Z = SHELF_H + SHELF_DEPTH  # 1375 — folded-up (transport) top; the tap top aligns here
+SHELF_STOW_TOP_Z = SHELF_H + SHELF_DEPTH  # 1300 — folded-up (transport) top; the tap top aligns here
 
 # Ceiling pull-cord (light switches D/G) bottom Z — the cords hang in the chem-shelf
 # footprint (X1180–1780), so they end ABOVE the deployed shelf top (SHELF_H + 15 lip)
@@ -1127,11 +1144,11 @@ TOGGLE_BODY_W, TOGGLE_BODY_H, TOGGLE_BODY_D = 15.7, 28.4, 29.5   # body behind t
 DSW_BOX_W, DSW_BOX_H, DSW_BOX_D = 90, 90, 90.4       # box face width (X) × height (Z) × depth off the board (Yd)
 DSW_GLAND_OD, DSW_GLAND_L = 25, 28                   # M20 cord grip body below the box (hex across flats × length outside)
 DSW_GLAND_INSET = 22                                 # each gland's center this far in from the box's −X / +X edge
-# Master pump switch (EP fascia, between the main + PV disconnects): McMaster 6515N11 IP67 polycarbonate box (drawing
+# Master pump switch (EP fascia, 4th in the switch row): McMaster 6515N11 IP67 polycarbonate box (drawing
 # eng-specs/6515N11_Machine-Mount Submersible Enclosure.pdf: body 2.05 × 1.97in, 1.38in deep, 3.26in across the ears; inside
 # 1.58 × 1.50 × 1.16in) turned ears UP/DOWN so it fits the 75mm gap. Inside depth = the toggle body depth, so the terminals
 # reach the wiring through a window in the box back + fascia (C1/C2 feeds + the switched feed land behind the fascia).
-MSW_DX = CCTE_DISC_DX - M6006_FACE - EP_SW_GAP          # 4 — master pump switch (Blue Sea 6010) center X from EP_X
+MSW_DX = CCTE_DISC_DX - EP_SW_PITCH                    # 4 — master pump switch (Blue Sea 6010) center X from EP_X (57)
 MSW_BOX_W, MSW_BOX_H, MSW_BOX_D = 50, 52, 35         # body width (X) × height (Z) × depth off the fascia (Yd)
 MSW_BOX_EAR_SPAN, MSW_BOX_EAR_T = 83, 6              # ear-to-ear (Z) · ear plate thickness at the back (scaled from the 6515N11 side view)
 MSW_BOX_ZC = EP_DISC_Z                               # master pump switch center Z — on the switch row
@@ -1356,10 +1373,10 @@ IBC_FRONT_BAR_N_PER_TIER = 2   # bars per tote face (upper + lower) — R5
 # Floor feet — one under each of the 4 corridor uprights
 IBC_FOOT_PLATE     = 150   # foot plate length along X (mm)
 IBC_FOOT_PLATE_T   = 12    # foot plate thickness (mm)
-IBC_FOOT_TAB       = 50    # foot plate's CORRIDOR-side tab past the upright's inboard face (mm) — the plate runs
-                           # from the upright's outer (tote-side) face inboard only, so nothing reaches under a
-                           # bottom-tote pallet; the bolt row sits mid-tab (25mm edge distance)
-IBC_FOOT_PLATE_D   = IBC_FRAME_RHS + IBC_FOOT_TAB   # 100.8 — foot plate depth along Yd (upright + tab)
+IBC_FOOT_PLATE_D   = 100   # foot plate depth along Yd (mm) — the plate runs from the upright's outer (tote-side)
+                           # face inboard only, so nothing reaches under a bottom-tote pallet
+IBC_FOOT_BOLT_EDGE = 25    # foot bolt row from the plate's CORRIDOR-side edge (mm) — Ø14 hole, ~1.8·d edge distance
+IBC_FOOT_TAB       = IBC_FOOT_PLATE_D - IBC_FRAME_RHS   # 49.2 — corridor-side tab past the upright's inboard face (the 2in SHS sets it; reference only)
 FLOOR_PLATE_T      = 8     # floor-anchor sub-plate (strongback) thickness (mm) — the shared steel plate the
                            # feet/legs bolt to and that self-taps into the cross-members (container floor
                            # members aren't standardized; ISO 1496-1). The feet sit ON this plate, so the
@@ -1386,6 +1403,11 @@ FP_CORNER_SEAT_T    = 10    # seat plate thickness (mm)
 FP_CORNER_SEAT_GUSSET_H  = 120   # triangular gusset web depth down the back-plate (mm) — single source for the 2D Sheet 17 + 3D gusset (parts 110×120)
 FP_CORNER_SEAT_BOLT_D    = 12    # M12 wall anchor bolt — reserved (seat spec; not drawn per-feature)
 FP_CORNER_SEAT_BOLT_N    = 4     # wall bolts per bracket — reserved (seat spec; not drawn per-feature)
+# BR COMBINED corner plate (near + far wall, X = RAIL_X_R): the BR rail seat plate widened inboard to back the walkway right
+# beam (walkway model fp_combined_corner_plate, Sheet F11). Z positions hang off the walkway arm TOP (RWK_ARM_TOP, Z115).
+FP_BR_PLATE_W        = 201   # plate width (mm): outboard edge RAIL_X_R + 75, inboard edge 0.2mm past the walkway beam's inboard face
+FP_BR_PLATE_ARM_DROP = 73    # plate bottom below the walkway arm top (mm) — the low bolt pair clears under the beam seat
+FP_BR_PLATE_BOLT_DROP = 55   # low wall-bolt row below the walkway arm top (mm) — 18mm above the plate bottom
 
 # Equipment-panel support frame — the wet-end panel is pushed back to butt the
 # film-plane (-X) face of the MIDDLE corridor upright station, which is extended
@@ -1412,8 +1434,8 @@ PROC_TRAY_PITCH = 10             # fall over tray depth for drainage (mm), 1:200
 # the plate + bolt spec is unchanged, only the X station moves. Derived
 # from PROC_TRAY_X_R so a tray-edge change carries the feet with it (can't drift back into the basin).
 IBC_FOOT_TRAY_GAP    = 5    # front foot plate inboard edge → tray rim clearance (mm)
-_IBC_FRONT_FOOT_X0_STD = (IBC_COL_X - 20 + IBC_FRAME_RHS / 2) - IBC_FOOT_PLATE / 2   # 4604.4 — std inboard edge (centered on FRONT_X upright)
-IBC_FRONT_FOOT_DX    = max(0.0, (PROC_TRAY_X_R + IBC_FOOT_TRAY_GAP) - _IBC_FRONT_FOOT_X0_STD)  # 29.6 — outboard shift applied to the FRONT feet only
+_IBC_FRONT_FOOT_X0_STD = (IBC_COL_X - 20 + IBC_FRAME_RHS / 2) - IBC_FOOT_PLATE / 2   # 4623.4 — std inboard edge (centered on FRONT_X upright)
+IBC_FRONT_FOOT_DX    = math.ceil(max(0.0, (PROC_TRAY_X_R + IBC_FOOT_TRAY_GAP) - _IBC_FRONT_FOOT_X0_STD))  # 11 — outboard shift applied to the FRONT feet only; rounded UP to whole mm (tray gap 5.4 ≥ IBC_FOOT_TRAY_GAP) so the sub-plate + its holes come out whole
 # Yd-ONLY drainage slope (rev 2026-08-03): the rigid pan falls 1:200 in Yd only (far rim → near
 # rim) and is LEVEL across X.  Level-across-X keeps the full-width spray beam (which rides the
 # floor) level so it clears the level walkway support arms — a dual-axis (to-a-corner) fall tilted
@@ -1470,8 +1492,8 @@ MAG_STUD_L   = 10       # M6 × 1 stud length (mm) — the handling knob screws 
 MAG_STUD_D   = 6        # stud thread (mm), M6
 MAG_KNOB_W   = 29       # two-arm knob span (mm) — McMaster 65035K26, M6 × 1 blind thread 12mm deep
 MAG_KNOB_L   = 19       # knob length (mm) — seats on the magnet; magnet + knob = MAG_H + MAG_KNOB_L proud
-MAG_INSET    = 19       # magnet center inboard of the muslin edge (mm) — centered on the strip (50.8/2 − 6)
-MAG_TAPE_W   = 50.8     # receptive strip width (mm) — 2in, cut across the 24-3/8in sheet (the 42mm face sits on it)
+MAG_INSET    = 19       # magnet center inboard of the muslin edge (mm) — centered on the strip (MAG_TAPE_W/2 − MAG_TAPE_OUT = 50/2 − 6)
+MAG_TAPE_W   = 50       # receptive strip width (mm) — cut across the 24-3/8in sheet (the 42mm face sits on it)
 MAG_TAPE_T   = 0.76     # receptive sheet thickness (mm) — 0.03in, McMaster 1086N12
 MAG_TAPE_OUT = 6        # tape runs this far outboard of the muslin edge (cutting/placement tolerance)
 MAG_N_LONG   = MUSLIN_CUT_W // MAG_SPACING + 1       # per top/bottom edge = 28
@@ -1513,8 +1535,8 @@ PROC_TRAY_FLOOR_Z_HIGH = PROC_TRAY_FLOOR_Z_LOW + PROC_TRAY_D * PROC_TRAY_SLOPE  
 PROC_TRAY_GUTTER_W        = 100     # gutter width in Yd (mm) — recessed band along the near rim
 PROC_TRAY_GUTTER_SLOPE    = 1.0 / 200                                       # inward fall (each side → center)
 PROC_TRAY_GUTTER_Z_CENTER = 2       # gutter floor Z at the center pickup (mm) — well drops to Z0 below
-_GUTTER_HALF_W            = (PROC_TRAY_X_R - PROC_TRAY_X_L) / 2             # 2229.5mm end→center run
-PROC_TRAY_GUTTER_Z_END    = PROC_TRAY_GUTTER_Z_CENTER + _GUTTER_HALF_W * PROC_TRAY_GUTTER_SLOPE  # ≈ 13.1mm (≈7mm deep)
+_GUTTER_HALF_W            = (PROC_TRAY_X_R - PROC_TRAY_X_L) / 2             # 2174.5mm end→center run (slope arithmetic only)
+PROC_TRAY_GUTTER_Z_END    = PROC_TRAY_GUTTER_Z_CENTER + _GUTTER_HALF_W * PROC_TRAY_GUTTER_SLOPE  # ≈ 12.9mm
 
 def tray_gutter_floor_z(x):
     """Gutter floor Z (mm) along the near rim — falls 1:200 inward from each end to the center pickup."""
@@ -1626,10 +1648,10 @@ PRINTS_LQG_MONTH_W1      = math.ceil(1000 / WASH1_TO_WASTE_L)                   
 #
 # Mounting varies by wall type:
 #   Near/far walkways (long walls): brackets bolt to corrugated wall ribs.
-#   Right walkway (IBC end):        floor-mounted posts bolted through container
-#       floor at X≈4640mm (just outside tray rim).  Cantilever arms reach back
-#       over tray rim to support walkway.  34mm clearance to IBC stack.
-#       Zero tray contact — posts on bare floor outside tray.
+#   Right walkway (IBC end):        cantilever rectangle (rev12, RWK_* block below) —
+#       2 long beams + 2 end beams, picked up at mid-span by 2 arms off the IBC
+#       corridor uprights; wall cleats + combined corner plates at the corners.
+#       Zero tray contact.
 #   Left walkway (cargo door end):  REMOVABLE LIFT-OUT — no wall brackets.
 #       Panel (hinged door) occupies the end wall at X=0 and SWINGS ~56° about
 #       the pivot for transport.  Left walkway must be removed before the swing.
@@ -1645,8 +1667,8 @@ PRINTS_LQG_MONTH_W1      = math.ceil(1000 / WASH1_TO_WASTE_L)                   
 WALKWAY_W       = 300    # walkway width (mm) — bracket arm cantilever distance
 WALKWAY_H       = 140    # deck height above floor (mm) = grate-underside Z115 + 25mm grate.
 #       The 25mm MS-S-100 grate sits on the SAME Z115 arm (grate bottom Z115, deck top Z140).
-#       The floor-leg cantilever arm (Z=75–115, 40mm deep) clears the 50mm tray rim AND the Z=54
-#       spray-bar top by 21mm — UNCHANGED (only the grate got 10mm thicker on top). The tray, bath
+#       The floor-leg cantilever arm (Z89.6–115, 1in deep) clears the 50mm tray rim AND the
+#       spray-bar top (Z67.1 at the near rim, Z78.1 at the far rim) by ≥11.5mm. The tray, bath
 #       and spray bar do NOT rise. Panel swing sweeps the bare Z115 brackets (walkway lifted out for
 #       transport) → PANEL_FLOOR_GAP is NOT tied to this. Costs ~60mm film-plane bottom (was 130/15mm).
 WALKWAY_GRATE_T = 25     # grating thickness (mm) — 1" McNichols MS-S-100 molded FRP (real product min; 15mm molded FRP doesn't exist, 2.60 lb/sf). Sits on the SAME Z115 arm → deck top 140.
@@ -1766,7 +1788,7 @@ LEFT_WK_CANT_FOOT_X0  = round(LEFT_WK_CANT_LEG_X + LEFT_WK_CANT_POST / 2 - LEFT_
 LEFT_WK_CANT_FOOT_BOLT_N = 4  # M10 floor anchors per foot (sealed penetrations)
 LEFT_WK_CANT_FOOT_BOLT_DX = (20, 60)  # anchor X offsets from the foot LEFT edge → X FOOT_X0+20/+60 (=130/170), OUTBOARD in the clear land: ~55mm clear of the post (X224.6) for driver access AND best-placed to react the cantilever's uplift (2026-08-18) [F3]
 LEFT_WK_CANT_FOOT_BOLT_DY = 18        # anchor ±Yd from the bracket centreline (within the 60mm foot width) [F3, 2026-08-18]
-LEFT_WK_CANT_ARM_Z0   = 89.6  # arm underside Z (mm) — 11.6mm above the full-width 1½ spray-bar top (Z78 at the far-left); top = grate bottom (115) => 25.4mm deep (2×1in × 0.120 steel). #26: 2×⅞ is non-stock — MetalsDepot/Metal Supermarkets carry only 2×1; Option B keeps the deck at 140, so the extra 3.4mm depth costs 3.4mm spray clearance (15→11.6mm). Deeper section ⇒ stronger arm (SF≈2.5 vs 2.1). Also single-sources the RIGHT frame arm (RWK_ARM_BOT).
+LEFT_WK_CANT_ARM_Z0   = WALKWAY_H - WALKWAY_GRATE_T - WALKWAY_BRACKET_ARM_H  # 89.6 — arm underside Z (mm), derived: grate bottom Z115 − the 1in (25.4) tube depth; dimension the arm from its TOP (Z115). 11.5mm above the full-width 1½ spray-bar top (Z78.1 at the far-left); 25.4mm deep (2×1in × 0.120 steel). #26: 2×⅞ is non-stock — MetalsDepot/Metal Supermarkets carry only 2×1; Option B keeps the deck at 140, so the extra 3.4mm depth costs 3.4mm spray clearance (15→11.6mm). Deeper section ⇒ stronger arm (SF≈2.5 vs 2.1). Also single-sources the RIGHT frame arm (RWK_ARM_BOT).
 LEFT_WK_CANT_ARM_W    = 50.8  # standard arm width in Yd (mm) — 2in of the 2×1in section (1in is the Z-depth)
 LEFT_WK_CANT_ARM_W_WIDE = 101.6  # widened (drum-exit punch-out) arm — 4×1×0.120in tube (4in face in Yd × 25.4 Z). REDESIGNED to US IBC/OSHA: the 605mm punch-out cantilever at 2×1 was only SF 1.04 under the 300 lbf tip load; 4×1 → SF 1.99 (walkway_load.py). Depth spray-bar-capped, so wider not deeper (2026-08-19).
 LEFT_WK_CANT_STD_REACH  = WALKWAY_LEFT_X + WALKWAY_W            # = 580 — standard arm tip (grate inner edge)
@@ -1804,10 +1826,10 @@ WALKWAY_NEAR_WIDE_W   = 500             # widened section width (mm)
 WALKWAY_MAX_OVERHANG  = 100             # max grate cantilever past an end bracket (deflection to be checked)
 _NX0 = WALKWAY_LEFT_X + WALKWAY_W                       # near walkway start = 580
 _CANT0 = _NX0 + CONTAINER_RIB_SPACING // 2             # first cantilever station ≈ 698
-_SLIT_CX = (_NX0 + WALKWAY_RIGHT_X) // 2                # spray bar slit center X ≈ 2399
+_SLIT_CX = (_NX0 + WALKWAY_RIGHT_X) // 2                # spray bar slit center X = 2454
 SPRAY_BEAM_X_L  = PROC_TRAY_X_L + 30                    # = 310mm — beam left end (30mm off the tray rim)
-SPRAY_BEAM_X_R  = PROC_TRAY_X_R - 30                    # = 4599mm — beam right end
-SPRAY_BEAM_SPAN = SPRAY_BEAM_X_R - SPRAY_BEAM_X_L       # = 4289mm — spray beam runs the FULL tray width; nozzles span it end-to-end (90° down-jets clear the overhead grate)
+SPRAY_BEAM_X_R  = 2 * _SLIT_CX - SPRAY_BEAM_X_L         # = 4598mm — beam right end, mirrors X_L about the slit CL (31mm off the tray rim) so the span is even
+SPRAY_BEAM_SPAN = SPRAY_BEAM_X_R - SPRAY_BEAM_X_L       # = 4288mm — even, so the CL ball joint and nozzle stations land on whole mm; spray beam runs the FULL tray width; nozzles span it end-to-end (90° down-jets clear the overhead grate)
 # The widened section is its OWN grate panel, butted on the outer widened brackets: each width change lands ON a
 # bracket (2nd and 6th stations), carried by a transition bearing plate welded on that arm (rev 2026-12-11).
 WALKWAY_NEAR_WIDE_X_L = _CANT0 + CONTAINER_RIB_SPACING          # 1265 — left transition bracket
@@ -1839,7 +1861,7 @@ WALKWAY_MUSLIN_NOTCH_R_X1 = WALKWAY_MUSLIN_NOTCH_R_X0 + WALKWAY_MUSLIN_NOTCH_DX 
 RWK_X_L = WALKWAY_RIGHT_X                              # 4329 — deck left edge
 RWK_X_R = WALKWAY_RIGHT_X + WALKWAY_RIGHT_W            # 4574 — deck right edge (= WALKWAY_RIGHT_X_R, lands on the combined-plate seat; F1-shortened deck = 245mm)
 RWK_GRATE_Z = WALKWAY_H - WALKWAY_GRATE_T              # 115 — grate bottom
-RWK_ARM_BOT, RWK_ARM_TOP = LEFT_WK_CANT_ARM_Z0, RWK_GRATE_Z   # arm underside Z89.6 (matches the LEFT arm; single-sourced) — 11.6mm over the full-width 1½ spray beam
+RWK_ARM_BOT, RWK_ARM_TOP = LEFT_WK_CANT_ARM_Z0, RWK_GRATE_Z   # arm underside Z89.6 (matches the LEFT arm; single-sourced) — 11.5mm over the full-width 1½ spray beam
 RWK_AH = RWK_ARM_TOP - RWK_ARM_BOT                     # 25.4 (2×1in section, 1in deep — #26)
 RWK_ARM_W = 50.8                                       # 2in — arm width in Yd (2×1in section)
 # Arm = SOLID 2×1 flat bar (a notched partial section must be solid to be strong — a notched HOLLOW
@@ -1850,8 +1872,8 @@ RWK_HL_TIP  = round(RWK_ARM_BOT + 5.4, 1)             # 95.0 — TIP crossing sp
 RWK_HL_POST = round(RWK_ARM_BOT + 16.0, 1)           # 105.6 — POST crossing split: arm keeps 16 (M≈334 Nm); outer beam notched to 9.4
 RWK_BEARER_W = 50.8                                    # 2in — long-beam width in X (2×1in section)
 RWK_BEARER_XS = (RWK_X_L, RWK_X_R - RWK_BEARER_W)      # long-beam left edges
-RWK_BEARER_Z0 = RWK_ARM_TOP - RWK_AH                   # 89.6 — long-beam soffit (2×1in, 1in deep — #26: 2×⅞ non-stock). Deck kept at 140 (Option B), so 11.6mm spray-beam clearance. Stiffness held by the 2 mid-span center arms (built below).
-RWK_X_UP = IBC_COL_X - 20                              # 4654 — deep-box FRONT upright (= cp.FRONT_X); reconciled from the stale +60/4734 portal (flag 4)
+RWK_BEARER_Z0 = RWK_ARM_TOP - RWK_AH                   # 89.6 — long-beam soffit (2×1in, 1in deep — #26: 2×⅞ non-stock). Deck kept at 140 (Option B), so 11.5mm spray-beam clearance. Stiffness held by the 2 mid-span center arms (built below).
+RWK_X_UP = IBC_COL_X - 20                              # 4673 — deep-box FRONT upright (= cp.FRONT_X); reconciled from the stale +60/4734 portal (flag 4)
 RWK_UP_YDS = (CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR - IBC_FRAME_RHS)   # 1046, 1266
 # CJ BEARING-TYPE end-plate.  BOTH M12 sit ABOVE the arm weld toe (Z120) as a tension bolt group; the taller
 # plate bears compression at the bottom against the upright.  This clears the 3-way corner congestion — the
@@ -1866,7 +1888,7 @@ RWK_J6_EP_H    = 190.0                                       # end-plate height:
 # Yds are the single source the corridor pipe routing (cp.ribbon_run / the sump line) reads back for its
 # crossing Yd, so the routing stays inside the open bay (the lane crossings all fall in ~1097-1266).
 RWK_RIBBON_NOTCH_YDS = [1110, 1132, 1202, 1241]        # lanes 0,1,2,3 corridor-crossing Yd (index-matched to cp.RIBBON_LANE_X); lane 2 (DV-02 waste) runs on under the mouth spine, clear of its floor tab
-RWK_NOTCH_FLOOR      = RWK_GRATE_Z - PUMP_PIPE_OD - 2  # 92 — flush-pipe soffit datum (Z94−2); retained as the generic open-top slot floor in _rwk_long_beam
+RWK_NOTCH_FLOOR      = RWK_GRATE_Z - PUMP_PIPE_OD - 2  # 91.7 — flush-pipe soffit datum (Z115 − ½in pipe OD 21.3 − 2); 3D slot floor only, never dimensioned; retained as the generic open-top slot floor in _rwk_long_beam
 
 # ── Walkway grate pipe-clearance cutouts (ov.ruby_prism holes=) ───────────────────────────────────────
 # Real drilled openings so a pipe reads as passing THROUGH the grate, mirroring the plywood-panel scheme
@@ -1902,10 +1924,10 @@ PROC_OPEN_X_R  = WALKWAY_RIGHT_X              # = 4329mm
 PROC_OPEN_YD_N = WALKWAY_W                    # = 300mm
 PROC_OPEN_YD_F = WALKWAY_FAR_YD               # = 2062mm
 PROC_OPEN_AREA = (PROC_OPEN_X_R - PROC_OPEN_X_L) * (PROC_OPEN_YD_F - PROC_OPEN_YD_N) / 1e6
-                                               # = 6.80 m² open processing area
+                                               # = 6.61 m² open processing area
 
 # ── Spray bar — gantry design: full-width 1½in-square beam (rev 11) ─────────
-# The beam runs the FULL tray width (SPRAY_BEAM_X_L..X_R, 4,289mm) so its 90°
+# The beam runs the FULL tray width (SPRAY_BEAM_X_L..X_R, 4,288mm) so its 90°
 # down-jet nozzles cover the print edge-to-edge; wheel carriages roll on the tray
 # floor beneath the walkway grating.  Section is 1½×1½×0.062in 304-SS SQUARE tube
 # — the depth needed so the full-width span sags only ~11mm (L/395, flattened by
@@ -1913,9 +1935,9 @@ PROC_OPEN_AREA = (PROC_OPEN_X_R - PROC_OPEN_X_L) * (PROC_OPEN_YD_F - PROC_OPEN_Y
 # side-mounted on the beam's inboard face with the barbed 90° down-jets tapping it.
 # Ø32 acetal wheels keep the carriage low.  Beam-top-vs-walkway-arm clearance is
 # resolved by the Yd-only tray slope (see spray-tray-redesign-plan.md / Commit B).
-SPRAY_BAR_SPAN       = SPRAY_BEAM_SPAN  # nozzle span = full beam width (4,289mm); 90° down-jets fire down onto the print, so the overhead grate is no obstruction
+SPRAY_BAR_SPAN       = SPRAY_BEAM_SPAN  # nozzle span = full beam width (4,288mm); 90° down-jets fire down onto the print, so the overhead grate is no obstruction
 SPRAY_BAR_BEAM_W     = 38.1        # beam footprint in Yd (mm) — 1½×1½×0.062in 304-SS SQUARE tube
-SPRAY_BAR_BEAM_H     = 38.1        # beam HEIGHT in Z (mm) — 1½in square; deep enough that the full-width 4,289mm span sags only ~11mm (L/395), flattened by ~12mm pre-camber
+SPRAY_BAR_BEAM_H     = 38.1        # beam HEIGHT in Z (mm) — 1½in square; deep enough that the full-width 4,288mm span sags only ~11mm (L/395), flattened by ~12mm pre-camber
 SPRAY_BAR_BEAM       = SPRAY_BAR_BEAM_W   # legacy alias → the square section (38.1)
 SPRAY_BAR_BEAM_T     = 1.575       # wall thickness (mm) — 0.062in; single 17ft4in Metals Depot stick (no butt weld); wall barely affects sag (self-weight-dominated)
 SPRAY_BAR_POLY_OD    = 25          # 3/4" LDPE irrigation poly pipe OD (mm) — SIDE-mounted on the beam's inboard face
@@ -1930,7 +1952,7 @@ SPRAY_BAR_TRAY_FLOOR = 1.5         # tray sheet metal thickness (mm) — 16-ga (
 SPRAY_BAR_AXLE_RISE    = SPRAY_BAR_WHEEL_DIA // 2                        # = 16mm — axle CL above the local floor
 SPRAY_BAR_BRACKET_DROP = 7                                              # axle CL to beam bottom (mm)
 SPRAY_BAR_BEAM_BOT_RISE = SPRAY_BAR_AXLE_RISE - SPRAY_BAR_BRACKET_DROP  # = 9mm — beam bottom above the local floor
-SPRAY_BAR_BEAM_TOP_RISE = SPRAY_BAR_BEAM_BOT_RISE + SPRAY_BAR_BEAM_H    # = 34mm — beam top above the local floor
+SPRAY_BAR_BEAM_TOP_RISE = SPRAY_BAR_BEAM_BOT_RISE + SPRAY_BAR_BEAM_H    # = 47.1mm — beam top above the local floor
 
 def spray_beam_bot_z(x, yd): return tray_floor_z(x, yd) + SPRAY_BAR_BEAM_BOT_RISE
 def spray_beam_top_z(x, yd): return tray_floor_z(x, yd) + SPRAY_BAR_BEAM_TOP_RISE
@@ -1939,12 +1961,12 @@ def spray_beam_top_z(x, yd): return tray_floor_z(x, yd) + SPRAY_BAR_BEAM_TOP_RIS
 # The beam actually rides the local floor — these are the low-corner values for context/labels.
 SPRAY_BAR_AXLE_Z     = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_AXLE_RISE      # = 36mm (was 27)
 SPRAY_BAR_Z_BOT      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_BOT_RISE  # = 29mm beam bottom @ low corner (was 20)
-SPRAY_BAR_Z_TOP      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_TOP_RISE  # = 54mm beam top @ low corner (was 60)
+SPRAY_BAR_Z_TOP      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_TOP_RISE  # = 67.1mm beam top @ low corner
 SPRAY_BAR_TRAVEL     = PROC_TRAY_D  # = 2200mm (Yd travel, near rim to far rim)
 SPRAY_BAR_NOZZLE_PITCH = 100       # nozzle center-to-center pitch along the beam (mm) — 90° down-jets: a 90° cone at the ~50mm nozzle height gives a ~100mm footprint, so 100mm pitch = edge-to-edge along-beam coverage (was 150 for 180° flat-fans)
-SPRAY_BAR_N_NOZZLES  = int(SPRAY_BEAM_SPAN // SPRAY_BAR_NOZZLE_PITCH) + 1  # = 43 @ 100mm (full 4,289mm beam width)
+SPRAY_BAR_N_NOZZLES  = int(SPRAY_BEAM_SPAN // SPRAY_BAR_NOZZLE_PITCH) + 1  # = 43 @ 100mm (full 4,288mm beam width)
 SPRAY_BAR_HOSE_L     = 4000        # flexible hose length BV-06 to bar (mm) — reserved (spec; shopping-list ref)
-SPRAY_BAR_FEED_Z     = SPRAY_BAR_Z_BOT + SPRAY_BAR_BEAM_H // 2  # = 41mm — feed end cap center @ low corner
+SPRAY_BAR_FEED_Z     = SPRAY_BAR_Z_BOT + SPRAY_BAR_BEAM_H // 2  # = 48mm — feed end cap center @ low corner
 SPRAY_BAR_SLIT_W     = 30          # walkway slit width for pole passage (mm)
 # Spray-arm joint — igus igubal GFSM-10-AG-ES 4-hole flange bearing with a stainless M10 ball stud
 # (eng-specs/IGU_DATA_GFSM-10-AG-ES_EN.pdf): flange h 38 square (= the 1.5in beam top), A1 6.5 thick, holes N Ø5.3 on an
@@ -2010,7 +2032,7 @@ FAN_A_EXT_FRAME = 380   # Fan A exterior louvre box frame: back flange, square (
 # plate (0.072in), for a 7.75 × 6.25in opening; 6× 1/4in plate studs on an 8.75 × 7.44in pattern (+ a mid stud each side);
 # hood depth, stud length and filter depth scaled from its side view. Both fans.
 LOUVRE_W, LOUVRE_H, LOUVRE_T = 261.8, 228.6, 1.83   # plate (mm)
-LOUVRE_CUT_W, LOUVRE_CUT_H = 196.9, 158.8           # opening it covers (mm)
+LOUVRE_CUT_W, LOUVRE_CUT_H = 197, 159               # opening it covers (mm) — the 7¾ × 6¼in (196.9 × 158.8) opening cut to whole mm; the plate laps it
 LOUVRE_STUD_PX, LOUVRE_STUD_PZ = 222.25, 189.0      # stud pattern, horizontal × vertical (mm); mid studs at Z 0
 LOUVRE_STUD_D, LOUVRE_STUD_L = 6.35, 24             # stud Ø · length behind the plate (scaled)
 LOUVRE_HOOD = 7                                     # louvre hoods stand proud of the plate (scaled)
@@ -2031,7 +2053,7 @@ FAN_B_PANEL_T = 2 * PANEL_SKIN_T + PANEL_FAN_PLY_T    # real build at the fan: H
 assert LOUVRE_STUD_TRIM - FAN_B_ADAPT_T < FAN_B_POCKET_DEPTH < FAN_B_PANEL_T - PANEL_SKIN_T
 assert FAN_B_ADAPT_SCR_Y > LOUVRE_W / 2 + 5 and FAN_B_ADAPT_SCR_Z > LOUVRE_H / 2 + 5
 assert LOUVRE_STUD_PX / 2 - FAN_B_POCKET_D / 2 - LOUVRE_CUT_W / 2 >= 5   # ply web between a pocket and the cutout
-FAN_A_H     = round(XPORT_BOX_Z1 + XPORT_BOX_T + XPORT_BOX_FLANGE + 5 + FAN_A_EXT_FRAME / 2)   # 2150 — fan A center height AFF (mm): its exterior grille frame sits 5mm above the X-port recess box flange, on the sealed end wall in the clear plumbing corridor
+FAN_A_H     = round(XPORT_BOX_Z1 + XPORT_BOX_T + XPORT_BOX_FLANGE + 5 + FAN_A_EXT_FRAME / 2)   # 2153 — fan A center height AFF (mm): its exterior grille frame sits 5mm above the X-port recess box flange, on the sealed end wall in the clear plumbing corridor
 FAN_B_H     = 700    # fan B center height AFF (mm — LOW; intake near floor). Raised 600→700 (2026-08-31, +100mm).
 # Yd (width) positions — cross-ventilation diagonal: low intake (cargo-door
 # panel) to high exhaust (far end wall), diagonally across the volume.
@@ -2040,7 +2062,7 @@ FAN_B_H     = 700    # fan B center height AFF (mm — LOW; intake near floor). 
 # wall — its conduit then runs along that wall; only a flex whip (with swing slack)
 # bridges to the swinging panel so it follows the ~56° transport rotation.
 FAN_A_YD    = EXT_FILL_YD  # = 1181mm — directly ABOVE the X1 fill port, in the 270mm plumbing corridor (clear full-height of the 1000L stack; relocated from Yd1996, which the taller 1000L totes buried — see ibc-reconfig-v2)
-FAN_B_YD    = (PANEL_CUT_YD + PANEL_CORNER_YD_L) / 2   # 416.5 — CENTERED on the swinging Fan-B mount panel (Yd PANEL_CUT_YD→PANEL_CORNER_YD_L); derived so the fan tracks the panel.
+FAN_B_YD    = (PANEL_CUT_YD + PANEL_CORNER_YD_L) // 2  # 416 — CENTERED (whole mm; the 473 span is odd, so 0.5 left of true center) on the swinging Fan-B mount panel (Yd PANEL_CUT_YD→PANEL_CORNER_YD_L); derived so the fan tracks the panel.
 
 # Baffle duct (one per fan, welded galvanized steel)
 # Fan A: duct extends into container interior from wall

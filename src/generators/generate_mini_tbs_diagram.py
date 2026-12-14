@@ -25,7 +25,7 @@ import os
 
 from tbs_title_block import title_block
 from tbs_constants import DIAGRAMS_DIR,  C_OUT, C_CL, C_DIM, C_ALUM
-from tbs_drawing import draw_dim_h, draw_dim_v, leader
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, fmt_mm, fmt_dia, fmt_num
 from tbs_constants import DIAGRAM_DPI, BG
 
 os.makedirs(DIAGRAMS_DIR, exist_ok=True)
@@ -255,21 +255,21 @@ ax.text(BOX_D + PREP_D / 2, BOX_H - WALL_T - 15, "PREP BOX", ha="center", va="to
         fontsize=FS_MD, fontweight="bold", color=C_DIM, alpha=0.5)
 
 # ── Cross-section dimensions ────────────────────────────────────────────────
-draw_dim_h(ax, 0, BOX_D, -45, f"Camera box  {BOX_D}mm  (18\"  =  focal length)", offset=15)
-draw_dim_h(ax, BOX_D, TOTAL_D, -45, f"Prep box  {PREP_D}mm  (18\")", offset=15)
-draw_dim_h(ax, 0, TOTAL_D, -75, f"Total length  {TOTAL_D}mm  (36\")", offset=15)
-draw_dim_v(ax, -50, 0, BOX_H, f"{BOX_H}mm (16\")", offset=15)
+draw_dim_h(ax, 0, BOX_D, -45, f"Camera box  {fmt_mm(BOX_D)}  (18\"  =  focal length)", offset=15)
+draw_dim_h(ax, BOX_D, TOTAL_D, -45, f"Prep box  {fmt_mm(PREP_D)}  (18\")", offset=15)
+draw_dim_h(ax, 0, TOTAL_D, -75, f"Total length  {fmt_mm(TOTAL_D)}  (36\")", offset=15)
+draw_dim_v(ax, -50, 0, BOX_H, f"{fmt_mm(BOX_H)} (16\")", offset=15)
 draw_dim_v(ax, BOX_D + 10, paper_y1, paper_y2,
-           f"Paper  {PAPER_H}mm (10\")", offset=12, color=C_CL, right=True)
+           f"Paper  {fmt_mm(PAPER_H)} (10\")", offset=12, color=C_CL, right=True)
 
 # ── Cross-section leaders ───────────────────────────────────────────────────
 leader(ax, WALL_T / 2, ph_y, -PAD + 10, ph_y + 100,
-       f"Pinhole  Ø{PH_D}mm\nf/{F_NO}", ha="right", color=C_PINHOLE)
+       f"Pinhole  Ø{PH_D}\nf/{F_NO}", ha="right", color=C_PINHOLE)
 leader(ax, -16, ph_y, -PAD + 10, ph_y - 60,
        "Shutter flap", ha="right")
 leader(ax, sleeve_wall_x + WALL_T + SLEEVE_PROJ / 2, arm_top_s + 3,
        TOTAL_D + SLEEVE_PROJ + 30, arm_top_s + 50,
-       f"Arm sleeves (×2) Ø{SLEEVE_D}mm\n(on prep box end face)", ha="left", fs=FS_SM - 0.5)
+       f"Arm sleeves (×2) {fmt_dia(SLEEVE_D)}mm\n(on prep box end face)", ha="left", fs=FS_SM - 0.5)
 leader(ax, panel_x, (paper_y1 + paper_y2) / 2,
        panel_x - 80, ph_y + 50,
        "10×14\" paper\n(centered on panel)", ha="center", color=C_CL)
@@ -334,17 +334,17 @@ for cx in [arm_cx1, arm_cx2]:
 # (the end face is a solid wall carrying the arm sleeves — no hinge; extraction is via the top flaps)
 
 # Dimensions
-draw_dim_h(ax, 0, EF_W, -60, f"End face width  {EF_W}mm  (18\")", offset=12)
-draw_dim_v(ax, EF_W + 50, 0, EF_H, f"End face height\n{EF_H}mm  (16\")", offset=12, right=True)
+draw_dim_h(ax, 0, EF_W, -60, f"End face width  {fmt_mm(EF_W)}  (18\")", offset=12)
+draw_dim_v(ax, EF_W + 50, 0, EF_H, f"End face height\n{fmt_mm(EF_H)}  (16\")", offset=12, right=True)
 draw_dim_h(ax, arm_cx1, arm_cx2, EF_H + 40,
-           f"Armhole spacing  {SLEEVE_SPACING}mm", offset=10, fs=FS_SM - 0.5)
+           f"Armhole spacing  {fmt_mm(SLEEVE_SPACING)}", offset=10, fs=FS_SM - 0.5)
 draw_dim_h(ax, arm_cx1 - SLEEVE_D / 2, arm_cx1 + SLEEVE_D / 2,
            arm_cy - SLEEVE_D / 2 - 45,
-           f"Ø{SLEEVE_D}mm (4\")", offset=10, fs=FS_SM - 0.5)
+           f"{fmt_dia(SLEEVE_D)}mm (4\")", offset=10, fs=FS_SM - 0.5)
 
 # Leaders
 leader(ax, arm_cx1, arm_cy, 80, arm_cy + 75,
-       f"Armhole Ø{SLEEVE_D}mm\n(fabric sleeve\n+ elastic at wrist)", ha="right", fs=FS_SM - 0.5)
+       f"Armhole {fmt_dia(SLEEVE_D)}mm\n(fabric sleeve\n+ elastic at wrist)", ha="right", fs=FS_SM - 0.5)
 leader(ax, arm_cx1 + SLEEVE_D / 2 + 5, arm_cy, EF_W * 0.5, arm_cy + 70,
        "Gaffer tape seal", ha="left", fs=FS_SM - 0.5)
 
@@ -475,11 +475,11 @@ for sign in [1, -1]:
 
 # ── Dimensions ───────────────────────────────────────────────────────────
 draw_dim_v(ax, -90, -hole_r, hole_r,
-           f"Ø{SLEEVE_D}mm\n(4\")", offset=10, fs=FS_SM - 0.5)
+           f"{fmt_dia(SLEEVE_D)}mm\n(4\")", offset=10, fs=FS_SM - 0.5)
 draw_dim_h(ax, -fold_back, 0, wall_top + 30,
-           f"Fold-back\n{fold_back}mm", offset=8, fs=FS_SM - 1)
+           f"Fold-back\n{fmt_mm(fold_back)}", offset=8, fs=FS_SM - 1)
 draw_dim_h(ax, 0, wall_thick, wall_top + 5,
-           f"{wall_thick}mm\nwall", offset=8, fs=FS_SM - 1)
+           f"{fmt_mm(wall_thick)}\nwall", offset=8, fs=FS_SM - 1)
 draw_dim_h(ax, wall_x + wall_thick, elastic_x, wall_bot - 25,
            f"Sleeve ~450mm (18\")\n(shown truncated)", offset=8, fs=FS_SM - 1)
 
@@ -599,11 +599,11 @@ ax.text(TOTAL_D - WALL_T / 2 + 40, BOX_W/2, "ARM-SLEEVE\nWALL", ha="center", va=
         fontsize=FS_SM - 1, color=C_DIM, fontweight="bold")
 
 # Dimensions
-draw_dim_h(ax, 0, TOTAL_D, -55, f"Total  {TOTAL_D}mm  (36\")", offset=8, fs=FS_SM - 0.5)
+draw_dim_h(ax, 0, TOTAL_D, -55, f"Total  {fmt_mm(TOTAL_D)}  (36\")", offset=8, fs=FS_SM - 0.5)
 draw_dim_v(ax, -60, 0, BOX_W,
-           f"{BOX_W}mm", offset=-20, right=True, fs=FS_SM - 0.5)
-draw_dim_h(ax, 0, BOX_D, -30, f"Camera  {BOX_D}mm", offset=8, fs=FS_SM - 0.5)
-draw_dim_h(ax, BOX_D, TOTAL_D, -30, f"Prep  {PREP_D}mm", offset=8, fs=FS_SM - 0.5)
+           f"{fmt_mm(BOX_W)}", offset=-20, right=True, fs=FS_SM - 0.5)
+draw_dim_h(ax, 0, BOX_D, -30, f"Camera  {fmt_mm(BOX_D)}", offset=8, fs=FS_SM - 0.5)
+draw_dim_h(ax, BOX_D, TOTAL_D, -30, f"Prep  {fmt_mm(PREP_D)}", offset=8, fs=FS_SM - 0.5)
 
 # Leaders
 leader(ax, panel_plan_x, BOX_W / 2 + 90, panel_plan_x - 50, BOX_W - 90,
@@ -648,10 +648,10 @@ ax.text(spec_x + BOX_W_SPEC / 2, 145, "SPECIFICATION", ha="center", va="top",
 ax.plot([spec_x + 20, spec_x + BOX_W_SPEC - 20], [137, 137], color=C_OUT, lw=0.6)
 
 specs = [
-    f"Focal length:  {FOCAL}mm (18\")",
-    f"Pinhole:  Ø{PH_D}mm (1/32\" drill bit)",
+    f"Focal length:  {fmt_mm(FOCAL)} (18\")",
+    f"Pinhole:  Ø{PH_D} (1/32in drill)",
     f"f-number:  f/{F_NO}",
-    f"Print (paper):  10 × 14\" ({PAPER_H} × {PAPER_W}mm)",
+    f"Print (paper):  10 × 14\" ({fmt_num(PAPER_H)} × {fmt_mm(PAPER_W)})",
     f"Exposure:  ~10 min (full sun)",
     "Substrate:  Watercolor paper 300 gsm",
     "Process:  Ware New Cyanotype",

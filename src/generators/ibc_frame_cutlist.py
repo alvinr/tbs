@@ -27,6 +27,10 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_corridor_water_panel as cp   # noqa: E402  (frame geometry: FRONT_X/BACK_X/YD_*/TOP_Z/FRAME_BASE_Z/RIBBON_SUP_YD)
 import generate_sketchup_model as ov          # noqa: E402  (IBC_FOOT_*/IBC_FRONT_*/FLOOR_PLATE_T/RWK_X_*/C_WID)
 import tbs_constants as k                      # noqa: E402
+try:
+    from tbs_drawing import fmt_num           # noqa: E402
+except ImportError:                            # dependency-free weight-gate path: only the masses are read there
+    def fmt_num(v): return f"{v:g}"
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REPORT = os.path.join(_ROOT, "docs", "ibc-stacking-report.md")
@@ -40,7 +44,7 @@ HANGER_T = 4             # wall-hanger inside plate thickness (Yd)
 WH_PLATE_W = 60          # inside plate + exterior backing plate width (X)
 EXT_PLATE_T = 8          # exterior backing plate thickness
 WH_BOLT_BELOW = 61       # lower WH bolt below the bar seat
-WH_BOLT_ABOVE = 57       # upper WH bolt above the bar top
+WH_BOLT_ABOVE = 58       # upper WH bolt above the bar top
 WH_EDGE = 18             # WH hole centre from each plate end
 CLEAT_T = 8              # bar-end L-cleat plate thickness
 CLEAT_LEN_C = 90         # corridor-end (BC-C) L-cleat length along the bar
@@ -69,21 +73,21 @@ def geometry():
     g = {
         "S": S, "bar_d": bar_d,
         "upright_L": cp.TOP_Z - cp.FRAME_BASE_Z,                   # uprights stand on the foot plate, which sits on the sub-plate
-        "rail_yd_L": (cp.YD_FAR - S) - (cp.YD_NEAR + S),          # Yd ring rail (butts between uprights)
-        "rail_x_L": cp.BACK_X - (cp.FRONT_X + S),                 # X ring rail
+        "rail_yd_L": cp.RAIL_YD_L,                                # Yd ring rail (butts between uprights; whole-mm cut)
+        "rail_x_L": cp.RAIL_X_L,                                  # X ring rail
         "front_rail": (ov.IBC_FRONT_RAIL_W, ov.IBC_FRONT_RAIL_H),  # narrowed FRONT bottom Yd rail (X × Z)
         "near_bar_L": cp.YD_NEAR - HANGER_T,                      # near-column bar: inside plate → upright
         "far_bar_L": (ov.C_WID - HANGER_T) - cp.YD_FAR,            # far-column bar
         "n_bars": 2 * 2 * k.IBC_FRONT_BAR_N_PER_TIER,             # 2 columns × 2 tiers × bars per tier
         "foot": (fp, fd, ft),
-        "sub_plate": (round(sub_x1 - sub_x0, 1), cp.YD_FAR - cp.YD_NEAR, ov.FLOOR_PLATE_T),
+        "sub_plate": (sub_x1 - sub_x0, cp.YD_FAR - cp.YD_NEAR, ov.FLOOR_PLATE_T),
         "sub_x0": sub_x0,
         "feet_x0": feet_x0,
-        "wh_plate_h": round(S + WH_BOLT_BELOW + WH_BOLT_ABOVE + 2 * WH_EDGE, 1),
+        "wh_plate_h": k.IBC_FRONT_BAR_W + WH_BOLT_BELOW + WH_BOLT_ABOVE + 2 * WH_EDGE,   # bolts straddle the 50mm bar
         "cleat_legs": (bar_d + CLEAT_T, k.IBC_FRONT_BAR_W + CLEAT_T),   # horizontal leg (incl. upstand) × upstand height (covers the bar front)
         "foot_bolts": [(round(x0 + fp / 2 + sx * k.IBC_FOOT_BOLT_PCD / 2 - sub_x0, 1), round(yb, 1))
                        for x0 in feet_x0 for sx in (-1, 1)
-                       for yb in (S + k.IBC_FOOT_TAB / 2, (cp.YD_FAR - cp.YD_NEAR) - S - k.IBC_FOOT_TAB / 2)],   # sub-plate-local FA2 holes
+                       for yb in (fd - k.IBC_FOOT_BOLT_EDGE, (cp.YD_FAR - cp.YD_NEAR) - fd + k.IBC_FOOT_BOLT_EDGE)],   # sub-plate-local FA2 holes
         "n_rear_brk": len(cp.SHIRT_CLEAT_Z) + len(cp.SHIRT_CLEAT_Z_FAR),
         "n_side_brk": len(boards) * 2 * 2,                         # boards × 2 posts × 2 heights
         "ribbon_L": round(cp.RIBBON_SUP_X[1] - cp.RIBBON_SUP_X[0], 1),   # butts between the long beams' inner faces
@@ -118,39 +122,39 @@ def members():
     A_BAR = bw * bar_d - (bw - 2 * bt) * (bar_d - 2 * bt)
     A_L = lh * CLEAT_T + (lv - CLEAT_T) * CLEAT_T
     A_ANG = (2 * aL - aT) * aT
-    RHS = f"{S:.1f}×{S:.1f}×3 SHS (2×2×0.120in)"
+    RHS = f"{fmt_num(S)}×{fmt_num(S)}×3 SHS (2×2×0.120in)"
     BAR = f"{k.IBC_FRONT_BAR_W}×{bar_d}×{k.IBC_FRONT_BAR_T} RHS"
-    ANG = f"1×1×3/16 angle ({aL:g}×{aL:g}×{aT:g})"
-    LSEC = f"{CLEAT_T} mm plate L ({lh:g}×{lv:g})"
+    ANG = f"1×1×3/16 angle ({fmt_num(aL)}×{fmt_num(aL)}×{fmt_num(aT)})"
+    LSEC = f"{CLEAT_T} mm plate L ({fmt_num(lh)}×{fmt_num(lv)})"
     A500, A36 = "A500 Gr.B", "A36"
     n_up = 4
     return [
         Member("Corner upright", RHS, A500, f"{g['upright_L']:,.0f} mm", n_up,
                "full height; stands on the foot plate (which sits on the floor sub-plate)",
                (("Frame upright", (S, S, g["upright_L"]), n_up),), _kg(A_SHS, g["upright_L"])),
-        Member("Ring rail — Yd (cross)", RHS, A500, f"{g['rail_yd_L']:.1f} mm", 3,
+        Member("Ring rail — Yd (cross)", RHS, A500, f"{fmt_num(g['rail_yd_L'])} mm", 3,
                "top ring ×2 + back bottom rail; butts between uprights",
                (("Frame rail (Yd)", (S, g["rail_yd_L"], S), 3),), _kg(A_SHS, g["rail_yd_L"])),
-        Member("Front bottom rail — Yd (narrowed)", f"{frw}×{frh} bar", A36, f"{g['rail_yd_L']:.1f} mm", 1,
+        Member("Front bottom rail — Yd (narrowed)", f"{frw}×{frh} bar", A36, f"{fmt_num(g['rail_yd_L'])} mm", 1,
                f"{frw} mm wide × {frh} mm tall, flush with the front uprights' +X face — runs between the front foot bolts",
                (("Frame rail (Yd)", (frw, g["rail_yd_L"], frh), 1),), _kg(frw * frh, g["rail_yd_L"])),
-        Member("Ring rail — X (deep)", RHS, A500, f"{g['rail_x_L']:.1f} mm", 4,
+        Member("Ring rail — X (deep)", RHS, A500, f"{fmt_num(g['rail_x_L'])} mm", 4,
                "2 rings × 2 Yd-faces; ties front↔back uprights",
                (("Frame rail (X)", (g["rail_x_L"], S, S), 4),), _kg(A_SHS, g["rail_x_L"])),
         Member("Front retaining bar", BAR, A500, f"{g['near_bar_L']:,.0f} mm", g["n_bars"],
                "2 per tote face; inside wall plate → upright (near + far columns identical length)",
                (("Front Retaining Bar", (bar_d, g["near_bar_L"], bw), g["n_bars"]),), _kg(A_BAR, g["near_bar_L"])),
-        Member("Foot plate", f"{ft} mm plate", A36, f"{fp}×{fd:g}×{ft} mm", 4,
-               f"{k.IBC_FOOT_BOLT_N}× Ø{HOLE_CLR}mm holes, {k.IBC_FOOT_BOLT_PCD}mm apart, mid-way along the "
-               f"{k.IBC_FOOT_TAB}mm corridor-side tab (Plate 1)",
+        Member("Foot plate", f"{ft} mm plate", A36, f"{fp}×{fmt_num(fd)}×{ft} mm", 4,
+               f"{k.IBC_FOOT_BOLT_N}× Ø{HOLE_CLR} holes, {k.IBC_FOOT_BOLT_PCD}mm apart, {k.IBC_FOOT_BOLT_EDGE}mm in from the "
+               f"corridor-side edge (Plate 1)",
                (("Foot plate", (fp, fd, ft), 4),), _kg(fp * fd, ft)),
-        Member("Floor-anchor sub-plate", f"{spT} mm plate", A36, f"{spL:g}×{spW:g}×{spT} mm", 1,
+        Member("Floor-anchor sub-plate", f"{spT} mm plate", A36, f"{fmt_num(spL)}×{fmt_num(spW)}×{spT} mm", 1,
                f"{4 * k.IBC_FOOT_BOLT_N}× M12 tapped (FA2); TEK holes drilled to the surveyed cross-members (FA1, Plate 8)",
                (("Floor-anchor sub-plate", (spL, spW, spT), 1),), _kg(spL * spW, spT)),
-        Member("Exterior wall backing plate", f"{EXT_PLATE_T} mm plate", A36, f"{WH_PLATE_W}×{whh:g}×{EXT_PLATE_T} mm", g["n_bars"],
+        Member("Exterior wall backing plate", f"{EXT_PLATE_T} mm plate", A36, f"{WH_PLATE_W}×{fmt_num(whh)}×{EXT_PLATE_T} mm", g["n_bars"],
                "one per wall hanger, outside the side wall; spreads the M12×70 (WH) load into the corrugated wall (Plate 2)",
                (("IBC Wall Backing Plate (ext)", (WH_PLATE_W, EXT_PLATE_T, whh), g["n_bars"]),), _kg(WH_PLATE_W * whh, EXT_PLATE_T)),
-        Member("Wall-hanger inside plate", f"{HANGER_T} mm plate", A36, f"{WH_PLATE_W}×{whh:g}×{HANGER_T} mm", g["n_bars"],
+        Member("Wall-hanger inside plate", f"{HANGER_T} mm plate", A36, f"{WH_PLATE_W}×{fmt_num(whh)}×{HANGER_T} mm", g["n_bars"],
                "inside the side wall; the wall-end L-cleat is welded to it (W5) (Plate 3)",
                (("Wall Hanger Plate", (WH_PLATE_W, HANGER_T, whh), g["n_bars"]),), _kg(WH_PLATE_W * whh, HANGER_T)),
         Member("Bar-end L-cleat — corridor (BC-C)", LSEC, A36, f"{CLEAT_LEN_C} mm long", g["n_bars"],
@@ -171,7 +175,7 @@ def members():
         Member("Side-panel L-bracket (SP)", ANG, A36, f"{SIDE_BRK_H} mm long", g["n_side_brk"],
                "2 per post per side board; TEK-screwed to the post (SP2), board bolts to the landing leg (SP1) (Plate 6)",
                (("Support L-bracket (*", (aL, aL, SIDE_BRK_H), g["n_side_brk"]),), _kg(A_ANG, SIDE_BRK_H)),
-        Member("Ribbon cross-beam", f"{rw}×{rt} flat bar", A36, f"{g['ribbon_L']:g} mm", g["n_ribbon"],
+        Member("Ribbon cross-beam", f"{rw}×{rt} flat bar", A36, f"{fmt_num(g['ribbon_L'])} mm", g["n_ribbon"],
                "butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9)",
                ((f"Ribbon support cross-beam (welded {rw}x{rt} flat bar)", (g["ribbon_L"], rw, rt), g["n_ribbon"]),),
                _kg(rw * rt, g["ribbon_L"]), False),
@@ -212,7 +216,7 @@ def stock_summary():
     Lbar = g["n_bars"] // 2 * (g["near_bar_L"] + g["far_bar_L"])
     Lang = g["n_rear_brk"] * REAR_BRK_H + g["n_side_brk"] * SIDE_BRK_H
     return [
-        (f"{g['S']:.1f}×{g['S']:.1f}×3 SHS (uprights + rings)", L50, 24),
+        (f"{fmt_num(g['S'])}×{fmt_num(g['S'])}×3 SHS (uprights + rings)", L50, 24),
         (f"{k.IBC_FRONT_BAR_W}×{g['bar_d']}×{k.IBC_FRONT_BAR_T} RHS (front bars)", Lbar, 24),
         ("1×1×3/16 angle (rear-panel + side-panel brackets; walkway-bearer stock)", Lang, 20),
         (f"{RIBBON_BAR[0]}×{RIBBON_BAR[1]} flat bar (ribbon cross-beams)", g["n_ribbon"] * g["ribbon_L"], 3),

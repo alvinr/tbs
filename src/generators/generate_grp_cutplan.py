@@ -23,6 +23,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "models"))
 import generate_walkway_model as wm                      # noqa: E402
 from tbs_constants import DIAGRAM_DPI, DIAGRAMS_DIR, C_OUT, WALKWAY_BRACKET_SPACING  # noqa: E402
+from tbs_drawing import fmt_num  # noqa: E402
 
 IN = 25.4
 PANEL_L, PANEL_W = 120 * IN, 36 * IN                     # 3048 × 914.4 mm molded-FRP panel
@@ -146,7 +147,7 @@ def nest(items):
             if done:
                 break
         if not done:
-            raise SystemExit(f"cut plan: {label} does not fit a {PANEL_L:.0f} × {PANEL_W:.0f} mm panel")
+            raise SystemExit(f"cut plan: {label} does not fit a {fmt_num(PANEL_L)} × {fmt_num(PANEL_W)} mm panel")
     return [p[1] for p in panels]
 
 
@@ -165,7 +166,7 @@ def draw_panel(ax, placed, title, start):
         if "seam" in label:
             sx = max(xs) if "(A" in label else min(xs)
             ax.plot([sx, sx], [min(ys), max(ys)], color=C_SEAM, lw=2.0, zorder=3)
-        key.append(f"{n}  {label} — {w:.0f} × {h:.0f} mm ({w / IN:.1f}\" × {h / IN:.1f}\")")
+        key.append(f"{n}  {label} — {fmt_num(w)} × {fmt_num(h)} mm ({w / IN:.1f}\" × {h / IN:.1f}\")")
     ax.add_patch(Rectangle((0, 0), PANEL_L, PANEL_W, fill=False, edgecolor=C_OUT, linewidth=2.0, zorder=5))
     ax.text(PANEL_L + 80, PANEL_W, "\n".join(key), ha="left", va="top", fontsize=6.4, color=C_OUT)
     ax.set_xlim(-40, PANEL_L + 2300)
@@ -181,7 +182,7 @@ def main():
     fig, axes = plt.subplots(len(panels), 1, figsize=(15, 2.6 * len(panels) + 0.6), squeeze=False)
     n = 1
     for i, (ax, placed) in enumerate(zip(axes[:, 0], panels)):
-        n = draw_panel(ax, placed, f'PANEL {chr(65 + i)}  —  36" × 120" ({PANEL_W:.0f} × {PANEL_L:.0f} mm)', n)
+        n = draw_panel(ax, placed, f'PANEL {chr(65 + i)}  —  36" × 120" ({fmt_num(PANEL_W)} × {fmt_num(PANEL_L)} mm)', n)
     fig.suptitle(f"TBS-001  ·  GRP Walkway Grating Cut Plan  ·  {len(panels)}× 36\"×120\" molded-FRP panels",
                  fontsize=11, fontweight="bold", y=0.995)
     fig.text(0.5, 0.008, "Piece outlines come from the walkway 3D model · blue = cut piece (tabs + notches integral) · "

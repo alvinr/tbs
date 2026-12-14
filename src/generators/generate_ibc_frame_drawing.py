@@ -45,19 +45,20 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Polygon
 
 from tbs_constants import WALL_SLEEVE_OD, WALL_SLEEVE_ID, IBC_BOTTLE_TOP_Z
-from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, PANEL_FRAME_TOP_Z, WALKWAY_RIGHT_X, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
+from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, PANEL_FRAME_TOP_Z, WALKWAY_RIGHT_X, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, hatch_rect
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, hatch_rect, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
 from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, STRAP_ASSY_WLL_KG, STRAP_ASSY_WLL_LB, IBC_CEILING_CLEARANCE_MM
 from tbs_constants import (RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_XS, RWK_BEARER_W, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W,
-                           RWK_AH, RWK_J6_EP_H, RWK_J6_BOLT_ZS)
+                           RWK_AH, RWK_J6_EP_H, RWK_J6_BOLT_ZS, RWK_HL_TIP, RWK_HL_POST)
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
 import generate_corridor_water_panel as cwp                    # noqa: E402  (rear-panel bracket heights + chase — single source)
 from generate_ibc_plate_schedule import TAB_HOLE_D, BACK_BOLT_PITCH   # noqa: E402
 import ibc_frame_cutlist                                       # noqa: E402  (member cut list — same source as the report's cutlist block)
 import ibc_frame_load as fl                                    # noqa: E402  (walkway-arm notch moments)
+WH_PLATE = f"{ibc_frame_cutlist.WH_PLATE_W}×{fmt_num(ibc_frame_cutlist.geometry()['wh_plate_h'])}"   # wall-hanger plate W × H (cut list)
 
 TOTAL_SHEETS = 7
 
@@ -118,17 +119,18 @@ GATE_BOLT_N = 4
 FRAME_X0_GLOBAL = IBC_COL_X - 65          # frame-local X=0 maps to this global X (4609)
 ARM_X_UP_L  = (IBC_COL_X + 60) - FRAME_X0_GLOBAL   # arm root at the upright (frame-local X ≈ 125)
 ARM_X_TIP_L = WALKWAY_RIGHT_X - FRAME_X0_GLOBAL    # arm tip reaches the walkway left beam (≈ -280)
-ARM_Z0      = 70                                   # arm bottom Z
+ARM_Z0      = RWK_ARM_BOT                          # arm bottom Z (the 1in bar hangs below the top)
 ARM_Z1      = WALKWAY_H - WALKWAY_GRATE_T           # arm top Z (= grate bottom, 115)
-ARM_W       = 40                                   # 2×1 solid steel bar
+ARM_W       = RWK_ARM_W                            # 2×1 solid steel bar
 ARM_YDS     = (CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR - IBC_FRAME_RHS)  # 1046, 1266 (= POST_NEAR/FAR_YD)
 C_ARM       = "#9098A0"                            # walkway-steel (distinct from frame)
 ARM_EP_T, ARM_EP_W = 8, 65                         # CJ end-plate thickness (X) / width (Yd) — as ibc_cantilever_arms (ep_t, ep_w)
+ARM_EP_Z0 = RWK_ARM_TOP - 78.0                       # CJ end-plate bottom Z — as ibc_cantilever_arms (ep_bz)
+ARM_EP_Z1 = ARM_EP_Z0 + RWK_J6_EP_H                    # end-plate top Z
 
 # Floor flange foot (under each corridor upright)
 FOOT_PLATE   = IBC_FOOT_PLATE     # 150mm along X
-FOOT_PLATE_D = IBC_FOOT_PLATE_D   # 100.8mm along Yd — upright + corridor-side tab
-FOOT_TAB     = IBC_FOOT_TAB       # 50mm tab past the upright's inboard face (bolt row mid-tab)
+FOOT_PLATE_D = IBC_FOOT_PLATE_D   # 100mm along Yd — upright + corridor-side tab
 FOOT_PLATE_T = IBC_FOOT_PLATE_T   # 12mm thick
 PT           = FLOOR_PLATE_T       # floor-anchor sub-plate (strongback) thickness — the feet SIT ON it, so the
                                    # upright base rises by PT and the post is cut shorter by PT (frame top fixed)
@@ -236,9 +238,9 @@ def _foot_yd(post_yd):
     """Yd span of a foot: from the upright's OUTER (tote-side) face, inboard through the corridor-side
     tab — nothing reaches under a bottom-tote pallet.  Returns (yd0, yd1, bolt-row yd)."""
     if post_yd < C_WID / 2:
-        return post_yd, post_yd + FOOT_PLATE_D, post_yd + FRAME_RHS + FOOT_TAB / 2
+        return post_yd, post_yd + FOOT_PLATE_D, post_yd + FOOT_PLATE_D - IBC_FOOT_BOLT_EDGE
     y1 = post_yd + FRAME_RHS
-    return y1 - FOOT_PLATE_D, y1, y1 - FRAME_RHS - FOOT_TAB / 2
+    return y1 - FOOT_PLATE_D, y1, y1 - FOOT_PLATE_D + IBC_FOOT_BOLT_EDGE
 
 
 def _subplate_elev(ax, x0, x1, *, zo=6):
@@ -573,7 +575,7 @@ def sheet1():
     # RHS member size
     draw_dim_h(ax, (POST_NEAR_YD), (POST_NEAR_YD + FRAME_RHS),
                (TOP_Z + 60),
-               f"{FRAME_RHS}mm", offset=(32), fs=5.5, font=FONT)
+               fmt_stock(FRAME_RHS), offset=(32), fs=5.5, font=FONT)
 
     # IBC anatomy dimensions (left side of near column)
     anat_yd = BLUE_IBC_Y - FRAME_RHS - 90
@@ -600,7 +602,7 @@ def sheet1():
 
     leader(ax, (POST_NEAR_YD - FRAME_RHS * 0.3), (FOOT_PLATE_T / 2),
            (POST_NEAR_YD - 220), (140),
-           f"FLOOR FOOT (FA2)\n{FOOT_PLATE}×{FOOT_PLATE_D:.0f}×{FOOT_PLATE_T} PLATE, {FOOT_BOLT_N}× M12 IN THE\nCORRIDOR-SIDE TAB TO THE FLOOR-ANCHOR\nSUB-PLATE (FA1 → cross-members) (×4, one per leg)",
+           f"FLOOR FOOT (FA2)\n{FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}×{FOOT_PLATE_T} PLATE, {FOOT_BOLT_N}× M12 IN THE\nCORRIDOR-SIDE TAB TO THE FLOOR-ANCHOR\nSUB-PLATE (FA1 → cross-members) (×4, one per leg)",
            color=C_OUT, fs=5.5, ha="left", va="top",
            arrow_style="-|>", font=FONT)
 
@@ -778,13 +780,13 @@ def sheet2():
     # CJ BEARING-TYPE (matches Sheet 5): an end-plate WELDED to the arm end (post FRONT face) + a REAR
     # backing plate, with 2× M12 through the post ABOVE the arm — the bolts run left→right THROUGH the
     # post (not into the page), both high so they clear the arm and the corridor bottom rail below.
-    ep_z0, ep_z1 = 56, 192                                                           # bottom raised to clear the base ring + its weld (ring top Z50.8); top Z192 gives the upper bolt (Z170) 22mm edge (≥1.5·D)
+    ep_z0, ep_z1 = ARM_EP_Z0, ARM_EP_Z1
     _rhs_rect(ax, FX_FRONT - EP_T, ep_z0, EP_T, ep_z1 - ep_z0, fc=C_STEEL, alpha=0.85, zo=8)         # end-plate (front, welded to arm)
     _rhs_rect(ax, FX_FRONT + FRAME_RHS, ep_z0, EP_T, ep_z1 - ep_z0, fc=C_STEEL, alpha=0.85, zo=8)    # rear backing plate
-    for bz in (ARM_Z1 + 25, ARM_Z1 + 55):                                            # 2× M12 — HORIZONTAL, both ABOVE the arm
+    for bz in RWK_J6_BOLT_ZS:                                                        # 2× M12 — HORIZONTAL, both ABOVE the arm
         _bolt(ax, FX_FRONT - EP_T, bz, FRAME_RHS + 2 * EP_T, d=8, nut=True)
     _weld_tick(ax, FX_FRONT - EP_T + 2, ARM_Z1 - 4, side='up', size=6)               # end-plate ↔ arm weld
-    leader(ax, (FX_FRONT + FRAME_RHS / 2), (ARM_Z1 + 55),
+    leader(ax, (FX_FRONT + FRAME_RHS / 2), max(RWK_J6_BOLT_ZS),
            (FX_FRONT + FRAME_RHS + 95), (ARM_Z1 + 165),
            "CJ (bearing-type): 2× M12 run THROUGH\nthe post ABOVE the arm → end-plate (front)\n+ rear backing plate (see Sheet 5)",
            color=C_OUT, fs=5.2, ha="left", va="bottom", arrow_style="-|>", font=FONT)
@@ -840,7 +842,7 @@ def sheet2():
         "SIDE ELEVATION NOTES (RESTRAINT-ONLY FRAME):",
         f"1. DEEP 4-LEG BOX at the IBC front: a FRONT upright pair at the corridor mouth + a BACK pair {FRAME_FOOTPRINT_D}mm behind, tied by top + bottom rings. It carries the Corridor pump panel + drain-riser spine on the back uprights; the direct-stacked totes need only restraint.",
         f"2. Totes DIRECT-STACK cage-on-cage at Z={PLATFORM_Z}mm (no deck, {IBC_CEILING_CLEARANCE_MM}mm ceiling headroom). Restraint = box + front retaining bars + lashing.",
-        f"3. Each upright base (×4): {FOOT_PLATE}×{FOOT_PLATE_D:.0f}×{FOOT_PLATE_T}mm foot plate, {FOOT_BOLT_N}× M12 (corridor-side tab) to the ONE corridor-only floor-anchor sub-plate (self-taps to the cross-members, §3.6); front feet clear the tray.",
+        f"3. Each upright base (×4): {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}×{FOOT_PLATE_T}mm foot plate, {FOOT_BOLT_N}× M12 (corridor-side tab) to the ONE corridor-only floor-anchor sub-plate (self-taps to the cross-members, §3.6); front feet clear the tray.",
         "4. Front retaining bars (Z500/950 + Z1500/1950) stop the totes sliding out the front; each wall end drops into its wall-hanger L-cleat (BC-W).",
         "5. RIGHT-WALKWAY CANTILEVER ARMS: 2× 2×1 SOLID steel bar (50.8×25.4) project off the front to carry the walkway; each bolts to a FRONT box upright through a welded end-plate + rear backing plate (CJ, Sheet 5).",
     ]
@@ -925,7 +927,7 @@ def sheet3():
                             (corr_x2 - corr_x1), (corr_y2 - corr_y1),
                             fc=C_CL, ec="none", alpha=0.06, zorder=3))
     ax.text((FRAME_FOOTPRINT_D / 2), ((corr_y1 + corr_y2) / 2),
-            f"CORRIDOR OPENING\n{CORRIDOR_W - 2 * FRAME_RHS}mm CLEAR",
+            f"CORRIDOR OPENING\n≈{fmt_mm(round(CORRIDOR_W - 2 * FRAME_RHS))} CLEAR",
             ha="center", va="center", fontsize=6, color=C_CL,
             fontweight="bold", **FONT, zorder=10)
 
@@ -959,7 +961,7 @@ def sheet3():
             _foot_plan(ax, fx + FRAME_RHS / 2 + foot_dx, post_yd)
     leader(ax, (FX_FRONT + FRAME_RHS / 2 + IBC_FRONT_FOOT_DX), (_foot_yd(POST_FAR_YD)[0]),
            (FX_FRONT - 40), (POST_FAR_YD + 150),
-           f"FRONT FEET OFFSET +{IBC_FRONT_FOOT_DX:.0f}mm OUTBOARD\n(clear the processing tray)",
+           f"FRONT FEET OFFSET +{fmt_mm(IBC_FRONT_FOOT_DX)} OUTBOARD\n(clear the processing tray)",
            color=C_OUT, fs=5, ha="left", va="bottom", arrow_style="-|>", font=FONT)
 
     # ── Dimensions ──────────────────────────────────────────────────────────
@@ -994,7 +996,7 @@ def sheet3():
     # ── Notes ───────────────────────────────────────────────────────────────
     notes = [
         "PLAN VIEW NOTES (RESTRAINT-ONLY FRAME):",
-        f"1. DEEP 4-LEG BOX: 4 uprights (front + back pair, {FRAME_FOOTPRINT_D}mm apart) at Yd {POST_NEAR_YD}/{POST_FAR_YD:.0f} on {FOOT_PLATE}×{FOOT_PLATE_D:.0f}×{FOOT_PLATE_T}mm floor feet ({FOOT_BOLT_N}× M12 each, corridor side), tied by top + bottom rings. It carries the Corridor pump panel + drain-riser spine on the back uprights; the totes need only restraint.",
+        f"1. DEEP 4-LEG BOX: 4 uprights (front + back pair, {FRAME_FOOTPRINT_D}mm apart) between Yd {NEAR_COL_R}/{FAR_COL_L} (outer faces) on {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}×{FOOT_PLATE_T}mm floor feet ({FOOT_BOLT_N}× M12 each, corridor side), tied by top + bottom rings. It carries the Corridor pump panel + drain-riser spine on the back uprights; the totes need only restraint.",
         "2. Front retaining bars run in Yd at the IBC front (wall → upright per column) and stop the totes sliding out the front; each wall end drops into its wall-hanger L-cleat (BC-W).",
         f"3. {CORRIDOR_W}mm plumbing corridor (Yd {NEAR_COL_R}-{FAR_COL_L}) stays clear between the IBC columns.",
         f"4. IBC ghost outline shows pallet footprint (brown), bottle inset (blue), cage corner tubes ({IBC_CAGE_TUBE_D}mm Ø, gray circles). Brown/Waste bottom, Blue top.",
@@ -1053,12 +1055,12 @@ def sheet4():
         ax.add_patch(Rectangle((wy - 14, zc + dz - 9), 8, 18, fc="#D0D0D8", ec=C_OUT, lw=0.8, zorder=7))   # crush sleeve across the corrugation hollow
         _bolt(ax, wy - 22, zc + dz, 36, d=11, nut=True)                                             # 2 wall through-bolts: fix the HANGER to the wall — NOT the bar
     leader(ax, wy - 10, zc - BACK_BOLT_PITCH / 2 - 7, wy + 40, zc - 116,
-           f"CRUSH SLEEVE ×2\nØ{WALL_SLEEVE_OD}/Ø{WALL_SLEEVE_ID}, cut to\nmeasured depth", fs=6, font=FONT, ha="left")
-    draw_dim_v(ax, wy - 58, zc - BACK_BOLT_PITCH / 2, zc + BACK_BOLT_PITCH / 2, f"{BACK_BOLT_PITCH}mm")
+           f"CRUSH SLEEVE ×2\n{fmt_dia(WALL_SLEEVE_OD)}/{fmt_dia(WALL_SLEEVE_ID)}, cut to\nmeasured depth", fs=6, font=FONT, ha="left")
+    draw_dim_v(ax, wy - 58, zc - BACK_BOLT_PITCH / 2, zc + BACK_BOLT_PITCH / 2, fmt_mm(BACK_BOLT_PITCH))
     leader(ax, wy - 22, zc + BACK_BOLT_PITCH / 2, wy - 100, zc + 124, "2× M12×70 (WH)\nHANGER→wall", fs=6, font=FONT, ha="left")
     leader(ax, jbx + 5, zc + 5, wy + 60, zc + 85, "1× M12×65 (BC-W)\nHORIZONTAL, end-on:\nL upstand + bar web", fs=6, font=FONT, ha="left")
     leader(ax, wy + 16, zc - 27, wy + 90, zc - 48, "L-cleat↔plate\nweld (W5)", fs=6, font=FONT, ha="left")
-    leader(ax, wy - 22, zc - 100, wy - 40, zc - 128, "60×205×8 A36\n(hex heads out)", fs=6, font=FONT, ha="right")
+    leader(ax, wy - 22, zc - 100, wy - 40, zc - 128, f"{WH_PLATE}×{ibc_frame_cutlist.EXT_PLATE_T} A36\n(hex heads out)", fs=6, font=FONT, ha="right")
     ax.text(wy - 42, ay0 + 32, "OUTSIDE", fontsize=6, ha="center", **FONT)
     ax.text(wy + 58, ay0 + 32, "INSIDE", fontsize=6, ha="center", **FONT)
 
@@ -1135,11 +1137,11 @@ def sheet4():
     for X, Y, t in ((sx0 + cwp.EQT / 2, Y0 + 58, "SHIRT"), (rx0 + cwp.EQT / 2, Y0 + 58, "REAR\nPANEL")):
         ax.text(*P(X, Y), t, fontsize=5.2, ha="center", va="center", **FONT, zorder=9)
     ax.text(*P(rx0 + cwp.S / 2, Y0 - 20), "BACK UPRIGHT", fontsize=5.2, ha="center", va="center", **FONT, zorder=9)
-    draw_dim_h(ax, *P(sx1, 0)[:1], P(rx0, 0)[0], P(0, Y0 - 8)[1], f"{rx0 - sx1:g}mm (2 PLY)", fs=5, font=FONT, above=False)
+    draw_dim_h(ax, *P(sx1, 0)[:1], P(rx0, 0)[0], P(0, Y0 - 8)[1], f"{fmt_mm(rx0 - sx1)} (2 PLY)", fs=5, font=FONT, above=False)
     leader(ax, *P(rx1 + bl - 4, Y0 + bt / 2), rp1[0] + 25, dy0 + 40,
            "ONE 1×1×3/16 ANGLE:\nleg on the upright\nface toward the sealed\nend, fillet both\nedges (RP2/W7)", fs=5.4, font=FONT, ha="left")
     leader(ax, *rp1, rp1[0] + 25, rp1[1] + 60,
-           f"RP1: #10 × 3/4in\nwood screw from the\nsealed-end side:\nupstand (Ø{TAB_HOLE_D:g}) →\nrear panel", fs=5.4, font=FONT, ha="left")
+           f"RP1: #10 × 3/4in\nwood screw from the\nsealed-end side:\nupstand ({fmt_dia(TAB_HOLE_D)}) →\nrear panel", fs=5.4, font=FONT, ha="left")
     leader(ax, *rp3, dx0 + 14, dy0 + 20,
            "RP3: #10 × 2-1/2in wood\nscrew from the corridor:\nshirt → block → rear panel", fs=5.4, font=FONT, ha="left")
     ax.text(dx0 + 210, dy0 + 345, "corridor ← −X  ·  +X → sealed end", fontsize=5.2, ha="center", color=C_DIM, **FONT, zorder=6)
@@ -1216,8 +1218,9 @@ def sheet5():
     # ── VIEW A — SIDE ELEVATION (looking along Yd): SOLID bar, half-laps rebalanced to the moment ──
     _dcell(ax, 20, 800, 1320, 300, "VIEW A — SIDE ELEVATION (looking along Yd)  ·  SOLID bar; half-laps BOTH long beams (notch rebalanced to the moment), then bolts to the upright")
     az, ah, ep_h = 950, 46, 104                                # arm centreline Z / drawn depth / end-plate height
-    def _hlz(keep_mm): return az - ah/2 + ah * (keep_mm / 25.4)   # half-lap split line for a given ARM-kept (lower) depth
-    ARM_KEEP = {"inner": 5.4, "outer": 16.0}                   # solid-bar rebalanced split — arm kept LOWER depth (mm)
+    def _hlz(keep_mm): return az - ah/2 + ah * (keep_mm / RWK_AH)   # half-lap split line for a given ARM-kept (lower) depth
+    ARM_KEEP = {"inner": RWK_HL_TIP - RWK_ARM_BOT, "outer": RWK_HL_POST - RWK_ARM_BOT}   # arm kept LOWER depth (mm)
+    BEAM_KEEP = {"inner": RWK_ARM_TOP - RWK_HL_TIP, "outer": RWK_ARM_TOP - RWK_HL_POST}  # beam kept UPPER depth = split below the arm TOP
     _rhs_rect(ax, XUP, az - 112, 60, 224, fc=C_FRAME, alpha=0.5, zo=4)                    # IBC front upright
     ax.text(XUP + 30, az + 74, "IBC FRONT\nUPRIGHT", fontsize=6, ha="center", va="center", **FONT, zorder=8)
     ax.add_patch(Rectangle((XT, az - ah/2), (XUP - ep_x) - XT, ah, fc=C_STEEL, ec=C_OUT, alpha=0.7, lw=1.4, zorder=5))  # SOLID steel bar
@@ -1231,16 +1234,16 @@ def sheet5():
     leader(ax, (XIN0 + XIN1) / 2, az - ah/2 - 10, XT + 120, az - ah/2 - 60,
            "#14 TEK hold-down\n(×4 — 1 per lap; see detail)", fs=5.3, font=FONT, ha="left")
     for n0, n1 in ((XIN0, XIN1), (XOUT0, XOUT1)):                                          # LOCATE each TEK clearance hole: dim_h along the arm (from the notch edge → CL)
-        draw_dim_h(ax, n0, (n0 + n1) / 2, az + ah/2 + 15, f"{RWK_BEARER_W / 2:g}mm", fs=4.6, font=FONT, above=True)
-    draw_dim_v(ax, (XIN0 + XIN1) / 2 - 24, az - ah/2, az + ah/2, "25.4mm", fs=4.6, font=FONT)  # dim_v: the Ø7 hole runs THRU the 25.4 arm depth
+        draw_dim_h(ax, n0, (n0 + n1) / 2, az + ah/2 + 15, fmt_mm(RWK_BEARER_W / 2), fs=4.6, font=FONT, above=True)
+    draw_dim_v(ax, (XIN0 + XIN1) / 2 - 24, az - ah/2, az + ah/2, fmt_in(RWK_AH), fs=4.6, font=FONT)  # dim_v: the Ø7 hole runs THRU the 1in arm depth
     ax.text((XIN0 + XIN1) / 2 - 24, az - ah/2 - 9, "Ø7 thru", fontsize=4.4, ha="center", color=C_DIM, **FONT)
     ax.text((XIN1 + XOUT0)/2, az, "2×1 SOLID STEEL BAR", fontsize=7.5, ha="center", va="center", **FONT, zorder=8)
     leader(ax, (XIN0+XIN1)/2, az + ah/2, (XIN0+XIN1)/2 + 55, az + 84, "inner long beam\n(at the arm tip)", fs=6, font=FONT, ha="left")
     leader(ax, (XOUT0+XOUT1)/2, az + ah/2, XOUT1 + 30, az + 48, "outer long beam\n(post end)", fs=6, font=FONT, ha="left")
     # notch depths are sub-30mm → stated as notes (not stacked micro-dims, which crowd the 25.4mm arm); the
     # half-lap line already shows the split visually.
-    ax.text(XT - 20, az + ah/2 + 35, "TIP notch\narm 5.4mm / beam 20mm", fontsize=5.0, ha="center", color=C_DIM, **FONT)
-    ax.text(XOUT0 - 70, az + ah/2 + 15, "POST notch\narm 16mm / beam 9.4mm", fontsize=5.0, ha="center", color=C_DIM, **FONT)
+    ax.text(XT - 20, az + ah/2 + 35, f"TIP notch\narm {fmt_mm(ARM_KEEP['inner'])} / beam {fmt_mm(BEAM_KEEP['inner'])}", fontsize=5.0, ha="center", color=C_DIM, **FONT)
+    ax.text(XOUT0 - 70, az + ah/2 + 15, f"POST notch\narm {fmt_mm(ARM_KEEP['outer'])} / beam {fmt_mm(BEAM_KEEP['outer'])}", fontsize=5.0, ha="center", color=C_DIM, **FONT)
     p_bz, p_ht = az - ah/2 - 12, 132                                                       # end-plate bottom just below the arm; TALLER, extends UP so both bolts sit above the arm
     ax.add_patch(Rectangle((XUP - ep_x, p_bz), ep_x, p_ht, fc=C_STEEL, ec=C_OUT, alpha=0.75, lw=1.4, zorder=9))  # end-plate (welded to arm, extends up)
     ax.add_patch(Rectangle((XUP + 60, p_bz), ep_x, p_ht, fc=C_STEEL, ec=C_OUT, alpha=0.75, lw=1.4, zorder=9))    # rear backing plate
@@ -1248,15 +1251,15 @@ def sheet5():
         _bolt(ax, XUP - ep_x, bz, 60 + 2 * ep_x, d=8, nut=True)
     leader(ax, XUP + 60 + ep_x, az + ah/2 + 52, XUP - 40, az + 100, "CJ (bearing-type)\n2 bolts ABOVE arm →\nEND-PLATE detail", fs=5.6, font=FONT, ha="right")
     zc = az - ah/2 - 32                                                                  # longitudinal chain-dim line
-    draw_dim_h(ax, XT, XIN1, zc, f"{RWK_BEARER_W:g}mm", fs=5.5, font=FONT, above=False)          # inner notch width
-    draw_dim_h(ax, XIN1, XOUT0, zc, f"{GAP:g}mm", fs=5.5, font=FONT, above=False)                 # clear gap
-    draw_dim_h(ax, XOUT0, XOUT1, zc, f"{RWK_BEARER_W:g}mm", fs=5.5, font=FONT, above=False)      # outer notch width
-    draw_dim_h(ax, XOUT1, XUP - ep_x, zc, f"{STUB:g}mm", fs=5.5, font=FONT, above=False)         # arm-STEEL stub (outer notch → arm end)
-    draw_dim_h(ax, XUP - ep_x, XUP, zc, f"{EP_MM:g}mm", fs=5.0, font=FONT, above=False)          # end-plate (welded to the arm end; fills to the upright face — part of the reach)
-    draw_dim_h(ax, XT, XUP, zc - 42, f"REACH {REACH:g}mm (incl. {EP_MM:g}mm end-plate)", fs=5.5, font=FONT, above=False)
+    draw_dim_h(ax, XT, XIN1, zc, fmt_mm(RWK_BEARER_W), fs=5.5, font=FONT, above=False)          # inner notch width
+    draw_dim_h(ax, XIN1, XOUT0, zc, fmt_mm(GAP), fs=5.5, font=FONT, above=False)                 # clear gap
+    draw_dim_h(ax, XOUT0, XOUT1, zc, fmt_mm(RWK_BEARER_W), fs=5.5, font=FONT, above=False)      # outer notch width
+    draw_dim_h(ax, XOUT1, XUP - ep_x, zc, fmt_mm(STUB), fs=5.5, font=FONT, above=False)         # arm-STEEL stub (outer notch → arm end)
+    draw_dim_h(ax, XUP - ep_x, XUP, zc, fmt_mm(EP_MM), fs=5.0, font=FONT, above=False)          # end-plate (welded to the arm end; fills to the upright face — part of the reach)
+    draw_dim_h(ax, XT, XUP, zc - 42, f"REACH {fmt_mm(REACH)} (incl. {fmt_mm(EP_MM)} end-plate)", fs=5.5, font=FONT, above=False)
 
     # ── PLAN VIEW — top-down: each half-lap is a full-width crossing (notch = beam width) ──
-    _dcell(ax, 20, 500, 1320, 280, "PLAN VIEW (top-down)  ·  each notch is a FULL-WIDTH half-lap (beam width 50.8)")
+    _dcell(ax, 20, 500, 1320, 280, f"PLAN VIEW (top-down)  ·  each notch is a FULL-WIDTH half-lap (beam width {fmt_stock(RWK_BEARER_W)})")
     py, dw = 650, 96                                            # arm centreline (Yd) / drawn width (50.8 exaggerated)
     ax.add_patch(Rectangle((XT, py - dw/2), (XUP - ep_x) - XT, dw, fc=C_STEEL, ec=C_OUT, alpha=0.5, lw=1.4, zorder=5))  # arm, top-down
     ax.add_patch(Rectangle((XUP - ep_x, py - dw/2 - 6), ep_x, dw + 12, fc=C_STEEL, ec=C_OUT, alpha=0.75, lw=1.4, zorder=7))  # end-plate edge
@@ -1267,7 +1270,7 @@ def sheet5():
         ax.add_patch(Circle((xc, py), 6, fc=BG, ec=C_OUT, lw=1.3, zorder=9))
         ax.plot([xc - 9, xc + 9], [py, py], color=C_CL, lw=0.5, zorder=9)
         ax.plot([xc, xc], [py - 9, py + 9], color=C_CL, lw=0.5, zorder=9)
-        draw_dim_h(ax, n0, xc, py - dw/2 - 10, f"{RWK_BEARER_W / 2:g}mm", fs=4.6, font=FONT, above=False)  # hole CL from the notch edge
+        draw_dim_h(ax, n0, xc, py - dw/2 - 10, fmt_mm(RWK_BEARER_W / 2), fs=4.6, font=FONT, above=False)  # hole CL from the notch edge
     ax.text(XT - 8, py, "TIP", fontsize=5.5, ha="right", va="center", color=C_DIM, **FONT)
     leader(ax, (XIN0 + XIN1) / 2, py + 6, (XIN0 + XIN1) / 2 - 40, py + dw/2 + 46, "Ø7 TEK clearance\n(1 per notch)", fs=5, font=FONT, ha="right")
     # CJ connection (top-down): the through-bolts run from the end-plate, through the POST, into the rear
@@ -1277,27 +1280,26 @@ def sheet5():
     ax.add_patch(Rectangle((XUP + 50, py - dw/2 - 6), ep_x, dw + 12, fc=C_STEEL, ec=C_OUT, alpha=0.75, lw=1.4, zorder=7))   # rear backing plate edge
     _bolt(ax, XUP - ep_x, py, 2 * ep_x + 50, d=8, nut=True)                                                                # M12 through-bolt: head butts the end-plate front, nut butts the backing-plate back (post is 50 wide here)
     leader(ax, XUP + 25, py, XUP + 40, py + dw/2 + 30, "2× M12 through-bolts\n(both project here —\nZ's on the end-plate detail)", fs=5.2, font=FONT, ha="center")
-    draw_dim_v(ax, XUP - ep_x - 18, py - dw/2, py + dw/2, "50.8mm", fs=5.6, font=FONT)                # arm width = beam width
+    draw_dim_v(ax, XUP - ep_x - 18, py - dw/2, py + dw/2, fmt_stock(RWK_ARM_W), fs=5.6, font=FONT)                # arm width = beam width
     zcp = py - dw/2 - 32                                                                            # chain-dim line (mirrors VIEW A)
-    draw_dim_h(ax, XT, XIN1, zcp, f"{RWK_BEARER_W:g}mm", fs=5.5, font=FONT, above=False)          # inner notch width
-    draw_dim_h(ax, XIN1, XOUT0, zcp, f"{GAP:g}mm", fs=5.5, font=FONT, above=False)                 # clear gap
-    draw_dim_h(ax, XOUT0, XOUT1, zcp, f"{RWK_BEARER_W:g}mm", fs=5.5, font=FONT, above=False)      # outer notch width
-    draw_dim_h(ax, XOUT1, XUP - ep_x, zcp, f"{STUB:g}mm", fs=5.5, font=FONT, above=False)         # arm-STEEL stub (outer notch → arm end)
-    draw_dim_h(ax, XUP - ep_x, XUP, zcp, f"{EP_MM:g}mm", fs=5.0, font=FONT, above=False)          # end-plate (part of the reach)
-    draw_dim_h(ax, XT, XUP, zcp - 34, f"REACH {REACH:g}mm (incl. {EP_MM:g}mm end-plate)", fs=5.5, font=FONT, above=False)
+    draw_dim_h(ax, XT, XIN1, zcp, fmt_mm(RWK_BEARER_W), fs=5.5, font=FONT, above=False)          # inner notch width
+    draw_dim_h(ax, XIN1, XOUT0, zcp, fmt_mm(GAP), fs=5.5, font=FONT, above=False)                 # clear gap
+    draw_dim_h(ax, XOUT0, XOUT1, zcp, fmt_mm(RWK_BEARER_W), fs=5.5, font=FONT, above=False)      # outer notch width
+    draw_dim_h(ax, XOUT1, XUP - ep_x, zcp, fmt_mm(STUB), fs=5.5, font=FONT, above=False)         # arm-STEEL stub (outer notch → arm end)
+    draw_dim_h(ax, XUP - ep_x, XUP, zcp, fmt_mm(EP_MM), fs=5.0, font=FONT, above=False)          # end-plate (part of the reach)
+    draw_dim_h(ax, XT, XUP, zcp - 34, f"REACH {fmt_mm(REACH)} (incl. {fmt_mm(EP_MM)} end-plate)", fs=5.5, font=FONT, above=False)
 
     # ── END-PLATE — BEARING-TYPE, both bolts ABOVE the arm; rail ghosted below (no bolt near it) ──
     _dcell(ax, 20, 40, 500, 440, "END-PLATE + REAR BACKING PLATE (×2)  ·  2× M12 ABOVE the arm")
     cx, pw2 = 270, 84                                           # plate center X / half width drawn (ARM_EP_W real)
-    zb = (RWK_ARM_BOT + RWK_ARM_TOP) / 2.0 - 65.0               # end-plate bottom Z (as ibc_cantilever_arms: arm mid-Z − 65)
-    zt, yb, yt = zb + RWK_J6_EP_H, 92, 405                      # plate top → drawing y yb..yt
+    zb, zt, yb, yt = ARM_EP_Z0, ARM_EP_Z1, 92, 405              # plate bottom/top Z → drawing y yb..yt
     def zmap(z): return yb + (z - zb) * (yt - yb) / (zt - zb)
     ax.add_patch(Rectangle((cx - 65, yb - 8), 130, (yt - yb) + 16, fc="none", ec=C_DIM, lw=1.1, ls=(0, (5, 3)), zorder=6))  # GHOST post behind (hidden-line)
-    leader(ax, cx + 65, yt - 150, cx + 140, yt - 160, "post behind\n(50.8 sq)", fs=5.0, font=FONT, ha="left")
+    leader(ax, cx - 50, yt + 8, cx - 120, yt + 22, f"post behind\n({fmt_in(FRAME_RHS)} SHS)", fs=5.0, font=FONT, ha="right")
     ax.add_patch(Rectangle((cx - pw2, yb), 2 * pw2, yt - yb, fc=C_STEEL, ec=C_OUT, alpha=0.6, lw=1.6, zorder=5))            # the plate
     yf0, yf1 = zmap(RWK_ARM_BOT), zmap(RWK_ARM_TOP)                                                                       # arm weld footprint
     ax.add_patch(Rectangle((cx - 65, yf0), 130, yf1 - yf0, fc=C_OUT, ec=C_OUT, alpha=0.12, ls=(0, (4, 2)), lw=1.2, zorder=6))
-    ax.text(cx, (yf0 + yf1) / 2, f"arm weld\nfootprint {RWK_ARM_W:g}×{RWK_AH:g}", fontsize=4.9, ha="center", va="center", color=C_DIM, **FONT, zorder=8)
+    ax.text(cx, (yf0 + yf1) / 2, f"arm weld\nfootprint {fmt_num(RWK_ARM_W)}×{fmt_num(RWK_AH)}", fontsize=4.9, ha="center", va="center", color=C_DIM, **FONT, zorder=8)
     # GHOST of the corridor bottom frame rail behind the plate's LOWER edge — WHY the bolts sit high
     yr0, yr1 = zmap(cwp.FRAME_BASE_Z), zmap(cwp.FRAME_BASE_Z + FRAME_RHS)
     ax.add_patch(Rectangle((cx - 55, yr0), 110, yr1 - yr0, fc="none", ec=C_FRAME, lw=1.1, ls=(0, (4, 2)), alpha=0.9, zorder=6))
@@ -1308,12 +1310,14 @@ def sheet5():
         ax.add_patch(Circle((cx, by), 8, fc=BG, ec=C_OUT, lw=1.3, zorder=7))
         ax.plot([cx - 13, cx + 13], [by, by], color=C_OUT, lw=0.6, zorder=7)
         ax.plot([cx, cx], [by - 13, by + 13], color=C_OUT, lw=0.6, zorder=7)
-    draw_dim_h(ax, cx - pw2, cx + pw2, yt + 22, f"{ARM_EP_W:g}mm", fs=5.8, font=FONT, above=True)                            # plate width
-    draw_dim_v(ax, cx - pw2 - 22, yb, yt, f"{RWK_J6_EP_H:g}mm", fs=5.8, font=FONT)                                          # plate height (top clears the upper bolt by ≥1.5·D)
-    # hole centres: horizontally centred (left edge → centreline), and located VERTICALLY off the plate-TOP datum
-    draw_dim_h(ax, cx - pw2, cx, zmap(z_lo) - 24, f"{ARM_EP_W / 2:g}mm", fs=5.6, font=FONT, above=False, lbl_bg=True)                     # left edge → hole centreline
-    draw_dim_v(ax, cx + pw2 + 22, zmap(z_hi), yt, f"{zt - z_hi:.1f}mm", fs=5.6, font=FONT)                                     # plate top → UPPER hole centre (≥1.5·D M12 edge)
-    draw_dim_v(ax, cx + pw2 + 48, zmap(z_lo), yt, f"{zt - z_lo:.1f}mm", fs=5.6, font=FONT)                                     # plate top → LOWER hole centre
+    draw_dim_h(ax, cx - pw2, cx + pw2, yt + 22, fmt_mm(ARM_EP_W), fs=5.8, font=FONT, above=True)                            # plate width
+    draw_dim_v(ax, cx - pw2 - 22, yb, yt, fmt_mm(RWK_J6_EP_H), fs=5.8, font=FONT)                                          # plate height (top clears the upper bolt by ≥1.5·D)
+    # hole centres: horizontally centred (left edge → centreline), and located VERTICALLY off the ARM-TOP datum (Z115,
+    # the grate seat — the 1in bar hangs below it); the plate top is located off the same datum
+    draw_dim_h(ax, cx - pw2, cx, zmap(z_lo) - 24, fmt_mm(ARM_EP_W / 2), fs=5.6, font=FONT, above=False, lbl_bg=True)                     # left edge → hole centreline
+    draw_dim_v(ax, cx + pw2 + 22, yf1, zmap(z_lo), fmt_mm(z_lo - RWK_ARM_TOP), fs=5.6, font=FONT)                              # arm top → LOWER hole centre
+    draw_dim_v(ax, cx + pw2 + 48, yf1, zmap(z_hi), fmt_mm(z_hi - RWK_ARM_TOP), fs=5.6, font=FONT)                              # arm top → UPPER hole centre
+    draw_dim_v(ax, cx + pw2 + 74, yf1, yt, fmt_mm(zt - RWK_ARM_TOP), fs=5.6, font=FONT)                                        # arm top → plate top (upper hole edge ≥1.5·D)
     ax.text(cx, yb - 44, "2× M12 ABOVE the arm (bearing-type) — 5mm fillet ALL ROUND",
             fontsize=5.1, ha="center", color=C_DIM, **FONT)
 
@@ -1339,13 +1343,13 @@ def sheet5():
     ax.add_patch(Rectangle((hx - 22, zab - 8), 44, 7, fc=C_BOLT, ec=C_OUT, lw=1.0, zorder=11))       # washer (under the arm)
     ax.add_patch(Rectangle((hx - 12, zab - 19), 24, 11, fc=C_BOLT, ec=C_OUT, lw=1.0, zorder=11))     # hex head (underside)
     ax.add_patch(Rectangle((hx - mw - 12, 214), 2 * mw + 24, 20, fc="#C8D8E8", ec=C_OUT, lw=1.0, alpha=0.5, zorder=4))  # spray beam (context, below)
-    ax.text(hx, 224, "spray beam (Z78) — head clears (~6.6)", fontsize=4.6, ha="center", va="center", color=C_DIM, **FONT, zorder=8)
-    draw_dim_v(ax, hx - mw - 14, zab, zs, "16mm", fs=5.0, font=FONT)                         # arm kept (solid)
-    draw_dim_v(ax, hx - mw - 14, zs, zbt, "9.4mm", fs=5.0, font=FONT)                        # beam kept (hollow)
+    ax.text(hx, 224, "spray beam (context) — head clears it", fontsize=4.6, ha="center", va="center", color=C_DIM, **FONT, zorder=8)
+    draw_dim_v(ax, hx - mw - 14, zab, zs, fmt_mm(ARM_KEEP["outer"]), fs=5.0, font=FONT)      # arm kept (solid)
+    draw_dim_v(ax, hx - mw - 14, zs, zbt, fmt_mm(BEAM_KEEP["outer"]), fs=5.0, font=FONT)     # beam kept (hollow)
     ax.text(hx, 175, "#14 self-drilling TEK from the UNDERSIDE: Ø7 CLEARANCE", fontsize=5.2, ha="center", color=C_DIM, **FONT)
     ax.text(hx, 161, "hole through the SOLID arm, threads into the beam's", fontsize=5.2, ha="center", color=C_DIM, **FONT)
     ax.text(hx, 147, "SOLID bottom wall (faces down on the arm); clamp the lap.", fontsize=5.2, ha="center", color=C_DIM, **FONT)
-    ax.text(hx, 133, "Head sits in the ~6.6mm gap — clears the traveling spray beam.", fontsize=5.2, ha="center", color=C_DIM, **FONT)
+    ax.text(hx, 133, "Head sits under the arm, clear of the traveling spray beam.", fontsize=5.2, ha="center", color=C_DIM, **FONT)
 
     # notch moments + post-notch SF from the load module's arm geometry (ibc_frame_load.arm_notch_check)
     p_arm = fl.M_WK_ARM_KG * fl.G + fl.P_PERSON_N
@@ -1358,10 +1362,10 @@ def sheet5():
     # ── NOTES — standard block along the bottom, above the title block (single bordered box) ──
     draw_notes(ax, [
         "NOTES — WALKWAY CANTILEVER ARM (×2, one per IBC FRONT upright; 2×1 SOLID steel bar, 50.8×25.4):",
-        f"• Reach {REACH:g}mm = arm length (upright FACE → tip), INCL. the {EP_MM:g}mm end-plate; the arm-steel stub from the outer notch to the arm end = {STUB:g}mm.",
-        f"• Crosses BOTH long beams → TWO half-lap notches (X-located on VIEW A): outer {RWK_X_UP - RWK_X_R:g}mm from the post, inner at the tip, {GAP:g}mm clear.",
-        f"• Notch REBALANCED to the moment (solid bar): TIP (M≈{m_tip:.0f} N·m) arm keeps {ARM_KEEP['inner']:g} / beam 20;  POST (M≈{m_post:.0f} N·m) arm keeps {ARM_KEEP['outer']:g} (SF≈{sf_post:.1f}) — the beam's 9.4 notch is a BEARING SEAT, so the beam spans simply-supported on its full section.",
-        "• HOLD-DOWN: 1× #14 TEK per lap (×4), from the UNDERSIDE through the beam into the solid arm (locks the beam to the seat). Arm underside Z90; top Z115 (grate).",
+        f"• Reach {fmt_mm(REACH)} = arm length (upright FACE → tip), INCL. the {fmt_mm(EP_MM)} end-plate; the arm-steel stub from the outer notch to the arm end = {fmt_mm(STUB)}.",
+        f"• Crosses BOTH long beams → TWO half-lap notches (X-located on VIEW A): outer {fmt_mm(RWK_X_UP - RWK_X_R)} from the post, inner at the tip, {fmt_mm(GAP)} clear.",
+        f"• Notch REBALANCED to the moment (solid bar): TIP (M≈{m_tip:.0f} N·m) arm keeps {fmt_mm(ARM_KEEP['inner'])} / beam {fmt_mm(BEAM_KEEP['inner'])};  POST (M≈{m_post:.0f} N·m) arm keeps {fmt_mm(ARM_KEEP['outer'])} (SF≈{sf_post:.1f}) — the beam's {fmt_mm(BEAM_KEEP['outer'])} notch is a BEARING SEAT, so the beam spans simply-supported on its full section.",
+        f"• HOLD-DOWN: 1× #14 TEK per lap (×4), from the UNDERSIDE through the beam into the solid arm (locks the beam to the seat). Datum = arm TOP Z{fmt_num(RWK_ARM_TOP)} (grate seat); the {fmt_in(RWK_AH)} bar hangs below it.",
         "• CJ (bearing-type): an end-plate WELDED to the arm end → 2× M12 (central column, BOTH above the arm) → REAR backing plate — drawn on the END-PLATE detail.",
     ], 30, -30, spacing=30, fs=6.2, font=FONT, width=1310, wrap=160)
 
@@ -1529,8 +1533,8 @@ def _datum_tol_block(ax, x, y):
     rows = [
         "DATUMS + TOLERANCES (§3.7):",
         " A = 4-foot underside plane (primary)",
-        f" B = front-upright front faces, X{cwp.FRONT_X:.0f}",
-        f" C = corridor CL, Yd{(NEAR_COL_R + FAR_COL_L) / 2:.0f}",
+        f" B = front-upright front faces, X{fmt_num(cwp.FRONT_X)}",
+        f" C = corridor CL, Yd{fmt_num((NEAR_COL_R + FAR_COL_L) / 2)}",
         " foot coplanarity ⟂A ............. ±1.5mm",
         " upright plumb ⟂A ................ ±2mm over full height",
         " frame diagonal square ........... ±3mm",
@@ -1569,8 +1573,8 @@ def sheet7():
     fl_ = 5 * K                                                                         # W1 fillet leg
     for yy, sg in ((uy, -1), (uy + us, 1)):
         ax.add_patch(Polygon([(rx0, yy), (rx0, yy + sg * fl_), (rx0 + fl_, yy)], closed=True, fc=C_OUT, ec=C_OUT, zorder=7))
-    draw_dim_h(ax, ux, ux + us, uy - 40, f"{FRAME_RHS}mm", fs=5.8, font=FONT, above=False)
-    draw_dim_v(ax, rx0 + rlen + 40, uy, uy + us, f"{FRAME_RHS}mm", fs=5.8, font=FONT)
+    draw_dim_h(ax, ux, ux + us, uy - 40, fmt_stock(FRAME_RHS), fs=5.8, font=FONT, above=False)
+    draw_dim_v(ax, rx0 + rlen + 40, uy, uy + us, fmt_stock(FRAME_RHS), fs=5.8, font=FONT)
     leader(ax, ux + ut / 2, uy + us * 0.6, ux - 8, uy + us + 50, f"{FRAME_T}mm WALL", fs=5.8, font=FONT, ha="left")
     leader(ax, rx0 + fl_ / 2, uy + us + fl_ / 2, rx0 + 40, uy + us + 70,
            "W1 — 5mm FILLET,\nALL-AROUND (×8)", fs=5.8, font=FONT, ha="left")
@@ -1595,9 +1599,9 @@ def sheet7():
     for sx_ in (-1, 1):
         ax.add_patch(Polygon([(rcx + sx_ * bw_ / 2, bz0 + bh / 2 - bt_ / 2), (rcx + sx_ * bw_ / 2, bz0 + bh / 2 + bt_ / 2),
                               (rcx + sx_ * (bw_ / 2 + 6 * K), bz0 + bh / 2 - bt_ / 2)], closed=True, fc=C_OUT, ec=C_OUT, zorder=8))
-    draw_dim_v(ax, bx0 + 30, bz0, bz0 + bh, f"{IBC_FRONT_BAR_W}mm", fs=5.8, font=FONT)
-    draw_dim_h(ax, rcx - ri, rcx + ri, rcz - ro - 22, f"Ø{RING_ID:g} ID", fs=5.8, font=FONT, above=False)
-    leader(ax, rcx - (ri + ro) / 2, rcz - 10, bx0 + 6, rcz - 60, f"{RING_T}mm\nTHK RING", fs=5.8, font=FONT, ha="left")
+    draw_dim_v(ax, bx0 + 30, bz0, bz0 + bh, fmt_mm(IBC_FRONT_BAR_W), fs=5.8, font=FONT)
+    draw_dim_h(ax, rcx - ri, rcx + ri, rcz - ro - 22, f"{fmt_dia(RING_ID)} ID", fs=5.8, font=FONT, above=False)
+    leader(ax, rcx - (ri + ro) / 2, rcz - 10, bx0 + 6, rcz - 60, f"{fmt_stock(RING_T)}\nTHK RING", fs=5.8, font=FONT, ha="left")
     leader(ax, rcx + bw_ / 2 + 4, bz0 + bh / 2 - 6, rcx + ro + 12, bz0 - 14,
            "W4 — 6mm\nFILLET, ALL-\nAROUND THE\nBASE (×8)", fs=5.8, font=FONT, ha="left", va="top")
     ax.text(1170, r2 - 350, f"McMaster 3028T31 · ring {RING_WLL_LB:,} lb WLL · assembly",
@@ -1609,9 +1613,9 @@ def sheet7():
     draw_notes(ax, [
         "MATERIAL + FABRICATION NOTES (IBC-CORRIDOR METAL FRAME):",
         "1. All frame RHS: 2×2×0.120in steel, A500 Grade B; plates A36. Fillet welds per §3.5, E70xx, continuous: W1 upright↔ring 5mm, W2 foot↔upright 6mm, W3 cleat↔upright 4mm, W4 lashing ring 6mm, W5 hanger L-cleat↔inside plate 4mm, W7 rear-panel bracket 4mm (map: Sheet 6).",
-        f"2. Floor feet (×4): {FOOT_PLATE}×{FOOT_PLATE_D:.0f}×{FOOT_PLATE_T}mm plate welded to each leg base, flush with its tote-side face; each bolts ({FOOT_BOLT_N}× M12 in the {FOOT_TAB}mm corridor-side tab, FA2) to the corridor-only floor-anchor sub-plate (FA1 → cross-members; §3.6). Front feet shift +{IBC_FRONT_FOOT_DX:.0f}mm clear of the tray.",
+        f"2. Floor feet (×4): {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}×{FOOT_PLATE_T}mm plate welded to each leg base, flush with its tote-side face; each bolts ({FOOT_BOLT_N}× M12 in the corridor-side tab, FA2) to the corridor-only floor-anchor sub-plate (FA1 → cross-members; §3.6). Front feet shift +{fmt_mm(IBC_FRONT_FOOT_DX)} clear of the tray.",
         f"3. Front retaining bars (×8, 50×20×3 RHS, 2/tote face): each end drops into an 8mm L-cleat and takes 1× horizontal M12×65 through the upstand + the bar's 50mm web — corridor end BC-C (L welded to the upright, W3), wall end BC-W (L welded to the 4mm inside wall plate, W5).",
-        f"4. Wall hangers (×8): the inside plate + a 60×205×8mm EXTERIOR backing plate clamp the container wall with 2× M12×70 (WH, hex heads outside, {BACK_BOLT_PITCH}mm pitch); a steel crush sleeve on each bolt fills the corrugation hollow so the preload cannot collapse it.",
+        f"4. Wall hangers (×8): the inside plate + a {WH_PLATE}×{ibc_frame_cutlist.EXT_PLATE_T}mm EXTERIOR backing plate clamp the container wall with 2× M12×70 (WH, hex heads outside, {fmt_mm(BACK_BOLT_PITCH)} pitch); a steel crush sleeve on each bolt fills the corrugation hollow so the preload cannot collapse it.",
         f"5. Weld-on lashing rings (×8) on the lower front bar of each tier (Detail B); 2× 2\" ratchet straps over each stack, {STRAP_ASSY_WLL_KG:,} kg assembly WLL.",
         "6. Grind zinc back at every weld zone. Deburr all holes; break sharp edges. Surface finish is set at the fab/quoting stage (§3.8).",
         f"7. Total frame weight: ~{int(ibc_frame_cutlist.frame_weight_kg() + 0.5)} kg — every cut member in the table above (section × length × {ibc_frame_cutlist.RHO_STEEL:,} kg/m³) + M12 hardware + 8% weld/primer + 4 friction mats.",

@@ -30,7 +30,7 @@ import matplotlib.patches as mpatches
 import os
 
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, fmt_mm, fmt_dia
 from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_W, PH_X, PH_H, PH_D, PH_FNO, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, DRUM_H_LT, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, BA_X, BA_W, BA_H_LO, BA_H_HI, EQPANEL_X, EQPANEL_T, EQPANEL_Z_LO, EQPANEL_Z_HI, PWP_FILTER_X1, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, BB_OD, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, RAIL_X_L, RAIL_X_R, RAIL_SPAN, FAN_A_H, FAN_B_H, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WALL, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_FAN, C_ALUM
 
 os.makedirs(DIAGRAMS_DIR, exist_ok=True)
@@ -101,15 +101,15 @@ for xb in [ZONE_L_END, ZONE_R_START]:
 
 # Zone labels (inside, at top)
 ax.text(ZONE_L_END / 2, C_HGT + 100,
-        f"LEFT END ZONE\nX=0–{ZONE_L_END}mm",
+        f"LEFT END ZONE\nX=0–{fmt_mm(ZONE_L_END)}",
         ha="center", va="top", fontsize=FS_SM - 0.5, color="#805000",
         fontweight="bold", zorder=5)
 ax.text((ZONE_L_END + ZONE_R_START) / 2, C_HGT + 100,
-        f"OPTICAL ZONE\nX={ZONE_L_END}–{ZONE_R_START}mm",
+        f"OPTICAL ZONE\nX={ZONE_L_END}–{fmt_mm(ZONE_R_START)}",
         ha="center", va="top", fontsize=FS_SM - 0.5, color="#006000",
         fontweight="bold", zorder=5)
 ax.text((ZONE_R_START + C_LEN) / 2, C_HGT + 100,
-        f"RIGHT END ZONE\nX={ZONE_R_START}–{C_LEN}mm",
+        f"RIGHT END ZONE\nX={ZONE_R_START}–{fmt_mm(C_LEN)}",
         ha="center", va="top", fontsize=FS_SM - 0.5, color="#004080",
         fontweight="bold", zorder=5)
 
@@ -146,7 +146,7 @@ ax.add_patch(mpatches.Rectangle((-DRUM_R, RAIL_OFF), DRUM_D, DRUM_H_ELV,
 ax.plot([DRUM_CX, DRUM_CX], [RAIL_OFF, RAIL_OFF + DRUM_H_ELV + 100],
         color=C_CL, lw=0.7, ls="--", dashes=(6, 3), zorder=6)
 leader(ax, DRUM_CX, RAIL_OFF + DRUM_H_ELV + 60, -200, PH_H + 1250,
-       f"Hinged panel +\nRevolving drum  VERTICAL AXIS\nO{DRUM_D}mm x {DRUM_H_ELV}mm H",
+       f"Hinged panel +\nRevolving drum  VERTICAL AXIS\nO{fmt_mm(DRUM_D)} x {fmt_mm(DRUM_H_ELV)} H",
        ha="right", fs=FS_SM)
 
 # Duct penetration — Ø200mm through pinhole wall for external evap cooler
@@ -155,10 +155,10 @@ ax.add_patch(plt.Circle((EVAP_DUCT_X, EVAP_DUCT_Z), duct_r,
              facecolor="#E8E8E8", edgecolor=C_OUT, linewidth=1.0,
              linestyle="--", zorder=4))
 ax.text(EVAP_DUCT_X, EVAP_DUCT_Z,
-        f"Ø{EVAP_DUCT_D}", ha="center", va="center",
+        f"{fmt_dia(EVAP_DUCT_D)}", ha="center", va="center",
         fontsize=FS_SM - 1.5, color=C_OUT, zorder=6)
 leader(ax, EVAP_DUCT_X + duct_r, EVAP_DUCT_Z + duct_r, 1300, 2500,
-       f"Evap duct penetration\nØ{EVAP_DUCT_D}mm (external unit)",
+       f"Evap duct penetration\n{fmt_dia(EVAP_DUCT_D)}mm (external unit)",
        ha="left", fs=FS_SM)
 
 # Left end zone is light trap drum only — no floor equipment.
@@ -189,12 +189,12 @@ ax.text(EQ_ZONE_X + EQ_ZONE_W/2, (EQPANEL_Z_LO + EQPANEL_Z_HI)/2,
         fontsize=FS_SM - 1, color=C_OUT, zorder=6)
 
 leader(ax, EP_X + EP_W, (EP_H_LO + EP_H_HI)/2, EP_X + 500, 2000,
-       f"Electrical panel\n(wall-mount, Yd=0 face)\nX={EP_X}–{EP_X+EP_W}mm",
+       f"Electrical panel\n(wall-mount, Yd=0 face)\nX={EP_X}–{fmt_mm(EP_X+EP_W)}",
        ha="left", fs=FS_SM)
 leader(ax, BA_X + BA_W, BA_H_HI, BA_X + (BA_W*2), 800,
-       f"Battery bank\nX={BA_X}–{BA_X+BA_W}mm", ha="left", fs=FS_SM)
+       f"Battery bank\nX={BA_X}–{fmt_mm(BA_X+BA_W)}", ha="left", fs=FS_SM)
 leader(ax, EQ_ZONE_X + EQ_ZONE_W, (EQPANEL_Z_LO + EQPANEL_Z_HI)/2, EQ_ZONE_X + 1500, 700,
-       f"Corridor plumbing panel  (pumps + ACC-01, Yd=1046–1316)\nX={EQ_ZONE_X}–{EQ_ZONE_X+EQ_ZONE_W}mm", ha="left", fs=FS_SM)
+       f"Corridor plumbing panel  (pumps + ACC-01, Yd=1046–1316)\nX={EQ_ZONE_X}–{fmt_mm(EQ_ZONE_X+EQ_ZONE_W)}", ha="left", fs=FS_SM)
 
 # Pinhole-wall filter panel — 3-stage Big Blue bank (F1/F2/F3) + P-02, high under the ceiling (Yd≈0)
 FLT_X0 = PWP_FILTER_X1 - BB_OD // 2
@@ -204,7 +204,7 @@ equip_rect(ax, FLT_X0, PWP_FILTER_BOT_Z, FLT_W, PWP_FILTER_TOP_Z - PWP_FILTER_BO
 ax.text(FLT_X0 + FLT_W/2, (PWP_FILTER_BOT_Z + PWP_FILTER_TOP_Z)/2, "Filter panel\n[Yd≈0]",
         ha="center", va="center", fontsize=FS_SM - 1, color=C_OUT, zorder=6)
 leader(ax, FLT_X0, PWP_FILTER_TOP_Z, FLT_X0 - 900, PWP_FILTER_TOP_Z + 60,
-       f"Pinhole-wall filter panel  (F1/F2/F3 + P-02, Yd\u22480)\nX={FLT_X0}\u2013{FLT_X0+FLT_W}mm", ha="right", fs=FS_SM)
+       f"Pinhole-wall filter panel  (F1/F2/F3 + P-02, Yd\u22480)\nX={FLT_X0}\u2013{fmt_mm(FLT_X0+FLT_W)}", ha="right", fs=FS_SM)
 
 # External power panel — penetration box on exterior of pinhole wall (ghost from this view)
 PP_CTR_H = (EP_H_LO + EP_H_HI) / 2
@@ -243,7 +243,7 @@ ax.plot([IBC_COL_X, IBC_COL_X + IBC_W], [IBC_H_1000, IBC_H_1000],
         color="#FFFFFF", lw=0.8, ls="--", alpha=0.7, zorder=7)
 
 leader(ax, IBC_COL_X + IBC_W/2, IBC_H_STK_1000, 6000, 2750,
-       f"4× IBC 2×2 stack  X={IBC_COL_X}–{IBC_COL_X+IBC_W}mm\n"
+       f"4× IBC 2×2 stack  X={IBC_COL_X}–{fmt_mm(IBC_COL_X+IBC_W)}\n"
        f"Near: Blue #1 top + Brown bottom\n"
        f"Far: Blue #2 top + Waste bottom (behind)",
        ha="left", fs=FS_SM)
@@ -258,8 +258,8 @@ ax.add_patch(mpatches.Rectangle((FP_X_L, 0), FP_X_R - FP_X_L, FP_BAND,
              facecolor=C_FILM_PLN, edgecolor=C_CL, linewidth=0.8,
              linestyle="--", alpha=0.8, zorder=2))
 ax.text((FP_X_L + FP_X_R)/2, FP_BAND/2,
-        f"Film plane  X={FP_X_L}–{FP_X_R}mm  "
-        f"({FP_X_R-FP_X_L}mm wide x {C_HGT}mm H)  at Yd={FP_Y}mm",
+        f"Film plane  X={FP_X_L}–{fmt_mm(FP_X_R)}  "
+        f"({fmt_mm(FP_X_R-FP_X_L)} wide x {fmt_mm(C_HGT)} H)  at Yd={fmt_mm(FP_Y)}",
         ha="center", va="center", fontsize=FS_SM, color=C_CL,
         style="italic", zorder=6)
 ax.add_patch(mpatches.Rectangle((FP_X_L, C_HGT - FP_BAND), FP_X_R - FP_X_L, FP_BAND,
@@ -280,7 +280,7 @@ ax.add_patch(ph)
 ax.plot([PH_X - 160, PH_X + 160], [PH_H, PH_H], color=C_PINHOLE, lw=0.8, zorder=8)
 ax.plot([PH_X, PH_X], [PH_H - 160, PH_H + 160], color=C_PINHOLE, lw=0.8, zorder=8)
 leader(ax, PH_X + PINHOLE_SYM_R + 40, PH_H, PH_X + 600, PH_H + 450,
-       f"Pinhole  O{PH_D}mm\n(X={PH_X}, H={PH_H}mm)\nf/{PH_FNO}",
+       f"Pinhole  Ø{PH_D}\n(X={PH_X}, H={fmt_mm(PH_H)})\nf/{PH_FNO}",
        ha="left", fs=FS_SM, color=C_PINHOLE)
 ax.text(PH_X, PH_H - 300, f"Optical axis (into page)\nFocal length {PH_F:,.0f}mm",
         ha="center", va="top", fontsize=FS_SM, color=C_CL, style="italic")
@@ -313,19 +313,19 @@ DIM_TOP   = C_HGT + 250
 DIM_BOT   = -250
 DIM_RIGHT = C_LEN + 350
 
-draw_dim_h(ax, 0, C_LEN, DIM_TOP, f"Container length  {C_LEN}mm", offset=100, fs=FS_SM)
+draw_dim_h(ax, 0, C_LEN, DIM_TOP, f"Container length  {fmt_mm(C_LEN)}", offset=100, fs=FS_SM)
 draw_dim_h(ax, ZONE_L_END, ZONE_R_START, DIM_TOP + 200,
-           f"Optical zone  {ZONE_R_START-ZONE_L_END}mm", offset=80, fs=FS_SM, color=C_CL)
+           f"Optical zone  {fmt_mm(ZONE_R_START-ZONE_L_END)}", offset=80, fs=FS_SM, color=C_CL)
 draw_dim_h(ax, FP_X_L, FP_X_R, DIM_TOP + 360,
-           f"Film plane  {FP_X_R-FP_X_L}mm", offset=80, fs=FS_SM, color=C_CL)
-draw_dim_v(ax, DIM_RIGHT - 225,        0, C_HGT, f"H={C_HGT}mm",     offset=50, fs=FS_SM)
-draw_dim_v(ax, DIM_RIGHT - 100,  0, PH_H,  f"PH H={PH_H}mm",   offset=50, fs=FS_SM)
+           f"Film plane  {fmt_mm(FP_X_R-FP_X_L)}", offset=80, fs=FS_SM, color=C_CL)
+draw_dim_v(ax, DIM_RIGHT - 225,        0, C_HGT, f"H={fmt_mm(C_HGT)}",     offset=50, fs=FS_SM)
+draw_dim_v(ax, DIM_RIGHT - 100,  0, PH_H,  f"PH H={fmt_mm(PH_H)}",   offset=50, fs=FS_SM)
 
 # Left / right zone widths
 draw_dim_h(ax, 0, ZONE_L_END, DIM_BOT - 80,
-           f"L zone\n{ZONE_L_END}mm", offset=60, fs=FS_SM - 0.5, color="#805000")
+           f"L zone\n{fmt_mm(ZONE_L_END)}", offset=60, fs=FS_SM - 0.5, color="#805000")
 draw_dim_h(ax, ZONE_R_START, C_LEN, DIM_BOT - 80,
-           f"R zone\n{C_LEN-ZONE_R_START}mm", offset=60, fs=FS_SM - 0.5, color="#004080")
+           f"R zone\n{fmt_mm(C_LEN-ZONE_R_START)}", offset=60, fs=FS_SM - 0.5, color="#004080")
 
 ax.text(C_LEN/2, DIM_BOT - 300,
         f"All equipment in shadow-free end zones (X<{ZONE_L_END} or X>{ZONE_R_START}), on pinhole wall (Yd=0), or in IBC corridor",
@@ -348,7 +348,7 @@ legend_items = [
     (C_ELEC,      "Electrical panel"),
     (C_BATT,      "Battery bank"),
     (C_FILM_PLN,  "Film plane (symbolic band)"),
-    (C_PINHOLE,   f"Pinhole Ø{PH_D}mm"),
+    (C_PINHOLE,   f"Pinhole Ø{PH_D}"),
     (C_HINGE_PANEL,      "Hinged panel + drum"),
     (C_FAN,       "Ventilation fan"),
     (C_ALUM,      "Ext power panel  [ghost = exterior]"),
@@ -449,15 +449,15 @@ for xb in [ZONE_L_END, ZONE_R_START]:
 
 # Zone labels — note LEFT/RIGHT labels swap because view is mirrored
 ax2.text(mx(ZONE_L_END/2), C_HGT + 100,
-        f"RIGHT END ZONE\n(far end,  X={ZONE_R_START}–{C_LEN}mm)",
+        f"RIGHT END ZONE\n(far end,  X={ZONE_R_START}–{fmt_mm(C_LEN)})",
         ha="center", va="top", fontsize=FS_SM - 0.5, color="#004080",
         fontweight="bold", zorder=5)
 ax2.text(mx((ZONE_L_END + ZONE_R_START) / 2), C_HGT + 100,
-        f"OPTICAL ZONE\nX={ZONE_L_END}–{ZONE_R_START}mm",
+        f"OPTICAL ZONE\nX={ZONE_L_END}–{fmt_mm(ZONE_R_START)}",
         ha="center", va="top", fontsize=FS_SM - 0.5, color="#006000",
         fontweight="bold", zorder=5)
 ax2.text(mx((ZONE_R_START + C_LEN) / 2), C_HGT + 100,
-        f"LEFT END ZONE\n(cargo door,  X=0–{ZONE_L_END}mm)",
+        f"LEFT END ZONE\n(cargo door,  X=0–{fmt_mm(ZONE_L_END)})",
         ha="center", va="top", fontsize=FS_SM - 0.5, color="#805000",
         fontweight="bold", zorder=5)
 
@@ -508,7 +508,7 @@ for rx in [RAIL_X_L, RAIL_X_R]:
 
 # Rail span dimension
 # dim2h(RAIL_X_L, RAIL_X_R, C_HGT + 280,
-#      f"Rail span  {RAIL_SPAN}mm  (= film plane width)", offset=80, color=RAIL_CLR)
+#      f"Rail span  {fmt_mm(RAIL_SPAN)}  (= film plane width)", offset=80, color=RAIL_CLR)
 
 # ── FILM PLANE carriage (symbolic) ───────────────────────────────────────────
 # Carriage shown at mid-height and a representative depth (schematic only)
@@ -519,7 +519,7 @@ for rx in [RAIL_X_L, RAIL_X_R]:
 #     facecolor=C_FILM_PLN, edgecolor=C_CL, linewidth=0.8, linestyle="--",
 #     alpha=0.55, zorder=3))
 # ax2.text(mx((FP_X_L + FP_X_R) / 2), CAR_H_MID,
-#         f"Film plane carriage\n(symbolic — {FP_W}mm × {C_HGT}mm active area)",
+#         f"Film plane carriage\n(symbolic — {fmt_mm(FP_W)} × {fmt_mm(C_HGT)} active area)",
 #         ha="center", va="center", fontsize=FS_SM, color=C_CL,
 #         style="italic", zorder=7)
 
@@ -538,7 +538,7 @@ ax2.plot([mx(PH_X) - 120, mx(PH_X) + 120], [PH_H, PH_H],
 ax2.plot([mx(PH_X), mx(PH_X)], [PH_H - 120, PH_H + 120],
         color=C_PINHOLE, lw=0.7, alpha=0.55, zorder=4)
 ldr2(PH_X, PH_H, PH_X - 225, PH_H + 500,
-    f"Pinhole  Ø{PH_D}mm\n(X={PH_X}, H={PH_H}mm)\n[on far wall — ghost]",
+    f"Pinhole  Ø{PH_D}\n(X={PH_X}, H={fmt_mm(PH_H)})\n[on far wall — ghost]",
     ha="right", fs=FS_SM, color=C_PINHOLE)
 ax2.text(mx(PH_X), PH_H - 320,
         f"Optical axis (out of page)\nFocal length {PH_F:,.0f}mm",
@@ -546,9 +546,9 @@ ax2.text(mx(PH_X), PH_H - 320,
 
 # Rail labels
 ldr2(RAIL_X_L, RAIL_OFF + 300, RAIL_X_L + 650, 600,
-    f"Floor rail  X={RAIL_X_L}mm\n(left rail, cargo-door side)", ha="left", fs=FS_SM, color=RAIL_CLR)
+    f"Floor rail  X={fmt_mm(RAIL_X_L)}\n(left rail, cargo-door side)", ha="left", fs=FS_SM, color=RAIL_CLR)
 ldr2(RAIL_X_R, C_HGT - 300, RAIL_X_R - 650, C_HGT - 600,
-    f"Floor rail  X={RAIL_X_R}mm\n(right rail, far-end side)", ha="right", fs=FS_SM, color=RAIL_CLR)
+    f"Floor rail  X={fmt_mm(RAIL_X_R)}\n(right rail, far-end side)", ha="right", fs=FS_SM, color=RAIL_CLR)
 
 # ── LEFT END ZONE (appears on RIGHT in this view) — drum ─────────────────────
 # Hinged panel — stepped profile (rev 4): container wall outside, then
@@ -595,7 +595,7 @@ ax2.plot([mx(IBC_COL_X + IBC_W), mx(IBC_COL_X)],
         color="#FFFFFF", lw=0.8, ls="--", alpha=0.7, zorder=8)
 
 ldr2(IBC_COL_X + IBC_W/2 + 400, IBC_H_STK_1000, C_LEN - 50, 2800,
-    f"4× IBC 2×2 stack  X={IBC_COL_X}–{IBC_COL_X+IBC_W}mm\n"
+    f"4× IBC 2×2 stack  X={IBC_COL_X}–{fmt_mm(IBC_COL_X+IBC_W)}\n"
     f"(far end, left in this view)", ha="right", fs=FS_SM)
 
 # ── Pinhole-wall equipment — ghost (they face Yd=0, far from this viewpoint) ─
@@ -662,25 +662,25 @@ DIM_TOP2   = C_HGT + 250
 DIM_BOT2   = -250
 DIM_LEFT2  = C_LEN + 350   # left in plot = far end (X=C_LEN) in real coords
 
-draw_dim_h(ax2, 0, C_LEN, DIM_TOP2, f"Container length  {C_LEN}mm", offset=80, fs=FS_SM)
+draw_dim_h(ax2, 0, C_LEN, DIM_TOP2, f"Container length  {fmt_mm(C_LEN)}", offset=80, fs=FS_SM)
 
-dim2h(FP_X_L, FP_X_R, DIM_TOP2 + 200, f"Rail span  {RAIL_SPAN}mm", offset=80, color=RAIL_CLR)
+dim2h(FP_X_L, FP_X_R, DIM_TOP2 + 200, f"Rail span  {fmt_mm(RAIL_SPAN)}", offset=80, color=RAIL_CLR)
 
-draw_dim_v(ax2, DIM_LEFT2, 0, C_HGT, f"H={C_HGT}mm", offset=80, fs=FS_SM)
+draw_dim_v(ax2, DIM_LEFT2, 0, C_HGT, f"H={fmt_mm(C_HGT)}", offset=80, fs=FS_SM)
 
 ax2.text(C_LEN/2, DIM_BOT2 - 280,
-        f"Optical cone illuminates full {FP_W}mm × {C_HGT}mm film plane"
-        f"  (X={FP_X_L}–{FP_X_R}mm)  from pinhole at X={PH_X}mm",
+        f"Optical cone illuminates full {fmt_mm(FP_W)} × {fmt_mm(C_HGT)} film plane"
+        f"  (X={FP_X_L}–{fmt_mm(FP_X_R)})  from pinhole at X={fmt_mm(PH_X)}",
         ha="center", va="top", fontsize=FS_SM, color=C_CONE, style="italic")
 
 # Zone width dimension lines — dim2h handles mirroring correctly
 # IBC zone: real X = ZONE_R_START–C_LEN  (appears on LEFT in this view)
 dim2h(ZONE_R_START, C_LEN, DIM_BOT2 - 80,
-      f"IBC zone  {C_LEN - ZONE_R_START}mm",
+      f"IBC zone  {fmt_mm(C_LEN - ZONE_R_START)}",
       offset=70, fs=FS_SM - 0.5, color="#004080")
 # Drum zone: real X = 0–ZONE_L_END  (appears on RIGHT in this view)
 dim2h(0, ZONE_L_END, DIM_BOT2 - 80,
-      f"Drum zone  {ZONE_L_END}mm",
+      f"Drum zone  {fmt_mm(ZONE_L_END)}",
       offset=70, fs=FS_SM - 0.5, color="#805000")
 
 # ── Legend ────────────────────────────────────────────────────────────────────
@@ -699,7 +699,7 @@ legend2 = [
     (C_LT_DRUM,  "Revolving light-trap drum"),
     (C_HINGE_PANEL,     "Hinged panel"),
     (C_FAN,      "Ventilation fan (IN / OUT)"),
-    (C_PINHOLE,  f"Pinhole Ø{PH_D}mm  [ghost = far wall]"),
+    (C_PINHOLE,  f"Pinhole Ø{PH_D}  [ghost = far wall]"),
     (C_ALUM,     "Ext power panel  [ghost = exterior]"),
     (C_WALL,     "Processing tray (304 SS, 50mm rim)"),
 ]
@@ -811,7 +811,7 @@ def draw_container_walls(ax):
                  facecolor=C_RAIL3, edgecolor=C_OUT, linewidth=0.5,
                  alpha=0.5, zorder=4))
     ax.text(C_WID / 2, ZONE_L_END + 30,
-            f"Film plane floor rail  X={ZONE_L_END}mm",
+            f"Film plane floor rail  X={fmt_mm(ZONE_L_END)}",
             ha="center", va="bottom", fontsize=FS_SM - 1, color=C_DIM,
             style="italic", zorder=5)
 
@@ -863,7 +863,7 @@ def draw_light_trap_drum(ax, panel_x_outer, swing_deg=0):
     ax.plot([cdraw[0], cdraw[0]], [cdraw[1] - 40, cdraw[1] + 40],
             color=C_CL, lw=0.7, zorder=7)
     ax.text(cdraw[0], cdraw[1] + DRUM_R + 30,
-            f"Light trap\n\u00D8{DRUM_D}mm",
+            f"Light trap\n\u00D8{fmt_mm(DRUM_D)}",
             ha="center", va="bottom", fontsize=FS_SM - 0.5, color=C_OUT, zorder=7)
 
 
@@ -984,7 +984,7 @@ ax_op.plot([0, C_WID], [-CONT_WALL, -CONT_WALL], color="#CC2020", lw=0.8,
 lt_drum_cx = OP_PANEL_X + PANEL_CENTER_T / 2
 lt_drum_x_outer = lt_drum_cx - DRUM_R
 ax_op.text(LT_DRUM_YD_CENTER, lt_drum_x_outer + 150,
-           f"Drum extends {abs(lt_drum_x_outer):.0f}mm\npast exterior face",
+           f"Drum extends {fmt_mm(abs(lt_drum_x_outer))}\npast exterior face",
            ha="center", va="top", fontsize=FS_SM - 1, color="#CC2020",
            style="italic", zorder=8)
 
@@ -1001,10 +1001,10 @@ ax_op.text(C_WID - 160, 15, "EPDM seal",
 
 # Panel thickness dims
 draw_dim_v(ax_op, PANEL_CORNER_YD_L / 2, OP_PANEL_X,
-           OP_PANEL_X + PANEL_CORNER_T, f"{PANEL_CORNER_T}mm",
+           OP_PANEL_X + PANEL_CORNER_T, f"{fmt_mm(PANEL_CORNER_T)}",
            offset=60, fs=FS_SM - 1)
 draw_dim_v(ax_op, LT_DRUM_YD_CENTER, OP_PANEL_X,
-           OP_PANEL_X + PANEL_CENTER_T, f"{PANEL_CENTER_T}mm",
+           OP_PANEL_X + PANEL_CENTER_T, f"{fmt_mm(PANEL_CENTER_T)}",
            offset=60, fs=FS_SM - 1, right=True)
 
 # Cam latch indicators (4x, interior face) — label to the left with leader lines

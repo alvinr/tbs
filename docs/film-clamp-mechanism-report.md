@@ -39,7 +39,7 @@ The mounting sequence is [Operating Manual §2.2](operating-manual.md).
 ### 3.1 Receptive Strip
 
 A rubber sheet loaded with iron oxide, 0.76mm thick with an adhesive back
-([McMaster 1086N12](https://www.mcmaster.com/1086N12/)), is cut with scissors into 2in strips (12 per foot
+([McMaster 1086N12](https://www.mcmaster.com/1086N12/)), is cut with scissors into <!-- BEGIN fact:magnet_strip_mm -->50<!-- END fact:magnet_strip_mm -->mm strips (6 per foot
 of sheet) and bonded to the ACM under the four muslin edges, about 12.1 m in all, wide enough to seat the
 42mm magnet face. Each strip runs 6mm outboard of the muslin edge
 to allow for placement. The sheet has a smooth black rubber face and no exposed metal, so nothing ferrous
@@ -78,7 +78,7 @@ The required pull is confirmed by test; until it passes, the magnet choice is pr
 
 > **⚠ Pull test — at the physical-validation stage**, once the first magnets and receptive sheet are
 > on hand.
-> 1. Bond a 2in strip to an ACM offcut, as on the film plane.
+> 1. Bond a <!-- BEGIN fact:magnet_strip_mm -->50<!-- END fact:magnet_strip_mm -->mm strip to an ACM offcut, as on the film plane.
 > 2. Lay one layer of muslin over it and set a magnet on top.
 > 3. Pull each magnet straight off with a spring scale (with a hook on the knob or stud), dry and then
 >    with the muslin wetted.
@@ -101,7 +101,7 @@ as part of the print; the edge brushing works around the magnets, and the image 
 See the **[Master Shopping List, filtered to the muslin mount](master-shopping-list.md?system=clamp)** for the
 parts with suppliers, prices and SKUs.
 
-**Muslin mount cost:** <!-- BEGIN costing:clamp-system-low -->$657<!-- END costing:clamp-system-low --> (<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> magnets plus 8 spares, a knob for each, and 2 ft of receptive sheet).
+**Muslin mount cost:** <!-- BEGIN costing:clamp-system-low -->$677<!-- END costing:clamp-system-low --> (<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count --> magnets plus 8 spares, a knob for each, and 2 ft of receptive sheet).
 
 ---
 

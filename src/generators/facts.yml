@@ -617,6 +617,11 @@ magnet_spacing_mm:
   aliases:
     - 'magnets?\s+(?:every|at)\s+(\d+)\s?mm'
 
+magnet_strip_mm:
+  constant: MAG_TAPE_W
+  unit: mm
+  owner: film-clamp-mechanism-report.md
+
 magnet_count:
   constant: MAG_N_TOTAL
   unit: count

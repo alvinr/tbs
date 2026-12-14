@@ -24,7 +24,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 
-from tbs_constants import C_LEN, C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, WALKWAY_W, WALKWAY_RIGHT_X, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_Z0, XPORT_BOX_Z1, XPORT_CAP_D, XPORT_CAP_LEVER_SPAN, XPORT_PITCH, EQPANEL_X, EQPANEL_T, EQPANEL_YD, IBC_FRAME_RHS, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, IBC_FOOT_BOLT_N, BB_OD, DIAGRAMS_DIR
+from tbs_constants import C_LEN, C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, WALKWAY_W, WALKWAY_RIGHT_X, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_Z0, XPORT_BOX_Z1, XPORT_CAP_D, XPORT_CAP_LEVER_SPAN, XPORT_PITCH, EQPANEL_X, EQPANEL_T, EQPANEL_YD, IBC_FRAME_RHS, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, IBC_FOOT_BOLT_N, BB_OD, DIAGRAMS_DIR
 sys_models = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models")
 if sys_models not in os.sys.path:
     os.sys.path.insert(0, sys_models)
@@ -33,7 +33,7 @@ import generate_ibc_model as ib              # tote cap-port positions (single s
 from water_3d import water_3d                # live water.skp pipe routes (sheets 4–5 are projected from it)
 
 from tbs_title_block import title_block
-from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes,
+from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num,
                          valve_ball, valve_check,
                          draw_pipe_path as _tbs_pipe_path,
                          draw_pipe_end as _tbs_pipe_end)
@@ -204,14 +204,14 @@ def sheet1():
                                fc=C_FRAME, ec=C_OUT, lw=1.2, zorder=7, alpha=0.8))
     leader(ax, ((ring_y0 + far_col_l - FRAME_RHS) / 2), (top_z - FRAME_RHS / 2),
            (far_col_l + 170), (top_z - 430),
-           "TOP + BOTTOM RINGS\n50.8×50.8×3 RHS — tie the near +\nfar uprights (back pair too)",
+           "TOP + BOTTOM RINGS\n2×2×0.120in SHS — tie the near +\nfar uprights (back pair too)",
            color=C_FRAME, fs=6, ha="left", va="bottom", arrow_style="-|>", font=FONT)
 
     # Floor feet: each runs from its upright's tote-side face inboard (corridor-side tab carries the bolts).
     for uyd in corridor_uprights:
         inner = uyd + IBC_FRAME_RHS / 2 < C_WID / 2
         f0 = uyd if inner else uyd + IBC_FRAME_RHS - IBC_FOOT_PLATE_D
-        by = uyd + IBC_FRAME_RHS + IBC_FOOT_TAB / 2 if inner else uyd - IBC_FOOT_TAB / 2
+        by = f0 + IBC_FOOT_PLATE_D - IBC_FOOT_BOLT_EDGE if inner else f0 + IBC_FOOT_BOLT_EDGE
         ax.add_patch(Rectangle((f0, 0), IBC_FOOT_PLATE_D, IBC_FOOT_PLATE_T, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=8))
         ax.plot([by, by], [IBC_FOOT_PLATE_T, -26], color=C_BOLT, lw=1.8, zorder=9)
 
@@ -239,7 +239,7 @@ def sheet1():
             ha="center", va="center", fontsize=6.5, color=C_CL, fontweight="bold", **FONT, zorder=15)
     leader(ax, (near_col_r + FRAME_RHS / 2), (top_z * 0.72),
            (near_col_r - 90), (top_z * 0.72 + 40),
-           "DEEP-BOX FRONT UPRIGHTS\n50.8×50.8×3 RHS (x2, full height)\non flange feet (back pair 450mm behind)",
+           "DEEP-BOX FRONT UPRIGHTS\n2×2×0.120in SHS (x2, full height)\non flange feet (back pair 450mm behind)",
            color=C_FRAME, fs=6, ha="left", va="bottom", arrow_style="-|>", font=FONT)
     leader(ax, (near_col_r + FRAME_RHS), (1760 + FRAME_RHS / 2),
            (near_col_r - 90), (1980),
@@ -290,7 +290,7 @@ def sheet1():
         "CROSS-SECTION NOTES:",
         "1. Section through IBC stack, looking +X toward sealed end (near/pinhole wall at right, far wall at left).",
         f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: 65kg tare, {IBC_W}x{IBC_D}x{IBC_H_1000}mm. Brown/Waste bottom, Blue on top (clean supply, {BLUE_SUPPLY_L} L total).",
-        f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, 450mm apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{IBC_FOOT_PLATE_D:.0f}x{IBC_FOOT_PLATE_T} floor feet",
+        f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, 450mm apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{fmt_num(IBC_FOOT_PLATE_D)}x{IBC_FOOT_PLATE_T} floor feet",
         f"   ({IBC_FOOT_BOLT_N}x M12 each, in the corridor-side tab — nothing under a pallet). The totes DIRECT-STACK (no deck) so no platform/wall-seat brackets are needed. ~{FRAME_WEIGHT}kg.",
         f"4. {IBC_GAP}mm plumbing corridor between columns for internal pipe routing.",
         "5. Front retaining bars (8x, 2/tote face, Z500/950 + Z1500/1950) at the IBC front stop the totes sliding out; wall ends drop into the wall-hanger L-cleats.",
@@ -457,7 +457,7 @@ def sheet3():
     cl_yd = C_WID / 2  # = 1181mm
     ax.plot([(cl_yd), (cl_yd)], [(-80), (C_HGT + 80)],
             color=C_CL, lw=1.0, ls="--", zorder=4)
-    ax.text((cl_yd), (C_HGT + 90), f"CENTERLINE\nYd={cl_yd:.0f}mm",
+    ax.text((cl_yd), (C_HGT + 90), f"CENTERLINE\nYd={fmt_mm(cl_yd)}",
             ha="center", va="bottom", fontsize=6, color=C_CL,
             fontweight="bold", **FONT, zorder=15)
 
@@ -531,7 +531,7 @@ def sheet3():
     ax.add_patch(Rectangle((bx0, bz0), bx1 - bx0, bz1 - bz0, fc="#F4F4F4", ec=C_OUT, lw=1.5, zorder=6))
     port_y = C_WID - cp.COL_R                                         # the X-port lane (Yd1241), exterior Yd
     leader(ax, bx1 + t + fl, (bz0 + bz1) / 2, bx1 + 420, (bz0 + bz1) / 2 - 260,
-           f"X-PORT RECESS BOX\n{t}mm MILD STEEL, WELDED IN\n{bx1 - bx0:.0f} x {bz1 - bz0:.0f}mm OPENING\n"
+           f"X-PORT RECESS BOX\n{t}mm MILD STEEL, WELDED IN\n{fmt_num(bx1 - bx0)} x {fmt_mm(bz1 - bz0)} OPENING\n"
            f"{fl}mm WELD FLANGE · NO COVER",
            color=C_OUT, fs=6, ha="right", va="top", arrow_style="-|>", font=FONT)
 
@@ -556,17 +556,17 @@ def sheet3():
     for port_z in (EXT_DRAIN_3_H, EXT_DRAIN_4_H, EXT_FILL_1_H):
         draw_dim_v(ax, dim_yd, 0, port_z, f"{port_z}mm", offset=5, fs=5.5, font=FONT)
         dim_yd -= 60
-    draw_dim_v(ax, bx1 + t + fl + 60, bz0, bz1, f"{bz1 - bz0:.0f}mm", offset=5, fs=5.5, right=True, font=FONT)
-    draw_dim_v(ax, bx1 + t + fl + 130, 0, bz0, f"{bz0:.0f}mm", offset=5, fs=5.5, right=True, font=FONT)
-    draw_dim_h(ax, bx0, bx1, bz0 - t - fl - 40, f"{bx1 - bx0:.0f}mm", offset=5, fs=5.5, font=FONT)
-    draw_dim_h(ax, port_y, cl_yd, bz1 + t + fl + 40, f"{abs(cl_yd - port_y):.0f}mm OFF CL", offset=5, fs=5.5, font=FONT)
+    draw_dim_v(ax, bx1 + t + fl + 60, bz0, bz1, fmt_mm(bz1 - bz0), offset=5, fs=5.5, right=True, font=FONT)
+    draw_dim_v(ax, bx1 + t + fl + 130, 0, bz0, fmt_mm(bz0), offset=5, fs=5.5, right=True, font=FONT)
+    draw_dim_h(ax, bx0, bx1, bz0 - t - fl - 40, fmt_mm(bx1 - bx0), offset=5, fs=5.5, font=FONT)
+    draw_dim_h(ax, port_y, cl_yd, bz1 + t + fl + 40, f"{fmt_mm(abs(cl_yd - port_y))} OFF CL", offset=5, fs=5.5, font=FONT)
     draw_dim_v(ax, C_WID + 80, 0, C_HGT, f"{C_HGT}mm\nCONTAINER HEIGHT", offset=5, fs=6, right=True, font=FONT)
     draw_dim_h(ax, 0, C_WID, -100, f"{C_WID}mm  CONTAINER WIDTH", offset=5, fs=6.5, font=FONT)
 
     # ── Notes ────────────────────────────────────────────────────────────────
     notes = [
         "EXTERNAL BULKHEAD PORT NOTES:",
-        f"1. 3x 2\" PP bulkheads (Banjo TF200) clamp through the recess box's back plate, ~{C_LEN - cp.XPORT_BACK_X + t:.0f}mm inside the wall's interior face.",
+        f"1. 3x 2\" PP bulkheads (Banjo TF200) clamp through the recess box's back plate, ~{fmt_mm(round(C_LEN - cp.XPORT_BACK_X + t))} inside the wall's interior face.",
         "2. Recess box: 3mm mild steel, welded into a cut opening in the end wall, flange lapping the skin; paint to match. No cover.",
         "3. 2\" PP camlock male adapters + tethered dust caps sit INSIDE the box — nothing projects past the wall skin (ISO envelope).",
         f"4. Ports on the X-port lane at a {XPORT_PITCH}mm pitch: set each cap's cam levers VERTICAL so they open clear of the next cap.",

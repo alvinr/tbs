@@ -21,18 +21,20 @@ RIBBON_YD_UP, RIBBON_SUP_YD, ribbon_supports()).
 
     /usr/bin/python3 src/generators/generate_walkway_sections.py
 """
+import math
 import os, re, sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path, fmt_mm, fmt_num
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "models"))
 import generate_corridor_water_panel as cp   # ribbon geometry (single source)
 import generate_pinhole_water_panel as pw    # P-02/DV-01/SV-01 + ribbon corridor ends (water.skp build)
 from tbs_constants import IBC_COL_X, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, PROC_TRAY_X_R, PROC_TRAY_X_L, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_D, PROC_TRAY_SUMP_Z, PROC_TRAY_SUMP_W, PROC_TRAY_DRAIN_X, PROC_TRAY_FLOOR_Z_LOW, tray_floor_z, tray_rim_top_z, spray_beam_top_z, DIAGRAMS_DIR
+from tbs_constants import RWK_X_UP, RWK_ARM_BOT, RWK_ARM_TOP
 from tbs_constants import FLOOR_PLATE_T, IBC_FOOT_PLATE, IBC_FOOT_PLATE_D, IBC_FOOT_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FOOT_TRAY_GAP, IBC_FRONT_FOOT_DX
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_DIM, C_STEEL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
 
@@ -91,9 +93,9 @@ def _ribbon_circles(ax, z=None, r=None, z0=12, label=False, fs=5.4):
         ax.add_patch(Circle((xx, z), r * 0.42, facecolor="white", edgecolor=col, lw=0.5, zorder=z0 + 1))
 
 # ── Cantilever-zone members (diagram-of-record detail dims, verified against live water.skp) ──
-# water.skp restraint = cp.frame() DEEP 4-leg box: FRONT upright X4654; the front foot is shifted +X
+# water.skp restraint = cp.frame() DEEP 4-leg box: FRONT upright X RWK_X_UP; the front foot is shifted +X
 # (IBC_FRONT_FOOT_DX) so its left edge clears the tray right edge by IBC_FOOT_TRAY_GAP.
-ARM_X0, ARM_X1, ARM_ZB, ARM_ZT = WALKWAY_RIGHT_X, 4654, 70, 115   # RWK cantilever arm — clamps to the deep-box upright X4654 (reconciled from 4734)
+ARM_X0, ARM_X1, ARM_ZB, ARM_ZT = WALKWAY_RIGHT_X, RWK_X_UP, RWK_ARM_BOT, RWK_ARM_TOP   # RWK cantilever arm — clamps to the deep-box upright
 UP_X0, UP_X1 = cp.FRONT_X, cp.FRONT_X + cp.S                     # corridor deep-box FRONT upright (2×2 SHS)
 SUB_ZT = FLOOR_PLATE_T                                             # floor-anchor sub-plate Z0–8 (feet + rails sit on it)
 FRAME_Z0 = cp.FRAME_BASE_Z                                         # upright + bottom-rail base Z20 (on the foot plate)
@@ -302,7 +304,7 @@ def sheet1():
            f"RIGHT WALKWAY GRATE DECK",
            color=C_OUT, fs=6.4, ha="center", va="bottom", arrow_style="-|>", font=FONT)
     leader(ax, BEAM_XS[0] + BEAM_W / 2, 97, BEAM_XS[0] + 60, 40,
-           f"2×1×0.120in long beam\n(runs in Yd, cut) Z{BEAM_Z_BOT:.0f}–{DECK_ZB}", color=C_DIM, fs=6, ha="right",
+           f"2×1×0.120in long beam\n(runs in Yd, cut) top Z{DECK_ZB}", color=C_DIM, fs=6, ha="right",
            va="center", arrow_style="-|>", font=FONT)
 
     # ── Ribbon support cross-brace (welded flat bar butted between the beams; the ribbon rests on it) ──
@@ -320,26 +322,26 @@ def sheet1():
         leader(ax, xx, RIBBON_Z, CHAN_X0 - 30, lz, f"{tag} ({cn})", color=col, fs=5.6,
                ha="right", va="center", arrow_style="-|>", font=FONT)
     ax.text((CHAN_X0 + CHAN_X1) / 2, RIBBON_Z + 40,
-            f"4-lane ribbon\n(26mm pitch, Z{RIBBON_Z:g} — flush)", fontsize=5.4, ha="center", va="bottom",
+            f"4-lane ribbon\n(26mm pitch, crown Z{DECK_ZB} — flush)", fontsize=5.4, ha="center", va="bottom",
             color=C_OUT, zorder=13, **FONT)
 
     # ── Clearance dimensions (the point of the section) ──────────────────────
     # pipe crown sits at the deck underside (flush) — a leader, not a dim (label rule 7).
     leader(ax, CHAN_X1 - 6, (RIBBON_Z + OD / 2 + DECK_ZB) / 2, CHAN_X1, 175,
-           "pipe crown FLUSH\nwith deck underside (Z%d)" % DECK_ZB, color=C_DIM, fs=5.4,
+           f"pipe crown FLUSH\nwith deck underside (Z{fmt_num(DECK_ZB)})", color=C_DIM, fs=5.4,
            ha="left", va="center", arrow_style="-|>", font=FONT)
-    draw_dim_v(ax, X_HI - 105, 0, WALKWAY_H, f"{WALKWAY_H}mm", offset=5, fs=5.6, font=FONT)
-    draw_dim_v(ax, PROC_TRAY_X_R, PROC_TRAY_RIM, BEAM_Z_BOT, f"{BEAM_Z_BOT - PROC_TRAY_RIM:.1f}mm",
+    draw_dim_v(ax, X_HI - 105, 0, WALKWAY_H, f"{fmt_mm(WALKWAY_H)}", offset=5, fs=5.6, font=FONT)
+    draw_dim_v(ax, PROC_TRAY_X_R, PROC_TRAY_RIM, BEAM_Z_BOT, f"≈{fmt_mm(math.floor(BEAM_Z_BOT - PROC_TRAY_RIM))}",
                offset=5, fs=5.4, font=FONT)
-    draw_dim_h(ax, PROC_TRAY_X_R+3, IBC_COL_X, 20, f"{IBC_COL_X - PROC_TRAY_X_R}mm", offset=4, fs=5.4,
+    draw_dim_h(ax, PROC_TRAY_X_R+3, IBC_COL_X, 20, f"{fmt_mm(IBC_COL_X - PROC_TRAY_X_R)}", offset=4, fs=5.4,
                above=False, font=FONT)
 
     # ── Notes ────────────────────────────────────────────────────────────────
     notes = [
         "SECTION B-B NOTES",
         "1. X–Z elevation looking +Yd near the pinhole-wall END of the ribbon (Yd≈62), where the four corridor↔pinhole-wall lines run TOGETHER as a flat ribbon under the right-walkway grate.",
-        "2. The four lanes (26mm pitch, Z104.5 — FLUSH, pipe crown at the deck underside Z115) sit in the clear channel BETWEEN the two 2×1×0.120in long beams (X4380–4523), above the tray rim (Z50), tucked under the grate.",
-        f"3. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace butted between the beams (top Z{cp.RIBBON_SUP_TOP_Z:g} = the pipe soffit) carries the ribbon at each support station.",
+        f"2. The four lanes (26mm pitch, FLUSH — pipe crown at the deck underside Z{fmt_num(DECK_ZB)}) sit in the clear channel BETWEEN the two 2×1×0.120in long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}), above the tray rim (Z{fmt_num(PROC_TRAY_RIM)}), tucked under the grate.",
+        f"3. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace butted between the beams (top Z{fmt_num(cp.RIBBON_SUP_TOP_Z)} = the pipe soffit) carries the ribbon at each support station.",
         "4. Lane order (outer → inner): brown P-02 → ACC-02, blue trunk → TAP-01, gray DV-02 waste → IBC-4, brown SV-01 → DV-01 filtered return.",
         "5. Off-section (−Yd) each lane turns up the pinhole wall to its skid connection: ACC-02, TAP-01 + the spray valves, DV-02, SV-01.",
     ]
@@ -361,7 +363,7 @@ def sheet2():
 
     The SAME cut as B-B, moved to mid-tray depth, at a ribbon support station (Yd450).  The
     four ribbon lanes run IN-PLANE here (four cross-section circles in the channel between the
-    walkway long beams, at Z104.5 (FLUSH, crown at the deck underside) — above the tray/wash water, under the grate), carried by a
+    walkway long beams, FLUSH (crown at the deck underside Z115) — above the tray/wash water, under the grate), carried by a
     welded cross-brace.  Confirms the sanctioned routing: the ribbon passes ABOVE the tray,
     under the grate, clear of the print/water — it never sits in the basin.
     """
@@ -429,24 +431,24 @@ def sheet2():
         leader(ax, xx, RIBBON_Z, CHAN_X0 - 30, lz, f"{tag} ({cn})", color=col, fs=5.6,
                ha="right", va="center", arrow_style="-|>", font=FONT)
     ax.text((CHAN_X0 + CHAN_X1) / 2, RIBBON_Z + 40,
-            f"4-lane ribbon\n(26mm pitch, Z{RIBBON_Z:g} — flush)", fontsize=5.4, ha="center", va="bottom",
+            f"4-lane ribbon\n(26mm pitch, crown Z{DECK_ZB} — flush)", fontsize=5.4, ha="center", va="bottom",
             color=C_OUT, zorder=13, **FONT)
 
     # pipe crown sits at the deck underside (flush) — a leader, not a dim (label rule 7).
     leader(ax, CHAN_X1 - 6, (RIBBON_Z + OD / 2 + DECK_ZB) / 2, CHAN_X1, 175,
-           "pipe crown FLUSH\nwith deck underside (Z%d)" % DECK_ZB, color=C_DIM, fs=5.4,
+           f"pipe crown FLUSH\nwith deck underside (Z{fmt_num(DECK_ZB)})", color=C_DIM, fs=5.4,
            ha="left", va="center", arrow_style="-|>", font=FONT)
-    draw_dim_v(ax, PROC_TRAY_X_R, PROC_TRAY_RIM, BEAM_Z_BOT, f"{BEAM_Z_BOT - PROC_TRAY_RIM:.1f}mm",
+    draw_dim_v(ax, PROC_TRAY_X_R, PROC_TRAY_RIM, BEAM_Z_BOT, f"≈{fmt_mm(math.floor(BEAM_Z_BOT - PROC_TRAY_RIM))}",
                offset=5, fs=5.4, font=FONT)
-    draw_dim_v(ax, X_HI - 105, 0, WALKWAY_H, f"{WALKWAY_H}mm", offset=5, fs=5.6, font=FONT)
-    draw_dim_h(ax, TXR+3, IBC_COL_X, 20, f"{IBC_COL_X - TXR}mm", offset=4, fs=5.4, above=False, font=FONT)
+    draw_dim_v(ax, X_HI - 105, 0, WALKWAY_H, f"{fmt_mm(WALKWAY_H)}", offset=5, fs=5.6, font=FONT)
+    draw_dim_h(ax, TXR+3, IBC_COL_X, 20, f"{fmt_mm(IBC_COL_X - TXR)}", offset=4, fs=5.4, above=False, font=FONT)
 
     notes = [
         "SECTION C-C NOTES",
         "1. SAME cut as B-B (X–Z, looking +Yd), moved to mid-depth (Yd≈450), halfway between the pinhole wall and the plumbing corridor, at a ribbon support station.",
         "2. Here the plane is INSIDE the processing tray — the basin + wash water are cut; the walkway deck spans over the tray.",
-        "3. The four ribbon lanes (Z104.5 flush, 26mm pitch) run IN-PLANE here, in channel BETWEEN the long beams (X4380–4523) — a SANCTIONED pass ABOVE the tray rim, under the grate, clear of the print/water.",
-        f"4. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace (top Z{cp.RIBBON_SUP_TOP_Z:g}) carries the ribbon at this station — the lanes rest on it.  The lanes read as RUNS the length of B-B → C-C → D-D.",
+        f"3. The four ribbon lanes (flush, crown Z{fmt_num(DECK_ZB)}, 26mm pitch) run IN-PLANE here, in channel BETWEEN the long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}) — a SANCTIONED pass ABOVE the tray rim, under the grate, clear of the print/water.",
+        f"4. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace (top Z{fmt_num(cp.RIBBON_SUP_TOP_Z)}) carries the ribbon at this station — the lanes rest on it.  The lanes read as RUNS the length of B-B → C-C → D-D.",
     ]
     draw_notes(ax, notes, X_LO + 8, Z_HI - 66, 6.6, fs=6.2,
                font=FONT, width=225, wrap=72, border_color=C_DIM, border_lw=0.7)
@@ -514,12 +516,12 @@ def sheet3():
             fontsize=6.0, ha="center", va="center", color="#3C7A40", fontweight="bold", zorder=4, **FONT)
 
     # ── Walkway support (cantilever arm + long bearers) + grate deck ─────────
-    _rect(ax, ARM_X0, ARM_ZB, ARM_X1 - ARM_X0, ARM_ZT - ARM_ZB, C_STEEL, lw=1.0, z0=6)     # cantilever arm (Z70-115)
-    for bx in BEAM_XS:                                                                      # long bearers (Yd-running, cut) Z80-115
-        _rect(ax, bx, 80, BEAM_W, DECK_ZB - 80, C_STEEL, ec="#3A3A40", lw=1.0, z0=6, hatch="\\\\\\\\")
+    _rect(ax, ARM_X0, ARM_ZB, ARM_X1 - ARM_X0, ARM_ZT - ARM_ZB, C_STEEL, lw=1.0, z0=6)     # cantilever arm
+    for bx in BEAM_XS:                                                                      # long bearers (Yd-running, cut)
+        _rect(ax, bx, BEAM_Z_BOT, BEAM_W, DECK_ZB - BEAM_Z_BOT, C_STEEL, ec="#3A3A40", lw=1.0, z0=6, hatch="\\\\\\\\")
     _rect(ax, WALKWAY_RIGHT_X, DECK_ZB, WALKWAY_RIGHT_W, WALKWAY_GRATE_T, C_GRATE, lw=1.0, z0=7)  # deck
     leader(ax, 4500, ARM_ZB, 4358, 55,
-           "walkway support: cantilever arm (Z70–115)\n+ long bearers (Z80–115, hatched)\n[arm clamps to the deep-box upright X4654]",
+           f"walkway support: cantilever arm\n+ long bearers (hatched), tops Z{fmt_num(ARM_ZT)}, 1in deep\n[arm clamps to the deep-box upright X{fmt_num(UP_X0)}]",
            color="#3A3A40", fs=5.2, ha="left", va="top", arrow_style="-|>", font=FONT)
     leader(ax, WALKWAY_RIGHT_X + 90, WALKWAY_H, 4200, 210, "right walkway grate deck",
            color=C_OUT, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
@@ -527,49 +529,49 @@ def sheet3():
     # ── Deep-box FRONT upright + front foot (extends UNDER the tray) + M12 + bottom rail + retaining bar ──
     _frame_base(ax, X_HI, Z_HI - Z_LO)
     _rect(ax, RAIL_X0, RAIL_ZB, RAIL_X1 - RAIL_X0, RAIL_ZT - RAIL_ZB, C_STEEL, lw=0.9, z0=7)  # retaining bar Z560
-    leader(ax, (UP_X0 + UP_X1) / 2, 500, UP_X1 + 22, 540, "corridor deep-box FRONT upright\n(50×50 RHS, X4654)",
+    leader(ax, (UP_X0 + UP_X1) / 2, 500, UP_X1 + 22, 540, f"corridor deep-box FRONT upright\n(2×2in SHS, X{fmt_num(UP_X0)})",
            color=C_DIM, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
     leader(ax, FOOT_X1 - 12, SUB_ZT + IBC_FOOT_PLATE_T / 2, 4716, 190,
-           f"front floor foot {IBC_FOOT_PLATE}×{IBC_FOOT_PLATE_D:.0f}×{IBC_FOOT_PLATE_T}\n(Z{SUB_ZT}–{FRAME_Z0}); left edge\n{IBC_FOOT_TRAY_GAP}mm clear of the tray;\n{IBC_FOOT_BOLT_N}× M12 beyond the cut (dashed)",
+           f"front floor foot {IBC_FOOT_PLATE}×{fmt_num(IBC_FOOT_PLATE_D)}×{IBC_FOOT_PLATE_T}\n(Z{SUB_ZT}–{FRAME_Z0}); left edge\n{fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray;\n{IBC_FOOT_BOLT_N}× M12 beyond the cut (dashed)",
            color="#B03030", fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT)
     leader(ax, 4860, SUB_ZT / 2, 4716, 140,
-           f"floor-anchor sub-plate {SUB_ZT}mm\n(Z0–{SUB_ZT}), corridor only (FA1)",
+           f"floor-anchor sub-plate {fmt_mm(SUB_ZT)}\n(Z0–{SUB_ZT}), corridor only (FA1)",
            color=C_DIM, fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT)
-    leader(ax, X_HI - 60, BRAIL_Z, X_HI - 40, 92, f"bottom ring rail (Z{FRAME_Z0}–{BRAIL_Z:.0f})",
+    leader(ax, X_HI - 60, BRAIL_Z, X_HI - 40, 92, f"bottom ring rail (Z{FRAME_Z0}–{fmt_num(BRAIL_Z)})",
            color=C_DIM, fs=5.6, ha="right", va="center", arrow_style="-|>", font=FONT)
     leader(ax, (RAIL_X0 + RAIL_X1) / 2, RAIL_ZT, RAIL_X1 + 24, RAIL_ZT + 40,
            "retaining bar (ring rail) Z560", color=C_DIM, fs=6, ha="left", va="center",
            arrow_style="-|>", font=FONT)
 
-    # ── The RIBBON LOOPS UP OVER the cantilever here — 4 lanes at the crest (Z142), clearing the arm ──
+    # ── The RIBBON LOOPS UP OVER the cantilever here — 4 lanes at the crest (RIBBON_OVER_Z), clearing the arm ──
     # At Yd≈1066 (mid-cantilever) the ribbon has risen through the grate (at Yd1000) and crests at
-    # RIBBON_OVER_Z, passing OVER the arm top (Z115) / grate (Z130) — never through the steel (Rule 5).
+    # RIBBON_OVER_Z, passing OVER the arm top (Z115) / deck top (Z140) — never through the steel (Rule 5).
     _ribbon_circles(ax, z=RIBBON_OVER_Z, z0=12)
-    ax.text((CHAN_X0 + CHAN_X1) / 2, RIBBON_OVER_Z + OD, "4-lane ribbon LOOPING OVER\nthe cantilever (crest Z142)",
+    ax.text((CHAN_X0 + CHAN_X1) / 2, RIBBON_OVER_Z + OD, f"4-lane ribbon LOOPING OVER\nthe cantilever (crest Z{fmt_num(RIBBON_OVER_Z)})",
             fontsize=5.6, ha="center", va="bottom", color=C_OUT, fontweight="bold", zorder=13, **FONT)
     for (xx, col, tag), lz in zip(RIBBON_LANES, (430, 390, 300, 260)):
         cn = {C_BLUE: "blue", C_BROWN: "brown", C_WASTE: "waste"}[col]
         leader(ax, xx, RIBBON_OVER_Z, CHAN_X0 + 30, lz - 100, f"{tag} ({cn})", color=col, fs=5.4,
                ha="right", va="center", arrow_style="-|>", font=FONT)
     # crest clears the arm top
-    draw_dim_v(ax, CHAN_X1 + 60, ARM_ZT, RIBBON_OVER_Z - OD / 2, f"{int(RIBBON_OVER_Z - OD/2 - ARM_ZT)}mm\nover arm top",
+    draw_dim_v(ax, CHAN_X1 + 60, ARM_ZT, RIBBON_OVER_Z - OD / 2, f"{fmt_mm(RIBBON_OVER_Z - OD / 2 - ARM_ZT)}\nover arm top",
                offset=5, fs=5.2, font=FONT)
     # past the cantilever each lane comes back to FLUSH and crosses the OPEN corridor bay (no outer beam) into the corridor
     ax.text((UP_X1 + X_HI) / 2, 235, "(past the cantilever the lanes stay\nFLUSH, cross the OPEN corridor bay\n(no outer beam between the arms),\nthen drop the tray-edge slot — in-plane in E-E)",
             fontsize=5.0, ha="center", va="center", color=C_DIM, zorder=10, **FONT)
 
     # ── Dimensions ───────────────────────────────────────────────────────────
-    draw_dim_v(ax, X_HI - 34, BRAIL_Z, RAIL_ZB, f"{RAIL_ZB - BRAIL_Z:.0f}mm\n(rail→rail)", offset=5, fs=5.4, font=FONT)
-    draw_dim_v(ax, ARM_X0 - 22, 0, ARM_ZB, f"{ARM_ZB}mm\nunder arm", offset=5, fs=5.4, font=FONT)
-    draw_dim_h(ax, PROC_TRAY_X_R, UP_X0, 40, f"{UP_X0 - PROC_TRAY_X_R}mm gap\n(rim→upright)", offset=4, fs=5.2, above=True, font=FONT)
+    draw_dim_v(ax, X_HI - 34, BRAIL_Z, RAIL_ZB, f"{fmt_mm(RAIL_ZB - BRAIL_Z)}\n(rail→rail)", offset=5, fs=5.4, font=FONT)
+    draw_dim_v(ax, ARM_X0 - 22, 0, ARM_ZT, f"{fmt_mm(ARM_ZT)}\nto arm top", offset=5, fs=5.4, font=FONT)
+    draw_dim_h(ax, PROC_TRAY_X_R, UP_X0, 40, f"{fmt_mm(UP_X0 - PROC_TRAY_X_R)} gap\n(rim→upright)", offset=4, fs=5.2, above=True, font=FONT)
 
     notes = [
         "SECTION D-D NOTES  (frame = water.skp deep-box cp.frame())",
-        f"1. X–Z cut through the NEAR cantilever (Yd≈1066).  The corridor restraint is the DEEP 4-leg box: FRONT upright X4654, front foot X{FOOT_X0:.0f}–{FOOT_X1:.0f} (Z{SUB_ZT}–{FRAME_Z0}) on the {SUB_ZT}mm floor-anchor sub-plate, its left edge {IBC_FOOT_TRAY_GAP}mm clear of the tray; the upright and bottom ring rail stand on the foot at Z{FRAME_Z0}.",
-        "2. The four-lane ribbon LOOPS UP OVER the cantilever here: it rose through the grate at Yd1000 and crests at Z142 (RIBBON_OVER_Z), passing OVER the arm top (Z115) and grate (Z130) — never through the steel (Rule 5).  It drops back through the grate past Yd1120.",
+        f"1. X–Z cut through the NEAR cantilever (Yd≈1066).  The corridor restraint is the DEEP 4-leg box: FRONT upright X{fmt_num(UP_X0)}, front foot X{fmt_num(FOOT_X0)}–{fmt_num(FOOT_X1)} (Z{SUB_ZT}–{FRAME_Z0}) on the {fmt_mm(SUB_ZT)} floor-anchor sub-plate, its left edge {fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray; the upright and bottom ring rail stand on the foot at Z{FRAME_Z0}.",
+        f"2. The four-lane ribbon LOOPS UP OVER the cantilever here: it rose through the grate at Yd1000 and crests at Z{fmt_num(RIBBON_OVER_Z)}, passing OVER the arm top (Z{fmt_num(ARM_ZT)}) and deck top (Z{fmt_num(WALKWAY_H)}) — never through the steel (Rule 5).  It drops back through the grate past Yd1120.",
         "3. No pipe threads the tray-rim↔upright gap at this plane — the old low-crosser pinch is designed out by the loop-over.",
-        "4. Past the cantilever each lane stays FLUSH (Z104.5) and crosses the OPEN corridor bay (Yd~1097–1266) — the outer beam is omitted between the two cantilever arms, so there is no beam to cross — then drops the tray-edge slot (X4629–4654, clear of the carriage) into the corridor — in-plane in E-E.",
-        "5. STATUS: (a) front foot + sub-plate clear the tray; (b) RWK cantilever arm reconciled to the deep-box upright (X4654); (c) the ribbon crest clears the arm top — no soffit graze; (d) the flush ribbon clears the spray-carriage crown (Z66) by ~28mm.",
+        f"4. Past the cantilever each lane stays FLUSH (crown Z{fmt_num(DECK_ZB)}) and crosses the OPEN corridor bay (Yd~1097–1266) — the outer beam is omitted between the two cantilever arms, so there is no beam to cross — then drops the tray-edge slot (X{fmt_num(PROC_TRAY_X_R)}–{fmt_num(UP_X0)}, clear of the carriage) into the corridor — in-plane in E-E.",
+        f"5. STATUS: (a) front foot + sub-plate clear the tray; (b) RWK cantilever arm reconciled to the deep-box upright (X{fmt_num(UP_X0)}); (c) the ribbon crest clears the arm top — no soffit graze; (d) the flush ribbon (soffit Z{fmt_num(cp.RIBBON_SUP_TOP_Z)}) clears the spray-beam top (≤Z{fmt_num(spray_beam_top_z(0, PROC_TRAY_YD_FAR))}) by ≥{fmt_mm(math.floor(cp.RIBBON_SUP_TOP_Z - spray_beam_top_z(0, PROC_TRAY_YD_FAR)))}.",
     ]
     draw_notes(ax, notes, X_LO + 8, Z_HI - 60, 7.6, fs=6.2,
                font=FONT, width=285, wrap=72, border_color=C_DIM, border_lw=0.7)
@@ -751,7 +753,7 @@ def sheet5():
     _frame_base(ax, X_HI, Z_HI - Z_LO)
     _rect(ax, RAIL_X0, RAIL_ZB, RAIL_X1 - RAIL_X0, RAIL_ZT - RAIL_ZB, C_STEEL, lw=0.9, z0=7)   # retaining bar
     leader(ax, (UP_X0 + UP_X1) / 2, 500, UP_X1 + 22, 540, "corridor deep-box FAR upright\n(50×50 RHS)", color=C_DIM, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
-    leader(ax, FOOT_X0 + 10, SUB_ZT + IBC_FOOT_PLATE_T, PROC_TRAY_X_R - 150, 35, f"far floor foot {IBC_FOOT_PLATE}×{IBC_FOOT_PLATE_D:.0f}×{IBC_FOOT_PLATE_T} —\nLEFT EDGE {IBC_FOOT_TRAY_GAP}mm CLEAR OF THE TRAY", color="#B03030", fs=5.5, ha="left", va="top", arrow_style="-|>", font=FONT)
+    leader(ax, FOOT_X0 + 10, SUB_ZT + IBC_FOOT_PLATE_T, PROC_TRAY_X_R - 150, 35, f"far floor foot {IBC_FOOT_PLATE}×{fmt_num(IBC_FOOT_PLATE_D)}×{IBC_FOOT_PLATE_T} —\nLEFT EDGE {fmt_mm(IBC_FOOT_TRAY_GAP)} CLEAR OF THE TRAY", color="#B03030", fs=5.5, ha="left", va="top", arrow_style="-|>", font=FONT)
     leader(ax, (RAIL_X0 + RAIL_X1) / 2, RAIL_ZT, RAIL_X1 + 54, RAIL_ZT + 40, "retaining bar (ring rail)", color=C_DIM, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
     # nearest corridor lane (blue SV-01 → DV-01 return, Yd1241) — ghost, -Yd of this plane
     ax.add_patch(Circle((4772, 235), OD / 2, facecolor="none", edgecolor=C_BLUE, lw=1.4, ls="--", zorder=9))
@@ -759,7 +761,7 @@ def sheet5():
 
     notes = [
         "SECTION F-F NOTES",
-        f"1. Far cantilever (Yd≈1286) — mirrors D-D on the far side of the corridor: arm off the FAR IBC upright (X{UP_X0}); foot X{FOOT_X0:.0f}–{FOOT_X1:.0f} on the {SUB_ZT}mm floor-anchor sub-plate, {IBC_FOOT_TRAY_GAP}mm clear of the tray.",
+        f"1. Far cantilever (Yd≈1286) — mirrors D-D on the far side of the corridor: arm off the FAR IBC upright (X{UP_X0}); foot X{fmt_num(FOOT_X0)}–{fmt_num(FOOT_X1)} on the {fmt_mm(SUB_ZT)} floor-anchor sub-plate, {fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray.",
         "2. The ribbon loops over the NEAR cantilever only and drops into the corridor by Yd1120 — no line crosses this far cantilever.",
         "3. The nearest corridor lane is the blue SV-01 → DV-01 return (Yd1241), just −Yd of this plane — ghosted.  See E-E for the lanes in-plane.",
     ]
@@ -790,7 +792,7 @@ def sheet6():
     axA.text((YL + YH) / 2, zx(120), "SECTION G-G · TRAY DRAINAGE SLOPE & WELDED-PAN SUPPORT",
              ha="center", va="top", fontsize=10.5, fontweight="bold", color=C_OUT, **FONT)
     axA.text((YL + YH) / 2, zx(110),
-             f"longitudinal Yd–Z at the sump column (X≈{Xd}) · vertical exaggeration {EXAG:.0f}× · dual-axis 1:200 fall",
+             f"longitudinal Yd–Z at the sump column (X≈{Xd}) · vertical exaggeration {fmt_num(EXAG)}× · dual-axis 1:200 fall",
              ha="center", va="top", fontsize=7, color=C_DIM, **FONT)
     axA.add_patch(Rectangle((YL, zx(-25)), YH - YL, zx(25), fc=C_FLOOR, ec=C_OUT, lw=1.0, hatch="////", zorder=2))
     axA.text(YL + 20, zx(-14), "container floor", fontsize=6, ha="left", va="center", color=C_DIM, bbox=LBL_BG, **FONT)
@@ -805,13 +807,13 @@ def sheet6():
     axA.add_patch(Rectangle((PROC_TRAY_YD_NEAR, zx(0)), PROC_TRAY_SUMP_W, zx(PROC_TRAY_SUMP_Z),
                             fc="#BFD8EA", ec=C_OUT, lw=1.0, zorder=6))
     leader(axA, PROC_TRAY_YD_NEAR + PROC_TRAY_SUMP_W / 2, zx(4), PROC_TRAY_YD_NEAR + 20, zx(46),
-           f"corner SUMP (low point) — well {PROC_TRAY_SUMP_Z}mm deep,\nbottom rests ON the container floor (Z0)",
+           f"corner SUMP (low point) — well {fmt_mm(PROC_TRAY_SUMP_Z)} deep,\nbottom rests ON the container floor (Z0)",
            color="#2A6", fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
     leader(axA, 1500, zx(ptop[26] - 1), 1500, zx(ptop[26] + 22),
            "tapered HDPE shim ramp\n(carries the welded pan)", color=C_DIM, fs=6, ha="center", va="top",
            arrow_style="-|>", font=FONT)
     leader(axA, 1900, zx(ptop[33] + 2), 1900, zx(ptop[33] + 34),
-           f"welded 304-SS pan floor rises\nZ{PROC_TRAY_FLOOR_Z_LOW:.0f} (near) → Z{tray_floor_z(Xd, PROC_TRAY_YD_FAR):.0f} (far)",
+           f"welded 304-SS pan floor rises\nZ{fmt_num(PROC_TRAY_FLOOR_Z_LOW)} (near) → Z{fmt_num(tray_floor_z(Xd, PROC_TRAY_YD_FAR))} (far)",
            color="#3C5A6E", fs=6, ha="center", va="bottom", arrow_style="-|>", font=FONT)
 
     # ── Panel B — CROSS X–Z at the FAR rim: worst spray-carriage clearance ──
@@ -822,7 +824,7 @@ def sheet6():
     axB.text((XL + XH) / 2, zx(153), "SECTION H-H · SPRAY-CARRIAGE CLEARANCE AT THE FAR RIM (X–Z)",
              ha="center", va="top", fontsize=10.5, fontweight="bold", color=C_OUT, **FONT)
     axB.text((XL + XH) / 2, zx(143),
-             f"far rim (Yd{ydc}) — the high corner of the dual slope · vertical exaggeration {EXAG:.0f}×",
+             f"far rim (Yd{ydc}) — the high corner of the dual slope · vertical exaggeration {fmt_num(EXAG)}×",
              ha="center", va="top", fontsize=7, color=C_DIM, **FONT)
     axB.add_patch(Rectangle((XL, zx(-25)), XH - XL, zx(25), fc=C_FLOOR, ec=C_OUT, lw=1.0, hatch="////", zorder=2))
     xs = [PROC_TRAY_X_L + i * (PROC_TRAY_X_R - PROC_TRAY_X_L) / 60 for i in range(61)]
@@ -845,9 +847,9 @@ def sheet6():
     axB.text(cx + 125, zx(fz + (top_new - fz) / 2), "Ø32 wheels +\n40×25 SS beam", fontsize=5.6,
              ha="left", va="center", color=C_OUT, **FONT)
     # clearance dimension (new)
-    draw_dim_v(axB, cx, zx(top_new), zx(DECK_ZB), f"{DECK_ZB - top_new:.0f}mm CLEAR", offset=3, fs=7, right=True, font=FONT)
+    draw_dim_v(axB, cx, zx(top_new), zx(DECK_ZB), f"{fmt_mm(DECK_ZB - top_new)} CLEAR", offset=3, fs=7, right=True, font=FONT)
     leader(axB, PROC_TRAY_X_L + 3, zx(ttop[0] + PROC_TRAY_RIM), PROC_TRAY_X_L + 480, zx(ttop[0] + PROC_TRAY_RIM + 26),
-           f"pan/rim highest at the far-left corner\n(floor Z{ttop[0]:.0f}, rim top Z{tray_rim_top_z(PROC_TRAY_X_L, ydc):.0f})",
+           f"pan/rim highest at the far-left corner\n(floor Z{fmt_num(ttop[0])}, rim top Z{fmt_num(tray_rim_top_z(PROC_TRAY_X_L, ydc))})",
            color="#3C5A6E", fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
 
     axTB = fig.add_axes([0.07, 0.005, 0.90, 0.05])

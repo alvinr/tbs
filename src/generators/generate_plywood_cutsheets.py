@@ -33,7 +33,7 @@ import generate_corridor_water_panel as cwp                    # noqa: E402  (co
 from tbs_constants import BA_PACK_W, BA_D  # noqa: E402
 import generate_electrical_model as em                          # noqa: E402  (EP backboard notches — single source)
 import generate_lighttrap_model as lt                          # noqa: E402  (apron/stub bounding blanks — single source; 3D is authoritative)
-from tbs_drawing import draw_notes, leader                     # noqa: E402
+from tbs_drawing import draw_notes, leader, fmt_num, fmt_dia   # noqa: E402
 from tbs_title_block import title_block                        # noqa: E402
 
 TOTAL_SHEETS = 2
@@ -92,7 +92,7 @@ def _board_where(b):
 
 def _cuts_note(cuts):
     return (f"; ONE sheet with {len(cuts)} routed cutout{'s' if len(cuts) != 1 else ''} ("
-            + ", ".join(f"{u1 - u0:.0f}×{v1 - v0:.0f}" for u0, u1, v0, v1 in cuts) + ")") if cuts else ""
+            + ", ".join(f"{fmt_num(u1 - u0)}×{fmt_num(v1 - v0)}" for u0, u1, v0, v1 in cuts) + ")") if cuts else ""
 
 
 # routed cutouts drawn on their piece in the nest (label -> [(u0, u1, v0, v1)])
@@ -115,12 +115,12 @@ GROUPS = [
     dict(gid="A", thick=18, grade='23/32" RTD Southern Yellow Pine exterior sheathing',
          sku="Home Depot 303564747", stock=STOCK_8x4, parts=[
         dict(key="corridor-panel-ply-18", stock=STOCK_8x4, pieces=[
-            ("Corridor rear backing board", _YW, BACK_H, 1, f"IBC-corridor plumbing panel rear face; {len(cwp.REAR_HOLES)} drilled clearance holes (pipe Ø{2 * cwp.HOLE_R_PIPE:.0f} / cable Ø{2 * cwp.HOLE_R_CABLE:.0f}, positions on the panel-layout spine views)"),
+            ("Corridor rear backing board", _YW, BACK_H, 1, f"IBC-corridor plumbing panel rear face; {len(cwp.REAR_HOLES)} drilled clearance holes (pipe {fmt_dia(2 * cwp.HOLE_R_PIPE)} / cable {fmt_dia(2 * cwp.HOLE_R_CABLE)}, positions on the panel-layout spine views)"),
             ("Drain-riser upper spine", SPINE_W, SPINE_H, 1, "X-port P-clip spine (P-05→X3 / P-03→X4 on its far face, the X1 fill beside them); stepped up at the rear-panel end into a tab for the X1 riser, top edge notched for the X1 check valve"),
             ("Drain-riser lower spine", LOWSP_W, LOWSP_H, 1, "IBC-4 draw riser + waste riser P-clip board (flush clips on its far face); cleated to the rear panel"),
             ("Drain-riser lower spine cleat", 2 * cwp.EQT, 100, len(cwp.LOW_SPINE_CLEAT_Z), "lower spine → rear panel cleats"),
             *((_board_label(b), _BW, PUMPRUN_H[b["side"]], 1, _board_where(b)) for b in SUPPORT_BOARDS),
-            ("Mouth spine board", MOUTH_W, MOUTH_H, 1, f"corridor-mouth crossings (DV-01 waste + ACC-01 Blue outlet) P-clip board; stands on the floor sub-plate, cleated to the rear panel; 1 drilled Ø{2 * cwp.HOLE_R_PIPE:.0f} hole (P-02→ACC-02)"),
+            ("Mouth spine board", MOUTH_W, MOUTH_H, 1, f"corridor-mouth crossings (DV-01 waste + ACC-01 Blue outlet) P-clip board; stands on the floor sub-plate, cleated to the rear panel; 1 drilled {fmt_dia(2 * cwp.HOLE_R_PIPE)} hole (P-02→ACC-02)"),
             ("Mouth spine rear cleat", cwp.MOUTH_CLEAT[0], cwp.MOUTH_CLEAT[1], 1, "mouth spine → rear panel cleat"),
         ]),
         dict(key="corridor-panel-shirt-ply", stock=STOCK_8x4, pieces=[
@@ -432,7 +432,7 @@ def _save(fig, fname, tight=True):
 
 def _d(v):
     """format a mm value, tagging ᴰ if it derives from a constant."""
-    return f"{v:g}ᴰ" if v in _DERIVED else f"{v:g}"
+    return f"{fmt_num(v)}ᴰ" if v in _DERIVED else fmt_num(v)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -629,7 +629,7 @@ def draw_sheet2():
         leads = []
         for (x, yb, w, h, label, rot) in pl:
             short = ("↻ " if rot else "") + label.split(" (")[0]
-            dims = f"{w:g}×{h:g}"
+            dims = f"{fmt_num(w)}×{fmt_num(h)}"
             cx, cy = ox + x + w / 2, oy + yb + h / 2
             bw, bh = _box_px(ax, ox + x, oy + yb, w, h)
             rotate = h > w * 1.5

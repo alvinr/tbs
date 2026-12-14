@@ -32,6 +32,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tbs_constants as k  # noqa: E402
+from tbs_drawing import fmt_in, fmt_num  # noqa: E402
 from ibc_frame_load import (z_rhs, AS_M12, FUB_88, arm_notch_check, outer_beam_frame_check, service_loads,  # noqa: E402
                             service_results, notch_results, beam_results)
 
@@ -86,7 +87,7 @@ def _cant_arm(reach_mm, w, h, t, label):
     mcap = z * FY / 1e3                                # N·m at yield
     sf = mcap / m
     d = P_CONC * reach_mm ** 3 / (3 * E * _i_rhs(w, h, t))
-    return m, mcap, sf, d, f"{label} ({w:.0f}×{h:.0f}×{t:.2f} tube, {reach_mm:.0f} mm cant.)"
+    return m, mcap, sf, d, f"{label} ({fmt_in(w).removesuffix('in')}×{fmt_in(h).removesuffix('in')}×{t / 25.4:.3f}in tube, {fmt_num(reach_mm)} mm cant.)"
 
 
 # ── 1. Grate span ────────────────────────────────────────────────────────────
@@ -348,7 +349,7 @@ def datums_md():
     return "\n".join([
         "| Datum | Definition | References |",
         "|-------|-----------|------------|",
-        f"| **A** | Floor plane — the container floor / floor-anchor sub-plate underside (Z0; the leg posts are trimmed by the plate thickness so deck + clearances hold) | all heights: deck Z{int(k.WALKWAY_H)}, arm top Z{int(k.RWK_ARM_TOP)}, bolt Z{int(k.WALKWAY_BRACKET_BOLT_Z_LO)}/Z{int(k.WALKWAY_BRACKET_UPPER_BOLT_Z)}, beam soffit Z{k.WALKWAY_BRACKET_ARM_Z0:g} |",
+        f"| **A** | Floor plane — the container floor / floor-anchor sub-plate underside (Z0; the leg posts are trimmed by the plate thickness so deck + clearances hold) | all heights: deck Z{int(k.WALKWAY_H)}, arm top Z{int(k.RWK_ARM_TOP)}, bolt Z{int(k.WALKWAY_BRACKET_BOLT_Z_LO)}/Z{int(k.WALKWAY_BRACKET_UPPER_BOLT_Z)}; the 1in-deep arms/beams are dimensioned from their top (soffit Z{fmt_num(k.WALKWAY_BRACKET_ARM_Z0)}, reference) |",
         f"| **B** | The two long wall faces — pinhole wall (Yd0) + film-plane wall (Yd{int(k.C_WID)}) interior faces the brackets bolt to | all Yd bracket/deck positions, bracket spacing 457 |",
         f"| **C** | Rail datum — film-plane rail X{int(k.RAIL_X_L)} (left) / X{int(k.RAIL_X_R)} (right) | the right-walkway outer edge (X{int(k.WALKWAY_RIGHT_X_R)}) + combined corner plate register to C (shared with the film plane) |",
     ])
@@ -364,7 +365,7 @@ def tolerances_md():
         (f"Spray-bar slit position (X{int(k.PH_X) if hasattr(k,'PH_X') else 2454})", "C", "±2 mm", "align to the traveling spray bar"),
         ("Muslin notch / drum-exit punch-out position", "B/C", "±3 mm", "clearance features"),
         ("Combined corner-plate seat Z (walkway beam + film rail)", "A+C", "±1 mm", "shared level interface with the film plane"),
-        (f"Rectangle beam soffit Z{k.WALKWAY_BRACKET_ARM_Z0:.1f} (spray-bar clearance)", "A", "+2 / −0 mm", "must NOT drop below the spray-bar clearance"),
+        (f"Arm / rectangle-beam top Z{fmt_num(k.RWK_ARM_TOP)} (soffit Z{fmt_num(k.WALKWAY_BRACKET_ARM_Z0)} sets the spray-bar clearance)", "A", "+2 / −0 mm", "the soffit must NOT drop below the spray-bar clearance"),
     ]
     lines = ["| Feature | Datum | Tolerance | Why |", "|---------|-------|-----------|-----|"]
     for f, d, tol, why in rows:

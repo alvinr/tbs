@@ -21,9 +21,9 @@ import matplotlib.patches as mpatches
 from matplotlib.patches import FancyBboxPatch, Circle
 import os
 from tbs_constants import MSW_DX, MSW_BOX_ZC
-from tbs_constants import ESTOP_BTN_D, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, EP_ESTOP_DX, EP_ESTOP_Z, IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
+from tbs_constants import ESTOP_BTN_D, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, EP_ESTOP_DX, EP_ESTOP_Z, IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_ZS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, draw_pipe_path, LBL_BG
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, draw_pipe_path, LBL_BG, fmt_mm, fmt_dia, fmt_num, fmt_in
 from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
                               draw_wr_duplex_outlet)
 from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W, FAN_DRAW_W, FAN_FRAME_W, FAN_FRAME_H
@@ -302,9 +302,9 @@ def draw_sheet1():
     # ── CIRCUITS — right column ───────────────────────────────────────────────
     circuits = [
         # letter, name, fuse, wire, load, note, color
-        ("A", f"VENTILATION FAN\nEXHAUST  ({FAN_FRAME_W}×{FAN_FRAME_H}mm)",  "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
+        ("A", f"VENTILATION FAN\nEXHAUST  ({fmt_num(FAN_FRAME_W)}×{fmt_mm(FAN_FRAME_H)})",  "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
          "Sealed end wall (X=5893mm)  |  below X1, in corridor  |  Yd=1181mm", C_ALUM),
-        ("B", f"VENTILATION FAN\nINTAKE  ({FAN_FRAME_W}×{FAN_FRAME_H}mm)",   "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
+        ("B", f"VENTILATION FAN\nINTAKE  ({fmt_num(FAN_FRAME_W)}×{fmt_mm(FAN_FRAME_H)})",   "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
          "Cargo door panel (X=0)  |  low position  |  Yd=365mm", C_ALUM),
         ("C1", "WATER PUMPS\n(corridor)",       "15A", "12 AWG", f"{PUMP_DRAW_W}W",
          "P-01/02/03/05, corridor panel (Yd=1046–1316)  |  one at a time  |  P-03/05 local sw S-03/05", C_PUMP_TINT),
@@ -540,7 +540,7 @@ def draw_sheet2():
                  fc="#E8F0FF", ec="none", alpha=0.55, zorder=4))   # right end zone
 
     # Zone boundary lines
-    for zx, zlabel in [(zone_l_x, f"X={ZONE_L}mm"), (zone_r_x, f"X={ZONE_R}mm")]:
+    for zx, zlabel in [(zone_l_x, f"X={fmt_mm(ZONE_L)}"), (zone_r_x, f"X={fmt_mm(ZONE_R)}")]:
         ax.plot([zx, zx], [OY+wt, OY+cwid-wt], color=C_DIM, lw=1.2, ls="--",
                 zorder=7)
         ax.text(zx, OY+cwid-wt+40, zlabel, ha="center", va="bottom",
@@ -580,7 +580,7 @@ def draw_sheet2():
                  (fp_l_x, OY+cwid-wt-75), fp_r_x - fp_l_x, 75,
                  fc="#A8C8E8", ec=C_CL, lw=1.5, zorder=6))
     ax.text((fp_l_x+fp_r_x)/2, OY + cwid - wt - 38,
-            f"FILM PLANE  X={FP_X_L}–{FP_X_R}mm  ({FP_X_R-FP_X_L}mm wide × {FP_H}mm H)",
+            f"FILM PLANE  X={FP_X_L}–{fmt_mm(FP_X_R)}  ({fmt_mm(FP_X_R-FP_X_L)} wide × {fmt_mm(FP_H)} H)",
             ha="center", va="center", fontsize=7.5, color=TITLE_COL,
             fontweight="bold", zorder=7)
 
@@ -588,7 +588,7 @@ def draw_sheet2():
     ax.add_patch(plt.Circle((ph_x, OY + wt/2), 60,
                  fc="black", ec=C_OUT, lw=1.0, zorder=8))
     leader(ax, ph_x, OY + wt/2, ph_x + 350, OY - 175,
-           f"PINHOLE  Ø{PH_D}mm\nX={TBS_PH_X}mm  f/{PH_FNO}",
+           f"PINHOLE  Ø{PH_D}\nX={fmt_mm(TBS_PH_X)}  f/{PH_FNO}",
            fs=7.5, ha="center")
 
     # ── NEMA inlet — positioned after EP is drawn (see below) ───────────────
@@ -617,7 +617,7 @@ def draw_sheet2():
     # Drum centerd at X=0 (spans cargo door wall); only draw interior half X=0–DRUM_R
     from tbs_constants import C_LT_DRUM
     equip(0, C_WID//2 - DRUM_R, DRUM_R, DRUM_D, "LT DRUM\n(partial)", C_LT_DRUM,
-          f"Ø{DRUM_D}mm vertical axis  Yd={C_WID//2 - DRUM_R}–{C_WID//2 + DRUM_R}mm")
+          f"{fmt_dia(DRUM_D)}mm vertical axis  Yd={C_WID//2 - DRUM_R}–{C_WID//2 + DRUM_R}mm")
 
     # ── Ghost: hinged panel + drum in TRANSPORT position (SWUNG ~56°) ────────
     # rev10: the panel + drum REVOLVE ~56° about the Ø89 pivot (PIVOT_X, PIVOT_YD)
@@ -917,12 +917,12 @@ def draw_sheet2():
     DIM_Y = OY - 300
     DIM_X = OX - 210
 
-    draw_dim_h(ax, OX, OX+clen, DIM_Y-600, f"{C_LEN}mm  (container interior length)",
+    draw_dim_h(ax, OX, OX+clen, DIM_Y-600, f"{fmt_mm(C_LEN)}  (container interior length)",
                above=False, offset=40, fs=7.5)
     draw_dim_h(ax, fp_l_x, fp_r_x, DIM_Y - 425,
-               f"Film plane  {FP_X_R-FP_X_L}mm",
+               f"Film plane  {fmt_mm(FP_X_R-FP_X_L)}",
                above=False, offset=40, fs=7.5)
-    draw_dim_v(ax, DIM_X-250, OY, OY+cwid,  f"{C_WID}mm  (optical depth / interior width)",
+    draw_dim_v(ax, DIM_X-250, OY, OY+cwid,  f"{fmt_mm(C_WID)}  (optical depth / interior width)",
                offset=40, fs=7.5)
 
     # ── Component key (right of container) ───────────────────────────────────
@@ -934,9 +934,9 @@ def draw_sheet2():
 
     key_rows = [
         ("EP",    C_ELEC,    "ELECTRICAL PANEL (EP)",
-         f"EP panel  |  MPPT + fuse block  |  Pinhole wall face, X={EP_X}mm"),
+         f"EP panel  |  MPPT + fuse block  |  Pinhole wall face, X={fmt_mm(EP_X)}"),
         ("BAT",   C_BATT,    "BATTERY BANK (BAT)",
-         f"2×100Ah LiFePO4 12V  |  2,400Wh  |  Pinhole wall face, X={BA_X}mm"),
+         f"2×100Ah LiFePO4 12V  |  2,400Wh  |  Pinhole wall face, X={fmt_mm(BA_X)}"),
         ("A",     C_ALUM,    "EXHAUST FAN — Cct A",
          "6\" inline DC  |  5A / 12 AWG / 60W  |  Sealed end wall (X=5893mm), below X1  |  Yd=1181mm"),
         ("B",     C_ALUM,    "INTAKE FAN — Cct B",
@@ -946,11 +946,11 @@ def draw_sheet2():
         ("D",     "#FFD700", "SAFELIGHT — Cct D",
          f"3× red LED strips  |  5A / 12 AWG / {SAFELIGHT_W}W  |  Ceiling N–S at X≈{', '.join(str(x) for x in SL_POSITIONS)}"),
         ("E",     C_EVAP,    "EVAP COOLER — Cct E",
-         f"120V AC {EVAP_COOLER_W_AC}W via inverter ({EVAP_COOLER_W_BUS}W on 12V bus)  |  40A / 10 AWG DC + GFCI  |  duct at X={EVAP_DUCT_X}mm"),
+         f"120V AC {EVAP_COOLER_W_AC}W via inverter ({EVAP_COOLER_W_BUS}W on 12V bus)  |  40A / 10 AWG DC + GFCI  |  duct at X={fmt_mm(EVAP_DUCT_X)}"),
         ("F",     C_LED,     "WHITE LED STRIPS — Cct F",
          "4× COB strips (3 tray + 1 corridor)  |  15A / 12 AWG / 106W  |  Pull-cord switch, non-operational only"),
         ("D/G",   C_SWITCH,  "PULL-CORD SWITCHES",
-         f"SPST 6A ceiling switches  |  D=safelight, G=white light  |  Left of EP (cleared), X≈{PS_X_MM}mm"),
+         f"SPST 6A ceiling switches  |  D=safelight, F=white light  |  Left of EP (cleared), X≈{round(PS_X_MM)}mm"),
         ("EXT\nPWR",C_ALUM,"EXTERNAL POWER PANEL",
          "3×MC4 solar + NEMA 5-15R AC  |  Fabricated penetration box  |  Pinhole wall"),
     ]
@@ -970,11 +970,11 @@ def draw_sheet2():
     # ── Drawing notes ──────────────────────────────────────────────────────────
     notes = [
         "DRAWING NOTES:",
-        f"1. Pinhole at X={TBS_PH_X}mm on bottom long wall (recentered on new film plane). "
-        f"Film plane X={FP_X_L}\u2013{FP_X_R}mm ({FP_X_R-FP_X_L}mm wide) at Yd=2262mm. f/{PH_FNO}.",
-        f"2. Shadow-free end zones: Left X=0\u2013{FP_X_L}mm (light trap), ",
+        f"1. Pinhole at X={fmt_mm(TBS_PH_X)} on bottom long wall (recentered on new film plane). "
+        f"Film plane X={FP_X_L}\u2013{fmt_mm(FP_X_R)} ({fmt_mm(FP_X_R-FP_X_L)} wide) at Yd=2262mm. f/{PH_FNO}.",
+        f"2. Shadow-free end zones: Left X=0\u2013{fmt_mm(FP_X_L)} (light trap), ",
         f"Right X={FP_X_R}\u20135893mm (IBCs only). Evap cooler external via "
-        f"\u00d8{EVAP_DUCT_D}mm duct at X={EVAP_DUCT_X}mm. Amber cone \u2014 keep entirely clear.",
+        f"\u00d8{fmt_mm(EVAP_DUCT_D)} duct at X={fmt_mm(EVAP_DUCT_X)}. Amber cone \u2014 keep entirely clear.",
         "3. Cable trunking (40\u00d725mm PVC) on pinhole wall face (Yd=0) \u2014 outside "
         "optical cone. Drop conduits (10mm corrugated) to each device.",
         "4. Light trap (housed revolving door, \u00d8900mm vertical axis) in left end zone \u2014 "
@@ -1104,7 +1104,7 @@ def draw_sheet3():
                  fc="#D0E8D0", ec=GHOST_EC, lw=1.0, ls=GHOST_LS,
                  alpha=GHOST_ALPHA, zorder=3))
     ax.text((tray_x_l + tray_x_r) / 3, OY + tray_h / 2,
-            f"PROCESSING TRAY RIM  (Z=0–{PROC_TRAY_RIM}mm,  X={PROC_TRAY_X_L}–{PROC_TRAY_X_R}mm)",
+            f"PROCESSING TRAY RIM  (Z=0–{fmt_mm(PROC_TRAY_RIM)},  X={PROC_TRAY_X_L}–{fmt_mm(PROC_TRAY_X_R)})",
             ha="center", va="center", fontsize=5.5, color="#606060",
             style="italic", zorder=4)
 
@@ -1118,7 +1118,7 @@ def draw_sheet3():
                  fc="#E0D8C8", ec=GHOST_EC, lw=1.0, ls=GHOST_LS,
                  alpha=GHOST_ALPHA, zorder=3))
     ax.text((wk_x_l + wk_x_r) / 2.5, OY + wk_h / 1.5,
-            f"NEAR WALKWAY DECK  (Z=0–{WALKWAY_H}mm,  X={WALKWAY_LEFT_X + WALKWAY_W}–{PROC_TRAY_X_R}mm)",
+            f"NEAR WALKWAY DECK  (Z=0–{fmt_mm(WALKWAY_H)},  X={WALKWAY_LEFT_X + WALKWAY_W}–{fmt_mm(PROC_TRAY_X_R)})",
             ha="center", va="center", fontsize=5.5, color="#606060",
             style="italic", zorder=4)
 
@@ -1220,7 +1220,7 @@ def draw_sheet3():
             color=C_PIPE, lw=2.0, solid_capstyle="round", zorder=4)
     leader(ax, duct_cx + duct_r, duct_cz,
            duct_cx + 480, duct_cz - 240,
-           f"DUCT PENETRATION\nØ{EVAP_DUCT_D}mm  (Cct E)\nEvap cooler external",
+           f"DUCT PENETRATION\n{fmt_dia(EVAP_DUCT_D)}mm  (Cct E)\nEvap cooler external",
            fs=6.5, color=C_EVAP)
 
     # ── Electrical panel (wall-mounted) ───────────────────────────────────────
@@ -1239,7 +1239,7 @@ def draw_sheet3():
     ax.add_patch(plt.Circle((ph_x, ph_z), 48,
                  fc="black", ec=C_OUT, lw=1.0, zorder=8))
     leader(ax, ph_x, ph_z, ph_x, ph_z + 320,
-           f"PINHOLE  Ø{PH_D}mm\nX={TBS_PH_X}  Z={PH_H}mm",
+           f"PINHOLE  Ø{PH_D}\nX={TBS_PH_X}  Z={fmt_mm(PH_H)}",
            fs=7.0, ha="center")
 
     # ── Pull-cord switches ────────────────────────────────────────────────────
@@ -1359,39 +1359,39 @@ def draw_sheet3():
     # ── Dimension lines ───────────────────────────────────────────────────────
     # Overall wall width
     draw_dim_h(ax, OX, OX + wlen, OY - 280,
-               f"{C_LEN}mm  (interior length)",
+               f"{fmt_mm(C_LEN)}  (interior length)",
                above=False, offset=32, fs=7.5)
     # Overall wall height
     draw_dim_v(ax, OX - 360, OY, OY + whgt,
-               f"{TBS_C_HGT}mm",
+               f"{fmt_mm(TBS_C_HGT)}",
                offset=32, fs=7.5)
 
     # EP height dimensions — dim line to the left of EP (mirrored)
     ep_x_l = wx(EP_X)  # right edge in drawing (mirrored)
     draw_dim_v(ax, ep_x_l, OY, (EP_H_LO),
-               f"{EP_H_LO}mm", offset=20, fs=6.5)
+               f"{fmt_mm(EP_H_LO)}", offset=20, fs=6.5)
     draw_dim_v(ax, ep_x_l - 340, (EP_H_LO), (EP_H_HI),
-               f"{EP_H_HI - EP_H_LO}mm", offset=20, fs=6.5)
+               f"{fmt_mm(EP_H_HI - EP_H_LO)}", offset=20, fs=6.5)
 
     # Battery height dimensions — dim line to the left of BAT (mirrored)
     ba_x_l = wx(BA_X)  # right edge in drawing (mirrored)
     draw_dim_v(ax, ba_x_l + 60, OY, (BA_H_LO),
                f"{BA_H_LO}\nmm", offset=20, fs=6.5)
     draw_dim_v(ax, ba_x_l + 60, (BA_H_LO), (BA_STACK_TOP),
-               f"{BA_STACK_TOP - BA_H_LO}mm", offset=20, fs=6.5, right=True)
+               f"{fmt_mm(BA_STACK_TOP - BA_H_LO)}", offset=20, fs=6.5, right=True)
 
     # Pinhole height
     draw_dim_v(ax, ph_x - 80, OY, (PH_H),
-               f"{PH_H}mm", offset=20, fs=6.5, right=True)
+               f"{fmt_mm(PH_H)}", offset=20, fs=6.5, right=True)
 
     # Trunking height callout
     draw_dim_v(ax, OX - 200, (TK_Z), OY + whgt,
-               f"Trunking\n{TK_H_MM}mm", offset=20, fs=6.0)
+               f"Trunking\n{fmt_mm(TK_H_MM)}", offset=20, fs=6.0)
 
     # Pull switch cord length
     ps_dim_x = wx(PS_X_MM)  # mirrored offset
     draw_dim_v(ax, ps_dim_x, (CORD_HANG_Z), (PS_Z_MM),
-               f"Cord {PS_Z_MM - CORD_HANG_Z}mm", offset=20, fs=6.0, right=True)
+               f"Cord {fmt_mm(PS_Z_MM - CORD_HANG_Z)}", offset=20, fs=6.0, right=True)
 
     # ── Horizontal X dimensions for key equipment ─────────────────────────────
     DIM_Z_TOP = OY + whgt + 160
@@ -1403,7 +1403,7 @@ def draw_sheet3():
                above=True, offset=20, fs=6.0)
     # Duct penetration position
     draw_dim_v(ax, duct_cx + duct_r + 60, OY, duct_cz,
-               f"Duct Z={EVAP_DUCT_Z}mm", offset=20, fs=6.0, right=True)
+               f"Duct Z={fmt_mm(EVAP_DUCT_Z)}", offset=20, fs=6.0, right=True)
 
     # ── Component key (right of elevation) ────────────────────────────────────
     KX = OX + wlen + 480
@@ -1414,13 +1414,13 @@ def draw_sheet3():
 
     key_items = [
         (C_PIPE,    "CABLE TRUNKING",    "40×25mm PVC  |  Ceiling corner rail  |  Full length"),
-        (C_ELEC,    "ELECTRICAL PANEL",  f"EP  |  X={EP_X}–{EP_X+EP_W}  |  Z={EP_H_LO}–{EP_H_HI}mm"),
-        (C_BATT,    "BATTERY BANK",      f"BAT  |  X={BA_X}–{BA_X+BA_W}  |  Z={BA_H_LO}–{BA_STACK_TOP}mm (2 stacked)"),
+        (C_ELEC,    "ELECTRICAL PANEL",  f"EP  |  X={EP_X}–{EP_X+EP_W}  |  Z={EP_H_LO}–{fmt_mm(EP_H_HI)}"),
+        (C_BATT,    "BATTERY BANK",      f"BAT  |  X={BA_X}–{BA_X+BA_W}  |  Z={BA_H_LO}–{fmt_mm(BA_STACK_TOP)} (2 stacked)"),
         ("#F5C8A0", "WATER PUMPS",   f"Cct C1/C2  |  P-01/02/03/05 corridor (C1, Yd={CORRIDOR_YD_NEAR}–{CORRIDOR_YD_NEAR + CORRIDOR_W}) + P-04 tray drain (C2, filter skid)"),
-        (C_EVAP,    "DUCT PENETRATION",  f"Cct E  |  Ø{EVAP_DUCT_D}mm at X={EVAP_DUCT_X}, Z={EVAP_DUCT_Z}mm  |  Evap cooler external"),
+        (C_EVAP,    "DUCT PENETRATION",  f"Cct E  |  {fmt_dia(EVAP_DUCT_D)}mm at X={EVAP_DUCT_X}, Z={fmt_mm(EVAP_DUCT_Z)}  |  Evap cooler external"),
         (C_ALUM,    "EXT POWER PANEL",   f"Penetration box  |  X={PWR_PANEL_X}–{PWR_PANEL_X+PWR_PANEL_W}  |  3×MC4 + NEMA"),
         ("#FFFFF0", "LED STRIPS (G)",    "4× COB 4000K  |  Ceiling-mount  |  3 tray (X=600/2350/2454) + 1 corridor"),
-        ("#E0E0FF", "PULL SWITCHES",     f"Ccts D & F  |  SPST 6A  |  X≈{PS_X_MM}mm  |  Cord to ~1500mm AFF"),
+        ("#E0E0FF", "PULL SWITCHES",     f"Ccts D & F  |  SPST 6A  |  X≈{round(PS_X_MM)}mm  |  Cord to ~1500mm AFF"),
         ("#FFD700", "SAFELIGHT (D)",     f"3× red LED strips  |  Ceiling N–S  |  X≈{', '.join(str(x) for x in SL3_POSITIONS)}"),
     ]
     for j, (fc, title_k, spec) in enumerate(key_items):
@@ -1658,8 +1658,8 @@ def draw_sheet5():
                                 fc="#F4F6F8", ec=C_OUT, lw=1.8, zorder=2))
     ax.text(EP_COL_W / 2, eh1 + 95, "EP PANEL — FRONT ELEVATION\n(reach-optimized · plywood backboard)",
             ha="center", va="bottom", fontsize=7.5, fontweight="bold", color=TITLE_COL)
-    draw_dim_v(ax, -48, BA_H_LO, eh1, f"{eh1 - BA_H_LO}mm", right=False)   # left of the panel: the callouts sit right of it
-    draw_dim_h(ax, 0, EP_COL_W, BA_H_LO - 45, f"{EP_COL_W}mm", above=False)
+    draw_dim_v(ax, -48, BA_H_LO, eh1, f"{fmt_mm(eh1 - BA_H_LO)}", right=False)   # left of the panel: the callouts sit right of it
+    draw_dim_h(ax, 0, EP_COL_W, BA_H_LO - 45, f"{fmt_mm(EP_COL_W)}", above=False)
 
     # ── Battery stack (bottom-left, set-and-forget): pack 1 on the pad, optional pack 2 on a ply shelf ──
     _bx = BA_X - EP_X
@@ -1711,7 +1711,7 @@ def draw_sheet5():
 
     # ── IP65 enclosure (fuse block 5026 + busbars + charge fuse) at chest height ──
     ax.add_patch(R((IP65_ENCL_X, IP65_ENCL_Z0), IP65_ENCL_W, IP65_ENCL_H, fc="none", ec="#8A9AA8", lw=1.0, ls=(0, (4, 2)), zorder=3))
-    leader(ax, IP65_ENCL_X, IP65_ENCL_Z0 + IP65_ENCL_H - 20, LCX, 1395, f"IP65 enclosure (DC terminals)\n{IP65_ENCL_W}×{IP65_ENCL_H}×{IP65_ENCL_D}mm stainless", fs=5.6, color=C_DIM, ha="right")
+    leader(ax, IP65_ENCL_X, IP65_ENCL_Z0 + IP65_ENCL_H - 20, LCX, 1395, f"IP65 enclosure (DC terminals)\n{IP65_ENCL_W}×{fmt_num(IP65_ENCL_H)}×{fmt_mm(IP65_ENCL_D)} stainless", fs=5.6, color=C_DIM, ha="right")
     # ── Blue Sea 5026, COVER OFF — same geometry + terminal routes as the 3D model (em): negative bus (12 screws +
     #    stud) at the left end, 12 ATO slots, an output screw per slot on its edge, two + studs at the right ──
     import generate_electrical_model as em
@@ -1868,7 +1868,6 @@ def draw_sheet6():
     MC4_R    = 8              # MC4 bulkhead connector radius
     MC4_X    = sum(PP_MC4_XS) / 2          # MC4 column X from panel left edge
     MC4_GAP  = PP_MC4_XS[1] - PP_MC4_XS[0]  # gap between + and - in a pair
-    MC4_PITCH = 0.14 * PWR_PANEL_H   # vertical pitch between pairs — matches the 3D MC4_PAIR_VF (0.36/0.5/0.64)
     MC4_DEPTH = 40            # MC4 bulkhead protrusion behind plate (mm)
 
     # NEMA inlet
@@ -1915,7 +1914,7 @@ def draw_sheet6():
                                       PLATE_H + 2 * (PAN_T + PAN_FL), fc=C_STEEL, ec=C_OUT, lw=1.2, alpha=0.35, zorder=2))
     ax_a.add_patch(mpatches.Rectangle((-PAN_T, -PAN_T), PLATE_W + 2 * PAN_T, PLATE_H + 2 * PAN_T,
                                       fc="none", ec=C_OUT, lw=1.0, zorder=2.5))
-    ax_a.text(-PAN_T - PAN_FL + 4, -PAN_T - PAN_FL + 4, f"PAN FLANGE {PAN_FL}mm (on the wall skin)",
+    ax_a.text(-PAN_T - PAN_FL + 4, -PAN_T - PAN_FL + 4, f"PAN FLANGE {fmt_mm(PAN_FL)} (on the wall skin)",
               ha="left", va="bottom", fontsize=5.5, color=C_DIM, style="italic", **FONT, zorder=4)
 
     # Mounting holes (4 corners)
@@ -1927,9 +1926,7 @@ def draw_sheet6():
                      lw=0.8, color=C_DIM, zorder=5)
 
     # MC4 bulkhead connectors — 3 pairs on left side
-    mc4_y_base = PLATE_H / 2 - MC4_PITCH
-    for i in range(3):
-        cy = mc4_y_base + i * MC4_PITCH
+    for i, cy in enumerate(PP_MC4_ZS):
         draw_mc4_bulkhead(ax_a, MC4_X - MC4_GAP / 2, cy, r=MC4_R, positive=True)
         draw_mc4_bulkhead(ax_a, MC4_X + MC4_GAP / 2, cy, r=MC4_R, positive=False)
         ax_a.text((MC4_X + MC4_GAP / 2 + MC4_R + 8), (cy),
@@ -1957,12 +1954,12 @@ def draw_sheet6():
 
     # Dimensions
     draw_dim_h(ax_a, (0), (PLATE_W), (-30),
-               f"{PLATE_W}mm", offset=(8), fs=7, above=False, font=FONT)
+               f"{fmt_mm(PLATE_W)}", offset=(8), fs=7, above=False, font=FONT)
     draw_dim_v(ax_a, (-30), (0), (PLATE_H),
-               f"{PLATE_H}mm", offset=(8), fs=7, font=FONT)
+               f"{fmt_mm(PLATE_H)}", offset=(8), fs=7, font=FONT)
 
     # Leaders
-    leader(ax_a, (MC4_X), (mc4_y_base + 2 * MC4_PITCH + MC4_R + 5),
+    leader(ax_a, (MC4_X), (PP_MC4_ZS[-1] + MC4_R + 5),
            (MC4_X - 25), (PLATE_H + 35),
            "SOLAR PV INPUTS (×3 PAIRS)\n3×200W array (parallel) → MPPT\nIP67 MC4 bulkheads",
            fs=6.5, color=C_MC4, ha="center", arrow_style="-|>", font=FONT)
@@ -1979,7 +1976,7 @@ def draw_sheet6():
 
     leader(ax_a, (ESTOP_X), (ESTOP_Y + ESTOP_R + 3),
            (ESTOP_X), (PLATE_H + 18),
-           f"EMERGENCY CUT-OFF (E-STOP)\nMcMaster 6741K41 · 22mm mount · Ø{ESTOP_BTN_D:g} button · TRIPS BATTERY CONTACTOR",
+           f"EMERGENCY CUT-OFF (E-STOP)\nMcMaster 6741K41 · 22mm mount · {fmt_in(ESTOP_BTN_D)} button · TRIPS BATTERY CONTACTOR",
            fs=6.5, color=C_ESTOP, ha="center", arrow_style="-|>", font=FONT)
 
     leader(ax_a, (PLATE_W - MOUNT_INSET + MOUNT_HOLE_D),
@@ -2104,18 +2101,18 @@ def draw_sheet6():
     ax_b.text(face_x0 - conn_out - 4, es_cy, "E-STOP", color=C_ESTOP, fontsize=6.5, fontweight="bold", va="center", ha="right", **FONT, zorder=7)
     ax_b.text(face_x1 + 2, -44, "cables enter the hood from below", color=C_DIM, fontsize=6, va="top", ha="left", **FONT, zorder=7)
     leader(ax_b, face_x0 + face_t / 2, plate_h_draw * 0.82, face_x1 + hood_d + 40, sec_h + 40,
-           f"FACE PLATE {PLATE_T}mm — {PWR_PANEL_FACE_Y}mm inside the wall\n(devices surface-mounted + gasketed)",
+           f"FACE PLATE {fmt_mm(PLATE_T)} — {fmt_mm(PWR_PANEL_FACE_Y)} inside the wall\n(devices surface-mounted + gasketed)",
            fs=6, color=C_OUT, ha="left", arrow_style="-|>", font=FONT)
     leader(ax_b, (crest_x + face_x0) / 2, sec_h + pan_t_draw / 2, -ext_pad + 20, sec_h + 40,
-           f"PAN WALLS {PAN_T}mm × {PWR_PANEL_BOX_D}mm deep\nwelded round the plate edge;\nFLANGE {PAN_FL}mm on the crests",
+           f"PAN WALLS {fmt_mm(PAN_T)} × {fmt_mm(PWR_PANEL_BOX_D)} deep\nwelded round the plate edge;\nFLANGE {fmt_mm(PAN_FL)} on the crests",
            fs=6, color=C_OUT, ha="left", arrow_style="-|>", font=FONT)
     leader(ax_b, face_x1 + hood_d - 1.5, plate_h_draw * 0.55, face_x1 + hood_d + 40, plate_h_draw * 0.62,
-           f"COVER HOOD {PWR_PANEL_COVER_T}mm, {PWR_PANEL_COVER_D}mm deep\n(back + top + sides; open bottom)",
+           f"COVER HOOD {fmt_mm(PWR_PANEL_COVER_T)}, {fmt_mm(PWR_PANEL_COVER_D)} deep\n(back + top + sides; open bottom)",
            fs=6, color=C_OUT, ha="left", arrow_style="-|>", font=FONT)
     leader(ax_b, (crest_x + wall_int) / 2, cut_bot - fl_draw * 0.5, -ext_pad + 20, cut_bot - fl_draw - 2,
            "FLASHING + SILICONE in the valleys\n(water- + light-tight)", fs=6, color=C_GASKT, ha="left", va="top", arrow_style="-|>", font=FONT)
-    draw_dim_v(ax_b, face_x1 + hood_d + 12, 0, plate_h_draw, f"{PLATE_H}mm PLATE", offset=5, fs=6, right=True, font=FONT)
-    ax_b.text(-ext_pad + 12, -40, f"Deepest device (shore-inlet cover, {PWR_PANEL_PROUD}mm) ends {PWR_PANEL_SKIN_CLR}mm inside the skin — within the ISO envelope. Depth axis not to scale.",
+    draw_dim_v(ax_b, face_x1 + hood_d + 12, 0, plate_h_draw, f"{fmt_mm(PLATE_H)} PLATE", offset=5, fs=6, right=True, font=FONT)
+    ax_b.text(-ext_pad + 12, -40, f"Deepest device (shore-inlet cover, {fmt_mm(PWR_PANEL_PROUD)}) ends {fmt_mm(PWR_PANEL_SKIN_CLR)} inside the skin — within the ISO envelope. Depth axis not to scale.",
               fontsize=5.6, color=C_DIM, ha="left", va="bottom", **FONT)
 
     # ═════════════════════════════════════════════════════════════════════════
@@ -2481,9 +2478,7 @@ _BOX_FL = (PWR_PANEL_W - PWR_PANEL_CUTOUT_W) // 2          # 30mm flange overlap
 # face cut layout (single source — MIRRORS draw_sheet6 View A; used by sheets 8 + 9)
 _BOX_MI, _BOX_MD = 15, 6                                   # 4× M6 mounting holes, corner inset / Ø
 _MC4_X, _MC4_GAP, _MC4_D = sum(PP_MC4_XS) / 2, PP_MC4_XS[1] - PP_MC4_XS[0], 17
-_MC4_PITCH = 0.14 * PWR_PANEL_H                            # pitch between pairs — matches 3D MC4_PAIR_VF (0.36/0.5/0.64)
-_MC4_Y0 = PWR_PANEL_H / 2 - _MC4_PITCH                     # bottom row (= 0.36·H)
-_MC4_Y2 = PWR_PANEL_H / 2 + _MC4_PITCH                     # top row    (= 0.64·H)
+_MC4_Y0, _MC4_Y1, _MC4_Y2 = PP_MC4_ZS                     # the 3 string-pair rows (bottom · mid · top)
 _NEMA_X, _NEMA_Y, _NEMA_W, _NEMA_H = PP_INLET
 _DUP_X, _DUP_Y, _DUP_W, _DUP_H = PP_DUPLEX
 _EST_X, _EST_Y, _EST_D = *PP_ESTOP_XY, ESTOP_HOLE_D
@@ -2496,19 +2491,18 @@ def draw_sheet8():
     C_HID = "#8A8A8A"
     W, H, CW, CH, FL = _BOX_W, _BOX_H, _BOX_CW, _BOX_CH, _BOX_FL
     MI, MD = _BOX_MI, _BOX_MD
-    mc4L, mc4R = _MC4_X - _MC4_GAP / 2, _MC4_X + _MC4_GAP / 2   # 57.5, 82.5
+    mc4L, mc4R = PP_MC4_XS
 
     fig = plt.figure(figsize=(15, 11)); fig.patch.set_facecolor("white")
     ax = fig.add_axes([0.11, 0.15, 0.85, 0.78]); ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(-244, W + 168); ax.set_ylim(-212, H + 74)
+    ax.set_xlim(-244, W + 168); ax.set_ylim(-236, H + 74)
 
     draw_rect(ax, 0, 0, W, H, fc="white", color=C_OUT, lw=2.0, zorder=3)
     ax.add_patch(mpatches.Rectangle((FL, FL), CW, CH, fc="none", ec=C_HID, lw=1.0, ls=(0, (6, 4)), zorder=3))
     ax.text(W / 2, H - FL - 6, "WALL CUTOUT (HIDDEN)", ha="center", va="top", fontsize=5.5, color=C_HID, style="italic", **FONT)
     for mx, my in [(MI, MI), (W - MI, MI), (MI, H - MI), (W - MI, H - MI)]:
         draw_circle(ax, mx, my, MD / 2, lw=1.0, color=C_OUT, zorder=5)
-    for i in range(3):
-        cy = _MC4_Y0 + i * _MC4_PITCH
+    for cy in PP_MC4_ZS:
         draw_circle(ax, mc4L, cy, _MC4_D / 2, lw=1.2, color=C_OUT, zorder=5)
         draw_circle(ax, mc4R, cy, _MC4_D / 2, lw=1.2, color=C_OUT, zorder=5)
     draw_circle(ax, _EST_X, _EST_Y, _EST_D / 2, lw=1.4, color=C_OUT, zorder=5)
@@ -2523,19 +2517,20 @@ def draw_sheet8():
     cut_r = nema_xL + _NEMA_W                        # shared cutout right edge (shore-inlet == duplex)
     # ── baseline dim_h (X) stacked below · circles by centre, cutouts by their LEFT + shared RIGHT edge ──
     for k, xv in enumerate([MI, mc4L, mc4R, _EST_X, nema_xL, dup_xL, cut_r, W - MI]):
-        draw_dim_h(ax, 0, xv, -30 - k * 23, f"{xv:g}mm", offset=4, fs=5.2, above=False, font=FONT)
-    draw_dim_h(ax, 0, W, -30 - 8 * 23, f"{W}mm OVERALL", offset=6, fs=6.4, above=False, font=FONT)
+        draw_dim_h(ax, 0, xv, -30 - k * 23, fmt_mm(xv), offset=4, fs=5.2, above=False, font=FONT)
+    draw_dim_h(ax, 0, W, -30 - 8 * 23, f"{fmt_mm(W)} OVERALL", offset=6, fs=6.4, above=False, font=FONT)
     # ── baseline dim_v (Y) stacked left · circles by centre, cutouts by their BOTTOM edge ──
-    for k, yv in enumerate([MI, dup_yB, _MC4_Y0, _EST_Y, 120, _MC4_Y2, H - MI]):
-        draw_dim_v(ax, -30 - k * 23, 0, yv, f"{yv:g}mm", offset=4, fs=5.2, font=FONT)
-    draw_dim_v(ax, -10 - 8 * 23, 0, H, f"{H}mm OVERALL", offset=6, fs=6.4, font=FONT)
+    y_dims = [MI, dup_yB, _MC4_Y0, _EST_Y, _MC4_Y1, nema_yB, _MC4_Y2, H - MI]
+    for k, yv in enumerate(y_dims):
+        draw_dim_v(ax, -30 - k * 23, 0, yv, fmt_mm(yv), offset=4, fs=5.2, font=FONT)
+    draw_dim_v(ax, -30 - 8 * 23, 0, H, f"{fmt_mm(H)} OVERALL", offset=6, fs=6.4, font=FONT)
     # ── internal cutout dimensions: width (dim_h, below the cutout) + height (dim_v, left of it) ──
-    draw_dim_h(ax, nema_xL, nema_xL + _NEMA_W, nema_yB - 11, f"{_NEMA_W}mm", offset=4, fs=5.2, above=False, font=FONT)
-    draw_dim_v(ax, nema_xL - 11, nema_yB, nema_yB + _NEMA_H, f"{_NEMA_H}mm", offset=4, fs=5.2, font=FONT)
-    draw_dim_h(ax, dup_xL, dup_xL + _DUP_W, dup_yB - 11, f"{_DUP_W}mm", offset=4, fs=5.2, above=False, font=FONT)
-    draw_dim_v(ax, dup_xL - 11, dup_yB, dup_yB + _DUP_H, f"{_DUP_H}mm", offset=4, fs=5.2, font=FONT)
+    draw_dim_h(ax, nema_xL, nema_xL + _NEMA_W, nema_yB - 11, f"{fmt_mm(_NEMA_W)}", offset=4, fs=5.2, above=False, font=FONT)
+    draw_dim_v(ax, nema_xL - 11, nema_yB, nema_yB + _NEMA_H, f"{fmt_mm(_NEMA_H)}", offset=4, fs=5.2, font=FONT)
+    draw_dim_h(ax, dup_xL, dup_xL + _DUP_W, dup_yB - 11, f"{fmt_mm(_DUP_W)}", offset=4, fs=5.2, above=False, font=FONT)
+    draw_dim_v(ax, dup_xL - 11, dup_yB, dup_yB + _DUP_H, f"{fmt_mm(_DUP_H)}", offset=4, fs=5.2, font=FONT)
     # wall-cutout size (top)
-    draw_dim_h(ax, FL, W - FL, H + 20, f"{CW}mm WALL CUTOUT (⌀ opening) · {CH}mm tall", offset=6, fs=6, above=True, font=FONT)
+    draw_dim_h(ax, FL, W - FL, H + 20, f"{fmt_mm(CW)} WALL CUTOUT (⌀ opening) · {fmt_mm(CH)} tall", offset=6, fs=6, above=True, font=FONT)
 
     # ── faint dotted projection (witness) lines — trace each baseline dim to its feature ──
     proj = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
@@ -2544,16 +2539,16 @@ def draw_sheet8():
     for k, xv in enumerate([MI, mc4L, mc4R, _EST_X, nema_xL, dup_xL, cut_r, W - MI]):
         ax.plot([xv, xv], [-30 - k * 23, x_feat[xv]], **proj)
     y_feat = {MI: MI, _MC4_Y0: mc4L, dup_yB: dup_xL, _EST_Y: _EST_X - _EST_D / 2,
-              120: mc4L, nema_yB: nema_xL, _MC4_Y2: mc4L, H - MI: MI}
-    for k, yv in enumerate([MI, _MC4_Y0, dup_yB, _EST_Y, 120, nema_yB, _MC4_Y2, H - MI]):
+              _MC4_Y1: mc4L, nema_yB: nema_xL, _MC4_Y2: mc4L, H - MI: MI}
+    for k, yv in enumerate(y_dims):
         ax.plot([-30 - k * 23, y_feat[yv]], [yv, yv], **proj)
 
     # ── size leaders (right) ──
-    leader(ax, mc4L - _MC4_D / 2, _MC4_Y2, -10, H + 22, f"6× ⌀{_MC4_D} MC4 PANEL HOLE ({_MC4_GAP}mm gap)", fs=6, color=C_DIM, ha="right", arrow_style="-|>", font=FONT)
-    leader(ax, _EST_X + _EST_D / 2, _EST_Y, W + 22, H * 0.4, f"⌀{_EST_D} E-STOP (22mm mount)", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, mc4L - _MC4_D / 2, _MC4_Y2, -10, H + 22, f"6× {fmt_dia(_MC4_D)} MC4 PANEL HOLE ({fmt_mm(_MC4_GAP)} pitch)", fs=6, color=C_DIM, ha="right", arrow_style="-|>", font=FONT)
+    leader(ax, _EST_X + _EST_D / 2, _EST_Y, W + 22, H * 0.4, f"{fmt_dia(_EST_D)} E-STOP (22mm mount)", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, _NEMA_X + _NEMA_W, _NEMA_Y + _NEMA_H / 2, W + 22, _NEMA_Y - 4, "SHORE-INLET CUTOUT\n(per inlet template)", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, _DUP_X + _DUP_W / 2, _DUP_Y, W + 22, _DUP_Y - 44, "1-GANG DUPLEX CUTOUT", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
-    leader(ax, W - MI, MI, W + 22, 6, f"4× ⌀{MD} (M{MD}) HOOD STUD · {MI}mm inset TYP", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, W - MI, MI, W + 22, 6, f"4× {fmt_dia(MD)} (M{MD}) HOOD STUD · {fmt_mm(MI)} inset TYP", fs=6, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     ax.text(W / 2, H + 50, "FACE PLATE — FRONT (EXTERIOR) · every hole/cutout/bolt located X + Y from the datum", ha="center", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
 
     ax_tb = fig.add_axes([0.055, 0.025, 0.91, 0.085]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
@@ -2589,19 +2584,19 @@ def draw_sheet9():
         if hole:
             hx, hy, hw, hh = hole
             draw_rect(ax, x + hx * s_, y + hy * s_, hw * s_, hh * s_, fc="#F4F4F4", color=C_OUT, lw=1.0, zorder=4)
-        draw_dim_h(ax, x, x + w * s_, y - 13, f"{w:g}mm", offset=4, fs=5.6, above=False, font=FONT)
-        draw_dim_v(ax, x - 13, y, y + h * s_, f"{h:g}mm", offset=4, fs=5.6, font=FONT)
+        draw_dim_h(ax, x, x + w * s_, y - 13, fmt_mm(w), offset=4, fs=5.6, above=False, font=FONT)
+        draw_dim_v(ax, x - 13, y, y + h * s_, fmt_mm(h), offset=4, fs=5.6, font=FONT)
         ax.text(x + w * s_ / 2, y + h * s_ + 10, title, ha="center", fontsize=6.1, fontweight="bold", color=C_OUT, **FONT)
 
-    piece(0, 300, W, H, f"1) FACE PLATE — {W}×{H}×{FT}mm (cutouts: Sheet 8)")
-    piece(200, 300, W + 2 * (T + FL), H + 2 * (T + FL), f"2) FLANGE — {T}mm, {FL}mm wide",
+    piece(0, 300, W, H, f"1) FACE PLATE — {W}×{fmt_num(H)}×{fmt_mm(FT)} (cutouts: Sheet 8)")
+    piece(200, 300, W + 2 * (T + FL), H + 2 * (T + FL), f"2) FLANGE — {fmt_mm(T)}, {fmt_mm(FL)} wide",
           hole=(FL, FL, W + 2 * T, H + 2 * T))
     piece(0, 175, W, BD, f"3) PAN TOP + BOTTOM — {W}×{BD} (×2)")
     piece(200, 175, H + 2 * T, BD, f"4) PAN SIDE — {H + 2 * T}×{BD} (×2)")
-    piece(0, 30, W, H, f"5) HOOD BACK — {W}×{H}×{CT}mm")
-    piece(170, 30, W, CD - CT, f"6) HOOD TOP — {W}×{CD - CT:g}")
-    piece(345, 30, H - CT, CD - CT, f"7) HOOD SIDE — {H - CT:g}×{CD - CT:g} (×2)")
-    ax.text(330, 175, f"Pan = face plate + 4 walls ({T}mm, {BD}mm deep) welded\nround its EDGE, out to the wall skin; flange welded\nto the pan mouth. Hood ({CT}mm) bolts to the plate's\n4× M{MD} studs ({MI}mm inset); bottom left OPEN.",
+    piece(0, 30, W, H, f"5) HOOD BACK — {W}×{fmt_num(H)}×{fmt_mm(CT)}")
+    piece(170, 30, W, CD - CT, f"6) HOOD TOP — {fmt_num(W)}×{fmt_num(CD - CT)}")
+    piece(345, 30, H - CT, CD - CT, f"7) HOOD SIDE — {fmt_num(H - CT)}×{fmt_num(CD - CT)} (×2)")
+    ax.text(330, 175, f"Pan = face plate + 4 walls ({fmt_mm(T)}, {fmt_mm(BD)} deep) welded\nround its EDGE, out to the wall skin; flange welded\nto the pan mouth. Hood ({fmt_mm(CT)}) bolts to the plate's\n4× M{MD} studs ({fmt_mm(MI)} inset); bottom left OPEN.",
             ha="left", va="bottom", fontsize=6.0, color=C_DIM, **FONT)
     ax.text(265, 458, "PANEL A — PAN, FLANGE + HOOD PIECES (CUT LIST)", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)
 
@@ -2628,20 +2623,20 @@ def draw_sheet9():
     axb.add_patch(mpatches.Rectangle((BD, -90), FT * fex, 90 - T * fex, fc=C_STEEL, ec=C_OUT, lw=1.2, hatch="///", zorder=5))  # face plate
     axb.text(-36, YV + 32, "EXTERIOR", ha="left", fontsize=6.5, color=C_DIM, **FONT)
     axb.text(146, YV + 32, "INTERIOR", ha="right", fontsize=6.5, color=C_DIM, **FONT)
-    leader(axb, -T * fex, FL * 0.6, -38, -40, f"{FL}mm FLANGE\non the crests,\nfillet-welded", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(axb, -T * fex, FL * 0.6, -38, -40, f"{fmt_mm(FL)} FLANGE\non the crests,\nfillet-welded", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     leader(axb, CDp * 0.6, FL * 0.5, 60, FL + 40, "FLASHING + SILICONE\n(fills the valley under the flange)", fs=5.8, color=C_GASKT, ha="left", arrow_style="-|>", font=FONT)
-    leader(axb, BD * 0.5, -T * fex / 2, 60, -40, f"PAN WALL {T}mm through the wall cutout\n({BD}mm: skin → face plate)", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
-    leader(axb, BD + FT * fex / 2, -70, 75, -82, f"FACE PLATE — {PWR_PANEL_FACE_Y}mm inside the\nwall's interior face", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
-    leader(axb, 0, YV * 0.75, 70, YV + 12, f"CORRUGATED WALL — crest 72 · web 68 · valley 70\n(depth {CDp}mm, to scale)", fs=5.5, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(axb, BD * 0.5, -T * fex / 2, 60, -40, f"PAN WALL {fmt_mm(T)} through the wall cutout\n({fmt_mm(BD)}: skin → face plate)", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(axb, BD + FT * fex / 2, -70, 75, -82, f"FACE PLATE — {fmt_mm(PWR_PANEL_FACE_Y)} inside the\nwall's interior face", fs=5.8, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
+    leader(axb, 0, YV * 0.75, 70, YV + 12, f"CORRUGATED WALL — crest 72 · web 68 · valley 70\n(depth {fmt_mm(CDp)}, to scale)", fs=5.5, color=C_DIM, ha="left", arrow_style="-|>", font=FONT)
     axb.text(55, YV + 44, "PANEL B — PAN THROUGH THE WALL (section at a pan side wall)", ha="center", fontsize=7.4, fontweight="bold", color=C_OUT, **FONT)
 
     # ══ notes ══
     notes = [
         "GENERAL TOLERANCES (unless noted)",
         "Linear ±0.5mm · hole positions ±0.4mm · deburr all cut edges",
-        f"Material: mild steel — {FT}mm face plate, {T}mm pan walls + flange, {CT}mm hood · pan welds continuous",
-        f"Recess: the face plate sits {PWR_PANEL_FACE_Y}mm inside the room; the deepest device ({PWR_PANEL_PROUD}mm) stops {PWR_PANEL_SKIN_CLR}mm inside the wall skin (ISO envelope)",
-        f"Wall: cut a {W + 2 * T}×{H + 2 * T}mm opening; flange welded to the crests, flashing + silicone in the valleys — water- AND light-tight",
+        f"Material: mild steel — {fmt_mm(FT)} face plate, {fmt_mm(T)} pan walls + flange, {fmt_mm(CT)} hood · pan welds continuous",
+        f"Recess: the face plate sits {fmt_mm(PWR_PANEL_FACE_Y)} inside the room; the deepest device ({fmt_mm(PWR_PANEL_PROUD)}) stops {fmt_mm(PWR_PANEL_SKIN_CLR)} inside the wall skin (ISO envelope)",
+        f"Wall: cut a {fmt_num(W + 2 * T)}×{fmt_mm(H + 2 * T)} opening; flange welded to the crests, flashing + silicone in the valleys — water- AND light-tight",
         "Finish: matte-black, LIGHT-TIGHT inside and out (pinhole camera — any leak fogs the print); paint the exterior to match",
         "Every device gasketed to the face plate with an opaque light-baffle behind its cavity; the hood closes the back.",
     ]

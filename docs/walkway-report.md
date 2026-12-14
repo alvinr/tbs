@@ -535,7 +535,7 @@ as the subsystems it interfaces (the traveling spray bar, the film-plane rail):
 <!-- BEGIN load:datums -->
 | Datum | Definition | References |
 |-------|-----------|------------|
-| **A** | Floor plane — the container floor / floor-anchor sub-plate underside (Z0; the leg posts are trimmed by the plate thickness so deck + clearances hold) | all heights: deck Z140, arm top Z115, bolt Z42/Z175, beam soffit Z89.6 |
+| **A** | Floor plane — the container floor / floor-anchor sub-plate underside (Z0; the leg posts are trimmed by the plate thickness so deck + clearances hold) | all heights: deck Z140, arm top Z115, bolt Z42/Z175; the 1in-deep arms/beams are dimensioned from their top (soffit Z89.6, reference) |
 | **B** | The two long wall faces — pinhole wall (Yd0) + film-plane wall (Yd2362) interior faces the brackets bolt to | all Yd bracket/deck positions, bracket spacing 457 |
 | **C** | Rail datum — film-plane rail X260 (left) / X4649 (right) | the right-walkway outer edge (X4574) + combined corner plate register to C (shared with the film plane) |
 <!-- END load:datums -->
@@ -555,7 +555,7 @@ tolerances because a fit or a clearance depends on them:
 | Spray-bar slit position (X2454) | C | ±2 mm | align to the traveling spray bar |
 | Muslin notch / drum-exit punch-out position | B/C | ±3 mm | clearance features |
 | Combined corner-plate seat Z (walkway beam + film rail) | A+C | ±1 mm | shared level interface with the film plane |
-| Rectangle beam soffit Z89.6 (spray-bar clearance) | A | +2 / −0 mm | must NOT drop below the spray-bar clearance |
+| Arm / rectangle-beam top Z115 (soffit Z89.6 sets the spray-bar clearance) | A | +2 / −0 mm | the soffit must NOT drop below the spray-bar clearance |
 | *General (all else)* | — | **ISO 13920 Class B** | weldment linear/angular; welds per **AWS D1.1** |
 <!-- END load:tolerances -->
 

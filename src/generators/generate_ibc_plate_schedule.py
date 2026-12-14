@@ -24,12 +24,12 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle, Circle
 
 from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T
-from tbs_constants import (IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_TAB, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD,
+from tbs_constants import (IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD,
                            IBC_FOOT_BOLT_N, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FRONT_BAR_W,
                            IBC_FRONT_FOOT_DX, DIAGRAM_DPI, FONT, BG, DIAGRAMS_DIR,
                            C_OUT, C_CL, C_DIM, C_STEEL)
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, draw_notes, leader
+from tbs_drawing import draw_dim_h, draw_dim_v, draw_notes, leader, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock
 import ibc_frame_cutlist as cl
 
 TOTAL_SHEETS = 3
@@ -48,7 +48,7 @@ HOLE_CLR = cl.HOLE_CLR  # Ø14 clearance hole for an M12 bolt (all M12 through-h
 # Wall-hanger EXTERIOR backing plate (2× M12, ≥50 mm clear of the seat/bar).
 BACK_W, BACK_H, BACK_T = cl.WH_PLATE_W, _G["wh_plate_h"], cl.EXT_PLATE_T
 BACK_EDGE              = cl.WH_EDGE                    # hole center inset from each end
-BACK_BOLT_PITCH        = round(BACK_H - 2 * BACK_EDGE, 1)   # vertical center-to-center (bolt_hi − bolt_lo)
+BACK_BOLT_PITCH        = BACK_H - 2 * BACK_EDGE              # vertical center-to-center (bolt_hi − bolt_lo)
 
 # Wall hanger = a 4mm INSIDE plate (60 wide — the Plate 2 backing stock) + the bar's 8mm L-cleat welded to it
 # (W5). The L matches the corridor-end cleat section (Plate 4) but runs HANGER_L_LEN along the bar; the bar drops
@@ -74,6 +74,7 @@ CLEAT_BOLT_Z = IBC_FRONT_BAR_W / 2     # single horizontal bolt at the bar mid-h
 # the rear panel).
 TAB_LEG, TAB_T, TAB_H = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.REAR_BRK_H   # 1×1×3/16 angle (walkway-bearer stock)
 TAB_HOLE_D            = 5.5       # Ø5.5 clearance for a #10 wood screw
+TAB_HOLE_TOP          = 25        # hole center down from the tab top
 
 # Side-panel L-bracket (1×1×3/16 angle, walkway-bearer stock; SP1: 1× ¼-20 up into a captive tee-nut).
 PRUN_LEG, PRUN_T, PRUN_LEN = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.SIDE_BRK_H
@@ -122,7 +123,7 @@ def sheet1():
     ax.text(670, 405, "PLATE FABRICATION SCHEDULE — STRUCTURAL PLATES", fontsize=12,
             fontweight="bold", ha="center", **FONT)
 
-    # ── PLATE 1 — IBC FLOOR FOOT (150×101×12, upright at the tote-side edge, 2× Ø14 in the corridor-side tab) ──
+    # ── PLATE 1 — IBC FLOOR FOOT (upright at the tote-side edge, 2× Ø14 in the corridor-side tab) ──
     FD = IBC_FOOT_PLATE_D
     _panel(ax, 20, 40, 420, 340, "PLATE 1 — IBC FLOOR FOOT", "A36 · 12 mm · ×4 (2 back + 2 front-offset)")
     cx, cy = 175, 205
@@ -136,36 +137,36 @@ def sheet1():
     ax.add_patch(Rectangle((cx - fdx - IBC_FRAME_RHS/2, y1 - IBC_FRAME_RHS), IBC_FRAME_RHS, IBC_FRAME_RHS,
                            fc="none", ec="#B03030", lw=1.0, ls=(0, (2, 2)), zorder=6))
     ax.text(cx - FOOT_W/2 - 6, y1 - IBC_FRAME_RHS/2, "FRONT ×2", fontsize=4.3, ha="right", va="center", color="#B03030", **FONT, zorder=7)
-    draw_dim_h(ax, cx - fdx, cx, y1 + 10, f"{int(round(fdx))}mm", fs=5, font=FONT)
-    hy = y0 + IBC_FOOT_TAB/2
+    draw_dim_h(ax, cx - fdx, cx, y1 + 10, fmt_mm(fdx), fs=5, font=FONT)
+    hy = y0 + IBC_FOOT_BOLT_EDGE
     for sx in (-1, 1):
-        _hole(ax, cx + sx*FOOT_PCD/2, hy, FOOT_BOLT_D + 2)
+        _hole(ax, cx + sx*FOOT_PCD/2, hy, HOLE_CLR)
     ax.text(cx, y1 + 64, "TOTE SIDE (upright outer face)", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     ax.text(cx, y0 - 58, "CORRIDOR-SIDE TAB", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    draw_dim_h(ax, cx - FOOT_W/2, cx + FOOT_W/2, y1 + 34, f"{FOOT_W}mm", fs=6, font=FONT)
-    draw_dim_v(ax, cx + FOOT_W/2 + 22, y0, y1, f"{FD:.1f}mm", fs=6, font=FONT)
-    draw_dim_v(ax, cx + FOOT_W/2 + 48, y0, y1 - IBC_FRAME_RHS, f"{IBC_FOOT_TAB}mm TAB", fs=5.5, font=FONT)
-    draw_dim_h(ax, cx - FOOT_PCD/2, cx + FOOT_PCD/2, y0 - 20, f"{FOOT_PCD}mm", fs=6, font=FONT, above=False)
-    draw_dim_v(ax, cx - FOOT_W/2 - 22, y0, hy, f"{IBC_FOOT_TAB // 2}mm", fs=6, font=FONT)
-    _specbox(ax, 300, 308, [f"{FOOT_N}× Ø{FOOT_BOLT_D+2} (M{FOOT_BOLT_D})",
-                            f"{FOOT_PCD} apart, mid-tab",
+    draw_dim_h(ax, cx - FOOT_W/2, cx + FOOT_W/2, y1 + 34, fmt_mm(FOOT_W), fs=6, font=FONT)
+    draw_dim_v(ax, cx + FOOT_W/2 + 22, y0, y1, fmt_mm(FD), fs=6, font=FONT)
+    draw_dim_h(ax, cx - FOOT_PCD/2, cx + FOOT_PCD/2, y0 - 20, fmt_mm(FOOT_PCD), fs=6, font=FONT, above=False)
+    draw_dim_v(ax, cx - FOOT_W/2 - 22, y0, hy, fmt_mm(IBC_FOOT_BOLT_EDGE), fs=6, font=FONT)
+    _specbox(ax, 300, 308, [f"{FOOT_N}× {fmt_dia(HOLE_CLR)} (M{FOOT_BOLT_D})",
+                            f"{fmt_mm(FOOT_PCD)} apart, {fmt_mm(IBC_FOOT_BOLT_EDGE)}",
+                            "from the corridor edge",
                             "upright flush with the",
                             "tote-side edge",
                             "BACK ×2: upright @ X CL",
-                            f"FRONT ×2: {int(round(fdx))}mm to tray"])
+                            f"FRONT ×2: {fmt_mm(fdx)} to tray"])
 
-    # ── PLATE 2 — WALL-HANGER BACKING (60×205×8, 2× Ø14) ──
+    # ── PLATE 2 — WALL-HANGER BACKING (2× Ø14) ──
     _panel(ax, 460, 40, 420, 340, "PLATE 2 — WALL-HANGER BACKING", f"A36 · {BACK_T} mm · ×{_QTY['Exterior wall backing plate']} (exterior)")
     bx, by = 590, 130
     ax.add_patch(Rectangle((bx, by), BACK_W, BACK_H, fc=C_STEEL, ec=C_OUT, lw=1.6, zorder=4))
     hx = bx + BACK_W/2
     for hy in (by + BACK_EDGE, by + BACK_H - BACK_EDGE):
         _hole(ax, hx, hy, HOLE_CLR)
-    draw_dim_h(ax, bx, bx + BACK_W, by - 20, f"{BACK_W}mm", fs=6, font=FONT, above=False)   # plate width, below
-    draw_dim_h(ax, bx, hx, by - 44, f"{int(BACK_W/2)}mm", fs=5.5, font=FONT, above=False)    # hole-center CL from the left edge (centered)
-    draw_dim_v(ax, bx + BACK_W + 22, by, by + BACK_H, f"{BACK_H}mm", fs=6, font=FONT)
-    draw_dim_v(ax, bx - 22, by + BACK_EDGE, by + BACK_H - BACK_EDGE, f"{BACK_BOLT_PITCH}mm", fs=6, font=FONT)   # 18mm end-inset is in the spec box (sub-30mm — not dimensioned, P7)
-    _specbox(ax, 720, 300, [f"2× Ø{HOLE_CLR} (M12) —", "vertical CL,", f"{BACK_BOLT_PITCH} apart,", f"{BACK_EDGE} from each end",
+    draw_dim_h(ax, bx, bx + BACK_W, by - 20, fmt_mm(BACK_W), fs=6, font=FONT, above=False)   # plate width, below
+    draw_dim_h(ax, bx, hx, by - 44, fmt_mm(BACK_W / 2), fs=5.5, font=FONT, above=False)    # hole-center CL from the left edge (centered)
+    draw_dim_v(ax, bx + BACK_W + 22, by, by + BACK_H, fmt_mm(BACK_H), fs=6, font=FONT)
+    draw_dim_v(ax, bx - 22, by + BACK_EDGE, by + BACK_H - BACK_EDGE, fmt_mm(BACK_BOLT_PITCH), fs=6, font=FONT)   # 18mm end-inset is in the spec box (sub-30mm — not dimensioned, P7)
+    _specbox(ax, 720, 300, [f"2× {fmt_dia(HOLE_CLR)} (M12) —", "vertical CL,", f"{fmt_mm(BACK_BOLT_PITCH)} apart,", f"{fmt_mm(BACK_EDGE)} from each end",
                             "WH wall through-bolts", "(hex heads OUTSIDE)"])
 
     # ── PLATE 3 — WALL HANGER (4mm inside plate face + the welded L-cleat's drilled upstand face) ──
@@ -176,18 +177,18 @@ def sheet1():
     hbx = bpx + POCK_W/2
     for hy in (bpy + POCK_BP_HOLE_EDGE, bpy + POCK_H - POCK_BP_HOLE_EDGE):
         _hole(ax, hbx, hy, HOLE_CLR)
-    draw_dim_v(ax, bpx + POCK_W + 16, bpy, bpy + POCK_H, f"{POCK_H}mm", fs=5.5, font=FONT, right=True)
-    draw_dim_h(ax, bpx, bpx + POCK_W, bpy - 16, f"{POCK_W}mm", fs=5.5, font=FONT, above=False)
-    draw_dim_v(ax, bpx - 16, bpy + POCK_BP_HOLE_EDGE, bpy + POCK_H - POCK_BP_HOLE_EDGE, f"{BACK_BOLT_PITCH}mm", fs=5.5, font=FONT)
+    draw_dim_v(ax, bpx + POCK_W + 16, bpy, bpy + POCK_H, fmt_mm(POCK_H), fs=5.5, font=FONT, right=True)
+    draw_dim_h(ax, bpx, bpx + POCK_W, bpy - 16, fmt_mm(POCK_W), fs=5.5, font=FONT, above=False)
+    draw_dim_v(ax, bpx - 16, bpy + POCK_BP_HOLE_EDGE, bpy + POCK_H - POCK_BP_HOLE_EDGE, fmt_mm(BACK_BOLT_PITCH), fs=5.5, font=FONT)
     ax.text(bpx + POCK_W/2, bpy + POCK_H + 12, "INSIDE-PLATE FACE", fontsize=6.5, ha="center", fontweight="bold", **FONT, zorder=6)
-    ax.text(bpx + POCK_W/2, bpy - 36, "2× Ø14 (WH) —\nsame stock as Plate 2", fontsize=5, ha="center", va="top", color=C_DIM, **FONT, zorder=6)
+    ax.text(bpx + POCK_W/2, bpy - 36, f"2× {fmt_dia(HOLE_CLR)} (WH) —\nsame stock as Plate 2", fontsize=5, ha="center", va="top", color=C_DIM, **FONT, zorder=6)
     # (2) L-CLEAT upstand face (HANGER_L_LEN × CLEAT_UP) — the welded end on the LEFT, 1 BC-W hole at the bar mid-height
     spx, spy = 1160, 158
     ax.add_patch(Rectangle((spx, spy), HANGER_L_LEN, CLEAT_UP, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
     hsx, hsy = spx + HANGER_L_BOLT, spy + CLEAT_T + CLEAT_BOLT_Z
     _hole(ax, hsx, hsy, HOLE_CLR, cl=10)
     ax.text(spx + HANGER_L_LEN/2, spy + CLEAT_UP + 14, "L-CLEAT UPSTAND FACE", fontsize=6.5, ha="center", fontweight="bold", **FONT, zorder=6)
-    ax.text(spx + HANGER_L_LEN/2, spy - 40, f"1× Ø{HOLE_CLR} (BC-W) — HORIZONTAL M12×65", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
+    ax.text(spx + HANGER_L_LEN/2, spy - 40, f"1× {fmt_dia(HOLE_CLR)} (BC-W) — HORIZONTAL M12×65", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     ax.text(spx + HANGER_L_LEN/2, spy - 52, "L-cleat cut + drilled per PLATE 7 (Sheet 3)", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     ax.text(spx + HANGER_L_LEN/2, spy - 70, "L plate end fillet-welded\nto the inside plate (W5)", fontsize=5, ha="center", va="top", color=C_CL, **FONT, zorder=6)
 
@@ -232,8 +233,8 @@ def sheet2():
     ax.add_patch(Rectangle((cx - 10, bz_ - 8), 10, 16, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=8))         # hex head (front)
     ax.add_patch(Rectangle((cx, bz_ - 4), CLEAT_T + barW + CLEAT_T + 5, 8, fc="#D8D8DC", ec=C_OUT, lw=0.8, zorder=8))  # shank through the leg + bar + backing plate (protrudes only through the nut)
     ax.add_patch(Rectangle((cx + CLEAT_T + barW + CLEAT_T, bz_ - 7), 5, 14, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=8))  # nut — FLUSH on the backing-plate surface
-    draw_dim_v(ax, cx - 24, cy, cy + CLEAT_UP, f"{CLEAT_UP:.0f}mm", fs=5.5, font=FONT)                  # vertical-leg height
-    draw_dim_h(ax, cx, cx + CLEAT_T + barW, cy - 16, f"{CLEAT_T + barW}mm", fs=5.5, font=FONT, above=False)   # horizontal-leg reach
+    draw_dim_v(ax, cx - 24, cy, cy + CLEAT_UP, fmt_mm(CLEAT_UP), fs=5.5, font=FONT)                  # vertical-leg height
+    draw_dim_h(ax, cx, cx + CLEAT_T + barW, cy - 16, fmt_mm(CLEAT_T + barW), fs=5.5, font=FONT, above=False)   # horizontal-leg reach
     ax.text(cx - 6, cy + CLEAT_UP + 26, "END SECTION — bar drops into the L;\nvertical leg welds to the upright (W3)", fontsize=4.8, ha="left", color=C_DIM, **FONT, zorder=7)
     ax.text(cx + CLEAT_T + barW + 16, bz_, "1× M12×65 (BC-C)\nhorizontal", fontsize=4.8, ha="left", va="center", color=C_DIM, **FONT, zorder=8)
     # FACE view of the vertical (drilled) leg — 90 long × 58 tall, 1 hole at the bar mid-height
@@ -241,9 +242,9 @@ def sheet2():
     ax.add_patch(Rectangle((fx, fy), CLEAT_LEG, CLEAT_UP, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
     hxc, hyc = fx + CLEAT_LEG/2, fy + CLEAT_T + CLEAT_BOLT_Z                                            # hole at mid-length, bar mid-height
     _hole(ax, hxc, hyc, HOLE_CLR, cl=10)
-    draw_dim_h(ax, fx, fx + CLEAT_LEG, fy + CLEAT_UP + 16, f"{CLEAT_LEG}mm", fs=6, font=FONT)
-    draw_dim_v(ax, fx + CLEAT_LEG + 18, fy, fy + CLEAT_UP, f"{CLEAT_UP:.0f}mm", fs=6, font=FONT)
-    draw_dim_v(ax, fx - 16, fy + CLEAT_T, hyc, f"{int(CLEAT_BOLT_Z)}mm", fs=5.5, font=FONT)             # hole up from the bar seat (→ 18mm edge in the 50 web)
+    draw_dim_h(ax, fx, fx + CLEAT_LEG, fy + CLEAT_UP + 16, fmt_mm(CLEAT_LEG), fs=6, font=FONT)
+    draw_dim_v(ax, fx + CLEAT_LEG + 18, fy, fy + CLEAT_UP, fmt_mm(CLEAT_UP), fs=6, font=FONT)
+    draw_dim_v(ax, fx - 16, fy + CLEAT_T, hyc, fmt_mm(CLEAT_BOLT_Z), fs=5.5, font=FONT)             # hole up from the bar seat (→ 18mm edge in the 50 web)
     ax.text(fx + CLEAT_LEG/2, fy - 16, "vertical (drilled) leg — face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     # PLAN VIEW (top-down) — the L's vertical leg ALSO welds to the corridor upright (Yd along +x, X depth along +y)
     px0, pyb = 130, 58
@@ -259,46 +260,45 @@ def sheet2():
     ax.add_patch(Rectangle((bxp - 7, pyb - 6), 14, 5, fc=C_STEEL, ec=C_OUT, lw=0.8, zorder=9))                          # head (L side)
     ax.add_patch(Rectangle((bxp - 7, pyb + CLEAT_T + barW + CLEAT_T + 1, ), 14, 5, fc=C_STEEL, ec=C_OUT, lw=0.8, zorder=9))  # nut (backing-plate side)
     ax.text(px0 + CLEAT_LEG/2, pyb - 15, "PLAN (top-down) — L (near) + backing plate (far); 1 horizontal bolt; L also welds to the upright (W3)", fontsize=4.0, ha="center", color=C_DIM, **FONT, zorder=7)
-    _specbox(ax, 40, 306, [f"1× Ø{HOLE_CLR} (M12×65) — BC-C, HORIZONTAL through",
+    _specbox(ax, 40, 306, [f"1× {fmt_dia(HOLE_CLR)} (M12×65) — BC-C, HORIZONTAL through",
                            "the leg + the bar's 50mm web (~18mm edge)",
                            "end section (L) · drilled leg face (R) · plan (below)"])
 
     # ── PLATE 5 — REAR-PANEL TAB (1×1×3/16 angle, 1× Ø5.5/#10) ──
-    _panel(ax, 460, 40, 420, 340, "PLATE 5 — REAR-PANEL TAB", f"1×1×3/16 angle ({TAB_LEG:g}×{TAB_LEG:g}×{TAB_T:g}) · L{TAB_H} · ×{_QTY['Rear-panel bracket (RP)']}")
+    _panel(ax, 460, 40, 420, 340, "PLATE 5 — REAR-PANEL TAB", f"1×1×3/16 angle · L{TAB_H} · ×{_QTY['Rear-panel bracket (RP)']}")
     tx, ty = 560, 130
     ax.add_patch(Polygon([(tx, ty), (tx + TAB_LEG, ty), (tx + TAB_LEG, ty + TAB_LEG), (tx + TAB_LEG - TAB_T, ty + TAB_LEG),
                           (tx + TAB_LEG - TAB_T, ty + TAB_T), (tx, ty + TAB_T)], closed=True, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))  # L-section end — one piece of angle
     ax.text(tx - 4, ty - 14, "weld leg — fillet to post (W7)", fontsize=5, **FONT, zorder=6)
-    draw_dim_v(ax, tx + TAB_LEG + TAB_T + 24, ty, ty + TAB_LEG, f"{TAB_LEG:g}mm", fs=5.5, font=FONT)          # vertical TAB (leg) outside length (label clear of the TAB; thickness is in the subtitle)
-    draw_dim_h(ax, tx, tx + TAB_LEG, ty + 18, f"{TAB_LEG:g}mm", fs=5.5, font=FONT)                        # horizontal weld-leg outside length (in the L opening)
+    draw_dim_v(ax, tx + TAB_LEG + TAB_T + 24, ty, ty + TAB_LEG, fmt_in(TAB_LEG), fs=5.5, font=FONT)          # vertical TAB (leg) outside length (label clear of the TAB; thickness is in the subtitle)
+    draw_dim_h(ax, tx, tx + TAB_LEG, ty + 18, fmt_in(TAB_LEG), fs=5.5, font=FONT)                        # horizontal weld-leg outside length (in the L opening)
     # face of the TAB (with its Ø9 hole) — to the right
     fx2, fy2 = 720, 130
     ax.add_patch(Rectangle((fx2, fy2), TAB_LEG, TAB_H, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
-    _hole(ax, fx2 + TAB_LEG/2, fy2 + TAB_H - 25, TAB_HOLE_D, cl=10)
-    draw_dim_v(ax, fx2 + TAB_LEG + 20, fy2, fy2 + TAB_H, f"{TAB_H}mm", fs=6, font=FONT)
-    draw_dim_h(ax, fx2, fx2 + TAB_LEG, fy2 + TAB_H + 18, f"{TAB_LEG:g}mm", fs=6, font=FONT)
-    draw_dim_v(ax, fx2 - 20, fy2 + TAB_H - 25, fy2 + TAB_H, "25mm", fs=5.5, font=FONT)
+    _hole(ax, fx2 + TAB_LEG/2, fy2 + TAB_H - TAB_HOLE_TOP, TAB_HOLE_D, cl=10)
+    draw_dim_v(ax, fx2 + TAB_LEG + 20, fy2, fy2 + TAB_H, fmt_mm(TAB_H), fs=6, font=FONT)
+    draw_dim_h(ax, fx2, fx2 + TAB_LEG, fy2 + TAB_H + 18, fmt_stock(TAB_LEG), fs=6, font=FONT)
+    draw_dim_v(ax, fx2 - 20, fy2 + TAB_H - TAB_HOLE_TOP, fy2 + TAB_H, fmt_mm(TAB_HOLE_TOP), fs=5.5, font=FONT)
     ax.text(fx2 + TAB_LEG/2, fy2 - 16, "TAB face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    _specbox(ax, 560, 320, [f"1× Ø{TAB_HOLE_D} (#10) — RP1 screw into the rear panel;",
-                            "25mm from the tab top,", "centered on the leg; walkway-bearer angle"])
+    _specbox(ax, 560, 320, [f"1× {fmt_dia(TAB_HOLE_D)} (#10) — RP1 screw into the rear panel;",
+                            f"{fmt_mm(TAB_HOLE_TOP)} from the tab top,", "centered on the leg; walkway-bearer angle"])
 
     # ── PLATE 6 — SIDE-PANEL L-BRACKET (1×1×3/16 angle, 1× Ø7/¼-20) ──
-    _panel(ax, 900, 40, 440, 340, "PLATE 6 — SIDE-PANEL L-BRACKET", f"1×1×3/16 angle ({PRUN_LEG:g}×{PRUN_LEG:g}×{PRUN_T:g}) · L{PRUN_LEN} · ×{_QTY['Side-panel L-bracket (SP)']}")
+    _panel(ax, 900, 40, 440, 340, "PLATE 6 — SIDE-PANEL L-BRACKET", f"1×1×3/16 angle · L{PRUN_LEN} · ×{_QTY['Side-panel L-bracket (SP)']}")
     lx, ly = 1000, 150
     ax.add_patch(Polygon([(lx, ly), (lx + PRUN_LEG, ly), (lx + PRUN_LEG, ly + PRUN_T), (lx + PRUN_T, ly + PRUN_T),
                           (lx + PRUN_T, ly + PRUN_LEG), (lx, ly + PRUN_LEG)], closed=True, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))  # one piece of angle
     ax.text(lx - 6, ly + PRUN_LEG + 8, "screw leg\n2× TEK (SP2)", fontsize=5, **FONT, zorder=6)
-    draw_dim_v(ax, lx - 13, ly, ly + PRUN_LEG, f"{int(PRUN_LEG)}mm", fs=5.5, font=FONT)                 # vertical weld-leg outside length
-    draw_dim_h(ax, lx, lx + PRUN_LEG, ly - 13, f"{int(PRUN_LEG)}mm", fs=5.5, font=FONT, above=False)    # horizontal landing-leg outside length
+    draw_dim_v(ax, lx - 13, ly, ly + PRUN_LEG, fmt_in(PRUN_LEG), fs=5.5, font=FONT)                 # vertical weld-leg outside length
+    draw_dim_h(ax, lx, lx + PRUN_LEG, ly - 13, fmt_in(PRUN_LEG), fs=5.5, font=FONT, above=False)    # horizontal landing-leg outside length
     fx3, fy3 = 1070, 150
     ax.add_patch(Rectangle((fx3, fy3), PRUN_LEN, PRUN_LEG, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
     _hole(ax, fx3 + PRUN_LEN/2, fy3 + PRUN_LEG/2, PRUN_HOLE_D, cl=8)
-    draw_dim_h(ax, fx3, fx3 + PRUN_LEN, fy3 + PRUN_LEG + 18, f"{PRUN_LEN}mm", fs=6, font=FONT)
-    draw_dim_h(ax, fx3, fx3 + PRUN_LEN/2, fy3 - 16, f"{int(PRUN_LEN/2)}mm", fs=5.5, font=FONT, above=False)
-    draw_dim_v(ax, fx3 - 14, fy3, fy3 + PRUN_LEG/2, f"{int(round(PRUN_LEG/2))}mm", fs=5.5, font=FONT)   # hole-center height (centered on the leg)
+    draw_dim_h(ax, fx3, fx3 + PRUN_LEN, fy3 + PRUN_LEG + 18, fmt_mm(PRUN_LEN), fs=6, font=FONT)
+    draw_dim_h(ax, fx3, fx3 + PRUN_LEN/2, fy3 - 16, fmt_mm(PRUN_LEN / 2), fs=5.5, font=FONT, above=False)
     ax.text(fx3 + PRUN_LEN/2, fy3 - 45, "landing (drilled) leg — face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    _specbox(ax, 1000, 320, [f"1× Ø{PRUN_HOLE_D} (¼-20) — SP1 board fixing (mid-length)",
-                             "cut from the walkway-bearer 1×1×3/16 angle"])
+    _specbox(ax, 1000, 320, [f"1× {fmt_dia(PRUN_HOLE_D)} (¼-20) — SP1 board fixing (mid-length),",
+                             "centered on the leg; walkway-bearer 1×1×3/16 angle"])
 
     _scale_bar(ax, 60, -70)
     draw_notes(ax, [
@@ -344,19 +344,19 @@ def sheet3():
     ex, ey = 70, 520                                           # END SECTION (looking along the bar)
     ax.add_patch(Polygon([(ex, ey), (ex + lh, ey), (ex + lh, ey + CLEAT_T), (ex + CLEAT_T, ey + CLEAT_T),
                           (ex + CLEAT_T, ey + lv), (ex, ey + lv)], closed=True, **_MONO))
-    draw_dim_h(ax, ex, ex + lh, ey - 18, f"{lh:g}mm", fs=5.5, font=FONT, above=False)
-    draw_dim_v(ax, ex - 18, ey, ey + lv, f"{lv:g}mm", fs=5.5, font=FONT)
+    draw_dim_h(ax, ex, ex + lh, ey - 18, fmt_mm(lh), fs=5.5, font=FONT, above=False)
+    draw_dim_v(ax, ex - 18, ey, ey + lv, fmt_mm(lv), fs=5.5, font=FONT)
     leader(ax, ex + lh * 0.75, ey + CLEAT_T, ex + lh + 22, ey + 34, f"{CLEAT_T}mm THK", fs=5, font=FONT)
     ax.text(ex + lh / 2, ey + lv + 16, "END SECTION", fontsize=5.6, ha="center", **FONT, zorder=6)
     fx, fy = 200, 520                                          # UPSTAND FACE (drilled) — wall end on the LEFT
     ax.add_patch(Rectangle((fx, fy), cl.CLEAT_LEN_W, lv, **_MONO))
     hx, hy = fx + cl.CLEAT_BOLT_W, fy + hole_z
     _mono_hole(ax, hx, hy, HOLE_CLR)
-    draw_dim_h(ax, fx, fx + cl.CLEAT_LEN_W, fy + lv + 16, f"{cl.CLEAT_LEN_W}mm", fs=5.5, font=FONT)
-    draw_dim_h(ax, fx, hx, fy - 18, f"{cl.CLEAT_BOLT_W}mm", fs=5.5, font=FONT, above=False)
-    draw_dim_v(ax, fx + cl.CLEAT_LEN_W + 18, fy, hy, f"{hole_z:g}mm", fs=5.5, font=FONT, right=True)
+    draw_dim_h(ax, fx, fx + cl.CLEAT_LEN_W, fy + lv + 16, fmt_mm(cl.CLEAT_LEN_W), fs=5.5, font=FONT)
+    draw_dim_h(ax, fx, hx, fy - 18, fmt_mm(cl.CLEAT_BOLT_W), fs=5.5, font=FONT, above=False)
+    draw_dim_v(ax, fx + cl.CLEAT_LEN_W + 18, fy, hy, fmt_mm(hole_z), fs=5.5, font=FONT, right=True)
     ax.text(fx + cl.CLEAT_LEN_W / 2, fy - 50, "UPSTAND FACE (plate end left)", fontsize=5.2, ha="center", **FONT, zorder=6)
-    _specbox(ax, 40, 690, [f"1× Ø{HOLE_CLR} (M12×65, BC-W) — horizontal, through the",
+    _specbox(ax, 40, 690, [f"1× {fmt_dia(HOLE_CLR)} (M12×65, BC-W) — horizontal, through the",
                            "upstand + the bar's 50mm web; the L starts at the",
                            "4mm inside plate's face, fillet-welded to it (W5, PLATE 3)"])
 
@@ -364,11 +364,11 @@ def sheet3():
     rw, rt = cl.RIBBON_BAR
     rL = _G["ribbon_L"]
     _panel(ax, 460, 420, 440, 340, "PLATE 9 — RIBBON CROSS-BEAM",
-           f"A36 {rw}×{rt} flat bar · {rL:g} long · ×{_QTY['Ribbon cross-beam']}")
+           f"A36 {rw}×{rt} flat bar · {fmt_num(rL)} long · ×{_QTY['Ribbon cross-beam']}")
     bx, by = 560, 580
     ax.add_patch(Rectangle((bx, by), rL, rw, **_MONO))          # face (plan)
-    draw_dim_h(ax, bx, bx + rL, by + rw + 16, f"{rL:g}mm", fs=5.8, font=FONT)
-    draw_dim_v(ax, bx - 18, by, by + rw, f"{rw}mm", fs=5.5, font=FONT)
+    draw_dim_h(ax, bx, bx + rL, by + rw + 16, fmt_mm(rL), fs=5.8, font=FONT)
+    draw_dim_v(ax, bx - 18, by, by + rw, fmt_mm(rw), fs=5.5, font=FONT)
     ax.text(bx + rL / 2, by - 14, "FACE (plan)", fontsize=5.2, ha="center", **FONT, zorder=6)
     ax.add_patch(Rectangle((bx, by - 70), rL, rt, **_MONO))     # edge
     leader(ax, bx + rL, by - 70 + rt / 2, bx + rL + 24, by - 58, f"{rt}mm THK", fs=5, font=FONT)
@@ -385,18 +385,18 @@ def sheet3():
     ax.add_patch(Rectangle((nx, ny), sw, sh, **_MONO))
     nhy = IBC_FRONT_BAR_W / 2 - cl.SPREADER_Z0                  # hole up from the plate bottom = bar mid-height
     _mono_hole(ax, nx + sw / 2, ny + nhy, HOLE_CLR)
-    draw_dim_h(ax, nx, nx + sw, ny + sh + 16, f"{sw}mm", fs=5.8, font=FONT)
-    draw_dim_v(ax, nx + sw + 18, ny, ny + sh, f"{sh}mm", fs=5.8, font=FONT, right=True)
-    draw_dim_h(ax, nx, nx + sw / 2, ny - 18, f"{sw / 2:g}mm", fs=5.5, font=FONT, above=False)
-    draw_dim_v(ax, nx - 18, ny, ny + nhy, f"{nhy:g}mm", fs=5.5, font=FONT)
-    _specbox(ax, 940, 690, [f"1× Ø{HOLE_CLR} — the BC-C / BC-W M12 nut bears on it,",
+    draw_dim_h(ax, nx, nx + sw, ny + sh + 16, fmt_mm(sw), fs=5.8, font=FONT)
+    draw_dim_v(ax, nx + sw + 18, ny, ny + sh, fmt_mm(sh), fs=5.8, font=FONT, right=True)
+    draw_dim_h(ax, nx, nx + sw / 2, ny - 18, fmt_mm(sw / 2), fs=5.5, font=FONT, above=False)
+    draw_dim_v(ax, nx - 18, ny, ny + nhy, fmt_mm(nhy), fs=5.5, font=FONT)
+    _specbox(ax, 940, 690, [f"1× {fmt_dia(HOLE_CLR)} — the BC-C / BC-W M12 nut bears on it,",
                             "on the bar's FAR web (spreads the nut load off",
                             "the 3mm RHS wall); loose, not welded"])
 
     # ── PLATE 8 — FLOOR-ANCHOR SUB-PLATE (plan, near edge at the bottom) ──
     spL, spW, spT = _G["sub_plate"]
     _panel(ax, 20, -60, 880, 460, "PLATE 8 — FLOOR-ANCHOR SUB-PLATE (STRONGBACK)",
-           f"A36 · {spT} mm · {spL:g}×{spW:g} · ×{_QTY['Floor-anchor sub-plate']}")
+           f"A36 · {spT} mm · {fmt_num(spL)}×{fmt_num(spW)} · ×{_QTY['Floor-anchor sub-plate']}")
     px, py = 190, 100
     ax.add_patch(Rectangle((px, py), spL, spW, **_MONO))
     holes = _G["foot_bolts"]
@@ -404,20 +404,20 @@ def sheet3():
         _mono_hole(ax, px + hx_, py + hy_, HOLE_CLR, cl=12)
     xs = sorted({h[0] for h in holes})
     ys = sorted({h[1] for h in holes})
-    draw_dim_h(ax, px, px + xs[0], py - 20, f"{xs[0]:g}mm", fs=5.5, font=FONT, above=False)
-    draw_dim_h(ax, px, px + xs[1], py - 45, f"{xs[1]:g}mm", fs=5.5, font=FONT, above=False)
-    draw_dim_h(ax, px, px + xs[2], py - 70, f"{xs[2]:g}mm", fs=5.5, font=FONT, above=False)
-    draw_dim_h(ax, px, px + xs[3], py - 95, f"{xs[3]:g}mm", fs=5.5, font=FONT, above=False)
-    draw_dim_h(ax, px, px + spL, py - 122, f"{spL:g}mm", fs=6, font=FONT, above=False)
+    draw_dim_h(ax, px, px + xs[0], py - 20, fmt_mm(xs[0]), fs=5.5, font=FONT, above=False)
+    draw_dim_h(ax, px, px + xs[1], py - 45, fmt_mm(xs[1]), fs=5.5, font=FONT, above=False)
+    draw_dim_h(ax, px, px + xs[2], py - 70, fmt_mm(xs[2]), fs=5.5, font=FONT, above=False)
+    draw_dim_h(ax, px, px + xs[3], py - 95, fmt_mm(xs[3]), fs=5.5, font=FONT, above=False)
+    draw_dim_h(ax, px, px + spL, py - 122, fmt_mm(spL), fs=6, font=FONT, above=False)
     for xx in xs:
         ax.plot([px + xx, px + xx], [py + ys[0], py - 95], **_WIT)
-    draw_dim_v(ax, px - 22, py, py + ys[0], f"{ys[0]:g}mm", fs=5.5, font=FONT)
-    draw_dim_v(ax, px - 50, py, py + ys[1], f"{ys[1]:g}mm", fs=5.5, font=FONT)
-    draw_dim_v(ax, px + spL + 24, py, py + spW, f"{spW:g}mm", fs=6, font=FONT, right=True)
+    draw_dim_v(ax, px - 22, py, py + ys[0], fmt_mm(ys[0]), fs=5.5, font=FONT)
+    draw_dim_v(ax, px - 50, py, py + ys[1], fmt_mm(ys[1]), fs=5.5, font=FONT)
+    draw_dim_v(ax, px + spL + 24, py, py + spW, fmt_mm(spW), fs=6, font=FONT, right=True)
     for yy in ys:
         ax.plot([px + xs[0], px - 50], [py + yy, py + yy], **_WIT)
     leader(ax, px + xs[1] + 5, py + ys[1] + 5, px + xs[1] + 70, py + ys[1] + 40,
-           f"{len(holes)}× M12×1.75 TAPPED (FA2) —\n2 per foot, {IBC_FOOT_BOLT_PCD:g}mm pitch", fs=5.4, font=FONT)
+           f"{len(holes)}× M12×1.75 TAPPED (FA2) —\n2 per foot, {fmt_mm(IBC_FOOT_BOLT_PCD)} pitch", fs=5.4, font=FONT)
     ax.text(px + 6, py + spW / 2, "FRONT\n(tray end)", fontsize=5, va="center", color=C_DIM, **FONT, zorder=6)
     ax.text(px + spL - 6, py + spW / 2, "BACK\n(sealed end)", fontsize=5, va="center", ha="right", color=C_DIM, **FONT, zorder=6)
     ax.text(px + spL / 2, py + spW + 12, "FAR-COLUMN EDGE", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
@@ -426,7 +426,7 @@ def sheet3():
     _scale_bar(ax, 1080, 20)
     draw_notes(ax, [
         "NOTES:",
-        f"1. All holes Ø{HOLE_CLR} = M12 clearance (Plates 7, 10); Plate 8 holes are TAPPED M12×1.75 for the foot bolts (FA2). Deburr; break sharp edges. A36.",
+        f"1. All holes {fmt_dia(HOLE_CLR)} = M12 clearance (Plates 7, 10); Plate 8 holes are TAPPED M12×1.75 for the foot bolts (FA2). Deburr; break sharp edges. A36.",
         "2. Plate 8: hole positions from the FRONT edge and the NEAR-COLUMN edge, ±0.5mm on each foot's 2-hole pitch (§3.7). The FA1 TEK clearance holes are drilled on site to the surveyed cross-members — not located here (§3.6).",
         "3. Plate 7 is the Plate 4 L section, cut shorter; its hole is located from the plate (welded) end.",
         "4. Plate 9 ends weld to the long beams (W6); no holes.",

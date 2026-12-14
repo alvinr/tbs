@@ -31,7 +31,7 @@ from tbs_constants import (
     PDH_LENS_COPAL0, PDH_LENS_COPAL1, PDH_LENS_COPAL3,
 )
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, draw_cl, draw_circle, leader, draw_notes_panel
+from tbs_drawing import draw_dim_h, draw_dim_v, draw_cl, draw_circle, leader, draw_notes_panel, fmt_mm, fmt_dia, fmt_num
 
 # ── Style ─────────────────────────────────────────────────────────────────────
 LW_THICK, LW_MED, LW_THIN, LW_CUT = 1.8, 1.0, 0.5, 2.2
@@ -92,13 +92,13 @@ def draw_sheet1():
     draw_cl(axf, cx, cy, r * 1.1)
 
     dia_stack(axf, cx, cy - r, [
-        (s(PDH_TS_PCD),  f'Ø{PDH_TS_PCD} B.C. · {PDH_TS_N}× M{PDH_TS_D} THUMB SCREW'),
-        (s(PDH_RING_OD), f'Ø{PDH_RING_OD} RETAINING RING'),
-        (s(BOLT_BC),     f'Ø{BOLT_BC} B.C. · {BOLT_N}× M6 MOUNT BOLT'),
+        (s(PDH_TS_PCD),  f'{fmt_dia(PDH_TS_PCD)} B.C. · {PDH_TS_N}× M{PDH_TS_D} THUMB SCREW'),
+        (s(PDH_RING_OD), f'{fmt_dia(PDH_RING_OD)} RETAINING RING'),
+        (s(BOLT_BC),     f'{fmt_dia(BOLT_BC)} B.C. · {BOLT_N}× M6 MOUNT BOLT'),
     ], dirn=-1, step=s(26))
-    draw_dim_v(axf, cx + r + 18, cy - r, cy + r, f'Ø{PDH_PLATE_OD}', right=True, fs=5, offset=12)
+    draw_dim_v(axf, cx + r + 18, cy - r, cy + r, f'{fmt_dia(PDH_PLATE_OD)}', right=True, fs=5, offset=12)
     leader(axf, cx + s(PDH_TS_PCD / 2) * 0.71, cy + s(PDH_TS_PCD / 2) * 0.71, cx + r - 100, cy + r * 1.1,
-           f'{PDH_TS_N}× M{PDH_TS_D} KNURLED\nTHUMB SCREW @ Ø{PDH_TS_PCD}', fs=4.6, color=C_DIM, arrow_style='->', ha='left')
+           f'{PDH_TS_N}× M{PDH_TS_D} KNURLED\nTHUMB SCREW @ {fmt_dia(PDH_TS_PCD)}', fs=4.6, color=C_DIM, arrow_style='->', ha='left')
     leader(axf, cx - s(PDH_RING_ID / 2) + 1, cy + 2, cx - r - 6, cy + 95, f'Ø{PDH_PINHOLE_D} PINHOLE\n(in the disc)', fs=4.6, color=C_DIM, arrow_style='->', ha='right')
     axf.text(cx, cy - r - 182, 'FRONT VIEW — SCENE SIDE (2:1)\nSection through the mount is on Sheet 3', ha='center', fontsize=6.5, style='italic', color='#333')
 
@@ -142,14 +142,14 @@ def draw_sheet2():
         draw_circle(axp, tx, ty, s(PDH_TS_D / 2), lw=0.7, color=C_OUT)
     draw_cl(axp, cx, cy, r * 1.08)
     dia_stack(axp, cx, cy - r, [
-        (s(PDH_APERTURE),    f'Ø{PDH_APERTURE} LIGHT APERTURE (THRU)'),
-        (s(PDH_DISC_SEAT_D), f'Ø{PDH_DISC_SEAT_D} × {PDH_DISC_SEAT_DEP} DISC SEAT (CAMERA FACE)'),
-        (s(PDH_TS_PCD),      f'Ø{PDH_TS_PCD} B.C. · {PDH_TS_N}× M{PDH_TS_D} TAP (THUMB SCREWS)'),
-        (s(SEAL_D),          f'Ø{SEAL_D} SEAL GROOVE CL · {PDH_SEAL_GROOVE_W}mm WIDE × {PDH_SEAL_GROOVE_DEP}mm DEEP (ADAPTER FACE) · {PDH_SEAL_CS}mm O-RING'),
+        (s(PDH_APERTURE),    f'{fmt_dia(PDH_APERTURE)} LIGHT APERTURE (THRU)'),
+        (s(PDH_DISC_SEAT_D), f'{fmt_dia(PDH_DISC_SEAT_D)} × {PDH_DISC_SEAT_DEP} DISC SEAT (CAMERA FACE)'),
+        (s(PDH_TS_PCD),      f'{fmt_dia(PDH_TS_PCD)} B.C. · {PDH_TS_N}× M{PDH_TS_D} TAP (THUMB SCREWS)'),
+        (s(SEAL_D),          f'{fmt_dia(SEAL_D)} SEAL GROOVE CL · {fmt_mm(PDH_SEAL_GROOVE_W)} WIDE × {fmt_mm(PDH_SEAL_GROOVE_DEP)} DEEP (ADAPTER FACE) · {fmt_mm(PDH_SEAL_CS)} O-RING'),
     ], dirn=-1, step=s(20), fs=4.4)
-    draw_dim_v(axp, cx + r + 16, cy - r, cy + r, f'Ø{PDH_PLATE_OD} OD', right=True, fs=5, offset=12)
-    draw_dim_v(axp, cx + r + 44, cy - s(BOLT_BC / 2), cy + s(BOLT_BC / 2), f'Ø{BOLT_BC} ({BOLT_N}× M6 MOUNT)', right=True, fs=4.6, offset=12)
-    axp.text(cx, cy - r - 108, f'PANEL A — ICP-01 FRONT PLATE\n6061-T6 · Ø{PDH_PLATE_OD} × {PDH_PLATE_T}mm · Ø{PDH_TAPER_BORE} scene taper',
+    draw_dim_v(axp, cx + r + 16, cy - r, cy + r, f'{fmt_dia(PDH_PLATE_OD)} OD', right=True, fs=5, offset=12)
+    draw_dim_v(axp, cx + r + 44, cy - s(BOLT_BC / 2), cy + s(BOLT_BC / 2), f'{fmt_dia(BOLT_BC)} ({BOLT_N}× M6 MOUNT)', right=True, fs=4.6, offset=12)
+    axp.text(cx, cy - r - 108, f'PANEL A — ICP-01 FRONT PLATE\n6061-T6 · {fmt_dia(PDH_PLATE_OD)} × {fmt_mm(PDH_PLATE_T)} · {fmt_dia(PDH_TAPER_BORE)} scene taper',
              ha='center', fontsize=5, style='italic', color='#333')
 
     # ── Panel B: retaining ring (ICP-03) 1:1.5 ──
@@ -163,11 +163,11 @@ def draw_sheet2():
         draw_circle(axr, tx, ty, s2(PDH_TS_D / 2 + 0.5), lw=0.7, color=C_OUT)   # M6 clearance
     draw_cl(axr, rx, ry, s2(PDH_RING_OD / 2) * 1.1)
     dia_stack(axr, rx, ry - s2(PDH_RING_OD / 2), [
-        (s2(PDH_RING_ID), f'Ø{PDH_RING_ID} BORE (clamps disc rim)'),
-        (s2(PDH_TS_PCD),  f'Ø{PDH_TS_PCD} B.C. · {PDH_TS_N}× Ø{PDH_TS_D + 1} CLR'),
-        (s2(PDH_RING_OD), f'Ø{PDH_RING_OD} OD'),
+        (s2(PDH_RING_ID), f'{fmt_dia(PDH_RING_ID)} BORE (clamps disc rim)'),
+        (s2(PDH_TS_PCD),  f'{fmt_dia(PDH_TS_PCD)} B.C. · {fmt_num(PDH_TS_N)}× {fmt_dia(PDH_TS_D + 1)} CLR'),
+        (s2(PDH_RING_OD), f'{fmt_dia(PDH_RING_OD)} OD'),
     ], dirn=-1, step=s2(30), fs=4.6)
-    axr.text(rx, ry - s2(PDH_RING_OD / 2) - 130, f'PANEL B — ICP-03 RETAINING RING (1:1.5)\n6061-T6 · Ø{PDH_RING_OD} × {PDH_RING_T}mm THK',
+    axr.text(rx, ry - s2(PDH_RING_OD / 2) - 130, f'PANEL B — ICP-03 RETAINING RING (1:1.5)\n6061-T6 · {fmt_dia(PDH_RING_OD)} × {fmt_mm(PDH_RING_T)} THK',
              ha='center', fontsize=5, style='italic', color='#333')
 
     # ── Panel C: disc (ICP-02) 2:1 ──
@@ -181,18 +181,18 @@ def draw_sheet2():
     draw_circle(axd, dx, dy, 4.0, lw=0.8, color=C_OUT, fill=True, fc=C_PIN)   # pinhole (enlarged to read)
     draw_cl(axd, dx, dy, s3(PDH_DISC_OD / 2) * 1.15)
     draw_dim_v(axd, dx + s3(PDH_DISC_OD / 2) + 14, dy - s3(PDH_DISC_OD / 2), dy + s3(PDH_DISC_OD / 2),
-               f'Ø{PDH_DISC_OD}', right=True, fs=5, offset=12)
+               f'{fmt_dia(PDH_DISC_OD)}', right=True, fs=5, offset=12)
     leader(axd, dx, dy, dx + s3(PDH_DISC_OD * 0.4), dy - 120, f'Ø{PDH_PINHOLE_D} PINHOLE\n(SS-302 shim, camera face)', fs=5, color=C_DIM, arrow_style='->', ha='left')
-    leader(axd, dx - s3(PDH_CARRIER_CSK_D / 2), dy, dx - s3(PDH_DISC_OD * 0.42), dy + 96, f'Ø{PDH_CARRIER_BORE} BORE · {PDH_CARRIER_CSK}° CSK TO Ø{PDH_CARRIER_CSK_D}\n(scene face; shim bonds on the camera face)', fs=5, color=C_DIM, arrow_style='->', ha='left')
+    leader(axd, dx - s3(PDH_CARRIER_CSK_D / 2), dy, dx - s3(PDH_DISC_OD * 0.42), dy + 96, f'{fmt_dia(PDH_CARRIER_BORE)} BORE · {PDH_CARRIER_CSK}° CSK TO {fmt_dia(PDH_CARRIER_CSK_D)}\n(scene face; shim bonds on the camera face)', fs=5, color=C_DIM, arrow_style='->', ha='left')
     axd.text(dx, dy - s3(PDH_DISC_OD / 2) - 70,
-             f'PANEL C — ICP-02 CARRIER (2:1) · 6061-T6 Ø{PDH_DISC_OD} × {PDH_DISC_T:.0f}mm\nInterchangeable: Ø{PDH_PINHOLE_D} (std) · Ø1.5 (sharper) · Ø3.0 (brighter) · or a Copal/Compur lens board (Sheet 5)',
+             f'PANEL C — ICP-02 CARRIER (2:1) · 6061-T6 {fmt_dia(PDH_DISC_OD)} × {fmt_mm(PDH_DISC_T)}\nInterchangeable: Ø{PDH_PINHOLE_D} (std) · Ø1.5 (sharper) · Ø3.0 (brighter) · or a Copal/Compur lens board (Sheet 5)',
              ha='center', fontsize=5, style='italic', color='#333')
 
     _tol_block(fig, [0.03, 0.125, 0.94, 0.15], [
-        f"Bores: Ø{PDH_DISC_SEAT_D} disc seat H7 (+0.035/0) · Ø{PDH_APERTURE} aperture +0.2/0 · Ø{PDH_RING_ID} ring bore ±0.1",
-        f"PCDs: Ø{BOLT_BC} mount ±0.15 · Ø{PDH_TS_PCD} thumb-screw tap ±0.2 positional · tapped holes ⊥ to face 0.1",
+        f"Bores: {fmt_dia(PDH_DISC_SEAT_D)} disc seat H7 (+0.035/0) · {fmt_dia(PDH_APERTURE)} aperture +0.2/0 · {fmt_dia(PDH_RING_ID)} ring bore ±0.1",
+        f"PCDs: {fmt_dia(BOLT_BC)} mount ±0.15 · {fmt_dia(PDH_TS_PCD)} thumb-screw tap ±0.2 positional · tapped holes ⊥ to face 0.1",
         "Surfaces: mating/seal faces Ra 1.6 · bores Ra 3.2 · others Ra 6.3 · break sharp edges 0.3×45°",
-        f"Datum A = plate camera face · B = Ø{PDH_DISC_SEAT_D} seat axis · finish: black hard-anodize after machining",
+        f"Datum A = plate camera face · B = {fmt_dia(PDH_DISC_SEAT_D)} seat axis · finish: black hard-anodize after machining",
     ])
     tb = fig.add_axes([0.03, 0.02, 0.94, 0.09]); tb.axis('off'); tb.set_xlim(0, 1); tb.set_ylim(0, 1)
     title_block(tb, "SHEET 2 OF 5", drawing_title="PINHOLE DISC HOLDER — FABRICATION",
@@ -283,11 +283,11 @@ def draw_sheet3():
     axsec.plot([xw0 - 80, xp0 + pt + 170], [ry, ry], color=C_CUT_BLUE, lw=0.7, ls=(0, (10, 4, 2, 4)), zorder=1)
     axsec.annotate('', xy=(xw0 - 14, ry), xytext=(xw0 - 84, ry), arrowprops=dict(arrowstyle='-|>', color='#C08000', lw=1.7))
     axsec.text(xw0 - 86, ry + 24, 'LIGHT\n(scene)', fontsize=5, color='#8a5a00', ha='left')
-    leader(axsec, xw0 + wt / 2, ry + sy(PDH_WALL_APT / 2) + 8, xw0 - 30, ry + rad + 8, f'CORRUGATED WALL\nØ{PDH_WALL_APT} CUT', fs=4.8, color=C_DIM, arrow_style='->', ha='right')
-    leader(axsec, xa0 + at / 2, ry + sy(PDH_ADAPT_OD / 2) - 8, xa0 + 46, ry + rad + 22, f'WALL-FRAME ADAPTER (welded)\nØ{PDH_ADAPT_APT} apt · 4× M6 TAP @ Ø{BOLT_BC}', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
+    leader(axsec, xw0 + wt / 2, ry + sy(PDH_WALL_APT / 2) + 8, xw0 - 30, ry + rad + 8, f'CORRUGATED WALL\n{fmt_dia(PDH_WALL_APT)} CUT', fs=4.8, color=C_DIM, arrow_style='->', ha='right')
+    leader(axsec, xa0 + at / 2, ry + sy(PDH_ADAPT_OD / 2) - 8, xa0 + 46, ry + rad + 22, f'WALL-FRAME ADAPTER (welded)\n{fmt_dia(PDH_ADAPT_APT)} apt · 4× M6 TAP @ {fmt_dia(BOLT_BC)}', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
     leader(axsec, xp0 + pt, ry - sy(BOLT_BC / 2), xp0 + pt + 120, ry - rad - 6, f'{BOLT_N}× M6×{PDH_MOUNT_BOLT_L} SHCS + WASHER\n(plate → adapter)', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
     leader(axsec, xp0 + pt + sx(PDH_RING_T), ry + sy(PDH_RING_ID / 2), xp0 + pt + 140, ry + rad - 80, 'RETAINING RING + CARRIER\n(pinhole / lens · swapped from inside)', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
-    leader(axsec, xp0 + pt + sx(PDH_RING_T) + sx(4), ry - sy(PDH_TS_PCD / 2), xp0 + pt + 150, ry - rad + 34, f'{PDH_TS_N}× M{PDH_TS_D} THUMB SCREW\n(ring → plate tap @ Ø{PDH_TS_PCD})', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
+    leader(axsec, xp0 + pt + sx(PDH_RING_T) + sx(4), ry - sy(PDH_TS_PCD / 2), xp0 + pt + 150, ry - rad + 34, f'{PDH_TS_N}× M{PDH_TS_D} THUMB SCREW\n(ring → plate tap @ {fmt_dia(PDH_TS_PCD)})', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
     axsec.text((xw0 + xp0) / 2 + 30, ry - rad - 46, 'SECTION THROUGH THE PINHOLE WALL\n(axial scale exaggerated · scene left → interior right)', ha='center', fontsize=5.5, style='italic', color='#333')
 
     tb = fig.add_axes([0.04, 0.02, 0.92, 0.10]); tb.axis('off'); tb.set_xlim(0, 1); tb.set_ylim(0, 1)
@@ -345,15 +345,15 @@ def draw_sheet4():
     axsec.text(xfe - sx(8), ry + 40, 'SUBJECT', fontsize=6.0, color='#8a5a00', ha='left')
     axsec.text(xre + sx(4), ry + 40, 'FILM', fontsize=6.0, color='#8a5a00', ha='right')
     leader(axsec, bx - sx(3), ry + fr, bx - 150, ry + od + 46, 'BARREL FLANGE —\nseats on the SUBJECT face', fs=5.2, color=C_DIM, arrow_style='->', ha='right')
-    leader(axsec, bx + bt / 2, ry - br + sy(1), bx - 40, ry - od - 34, f'Ø{PDH_LENS_COPAL1} board hole\n(barrel through)', fs=5.2, color=C_DIM, arrow_style='->', ha='right')
+    leader(axsec, bx + bt / 2, ry - br + sy(1), bx - 40, ry - od - 34, f'{fmt_dia(PDH_LENS_COPAL1)} board hole\n(barrel through)', fs=5.2, color=C_DIM, arrow_style='->', ha='right')
     leader(axsec, bx + bt + sx(2), ry + fr, bx + 150, ry + od + 46, 'RETAINING RING — threads on\nfrom the BACK, clamps the board', fs=5.2, color=C_DIM, arrow_style='->', ha='left')
-    leader(axsec, bx + bt / 2, ry - od, bx + 96, ry - od - 52, f"board (Ø{PDH_DISC_OD}) then seats + clamps in the\nholder's Ø{PDH_DISC_SEAT_D} counterbore (Sheets 1/2)", fs=5.0, color=C_DIM, arrow_style='->', ha='left')
+    leader(axsec, bx + bt / 2, ry - od, bx + 96, ry - od - 52, f"board ({fmt_dia(PDH_DISC_OD)}) then seats + clamps in the\nholder's {fmt_dia(PDH_DISC_SEAT_D)} counterbore (Sheets 1/2)", fs=5.0, color=C_DIM, arrow_style='->', ha='left')
     axsec.text((xfe + xre) / 2, ry - od - 84, 'LENS CROSS-SECTION (Copal 1 shown · straight barrel · flange + retaining ring clamp the board)', ha='center', fontsize=6.0, style='italic', color='#333')
     axsec.text((xfe + xre) / 2, ry - od - 108, 'FRONT / REAR ELEMENT = the glass lens elements at the ends of the barrel', ha='center', fontsize=5.2, color='#555')
 
     tb = fig.add_axes([0.04, 0.02, 0.92, 0.11]); tb.axis('off'); tb.set_xlim(0, 1); tb.set_ylim(0, 1)
     title_block(tb, "SHEET 4 OF 5", drawing_title="PINHOLE DISC HOLDER — COPAL/COMPUR LENS MOUNT",
-                subtitle=f"How the shutter fixes to the Ø{PDH_DISC_OD} lens board (board fab on Sheet 5)", scale_note="AXIAL SCALE EXAGGERATED", doc_id="TBS-PDH-04", height=0.82)
+                subtitle=f"How the shutter fixes to the {fmt_dia(PDH_DISC_OD)} lens board (board fab on Sheet 5)", scale_note="AXIAL SCALE EXAGGERATED", doc_id="TBS-PDH-04", height=0.82)
     out = os.path.join(DIAGRAMS_DIR, 'pinhole-disc-holder-sheet4.png')
     fig.savefig(out, dpi=DIAGRAM_DPI, bbox_inches='tight', facecolor='white'); plt.close(fig)
     print(f"  → {out}  Done.")
@@ -386,11 +386,11 @@ def draw_sheet5():
         axa.plot([tx, tx], [ty - s(6), ty + s(6)], color=C_OUT, lw=0.4)
     draw_cl(axa, cx, cy, r * 1.12)
     dia_stack(axa, cx, cy - r, [
-        (s(PDH_ADAPT_APT), f'Ø{PDH_ADAPT_APT} APERTURE'),
-        (s(BOLT_BC),       f'Ø{BOLT_BC} B.C. · {BOLT_N}× M6 TAP'),
-        (s(PDH_ADAPT_OD),  f'Ø{PDH_ADAPT_OD} OD'),
+        (s(PDH_ADAPT_APT), f'{fmt_dia(PDH_ADAPT_APT)} APERTURE'),
+        (s(BOLT_BC),       f'{fmt_dia(BOLT_BC)} B.C. · {BOLT_N}× M6 TAP'),
+        (s(PDH_ADAPT_OD),  f'{fmt_dia(PDH_ADAPT_OD)} OD'),
     ], dirn=-1, step=s(22), fs=4.6)
-    axa.text(cx, cy - r - 88, f'PANEL A — WALL-FRAME ADAPTER (1:2)\nS275 steel · Ø{PDH_ADAPT_OD} × {PDH_ADAPT_T}mm · welded to the corrugation',
+    axa.text(cx, cy - r - 88, f'PANEL A — WALL-FRAME ADAPTER (1:2)\nS275 steel · {fmt_dia(PDH_ADAPT_OD)} × {fmt_mm(PDH_ADAPT_T)} · welded to the corrugation',
              ha='center', fontsize=5, style='italic', color='#333')
 
     # ── Panel B: lens board front view (Ø80) — ONE real drilled hole (Copal 1 shown) + alternates ──
@@ -403,23 +403,23 @@ def draw_sheet5():
     draw_circle(axl, cx, cy, s(PDH_LENS_COPAL0 / 2), lw=LW_THIN, color=C_HID, ls='--')                       # alt: Copal 0
     draw_circle(axl, cx, cy, s(PDH_LENS_COPAL3 / 2), lw=LW_THIN, color=C_HID, ls='--')                       # alt: Copal 3
     draw_cl(axl, cx, cy, s(PDH_DISC_OD / 2) * 1.15)
-    draw_dim_v(axl, cx + s(PDH_DISC_OD / 2) + 16, cy - s(PDH_DISC_OD / 2), cy + s(PDH_DISC_OD / 2), f'Ø{PDH_DISC_OD} CARRIER', right=True, fs=5, offset=12)
+    draw_dim_v(axl, cx + s(PDH_DISC_OD / 2) + 16, cy - s(PDH_DISC_OD / 2), cy + s(PDH_DISC_OD / 2), f'{fmt_dia(PDH_DISC_OD)} CARRIER', right=True, fs=5, offset=12)
     dia_stack(axl, cx, cy - s(PDH_DISC_OD / 2), [
-        (s(PDH_LENS_COPAL0), f'Ø{PDH_LENS_COPAL0} COPAL 0'),
-        (s(PDH_LENS_COPAL1), f'Ø{PDH_LENS_COPAL1} COPAL 1 (shown)'),
-        (s(PDH_LENS_COPAL3), f'Ø{PDH_LENS_COPAL3} COPAL 3'),
+        (s(PDH_LENS_COPAL0), f'{fmt_dia(PDH_LENS_COPAL0)} COPAL 0'),
+        (s(PDH_LENS_COPAL1), f'{fmt_dia(PDH_LENS_COPAL1)} COPAL 1 (shown)'),
+        (s(PDH_LENS_COPAL3), f'{fmt_dia(PDH_LENS_COPAL3)} COPAL 3'),
     ], dirn=-1, step=s(19), fs=4.4)
-    axl.text(cx, cy - s(PDH_DISC_OD / 2) - 122, f'PANEL B — LENS BOARD (1:0.9) · drill ONE hole to suit the shutter\n6061-T6 Ø{PDH_DISC_OD} × {PDH_DISC_T:.0f}mm — same carrier envelope as a pinhole board (fills the seat)',
+    axl.text(cx, cy - s(PDH_DISC_OD / 2) - 122, f'PANEL B — LENS BOARD (1:0.9) · drill ONE hole to suit the shutter\n6061-T6 {fmt_dia(PDH_DISC_OD)} × {fmt_mm(PDH_DISC_T)} — same carrier envelope as a pinhole board (fills the seat)',
              ha='center', fontsize=5, style='italic', color='#333')
 
     _tol_block(fig, [0.04, 0.125, 0.92, 0.15], [
-        f"PCD: Ø{BOLT_BC} adapter M6 tap ±0.15 positional (matches the front plate) · tapped holes ⊥ to face 0.1",
+        f"PCD: {fmt_dia(BOLT_BC)} adapter M6 tap ±0.15 positional (matches the front plate) · tapped holes ⊥ to face 0.1",
         "Surfaces: mating faces Ra 1.6 · bores Ra 3.2 · others Ra 6.3 · break sharp edges 0.3×45°",
         "Finish: black hard-anodize (Al) after machining",
     ])
     tb = fig.add_axes([0.04, 0.02, 0.92, 0.09]); tb.axis('off'); tb.set_xlim(0, 1); tb.set_ylim(0, 1)
     title_block(tb, "SHEET 5 OF 5", drawing_title="PINHOLE DISC HOLDER — FABRICATION: ADAPTER & LENS BOARD",
-                subtitle=f"Wall-frame adapter (Ø{PDH_ADAPT_OD} S275) · Ø{PDH_DISC_OD} lens board (Copal 0/1/3 hole options)",
+                subtitle=f"Wall-frame adapter ({fmt_dia(PDH_ADAPT_OD)} S275) · {fmt_dia(PDH_DISC_OD)} lens board (Copal 0/1/3 hole options)",
                 scale_note="A 1:2 · B 1:0.9", doc_id="TBS-PDH-05", height=0.82)
     out = os.path.join(DIAGRAMS_DIR, 'pinhole-disc-holder-sheet5.png')
     fig.savefig(out, dpi=DIAGRAM_DPI, bbox_inches='tight', facecolor='white'); plt.close(fig)

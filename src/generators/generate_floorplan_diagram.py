@@ -35,7 +35,7 @@ from matplotlib.patches import Rectangle, Circle
 import matplotlib.patches
 
 from tbs_constants import *
-from tbs_drawing import draw_dim_h, draw_dim_v, draw_legend, leader
+from tbs_drawing import draw_dim_h, draw_dim_v, draw_legend, leader, fmt_mm, fmt_dia, fmt_num
 
 # ── Palette (local overrides removed — equipment colors + BG/FONT from tbs_constants) ──
 C_RAIL        = "#5A3E00"
@@ -85,7 +85,7 @@ def floor_plan():
     ax.add_patch(Rectangle((0, 0), ZONE_L_END, C_WID,
                             fc=C_ZONE_L, ec="none", zorder=1))
     ax.text(0, C_WID*1.06,
-            f"LEFT END ZONE\nX=0–{ZONE_L_END}mm\n(shadow-free,\nall depths)",
+            f"LEFT END ZONE\nX=0–{fmt_mm(ZONE_L_END)}\n(shadow-free,\nall depths)",
             color="#C07030", fontsize=6.5, ha="center", va="center",
             **FONT, alpha=0.7, fontweight="bold", zorder=2)
 
@@ -93,7 +93,7 @@ def floor_plan():
     ax.add_patch(Rectangle((ZONE_L_END, 0), ZONE_R_START - ZONE_L_END, C_WID,
                             fc=C_ZONE_OPT, ec="none", zorder=1))
     ax.text((ZONE_L_END + ZONE_R_START)/2, C_WID*1.06,
-            f"OPTICAL ZONE  (X={ZONE_L_END}–{ZONE_R_START}mm) FILM PLANE RAILS ONLY — FLOOR CLEAR",
+            f"OPTICAL ZONE  (X={ZONE_L_END}–{fmt_mm(ZONE_R_START)}) FILM PLANE RAILS ONLY — FLOOR CLEAR",
             color="#4A8040", fontsize=8, ha="center", va="center",
             **FONT, alpha=0.45, fontweight="bold", zorder=2)
 
@@ -101,7 +101,7 @@ def floor_plan():
     ax.add_patch(Rectangle((ZONE_R_START, 0), C_LEN - ZONE_R_START, C_WID,
                             fc=C_ZONE_R, ec="none", zorder=1))
     ax.text(ZONE_R_START + (C_LEN - ZONE_R_START)/2, C_WID*1.06,
-            f"RIGHT END ZONE\nX={ZONE_R_START}–{C_LEN}mm\n(shadow-free,\nall depths)",
+            f"RIGHT END ZONE\nX={ZONE_R_START}–{fmt_mm(C_LEN)}\n(shadow-free,\nall depths)",
             color="#3060A0", fontsize=6.5, ha="center", va="center",
             **FONT, alpha=0.7, fontweight="bold", zorder=2)
 
@@ -149,7 +149,7 @@ def floor_plan():
             color=C_RAIL, lw=2.5, zorder=5)
     ax.plot([RAIL_X_L, RAIL_X_L], [FP_Y_MIN, FP_Y + RAIL_W], color=C_RAIL, lw=2.0, zorder=5)
     ax.plot([RAIL_X_R, RAIL_X_R], [FP_Y_MIN, FP_Y + RAIL_W], color=C_RAIL, lw=2.0, zorder=5)
-    ax.text(RAIL_X_R + 80, FP_Y, f"FILM PLANE RAILS\n(X={RAIL_X_L}–{RAIL_X_R}mm)",
+    ax.text(RAIL_X_R + 80, FP_Y, f"FILM PLANE RAILS\n(X={RAIL_X_L}–{fmt_mm(RAIL_X_R)})",
             color=C_RAIL, fontsize=6.5, ha="left", va="center", **FONT)
 
     # ── Film fabric / muslin ──────────────────────────────────────────────────
@@ -158,19 +158,19 @@ def floor_plan():
     for hx in np.arange(FP_X_L + 100, FP_X_R, 200):
         ax.plot([hx, hx + 60], [FP_Y, FP_Y], color=C_FILM, lw=1.5, zorder=5, alpha=0.5)
     ax.text(PH_X, FP_Y + 30,
-            f"IMAGE PLANE / FILM FABRIC  ({FP_W}×{FP_H}mm frame; muslin cut {MUSLIN_CUT_W}×{MUSLIN_CUT_H})  Y={FP_Y}mm",
+            f"IMAGE PLANE / FILM FABRIC  ({fmt_num(FP_W)}×{fmt_mm(FP_H)} frame; muslin cut {MUSLIN_CUT_W}×{MUSLIN_CUT_H})  Y={fmt_mm(FP_Y)}",
             color=C_FILM, fontsize=7, ha="center", va="bottom", **FONT, backgroundcolor=BG)
 
     # ── Pinhole ───────────────────────────────────────────────────────────────
     penetration(ax, PH_X, 0, r=80, col=C_PINHOLE,
-                label=f"PINHOLE X={PH_X}mm Ø{PH_D}mm",
+                label=f"PINHOLE X={fmt_mm(PH_X)} Ø{PH_D}",
                 label_offset=(0, -135))
 
     # Optical axis arrow
     ax.annotate("", xy=(PH_X, FP_Y - 40), xytext=(PH_X, 80),
                 arrowprops=dict(arrowstyle="->", color=C_OPT, lw=1.5,
                                 mutation_scale=10, ls="--"))
-    ax.text(PH_X + 50, C_WID/2 + 250, f"OPTICAL AXIS\n{C_WID}mm",
+    ax.text(PH_X + 50, C_WID/2 + 250, f"OPTICAL AXIS\n{fmt_mm(C_WID)}",
             color=C_OPT, fontsize=7, ha="left", va="center", **FONT)
 
     # ── LEFT END ZONE — equipment ─────────────────────────────────────────────
@@ -186,14 +186,14 @@ def floor_plan():
         fc="#FFE8D0", ec=C_PINHOLE, lw=1.2, alpha=0.6, zorder=5)
     ax.add_patch(drum_fp)
     ax.text(DRUM_R - 160, DRUM_FP_CY,
-            f"DRUM\nfootprint\nØ{DRUM_D}mm",
+            f"DRUM\nfootprint\n{fmt_dia(DRUM_D)}mm",
             color=C_PINHOLE, fontsize=5.5, ha="left", va="center", **FONT, zorder=6)
     penetration(ax, 0, DRUM_FP_CY, r=80,
                 col=C_PINHOLE, label="DRUM\nINLET", label_offset=(-180, -30))
 
     # Evap duct penetration — cooler is external (rev 7)
     penetration(ax, EVAP_DUCT_X, 0, r=EVAP_DUCT_D / 2, col=C_EVAP,
-                label=f"EVAP DUCT\nØ{EVAP_DUCT_D}\n(EXT. COOLER)",
+                label=f"EVAP DUCT\n{fmt_dia(EVAP_DUCT_D)}\n(EXT. COOLER)",
                 label_offset=(0, EVAP_DUCT_D / 2 + 60))
 
     # ── PINHOLE WALL (Y=0 face) — wall-mounted items ──────────────────────────
@@ -386,7 +386,7 @@ def floor_plan():
         alpha=0.4, zorder=2))
     ax.text((WALKWAY_NEAR_WIDE_X_L + WALKWAY_NEAR_WIDE_X_R) / 2,
             NY + W + WIDE_EXTRA / 2,
-            f"WIDENED\n{WALKWAY_NEAR_WIDE_W}mm",
+            f"WIDENED\n{fmt_mm(WALKWAY_NEAR_WIDE_W)}",
             color="#448844", fontsize=5, ha="center", va="center",
             fontweight="bold", **FONT, zorder=5)
 
@@ -404,30 +404,30 @@ def floor_plan():
     # Label the walkway
     ax.text(WALKWAY_RIGHT_X + WALKWAY_W / 2,
             C_WID / 2,
-            f"WALKWAY {WALKWAY_W}mm",
+            f"WALKWAY {fmt_mm(WALKWAY_W)}",
             color=C_DIM, fontsize=5.5, ha="center", va="center",
             rotation=0, **FONT, backgroundcolor=BG, alpha=0.8, zorder=5)
     ax.text((PROC_TRAY_X_L + PROC_TRAY_X_R) / 2,
             WALKWAY_FAR_YD + WALKWAY_W / 2,
-            f"WALKWAY  {WALKWAY_W}mm  (REMOVABLE GRATED · {WALKWAY_H}mm DECK HEIGHT)",
+            f"WALKWAY  {fmt_mm(WALKWAY_W)}  (REMOVABLE GRATED · {fmt_mm(WALKWAY_H)} DECK HEIGHT)",
             color=C_DIM, fontsize=5.5, ha="center", va="center", backgroundcolor=BG,
             **FONT, alpha=0.8, zorder=5)
 
     # ── Dimension annotations ─────────────────────────────────────────────────
-    draw_dim_h(ax, 0, C_LEN, C_WID + 300, f"{C_LEN}mm  ({C_LEN/304.8:.1f}ft)  INTERIOR LENGTH", offset=25, font=FONT)
+    draw_dim_h(ax, 0, C_LEN, C_WID + 300, f"{fmt_mm(C_LEN)}  ({C_LEN/304.8:.1f}ft)  INTERIOR LENGTH", offset=25, font=FONT)
     draw_dim_v(ax, C_LEN + 200, 0, C_WID,
-          f"{C_WID}mm\nINTERIOR\nWIDTH\n(=FOCAL\nLENGTH)", offset=55, right=True, font=FONT)
-    draw_dim_h(ax, 0, ZONE_L_END, -PAD_B + 600, f"{ZONE_L_END}mm\nLEFT ZONE", offset=25, fs=6, font=FONT)
-    draw_dim_h(ax, ZONE_L_END, ZONE_R_START, -PAD_B + 600, f"{ZONE_R_START-ZONE_L_END}mm OPTICAL ZONE", offset=25, fs=6, font=FONT)
-    draw_dim_h(ax, ZONE_R_START, C_LEN, -PAD_B + 600, f"{C_LEN-ZONE_R_START}mm RIGHT ZONE", offset=25, fs=6, font=FONT)
-    draw_dim_h(ax, FP_X_L, FP_X_R, C_WID + 200, f"{FP_W}mm  FILM PLANE WIDTH", offset=25, fs=6, font=FONT)
-    draw_dim_v(ax, PAD_L + 100, 0, FP_Y+100, f"Y={FP_Y}mm\nFILM PLANE\nDEPTH", offset=25, fs=6, right=True, font=FONT)
+          f"{fmt_mm(C_WID)}\nINTERIOR\nWIDTH\n(=FOCAL\nLENGTH)", offset=55, right=True, font=FONT)
+    draw_dim_h(ax, 0, ZONE_L_END, -PAD_B + 600, f"{fmt_mm(ZONE_L_END)}\nLEFT ZONE", offset=25, fs=6, font=FONT)
+    draw_dim_h(ax, ZONE_L_END, ZONE_R_START, -PAD_B + 600, f"{fmt_mm(ZONE_R_START-ZONE_L_END)} OPTICAL ZONE", offset=25, fs=6, font=FONT)
+    draw_dim_h(ax, ZONE_R_START, C_LEN, -PAD_B + 600, f"{fmt_mm(C_LEN-ZONE_R_START)} RIGHT ZONE", offset=25, fs=6, font=FONT)
+    draw_dim_h(ax, FP_X_L, FP_X_R, C_WID + 200, f"{fmt_mm(FP_W)}  FILM PLANE WIDTH", offset=25, fs=6, font=FONT)
+    draw_dim_v(ax, PAD_L + 100, 0, FP_Y+100, f"Y={fmt_mm(FP_Y)}\nFILM PLANE\nDEPTH", offset=25, fs=6, right=True, font=FONT)
 
     # ── Shadow-free proof callout ─────────────────────────────────────────────
 #     proof_x = C_LEN/2
 #     ax.text(proof_x, -PAD_B + 80,
-#             f"SHADOW-FREE PROOF:  cone left ≥ {FP_X_L}mm at all Y  ✓     "
-#             f"cone right ≤ {FP_X_R}mm at all Y  ✓     "
+#             f"SHADOW-FREE PROOF:  cone left ≥ {fmt_mm(FP_X_L)} at all Y  ✓     "
+#             f"cone right ≤ {fmt_mm(FP_X_R)} at all Y  ✓     "
 #             "pinhole wall Y=0: outside cone ✓",
 #             color="#204020", fontsize=6.5, ha="center", va="bottom",
 #             **FONT, style="italic",
@@ -445,12 +445,12 @@ def floor_plan():
         (C_BATT,  "Battery bank (slim 120mm)"),
         (C_WOOD,  "Chemistry prep shelf (fold-down, shown deployed)"),
         (C_PUMP,  "Equipment panel (pumps+filters, IBC corridor)"),
-        (C_FILM,      f"Muslin image plane ({FP_W}×{FP_H}mm)"),
-        (C_PINHOLE,   f"Pinhole Ø{PH_D}mm"),
+        (C_FILM,      f"Muslin image plane ({fmt_num(FP_W)}×{fmt_mm(FP_H)})"),
+        (C_PINHOLE,   f"Pinhole Ø{PH_D}"),
         (C_OPT,       f"Optical axis ({PH_F:,.0f}mm focal length)"),
         (C_PINHOLE,   "Revolving light-trap drum"),
         (C_PROC_ZONE, "Processing tray (304 SS, 50mm rim)"),
-        ("#D0C8B8",   f"Perimeter walkway ({WALKWAY_W}mm, removable grated)"),
+        ("#D0C8B8",   f"Perimeter walkway ({fmt_mm(WALKWAY_W)}, removable grated)"),
         (C_ALUM,     "Ext power panel (penetration box, exterior)"),
     ], 0, leg_y_top, cols=3, col_w=1900, font=FONT, zorder=8)
 
@@ -462,7 +462,7 @@ def floor_plan():
     NOTE_NY = DRUM_CY   # 1181 — light-lock Yd center
     leader(ax, RAIL_X_L, NOTE_NY, NOTE_NX + 400, NOTE_NY - 380,
            f"FILM LEFT RAIL CONTINUOUS — full travel\n"
-           f"Drum offset to X={DRUM_CX}mm via the panel bay\n— clears the X={RAIL_X_L}mm rail",
+           f"Drum offset to X={fmt_mm(DRUM_CX)} via the panel bay\n— clears the X={fmt_mm(RAIL_X_L)} rail",
            fs=6.0, color="#7A3A00", ha="right", va="bottom", arrow_style="->", lw=1.0,
            zorder=10, font={**FONT, "fontweight": "bold"},
            bbox=dict(boxstyle="round,pad=0.3", fc="#FFFBE6", ec="#7A3A00", lw=0.9))
@@ -489,7 +489,7 @@ def floor_plan():
     LW_NOTE_X = -PAD_L + 120
     leader(ax, LXR, LW_MID_Y, LW_NOTE_X + 400, LW_MID_Y + 200,
            f"LEFT WALKWAY — REMOVABLE LIFT-OUT\n"
-           f"X={WALKWAY_LEFT_X}–{int(LXR)}mm\n"
+           f"X={WALKWAY_LEFT_X}–{fmt_mm(LXR)}\n"
            "Remove for transport (panel+drum swing 56°)",
            fs=6.0, color="#204820", ha="right", va="bottom", arrow_style="->", lw=1.0,
            zorder=14, font={**FONT, "fontweight": "bold"},
@@ -509,7 +509,7 @@ def floor_plan():
                                 linestyle="-", mutation_scale=12),
                 zorder=15)
     ax.text(EGRESS_ARROW_X, EGRESS_MID_Y + 90,
-            f"EGRESS PATH — {EGRESS_GAP}mm CLEAR (FULL WIDTH)",
+            f"EGRESS PATH — {fmt_mm(EGRESS_GAP)} CLEAR (FULL WIDTH)",
             color="#20A020", fontsize=6.5, ha="center", va="bottom",
             fontweight="bold", **FONT, zorder=10)
 

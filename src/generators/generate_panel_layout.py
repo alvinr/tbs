@@ -44,7 +44,7 @@ from tbs_constants import C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, C_PIPE_FIT
 from tbs_constants import C_OUT, C_DIM, C_STEEL, DIAGRAMS_DIR, PUMP_PIPE_OD, PUMP_PIPE_WALL, EQPANEL_X, EQPANEL_H, DIAGRAM_DPI, FONT, C_WALL
 from tbs_constants import PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR
 from tbs_constants import BB_OD, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z, PWP_SV01_X, PWP_SV01_Z, PWP_SROW_Z0, PWP_SV02_Z, PWP_DV02_Z, PWP_ACC2_X, PWP_ACC2_Z0, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path as _tbs_pipe_path, valve_ball, valve_3way, valve_check
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path as _tbs_pipe_path, valve_ball, valve_3way, valve_check, fmt_mm, fmt_dia, fmt_num
 import sys as _sys
 _sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
 import generate_corridor_water_panel as cwp   # corridor-panel geometry — single source for the side-section (was hard-coded + stale)
@@ -108,7 +108,7 @@ R_PORT_OUT = R_COL - PORT_HALF       # 145 — left (outlet/discharge)
 PUMP_COL_C    = cwp.CTR_Y - PANEL_YD      # 135 — pump-column center (3D Yd1181)
 CORR_PORT_IN  = cwp.PIY - PANEL_YD        # 71.5 — IN port TIP (Shurflo 2088-554-144: 127mm across the tips)
 CORR_PORT_OUT = cwp.POY - PANEL_YD        # 198.5 — OUT port TIP
-LANE_IN  = cwp.PORT_TURN_YD_IN - PANEL_YD    # 34 — near-board suction riser lane (adapter + turn elbow off the IN tip)
+LANE_IN  = cwp.PORT_TURN_YD_IN - PANEL_YD    # near-board suction riser lane (adapter + turn elbow off the IN tip)
 LANE_OUT = cwp.PORT_TURN_YD_OUT - PANEL_YD   # 237 — far-board discharge riser lane
 
 # Pump body bases (panel-Z = 3D AFF − 200):
@@ -306,7 +306,7 @@ def draw_corridor_panel():
 
     # Panel label (near top)
     ax.text(sx(PANEL_W / 2), sz(PANEL_H - 30),
-            f"18mm EXTERIOR PLY\n{PANEL_W}mm x {PANEL_H}mm",
+            f"18mm EXTERIOR PLY\n{fmt_mm(PANEL_W)} x {fmt_mm(PANEL_H)}",
             ha="center", va="top",
             fontsize=5.5, color=C_PLY_EC, zorder=4, **FONT)
 
@@ -338,7 +338,7 @@ def draw_corridor_panel():
             "ACC-01", ha="center", va="center",
             fontsize=7, color="white", fontweight="bold", zorder=8, **FONT)
     ax.text(sx(ACC_YD), sz(ACC_Z + ACC_LEN / 2 - 16),
-            f"Ø{ACC_OD:.0f}", ha="center", va="center",
+            f"{fmt_dia(ACC_OD)}", ha="center", va="center",
             fontsize=5, color="white", zorder=8, **FONT)
     for y0 in (ACC_YD - ACC_OD / 2 - ACC_PORT_L, ACC_YD + ACC_OD / 2):
         rect(y0, ACC_PORT_Z - PIPE_OD / 2, ACC_PORT_L, PIPE_OD, C_PIPE_FILL, C_PIPE_EC, lw=0.5, zorder=Z_DISCH + 2)
@@ -450,18 +450,18 @@ def draw_corridor_panel():
 
     # ── DIMENSIONS ──────────────────────────────────────────────────
     draw_dim_h(ax, sx(0), sx(PANEL_W), sz(-50),
-               f"{PANEL_W}mm", offset=4.8, fs=6, color=C_DIM, font=FONT)
+               f"{fmt_mm(PANEL_W)}", offset=4.8, fs=6, color=C_DIM, font=FONT)
     _p1z = P01_Z + PORT_ZOFF
     draw_dim_h(ax, sx(CORR_PORT_IN), sx(CORR_PORT_OUT), sz(P01_Z + PUMP_H + 40),
-               f"{CORR_PORT_OUT - CORR_PORT_IN:.0f}mm PORT TIPS", offset=3.2, fs=5, color=C_DIM, font=FONT)
+               f"{fmt_mm(CORR_PORT_OUT - CORR_PORT_IN)} PORT TIPS", offset=3.2, fs=5, color=C_DIM, font=FONT)
     draw_dim_h(ax, sx(LANE_IN), sx(CORR_PORT_IN), sz(_p1z - 45),
-               f"{CORR_PORT_IN - LANE_IN:.1f}mm", offset=3.0, fs=4.4, color=C_DIM, above=False, font=FONT)
+               f"≈{round(CORR_PORT_IN - LANE_IN)}mm", offset=3.0, fs=4.4, color=C_DIM, above=False, font=FONT)   # adapter + elbow stack (fittings set it)
     draw_dim_v(ax, sx(PUMP_COL_C + PUMP_W / 2 + 15),
                sz(P05_Z), sz(P05_Z + PUMP_H),
-               f"{PUMP_H:.0f}mm", offset=4.8, fs=5.5, color=C_DIM,
+               f"{fmt_mm(PUMP_H)}", offset=4.8, fs=5.5, color=C_DIM,
                right=True, font=FONT)
     draw_dim_v(ax, sx(-30), sz(0), sz(PANEL_H),
-               f"{PANEL_H}mm", offset=8.0, fs=7, color=C_DIM,
+               f"{fmt_mm(PANEL_H)}", offset=8.0, fs=7, color=C_DIM,
                right=False, font=FONT)
     ax.text(sx(PANEL_W + 30), sz(0),
             f"Z={PANEL_Z_AFF}\nAFF", ha="left", va="center",
@@ -472,18 +472,18 @@ def draw_corridor_panel():
            sx(PUMP_COL_C - PUMP_W / 2), sz(P04_Z + PUMP_H / 2),
            sx(X_SHOW_L + 10), sz(P04_Z + PUMP_H / 2 + 120),
            f"Shurflo 2088-554-144\n12V · 3.5 GPM · 45 PSI\n1/2\"-14 NPSM ports,\n"
-           f"{cwp.PUMP_YD_SPAN:.0f}mm across the tips",
+           f"{fmt_mm(cwp.PUMP_YD_SPAN)} across the tips",
            fs=5.5, color=C_PUMP_EC, font=FONT)
     leader(ax,
            sx(ACC_YD - ACC_OD / 2), sz(ACC_Z + ACC_LEN / 2),
            sx(ACC_YD - 200), sz(ACC_Z + ACC_LEN / 2 + 60),
-           f"ACC-01: 0.75L ACCUM.\nØ{ACC_OD:.0f} × {ACC_LEN}mm",
+           f"ACC-01: 0.75L ACCUM.\n{fmt_dia(ACC_OD)} × {fmt_mm(ACC_LEN)}",
            fs=5.5, color=C_BLUE_EC, font=FONT)
     max_depth = PUMP_D
     leader(ax,
            sx(PUMP_COL_C), sz(PANEL_H + 10),
            sx(X_SHOW_L + 50), sz(PANEL_H + 40),
-           f"MAX PROTRUSION: {max_depth}mm\nFROM PANEL FACE (in -X)",
+           f"MAX PROTRUSION: {fmt_mm(max_depth)}\nFROM PANEL FACE (in -X)",
            fs=5.5, color=C_NEW, font=FONT)
 
     # ── CROSS-SECTION STRIP ─────────────────────────────────────────
@@ -494,12 +494,12 @@ def draw_corridor_panel():
         "CORRIDOR PLUMBING PANEL — IBC PLUMBING CORRIDOR:",
         f"1. Panel: 18mm exterior ply spanning corridor Yd={PANEL_YD}-{PANEL_YD + PANEL_W} (270mm).",
         f"2. Panel face at X={PANEL_WALL_X}, equipment protrudes toward open end (-X direction).",
-        f"3. Panel height: Z={PANEL_Z_AFF}-{PANEL_Z_AFF + PANEL_H}mm AFF ({PANEL_H}mm).",
+        f"3. Panel height: Z={PANEL_Z_AFF}-{fmt_mm(PANEL_Z_AFF + PANEL_H)} AFF ({fmt_mm(PANEL_H)}).",
         "4. SINGLE vertical pump column (bottom→top): ACC-01, P-01 (Blue supply),"
         " P-02 (Brown recycle), P-05 (Brown drain), P-03 (Waste drain).",
         "5. ACC-01: 0.75L bladder accumulator on the Blue supply, dead-leg below P-01.",
         "6. Each IN port (−Yd) takes a ½\" FNPT×slip adapter + elbow onto the near-board riser lane"
-        f" (Yd{cwp.PORT_TURN_YD_IN:.0f}); each OUT (+Yd) onto the far-board lane (Yd{cwp.PORT_TURN_YD_OUT:.0f})."
+        f" (Yd{fmt_num(cwp.PORT_TURN_YD_IN)}); each OUT (+Yd) onto the far-board lane (Yd{fmt_num(cwp.PORT_TURN_YD_OUT)})."
         " Runs are drawn to their first leg along X: ⊙ = toward the walkway (−X), ⊗ = behind the panel (+X)."
         " The suction risers share the near lane at different X depths, so full routes are on Spine Views A/B.",
         "7. BV-01 (P-01 suction), BV-02 (P-05 suction), BV-03 (P-02 suction),"
@@ -507,10 +507,10 @@ def draw_corridor_panel():
         "8. P-02 pulls IBC-3 (Brown buffer) and discharges to ACC-02 (recycle-spray damper"
         " on the pinhole-wall skid) → BV-05 → spray bar.",
         "9. The tray-drain skid (P-04 · SV-02 · DV-02) is on the PINHOLE WALL panel, not here.",
-        f"10. Max protrusion: {max_depth}mm. The filter train + tray-drain skid are on the PINHOLE WALL panel.",
+        f"10. Max protrusion: {fmt_mm(max_depth)}. The filter train + tray-drain skid are on the PINHOLE WALL panel.",
         "11. PIPE: 1/2\" PVC Sch-40 pump runs (solvent-weld) + threaded transitions at components; a braided flex"
         " jumper (gold; dashed where hidden behind the pump) on the first straight leg after each port turn."
-        f" Pumps + ACC cam-clamp to a {cwp.EQT:.0f}mm ply shirt; 4-bolt brackets.",
+        f" Pumps + ACC cam-clamp to a {fmt_mm(cwp.EQT)} ply shirt; 4-bolt brackets.",
         f"12. Pump-base Z (AFF): ACC-01 {cwp.ACC_Z0} · P-01 {cwp.PSTACK['P-01']} · P-02 {cwp.PSTACK['P-04']}"
         f" · P-05 {cwp.PSTACK['P-05']} · P-03 {cwp.PSTACK['P-03']}.",
     ]
@@ -698,11 +698,11 @@ def draw_pinhole_panel():
     ax_p.add_patch(mpatches.Polygon([(pwx(x), pwz(z)) for x, z in outline], closed=True, fc=C_PLY,
                                     ec=C_PLY_EC, lw=2.0, zorder=3, alpha=0.5))
     leader(ax_p, pwx(BD_XR - nbw / 2), pwz(BD_ZB + nbh / 2), pwx(BD_XR) - 60, pwz(BD_ZB + 330),
-           f"{nbw}×{nbh}mm notch\n(rail end flange)", fs=5.5, color=C_PLY_EC, ha="right", va="center", font=FONT)
+           f"{fmt_num(nbw)}×{fmt_mm(nbh)} notch\n(rail end flange)", fs=5.5, color=C_PLY_EC, ha="right", va="center", font=FONT)
     leader(ax_p, pwx(BD_XR - ntw / 2), pwz(BD_ZT - nth / 2), pwx(BD_XR) - 60, pwz(BD_ZT - nth - 120),
-           f"{ntw}×{nth}mm notch\n(rail saddle plate)", fs=5.5, color=C_PLY_EC, ha="right", va="center", font=FONT)
+           f"{fmt_num(ntw)}×{fmt_mm(nth)} notch\n(rail saddle plate)", fs=5.5, color=C_PLY_EC, ha="right", va="center", font=FONT)
     pw_text(4470, 2255,
-            f"{BD_XR - BD_XL} × {BD_ZT - BD_ZB}mm\n18mm EXTERIOR PLY\n(pinhole wall)",
+            f"{fmt_num(BD_XR - BD_XL)} × {fmt_mm(BD_ZT - BD_ZB)}\n18mm EXTERIOR PLY\n(pinhole wall)",
             ha="center", va="center", fontsize=6.5, color=C_PLY_EC, zorder=4)
 
     # ── Filter geometry (Big Blue 4.5×20: head block + Ø184 sump below) ────
@@ -864,12 +864,12 @@ def draw_pinhole_panel():
 
     # ── DIMENSIONS ──────────────────────────────────────────────────
     draw_dim_h(ax_p, pwx(BD_XR), pwx(BD_XL), pwz(BD_ZB - 50),
-               f"{BD_XR - BD_XL}mm", offset=10, fs=7, color=C_DIM, font=FONT)
+               f"{fmt_mm(BD_XR - BD_XL)}", offset=10, fs=7, color=C_DIM, font=FONT)
     draw_dim_v(ax_p, pwx(BD_XL) + 40, pwz(BD_ZB), pwz(BD_ZT),
-               f"{BD_ZT - BD_ZB}mm", offset=12, fs=7, color=C_DIM,
+               f"{fmt_mm(BD_ZT - BD_ZB)}", offset=12, fs=7, color=C_DIM,
                right=True, font=FONT)
     ax_p.text(pwx(F3_CX) + 90, pwz(HEAD_Z) + 20,
-              f"FILTER HEAD\nZ={int(HEAD_Z)}mm AFF", ha="left", va="bottom",
+              f"FILTER HEAD\nZ={fmt_mm(HEAD_Z)} AFF", ha="left", va="bottom",
               fontsize=5.5, color=C_FILTER, zorder=10, **FONT)
     ax_p.text(pwx(F1_CX), pwz(SUMP_ZB) - 14,
               f"SUMP BOTTOM Z={SUMP_ZB}", ha="center", va="top",
@@ -888,7 +888,7 @@ def draw_pinhole_panel():
     notes = [
         "PINHOLE WALL FILTER SKID — TRAY-DRAIN RECYCLE + FILTER TRAIN:",
         "1. Wide 18mm exterior-ply backing board on the pinhole wall (Yd≈0),"
-        f" X={PWP_PANEL_X0}–{PWP_PANEL_X1}, Z={PWP_PANEL_Z0}–{PWP_PANEL_Z0 + PWP_PANEL_H}mm AFF (extended down so the low runs clip to the ply).",
+        f" X={PWP_PANEL_X0}–{PWP_PANEL_X1}, Z={PWP_PANEL_Z0}–{fmt_mm(PWP_PANEL_Z0 + PWP_PANEL_H)} AFF (extended down so the low runs clip to the ply).",
         "2. Tray-drain skid row UNDER the filters: P-04 (tray-sump pump) →"
         " SV-02 (pH sample) → 3W-DV-02, on the row line Z≈1312.",
         "3. HORIZONTAL filter bank high on the wall: F-01 (5µm sediment) →"
@@ -902,11 +902,11 @@ def draw_pinhole_panel():
         "7. ACC-02 (recycle-spray damper, center-bottom) is fed from P-02 in the"
         " corridor and feeds BV-05 → the spray bar.",
         "8. Flow: sump → P-04 → SV-02 → DV-02 → F-01 → F-02 → F-03 → SV-01 → DV-01.",
-        f"9. Filters at {PWP_FILTER_X2 - PWP_FILTER_X1}mm centers (X{PWP_FILTER_X1}/{PWP_FILTER_X2}/{PWP_FILTER_X3});"
-        f" heads Z≈{(PWP_FILTER_HEAD_Z + PWP_FILTER_TOP_Z) / 2:.0f}, sump bottoms Z≈{PWP_FILTER_BOT_Z} AFF (4.5×20).",
+        f"9. Filters at {fmt_mm(PWP_FILTER_X2 - PWP_FILTER_X1)} centers (X{PWP_FILTER_X1}/{PWP_FILTER_X2}/{PWP_FILTER_X3});"
+        f" heads Z≈{round((PWP_FILTER_HEAD_Z + PWP_FILTER_TOP_Z) / 2)}, sump bottoms Z≈{PWP_FILTER_BOT_Z} AFF (4.5×20).",
         "10. PIPE: 1\" PVC Sch-40 (filter loop) / ½\" (recycle-spray); housings in FM25W-KIT"
         " brackets, machine-screwed to the ply (detail). Routes are projected from the 3D; every pipe"
-        f" clips to the ply on a {cwp.CLIP_SHIM:.0f}mm offcut block (grey), incl. the Z230 tray-suction run and"
+        f" clips to the ply on a {fmt_mm(cwp.CLIP_SHIM)} offcut block (grey), incl. the Z230 tray-suction run and"
         " the three corridor drops (SV-01→DV-01, DV-02 waste, P-02→ACC-02) on the extended board.",
     ]
     draw_notes(ax_p, notes, pwx(2600), pwz(1560), spacing=32,
@@ -1076,19 +1076,19 @@ def spine_view(side):
     # ── Rear panel (edge-on) ─────────────────────────────────────────────────
     _rect(PANX, PAN_ZB, PANX1 - PANX, PAN_ZT - PAN_ZB, C_PLYB, lw=1.3, z0=6)
     leader(axb, PANX1, 640, 5640, 520,
-           f"18mm REAR PANEL\n(edge-on)\nX={PANX:.0f}–{PANX1:.0f}\nZ={PAN_ZB:.0f}–{PAN_ZT:.0f}",
+           f"18mm REAR PANEL\n(edge-on)\nX={fmt_num(PANX)}–{fmt_num(PANX1)}\nZ={fmt_num(PAN_ZB)}–{fmt_num(PAN_ZT)}",
            color=C_OUT, fs=6, ha=_ha("left"), va="top", arrow_style="-|>", font=FB)
 
     # ── 18mm pump-mount shirt (in FRONT of the rear panel, −X) ───────────────
     _rect(SHIRTX0, SHIRT_ZB, SHIRTX1 - SHIRTX0, SHIRT_ZT - SHIRT_ZB,
           C_PLYB, lw=1.2, z0=6, alpha=0.85)
     leader(axb, (SHIRTX0 + SHIRTX1) / 2, 480, 4210, 600,
-           f"{SHIRTX1 - SHIRTX0:.0f}mm PUMP-MOUNT SHIRT",   # dims + cam-clamp detail live in Note 1
+           f"{fmt_mm(SHIRTX1 - SHIRTX0)} PUMP-MOUNT SHIRT",   # dims + cam-clamp detail live in Note 1
            color="#7A6A40", fs=5.5, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
     # ~34mm chase gap (shirt back ≈5070 → panel front 5104) + 6 spacer blocks
     for bz in (320, 920, 1560):
         _rect(SHIRTX1, bz, PANX - SHIRTX1, 80, C_PLYB, ec=C_OUT, lw=0.6, z0=7)
-    draw_dim_h(axb, SHIRTX1, PANX, 60, f"{PANX - SHIRTX1:.0f}mm\nchase", offset=4,
+    draw_dim_h(axb, SHIRTX1, PANX, 60, f"{fmt_mm(PANX - SHIRTX1)}\nchase", offset=4,
                fs=5, above=False, font=FB)
     axb.text(SHIRTX1 + (PANX - SHIRTX1) / 2 + 90, 1700,
              "6× SPACER\nBLOCKS", fontsize=4.6, ha="center", va="center",
@@ -1116,14 +1116,14 @@ def spine_view(side):
                                    lw=1.2, zorder=8, alpha=0.55))   # same outline as the 3D: CV-1 notch in the top edge
     leader(axb, SPX1 - 60, (SPINE_ZB + cwp.SPINE_Z1) / 2, 6050, 1640,
            f"DRAIN-RISER UPPER SPINE\n18mm ply, teed perpendicular off the rear\n"
-           f"panel (a T in plan) — X={PANX:.0f}–{SPX1:.0f}, Z={SPINE_ZB:.0f}–{SPINE_ZT:.0f};\n"
+           f"panel (a T in plan) — X={fmt_num(PANX)}–{fmt_num(SPX1)}, Z={fmt_num(SPINE_ZB)}–{fmt_num(SPINE_ZT)};\n"
            "X1 / X3 / X4 P-clip to its far face",
            color=C_OUT, fs=6, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
     (lx0, lx1), (lz0, lz1) = cwp.LOW_SPINE_X, cwp.LOW_SPINE_Z
     _rect(lx0, lz0, lx1 - lx0, lz1 - lz0, C_PLYB, ec=C_OUT, lw=1.0, z0=7, alpha=0.55)
     leader(axb, lx1 - 30, 700, 6050, 1140,
            f"DRAIN-RISER LOWER SPINE\n18mm ply on the near side of the risers,\n"
-           f"cleated to the rear panel — X={lx0:.0f}–{lx1:.0f}, Z={lz0:.0f}–{lz1:.0f};\n"
+           f"cleated to the rear panel — X={fmt_num(lx0)}–{fmt_num(lx1)}, Z={fmt_num(lz0)}–{fmt_num(lz1)};\n"
            "the IBC-4 draw + waste risers P-clip flush to it",
            color=C_OUT, fs=6, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
 
@@ -1357,7 +1357,7 @@ def spine_view(side):
                  fontweight="bold", color=col, zorder=15, **FB)
 
     # ── Dimensions ───────────────────────────────────────────────────────────
-    draw_dim_h(axb, PANX, SPX1, 150, f"{SPX1 - PANX:.0f}mm spine depth", offset=4,
+    draw_dim_h(axb, PANX, SPX1, 150, f"{fmt_mm(SPX1 - PANX)} spine depth", offset=4,
                fs=5.5, above=False, font=FB)
 
     # ── Notes (right margin) ─────────────────────────────────────────────────
@@ -1370,14 +1370,14 @@ def spine_view(side):
     draw_notes(axb, [
         "CORRIDOR PLUMBING PANEL — SPINE SIDE SECTION (looking along Yd):",
         cross_note,
-        f"1. Pumps + ACC-01 mount on the FRONT (−X) of the rear panel, cam-clamped to a {SHIRTX1 - SHIRTX0:.0f}mm pump-mount shirt that backs the bodies (X={SHIRTX0:.0f}–{SHIRTX1:.0f}, Z={SHIRT_ZB:.0f}–{SHIRT_ZT:.0f}).",
-        f"2. A ~{PANX - SHIRTX1:.0f}mm chase gap separates the shirt back (X={SHIRTX1:.0f}) and the rear-panel front (X={PANX:.0f}); six ply spacer blocks bridge it.",
-        f"3. Rear panel: 18mm ply, X={PANX:.0f}–{PANX1:.0f}, Z={PAN_ZB:.0f}–{PAN_ZT:.0f}. The drain-riser spine is two 18mm ply pieces behind it in the rear corridor: the upper fin teed perpendicular off it (X={PANX:.0f}–{SPX1:.0f}, Z={SPINE_ZB:.0f}–{SPINE_ZT:.0f}) for the X3 / X4 lines and the X1 run, and the lower board on the near side of the risers (X={cwp.LOW_SPINE_X[0]:.0f}–{cwp.LOW_SPINE_X[1]:.0f}, Z={cwp.LOW_SPINE_Z[0]:.0f}–{cwp.LOW_SPINE_Z[1]:.0f}).",
+        f"1. Pumps + ACC-01 mount on the FRONT (−X) of the rear panel, cam-clamped to a {fmt_mm(SHIRTX1 - SHIRTX0)} pump-mount shirt that backs the bodies (X={fmt_num(SHIRTX0)}–{fmt_num(SHIRTX1)}, Z={fmt_num(SHIRT_ZB)}–{fmt_num(SHIRT_ZT)}).",
+        f"2. A ~{round(PANX - SHIRTX1)}mm chase gap separates the shirt back (X={fmt_num(SHIRTX1)}) and the rear-panel front (X={fmt_num(PANX)}); six ply spacer blocks bridge it.",
+        f"3. Rear panel: 18mm ply, X={fmt_num(PANX)}–{fmt_num(PANX1)}, Z={fmt_num(PAN_ZB)}–{fmt_num(PAN_ZT)}. The drain-riser spine is two 18mm ply pieces behind it in the rear corridor: the upper fin teed perpendicular off it (X={fmt_num(PANX)}–{fmt_num(SPX1)}, Z={fmt_num(SPINE_ZB)}–{fmt_num(SPINE_ZT)}) for the X3 / X4 lines and the X1 run, and the lower board on the near side of the risers (X={fmt_num(cwp.LOW_SPINE_X[0])}–{fmt_num(cwp.LOW_SPINE_X[1])}, Z={fmt_num(cwp.LOW_SPINE_Z[0])}–{fmt_num(cwp.LOW_SPINE_Z[1])}).",
         "4. View A (−Yd intake face): the four pump suctions (BV-01/03/02/06), the IBC-4 draw riser up the spine (BV-15 on its wrap), DV-01 + DV-02 waste → IBC-4 merge, the IBC-1 fill and the Blue supply trunk.",
-        f"5. View B (+Yd discharge face): P-05 → X3 (Z={X3_PORT_Z:.0f}) and P-03 → X4 (Z={X4_PORT_Z:.0f}) along the spine to the end-wall ports, P-01 → ACC-01, P-02 → ACC-02 (skid), and the DV-01 recycle → IBC-3 (Brown buffer).",
-        f"6. IBC-4 merge tee, low at the foot of the spine (Z{cwp.MERGE4[2]:.0f}, on the DV-01 lane): DV-01 waste runs straight into its branch through CV-2, DV-02 waste (from the skid, under the walkway) rises into its bottom through CV-3, so one leg can't back-feed the other; ONE riser climbs the spine to IBC-4.",
+        f"5. View B (+Yd discharge face): P-05 → X3 (Z={fmt_num(X3_PORT_Z)}) and P-03 → X4 (Z={fmt_num(X4_PORT_Z)}) along the spine to the end-wall ports, P-01 → ACC-01, P-02 → ACC-02 (skid), and the DV-01 recycle → IBC-3 (Brown buffer).",
+        f"6. IBC-4 merge tee, low at the foot of the spine (Z{fmt_num(cwp.MERGE4[2])}, on the DV-01 lane): DV-01 waste runs straight into its branch through CV-2, DV-02 waste (from the skid, under the walkway) rises into its bottom through CV-3, so one leg can't back-feed the other; ONE riser climbs the spine to IBC-4.",
         "7. Circuit C1 (15A, pole 1 of the 2-pole EP master pump switch) feeds the four corridor pumps from the distribution block on the rear panel's front face (above the pump shirt); they run one at a time by valve selection. The tray-drain P-04 (pinhole skid) is on its own fuse, C2 (pole 2).",
-        f"8. Spine riser X-lanes (3D): IBC-4 draw {cwp.IBC4_DRAW_X:.0f}, waste merge + riser {cwp.MERGE4[0]:.0f}, X1 station drop {X1X:.0f}. End-wall ports: X1 fill Z{X1_PORT_Z:.0f}, X3 Z{X3_PORT_Z:.0f}, X4 Z{X4_PORT_Z:.0f}.",
+        f"8. Spine riser X-lanes (3D): IBC-4 draw {fmt_num(cwp.IBC4_DRAW_X)}, waste merge + riser {fmt_num(cwp.MERGE4[0])}, X1 station drop {fmt_num(X1X)}. End-wall ports: X1 fill Z{fmt_num(X1_PORT_Z)}, X3 Z{fmt_num(X3_PORT_Z)}, X4 Z{fmt_num(X4_PORT_Z)}.",
         "9. X1 fill runs 2\" DC camlock → CV-1 → over the rear frame rail → the corridor-front valve station → fill tee → BV-16 (IBC-1) / BV-17 (IBC-2) → both Blue top caps. The DV-01 recycle and the IBC-4 waste merge enter IBC-3 / IBC-4 top caps: in under the cage rail, over the bottle top, up into the upper pallet's open underside and down into the cap.",
         f"10. PIPE: 1\" PVC Sch-40 (IBC fill/drain + recycle) and 1/2\" PVC (pump runs), threaded at components. The IBC-4 draw riser and the waste riser P-clip flush (tabs on nylon washers) to the lower spine; the X3 / X4 lines to the upper spine's far face. ⊙ = a leg along Yd toward you, ⊗ = away; gold = braided flex jumper.",
     ], mxa(6800), 2440, spacing=34, fs=9.3, ha="left", width=950, wrap=45, font=FB)

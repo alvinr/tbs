@@ -238,7 +238,7 @@ Shop drawings for the two fabricated light-safe parts: the Fan-A louvre frame an
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| 4 | Fan-A louvre box frame | 3mm 5052 aluminum hat section, 25mm deep: 380mm square back flange with 4× #14 TEK corner holes, 340mm square face with the six 1/4in louvre-stud holes and the 196.9 × 158.8mm face opening |
+| 4 | Fan-A louvre box frame | 3mm 5052 aluminum hat section, 25mm deep: 380mm square back flange with 4× #14 TEK corner holes, 340mm square face with the six 1/4in louvre-stud holes and the 197 × 159mm face opening (the louvre's 7¾ × 6¼in opening, to whole mm) |
 | 5 | Cooler-inlet light-trap baffle box | 290 × 600 × 180mm box in 1mm galvanized sheet: section and front view (75mm back channel, 80mm gap under the lid-hung baffle, top slot), the Ø8in gasket seat, and the cut list |
 
 ![TBS-001 Ventilation — Sheet 4: Fan-A Louvre Box Frame (fab blueprint)](assets/ventilation-sheet4.png)

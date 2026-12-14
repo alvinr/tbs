@@ -21,7 +21,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Polygon
 
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_dia, fmt_num, fmt_in, fmt_stock
 from tbs_constants import WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_STAY_N, TAP_X, TAP_Z, BA_X, BA_W, BA_D, EP_X, EP_W, EVAP_STOW_X, EVAP_W, EVAP_D, EVAP_H, EVAP_STOW_Z, cone_left, C_OUT, C_DIM, C_BATT, C_ELEC, C_EVAP, DIAGRAMS_DIR
 from tbs_constants import DIAGRAM_DPI, FONT, BG
 
@@ -57,7 +57,7 @@ def sheet1():
     ax.add_patch(Rectangle((WALKWAY_NEAR_WIDE_X_L, 0),
                            WALKWAY_NEAR_WIDE_X_R - WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_W,
                            fc=C_WALK, ec=C_OUT, lw=0.7, alpha=0.5, zorder=2))
-    ax.text(2150, 470, f"WIDENED NEAR WALKWAY ({WALKWAY_NEAR_WIDE_W}mm)",
+    ax.text(2150, 470, f"WIDENED NEAR WALKWAY ({fmt_mm(WALKWAY_NEAR_WIDE_W)})",
             fontsize=6, color=C_DIM, ha="center", **FONT)
 
     # optical-cone left boundary (shelf must stay left of it) — capped below the notes band
@@ -84,7 +84,7 @@ def sheet1():
     # the DEPLOYED shelf (X1180-1780, Yd0-300)
     ax.add_patch(Rectangle((SHELF_X_L, SHELF_YD_NEAR), SHELF_W, SHELF_DEPTH,
                            fc=C_SHELF, ec=C_OUT, lw=1.4, zorder=6))
-    ax.text(SHELF_CX, SHELF_DEPTH / 2, f"CHEM SHELF\n{SHELF_W}×{SHELF_DEPTH}mm\n(deployed)",
+    ax.text(SHELF_CX, SHELF_DEPTH / 2, f"CHEM SHELF\n{fmt_num(SHELF_W)}×{fmt_mm(SHELF_DEPTH)}\n(deployed)",
             fontsize=6.5, color="#5a4a18", ha="center", va="center", fontweight="bold", **FONT)
     # piano hinge along the back edge (on the wall)
     ax.plot([SHELF_X_L, SHELF_X_R], [0, 0], color=C_HINGE, lw=3.2, zorder=7)
@@ -98,12 +98,12 @@ def sheet1():
 
     # navigation clearance behind the deployed shelf
     draw_dim_v(ax, SHELF_X_R + 60, SHELF_DEPTH, WALKWAY_NEAR_WIDE_W,
-               f"{WALKWAY_NEAR_WIDE_W - SHELF_DEPTH}mm\npass (deployed)", offset=8, fs=6, right=True, font=FONT)
-    draw_dim_h(ax, SHELF_X_L, SHELF_X_R, -120, f"{SHELF_W}mm", offset=6, fs=7, font=FONT)
+               f"{fmt_mm(WALKWAY_NEAR_WIDE_W - SHELF_DEPTH)}\npass (deployed)", offset=8, fs=6, right=True, font=FONT)
+    draw_dim_h(ax, SHELF_X_L, SHELF_X_R, -120, f"{fmt_mm(SHELF_W)}", offset=6, fs=7, font=FONT)
 
     notes = [
         "CHEM SHELF — WALL-HINGED FOLD-DOWN (PLAN):",
-        f"1. Hinged on the pinhole wall (Yd0), deploys {SHELF_DEPTH}mm into the {WALKWAY_NEAR_WIDE_W}mm walkway.",
+        f"1. Hinged on the pinhole wall (Yd0), deploys {fmt_mm(SHELF_DEPTH)} into the {fmt_mm(WALKWAY_NEAR_WIDE_W)} walkway.",
         f"2. Left of the battery bank (X{BA_X}); ~{int(cone_left(SHELF_YD_FAR) - SHELF_X_R)}mm clear of the optical cone.",
         "3. Deployed only while mixing (full walkway clear when folded up).",
         "4. TAP-01 relocated LEFT of the shelf (battery bank is to the right).",
@@ -168,11 +168,11 @@ def sheet2():
     evap_top = EVAP_STOW_Z + EVAP_H
 
     # dimensions
-    draw_dim_v(ax, -70, 0, SHELF_H, f"{SHELF_H}mm AFF", offset=10, fs=6, right=False, font=FONT)
-    draw_dim_v(ax, 310, DECK_Z, SHELF_H, f"{SHELF_H - DECK_Z}mm above deck", offset=10, fs=6, right=True, font=FONT)
-    draw_dim_h(ax, 0, SHELF_DEPTH, SHELF_H - SHELF_T - 80, f"{SHELF_DEPTH}mm deep", offset=6, fs=6, font=FONT)
+    draw_dim_v(ax, -70, 0, SHELF_H, f"{fmt_mm(SHELF_H)} AFF", offset=10, fs=6, right=False, font=FONT)
+    draw_dim_v(ax, 310, DECK_Z, SHELF_H, f"{fmt_mm(SHELF_H - DECK_Z)} above deck", offset=10, fs=6, right=True, font=FONT)
+    draw_dim_h(ax, 0, SHELF_DEPTH, SHELF_H - SHELF_T - 80, f"{fmt_mm(SHELF_DEPTH)} deep", offset=6, fs=6, font=FONT)
     # clearance between the deployed shelf underside and the evap top
-    draw_dim_v(ax, 250, evap_top, shelf_under, f"{shelf_under - evap_top}mm\nclearance", offset=6, fs=6, right=True, font=FONT)
+    draw_dim_v(ax, 250, evap_top, shelf_under, f"{fmt_mm(shelf_under - evap_top)}\nclearance", offset=6, fs=6, right=True, font=FONT)
 
     notes = [
         "FOLD-DOWN MECHANISM (SECTION):",
@@ -221,7 +221,7 @@ def sheet3():
     leader(ax, 10, SHELF_H, 35, SHELF_H + 50, "PIANO HINGE\n(continuous, along the\nback edge)",
            color=C_HINGE, fs=6.5, ha="left", font=FONT)
     leader(ax, 65, SHELF_H - SHELF_T, 120, SHELF_H + SHELF_T - 60,
-           f"SHELF BOARD\n18mm ply, ply-primary ({SHELF_T}mm)\n(no steel frame; tee-nut attach)", color="#5a4a18", fs=6.5, ha="left", font=FONT)
+           f"SHELF BOARD\n18mm ply, ply-primary ({fmt_mm(SHELF_T)})\n(no steel frame; tee-nut attach)", color="#5a4a18", fs=6.5, ha="left", font=FONT)
 
     # ghost: shelf folded UP (vertical, pivots at the hinge knuckle) for transport
     ax.add_patch(Rectangle((10, SHELF_H), SHELF_T, SHELF_DEPTH, fc=C_SHELF, ec=C_OUT, lw=1.0,
@@ -320,25 +320,25 @@ def sheet4():
         ax.add_patch(Circle((x, TNUT_EYE_YD), TNUT_HOLE_D / 2, fc="white", ec=C_OUT, lw=1.2, zorder=5))
 
     # dimensions — overall + per-hole (chained X for the hinge row, X-from-each-side for eyes; row Y)
-    draw_dim_h(ax, 0, SHELF_W, -106, f"{SHELF_W}mm", fs=6, font=FONT, above=False)
-    draw_dim_v(ax, SHELF_W + 34, 0, SHELF_DEPTH, f"{SHELF_DEPTH}mm", fs=6, font=FONT)
+    draw_dim_h(ax, 0, SHELF_W, -106, f"{fmt_mm(SHELF_W)}", fs=6, font=FONT, above=False)
+    draw_dim_v(ax, SHELF_W + 34, 0, SHELF_DEPTH, f"{fmt_mm(SHELF_DEPTH)}", fs=6, font=FONT)
 
     # hinge row (4 holes): chained X so every hole is dimensioned; row Y from the back/hinge edge
     hx = [0] + HINGE_XS + [SHELF_W]
     for a, b in zip(hx[:-1], hx[1:]):
-        draw_dim_h(ax, a, b, -34, f"{int(round(b - a))}mm", fs=5.2, font=FONT, above=False)
-    draw_dim_v(ax, -34, 0, TNUT_HINGE_YD, f"{TNUT_HINGE_YD}mm", fs=5.5, font=FONT)
+        draw_dim_h(ax, a, b, -34, fmt_mm(b - a), fs=5.2, font=FONT, above=False)
+    draw_dim_v(ax, -34, 0, TNUT_HINGE_YD, f"{fmt_mm(TNUT_HINGE_YD)}", fs=5.5, font=FONT)
 
     # eye holes (2): X inset from each side; row Y from the back edge
-    draw_dim_h(ax, 0, EYE_XS[0], int(TNUT_EYE_YD) + 50, f"{TNUT_EYE_X}mm", fs=5.2, font=FONT, above=False)
-    draw_dim_h(ax, EYE_XS[1], SHELF_W, int(TNUT_EYE_YD) + 50, f"{TNUT_EYE_X}mm", fs=5.2, font=FONT, above=False)
-    draw_dim_v(ax, -62, 0, int(TNUT_EYE_YD), f"{int(TNUT_EYE_YD)}mm", fs=5.5, font=FONT)
+    draw_dim_h(ax, 0, EYE_XS[0], int(TNUT_EYE_YD) + 50, f"{fmt_mm(TNUT_EYE_X)}", fs=5.2, font=FONT, above=False)
+    draw_dim_h(ax, EYE_XS[1], SHELF_W, int(TNUT_EYE_YD) + 50, f"{fmt_mm(TNUT_EYE_X)}", fs=5.2, font=FONT, above=False)
+    draw_dim_v(ax, -62, 0, int(TNUT_EYE_YD), f"{fmt_mm(TNUT_EYE_YD)}", fs=5.5, font=FONT)
 
     # callouts (right side — front-corner eye tee-nut + lip; hinge row is dimensioned + noted)
     leader(ax, EYE_XS[1], TNUT_EYE_YD, SHELF_W + 44, TNUT_EYE_YD,
            "2× Ø8 tee-nut — front corner\n(1/4-20 eye bolt → chain)", fs=6, font=FONT, ha="left")
     leader(ax, SHELF_W - LIP_W, 110, SHELF_W + 44, 150,
-           f"{LIP_W}mm HDPE spill lip\n(4 edges — closed tray)", fs=6, font=FONT, ha="left")
+           f"{fmt_mm(LIP_W)} HDPE spill lip\n(4 edges — closed tray)", fs=6, font=FONT, ha="left")
     leader(ax, SHELF_W - LIP_W, LIP_BACK + LIP_W / 2, SHELF_W + 44, LIP_BACK - 40,
            "4th lip butts the\nhinge leaf (back edge)", fs=6, font=FONT, ha="left")
 
@@ -349,9 +349,9 @@ def sheet4():
     # notes (top — clear of the board + dims)
     draw_notes(ax, [
         "BOARD FAB — 18mm UV-coated white ply; ply-primary (NO steel frame). Seal all cut edges.",
-        f"HINGE ROW (back/bottom edge): {TNUT_HINGE_N}× Ø{TNUT_HOLE_D} pronged tee-nut (825001) at "
-        f"{int(TNUT_HINGE_PITCH)}mm pitch, {TNUT_MARGIN_X}mm side margin — seat from the BACK face.",
-        "Piano hinge 14835A33 (extra-clearance) supplied BLANK — 76.2mm open / 38.1mm leaf. Hinge row sits "
+        f"HINGE ROW (back/bottom edge): {fmt_num(TNUT_HINGE_N)}× {fmt_dia(TNUT_HOLE_D)} pronged tee-nut (825001) at "
+        f"{fmt_mm(TNUT_HINGE_PITCH)} pitch, {fmt_mm(TNUT_MARGIN_X)} side margin — seat from the BACK face.",
+        f"Piano hinge 14835A33 (extra-clearance) supplied BLANK — {fmt_in(HINGE_OPEN)} open / {fmt_in(HINGE_LEAF)} leaf. Hinge row sits "
         "25mm off the back edge (full ply edge distance; the tee-nut flange seats clear of the edge); drill "
         "both leaves to this pitch. Pan/truss-head 1/4-20 machine screws into the tee-nuts.",
         "SPILL LIP — 15mm HDPE on all 4 edges (closed tray; inert in the splash zone). The back lip butts "
@@ -387,19 +387,19 @@ def sheet5():
         ax.add_patch(Circle((cx0 + x, HS_Y), 3.6, fc="white", ec=C_OUT, lw=0.9, zorder=5))
     for x in HINGE_XS:                                        # M8 cleat→backing bolts (1 per hinge bolt)
         ax.add_patch(Circle((cx0 + x, M8_Y), 5, fc="white", ec=C_OUT, lw=1.1, zorder=5))
-    draw_dim_h(ax, cx0, cx0 + CL_W, cy0 - 40, f"{CL_W}mm", fs=6, font=FONT, above=False)
+    draw_dim_h(ax, cx0, cx0 + CL_W, cy0 - 40, f"{fmt_mm(CL_W)}", fs=6, font=FONT, above=False)
     # per-hole X (hinge-screw row, chained — the M8 cleat bolts share these node positions)
     cx = [0] + HINGE_XS + [SHELF_W]
     for a, b in zip(cx[:-1], cx[1:]):
-        draw_dim_h(ax, cx0 + a, cx0 + b, cy0 - 18, f"{int(round(b - a))}mm", fs=5.0, font=FONT, above=False)
+        draw_dim_h(ax, cx0 + a, cx0 + b, cy0 - 18, fmt_mm(b - a), fs=5.0, font=FONT, above=False)
     # per-hole Y — hinge-screw row 25mm off the fold (top) edge; M8 row off the bottom
-    draw_dim_v(ax, cx0 - 16, HS_Y, cy0 + CL_H, f"{TNUT_HINGE_YD}mm", fs=5.0, font=FONT)
-    draw_dim_v(ax, cx0 - 40, cy0, M8_Y, f"{int(M8_Y - cy0)}mm", fs=5.0, font=FONT)
+    draw_dim_v(ax, cx0 - 16, HS_Y, cy0 + CL_H, f"{fmt_mm(TNUT_HINGE_YD)}", fs=5.0, font=FONT)
+    draw_dim_v(ax, cx0 - 40, cy0, M8_Y, f"{fmt_mm(M8_Y - cy0)}", fs=5.0, font=FONT)
     leader(ax, cx0 + HINGE_XS[1], HS_Y, cx0 + HINGE_XS[1], cy0 + CL_H + 42,
-           f"hinge-screw holes — {TNUT_HINGE_N}× TAPPED 1/4-20 at {int(TNUT_HINGE_PITCH)}mm (wall leaf → cleat)", fs=5.6, font=FONT, ha="center")
+           f"hinge-screw holes — {TNUT_HINGE_N}× TAPPED 1/4-20 at {fmt_mm(TNUT_HINGE_PITCH)} (wall leaf → cleat)", fs=5.6, font=FONT, ha="center")
     leader(ax, cx0 + HINGE_XS[-1], M8_Y, cx0 + CL_W + 20, cy0 + 4,
            f"{TNUT_HINGE_N}× Ø9 clear → TAPPED M8 backing plate", fs=5.6, font=FONT, ha="left")
-    ax.text(cx0, cy0 + CL_H + 60, "HINGE CLEAT — 6mm steel, 600 long (the 38.1mm wall leaf bolts to it)",
+    ax.text(cx0, cy0 + CL_H + 60, f"HINGE CLEAT — 6mm steel, 600mm long (the {fmt_in(HINGE_LEAF)} wall leaf bolts to it)",
             fontsize=6.5, color=C_OUT, ha="left", **FONT)
 
     # ── 8mm backing plates (mid zone) ──
@@ -408,13 +408,13 @@ def sheet5():
     ax.add_patch(Rectangle((hbx, hby), HB_W, HB_H, fc="white", ec=C_OUT, lw=1.2, hatch="///", zorder=3))
     for x in HINGE_XS:
         ax.add_patch(Circle((hbx + x, hby + HB_H / 2), 5, fc="white", ec=C_OUT, lw=1.1, zorder=5))
-    draw_dim_h(ax, hbx, hbx + HB_W, hby - 40, f"{HB_W}mm", fs=6, font=FONT, above=False)
-    draw_dim_v(ax, hbx - 14, hby, hby + HB_H, f"{HB_H}mm", fs=5.5, font=FONT)
+    draw_dim_h(ax, hbx, hbx + HB_W, hby - 40, f"{fmt_mm(HB_W)}", fs=6, font=FONT, above=False)
+    draw_dim_v(ax, hbx - 14, hby, hby + HB_H, f"{fmt_mm(HB_H)}", fs=5.5, font=FONT)
     # per-hole X (M8 row, chained — 1 per hinge bolt) + Y (row centered in the plate)
     bx = [0] + HINGE_XS + [HB_W]
     for a, b in zip(bx[:-1], bx[1:]):
-        draw_dim_h(ax, hbx + a, hbx + b, hby - 18, f"{int(round(b - a))}mm", fs=5.0, font=FONT, above=False)
-    draw_dim_v(ax, hbx - 40, hby, hby + HB_H / 2, f"{int(HB_H / 2)}mm", fs=5.0, font=FONT)
+        draw_dim_h(ax, hbx + a, hbx + b, hby - 18, fmt_mm(b - a), fs=5.0, font=FONT, above=False)
+    draw_dim_v(ax, hbx - 40, hby, hby + HB_H / 2, f"{fmt_mm(HB_H / 2)}", fs=5.0, font=FONT)
     ax.text(hbx, hby + HB_H + 14, f"HINGE-BACKING PLATE — 8mm steel (welded to wall crests; {TNUT_HINGE_N}× TAPPED M8)",
             fontsize=6.2, color=C_OUT, ha="left", **FONT)
 
@@ -422,11 +422,11 @@ def sheet5():
     abx, aby, AB = 720, 470, 80
     ax.add_patch(Rectangle((abx, aby), AB, AB, fc="white", ec=C_OUT, lw=1.2, hatch="///", zorder=3))
     ax.add_patch(Circle((abx + AB / 2, aby + AB / 2), 5, fc="white", ec=C_OUT, lw=1.1, zorder=5))
-    draw_dim_h(ax, abx, abx + AB, aby - 40, f"{AB}mm", fs=5.5, font=FONT, above=False)
-    draw_dim_v(ax, abx + AB + 22, aby, aby + AB, f"{AB}mm", fs=5.5, font=FONT)
+    draw_dim_h(ax, abx, abx + AB, aby - 40, f"{fmt_mm(AB)}", fs=5.5, font=FONT, above=False)
+    draw_dim_v(ax, abx + AB + 22, aby, aby + AB, f"{fmt_mm(AB)}", fs=5.5, font=FONT)
     # centered hole
-    draw_dim_h(ax, abx, abx + AB / 2, aby - 18, f"{int(AB / 2)}mm", fs=5.0, font=FONT, above=False)
-    draw_dim_v(ax, abx - 16, aby, aby + AB / 2, f"{int(AB / 2)}mm", fs=5.0, font=FONT)
+    draw_dim_h(ax, abx, abx + AB / 2, aby - 18, f"{fmt_mm(AB / 2)}", fs=5.0, font=FONT, above=False)
+    draw_dim_v(ax, abx - 16, aby, aby + AB / 2, f"{fmt_mm(AB / 2)}", fs=5.0, font=FONT)
     leader(ax, abx + AB / 2, aby + AB / 2, abx + AB + 30, aby + AB + 20,
            "TAPPED M8 —\nchain wall-anchor eye bolt", fs=5.6, font=FONT, ha="left")
     ax.text(abx, aby + AB + 44, "CHAIN-ANCHOR PLATE ×2 — 8mm steel", fontsize=6.2, color=C_OUT, ha="left", **FONT)
@@ -446,19 +446,19 @@ def sheet5():
     leader(ax, HX0 + HINGE_XS[-1], HY0 - HINGE_GAUGE, HX0 + SHELF_W + 24, HY0 - HINGE_LEAF - 8,
            "WALL LEAF → the cleat holes (above)", fs=5.8, font=FONT, ha="left")
     leader(ax, HX0 + HINGE_XS[1], HY0 + HINGE_GAUGE, HX0 + HINGE_XS[1], HY0 + HINGE_LEAF + 14,
-           f"Ø{HINGE_DRILL_D} clear (1/4-20), both leaves", fs=5.8, font=FONT, ha="center")
+           f"{fmt_dia(HINGE_DRILL_D)} clear (1/4-20), both leaves", fs=5.8, font=FONT, ha="center")
     hx = [0] + HINGE_XS + [SHELF_W]
     for a, b in zip(hx[:-1], hx[1:]):
-        draw_dim_h(ax, HX0 + a, HX0 + b, HY0 - HINGE_LEAF - 16, f"{int(round(b - a))}mm", fs=5.2, font=FONT, above=False)
-    draw_dim_h(ax, HX0, HX0 + SHELF_W, HY0 - HINGE_LEAF - 38, f"{SHELF_W}mm (2ft stock, cut)", fs=5.8, font=FONT, above=False)
-    draw_dim_v(ax, HX0 - 34, HY0 - HINGE_LEAF, HY0 + HINGE_LEAF, f"{HINGE_OPEN}mm open", fs=5.2, font=FONT)
-    draw_dim_v(ax, HX0 - 62, HY0, HY0 + HINGE_GAUGE, f"{HINGE_GAUGE}mm", fs=5.0, font=FONT)
-    draw_dim_v(ax, HX0 - 62, HY0 - HINGE_GAUGE, HY0, f"{HINGE_GAUGE}mm", fs=5.0, font=FONT)
+        draw_dim_h(ax, HX0 + a, HX0 + b, HY0 - HINGE_LEAF - 16, fmt_mm(b - a), fs=5.2, font=FONT, above=False)
+    draw_dim_h(ax, HX0, HX0 + SHELF_W, HY0 - HINGE_LEAF - 38, f"{fmt_mm(SHELF_W)} (2ft stock, cut)", fs=5.8, font=FONT, above=False)
+    draw_dim_v(ax, HX0 - 34, HY0 - HINGE_LEAF, HY0 + HINGE_LEAF, f"{fmt_stock(HINGE_OPEN)} open", fs=5.2, font=FONT)
+    draw_dim_v(ax, HX0 - 62, HY0, HY0 + HINGE_GAUGE, f"{fmt_mm(HINGE_GAUGE)}", fs=5.0, font=FONT)
+    draw_dim_v(ax, HX0 - 62, HY0 - HINGE_GAUGE, HY0, f"{fmt_mm(HINGE_GAUGE)}", fs=5.0, font=FONT)
     draw_notes(ax, [
-        f"HINGE DRILLING — drill BOTH leaves {TNUT_HINGE_N}× at {int(TNUT_HINGE_PITCH)}mm pitch, "
-        f"{TNUT_MARGIN_X}mm margin, gauge {HINGE_GAUGE}mm off the pin line (mid-leaf). Shelf leaf → board "
+        f"HINGE DRILLING — drill BOTH leaves {TNUT_HINGE_N}× at {fmt_mm(TNUT_HINGE_PITCH)} pitch, "
+        f"{fmt_mm(TNUT_MARGIN_X)} margin, gauge {fmt_mm(HINGE_GAUGE)} off the pin line (mid-leaf). Shelf leaf → board "
         "tee-nuts (Sheet 4); wall leaf → the tapped cleat above.",
-        "Pan/truss-head 1/4-20 machine screws. Open 76.2 / leaf 38.1 / barrel Ø10.16 (extra-clearance). "
+        f"Pan/truss-head 1/4-20 machine screws. Open {fmt_in(HINGE_OPEN)} / leaf {fmt_in(HINGE_LEAF)} / barrel 0.400in (extra-clearance). "
         "Deburr; keep the knuckle clear.",
     ], 20, HY0 - HINGE_LEAF - 90, spacing=17, fs=6, width=1000, wrap=120, font=FONT)
 

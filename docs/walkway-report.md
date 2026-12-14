@@ -63,7 +63,7 @@ The 300mm width is kept for now. Widening to 457mm would cover more of the open 
 every wall-bracket arm (the 500mm widened arm already needs the 3×1 tube at SF 1.83), so it would
 mean re-sizing the brackets and re-checking tray access.
 
-The grating is cut as nine pieces from two molded GRP stock panels (2× 36″×120″); the near and far decks each carry one seam at the 10 ft panel length, landed over a support bracket. The nesting cut plan is in [Appendix A](#appendix-a-fabrication-drawings).
+The grating is cut as ten pieces from two molded GRP stock panels (2× 36″×120″): the left walkway is one piece, the near deck four panels and the right deck three sections. The far deck, the only run longer than a 10 ft panel, splices at a single seam over a wall bracket. The cut plan and the nesting are in [Appendix A](#appendix-a-fabrication-drawings).
 
 ---
 
@@ -97,7 +97,7 @@ the nut, with 6–8mm protruding (§9). A steel **crush sleeve** (1in OD × 0.18
 WF6) on each bolt fills the corrugation hollow between the sheet and the plate, so the 90 N·m
 preload clamps plate, sleeve, sheet and leg instead of collapsing the corrugation. Each sleeve
 is cut to the hollow measured on the purchased container (~28.4mm at the assumed 30mm depth). The two lower bolts straddle the gusset at ±27mm X; the
-upper bolt sits just above the arm on the gusset centerline. See View B.
+upper bolt sits just above the arm on the gusset centerline. The drilled plate is on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 **Spacing:** Brackets mount at every container rib — 457mm (18") nominal centers. Neither ISO 668 nor a US standard fixes the corrugation pitch, so the bracket stations and the reinforcing-plate width are confirmed against the purchased container's wall profile before fabrication.
 
@@ -140,10 +140,10 @@ engagement, and the additional bolt for higher moment capacity.
 
 **Attachment:** same through-wall stack-up as §3.1, but **4× M12** in a rectangular
 pattern — two lower bolts straddling the 10mm gusset at ±32mm X, two upper 30mm above
-the deck — through a 120×200×6mm reinforcing plate. See Sheet 7, View B.
+the deck — through a 120×200×6mm reinforcing plate. The drilled plate is on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
 
-**Width transition:** The near deck is three grate panels — standard, widened, standard — that
-butt at the two transition brackets (the end widened brackets), where the grating changes from
+**Width transition:** The fixed near deck is three grate panels — standard, widened, standard — that
+butt at the two transition brackets (the door-end band ahead of them is a separate lift-out, §5.4) (the end widened brackets), where the grating changes from
 300mm to 500mm width. Both panel ends rest on the same 500mm bracket arm. A 40×500×5mm flat
 bearing plate is welded centered on the arm top at each transition, and that arm is set down 5mm
 so the plate top sits at the deck seat level of the other arms. The narrow panel occupies the
@@ -240,7 +240,7 @@ rail on a 150mm seat.
 
 ### 4.4 Design Rationale
 
-The cantilever rectangle achieves three goals:
+The cantilever rectangle achieves four goals:
 
 1. **Zero floor contact** — clears the IBC stack entirely; no legs on the floor in
    the IBC zone.
@@ -280,6 +280,8 @@ edge. The 140mm deck height puts these arms clear of the floor-level spray bar.
 | Arm — punch-out (×3) | **4×1×0.120in** steel tube extended to X=880mm under the drum-exit punch-out (SF 1.99) |
 | Positions | Yd 250 / 800 / 1,180 / 1,560 / 2,110 |
 
+The foot plate's hole pattern is on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
+
 The grate rests on the arms, located laterally by butting the near/far grate edges, and lifts
 straight out — no fasteners, no kerb — with **zero tray contact**: the posts stand on bare floor
 outside the tray and the arms cantilever over it. Every arm and right-rectangle beam has its
@@ -297,7 +299,7 @@ sill and steel cross-members, each good for ~5.3 kN in 4mm steel.
 
 ### 5.2 Floor Anchoring — Sub-Plate (Strongback)
 
-The five floor-legs — and the hinged panel's pivot post, whose floor plate sits on the far end — do **not** screw straight into the floor. They bolt to one continuous steel **sub-plate** (a strongback) that lies flat on the floor, self-taps down into the door-end sill and the cross-members it spans (WF4a), and carries tapped bosses the leg feet bolt up into (WF4b). The plate runs from the first leg to 5mm short of the far wall so the pivot post's 200 × 140mm floor plate lands on it too ([Hinged Panel Report §5.5](hinged-panel-report.md#55-pivot-post-assembly)). This is the project-wide floor-anchoring standard, shared with the IBC frame feet (see [IBC Stacking Report §3.6](ibc-stacking-report.md#36-floor-anchoring-sub-plate-strongback-standard)).
+The five floor-legs — and the hinged panel's pivot post, whose floor plate sits on the far end — do **not** screw straight into the floor. They bolt to one continuous steel **sub-plate** (a strongback) that lies flat on the floor, self-taps down into the door-end sill and the cross-members it spans (WF4a), and carries tapped bosses the leg feet bolt up into (WF4b). The plate runs from the first leg to 5mm short of the far wall so the pivot post's 170 × 140 × 20mm floor plate lands on it too ([Hinged Panel Report §5.5](hinged-panel-report.md#55-pivot-post-assembly)). This is the project-wide floor-anchoring standard, shared with the IBC frame feet (see [IBC Stacking Report §3.6](ibc-stacking-report.md#36-floor-anchoring-sub-plate-strongback-standard)).
 
 A plate is needed because container cross-members are **not dimensionally standardized**: [ISO 1496-1](https://law.resource.org/pub/us/cfr/ibr/004/iso.1496-1.1990.pdf) fixes only that intermediate transverse members sit **≤1,000mm apart** (or the container is flat-bottomed), and [the pitch and stations vary by maker](https://www.discovercontainers.com/shipping-container-components-classifications/) — [CIMC](https://www.cimc-equilink.com/media/3659.html) uses a ~45mm-flange C-section at ~300mm, but it is not guaranteed. The continuous plate removes the lottery: it runs from the door-end sill (guaranteed bottom-end-rail steel) across the first cross-members, and self-drillers ([#14×3½″, 410 SS](https://www.cedengineering.com/userfiles/D06-006%20-%20Shipping%20Containers%20-%20US.pdf)) fix it down wherever the steel actually is. The map and the standard are drawn on the floor-anchoring sheets:
 
@@ -356,7 +358,7 @@ intersections.
 | Corner | Butt joint X | Design |
 |--------|-------------|--------|
 | Near-left / Far-left | X=580mm | Left walkway grate rests on the floor-leg cantilever arms; butts the near/far grate |
-| Near-right / Far-right | X=4,629mm | Right walkway grating abuts near/far grating |
+| Near-right / Far-right | X=4,329mm | Near/far grating butts the right walkway's inner edge |
 
 Butt joints are used rather than miters for two reasons:
 
@@ -516,7 +518,8 @@ practical fillets for the plate thickness.
 
 **Weld-location map** — each mark is ticked at its joint on the detail sheets: **WW1/WW3** on Sheet 2
 (standard bracket), **WW2/WW3** on Sheet 7 (widened), **WW6/WW7** on Sheet 6 (floor-leg), and
-**WW5/WW8/WW9** on Sheet 3 (right cantilever rectangle). **WF1–WF5** land on the same sheets; **WF5**
+**WW5/WW8/WW9** on Sheet 3 (right cantilever rectangle). **WF1–WF5** land on the same sheets, with the
+WF1/WF2/WF4b hole patterns on the Sheet 11 plates; **WF5**
 (grating clips) is dimensioned on the Sheet 10 cut-plan ([Appendix A](#appendix-a-fabrication-drawings)).
 
 All M12 Gr.8.8 wall bolts torque to **~90 N·m** with a
@@ -647,13 +650,16 @@ The walkway is a bolted steel structure with GRP grating, so its upkeep is faste
 
 ## Appendix A. Fabrication Drawings
 
-Shop drawings for the GRP grating: section outlines, cut features, seams and clip positions. The steel brackets, plates and members are scheduled in §10; their bolt patterns and foot plate are drawn beside the bracket sections on Sheets 2, 6 and 7.
+Shop drawings for the GRP grating (section outlines, cut features, panel joints and clip positions) and for the drilled bracket and foot plates. The steel brackets, plates and members are scheduled in §10; the bracket sections are Sheets 2, 6 and 7 in the body.
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| 10 | Grate cut-plan | Overall size of the four molded-FRP sections, the drum-exit punch-out, near bump-out, spray-bar slits, muslin notches, the near/far panel seams, and the WF5 hold-down-clip positions |
+| 10 | Grate cut-plan | Overall size of the four molded-FRP sections and their ten pieces, the drum-exit punch-out, near bump-out, spray-bar slits, muslin notches, the panel joints and far-deck seam, and the WF5 hold-down-clip positions |
 | Cut plan | GRP stock nesting | Every grate piece nested on the two 36″×120″ stock panels, with piece sizes in mm and inches |
+| 11 | Bracket + foot plates | The standard (100×200mm, 3× M12) and widened (120×200mm, 4× M12) wall-bracket plates and the 165×60mm floor-leg foot plate (4 holes), each hole located from the plate edges |
 
 ![TBS-001 Walkway — Sheet 10: Grate Cut-Plan (GRP Nesting)](assets/walkway-sheet10.png)
 
 ![GRP grating cut plan — 2× 36×120 panels](assets/grp-cutplan.png)
+
+![TBS-001 Walkway — Sheet 11: Bracket + Foot Plates](assets/walkway-sheet11.png)

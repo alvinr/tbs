@@ -16,7 +16,7 @@ import matplotlib.patches as mpatches
 import math
 import os
 from tbs_constants import FAN_A_EXT_FRAME, FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D
-from tbs_constants import LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, LOUVRE_STUD_TRIM, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, PANEL_SKIN_T
+from tbs_constants import PANEL_FAN_PLY_T, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, LOUVRE_STUD_TRIM, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, PANEL_SKIN_T
 from tbs_constants import (
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL,
     FAN_DIAM, DUCT_DEPTH, DUCT_HEIGHT,
@@ -727,7 +727,7 @@ def draw_sheet3():
     PF_R  = FAN_DIAM / 2            # 75
     FL_OH = 30                      # flange overhang past the duct
     FL_T  = 5                       # flange plate thickness
-    PLY_T = 18                      # plywood band
+    PLY_T = PANEL_FAN_PLY_T         # plywood band
     SKIN_T = 6                      # 1/8" HDPE skin (exaggerated for legibility)
     AW, AT = FAN_B_ADAPT_W, FAN_B_ADAPT_T   # louvre adapter plate (3mm 5052)
     CW = LOUVRE_CUT_W                       # louvre opening, cut through the band (this plan cuts its width)
@@ -759,8 +759,8 @@ def draw_sheet3():
     ax.text(300, 488, "FAN B MOUNT — PLAN (LOOKING DOWN, CUT AT THE FAN CL)",
             ha="center", va="center", fontsize=13, fontweight="bold", color=TITLE_COL)
     ax.text(300, 475,
-            "TBS-001  ·  Fan B (intake) on the SWINGING cargo-door panel — the duct bolts to the 18mm PLYWOOD band via "
-            "captive tee-nuts (hingepanel Sheet 13), the louvre on an adapter plate outside  ·  Exterior left → Interior right  ·  Dimensions in mm",
+            f"TBS-001  ·  Fan B (intake) on the SWINGING cargo-door panel — the duct bolts to the {PLY_T}mm PLYWOOD band via "
+            "captive tee-nuts (hingepanel Sheet 11), the louvre on an adapter plate outside  ·  Exterior left → Interior right  ·  Dimensions in mm",
             ha="center", va="center", fontsize=8.0, color=C_DIM)
 
     # ── Hinge PANEL at the Fan-B corner: 1/8" HDPE skin · 18mm plywood band · 1/8" HDPE skin, the louvre
@@ -771,7 +771,7 @@ def draw_sheet3():
                       (PLY_X1, SKIN_T, C_HDPE)]:                     # interior HDPE skin
         draw_rect(ax, x0, pz0, w, cut0 - pz0, fc=fc, lw=1.3, zorder=5)      # below the opening
         draw_rect(ax, x0, cut1, w, pz1 - cut1, fc=fc, lw=1.3, zorder=5)     # above the opening
-    ann(ax, "18mm exterior PLYWOOD band\n(Fan-B mount — hingepanel Sheet 11)",
+    ann(ax, f"{PLY_T}mm exterior PLYWOOD band\n(Fan-B mount — hingepanel Sheet 11)",
         (PLY_X0 + PLY_T / 2, pz1 - 5), (PLY_X0 + 90, pz1 + 22))
     ann(ax, "1/8\" HDPE skin\n(each face)",
         (PLY_X1 + SKIN_T / 2, pz0 + 12), (PLY_X1 + 70, pz0 - 22))
@@ -875,7 +875,7 @@ def draw_sheet3():
     draw_notes(ax, [
         "FAN B — SAME FAN, DUCT and FAN JOINT as Fan A, DIFFERENT FIXING",
         "Fan A (sheet 2) fixes to the container END WALL with an L-bracket + Tek screws (no through-bolt).",
-        "Fan B is on the SWINGING cargo-door panel — its duct flange bolts to the panel's 18mm PT PLYWOOD",
+        f"Fan B is on the SWINGING cargo-door panel — its duct flange bolts to the panel's {PLY_T}mm exterior PLYWOOD",
         "band with 2× M8 from the interior into captive TEE-NUTS in the ply, top + bottom of the flange.",
         "Both fans sit INSIDE at the duct's interior mouth; only the 5708N17 louvre is on the exterior.",
         "Fan B's louvre rides on a 3mm adapter plate (nuts in pockets) — 4 screws, duct untouched.",
@@ -884,7 +884,7 @@ def draw_sheet3():
 
     title_block(ax, "SHEET 3 OF 5",
                 drawing_title="FAN B MOUNT — PLYWOOD PANEL (TEE-NUT FIXING)",
-                subtitle="Fan B on the swinging cargo-door panel  ·  fan INSIDE at the duct mouth  ·  M8 into captive tee-nuts in the 18mm ply  ·  louvre on an adapter plate outside",
+                subtitle=f"Fan B on the swinging cargo-door panel  ·  fan INSIDE at the duct mouth  ·  M8 into captive tee-nuts in the {PLY_T}mm ply  ·  louvre on an adapter plate outside",
                 scale_note="Dimensions in mm — skin/ply thickness exaggerated",
                 doc_id="TBS-LT · Light Trap & Ventilation")
     plt.savefig(os.path.join(DIAGRAMS_DIR, "ventilation-sheet3.png"), dpi=DIAGRAM_DPI, bbox_inches="tight",

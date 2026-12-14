@@ -226,6 +226,8 @@
 
 ![TBS-001 Walkway — Sheet 10: Grate Cut-Plan (GRP Nesting)](assets/walkway-sheet10.png)
 
+![TBS-001 Walkway — Sheet 11: Bracket + Foot Plates (fabrication)](assets/walkway-sheet11.png)
+
 ---
 
 ## 13. Plumbing Panel & Plumbing
@@ -285,6 +287,8 @@
 ![TBS-001 IBC Frame — Sheet 5: Walkway Cantilever Arm Fabrication](assets/ibc-frame-sheet5.png)
 
 ![TBS-001 IBC Frame — Sheet 6: Weld Map](assets/ibc-frame-sheet6.png)
+
+![TBS-001 IBC Frame — Sheet 7: Cut List, Tolerances + Weld / Lashing Details](assets/ibc-frame-sheet7.png)
 
 ![TBS-001 IBC Frame — Plate Schedule Sheet 1: Structural Plates](assets/ibc-plate-schedule-sheet1.png)
 

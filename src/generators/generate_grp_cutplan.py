@@ -7,8 +7,8 @@ Every walkway grate piece is taken from the SAME outline functions the walkway 3
 from (generate_walkway_model: near_removable_rect, near_fixed_deck_pts, far_deck_rect,
 left_liftout_pts, right_grate_sections_pts), so the cut plan follows the model. Integral tabs and
 notches (near bump-out, left punch-out, muslin notches) stay part of their piece. A run longer
-than a panel (molded GRP tops out at 10 ft) gets one seam at the panel length — the seam must land
-over a support bracket (confirm at fab). Pieces are nested bottom-left on their real outlines (both
+than a panel (molded GRP tops out at 10 ft) gets one seam on the last wall bracket inside the panel
+length, so the seam lands over a support. Pieces are nested bottom-left on their real outlines (both
 orientations), so they tuck in beside the integral tabs. Drawn in mm (labels in mm + inches, the supplier's unit).
 Output: docs/assets/grp-cutplan.png
 """
@@ -22,7 +22,7 @@ from matplotlib.patches import Rectangle, Polygon
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "models"))
 import generate_walkway_model as wm                      # noqa: E402
-from tbs_constants import DIAGRAM_DPI, DIAGRAMS_DIR, C_OUT  # noqa: E402
+from tbs_constants import DIAGRAM_DPI, DIAGRAMS_DIR, C_OUT, WALKWAY_BRACKET_SPACING  # noqa: E402
 
 IN = 25.4
 PANEL_L, PANEL_W = 120 * IN, 36 * IN                     # 3048 × 914.4 mm molded-FRP panel
@@ -80,8 +80,9 @@ def pieces():
         if length <= PANEL_L:
             out.append((label, pts))
             continue
-        out.append((f"{label} (A, seam →)", _clip_x(pts, 0, PANEL_L)))
-        out.append((f"{label} (B, ← seam)", _clip_x(pts, PANEL_L, length)))
+        seam = max(x for x in range(WALKWAY_BRACKET_SPACING // 2, int(length), WALKWAY_BRACKET_SPACING) if x <= PANEL_L)
+        out.append((f"{label} (A, seam →)", _clip_x(pts, 0, seam)))
+        out.append((f"{label} (B, ← seam)", _clip_x(pts, seam, length)))
     return out
 
 
@@ -184,7 +185,7 @@ def main():
     fig.suptitle(f"TBS-001  ·  GRP Walkway Grating Cut Plan  ·  {len(panels)}× 36\"×120\" molded-FRP panels",
                  fontsize=11, fontweight="bold", y=0.995)
     fig.text(0.5, 0.008, "Piece outlines come from the walkway 3D model · blue = cut piece (tabs + notches integral) · "
-             "tan = offcut · red line = seam at the 10 ft panel length (land it over a support bracket) · "
+             "tan = offcut · red line = seam, on a wall bracket within the 10 ft panel length · "
              "riser holes + ribbon slots are field-cut at fit-up", ha="center", fontsize=6.5, color="#505050")
     fig.tight_layout(rect=(0, 0.02, 1, 0.97))
     out = os.path.join(DIAGRAMS_DIR, "grp-cutplan.png")

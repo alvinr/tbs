@@ -94,7 +94,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [6061-T6 AL round tube 1in OD × 0.065in wall (25.4 × 1.65mm), 2 ft](https://www.mcmaster.com/9056K75-9056K754/) (9056K754) | 1 2 ft | McMaster-Carr | spray | center | $23 |
 | [6061-T6 Al U-channel depth rail 3×1½"×0.2" (76×38mm), 8 ft](https://www.grainger.com/product/795M51) (795M51) | 4 ea | Grainger | film | far-walkway | $328 |
 | 6063-T5 Al U-channel — rotating-drum opening-edge stiffeners (×2) + rivets | 1 lot | Online Metals | lightlock | left | $30–$55 |
-| 8mm 6061-T6 aluminum plate — 2 drum caps (Ø755) | 1 lot | Online Metals | lightlock | left | $400–$700 |
+| 8mm 6061-T6 aluminum plate — 2 drum caps (Ø749) | 1 lot | Online Metals | lightlock | left | $400–$700 |
 | [Aluminum angle 2"×2"×1/8" (6061-T6, plain) — 16 ft lengths](https://www.onlinemetals.com/en/buy/aluminum/2-x-2-x-0-125-aluminum-angle-6061-t6/pid/987) | 3 16 ft length | Steel service center | film | far-walkway | $528 |
 | Aluminum U-channel, 1/8-panel (per meter) | 40 m | Online Metals | panel | left | $120–$200 |
 | Arm-to-stud adapter, turned 6061-T6 AL (anodized) | 1 ea | Local fab | spray | center | $12–$18 |

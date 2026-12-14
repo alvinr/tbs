@@ -231,13 +231,13 @@ def sheet1():
     # The handle is on the inner curved surface of the drum; from the exterior elevation
     # it is fully hidden behind the exterior drum wall — shown dashed per convention.
     HY = DY_BOT + DRUM_H * 0.45   # handle Y center (~900mm)
-    HW = 110; HH = 42  # handle footprint
+    HW = 13; HH = 308  # McMaster 1871A65: Ø12.7 bar, 308mm long, vertical on the cap-to-cap stile
     # Place handle inside the drum body rectangle, 20mm clear of the interior drum wall.
     hx_handle = DX + DRUM_D - HW - 20
     ax.add_patch(Rectangle((hx_handle, HY - HH / 2), HW, HH,
                             fc="none", ec=C_OUT, lw=1.2, ls=(0, (4, 3)), zorder=7))
-    leader(ax, (hx_handle + HW / 2, HY), (DX + DRUM_D - 230, HY + 200),
-           "100mm PULL HANDLE\n(interior face — hidden;\nwelded, no through-hole)")
+    leader(ax, (hx_handle + HW / 2, HY), (DX + DRUM_D - 340, HY + 260),
+           "DRUM PULL HANDLE (McMaster 1871A65)\n(interior face — hidden; bolted to\nthe cap-to-cap stile, Light-Trap Sheet 11)", bbox=tbs_drawing.LBL_BG)
 
     # ── Transport: the panel + drum SWING about the vertical PIVOT POST ──────
     # The pivot is the film far-left upright at the FAR (Yd) edge (see Sheet 4
@@ -317,7 +317,7 @@ def sheet1():
     # ── EPDM seal leader ─────────────────────────────────────────────────────
     leader(ax, (PW - S, PH / 2 + 200),
            (PW + 320, PH / 2 + 300),
-           "20mm EPDM GASKET\nIN ALUMINUM CHANNEL\n(PERIMETER, ALL SIDES)")
+           "20mm EPDM GASKET\nIN ALUMINUM CHANNEL\n(VERTICAL EDGES — top + bottom\nare strip-brush seals, Sheet 3)")
 
     # ── Dimension lines ───────────────────────────────────────────────────────
     # Panel width
@@ -347,7 +347,7 @@ def sheet1():
             color=C_CL, fontsize=6.5, ha="center", va="bottom", **FONT, alpha=0.8, zorder=15)
 
     # ── Title block ───────────────────────────────────────────────────────────
-    title_block(ax, "SHEET 1 OF 17",
+    title_block(ax, "SHEET 1 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="FRONT ELEVATION — EXTERIOR VIEW",
                 scale_note="SCALE 1:20",
@@ -806,7 +806,7 @@ def sheet2():
     ], X_LO + 20, (Y_LO + Y_HI) / 2 + 160, title="MATERIALS", fs=6, col_w=420)
 
     # ── Title block ────────────────────────────────────────────────────────────
-    title_block(ax, "SHEET 2 OF 17",
+    title_block(ax, "SHEET 2 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="PLAN CROSS-SECTION (SECTION A-A AT H=1000mm) — HOUSED REVOLVING DOOR (HOUSING + C-SHELL DRUM, NO FINS)",
                 scale_note="EQUAL ASPECT  \u00b7  SCALE 1:20 (APPROX)  \u00b7  ALL DIMS IN mm",
@@ -1040,14 +1040,14 @@ def sheet3():
             ha="center", va="center", fontsize=6.5, color=C_DIM,
             **FONT, alpha=0.7, zorder=15)
 
-    # ── Handle bar — interior face only, welded bracket (no through-hole) ────────
+    # ── Handle bar — interior face only, bolted to the cap-to-cap stile ────────
     # Handle projects INWARD from the drum wall into the hollow of the drum.
     # D_DEPTH_R is the interior drum wall face; handle runs D_DEPTH_R-110 → D_DEPTH_R.
     HH = 42
     hx = D_DEPTH_R - 110
     ax.add_patch(plt.Rectangle((hx, H_HANDLE - HH / 2), 110, HH,
                                 fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=7))
-    ax.text(hx + 255, H_HANDLE + 70, "INT. HANDLE\n(welded bracket\nno through-hole)",
+    ax.text(hx + 255, H_HANDLE + 70, "INT. HANDLE\n(bolted to the\ncap-to-cap stile)",
             ha="center", va="top", fontsize=5.5, color=C_DIM, **FONT, zorder=15)
 
     # ── Person silhouette — standing inside drum, feet at drum floor (H_DRUM_BOT) ──
@@ -1320,7 +1320,7 @@ def sheet3():
     leader(ax, (DDX(20), DDY(30)), (DDX(70), DDY(35)), "SWINGING panel edge\n(joint opens as it swings)", col=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
 
     # ── Title block (portrait sheet — taller box, smaller fonts, clipped) ──────
-    title_block(ax, "SHEET 3 OF 17",
+    title_block(ax, "SHEET 3 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="DRUM ELEVATION — SECTION A-A: VERTICAL DRUM, WALKING HEIGHT",
                 scale_note="EQUAL ASPECT  \u00b7  SCALE 1:20 (APPROX)  \u00b7  ALL DIMS IN mm",
@@ -1441,7 +1441,7 @@ def sheet4():
     # panel's near-end (which sweeps to ~X1824/Yd964) — rule 35: never sit text on geometry.
     draw_notes(ax, notes, 1425, 2500, spacing=34, fs=6.5, width=985, font=FONT)
 
-    title_block(ax, "SHEET 4 OF 17",
+    title_block(ax, "SHEET 4 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="ROTATING TRANSPORT + SWING CLEARANCE vs FILM-PLANE LEFT MECHANISM (PLAN)",
                 scale_note="PLAN VIEW · NOT TO SCALE · ALL DIMS IN mm",
@@ -1509,12 +1509,12 @@ def sheet5():
 
     draw_notes(ax, [
         "PULL HANDLE — LOAD PATH",
-        "The handle screws into RIVNUTS set in the 50×50 RHS wall — the swing load reacts into the STEEL frame, never the HDPE skin. Same off-the-shelf pull handle (McMaster 1871A65) as the interior drum handle. Matte-black keeps the interior optically dead (stray-light control for the pinhole).",
+        "The handle screws into RIVNUTS set in the 2×2×0.120in RHS wall — the swing load reacts into the STEEL frame, never the HDPE skin. Same off-the-shelf pull handle (McMaster 1871A65) as the interior drum handle. Matte-black keeps the interior optically dead (stray-light control for the pinhole).",
     ], 60, -78, spacing=5.4, fs=7.0, title_fs=7.6, ha="center",
        color=C_OUT, title_color=C_OUT, width=232, wrap=80,
        border_color=C_DIM, font=FONT)
 
-    title_block(ax, "SHEET 5 OF 17", drawing_title="HINGED LIGHT-TRAP PANEL",
+    title_block(ax, "SHEET 5 OF 18", drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="INTERIOR PULL HANDLE — MOUNTING DETAIL (HORIZONTAL SECTION)",
                 scale_note="DRAWN TO SCALE (isotropic ~1:1) · 50mm BAR · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045, scale=0.75)
@@ -1664,7 +1664,7 @@ def sheet6():
     ax.set_xlim(-260, xW2 + BAY_D + 260)
     ax.set_ylim(yB - 320, yA + H_PANEL + 300)
 
-    title_block(ax, "SHEET 6 OF 17",
+    title_block(ax, "SHEET 6 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="HDPE SURROUND — FLAT-PATTERN CUT SHEETS (6 PIECES)",
                 scale_note="DRAWN TO SCALE (isotropic) · SCALE OFF THE 500mm BAR · ALL DIMS IN mm",
@@ -1845,12 +1845,12 @@ def sheet7():
 
     draw_notes(ax, [
         "SURROUND ASSEMBLY",
-        f"The HDPE surround (bay walls, floor/roof caps, face skins) laps the drum CAGE (50×50×3 RHS, welded into the panel frame) and is blind-riveted @ {LT_RIVET_PITCH}mm + DP8010 bead. The floor/roof caps are PLAIN plates riveted to the frame outside; the housing skin's top/bottom edge butts the cap + a caulk bead (Detail A). Flat patterns → SHEET 6.",
+        f"The HDPE surround (bay walls, floor/roof caps, face skins) laps the drum CAGE (2×2×0.120in RHS, welded into the panel frame) and is blind-riveted @ {LT_RIVET_PITCH}mm + DP8010 bead. The floor/roof caps are PLAIN plates riveted to the frame outside; the housing skin's top/bottom edge butts the cap + a caulk bead (Detail A). Flat patterns → SHEET 6.",
     ], 170, 5, spacing=3.4, fs=6.5, title_fs=7.0, ha="center",
        color=C_OUT, title_color=C_OUT, width=180, wrap=88,
        border_color=C_DIM, font=FONT)
 
-    title_block(ax, "SHEET 7 OF 17",
+    title_block(ax, "SHEET 7 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="HDPE SURROUND — HOUSING JOIN & FRAME RIVET DETAILS",
                 scale_note="ENLARGED SECTIONS · THICKNESS EXAGGERATED · ALL DIMS IN mm",
@@ -1940,7 +1940,7 @@ def _frame_ga(mirror=False):
     # cage dim has a hard stop — the cage itself is detailed on Light-Trap Sheet 8.
 
     # ── swinging-frame perimeter + internal members ──
-    vbar(yL, STEP, PH, "LEFT SWING STILE\n(2×2×0.120in RHS — transport-stay\nhooks weld here, Sheet 12)", (PH * 0.78, (-260, PH * 0.86)))  # bottom stepped up
+    vbar(yL, STEP, PH, "LEFT SWING STILE\n(2×2×0.120in RHS — transport-stay\nlugs weld here, Sheet 17)", (PH * 0.78, (-260, PH * 0.86)))  # bottom stepped up
     vbar(yR - RHS, STEP, PH)                                  # pivot-side vertical (bottom stepped up)
     hbar(PH - RHS, yL, yR)                                    # top rail
     # STEPPED bottom rail: center (jL..jR, drum bay) at Z0 — the corner zones step UP by STEP to clear
@@ -2018,7 +2018,7 @@ def _frame_ga(mirror=False):
     ax.text(PW / 2, PH + 295, f"STEEL FRAME — GENERAL ARRANGEMENT ({_view})",
             ha="center", fontsize=11, fontweight="bold", color=C_OUT, **FONT)
 
-    title_block(ax, "SHEET 9 OF 17" if mirror else "SHEET 8 OF 17",
+    title_block(ax, "SHEET 9 OF 18" if mirror else "SHEET 8 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="STEEL FRAME — GA (EXTERIOR VIEW)" if mirror else "STEEL FRAME — GENERAL ARRANGEMENT + MEMBER SCHEDULE",
                 scale_note=("EXTERIOR ELEVATION (mirror of Sheet 8) · SCALE 1:20 · ALL DIMS IN mm" if mirror
@@ -2041,12 +2041,12 @@ def sheet9(): _frame_ga(mirror=True)    # Sheet 9 — steel frame GA, exterior m
 #   LEFT: vertical section on the swing axis — fixed Ø89 CHS post floor→roof, floor
 #   + roof bolted Ø220 mount plates, 51118 thrust bearing at the base (carries the
 #   ~330 kg vertical), 2× iglide journal bushings (react the overturning couple),
-#   the MOVING hub tube, and 3 frame→hub hinge brackets. RIGHT: Detail A frame→hub
-#   bracket (bolt pattern) + Detail B floor anchor-plate plan.
+#   the MOVING hub tube, and 3 frame→hub hinge brackets. The floor mount plate is
+#   dimensioned on Sheet 18; the frame→hub bracket on Sheet 14.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet10():
     from tbs_constants import (PIVOT_PLATE_W, PIVOT_PLATE_D, PIVOT_PLATE_T, PIVOT_PLATE_BOLT_DX,
-                               PIVOT_PLATE_BOLT_DY, PIVOT_BUSH_Z, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP)
+                               PIVOT_BUSH_Z, FLOOR_PLATE_T)
     R = PIVOT_POST_OD / 2                   # 44.5 — post radius
     PW, PD, PT, ST = PIVOT_PLATE_W, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T
     BUSH_H = 55
@@ -2054,10 +2054,10 @@ def sheet10():
     HGT = C_HGT                             # 2388 — floor→roof
     LX = -250                               # left-label column (text center X)
 
-    fig, ax = plt.subplots(figsize=(16, 13))
+    fig, ax = plt.subplots(figsize=(13.5, 13))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(-720, 1450)
+    ax.set_xlim(-720, 1130)
     ax.set_ylim(-300, HGT + 250)
 
     # ── pivot section (true scale) ────────────────────────────────────────────
@@ -2075,7 +2075,7 @@ def sheet10():
         ax.add_patch(Rectangle((bx - 6, 0), 12, ST + PT, fc="#3A3A42", ec=C_OUT, lw=0.8, zorder=6))
         ax.add_patch(Rectangle((bx - 10, ST + PT), 20, 8, fc="#3A3A42", ec=C_OUT, lw=0.8, zorder=6))
     leader(ax, (cx - PW / 2 + 10, ST + PT / 2), (LX, 260),
-           f"FLOOR MOUNT PLATE {PW}×{PD}×{PT}mm\n— 4× M12 into tapped bosses on the\nfloor-anchor sub-plate (Detail B)", col=C_OUT)
+           f"FLOOR MOUNT PLATE {PW}×{PD}×{PT}mm\n— 4× M12 into tapped bosses on the\nfloor-anchor sub-plate (plan: Sheet 18)", col=C_OUT)
     leader(ax, (cx - PW / 2 - 40, ST / 2), (LX, 60),
            f"LEFT FLOOR-ANCHOR SUB-PLATE ({ST}mm)\nshared with the walkway legs —\nself-tapped to the cross-members", col=C_OUT)
     leader(ax, (cx - PW / 2 + 10, HGT - PT / 2), (LX, HGT - 120), f"ROOF MOUNT PLATE {PW}×{PD}×{PT}mm\n— bolted to the roof rail", col=C_OUT)
@@ -2099,7 +2099,7 @@ def sheet10():
     draw_dim_v(ax, cx - 180, 0, HGT, f"{HGT}mm floor→roof", offset=16, fs=6.6, font=FONT)
     # diameters (dim_h) + component lengths (dim_v) on the pivot post
     draw_dim_h(ax, cx - R, cx + R, HGT + 60, f"Ø{PIVOT_POST_OD:.0f} CHS post", offset=14, fs=6.4, font=FONT)
-    draw_dim_h(ax, cx - R - 14, cx + R + 14, 1000, "Ø116mm hub tube", offset=14, fs=6.2, font=FONT)  # plate size is dimensioned in Detail B
+    draw_dim_h(ax, cx - R - 14, cx + R + 14, 1000, "Ø116mm hub tube", offset=14, fs=6.2, font=FONT)  # plate size is dimensioned on Sheet 18
     draw_dim_v(ax, cx + 300, 180, PIVOT_BUSH_Z[1], f"{PIVOT_BUSH_Z[1] - 180}mm hub tube", offset=16, fs=6.2, font=FONT, right=True)
     _bc = [z + BUSH_H / 2 for z in PIVOT_BUSH_Z]
     draw_dim_v(ax, cx + 240, _bc[0], _bc[1], f"{_bc[1] - _bc[0]:.0f}mm bushing ctrs", offset=16, fs=6.0, font=FONT, right=True)
@@ -2115,41 +2115,17 @@ def sheet10():
     draw_notes(ax, [
         "FRAME → HUB BRACKET",
         "3 hinge brackets FILLET-WELDED to both the hub tube and the leaf's pivot-edge stile (hub + leaf + cage = one weldment). Drawn full-size on SHEET 14 (Frame → Pivot-Post Connection).",
-    ], 940, 2270, spacing=30, fs=6.6, title_fs=7.6, ha="center",
-       color=C_OUT, title_color=C_OUT, width=540, wrap=36,
+    ], 925, 820, spacing=30, fs=6.6, title_fs=7.6, ha="center",
+       color=C_OUT, title_color=C_OUT, width=420, wrap=28,
        border_color=C_DIM, font=FONT)
-
-    # ── RIGHT DETAIL B: floor anchor-plate plan (enlarged; X across, Yd up — far wall at top) ──
-    bx0, by0, sB = 1200, 470, 1.9
-    hw, hd = PW / 2 * sB, PD / 2 * sB
-    bdx, bdy = PIVOT_PLATE_BOLT_DX * sB, PIVOT_PLATE_BOLT_DY * sB
-    ax.text(bx0, by0 + 225 * sB, "DETAIL B — FLOOR ANCHOR PLATE (plan)", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)
-    wall_y = by0 + hd + FLOOR_SUBPLATE_WALL_GAP * sB                         # far-wall inner face
-    ax.add_patch(Rectangle((bx0 - hw - 40 * sB, wall_y), 2 * hw + 80 * sB, 14 * sB, fc="#D8D8D8", ec=C_OUT, lw=1.0, hatch="xx", zorder=4))
-    ax.text(bx0, wall_y + 20 * sB, "FAR SIDE WALL (inner face)", ha="center", fontsize=6, color=C_DIM, **FONT)
-    ax.add_patch(Rectangle((bx0 - hw, by0 - hd), 2 * hw, 2 * hd, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=5))
-    ax.add_patch(Circle((bx0, by0), R * sB, fc=BG, ec=C_OUT, lw=1.0, zorder=6))    # post (welded into the plate)
-    for ddx in (-bdx, bdx):
-        for ddy in (-bdy, bdy):
-            ax.add_patch(Circle((bx0 + ddx, by0 + ddy), 7 * sB, fc=BG, ec=C_OUT, lw=1.0, zorder=6))
-    draw_dim_h(ax, bx0 - hw, bx0 + hw, by0 - hd - 40 * sB, f"{PW}mm", offset=12, fs=6.2, font=FONT, above=False)
-    draw_dim_h(ax, bx0 - bdx, bx0 + bdx, by0 - hd - 14 * sB, f"{2 * PIVOT_PLATE_BOLT_DX}mm", offset=10, fs=6.0, font=FONT, above=False)
-    draw_dim_v(ax, bx0 - hw - 30 * sB, by0 - hd, by0 + hd, f"{PD}mm", offset=10, fs=6.2, font=FONT, right=False)
-    draw_dim_v(ax, bx0 + hw + 14 * sB, by0 - bdy, by0 + bdy, f"{2 * PIVOT_PLATE_BOLT_DY}mm", offset=10, fs=6.0, font=FONT, right=True)
-    draw_dim_v(ax, bx0 + hw + 46 * sB, by0 + hd, wall_y, f"{FLOOR_SUBPLATE_WALL_GAP}mm", offset=10, fs=5.6, font=FONT, right=True)
-    leader(ax, (bx0 + R * sB * 0.7, by0 - R * sB * 0.7), (bx0 + hw + 60 * sB, by0 - hd - 10 * sB), f"Ø{PIVOT_POST_OD:.0f} post, fillet-welded", col=C_OUT, fs=6, ha="left")
-    leader(ax, (bx0 + bdx, by0 + bdy), (bx0 + hw + 60 * sB, by0 + hd - 10 * sB), "4× Ø14 (M12) →\nsub-plate tapped boss", col=C_OUT, fs=6, ha="left")
-    ax.text(bx0, by0 - hd - 95 * sB, f"{PW}×{PD}×{PT} A36 plate · bolts DOWN into the left floor-anchor sub-plate\n"
-            f"(the post axis is {C_WID - PIVOT_YD:.0f}mm off the wall, so the plate is rectangular)",
-            ha="center", fontsize=6.2, color=C_OUT, **FONT)
 
     ax.text(280, HGT + 150, "PIVOT-POST ASSEMBLY — SECTION ON THE SWING AXIS",
             ha="center", fontsize=11, fontweight="bold", color=C_OUT, **FONT)
 
-    title_block(ax, "SHEET 10 OF 17",
+    title_block(ax, "SHEET 10 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
-                subtitle="PIVOT-POST ASSEMBLY — SECTION + ANCHOR PLATE (frame→hub: Sheet 14)",
-                scale_note="SECTION 1:20 · DETAILS ENLARGED · ALL DIMS IN mm",
+                subtitle="PIVOT-POST ASSEMBLY — SECTION (floor plate: Sheet 18)",
+                scale_note="SECTION 1:20 · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet10.png"), dpi=DIAGRAM_DPI,
                 bbox_inches="tight", facecolor=BG)
@@ -2256,7 +2232,7 @@ def sheet11():
     ], -340, -150, spacing=64, fs=6.4, title_fs=7.0, width=1420, wrap=96,
        color=C_OUT, title_color=C_OUT, border_color=C_DIM, font=FONT)
 
-    title_block(ax, "SHEET 11 OF 17",
+    title_block(ax, "SHEET 11 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="FAN-B SWINGING MOUNT PANEL — FABRICATION (louvre opening, pockets, tee-nuts + frame-tab holes)",
                 scale_note="DRAWN TO SCALE · ALL DIMS IN mm",
@@ -2267,10 +2243,9 @@ def sheet11():
     print("  docs/assets/hingepanel-sheet11.png saved")
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# SHEET 12  —  Frame Hardware Attachments (three details)
+# SHEET 12  —  Frame Hardware Attachments (two details)
 #   A — 1619A74 lift-and-turn cam latch on a bridge tab over the fixed left box (plan section).
-#   B — transport-stay hook: welded to the left perimeter RHS stile (§5.2).
-#   C — top/bottom brush strip: McMaster 74405T126 brush in an 8813T53 Al holder,
+#   B — top/bottom brush strip: McMaster 74405T126 brush in an 8813T53 Al holder,
 #       screwed to the FIXED door frame.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet12():
@@ -2367,7 +2342,7 @@ def sheet12():
     draw_dim_h(ax, Cx + 48, _fc, 48, "14mm", offset=6, above=False, fs=5.6, font=FONT)   # position on the holder channel
     draw_dim_h(ax, Cx + 30, _fc, 34, "25mm", offset=6, above=False, fs=6, font=FONT)     # position on the 50×50 frame
 
-    title_block(ax, "SHEET 12 OF 17",
+    title_block(ax, "SHEET 12 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="DOOR-FRAME HARDWARE — CAM LATCH · BRUSH STRIP",
                 scale_note="ENLARGED DETAILS · ALL DIMS IN mm",
@@ -2444,7 +2419,7 @@ def sheet13():
     leader(ax, vB(6, 38), vB(-20, 46), "frame stile\n(to the side)", col=C_OUT, fs=6.0)
     leader(ax, vB(78, 8), vB(96, 6), "18mm ply\n(behind)", col=C_OUT, fs=6.0)
 
-    title_block(ax, "SHEET 13 OF 17",
+    title_block(ax, "SHEET 13 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="PLYWOOD → FRAME ATTACHMENT — WELDED TAB + CAPTIVE TEE-NUT",
                 scale_note="SECTIONS TO SCALE (≈1:1) · ALL DIMS IN mm",
@@ -2525,7 +2500,7 @@ def sheet14():
         "stile (which can't be back-tightened); all-welded steel.",
         ], ox - 40 * s, oy - 130 * s, spacing=40, fs=6.0, width=800, font=FONT)
 
-    title_block(ax, "SHEET 14 OF 17",
+    title_block(ax, "SHEET 14 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="FRAME → PIVOT-POST CONNECTION (hub hinge bracket)",
                 scale_note="ELEVATION + ENLARGED DETAIL · ALL DIMS IN mm",
@@ -2669,7 +2644,7 @@ def sheet15():
     ], WID + 45, 575, spacing=22, fs=5, title_fs=6, color="#403000",
        title_color="#806010", width=575, border_color="#806010", font=FONT)
 
-    title_block(ax, "SHEET 15 OF 17",
+    title_block(ax, "SHEET 15 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="TRANSPORT-SWING BOTTOM CLEARANCE — DRUM CAGE vs FIXED POSTS/TRAY + PANEL vs WALL BRACKETS",
                 scale_note="SECTION Yd–Z · EQUAL ASPECT · ALL DIMS IN mm",
@@ -2936,7 +2911,7 @@ def sheet16():
     ], WID + 380, 892, spacing=19, fs=5.5, title_fs=6.4, color="#403000",
        title_color="#806010", width=450, wrap=50, border_color="#806010", font=FONT)
 
-    title_block(ax, "SHEET 16 OF 17",
+    title_block(ax, "SHEET 16 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="PULL-OUT CORNER APRON + FIXED FULL-WIDTH BASE — removable under-leaf light seal",
                 scale_note="SECTION + ELEVATION · ALL DIMS IN mm",
@@ -2949,20 +2924,17 @@ def sheet16():
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 17  —  Transport lock (pulled off Sheet 12): the whole swung-panel stay on
-#   one focused sheet — general arrangement + the panel-side receiver lug (new fab
-#   detail) + the near-wall anchor (moved from the old Sheet 12 Detail D).
+#   one focused sheet — general arrangement, the anchor section through the wall,
+#   and the stay locations. The lug + anchor plates are dimensioned on Sheet 18.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet17():
-    from tbs_constants import (LT_STAY_PLATE_HW, LT_STAY_PLATE_T, LT_STAY_BOLT_OFF,
-                               LT_STAY_BOLT_D, LT_STAY_LUG_T, LT_STAY_LUG_PROJ,
-                               LT_STAY_LUG_H, LT_STAY_LUG_HOLE, LT_STAY_LUG_EDGE,
-                               LT_STAY_Z, PANEL_FLOOR_GAP, BRACE_Z_TOP, LT_STAY_BOLT_L,
-                               LT_STAY_SLEEVE_OD, LT_STAY_SLEEVE_ID, WALL_SLEEVE_L)
-    fig, ax = plt.subplots(figsize=(27, 8.5))
+    from tbs_constants import (LT_STAY_PLATE_T, LT_STAY_LUG_H, LT_STAY_LUG_HOLE,
+                               LT_STAY_Z, PANEL_FLOOR_GAP, BRACE_Z_TOP)
+    fig, ax = plt.subplots(figsize=(13, 9.5))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(0, 840)
-    ax.set_ylim(-180, 220)
+    ax.set_xlim(0, 470)
+    ax.set_ylim(-150, 220)
 
     # ═══ DETAIL A — transport-lock general arrangement (one stay, swung pose) ═══
     Ax = 6
@@ -2973,7 +2945,7 @@ def sheet17():
     leader(ax, (Ax + 20, 112), (Ax + 6, 152), "swing-panel LEFT stile\n(2×2×0.120 RHS)", col=C_OUT, fs=6, ha="left")
     ax.add_patch(Rectangle((Ax + 46, 78), 42, 14, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=5))               # panel lug
     ax.add_patch(Circle((Ax + 80, 85), 6, fc=BG, ec=C_OUT, lw=1.3, zorder=6))
-    leader(ax, (Ax + 70, 85), (Ax + 58, 134), "panel-side lug\n(Detail B)", col=C_OUT, fs=6)
+    leader(ax, (Ax + 70, 85), (Ax + 58, 134), "panel-side lug\n(Sheet 18 Detail B)", col=C_OUT, fs=6)
     ax.add_patch(Rectangle((Ax + 94, 81), 20, 8, fc="#9AA0A6", ec=C_OUT, lw=1.0, zorder=6))              # jaw + rod
     ax.add_patch(Rectangle((Ax + 114, 78), 26, 14, fc="#8A8F98", ec=C_OUT, lw=1.1, zorder=7))            # barrel
     ax.add_patch(Rectangle((Ax + 140, 81), 26, 8, fc="#9AA0A6", ec=C_OUT, lw=1.0, zorder=6))             # rod + eye
@@ -2982,64 +2954,12 @@ def sheet17():
     ax.add_patch(Rectangle((Ax + 176, 55), 8, 60, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))               # interior plate
     ax.add_patch(Rectangle((Ax + 184, 58), 6, 54, fc=C_STEEL, ec=C_OUT, lw=0.9, hatch="////", zorder=4))  # wall
     ax.add_patch(Rectangle((Ax + 190, 55), 8, 60, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))               # exterior plate
-    leader(ax, (Ax + 180, 85), (Ax + 190, 134), "near-wall anchor\n(Detail C)", col=C_OUT, fs=6)
+    leader(ax, (Ax + 180, 85), (Ax + 190, 134), "near-wall anchor\n(Sheet 18 Detail C)", col=C_OUT, fs=6)
 
-    # ═══ DETAIL B — panel-side receiver lug (welded eye lug on the stile) ═══
-    Bx, s = 270, 0.8
-    ax.text(Bx + 78, 205, "DETAIL B — PANEL-SIDE RECEIVER LUG", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(Bx + 78, 192, "welded steel eye lug — the turnbuckle jaw clevis-pins here (NEW)", ha="center", fontsize=6.3, color=C_DIM, **FONT)
-    sx0, sz0 = Bx + 6, 62
-    ax.add_patch(Rectangle((sx0, sz0), 40, 68, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=4))     # stile (side)
-    ax.add_patch(Rectangle((sx0 + 3, sz0 + 3), 34, 62, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
-    leader(ax, (sx0 + 20, sz0), (sx0 + 2, sz0 - 28), "2×2×0.120 RHS stile", col=C_OUT, fs=6, ha="left")
-    lp, lh = LT_STAY_LUG_PROJ * s, LT_STAY_LUG_H * s
-    lug_x, lug_z = sx0 + 40, sz0 + (68 - lh) / 2
-    ax.add_patch(Rectangle((lug_x, lug_z), lp, lh, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))              # lug plate
-    hcx, hcz = lug_x + lp - LT_STAY_LUG_EDGE * s, lug_z + lh / 2
-    ax.add_patch(Circle((hcx, hcz), LT_STAY_LUG_HOLE * s / 2, fc=BG, ec=C_OUT, lw=1.3, zorder=6))
-    ax.add_patch(Polygon([(lug_x, lug_z), (lug_x + 8, lug_z), (lug_x, lug_z + 8)], closed=True, fc=C_OUT, ec="none", zorder=7))        # fillet weld
-    ax.add_patch(Polygon([(lug_x, lug_z + lh), (lug_x + 8, lug_z + lh), (lug_x, lug_z + lh - 8)], closed=True, fc=C_OUT, ec="none", zorder=7))
-    # proj (below) · hole edge-distance from the tip (dim_h, above) · hole centered (dim_v 30/30 chain, right)
-    draw_dim_h(ax, lug_x, lug_x + lp, lug_z - 8, f"{LT_STAY_LUG_PROJ}mm", fs=6, offset=7, above=False)
-    draw_dim_h(ax, hcx, lug_x + lp, lug_z + lh + 8, f"{LT_STAY_LUG_EDGE}mm", fs=6, offset=6)
-    draw_dim_v(ax, lug_x + lp + 8, lug_z, hcz, f"{LT_STAY_LUG_H // 2}mm", fs=6, offset=7, right=True)
-    draw_dim_v(ax, lug_x + lp + 8, hcz, lug_z + lh, f"{LT_STAY_LUG_H // 2}mm", fs=6, offset=7, right=True)
-    leader(ax, (hcx, hcz), (hcx - 4, lug_z + lh + 30), f"Ø{LT_STAY_LUG_HOLE} pin hole\n(M16 jaw)", col=C_OUT, fs=6, ha="right")
-    leader(ax, (lug_x + 6, hcz), (lug_x + 50, lug_z - 28), f"{LT_STAY_LUG_T}mm steel eye lug", col=C_OUT, fs=6, ha="right")
-    leader(ax, (lug_x + 4, lug_z + lh - 4), (lug_x - 18, lug_z + lh + 20), "6mm fillet weld\nall round to the stile", col=C_OUT, fs=6, ha="right")
-
-    # ═══ DETAIL C — near-wall anchor (front view + plate-pair section) ═══  [moved off Sheet 12]
-    Cx = 452
-    PW, BGAUGE, sf = 2 * LT_STAY_PLATE_HW, 2 * LT_STAY_BOLT_OFF, 0.42
-    cx, cy = Cx + 92, 140
-    hpw, hbg, br = LT_STAY_PLATE_HW * sf, LT_STAY_BOLT_OFF * sf, (LT_STAY_BOLT_D / 2) * sf
-    ax.text(Cx + 92, 205, "DETAIL C — NEAR-WALL ANCHOR", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(Cx + 92, 192, "inside + outside plate pair, 4× M16 through the near wall", ha="center", fontsize=6.3, color=C_DIM, **FONT)
-    ax.add_patch(Rectangle((cx - hpw, cy - hpw), 2 * hpw, 2 * hpw, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=4))
-    for ddx in (-hbg, hbg):
-        for ddz in (-hbg, hbg):
-            ax.add_patch(Circle((cx + ddx, cy + ddz), br, fc=BG, ec=C_OUT, lw=1.1, zorder=6))
-    ax.add_patch(Circle((cx, cy), 8, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=6))
-    ax.add_patch(Circle((cx, cy), 4, fc=BG, ec=C_OUT, lw=1.0, zorder=7))
-    draw_dim_h(ax, cx - hpw, cx + hpw, cy - hpw - 22, f"{PW}mm", fs=6, offset=8, above=False)
-    draw_dim_v(ax, cx - hpw - 22, cy - hpw, cy + hpw, f"{PW}mm", fs=6, offset=8, right=False)
-    draw_dim_v(ax, cx + hpw + 8, cy - hbg, cy + hbg, f"{BGAUGE}mm", fs=6, offset=8, right=True)
-    _edge = LT_STAY_PLATE_HW - LT_STAY_BOLT_OFF   # bolt edge distance — completes the 30/140/30 chain = plate height
-    draw_dim_v(ax, cx + hpw + 8, cy + hbg, cy + hpw, f"{_edge}mm", fs=6, offset=8, right=True)
-    draw_dim_v(ax, cx + hpw + 8, cy - hpw, cy - hbg, f"{_edge}mm", fs=6, offset=8, right=True)
-    # locate the welded stay EYE at the plate center: 100mm from the left edge (dim_h) + from the bottom edge (dim_v)
-    draw_dim_h(ax, cx - hpw, cx, cy - hpw - 8, f"{LT_STAY_PLATE_HW}mm", fs=6, offset=8, above=False)
-#     draw_dim_v(ax, cx + hpw + 28, cy - hpw, cy, f"{LT_STAY_PLATE_HW}mm", fs=6, offset=8, right=True)
-    draw_dim_v(ax, cx - hpw - 8, cy - hpw, cy, f"{LT_STAY_PLATE_HW}mm", fs=6, offset=8, right=False)
-    # HORIZONTAL hole positions (dim_h) — edge · gauge · edge above the plate (the 30/90/30 chain = 150 width)
-    draw_dim_h(ax, cx - hbg, cx + hbg, cy + hpw + 8, f"{BGAUGE}mm", fs=6, offset=7, above=True)
-    draw_dim_h(ax, cx - hpw, cx - hbg, cy + hpw + 8, f"{_edge}mm", fs=5.4, offset=7, above=True)
-    draw_dim_h(ax, cx + hbg, cx + hpw, cy + hpw + 8, f"{_edge}mm", fs=5.4, offset=7, above=True)
-    leader(ax, (cx - hbg, cy + hbg), (cx - hpw - 28, cy + 20), f"4× Ø{LT_STAY_BOLT_D}\n(M16) THROUGH", col=C_OUT, fs=6, ha="right")
-    leader(ax, (cx, cy), (cx - hpw - 28, cy - 24), "welded stay EYE\n(turnbuckle clevis)", col=C_OUT, fs=6, ha="right")
-    px, syd = Cx + 44, -46
-    ax.text(Cx + 92, 8, "DETAIL C — SECTION on the stay-EYE centerline", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(Cx + 92, 0, "plate pair sandwiches the wall · the 4× M16 CLAMP bolts are the corner holes above (not on this line)", ha="center", fontsize=5.6, color=C_DIM, **FONT)
+    # ═══ NEAR-WALL ANCHOR — section through the wall (plates: Sheet 18) ═══
+    px, syd = 70, -32
+    ax.text(106, 32, "NEAR-WALL ANCHOR — SECTION on the stay-EYE centerline", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(106, 24, "plate pair sandwiches the wall · the 4× M16 clamp bolts are off this line (Sheet 18 Detail C)", ha="center", fontsize=5.6, color=C_DIM, **FONT)
     ax.add_patch(Rectangle((px, syd), 9, 40, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))
     ax.add_patch(Rectangle((px + 9, syd + 6), 8, 28, fc=C_STEEL, ec=C_OUT, lw=0.9, hatch="////", zorder=4))
     ax.add_patch(Rectangle((px + 17, syd), 9, 40, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))
@@ -3051,9 +2971,9 @@ def sheet17():
     leader(ax, (px + 18, syd + 30), (px + 65, syd + 30), f"2× {LT_STAY_PLATE_T}mm\nA36 plate", col=C_OUT, fs=6)
     leader(ax, (px + 60, syd + 10), (px + 88, syd + 24), "welded stay EYE + turnbuckle rod\n(NOT a clamp bolt)", col=C_OUT, fs=5.6, ha="left")
 
-    # ═══ DETAIL D — STAY LOCATIONS (swing-stile elevation · heights from the floor) ═══
-    Dx = 690
-    ax.text(Dx + 40, 205, "DETAIL D — STAY LOCATIONS", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    # ═══ DETAIL B — STAY LOCATIONS (swing-stile elevation · heights from the floor) ═══
+    Dx = 250
+    ax.text(Dx + 40, 205, "DETAIL B — STAY LOCATIONS", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
     ax.text(Dx + 40, 192, "swing-stile elevation · lug offsets from the end rails", ha="center", fontsize=6.3, color=C_DIM, **FONT)
     _dsc = 139.0 / BRACE_Z_TOP              # Z(mm) → sheet units; header 2244 → ~139 units (top ≈ y165, clears the title)
     def _dz(z):
@@ -3067,7 +2987,10 @@ def sheet17():
     _railh = 6
     for _zb, _lbl, _va in ((PANEL_FLOOR_GAP, "BOTTOM RAIL", "top"), (BRACE_Z_TOP, "TOP HEADER", "bottom")):
         ax.add_patch(Rectangle((stx - 26, _dz(_zb) - _railh / 2), stw + 26, _railh, fc=C_STEEL, ec=C_OUT, lw=1.1, hatch="///", zorder=4.6))
-        ax.text(stx + stw + 4, _dz(_zb), _lbl, fontsize=5.4, color=C_DIM, va="center", ha="left", **FONT)
+        if _va == "top":
+            ax.text(stx + stw + 4, _dz(_zb), _lbl, fontsize=5.4, color=C_DIM, va="center", ha="left", **FONT)
+        else:
+            ax.text(stx - 26, _dz(_zb) + _railh / 2 + 1.5, _lbl, fontsize=5.4, color=C_DIM, va="bottom", ha="left", **FONT)
     _lh = LT_STAY_LUG_H * _dsc              # lug height TO SCALE — sits within the stile (60mm @ Z2210 tops out below the Z2244 header)
     for z in LT_STAY_Z:                     # the two stay lugs (one at each height)
         ax.add_patch(Rectangle((stx + stw, _dz(z) - _lh / 2), 12, _lh, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=5))
@@ -3077,28 +3000,170 @@ def sheet17():
     draw_dim_v(ax, stx - 30, _dz(LT_STAY_Z[1]), _dz(BRACE_Z_TOP), f"{int(BRACE_Z_TOP - LT_STAY_Z[1])}mm", fs=6, offset=7, right=False)
     _midz = (_dz(LT_STAY_Z[0]) + _dz(LT_STAY_Z[1])) / 2
     leader(ax, (stx + stw / 2, _midz), (stx + stw + 32, _midz), "swing stile\n(2×2×0.120 RHS)", col=C_OUT, fs=6, ha="left")
-    leader(ax, (stx + stw + 7, _dz(LT_STAY_Z[1])), (stx + stw + 44, _dz(LT_STAY_Z[1]) - 8), "stay lug ×2\n(Details B + C)", col=C_OUT, fs=6, ha="left")
+    leader(ax, (stx + stw + 7, _dz(LT_STAY_Z[1])), (stx + stw + 44, _dz(LT_STAY_Z[1]) - 8), "stay lug ×2\n(Sheet 18 Detail B)", col=C_OUT, fs=6, ha="left")
 
     draw_notes(ax, [
         "TRANSPORT LOCK — SPEC:",
-        f"1. Two stays (top Z{LT_STAY_Z[1]}, bottom Z{LT_STAY_Z[0]} AFF — located in Detail D), each a couple: swing-stile lug ↔ 3/4in jaw-jaw turnbuckle ↔ near-wall anchor.",
+        f"1. Two stays (top Z{LT_STAY_Z[1]}, bottom Z{LT_STAY_Z[0]} AFF — located in Detail B), each a couple: swing-stile lug ↔ 3/4in jaw-jaw turnbuckle ↔ near-wall anchor.",
         f"2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with 3001T514 (RH) + 3001T714 (LH) jaw ends in place of its stub studs, 2995T902 jam nuts; both jaws pin (5/8in) through the Ø{LT_STAY_LUG_HOLE} holes in the panel lug and the wall-anchor eye, 1/4in spacer washers each side of the 12mm plate. Spans ~27–39in pin to pin (the stay is ~35in).",
-        f"3. Panel lug (Detail B): {LT_STAY_LUG_T}mm steel eye plate, Ø{LT_STAY_LUG_HOLE} pin hole, 6mm fillet-welded all-round to the left 2×2×0.120in RHS stile.",
-        f"4. Wall anchor (Detail C): 2× {2*LT_STAY_PLATE_HW}×{2*LT_STAY_PLATE_HW}×{LT_STAY_PLATE_T}mm A36 plate pair, 4× M16×{LT_STAY_BOLT_L} Gr.8.8 through the near wall @ {2*LT_STAY_BOLT_OFF}mm gauge, welded eye.",
-        f"   Each bolt carries a CRUSH SLEEVE (Ø{LT_STAY_SLEEVE_OD}×Ø{LT_STAY_SLEEVE_ID} DOM, L={WALL_SLEEVE_L}mm, cut to the measured",
-        "   corrugation hollow) so the 225 N·m preload cannot fold the single wall sheet.",
-        "5. ENGAGE the stays only after the panel is swung + latched at the transport angle; RELEASE both before swinging back.",
-    ], 15, -56, spacing=8, fs=6, title_fs=7.0, color=C_OUT, title_color=C_OUT, width=400, wrap=150, border_color=C_DIM, font=FONT)
+        "3. Panel receiver lug, near-wall anchor plates, through-bolts + crush sleeves: SHEET 18.",
+        "4. ENGAGE the stays only after the panel is swung + latched at the transport angle; RELEASE both before swinging back.",
+    ], 15, -52, spacing=9, fs=6.4, title_fs=7.2, color=C_OUT, title_color=C_OUT, width=440, wrap=150, border_color=C_DIM, font=FONT)
 
-    title_block(ax, "SHEET 17 OF 17",
+    title_block(ax, "SHEET 17 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
-                subtitle="TRANSPORT LOCK — GA · PANEL RECEIVER LUG · NEAR-WALL ANCHOR · STAY LOCATIONS",
-                scale_note="ENLARGED DETAILS · ALL DIMS IN mm",
+                subtitle="TRANSPORT LOCK — GA · ANCHOR SECTION · STAY LOCATIONS (plates: Sheet 18)",
+                scale_note="SCHEMATIC DETAILS · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet17.png"), dpi=DIAGRAM_DPI,
                 bbox_inches="tight", facecolor=BG)
     plt.close(fig)
     print("  docs/assets/hingepanel-sheet17.png saved")
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SHEET 18  —  Pivot + transport-lock plates: the three flat steel parts drawn as
+#   single-part blueprints at true mm. A: pivot floor mount plate (plan).
+#   B: transport-stay receiver lug (side + edge view). C: near-wall anchor plate.
+# ═══════════════════════════════════════════════════════════════════════════════
+def sheet18():
+    from tbs_constants import (PIVOT_PLATE_W, PIVOT_PLATE_D, PIVOT_PLATE_T, PIVOT_PLATE_BOLT_DX,
+                               PIVOT_PLATE_BOLT_DY, FLOOR_SUBPLATE_WALL_GAP,
+                               LT_STAY_PLATE_HW, LT_STAY_PLATE_T, LT_STAY_BOLT_OFF,
+                               LT_STAY_BOLT_D, LT_STAY_LUG_T, LT_STAY_LUG_PROJ,
+                               LT_STAY_LUG_H, LT_STAY_LUG_HOLE, LT_STAY_LUG_EDGE,
+                               LT_STAY_BOLT_L, LT_STAY_SLEEVE_OD, LT_STAY_SLEEVE_ID, WALL_SLEEVE_L)
+    fig, ax = plt.subplots(figsize=(18, 11))
+    fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
+    ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(0, 1080)
+    ax.set_ylim(-290, 225)
+    ln = dict(fc=BG, ec=C_OUT, lw=1.4, zorder=5)
+    wit = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
+
+    # ═══ DETAIL A — pivot floor mount plate (plan; X across, Yd up — far wall at top) ═══
+    PW, PD, PT = PIVOT_PLATE_W, PIVOT_PLATE_D, PIVOT_PLATE_T
+    bdx, bdy = PIVOT_PLATE_BOLT_DX, PIVOT_PLATE_BOLT_DY
+    ex_a, ey_a = (PW - 2 * bdx) // 2, (PD - 2 * bdy) // 2      # hole edge distances
+    ax0, ay0 = 175, 70                                        # plate center
+    hw, hd = PW / 2, PD / 2
+    ax.text(ax0, 205, "DETAIL A — PIVOT FLOOR MOUNT PLATE (plan)", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(ax0, 192, f"{PW}×{PD}×{PT}mm A36 · 1 REQ · bolts DOWN onto the left floor-anchor sub-plate", ha="center", fontsize=6.3, color=C_DIM, **FONT)
+    wall_y = ay0 + hd + FLOOR_SUBPLATE_WALL_GAP
+    ax.add_patch(Rectangle((ax0 - hw - 30, wall_y), PW + 60, 12, fc="none", ec=C_OUT, lw=0.8, hatch="xx", zorder=4))
+    ax.text(ax0, wall_y + 20, "FAR SIDE WALL (inner face)", ha="center", fontsize=6, color=C_DIM, **FONT)
+    ax.add_patch(Rectangle((ax0 - hw, ay0 - hd), PW, PD, **ln))
+    ax.add_patch(Circle((ax0, ay0), PIVOT_POST_OD / 2, fc="none", ec=C_OUT, lw=1.0, ls=(0, (4, 2)), zorder=6))
+    ax.plot([ax0 - hw - 8, ax0 + hw + 8], [ay0, ay0], color=C_CL, lw=0.6, ls=(0, (8, 3, 2, 3)), zorder=6)
+    ax.plot([ax0, ax0], [ay0 - hd - 8, ay0 + hd + 8], color=C_CL, lw=0.6, ls=(0, (8, 3, 2, 3)), zorder=6)
+    for ddx in (-bdx, bdx):
+        for ddy in (-bdy, bdy):
+            ax.add_patch(Circle((ax0 + ddx, ay0 + ddy), 7, fc=BG, ec=C_OUT, lw=1.1, zorder=7))
+    draw_dim_h(ax, ax0 - hw, ax0 + hw, ay0 - hd - 52, f"{PW}mm", offset=10, fs=6.4, font=FONT, above=False)
+    draw_dim_h(ax, ax0 - hw, ax0 - bdx, ay0 - hd - 22, f"{ex_a}mm", offset=8, fs=6.0, font=FONT, above=False)
+    draw_dim_h(ax, ax0 - bdx, ax0 + bdx, ay0 - hd - 22, f"{2 * bdx}mm", offset=8, fs=6.0, font=FONT, above=False)
+    draw_dim_h(ax, ax0 + bdx, ax0 + hw, ay0 - hd - 22, f"{ex_a}mm", offset=8, fs=6.0, font=FONT, above=False)
+    draw_dim_v(ax, ax0 - hw - 52, ay0 - hd, ay0 + hd, f"{PD}mm", offset=10, fs=6.4, font=FONT, right=False)
+    draw_dim_v(ax, ax0 + hw + 22, ay0 - hd, ay0 - bdy, f"{ey_a}mm", offset=8, fs=6.0, font=FONT, right=True)
+    draw_dim_v(ax, ax0 + hw + 22, ay0 - bdy, ay0 + bdy, f"{2 * bdy}mm", offset=8, fs=6.0, font=FONT, right=True)
+    draw_dim_v(ax, ax0 + hw + 22, ay0 + bdy, ay0 + hd, f"{ey_a}mm", offset=8, fs=6.0, font=FONT, right=True)
+    for ddx in (-bdx, bdx):
+        ax.plot([ax0 + ddx, ax0 + ddx], [ay0 - bdy, ay0 - hd - 22], **wit)
+    for ddy in (-bdy, bdy):
+        ax.plot([ax0 + bdx, ax0 + hw + 22], [ay0 + ddy, ay0 + ddy], **wit)
+    leader(ax, (ax0 + bdx + 5, ay0 + bdy + 5), (ax0 + hw + 72, ay0 + hd - 22), "4× Ø14 THRU (M12)", col=C_OUT, fs=6.2, ha="left")
+    leader(ax, (ax0 + PIVOT_POST_OD / 2, ay0 - 12), (ax0 + hw + 45, ay0 - 20),
+           f"Ø{PIVOT_POST_OD:.0f} post, centered —\nfillet-welded all round", col=C_OUT, fs=6.2, ha="left")
+    leader(ax, (ax0 + hw, ay0 + hd + FLOOR_SUBPLATE_WALL_GAP / 2), (ax0 + hw + 60, ay0 + hd + 30),
+           f"{FLOOR_SUBPLATE_WALL_GAP}mm to the wall", col=C_OUT, fs=6.2, ha="left")
+
+    # ═══ DETAIL B — transport-stay receiver lug (side view on the stile + edge view) ═══
+    lp, lh, lt = LT_STAY_LUG_PROJ, LT_STAY_LUG_H, LT_STAY_LUG_T
+    sx0, sw, sh = 440, BRACE_RHS, 100                         # stile section (context, cut)
+    sz0 = 30
+    ax.text(sx0 + 70, 205, "DETAIL B — TRANSPORT-STAY RECEIVER LUG", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(sx0 + 70, 192, f"{lp}×{lh}×{lt}mm steel plate · 2 REQ · welded to the left swing stile", ha="center", fontsize=6.3, color=C_DIM, **FONT)
+    ax.add_patch(Rectangle((sx0, sz0), sw, sh, fc="none", ec=C_OUT, lw=1.0, hatch="///", zorder=4))
+    ax.add_patch(Rectangle((sx0 + 3, sz0 + 3), sw - 6, sh - 6, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
+    leader(ax, (sx0, sz0 + 20), (sx0 - 8, sz0 - 22), "2×2×0.120in\nRHS stile", col=C_DIM, fs=6, ha="right")
+    lug_x, lug_z = sx0 + sw, sz0 + (sh - lh) / 2
+    ax.add_patch(Rectangle((lug_x, lug_z), lp, lh, **ln))
+    hcx, hcz = lug_x + lp - LT_STAY_LUG_EDGE, lug_z + lh / 2
+    ax.add_patch(Circle((hcx, hcz), LT_STAY_LUG_HOLE / 2, fc=BG, ec=C_OUT, lw=1.3, zorder=6))
+    ax.plot([hcx - 14, hcx + 14], [hcz, hcz], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
+    ax.plot([hcx, hcx], [hcz - 14, hcz + 14], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
+    ax.add_patch(Polygon([(lug_x, lug_z), (lug_x + 6, lug_z), (lug_x, lug_z + 6)], closed=True, fc=C_OUT, ec="none", zorder=7))
+    ax.add_patch(Polygon([(lug_x, lug_z + lh), (lug_x + 6, lug_z + lh), (lug_x, lug_z + lh - 6)], closed=True, fc=C_OUT, ec="none", zorder=7))
+    draw_dim_h(ax, lug_x, lug_x + lp, lug_z - 18, f"{lp}mm", fs=6.2, offset=8, above=False, font=FONT)
+    draw_dim_h(ax, hcx, lug_x + lp, lug_z + lh + 14, f"{LT_STAY_LUG_EDGE}mm", fs=6.0, offset=7, font=FONT)
+    draw_dim_v(ax, lug_x + lp + 14, lug_z, hcz, f"{lh // 2}mm", fs=6.0, offset=7, right=True, font=FONT)
+    draw_dim_v(ax, lug_x + lp + 14, hcz, lug_z + lh, f"{lh // 2}mm", fs=6.0, offset=7, right=True, font=FONT)
+    draw_dim_v(ax, lug_x + lp + 50, lug_z, lug_z + lh, f"{lh}mm", fs=6.2, offset=8, right=True, font=FONT)
+    leader(ax, (hcx - LT_STAY_LUG_HOLE / 2 * 0.7, hcz + LT_STAY_LUG_HOLE / 2 * 0.7), (lug_x + lp + 44, lug_z + lh + 60),
+           f"Ø{LT_STAY_LUG_HOLE} THRU (5/8in jaw pin)", col=C_OUT, fs=6.2, ha="center")
+    leader(ax, (lug_x + 3, lug_z + lh - 3), (lug_x - 14, lug_z + lh + 42), "6mm fillet weld,\nall round to the stile", col=C_OUT, fs=6.2, ha="right")
+    # edge view (looking down the stile): lug thickness
+    ez = -70
+    ax.text(sx0 + 70, ez + 46, "EDGE VIEW (from above)", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
+    ax.add_patch(Rectangle((sx0, ez - sw / 2), sw, sw, fc="none", ec=C_OUT, lw=1.0, hatch="///", zorder=4))
+    ax.add_patch(Rectangle((sx0 + 3, ez - sw / 2 + 3), sw - 6, sw - 6, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
+    ax.add_patch(Rectangle((lug_x, ez - lt / 2), lp, lt, **ln))
+    ax.plot([hcx, hcx], [ez - lt / 2 - 6, ez + lt / 2 + 6], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
+    leader(ax, (lug_x + lp - 8, ez - lt / 2), (lug_x + lp + 34, ez - 30), f"{lt}mm THK", col=C_OUT, fs=6.2, ha="left")
+    ax.text(sx0 + sw / 2, ez - sw / 2 - 12, "stile", ha="center", fontsize=5.8, color=C_DIM, **FONT)
+
+    # ═══ DETAIL C — near-wall anchor plate (front view + edge view) ═══
+    hp, bo, br = LT_STAY_PLATE_HW, LT_STAY_BOLT_OFF, LT_STAY_BOLT_D / 2
+    _edge = LT_STAY_PLATE_HW - LT_STAY_BOLT_OFF
+    cx, cy = 865, 70
+    ax.text(cx + 20, 205, "DETAIL C — NEAR-WALL ANCHOR PLATE", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(cx + 20, 192, f"{2 * hp}×{2 * hp}×{LT_STAY_PLATE_T}mm A36 · 4 REQ (inside + outside pair per stay)", ha="center", fontsize=6.3, color=C_DIM, **FONT)
+    ax.add_patch(Rectangle((cx - hp, cy - hp), 2 * hp, 2 * hp, **ln))
+    for ddx in (-bo, bo):
+        for ddz in (-bo, bo):
+            ax.add_patch(Circle((cx + ddx, cy + ddz), br, fc=BG, ec=C_OUT, lw=1.1, zorder=6))
+    ax.add_patch(Circle((cx, cy), LT_STAY_LUG_HOLE / 2, fc=BG, ec=C_OUT, lw=1.1, ls=(0, (3, 2)), zorder=6))
+    ax.plot([cx - hp - 8, cx + hp + 8], [cy, cy], color=C_CL, lw=0.6, ls=(0, (8, 3, 2, 3)), zorder=6)
+    ax.plot([cx, cx], [cy - hp - 8, cy + hp + 8], color=C_CL, lw=0.6, ls=(0, (8, 3, 2, 3)), zorder=6)
+    draw_dim_h(ax, cx - hp, cx + hp, cy - hp - 52, f"{2 * hp}mm", fs=6.4, offset=10, above=False, font=FONT)
+    draw_dim_h(ax, cx - hp, cx, cy - hp - 22, f"{hp}mm", fs=6.0, offset=8, above=False, font=FONT)
+    draw_dim_h(ax, cx - hp, cx - bo, cy + hp + 16, f"{_edge}mm", fs=6.0, offset=7, font=FONT)
+    draw_dim_h(ax, cx - bo, cx + bo, cy + hp + 16, f"{2 * bo}mm", fs=6.0, offset=7, font=FONT)
+    draw_dim_h(ax, cx + bo, cx + hp, cy + hp + 16, f"{_edge}mm", fs=6.0, offset=7, font=FONT)
+    draw_dim_v(ax, cx - hp - 52, cy - hp, cy + hp, f"{2 * hp}mm", fs=6.4, offset=10, right=False, font=FONT)
+    draw_dim_v(ax, cx - hp - 22, cy - hp, cy, f"{hp}mm", fs=6.0, offset=8, right=False, font=FONT)
+    draw_dim_v(ax, cx + hp + 16, cy - hp, cy - bo, f"{_edge}mm", fs=6.0, offset=7, right=True, font=FONT)
+    draw_dim_v(ax, cx + hp + 16, cy - bo, cy + bo, f"{2 * bo}mm", fs=6.0, offset=7, right=True, font=FONT)
+    draw_dim_v(ax, cx + hp + 16, cy + bo, cy + hp, f"{_edge}mm", fs=6.0, offset=7, right=True, font=FONT)
+    for ddx in (-bo, bo):
+        ax.plot([cx + ddx, cx + ddx], [cy + bo, cy + hp + 16], **wit)
+    for ddz in (-bo, bo):
+        ax.plot([cx + bo, cx + hp + 16], [cy + ddz, cy + ddz], **wit)
+    leader(ax, (cx - bo + br * 0.7, cy - bo + br * 0.7), (cx, cy - 26), f"4× Ø{LT_STAY_BOLT_D} THRU (M16)", col=C_OUT, fs=6.2, ha="center", bbox=tbs_drawing.LBL_BG)
+    leader(ax, (cx, cy + LT_STAY_LUG_HOLE / 2), (cx, cy + 26), "stay EYE weld (inside plate only)", col=C_OUT, fs=6.2, ha="center", bbox=tbs_drawing.LBL_BG)
+    # edge view: plate thickness
+    evx = cx + hp + 75
+    ax.add_patch(Rectangle((evx, cy - hp), LT_STAY_PLATE_T, 2 * hp, **ln))
+    ax.text(evx + LT_STAY_PLATE_T / 2, cy + hp + 8, "EDGE", ha="center", fontsize=5.8, color=C_DIM, **FONT)
+    leader(ax, (evx + LT_STAY_PLATE_T / 2, cy - hp), (evx + LT_STAY_PLATE_T / 2, cy - hp - 30), f"{LT_STAY_PLATE_T}mm THK", col=C_OUT, fs=6.2, ha="center")
+
+    draw_notes(ax, [
+        "PLATE NOTES:",
+        "1. Material A36 mild steel; break all edges; prime + matte-black paint after welding.",
+        f"2. Detail A: post fillet-welded all round, centered on the plate; 4× M12 Gr.8.8 down into the tapped bosses on the left floor-anchor sub-plate (Walkway Report §5.2). The post axis is {C_WID - PIVOT_YD:.0f}mm off the far wall, so the plate is rectangular. The roof mount plate (Sheet 10) bolts to the roof rail.",
+        f"3. Detail B: {lt}mm steel eye lug, Ø{LT_STAY_LUG_HOLE} pin hole for the 3/4in jaw-jaw turnbuckle (5/8in pin), 6mm fillet weld all round to the left 2×2×0.120in RHS stile at the two stay heights (Sheet 17 Detail B).",
+        f"4. Detail C: plate pair clamps the near wall with 4× M16×{LT_STAY_BOLT_L} Gr.8.8, 225 N·m. Each bolt carries a CRUSH SLEEVE (Ø{LT_STAY_SLEEVE_OD}×Ø{LT_STAY_SLEEVE_ID} DOM, L={WALL_SLEEVE_L}mm, cut to the measured corrugation hollow) so the preload cannot fold the single wall sheet. The stay eye (Ø{LT_STAY_LUG_HOLE} pin hole) welds to the inside plate at its center.",
+    ], 40, -140, spacing=11, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=1000, wrap=190, border_color=C_DIM, font=FONT)
+
+    title_block(ax, "SHEET 18 OF 18",
+                drawing_title="HINGED LIGHT-TRAP PANEL",
+                subtitle="PIVOT + TRANSPORT-LOCK PLATES — FLOOR MOUNT PLATE · RECEIVER LUG · NEAR-WALL ANCHOR",
+                scale_note="TRUE mm · DETAILS AT ONE SCALE · ALL DIMS IN mm",
+                doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045)
+    fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet18.png"), dpi=DIAGRAM_DPI,
+                bbox_inches="tight", facecolor=BG)
+    plt.close(fig)
+    print("  docs/assets/hingepanel-sheet18.png saved")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -3121,4 +3186,5 @@ if __name__ == "__main__":
     sheet15()
     sheet16()
     sheet17()
+    sheet18()
     print("Done.")

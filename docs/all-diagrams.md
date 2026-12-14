@@ -182,7 +182,7 @@
 
 ![TBS-001 Hinged Panel — Sheet 9: Steel Frame GA — Exterior Elevation (mirror of Sheet 8)](assets/hingepanel-sheet9.png)
 
-![TBS-001 Hinged Panel — Sheet 10: Pivot-Post Assembly](assets/hingepanel-sheet10.png)
+![TBS-001 Hinged Panel — Sheet 10: Pivot-Post Section](assets/hingepanel-sheet10.png)
 
 ![TBS-001 Hinged Panel — Sheet 11: Fan-B Mount Band Fabrication](assets/hingepanel-sheet11.png)
 
@@ -197,6 +197,8 @@
 ![TBS-001 Hinged Panel — Sheet 16: Pull-Out Corner Apron + Fixed Full-Width Base](assets/hingepanel-sheet16.png)
 
 ![TBS-001 Hinged Panel — Sheet 17: Transport Lock](assets/hingepanel-sheet17.png)
+
+![TBS-001 Hinged Panel — Sheet 18: Pivot + Transport-Lock Plates (fabrication)](assets/hingepanel-sheet18.png)
 
 ---
 

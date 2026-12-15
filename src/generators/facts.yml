@@ -622,6 +622,27 @@ magnet_strip_mm:
   unit: mm
   owner: film-clamp-mechanism-report.md
 
+magnet_n_long:
+  constant: MAG_N_LONG
+  unit: count
+  owner: film-clamp-mechanism-report.md
+
+magnet_n_short:
+  constant: MAG_N_SHORT
+  unit: count
+  owner: film-clamp-mechanism-report.md
+
+magnet_tape_len_m:
+  constant: MAG_TAPE_LEN
+  unit: m
+  display: m
+  owner: film-clamp-mechanism-report.md
+
+muslin_frame_inset_mm:
+  constant: MUSLIN_FRAME_INSET
+  unit: mm
+  owner: film-clamp-mechanism-report.md
+
 magnet_count:
   constant: MAG_N_TOTAL
   unit: count

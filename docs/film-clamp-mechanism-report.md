@@ -9,7 +9,7 @@ backing through exposures of 30–45 minutes, at any tilt up to ±<!-- BEGIN fac
 ±<!-- BEGIN fact:film_plane_max_swing -->28<!-- END fact:film_plane_max_swing -->°. Loading and unloading happen under the red safelight, so the mount must be easy to place by feel.
 
 The muslin is cut to <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm --> × <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm and lies on the ACM backing
-20mm inside the film-plane frame edge on every side. It is held on the ACM face: a **magnet-receptive
+<!-- BEGIN fact:muslin_frame_inset_mm -->20<!-- END fact:muslin_frame_inset_mm -->mm inside the film-plane frame edge on every side. It is held on the ACM face: a **magnet-receptive
 strip** is bonded to the ACM under each muslin edge, and **threaded encased magnets**, each with a knob,
 press the muslin onto it.
 
@@ -22,10 +22,10 @@ Nothing wraps the frame edge, so the bottom edge, beside the walkway, is held li
 
 | Edge | Length | Magnets |
 |------|--------|---------|
-| Top | <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm -->mm | 28 |
-| Bottom | <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm -->mm | 28 |
-| Left | <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm | 11 (corners counted on top and bottom) |
-| Right | <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm | 11 |
+| Top | <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm -->mm | <!-- BEGIN fact:magnet_n_long -->28<!-- END fact:magnet_n_long --> |
+| Bottom | <!-- BEGIN fact:muslin_cut_width_mm -->4,134<!-- END fact:muslin_cut_width_mm -->mm | <!-- BEGIN fact:magnet_n_long -->28<!-- END fact:magnet_n_long --> |
+| Left | <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm | <!-- BEGIN fact:magnet_n_short -->11<!-- END fact:magnet_n_short --> (corners counted on top and bottom) |
+| Right | <!-- BEGIN fact:muslin_cut_height_mm -->1,933<!-- END fact:muslin_cut_height_mm -->mm | <!-- BEGIN fact:magnet_n_short -->11<!-- END fact:magnet_n_short --> |
 | **Total** | | **<!-- BEGIN fact:magnet_count -->78<!-- END fact:magnet_count -->** |
 
 The mounting sequence is [Operating Manual §2.2](operating-manual.md).
@@ -40,7 +40,7 @@ The mounting sequence is [Operating Manual §2.2](operating-manual.md).
 
 A rubber sheet loaded with iron oxide, 0.76mm thick with an adhesive back
 ([McMaster 1086N12](https://www.mcmaster.com/1086N12/)), is cut with scissors into <!-- BEGIN fact:magnet_strip_mm -->50<!-- END fact:magnet_strip_mm -->mm strips (6 per foot
-of sheet) and bonded to the ACM under the four muslin edges, about 12.1 m in all, wide enough to seat the
+of sheet) and bonded to the ACM under the four muslin edges, about <!-- BEGIN fact:magnet_tape_len_m -->12.1<!-- END fact:magnet_tape_len_m --> m in all, wide enough to seat the
 42mm magnet face. Each strip runs 6mm outboard of the muslin edge
 to allow for placement. The sheet has a smooth black rubber face and no exposed metal, so nothing ferrous
 touches the sensitizer. It is rated for indoor use from 0 to 160 °F, which covers the container interior.
@@ -68,7 +68,7 @@ plane is upright:
 | Dry muslin | ~1.2 kg | ~150 g/m², medium-weight cotton (assumed) |
 | Wet sensitizer | ~1.9 kg | ~0.24 kg/m², double-coated ([Photosensitive Plane Options §3](photosensitive-plane-options.md)) |
 | Weight, wet | ~31 N | |
-| Per top-edge magnet (28) | ~1.1 N of shear | |
+| Per top-edge magnet (<!-- BEGIN fact:magnet_n_long -->28<!-- END fact:magnet_n_long -->) | ~1.1 N of shear | |
 | Pull needed, friction ≈ 0.5 (assumed), safety factor 3 | **≥ 7 N (1.6 lbf)** per magnet | |
 
 The side and bottom magnets add to this, and at the <!-- BEGIN fact:film_plane_max_tilt -->40<!-- END fact:film_plane_max_tilt -->° tilt the load is shared across all four edges.

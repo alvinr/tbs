@@ -32,7 +32,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tbs_constants as k  # noqa: E402
-from tbs_drawing import fmt_in, fmt_num  # noqa: E402
+from tbs_drawing import fmt_dia, fmt_in, fmt_num  # noqa: E402
 from ibc_frame_load import (z_rhs, AS_M12, FUB_88, arm_notch_check, outer_beam_frame_check, service_loads,  # noqa: E402
                             service_results, notch_results, beam_results)
 
@@ -361,7 +361,7 @@ def tolerances_md():
         ("Deck coplanarity — grate-bearing tops, all 4 sections", "A", "±2 mm", "level walking surface"),
         ("Bracket arm reach (tip X)", "B", "±2 mm", "grate-edge bearing only"),
         (f"Wall-bolt pattern (±{dx}/±{k.WALKWAY_BRACKET_BOLT_DX_WIDE} X, Z{k.WALKWAY_BRACKET_BOLT_Z_LO}/Z{k.WALKWAY_BRACKET_UPPER_BOLT_Z})", "B", "±0.5 mm", "must align reinf-plate + wall holes"),
-        (f"Foot-anchor pattern (X +{k.LEFT_WK_CANT_FOOT_BOLT_DX[0]}/+{k.LEFT_WK_CANT_FOOT_BOLT_DX[1]}, ±{k.LEFT_WK_CANT_FOOT_BOLT_DY} Yd)", "A", "±1 mm", "M12 in Ø13 holes over the sub-plate's tapped bosses"),
+        (f"Foot-anchor pattern (X +{k.LEFT_WK_CANT_FOOT_BOLT_DX[0]}/+{k.LEFT_WK_CANT_FOOT_BOLT_DX[1]}, ±{k.LEFT_WK_CANT_FOOT_BOLT_DY} Yd)", "A", "±1 mm", f"M12 in {fmt_dia(k.M12_CLR_D)} holes over the sub-plate's tapped bosses"),
         (f"Spray-bar slit position (X{int(k.PH_X) if hasattr(k,'PH_X') else 2454})", "C", "±2 mm", "align to the traveling spray bar"),
         ("Muslin notch / drum-exit punch-out position", "B/C", "±3 mm", "clearance features"),
         ("Combined corner-plate seat Z (walkway beam + film rail)", "A+C", "±1 mm", "shared level interface with the film plane"),
@@ -422,17 +422,17 @@ def plate_schedule_md():
     fdy = k.LEFT_WK_CANT_FOOT_BOLT_DY
     fl, fw, ft = k.LEFT_WK_CANT_FOOT
     rows = [
-        ("Foot plate", f"{fl:.0f}×{fw:.0f}", f"{ft:.0f}", "4× Ø13 (M12)",
+        ("Foot plate", f"{fl:.0f}×{fw:.0f}", f"{ft:.0f}", f"4× {fmt_dia(k.M12_CLR_D)} (M12)",
          f"X +{fdx[0]}/+{fdx[1]} from left edge × Yd ±{fdy}", "5"),
-        ("Reinforcing plate — std", f"{k.WALKWAY_REINF_W}×{k.WALKWAY_REINF_H}", f"{k.WALKWAY_REINF_T:.0f}", "3× Ø13 (M12)",
+        ("Reinforcing plate — std", f"{k.WALKWAY_REINF_W}×{k.WALKWAY_REINF_H}", f"{k.WALKWAY_REINF_T:.0f}", f"3× {fmt_dia(k.M12_CLR_D)} (M12)",
          f"±{dx} X @ Z{zlo}; 0 @ Z{zhi} (triangular)", "11"),
-        ("Reinforcing plate — widened", f"{k.WALKWAY_REINF_W_WIDE}×{k.WALKWAY_REINF_H_WIDE}", f"{k.WALKWAY_REINF_T:.0f}", "4× Ø13 (M12)",
+        ("Reinforcing plate — widened", f"{k.WALKWAY_REINF_W_WIDE}×{k.WALKWAY_REINF_H_WIDE}", f"{k.WALKWAY_REINF_T:.0f}", f"4× {fmt_dia(k.M12_CLR_D)} (M12)",
          f"±{dxw} X @ Z{zlow} & Z{zhi} (rectangular)", "5"),
         ("Bracket vertical leg — std / widened", f"{k.WALKWAY_REINF_W}×{k.WALKWAY_REINF_H} / {k.WALKWAY_REINF_W_WIDE}×{k.WALKWAY_REINF_H_WIDE}", "8 / 10", "matches reinf plate",
          "same bolt pattern; arm + gusset welded on", "11 / 5"),
-        ("Combined corner plate", f"{k.FP_CORNER_SEAT_PLATE_W}×~271", f"{k.FP_CORNER_SEAT_PLATE_T + 2:.0f}", "4× Ø13 corner",
+        ("Combined corner plate", f"{k.FP_CORNER_SEAT_PLATE_W}×~271", f"{k.FP_CORNER_SEAT_PLATE_T + 2:.0f}", f"4× {fmt_dia(k.M12_CLR_D)} corner",
          "shared with the BR film rail (fp_combined_corner_plate)", "2"),
-        ("Wall cleat (back + ext + shelf)", "90×(bolt span)", "8", "2× Ø13 horizontal",
+        ("Wall cleat (back + ext + shelf)", "90×(bolt span)", "8", f"2× {fmt_dia(k.M12_CLR_D)} horizontal",
          "below-shelf + above-beam, clear of the beam edge", "2"),
         ("Transition bearing plate", "40×500", "5", "—",
          "welded to the arm top at each 300↔500 width step", "2"),

@@ -159,14 +159,14 @@ The plane stays flat at all times, so it is always a single tilt **or** swing (o
 | Config | Name | TL | TR | BL | BR | Tilt | Swing | In-plane twist |
 |--------|------|----|----|----|----|------|-------|----------------|
 | C0 | Flat | 1181 | 1181 | 1181 | 1181 | 0° | 0° | +0.0° |
-| C1 | Mild tilt | 994 | 994 | 1364 | 1364 | 11° | 0° | +0.0° |
-| C2 | Strong tilt | 666 | 666 | 1677 | 1677 | 31.5° | 0° | +0.0° |
+| C1 | Mild tilt | 995 | 995 | 1364 | 1364 | 11° | 0° | +0.0° |
+| C2 | Strong tilt | 667 | 667 | 1677 | 1677 | 31.5° | 0° | +0.0° |
 | C3 | Max tilt | 546 | 546 | 1789 | 1789 | 40° | 0° | +0.0° |
 | C4 | Mild swing | 944 | 1418 | 944 | 1418 | 0° | 6.6° | +0.0° |
-| C5 | Strong swing | 473 | 1884 | 473 | 1884 | 0° | 20° | +0.0° |
-| C6 | Max swing | 208 | 2144 | 208 | 2144 | 0° | 28° | +0.0° |
-| C7 | Max tilt + swing | 109 | 969 | 1363 | 2223 | 40° | 17° | -7.6° |
-| C8 | Max swing + tilt | 102 | 2037 | 314 | 2248 | 7° | 28° | -0.2° |
+| C5 | Strong swing | 474 | 1883 | 474 | 1883 | 0° | 20° | +0.0° |
+| C6 | Max swing | 209 | 2144 | 209 | 2144 | 0° | 28° | +0.0° |
+| C7 | Max tilt + swing | 110 | 969 | 1363 | 2222 | 40° | 17° | -7.6° |
+| C8 | Max swing + tilt | 103 | 2036 | 314 | 2248 | 7° | 28° | -0.2° |
 
 *Skate depths in mm from the pinhole wall, about the mid-rail center (1,181mm): the depth of each corner joint for the rigid plane turned about its center. A combined pose (C7, C8) also turns the plane a few degrees in its own plane so every corner moves inward on its cross-slides; the spinning rod-end balls allow it. Combined poses stay inside the rail-depth limit (§5). Rail positions: left X=260mm, right X=4,649mm.*
 <!-- END filmpose:pose-table -->
@@ -177,7 +177,7 @@ The plane stays flat at all times, so it is always a single tilt **or** swing (o
 | Tilt | Max swing | | Swing | Max tilt |
 |---|---|---|---|---|
 | 0° | 28° | | 28° | 7° |
-| 10° | 26.5° | | 25° | 13° |
+| 10° | 26.5° | | 25° | 13.5° |
 | 20° | 22° | | 20° | 25.5° |
 | 30° | 18.5° | | 15° | 40° |
 | 40° | 17° | | 10° | 40° |

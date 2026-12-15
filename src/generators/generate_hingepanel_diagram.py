@@ -3001,8 +3001,8 @@ def sheet17():
     draw_notes(ax, [
         "TRANSPORT LOCK — SPEC:",
         f"1. Two stays (top Z{LT_STAY_Z[1]}, bottom Z{LT_STAY_Z[0]} AFF — located in Detail B), each a couple: swing-stile lug ↔ 3/4in jaw-jaw turnbuckle ↔ near-wall anchor.",
-        f"2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with 3001T514 (RH) + 3001T714 (LH) jaw ends in place of its stub studs, 2995T902 jam nuts; both jaws pin (5/8in) through the {fmt_dia(LT_STAY_LUG_HOLE)} holes in the panel lug and the wall-anchor eye, 1/4in spacer washers each side of the 12mm plate. Spans ~27–39in pin to pin (the stay is ~35in).",
-        "3. Panel receiver lug, near-wall anchor plates, through-bolts + crush sleeves: SHEET 18.",
+        f"2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with 3001T514 (RH) + 3001T714 (LH) jaw ends in place of its stub studs, 2995T902 jam nuts; both jaws pin (5/8in) through the {fmt_dia(LT_STAY_LUG_HOLE)} holes in the panel lug and the wall-anchor eye (pin vertical), 1/4in spacer washers each side of the 12mm lug and the 3/8in eye. Spans ~27–39in pin to pin (the stay is ~35in).",
+        "3. Panel receiver lug, near-wall anchor plates + stay eye, through-bolts + crush sleeves: SHEET 18.",
         "4. ENGAGE the stays only after the panel is swung + latched at the transport angle; RELEASE both before swinging back.",
     ], 15, -52, spacing=9, fs=6.4, title_fs=7.2, color=C_OUT, title_color=C_OUT, width=440, wrap=150, border_color=C_DIM, font=FONT)
 
@@ -3028,12 +3028,14 @@ def sheet18():
                                LT_STAY_PLATE_HW, LT_STAY_PLATE_T, LT_STAY_BOLT_OFF,
                                LT_STAY_BOLT_D, LT_STAY_LUG_T, LT_STAY_LUG_PROJ,
                                LT_STAY_LUG_H, LT_STAY_LUG_HOLE, LT_STAY_LUG_EDGE,
-                               LT_STAY_BOLT_L, LT_STAY_SLEEVE_OD, LT_STAY_SLEEVE_ID, WALL_SLEEVE_L)
+                               LT_STAY_BOLT_L, LT_STAY_SLEEVE_OD, LT_STAY_SLEEVE_ID, WALL_SLEEVE_L,
+                               LT_STAY_EYE_T, LT_STAY_EYE_W, LT_STAY_EYE_HOLE, LT_STAY_EYE_PIN,
+                               LT_STAY_EYE_TIP, LT_STAY_EYE_L, LT_STAY_EYE_WELD)
     fig, ax = plt.subplots(figsize=(18, 11))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
     ax.set_xlim(0, 1080)
-    ax.set_ylim(-290, 225)
+    ax.set_ylim(-470, 225)
     ln = dict(fc=BG, ec=C_OUT, lw=1.4, zorder=5)
     wit = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
 
@@ -3118,7 +3120,7 @@ def sheet18():
     for ddx in (-bo, bo):
         for ddz in (-bo, bo):
             ax.add_patch(Circle((cx + ddx, cy + ddz), br, fc=BG, ec=C_OUT, lw=1.1, zorder=6))
-    ax.add_patch(Circle((cx, cy), LT_STAY_LUG_HOLE / 2, fc=BG, ec=C_OUT, lw=1.1, ls=(0, (3, 2)), zorder=6))
+    ax.add_patch(Rectangle((cx - LT_STAY_EYE_W / 2, cy - LT_STAY_EYE_T / 2), LT_STAY_EYE_W, LT_STAY_EYE_T, fc=BG, ec=C_OUT, lw=1.1, ls=(0, (3, 2)), zorder=6))
     ax.plot([cx - hp - 8, cx + hp + 8], [cy, cy], color=C_CL, lw=0.6, ls=(0, (8, 3, 2, 3)), zorder=6)
     ax.plot([cx, cx], [cy - hp - 8, cy + hp + 8], color=C_CL, lw=0.6, ls=(0, (8, 3, 2, 3)), zorder=6)
     draw_dim_h(ax, cx - hp, cx + hp, cy - hp - 52, f"{2 * hp}mm", fs=6.4, offset=10, above=False, font=FONT)
@@ -3136,24 +3138,68 @@ def sheet18():
     for ddz in (-bo, bo):
         ax.plot([cx + bo, cx + hp + 16], [cy + ddz, cy + ddz], **wit)
     leader(ax, (cx - bo + br * 0.7, cy - bo + br * 0.7), (cx, cy - 26), f"4× {fmt_dia(LT_STAY_BOLT_D)} THRU (M16)", col=C_OUT, fs=6.2, ha="center", bbox=tbs_drawing.LBL_BG)
-    leader(ax, (cx, cy + LT_STAY_LUG_HOLE / 2), (cx, cy + 26), "stay EYE weld (inside plate only)", col=C_OUT, fs=6.2, ha="center", bbox=tbs_drawing.LBL_BG)
+    leader(ax, (cx, cy + LT_STAY_EYE_T / 2), (cx, cy + 26), "stay EYE weld (inside plate only, Detail D)", col=C_OUT, fs=6.2, ha="center", bbox=tbs_drawing.LBL_BG)
     # edge view: plate thickness
     evx = cx + hp + 75
     ax.add_patch(Rectangle((evx, cy - hp), LT_STAY_PLATE_T, 2 * hp, **ln))
     ax.text(evx + LT_STAY_PLATE_T / 2, cy + hp + 8, "EDGE", ha="center", fontsize=5.8, color=C_DIM, **FONT)
     leader(ax, (evx + LT_STAY_PLATE_T / 2, cy - hp), (evx + LT_STAY_PLATE_T / 2, cy - hp - 30), f"{fmt_mm(LT_STAY_PLATE_T)} THK", col=C_OUT, fs=6.2, ha="center")
 
+    # ═══ DETAIL D — wall-anchor stay eye (plan on the eye + side view on the inside plate) ═══
+    et, ew, eh = LT_STAY_EYE_T, LT_STAY_EYE_W, LT_STAY_EYE_HOLE
+    er = ew / 2                                               # D-end tip radius
+    dx0, dyc = 150, -185                                      # plan: root face x, eye centerline y
+    ax.text(240, -92, "DETAIL D — WALL-ANCHOR STAY EYE", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(240, -105, f"{LT_STAY_EYE_L}×{ew}mm × {fmt_stock(et)} 304 SS plate · 2 REQ · welded edge-on to the inside anchor plate", ha="center", fontsize=6.3, color=C_DIM, **FONT)
+    ax.text(dx0 + LT_STAY_EYE_L / 2, -126, "PLAN (on the eye)", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
+    ax.add_patch(Rectangle((dx0 - LT_STAY_PLATE_T, dyc - 40), LT_STAY_PLATE_T, 80, fc="none", ec=C_OUT, lw=0.9, hatch="///", zorder=4))
+    _yt = dx0 + LT_STAY_EYE_L - er                            # tip-arc center x
+    _arc = [(_yt + er * math.cos(math.radians(a)), dyc + er * math.sin(math.radians(a))) for a in range(-90, 91, 5)]
+    ax.add_patch(Polygon([(dx0, dyc - er)] + _arc + [(dx0, dyc + er)], closed=True, **ln))
+    hcx = dx0 + LT_STAY_EYE_PIN
+    ax.add_patch(Circle((hcx, dyc), eh / 2, fc=BG, ec=C_OUT, lw=1.3, zorder=6))
+    ax.plot([dx0 - 20, dx0 + LT_STAY_EYE_L + 10], [dyc, dyc], color=C_CL, lw=0.6, ls=(0, (8, 3, 2, 3)), zorder=6)
+    ax.plot([hcx, hcx], [dyc - er - 8, dyc + er + 8], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
+    ax.add_patch(Polygon([(dx0, dyc + er), (dx0 + LT_STAY_EYE_WELD, dyc + er), (dx0, dyc + er + LT_STAY_EYE_WELD)], closed=True, fc=C_OUT, ec="none", zorder=7))
+    ax.add_patch(Polygon([(dx0, dyc - er), (dx0 + LT_STAY_EYE_WELD, dyc - er), (dx0, dyc - er - LT_STAY_EYE_WELD)], closed=True, fc=C_OUT, ec="none", zorder=7))
+    draw_dim_h(ax, dx0, dx0 + LT_STAY_EYE_L, dyc - er - 46, f"{fmt_mm(LT_STAY_EYE_L)}", fs=6.4, offset=10, above=False, font=FONT)
+    draw_dim_h(ax, dx0, hcx, dyc - er - 20, f"{fmt_mm(LT_STAY_EYE_PIN)}", fs=6.0, offset=8, above=False, font=FONT)
+    draw_dim_h(ax, hcx, dx0 + LT_STAY_EYE_L, dyc - er - 20, f"{fmt_mm(LT_STAY_EYE_TIP)}", fs=6.0, offset=8, above=False, font=FONT)
+    draw_dim_v(ax, dx0 + LT_STAY_EYE_L + 46, dyc - er, dyc + er, f"{fmt_mm(ew)}", fs=6.4, offset=10, right=True, font=FONT)
+    draw_dim_v(ax, dx0 + LT_STAY_EYE_L + 20, dyc - er, dyc, f"{fmt_mm(er)}", fs=6.0, offset=8, right=True, font=FONT)
+    draw_dim_v(ax, dx0 + LT_STAY_EYE_L + 20, dyc, dyc + er, f"{fmt_mm(er)}", fs=6.0, offset=8, right=True, font=FONT)
+    ax.plot([hcx, hcx], [dyc - eh / 2, dyc - er - 20], **wit)
+    ax.plot([dx0 + LT_STAY_EYE_L, dx0 + LT_STAY_EYE_L], [dyc, dyc - er - 46], **wit)
+    ax.plot([_yt + er, dx0 + LT_STAY_EYE_L + 20], [dyc, dyc], **wit)
+    leader(ax, (hcx + eh / 2 * 0.7, dyc + eh / 2 * 0.7), (hcx + 14, dyc + er + 20), f"{fmt_dia(eh)} THRU (5/8in jaw pin)", col=C_OUT, fs=6.2, ha="left")
+    leader(ax, (_yt + er * math.cos(math.radians(50)), dyc - er * math.sin(math.radians(50))), (_yt + 52, dyc - er - 8), f"R{fmt_num(er)} tip", col=C_OUT, fs=6.2, ha="left")
+    leader(ax, (dx0 + 2, dyc + er + 2), (dx0 - 10, dyc + er + 30), f"{fmt_mm(LT_STAY_EYE_WELD)} fillet, all round", col=C_OUT, fs=6.2, ha="right")
+    leader(ax, (dx0 - LT_STAY_PLATE_T, dyc - 32), (dx0 - 22, dyc - 56), f"inside plate\n(Detail C)", col=C_DIM, fs=6, ha="right")
+    # side view (looking along the wall, X): plate thickness + root welds
+    svx, svz = 370, -185
+    ax.text(svx + LT_STAY_EYE_L / 2, -126, "SIDE VIEW (pin vertical)", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
+    ax.add_patch(Rectangle((svx - LT_STAY_PLATE_T, svz - 40), LT_STAY_PLATE_T, 80, fc="none", ec=C_OUT, lw=0.9, hatch="///", zorder=4))
+    ax.add_patch(Rectangle((svx, svz - et / 2), LT_STAY_EYE_L, et, **ln))
+    for _hx in (svx + LT_STAY_EYE_PIN - eh / 2, svx + LT_STAY_EYE_PIN + eh / 2):
+        ax.plot([_hx, _hx], [svz - et / 2, svz + et / 2], color=C_OUT, lw=0.8, ls=(0, (3, 2)), zorder=6)
+    ax.plot([svx + LT_STAY_EYE_PIN, svx + LT_STAY_EYE_PIN], [svz - et / 2 - 14, svz + et / 2 + 14], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
+    ax.add_patch(Polygon([(svx, svz + et / 2), (svx + LT_STAY_EYE_WELD, svz + et / 2), (svx, svz + et / 2 + LT_STAY_EYE_WELD)], closed=True, fc=C_OUT, ec="none", zorder=7))
+    ax.add_patch(Polygon([(svx, svz - et / 2), (svx + LT_STAY_EYE_WELD, svz - et / 2), (svx, svz - et / 2 - LT_STAY_EYE_WELD)], closed=True, fc=C_OUT, ec="none", zorder=7))
+    leader(ax, (svx + LT_STAY_EYE_L - 10, svz - et / 2), (svx + LT_STAY_EYE_L + 20, svz - 34), f"{fmt_stock(et)} THK", col=C_OUT, fs=6.2, ha="left")
+    leader(ax, (svx + 3, svz + et / 2 + 2), (svx + 26, svz + 34), "ER309L both faces", col=C_OUT, fs=6.2, ha="left")
+
     draw_notes(ax, [
         "PLATE NOTES:",
-        "1. Material A36 mild steel; break all edges; prime + matte-black paint after welding.",
+        "1. Material A36 mild steel (Detail D: 304 stainless); break all edges; prime + matte-black paint after welding.",
         f"2. Detail A: post fillet-welded all round, centered on the plate; 4× M12 Gr.8.8 down into the tapped bosses on the left floor-anchor sub-plate (Walkway Report §5.2). The post axis is {fmt_mm(C_WID - PIVOT_YD)} off the far wall, so the plate is rectangular. The roof mount plate (Sheet 10) bolts to the roof rail.",
         f"3. Detail B: {fmt_mm(lt)} steel eye lug, {fmt_dia(LT_STAY_LUG_HOLE)} pin hole for the 3/4in jaw-jaw turnbuckle (5/8in pin), 6mm fillet weld all round to the left 2×2×0.120in RHS stile at the two stay heights (Sheet 17 Detail B).",
-        f"4. Detail C: plate pair clamps the near wall with 4× M16×{LT_STAY_BOLT_L} Gr.8.8, 225 N·m. Each bolt carries a CRUSH SLEEVE ({fmt_in(LT_STAY_SLEEVE_OD)} OD × {fmt_in((LT_STAY_SLEEVE_OD - LT_STAY_SLEEVE_ID) / 2)} wall DOM, L≈{fmt_mm(WALL_SLEEVE_L)}, cut to the measured corrugation hollow) so the preload cannot fold the single wall sheet. The stay eye ({fmt_dia(LT_STAY_LUG_HOLE)} pin hole) welds to the inside plate at its center.",
-    ], 40, -140, spacing=11, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=1000, wrap=190, border_color=C_DIM, font=FONT)
+        f"4. Detail C: plate pair clamps the near wall with 4× M16×{LT_STAY_BOLT_L} Gr.8.8, 225 N·m. Each bolt carries a CRUSH SLEEVE ({fmt_in(LT_STAY_SLEEVE_OD)} OD × {fmt_in((LT_STAY_SLEEVE_OD - LT_STAY_SLEEVE_ID) / 2)} wall DOM, L≈{fmt_mm(WALL_SLEEVE_L)}, cut to the measured corrugation hollow) so the preload cannot fold the single wall sheet. The stay eye (Detail D) welds to the inside plate at its center.",
+        f"5. Detail D: {fmt_stock(LT_STAY_EYE_T)} 304 eye, profiled; {fmt_mm(LT_STAY_EYE_WELD)} fillet all round its root onto the inside plate center (ER309L, 304 to A36), standing HORIZONTAL so the 5/8in jaw pin is vertical and the stay's few-degree plan angle swings free. Two 1/4in spacer washers fill the 0.938in jaw. Checked to AISC 360-16 §D5/§J7 (304 annealed, Fy 205 / Fu 515 MPa): pin bearing 56 kN governs (tension rupture 172 kN, shear rupture 185 kN, root weld 163 kN) — SF 37 on the 1.5 kN transport stay load, and its ASD allowable (28 kN) exceeds the 23 kN turnbuckle rating (hingepanel report §5.2).",
+    ], 40, -290, spacing=11, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=1000, wrap=190, border_color=C_DIM, font=FONT)
 
     title_block(ax, "SHEET 18 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
-                subtitle="PIVOT + TRANSPORT-LOCK PLATES — FLOOR MOUNT PLATE · RECEIVER LUG · NEAR-WALL ANCHOR",
+                subtitle="PIVOT + TRANSPORT-LOCK PLATES — FLOOR MOUNT PLATE · RECEIVER LUG · NEAR-WALL ANCHOR · STAY EYE",
                 scale_note="TRUE mm · DETAILS AT ONE SCALE · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet18.png"), dpi=DIAGRAM_DPI,

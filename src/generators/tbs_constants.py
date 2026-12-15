@@ -235,7 +235,7 @@ XSLIDE_Z_CARR_W    = 14   # Z carriage body across X, from its open face (the gr
 XSLIDE_Z_CARR_D    = 62   # Z carriage depth along Y (mm)
 XSLIDE_XBAR_Y      = 48   # purple X bar's front face, from the Z carriage's front face (mm) — the J2 weld station
 J2_FILLET          = 6    # J2 fillet-weld leg (mm) — 6 since locks C2 put W/2 on each bottom corner (E10 C4): the purple X way welded all round to the Z carriage inboard face (304, 308L filler)
-FP_UJ_INSET        = 25   # U-joint centre inboard of the frame corner, both ways (mm) — on the 2in frame leg's centreline; the stub passes through the frame in-plane leg + the corner plate, leaving the film window clear
+FP_UJ_INSET        = 26   # rod-end joint centre inboard of the frame corner, both ways (mm) — on the 2in frame leg; 26 (was 25) puts the 2in clevis U base 0.6mm inside the gusset heel (25 overhung it 0.4mm)
 FP_RAIL_X_R_TRIM   = 25   # right rail line pulled 25mm inboard of FP_X_R to clear the IBC frame (mm)
 FP_CARRIAGE_INSET  = FP_RAIL_FLANGE // 2 + 14  # 33 — skate carriage line, inboard of the rail centre (mm)
 FP_FRAME_X_L = FP_X_L + FP_CARRIAGE_INSET + FP_FRAME_SIDE_CLR                       # 355 — film-frame LEFT edge X
@@ -590,6 +590,18 @@ LT_STAY_LUG_H    = 60   # lug height along the stile (mm)
 LT_STAY_LUG_HOLE = 17   # clevis-pin hole Ø (mm) — clears the 5/8in (15.9mm) turnbuckle jaw pin (3001T514/714)
 LT_STAY_LUG_EDGE = 25   # pin-hole center inset from the projecting tip (mm) — ~1× hole-Ø of
                         # material past the bore, so the loaded eye can't tear out; centered in LT_STAY_LUG_H
+# Wall-anchor stay EYE: a 304 stainless plate welded edge-on to the CENTER of the inside anchor plate,
+# lying HORIZONTAL (thin in Z) so the jaw pin stands vertical and the stay's ~4° plan angle (anchor X
+# clamped clear of the EP) swings freely about it. Sized to the 3001T514/714 jaw (5/8in pin, 0.938in
+# inside width, 1.844in throat) and checked to AISC 360-16 D5 (hingepanel report §5.2). Shared by the 3D
+# wall_anchors()/stay_rods() and hingepanel Sheet 18 Detail D.
+LT_STAY_EYE_T    = 9.525   # 3/8in 304 plate: + two 1/4in spacer washers = 22.2mm in the 23.8mm jaw (1.6mm play)
+LT_STAY_EYE_W    = 52      # eye width (X): hole center → side edge 26mm = 1.53× the hole Ø
+LT_STAY_EYE_HOLE = LT_STAY_LUG_HOLE   # Ø17 — clears the 5/8in (15.9mm) jaw pin
+LT_STAY_EYE_PIN  = 48      # pin center off the inside-plate face (Yd): the jaw ears (~18mm behind the pin) clear the root weld
+LT_STAY_EYE_TIP  = 32      # pin center → eye tip (Yd): AISC D5.2 a ≥ 1.33·b_e (23.5 ≥ 23.3mm); inside the 46.8mm jaw throat
+LT_STAY_EYE_L    = LT_STAY_EYE_PIN + LT_STAY_EYE_TIP   # 80 — projection off the inside plate
+LT_STAY_EYE_WELD = 6       # fillet leg (mm), all round the root onto the inside plate (ER309L, 304 → A36)
 # Transport-stay heights (Z AFF, mm) — (bottom, top). Single-sourced for 2D (hingepanel Sheet 17) + 3D
 # (wall_anchors/frame_hooks). Spread to the frame limits 2026-09-28 to open the near-side egress passage
 # between the two stays and lengthen the couple arm (→1900mm, lower stay tension): bottom Z310 clears the
@@ -1755,6 +1767,7 @@ WALKWAY_BRACKET_ARM_Z0     = WALKWAY_H - WALKWAY_GRATE_T - WALKWAY_BRACKET_ARM_H
 # (generate_walkway_model._cantilever_parts) AND the 2D fab sheets (View C reinforcing
 # plate + sheet 7 bolt pattern) dimension the same part (Phase 1.2, 2026-08-18; these
 # were duplicated 100/180/6 + gusset-70 literals in both files before promotion).
+M12_CLR_D = 13.5        # M12 clearance hole Ø (mm) — ISO 273 medium; every walkway/steelwork M12 plate hole (2026-12-14)
 WALKWAY_REINF_W = 100    # exterior reinforcing-plate width  (mm) — covers the triangular bolt pattern, standard bracket
 WALKWAY_REINF_H = WALKWAY_BRACKET_H   # 200 — exterior reinforcing-plate height (mm), standard bracket = the std leg so the interior mounting plate + exterior reinforcing plate share one footprint
 WALKWAY_REINF_T = 6      # exterior reinforcing-plate thickness (mm)
@@ -1901,8 +1914,8 @@ RWK_ARM_W = 50.8                                       # 2in — arm width in Yd
 # tube opens into a weak channel; the un-notched LEFT cantilevers stay tube). Half-lap split REBALANCED
 # to the moment: DEEP arm notch at the tip (low moment) and SHALLOW at the post end (high moment → the
 # OUTER beam takes the deep notch). Sized in ibc_frame_load.arm_notch_check().
-RWK_HL_TIP  = round(RWK_ARM_BOT + 5.4, 1)             # 95.0 — TIP crossing split: arm keeps 5.4 (M≈30 Nm); inner beam keeps 20
-RWK_HL_POST = round(RWK_ARM_BOT + 16.0, 1)           # 105.6 — POST crossing split: arm keeps 16 (M≈334 Nm); outer beam notched to 9.4
+RWK_HL_TIP  = round(RWK_ARM_BOT + 6, 1)               # 95.6 — TIP crossing split: arm keeps 6 (M≈30 Nm); inner beam keeps 19.4 (1in bar: one side of each split is x.4; 2026-12-14, was 5.4/20)
+RWK_HL_POST = round(RWK_ARM_TOP - 9, 1)              # 106.0 — POST crossing split: outer beam keeps 9; arm keeps 16.4 (M≈267 Nm, needs ≥15.9 for SF 2 — 10/15.4 gave SF 1.88) (2026-12-14, was 9.4/16)
 RWK_BEARER_W = 50.8                                    # 2in — long-beam width in X (2×1in section)
 RWK_BEARER_XS = (RWK_X_L, RWK_X_R - RWK_BEARER_W)      # long-beam left edges
 RWK_BEARER_Z0 = RWK_ARM_TOP - RWK_AH                   # 89.6 — long-beam soffit (2×1in, 1in deep — #26: 2×⅞ non-stock). Deck kept at 140 (Option B), so 11.5mm spray-beam clearance. Stiffness held by the 2 mid-span center arms (built below).

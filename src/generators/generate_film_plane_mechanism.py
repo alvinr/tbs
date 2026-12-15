@@ -1838,7 +1838,7 @@ def _corner_inside(ax, tag):
     g, p, zx, xc = sp["green"], sp["purple"], sp["z_carriage"], sp["x_carriage"]
     draw_dim_h(ax, inb, fcx, fz + sz * 470, f"{FP_FRAME_SIDE_CLR}mm", fs=5.0, font=FONT)
     jx_, _, jz_ = _joint_centre(sp)
-    draw_dim_h(ax, fcx, jx_, jz_ - sz * 30, f"{FP_UJ_INSET}mm", fs=4.6, font=FONT)
+    draw_dim_h(ax, fcx, jx_, jz_ - sz * 30, f"{FP_UJ_INSET}mm", fs=4.6, font=FONT, above=sz < 0)
     pz_near = fz - sz * FP_XBAR_GAP
     draw_dim_v(ax, fcx + 300, min(fz, pz_near), max(fz, pz_near), f"{FP_XBAR_GAP}mm", fs=5.0, font=FONT)
     draw_dim_v(ax, fcx + 360, p[3], p[3] + p[6], f"{XSLIDE_BAR_W}mm", fs=5.0, font=FONT, lbl_bg=True)
@@ -2876,7 +2876,7 @@ def sheet_f7():
 
     # ── View A — flat L-gusset profile + drilling layout (datum = frame corner, bottom-left) ──
     axA = fig.add_axes([0.08, 0.40, 0.74, 0.52]); axA.set_aspect("equal"); axA.axis("off")
-    axA.set_xlim(-72, L + 170); axA.set_ylim(-70, L + 52)
+    axA.set_xlim(-84, L + 170); axA.set_ylim(-80, L + 52)
     Lpath = [(0, 0), (L, 0), (L, leg), (leg, leg), (leg, L), (0, L)]       # flat L outline: two 'leg'-wide arms, 'L' overall
     axA.add_patch(Polygon(Lpath, closed=True, fc="white", ec=OUT, lw=1.6, zorder=3))   # blueprint — no fill color
     b1, b2 = p0, p0 + sp                                                   # J5 pair along each arm (3D: corner_slide_parts frame_bolts)
@@ -2884,7 +2884,7 @@ def sheet_f7():
     j5_v = [(edge, b1), (edge, b2)]                                        # left-member bolts (vertical arm)
     for hx, hy in j5_h + j5_v:
         draw_circle(axA, hx, hy, 3.4, lw=1.1, color=C_FRAME, zorder=6)
-    ux = uz = FP_UJ_INSET                                                 # rod-end joint centre — on the 2in frame leg's centreline
+    ux = uz = FP_UJ_INSET                                                 # rod-end joint centre — on the 2in frame leg
     for dx in (-FP_CLEVIS_SCREW_X, FP_CLEVIS_SCREW_X):                    # 2× Ø6.6 csk (image side) for the clevis-U base screws
         draw_circle(axA, ux + dx, uz, 3.3, lw=1.1, color=OUT, zorder=6)
         draw_circle(axA, ux + dx, uz, 6.2, lw=0.5, color=OUT, zorder=6)
@@ -2897,21 +2897,21 @@ def sheet_f7():
     draw_dim_h(axA, ux - FP_CLEVIS_SCREW_X, ux + FP_CLEVIS_SCREW_X, uz + 14, f"{fmt_mm(2 * FP_CLEVIS_SCREW_X)} (±{fmt_mm(FP_CLEVIS_SCREW_X)})", fs=4.8, font=FONT, offset=4)
     for dx in (-FP_CLEVIS_SCREW_X, FP_CLEVIS_SCREW_X):
         axA.plot([ux + dx] * 2, [uz + 6, uz + 14], **WIT)
-    draw_dim_h(axA, 0, ux, -12, fmt_mm(ux), fs=5.0, font=FONT, above=False, offset=5)   # rod-end joint X
-    draw_dim_h(axA, 0, b1, -22, fmt_mm(b1), fs=5.0, font=FONT, above=False, offset=5)   # J5 horiz X (near)
-    draw_dim_h(axA, 0, b2, -32, fmt_mm(b2), fs=5.0, font=FONT, above=False, offset=5)   # J5 horiz X (far)
-    draw_dim_h(axA, 0, L,  -44, f"{fmt_mm(L)} overall", fs=5.8, font=FONT, above=False, offset=6)
-    draw_dim_v(axA, -12, 0, uz, fmt_mm(uz), fs=5.0, font=FONT, offset=5)   # rod-end joint Z
-    draw_dim_v(axA, -22, 0, b1, fmt_mm(b1), fs=5.0, font=FONT, offset=5)   # J5 vert Z (near)
-    draw_dim_v(axA, -32, 0, b2, fmt_mm(b2), fs=5.0, font=FONT, offset=5)   # J5 vert Z (far)
-    draw_dim_v(axA, -44, 0, L,  f"{fmt_mm(L)} overall", fs=5.8, font=FONT, offset=6)
-    # witness lines — trace EACH hole OUT to its dim band (down to the X band, left to the Z band)
+    # the J5 edge row and the rod-end joint are separate constants (1mm apart) — each gets its own band
+    band = {v: -12 - 10 * i for i, v in enumerate(sorted({edge, ux, b1, b2}))}
+    for v in band:
+        draw_dim_h(axA, 0, v, band[v], fmt_mm(v), fs=5.0, font=FONT, above=False, offset=5)
+        draw_dim_v(axA, band[v], 0, v, fmt_mm(v), fs=5.0, font=FONT, offset=5)
+    ov_band = min(band.values()) - 12
+    draw_dim_h(axA, 0, L, ov_band, f"{fmt_mm(L)} overall", fs=5.8, font=FONT, above=False, offset=6)
+    draw_dim_v(axA, ov_band, 0, L, f"{fmt_mm(L)} overall", fs=5.8, font=FONT, offset=6)
+    # witness lines — trace EACH hole OUT to its own dim band (down to the X band, left to the Z band)
     for hx, hy in j5_h + j5_v + [(ux, uz)]:
-        axA.plot([hx, hx], [hy, -32], color=DIM, lw=0.3, ls=(0, (2, 2)), zorder=4)
-        axA.plot([hx, -32], [hy, hy], color=DIM, lw=0.3, ls=(0, (2, 2)), zorder=4)
+        axA.plot([hx, hx], [hy, band[hx]], color=DIM, lw=0.3, ls=(0, (2, 2)), zorder=4)
+        axA.plot([hx, band[hy]], [hy, hy], color=DIM, lw=0.3, ls=(0, (2, 2)), zorder=4)
     leader(axA, b2, edge, L - 15, -10, f"J5: 2× M6 → 6061 frame\n(per member, ×2 members) · {sp}mm pitch", ha="left", fs=5.5, color=C_FRAME, font=FONT, bbox=LBL_BG)
     leader(axA, ux + FP_CLEVIS_SCREW_X + 3, uz + 3, 45, 62, f"2× Ø6.6 at ±{FP_CLEVIS_SCREW_X}mm —\nclevis-U base screws\n(M6×20 flat-head from the\nimage side, through the\nframe leg; F12)", ha="left", fs=5.5, color=C_SWING, font=FONT, bbox=LBL_BG)
-    axA.text(-56, L + 40, "A — FLAT L-GUSSET  (laser/waterjet cut, ¼in 304 plate; datum = frame corner, dims to hole centers)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
+    axA.text(-68, L + 40, "A — FLAT L-GUSSET  (laser/waterjet cut, ¼in 304 plate; datum = frame corner, dims to hole centers)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
     ax_n = fig.add_axes([0.06, 0.085, 0.90, 0.22]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")

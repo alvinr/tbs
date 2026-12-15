@@ -66,10 +66,10 @@ end of the rail travel (R0) and at mid-rail (R1).
 | R0 | Flat — far wall | 0° | 0° | whole plane 2,238mm from the pinhole | ![R0](assets/film-plane-distortion-r0.png) |
 | R1 | Flat — mid-rail | 0° | 0° | whole plane 1,156mm from the pinhole | ![R1](assets/film-plane-distortion-r1.png) |
 | R2 | Mild tilt | 11° | 0° | top edge 970mm, bottom edge 1,339mm from the pinhole | ![R2](assets/film-plane-distortion-r2.png) |
-| R3 | Max tilt | 40° | 0° | top edge 521mm, bottom edge 1,765mm from the pinhole | ![R3](assets/film-plane-distortion-r3.png) |
+| R3 | Max tilt | 40° | 0° | top edge 522mm, bottom edge 1,764mm from the pinhole | ![R3](assets/film-plane-distortion-r3.png) |
 | R4 | Mild swing | 0° | 6.6° | left edge 919mm, right edge 1,393mm from the pinhole | ![R4](assets/film-plane-distortion-r4.png) |
-| R5 | Max swing | 0° | 28° | left edge 184mm, right edge 2,120mm from the pinhole | ![R5](assets/film-plane-distortion-r5.png) |
-| R6 | Max tilt + swing | 40° | 17° | corners TL 85, TR 945, BL 1,338, BR 2,198mm from the pinhole | ![R6](assets/film-plane-distortion-r6.png) |
+| R5 | Max swing | 0° | 28° | left edge 184mm, right edge 2,119mm from the pinhole | ![R5](assets/film-plane-distortion-r5.png) |
+| R6 | Max tilt + swing | 40° | 17° | corners TL 86, TR 945, BL 1,338, BR 2,198mm from the pinhole | ![R6](assets/film-plane-distortion-r6.png) |
 <!-- END filmpose:render-table -->
 <!-- brochure:endskip -->
 

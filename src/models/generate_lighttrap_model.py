@@ -802,13 +802,24 @@ def frame_hooks():
 # be welded to, so the stay eye reacts into an inside + outside plate pair bolted through
 # the wall (4× M16). Stays put even when the rod is removed.
 from tbs_constants import (LT_STAY_PLATE_HW as PLATE_HW, LT_STAY_PLATE_T as PLATE_T,
-                           LT_STAY_BOLT_OFF as BOLT_OFF, LT_STAY_BOLT_D as BOLT_D)
+                           LT_STAY_BOLT_OFF as BOLT_OFF, LT_STAY_BOLT_D as BOLT_D,
+                           LT_STAY_EYE_T as EYE_T, LT_STAY_EYE_W as EYE_W, LT_STAY_EYE_HOLE as EYE_HOLE,
+                           LT_STAY_EYE_PIN as EYE_PIN, LT_STAY_EYE_L as EYE_L)
 # Wall-anchor X: inboard of the hook's transport X, but CLAMPED so the plate right edge
 # clears the electrical panel (EP) on the same pinhole wall — the relocated top stay
 # (hooks on the perimeter stile) would otherwise overlap the EP left edge by a few mm.
 # The small resulting rod angle (~1°) the turnbuckle stay absorbs. Shared by stay_rods().
 _EP_BACKING_L = ov.EP_X - 12   # EP plywood BACKING left edge (overhangs the battery column 12mm; = _ply_x0 in generate_electrical_model)
 ANCHOR_X = min(SOCKET[0], _EP_BACKING_L - 30 - PLATE_HW)   # plate right edge ≤ 1787 → 30mm clear of the backing (1817), not just EP_X (1829)
+
+
+def _eye_outline(hx):
+    """Plan (X, Yd) outline of the stay eye: square root on the inside-plate face, straight flanks, and a
+    D-end tip of radius EYE_W/2 whose far point sits EYE_L off the plate (Sheet 18 Detail D)."""
+    r = EYE_W / 2
+    yc = PLATE_T + EYE_L - r
+    arc = [(hx + r * math.cos(math.radians(a)), yc + r * math.sin(math.radians(a))) for a in range(0, 181, 15)]
+    return [(hx - r, PLATE_T), (hx + r, PLATE_T)] + arc
 
 
 def wall_anchors():
@@ -819,12 +830,15 @@ def wall_anchors():
         p += [
             ruby_box("Stay inside plate", hx - PLATE_HW, 0, z - PLATE_HW, 2 * PLATE_HW, PLATE_T, 2 * PLATE_HW, color=C_STEEL),
             ruby_box("Stay outside plate", hx - PLATE_HW, -wt - PLATE_T, z - PLATE_HW, 2 * PLATE_HW, PLATE_T, 2 * PLATE_HW, color=C_STEEL),
-            ruby_box("Stay eye", hx - 15, PLATE_T, z - 15, 30, 55, 30, color=C_STEEL),
+            # 304 eye, horizontal (pin vertical), welded edge-on to the inside plate center
+            draw.ruby_prism("Stay eye (304)", _eye_outline(hx), z - EYE_T / 2, EYE_T, color=C_STEEL,
+                            holes=[(hx, PLATE_T + EYE_PIN, EYE_HOLE / 2)]),
         ]
+        # 4× M16 through the plate pair + wall: hex head OUTSIDE (base, −Yd), nut on the inside plate (far)
         for dx in (-BOLT_OFF, BOLT_OFF):
             for dz in (-BOLT_OFF, BOLT_OFF):
-                p.append(ruby_box("Stay bolt M16", hx + dx - BOLT_D // 2, -wt - PLATE_T - 6, z + dz - BOLT_D // 2,
-                                  BOLT_D, wt + 2 * PLATE_T + 12, BOLT_D, color=C_STEEL))
+                p.append(draw.ruby_bolt("Stay bolt M16", hx + dx, -wt - PLATE_T, z + dz, wt + 2 * PLATE_T,
+                                        radius=BOLT_D / 2, axis="y", color=C_STEEL, head="base", nut="far"))
     return '\n'.join(p)
 
 
@@ -858,7 +872,7 @@ def _ruby_rod(name, p0, p1, radius, color, alpha=1.0, n=16):
 
 
 def stay_rods():
-    ex, ey = ANCHOR_X, PLATE_T + 48                   # wall-eye pin (Yd≈60), clamped X to clear the EP
+    ex, ey = ANCHOR_X, PLATE_T + EYE_PIN              # wall-eye pin, clamped X to clear the EP
     LHx, LHy = _rot_pt(-LUG_PROJ + LUG_EDGE, LOCK_BOLT[1], LOCK)   # LUG pin hole in the TRANSPORT pose
     cR, cT = "#8A8A92", "#6A6A72"                     # rod / turnbuckle barrel
     TURN_L = 362                                       # 2996T533 body, 14-1/4in

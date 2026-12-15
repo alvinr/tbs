@@ -450,7 +450,7 @@ so they cannot drift from the geometry.
 | Soffit clearance — tray rim | rim Z70–81 | soffit Z89.6 | — | min 8.6 mm at the far rim (Yd2280); 19.6 mm at the near rim |
 | Soffit clearance — spray beam | beam top Z67–78 | soffit Z89.6 | — | min 11.5 mm at the far end of travel (Yd2280) |
 | RWK long beam (cross-ref) | person + grate | SF 7.3 | 7.3 | ibc_frame_load.outer_beam_frame_check — two SS segments (open corridor bay), full section |
-| RWK arm half-lap notch (cross-ref) | 267 N·m | SF 2.03 | 2.03 | ibc_frame_load.arm_notch_check — solid-bar rebalanced split |
+| RWK arm half-lap notch (cross-ref) | 267 N·m | SF 2.13 | 2.13 | ibc_frame_load.arm_notch_check — solid-bar rebalanced split |
 | Arm→upright CJ (IBC-owned) | 418 N·m | SF 29 | 29 | ibc_frame_load.service_loads — drawn on IBC-frame Sheet 5, cross-ref only |
 <!-- END load:validation -->
 
@@ -551,7 +551,7 @@ tolerances because a fit or a clearance depends on them:
 | Deck coplanarity — grate-bearing tops, all 4 sections | A | ±2 mm | level walking surface |
 | Bracket arm reach (tip X) | B | ±2 mm | grate-edge bearing only |
 | Wall-bolt pattern (±27/±32 X, Z42/Z175) | B | ±0.5 mm | must align reinf-plate + wall holes |
-| Foot-anchor pattern (X +20/+60, ±18 Yd) | A | ±1 mm | M12 in Ø13 holes over the sub-plate's tapped bosses |
+| Foot-anchor pattern (X +20/+60, ±18 Yd) | A | ±1 mm | M12 in Ø13.5 holes over the sub-plate's tapped bosses |
 | Spray-bar slit position (X2454) | C | ±2 mm | align to the traveling spray bar |
 | Muslin notch / drum-exit punch-out position | B/C | ±3 mm | clearance features |
 | Combined corner-plate seat Z (walkway beam + film rail) | A+C | ±1 mm | shared level interface with the film plane |
@@ -593,12 +593,12 @@ Flat-plate parts with their hole sizes and positions (the bolt patterns are refe
 <!-- BEGIN load:plates -->
 | Plate | Blank (mm) | Thk (mm) | Holes | Positions / PCD | Qty |
 |-------|-----------|----------|-------|-----------------|-----|
-| Foot plate | 165×60 | 8 | 4× Ø13 (M12) | X +20/+60 from left edge × Yd ±18 | 5 |
-| Reinforcing plate — std | 100×200 | 6 | 3× Ø13 (M12) | ±27 X @ Z42; 0 @ Z175 (triangular) | 11 |
-| Reinforcing plate — widened | 120×200 | 6 | 4× Ø13 (M12) | ±32 X @ Z35 & Z175 (rectangular) | 5 |
+| Foot plate | 165×60 | 8 | 4× Ø13.5 (M12) | X +20/+60 from left edge × Yd ±18 | 5 |
+| Reinforcing plate — std | 100×200 | 6 | 3× Ø13.5 (M12) | ±27 X @ Z42; 0 @ Z175 (triangular) | 11 |
+| Reinforcing plate — widened | 120×200 | 6 | 4× Ø13.5 (M12) | ±32 X @ Z35 & Z175 (rectangular) | 5 |
 | Bracket vertical leg — std / widened | 100×200 / 120×200 | 8 / 10 | matches reinf plate | same bolt pattern; arm + gusset welded on | 11 / 5 |
-| Combined corner plate | 150×~271 | 10 | 4× Ø13 corner | shared with the BR film rail (fp_combined_corner_plate) | 2 |
-| Wall cleat (back + ext + shelf) | 90×(bolt span) | 8 | 2× Ø13 horizontal | below-shelf + above-beam, clear of the beam edge | 2 |
+| Combined corner plate | 150×~271 | 10 | 4× Ø13.5 corner | shared with the BR film rail (fp_combined_corner_plate) | 2 |
+| Wall cleat (back + ext + shelf) | 90×(bolt span) | 8 | 2× Ø13.5 horizontal | below-shelf + above-beam, clear of the beam edge | 2 |
 | Transition bearing plate | 40×500 | 5 | — | welded to the arm top at each 300↔500 width step | 2 |
 | *CJ arm end + backing plates (×4)* | 65×190 | 8 | 2× Ø13 | *IBC-frame plate schedule* | — |
 <!-- END load:plates -->

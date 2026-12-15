@@ -250,7 +250,7 @@ def corner_slide_parts(cx, fcx, fz, cin, is_bot, ty, zc=None):
     px = xr(zc_in, zc_in + cin * XSLIDE_X_BAR_LEN)
     # The input stub SPINS: U-joint input yoke → flanged polymer bushing (thrust face) in a 3/8in 304 hanger plate
     # square to the stub → set-screw collar behind. The hanger carries the joint out to the X carriage.
-    jx, jz = fcx + cin * FP_UJ_INSET, fz + sz * FP_UJ_INSET   # U-joint centre — on the 2in frame leg's centreline
+    jx, jz = fcx + cin * FP_UJ_INSET, fz + sz * FP_UJ_INSET   # rod-end joint centre — on the 2in frame leg
     U, G = XSLIDE_UHMW_T, XSLIDE_GIB_T
     xc_y0 = py0 - U - XSLIDE_X_SLOT_WALL                # X-carriage front face; the hanger seats in the notch across its back
     xc_y1 = xc_y0 + XSLIDE_X_CARR_D

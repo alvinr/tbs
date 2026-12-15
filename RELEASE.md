@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- Spray-bar carriage reconciled to Sheet 5 (the 3D and Sheets 2/10/12 had drifted): two 3/16in 6061 wings per carriage either side of the beam, each wheel up through a 24×36 slot, the Ø10×60 axle under the wing in two formed 1/2in 304 saddles (2× M6 each), wheel/axle/wing on one station 19mm from the beam end; SPRAY_CARRIAGE_* constants drive the 3D and Sheets 1/2/5/6/9/10/12; Sheet 10 is now the wing fab drawing; report §3.2–3.7. Clamp spacers 12/21 (faced); no cost change.
 - Sheet layout convention: drawing on top, notes below, title block at the bottom (skill_diagram_structure.md). IBC frame Sheets 1–2 moved their notes from above the drawing to below it.
 - tidy_labels.py --overflow measures a label's TEXT box only (a leader's box used to include its whole line, so any leader passing near a label read as CROWDED): 226 → 15 flags, all real overlaps; new opt-in --leader-cross flags a leader line running through another label (LEADER-X).
 - Pivot hub: OD 116 → 112mm (machined; 8.5mm wall over the Ø95 bushing bore) so the moving hub keeps 10mm to the left rail stubs (was 8). The iglide JFM-9095-100 bushings are now drawn true — Ø95 × 100, pressed inside the hub, one at each end (PIVOT_HUB_Z, PIVOT_BUSH_L/OD) — they were Ø120 rings outside it; the 51118 thrust bearing at its 120 × 22mm. Bushing force pair 1.7 → 1.8 kN (bushing centers now the true sleeves). Hinged-panel Sheets 10 and 14, report §2.4.

@@ -334,7 +334,7 @@
 
 ![TBS-001 — Spray Beam + Manifold Layout (Sheet 9)](assets/spray-bar-sheet9.png)
 
-![TBS-001 — Wheel-Carriage Plate Fabrication (Sheet 10)](assets/spray-bar-sheet10.png)
+![TBS-001 — Wheel-Carriage Wing Fabrication (Sheet 10)](assets/spray-bar-sheet10.png)
 
 ![TBS-001 — Processing-Tray Pan Fabrication (Sheet 11)](assets/spray-bar-sheet11.png)
 

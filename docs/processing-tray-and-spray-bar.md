@@ -181,7 +181,7 @@ manifold and spray straight down, at 100mm pitch along the beam.
 
 **Design constraints:**
 
-- Carriage plate top must clear walkway grating underside — no contact during travel
+- Carriage top must clear walkway grating underside — no contact during travel
 - Wheels must fit within the 50mm tray rim height, rolling on the tray floor beneath walkways
 - Single-operator use — push/pull from the near walkway via telescoping pole through a 30mm slit
 - Must travel 2,200mm (tray depth, near rim to far rim)
@@ -199,10 +199,11 @@ manifold and spray straight down, at 100mm pitch along the beam.
 | Retainer clips | SS or nylon, for 3/4" LDPE fold-back closure | 2 | Seal both ends of poly pipe (fold-back termination) |
 | [Acetal (Delrin) roller wheels](https://www.mcmaster.com/products/acetal-round-stock/) | Ø32 × 20mm wide, Ø10 plain bore, flat tread | 4 | Low-profile, roll on tray floor beneath walkway grating (2 per carriage, 200mm Yd spacing) |
 | [Axle pins (4-pack)](https://www.amazon.com/uxcell-Single-Hole-Clevis-Pins/dp/B0816MQ5T6) | 10mm × 60mm 304 SS axle pin, flat head | 4 (1 pack) | Wheel spindles |
-| [Axle retention saddle clamps (10-pack)](https://www.amazon.com/Boxonly-Fixing-Stainless-Saddle-Tension/dp/B0CG1CNQKX) | 304 SS, curved conduit-style saddle, 10mm, two bolt holes | 8 | Retain the wheel axles — bolted to the carriage plate underside |
-| Carriage plates | 6061-T6 AL plate 5mm, wings extend in to meet beam faces | 2 | Carry wheels; captured between beam clamp plates |
-| Beam clamp plates | 304 SS 1/4 × 1-1/2in bar, 38.1 × 70 × 6.35mm: bottom plate countersunk, top plate tapped M5 | 4 (2 per carriage) | Sandwich the beam and the carriage-plate wings at each carriage |
-| Spacer blocks | 6061-T6 1/2in square bar, a 9mm lower + 24mm upper block per screw | 16 | Hold the wing at its height beside the beam; lower + wing + upper = the beam height |
+| Axle saddles | Formed 304 SS 1/8 × 1/2in flat bar, a hump under the axle and a foot each side | 8 (2 per wheel) | Hold each axle up against the underside of its wing |
+| Saddle bolts | M6 × 20mm 304 hex bolt + M6 nyloc nut | 16 (2 per saddle) | Heads on the wing top, nuts under the saddle feet |
+| Carriage wings | 6061-T6 3/16in sheet, 54 × 104mm, 24 × 36mm wheel slot | 4 (2 per carriage) | One each side of the beam; each carries a wheel; captured in the beam-clamp stack |
+| Beam clamp plates | 304 SS 1/4 × 1-1/2in bar, 38.1 × 70 × 6.35mm: bottom plate countersunk, top plate tapped M5 | 4 (2 per carriage) | Sandwich the beam and the carriage wings at each carriage |
+| Spacer blocks | 6061-T6 1/2in square bar, a 12mm lower + 21mm upper block per screw | 16 | Hold the wing at its height beside the beam; lower + wing + upper = the beam height |
 | Clamp screws | M5 × 50mm 18-8 SS flat head, into the tapped top plate (no nut) | 8 (4 per carriage) | Draw the clamp plates together |
 | Ball joint | igus igubal GFSM-10-AG-ES: 38mm square 4-hole flange, igumid G housing, M10 stainless ball stud, 40° pivot | 1 | Multi-axis arm articulation on beam top face |
 | Self-drilling screws | #10 × 1in 18-8 SS, into the 1.6mm (0.062in) beam top wall (no internal access for nuts) | 4 | Fasten the ball-joint flange to the beam (26mm square pattern) |
@@ -294,10 +295,10 @@ wheels spaced 200mm apart in the Yd direction for stability against tipping.
 | Raised tray floor (near/low rim, on the shim ramp) — the wheels roll here | 20 |
 | Bottom clamp plate (under beam, 1/4″) | 22.65–29 |
 | Beam bottom | 29 |
-| Lower spacer block | 29–38 |
+| Lower spacer block | 29–41 |
 | Wheel axle centerline | 36 |
-| Carriage plate (2mm above axle) | 38–43 |
-| Upper spacer block | 43–67 |
+| Carriage wing (resting on the axle top) | 41–45.76 |
+| Upper spacer block | 45.76–66.76 |
 | Wheel top | 52 |
 | Beam top | 67.1 |
 | Top clamp plate (1/4″) — the carriage top | 67.1–73.45 |
@@ -314,34 +315,32 @@ wheels spaced 200mm apart in the Yd direction for stability against tipping.
 | Beam bottom → tray floor | 9mm | Spray gap; pre-camber offsets the self-weight sag so the beam runs flat under load (§3.3) |
 | Carriage top (top clamp plate) → walkway arm / right long-beam underside | 16mm at the near rim, 5mm at the far rim | The floor rises 11mm toward the far rim; nothing stands above the top plate. See §2.5 and [Walkway Routing Sections](walkway-routing-sections.md) §H-H |
 
-**Axle retention:** Each wheel axle (10mm SS axle pin) is held by a curved saddle strap formed
-from 1/8" (3.18mm) × 3/4" (19mm) 304 SS flat bar, bolted to the underside of the carriage plate.
-The saddle cradles the axle pin with 1mm clearance; two M5 bolts pass up through the ~12mm saddle
-feet and carriage plate to lock the axle in position. All eight saddles are cut from one 18"
-(457mm) length of flat bar (~48mm developed each).
+**Axle retention:** Each wheel axle (10mm SS axle pin) runs under its wing and bears on the wing's
+underside, so the wheel load goes straight into the wing. Two saddles, one each side of the wheel, hold
+it there: each is a strap formed from 1/8" (3.18mm) × 1/2" (12.7mm) 304 SS flat bar that cradles the axle
+with 1mm clearance and has a flat foot each side, bolted down through the wing with two M6 bolts (heads
+on the wing top, nyloc nuts under the feet). The 1/2" strap clears the wheel face by 2mm. All eight
+saddles are cut from one 2 ft (610mm) length of flat bar (~58mm developed each).
 
 **Clearance over the laid muslin.** The wheels run on the bare tray floor at the beam ends, outboard of the muslin: each wheel's inboard face sits 36mm (left) and 61mm (right) clear of the muslin's side edges. The beam body sits 9mm above the floor (wheel radius 16 − bracket drop 7, constant across the traverse), so it clears the 0.5mm muslin by about 8.5mm. The beam therefore parks at the pinhole-wall end while the muslin is drawn in through the far drop slot, then rolls back over it to wash, with no lift mechanism. The loading steps are in the [Operating Manual §4.1](operating-manual.md).
 
-### 3.5 Carriage Plate Design
+### 3.5 Carriage Design
 
-Each carriage uses a flat aluminum plate positioned 2mm above the wheel axle.
-The plate wings extend inward to meet the beam faces; the beam is gripped by a top and
-bottom clamp plate that sandwich it vertically, with the carriage plate wing captured in
-the same bolted stack. The beam stays at its design height.
+Each carriage is a notched fork: two flat aluminum wings, one each side of the beam, 2mm off its faces
+(Sheet 5). Each wing carries one wheel, which pokes up through a slot in the wing; the axle runs under the
+wing and bears on its underside (§3.4). The wings are captured in the beam-clamp stack, so the beam stays at
+its design height.
 
-Formed from 5mm 6061-T6 aluminum plate:
-
-- **Plate wings:** Two flat sections extending from the beam faces out to the
-  wheel axle positions. Total plate width spans both wheel positions plus 18mm
-  overhang on each side; the outer edge is flush with the beam end.
-- **Center notch:** The wings butt against the 38mm beam faces (no gap), so the
-  carriage and beam read as one continuous body.
+- **Wings:** 3/16in (4.76mm) 6061-T6 sheet, 54mm along the beam × 104mm across it. The wheel, axle and
+  wing share one station 19mm in from the beam end, midway between the beam-clamp screws, so each wing
+  overhangs the beam end by 8mm.
+- **Wheel slot:** 24 × 36mm, the wheel's 20 × 32mm plan footprint plus 2mm all round.
 - **Beam clamp:** A bottom clamp plate (under the beam) and a top clamp
   plate (over the beam) are drawn together by four screws, two each side of the
   beam. At each screw the wing sits between a lower and an upper aluminum spacer block,
-  so the plates grip the beam and the wing together.
+  so the plates grip the beam and the wings together.
 - **Ball joint mount:** The ball joint flange is fastened to the beam top face with #10 self-drilling screws,
-  keeping the socket housing below grating level).
+  keeping the socket housing below grating level.
 
 **Lateral guidance:** The tray rim walls (50mm high) act as
 lateral guides. The wheel carriages roll between the tray rim and the walkway support
@@ -349,19 +348,20 @@ structure. The 200mm wheel spacing in Yd prevents significant skew.
 
 ### 3.6 Carriage Fabrication
 
-Each carriage is built from two sub-assemblies: a carriage plate, and wheel-and-axle
-units retained by curved saddle clamps. The beam is then sandwiched between a top and
-bottom clamp plate bolted through the carriage plate. Two identical carriages are
-required (left end and right end of beam). The assembled stack is Sheet 2 (§3.1).
+Each carriage is built from two wings, each carrying a wheel-and-axle unit held by two formed
+saddles. The beam is then sandwiched between a top and bottom clamp plate screwed through the
+wings. Two identical carriages are required (left end and right end of beam). The assembled stack is
+Sheet 2 (§3.1).
 
-**Carriage plate (2 required).** A flat 5mm 6061-T6 aluminum plate, cut from a 280 × 60mm blank, whose
-wings meet the beam faces. It sits 2mm above the wheel axle; the beam clamp bolts pass through it,
-capturing it between the top and bottom clamp plates. Each plate takes 12 Ø5.5mm holes: 8 for the
-axle saddles and 4 for the beam clamp. The plate drawing is Sheet 10 in [Appendix A](#appendix-a-fabrication-drawings).
+**Carriage wings (4 required, identical).** 3/16in 6061-T6 sheet cut to 54 × 104mm, with a 24 × 36mm
+wheel slot, four Ø6.6mm holes for the axle-saddle bolts and two Ø5.5mm holes for the beam-clamp screws,
+all located from the beam-side edge and the outboard edge. The wing rests on the axle tops; the beam-clamp
+screws pass through it, capturing it between the lower and upper spacer blocks. The wing drawing is Sheet 10
+in [Appendix A](#appendix-a-fabrication-drawings).
 
-**Wheel units (2 per carriage, 4 total).** Each axle is retained by a curved 3.18mm (1/8") 304 SS
-saddle strap (formed), bolted to the carriage plate underside with 2× M5 and nyloc nuts. The saddle
-cradles the 10mm axle pin with 1mm clearance.
+**Wheel units (1 per wing, 4 total).** Each axle is held up against the wing underside by two formed
+1/8 × 1/2in 304 SS saddles, one each side of the wheel, each bolted down through the wing with 2× M6
+(heads on top, nyloc nuts under the saddle feet). The saddle cradles the 10mm axle pin with 1mm clearance.
 
 ![Sheet 5 — Detail C: Wheel Attachment](assets/spray-bar-sheet5.png)
 
@@ -369,15 +369,15 @@ cradles the 10mm axle pin with 1mm clearance.
 
 **Beam attachment.** A top and bottom clamp plate sandwich the SHS vertically, outer edge flush with the
 beam end. Four M5 flat-head screws per carriage, two each side of the beam, pass up through the
-countersunk bottom plate, a lower spacer block, the carriage-plate wing and an upper spacer block, and
+countersunk bottom plate, a lower spacer block, the carriage wing and an upper spacer block, and
 thread into the tapped top plate. There is no nut: at the far rim the top plate passes 5mm under the
 walkway arms, so nothing may stand above it. The clamp plate and spacer block drawing is Sheet 12 in
 [Appendix A](#appendix-a-fabrication-drawings).
 
 **Clamp stack-up (per screw).** The plates bear on the beam, so the grip is plate + beam + plate =
-6.35 + 38.1 + 6.35 = 50.8mm. Beside the beam, the lower spacer (9mm, beam bottom to the wing underside),
-the 5mm wing and the upper spacer (24mm, faced at assembly so the three equal the measured beam
-height) fill the same 38.1mm, so the wing is clamped with the beam. The M5 × 50mm flat head sits in an
+6.35 + 38.1 + 6.35 = 50.8mm. Beside the beam, the lower spacer (12mm, beam bottom to the wing underside),
+the 4.76mm wing and the upper spacer (21mm nominal, cut 22mm and faced at assembly so the three equal the
+measured beam height) fill the same 38.1mm, so the wing is clamped with the beam. The M5 × 50mm flat head sits in an
 Ø11 × 90° countersink with its Ø10 head 0.5mm below the bottom-plate underside, so its tip ends
 50.8 − 0.5 − 50 = 0.3mm under the top-plate surface with 6.05mm of thread in the 6.35mm plate (1.2
 screw diameters). Medium-strength threadlocker holds it against vibration.
@@ -391,30 +391,30 @@ screw diameters). Medium-strength threadlocker holds it against vibration.
 
 **Build steps** (two identical carriages, one at each end of the beam):
 
-**Carriage plate (×2), Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings))**
+**Carriage wings (×4), Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings))**
 
-1. Scribe the central notch so the wings butt the 38mm beam faces, outer edge flush with the beam end.
-2. Jigsaw or bandsaw the notch from one long edge.
-3. Mark the axle-saddle holes (two per saddle on each wing) and the beam-clamp holes (two each side of the beam, matching the clamp plates).
-4. Drill all 12 holes on a drill press, then deburr the edges, notch and holes.
+1. Cut four 54 × 104mm blanks from the 3/16in sheet.
+2. Mark the wheel slot and the six holes from the two datum edges (the beam-side edge and the outboard edge).
+3. Drill the slot corners and cut out the 24 × 36mm slot; drill the four Ø6.6mm saddle holes and the two Ø5.5mm clamp holes on a drill press.
+4. Deburr the edges, slot and holes.
 
-**Wheel units (×4), Sheet 5**
+**Wheel units (×4), Sheet 6**
 
-1. Place the acetal wheel under the carriage plate and push the 10mm SS axle pin through its bore.
-2. Set the saddle clamp over the axle, feet against the plate underside.
-3. Pass 2× M5 bolts up through the saddle feet and plate; fit nyloc nuts on top, finger-tight.
+1. Set the acetal wheel up into the wing's slot from below and push the 10mm SS axle pin through its bore, under the wing.
+2. Set a saddle under the axle on each side of the wheel, feet against the wing underside.
+3. Pass 2× M6 bolts down through the wing and each saddle's feet; fit nyloc nuts under the feet, finger-tight.
 4. Spin the wheel by hand: it should turn freely with no side wobble.
 
-**Carriage assembly (×2), Sheet 6**
+**Carriage pair (×2), Sheet 5**
 
-1. Lay the plate flat on the bench, notch centered, and fit the near and far wheel units finger-tight.
+1. Lay the near and far wings of one carriage flat on the bench, wheels down, beam-side edges facing each other.
 2. Check the 200mm wheel spacing, then tighten the nyloc nuts to 4 N·m.
-3. Stand the carriage on a flat surface and check both wheels touch; shim before final torque if not.
+3. Stand the pair on a flat surface and check all wheels touch; shim before final torque if not.
 
 **Beam attachment, Sheet 2**
 
 1. Set the bottom clamp plate under the beam, outer edge flush with the beam end.
-2. Stand a lower spacer block on the bottom plate at each screw hole, and lower the carriage plate over the beam so the wings butt the beam faces and rest on the lower blocks.
+2. Stand a lower spacer block on the bottom plate at each screw hole, and set a wing on the lower blocks each side of the beam, 2mm off the beam face, its clamp holes over the spacer holes.
 3. Set an upper spacer block on the wing at each hole. Check with a straightedge that each upper block sits flush with or just under the beam top; face it if proud.
 4. Lay the top clamp plate on, pass the four M5 flat-head screws up through the bottom plate, spacers and wing with threadlocker, and tighten them evenly into the tapped top plate until the beam is gripped.
 5. Set the bar on the tray floor and push it through its full travel: the top clamp plate must clear the walkway arms, every wheel must roll, and the bar must track straight without binding.
@@ -459,14 +459,14 @@ clearance at the supports and the camber applied, the beam runs level under load
 | Beam (1½×1½×0.062in 304 SS × <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm) | 8.5 |
 | LDPE manifold (OD 25mm × <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm) | 0.74 |
 | Water in manifold | 1.22 |
-| Carriage plates (2×) | 0.35 |
+| Carriage wings (4×) | 0.24 |
 | Wheel assemblies (4× Ø32 wheel + axle + 8 saddle clamps) | 0.45 |
 | Nozzles (43×) + feed manifold/fittings | 0.50 |
 | Hardware (bolts, clips, clamp plates) | 0.35 |
-| **Dry total** | **~10.9 kg** |
-| **Wet total (operating)** | **~12.1 kg** |
+| **Dry total** | **~10.8 kg** |
+| **Wet total (operating)** | **~12.0 kg** |
 
-Per wheel load (wet): 12.1 / 4 ≈ 3.0 kg — well within a small solid acetal wheel's rating.
+Per wheel load (wet): 12.0 / 4 ≈ 3.0 kg — well within a small solid acetal wheel's rating.
 The assembly mass is carried into the walkway/CG budget in [Weight Distribution](weight-distribution-report.md).
 
 ### 3.8 Beam — Single Length, No Splice
@@ -601,13 +601,13 @@ Shop drawings for the fabricated parts: cut lengths, station layouts, profiles a
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
 | 9 | Spray beam + manifold | Beam cut length, nozzle and feed-tee pitch, carriage-clamp and ball-joint stations, datums and tolerances |
-| 10 | Wheel-carriage plate (2 req) | 5mm 6061-T6 plate: central notch and the 12-hole drilling (axle saddles + beam clamp) |
+| 10 | Wheel-carriage wing (4 req) | 3/16in 6061-T6 sheet: wheel slot and the 6-hole drilling (axle saddles + beam clamp) |
 | 11 | Processing-tray pan | 304 SS 1.5mm, 2 panels: rim fold, pressed sump well, center-seam bolt pattern |
 | 12 | Beam clamp plates (4 req) + spacer blocks (16 req) | 304 SS 1/4in plate cut from the 1-1/2in bar: 4-hole pattern, countersunk bottom plates, tapped top plates; 6061-T6 lower and upper spacer blocks |
 
 ![Spray Beam + Manifold — Sheet 9: full-length station layout (cut length, nozzle + feed-tee pitch, carriage-clamp + ball-joint stations)](assets/spray-bar-sheet9.png)
 
-![Wheel-Carriage Plate — Sheet 10: fabrication (5mm 6061-T6, 2 req; notch + 12-hole drilling)](assets/spray-bar-sheet10.png)
+![Wheel-Carriage Wing — Sheet 10: fabrication (3/16in 6061-T6, 4 req; wheel slot + 6-hole drilling)](assets/spray-bar-sheet10.png)
 
 ![Processing-Tray Pan — Sheet 11: fabrication (304 SS 1.5mm, 2-panel; rim fold, pressed sump, seam-bolt pattern)](assets/spray-bar-sheet11.png)
 

@@ -2061,11 +2061,16 @@ SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T = 38, 6.5
 SPRAY_JOINT_HOLE_PITCH, SPRAY_JOINT_HOLE_D = 26, 5.3
 SPRAY_JOINT_H, SPRAY_JOINT_STUD_D, SPRAY_JOINT_THREAD_L = 43.5, 10, 16
 SPRAY_JOINT_DOME_D, SPRAY_JOINT_BALL_Z = 24, 13                    # dome Ø · ball center above the flange bottom (scaled)
-# Wheel-carriage plate (Sheet 10): 6061 plate whose wings meet the beam faces, 2mm above the wheel axle.
-SPRAY_CARRIAGE_PLATE_T    = 5                                        # drawn thickness (mm); the 3/16in sheet is 4.76
-SPRAY_CARRIAGE_PLATE_RISE = SPRAY_BAR_AXLE_RISE + 2                  # = 18mm — plate underside above the local floor
+# Wheel carriage (Sheet 5 arrangement): at each beam end two SEPARATE 6061 wings (a notched fork), one each side of
+# the beam, each carrying one wheel that pokes UP through a slot in its wing. The Ø10 axle runs in X BELOW the wing
+# and bears on its underside; two formed saddle straps (one each side of the wheel) cradle it, each bolted DOWN
+# through the wing by two M6 bolts straddling the axle (heads on the wing top, nyloc under the foot).
+SPRAY_CARRIAGE_AXLE_D     = 10                                       # Ø10 × 60 304 SS clevis pin (spray-axle-pin)
+SPRAY_CARRIAGE_AXLE_L     = 60
+SPRAY_CARRIAGE_PLATE_T    = 4.76                                     # 3/16in 6061-T6 sheet as purchased (spray-al-plate)
+SPRAY_CARRIAGE_PLATE_RISE = SPRAY_BAR_AXLE_RISE + SPRAY_CARRIAGE_AXLE_D // 2   # = 21mm — wing underside ON the axle top
 # Beam clamp (Sheet 12): a 304 bottom + top plate sandwich the beam at each carriage, outer edge flush with the
-# beam end. Beside each beam face the carriage-plate wing is captured between a LOWER and an UPPER spacer block
+# beam end. Beside each beam face the carriage wing is captured between a LOWER and an UPPER spacer block
 # (one pair per screw). M5 flat-head screws come up through the countersunk bottom plate and thread into the TAPPED
 # top plate — nothing stands above the top plate: at the far rim the carriage top passes under the Z89.6
 # walkway arms / right long beam (LEFT_WK_CANT_ARM_Z0), where a nut + bolt tail would not fit.
@@ -2085,9 +2090,42 @@ SPRAY_CLAMP_GRIP     = 2 * SPRAY_CLAMP_PLATE_T + SPRAY_BAR_BEAM_H             # 
 SPRAY_CLAMP_TIP_BELOW = round(SPRAY_CLAMP_GRIP - SPRAY_CLAMP_CSK_RECESS - SPRAY_CLAMP_SCREW_L, 2)  # = 0.3mm — tip below the top-plate top
 SPRAY_CLAMP_ENGAGE   = round(SPRAY_CLAMP_PLATE_T - SPRAY_CLAMP_TIP_BELOW, 2)  # = 6.05mm of thread in the top plate (1.2d)
 SPRAY_CLAMP_SPACER_W = 12.7    # 1/2in square 6061-T6 bar as purchased — block footprint Yd × X, centered on its screw
-SPRAY_CLAMP_SPACER_LO_H = SPRAY_CARRIAGE_PLATE_RISE - SPRAY_BAR_BEAM_BOT_RISE      # = 9mm — beam bottom → wing underside
-SPRAY_CLAMP_SPACER_HI_H = math.floor(SPRAY_BAR_BEAM_H - SPRAY_CLAMP_SPACER_LO_H - SPRAY_CARRIAGE_PLATE_T)  # = 24mm — wing top → just under the beam top (faced to fit)
+SPRAY_CLAMP_SPACER_LO_H = SPRAY_CARRIAGE_PLATE_RISE - SPRAY_BAR_BEAM_BOT_RISE      # = 12mm — beam bottom → wing underside
+SPRAY_CLAMP_SPACER_HI_H = math.floor(SPRAY_BAR_BEAM_H - SPRAY_CLAMP_SPACER_LO_H - SPRAY_CARRIAGE_PLATE_T)  # = 21mm — wing top → just under the beam top (faced to fit)
 SPRAY_CLAMP_N        = 4       # screws (and spacer pairs) per carriage
+# Carriage geometry (Sheets 2, 5, 6, 10; generate_spraybar_model._carriage). X from the beam end, Yd from the beam CL.
+SPRAY_CARRIAGE_X_C        = SPRAY_CLAMP_EDGE + SPRAY_CLAMP_BOLT_XP / 2   # = 19mm — the one X station: wheel, axle, wing CL (midway between the clamp screws)
+SPRAY_CARRIAGE_SLOT_CLR   = 2                                        # wheel → slot edge, all round
+SPRAY_CARRIAGE_SLOT_W     = SPRAY_BAR_WHEEL_W + 2 * SPRAY_CARRIAGE_SLOT_CLR     # = 24mm (X)
+SPRAY_CARRIAGE_SLOT_L     = SPRAY_BAR_WHEEL_DIA + 2 * SPRAY_CARRIAGE_SLOT_CLR   # = 36mm (Yd)
+SPRAY_CARRIAGE_STRAP_T    = 3.18                                     # saddle strap: 1/8 × 1/2in 304 flat bar
+SPRAY_CARRIAGE_STRAP_W    = 12.7
+SPRAY_CARRIAGE_STRAP_RI   = SPRAY_CARRIAGE_AXLE_D / 2 + 1            # = 6mm — hump inner radius, 1mm cradle clearance under the axle
+SPRAY_CARRIAGE_HOLE_D     = 6.6                                      # M6 clearance — saddle bolts (bolt-m6x20)
+SPRAY_CARRIAGE_BOLT_L     = 20                                       # M6×20 saddle bolt (bolt-m6x20)
+SPRAY_CARRIAGE_NUT_AF, SPRAY_CARRIAGE_NUT_H = 10, 6                  # M6 nyloc, 10mm A/F × 6mm (nut-m6-nyloc)
+SPRAY_CARRIAGE_SADDLE_DX  = 18.5                                     # saddle (bolt) CL from the wheel CL, X: hole 3.2mm clear of the slot, strap 2.15mm clear of the wheel face
+SPRAY_CARRIAGE_SADDLE_DY  = 16                                       # saddle bolt from the axle CL, Yd: the hole clears the strap's bend round the axle
+SPRAY_CARRIAGE_STRAP_FOOT = 23                                       # saddle foot end from the axle CL (Yd)
+SPRAY_CARRIAGE_WING_W     = 54                                       # wing X, centered on SPRAY_CARRIAGE_X_C (overhangs the beam end by 8mm)
+SPRAY_CARRIAGE_WING_L     = 104                                      # wing Yd
+SPRAY_CARRIAGE_WING_END   = 25                                       # wheel CL → wing outer end (Yd)
+SPRAY_CARRIAGE_WING_Y0    = SPRAY_BAR_WHEEL_SP // 2 + SPRAY_CARRIAGE_WING_END - SPRAY_CARRIAGE_WING_L  # = 21mm — wing inner edge from the beam CL (1.95mm off the beam face)
+SPRAY_CARRIAGE_WINGS      = 2                                        # per carriage (4 total, identical)
+
+
+def spray_saddle_profile(cy, cz, plate_z):
+    """Section (Yd, Z) of one formed axle saddle, closed polygon: a hump cradling under the axle centered (cy, cz)
+    with SPRAY_CARRIAGE_STRAP_RI clearance, straight legs up to the wing underside `plate_z`, a flat foot each side
+    out to SPRAY_CARRIAGE_STRAP_FOOT. Shared by the 3D model and the 2D sections so the shape can't drift."""
+    ri, t, foot = SPRAY_CARRIAGE_STRAP_RI, SPRAY_CARRIAGE_STRAP_T, SPRAY_CARRIAGE_STRAP_FOOT
+    ro, zb = ri + t, plate_z - t
+    arc = lambda r, a0, a1: [(cy + r * math.cos(math.radians(a0 + (a1 - a0) * i / 12)),
+                              cz + r * math.sin(math.radians(a0 + (a1 - a0) * i / 12))) for i in range(13)]
+    return (arc(ro, 180, 360)
+            + [(cy + ro, zb), (cy + foot, zb), (cy + foot, plate_z), (cy + ri, plate_z)]
+            + arc(ri, 360, 180)
+            + [(cy - ri, plate_z), (cy - foot, plate_z), (cy - foot, zb), (cy - ro, zb)])
 
 # ── External fill/drain ports — far end wall bulkhead fittings (rev 5) ───────
 # 2" NPT bulkhead unions through container far end wall (X=C_LEN face).

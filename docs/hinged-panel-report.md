@@ -62,23 +62,24 @@ zones are flush-faced panels that seal against the fixed door frame.
 | Parameter | Value |
 |-----------|-------|
 | Frame material | 2×2×0.120in (50.8 × 3.05mm) steel SHS |
-| Outer dimensions | <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm --> × <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm |
+| Outer dimensions | <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm wide. The panel is **not** floor-to-ceiling: the center zone runs Z<!-- BEGIN fact:hp_floor_gap_center_mm -->217<!-- END fact:hp_floor_gap_center_mm -->–<!-- BEGIN fact:hp_panel_top_mm -->2,300<!-- END fact:hp_panel_top_mm -->mm and the stepped corner zones Z<!-- BEGIN fact:hp_floor_gap_corner_mm -->282<!-- END fact:hp_floor_gap_corner_mm -->–<!-- BEGIN fact:hp_panel_top_mm -->2,300<!-- END fact:hp_panel_top_mm -->mm, inside the <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm door opening. The floor gap is closed by the pull-out apron and the top gap by the door-frame top brush (§6) |
+| Frame members | Free-edge stile + pivot-edge vertical, a top rail between them, two **center-zone jambs** (each butted and welded to a drum-cage back post's outboard face, so cage + frame are one weldment), and corner-zone bottom rails + top beams. The drum **header** and **sill** are the cage's own back top and bottom rails. Member schedule on Sheet 8 |
 | Skin (each face) | **1/8" HDPE plastic sheet** (same material as the drum/housing), set in U-channels — black-pigmented, light-tight, moisture/chemical-proof. **Exception:** an 18mm exterior-grade plywood band on the Fan B corner (bottom up to 1,225mm) for rigid fan/duct mounting + screw retention |
 | Interior finish | Black-pigmented sheet (HDPE) + flat-black touch-in — optically dead at visible wavelengths |
-| Frame perimeter | Welded corners, mitered joints |
+| Frame joints | Welded; the top rail butts between the verticals and the jambs butt under it |
 | Panel weight (full panel: skins + Ø800 housing + B2 bay, excl. drum) | ~139 kg (first-principles: 96 kg framed skins + 22 kg housing + 21 kg B2 bay). See §2.4 for the movable breakdown |
 
 The frame weldment is drawn on Sheets 8–9 and the plywood-band attachment on Sheet 13 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 ### 2.3 Perimeter Seals
 
-A 20mm closed-cell EPDM compression gasket runs the two **vertical** edges of the panel,
-seated in an extruded aluminum channel, and compresses against the fixed welded door
-frame (50 × 20 × 3mm RHS) when the two opening-edge cam latches engage. The **top and bottom** edges
-are **nylon strip-brush** light seals instead (§6, paths #3/#4): because the panel edge
-**sweeps sideways** through the seal as it swings, a brush passes the edge through cleanly
-where a compression EPDM would drag and deform. Together they give a light-tight seal on
-all four sides.
+A closed-cell EPDM compression gasket, 40mm wide × 20mm thick, runs the two **vertical** edges of the panel
+on its exterior face (in front of the panel, on the 50mm seal-landing face of the fixed door frame,
+50 × 20 × 3mm RHS) and compresses when the two opening-edge cam latches engage. The **top** edge is a
+**nylon strip-brush** light seal on the door frame's exterior face (§6, path #4): because the panel edge
+**sweeps sideways** through the seal as it swings, a brush passes the edge through cleanly where a
+compression EPDM would drag and deform. The **bottom** is closed by the pull-out corner apron (§6, path #3).
+Together they give a light-tight seal on all four sides.
 
 A **second** 20mm EPDM gasket — the **housing-surround seal** — runs as a ring around
 the Ø800 light-trap housing aperture. Because the housing is **fixed** (only the drum
@@ -175,7 +176,7 @@ cap underside**, sealed by a **silicone caulk bead** (no weld, no neoprene). The
 surround is fastened to the **drum cage** (2×2×0.120in SHS) by a **lapped, blind-riveted joint**
 — the HDPE laps the cage posts/rails (front + side faces) and is set with 1/8" 18-8
 stainless blind rivets on a regular pitch, with a DP8010 sealant bead along the lap for
-light-tightness. Because the **cage is welded into the panel top/bottom rails** (one
+light-tightness. Because the **cage is welded to the panel's center-zone jambs** (one
 weldment), riveting to the cage ties the surround to the panel structure — it is not a
 floating skin. The same rivet family is used on the light-trap shell.
 
@@ -305,7 +306,7 @@ and its bearing + weld pattern require a structural engineer's sign-off** before
 | Model | McMaster 1619A74 lift-and-turn cam latch |
 | Quantity | 2 (both on the opening/free edge — top + bottom) |
 | Positions | 30mm onto the fixed strip from the swing cut (Yd 150); 500mm and 1,900mm from floor, for standing operation (the pivot edge is hinged and needs no latch — a frame stop takes the outward direction) |
-| Mounting | Through a 6mm steel **bridge tab** welded via a stand-off bar to the leaf's free-edge stile; the tab reaches back over the cut onto the fixed left box. The cam bears on a 4mm strike doubler behind the box's interior flange and draws the leaf outward onto its stop; released, it turns up into an 18 × 52mm vertical slot so the leaf swings clear (Sheet 12 Detail A) |
+| Mounting | Through a 6mm steel **bridge tab** welded via a stand-off bar to the leaf's free-edge stile; the tab reaches back over the cut onto the fixed left box (a closed 28 × 180 × 4mm welded plate tube, welded to the door-frame stile). The cam bears on a 4mm strike doubler behind the box's interior wall and draws the leaf outward onto its stop; released, it turns up into an 18 × 52mm vertical slot so the leaf swings clear (Sheet 12 Detail A) |
 | Mounting face | **Interior** — deliberate safety design for emergency egress |
 | Seal compression | Compresses EPDM perimeter gasket against fixed door frame |
 
@@ -318,7 +319,7 @@ the Ø89 pivot, clearing the door plane so the operator can step out. (The panel
 ### 4.3 Interior Pull Handle
 
 A grab/pull handle is **screwed to the panel's steel frame on the interior face** — the
-**left jamb of the drum aperture**, at waist height — so a single operator can grip it and
+**near center-zone jamb** beside the drum aperture, at waist height — so a single operator can grip it and
 swing the heavy panel (movable mass, §2.4) open from **inside** the container,
 both for the emergency-egress swing (§4.2) and to initiate the transport rotation (§5). It
 bolts to the steel frame, not the HDPE skin. This is the **panel-swing** handle — distinct
@@ -328,8 +329,8 @@ mechanisms and are drawn on their own blueprints.
 | Parameter | Value |
 |-----------|-------|
 | Type | McMaster 1871A65 round pull handle (Ø12.7 bar, ~308mm grip, 52mm standoff) — the **same off-the-shelf part as the interior drum handle** |
-| Mounting | Screwed into **1/4"-20 rivet-nuts** set in the near wall of the 2×2×0.120in SHS frame jamb — the swing load reacts into the **steel** frame, not the HDPE skin (rivnuts because the 3mm tube wall can't be tapped and there is no back-access to a nut) |
-| Position | Interior face of the **swinging** panel, on the **left drum-aperture jamb**. The transport swing pivots on the **far** edge (§5), so this near-of-center jamb keeps the operator's leverage while landing the load on frame steel right beside the drum (rather than the unbacked HDPE skin) |
+| Mounting | Screwed into **1/4"-20 rivet-nuts** set in the interior wall of the 2×2×0.120in SHS center-zone jamb — the swing load reacts into the **steel** frame, not the HDPE skin (rivnuts because the 3mm tube wall can't be tapped and there is no back-access to a nut) |
+| Position | Interior face of the **swinging** panel, on the **near center-zone jamb** (grip at Yd<!-- BEGIN fact:hp_pull_handle_yd_mm -->683<!-- END fact:hp_pull_handle_yd_mm -->). The transport swing pivots on the **far** edge (§5), so this near-of-center jamb keeps the operator's leverage while landing the load on frame steel right beside the drum (rather than the unbacked HDPE skin) |
 | Finish | **Matte-black powder-coat** — the interior must stay optically dead (stray-light control for the pinhole), so the handle is not left bare/reflective |
 
 See the [Master Shopping List](master-shopping-list.md?system=panel) for the part; the handle is also shown dashed (hidden) on the
@@ -427,11 +428,11 @@ would have fouled the tray. The 217mm floor gap is closed in the operational pos
 
 The gap would otherwise be a straight light path, so it is closed by the **pull-out corner apron**
 (Sheet 16; light path #3 in §6): a **fixed full-width base** (Z8–130, continuous across the door bottom, never moves; it stands on the 8mm left floor-anchor sub-plate, which runs under it from the door frame) plus
-two **removable pull-out strips** at the corner zones (near Yd0–653, far Yd1709–2162; Z130–282, 18mm
-exterior ply). The drum-bay center (Yd653–1709) has no pull-out — the fixed base closes Z8–130 and the
+two **removable pull-out strips** at the corner zones (near Yd0–649, far Yd1713–2162 — each ends at a
+center-zone jamb; Z130–282, 18mm exterior ply). The drum-bay center (jamb to jamb) has no pull-out — the fixed base closes Z8–130 and the
 drum's own vertical cage seals the center Z130→217. Each strip locates in a 45° chamfer in the base at
-the bottom (ext-low → int-high, so it gravity-seats exterior-down) and butts a flat ply **lip cleat** lapped
-on the leaf's exterior face at the top (this cleat is batten **B1**); **1590A13 draw latches** hold the strip —
+the bottom (ext-low → int-high, so it gravity-seats exterior-down) and butts a ply **lip cleat** — a downstand
+under the leaf, screwed up into the leaf's 2×2 bottom beam — at the top (this cleat is batten **B1**); **1590A13 draw latches** hold the strip —
 four per strip: two **bottom** latches on the interior face (one at each strip end) clamp it down onto the chamfer seat, and two **exterior span** latches (one at each strip end) bridge B1 and a second coplanar ply batten **B2** (added to the strip's exterior face) to clamp the strip up to the leaf/lip — on the door side, so nothing projects into the darkroom and the film-plane beam (which an interior top latch fouled) stays clear (Sheet 16 Details D–F). The apron ply cuts from
 the SYP sheets A–C ([Plywood Cut Sheets](plywood-cut-sheets.md)), so it buys no sheet of its own. In
 operation the strips are latched in and seal; for the transport swing the draw latches are released and the strips lifted out —
@@ -490,10 +491,10 @@ position. Five light ingress paths are sealed:
 
 | # | Light path | Seal method |
 |---|-----------|-------------|
-| 1 | Panel perimeter (left/right) → door frame | 20mm EPDM gasket in an aluminum channel down each **vertical** edge, compressed by the 2 × McMaster 1619A74 lift-and-turn cam latches (opening edge, top + bottom) against the fixed door frame. (The **top + bottom** edges are strip-brush seals — paths #3/#4 — not compression EPDM.) |
+| 1 | Panel perimeter (left/right) → door frame | 40 × 20mm EPDM gasket on the panel's exterior face down each **vertical** edge, compressed by the 2 × McMaster 1619A74 lift-and-turn cam latches (opening edge, top + bottom) against the fixed door frame. (The **top + bottom** edges are strip-brush seals — paths #3/#4 — not compression EPDM.) |
 | 2 | Swing cuts → fixed strips | The swinging center+corners separate from the two FIXED strips (near Yd0–180, far Yd2287–2362, which carries the pivot) along vertical cuts. A 20mm EPDM **cut seal** runs the full panel height down each cut, compressed by the cam latches when the panel is latched at the door plane. (Sheet 3, Detail D.) |
-| 3 | Panel bottom → 217mm floor gap | **Pull-out corner apron** (Sheet 16) — a **fixed full-width base** (Z8–130 on the floor-anchor sub-plate, continuous, never moves) + two **removable pull-out strips** at the corner zones (Z130–282, 18mm ext ply); the drum-bay center has no pull-out (the fixed base + the drum's own vertical cage seal it). Each strip locates in a 45° chamfer in the base and butts a flat ply **lip batten B1** on the leaf's exterior face; **1590A13 draw latches** hold it — four per strip: two bottom latches (interior, one at each strip end) span the strip↔base joint (keeper on the fixed base) and draw the strip DOWN onto its chamfer seat, and two exterior **span latches** (one at each strip end) bridge B1 and a second coplanar batten **B2** on the strip's exterior face, drawing it UP to the leaf/lip on the door side (so nothing projects into the darkroom — this clears the film-plane beam that an interior top latch fouled); the chamfer also gravity-seats the strip; released, nothing passes through the strip or lip, so the strip slips out of the chamfer. EPDM at every joint, flat-black interior. **The strips are removable, not fixed** — the panel swings as a pure horizontal rotation about the vertical pivot (the leaf bottom sweeps sideways at the seal plane, it never lifts), so a fixed apron reaching that plane would block the swing; the pull-out strip is simply absent during the swing (no fold arc) and stows strapped inside. Sheet 16 Details A–F. |
-| 4 | Panel top → frame gap | Fixed-frame **top brush seal** — the mirror of #3: a nylon-filament strip brush in a holder on the frame top rail, its bristles reaching ~30mm below the panel top edge. The drum stub shaft stops below it, so the brush runs as **one continuous member across the full panel-top width — no notch — meeting across the center**. The panel + drum-box top edge **sweeps through the bristles** as the panel swings — a deliberate ~30mm bristle overlap in the closed position, **not a clash**. No cam-latch compression on this edge; the bristles are the seal. (Sheet 3, Detail C.) |
+| 3 | Panel bottom → 217mm floor gap | **Pull-out corner apron** (Sheet 16) — a **fixed full-width base** (Z8–130 on the floor-anchor sub-plate, continuous, never moves) + two **removable pull-out strips** at the corner zones (Z130–282, 18mm ext ply); the drum-bay center has no pull-out (the fixed base + the drum's own vertical cage seal it). Each strip locates in a 45° chamfer in the base and butts a ply **lip cleat B1** (a downstand under the leaf); **1590A13 draw latches** hold it — four per strip: two bottom latches (interior, one at each strip end) span the strip↔base joint (keeper on the fixed base) and draw the strip DOWN onto its chamfer seat, and two exterior **span latches** (one at each strip end) bridge B1 and a second coplanar batten **B2** on the strip's exterior face, drawing it UP to the leaf/lip on the door side (so nothing projects into the darkroom — this clears the film-plane beam that an interior top latch fouled); the chamfer also gravity-seats the strip; released, nothing passes through the strip or lip, so the strip slips out of the chamfer. EPDM at every joint, flat-black interior. **The strips are removable, not fixed** — the panel swings as a pure horizontal rotation about the vertical pivot (the leaf bottom sweeps sideways at the seal plane, it never lifts), so a fixed apron reaching that plane would block the swing; the pull-out strip is simply absent during the swing (no fold arc) and stows strapped inside. Sheet 16 Details A–F. |
+| 4 | Panel top → frame gap | Fixed-frame **top brush seal**: a nylon-filament strip brush in an Al holder on the **exterior face** of the door-frame top rail, its bristles reaching ~30mm below the panel top edge. The drum stub shaft stops below it, so the brush runs as **one continuous member across the full panel-top width — no notch — meeting across the center**. The panel + drum-box top edge **sweeps through the bristles** as the panel swings — a deliberate ~30mm bristle overlap in the closed position, **not a clash**. No cam-latch compression on this edge; the bristles are the seal. (Sheet 3, Detail C.) |
 | 5 | Housing surround → door frame | The Ø800 light-trap housing carries the revolving drum and swings with the panel. A **second 20mm EPDM gasket** rings the housing aperture (floor gap up to the housing top), concentric **inboard** of the panel-perimeter seal (#1), seated in the door plane. In the closed position it seals the housing surround to the frame all the way around the opening — light-tight. (3D: the `door_frame()` "Housing surround seal", in both the light-trap and overview models.) |
 
 **Seal verification:** The five seals are verified light-tight by a dark-adaptation check
@@ -514,11 +515,11 @@ seals) for the swinging panel, and the structural anchor for the wall-stay eyes.
 |-----------|-------|
 | Material | 50 × 20 × 3mm RHS mild steel (50mm seal-landing face) |
 | Position | X=0 (container end wall inner face) |
-| Function | Seal landing for the swinging-panel **vertical** perimeter + cut seals + housing-surround EPDM, plus the **top + bottom strip-brush** light seals |
+| Function | Seal landing for the swinging-panel **vertical** perimeter + cut seals + housing-surround EPDM, plus the **top strip-brush** light seal |
 | Attachment | Bolted (M10 @ ~300mm) through the frame into the container's steel cargo-door opening — no hot work on the container |
 | Cut-seal landings | 2 × vertical EPDM landings (the swing cuts between the swinging panel and the fixed strips) |
 | Bottom light seal | **Pull-out corner apron** — fixed full-width base (Z8–130, on the sub-plate) + 2 removable pull-out strips (corner zones, Z130–282) held by 1590A13 draw latches (4 per strip: 2 bottom interior clamping to the chamfer seat + 2 exterior span latches bridging battens B1↔B2, door-side, clamping up to the leaf/lip); removed + stowed inside for transport (see §6 path #3, Sheet 16) |
-| Top brush seal | Mirror of the bottom: continuous nylon-filament **strip brush** in a holder on the frame top rail, bristles reaching ~30mm below the panel top edge, full panel-top width and **continuous across the center** (the drum does not reach the top, so no notch) — the panel + drum-box top edge sweeps through the bristles (see §6 path #4) |
+| Top brush seal | Continuous nylon-filament **strip brush** in an Al holder on the **exterior face** of the frame top rail (screwed into rivnuts), bristles reaching ~30mm below the panel top edge, full panel-top width and **continuous across the center** (the drum does not reach the top, so no notch) — the panel + drum-box top edge sweeps through the bristles (see §6 path #4) |
 
 ---
 
@@ -530,11 +531,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$1,195<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$1,368<!-- END costing:hp-panel-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$1,165<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$1,328<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$3,455<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,401<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,172<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$1,492<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$419<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$599<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,241<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$7,860<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,211<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$7,820<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 
@@ -590,13 +591,13 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| 5 | Interior pull handle mount | McMaster 1871A65 handle on 1/4"-20 rivet-nuts in the 2×2 RHS drum-aperture jamb: section and standoff |
+| 5 | Interior pull handle mount | McMaster 1871A65 handle on 1/4"-20 rivet-nuts in the 2×2 RHS center-zone jamb: section and standoff |
 | 6 | HDPE surround | Flat-pattern cut sheets for the six 1/8" HDPE pieces (two face skins, two bay side walls, floor and roof caps) |
 | 7 | HDPE surround joins | Detail A: cap → frame and housing-skin butt with caulk bead; Detail B: surround → cage rivet lap (rivet, drill, pitch, DP8010) |
 | 8 | Swinging-panel steel frame (interior) | Front elevation, zone widths, member schedule with cut lengths, corner and cage welds |
 | 9 | Swinging-panel steel frame (exterior) | Mirror elevation from outside the door: the fastener/hardware face |
 | 11 | Fan-B mount band | 18mm ply band: louvre opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes |
-| 12 | Door-frame hardware | Detail A: cam-latch bridge tab, stand-off bar, strike doubler and release slot; Detail B: top/bottom brush strip in its Al holder |
+| 12 | Door-frame hardware | Detail A: cam-latch bridge tab, stand-off bar, strike doubler and release slot; Detail B: top brush strip in its Al holder on the frame's exterior face |
 | 13 | Plywood → frame attachment | Welded L-tab and captive tee-nut: tab, upstand plate and M8 bolt position |
 | 14 | Hub hinge brackets | Heights of the three brackets up the hub, bracket plate section and fillet welds to the hub and pivot-edge stile |
 | 18 | Pivot + transport-lock plates | Detail A: pivot floor mount plate; Detail B: transport-stay receiver lug; Detail C: near-wall anchor plate; Detail D: wall-anchor stay eye — outlines, hole patterns, thicknesses and welds |

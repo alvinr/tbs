@@ -340,6 +340,10 @@
 
 ![TBS-001 — Beam Clamp Plates + Spacer Blocks Fabrication (Sheet 12)](assets/spray-bar-sheet12.png)
 
+![TBS-001 — Carriage Small Parts: Axle Saddle, Acetal Wheel, Axle + Cotter (Sheet 13)](assets/spray-bar-sheet13.png)
+
+![TBS-001 — Spray Arm: Arm Tube + Turned Adapter (Sheet 14)](assets/spray-bar-sheet14.png)
+
 **Tray drainage — Yd surface slope + center-draining near-rim gutter:**
 
 ![TBS-001 — Tray drainage plan: Yd fall + gutter to center pickup](assets/tray-slope-sheet1.png)

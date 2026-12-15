@@ -354,6 +354,77 @@ spray_manifold_tie_pitch_mm:
   constant: SPRAY_MANIFOLD_TIE_PITCH
   unit: mm
   owner: processing-tray-and-spray-bar.md
+# Spray manifold true size (DripDepot 3552), clamp/wing footprint, camber, saddle blank (processing-tray §3, Sheets 9/12/13).
+# INJECTION-ONLY — small numbers, filled only where a placeholder marks them.
+spray_manifold_tie_loop_mm:
+  constant: SPRAY_MANIFOLD_TIE_LOOP
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_od_mm:
+  constant: SPRAY_BAR_POLY_OD
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_id_mm:
+  constant: SPRAY_BAR_POLY_ID
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_wall_mm:
+  constant: SPRAY_BAR_POLY_WALL
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_bore_mm2:
+  constant: SPRAY_BAR_POLY_BORE_MM2
+  unit: mm2
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_water_l:
+  constant: SPRAY_MANIFOLD_WATER_L
+  unit: L
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_camber_mm:
+  constant: SPRAY_BEAM_CAMBER
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_camber_tol_mm:
+  constant: SPRAY_BEAM_CAMBER_TOL
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_clamp_plate_w_mm:
+  constant: SPRAY_CLAMP_PLATE_W
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_clamp_overhang_mm:
+  constant: SPRAY_CLAMP_OVERHANG
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_clamp_x_in_mm:
+  constant: SPRAY_CLAMP_X_IN
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_carriage_x_c_mm:
+  constant: SPRAY_CARRIAGE_X_C
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_saddle_blank_mm:
+  constant: SPRAY_CARRIAGE_STRAP_DEV
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_arm_tube_l_mm:
+  constant: SPRAY_ARM_TUBE_L
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
 
 # Blue supply fill level per tote (= BLUE_FILL_PER_TOTE_L). INJECTION-ONLY — a bare "900" is
 # polysemous (900mm structural dims abound), so it is filled only where a placeholder marks it.
@@ -861,3 +932,29 @@ lt_operator_headroom_mm:
   owner: hinged-panel-report.md
   aliases:
     - 'operator by (\d+)\s*mm'
+
+# Hinged-panel envelope + frame (hingepanel Sheets 1/8) — INJECTION-ONLY (no aliases): 217 / 282 / 2300
+# also appear in unrelated contexts, so they are filled only where a placeholder marks the meaning.
+hp_panel_top_mm:
+  constant: PANEL_Z_TOP
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma
+
+hp_floor_gap_center_mm:
+  constant: PANEL_FLOOR_GAP
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma
+
+hp_floor_gap_corner_mm:
+  constant: PANEL_FLOOR_GAP_SIDE
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma
+
+hp_pull_handle_yd_mm:
+  constant: HP_PULL_HANDLE_YD
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma

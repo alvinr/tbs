@@ -1055,15 +1055,15 @@ def sheet4():
     for dz in (BACK_BOLT_PITCH / 2, -BACK_BOLT_PITCH / 2):
         ax.add_patch(Rectangle((wy - 14, zc + dz - 9), 8, 18, fc="#D0D0D8", ec=C_OUT, lw=0.8, zorder=7))   # crush sleeve across the corrugation hollow
         _bolt(ax, wy - 22, zc + dz, 36, d=11, nut=True)                                             # 2 wall through-bolts: fix the HANGER to the wall — NOT the bar
-    leader(ax, wy - 10, zc - BACK_BOLT_PITCH / 2 - 7, wy + 40, zc - 116,
+    leader(ax, wy - 10, zc - BACK_BOLT_PITCH / 2 - 7, wy + 50, zc - 116,
            f"CRUSH SLEEVE ×2\n{fmt_dia(WALL_SLEEVE_OD)}/{fmt_dia(WALL_SLEEVE_ID)}, cut to\nmeasured depth", fs=6, font=FONT, ha="left")
     draw_dim_v(ax, wy - 58, zc - BACK_BOLT_PITCH / 2, zc + BACK_BOLT_PITCH / 2, fmt_mm(BACK_BOLT_PITCH))
-    leader(ax, wy - 22, zc + BACK_BOLT_PITCH / 2, wy - 100, zc + 124, "2× M12×70 (WH)\nHANGER→wall", fs=6, font=FONT, ha="left")
+    leader(ax, wy - 22, zc + BACK_BOLT_PITCH / 2, wy - 120, zc + 124, "2× M12×70 (WH)\nHANGER→wall", fs=6, font=FONT, ha="left")
     leader(ax, jbx + 5, zc + 5, wy + 60, zc + 85, "1× M12×65 (BC-W)\nHORIZONTAL, end-on:\nL upstand + bar web", fs=6, font=FONT, ha="left")
     leader(ax, wy + 16, zc - 27, wy + 90, zc - 48, "L-cleat↔plate\nweld (W5)", fs=6, font=FONT, ha="left")
     leader(ax, wy - 22, zc - 100, wy - 40, zc - 128, f"{WH_PLATE}×{ibc_frame_cutlist.EXT_PLATE_T} A36\n(hex heads out)", fs=6, font=FONT, ha="right")
-    ax.text(wy - 42, ay0 + 32, "OUTSIDE", fontsize=6, ha="center", **FONT)
-    ax.text(wy + 58, ay0 + 32, "INSIDE", fontsize=6, ha="center", **FONT)
+    ax.text(wy - 42, ay0 + 25, "OUTSIDE", fontsize=6, ha="center", **FONT)
+    ax.text(wy + 58, ay0 + 25, "INSIDE", fontsize=6, ha="center", **FONT)
 
     # ── DETAIL B — BAR→UPRIGHT L-CLEAT (END SECTION: bar drops into the L, ONE horizontal bolt) ──
     bx0, by0 = 470, 470
@@ -1076,13 +1076,13 @@ def sheet4():
     ax.add_patch(Rectangle((ex, ez), lt2, barH2 + 40, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6))      # vertical leg (bar FRONT, welded to the upright)
     ax.add_patch(Rectangle((ex, ez), lt2 + barW2, lt2, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6))     # horizontal leg (bar sits on it)
     ax.add_patch(Rectangle((ex + lt2, ez + lt2), barW2, barH2, fc=C_FRAME, ec=C_OUT, alpha=0.5, lw=1.2, zorder=5))  # bar (50×20) dropped into the corner
-    ax.text(ex + lt2 + barW2 / 2, ez + lt2 + barH2 / 2, "BAR\n50×20", fontsize=6, ha="center", va="center", zorder=8, **FONT)
+    ax.text(ex + lt2 + barW2 / 2, ez + lt2 + barH2 * 0.8, "BAR\n50×20", fontsize=5.5, ha="center", va="center", zorder=8, **FONT)
     _weld_tick(ax, ex, ez + barH2, side='left', size=8)                                             # W3 (vertical leg ↔ upright)
     bzc = ez + lt2 + barH2 / 2                                                                      # bolt at the bar mid-height
     _bolt(ax, ex - 6, bzc, lt2 + barW2 + 14, d=13, nut=True)                                        # 1× M12 HORIZONTAL through the leg + the bar's 50 web
     draw_dim_v(ax, ex - 24, ez + lt2, ez + lt2 + barH2, "50mm")                                       # bar web the bolt passes through (→ ~18mm edge)
-    leader(ax, ex, ez + barH2 + 35, ex + 25, ez + barH2 + 76, "L FILLET WELDED\nto upright (W3 4mm)", fs=6, font=FONT, ha="right")
-    leader(ax, ex + lt2 + barW2 + 8, bzc, ex + lt2 + barW2 + 40, bzc - 44, "1× M12×65 (BC-C)\nHORIZONTAL through\nthe leg + the 50 web", fs=6, font=FONT, ha="left")
+    leader(ax, ex, ez + barH2 + 35, ex + 30, ez + barH2 + 76, "L FILLET WELDED\nto upright (W3 4mm)", fs=6, font=FONT, ha="right")
+    leader(ax, ex + lt2 + barW2 + 8, bzc, ex + lt2 + barW2 + 30, bzc - 44, "1× M12×65 (BC-C)\nHORIZONTAL through\nthe leg + the 50 web", fs=6, font=FONT, ha="left")
 
     # ── DETAIL C — FRONT-BAR LASH RINGS (2 rings on weld plates + distances + break) ──
     lx0, ly0 = 940, 470
@@ -1098,7 +1098,7 @@ def sheet4():
         _weld_tick(ax, rx - 20, bz + 60, side='down', size=6); _weld_tick(ax, rx + 20, bz + 60, side='down', size=6)  # base↔bar (W4)
     draw_dim_h(ax, lx0 + 120, lx0 + 250, bz + 150, f"ring pitch {LASH_RING_YDS[1] - LASH_RING_YDS[0]}mm")
     draw_dim_h(ax, lx0 + 250, lx0 + 336, bz - 32, "→ bar end")
-    leader(ax, lx0 + 120, bz + 58, lx0 + 40, bz - 48, "weld-on ring: ring + base\nare ONE piece; base FILLET\n6mm to the bar (W4)", fs=6, font=FONT, ha="left")
+    leader(ax, lx0 + 120, bz + 58, lx0 + 20, bz - 55, "weld-on ring: ring + base\nare ONE piece; base FILLET\n6mm to the bar (W4)", fs=6, font=FONT, ha="left")
 
     # ── DETAIL D — REAR-PANEL BRACKET, PLAN SECTION at a bracket height: ONE piece of angle, its leg on the back
     #    upright's inboard face toward the sealed end (welded W7), its upstand behind the rear panel.  RP1 screws the
@@ -1138,7 +1138,7 @@ def sheet4():
     for X, Y, t in ((sx0 + cwp.EQT / 2, Y0 + 58, "SHIRT"), (rx0 + cwp.EQT / 2, Y0 + 58, "REAR\nPANEL")):
         ax.text(*P(X, Y), t, fontsize=5.2, ha="center", va="center", **FONT, zorder=9)
     ax.text(*P(rx0 + cwp.S / 2, Y0 - 20), "BACK UPRIGHT", fontsize=5.2, ha="center", va="center", **FONT, zorder=9)
-    draw_dim_h(ax, *P(sx1, 0)[:1], P(rx0, 0)[0], P(0, Y0 - 8)[1], f"{fmt_mm(rx0 - sx1)} (2 PLY)", fs=5, font=FONT, above=False, lbl_bg=True)
+    draw_dim_h(ax, *P(sx1, 0)[:1], P(rx0, 0)[0], P(0, Y0 - 8)[1], f"{fmt_mm(rx0 - sx1)}\n(2 PLY)", fs=5, font=FONT, above=False, lbl_bg=True)
     leader(ax, *P(rx1 + bl - 4, Y0 + bt / 2), rp1[0] + 25, dy0 + 40,
            "ONE 1×1×3/16 ANGLE:\nleg on the upright\nface toward the sealed\nend, fillet both\nedges (RP2/W7)", fs=5.4, font=FONT, ha="left")
     leader(ax, *rp1, rp1[0] + 25, rp1[1] + 60,
@@ -1165,8 +1165,8 @@ def sheet4():
     ax.add_patch(Rectangle((qx + 120, qy + 88), 18, 8, fc=C_BOLT, ec=C_OUT, lw=0.9, zorder=8))        # tee-nut rectangle (board back/top)
     ax.add_patch(Rectangle((qx + 125, qy + 60), 8, 32, fc=C_SHANK, ec=C_OUT, lw=0.7, zorder=8))       # screw shank up through the leg+board
     ax.fill([qx + 123, qx + 135, qx + 132, qx + 126], [qy + 60, qy + 60, qy + 66, qy + 66], color=C_BOLT, zorder=9)  # CSK head under the leg
-    leader(ax, qx + 61, qy + 105, qx + 8, qy + 40, "1×1×⅛ L → post:\n2× #14 TEK (SP2)", fs=6, font=FONT, ha="left")
-    leader(ax, qx + 138, qy + 90, qx + 176, qy + 44, "board → tee-nut\n+ CSK (SP1)", fs=6, font=FONT, ha="left")
+    leader(ax, qx + 61, qy + 105, qx + 40, qy - 60, "1×1×⅛ L → post:\n2× #14 TEK (SP2)", fs=6, font=FONT, ha="left")
+    leader(ax, qx + 138, qy + 90, qx + 176, qy + 160, "board → tee-nut\n+ CSK (SP1)", fs=6, font=FONT, ha="left")
 
     # (DETAIL F removed — the walkway arm → upright CJ connection is fully drawn on Sheet 5: the VIEW A
     #  side elevation of the joint + the END-PLATE detail + the PLAN VIEW now showing the through-bolts.

@@ -424,7 +424,7 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
         P += axle("Keeper", kx, kx + SKATE_KEEPER_W, ry, kz)
     # Carriage plate — the ONE fabricated part, CARRIAGE_PLATE_W×H×T (×4 identical; Sheet E5 View A fab truth).
     # Z-DATUM = the keeper row (topmost feature, kz): the plate top sits CARRIAGE_PLATE_KEEPER_EDGE above it
-    # and the plate extends DOWN CARRIAGE_PLATE_H toward the film corner — the SAME 185mm part at every corner.
+    # and the plate extends DOWN CARRIAGE_PLATE_H toward the film corner — the SAME part at every corner.
     # At a TOP corner it grows INTO the film (not up past the rail), so it clears the ceiling. Centered on the
     # roller pair in Yd for the ≥2×Ø10 axle edge distance. Axle-retainer bolts drop DOWN through it (saddle-clamp).
     plate_top = zc + CARRIAGE_PLATE_TOP_Z

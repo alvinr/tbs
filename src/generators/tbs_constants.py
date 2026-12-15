@@ -293,7 +293,7 @@ SKATE_ROLLER_SP = 40     # load-roller pitch along the rail (Yd) on the carriage
 # (Sheet 3 View A). H needs ≥171 so the top keeper-axle row clears its ≥2×Ø10 edge distance; rounded UP
 # to 185 per the 5mm cut rule (sheared from a 12×20 sheet — the extra 4mm keeps the edge-distance margin).
 CARRIAGE_PLATE_W  = 80   # plate width along Yd (mm)
-CARRIAGE_PLATE_H  = 185  # plate height along Z (mm) — keeper-axle edge distance (min 171), rounded up to the 5mm cut
+CARRIAGE_PLATE_H  = 173  # plate height along Z (mm) — min 171 (keeper-axle edge); 173 so its bottom (Z142) clears the left walkway grating (top Z140) over the whole focus travel, the lowest J1 M8 keeping a 12mm (1.5d) edge (2026-12-14; was 185)
 CARRIAGE_PLATE_T  = 6    # plate thickness (mm) — 6061-T6
 CARRIAGE_AXLE_ROW_SP = 38  # Z gap between the load-axle row and the keeper-axle row (mm)
 CARRIAGE_PLATE_KEEPER_EDGE = 24  # keeper-axle row → plate TOP edge (mm, Sheet F3 View B), >2×Ø10. The plate's
@@ -332,7 +332,7 @@ FP_J1_SPACER_L         = 148         # spacer length (mm) — 4 cut from ONE 24i
 FP_ZKEEP_LIP_T         = 3.0          # Z carriage is a C: lips this thick behind the green bar's edges (mm)
 FP_ZKEEP_LIP_W         = 5.0          # lip overlap behind each bar edge (mm)
 FP_ZKEEP_CLR           = 0.4          # running clearance between the lips and the bar's back face (mm)
-FP_J1_SPACER_TRIM      = 14           # spacer bottom edge sits this far above the plate bottom (mm) — clears the BR walkway grating (top Z140)
+FP_J1_SPACER_TRIM = 2   # J1 spacer bottom above the carriage-plate bottom (mm) — keeps the spacer at Z144 (J1 M8s at Z154/176/218, the lowest 12mm = 1.5d from the plate edge) now the plate is 173 tall (2026-12-14; was 14 on the 185 plate)
 FP_ZBAR_SCREW_Z        = (55, 97, 139)  # green bar → spacer: 3× M6 flat-head on the bar centerline, from the bar's outer end (inside the spacer at top AND bottom corners)
                                  # Z DATUM: it hangs from the keeper (the topmost feature) and extends DOWN
                                  # CARRIAGE_PLATE_H toward the film corner — the SAME part at all 4 corners;

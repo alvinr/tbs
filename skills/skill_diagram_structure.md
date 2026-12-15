@@ -122,6 +122,10 @@ What the sheet shows follows the same house style as report prose:
 - **Color: multi-part MAY use color; a single part is MONOCHROME.** A multi-component cross-section or assembly may use the material-fill palette to distinguish parts, but a **single-component dimensional sheet** (one part's fab/dims) is monochrome — white / no-fill + black line art, no ghost fills. (`feedback_color_sections_mono_single_part`.)
 - **No hardcoded dimension in a label string.** A number baked into label text (`f"Ø900"`, `"R450"`) silently goes stale when its constant changes — write it as an f-expr against the constant (`f"Ø{DRUM_D}"`). `tidy_labels.py --check` flags a label literal that equals a `tbs_constants` value — the string-embedded case `lint.py`'s numeric-token scan can't see. Sweep label text for stale `SHEET N` cross-refs the same way after any renumber.
 
+## Sheet layout — drawing on top, notes at the bottom
+
+Every sheet reads top-down: **the drawing (views + dims) at the top, the notes block below it, the title block at the very bottom.** Never put a notes block above the drawing. In a single data axes, extend `Z_LO`/`set_ylim` downward and anchor `draw_notes(... y_top=Z_NOTES)` below the lowest dimension; on a multi-panel sheet use `draw_notes_panel(fig, [l, b, w, h], ...)` as a strip just above the title block. (IBC frame Sheets 1–2 were moved to this layout 2026-12-15.)
+
 ## Multi-Sheet Generator Pattern
 
 Every diagram generator follows this structure:

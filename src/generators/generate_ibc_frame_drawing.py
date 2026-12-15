@@ -407,8 +407,9 @@ def sheet1():
 
     YD_LO = -330
     YD_HI = FRAME_FOOTPRINT_W + 300
-    Z_LO  = -400
-    Z_HI  = TOP_Z + 560
+    Z_NOTES = -430                     # notes block top: BELOW the diagram (house convention — drawing on top, notes at the bottom)
+    Z_LO  = -900
+    Z_HI  = TOP_Z + 200
 
     fig, ax = plt.subplots(figsize=(20, 22))
     fig.patch.set_facecolor(BG)
@@ -663,7 +664,7 @@ def sheet1():
         f"5. Tote outlet: 2\" NPS male, capped (no factory valve), centered on the 1,000mm walkway (−X) face, CL Z={IBC_VALVE_Z}mm above each tote base. Every tote fills and draws by dip tube through its 6\" top cap.",
         f"6. Member cut list, datums + tolerances, fabrication notes, corner-joint weld + lashing-ring details: Sheet {TOTAL_SHEETS}.",
     ]
-    draw_notes(ax, notes, (2500), (TOP_Z + 470), spacing=23,
+    draw_notes(ax, notes, (2500), Z_NOTES, spacing=23,
                fs=7, font=FONT, wrap=205, width=2750)
 
     # ── Title block ─────────────────────────────────────────────────────────
@@ -699,10 +700,9 @@ def sheet2():
 
     X_LO = -300
     X_HI = FRAME_FOOTPRINT_D + 300
-    Z_LO = -400
-    # Extra headroom so the notes block clears the top-tier IBC ghost (tops out ~Z=2398, above the
-    # frame's 2296) — the notes + title are lifted into this band instead of overlapping the diagram.
-    Z_HI = PANEL_FRAME_TOP_Z + 600
+    Z_NOTES = -430                     # notes block top: BELOW the diagram (house convention — drawing on top, notes at the bottom)
+    Z_LO = -1000
+    Z_HI = PANEL_FRAME_TOP_Z + 200     # headroom for the top-tier IBC ghost (tops out ~Z2398, above the frame's 2296)
 
     fig, ax = plt.subplots(figsize=(16, 19))
     fig.patch.set_facecolor(BG)
@@ -847,7 +847,7 @@ def sheet2():
         "4. Front retaining bars (Z500/950 + Z1500/1950) stop the totes sliding out the front; each wall end drops into its wall-hanger L-cleat (BC-W).",
         "5. RIGHT-WALKWAY CANTILEVER ARMS: 2× 2×1 SOLID steel bar (50.8×25.4) project off the front to carry the walkway; each bolts to a FRONT box upright through a welded end-plate + rear backing plate (CJ, Sheet 5).",
     ]
-    draw_notes(ax, notes, (X_LO + 20), (Z_HI - 100), spacing=(25),
+    draw_notes(ax, notes, (X_LO + 20), Z_NOTES, spacing=(25),
                fs=6.5, font=FONT, width=(1150), wrap=95)
 
     # ── Title block ─────────────────────────────────────────────────────────

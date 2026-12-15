@@ -148,7 +148,7 @@ def preflight(names):
     return a
 
 
-def resend(name, push=True, keep_open=False):
+def resend(name, push=True, keep_open=False, done=None):
     entry = deps.ENTRIES[name]
     say(f"── {name}")
     if active() is None:
@@ -175,14 +175,22 @@ def resend(name, push=True, keep_open=False):
     if push:
         run(["src/models/push_sketchfab.py", name])
     run(["src/generators/manifest.py", "--update", name])
+    if done is not None:
+        done.append(name)                                   # saved + pushed + hashed — the close below is housekeeping
     if keep_open:
+        say("   left open")
         return
     front()
     wait_active(name, secs=20)
     act(f'm = Sketchup.active_model; raise "active is #{{m.title}}" unless m.title == {name!r}; '
         f'raise "unsaved" if m.modified?; m.close(false); "closed"')
-    front()
-    a = active()
+    a = None
+    for _ in range(5):                                      # a big model can take a few seconds to hand focus on
+        front()
+        a = active()
+        if a is not None:
+            break
+        time.sleep(2.0)
     if a is None:
         raise Abort(f"closed '{name}' but no doc took focus — the next open would crash SketchUp; open a blank doc")
     if a[0] == name:
@@ -207,9 +215,8 @@ def main():
     try:
         anchor = preflight(names)
         say(f"anchor doc: '{anchor[0] or 'untitled'}'")
-        for n in names:
-            resend(n, push="--no-push" not in sys.argv, keep_open="--keep-open" in sys.argv)
-            done.append(n)
+        for i, n in enumerate(names):                       # the LAST model stays open: never end a run with no active doc
+            resend(n, push="--no-push" not in sys.argv, keep_open="--keep-open" in sys.argv or i == len(names) - 1, done=done)
     except (Abort, SketchupError) as e:
         say(f"\n✗ STOPPED: {e}")
     say(f"\ndone ({len(done)}/{len(names)}): {', '.join(done) or '-'}")

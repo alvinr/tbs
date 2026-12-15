@@ -306,6 +306,55 @@ spray_bar_nozzle_count:
   unit: nozzles
   owner: processing-tray-and-spray-bar.md
 
+# Spray manifold extent + jet/tie stations (processing-tray §3.3, Sheets 4/9). INJECTION-ONLY — small
+# numbers that recur in unrelated contexts, so filled only where a placeholder marks them.
+spray_manifold_end_in_mm:
+  constant: SPRAY_MANIFOLD_END_IN
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_end_clr_mm:
+  constant: SPRAY_MANIFOLD_END_CLR
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_cut_mm:
+  constant: SPRAY_MANIFOLD_CUT_L
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+  display: comma
+
+spray_manifold_apex_l_mm:
+  constant: SPRAY_MANIFOLD_L
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+  display: comma
+
+spray_nozzle_end_inset_mm:
+  constant: SPRAY_NOZZLE_END_INSET
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_nozzle_edge_l_mm:
+  constant: SPRAY_NOZZLE_EDGE_L
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_nozzle_edge_r_mm:
+  constant: SPRAY_NOZZLE_EDGE_R
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_ties:
+  constant: SPRAY_MANIFOLD_TIES
+  unit: ties
+  owner: processing-tray-and-spray-bar.md
+
+spray_manifold_tie_pitch_mm:
+  constant: SPRAY_MANIFOLD_TIE_PITCH
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
 # Blue supply fill level per tote (= BLUE_FILL_PER_TOTE_L). INJECTION-ONLY — a bare "900" is
 # polysemous (900mm structural dims abound), so it is filled only where a placeholder marks it.
 blue_fill_per_tote_l:

@@ -26,7 +26,7 @@ dimension written as a literal anywhere else is a latent stale value.
 |---|-------|-----------------|-----------|
 | 1 | **Hardcoded value** that should read a constant (label/comment/literal) | `Ø750mm` labels, `# = 375mm`, `Yd 806–1556`, `$1,200` drum cost | CHECK A |
 | 2 | **Drawing logic didn't follow a design change** (shape, projection, presence of a feature) | 4-fin drum after it went finless; face-on fan vs horizontal axis; un-notched "fork" plate | CHECK D + judgment |
-| 3 | **Change applied to one side only** (2D or 3D, not both) | zip-tie loops & top shelf in 3D only; aluminum colour; weight pin | CHECK C + B |
+| 3 | **Change applied to one side only** (2D or 3D, not both) | zip-tie loops & top shelf in 3D only; aluminum colour; weight pin; spray-bar carriage, pivot corner, far joint, half-lap, drum cap joint | CHECK C + B; commit: *part views* gate + *one-sided* warning |
 | 4 | **Doc / number staleness** | weights, costs, passage 625→555 | CHECK A |
 | 5 | **Latent duplicate** — a constant nobody uses, or a bare literal equal to a constant's *current* value (matches today, the inverse of #1, waiting to drift) | 2D `N_NOZZLES = 26` vs computed `SPRAY_BAR_N_NOZZLES`; `PANEL_H = 2060` vs unused `EQPANEL_H` | CHECK E + `--literals` |
 | 6 | **Divergent 3D builder** — a component re-implemented in >1 model (a copy, not a shared call) that can silently drift; worst when the copy uses a *different* label | overview re-drawing a sub-model's bracket; a relabeled same-part copy | CHECK G |
@@ -100,6 +100,32 @@ or label that constant's own feature*: those were `N_NOZZLES = 26` (should read
 is low; reach for it when hunting a suspected duplicate.
 
 Findings are heuristics, never failures — the script always exits 0.
+
+## Commit-time safeguards — one change reaches every view
+
+**Rule:** one change updates EVERY view of the part — the 3D builder, every 2D sheet that draws it, the
+report, `parts.py` — in the SAME commit. Check a design proposal against the physical part (datasheet /
+true geometry) before drawing it. The root cause these catch: each view holds its own typed-in numbers,
+and a change reaches some copies but not others. All run in `lint.py` (staged-file based, sub-second
+unless a registered view must be regenerated):
+
+| Safeguard | Tier | What it checks |
+|---|---|---|
+| *part views move together* | GATE | `dependencies.yml` → `part_views:` (part → `model.py::def` builders, `generator.py::def` sheets, PNGs, report). A staged hunk inside any listed def needs every listed PNG staged, or byte-identical when regenerated (index blob compare). Also fails registry rot: a listed def/PNG/report that no longer exists. |
+| *one-sided part change* | WARNING | CHECK C on the staged change: a registered part's 3D builder def moved but none of its sheet defs did (or the reverse). Update the other side, or confirm it is unaffected. |
+| *literal-geometry ratchet* | GATE | Per file, the count of drawing calls (`ruby_*`, `draw_*`, matplotlib patches, `ax.plot`/`fill`, leader tips, dim extents) fed a bare multi-digit literal may only fall. Strings, style keywords, 0/1/2, single-digit ints and 25.4/90/180/270/360/1000 don't count. |
+| *purchased-part gaps* | GATE + WARNING | A purchased part (part_no + supplier) drawn in 3D (part_no in a model source, or a `modeled_const`) needs `modeled_const` naming a `tbs_constants` value and `datasheet="eng-specs/<file>"` that exists (eng-specs/ absent locally = unverifiable, not a gap). The warning lists the gaps; the gate holds the count. |
+
+Baselines: `src/generators/ratchet_baselines.json`. `python3 src/generators/lint.py --ratchet-baseline`
+locks in a drop (never raises); `--admit <file>|purchased-part-gaps` raises an entry deliberately (a new
+generator, a justified exception) — say why in the commit. Register a part in `part_views:` the moment it
+is drawn in 3D and on a 2D sheet (or on several sheets).
+
+**Offline clash check** — `python3 src/models/check_interference.py --offline <model>` regenerates the
+model's `.rb` and reads it with `rb_geometry.py` (no SketchUp): the pipe-vs-solid, crossing, butt-corner,
+sub-plate, valve, electrical, cable and span passes run as live. Limits: generous boxes for revolves and
+un-oriented faces; DC formulas not evaluated; no scenes; the cantilever / film-walkway notch tests fall
+back to box overlap; label tips skipped. Advisory only — `--write` (the committed report) needs the live model.
 
 ## Readability seam audits (`check_interference.py --solids / --pipes`)
 

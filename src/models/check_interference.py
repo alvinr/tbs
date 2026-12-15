@@ -18,8 +18,15 @@ group's world AABB, classifies them, and reports:
      pipe but its own run (valve boxes from vertices, so a rotated valve isn't inflated).
 
     python3 src/models/check_interference.py          # clash audit (pipe-vs-solid + pipe-on-pipe)
+    python3 src/models/check_interference.py --offline construction   # same audit, no SketchUp (regenerated .rb)
 
 Run it after every geometry change (this is the discipline that stops the regression).
+
+--offline <model|path.rb> [--no-regen] reads the model's generated .rb (rb_geometry.py) instead of the live model —
+for a quick pre-send check. It never --writes the report (the commit gate attests the LIVE model). Limits: boxes come
+from the emitted points (a followme revolve or a face with no orientation line is bounded generously); DC formulas
+are not evaluated (as-built pose); no scenes (every tag pair counts as co-visible); the notch-aware inside tests of
+the cantilever / film-walkway passes fall back to the box overlap; the label-tip pass is skipped.
 
 Two READ-ONLY readability passes (advisory, non-gating) surface DRAWING defects where distinct parts
 render as one fused piece because no seam line shows — a semantic-triage review list, not a clash:
@@ -105,6 +112,38 @@ _ROOT_DIR   = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__
 REPORT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "interference-report.txt")  # beside this audit tool in src/models/
 # CALL-syntax markers (a mention in a comment must NOT count) — keep in sync with lint.py.
 ROUTING_MARKERS = ("ruby_pipe_run(", "ruby_flex_run(", "ribbon_run(", "spipe(")
+
+
+_OFFLINE = None   # --offline: the model's generated .rb, read by rb_geometry, stands in for the live SketchUp model
+
+
+def _dump(ruby):
+    """The live-model query `ruby` (RUBY or LABEL_RUBY) — or, offline, the same payload read from the generated .rb."""
+    if _OFFLINE is None:
+        return json.loads(send_ruby(ruby))
+    if ruby is LABEL_RUBY:
+        return {"g": [[g["n"], g["mn"] + g["mx"]] for g in _OFFLINE["g"] if g["n"] and not g["hidden"]], "t": []}
+    return {"title": f"{_OFFLINE['title']} (offline .rb)", "g": _OFFLINE["g"], "scenes": []}
+
+
+def _load_offline(target, regen=True):
+    """`target` = a registered model name (dependencies.yml) or a path to a .rb. A model is regenerated first
+    (`<script> --save` rewrites its gitignored .rb from source — no SketchUp) unless regen=False."""
+    import subprocess
+    import rb_geometry
+    path = target
+    if not target.endswith(".rb"):
+        sys.path.insert(0, os.path.join(_ROOT_DIR, "src", "generators"))
+        import deps
+        e = deps.ENTRIES.get(target)
+        if not e or e["kind"] != "model":
+            sys.exit(f"--offline: {target!r} is not a registered model ({', '.join(n for n, x in deps.ENTRIES.items() if x['kind'] == 'model')})")
+        path = os.path.join(_ROOT_DIR, next(o for o in e["outputs"] if o.endswith(".rb")))
+        if regen:
+            r = subprocess.run([sys.executable, os.path.join(_ROOT_DIR, e["script"]), "--save"], capture_output=True, text=True, cwd=_ROOT_DIR)
+            if r.returncode:
+                sys.exit(f"--offline: {e['script']} --save failed:\n{r.stderr[-1500:]}")
+    return rb_geometry.read(open(path, encoding="utf-8").read())
 
 
 def routing_sources_sha(root):
@@ -874,7 +913,7 @@ def bolts_pass(data, edge_factor=1.5, proj_tol=25.0, grace_mm=1.0):
 
 
 def main():
-    payload = json.loads(send_ruby(RUBY))
+    payload = _dump(RUBY)
     title = payload.get("title", "?")
     data = payload["g"]
     pipes, solids = [], []
@@ -1059,7 +1098,7 @@ def electrical_pass(bite=0.5):
     every straight piece of every water run (a 'src -> dst' run that is not a cable) against every electrical part's
     box; cables are excluded — they land on their terminals by design.  Elbows are skipped (their box over-reaches
     the swept bend)."""
-    d = json.loads(send_ruby(LABEL_RUBY))
+    d = _dump(LABEL_RUBY)
     parts = [(n, b) for n, b in d["g"] if _ELEC_PART.search(n) and not _ELEC_RUN.search(n)
              and not any(k in n.lower() for k in ("label", "ghost", "swing"))]
     pipes = [(n, b) for n, b in d["g"] if "->" in n and not _ELEC_RUN.search(n) and not _ELEC_PART.search(n)
@@ -1102,7 +1141,7 @@ def _span_allowed():
 
 
 def span_pass():
-    d = json.loads(send_ruby(LABEL_RUBY))
+    d = _dump(LABEL_RUBY)
     leaves, sups = [], []
     for n, b in d["g"]:
         if _SPAN_SUPPORT.search(n) and not _SPAN_NOT_SUPPORT.search(n):
@@ -1169,7 +1208,7 @@ _CABLE_END_MM = 20.0
 
 
 def cable_pass(bite=1.0):
-    d = json.loads(send_ruby(LABEL_RUBY))
+    d = _dump(LABEL_RUBY)
     parts = [(n, b) for n, b in d["g"] if _CABLE_PART.search(n) and not _CABLE_RUN.search(n)
              and not any(k in n.lower() for k in ("ghost", "label", "ip65"))]
     out = {}
@@ -1258,6 +1297,8 @@ def _solid_overlap(pairs):
     box overlap and tests each point inside both solids (ray parity), so a routed notch or window clears."""
     if not pairs:
         return []
+    if _OFFLINE is not None:
+        return [True] * len(pairs)          # offline: no face solids to ray-test — the box overlap stands (generous)
     return json.loads(send_ruby(_INSIDE_RUBY.replace("__PAIRS__", json.dumps(pairs))))
 
 
@@ -1265,7 +1306,7 @@ def cantilever_pass(bite=0.5):
     """Nothing mounted on the walls may sit inside a walkway cantilever (its wall plate, arm, reinforcing plate or
     through-bolts) — clip blocks, washers, ply lips and boards included, which the pipe passes skip as obstacles.
     The under-arm gussets are triangles (their box over-reaches the open corner), so they are left out."""
-    d = json.loads(send_ruby(LABEL_RUBY))
+    d = _dump(LABEL_RUBY)
     cants = [(n, b) for n, b in d["g"] if _CANT_PART.search(n) and "gusset" not in n]
     others = [(n, b) for n, b in d["g"] if not _CANT_PART.search(n) and not n.startswith("Type ")   # the bracket catalog has its own scene
               and "(Movement " not in n                     # the film-plane Movement demos never show with the walkway
@@ -1296,7 +1337,7 @@ def film_walkway_pass(bite=0.5):
     2026-12-14). Each candidate is confirmed by sampling the swept box inside the walkway solid (a notch clears it)."""
     from tbs_constants import FP_Y_MIN, FP_Y
     from generate_film_plane_mechanism_model import FP_Y_PARK
-    d = json.loads(send_ruby(LABEL_RUBY))
+    d = _dump(LABEL_RUBY)
     lo, hi = FP_Y_PARK - FP_Y_MIN, FP_Y - FP_Y_PARK
     moving = [(n, [b[0], b[1] - lo, b[2], b[3], b[4] + hi, b[5]]) for n, b in d["g"]
               if _FP_CORNER_TAG.search(n) and not _FP_FIXED.search(n) and "(Movement " not in n
@@ -1325,7 +1366,10 @@ def labels_pass(tol=1.0):
     first word (BV-03 -> "BV-03 (P-02 suction)", P-01 -> "Pump P-01 ... body", F1 -> "Filter F1 sump"); a label whose
     first word names no group (CV-1, IBCs, PINHOLE) must at least land on some part.  Catches a tip left behind
     when its part moved (a hard-coded label coordinate) or parked on the neighboring pipe."""
-    d = json.loads(send_ruby(LABEL_RUBY))
+    if _OFFLINE is not None:
+        print("label tips off their part=skipped (offline: SketchUp places label anchors at build time)")
+        return []
+    d = _dump(LABEL_RUBY)
     groups = [(n, b) for n, b in d["g"] if "swing" not in n.lower()]   # a ghosted part (the IP65 box) is still a real, labeled part
 
     def dist(p, b):
@@ -1481,7 +1525,7 @@ def subplate_pass(data, tol=1.0):
 
 def _readability(which):
     """Run the seam-readability passes against the live model (READ-ONLY query)."""
-    payload = json.loads(send_ruby(RUBY))
+    payload = _dump(RUBY)
     title = payload.get("title", "?")
     data = payload["g"]
     print(f"model={title}  leaves={len(data)}")
@@ -1496,6 +1540,12 @@ def _readability(which):
 
 
 if __name__ == "__main__":
+    if "--offline" in sys.argv:
+        i = sys.argv.index("--offline")
+        if i + 1 >= len(sys.argv) or "--write" in sys.argv:
+            sys.exit("usage: check_interference.py --offline <model|path.rb> [--no-regen] [--solids|--pipes|--bolts|--seams]"
+                     "  (never --write: the committed report attests the LIVE model)")
+        _OFFLINE = _load_offline(sys.argv[i + 1], regen="--no-regen" not in sys.argv)
     if "--solids" in sys.argv:
         sys.exit(_readability("solids"))
     if "--pipes" in sys.argv:
@@ -1510,7 +1560,7 @@ if __name__ == "__main__":
         with contextlib.redirect_stdout(buf):
             rc = main()
             print("\n── grip-bolt orientation/grip audit (--bolts, advisory) ──")
-            bolts_pass(json.loads(send_ruby(RUBY))["g"])
+            bolts_pass(_dump(RUBY)["g"])
         sys.stdout.write(buf.getvalue())
         header = f"routing-sources-sha: {routing_sources_sha(_ROOT_DIR)}\n"
         with open(REPORT_PATH, "w") as fh:

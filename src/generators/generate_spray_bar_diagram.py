@@ -43,7 +43,14 @@ from tbs_constants import (SPRAY_CARRIAGE_AXLE_D, SPRAY_CARRIAGE_AXLE_L, SPRAY_C
                            SPRAY_CARRIAGE_BOLT_L, SPRAY_CARRIAGE_NUT_AF, SPRAY_CARRIAGE_NUT_H,
                            SPRAY_CARRIAGE_SADDLE_DX, SPRAY_CARRIAGE_SADDLE_DY, SPRAY_CARRIAGE_WING_W,
                            SPRAY_CARRIAGE_WING_L, SPRAY_CARRIAGE_WING_Y0, SPRAY_CARRIAGE_WINGS,
-                           spray_saddle_profile)
+                           SPRAY_CARRIAGE_BOLT_D, SPRAY_CARRIAGE_HEAD_H, spray_saddle_profile)
+from tbs_constants import (SPRAY_MANIFOLD_X_L, SPRAY_MANIFOLD_END_IN, SPRAY_MANIFOLD_END_CLR,
+                           SPRAY_MANIFOLD_FOLD_L, SPRAY_MANIFOLD_CLIP_T, SPRAY_MANIFOLD_TAIL, SPRAY_MANIFOLD_CUT_L, SPRAY_NOZZLE_X_L, SPRAY_NOZZLE_END_INSET,
+                           SPRAY_NOZZLE_TIP_D, SPRAY_MANIFOLD_TIES, SPRAY_MANIFOLD_TIES_SIDE, SPRAY_MANIFOLD_TIE_PITCH,
+                           SPRAY_MANIFOLD_TIE_X0, SPRAY_MANIFOLD_TIE_W, SPRAY_MANIFOLD_TIE_T,
+                           spray_manifold_tie_xs, spray_tie_loop, SPRAY_FEED_HOSE_OD, SPRAY_FEED_HOSE_ID,
+                           SPRAY_FEED_TEE_L, SPRAY_FEED_TEE_D, SPRAY_FEED_TEE_BRANCH, SPRAY_FEED_BARB_IN,
+                           SPRAY_FEED_STUB_L, SPRAY_FEED_ELBOW_LEG, SPRAY_FEED_ELBOW_D, SPRAY_FEED_ELBOW_Y)
 
 # ── Palette ──────────────────────────────────────────────────────────────────
 C_BG     = "#F5F5F0"
@@ -91,7 +98,7 @@ POLY_ID = SPRAY_BAR_POLY_ID              # 19
 POLY_WALL = (POLY_OD - POLY_ID) / 2
 C_POLY = "#2A2A2A"
 C_SS   = "#B8BCC4"                        # 304 stainless RHS fill (cooler than the old alu blue)
-N_NOZZLES = SPRAY_BAR_N_NOZZLES   # 90° down-jets (=43; tbs_constants computes from full beam span / 100mm pitch)
+N_NOZZLES = SPRAY_BAR_N_NOZZLES   # 90° down-jets (tbs_constants: even count at 100mm pitch, inboard of the fold-back ends)
 NOZZLE_BODY_W = 10
 NOZZLE_BODY_H = 6
 C_NOZZLE = "#3B7A3B"
@@ -100,14 +107,12 @@ C_NOZZLE = "#3B7A3B"
 UC_T = 3
 UC_GAP = 1
 C_UCLAMP = "#D0D0D8"
+C_TIE = "#1E1E1E"          # UV-black nylon manifold ties
 C_BOLT = "#808088"
 UC_FLARE = 12
 
 GRATE_Z_BOT = WALKWAY_H - WALKWAY_GRATE_T
 GRATE_Z_TOP = WALKWAY_H
-
-# Fold-back end closure
-FOLD_EXTEND = 40
 
 BEAM_SPAN = SPRAY_BEAM_SPAN
 WALL_T = 3
@@ -246,7 +251,7 @@ def draw_sheet1():
                  fc=C_SS, ec=C_FRAME, lw=1.5, zorder=9))
     # SIDE-mounted poly manifold runs along the beam's inboard face — hidden behind
     # the beam in this elevation, so shown as a dashed line at beam mid-height.
-    ax.plot([beam_x_l + 20, beam_vis_r], [BEAM_Z_BOT + BEAM_H / 2, BEAM_Z_BOT + BEAM_H / 2],
+    ax.plot([SPRAY_MANIFOLD_X_L, beam_vis_r], [BEAM_Z_BOT + BEAM_H / 2, BEAM_Z_BOT + BEAM_H / 2],
             color=C_POLY, lw=1.0, ls=(0, (5, 3)), alpha=0.8, zorder=9.3)
 
     ax.text((beam_x_l + pole_x) / 2, BEAM_Z_TOP + 8,
@@ -254,11 +259,11 @@ def draw_sheet1():
             ha="center", va="bottom", fontsize=5.5, color=C_FRAME,
             fontweight="bold", **FONT, zorder=15)
 
-    # Spray nozzles (irrigation 90° down-jet, 100mm pitch)
-    spray_x_l = beam_x_l   # nozzles span the FULL beam width
+    # Spray nozzles (irrigation 90° down-jet) at their true stations, inboard of the manifold's fold-back end
     for i in range(N_NOZZLES):
-        frac = (i + 0.5) / N_NOZZLES
-        nz_x = spray_x_l + 50 + (beam_vis_r - spray_x_l - 100) * frac
+        nz_x = SPRAY_NOZZLE_X_L + i * SPRAY_BAR_NOZZLE_PITCH
+        if nz_x > beam_vis_r - 10:
+            break
         nz_w, nz_h = 6, 8
         ax.add_patch(Rectangle((nz_x - nz_w / 2, BEAM_Z_BOT - nz_h),
                      nz_w, nz_h,
@@ -407,7 +412,7 @@ def draw_sheet1():
                  fc="#3B7A3B", ec=C_FRAME, lw=0.6, zorder=12))
     leader(ax, pole_x, BEAM_Z_TOP + 6,
            pole_x + 350, BEAM_Z_TOP + 40,
-           "SINGLE CENTER FEED\n(1/2\" barbed inlet tee)",
+           "SINGLE CENTER FEED\n(barbed tee + 1/2in 90° barbed elbow)",
            fs=4.5, color="#3B7A3B", font=FONT, zorder=15)
 
     # ── Centerline through beam and slit ─────────────────────────────────
@@ -666,26 +671,26 @@ def draw_sheet2():
            fs=6, color=C_FRAME, font=FONT, zorder=15)
 
     # ── Axle saddles: a formed 304 strap each side of the wheel cradles the axle under the wing; two M6 bolts
-    #    straddle the axle, heads on the wing top, nyloc under the foot ──
+    #    straddle the axle, head under the foot, nyloc on the wing top ──
     sad_t = SPRAY_CARRIAGE_STRAP_T
     sad_ro = SPRAY_CARRIAGE_STRAP_RI + sad_t
-    shank_r, head_w, head_h = 3, SPRAY_CARRIAGE_NUT_AF, 4
-    nut_z = plate_bot_z - sad_t - SPRAY_CARRIAGE_NUT_H
+    shank_r = SPRAY_CARRIAGE_BOLT_D / 2
+    foot_z = plate_bot_z - sad_t
     for w_yd in [wheel1_yd, wheel2_yd]:
         ax2.add_patch(Polygon(spray_saddle_profile(w_yd, WHEEL_AXLE_Z, plate_bot_z), closed=True,
                               fc=C_UCLAMP, ec=C_FRAME, lw=0.9, zorder=7.1))
         for sign in [-1, 1]:
             bolt_yd = w_yd + sign * SPRAY_CARRIAGE_SADDLE_DY
-            ax2.add_patch(Rectangle((bolt_yd - shank_r, plate_top_z - SPRAY_CARRIAGE_BOLT_L), 2 * shank_r,
+            ax2.add_patch(Rectangle((bolt_yd - shank_r, foot_z), 2 * shank_r,
                           SPRAY_CARRIAGE_BOLT_L, fc=C_BOLT, ec=C_FRAME, lw=0.4, zorder=11))
-            ax2.add_patch(Rectangle((bolt_yd - head_w / 2, plate_top_z), head_w, head_h,
-                          fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=11))
-            ax2.add_patch(Rectangle((bolt_yd - SPRAY_CARRIAGE_NUT_AF / 2, nut_z), SPRAY_CARRIAGE_NUT_AF,
+            ax2.add_patch(Rectangle((bolt_yd - SPRAY_CARRIAGE_NUT_AF / 2, foot_z - SPRAY_CARRIAGE_HEAD_H),
+                          SPRAY_CARRIAGE_NUT_AF, SPRAY_CARRIAGE_HEAD_H, fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=11))
+            ax2.add_patch(Rectangle((bolt_yd - SPRAY_CARRIAGE_NUT_AF / 2, plate_top_z), SPRAY_CARRIAGE_NUT_AF,
                           SPRAY_CARRIAGE_NUT_H, fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=11))
 
     leader(ax2, wheel1_yd - sad_ro, WHEEL_AXLE_Z - sad_t,
            wheel1_yd - 50, WHEEL_AXLE_Z - 18,
-           "SS AXLE SADDLE\n(M6 BOLTS + NYLOC)",
+           f"SS AXLE SADDLE\n(M6×{fmt_num(SPRAY_CARRIAGE_BOLT_L)} UP, NYLOC ON TOP)",
            fs=6, color=C_BOLT, ha="right", font=FONT, zorder=15)
 
     # ── Beam cross-section: 1½in-square 304-SS with SIDE-mounted poly manifold ──
@@ -702,9 +707,11 @@ def draw_sheet2():
                  fc=C_POLY, ec=C_FRAME, lw=1.0, alpha=0.8, zorder=8.7))
     ax2.add_patch(Circle((poly_cy, pipe_cz), POLY_ID / 2,
                  fc=C_WATER, ec=C_FRAME, lw=0.5, alpha=0.5, zorder=8.8))
-    # pipe clip strap holding the poly to the beam face
-    ax2.add_patch(Wedge((poly_cy, pipe_cz), POLY_OD / 2 + 1.6, 300, 60, width=1.6,
-                  fc=C_UCLAMP, ec=C_FRAME, lw=0.7, zorder=8.9))
+    # nylon cable tie round beam + manifold (seen beyond the section, at the nearest tie station)
+    ax2.add_patch(Polygon(spray_tie_loop(CARRIAGE_YD_CENTER, BEAM_Z_BOT, SPRAY_MANIFOLD_TIE_T / 2), closed=True,
+                          fill=False, ec=C_TIE, lw=1.6, zorder=8.9))
+    ax2.add_patch(Rectangle((c_beam_l - SPRAY_MANIFOLD_TIE_T - 5, BEAM_Z_BOT + BEAM_H / 2 - 4), 5, 8,
+                            fc=C_TIE, ec=C_FRAME, lw=0.5, zorder=8.95))
     leader(ax2, poly_cy + POLY_OD / 2, pipe_cz, poly_cy + 34, pipe_cz + 18,
            '3/4" LDPE POLY MANIFOLD\n(SIDE-MOUNTED)',
            fs=5.5, color=C_POLY, font=FONT, zorder=15)
@@ -1151,215 +1158,135 @@ def draw_sheet3():
 
     _save(fig, "spray-bar-sheet3")
 
-
 # ═════════════════════════════════════════════════════════════════════════════
-# SHEET 4 — Detail A: Beam End
-# Longitudinal section through beam end showing fold-back end closure
-# with retainer clip on LDPE poly pipe.  Scale 2:1.
+# SHEET 4 — Detail A: Manifold End
+# Plan (looking down) at the LEFT beam end: the side manifold stops SPRAY_MANIFOLD_END_IN in from the beam end, clear
+# of the carriage wing, with a level fold-back closure + figure-8 clamp; the end jet sits inboard of the clamp.
+# Section at the clamp (looking along X) beside it.
 # ═════════════════════════════════════════════════════════════════════════════
 
 def draw_sheet4():
     fig = plt.figure(figsize=(16, 12))
     fig.patch.set_facecolor(C_BG)
-    ax_a = fig.add_axes([0.05, 0.08, 0.90, 0.88])
-    ax_a.set_facecolor(C_BG)
-    ax_a.set_aspect("equal")
-    ax_a.axis("off")
+    ax_a = fig.add_axes([0.03, 0.26, 0.60, 0.72])
+    ax_s = fig.add_axes([0.66, 0.36, 0.31, 0.56])
+    for ax in (ax_a, ax_s):
+        ax.set_facecolor(C_BG); ax.set_aspect("equal"); ax.axis("off")
 
-    poly_od_h = POLY_OD / 2        # 12.5
-    poly_id_h = POLY_ID / 2        # 9.5
-    beam_half = BEAM_W / 2         # 20
-    bore_half = BEAM_BORE / 2      # 17
-    CLIP_GAP = 3                                   # poly-to-beam pipe-clip gap
-    BOFF = poly_od_h + CLIP_GAP + beam_half        # 35.5 — beam shifted OFF the poly:
-    #   the poly + fold-back closure stay put; the beam rides above so the poly is
-    #   clipped to its OUTSIDE face (rev10 — poly no longer housed inside the bore).
+    r, od = POLY_OD / 2, POLY_OD
+    y_p, y_t = BEAM_W / 2 + r, BEAM_W / 2 + r + od          # manifold + fold-back tail CL (Yd from the beam CL)
+    apex = SPRAY_MANIFOLD_END_IN
+    clip_x = apex + SPRAY_MANIFOLD_FOLD_L
+    jet_x = apex + SPRAY_NOZZLE_END_INSET
+    wing_hw = SPRAY_CARRIAGE_WING_W / 2
+    wing_x1 = SPRAY_CARRIAGE_X_C + wing_hw
+    wing_in, wing_out = SPRAY_CARRIAGE_WING_Y0, SPRAY_CARRIAGE_WING_Y0 + SPRAY_CARRIAGE_WING_L
+    X_LO, X_HI, Y_LO, Y_HI = -40, 175, -140, 235
+    ax_a.set_xlim(X_LO, X_HI)
+    ax_a.set_ylim(Y_LO, Y_HI)
+    ax_a.text((X_LO + X_HI) / 2, Y_HI - 2, "DETAIL A — MANIFOLD END (FOLD-BACK CLOSURE)", ha="center", va="top",
+              fontsize=8, color="#CC0000", fontweight="bold", **FONT, zorder=20)
+    ax_a.text((X_LO + X_HI) / 2, Y_HI - 9, "(PLAN, LOOKING DOWN — LEFT BEAM END — AXES IN mm; RIGHT END MIRRORS)",
+              ha="center", va="top", fontsize=5, color=C_DIM, **FONT, zorder=20)
 
-    beam_end_x = 0
-    pipe_past = FOLD_EXTEND         # pipe extends 40mm past beam end
+    # beam, clamp top plate, the +Yd carriage wing (inboard edge = the manifold-end datum)
+    ax_a.add_patch(Rectangle((0, -BEAM_W / 2), X_HI - 10, BEAM_W, fc=C_SS, ec=C_FRAME, lw=1.6, zorder=3))
+    ax_a.plot([X_HI - 10, X_HI - 10], [-BEAM_W / 2 - 4, y_t + r + 4], color=C_FRAME, lw=1.2, ls=(0, (5, 3)), zorder=6)
+    ax_a.add_patch(Rectangle((0, -SPRAY_CLAMP_PLATE_L / 2), SPRAY_CLAMP_PLATE_W, SPRAY_CLAMP_PLATE_L,
+                             fc=C_UCLAMP, ec=C_FRAME, lw=0.9, alpha=0.9, zorder=4.8))
+    for wsgn in (-1, 1):
+        y0, y1 = sorted((wsgn * wing_in, wsgn * wing_out))
+        ax_a.add_patch(Rectangle((SPRAY_CARRIAGE_X_C - wing_hw, y0), SPRAY_CARRIAGE_WING_W, y1 - y0,
+                                 fc=C_ALUM_FILL, ec=C_FRAME, lw=1.0, hatch="///", alpha=0.8, zorder=4.5))
 
-    # Fold geometry — pipe folds downward beneath main run
-    bend_inner_r = 8                # inner void radius at fold apex
-    bend_center_r = bend_inner_r + poly_od_h  # pipe centerline bend radius
-    fold_offset = 2 * bend_center_r  # center-to-center between main and return leg
-    fold_leg_y = -fold_offset       # center Y of folded-back leg
-    fold_apex_x = beam_end_x - pipe_past
-    fold_leg_len = pipe_past - bend_center_r  # straight portion of return leg
+    # manifold, fold-back, tail, figure-8 clamp, end jet (under the pipe — hidden)
+    ax_a.add_patch(Rectangle((apex + od, y_p - r), X_HI - 10 - apex - od, od, fc=C_POLY, ec=C_FRAME, lw=0.8,
+                             alpha=0.75, zorder=5))
+    ax_a.add_patch(Rectangle((apex + od, y_p - POLY_ID / 2), X_HI - 10 - apex - od, POLY_ID, fc=C_WATER, ec="none",
+                             alpha=0.35, zorder=5.1))
+    tail_end = apex + SPRAY_MANIFOLD_TAIL
+    ax_a.add_patch(Rectangle((apex + od, y_t - r), tail_end - apex - od, od, fc=C_POLY, ec=C_FRAME, lw=0.8,
+                             alpha=0.75, zorder=5))
+    ax_a.add_patch(Wedge((apex + od, (y_p + y_t) / 2), od, 90, 270, width=od, fc=C_POLY, ec=C_FRAME, lw=0.8,
+                         alpha=0.75, zorder=5))
+    ax_a.add_patch(Rectangle((clip_x, y_p - r - 3), SPRAY_MANIFOLD_CLIP_T, 2 * od + 6, fc="#B0B0B8", ec=C_FRAME,
+                             lw=1.1, zorder=6))
+    ax_a.add_patch(Circle((jet_x, y_p), SPRAY_NOZZLE_TIP_D / 2, fill=False, ec=C_NOZZLE, lw=1.0, ls=(0, (3, 2)),
+                          zorder=6.5))
+    ax_a.plot([jet_x, jet_x], [y_p - r - 6, y_p + r + 6], color=C_CL, lw=0.6, ls=(0, (6, 2, 1, 2)), zorder=6.6)
 
-    # Pre-compute taper point for view limits
-    _clip_x_pre = (fold_apex_x + fold_leg_len - 5
-                   if fold_leg_len > 10 else beam_end_x - 10)
-    _taper_x_pre = _clip_x_pre - 10 / 2 - 22
+    # labels (into the open space above / right / below)
+    fold_tip = (apex + od + od * np.cos(np.radians(135)), (y_p + y_t) / 2 + od * np.sin(np.radians(135)))
+    leader(ax_a, *fold_tip, 40, 140, "180° FOLD-BACK — LEVEL,\nTAIL AWAY FROM THE BEAM",
+           fs=5.5, color=C_POLY, ha="right", font=FONT, zorder=20, bbox=LBL_BG)
+    leader(ax_a, clip_x + SPRAY_MANIFOLD_CLIP_T, y_t + 4, 112, 104,
+           "FIGURE-8 END CLAMP\n(DRIPDEPOT 1533)", fs=5.5, color=C_FRAME, font=FONT, zorder=20)
+    leader(ax_a, 125, y_p + 4, 130, 72, '3/4" LDPE MANIFOLD', fs=5.5, color=C_POLY, font=FONT, zorder=20)
+    leader(ax_a, jet_x + SPRAY_NOZZLE_TIP_D / 2 * 0.7, y_p - SPRAY_NOZZLE_TIP_D / 2 * 0.7, 105, -48,
+           "END JET (UNDER THE PIPE)", fs=5.5, color=C_NOZZLE, font=FONT, zorder=20)
+    leader(ax_a, 150, -BEAM_W / 4, 125, -75, BEAM_SECT_LABEL, fs=5.5, color=C_FRAME, font=FONT, zorder=20)
+    leader(ax_a, SPRAY_CARRIAGE_X_C, -wing_out + 20, -22, -wing_out - 4, "CARRIAGE WING\n(SHEET 10)",
+           fs=5.5, color=C_FRAME, ha="right", font=FONT, zorder=20)
+    leader(ax_a, 3, -SPRAY_CLAMP_PLATE_L / 2 + 3, -22, -SPRAY_CLAMP_PLATE_L / 2 + 14, "CLAMP\nTOP PLATE",
+           fs=5.5, color=C_FRAME, ha="right", font=FONT, zorder=20, bbox=LBL_BG)
 
-    d_xl = _taper_x_pre - 20
-    d_xr = 55
-    d_yb = fold_leg_y - poly_od_h - 18
-    d_yt = BOFF + beam_half + 8
-    ax_a.set_xlim(d_xl, d_xr)
-    ax_a.set_ylim(d_yb, d_yt)
+    # dimensions (stacked above the wing, witness lines down to the features)
+    y_d = 158
+    for xw, yw in ((0, wing_out), (wing_x1, wing_out), (apex, (y_p + y_t) / 2 + od), (clip_x, y_t + r + 3),
+                   (jet_x, y_p + r)):
+        ax_a.plot([xw, xw], [yw, y_d + 46], **WIT)
+    draw_dim_h(ax_a, 0, apex, y_d + 42, f"{fmt_mm(SPRAY_MANIFOLD_END_IN)} BEAM END → APEX", offset=3, fs=5, font=FONT)
+    draw_dim_h(ax_a, wing_x1, apex, y_d + 28, f"{fmt_mm(SPRAY_MANIFOLD_END_CLR)} CLR", offset=3, fs=5, font=FONT)
+    draw_dim_h(ax_a, apex, jet_x, y_d + 14, f"{fmt_mm(SPRAY_NOZZLE_END_INSET)} END JET", offset=3, fs=5, font=FONT)
+    draw_dim_h(ax_a, apex, clip_x, y_d, f"{fmt_mm(SPRAY_MANIFOLD_FOLD_L)} CLAMP", offset=3, fs=5, font=FONT)
 
-    ax_a.text((d_xl + d_xr) / 2, d_yt - 1,
-              "DETAIL A — BEAM END",
-              ha="center", va="top", fontsize=8, color="#CC0000",
-              fontweight="bold", **FONT, zorder=20)
-    ax_a.text((d_xl + d_xr) / 2, d_yt - 5,
-              "(LONGITUDINAL SECTION — SCALE 2:1)",
-              ha="center", va="top", fontsize=5, color=C_DIM,
-              **FONT, zorder=20)
+    # SECTION AT THE CLAMP (looking along +X): beam, manifold + tail, figure-8 outline
+    ax_s.set_xlim(-BEAM_W / 2 - 22, y_t + r + 22)
+    ax_s.set_ylim(-34, BEAM_H + 30)
+    ax_s.text((y_t - BEAM_W / 2) / 2, BEAM_H + 28, "SECTION AT THE CLAMP", ha="center", va="top", fontsize=7,
+              fontweight="bold", color=C_FRAME, **FONT)
+    ax_s.text((y_t - BEAM_W / 2) / 2, BEAM_H + 21, "(LOOKING ALONG X — AXES IN mm)", ha="center", va="top",
+              fontsize=5, color=C_DIM, **FONT)
+    ax_s.add_patch(Rectangle((-BEAM_W / 2, 0), BEAM_W, BEAM_H, fc=C_SS, ec=C_FRAME, lw=1.4))
+    ax_s.add_patch(Rectangle((-BEAM_W / 2 + BEAM_T, BEAM_T), BEAM_W - 2 * BEAM_T, BEAM_H - 2 * BEAM_T, fc=C_BG,
+                             ec=C_FRAME, lw=0.6))
+    zc = BEAM_H / 2
+    rim = r + 3
+    f8 = ([(y_t + rim * np.cos(np.radians(a)), zc + rim * np.sin(np.radians(a))) for a in range(-90, 91, 10)]
+          + [(y_p + rim * np.cos(np.radians(a)), zc + rim * np.sin(np.radians(a))) for a in range(90, 271, 10)])
+    ax_s.add_patch(Polygon(f8, closed=True, fc="#B0B0B8", ec=C_FRAME, lw=1.0, zorder=2))
+    for yc in (y_p, y_t):
+        ax_s.add_patch(Circle((yc, zc), r, fc=C_POLY, ec=C_FRAME, lw=0.8, zorder=3))
+        ax_s.add_patch(Circle((yc, zc), POLY_ID / 2, fc=C_WATER, ec=C_FRAME, lw=0.4, alpha=0.6, zorder=3.1))
+    leader(ax_s, y_t + r, zc - 6, y_t + 8, -16, "TAIL (FOLDED BACK)", fs=5, color=C_POLY, font=FONT)
+    leader(ax_s, y_p, zc - r, y_p - 10, -24, "MANIFOLD", fs=5, color=C_POLY, font=FONT)
+    leader(ax_s, y_t + rim * 0.7, zc + rim * 0.7, y_t + 10, BEAM_H + 10, "FIGURE-8 CLAMP", fs=5, color=C_FRAME,
+           font=FONT)
+    draw_dim_v(ax_s, -BEAM_W / 2 - 6, 0, BEAM_H, f"{fmt_stock(BEAM_H)}", offset=3, fs=4.5, font=FONT)
+    draw_dim_h(ax_s, y_p - r, y_p + r, -6, f"{fmt_mm(POLY_OD)} OD", offset=3, fs=4.5, font=FONT, above=False)
 
-    _bbox_a = dict(boxstyle="round,pad=0.3", fc="white", ec="none", alpha=0.85)
+    draw_notes_panel(fig, [0.04, 0.075, 0.92, 0.16], [
+        "DETAIL A — MANIFOLD END:",
+        f"1. The manifold ends {fmt_mm(SPRAY_MANIFOLD_END_IN)} in from each beam end — "
+        f"{fmt_mm(SPRAY_MANIFOLD_END_CLR)} clear of the carriage wing — so it never passes the carriage.",
+        "2. Fold the pipe 180° back on itself, LEVEL and away from the beam (a downward fold would hit the tray floor, "
+        "an upward one the walkway arms); slide the figure-8 clamp over both legs.",
+        f"3. The end jet sits {fmt_mm(SPRAY_NOZZLE_END_INSET)} in from the apex, inboard of the clamp; the jets then run "
+        f"every {fmt_mm(SPRAY_BAR_NOZZLE_PITCH)} (Sheet 9).",
+        "4. Figure-8 clamp size is not published (DripDepot 1533) — the fold + clamp are drawn to estimate; "
+        "check the fold fits inside the end-jet station at fit-up.",
+    ], fs=6.5, font=FONT)
 
-    # ── SHS top wall (hatched section) — beam shifted UP by BOFF ──────────
-    ax_a.add_patch(Rectangle((beam_end_x, BOFF + bore_half), d_xr - beam_end_x, BEAM_T,
-                   fc=C_SS, ec=C_FRAME, lw=1.0, hatch="///", zorder=3))
-    # ── SHS bottom wall ──────────────────────────────────────────────────
-    ax_a.add_patch(Rectangle((beam_end_x, BOFF - beam_half), d_xr - beam_end_x, BEAM_T,
-                   fc=C_SS, ec=C_FRAME, lw=1.0, hatch="///", zorder=3))
-
-    # ── Open beam end face ───────────────────────────────────────────────
-    ax_a.plot([beam_end_x, beam_end_x], [BOFF - beam_half, BOFF + beam_half],
-              color=C_FRAME, lw=1.5, zorder=5)
-
-    # ── Hollow bore of the SS RHS (poly no longer inside) ─────────────────
-    ax_a.add_patch(Rectangle((beam_end_x, BOFF - bore_half), d_xr - beam_end_x, BEAM_BORE,
-                   fc=C_BG, ec="none", zorder=3.5))
-
-    # ── Pipe clip: strap from the beam's lower face down around the poly ───
-    ax_a.add_patch(Rectangle((beam_end_x + 26, poly_od_h), 9,
-                             (BOFF - beam_half) - poly_od_h,
-                   fc=C_UCLAMP, ec=C_FRAME, lw=0.8, zorder=3.6))
-
-    # ── Retainer clip position ──────────────────────────────────────────
-    fold_leg_left = fold_apex_x + fold_leg_len
-    clip_x = fold_leg_left - 5 if fold_leg_len > 10 else beam_end_x - 10
-    clip_w = 10
-    clip_left_x = clip_x - clip_w / 2
-    clip_right_x = clip_x + clip_w / 2
-    clip_span_top = poly_od_h + 3
-    clip_span_bot = fold_leg_y - poly_od_h - 3
-    clip_t = 2.5
-
-    # ── Taper geometry — outside edges converge to a point left of clip ──
-    taper_len = 22
-    taper_x = clip_left_x - taper_len
-    taper_y = fold_leg_y / 2
-
-    # ── Main pipe — parallel from clip left to right edge ────────────────
-    ax_a.add_patch(Rectangle((clip_left_x, poly_id_h),
-                   d_xr - clip_left_x, POLY_WALL,
-                   fc="#404040", ec=C_FRAME, lw=0.6, hatch="...", zorder=4))
-    ax_a.add_patch(Rectangle((clip_left_x, -poly_od_h),
-                   d_xr - clip_left_x, POLY_WALL,
-                   fc="#404040", ec=C_FRAME, lw=0.6, hatch="...", zorder=4))
-    ax_a.add_patch(Rectangle((beam_end_x + 2, -poly_id_h),
-                   d_xr - beam_end_x - 2, POLY_ID,
-                   fc=C_WATER, ec="none", alpha=0.25, zorder=3.8))
-
-    # ── Fold-back leg — parallel through clip ────────────────────────────
-    ax_a.add_patch(Rectangle((clip_left_x, fold_leg_y + poly_id_h),
-                   clip_right_x - clip_left_x, POLY_WALL,
-                   fc="#404040", ec=C_FRAME, lw=0.6, hatch="...", zorder=4))
-    ax_a.add_patch(Rectangle((clip_left_x, fold_leg_y - poly_od_h),
-                   clip_right_x - clip_left_x, POLY_WALL,
-                   fc="#404040", ec=C_FRAME, lw=0.6, hatch="...", zorder=4))
-    ax_a.add_patch(Rectangle((clip_left_x, fold_leg_y - poly_id_h),
-                   clip_right_x - clip_left_x, POLY_ID,
-                   fc=C_WATER, ec="none", alpha=0.20, zorder=3.9))
-
-    # ── Tapered sections — left of clip, converging to point ─────────────
-    _pipe_fc = "#404040"
-    _pipe_kw = dict(fc=_pipe_fc, ec=C_FRAME, lw=0.6, hatch="...", zorder=4)
-    _water_kw = dict(fc=C_WATER, ec="none", alpha=0.20, zorder=3.9)
-
-    # Main pipe top wall taper
-    ax_a.add_patch(mpatches.Polygon([
-        (clip_left_x, poly_od_h), (clip_left_x, poly_id_h),
-        (taper_x, taper_y)], closed=True, **_pipe_kw))
-    # Main pipe bottom wall taper
-    ax_a.add_patch(mpatches.Polygon([
-        (clip_left_x, -poly_id_h), (clip_left_x, -poly_od_h),
-        (taper_x, taper_y)], closed=True, **_pipe_kw))
-    # Main pipe water taper
-    ax_a.add_patch(mpatches.Polygon([
-        (clip_left_x, poly_id_h), (clip_left_x, -poly_id_h),
-        (taper_x, taper_y)], closed=True, **_water_kw))
-    # Fold-back top wall taper
-    ax_a.add_patch(mpatches.Polygon([
-        (clip_left_x, fold_leg_y + poly_od_h), (clip_left_x, fold_leg_y + poly_id_h),
-        (taper_x, taper_y)], closed=True, **_pipe_kw))
-    # Fold-back bottom wall taper
-    ax_a.add_patch(mpatches.Polygon([
-        (clip_left_x, fold_leg_y - poly_id_h), (clip_left_x, fold_leg_y - poly_od_h),
-        (taper_x, taper_y)], closed=True, **_pipe_kw))
-    # Fold-back water taper
-    ax_a.add_patch(mpatches.Polygon([
-        (clip_left_x, fold_leg_y + poly_id_h), (clip_left_x, fold_leg_y - poly_id_h),
-        (taper_x, taper_y)], closed=True, **_water_kw))
-
-    # ── Retainer clip (holds fold closed) ────────────────────────────────
-    clip_verts = [
-        (clip_left_x, clip_span_top),
-        (clip_right_x, clip_span_top),
-        (clip_right_x, clip_span_bot),
-        (clip_left_x, clip_span_bot),
-        (clip_left_x, clip_span_bot + clip_t),
-        (clip_right_x - clip_t, clip_span_bot + clip_t),
-        (clip_right_x - clip_t, clip_span_top - clip_t),
-        (clip_left_x, clip_span_top - clip_t),
-    ]
-    ax_a.add_patch(mpatches.Polygon(clip_verts, closed=True,
-                   fc="#B0B0B8", ec=C_FRAME, lw=1.2, zorder=6))
-
-    # ── Labels ───────────────────────────────────────────────────────────
-    leader(ax_a, beam_end_x + 8, BOFF + bore_half + BEAM_T / 2,
-           beam_end_x + 25, d_yt - 6,
-           BEAM_SECT_LABEL + "\n(HOLLOW — POLY OUTSIDE)",
-           fs=5, color=C_FRAME, font=FONT, zorder=20)
-
-    leader(ax_a, d_xr - 10, poly_od_h - 2,
-           d_xr + 5, d_yt - 45,
-           "3/4\" LDPE POLY PIPE",
-           fs=5, color="#404040", font=FONT, zorder=20)
-
-    leader(ax_a, taper_x + 3, taper_y - 5,
-           d_xl + 5, taper_y - 10,
-           "180° FOLD-BACK\nEND CLOSURE",
-           fs=5, color="#404040", font=FONT, zorder=20)
-
-    leader(ax_a, clip_x, clip_span_bot - 1,
-           clip_x - 12, d_yb + 8,
-           "RETAINER CLIP\n(SS OR NYLON)",
-           fs=5, color="#808080", font=FONT, zorder=20)
-
-    ax_a.text(d_xr - 8, 0, "WATER",
-              ha="center", va="center", fontsize=5, color=C_WATER,
-              fontweight="bold", bbox=_bbox_a, **FONT, zorder=15)
-
-    # ── Dimensions ───────────────────────────────────────────────────────
-    protrusion = beam_end_x - taper_x
-    draw_dim_h(ax_a, taper_x, beam_end_x, d_yb + 5,
-               f"{fmt_mm(protrusion)}\nPROTRUSION",
-               offset=2, fs=4.5, font=FONT)
-
-    draw_dim_v(ax_a, d_xr - 3, BOFF - bore_half, BOFF + bore_half,
-               f"≈{fmt_mm(round(BEAM_BORE_W))} BORE", offset=1, fs=5, font=FONT, right=True)
-
-    draw_dim_v(ax_a, d_xr - 8, BOFF + bore_half, BOFF + beam_half,
-               "3mm\nWALL", offset=2, fs=4.5, font=FONT, right=True)
-
-    draw_dim_v(ax_a, d_xl + 8, -poly_od_h, poly_od_h,
-               f"{fmt_mm(POLY_OD)}\nPOLY OD", offset=3, fs=4.5, font=FONT)
-
-    # ── Title block ──────────────────────────────────────────────────────
     ax_tb = fig.add_axes([0.04, 0.005, 0.92, 0.06])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 4 OF {TOTAL_SHEETS}",
                 drawing_title="SPRAY BAR ASSEMBLY",
-                subtitle="DETAIL A — BEAM END (FOLD-BACK CLOSURE)",
-                scale_note="SCALE 2:1 — AXES IN mm",
+                subtitle="DETAIL A — MANIFOLD END (FOLD-BACK CLOSURE)",
+                scale_note="AXES IN mm",
                 height=0.7)
 
     _save(fig, "spray-bar-sheet4")
+
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -1368,6 +1295,33 @@ def draw_sheet4():
 # pokes up through a slot in its wing; only the saddle-bolt HEADS show (the axle + saddles are under the wing);
 # the beam-clamp top plate sits over the beam on the same X station. The mirror of Sheet 6 (Detail D, looking UP).
 # ═════════════════════════════════════════════════════════════════════════════
+
+def _plan_manifold_end(ax, bx0, x_hi, ysgn=1):
+    """Plan of the side manifold at the LEFT beam end (beam end at X `bx0`, view broken at `x_hi`; the manifold on
+    the +Yd face, drawn on the `ysgn` side): the fold-back apex SPRAY_MANIFOLD_END_IN in from the beam end, its tail
+    doubled back beside the pipe, the figure-8 clamp, and any manifold ties inside the view. Returns the apex X."""
+    r, od = POLY_OD / 2, POLY_OD
+    ax_x = bx0 + SPRAY_MANIFOLD_END_IN
+    y_p = ysgn * (BEAM_W / 2 + r)                 # manifold CL
+    y_t = ysgn * (BEAM_W / 2 + r + od)            # tail CL
+    xo = ax_x + od
+    tail_end = ax_x + SPRAY_MANIFOLD_TAIL
+    ax.add_patch(Rectangle((xo, y_p - r), x_hi - xo, od, fc=C_POLY, ec=C_FRAME, lw=0.6, alpha=0.6, zorder=5.5))
+    ax.add_patch(Rectangle((xo, y_p - POLY_ID / 2), x_hi - xo, POLY_ID, fc=C_WATER, ec="none", alpha=0.3, zorder=5.6))
+    ax.add_patch(Rectangle((xo, y_t - r), tail_end - xo, od, fc=C_POLY, ec=C_FRAME, lw=0.6, alpha=0.6, zorder=5.5))
+    ax.add_patch(Wedge((xo, (y_p + y_t) / 2), od, 90, 270, width=od, fc=C_POLY, ec=C_FRAME, lw=0.6, alpha=0.6,
+                       zorder=5.5))
+    cx0 = ax_x + SPRAY_MANIFOLD_FOLD_L
+    ax.add_patch(Rectangle((cx0, min(y_p, y_t) - r - 3), SPRAY_MANIFOLD_CLIP_T, od + 2 * r + 6,
+                           fc="#B0B0B8", ec=C_FRAME, lw=0.9, zorder=5.8))
+    for tx in spray_manifold_tie_xs():
+        x = bx0 + (tx - SPRAY_BEAM_X_L)
+        if x + SPRAY_MANIFOLD_TIE_W / 2 < x_hi:
+            ax.add_patch(Rectangle((x - SPRAY_MANIFOLD_TIE_W / 2, -BEAM_W / 2 - SPRAY_MANIFOLD_TIE_T),
+                                   SPRAY_MANIFOLD_TIE_W, BEAM_W + od + 2 * SPRAY_MANIFOLD_TIE_T,
+                                   fc=C_TIE, ec=C_FRAME, lw=0.4, zorder=6.05))
+    return ax_x
+
 
 def draw_sheet5():
     fig = plt.figure(figsize=(14, 14))
@@ -1381,7 +1335,7 @@ def draw_sheet5():
     bx0 = -BEAM_SHOW_LEN                   # beam end (left), the X datum of the carriage station
     cox = bx0 + SPRAY_CARRIAGE_X_C         # wheel / axle / wing CL
     C_X_LO, C_X_HI = -165, 165
-    C_YD_LO, C_YD_HI = -222, 150
+    C_YD_LO, C_YD_HI = -222, 180
     ax_w.set_xlim(C_X_LO, C_X_HI)
     ax_w.set_ylim(C_YD_LO, C_YD_HI)
 
@@ -1397,13 +1351,10 @@ def draw_sheet5():
     wh_x, wh_y = WHEEL_WIDTH / 2, WHEEL_DIA / 2
     hex_r = SPRAY_CARRIAGE_NUT_AF / np.sqrt(3)
 
-    # ── Beam (solid end at the left, broken at the right) + side manifold ──
+    # ── Beam (solid end at the left, broken at the right) + side manifold, stopped short of the carriage ──
     ax_w.add_patch(Rectangle((bx0, -BEAM_W / 2), 2 * BEAM_SHOW_LEN,
                    BEAM_W, fc=C_SS, ec=C_FRAME, lw=2.0, zorder=5))
-    ax_w.add_patch(Rectangle((bx0, BEAM_W / 2), 2 * BEAM_SHOW_LEN,
-                   POLY_OD, fc=C_POLY, ec=C_FRAME, lw=0.6, alpha=0.6, zorder=5.5))
-    ax_w.add_patch(Rectangle((bx0, BEAM_W / 2 + POLY_WALL), 2 * BEAM_SHOW_LEN,
-                   POLY_ID, fc=C_WATER, ec="none", alpha=0.3, zorder=5.6))
+    apex_x = _plan_manifold_end(ax_w, bx0, BEAM_SHOW_LEN)
     ax_w.plot([bx0, BEAM_SHOW_LEN], [0, 0], color=C_FRAME, lw=0.3,
               ls="--", alpha=0.3, zorder=5.9)
     ax_w.plot([BEAM_SHOW_LEN, BEAM_SHOW_LEN], [-BEAM_W / 2 - 3, BEAM_W / 2 + POLY_OD + 3],
@@ -1431,8 +1382,8 @@ def draw_sheet5():
                   ls=(0, (4, 2)), zorder=6.6)
 
     # notch callout — the beam runs through the fork between the wings
-    leader(ax_w, cox + wing_hw - 6, wing_in + 1,
-           cox + wing_hw + 40, wing_in + 40,
+    leader(ax_w, cox + wing_hw - 6, -wing_in - 1,
+           cox + wing_hw + 50, -wing_in - 32,
            "NOTCH\n(BEAM THROUGH FORK)", fs=5, color="#A06000", font=FONT, zorder=20)
 
     # ── Beam clamp top plate (over the beam) + 4 screws ──
@@ -1444,7 +1395,7 @@ def draw_sheet5():
             ax_w.add_patch(Circle((bx, side * SPRAY_CLAMP_BOLT_DY), SPRAY_CLAMP_SCREW_D / 2,
                            fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=8))
 
-    # ── Axle-saddle bolt HEADS (M6 hex) on the wing top, 2 each side of each wheel ──
+    # ── Axle-saddle NYLOC NUTS (M6) on the wing top, bolt tip through, 2 each side of each wheel ──
     for wsgn in (-1, 1):
         wyd = wsgn * WHEEL_SPACING_YD / 2
         for sx_off in (-SPRAY_CARRIAGE_SADDLE_DX, SPRAY_CARRIAGE_SADDLE_DX):
@@ -1452,17 +1403,18 @@ def draw_sheet5():
                 bcx, bcy = cox + sx_off, wyd + bolt_off
                 ax_w.add_patch(Polygon([(bcx + hex_r * np.cos(np.radians(60 * n)), bcy + hex_r * np.sin(np.radians(60 * n)))
                                         for n in range(6)], closed=True, fc="#D0D0D8", ec=C_FRAME, lw=0.7, zorder=8))
-                ax_w.add_patch(Circle((bcx, bcy), 3, fc="#6E6E78", ec="none", zorder=8.1))
+                ax_w.add_patch(Circle((bcx, bcy), SPRAY_CARRIAGE_NUT_AF * 0.4, fc="none", ec=C_FRAME, lw=0.5, zorder=8.1))
+                ax_w.add_patch(Circle((bcx, bcy), SPRAY_CARRIAGE_BOLT_D / 2, fc="#6E6E78", ec="none", zorder=8.2))
 
     # ── Labels ───────────────────────────────────────────────────────────
     leader(ax_w, cox + wh_x, WHEEL_SPACING_YD / 2 + wh_y - 4,
-           cox + 50, WHEEL_SPACING_YD / 2 + 36,
+           cox + 120, WHEEL_SPACING_YD / 2 + 10,
            f"{fmt_dia(WHEEL_DIA)} WHEEL THROUGH SLOT\nIN WING ({fmt_mm(WHEEL_WIDTH)} TREAD)",
            fs=5, color=C_WHEEL, font=FONT, zorder=20)
 
     leader(ax_w, cox + SPRAY_CARRIAGE_SADDLE_DX + hex_r, -WHEEL_SPACING_YD / 2 - SPRAY_CARRIAGE_SADDLE_DY,
            cox + 70, -WHEEL_SPACING_YD / 2 - 30,
-           "AXLE-SADDLE BOLT HEADS (M6)\n2 each side of the wheel —\naxle + saddles are under the wing",
+           f"AXLE-SADDLE M6 NYLOC NUTS\n(M6×{fmt_num(SPRAY_CARRIAGE_BOLT_L)} UP FROM UNDER THE FOOT)\n2 each side of the wheel —\naxle + saddles are under the wing",
            fs=5, color=C_FRAME, font=FONT, zorder=20)
 
     leader(ax_w, cox + wing_hw, 62,
@@ -1471,7 +1423,7 @@ def draw_sheet5():
            fs=5, color=C_FRAME, font=FONT, zorder=20)
 
     leader(ax_w, bx0 + SPRAY_CLAMP_PLATE_W, -clp_half + 4,
-           bx0 + SPRAY_CLAMP_PLATE_W + 40, -clp_half - 14,
+           bx0 + SPRAY_CLAMP_PLATE_W + 60, -clp_half - 40,
            f"BEAM CLAMP TOP PLATE + {SPRAY_CLAMP_N}× M5",
            fs=5, color=C_FRAME, font=FONT, zorder=20)
 
@@ -1489,6 +1441,15 @@ def draw_sheet5():
     for xw in (bx0, cox):
         ax_w.plot([xw, xw], [-wing_out, y_dim - 16], **WIT)
     ax_w.text(bx0 - 2, y_dim - 16, "BEAM END", ha="right", va="center", fontsize=5, color=C_DIM, **FONT, zorder=20)
+    y_m = wing_out + 14
+    tie1 = bx0 + spray_manifold_tie_xs()[0] - SPRAY_BEAM_X_L
+    leader(ax_w, tie1, -BEAM_W / 2 - SPRAY_MANIFOLD_TIE_T, tie1 - 30, -BEAM_W / 2 - 34,
+           f"NYLON TIE ×{SPRAY_MANIFOLD_TIES}\n@ {fmt_mm(SPRAY_MANIFOLD_TIE_PITCH)} (SHEET 9)", fs=5, color=C_TIE,
+           ha="right", font=FONT, zorder=20)
+    for xw, y0w in ((bx0, wing_out), (cox + wing_hw, wing_out), (apex_x, BEAM_W / 2 + 2 * POLY_OD)):
+        ax_w.plot([xw, xw], [y0w, y_m + 18], **WIT)
+    draw_dim_h(ax_w, bx0, apex_x, y_m + 14, f"{fmt_mm(SPRAY_MANIFOLD_END_IN)} MANIFOLD END", offset=3, fs=5, font=FONT)
+    draw_dim_h(ax_w, cox + wing_hw, apex_x, y_m, f"{fmt_mm(SPRAY_MANIFOLD_END_CLR)} CLR", offset=3, fs=5, font=FONT)
 
     # ── Notes (below the drawing) ────────────────────────────────────────
     draw_notes(ax_w, [
@@ -1497,7 +1458,9 @@ def draw_sheet5():
         f"{fmt_mm(round(SPRAY_CARRIAGE_WING_Y0 - BEAM_W / 2))} off the beam face; wheel, axle and wings on one X station.",
         f"2. Each wheel pokes up through a {fmt_mm(SPRAY_CARRIAGE_SLOT_W)} × {fmt_mm(SPRAY_CARRIAGE_SLOT_L)} slot "
         f"({fmt_mm(SPRAY_CARRIAGE_SLOT_CLR)} clear all round); the {fmt_dia(SPRAY_CARRIAGE_AXLE_D)} axle bears on the wing underside.",
-        "3. A formed 304 saddle each side of the wheel holds the axle up; M6 heads on the wing top, nyloc under the foot (Sheet 6).",
+        "3. A formed 304 saddle each side of the wheel holds the axle up; M6 bolts up from under the foot (head under, Sheet 6), nyloc on the wing top.",
+        f"4. The side manifold ends {fmt_mm(SPRAY_MANIFOLD_END_IN)} in from the beam end, {fmt_mm(SPRAY_MANIFOLD_END_CLR)} clear of the wing: "
+        f"a fold-back closure held by a figure-8 clamp (Sheet 4); nylon ties hold it to the beam every {fmt_mm(SPRAY_MANIFOLD_TIE_PITCH)} (Sheet 9).",
     ], C_X_LO + 6, C_YD_LO + 36, spacing=8, fs=6, font=FONT, width=318, wrap=150)
 
     # ── Title block ──────────────────────────────────────────────────────
@@ -1515,7 +1478,7 @@ def draw_sheet5():
 # ═════════════════════════════════════════════════════════════════════════════
 # SHEET 6 — Detail D: Wheel Attachment Plan
 # X-Yd looking UP from the tray at the LEFT beam end. Wheels drawn WHOLE (nearest), then the axle saddles with their
-# nyloc nuts, the axle, the wings (with the wheel slots) and the beam-clamp BOTTOM plate with its countersunk heads.
+# M6 bolt heads, the axle, the wings (with the wheel slots) and the beam-clamp BOTTOM plate with its countersunk heads.
 # ═════════════════════════════════════════════════════════════════════════════
 
 def draw_sheet6():
@@ -1558,10 +1521,11 @@ def draw_sheet6():
                    fc=C_SS, ec=C_FRAME, lw=2.0, zorder=5))
     ax_d.add_patch(Rectangle((bx0, -BEAM_BORE / 2), 2 * BEAM_SHOW_LEN, BEAM_BORE,
                    fc=C_BG, ec=C_FRAME, lw=0.5, zorder=5.5))
-    ax_d.add_patch(Rectangle((bx0, BEAM_W / 2), 2 * BEAM_SHOW_LEN, POLY_OD,
-                   fc=C_POLY, ec=C_FRAME, lw=0.6, alpha=0.6, zorder=5.7))
-    ax_d.add_patch(Rectangle((bx0, BEAM_W / 2 + POLY_WALL), 2 * BEAM_SHOW_LEN, POLY_ID,
-                   fc=C_WATER, ec="none", alpha=0.3, zorder=5.8))
+    apex_x = _plan_manifold_end(ax_d, bx0, BEAM_SHOW_LEN)
+    nz_xs = [bx0 + (SPRAY_NOZZLE_X_L - SPRAY_BEAM_X_L) + k * SPRAY_BAR_NOZZLE_PITCH for k in range(3)]
+    for nzx in [x for x in nz_xs if x + SPRAY_NOZZLE_TIP_D / 2 < BEAM_SHOW_LEN]:
+        ax_d.add_patch(Circle((nzx, BEAM_W / 2 + POLY_OD / 2), SPRAY_NOZZLE_TIP_D / 2, fc=C_NOZZLE, ec=C_FRAME,
+                              lw=0.6, zorder=5.9))
     ax_d.plot([BEAM_SHOW_LEN, BEAM_SHOW_LEN], [-BEAM_W / 2 - 3, BEAM_W / 2 + POLY_OD + 3],
               color=C_FRAME, lw=1.5, ls=(0, (5, 3)), zorder=6)
     ax_d.plot([bx0, BEAM_SHOW_LEN], [0, 0], color=C_FRAME, lw=0.3, ls="--", alpha=0.3, zorder=5.9)
@@ -1584,7 +1548,7 @@ def draw_sheet6():
             ax_d.add_patch(Circle((bx, side * SPRAY_CLAMP_BOLT_DY), SPRAY_CLAMP_HEAD_D / 2,
                            fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=8))
 
-    # ── Axles, saddles, nyloc nuts, wheels ──
+    # ── Axles, saddles, M6 bolt heads (under the saddle feet), wheels ──
     for w_sign in [-1, 1]:
         wyd = w_sign * WHEEL_SPACING_YD / 2
         ax_d.add_patch(Rectangle((cx - SPRAY_CARRIAGE_AXLE_L / 2, wyd - SPRAY_CARRIAGE_AXLE_D / 2),
@@ -1598,7 +1562,6 @@ def draw_sheet6():
                 ncx, ncy = sxc, wyd + bolt_off
                 ax_d.add_patch(Polygon([(ncx + nut_r * np.cos(np.radians(60 * n)), ncy + nut_r * np.sin(np.radians(60 * n)))
                                         for n in range(6)], closed=True, fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=8))
-                ax_d.add_patch(Circle((ncx, ncy), 3, fc="#5A5A62", ec="none", zorder=8.1))
         ax_d.add_patch(Rectangle((cx - WHEEL_WIDTH / 2, wyd - WHEEL_DIA / 2), WHEEL_WIDTH, WHEEL_DIA,
                        fc=C_NYLON, ec=C_WHEEL, lw=1.8, hatch="...", alpha=0.85, zorder=9))
 
@@ -1610,8 +1573,8 @@ def draw_sheet6():
            f"{fmt_dia(WHEEL_DIA)} ACETAL WHEEL\n({fmt_mm(WHEEL_WIDTH)} WIDE) — 2 PER CARRIAGE",
            fs=5, color=C_WHEEL, font=FONT, zorder=20)
 
-    leader(ax_d, cx + wing_hw, 50,
-           cx + wing_hw + 30, 64,
+    leader(ax_d, cx + wing_hw, 80,
+           cx + wing_hw + 80, 92,
            f"CARRIAGE WING ×{SPRAY_CARRIAGE_WINGS}\n({fmt_in(SPRAY_CARRIAGE_PLATE_T)} AL, WHEEL SLOT)",
            fs=5, color=C_FRAME, font=FONT, zorder=20)
 
@@ -1622,7 +1585,7 @@ def draw_sheet6():
 
     leader(ax_d, cx + SPRAY_CARRIAGE_SADDLE_DX + nut_r, bot_w + SPRAY_CARRIAGE_SADDLE_DY,
            cx + 55, bot_w + 44,
-           f"M6×{fmt_num(SPRAY_CARRIAGE_BOLT_L)} + NYLOC\n(2 PER SADDLE)",
+           f"M6×{fmt_num(SPRAY_CARRIAGE_BOLT_L)} HEADS (BOLTED UP;\nNYLOC ON THE WING TOP) — 2 PER SADDLE",
            fs=5, color=C_BOLT, font=FONT, zorder=20)
 
     leader(ax_d, cx + SPRAY_CARRIAGE_AXLE_L / 2, top_w,
@@ -1636,7 +1599,7 @@ def draw_sheet6():
            fs=5, color=C_FRAME, font=FONT, zorder=20)
 
     leader(ax_d, 30, BEAM_W / 2 + POLY_OD / 2,
-           60, BEAM_W / 2 + POLY_OD + 15,
+           60, BEAM_W / 2 + 2 * POLY_OD + 15,
            "3/4\" LDPE POLY\n(SIDE MANIFOLD)",
            fs=5, color=C_POLY, font=FONT, zorder=20)
 
@@ -1665,8 +1628,10 @@ def draw_sheet6():
         "DETAIL D — AXLE RETENTION:",
         f"1. The {fmt_dia(SPRAY_CARRIAGE_AXLE_D)} axle bears on the wing underside; each saddle cradles it with "
         f"{fmt_mm(SPRAY_CARRIAGE_STRAP_RI - SPRAY_CARRIAGE_AXLE_D / 2)} clearance and keeps the wheel centered in its slot.",
-        f"2. Saddle bolts M6×{fmt_num(SPRAY_CARRIAGE_BOLT_L)} 304, {fmt_dia(SPRAY_CARRIAGE_HOLE_D)} holes, heads on the wing "
-        "top (Sheet 5), nyloc under the saddle foot, 4 N·m.",
+        f"2. Saddle bolts M6×{fmt_num(SPRAY_CARRIAGE_BOLT_L)} 304 up through {fmt_dia(SPRAY_CARRIAGE_HOLE_D)} holes, head under the "
+        "saddle foot, nyloc on the wing top (Sheet 5), 4 N·m.",
+        f"3. End jet {fmt_mm(SPRAY_NOZZLE_END_INSET)} in from the manifold's fold-back apex, then every "
+        f"{fmt_mm(SPRAY_BAR_NOZZLE_PITCH)} (Sheet 9).",
     ], D_X_LO + 12, D_YD_LO + 26, spacing=8, fs=6, font=FONT, width=314, wrap=150)
 
     # ── Title block ──────────────────────────────────────────────────────
@@ -1747,128 +1712,92 @@ def draw_sheet7():
     NZ_ORIFICE = 3          # orifice width at bottom
 
     # ─────────────────────────────────────────────────────────────────────
-    # LEFT PANEL — CENTER FEED (barbed fitting through beam top)
+    # LEFT PANEL — CENTER FEED: section at the beam CL, looking along +X. The reducing barbed tee is spliced into
+    # the manifold, its 1/2in branch pointing +Yd; a short stub of the supply hose joins it to the 90° barbed elbow,
+    # which turns the supply hose coming DOWN into the branch.
     # ─────────────────────────────────────────────────────────────────────
-    d_xl, d_xr = -50, 50
-    d_yb, d_yt = -40, 96
-    ax_cf.set_xlim(d_xl - 8, d_xr)
+    ax_cf.set_aspect("equal")
+    C_FIT = "#9A9AA2"
+    d_xl, d_xr = -48, 140
+    d_yb, d_yt = -40, 168
+    ax_cf.set_xlim(d_xl, d_xr)
     ax_cf.set_ylim(d_yb, d_yt)
+    bw2, zc = BEAM / 2, BEAMH / 2                     # beam half-width; manifold CL height (beam bottom = 0)
+    py = bw2 + poly_od_h                              # manifold CL (Yd from the beam CL)
+    hr, br = SPRAY_FEED_HOSE_OD / 2, SPRAY_FEED_HOSE_ID / 2 + 1.5
+    ey = py + SPRAY_FEED_ELBOW_Y                      # elbow corner
+    body = SPRAY_FEED_ELBOW_LEG - SPRAY_FEED_BARB_IN
+    stub0 = py + SPRAY_FEED_TEE_BRANCH - SPRAY_FEED_BARB_IN
 
-    sec_w = d_xr - d_xl - 10  # section width
-
-    # ── Poly manifold runs along X OUTSIDE the beam; barbed tee taps it from above ──
-    # Poly top wall (split around the tee hole)
-    ax_cf.add_patch(Rectangle((d_xl + 5, poly_inner_top),
-                    -DRILL_DIA / 2 - (d_xl + 5), poly_wall,
-                    fc=C_POLY, ec=C_FRAME, lw=0.6, zorder=4))
-    ax_cf.add_patch(Rectangle((DRILL_DIA / 2, poly_inner_top),
-                    d_xr - 5 - DRILL_DIA / 2, poly_wall,
-                    fc=C_POLY, ec=C_FRAME, lw=0.6, zorder=4))
-    ax_cf.add_patch(Rectangle((d_xl + 5, poly_bot),
-                    sec_w, poly_wall,
-                    fc=C_POLY, ec=C_FRAME, lw=0.6, zorder=4))
-    ax_cf.add_patch(Rectangle((d_xl + 5, poly_inner_bot),
-                    sec_w, POLY_ID,
-                    fc=C_WATER, ec="none", alpha=0.15, zorder=3.8))
-
-    # ── Beam: solid SS RHS shifted BELOW the poly (poly clipped to its top face) ──
-    beam_top_z = poly_bot - 3                        # 3mm pipe-clip gap under the poly
-    beam_bot_z = beam_top_z - BEAMH
-    ax_cf.add_patch(Rectangle((d_xl + 5, beam_bot_z), sec_w, BEAMH,
-                    fc=C_SS, ec=C_FRAME, lw=1.0, zorder=3))
-    ax_cf.add_patch(Rectangle((d_xl + 8, beam_bot_z + WALL), sec_w - 6, BEAMH - 2 * WALL,
-                    fc=C_BG, ec=C_FRAME, lw=0.4, zorder=3.1))   # hollow bore
-    ax_cf.add_patch(Rectangle((d_xl + 22, beam_top_z), 8, poly_bot - beam_top_z,
-                    fc=C_UCLAMP, ec=C_FRAME, lw=0.7, zorder=3.4))   # pipe clip poly→beam
-
-    # Barbed tee body — barbs straight down into the poly (no beam wall to cross)
-    body_top = poly_top + 4
-    body_bot = poly_inner_top - BARB_LEN
-    body_h = body_top - body_bot
-    ax_cf.add_patch(Rectangle((-FITTING_BODY_OD / 2, body_bot),
-                    FITTING_BODY_OD, body_h,
-                    fc=C_BRASS, ec=C_FRAME, lw=1.0, hatch="...", zorder=5))
-    ax_cf.add_patch(Rectangle((-FITTING_BORE / 2, body_bot),
-                    FITTING_BORE, body_h,
-                    fc=C_WATER, ec="none", alpha=0.25, zorder=5.5))
-
-    # Barb ridges (inside poly pipe)
-    for i in range(2):
-        rz = poly_inner_top - 4 - i * 5
-        ax_cf.plot([-FITTING_BODY_OD / 2 - 1.5, -FITTING_BODY_OD / 2],
-                   [rz + 2, rz], color=C_FRAME, lw=0.8, zorder=5.5)
-        ax_cf.plot([FITTING_BODY_OD / 2, FITTING_BODY_OD / 2 + 1.5],
-                   [rz, rz + 2], color=C_FRAME, lw=0.8, zorder=5.5)
-
-    # Hose barb above the tee
-    hbarb_bot = body_top
-    ax_cf.add_patch(Rectangle((-HOSE_BARB_OD / 2, hbarb_bot),
-                    HOSE_BARB_OD, HOSE_BARB_LEN,
-                    fc=C_BRASS, ec=C_FRAME, lw=0.8, zorder=6))
-    for i in range(3):
-        rz = hbarb_bot + 5 + i * 7
-        ax_cf.plot([-HOSE_BARB_OD / 2 - 1.5, -HOSE_BARB_OD / 2],
-                   [rz + 2, rz], color=C_FRAME, lw=0.8, zorder=6.5)
-        ax_cf.plot([HOSE_BARB_OD / 2, HOSE_BARB_OD / 2 + 1.5],
-                   [rz, rz + 2], color=C_FRAME, lw=0.8, zorder=6.5)
-    ax_cf.add_patch(Rectangle((-FITTING_BORE / 2, hbarb_bot),
-                    FITTING_BORE, HOSE_BARB_LEN,
-                    fc=C_WATER, ec="none", alpha=0.25, zorder=6.3))
-
-    # Flex hose stub
-    hose_bot = hbarb_bot + 3
-    hose_top = hbarb_bot + HOSE_BARB_LEN + HOSE_LEN
-    ax_cf.add_patch(Rectangle((-HOSE_OD / 2, hose_bot),
-                    HOSE_OD, hose_top - hose_bot,
-                    fc=C_HOSE, ec=C_BLUE, lw=1.0, alpha=0.5, zorder=5.8))
-    for bz in range(int(hose_bot) + 3, int(hose_top) - 2, 5):
-        ax_cf.plot([-HOSE_OD / 2, HOSE_OD / 2], [bz, bz + 2],
-                   color=C_BLUE, lw=0.4, alpha=0.4, zorder=5.9)
-
-    # Water flow arrows
+    # beam + the ball-joint flange on its top (same X station)
+    ax_cf.add_patch(Rectangle((-bw2, 0), BEAM, BEAMH, fc=C_SS, ec=C_FRAME, lw=1.2, zorder=3))
+    ax_cf.add_patch(Rectangle((-bw2 + WALL, WALL), BEAM - 2 * WALL, BEAMH - 2 * WALL, fc=C_BG, ec=C_FRAME, lw=0.5,
+                              zorder=3.1))
+    from tbs_constants import SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T, SPRAY_JOINT_DOME_D, SPRAY_JOINT_BALL_Z
+    ax_cf.add_patch(Rectangle((-SPRAY_JOINT_FLANGE / 2, BEAMH), SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T,
+                              fc="#3A3A40", ec=C_FRAME, lw=0.8, zorder=3.2))
+    ax_cf.add_patch(Rectangle((-SPRAY_JOINT_DOME_D / 2, BEAMH + SPRAY_JOINT_FLANGE_T), SPRAY_JOINT_DOME_D,
+                              SPRAY_JOINT_BALL_Z + 8 - SPRAY_JOINT_FLANGE_T, fc="#3A3A40", ec=C_FRAME, lw=0.8,
+                              zorder=3.2))
+    # manifold tie beyond the section (the nearest pair sits one jet pitch either side of the CL)
+    ax_cf.add_patch(Polygon(spray_tie_loop(0, 0, SPRAY_MANIFOLD_TIE_T / 2), closed=True, fill=False, ec=C_TIE,
+                            lw=0.9, ls=(0, (4, 2)), zorder=2.5))
+    # tee run body (end-on) round the manifold, branch barb +Yd
+    ax_cf.add_patch(Circle((py, zc), SPRAY_FEED_TEE_D / 2, fc=C_FIT, ec=C_FRAME, lw=1.0, zorder=4))
+    ax_cf.add_patch(Circle((py, zc), POLY_ID / 2, fc=C_WATER, ec=C_FRAME, lw=0.5, alpha=0.5, zorder=4.1))
+    ax_cf.add_patch(Rectangle((py + SPRAY_FEED_TEE_D / 2 - 2, zc - br), SPRAY_FEED_TEE_BRANCH - SPRAY_FEED_TEE_D / 2 + 2,
+                              2 * br, fc=C_FIT, ec=C_FRAME, lw=0.8, zorder=4.2))
+    # 1/2in hose stub over the branch barb and the elbow's horizontal barb
+    ax_cf.add_patch(Rectangle((stub0, zc - hr), SPRAY_FEED_STUB_L, 2 * hr, fc=C_HOSE, ec=C_BLUE, lw=1.0, alpha=0.55,
+                              zorder=4.5))
+    # 90° elbow: horizontal barb (into the stub), body round the corner, vertical barb (into the supply hose)
+    ax_cf.add_patch(Rectangle((ey - SPRAY_FEED_ELBOW_LEG, zc - br), SPRAY_FEED_BARB_IN, 2 * br, fc=C_FIT, ec=C_FRAME,
+                              lw=0.8, zorder=4.3))
+    ax_cf.add_patch(Polygon([(ey - body, zc - SPRAY_FEED_ELBOW_D / 2), (ey + SPRAY_FEED_ELBOW_D / 2, zc - SPRAY_FEED_ELBOW_D / 2),
+                             (ey + SPRAY_FEED_ELBOW_D / 2, zc + body), (ey - SPRAY_FEED_ELBOW_D / 2, zc + body),
+                             (ey - SPRAY_FEED_ELBOW_D / 2, zc + SPRAY_FEED_ELBOW_D / 2), (ey - body, zc + SPRAY_FEED_ELBOW_D / 2)],
+                            closed=True, fc=C_FIT, ec=C_FRAME, lw=1.0, zorder=4.6))
+    ax_cf.add_patch(Rectangle((ey - br, zc + body), 2 * br, SPRAY_FEED_BARB_IN, fc=C_FIT, ec=C_FRAME, lw=0.8,
+                              zorder=4.3))
+    # supply hose: down onto the elbow's vertical barb, coming over the beam from the arm
+    h_top = zc + 92
+    ax_cf.add_patch(Rectangle((ey - hr, zc + body), 2 * hr, h_top - zc - body, fc=C_HOSE, ec=C_BLUE, lw=1.0,
+                              alpha=0.55, zorder=4.5))
+    ax_cf.add_patch(Wedge((ey - 3 * hr, h_top), 3 * hr, 0, 90, width=2 * hr, fc=C_HOSE, ec=C_BLUE, lw=1.0,
+                          alpha=0.55, zorder=4.5))
+    ax_cf.add_patch(Rectangle((d_xl + 4, h_top + hr), ey - 3 * hr - d_xl - 4, 2 * hr, fc=C_HOSE, ec=C_BLUE, lw=1.0,
+                              alpha=0.55, zorder=4.5))
     arrow_props = dict(arrowstyle="-|>", color=C_WATER, lw=1.5, mutation_scale=12)
-    ax_cf.annotate("", xy=(0, poly_inner_top + 1),
-                   xytext=(0, hbarb_bot + 3),
-                   arrowprops=arrow_props, zorder=8)
-    ax_cf.annotate("", xy=(d_xl + 10, poly_ctr),
-                   xytext=(-DRILL_DIA / 2 - 3, poly_ctr),
-                   arrowprops=arrow_props, zorder=8)
-    ax_cf.annotate("", xy=(d_xr - 10, poly_ctr),
-                   xytext=(DRILL_DIA / 2 + 3, poly_ctr),
-                   arrowprops=arrow_props, zorder=8)
+    ax_cf.annotate("", xy=(ey, zc + 4), xytext=(ey, zc + 60), arrowprops=arrow_props, zorder=8)
+    ax_cf.annotate("", xy=(py + 4, zc), xytext=(ey - 6, zc), arrowprops=arrow_props, zorder=8)
 
-    # Labels
-    leader(ax_cf, 0, beam_bot_z + BEAMH - WALL / 2,
-           d_xl + 16, beam_bot_z + BEAMH / 2 - 3,
-           BEAM_SECT_LABEL,
-           fs=5, color=C_FRAME, font=FONT, zorder=20)
-    leader(ax_cf, d_xl + 16, poly_top - poly_wall / 2,
-           d_xl + 4, poly_top + 10,
-           f"3/4\" LDPE POLY\nMANIFOLD OD {fmt_mm(POLY_OD)}",
-           fs=5, color=C_POLY, font=FONT, zorder=20)
-    leader(ax_cf, FITTING_BODY_OD / 2 + 2, (poly_top + body_top) / 2,
-           d_xr - 25, poly_top + 8,
-           "3/4×3/4×1/2\" PVC\nBARBED TEE\n(DRIPDEPOT 14683)",
-           fs=5, color=C_BRASS, font=FONT, zorder=20)
-    leader(ax_cf, HOSE_OD / 2, hose_top - 8,
-           d_xr - 26, hose_top - 4,
-           "FLEX SUPPLY HOSE\n(FROM BV-06)",
-           fs=5, color=C_HOSE, font=FONT, zorder=20)
-    ax_cf.text(d_xl + 15, poly_ctr, "WATER", ha="center", va="center",
-               fontsize=5, color=C_WATER, fontweight="bold",
-               bbox=_bbox, **FONT, zorder=15)
+    # labels
+    leader(ax_cf, py, zc - SPRAY_FEED_TEE_D / 2, py + 14, -24,
+           "3/4×3/4×1/2in BARBED TEE\n(DRIPDEPOT 14683), BRANCH +Yd", fs=5, color=C_FRAME, font=FONT, zorder=20)
+    leader(ax_cf, stub0 + SPRAY_FEED_STUB_L / 2, zc - hr, stub0 + 46, zc - 30,
+           f"1/2in HOSE STUB, {fmt_mm(SPRAY_FEED_STUB_L)}\n(CUT FROM THE SUPPLY HOSE)", fs=5, color=C_HOSE, font=FONT,
+           zorder=20)
+    leader(ax_cf, ey + SPRAY_FEED_ELBOW_D / 2, zc + 4, ey + 18, zc + 34,
+           "1/2 × 1/2in 90°\nBARBED ELBOW", fs=5, color=C_FRAME, font=FONT, zorder=20)
+    leader(ax_cf, ey + hr, zc + 60, ey + 18, zc + 76,
+           "1/2in BRAIDED SUPPLY\nHOSE (FROM BV-06,\nDOWN THE ARM)", fs=5, color=C_HOSE, font=FONT, zorder=20)
+    leader(ax_cf, -bw2, BEAMH * 0.3, -bw2 - 8, -24, BEAM_SECT_LABEL, fs=5, color=C_FRAME, ha="right", font=FONT,
+           zorder=20)
+    leader(ax_cf, 0, BEAMH + SPRAY_JOINT_FLANGE_T + 6, -30, BEAMH + 52, "igus GFSM-10\nBALL JOINT", fs=5,
+           color=C_FRAME, ha="right", font=FONT, zorder=20)
+    leader(ax_cf, -bw2 - SPRAY_MANIFOLD_TIE_T, BEAMH * 0.75, -bw2 - 12, BEAMH + 18,
+           f"NYLON TIE BEYOND\n(±{fmt_mm(SPRAY_MANIFOLD_TIE_X0)} OFF CL)", fs=5, color=C_TIE, ha="right", font=FONT,
+           zorder=20)
 
-    # Dimensions
-    draw_dim_v(ax_cf, d_xl + 2, beam_bot_z, beam_top_z,
-               f"{fmt_stock(BEAMH)}\nSQ TUBE", offset=2, fs=5, font=FONT)
-    draw_dim_v(ax_cf, d_xr - 8, poly_bot, poly_top,
-               f"{fmt_mm(POLY_OD)}\nOD",
-               offset=2, fs=4.5, font=FONT, right=True)
+    # dimensions
+    for xw in (py, ey):
+        ax_cf.plot([xw, xw], [zc - SPRAY_FEED_TEE_D / 2 if xw == py else zc - SPRAY_FEED_ELBOW_D / 2, -10], **WIT)
+    draw_dim_h(ax_cf, py, ey, -8, f"{fmt_mm(SPRAY_FEED_ELBOW_Y)}", offset=2, fs=5, font=FONT, above=False)
 
-    ax_cf.text(0, d_yt - 1, "CENTER FEED CONNECTION (×1)",
+    ax_cf.text((d_xl + d_xr) / 2, d_yt - 1, "CENTER FEED CONNECTION (×1)",
                ha="center", va="top", fontsize=7, color="#CC6600",
                fontweight="bold", **FONT, zorder=20)
-    ax_cf.text(0, d_yt - 5, "(BARBED TEE INTO THE SIDE POLY MANIFOLD)",
+    ax_cf.text((d_xl + d_xr) / 2, d_yt - 9, "(SECTION AT THE BEAM CL, LOOKING ALONG X — FITTING SIZES EST.)",
                ha="center", va="top", fontsize=5, color=C_DIM,
                **FONT, zorder=20)
 
@@ -1903,7 +1832,7 @@ def draw_sheet7():
     ax_nz.add_patch(Rectangle((n_xl + 8, beam_bot_z + WALL), nsec_w - 6, BEAMH - 2 * WALL,
                     fc=C_BG, ec=C_FRAME, lw=0.4, zorder=3.1))   # hollow bore
     ax_nz.add_patch(Rectangle((n_xl + 22, poly_top), 8, beam_bot_z - poly_top,
-                    fc=C_UCLAMP, ec=C_FRAME, lw=0.7, zorder=3.4))   # pipe clip poly→beam
+                    fc=C_TIE, ec=C_FRAME, lw=0.7, zorder=3.4))   # manifold tie poly→beam
 
     # Barbed saddle-tee — barbs up into the poly bottom; nozzle hangs below
     nz_body_top = poly_inner_bot + BARB_LEN
@@ -2178,9 +2107,11 @@ def _save(fig, stem):
 def draw_sheet9():
     # ── part data (all from tbs_constants; local fab choices flagged) ──────────
     SPAN  = SPRAY_BEAM_SPAN                 # 4288 — beam cut length (even → whole-mm stations)
-    N     = SPRAY_BAR_N_NOZZLES             # 43 nozzle saddle-tees
+    N     = SPRAY_BAR_N_NOZZLES             # nozzle saddle-tees
     PITCH = SPRAY_BAR_NOZZLE_PITCH          # 100 — nozzle pitch
-    FIRST = (SPAN - (N - 1) * PITCH) / 2    # 44 — first-nozzle offset from each beam end
+    FIRST = SPRAY_NOZZLE_X_L - SPRAY_BEAM_X_L   # first-nozzle offset from each beam end
+    APEX  = SPRAY_MANIFOLD_END_IN           # manifold fold apex from each beam end
+    TIES  = [t - SPRAY_BEAM_X_L for t in spray_manifold_tie_xs()[:SPRAY_MANIFOLD_TIES_SIDE]]   # left-half tie stations
     HALF  = SPAN / 2                        # 2144 — centerline
     BW, BH, BT = SPRAY_BAR_BEAM_W, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_T
     POLY  = SPRAY_BAR_POLY_OD               # 25 — manifold OD
@@ -2199,7 +2130,7 @@ def draw_sheet9():
     ax.set_aspect("equal")
     ax.axis("off")
 
-    x0, x1 = sx(-FIRST - 130), sx(HALF + 110)
+    x0, x1 = sx(-180), sx(HALF + 110)
     ax.set_xlim(x0, x1)
     ax.set_ylim(sz(-760), sz(720))
 
@@ -2217,12 +2148,18 @@ def draw_sheet9():
     ax.plot([sx(0), sx(0)], [sz(bz_bot), sz(bz_top)], color=C_FRAME, lw=1.4, zorder=6)
     ax.add_patch(Rectangle((sx(-6), sz(bz_bot)), sx(6), sz(BH), fill=False, ec=C_FRAME, lw=1.1, hatch="////", zorder=5))
 
-    # side manifold (Ø25 poly) running along the inboard face, just below the beam
+    # side manifold (Ø25 poly) running along the inboard face, just below the beam, from its fold-back apex
     mz = bz_bot - 30
-    ax.add_patch(Rectangle((sx(-FIRST + 8), sz(mz - POLY / 2)), sx(HALF + 40) - sx(-FIRST + 8),
+    ax.add_patch(Rectangle((sx(APEX), sz(mz - POLY / 2)), sx(HALF + 40) - sx(APEX),
                            sz(POLY), fill=False, ec=C_FRAME, lw=1.0, zorder=5))
-    # fold-back closure at the left manifold end
-    ax.add_patch(Circle((sx(-FIRST + 2), sz(mz)), sz(POLY * 0.7), fill=False, ec=C_FRAME, lw=1.0, zorder=5))
+    ax.add_patch(Rectangle((sx(APEX), sz(mz - POLY / 2)), sx(SPRAY_MANIFOLD_TAIL), sz(POLY), fc=C_POLY, ec=C_FRAME,
+                           lw=0.8, alpha=0.5, zorder=5.1))       # fold-back + tail
+    ax.add_patch(Rectangle((sx(APEX + SPRAY_MANIFOLD_FOLD_L), sz(mz - POLY / 2 - 8)), sx(SPRAY_MANIFOLD_CLIP_T),
+                           sz(POLY + 16), fc="#B0B0B8", ec=C_FRAME, lw=0.8, zorder=5.2))   # figure-8 clamp
+    # manifold ties (beam + manifold), left half
+    for tx in TIES:
+        ax.add_patch(Rectangle((sx(tx) - 1.2, sz(mz - POLY / 2 - 4)), 2.4, sz(bz_top + 4) - sz(mz - POLY / 2 - 4),
+                               fc=C_TIE, ec="none", zorder=7.5))
 
     # ── nozzle saddle-tee ticks (left half: FIRST .. HALF step PITCH) ──────────
     nz = mz - POLY / 2
@@ -2232,10 +2169,10 @@ def draw_sheet9():
         ax.add_patch(Circle((sx(nx), sz(nz - 55)), sz(16), fill=False, ec=C_FRAME, lw=0.9, zorder=7))
         nx += PITCH
 
-    # ── single center feed tee (at the beam centerline) ───────────────────────
-    ax.add_patch(Rectangle((sx(HALF) - sz(14), sz(mz - POLY / 2 - 26)), sz(28), sz(26),
-                           facecolor="white", ec=C_FRAME, lw=1.1, zorder=8))
-    ax.plot([sx(HALF), sx(HALF)], [sz(mz + POLY / 2), sz(mz + POLY / 2 + 22)], color=C_FRAME, lw=1.1, zorder=8)
+    # ── single center feed tee (at the beam centerline; branch + 90° elbow point toward the viewer, +Yd) ─────
+    ax.add_patch(Rectangle((sx(HALF - SPRAY_FEED_TEE_L / 2), sz(mz - SPRAY_FEED_TEE_D / 2)), sx(SPRAY_FEED_TEE_L),
+                           sz(SPRAY_FEED_TEE_D), facecolor="white", ec=C_FRAME, lw=1.1, zorder=8))
+    ax.plot([sx(HALF), sx(HALF)], [sz(mz), sz(mz + SPRAY_FEED_ELBOW_LEG + 60)], color=C_HOSE, lw=2.0, zorder=8.1)
 
     # ── carriage-clamp station near the left end (bracket over the beam) ───────
     ax.add_patch(Rectangle((sx(CLAMP_X) - sz(70), sz(bz_top)), sz(140), sz(70),
@@ -2264,8 +2201,8 @@ def draw_sheet9():
             fontsize=6.6, fontweight="bold", color=C_FRAME, ha="center", va="bottom", **FONT, zorder=15)
 
     # ── datum flag at the left beam end (lower-left, clear of the nozzle row) ──
-    ax.text(sx(-FIRST - 10), sz(bz_bot - 150), "DATUM A\nBEAM END (X0)", fontsize=6.0, color=C_FRAME,
-            ha="left", va="top", **FONT, zorder=15)
+    ax.text(sx(-8), sz(bz_bot - 70), "DATUM A\nBEAM END (X0)", fontsize=6.0, color=C_FRAME,
+            ha="right", va="top", **FONT, zorder=15)
 
     # ── dimensions ────────────────────────────────────────────────────────────
     # overall cut length (full span, broken)
@@ -2274,19 +2211,32 @@ def draw_sheet9():
     # ball-joint at centreline
     draw_dim_h(ax, sx(0), sx(HALF), sz(bz_top + 470), f"{fmt_mm(HALF)}  (BALL-JOINT @ CL)",
                offset=10, fs=6.5, font=FONT, above=True)
-    # first-nozzle offset from the datum end
-    ax.plot([sx(FIRST), sx(FIRST)], [sz(nz - 55), sz(bz_bot - 320)], **WIT)
-    ax.plot([sx(0), sx(0)], [sz(bz_bot - 65), sz(bz_bot - 320)], **WIT)
+    # manifold apex, first nozzle, first tie from the datum end; nozzle + tie pitches
+    ax.plot([sx(0), sx(0)], [sz(bz_bot - 65), sz(bz_bot - 580)], **WIT)
+    ax.plot([sx(APEX), sx(APEX)], [sz(mz - POLY / 2), sz(bz_bot - 200)], **WIT)
+    ax.plot([sx(FIRST), sx(FIRST)], [sz(nz - 55), sz(bz_bot - 300)], **WIT)
+    ax.plot([sx(TIES[0]), sx(TIES[0])], [sz(mz - POLY / 2 - 4), sz(bz_bot - 560)], **WIT)
+    draw_dim_h(ax, sx(0), sx(APEX), sz(bz_bot - 180), f"{fmt_mm(APEX)}  (MANIFOLD END — FOLD APEX)",
+               offset=10, fs=6.0, font=FONT, above=False)
     draw_dim_h(ax, sx(0), sx(FIRST), sz(bz_bot - 280), f"{fmt_mm(FIRST)}  (1ST NOZZLE)",
                offset=10, fs=6.3, font=FONT, above=False)
-    # nozzle pitch — bracket over two pitches, TYP
-    ax.plot([sx(FIRST + PITCH), sx(FIRST + PITCH)], [sz(nz - 55), sz(bz_bot - 470)], **WIT)
-    ax.plot([sx(FIRST + 2 * PITCH), sx(FIRST + 2 * PITCH)], [sz(nz - 55), sz(bz_bot - 470)], **WIT)
-    draw_dim_h(ax, sx(FIRST + PITCH), sx(FIRST + 2 * PITCH), sz(bz_bot - 370),
-               f"{fmt_mm(PITCH)}  (NOZZLE PITCH — TYP ×{N})", offset=10, fs=6.5, font=FONT, above=False)
+    ax.plot([sx(FIRST + PITCH), sx(FIRST + PITCH)], [sz(nz - 55), sz(bz_bot - 400)], **WIT)
+    ax.plot([sx(FIRST + 2 * PITCH), sx(FIRST + 2 * PITCH)], [sz(nz - 55), sz(bz_bot - 400)], **WIT)
+    draw_dim_h(ax, sx(FIRST + PITCH), sx(FIRST + 2 * PITCH), sz(bz_bot - 380),
+               f"{fmt_mm(PITCH)}  (NOZZLE PITCH — TYP, {N} NOZZLES)", offset=10, fs=6.3, font=FONT, above=False)
+    draw_dim_h(ax, sx(0), sx(TIES[0]), sz(bz_bot - 540), f"{fmt_mm(TIES[0])}  (1ST TIE)",
+               offset=10, fs=6.3, font=FONT, above=False)
+    ax.plot([sx(TIES[1]), sx(TIES[1])], [sz(mz - POLY / 2 - 4), sz(bz_bot - 660)], **WIT)
+    draw_dim_h(ax, sx(TIES[0]), sx(TIES[1]), sz(bz_bot - 640),
+               f"{fmt_mm(SPRAY_MANIFOLD_TIE_PITCH)}  (TIE PITCH — TYP, {SPRAY_MANIFOLD_TIES} TIES, MID-GAP BETWEEN NOZZLES)",
+               offset=10, fs=6.3, font=FONT, above=False)
+    ax.plot([sx(TIES[-1]), sx(TIES[-1])], [sz(mz - POLY / 2 - 4), sz(bz_bot - 460)], **WIT)
+    draw_dim_h(ax, sx(TIES[-1]), sx(HALF), sz(bz_bot - 440), f"{fmt_mm(SPRAY_MANIFOLD_TIE_X0)}  (TIE OFF CL)",
+               offset=10, fs=6.0, font=FONT, above=False)
     # single center feed callout
-    leader(ax, sx(HALF), sz(mz - POLY / 2 - 26), sx(HALF - 760), sz(bz_bot - 470),
-           "SINGLE CENTER FEED\n(barbed tee → over-bored manifold)", fs=6.5, color="#CC6600", font=FONT, zorder=15)
+    leader(ax, sx(HALF - SPRAY_FEED_TEE_L / 2), sz(mz - SPRAY_FEED_TEE_D / 2), sx(HALF - 700), sz(bz_bot - 300),
+           "SINGLE CENTER FEED — barbed tee, branch +Yd,\n90° barbed elbow + 1/2in hose (Sheet 7)", fs=6.5,
+           color="#CC6600", font=FONT, zorder=15)
     # carriage-clamp station from datum
     ax.plot([sx(SPRAY_CLAMP_PLATE_W), sx(SPRAY_CLAMP_PLATE_W)], [sz(bz_top + 70), sz(bz_top + 330)], **WIT)
     draw_dim_h(ax, sx(0), sx(SPRAY_CLAMP_PLATE_W), sz(bz_top + 330), f"{fmt_mm(SPRAY_CLAMP_PLATE_W)} CLAMP",
@@ -2315,7 +2265,8 @@ def draw_sheet9():
         " nozzle-station pitch .... ±0.5mm (non-cumulative)",
         " cut length (overall) .... ±1.5mm",
         " beam: 304 SS 1½×1½×0.062in sq. tube — ends capped (weld/plug)",
-        " manifold: 3/4\" LDPE (OD25/ID19) side-clipped — fold-back ends",
+        f" manifold: 3/4\" LDPE (OD25/ID19), cut {fmt_mm(SPRAY_MANIFOLD_CUT_L)} — fold-back ends, figure-8 clamps",
+        f" manifold held to the beam by {SPRAY_MANIFOLD_TIES} nylon ties (11in), head on the outboard face",
         " NO beam-wall drilling — saddle-tees tap the EXTERNAL manifold",
         " ~12mm pre-camber UP at mid-span (offsets wet self-weight sag)",
     ]
@@ -2716,7 +2667,9 @@ def draw_sheet12():
         "on the tray-facing underside) + 2 TOP (tapped M5×0.8 thru). Datum A = the bar edge flush with the beam end.",
         f"2. SPACER BLOCKS: 6061-T6, {fmt_in(SP_W)} square bar, one LOWER ({fmt_mm(SP_LO)}) + one UPPER per screw, "
         f"{N_SP} of each. Cut the upper {fmt_mm(SP_HI + 1)} and face it so LOWER + carriage wing + UPPER = the "
-        "measured beam height, −0/−0.1mm: the plates then grip the beam and the wing together.",
+        "measured beam height, −0/−0.1mm: the plates then grip the beam and the wing together. Each block is "
+        f"centered on its screw, {fmt_mm(SPRAY_CLAMP_EDGE)} in from the plate's end and side edges, so its outer "
+        "faces sit flush with the plate edges.",
         f"3. STACK (per screw, up from the bottom-plate underside): plate {CL_T:g} + beam {SPRAY_BAR_BEAM_H:g} "
         f"(lower {fmt_num(SP_LO)} + wing {fmt_num(SPRAY_CARRIAGE_PLATE_T)} + upper {fmt_num(SP_HI)} beside it) + plate "
         f"{CL_T:g} = {SPRAY_CLAMP_GRIP:g}mm. M5×{fmt_num(SPRAY_CLAMP_SCREW_L)} flat head, face "

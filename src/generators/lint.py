@@ -11,9 +11,12 @@ Exit 0 = no gate failed, 1 = a gate failed.  Pre-commit blocks on exit 1 (bypass
 Heuristic *advisory* scans that aren't drift-gates live in check_consistency.py (on-demand audit).
 
 Run by hand any time:  python3 src/generators/lint.py
+Ratchet baselines (ratchet_baselines.json): python3 src/generators/lint.py --ratchet-baseline  (lowers only;
+`--admit <file>|purchased-part-gaps ...` raises the named entries to today's count — say why in the commit).
 """
 from __future__ import annotations
 
+import ast
 import os
 import re
 import subprocess
@@ -406,7 +409,7 @@ def warn_deps_valid() -> tuple[bool, list[str]]:
             base = os.path.basename(out)
             # The script must reference each output's basename it writes (png stem / .rb). The .skp
             # is built in the SketchUp app, never named in the script — so don't require it there.
-            if not base.endswith(".skp") and base not in txt:
+            if not base.endswith(".skp") and base not in txt and f'"{os.path.splitext(base)[0]}"' not in txt:
                 issues.append(f"{name}: script does not write its declared output {base}")
         # Reverse direction — UNDECLARED outputs: a .png/.svg the generator writes but that isn't in
         # the YAML (the gap that hid electrical-sheet1.png + panel-layout-back.png). A line carrying
@@ -1440,6 +1443,371 @@ def gate_label_decimals() -> tuple[bool, list[str]]:
     return (not dec), (dec or [f"{len(scripts)} staged generator(s): no label prints more than one decimal"])
 
 
+# ── One change reaches EVERY view of a part ──────────────────────────────────
+# The recurring drift: each view (a 3D builder, every 2D sheet) holds its own typed-in numbers for a part, and a
+# change reaches some copies but not others. Three safeguards (baselines in ratchet_baselines.json):
+#   1. literal-geometry RATCHET — per file, the count of drawing calls fed a bare multi-digit literal only falls;
+#   2. part → views registry (dependencies.yml `part_views:`) — a staged change to any view's def ships every
+#      registered 2D view regenerated (gate); a 3D-only or 2D-only change warns;
+#   3. purchased parts drawn in 3D carry modeled_const (a tbs_constants name) + an eng-specs/ datasheet (gap ratchet).
+# Lower / admit baselines:  python3 src/generators/lint.py --ratchet-baseline [--admit <file>|purchased-part-gaps ...]
+_RATCHET_FILE = os.path.join(HERE, "ratchet_baselines.json")
+_PART_GAPS = "purchased-part-gaps"
+
+
+def _ratchet_baselines() -> dict:
+    import json
+    try:
+        return json.load(open(_RATCHET_FILE, encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+
+
+_STAGED: list = []
+
+
+def _staged() -> set:
+    if not _STAGED:
+        _STAGED.append(set(_git(["diff", "--cached", "--name-only", "--diff-filter=ACMR"]).split()))
+    return _STAGED[0]
+
+
+# 1 ── literal geometry: a drawing call whose numeric args hold a bare multi-digit literal is a typed-in copy of a
+# dimension that a constant change can't reach. Counted per call (2D primitives + tbs_drawing helpers, every
+# draw_*/ruby_* call); strings, f-strings, indexes, style keywords (lw, alpha, fontsize, zorder, offset…), 0/1/2,
+# single-digit ints and unit/angle conventions (25.4, 90/180/270/360, 1000) never count.
+_GEOM_CALLS = {"Rectangle", "Circle", "Polygon", "Arc", "Wedge", "Ellipse", "FancyBboxPatch", "FancyArrowPatch",
+               "Line2D", "plot", "fill", "fill_between", "fill_betweenx", "hlines", "vlines", "axhline", "axvline",
+               "arrow", "hatch_rect", "bolt_holes", "valve_ball", "valve_3way", "valve_check", "tilted_slab",
+               "run_boxes", "leader", "annotate"}
+_GEOM_NOT = {"draw_notes", "draw_notes_panel", "draw_legend", "draw_table"}
+_GEOM_ARGS = {"draw_dim_h": (1, 2), "draw_dim_v": (2, 3), "leader": (1, 2), "annotate": (1,)}   # extents / tip only
+_GEOM_KW = {"draw_dim_h": {"x1", "x2"}, "draw_dim_v": {"y1", "y2"}, "leader": {"x_tip", "y_tip"}, "annotate": {"xy"}}
+_STYLE_KW = {"alpha", "lw", "linewidth", "linewidths", "fs", "fontsize", "size", "zorder", "z", "zo", "zb", "dpi",
+             "ls", "linestyle", "color", "c", "fc", "ec", "facecolor", "edgecolor", "col", "pad", "ms", "markersize",
+             "mew", "rotation", "fw", "fontweight", "hatch", "n", "segs", "segments", "sides", "offset",
+             "text_offset", "head_width", "head_length", "mutation_scale", "capsize", "dashes", "font"}
+_UNIT_LITS = {25.4, 90, 180, 270, 360, 1000}
+
+
+def _geom_call(node) -> str | None:
+    f = node.func
+    name = f.attr if isinstance(f, ast.Attribute) else getattr(f, "id", None)
+    if not name or name in _GEOM_NOT or name.startswith("draw_sheet"):
+        return None
+    return name if (name in _GEOM_CALLS or name in _GEOM_ARGS or name.startswith(("draw_", "ruby_", "_ruby_"))) else None
+
+
+def _is_geom_num(v) -> bool:
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return False
+    a = abs(v)
+    return a not in _UNIT_LITS and (a >= 10 or (a > 2 and a != int(a)))
+
+
+def _has_geom_lit(n, style) -> bool:
+    if isinstance(n, ast.Constant):
+        return _is_geom_num(n.value)
+    if isinstance(n, (ast.JoinedStr, ast.Lambda)):
+        return False
+    if isinstance(n, ast.Subscript):
+        return _has_geom_lit(n.value, style)
+    if isinstance(n, ast.BinOp) and isinstance(n.op, ast.Pow):
+        return _has_geom_lit(n.left, style)
+    if isinstance(n, ast.keyword):
+        return n.arg not in style and _has_geom_lit(n.value, style)
+    return any(_has_geom_lit(c, style) for c in ast.iter_child_nodes(n))
+
+
+def _literal_geom_count(text: str) -> int:
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return 0
+    count = 0
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or not (name := _geom_call(node)):
+            continue
+        style = _STYLE_KW - {"z"} if name.startswith(("ruby_", "_ruby_")) else _STYLE_KW
+        pos = _GEOM_ARGS.get(name)
+        if pos is None:
+            parts = list(node.args) + list(node.keywords)
+        else:
+            if name == "leader" and len(node.args) > 1 and isinstance(node.args[1], (ast.Tuple, ast.List)):
+                pos = (1,)                                  # leader(ax, (x, y), (tx, ty), text): the tip tuple only
+            parts = [node.args[i] for i in pos if i < len(node.args)] + \
+                    [k.value for k in node.keywords if k.arg in _GEOM_KW.get(name, ())]
+        if any(_has_geom_lit(p, style) for p in parts):
+            count += 1
+    return count
+
+
+def _literal_scope(rel: str) -> bool:
+    return bool(re.fullmatch(r"src/(generators|models)/[\w-]+\.py", rel)) and os.path.basename(rel) != "lint.py"
+
+
+def _literal_scan_tree() -> dict:
+    out = {}
+    for rel in _git(["ls-files", "src/generators", "src/models"]).split():
+        if _literal_scope(rel) and os.path.exists(os.path.join(ROOT, rel)):
+            n = _literal_geom_count(open(os.path.join(ROOT, rel), encoding="utf-8").read())
+            if n:
+                out[rel] = n
+    return out
+
+
+def gate_literal_geometry() -> tuple[bool, list[str]]:
+    files = sorted(f for f in _staged() if _literal_scope(f))
+    if not files:
+        return True, ["no staged generator/model"]
+    base = _ratchet_baselines().get("literal_geometry", {})
+    issues, lower = [], []
+    for f in files:
+        t = _index_text(f)
+        if t is None:
+            continue
+        n, b = _literal_geom_count(t), base.get(f, 0)
+        if n > b:
+            issues.append(f"{f}: {n} drawing calls fed a bare multi-digit literal (baseline {b}) — draw the new geometry "
+                          f"from tbs_constants" + ("" if f in base else
+                          f"; a NEW file starts at 0 — admit it deliberately: lint.py --ratchet-baseline --admit {f}"))
+        elif n < b:
+            lower.append(f"{os.path.basename(f)} {b}→{n}")
+    if issues:
+        return False, issues + ["(per-file literal-geometry ratchet — see ratchet_baselines.json)"]
+    return True, [f"{len(files)} staged generator/model file(s) at or below baseline"
+                  + (f"; lock in the drop: python3 src/generators/lint.py --ratchet-baseline ({', '.join(lower)})" if lower else "")]
+
+
+# 2 ── part → views registry. A staged hunk inside a registered def (3D builder or 2D sheet) touches the part.
+def _def_spans(text: str) -> list:
+    return [(n.name, n.decorator_list[0].lineno if n.decorator_list else n.lineno, n.end_lineno)
+            for n in ast.walk(ast.parse(text)) if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef))]
+
+
+_TOUCHED: dict = {}
+
+
+def _staged_touched_defs(path: str) -> set:
+    """Names of every def (incl. enclosing defs) that a staged hunk of `path` falls inside — new side from the index,
+    old side from HEAD, so an edit, an insertion and a deletion all count."""
+    if path in _TOUCHED:
+        return _TOUCHED[path]
+    old_r, new_r = [], []
+    for m in re.finditer(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@", _git(["diff", "--cached", "-U0", "--", path]), re.M):
+        a, b, c, d = int(m[1]), int(m[2] or 1), int(m[3]), int(m[4] or 1)
+        if b:
+            old_r.append((a, a + b - 1))
+        new_r.append((c, c + d - 1) if d else (c, c + 1))
+    head = subprocess.run(["git", "show", f"HEAD:{path}"], capture_output=True, text=True, cwd=ROOT)
+    hit = set()
+    for text, ranges in ((_index_text(path), new_r), (head.stdout if head.returncode == 0 else None, old_r)):
+        if not text or not ranges:
+            continue
+        try:
+            spans = _def_spans(text)
+        except SyntaxError:
+            continue
+        hit |= {nm for nm, s, e in spans for lo, hi in ranges if s <= hi and lo <= e}
+    _TOUCHED[path] = hit
+    return hit
+
+
+def _ref_touched(ref: str) -> bool:
+    path, _, fn = ref.partition("::")
+    return path in _staged() and fn in _staged_touched_defs(path)
+
+
+def _part_views_problems(deps) -> list[str]:
+    """Registry rot: every listed file/def/PNG/report must exist and each PNG must be a declared output of one of
+    the part's sheet generators — so renaming a sheet def or a PNG can't silently drop a view from the gate."""
+    probs, defs = [], {}
+    png_gen = {o: e["script"] for e in deps.ENTRIES.values() if e["kind"] == "generator" for o in e["outputs"]}
+    for part, pv in deps.PART_VIEWS.items():
+        for ref in pv["builders"] + pv["sheets"]:
+            path, _, fn = ref.partition("::")
+            if path not in defs:
+                try:
+                    defs[path] = {n for n, _s, _e in _def_spans(open(os.path.join(ROOT, path), encoding="utf-8").read())}
+                except (OSError, SyntaxError):
+                    defs[path] = None
+            if defs[path] is None:
+                probs.append(f"part_views {part}: {path} missing or unparsable")
+            elif fn not in defs[path]:
+                probs.append(f"part_views {part}: {path} defines no {fn}()")
+        gens = {r.partition("::")[0] for r in pv["sheets"]}
+        for png in pv["pngs"]:
+            if png_gen.get(png) not in gens:
+                probs.append(f"part_views {part}: {png} is not a declared output of its sheet generator(s) in dependencies.yml")
+        if not pv["builders"] or not pv["pngs"]:
+            probs.append(f"part_views {part}: needs at least one builder and one PNG")
+        if pv["report"] and not os.path.exists(os.path.join(ROOT, pv["report"])):
+            probs.append(f"part_views {part}: report {pv['report']} does not exist")
+    return probs
+
+
+def _regen_vs_index(scr: str, pngs: list[str], cache: dict) -> list[str]:
+    """`pngs` (written by `scr`) that differ from their INDEX blob when `scr` is regenerated into a temp dir — the
+    missing-cascade byte-diff, but against what the commit will hold. One regeneration per script per run."""
+    import tempfile
+    if scr not in cache:
+        td = tempfile.mkdtemp(prefix="tbs-views-")
+        r = subprocess.run([sys.executable, os.path.join(ROOT, scr)], capture_output=True, cwd=ROOT,
+                           env={**os.environ, "TBS_DIAGRAMS_DIR": td})
+        cache[scr] = td if r.returncode == 0 else None
+    td = cache[scr]
+    if td is None:
+        return list(pngs)
+    stale = []
+    for o in pngs:
+        fresh = os.path.join(td, os.path.basename(o))
+        idx = subprocess.run(["git", "show", f":{o}"], capture_output=True, cwd=ROOT).stdout
+        if not os.path.exists(fresh) or open(fresh, "rb").read() != idx:
+            stale.append(o)
+    return stale
+
+
+def gate_part_views() -> tuple[bool, list[str]]:
+    import shutil
+    deps = _deps()
+    issues = _part_views_problems(deps)
+    png_gen = {o: e["script"] for e in deps.ENTRIES.values() if e["kind"] == "generator" for o in e["outputs"]}
+    cache, moved = {}, []
+    try:
+        for part, pv in sorted(deps.PART_VIEWS.items()):
+            trig = [r.replace("src/models/", "").replace("src/generators/", "") for r in pv["builders"] + pv["sheets"]
+                    if _ref_touched(r)]
+            if not trig:
+                continue
+            moved.append(part)
+            unstaged = [p for p in pv["pngs"] if p not in _staged()]
+            by_gen: dict = {}
+            for p in unstaged:
+                by_gen.setdefault(png_gen.get(p), []).append(p)
+            for scr, pngs in sorted(by_gen.items(), key=lambda kv: str(kv[0])):
+                for p in (_regen_vs_index(scr, pngs, cache) if scr else pngs):
+                    issues.append(f"{part}: {', '.join(trig)} changed — {p} differs when regenerated; "
+                                  f"regenerate + stage it (every view of the part moves in the same commit)")
+    finally:
+        for td in cache.values():
+            if td:
+                shutil.rmtree(td, ignore_errors=True)
+    if issues:
+        return False, issues
+    return True, [f"{len(deps.PART_VIEWS)} registered parts; " +
+                  (f"views of {', '.join(moved)} staged or byte-identical" if moved else "none touched by the staged change")]
+
+
+def warn_one_sided_part_change() -> tuple[bool, list[str]]:
+    """check_consistency CHECK C on the staged change: a registered part whose 3D builder moved but none of its 2D
+    sheet defs did (or the reverse) is the classic 'updated one side' drift."""
+    deps = _deps()
+    issues = []
+    for part, pv in sorted(deps.PART_VIEWS.items()):
+        d3 = [r.partition("::")[2] for r in pv["builders"] if _ref_touched(r)]
+        d2 = [r.partition("::")[2] for r in pv["sheets"] if _ref_touched(r)]
+        if d3 and not d2:
+            issues.append(f"{part}: 3D {', '.join(d3)} changed but no 2D view "
+                          f"({', '.join(r.partition('::')[2] for r in pv['sheets'])}) — update them too, or confirm unaffected")
+        elif d2 and not d3:
+            issues.append(f"{part}: 2D {', '.join(d2)} changed but not the 3D builder "
+                          f"({', '.join(r.partition('::')[2] for r in pv['builders'])}) — update it too, or confirm unaffected")
+    return (not issues), (issues or ["no registered part changed on one side only"])
+
+
+# 3 ── purchased parts drawn in 3D: the model must size them from a constant (modeled_const) checked against the
+# vendor datasheet on file (eng-specs/, gitignored — absent locally = unverifiable, not a gap).
+_GAPS: list = []
+
+
+def _purchased_part_gaps() -> tuple[list[str], int]:
+    if _GAPS:
+        return _GAPS[0]
+    import glob
+    sys.path.insert(0, HERE)
+    import parts
+    import tbs_constants as K
+    names = {n for n in dir(K) if n.isupper()}
+    model_src = "\n".join(open(f, encoding="utf-8").read() for f in glob.glob(os.path.join(_MODELS, "*.py")))
+    have_specs = os.path.isdir(os.path.join(ROOT, "eng-specs"))
+    gaps, unverified, seen = [], 0, set()
+    for p in parts.PARTS:
+        if not (p.part_no and p.supplier) or p.key in seen:
+            continue
+        if not (p.modeled_const or (len(p.part_no) >= 5 and p.part_no in model_src)):
+            continue
+        seen.add(p.key)
+        tag = f"{p.key} ({p.part_no})"
+        toks = re.findall(r"\b[A-Z][A-Z0-9_]{2,}\*?", p.modeled_const)
+        if not p.modeled_const:
+            gaps.append(f"{tag}: drawn in 3D but no modeled_const")
+        elif not any(t in names or (t.endswith("*") and any(n.startswith(t[:-1]) for n in names)) for t in toks):
+            gaps.append(f"{tag}: modeled_const {p.modeled_const!r} names no tbs_constants value")
+        files = [x.strip() for x in re.split(r"\s+\+\s+|;\s*", p.datasheet.strip()) if x.strip()]
+        if not files or not files[0].startswith("eng-specs/"):
+            gaps.append(f"{tag}: datasheet {p.datasheet!r} is not a file under eng-specs/")
+        elif not have_specs:
+            unverified += 1
+        else:
+            missing = [f for f in files if not os.path.exists(os.path.join(ROOT, f if f.startswith("eng-specs/") else "eng-specs/" + f))]
+            if missing:
+                gaps.append(f"{tag}: datasheet file(s) not in eng-specs/: {', '.join(missing)}")
+    _GAPS.append((gaps, unverified))
+    return gaps, unverified
+
+
+def gate_purchased_part_gaps() -> tuple[bool, list[str]]:
+    try:
+        gaps, unverified = _purchased_part_gaps()
+    except Exception as e:                                     # parts.py mid-edit must not mask the other gates
+        return False, [f"could not load the parts registry: {e}"]
+    base = _ratchet_baselines().get(_PART_GAPS, 0)
+    note = f" ({unverified} datasheet(s) unverifiable — eng-specs/ absent)" if unverified else ""
+    if len(gaps) > base:
+        return False, [f"{len(gaps)} purchased-part gaps (baseline {base}) — a part drawn in 3D needs modeled_const "
+                       f"(a tbs_constants name) + datasheet=eng-specs/<file>; the list is under the matching warning{note}"]
+    return True, [f"{len(gaps)} purchased-part gaps, baseline {base}{note}"
+                  + ("; lock in the drop: python3 src/generators/lint.py --ratchet-baseline" if len(gaps) < base else "")]
+
+
+def warn_purchased_part_gaps() -> tuple[bool, list[str]]:
+    try:
+        gaps, unverified = _purchased_part_gaps()
+    except Exception as e:
+        return False, [f"could not load the parts registry: {e}"]
+    tail = [f"({unverified} datasheet(s) not checked — eng-specs/ absent locally)"] if unverified else []
+    return (not gaps), ((gaps + tail) or ["every purchased part drawn in 3D carries modeled_const + an eng-specs/ datasheet"])
+
+
+def _ratchet_baseline_cmd(admit: list[str]) -> int:
+    """Lower every ratchet to today's count (never raises); `--admit` sets the named files (or purchased-part-gaps)
+    to their current count — a deliberate raise or a new file, to be justified in the commit."""
+    import json
+    d = _ratchet_baselines()
+    old, cur = d.get("literal_geometry", {}), _literal_scan_tree()
+    seed = "literal_geometry" not in d
+    new = {}
+    for f, n in cur.items():
+        if seed or f in admit:
+            new[f] = n
+        elif f in old:
+            new[f] = min(n, old[f])
+    for f in sorted(set(old) | set(new)):
+        if old.get(f) != new.get(f):
+            print(f"  literal_geometry  {f}: {old.get(f, 0)} → {new.get(f, 0)}")
+    gaps = len(_purchased_part_gaps()[0])
+    pg = gaps if (_PART_GAPS in admit or _PART_GAPS not in d) else min(gaps, d[_PART_GAPS])
+    if pg != d.get(_PART_GAPS):
+        print(f"  {_PART_GAPS}: {d.get(_PART_GAPS, '-')} → {pg}")
+    d["literal_geometry"], d[_PART_GAPS] = new, pg
+    with open(_RATCHET_FILE, "w", encoding="utf-8") as fh:
+        json.dump(d, fh, indent=1, sort_keys=True)
+        fh.write("\n")
+    print(f"wrote {os.path.relpath(_RATCHET_FILE, ROOT)} — {len(new)} files, {sum(new.values())} literal-geometry calls; "
+          f"{pg} purchased-part gaps")
+    return 0
+
+
 GATES = [
     ("diagrams authored in mm (no canvas scale factor)", gate_diagram_mm_native),
     ("model --send only into its own SketchUp doc; .skp saved only by resend_models.py", gate_send_guard),
@@ -1472,6 +1840,9 @@ GATES = [
     ("pump-run support boards: 3D spec == 2D sheets == parts.py quantities", gate_support_boards),
     ("IBC frame: cut list == 3D model, load blocks current", gate_ibc_frame),
     ("drawing labels: no length printed to more than one decimal (staged generators)", gate_label_decimals),
+    ("no NEW typed-in geometry literal in a drawing call (per-file ratchet)", gate_literal_geometry),
+    ("part views move together: every registered 2D view staged or byte-identical", gate_part_views),
+    ("purchased parts drawn in 3D: modeled_const + datasheet gaps only go down (ratchet)", gate_purchased_part_gaps),
 ]
 WARNINGS = [
     ("facts-registry agreement", warn_facts),
@@ -1489,6 +1860,8 @@ WARNINGS = [
     ("optional dep guards use except ImportError (arch/ABI-safe)", warn_narrow_dep_guard),
     ("no local redefinition of a tbs_constants palette color/FONT/BG", warn_local_palette_redef),
     ("grip-bolt orientation/grip flags triaged (--bolts, via interference report)", warn_open_bolt_flags),
+    ("one-sided part change (registered part: 3D builder vs 2D sheets)", warn_one_sided_part_change),
+    ("purchased parts drawn in 3D: modeled_const + eng-specs datasheet", warn_purchased_part_gaps),
 ]
 
 
@@ -1629,6 +2002,9 @@ def main() -> int:
             print("usage: lint.py --cascade <CONSTANT_NAME>")
             return 2
         return _cascade_report(sys.argv[i + 1])
+    if "--ratchet-baseline" in sys.argv:
+        i = sys.argv.index("--admit") if "--admit" in sys.argv else len(sys.argv)
+        return _ratchet_baseline_cmd(sys.argv[i + 1:])
     if "--verify-all" in sys.argv:
         return _verify_all_report("--diagrams" in sys.argv)
     print("TBS-001 drift linter — GATES (block on failure):")

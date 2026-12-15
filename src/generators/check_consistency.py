@@ -165,10 +165,9 @@ def check_a_stale_values(current):
 
 def _imports(path):
     txt = open(path, errors="ignore").read()
-    m = re.search(r"from tbs_constants import\s*\(([^)]*)\)", txt, re.S)
-    block = m.group(1) if m else " ".join(
-        re.findall(r"from tbs_constants import (.+)", txt))
-    return set(re.findall(r"\b([A-Z][A-Z0-9_]+)\b", block))
+    blocks = re.findall(r"from tbs_constants import\s*\(([^)]*)\)", txt, re.S)      # every import block, not the first
+    blocks += re.findall(r"from tbs_constants import ([^(\n][^\n]*)", txt)
+    return set(re.findall(r"\b([A-Z][A-Z0-9_]+)\b", " ".join(blocks)))
 
 
 def check_b_imports():

@@ -271,6 +271,24 @@ ripple into both.
   It scans for stale literals (old constant values in labels/comments), 2D↔3D
   git divergence, import asymmetry, and part/label gaps. See
   `skills/skill_model_consistency.md`.
+- **HARD RULE — one change updates EVERY view of the part in the SAME commit:** its 3D builder, every
+  2D sheet that draws it, the report and `parts.py`. Check a design proposal against the physical part
+  (datasheet / true geometry) BEFORE drawing it. Enforced by `lint.py`:
+  - `dependencies.yml` → `part_views:` lists each multi-view part's 3D builder defs, 2D sheet defs, PNGs
+    and report (`file::def`). GATE *part views move together*: a staged hunk inside any listed def fails
+    unless every listed PNG is staged or regenerates byte-identical. WARNING *one-sided part change*: the
+    3D builder moved but no 2D sheet def did (or the reverse). Register a part when it is drawn in 3D and
+    on a 2D sheet (or on several sheets).
+  - GATE *literal-geometry ratchet*: per file, the count of drawing calls (`ruby_*`, `draw_*`, patches,
+    `ax.plot`, leader tips, dim extents) fed a bare multi-digit literal may only fall — new geometry reads
+    `tbs_constants`.
+  - GATE *purchased-part gaps* (+ WARNING listing them): a purchased part drawn in 3D carries
+    `modeled_const` (a `tbs_constants` name) and `datasheet="eng-specs/<file>"`; the gap count only falls.
+  - Baselines live in `src/generators/ratchet_baselines.json`: `python3 src/generators/lint.py
+    --ratchet-baseline` locks in a drop (never raises); `--admit <file>|purchased-part-gaps` raises an
+    entry deliberately (new file / justified) — say why in the commit.
+  - Pre-send clash check with no SketchUp: `python3 src/models/check_interference.py --offline <model>`
+    (reads the regenerated `.rb`; advisory — the committed report still comes from the live model).
 - **Cascade checklist for any `tbs_constants.py` value change:** (1) edit the constant;
   (2) facts/costing placeholders auto-fill via `--inject`; (3) regenerate the affected
   models + diagrams and confirm *only the affected sheets changed* (value-identical = no

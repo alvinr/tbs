@@ -131,9 +131,10 @@ envelopes, so no removal is required for mode conversion.
 
 The drainage geometry is set by one requirement chain:
 
-1. **The spray nozzles run the full print width.** They are 90° down-jets firing *down* onto the
+1. **The spray nozzles cover the full print width.** They are 90° down-jets firing *down* onto the
    print, and the walkway grate sits *above* the beam — so there is no reason to stop the jets at
-   the open zone. The beam therefore spans the full tray width (X=310–4,598).
+   the open zone. The beam therefore spans the full tray width (X=310–4,598), and the jets run the
+   manifold between its two carriages, reaching past both muslin edges (§3.3).
 2. **A full-width beam that rides the tray floor must stay level across X.** The beam is rigid and
    its wheels ride the floor. If the floor slopes across X (a dual-axis fall to one corner), the
    beam's far end rides up ~24mm into the *level* walkway support arms. So the surface **falls in Yd
@@ -170,12 +171,12 @@ first wash, clean Blue for the rest. The operator slides the bar along the tray,
 ![Sheet 1 — Gantry Elevation](assets/spray-bar-sheet1.png)
 
 The beam spans <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm between the inner edges of the left and right walkways, extending under the walkway grating at each end. At each end, a
-two-wheel carriage rolls on the processing tray floor beneath the grating. A 3/4" LDPE irrigation poly pipe clipped to the beam's inboard side face serves as the
-spray manifold — the supply hose feeds it at its center through a single barbed inlet tee by
-the ball joint. The 3/4" bore is far larger than the 3.5 GPM flow demands, so pressure holds
+two-wheel carriage rolls on the processing tray floor beneath the grating. A 3/4" LDPE irrigation poly pipe tied to the beam's inboard side face serves as the
+spray manifold; it stops short of each carriage. The supply hose feeds it at its center, by the ball
+joint, through a 90° barbed elbow into a single barbed tee. The 3/4" bore is far larger than the 3.5 GPM flow demands, so pressure holds
 uniform end-to-end (~0.1 PSI drop across the full span) from that one feed — no multi-point
-distribution is needed. Water exits through <!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_count --> barbed 90° down-jets that side-tap the
-manifold and spray straight down, at 100mm pitch along the beam.
+distribution is needed. Water exits through <!-- BEGIN fact:spray_bar_nozzle_count -->42<!-- END fact:spray_bar_nozzle_count --> barbed 90° down-jets that side-tap the
+manifold and spray straight down, at 100mm pitch between the carriages.
 
 ![Sheet 2 — Cross Section: Beam Assembly](assets/spray-bar-sheet2.png)
 
@@ -193,17 +194,19 @@ manifold and spray straight down, at 100mm pitch along the beam.
 | Component | Specification | Qty | Purpose |
 |-----------|--------------|-----|---------|
 | Beam | 304 SS 1½×1½×0.062in square tube, <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm long (single 17ft4in length, no weld); ~12mm pre-camber | 1 | Full-width structural beam; carries the side manifold |
-| Side spray manifold | 3/4" LDPE irrigation poly pipe (OD 25mm, ID 19mm) | 1 | Water distribution; clipped to the beam's inboard side face |
-| 90° down-jets | DIG 110B barbed saddle-tee inlet, irrigation-type, 90° cone (spray straight down) | <!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_count --> | Side-tapped into the manifold, spray straight down (100mm pitch) |
-| Center-feed inlet | 3/4 × 3/4 × 1/2" PVC reducing barbed tee (DripDepot 14683), flex hose → manifold center | 1 | Single feed point at the beam center (the over-bored manifold needs no multi-point distribution) |
-| Retainer clips | SS or nylon, for 3/4" LDPE fold-back closure | 2 | Seal both ends of poly pipe (fold-back termination) |
+| Side spray manifold | 3/4" LDPE irrigation poly pipe (OD 25mm, ID 19mm), cut <!-- BEGIN fact:spray_manifold_cut_mm -->4,246<!-- END fact:spray_manifold_cut_mm -->mm | 1 | Water distribution; tied to the beam's inboard side face, ending <!-- BEGIN fact:spray_manifold_end_in_mm -->56<!-- END fact:spray_manifold_end_in_mm -->mm in from each beam end |
+| 90° down-jets | DIG 110B barbed saddle-tee inlet, irrigation-type, 90° cone (spray straight down) | <!-- BEGIN fact:spray_bar_nozzle_count -->42<!-- END fact:spray_bar_nozzle_count --> | Side-tapped into the manifold, spray straight down (100mm pitch) |
+| Center-feed inlet | 3/4 × 3/4 × 1/2" PVC reducing barbed tee (DripDepot 14683), spliced into the manifold at the beam center, branch level | 1 | Single feed point at the beam center (the over-bored manifold needs no multi-point distribution) |
+| Feed elbow | 1/2 × 1/2" barbed 90° elbow + a 40mm stub of the 1/2" supply hose | 1 | Turns the supply hose, coming down from the arm, into the tee branch |
+| Figure-8 end clamps | DripDepot 1533, for the 3/4" LDPE fold-back closure | 2 | Hold the fold-back shut at each manifold end |
+| Manifold ties | UV-black nylon cable ties, 11in (280mm) | <!-- BEGIN fact:spray_manifold_ties -->14<!-- END fact:spray_manifold_ties --> | Hold the manifold to the beam, every <!-- BEGIN fact:spray_manifold_tie_pitch_mm -->300<!-- END fact:spray_manifold_tie_pitch_mm -->mm |
 | [Acetal (Delrin) roller wheels](https://www.mcmaster.com/products/acetal-round-stock/) | Ø32 × 20mm wide, Ø10 plain bore, flat tread | 4 | Low-profile, roll on tray floor beneath walkway grating (2 per carriage, 200mm Yd spacing) |
 | [Axle pins (4-pack)](https://www.amazon.com/uxcell-Single-Hole-Clevis-Pins/dp/B0816MQ5T6) | 10mm × 60mm 304 SS axle pin, flat head | 4 (1 pack) | Wheel spindles |
 | Axle saddles | Formed 304 SS 1/8 × 1/2in flat bar, a hump under the axle and a foot each side | 8 (2 per wheel) | Hold each axle up against the underside of its wing |
-| Saddle bolts | M6 × 20mm 304 hex bolt + M6 nyloc nut | 16 (2 per saddle) | Heads on the wing top, nuts under the saddle feet |
+| Saddle bolts | M6 × 20mm 304 hex bolt + M6 nyloc nut | 16 (2 per saddle) | Heads under the saddle feet, nuts on the wing top |
 | Carriage wings | 6061-T6 3/16in sheet, 54 × 104mm, 24 × 36mm wheel slot | 4 (2 per carriage) | One each side of the beam; each carries a wheel; captured in the beam-clamp stack |
-| Beam clamp plates | 304 SS 1/4 × 1-1/2in bar, 38.1 × 70 × 6.35mm: bottom plate countersunk, top plate tapped M5 | 4 (2 per carriage) | Sandwich the beam and the carriage wings at each carriage |
-| Spacer blocks | 6061-T6 1/2in square bar, a 12mm lower + 21mm upper block per screw | 16 | Hold the wing at its height beside the beam; lower + wing + upper = the beam height |
+| Beam clamp plates | 304 SS 1/4 × 1-1/2in bar, 38.1 × 65 × 6.35mm: bottom plate countersunk, top plate tapped M5 | 4 (2 per carriage) | Sandwich the beam and the carriage wings at each carriage |
+| Spacer blocks | 6061-T6 1/2in square bar, a 12mm lower + 21mm upper block per screw, flush with the clamp-plate edges | 16 | Hold the wing at its height beside the beam; lower + wing + upper = the beam height |
 | Clamp screws | M5 × 50mm 18-8 SS flat head, into the tapped top plate (no nut) | 8 (4 per carriage) | Draw the clamp plates together |
 | Ball joint | igus igubal GFSM-10-AG-ES: 38mm square 4-hole flange, igumid G housing, M10 stainless ball stud, 40° pivot | 1 | Multi-axis arm articulation on beam top face |
 | Self-drilling screws | #10 × 1in 18-8 SS, into the 1.6mm (0.062in) beam top wall (no internal access for nuts) | 4 | Fasten the ball-joint flange to the beam (26mm square pattern) |
@@ -216,7 +219,7 @@ manifold and spray straight down, at 100mm pitch along the beam.
 
 ### 3.3 Beam / Spray Pipe
 
-The structural beam carries a 3/4" LDPE irrigation poly manifold clipped to its inboard side face. A 304 SS
+The structural beam carries a 3/4" LDPE irrigation poly manifold tied to its inboard side face. A 304 SS
 square tube (1½×1½×0.062in) spans <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm — the full tray width (X=310 to X=4,598).
 
 **Beam properties:**
@@ -241,33 +244,45 @@ square tube (1½×1½×0.062in) spans <!-- BEGIN fact:spray_beam_span_mm -->4,28
 | Property | Value |
 |----------|-------|
 | Nozzle type | 90° down-jet, barbed inlet (DIG 110B) |
-| Number of nozzles | <!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_count --> |
-| Nozzle spacing | 100mm center-to-center |
+| Number of nozzles | <!-- BEGIN fact:spray_bar_nozzle_count -->42<!-- END fact:spray_bar_nozzle_count --> |
+| Nozzle spacing | 100mm center-to-center, symmetric about the beam center; the end jets <!-- BEGIN fact:spray_nozzle_end_inset_mm -->38<!-- END fact:spray_nozzle_end_inset_mm -->mm in from each manifold end (X=404 and X=4,504) |
 | Spray pattern | 90° cone, directed straight down |
 | Manifold OD / ID | 25mm / 19mm (3/4" LDPE) |
-| Manifold mounting | Clipped to the beam's inboard side face (cushioned pipe clips + the nozzle saddle-tees) |
+| Manifold mounting | <!-- BEGIN fact:spray_manifold_ties -->14<!-- END fact:spray_manifold_ties --> nylon cable ties round the beam and the manifold, every <!-- BEGIN fact:spray_manifold_tie_pitch_mm -->300<!-- END fact:spray_manifold_tie_pitch_mm -->mm, each midway between two jets |
 
-The <!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_count --> nozzle saddle-tees plus the single center feed tee tap directly into the side
+The <!-- BEGIN fact:spray_bar_nozzle_count -->42<!-- END fact:spray_bar_nozzle_count --> nozzle saddle-tees plus the single center feed tee tap directly into the side
 manifold and grip it by their barb ridges. Because the manifold is external, no beam-wall
-drilling is needed; the tees plus cushioned pipe clips locate the manifold along the beam.
+drilling is needed. Nylon cable ties hold it to the beam: one pair 100mm either side of the beam center,
+clear of the feed tee and the ball-joint flange, then every <!-- BEGIN fact:spray_manifold_tie_pitch_mm -->300<!-- END fact:spray_manifold_tie_pitch_mm -->mm out to
+the end jets (Sheet 9). Each tie wraps the beam and the manifold together, a 181mm loop, so an 11in tie;
+the head sits on the beam's outboard face, clear of the jets below and the walkway above. Under a tie the
+beam bottom clears the floor by 7.7mm instead of 9mm.
 
-**Beam ends (capped):**
+**Coverage at the muslin edges.** The jets sit at 100mm pitch, an even count so none lands on the center
+feed tee, and each 90° cone wets a ~100mm footprint. The left end jet (X=404) wets to
+<!-- BEGIN fact:spray_nozzle_edge_l_mm -->21<!-- END fact:spray_nozzle_edge_l_mm -->mm past the muslin's left edge (X=375); the right end jet (X=4,504) wets to
+<!-- BEGIN fact:spray_nozzle_edge_r_mm -->45<!-- END fact:spray_nozzle_edge_r_mm -->mm past its right edge (X=4,509). Both edges get the same single-jet
+coverage as the print between jets.
 
-The SS RHS ends are simply capped (welded or plug). The side 3/4" LDPE manifold
-terminates just outside each beam end with a standard fold-back closure: the pipe
-folds 180° back on itself and is secured with a stainless steel or nylon retainer
-clip (Sheet 4, Detail A). The fold-back and retainer clip provide a watertight
-seal; the SS beam is purely structural.
+**Beam and manifold ends:**
 
-![Sheet 4 — Detail A: Beam End](assets/spray-bar-sheet4.png)
+The SS RHS ends are simply capped (welded or plug). The side 3/4" LDPE manifold stops
+<!-- BEGIN fact:spray_manifold_end_in_mm -->56<!-- END fact:spray_manifold_end_in_mm -->mm in from each beam end, <!-- BEGIN fact:spray_manifold_end_clr_mm -->10<!-- END fact:spray_manifold_end_clr_mm -->mm clear of the carriage
+wing, so it never passes through a wing, spacer block or clamp plate (Sheet 4, Detail A). It ends in a fold-back
+closure: the pipe folds 180° back on itself, level and away from the beam, and a figure-8 clamp (DripDepot 1533)
+holds both legs. A downward fold would hit the tray floor and an upward one the walkway arms. The end jet sits
+inboard of the clamp. DripDepot publishes no dimensions for the clamp, so check at fit-up that the fold and clamp
+fit inside the <!-- BEGIN fact:spray_nozzle_end_inset_mm -->38<!-- END fact:spray_nozzle_end_inset_mm -->mm to the end jet.
 
-- **Feed point (1, at the beam center):** A single barbed feed tee taps the side manifold
-  at the beam center, connecting the flex supply hose to the poly pipe bore; the
-  over-bored 3/4" manifold distributes the supply evenly along the pipe with no
-  multi-point feeding needed.
-- **Both ends (X=310 and X=4,598, the beam ends):** LDPE fold-back with retainer clip — fully sealed.
+![Sheet 4 — Detail A: Manifold End](assets/spray-bar-sheet4.png)
 
-The full-length station layout (cut length, nozzle and feed-tee pitch, carriage-clamp and ball-joint stations) is Sheet 9 in [Appendix A](#appendix-a-fabrication-drawings).
+- **Feed point (1, at the beam center):** A single 3/4 × 3/4 × 1/2" reducing barbed tee is spliced into the
+  manifold at the beam center, its 1/2" branch level and pointing away from the beam. A 90° barbed elbow on a
+  40mm stub of the supply hose turns the hose, coming down from the arm, into that branch (Sheet 7). The
+  over-bored 3/4" manifold distributes the supply evenly along the pipe with no multi-point feeding needed.
+- **Both ends (X=366 and X=4,542):** LDPE fold-back with a figure-8 clamp — fully sealed.
+
+The full-length station layout (beam and manifold cut lengths, manifold ends, nozzle and tie stations, carriage-clamp and ball-joint stations) is Sheet 9 in [Appendix A](#appendix-a-fabrication-drawings).
 
 ### 3.4 Wheel Carriage Assemblies
 
@@ -318,8 +333,8 @@ wheels spaced 200mm apart in the Yd direction for stability against tipping.
 **Axle retention:** Each wheel axle (10mm SS axle pin) runs under its wing and bears on the wing's
 underside, so the wheel load goes straight into the wing. Two saddles, one each side of the wheel, hold
 it there: each is a strap formed from 1/8" (3.18mm) × 1/2" (12.7mm) 304 SS flat bar that cradles the axle
-with 1mm clearance and has a flat foot each side, bolted down through the wing with two M6 bolts (heads
-on the wing top, nyloc nuts under the feet). The 1/2" strap clears the wheel face by 2mm. All eight
+with 1mm clearance and has a flat foot each side, bolted up through the feet and the wing with two M6 bolts
+(heads under the feet, nyloc nuts on the wing top). The 1/2" strap clears the wheel face by 2mm. All eight
 saddles are cut from one 2 ft (610mm) length of flat bar (~58mm developed each).
 
 **Clearance over the laid muslin.** The wheels run on the bare tray floor at the beam ends, outboard of the muslin: each wheel's inboard face sits 36mm (left) and 61mm (right) clear of the muslin's side edges. The beam body sits 9mm above the floor (wheel radius 16 − bracket drop 7, constant across the traverse), so it clears the 0.5mm muslin by about 8.5mm. The beam therefore parks at the pinhole-wall end while the muslin is drawn in through the far drop slot, then rolls back over it to wash, with no lift mechanism. The loading steps are in the [Operating Manual §4.1](operating-manual.md).
@@ -338,7 +353,8 @@ its design height.
 - **Beam clamp:** A bottom clamp plate (under the beam) and a top clamp
   plate (over the beam) are drawn together by four screws, two each side of the
   beam. At each screw the wing sits between a lower and an upper aluminum spacer block,
-  so the plates grip the beam and the wings together.
+  so the plates grip the beam and the wings together. Each screw is 6.5mm in from the plate's end
+  and side edges, half a 1/2in block, so the blocks centered on the screws sit flush with the plate edges.
 - **Ball joint mount:** The ball joint flange is fastened to the beam top face with #10 self-drilling screws,
   keeping the socket housing below grating level.
 
@@ -360,8 +376,8 @@ screws pass through it, capturing it between the lower and upper spacer blocks. 
 in [Appendix A](#appendix-a-fabrication-drawings).
 
 **Wheel units (1 per wing, 4 total).** Each axle is held up against the wing underside by two formed
-1/8 × 1/2in 304 SS saddles, one each side of the wheel, each bolted down through the wing with 2× M6
-(heads on top, nyloc nuts under the saddle feet). The saddle cradles the 10mm axle pin with 1mm clearance.
+1/8 × 1/2in 304 SS saddles, one each side of the wheel, each bolted up through its feet and the wing with
+2× M6 (heads under the saddle feet, nyloc nuts on the wing top). The saddle cradles the 10mm axle pin with 1mm clearance.
 
 ![Sheet 5 — Detail C: Wheel Attachment](assets/spray-bar-sheet5.png)
 
@@ -402,7 +418,7 @@ screw diameters). Medium-strength threadlocker holds it against vibration.
 
 1. Set the acetal wheel up into the wing's slot from below and push the 10mm SS axle pin through its bore, under the wing.
 2. Set a saddle under the axle on each side of the wheel, feet against the wing underside.
-3. Pass 2× M6 bolts down through the wing and each saddle's feet; fit nyloc nuts under the feet, finger-tight.
+3. Pass 2× M6 bolts up through each saddle's feet and the wing, heads under the feet; fit nyloc nuts on the wing top, finger-tight.
 4. Spin the wheel by hand: it should turn freely with no side wobble.
 
 **Carriage pair (×2), Sheet 5**
@@ -430,8 +446,9 @@ screw diameters). Medium-strength threadlocker holds it against vibration.
 | Water in manifold (19mm ID bore) | 0.283 | 2.78 |
 | **Total UDL** | **2.406** | **23.60** |
 
-Water volume in the manifold: π × 9.5² × 4,288 = 1.22 L (1.22 kg), carried in the LDPE
-manifold, not the beam.
+Water volume in the manifold: π × 9.5² × <!-- BEGIN fact:spray_manifold_apex_l_mm -->4,176<!-- END fact:spray_manifold_apex_l_mm --> (fold apex to fold apex) = 1.18 L (1.18 kg), carried
+in the LDPE manifold, not the beam. The deflection below conservatively spreads the manifold and its water over the
+full beam span.
 
 **Deflection — δ = 5wL⁴ / 384EI, E = 193,000 MPa (304 SS), I = 51,300mm⁴:**
 
@@ -457,13 +474,13 @@ clearance at the supports and the camber applied, the beam runs level under load
 | Component | Mass (kg) |
 |-----------|-----------|
 | Beam (1½×1½×0.062in 304 SS × <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm) | 8.5 |
-| LDPE manifold (OD 25mm × <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm) | 0.74 |
-| Water in manifold | 1.22 |
+| LDPE manifold (OD 25mm × <!-- BEGIN fact:spray_manifold_cut_mm -->4,246<!-- END fact:spray_manifold_cut_mm -->mm cut) | 0.82 |
+| Water in manifold | 1.18 |
 | Carriage wings (4×) | 0.24 |
 | Wheel assemblies (4× Ø32 wheel + axle + 8 saddle clamps) | 0.45 |
-| Nozzles (43×) + feed manifold/fittings | 0.50 |
-| Hardware (bolts, clips, clamp plates) | 0.35 |
-| **Dry total** | **~10.8 kg** |
+| Nozzles (<!-- BEGIN fact:spray_bar_nozzle_count -->42<!-- END fact:spray_bar_nozzle_count -->×) + feed tee, elbow and fittings | 0.50 |
+| Hardware (bolts, ties, clamp plates) | 0.35 |
+| **Dry total** | **~10.9 kg** |
 | **Wet total (operating)** | **~12.0 kg** |
 
 Per wheel load (wet): 12.0 / 4 ≈ 3.0 kg — well within a small solid acetal wheel's rating.
@@ -489,25 +506,25 @@ The supply feed to the bar, and the pole and arm the operator drives it with fro
 | Supply pump | P-01 (Blue) or P-02 (Brown) — Shurflo 2088, 3.5 GPM at 45 PSI |
 | Pipe bore (LDPE) | 19mm ID = 283.5mm² |
 | Feed point (manifold) | 1 (beam center) — single center feed into the over-bored manifold |
-| Spray nozzles | <!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_count --> × 90° down-jets (DIG 110B) |
+| Spray nozzles | <!-- BEGIN fact:spray_bar_nozzle_count -->42<!-- END fact:spray_bar_nozzle_count --> × 90° down-jets (DIG 110B) |
 | Flow per nozzle | 0.08 GPM (0.31 L/min) |
 
 Feeding the over-bored 3/4" manifold at a single center point from the ball joint keeps the
 supply pressure uniform along the pipe: the manifold bore is over-sized relative to the nozzle
-saddle-tees, so it acts as a low-loss plenum and each of the <!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_count --> nozzles sees nearly the same
+saddle-tees, so it acts as a low-loss plenum and each of the <!-- BEGIN fact:spray_bar_nozzle_count -->42<!-- END fact:spray_bar_nozzle_count --> nozzles sees nearly the same
 flow regardless of its distance from the inlet, with no multi-point feeding needed. The
 19mm bore provides adequate flow capacity at 3.5 GPM. Each jet delivers a **90° cone directed
 straight down** — chosen over a flat-fan/180° pattern so the wash lands on the print rather
 than spraying sideways (180°) or up and away (360°), which wastes water and wets the container.
 A 90° cone at the ~50mm nozzle height footprints ~100mm, so the nozzles sit at 100mm pitch
-(<!-- BEGIN fact:spray_bar_nozzle_count -->43<!-- END fact:spray_bar_nozzle_count --> across the full beam width) for edge-to-edge coverage along the <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm beam span; the traverse sweeps the other axis.
+(<!-- BEGIN fact:spray_bar_nozzle_count -->42<!-- END fact:spray_bar_nozzle_count --> between the carriages) for edge-to-edge coverage across the print, the end jets reaching past both muslin edges (§3.3); the traverse sweeps the other axis.
 
 ### 4.2 Water Connection
 
 BV-06 (1/2" ball valve, spray-bar on/off) is mounted on the pinhole wall, at waist height from the walkway deck,
 directly above the Blue/Brown selector BV-05. A 1/2" PVC riser runs up from BV-05 to BV-06. A 4 m length of 1/2"
-reinforced braided PVC hose connects from BV-06 down to the manifold center inlet at the
-ball joint. The hose coils when the bar is near the pinhole wall and extends as the bar is
+reinforced braided PVC hose runs from BV-06 down the arm, over the beam top and down into a 90° barbed elbow,
+which turns it into the branch of the center tee at the ball joint. The hose coils when the bar is near the pinhole wall and extends as the bar is
 pushed toward the far wall. The hose trails along the near tray rim, staying clear of
 the print surface.
 
@@ -526,11 +543,11 @@ P-01 → ACC-01 (Blue)      P-02 → ACC-02 (Brown)
                    │
           coiled flexible hose (4 m)
                    │
-       manifold center inlet (single feed)
+       90° barbed elbow → center tee (single feed)
                    │
       over-bored 3/4" manifold bore
                    │
-           43 × spray nozzles
+       spray nozzles (100mm pitch)
 ```
 
 ### 4.3 Walkway Slit
@@ -568,8 +585,8 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Subsystem | Cost Range |
 |-----------|-----------|
 | Processing tray | <!-- BEGIN costing:tray-low -->$1,429<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$2,077<!-- END costing:tray-high --> |
-| Spray bar assembly | <!-- BEGIN costing:spray-low -->$600<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$632<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$2,029<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$2,709<!-- END costing:tray-spray-total-high -->** |
+| Spray bar assembly | <!-- BEGIN costing:spray-low -->$581<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$611<!-- END costing:spray-high --> |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$2,010<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$2,688<!-- END costing:tray-spray-total-high -->** |
 
 ---
 
@@ -600,12 +617,12 @@ Shop drawings for the fabricated parts: cut lengths, station layouts, profiles a
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| 9 | Spray beam + manifold | Beam cut length, nozzle and feed-tee pitch, carriage-clamp and ball-joint stations, datums and tolerances |
+| 9 | Spray beam + manifold | Beam and manifold cut lengths, manifold ends, nozzle and tie stations, feed tee, carriage-clamp and ball-joint stations, datums and tolerances |
 | 10 | Wheel-carriage wing (4 req) | 3/16in 6061-T6 sheet: wheel slot and the 6-hole drilling (axle saddles + beam clamp) |
 | 11 | Processing-tray pan | 304 SS 1.5mm, 2 panels: rim fold, pressed sump well, center-seam bolt pattern |
 | 12 | Beam clamp plates (4 req) + spacer blocks (16 req) | 304 SS 1/4in plate cut from the 1-1/2in bar: 4-hole pattern, countersunk bottom plates, tapped top plates; 6061-T6 lower and upper spacer blocks |
 
-![Spray Beam + Manifold — Sheet 9: full-length station layout (cut length, nozzle + feed-tee pitch, carriage-clamp + ball-joint stations)](assets/spray-bar-sheet9.png)
+![Spray Beam + Manifold — Sheet 9: full-length station layout (cut lengths, manifold ends, nozzle + tie stations, carriage-clamp + ball-joint stations)](assets/spray-bar-sheet9.png)
 
 ![Wheel-Carriage Wing — Sheet 10: fabrication (3/16in 6061-T6, 4 req; wheel slot + 6-hole drilling)](assets/spray-bar-sheet10.png)
 

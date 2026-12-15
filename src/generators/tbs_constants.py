@@ -874,6 +874,29 @@ LT_DRUM_CHAN_T        = 2    # channel wall (mm)
 LT_DRUM_CHAN_N        = 2    # channels total (1 drum opening × 2 edges)
 LT_DRUM_CHAN_RIVET_PITCH = 120  # rivets up the leg (mm) — Ø3.18 SS blind, same family as the rim/housing joints
 
+# ── Light-trap hub / housing-band / pull-handle detail dims — shared by the light-trap 2D set
+# (generate_lighttrap_diagram.py) and the 3D drum (generate_lighttrap_model.py). The SKF 6215 OD
+# (LT_BRG_OD), the 1871A65 handle (HP_PULL_HANDLE_*) and the stile width (LT_HANDLE_STILE_W) are
+# defined with the hinged-panel detail block.
+LT_BRG_BORE  = 75    # SKF 6215-2RS1 bore Ø (mm) = the Ø75 h6 stub shaft (SKF datasheet, eng-specs)
+LT_BRG_W     = 25    # SKF 6215-2RS1 width B (mm)
+LT_STUB_FLANGE_OD  = 160   # stub-shaft flange Ø (mm) — welded to the stub, bolted to the cap
+LT_STUB_FLANGE_T   = 15    # stub-shaft flange thickness (mm)
+LT_STUB_FLANGE_PCD = 120   # cap → flange 4×M10 CSK bolt circle (mm), tapped into the flange
+LT_STUB_TOP_CLR    = 3     # upper stub end → top-beam underside (mm): the shaft never reaches the beam
+LT_RETAINER_OD = 90   # upper end-retainer plate Ø (mm) — bolted to the shaft end, clamps the inner race
+LT_RETAINER_T  = 4    # end-retainer plate thickness (mm)
+LT_TOPRING_SHOULDER_D = 122   # upper ring LOCATED seat: bore steps Ø130 → Ø122 (drum side) — the outer-race shoulder
+LT_SILL_H      = 80   # housing SILL band height (mm) — closes each opening below the drum
+LT_HEADER_H    = 150  # housing HEADER band height (mm) — closes each opening above the drum
+LT_BEAM_NOTCH_DEG = 4   # half-angle (deg) of the skin-extension notch round each axle beam
+LT_HANDLE_STILE_T      = 5    # handle stile wall (mm) — 40×40×5 SS RHS
+LT_HANDLE_STILE_PLUG_H = 40   # solid tapped plug in each stile end, depth (mm); section = the stile bore
+LT_HANDLE_STILE_BOLT_ENGAGE = 26   # M10 CSK cap bolt thread engagement into the plug (mm)
+HP_PULL_HANDLE_FOOT_T = 6    # 1871A65 foot pad thickness (mm)
+HP_PULL_HANDLE_FOOT_H = 32   # 1871A65 foot pad length along the mounting face (mm)
+LT_FRAME_WELD  = 6   # fillet leg (mm) — cage member junctions + bearing mount plate → beam
+
 # Transport swung-panel door clearance — the bay front-right corner (BAY_FRONT_X, PANEL_CORNER_YD_R),
 # the outermost point of the swept assembly, rotated SWING_LOCK_DEG about the pivot lands at this X
 # (=58.6mm inboard of the door plane). The TRUE clearance is to the CLOSED-DOOR INNER FACE, which sits
@@ -1890,6 +1913,59 @@ HP_HINGE_BRKT_H  = 70   # hinge-bracket height (mm)
 HP_HINGE_BRKT_L  = PIVOT_X - (HP_STILE_X0 + HP_STILE_W) - PIVOT_HUB_OD / 2   # 67 — stile face → hub OD on the pivot line; the end is saddle-cut to the tube
 assert PIVOT_YD + PIVOT_PLATE_D / 2 <= C_WID - FLOOR_SUBPLATE_WALL_GAP
 assert PIVOT_X + PIVOT_PLATE_W / 2 <= PROC_TRAY_X_L
+
+# ── Hinged light-trap panel: detail values shared by the 2D set (generate_hingepanel_diagram.py) and the
+#    3D light-trap model (generate_lighttrap_model.py). Each was the same literal in both; one home here. ──
+PIVOT_PLATE_BOLT_D  = 12     # M12 — pivot floor/roof plate → sub-plate bolts
+PIVOT_PLATE_HOLE_D  = 14     # clearance hole for the M12 (floor mount plate, Sheet 18)
+PIVOT_COLLAR_Z0     = 130    # thrust collar bottom Z (clamped on the fixed post)
+PIVOT_COLLAR_OD     = 150    # thrust collar OD
+PIVOT_COLLAR_H      = 25     # thrust collar height
+PIVOT_THRUST_OD     = 120    # 51118 thrust bearing (Ø90 × Ø120 × 22) — OD
+PIVOT_THRUST_H      = 22     # 51118 thrust bearing height; it sits directly under the hub tube (PIVOT_HUB_Z[0])
+HP_PULL_HANDLE_L    = 308    # McMaster 1871A65 12in round pull handle — overall grip length (both the panel + drum handles)
+HP_PULL_HANDLE_BAR_D = 12.7  # 1871A65 grip bar Ø (1/2in)
+HP_PULL_HANDLE_STANDOFF = 52 # 1871A65 standoff (2.06in) — mounting face → grip
+HP_PULL_HANDLE_POST_IN = 18  # standoff-post CL inset from each grip end
+HP_PULL_HANDLE_Z    = 1300   # interior PANEL pull handle — grip center Z AFF
+HP_APERTURE_R       = LT_HOUSING_R + 18                                  # 418 — panel aperture radius around the Ø800 housing
+HP_PULL_HANDLE_YD   = (PANEL_CORNER_YD_L + DRUM_CY - HP_APERTURE_R) // 2  # 683 — center of the left drum-aperture jamb (handle Yd)
+LT_DRUM_HANDLE_Z    = 900    # interior DRUM pull handle — grip center Z AFF (hinged-panel report §3)
+LT_HANDLE_STILE_W   = 40     # drum cap-to-cap handle stile section (mm)
+HP_FIXED_BOX_T      = 4      # fixed left box (opening-edge member) welded plate thickness
+HP_FIXED_PLY_T      = 12     # fixed left ply (12mm exterior BC) on the interior face of the 40mm corner zone
+HP_CUT_SEAL_W       = 12     # vertical cut-seal EPDM width (Yd), centered on the fixed↔swing cut
+HP_LATCH_H          = 70     # cam-latch stand-off bar / bridge tab / strike doubler height (Z)
+HP_LATCH_BAR_W      = 40     # stand-off bar width (Yd)
+HP_LATCH_TAB_IN     = 30     # bridge tab starts this far below the latch axis (Yd)
+HP_LATCH_STRIKE_IN  = 50     # strike doubler starts this far below the latch axis (Yd), runs to the box web
+HP_LATCH_HEAD_L     = 32     # 1619A74 head length (1.26in) — handle-side face → body
+HP_LATCH_HEAD_D     = 20     # 1619A74 head Ø
+HP_LATCH_SHANK_D    = 16     # 1619A74 shank Ø
+HP_LATCH_CAM_REACH  = 34     # cam reach below the axis (Yd)
+HP_LATCH_CAM_T      = 6      # cam plate thickness (X)
+HP_LATCH_ARM_L      = 44     # L-handle arm length (X), starting 10mm inside the head's outer face
+HP_LATCH_ARM_D      = 12     # L-handle arm Ø
+LT_FRAME_ANCHOR_PITCH = 300  # door-frame → container M10 anchor pitch up the stiles (mm)
+LT_BAY_EDGE_L_LEG   = 40     # bay side-wall edge L-angle leg (Al)
+LT_BAY_EDGE_L_T     = 3      # bay side-wall edge L-angle thickness
+LT_SIDE_SEAL_T      = 20     # drum side light-seal EPDM baffle thickness (X), centered on the drum axis
+LT_BRG_OD           = 130    # SKF 6215 drum bearing OD (Ø75 × Ø130 × 25)
+APRON_BASE_TOP      = LT_CAGE_BOT - 10          # 130 — pull-out apron fixed base top, 10mm under the swept cage bottom
+APRON_STRIP_T       = 18                        # 18mm exterior ply (apron base + strips + lip/B2 battens)
+APRON_CHAM          = APRON_STRIP_T             # 18 — 45° base↔strip chamfer across the thickness
+APRON_LIP_DROP      = 36     # lip batten B1 downstand below the corner leaf bottom (the strip-top register)
+APRON_LIP_LAP       = 54     # lip batten B1 flat lap up the leaf exterior face (2D detail; CSK screws)
+APRON_B2_GAP        = 4      # strip batten B2 top sits this far under the lip downstand bottom
+APRON_B2_H          = 46     # strip batten B2 height
+APRON_LATCH_W       = 22     # 1590A13 draw latch width (0.87in)
+APRON_LATCH_PRJ     = 13     # 1590A13 projection off the mounting face (0.50in)
+APRON_LATCH_BODY_H  = 46     # 1590A13 lever body length (Z)
+APRON_LATCH_KEEPER_H = 24    # 1590A13 keeper length (Z)
+APRON_LATCH_KEEPER_T = 3     # 1590A13 keeper plate thickness
+APRON_LATCH_GAP     = 2      # body / keeper stand-off from the joint they span
+APRON_LATCH_IN_STILE = 110   # latch inset from the strip's door-frame (outboard) end — keeps it off the end stile
+APRON_LATCH_IN_BAY  = 45     # latch inset from the strip's drum-bay (inboard) end
 # Right walkway (IBC end): the deck's INNER (tray-facing) edge is anchored to the tray module
 # (X4329); its OUTER edge lands on the shared COMBINED-CORNER-PLATE FACE (F1, 2026-08-18) —
 # RAIL_X_R − FP_CORNER_SEAT_PLATE_W/2 = 4574 — so the cantilever rectangle no longer overruns the
@@ -1911,7 +1987,7 @@ _CANT0 = _NX0 + CONTAINER_RIB_SPACING // 2             # first cantilever statio
 _SLIT_CX = (_NX0 + WALKWAY_RIGHT_X) // 2                # spray bar slit center X = 2454
 SPRAY_BEAM_X_L  = PROC_TRAY_X_L + 30                    # = 310mm — beam left end (30mm off the tray rim)
 SPRAY_BEAM_X_R  = 2 * _SLIT_CX - SPRAY_BEAM_X_L         # = 4598mm — beam right end, mirrors X_L about the slit CL (31mm off the tray rim) so the span is even
-SPRAY_BEAM_SPAN = SPRAY_BEAM_X_R - SPRAY_BEAM_X_L       # = 4288mm — even, so the CL ball joint and nozzle stations land on whole mm; spray beam runs the FULL tray width; nozzles span it end-to-end (90° down-jets clear the overhead grate)
+SPRAY_BEAM_SPAN = SPRAY_BEAM_X_R - SPRAY_BEAM_X_L       # = 4288mm — even, so the CL ball joint and nozzle stations land on whole mm; spray beam runs the FULL tray width; the jets span the manifold between the carriages (SPRAY_NOZZLE_X_L..X_R)
 # The widened section is its OWN grate panel, butted on the outer widened brackets: each width change lands ON a
 # bracket (2nd and 6th stations), carried by a transition bearing plate welded on that arm (rev 2026-12-11).
 WALKWAY_NEAR_WIDE_X_L = _CANT0 + CONTAINER_RIB_SPACING          # 1265 — left transition bracket
@@ -2020,7 +2096,7 @@ PROC_OPEN_AREA = (PROC_OPEN_X_R - PROC_OPEN_X_L) * (PROC_OPEN_YD_F - PROC_OPEN_Y
 # side-mounted on the beam's inboard face with the barbed 90° down-jets tapping it.
 # Ø32 acetal wheels keep the carriage low.  Beam-top-vs-walkway-arm clearance is
 # resolved by the Yd-only tray slope (see spray-tray-redesign-plan.md / Commit B).
-SPRAY_BAR_SPAN       = SPRAY_BEAM_SPAN  # nozzle span = full beam width (4,288mm); 90° down-jets fire down onto the print, so the overhead grate is no obstruction
+SPRAY_BAR_SPAN       = SPRAY_BEAM_SPAN  # beam span (4,288mm); the manifold + jets stop short of each carriage (SPRAY_MANIFOLD_X_L..X_R)
 SPRAY_BAR_BEAM_W     = 38.1        # beam footprint in Yd (mm) — 1½×1½×0.062in 304-SS SQUARE tube
 SPRAY_BAR_BEAM_H     = 38.1        # beam HEIGHT in Z (mm) — 1½in square; deep enough that the full-width 4,288mm span sags only ~11mm (L/395), flattened by ~12mm pre-camber
 SPRAY_BAR_BEAM       = SPRAY_BAR_BEAM_W   # legacy alias → the square section (38.1)
@@ -2049,7 +2125,6 @@ SPRAY_BAR_Z_BOT      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_BOT_RISE  # = 29mm
 SPRAY_BAR_Z_TOP      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_TOP_RISE  # = 67.1mm beam top @ low corner
 SPRAY_BAR_TRAVEL     = PROC_TRAY_D  # = 2200mm (Yd travel, near rim to far rim)
 SPRAY_BAR_NOZZLE_PITCH = 100       # nozzle center-to-center pitch along the beam (mm) — 90° down-jets: a 90° cone at the ~50mm nozzle height gives a ~100mm footprint, so 100mm pitch = edge-to-edge along-beam coverage (was 150 for 180° flat-fans)
-SPRAY_BAR_N_NOZZLES  = int(SPRAY_BEAM_SPAN // SPRAY_BAR_NOZZLE_PITCH) + 1  # = 43 @ 100mm (full 4,288mm beam width)
 SPRAY_BAR_HOSE_L     = 4000        # flexible hose length BV-06 to bar (mm) — reserved (spec; shopping-list ref)
 SPRAY_BAR_FEED_Z     = SPRAY_BAR_Z_BOT + SPRAY_BAR_BEAM_H // 2  # = 48mm — feed end cap center @ low corner
 SPRAY_BAR_SLIT_W     = 30          # walkway slit width for pole passage (mm)
@@ -2063,8 +2138,8 @@ SPRAY_JOINT_H, SPRAY_JOINT_STUD_D, SPRAY_JOINT_THREAD_L = 43.5, 10, 16
 SPRAY_JOINT_DOME_D, SPRAY_JOINT_BALL_Z = 24, 13                    # dome Ø · ball center above the flange bottom (scaled)
 # Wheel carriage (Sheet 5 arrangement): at each beam end two SEPARATE 6061 wings (a notched fork), one each side of
 # the beam, each carrying one wheel that pokes UP through a slot in its wing. The Ø10 axle runs in X BELOW the wing
-# and bears on its underside; two formed saddle straps (one each side of the wheel) cradle it, each bolted DOWN
-# through the wing by two M6 bolts straddling the axle (heads on the wing top, nyloc under the foot).
+# and bears on its underside; two formed saddle straps (one each side of the wheel) cradle it, each bolted UP
+# through the saddle foot and the wing by two M6 bolts straddling the axle (head under the foot, nyloc on the wing top).
 SPRAY_CARRIAGE_AXLE_D     = 10                                       # Ø10 × 60 304 SS clevis pin (spray-axle-pin)
 SPRAY_CARRIAGE_AXLE_L     = 60
 SPRAY_CARRIAGE_PLATE_T    = 4.76                                     # 3/16in 6061-T6 sheet as purchased (spray-al-plate)
@@ -2076,10 +2151,6 @@ SPRAY_CARRIAGE_PLATE_RISE = SPRAY_BAR_AXLE_RISE + SPRAY_CARRIAGE_AXLE_D // 2   #
 # walkway arms / right long beam (LEFT_WK_CANT_ARM_Z0), where a nut + bolt tail would not fit.
 SPRAY_CLAMP_PLATE_T  = 6.35    # 1/4in 304 flat bar, McMaster 8992K581 (0.250 ±0.010in)
 SPRAY_CLAMP_PLATE_W  = 38.1    # X along the beam = the 1-1/2in bar width as purchased (8992K581 +0.094/−0.031in)
-SPRAY_CLAMP_EDGE     = 9       # screw CL from the plate ends (Yd) and from the beam-end edge (X)
-SPRAY_CLAMP_BOLT_DY  = 26      # screw CL either side of the beam CL (Yd)
-SPRAY_CLAMP_BOLT_XP  = 20      # screw pitch along the beam (X): EDGE and EDGE+XP from the beam end
-SPRAY_CLAMP_PLATE_L  = 2 * (SPRAY_CLAMP_BOLT_DY + SPRAY_CLAMP_EDGE)  # = 70mm — plate cut length (Yd)
 SPRAY_CLAMP_SCREW_D  = 5       # M5×0.8
 SPRAY_CLAMP_HOLE_D   = 5.5     # M5 clearance — bottom plate, spacers, wing; the top plate is tapped M5
 SPRAY_CLAMP_HEAD_D   = 10      # M5 flat-head head Ø, 90° (eng-specs/92125A212 drawing)
@@ -2090,6 +2161,14 @@ SPRAY_CLAMP_GRIP     = 2 * SPRAY_CLAMP_PLATE_T + SPRAY_BAR_BEAM_H             # 
 SPRAY_CLAMP_TIP_BELOW = round(SPRAY_CLAMP_GRIP - SPRAY_CLAMP_CSK_RECESS - SPRAY_CLAMP_SCREW_L, 2)  # = 0.3mm — tip below the top-plate top
 SPRAY_CLAMP_ENGAGE   = round(SPRAY_CLAMP_PLATE_T - SPRAY_CLAMP_TIP_BELOW, 2)  # = 6.05mm of thread in the top plate (1.2d)
 SPRAY_CLAMP_SPACER_W = 12.7    # 1/2in square 6061-T6 bar as purchased — block footprint Yd × X, centered on its screw
+# The spacer blocks sit FLUSH with the clamp-plate edges: each screw is half a block (rounded to the half mm) in from
+# the plate's end and side edges, so the block centered on it reaches the plate edge (0.15mm shy nominally — inside
+# the bar's own width tolerance).
+SPRAY_CLAMP_EDGE     = math.ceil(SPRAY_CLAMP_SPACER_W)/2   # = 6.5mm — screw CL from the plate ends (Yd) and from the beam-end edge (X)
+SPRAY_CLAMP_BOLT_DY  = 26      # screw CL either side of the beam CL (Yd): the block's inner face 0.6mm off the beam face
+SPRAY_CLAMP_BOLT_XP  = round(SPRAY_CLAMP_PLATE_W - 2 * SPRAY_CLAMP_EDGE)   # = 25mm — screw pitch along the beam (X): EDGE and EDGE+XP from the beam end
+SPRAY_CLAMP_PLATE_L  = 2 * (SPRAY_CLAMP_BOLT_DY + SPRAY_CLAMP_EDGE)  # = 65mm — plate cut length (Yd)
+assert SPRAY_CLAMP_BOLT_DY - SPRAY_CLAMP_SPACER_W / 2 > SPRAY_BAR_BEAM_W / 2, "spacer block runs into the beam face"
 SPRAY_CLAMP_SPACER_LO_H = SPRAY_CARRIAGE_PLATE_RISE - SPRAY_BAR_BEAM_BOT_RISE      # = 12mm — beam bottom → wing underside
 SPRAY_CLAMP_SPACER_HI_H = math.floor(SPRAY_BAR_BEAM_H - SPRAY_CLAMP_SPACER_LO_H - SPRAY_CARRIAGE_PLATE_T)  # = 21mm — wing top → just under the beam top (faced to fit)
 SPRAY_CLAMP_N        = 4       # screws (and spacer pairs) per carriage
@@ -2104,6 +2183,7 @@ SPRAY_CARRIAGE_STRAP_RI   = SPRAY_CARRIAGE_AXLE_D / 2 + 1            # = 6mm —
 SPRAY_CARRIAGE_HOLE_D     = 6.6                                      # M6 clearance — saddle bolts (bolt-m6x20)
 SPRAY_CARRIAGE_BOLT_L     = 20                                       # M6×20 saddle bolt (bolt-m6x20)
 SPRAY_CARRIAGE_NUT_AF, SPRAY_CARRIAGE_NUT_H = 10, 6                  # M6 nyloc, 10mm A/F × 6mm (nut-m6-nyloc)
+SPRAY_CARRIAGE_BOLT_D, SPRAY_CARRIAGE_HEAD_H = 6, 4                 # M6 shank · hex head 4mm high, 10mm A/F (eng-specs/91287A137 drawing)
 SPRAY_CARRIAGE_SADDLE_DX  = 18.5                                     # saddle (bolt) CL from the wheel CL, X: hole 3.2mm clear of the slot, strap 2.15mm clear of the wheel face
 SPRAY_CARRIAGE_SADDLE_DY  = 16                                       # saddle bolt from the axle CL, Yd: the hole clears the strap's bend round the axle
 SPRAY_CARRIAGE_STRAP_FOOT = 23                                       # saddle foot end from the axle CL (Yd)
@@ -2112,6 +2192,78 @@ SPRAY_CARRIAGE_WING_L     = 104                                      # wing Yd
 SPRAY_CARRIAGE_WING_END   = 25                                       # wheel CL → wing outer end (Yd)
 SPRAY_CARRIAGE_WING_Y0    = SPRAY_BAR_WHEEL_SP // 2 + SPRAY_CARRIAGE_WING_END - SPRAY_CARRIAGE_WING_L  # = 21mm — wing inner edge from the beam CL (1.95mm off the beam face)
 SPRAY_CARRIAGE_WINGS      = 2                                        # per carriage (4 total, identical)
+
+# Side manifold extent + jet stations (Sheets 4, 9). The 3/4in LDPE manifold stops short of each carriage so it never
+# passes through a wing, spacer or clamp plate: its fold-back end (the fold apex) sits SPRAY_MANIFOLD_END_CLR inboard
+# of the wing's inboard edge. The fold-back tail + figure-8 clamp (spray-retainer-clips) occupy the first
+# SPRAY_MANIFOLD_FOLD_L of pipe; the end jets sit inboard of it. Jets are symmetric about the beam CL at the 100mm
+# pitch, an EVEN count so no jet lands on the center feed tee.
+SPRAY_MANIFOLD_END_CLR = 10                                          # carriage wing inboard edge → manifold fold apex (X)
+SPRAY_MANIFOLD_END_IN  = int(SPRAY_CARRIAGE_X_C + SPRAY_CARRIAGE_WING_W / 2 + SPRAY_MANIFOLD_END_CLR)  # = 56mm — beam end → fold apex
+SPRAY_MANIFOLD_X_L     = SPRAY_BEAM_X_L + SPRAY_MANIFOLD_END_IN      # = 366mm
+SPRAY_MANIFOLD_X_R     = SPRAY_BEAM_X_R - SPRAY_MANIFOLD_END_IN      # = 4542mm
+SPRAY_MANIFOLD_L       = SPRAY_MANIFOLD_X_R - SPRAY_MANIFOLD_X_L     # = 4176mm — apex to apex
+SPRAY_MANIFOLD_FOLD_L  = 25                                          # fold apex → figure-8 clamp (the doubled-back tail); est., DripDepot 1533 has no published drawing
+SPRAY_MANIFOLD_CLIP_T  = 6                                           # figure-8 clamp thickness along the pipe (est., same)
+SPRAY_MANIFOLD_TAIL    = SPRAY_MANIFOLD_FOLD_L + SPRAY_MANIFOLD_CLIP_T + 4   # = 35mm — fold apex → tail end (4mm through the clamp)
+SPRAY_MANIFOLD_CUT_L   = SPRAY_MANIFOLD_L + 2 * SPRAY_MANIFOLD_TAIL  # = 4246mm — LDPE cut length: apex to apex + both fold-back tails
+SPRAY_NOZZLE_TIP_D     = 13                                          # jet tip Ø (DIG 110B, est. — no drawing on file)
+SPRAY_NOZZLE_END_MIN   = math.ceil(SPRAY_MANIFOLD_FOLD_L + SPRAY_MANIFOLD_CLIP_T + SPRAY_NOZZLE_TIP_D / 2)  # = 38mm — fold apex → first jet CL: tip clear of the figure-8 clamp
+SPRAY_BAR_N_NOZZLES    = int((SPRAY_MANIFOLD_L - 2 * SPRAY_NOZZLE_END_MIN) // SPRAY_BAR_NOZZLE_PITCH) + 1   # = 42
+SPRAY_NOZZLE_X_L       = (SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2 - (SPRAY_BAR_N_NOZZLES - 1) * SPRAY_BAR_NOZZLE_PITCH // 2  # = 404mm
+SPRAY_NOZZLE_X_R       = SPRAY_NOZZLE_X_L + (SPRAY_BAR_N_NOZZLES - 1) * SPRAY_BAR_NOZZLE_PITCH                                    # = 4504mm
+SPRAY_NOZZLE_END_INSET = SPRAY_NOZZLE_X_L - SPRAY_MANIFOLD_X_L       # = 38mm — fold apex → end jet
+SPRAY_NOZZLE_EDGE_L    = FP_IMAGE_X_L - (SPRAY_NOZZLE_X_L - SPRAY_BAR_NOZZLE_PITCH // 2)   # = 21mm — left end-jet footprint past the muslin edge
+SPRAY_NOZZLE_EDGE_R    = (SPRAY_NOZZLE_X_R + SPRAY_BAR_NOZZLE_PITCH // 2) - FP_IMAGE_X_R   # = 45mm — right end-jet footprint past the muslin edge
+assert SPRAY_BAR_N_NOZZLES % 2 == 0, "odd jet count puts a jet on the center feed tee"
+assert SPRAY_NOZZLE_END_INSET >= SPRAY_NOZZLE_END_MIN
+assert SPRAY_NOZZLE_EDGE_L >= 0 and SPRAY_NOZZLE_EDGE_R >= 0, "end jets no longer cover the muslin edges"
+# Manifold ties (Sheets 2, 4, 9): UV-black nylon cable ties round the beam + manifold, each at a mid-gap between two jets.
+# The first pair sits one jet pitch either side of the CL (clear of the feed tee + ball-joint flange), then every
+# SPRAY_MANIFOLD_TIE_PITCH out to the end jets. Head on the beam's outboard (-Yd) face, clear of the jets and the tray.
+SPRAY_MANIFOLD_TIE_PITCH = 300
+SPRAY_MANIFOLD_TIE_X0    = SPRAY_BAR_NOZZLE_PITCH                    # = 100mm — first tie off the beam CL
+SPRAY_MANIFOLD_TIES_SIDE = int(((SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2 - SPRAY_MANIFOLD_TIE_X0 - SPRAY_NOZZLE_X_L)
+                               // SPRAY_MANIFOLD_TIE_PITCH) + 1     # = 7 per side
+SPRAY_MANIFOLD_TIES      = 2 * SPRAY_MANIFOLD_TIES_SIDE              # = 14
+SPRAY_MANIFOLD_TIE_W, SPRAY_MANIFOLD_TIE_T = 4.8, 1.3                # band width × thickness (est. — tie SKU pending)
+SPRAY_MANIFOLD_TIE_L     = 280                                       # 11in tie: the loop round beam + manifold is SPRAY_MANIFOLD_TIE_LOOP
+assert SPRAY_MANIFOLD_TIE_PITCH % SPRAY_BAR_NOZZLE_PITCH == 0, "ties must land mid-gap between jets"
+
+
+def spray_manifold_tie_xs():
+    """X of every manifold tie, left to right (symmetric about the beam CL)."""
+    cl = (SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2
+    side = [SPRAY_MANIFOLD_TIE_X0 + k * SPRAY_MANIFOLD_TIE_PITCH for k in range(SPRAY_MANIFOLD_TIES_SIDE)]
+    return sorted([cl - d for d in side] + [cl + d for d in side])
+
+
+def spray_tie_loop(cy_beam, z_beam_bot, t=0.0):
+    """Section (Yd, Z) path of one manifold tie, a closed hull round the square beam (CL at Yd cy_beam, bottom at
+    z_beam_bot) and the manifold on its +Yd face, offset outward by t. Shared by the 3D model and the 2D sections."""
+    h, r = SPRAY_BAR_BEAM_H, SPRAY_BAR_POLY_OD / 2 + t
+    y0, y1, z0, z1 = cy_beam - SPRAY_BAR_BEAM_W / 2 - t, cy_beam + SPRAY_BAR_BEAM_W / 2, z_beam_bot - t, z_beam_bot + h + t
+    pcy, pcz = cy_beam + SPRAY_BAR_BEAM_W / 2 + SPRAY_BAR_POLY_OD / 2, z_beam_bot + h / 2
+    d = math.hypot(pcy - y1, z1 - pcz)
+    a_t = math.atan2(z1 - pcz, y1 - pcy) - math.acos(r / d)          # upper tangent point angle on the manifold
+    arc = [(pcy + r * math.cos(a_t - (2 * a_t) * i / 12), pcz + r * math.sin(a_t - (2 * a_t) * i / 12)) for i in range(13)]
+    return [(y0, z0), (y0, z1), (y1, z1)] + arc + [(y1, z0)]
+
+
+SPRAY_MANIFOLD_TIE_LOOP = round(sum(math.dist(a, b) for a, b in zip(spray_tie_loop(0, 0), spray_tie_loop(0, 0)[1:] + spray_tie_loop(0, 0)[:1])))   # = 181mm
+# Center feed (Sheet 7): the manifold is cut at the beam CL and the 3/4×3/4×1/2in reducing barbed tee (spray-brass-barb)
+# spliced in, its 1/2in branch pointing +Yd, level with the manifold. A short stub of the 1/2in braided supply hose
+# joins it to a 1/2in × 1/2in 90° barbed elbow (spray-feed-elbow) that turns the supply hose coming DOWN into the
+# branch. No drawing is on file for either fitting — the body sizes below are estimates (confirm at fit-up).
+SPRAY_FEED_HOSE_OD, SPRAY_FEED_HOSE_ID = 19.05, 12.7                 # 1/2in ID × 3/4in OD braided PVC (spray-braided-hose, UDP T12006003)
+SPRAY_FEED_TEE_L, SPRAY_FEED_TEE_D = 64, 30                          # tee run length × body Ø (est.)
+SPRAY_FEED_TEE_BRANCH  = 36                                          # manifold CL → 1/2in branch barb tip (est.)
+SPRAY_FEED_BARB_IN     = 18                                          # hose pushed over each 1/2in barb
+SPRAY_FEED_STUB_L      = 40                                          # 1/2in hose stub, tee branch → elbow (cut from spray-braided-hose)
+SPRAY_FEED_ELBOW_LEG   = 30                                          # elbow corner → barb tip, each leg (est.)
+SPRAY_FEED_ELBOW_D     = 16                                          # elbow body Ø (est.)
+SPRAY_FEED_ELBOW_Y     = SPRAY_FEED_TEE_BRANCH - 2 * SPRAY_FEED_BARB_IN + SPRAY_FEED_STUB_L + SPRAY_FEED_ELBOW_LEG   # = 70mm — manifold CL → elbow corner (Yd)
+assert SPRAY_FEED_TEE_L / 2 < SPRAY_BAR_NOZZLE_PITCH / 2 - 4, "feed tee runs into the two center jets"
 
 
 def spray_saddle_profile(cy, cz, plate_z):

@@ -10,10 +10,12 @@ close. Stops at the first problem; never commits (commit the listed .skp + depen
     python3 src/models/resend_models.py --stale            # every model manifest.py --check flags
     python3 src/models/resend_models.py walkway water      # just these
     python3 src/models/resend_models.py --stale --dry-run  # print the plan, touch nothing
-    flags: --no-push (skip Sketchfab)  --keep-open (leave each doc open)
+    flags: --no-push (skip Sketchfab)  --close (close each doc after it's pushed; default leaves them open)
 
 SET-UP (once): close every SketchUp doc, then File > New — that blank doc is the ANCHOR that keeps a doc active
-between models. Don't use SketchUp while this runs (it brings SketchUp to the front to move focus).
+between models. Don't use SketchUp while this runs (it brings SketchUp to the front to move focus). By default every
+re-sent doc stays OPEN (the next one opens while it is still active): a close hands focus on only some of the time,
+and with no active doc the next open would crash SketchUp. Close them yourself afterwards.
 
 Why it is shaped this way (SketchUp 26, macOS — 2026-12-14 PoC):
 - open_file only takes focus once SketchUp is the frontmost app → `osascript … activate` after each open/close.
@@ -148,9 +150,21 @@ def preflight(names):
     return a
 
 
+def park_backup(name):
+    """SketchUp's own `<name>~.skp` backup (git-ignored, rewritten on every save) makes it ask on open whether to use
+    the 'newer' copy — a modal prompt that stalls the run. Move it aside (never delete) before opening."""
+    import shutil, tempfile
+    bak = os.path.join(ROOT, "models", f"{name}~.skp")
+    if os.path.exists(bak):
+        dst = os.path.join(tempfile.gettempdir(), "tbs-skp-backups")
+        os.makedirs(dst, exist_ok=True)
+        shutil.move(bak, os.path.join(dst, f"{name}~{int(time.time())}.skp"))
+
+
 def resend(name, push=True, keep_open=False, done=None):
     entry = deps.ENTRIES[name]
     say(f"── {name}")
+    park_backup(name)
     if active() is None:
         raise Abort("no active doc before open (would crash SketchUp) — the anchor was closed?")
     st = act(f"Sketchup.open_file({skp(name)!r}, with_status: true)")
@@ -216,7 +230,7 @@ def main():
         anchor = preflight(names)
         say(f"anchor doc: '{anchor[0] or 'untitled'}'")
         for i, n in enumerate(names):                       # the LAST model stays open: never end a run with no active doc
-            resend(n, push="--no-push" not in sys.argv, keep_open="--keep-open" in sys.argv or i == len(names) - 1, done=done)
+            resend(n, push="--no-push" not in sys.argv, keep_open="--close" not in sys.argv or i == len(names) - 1, done=done)
     except (Abort, SketchupError) as e:
         say(f"\n✗ STOPPED: {e}")
     say(f"\ndone ({len(done)}/{len(names)}): {', '.join(done) or '-'}")

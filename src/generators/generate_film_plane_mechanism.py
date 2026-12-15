@@ -852,7 +852,7 @@ def sheet_e3():
 
     ax.text(W/2, H+255, "VIEW A — SIDE ELEVATION  (TILT)",
             color=WHITE, fontsize=9, ha="center", fontweight="bold", **FONT)
-    ax.text(W/2, H+215, "Section through centerline  ·  vertical bridge = Z cross-slide (304 flat bar + UHMW pads; gib preload holds gravity, absorbs tilt foreshorten)  ·  slide-and-clamp, moved in coordinated pairs (rigid plane)",
+    ax.text(W/2, H+215, "Section through centerline · vertical bridge = Z cross-slide (304 flat bar + UHMW pads; gib preload holds gravity, absorbs tilt foreshorten) · slide-and-clamp, moved in coordinated pairs (rigid plane)",
             color=DIM, fontsize=6.5, ha="center", **FONT)
 
     # ── RIGHT PANEL: PLAN CROSS-SECTION — SWING ───────────────────────────────
@@ -902,6 +902,13 @@ def sheet_e3():
         ("Swing 28°", 28.0, C_T3,   ":"),
     ]
 
+    LBL_BG = dict(
+        boxstyle="round,pad=0.3",
+        facecolor="white",
+        edgecolor="none",   # set to "#1A1A1A" for a visible border
+        alpha=1.0,          # fully opaque so it masks what's under it
+    )
+
     for i, (name, sdeg, col, ls) in enumerate(swing_configs):
         lw = 2.4 if i == 0 else 1.9
         alpha = 1.0 if i == 0 else 0.85
@@ -926,10 +933,10 @@ def sheet_e3():
                              alpha=0.8, zorder=zord))
             ma = np.radians(sdeg/2)
             ax.text(CX_PLANE + (arc_r+45)*np.cos(ma), D_CTR + (arc_r+45)*np.sin(ma),
-                    f"{sdeg:.0f}°", color=col, fontsize=7, ha="center",
+                    f"{sdeg:.0f}°", color=col, fontsize=7, bbox = LBL_BG, ha="center",
                     va="center", **FONT, zorder=zord+2)
-        ax.text(L/2, (d_L + d_R)/2 + 90, name, color=col, fontsize=6.5,
-                ha="center", **FONT, zorder=zord+2)
+        ax.text(L/2, (d_L + d_R)/2 + 250, name, color=col, fontsize=6.5,
+                ha="center", **FONT, zorder=zord+2, bbox = LBL_BG)
 
     draw_dim_h(ax, 0, L, W+180, f"INTERIOR LENGTH  {L}mm",
                offset=15, color=DIM, fs=7, font=FONT)
@@ -938,9 +945,9 @@ def sheet_e3():
     draw_dim_v(ax, RAIL_X_L - 120, D_NEAR, D_FAR,
                f"RAIL\nTRAVEL\n{D_FAR-D_NEAR}mm", offset=400, color=RAIL, fs=6.5, font=FONT)
 
-    ax.text(L/2, W+455, "VIEW B — CEILING CROSS-SECTION  (SWING)",
+    ax.text(L/2, W+600, "VIEW B — CEILING CROSS-SECTION  (SWING)",
             color=WHITE, fontsize=9, ha="center", fontweight="bold", **FONT)
-    ax.text(L/2, W+375, "Section at ceiling height  ·  horizontal bridge = X cross-slide (304 flat bar + UHMW pads; floats then lever-locks, absorbs swing foreshorten)  ·  left/right slide-and-clamp as pairs (rigid single-axis swing)",
+    ax.text(L/2, W+375, "Section at ceiling height · horizontal bridge = X cross-slide (304 flat bar + UHMW pads; floats then lever-locks, absorbs swing foreshorten)\n· left/right slide-and-clamp as pairs (rigid single-axis swing)",
             color=DIM, fontsize=6.5, ha="center", **FONT)
 
     # Combined title

@@ -33,7 +33,7 @@ from tbs_constants import LT_PASSAGE_W, C_LT_DRUM, WALKWAY_H, WALKWAY_GRATE_T, W
 from tbs_title_block import title_block
 import tbs_drawing
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock
-from tbs_constants import LT_DRUM_CLEAR_H, LT_OPERATOR_H, LT_OPERATOR_HEADROOM
+from tbs_constants import LT_DRUM_CLEAR_H, LT_OPERATOR_H, LT_OPERATOR_HEADROOM, LT_CAP_TOP_T, LT_CAP_BOT_T, PANEL_FLOOR_GAP
 from tbs_constants import LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_W, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, DUCT_HEIGHT
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_STANDOFF, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T, HP_LATCH_SLOT
 from tbs_constants import (DIAGRAM_DPI, FONT, BG,
@@ -855,12 +855,12 @@ def sheet3():
 
     # Height positions (vertical axis in this view)
     H_FLOOR    = 0
-    H_BRG_BOT  = 100          # lower bearing base
-    H_BRG_HT   = 45           # bearing housing height
-    H_DRUM_BOT = H_BRG_BOT + H_BRG_HT   # = 145mm (drum body starts)
-    H_DRUM_TOP = H_DRUM_BOT + (DRUM_H - 2 * H_BRG_HT)  # = 145 + 2010 = 2155mm
-    H_BRG_TOP  = H_DRUM_TOP + H_BRG_HT  # = 2200mm (100 base + 2100 drum)
-    H_HANDLE   = H_BRG_BOT + DRUM_H * 0.45  # handle height = ~1000mm
+    H_CAP_BOT  = PANEL_FLOOR_GAP                 # bottom-cap underside (the drum sill)
+    H_DRUM_BOT = H_CAP_BOT + LT_CAP_BOT_T        # drum floor = bottom-cap top face
+    H_DRUM_TOP = DRUM_H_LT - LT_CAP_TOP_T        # top-cap underside
+    H_BRG_TOP  = DRUM_H_LT                       # top-cap top face
+    assert H_DRUM_TOP - H_DRUM_BOT == LT_DRUM_CLEAR_H
+    H_HANDLE   = 900                             # interior handle height AFF (hinged-panel report §3)
 
     # ── Data range → figure size ──────────────────────────────────────────────
     PAD_L, PAD_R = 300, 2100  # depth-axis margins (right margin holds Details B/C + their
@@ -1003,21 +1003,11 @@ def sheet3():
             ha="center", va="top", fontsize=5.5, color="#1763C8",
             fontweight="bold", **FONT, zorder=15)
 
-    # ── Lower bearing housing ─────────────────────────────────────────────────
-    ax.add_patch(plt.Rectangle((D_DEPTH_L - 35, H_BRG_BOT),
-                                DRUM_D + 70, H_BRG_HT,
-                                fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=6))
-    ax.text(D_CX_DEPTH, H_BRG_BOT + H_BRG_HT / 2,
-            "SKF 6215  LOWER BEARING", ha="center", va="center",
-            fontsize=5.5, color=C_OUT, **FONT, zorder=15)
-
-    # ── Upper bearing housing ─────────────────────────────────────────────────
-    ax.add_patch(plt.Rectangle((D_DEPTH_L - 35, H_DRUM_TOP),
-                                DRUM_D + 70, H_BRG_HT,
-                                fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=6))
-    ax.text(D_CX_DEPTH, H_DRUM_TOP + H_BRG_HT / 2,
-            "SKF 6215  UPPER BEARING", ha="center", va="center",
-            fontsize=5.5, color=C_OUT, **FONT, zorder=15)
+    # ── Bottom + top caps (8mm 6061 Al; the SKF 6215 hubs sit below / above them) ──
+    for z0, t, lbl, dz, va in ((H_CAP_BOT, LT_CAP_BOT_T, "BOTTOM CAP 8mm Al — SKF 6215 lower hub below", -25, "top"),
+                               (H_DRUM_TOP, LT_CAP_TOP_T, "TOP CAP 8mm Al — SKF 6215 upper hub above", 25 + LT_CAP_TOP_T, "bottom")):
+        ax.add_patch(plt.Rectangle((D_DEPTH_L, z0), DRUM_D, t, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=6))
+        ax.text(D_DEPTH_L + 20, z0 + dz, lbl, ha="left", va=va, fontsize=5.5, color=C_OUT, **FONT, zorder=15)
 
     # ── Drum body (tall rectangle, depth D_DEPTH_L→D_DEPTH_R, H_DRUM_BOT→H_DRUM_TOP)
     # This is the key visual: a tall vertical rectangle showing the drum is vertical
@@ -1056,8 +1046,8 @@ def sheet3():
     HEAD_R   = 80     # head circle radius
     # Place person inside drum toward the interior wall, clear of centerline text
     PERSON_X = D_DEPTH_R - 130
-    P_FOOT   = H_DRUM_BOT          # feet on drum floor (145mm above container floor)
-    P_HEAD   = P_FOOT + PERSON_H   # head top = 145 + 1780 = 1925mm
+    P_FOOT   = H_DRUM_BOT          # feet on the bottom cap
+    P_HEAD   = P_FOOT + PERSON_H   # top of the head
 
     # Drum floor level indicator (thin horizontal line across drum base)
     ax.plot([D_DEPTH_L, D_DEPTH_R], [H_DRUM_BOT, H_DRUM_BOT],
@@ -1068,16 +1058,16 @@ def sheet3():
           f"{fmt_mm(H_DRUM_BOT)}\nDRUM\nFLOOR", offset=-100, fs=6, right=True, font=FONT)
 
     # Person body (line) and head (circle) — blue tones
-    ax.plot([PERSON_X, PERSON_X], [P_FOOT, P_HEAD],
+    ax.plot([PERSON_X, PERSON_X], [P_FOOT, P_HEAD - 2 * HEAD_R],
             color="#2060A0", lw=3.0, zorder=8, solid_capstyle="round")
-    ax.add_patch(plt.Circle((PERSON_X, P_HEAD + HEAD_R), HEAD_R,
+    ax.add_patch(plt.Circle((PERSON_X, P_HEAD - HEAD_R), HEAD_R,
                              fc="#70A8D8", ec="#1A4D80", lw=1.0, zorder=8))
 
     # Headroom gap: person head top → drum body ceiling
     drum_body_h    = H_DRUM_TOP - H_DRUM_BOT
-    headroom_1780  = drum_body_h - PERSON_H
+    headroom_1780  = LT_OPERATOR_HEADROOM
     GAP_X = PERSON_X
-    draw_dim_v(ax, GAP_X, P_HEAD + 2 * HEAD_R, H_DRUM_TOP, f"{fmt_mm(headroom_1780)}\nHEADROOM",
+    draw_dim_v(ax, GAP_X, P_HEAD, H_DRUM_TOP, f"{fmt_mm(headroom_1780)}\nHEADROOM",
                offset=90, fs=6, right=False, perpendicular=True, color="#20A020", font=FONT)
 
     # Label alongside person
@@ -1131,11 +1121,11 @@ def sheet3():
 
     # Drum height
     draw_dim_v(ax, DIM_R, H_DRUM_BOT, H_DRUM_TOP,
-          f"{fmt_mm(DRUM_H)} DRUM HEIGHT\n(CLEAR WALKING HEIGHT)", offset=30, fs=7, right=True, font=FONT)
+          f"{fmt_mm(LT_DRUM_CLEAR_H)} CLEAR WALKING HEIGHT\n(cap to cap)", offset=30, fs=7, right=True, font=FONT)
 
     # Drum diameter (horizontal) — placed below top bearing to avoid CL label clash
     draw_dim_h(ax, D_DEPTH_L, D_DEPTH_R, H_DRUM_TOP + 180,
-          f"{fmt_dia(DRUM_D)}mm DRUM DIAMETER", offset=15, fs=7, font=FONT)
+          f"{fmt_dia(DRUM_D)} HOUSING", offset=15, fs=7, font=FONT)
     # Panel thickness (horizontal) — offset above bearing top
     draw_dim_h(ax, Y0_W, Y1_PL2, H_BRG_TOP + 295,
           f"{fmt_mm(PT)} PANEL", offset=15, fs=6.5, font=FONT)
@@ -1146,9 +1136,6 @@ def sheet3():
     draw_dim_h(ax, D_DEPTH_L, Y0_W, H_FLOOR + 40,
           f"{fmt_mm(abs(D_DEPTH_L))} EXT. OVERHANG", offset=15, fs=6, font=FONT)
 
-    # Interior overhang (horizontal) — below floor rail
-    draw_dim_h(ax, Y1_PL2, D_DEPTH_R, H_FLOOR + 40,
-          f"{fmt_mm(D_DEPTH_R - Y1_PL2)} INT. OVERHANG", offset=15, fs=6, font=FONT)
 
     # Vertical dimension arrow: container floor → handle bottom
     HANDLE_DIM_X = D_DEPTH_L - 100

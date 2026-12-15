@@ -244,7 +244,7 @@ Shop drawings for every fabricated part: cut lengths, profiles, hole coordinates
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| F1 | Corner assembly | Exploded build sequence and the full corner fastener schedule |
+| F1 | Corner assembly | Corner build sequence and the full corner fastener schedule |
 | F2 | Depth rail | 3×1½" 6061-T6 U-channel (Grainger 795M51) cut list — 6 pieces from 4 sticks — with the dowel, tapped and countersunk holes |
 | F3 | Acetal skate | Tapped Ø10 axles (M6 flat-head flush in the plate, circlip on the free end) and the 6061 carriage-plate hole coordinates |
 | F4 | Cross-slide parts | Z (tilt) and X (swing) 304 flat bars, brass gib, UHMW pads, J1 spacer |
@@ -257,7 +257,7 @@ Shop drawings for every fabricated part: cut lengths, profiles, hole coordinates
 | F11 | BR combined corner plate | Plate, walkway shelf + upstand, tapped BR rail seat, exterior plate |
 | F12 | Corner clevis U | 36mm ring of 2×2×0.18in 304 tube with one wall cut off — bolt hole and base screws |
 
-![Sheet F1 — Corner assembly (exploded) + fastener schedule](assets/film-plane-f1.png)
+![Sheet F1 — Corner build sequence + fastener schedule](assets/film-plane-f1.png)
 
 ![Sheet F2 — Depth rail: 3×1½" 6061-T6 U-channel cut list (6 pieces) + dowel, tapped and countersunk holes](assets/film-plane-f2.png)
 

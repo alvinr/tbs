@@ -699,7 +699,7 @@ def draw_sheet2():
              ha="center", va="top", fontsize=7, color="#2E7D32")
     for sgn, nm in ((-1, "A"), (1, "B")):
         ax2.text(tray_mid_x + sgn * PROC_TRAY_W / 4, tray_mid_y,
-                 f"PANEL {nm}\n{fmt_num(PROC_TRAY_W / 2)} × {fmt_mm(PROC_TRAY_D)}", ha="center", va="center",
+                 f"PANEL {nm}\n{fmt_num(PROC_TRAY_W / 2)} (REF) × {fmt_mm(PROC_TRAY_D)}", ha="center", va="center",
                  fontsize=6, color="#388E3C")
 
     # Spray bar — a full-width beam that slides in Yd over the tray depth (single center feed)
@@ -891,7 +891,7 @@ def draw_sheet3():
 
     # Near-rim gutter X-slope annotation
     ax3.text((PROC_TRAY_W * 0.5), (PROC_TRAY_D * 0.10),
-             f"NEAR-RIM GUTTER 1:200 → center pickup\n(~{round(gutter_fall)}mm fall over {fmt_mm(PROC_TRAY_W/2)} each side)",
+             f"NEAR-RIM GUTTER 1:200 → center pickup\n(~{round(gutter_fall)}mm fall over {fmt_mm(PROC_TRAY_W/2)} REF each side)",
              ha="center", va="center", fontsize=6.5, color="#0D47A1",
              bbox=dict(fc="white", ec="#0D47A1", lw=0.8, pad=2, alpha=0.9),
              zorder=8)

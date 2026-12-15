@@ -428,6 +428,282 @@ def sheet_e1():
     plt.close(fig)
     print(f"  → {DIAGRAMS_DIR}/film-plane-e1.png")
 
+def sheet_e2():
+    fig, ax = plt.subplots(figsize=(16, 10))
+    fig.patch.set_facecolor(BG)
+    ax.set_facecolor(BG)
+    ax.axis("off")
+
+    # True-scale coordinates (mm) — front elevation, aspect equal (container, rails,
+    # frame all at real mm; corner mechanisms drawn to size — small at this scale)
+    # X = container width (0=left wall, L=5893=right wall)
+    # Z = height (0=floor, H=2388=ceiling)
+    FW = L       # frame width extent for drawing
+    FH = H       # frame height extent
+
+    PAD_X = 1100
+    PAD_Z = 550
+    ax.set_xlim(-PAD_X, FW + PAD_X)
+    ax.set_ylim(-PAD_Z, FH + PAD_Z)
+    ax.set_aspect("equal")
+
+    # ── Container outline (section cut) ───────────────────────────────────────
+    wall_t = 40
+    # Floor
+    ax.add_patch(Rectangle((-wall_t, -wall_t), FW + 2 * wall_t, wall_t,
+                            fc=STRUCT, ec=WHITE, lw=1.5, zorder=3))
+    ax.text(FW / 2, -wall_t / 2, "CONTAINER FLOOR",
+            color=BG, fontsize=6, ha="center", va="center", **FONT, zorder=4)
+    # Ceiling
+    ax.add_patch(Rectangle((-wall_t, FH), FW + 2 * wall_t, wall_t,
+                            fc=STRUCT, ec=WHITE, lw=1.5, zorder=3))
+    ax.text(FW / 2, FH + wall_t / 2, "CONTAINER CEILING",
+            color=BG, fontsize=5, ha="center", va="center", **FONT, zorder=4)
+    # Left wall
+    ax.add_patch(Rectangle((-wall_t, -wall_t), wall_t, FH + 2 * wall_t,
+                            fc=STRUCT, ec=WHITE, lw=1.5, zorder=3))
+    # Right wall
+    ax.add_patch(Rectangle((FW, -wall_t), wall_t, FH + 2 * wall_t,
+                            fc=STRUCT, ec=WHITE, lw=1.5, zorder=3))
+
+    # Interior fill
+    ax.add_patch(Rectangle((0, 0), FW, FH, fc=GRID, ec="none", zorder=2))
+
+    # ── Rail positions (X coords in this elevation = RAIL_X_L, RAIL_X_R) ─────
+    # 3×1.5" 6061 Al U-channel seen END-ON (it runs into the page along the optical axis):
+    # its cross-section is 76mm (3") wide × 38mm (1.5") tall — drawn to scale.
+    rail_len = 76     # rail cross-section width (3")
+    rail_h = 38       # rail cross-section height (1.5")
+
+    # Ceiling rails
+    for rx, label in [(RAIL_X_L, "LEFT"), (RAIL_X_R, "RIGHT")]:
+        ax.add_patch(Rectangle((rx - rail_len / 2, FH - rail_h), rail_len, rail_h,
+                                fc=RAIL, ec=WHITE, lw=1.2, zorder=5))
+        ldr_x = rx - 350 if label == "LEFT" else rx + 350
+        ldr_ha = "right" if label == "LEFT" else "left"
+        leader(ax, rx, FH - rail_h / 2, ldr_x, FH + 120,
+               f"CEIL RAIL — {label}", color=RAIL, ha=ldr_ha, fs=6, font=FONT)
+
+    # Floor rails
+    for rx, label in [(RAIL_X_L, "LEFT"), (RAIL_X_R, "RIGHT")]:
+        ax.add_patch(Rectangle((rx - rail_len / 2, 0), rail_len, rail_h,
+                                fc=RAIL, ec=WHITE, lw=1.2, zorder=5))
+        ldr_x = rx - 350 if label == "LEFT" else rx + 350
+        ldr_ha = "right" if label == "LEFT" else "left"
+        leader(ax, rx, rail_h / 2, ldr_x, -120,
+               f"FLOOR RAIL — {label}", color=RAIL, ha=ldr_ha, fs=6, font=FONT)
+
+    # ── Corner slide-and-clamp carriages + rail brakes ────────────────────────
+    # Each corner = a 4-wheel acetal skate (the long depth rail runs into
+    # the page, so it reads end-on as a block). Three corners carry a rail brake
+    # (BL/BR toggle, TR knob; TL none). No leadscrews — push to position, then lock.
+    carr_w = 110      # acetal-skate carriage plate width (to scale)
+    carr_h = 60       # skate carriage height (to scale — fits the true rail↔frame gap)
+    x_mid = (RAIL_X_L + RAIL_X_R) / 2
+
+    corners = [
+        ("TL", RAIL_X_L, FH, "top",    "A"),
+        ("TR", RAIL_X_R, FH, "top",    "B"),
+        ("BL", RAIL_X_L, 0,  "bottom", "C"),
+        ("BR", RAIL_X_R, 0,  "bottom", "D"),
+    ]
+
+    for label, cx, rail_z, pos, cl_id in corners:
+        cy = (rail_z - rail_h - carr_h) if pos == "top" else rail_h
+        # depth-slide carriage (seen end-on)
+        ax.add_patch(Rectangle((cx - carr_w / 2, cy), carr_w, carr_h,
+                                fc=MECH, ec=WHITE, lw=1.2, zorder=6))
+        # rail brake on the outboard face — pivot + handle pointing away
+        # from the frame (left carriages → left, right carriages → right); TL has none
+        side = -1 if cx < x_mid else 1
+        cam_cx = cx + side * carr_w / 2
+        cam_cy = cy + carr_h / 2
+        if label == "TL":
+            ax.text(cx, cy + carr_h / 2, label, color=BG, fontsize=7, ha="center", va="center", fontweight="bold", **FONT, zorder=9)
+            continue
+        ax.add_patch(Circle((cam_cx, cam_cy), 7, fc=C_T3, ec=WHITE, lw=0.9, zorder=8))
+        ax.plot([cam_cx, cam_cx + side * 55], [cam_cy, cam_cy + 48],
+                color=C_T3, lw=2.4, solid_capstyle="round", zorder=8)
+        ax.text(cam_cx + side * 60, cam_cy + 55, ("KNOB BRAKE " if label == "TR" else "TOGGLE BRAKE ") + cl_id,
+                color=DIM, fontsize=5.5, ha="left" if side > 0 else "right",
+                va="center", **FONT, zorder=8)
+        # Corner label inside carriage block
+        ax.text(cx, cy + carr_h / 2, label, color=BG, fontsize=7,
+                ha="center", va="center", fontweight="bold", **FONT, zorder=7)
+
+    # ── Film plane frame ──────────────────────────────────────────────────────
+    fp_left, fp_right = FP_FRAME_X_L, FP_FRAME_X_R   # film-frame edges (inboard of the rails by the corner clearance)
+    fp_bot, fp_top = FP_FRAME_Z0, FP_FRAME_Z1
+    frame_t = FP_ANGLE_LEG         # 2×2 angle leg = 50.8mm (to scale)
+
+    # Frame outline (thick rectangle)
+    frame_style = dict(fc="none", ec=C_FLAT, lw=2.8, zorder=8, linestyle="-")
+    ax.add_patch(Rectangle((fp_left, fp_bot), fp_right - fp_left, fp_top - fp_bot,
+                            **frame_style))
+
+    # Frame member fill (thin strips along edges)
+    for rect_args in [
+        (fp_left, fp_bot, fp_right - fp_left, frame_t),               # bottom
+        (fp_left, fp_top - frame_t, fp_right - fp_left, frame_t),     # top
+        (fp_left, fp_bot, frame_t, fp_top - fp_bot),                  # left
+        (fp_right - frame_t, fp_bot, frame_t, fp_top - fp_bot),       # right
+    ]:
+        ax.add_patch(Rectangle(rect_args[:2], rect_args[2], rect_args[3],
+                                fc=STRUCT2, ec="none", lw=0, zorder=7, alpha=0.5))
+
+    # ── Rail end seats (front elevation) ─────────────────────
+    # A saddle back-plate at each of the 4 rail-end corners (near + far walls project
+    # to the same X-Z here). Replaces the retired demountable brace cage.
+    draw_brace_portal(ax, STRUCT, lw=1.4, alpha=0.55, z=4)
+    # Point to the bottom-left saddle and place the text INSIDE the frame's open
+    # lower-left quadrant — the margins (left: INTERIOR HEIGHT dim, bottom: width
+    # dims + title block) are all crowded.
+    leader(ax, RAIL_X_L, BRACE_Z_BOT,
+           RAIL_X_L + 620, BRACE_Z_BOT + 520,
+           "RAIL END SEATS — RIGHT rails fixed wall-to-wall;\nLEFT rails = transport drop-in (Sheet E7)",
+           color=STRUCT, ha="left", fs=6, font=FONT)
+
+    joint_r = 9.5     # corner joint marker (detail on Sheets E5–E6)
+    joint_positions = [
+        (fp_left, fp_top),    # TL
+        (fp_right, fp_top),   # TR
+        (fp_left, fp_bot),    # BL
+        (fp_right, fp_bot),   # BR
+    ]
+    for bx, bz in joint_positions:
+        ax.add_patch(Circle((bx, bz), joint_r, fc=STRUCT2, ec=WHITE,
+                            lw=1.0, zorder=9))
+        # crossed pins (the two joint axes)
+        ax.plot([bx - joint_r*0.8, bx + joint_r*0.8], [bz, bz],
+                color=C_T2, lw=1.6, zorder=10, solid_capstyle="round")
+        ax.plot([bx, bx], [bz - joint_r*0.8, bz + joint_r*0.8],
+                color=MECH, lw=1.6, zorder=10, solid_capstyle="round")
+        ax.add_patch(Circle((bx, bz), joint_r * 0.3, fc=BG, ec=WHITE,
+                            lw=0.8, zorder=11))
+
+    # ── Central label ─────────────────────────────────────────────────────────
+    fp_cx = (fp_left + fp_right) / 2
+    fp_cz = (fp_bot + fp_top) / 2
+    ax.text(fp_cx, fp_cz + 80, "FILM PLANE FRAME",
+            color=C_FLAT, fontsize=10, ha="center", va="center",
+            fontweight="bold", **FONT, zorder=11)
+    ax.text(fp_cx, fp_cz,
+            f"{FP_FRAME_W}mm wide  ×  {FP_FRAME_H}mm tall",
+            color=C_FLAT, fontsize=7.5, ha="center", va="center", **FONT, zorder=11)
+    ax.text(fp_cx, fp_cz - 80,
+            "ROD END + X-Z cross-slides each corner",
+            color=MECH, fontsize=7, ha="center", va="center", **FONT, zorder=11)
+
+    # ═══ FABRICATION GA (Sheet E2 fab-grade) — ACM backing · muslin magnets · corner joint ═══
+    # ── ACM backing: 4 vertical 3mm black Dibond strips, 3 butt seams, splice-battened ──
+    ACM_STRIP_W = 1219                                    # Dibond sheet width (48")
+    seam_xs = [fp_left + ACM_STRIP_W * i for i in (1, 2, 3)]   # 1479 / 2698 / 3917
+    for sx in seam_xs:
+        ax.plot([sx, sx], [fp_bot + frame_t, fp_top - frame_t],
+                color=STRUCT2, lw=0.9, ls=(0, (5, 3)), zorder=6, alpha=0.85)
+    ax.text(fp_cx, fp_cz + 250,
+            f"BACKING: 4× vertical 3mm black Dibond ACM strips (3× {ACM_STRIP_W} + 1× "
+            f"{FP_FRAME_W - 3 * ACM_STRIP_W}mm) — butt seams (×3), splice-batten behind",
+            color=STRUCT2, fontsize=5.5, ha="center", va="center", **FONT, zorder=6)
+
+    # ── Muslin magnet stations: MAG_N_TOTAL magnets @ MAG_SPACING on all four muslin edges (inside the frame) ──
+    mx0 = fp_left + (FP_FRAME_W - MUSLIN_CUT_W) / 2; mx1 = mx0 + MUSLIN_CUT_W
+    mz0 = fp_bot + (FP_FRAME_H - MUSLIN_CUT_H) / 2; mz1 = mz0 + MUSLIN_CUT_H
+    ax.add_patch(Rectangle((mx0, mz0), MUSLIN_CUT_W, MUSLIN_CUT_H, fill=False, ec=C_T3, lw=0.6, ls=(0, (3, 2)), zorder=8))
+    for x in range(int(mx0), int(mx1) + 1, MAG_SPACING):
+        for z in (mz0, mz1):
+            ax.add_patch(Circle((x, z), MAG_D / 2, fc=C_T3, ec="none", zorder=9))
+    for z in range(int(mz0) + MAG_SPACING, int(mz1), MAG_SPACING):
+        for x in (mx0, mx1):
+            ax.add_patch(Circle((x, z), MAG_D / 2, fc=C_T3, ec="none", zorder=9))
+    ax.text(fp_cx, fp_cz + 340,
+            f"MUSLIN (dashed) held by {MAG_N_TOTAL}× {fmt_dia(MAG_D)} encased magnet @ {MAG_SPACING}mm on all four edges "
+            f"(receptive strip on the ACM) — Sheet E9",
+            color=C_T3, fontsize=5.5, ha="center", va="center", **FONT, zorder=9)
+
+    # ── Corner-joint note (full fabrication detail on Sheet F8) ─────────────────
+    ax.text(fp_right - 1520, fp_bot + 520,
+            "CORNER JOINT (typ. 4): 45° miter, TIG fillet both legs\n— fabrication detail on Sheet F8 (frame weldment)",
+            color=C_FLAT, fontsize=6, ha="left", va="top", fontweight="bold", **FONT, zorder=12)
+
+    # ── Leaders ───────────────────────────────────────────────────────────────
+    # rod-end leader (from TL joint) — sits highest
+    tl_cy = FH - rail_h - carr_h
+    leader(ax, fp_left + joint_r, fp_top - joint_r,
+           fp_left + 470, fp_top - 150,
+           "ROD END — McMaster 6960T25\n(bolt = tilt, ball ±32.5° = swing)",
+           color=MECH, ha="left", fs=6.5, font=FONT)
+
+    # Depth-rail leader (from the TL trolley, end-on) — placed well below the rod-end label
+    leader(ax, RAIL_X_L, tl_cy,
+           RAIL_X_L + 470, tl_cy - 470,
+           "DEPTH RAIL — 3×1.5 6061 Al U-channel\nwall-to-wall (runs into page)\nacetal skate + rail brake",
+           color=RAIL, ha="left", fs=6.5, font=FONT)
+
+    # Carriage leader (from TR carriage)
+    leader(ax, RAIL_X_R + carr_w / 2, FH - rail_h - carr_h / 2,
+           RAIL_X_R + 450, FH - rail_h - carr_h / 2 - 300,
+           "acetal SKATE\n(4-wheel, depth, per corner)",
+           color=MECH, ha="left", fs=6.5, font=FONT)
+
+    # Rail leader (from TR ceiling depth rail)
+    leader(ax, RAIL_X_R + rail_len / 2, FH - rail_h / 2,
+           RAIL_X_R + 450, FH - 150,
+           "3×1.5 6061 Al U-CHANNEL RAIL\n(into page)",
+           color=RAIL, ha="left", fs=6.5, font=FONT)
+
+    # Frame leader (from right side midpoint)
+    leader(ax, fp_right, fp_cz,
+           fp_right + 450, fp_cz - 150,
+           "2\"×2\"×1/8\"\n6061 Al ANGLE\n(welded frame)",
+           color=C_FLAT, ha="left", fs=6.5, font=FONT)
+
+    # ── Dimensions ────────────────────────────────────────────────────────────
+    # Container width (outermost)
+    draw_dim_h(ax, 0, FW, -180,
+               f"INTERIOR WIDTH  {L}mm", offset=14, color=DIM, fs=6,
+               above=True, font=FONT)
+
+    # Rail span + end zones (inner row)
+    draw_dim_h(ax, 0, RAIL_X_L, -300,
+               f"{RAIL_X_L}mm", offset=14, color=DIM, fs=6,
+               above=True, font=FONT)
+    draw_dim_h(ax, FP_FRAME_X_L, FP_FRAME_X_R, -300,
+               f"ALU FRAME WIDTH  {FP_FRAME_W}mm  (rail span {RAIL_X_R - RAIL_X_L}mm)", offset=14, color=C_FLAT, fs=6,
+               above=True, font=FONT)
+    draw_dim_h(ax, RAIL_X_R, FW, -300,
+               f"{FW - RAIL_X_R}mm", offset=14, color=DIM, fs=6,
+               above=True, font=FONT)
+
+    # Container height (left side)
+    draw_dim_v(ax, -250, 0, FH,
+               f"INTERIOR HEIGHT {H}mm", offset=150, color=DIM, fs=6.5, font=FONT)
+
+    # Frame height (right side)
+    draw_dim_v(ax, FW + 250, fp_bot, fp_top,
+               f"ALU FRAME HEIGHT {FP_FRAME_H}mm", offset=30, color=C_FLAT,
+               fs=6.5, right=True, font=FONT)
+
+    # ── Title text ────────────────────────────────────────────────────────────
+    ax.text(FW / 2, FH + 380,
+            "SHEET E2 — SYSTEM ELEVATION, TO SCALE  (FRONT — LOOKING FROM PINHOLE SIDE)",
+            color=WHITE, fontsize=9, ha="center", fontweight="bold", **FONT)
+    ax.text(FW / 2, FH + 290,
+            "4 CORNER ACETAL SKATES (4-wheel on 6061 Al U-channel, COORDINATED PAIRS)  ·  RAIL BRAKE (BL, BR, TR) + ROD END + X-Z UHMW-PAD CROSS-SLIDES AT EACH CORNER",
+            color=DIM, fontsize=7, ha="center", **FONT)
+
+    # ── Title block ───────────────────────────────────────────────────────────
+    title_block(ax, "SHEET E2 OF E10",
+                drawing_title="MOVEABLE FILM PLANE",
+                subtitle="System elevation — four-corner frame front elevation (proportional)",
+                scale_note="Proportional (mm)",
+                doc_id="TBS-FM01 · Film Plane Mechanism",
+                height=0.05)
+
+    fig.savefig(f"{DIAGRAMS_DIR}/film-plane-e2.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    plt.close(fig)
+    print(f"  → {DIAGRAMS_DIR}/film-plane-e2.png")
+
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET E3 — TWO ELEVATION VIEWS
@@ -978,6 +1254,157 @@ def view_c(ax):
     ax.text(-40, 64, "C — CROSS-SLIDE SECTION  (Z tilt / X swing): UHMW pad on 304 flat bar; the gib holds the vertical axis",
             fontsize=7.0, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
 
+# ═══════════════════════════════════════════════════════════════════════════════
+# SHEET E4 — MOVEMENT SPECIFICATION TABLE & BOM (Option A — rigid plane)
+# ═══════════════════════════════════════════════════════════════════════════════
+def sheet_e4():
+    fig, ax = plt.subplots(figsize=(16, 13))
+    fig.patch.set_facecolor(BG)
+    ax.set_facecolor(BG)
+    ax.axis("off")
+
+    ax.text(0.5, 0.968, "SHEET E4 — MOVEMENT SPECIFICATION",
+            transform=ax.transAxes, color=WHITE, fontsize=13, ha="center",
+            fontweight="bold", **FONT)
+    ax.text(0.5, 0.948, f"TBS-001  ·  MOVEABLE FILM PLANE  ·  RAILS: X={RAIL_X_L}–{RAIL_X_R}mm  SPAN={RAIL_X_R-RAIL_X_L}mm  MAX SWING={MAX_SWING_DEG:.1f}deg",
+            transform=ax.transAxes, color=DIM, fontsize=8.5, ha="center", **FONT)
+
+    # row_h=0.022 fits 31 rows across 3 tables in the available page height.
+    # At figsize height 13in: row height = 0.022×13×72 ≈ 20.6pt — comfortable for 7pt font.
+    def draw_table(ax, x0, y0, headers, rows, col_widths, row_h=0.022,
+                   hdr_col=STRUCT2, row_cols=(GRID, BG)):
+        total_w = sum(col_widths)
+        xc = x0
+        ax.add_patch(Rectangle((x0, y0), total_w, row_h*1.2,
+                               transform=ax.transAxes,
+                               fc=hdr_col, ec=WHITE, lw=0.8, zorder=3, clip_on=False))
+        for h, cw in zip(headers, col_widths):
+            ax.text(xc+cw/2, y0+row_h*0.6, h,
+                    transform=ax.transAxes, color=WHITE, fontsize=7.2,
+                    ha="center", va="center", fontweight="bold", **FONT)
+            xc += cw
+        for ri, row in enumerate(rows):
+            ry = y0 - (ri+1)*row_h
+            fc = row_cols[ri % 2]
+            ax.add_patch(Rectangle((x0, ry), total_w, row_h,
+                                   transform=ax.transAxes,
+                                   fc=fc, ec=GRID, lw=0.5, zorder=2, clip_on=False))
+            xc = x0
+            for cell, cw in zip(row, col_widths):
+                col_text = WHITE if ri == 0 else ANNO
+                ax.text(xc+cw/2, ry+row_h*0.5, str(cell),
+                        transform=ax.transAxes, color=col_text, fontsize=6.8,
+                        ha="center", va="center", **FONT)
+                xc += cw
+
+    # ── Table 1: Axis movement summary ────────────────────────────────────────
+    # label sits 0.012 above header top: label_y = y0 + row_h*1.2 + 0.012
+    # y0=0.895 → header top=0.895+0.026=0.921 → label at 0.933
+    ax.text(0.05, 0.933, "TABLE 1 — MOVEMENT AXES",
+            transform=ax.transAxes, color=DIM, fontsize=8, fontweight="bold", **FONT)
+
+    axes_headers = ["AXIS", "DESCRIPTION", "CORNERS\nCONTROLLED", "MAX TRAVEL", "ACTUATOR", "LOCK"]
+    _tmax = rigid_corners3d(MAX_TILT_DEG, 0.0, D_CTR)
+    _smax = rigid_corners3d(0.0, MAX_SWING_DEG, D_CTR)
+    axes_rows = [
+        ["TILT (top)",    "Both top corners move equally",      "TL + TR together", f"0–{FP_Y}mm", "2× depth slide — push both", "TR knob brake"],
+        ["TILT (bottom)", "Both bottom corners move equally",   "BL + BR together", f"0–{FP_Y}mm", "2× depth slide — push both", "2 toggle brakes"],
+        ["SWING (left)",  "Both left corners move equally",     "TL + BL together", f"0–{FP_Y}mm", "2× depth slide — push both", "BL toggle brake"],
+        ["SWING (right)", "Both right corners move equally",    "TR + BR together", f"0–{FP_Y}mm", "2× depth slide — push both", "TR knob + BR toggle"],
+        ["COMBINED",      "Limited tilt+swing — rigid, stays FLAT", "TL, TR, BL, BR", f"0–{FP_Y}mm", "4 depth slides, coordinated","3 rail brakes (BL, BR, TR)"],
+        ["BACK FOCUS",    "All 4 corners together",             "All",              f"{FP_Y_MIN}–{FP_Y}mm","All 4 depth slides together", "All 4 clamps"],
+        ["MAX TILT",      f"Top≈{round(_tmax['TL'][1])}mm, Bot≈{round(_tmax['BL'][1])}mm (axis tilt)",  "TL=TR, BL=BR",     f"{MAX_TILT_DEG:.0f}deg (Z-slide-lim.)",  "Top+top / Bot+bot",        "All 4 clamps"],
+        ["MAX SWING",     f"Left≈{round(_smax['TL'][1])}mm, Right≈{round(_smax['TR'][1])}mm (axis swing)","TL=BL, TR=BR",    f"{MAX_SWING_DEG:.0f}deg (rail-lim.)", "Left+left / Right+right",  "All 4 clamps"],
+    ]
+    # y0=0.895; header top=0.895+0.026=0.921; bottom=0.895-8×0.022=0.719
+    draw_table(ax, 0.05, 0.895, axes_headers, axes_rows,
+               [0.12, 0.22, 0.15, 0.10, 0.22, 0.14])
+
+    # ── Table 2: Config specs ─────────────────────────────────────────────────
+    # T1 bottom=0.719; gap=0.025; label=0.694; y0=0.656; bottom=0.656-8×0.022=0.480
+    ax.text(0.05, 0.694, "TABLE 2 — EXAMPLE TILT/SWING CONFIGURATION SPECS",
+            transform=ax.transAxes, color=DIM, fontsize=8, fontweight="bold", **FONT)
+
+    # Option A (rigid axis tilt/swing about the mid-rail centre). Corner depths are
+    # DERIVED from the rotation; the plane stays a flat fixed-size rectangle, so no
+    # compound TWIST and no growth. Combined tilt+swing is limited (corners on rails).
+    config_defs = [
+        ("Flat",            0.0,  0.0,  "Reference (flat, fixed size)"),
+        ("Tilt mild",      11.0,  0.0,  "subtle keystone"),
+        ("Tilt strong",    30.0,  0.0,  "strong keystone"),
+        ("Tilt max",       40.0,  0.0,  "max tilt (cross-slide-Z limited)"),
+        ("Swing mild",      0.0, 11.0,  "diagonal slant"),
+        ("Swing strong",    0.0, 22.0,  "strong left-right skew"),
+        ("Swing max",       0.0, 28.0,  "max swing (rail-depth limited)"),
+        ("Tilt+Swing",     14.0, 10.0,  "limited combined — rigid, stays flat"),
+    ]
+
+    cfg_headers = ["CONFIG", "TL mm", "TR mm", "BL mm", "BR mm",
+                   "TILT ANG.", "SWING ANG.", "PRINCIPAL EFFECT"]
+    cfg_rows = []
+    for (name, tdeg, sdeg, effect) in config_defs:
+        C = rigid_corners3d(tdeg, sdeg, D_CTR)
+        d = {k: round(C[k][1]) for k in ("TL", "TR", "BL", "BR")}
+        cfg_rows.append([name, d["TL"], d["TR"], d["BL"], d["BR"],
+                         f"{tdeg:.0f}°", f"{sdeg:.0f}°", effect])
+
+    draw_table(ax, 0.05, 0.656, cfg_headers, cfg_rows,
+               [0.13, 0.07, 0.07, 0.07, 0.07, 0.08, 0.09, 0.37])
+
+    # ── Operating-modes note block ────────────────────────────────────────────
+    # draw_notes uses data coordinates; sheet4 uses transAxes for layout,
+    # so we render directly via ax.text with transAxes=True calls instead.
+    modes_lines = [
+        "FILM-PLANE TRAVEL",
+        f"FILM MODE: with the LEFT rails in place, each carriage is free over the FULL travel (Yd 100–{FP_Y})",
+        "   for tilt / swing / back-focus — no drum interlock.",
+        "TRANSPORT: the LEFT rails (top + bottom) LIFT OUT at the cut so the hinge panel folds (see Sheet E7).",
+        f"DRUM: offset out via the hinge-panel punch-out bay (center X={DRUM_CX}mm), clearing the X={RAIL_X_L} left rail.",
+        f"WALKWAY: bottom rails at Z={RAIL_OFF_BOT}mm, film-frame bottom at Z={FP_FRAME_Z0}mm — clear of the Z{WALKWAY_H} walkway deck;",
+        f"   active image = the muslin, {MUSLIN_CUT_W} × {MUSLIN_CUT_H}mm — the plane travels above the in-place walkway.",
+    ]
+    line_h = 0.030
+    block_top = 0.46
+    block_left = 0.05
+    # Border background
+    block_h = len(modes_lines) * line_h + 0.018
+    ax.add_patch(Rectangle((block_left - 0.005, block_top - block_h + 0.005),
+                            0.90, block_h,
+                            transform=ax.transAxes,
+                            fc=GRID, ec=DIM, lw=0.8, zorder=3, clip_on=False))
+    for li, line in enumerate(modes_lines):
+        ty = block_top - li * line_h
+        fw = "bold" if li == 0 else "normal"
+        col = WHITE if li == 0 else ANNO
+        ax.text(block_left, ty, line,
+                transform=ax.transAxes, color=col, fontsize=7,
+                ha="left", va="top", fontweight=fw, **FONT)
+
+    hw_lines = [
+        "CORNER HARDWARE + FABRICATION:",
+        "Every corner part, fastener and bought item: fabrication pack Sheets F1–F10 (F1 = cover + index).",
+        "Full bill of materials: master-shopping-list.md — §4 Film Plane Mechanism",
+    ]
+    hw_top, hw_lh = 0.205, 0.026
+    for li, line in enumerate(hw_lines):
+        fw = "bold" if li == 0 else "normal"
+        col = WHITE if li == 0 else ANNO
+        st = "italic" if li == len(hw_lines) - 1 else "normal"
+        ax.text(0.06, hw_top - li * hw_lh, line,
+                transform=ax.transAxes, color=col, fontsize=6.6,
+                ha="left", va="top", fontweight=fw, style=st, **FONT)
+
+    # Title block
+    title_block(ax, "SHEET E4 OF E10",
+                drawing_title="MOVEABLE FILM PLANE",
+                subtitle="Movement specification (corner hardware + BOM: Sheet F1)",
+                scale_note="Not to scale",
+                doc_id="TBS-FM01 · Film Plane Mechanism")
+
+    fig.savefig(f"{DIAGRAMS_DIR}/film-plane-e4.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    plt.close(fig)
+    print(f"  → {DIAGRAMS_DIR}/film-plane-e4.png")
+
 
 def sheet_e5():
     reset_label_registry()
@@ -1199,157 +1626,6 @@ def right_flanged(ax):
     ax.text(-260, 190, "RIGHT RAIL — FIXED WALL-TO-WALL  (permanent; no transport split)",
             fontsize=7.4, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# SHEET E4 — MOVEMENT SPECIFICATION TABLE & BOM (Option A — rigid plane)
-# ═══════════════════════════════════════════════════════════════════════════════
-def sheet_e4():
-    fig, ax = plt.subplots(figsize=(16, 13))
-    fig.patch.set_facecolor(BG)
-    ax.set_facecolor(BG)
-    ax.axis("off")
-
-    ax.text(0.5, 0.968, "SHEET E4 — MOVEMENT SPECIFICATION",
-            transform=ax.transAxes, color=WHITE, fontsize=13, ha="center",
-            fontweight="bold", **FONT)
-    ax.text(0.5, 0.948, f"TBS-001  ·  MOVEABLE FILM PLANE  ·  RAILS: X={RAIL_X_L}–{RAIL_X_R}mm  SPAN={RAIL_X_R-RAIL_X_L}mm  MAX SWING={MAX_SWING_DEG:.1f}deg",
-            transform=ax.transAxes, color=DIM, fontsize=8.5, ha="center", **FONT)
-
-    # row_h=0.022 fits 31 rows across 3 tables in the available page height.
-    # At figsize height 13in: row height = 0.022×13×72 ≈ 20.6pt — comfortable for 7pt font.
-    def draw_table(ax, x0, y0, headers, rows, col_widths, row_h=0.022,
-                   hdr_col=STRUCT2, row_cols=(GRID, BG)):
-        total_w = sum(col_widths)
-        xc = x0
-        ax.add_patch(Rectangle((x0, y0), total_w, row_h*1.2,
-                               transform=ax.transAxes,
-                               fc=hdr_col, ec=WHITE, lw=0.8, zorder=3, clip_on=False))
-        for h, cw in zip(headers, col_widths):
-            ax.text(xc+cw/2, y0+row_h*0.6, h,
-                    transform=ax.transAxes, color=WHITE, fontsize=7.2,
-                    ha="center", va="center", fontweight="bold", **FONT)
-            xc += cw
-        for ri, row in enumerate(rows):
-            ry = y0 - (ri+1)*row_h
-            fc = row_cols[ri % 2]
-            ax.add_patch(Rectangle((x0, ry), total_w, row_h,
-                                   transform=ax.transAxes,
-                                   fc=fc, ec=GRID, lw=0.5, zorder=2, clip_on=False))
-            xc = x0
-            for cell, cw in zip(row, col_widths):
-                col_text = WHITE if ri == 0 else ANNO
-                ax.text(xc+cw/2, ry+row_h*0.5, str(cell),
-                        transform=ax.transAxes, color=col_text, fontsize=6.8,
-                        ha="center", va="center", **FONT)
-                xc += cw
-
-    # ── Table 1: Axis movement summary ────────────────────────────────────────
-    # label sits 0.012 above header top: label_y = y0 + row_h*1.2 + 0.012
-    # y0=0.895 → header top=0.895+0.026=0.921 → label at 0.933
-    ax.text(0.05, 0.933, "TABLE 1 — MOVEMENT AXES",
-            transform=ax.transAxes, color=DIM, fontsize=8, fontweight="bold", **FONT)
-
-    axes_headers = ["AXIS", "DESCRIPTION", "CORNERS\nCONTROLLED", "MAX TRAVEL", "ACTUATOR", "LOCK"]
-    _tmax = rigid_corners3d(MAX_TILT_DEG, 0.0, D_CTR)
-    _smax = rigid_corners3d(0.0, MAX_SWING_DEG, D_CTR)
-    axes_rows = [
-        ["TILT (top)",    "Both top corners move equally",      "TL + TR together", f"0–{FP_Y}mm", "2× depth slide — push both", "TR knob brake"],
-        ["TILT (bottom)", "Both bottom corners move equally",   "BL + BR together", f"0–{FP_Y}mm", "2× depth slide — push both", "2 toggle brakes"],
-        ["SWING (left)",  "Both left corners move equally",     "TL + BL together", f"0–{FP_Y}mm", "2× depth slide — push both", "BL toggle brake"],
-        ["SWING (right)", "Both right corners move equally",    "TR + BR together", f"0–{FP_Y}mm", "2× depth slide — push both", "TR knob + BR toggle"],
-        ["COMBINED",      "Limited tilt+swing — rigid, stays FLAT", "TL, TR, BL, BR", f"0–{FP_Y}mm", "4 depth slides, coordinated","3 rail brakes (BL, BR, TR)"],
-        ["BACK FOCUS",    "All 4 corners together",             "All",              f"{FP_Y_MIN}–{FP_Y}mm","All 4 depth slides together", "All 4 clamps"],
-        ["MAX TILT",      f"Top≈{round(_tmax['TL'][1])}mm, Bot≈{round(_tmax['BL'][1])}mm (axis tilt)",  "TL=TR, BL=BR",     f"{MAX_TILT_DEG:.0f}deg (Z-slide-lim.)",  "Top+top / Bot+bot",        "All 4 clamps"],
-        ["MAX SWING",     f"Left≈{round(_smax['TL'][1])}mm, Right≈{round(_smax['TR'][1])}mm (axis swing)","TL=BL, TR=BR",    f"{MAX_SWING_DEG:.0f}deg (rail-lim.)", "Left+left / Right+right",  "All 4 clamps"],
-    ]
-    # y0=0.895; header top=0.895+0.026=0.921; bottom=0.895-8×0.022=0.719
-    draw_table(ax, 0.05, 0.895, axes_headers, axes_rows,
-               [0.12, 0.22, 0.15, 0.10, 0.22, 0.14])
-
-    # ── Table 2: Config specs ─────────────────────────────────────────────────
-    # T1 bottom=0.719; gap=0.025; label=0.694; y0=0.656; bottom=0.656-8×0.022=0.480
-    ax.text(0.05, 0.694, "TABLE 2 — EXAMPLE TILT/SWING CONFIGURATION SPECS",
-            transform=ax.transAxes, color=DIM, fontsize=8, fontweight="bold", **FONT)
-
-    # Option A (rigid axis tilt/swing about the mid-rail centre). Corner depths are
-    # DERIVED from the rotation; the plane stays a flat fixed-size rectangle, so no
-    # compound TWIST and no growth. Combined tilt+swing is limited (corners on rails).
-    config_defs = [
-        ("Flat",            0.0,  0.0,  "Reference (flat, fixed size)"),
-        ("Tilt mild",      11.0,  0.0,  "subtle keystone"),
-        ("Tilt strong",    30.0,  0.0,  "strong keystone"),
-        ("Tilt max",       40.0,  0.0,  "max tilt (cross-slide-Z limited)"),
-        ("Swing mild",      0.0, 11.0,  "diagonal slant"),
-        ("Swing strong",    0.0, 22.0,  "strong left-right skew"),
-        ("Swing max",       0.0, 28.0,  "max swing (rail-depth limited)"),
-        ("Tilt+Swing",     14.0, 10.0,  "limited combined — rigid, stays flat"),
-    ]
-
-    cfg_headers = ["CONFIG", "TL mm", "TR mm", "BL mm", "BR mm",
-                   "TILT ANG.", "SWING ANG.", "PRINCIPAL EFFECT"]
-    cfg_rows = []
-    for (name, tdeg, sdeg, effect) in config_defs:
-        C = rigid_corners3d(tdeg, sdeg, D_CTR)
-        d = {k: round(C[k][1]) for k in ("TL", "TR", "BL", "BR")}
-        cfg_rows.append([name, d["TL"], d["TR"], d["BL"], d["BR"],
-                         f"{tdeg:.0f}°", f"{sdeg:.0f}°", effect])
-
-    draw_table(ax, 0.05, 0.656, cfg_headers, cfg_rows,
-               [0.13, 0.07, 0.07, 0.07, 0.07, 0.08, 0.09, 0.37])
-
-    # ── Operating-modes note block ────────────────────────────────────────────
-    # draw_notes uses data coordinates; sheet4 uses transAxes for layout,
-    # so we render directly via ax.text with transAxes=True calls instead.
-    modes_lines = [
-        "FILM-PLANE TRAVEL",
-        f"FILM MODE: with the LEFT rails in place, each carriage is free over the FULL travel (Yd 100–{FP_Y})",
-        "   for tilt / swing / back-focus — no drum interlock.",
-        "TRANSPORT: the LEFT rails (top + bottom) LIFT OUT at the cut so the hinge panel folds (see Sheet E7).",
-        f"DRUM: offset out via the hinge-panel punch-out bay (center X={DRUM_CX}mm), clearing the X={RAIL_X_L} left rail.",
-        f"WALKWAY: bottom rails at Z={RAIL_OFF_BOT}mm, film-frame bottom at Z={FP_FRAME_Z0}mm — clear of the Z{WALKWAY_H} walkway deck;",
-        f"   active image = the muslin, {MUSLIN_CUT_W} × {MUSLIN_CUT_H}mm — the plane travels above the in-place walkway.",
-    ]
-    line_h = 0.030
-    block_top = 0.46
-    block_left = 0.05
-    # Border background
-    block_h = len(modes_lines) * line_h + 0.018
-    ax.add_patch(Rectangle((block_left - 0.005, block_top - block_h + 0.005),
-                            0.90, block_h,
-                            transform=ax.transAxes,
-                            fc=GRID, ec=DIM, lw=0.8, zorder=3, clip_on=False))
-    for li, line in enumerate(modes_lines):
-        ty = block_top - li * line_h
-        fw = "bold" if li == 0 else "normal"
-        col = WHITE if li == 0 else ANNO
-        ax.text(block_left, ty, line,
-                transform=ax.transAxes, color=col, fontsize=7,
-                ha="left", va="top", fontweight=fw, **FONT)
-
-    hw_lines = [
-        "CORNER HARDWARE + FABRICATION:",
-        "Every corner part, fastener and bought item: fabrication pack Sheets F1–F10 (F1 = cover + index).",
-        "Full bill of materials: master-shopping-list.md — §4 Film Plane Mechanism",
-    ]
-    hw_top, hw_lh = 0.205, 0.026
-    for li, line in enumerate(hw_lines):
-        fw = "bold" if li == 0 else "normal"
-        col = WHITE if li == 0 else ANNO
-        st = "italic" if li == len(hw_lines) - 1 else "normal"
-        ax.text(0.06, hw_top - li * hw_lh, line,
-                transform=ax.transAxes, color=col, fontsize=6.6,
-                ha="left", va="top", fontweight=fw, style=st, **FONT)
-
-    # Title block
-    title_block(ax, "SHEET E4 OF E10",
-                drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Movement specification (corner hardware + BOM: Sheet F1)",
-                scale_note="Not to scale",
-                doc_id="TBS-FM01 · Film Plane Mechanism")
-
-    fig.savefig(f"{DIAGRAMS_DIR}/film-plane-e4.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
-    plt.close(fig)
-    print(f"  → {DIAGRAMS_DIR}/film-plane-e4.png")
-
 
 def muslin_magnet_layout():
     """Perimeter magnet layout for the OPERATING MANUAL — where each muslin magnet goes (all four edges
@@ -1383,283 +1659,6 @@ def muslin_magnet_layout():
     fig.savefig(f"{DIAGRAMS_DIR}/film-plane-muslin-magnet-layout.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
     print(f"  → {DIAGRAMS_DIR}/film-plane-muslin-magnet-layout.png")
-
-
-def sheet_e2():
-    fig, ax = plt.subplots(figsize=(16, 10))
-    fig.patch.set_facecolor(BG)
-    ax.set_facecolor(BG)
-    ax.axis("off")
-
-    # True-scale coordinates (mm) — front elevation, aspect equal (container, rails,
-    # frame all at real mm; corner mechanisms drawn to size — small at this scale)
-    # X = container width (0=left wall, L=5893=right wall)
-    # Z = height (0=floor, H=2388=ceiling)
-    FW = L       # frame width extent for drawing
-    FH = H       # frame height extent
-
-    PAD_X = 1100
-    PAD_Z = 550
-    ax.set_xlim(-PAD_X, FW + PAD_X)
-    ax.set_ylim(-PAD_Z, FH + PAD_Z)
-    ax.set_aspect("equal")
-
-    # ── Container outline (section cut) ───────────────────────────────────────
-    wall_t = 40
-    # Floor
-    ax.add_patch(Rectangle((-wall_t, -wall_t), FW + 2 * wall_t, wall_t,
-                            fc=STRUCT, ec=WHITE, lw=1.5, zorder=3))
-    ax.text(FW / 2, -wall_t / 2, "CONTAINER FLOOR",
-            color=BG, fontsize=6, ha="center", va="center", **FONT, zorder=4)
-    # Ceiling
-    ax.add_patch(Rectangle((-wall_t, FH), FW + 2 * wall_t, wall_t,
-                            fc=STRUCT, ec=WHITE, lw=1.5, zorder=3))
-    ax.text(FW / 2, FH + wall_t / 2, "CONTAINER CEILING",
-            color=BG, fontsize=5, ha="center", va="center", **FONT, zorder=4)
-    # Left wall
-    ax.add_patch(Rectangle((-wall_t, -wall_t), wall_t, FH + 2 * wall_t,
-                            fc=STRUCT, ec=WHITE, lw=1.5, zorder=3))
-    # Right wall
-    ax.add_patch(Rectangle((FW, -wall_t), wall_t, FH + 2 * wall_t,
-                            fc=STRUCT, ec=WHITE, lw=1.5, zorder=3))
-
-    # Interior fill
-    ax.add_patch(Rectangle((0, 0), FW, FH, fc=GRID, ec="none", zorder=2))
-
-    # ── Rail positions (X coords in this elevation = RAIL_X_L, RAIL_X_R) ─────
-    # 3×1.5" 6061 Al U-channel seen END-ON (it runs into the page along the optical axis):
-    # its cross-section is 76mm (3") wide × 38mm (1.5") tall — drawn to scale.
-    rail_len = 76     # rail cross-section width (3")
-    rail_h = 38       # rail cross-section height (1.5")
-
-    # Ceiling rails
-    for rx, label in [(RAIL_X_L, "LEFT"), (RAIL_X_R, "RIGHT")]:
-        ax.add_patch(Rectangle((rx - rail_len / 2, FH - rail_h), rail_len, rail_h,
-                                fc=RAIL, ec=WHITE, lw=1.2, zorder=5))
-        ldr_x = rx - 350 if label == "LEFT" else rx + 350
-        ldr_ha = "right" if label == "LEFT" else "left"
-        leader(ax, rx, FH - rail_h / 2, ldr_x, FH + 120,
-               f"CEIL RAIL — {label}", color=RAIL, ha=ldr_ha, fs=6, font=FONT)
-
-    # Floor rails
-    for rx, label in [(RAIL_X_L, "LEFT"), (RAIL_X_R, "RIGHT")]:
-        ax.add_patch(Rectangle((rx - rail_len / 2, 0), rail_len, rail_h,
-                                fc=RAIL, ec=WHITE, lw=1.2, zorder=5))
-        ldr_x = rx - 350 if label == "LEFT" else rx + 350
-        ldr_ha = "right" if label == "LEFT" else "left"
-        leader(ax, rx, rail_h / 2, ldr_x, -120,
-               f"FLOOR RAIL — {label}", color=RAIL, ha=ldr_ha, fs=6, font=FONT)
-
-    # ── Corner slide-and-clamp carriages + rail brakes ────────────────────────
-    # Each corner = a 4-wheel acetal skate (the long depth rail runs into
-    # the page, so it reads end-on as a block). Three corners carry a rail brake
-    # (BL/BR toggle, TR knob; TL none). No leadscrews — push to position, then lock.
-    carr_w = 110      # acetal-skate carriage plate width (to scale)
-    carr_h = 60       # skate carriage height (to scale — fits the true rail↔frame gap)
-    x_mid = (RAIL_X_L + RAIL_X_R) / 2
-
-    corners = [
-        ("TL", RAIL_X_L, FH, "top",    "A"),
-        ("TR", RAIL_X_R, FH, "top",    "B"),
-        ("BL", RAIL_X_L, 0,  "bottom", "C"),
-        ("BR", RAIL_X_R, 0,  "bottom", "D"),
-    ]
-
-    for label, cx, rail_z, pos, cl_id in corners:
-        cy = (rail_z - rail_h - carr_h) if pos == "top" else rail_h
-        # depth-slide carriage (seen end-on)
-        ax.add_patch(Rectangle((cx - carr_w / 2, cy), carr_w, carr_h,
-                                fc=MECH, ec=WHITE, lw=1.2, zorder=6))
-        # rail brake on the outboard face — pivot + handle pointing away
-        # from the frame (left carriages → left, right carriages → right); TL has none
-        side = -1 if cx < x_mid else 1
-        cam_cx = cx + side * carr_w / 2
-        cam_cy = cy + carr_h / 2
-        if label == "TL":
-            ax.text(cx, cy + carr_h / 2, label, color=BG, fontsize=7, ha="center", va="center", fontweight="bold", **FONT, zorder=9)
-            continue
-        ax.add_patch(Circle((cam_cx, cam_cy), 7, fc=C_T3, ec=WHITE, lw=0.9, zorder=8))
-        ax.plot([cam_cx, cam_cx + side * 55], [cam_cy, cam_cy + 48],
-                color=C_T3, lw=2.4, solid_capstyle="round", zorder=8)
-        ax.text(cam_cx + side * 60, cam_cy + 55, ("KNOB BRAKE " if label == "TR" else "TOGGLE BRAKE ") + cl_id,
-                color=DIM, fontsize=5.5, ha="left" if side > 0 else "right",
-                va="center", **FONT, zorder=8)
-        # Corner label inside carriage block
-        ax.text(cx, cy + carr_h / 2, label, color=BG, fontsize=7,
-                ha="center", va="center", fontweight="bold", **FONT, zorder=7)
-
-    # ── Film plane frame ──────────────────────────────────────────────────────
-    fp_left, fp_right = FP_FRAME_X_L, FP_FRAME_X_R   # film-frame edges (inboard of the rails by the corner clearance)
-    fp_bot, fp_top = FP_FRAME_Z0, FP_FRAME_Z1
-    frame_t = FP_ANGLE_LEG         # 2×2 angle leg = 50.8mm (to scale)
-
-    # Frame outline (thick rectangle)
-    frame_style = dict(fc="none", ec=C_FLAT, lw=2.8, zorder=8, linestyle="-")
-    ax.add_patch(Rectangle((fp_left, fp_bot), fp_right - fp_left, fp_top - fp_bot,
-                            **frame_style))
-
-    # Frame member fill (thin strips along edges)
-    for rect_args in [
-        (fp_left, fp_bot, fp_right - fp_left, frame_t),               # bottom
-        (fp_left, fp_top - frame_t, fp_right - fp_left, frame_t),     # top
-        (fp_left, fp_bot, frame_t, fp_top - fp_bot),                  # left
-        (fp_right - frame_t, fp_bot, frame_t, fp_top - fp_bot),       # right
-    ]:
-        ax.add_patch(Rectangle(rect_args[:2], rect_args[2], rect_args[3],
-                                fc=STRUCT2, ec="none", lw=0, zorder=7, alpha=0.5))
-
-    # ── Rail end seats (front elevation) ─────────────────────
-    # A saddle back-plate at each of the 4 rail-end corners (near + far walls project
-    # to the same X-Z here). Replaces the retired demountable brace cage.
-    draw_brace_portal(ax, STRUCT, lw=1.4, alpha=0.55, z=4)
-    # Point to the bottom-left saddle and place the text INSIDE the frame's open
-    # lower-left quadrant — the margins (left: INTERIOR HEIGHT dim, bottom: width
-    # dims + title block) are all crowded.
-    leader(ax, RAIL_X_L, BRACE_Z_BOT,
-           RAIL_X_L + 620, BRACE_Z_BOT + 520,
-           "RAIL END SEATS — RIGHT rails fixed wall-to-wall;\nLEFT rails = transport drop-in (Sheet E7)",
-           color=STRUCT, ha="left", fs=6, font=FONT)
-
-    joint_r = 9.5     # corner joint marker (detail on Sheets E5–E6)
-    joint_positions = [
-        (fp_left, fp_top),    # TL
-        (fp_right, fp_top),   # TR
-        (fp_left, fp_bot),    # BL
-        (fp_right, fp_bot),   # BR
-    ]
-    for bx, bz in joint_positions:
-        ax.add_patch(Circle((bx, bz), joint_r, fc=STRUCT2, ec=WHITE,
-                            lw=1.0, zorder=9))
-        # crossed pins (the two joint axes)
-        ax.plot([bx - joint_r*0.8, bx + joint_r*0.8], [bz, bz],
-                color=C_T2, lw=1.6, zorder=10, solid_capstyle="round")
-        ax.plot([bx, bx], [bz - joint_r*0.8, bz + joint_r*0.8],
-                color=MECH, lw=1.6, zorder=10, solid_capstyle="round")
-        ax.add_patch(Circle((bx, bz), joint_r * 0.3, fc=BG, ec=WHITE,
-                            lw=0.8, zorder=11))
-
-    # ── Central label ─────────────────────────────────────────────────────────
-    fp_cx = (fp_left + fp_right) / 2
-    fp_cz = (fp_bot + fp_top) / 2
-    ax.text(fp_cx, fp_cz + 80, "FILM PLANE FRAME",
-            color=C_FLAT, fontsize=10, ha="center", va="center",
-            fontweight="bold", **FONT, zorder=11)
-    ax.text(fp_cx, fp_cz,
-            f"{FP_FRAME_W}mm wide  ×  {FP_FRAME_H}mm tall",
-            color=C_FLAT, fontsize=7.5, ha="center", va="center", **FONT, zorder=11)
-    ax.text(fp_cx, fp_cz - 80,
-            "ROD END + X-Z cross-slides each corner",
-            color=MECH, fontsize=7, ha="center", va="center", **FONT, zorder=11)
-
-    # ═══ FABRICATION GA (Sheet E2 fab-grade) — ACM backing · muslin magnets · corner joint ═══
-    # ── ACM backing: 4 vertical 3mm black Dibond strips, 3 butt seams, splice-battened ──
-    ACM_STRIP_W = 1219                                    # Dibond sheet width (48")
-    seam_xs = [fp_left + ACM_STRIP_W * i for i in (1, 2, 3)]   # 1479 / 2698 / 3917
-    for sx in seam_xs:
-        ax.plot([sx, sx], [fp_bot + frame_t, fp_top - frame_t],
-                color=STRUCT2, lw=0.9, ls=(0, (5, 3)), zorder=6, alpha=0.85)
-    ax.text(fp_cx, fp_cz + 250,
-            f"BACKING: 4× vertical 3mm black Dibond ACM strips (3× {ACM_STRIP_W} + 1× "
-            f"{FP_FRAME_W - 3 * ACM_STRIP_W}mm) — butt seams (×3), splice-batten behind",
-            color=STRUCT2, fontsize=5.5, ha="center", va="center", **FONT, zorder=6)
-
-    # ── Muslin magnet stations: MAG_N_TOTAL magnets @ MAG_SPACING on all four muslin edges (inside the frame) ──
-    mx0 = fp_left + (FP_FRAME_W - MUSLIN_CUT_W) / 2; mx1 = mx0 + MUSLIN_CUT_W
-    mz0 = fp_bot + (FP_FRAME_H - MUSLIN_CUT_H) / 2; mz1 = mz0 + MUSLIN_CUT_H
-    ax.add_patch(Rectangle((mx0, mz0), MUSLIN_CUT_W, MUSLIN_CUT_H, fill=False, ec=C_T3, lw=0.6, ls=(0, (3, 2)), zorder=8))
-    for x in range(int(mx0), int(mx1) + 1, MAG_SPACING):
-        for z in (mz0, mz1):
-            ax.add_patch(Circle((x, z), MAG_D / 2, fc=C_T3, ec="none", zorder=9))
-    for z in range(int(mz0) + MAG_SPACING, int(mz1), MAG_SPACING):
-        for x in (mx0, mx1):
-            ax.add_patch(Circle((x, z), MAG_D / 2, fc=C_T3, ec="none", zorder=9))
-    ax.text(fp_cx, fp_cz + 340,
-            f"MUSLIN (dashed) held by {MAG_N_TOTAL}× {fmt_dia(MAG_D)} encased magnet @ {MAG_SPACING}mm on all four edges "
-            f"(receptive strip on the ACM) — Sheet E9",
-            color=C_T3, fontsize=5.5, ha="center", va="center", **FONT, zorder=9)
-
-    # ── Corner-joint note (full fabrication detail on Sheet F8) ─────────────────
-    ax.text(fp_right - 1520, fp_bot + 520,
-            "CORNER JOINT (typ. 4): 45° miter, TIG fillet both legs\n— fabrication detail on Sheet F8 (frame weldment)",
-            color=C_FLAT, fontsize=6, ha="left", va="top", fontweight="bold", **FONT, zorder=12)
-
-    # ── Leaders ───────────────────────────────────────────────────────────────
-    # rod-end leader (from TL joint) — sits highest
-    tl_cy = FH - rail_h - carr_h
-    leader(ax, fp_left + joint_r, fp_top - joint_r,
-           fp_left + 470, fp_top - 150,
-           "ROD END — McMaster 6960T25\n(bolt = tilt, ball ±32.5° = swing)",
-           color=MECH, ha="left", fs=6.5, font=FONT)
-
-    # Depth-rail leader (from the TL trolley, end-on) — placed well below the rod-end label
-    leader(ax, RAIL_X_L, tl_cy,
-           RAIL_X_L + 470, tl_cy - 470,
-           "DEPTH RAIL — 3×1.5 6061 Al U-channel\nwall-to-wall (runs into page)\nacetal skate + rail brake",
-           color=RAIL, ha="left", fs=6.5, font=FONT)
-
-    # Carriage leader (from TR carriage)
-    leader(ax, RAIL_X_R + carr_w / 2, FH - rail_h - carr_h / 2,
-           RAIL_X_R + 450, FH - rail_h - carr_h / 2 - 300,
-           "acetal SKATE\n(4-wheel, depth, per corner)",
-           color=MECH, ha="left", fs=6.5, font=FONT)
-
-    # Rail leader (from TR ceiling depth rail)
-    leader(ax, RAIL_X_R + rail_len / 2, FH - rail_h / 2,
-           RAIL_X_R + 450, FH - 150,
-           "3×1.5 6061 Al U-CHANNEL RAIL\n(into page)",
-           color=RAIL, ha="left", fs=6.5, font=FONT)
-
-    # Frame leader (from right side midpoint)
-    leader(ax, fp_right, fp_cz,
-           fp_right + 450, fp_cz - 150,
-           "2\"×2\"×1/8\"\n6061 Al ANGLE\n(welded frame)",
-           color=C_FLAT, ha="left", fs=6.5, font=FONT)
-
-    # ── Dimensions ────────────────────────────────────────────────────────────
-    # Container width (outermost)
-    draw_dim_h(ax, 0, FW, -180,
-               f"INTERIOR WIDTH  {L}mm", offset=14, color=DIM, fs=6,
-               above=True, font=FONT)
-
-    # Rail span + end zones (inner row)
-    draw_dim_h(ax, 0, RAIL_X_L, -300,
-               f"{RAIL_X_L}mm", offset=14, color=DIM, fs=6,
-               above=True, font=FONT)
-    draw_dim_h(ax, FP_FRAME_X_L, FP_FRAME_X_R, -300,
-               f"ALU FRAME WIDTH  {FP_FRAME_W}mm  (rail span {RAIL_X_R - RAIL_X_L}mm)", offset=14, color=C_FLAT, fs=6,
-               above=True, font=FONT)
-    draw_dim_h(ax, RAIL_X_R, FW, -300,
-               f"{FW - RAIL_X_R}mm", offset=14, color=DIM, fs=6,
-               above=True, font=FONT)
-
-    # Container height (left side)
-    draw_dim_v(ax, -250, 0, FH,
-               f"INTERIOR HEIGHT {H}mm", offset=150, color=DIM, fs=6.5, font=FONT)
-
-    # Frame height (right side)
-    draw_dim_v(ax, FW + 250, fp_bot, fp_top,
-               f"ALU FRAME HEIGHT {FP_FRAME_H}mm", offset=30, color=C_FLAT,
-               fs=6.5, right=True, font=FONT)
-
-    # ── Title text ────────────────────────────────────────────────────────────
-    ax.text(FW / 2, FH + 380,
-            "SHEET E2 — SYSTEM ELEVATION, TO SCALE  (FRONT — LOOKING FROM PINHOLE SIDE)",
-            color=WHITE, fontsize=9, ha="center", fontweight="bold", **FONT)
-    ax.text(FW / 2, FH + 290,
-            "4 CORNER ACETAL SKATES (4-wheel on 6061 Al U-channel, COORDINATED PAIRS)  ·  RAIL BRAKE (BL, BR, TR) + ROD END + X-Z UHMW-PAD CROSS-SLIDES AT EACH CORNER",
-            color=DIM, fontsize=7, ha="center", **FONT)
-
-    # ── Title block ───────────────────────────────────────────────────────────
-    title_block(ax, "SHEET E2 OF E10",
-                drawing_title="MOVEABLE FILM PLANE",
-                subtitle="System elevation — four-corner frame front elevation (proportional)",
-                scale_note="Proportional (mm)",
-                doc_id="TBS-FM01 · Film Plane Mechanism",
-                height=0.05)
-
-    fig.savefig(f"{DIAGRAMS_DIR}/film-plane-e2.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
-    plt.close(fig)
-    print(f"  → {DIAGRAMS_DIR}/film-plane-e2.png")
 
 
 def _joint(ax, x, y, r=3.4):
@@ -2216,42 +2215,19 @@ def sheet_f1():
     reset_label_registry()
     fig = plt.figure(figsize=(15, 11)); fig.patch.set_facecolor(BG)
 
-    # ── View A — exploded corner stack (balloons keyed to Sheets E5, E6, F1–F7) ───
-    axA = fig.add_axes([0.05, 0.30, 0.44, 0.60]); axA.set_xlim(0, 100); axA.set_ylim(-5, 100); axA.axis("off")
-    stack = [
-        ("1", "Depth rail (3×1½ U-channel)", "Sheet F2 · end hardware F9–F11", STRUCT2, 94),
-        ("2", "Acetal skate + carriage plate", "Sheet F3", C_CAR, 84),
-        ("3", "Rail brakes: 2 toggle (BL, BR) + TR knob", "bought — 5128A63 / 2907T56", C_CLAMP, 74),
-        ("4", "Z (tilt) way", "Sheet F4", C_TILT, 64),
-        ("5", "Z carriage + X (swing) way, J2 welded", "Sheets F5 + F4", C_SWING, 54),
-        ("6", "X carriage (notched)", "Sheet F5", C_CAR, 44),
-        ("7", "Hanger plate (Ø13) + 2 jam nuts", "Sheet F6", C_STEEL, 34),
-        ("8", "Rod end 6960T25 + boot + clevis U", "bought + Sheet F12", C_UJ, 24),
-        ("9", "304 corner gusset (flat L)", "Sheet F7", C_STEEL, 14),
-        ("10", "6061 frame corner", "Sheet F8", C_FRAME, 4),
-    ]
-    for num, name, sh, col, y in stack:
-        axA.add_patch(Rectangle((30, y - 3.2), 26, 6.4, fc=col, ec=OUT, lw=1.1, zorder=4))
-        axA.add_patch(Circle((22, y), 3.2, fc="white", ec=OUT, lw=1.0, zorder=5))
-        axA.text(22, y, num, fontsize=5.6, ha="center", va="center", color=OUT, **FONT, zorder=6)
-        axA.text(60, y + 0.8, f"{name}", fontsize=6.0, ha="left", va="center", color=OUT, **FONT, zorder=5)
-        axA.text(60, y - 2.6, sh, fontsize=5.0, ha="left", va="center", color="#777", **FONT, zorder=5)
-    for i in range(len(stack) - 1):
-        axA.plot([43, 43], [stack[i][4] - 3.2, stack[i + 1][4] + 3.2], color=OUT, lw=0.7, ls=(0, (2, 2)), zorder=3)
-    axA.text(0, 99, "A — CORNER ASSEMBLY  (exploded; wall-seat saddle = Sheet F9)", fontsize=7.6, fontweight="bold", color=OUT, ha="left", **FONT)
-    axA.text(18, -3, "Positioning: roll skates to depth → set Z/X slides → throw the BL/BR/TR brakes → lock the 3 levers (BL X+Z, BR Z)",
-             fontsize=5.8, ha="left", color=DIM, **FONT)
-    axI = fig.add_axes([0.05, 0.08, 0.44, 0.19]); axI.set_xlim(0, 100); axI.set_ylim(0, 100); axI.axis("off")
-    draw_notes(axI, [
-        "FABRICATION PACK — SHEET INDEX (per corner ×4 unless noted):",
-        "F1 this cover · F2 depth rail · F3 skate + carriage plate · F4 cross-slide ways · F5 X + Z carriages (J2 weld) · "
-        "F6 hanger plate · F7 corner gusset · F8 frame · F9 wall-seat saddle · F10 left-rail lift-out + far-left fixing (×2) · F11 BR combined corner plate (×2) · F12 corner clevis U.",
-        "BOUGHT PER CORNER: 1× McMaster 6960T25 super-swivel rod end + 2435N203 boot · ½in bolt, 2 boot spacers, 2× ½-20 jam nuts · "
-        "4× Ø32 acetal rollers on Ø10 304 axles · "
-        "4× tapped Ø10 axles (M6 flat-head, spacer, DIN 433 washer, DIN 471 circlip) · UHMW pads + brass-tip gib per way · 2× toggle rail brakes (5128A63) + TR star-knob brake (2907T56; "
-        "none at TL). LOCKS for the whole plane (C2): 3× M6 clamping levers — X at BL, Z at BL + BR; no twist lock.",
-        "Full bill of materials + prices: master-shopping-list.md §4 (Film Plane Mechanism). How it works: Sheets E1–E10.",
-    ], 1, 98, 9.5, fs=5.4, title_fs=6.4, color=DIM, title_color=ANNO, font=FONT, width=86, wrap=118)
+    # ── View A — build sequence (one corner; the frame is hung last) ──────────────
+    axA = fig.add_axes([0.05, 0.12, 0.42, 0.78]); axA.set_xlim(0, 100); axA.set_ylim(0, 100); axA.axis("off")
+    draw_notes(axA, [
+        "A — BUILD SEQUENCE (per corner ×4 unless noted):",
+        "1. Wall seats: bolt the wall-seat saddles (F9), the far-left flanges (F10) and the BR combined plates (F11) through the walls, M12 + crush sleeves.",
+        "2. Depth rails (F2): screw the right rails to their seats; drop the left lift-out rails onto their dowels and thumb-screw them (F9/F10).",
+        "3. Skate carriage (F3): axles, rollers, washers and circlips on the carriage plate; set it on the rail and fit the rail brakes (toggle at BL + BR, star knob at TR, none at TL).",
+        "4. Cross-slide (F4, F5): bolt the Z way to the carriage plate (J1, M8); fit the Z carriage with its welded X way (J2), then the X carriage; set the gibs and the way end stops.",
+        "5. Hanger (F6): screw it into the X-carriage notch (M5 flat-head); run the rod end's ½-20 shank through its Ø13 hole, a jam nut each side, finger-tight.",
+        "6. Frame corner (F7, F8, F12): bolt the gusset to the 6061 frame (J5), the clevis U to the gusset (flush M6), and pin the rod end into the clevis with the ½-13 bolt.",
+        "7. Set each corner's depth on the shank jam nuts, then torque them (Loctite 243); fit the ACM backing (F8).",
+        "Parts list: master-shopping-list.md §4. How it works: Sheets E1–E10.",
+    ], 1, 98, 9.0, fs=5.8, title_fs=7.0, color=DIM, title_color=ANNO, font=FONT, width=90, wrap=82)
 
     # ── View B — fastener schedule ─────────────────────────────────────────────
     axB = fig.add_axes([0.52, 0.12, 0.45, 0.78]); axB.set_xlim(0, 100); axB.set_ylim(0, 100); axB.axis("off")
@@ -2300,7 +2276,7 @@ def sheet_f1():
 
     ax_tb = fig.add_axes([0.05, 0.012, 0.90, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, "SHEET F1 OF F12", drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Fabrication pack cover — corner assembly (exploded), sheet index, bought parts + every corner fastener",
+                subtitle="Corner build sequence + every corner fastener",
                 scale_note="Schematic",
                 doc_id="TBS-FM01 · Film Plane Mechanism",
                 height=0.75)
@@ -2918,8 +2894,7 @@ def sheet_f7():
         "LASER/WATERJET CUT from ¼in 304 plate — ONE flat L-profile, NO forming/bend. Deburr edges + holes; "
         "J5 M6→Ø6.5 close fit; clevis screws M6→Ø6.6, line-drilled with the frame leg (countersunk in the leg's image face).",
         f"1. FLAT L-GUSSET: two {fmt_mm(leg)} arms, {fmt_mm(L)} overall, {fmt_stock(t)} thick — lies FLAT on the "
-        "film-frame back, both arms coplanar in the frame plane (supersedes the bent 4×4 angle 2026-10-21; the angle's "
-        "second leg fouled the cross-slide/carriage packaging, so the mount is a flat plate the stub passes through).",
+        "film-frame back, both arms coplanar in the frame plane; the clevis U screws to it (Sheet F12).",
         "2. STAINLESS + NOT expendable (the 6061 perimeter angle stays the expendable part): the corner joint funnels the "
         "whole corner load into a few bolts, so the gusset carries it in steel; 304 suits the cyanotype splash zone.",
         f"3. FRAME bolts — J5: 2× M6 into EACH 6061 frame member (×2 members) at {sp}mm spacing, {fmt_mm(edge)} from the gusset's outer edge (on the frame's "

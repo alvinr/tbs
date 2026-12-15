@@ -68,7 +68,7 @@
 
 ### Fabrication pack — one part per sheet, for the fabricator (FM-F)
 
-![TBS-001 Film Plane — Sheet F1: Corner Assembly (Exploded) + Fastener Schedule + BOM](assets/film-plane-f1.png)
+![TBS-001 Film Plane — Sheet F1: Corner Build Sequence + Fastener Schedule](assets/film-plane-f1.png)
 
 ![TBS-001 Film Plane — Sheet F2: Depth Rail (3×1½ 6061 U-Channel)](assets/film-plane-f2.png)
 

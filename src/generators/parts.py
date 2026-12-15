@@ -1571,7 +1571,7 @@ PARTS: list[Part] = [
          datasheet="eng-specs/91280A770_Medium-Strength Class 8.8 Steel Hex Head Screw.pdf"),
     Part("walkway-arm-endplates", "Walkway-arm end + backing plates (CJ)", "steel-structural",
          "ibc-frame", 4, "ea", 3, 6, "Local fab",   # CJ plates — IBC-owned, reconciled from 'walkway' 2026-08-19
-         spec="65×190×8mm mild-steel plate (arm 50.8 wide + weld toe; 190 tall so the raised upper bolt keeps ≥1.5·D edge to the plate top), 2× Ø13 for M12 in a central column, both above the arm at 30mm pitch — 2 end-plates (welded to the arm ends, 5mm fillet all round) + 2 rear backing plates (plain), one set per arm. Cut+drill from A36 flat plate."),
+         spec="65×190×8mm mild-steel plate (arm 50.8 wide + weld toe; 190 tall so the raised upper bolt keeps ≥1.5·D edge to the plate top), 2× Ø13.5 for M12 (M12_CLR_D) in a central column, both above the arm at 30mm pitch — 2 end-plates (welded to the arm ends, 5mm fillet all round) + 2 rear backing plates (plain), one set per arm. Cut+drill from A36 flat plate."),
     Part("walkway-arm-sleeves", "Walkway-arm CJ crush sleeves", "steel-structural",
          "ibc-frame", 4, "ea", 0.75, 1.5, "Local fab",   # CJ sleeves — IBC-owned, reconciled from 'walkway' 2026-08-19
          spec="Internal spacer/crush tube (~Ø14 ID over the M12) cut to the upright bore depth — one per CJ through-bolt (2/arm × 2) so tightening can't collapse the hollow RHS upright. Cut from steel tube offcut."),

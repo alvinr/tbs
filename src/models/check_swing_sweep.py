@@ -33,6 +33,10 @@ TRANSPORT_AWAY = re.compile(r"removable|evap cooler \(|flex duct|push-in couplin
 # Parts drawn inside the swing component that are NOT on the panel while it swings: the removable walkway grates and
 # pull-out apron strips (+ their latches) come out first, and the transport stays go on only once it is swung.
 TRANSPORT_STAYS = re.compile(r"U-rail STUB|Rail joint L bracket|Rail joint thumb screw", re.I)   # TL/BL film-rail parts that stay put for transport: the stub + its far-joint L + thumb screw
+# the swing DC builds the full panel then ERASES the un-split corners + full-width seals (generate_lighttrap_model), and the
+# fixed film-plane left rig is emitted inside the same ruby block — neither swings
+SWING_ERASED = re.compile(r"^(Panel near corner|Panel far corner .40mm.|EPDM seal left|EPDM seal right|EPDM seal bottom L$|EPDM seal bottom R$|EPDM seal top$)"
+                          r"|^(U-rail|Rail far flange|Rail joint|Bridge |Saddle|Seat |FP |Hub )")
 SWING_NOT_MOVING = re.compile(r"removable|apron strip|draw latch|latch keeper|latch bail|\bstay\b|clevis|turnbuckle", re.I)
 _REGION = (-1000, 2700, -45, 2400, 0, 2400)   # X, Yd, Z window the swing can reach at the door end (both walls)
 
@@ -108,7 +112,7 @@ def swing_points():
     blk = ruby[ruby.index("# ═══ Panel Swing — DYNAMIC COMPONENT"):ruby.index("# ═══ Cargo Doors — DYNAMIC COMPONENT")]
     pts = []
     for name, P, v in _faces(blk):
-        if not SWING_NOT_MOVING.search(name):
+        if not SWING_NOT_MOVING.search(name) and not SWING_ERASED.search(name):
             pts += _sample(P, v)
     return pts
 
@@ -155,10 +159,38 @@ def stowed():
                                                               t.WALKWAY_H + t.FP_RAIL_FLANGE]}
 
 
+def swing_boxes():
+    """The swinging parts' boxes in the leaf's closed-pose coords (each built axis-aligned there): the reverse test
+    rotates fixed-part points back through the swing into this frame, which catches a small fixed part buried
+    inside a big moving solid (its faces never pass through the small part, so the surface sampling misses it)."""
+    import generate_lighttrap_model as lt
+    ruby = lt.generate_ruby()
+    blk = ruby[ruby.index("# ═══ Panel Swing — DYNAMIC COMPONENT"):ruby.index("# ═══ Cargo Doors — DYNAMIC COMPONENT")]
+    return [(name, _bbox(P, v)) for name, P, v in _faces(blk) if not SWING_NOT_MOVING.search(name) and not SWING_ERASED.search(name)]
+
+
+def _buried(b, boxes, px, py, ang, margin):
+    """True when a point of fixed box b, swept back through 0..ang about the pivot, lies inside a swinging box (+margin)."""
+    x0, y0, z0, x1, y1, z1 = b
+    pts = [(x0 + (x1 - x0) * i / 3, y0 + (y1 - y0) * j / 3, z0 + (z1 - z0) * k / 3) for i in range(4) for j in range(4) for k in range(4)]
+    near = [q for _, q in boxes if q[2] - margin <= z1 and q[5] + margin >= z0]
+    for x, y, z in pts:
+        r, a0 = math.hypot(x - px, y - py), math.atan2(y - py, x - px)
+        n = max(2, int(r * ang / 4))
+        for k in range(n + 1):
+            a = a0 - ang * k / n
+            X, Y = px + r * math.cos(a), py + r * math.sin(a)
+            for q in near:
+                if q[0] - margin <= X <= q[3] + margin and q[1] - margin <= Y <= q[4] + margin and q[2] - margin <= z <= q[5] + margin:
+                    return True
+    return False
+
+
 def run(margin=0.0):
     import tbs_constants as t
     px, py, ang = t.PIVOT_X, t.PIVOT_YD, math.radians(t.SWING_LOCK_DEG)
     pts = swing_points()
+    boxes = swing_boxes()
     polar = [(math.hypot(x - px, y - py), math.atan2(y - py, x - px), z) for x, y, z in pts]
     hits = []
     for (comp, name, *_), b in obstacles().items():
@@ -174,6 +206,9 @@ def run(margin=0.0):
             if any(x0 <= px + r * math.cos(a0 + ang * k / n) <= x1 and y0 <= py + r * math.sin(a0 + ang * k / n) <= y1
                    for k in range(n + 1)):
                 hits.append((comp, name, b)); break
+        else:
+            if (b[4] - b[1]) * (b[3] - b[0]) < 400 * 400 and _buried(b, boxes, px, py, ang, margin):   # small fixed parts only
+                hits.append((comp, name, b))
     return hits
 
 

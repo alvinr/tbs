@@ -204,8 +204,8 @@ FP_LIFT_L_T        = 6.35 # far-joint L bracket: 304 angle 2 × 2 × ¼in (mm)
 FP_LIFT_L_W        = 44   # far-joint L bracket: horizontal leg trimmed to this from the vertical leg's outer face (mm) — 0.35mm short of the rail lip
 FP_LIFT_L_YD       = (-28, 45)  # far-joint L bracket span about the cut (mm): the lap under the removable stops 10mm clear of the transport-swung leaf (strip batten, BL)
 FP_LIFT_L_UP       = 40   # far-joint L bracket: vertical leg trimmed to this from the bottom face (mm) — 16mm under the swung bay-wall bottom beam (Z282)
-LEFT_CUT_YD        = 2104 # left-rail cut Yd: removable (0..cut) lifts out, the stub (cut..far wall) stays. Set so the transport-swung
-                          # far bay-wall bottom beam (Z282–332) clears the stub end by 12mm in plan (2090 clipped it 1.7mm; check_swing_sweep)
+LEFT_CUT_YD        = 2132 # left-rail cut Yd: removable (0..cut) lifts out, the stub (cut..far wall) stays. Set so everything left
+                          # behind (stub, far-joint L + thumb-screw knob, BL + TL) clears the transport-swung panel by >=10mm (check_swing_sweep)
 FP_LIFT_THUMB_YD   = -14  # far-joint M6 thumb screw, about the cut (mid-lap): up from below through the L's bottom leg into an M6 tap in the removable's bottom flange — the only far fixing (no far dowel; the near-end dowels locate) (mm)
 FP_RAIL_STOW_X0    = 760  # transport: both removable left-rail sections lie flat on their webs on the far walkway grating from here (clear of the purple X-slide, X<=719), bungeed down (mm)
 FP_RAIL_STOW_YD    = (2080, 2170)  # their two lanes (web edge nearest the pinhole wall), each 76mm wide — under the film frame's bottom edge (Z267), wall-bolt heads at Yd>=2346 (mm)
@@ -1882,7 +1882,7 @@ PANEL_Z_TOP    = 2300   # swing-panel top edge Z (mm)
 HP_STILE_X0    = 0      # leaf pivot-edge stile (2×2 RHS) X: flush with the door plane, so the far bay-wall beams butt it full-face
 HP_STILE_Z0    = 282    # stile bottom = the leaf's bottom edge (PANEL_FLOOR_GAP_SIDE, level with the bay-wall bottom beam): clears the walkway foot plates in the swing
 HP_STILE_W     = 50     # stile section (mm, 2×2 RHS nominal); also the hinge-bracket width (Yd), on the near side of the pivot line
-HP_HINGE_BRKT_ZS = (300, 1180, 2000)   # hinge-bracket bottom Z (mm), stile → hub
+HP_HINGE_BRKT_ZS = (300, 1180, 1970)   # hinge-bracket bottom Z (mm), stile → hub — all on the hub tube (Z180–PIVOT_BUSH_Z[1] 2050), clear of the bearings
 HP_HINGE_BRKT_H  = 70   # hinge-bracket height (mm)
 HP_HINGE_BRKT_L  = PIVOT_X - (HP_STILE_X0 + HP_STILE_W) - PIVOT_HUB_OD / 2   # 67 — stile face → hub OD on the pivot line; the end is saddle-cut to the tube
 assert PIVOT_YD + PIVOT_PLATE_D / 2 <= C_WID - FLOOR_SUBPLATE_WALL_GAP

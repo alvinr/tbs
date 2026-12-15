@@ -1232,7 +1232,7 @@ def sheet5():
         ax.plot([n0, n1], [hlz, hlz], color=C_OUT, lw=1.0, zorder=8)                       # half-lap line
         xc = (n0 + n1) / 2                                                                 # #14 TEK hold-down at EACH lap (tip + post) — from the underside up into the walkway beam
         _bolt(ax, xc, az - ah/2, ah + 6, vert=True, d=5, nut=False)                        # standard bolt/screw convention (hex head + shank), driven from the underside
-    leader(ax, (XIN0 + XIN1) / 2, az - ah/2 - 10, XT + 120, az - ah/2 - 60,
+    leader(ax, (XIN0 + XIN1) / 2, az - ah/2 - 10, XT + 120, az - ah/2 - 100,
            "#14 TEK hold-down\n(×4 — 1 per lap; see detail)", fs=5.3, font=FONT, ha="left")
     for n0, n1 in ((XIN0, XIN1), (XOUT0, XOUT1)):                                          # LOCATE each TEK clearance hole: dim_h along the arm (from the notch edge → CL)
         draw_dim_h(ax, n0, (n0 + n1) / 2, az + ah/2 + 15, fmt_mm(RWK_BEARER_W / 2), fs=4.6, font=FONT, above=True)

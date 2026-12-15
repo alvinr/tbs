@@ -2091,12 +2091,12 @@ def sheet_e8():
         axA.add_patch(Rectangle((bx - 2.5, C_WID - fl_t - 6), 5, WALL_T + fl_t + ext_t + 12, fc=C_BOLT, ec="none", zorder=5))  # shank
         axA.add_patch(Rectangle((bx - 5.5, C_WID + WALL_T + ext_t), 11, 5.5, fc=C_BOLT, ec=OUT, lw=0.5, zorder=6))            # HEX HEAD — OUTSIDE
         axA.add_patch(Rectangle((bx - 5, C_WID - fl_t - 5.5), 10, 5.5, fc="#6A6A72", ec=OUT, lw=0.6, zorder=6))               # NUT — INSIDE
-    leader(axA, cx + 38, C_WID - fl_t - 5.5, cx + 78, C_WID - fl_t - 30, "M12 NUTS inside (container)", ha="left", fs=5.0, color=OUT, font=FONT)
+    leader(axA, cx + 38, C_WID - fl_t - 5.5, cx + 78, C_WID - fl_t - 20, "M12 NUTS inside (container)", ha="left", fs=5.0, color=OUT, font=FONT)
     leader(axA, cx - 38 - WALL_SLEEVE_OD / 2, C_WID + WALL_T / 2, 150, C_WID + WALL_T / 2, f"M12×75 · CRUSH SLEEVE\nØ{WALL_SLEEVE_OD}/Ø{WALL_SLEEVE_ID}, cut to depth", ha="center", fs=5.0, color=OUT, font=FONT)
     draw_dim_h(axA, cx - bw / 2, cx + bw / 2, C_WID + fl_t + 44, f"{bw}mm", offset=7, fs=5.5, font=FONT, above=False)
     draw_dim_h(axA, cx - 38, cx + 38, 2250, f"{FP_RAIL_WEB}mm gauge", fs=5, font=FONT)
-    leader(axA, cx + 18, C_WID - fl_t, cx + 82, C_WID - fl_t - 7, "rail END butts the flange INNER face", ha="left", fs=5.2, color=OUT, font=FONT)
-    leader(axA, cx + bw / 2, C_WID + WALL_T + ext_t, cx + 78, C_WID + WALL_T + 7, "exterior plate — hex heads OUTSIDE", ha="left", fs=5.2, color=OUT, font=FONT)
+    leader(axA, cx + 18, C_WID - fl_t, cx + 82, C_WID - fl_t - 50, "rail END butts the flange INNER face", ha="left", fs=5.2, color=OUT, font=FONT)
+    leader(axA, cx + bw / 2, C_WID + WALL_T + ext_t, cx + 78, C_WID + WALL_T + 15, "exterior plate — hex heads OUTSIDE", ha="left", fs=5.2, color=OUT, font=FONT)
     leader(axA, cx - 38, C_WID - fl_t + 2, PIVOT_X + PIVOT_POST_OD / 2 + 4, 2316, f"M12 bolts CLEAR\nthe Ø{PIVOT_POST_OD} post", ha="left", fs=5, color=OUT, font=FONT)
     axA.text(230, 2426, "VIEW A — PLAN (looking down, rear-left corner)", fontsize=7, ha="center", fontweight="bold", color=ANNO, **FONT)
 
@@ -2342,8 +2342,8 @@ def sheet_f2():
             key = (end, fl)
             ref = 0 if end == "L" else L
             k = dims_done.get(key, 0)
-            draw_dim_h(axA, min(ref, x), max(ref, x), dy - (10 * k if fl == "bot" else -10 * k), f"{d}mm", fs=5.0, font=FONT,
-                       above=(fl == "top"), offset=5)
+            draw_dim_h(axA, min(ref, x), max(ref, x), dy - (22 * k if fl == "bot" else -22 * k), f"{d}mm", fs=5.0, font=FONT,
+                       above=(fl == "top"), offset=10)
             dims_done[key] = k + 1
         csk = [f for f in feats if f[4] is None]
         if csk:
@@ -2372,14 +2372,14 @@ def sheet_f2():
             for dx in (-dia / 2, dia / 2):
                 ax.plot([x + dx] * 2, [0, t], color=OUT, lw=0.6, ls=(0, (2, 1.5)), zorder=5)
             ax.plot([x] * 2, [-6 - 8 * k, t + 4], **WIT)
-            draw_dim_h(ax, min(ref, x), max(ref, x), -6 - 8 * k, f"{fmt_mm(abs(x - ref))}", fs=4.6, font=FONT, above=False, offset=3)
+            draw_dim_h(ax, min(ref, x), max(ref, x), -6 - 16 * k, f"{fmt_mm(abs(x - ref))}", fs=4.6, font=FONT, above=False, offset=10)
         if web:
             wz = nut_z
             draw_circle(ax, web, wz, 3, lw=0.9, color=OUT, zorder=6)
             draw_circle(ax, web, wz, 2.5, lw=0.5, color=OUT, zorder=6)                       # tapped: major + minor
             ax.plot([web] * 2, [wz, D + 8], **WIT)
             draw_dim_h(ax, web, ref, D + 8, f"{fmt_mm(abs(ref - web))}", fs=4.6, font=FONT, offset=3)
-            draw_dim_v(ax, ref + 8, 0, wz, f"{wz}mm", fs=4.6, font=FONT, right=True)
+            draw_dim_v(ax, ref - 8, 0, wz, f"{wz}mm", fs=4.6, font=FONT, right=False)
         ax.set_title(title, fontsize=6.6, fontweight="bold", color=OUT, loc="left", **FONT)
         return ax
     nh = [(d, FP_LIFT_PIN_D + 0.2, "dwl") for d in FP_LIFT_NEAR_PIN_YD]

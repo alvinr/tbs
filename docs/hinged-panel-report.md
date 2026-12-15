@@ -206,7 +206,7 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Housing openings | Two, **80° arc each, 180° apart** (full height) — one facing the exterior, one facing the interior/walkway |
 | Rotating drum | 1/8in HDPE C-shell, **Ø<!-- BEGIN fact:lt_drum_od_mm -->758<!-- END fact:lt_drum_od_mm -->mm OD** (~Ø<!-- BEGIN fact:lt_drum_bore_mm -->752<!-- END fact:lt_drum_bore_mm -->mm bore), single **80° opening**, edge-stiffened, rotates inside the housing on a <!-- BEGIN fact:lt_run_gap_mm -->16<!-- END fact:lt_run_gap_mm -->mm running gap |
 | Internal baffles | **None** — light-tightness is by the fixed-housing geometry (openings <90°, 180° apart; §3.5) |
-| Drum/housing height | 1,883mm drum, floor gap to cap top (2,100mm to cap top AFF; cage/beam top 2,217mm, 171mm under the ceiling) |
+| Drum/housing height | <!-- BEGIN fact:lt_drum_height_mm -->1,883<!-- END fact:lt_drum_height_mm -->mm drum, floor gap to cap top (2,100mm to cap top AFF; cage/beam top 2,217mm, 171mm under the ceiling); <!-- BEGIN fact:lt_drum_clear_height_mm -->1,867<!-- END fact:lt_drum_clear_height_mm -->mm standing clear height between the cap inner faces |
 | Mounting | Carried with the panel: the panel bottom rides at the 217mm floor gap and the drum-cage underside clears the walkway posts and tray rim as it swings (§5.3). The operator steps up from the walkway deck into the drum |
 | Weight | §2.4 groups B (fixed housing) and C (rotating drum) |
 | Top cap | 8mm 6061-T6 aluminum disc, bolted stub-shaft hub (4×M10 flange); the HDPE shell laps + SS-rivets + DP8010 to a rolled rim-angle on the cap (see Light-Trap Sheet 4) |
@@ -397,8 +397,8 @@ must clear the tallest fixed obstacle in the swept path — the **left walkway's
 cantilever posts** (Z115), which stay bolted during the swing and stand taller than the
 processing-tray rim (Z70–81 on the sloped floor). The cage clears the posts by **25mm** and the
 tray rim by at least 59mm (the bottom axle beam uses a shallower section to win 10mm from the
-lower hub without raising the drum), at a cost of 87mm of drum interior — still clearing a
-1,780mm operator by 103mm.
+lower hub without raising the drum). The raised drum bottom leaves <!-- BEGIN fact:lt_drum_clear_height_mm -->1,867<!-- END fact:lt_drum_clear_height_mm -->mm clear between
+the cap inner faces, clearing a <!-- BEGIN fact:lt_operator_height_mm -->1,780<!-- END fact:lt_operator_height_mm -->mm operator by <!-- BEGIN fact:lt_operator_headroom_mm -->87<!-- END fact:lt_operator_headroom_mm -->mm.
 
 **Why the panel bottom is stepped (corner zones at 282mm).** The 217mm gap above is the *center*
 zone, under the drum bay. The near/far **corner zones** of the panel bottom step **up** to **282mm**

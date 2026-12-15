@@ -784,3 +784,31 @@ lt_run_gap_mm:
   constant: LT_RUN_GAP
   unit: mm
   owner: hinged-panel-report.md
+
+# Light-trap drum height + operator headroom — derived from DRUM_H_LT, PANEL_FLOOR_GAP and the cap
+# thicknesses. The overall height (bottom-cap underside → top-cap top) is NOT the standing clear
+# height (cap inner face → cap inner face); the headroom alias polices the operator margin.
+lt_drum_height_mm:
+  constant: LT_DRUM_HEIGHT
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma
+
+lt_drum_clear_height_mm:
+  constant: LT_DRUM_CLEAR_H
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma
+
+lt_operator_height_mm:
+  constant: LT_OPERATOR_H
+  unit: mm
+  owner: hinged-panel-report.md
+  display: comma
+
+lt_operator_headroom_mm:
+  constant: LT_OPERATOR_HEADROOM
+  unit: mm
+  owner: hinged-panel-report.md
+  aliases:
+    - 'operator by (\d+)\s*mm'

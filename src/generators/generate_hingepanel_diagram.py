@@ -33,6 +33,7 @@ from tbs_constants import LT_PASSAGE_W, C_LT_DRUM, WALKWAY_H, WALKWAY_GRATE_T, W
 from tbs_title_block import title_block
 import tbs_drawing
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock
+from tbs_constants import LT_DRUM_CLEAR_H, LT_OPERATOR_H, LT_OPERATOR_HEADROOM
 from tbs_constants import LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_W, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, DUCT_HEIGHT
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_STANDOFF, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T, HP_LATCH_SLOT
 from tbs_constants import (DIAGRAM_DPI, FONT, BG,
@@ -1051,7 +1052,7 @@ def sheet3():
             ha="center", va="top", fontsize=5.5, color=C_DIM, **FONT, zorder=15)
 
     # ── Person silhouette — standing inside drum, feet at drum floor (H_DRUM_BOT) ──
-    PERSON_H = 1780   # mm — operator height with shoes
+    PERSON_H = LT_OPERATOR_H
     HEAD_R   = 80     # head circle radius
     # Place person inside drum toward the interior wall, clear of centerline text
     PERSON_X = D_DEPTH_R - 130
@@ -2634,7 +2635,7 @@ def sheet15():
         f"    the Z70 tray by {fmt_mm(TRAY_CLR)}).",
         f"  • panel center bottom Z{fmt_num(P_CTR)}, corners step up to Z{fmt_num(P_SIDE)}",
         f"    (step {fmt_mm(P_SIDE - P_CTR)}) — now over-clears the Z180/200 wall legs.",
-        f"  • costs drum interior: 1970 → 1883 (clears a 1780 operator by 103).",
+        f"  • drum clear height {fmt_mm(LT_DRUM_CLEAR_H)} (clears a {fmt_mm(LT_OPERATOR_H)} operator by {fmt_mm(LT_OPERATOR_HEADROOM)}).",
         "Only the walkway GRATE lifts out; the floor-leg posts + tray stay.",
     ], WID + 45, 575, spacing=22, fs=5, title_fs=6, color="#403000",
        title_color="#806010", width=575, border_color="#806010", font=FONT)

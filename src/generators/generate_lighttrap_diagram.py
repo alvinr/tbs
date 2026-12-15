@@ -26,9 +26,10 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 import math
+import textwrap
 import os
 
-from tbs_constants import C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_LT_DRUM, DRUM_CX, DRUM_CY, DRUM_D, DRUM_H_LT, PANEL_FLOOR_GAP, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_LAP_H, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_PITCH, LT_RIVET_N, LT_RIM_LEG, LT_RIM_T, LT_RIM_RIVET_PITCH, LT_SHELL_ARC, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_PLATE_T, LT_TOPRING_OD, LT_COLLAR_OD, LT_RING_BOLT_PCD, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_AXLE_BEAM_H, LT_AXLE_BEAM_W, LT_AXLE_BEAM_T, LT_AXLE_BEAM_SPAN, LT_STUB_SHAFT_L, LT_BRG_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_TBEAM_Z0, LT_BBEAM_Z1, LT_EDGE_CHAN_LEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_END_BOLT, LT_STRIP_LEG, LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_HOUSING_ARC, LT_WIPER_N, LT_WIPER_TRIM, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_END_SEAL_T, LT_END_SEAL_W, DIAGRAM_DPI, DIAGRAMS_DIR, FONT, BG
+from tbs_constants import C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_LT_DRUM, DRUM_CX, DRUM_CY, DRUM_D, DRUM_H_LT, PANEL_FLOOR_GAP, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_LAP_H, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_PITCH, LT_RIVET_N, LT_RIM_LEG, LT_RIM_T, LT_RIM_RIVET_PITCH, LT_SHELL_ARC, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_PLATE_T, LT_TOPRING_OD, LT_COLLAR_OD, LT_RING_BOLT_PCD, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_AXLE_BEAM_H, LT_AXLE_BEAM_W, LT_AXLE_BEAM_T, LT_AXLE_BEAM_SPAN, LT_STUB_SHAFT_L, LT_BRG_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_TBEAM_Z0, LT_BBEAM_Z1, LT_EDGE_CHAN_LEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_END_BOLT, LT_STRIP_LEG, LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_HOUSING_ARC, LT_HOUSING_RIVET_PITCH, LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_N, LT_DRUM_CLEAR_H, LT_WIPER_N, LT_WIPER_TRIM, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_END_SEAL_T, LT_END_SEAL_W, DIAGRAM_DPI, DIAGRAMS_DIR, FONT, BG
 from tbs_drawing import (
     draw_dim_h, draw_dim_v, draw_rect, draw_circle, draw_cl_v, draw_cl_h,
     leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in,
@@ -48,10 +49,6 @@ GRAB_D  = 12.7  # handle bar Ø (mm) — 0.50" round bar (1871A65)
 GRAB_L  = 308   # overall handle length (mm) — 12.13" (feet at the ends)
 GRAB_SO = 52    # grip standoff / arch height off the stile face (mm) — 2.06"
 GRAB_Z  = 900   # mounting height above floor (mm)
-
-# ── Housing skin → frame beam blind rivets (hinged-panel-report.md §3.4; parts.py ll-rim-rivets) ──
-HOUSING_RIVET_PITCH = 150   # mm along each 100° arc
-HOUSING_RIVETS_PER_ARC = round(math.pi * DRUM_D * (LT_HOUSING_ARC / 2) / 360 / HOUSING_RIVET_PITCH) + 1
 
 # ── Derived running clearance (drum OD → housing bore), single-sourced ───────
 RUN_GAP = LT_HOUSING_R - LT_HOUSING_T - LT_DRUM_OR   # radial gap, mm
@@ -221,8 +218,8 @@ def draw_sheet1():
     Z_HBOT, Z_HTOP = LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP   # fixed housing skin: 93 → 2167
     Z_TBM0, Z_TBM1 = LT_TBEAM_Z0, LT_CAGE_TOP     # top axle beam: 2167 → 2217
     Z_BBM0, Z_BBM1 = LT_CAGE_BOT, LT_BBEAM_Z1     # bottom axle beam (50×40 RHS)
-    Z_CAP_B = Z_DBOT + LT_CAP_BOT_T               # bottom cap inner face (138)
-    Z_CAP_T = Z_DTOP - LT_CAP_TOP_T               # top cap inner face (2092)
+    Z_CAP_B = Z_DBOT + LT_CAP_BOT_T               # bottom cap inner face
+    Z_CAP_T = Z_DTOP - LT_CAP_TOP_T               # top cap inner face
     z_ubrg = Z_DTOP + LT_BRG_STANDOFF             # upper bearing bottom — above the top cap (2130)
     z_lbrg = Z_DBOT - SKF6215_W                   # lower bearing bottom — below the bottom cap (105)
 
@@ -311,7 +308,7 @@ def draw_sheet1():
               (Z_DBOT - _FL) - z_lbrg, fc=C_STEEL, lw=1.0, zorder=10)                            # lower Ø75 shaft (bearing → flange)
     leader(ax, X_AX - SKF6215_OD / 2, z_ubrg + SKF6215_W / 2,
            HO_L - 350, Z_DTOP + 150,
-           f"UPPER: {fmt_mm(LT_CAP_TOP_T)} Al cap → Ø160 steel flange →\n{fmt_dia(SKF6215_ID)} stub shaft →"
+           f"UPPER: {fmt_mm(LT_CAP_TOP_T)} Al cap → Ø160 steel flange →\n{fmt_dia(SKF6215_ID)} stub shaft → "
            f"SKF 6215-2RS1 ({fmt_dia(SKF6215_ID)} bore)\nHANGS below the top beam · isolated\nAl ring, 6×M10",
            fs=6, color=C_OUT, ha="center", arrow_style="->", font=FONT)
     leader(ax, X_AX - SKF6215_OD / 2, z_lbrg + SKF6215_W / 2,
@@ -320,8 +317,8 @@ def draw_sheet1():
            f"SKF 6215-2RS1 FLOATS above the bottom beam · steel collar, 8×M10",
            fs=6, color=C_OUT, ha="center", arrow_style="->", font=FONT)
     leader(ax, X_AX, z_ubrg + SKF6215_W + LT_BRG_PLATE_T / 2 + 30,
-           HO_L - 275, Z_TBM1 + 135,
-           "TOP AXLE BEAM 50×50 (end-on) on the Ø240 mount plate\n(beam spans Yd — full span on Sheet 8)",
+           HO_L - 275, Z_TBM1 + 260,
+           "TOP AXLE BEAM 50×50 (end-on)\non the Ø240 mount plate\n(spans Yd — full span on Sheet 8)",
            fs=6, color=C_DIM, ha="center", arrow_style="->", font=FONT)
 
     # ── Grab rail on a STEEL STILE spanning the two caps — the pull load goes into the
@@ -370,8 +367,8 @@ def draw_sheet1():
     # ── Dimensions ───────────────────────────────────────────────────────────
     draw_dim_h(ax, HO_L, HO_R, Z_TOP + 300, f"{fmt_dia(DRUM_D)} HOUSING OD",
                offset=90, fs=7, font=FONT)
-    draw_dim_v(ax, HO_L - 600, Z_BOT, Z_TOP,
-               f"{fmt_mm(DRUM_H_LT - PANEL_FLOOR_GAP)} CLEAR", offset=95, fs=7, font=FONT)
+    draw_dim_v(ax, HO_L - 600, Z_CAP_B, Z_CAP_T,
+               f"{fmt_mm(LT_DRUM_CLEAR_H)} CLEAR", offset=95, fs=7, font=FONT)
     draw_dim_v(ax, X_HI - 160, 0, Z_TOP, f"{fmt_mm(DRUM_H_LT)} TOP AFF",
                offset=95, fs=7, right=True, font=FONT)
     leader(ax, HI_R - 2, 1300,
@@ -683,19 +680,18 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
         blind_rivet(ax, odx - S * 1.5, zc, 0, S * (LT_DRUM_T + LT_WIPER_HOLDER_W), d=S * LT_RIVET_D)
     for zz in (-134, -126):                                                                  # break (shell + brush continue down)
         ax.plot([DPT - 3, odx + HW + CHAN + 3], [zz - 3, zz + 3], color=C_OUT, lw=0.6, zorder=9)
-    leader(ax, odx + HW + CHAN + S * 6, br_top - 22, 250, -CAPT - 150,
-           f"RUNNING-GAP BRUSH — 74405T126 strip brush in an 8813T426 Al holder ({LT_WIPER_N} strips,\nSheet 7): the holder is DP8010-BONDED to the HDPE shell (brown, PRIMARY) + a SINGLE\nbackup blind rivet (washer inside) — a 2nd/upper rivet would foul the rim-angle L; see\nHOLDER PROFILE inset →; runs clear BELOW the cap lap",
+    leader(ax, odx + HW + CHAN + S * 6, br_top - 22, 170, -CAPT - 150,
+           textwrap.fill(f"RUNNING-GAP BRUSH — 74405T126 strip brush in an 8813T426 Al holder ({LT_WIPER_N} strips, Sheet 7): the holder is DP8010-BONDED to the HDPE shell (brown, PRIMARY) + a SINGLE backup blind rivet (washer inside) — a 2nd/upper rivet would foul the rim-angle L; see HOLDER PROFILE inset →; runs clear BELOW the cap lap", 50),
            fs=6.0, color=C_OUT, ha="left", arrow_style="->", font=FONT)
 
     # ── Section dimensions + callouts (all to the 7:1 geometry) ──────────────
     draw_dim_v(ax, DPT + SHT + 40, 0, LIP, f"{fmt_mm(LT_LAP_H)} LAP", offset=42, fs=6.5, right=True, font=FONT)
-    draw_dim_h(ax, DPT, DPT + SHT, -55, f"{fmt_in(LT_DRUM_T)} SHELL", offset=40, fs=6.2,
-               above=False, font=FONT)
+    draw_dim_h(ax, DPT, DPT + SHT, LIP + 8, f"{fmt_in(LT_DRUM_T)} SHELL", offset=30, fs=6.2, font=FONT)
     draw_dim_v(ax, -360, -CAPT, 0, f"{fmt_mm(LT_CAP_TOP_T)} CAP", offset=44, fs=6.2, font=FONT)
     # rivet positions (dim_v: shell-rivet CL height on the lap; dim_h: leg-rivet in from the lip)
-    draw_dim_v(ax, DPT + SHT + 130, 0, rz, f"{fmt_mm(LT_LAP_H / 2)} shell-rivet CL", offset=40, fs=6.0, right=True, font=FONT)
-    draw_dim_h(ax, -RIML / 2, 0, -CAPT - 22, f"{fmt_mm(LT_RIM_LEG / 2)} leg-rivet from lip", offset=34, fs=6.0, above=False, font=FONT)
-    draw_dim_v(ax, -RIML / 2 - 30, -CAPT, LEGT, f"{fmt_mm(LT_CAP_TOP_T + LT_RIM_T)} leg-rivet grip\n(flat leg → cap)", offset=40, fs=6.0, font=FONT)
+    draw_dim_v(ax, DPT + SHT + 130, 0, rz, f"{fmt_mm(LT_LAP_H / 2)}", offset=40, fs=6.0, right=True, font=FONT)
+    draw_dim_h(ax, -RIML / 2, 0, -CAPT - 22, f"{fmt_mm(LT_RIM_LEG / 2)}", offset=34, fs=6.0, above=False, font=FONT)
+    draw_dim_v(ax, -RIML / 2 - 30, -CAPT, LEGT, f"{fmt_mm(LT_CAP_TOP_T + LT_RIM_T)} GRIP", offset=40, fs=6.0, font=FONT, lbl_bg=True)
     leader(ax, (DPT + SHT - LEGT) / 2, rz, 200, rz + 70,
            f"SS {fmt_in(LT_RIVET_D)} BLIND RIVET (radial, low-profile head)\nthrough shell + lip · ~{fmt_mm(LT_RIVET_PITCH)} circumferential pitch",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
@@ -708,12 +704,12 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
     leader(ax, DPT / 2, 40, 250, -30,
            "3M DP8010 bead\n(bond + light seal)", fs=6.5, color="#5A3020",
            ha="left", arrow_style="->", font=FONT)
-    leader(ax, -RIML / 2, LEGT / 2, -300, -CAPT - 55,
-           f"FLAT LEG → CAP rivet\n(SS blind, @ {fmt_mm(LT_RIM_RIVET_PITCH)} circumferential)", fs=6.2, color=C_DIM,
+    leader(ax, -RIML / 2, -CAPT - 8, -300, -CAPT - 55,
+           f"FLAT LEG → CAP rivet ({fmt_mm(LT_CAP_TOP_T + LT_RIM_T)} grip)\n(SS blind, @ {fmt_mm(LT_RIM_RIVET_PITCH)} circumferential)", fs=6.2, color=C_DIM,
            ha="right", arrow_style="->", font=FONT)
 
     # ── Section scale bar (20 mm, to the 7:1 geometry) ───────────────────────
-    sbx, sbz = 60, -CAPT - 60
+    sbx, sbz = -300, -CAPT - 140
     ax.plot([sbx, sbx + S * 20], [sbz, sbz], color=C_OUT, lw=1.4, zorder=8)
     for xt in (sbx, sbx + S * 10, sbx + S * 20):
         ax.plot([xt, xt], [sbz - 6, sbz + 6], color=C_OUT, lw=1.0, zorder=8)
@@ -735,9 +731,9 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
         a = math.radians(t)
         ax.plot([pcx, pcx + pr * math.cos(a)], [pcz, pcz + pr * math.sin(a)],
                 color="#B08020", lw=1.4, zorder=6)
-    ax.text(pcx + pr + 18, pcz, f"{LT_OPENING_DEG}° OPENING\n(no rim / shell)", ha="left",
+    ax.text(pcx + 0.62 * pr, pcz, f"{LT_OPENING_DEG}° OPENING\n(no rim / shell)", ha="center",
             va="center", fontsize=6.2, color="#B08020", **FONT, zorder=7)
-    ax.text(pcx, pcz, f"{fmt_dia(LT_CAP_OD)}\ncap rim ({LT_SHELL_ARC}° arc)\nCAP PLAN — 1:2", ha="center",
+    ax.text(pcx - 0.42 * pr, pcz, f"{fmt_dia(LT_CAP_OD)}\ncap rim ({LT_SHELL_ARC}° arc)\nCAP PLAN — 1:2", ha="center",
             va="center", fontsize=7, color=C_DIM, **FONT, zorder=7)
     ax.text(pcx, pcz - pr - 40,
             f"RIVET PATTERN — {fmt_num(LT_RIVET_N)}× {fmt_in(LT_RIVET_D)} per cap @ ~{fmt_mm(LT_RIVET_PITCH)} pitch\n"
@@ -793,15 +789,15 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
         draw_rect(ax, ix(rx) - IS * 3, iz(-LT_DRUM_T) - IS * 1.4, IS * 6, IS * 1.4, fc=C_STEEL, lw=0.6, zorder=6)  # backup washer
     draw_dim_v(ax, ix(-fl - 4), iz(0), iz(GAPmm), f"{fmt_mm(GAPmm)} GAP", offset=30, fs=6.2, font=FONT)
     draw_dim_v(ax, ix(fl + 4), iz(0), iz(hh), f"{fmt_mm(hh)} HOLDER", offset=30, fs=6.2, right=True, font=FONT)
-    leader(ax, ix(-(ch + fl) / 2), iz(HWmm), ix(-4), iz(-LT_DRUM_T) - 120,
-           "8813T426 CENTER-CHANNEL HOLDER (Al, 0.050\" wall, 1.25\" flange):\nflange DP8010-BONDED to the HDPE shell (brown — spreads the load, no pull-through)\n+ one 1/8in blind rivet each side of the channel, backup washer inside",
-           fs=6.0, color=C_OUT, ha="center", arrow_style="->", font=FONT)
-    leader(ax, ix(0), iz(GAPmm), ox, iz(GAPmm + HTmm) + 16,
-           f"74405T126 STRIP BRUSH (5/16\" backing) · 0.010\" black nylon, {fmt_mm(LT_WIPER_TRIM)} trim", fs=6.0, color=C_OUT,
-           ha="center", va="bottom", arrow_style="->", font=FONT)
+    leader(ax, ix(-(ch + fl) / 2), iz(HWmm), ix(-32), iz(-LT_DRUM_T) - 120,
+           textwrap.fill("8813T426 CENTER-CHANNEL HOLDER (Al, 0.050\" wall, 1.25\" flange): flange DP8010-BONDED to the HDPE shell (brown — spreads the load, no pull-through) + one 1/8in blind rivet each side of the channel, backup washer inside", 62),
+           fs=6.0, color=C_OUT, ha="left", arrow_style="->", font=FONT)
+    leader(ax, ix(0), iz(GAPmm), ix(-32), iz(GAPmm + HTmm) + 16,
+           f"74405T126 STRIP BRUSH (5/16\" backing)\n0.010\" black nylon, {fmt_mm(LT_WIPER_TRIM)} trim", fs=6.0, color=C_OUT,
+           ha="left", va="bottom", arrow_style="->", font=FONT)
     ax.text(ix(18), iz(GAPmm + HTmm / 2), "FIXED HOUSING (bore)", ha="center", va="center",
             fontsize=6.2, color=C_DIM, **FONT, zorder=8)
-    ax.text(ox, iz(-LT_DRUM_T) - 70, "ROTATING DRUM OD", ha="center", va="top",
+    ax.text(ix(-32) - 36, iz(-LT_DRUM_T / 2), "ROTATING\nDRUM OD", ha="right", va="center",
             fontsize=6.2, color=C_DIM, **FONT, zorder=8)
 
     # ── Notes ────────────────────────────────────────────────────────────────
@@ -999,7 +995,7 @@ def draw_sheet5():                              # Sheet 5 — bearing hub
     # Vertical (height / thickness), stacked in the center gap:
     draw_dim_v(ax, UX + 255, -bw, bw, f"{fmt_mm(SKF6215_W)} BRG W", offset=44, fs=6.0,
                right=True, font=FONT)
-    draw_dim_v(ax, UX + 330, -18 * SC, 27 * SC, "45mm RING H", offset=44, fs=6.0,
+    draw_dim_v(ax, UX + 350, -18 * SC, 27 * SC, "45mm RING H", offset=44, fs=6.0,
                right=True, font=FONT)
     draw_dim_v(ax, UX + 405, 39 * SC, 87 * SC, "48mm RAIL H", offset=44, fs=6.0,
                right=True, font=FONT)
@@ -1009,22 +1005,20 @@ def draw_sheet5():                              # Sheet 5 — bearing hub
                offset=44, fs=6.0, right=True, font=FONT)
     draw_dim_v(ax, UX - 255, -40 * SC, bw, "52mm SHAFT L", offset=44,
                fs=6.0, font=FONT)
-    leader(ax, UX + rs, -13.5 * SC, UX + 150, 102 * SC,
+    leader(ax, UX + rs, -13.5 * SC, UX + 60, 118 * SC,
            "DRUM-SIDE CIRCLIP (DIN 471) +\nBEAM-SIDE END-RETAINER PLATE —\ntogether fix the bearing on the shaft",
-           fs=6.2, color=C_OUT, ha="left", arrow_style="->", font=FONT)
-    leader(ax, UX + 40 * SC, bw + 2 * SC, UX - 150, 118 * SC,
-           "END-RETAINER PLATE — Ø90×4 steel, bolted to the shaft end (M10 CSK); its rim\n"
-           "clamps the inner-race face, so the hanging load runs through a BOLTED member,\n"
-           "not a lone circlip. Sits in the ring-bore pocket, ≈10mm clear of the fixed beam",
+           fs=6.2, color=C_OUT, ha="center", arrow_style="->", font=FONT)
+    leader(ax, UX - 40 * SC, bw + 2 * SC, UX - 185, 118 * SC,
+           "END-RETAINER PLATE — Ø90×4 steel,\nM10 CSK into the shaft end",
            fs=6.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
 
     # ── Lower-hub callouts (right column) ────────────────────────────────────
     RxL = LX + HALF + 60
     lo_labels = [
-        (58 * SC,  (0, 115 * SC),         f"BOTTOM CAP {fmt_mm(LT_CAP_BOT_T)} 6061-T6 Al\nbolt into TAPPED 4×M10 flange"),
-        (-48 * SC, (100 * SC, -40 * SC),  "MOUNT PLATE — 8×M10 tapped\n(Ø240×12 steel, welded to the beam)"),
+        (58 * SC,  (120 * SC, 55 * SC + CAPd / 2), f"BOTTOM CAP {fmt_mm(LT_CAP_BOT_T)} 6061-T6 Al\nbolt into TAPPED 4×M10 flange"),
+        (-55 * SC, (100 * SC, -40 * SC),  "MOUNT PLATE — 8×M10 tapped\n(Ø240×12 steel, welded to the beam)"),
         (12 * SC,  (ro + 20 * SC, 0),     "STEEL FLOOR COLLAR (BOLTED, not welded) — FLOATING bearing:\nthe outer race is deliberately NOT axially retained. The plain Ø130 H7\nbore locates it radially + it slides freely for thermal growth; the bearing\nis a captive unit held on the shaft by the circlips (upper bearing = located)"),
-        (-18 * SC, (ro - 6 * SC, -18 * SC), "COLLAR → MOUNT PLATE:\n8×M10 tapped (plate welded to beam)"),
+        (-30 * SC, (ro - 6 * SC, -18 * SC), "COLLAR → MOUNT PLATE:\n8×M10 tapped (plate welded to beam)"),
     ]
     for zt, (tx, tz), txt in lo_labels:
         leader(ax, LX + tx, tz, RxL, zt, txt, fs=6.5, color=C_OUT, ha="left",
@@ -1085,7 +1079,7 @@ def draw_sheet5():                              # Sheet 5 — bearing hub
         f"Bearing ×2: SKF 6215-2RS1 — {fmt_dia(SKF6215_ID)}×{fmt_dia(SKF6215_OD)}×{fmt_mm(SKF6215_W)}, sealed 2RS, C3, −40 to +120°C, 68.9 kN dyn / 49 kN static.",
         f"Caps ×2 (identical): {fmt_mm(LT_CAP_TOP_T)} 6061-T6 Al — drum → cap → 4×M10 steel flange → Ø75 stub shaft → bearing.",
         "Bearing mounts: each SKF 6215 seats in an isolated ring/collar that bolts (M10 tapped) into a Ø240×12 steel MOUNT PLATE fillet-welded across the 50×50 beam — the ring's Ø200 bolt circle is far wider than the beam, and the 12mm plate taps directly (no rivet-nuts). Upper ring nylon-isolated; lower collar floats. Cap→flange: countersunk bolt in the cap, threading into the TAPPED steel flange (no nut). Full fastening on Sheet 6.",
-        "Axial retention — INNER race: circlip on the stub shaft each side of each bearing (DIN 471). OUTER race: the UPPER bearing is LOCATED — the outer race seats on a machined shoulder (bore steps Ø130→Ø122, drum side) that carries the hanging load, captured by a DIN 472 retaining ring on the beam side; the LOWER bearing FLOATS (plain Ø130 H7 bore, outer race free to slide) so it can't fight thermal growth.",
+        "Axial retention — INNER race: a DIN 471 circlip on the stub shaft each side of each bearing, except the UPPER bearing's beam side, where a Ø90×4 steel END-RETAINER PLATE bolted to the shaft end (M10 CSK) clamps the inner-race face, so the hanging load runs through a bolted member, not a lone circlip; it sits in the ring-bore pocket, ≈10mm clear of the fixed beam. OUTER race: the UPPER bearing is LOCATED — the outer race seats on a machined shoulder (bore steps Ø130→Ø122, drum side) that carries the hanging load, captured by a DIN 472 retaining ring on the beam side; the LOWER bearing FLOATS (plain Ø130 H7 bore, outer race free to slide) so it can't fight thermal growth.",
         "Shaft seat: the stub shaft seats ONLY in the Ø75 h6 bearing bore — the SKF 6215 IS the 'socket' (off-the-shelf; shaft blueprint on Sheet 6). It TERMINATES just below the beam underside — it does NOT penetrate the beam and needs NO clearance bore; the bearing (in the ring below the beam) carries + locates the drum, and the load goes to the beam through the ring bolts.",
         f"ASSEMBLY SEQUENCE: the ring/collar → mount-plate CSK bolt circle (Ø200) sits CLEAR of the Ø160 welded stub-shaft flange, so the drum flange passes the bolt heads on assembly. Bolt the ring to the plate FIRST (mount plate + ring + bearing on the beam), THEN insert the drum stub up into the bearing. The {fmt_dia(LT_CAP_OD)} cap (shown broken — it spans well past the bolt circle) then covers the bolts, so servicing them means un-hanging the drum.",
         "This sheet is the hub ASSEMBLY (how the parts stack). Single-part blueprints + bolt patterns: bearing seats + stub-shaft + end cap on SHEET 6; frame members on SHEET 8.",
@@ -1778,7 +1772,7 @@ def draw_sheet9():
            fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     leader(ax, HOUT, -EXT * 0.72, 150, -EXT - 90, f"FIXED HOUSING SKIN {fmt_mm(LT_HOUSING_T)} (3/16in) UV-HDPE\nextends to the beam OUTER face — NO rim-angle",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
-    leader(ax, (HOUT - _fw) / 2, -EXT * 0.5, 150, -EXT * 0.5 + 20, f"{fmt_in(LT_RIVET_D)} SS BLIND RIVET (low-profile head)\nthru skin + beam wall @ ~{fmt_mm(HOUSING_RIVET_PITCH)}",
+    leader(ax, (HOUT - _fw) / 2, -EXT * 0.5, 150, -EXT * 0.5 + 20, f"{fmt_in(LT_RIVET_D)} SS BLIND RIVET (low-profile head)\nthru skin + beam wall @ ~{fmt_mm(LT_HOUSING_RIVET_PITCH)}",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     ax.text(150, -EXT - 175, "(bottom edge identical, mirrored, to the bottom beam)",
             ha="center", va="center", fontsize=6.2, color=C_DIM, **FONT, zorder=9)
@@ -1837,7 +1831,7 @@ def draw_sheet9():
         ax.plot([pcx + pr * math.cos(t) for t in ts], [pcz + pr * math.sin(t) for t in ts],
                 color=C_OUT, lw=2.6, zorder=6)
         # rivets along each arc
-        n = HOUSING_RIVETS_PER_ARC
+        n = LT_HOUSING_RIVETS_PER_ARC
         for k in range(n):
             t = math.radians(a_lo + (a_hi - a_lo) * (k + 0.5) / n)
             draw_circle(ax, pcx + pr * math.cos(t), pcz + pr * math.sin(t), 5,
@@ -1849,15 +1843,15 @@ def draw_sheet9():
     ax.text(pcx, pcz, f"{fmt_dia(DRUM_D)}\nHOUSING\n({LT_HOUSING_ARC}° rim, 2 arcs)\nHOUSING PLAN — 1:2", ha="center",
             va="center", fontsize=6.8, color=C_DIM, **FONT, zorder=8)
     ax.text(pcx, pcz - pr - 55,
-            f"RIVET PATTERN — {2 * HOUSING_RIVETS_PER_ARC}× {fmt_in(LT_RIVET_D)} per edge @ ~{fmt_mm(HOUSING_RIVET_PITCH)}\n"
-            f"(top + bottom · {4 * HOUSING_RIVETS_PER_ARC} rivets total · rivet symbols schematic)", ha="center", va="top",
+            f"RIVET PATTERN — {LT_HOUSING_RIVET_N}× {fmt_in(LT_RIVET_D)} per edge @ ~{fmt_mm(LT_HOUSING_RIVET_PITCH)}\n"
+            f"(top + bottom · {2 * LT_HOUSING_RIVET_N} rivets total · rivet symbols schematic)", ha="center", va="top",
             fontsize=6.8, color=C_OUT, **FONT, zorder=8)
 
     notes = [
         "HOUSING → FRAME ATTACHMENT  (fixed outer skin — does NOT rotate)",
-        f"1. The housing skin extends to the beam OUTER faces (+{LT_CAGE_TOP - LT_HOUSING_Z_TOP} top / +{LT_HOUSING_Z_BOT - LT_CAGE_BOT} bottom past the inner faces) and BLIND-RIVETS DIRECTLY to the frame top + bottom beams (SECTION A-A; Ø1/8\" 18-8 SS, McMaster 97525A435, {fmt_mm(LT_HOUSING_T)} HDPE → 3mm steel wall, ~{fmt_mm(HOUSING_RIVET_PITCH)} pitch; two 100° arcs — the openings carry no fixing). Set from outside; the set head forms inside the closed RHS. No rim-angle, no welds, no self-drillers.",
+        f"1. The housing skin extends to the beam OUTER faces (+{LT_CAGE_TOP - LT_HOUSING_Z_TOP} top / +{LT_HOUSING_Z_BOT - LT_CAGE_BOT} bottom past the inner faces) and BLIND-RIVETS DIRECTLY to the frame top + bottom beams (SECTION A-A; Ø1/8\" 18-8 SS, McMaster 97525A435, {fmt_mm(LT_HOUSING_T)} HDPE → 3mm steel wall, ~{fmt_mm(LT_HOUSING_RIVET_PITCH)} pitch; two 100° arcs — the openings carry no fixing). Set from outside; the set head forms inside the closed RHS. No rim-angle, no welds, no self-drillers.",
         f"2. The two central axle beams PASS THROUGH the wall at 90° + 270° (beam half-span 481 > housing R{int(DRUM_D // 2)}), so each extension band is NOTCHED around the beam (≈56mm — see Sheet 2). A closed-cell EPDM foam LIGHT-SEAL (ll-beam-notch-seal) wraps the beam at each of the 4 notches + a DP8010/silicone bead — a STATIC light-tight seal (beam + housing both fixed). WITHOUT it the notch is a light leak.",
-        f"3. Drill #30 (Ø{fmt_num(LT_RIVET_HOLE)}), {2 * HOUSING_RIVETS_PER_ARC}× {fmt_in(LT_RIVET_D)} SS blind rivets per edge ({HOUSING_RIVETS_PER_ARC} per arc, end rivets included); light-tightness is carried by the drum + running-gap wipers (the skin edge is a structural fix, not a light seal).",
+        f"3. Drill #30 (Ø{fmt_num(LT_RIVET_HOLE)}), {LT_HOUSING_RIVET_N}× {fmt_in(LT_RIVET_D)} SS blind rivets per edge ({LT_HOUSING_RIVETS_PER_ARC} per arc, end rivets included); light-tightness is carried by the drum + running-gap wipers (the skin edge is a structural fix, not a light seal).",
         f"4. NO WELDED SEAM — the housing is TWO 100° arc panels that SLIDE into {LT_HBAR_N} opening-edge Al H-MULLIONS (DETAIL B; Eagle SGN-113 H-divider). One slot takes the arc-panel edge (full height); the sill/header BAND pieces (glued/riveted) take the opposite slot at top + bottom. Riveted thru the flange + HDPE @ ~{fmt_mm(LT_HBAR_RIVET_PITCH)}.",
         f"5. The 4 H-mullions run full height and their ends bolt (1× M{LT_HBAR_END_BOLT}/end via L-clip) to 4 formed-Al SUPPORT STRIPS — one across each opening (top + bottom), rail-to-rail; each strip blind-rivets to the frame beams (Sheet 8).",
         f"6. MID-HEIGHT STIFFENER (optional — field-confirm): each ~{fmt_mm(LT_HOUSING_Z_TOP - LT_HOUSING_Z_BOT)}-tall 100° HDPE arc panel is edge-supported ONLY (its two H-mullions + the top/bottom beams), with no intermediate support. The R{int(DRUM_D // 2)} cylindrical curvature carries the span, but if the built panel reads floppy a mid-height Al angle ring (arc'd to R{int(DRUM_D // 2)}, blind-riveted across each panel, ends landing on the X-near/far frame rails like the support strips) MAY be added to kill mid-span flex. Not currently fitted.",
@@ -1975,7 +1969,7 @@ def draw_sheet10():
     #    NO skin across the beam, and NO rivet in this plane. The skin laps + rivets to the beam SIDE
     #    walls just off this section (full detail Sheet 9); an EPDM-foam light-seal fills the notch gap.
     draw_rect(ax, HIR_, Z_BRK, LT_HOUSING_T, Z_BEAM0 - Z_BRK, fc="#DDE4EC", lw=1.0, zorder=6)  # skin stops at the beam underside (notched around the beam above)
-    leader(ax, HIR_ + LT_HOUSING_T, Z_BEAM0 - 12, HIR_ - 175, Z_BEAM0 + 44,
+    leader(ax, HIR_ + LT_HOUSING_T, Z_BEAM0 - 6, HIR_ - 63, Z_BEAM0 - 24,
            "SKIN NOTCHED around the beam\n(beam penetrates the wall @ 90°/270°) — EPDM-FOAM\nLIGHT-SEAL in the notch gap; skin laps + rivets to the\nbeam SIDE walls off-section (Sheet 9)",
            fs=5.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
 
@@ -2043,7 +2037,7 @@ def draw_sheet10():
         "COMBINED TOP-END ASSEMBLY  (drawn to scale — see 100mm bar)",
         "The rotating drum (cap + shell on the stub shaft) hangs from the central bearing and turns inside the fixed housing; the two never touch — a brush-sealed running gap separates them (4× vertical 74405T126 strip brushes on the drum OD, Sheets 4 & 7).",
         "INNER joint (rotating), DETAIL A: drum shell laps the cap rim-angle — SS blind rivets + DP8010; full detail on Sheet 4.",
-        "OUTER joint (fixed), DETAIL B: the housing skin extends to the beam OUTER face and blind-rivets DIRECTLY to the axle beam (no rim-angle — dropped 2026-09-08); full detail on Sheet 9.",
+        "OUTER joint (fixed), DETAIL B: the housing skin extends to the beam OUTER face and blind-rivets DIRECTLY to the axle beam (no rim-angle); full detail on Sheet 9.",
         "The two joints sit at different heights (drum joint at the cap, housing joint at the beam) and on opposite walls of the running gap, so the rotating rivets always clear the fixed ones.",
         f"Drum + housing continue below the break lines to the floor (drum {fmt_mm(DRUM_H_LT - PANEL_FLOOR_GAP)}, floor gap → cap top; housing skin {fmt_mm(LT_CAGE_TOP - LT_CAGE_BOT)}, beam outer face to outer face). Bottom end mirrors this, with the lower bearing in a welded steel floor collar (Sheet 5). ALL DIMS IN mm.",
     ]
@@ -2105,7 +2099,7 @@ def draw_sheet11():
     leader(ax, ax0, AZ(LT_CAP_TOP_T), AX(43) + 46, AZ(18),
            "M10 COUNTERSUNK BOLT — driven from the cap's OUTSIDE\nface (wrench-accessible), THROUGH the cap into the TAPPED\nplug; sealed (DP8010) for light-tightness",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
-    leader(ax, AX(6), AZ(-18), AX(43) + 46, AZ(-54),
+    leader(ax, AX(6), AZ(-37), AX(43) + 46, AZ(-66),
            f"SOLID STEEL PLUG (TAPPED, ~30×30×40) fills the open\n{STW}×{STW}×5 RHS end + carries the cap-bolt thread.\nLoad path: handle → tube → grub screws → plug →\ncap bolt → cap",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     leader(ax, AX(-STW / 2), AZ(-16), AX(-43) - 34, AZ(-8),

@@ -602,9 +602,9 @@ PANEL_FLOOR_GAP   = 217   # gap between panel bottom edge and floor (mm). RAISED
                           # LT_CAGE_BOT = this−87 = 130) CLEARS the tallest FIXED obstacle in the swing
                           # path — the LEFT walkway's floor-leg cantilever POSTS (top Z115, they stay
                           # bolted during the transport swing) — by 15mm (and the fixed tray rim Z70 by
-                          # 60mm) as the panel+drum swing across the container. Costs 87mm drum interior
-                          # from the bottom (DRUM_H_LT top ceiling-limited, unchanged): interior 1970→1883,
-                          # still clears a 1780mm operator by 103mm. Also the swing-arc datum + drum sill.
+                          # 60mm) as the panel+drum swing across the container. Sets the drum bottom
+                          # (DRUM_H_LT top is ceiling-limited) → LT_DRUM_CLEAR_H / LT_OPERATOR_HEADROOM.
+                          # Also the swing-arc datum + drum sill.
                           # (Derives PANEL_FLOOR_GAP_SIDE + the whole lower-hub stack + LT_CAGE_BOT.)
 # (Derived swing geometry — PIVOT_X/PIVOT_YD/FAR_STRIP_YD0/DRUM_CAGE_* — is defined just
 #  below, after the brace/drum/bay constants it reads from.)
@@ -630,10 +630,8 @@ DRUM_R     = DRUM_D // 2                      # 400 — housing radius (visible 
 DRUM_H_LT  = 2100    # drum CAP-TOP Z (mm) — LOWERED (was 2250) so the top hub stack seats
                      # correctly: the upper axle beam sits ABOVE the cap (drum hangs from the
                      # bearing BELOW that beam, per 2D Sheets 8/10), beam top = DRUM_H_LT+242 =
-                     # 2342, clearing the 2388 ceiling by 46mm. Interior height
-                     # (DRUM_H_LT − PANEL_FLOOR_GAP = 1883 after the 2026-08-29 floor-gap raise to 217)
-                     # still clears a 1780mm operator by 103mm (the floor-gap raise buys the drum-cage
-                     # bottom clearance over the fixed floor-leg posts + tray — see hinged-panel-report §3.1).
+                     # 2342, clearing the 2388 ceiling by 46mm. Drum height → LT_DRUM_HEIGHT /
+                     # LT_DRUM_CLEAR_H / LT_OPERATOR_HEADROOM (defined with the caps, below).
 LT_HOUSING_R   = DRUM_R   # 400 — fixed housing radius
 LT_HOUSING_T   = 5        # housing wall (mm) — 3/16" UV-HDPE (US Plastics 46685, ≈5mm; modeled as 5) [rev9 B2: 3mm Al → 3/16" UV-HDPE plastic skin]
 LT_RUN_GAP     = 16       # drum↔housing running gap (mm) — the 0.480in (12.2mm) 8813T426 brush holder + ≥3mm clearance
@@ -653,6 +651,10 @@ LT_SHELL_ARC   = 360 - LT_OPENING_DEG   # 280 — drum shell / rim-angle / rivet
 LT_CAP_TOP_T   = 8.0      # top cap: 8mm 6061-T6 aluminum plate
 LT_CAP_BOT_T   = 8.0      # bottom cap: 8mm 6061-T6 aluminum plate (identical to top)
 LT_CAP_OD      = round(2 * (LT_DRUM_OR - LT_DRUM_T)) - 3   # cap nests INSIDE the shell (shell laps over the rim)
+LT_DRUM_HEIGHT = DRUM_H_LT - PANEL_FLOOR_GAP                    # 1883 — drum overall: bottom-cap underside → top-cap top
+LT_DRUM_CLEAR_H = LT_DRUM_HEIGHT - LT_CAP_TOP_T - LT_CAP_BOT_T  # 1867 — standing clear height, cap inner face → cap inner face
+LT_OPERATOR_H  = 1780     # design operator height with shoes (mm)
+LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 87 — operator head → top-cap underside
 # ── Shell → cap lap-and-fasten joint (2026-08-21; supersedes the extrusion weld).
 # The rim angle + shell lap + rivets follow the drum's 280° C-shell arc (LT_SHELL_ARC) —
 # NOT a full ring; the 80° operator opening has no shell/rim there.
@@ -664,11 +666,13 @@ LT_RIVET_HOLE  = 3.3      # drill hole Ø (mm) — #30 drill, 0.129–0.133" per
 LT_RIVET_PITCH = 60       # rivet pitch around the cap rim (mm)
 LT_RIVET_N     = round((LT_SHELL_ARC / 360) * math.pi * LT_CAP_OD / LT_RIVET_PITCH)   # ≈ 31 rivets per cap (280° shell arc)
 LT_RIM_RIVET_PITCH = 120  # rim-angle flat-leg → cap rivet pitch (mm; coarser than the shell rivets)
-# ── Housing (outer skin) → FRAME attachment (2026-08-21). The fixed housing laps a
-# rolled rim-angle welded to the frame top/bottom beams (opening edges stiffened by Al
-# edge channels, not jamb posts); SS rivets + DP8010.
+# ── Housing (outer skin) → FRAME attachment (2026-09-08). The skin extends to the top/bottom
+# beam OUTER faces and blind-rivets directly to them (no rim-angle; opening edges carried by the
+# Al H-mullions). Coarser pitch than the cap rim: a structural fix, not a light seal.
 LT_HOUSING_ARC     = 360 - 2 * LT_OPENING_DEG   # 200 — housing material arc (two 100° arcs; two 80° openings)
-LT_HOUSING_RIVET_N = round((LT_HOUSING_ARC / 360) * math.pi * 2 * LT_HOUSING_R / LT_RIVET_PITCH)  # ≈ 23 per top/bottom edge
+LT_HOUSING_RIVET_PITCH   = 150   # housing skin → beam rivet pitch along each 100° arc (mm)
+LT_HOUSING_RIVETS_PER_ARC = round((LT_HOUSING_ARC / 2 / 360) * math.pi * 2 * LT_HOUSING_R / LT_HOUSING_RIVET_PITCH) + 1  # 6 — end rivets included
+LT_HOUSING_RIVET_N = 2 * LT_HOUSING_RIVETS_PER_ARC   # 12 per top/bottom edge (24 total)
 # ── Running-gap light-seal WIPER (2026-08-24) — nylon strip brushes on the ROTATING drum.
 # Vertical brush strips on the drum OD, bristles wiping the FIXED housing bore.
 # Spaced ≤100° (the housing material-arc width) so a strip always sits in each 100° arc at
@@ -1814,7 +1818,7 @@ LEFT_WK_CANT_FOOT     = (165, 60, 8)  # foot plate L(X)×W(Yd)×T (mm) — the p
 # Foot LEFT edge DERIVED so the foot always sits under the post (inboard edge = post inboard edge; foot then runs outboard).
 # Was hardcoded 38 (correct only while LEG_X=140); it got stranded when FP_X_L moved 150→260 (2026-08-11) cascaded LEG_X→250. (2026-08-16)
 LEFT_WK_CANT_FOOT_X0  = round(LEFT_WK_CANT_LEG_X + LEFT_WK_CANT_POST / 2 - LEFT_WK_CANT_FOOT[0])   # ≈110; foot right edge ≈ post right edge, ~5mm clear of the tray L
-LEFT_WK_CANT_FOOT_BOLT_N = 4  # M10 floor anchors per foot (sealed penetrations)
+LEFT_WK_CANT_FOOT_BOLT_N = 4  # M12 bolts per foot, down into the floor-anchor sub-plate's tapped bosses (WF4b)
 LEFT_WK_CANT_FOOT_BOLT_DX = (20, 60)  # anchor X offsets from the foot LEFT edge → X FOOT_X0+20/+60 (=130/170), OUTBOARD in the clear land: ~55mm clear of the post (X224.6) for driver access AND best-placed to react the cantilever's uplift (2026-08-18) [F3]
 LEFT_WK_CANT_FOOT_BOLT_DY = 18        # anchor ±Yd from the bracket centreline (within the 60mm foot width) [F3, 2026-08-18]
 LEFT_WK_CANT_ARM_Z0   = WALKWAY_H - WALKWAY_GRATE_T - WALKWAY_BRACKET_ARM_H  # 89.6 — arm underside Z (mm), derived: grate bottom Z115 − the 1in (25.4) tube depth; dimension the arm from its TOP (Z115). 11.5mm above the full-width 1½ spray-bar top (Z78.1 at the far-left); 25.4mm deep (2×1in × 0.120 steel). #26: 2×⅞ is non-stock — MetalsDepot/Metal Supermarkets carry only 2×1; Option B keeps the deck at 140, so the extra 3.4mm depth costs 3.4mm spray clearance (15→11.6mm). Deeper section ⇒ stronger arm (SF≈2.5 vs 2.1). Also single-sources the RIGHT frame arm (RWK_ARM_BOT).

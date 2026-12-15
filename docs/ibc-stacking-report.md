@@ -325,7 +325,7 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | L-cleat nut backing plate | 8 mm plate | A36 | 50×40×8 mm | 16 | 1 per L-cleat (BC-C + BC-W) on the bar's far web, 1× Ø14 (Plate 10) |
 | Rear-panel bracket (RP) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 | 60 mm long | 6 | leg welded to the back upright (RP2 / W7), upstand drilled Ø5.5 for the RP1 screw (Plate 5) |
 | Side-panel L-bracket (SP) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 | 50 mm long | 16 | 2 per post per side board; TEK-screwed to the post (SP2), board bolts to the landing leg (SP1) (Plate 6) |
-| Ribbon cross-beam | 25×3 flat bar | A36 | 143.4 mm | 4 | butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9) |
+| Ribbon cross-beam | 25×3 flat bar | A36 | 143 mm | 4 | butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9) |
 | Weld-on lashing ring | forged ring + base | — | purchased | 8 | not a cut member — on the lower front bar of each tier, W4 |
 
 **Stock (buy sticks; add saw kerf + ~10% drop):**

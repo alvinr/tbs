@@ -393,10 +393,8 @@ PARTS: list[Part] = [
          spec='CV-1 in-line on the X1 fill just after the camlock (stops the Blue totes back-feeding the external fill). CV-2/CV-3 in-line on each inbound waste leg just before the low IBC-4 merge tee (foot of the drain-riser spine; the poppet check works in any orientation): CV-2 on the DV-01 reject leg, CV-3 on the DV-02 waste leg. Each leg is one-way into the tee, so one leg cannot back-feed the other and the IBC-4 riser column cannot drain back through DV-01 into the filter train (the pumps\' integral checks sit upstream of the diverters and do not cover this). SMC Series 685 poppet check, 1/2" FNPT × FNPT, stainless spring, 1/3 psi cracking, 125 psi, 140°F; 64.0mm long, Ø36.6 body, 28.4mm hex ends (SMC drawing of the PVDF body, eng-specs/PVDFCHK685-8F8F-B_0_33LB.pdf). No unions: unscrew from the leg for service. US Plastic 22210 (polypropylene body, FKM seals) $11.07 (checked 2026-11-29).',
          datasheet="eng-specs/PVDFCHK685-8F8F-B_0_33LB.pdf"),
     Part("ribbon-support-beam", "Steel flat bar 25×3mm — ribbon support cross-brace", "steel-structural",
-         "water", 1, "3ft bar", 17.57, 17.57, "McMaster-Carr", part_no="6775T373", url="https://www.mcmaster.com/6775T373/", dims="25×3mm × 3 ft", spec="Low-carbon steel flat bar 25×3mm × 3 ft. Welded between the two right-walkway long bearers at 4 stations to carry the under-walkway pipe ribbon (four corridor↔pinhole lines); 4 braces 143.4mm each, butted between the long beams' inner faces = cut from 1× 3-ft bar.", panel="Corridor",
+         "water", 1, "3ft bar", 17.57, 17.57, "McMaster-Carr", part_no="6775T373", url="https://www.mcmaster.com/6775T373/", dims="25×3mm × 3 ft", spec="Low-carbon steel flat bar 25×3mm × 3 ft. Welded between the two right-walkway long bearers at 4 stations to carry the under-walkway pipe ribbon (four corridor↔pinhole lines); 4 braces 143mm (centered in the 143.4 gap) each, butted between the long beams' inner faces = cut from 1× 3-ft bar.", panel="Corridor",
          datasheet="eng-specs/6775T373_Low-Carbon Steel Bar.pdf"),
-    Part("ribbon-pipe-clip", "Cushioned pipe clip", "fasteners-hardware",
-         "water", 16, "ea", 9.99 / 16, 9.99 / 16, "Amazon", part_no="B01HPE188Q", url="https://www.amazon.com/dp/B01HPE188Q", spec="Cushioned clamp for ½\" pipe (0.84\"/21mm OD); secures the four under-walkway ribbon lines to the support cross-braces (4 lines × 4 supports). Sold in 20-packs at $9.99 ($0.50/ea); one pack covers the 16 + spares. Whole pack costed: 1× 20-pack = $9.99 (2026-12-11 pack audit).", panel="Corridor"),
     Part("ptfe-tape", "Thread seal tape (PTFE)", "adhesives-finishes",
          "water", 1, "5-pack", 2.36, 2.36, "Home Depot", part_no="178523", url="https://www.homedepot.com/p/202280392", spec='Harvey 178523 PTFE thread-seal tape, 1/2in × 260in, 5 rolls per pack. Home Depot $2.36 (2026-11-30).'),
     # — pipe (80–114) —
@@ -1740,7 +1738,7 @@ _ZONE_BY_KEY = {
     **{k: "right" for k in ("walkway-cantilever-frame", "walkway-right-cleats", "walkway-corner-plates", "walkway-right-bearer")},
     # the muslin goes on the film plane; the under-walkway ribbon + process consumables are not at the corridor
     "muslin": "far-walkway",
-    **{k: "pinhole-wall" for k in ("ribbon-support-beam", "ribbon-pipe-clip")},
+    "ribbon-support-beam": "pinhole-wall",
     **{k: "center" for k in ("ldpe-sheeting", "ph-meter", "ph-calibration", "citric-acid", "ghs-labels", "nitrile-gloves",
                               "trial-step-tablet", "trial-gray-scale")},
 }

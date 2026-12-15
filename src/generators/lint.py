@@ -1305,18 +1305,24 @@ def gate_send_guard() -> tuple[bool, list[str]]:
     """Every SketchUp model generator's --send goes through sketchup_client.send_model(), which refuses to rebuild
     the live doc unless it IS that model (its title) — a send can never clobber another open model.  Fails any
     model generator (src/models/generate_*.py) that passes its model Ruby straight to send_ruby(), or that
-    scripts a SketchUp model.save (the single-writer rule: the user saves every .skp)."""
+    scripts a SketchUp model.save. Single-writer rule: the ONLY scripted .skp writer is src/models/resend_models.py
+    (open → send → save → push → close, one model at a time, refusing a doc with unsaved changes); any other file
+    under src/ that scripts a model.save fails."""
     import glob, re
     msgs = []
-    for f in sorted(glob.glob(os.path.join(ROOT, "src", "models", "generate_*.py"))):
+    writer = os.path.join(ROOT, "src", "models", "resend_models.py")
+    for f in sorted(glob.glob(os.path.join(ROOT, "src", "**", "*.py"), recursive=True)):
+        if f == writer or os.sep + "archive" + os.sep in f:
+            continue
+        gen = os.path.basename(f).startswith("generate_") and os.sep + "models" + os.sep in f
         for i, line in enumerate(open(f, encoding="utf-8"), 1):
-            if re.search(r"send_ruby\(\s*ruby\b", line):
+            if gen and re.search(r"send_ruby\(\s*ruby\b", line):
                 msgs.append(f"{os.path.relpath(f, ROOT)}:{i}  --send calls send_ruby(ruby) — use send_model(ruby) "
                             "(refuses unless the active SketchUp doc is this model)")
-            if not line.lstrip().startswith("#") and re.search(r"\.save\s*\(|\bm\.save\b|active_model\.save", line):
-                msgs.append(f"{os.path.relpath(f, ROOT)}:{i}  scripts a SketchUp model.save — the user is the sole saver "
-                            "of every .skp (File>Save); generators only --send")
-    return (not msgs), (msgs or ["every model generator's --send goes through the send_model() title guard; none scripts a .skp save"])
+            if not line.lstrip().startswith("#") and re.search(r"\bm\.save\b|active_model\.save|model\.save\s*[(\"']", line):
+                msgs.append(f"{os.path.relpath(f, ROOT)}:{i}  scripts a SketchUp model.save — the only scripted .skp writer is "
+                            "src/models/resend_models.py (or the user's File>Save)")
+    return (not msgs), (msgs or ["every model generator's --send goes through the send_model() title guard; only resend_models.py scripts a .skp save"])
 
 
 def gate_label_leaders() -> tuple[bool, list[str]]:
@@ -1436,7 +1442,7 @@ def gate_label_decimals() -> tuple[bool, list[str]]:
 
 GATES = [
     ("diagrams authored in mm (no canvas scale factor)", gate_diagram_mm_native),
-    ("model --send only into its own SketchUp doc; no scripted .skp save", gate_send_guard),
+    ("model --send only into its own SketchUp doc; .skp saved only by resend_models.py", gate_send_guard),
     ("3D model label leaders via draw.leader_vec", gate_label_leaders),
     ("water pipes: fluid colors + clips on standoff blocks", gate_pipe_fluid_colors),
     ("water pipes supported + connected (no floating clip, no collapsed elbow)", gate_pipe_supports),

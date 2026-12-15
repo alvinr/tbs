@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: AGPL-3.0-only
+# © 2026 Alvin Richards
+"""Automated re-send of the SketchUp models — the ONE scripted .skp writer.
+
+For each model, in focus-first order: open its .skp → confirm it is the active, unmodified doc → `--save --send`
+(the generator's own send_model() title guard) → post-checks → model.save → Sketchfab push → manifest hash →
+close. Stops at the first problem; never commits (commit the listed .skp + dependencies.yml afterwards).
+
+    python3 src/models/resend_models.py --stale            # every model manifest.py --check flags
+    python3 src/models/resend_models.py walkway water      # just these
+    python3 src/models/resend_models.py --stale --dry-run  # print the plan, touch nothing
+    flags: --no-push (skip Sketchfab)  --keep-open (leave each doc open)
+
+SET-UP (once): close every SketchUp doc, then File > New — that blank doc is the ANCHOR that keeps a doc active
+between models. Don't use SketchUp while this runs (it brings SketchUp to the front to move focus).
+
+Why it is shaped this way (SketchUp 26, macOS — 2026-12-14 PoC):
+- open_file only takes focus once SketchUp is the frontmost app → `osascript … activate` after each open/close.
+- switching to an ALREADY-open doc is unreliable → a target that is already open aborts the run.
+- open_file while NO doc is active crashed SketchUp → the anchor doc, and a hard check before every open.
+- export works only on the ACTIVE doc (push_sketchfab guards that) → every step re-asserts the active title.
+- the first eval after an activate often drops the socket → a retried ping after each activate; a save/close
+  whose reply was lost is judged by re-reading the state, never re-sent blindly.
+- the old single-writer rule existed because two writers hit the same file; this script is the only writer, and
+  it refuses a target with unsaved changes (someone else's work).
+"""
+import os
+import subprocess
+import sys
+import time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(ROOT, "src", "generators"))
+from sketchup_client import SketchupError, send_ruby  # noqa: E402
+import deps  # noqa: E402 — dependencies.yml registry
+
+ORDER = ["film-plane-mechanism", "walkway", "lighttrap", "water", "ibc-stack", "electrical", "spraybar",
+         "mini-tbs", "pinhole-disc-holder", "construction", "overview"]          # focus models first, aggregators last
+POST = {"construction": [["src/models/check_interference.py", "--write"]],
+        "film-plane-mechanism": [["src/models/check_film_plane_motion.py"]]}
+ADVISORY = {"src/models/check_film_plane_motion.py"}                            # report, don't stop (box-shape artifacts)
+LOST = "closed the connection with no response"
+
+
+class Abort(RuntimeError):
+    pass
+
+
+def say(msg):
+    print(msg, flush=True)
+
+
+def query(code, timeout=60.0, tries=4):
+    """A READ-ONLY eval, retried across dropped connections."""
+    for k in range(tries):
+        try:
+            return send_ruby(code, timeout=timeout).strip().strip('"')
+        except SketchupError as e:
+            if LOST not in str(e) and "Could not connect" not in str(e) or k == tries - 1:
+                raise
+            time.sleep(1.5)
+
+
+def act(code, timeout=300.0):
+    """A MUTATING eval, sent once. Returns None if the reply was lost (the caller re-reads the state)."""
+    try:
+        return send_ruby(code, timeout=timeout).strip().strip('"')
+    except SketchupError as e:
+        if LOST in str(e):
+            return None
+        raise
+
+
+def front():
+    """Bring SketchUp to the front (moves focus to the newest/next window), then absorb the dropped reply."""
+    subprocess.run(["osascript", "-e", 'tell application "SketchUp" to activate'], check=True, capture_output=True)
+    time.sleep(1.0)
+    query("1")
+
+
+def active():
+    """(title, path, modified) of the active doc, or None when no doc is active."""
+    r = query('m = Sketchup.active_model; m ? [m.title, m.path, m.modified?].join("|") : "NONE"')
+    if r == "NONE":
+        return None
+    t, p, mod = r.split("|")
+    return t, p, mod == "true"
+
+
+def wait_active(name, secs=120):
+    end = time.time() + secs
+    while time.time() < end:
+        a = active()
+        if a and a[0] == name:
+            return a
+        time.sleep(1.0)
+    raise Abort(f"'{name}' never became the active doc (is it already open in another window? close it and re-run)")
+
+
+def skp(name):
+    return os.path.join(ROOT, "models", f"{name}.skp")
+
+
+def run(cmd, advisory=False):
+    p = subprocess.run([sys.executable] + cmd, cwd=ROOT, capture_output=True, text=True)
+    tail = "\n".join((p.stdout + p.stderr).strip().splitlines()[-3:])
+    say("      " + tail.replace("\n", "\n      "))
+    if p.returncode and not advisory:
+        raise Abort(f"{' '.join(cmd)} failed (exit {p.returncode})")
+
+
+def preflight(names):
+    a = active()
+    if a is None:
+        raise Abort("no SketchUp doc is active — open a blank doc (File > New) as the anchor first")
+    if a[0] in names:
+        raise Abort(f"'{a[0]}' (a target) is the active doc — close it, leave only a blank anchor doc, re-run")
+    for n in names:
+        if not os.path.exists(skp(n)):
+            raise Abort(f"{skp(n)} does not exist")
+    return a
+
+
+def resend(name, push=True, keep_open=False):
+    entry = deps.ENTRIES[name]
+    say(f"── {name}")
+    if active() is None:
+        raise Abort("no active doc before open (would crash SketchUp) — the anchor was closed?")
+    st = act(f"Sketchup.open_file({skp(name)!r}, with_status: true)")
+    if st not in (None, "0", "1"):
+        raise Abort(f"open_file({name}) returned {st}")
+    front()
+    _, _, mod = wait_active(name)
+    if mod:
+        raise Abort(f"'{name}' opened with unsaved changes — not mine to overwrite")
+    say("   open ✓")
+    run([entry["script"], "--save", "--send"])
+    for cmd in POST.get(name, []):
+        run(cmd, advisory=cmd[0] in ADVISORY)
+    r = act(f'm = Sketchup.active_model; raise "active is #{{m.title}}" unless m.title == {name!r}; m.save ? "ok" : "fail"')
+    a = active()
+    if r == "fail" or not a or a[0] != name or a[2]:
+        raise Abort(f"save of '{name}' did not take (reply {r!r}, state {a})")
+    say("   saved ✓")
+    if push:
+        run(["src/models/push_sketchfab.py", name])
+    run(["src/generators/manifest.py", "--update", name])
+    if keep_open:
+        return
+    front()
+    wait_active(name, secs=20)
+    act(f'm = Sketchup.active_model; raise "active is #{{m.title}}" unless m.title == {name!r}; '
+        f'raise "unsaved" if m.modified?; m.close(false); "closed"')
+    front()
+    a = active()
+    if a is None:
+        raise Abort(f"closed '{name}' but no doc took focus — the next open would crash SketchUp; open a blank doc")
+    if a[0] == name:
+        raise Abort(f"'{name}' is still active after close")
+    say(f"   closed ✓ (focus → {a[0] or 'untitled'})")
+
+
+def main():
+    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    if "--stale" in sys.argv:
+        import manifest
+        args += [n for n, _, _ in manifest.check()]
+    models = {n for n, e in deps.ENTRIES.items() if e.get("kind") == "model"}
+    bad = [a for a in args if a not in models]
+    if bad or not args:
+        sys.exit(f"usage: resend_models.py [--stale] [model ...]; unknown: {bad}; known: {sorted(models)}")
+    names = sorted(set(args), key=lambda n: ORDER.index(n) if n in ORDER else len(ORDER))
+    say("plan: " + " → ".join(names))
+    if "--dry-run" in sys.argv:
+        return
+    done = []
+    try:
+        anchor = preflight(names)
+        say(f"anchor doc: '{anchor[0] or 'untitled'}'")
+        for n in names:
+            resend(n, push="--no-push" not in sys.argv, keep_open="--keep-open" in sys.argv)
+            done.append(n)
+    except (Abort, SketchupError) as e:
+        say(f"\n✗ STOPPED: {e}")
+    say(f"\ndone ({len(done)}/{len(names)}): {', '.join(done) or '-'}")
+    if done:
+        say("commit: git add " + " ".join(f"models/{n}.skp" for n in done) + " src/generators/dependencies.yml"
+            + (" src/models/interference-report.txt" if "construction" in done else ""))
+    sys.exit(0 if len(done) == len(names) else 1)
+
+
+if __name__ == "__main__":
+    main()

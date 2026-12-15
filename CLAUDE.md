@@ -194,13 +194,13 @@ ripple into both.
   2. Query the live model (`Sketchup.active_model.title` via `eval_ruby`). **Enforced in code:** every model
      generator's `--send` goes through `sketchup_client.send_model()`, which refuses unless the active doc's title is
      that model (a blank untitled doc only with `TBS_SEND_INTO_BLANK=1`); `lint.py` GATE *model --send only into its
-     own SketchUp doc; no scripted .skp save* fails any generator that calls `send_ruby(ruby)` directly or scripts a
+     own SketchUp doc; .skp saved only by resend_models.py* fails any generator that calls `send_ruby(ruby)` directly, or any file but `resend_models.py` that scripts a
      `model.save` (no generator has a save flag). **If it matches** the model
      you're sending → you MAY `--send` WITHOUT asking (rebuilding the same model into its own open doc
      is safe — no clobber), then verify (`eval_ruby` read-only). **If it does NOT match** → do NOT send;
      ASK ALVIN to open the right model and wait for confirmation.
   3. Tell ALVIN "clean — save". ALVIN is the SOLE saver of the `.skp` BINARY: he does File>Save (he
-     cannot be scripted — `eval_ruby` must NEVER `model.save`). He does NOT touch Sketchfab.
+     cannot be scripted — `eval_ruby` must NEVER `model.save`; the one exception is `resend_models.py`, below). He does NOT touch Sketchfab.
   4. **Uploading to Sketchfab is CLAUDE's job, NOT ALVIN's** (hands-free REST API — do not tell him to
      "re-upload"). Once ALVIN confirms SAVED, CLAUDE runs `python3 src/models/push_sketchfab.py <name>`:
      it exports the LIVE model to Collada `.dae` and `PUT`s it onto the model's EXISTING Sketchfab uid —
@@ -211,6 +211,19 @@ ripple into both.
      `SKETCHFAB_API_TOKEN` in the gitignored `.env.private`.)
   5. **Only THEN `git commit` the `.skp`.** (The in-place PUT changes no tracked files, so there is
      nothing extra to commit for the push itself.)
+
+- **Automated re-send — `src/models/resend_models.py` is the ONE scripted `.skp` writer (2026-12-14).**
+  It runs steps 2–5 above per model with no manual save: open the `.skp` → confirm it is the active,
+  unmodified doc → `--save --send` → post-checks (construction: interference report; film plane: motion,
+  advisory) → `model.save` → `push_sketchfab.py` → `manifest.py --update <name>` → close; stops at the first
+  problem and prints the `git add` list (it never commits). Use it for any multi-model cascade:
+  `python3 src/models/resend_models.py --stale` (or named models; `--dry-run` prints the plan). **Set-up:**
+  the user closes every doc and opens one blank doc (File > New) as the ANCHOR, and leaves SketchUp alone
+  while it runs. The single-writer rule still holds — this script is the only writer, it refuses a doc with
+  unsaved changes, and nothing else may script a save (`lint.py` gate *.skp saved only by resend_models.py*).
+  SketchUp facts it is built around (PoC, SketchUp 26 macOS): `open_file` only takes focus with SketchUp
+  frontmost; switching to an ALREADY-open doc is unreliable; `open_file` with no active doc CRASHES SketchUp;
+  `export` only works on the active doc. The manual steps 1–5 remain the route for a single quick re-send.
   Never send a model into a different model's doc. Recover a clobber by re-sending the model he actually
   had open, then waiting.
 

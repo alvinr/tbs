@@ -1940,9 +1940,9 @@ def _corner_inside(ax, tag):
     draw_dim_h(ax, fcx, jx_, jz_ - sz * 30, f"{FP_UJ_INSET}mm", fs=4.6, font=FONT)
     pz_near = fz - sz * FP_XBAR_GAP
     draw_dim_v(ax, fcx + 300, min(fz, pz_near), max(fz, pz_near), f"{FP_XBAR_GAP}mm", fs=5.0, font=FONT)
-    draw_dim_v(ax, fcx + 360, p[3], p[3] + p[6], f"{XSLIDE_BAR_W}mm", fs=5.0, font=FONT)
+    draw_dim_v(ax, fcx + 360, p[3], p[3] + p[6], f"{XSLIDE_BAR_W}mm", fs=5.0, font=FONT, lbl_bg=True)
     if is_bot:
-        draw_dim_v(ax, fcx + 200, 140, fz, f"{fmt_mm(fz - 140)}", fs=5.0, font=FONT)
+        draw_dim_v(ax, fcx + 200, 140, fz, f"{fmt_mm(fz - 140)}", fs=5.0, font=FONT, lbl_bg=True)
     for fb in sp["frame_bolts"]:                         # J5: 4× M6, corner plate → both frame members
         draw_circle(ax, fb[1], fb[3], 4, color=OUT, fill=True, fc=C_PIN, lw=0.6, zorder=12)
     # labels — one text column in the open film area, stacked in the SAME order as their tips (no crossing

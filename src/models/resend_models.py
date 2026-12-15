@@ -77,9 +77,20 @@ def act(code, timeout=300.0):
         raise
 
 
+def running_app():
+    """The .app bundle of the SketchUp that is RUNNING — with several versions installed (2026 + 2027) a bare
+    `tell application "SketchUp"` can wake the wrong one."""
+    out = subprocess.run(["pgrep", "-fl", "SketchUp.app/Contents/MacOS/SketchUp$"], capture_output=True, text=True).stdout
+    for line in out.splitlines():
+        path = line.split(" ", 1)[1] if " " in line else ""
+        if path.endswith("SketchUp.app/Contents/MacOS/SketchUp"):
+            return path[: -len("/Contents/MacOS/SketchUp")]
+    raise Abort("SketchUp is not running")
+
+
 def front():
-    """Bring SketchUp to the front (moves focus to the newest/next window), then absorb the dropped reply."""
-    subprocess.run(["osascript", "-e", 'tell application "SketchUp" to activate'], check=True, capture_output=True)
+    """Bring the running SketchUp to the front (moves focus to the newest/next window), then absorb the dropped reply."""
+    subprocess.run(["open", "-a", running_app()], check=True, capture_output=True)
     time.sleep(1.0)
     query("1")
 

@@ -166,7 +166,7 @@ def draw_dim_v(ax, x, y1, y2, label, *, offset=12, fs=6.5, color=C_DIM,
 
 def leader(ax, x_tip, y_tip, x_txt, y_txt, label, *, fs=6.5, color=C_OUT,
            ha="left", va="center", arrow_style="-", lw=0.7, zorder=15,
-           font=None, rotation=0, lbl_bg=False, bbox=None):
+           font=None, rotation=0, lbl_bg=False, bbox=None, relpos=None):
     """Leader line from a point to a text label.
 
     Parameters
@@ -186,6 +186,8 @@ def leader(ax, x_tip, y_tip, x_txt, y_txt, label, *, fs=6.5, color=C_OUT,
     rotation        : label text rotation in degrees (0 = horizontal)
     lbl_bg          : if True the label gets an opaque white rounded box (LBL_BG)
     bbox            : optional dict for text background box (overrides lbl_bg)
+    relpos          : where on the label box the line starts, (0..1, 0..1) — default the box centre; (0, 0.5)
+                      starts it at the label's left edge so it never crosses a label stacked beside it
     """
     kw = font or {}
     ann_kw = {}
@@ -198,7 +200,8 @@ def leader(ax, x_tip, y_tip, x_txt, y_txt, label, *, fs=6.5, color=C_OUT,
                 rotation=rotation,
                 arrowprops=dict(arrowstyle=arrow_style, linestyle=":",
                                 color=color, lw=lw,
-                                connectionstyle="arc3,rad=0.0"),
+                                connectionstyle="arc3,rad=0.0",
+                                **({"relpos": relpos} if relpos else {})),
                 **ann_kw, **kw)
 
 

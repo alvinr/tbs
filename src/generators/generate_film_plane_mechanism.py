@@ -20,6 +20,7 @@ Sheet E9 — Muslin magnetic mount: receptive strip + threaded encased ceramic m
 Sheet E2 — System schematic: four-corner frame front elevation
 """
 
+import itertools
 import math
 import numpy as np
 import matplotlib
@@ -1944,17 +1945,41 @@ def _corner_inside(ax, tag):
         draw_dim_v(ax, fcx + 200, 140, fz, f"{fmt_mm(fz - 140)}", fs=5.0, font=FONT)
     for fb in sp["frame_bolts"]:                         # J5: 4× M6, corner plate → both frame members
         draw_circle(ax, fb[1], fb[3], 4, color=OUT, fill=True, fc=C_PIN, lw=0.6, zorder=12)
-    # labels — text stacked in the open film area, tips on the parts
+    # labels — one text column in the open film area, stacked in the SAME order as their tips (no crossing
+    # leaders); a tall part (green way, frame leg) takes its tip level with its text so that leader runs flat
     lx = fcx + 110
-    ly = lambda k: fz + sz * (90 + 70 * k)
-    leader(ax, g[1] + g[4] / 2, fz + sz * 260, lx, ly(0), f"green Z (tilt) way {XSLIDE_Z_BAR_LEN}mm — 304 ¼×1½ edge-on,\nOUTBOARD of the frame edge, J1 spacer to the carriage plate", fs=4.8, color=C_TILT, font=FONT, bbox=LBL_BG)
-    leader(ax, inb, fz + sz * 120, lx, ly(1), "carriage plate (on the skate)", fs=4.8, color=C_CAR, font=FONT, bbox=LBL_BG)
-    leader(ax, zx[1] + zx[4] / 2, zx[3] + zx[6] / 2, lx, ly(2), "Z carriage — rides the green way, carries the purple way", fs=4.8, color=C_TILT, font=FONT, bbox=LBL_BG)
-    leader(ax, p[1] + p[4] - 30, p[3] + p[6] / 2, lx, ly(3), f"purple X (swing) way {XSLIDE_X_BAR_LEN}mm — OUTSIDE the film edge", fs=4.8, color=C_SWING, font=FONT, bbox=LBL_BG)
-    leader(ax, max(q[0] for q in xc[4]), xc[3] + xc[6] / 2, lx, ly(4), "X carriage + 304 hanger → rod end (½-20 shank)\nat the frame corner (Section B)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, fcx + 25, fz + sz * 420, lx, ly(5), "film frame (2x2 6061) + ACM — turns with the plane", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
     fb0 = sp["frame_bolts"][0]
-    leader(ax, fb0[1], fb0[3], lx, ly(6), f"CORNER BRACKET — 304 ¼in L-plate flat on the frame back (Sheet F7): J5 4× M6 to BOTH\nframe members; the rod-end clevis U bolts to it on the frame leg + bracket, {FP_UJ_INSET}mm in from the corner", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    zc_ = lambda r: (r[1], r[1] + r[3])                                     # rect z-range
+    rect = lambda key: _proj(sp[key], "xz")[0][1]                           # (x, z, w, h)
+    gr, zr, xr_, pr = rect("green"), rect("z_carriage"), rect("x_carriage"), rect("purple")
+    labels = [   # (text, colour, tip x, tip z, z-range a flat leader may use or None)
+        (f"green Z (tilt) way {XSLIDE_Z_BAR_LEN}mm — edge-on, outboard of the frame", C_TILT, gr[0] + gr[2] / 2, gr[1] + gr[3] / 2, zc_(gr)),
+        ("carriage plate (on the skate)", C_CAR, inb, ptop - CARRIAGE_PLATE_H / 2, (ptop - CARRIAGE_PLATE_H, ptop)),
+        ("Z carriage — rides the green way", C_TILT, zr[0] + zr[2] / 2, zr[1] + zr[3] / 2, None),
+        (f"purple X (swing) way {XSLIDE_X_BAR_LEN}mm — outside the film edge", C_SWING, fcx + 70, pr[1] + pr[3] / 2, None),
+        ("X carriage + 304 hanger → rod end (Section B)", OUT, xr_[0] + xr_[2] / 2, xr_[1] + xr_[3] / 2, None),
+        ("film frame (2x2 6061) + ACM — turns with the plane", OUT, fcx + 25, fz + sz * 300, (min(zf0, zf1), max(zf0, zf1))),
+        (f"CORNER BRACKET — 304 ¼in L-plate (F7), J5 4× M6;\nthe clevis U sits {FP_UJ_INSET}mm in from the corner", OUT, fb0[1], fb0[3], None),
+    ]
+    slots = [fz + sz * (130 + 62 * k) for k in range(len(labels))]
+    tip = lambda L, yz: (L[2], min(max(yz, L[4][0] + 8), L[4][1] - 8) if L[4] else L[3])
+
+    def crosses(s1, s2):                                                    # proper segment intersection
+        (a, b), (c, d) = s1, s2
+        o = lambda p, q, r: (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0])
+        return o(a, b, c) * o(a, b, d) < 0 and o(c, d, a) * o(c, d, b) < 0
+
+    best = None                                                             # every slot assignment: fewest crossings, then shortest
+    for perm in itertools.permutations(range(len(labels))):
+        segs = [(tip(labels[i], slots[k]), (lx, slots[k])) for k, i in enumerate(perm)]
+        key = (sum(crosses(segs[i], segs[j]) for i in range(len(segs)) for j in range(i + 1, len(segs))),
+               sum(math.dist(*sg) for sg in segs))
+        if best is None or key < best[0]:
+            best = (key, perm)
+    for k, i in enumerate(best[1]):
+        L = labels[i]
+        tx, tz = tip(L, slots[k])
+        leader(ax, tx, tz, lx, slots[k], L[0], fs=4.8, color=L[1], font=FONT, bbox=LBL_BG, relpos=(0, 0.5))
     ax.set_title(("A1 — TOP-LEFT" if not is_bot else "A2 — BOTTOM-LEFT") + " corner from INSIDE, looking at the back wall\n(X × Z, to scale; right-hand corners mirror)",
                  fontsize=6.6, fontweight="bold", color=OUT, loc="left", **FONT)
 
@@ -1966,7 +1991,7 @@ def _corner_side_section(ax):
     cx, fcx, fz = fpm.X_L, fpm.FCX_L, fpm.PZ1
     ty = fpm.FP_Y_PARK
     sp = fpm.corner_slide_parts(cx, fcx, fz, +1, False, ty, fpm.PZ_HB_TOP)
-    y0, y1 = ty - 70, ty + 140
+    y0, y1 = ty - 70, ty + 230
     ax.set_xlim(y0, y1); ax.set_ylim(fz - 120, C_HGT + 12); ax.set_aspect("equal"); ax.axis("off")
     for key in ("green", "z_spacer", "z_carriage"):
         _draw_proj(ax, _proj(sp[key], "yz"), SLIDE_FILL[key], z=3, alpha=0.25, ls=(0, (3, 2)))
@@ -1981,7 +2006,8 @@ def _corner_side_section(ax):
     for hb in sp["hanger_bolts"][:1]:                    # M5 flat-head, countersunk in the plate back, into the carriage boss
         _draw_proj(ax, _proj(hb, "yz"), C_PIN, z=9)
     hb = sp["hanger_bolts"][0]
-    leader(ax, hb[2] + hb[5] - 2, hb[3], y1 - 46, hb[3] + 18, "hanger sits in a NOTCH across\nthe X carriage's back (the cheeks\nstop it twisting); 2× M5 flat-head,\ncountersunk flush, into the notch floor", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG)
+    lr = ty + 150                                                            # right-hand label column, clear of the dims
+    leader(ax, hb[2] + hb[5] - 2, hb[3], lr, hb[3] + 10, "hanger sits in a NOTCH across\nthe X carriage's back (the cheeks\nstop it twisting); 2× M5 flat-head,\ncountersunk flush, into the notch floor", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG)
     ax.plot([y0, y1], [C_HGT, C_HGT], color=OUT, lw=1.4)
     ax.text(y1 - 2, C_HGT + 3, f"CEILING Z{C_HGT}", fontsize=5.0, ha="right", va="bottom", color=OUT, **FONT)
     T = CORNER_PLATE_T
@@ -1993,13 +2019,13 @@ def _corner_side_section(ax):
     draw_dim_h(ax, yc, y_end, fz - 100, f"{FP_ROD_END_CTR_LEN}mm ball → shank end", fs=5.0, font=FONT, above=False)
     for yw in (yc, y_end):
         ax.plot([yw, yw], [jz, fz - 100], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
-    draw_dim_v(ax, y1 - 12, fz, fz + FP_XBAR_GAP, f"{FP_XBAR_GAP}mm", fs=5.0, font=FONT)
-    draw_dim_v(ax, y1 - 34, jz, fz, f"{FP_UJ_INSET}mm", fs=5.0, font=FONT)
+    draw_dim_v(ax, ty + 128, fz, fz + FP_XBAR_GAP, f"{FP_XBAR_GAP}mm", fs=5.0, font=FONT)
+    draw_dim_v(ax, ty + 106, jz, fz, f"{FP_UJ_INSET}mm", fs=5.0, font=FONT)
     draw_dim_h(ax, ty, y_end, fz - 80, f"{fmt_mm(y_end - ty)} behind the frame", fs=5.0, font=FONT, above=False)
-    leader(ax, yc, jz - 12, y0 + 75, jz - 40, "ROD END 6960T25 (+ boot) — the ½in bolt (along X, into the page)\nis the TILT axis; the ball tips ±32.5° for swing", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, y_end - 6, jz - 6, y1 - 70, fz - 45, "½-20 shank through a Ø13 hole in the hanger;\na jam nut each side (Loctite 243)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, hg[2] + hg[5] / 2, fz + 40, y1 - 60, fz + 40, "304 hanger plate — rod end → X carriage", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, pu[2] + 3, pu[3] + pu[6] - 6, y1 - 60, fz + 130, "purple X way (end-on) in the X carriage", fs=4.8, color=C_SWING, font=FONT, bbox=LBL_BG)
+    leader(ax, yc + 8, jz - 10, lr, jz - 30, "ROD END 6960T25 (+ boot) — the ½in bolt\n(along X, into the page) is the TILT axis;\nthe ball tips ±32.5° for swing", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, y_end - 6, jz + 6, lr, jz + 22, "½-20 shank through a Ø13 hole in the hanger;\na jam nut each side (Loctite 243)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, hg[2] + hg[5], fz + 55, lr, fz + 55, "304 hanger plate — rod end → X carriage", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, pu[2] + 3, pu[3] + pu[6] - 6, lr, fz + 122, "purple X way (end-on) in the X carriage", fs=4.8, color=C_SWING, font=FONT, bbox=LBL_BG)
     leader(ax, ty + 3, fz - 60, y0 + 2, fz - 60, "CORNER BRACKET — 304 ¼in L-plate\nflat on the frame back (Sheet F7)", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, ty, fz - CORNER_PLATE_HOLE_P0, y0 + 2, fz - CORNER_PLATE_HOLE_P0 - 8, "J5: M6 countersunk, bracket → frame\nin-plane leg (4× — 2 per frame member)", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, ty + CORNER_PLATE_T + 4, jz + 14, y0 + 2, jz + 30, "CLEVIS U (2×2 304 tube ring, F12) on the bracket;\n2× M6×20 flat-head from the image side + nyloc", fs=4.8, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")

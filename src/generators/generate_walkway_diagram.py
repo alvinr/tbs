@@ -972,7 +972,7 @@ def sheet3():
                 color=C_OUT, lw=2.0, zorder=3)
     ax.text((WK_L_X), (0 - 55), "NEAR WALL", ha="left", va="center",
             fontsize=6, color=C_OUT, **FONT)
-    ax.text((WK_L_X), (C_WID + 55), f"FAR WALL", ha="left", va="center",
+    ax.text((WK_L_X - 30), (C_WID + 55), f"FAR WALL", ha="right", va="center",
             fontsize=6, color=C_OUT, **FONT)
 
     # ── IBC 2×2 stack ghost ──────────────────────────────────────────────────

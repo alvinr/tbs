@@ -272,7 +272,7 @@ def _foot_plan(ax, cx, post_yd, *, zo=7):
 # ═══════════════════════════════════════════════════════════════════════════════
 # Ghost IBC helpers — show cage/pallet anatomy as context for frame interface
 # ═══════════════════════════════════════════════════════════════════════════════
-def _ghost_ibc_elev(ax, yd, z_base, width, *, label="", zo=2.5, valve="face"):
+def _ghost_ibc_elev(ax, yd, z_base, width, *, label="", zo=2.5, valve="face", label_x=None):
     """Draw a ghost IBC in elevation view showing pallet, bottle, cage anatomy.
 
     yd      — left edge Yd position
@@ -334,7 +334,7 @@ def _ghost_ibc_elev(ax, yd, z_base, width, *, label="", zo=2.5, valve="face"):
 
     # Label
     if label:
-        ax.text((yd + width / 2), (z_base + IBC_H_1000 / 2), label,
+        ax.text((yd + width / 2) if label_x is None else label_x, (z_base + IBC_H_1000 / 2), label,
                 ha="center", va="center", fontsize=5.5, color=C_CAGE,
                 alpha=0.5, **FONT, zorder=zo + 0.5)
 
@@ -723,11 +723,12 @@ def sheet2():
     ibc_x_offset = (FRAME_FOOTPRINT_D - IBC_W) / 2 + 200# ~32.5mm
     plat_top = PLATFORM_Z + FRAME_RHS + MAT_T
     # Bottom tier
+    tier_lbl_x = (FX_FRONT + FRAME_RHS + FX_BACK) / 2 + 20        # between the front + back uprights
     _ghost_ibc_elev(ax, ibc_x_offset, 0, IBC_W, valve="edge",
-                    label="BOTTOM TIER\n(IBC-3 OR IBC-4)")
+                    label="BOTTOM TIER\n(IBC-3 OR IBC-4)", label_x=tier_lbl_x)
     # Top tier
     _ghost_ibc_elev(ax, ibc_x_offset, plat_top, IBC_W, valve="edge",
-                    label="TOP TIER\n(IBC-1 OR IBC-2)")
+                    label="TOP TIER\n(IBC-1 OR IBC-2)", label_x=tier_lbl_x)
 
     # ── Uprights (deep 4-leg box: front pair + back pair, 450mm apart) ───────
     for fx in FX_POSTS:
@@ -1088,7 +1089,7 @@ def sheet4():
     _dcell(ax, lx0, ly0, 400, 380, "DETAIL C — WELD-ON LASH RINGS  (2/tier, W4)")
     bz = ly0 + 110
     _rhs_rect(ax, lx0 + 30, bz, 310, 60, fc=C_FRAME, alpha=0.5, zo=5)                                # front bar (elevation)
-    ax.text(lx0 + 95, bz + 30, "FRONT BAR 50×20", fontsize=6, va="center", **FONT, zorder=8)
+    ax.text(lx0 + 145, bz + 30, "FRONT BAR 50×20", fontsize=6, va="center", **FONT, zorder=8)
     _break(ax, lx0 + 336, bz - 6, bz + 66)                                                          # bar continues (jagged)
     for rx in (lx0 + 120, lx0 + 250):
         ax.add_patch(Rectangle((rx - 22, bz + 58), 44, 12, fc=C_STEEL, ec=C_OUT, alpha=0.6, lw=1, zorder=6))   # integral weld base plate
@@ -1137,13 +1138,13 @@ def sheet4():
     for X, Y, t in ((sx0 + cwp.EQT / 2, Y0 + 58, "SHIRT"), (rx0 + cwp.EQT / 2, Y0 + 58, "REAR\nPANEL")):
         ax.text(*P(X, Y), t, fontsize=5.2, ha="center", va="center", **FONT, zorder=9)
     ax.text(*P(rx0 + cwp.S / 2, Y0 - 20), "BACK UPRIGHT", fontsize=5.2, ha="center", va="center", **FONT, zorder=9)
-    draw_dim_h(ax, *P(sx1, 0)[:1], P(rx0, 0)[0], P(0, Y0 - 8)[1], f"{fmt_mm(rx0 - sx1)} (2 PLY)", fs=5, font=FONT, above=False)
+    draw_dim_h(ax, *P(sx1, 0)[:1], P(rx0, 0)[0], P(0, Y0 - 8)[1], f"{fmt_mm(rx0 - sx1)} (2 PLY)", fs=5, font=FONT, above=False, lbl_bg=True)
     leader(ax, *P(rx1 + bl - 4, Y0 + bt / 2), rp1[0] + 25, dy0 + 40,
            "ONE 1×1×3/16 ANGLE:\nleg on the upright\nface toward the sealed\nend, fillet both\nedges (RP2/W7)", fs=5.4, font=FONT, ha="left")
     leader(ax, *rp1, rp1[0] + 25, rp1[1] + 60,
            f"RP1: #10 × 3/4in\nwood screw from the\nsealed-end side:\nupstand ({fmt_dia(TAB_HOLE_D)}) →\nrear panel", fs=5.4, font=FONT, ha="left")
     leader(ax, *rp3, dx0 + 14, dy0 + 20,
-           "RP3: #10 × 2-1/2in wood\nscrew from the corridor:\nshirt → block → rear panel", fs=5.4, font=FONT, ha="left")
+           "RP3: #10 × 2-1/2in wood\nscrew from the corridor:\nshirt → block → rear panel", fs=5.4, font=FONT, ha="left", relpos=(0, 1))
     ax.text(dx0 + 210, dy0 + 345, "corridor ← −X  ·  +X → sealed end", fontsize=5.2, ha="center", color=C_DIM, **FONT, zorder=6)
 
     # ── DETAIL E — SIDE-PANEL PIPE-RUN SUPPORT L-BRACKET (carries the pipe runs, NOT pumps) ──
@@ -1433,7 +1434,7 @@ def sheet6():
     ax.text(xR, zt + 22, "FAR\nUPRIGHT", fontsize=5.3, ha="center", va="bottom", color=C_DIM, **FONT)
     ax.text(xR + bxo + 60, zt + bzo, "BACK PAIR\n(450 behind,\nghosted)", fontsize=4.8, ha="left", va="center", color=C_DIM, **FONT)
     ax.text((wallL + xLo) / 2, 590 + 40, "NEAR RETAINING BARS (×2/tier)", fontsize=5.0, ha="center", color=C_DIM, **FONT)
-    ax.text((xRo + wallR) / 2, 590 + 40, "FAR RETAINING BARS (×2/tier)", fontsize=5.0, ha="center", color=C_DIM, **FONT)
+    ax.text(xRo + 0.72 * (wallR - xRo), 590 + 40, "FAR RETAINING BARS (×2/tier)", fontsize=5.0, ha="center", color=C_DIM, **FONT)
 
     # EVERY weld instance is ticked; each type is labelled ONCE with its total count.
     # W1 — upright↔ring: 4 FRONT legs-corners + 4 BACK (ghost) = 8 (2 rings × 4 legs)

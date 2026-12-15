@@ -708,18 +708,18 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
     draw_dim_v(ax, DPT + SHT + 130, rz, -CAPT, f"{fmt_mm(LT_LAP_H / 2)}", offset=40, fs=6.0, right=True, font=FONT)
     draw_dim_h(ax, -RIML / 2, 0, 12, f"{fmt_mm(LT_RIM_LEG / 2)}", offset=34, fs=6.0, font=FONT)
     draw_dim_v(ax, -RIML / 2 - 30, -CAPT - LEGT, 0, f"{fmt_mm(LT_CAP_TOP_T + LT_RIM_T)} GRIP", offset=40, fs=6.0, font=FONT, lbl_bg=True)
-    leader(ax, (DPT + SHT - LEGT) / 2, rz, 200, rz + 70,
-           f"SS {fmt_in(LT_RIVET_D)} BLIND RIVET (radial, low-profile head)\nthrough shell + lip · ~{fmt_mm(LT_RIVET_PITCH)} circumferential pitch",
-           fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
+    leader(ax, (DPT + SHT - LEGT) / 2, rz, -70, rz - 30,
+           f"SS {fmt_in(LT_RIVET_D)} BLIND RIVET\n(radial, low-profile head)\nthrough shell + lip · ~{fmt_mm(LT_RIVET_PITCH)}\ncircumferential pitch",
+           fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT, relpos=(1, 0.5))
     leader(ax, -LEGT, LIPB + 20, -200, LIPB - 10,
            f"RIM ANGLE {LT_RIM_LEG}×{LT_RIM_LEG}×{LT_RIM_T}, rolled to R{LT_CAP_OD // 2}\n6061-T6 Al — UNDER the cap, lip toward the drum interior",
            fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     leader(ax, DPT + SHT, -15, 250, 60,
-           f"HDPE SHELL {fmt_in(LT_DRUM_T)}\nlaps the lip; top FLUSH with the cap's outer face",
+           f"HDPE SHELL {fmt_in(LT_DRUM_T)}\nlaps the lip; top FLUSH\nwith the cap's outer face",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
-    leader(ax, DPT / 2, LIPB + 30, 250, -135,
+    leader(ax, DPT / 2, LIPB + 20, 250, -135,
            "3M DP8010 bead\n(bond + light seal)", fs=6.5, color="#5A3020",
-           ha="left", arrow_style="->", font=FONT)
+           ha="left", arrow_style="->", font=FONT, relpos=(0, 0.5))
     leader(ax, -RIML / 2, -CAPT - LEGT, -300, -CAPT - LEGT - 45,
            f"FLAT LEG → CAP rivet ({fmt_mm(LT_CAP_TOP_T + LT_RIM_T)} grip)\n(SS blind, @ {fmt_mm(LT_RIM_RIVET_PITCH)} circumferential)", fs=6.2, color=C_DIM,
            ha="right", arrow_style="->", font=FONT)
@@ -2058,7 +2058,7 @@ def draw_sheet10():
                offset=14, fs=6.0, above=False, font=FONT)
     draw_dim_v(ax, HOR_ + 45, Z_SHRIV, Z_BEAM0 - LT_HOUSING_RIVET_DZ,
                f"{fmt_mm(round(Z_BEAM0 - LT_HOUSING_RIVET_DZ - Z_SHRIV, 1))} A→B RISE",
-               offset=14, fs=6.0, font=FONT)
+               offset=14, fs=6.0, font=FONT, lbl_bg=True, zorder=16)
     draw_dim_h(ax, HOR_, POST_R0, -55, f"{fmt_mm(POST_R0 - HOR_)} — fixed housing outer skin → corner post",
                offset=32, fs=6.0, above=False, font=FONT)
 

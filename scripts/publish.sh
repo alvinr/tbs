@@ -483,6 +483,7 @@ DIAG_FILES=(
     "spray-bar-sheet9.png"
     "spray-bar-sheet10.png"
     "spray-bar-sheet11.png"
+    "spray-bar-sheet12.png"
     "tray-research-sheet1.png"
     "tray-research-sheet2.png"
     "tray-slope-sheet1.png"

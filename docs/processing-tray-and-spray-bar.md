@@ -368,7 +368,7 @@ cradles the 10mm axle pin with 1mm clearance.
 **Beam attachment.** A top and bottom clamp plate sandwich the SHS vertically, with a solid aluminum
 spacer block beside each beam face so the bolts grip the beam rather than bending the plates. Four
 bolts per carriage pass through the top plate, spacer, carriage-plate wing and bottom plate, with nuts
-top and bottom.
+top and bottom. The clamp plate and spacer block drawing is Sheet 12 in [Appendix A](#appendix-a-fabrication-drawings).
 
 **Fabrication and acceptance requirements:**
 
@@ -590,9 +590,12 @@ Shop drawings for the fabricated parts: cut lengths, station layouts, profiles a
 | 9 | Spray beam + manifold | Beam cut length, nozzle and feed-tee pitch, carriage-clamp and ball-joint stations, datums and tolerances |
 | 10 | Wheel-carriage plate (2 req) | 5mm 6061-T6 plate: central notch and the 12-hole drilling (axle saddles + beam clamp) |
 | 11 | Processing-tray pan | 304 SS 1.5mm, 2 panels: rim fold, pressed sump well, center-seam bolt pattern |
+| 12 | Beam clamp plates (4 req) + spacer blocks (4 req) | 304 SS 1/4in plate cut from the 1-1/2in bar: 4-hole drilling, underside countersinks on the bottom plates; 6061-T6 spacer block size and through-holes |
 
 ![Spray Beam + Manifold — Sheet 9: full-length station layout (cut length, nozzle + feed-tee pitch, carriage-clamp + ball-joint stations)](assets/spray-bar-sheet9.png)
 
 ![Wheel-Carriage Plate — Sheet 10: fabrication (5mm 6061-T6, 2 req; notch + 12-hole drilling)](assets/spray-bar-sheet10.png)
 
 ![Processing-Tray Pan — Sheet 11: fabrication (304 SS 1.5mm, 2-panel; rim fold, pressed sump, seam-bolt pattern)](assets/spray-bar-sheet11.png)
+
+![Beam Clamp Plates + Spacer Blocks — Sheet 12: fabrication (304 SS 1/4in plates, 4 req; 6061-T6 spacers, 4 req)](assets/spray-bar-sheet12.png)

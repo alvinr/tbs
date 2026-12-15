@@ -266,6 +266,7 @@ DIAG_IMAGE_FILES = [
     "spray-bar-sheet9.png",
     "spray-bar-sheet10.png",
     "spray-bar-sheet11.png",
+    "spray-bar-sheet12.png",
 ]
 
 MKDOCS_YML = """\

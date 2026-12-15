@@ -35,7 +35,7 @@ generators:
   portrait_viz: {script: src/generators/generate_portrait_viz.py, outputs: [docs/assets/portrait-camera-schematic.png, docs/assets/portrait-scale-comparison.png]}
   shelf_diagram: {script: src/generators/generate_shelf_diagram.py, outputs: [docs/assets/shelf-sheet1.png, docs/assets/shelf-sheet2.png, docs/assets/shelf-sheet3.png, docs/assets/shelf-sheet4.png, docs/assets/shelf-sheet5.png]}
   plywood_cutsheets: {script: src/generators/generate_plywood_cutsheets.py, outputs: [docs/assets/plywood-cutsheets-sheet1.png, docs/assets/plywood-cutsheets-sheet2.png]}
-  spray_bar_diagram: {script: src/generators/generate_spray_bar_diagram.py, outputs: [docs/assets/spray-bar-sheet1.png, docs/assets/spray-bar-sheet9.png, docs/assets/spray-bar-sheet10.png, docs/assets/spray-bar-sheet11.png]}
+  spray_bar_diagram: {script: src/generators/generate_spray_bar_diagram.py, outputs: [docs/assets/spray-bar-sheet1.png, docs/assets/spray-bar-sheet9.png, docs/assets/spray-bar-sheet10.png, docs/assets/spray-bar-sheet11.png, docs/assets/spray-bar-sheet12.png]}
   pinhole_disc_holder: {script: src/generators/generate_pinhole_disc_holder.py, outputs: [docs/assets/pinhole-disc-holder-sheet1.png, docs/assets/pinhole-disc-holder-sheet2.png, docs/assets/pinhole-disc-holder-sheet3.png, docs/assets/pinhole-disc-holder-sheet4.png, docs/assets/pinhole-disc-holder-sheet5.png]}
   # per-pose r0..rN frames are emitted in a loop (f-string), so only the literal summary is declared (matches film_plane_distortion)
   tray_research: {script: src/generators/generate_tray_research.py, outputs: [docs/assets/tray-research-sheet1.png, docs/assets/tray-research-sheet2.png]}

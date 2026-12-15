@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $3,634 | $4,039 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $7,946 | $9,263 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $7,956 | $9,263 |
 | 6. Electrical — power, circuits, wiring | $4,258 | $4,548 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,455 | $4,401 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + rail saddles + door frame) | $1,591 | $2,091 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$30,420** | **~$38,724** |
+| **TOTAL (base build + 50-print run)** | **~$30,430** | **~$38,724** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -56,9 +56,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 66 | $6,464–$8,214 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 87 | $5,549–$6,249 |
 | far-walkway | the film-plane wall, up to the far walkway | 60 | $3,934–$4,339 |
-| center | the processing tray + spray bar, print tools + process consumables | 61 | $2,726–$3,435 |
+| center | the processing tray + spray bar, print tools + process consumables | 61 | $2,736–$3,435 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 43 | $6,133–$8,910 |
-| **Total** | | **437** | **$31,156–$38,162** |
+| **Total** | | **437** | **$31,166–$38,162** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -575,7 +575,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Funnel + stirring rod set | 1 set | Amazon | print-tools | center | $8 |
 | [Gaffer tape, black, 2in](https://www.amazon.com/dp/B00GZE3UJ8) (B00GZE3UJ8) | 1 roll | Amazon | print-tools | center | $15 |
 | [GFCI outlet tester](https://www.homedepot.com/p/206517824) (RT210) | 1 ea | Local fab | safety | whole-container | $12 |
-| Hole punch for 1/4in barbed drip fittings (jet holes in the 3/4in poly manifold) | 1 ea | DripDepot | spray | center | $5–$15 |
+| [Hole punch for 1/4in barbed drip fittings (jet holes in the 3/4in poly manifold)](https://www.homedepot.com/p/Deluxe-Hole-Punch-16-035R/100201515) (16-035R) | 1 ea | Local fab | spray | center | $15 |
 | [Insulated drinking water jug, 1 gal](https://www.amazon.com/dp/B0D53GX8J1) (B0D53GX8J1) | 2 ea | Amazon | safety | whole-container | $30 |
 | [Joint cover installation tool (for the 2435N203 boots)](https://www.mcmaster.com/2435N401/) (2435N401) | 1 ea | McMaster-Carr | film | far-walkway | $39 |
 | MC4 crimp tool + disconnect spanners | 1 kit | Amazon | electrical | pinhole-wall | $25–$40 |
@@ -593,7 +593,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Step tablet, 21-step transmission, calibrated (Stouffer T2115C)](https://www.stouffer.net/Productlist.htm) (T2115C) | 1 ea | Stouffer | print-tools | center | $24 |
 | [Sunscreen SPF 50+, pump bottle](https://www.amazon.com/dp/B004CDV7EY) (B004CDV7EY) | 2 ea | Amazon | safety | whole-container | $20 |
 | [UV-blocking safety glasses](https://www.amazon.com/dp/B08B78Z4SQ) (B08B78Z4SQ) | 2 pair | Amazon | print-tools | center | $20 |
-| **tools-safety subtotal** | | | | | **$923–$948** |
+| **tools-safety subtotal** | | | | | **$933–$948** |
 
 ### water-equipment
 
@@ -614,7 +614,7 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 85 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,515–$7,953 |
+| Local fab | 86 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,530–$7,968 |
 | McMaster-Carr | 176 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $5,245–$5,333 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 29 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,454–$3,341 |
@@ -648,9 +648,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | Pac-Nor Anodizing | 1 | adhesives-finishes | $40–$80 |
 | Fibergrate | 1 | adhesives-finishes | $40–$60 |
 | B&H | 1 | tools-safety | $58 |
-| DripDepot | 5 | fasteners-hardware, plumbing-fittings, tools-safety | $43–$55 |
 | AutomationDirect | 1 | electrical-distribution | $52 |
 | ECMDI | 2 | ducting-ventilation | $20–$40 |
+| DripDepot | 4 | fasteners-hardware, plumbing-fittings | $38–$40 |
 | Fresh Water Systems | 1 | water-equipment | $36 |
 | Staples | 1 | tools-safety | $35 |
 | Ruland | 1 | fasteners-hardware | $28–$33 |

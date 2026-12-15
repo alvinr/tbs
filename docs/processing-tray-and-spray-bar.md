@@ -196,7 +196,7 @@ manifold and spray straight down, at 100mm pitch between the carriages.
 | Beam | 304 SS 1½×1½×0.062in square tube, <!-- BEGIN fact:spray_beam_span_mm -->4,288<!-- END fact:spray_beam_span_mm -->mm long (single 17ft4in length, no weld), open at both ends; <!-- BEGIN fact:spray_beam_camber_mm -->12<!-- END fact:spray_beam_camber_mm -->mm pre-camber | 1 | Full-width structural beam; carries the side manifold |
 | Side spray manifold | 3/4" LDPE irrigation poly pipe, DripDepot 3552 (OD <!-- BEGIN fact:spray_manifold_od_mm -->23.9<!-- END fact:spray_manifold_od_mm -->mm, ID <!-- BEGIN fact:spray_manifold_id_mm -->20.8<!-- END fact:spray_manifold_id_mm -->mm), cut <!-- BEGIN fact:spray_manifold_cut_mm -->4,246<!-- END fact:spray_manifold_cut_mm -->mm | 1 | Water distribution; tied to the beam's inboard side face, ending <!-- BEGIN fact:spray_manifold_end_in_mm -->56<!-- END fact:spray_manifold_end_in_mm -->mm in from each beam end |
 | 90° down-jets | DIG 110B barbed saddle-tee inlet, irrigation-type, 90° cone (spray straight down) | <!-- BEGIN fact:spray_bar_nozzle_count -->42<!-- END fact:spray_bar_nozzle_count --> | Side-tapped into the manifold, spray straight down (100mm pitch) |
-| Jet hole punch | Hand punch for 1/4in barbed drip fittings | 1 | Sets the jet holes in the manifold — no nozzle drawing exists, so the hole is the tool's (Sheets 7, 9) |
+| Jet hole punch | DIG Deluxe Hole Punch 16-035R (Home Depot) — for 1/4in barbed drip fittings | 1 | Sets the jet holes in the manifold — no nozzle drawing exists, so the hole is the tool's (Sheets 7, 9) |
 | Center-feed inlet | 3/4 × 3/4 × 1/2" PVC reducing barbed tee (DripDepot 14683), spliced into the manifold at the beam center, branch level | 1 | Single feed point at the beam center (the over-bored manifold needs no multi-point distribution) |
 | Feed elbow | 1/2 × 1/2" barbed 90° elbow + a 40mm stub of the 1/2" supply hose | 1 | Turns the supply hose, coming down from the arm, into the tee branch |
 | Figure-8 end clamps | DripDepot 1533, for the 3/4" LDPE fold-back closure | 2 | Hold the fold-back shut at each manifold end |
@@ -212,7 +212,7 @@ manifold and spray straight down, at 100mm pitch between the carriages.
 | Clamp screws | M5 × 50mm 18-8 SS flat head, into the tapped top plate (no nut) | 8 (4 per carriage) | Draw the clamp plates together |
 | Ball joint | igus igubal GFSM-10-AG-ES: 38mm square 4-hole flange, igumid G housing, M10 stainless ball stud, 40° pivot | 1 | Multi-axis arm articulation on beam top face |
 | Self-drilling screws | #10 × 1in 18-8 SS, into the 1.6mm (0.062in) beam top wall (no internal access for nuts) | 4 | Fasten the ball-joint flange to the beam (26mm square pattern) |
-| Arm tube | 6061-T6 AL round tube, 1in OD × 0.065in wall (25.4 × 1.65mm), <!-- BEGIN fact:spray_arm_tube_l_mm -->639<!-- END fact:spray_arm_tube_l_mm -->mm cut from a 4 ft stick (the rest a spare arm), slit at the bottom (Sheet 14) | 1 | Vertical arm from ball joint to pole |
+| Arm tube | 6061-T6 AL round tube, 1in OD × 0.065in wall (25.4 × 1.65mm), <!-- BEGIN fact:spray_arm_tube_l_mm -->640<!-- END fact:spray_arm_tube_l_mm -->mm cut from a 4 ft stick (the rest a spare arm), slit at the bottom (Sheet 14) | 1 | Vertical arm from ball joint to pole |
 | Arm adapter | Turned 6061-T6 AL: M10 female bore (onto the stud + M10 jam nut) → Ø22 male spigot (Sheet 14) | 1 | Reduces the M10 stud to the Ø22.1 tube bore |
 | Clamp collar | 25mm/1" bore clamp-style shaft collar (SS), integral clamp screw | 1 | Pinches the slit arm-tube bottom onto the adapter spigot |
 | Push pole | Telescoping aluminum pool pole, 1.2–2.4 m | 1 | Operator controls bar position from walkway |
@@ -578,7 +578,7 @@ ball stud is stainless, so nothing corrodes in the spray and nothing needs greas
 arm articulates freely in every direction. The joint is rated 600 N in compression but only 70 N (140 N short-term) in
 tension along the stud, so the bar is eased along with the pole, not yanked.
 
-A 1in OD × 0.065in wall (25.4 × 1.65mm) aluminum round tube, <!-- BEGIN fact:spray_arm_tube_l_mm -->639<!-- END fact:spray_arm_tube_l_mm -->mm long (Sheet 14), connects from the ball joint
+A 1in OD × 0.065in wall (25.4 × 1.65mm) aluminum round tube, <!-- BEGIN fact:spray_arm_tube_l_mm -->640<!-- END fact:spray_arm_tube_l_mm -->mm long (Sheet 14), connects from the ball joint
 stud to the telescoping pole. Because the M10 stud is too small to pinch inside the Ø22.1 tube bore, a **turned aluminum adapter** reduces the M10 stud to a **Ø22 spigot**, turned to a slip fit on the measured tube bore (threaded onto the stud, locked with an M10 jam nut); the tube bottom is **slit ~30mm** and a **25mm clamp-style shaft collar** pinches the tube onto the spigot — rotationally adjustable, and it lifts off for transport. The
 1/2" flexible hose is zip-tied to the arm tube at ~200mm intervals.
 
@@ -593,8 +593,8 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Subsystem | Cost Range |
 |-----------|-----------|
 | Processing tray | <!-- BEGIN costing:tray-low -->$1,429<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$2,077<!-- END costing:tray-high --> |
-| Spray bar assembly | <!-- BEGIN costing:spray-low -->$604<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$665<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$2,033<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$2,742<!-- END costing:tray-spray-total-high -->** |
+| Spray bar assembly | <!-- BEGIN costing:spray-low -->$614<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$665<!-- END costing:spray-high --> |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$2,043<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$2,742<!-- END costing:tray-spray-total-high -->** |
 
 ---
 

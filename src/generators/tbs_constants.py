@@ -2356,7 +2356,7 @@ SPRAY_ARM_TUBE_OD      = 25.4
 SPRAY_ARM_TUBE_WALL    = 1.65
 SPRAY_ARM_TUBE_ID      = round(SPRAY_ARM_TUBE_OD - 2 * SPRAY_ARM_TUBE_WALL, 1)   # = 22.1mm nominal (Ø21.0–23.2 by the OD tolerance)
 SPRAY_ARM_TUBE_STOCK_L = 1219.2     # 4 ft stick as purchased (spray-arm-tube, 9056K756 — the 4 ft costs less than the 3 ft)
-SPRAY_ARM_TUBE_L       = 639        # arm cut length, ball-joint adapter shoulder → pole joint (the 3D arm; Sheets 7, 14)
+SPRAY_ARM_TUBE_L       = 640        # arm cut length, ball-joint adapter shoulder → pole joint (the 3D arm; Sheets 7, 14)
 assert SPRAY_ARM_TUBE_L <= SPRAY_ARM_TUBE_STOCK_L, "arm tube longer than the stock stick"
 SPRAY_ARM_SLIT_L       = 30         # pinch slit up from the tube bottom
 SPRAY_ARM_SLIT_W       = 1.5        # one hacksaw kerf

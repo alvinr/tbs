@@ -215,7 +215,9 @@ ripple into both.
 - **Automated re-send — `src/models/resend_models.py` is the ONE scripted `.skp` writer (2026-12-14).**
   It runs steps 2–5 above per model with no manual save: open the `.skp` → confirm it is the active,
   unmodified doc → `--save --send` → post-checks (construction: interference report; film plane: motion,
-  advisory) → `model.save` → `push_sketchfab.py` → `manifest.py --update <name>` → close; stops at the first
+  advisory) → `model.save` → `push_sketchfab.py` → `manifest.py --update <name>`, leaving each doc OPEN (`--close`
+  closes as it goes — a close only sometimes hands focus on); it first moves SketchUp's `<name>~.skp` backup aside (it
+  triggers a 'newer copy' prompt); stops at the first
   problem and prints the `git add` list (it never commits). Use it for any multi-model cascade:
   `python3 src/models/resend_models.py --stale` (or named models; `--dry-run` prints the plan). **Set-up:**
   the user closes every doc and opens one blank doc (File > New) as the ANCHOR, and leaves SketchUp alone

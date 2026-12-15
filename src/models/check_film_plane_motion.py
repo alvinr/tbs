@@ -23,6 +23,8 @@ Each part near a corner is put in one group by its name:
 Two take-up cases:
   worst — the joint does not slide (nothing centres the plane), so the frame turns about a fixed point
   even  — the plane stays centred: each joint slides inboard by its share of the foreshortening
+Depth: the plane is swept centred on its rails (--depth mid, the pose the rail-depth combined limit is defined at);
+--depth park sweeps it where the model parks it (racked fully back, FP_Y), where the frame meets the far-wall seats.
 
     python3 src/models/check_film_plane_motion.py            # worst + even, all four corners
     python3 src/models/check_film_plane_motion.py --json F   # read a saved model dump instead of SketchUp
@@ -35,7 +37,7 @@ import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "generators"))
-from tbs_constants import MAX_TILT_DEG, MAX_SWING_DEG, FP_W, FP_H, UJOINT_ANGLE, clevis_leg_profile
+from tbs_constants import MAX_TILT_DEG, MAX_SWING_DEG, FP_W, FP_H, FP_Y, FP_Y_MIN, UJOINT_ANGLE, clevis_leg_profile
 
 RUBY = r'''
 require 'json'
@@ -68,6 +70,7 @@ FRAME_SHARED = re.compile(r"^(Film frame 2x2|Film-plane ACM|Film Plane Screen)")
 FRAME_CORNER = re.compile(r"^(Corner plate|Output stub|Frame-corner bolt|U-joint output yoke|Rod end (ball|spacer|bolt|clevis))")
 JOINT = re.compile(r"^(U-joint|Input stub|Spin bushing|Shaft collar|X-carriage hanger|Hanger bolt|X \(swing\) carriage|Rod end (body|shank|jam))")
 ZCAR = re.compile(r"^(Z \(tilt\) carriage|Horizontal X|X-way stop)")
+RIDE = re.compile(r"^(Acetal roller|Carriage plate|Cam-brake|TR brake|J1 screw|Keeper (axle|roller)|Load axle|Vertical Z|Way stop|Z-bar)")   # rides the skate along the rail
 DESIGNED = [("Output stub", "U-joint"),        # the U-joint flexes about the output stub by design
             ("Corner plate", "U-joint"),       # its output yoke turns WITH the plate (1mm gap); only the input half stays put
             ("U-joint output yoke", "U-joint input yoke"),   # the two yokes flex about the joint centre
@@ -333,17 +336,23 @@ def main():
     ap.add_argument("--tol", type=float, default=0.5, help="ignore overlaps shallower than this (mm)")
     ap.add_argument("--step", type=float, default=10, help="angle step (deg)")
     ap.add_argument("--clearance", type=int, default=0, metavar="N", help="also list each corner's N closest true-shape (rod-end) pairs")
+    ap.add_argument("--depth", choices=("mid", "park"), default="mid", help="sweep centred on the rails (mid) or where the model parks it (park)")
     a = ap.parse_args()
     data = load(a.json)
     if a.dump:
         json.dump(data, open(a.dump, "w"))
     parts = data["g"]
+    if a.depth == "mid":
+        dy = (FP_Y_MIN + FP_Y) / 2 - FP_Y
+        moves = lambda n: not DEMO.search(n) and any(r.match(n) for r in (FRAME_SHARED, FRAME_CORNER, JOINT, ZCAR, RIDE))
+        parts = [dict(p, mn=[p["mn"][0], p["mn"][1] + dy, p["mn"][2]], mx=[p["mx"][0], p["mx"][1] + dy, p["mx"][2]])
+                 if moves(p["n"]) else p for p in parts]
     ang = lambda mx: sorted({round(mx * k / max(1, math.ceil(mx / a.step)), 1) for k in range(-math.ceil(mx / a.step), math.ceil(mx / a.step) + 1)})
     from film_plane_poses import on_rails
     poses = [(t, s) for t in ang(MAX_TILT_DEG) for s in ang(MAX_SWING_DEG)          # inside the published combined limit:
              if on_rails(abs(t), abs(s))                                             # every skate on its rail (rail depth)
              and math.cos(math.radians(t)) * math.cos(math.radians(s)) >= math.cos(math.radians(UJOINT_ANGLE)) - 1e-9]
-    print(f"model={data['title']}  poses={len(poses)} (tilt ±{MAX_TILT_DEG}°, swing ±{MAX_SWING_DEG}°, inside the rail-depth combined limit)")
+    print(f"model={data['title']}  depth={a.depth}  poses={len(poses)} (tilt ±{MAX_TILT_DEG}°, swing ±{MAX_SWING_DEG}°, inside the rail-depth combined limit)")
     bad = 0
     for mode in ("worst", "even"):
         for tag in TAGS:

@@ -43,7 +43,7 @@ ORDER = ["film-plane-mechanism", "walkway", "lighttrap", "water", "ibc-stack", "
          "mini-tbs", "pinhole-disc-holder", "construction", "overview"]          # focus models first, aggregators last
 POST = {"construction": [["src/models/check_interference.py", "--write"]],
         "film-plane-mechanism": [["src/models/check_film_plane_motion.py"]]}
-ADVISORY = {"src/models/check_film_plane_motion.py"}                            # report, don't stop (box-shape artifacts)
+ADVISORY = {"src/models/check_film_plane_motion.py"}                            # report, don't stop (frame × far-wall pairs at the parked pose)
 NO_REGRESS = {"src/models/check_interference.py": "src/models/interference-report.txt"}   # stop only if a count got WORSE
 LOST = "closed the connection with no response"
 

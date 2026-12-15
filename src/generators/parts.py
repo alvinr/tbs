@@ -1590,10 +1590,10 @@ PARTS: list[Part] = [
     Part("walkway-arm-sleeves", "Walkway-arm CJ crush sleeves", "steel-structural",
          "ibc-frame", 4, "ea", 0.75, 1.5, "Local fab",   # CJ sleeves — IBC-owned, reconciled from 'walkway' 2026-08-19
          spec="Internal spacer/crush tube (~Ø14 ID over the M12) cut to the upright bore depth — one per CJ through-bolt (2/arm × 2) so tightening can't collapse the hollow RHS upright. Cut from steel tube offcut."),
-    Part("walkway-arm-holddown", "Half-lap hold-down screws (M5×25 flat-head)", "fasteners-hardware",
-         "ibc-frame", 1, "pk", 8, 14, "McMaster-Carr", part_no="92125A (M5×25)", url="https://www.mcmaster.com/92125A212/",   # arm half-lap fixing — IBC-owned
-         spec="4 used (1 per half-lap: 2 arms × 2 crossings): M5×25 18-8 hex-drive flat-head, driven DOWN from the top through a Ø5.5 hole + 90° countersink (Ø10) in the long beam's 0.120in top wall, drilled in place, into an M5 tap in the solid arm (shop) — head Ø10 × 2.8 per the 92125A family drawing, so it sits flush and the grating lies flat; the tip stops 0.4mm above the arm's underside. Replaces the #14 TEK from below (2026-12-15): the half-lap notch removes the tube's bottom wall, so a screw from below gripped only the top wall and poked into the grating. Whole pack costed; M5×25 SKU + price pending (est.).",
-         datasheet="eng-specs/92125A212_18-8 Stainless Steel Hex-Drive Flat Head Screw.pdf", modeled_const="RWK_HL_SCREW_L"),
+    Part("walkway-arm-holddown", "Half-lap hold-down screws (M5×25 flat-head, 316 SS)", "fasteners-hardware",
+         "ibc-frame", 1, "pk", 9.73, 9.73, "McMaster-Carr", part_no="93395A313", url="https://www.mcmaster.com/93395A313/",   # arm half-lap fixing — IBC-owned
+         spec="4 used (1 per half-lap: 2 arms × 2 crossings): McMaster 93395A313 316 stainless hex-drive flat-head, M5×0.8 × 25mm, 90° head Ø10 × 2.8mm, 3mm hex (drawing on file) — driven DOWN from the top through a Ø5.5 hole + 90° countersink in the long beam's 0.120in top wall, drilled in place, into an M5 tap in the solid arm (shop); the head sits flush so the grating lies flat, and the tip stops 0.4mm above the arm's underside. Pack of 25, $9.73 (checked 2026-12-15); whole pack costed.",
+         datasheet="eng-specs/93395A313_316 Stainless Steel Hex-Drive Flat Head Screw.pdf", modeled_const="RWK_HL_SCREW_L"),
     Part("nut-m12-plain", "M12 hex nut, plain", "fasteners-hardware",
          "walkway", 24, "ea", 12.78 / 50, 12.78 / 50, "McMaster-Carr", part_no="90591A181", url="https://www.mcmaster.com/90591A181/", spec="Plain hex nut — M12×70 right-walkway bolts (+ split lock washer). $12.78/pack of 50. Pitch M12×1.75 coarse — confirmed vs 90591A181 PDF 2026-07-29.",
          datasheet="eng-specs/90591A181_Zinc-Plated Steel Hex Nut.pdf"),

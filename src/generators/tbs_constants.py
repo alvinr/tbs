@@ -197,21 +197,19 @@ FP_FRAME_SIDE_CLR  = 62   # frame side edge inboard of the skate carriage line (
 FP_FRAME_BOT_RAISE = 107  # film BOTTOM edge above RAIL_OFF_BOT (mm) — the bottom purple X bar + X carriage live under it, above the walkway; >=10mm to the walkway cantilever plates at 40° tilt + 16° swing
 FP_FRAME_TOP_DROP  = 12   # frame TOP edge below FP_FILM_TOP (mm) — symmetric with the bottom, so the image centre (and the pinhole) don't move
 FP_XBAR_GAP        = 65   # film top/bottom edge → near face of the purple X bar (mm) — >=10mm to the frame sweep at tilt+swing
-FP_LIFT_PIN_D      = 8    # left-rail lift-out: Ø8 304 dowels, pressed in, chamfered — locate the removable section (mm)
+FP_LIFT_PIN_D      = 8    # left-rail lift-out: Ø8 304 dowels, pressed in, chamfered — locate the removable section at its near end (saddle seat) (mm)
 FP_LIFT_NEAR_PIN_YD = (22, 62)  # near-end dowels in the saddle seat, from the back-plate inboard face (mm) — before the rollers' reach (Yd≈97)
 FP_LIFT_NEAR_THUMB_YD = 34  # near-end M6 thumb screw (cargo-door side, through the seat's side gusset into an M6 thread tapped in the web), from the back-plate inboard face (mm)
 FP_LIFT_L_T        = 6.35 # far-joint L bracket: 304 angle 2 × 2 × ¼in (mm)
 FP_LIFT_L_W        = 44   # far-joint L bracket: horizontal leg trimmed to this from the vertical leg's outer face (mm) — 0.35mm short of the rail lip
-FP_LIFT_L_YD       = (-75, 45)  # far-joint L bracket span about the cut (mm)
+FP_LIFT_L_YD       = (-28, 45)  # far-joint L bracket span about the cut (mm): the lap under the removable stops 10mm clear of the transport-swung leaf (strip batten, BL)
 FP_LIFT_L_UP       = 40   # far-joint L bracket: vertical leg trimmed to this from the bottom face (mm) — 16mm under the swung bay-wall bottom beam (Z282)
 LEFT_CUT_YD        = 2104 # left-rail cut Yd: removable (0..cut) lifts out, the stub (cut..far wall) stays. Set so the transport-swung
                           # far bay-wall bottom beam (Z282–332) clears the stub end by 12mm in plan (2090 clipped it 1.7mm; check_swing_sweep)
-FP_LIFT_FAR_PIN_YD = (-55, -20) # far-joint dowels (in the removable's bottom flange), about the cut (mm)
-FP_LIFT_THUMB_YD   = -38  # far-joint M6 thumb screw (up from below, into an M6 thread tapped in the removable's bottom flange), about the cut (mm)
+FP_LIFT_THUMB_YD   = -14  # far-joint M6 thumb screw, about the cut (mid-lap): up from below through the L's bottom leg into an M6 tap in the removable's bottom flange — the only far fixing (no far dowel; the near-end dowels locate) (mm)
 FP_RAIL_STOW_X0    = 760  # transport: both removable left-rail sections lie flat on their webs on the far walkway grating from here (clear of the purple X-slide, X<=719), bungeed down (mm)
 FP_RAIL_STOW_YD    = (2080, 2170)  # their two lanes (web edge nearest the pinhole wall), each 76mm wide — under the film frame's bottom edge (Z267), wall-bolt heads at Yd>=2346 (mm)
 FP_LIFT_NEAR_PIN_L = 20   # near dowels Ø8 × 20: pressed through the 10mm seat, 4.9mm proud above the bottom flange (mm)
-FP_LIFT_FAR_PIN_L  = 20   # far dowels Ø8 × 20 (same pin as the near, 91595A558): pressed into the L, tip 0.5mm under the roller track, ~9mm below the L (mm)
 FP_LIFT_NEAR_LEG_T = 6    # near-end side gusset: A36 triangle in the seat/upstand corner at the cargo-door edge, welded bottom + upstand edge, inner face flush with the rail web (mm)
 FP_LIFT_NEAR_LEG_L = 100  # side gusset leg along the seat top, from the upstand face (fits the 102mm of seat) (mm)
 FP_LIFT_NEAR_LEG_H = 70   # side gusset leg up the upstand, from the seat top — the thumb hole's edge sits ≥20mm from the hypotenuse (mm)
@@ -219,7 +217,7 @@ FP_LIFT_THUMB_Z    = 21   # near thumb screw above the rail's bottom face (hole 
 FP_LIFT_THUMB_HEAD_D = 38    # thumb screw 96016A501: plastic knob Ø38 × 12.2, M6 × 10 thread (datasheet) (mm)
 FP_LIFT_THUMB_HEAD_H = 12.2
 FP_LIFT_THUMB_L    = 10   # thread length under the knob (mm)
-FP_LIFT_FAR_THUMB_X = -6  # far thumb screw: vertical, up through the L's bottom leg into a tap in the rail's bottom flange, this far from the flange centreline toward the web — hole edge ≥20mm from the L's free edge (mm)
+FP_LIFT_FAR_THUMB_X = -6  # far thumb screw: vertical, up through the L's bottom leg into a tap in the rail's bottom flange, this far from the flange centerline toward the web — hole edge ≥20mm from the L's free edge (mm)
 FP_ZSTOP_ROOM      = 13   # green bar beyond the Z carriage's rest end (mm) — room for the rest-end stop screw (bar end stays 2.9mm above the BR grating)
 FP_STOP_EDGE       = 9    # stop set-screw centre from its bar end (mm): M6 set screw through the 6.35mm bar, 2.5mm proud on the pad side
 FP_STOP_PROUD      = 8 - 6.35  # M6×8 flat-tip set screw (92605A127) through the 6.35mm bar: 1.65mm proud into the carriage pad's path, flush behind (mm)
@@ -1951,6 +1949,9 @@ RWK_ARM_W = 50.8                                       # 2in — arm width in Yd
 # OUTER beam takes the deep notch). Sized in ibc_frame_load.arm_notch_check().
 RWK_HL_TIP  = round(RWK_ARM_BOT + 6, 1)               # 95.6 — TIP crossing split: arm keeps 6 (M≈30 Nm); inner beam keeps 19.4 (1in bar: one side of each split is x.4; 2026-12-14, was 5.4/20)
 RWK_HL_POST = round(RWK_ARM_TOP - 9, 1)              # 106.0 — POST crossing split: outer beam keeps 9; arm keeps 16.4 (M≈267 Nm, needs ≥15.9 for SF 2 — 10/15.4 gave SF 1.88) (2026-12-14, was 9.4/16)
+RWK_HL_SCREW_D = 5    # half-lap hold-down: M5 flat-head DOWN from the top, countersunk flush in the long beam's 0.120 top wall
+RWK_HL_SCREW_L = 25   # (head Ø10 × 2.8, 92125A family drawing), threaded into an M5 tap in the solid arm — installs in place; tip 0.4 above the arm's underside
+RWK_HL_SCREW_HEAD_D = 10
 RWK_BEARER_W = 50.8                                    # 2in — long-beam width in X (2×1in section)
 RWK_BEARER_XS = (RWK_X_L, RWK_X_R - RWK_BEARER_W)      # long-beam left edges
 RWK_BEARER_Z0 = RWK_ARM_TOP - RWK_AH                   # 89.6 — long-beam soffit (2×1in, 1in deep — #26: 2×⅞ non-stock). Deck kept at 140 (Option B), so 11.5mm spray-beam clearance. Stiffness held by the 2 mid-span center arms (built below).

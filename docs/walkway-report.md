@@ -496,7 +496,7 @@ practical fillets for the plate thickness.
 | WF4a | Floor-anchor sub-plate → sill + cross-members (§5.2) | #14×3½″ self-driller (90822A536) | 410 SS | container-dependent (~20) | driven to seat (no torque spec) | bonded washer | thread-forming (self-locking) |
 | WF4b | Floor-leg foot plate → sub-plate (tapped boss) | M12×30 into tapped boss | Gr.8.8 zinc | 4/foot × 5 = 20 | snug + locker | split-lock under head | thread-locker (tapped boss) |
 | WF5 | Grating hold-down clip → bracket arm / long beam | M-type FRP grating clip + bolt | 316 SS | 610 mm (24") along bearing edges + corners | snug | — | — |
-| CJ (IBC-owned) | Center-arm end-plate → IBC upright + half-lap hold-down | M12×100 + #14 TEK | Gr.8.8 / 410 SS | cross-ref | — | — | see IBC-frame Sheet 5 |
+| CJ (IBC-owned) | Center-arm end-plate → IBC upright + half-lap hold-down | M12×100 + M5×25 flat-head | Gr.8.8 / 18-8 SS | cross-ref | — | — | see IBC-frame Sheet 5 |
 <!-- END load:fasteners -->
 
 ### 10.2 Weld Schedule

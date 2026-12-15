@@ -109,8 +109,8 @@ screw can share one.
   screw SKU pending). *(−1 SKU; the 5/16 thread family gone.)*
 - **#14 self-drillers — the two 410-SS *structural* anchors are grip-justified, NOT merged** (the IBC foot
   needs 3¼″ through 6mm plate + 28mm ply + steel; the walkway leg needs 2″ — different stacks, like the M12
-  wall lengths). The two plain **TEKs** (`bracket-tek-screws` + `walkway-arm-holddown`) — **DONE (2026-09-07):**
-  unified to one SKU, McMaster **90822A620** (#14×1″ HWH 410-SS), the hold-down adding a 1/4″ SS washer (92141A223).
+  wall lengths). The plain **TEK** (`bracket-tek-screws`) is McMaster **90822A620** (#14×1″ HWH 410-SS); the walkway
+  half-lap hold-down (`walkway-arm-holddown`) is an M5×25 18-8 flat-head into a tapped arm (2026-12-15), so it no longer shares it.
 - **⅛″ blind rivets — consolidation EVALUATED, INFEASIBLE (2026-09-07).** No single 1/8″ grip spans both laps:
   the shell/rim laps are 0.188–0.25″ (97525A425) and the housing/surround laps are 0.313–0.375″ (97525A435),
   and the candidate multigrip 97525A420 is only 0.126–0.187″ (too thin for either). **Both SKUs stay** — the

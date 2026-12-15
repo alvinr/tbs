@@ -289,8 +289,8 @@ def fastener_table_md():
              "|------|-------|----------|-------|-----|--------|--------|--------|"]
     for r in FASTENERS:
         lines.append("| " + " | ".join(r) + " |")
-    lines.append("| CJ (IBC-owned) | Center-arm end-plate → IBC upright + half-lap hold-down | "
-                 "M12×100 + #14 TEK | Gr.8.8 / 410 SS | cross-ref | — | — | see IBC-frame Sheet 5 |")
+    lines.append(f"| CJ (IBC-owned) | Center-arm end-plate → IBC upright + half-lap hold-down | "
+                 f"M12×100 + M{k.RWK_HL_SCREW_D}×{k.RWK_HL_SCREW_L} flat-head | Gr.8.8 / 18-8 SS | cross-ref | — | — | see IBC-frame Sheet 5 |")
     return "\n".join(lines)
 
 

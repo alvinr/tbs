@@ -112,13 +112,13 @@ Each of the **8 rail ends** anchors to the container:
 
 The container shell carries the lateral rigidity, so no cross-cage is needed. The wall is one 1.6mm corrugated sheet, so every wall through-bolt carries a steel **crush sleeve** (1in OD × 0.188in wall) that fills the corrugation hollow behind the exterior plate; without it the bolt preload would collapse the corrugation. Each sleeve is cut to the hollow measured on the purchased container (the shared detail and check are in [Walkway §3.1](walkway-report.md#31-cantilever-bracket-design)). The saddles cost ~110mm of carriage travel at each end, which the design does not need.
 
-**Right vs left.** The **right** rails (TR + BR) are **permanently fixed**: each rail end sits on its seat and two M8 flat-heads screw it down. Each **left** rail (TL + BL) is split near the pivot post: a fixed **stub** (about 272mm) stays anchored at the pivot post and far wall, and the **removable section** (about 2,090mm) lifts out with no tools so the hinge panel can swing for transport. At each end the rail drops onto two Ø8 dowels and an M6 thumb screw threads into a tap in the rail. At the near end the screw goes in from the cargo-door side through a triangular side gusset welded to the saddle seat and its upstand; at the far end it comes up through the bottom leg of a 304 L bracket under the stub, where you can see the hole line up.
+**Right vs left.** The **right** rails (TR + BR) are **permanently fixed**: each rail end sits on its seat and two M8 flat-heads screw it down. Each **left** rail (TL + BL) is split near the pivot post: a fixed **stub** (about 260mm) stays anchored at the pivot post and far wall, and the **removable section** (about 2,100mm) lifts out with no tools so the hinge panel can swing for transport. Its near end drops onto two Ø8 dowels in the saddle seat, which locate the section; its far end rests on a 304 L bracket bolted under the stub. Each end is held by one M6 thumb screw threaded into a tap in the rail. At the near end the screw goes in from the cargo-door side through a triangular side gusset welded to the saddle seat and its upstand; at the far end it comes up through the L bracket's bottom leg into the rail's bottom flange, where you can see the hole line up. The far end has no dowel.
 
 ![Sheet E7 — Rail mounting and the left-rail transport lift-out](assets/film-plane-e7.png)
 
 ![Sheet E8 — Far-left (rear) rail bracket → pivot-post + far-wall attachment](assets/film-plane-e8.png)
 
-**Transport.** The light lock is offset and exits through the hinge-panel punch-out bay rather than rotating within the rail span. For transport the panel + drum **swing ~56°** about the pivot and the drum cage sweeps through the left rail line, so the **two left removable rail sections and the muslin screen come out first**; the rail sections stow on the far walkway grating, and re-seat to the film datum on their dowels on re-deployment. See [Hinged Panel Report](hinged-panel-report.md) §5.4 for the conversion sequence and the [Operating Manual](operating-manual.md) for the steps.
+**Transport.** The light lock is offset and exits through the hinge-panel punch-out bay rather than rotating within the rail span. For transport the panel + drum **swing ~56°** about the pivot and the drum cage sweeps through the left rail line, so the **two left removable rail sections and the muslin screen come out first**; the rail sections stow on the far walkway grating, and re-seat to the film datum on their near-end dowels and far L brackets on re-deployment. See [Hinged Panel Report](hinged-panel-report.md) §5.4 for the conversion sequence and the [Operating Manual](operating-manual.md) for the steps.
 
 ### 4.4 Cross-Slide Load Case
 
@@ -253,7 +253,7 @@ Shop drawings for every fabricated part: cut lengths, profiles, hole coordinates
 | F7 | Corner gusset | Laser-cut ¼" 304 flat L-plate profile and drilling — the clevis mount |
 | F8 | Frame weldment | 2×2×⅛" 6061 angle frame, the 4 corner welds, member section with ACM backing |
 | F9 | Wall-seat saddle (ICP-11) | A36 weldment (back-plate, seat, upstand, gusset), exterior plate, and the left seat with dowels + welded side gusset |
-| F10 | Left-rail lift-out hardware | 304 L bracket (dowels + thumb screw), far flange and exterior plate |
+| F10 | Left-rail lift-out hardware | 304 L bracket (thumb screw), far flange and exterior plate |
 | F11 | BR combined corner plate | Plate, walkway shelf + upstand, tapped BR rail seat, exterior plate |
 | F12 | Corner clevis U | 36mm ring of 2×2×0.18in 304 tube with one wall cut off — bolt hole and base screws |
 

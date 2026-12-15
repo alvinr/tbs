@@ -616,7 +616,7 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.3.2 — Pin its rotation.
 - [ ] A4.3.3 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
 - [ ] A4.3.4 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
-- [ ] A4.3.5 — Lift each **left removable rail section** straight up off its dowels.
+- [ ] A4.3.5 — Lift each **left removable rail section** straight up off its near-end dowels and the L bracket.
 - [ ] A4.3.6 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
 - [ ] A4.3.7 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
 - [ ] A4.3.8 — Lift out the **left walkway** and the door-end near-deck section.
@@ -742,7 +742,7 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.14 — Open switch 3, the **Circuit-E disconnect**.
 - [ ] A5.5.15 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
 - [ ] A5.5.16 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
-- [ ] A5.5.17 — Lift each **left removable rail section** straight up off its dowels.
+- [ ] A5.5.17 — Lift each **left removable rail section** straight up off its near-end dowels and the L bracket.
 - [ ] A5.5.18 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
 - [ ] A5.5.19 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
 - [ ] A5.5.20 — Lift out the **left walkway** and the door-end near-deck section.

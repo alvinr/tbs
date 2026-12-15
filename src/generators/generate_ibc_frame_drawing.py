@@ -51,7 +51,7 @@ from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, hatch_rect, 
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
 from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, STRAP_ASSY_WLL_KG, STRAP_ASSY_WLL_LB, IBC_CEILING_CLEARANCE_MM
 from tbs_constants import (RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_XS, RWK_BEARER_W, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W,
-                           RWK_AH, RWK_J6_EP_H, RWK_J6_BOLT_ZS, RWK_HL_TIP, RWK_HL_POST)
+                           RWK_AH, RWK_J6_EP_H, RWK_J6_BOLT_ZS, RWK_HL_TIP, RWK_HL_POST, RWK_HL_SCREW_D, RWK_HL_SCREW_L, RWK_HL_SCREW_HEAD_D)
 import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
 import generate_corridor_water_panel as cwp                    # noqa: E402  (rear-panel bracket heights + chase — single source)
@@ -1230,16 +1230,18 @@ def sheet5():
         ax.add_patch(Rectangle((n0, hlz), n1 - n0, (az + ah/2) - hlz, fc=BG, ec="none", zorder=6))
         ax.add_patch(Rectangle((n0, hlz), n1 - n0, (az + ah/2) - hlz, lw=1.2, zorder=7, **_hatch))
         ax.plot([n0, n1], [hlz, hlz], color=C_OUT, lw=1.0, zorder=8)                       # half-lap line
-        xc = (n0 + n1) / 2                                                                 # #14 TEK hold-down at EACH lap (tip + post) — from the underside up into the walkway beam
-        _bolt(ax, xc, az - ah/2, ah + 6, vert=True, d=5, nut=False)                        # standard bolt/screw convention (hex head + shank), driven from the underside
+        xc = (n0 + n1) / 2                                                                 # M5 flat-head hold-down at EACH lap (tip + post) — DOWN from the top into the tapped arm
+        _sl = RWK_HL_SCREW_L * ah / RWK_AH
+        ax.add_patch(Rectangle((xc - 3, az + ah/2 - _sl), 6, _sl, fc=C_SHANK, ec=C_OUT, lw=0.8, zorder=9))          # shank: from the beam top, ends just above the arm's underside
+        ax.add_patch(Polygon([(xc - 8, az + ah/2), (xc + 8, az + ah/2), (xc + 3, az + ah/2 - 5), (xc - 3, az + ah/2 - 5)], closed=True, fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=10))  # countersunk head, flush
     leader(ax, (XIN0 + XIN1) / 2, az - ah/2 - 10, XT + 120, az - ah/2 - 100,
-           "#14 TEK hold-down\n(×4 — 1 per lap; see detail)", fs=5.3, font=FONT, ha="left")
-    for n0, n1 in ((XIN0, XIN1), (XOUT0, XOUT1)):                                          # LOCATE each TEK clearance hole: dim_h along the arm (from the notch edge → CL)
+           f"M5×{RWK_HL_SCREW_L} flat-head hold-down, from the TOP\n(×4 — 1 per lap; see detail)", fs=5.3, font=FONT, ha="left")
+    for n0, n1 in ((XIN0, XIN1), (XOUT0, XOUT1)):                                          # LOCATE each M5 tapped hole: dim_h along the arm (from the notch edge → CL)
         draw_dim_h(ax, n0, (n0 + n1) / 2, az + ah/2 + 15, fmt_mm(RWK_BEARER_W / 2), fs=4.6, font=FONT, above=True)
     draw_dim_v(ax, XT - 46, az - ah/2, az + ah/2, f"{fmt_mm(RWK_AH)}\nbar", fs=4.8, font=FONT, offset=8)   # the bar depth, off the tip face
     for n0, key in ((XIN0, "inner"), (XOUT0, "outer")):                                    # each half-lap SLOT depth, cut down from the arm top
         draw_dim_v(ax, n0 - 14, _hlz(ARM_KEEP[key]), az + ah/2, f"{fmt_mm(BEAM_KEEP[key])}\nslot", fs=4.6, font=FONT, offset=8)
-    ax.text((XIN0 + XIN1) / 2 + 8, az - ah/2 - 9, "Ø7 thru", fontsize=4.4, ha="left", color=C_DIM, **FONT)
+    ax.text((XIN0 + XIN1) / 2 + 8, az - ah/2 - 9, "M5 tap", fontsize=4.4, ha="left", color=C_DIM, **FONT)
     ax.text((XIN1 + XOUT0)/2, az, "2×1 SOLID STEEL BAR", fontsize=7.5, ha="center", va="center", **FONT, zorder=8)
     leader(ax, (XIN0+XIN1)/2, az + ah/2, (XIN0+XIN1)/2 + 55, az + 84, "inner long beam\n(at the arm tip)", fs=6, font=FONT, ha="left")
     leader(ax, (XOUT0+XOUT1)/2, az + ah/2, XOUT1 + 30, az + 48, "outer long beam\n(post end)", fs=6, font=FONT, ha="left")
@@ -1269,13 +1271,13 @@ def sheet5():
     for (n0, n1), lbl in (((XIN0, XIN1), "inner long beam\n(arm tip)"), ((XOUT0, XOUT1), "outer long beam")):
         ax.add_patch(Rectangle((n0, py - dw/2), n1 - n0, dw, lw=1.2, zorder=6, **_hatch))          # notch = beam width, full arm width
         ax.text((n0 + n1)/2, py + dw/2 + 22, lbl, fontsize=5.8, ha="center", va="center", color=C_DIM, **FONT)
-        xc = (n0 + n1) / 2                                                                          # #14 TEK clearance hole through the notched half-lap (1 per notch)
+        xc = (n0 + n1) / 2                                                                          # M5 tapped hole in the arm's notch floor (1 per notch)
         ax.add_patch(Circle((xc, py), 6, fc=BG, ec=C_OUT, lw=1.3, zorder=9))
         ax.plot([xc - 9, xc + 9], [py, py], color=C_CL, lw=0.5, zorder=9)
         ax.plot([xc, xc], [py - 9, py + 9], color=C_CL, lw=0.5, zorder=9)
         draw_dim_h(ax, n0, xc, py - dw/2 - 10, fmt_mm(RWK_BEARER_W / 2), fs=4.6, font=FONT, above=False)  # hole CL from the notch edge
     ax.text(XT - 8, py, "TIP", fontsize=5.5, ha="right", va="center", color=C_DIM, **FONT)
-    leader(ax, (XIN0 + XIN1) / 2, py + 6, (XIN0 + XIN1) / 2 - 40, py + dw/2 + 46, "Ø7 TEK clearance\n(1 per notch)", fs=5, font=FONT, ha="right")
+    leader(ax, (XIN0 + XIN1) / 2, py + 6, (XIN0 + XIN1) / 2 - 40, py + dw/2 + 46, "M5 tapped\n(1 per notch)", fs=5, font=FONT, ha="right")
     # CJ connection (top-down): the through-bolts run from the end-plate, through the POST, into the rear
     # backing plate.  Both bolts share the Yd centreline (a central column), so they project onto one line here.
     ax.add_patch(Rectangle((XUP, py - dw/2 - 4), 50, dw + 8, fc=C_FRAME, ec=C_OUT, alpha=0.5, lw=1.2, zorder=6))            # upright (POST), top-down
@@ -1324,35 +1326,34 @@ def sheet5():
     ax.text(cx, yb - 44, "2× M12 ABOVE the arm (bearing-type) — 5mm fillet ALL ROUND",
             fontsize=5.1, ha="center", color=C_DIM, **FONT)
 
-    # ── DETAIL — HALF-LAP HOLD-DOWN (the TEK screw that secures the beam to the arm at each lap) ──
-    _dcell(ax, 540, 40, 800, 440, "HALF-LAP HOLD-DOWN (×4)  ·  section")
+    # ── DETAIL — HALF-LAP HOLD-DOWN (the screw that secures the beam to the arm at each lap) ──
+    _dcell(ax, 540, 40, 800, 440, "HALF-LAP HOLD-DOWN (×4)  ·  section (post crossing)")
     hx, mw = 940, 72                                                                      # section center X / half-width
-    # LOWER = solid cantilever ARM (16 kept, Ø7 CLEARANCE hole); UPPER = HOLLOW walkway BEAM (9.4 kept),
-    # notched so its SOLID wall faces DOWN against the arm — the TEK threads straight into that bottom wall.
+    # LOWER = solid cantilever ARM (tapped M5); UPPER = the HOLLOW long-beam tube, its bottom notched away at the lap,
+    # so its side walls stand on the arm. The screw goes DOWN through the tube's top wall (countersunk flush) into the arm.
     zab, zs, zbt = 258, 354, 410                                                          # arm bottom / half-lap line / beam top
-    bw = zs + 15                                                                          # hollow-beam BOTTOM WALL top (solid wall zs..bw, against the arm — TEK bites here)
-    ax.add_patch(Rectangle((hx - mw, zab), 2 * mw, zs - zab, fc=C_STEEL, ec=C_OUT, alpha=0.7, lw=1.5, hatch="///", zorder=5))  # ARM (solid 16, clearance hole) — BELOW
-    ax.add_patch(Rectangle((hx - mw, zs), 2 * mw, zbt - zs, fc=C_STEEL, ec=C_OUT, alpha=0.35, lw=1.4, zorder=5))               # BEAM outline (hollow) — ABOVE
-    ax.add_patch(Rectangle((hx - mw, zs), 2 * mw, bw - zs, fc=C_STEEL, ec=C_OUT, alpha=0.7, lw=1.0, zorder=6))                 # beam BOTTOM WALL (solid — against the arm, TEK bites here)
-    for sx in (hx - mw + 8, hx + mw - 8):
-        ax.plot([sx, sx], [bw, zbt], color=C_OUT, lw=1.0, zorder=6)                       # beam side walls (hollow above the bottom wall; top = open notch cut)
+    wt = 6                                                                                # tube wall (drawn)
+    ax.add_patch(Rectangle((hx - mw, zab), 2 * mw, zs - zab, fc=C_STEEL, ec=C_OUT, alpha=0.7, lw=1.5, hatch="///", zorder=5))  # ARM (solid) — BELOW
+    for x0 in (hx - mw, hx + mw - wt):
+        ax.add_patch(Rectangle((x0, zs), wt, zbt - zs, fc=C_STEEL, ec=C_OUT, alpha=0.7, lw=1.0, zorder=6))                     # tube side walls, standing on the arm
+    ax.add_patch(Rectangle((hx - mw, zbt - wt), 2 * mw, wt, fc=C_STEEL, ec=C_OUT, alpha=0.7, lw=1.0, zorder=6))                 # tube top wall
     ax.plot([hx - mw, hx + mw], [zs, zs], color=C_OUT, lw=1.2, zorder=8)                  # bearing interface (half-lap line)
-    leader(ax, hx + mw, (zab + zs) / 2, hx + mw + 14, (zab + zs) / 2, "cantilever ARM\n(solid 16) — Ø7\nCLEARANCE hole", fs=5.0, font=FONT, ha="left")
-    leader(ax, hx + mw, bw + 6, hx + mw + 14, bw + 12, "walkway BEAM (hollow RHS)\nSOLID bottom wall against\nthe arm — TEK threads in", fs=5.0, font=FONT, ha="left")
-    ax.add_patch(Rectangle((hx - 7, zab), 14, zs - zab, fc="none", ec=C_OUT, lw=0.8, ls=(0, (2, 2)), zorder=8))  # Ø7 CLEARANCE hole in the ARM
-    ax.add_patch(Rectangle((hx - 4, 250), 8, bw - 250, fc=C_SHANK, ec=C_OUT, lw=0.8, zorder=9))         # shank: UP from the head, clearance through the arm, into the beam bottom wall
-    for zt_ in range(int(zs), int(bw) - 2, 8):
-        ax.plot([hx - 4, hx + 4], [zt_, zt_ + 4], color=C_OUT, lw=0.5, zorder=10)          # thread ticks — in the beam BOTTOM WALL only
-    ax.add_patch(Rectangle((hx - 22, zab - 8), 44, 7, fc=C_BOLT, ec=C_OUT, lw=1.0, zorder=11))       # washer (under the arm)
-    ax.add_patch(Rectangle((hx - 12, zab - 19), 24, 11, fc=C_BOLT, ec=C_OUT, lw=1.0, zorder=11))     # hex head (underside)
+    sl = (zbt - zab) * RWK_HL_SCREW_L / RWK_AH                                            # screw length, to the section's scale
+    ax.add_patch(Rectangle((hx - 4, zbt - sl), 8, sl, fc=C_SHANK, ec=C_OUT, lw=0.8, zorder=9))           # shank: down through the hollow into the arm
+    for zt_ in range(int(zbt - sl) + 2, int(zs) - 2, 8):
+        ax.plot([hx - 4, hx + 4], [zt_, zt_ + 4], color=C_OUT, lw=0.5, zorder=10)          # thread ticks — in the tapped ARM
+    ax.add_patch(Polygon([(hx - 12, zbt), (hx + 12, zbt), (hx + 4, zbt - wt), (hx - 4, zbt - wt)], closed=True, fc=C_BOLT, ec=C_OUT, lw=1.0, zorder=11))  # flat head, countersunk flush
+    leader(ax, hx + mw, (zab + zs) / 2, hx + mw + 14, (zab + zs) / 2, f"cantilever ARM (solid)\n— M{RWK_HL_SCREW_D} TAPPED", fs=5.0, font=FONT, ha="left")
+    leader(ax, hx + mw, zbt - 20, hx + mw + 14, zbt - 24, "walkway long beam — 2×1×0.120\nTUBE, bottom notched away\nat the lap (hollow)", fs=5.0, font=FONT, ha="left")
+    leader(ax, hx - 10, zbt - 2, hx - 150, zbt + 22, f"M{RWK_HL_SCREW_D}×{RWK_HL_SCREW_L} flat-head, countersunk\nflush in the top wall (grating sits flat)", fs=5.0, font=FONT, ha="right")
     ax.add_patch(Rectangle((hx - mw - 12, 214), 2 * mw + 24, 20, fc="#C8D8E8", ec=C_OUT, lw=1.0, alpha=0.5, zorder=4))  # spray beam (context, below)
-    ax.text(hx, 224, "spray beam (context) — head clears it", fontsize=4.6, ha="center", va="center", color=C_DIM, **FONT, zorder=8)
+    ax.text(hx, 224, "spray beam (context) — nothing below the arm", fontsize=4.6, ha="center", va="center", color=C_DIM, **FONT, zorder=8)
     draw_dim_v(ax, hx - mw - 14, zab, zs, fmt_mm(ARM_KEEP["outer"]), fs=5.0, font=FONT)      # arm kept (solid)
     draw_dim_v(ax, hx - mw - 14, zs, zbt, fmt_mm(BEAM_KEEP["outer"]), fs=5.0, font=FONT)     # beam kept (hollow)
-    ax.text(hx, 175, "#14 self-drilling TEK from the UNDERSIDE: Ø7 CLEARANCE", fontsize=5.2, ha="center", color=C_DIM, **FONT)
-    ax.text(hx, 161, "hole through the SOLID arm, threads into the beam's", fontsize=5.2, ha="center", color=C_DIM, **FONT)
-    ax.text(hx, 147, "SOLID bottom wall (faces down on the arm); clamp the lap.", fontsize=5.2, ha="center", color=C_DIM, **FONT)
-    ax.text(hx, 133, "Head sits under the arm, clear of the traveling spray beam.", fontsize=5.2, ha="center", color=C_DIM, **FONT)
+    ax.text(hx, 175, f"M{RWK_HL_SCREW_D}×{RWK_HL_SCREW_L} 18-8 flat-head, driven DOWN from the top: Ø{RWK_HL_SCREW_D + 0.5:g} hole + 90° csk", fontsize=5.2, ha="center", color=C_DIM, **FONT)
+    ax.text(hx, 161, f"(Ø{RWK_HL_SCREW_HEAD_D}) in the beam's top wall, drilled in place; M{RWK_HL_SCREW_D} tapped in the", fontsize=5.2, ha="center", color=C_DIM, **FONT)
+    ax.text(hx, 147, "arm at the shop. Head sits flush (no grating relief); the tip", fontsize=5.2, ha="center", color=C_DIM, **FONT)
+    ax.text(hx, 133, "stops just above the arm's underside. Installs in place.", fontsize=5.2, ha="center", color=C_DIM, **FONT)
 
     # notch moments + post-notch SF from the load module's arm geometry (ibc_frame_load.arm_notch_check)
     p_arm = fl.M_WK_ARM_KG * fl.G + fl.P_PERSON_N
@@ -1368,7 +1369,7 @@ def sheet5():
         f"• Reach {fmt_mm(REACH)} = arm length (upright FACE → tip), INCL. the {fmt_mm(EP_MM)} end-plate; the arm-steel stub from the outer notch to the arm end = {fmt_mm(STUB)}.",
         f"• Crosses BOTH long beams → TWO half-lap notches (X-located on VIEW A): outer {fmt_mm(RWK_X_UP - RWK_X_R)} from the post, inner at the tip, {fmt_mm(GAP)} clear.",
         f"• Notch REBALANCED to the moment (solid bar): TIP (M≈{m_tip:.0f} N·m) arm keeps {fmt_mm(ARM_KEEP['inner'])} / beam {fmt_mm(BEAM_KEEP['inner'])};  POST (M≈{m_post:.0f} N·m) arm keeps {fmt_mm(ARM_KEEP['outer'])} (SF≈{sf_post:.1f}) — the beam's {fmt_mm(BEAM_KEEP['outer'])} notch is a BEARING SEAT, so the beam spans simply-supported on its full section.",
-        f"• HOLD-DOWN: 1× #14 TEK per lap (×4), from the UNDERSIDE through the beam into the solid arm (locks the beam to the seat). Datum = arm TOP Z{fmt_num(RWK_ARM_TOP)} (grate seat); the {fmt_in(RWK_AH)} bar hangs below it.",
+        f"• HOLD-DOWN: 1× M{RWK_HL_SCREW_D}×{RWK_HL_SCREW_L} flat-head per lap (×4), DOWN from the top through the beam's top wall (countersunk flush) into an M{RWK_HL_SCREW_D} tap in the solid arm — installs in place. Datum = arm TOP Z{fmt_num(RWK_ARM_TOP)} (grate seat); the {fmt_in(RWK_AH)} bar hangs below it.",
         "• CJ (bearing-type): an end-plate WELDED to the arm end → 2× M12 (central column, BOTH above the arm) → REAR backing plate — drawn on the END-PLATE detail.",
     ], 30, -30, spacing=30, fs=6.2, font=FONT, width=1310, wrap=160)
 

@@ -32,7 +32,7 @@ TRANSPORT_AWAY = re.compile(r"removable|evap cooler \(|flex duct|push-in couplin
                             r"apron strip|label|ghost|leader", re.I)
 # Parts drawn inside the swing component that are NOT on the panel while it swings: the removable walkway grates and
 # pull-out apron strips (+ their latches) come out first, and the transport stays go on only once it is swung.
-TRANSPORT_STAYS = re.compile(r"U-rail STUB", re.I)   # TL/BL film-rail parts that stay put for transport (the stub; its far-joint L bracket is an open TODO)
+TRANSPORT_STAYS = re.compile(r"U-rail STUB|Rail joint L bracket|Rail joint thumb screw", re.I)   # TL/BL film-rail parts that stay put for transport: the stub + its far-joint L + thumb screw
 SWING_NOT_MOVING = re.compile(r"removable|apron strip|draw latch|latch keeper|latch bail|\bstay\b|clevis|turnbuckle", re.I)
 _REGION = (-1000, 2700, -45, 2400, 0, 2400)   # X, Yd, Z window the swing can reach at the door end (both walls)
 

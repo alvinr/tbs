@@ -229,7 +229,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.24 — Check the EPDM seals at the chamfer, lip and strip ends are seated.
 - [ ] 1.3.25 — Refit the **left walkway** and the door-end near-deck lift-out.
 - [ ] 1.3.26 — Unhook the bungees and lift both **rail sections** off the far walkway grating.
-- [ ] 1.3.27 — Lower each **left removable rail section** (BL, TL) onto its dowels — near end on the saddle seat, far end on the L bracket.
+- [ ] 1.3.27 — Lower each **left removable rail section** (BL, TL) into place — near end onto the two dowels in the saddle seat, far end resting on the L bracket.
 - [ ] 1.3.28 — Hand-tighten each near-end **thumb screw** from the cargo-door side (through the saddle seat's side gusset; TL from a step stool on the walkway).
 - [ ] 1.3.29 — Hand-tighten each far-end **thumb screw** up through the L bracket's bottom leg (check the rail's tapped hole is lined up first; TL from a step stool on the walkway).
 - [ ] 1.3.30 — Check the film plane is square and planar to datum.
@@ -525,7 +525,7 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 4.3.2 — Pin its rotation.
 - [ ] 4.3.3 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
 - [ ] 4.3.4 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
-- [ ] 4.3.5 — Lift each **left removable rail section** straight up off its dowels.
+- [ ] 4.3.5 — Lift each **left removable rail section** straight up off its near-end dowels and the L bracket.
 - [ ] 4.3.6 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
 - [ ] 4.3.7 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
 - [ ] 4.3.8 — Lift out the **left walkway** and the door-end near-deck section.
@@ -646,7 +646,7 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.14 — Open switch 3, the **Circuit-E disconnect**.
 - [ ] 5.5.15 — Unscrew each far-end **thumb screw** (under the L bracket) until it drops clear of the rail; TL from a step stool on the walkway.
 - [ ] 5.5.16 — Unscrew each near-end **thumb screw** (cargo-door side) until it clears the rail web; TL from a step stool on the walkway.
-- [ ] 5.5.17 — Lift each **left removable rail section** straight up off its dowels.
+- [ ] 5.5.17 — Lift each **left removable rail section** straight up off its near-end dowels and the L bracket.
 - [ ] 5.5.18 — Lay both **rail sections** on the far walkway grating, flat on their webs, side by side, clear of the purple X-slide at the left end.
 - [ ] 5.5.19 — Bungee both **rail sections** to the grating: two cords across both, one near each end.
 - [ ] 5.5.20 — Lift out the **left walkway** and the door-end near-deck section.
@@ -772,7 +772,7 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Annually | Inspect the wall-stay turnbuckles, jaw pins, cotters and anchor eyes; verify tension and jam nuts at the locked angle |
 | Annually | Grease the 51118 pivot thrust bearing; the iglide journal bushings run dry — do **not** oil/grease them — wipe the post journal bands clean and check for free, smooth rotation |
 | Annually | Check SKF 6215 bearings for roughness — sealed for life, replace only if failed |
-| Annually | Check the left film rails seat square to datum on their dowels, and all four thumb screws hold firm |
+| Annually | Check the left film rails seat square to datum on their near-end dowels and far L brackets, and all four thumb screws hold firm |
 | Annually | Inspect the cam latches for clamp force; adjust the latching distance or replace the keeper |
 | Every 2 years | Replace the drum foam end seals and renew their silicone bead |
 | As needed | Re-apply flat black interior paint where scuffed or worn |

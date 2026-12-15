@@ -57,9 +57,11 @@ IS caught by the render-based ``--overflow`` pass:
                        artists), so its OVERFLOW scan is skipped entirely; only a sheet saved
                        WITHOUT tight can cut a label off the canvas. Reports OVERFLOW (off
                        LEFT/RIGHT/TOP/BOTTOM of the canvas by >``--tol``%, default 2) + CROWDED
-                       (two DIFFERENT labels overlapping ≥60%% of the smaller; ``--no-collisions``
-                       to skip — bbox-based, so multi-line
-                       whitespace makes it advisory). Report
+                       (two DIFFERENT labels' TEXT boxes overlapping ≥60%% of the smaller — a
+                       leader()/annotate label is measured WITHOUT its arrow, so a leader passing
+                       near a label is not CROWDED; ``--no-collisions`` to skip; multi-line
+                       whitespace still makes it advisory). ``--leader-cross`` adds LEADER-X: a
+                       leader LINE running through the inner 60%% of another label's text. Report
                        only; repositioning is a judgement (P1/P8). Needs matplotlib; the static
                        ``--check``/``--fix`` path stays dependency-free (mpl imported lazily).
 """
@@ -403,26 +405,63 @@ def _scan_figure_clip(fig, renderer, sheet, findings, tol_frac):
             findings.append((sheet, "OVERFLOW", _clip_label(s), desc))
 
 
-def _scan_axes_collisions(ax, renderer, sheet, findings):
-    """Record pairs of DIFFERENT Text labels in `ax` whose rendered bboxes substantially overlap."""
+def _text_only_extent(t, renderer):
+    """Display bbox of the label TEXT alone. An Annotation's own get_window_extent unions the
+    arrow patch, so a leader's box spans tip-to-label and swallows every label the line merely
+    passes near; Text.get_window_extent is the glyph box only (the annotate's text position is
+    already resolved by the canvas draw)."""
     import matplotlib.text as mtext
-    inv = ax.transData.inverted()
-    boxes = []
+    return mtext.Text.get_window_extent(t, renderer)
+
+
+def _segment_hits_box(p0, p1, box):
+    """Liang–Barsky: does segment p0→p1 pass through the axis-aligned box (x0, x1, y0, y1)?"""
+    x0, x1, y0, y1 = box
+    dx, dy = p1[0] - p0[0], p1[1] - p0[1]
+    t0, t1 = 0.0, 1.0
+    for p, q in ((-dx, p0[0] - x0), (dx, x1 - p0[0]), (-dy, p0[1] - y0), (dy, y1 - p0[1])):
+        if p == 0:
+            if q < 0:
+                return False
+            continue
+        r = q / p
+        if p < 0:
+            t0 = max(t0, r)
+        else:
+            t1 = min(t1, r)
+        if t0 > t1:
+            return False
+    return True
+
+
+def _scan_axes_collisions(ax, renderer, sheet, findings, leader_cross=False):
+    """Record pairs of DIFFERENT Text labels in `ax` whose rendered TEXT boxes substantially overlap.
+
+    Text-only boxes (``_text_only_extent``): a leader line is not label ink for CROWDED. With
+    ``leader_cross`` also record a leader LINE that runs through the core of another label's text."""
+    import matplotlib.text as mtext
+    boxes, leaders = [], []
     for t in ax.get_children():
-        if not isinstance(t, mtext.Text):
+        if not isinstance(t, mtext.Text) or not t.get_visible():
             continue
         s = t.get_text()
         if not s or not s.strip():
             continue
         try:
-            bb = t.get_window_extent(renderer)
+            bb = _text_only_extent(t, renderer)
         except Exception:
             continue
         if bb.width <= 0 or bb.height <= 0:
             continue
-        (ax0, ay0) = inv.transform((bb.x0, bb.y0))
-        (ax1, ay1) = inv.transform((bb.x1, bb.y1))
-        boxes.append((_clip_label(s), min(ax0, ax1), max(ax0, ax1), min(ay0, ay1), max(ay0, ay1)))
+        boxes.append((_clip_label(s), bb.x0, bb.x1, bb.y0, bb.y1))
+        arrow = getattr(t, "arrow_patch", None)
+        if leader_cross and arrow is not None and arrow.get_visible():
+            try:
+                # polylines per sub-path: the raw vertex list carries MOVETO jumps and a CLOSEPOLY (0, 0)
+                polys = arrow.get_transform().transform_path(arrow.get_path()).to_polygons(closed_only=False)
+            except Exception:
+                continue
+            leaders.append((len(boxes) - 1, polys))
     for i in range(len(boxes)):
         si, ix0, ix1, iy0, iy1 = boxes[i]
         ai = (ix1 - ix0) * (iy1 - iy0)
@@ -436,9 +475,19 @@ def _scan_axes_collisions(ax, renderer, sheet, findings):
             frac = (ox * oy) / max(1e-9, min(ai, aj))
             if frac >= 0.6 and si != sj:               # substantial overlap of two DIFFERENT labels
                 findings.append((sheet, "CROWDED", si, f"overlaps “{sj}” ({frac * 100:.0f}%)"))
+    for i, polys in leaders:
+        si = boxes[i][0]
+        for j, (sj, x0, x1, y0, y1) in enumerate(boxes):
+            if j == i or sj == si:
+                continue
+            # inner 60% of the glyph box: a line grazing a label's edge/padding stays readable
+            mx, my = 0.2 * (x1 - x0), 0.2 * (y1 - y0)
+            core = (x0 + mx, x1 - mx, y0 + my, y1 - my)
+            if any(_segment_hits_box(v[k], v[k + 1], core) for v in polys for k in range(len(v) - 1)):
+                findings.append((sheet, "LEADER-X", si, f"leader crosses “{sj}”"))
 
 
-def overflow_pass(path, tol_frac=0.02, collide=True):  # tol_frac is a fraction of the FIGURE canvas
+def overflow_pass(path, tol_frac=0.02, collide=True, leader_cross=False):  # tol_frac: fraction of the FIGURE canvas
     """Render every sheet `path`'s main() draws and return (sheet, kind, text, detail) findings."""
     import matplotlib
     matplotlib.use("Agg")
@@ -457,7 +506,7 @@ def overflow_pass(path, tol_frac=0.02, collide=True):  # tol_frac is a fraction 
                 _scan_figure_clip(self, renderer, str(sheet), findings, tol_frac)
             if collide:
                 for ax in self.axes:
-                    _scan_axes_collisions(ax, renderer, str(sheet), findings)
+                    _scan_axes_collisions(ax, renderer, str(sheet), findings, leader_cross=leader_cross)
         except Exception as ex:                        # never let the check crash the render sweep
             findings.append((str(sheet), "ERROR", "", f"scan failed: {ex}"))
         return                                          # skip the real write — read-only check
@@ -486,19 +535,19 @@ def overflow_pass(path, tol_frac=0.02, collide=True):  # tol_frac is a fraction 
     return findings
 
 
-def run_overflow(files, tol_frac, collide):
+def run_overflow(files, tol_frac, collide, leader_cross=False):
     total = 0
     for path in sorted(set(files)):
         rel = path.replace("src/generators/", "")
         try:
-            findings = overflow_pass(path, tol_frac=tol_frac, collide=collide)
+            findings = overflow_pass(path, tol_frac=tol_frac, collide=collide, leader_cross=leader_cross)
         except SyntaxError as ex:
             print(f"  {rel}: SKIP (syntax: {ex})")
             continue
         if not findings:
             continue
         # group by sheet, OVERFLOW first
-        order = {"OVERFLOW": 0, "CROWDED": 1, "ERROR": 2}
+        order = {"OVERFLOW": 0, "CROWDED": 1, "LEADER-X": 2, "ERROR": 3}
         findings.sort(key=lambda f: (f[0], order.get(f[1], 9)))
         print(f"\n\033[1m{rel}\033[0m")
         cur = None
@@ -506,10 +555,10 @@ def run_overflow(files, tol_frac, collide):
             if sheet != cur:
                 print(f"  \033[1m{sheet}\033[0m")
                 cur = sheet
-            col = {"OVERFLOW": "\033[31m", "CROWDED": "\033[33m", "ERROR": "\033[35m"}.get(kind, "")
+            col = {"OVERFLOW": "\033[31m", "CROWDED": "\033[33m", "LEADER-X": "\033[36m", "ERROR": "\033[35m"}.get(kind, "")
             label = f"“{text}” " if text else ""
             print(f"    {col}{kind:<9}\033[0m {label}— {detail}")
-            total += (kind in ("OVERFLOW", "CROWDED"))
+            total += (kind in ("OVERFLOW", "CROWDED", "LEADER-X"))
     print(f"\n{total} label(s) clipped by the canvas / overlapping — reposition per skill_label_placement.md (P1/P8).")
     return 0
 
@@ -522,6 +571,8 @@ def main():
     ap.add_argument("--overflow", action="store_true",
                     help="RENDER each sheet and report labels off the frame edge / overlapping (render-based, needs matplotlib)")
     ap.add_argument("--no-collisions", action="store_true", help="with --overflow: report frame-overflow only, skip label collisions")
+    ap.add_argument("--leader-cross", action="store_true",
+                    help="with --overflow: also report a leader LINE running through another label's text (advisory)")
     ap.add_argument("--tol", type=float, default=2.0, help="with --overflow: clip tolerance, %% of the FIGURE canvas a label may exceed before it counts as cut off (default 2)")
     args = ap.parse_args()
 
@@ -530,7 +581,8 @@ def main():
         files += glob.glob(p)
 
     if args.overflow:
-        return run_overflow(files, tol_frac=args.tol / 100.0, collide=not args.no_collisions)
+        return run_overflow(files, tol_frac=args.tol / 100.0, collide=not args.no_collisions,
+                            leader_cross=args.leader_cross)
     total_fix = total_flag = 0
     RANK = {"DIM range-suffix": 0, "DIM unit-less": 1, "DIM label-literal": 2,
             "ARCHAEOLOGY label": 3, "FS too small": 4, "NOTES missing-comma": 5,

@@ -10,7 +10,7 @@ type: feedback
 
 **Mode:** auto-apply + show. Apply the safe static fixes and the confident visual fixes, regenerate, then present the before/after render and a summary for review — don't stop for approval on each edit.
 
-**Scope discipline:** one diagram/generator per pass. Regenerating a generator rewrites *its* PNGs only; `git checkout -- docs/assets/` any PNG you didn't intend to change (generators that share an output, render-noise). Always drive matplotlib with `/usr/bin/python3`.
+**Scope discipline:** one diagram/generator per pass. Regenerating a generator rewrites *its* PNGs only; `git checkout -- docs/assets/` any PNG you didn't intend to change (generators that share an output, render-noise). Always drive matplotlib with `python3`.
 
 ---
 
@@ -18,8 +18,8 @@ type: feedback
 
 ### 1. Static half — `tidy_labels.py`
 ```
-/usr/bin/python3 src/generators/tidy_labels.py --check <generator.py>   # see findings
-/usr/bin/python3 src/generators/tidy_labels.py --fix   <generator.py>   # auto-apply the safe ones
+python3 src/generators/tidy_labels.py --check <generator.py>   # see findings
+python3 src/generators/tidy_labels.py --fix   <generator.py>   # auto-apply the safe ones
 ```
 `--fix` auto-applies, offset-free and formatting-preserving:
 - **DIM range-suffix** — strips a redundant `(X=a–b)`/`(Yd=…)`/`(Z=n)` from a `draw_dim_*` label (the extension lines already show the span — P7).
@@ -37,17 +37,19 @@ It deliberately does **not** judge a NON-zero dimension `offset` (scale-dependen
 
 ### 1b. Render-based half — `--overflow` (automates the "off-frame / collision" check)
 ```
-/usr/bin/python3 src/generators/tidy_labels.py --overflow <generator.py>   # render + measure
+python3 src/generators/tidy_labels.py --overflow <generator.py>                  # render + measure
+python3 src/generators/tidy_labels.py --overflow --leader-cross <generator.py>   # + leader lines through labels
 ```
-This RENDERS every sheet (monkeypatched `Figure.savefig`, no files written) and measures each text bbox against the axes data limits and its neighbours — the one *visual* failure that is mechanical. It reports, in priority order:
-- **OVERFLOW** — a label off the frame **LEFT/RIGHT/TOP/BOTTOM** by >`--tol`% (default 4; `bbox_inches="tight"` absorbs a few %, so only real over-reach trips). This is the deterministic version of the "leaders over-reach — pull the end IN" work in step 3 — fix each by shortening/relocating the leader, wrapping the label narrower, or (for a notes line off the right edge) narrowing the notes `width`/`wrap`.
-- **CROWDED** — two DIFFERENT labels overlapping ≥60% of the smaller (`--no-collisions` to skip). bbox-based, so a multi-line label's whitespace can over-report — **advisory**, confirm on the crop-zoom.
+This RENDERS every sheet (monkeypatched `Figure.savefig`, no files written) and measures each text bbox against the figure canvas edge and its neighbours — the one *visual* failure that is mechanical. It reports, in priority order:
+- **OVERFLOW** — a label off the canvas **LEFT/RIGHT/TOP/BOTTOM** by >`--tol`% (default 2; a `bbox_inches="tight"` save can't clip, so those sheets skip this scan). This is the deterministic version of the "leaders over-reach — pull the end IN" work in step 3 — fix each by shortening/relocating the leader, wrapping the label narrower, or (for a notes line off the right edge) narrowing the notes `width`/`wrap`.
+- **CROWDED** — two DIFFERENT labels whose **text** boxes overlap ≥60% of the smaller (`--no-collisions` to skip). A `leader()` label is measured on its text alone — the leader line/arrow is not label ink, so a leader merely passing near another label is not CROWDED. What remains is real: labels stacked on one spot (often one hidden under another's white `lbl_bg` box or a balloon). A multi-line label's whitespace can still over-report — confirm on the crop-zoom.
+- **LEADER-X** (opt-in, `--leader-cross`) — a leader line running through the inner 60% of another label's text (a graze of the edge doesn't count). Advisory; fix by re-routing the leader or moving the crossed label.
 
-Run it before the manual crop-zoom: it hands you the exact labels to fix, so step 3 is spent on *judgement* (which clear pocket, which side) rather than *hunting*. Re-run after fixes until the OVERFLOW list is empty (or every remainder is a deliberate margin note). It needs matplotlib — drive with `/usr/bin/python3`.
+Run it before the manual crop-zoom: it hands you the exact labels to fix, so step 3 is spent on *judgement* (which clear pocket, which side) rather than *hunting*. Re-run after fixes until the OVERFLOW list is empty (or every remainder is a deliberate margin note). It needs matplotlib (the activated venv).
 
 ### 2. Regenerate
 ```
-/usr/bin/python3 src/generators/<generator.py>
+python3 src/generators/<generator.py>
 ```
 
 ### 3. Visual half — render, crop-zoom, apply (this is the part that used to be the "Tidy labels" commits)

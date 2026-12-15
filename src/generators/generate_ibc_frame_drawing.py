@@ -1238,9 +1238,9 @@ def sheet5():
            f"M5×{RWK_HL_SCREW_L} flat-head hold-down, from the TOP\n(×4 — 1 per lap; see detail)", fs=5.3, font=FONT, ha="left")
     for n0, n1 in ((XIN0, XIN1), (XOUT0, XOUT1)):                                          # LOCATE each M5 tapped hole: dim_h along the arm (from the notch edge → CL)
         draw_dim_h(ax, n0, (n0 + n1) / 2, az + ah/2 + 15, fmt_mm(RWK_BEARER_W / 2), fs=4.6, font=FONT, above=True)
-    draw_dim_v(ax, XT - 46, az - ah/2, az + ah/2, f"{fmt_mm(RWK_AH)}\nbar", fs=4.8, font=FONT, offset=8)   # the bar depth, off the tip face
+    draw_dim_v(ax, XT - 46, az - ah/2, az + ah/2, f"{fmt_mm(RWK_AH)} bar", fs=4.8, font=FONT, offset=8)   # the bar depth, off the tip face
     for n0, key in ((XIN0, "inner"), (XOUT0, "outer")):                                    # each half-lap SLOT depth, cut down from the arm top
-        draw_dim_v(ax, n0 - 14, _hlz(ARM_KEEP[key]), az + ah/2, f"{fmt_mm(BEAM_KEEP[key])}\nslot", fs=4.6, font=FONT, offset=8)
+        draw_dim_v(ax, n0 - 14, _hlz(ARM_KEEP[key]), az + ah/2, f"{fmt_mm(BEAM_KEEP[key])} slot", fs=4.6, font=FONT, offset=8)
     ax.text((XIN0 + XIN1) / 2 + 8, az - ah/2 - 9, "M5 tap", fontsize=4.4, ha="left", color=C_DIM, **FONT)
     ax.text((XIN1 + XOUT0)/2, az, "2×1 SOLID STEEL BAR", fontsize=7.5, ha="center", va="center", **FONT, zorder=8)
     leader(ax, (XIN0+XIN1)/2, az + ah/2, (XIN0+XIN1)/2 + 55, az + 84, "inner long beam\n(at the arm tip)", fs=6, font=FONT, ha="left")

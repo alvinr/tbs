@@ -209,7 +209,7 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Drum/housing height | <!-- BEGIN fact:lt_drum_height_mm -->1,883<!-- END fact:lt_drum_height_mm -->mm drum, floor gap to cap top (2,100mm to cap top AFF; cage/beam top 2,217mm, 171mm under the ceiling); <!-- BEGIN fact:lt_drum_clear_height_mm -->1,867<!-- END fact:lt_drum_clear_height_mm -->mm standing clear height between the cap inner faces |
 | Mounting | Carried with the panel: the panel bottom rides at the 217mm floor gap and the drum-cage underside clears the walkway posts and tray rim as it swings (§5.3). The operator steps up from the walkway deck into the drum |
 | Weight | §2.4 groups B (fixed housing) and C (rotating drum) |
-| Top cap | 8mm 6061-T6 aluminum disc, bolted stub-shaft hub (4×M10 flange); the HDPE shell laps + SS-rivets + DP8010 to a rolled rim-angle on the cap (see Light-Trap Sheet 4) |
+| Top cap | 8mm 6061-T6 aluminum disc, bolted stub-shaft hub (4×M10 flange); the HDPE shell laps + SS-rivets + DP8010 to a rolled rim-angle riveted under the cap, and ends flush with the cap face (see Light-Trap Sheet 4) |
 | Bottom cap | 8mm 6061-T6 aluminum disc, matching the top — bolted stub-shaft hub, same lap-and-rivet shell joint |
 | Stub shafts (×2) | 75mm Ø × 75mm steel, bolted to the aluminum cap hubs (nylon-isolated); carry the drum in the upper + lower SKF 6215 bearings. The upper stub carries the hang (bearing sits above the cap on it, below the top axle beam); the lower is a short locating stub |
 | Surface treatment | Interior: black-pigmented sheet + flat-black at welds; exterior: UV-stabilized sheet (no primer) |

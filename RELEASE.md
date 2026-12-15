@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- Light-trap drum shell → cap joint: the rim angle sits UNDER each cap (flat leg riveted into the cap, lip toward the interior) and the shell ends flush with the cap face, so nothing stands proud of the drum ends; Sheets 4 and 10 drew the lip and shell 25mm above the cap, and the 3D lip had no flat leg.
 - Spray-bar beam clamp resolved (Sheet 12 conflicts): SPRAY_CLAMP_* constants drive the 3D and Sheets 2/5/6/9/10/12; ¼in plates, 4× M5×50 flat-heads per carriage up into a tapped top plate (a top nut fouled the walkway steel at the far end of travel), spacers split round the carriage-plate wing from ½in-square 6061 bar, holes ±26, csk Ø11; §3.6 stack-up and tables rewritten. +$13–26.
 - Light-trap housing: a rolled 1×1×1/8in A36 angle ring (4 segments, R395, welded to the axle beams) behind the skin so every housing rivet lands on steel — between the axle beams they gripped nothing. 3D, Sheets 2/8/9/10, hinged-panel report, construction steps, weight (+3 kg). +$85–195.
 - check_film_plane_motion.py sweeps the plane centred on its rails by default (`--depth mid`), the pose the rail-depth combined limit is defined at; `--depth park` keeps the racked-back check.

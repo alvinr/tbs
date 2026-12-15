@@ -549,12 +549,16 @@ def drum_rotor(cx=0, cy=0):
                                color=C_ALUM, axis="z"))
     parts.append(ruby_cylinder("LT Drum bottom cap", cx, cy, ZB, DRUM_CAP_R, DRUM_CAP_T,
                                color=C_ALUM, axis="z"))
-    # Rolled 25×25×3 Al rim-angle lip at each cap rim (280° C-shell arc — NOT a full
-    # ring; the 80° opening has no shell/rim). The shell laps + rivets to it.
-    for zc in (ZB, H - LT_RIM_LEG):
+    # Rolled 25×25×3 Al rim angle at each cap rim (280° C-shell arc — NOT a full ring; the 80° opening
+    # has no shell/rim), INSIDE the drum: flat leg against the cap's inner face, lip toward the interior.
+    # The shell laps + rivets to the lip and ends flush with the cap's outer face.
+    for leg_z, lip_z in ((ZB + DRUM_CAP_T, ZB + DRUM_CAP_T), (H - DRUM_CAP_T - LT_RIM_T, H - DRUM_CAP_T - LT_RIM_LEG)):
         parts.append(draw.ruby_arc_wall("LT Rim-angle lip", cx, cy, DRUM_CAP_R, LT_RIM_T,
                                       LT_RIM_LEG, gap_center_deg=180, gap_deg=od,
-                                      color=C_ALUM, z0=zc))
+                                      color=C_ALUM, z0=lip_z))
+        parts.append(draw.ruby_arc_wall("LT Rim-angle flat leg", cx, cy, DRUM_CAP_R, LT_RIM_LEG,
+                                      LT_RIM_T, gap_center_deg=180, gap_deg=od,
+                                      color=C_ALUM, z0=leg_z))
     # Drum OPENING-edge stiffeners — a riveted Al U-channel caps each of the 2 free HDPE
     # jamb edges of the rotor's single 80° opening (rivet-only; mirrors the housing edge
     # channels but on the 3.18mm shell). U cross-section wraps the wall; slot faces the material.

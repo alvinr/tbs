@@ -666,16 +666,18 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
     DPT  = S * 1.0                             # DP8010 bead (~1mm)
     RIML = S * LT_RIM_LEG                      # rim flat-leg length (25mm)
     RVD  = S * LT_RIVET_D                      # rivet Ø (3.18mm, 1/8")
-    ax.text(-150, Z_HI - 40, "SECTION A–A  (shell → cap rim · SCALE 7:1)",
+    ax.text(-150, 260, "SECTION A–A  (shell → cap rim · SCALE 7:1)",
             ha="center", va="top", fontsize=8.5, color=TITLE_COL, fontweight="bold",
             **FONT, zorder=15)
     draw_rect(ax, -340, -CAPT, 340, CAPT, fc=C_ALUM, lw=1.6, zorder=4)         # cap disc (Al)
-    l_angle(ax, 0, 0, -RIML, LIP, LEGT, fc=C_ALUM, lw=1.4, zorder=5)           # rim-angle (L) — flat leg on cap + lip up
-    draw_rect(ax, 0, -DPT, DPT, LIP + DPT, fc=C_GASKT, lw=0.8, zorder=5)       # DP8010 bead
-    draw_rect(ax, DPT, -125, SHT, LIP + 125, fc=C_LT_DRUM, lw=1.6, zorder=6)   # shell laps the lip (top flush at LIP = LT_LAP_H, 25mm) + hangs down (drum body)
-    rz = LIP * 0.5
+    LIPB = -CAPT - LIP                         # lip bottom (the angle hangs UNDER the cap)
+    SHB  = LIPB - 90                           # shell break (continues down as the drum body)
+    l_angle(ax, 0, -CAPT, -RIML, -LIP, LEGT, fc=C_ALUM, lw=1.4, zorder=5)      # rim-angle (L) — flat leg under the cap + lip down
+    draw_rect(ax, 0, LIPB, DPT, -LIPB, fc=C_GASKT, lw=0.8, zorder=5)           # DP8010 bead (lip + cap edge)
+    draw_rect(ax, DPT, SHB, SHT, -SHB, fc=C_LT_DRUM, lw=1.6, zorder=6)         # shell laps the lip; top flush with the cap's outer face
+    rz = -CAPT - LIP * 0.5
     blind_rivet(ax, (DPT + SHT - LEGT) / 2, rz, 0, S * (LT_DRUM_T + 1 + LT_RIM_T), d=RVD)  # shell → lip rivet (radial)
-    blind_rivet(ax, -RIML / 2, (LEGT - CAPT) / 2, 90, CAPT + LEGT, d=RVD * 0.8)             # one leg → cap rivet (vertical)
+    blind_rivet(ax, -RIML / 2, -(CAPT + LEGT) / 2, 90, CAPT + LEGT, d=RVD * 0.8)            # flat leg → cap rivet (vertical)
     # ── Running-gap brush wiper on the drum OD — a 74405T126 strip brush slid into an 8813T426
     # anodized-aluminum STRAIGHT-FLANGE holder. This is a LONGITUDINAL cut along the brush, so the
     # holder flange + its blind rivets run PARALLEL to the brush, circumferentially offset (behind
@@ -684,46 +686,46 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
     odx  = DPT + SHT                              # drum OD (shell outer face)
     HW   = S * LT_WIPER_HOLDER_W                   # holder flange wall (0.050")
     CHAN = S * (LT_WIPER_HOLDER_H - LT_WIPER_HOLDER_W)   # holder channel + 5/16in brush backing (radial)
-    br_bot, br_top = -128, -18                     # brush run on the shell body (below the lap)
+    br_bot, br_top = SHB + 8, LIPB - 12            # brush run on the shell body (below the lap)
     draw_rect(ax, odx, br_bot, HW, br_top - br_bot, fc=C_ALUM, lw=1.0, zorder=7)             # Al holder (on the OD)
     ax.plot([odx, odx], [br_bot, br_top], color=C_GASKT, lw=2.6, zorder=8)                   # DP8010 bond: holder flange → HDPE shell
     draw_rect(ax, odx + HW, br_bot, CHAN, br_top - br_bot, fc="#8A8F98", lw=1.0, zorder=8)   # holder channel + brush backing
     for zz in range(int(br_bot) + 8, int(br_top), 8):                                        # bristles lay over into the gap
         ax.plot([odx + HW + CHAN, odx + HW + CHAN + S * 15], [zz, zz + 11], color="#333", lw=0.5, zorder=8)
-    for zc in (-90,):                                                                        # holder → shell blind rivet — SINGLE (a 2nd upper rivet would foul the rim-angle L)
+    for zc in ((br_bot + br_top) / 2,):                                                      # holder → shell blind rivet — SINGLE (a 2nd upper rivet would foul the rim-angle L)
         blind_rivet(ax, odx - S * 1.5, zc, 0, S * (LT_DRUM_T + LT_WIPER_HOLDER_W), d=S * LT_RIVET_D)
-    for zz in (-134, -126):                                                                  # break (shell + brush continue down)
+    for zz in (SHB - 4, SHB + 4):                                                            # break (shell + brush continue down)
         ax.plot([DPT - 3, odx + HW + CHAN + 3], [zz - 3, zz + 3], color=C_OUT, lw=0.6, zorder=9)
-    leader(ax, odx + HW + CHAN + S * 6, br_top - 22, 170, -CAPT - 150,
+    leader(ax, odx + HW + CHAN + S * 6, br_top - 12, 250, -225,
            textwrap.fill(f"RUNNING-GAP BRUSH — 74405T126 strip brush in an 8813T426 Al holder ({LT_WIPER_N} strips, Sheet 7): the holder is DP8010-BONDED to the HDPE shell (brown, PRIMARY) + a SINGLE backup blind rivet (washer inside) — a 2nd/upper rivet would foul the rim-angle L; see HOLDER PROFILE inset →; runs clear BELOW the cap lap", 50),
            fs=6.0, color=C_OUT, ha="left", arrow_style="->", font=FONT)
 
     # ── Section dimensions + callouts (all to the 7:1 geometry) ──────────────
-    draw_dim_v(ax, DPT + SHT + 40, 0, LIP, f"{fmt_mm(LT_LAP_H)} LAP", offset=42, fs=6.5, right=True, font=FONT)
-    draw_dim_h(ax, DPT, DPT + SHT, LIP + 8, f"{fmt_in(LT_DRUM_T)} SHELL", offset=30, fs=6.2, font=FONT)
+    draw_dim_v(ax, DPT + SHT + 40, LIPB, -CAPT, f"{fmt_mm(LT_LAP_H)} LAP", offset=42, fs=6.5, right=True, font=FONT)
+    draw_dim_h(ax, DPT, DPT + SHT, 8, f"{fmt_in(LT_DRUM_T)} SHELL", offset=30, fs=6.2, font=FONT)
     draw_dim_v(ax, -360, -CAPT, 0, f"{fmt_mm(LT_CAP_TOP_T)} CAP", offset=44, fs=6.2, font=FONT)
     # rivet positions (dim_v: shell-rivet CL height on the lap; dim_h: leg-rivet in from the lip)
-    draw_dim_v(ax, DPT + SHT + 130, 0, rz, f"{fmt_mm(LT_LAP_H / 2)}", offset=40, fs=6.0, right=True, font=FONT)
-    draw_dim_h(ax, -RIML / 2, 0, -CAPT - 22, f"{fmt_mm(LT_RIM_LEG / 2)}", offset=34, fs=6.0, above=False, font=FONT)
-    draw_dim_v(ax, -RIML / 2 - 30, -CAPT, LEGT, f"{fmt_mm(LT_CAP_TOP_T + LT_RIM_T)} GRIP", offset=40, fs=6.0, font=FONT, lbl_bg=True)
+    draw_dim_v(ax, DPT + SHT + 130, rz, -CAPT, f"{fmt_mm(LT_LAP_H / 2)}", offset=40, fs=6.0, right=True, font=FONT)
+    draw_dim_h(ax, -RIML / 2, 0, 12, f"{fmt_mm(LT_RIM_LEG / 2)}", offset=34, fs=6.0, font=FONT)
+    draw_dim_v(ax, -RIML / 2 - 30, -CAPT - LEGT, 0, f"{fmt_mm(LT_CAP_TOP_T + LT_RIM_T)} GRIP", offset=40, fs=6.0, font=FONT, lbl_bg=True)
     leader(ax, (DPT + SHT - LEGT) / 2, rz, 200, rz + 70,
            f"SS {fmt_in(LT_RIVET_D)} BLIND RIVET (radial, low-profile head)\nthrough shell + lip · ~{fmt_mm(LT_RIVET_PITCH)} circumferential pitch",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
-    leader(ax, -LEGT, LIP - 20, -200, LIP + 55,
-           f"RIM ANGLE {LT_RIM_LEG}×{LT_RIM_LEG}×{LT_RIM_T}, rolled to R{LT_CAP_OD // 2}\n6061-T6 Al — riveted to both caps",
+    leader(ax, -LEGT, LIPB + 20, -200, LIPB - 10,
+           f"RIM ANGLE {LT_RIM_LEG}×{LT_RIM_LEG}×{LT_RIM_T}, rolled to R{LT_CAP_OD // 2}\n6061-T6 Al — UNDER the cap, lip toward the drum interior",
            fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
-    leader(ax, DPT + SHT, LIP - 15, 250, LIP + 30,
-           f"HDPE SHELL {fmt_in(LT_DRUM_T)}\nlaps {fmt_mm(LT_LAP_H)} over the lip",
+    leader(ax, DPT + SHT, -15, 250, 60,
+           f"HDPE SHELL {fmt_in(LT_DRUM_T)}\nlaps the lip; top FLUSH with the cap's outer face",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
-    leader(ax, DPT / 2, 40, 250, -30,
+    leader(ax, DPT / 2, LIPB + 30, 250, -135,
            "3M DP8010 bead\n(bond + light seal)", fs=6.5, color="#5A3020",
            ha="left", arrow_style="->", font=FONT)
-    leader(ax, -RIML / 2, -CAPT - 8, -300, -CAPT - 55,
+    leader(ax, -RIML / 2, -CAPT - LEGT, -300, -CAPT - LEGT - 45,
            f"FLAT LEG → CAP rivet ({fmt_mm(LT_CAP_TOP_T + LT_RIM_T)} grip)\n(SS blind, @ {fmt_mm(LT_RIM_RIVET_PITCH)} circumferential)", fs=6.2, color=C_DIM,
            ha="right", arrow_style="->", font=FONT)
 
     # ── Section scale bar (20 mm, to the 7:1 geometry) ───────────────────────
-    sbx, sbz = -300, -CAPT - 140
+    sbx, sbz = -300, 150
     ax.plot([sbx, sbx + S * 20], [sbz, sbz], color=C_OUT, lw=1.4, zorder=8)
     for xt in (sbx, sbx + S * 10, sbx + S * 20):
         ax.plot([xt, xt], [sbz - 6, sbz + 6], color=C_OUT, lw=1.0, zorder=8)
@@ -818,7 +820,7 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
     notes = [
         "SHELL → CAP LAP-AND-FASTEN JOINT  (both caps)",
         f"1. Rim: {LT_RIM_LEG}×{LT_RIM_LEG}×{LT_RIM_T} angle ring rolled to R{LT_CAP_OD // 2} — 6061-T6 Al, riveted to both Al caps.",
-        f"2. Shell sleeves {fmt_mm(LT_LAP_H)} over the standing lip.",
+        f"2. The angle sits UNDER each cap (flat leg against the cap's inner face, lip toward the drum interior); the shell sleeves {fmt_mm(LT_LAP_H)} over the lip and ends FLUSH with the cap's outer face — nothing stands proud of the drum ends. Section shows the top cap; the bottom is mirrored.",
         "3. Apply 3M DP8010 bead to the lap (structural LSE bond + light seal); clamp.",
         f"4. Drill #30 (Ø{fmt_num(LT_RIVET_HOLE)}), set {fmt_num(LT_RIVET_N)}× {fmt_in(LT_RIVET_D)} SS blind rivets per cap (McMaster 97525A425, low-profile head, ~{fmt_mm(LT_RIVET_PITCH)} pitch), wet in DP8010.",
         "5. DP8010 (wet in the lap + the open mandrel bore) keeps the joint light-tight; supersedes the extrusion weld.",
@@ -1998,9 +2000,10 @@ def draw_sheet10():
            "CAP → FLANGE\n4×M10 COUNTERSUNK into\nTAPPED flange (no nut)", fs=6.0, color=C_OUT, ha="left", arrow_style="->", font=FONT)
 
     # ── INNER joint — drum shell → cap lap (to scale; detail on Sheet 4) ─────
-    l_angle(ax, CAPR, 0, -LT_RIM_LEG, LT_LAP_H, LT_RIM_T, fc=C_ALUM, lw=0.8, zorder=6)       # rim-angle (L) — flat leg on cap + lip up
-    draw_rect(ax, DIR_, Z_BRK, LT_DRUM_T, LT_LAP_H - Z_BRK, fc=C_LT_DRUM, lw=1.0, zorder=7)  # drum shell (laps up, hangs down)
-    blind_rivet(ax, (CAPR - LT_RIM_T + DOR_) / 2, LT_LAP_H / 2, 0,
+    Z_SHRIV = -LT_CAP_TOP_T - LT_LAP_H / 2                                                     # shell → lip rivet row
+    l_angle(ax, CAPR, -LT_CAP_TOP_T, -LT_RIM_LEG, -LT_LAP_H, LT_RIM_T, fc=C_ALUM, lw=0.8, zorder=6)  # rim-angle (L) — flat leg under the cap + lip down
+    draw_rect(ax, DIR_, Z_BRK, LT_DRUM_T, -Z_BRK, fc=C_LT_DRUM, lw=1.0, zorder=7)            # drum shell (laps the lip, top flush with the cap)
+    blind_rivet(ax, (CAPR - LT_RIM_T + DOR_) / 2, Z_SHRIV, 0,
                 DOR_ - (CAPR - LT_RIM_T), d=LT_RIVET_D)                                       # RADIAL blind rivet (in-section, dome outboard)
 
     # ── Running gap (open here) — the seal is the 4 VERTICAL drum-OD strip brushes, which sit
@@ -2029,7 +2032,7 @@ def draw_sheet10():
             ax.plot([r0, r1], [Z_BRK + 6 + dz, Z_BRK + 14 + dz], color=C_OUT, lw=0.6, zorder=9)
 
     # ── Detail bubbles → the enlarged joint sheets (A→4, B→8; see notes) ─────
-    for (rc, zc, tag) in ((CAPR, LT_LAP_H / 2, "A"), (HIR_ - 12, Z_BEAM0 - 10, "B")):
+    for (rc, zc, tag) in ((CAPR, Z_SHRIV, "A"), (HIR_ - 12, Z_BEAM0 - 10, "B")):
         draw_circle(ax, rc, zc, 22, lw=1.0, color=C_DIM, ls="--", zorder=8)
         leader(ax, rc - 18, zc, rc - 80, zc, tag, fs=11, color=C_DIM,
                ha="center", va="center", arrow_style="->", lw=0.9, zorder=9,
@@ -2053,8 +2056,8 @@ def draw_sheet10():
                offset=14, fs=6.0, above=False, font=FONT)
     draw_dim_h(ax, 0, HOR_, -LT_CAP_TOP_T - 135, f"R{fmt_num(HOR_)} — B: fixed housing rail ({fmt_dia(DRUM_D)})",
                offset=14, fs=6.0, above=False, font=FONT)
-    draw_dim_v(ax, HOR_ + 45, LT_LAP_H / 2, Z_BEAM0 - LT_HOUSING_RIVET_DZ,
-               f"{fmt_mm(round(Z_BEAM0 - LT_HOUSING_RIVET_DZ - LT_LAP_H / 2, 1))} A→B RISE",
+    draw_dim_v(ax, HOR_ + 45, Z_SHRIV, Z_BEAM0 - LT_HOUSING_RIVET_DZ,
+               f"{fmt_mm(round(Z_BEAM0 - LT_HOUSING_RIVET_DZ - Z_SHRIV, 1))} A→B RISE",
                offset=14, fs=6.0, font=FONT)
     draw_dim_h(ax, HOR_, POST_R0, -55, f"{fmt_mm(POST_R0 - HOR_)} — fixed housing outer skin → corner post",
                offset=32, fs=6.0, above=False, font=FONT)

@@ -26,6 +26,10 @@ import generate_sketchup_model as ov          # ruby helpers + component()
 import tbs_draw as draw                          # shared drawing/material primitives
 
 from tbs_constants import SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T, SPRAY_JOINT_HOLE_PITCH, SPRAY_JOINT_STUD_D, SPRAY_JOINT_DOME_D, SPRAY_JOINT_BALL_Z
+from tbs_constants import (SPRAY_CARRIAGE_PLATE_T, SPRAY_CARRIAGE_PLATE_RISE, SPRAY_CLAMP_PLATE_T, SPRAY_CLAMP_PLATE_W,
+                           SPRAY_CLAMP_PLATE_L, SPRAY_CLAMP_EDGE, SPRAY_CLAMP_BOLT_DY, SPRAY_CLAMP_BOLT_XP,
+                           SPRAY_CLAMP_SCREW_D, SPRAY_CLAMP_HEAD_D, SPRAY_CLAMP_CSK_RECESS, SPRAY_CLAMP_SCREW_L,
+                           SPRAY_CLAMP_SPACER_W, SPRAY_CLAMP_SPACER_LO_H, SPRAY_CLAMP_SPACER_HI_H, PROC_TRAY_FLOOR_Z_LOW)
 from tbs_constants import SPRAY_BAR_BEAM, SPRAY_BAR_BEAM_H, SPRAY_BAR_POLY_OD, SPRAY_BAR_POLY_ID, SPRAY_BAR_Z_BOT, SPRAY_BAR_Z_TOP, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_WHEEL_W, SPRAY_BAR_WHEEL_SP, SPRAY_BAR_AXLE_Z, SPRAY_BAR_N_NOZZLES, SPRAY_BAR_NOZZLE_PITCH, SPRAY_BEAM_X_L, SPRAY_BEAM_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, C_ALUM, C_STEEL
 
 TAGS = ["Beam", "Carriage L", "Carriage R", "Tray Ref", "Feed & Pole", "Tray", "Labels"]
@@ -146,15 +150,15 @@ def _csk_head(name, cx, cy, z0, z1, r0, r1, color, n=12):
 def _carriage(xend, side, din):
     """One wheel carriage (2D Detail C/D). The carriage is the full beam width in
     X with its OUTER edge flush with the beam end (`din` = +1 left end, -1 right).
-    Notched 5mm Al plate (two wings) + two Ø32 acetal wheels on Ø10 through-axles
-    (saddle clamps + M5 bolts); the beam is sandwiched by TWO flat C-clamps (one
-    per face) that hook over the beam top and bolt down through the plate."""
+    Notched Al plate (two wings) + two Ø32 acetal wheels on Ø10 through-axles
+    (saddle clamps + M5 bolts); the beam is sandwiched by a bottom + top clamp plate
+    screwed together through spacers and the wings (SPRAY_CLAMP_*)."""
     parts = []
     ww, wd, az = SPRAY_BAR_WHEEL_W, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_AXLE_Z  # 20, 32, 36
     half = SPRAY_BAR_WHEEL_SP / 2          # 100 — wheel offset in Yd
-    plate_z = az + 2                        # 29 — plate bottom (2mm above axle)
-    plate_t = 5                             # 5mm Al plate
-    plate_top = plate_z + plate_t           # 34
+    plate_z = PROC_TRAY_FLOOR_Z_LOW + SPRAY_CARRIAGE_PLATE_RISE   # plate underside (2mm above the axle CL)
+    plate_t = SPRAY_CARRIAGE_PLATE_T
+    plate_top = plate_z + plate_t
     CW = S                                  # carriage width in X (= beam width, 40)
     cx0 = xend if din > 0 else xend - CW    # outer X edge flush with the beam end
     cxc = cx0 + CW / 2                       # carriage / wheel center X
@@ -196,30 +200,32 @@ def _carriage(xend, side, din):
                                               sx_, cy + sgn * 12, plate_z - 4, 2.5,
                                               (plate_top + 3) - (plate_z - 4), color=C_BOLT, axis="z"))
 
-    # ── beam clamped vertically: a BOTTOM clamp under the beam + a TOP clamp over
-    # it, drawn together by bolts at the two sides — sandwiches the beam. Both are
-    # the full carriage width with the outer edge flush with the beam end. ──
-    ct = 3                                   # clamp flat-bar thickness
-    cl_y0, cl_yw = GY - 32, 64               # extended so the Ø5 bolt holes are fully enclosed
+    # ── beam clamp (Sheet 12): bottom + top plate sandwich the beam, outer edge flush with the beam
+    # end; beside each beam face a LOWER and an UPPER spacer per screw capture the carriage-plate wing.
+    # M5 flat heads come up through the countersunk bottom plate and thread into the tapped top plate,
+    # so nothing stands proud below (tray) or above (walkway arms). ──
+    ct, cw, cl = SPRAY_CLAMP_PLATE_T, SPRAY_CLAMP_PLATE_W, SPRAY_CLAMP_PLATE_L
+    clx0 = xend if din > 0 else xend - cw
     parts.append(draw.ruby_box(f"Bottom Clamp {side}",
-                             cx0, cl_y0, ZB - ct, CW, cl_yw, ct, color=C_CLAMP))
+                             clx0, GY - cl / 2, ZB - ct, cw, cl, ct, color=C_CLAMP))
     parts.append(draw.ruby_box(f"Top Clamp {side}",
-                             cx0, cl_y0, ZT, CW, cl_yw, ct, color=C_CLAMP))
-    # two bolts per side (4 total) — spaced along the carriage width, just outside
-    # each beam face; one solid spacer block per side fills the gap between the
-    # plates, setting the clamp height to the beam so tightening grips the beam.
-    for by_ in (GY - (S / 2 + 4), GY + (S / 2 + 4)):     # near + far beam faces
-        parts.append(draw.ruby_box(f"Clamp Spacer {side}",
-                                 cx0 + 4, by_ - 4, ZB, CW - 8, 8, ZT - ZB, color=C_ALUM))
-        for bx_ in (cx0 + 9, cx0 + CW - 9):             # fore + aft along the width
-            # COUNTERSUNK on the TRAY-FACING underside (matches the 2D "M6 CSK flush underside —
-            # clearance"): the shaft is flush at the bottom-clamp underside (no proud head toward the
-            # tray) with a CSK frustum head seated in the clamp; only the TOP nut stays proud.
-            parts.append(draw.ruby_cylinder(f"Clamp Bolt {side}",
-                                          bx_, by_, ZB - ct, 2.5,
-                                          (ZT + ct + 4) - (ZB - ct), color=C_BOLT, axis="z"))
-            parts.append(_csk_head(f"Clamp Bolt CSK Head {side}", bx_, by_,
-                                   ZB - ct, ZB, 4.5, 2.5, C_BOLT))
+                             clx0, GY - cl / 2, ZT, cw, cl, ct, color=C_CLAMP))
+    sw_, sr, hr = SPRAY_CLAMP_SPACER_W, SPRAY_CLAMP_SCREW_D / 2, SPRAY_CLAMP_HEAD_D / 2
+    head_z = ZB - ct + SPRAY_CLAMP_CSK_RECESS
+    bxs = [xend + din * (SPRAY_CLAMP_EDGE + k * SPRAY_CLAMP_BOLT_XP) for k in (0, 1)]
+    for by_ in (GY - SPRAY_CLAMP_BOLT_DY, GY + SPRAY_CLAMP_BOLT_DY):   # near + far beam faces
+        for bx_ in bxs:
+            parts.append(draw.ruby_box(f"Clamp Spacer Lower {side}",
+                                     bx_ - sw_ / 2, by_ - sw_ / 2, ZB, sw_, sw_,
+                                     SPRAY_CLAMP_SPACER_LO_H, color=C_ALUM))
+            parts.append(draw.ruby_box(f"Clamp Spacer Upper {side}",
+                                     bx_ - sw_ / 2, by_ - sw_ / 2, plate_top, sw_, sw_,
+                                     SPRAY_CLAMP_SPACER_HI_H, color=C_ALUM))
+            parts.append(draw.ruby_cylinder(f"Clamp Screw M5 {side}",
+                                          bx_, by_, head_z, sr, SPRAY_CLAMP_SCREW_L,
+                                          color=C_BOLT, axis="z"))
+            parts.append(_csk_head(f"Clamp Screw CSK Head {side}", bx_, by_,
+                                   head_z, head_z + hr - sr, hr, sr, C_BOLT))
     return parts
 
 

@@ -800,9 +800,12 @@ def power_core(external_links=True, links_only=False):
     # The link leaves the E-stop's SECOND terminal (+X of the trip line's) and crosses at Yd34 — behind the
     # panel inside its cover hood, between the green PV+ and grey PV− bus lanes
     # feeds — then turns in through the open back to the exterior E-stop.
-    _lx = ies_cx + 16
+    # The Fan A EP drop comes down the wall at this X to EP_H_HI and the Cct E AC line rises 16mm to +X, so
+    # the link rises straight off the terminal to just under the drop's foot, then steps out in front of it.
+    _lx, _yo, _zs = ies_cx + 16, 34, EP_H_HI - 20
     _est2 = _dedup([(_lx, _ACCESS_YB, ies_cz), (_lx, 10, ies_cz),
-                    (_lx, 10, _ESTOP_LINK_Z),                # rise 25mm lower than the GFCI jog
+                    (_lx, 10, _zs), (_lx, _yo, _zs),             # out in front of the Fan A drop (Yd13–27)
+                    (_lx, _yo, _ESTOP_LINK_Z),
                     (_lx, PP_IN_Y + 40, _ESTOP_LINK_Z),      # its own lane between the PV+ (Yd32) and PV− (Yd70) feeds — clips clear both
                     (_ext_x, PP_IN_Y + 40, _ESTOP_LINK_Z),
                     (_ext_x, PP_IN_Y + 40, _ext_z), (_ext_x, PP_IN_Y, _ext_z)])

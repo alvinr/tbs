@@ -73,7 +73,9 @@ RIBBON_YD_DOWN = 1110                           # down-through-grate Yd — just
 RIBBON_OVER_Z  = ov.WALKWAY_H + 12              # 142 — loop crest, just above the grate (130) / cantilever top (115) — kept low
 RIBBON_SUP_YD  = [200, 450, 700, 950]           # welded cross-beam supports along the under-grate ribbon span
 RIBBON_SUP_BAR = (25, 3)                        # cross-beam flat bar: width (Yd) × thickness
-RIBBON_SUP_X   = (ov.RWK_X_L + ov.RWK_BEARER_W, ov.RWK_X_R - ov.RWK_BEARER_W)   # butts BETWEEN the long beams' inner faces (W6)
+RIBBON_SUP_L   = 143                            # whole-mm cut, centered in the 143.4 gap between the long beams' inner faces
+_rib_c         = (ov.RWK_X_L + ov.RWK_X_R) / 2   # (0.2mm each side, taken up by the W6 fillet)
+RIBBON_SUP_X   = (_rib_c - RIBBON_SUP_L / 2, _rib_c + RIBBON_SUP_L / 2)
 RIBBON_SUP_TOP_Z = round(RIBBON_Z - ov.PUMP_PIPE_OD / 2, 2)  # bar top = the flush ribbon lines' soffit: the pipes rest on it
 # Corridor exit: the flush ribbon crosses the OUTER long beam (X4589-4629, Z80-115) through an OPEN-TOP NOTCH at
 # each lane (the beam's grate-bearing web is kept; a shallow slot from the top clears the OD21 pipe at RIBBON_Z),
@@ -132,7 +134,7 @@ def ribbon_run(i, corridor_pt, near_pt, up_yd=None, lane_x=None):
 
 def ribbon_supports():
     """Welded cross-beams butted between the two right-walkway long bearers' inner faces (W6),
-    carrying the under-walkway pipe ribbon (the four lines rest on them and clip to them).  Flat
+    carrying the under-walkway pipe ribbon (the four lines rest on them; no clips — the grating above caps them).  Flat
     bars at intervals in Yd, their tops at the flush ribbon's pipe soffit."""
     p = []
     x0, x1 = RIBBON_SUP_X

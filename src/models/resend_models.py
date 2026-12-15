@@ -162,14 +162,15 @@ def preflight(names):
 
 
 def park_backup(name):
-    """SketchUp's own `<name>~.skp` backup (git-ignored, rewritten on every save) makes it ask on open whether to use
-    the 'newer' copy — a modal prompt that stalls the run. Move it aside (never delete) before opening."""
+    """SketchUp's own backup (`<name>~.skp`, or `<name>.skb` from SketchUp 2027; git-ignored, rewritten on every save)
+    makes it ask on open whether to use the 'newer' copy — a modal prompt that stalls the run. Move it aside (never
+    delete) before opening."""
     import shutil, tempfile
-    bak = os.path.join(ROOT, "models", f"{name}~.skp")
-    if os.path.exists(bak):
-        dst = os.path.join(tempfile.gettempdir(), "tbs-skp-backups")
-        os.makedirs(dst, exist_ok=True)
-        shutil.move(bak, os.path.join(dst, f"{name}~{int(time.time())}.skp"))
+    for bak, ext in ((os.path.join(ROOT, "models", f"{name}~.skp"), "skp"), (os.path.join(ROOT, "models", f"{name}.skb"), "skb")):
+        if os.path.exists(bak):
+            dst = os.path.join(tempfile.gettempdir(), "tbs-skp-backups")
+            os.makedirs(dst, exist_ok=True)
+            shutil.move(bak, os.path.join(dst, f"{name}~{int(time.time())}.{ext}"))
 
 
 def resend(name, push=True, keep_open=False, done=None):

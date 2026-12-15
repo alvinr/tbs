@@ -1,5 +1,5 @@
-routing-sources-sha: 4b499894e810
-model=construction  pipes=2476 solids=1193  interferences=0
+routing-sources-sha: 1703e93114a2
+model=construction  pipes=2482 solids=1197  interferences=0
 pipe-on-pipe crossings=12
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4583,2265,184)  centerline 10mm < 16mm
@@ -29,9 +29,7 @@ pipe butt corners (missing elbow)=0
 floor sub-plate penetrations=0
 valve clashes (body, union nut, handle, closed-handle sweep)=0
 label tips off their part=0
-pipes through an electrical part=1
-  PIPE  E-stop parallel link (interior -> exterior E
-    x  ELEC  Fan A EP drop (down the pinhole wall to the   overlap 5mm
+pipes through an electrical part=0
 parts inside a walkway cantilever=0
 film-plane parts in a walkway over the focus travel=0
 cables through an electrical part=0
@@ -40,11 +38,13 @@ unsupported spans (>500mm)=0 new, 2 allowlisted
   [span-allowlisted] DV-01 recycle -> IBC-3 top cap (tote side)         530mm free from (4761,643,1108)
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 30  (0 OPEN, 30 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
-  EDGE      FP combined beam TEK screw (near)        axis X  D6  edge 3.3mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
-  EDGE      FP combined beam TEK screw (far)         axis X  D6  edge 3.3mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
+grip-bolt orientation/grip flags: 32  (0 OPEN, 32 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+  EDGE      FP combined beam TEK screw (near)        axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
+  EDGE      FP combined beam TEK screw (far)         axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
   EDGE      Fan B (intake) fan screw M4              axis X  D4  edge 5.0mm < 6mm  in Fan B (intake) fan frame rig  [OK] the fan's own Ø4.3 holes sit 5mm from its frame edge (datasheet 172 vs 162mm pattern) — the manufacturer's hole, not a drilled joint
   EDGE      Foot→plate bolt M12                      axis X  D12  edge 6.0mm < 18mm  in Foot plate                    [OK] short vertical anchor bolt — AABB axis/edge artifact; nominal edge = 25mm ≥ 1.5·D both ways ((IBC_FOOT_PLATE−PCD)/2 in X, IBC_FOOT_BOLT_EDGE in Yd)
+  EDGE      Clamp Screw M5 R                         axis Z  D5  edge 6.3mm < 8mm  in Clamp Spacer Lower R          [OK] spray-bar clamp screw through its ½in-square spacer block — a compression sleeve around the screw, not a bearing plate; no 1.5·D edge rule
+  EDGE      Clamp Screw M5 L                         axis Z  D5  edge 6.3mm < 8mm  in Clamp Spacer Lower L          [OK] spray-bar clamp screw through its ½in-square spacer block — a compression sleeve around the screw, not a bearing plate; no 1.5·D edge rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BR             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer TL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
@@ -56,13 +56,13 @@ grip-bolt orientation/grip flags: 30  (0 OPEN, 30 sanctioned)  (EDGE = hole < 1.
   EDGE      Door frame anchor M10                    axis X  D12  edge 15.0mm < 18mm  in EPDM Seal Left                [OK] worst edge measured to the EPDM seal (non-structural); the M10 anchors into the door frame with full edge
   EDGE      Door frame anchor M10                    axis X  D12  edge 15.0mm < 18mm  in EPDM Seal Right               [OK] worst edge measured to the EPDM seal (non-structural); the M10 anchors into the door frame with full edge
   EDGE      IBC Wall Through-Bolt M12                axis Yd D14  edge 18.0mm < 21mm  in Wall Hanger Plate             [OK] drawn-D14 conservative; at nominal M12 the 18mm edge = 1.5·D exactly — OK
-  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (380,2325,292)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
+  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (381,2325,293)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
   FLOATING  X-way stop set screw M6 BL 2             axis Yd  pierces no structural member @ (710,2288,183)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set
-  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4504,2325,292)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
+  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4503,2325,293)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
   FLOATING  X-way stop set screw M6 BR 2             axis Yd  pierces no structural member @ (4174,2288,183)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set
-  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (380,2325,2227)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
+  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (381,2325,2226)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
   FLOATING  X-way stop set screw M6 TL 2             axis Yd  pierces no structural member @ (710,2288,2336)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set
-  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4504,2325,2227)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
+  FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (4503,2325,2226)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
   FLOATING  X-way stop set screw M6 TR 2             axis Yd  pierces no structural member @ (4174,2288,2336)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set
   FLOATING  Fan B (intake) tee-nut M8 barrel         axis X   pierces no structural member @ (12,416,585)  [OK] captive tee-nut set in the Fan-B ply band, which is not in the structural solid set
   FLOATING  Cage roof rivet                          axis Yd  pierces no structural member @ (-850,708,2220)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt

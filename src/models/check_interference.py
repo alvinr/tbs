@@ -755,6 +755,8 @@ _SANCTIONED_BOLT = [
      "film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule"),
     ("Flange Self-Tapping Screw", "Spray Beam", "EDGE",
      "self-tapping flange screw into the thin 1.6mm RHS wall — a thread-former, not an edge-distance grip bolt"),
+    ("Clamp Screw M5", "Clamp Spacer", "EDGE",
+     "spray-bar clamp screw through its ½in-square spacer block — a compression sleeve around the screw, not a bearing plate; no 1.5·D edge rule"),
     ("FP combined beam TEK screw", "RWk Long beam", "EDGE",
      "TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule"),
     ("Foot→plate bolt M12", "Foot plate", "EDGE",

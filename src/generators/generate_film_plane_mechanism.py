@@ -1393,105 +1393,6 @@ def sheet_e4():
     print(f"  → {DIAGRAMS_DIR}/film-plane-e4.png")
 
 
-# ═══════════════════════════════════════════════════════════════════════════════
-# Sheet E9 — Muslin magnetic mount: receptive strip on the ACM + threaded encased ceramic magnets
-#
-#   A (top-left):  Section through a side edge at a magnet
-#   B (top-right): Plan of the top-left corner (strip, magnet pitch)
-#   Notes (bottom): spec
-# ═══════════════════════════════════════════════════════════════════════════════
-def sheet_e9():
-    from tbs_constants import (
-        FP_ANGLE_LEG, FP_ANGLE_T, DIBOND_T, MUSLIN_T, MUSLIN_CUT_W, MUSLIN_CUT_H,
-        MAG_SPACING, MAG_D, MAG_H, MAG_STUD_L, MAG_STUD_D, MAG_KNOB_W, MAG_KNOB_L, MAG_INSET, MAG_TAPE_W, MAG_TAPE_T, MAG_TAPE_OUT,
-        MAG_N_LONG, MAG_N_SHORT, MAG_N_TOTAL, MAG_TAPE_LEN,
-    )
-    C_TAPE = "#3C3C44"
-    C_MAG = "#B03A2E"
-    edge_x = edge_z = MUSLIN_FRAME_INSET         # frame edge → muslin edge, all four sides (muslin lies on the ACM)
-    fig = plt.figure(figsize=(16, 9))
-    fig.patch.set_facecolor(BG)
-
-    # ── VIEW A — section through a side edge at a magnet (true scale, mm). x = in from the frame edge,
-    #    y = toward the pinhole from the back of the ACM.
-    ax = fig.add_axes([0.04, 0.42, 0.44, 0.48])
-    ax.set_facecolor(BG); ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(-12, 140); ax.set_ylim(-30, 62)
-    t = FP_ANGLE_T
-    _rect(ax, 0, -t, FP_ANGLE_LEG, t, C_FRAME, z=4)                                 # flat leg behind the ACM
-    _rect(ax, 0, -t, t, FP_ANGLE_LEG, C_FRAME, z=4)                                 # upstand toward the pinhole
-    _rect(ax, t, 0, 120 - t, DIBOND_T, C_ACM, z=4)                                  # ACM backing
-    tape_x0 = edge_x - MAG_TAPE_OUT
-    _rect(ax, tape_x0, DIBOND_T, MAG_TAPE_W, MAG_TAPE_T, C_TAPE, z=5)               # receptive tape
-    y_m = DIBOND_T + MAG_TAPE_T
-    _rect(ax, edge_x, y_m, 120 - edge_x, MUSLIN_T, C_MUSLIN, z=6)                   # muslin
-    mag_cx = edge_x + MAG_INSET
-    y_c = y_m + MUSLIN_T
-    _rect(ax, mag_cx - MAG_D / 2, y_c, MAG_D, MAG_H, C_MAG, z=7)                    # encased magnet
-    _rect(ax, mag_cx - MAG_STUD_D / 2, y_c + MAG_H, MAG_STUD_D, MAG_STUD_L, C_STEEL, z=7)   # M6 stud
-    _rect(ax, mag_cx - MAG_KNOB_W / 2, y_c + MAG_H, MAG_KNOB_W, MAG_KNOB_L, "#3A3A40", z=8)   # two-arm knob (65035K26)
-    leader(ax, t, FP_ANGLE_LEG - 12, 14, 54, "frame angle (2×2×1/8 Al)", fs=6, font=FONT, bbox=LBL_BG)
-    leader(ax, 110, 1.5, 104, -10, f"ACM backing ({DIBOND_T}mm)", fs=6, font=FONT, bbox=LBL_BG)
-    leader(ax, tape_x0 + MAG_TAPE_W - 3, DIBOND_T + MAG_TAPE_T / 2, 66, 14,
-           f"receptive strip, rubber + iron oxide ({fmt_mm(MAG_TAPE_W)})", fs=6, font=FONT, bbox=LBL_BG)
-    leader(ax, 120, y_m + MUSLIN_T / 2, 124, 26, "muslin", fs=6, font=FONT, bbox=LBL_BG)
-    leader(ax, mag_cx + MAG_D / 2, y_c + MAG_H / 2, 74, 28,
-           f"encased ceramic magnet\n{fmt_dia(MAG_D)} × {fmt_mm(MAG_H)}", fs=6, font=FONT, bbox=LBL_BG)
-    leader(ax, mag_cx + MAG_KNOB_W / 2, y_c + MAG_H + MAG_KNOB_L - 4, 96, 44,
-           f"two-arm knob on the M6 stud\n(65035K26, {MAG_KNOB_W}×{MAG_KNOB_L}mm)", fs=6, font=FONT, bbox=LBL_BG)
-    draw_dim_h(ax, 0, edge_x, -15, f"{fmt_mm(edge_x)}", fs=6, font=FONT, above=False)
-    draw_dim_h(ax, edge_x, mag_cx, -8, f"{MAG_INSET}mm", fs=6, font=FONT, above=False)
-    draw_dim_h(ax, tape_x0, edge_x, -2, f"{MAG_TAPE_OUT}mm", fs=6, font=FONT, above=False)
-    ax.text(58, 60, "VIEW A — SIDE EDGE AT A MAGNET (SECTION, 1:1 · mm)", ha="center", fontsize=8,
-            fontweight="bold", color=ANNO, **FONT)
-
-    # ── VIEW B — plan of the top-left corner (mm): tape under all edges, magnets at pitch ──
-    ax2 = fig.add_axes([0.52, 0.42, 0.44, 0.48])
-    ax2.set_facecolor(BG); ax2.set_aspect("equal"); ax2.axis("off")
-    ax2.set_xlim(-60, 560); ax2.set_ylim(-470, 90)
-    ax2.add_patch(Rectangle((-30, -440), 590, 470, fc=C_ACM, ec=C_FRAME, lw=2.0, zorder=2))   # ACM, frame edge at top-left
-    mx, mz = -30 + edge_x, 30 - edge_z                                             # muslin corner
-    ax2.add_patch(Rectangle((mx, -440), 590 - edge_x, mz + 440, fc=C_MUSLIN, ec="none", alpha=0.55, zorder=3))
-    ax2.add_patch(Rectangle((mx - MAG_TAPE_OUT, mz - MAG_TAPE_W + MAG_TAPE_OUT), 590, MAG_TAPE_W, fc=C_TAPE, alpha=0.55, ec="none", zorder=4))
-    ax2.add_patch(Rectangle((mx - MAG_TAPE_OUT, -440), MAG_TAPE_W, mz + MAG_TAPE_OUT + 440, fc=C_TAPE, alpha=0.55, ec="none", zorder=4))
-    for i in range(4):
-        ax2.add_patch(Circle((mx + MAG_INSET + i * MAG_SPACING, mz - MAG_INSET), MAG_D / 2, fc=C_MAG, ec=OUT, lw=0.6, zorder=6))
-    for j in range(1, 3):
-        ax2.add_patch(Circle((mx + MAG_INSET, mz - MAG_INSET - j * MAG_SPACING), MAG_D / 2, fc=C_MAG, ec=OUT, lw=0.6, zorder=6))
-    draw_dim_h(ax2, mx + MAG_INSET, mx + MAG_INSET + MAG_SPACING, mz + 30, f"{MAG_SPACING}mm", fs=6, font=FONT)
-    draw_dim_v(ax2, -48, mz - MAG_INSET - 2 * MAG_SPACING, mz - MAG_INSET - MAG_SPACING, f"{MAG_SPACING}mm", fs=6, font=FONT)
-    draw_dim_h(ax2, -30, mx, 70, f"{fmt_mm(edge_x)}", fs=6, font=FONT)
-    leader(ax2, 300, -200, 330, -260, f"muslin (cut to the frame less {MUSLIN_FRAME_INSET}mm a side)", fs=6, font=FONT, bbox=LBL_BG)
-    leader(ax2, 400, mz - MAG_TAPE_W / 2 + MAG_TAPE_OUT, 420, mz + 40, "strip under the muslin edge", fs=6, font=FONT, bbox=LBL_BG)
-    leader(ax2, 0, -400, 40, -420, "frame edge / ACM", fs=6, font=FONT, bbox=LBL_BG)
-    ax2.text(250, 88, "VIEW B — TOP-LEFT CORNER (PLAN · mm)", ha="center", fontsize=8,
-             fontweight="bold", color=ANNO, **FONT)
-
-    ax_b = fig.add_axes([0.07, 0.11, 0.86, 0.27])
-    ax_b.set_facecolor(BG); ax_b.set_xlim(0, 100); ax_b.set_ylim(0, 100); ax_b.axis("off")
-    notes = [
-        "MUSLIN MAGNETIC MOUNT — SPEC:",
-        f"1. {MAG_N_TOTAL} threaded encased ceramic magnets ({fmt_dia(MAG_D)} × {fmt_mm(MAG_H)}, powder-coated steel case, M6 stud — McMaster 5819K127) at {MAG_SPACING}mm pitch on ALL FOUR muslin edges: {MAG_N_LONG} per top/bottom edge, {MAG_N_SHORT} per side (corners on the top/bottom count), {MAG_INSET}mm in from the muslin edge.",
-        f"2. Magnet-receptive sheet (rubber + iron oxide, 0.76mm, McMaster 1086N12) cut into {fmt_mm(MAG_TAPE_W)} strips and bonded to the ACM under each edge ({MAG_TAPE_LEN/1000:.1f} m), running {MAG_TAPE_OUT}mm outboard of the muslin edge. The strip is rubber-faced and the magnets powder-coated, so no bare metal touches the sensitizer.",
-        "3. Pull requirement: ≥7 N (1.6 lbf) per magnet on the receptive strip through one layer of muslin (report §3.3). The 21 lbf rating is on bare iron in direct contact; pull-test a sample on the strip before buying the full set. A two-arm knob (McMaster 65035K26) on each stud places and lifts the magnet by feel.",
-        f"4. Face-mounted: nothing wraps the frame edge, so the bottom (walkway) edge is held too. Magnet + knob stand {fmt_mm(MAG_H + MAG_KNOB_L)} proud of the muslin, toward the pinhole, inside the frame upstand.",
-    ]
-    draw_notes(ax_b, notes, 2, 96, spacing=10.5, fs=7.5, title_fs=8.5,
-               color=DIM, title_color=ANNO, font=FONT, width=92, wrap=150)
-
-    ax_tb = fig.add_axes([0.04, 0.0, 0.92, 0.06])
-    ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
-    title_block(ax_tb, "SHEET E9 OF E10",
-                drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Muslin magnetic mount — receptive strip + threaded encased ceramic magnets with knobs (section, corner plan, spec)",
-                scale_note="VIEW A 1:1 · VIEW B PLAN · mm",
-                doc_id="TBS-FM01 · Film Plane Mechanism",
-                height=0.75)
-    fig.savefig(f"{DIAGRAMS_DIR}/film-plane-e9.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
-    plt.close(fig)
-    print(f"  → {DIAGRAMS_DIR}/film-plane-e9.png")
-
-
 def muslin_magnet_layout():
     """Perimeter magnet layout for the OPERATING MANUAL — where each muslin magnet goes (all four edges
     at MAG_SPACING). An assembly step, so it lives in the manual, not on the design sheet."""
@@ -2212,6 +2113,103 @@ def sheet_e8():
     plt.close(fig)
     print(f"  → {DIAGRAMS_DIR}/film-plane-e8.png")
 
+# ═══════════════════════════════════════════════════════════════════════════════
+# Sheet E9 — Muslin magnetic mount: receptive strip on the ACM + threaded encased ceramic magnets
+#
+#   A (top-left):  Section through a side edge at a magnet
+#   B (top-right): Plan of the top-left corner (strip, magnet pitch)
+#   Notes (bottom): spec
+# ═══════════════════════════════════════════════════════════════════════════════
+def sheet_e9():
+    from tbs_constants import (
+        FP_ANGLE_LEG, FP_ANGLE_T, DIBOND_T, MUSLIN_T, MUSLIN_CUT_W, MUSLIN_CUT_H,
+        MAG_SPACING, MAG_D, MAG_H, MAG_STUD_L, MAG_STUD_D, MAG_KNOB_W, MAG_KNOB_L, MAG_INSET, MAG_TAPE_W, MAG_TAPE_T, MAG_TAPE_OUT,
+        MAG_N_LONG, MAG_N_SHORT, MAG_N_TOTAL, MAG_TAPE_LEN,
+    )
+    C_TAPE = "#3C3C44"
+    C_MAG = "#B03A2E"
+    edge_x = edge_z = MUSLIN_FRAME_INSET         # frame edge → muslin edge, all four sides (muslin lies on the ACM)
+    fig = plt.figure(figsize=(16, 9))
+    fig.patch.set_facecolor(BG)
+
+    # ── VIEW A — section through a side edge at a magnet (true scale, mm). x = in from the frame edge,
+    #    y = toward the pinhole from the back of the ACM.
+    ax = fig.add_axes([0.04, 0.42, 0.44, 0.48])
+    ax.set_facecolor(BG); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-12, 140); ax.set_ylim(-30, 62)
+    t = FP_ANGLE_T
+    _rect(ax, 0, -t, FP_ANGLE_LEG, t, C_FRAME, z=4)                                 # flat leg behind the ACM
+    _rect(ax, 0, -t, t, FP_ANGLE_LEG, C_FRAME, z=4)                                 # upstand toward the pinhole
+    _rect(ax, t, 0, 120 - t, DIBOND_T, C_ACM, z=4)                                  # ACM backing
+    tape_x0 = edge_x - MAG_TAPE_OUT
+    _rect(ax, tape_x0, DIBOND_T, MAG_TAPE_W, MAG_TAPE_T, C_TAPE, z=5)               # receptive tape
+    y_m = DIBOND_T + MAG_TAPE_T
+    _rect(ax, edge_x, y_m, 120 - edge_x, MUSLIN_T, C_MUSLIN, z=6)                   # muslin
+    mag_cx = edge_x + MAG_INSET
+    y_c = y_m + MUSLIN_T
+    _rect(ax, mag_cx - MAG_D / 2, y_c, MAG_D, MAG_H, C_MAG, z=7)                    # encased magnet
+    _rect(ax, mag_cx - MAG_STUD_D / 2, y_c + MAG_H, MAG_STUD_D, MAG_STUD_L, C_STEEL, z=7)   # M6 stud
+    _rect(ax, mag_cx - MAG_KNOB_W / 2, y_c + MAG_H, MAG_KNOB_W, MAG_KNOB_L, "#3A3A40", z=8)   # two-arm knob (65035K26)
+    leader(ax, t, FP_ANGLE_LEG - 12, 14, 54, "frame angle (2×2×1/8 Al)", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax, 110, 1.5, 104, -10, f"ACM backing ({DIBOND_T}mm)", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax, tape_x0 + MAG_TAPE_W - 3, DIBOND_T + MAG_TAPE_T * 0.5, 70, 14,
+           f"receptive strip, rubber + iron oxide ({fmt_mm(MAG_TAPE_W)})", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax, 120, y_m + MUSLIN_T / 2, 124, 26, "muslin", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax, mag_cx + MAG_D / 2, y_c + MAG_H / 2, 74, 28,
+           f"encased ceramic magnet\n{fmt_dia(MAG_D)} × {fmt_mm(MAG_H)}", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax, mag_cx + MAG_KNOB_W / 2, y_c + MAG_H + MAG_KNOB_L - 4, 96, 44,
+           f"two-arm knob on the M6 stud\n(65035K26, {MAG_KNOB_W}×{MAG_KNOB_L}mm)", fs=6, font=FONT, bbox=LBL_BG)
+    draw_dim_h(ax, 0, edge_x, -15, f"{fmt_mm(edge_x)}", fs=6, font=FONT, above=False, offset=6)
+    draw_dim_h(ax, edge_x, mag_cx, -8, f"{MAG_INSET}mm", fs=6, font=FONT, above=False, offset=6)
+    draw_dim_h(ax, tape_x0, edge_x, -8, f"{MAG_TAPE_OUT}mm", fs=6, font=FONT, above=False, offset=6)
+    ax.text(58, 60, "VIEW A — SIDE EDGE AT A MAGNET (SECTION, 1:1 · mm)", ha="center", fontsize=8,
+            fontweight="bold", color=ANNO, **FONT)
+
+    # ── VIEW B — plan of the top-left corner (mm): tape under all edges, magnets at pitch ──
+    ax2 = fig.add_axes([0.52, 0.42, 0.44, 0.48])
+    ax2.set_facecolor(BG); ax2.set_aspect("equal"); ax2.axis("off")
+    ax2.set_xlim(-60, 560); ax2.set_ylim(-470, 90)
+    ax2.add_patch(Rectangle((-30, -440), 590, 470, fc=C_ACM, ec=C_FRAME, lw=2.0, zorder=2))   # ACM, frame edge at top-left
+    mx, mz = -30 + edge_x, 30 - edge_z                                             # muslin corner
+    ax2.add_patch(Rectangle((mx, -440), 590 - edge_x, mz + 440, fc=C_MUSLIN, ec="none", alpha=0.55, zorder=3))
+    ax2.add_patch(Rectangle((mx - MAG_TAPE_OUT, mz - MAG_TAPE_W + MAG_TAPE_OUT), 590, MAG_TAPE_W, fc=C_TAPE, alpha=0.55, ec="none", zorder=4))
+    ax2.add_patch(Rectangle((mx - MAG_TAPE_OUT, -440), MAG_TAPE_W, mz + MAG_TAPE_OUT + 440, fc=C_TAPE, alpha=0.55, ec="none", zorder=4))
+    for i in range(4):
+        ax2.add_patch(Circle((mx + MAG_INSET + i * MAG_SPACING, mz - MAG_INSET), MAG_D / 2, fc=C_MAG, ec=OUT, lw=0.6, zorder=6))
+    for j in range(1, 3):
+        ax2.add_patch(Circle((mx + MAG_INSET, mz - MAG_INSET - j * MAG_SPACING), MAG_D / 2, fc=C_MAG, ec=OUT, lw=0.6, zorder=6))
+    draw_dim_h(ax2, mx + MAG_INSET, mx + MAG_INSET + MAG_SPACING, mz + 30, f"{MAG_SPACING}mm", fs=6, font=FONT)
+    draw_dim_v(ax2, -48, mz - MAG_INSET - 2 * MAG_SPACING, mz - MAG_INSET - MAG_SPACING, f"{MAG_SPACING}mm", fs=6, font=FONT)
+    draw_dim_h(ax2, -30, mx, mz + 30, f"{fmt_mm(edge_x)}", fs=6, font=FONT)
+    leader(ax2, 300, -200, 330, -260, f"muslin (cut to the frame less {MUSLIN_FRAME_INSET}mm a side)", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax2, 400, mz - MAG_TAPE_W / 2 + MAG_TAPE_OUT, 420, mz + 40, "strip under the muslin edge", fs=6, font=FONT, bbox=LBL_BG)
+    leader(ax2, 0, -400, 40, -420, "frame edge / ACM", fs=6, font=FONT, bbox=LBL_BG)
+    ax2.text(250, 88, "VIEW B — TOP-LEFT CORNER (PLAN · mm)", ha="center", fontsize=8,
+             fontweight="bold", color=ANNO, **FONT)
+
+    ax_b = fig.add_axes([0.07, 0.11, 0.86, 0.27])
+    ax_b.set_facecolor(BG); ax_b.set_xlim(0, 100); ax_b.set_ylim(0, 100); ax_b.axis("off")
+    notes = [
+        "MUSLIN MAGNETIC MOUNT — SPEC:",
+        f"1. {MAG_N_TOTAL} threaded encased ceramic magnets ({fmt_dia(MAG_D)} × {fmt_mm(MAG_H)}, powder-coated steel case, M6 stud — McMaster 5819K127) at {MAG_SPACING}mm pitch on ALL FOUR muslin edges: {MAG_N_LONG} per top/bottom edge, {MAG_N_SHORT} per side (corners on the top/bottom count), {MAG_INSET}mm in from the muslin edge.",
+        f"2. Magnet-receptive sheet (rubber + iron oxide, 0.76mm, McMaster 1086N12) cut into {fmt_mm(MAG_TAPE_W)} strips and bonded to the ACM under each edge ({MAG_TAPE_LEN/1000:.1f} m), running {MAG_TAPE_OUT}mm outboard of the muslin edge. The strip is rubber-faced and the magnets powder-coated, so no bare metal touches the sensitizer.",
+        "3. Pull requirement: ≥7 N (1.6 lbf) per magnet on the receptive strip through one layer of muslin (report §3.3). The 21 lbf rating is on bare iron in direct contact; pull-test a sample on the strip before buying the full set. A two-arm knob (McMaster 65035K26) on each stud places and lifts the magnet by feel.",
+        f"4. Face-mounted: nothing wraps the frame edge, so the bottom (walkway) edge is held too. Magnet + knob stand {fmt_mm(MAG_H + MAG_KNOB_L)} proud of the muslin, toward the pinhole, inside the frame upstand.",
+    ]
+    draw_notes(ax_b, notes, 10, 96, spacing=10.5, fs=7.5, title_fs=8.5,
+               color=DIM, title_color=ANNO, font=FONT, width=80, wrap=150)
+
+    ax_tb = fig.add_axes([0.04, 0.0, 0.92, 0.06])
+    ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
+    title_block(ax_tb, "SHEET E9 OF E10",
+                drawing_title="MOVEABLE FILM PLANE",
+                subtitle="Muslin magnetic mount — receptive strip + threaded encased ceramic magnets with knobs (section, corner plan, spec)",
+                scale_note="VIEW A 1:1 · VIEW B PLAN · mm",
+                doc_id="TBS-FM01 · Film Plane Mechanism",
+                height=0.75)
+    fig.savefig(f"{DIAGRAMS_DIR}/film-plane-e9.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    plt.close(fig)
+    print(f"  → {DIAGRAMS_DIR}/film-plane-e9.png")
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET F1 — CORNER ASSEMBLY (EXPLODED) + FASTENER SCHEDULE

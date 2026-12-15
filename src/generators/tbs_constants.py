@@ -686,7 +686,7 @@ LT_RIM_RIVET_PITCH = 120  # rim-angle flat-leg → cap rivet pitch (mm; coarser 
 # a structural fix, not a light seal.
 LT_HOUSING_ARC     = 360 - 2 * LT_OPENING_DEG   # 200 — housing material arc (two 100° arcs; two 80° openings)
 LT_HOUSING_RIVET_PITCH   = 150   # housing skin → rivet-ring rivet pitch along each 100° arc (mm)
-LT_HOUSING_RIVETS_PER_ARC = round((LT_HOUSING_ARC / 2 / 360) * math.pi * 2 * LT_HOUSING_R / LT_HOUSING_RIVET_PITCH) + 1  # 6 — end rivets included
+LT_HOUSING_RIVETS_PER_ARC = round((LT_HOUSING_ARC / 2 / 360) * math.pi * 2 * LT_HOUSING_R / LT_HOUSING_RIVET_PITCH) + 1  # 6 per arc; set half a pitch in from each mullion → 116.3mm developed (allowed deviation from the nominal 150)
 LT_HOUSING_RIVET_N = 2 * LT_HOUSING_RIVETS_PER_ARC   # 12 per top/bottom edge (24 total)
 # ── Running-gap light-seal WIPER (2026-08-24) — nylon strip brushes on the ROTATING drum.
 # Vertical brush strips on the drum OD, bristles wiping the FIXED housing bore.

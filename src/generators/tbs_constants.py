@@ -584,12 +584,14 @@ LT_STAY_SLEEVE_ID = 22.2   # mm — 1/4in wall (SF ≥2 on the M16 preload at mi
 # Panel-side receiver: a welded steel eye lug on the swinging frame's left 2×2×0.120 RHS stile
 # — the turnbuckle jaw clevis-pins to it (the mate of the wall anchor above). Shared by the 3D
 # frame_hooks() and hingepanel Sheet 17.
-LT_STAY_LUG_T    = 12   # lug plate thickness (mm)
-LT_STAY_LUG_PROJ = 70   # lug projection from the stile face (mm)
+LT_STAY_LUG_T    = 10   # lug plate thickness (mm): + two 1/4in spacer washers = 22.7mm in the 23.8mm (0.938in) jaw
+LT_STAY_LUG_PROJ = 80   # lug projection from the stile face (mm): the jaw ears (~18mm behind the pin) clear the root weld
 LT_STAY_LUG_H    = 60   # lug height along the stile (mm)
 LT_STAY_LUG_HOLE = 17   # clevis-pin hole Ø (mm) — clears the 5/8in (15.9mm) turnbuckle jaw pin (3001T514/714)
-LT_STAY_LUG_EDGE = 25   # pin-hole center inset from the projecting tip (mm) — ~1× hole-Ø of
-                        # material past the bore, so the loaded eye can't tear out; centered in LT_STAY_LUG_H
+LT_STAY_LUG_EDGE = 38   # pin-hole center inset from the projecting tip (mm): AISC D5.2 a ≥ 1.33·b_e (29.5 ≥ 28.6mm);
+                        # inside the 46.8mm jaw throat; centered in LT_STAY_LUG_H
+LT_STAY_LUG_SKEW = 28   # deg the lug is turned about the stile axis off the face normal, toward the near wall, so the
+                        # plate lies in the stay line in the transport pose (3D asserts the stay is within 1° of it)
 # Wall-anchor stay EYE: a 304 stainless plate welded edge-on to the CENTER of the inside anchor plate,
 # lying HORIZONTAL (thin in Z) so the jaw pin stands vertical and the stay's ~4° plan angle (anchor X
 # clamped clear of the EP) swings freely about it. Sized to the 3001T514/714 jaw (5/8in pin, 0.938in

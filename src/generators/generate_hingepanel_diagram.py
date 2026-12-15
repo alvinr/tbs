@@ -2924,7 +2924,7 @@ def sheet16():
 #   and the stay locations. The lug + anchor plates are dimensioned on Sheet 18.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet17():
-    from tbs_constants import (LT_STAY_PLATE_T, LT_STAY_LUG_H, LT_STAY_LUG_HOLE,
+    from tbs_constants import (LT_STAY_PLATE_T, LT_STAY_LUG_H, LT_STAY_LUG_HOLE, LT_STAY_LUG_T,
                                LT_STAY_Z, PANEL_FLOOR_GAP, BRACE_Z_TOP)
     fig, ax = plt.subplots(figsize=(13, 9.5))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
@@ -3001,7 +3001,7 @@ def sheet17():
     draw_notes(ax, [
         "TRANSPORT LOCK — SPEC:",
         f"1. Two stays (top Z{LT_STAY_Z[1]}, bottom Z{LT_STAY_Z[0]} AFF — located in Detail B), each a couple: swing-stile lug ↔ 3/4in jaw-jaw turnbuckle ↔ near-wall anchor.",
-        f"2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with 3001T514 (RH) + 3001T714 (LH) jaw ends in place of its stub studs, 2995T902 jam nuts; both jaws pin (5/8in) through the {fmt_dia(LT_STAY_LUG_HOLE)} holes in the panel lug and the wall-anchor eye (pin vertical), 1/4in spacer washers each side of the 12mm lug and the 3/8in eye. Spans ~27–39in pin to pin (the stay is ~35in).",
+        f"2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with 3001T514 (RH) + 3001T714 (LH) jaw ends in place of its stub studs, 2995T902 jam nuts; both jaws pin (5/8in) through the {fmt_dia(LT_STAY_LUG_HOLE)} holes in the panel lug (pin horizontal) and the wall-anchor eye (pin vertical), 1/4in spacer washers each side of the {fmt_mm(LT_STAY_LUG_T)} lug and the 3/8in eye. Spans ~27–39in pin to pin (the stay is ~35in).",
         "3. Panel receiver lug, near-wall anchor plates + stay eye, through-bolts + crush sleeves: SHEET 18.",
         "4. ENGAGE the stays only after the panel is swung + latched at the transport angle; RELEASE both before swinging back.",
     ], 15, -52, spacing=9, fs=6.4, title_fs=7.2, color=C_OUT, title_color=C_OUT, width=440, wrap=150, border_color=C_DIM, font=FONT)
@@ -3027,7 +3027,7 @@ def sheet18():
                                PIVOT_PLATE_BOLT_DY, FLOOR_SUBPLATE_WALL_GAP,
                                LT_STAY_PLATE_HW, LT_STAY_PLATE_T, LT_STAY_BOLT_OFF,
                                LT_STAY_BOLT_D, LT_STAY_LUG_T, LT_STAY_LUG_PROJ,
-                               LT_STAY_LUG_H, LT_STAY_LUG_HOLE, LT_STAY_LUG_EDGE,
+                               LT_STAY_LUG_H, LT_STAY_LUG_HOLE, LT_STAY_LUG_EDGE, LT_STAY_LUG_SKEW,
                                LT_STAY_BOLT_L, LT_STAY_SLEEVE_OD, LT_STAY_SLEEVE_ID, WALL_SLEEVE_L,
                                LT_STAY_EYE_T, LT_STAY_EYE_W, LT_STAY_EYE_HOLE, LT_STAY_EYE_PIN,
                                LT_STAY_EYE_TIP, LT_STAY_EYE_L, LT_STAY_EYE_WELD)
@@ -3100,14 +3100,26 @@ def sheet18():
     leader(ax, (hcx - LT_STAY_LUG_HOLE / 2 * 0.7, hcz + LT_STAY_LUG_HOLE / 2 * 0.7), (lug_x + lp + 44, lug_z + lh + 60),
            f"{fmt_dia(LT_STAY_LUG_HOLE)} THRU (5/8in jaw pin)", col=C_OUT, fs=6.2, ha="center")
     leader(ax, (lug_x + 3, lug_z + lh - 3), (lug_x - 14, lug_z + lh + 42), "6mm fillet weld,\nall round to the stile", col=C_OUT, fs=6.2, ha="right")
-    # edge view (looking down the stile): lug thickness
+    # edge view (looking down the stile): lug thickness + the skew that lays it in the stay line
     ez = -70
     ax.text(sx0 + 70, ez + 46, "EDGE VIEW (from above)", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
     ax.add_patch(Rectangle((sx0, ez - sw / 2), sw, sw, fc="none", ec=C_OUT, lw=1.0, hatch="///", zorder=4))
     ax.add_patch(Rectangle((sx0 + 3, ez - sw / 2 + 3), sw - 6, sw - 6, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
-    ax.add_patch(Rectangle((lug_x, ez - lt / 2), lp, lt, **ln))
-    ax.plot([hcx, hcx], [ez - lt / 2 - 6, ez + lt / 2 + 6], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
-    leader(ax, (lug_x + lp - 8, ez - lt / 2), (lug_x + lp + 34, ez - 30), f"{fmt_mm(lt)} THK", col=C_OUT, fs=6.2, ha="left")
+    _sk = math.radians(LT_STAY_LUG_SKEW)
+    dx_, dy_, nx_, ny_ = math.cos(_sk), -math.sin(_sk), math.sin(_sk), math.cos(_sk)
+    _root = [(lug_x, ez + k * (lt / 2) / math.cos(_sk)) for k in (1, -1)]          # root cut to the stile face
+    _tip = [(lug_x + dx_ * lp + k * nx_ * lt / 2, ez + dy_ * lp + k * ny_ * lt / 2) for k in (-1, 1)]
+    ax.add_patch(Polygon([_root[1], _tip[0], _tip[1], _root[0]], closed=True, **ln))
+    _hx, _hy = lug_x + dx_ * (lp - LT_STAY_LUG_EDGE), ez + dy_ * (lp - LT_STAY_LUG_EDGE)
+    ax.plot([_hx - nx_ * (lt / 2 + 6), _hx + nx_ * (lt / 2 + 6)], [_hy - ny_ * (lt / 2 + 6), _hy + ny_ * (lt / 2 + 6)],
+            color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
+    ax.plot([lug_x, lug_x + lp + 10], [ez, ez], color=C_DIM, lw=0.5, ls=(0, (4, 3)), zorder=3)          # face normal
+    ax.plot([lug_x, lug_x + dx_ * (lp + 18)], [ez, ez + dy_ * (lp + 18)], color=C_DIM, lw=0.5, ls=(0, (4, 3)), zorder=3)
+    ax.add_patch(Arc((lug_x, ez), 2 * (lp + 4), 2 * (lp + 4), theta1=-LT_STAY_LUG_SKEW, theta2=0, color=C_DIM, lw=0.6, zorder=6))
+    ax.text(lug_x + (lp + 9) * math.cos(_sk / 2), ez - (lp + 9) * math.sin(_sk / 2), f"{LT_STAY_LUG_SKEW}°",
+            ha="left", va="center", fontsize=6.2, color=C_DIM, **FONT)
+    leader(ax, (_tip[1][0] - 6 * dx_, _tip[1][1] - 6 * dy_), (lug_x + lp + 34, ez + 26), f"{fmt_mm(lt)} THK", col=C_OUT, fs=6.2, ha="left")
+    ax.text(lug_x + dx_ * (lp + 20), ez + dy_ * (lp + 20) - 6, "stay line\n(toward the near wall)", ha="center", va="top", fontsize=5.8, color=C_DIM, **FONT)
     ax.text(sx0 + sw / 2, ez - sw / 2 - 12, "stile", ha="center", fontsize=5.8, color=C_DIM, **FONT)
 
     # ═══ DETAIL C — near-wall anchor plate (front view + edge view) ═══
@@ -3192,9 +3204,9 @@ def sheet18():
         "PLATE NOTES:",
         "1. Material A36 mild steel (Detail D: 304 stainless); break all edges; prime + matte-black paint after welding.",
         f"2. Detail A: post fillet-welded all round, centered on the plate; 4× M12 Gr.8.8 down into the tapped bosses on the left floor-anchor sub-plate (Walkway Report §5.2). The post axis is {fmt_mm(C_WID - PIVOT_YD)} off the far wall, so the plate is rectangular. The roof mount plate (Sheet 10) bolts to the roof rail.",
-        f"3. Detail B: {fmt_mm(lt)} steel eye lug, {fmt_dia(LT_STAY_LUG_HOLE)} pin hole for the 3/4in jaw-jaw turnbuckle (5/8in pin), 6mm fillet weld all round to the left 2×2×0.120in RHS stile at the two stay heights (Sheet 17 Detail B).",
+        f"3. Detail B: {fmt_mm(lt)} steel eye lug, {fmt_dia(LT_STAY_LUG_HOLE)} pin hole for the 3/4in jaw-jaw turnbuckle (5/8in pin), turned {LT_STAY_LUG_SKEW}° off the stile face normal toward the near wall so it lies in the stay line in the transport pose (root cut to the face angle; the acute side stays above the 60° fillet limit), 6mm fillet weld all round to the left 2×2×0.120in RHS stile at the two stay heights (Sheet 17 Detail B). Side view is the lug's true shape.",
         f"4. Detail C: plate pair clamps the near wall with 4× M16×{LT_STAY_BOLT_L} Gr.8.8, 225 N·m. Each bolt carries a CRUSH SLEEVE ({fmt_in(LT_STAY_SLEEVE_OD)} OD × {fmt_in((LT_STAY_SLEEVE_OD - LT_STAY_SLEEVE_ID) / 2)} wall DOM, L≈{fmt_mm(WALL_SLEEVE_L)}, cut to the measured corrugation hollow) so the preload cannot fold the single wall sheet. The stay eye (Detail D) welds to the inside plate at its center.",
-        f"5. Detail D: {fmt_stock(LT_STAY_EYE_T)} 304 eye, profiled; {fmt_mm(LT_STAY_EYE_WELD)} fillet all round its root onto the inside plate center (ER309L, 304 to A36), standing HORIZONTAL so the 5/8in jaw pin is vertical and the stay's few-degree plan angle swings free. Two 1/4in spacer washers fill the 0.938in jaw. Checked to AISC 360-16 §D5/§J7 (304 annealed, Fy 205 / Fu 515 MPa): pin bearing 56 kN governs (tension rupture 172 kN, shear rupture 185 kN, root weld 163 kN) — SF 37 on the 1.5 kN transport stay load, and its ASD allowable (28 kN) exceeds the 23 kN turnbuckle rating (hingepanel report §5.2).",
+        f"5. Detail D: {fmt_stock(LT_STAY_EYE_T)} 304 eye, profiled; {fmt_mm(LT_STAY_EYE_WELD)} fillet all round its root onto the inside plate center (ER309L, 304 to A36), standing HORIZONTAL so the 5/8in jaw pin is vertical and the stay's few-degree plan angle swings free. Two 1/4in spacer washers fill the 0.938in jaw. Checked to AISC 360-16 §D5/§J7 (304 annealed, Fy 205 / Fu 515 MPa): pin bearing 56 kN governs (tension rupture 172 kN, shear rupture 185 kN, root weld 163 kN) — SF 37 with the whole 1.5 kN transport load on one stay (an evenly tensioned pair shares it, 0.74 kN each), and its ASD allowable (28 kN) exceeds the 23 kN turnbuckle rating (hingepanel report §5.2).",
     ], 40, -290, spacing=11, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=1000, wrap=190, border_color=C_DIM, font=FONT)
 
     title_block(ax, "SHEET 18 OF 18",

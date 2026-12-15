@@ -775,7 +775,7 @@ def drum_frame():
 
 from tbs_constants import (LT_STAY_LUG_T as LUG_T, LT_STAY_LUG_PROJ as LUG_PROJ,
                            LT_STAY_LUG_H as LUG_H, LT_STAY_LUG_HOLE as LUG_HOLE,
-                           LT_STAY_LUG_EDGE as LUG_EDGE)
+                           LT_STAY_LUG_EDGE as LUG_EDGE, LT_STAY_LUG_SKEW as LUG_SKEW)
 STILE_RHS = 50.8                                    # 2×2×0.120in free-edge stile (report §5.2)
 
 
@@ -790,12 +790,21 @@ def frame_hooks():
     p = [ruby_box("Leaf free-edge stile (2×2×0.120 RHS)", 0, by - STILE_RHS / 2, PANEL_FLOOR_GAP_SIDE,
                   STILE_RHS, STILE_RHS, PANEL_Z_TOP - PANEL_FLOOR_GAP_SIDE, color=C_STEEL)]
     for z in STAY_Z:
-        # eye lug: welded to the X=0 outboard face, projecting −X toward the door opening; the
-        # plate stands in the X-Z plane (thin in Yd), Ø17 pin hole set LUG_EDGE off the outboard tip.
+        # eye lug: welded to the X=0 outboard face, projecting −X toward the door opening and turned
+        # LUG_SKEW about the stile axis (toward −Yd, the near wall) so it lies in the stay line; Ø17 pin
+        # hole set LUG_EDGE off the outboard tip.
         p.append(ruby_box("Stay lug (frame)", -LUG_PROJ, by - LUG_T / 2, z - LUG_H / 2,
                           LUG_PROJ, LUG_T, LUG_H, color=C_STEEL,
                           holes=[(-LUG_PROJ + LUG_EDGE, z, LUG_HOLE / 2)], hole_axis="y"))
+        p.append(f"  ents.grep(Sketchup::Group)[-1].transform!(Geom::Transformation.rotation("
+                 f"[0, {draw.mm(by)}, 0], [0, 0, 1], {LUG_SKEW}.degrees))")
     return '\n'.join(p)
+
+
+def _lug_pin_local():
+    """The lug's pin-hole center (X, Yd) in the leaf's closed-pose coords (skewed lug)."""
+    r, a = LUG_PROJ - LUG_EDGE, math.radians(180 + LUG_SKEW)
+    return r * math.cos(a), LOCK_BOLT[1] + r * math.sin(a)
 
 
 # Permanent bolted wall anchors for the transport stays (top+bottom): the near wall can't
@@ -808,7 +817,7 @@ from tbs_constants import (LT_STAY_PLATE_HW as PLATE_HW, LT_STAY_PLATE_T as PLAT
 # Wall-anchor X: inboard of the hook's transport X, but CLAMPED so the plate right edge
 # clears the electrical panel (EP) on the same pinhole wall — the relocated top stay
 # (hooks on the perimeter stile) would otherwise overlap the EP left edge by a few mm.
-# The small resulting rod angle (~1°) the turnbuckle stay absorbs. Shared by stay_rods().
+# The resulting ~4° plan angle the skewed panel lug (LT_STAY_LUG_SKEW) follows. Shared by stay_rods().
 _EP_BACKING_L = ov.EP_X - 12   # EP plywood BACKING left edge (overhangs the battery column 12mm; = _ply_x0 in generate_electrical_model)
 ANCHOR_X = min(SOCKET[0], _EP_BACKING_L - 30 - PLATE_HW)   # plate right edge ≤ 1787 → 30mm clear of the backing (1817), not just EP_X (1829)
 
@@ -873,7 +882,10 @@ def _ruby_rod(name, p0, p1, radius, color, alpha=1.0, n=16):
 
 def stay_rods():
     ex, ey = ANCHOR_X, PLATE_T + EYE_PIN              # wall-eye pin, clamped X to clear the EP
-    LHx, LHy = _rot_pt(-LUG_PROJ + LUG_EDGE, LOCK_BOLT[1], LOCK)   # LUG pin hole in the TRANSPORT pose
+    LHx, LHy = _rot_pt(*_lug_pin_local(), LOCK)       # LUG pin hole in the TRANSPORT pose
+    lug_dir = 180 + LUG_SKEW + LOCK                   # the lug's projection direction (world plan deg)
+    stay_dir = math.degrees(math.atan2(ey - LHy, ex - LHx))
+    assert abs((lug_dir - stay_dir + 180) % 360 - 180) < 1, f"stay {stay_dir:.1f}° vs lug {lug_dir}°: re-set LT_STAY_LUG_SKEW"
     cR, cT = "#8A8A92", "#6A6A72"                     # rod / turnbuckle barrel
     TURN_L = 362                                       # 2996T533 body, 14-1/4in
     p = []

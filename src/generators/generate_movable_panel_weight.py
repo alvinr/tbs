@@ -170,7 +170,7 @@ def summary(rows):
     # Post held at floor AND roof (fixed-fixed, the stiffer case for the floor end): the hub's two
     # bushings put an opposing force pair F = M / bushing spacing on it; superpose the end reactions.
     L = k.C_HGT - k.FLOOR_PLATE_T
-    zb = [z + 55 / 2 - k.FLOOR_PLATE_T for z in k.PIVOT_BUSH_Z]          # 55mm bushing width
+    zb = [z + k.PIVOT_BUSH_L / 2 - k.FLOOR_PLATE_T for z in k.PIVOT_BUSH_Z]   # bushing centers
     F = moment_knm * 1e6 / (zb[1] - zb[0])                              # N
     base_m = base_v = 0.0
     for P, a in ((F, zb[0]), (-F, zb[1])):

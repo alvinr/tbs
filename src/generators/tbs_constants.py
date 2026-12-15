@@ -1876,13 +1876,16 @@ PIVOT_PLATE_D  = 140    # Yd (mm) — wall-side edge at PIVOT_YD + 70 = 2357
 PIVOT_PLATE_T  = 20
 PIVOT_PLATE_BOLT_DX = 60   # 4× M12 at ±60 X / ±45 Yd (120×90 pattern; edge 25 / 25mm); head clears the Ø89 post by ~5mm
 PIVOT_PLATE_BOLT_DY = 45
-PIVOT_BUSH_Z   = (220, 2050)   # bottom / top iglide journal-bushing Z (mm) — the hub's overturning couple
-PIVOT_HUB_OD   = 116    # moving hub tube OD (mm) — rides the Ø89 post on the iglide bushings
+PIVOT_HUB_Z    = (180, 2050)   # moving hub tube bottom / top Z (mm)
+PIVOT_BUSH_L   = 100           # iglide JFM-9095-100 flange bushing: Ø90 bore × Ø95 OD × Ø103 flange × 100 long (eng-specs/JFM-9095-100.pdf), pressed INSIDE the hub
+PIVOT_BUSH_OD  = 95
+PIVOT_BUSH_Z   = (PIVOT_HUB_Z[0], PIVOT_HUB_Z[1] - PIVOT_BUSH_L)   # bottom Z of the bottom / top bushing — one at each hub end (flange on the end face); their spacing is the hub's overturning couple
+PIVOT_HUB_OD   = 112    # moving hub tube OD (mm, machined) — rides the Ø89 post on the iglide bushings; Ø112 keeps 10mm to the left rail stub's web (8.5mm wall over the Ø95 bushing bore)
 PANEL_Z_TOP    = 2300   # swing-panel top edge Z (mm)
 HP_STILE_X0    = 0      # leaf pivot-edge stile (2×2 RHS) X: flush with the door plane, so the far bay-wall beams butt it full-face
 HP_STILE_Z0    = 282    # stile bottom = the leaf's bottom edge (PANEL_FLOOR_GAP_SIDE, level with the bay-wall bottom beam): clears the walkway foot plates in the swing
 HP_STILE_W     = 50     # stile section (mm, 2×2 RHS nominal); also the hinge-bracket width (Yd), on the near side of the pivot line
-HP_HINGE_BRKT_ZS = (300, 1180, 1970)   # hinge-bracket bottom Z (mm), stile → hub — all on the hub tube (Z180–PIVOT_BUSH_Z[1] 2050), clear of the bearings
+HP_HINGE_BRKT_ZS = (300, 1180, 1970)   # hinge-bracket bottom Z (mm), stile → hub — all on the hub tube (PIVOT_HUB_Z 180–2050)
 HP_HINGE_BRKT_H  = 70   # hinge-bracket height (mm)
 HP_HINGE_BRKT_L  = PIVOT_X - (HP_STILE_X0 + HP_STILE_W) - PIVOT_HUB_OD / 2   # 67 — stile face → hub OD on the pivot line; the end is saddle-cut to the tube
 assert PIVOT_YD + PIVOT_PLATE_D / 2 <= C_WID - FLOOR_SUBPLATE_WALL_GAP

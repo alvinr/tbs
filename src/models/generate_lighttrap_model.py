@@ -663,15 +663,15 @@ def pivot_link():
     """MOVING hub riding the fixed post: thrust bearing (assembly weight ~330 kg) +
     top/bottom radial bearings (react the overturning couple) + 3 hinge brackets tying
     the hub to the panel. Swings with the frame."""
-    from tbs_constants import PIVOT_BUSH_Z
-    zb, zt = PIVOT_BUSH_Z
+    from tbs_constants import PIVOT_BUSH_Z, PIVOT_BUSH_L, PIVOT_BUSH_OD, PIVOT_HUB_Z, PIVOT_HUB_OD
+    h0, h1 = PIVOT_HUB_Z
     cbear = "#5A5AA0"
     p = [
-        ruby_cylinder("Hub tube", PIVOT_X, PIVOT_YD, 180, 58, zt - 180, color=C_STEEL, alpha=0.4, axis="z"),
-        ruby_cylinder("Hub thrust bearing", PIVOT_X, PIVOT_YD, 155, 70, 25, color=cbear, axis="z"),
-        ruby_cylinder("Hub radial bearing (bottom)", PIVOT_X, PIVOT_YD, zb, 60, 55, color=cbear, axis="z"),
-        ruby_cylinder("Hub radial bearing (top)", PIVOT_X, PIVOT_YD, zt, 60, 55, color=cbear, axis="z"),
+        ruby_cylinder("Hub tube", PIVOT_X, PIVOT_YD, h0, PIVOT_HUB_OD / 2, h1 - h0, color=C_STEEL, alpha=0.4, axis="z"),
+        ruby_cylinder("Hub thrust bearing 51118", PIVOT_X, PIVOT_YD, h0 - 22, 60, 22, color=cbear, axis="z"),     # Ø120 × 22, under the hub
     ]
+    for nm, zb in zip(("bottom", "top"), PIVOT_BUSH_Z):      # iglide flange bushings pressed INSIDE the hub, one at each end
+        p.append(ruby_cylinder(f"Hub iglide bushing ({nm})", PIVOT_X, PIVOT_YD, zb, PIVOT_BUSH_OD / 2, PIVOT_BUSH_L, color=cbear, axis="z"))
     # brackets the width of the leaf pivot-edge stile (Yd PIVOT_YD−W..PIVOT_YD), from its inboard face to the hub
     # tube, the hub end saddle-cut to the tube's OD (Sheet 14) — welded to both.
     from tbs_constants import HP_STILE_X0, HP_STILE_W, HP_HINGE_BRKT_ZS, HP_HINGE_BRKT_H, PIVOT_HUB_OD

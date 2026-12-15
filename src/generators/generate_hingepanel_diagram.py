@@ -2033,11 +2033,11 @@ def sheet9(): _frame_ga(mirror=True)    # Sheet 9 — steel frame GA, exterior m
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet10():
     from tbs_constants import (PIVOT_PLATE_W, PIVOT_PLATE_D, PIVOT_PLATE_T, PIVOT_PLATE_BOLT_DX,
-                               PIVOT_BUSH_Z, FLOOR_PLATE_T, PIVOT_X, PIVOT_HUB_OD, HP_STILE_X0, HP_STILE_W,
+                               PIVOT_BUSH_Z, FLOOR_PLATE_T, PIVOT_X, PIVOT_HUB_OD, HP_STILE_X0, HP_STILE_W, PIVOT_HUB_Z, PIVOT_BUSH_L, PIVOT_BUSH_OD,
                                HP_HINGE_BRKT_ZS, HP_HINGE_BRKT_H, HP_HINGE_BRKT_L, PANEL_Z_TOP, HP_STILE_Z0)
     R = PIVOT_POST_OD / 2                   # 44.5 — post radius
     PW, PD, PT, ST = PIVOT_PLATE_W, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T
-    BUSH_H = 55
+    BUSH_H = PIVOT_BUSH_L
     cx = 250                                # post-axis canvas X
     HGT = C_HGT                             # 2388 — floor→roof
     LX = -250                               # left-label column (text center X)
@@ -2071,15 +2071,15 @@ def sheet10():
     ax.add_patch(Rectangle((cx - 60, 130), 120, 22, fc="#5A5AA0", ec=C_OUT, lw=1.1, zorder=6))
     ax.add_patch(Rectangle((cx - 75, 152), 150, 25, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=6))
     leader(ax, (cx - 60, 141), (LX, 500), "51118 THRUST BEARING (Ø90×120×22)\ncarries ~330 kg vertical\n— single-direction", col=C_OUT, relpos=(1, 0.5))
-    # moving hub tube (Ø116)
+    # moving hub tube
     for sgn in (-1, 1):
-        ax.add_patch(Rectangle((cx + sgn * R, 180), sgn * 14, PIVOT_BUSH_Z[1] - 180, fc=C_ALUM, ec=C_OUT, lw=1.1, zorder=3))
-    leader(ax, (cx - R - 14, 1150), (LX, 1150), "MOVING HUB TUBE (Ø116)\nswings with the frame", col=C_OUT)
+        ax.add_patch(Rectangle((cx + sgn * PIVOT_BUSH_OD / 2, PIVOT_HUB_Z[0]), sgn * (PIVOT_HUB_OD - PIVOT_BUSH_OD) / 2, PIVOT_HUB_Z[1] - PIVOT_HUB_Z[0], fc=C_ALUM, ec=C_OUT, lw=1.1, zorder=3))
+    leader(ax, (cx - PIVOT_HUB_OD / 2, 1150), (LX, 1150), f"MOVING HUB TUBE ({fmt_dia(PIVOT_HUB_OD)}, machined)\nswings with the frame", col=C_OUT)
     # iglide journal bushings (radial) — react the overturning couple
     for z in PIVOT_BUSH_Z:
         for sgn in (-1, 1):
-            ax.add_patch(Rectangle((cx + sgn * R, z), sgn * 14, BUSH_H, fc="#C08040", ec=C_OUT, lw=1.0, zorder=6))
-    leader(ax, (cx - R - 14, 2030), (LX, 2020), "iglide J journal bushing (×2,\ntop + bottom) JFM-9095-100\n— radial + overturning couple", col=C_OUT)
+            ax.add_patch(Rectangle((cx + sgn * R, z), sgn * (PIVOT_BUSH_OD / 2 - R), BUSH_H, fc="#C08040", ec=C_OUT, lw=1.0, zorder=6))   # between the post + the hub bore
+    leader(ax, (cx - PIVOT_BUSH_OD / 2, PIVOT_BUSH_Z[1] + BUSH_H / 2), (LX, 2020), f"iglide J flange bushing (×2, one at each\nhub end) JFM-9095-100 — {fmt_dia(PIVOT_BUSH_OD)} OD × {fmt_mm(PIVOT_BUSH_L)},\npressed into the hub; radial + overturning couple", col=C_OUT)
     # 3 frame→hub hinge brackets (on the +X side, toward the frame) + the leaf pivot-edge stile they weld to
     _sx = cx + PIVOT_X - HP_STILE_X0 - HP_STILE_W                 # stile inboard face (true distance from the axis)
     for z in HP_HINGE_BRKT_ZS:
@@ -2091,8 +2091,8 @@ def sheet10():
     draw_dim_v(ax, cx - 180, 0, HGT, f"{fmt_mm(HGT)} floor→roof", offset=16, fs=6.6, font=FONT)
     # diameters (dim_h) + component lengths (dim_v) on the pivot post
     draw_dim_h(ax, cx - R, cx + R, HGT + 60, f"{fmt_dia(PIVOT_POST_OD)} CHS post", offset=14, fs=6.4, font=FONT)
-    draw_dim_h(ax, cx - R - 14, cx + R + 14, 1000, "Ø116mm hub tube", offset=14, fs=6.2, font=FONT)  # plate size is dimensioned on Sheet 18
-    draw_dim_v(ax, cx + 300, 180, PIVOT_BUSH_Z[1], f"{fmt_mm(PIVOT_BUSH_Z[1] - 180)} hub tube", offset=16, fs=6.2, font=FONT, right=True)
+    draw_dim_h(ax, cx - PIVOT_HUB_OD / 2, cx + PIVOT_HUB_OD / 2, 1000, f"{fmt_dia(PIVOT_HUB_OD)} hub tube", offset=14, fs=6.2, font=FONT)  # plate size is dimensioned on Sheet 18
+    draw_dim_v(ax, cx + 300, PIVOT_HUB_Z[0], PIVOT_HUB_Z[1], f"{fmt_mm(PIVOT_HUB_Z[1] - PIVOT_HUB_Z[0])} hub tube", offset=16, fs=6.2, font=FONT, right=True)
     _bc = [z + BUSH_H / 2 for z in PIVOT_BUSH_Z]
     draw_dim_v(ax, cx + 240, _bc[0], _bc[1], f"{fmt_mm(_bc[1] - _bc[0])} bushing ctrs", offset=16, fs=6.0, font=FONT, right=True)
     # dim_v — the 3 hinge-bracket (leaf) connection heights, ordinate from the floor (Z0)

@@ -1018,9 +1018,10 @@ def main():
     label_hits = labels_pass()
     elec_hits = electrical_pass()
     cant_hits = cantilever_pass()
+    fpw_hits = film_walkway_pass()
     cable_hits = cable_pass()
     span_hits = span_pass()
-    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits or cable_hits
+    return 1 if (hits or worst or corners or plate_hits or valve_hits or label_hits or elec_hits or cant_hits or fpw_hits or cable_hits
                  or span_hits) else 0
 
 
@@ -1278,6 +1279,42 @@ def cantilever_pass(bite=0.5):
     print(f"parts inside a walkway cantilever={len(out)}")
     for cn, on, o in out:
         print(f"  CANT  {cn:44.44s}\n    x  PART  {on:44.44s}  overlap {o:.0f}mm")
+    return out
+
+
+_FP_CORNER_TAG = re.compile(r" (BL|BR|TL|TR)( |$|\d)")
+_FP_FIXED = re.compile(r"^(FP |Rail far flange|Rail joint|Saddle|Seat |U-rail|Bridge )")   # wall/rail-fixed — don't travel
+_WALKWAY_PART = re.compile(r"^(Walkway |Right walkway|RWk )")
+
+
+def film_walkway_pass(bite=0.5):
+    """Every film-plane part that rides the depth rails, SWEPT over the whole focus travel (Y FP_Y_MIN…FP_Y), against
+    the walkway decks and structure. The model shows one parked focus position, so a carriage part that dips into a
+    deck anywhere along its travel was invisible to every other pass (the BL carriage plate × left lift-out grating,
+    2026-12-14). Each candidate is confirmed by sampling the swept box inside the walkway solid (a notch clears it)."""
+    from tbs_constants import FP_Y_MIN, FP_Y
+    from generate_film_plane_mechanism_model import FP_Y_PARK
+    d = json.loads(send_ruby(LABEL_RUBY))
+    lo, hi = FP_Y_PARK - FP_Y_MIN, FP_Y - FP_Y_PARK
+    moving = [(n, [b[0], b[1] - lo, b[2], b[3], b[4] + hi, b[5]]) for n, b in d["g"]
+              if _FP_CORNER_TAG.search(n) and not _FP_FIXED.search(n) and "(Movement " not in n
+              and not any(k in n.lower() for k in _NONSOLID_KEYS)]
+    walk = [(n, b) for n, b in d["g"] if _WALKWAY_PART.search(n) and not is_fastener(n)
+            and not any(k in n.lower() for k in _NONSOLID_KEYS)]
+    cands = {}
+    for fn, fb in moving:
+        for wn, wb in walk:
+            r = [max(fb[i], wb[i]) for i in range(3)] + [min(fb[i + 3], wb[i + 3]) for i in range(3)]
+            if all(r[i + 3] - r[i] > bite for i in range(3)):
+                k = (re.sub(r" (BL|BR|TL|TR)( .*|$)", r" \1", fn), wn)
+                if k not in cands or (r[5] - r[2]) > cands[k][1][5] - cands[k][1][2]:
+                    cands[k] = (fn, r)
+    keys = list(cands)
+    real = _solid_overlap([[wn, cands[(k, wn)][1], wn, cands[(k, wn)][1]] for k, wn in keys])
+    out = [(k, wn, cands[(k, wn)][1]) for (k, wn), ok in zip(keys, real) if ok]
+    print(f"film-plane parts in a walkway over the focus travel={len(out)}")
+    for k, wn, r in out:
+        print(f"  FP    {k:44.44s}\n    x  WALK  {wn:44.44s}  {r[5] - r[2]:.0f}mm deep at Y{r[1]:.0f}-{r[4]:.0f}")
     return out
 
 

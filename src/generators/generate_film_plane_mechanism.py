@@ -1208,7 +1208,7 @@ def section_aa(ax, top=False):
     if not top:
         leader(ax, 23, zk + 1, 80, 74, f"KEEPER roller {fmt_dia(SKATE_KEEPER_OD)} — runs {fmt_mm(SKATE_KEEPER_CLR)} under\nthe top flange = anti-lift\n(shock / reversal)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
-        leader(ax, 41, 12, 72, 5, "LIP on the bottom flange —\nstops X walk-off on swing", ha="left", fs=5.0, color=C_TILT, font=FONT, bbox=LBL_BG)
+        leader(ax, 41, 12, 80, 5, "LIP on the bottom flange —\nstops X walk-off on swing", ha="left", fs=5.0, color=C_TILT, font=FONT, bbox=LBL_BG)
     if not top:
         leader(ax, 57, 2, 80, -12, "M6 flat-head FLUSH in the plate → tapped axle;\nwasher + circlip on the free end (F3)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, 104, -17 if top else 33, 96, 0 if top else 50, "→ cross-slide stack (Z/X)\n→ rod end → film corner", ha="left", fs=5.0, color=DIM, font=FONT, bbox=LBL_BG)
@@ -1505,7 +1505,7 @@ def _stub_carrier(ax):
     draw_dim_v(ax, -W / 2 - 4, yc, yc + FP_ROD_END_CTR_LEN, f"{FP_ROD_END_CTR_LEN}mm ball → shank end", fs=4.4, font=FONT)
     leader(ax, gap + t / 2, W - 10, 30, 64, "clevis U: 36mm ring of\n2×2×0.18in 304 tube, one wall\ncut off (89825K87) — Sheet F12", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, 8, hy0 + FP_HANGER_T + 4, 16, 108, "shank ½-20 through a Ø13 hole;\na jam nut each side", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
-    leader(ax, -FP_CLEVIS_SCREW_X, -6, -48, -26, "2× M6×20 flat-head from the image side (flush) + nyloc", fs=4.6, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
+    leader(ax, -FP_CLEVIS_SCREW_X, -6, -48, -26, "2× M6×20 flat-head from the\nimage side (flush) + nyloc", fs=4.6, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")
     ax.text(-50, 118, "ROD END → CLEVIS + HANGER (plan)", fontsize=6.5, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
 
 

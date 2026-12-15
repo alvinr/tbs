@@ -39,7 +39,7 @@ import tbs_draw as draw                          # shared drawing/material primi
 # metal-cap / rim-angle constants imported directly (ov re-exports the rest); keeps this
 # model self-contained so a lighttrap re-send doesn't force an edit to the plumbing-bearing
 # generate_sketchup_model.py (which would trip the interference-report gate).
-from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_BRG_STANDOFF, LT_BEAM_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, LOUVRE_CUT_W, LOUVRE_CUT_H
+from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_BRG_STANDOFF, LT_BEAM_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, LOUVRE_CUT_W, LOUVRE_CUT_H
 
 # ── pull in shared helpers + constants ───────────────────────────────────────
 ruby_box, ruby_cylinder = draw.ruby_box, draw.ruby_cylinder
@@ -473,8 +473,7 @@ def drum_housing(cx, cy):
                                           gap_deg=360 - (180 - od), color="#1A1A1A", z0=zs))
     # SKIN EXTENSION (2026-09-08) — extend the fixed skin from the beam INNER faces out to
     # their OUTER faces to close the top/bottom gap: top HZT(2167)→top-beam-top(2217),
-    # bottom HZB(180)→bottom-beam-bottom(140). The skin fixes directly to the beams here (no
-    # rim-angle). The two central axle beams pass through the skin at 90° + 270° (mid-arc) so
+    # bottom HZB(180)→bottom-beam-bottom(140). The two central axle beams pass through the skin at 90° + 270° (mid-arc) so
     # the extension is NOTCHED there (~4° half-angle) — the notch shows on the 2D cut sheet.
     NOTCH = 4.0
 
@@ -517,8 +516,20 @@ def drum_housing(cx, cy):
         for tag, zf, zu in (("bot", BEAM_BOT, BEAM_BOT), ("top", BEAM_TOP - T, BEAM_TOP - LEG)):
             parts.append(ruby_box(f"LT Channel support strip ({oc}deg {tag} flat)", xl, CY0, zf, LEG, DY, T, color=C_STEEL))
             parts.append(ruby_box(f"LT Channel support strip ({oc}deg {tag} up)", x_up, CY0, zu, T, DY, LEG, color=C_STEEL))
+    # RIVET RING — rolled 1×1×1/8in steel angle (leg-in, heel on the skin bore), one segment per 100°
+    # arc at each end, welded to the axle beam at mid-arc: the skin's top + bottom rivet rows land on
+    # its upright leg. Top segments hang under the top beam, bottom segments sit on the bottom beam.
+    RL, RT, RR = LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R
+    for tag, zv, zh in (("top", LT_HOUSING_RING_Z_TOP - RL, LT_HOUSING_RING_Z_TOP - RT),
+                        ("bot", LT_HOUSING_RING_Z_BOT, LT_HOUSING_RING_Z_BOT)):
+        for ac in (90, 270):
+            gc, gd = (ac + 180) % 360, 360 - LT_HOUSING_RING_ARC
+            parts.append(draw.ruby_arc_wall(f"LT Housing rivet ring ({tag} {ac}deg, upright leg)", cx, cy, RR, RT, RL,
+                                          gap_center_deg=gc, gap_deg=gd, color=C_STEEL, z0=zv))
+            parts.append(draw.ruby_arc_wall(f"LT Housing rivet ring ({tag} {ac}deg, flat leg)", cx, cy, RR - RT, RL - RT, RT,
+                                          gap_center_deg=gc, gap_deg=gd, color=C_STEEL, z0=zh))
     # (Bearings + axle beams are built in drum_frame(); the housing here is the fixed outer
-    # skin + edge channels + skin extension + channel-support strips.)
+    # skin + edge channels + skin extension + channel-support strips + rivet ring.)
     return '\n'.join(parts)
 
 

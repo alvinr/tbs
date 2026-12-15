@@ -119,6 +119,7 @@ interchangeable ICP-02 Ø80 carrier (SS-302 pinhole board or a Copal/Compur 0/1/
 | Light-lock center X (cargo door end wall) | <!-- BEGIN cdm:DRUM_CX -->-420<!-- END cdm:DRUM_CX -->mm | `DRUM_CX` |
 | Fixed housing outer diameter | <!-- BEGIN cdm:DRUM_D -->800<!-- END cdm:DRUM_D -->mm | `DRUM_D` |
 | Housing radius | 450mm | `DRUM_R` / `LT_HOUSING_R` |
+| Housing rivet ring heel radius (rolled 1×1×1/8in steel angle, 4 segments) | <!-- BEGIN cdm:LT_HOUSING_RING_R -->395<!-- END cdm:LT_HOUSING_RING_R -->mm | `LT_HOUSING_RING_*` |
 | Drum outer radius (rotating) | <!-- BEGIN cdm:LT_DRUM_OR -->379<!-- END cdm:LT_DRUM_OR -->mm | `LT_DRUM_OR` |
 | Opening arc (each) | <!-- BEGIN cdm:LT_OPENING_DEG -->80<!-- END cdm:LT_OPENING_DEG -->° | `LT_OPENING_DEG` |
 | Top Z (walkway-lifted) | <!-- BEGIN cdm:DRUM_H_LT -->2,100<!-- END cdm:DRUM_H_LT -->mm | `DRUM_H_LT` |

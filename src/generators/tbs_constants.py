@@ -680,11 +680,12 @@ LT_RIVET_HOLE  = 3.3      # drill hole Ø (mm) — #30 drill, 0.129–0.133" per
 LT_RIVET_PITCH = 60       # rivet pitch around the cap rim (mm)
 LT_RIVET_N     = round((LT_SHELL_ARC / 360) * math.pi * LT_CAP_OD / LT_RIVET_PITCH)   # ≈ 31 rivets per cap (280° shell arc)
 LT_RIM_RIVET_PITCH = 120  # rim-angle flat-leg → cap rivet pitch (mm; coarser than the shell rivets)
-# ── Housing (outer skin) → FRAME attachment (2026-09-08). The skin extends to the top/bottom
-# beam OUTER faces and blind-rivets directly to them (no rim-angle; opening edges carried by the
-# Al H-mullions). Coarser pitch than the cap rim: a structural fix, not a light seal.
+# ── Housing (outer skin) → FRAME attachment. The skin extends to the top/bottom beam OUTER faces
+# and its top + bottom edge rows blind-rivet to the rolled steel RIVET RING welded to the beams
+# (LT_HOUSING_RING_*; opening edges carried by the Al H-mullions). Coarser pitch than the cap rim:
+# a structural fix, not a light seal.
 LT_HOUSING_ARC     = 360 - 2 * LT_OPENING_DEG   # 200 — housing material arc (two 100° arcs; two 80° openings)
-LT_HOUSING_RIVET_PITCH   = 150   # housing skin → beam rivet pitch along each 100° arc (mm)
+LT_HOUSING_RIVET_PITCH   = 150   # housing skin → rivet-ring rivet pitch along each 100° arc (mm)
 LT_HOUSING_RIVETS_PER_ARC = round((LT_HOUSING_ARC / 2 / 360) * math.pi * 2 * LT_HOUSING_R / LT_HOUSING_RIVET_PITCH) + 1  # 6 — end rivets included
 LT_HOUSING_RIVET_N = 2 * LT_HOUSING_RIVETS_PER_ARC   # 12 per top/bottom edge (24 total)
 # ── Running-gap light-seal WIPER (2026-08-24) — nylon strip brushes on the ROTATING drum.
@@ -813,7 +814,7 @@ LT_LBRG_Z0       = PANEL_FLOOR_GAP - 25                  # 192 — lower-bearing
 LT_BBEAM_Z1      = LT_LBRG_Z0 - LT_BRG_PLATE_T           # 180 — bottom-beam top (the mount plate sits on it, up to LT_LBRG_Z0)
 LT_CAGE_BOT      = LT_BBEAM_Z1 - LT_BBEAM_H              # bottom-beam bottom Z (40mm beam → 25mm post clr)
 # Fixed housing (outer light-seal skin) spans BEAM-TO-BEAM (top-beam under face → bottom-beam top
-# face): it laps + rivets to rim-angle on the two beams (which cross it) and skirts the hub gaps.
+# face): it rivets to the rolled rivet ring on the two beams (LT_HOUSING_RING_*) and skirts the hub gaps.
 LT_HOUSING_Z_BOT = LT_BBEAM_Z1                  # 180 — bottom-beam top face (housing bottom)
 LT_HOUSING_Z_TOP = LT_TBEAM_Z0                  # 2167 — top-beam under face (housing top)
 # Housing OPENING-EDGE stiffener (2026-08-23; RIVET-ONLY 2026-09-08) — replaces the steel
@@ -839,6 +840,27 @@ LT_EDGE_CHAN_LEG = LT_HBAR_LEG
 # a member (they'd otherwise float). Sourced: Metals Depot 1"×1"×1/8" 6061-T6 Al equal-leg angle.
 LT_STRIP_LEG = 25.4  # angle leg (mm) — 1" (Metals Depot 1×1×1/8 6061-T6 Al equal-leg angle)
 LT_STRIP_T   = 3.2   # angle thickness (mm) — 1/8"
+
+# Housing RIVET RING (2026-12-15) — the skin's top + bottom rivet rows land on a rolled steel angle
+# behind the skin. The axle beams meet the housing only at 90°/270° (mid-arc, where the skin is
+# notched round them), so without it the arc rivets would grip nothing. One rolled segment per 100°
+# arc per end (LT_HOUSING_RING_N): 1×1×1/8in A36 equal-leg angle rolled LEG-IN, heel on the skin
+# bore; the top segments hang under the top axle beam, the bottom segments sit on the bottom beam,
+# each fillet-welded to its beam at mid-arc. Segment ends stop short of the H-mullion inner flanges.
+# Rivet grip = skin + leg = 8.2mm, inside the 97525A435 grip (7.9–9.5mm).
+LT_HOUSING_RING_LEG = 25.4    # 1in leg
+LT_HOUSING_RING_T   = 3.18    # 1/8in wall
+LT_HOUSING_RING_R   = LT_HOUSING_R - LT_HOUSING_T   # 395 — heel radius = skin bore
+LT_HOUSING_RING_END_CLR = 5   # segment end → H-mullion inner flange edge (tangential)
+LT_HOUSING_RING_ARC = LT_HOUSING_ARC / 2 - 2 * math.degrees((LT_HBAR_LEG + LT_HOUSING_RING_END_CLR) / LT_HOUSING_RING_R)  # 93.3° per segment
+LT_HOUSING_RING_N   = 4       # 2 arcs × (top + bottom)
+LT_HOUSING_RING_SEG_L = math.radians(LT_HOUSING_RING_ARC) * LT_HOUSING_RING_R   # 643 — segment length on the heel
+LT_HOUSING_RING_WELD = 3      # fillet leg: horizontal leg → beam underside/top, both beam sides + the toe
+LT_HOUSING_RING_Z_TOP = LT_TBEAM_Z0   # 2167 — top segments' top face (on the top-beam underside)
+LT_HOUSING_RING_Z_BOT = LT_BBEAM_Z1   # 180 — bottom segments' bottom face (on the bottom-beam top)
+LT_HOUSING_RIVET_DZ = (LT_HOUSING_RING_T + LT_HOUSING_RING_LEG) / 2   # 14.3 — rivet row off the beam face (center of the leg flat)
+LT_HOUSING_RIVET_Z_TOP = LT_HOUSING_RING_Z_TOP - LT_HOUSING_RIVET_DZ   # 2152.7
+LT_HOUSING_RIVET_Z_BOT = LT_HOUSING_RING_Z_BOT + LT_HOUSING_RIVET_DZ   # 194.3
 
 # Rotating DRUM OPENING-EDGE stiffener (2026-09-08) — the inner drum's own 80° egress slot
 # leaves two free vertical HDPE edges (bare on the shell cut sheet until now). A smaller
@@ -2024,6 +2046,33 @@ SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T = 38, 6.5
 SPRAY_JOINT_HOLE_PITCH, SPRAY_JOINT_HOLE_D = 26, 5.3
 SPRAY_JOINT_H, SPRAY_JOINT_STUD_D, SPRAY_JOINT_THREAD_L = 43.5, 10, 16
 SPRAY_JOINT_DOME_D, SPRAY_JOINT_BALL_Z = 24, 13                    # dome Ø · ball center above the flange bottom (scaled)
+# Wheel-carriage plate (Sheet 10): 6061 plate whose wings meet the beam faces, 2mm above the wheel axle.
+SPRAY_CARRIAGE_PLATE_T    = 5                                        # drawn thickness (mm); the 3/16in sheet is 4.76
+SPRAY_CARRIAGE_PLATE_RISE = SPRAY_BAR_AXLE_RISE + 2                  # = 18mm — plate underside above the local floor
+# Beam clamp (Sheet 12): a 304 bottom + top plate sandwich the beam at each carriage, outer edge flush with the
+# beam end. Beside each beam face the carriage-plate wing is captured between a LOWER and an UPPER spacer block
+# (one pair per screw). M5 flat-head screws come up through the countersunk bottom plate and thread into the TAPPED
+# top plate — nothing stands above the top plate: at the far rim the carriage top passes under the Z89.6
+# walkway arms / right long beam (LEFT_WK_CANT_ARM_Z0), where a nut + bolt tail would not fit.
+SPRAY_CLAMP_PLATE_T  = 6.35    # 1/4in 304 flat bar, McMaster 8992K581 (0.250 ±0.010in)
+SPRAY_CLAMP_PLATE_W  = 38.1    # X along the beam = the 1-1/2in bar width as purchased (8992K581 +0.094/−0.031in)
+SPRAY_CLAMP_EDGE     = 9       # screw CL from the plate ends (Yd) and from the beam-end edge (X)
+SPRAY_CLAMP_BOLT_DY  = 26      # screw CL either side of the beam CL (Yd)
+SPRAY_CLAMP_BOLT_XP  = 20      # screw pitch along the beam (X): EDGE and EDGE+XP from the beam end
+SPRAY_CLAMP_PLATE_L  = 2 * (SPRAY_CLAMP_BOLT_DY + SPRAY_CLAMP_EDGE)  # = 70mm — plate cut length (Yd)
+SPRAY_CLAMP_SCREW_D  = 5       # M5×0.8
+SPRAY_CLAMP_HOLE_D   = 5.5     # M5 clearance — bottom plate, spacers, wing; the top plate is tapped M5
+SPRAY_CLAMP_HEAD_D   = 10      # M5 flat-head head Ø, 90° (eng-specs/92125A212 drawing)
+SPRAY_CLAMP_CSK_D    = 11      # 90° countersink Ø in the bottom plates
+SPRAY_CLAMP_CSK_RECESS = (SPRAY_CLAMP_CSK_D - SPRAY_CLAMP_HEAD_D) / 2      # = 0.5mm — head face below the underside
+SPRAY_CLAMP_SCREW_L  = 50      # M5×50 flat head (overall length, head included)
+SPRAY_CLAMP_GRIP     = 2 * SPRAY_CLAMP_PLATE_T + SPRAY_BAR_BEAM_H             # = 50.8mm — bottom-plate underside → top-plate top
+SPRAY_CLAMP_TIP_BELOW = round(SPRAY_CLAMP_GRIP - SPRAY_CLAMP_CSK_RECESS - SPRAY_CLAMP_SCREW_L, 2)  # = 0.3mm — tip below the top-plate top
+SPRAY_CLAMP_ENGAGE   = round(SPRAY_CLAMP_PLATE_T - SPRAY_CLAMP_TIP_BELOW, 2)  # = 6.05mm of thread in the top plate (1.2d)
+SPRAY_CLAMP_SPACER_W = 12.7    # 1/2in square 6061-T6 bar as purchased — block footprint Yd × X, centered on its screw
+SPRAY_CLAMP_SPACER_LO_H = SPRAY_CARRIAGE_PLATE_RISE - SPRAY_BAR_BEAM_BOT_RISE      # = 9mm — beam bottom → wing underside
+SPRAY_CLAMP_SPACER_HI_H = math.floor(SPRAY_BAR_BEAM_H - SPRAY_CLAMP_SPACER_LO_H - SPRAY_CARRIAGE_PLATE_T)  # = 24mm — wing top → just under the beam top (faced to fit)
+SPRAY_CLAMP_N        = 4       # screws (and spacer pairs) per carriage
 
 # ── External fill/drain ports — far end wall bulkhead fittings (rev 5) ───────
 # 2" NPT bulkhead unions through container far end wall (X=C_LEN face).

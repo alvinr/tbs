@@ -31,6 +31,12 @@ from tbs_constants import C_OUT, C_CL, C_DIM, C_LEN, C_WID, PROC_TRAY_X_L, PROC_
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock
 from tbs_constants import DIAGRAM_DPI, FONT, C_WALL
+from tbs_constants import (SPRAY_CARRIAGE_PLATE_T, SPRAY_CARRIAGE_PLATE_RISE, SPRAY_CLAMP_PLATE_T, SPRAY_CLAMP_PLATE_W,
+                           SPRAY_CLAMP_PLATE_L, SPRAY_CLAMP_EDGE, SPRAY_CLAMP_BOLT_DY, SPRAY_CLAMP_BOLT_XP,
+                           SPRAY_CLAMP_SCREW_D, SPRAY_CLAMP_HOLE_D, SPRAY_CLAMP_HEAD_D, SPRAY_CLAMP_CSK_D,
+                           SPRAY_CLAMP_CSK_RECESS, SPRAY_CLAMP_SCREW_L, SPRAY_CLAMP_GRIP, SPRAY_CLAMP_TIP_BELOW,
+                           SPRAY_CLAMP_ENGAGE, SPRAY_CLAMP_SPACER_W, SPRAY_CLAMP_SPACER_LO_H,
+                           SPRAY_CLAMP_SPACER_HI_H, SPRAY_CLAMP_N)
 
 # ── Palette ──────────────────────────────────────────────────────────────────
 C_BG     = "#F5F5F0"
@@ -110,7 +116,7 @@ TOTAL_SHEETS = 12
 WIT = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)   # faint witness line
 
 # Sheet 10 — wheel-carriage plate (plan: horizontal = Yd 0..L, vertical = X 0..W)
-PL_L, PL_W, PL_T = 280.0, 60.0, 5.0            # blank 280×60×5 6061-T6 (report §3.6.1)
+PL_L, PL_W, PL_T = 280.0, 60.0, SPRAY_CARRIAGE_PLATE_T   # blank 280×60 6061-T6 (report §3.6)
 WH_SP = SPRAY_BAR_WHEEL_SP                      # 200 — wheel axle CL spacing (Yd)
 WH_D  = SPRAY_BAR_WHEEL_DIA                     # 32 — wheel Ø (phantom ref)
 YC    = PL_L / 2                                # 140 — plate / beam centerline (Yd)
@@ -124,8 +130,9 @@ HOLE_D = 5.5                                    # Ø5.5 CLR (M5)
 HR = HOLE_D / 2
 SADDLE_BOLT_SP = 22.0                           # Yd straddle of a saddle's 2 feet  # confirm vs Boxonly saddle clamp
 SADDLE_X1, SADDLE_X2 = 15.0, 45.0               # two saddles per axle, X stations  # confirm vs Boxonly saddle
-CLAMP_DY = 31.0                                 # clamp bolts ±31 Yd off the CL (≈12mm outboard of each notch edge)
-CLAMP_X1, CLAMP_X2 = 15.0, 45.0                 # clamp bolts at these X stations
+CLAMP_DY = SPRAY_CLAMP_BOLT_DY                  # beam-clamp screws ± Yd off the notch CL
+CLAMP_X1 = SPRAY_CLAMP_EDGE                     # beam-clamp screw X stations from the beam-end (datum) edge
+CLAMP_X2 = SPRAY_CLAMP_EDGE + SPRAY_CLAMP_BOLT_XP
 SADDLE = [(wy + s, xx) for wy in (WH1, WH2) for xx in (SADDLE_X1, SADDLE_X2)
           for s in (-SADDLE_BOLT_SP / 2, SADDLE_BOLT_SP / 2)]
 CLAMP  = [(cy, xx) for cy in (YC - CLAMP_DY, YC + CLAMP_DY) for xx in (CLAMP_X1, CLAMP_X2)]
@@ -645,8 +652,8 @@ def draw_sheet2():
            fs=6, color=C_WHEEL, ha="right", font=FONT, zorder=15)
 
     # ── Carriage plate 2mm above wheel axle ──────────────────────────
-    brk_t_c = 5
-    plate_bot_z = WHEEL_AXLE_Z + 2
+    brk_t_c = SPRAY_CARRIAGE_PLATE_T
+    plate_bot_z = FLOOR_LOCAL + SPRAY_CARRIAGE_PLATE_RISE
     plate_top_z = plate_bot_z + brk_t_c
     plate_cz = (plate_bot_z + plate_top_z) / 2
 
@@ -671,10 +678,6 @@ def draw_sheet2():
            plate_yd_r + 35, plate_cz - 12,
            "CARRIAGE PLATE\n(5mm AL, NOTCHED)",
            fs=6, color=C_FRAME, font=FONT, zorder=15)
-
-    # ── Spacer / U-clamp seat height (drawn after U-clamp variables below) ─
-    uc_seat_z = BEAM_Z_BOT + BEAM_H / 2 + brk_t_c / 2
-    spacer_h = uc_seat_z - plate_top_z
 
     # ── Axle-retention saddle clamps (curved conduit-style clamps; 2 either
     #    side of each wheel — shown here straddling the axle) ────────────
@@ -733,52 +736,41 @@ def draw_sheet2():
              BEAM_SECT_LABEL, ha="center", va="bottom",
              fontsize=6, color=C_FRAME, fontweight="bold", **FONT, zorder=15, bbox=LBL_BG)
 
-    # ── Beam clamp: a bottom plate under the beam + a top plate over it, drawn
-    #    together by bolts each side with a solid spacer block — sandwiches the
-    #    beam (and carriage plate) vertically ──────────────────────────────
-    clp_t = 6.35                                # clamp plate thickness — 1/4" × 1-1/2" 304 flat bar (8992K581)
-    clp_half = BEAM_W / 2 + 12                  # plate Yd half-width (32)
-    spacer_w = 8                                # spacer block Yd width
-    clamp_bolt_yd = BEAM_W / 2 + 4              # bolt just outside the beam face (24)
+    # ── Beam clamp: a bottom plate under the beam + a top plate over it; beside each beam
+    #    face the carriage-plate wing is captured between a lower and an upper spacer. An M5
+    #    flat head comes up through the countersunk bottom plate into the TAPPED top plate —
+    #    nothing proud below (tray) or above (walkway arms) ──────────────────────
+    clp_t = SPRAY_CLAMP_PLATE_T
+    clp_half = SPRAY_CLAMP_PLATE_L / 2
+    spacer_w = SPRAY_CLAMP_SPACER_W
+    scr_r, head_r = SPRAY_CLAMP_SCREW_D / 2, SPRAY_CLAMP_HEAD_D / 2
+    head_z = BEAM_Z_BOT - clp_t + SPRAY_CLAMP_CSK_RECESS
 
-    # bottom + top clamp plates
-    ax2.add_patch(Rectangle((CARRIAGE_YD_CENTER - clp_half, BEAM_Z_BOT - clp_t),
-                  2 * clp_half, clp_t, fc=C_UCLAMP, ec=C_FRAME, lw=1.0, zorder=10))
-    ax2.add_patch(Rectangle((CARRIAGE_YD_CENTER - clp_half, BEAM_Z_TOP),
-                  2 * clp_half, clp_t, fc=C_UCLAMP, ec=C_FRAME, lw=1.0, zorder=10))
+    for z0 in (BEAM_Z_BOT - clp_t, BEAM_Z_TOP):
+        ax2.add_patch(Rectangle((CARRIAGE_YD_CENTER - clp_half, z0),
+                      2 * clp_half, clp_t, fc=C_UCLAMP, ec=C_FRAME, lw=1.0, zorder=10))
 
     for sign in [-1, 1]:
-        # solid spacer block between the plates, just outside the beam face
-        sp_x0 = (CARRIAGE_YD_CENTER + BEAM_W / 2) if sign > 0 \
-            else (CARRIAGE_YD_CENTER - BEAM_W / 2 - spacer_w)
-        ax2.add_patch(Rectangle((sp_x0, BEAM_Z_BOT), spacer_w, BEAM_H,
-                      fc=C_SS, ec=C_FRAME, lw=0.8, zorder=9.5))
-        # bolt: COUNTERSUNK flat head flush in the bottom plate (nothing protrudes
-        #   below — reclaims grate clearance), tightened by a nut on TOP only
-        bolt_yd = CARRIAGE_YD_CENTER + sign * clamp_bolt_yd
-        ax2.add_patch(Rectangle((bolt_yd - 2.5, BEAM_Z_BOT - clp_t), 5,
-                      (BEAM_Z_TOP + clp_t + 3) - (BEAM_Z_BOT - clp_t),
+        bolt_yd = CARRIAGE_YD_CENTER + sign * SPRAY_CLAMP_BOLT_DY
+        for z0, h in ((BEAM_Z_BOT, SPRAY_CLAMP_SPACER_LO_H), (plate_top_z, SPRAY_CLAMP_SPACER_HI_H)):
+            ax2.add_patch(Rectangle((bolt_yd - spacer_w / 2, z0), spacer_w, h,
+                          fc=C_ALUM_FILL, ec=C_FRAME, lw=0.8, zorder=9.5))
+        ax2.add_patch(Rectangle((bolt_yd - scr_r, head_z + head_r - scr_r), 2 * scr_r,
+                      SPRAY_CLAMP_SCREW_L - (head_r - scr_r),
                       fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=11))
-        # top nut
-        ax2.add_patch(Rectangle((bolt_yd - 4, BEAM_Z_TOP + clp_t), 8, 3,
-                      fc=C_BOLT, ec=C_FRAME, lw=0.6, zorder=11))
-        # countersunk flat head, flush in the bottom plate underside (chamfered seat)
-        ax2.add_patch(Polygon([(bolt_yd - 4, BEAM_Z_BOT - clp_t),
-                               (bolt_yd + 4, BEAM_Z_BOT - clp_t),
-                               (bolt_yd + 2.5, BEAM_Z_BOT),
-                               (bolt_yd - 2.5, BEAM_Z_BOT)],
+        ax2.add_patch(Polygon([(bolt_yd - head_r, head_z), (bolt_yd + head_r, head_z),
+                               (bolt_yd + scr_r, head_z + head_r - scr_r),
+                               (bolt_yd - scr_r, head_z + head_r - scr_r)],
                       closed=True, fc=C_BOLT, ec=C_FRAME, lw=0.4, zorder=11))
 
-    # Point to the LEFT countersunk bolt and carry the text out to the open floor on the
-    # left — the right-hand pocket it used to sit in is now under the shim crosshatch.
-    leader(ax2, CARRIAGE_YD_CENTER - clp_half + 6, BEAM_Z_BOT - clp_t,
+    leader(ax2, CARRIAGE_YD_CENTER - SPRAY_CLAMP_BOLT_DY, BEAM_Z_BOT - clp_t,
            CARRIAGE_YD_CENTER - clp_half, BEAM_Z_BOT - 16,
-           "M6 COUNTERSUNK (FLUSH\nUNDERSIDE — CLEARANCE)",
+           f"M5×{fmt_num(SPRAY_CLAMP_SCREW_L)} FLAT HEAD (CSK FLUSH\nUNDERSIDE → TAPPED TOP PLATE)",
            fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=15, bbox=LBL_BG)
     leader(ax2, CARRIAGE_YD_CENTER - clp_half, BEAM_Z_TOP + clp_t / 2,
-           CARRIAGE_YD_CENTER - clp_half - 22, BEAM_Z_TOP + 12,
-           "SS CLAMP PLATES\n(TOP + BOTTOM)\n+ SPACER + BOLTS",
-           fs=4.5, color=C_BOLT, font=FONT, zorder=15)
+           CARRIAGE_YD_CENTER - clp_half - 22, BEAM_Z_TOP - 2,
+           "SS CLAMP PLATES\n(TOP + BOTTOM)\n+ SPACERS + SCREWS",
+           fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=15)
 
     # 90° down-jet: barbs into the SIDE poly manifold and sprays DOWN-AND-IN over
     #   the tray (no vertical cost — the reason side-mounting lets the beam sit low).
@@ -971,10 +963,9 @@ def draw_sheet2():
            fs=5, color=C_HOSE, font=FONT, zorder=20)
 
     # ── Dimensions ───────────────────────────────────────────────────────
-    # Carriage TOP = the clamp-bolt top nut, proud of the top clamp plate (BEAM_Z_TOP +
-    # clp_t + 3) — the highest part; this is what governs the under-grate clearance and the
-    # ribbon/carriage interference check.
-    carriage_top_z = BEAM_Z_TOP + clp_t + 3
+    # Carriage TOP = the top clamp plate (the screw tip stops inside its tapped hole) — the
+    # highest part; it governs the under-grate clearance and the ribbon/carriage check.
+    carriage_top_z = BEAM_Z_TOP + clp_t
 
     draw_dim_v(ax2, c_beam_l - 10, BEAM_Z_BOT, BEAM_Z_TOP,
                f"{fmt_stock(BEAM_H)}", offset=6, fs=5.5, font=FONT)
@@ -1020,7 +1011,7 @@ def draw_sheet2():
     cs_notes = [
         "CROSS SECTION (COMPOSITE):",
         f"1. Beam rides on {fmt_dia(SPRAY_BAR_WHEEL_DIA)} acetal wheels; saddle clamps each side retain axle.",
-        "2. Clamp plates sandwich beam; underside bolts COUNTERSUNK flush for clearance.",
+        "2. Clamp plates sandwich beam + wing; M5 flat heads CSK in the bottom plate, tapped top plate.",
         "3. Ball joint on plate wing → arm → pole through walkway slit.",
         "4. Water: SIDE poly manifold → side-tap barb → 90° down-jet → spray down-and-in.",
         "5. Tray = welded 304-SS pan, lifted whole on the tapered shim ramp (slope = pan tilt).",
@@ -1470,12 +1461,13 @@ def draw_sheet5():
            "NOTCH\n(BEAM THROUGH FORK)", fs=5, color="#A06000", font=FONT, zorder=20)
 
     # ── Beam clamp top plate (over the beam) + 4 bolt heads ──
-    clp_half = BEAM_W / 2 + 12
-    ax_w.add_patch(Rectangle((cox - BEAM_W / 2, -clp_half), BEAM_W, 2 * clp_half,
+    clp_half = SPRAY_CLAMP_PLATE_L / 2
+    clp_x0 = cox - SPRAY_CLAMP_PLATE_W / 2
+    ax_w.add_patch(Rectangle((clp_x0, -clp_half), SPRAY_CLAMP_PLATE_W, 2 * clp_half,
                    fc=C_UCLAMP, ec=C_FRAME, lw=0.8, alpha=0.55, zorder=6.1))
     for side in (-1, 1):
-        for bx_off in (-BEAM_W / 2 + 9, BEAM_W / 2 - 9):
-            ax_w.add_patch(Circle((cox + bx_off, side * (BEAM_W / 2 + 4)), 2.5,
+        for bx in (clp_x0 + SPRAY_CLAMP_EDGE, clp_x0 + SPRAY_CLAMP_EDGE + SPRAY_CLAMP_BOLT_XP):
+            ax_w.add_patch(Circle((bx, side * SPRAY_CLAMP_BOLT_DY), SPRAY_CLAMP_SCREW_D / 2,
                            fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=8))
 
     # ── C-clamp retaining bolt HEADS (the axle clamps, seen from above — the
@@ -1601,24 +1593,24 @@ def draw_sheet6():
            fs=4.5, color="#A06000", font=FONT, zorder=20)
 
     # ── Beam clamp — top plate (over beam) + 4 bolts (sandwich) ─────────
-    clp_half_d = BEAM_W / 2 + 12
-    clp_x_d = 40                    # clamp X-width (= carriage width)
+    clp_half_d = SPRAY_CLAMP_PLATE_L / 2
+    clp_x_d = SPRAY_CLAMP_PLATE_W
     ghost_ls = (0, (4, 3))
     ghost_c = "#888888"
     # top clamp plate over the beam at the carriage
     ax_d.add_patch(Rectangle((CARRIAGE_OFFSET_X - clp_x_d / 2, -clp_half_d),
                    clp_x_d, 2 * clp_half_d,
                    fc=C_UCLAMP, ec=C_FRAME, lw=0.8, alpha=0.55, zorder=6))
-    # 4 clamp bolts (2 each side of the beam, fore + aft)
+    # 4 clamp screws (2 each side of the beam, fore + aft)
     for side in [-1, 1]:
-        for bx_off in [-clp_x_d / 2 + 9, clp_x_d / 2 - 9]:
+        for bx_off in [-clp_x_d / 2 + SPRAY_CLAMP_EDGE, -clp_x_d / 2 + SPRAY_CLAMP_EDGE + SPRAY_CLAMP_BOLT_XP]:
             ax_d.add_patch(Circle((CARRIAGE_OFFSET_X + bx_off,
-                                   side * (BEAM_W / 2 + 4)), 2.5,
+                                   side * SPRAY_CLAMP_BOLT_DY), SPRAY_CLAMP_SCREW_D / 2,
                          fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=8))
 
-    leader(ax_d, CARRIAGE_OFFSET_X + clp_x_d / 2, BEAM_W / 2 + 4,
+    leader(ax_d, CARRIAGE_OFFSET_X + clp_x_d / 2, SPRAY_CLAMP_BOLT_DY,
            BEAM_W - 100, BEAM_W / 2 + 30,
-           "BEAM CLAMP PLATE\n(TOP + BOTTOM)\n+ 4 BOLTS",
+           f"BEAM CLAMP PLATE\n(TOP + BOTTOM)\n+ {SPRAY_CLAMP_N}× M5 SCREWS",
            fs=5, color=C_FRAME, font=FONT, zorder=20)
 
     # ── Wheels — one per Yd position (2 per carriage) ───────────────────
@@ -2229,7 +2221,7 @@ def draw_sheet9():
     BW, BH, BT = SPRAY_BAR_BEAM_W, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_T
     POLY  = SPRAY_BAR_POLY_OD               # 25 — manifold OD
     # Single CENTER feed into the over-bored manifold (no multi-point feed fan) — report §3.3
-    CLAMP_X    = FIRST + 0.5 * PITCH        # carriage-clamp station 94 from end (straddles near end)
+    CLAMP_X    = SPRAY_CLAMP_PLATE_W / 2    # carriage-clamp station: the plate sits flush with the beam end
 
     # split scale (long member): 1:11 horizontal, mild vertical exaggeration for the callout lanes
     SC_H, SC_V = 11.0, 8.0
@@ -2285,7 +2277,7 @@ def draw_sheet9():
     ax.add_patch(Rectangle((sx(CLAMP_X) - sz(70), sz(bz_top)), sz(140), sz(70),
                            fill=False, ec=C_FRAME, lw=1.2, zorder=8))
     leader(ax, sx(CLAMP_X), sz(bz_top + 70), sx(CLAMP_X + 130), sz(bz_top + 200),
-           "WHEEL-CARRIAGE CLAMP STATION\n1/4\" SS top+bottom clamp plates\n+ spacers — Sheet 12\ncarriage plate — Sheet 10",
+           f"WHEEL-CARRIAGE CLAMP STATION\n{fmt_in(SPRAY_CLAMP_PLATE_T)} SS top+bottom clamp plates\n+ spacers — Sheet 12\ncarriage plate — Sheet 10",
            fs=6.2, color=C_FRAME, font=FONT, zorder=15)
 
     # ── ball-joint mount at the centreline (top face, 4 self-tap screws) ───────
@@ -2332,8 +2324,8 @@ def draw_sheet9():
     leader(ax, sx(HALF), sz(mz - POLY / 2 - 26), sx(HALF - 760), sz(bz_bot - 470),
            "SINGLE CENTER FEED\n(barbed tee → over-bored manifold)", fs=6.5, color="#CC6600", font=FONT, zorder=15)
     # carriage-clamp station from datum
-    ax.plot([sx(CLAMP_X), sx(CLAMP_X)], [sz(bz_top + 70), sz(bz_top + 330)], **WIT)
-    draw_dim_h(ax, sx(0), sx(CLAMP_X), sz(bz_top + 330), f"{fmt_mm(CLAMP_X)}",
+    ax.plot([sx(SPRAY_CLAMP_PLATE_W), sx(SPRAY_CLAMP_PLATE_W)], [sz(bz_top + 70), sz(bz_top + 330)], **WIT)
+    draw_dim_h(ax, sx(0), sx(SPRAY_CLAMP_PLATE_W), sz(bz_top + 330), f"{fmt_mm(SPRAY_CLAMP_PLATE_W)} CLAMP",
                offset=10, fs=6.3, font=FONT, above=True)
 
     # ── beam section inset (A-A: square tube + side manifold) ─────────────────
@@ -2386,7 +2378,7 @@ def draw_sheet10():
     # ── PLAN view ────────────────────────────────────────────────────────────
     ax = fig.add_axes([0.05, 0.46, 0.90, 0.50])
     ax.set_facecolor(C_BG); ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(-46, PL_L + 46); ax.set_ylim(-78, PL_W + 54)
+    ax.set_xlim(-46, PL_L + 58); ax.set_ylim(-78, PL_W + 54)
 
     # plate outline with central notch (U-fork), as one path
     ax.plot([0, NL, NL, NR, NR, PL_L, PL_L, 0, 0],
@@ -2439,13 +2431,18 @@ def draw_sheet10():
     draw_dim_h(ax, YC - CLAMP_DY, YC + CLAMP_DY, PL_W + 8, f"{fmt_mm(2 * CLAMP_DY)} ON CL", fs=5.2, font=FONT)
     for hy in (YC - CLAMP_DY, YC + CLAMP_DY):
         ax.plot([hy, hy], [CLAMP_X2, PL_W + 8], **WIT)
+    # clamp-screw X stations (from the beam-end datum edge), traced right to the far hole column
+    draw_dim_v(ax, PL_L + 34, 0, CLAMP_X1, f"{fmt_mm(CLAMP_X1)}", fs=5.6, font=FONT, right=True)
+    draw_dim_v(ax, PL_L + 34, CLAMP_X1, CLAMP_X2, f"{fmt_mm(CLAMP_X2 - CLAMP_X1)}", fs=5.6, font=FONT, right=True)
+    for xx in (CLAMP_X1, CLAMP_X2):
+        ax.plot([YC + CLAMP_DY, PL_L + 34], [xx, xx], **WIT)
 
     # callouts
     leader(ax, SADDLE[0][0], SADDLE[0][1], 14, -28,
            f"8× {fmt_dia(HOLE_D)} CLR (M5) — AXLE-SADDLE BOLTS\n(2 saddles/axle · 2 feet each · underside straps)",
            ha="left", fs=5.4, color=C_FRAME, font=FONT)
     leader(ax, CLAMP[-1][0], CLAMP[-1][1], 196, -28,
-           f"4× {fmt_dia(HOLE_D)} CLR (M5) — BEAM-CLAMP BOLTS\n(top/bottom clamp plates sandwich the beam)",
+           f"4× {fmt_dia(SPRAY_CLAMP_HOLE_D)} CLR (M5) — BEAM-CLAMP SCREWS\n(wing between the clamp spacers — Sheet 12)",
            ha="left", fs=5.4, color=C_FRAME, font=FONT)
     leader(ax, NR, NOTCH_D, 182, PL_W + 10,
            f"CENTRAL NOTCH — {fmt_mm(NOTCH_W)} slip fit on the {fmt_in(BEAM_W)} beam\n(outer edge flush with the beam end; jig/bandsaw cut)",
@@ -2641,21 +2638,21 @@ def draw_sheet11():
 
 
 def draw_sheet12():
-    # Beam-clamp parts as built by generate_spraybar_model._carriage(): plate = carriage width (the 1½in bar,
-    # no rip) × 64 Yd; bolts S/2+4 off the beam CL and 9 in from each X edge; spacer = CW−8 × 8 × beam height.
-    # The model's 46.1 / 20.1 / 30.1 / 38.1 fab sizes are drawn at whole mm; the plate thickness is the 1/4in
-    # stock (parts.py spray-beam-clamp, Sheet 2), not the model's 3mm.
-    CW = SPRAY_BAR_BEAM                  # 38.1 — plate X = the purchased bar width
-    CL_Y = 64                            # plate Yd length (cut)
-    CL_T = 6.35                          # 1/4in flat-bar stock
-    H_EDGE = 9                           # hole CL from the datum edge / the left cut edge
-    H_YP = 46                            # hole pitch across the beam (Yd), symmetric on the plate CL
-    H_XP = 20                            # hole pitch along the beam (X)
-    H_D = 5.5                            # Ø5.5 CLR (M5)
-    CSK_D = 9                            # countersink Ø at the underside (M5 flat head)
+    # Beam-clamp parts (SPRAY_CLAMP_*), as built by generate_spraybar_model._carriage(): plate = the 1½in bar
+    # width (no rip) × PLATE_L, screws EDGE in from the beam-end edge and the plate ends; one lower + one upper
+    # spacer per screw, the carriage-plate wing between them.
+    CW = SPRAY_CLAMP_PLATE_W             # plate X = the purchased bar width
+    CL_Y = SPRAY_CLAMP_PLATE_L           # plate Yd length (cut)
+    CL_T = SPRAY_CLAMP_PLATE_T
+    H_EDGE = SPRAY_CLAMP_EDGE
+    H_YP = 2 * SPRAY_CLAMP_BOLT_DY       # screw pitch across the beam (Yd), symmetric on the plate CL
+    H_XP = SPRAY_CLAMP_BOLT_XP           # screw pitch along the beam (X)
+    H_D = SPRAY_CLAMP_HOLE_D
+    CSK_D = SPRAY_CLAMP_CSK_D
     CSK_DEPTH = (CSK_D - H_D) / 2        # 90° countersink depth
-    SP_L, SP_W, SP_H = 30, 8, 38         # spacer X × Yd × Z
-    SP_END = 5                           # spacer hole CL from each end
+    SP_W = SPRAY_CLAMP_SPACER_W
+    SP_LO, SP_HI = SPRAY_CLAMP_SPACER_LO_H, SPRAY_CLAMP_SPACER_HI_H
+    N_SP = 2 * SPRAY_CLAMP_N             # per height, both carriages
     hr = H_D / 2
     holes_u = (H_EDGE, H_EDGE + H_YP)
     holes_v = (H_EDGE, H_EDGE + H_XP)
@@ -2664,9 +2661,9 @@ def draw_sheet12():
     fig.patch.set_facecolor(C_BG)
 
     # ══ PART 1 — CLAMP PLATE (plan + section through a hole row) ══════════════
-    ax = fig.add_axes([0.03, 0.24, 0.52, 0.70])
+    ax = fig.add_axes([0.03, 0.27, 0.52, 0.67])
     ax.set_facecolor(C_BG); ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(-44, 112); ax.set_ylim(-30, 112)
+    ax.set_xlim(-44, 118); ax.set_ylim(-30, 112)
 
     PV = 42                              # plan: plate lower (datum A) edge
     ax.add_patch(Rectangle((0, PV), CL_Y, CW, fill=False, ec=C_FRAME, lw=1.6, zorder=6))
@@ -2691,11 +2688,12 @@ def draw_sheet12():
     draw_dim_v(ax, CL_Y + 10, PV, PV + holes_v[0], f"{fmt_mm(H_EDGE)}", fs=6, font=FONT, right=True)
     draw_dim_v(ax, CL_Y + 10, PV + holes_v[0], PV + holes_v[1], f"{fmt_mm(H_XP)}", fs=6, font=FONT, right=True)
     leader(ax, holes_u[1] + hr * 0.7, PV + holes_v[1] + hr * 0.7, CL_Y + 6, PV + CW + 12,
-           f"4× {fmt_dia(H_D)} THRU (M5 CLR)", fs=6.2, color=C_FRAME, font=FONT)
+           f"BOTTOM: 4× {fmt_dia(H_D)} THRU (M5 CLR)\nTOP: 4× M5×0.8 TAPPED THRU",
+           fs=6.2, color=C_FRAME, font=FONT)
     ax.plot([0, CL_Y], [PV, PV], color=C_FRAME, lw=2.6, zorder=7)
     leader(ax, 1, PV, -40, PV - 30, "DATUM A — bar edge, flush\nwith the beam end (outer)",
            fs=5.8, color=C_FRAME, font=FONT)
-    ax.text(0, PV + CW + 26, "CLAMP PLATE — PLAN  (TOP ×2 · BOTTOM ×2, same drilling)",
+    ax.text(0, PV + CW + 26, "CLAMP PLATE — PLAN  (TOP ×2 · BOTTOM ×2, same hole positions)",
             ha="left", va="bottom", fontsize=8, fontweight="bold", color=C_FRAME, **FONT)
 
     # section B-B: bottom plate cut through a hole row, countersinks on the underside
@@ -2715,64 +2713,69 @@ def draw_sheet12():
         ax.plot([u, u], [SZ - 3, SZ + CL_T + 3], color=C_FRAME, lw=0.5, ls=(0, (8, 2, 1, 2)), zorder=7)
     draw_dim_v(ax, CL_Y + 10, SZ, SZ + CL_T, f"{fmt_stock(CL_T)}", fs=6, font=FONT, right=True)
     leader(ax, a - csk_r + 0.6, SZ + 0.4, -40, SZ - 14,
-           f"4× CSK {fmt_dia(CSK_D)} × 90° — UNDERSIDE\n(BOTTOM PLATES ONLY · M5 flat head flush)",
+           f"4× CSK {fmt_dia(CSK_D)} × 90° — UNDERSIDE\n(BOTTOM PLATES ONLY · M5 flat head "
+           f"{fmt_mm(SPRAY_CLAMP_CSK_RECESS)} below flush)",
            fs=5.8, color=C_FRAME, font=FONT)
     ax.text(0, SZ + CL_T + 5, "SECTION THROUGH A HOLE ROW — BOTTOM PLATE (underside down)",
             ha="left", va="bottom", fontsize=7, fontweight="bold", color=C_FRAME, **FONT)
 
-    # ══ PART 2 — SPACER BLOCK (plan over elevation) ═══════════════════════════
-    axs = fig.add_axes([0.58, 0.24, 0.40, 0.70])
+    # ══ PART 2 — SPACER BLOCKS (elevations over a common plan) ════════════════
+    axs = fig.add_axes([0.58, 0.27, 0.40, 0.67])
     axs.set_facecolor(C_BG); axs.set_aspect("equal"); axs.axis("off")
-    axs.set_xlim(-34, 72); axs.set_ylim(-30, 112)
+    axs.set_xlim(-34, 78); axs.set_ylim(-30, 112)
 
-    EV = 0                               # elevation (X × Z): bottom at EV
-    axs.add_patch(Rectangle((0, EV), SP_L, SP_H, fill=False, ec=C_FRAME, lw=1.6, zorder=6))
-    for x in (SP_END, SP_L - SP_END):
-        axs.plot([x - hr, x - hr], [EV, EV + SP_H], color=C_FRAME, lw=0.7, ls=(0, (4, 2)), zorder=7)
-        axs.plot([x + hr, x + hr], [EV, EV + SP_H], color=C_FRAME, lw=0.7, ls=(0, (4, 2)), zorder=7)
-        axs.plot([x, x], [EV - 3, EV + SP_H + 3], color=C_FRAME, lw=0.5, ls=(0, (8, 2, 1, 2)), zorder=7)
-    draw_dim_h(axs, 0, SP_L, EV - 10, f"{fmt_mm(SP_L)}", fs=7, font=FONT, above=False)
-    draw_dim_v(axs, -10, EV, EV + SP_H, f"{fmt_mm(SP_H)}", fs=7, font=FONT)
-    axs.text(0, EV + SP_H + 4, "ELEVATION (X × Z)", ha="left", va="bottom",
+    EV = 0                               # elevations: bottoms at EV
+    blocks = ((0, SP_LO, "LOWER"), (34, SP_HI, "UPPER"))
+    for x0, h, name in blocks:
+        axs.add_patch(Rectangle((x0, EV), SP_W, h, fill=False, ec=C_FRAME, lw=1.6, zorder=6))
+        xc = x0 + SP_W / 2
+        axs.plot([xc - hr, xc - hr], [EV, EV + h], color=C_FRAME, lw=0.7, ls=(0, (4, 2)), zorder=7)
+        axs.plot([xc + hr, xc + hr], [EV, EV + h], color=C_FRAME, lw=0.7, ls=(0, (4, 2)), zorder=7)
+        axs.plot([xc, xc], [EV - 3, EV + h + 3], color=C_FRAME, lw=0.5, ls=(0, (8, 2, 1, 2)), zorder=7)
+        draw_dim_h(axs, x0, x0 + SP_W, EV - 10, f"{fmt_stock(SP_W)}", fs=5.8, font=FONT, above=False)
+        axs.text(x0, EV + h + 4, f"{name} ×{N_SP}", ha="left", va="bottom",
+                 fontsize=7, fontweight="bold", color=C_FRAME, **FONT)
+    draw_dim_v(axs, -8, EV, EV + SP_LO, f"{fmt_mm(SP_LO)}", fs=7, font=FONT)
+    draw_dim_v(axs, 34 + SP_W + 8, EV, EV + SP_HI, f"{fmt_mm(SP_HI)}\nFACE TO FIT", fs=7, font=FONT, right=True)
+    axs.text(0, EV + SP_HI + 12, "ELEVATIONS (Yd × Z)", ha="left", va="bottom",
              fontsize=7, fontweight="bold", color=C_FRAME, **FONT)
 
-    PL = 66                              # plan (X × Yd): lower face at PL
-    axs.add_patch(Rectangle((0, PL), SP_L, SP_W, fill=False, ec=C_FRAME, lw=1.6, zorder=6))
-    for x in (SP_END, SP_L - SP_END):
-        axs.add_patch(Circle((x, PL + SP_W / 2), hr, fill=False, ec=C_FRAME, lw=1.1, zorder=8))
-        axs.plot([x, x], [PL + SP_W + 4, PL - 3], color=C_FRAME, lw=0.4, zorder=8)
-    axs.plot([-4, SP_L + 4], [PL + SP_W / 2, PL + SP_W / 2], color=C_FRAME, lw=0.5,
-             ls=(0, (8, 2, 1, 2)), zorder=7)
-    axs.text(SP_L + 5, PL + SP_W / 2, "CL", ha="left", va="center", fontsize=5.5, color=C_FRAME, **FONT)
-    draw_dim_v(axs, -10, PL, PL + SP_W, f"{fmt_mm(SP_W)}", fs=6.5, font=FONT)
-    draw_dim_h(axs, 0, SP_END, PL + SP_W + 10, f"{fmt_mm(SP_END)}", fs=6, font=FONT)
-    draw_dim_h(axs, SP_END, SP_L - SP_END, PL + SP_W + 10, f"{fmt_mm(SP_L - 2 * SP_END)}", fs=6, font=FONT)
-    draw_dim_h(axs, SP_L - SP_END, SP_L, PL + SP_W + 10, f"{fmt_mm(SP_END)}", fs=6, font=FONT)
-    leader(axs, SP_L - SP_END + hr * 0.7, PL + SP_W / 2 - hr * 0.7, SP_L + 8, PL - 10,
-           f"2× {fmt_dia(H_D)} THRU {fmt_mm(SP_H)}\n(M5 CLR) ON THE CL", fs=6, color=C_FRAME, font=FONT)
-    axs.text(0, PL + SP_W + 24, "SPACER BLOCK — PLAN (X × Yd)", ha="left", va="bottom",
+    PL = 66                              # plan (X × Yd), same for both blocks
+    axs.add_patch(Rectangle((0, PL), SP_W, SP_W, fill=False, ec=C_FRAME, lw=1.6, zorder=6))
+    axs.add_patch(Circle((SP_W / 2, PL + SP_W / 2), hr, fill=False, ec=C_FRAME, lw=1.1, zorder=8))
+    axs.plot([SP_W / 2 - hr - 2, SP_W / 2 + hr + 2], [PL + SP_W / 2] * 2, color=C_FRAME, lw=0.4, zorder=8)
+    axs.plot([SP_W / 2] * 2, [PL + SP_W / 2 - hr - 2, PL + SP_W / 2 + hr + 2], color=C_FRAME, lw=0.4, zorder=8)
+    draw_dim_v(axs, -8, PL, PL + SP_W, f"{fmt_stock(SP_W)}", fs=5.8, font=FONT)
+    leader(axs, SP_W / 2 + hr * 0.7, PL + SP_W / 2 + hr * 0.7, SP_W + 10, PL + SP_W + 8,
+           f"{fmt_dia(H_D)} THRU ON CENTER (M5 CLR)\nboth blocks", fs=6, color=C_FRAME, font=FONT)
+    axs.text(0, PL + SP_W + 22, "SPACER BLOCK — PLAN (X × Yd)", ha="left", va="bottom",
              fontsize=8, fontweight="bold", color=C_FRAME, **FONT)
 
     # ══ notes ═════════════════════════════════════════════════════════════════
-    axn = fig.add_axes([0.04, 0.08, 0.92, 0.13]); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
+    axn = fig.add_axes([0.04, 0.075, 0.92, 0.19]); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
     draw_notes(axn, [
         "BEAM CLAMP — FABRICATION NOTES:",
-        "1. CLAMP PLATES: 304 SS 1/4 × 1-1/2in flat bar (McMaster 8992K581), cut square to "
-        f"{fmt_mm(CL_Y)}; the bar width is used as-is (no rip cut). 4 REQ — 2 TOP (plain holes) + 2 BOTTOM "
-        "(countersunk underside, the tray-facing face). Datum A = the bar edge flush with the beam end.",
-        "2. SPACER BLOCKS: 6061-T6 aluminum, 4 REQ (one beside each beam face, per carriage). The block "
-        "height must not exceed the beam's measured height, so tightening grips the beam.",
-        "3. General linear ±0.5mm · hole position ±0.3mm · "
-        f"{fmt_dia(H_D)} +0.2/0 · deburr all edges and holes.",
-        "4. Assembly + bolt stack: Sheet 2 (section) and the report's carriage build steps.",
-    ], 1.5, 92, spacing=16, fs=6.4, font=FONT, width=97, pad_x=1.5, wrap=230)
+        f"1. CLAMP PLATES: 304 SS {fmt_in(CL_T)} × 1-1/2in flat bar (McMaster 8992K581), cut square to "
+        f"{fmt_mm(CL_Y)}; the bar width is used as-is (no rip cut). 4 REQ — 2 BOTTOM ({fmt_dia(H_D)} thru, countersunk "
+        "on the tray-facing underside) + 2 TOP (tapped M5×0.8 thru). Datum A = the bar edge flush with the beam end.",
+        f"2. SPACER BLOCKS: 6061-T6, {fmt_in(SP_W)} square bar, one LOWER ({fmt_mm(SP_LO)}) + one UPPER per screw, "
+        f"{N_SP} of each. Cut the upper {fmt_mm(SP_HI + 1)} and face it so LOWER + carriage-plate wing + UPPER = the "
+        "measured beam height, −0/−0.1mm: the plates then grip the beam and the wing together.",
+        f"3. STACK (per screw, up from the bottom-plate underside): plate {CL_T:g} + beam {SPRAY_BAR_BEAM_H:g} "
+        f"(lower {fmt_num(SP_LO)} + wing {fmt_num(SPRAY_CARRIAGE_PLATE_T)} + upper {fmt_num(SP_HI)} beside it) + plate "
+        f"{CL_T:g} = {SPRAY_CLAMP_GRIP:g}mm. M5×{fmt_num(SPRAY_CLAMP_SCREW_L)} flat head, face "
+        f"{fmt_mm(SPRAY_CLAMP_CSK_RECESS)} below flush → tip {fmt_mm(SPRAY_CLAMP_TIP_BELOW)} under the top-plate top, "
+        f"{SPRAY_CLAMP_ENGAGE:g}mm of thread in the top plate. Medium-strength threadlocker; no nut.",
+        "4. General linear ±0.5mm · hole position ±0.3mm · "
+        f"{fmt_dia(H_D)} +0.2/0 · deburr all edges and holes. Assembly: Sheet 2 (section) and the report's carriage build steps.",
+    ], 1.5, 94, spacing=12, fs=6.4, font=FONT, width=97, pad_x=1.5, wrap=230)
 
     # ══ title block ═══════════════════════════════════════════════════════════
     ax_tb = fig.add_axes([0.04, 0.005, 0.92, 0.05])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 12 OF {TOTAL_SHEETS}",
                 drawing_title="BEAM CLAMP PLATES + SPACER BLOCKS",
-                subtitle="FABRICATION — 304 SS 1/4in PLATE (4 REQ) · 6061-T6 SPACER (4 REQ)",
+                subtitle=f"FABRICATION — 304 SS {fmt_in(CL_T)} PLATE (4 REQ) · 6061-T6 SPACERS ({2 * N_SP} REQ)",
                 scale_note="ENLARGED DETAIL — ALL DIMS IN mm", height=0.7)
     _save(fig, "spray-bar-sheet12")
 

@@ -29,7 +29,7 @@ import math
 import textwrap
 import os
 
-from tbs_constants import C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_LT_DRUM, DRUM_CX, DRUM_CY, DRUM_D, DRUM_H_LT, PANEL_FLOOR_GAP, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_LAP_H, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_PITCH, LT_RIVET_N, LT_RIM_LEG, LT_RIM_T, LT_RIM_RIVET_PITCH, LT_SHELL_ARC, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_PLATE_T, LT_TOPRING_OD, LT_COLLAR_OD, LT_RING_BOLT_PCD, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_AXLE_BEAM_H, LT_AXLE_BEAM_W, LT_AXLE_BEAM_T, LT_AXLE_BEAM_SPAN, LT_STUB_SHAFT_L, LT_BRG_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_TBEAM_Z0, LT_BBEAM_Z1, LT_EDGE_CHAN_LEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_END_BOLT, LT_STRIP_LEG, LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_HOUSING_ARC, LT_HOUSING_RIVET_PITCH, LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_N, LT_DRUM_CLEAR_H, LT_WIPER_N, LT_WIPER_TRIM, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_END_SEAL_T, LT_END_SEAL_W, DIAGRAM_DPI, DIAGRAMS_DIR, FONT, BG
+from tbs_constants import C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_LT_DRUM, DRUM_CX, DRUM_CY, DRUM_D, DRUM_H_LT, PANEL_FLOOR_GAP, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_LAP_H, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_PITCH, LT_RIVET_N, LT_RIM_LEG, LT_RIM_T, LT_RIM_RIVET_PITCH, LT_SHELL_ARC, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_PLATE_T, LT_TOPRING_OD, LT_COLLAR_OD, LT_RING_BOLT_PCD, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_AXLE_BEAM_H, LT_AXLE_BEAM_W, LT_AXLE_BEAM_T, LT_AXLE_BEAM_SPAN, LT_STUB_SHAFT_L, LT_BRG_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_TBEAM_Z0, LT_BBEAM_Z1, LT_EDGE_CHAN_LEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_END_BOLT, LT_STRIP_LEG, LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_HOUSING_ARC, LT_HOUSING_RIVET_PITCH, LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_N, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_N, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_WELD, LT_HOUSING_RIVET_DZ, LT_DRUM_CLEAR_H, LT_WIPER_N, LT_WIPER_TRIM, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_END_SEAL_T, LT_END_SEAL_W, DIAGRAM_DPI, DIAGRAMS_DIR, FONT, BG
 from tbs_drawing import (
     draw_dim_h, draw_dim_v, draw_rect, draw_circle, draw_cl_v, draw_cl_h,
     leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in,
@@ -423,6 +423,8 @@ def draw_sheet2():
     NOTCH_DEG = 4
     ntw = round((2 * NOTCH_DEG / 360.0) * 2 * math.pi * R)   # axle-beam notch (developed), cut to whole mm
     zb0, zt1 = -EXT_BOT, HOUSING_H + EXT_TOP              # blank bottom / top
+    RV_N, RV_DZ = LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_DZ
+    RV_P = PW / RV_N                                      # developed rivet pitch (half-pitch margins clear the H-mullions)
 
     GAP = 520
     pAx, pBx = 0.0, PW + GAP                              # panel A / panel B left x
@@ -440,8 +442,11 @@ def draw_sheet2():
 
     def panel(px, label, center_deg, edges):
         draw_rect(ax, px, zb0, PW, FULL_H, fc="#DDE4EC", lw=2.0, zorder=3)
-        for zf in (0, HOUSING_H):                                    # inner beam-face fix lines
+        for zf in (0, HOUSING_H):                                    # inner beam faces (= rivet-ring faces)
             ax.plot([px, px + PW], [zf, zf], color="#8A6A20", lw=1.0, ls=(0, (6, 4)), zorder=6)
+        for k in range(RV_N):                                        # rivet rows → the rolled rivet ring behind
+            for zr in (RV_DZ, HOUSING_H - RV_DZ):
+                draw_circle(ax, px + RV_P * (k + 0.5), zr, 9, lw=0.8, color="#CC4422", fill=True, fc="#CC4422", zorder=8)
         xc = px + PW / 2                                             # axle-beam notch at the panel center
         for zb, hb in ((zb0, EXT_BOT), (HOUSING_H, EXT_TOP)):
             draw_rect(ax, xc - ntw / 2, zb, ntw, hb, fc="white", lw=1.2, zorder=7)
@@ -455,6 +460,14 @@ def draw_sheet2():
         draw_dim_h(ax, xc - ntw / 2, xc + ntw / 2, zt1 + 40, f"{fmt_mm(ntw)}", offset=24, fs=5.6, font=FONT)
 
     panel(pAx, "NEAR-Yd (A)", 90, (40, 140))
+    xr = pAx + PW + 70                                    # rivet-row heights off the blank edges
+    draw_dim_v(ax, xr, zb0, RV_DZ, f"{fmt_mm(round(EXT_BOT + RV_DZ, 1))} RIVET ROW", offset=40, fs=6, right=True, font=FONT)
+    draw_dim_v(ax, xr, HOUSING_H - RV_DZ, zt1, f"{fmt_mm(round(EXT_TOP + RV_DZ, 1))} RIVET ROW", offset=40, fs=6, right=True, font=FONT)
+    zp = HOUSING_H - RV_DZ - 90                           # rivet spacing along the developed edge
+    for xw in (pAx + RV_P / 2, pAx + RV_P * 1.5):
+        ax.plot([xw, xw], [zp, HOUSING_H - RV_DZ], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
+    draw_dim_h(ax, pAx, pAx + RV_P / 2, zp, fmt_mm(round(RV_P / 2, 1)), offset=24, fs=6, above=False, font=FONT)
+    draw_dim_h(ax, pAx + RV_P / 2, pAx + RV_P * 1.5, zp, f"{fmt_mm(round(RV_P, 1))} PITCH ({RV_N}× per edge)", offset=24, fs=6, font=FONT)
     panel(pBx, "FAR-Yd (B)", 270, (220, 320))
 
     # full-height + extension dims on panel A's left
@@ -491,7 +504,8 @@ def draw_sheet2():
         f"   notch ({fmt_mm(ntw)}) in each, top ({fmt_mm(EXT_TOP)}) + bottom ({fmt_mm(EXT_BOT)}) extension band.",
         f"2. Cut 4 band pieces {fmt_num(BW)} × {SILL_H}/{fmt_mm(HEADER_H)} (sill + header, ×2 openings).",
         "3. Slide each panel edge into an opening H-mullion (4 total); glue/rivet the sill + header bands",
-        "   into the H's opposite slot + across the opening. Rivet the panels' top/bottom edges to the beams.",
+        "   into the H's opposite slot + across the opening. Rivet the panels' top/bottom rows (red) to the rolled",
+        f"   steel RIVET RING behind the skin (Sheet 9) — drill #30 through skin + ring leg, {2 * LT_HOUSING_RIVET_N} rivets in all.",
         "4. LIGHT-SEAL each axle-beam notch (4 total): closed-cell EPDM foam gasket wrapped round the beam,",
         "   compressed in the notch gap + a DP8010/silicone bead — static light-tight seal (the notch is otherwise a light leak).",
         "5. Interior face black-pigmented; exterior UV-stabilized — no primer.",
@@ -1706,7 +1720,7 @@ def draw_sheet8():
         f"Box: {RHS}×{RHS}×{LT_FRAME_T} steel RHS — 4 corner posts + perimeter rails (welded). No jamb posts: the two HDPE arc panels slide into 4 Al H-mullions at the opening edges (below).",
         f"Axle beams: {LT_AXLE_BEAM_H}×{LT_AXLE_BEAM_W}×{LT_AXLE_BEAM_T} steel RHS (= the perimeter section — the 962mm span is barely stressed, δ≈0.3mm under the hung drum), span Yd ({fmt_mm(LT_AXLE_BEAM_SPAN)}) at the drum axis; carry the SKF 6215 at midspan (drum hangs from the top beam).",
         f"Bearing mount plate: {fmt_dia(LT_BRG_PLATE_OD)}×{LT_BRG_PLATE_T} steel disc welded across each beam — the ring/collar bolt to THIS, not the beam wall (their Ø200 bolt circle is far wider than the 50mm beam). Seats: upper isolated 6061-T6 Al ring ({fmt_dia(LT_TOPRING_OD)}, {LT_FRAME_MOUNT_BOLT_TOP}×M10); lower steel collar ({fmt_dia(LT_COLLAR_OD)}, {LT_FRAME_MOUNT_BOLT_BOT}×M10).",
-        f"Housing = TWO 100° HDPE arc panels (no welded seam) that slide into {LT_HBAR_N}× Al H-mullions (Eagle SGN-113 H-divider) at the opening edges + sill/header band pieces; the panels' top/bottom edges blind-rivet DIRECTLY to the beams (no rim-angle). The H-mullion ends bolt (M{LT_HBAR_END_BOLT} via L-clip) to 4× 1×1×1/8 Al angle SUPPORT STRIPS (gold, plan — one across each opening top+bottom, rail-to-rail) that blind-rivet to the beams — see Sheet 9. Drum rotates free inside.",
+        f"Housing = TWO 100° HDPE arc panels (no welded seam) that slide into {LT_HBAR_N}× Al H-mullions (Eagle SGN-113 H-divider) at the opening edges + sill/header band pieces; the panels' top/bottom rows blind-rivet to a rolled steel RIVET RING welded to the beams (Sheet 9). The H-mullion ends bolt (M{LT_HBAR_END_BOLT} via L-clip) to 4× 1×1×1/8 Al angle SUPPORT STRIPS (gold, plan — one across each opening top+bottom, rail-to-rail) that blind-rivet to the beams — see Sheet 9. Drum rotates free inside.",
         "The cage is welded into the panel top/bottom rails → one structure, swings together. Panel frame owned by the hinged-panel report.",
         "WELDS (red triangles): 6mm fillet weld all-round at every member junction — each corner post to the top/bottom axle beams + perimeter rails, and the axle beam ends to the rails (typ., both views).",
         "ALL DIMS IN mm · plate thickness exaggerated for clarity",
@@ -1741,42 +1755,56 @@ def draw_sheet9():
     ax.set_aspect("equal")
     ax.axis("off")
 
-    # ── SECTION A-A — housing skin → frame beam (DIRECT fix · SCALE 7:1) ───────
-    # Taken at an axle-beam crossing (90°/270°): the skin extension laps the beam OUTER
-    # face and blind-rivets straight to it. Rim-angle DROPPED 2026-09-08. z=0 is the beam
-    # OUTER (top) face; the beam runs down to z=-EXT (inner face); the skin laps up to z=0.
+    # ── SECTION A-A — housing skin → rolled RIVET RING (radial, at the top axle beam · SCALE 7:1) ──
+    # Cut on the 90°/270° radius, where the axle beam crosses the wall (skin notched round it). x=0 is
+    # the skin bore (= the ring heel), skin outboard to +x; ZA is the top-beam underside (= ring top face).
     S = 7                                     # drawn = real mm × 7 (both axes)
     HOUT = S * LT_HOUSING_T                    # housing skin thickness (5mm / 3/16in)
-    EXT  = S * (LT_CAGE_TOP - LT_HOUSING_Z_TOP)  # skin extension past the inner face = 50mm
-    BW   = 170                                  # beam chunk shown (broken interior — not the full 50mm width)
-    _fw  = S * LT_FRAME_T                       # frame-beam wall (3mm RHS)
-    RVD  = S * LT_RIVET_D                       # rivet Ø (3.18mm, 1/8")
-    ax.text(-120, Z_HI - 40, "SECTION A–A  (housing skin → beam · direct fix · SCALE 7:1)",
+    RL, RT = S * LT_HOUSING_RING_LEG, S * LT_HOUSING_RING_T
+    RDZ = S * LT_HOUSING_RIVET_DZ              # rivet row below the beam face
+    WLD = S * LT_HOUSING_RING_WELD
+    RVD = S * LT_RIVET_D                       # rivet Ø (3.18mm, 1/8")
+    ZA = -40                                   # beam underside (drawn z)
+    BMH = 170                                  # beam chunk shown above ZA (broken — not the full 50mm depth)
+    _fw = S * LT_AXLE_BEAM_T                   # beam wall (3mm RHS)
+    BX0, BX1 = -320, 75                        # beam chunk: runs radially through the skin notch
+    ax.text(-120, Z_HI - 40, "SECTION A–A  (housing skin → rolled RIVET RING · on the axle-beam radius · SCALE 7:1)",
             ha="center", va="top", fontsize=8.5, color=TITLE_COL, fontweight="bold",
             **FONT, zorder=15)
-    # frame beam — 50mm-tall RHS; its outer wall (x=-_fw..0) is the wall the skin rivets to,
-    # the bore + rest of the beam broken to the left.
-    draw_rect(ax, -BW, -EXT, BW, EXT, fc=C_STEEL, lw=1.6, zorder=4)                   # beam near-wall region
-    draw_rect(ax, -BW, -EXT, BW - _fw, EXT, fc=BG, lw=0.9, zorder=5)                  # HOLLOW bore behind the outer wall
-    for zz in (-0.7 * EXT, -0.5 * EXT, -0.3 * EXT):                                   # break line (beam continues left)
-        ax.plot([-BW - 4, -BW + 4], [zz - 8, zz + 8], color=C_OUT, lw=0.6, zorder=7)
-    # housing skin — laps the beam outer wall over the 50mm extension; top edge flush with the
-    # beam OUTER face (z=0); the main skin continues down (broken below the inner face).
-    draw_rect(ax, 0, -EXT - 130, HOUT, EXT + 130, fc="#DDE4EC", lw=1.6, zorder=6)
-    for zz in (-EXT - 70, -EXT - 85, -EXT - 100):                                    # break line (main skin continues down)
+    draw_rect(ax, BX0, ZA, BX1 - BX0, BMH, fc=C_STEEL, lw=1.6, zorder=4)            # axle beam (longitudinal)
+    draw_rect(ax, BX0, ZA + _fw, BX1 - BX0, BMH - _fw, fc=BG, lw=0.0, zorder=5)      # hollow bore above the bottom wall
+    for xb in (BX0, BX1):                                                            # break lines (beam continues both ways)
+        for zz in (ZA + 0.3 * BMH, ZA + 0.6 * BMH):
+            ax.plot([xb - 4, xb + 4], [zz - 8, zz + 8], color=C_OUT, lw=0.6, zorder=7)
+    ax.plot([BX0, BX1], [ZA + BMH, ZA + BMH], color=C_OUT, lw=0.6, ls=(0, (6, 4)), zorder=7)
+    draw_rect(ax, 0, ZA - RL - 200, HOUT, RL + 200, fc="#DDE4EC", lw=1.6, zorder=6)   # skin: stops at the beam (notch)
+    for zz in (ZA - RL - 150, ZA - RL - 165, ZA - RL - 180):                         # break line (main skin continues down)
         ax.plot([-3, HOUT + 3], [zz - 4, zz + 4], color=C_OUT, lw=0.6, zorder=7)
-    blind_rivet(ax, (HOUT - _fw) / 2, -EXT * 0.5, 0, HOUT + _fw, d=RVD)              # horizontal — set from the skin side
-    draw_dim_v(ax, HOUT + 40, -EXT, 0, f"{fmt_mm(LT_CAGE_TOP - LT_HOUSING_Z_TOP)} LAP\n(→ beam outer face)", offset=40, fs=6.5, right=True, font=FONT)
-    draw_dim_h(ax, 0, HOUT, -EXT - 44, f"{fmt_mm(LT_HOUSING_T)} (3/16in) SKIN", offset=44, fs=6.2, above=False, font=FONT)
-    leader(ax, -_fw / 2, -EXT * 0.18, -150, 70, "FRAME BEAM (steel RHS · Sheet 8)\nskin rivets into the 3mm outer wall\n(set head inside the closed bore)",
+    l_angle(ax, 0, ZA, -RL, -RL, RT, fc=C_STEEL, lw=1.6, zorder=6)                   # rolled 1×1×1/8 angle, leg-in
+    ax.add_patch(mpatches.Polygon([(-RL, ZA), (-RL - WLD, ZA), (-RL, ZA - WLD)], closed=True,
+                                  fc="#CC4422", ec="#CC4422", zorder=8))             # toe fillet (flat leg → beam)
+    blind_rivet(ax, (HOUT - RT) / 2, ZA - RDZ, 0, HOUT + RT, d=RVD)                   # set from outside; set head inside the leg
+    draw_dim_v(ax, HOUT + 150, ZA - RL, ZA, f"{fmt_mm(LT_HOUSING_RING_LEG)} LEG", offset=40, fs=6.5, right=True, font=FONT)
+    draw_dim_h(ax, -RL, 0, ZA - RL - 40, f"{fmt_mm(LT_HOUSING_RING_LEG)} LEG", offset=28, fs=6.2, above=False, font=FONT)
+    draw_dim_v(ax, -RL - 50, ZA - RT, ZA, f"{fmt_mm(LT_HOUSING_RING_T)}", offset=14, fs=6.0, perpendicular=True, font=FONT)
+    draw_dim_v(ax, HOUT + 45, ZA - RDZ, ZA, f"{fmt_mm(round(LT_HOUSING_RIVET_DZ, 1))} RIVET ROW\n(below the beam face)", offset=40, fs=6.2, right=True, font=FONT)
+    draw_dim_h(ax, 0, HOUT, ZA - RL - 215, f"{fmt_mm(LT_HOUSING_T)} (3/16in) SKIN", offset=24, fs=6.2, above=False, font=FONT)
+    leader(ax, -230, ZA + _fw / 2, -150, ZA + BMH + 55,
+           f"TOP AXLE BEAM {LT_AXLE_BEAM_H}×{LT_AXLE_BEAM_W}×{LT_AXLE_BEAM_T} RHS (Sheet 8) — runs radially\nthrough the skin notch (EPDM light-seal, note 2)",
            fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
-    leader(ax, HOUT, -EXT * 0.72, 150, -EXT - 90, f"FIXED HOUSING SKIN {fmt_mm(LT_HOUSING_T)} (3/16in) UV-HDPE\nextends to the beam OUTER face — NO rim-angle",
+    leader(ax, -RL * 0.45, ZA - RT, -172, ZA - 125,
+           f"RIVET RING\n{fmt_in(LT_HOUSING_RING_LEG)}×{fmt_in(LT_HOUSING_RING_LEG)}×{fmt_in(LT_HOUSING_RING_T)} A36\nangle, rolled\nLEG-IN, heel R{fmt_num(LT_HOUSING_RING_R)}",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
-    leader(ax, (HOUT - _fw) / 2, -EXT * 0.5, 150, -EXT * 0.5 + 20, f"{fmt_in(LT_RIVET_D)} SS BLIND RIVET (low-profile head)\nthru skin + beam wall @ ~{fmt_mm(LT_HOUSING_RIVET_PITCH)}",
+    leader(ax, -RL - WLD / 3, ZA - WLD / 3, -205, ZA - RL - 115,
+           f"{fmt_mm(LT_HOUSING_RING_WELD)} FILLET\nflat leg → beam, both\nbeam sides + toe",
+           fs=6.5, color="#CC4422", ha="right", arrow_style="->", font=FONT)
+    leader(ax, HOUT + 8, ZA - RDZ, 60, ZA - RL - 65, f"{fmt_in(LT_RIVET_D)} SS BLIND RIVET 97525A435 @ ~{fmt_mm(LT_HOUSING_RIVET_PITCH)}\nthru skin + ring leg (grip {fmt_mm(round(LT_HOUSING_T + LT_HOUSING_RING_T, 1))}) · set from outside",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
-    ax.text(150, -EXT - 175, "(bottom edge identical, mirrored, to the bottom beam)",
+    leader(ax, HOUT, ZA - RL - 100, 150, ZA - RL - 150, f"FIXED HOUSING SKIN {fmt_mm(LT_HOUSING_T)} (3/16in) UV-HDPE —\nnotched here; beside the notch it runs on up\nto the beam top face (Sheet 2)",
+           fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
+    ax.text(-120, ZA - RL - 300, f"(bottom end mirrored: the ring sits ON the bottom beam, rivet row {fmt_mm(round(LT_HOUSING_RIVET_DZ, 1))} above it)",
             ha="center", va="center", fontsize=6.2, color=C_DIM, **FONT, zorder=9)
-    sbx, sbz = -300, -EXT - 175                                                      # section scale bar (20mm)
+    sbx, sbz = -430, ZA - RL - 255                                                   # section scale bar (20mm)
     ax.plot([sbx, sbx + S * 20], [sbz, sbz], color=C_OUT, lw=1.4, zorder=8)
     for xt in (sbx, sbx + S * 10, sbx + S * 20):
         ax.plot([xt, xt], [sbz - 6, sbz + 6], color=C_OUT, lw=1.0, zorder=8)
@@ -1836,6 +1864,21 @@ def draw_sheet9():
             t = math.radians(a_lo + (a_hi - a_lo) * (k + 0.5) / n)
             draw_circle(ax, pcx + pr * math.cos(t), pcz + pr * math.sin(t), 5,
                         lw=0.8, color="#CC4422", fill=True, fc="#CC4422", zorder=7)
+    # rolled RIVET RING segments behind the skin (one per arc per end) + the axle beam crossing each arc
+    rr = (LT_HOUSING_RING_R - LT_HOUSING_RING_LEG / 2) / 2
+    for ac in (90, 270):
+        r0, r1 = ac - LT_HOUSING_RING_ARC / 2, ac + LT_HOUSING_RING_ARC / 2
+        ts = [math.radians(r0 + (r1 - r0) * k / 40) for k in range(41)]
+        ax.plot([pcx + rr * math.cos(t) for t in ts], [pcz + rr * math.sin(t) for t in ts],
+                color="#6A6A74", lw=4.5, solid_capstyle="butt", zorder=5)
+        bz0 = pcz + pr - 40 if ac == 90 else pcz - pr - 30                         # beam stub across the arc (1:2)
+        draw_rect(ax, pcx - LT_AXLE_BEAM_W / 4, bz0, LT_AXLE_BEAM_W / 2, 70, fc=C_STEEL, lw=0.8, zorder=4)
+    e0 = math.radians(90 + LT_HOUSING_RING_ARC / 2)
+    leader(ax, pcx + rr * math.cos(e0), pcz + rr * math.sin(e0), pcx - pr - 20, pcz + pr + 40,
+           f"RIVET RING — {LT_HOUSING_RING_N} segments × {LT_HOUSING_RING_ARC:.1f}°\n(ends {fmt_mm(LT_HOUSING_RING_END_CLR)} clear of the H-mullion flange)",
+           fs=6.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
+    leader(ax, pcx + LT_AXLE_BEAM_W / 4, pcz + pr + 20, pcx + 60, pcz + pr + 65,
+           "AXLE BEAM\n(ring welded under it)", fs=6.0, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     for oc, tag, col in ((180, "EXT", "#5060A0"), (0, "INT", "#407040")):
         ax.text(pcx + (pr + 70) * math.cos(math.radians(oc)),
                 pcz + (pr + 70) * math.sin(math.radians(oc)), f"{tag}\nOPENING\n(no rim)",
@@ -1849,12 +1892,12 @@ def draw_sheet9():
 
     notes = [
         "HOUSING → FRAME ATTACHMENT  (fixed outer skin — does NOT rotate)",
-        f"1. The housing skin extends to the beam OUTER faces (+{LT_CAGE_TOP - LT_HOUSING_Z_TOP} top / +{LT_HOUSING_Z_BOT - LT_CAGE_BOT} bottom past the inner faces) and BLIND-RIVETS DIRECTLY to the frame top + bottom beams (SECTION A-A; Ø1/8\" 18-8 SS, McMaster 97525A435, {fmt_mm(LT_HOUSING_T)} HDPE → 3mm steel wall, ~{fmt_mm(LT_HOUSING_RIVET_PITCH)} pitch; two 100° arcs — the openings carry no fixing). Set from outside; the set head forms inside the closed RHS. No rim-angle, no welds, no self-drillers.",
+        f"1. The skin extends to the beam OUTER faces; its top + bottom rows BLIND-RIVET to a rolled steel RIVET RING behind it (SECTION A-A): {fmt_in(LT_HOUSING_RING_LEG)}×{fmt_in(LT_HOUSING_RING_LEG)}×{fmt_in(LT_HOUSING_RING_T)} A36 angle rolled leg-in, heel R{fmt_num(LT_HOUSING_RING_R)} on the bore, {LT_HOUSING_RING_N} segments of {LT_HOUSING_RING_ARC:.1f}° (one per 100° arc per end). Top segments hang under the top beam, bottom ones sit on the bottom beam; each is welded to its beam at mid-arc ({fmt_mm(LT_HOUSING_RING_WELD)} fillet). The beams meet the skin only at the notches, so the ring is what the rivets grip. 97525A435 Ø1/8\" 18-8 SS, {fmt_mm(LT_HOUSING_T)} HDPE + {fmt_mm(LT_HOUSING_RING_T)} leg; set from outside.",
         f"2. The two central axle beams PASS THROUGH the wall at 90° + 270° (beam half-span 481 > housing R{int(DRUM_D // 2)}), so each extension band is NOTCHED around the beam (≈56mm — see Sheet 2). A closed-cell EPDM foam LIGHT-SEAL (ll-beam-notch-seal) wraps the beam at each of the 4 notches + a DP8010/silicone bead — a STATIC light-tight seal (beam + housing both fixed). WITHOUT it the notch is a light leak.",
-        f"3. Drill #30 (Ø{fmt_num(LT_RIVET_HOLE)}), {LT_HOUSING_RIVET_N}× {fmt_in(LT_RIVET_D)} SS blind rivets per edge ({LT_HOUSING_RIVETS_PER_ARC} per arc, end rivets included); light-tightness is carried by the drum + running-gap wipers (the skin edge is a structural fix, not a light seal).",
+        f"3. Drill #30 (Ø{fmt_num(LT_RIVET_HOLE)}) through skin + ring leg, {LT_HOUSING_RIVET_N}× {fmt_in(LT_RIVET_D)} SS blind rivets per edge ({LT_HOUSING_RIVETS_PER_ARC} per arc at an even pitch, half a pitch in from each H-mullion — all on the ring and clear of the beam weld; Sheet 2); light-tightness is carried by the drum + running-gap wipers (the skin edge is a structural fix, not a light seal).",
         f"4. NO WELDED SEAM — the housing is TWO 100° arc panels that SLIDE into {LT_HBAR_N} opening-edge Al H-MULLIONS (DETAIL B; Eagle SGN-113 H-divider). One slot takes the arc-panel edge (full height); the sill/header BAND pieces (glued/riveted) take the opposite slot at top + bottom. Riveted thru the flange + HDPE @ ~{fmt_mm(LT_HBAR_RIVET_PITCH)}.",
         f"5. The 4 H-mullions run full height and their ends bolt (1× M{LT_HBAR_END_BOLT}/end via L-clip) to 4 formed-Al SUPPORT STRIPS — one across each opening (top + bottom), rail-to-rail; each strip blind-rivets to the frame beams (Sheet 8).",
-        f"6. MID-HEIGHT STIFFENER (optional — field-confirm): each ~{fmt_mm(LT_HOUSING_Z_TOP - LT_HOUSING_Z_BOT)}-tall 100° HDPE arc panel is edge-supported ONLY (its two H-mullions + the top/bottom beams), with no intermediate support. The R{int(DRUM_D // 2)} cylindrical curvature carries the span, but if the built panel reads floppy a mid-height Al angle ring (arc'd to R{int(DRUM_D // 2)}, blind-riveted across each panel, ends landing on the X-near/far frame rails like the support strips) MAY be added to kill mid-span flex. Not currently fitted.",
+        f"6. MID-HEIGHT STIFFENER (optional — field-confirm): each ~{fmt_mm(LT_HOUSING_Z_TOP - LT_HOUSING_Z_BOT)}-tall 100° arc panel is edge-supported only (its two H-mullions + the rivet rings). If the built panel reads floppy, add a mid-height Al angle ring (arc'd to R{int(DRUM_D // 2)}, blind-riveted across the panel, ends on the X-near/far frame rails). Not currently fitted.",
         "SECTION A–A 7:1 · DETAIL B 7:1 · HOUSING PLAN 1:2 · fastener symbols schematic · ALL DIMS IN mm",
     ]
     draw_notes(ax, notes, X_LO + 930, -320, 14, fs=5, font=FONT, width=650,
@@ -1965,13 +2008,20 @@ def draw_sheet10():
     # leader below. (No horizontal seal element here — that was a stale felt-seal artifact.)
 
     # ── FIXED outer skin — at the beam azimuth (90°/270°) the axle beam half-span (481) exceeds the
-    #    housing R (400), so the beam passes THROUGH the wall and the skin is NOTCHED around it here:
-    #    NO skin across the beam, and NO rivet in this plane. The skin laps + rivets to the beam SIDE
-    #    walls just off this section (full detail Sheet 9); an EPDM-foam light-seal fills the notch gap.
+    #    housing R (400), so the beam passes THROUGH the wall and the skin is NOTCHED around it here
+    #    (EPDM-foam light-seal in the notch gap). The skin's top rivet row lands on the rolled RIVET
+    #    RING welded under the beam (full detail Sheet 9); the nearest rivets sit just off this plane.
     draw_rect(ax, HIR_, Z_BRK, LT_HOUSING_T, Z_BEAM0 - Z_BRK, fc="#DDE4EC", lw=1.0, zorder=6)  # skin stops at the beam underside (notched around the beam above)
-    leader(ax, HIR_ + LT_HOUSING_T, Z_BEAM0 - 6, HIR_ - 63, Z_BEAM0 - 24,
-           "SKIN NOTCHED around the beam\n(beam penetrates the wall @ 90°/270°) — EPDM-FOAM\nLIGHT-SEAL in the notch gap; skin laps + rivets to the\nbeam SIDE walls off-section (Sheet 9)",
-           fs=5.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
+    RGL, RGT = LT_HOUSING_RING_LEG, LT_HOUSING_RING_T
+    l_angle(ax, HIR_, Z_BEAM0, -RGL, -RGL, RGT, fc=C_STEEL, lw=1.0, zorder=7)          # rivet ring (rolled angle, leg-in)
+    ax.add_patch(mpatches.Polygon([(HIR_ - RGL, Z_BEAM0), (HIR_ - RGL - LT_HOUSING_RING_WELD * 1.6, Z_BEAM0),
+                                   (HIR_ - RGL, Z_BEAM0 - LT_HOUSING_RING_WELD * 1.6)], closed=True,
+                                  fc="#CC4422", ec="#CC4422", zorder=8))             # toe fillet → beam
+    blind_rivet(ax, HIR_ + (LT_HOUSING_T - RGT) / 2, Z_BEAM0 - LT_HOUSING_RIVET_DZ, 0,
+                LT_HOUSING_T + RGT, d=LT_RIVET_D)                                       # skin → ring (row just off-section)
+    leader(ax, HIR_ - RGL * 0.3, Z_BEAM0 + 2, HIR_ + 10, Z_BEAM0 + LT_AXLE_BEAM_H + 70,
+           f"RIVET RING {fmt_in(RGL)}×{fmt_in(RGL)}×{fmt_in(RGT)} steel\nangle, welded under the beam;\nskin rivets to its leg (row just\noff-section) · skin NOTCHED round\nthe beam (EPDM LIGHT-SEAL) · Sheet 9",
+           fs=5.2, color=C_OUT, ha="left", arrow_style="->", font=FONT)
 
     # break lines (drum + housing continue down to the floor) ─────────────────
     for r0, r1 in ((DIR_ - 4, DOR_ + 4), (HIR_ - 4, HOR_ + 4)):
@@ -1979,9 +2029,9 @@ def draw_sheet10():
             ax.plot([r0, r1], [Z_BRK + 6 + dz, Z_BRK + 14 + dz], color=C_OUT, lw=0.6, zorder=9)
 
     # ── Detail bubbles → the enlarged joint sheets (A→4, B→8; see notes) ─────
-    for (rc, zc, tag) in ((CAPR, LT_LAP_H / 2, "A"), (HIR_, Z_BEAM0 + LT_AXLE_BEAM_H / 2, "B")):
-        draw_circle(ax, rc, zc, 40, lw=1.0, color=C_DIM, ls="--", zorder=8)
-        leader(ax, rc - 34, zc, rc - 95, zc, tag, fs=11, color=C_DIM,
+    for (rc, zc, tag) in ((CAPR, LT_LAP_H / 2, "A"), (HIR_ - 12, Z_BEAM0 - 10, "B")):
+        draw_circle(ax, rc, zc, 22, lw=1.0, color=C_DIM, ls="--", zorder=8)
+        leader(ax, rc - 18, zc, rc - 80, zc, tag, fs=11, color=C_DIM,
                ha="center", va="center", arrow_style="->", lw=0.9, zorder=9,
                font={**FONT, "fontweight": "bold"})
 
@@ -2003,9 +2053,9 @@ def draw_sheet10():
                offset=14, fs=6.0, above=False, font=FONT)
     draw_dim_h(ax, 0, HOR_, -LT_CAP_TOP_T - 135, f"R{fmt_num(HOR_)} — B: fixed housing rail ({fmt_dia(DRUM_D)})",
                offset=14, fs=6.0, above=False, font=FONT)
-    draw_dim_v(ax, HOR_ + 65, LT_LAP_H / 2, Z_BEAM0 + LT_AXLE_BEAM_H / 2,
-               f"{fmt_mm(Z_BEAM0 + LT_AXLE_BEAM_H / 2 - LT_LAP_H / 2)} — A→B joint rise\n(drum joint at cap · housing joint at beam)",
-               offset=38, fs=6.0, right=True, font=FONT)
+    draw_dim_v(ax, HOR_ + 45, LT_LAP_H / 2, Z_BEAM0 - LT_HOUSING_RIVET_DZ,
+               f"{fmt_mm(round(Z_BEAM0 - LT_HOUSING_RIVET_DZ - LT_LAP_H / 2, 1))} A→B RISE",
+               offset=14, fs=6.0, font=FONT)
     draw_dim_h(ax, HOR_, POST_R0, -55, f"{fmt_mm(POST_R0 - HOR_)} — fixed housing outer skin → corner post",
                offset=32, fs=6.0, above=False, font=FONT)
 
@@ -2021,7 +2071,7 @@ def draw_sheet10():
            fs=6.5, color=C_OUT, ha="center", arrow_style="->", font=FONT)
     leader(ax, 30, 8, -20, -20, "Al CAP + BOLTED\nSTUB HUB (4×M10)", fs=6.5, color=C_OUT,
            ha="right", arrow_style="->", font=FONT)
-    leader(ax, DOR_ + RUN_GAP / 2, LT_LAP_H / 2, 575, 55,
+    leader(ax, DOR_ + RUN_GAP / 2, -20, 575, 55,
            f"RUNNING GAP {fmt_mm(RUN_GAP)} — {LT_WIPER_N}× 74405T126 strip brushes in\n8813T426 holders FLANGE-RIVETED to the ROTATING\ndrum OD, bristles wiping the fixed bore\n(Sheets 4/7)",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     leader(ax, LT_AXLE_BEAM_SPAN / 2 - 60, Z_BEAM0 + LT_AXLE_BEAM_H / 2, 575, Z_BEAM0 + 120,
@@ -2037,8 +2087,8 @@ def draw_sheet10():
         "COMBINED TOP-END ASSEMBLY  (drawn to scale — see 100mm bar)",
         "The rotating drum (cap + shell on the stub shaft) hangs from the central bearing and turns inside the fixed housing; the two never touch — a brush-sealed running gap separates them (4× vertical 74405T126 strip brushes on the drum OD, Sheets 4 & 7).",
         "INNER joint (rotating), DETAIL A: drum shell laps the cap rim-angle — SS blind rivets + DP8010; full detail on Sheet 4.",
-        "OUTER joint (fixed), DETAIL B: the housing skin extends to the beam OUTER face and blind-rivets DIRECTLY to the axle beam (no rim-angle); full detail on Sheet 9.",
-        "The two joints sit at different heights (drum joint at the cap, housing joint at the beam) and on opposite walls of the running gap, so the rotating rivets always clear the fixed ones.",
+        "OUTER joint (fixed), DETAIL B: the housing skin blind-rivets to a rolled steel RIVET RING welded under the axle beam (the beam itself meets the skin only at the notch); full detail on Sheet 9.",
+        "The two joints sit at different heights (drum joint at the cap, housing joint at the rivet ring under the beam) and on opposite walls of the running gap, so the rotating rivets always clear the fixed ones.",
         f"Drum + housing continue below the break lines to the floor (drum {fmt_mm(DRUM_H_LT - PANEL_FLOOR_GAP)}, floor gap → cap top; housing skin {fmt_mm(LT_CAGE_TOP - LT_CAGE_BOT)}, beam outer face to outer face). Bottom end mirrors this, with the lower bearing in a welded steel floor collar (Sheet 5). ALL DIMS IN mm.",
     ]
     draw_notes(ax, notes, X_LO + 40, Z_BRK - 170, 14, fs=7, font=FONT, width=650,

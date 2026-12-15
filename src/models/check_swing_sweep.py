@@ -6,7 +6,8 @@ transport, but every model draws them deployed, so the clash checker never sees 
 Builds the swinging assembly in-process (generate_lighttrap_model — the "Panel Swing" dynamic component), samples
 its faces into a point cloud, and sweeps every point through 0..SWING_LOCK_DEG about (PIVOT_X, PIVOT_YD). Each FIXED
 part near the pinhole wall (built in-process from the overview) is tested against the sweep; a part is hit when
-any swept point passes inside its box. Parts that are removed, stowed or folded for transport are excluded by name.
+any swept point passes inside its box. Parts that are removed, stowed or folded for transport are excluded by name; the left film-rail STUBS + their L brackets
+stay (only the removable sections lift out), so they are tested.
 
     python3 src/models/check_swing_sweep.py            # report; exit 1 on a hit
     python3 src/models/check_swing_sweep.py --margin 25  # also flag parts the sweep passes within 25mm of
@@ -31,8 +32,9 @@ TRANSPORT_AWAY = re.compile(r"removable|evap cooler \(|flex duct|push-in couplin
                             r"apron strip|label|ghost|leader", re.I)
 # Parts drawn inside the swing component that are NOT on the panel while it swings: the removable walkway grates and
 # pull-out apron strips (+ their latches) come out first, and the transport stays go on only once it is swung.
+TRANSPORT_STAYS = re.compile(r"U-rail STUB", re.I)   # TL/BL film-rail parts that stay put for transport (the stub; its far-joint L bracket is an open TODO)
 SWING_NOT_MOVING = re.compile(r"removable|apron strip|draw latch|latch keeper|latch bail|\bstay\b|clevis|turnbuckle", re.I)
-_REGION = (-1000, 2700, -45, 1200, 0, 2400)   # X, Yd, Z window that the swing can reach near the door end
+_REGION = (-1000, 2700, -45, 2400, 0, 2400)   # X, Yd, Z window the swing can reach at the door end (both walls)
 
 
 def _faces(ruby):
@@ -123,7 +125,7 @@ def obstacles():
         if m: comp_of.setdefault(m.group(1), comp)
     boxes = {}
     for name, P, v in _faces(ruby):
-        if comp_of.get(name) not in OBSTACLE_COMPONENTS or TRANSPORT_AWAY.search(name):
+        if comp_of.get(name) not in OBSTACLE_COMPONENTS or (TRANSPORT_AWAY.search(name) and not TRANSPORT_STAYS.search(name)):
             continue
         b = _bbox(P, v)
         if name.startswith("Walkway Near"):                  # its door-end lift-out section is out for transport
@@ -149,7 +151,7 @@ def stowed():
             "Solar panels (stowed, on edge)": [t.SOLAR_STOW_X0, sy0, t.SOLAR_STOW_Z0, t.SOLAR_STOW_X0 + t.SOLAR_PANEL_L,
                                                sy0 + n * th + (n - 1) * foam, t.SOLAR_STOW_Z0 + t.SOLAR_PANEL_W],
             "Left rail sections (stowed on the far walkway)": [t.FP_RAIL_STOW_X0, t.FP_RAIL_STOW_YD[0], t.WALKWAY_H,
-                                                              t.FP_RAIL_STOW_X0 + 2090 - t.FP_CORNER_SEAT_PLATE_T, t.FP_RAIL_STOW_YD[1] + t.FP_RAIL_WEB,
+                                                              t.FP_RAIL_STOW_X0 + t.LEFT_CUT_YD - t.FP_CORNER_SEAT_PLATE_T, t.FP_RAIL_STOW_YD[1] + t.FP_RAIL_WEB,
                                                               t.WALKWAY_H + t.FP_RAIL_FLANGE]}
 
 

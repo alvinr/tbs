@@ -2033,7 +2033,8 @@ def sheet9(): _frame_ga(mirror=True)    # Sheet 9 — steel frame GA, exterior m
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet10():
     from tbs_constants import (PIVOT_PLATE_W, PIVOT_PLATE_D, PIVOT_PLATE_T, PIVOT_PLATE_BOLT_DX,
-                               PIVOT_BUSH_Z, FLOOR_PLATE_T)
+                               PIVOT_BUSH_Z, FLOOR_PLATE_T, PIVOT_X, PIVOT_HUB_OD, HP_STILE_X0, HP_STILE_W,
+                               HP_HINGE_BRKT_ZS, HP_HINGE_BRKT_H, HP_HINGE_BRKT_L, PANEL_Z_TOP, HP_STILE_Z0)
     R = PIVOT_POST_OD / 2                   # 44.5 — post radius
     PW, PD, PT, ST = PIVOT_PLATE_W, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T
     BUSH_H = 55
@@ -2079,10 +2080,14 @@ def sheet10():
         for sgn in (-1, 1):
             ax.add_patch(Rectangle((cx + sgn * R, z), sgn * 14, BUSH_H, fc="#C08040", ec=C_OUT, lw=1.0, zorder=6))
     leader(ax, (cx - R - 14, 2030), (LX, 2020), "iglide J journal bushing (×2,\ntop + bottom) JFM-9095-100\n— radial + overturning couple", col=C_OUT)
-    # 3 frame→hub hinge brackets (on the +X side, toward the frame)
-    for z in (300, 1180, 2000):
-        ax.add_patch(Rectangle((cx + R + 14, z - 20), 150, 70, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=6))
-    leader(ax, (cx + R + 164, 2015), (cx + 680, 2160), "3× HINGE BRACKET\n(hub → leaf pivot-edge stile)\n— Sheet 14", col=C_OUT, fw="bold")
+    # 3 frame→hub hinge brackets (on the +X side, toward the frame) + the leaf pivot-edge stile they weld to
+    _sx = cx + PIVOT_X - HP_STILE_X0 - HP_STILE_W                 # stile inboard face (true distance from the axis)
+    for z in HP_HINGE_BRKT_ZS:
+        ax.add_patch(Rectangle((cx + PIVOT_HUB_OD / 2, z), HP_HINGE_BRKT_L, HP_HINGE_BRKT_H, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=6))
+    ax.add_patch(Rectangle((_sx, HP_STILE_Z0), HP_STILE_W, PANEL_Z_TOP - HP_STILE_Z0, fc=C_STEEL, ec=C_OUT, lw=1.0, alpha=0.6, zorder=5))
+    leader(ax, (_sx + HP_STILE_W, 1600), (cx + 520, 1600), "LEAF PIVOT-EDGE STILE\n(2×2 RHS, travels with the leaf)", col=C_OUT)
+    leader(ax, (cx + PIVOT_HUB_OD / 2 + HP_HINGE_BRKT_L / 2, HP_HINGE_BRKT_ZS[2] + HP_HINGE_BRKT_H), (cx + 520, 2160),
+           f"3× HINGE BRACKET {fmt_mm(HP_HINGE_BRKT_H)} tall\n(hub → stile) — Sheet 14", col=C_OUT, fw="bold")
     draw_dim_v(ax, cx - 180, 0, HGT, f"{fmt_mm(HGT)} floor→roof", offset=16, fs=6.6, font=FONT)
     # diameters (dim_h) + component lengths (dim_v) on the pivot post
     draw_dim_h(ax, cx - R, cx + R, HGT + 60, f"{fmt_dia(PIVOT_POST_OD)} CHS post", offset=14, fs=6.4, font=FONT)
@@ -2091,11 +2096,11 @@ def sheet10():
     _bc = [z + BUSH_H / 2 for z in PIVOT_BUSH_Z]
     draw_dim_v(ax, cx + 240, _bc[0], _bc[1], f"{fmt_mm(_bc[1] - _bc[0])} bushing ctrs", offset=16, fs=6.0, font=FONT, right=True)
     # dim_v — the 3 hinge-bracket (leaf) connection heights, ordinate from the floor (Z0)
-    _bkr = cx + R + 164                                          # right edge of the brackets
+    _bkr = _sx + HP_STILE_W                                      # right edge of the stile
     ax.plot([cx - R, _bkr + 200], [0, 0], color=C_OUT, lw=1.0, zorder=2)          # floor baseline
     ax.text(_bkr + 204, 0, "FLOOR (Z0)", fontsize=6, color=C_DIM, va="center", ha="left", **FONT)
-    for i, z in enumerate((300, 1180, 2000)):
-        ax.plot([_bkr, _bkr + 100 + i * 36], [z, z], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)   # witness
+    for i, z in enumerate(HP_HINGE_BRKT_ZS):
+        ax.plot([_bkr, _bkr + 100 + i * 36], [z, z], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)   # witness to the bracket bottom
         draw_dim_v(ax, _bkr + 120 + i * 40, 0, z, f"{fmt_mm(z)}", offset=8, fs=6.0, font=FONT, right=True)
 
     # ── RIGHT: frame→hub bracket is detailed on its own sheet ─────────────────
@@ -2421,66 +2426,70 @@ def sheet13():
 #   no bolts through the closed jamb, which can't be back-tightened).
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet14():
+    from tbs_constants import (PIVOT_X, PIVOT_HUB_OD, HP_STILE_X0, HP_STILE_W, HP_HINGE_BRKT_ZS, HP_HINGE_BRKT_H,
+                               HP_HINGE_BRKT_L, PANEL_Z_TOP, HP_STILE_Z0)
     HGT = C_HGT
+    RH, RP = PIVOT_HUB_OD / 2, PIVOT_POST_OD / 2
+    SX = PIVOT_X - HP_STILE_X0 - HP_STILE_W                        # pivot axis → stile inboard face (125)
     fig, ax = plt.subplots(figsize=(16, 16))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
     ax.set_xlim(-300, 1470)
     ax.set_ylim(-320, HGT + 220)
 
-    # ── LEFT: elevation — hub tube + 3 hinge brackets welded on, tying to the jamb
+    # ── LEFT: elevation — hub tube + 3 hinge brackets welded on, tying to the stile (true distances from the axis)
     cx = 120
     ax.plot([cx, cx], [-30, HGT + 30], color=C_CL, lw=0.8, ls=(0, (8, 4)), zorder=2)
-    ax.add_patch(Rectangle((cx - 58, 40), 116, HGT - 80, fc=C_ALUM, ec=C_OUT, lw=1.2, alpha=0.5, zorder=4))       # hub tube (full height for simplicity)
-    ax.add_patch(Rectangle((cx - 58 + 12, 40), 116 - 24, HGT - 80, fc=BG, ec=C_OUT, lw=0.4, zorder=4))            # bore (post)
-    ax.add_patch(Rectangle((cx + 58 + 120, 0), 30, HGT, fc=C_STEEL, ec=C_OUT, lw=1.1, alpha=0.85, zorder=3))       # leaf pivot-edge stile
-    for z in (300, 1180, 2000):
-        ax.add_patch(Rectangle((cx + 58, z - 22), 120, 66, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=5))               # hinge bracket (welded hub↔leaf stile)
-        for jz in (z - 20, z + 42):                                                                               # weld ticks at the stile
-            ax.add_patch(Polygon([(cx + 178, jz), (cx + 170, jz), (cx + 178, jz + (6 if jz < z else -6))], closed=True, fc=C_OUT, ec="none", zorder=7))
-    leader(ax, (cx, 1400), (cx - 275, 1500), "MOVING HUB TUBE (Ø116)\nrides the fixed Ø89 post\n(Sheet 10)", col=C_OUT, fs=6.5)
-    leader(ax, (cx + 118, 300), (cx - 250, 500), "3× HINGE BRACKET\nwelded to hub + stile", col=C_OUT, fw="bold", fs=6.5)
-    leader(ax, (cx + 178, 2000), (cx + 550, 2200), "LEAF PIVOT-EDGE STILE\n(2×2 RHS — TRAVELS with\nthe leaf, carries its plywood)", col=C_OUT, fw="bold", fs=6.5)
+    ax.add_patch(Rectangle((cx - RH, 40), 2 * RH, HGT - 80, fc=C_ALUM, ec=C_OUT, lw=1.2, alpha=0.5, zorder=4))       # hub tube (full height for simplicity)
+    ax.add_patch(Rectangle((cx - RP, 40), 2 * RP, HGT - 80, fc=BG, ec=C_OUT, lw=0.4, zorder=4))                   # bore (post)
+    ax.add_patch(Rectangle((cx + SX, HP_STILE_Z0), HP_STILE_W, PANEL_Z_TOP - HP_STILE_Z0, fc=C_STEEL, ec=C_OUT, lw=1.1, alpha=0.85, zorder=3))   # leaf pivot-edge stile
+    for z in HP_HINGE_BRKT_ZS:
+        ax.add_patch(Rectangle((cx + RH, z), HP_HINGE_BRKT_L, HP_HINGE_BRKT_H, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=5))   # hinge bracket (welded hub↔stile)
+        for jz in (z, z + HP_HINGE_BRKT_H):                                                                        # weld ticks at the stile
+            ax.add_patch(Polygon([(cx + SX, jz), (cx + SX - 8, jz), (cx + SX, jz + (6 if jz == z else -6))], closed=True, fc=C_OUT, ec="none", zorder=7))
+    leader(ax, (cx, 1400), (cx - 275, 1500), f"MOVING HUB TUBE ({fmt_dia(PIVOT_HUB_OD)})\nrides the fixed {fmt_dia(PIVOT_POST_OD)} post\n(Sheet 10)", col=C_OUT, fs=6.5)
+    leader(ax, (cx + RH + HP_HINGE_BRKT_L / 2, HP_HINGE_BRKT_ZS[0]), (cx - 250, 500), "3× HINGE BRACKET\nwelded to hub + stile", col=C_OUT, fw="bold", fs=6.5)
+    leader(ax, (cx + SX + HP_STILE_W, 2000), (cx + 550, 2200), "LEAF PIVOT-EDGE STILE\n(2×2 RHS — TRAVELS with\nthe leaf)", col=C_OUT, fw="bold", fs=6.5)
     ax.text(cx + 40, HGT + 130, "ELEVATION — 3 brackets up the hub", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)
-    # dim_v — the 3 hinge-bracket (leaf → hub) connection heights, ordinate from the floor (Z0)
-    _lsr = cx + 58 + 120 + 30                                    # just right of the leaf pivot-edge stile
-    ax.plot([cx - 58, _lsr + 20], [0, 0], color=C_OUT, lw=1.0, zorder=2)   # floor baseline
+    # dim_v — bracket bottoms ordinate from the floor (Z0) + the bracket height
+    _lsr = cx + SX + HP_STILE_W                                  # just right of the stile
+    ax.plot([cx - RH, _lsr + 20], [0, 0], color=C_OUT, lw=1.0, zorder=2)   # floor baseline
     ax.text(cx - 200, 0, "FLOOR (Z0)", fontsize=6, color=C_DIM, va="center", ha="left", **FONT)
-    for i, z in enumerate((300, 1180, 2000)):
-        ax.plot([cx + 58 + 120, _lsr + i * 40], [z, z], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)  # witness to the bracket
+    for i, z in enumerate(HP_HINGE_BRKT_ZS):
+        ax.plot([cx + SX, _lsr + i * 40], [z, z], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)  # witness to the bracket bottom
         draw_dim_v(ax, _lsr + i * 40 + 20, 0, z, f"{fmt_mm(z)}", offset=8, fs=6.2, font=FONT, right=True)
+    draw_dim_v(ax, cx - RH - 30, HP_HINGE_BRKT_ZS[2], HP_HINGE_BRKT_ZS[2] + HP_HINGE_BRKT_H, fmt_mm(HP_HINGE_BRKT_H), offset=10, fs=6.0, font=FONT)
+    draw_dim_h(ax, cx, cx + SX, 150, f"{fmt_mm(SX)} axis → stile", offset=10, fs=6.0, font=FONT, above=False)
 
-    # ── RIGHT: enlarged plan section of one bracket ──
-    ox, oy, s = 750, 900, 4.2
+    # ── RIGHT: plan section through one bracket (true shape, mm about the pivot axis; +x toward the stile) ──
+    ox, oy, s = 640, 900, 3.4
     def d(x, y): return (ox + x * s, oy + y * s)
-    ax.text(ox + 55 * s, oy + 95 * s, "DETAIL — HINGE BRACKET (plan section)", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax.add_patch(Rectangle(d(-14, -40), 14 * s, 80 * s, fc=C_ALUM, ec=C_OUT, lw=1.3, zorder=5))       # hub tube wall
-    ax.add_patch(Rectangle(d(0, -22), 66 * s, 44 * s, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6))         # bracket plate (welded to hub)
-    ax.add_patch(Rectangle(d(66, -42), 50 * s, 84 * s, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=5))  # leaf pivot-edge stile
-    ax.add_patch(Rectangle(d(69, -39), 44 * s, 78 * s, fc=BG, ec=C_OUT, lw=0.5, zorder=5))             # stile bore
-    for wy, sgn in ((-22, 1), (22, -1)):                                                               # fillet welds bracket→hub, AT the tube surface
-        ax.add_patch(Polygon([d(0, wy), d(0, wy + sgn * 9), d(11, wy)], closed=True, fc=C_OUT, ec="none", zorder=7))
-    for wy, sgn in ((-22, 1), (22, -1)):                                                               # fillet welds bracket→jamb (both faces)
-        ax.add_patch(Polygon([d(66, wy), d(66, wy + sgn * 9), d(56, wy)], closed=True, fc=C_OUT, ec="none", zorder=7))
-    leader(ax, d(-7, 30), (ox - 200, oy + 40 * s), "hub tube\nwall", col=C_OUT, fs=6.5)
-    leader(ax, d(4, -18), (ox - 200, oy - 6 * s), "fillet weld\nbracket→hub", col=C_OUT, fs=6.5)
-    leader(ax, d(30, 20), (ox + 20 * s, oy + 80 * s), "bracket plate", col=C_OUT, fs=6.5)
-    leader(ax, d(66, 20), (ox + 118 * s, oy + 78 * s), "fillet weld bracket→leaf stile\n(no bolts through the closed tube)", col=C_OUT, fw="bold", fs=6.5)
-    leader(ax, d(90, -42), (ox + 118 * s, oy - 78 * s), "LEAF PIVOT-EDGE STILE\n(2×2×0.120 RHS — the 'beam')", col=C_OUT, fw="bold", fs=6.5)
-    # dim_v — bracket-plate height + its centering on the leaf stile (the beam): 20 / 44 / 20
-    _dvx = d(116, 0)[0] + 34
-    for (za, zb, lbl) in [((0, 22), (0, 42), "20mm"), ((0, -22), (0, 22), "44mm\nbracket"), ((0, -42), (0, -22), "20mm")]:
-        draw_dim_v(ax, _dvx, d(*za)[1], d(*zb)[1], lbl, offset=18, fs=5.8, font=FONT, right=True)
-    for zy in (-42, -22, 22, 42):
-        ax.plot([d(66, zy)[0], _dvx], [d(0, zy)[1], d(0, zy)[1]], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)  # witness
+    ax.text(ox + 60 * s, oy + 110 * s, "DETAIL — HINGE BRACKET (plan section)", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    ax.add_patch(Circle(d(0, 0), RH * s, fc=C_ALUM, ec=C_OUT, lw=1.3, alpha=0.6, zorder=4))          # moving hub tube
+    ax.add_patch(Circle(d(0, 0), RP * s, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))                     # FIXED post
+    ys = [-HP_STILE_W + HP_STILE_W * i / 12 for i in range(13)]
+    br = [d(SX, -HP_STILE_W)] + [d(math.sqrt(RH ** 2 - y ** 2), y) for y in ys] + [d(SX, 0)]
+    ax.add_patch(Polygon(br, closed=True, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6))                    # bracket, saddle-cut to the tube
+    ax.add_patch(Rectangle(d(SX, -HP_STILE_W), HP_STILE_W * s, HP_STILE_W * s, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=5))   # stile
+    ax.add_patch(Rectangle(d(SX + 3, -HP_STILE_W + 3), (HP_STILE_W - 6) * s, (HP_STILE_W - 6) * s, fc=BG, ec=C_OUT, lw=0.5, zorder=5))  # stile bore
+    ax.plot([d(-RH - 15, 0)[0], d(SX + HP_STILE_W + 15, 0)[0]], [oy, oy], color=C_CL, lw=0.7, ls=(0, (8, 3, 2, 3)), zorder=8)   # pivot line
+    ax.text(*d(SX + HP_STILE_W + 17, 0), "pivot line", fontsize=6, color=C_CL, va="center", **FONT)
+    for wy, sgn in ((-HP_STILE_W, 1), (0, -1)):                                                         # fillet welds bracket→stile
+        ax.add_patch(Polygon([d(SX, wy), d(SX, wy + sgn * 4), d(SX - 4, wy)], closed=True, fc=C_OUT, ec="none", zorder=7))
+    leader(ax, d(-RH * 0.7, RH * 0.7), (ox + 10, oy + 78 * s), f"moving hub tube {fmt_dia(PIVOT_HUB_OD)}\n(welded to the bracket's\nsaddle-cut end)", col=C_OUT, fs=6.5)
+    leader(ax, d(0, -RP * 0.5), (ox - 220, oy - 45 * s), f"FIXED post {fmt_dia(PIVOT_POST_OD)}", col=C_OUT, fs=6.5)
+    leader(ax, d(SX + HP_STILE_W, -HP_STILE_W / 2), (ox + 150 * s, oy - 60 * s), "LEAF PIVOT-EDGE STILE\n(2×2 RHS)", col=C_OUT, fw="bold", fs=6.5)
+    draw_dim_h(ax, d(RH, 0)[0], d(SX, 0)[0], oy + 18 * s, f"{fmt_mm(HP_HINGE_BRKT_L)} on the pivot line", offset=10, fs=5.8, font=FONT)
+    draw_dim_h(ax, d(0, 0)[0], d(SX, 0)[0], oy + 36 * s, f"{fmt_mm(SX)}", offset=10, fs=5.8, font=FONT)
+    draw_dim_v(ax, d(SX + HP_STILE_W, 0)[0] + 40, d(0, -HP_STILE_W)[1], oy, f"{fmt_mm(HP_STILE_W)} bracket = stile", offset=24, fs=5.8, font=FONT, right=True)
 
     draw_notes(ax, [
         "NOTES",
-        "The bracket plate is FILLET-WELDED to BOTH the hub tube and the",
-        "leaf's PIVOT-EDGE STILE — so the hub + leaf frame + drum cage swing",
-        "as ONE weldment about the fixed post. The stile TRAVELS with the leaf",
-        "and carries the pivot-corner plywood. No bolts pass through the closed",
-        "stile (which can't be back-tightened); all-welded steel.",
+        "Each bracket is a solid steel block the stile's width, on the near-wall",
+        "side of the pivot line; its hub end is saddle-cut to the tube and",
+        "FILLET-WELDED to it, its other end to the leaf's PIVOT-EDGE STILE — so",
+        "the hub + leaf frame + drum cage swing as ONE weldment about the fixed",
+        "post. No bolts pass through the closed stile; all-welded steel.",
         ], ox - 40 * s, oy - 130 * s, spacing=40, fs=6.0, width=800, font=FONT)
 
     title_block(ax, "SHEET 14 OF 18",

@@ -40,7 +40,7 @@ from tbs_drawing import (leader, draw_notes, draw_dim_h, draw_dim_v,
                          draw_rect, draw_circle, hatch_rect, reset_label_registry,
                          fmt_num, fmt_mm, fmt_dia, fmt_in, fmt_stock)
 from tbs_constants import (XSLIDE_CARR_H, XSLIDE_X_NOTCH_D, FP_HANGER_BOLT_X, FP_CLEVIS_BOLT_H,
-                           FP_J1_COL_X, FP_LIFT_L_W, FP_BR_CLEAT_UP_H, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, RWK_ARM_TOP, RWK_X_R,
+                           FP_J1_COL_X, FP_LIFT_L_W, FP_LIFT_L_UP, LEFT_CUT_YD, FP_BR_CLEAT_UP_H, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, RWK_ARM_TOP, RWK_X_R,
                            FP_ZLOCK_OFFSET, FP_LOCK_LEVER_HUB_D, FP_ZLOCK_Y, FP_XLOCK_FROM_FILM, FP_J1_SPACER_W)
 
 # ── Palette (white engineering style) ────────────────────────────────────────
@@ -105,7 +105,6 @@ RAIL_W   = 60           # rail width in plan view
 # ── LEFT-rail transport drop-in (Sheet E7). These MIRROR generate_film_plane_mechanism_model.py; promote
 # both to tbs_constants at the FP_W/FP_H cascade so 2D + 3D single-source them (see TODO). ──
 from tbs_constants import PIVOT_YD, PIVOT_POST_OD, RAIL_OFF_BOT, WALKWAY_H
-LEFT_CUT_YD = 2090      # cut Yd on the left rail (X=RAIL_X_L) = the panel-swing-envelope edge; stub = C_WID−2090 = 272mm
 
 # ── Option A rigid-plane geometry ────────────────────────────────────────────
 # The film plane is a FIXED-SIZE rigid rectangle that rotates about its CENTRE
@@ -1548,7 +1547,7 @@ def transport_elev(ax):
     ly0 = LEFT_CUT_YD + FP_LIFT_L_YD[0]
     # FAR JOINT — 304 L bracket under the STUB: horizontal leg laps under the removable, vertical leg on the web's cargo-door face
     _rect(ax, ly0, rz0 - lt, FP_LIFT_L_YD[1] - FP_LIFT_L_YD[0], lt, C_STEEL, z=8)
-    ax.add_patch(plt.Rectangle((ly0, rz0 - lt), FP_LIFT_L_YD[1] - FP_LIFT_L_YD[0], 50.8 * zs, fc=C_STEEL, ec=OUT, lw=0.9, alpha=0.55, zorder=8))
+    ax.add_patch(plt.Rectangle((ly0, rz0 - lt), FP_LIFT_L_YD[1] - FP_LIFT_L_YD[0], FP_LIFT_L_UP * zs, fc=C_STEEL, ec=OUT, lw=0.9, alpha=0.55, zorder=8))
     for py in FP_LIFT_FAR_PIN_YD:                                               # 2× Ø8 dowels up into the removable's bottom flange (hidden)
         ax.add_patch(plt.Rectangle((LEFT_CUT_YD + py - FP_LIFT_PIN_D / 2, rz0 - lt), FP_LIFT_PIN_D, lt + (FP_RAIL_WALL_T - 0.5) * zs,
                                    fc="none", ec=OUT, lw=0.6, ls=(0, (2, 1.5)), zorder=11))
@@ -3255,19 +3254,19 @@ def sheet_f10():
         leader(ax, scrs[1] + 3, scr_w - 3, LL + 14, -18, "2× Ø6.6 (M6 flat-head\ndown from the stub, nyloc below)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
 
     def lfront(ax):                                          # vertical leg, seen from the cargo-door side
-        _outline(ax, [(0, 0), (LL, 0), (LL, FP_ANGLE_LEG), (0, FP_ANGLE_LEG)])
+        _outline(ax, [(0, 0), (LL, 0), (LL, FP_LIFT_L_UP), (0, FP_LIFT_L_UP)])
         ax.plot([0, LL], [lt] * 2, color=OUT, lw=0.6, ls=(0, (2, 1.5)), zorder=5)             # horizontal leg behind
         draw_dim_h(ax, 0, LL, -10, fmt_mm(LL), fs=5.6, font=FONT, above=False, offset=lbl_offset)
-        draw_dim_v(ax, LL + 8, 0, FP_ANGLE_LEG, fmt_stock(FP_ANGLE_LEG), fs=5.0, font=FONT, right=True, offset=lbl_offset)
+        draw_dim_v(ax, LL + 8, 0, FP_LIFT_L_UP, f"{fmt_mm(FP_LIFT_L_UP)} (trimmed)", fs=5.0, font=FONT, right=True, offset=lbl_offset)
         ax.text(LL / 2, 28, "no holes — it locates the rail web", fontsize=5.0, color=DIM, ha="center", **FONT)
 
     def lend(ax):                                            # end profile, the rail phantom seated in it
-        _outline(ax, [(0, 0), (hw, 0), (hw, lt), (lt, lt), (lt, FP_ANGLE_LEG), (0, FP_ANGLE_LEG)])
+        _outline(ax, [(0, 0), (hw, 0), (hw, lt), (lt, lt), (lt, FP_LIFT_L_UP), (0, FP_LIFT_L_UP)])
         ax.add_patch(Rectangle((lt, lt), CW, CD, fc="none", ec=DIM, lw=0.6, ls=(0, (5, 2)), zorder=3))   # rail (phantom)
         draw_dim_h(ax, 0, hw, -10, fmt_mm(hw), fs=5.0, font=FONT, above=False, offset=lbl_offset)
-        draw_dim_v(ax, -10, 0, FP_ANGLE_LEG, fmt_stock(FP_ANGLE_LEG), fs=5.0, font=FONT, offset=lbl_offset)
-        draw_dim_h(ax, 0, lt, FP_ANGLE_LEG + 6, "", fs=4.6, font=FONT)
-        ax.text(-2, FP_ANGLE_LEG + 6, fmt_stock(lt), fontsize=4.6, color=DIM, ha="right", va="center", **FONT)
+        draw_dim_v(ax, -10, 0, FP_LIFT_L_UP, fmt_mm(FP_LIFT_L_UP), fs=5.0, font=FONT, offset=lbl_offset)
+        draw_dim_h(ax, 0, lt, FP_LIFT_L_UP + 6, "", fs=4.6, font=FONT)
+        ax.text(-2, FP_LIFT_L_UP + 6, fmt_stock(lt), fontsize=4.6, color=DIM, ha="right", va="center", **FONT)
         ax.text(lt + 3, lt + CD + 3, "rail (phantom)", fontsize=4.6, color=DIM, **FONT)
 
     def flange(ax):                                          # far flange + exterior plate share the bolt pattern
@@ -3287,7 +3286,7 @@ def sheet_f10():
 
     notes = [
         "LEFT-RAIL LIFT-OUT HARDWARE + FAR-LEFT FIXING — per left rail (BL + TL = 2 sets) · 304 / A36 as noted:",
-        f"1. L BRACKET (304/304L angle 2×2×¼in, McMaster 8993K69, {LL}mm; horizontal leg trimmed to {fmt_mm(hw)}, just short of the rail lip; holes located from the vertical leg's INNER face): bolted under the STUB — 2× M6×25 flat-head "
+        f"1. L BRACKET (304/304L angle 2×2×¼in, McMaster 8993K69, {LL}mm; horizontal leg trimmed to {fmt_mm(hw)}, just short of the rail lip, vertical leg trimmed to {fmt_mm(FP_LIFT_L_UP)} so it passes 16mm under the transport-swung bay-wall beam; holes located from the vertical leg's INNER face): bolted under the STUB — 2× M6×25 flat-head "
         "DOWN from inside the stub (countersunk flush on the roller track, F2), nyloc below. Its horizontal leg laps "
         f"{c0}mm under the REMOVABLE; its vertical leg stands against the web's cargo-door face.",
         f"2. DOWELS (McMaster 91595A558, {fmt_dia(FP_LIFT_PIN_D)} +0.006/+0.015 × {FP_LIFT_NEAR_PIN_L}, 18-8): far 2× pressed into the L ({fmt_dia(FP_LIFT_PIN_D)} H7), tips 0.5mm under the roller track "

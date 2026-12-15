@@ -1170,7 +1170,7 @@ PARTS: list[Part] = [
          datasheet="eng-specs/91828A231_Corrosion-Resistant 18-8 Stainless Steel Hex Nut.pdf"),
     Part("fp-liftout-angle", "304/304L stainless angle 2 × 2 × ¼in, 1 ft — left-rail lift-out L brackets (2 × 120mm)", "steel-structural",
          "film", 1, "1 ft stick", 36.28, 36.28, "McMaster-Carr", part_no="8993K69", url="https://www.mcmaster.com/8993K69/",
-         spec="One 120mm L bracket per left rail (BL, TL), bolted under the STUB (2× M6 flat-head + nyloc); horizontal leg trimmed to 44mm (flush with the rail lip), 2 Ø8 dowels; vertical leg against the web's cargo-door face carries the thumb screw (F10 A–C). 240mm + kerf from the 305mm stick. 2026-12-13: $36.28 / 1 ft.",
+         spec="One 120mm L bracket per left rail (BL, TL), bolted under the STUB (2× M6 flat-head + nyloc); horizontal leg trimmed to 44mm (flush with the rail lip), vertical leg trimmed to 40mm (passes 16mm under the transport-swung bay-wall beam), 2 Ø8 dowels; vertical leg against the web's cargo-door face carries the thumb screw (F10 A–C). 240mm + kerf from the 305mm stick. 2026-12-13: $36.28 / 1 ft.",
          datasheet="eng-specs/8993K691_Multipurpose 304 Stainless Steel 90 Degree Angle.pdf"),
     Part("fp-rail-stow-bungee", "Bungee cord, hook ends, ~10in — removable left-rail sections stowed on the far walkway", "fasteners-hardware",
          "film", 2, "ea", 1.37, 1.37, "McMaster-Carr", part_no="3891T13", url="https://www.mcmaster.com/3891T13/",

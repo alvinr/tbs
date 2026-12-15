@@ -81,7 +81,7 @@ C_GASKT = draw.C_GASKT  # EPDM compression seals — project-standard gasket bro
 C_SHELL, C_VALVE = draw.C_SHELL, draw.C_VALVE
 
 PANEL_Z_BOT = PANEL_FLOOR_GAP                 # 80 — bottom edge (floor gap)
-PANEL_Z_TOP = 2300                            # panel top edge (swings about the Ø89 pivot post)
+from tbs_constants import PANEL_Z_TOP            # panel top edge (swings about the Ø89 pivot post)
 CORNER_BOT = PANEL_FLOOR_GAP_SIDE             # 282 — corner apron/skin split at the leaf-bottom line: the
 #   fold-down apron runs FULL height up to the leaf (hingepanel Sheet 16), meeting the fixed corner skin
 #   (far = HDPE corner, near = Fan-B ply band) at 282. (Was LT_CAGE_BOT+50=190, the old bottom-beam TOP, when
@@ -672,10 +672,14 @@ def pivot_link():
         ruby_cylinder("Hub radial bearing (bottom)", PIVOT_X, PIVOT_YD, zb, 60, 55, color=cbear, axis="z"),
         ruby_cylinder("Hub radial bearing (top)", PIVOT_X, PIVOT_YD, zt, 60, 55, color=cbear, axis="z"),
     ]
-    # brackets ALIGNED with the leaf pivot-edge stile (Yd PIVOT_YD−50..PIVOT_YD, 50 RHS) so they weld flush
-    # to it — matches Sheet 14 (was offset ±35 straddling the pivot).
-    for z in (300, 1180, 2000):
-        p.append(ruby_box("Hinge bracket (panel→hub)", 55, PIVOT_YD - 50, z, 140, 50, 110, color=C_STEEL))
+    # brackets the width of the leaf pivot-edge stile (Yd PIVOT_YD−W..PIVOT_YD), from its inboard face to the hub
+    # tube, the hub end saddle-cut to the tube's OD (Sheet 14) — welded to both.
+    from tbs_constants import HP_STILE_X0, HP_STILE_W, HP_HINGE_BRKT_ZS, HP_HINGE_BRKT_H, PIVOT_HUB_OD
+    rh, x0 = PIVOT_HUB_OD / 2, HP_STILE_X0 + HP_STILE_W
+    ys = [PIVOT_YD - HP_STILE_W + HP_STILE_W * i / 12 for i in range(13)]
+    outline = [(x0, PIVOT_YD - HP_STILE_W)] + [(PIVOT_X - math.sqrt(rh ** 2 - (y - PIVOT_YD) ** 2), y) for y in ys] + [(x0, PIVOT_YD)]
+    for z in HP_HINGE_BRKT_ZS:
+        p.append(draw.ruby_prism("Hinge bracket (panel→hub)", outline, z, HP_HINGE_BRKT_H, color=C_STEEL))
     return '\n'.join(p)
 
 
@@ -730,12 +734,14 @@ def pivot_corner_leaf():
     between the stile and the post). The door FACE at the pivot corner is already skinned by the panel
     FAR-corner HDPE (hinge_panel, X0..40, Yd NEW_YD_R..C_WID, which spans this Yd 2162..2287 zone), so the
     joint is clean steel: leaf stile → hub brackets → post. TRAVELS with the swinging leaf."""
+    from tbs_constants import HP_STILE_Z0
     y1 = PIVOT_YD                                      # pivot line (2287)
-    z0, z1 = 12, PANEL_Z_TOP
-    # LEAF PIVOT-EDGE STILE (2×2/50 RHS) at the pivot edge, just inboard of the HDPE skin — the 3 hub hinge
-    # brackets (pivot_link, X55..195) LAND on this stile and are fillet-welded to it, so leaf+hub+cage swing
+    z0, z1 = HP_STILE_Z0, PANEL_Z_TOP
+    # LEAF PIVOT-EDGE STILE (2×2/50 RHS) at the pivot edge, flush with the door plane like the far bay-wall beams that
+    # butt it — the 3 hub hinge brackets (pivot_link, stile face → hub OD) LAND on this stile and are fillet-welded to it, so leaf+hub+cage swing
     # as one weldment (hingepanel Sheet 14). Travels with the leaf.
-    return ruby_box("Leaf pivot-edge stile (50 RHS)", PLY_X0, y1 - 50, z0, 50, 50, z1 - z0,
+    from tbs_constants import HP_STILE_X0, HP_STILE_W
+    return ruby_box("Leaf pivot-edge stile (50 RHS)", HP_STILE_X0, y1 - HP_STILE_W, z0, HP_STILE_W, HP_STILE_W, z1 - z0,
                     color=C_STEEL, alpha=1.0)
 
 

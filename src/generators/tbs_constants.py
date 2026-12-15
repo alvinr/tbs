@@ -203,6 +203,9 @@ FP_LIFT_NEAR_THUMB_YD = 34  # near-end M6 thumb screw (cargo-door side, through 
 FP_LIFT_L_T        = 6.35 # far-joint L bracket: 304 angle 2 × 2 × ¼in (mm)
 FP_LIFT_L_W        = 44   # far-joint L bracket: horizontal leg trimmed to this from the vertical leg's outer face (mm) — 0.35mm short of the rail lip
 FP_LIFT_L_YD       = (-75, 45)  # far-joint L bracket span about the cut (mm)
+FP_LIFT_L_UP       = 40   # far-joint L bracket: vertical leg trimmed to this from the bottom face (mm) — 16mm under the swung bay-wall bottom beam (Z282)
+LEFT_CUT_YD        = 2104 # left-rail cut Yd: removable (0..cut) lifts out, the stub (cut..far wall) stays. Set so the transport-swung
+                          # far bay-wall bottom beam (Z282–332) clears the stub end by 12mm in plan (2090 clipped it 1.7mm; check_swing_sweep)
 FP_LIFT_FAR_PIN_YD = (-55, -20) # far-joint dowels (in the removable's bottom flange), about the cut (mm)
 FP_LIFT_THUMB_YD   = -38  # far-joint M6 thumb screw (up from below, into an M6 thread tapped in the removable's bottom flange), about the cut (mm)
 FP_RAIL_STOW_X0    = 760  # transport: both removable left-rail sections lie flat on their webs on the far walkway grating from here (clear of the purple X-slide, X<=719), bungeed down (mm)
@@ -1876,6 +1879,14 @@ PIVOT_PLATE_T  = 20
 PIVOT_PLATE_BOLT_DX = 60   # 4× M12 at ±60 X / ±45 Yd (120×90 pattern; edge 25 / 25mm); head clears the Ø89 post by ~5mm
 PIVOT_PLATE_BOLT_DY = 45
 PIVOT_BUSH_Z   = (220, 2050)   # bottom / top iglide journal-bushing Z (mm) — the hub's overturning couple
+PIVOT_HUB_OD   = 116    # moving hub tube OD (mm) — rides the Ø89 post on the iglide bushings
+PANEL_Z_TOP    = 2300   # swing-panel top edge Z (mm)
+HP_STILE_X0    = 0      # leaf pivot-edge stile (2×2 RHS) X: flush with the door plane, so the far bay-wall beams butt it full-face
+HP_STILE_Z0    = 282    # stile bottom = the leaf's bottom edge (PANEL_FLOOR_GAP_SIDE, level with the bay-wall bottom beam): clears the walkway foot plates in the swing
+HP_STILE_W     = 50     # stile section (mm, 2×2 RHS nominal); also the hinge-bracket width (Yd), on the near side of the pivot line
+HP_HINGE_BRKT_ZS = (300, 1180, 2000)   # hinge-bracket bottom Z (mm), stile → hub
+HP_HINGE_BRKT_H  = 70   # hinge-bracket height (mm)
+HP_HINGE_BRKT_L  = PIVOT_X - (HP_STILE_X0 + HP_STILE_W) - PIVOT_HUB_OD / 2   # 67 — stile face → hub OD on the pivot line; the end is saddle-cut to the tube
 assert PIVOT_YD + PIVOT_PLATE_D / 2 <= C_WID - FLOOR_SUBPLATE_WALL_GAP
 assert PIVOT_X + PIVOT_PLATE_W / 2 <= PROC_TRAY_X_L
 # Right walkway (IBC end): the deck's INNER (tray-facing) edge is anchored to the tray module

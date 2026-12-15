@@ -42,6 +42,7 @@ ORDER = ["film-plane-mechanism", "walkway", "lighttrap", "water", "ibc-stack", "
 POST = {"construction": [["src/models/check_interference.py", "--write"]],
         "film-plane-mechanism": [["src/models/check_film_plane_motion.py"]]}
 ADVISORY = {"src/models/check_film_plane_motion.py"}                            # report, don't stop (box-shape artifacts)
+NO_REGRESS = {"src/models/check_interference.py": "src/models/interference-report.txt"}   # stop only if a count got WORSE
 LOST = "closed the connection with no response"
 
 
@@ -104,6 +105,29 @@ def skp(name):
     return os.path.join(ROOT, "models", f"{name}.skp")
 
 
+def _counts(text):
+    """The `name=N` summary counts of an interference report (the allowlisted extras after a comma are dropped)."""
+    import re
+    out = {k.strip(): int(v) for k, v in re.findall(r"^([a-z][^=\n]*?)=(\d+)", text, re.M)}
+    m = re.search(r"\binterferences=(\d+)", text)
+    if m:
+        out["interferences"] = int(m.group(1))
+    return out
+
+
+def no_regress(cmd, report):
+    """Run a checker that rewrites `report`; stop only if any summary count rose vs the COMMITTED report
+    (pre-existing findings are tracked separately — a re-send must not add new ones)."""
+    old = subprocess.run(["git", "show", f"HEAD:{report}"], cwd=ROOT, capture_output=True, text=True).stdout
+    run(cmd, advisory=True)
+    new = open(os.path.join(ROOT, report), encoding="utf-8").read()
+    before, after = _counts(old), _counts(new)
+    worse = [f"{k} {before.get(k, 0)}→{v}" for k, v in after.items() if v > before.get(k, 0) and k not in ("pipes", "solids")]
+    if worse:
+        raise Abort(f"{report}: new findings vs the committed report — {', '.join(worse)}")
+    say(f"      no new findings vs the committed report")
+
+
 def run(cmd, advisory=False):
     p = subprocess.run([sys.executable] + cmd, cwd=ROOT, capture_output=True, text=True)
     tail = "\n".join((p.stdout + p.stderr).strip().splitlines()[-3:])
@@ -139,7 +163,10 @@ def resend(name, push=True, keep_open=False):
     say("   open ✓")
     run([entry["script"], "--save", "--send"])
     for cmd in POST.get(name, []):
-        run(cmd, advisory=cmd[0] in ADVISORY)
+        if cmd[0] in NO_REGRESS:
+            no_regress(cmd, NO_REGRESS[cmd[0]])
+        else:
+            run(cmd, advisory=cmd[0] in ADVISORY)
     r = act(f'm = Sketchup.active_model; raise "active is #{{m.title}}" unless m.title == {name!r}; m.save ? "ok" : "fail"')
     a = active()
     if r == "fail" or not a or a[0] != name or a[2]:

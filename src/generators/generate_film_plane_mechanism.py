@@ -1158,15 +1158,15 @@ def transport_elev(ax):
     draw_dim_h(ax, 0, LEFT_CUT_YD, -70, f"REMOVABLE = {LEFT_CUT_YD}mm (lifts out)", offset=12, fs=6, color=DIM, above=False, font=FONT)
     draw_dim_h(ax, LEFT_CUT_YD, C_WID, -130, f"STUB = {C_WID - LEFT_CUT_YD}mm\n(parks corner)", offset=12, fs=6, color=DIM, above=False, font=FONT)
     # ── leaders (spread above / below the rail to keep the crowded cut region legible) ──
-    leader(ax, -20, rz0 + 6, -30, -108, "pinhole-wall SADDLE — seat + gusset + EXTERIOR plate + 4× M12\n(hex heads OUTSIDE, nuts inside)",
+    leader(ax, -20, rz0 + 6, -10, -50, "pinhole-wall SADDLE — seat + gusset + EXTERIOR plate + 4× M12\n(hex heads OUTSIDE, nuts inside)",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, LEFT_CUT_YD + FP_LIFT_THUMB_YD, rz0 + 10, 1240, 150, "FAR JOINT — 304 L BRACKET (2×2×¼in, 120mm) bolted under the STUB (2× M6 flat-head, flush); the REMOVABLE sits in it:\n2× Ø8 dowels locate it, an M6 THUMB SCREW up through its bottom leg ties it — no tools (F10). Nothing on the top flange: the rail brake crosses the joint.",
+    leader(ax, LEFT_CUT_YD + FP_LIFT_THUMB_YD, rz0 + 10, 1240, 150, "FAR JOINT — 304 L BRACKET (2×2×¼in, 120mm) bolted under the STUB (2× M6 flat-head, flush);\nthe REMOVABLE sits in it: 2× Ø8 dowels locate it, an M6 THUMB SCREW up through its bottom leg ties\nit — no tools (F10). Nothing on the top flange: the rail brake crosses the joint.",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, yl + 11, rz0 + 10 * zs, 150, 150, "NEAR END — the same as the far joint: 2× Ø8 dowels in the saddle seat + an M6 THUMB SCREW from\nthis side through a triangular SIDE GUSSET welded to the seat + upstand, into the tapped web (F9 View D)",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, PIVOT_YD, 30, PIVOT_YD - 150, -50, f"swing PIVOT POST (Ø{PIVOT_POST_OD} CHS)\nanchors the stub — no floor post at the cut",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, C_WID + 20, rz0 + 6, C_WID + 40, 62, "far-wall FLANGE BRACKET — flange + EXTERIOR plate\n+ 4× M12 (hex heads OUTSIDE); post carries the weight",
+    leader(ax, C_WID + 20, rz0 + 6, C_WID * 0.65, -50, "far-wall FLANGE BRACKET — flange + EXTERIOR plate\n+ 4× M12 (hex heads OUTSIDE); post carries the weight",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     ax.text(-320, 252, "LEFT RAIL — TRANSPORT DROP-IN  (bottom rail shown, seen from the cargo-door side; the top rail splits the same way)",
             fontsize=8.5, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
@@ -1194,52 +1194,10 @@ def right_flanged(ax):
             ax.add_patch(plt.Rectangle((yhd - 3, bz - 5), 6, 10, fc="#3A3A42", ec=OUT, lw=0.5, zorder=10))     # HEX HEAD — outside
             ax.add_patch(plt.Rectangle((ynt - 2.5, bz - 4.5), 5, 9, fc="#6A6A72", ec=OUT, lw=0.6, zorder=10))  # NUT — inside
     leader(ax, -20, rz1, 180, 138, "wall plate + seat → wall — EXTERIOR plate + 4× M12 (hex heads OUTSIDE);\nBR = combined corner plate (F11) · TR = wall-seat saddle (F9)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, C_WID - 20, rz0 - 4, C_WID - 260, -44, "BR: no end flange — the rail end butts the plate and\n2× M8 flat-head screw it DOWN to the seat (F11)",
+    leader(ax, C_WID - 20, rz0 - 4, C_WID - 300, -44, "BR: no end flange — the rail end butts the plate and\n2× M8 flat-head screw it DOWN to the seat (F11)",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     ax.text(-260, 190, "RIGHT RAIL — FIXED WALL-TO-WALL  (permanent; no transport split)",
             fontsize=7.4, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
-
-
-def sheet_e7():
-    reset_label_registry()
-    fig = plt.figure(figsize=(15, 11)); fig.patch.set_facecolor(BG)
-    ax_te = fig.add_axes([0.03, 0.52, 0.94, 0.40]); ax_te.set_facecolor(BG)
-    ax_rf = fig.add_axes([0.03, 0.34, 0.94, 0.18]); ax_rf.set_facecolor(BG)
-    transport_elev(ax_te)
-    right_flanged(ax_rf)
-
-    # notes
-    ax_n = fig.add_axes([0.03, 0.075, 0.94, 0.25]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
-    draw_notes(ax_n, [
-        "RAIL MOUNTING & TRANSPORT:",
-        "1. RIGHT rail (BR/TR) is fixed WALL-TO-WALL — each end sits on a seat at the wall: BR on the combined corner "
-        "plate shared with the walkway (2× M8 flat-head down into the seat, F11), TR on a wall-seat saddle (F9). It never "
-        "comes apart; the panel folds away from this side.",
-        "2. LEFT rail (BL/TL) is a TRANSPORT DROP-IN: the hinge panel folds about the pivot post (Yd "
-        f"{PIVOT_YD}) and sweeps the X{RAIL_X_L} rail line, so the near ~{LEFT_CUT_YD}mm of BOTH left rails (top + "
-        "bottom) LIFTS OUT. The fixed STUB parks the corner and is anchored at the pivot post + far wall.",
-        "3. TOOL-FREE LIFT-OUT (both left rails). NEAR END: the removable drops onto 2× Ø8 dowels in the saddle seat and an M6 "
-        "thumb screw from the cargo-door side, through a triangular side gusset welded to the seat + upstand, ties it (F9 View D). FAR "
-        "JOINT: a 304 L bracket bolted under the STUB laps under the removable's end; 2× Ø8 dowels locate it and an M6 thumb "
-        "screw up through the L's bottom leg, into an M6 thread tapped in the rail's bottom flange, ties them (F10). Nothing stands on the top "
-        "flange (the rail brake crosses the joint) or proud inside the channel where the skate rolls. No floor post at the cut — "
-        f"the stub cantilevers only ~{fmt_mm(PIVOT_YD - LEFT_CUT_YD)} from the pivot post, so nothing fouls the sliding carriage.",
-        f"4. Each left rail (removable + stub) and each right rail is cut from one {FP_RAIL_STOCK_LEN}mm (8 ft) Grainger "
-        "795M51 stick — no length splice, so the skate rolls on an unbroken channel. Corner rod end + clevis: Sheets E5/E6.",
-    ], 2, 99, 4.1, fs=6.2, title_fs=6.8, color=DIM, width=48, wrap=132, font=FONT)
-
-    ax_tb = fig.add_axes([0.03, 0.008, 0.94, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1)
-    ax_tb.axis("off")
-    title_block(ax_tb, "SHEET E7 OF E10", drawing_title="MOVEABLE FILM PLANE",
-                subtitle="Rail mounting & transport drop-in — left split (stub + tool-free removable: dowels, side gusset / L bracket + thumb screw) · right flanged wall-to-wall",
-                scale_note="Proportional (mm)",
-                doc_id="TBS-FM01 · Film Plane Mechanism",
-                height=0.75)
-
-    fig.savefig(f"{DIAGRAMS_DIR}/film-plane-e7.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
-    plt.close(fig)
-    print(f"  → {DIAGRAMS_DIR}/film-plane-e7.png")
-
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET E4 — MOVEMENT SPECIFICATION TABLE & BOM (Option A — rigid plane)
@@ -1983,6 +1941,46 @@ def sheet_e6():
     fig.savefig(f"{DIAGRAMS_DIR}/film-plane-e6.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
     print(f"  → {DIAGRAMS_DIR}/film-plane-e6.png")
+
+def sheet_e7():
+    reset_label_registry()
+    fig = plt.figure(figsize=(15, 11)); fig.patch.set_facecolor(BG)
+    ax_te = fig.add_axes([0.03, 0.52, 0.94, 0.40]); ax_te.set_facecolor(BG)
+    ax_rf = fig.add_axes([0.03, 0.34, 0.94, 0.18]); ax_rf.set_facecolor(BG)
+    transport_elev(ax_te)
+    right_flanged(ax_rf)
+
+    # notes
+    ax_n = fig.add_axes([0.03, 0.075, 0.94, 0.25]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
+    draw_notes(ax_n, [
+        "RAIL MOUNTING & TRANSPORT:",
+        "1. RIGHT rail (BR/TR) is fixed WALL-TO-WALL — each end sits on a seat at the wall: BR on the combined corner "
+        "plate shared with the walkway (2× M8 flat-head down into the seat, F11), TR on a wall-seat saddle (F9). It never "
+        "comes apart; the panel folds away from this side.",
+        "2. LEFT rail (BL/TL) is a TRANSPORT DROP-IN: the hinge panel folds about the pivot post (Yd "
+        f"{PIVOT_YD}) and sweeps the X{RAIL_X_L} rail line, so the near ~{LEFT_CUT_YD}mm of BOTH left rails (top + "
+        "bottom) LIFTS OUT. The fixed STUB parks the corner and is anchored at the pivot post + far wall.",
+        "3. TOOL-FREE LIFT-OUT (both left rails). NEAR END: the removable drops onto 2× Ø8 dowels in the saddle seat and an M6 "
+        "thumb screw from the cargo-door side, through a triangular side gusset welded to the seat + upstand, ties it (F9 View D). FAR "
+        "JOINT: a 304 L bracket bolted under the STUB laps under the removable's end; 2× Ø8 dowels locate it and an M6 thumb "
+        "screw up through the L's bottom leg, into an M6 thread tapped in the rail's bottom flange, ties them (F10). Nothing stands on the top "
+        "flange (the rail brake crosses the joint) or proud inside the channel where the skate rolls. No floor post at the cut — "
+        f"the stub cantilevers only ~{fmt_mm(PIVOT_YD - LEFT_CUT_YD)} from the pivot post, so nothing fouls the sliding carriage.",
+        f"4. Each left rail (removable + stub) and each right rail is cut from one {FP_RAIL_STOCK_LEN}mm (8 ft) Grainger "
+        "795M51 stick — no length splice, so the skate rolls on an unbroken channel. Corner rod end + clevis: Sheets E5/E6.",
+    ], 5, 99, 4.1, fs=6.2, title_fs=6.8, color=DIM, width=48, wrap=132, font=FONT)
+
+    ax_tb = fig.add_axes([0.03, 0.008, 0.94, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1)
+    ax_tb.axis("off")
+    title_block(ax_tb, "SHEET E7 OF E10", drawing_title="MOVEABLE FILM PLANE",
+                subtitle="Rail mounting & transport drop-in — left split (stub + tool-free removable: dowels, side gusset / L bracket + thumb screw) · right flanged wall-to-wall",
+                scale_note="Proportional (mm)",
+                doc_id="TBS-FM01 · Film Plane Mechanism",
+                height=0.75)
+
+    fig.savefig(f"{DIAGRAMS_DIR}/film-plane-e7.png", dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    plt.close(fig)
+    print(f"  → {DIAGRAMS_DIR}/film-plane-e7.png")
 
 
 # ── Run all sheets ─────────────────────────────────────────────────────────────

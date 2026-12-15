@@ -332,7 +332,7 @@ FP_J1_SPACER_L         = 148         # spacer length (mm) — 4 cut from ONE 24i
 FP_ZKEEP_LIP_T         = 3.0          # Z carriage is a C: lips this thick behind the green bar's edges (mm)
 FP_ZKEEP_LIP_W         = 5.0          # lip overlap behind each bar edge (mm)
 FP_ZKEEP_CLR           = 0.4          # running clearance between the lips and the bar's back face (mm)
-FP_J1_SPACER_TRIM = 2   # J1 spacer bottom above the carriage-plate bottom (mm) — keeps the spacer at Z144 (J1 M8s at Z154/176/218, the lowest 12mm = 1.5d from the plate edge) now the plate is 173 tall (2026-12-14; was 14 on the 185 plate)
+FP_J1_SPACER_TRIM = 2   # J1 spacer bottom above the carriage-plate bottom (mm) — keeps the spacer at Z144 now the plate is 173 tall (J1 M8s at Z162/184/218) (2026-12-14; was 14 on the 185 plate)
 FP_ZBAR_SCREW_Z        = (55, 97, 139)  # green bar → spacer: 3× M6 flat-head on the bar centerline, from the bar's outer end (inside the spacer at top AND bottom corners)
                                  # Z DATUM: it hangs from the keeper (the topmost feature) and extends DOWN
                                  # CARRIAGE_PLATE_H toward the film corner — the SAME part at all 4 corners;
@@ -340,7 +340,7 @@ FP_ZBAR_SCREW_Z        = (55, 97, 139)  # green bar → spacer: 3× M6 flat-head
                                  # plate clears the ceiling (top ~37mm under the lid). Single-sources the 2D
                                  # hole pattern (Sheet 3) + the 3D carriage-plate placement so they can't drift.
 # 4 SHORT STUB axles (Ø SKATE_AXLE_OD) at ±SKATE_ROLLER_SP/2 (Yd) × 2 rows (load / keeper).
-FP_J1_SCREW_Z = (10, 32, 74)    # J1: 3× M8 in ONE column on the bar centreline, from the spacer bottom (mm) — between the M6 bar screws, clear of the plate's lower axle row
+FP_J1_SCREW_Z = (18, 40, 74)    # J1: 3× M8 in ONE column on the bar centreline, from the spacer bottom (mm) — between the M6 bar screws, clear of the plate's lower axle row; the lowest 20mm from the plate edge so its Ø18 csk rim keeps 11mm (2026-12-14; was 10/32/74)
 FP_ZLOCK_OFFSET = 11   # Z-lock stud offset from the green bar centreline (toward the pinhole), clear of the Ø12 M6 bar-screw heads (mm)
 FP_ZLOCK_Y      = 16   # Z-lock M6 tap from the Z carriage's front face (mm, whole) — lands ~11mm off the green bar centreline
 FP_XLOCK_FROM_FILM = 29  # X-lock M6 tap from the X carriage's film-side face (mm, whole) — on the purple bar's centre (29.1)

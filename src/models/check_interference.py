@@ -1193,7 +1193,7 @@ def cable_pass(bite=1.0):
 
 _CANT_PART = re.compile(r"^(Cantilever (Near|Far) \d|RWk center cantilever)")
 _CANT_NOT_OBSTACLE = ("wall", "container", "grate", "walkway", "deck", "label", "ghost", "swing", "context", "scale",
-                      "person", "depth ref", "floor", "rwk half-lap tek screw")   # the RWk arm's own half-lap screws
+                      "person", "depth ref", "floor", "rwk half-lap screw")   # the RWk arm's own half-lap screws (M5, threaded into the arm)
 
 
 _INSIDE_RUBY = r"""

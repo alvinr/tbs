@@ -31,7 +31,8 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Jet = Sheet 2's side tap (barb at 3 o'clock, sideways neck, orifice down), one SPRAY_JET_* set in 3D + Sheets 1/2/4/6/7; JET TIP 18.1mm and CARRIAGE CLR 2.65mm (bottom clamp plate) dims added
 - [x] 40 jets at 104mm pitch (end jets 60mm in, 19mm clear of the fold-back tails; footprints reach 1mm / 25mm past the muslin edges)
 - [ ] Jet wet footprint: coverage counts one pitch per jet, but a 90° cone from the 18mm orifice wets only ~36mm — confirm the 110B's real pattern at the bench (stripes between jets?)
-- [ ] DECISION — carriage without the bottom clamp plate (2.65mm floor clearance too tight): pick one of the three assembly options
+- [x] Carriage option 2 (two-piece): 304 angle cheeks through-bolted across the beam over crush tubes, wings bolted to the cheeks; clamp plates + spacers retired; beam raised 6.35mm (top = the old carriage top) → beam 15.35mm, carriage underside (saddle hump) 6.82mm, jets 24.4mm above the floor; Sheet 12 redrawn
+- [ ] Source: spray cheek angle (304 1×1×⅛in, 1 ft), crush tube (304 5/16in × 0.035in, 1 ft), M5×55 + M5×16 hex + nylocs + washers (18-8)
 - [ ] Ball-joint flange screws drawn as #10 rounded Phillips heads in 3D (90415A129 head) — rides the cascade with the spray 3D flip
 
 **Queued next — manufacturing-ready blueprint pass** (order proposed, awaiting confirmation)

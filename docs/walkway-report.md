@@ -448,7 +448,7 @@ so they cannot drift from the geometry.
 | Floor-leg uplift → sub-plate | 2445 N/fixing | 5300 N | 2.17 | leg bolts to the sub-plate (§5.2); self-drilling TEKs carry the couple into the sill/members, 2 outboard over the 165 mm foot |
 | Combined corner plate | 1612 N | 161856 N | 100 | 10 mm plate, 4× M12; shared with the BR film rail |
 | Soffit clearance — tray rim | rim Z70–81 | soffit Z89.6 | — | min 8.6 mm at the far rim (Yd2280); 19.6 mm at the near rim |
-| Soffit clearance — spray beam | beam top Z67–78 | soffit Z89.6 | — | min 11.5 mm at the far end of travel (Yd2280) |
+| Soffit clearance — spray beam | beam top Z73–84 | soffit Z89.6 | — | min 5.1 mm at the far end of travel (Yd2280) |
 | RWK long beam (cross-ref) | person + grate | SF 7.3 | 7.3 | ibc_frame_load.outer_beam_frame_check — two SS segments (open corridor bay), full section |
 | RWK arm half-lap notch (cross-ref) | 267 N·m | SF 2.13 | 2.13 | ibc_frame_load.arm_notch_check — solid-bar rebalanced split |
 | Arm→upright CJ (IBC-owned) | 418 N·m | SF 29 | 29 | ibc_frame_load.service_loads — drawn on IBC-frame Sheet 5, cross-ref only |

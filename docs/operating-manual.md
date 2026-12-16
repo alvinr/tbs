@@ -731,7 +731,7 @@ for disposal.
 | Tray wipe-down | After each session | Remove LDPE liner, wipe tray with damp cloth, inspect sump for debris |
 | Sump pickup clean | Monthly | Unscrew the foot valve, rinse its screen, check the poppet seal |
 | Spray nozzles | Monthly | Slide the figure-8 clamp off one manifold end, unfold it and flush the manifold with clean water; refold and re-clamp. Remove and soak nozzles in vinegar to clear mineral deposits |
-| Spray-bar clamp screws | Monthly | Check the spray-bar clamp screws are tight (4 per carriage; friction clamp, no positive stop) |
+| Spray-bar cheek bolts | Monthly | Check the spray-bar cheek through-bolts and cheek-to-wing bolts are tight (2 + 4 per carriage) |
 | Wheel inspection | Quarterly | Check for flat spots, debris in tread, axle pin retention |
 | Hose inspection | Quarterly | Check for kinks and abrasion; check the hose is pushed fully onto the 90° feed elbow and the tee branch |
 | Tray panel flange | Annually | Inspect silicone gasket, retighten flange bolts if needed |

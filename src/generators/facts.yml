@@ -424,18 +424,33 @@ spray_beam_camber_tol_mm:
   unit: mm
   owner: processing-tray-and-spray-bar.md
 
-spray_clamp_plate_w_mm:
-  constant: SPRAY_CLAMP_PLATE_W
+spray_beam_clr_mm:
+  constant: SPRAY_BAR_BEAM_BOT_RISE
   unit: mm
   owner: processing-tray-and-spray-bar.md
 
-spray_clamp_overhang_mm:
-  constant: SPRAY_CLAMP_OVERHANG
+spray_carriage_bottom_clr_mm:
+  constant: SPRAY_CARRIAGE_BOTTOM_CLR
   unit: mm
   owner: processing-tray-and-spray-bar.md
 
-spray_clamp_x_in_mm:
-  constant: SPRAY_CLAMP_X_IN
+spray_jet_tip_rise_mm:
+  constant: SPRAY_JET_TIP_RISE
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_carriage_foot_w_mm:
+  constant: SPRAY_CARRIAGE_FOOT_W
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_carriage_overhang_mm:
+  constant: SPRAY_CARRIAGE_OVERHANG
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_carriage_x_in_mm:
+  constant: SPRAY_CARRIAGE_X_IN
   unit: mm
   owner: processing-tray-and-spray-bar.md
 
@@ -452,26 +467,6 @@ spray_saddle_blank_mm:
 spray_arm_tube_l_mm:
   constant: SPRAY_ARM_TUBE_L
   unit: mm
-  owner: processing-tray-and-spray-bar.md
-
-spray_clamp_stack_mm:
-  constant: SPRAY_CLAMP_STACK
-  unit: mm
-  owner: processing-tray-and-spray-bar.md
-
-spray_clamp_stack_gap_mm:
-  constant: SPRAY_CLAMP_STACK_GAP
-  unit: mm
-  owner: processing-tray-and-spray-bar.md
-
-spray_clamp_hold_kn:
-  constant: SPRAY_CLAMP_HOLD_KN
-  unit: kN
-  owner: processing-tray-and-spray-bar.md
-
-spray_clamp_wall_mpa:
-  constant: SPRAY_CLAMP_WALL_MPA
-  unit: MPa
   owner: processing-tray-and-spray-bar.md
 
 # Blue supply fill level per tote (= BLUE_FILL_PER_TOTE_L). INJECTION-ONLY — a bare "900" is

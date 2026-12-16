@@ -2141,7 +2141,7 @@ _NX0 = WALKWAY_LEFT_X + WALKWAY_W                       # near walkway start = 5
 _CANT0 = _NX0 + CONTAINER_RIB_SPACING // 2             # first cantilever station ≈ 698
 _SLIT_CX = (_NX0 + WALKWAY_RIGHT_X) // 2                # spray bar slit center X = 2454
 SPRAY_BAR_SLIT_X = _SLIT_CX                              # 2454 — spray-bar pole slit centre X in the near walkway (NOT the pinhole X — 12mm right of PH_X since 2026-12-15)
-SPRAY_BEAM_X_L  = PROC_TRAY_X_L + 30                    # = 310mm — left STATION DATUM (carriage/clamp X reference) — NOT the tube end: the tube runs SPRAY_CLAMP_OVERHANG past it (SPRAY_BEAM_TUBE_X_L)
+SPRAY_BEAM_X_L  = PROC_TRAY_X_L + 30                    # = 310mm — left STATION DATUM (carriage/clamp X reference) — NOT the tube end: the tube runs SPRAY_CARRIAGE_OVERHANG past it (SPRAY_BEAM_TUBE_X_L)
 SPRAY_BEAM_X_R  = 2 * _SLIT_CX - SPRAY_BEAM_X_L         # = 4598mm — right STATION DATUM, mirrors X_L about the slit CL so the span is even — NOT the tube end (SPRAY_BEAM_TUBE_X_R)
 SPRAY_BEAM_SPAN = SPRAY_BEAM_X_R - SPRAY_BEAM_X_L       # = 4288mm — station-datum span (the support span for the sag check) — even, so the CL ball joint and nozzle stations land on whole mm; the jets span the manifold between the carriages (SPRAY_NOZZLE_X_L..X_R)
 # The widened section is its OWN grate panel, butted on the outer widened brackets: each width change lands ON a
@@ -2271,9 +2271,9 @@ SPRAY_BAR_TRAY_FLOOR = 1.5         # tray sheet metal thickness (mm) — 16-ga (
 # Carriage vertical stack is now FLOOR-RELATIVE: the wheels ride the LOCAL (sloped) floor,
 # so absolute Z = tray_floor_z(x, yd) + rise.  Use spray_beam_bot_z / spray_beam_top_z.
 SPRAY_BAR_AXLE_RISE    = SPRAY_BAR_WHEEL_DIA // 2                        # = 16mm — axle CL above the local floor
-SPRAY_BAR_BRACKET_DROP = 7                                              # axle CL to beam bottom (mm)
-SPRAY_BAR_BEAM_BOT_RISE = SPRAY_BAR_AXLE_RISE - SPRAY_BAR_BRACKET_DROP  # = 9mm — beam bottom above the local floor
-SPRAY_BAR_BEAM_TOP_RISE = SPRAY_BAR_BEAM_BOT_RISE + SPRAY_BAR_BEAM_H    # = 47.1mm — beam top above the local floor
+SPRAY_BAR_BEAM_TOP_RISE = 53.45                                         # beam top above the local floor — the carriage's highest point, held where the retired top clamp plate's top was so the under-walkway clearance is unchanged (2026-12-16: beam raised 6.35mm when the cheeks replaced the clamp plates)
+SPRAY_BAR_BEAM_BOT_RISE = round(SPRAY_BAR_BEAM_TOP_RISE - SPRAY_BAR_BEAM_H, 2)  # = 15.35mm — beam bottom above the local floor
+SPRAY_BAR_BRACKET_DROP = round(SPRAY_BAR_AXLE_RISE - SPRAY_BAR_BEAM_BOT_RISE, 2)  # = 0.65mm — axle CL above the beam bottom
 
 def spray_beam_bot_z(x, yd): return tray_floor_z(x, yd) + SPRAY_BAR_BEAM_BOT_RISE
 def spray_beam_top_z(x, yd): return tray_floor_z(x, yd) + SPRAY_BAR_BEAM_TOP_RISE
@@ -2281,12 +2281,12 @@ def spray_beam_top_z(x, yd): return tray_floor_z(x, yd) + SPRAY_BAR_BEAM_TOP_RIS
 # Legacy ABSOLUTE Z references, evaluated at the LOW (sump) corner (floor = PROC_TRAY_FLOOR_Z_LOW).
 # The beam actually rides the local floor — these are the low-corner values for context/labels.
 SPRAY_BAR_AXLE_Z     = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_AXLE_RISE      # = 36mm (was 27)
-SPRAY_BAR_Z_BOT      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_BOT_RISE  # = 29mm beam bottom @ low corner (was 20)
-SPRAY_BAR_Z_TOP      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_TOP_RISE  # = 67.1mm beam top @ low corner
+SPRAY_BAR_Z_BOT      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_BOT_RISE  # = 35.35mm beam bottom @ low corner
+SPRAY_BAR_Z_TOP      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_TOP_RISE  # = 73.45mm beam top @ low corner
 SPRAY_BAR_TRAVEL     = PROC_TRAY_D  # = 2200mm (Yd travel, near rim to far rim)
 SPRAY_BAR_NOZZLE_PITCH = 104       # jet center-to-center pitch along the beam (mm) — the 40 jets' pitch footprints span the muslin edge to edge (SPRAY_NOZZLE_EDGE_*) with the end jets clear of the fold-back tails
 SPRAY_BAR_HOSE_L     = 4000        # flexible hose length BV-06 to bar (mm) — reserved (spec; shopping-list ref)
-SPRAY_BAR_FEED_Z     = SPRAY_BAR_Z_BOT + SPRAY_BAR_BEAM_H // 2  # = 48mm — beam mid-height @ low corner
+SPRAY_BAR_FEED_Z     = SPRAY_BAR_Z_BOT + SPRAY_BAR_BEAM_H // 2  # = 54.35mm — beam mid-height @ low corner
 SPRAY_BAR_SLIT_W     = 30          # walkway slit width for pole passage (mm)
 # Spray-arm joint — igus igubal GFSM-10-AG-ES 4-hole flange bearing with a stainless M10 ball stud
 # (eng-specs/IGU_DATA_GFSM-10-AG-ES_EN.pdf): flange h 38 square (= the 1.5in beam top), A1 6.5 thick, holes N Ø5.3 on an
@@ -2308,59 +2308,47 @@ SPRAY_CARRIAGE_AXLE_D     = 10                                       # Ø10 × 6
 SPRAY_CARRIAGE_AXLE_L     = 60
 SPRAY_CARRIAGE_PLATE_T    = 4.76                                     # 3/16in 6061-T6 sheet as purchased (spray-al-plate)
 SPRAY_CARRIAGE_PLATE_RISE = SPRAY_BAR_AXLE_RISE + SPRAY_CARRIAGE_AXLE_D // 2   # = 21mm — wing underside ON the axle top
-# Beam clamp (Sheet 12): a 304 bottom + top plate sandwich the beam at each carriage. Beside each beam face the
-# carriage wing is captured between a LOWER and an UPPER spacer block (one pair per screw). M5 flat-head screws go
-# DOWN through the countersunk TOP plate (heads on top, driven from above with the bar on the tray) and thread into
-# the TAPPED bottom plate — nothing stands above the top plate or below the bottom plate:
-# at the far rim the carriage top passes under the Z89.6 walkway arms / right long beam (LEFT_WK_CANT_ARM_Z0), where
-# a nut + bolt tail would not fit. The plates, the spacer blocks and the wing share ONE X footprint, every outer edge
-# flush: the plate is the bar width as purchased and the wing is cut to the same width. The footprint's inboard
-# edge holds the manifold end (SPRAY_MANIFOLD_END_IN) where the 42-jet layout needs it, so the 2-1/2in bar runs
-# OUTBOARD past the open beam end (SPRAY_CLAMP_X0).
-SPRAY_CLAMP_PLATE_T  = 6.35    # 1/4in 304 flat bar (spray-beam-clamp, SKU pending)
-SPRAY_CLAMP_PLATE_W  = 63.5    # X along the beam = the 2-1/2in bar width as purchased (1/4 × 2-1/4in is not made); the carriage wing is the same width
-SPRAY_CLAMP_X_IN     = 46      # beam end → clamp/wing INBOARD edge (X)
-SPRAY_CLAMP_X0       = round(SPRAY_CLAMP_X_IN - SPRAY_CLAMP_PLATE_W, 2)   # = -17.5mm — plate/wing OUTBOARD edge, past the beam end (10.5 / 11.5mm clear of the tray rim, left / right)
-SPRAY_CLAMP_OVERHANG = -SPRAY_CLAMP_X0                           # = 17.5mm — clamp + wing outboard edge past the station datum
-# The beam TUBE runs out to the carriages' outboard edge, flush with the clamp plates and wings (open at both ends).
-SPRAY_BEAM_TUBE_X_L  = SPRAY_BEAM_X_L - SPRAY_CLAMP_OVERHANG       # = 292.5mm — tube left end (10.5mm off the tray rim)
-SPRAY_BEAM_TUBE_X_R  = SPRAY_BEAM_X_R + SPRAY_CLAMP_OVERHANG       # = 4615.5mm — tube right end (11.5mm off the tray rim)
+# Carriage footprint (X from the beam station datum): the wing and its cheek share ONE X footprint, every outer edge
+# flush. The footprint's inboard edge holds the manifold end (SPRAY_MANIFOLD_END_IN) where the jet layout needs it, so
+# the footprint runs OUTBOARD past the station datum (SPRAY_CARRIAGE_X0); the beam tube runs out to it.
+SPRAY_CARRIAGE_FOOT_W = 63.5   # X along the beam — wing + cheek length
+SPRAY_CARRIAGE_X_IN   = 46     # station datum → wing/cheek INBOARD edge (X)
+SPRAY_CARRIAGE_X0     = round(SPRAY_CARRIAGE_X_IN - SPRAY_CARRIAGE_FOOT_W, 2)   # = -17.5mm — wing/cheek OUTBOARD edge, past the station datum (10.5 / 11.5mm clear of the tray rim, left / right)
+SPRAY_CARRIAGE_OVERHANG = -SPRAY_CARRIAGE_X0                            # = 17.5mm
+# The beam TUBE runs out to the carriages' outboard edge, flush with the wings and cheeks (open at both ends).
+SPRAY_BEAM_TUBE_X_L  = SPRAY_BEAM_X_L - SPRAY_CARRIAGE_OVERHANG    # = 292.5mm — tube left end (10.5mm off the tray rim)
+SPRAY_BEAM_TUBE_X_R  = SPRAY_BEAM_X_R + SPRAY_CARRIAGE_OVERHANG    # = 4615.5mm — tube right end (11.5mm off the tray rim)
 SPRAY_BEAM_TUBE_L    = SPRAY_BEAM_TUBE_X_R - SPRAY_BEAM_TUBE_X_L   # = 4323mm — beam tube cut length
 SPRAY_BEAM_STOCK_L   = 5283                                        # one 17ft4in stick (spray-al-shs)
 assert SPRAY_BEAM_TUBE_L <= SPRAY_BEAM_STOCK_L, "beam tube longer than the stock stick"
-SPRAY_CLAMP_SCREW_D  = 5       # M5×0.8
-SPRAY_CLAMP_HOLE_D   = 5.5     # M5 clearance — top plate, spacers, wing; the bottom plate is tapped M5
-SPRAY_CLAMP_HEAD_D   = 10      # M5 flat-head head Ø, 90° (eng-specs/92125A212 drawing)
-SPRAY_CLAMP_CSK_D    = 11      # 90° countersink Ø in the top plates
-SPRAY_CLAMP_CSK_RECESS = (SPRAY_CLAMP_CSK_D - SPRAY_CLAMP_HEAD_D) / 2      # = 0.5mm — head face below the top-plate top
-SPRAY_CLAMP_SCREW_L  = 50      # M5×50 flat head (overall length, head included)
-SPRAY_CLAMP_GRIP     = 2 * SPRAY_CLAMP_PLATE_T + SPRAY_BAR_BEAM_H             # = 50.8mm — top-plate top → bottom-plate underside
-SPRAY_CLAMP_TIP_IN   = round(SPRAY_CLAMP_GRIP - SPRAY_CLAMP_CSK_RECESS - SPRAY_CLAMP_SCREW_L, 2)  # = 0.3mm — tip above the bottom-plate underside
-SPRAY_CLAMP_ENGAGE   = round(SPRAY_CLAMP_PLATE_T - SPRAY_CLAMP_TIP_IN, 2)  # = 6.05mm of thread in the bottom plate (1.2d)
-SPRAY_CARRIAGE_BOTTOM_CLR = round(SPRAY_BAR_BEAM_BOT_RISE - SPRAY_CLAMP_PLATE_T, 2)  # = 2.65mm — bottom clamp plate (the carriage's lowest part) above the tray floor
-SPRAY_CLAMP_SPACER_W = 12.7    # 1/2in square 6061-T6 bar as purchased — block footprint Yd × X, centered on its screw
-# The spacer blocks sit FLUSH with the clamp-plate edges: each screw is half a block (rounded to the half mm) in from
-# the plate's end and side edges, so the block centered on it reaches the plate edge (0.15mm shy nominally — inside
-# the bar's own width tolerance).
-SPRAY_CLAMP_EDGE     = math.ceil(SPRAY_CLAMP_SPACER_W)/2   # = 6.5mm — screw CL from every plate edge (Yd ends, X sides)
-SPRAY_CLAMP_BOLT_DY  = 26      # screw CL either side of the beam CL (Yd): the block's inner face 0.6mm off the beam face
-SPRAY_CLAMP_BOLT_XP  = round(SPRAY_CLAMP_PLATE_W - 2 * SPRAY_CLAMP_EDGE, 2)   # = 50.5mm — screw pitch along the beam (X): EDGE in from BOTH plate sides, so the blocks sit flush on both edges
-SPRAY_CLAMP_PLATE_L  = 2 * (SPRAY_CLAMP_BOLT_DY + SPRAY_CLAMP_EDGE)  # = 65mm — plate cut length (Yd)
-assert SPRAY_CLAMP_BOLT_DY - SPRAY_CLAMP_SPACER_W / 2 > SPRAY_BAR_BEAM_W / 2, "spacer block runs into the beam face"
-SPRAY_CLAMP_SPACER_LO_H = SPRAY_CARRIAGE_PLATE_RISE - SPRAY_BAR_BEAM_BOT_RISE      # = 12mm — beam bottom → wing underside
-SPRAY_CLAMP_SPACER_HI_H = math.floor(SPRAY_BAR_BEAM_H - SPRAY_CLAMP_SPACER_LO_H - SPRAY_CARRIAGE_PLATE_T)  # = 21mm — wing top → just under the beam top (faced to fit)
-SPRAY_CLAMP_N        = 4       # screws (and spacer pairs) per carriage
-# The clamp is a FRICTION clamp (no positive lock): the spacer stack beside the beam is short of the beam height, so the
-# screws squeeze the beam between the plates; the tube now runs the full plate width, so both side walls bear on it.
-SPRAY_CLAMP_STACK_GAP = round(SPRAY_BAR_BEAM_H - (SPRAY_CLAMP_SPACER_LO_H + SPRAY_CARRIAGE_PLATE_T + SPRAY_CLAMP_SPACER_HI_H), 2)   # = 0.34mm
-SPRAY_CLAMP_PRELOAD  = 3000    # N per M5 (est., A2-70 at ~5 N·m)
-SPRAY_CLAMP_MU       = 0.3     # SS on SS, dry (est.)
-SPRAY_CLAMP_HOLD_N   = round(2 * SPRAY_CLAMP_MU * SPRAY_CLAMP_N * SPRAY_CLAMP_PRELOAD)   # = 7200 N axial hold (two faces)
-SPRAY_CLAMP_HOLD_KN  = SPRAY_CLAMP_HOLD_N / 1000                     # = 7.2 kN
-SPRAY_CLAMP_STACK    = round(SPRAY_CLAMP_SPACER_LO_H + SPRAY_CARRIAGE_PLATE_T + SPRAY_CLAMP_SPACER_HI_H, 2)   # = 37.76mm nominal spacer stack
-SPRAY_CLAMP_WALL_MPA = round(SPRAY_CLAMP_N * SPRAY_CLAMP_PRELOAD / (2 * SPRAY_BAR_BEAM_T * SPRAY_CLAMP_PLATE_W))   # = 60 MPa on the side walls
+# Cheeks (Sheet 12; 2026-12-16 — replaces the top + bottom clamp plates, which left 2.65mm under the carriage): one 304
+# angle per wing. Its vertical leg sits on the beam face and is THROUGH-BOLTED across the beam to the opposite cheek
+# (2× M5 per carriage, a 304 crush tube inside the hollow beam); its horizontal leg lies on the wing top and is bolted
+# down through it (2× M5, nyloc under the wing). Nothing sits under the beam: the axle saddles are the carriage's
+# lowest part (SPRAY_CARRIAGE_BOTTOM_CLR).
+SPRAY_CHEEK_LEG      = 25.4    # 304 angle 1 × 1 × 1/8in (spray-cheek-angle)
+SPRAY_CHEEK_T        = 3.175
+SPRAY_CHEEK_L        = SPRAY_CARRIAGE_FOOT_W                    # cut length along X = the footprint
+SPRAY_CHEEK_Z0       = SPRAY_CARRIAGE_PLATE_RISE + SPRAY_CARRIAGE_PLATE_T   # = 25.76mm — horizontal-leg underside on the wing top (above the floor)
+SPRAY_CHEEK_TOP      = round(SPRAY_CHEEK_Z0 + SPRAY_CHEEK_LEG, 2)          # = 51.16mm — vertical-leg top = the carriage top
+SPRAY_CHEEK_HOLE_D   = 5.5     # M5 clearance — cheeks, beam walls, wing
+SPRAY_CHEEK_BOLT_D   = 5
+SPRAY_CHEEK_BOLT_EDGE = 12.7   # every cheek bolt CL in from each X end of the cheek
+SPRAY_CHEEK_BOLT_XP  = round(SPRAY_CHEEK_L - 2 * SPRAY_CHEEK_BOLT_EDGE, 2)   # = 38.1mm — bolt pitch along X
+SPRAY_CHEEK_BOLT_RISE = round((SPRAY_CHEEK_Z0 + SPRAY_CHEEK_T + SPRAY_CHEEK_TOP) / 2, 2)   # = 40.05mm — through-bolt CL above the floor: mid the vertical leg's flat
+SPRAY_CHEEK_GRIP     = round(SPRAY_BAR_BEAM_W + 2 * SPRAY_CHEEK_T, 2)       # = 44.45mm — cheek + beam + cheek
+SPRAY_CHEEK_BOLT_L   = 55      # M5×55 hex through-bolt: the grip + washer + nyloc
+SPRAY_CRUSH_TUBE_OD, SPRAY_CRUSH_TUBE_ID = 7.94, 6.17                       # 5/16in OD × 0.035in wall 304 tube (spray-crush-tube)
+SPRAY_CRUSH_TUBE_L   = math.floor((SPRAY_BAR_BEAM_W - 2 * SPRAY_BAR_BEAM_T - 0.1) * 10) / 10   # = 34.8mm — wall to wall inside the beam, 0.1 short
+SPRAY_CHEEK_WING_Y   = 35      # wing bolts' Yd from the beam CL, on the horizontal leg
+SPRAY_CHEEK_WING_BOLT_L = 16   # M5×16 hex: leg + wing + nyloc under the wing
+SPRAY_M5_AF, SPRAY_M5_HEAD_H, SPRAY_M5_NYLOC_H = 8, 3.5, 5        # M5 hex head / nyloc: 8mm A/F, head 3.5mm, nyloc 5mm (ISO 4017 / ISO 10511)
+assert SPRAY_BAR_BEAM_BOT_RISE + SPRAY_BAR_BEAM_T + SPRAY_CRUSH_TUBE_OD / 2 < SPRAY_CHEEK_BOLT_RISE < SPRAY_BAR_BEAM_TOP_RISE - SPRAY_BAR_BEAM_T - SPRAY_CRUSH_TUBE_OD / 2
+assert SPRAY_CHEEK_BOLT_RISE - SPRAY_CHEEK_HOLE_D / 2 > SPRAY_CHEEK_Z0 + SPRAY_CHEEK_T, "through-bolt hole runs into the horizontal leg"
+assert SPRAY_CHEEK_BOLT_RISE + SPRAY_CHEEK_HOLE_D / 2 < SPRAY_CHEEK_TOP - SPRAY_CHEEK_HOLE_D, "through-bolt hole too near the cheek top"
+assert SPRAY_BAR_BEAM_BOT_RISE < SPRAY_CHEEK_Z0, "the cheek's vertical leg must sit on the beam face"
 # Carriage geometry (Sheets 2, 5, 6, 10; generate_spraybar_model._carriage). X from the beam end, Yd from the beam CL.
-SPRAY_CARRIAGE_X_C        = round(SPRAY_CLAMP_X0 + SPRAY_CLAMP_EDGE + SPRAY_CLAMP_BOLT_XP / 2, 3)   # = 14.25mm — the one X station: wheel + axle CL (midway between the clamp screws = the wing's centerline)
+SPRAY_CARRIAGE_X_C        = round(SPRAY_CARRIAGE_X0 + SPRAY_CARRIAGE_FOOT_W / 2, 3)   # = 14.25mm — the one X station: wheel + axle CL (the wing's centerline)
 SPRAY_CARRIAGE_SLOT_CLR   = 2                                        # wheel → slot edge, all round
 SPRAY_CARRIAGE_SLOT_W     = SPRAY_BAR_WHEEL_W + 2 * SPRAY_CARRIAGE_SLOT_CLR     # = 24mm (X)
 SPRAY_CARRIAGE_SLOT_L     = SPRAY_BAR_WHEEL_DIA + 2 * SPRAY_CARRIAGE_SLOT_CLR   # = 36mm (Yd)
@@ -2374,20 +2362,22 @@ SPRAY_CARRIAGE_BOLT_D, SPRAY_CARRIAGE_HEAD_H = 6, 4                 # M6 shank �
 SPRAY_CARRIAGE_SADDLE_DX  = 18.5                                     # saddle (bolt) CL from the wheel CL, X: hole 3.2mm clear of the slot, strap 2.15mm clear of the wheel face, 6.9mm inside each wing edge
 SPRAY_CARRIAGE_SADDLE_DY  = 16                                       # saddle bolt from the axle CL, Yd: the hole clears the strap's bend round the axle
 SPRAY_CARRIAGE_STRAP_FOOT = 23                                       # saddle foot end from the axle CL (Yd)
-SPRAY_CARRIAGE_WING_W     = SPRAY_CLAMP_PLATE_W                      # = 63.5mm — wing X = the clamp footprint, SPRAY_CLAMP_X0..SPRAY_CLAMP_X_IN from the beam end (both overhang the open beam end)
-SPRAY_CARRIAGE_WING_L     = 104                                      # wing Yd
+SPRAY_CARRIAGE_WING_W     = SPRAY_CARRIAGE_FOOT_W                    # = 63.5mm — wing X = the carriage footprint, SPRAY_CARRIAGE_X0..SPRAY_CARRIAGE_X_IN
+SPRAY_CARRIAGE_WING_L     = 101                                      # wing Yd
 SPRAY_CARRIAGE_WING_END   = 25                                       # wheel CL → wing outer end (Yd)
-SPRAY_CARRIAGE_WING_Y0    = SPRAY_BAR_WHEEL_SP // 2 + SPRAY_CARRIAGE_WING_END - SPRAY_CARRIAGE_WING_L  # = 21mm — wing inner edge from the beam CL (1.95mm off the beam face)
+SPRAY_CARRIAGE_WING_Y0    = SPRAY_BAR_WHEEL_SP // 2 + SPRAY_CARRIAGE_WING_END - SPRAY_CARRIAGE_WING_L  # = 24mm — wing inner edge from the beam CL (1.8mm clear of the cheek's vertical leg)
 SPRAY_CARRIAGE_WINGS      = 2                                        # per carriage (4 total, identical)
+SPRAY_CARRIAGE_BOTTOM_CLR = round(SPRAY_BAR_AXLE_RISE - SPRAY_CARRIAGE_STRAP_RI - SPRAY_CARRIAGE_STRAP_T, 2)   # = 6.82mm — axle-saddle hump (the carriage's lowest part) above the tray floor
+assert SPRAY_CARRIAGE_WING_Y0 > SPRAY_BAR_BEAM_W / 2 + SPRAY_CHEEK_T, "wing runs into the cheek leg"
 
 # Side manifold extent + jet stations (Sheets 4, 9). The 3/4in LDPE manifold stops short of each carriage so it never
-# passes through a wing, spacer or clamp plate: its fold-back end (the fold apex) sits SPRAY_MANIFOLD_END_CLR inboard
+# passes through a wing or cheek: its fold-back end (the fold apex) sits SPRAY_MANIFOLD_END_CLR inboard
 # of the wing's inboard edge. The fold-back tail + figure-8 clamp (spray-retainer-clips) occupy the first
 # SPRAY_MANIFOLD_FOLD_L of pipe; the end jets sit inboard of it. Jets are symmetric about the beam CL at the 100mm
 # pitch, an EVEN count so no jet lands on the center feed tee.
 SPRAY_MANIFOLD_END_CLR = 10                                          # carriage wing inboard edge → manifold fold apex (X)
-SPRAY_MANIFOLD_END_IN  = SPRAY_CLAMP_X_IN + SPRAY_MANIFOLD_END_CLR     # = 56mm — station datum → fold apex
-SPRAY_MANIFOLD_END_IN_TUBE = SPRAY_MANIFOLD_END_IN + SPRAY_CLAMP_OVERHANG   # = 73.5mm — tube end → fold apex
+SPRAY_MANIFOLD_END_IN  = SPRAY_CARRIAGE_X_IN + SPRAY_MANIFOLD_END_CLR     # = 56mm — station datum → fold apex
+SPRAY_MANIFOLD_END_IN_TUBE = SPRAY_MANIFOLD_END_IN + SPRAY_CARRIAGE_OVERHANG   # = 73.5mm — tube end → fold apex
 SPRAY_MANIFOLD_X_L     = SPRAY_BEAM_X_L + SPRAY_MANIFOLD_END_IN      # = 366mm
 SPRAY_MANIFOLD_X_R     = SPRAY_BEAM_X_R - SPRAY_MANIFOLD_END_IN      # = 4542mm
 SPRAY_MANIFOLD_L       = SPRAY_MANIFOLD_X_R - SPRAY_MANIFOLD_X_L     # = 4176mm — apex to apex

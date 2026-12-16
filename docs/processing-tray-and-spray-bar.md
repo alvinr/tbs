@@ -206,10 +206,10 @@ manifold and spray straight down, at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -
 | Cotter pins | Zinc-plated steel 1/8 × 3/4in (McMaster 98338A175 — cheap, replace if rusted), through the Ø3.2 hole at each axle-pin tip, outside the saddle (Sheet 13) | 4 | Retain the axle pins |
 | Axle saddles | Formed 304 SS 1/8 × 1/2in flat bar, a hump under the axle and a foot each side, from a <!-- BEGIN fact:spray_saddle_blank_mm -->56.6<!-- END fact:spray_saddle_blank_mm -->mm blank (Sheet 13) | 8 (2 per wheel) | Hold each axle up against the underside of its wing |
 | Saddle bolts | M6 × 20mm 304 hex bolt + M6 nyloc nut | 16 (2 per saddle) | Heads under the saddle feet, nuts on the wing top |
-| Carriage wings | 6061-T6 3/16in sheet, <!-- BEGIN fact:spray_clamp_plate_w_mm -->63.5<!-- END fact:spray_clamp_plate_w_mm --> × 104mm (the clamp-bar width), 24 × 36mm wheel slot | 4 (2 per carriage) | One each side of the beam; each carries a wheel; captured in the beam-clamp stack |
-| Beam clamp plates | 304 SS 1/4 × 2-1/2in bar, <!-- BEGIN fact:spray_clamp_plate_w_mm -->63.5<!-- END fact:spray_clamp_plate_w_mm --> × 65 × 6.35mm, the same footprint as the wing: top plate countersunk, bottom plate tapped M5 | 4 (2 per carriage) | Sandwich the beam and the carriage wings at each carriage |
-| Spacer blocks | 6061-T6 1/2in square bar, a 12mm lower + 21mm upper block per screw, flush with the clamp-plate edges | 16 | Hold the wing at its height beside the beam; lower + wing + upper = the beam height |
-| Clamp screws | M5 × 50mm 18-8 SS flat head, down through the top plate into the tapped bottom plate (no nut) | 8 (4 per carriage) | Draw the clamp plates together |
+| Carriage wings | 6061-T6 3/16in sheet, <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 101mm, 24 × 36mm wheel slot | 4 (2 per carriage) | One each side of the beam; each carries a wheel; captured in the beam-clamp stack |
+| Carriage cheeks | 304 SS angle 1 × 1 × 1/8in, cut to <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm -->mm: vertical leg on the beam face, horizontal leg on the wing top | 4 (one per wing) | Hold each wing to the beam; nothing under the beam |
+| Cheek through-bolts | M5 × 55mm 18-8 hex, washers + nyloc, through both cheeks and both beam walls over a 304 crush tube (5/16in OD × 34.8mm) | 4 (2 per carriage) | Clamp the cheek pair across the beam; the tube stops the 1.6mm walls crushing |
+| Cheek-to-wing bolts | M5 × 16mm 18-8 hex, nyloc under the wing | 8 (2 per wing) | Fix each wing to its cheek |
 | Ball joint | igus igubal GFSM-10-AG-ES: 38mm square 4-hole flange, igumid G housing, M10 stainless ball stud, 40° pivot | 1 | Multi-axis arm articulation on beam top face |
 | Self-drilling screws | #10 × 1in 18-8 SS, into the 1.6mm (0.062in) beam top wall (no internal access for nuts) | 4 | Fasten the ball-joint flange to the beam (26mm square pattern) |
 | Arm tube | 6061-T6 AL round tube, 1in OD × 0.065in wall (25.4 × 1.65mm), <!-- BEGIN fact:spray_arm_tube_l_mm -->640<!-- END fact:spray_arm_tube_l_mm -->mm cut from a 4 ft stick (the rest a spare arm), slit at the bottom (Sheet 14) | 1 | Vertical arm from ball joint to pole |
@@ -260,7 +260,7 @@ drilling is needed. Nylon cable ties hold it to the beam: one pair 100mm either 
 clear of the feed tee and the ball-joint flange, then every <!-- BEGIN fact:spray_manifold_tie_pitch_mm -->312<!-- END fact:spray_manifold_tie_pitch_mm -->mm out to
 the end jets (Sheet 9). Each tie wraps the beam and the manifold together, a <!-- BEGIN fact:spray_manifold_tie_loop_mm -->179<!-- END fact:spray_manifold_tie_loop_mm -->mm loop, so an 11in tie;
 the head sits on the beam's outboard face, clear of the jets below and the walkway above. Under a tie the
-beam bottom clears the floor by 7.7mm instead of 9mm.
+beam bottom clears the floor by 14.05mm instead of <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm.
 
 **Coverage at the muslin edges.** The jets sit at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm pitch, an even count so none lands on the center
 feed tee, and each jet is counted as wetting one pitch-wide footprint. The left end jet (X=<!-- BEGIN fact:spray_nozzle_x_l_mm -->426<!-- END fact:spray_nozzle_x_l_mm -->) wets to
@@ -272,7 +272,7 @@ coverage as the print between jets.
 
 The SS tube is left open at both ends — no end caps. The side 3/4" LDPE manifold stops
 <!-- BEGIN fact:spray_manifold_end_in_mm -->73.5<!-- END fact:spray_manifold_end_in_mm -->mm in from each beam end, <!-- BEGIN fact:spray_manifold_end_clr_mm -->10<!-- END fact:spray_manifold_end_clr_mm -->mm clear of the carriage
-wing, so it never passes through a wing, spacer block or clamp plate (Sheet 4, Detail A). It ends in a fold-back
+wing, so it never passes through a wing or cheek (Sheet 4, Detail A). It ends in a fold-back
 closure: the pipe folds 180° back on itself, level and away from the beam, and a figure-8 clamp (DripDepot 1533)
 holds both legs. A downward fold would hit the tray floor and an upward one the walkway arms. The end jet sits
 inboard of the clamp and the tail, which run on the same outboard side as the jets. DripDepot publishes no dimensions for the clamp, so check at fit-up that the fold and clamp
@@ -312,27 +312,28 @@ wheels spaced 200mm apart in the Yd direction for stability against tipping.
 |-----------------|------------|
 | Container floor | 0 |
 | Raised tray floor (near/low rim, on the shim ramp) — the wheels roll here | 20 |
-| Bottom clamp plate (under beam, 1/4″) | 22.65–29 |
-| Beam bottom | 29 |
-| Lower spacer block | 29–41 |
+| Axle-saddle hump — the carriage's lowest part | 26.82 |
+| Beam bottom | 35.35 |
 | Wheel axle centerline | 36 |
 | Carriage wing (resting on the axle top) | 41–45.76 |
-| Upper spacer block | 45.76–66.76 |
+| Cheek angle (on the wing top, up the beam face) | 45.76–71.16 |
+| Cheek through-bolt centerline | 60.05 |
 | Wheel top | 52 |
-| Beam top | 67.1 |
-| Top clamp plate (1/4″) — the carriage top | 67.1–73.45 |
+| Beam top — the carriage top | 73.45 |
 | Walkway arm and right long-beam underside | 89.6 |
 | Walkway grating bottom | 115 |
 | Walkway grating top (deck surface) | 140 |
 
-(Full stack-up — clamp plates, carriage plate, side manifold/nozzle — is drawn on Sheet 2; the poly manifold is side-mounted per §3.3.)
+(Full stack-up — cheeks, carriage wing, side manifold and jets — is drawn on Sheet 2; the poly manifold is side-mounted per §3.3.)
 
 **Clearances:**
 
 | Interface | Gap | Notes |
 |-----------|-----|-------|
-| Beam bottom → tray floor | 9mm | Spray gap; pre-camber offsets the self-weight sag so the beam runs flat under load (§3.3) |
-| Carriage top (top clamp plate) → walkway arm / right long-beam underside | 16mm at the near rim, 5mm at the far rim | The floor rises 11mm toward the far rim; nothing stands above the top plate. See §2.5 and [Walkway Routing Sections](walkway-routing-sections.md) §H-H |
+| Beam bottom → tray floor | <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm | Pre-camber offsets the self-weight sag so the beam runs flat under load (§3.3) |
+| Carriage underside (axle-saddle hump) → tray floor | <!-- BEGIN fact:spray_carriage_bottom_clr_mm -->6.82<!-- END fact:spray_carriage_bottom_clr_mm -->mm | Nothing of the carriage sits under the beam |
+| Jet orifice → tray floor | <!-- BEGIN fact:spray_jet_tip_rise_mm -->24.4<!-- END fact:spray_jet_tip_rise_mm -->mm | Side-tap jets, orifice down (Sheet 7) |
+| Carriage top (beam top) → walkway arm / right long-beam underside | 16mm at the near rim, 5mm at the far rim | The floor rises 11mm toward the far rim; the cheeks stop below the beam top. See §2.5 and [Walkway Routing Sections](walkway-routing-sections.md) §H-H |
 
 **Axle retention:** Each wheel axle (10mm SS axle pin) runs under its wing and bears on the wing's
 underside, so the wheel load goes straight into the wing. Two saddles, one each side of the wheel, hold
@@ -341,25 +342,26 @@ with 1mm clearance and has a flat foot each side, bolted up through the feet and
 (heads under the feet, nyloc nuts on the wing top). The 1/2" strap clears the wheel face by 2mm. All eight
 saddles are cut from one 2 ft (610mm) length of flat bar (~58mm developed each).
 
-**Clearance over the laid muslin.** The wheels run on the bare tray floor at the beam ends, outboard of the muslin: each wheel's inboard face sits 41mm (left) and 65mm (right) clear of the muslin's side edges. The beam body sits 9mm above the floor (wheel radius 16 − bracket drop 7, constant across the traverse), so it clears the 0.5mm muslin by about 8.5mm. The beam therefore parks at the pinhole-wall end while the muslin is drawn in through the far drop slot, then rolls back over it to wash, with no lift mechanism. The loading steps are in the [Operating Manual §4.1](operating-manual.md).
+**Clearance over the laid muslin.** The wheels run on the bare tray floor at the beam ends, outboard of the muslin: each wheel's inboard face sits 41mm (left) and 65mm (right) clear of the muslin's side edges. The beam body sits <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm above the floor (constant across the traverse), so it clears the 0.5mm muslin by about 14.9mm. The beam therefore parks at the pinhole-wall end while the muslin is drawn in through the far drop slot, then rolls back over it to wash, with no lift mechanism. The loading steps are in the [Operating Manual §4.1](operating-manual.md).
 
 ### 3.5 Carriage Design
 
-Each carriage is a notched fork: two flat aluminum wings, one each side of the beam, 2mm off its faces
-(Sheet 5). Each wing carries one wheel, which pokes up through a slot in the wing; the axle runs under the
-wing and bears on its underside (§3.4). The wings are captured in the beam-clamp stack, so the beam stays at
-its design height.
+Each carriage is a notched fork: two flat aluminum wings, one each side of the beam (Sheet 5). Each wing
+carries one wheel, which pokes up through a slot in the wing; the axle runs under the wing and bears on its
+underside (§3.4). Each wing is bolted to a 304 angle cheek whose vertical leg sits on the beam face; the two
+cheeks are through-bolted to each other across the beam, so the beam stays at its design height with nothing
+under it.
 
-- **Wings:** 3/16in (4.76mm) 6061-T6 sheet, <!-- BEGIN fact:spray_clamp_plate_w_mm -->63.5<!-- END fact:spray_clamp_plate_w_mm -->mm along the beam × 104mm across it — cut to the 2-1/2in
-  clamp-bar width, so the wing, the clamp plates and the spacer blocks share one footprint, every outer edge flush.
-  The footprint's outboard edge is flush with the open beam end and its inboard edge sits where the manifold end needs it. The wheel and axle sit on the wing's centerline, midway
-  between the beam-clamp screws, so the slot and saddle holes are symmetric about it.
+- **Wings:** 3/16in (4.76mm) 6061-T6 sheet, <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm -->mm along the beam × 101mm across it, the inner edge 1.8mm
+  clear of the cheek's vertical leg. The wing and cheek share one footprint, every outer edge flush: the outboard
+  edge is flush with the open beam end and the inboard edge sits where the manifold end needs it. The wheel and axle
+  sit on the wing's centerline, so the slot and saddle holes are symmetric about it.
 - **Wheel slot:** 24 × 36mm, the wheel's 20 × 32mm plan footprint plus 2mm all round.
-- **Beam clamp:** A bottom clamp plate (under the beam) and a top clamp
-  plate (over the beam) are drawn together by four screws, two each side of the
-  beam. At each screw the wing sits between a lower and an upper aluminum spacer block,
-  so the plates grip the beam and the wings together. Each screw is 6.5mm in from the plate's end
-  and side edges (both sides), half a 1/2in block, so the blocks centered on the screws sit flush with the plate edges.
+- **Cheeks:** One 304 angle (1 × 1 × 1/8in) per wing, cut to the footprint. The horizontal leg lies on the wing
+  top and is bolted down through it (2× M5, nyloc under the wing); the vertical leg sits on the beam face. The
+  two cheeks of a carriage are clamped across the beam by 2× M5 through-bolts, each over a 304 crush tube
+  inside the hollow beam so the 1.6mm walls are not crushed. The bolts sit mid the vertical leg's flat,
+  12.7mm in from each end of the cheek.
 - **Ball joint mount:** The ball joint flange is fastened to the beam top face with #10 self-drilling screws,
   keeping the socket housing below grating level.
 
@@ -370,14 +372,13 @@ structure. The 200mm wheel spacing in Yd prevents significant skew.
 ### 3.6 Carriage Fabrication
 
 Each carriage is built from two wings, each carrying a wheel-and-axle unit held by two formed
-saddles. The beam is then sandwiched between a top and bottom clamp plate screwed through the
-wings. Two identical carriages are required (left end and right end of beam). The assembled stack is
+saddles and bolted to a 304 angle cheek. The cheek pair is then through-bolted across the beam. Two identical carriages are required (left end and right end of beam). The assembled stack is
 Sheet 2 (§3.1).
 
-**Carriage wings (4 required, identical).** 3/16in 6061-T6 sheet cut to <!-- BEGIN fact:spray_clamp_plate_w_mm -->63.5<!-- END fact:spray_clamp_plate_w_mm --> × 104mm (the clamp-bar width), with a 24 × 36mm
-wheel slot, four Ø6.6mm holes for the axle-saddle bolts and two Ø5.5mm holes for the beam-clamp screws,
-all located from the beam-side edge and the outboard edge. The wing rests on the axle tops; the beam-clamp
-screws pass through it, capturing it between the lower and upper spacer blocks. The wing drawing is Sheet 10
+**Carriage wings (4 required, identical).** 3/16in 6061-T6 sheet cut to <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 101mm, with a 24 × 36mm
+wheel slot, four Ø6.6mm holes for the axle-saddle bolts and two Ø5.5mm holes for the cheek bolts,
+all located from the beam-side edge and the outboard edge. The wing rests on the axle tops; its cheek is
+bolted down onto it. The wing drawing is Sheet 10
 in [Appendix A](#appendix-a-fabrication-drawings).
 
 **Wheel units (1 per wing, 4 total).** Each axle is held up against the wing underside by two formed
@@ -391,48 +392,27 @@ cotter are drawn on Sheet 13 in [Appendix A](#appendix-a-fabrication-drawings).
 
 ![Sheet 6 — Detail D: Wheel Plan](assets/spray-bar-sheet6.png)
 
-**Beam attachment.** A top and bottom clamp plate sandwich the SHS vertically, flush with the wings and the
-open beam end. Four M5 flat-head screws per carriage, two each side of the beam, pass down through the
-countersunk top plate, an upper spacer block, the carriage wing and a lower spacer block, and
-thread into the tapped bottom plate, so they are driven from above with the bar on the tray. There is
-no nut: at the far rim the top plate passes 5mm under the walkway arms, so nothing may stand above it,
-and the screw tips stay inside the bottom plate. The clamp plate and spacer block drawing is Sheet 12 in
+**Beam attachment.** Each wing's cheek sits on the beam face, its horizontal leg bolted down onto the wing. The
+two cheeks of a carriage are match-drilled with the beam at the station and joined by 2× M5 × 55mm hex
+through-bolts (washers, nyloc), each passing through a 304 crush tube inside the hollow beam: the tube takes
+the clamp load, so the bolts lock the beam positively and the 1.6mm walls cannot cave. The beam top is the
+carriage's highest point; the cheeks stop 2.3mm below it. The cheek and crush-tube drawing is Sheet 12 in
 [Appendix A](#appendix-a-fabrication-drawings).
-
-**Clamp stack-up (per screw).** The plates bear on the beam, so the grip is plate + beam + plate =
-6.35 + 38.1 + 6.35 = 50.8mm. Beside the beam, the lower spacer (12mm, beam bottom to the wing underside),
-the 4.76mm wing and the upper spacer (21mm nominal, cut 22mm and faced at assembly so the three equal the
-measured beam height) fill the same 38.1mm, so the wing is clamped with the beam. The M5 × 50mm flat head sits in an
-Ø11 × 90° countersink with its Ø10 head 0.5mm below the bottom-plate underside, so its tip ends
-50.8 − 0.5 − 50 = 0.3mm under the top-plate surface with 6.05mm of thread in the 6.35mm plate (1.2
-screw diameters). Medium-strength threadlocker holds it against vibration.
-
-**Friction clamp (no positive lock).** The clamp holds the beam by friction alone, by choice. The spacer stack
-(12 + 4.76 + 21 = <!-- BEGIN fact:spray_clamp_stack_mm -->37.76<!-- END fact:spray_clamp_stack_mm -->mm nominal) is
-<!-- BEGIN fact:spray_clamp_stack_gap_mm -->0.34<!-- END fact:spray_clamp_stack_gap_mm -->mm shorter than the 38.1mm beam
-(faced at assembly to 0–0.1mm short), so the four M5 screws into the tapped bottom plate squeeze the beam between the
-plates. At ~3 kN preload per screw and μ ≈ 0.3 on two faces, the clamp holds ≈
-<!-- BEGIN fact:spray_clamp_hold_kn -->7.2<!-- END fact:spray_clamp_hold_kn --> kN along the beam, far above the push
-needed to roll the bar; the beam's side walls, now under the full plate width, carry the clamp load at ≈
-<!-- BEGIN fact:spray_clamp_wall_mpa -->60<!-- END fact:spray_clamp_wall_mpa --> MPa. There is no positive stop, so the
-clamp screws are re-torqued at set-up and checked periodically ([Operating Manual — Maintenance](operating-manual.md#10-maintenance)).
-If the beam is ever seen to slip, add one M5 flat head per carriage down through the top plate into an M5 rivnut set in
-the beam's top wall.
 
 **Fabrication and acceptance requirements:**
 
 1. **Wheel spacing** — 200mm center-to-center in Yd on each carriage.
-2. **Saddle nuts** — nyloc, tightened to 4 N·m. **Clamp screws** — threadlocker, tightened evenly until the beam and wings are gripped.
+2. **Saddle nuts** — nyloc, tightened to 4 N·m. **Cheek bolts** — nyloc, snug on the crush tubes (not crushed).
 3. **Flat stance** — standing on a flat surface, both wheels of a carriage touch at once; shim before final torque if not.
-4. **Clearance and tracking** — on the tray floor, the top clamp plate clears the walkway arms, every wheel rolls freely, and the bar runs its full travel straight between the rim walls without binding.
+4. **Clearance and tracking** — on the tray floor, the beam top clears the walkway arms, every wheel rolls freely, and the bar runs its full travel straight between the rim walls without binding.
 
 **Build steps** (two identical carriages, one at each end of the beam):
 
 **Carriage wings (×4), Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings))**
 
-1. Cut four <!-- BEGIN fact:spray_clamp_plate_w_mm -->63.5<!-- END fact:spray_clamp_plate_w_mm --> × 104mm blanks from the 3/16in sheet.
+1. Cut four <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 101mm blanks from the 3/16in sheet.
 2. Mark the wheel slot and the six holes from the two datum edges (the beam-side edge and the outboard edge).
-3. Drill the slot corners and cut out the 24 × 36mm slot; drill the four Ø6.6mm saddle holes and the two Ø5.5mm clamp holes on a drill press.
+3. Drill the slot corners and cut out the 24 × 36mm slot; drill the four Ø6.6mm saddle holes and the two Ø5.5mm cheek-bolt holes on a drill press.
 4. Deburr the edges, slot and holes.
 
 **Wheel units (×4), Sheet 6**
@@ -448,13 +428,18 @@ the beam's top wall.
 2. Check the 200mm wheel spacing, then tighten the nyloc nuts to 4 N·m.
 3. Stand the pair on a flat surface and check all wheels touch; shim before final torque if not.
 
+**Cheeks (×4), Sheet 12**
+
+1. Cut four 63.5mm lengths of the 1 × 1 × 1/8in 304 angle and deburr; drill the two Ø5.5mm wing-bolt holes in each horizontal leg.
+2. Cut four crush tubes, 34.8mm, from the 5/16in 304 tube and deburr.
+3. Bolt each cheek to its wing: 2× M5 × 16mm hex down through the leg and the wing, nyloc under the wing.
+
 **Beam attachment, Sheet 2**
 
-1. Set the bottom clamp plate under the beam, outer edge flush with the beam end.
-2. Stand a lower spacer block on the bottom plate at each screw hole, and set a wing on the lower blocks each side of the beam, 2mm off the beam face, its clamp holes over the spacer holes.
-3. Set an upper spacer block on the wing at each hole. Check with a straightedge that each upper block sits flush with or just under the beam top; face it if proud.
-4. Lay the top clamp plate on, pass the four M5 flat-head screws down through the top plate, spacers and wing with threadlocker, and tighten them evenly into the tapped bottom plate until the beam is gripped.
-5. Set the bar on the tray floor and push it through its full travel: the top clamp plate must clear the walkway arms, every wheel must roll, and the bar must track straight without binding.
+1. Set a carriage pair on the beam at its station, the cheeks' vertical legs on the beam faces, outer edges flush with the beam end; clamp them.
+2. Drill Ø5.5mm through cheek, both beam walls and cheek in one pass at both bolt positions.
+3. Slide a crush tube in from the open beam end to each hole, locate it with the bolt, and fit 2× M5 × 55mm hex through-bolts with washers and nyloc nuts; snug them.
+4. Set the bar on the tray floor and push it through its full travel: the beam top must clear the walkway arms, every wheel must roll, and the bar must track straight without binding.
 
 ### 3.7 Structural Analysis
 
@@ -482,13 +467,13 @@ full beam span.
 The 1½in-square SS section has a bending stiffness of EI ≈ 9.9×10⁹ N·mm²; its raw wet
 deflection is ~11mm (L/384).
 This is a beam-flatness matter only — it does not affect the **carriage-to-grate
-clearance** (deflection is zero at the supports, where the ~30mm clearance is measured),
+clearance** (deflection is zero at the supports, where that clearance is measured),
 and the sagged midspan beam bottom still clears the thin wash film.
 
 **Pre-camber (required):** Fabricate the beam with **<!-- BEGIN fact:spray_beam_camber_mm -->12<!-- END fact:spray_beam_camber_mm -->mm ±<!-- BEGIN fact:spray_beam_camber_tol_mm -->2<!-- END fact:spray_beam_camber_tol_mm -->mm upward pre-camber**, parabolic, at midspan
 so it deflects to flat under full water load. Method: cold-set the single length over its full span in the
 fabrication jig, ends supported and midspan raised, top face up, until it holds the <!-- BEGIN fact:spray_beam_camber_mm -->12<!-- END fact:spray_beam_camber_mm -->mm rise, measured at the bottom
-face to a string line end to end (Sheet 9, pre-camber detail). With ~9mm beam-to-floor
+face to a string line end to end (Sheet 9, pre-camber detail). With <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm beam-to-floor
 clearance at the supports and the camber applied, the beam runs level under load.
 
 **Weight summary:**
@@ -501,7 +486,7 @@ clearance at the supports and the camber applied, the beam runs level under load
 | Carriage wings (4×) | 0.25 |
 | Wheel assemblies (4× Ø32 wheel + axle + 8 saddle clamps) | 0.45 |
 | Nozzles (<!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count -->×) + feed tee, elbow and fittings | 0.50 |
-| Hardware (bolts, ties, clamp plates, cotter pins) | 0.60 |
+| Hardware (bolts, ties, cheeks, cotter pins) | 0.60 |
 | **Dry total** | **~10.5 kg** |
 | **Wet total (operating)** | **~11.9 kg** |
 
@@ -607,8 +592,8 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Subsystem | Cost Range |
 |-----------|-----------|
 | Processing tray | <!-- BEGIN costing:tray-low -->$1,429<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$2,077<!-- END costing:tray-high --> |
-| Spray bar assembly | <!-- BEGIN costing:spray-low -->$616<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$646<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$2,045<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$2,723<!-- END costing:tray-spray-total-high -->** |
+| Spray bar assembly | <!-- BEGIN costing:spray-low -->$613<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$657<!-- END costing:spray-high --> |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$2,042<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$2,734<!-- END costing:tray-spray-total-high -->** |
 
 ---
 
@@ -642,7 +627,7 @@ Shop drawings for the fabricated parts: cut lengths, station layouts, profiles a
 | 9 | Spray beam + manifold | Beam and manifold cut lengths, manifold ends, nozzle and tie stations, feed tee, carriage-clamp and ball-joint stations, datums and tolerances |
 | 10 | Wheel-carriage wing (4 req) | 3/16in 6061-T6 sheet: wheel slot and the 6-hole drilling (axle saddles + beam clamp) |
 | 11 | Processing-tray pan | 304 SS 1.5mm, 2 panels: rim fold, pressed sump well, center-seam bolt pattern |
-| 12 | Beam clamp plates (4 req) + spacer blocks (16 req) | 304 SS 1/4in plate cut from the 2-1/2in bar (the wing width): 4-hole pattern, countersunk top plates, tapped bottom plates; 6061-T6 lower and upper spacer blocks |
+| 12 | Carriage cheeks (4 req) + crush tubes (4 req) | 304 SS angle 1 × 1 × 1/8in cut to the wing width, 2 through-bolt + 2 wing-bolt holes; 304 tube 5/16in, 34.8mm |
 | 13 | Carriage small parts | Axle saddle (8 req): formed section + flat blank with bend lines and holes; acetal wheel (4 req): turning; axle pin + cotter: the cotter-hole limit |
 | 14 | Spray arm | Arm tube: OD, slit, cut length (open); turned arm adapter: body, spigot, M10 thread; assembly on the ball stud |
 
@@ -652,7 +637,7 @@ Shop drawings for the fabricated parts: cut lengths, station layouts, profiles a
 
 ![Processing-Tray Pan — Sheet 11: fabrication (304 SS 1.5mm, 2-panel; rim fold, pressed sump, seam-bolt pattern)](assets/spray-bar-sheet11.png)
 
-![Beam Clamp Plates + Spacer Blocks — Sheet 12: fabrication (304 SS 1/4in plates, 4 req; 6061-T6 spacers, 16 req)](assets/spray-bar-sheet12.png)
+![Carriage Cheeks + Crush Tubes — Sheet 12: fabrication (304 SS angle, 4 req; 304 tube, 4 req)](assets/spray-bar-sheet12.png)
 
 ![Carriage Small Parts — Sheet 13: axle saddle (formed + flat blank), acetal wheel, axle + cotter pin](assets/spray-bar-sheet13.png)
 

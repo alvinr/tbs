@@ -24,7 +24,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 1. Hinged panel + light trap · 2. IBC frame + walkway · 3. Processing tray + spray bar · 4. Film plane · 5. Electrical · 6. Optics/pinhole + chem shelf
 
 **Parked — waiting on the owner (sourcing / inspection)**
-- [ ] Source: TR disc springs (DIN 2093 C 18×9.2×0.45, h0 0.6, 1.4310, ×2); X/Z carriage stock (304 rect bar 2 × 2½in 1 ft; 304 flat ⅝ × 2½in 1 ft); rail-brake seat parts (304 angle 1½ × ¾ × ⅛in, M4 rod, 6× M4×10 flat-heads)
+- [ ] Source: TR disc springs (DIN 2093 C 18×9.2×0.45, h0 0.6, 1.4310, ×2); X/Z carriage stock (304 rect bar 2 × 2½in 1 ft; 304 flat ⅝ × 2½in 1 ft); rail-brake seat parts (304 angle 1½ × ¾ × ⅛in, M4 rod; M4 flat-heads firmed 2026-12-16)
 - [ ] Fab quotes: drum hub stubs (turning) + the existing fab-estimate lines — see *Fab estimates* below
 - [ ] Label overlaps: 15 real + 45 LEADER-X — owner inspecting
 - [ ] At receipt / fit-up: D-ring overall width (3028T31); uxcell axle-pin cotter-hole ≤3.55mm from tip; stay turnbuckle take-up (~1in left with the hook); spray end-jet slack 0.5mm
@@ -149,7 +149,7 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [x] LEFT rails tool-free lift-out: dowels + 1590A13 latch (near), L bracket + dowels + thumb screw (far); 3D, manual, BOM (2026-12-13).
 - [x] Lift-out 2D: E7, F2 (end details), F9 View D, F10 redrawn (2026-12-13).
 - [x] Re-send the frame-resize + left-rail lift-out cascade — done 2026-12-13 (all 11 models current, pushed to Sketchfab).
-- [ ] Rail-brake seat SKUs pending: 304 angle 1½ × ¾ × ⅛in (1 ft), M4 18-8 threaded rod (1 ft), M4×10 flat-heads (2026-12-13).
+- [ ] Rail-brake seat SKUs pending: 304 angle 1½ × ¾ × ⅛in (1 ft), M4 18-8 threaded rod (1 ft) (2026-12-13). M4 flat-heads firmed 2026-12-16: seat M4×8 92125A188, rack stop M4×10 92125A190.
 - [x] E5 View A rail brake on the 3D/F3 geometry: spindle 11mm past the skate center (was drawn 44), seat-leg M4 screws shown (2026-12-15).
 - [ ] Optional: ask Aurora for a stainless high-misalignment rod end (HXAM is ±20° — too little) to replace the zinc 6960T25.
 - [x] TR keeper rollers vs far-saddle bolts: claim false (keepers under the top flange, M8 heads flush in the bottom). Rack-back hard stop at FP_Y built on all four rails (F2 Detail S, E7, 3D, BOM) — every corner stops on it first; X centring: none, by decision (set by eye) (2026-12-15).

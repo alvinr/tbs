@@ -358,6 +358,7 @@ FP_BRAKE_SEAT_DROP    = 3      # seat leg bottom below the top-flange top (mm)
 FP_BRAKE_SEAT_T       = 3.175  # BL/BR toggle seat: 304 angle 1½ × ¾ × ⅛in (mm)
 FP_BRAKE_SEAT_SCREW_UP = 5     # seat-leg M4 flat-heads above the leg bottom (mm) — 2 per seat, match-drilled + tapped M4 into the plate
 FP_BRAKE_SEAT_SCREW_END = 6    # seat-leg M4 flat-heads in from each seat end along Yd (mm)
+FP_BRAKE_SEAT_SCREW_L = 8      # seat-leg M4 flat-head length (92125A188): 4.8mm thread in the 6mm carriage plate, tip 1.2mm short of its inboard face (mm)
 # RACK-BACK HARD STOP (2026-12-15) — one per rail at the far end: a 6061 block across the channel (web inner face → past the
 # carriage plate) with a bonded UHMW face; the carriage plate's far edge bears on it at FP_Y, so FP_Y is the repeatable
 # focus datum. Sits on the web centreline between the far-left flange's M12 nuts (zc ± 30) and inside the channel opening.
@@ -367,6 +368,7 @@ FP_RACK_STOP_H      = 31.75    # block height (Z), centred on the web centreline
 FP_RACK_STOP_OVER   = 2        # block end past the carriage plate's inboard face (mm)
 FP_RACK_STOP_SCREW_DZ = 8      # 2× M4 flat-heads through the web into the block end, at ± this about the web centreline (mm)
 FP_RACK_STOP_SCREW_DEPTH = 10  # M4 tapped depth in the block end (mm)
+FP_RACK_STOP_SCREW_L = 10      # rack-stop M4 flat-head length (92125A190): 6.7mm thread past the 3.3mm web, 3.3mm short of the tapped depth (mm)
 FP_RACK_STOP_YD = FP_Y + FP_SKATE_YC + CARRIAGE_PLATE_W / 2                    # 2335 — UHMW stop face Yd (= carriage-plate far edge at FP_Y)
 FP_RACK_STOP_L  = FP_RAIL_FLANGE / 2 - FP_RAIL_WEB_T + FP_CARRIAGE_INSET + CARRIAGE_PLATE_T / 2 + FP_RACK_STOP_OVER   # 53.7 — block length along X (mm)
 FP_BRAKE_SEAT_SCREW_HOLE_D = 4.5   # M4 clearance hole in the seat leg (mm)

@@ -17,7 +17,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Pinhole centred on the image, X2442 / Z1253.5 (c142ec866)
 - [x] TR rail brake: 2× DIN 2093 C disc springs, 304 seat + cup, F3 View C (c142ec866)
 - [x] Fab lines: X/Z carriages, J1 spacers, lift-out brackets (c142ec866)
-- [x] Rack-back: **option A** (UHMW hard stop at FP_Y on each rail, FP_Y = focus datum) — built (3D, F2 Detail S, E7, BOM, report, manual 1.9.1); X centring dropped by decision (artistic device, set by eye)
+- [x] Rack-back: **option A** (UHMW hard stop at FP_Y on each rail, FP_Y = focus datum) — built 55ad16cae (3D, F2 Detail S, E7, BOM, report, manual 1.9.1); X centring dropped by decision (artistic device, set by eye)
 - [ ] Cascade: film-plane-mechanism, lighttrap, walkway, water, construction, overview, pinhole-disc-holder, electrical (blank SketchUp doc); then re-run `check_film_plane_motion.py` on the live model
 
 **Queued next — manufacturing-ready blueprint pass** (order proposed, awaiting confirmation)

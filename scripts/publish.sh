@@ -391,6 +391,7 @@ DIAG_FILES=(
     "lighttrap-sheet10.png"
     "lighttrap-sheet11.png"
     "lighttrap-sheet12.png"
+    "lighttrap-sheet13.png"
     "hingepanel-sheet1.png"
     "hingepanel-sheet2.png"
     "hingepanel-sheet3.png"

@@ -246,6 +246,10 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 
 ![TBS-001 Light-Trap — Sheet 12: Top-End Seal Detail (enlarged)](assets/lighttrap-sheet12.png)
 
+**Light-Trap Sheet 13 — Cut list.** Every stock member of the light trap: cage posts and rails, axle beams, mount plates, rivet-ring segments, H-mullions, channel-support angles, opening-edge channels and rim angles.
+
+![TBS-001 Light-Trap — Sheet 13: Cut List](assets/lighttrap-sheet13.png)
+
 ### 3.4 Drum Hardware
 
 | Item | Specification |

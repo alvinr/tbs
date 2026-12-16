@@ -438,6 +438,8 @@
 
 ![TBS-001 Light-Trap — Sheet 12: Seal Details (enlarged)](assets/lighttrap-sheet12.png)
 
+![TBS-001 Light-Trap — Sheet 13: Cut List (fabrication)](assets/lighttrap-sheet13.png)
+
 ---
 
 ## 23. Plywood Cut Sheets

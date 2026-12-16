@@ -409,7 +409,7 @@ def draw_sheet1():
             f"PLAN (schematic) — two {LT_OPENING_DEG}° openings\n180° apart · detail Sheets 2 & 6",
             ha="center", va="top", fontsize=6.5, color=C_DIM, **FONT, zorder=15)
 
-    title_block(ax, "SHEET 1 OF 12", drawing_title="REVOLVING LIGHT-TRAP",
+    title_block(ax, f"SHEET 1 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="GENERAL ARRANGEMENT — VERTICAL SECTION ON DRUM AXIS",
                 scale_note="ALL DIMS IN mm", doc_id="TBS-001 · Revolving Light-Trap",
                 height=0.045, scale=0.75)
@@ -528,7 +528,7 @@ def draw_sheet2():
     ]
     draw_notes(ax, notes, pAx, byz - 340, 34, fs=7, font=FONT, width=1900, title_color=TITLE_COL)
 
-    title_block(ax, "SHEET 2 OF 12", drawing_title="REVOLVING LIGHT-TRAP",
+    title_block(ax, f"SHEET 2 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="HOUSING — CUT SHEET (2 ARC PANELS + BAND PIECES)",
                 scale_note="FLAT PATTERN · ALL DIMS IN mm",
                 doc_id="TBS-001 · Revolving Light-Trap", height=0.045, scale=0.75)
@@ -643,7 +643,7 @@ def draw_sheet3():
     draw_notes(ax, notes, 40, -560, 34, fs=7, font=FONT, width=1500, wrap=140,
                title_color=TITLE_COL)
 
-    title_block(ax, "SHEET 3 OF 12", drawing_title="REVOLVING LIGHT-TRAP",
+    title_block(ax, f"SHEET 3 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="ROTATING DRUM SHELL — CUT SHEET (FLAT PATTERN)",
                 scale_note="FLAT PATTERN · TRUE DEVELOPED SCALE · ALL DIMS IN mm",
                 doc_id="TBS-001 · Revolving Light-Trap", height=0.045, scale=0.75)
@@ -843,7 +843,7 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
     draw_notes(ax, notes, X_LO + 60, -350, 24, fs=7, font=FONT, width=1200,
                title_color=TITLE_COL)
 
-    title_block(ax, "SHEET 4 OF 12", drawing_title="REVOLVING LIGHT-TRAP",
+    title_block(ax, f"SHEET 4 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="ROTATING DRUM — SECURE (SHELL → CAP LAP-AND-FASTEN JOINT)",
                 scale_note="SECTION 7:1 · CAP PLAN 1:2 · ALL DIMS IN mm",
                 doc_id="TBS-001 · Revolving Light-Trap", height=0.045, scale=0.75)
@@ -1135,7 +1135,7 @@ def draw_sheet5():                              # Sheet 5 — bearing hub
     ax.text(sbx + 25 * SC, sbz - 22, "50 mm  (SECTIONS 2.2:1)", ha="center", va="top",
             fontsize=6.5, color=C_OUT, **FONT, zorder=8)
 
-    title_block(ax, "SHEET 5 OF 12", drawing_title="REVOLVING LIGHT-TRAP",
+    title_block(ax, f"SHEET 5 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="BEARING HUB & STUB-SHAFT — ASSEMBLY",
                 scale_note="SECTIONS 2.2:1 · ALL DIMS IN mm",
                 doc_id="TBS-001 · Revolving Light-Trap", height=0.045, scale=0.75)
@@ -1338,7 +1338,7 @@ def draw_sheet6():
     ]
     draw_notes(ax, notes, X_LO + 40, R_CAP - cr - 100, 24, fs=6, font=FONT, width=1560, wrap=138, title_color=TITLE_COL)
 
-    title_block(ax, "SHEET 6 OF 12", drawing_title="REVOLVING LIGHT-TRAP",
+    title_block(ax, f"SHEET 6 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="MACHINED COMPONENTS — END CAP + BEARING SEATS + STUB-SHAFT",
                 scale_note="RINGS + STUB 2.2:1 · CAP 1:2 · ALL DIMS IN mm",
                 doc_id="TBS-001 · Revolving Light-Trap", height=0.02, scale=0.75)
@@ -1486,7 +1486,7 @@ def draw_sheet7():
     draw_notes(ax, notes, -80, -280, 34, fs=7, font=FONT, width=1200, wrap=120,
                title_color=TITLE_COL)
 
-    title_block(ax, "SHEET 7 OF 12", drawing_title="REVOLVING LIGHT-TRAP",
+    title_block(ax, f"SHEET 7 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="LIGHT-LOCK VERIFICATION — ACCESS · LIGHT-PATH · SEALS",
                 scale_note="PLAN VIEWS · NOT TO SCALE · ALL DIMS IN mm",
                 doc_id="TBS-001 · Revolving Light-Trap",
@@ -1756,7 +1756,7 @@ def draw_sheet8():
     draw_notes(ax, notes, X_LO + 60, -300, 34, fs=6, font=FONT, width=1700, wrap=138,
                title_color=TITLE_COL)
 
-    title_block(ax, "SHEET 8 OF 12", drawing_title="REVOLVING LIGHT-TRAP",
+    title_block(ax, f"SHEET 8 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="SUPPORT FRAME — GENERAL ARRANGEMENT (INTEGRATED STEEL CAGE)",
                 scale_note="ALL DIMS IN mm", doc_id="TBS-001 · Revolving Light-Trap",
                 height=0.045, scale=0.75)
@@ -1931,7 +1931,7 @@ def draw_sheet9():
     draw_notes(ax, notes, X_LO + 930, -320, 14, fs=5, font=FONT, width=650,
                title_color=TITLE_COL, wrap=130)
 
-    title_block(ax, "SHEET 9 OF 12", drawing_title="REVOLVING LIGHT-TRAP",
+    title_block(ax, f"SHEET 9 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="HOUSING → FRAME ATTACHMENT (OUTER-SKIN FIXING)",
                 scale_note="SECTION 7:1 · DETAIL B 7:1 · HOUSING PLAN 1:2 · ALL DIMS IN mm",
                 doc_id="TBS-001 · Revolving Light-Trap", height=0.045, scale=0.75)
@@ -2131,7 +2131,7 @@ def draw_sheet10():
     draw_notes(ax, notes, X_LO + 40, Z_BRK - 170, 14, fs=7, font=FONT, width=650,
                title_color=TITLE_COL, wrap=125)
 
-    title_block(ax, "SHEET 10 OF 12", drawing_title="REVOLVING LIGHT-TRAP",
+    title_block(ax, f"SHEET 10 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="COMBINED TOP-END ASSEMBLY (INNER + OUTER LAP JOINTS)",
                 scale_note="HALF-SECTION · TO SCALE (100mm bar) · DETAILS A/B → SHEETS 4 & 9",
                 doc_id="TBS-001 · Revolving Light-Trap", height=0.045, scale=0.72)
@@ -2239,7 +2239,7 @@ def draw_sheet11():
     ]
     draw_notes(ax, notes, X_LO + 40, -320, 20, fs=7, font=FONT, width=900, wrap=120, title_color=TITLE_COL)
 
-    title_block(ax, "SHEET 11 OF 12", drawing_title="REVOLVING LIGHT-TRAP",
+    title_block(ax, f"SHEET 11 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="PULL-HANDLE MOUNT — STILE → CAP PLUG JOINT + HANDLE ARRANGEMENT",
                 scale_note="VIEW A 3:1 · VIEW B 1:2 · ALL DIMS IN mm",
                 doc_id="TBS-001 · Revolving Light-Trap", height=0.045, scale=0.75)
@@ -2306,7 +2306,7 @@ def draw_sheet12():
     ]
     draw_notes(ax, notes, X_LO + 40, 150, 20, fs=7, font=FONT, width=1250, wrap=118, title_color=TITLE_COL)
 
-    title_block(ax, "SHEET 12 OF 12", drawing_title="REVOLVING LIGHT-TRAP",
+    title_block(ax, f"SHEET 12 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="SEAL DETAIL — TOP-END FOAM SEAL (enlarged)",
                 scale_note="SCHEMATIC (gap exaggerated) · ALL DIMS IN mm",
                 doc_id="TBS-001 · Revolving Light-Trap", height=0.045, scale=0.75)
@@ -2314,6 +2314,82 @@ def draw_sheet12():
                 dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
     print("  → docs/assets/lighttrap-sheet12.png saved")
+
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SHEET 13 — Cut list: every stock member of the light trap (as built by generate_lighttrap_model).
+# Cage posts run full height; rails butt between the posts; the axle beams butt between the X rails.
+# ═══════════════════════════════════════════════════════════════════════════════
+def draw_sheet13():
+    from tbs_constants import (LT_FRAME_RHS, LT_CAGE_TOP, LT_CAGE_BOT, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L,
+                               DRUM_CAGE_YD_R, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T, LT_BBEAM_H,
+                               LT_HOUSING_RING_R, LT_HOUSING_RIVET_PITCH, LT_DRUM_HEIGHT)
+    R = LT_FRAME_RHS
+    post = LT_CAGE_TOP - LT_CAGE_BOT
+    x_span = DRUM_CAGE_X1 - DRUM_CAGE_X0
+    yd_span = DRUM_CAGE_YD_R - DRUM_CAGE_YD_L
+    rail_x, rail_y = x_span - 2 * R, yd_span - 2 * R
+    beam = yd_span - 2 * R
+    ring_deg = 93.3
+    ring_arc = math.radians(ring_deg) * LT_HOUSING_RING_R
+    shs_total = 4 * post + 4 * rail_x + 4 * rail_y + beam
+    rows = [
+        ("STEEL — welded cage (part of the swing-panel weldment)", None),
+        ("Corner post", f"{R}×{R}×{LT_AXLE_BEAM_T} SHS", 4, f"{round(post)}", "full height Z{0}–{1}".format(LT_CAGE_BOT, LT_CAGE_TOP)),
+        ("Rail, along X (top + bottom, near + far)", f"{R}×{R}×{LT_AXLE_BEAM_T} SHS", 4, f"{round(rail_x)}", "butts between the posts"),
+        ("Rail, along Yd (top + bottom, front + back)", f"{R}×{R}×{LT_AXLE_BEAM_T} SHS", 4, f"{round(rail_y)}", "butts between the posts"),
+        ("Top axle beam (drum axis)", f"{LT_AXLE_BEAM_W}×{LT_AXLE_BEAM_H}×{LT_AXLE_BEAM_T} SHS", 1, f"{round(beam)}", "butts between the X rails"),
+        ("Bottom axle beam (drum axis)", f"{LT_AXLE_BEAM_W}×{LT_BBEAM_H}×{LT_AXLE_BEAM_T} RHS", 1, f"{round(beam)}", "butts between the X rails"),
+        ("Bearing mount plate", "Ø240 × 12 A36 disc", 2, "—", "welded across each axle beam (Sheets 5–6)"),
+        ("Housing rivet-ring segment", "1×1×1/8in A36 angle", 4, f"{round(ring_arc)} arc",
+         f"rolled leg-in, heel R{fmt_num(LT_HOUSING_RING_R)}, {ring_deg}° each (Sheet 9)"),
+        ("ALUMINUM", None),
+        ("H-mullion (opening edge)", "Eagle SGN-113 H-divider", 4, f"{round(post)}", "arc panel in one slot, band in the other (Sheet 9 Detail B)"),
+        ("Channel-support angle", "1×1×1/8in 6061-T6 angle", 4, f"{round(yd_span)}", "rail to rail across each opening, top + bottom (Sheet 8)"),
+        ("Drum opening-edge channel", "10×15×2 6063-T5 U-channel", 2, f"{round(LT_DRUM_HEIGHT)}", "riveted @120 thru both legs + shell (Sheet 3)"),
+        ("Drum rim angle", "25×25×3 6061-T6 angle", 2, "rolled", "R377.5 under each cap (Sheet 4)"),
+    ]
+    fig = plt.figure(figsize=(15, 10))
+    fig.patch.set_facecolor(BG)
+    ax = fig.add_axes([0.03, 0.10, 0.94, 0.86]); ax.set_xlim(0, 100); ax.set_ylim(0, 100); ax.axis("off")
+    ax.text(0, 98, "LIGHT-TRAP CUT LIST — STOCK MEMBERS (one light trap)", fontsize=11, fontweight="bold", color=C_OUT,
+            va="top", **FONT)
+    cols = (0, 34, 58, 64, 74)
+    heads = ("PART", "STOCK", "QTY", "CUT (mm)", "NOTE")
+    y = 92
+    for x, h in zip(cols, heads):
+        ax.text(x, y, h, fontsize=7.2, fontweight="bold", color=C_OUT, va="center", **FONT)
+    ax.plot([0, 100], [y - 2, y - 2], color=C_OUT, lw=0.8)
+    y -= 5
+    for r in rows:
+        if r[1] is None:
+            ax.text(0, y, r[0], fontsize=7.2, fontweight="bold", color=TITLE_COL, va="center", **FONT)
+            y -= 3.8
+            continue
+        for x, v in zip(cols, r):
+            ax.text(x, y, str(v), fontsize=6.6, color=C_OUT if x < 74 else C_DIM, va="center", **FONT)
+        ax.plot([0, 100], [y - 1.9, y - 1.9], color="#DDDDDD", lw=0.4)
+        y -= 3.8
+    draw_notes(ax, [
+        "CUT-LIST NOTES:",
+        f"1. Cage section {R}mm as modeled (2in SHS nominal). Square cuts ±0.5mm; posts full height, rails butt between "
+        f"the posts, axle beams butt between the X rails; weld every junction all round (Sheet 8). 2×2 SHS total ≈ {shs_total / 1000:.1f} m.",
+        f"2. Rivet-ring arc is measured on the heel (R{fmt_num(LT_HOUSING_RING_R)}); roll long and trim each segment to {ring_deg}° — "
+        "the ring ends stop 5mm clear of the H-mullion flanges (Sheet 9).",
+        "3. H-mullions and channel-support angles: drill the M8 end bolts and the 1/8in rivet lines at assembly, matched to "
+        f"the arc panels (rivet pitch {LT_HOUSING_RIVET_PITCH}mm nominal along each arc, Sheet 9).",
+        "4. HDPE skins and the drum shell are cut from Sheets 2 and 3; the caps and stubs are machined to Sheet 6.",
+    ], 0, 38, 3.0, fs=6.4, font=FONT, width=98, wrap=200, title_color=TITLE_COL)
+    title_block(ax, f"SHEET 13 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
+                subtitle="CUT LIST — CAGE · AXLE BEAMS · RIVET RING · H-MULLIONS · CHANNELS · ANGLES",
+                scale_note="TABLE · ALL DIMS IN mm",
+                doc_id="TBS-001 · Revolving Light-Trap", height=0.045, scale=0.75)
+    fig.savefig(os.path.join(DIAGRAMS_DIR, "lighttrap-sheet13.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    plt.close(fig)
+    print("  → docs/assets/lighttrap-sheet13.png saved")
+
+LT_SHEETS = 13                     # sheets in the light-trap set
 
 
 def main():
@@ -2330,6 +2406,7 @@ def main():
     draw_sheet10()          # Sheet 10 — combined top-end assembly (inner + outer joints)
     draw_sheet11()          # Sheet 11 — pull-handle mount detail (to scale)
     draw_sheet12()          # Sheet 12 — seal details (enlarged from Sheet 7)
+    draw_sheet13()          # Sheet 13 — cut list
     print("Done.")
 
 

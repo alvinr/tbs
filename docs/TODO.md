@@ -19,7 +19,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Fab lines: X/Z carriages, J1 spacers, lift-out brackets (c142ec866)
 - [x] Rack-back: **option A** (UHMW hard stop at FP_Y on each rail, FP_Y = focus datum) — built 55ad16cae (3D, F2 Detail S, E7, BOM, report, manual 1.9.1); X centring dropped by decision (artistic device, set by eye)
 - [x] M4 flat-heads split by grip: seat M4×8 92125A188, rack stop M4×10 92125A190 (198764614)
-- [ ] Cascade (`resend_models.py --stale`: film-plane-mechanism → walkway → lighttrap → water → ibc-stack → spraybar → construction → overview; blank SketchUp doc); then re-run `check_film_plane_motion.py` on the live model
+- [ ] Cascade (`resend_models.py --stale`: film-plane-mechanism → walkway → lighttrap → water → ibc-stack → construction → overview; blank SketchUp doc); then re-run `check_film_plane_motion.py` on the live model. spraybar.skp already sent + saved + pushed (2026-12-16) — commit it, its generator and dependencies.yml with the cascade (the commit gate needs the construction interference report)
 
 **Side batch — spray-bar review fixes (2026-12-16, rides the same cascade)**
 - [x] Carriage clamp screws flipped: heads countersunk in the TOP plate, tapped BOTTOM plate (3D, Sheets 2/5/6/12, report, BOM)

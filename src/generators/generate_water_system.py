@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 from matplotlib.gridspec import GridSpec
-from tbs_constants import C_PIPE_FITTING, C_LEN, C_WID, WALL_T, CORRIDOR_YD_NEAR, CORRIDOR_W, EQPANEL_T, BB_OD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_YD, TAP_X, SPRAY_BEAM_X_L, SPRAY_BEAM_X_R, SPRAY_BEAM_SPAN, PROC_TRAY_YD_FAR, C_HGT, IBC_COL_X, IBC_W, IBC_D, ZONE_L_END, ZONE_R_START, BLUE_IBC_Y, IBC_FAR_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_RIM, PROC_TRAY_PITCH, PROC_TRAY_DRAIN_X, PROC_TRAY_DRAIN_YD, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, PROC_TRAY_SUMP_Z, PROC_TRAY_SHIM_H, PROC_TRAY_SHIM_W, WALKWAY_W, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_PUMP, DIAGRAMS_DIR
+from tbs_constants import C_PIPE_FITTING, C_LEN, C_WID, WALL_T, CORRIDOR_YD_NEAR, CORRIDOR_W, EQPANEL_T, BB_OD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_YD, TAP_X, SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_X_R, SPRAY_BEAM_TUBE_L, PROC_TRAY_YD_FAR, C_HGT, IBC_COL_X, IBC_W, IBC_D, ZONE_L_END, ZONE_R_START, BLUE_IBC_Y, IBC_FAR_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_RIM, PROC_TRAY_PITCH, PROC_TRAY_DRAIN_X, PROC_TRAY_DRAIN_YD, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, PROC_TRAY_SUMP_Z, PROC_TRAY_SHIM_H, PROC_TRAY_SHIM_W, WALKWAY_W, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_PUMP, DIAGRAMS_DIR
 import os
 from tbs_title_block import title_block
 import sys as _sys
@@ -704,9 +704,9 @@ def draw_sheet2():
 
     # Spray bar — a full-width beam that slides in Yd over the tray depth (single center feed)
     SB_YD = PROC_TRAY_YD_FAR - 420
-    draw_mixed_pipe(ax2, [SPRAY_BEAM_X_L, SPRAY_BEAM_X_R], [SB_YD, SB_YD], 3)   # Blue OR Brown (BV-05 selector)
+    draw_mixed_pipe(ax2, [SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_X_R], [SB_YD, SB_YD], 3)   # Blue OR Brown (BV-05 selector)
     ax2.text(tray_mid_x - PROC_TRAY_W / 4, SB_YD + 70,
-             f"SPRAY BAR (3/4\" LDPE manifold on a {fmt_mm(SPRAY_BEAM_SPAN)} beam · single center feed)",
+             f"SPRAY BAR (3/4\" LDPE manifold on a {fmt_mm(SPRAY_BEAM_TUBE_L)} beam · single center feed)",
              ha="center", fontsize=7, color=C_BLUE)
     SB_ARR_X = PROC_TRAY_X_L + 350
     ax2.annotate("", xy=(SB_ARR_X, PROC_TRAY_YD_NEAR + 450), xytext=(SB_ARR_X, SB_YD - 40),

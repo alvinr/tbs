@@ -26,7 +26,7 @@
   "src/generators/generate_plywood_cutsheets.py": 2,
   "src/generators/generate_portrait_viz.py": 5,
   "src/generators/generate_shelf_diagram.py": 27,
-  "src/generators/generate_spray_bar_diagram.py": 93,
+  "src/generators/generate_spray_bar_diagram.py": 92,
   "src/generators/generate_support_detail.py": 14,
   "src/generators/generate_tray_research.py": 14,
   "src/generators/generate_tray_slope_diagram.py": 10,

@@ -298,6 +298,12 @@ spray_beam_span_mm:
   owner: processing-tray-and-spray-bar.md
   display: comma
 
+spray_beam_tube_mm:
+  constant: SPRAY_BEAM_TUBE_L
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+  display: comma
+
 # Spray-bar nozzle count — side-tapped 90° down-jets at 100mm pitch over the full beam width
 # (= SPRAY_BAR_N_NOZZLES). INJECTION-ONLY (no aliases): a bare 2-digit count would false-positive
 # against unrelated numbers; filled only where a placeholder marks the nozzle count.
@@ -309,7 +315,7 @@ spray_bar_nozzle_count:
 # Spray manifold extent + jet/tie stations (processing-tray §3.3, Sheets 4/9). INJECTION-ONLY — small
 # numbers that recur in unrelated contexts, so filled only where a placeholder marks them.
 spray_manifold_end_in_mm:
-  constant: SPRAY_MANIFOLD_END_IN
+  constant: SPRAY_MANIFOLD_END_IN_TUBE
   unit: mm
   owner: processing-tray-and-spray-bar.md
 
@@ -424,6 +430,26 @@ spray_saddle_blank_mm:
 spray_arm_tube_l_mm:
   constant: SPRAY_ARM_TUBE_L
   unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_clamp_stack_mm:
+  constant: SPRAY_CLAMP_STACK
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_clamp_stack_gap_mm:
+  constant: SPRAY_CLAMP_STACK_GAP
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_clamp_hold_kn:
+  constant: SPRAY_CLAMP_HOLD_KN
+  unit: kN
+  owner: processing-tray-and-spray-bar.md
+
+spray_clamp_wall_mpa:
+  constant: SPRAY_CLAMP_WALL_MPA
+  unit: MPa
   owner: processing-tray-and-spray-bar.md
 
 # Blue supply fill level per tote (= BLUE_FILL_PER_TOTE_L). INJECTION-ONLY — a bare "900" is

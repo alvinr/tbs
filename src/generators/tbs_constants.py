@@ -2087,9 +2087,9 @@ WALKWAY_MAX_OVERHANG  = 100             # max grate cantilever past an end brack
 _NX0 = WALKWAY_LEFT_X + WALKWAY_W                       # near walkway start = 580
 _CANT0 = _NX0 + CONTAINER_RIB_SPACING // 2             # first cantilever station ≈ 698
 _SLIT_CX = (_NX0 + WALKWAY_RIGHT_X) // 2                # spray bar slit center X = 2454
-SPRAY_BEAM_X_L  = PROC_TRAY_X_L + 30                    # = 310mm — beam left end (30mm off the tray rim)
-SPRAY_BEAM_X_R  = 2 * _SLIT_CX - SPRAY_BEAM_X_L         # = 4598mm — beam right end, mirrors X_L about the slit CL (31mm off the tray rim) so the span is even
-SPRAY_BEAM_SPAN = SPRAY_BEAM_X_R - SPRAY_BEAM_X_L       # = 4288mm — even, so the CL ball joint and nozzle stations land on whole mm; spray beam runs the FULL tray width; the jets span the manifold between the carriages (SPRAY_NOZZLE_X_L..X_R)
+SPRAY_BEAM_X_L  = PROC_TRAY_X_L + 30                    # = 310mm — left STATION DATUM (carriage/clamp X reference) — NOT the tube end: the tube runs SPRAY_CLAMP_OVERHANG past it (SPRAY_BEAM_TUBE_X_L)
+SPRAY_BEAM_X_R  = 2 * _SLIT_CX - SPRAY_BEAM_X_L         # = 4598mm — right STATION DATUM, mirrors X_L about the slit CL so the span is even — NOT the tube end (SPRAY_BEAM_TUBE_X_R)
+SPRAY_BEAM_SPAN = SPRAY_BEAM_X_R - SPRAY_BEAM_X_L       # = 4288mm — station-datum span (the support span for the sag check) — even, so the CL ball joint and nozzle stations land on whole mm; the jets span the manifold between the carriages (SPRAY_NOZZLE_X_L..X_R)
 # The widened section is its OWN grate panel, butted on the outer widened brackets: each width change lands ON a
 # bracket (2nd and 6th stations), carried by a transition bearing plate welded on that arm (rev 2026-12-11).
 WALKWAY_NEAR_WIDE_X_L = _CANT0 + CONTAINER_RIB_SPACING          # 1265 — left transition bracket
@@ -2262,7 +2262,13 @@ SPRAY_CLAMP_PLATE_T  = 6.35    # 1/4in 304 flat bar (spray-beam-clamp, SKU pendi
 SPRAY_CLAMP_PLATE_W  = 63.5    # X along the beam = the 2-1/2in bar width as purchased (1/4 × 2-1/4in is not made); the carriage wing is the same width
 SPRAY_CLAMP_X_IN     = 46      # beam end → clamp/wing INBOARD edge (X)
 SPRAY_CLAMP_X0       = round(SPRAY_CLAMP_X_IN - SPRAY_CLAMP_PLATE_W, 2)   # = -17.5mm — plate/wing OUTBOARD edge, past the beam end (10.5 / 11.5mm clear of the tray rim, left / right)
-SPRAY_CLAMP_OVERHANG = -SPRAY_CLAMP_X0                           # = 17.5mm — clamp + wing run past the open beam end
+SPRAY_CLAMP_OVERHANG = -SPRAY_CLAMP_X0                           # = 17.5mm — clamp + wing outboard edge past the station datum
+# The beam TUBE runs out to the carriages' outboard edge, flush with the clamp plates and wings (open at both ends).
+SPRAY_BEAM_TUBE_X_L  = SPRAY_BEAM_X_L - SPRAY_CLAMP_OVERHANG       # = 292.5mm — tube left end (10.5mm off the tray rim)
+SPRAY_BEAM_TUBE_X_R  = SPRAY_BEAM_X_R + SPRAY_CLAMP_OVERHANG       # = 4615.5mm — tube right end (11.5mm off the tray rim)
+SPRAY_BEAM_TUBE_L    = SPRAY_BEAM_TUBE_X_R - SPRAY_BEAM_TUBE_X_L   # = 4323mm — beam tube cut length
+SPRAY_BEAM_STOCK_L   = 5283                                        # one 17ft4in stick (spray-al-shs)
+assert SPRAY_BEAM_TUBE_L <= SPRAY_BEAM_STOCK_L, "beam tube longer than the stock stick"
 SPRAY_CLAMP_SCREW_D  = 5       # M5×0.8
 SPRAY_CLAMP_HOLE_D   = 5.5     # M5 clearance — bottom plate, spacers, wing; the top plate is tapped M5
 SPRAY_CLAMP_HEAD_D   = 10      # M5 flat-head head Ø, 90° (eng-specs/92125A212 drawing)
@@ -2284,6 +2290,15 @@ assert SPRAY_CLAMP_BOLT_DY - SPRAY_CLAMP_SPACER_W / 2 > SPRAY_BAR_BEAM_W / 2, "s
 SPRAY_CLAMP_SPACER_LO_H = SPRAY_CARRIAGE_PLATE_RISE - SPRAY_BAR_BEAM_BOT_RISE      # = 12mm — beam bottom → wing underside
 SPRAY_CLAMP_SPACER_HI_H = math.floor(SPRAY_BAR_BEAM_H - SPRAY_CLAMP_SPACER_LO_H - SPRAY_CARRIAGE_PLATE_T)  # = 21mm — wing top → just under the beam top (faced to fit)
 SPRAY_CLAMP_N        = 4       # screws (and spacer pairs) per carriage
+# The clamp is a FRICTION clamp (no positive lock): the spacer stack beside the beam is short of the beam height, so the
+# screws squeeze the beam between the plates; the tube now runs the full plate width, so both side walls bear on it.
+SPRAY_CLAMP_STACK_GAP = round(SPRAY_BAR_BEAM_H - (SPRAY_CLAMP_SPACER_LO_H + SPRAY_CARRIAGE_PLATE_T + SPRAY_CLAMP_SPACER_HI_H), 2)   # = 0.34mm
+SPRAY_CLAMP_PRELOAD  = 3000    # N per M5 (est., A2-70 at ~5 N·m)
+SPRAY_CLAMP_MU       = 0.3     # SS on SS, dry (est.)
+SPRAY_CLAMP_HOLD_N   = round(2 * SPRAY_CLAMP_MU * SPRAY_CLAMP_N * SPRAY_CLAMP_PRELOAD)   # = 7200 N axial hold (two faces)
+SPRAY_CLAMP_HOLD_KN  = SPRAY_CLAMP_HOLD_N / 1000                     # = 7.2 kN
+SPRAY_CLAMP_STACK    = round(SPRAY_CLAMP_SPACER_LO_H + SPRAY_CARRIAGE_PLATE_T + SPRAY_CLAMP_SPACER_HI_H, 2)   # = 37.76mm nominal spacer stack
+SPRAY_CLAMP_WALL_MPA = round(SPRAY_CLAMP_N * SPRAY_CLAMP_PRELOAD / (2 * SPRAY_BAR_BEAM_T * SPRAY_CLAMP_PLATE_W))   # = 60 MPa on the side walls
 # Carriage geometry (Sheets 2, 5, 6, 10; generate_spraybar_model._carriage). X from the beam end, Yd from the beam CL.
 SPRAY_CARRIAGE_X_C        = round(SPRAY_CLAMP_X0 + SPRAY_CLAMP_EDGE + SPRAY_CLAMP_BOLT_XP / 2, 3)   # = 14.25mm — the one X station: wheel + axle CL (midway between the clamp screws = the wing's centerline)
 SPRAY_CARRIAGE_SLOT_CLR   = 2                                        # wheel → slot edge, all round
@@ -2311,7 +2326,8 @@ SPRAY_CARRIAGE_WINGS      = 2                                        # per carri
 # SPRAY_MANIFOLD_FOLD_L of pipe; the end jets sit inboard of it. Jets are symmetric about the beam CL at the 100mm
 # pitch, an EVEN count so no jet lands on the center feed tee.
 SPRAY_MANIFOLD_END_CLR = 10                                          # carriage wing inboard edge → manifold fold apex (X)
-SPRAY_MANIFOLD_END_IN  = SPRAY_CLAMP_X_IN + SPRAY_MANIFOLD_END_CLR     # = 56mm — beam end → fold apex
+SPRAY_MANIFOLD_END_IN  = SPRAY_CLAMP_X_IN + SPRAY_MANIFOLD_END_CLR     # = 56mm — station datum → fold apex
+SPRAY_MANIFOLD_END_IN_TUBE = SPRAY_MANIFOLD_END_IN + SPRAY_CLAMP_OVERHANG   # = 73.5mm — tube end → fold apex
 SPRAY_MANIFOLD_X_L     = SPRAY_BEAM_X_L + SPRAY_MANIFOLD_END_IN      # = 366mm
 SPRAY_MANIFOLD_X_R     = SPRAY_BEAM_X_R - SPRAY_MANIFOLD_END_IN      # = 4542mm
 SPRAY_MANIFOLD_L       = SPRAY_MANIFOLD_X_R - SPRAY_MANIFOLD_X_L     # = 4176mm — apex to apex

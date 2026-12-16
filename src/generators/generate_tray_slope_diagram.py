@@ -17,7 +17,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Polygon, FancyArrow, Circle
 
-from tbs_constants import PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_D, PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_FLOOR_Z_HIGH, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_Z, PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_GUTTER_Z_END, tray_floor_z, tray_gutter_floor_z, SPRAY_BEAM_X_L, SPRAY_BEAM_X_R, SPRAY_BAR_BEAM_BOT_RISE, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_TOP_RISE, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, LEFT_WK_CANT_ARM_Z0, DIAGRAMS_DIR, DIAGRAM_DPI, C_STEEL
+from tbs_constants import PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_D, PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_FLOOR_Z_HIGH, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_Z, PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_GUTTER_Z_END, tray_floor_z, tray_gutter_floor_z, SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_L, SPRAY_BAR_BEAM_BOT_RISE, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_TOP_RISE, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, LEFT_WK_CANT_ARM_Z0, DIAGRAMS_DIR, DIAGRAM_DPI, C_STEEL
 from tbs_title_block import title_block
 from tbs_drawing import leader, draw_dim_v, fmt_mm, fmt_num
 
@@ -65,7 +65,7 @@ def sheet1():
     ax.text(XC, YN - 130, "single CENTER pickup\n(P-04 suction rises through the walkway,\nup the pinhole wall to P-04)",
             ha="center", va="top", fontsize=8.5, color=C_WATER, fontweight="bold")
     ax.text(XC, YN + PROC_TRAY_GUTTER_W + 55, "near-rim GUTTER falls both ways → center", ha="center", fontsize=8.5, color=C_WATER)
-    ax.add_patch(Rectangle((SPRAY_BEAM_X_L, 1180 - 20), SPRAY_BEAM_X_R - SPRAY_BEAM_X_L, 40, facecolor=C_BEAM, edgecolor="#111", lw=1.0))
+    ax.add_patch(Rectangle((SPRAY_BEAM_TUBE_X_L, 1180 - 20), SPRAY_BEAM_TUBE_L, 40, facecolor=C_BEAM, edgecolor="#111", lw=1.0))
     ax.text(XC, 1140, "spray beam — level across X (clears the walkway arms)", ha="center", fontsize=8, color="#111")
     for xx, lab in [(XL - 55, "A"), ]:
         ax.text(xx, YF + 40, "A", fontsize=12, fontweight="bold", color="#B00"); ax.text(xx, YN - 40, "A", fontsize=12, fontweight="bold", color="#B00")
@@ -116,8 +116,8 @@ def sheet3():
     ax.plot([XL, XR], [PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_FLOOR_Z_LOW], color=C_SURF, lw=1.5)
     ax.add_patch(Rectangle((XC - PROC_TRAY_SUMP_W / 2, 0), PROC_TRAY_SUMP_W, PROC_TRAY_GUTTER_Z_CENTER, facecolor=C_WATER))
     ax.text(XC, -3, "center pickup well → Z0", ha="center", va="top", fontsize=8, color=C_WATER)
-    ax.add_patch(Rectangle((SPRAY_BEAM_X_L, PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_BOT_RISE),
-                 SPRAY_BEAM_X_R - SPRAY_BEAM_X_L, SPRAY_BAR_BEAM_H, facecolor=C_BEAM, edgecolor="#111"))
+    ax.add_patch(Rectangle((SPRAY_BEAM_TUBE_X_L, PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_BOT_RISE),
+                 SPRAY_BEAM_TUBE_L, SPRAY_BAR_BEAM_H, facecolor=C_BEAM, edgecolor="#111"))
     ax.text(XC, PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_TOP_RISE + 5, "spray beam — LEVEL across X", ha="center", fontsize=8.5, color="#111")
     ax.add_patch(Rectangle((WALKWAY_LEFT_X, L_ARM_Z), WALKWAY_W, GRATE_B - L_ARM_Z, facecolor=C_WK, edgecolor="#204060"))
     ax.text(WALKWAY_LEFT_X + WALKWAY_W / 2, L_ARM_Z + 6, f"L arm Z{fmt_num(L_ARM_Z)}–{fmt_num(GRATE_B)}", ha="center", fontsize=7.5, color="#204060")

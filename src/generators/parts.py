@@ -600,7 +600,7 @@ PARTS: list[Part] = [
     Part("spray-al-shs", '304 SS square tube 1½×1½×0.062in, single 17ft4in *', "steel-structural",
          "spray", 1, "ea", 183.00, 183.00, "Metals Depot",
          url="https://www.metalsdepot.com/stainless-steel-products/304-stainless-steel-square-tube",
-         spec="1½×1½×0.062in (38×38×1.6mm) 304-SS SQUARE tube. SINGLE 17ft4in (5,283mm) length spans the full-width 4,288mm beam with margin — NO butt weld. The 1½in square depth (up from the old 40×25) holds the full-width span to ~11mm wet sag (L/395), flattened by 12mm ±2mm pre-camber (Sheet 9); wall barely affects sag (self-weight-dominated). Both ends left OPEN — no end caps. Metals Depot $183 confirmed 2026-08-03. (Metric 40×25/40×40 nominals are NOT stock — see the beam re-source TODO.)",
+         spec="1½×1½×0.062in (38×38×1.6mm) 304-SS SQUARE tube. SINGLE 17ft4in (5,283mm) length covers the 4,323mm tube (cut to run flush with the carriages' outboard edges, SPRAY_BEAM_TUBE_L) with margin — NO butt weld. The 1½in square depth (up from the old 40×25) holds the full-width span to ~11mm wet sag (L/395), flattened by 12mm ±2mm pre-camber (Sheet 9); wall barely affects sag (self-weight-dominated). Both ends left OPEN — no end caps. Metals Depot $183 confirmed 2026-08-03. (Metric 40×25/40×40 nominals are NOT stock — see the beam re-source TODO.)",
          note="* pre-camber ~12mm up at mid-span so it deflects flat under the wet load (SS beam ~1.9 kg/m; raw wet sag ~L/395)",
          dims="38×38×1.6", modeled_const="SPRAY_BAR_BEAM_W/SPRAY_BAR_BEAM_H"),
     Part("spray-al-plate", '6061-T6 AL sheet 3/16" (4.76mm) — carriage wings', "aluminum",

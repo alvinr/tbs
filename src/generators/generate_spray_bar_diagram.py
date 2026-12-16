@@ -613,7 +613,7 @@ def draw_sheet2():
         mesh_yd = wk_yd_l + (wk_yd_r - wk_yd_l) * frac
         ax2.plot([mesh_yd, mesh_yd], [GRATE_Z_BOT, GRATE_Z_TOP],
                  color="#888888", lw=0.3, alpha=0.25, zorder=10)
-    ax2.text((wk_yd_l + wk_yd_r) / 2, GRATE_Z_TOP + 6,
+    ax2.text((wk_yd_l + wk_yd_r) / 2, GRATE_Z_TOP - 15,
              "NEAR WALKWAY (PROJECTED)", ha="center", va="bottom",
              fontsize=6, color=C_GRATE, style="italic", **FONT, zorder=10)
 
@@ -640,7 +640,7 @@ def draw_sheet2():
         ax2.add_patch(Circle((w_yd, WHEEL_AXLE_Z), axle_r, fc="#D0D0D8", ec=C_FRAME, lw=0.8, zorder=7.2))
 
     leader(ax2, wheel2_yd + axle_r * 0.7, WHEEL_AXLE_Z - axle_r * 0.7,
-           wheel2_yd + WHEEL_DIA / 2 + 25, WHEEL_AXLE_Z - 15,
+           wheel2_yd + WHEEL_DIA / 2 + 25, WHEEL_AXLE_Z - 5,
            f"{fmt_dia(SPRAY_CARRIAGE_AXLE_D)} SS\nAXLE PIN",
            fs=6, color=C_DIM, font=FONT, zorder=15, bbox=LBL_BG)
 
@@ -648,8 +648,8 @@ def draw_sheet2():
     # text LEFT into the open floor zone and stack them clear of each other — the raised-tray
     # shim crosshatch (starts Yd=PROC_TRAY_YD_NEAR) now reaches under the wheel, so on-hatch
     # labels get a white backing (LBL_BG).
-    leader(ax2, wheel1_yd - WHEEL_DIA * 0.2, WHEEL_AXLE_Z + 12,
-           wheel1_yd - WHEEL_DIA * 0.4, WHEEL_AXLE_Z + WHEEL_DIA * 0.8,
+    leader(ax2, wheel1_yd - WHEEL_DIA * 0.15, WHEEL_AXLE_Z + 12,
+           wheel1_yd - WHEEL_DIA * 0.3, WHEEL_AXLE_Z + WHEEL_DIA,
            f"{fmt_dia(WHEEL_DIA)}\nACETAL WHEEL",
            fs=6, color=C_WHEEL, ha="right", font=FONT, zorder=15)
 
@@ -674,7 +674,7 @@ def draw_sheet2():
                           fc=C_ALUM_FILL, ec=C_FRAME, lw=1.5, zorder=7))
 
     leader(ax2, plate_yd_r, plate_cz,
-           plate_yd_r + 35, plate_cz - 12,
+           plate_yd_r + 15, plate_cz + 5,
            f"CARRIAGE WING ×{SPRAY_CARRIAGE_WINGS}\n({fmt_in(brk_t_c)} AL, WHEEL SLOT)",
            fs=6, color=C_FRAME, font=FONT, zorder=15)
 
@@ -754,12 +754,12 @@ def draw_sheet2():
                                (bolt_yd - scr_r, head_z - (head_r - scr_r))],
                       closed=True, fc=C_BOLT, ec=C_FRAME, lw=0.4, zorder=11))
 
-    leader(ax2, CARRIAGE_YD_CENTER - SPRAY_CLAMP_BOLT_DY, BEAM_Z_BOT - clp_t / 2,
-           CARRIAGE_YD_CENTER - clp_half, BEAM_Z_BOT - 16,
+    leader(ax2, CARRIAGE_YD_CENTER - SPRAY_CLAMP_BOLT_DY, BEAM_Z_TOP - 2,
+           CARRIAGE_YD_CENTER - clp_half * 1.5, BEAM_Z_TOP - 10,
            f"M5×{fmt_num(SPRAY_CLAMP_SCREW_L)} FLAT HEAD (CSK FLUSH\nON TOP → TAPPED BOTTOM PLATE)",
-           fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=15, bbox=LBL_BG)
+           fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=15)
     leader(ax2, CARRIAGE_YD_CENTER - clp_half, BEAM_Z_TOP + clp_t / 2,
-           CARRIAGE_YD_CENTER - clp_half - 22, BEAM_Z_TOP - 14,
+           CARRIAGE_YD_CENTER - clp_half - 22, BEAM_Z_TOP,
            "SS CLAMP PLATES\n(TOP + BOTTOM)\n+ SPACERS + SCREWS",
            fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=15)
 
@@ -788,7 +788,7 @@ def draw_sheet2():
            spray_rx + 30, spray_base_z - 16,
            "45° SPRAY FAN",
            fs=4.5, color=C_BLUE, font=FONT, zorder=15, bbox=LBL_BG)
-    leader(ax2, nz_barb_y + 2, pipe_cz, nz_barb_y + 30, pipe_cz - 18,
+    leader(ax2, nz_barb_y + 2, pipe_cz, nz_barb_y + 15, pipe_cz + 5,
            f"90° DOWN-JET ×{N_NOZZLES}\n(SIDE-TAP BARB)",
            fs=4.5, color=C_NOZZLE, font=FONT, zorder=15, bbox=LBL_BG)
 
@@ -935,7 +935,7 @@ def draw_sheet2():
            fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=20)
 
     leader(ax2, bj_yd - COLLAR_OD / 2, pinch_z + COLLAR_H / 2,
-           bj_yd - 42, pinch_z + 14,
+           bj_yd - 58, pinch_z + 5,
            "25mm CLAMP COLLAR\n(pinches slit tube\nonto the spigot)",
            fs=4.5, color=C_BOLT, font=FONT, zorder=20)
     leader(ax2, bj_yd + ADAPT_OD / 2, (adapt_bot_z + arm_base_z_bj) / 2,
@@ -964,7 +964,7 @@ def draw_sheet2():
     ws_y = FLOOR_LOCAL - 14                     # wheel-spacing dim, below the floor (clear of the carriage)
     for wy in (wheel1_yd, wheel2_yd):
         ax2.plot([wy, wy], [WHEEL_AXLE_Z, ws_y - 2], **WIT)
-    draw_dim_h(ax2, wheel1_yd, wheel2_yd, ws_y,
+    draw_dim_h(ax2, wheel1_yd, wheel2_yd, ws_y - 30,
                f"{fmt_mm(WHEEL_SPACING_YD)} WHEEL SPACING",
                offset=4, fs=5, font=FONT, above=False, lbl_bg=True)
 
@@ -990,12 +990,12 @@ def draw_sheet2():
                f"{fmt_mm(BEAM_Z_BOT - FLOOR_LOCAL)}\nSPRAY",
                offset=6, fs=4.5, font=FONT)
 
-    draw_dim_h(ax2, wk_yd_l, wk_yd_r, GRATE_Z_TOP + 18,
+    draw_dim_h(ax2, wk_yd_l, wk_yd_r, GRATE_Z_TOP + 5,
                f"{fmt_mm(WALKWAY_W)} WALKWAY", offset=6, fs=5, font=FONT)
 
-    draw_dim_v(ax2, C_YD_HI - 20, 0, GRATE_Z_TOP,
+    draw_dim_v(ax2, C_YD_HI, 0, GRATE_Z_TOP,
                f"{fmt_mm(WALKWAY_H)}\nDECK HGT",
-               offset=6, fs=5, font=FONT, right=True)
+               offset=6, fs=5, font=FONT, right=False)
 
     draw_dim_v(ax2, bj_yd - SPRAY_JOINT_DOME_D / 2 - 10, BEAM_Z_TOP, stud_top_z,
                f"{fmt_mm(SPRAY_JOINT_H)}\nJOINT",
@@ -1010,7 +1010,7 @@ def draw_sheet2():
         "4. Water: SIDE poly manifold → side-tap barb → 90° down-jet → spray down-and-in.",
         "5. Tray = welded 304-SS pan, lifted whole on the tapered shim ramp (slope = pan tilt).",
     ]
-    draw_notes(ax2, cs_notes, C_YD_LO + 100, C_Z_HI - 240, spacing=5,
+    draw_notes(ax2, cs_notes, C_YD_LO + 100, C_Z_HI - 255, spacing=5,
                fs=7, font=FONT, width=215)
 
     # ── Title block ──────────────────────────────────────────────────────
@@ -1233,7 +1233,7 @@ def draw_sheet4():
            fs=5.5, color=C_POLY, ha="right", font=FONT, zorder=20, bbox=LBL_BG)
     leader(ax_a, clip_x + SPRAY_MANIFOLD_CLIP_T, y_t + 4, 112, 104,
            "FIGURE-8 END CLAMP\n(DRIPDEPOT 1533)", fs=5.5, color=C_FRAME, font=FONT, zorder=20)
-    leader(ax_a, 125, y_p + 4, 130, 72, '3/4" LDPE MANIFOLD', fs=5.5, color=C_POLY, font=FONT, zorder=20)
+    leader(ax_a, 125, y_p + 4, 120, 72, '3/4" LDPE MANIFOLD', fs=5.5, color=C_POLY, font=FONT, zorder=20)
     leader(ax_a, jet_x + SPRAY_NOZZLE_TIP_D / 2 * 0.7, y_p - SPRAY_NOZZLE_TIP_D / 2 * 0.7, 105, -48,
            "END JET (UNDER THE PIPE)", fs=5.5, color=C_NOZZLE, font=FONT, zorder=20)
     leader(ax_a, 150, -BEAM_W / 4, 125, -75, BEAM_SECT_LABEL, fs=5.5, color=C_FRAME, font=FONT, zorder=20)
@@ -1448,7 +1448,7 @@ def draw_sheet5():
            fs=5, color=C_FRAME, font=FONT, zorder=20)
 
     # ── Dimensions ───────────────────────────────────────────────────────
-    draw_dim_v(ax_w, C_X_LO + 6, -WHEEL_SPACING_YD / 2, WHEEL_SPACING_YD / 2,
+    draw_dim_v(ax_w, C_X_LO - 15, -WHEEL_SPACING_YD / 2, WHEEL_SPACING_YD / 2,
                f"{fmt_mm(WHEEL_SPACING_YD)} WHEEL SPACING", offset=3, fs=5, font=FONT)
     y_dim = -wing_out - 14
     draw_dim_h(ax_w, wx0, wx1, y_dim, f"{fmt_mm(SPRAY_CARRIAGE_WING_W)}",

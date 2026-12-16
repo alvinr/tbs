@@ -223,7 +223,8 @@ def ruby_prism(name, pts, z, h, color=None, alpha=None, mute=None, holes=None, a
 
     `axis` picks the extrude direction + the plane the `pts` live in: 'z' (default) = profile is (x, y) at
     height z, pushpulled +h in Z; 'y' = profile is (x, zc) in the X-Z plane at depth y=z, pushpulled +h in Y;
-    'x' = profile is (y, zc) in the Y-Z plane at x=z, pushpulled +h in X. `holes`: Z-axis (round or slot) or Y-axis (round (x, z, r)).
+    'x' = profile is (y, zc) in the Y-Z plane at x=z, pushpulled +h in X. `holes`: Z-axis (round or slot), Y-axis (round (x, z, r))
+    or X-axis (round (y, z, r), or a rectangular bore (y0, z0, y1, z1) end to end for a hollow section).
 
     `holes` cuts real drilled clearance cutouts THROUGH the slab (along its Z thickness) so a pipe
     reads as passing through a hole/slot, not fused into the deck (see check_interference.py --pipes).
@@ -252,6 +253,18 @@ def ruby_prism(name, pts, z, h, color=None, alpha=None, mute=None, holes=None, a
             lines.append(f'  hc = grp.entities.add_circle([{mm(cx)},{z0},{mm(cz)}], [0,1,0], {mm(r)}, 24)')
             lines.append('  hf = hc.map { |e| e.faces }.flatten.uniq.min_by { |ff| ff.area }')
             lines.append('  if hf; hf.reverse! if hf.normal.y < 0; hf.pushpull(%s); end' % h_mm)
+            continue
+        if len(hole) == 3 and axis == "x":                   # round hole (cy, cz, r) through a profiled Y-Z slab
+            cy, cz, r = hole
+            lines.append(f'  hc = grp.entities.add_circle([{z0},{mm(cy)},{mm(cz)}], [1,0,0], {mm(r)}, 24)')
+            lines.append('  hf = hc.map { |e| e.faces }.flatten.uniq.min_by { |ff| ff.area }')
+            lines.append('  if hf; hf.reverse! if hf.normal.x < 0; hf.pushpull(%s); end' % h_mm)
+            continue
+        if len(hole) == 4 and axis == "x":                   # rectangular bore (y0, z0, y1, z1) end to end — a hollow section
+            hy0, hz0, hy1, hz1 = hole
+            lines.append(f'  hf = grp.entities.add_face([{z0},{mm(hy0)},{mm(hz0)}], [{z0},{mm(hy1)},{mm(hz0)}], '
+                         f'[{z0},{mm(hy1)},{mm(hz1)}], [{z0},{mm(hy0)},{mm(hz1)}])')
+            lines.append('  if hf; hf.reverse! if hf.normal.x < 0; hf.pushpull(%s); end' % h_mm)
             continue
         if len(hole) == 3:                                   # round hole (cx, cy, r)
             cx, cy, r = hole

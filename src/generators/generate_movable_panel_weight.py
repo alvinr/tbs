@@ -85,7 +85,7 @@ def _rows():
 
     # ── B. Fixed Ø800 housing (bolts into panel, swings with it) ──
     open_frac = k.LT_OPENING_DEG / 360.0
-    Hd = (k.DRUM_H_LT - k.PANEL_FLOOR_GAP) / 1000.0            # suspended height ≈ 2.12 m
+    Hd = (k.DRUM_H_LT - k.LT_DRUM_Z_BOT) / 1000.0            # suspended height ≈ 2.12 m
     house_circ = math.pi * (2 * k.LT_HOUSING_R / 1000.0)
     add("B Housing", "HDPE housing shell", f"Ø{k.DRUM_D}×3/16\", two {k.LT_OPENING_DEG}° openings",
         house_circ * (1 - 2 * open_frac) * Hd * (k.LT_HOUSING_T / 1000.0) * RHO_HDPE, drum_c)

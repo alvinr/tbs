@@ -107,22 +107,22 @@ is slightly lower than the whole-panel figure carried in the
 |  | Center RHS frame | 2×2×0.120in SHS, 11.1m total | 50.8 |
 |  | HDPE center skins (1/8") | 2×1/8" HDPE, Ø800 aperture deducted | 12.2 |
 | | **A subtotal** | | **88.4** |
-| **B · Housing** | HDPE housing shell | Ø800×3/16", two 80° openings | 12.5 |
+| **B · Housing** | HDPE housing shell | Ø800×3/16", two 80° openings | 12.4 |
 |  | Steel flange/hub inserts | bolt inserts, isolation | 6.0 |
-| | **B subtotal** | | **18.5** |
+| | **B subtotal** | | **18.4** |
 | **C · Drum** | HDPE C-shell | Ø758×1/8", one 80° opening | 10.5 |
 |  | Al end caps (2) | Ø749×8mm 6061-T6 (bolted hubs) | 19.0 |
 |  | Rim-angle arcs (2) | 25×25×3 rolled R374, 6061-T6 Al, 280° arc | 1.4 |
-|  | Steel stub shafts (2) | Ø75×75 | 5.2 |
+|  | Steel stub shafts (2) | Ø75×30 | 2.1 |
 |  | SKF 6215 bearings (2) | sealed deep-groove | 2.6 |
 |  | HDPE edge stiffeners (2) | ~0.30 kg/m | 1.1 |
 |  | Grab rail + misc | interior pull rail, fasteners | 4.0 |
-| | **C subtotal** | | **43.9** |
-| **D · Bay** | Punch-out bay walls | 1/8" HDPE, 6.37m² (0.89m deep) | 19.3 |
-| **E · Cage** | Cage posts + rails + top axle beam | 2×2×0.120in steel SHS, 16.9m | 77.2 |
+| | **C subtotal** | | **40.7** |
+| **D · Bay** | Punch-out bay walls | 1/8" HDPE, 6.33m² (0.89m deep) | 19.1 |
+| **E · Cage** | Cage posts + rails + top axle beam | 2×2×0.120in steel SHS, 16.9m | 77.5 |
 |  | Bottom axle beam | 50×40×3 RHS, 0.96m | 3.8 |
 |  | Bearing mount plates (2) | Ø240×12 steel | 8.5 |
-| | **E subtotal** | | **89.5** |
+| | **E subtotal** | | **89.8** |
 | **F · Seals** | Perimeter EPDM gasket | 20mm, 9.0m | 0.5 |
 |  | Housing-surround EPDM ring | 20mm, Ø800 | 0.1 |
 |  | Drum wipers + felt/brush | top/bottom + opening edges | 2.0 |
@@ -131,12 +131,12 @@ is slightly lower than the whole-panel figure carried in the
 | **H · Pivot (rotating)** | Thrust + journal bearings | carry leaf at pivot | 8.0 |
 |  | Pivot collar / hub | clamps to leaf | 5.0 |
 | | **H subtotal** | | **13.0** |
-| | **MOVABLE TOTAL (carried-rotating)** | | **≈276** |
+| | **MOVABLE TOTAL (carried-rotating)** | | **≈273** |
 | | *+ transport-only locks (stays + 4 saddles)* | engaged only when swung | +10 |
 
-**By material:** steel 193 kg (70%), HDPE 68 kg (25%), plywood 10 kg (4%), aluminum 3 kg (1%), EPDM/other 3 kg (1%).
+**By material:** steel 190 kg (69%), HDPE 68 kg (25%), plywood 10 kg (4%), aluminum 3 kg (1%), EPDM/other 3 kg (1%).
 
-**Pivot loads.** The movable mass sits 1.16m from the swing axis (mass-weighted plan centroid), so it puts **3.1 kN·m** on the pivot post against the 3.6 kN·m the post is sized for, and **276 kg** on the thrust bearing against its 330 kg design load (§5.5). The hub reacts that moment through its two bushings as a 1.8 kN force pair. With the post held at floor and roof, the floor end sees 1.6 kN shear and 0.23 kN·m, which loads each floor-plate M12 to 1.3 kN (M12 Gr.8.8 proof load 50.6 kN).
+**Pivot loads.** The movable mass sits 1.16m from the swing axis (mass-weighted plan centroid), so it puts **3.1 kN·m** on the pivot post against the 3.6 kN·m the post is sized for, and **273 kg** on the thrust bearing against its 330 kg design load (§5.5). The hub reacts that moment through its two bushings as a 1.8 kN force pair. With the post held at floor and roof, the floor end sees 1.6 kN shear and 0.23 kN·m, which loads each floor-plate M12 to 1.3 kN (M12 Gr.8.8 proof load 50.6 kN).
 <!-- END movable:table -->
 
 All light-lock plastic — skins, drum, bay, housing — is one weld-compatible HDPE.
@@ -207,12 +207,12 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Housing openings | Two, **80° arc each, 180° apart** (full height) — one facing the exterior, one facing the interior/walkway |
 | Rotating drum | 1/8in HDPE C-shell, **Ø<!-- BEGIN fact:lt_drum_od_mm -->758<!-- END fact:lt_drum_od_mm -->mm OD** (~Ø<!-- BEGIN fact:lt_drum_bore_mm -->752<!-- END fact:lt_drum_bore_mm -->mm bore), single **80° opening**, edge-stiffened, rotates inside the housing on a <!-- BEGIN fact:lt_run_gap_mm -->16<!-- END fact:lt_run_gap_mm -->mm running gap |
 | Internal baffles | **None** — light-tightness is by the fixed-housing geometry (openings <90°, 180° apart; §3.5) |
-| Drum/housing height | <!-- BEGIN fact:lt_drum_height_mm -->1,883<!-- END fact:lt_drum_height_mm -->mm drum, floor gap to cap top (2,100mm to cap top AFF; cage/beam top 2,217mm, 171mm under the ceiling); <!-- BEGIN fact:lt_drum_clear_height_mm -->1,867<!-- END fact:lt_drum_clear_height_mm -->mm standing clear height between the cap inner faces |
+| Drum/housing height | <!-- BEGIN fact:lt_drum_height_mm -->1,868<!-- END fact:lt_drum_height_mm -->mm drum, bottom-cap underside (244.5mm AFF) to top-cap top (2,112.5mm AFF), derived to fit inside the cage (Z140 bottom, Z2,234 top — 15mm under the leaf top rail); <!-- BEGIN fact:lt_drum_clear_height_mm -->1,852<!-- END fact:lt_drum_clear_height_mm -->mm standing clear height between the cap inner faces |
 | Mounting | Carried with the panel: the panel bottom rides at the 217mm floor gap and the drum-cage underside clears the walkway posts and tray rim as it swings (§5.3). The operator steps up from the walkway deck into the drum |
 | Weight | §2.4 groups B (fixed housing) and C (rotating drum) |
-| Top cap | 8mm 6061-T6 aluminum disc, bolted stub-shaft hub (4×M10 flange); the HDPE shell laps + SS-rivets + DP8010 to a rolled rim-angle riveted under the cap, and ends flush with the cap face (see Light-Trap Sheet 4) |
+| Top cap | 8mm 6061-T6 aluminum disc, bolted stub-shaft hub (Ø116 steel flange, 6×M8 countersunk, nested in the bearing ring 5mm short of the bearing); the HDPE shell laps + SS-rivets + DP8010 to a rolled rim-angle riveted under the cap, and ends flush with the cap face (see Light-Trap Sheet 4) |
 | Bottom cap | 8mm 6061-T6 aluminum disc, matching the top — bolted stub-shaft hub, same lap-and-rivet shell joint |
-| Stub shafts (×2) | 75mm Ø × 75mm steel, bolted to the aluminum cap hubs (nylon-isolated); carry the drum in the upper + lower SKF 6215 bearings. The upper stub carries the hang (bearing sits above the cap on it, below the top axle beam); the lower is a short locating stub |
+| Stub shafts (×2) | Ø75mm steel stub and Ø116 × 15mm flange turned as ONE part from 1045 Ø127 (5in) bar (no weld — the h6 bearing seat stays true; R1 shoulder fillet), the flange bolting to each aluminum cap (nylon-isolated); carry the drum in the upper + lower SKF 6215 bearings. The upper stub carries the hang (bearing sits above the cap on it, below the top axle beam); the lower is a short locating stub |
 | Surface treatment | Interior: black-pigmented sheet + flat-black at welds; exterior: UV-stabilized sheet (no primer) |
 
 **Light-Trap Sheet 10 — Combined top-end assembly.** A half-section showing the rotating shell-to-cap joint and the fixed housing-to-frame joint nested at one level, with the upper bearing and the running gap between them.
@@ -381,15 +381,15 @@ near-deck section lift out** before the swing; all are re-seated to datum afterw
 | State | Method |
 |-------|--------|
 | Operational (0°) | 2 × interior cam latches (§4, opening edge) compress the EPDM **vertical** perimeter + cut seals against the door frame; the top + bottom **strip-brush** seals are passive (always engaged, no compression) |
-| Transport (swung <!-- BEGIN fact:panel_swing_deg -->56<!-- END fact:panel_swing_deg -->°) | Top + bottom **wall stays** — a turnbuckle from a receiver lug welded to the **swinging panel's left perimeter 2×2×0.120in steel SHS stile** (the steel frame member at the swing cut) to an anchor on the near wall, the pair forming a couple. Engaged after the swing, released before swing-back. |
+| Transport (swung <!-- BEGIN fact:panel_swing_deg -->56<!-- END fact:panel_swing_deg -->°) | Top + bottom **wall stays** — a turnbuckle hooked onto a weld-on **D-ring** on the exterior face of the swinging frame's **near bay top / bottom beam** (2×2×0.120in steel SHS) and pinned to an anchor on the near wall, the pair forming a couple. Engaged after the swing, released before swing-back. |
 
-> **Stay lugs land on steel, not the skin.** The transport-stay couple carries real tension, so both lugs weld to the **left perimeter RHS stile** of the swinging frame — *not* the 1/8" HDPE plastic skin. The perimeter stile is the farthest point from the pivot (best lever arm) and a continuous welded steel load path into the frame.
+> **Stay rings land on steel, not the skin.** The transport-stay couple carries real tension, so both D-rings weld to the **near bay beams** of the swinging frame — *not* the 1/8" HDPE plastic skin, which is cut out around each ring base. The rings sit at Yd300, inboard along the beams, so the folded ring clears the fixed left box; the beams are welded steel into the free-edge stile and the drum cage.
 
-The transport lock is drawn on **Sheet 17** — the general arrangement, the **near-wall anchor** section and the stay locations; the **panel-side receiver lug**, the anchor plates and the **wall-anchor stay eye** are dimensioned on Sheet 18 ([Appendix A](#appendix-a-fabrication-drawings)). The wall is a single 1.6mm corrugated sheet, so each bolt crosses a ~28mm hollow; a **crush sleeve** (1-3/8in OD × 1/4in wall DOM steel tube, cut to the measured hollow) fills it so the 225 N·m preload (70.7 kN at 75% of proof load, K = 0.2) clamps plate, sleeve and sheet instead of folding the corrugation. The sleeve runs at 124 MPa (SF 2.02 on 250 MPa mild-steel yield) and bears on the sheet at SF 2.78 (Corten, 345 MPa yield). The 90mm length covers the 54mm grip plus washers, split-lock, nut and two threads, with spare length for corrugation-depth variation. Each stay is a jaw-jaw turnbuckle: a McMaster 2996T533 body (3/4in-10, 12in take-up) with 3001T514 (right-hand) and 3001T714 (left-hand) jaw ends screwed in place of its stub studs and locked by jam nuts. Both 5/8in jaw pins pass the Ø17mm holes in the panel lug and the wall-anchor eye, with 1/4in spacer washers each side of the 10mm lug and the 3/8in eye, and the assembly spans about 27–39in pin to pin against the ~35in stay. Both ends are modeled in 3D.
+The transport lock is drawn on **Sheet 17** — the general arrangement, the **near-wall anchor** section and the stay locations; the **panel-side D-ring**, the anchor plates and the **wall-anchor stay eye** are dimensioned on Sheet 18 ([Appendix A](#appendix-a-fabrication-drawings)). The wall is a single 1.6mm corrugated sheet, so each bolt crosses a ~28mm hollow; a **crush sleeve** (1-3/8in OD × 1/4in wall DOM steel tube, cut to the measured hollow) fills it so the 225 N·m preload (70.7 kN at 75% of proof load, K = 0.2) clamps plate, sleeve and sheet instead of folding the corrugation. The sleeve runs at 124 MPa (SF 2.02 on 250 MPa mild-steel yield) and bears on the sheet at SF 2.78 (Corten, 345 MPa yield). The 90mm length covers the 54mm grip plus washers, split-lock, nut and two threads, with spare length for corrugation-depth variation. Each stay is a hook-jaw turnbuckle: a McMaster 2996T533 body (3/4in-10, 12in take-up) with a [3022T875](https://www.mcmaster.com/3022T875/) 316 stainless right-hand **hook end** at the panel and a [3001T714](https://www.mcmaster.com/3001T714/) left-hand **jaw end** at the wall, screwed in place of its stub studs and locked by jam nuts. The hook (15/16in throat) takes the D-ring's 3/8in rod; the 5/8in jaw pin passes the Ø17mm wall-eye hole with a 1/4in spacer washer each side. The ring self-aligns to the stay line, so no part has to be turned to suit it. The stay runs 912mm (35.9in) from the wall-eye pin to the hook's bearing on the ring, 0.7° off square to the wall in plan and within 0.2° of level; the hook-jaw assembly spans about 26–37in, leaving about 1in of take-up. Both ends are modeled in 3D.
 
 **Wall-anchor stay eye.** Each wall anchor carries a 3/8in (9.5mm) 304 stainless eye, 80 × 52mm with a 26mm-radius D-end, welded edge-on to the center of the inside plate with a 6mm ER309L fillet all round (Sheet 18 Detail D). It lies horizontal, so the jaw pin stands vertical and the stay's few-degree plan angle (the anchor is held clear of the electrical panel) swings free about it. The Ø17 hole sits 48mm off the plate, so the jaw ears clear the root weld, and 32mm from the tip, inside the jaw's 1.844in (46.8mm) throat ([McMaster 3001T514 drawing](https://www.mcmaster.com/3001T514/)). The design load is a 0.8 g road-transport acceleration ([IMO/ILO/UNECE CTU Code](https://www.imo.org/en/OurWork/Safety/Pages/CTU-Code.aspx), longitudinal road value) on the 276 kg movable mass at its 1.16m centroid arm ([§2.4](#24-movable-panel-weight-breakdown)): 2.5 kN·m about the pivot. The two stays both act at a 1.70m arm about the pivot, so an evenly tensioned pair shares it at 0.74 kN each; the checks take the whole 1.5 kN on one stay, because two hand-set turnbuckles never share evenly and either one can be left slack. Checked to [AISC 360-16](https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary.pdf) §D5 and §J7 with annealed 304 properties (Fy 205 MPa, Fu 515 MPa, [ASTM A240](https://www.astm.org/a0240_a0240m-22a.html)), pin bearing governs at 56 kN (tension rupture 172 kN, shear rupture 185 kN, root weld 163 kN): SF 37 on the stay load. The proportions meet §D5.2 (23.5mm of plate beyond the hole against 23.3mm required; 52mm wide against 50.9mm), and the bearing allowable (28 kN at Ω = 2.0) exceeds the turnbuckle's 5,200 lb (23 kN) rating ([McMaster 2996T533](https://www.mcmaster.com/2996T533/)), so the eye is never the weak link.
 
-**Panel-side receiver lug.** Each lug is a 10mm A36 plate, 80 × 60mm with the Ø17 hole 38mm from its tip, fillet-welded (6mm, all round) to the outboard face of the left stile (Sheet 18 Detail B). It is turned 28° off the face normal toward the near wall, so in the transport pose the plate lies in the stay line and the jaw pulls it in its own plane, not sideways; the root is cut to the face angle, and the 62° acute side stays inside the 60° limit for a fillet weld. With two 1/4in spacer washers it fills 22.7mm of the 23.8mm jaw. To [AISC 360-16](https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary.pdf) §D5 (A36, Fy 250 MPa, Fu 400 MPa), pin bearing governs at 71 kN (tension rupture 172 kN, shear rupture 180 kN): SF 48 on the 1.5 kN stay load, and 29.5mm of plate beyond the hole meets the 28.6mm §D5.2 minimum.
+**Panel-side D-ring.** Each stay hooks onto a [McMaster 3028T31](https://www.mcmaster.com/3028T31/) weld-on D-ring (2in × 15/16in base, 3/8in rod, 6,600 lb / 29.4 kN WLL — the same ring as the IBC frame's), welded with its base horizontal along the exterior face of the near bay top or bottom beam at the beam center, so the ring hangs folded flat by gravity and the hook pulls it out along the stay (Sheet 18 Detail B). On the 1.5 kN design load: the ring's rated WLL gives SF 20, and the 3022T875 hook end's 2,000 lb (8.9 kN) rating gives SF 5.9, which makes the hook the weakest link. The base is welded all round with a 3mm fillet, the largest fillet the 0.120in (3.05mm) beam wall can take ([AISC 360-16](https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary.pdf) §J2.2b). Over its 149mm perimeter, with E70 electrode, the weld develops Rn = 0.6·F_EXX·0.707·w·L ≈ 46 kN, or 23 kN at Ω = 2.00 (§J2.4): SF 15. The pull-off load also bends the RHS face. [AISC 360-16](https://www.aisc.org/globalassets/aisc/publications/standards/a360-16-spec-and-commentary.pdf) §K1 (Table K1.2, a longitudinal plate on an HSS face; A500 Grade B, Fy 317 MPa), taken conservatively with β = 0, gives Rn ≈ Fy·t²·(2N/B + 4) = 317 × 3.05² × (2 × 50.8/50.8 + 4) ≈ 18 kN: SF 12 on the nominal strength and 8 at Ω = 1.50.
 
 **Sheet 17 — Transport Lock: general arrangement + near-wall anchor section + stay locations**
 ![TBS-001 Hinged Panel — Sheet 17: Transport Lock](assets/hingepanel-sheet17.png)
@@ -402,9 +402,10 @@ carried by the pivot post on its thrust bearing + hub bushings. The heights are 
 must clear the tallest fixed obstacle in the swept path — the **left walkway's floor-leg
 cantilever posts** (Z115), which stay bolted during the swing and stand taller than the
 processing-tray rim (Z70–81 on the sloped floor). The cage clears the posts by **25mm** and the
-tray rim by at least 59mm (the bottom axle beam uses a shallower section to win 10mm from the
-lower hub without raising the drum). The raised drum bottom leaves <!-- BEGIN fact:lt_drum_clear_height_mm -->1,867<!-- END fact:lt_drum_clear_height_mm -->mm clear between
-the cap inner faces, clearing a <!-- BEGIN fact:lt_operator_height_mm -->1,780<!-- END fact:lt_operator_height_mm -->mm operator by <!-- BEGIN fact:lt_operator_headroom_mm -->87<!-- END fact:lt_operator_headroom_mm -->mm.
+tray rim by at least 59mm (the bottom axle beam uses a shallower section to win 10mm). The cage
+limits (Z140 bottom, Z2,234 top) are the inputs; the drum is derived from them through the two
+hub stacks (Light-Trap Sheet 5), which puts the bottom cap at Z244.5 and leaves <!-- BEGIN fact:lt_drum_clear_height_mm -->1,852<!-- END fact:lt_drum_clear_height_mm -->mm clear between
+the cap inner faces, clearing a <!-- BEGIN fact:lt_operator_height_mm -->1,780<!-- END fact:lt_operator_height_mm -->mm operator by <!-- BEGIN fact:lt_operator_headroom_mm -->72<!-- END fact:lt_operator_headroom_mm -->mm.
 
 **Why the panel bottom is stepped (corner zones at 282mm).** The 217mm gap above is the *center*
 zone, under the drum bay. The near/far **corner zones** of the panel bottom step **up** to **282mm**
@@ -492,7 +493,7 @@ position. Five light ingress paths are sealed:
 | # | Light path | Seal method |
 |---|-----------|-------------|
 | 1 | Panel perimeter (left/right) → door frame | 40 × 20mm EPDM gasket on the panel's exterior face down each **vertical** edge, compressed by the 2 × McMaster 1619A74 lift-and-turn cam latches (opening edge, top + bottom) against the fixed door frame. (The **top** edge is a strip-brush seal — path #4 — and the bottom is the pull-out apron — path #3 — not compression EPDM.) |
-| 2 | Swing cuts → fixed strips | The swinging center+corners separate from the two FIXED strips (near Yd0–180, far Yd2287–2362, which carries the pivot) along vertical cuts. A 20mm EPDM **cut seal** runs the full panel height down each cut, compressed by the cam latches when the panel is latched at the door plane. (Sheet 3, Detail D.) |
+| 2 | Swing cuts → fixed strips | The swinging center+corners separate from the two FIXED strips (near Yd0–180, far Yd2287–2362, which carries the pivot) along vertical cuts. A 20mm EPDM **cut seal** runs the full panel height down each cut, compressed by the cam latches when the panel is latched at the door plane. The fixed left box and its ply end 6mm short of the swinging stile, which dips about 3mm toward them in the first degree of swing; the seal bulb spans the gap. (Sheet 3, Detail D.) |
 | 3 | Panel bottom → 217mm floor gap | **Pull-out corner apron** (Sheet 16) — a **fixed full-width base** (Z8–130 on the floor-anchor sub-plate, continuous, never moves) + two **removable pull-out strips** at the corner zones (Z130–282, 18mm ext ply); the drum-bay center has no pull-out (the fixed base + the drum's own vertical cage seal it). Each strip locates in a 45° chamfer in the base and butts a ply **lip cleat B1** (a downstand under the leaf); **1590A13 draw latches** hold it — four per strip: two bottom latches (interior, one at each strip end) span the strip↔base joint (keeper on the fixed base) and draw the strip DOWN onto its chamfer seat, and two exterior **span latches** (one at each strip end) bridge B1 and a second coplanar batten **B2** on the strip's exterior face, drawing it UP to the leaf/lip on the door side (so nothing projects into the darkroom — this clears the film-plane beam that an interior top latch fouled); the chamfer also gravity-seats the strip; released, nothing passes through the strip or lip, so the strip slips out of the chamfer. EPDM at every joint, flat-black interior. **The strips are removable, not fixed** — the panel swings as a pure horizontal rotation about the vertical pivot (the leaf bottom sweeps sideways at the seal plane, it never lifts), so a fixed apron reaching that plane would block the swing; the pull-out strip is simply absent during the swing (no fold arc) and stows strapped inside. Sheet 16 Details A–F. |
 | 4 | Panel top → frame gap | Fixed-frame **top brush seal**: a nylon-filament strip brush in an 8813T426 Al holder screwed **under** the door-frame top rail, its bristles hanging just exterior of the panel's EPDM top strip to ~30mm below the panel top edge. The drum stub shaft stops below it, so the brush runs as **one continuous member across the full panel-top width — no notch — meeting across the center**. The panel + drum-box top edge **sweeps through the bristles** as the panel swings — a deliberate ~30mm bristle overlap in the closed position, **not a clash**. No cam-latch compression on this edge; the bristles are the seal. (Sheet 3, Detail C.) |
 | 5 | Housing surround → door frame | The Ø800 light-trap housing carries the revolving drum and swings with the panel. A **second 20mm EPDM gasket** rings the housing aperture (floor gap up to the housing top), concentric **inboard** of the panel-perimeter seal (#1), seated in the door plane. In the closed position it seals the housing surround to the frame all the way around the opening — light-tight. (3D: the `door_frame()` "Housing surround seal", in both the light-trap and overview models.) |
@@ -533,9 +534,9 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 |----------|------------|--------------|
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$1,165<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$1,333<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$3,455<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,401<!-- END costing:hp-housing-high --> |
-| Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,172<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$1,492<!-- END costing:hp-swing-high --> |
+| Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,228<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$1,548<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$364<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$552<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,156<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$7,778<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,212<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$7,834<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 
@@ -600,7 +601,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 | 12 | Door-frame hardware | Detail A: cam-latch bridge tab, stand-off bar, strike doubler and release slot; Detail B: top brush strip in its Al holder under the frame top |
 | 13 | Plywood → frame attachment | Welded L-tab and captive tee-nut: tab, upstand plate and M8 bolt position |
 | 14 | Hub hinge brackets | Heights of the three brackets up the hub, bracket plate section and fillet welds to the hub and pivot-edge stile |
-| 18 | Pivot + transport-lock plates | Detail A: pivot floor mount plate; Detail B: transport-stay receiver lug; Detail C: near-wall anchor plate; Detail D: wall-anchor stay eye — outlines, hole patterns, thicknesses and welds |
+| 18 | Pivot + transport-lock plates | Detail A: pivot floor mount plate; Detail B: transport-stay D-ring on a near bay beam; Detail C: near-wall anchor plate; Detail D: wall-anchor stay eye — outlines, hole patterns, thicknesses and welds |
 | Light-Trap 2 | Fixed housing | Developed flat: two 100° arc panels, the axle-beam notch in each, the H-mullion edges and the sill/header band pieces |
 | Light-Trap 3 | Drum shell | C-shell flat pattern (single 80° opening) — cutting and rolling template — with the rivet line for the jamb-edge Al U-channels |
 | Light-Trap 4 | Drum shell-to-cap joint | Rolled rim-angle lip, stainless blind-rivet pattern and DP8010 bond; inset: brush-holder mount |
@@ -636,7 +637,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 **Sheet 14 — Frame → Pivot-Post Connection: the 3 welded hinge brackets tying the moving hub to the center-zone jamb**
 ![TBS-001 Hinged Panel — Sheet 14: Frame → Pivot-Post Connection](assets/hingepanel-sheet14.png)
 
-**Sheet 18 — Pivot + Transport-Lock Plates: pivot floor mount plate, transport-stay receiver lug, near-wall anchor plate, wall-anchor stay eye**
+**Sheet 18 — Pivot + Transport-Lock Plates: pivot floor mount plate, transport-stay D-ring, near-wall anchor plate, wall-anchor stay eye**
 ![TBS-001 Hinged Panel — Sheet 18: Pivot + Transport-Lock Plates](assets/hingepanel-sheet18.png)
 
 **Light-Trap Sheet 2 — Housing cut sheet.**

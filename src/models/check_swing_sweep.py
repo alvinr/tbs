@@ -39,6 +39,13 @@ SWING_ERASED = re.compile(r"^(Panel near corner|Panel far corner .40mm.|EPDM sea
                           r"|^(U-rail|Rail far flange|Rail joint|Bridge |Saddle|Seat |FP |Hub )")
 SWING_NOT_MOVING = re.compile(r"removable|apron strip|draw latch|latch keeper|latch bail|\bstay\b|clevis|turnbuckle", re.I)
 _REGION = (-1000, 2700, -45, 2400, 0, 2400)   # X, Yd, Z window the swing can reach at the door end (both walls)
+# The light trap's OWN fixed parts (lighttrap ruby): the door frame, the fixed left box + ply, the fixed far strip.
+# Their EPDM / brush seals are designed contacts; and a part the closed leaf already touches is only a hit if the
+# swing still runs into it past LT_START_DEG (the first fraction of a degree is the seal/butt line opening).
+LT_FIXED_COMPONENTS = ("Fixed Door Frame", "Fixed left panel", "Fixed far strip")
+LT_DESIGNED_CONTACT = re.compile(r"EPDM|brush|bristle", re.I)
+LT_START_DEG = 0.5
+LT_SWING_THROUGH = re.compile(r"Cam latch", re.I)   # leaf parts that pass THROUGH the fixed box by design (the released cam + shank leave by its slot)
 
 
 def _faces(ruby):
@@ -106,13 +113,13 @@ def _bbox(P, v):
     return [min(q[i] for q in Q) for i in range(3)] + [max(q[i] for q in Q) for i in range(3)]
 
 
-def swing_points():
+def swing_points(skip=None):
     import generate_lighttrap_model as lt
     ruby = lt.generate_ruby()
     blk = ruby[ruby.index("# ═══ Panel Swing — DYNAMIC COMPONENT"):ruby.index("# ═══ Cargo Doors — DYNAMIC COMPONENT")]
     pts = []
     for name, P, v in _faces(blk):
-        if not SWING_NOT_MOVING.search(name) and not SWING_ERASED.search(name):
+        if not SWING_NOT_MOVING.search(name) and not SWING_ERASED.search(name) and not (skip and skip.search(name)):
             pts += _sample(P, v)
     return pts
 
@@ -145,6 +152,25 @@ def obstacles():
     return boxes
 
 
+def lt_obstacles():
+    """The light trap's own fixed parts (LT_FIXED_COMPONENTS), from the lighttrap ruby, minus the designed seal contacts."""
+    import generate_lighttrap_model as lt
+    ruby = lt.generate_ruby()
+    comp_of, comp = {}, None
+    for line in ruby.split("\n"):
+        m = re.match(r"\s*# ═══ (.*) ═══", line)
+        if m: comp = m.group(1)
+        m = re.search(r'grp\.name = "([^"]*)"', line)
+        if m: comp_of.setdefault(m.group(1), comp)
+    boxes = {}
+    for name, P, v in _faces(ruby):
+        if comp_of.get(name) not in LT_FIXED_COMPONENTS or LT_DESIGNED_CONTACT.search(name):
+            continue
+        b = _bbox(P, v)
+        boxes[(comp_of[name], name, round(b[0]), round(b[1]), round(b[2]))] = b
+    return boxes
+
+
 def stowed():
     """Items carried INSIDE for transport, at their stowed positions (tbs_constants) — the swing must clear them too."""
     import tbs_constants as t
@@ -169,19 +195,19 @@ def swing_boxes():
     return [(name, _bbox(P, v)) for name, P, v in _faces(blk) if not SWING_NOT_MOVING.search(name) and not SWING_ERASED.search(name)]
 
 
-def _buried(b, boxes, px, py, ang, margin):
+def _buried(b, boxes, px, py, ang, margin, a_start=0.0):
     """True when a point of fixed box b, swept back through 0..ang about the pivot, lies inside a swinging box (+margin)."""
     x0, y0, z0, x1, y1, z1 = b
     pts = [(x0 + (x1 - x0) * i / 3, y0 + (y1 - y0) * j / 3, z0 + (z1 - z0) * k / 3) for i in range(4) for j in range(4) for k in range(4)]
     near = [q for _, q in boxes if q[2] - margin <= z1 and q[5] + margin >= z0]
     for x, y, z in pts:
         r, a0 = math.hypot(x - px, y - py), math.atan2(y - py, x - px)
-        n = max(2, int(r * ang / 4))
+        n = max(2, int(r * (ang - a_start) / 4))
         for k in range(n + 1):
-            a = a0 - ang * k / n
+            a = a0 - a_start - (ang - a_start) * k / n
             X, Y = px + r * math.cos(a), py + r * math.sin(a)
             for q in near:
-                if q[0] - margin <= X <= q[3] + margin and q[1] - margin <= Y <= q[4] + margin and q[2] - margin <= z <= q[5] + margin:
+                if q[0] - margin <= X <= q[3] + margin and q[1] - margin <= Y <= q[4] + margin and q[2] - margin < z < q[5] + margin:
                     return True
     return False
 
@@ -189,25 +215,28 @@ def _buried(b, boxes, px, py, ang, margin):
 def run(margin=0.0):
     import tbs_constants as t
     px, py, ang = t.PIVOT_X, t.PIVOT_YD, math.radians(t.SWING_LOCK_DEG)
-    pts = swing_points()
     boxes = swing_boxes()
-    polar = [(math.hypot(x - px, y - py), math.atan2(y - py, x - px), z) for x, y, z in pts]
+    pol = lambda pts: [(math.hypot(x - px, y - py), math.atan2(y - py, x - px), z) for x, y, z in pts]
+    polar_all, polar_lt = pol(swing_points()), pol(swing_points(LT_SWING_THROUGH))
     hits = []
-    for (comp, name, *_), b in obstacles().items():
+    boxes_lt = [(n, q) for n, q in boxes if not LT_SWING_THROUGH.search(n)]
+    obs = ([(k, b, 0.0, polar_all, boxes) for k, b in obstacles().items()]
+           + [(k, b, math.radians(LT_START_DEG), polar_lt, boxes_lt) for k, b in lt_obstacles().items()])
+    for (comp, name, *_), b, a_s, polar, bxs in obs:
         x0, y0, z0, x1, y1, z1 = b[0] - margin, b[1] - margin, b[2], b[3] + margin, b[4] + margin, b[5]
         cs = [(x0, y0), (x0, y1), (x1, y0), (x1, y1)]
         rmax = max(math.hypot(cx - px, cy - py) for cx, cy in cs)
         dx = max(x0 - px, 0, px - x1); dy = max(y0 - py, 0, py - y1)
         rmin = math.hypot(dx, dy)
         for r, a0, z in polar:
-            if not (z0 <= z <= z1 and rmin <= r <= rmax):
+            if not (z0 < z < z1 and rmin <= r <= rmax):          # faces that only touch in Z are not a pass-through
                 continue
-            n = max(2, int(r * ang / 4))                     # ≤4mm of arc per step
-            if any(x0 <= px + r * math.cos(a0 + ang * k / n) <= x1 and y0 <= py + r * math.sin(a0 + ang * k / n) <= y1
+            n = max(2, int(r * (ang - a_s) / 4))             # ≤4mm of arc per step
+            if any(x0 <= px + r * math.cos(a0 + a_s + (ang - a_s) * k / n) <= x1 and y0 <= py + r * math.sin(a0 + a_s + (ang - a_s) * k / n) <= y1
                    for k in range(n + 1)):
                 hits.append((comp, name, b)); break
         else:
-            if (b[4] - b[1]) * (b[3] - b[0]) < 400 * 400 and _buried(b, boxes, px, py, ang, margin):   # small fixed parts only
+            if (b[4] - b[1]) * (b[3] - b[0]) < 400 * 400 and _buried(b, bxs, px, py, ang, margin, a_s):   # small fixed parts only
                 hits.append((comp, name, b))
     return hits
 

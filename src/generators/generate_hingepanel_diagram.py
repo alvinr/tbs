@@ -33,12 +33,12 @@ from tbs_constants import LT_PASSAGE_W, C_LT_DRUM, WALKWAY_H, WALKWAY_GRATE_T, W
 from tbs_title_block import title_block
 import tbs_drawing
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock
-from tbs_constants import LT_DRUM_CLEAR_H, LT_OPERATOR_H, LT_OPERATOR_HEADROOM, LT_CAP_TOP_T, LT_CAP_BOT_T, PANEL_FLOOR_GAP
+from tbs_constants import LT_DRUM_CLEAR_H, LT_OPERATOR_H, LT_OPERATOR_HEADROOM, LT_CAP_TOP_T, LT_CAP_BOT_T, PANEL_FLOOR_GAP, LT_DRUM_Z_BOT
 from tbs_constants import LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_W, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, DUCT_HEIGHT
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_STANDOFF, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T, HP_LATCH_SLOT
 from tbs_constants import (HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D,
     HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, HP_FIXED_BOX_T, HP_FIXED_PLY_T,
-    HP_CUT_SEAL_W, HP_PULL_HANDLE_L, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_STANDOFF, HP_PULL_HANDLE_POST_IN, HP_PULL_HANDLE_Z,
+    HP_PULL_HANDLE_L, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_STANDOFF, HP_PULL_HANDLE_POST_IN, HP_PULL_HANDLE_Z,
     LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, LT_FRAME_ANCHOR_PITCH, LT_FRAME_RHS, LT_AXLE_BEAM_W, LT_BRG_OD,
     LT_TOPRING_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_SIDE_SEAL_T, LT_DRUM_BORE, LT_DRUM_T, PANEL_CORNER_T, PANEL_FAN_PLY_T,
     PIVOT_POST_T, PIVOT_X, PANEL_Z_TOP, LT_CAGE_BOT, LT_BBEAM_Z1, LT_TBEAM_Z0, SWING_LOCK_DEG,
@@ -50,7 +50,8 @@ from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_HEADER
     HP_EPDM_W, HP_EPDM_T, HP_TOP_BRUSH_DROP, HP_STILE_W, PANEL_FLOOR_GAP_SIDE, PANEL_BOTTOM_STEP, LT_FRAME_T,
     HP_FRAME_VERT_L, HP_FRAME_TOP_L, HP_FRAME_JAMB_L, HP_FRAME_NEAR_L, HP_FRAME_FAR_L, HP_FRAME_RHS_TOTAL, DOOR_FRAME_X0,
     HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_L, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS,
-    HP_TOP_BRUSH_FLANGE_W, HP_TOP_BRUSH_FLANGE_T, HP_TOP_BRUSH_CHAN_W, HP_TOP_BRUSH_HOLDER_H, HP_TOP_BRUSH_XC)
+    HP_TOP_BRUSH_FLANGE_W, HP_TOP_BRUSH_FLANGE_T, HP_TOP_BRUSH_CHAN_W, HP_TOP_BRUSH_HOLDER_H, HP_TOP_BRUSH_XC,
+    HP_STILE_YD0, HP_FIXED_BOX_YD1, HP_CUT_GAP, HP_CUT_DIP)
 from tbs_constants import (DIAGRAM_DPI, FONT, BG,
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WOOD, C_PLASTIC)
 
@@ -205,7 +206,7 @@ def sheet1():
 
     # ── Revolving drum ────────────────────────────────────────────────────────
     DX = DRUM_CX - DRUM_R   # drum left edge in panel
-    DY_BOT = PANEL_FLOOR_GAP  # bottom-cap underside (drum sill)
+    DY_BOT = LT_DRUM_Z_BOT    # bottom-cap underside (drum sill)
     DY_TOP = DRUM_H           # top-cap top face
 
     # Top + bottom cage axle beams, each carrying an SKF 6215 bearing
@@ -878,7 +879,7 @@ def sheet3():
 
     # Height positions (vertical axis in this view)
     H_FLOOR    = 0
-    H_CAP_BOT  = PANEL_FLOOR_GAP                 # bottom-cap underside (the drum sill)
+    H_CAP_BOT  = LT_DRUM_Z_BOT                   # bottom-cap underside (the drum sill)
     H_DRUM_BOT = H_CAP_BOT + LT_CAP_BOT_T        # drum floor = bottom-cap top face
     H_DRUM_TOP = DRUM_H_LT - LT_CAP_TOP_T        # top-cap underside
     H_BRG_TOP  = DRUM_H_LT                       # top-cap top face
@@ -1320,16 +1321,16 @@ def sheet3():
     ax.text(DDX(100), DDY(48), "INTERIOR", fontsize=6, color="#407040",
             ha="right", va="center", fontweight="bold", **FONT)
     # fixed strip edge (lower) + EPDM cut bulb (centre) + swinging panel edge (upper)
-    _cs = HP_CUT_SEAL_W / 2
+    _cs = HP_CUT_GAP / 2                     # the fixed edge ends HP_CUT_GAP short of the swinging stile
     ax.add_patch(Rectangle((DDX(0), DDY(-50)), k * PANEL_CORNER_T, k * (50 - _cs), fc="#C8A060", ec=C_OUT,
                            lw=1.3, hatch="\\\\\\", zorder=22))                 # fixed strip
     ax.add_patch(Rectangle((DDX(0), DDY(_cs)), k * PANEL_CORNER_T, k * (50 - _cs), fc=C_ALUM, ec=C_OUT,
                            lw=1.3, zorder=22))                                  # swinging panel
-    ax.add_patch(Rectangle((DDX(0), DDY(-_cs)), k * PANEL_CORNER_T, k * HP_CUT_SEAL_W, fc=C_GASKT, ec=C_OUT,
+    ax.add_patch(Rectangle((DDX(0), DDY(-_cs)), k * PANEL_CORNER_T, k * HP_CUT_GAP, fc=C_GASKT, ec=C_OUT,
                            lw=1.0, zorder=24))                                  # EPDM cut seal
     ax.plot([DDX(0), DDX(0)], [DDY(-52), DDY(52)], color=C_CL, lw=0.8, ls=(0, (6, 4)), zorder=20)
     leader(ax, (DDX(20), DDY(-30)), (DDX(70), DDY(-40)), "FIXED strip edge\n(bolted to the door frame)", col=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
-    leader(ax, (DDX(8), DDY(0)), (DDX(70), DDY(2)), "EPDM cut-seal bulb — bonded to\nthe fixed edge; the swinging panel\nbutts + compresses it when shut", col=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
+    leader(ax, (DDX(8), DDY(0)), (DDX(70), DDY(2)), f"EPDM cut-seal bulb across the {fmt_mm(HP_CUT_GAP)} running gap —\nbonded to the fixed edge, compressed by the shut\nstile (the stile dips {HP_CUT_DIP:.1f}mm in the first degree)", col=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
     leader(ax, (DDX(20), DDY(30)), (DDX(70), DDY(35)), "SWINGING panel edge\n(joint opens as it swings)", col=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
 
     # ── Title block (portrait sheet — taller box, smaller fonts, clipped) ──────
@@ -1940,16 +1941,17 @@ def _frame_ga(mirror=False):
     # ── fixed NEAR opening-edge BOX (Yd0..180): a CLOSED welded 4mm-plate tube, X0..28 deep, Z = the corner zone.
     #    Seen face-on here; its two internal walls (wall side + swing side) are hidden (dashed). The swing-side wall
     #    carries the cam-latch STRIKE DOUBLERS; the exterior wall seals on the EPDM against the cargo-door frame stile. ──
-    ax.add_patch(Rectangle((0, zbS), yL, zT - zbS, fc=C_STEEL, ec=C_OUT, lw=1.3, alpha=0.55, zorder=5))
-    for wy in (BT, yL - BT):
+    yB = HP_FIXED_BOX_YD1                                                                                    # box end — HP_CUT_GAP short of the stile
+    ax.add_patch(Rectangle((0, zbS), yB, zT - zbS, fc=C_STEEL, ec=C_OUT, lw=1.3, alpha=0.55, zorder=5))
+    for wy in (BT, yB - BT):
         ax.plot([wy, wy], [zbS, zT], color=C_OUT, lw=0.8, ls=(0, (4, 3)), zorder=6)
     for lz in HP_LATCH_ZS:                                                                                   # strike doublers (behind the interior wall)
-        ax.add_patch(Rectangle((HP_LATCH_YD - HP_LATCH_STRIKE_IN, lz - HP_LATCH_H / 2), yL - BT - (HP_LATCH_YD - HP_LATCH_STRIKE_IN), HP_LATCH_H,
+        ax.add_patch(Rectangle((HP_LATCH_YD - HP_LATCH_STRIKE_IN, lz - HP_LATCH_H / 2), yB - BT - (HP_LATCH_YD - HP_LATCH_STRIKE_IN), HP_LATCH_H,
                                fc="none", ec=C_OUT, lw=0.9, ls=(0, (3, 2)), zorder=7))
-    leader(ax, (yL / 2, 980), (-325, 990),
-           f"FIXED LEFT BOX — CLOSED welded tube\n{fmt_mm(PANEL_CORNER_T - HP_FIXED_PLY_T)} × {fmt_mm(yL)} × {fmt_mm(BT)} wall (Yd0–{fmt_num(yL)}),\n"
-           f"Z{fmt_num(zbS)}–{fmt_num(zT)}; hinge panel BUTTS UP here.\nExterior wall seals on the EPDM against the\ncargo-door frame (50×20×3 RHS, bolted M10 @ 300).", col=C_OUT, fw="bold", fs=6)
-    leader(ax, (yL - BT, HP_LATCH_ZS[0] + HP_LATCH_H), (-275, 760), "swing-side wall carries the\n2 cam-latch STRIKE DOUBLERS\n(hidden, dashed)", col=C_OUT, fs=6)
+    leader(ax, (yB / 2, 980), (-325, 990),
+           f"FIXED LEFT BOX — CLOSED welded tube\n{fmt_mm(PANEL_CORNER_T - HP_FIXED_PLY_T)} × {fmt_mm(yB)} × {fmt_mm(BT)} wall (Yd0–{fmt_num(yB)}),\n"
+           f"Z{fmt_num(zbS)}–{fmt_num(zT)}; ends {fmt_mm(HP_CUT_GAP)} short of the swing stile (EPDM bulb).\nExterior wall seals on the EPDM against the\ncargo-door frame (50×20×3 RHS, bolted M10 @ 300).", col=C_OUT, fw="bold", fs=6)
+    leader(ax, (yB - BT, HP_LATCH_ZS[0] + HP_LATCH_H), (-275, 760), "swing-side wall carries the\n2 cam-latch STRIKE DOUBLERS\n(hidden, dashed)", col=C_OUT, fs=6)
     for bz in HP_BOX_BOLT_ZS:                                                                                # box → frame-stile bolts
         ax.add_patch(Circle((HP_BOX_BOLT_YD, bz), HP_BOX_BOLT_D, fc=C_OUT, ec=C_OUT, lw=0.6, zorder=9))
     leader(ax, (HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS[-1]), (-300, 2330),
@@ -1968,7 +1970,7 @@ def _frame_ga(mirror=False):
            f"SILL = the cage's back BOTTOM rail\n(Z{fmt_num(LT_CAGE_BOT)}–{fmt_num(LT_CAGE_BOT + CR)}; the apron base brush sweeps it)", col=C_OUT, fs=6)
 
     # ── swinging-frame members (2×2×0.120in RHS) ──
-    vbar(yL, zbS, zT, "LEFT SWING STILE\n(2×2×0.120in RHS — transport-stay\nlugs weld here, Sheet 17)", (PH * 0.78, (-260, PH * 0.86)))
+    vbar(yL, zbS, zT, "LEFT SWING STILE\n(2×2×0.120in RHS; the transport-stay\nD-rings are on the near bay beams, Sheet 17)", (PH * 0.78, (-260, PH * 0.86)))
     vbar(yR - RHS, zbS, zT)                                   # pivot-side vertical
     hbar(zTR, yL + RHS, yR - RHS)                             # top rail — butts between the two verticals
     for x0, x1 in ((yL + RHS, jL), (jR + RHS, yR - RHS)):     # corner-zone bottom rails + top beams (stile/pivot vert → jamb)
@@ -2306,13 +2308,14 @@ def sheet12():
     HN = HP_LATCH_HEAD_L - 10                                    # handle arm root, inside the head's outer face
     yc, xf = HP_LATCH_YD, HP_LATCH_FACE_X
     xt, xc = xf - HP_LATCH_TAB_T, xf - HP_LATCH_CAM_D
-    cut = PANEL_CUT_YD
+    cut, cutb = HP_STILE_YD0, HP_FIXED_BOX_YD1      # stile near face · fixed box + ply end (HP_CUT_GAP running gap, cut-seal bulb in it)
     # fixed left box (exterior flange, interior flange, strike web) + fixed ply
-    box(0, 95, FW, cut, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="///", zorder=4)
-    box(XF, 95, XP, cut, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="///", zorder=4)
-    box(0, cut - FW, XP, cut, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="///", zorder=4)
-    box(XP, 95, PANEL_CORNER_T, cut, fc="#E8DCC0", ec=C_OUT, lw=0.8, zorder=4)
-    box(XF - HP_LATCH_STRIKE_T, yc - HP_LATCH_STRIKE_IN, XF, cut - FW, fc="#8890A0", ec=C_OUT, lw=1.0, zorder=5)    # strike doubler
+    box(0, 95, FW, cutb, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="///", zorder=4)
+    box(XF, 95, XP, cutb, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="///", zorder=4)
+    box(0, cutb - FW, XP, cutb, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="///", zorder=4)
+    box(XP, 95, PANEL_CORNER_T, cutb, fc="#E8DCC0", ec=C_OUT, lw=0.8, zorder=4)
+    box(0, cutb, PANEL_CORNER_T, cut, fc=C_GASKT, ec=C_OUT, lw=0.6, zorder=4)                                     # EPDM cut-seal bulb in the gap
+    box(XF - HP_LATCH_STRIKE_T, yc - HP_LATCH_STRIKE_IN, XF, cutb - FW, fc="#8890A0", ec=C_OUT, lw=1.0, zorder=5)    # strike doubler
     sw = HP_LATCH_SLOT[0]
     box(XF - HP_LATCH_STRIKE_T, yc - sw / 2, PANEL_CORNER_T, yc + sw / 2, fc=BG, ec=C_OUT, lw=0.6, ls=(0, (2, 1.5)), zorder=6)  # slot
     # leaf stile (hollow RHS) + stand-off bar + bridge tab
@@ -2591,7 +2594,7 @@ def sheet15():
     CLR       = P_CTR - ARM_TOP                  # 60 — clearance over the arm/post tops (= P_SIDE − WALL_LEG)
     TRAY_FLR  = PROC_TRAY_FLOOR_Z_LOW            # 20 — tray floor
     TRAY_RIM  = TRAY_FLR + PROC_TRAY_RIM         # 70 — fixed tray rim TOP
-    POST_CLR  = LT_CAGE_BOT - ARM_TOP            # 15 — drum-cage bottom over the floor-leg POSTS (Z115) — GOVERNS the floor gap
+    POST_CLR  = LT_CAGE_BOT - ARM_TOP            # 15 — drum-cage bottom over the floor-leg POSTS (Z115) — sets the cage bottom
     TRAY_CLR  = LT_CAGE_BOT - TRAY_RIM           # 60 — drum-cage bottom over the fixed tray rim (Z70)
     BREAK_Z   = 480
 
@@ -2659,7 +2662,7 @@ def sheet15():
             f"DRUM CAGE lower beam — SWEPT (Z{fmt_num(LT_CAGE_BOT)}–{int(LT_BBEAM_Z1)})", ha="center", va="center",
             fontsize=6.2, fontweight="bold", color="#803030", **FONT, zorder=9)
     leader(ax, (1450, LT_CAGE_BOT), (1780, 360),
-           f"{fmt_mm(POST_CLR)} CLR — cage bottom (Z{fmt_num(LT_CAGE_BOT)}) over the\nfloor-leg POSTS (Z115) — GOVERNS the floor gap\n(clears the fixed tray rim Z70 by {fmt_mm(TRAY_CLR)})", col="#B00", fw="bold", fs=6.2)
+           f"{fmt_mm(POST_CLR)} CLR — cage bottom (Z{fmt_num(LT_CAGE_BOT)}) over the\nfloor-leg POSTS (Z115) — sets the cage bottom\n(clears the fixed tray rim Z70 by {fmt_mm(TRAY_CLR)})", col="#B00", fw="bold", fs=6.2)
 
     # ── HINGE PANEL bottom profile (stepped): center Z217, sides Z282 ──
     panel = [(0, P_SIDE), (jL, P_SIDE), (jL, P_CTR), (jR, P_CTR), (jR, P_SIDE),
@@ -2991,11 +2994,11 @@ def sheet16():
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 17  —  Transport lock (pulled off Sheet 12): the whole swung-panel stay on
 #   one focused sheet — general arrangement, the anchor section through the wall,
-#   and the stay locations. The lug + anchor plates are dimensioned on Sheet 18.
+#   and the stay locations. The D-ring + anchor plates are dimensioned on Sheet 18.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet17():
-    from tbs_constants import (LT_STAY_PLATE_T, LT_STAY_LUG_H, LT_STAY_LUG_HOLE, LT_STAY_LUG_T,
-                               LT_STAY_Z, PANEL_FLOOR_GAP, BRACE_Z_TOP)
+    from tbs_constants import (LT_STAY_PLATE_T, LT_STAY_Z, LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_H, LT_STAY_RING_W,
+                               LT_FRAME_RHS)
     fig, ax = plt.subplots(figsize=(13, 9.5))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
@@ -3005,17 +3008,17 @@ def sheet17():
     # ═══ DETAIL A — transport-lock general arrangement (one stay, swung pose) ═══
     Ax = 6
     ax.text(Ax + 100, 205, "DETAIL A — TRANSPORT-LOCK GENERAL ARRANGEMENT", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(Ax + 100, 192, "swing-panel stile lug ↔ 3/4in jaw-jaw turnbuckle ↔ near-wall anchor", ha="center", fontsize=6.3, color=C_DIM, **FONT)
+    ax.text(Ax + 100, 192, "bay-beam D-ring ↔ 3/4in hook-jaw turnbuckle ↔ near-wall anchor", ha="center", fontsize=6.3, color=C_DIM, **FONT)
     ax.add_patch(Rectangle((Ax + 6, 55), 40, 60, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=4))   # swing stile
     ax.add_patch(Rectangle((Ax + 9, 58), 34, 54, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
-    leader(ax, (Ax + 20, 112), (Ax + 6, 152), "swing-panel LEFT stile\n(2×2×0.120 RHS)", col=C_OUT, fs=6, ha="left")
-    ax.add_patch(Rectangle((Ax + 46, 78), 42, 14, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=5))               # panel lug
-    ax.add_patch(Circle((Ax + 80, 85), 6, fc=BG, ec=C_OUT, lw=1.3, zorder=6))
-    leader(ax, (Ax + 70, 85), (Ax + 58, 134), "panel-side lug\n(Sheet 18 Detail B)", col=C_OUT, fs=6)
+    leader(ax, (Ax + 20, 112), (Ax + 6, 152), "near bay beam\n(2×2 RHS, top + bottom)", col=C_OUT, fs=6, ha="left")
+    ax.add_patch(Rectangle((Ax + 46, 80), 6, 10, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=5))                # D-ring weld base
+    ax.add_patch(Arc((Ax + 52, 85), 52, 22, theta1=-90, theta2=90, color=C_OUT, lw=2.2, zorder=6))        # D-ring pulled out along the stay
+    leader(ax, (Ax + 70, 95), (Ax + 62, 162), "weld-on D-ring 3028T31\n(Sheet 18 Detail B)", col=C_OUT, fs=6)
     ax.add_patch(Rectangle((Ax + 94, 81), 20, 8, fc="#9AA0A6", ec=C_OUT, lw=1.0, zorder=6))              # jaw + rod
     ax.add_patch(Rectangle((Ax + 114, 78), 26, 14, fc="#8A8F98", ec=C_OUT, lw=1.1, zorder=7))            # barrel
     ax.add_patch(Rectangle((Ax + 140, 81), 26, 8, fc="#9AA0A6", ec=C_OUT, lw=1.0, zorder=6))             # rod + eye
-    leader(ax, (Ax + 127, 92), (Ax + 122, 134), "3/4in jaw-jaw turnbuckle\n(2996T533 + 3001T514/714)", col=C_DIM, fs=6)
+    leader(ax, (Ax + 127, 92), (Ax + 130, 134), "3/4in hook-jaw\nturnbuckle (2996T533)", col=C_DIM, fs=6)
     ax.add_patch(Circle((Ax + 172, 85), 6, fc=BG, ec=C_OUT, lw=1.3, zorder=6))                           # wall eye
     ax.add_patch(Rectangle((Ax + 176, 55), 8, 60, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))               # interior plate
     ax.add_patch(Rectangle((Ax + 184, 58), 6, 54, fc=C_STEEL, ec=C_OUT, lw=0.9, hatch="////", zorder=4))  # wall
@@ -3037,43 +3040,30 @@ def sheet17():
     leader(ax, (px + 18, syd + 30), (px + 65, syd + 30), f"2× {fmt_mm(LT_STAY_PLATE_T)}\nA36 plate", col=C_OUT, fs=6)
     leader(ax, (px + 60, syd + 10), (px + 88, syd + 24), "welded stay EYE + turnbuckle rod\n(NOT a clamp bolt)", col=C_OUT, fs=5.6, ha="left")
 
-    # ═══ DETAIL B — STAY LOCATIONS (swing-stile elevation · heights from the floor) ═══
+    # ═══ DETAIL B — STAY LOCATIONS (near bay beams, exterior elevation · heights from the floor) ═══
     Dx = 250
     ax.text(Dx + 40, 205, "DETAIL B — STAY LOCATIONS", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(Dx + 40, 192, "swing-stile elevation · lug offsets from the end rails", ha="center", fontsize=6.3, color=C_DIM, **FONT)
-    _dsc = 139.0 / BRACE_Z_TOP              # Z(mm) → sheet units; header 2244 → ~139 units (top ≈ y165, clears the title)
+    ax.text(Dx + 40, 192, f"exterior face of the near bay beams · D-ring base CL at Yd{fmt_num(LT_STAY_RING_YD)}", ha="center", fontsize=6.3, color=C_DIM, **FONT)
+    _dsc = 139.0 / PANEL_Z_TOP                # Z(mm) → sheet units
     def _dz(z):
-        return 26 + z * _dsc               # floor Z0 → y26
-    stx, stw = Dx + 50, 12                  # swing-stile left x + width (units)
-    ax.plot([stx - 44, stx + 24], [_dz(0), _dz(0)], color=C_OUT, lw=1.3, zorder=3)       # floor line
-    ax.text(stx + 26, _dz(0), "FLOOR (Z0)", fontsize=5.6, color=C_DIM, va="center", ha="left", **FONT)
-    ax.add_patch(Rectangle((stx, _dz(PANEL_FLOOR_GAP)), stw, _dz(BRACE_Z_TOP) - _dz(PANEL_FLOOR_GAP),
-                           fc=C_STEEL, ec=C_OUT, lw=1.3, hatch="///", zorder=4))          # swing stile (to header Z2244)
-    # end rails (the beams the lugs are dimensioned FROM) — bottom rail at the stile base, top header at its top
-    _railh = 6
-    for _zb, _lbl, _va in ((PANEL_FLOOR_GAP, "BOTTOM RAIL", "top"), (BRACE_Z_TOP, "TOP HEADER", "bottom")):
-        ax.add_patch(Rectangle((stx - 26, _dz(_zb) - _railh / 2), stw + 26, _railh, fc=C_STEEL, ec=C_OUT, lw=1.1, hatch="///", zorder=4.6))
-        if _va == "top":
-            ax.text(stx + stw + 4, _dz(_zb), _lbl, fontsize=5.4, color=C_DIM, va="center", ha="left", **FONT)
-        else:
-            ax.text(stx - 26, _dz(_zb) + _railh / 2 + 1.5, _lbl, fontsize=5.4, color=C_DIM, va="bottom", ha="left", **FONT)
-    _lh = LT_STAY_LUG_H * _dsc              # lug height TO SCALE — sits within the stile (60mm @ Z2210 tops out below the Z2244 header)
-    for z in LT_STAY_Z:                     # the two stay lugs (one at each height)
-        ax.add_patch(Rectangle((stx + stw, _dz(z) - _lh / 2), 12, _lh, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=5))
-        ax.add_patch(Circle((stx + stw + 7, _dz(z)), min(2.2, _lh * 0.42), fc=BG, ec=C_OUT, lw=0.9, zorder=6))
-    # lug positions dimensioned from the RAIL they weld near: bottom lug UP off the bottom rail, top lug DOWN off the header
-    draw_dim_v(ax, stx - 30, _dz(PANEL_FLOOR_GAP), _dz(LT_STAY_Z[0]), f"{fmt_mm(LT_STAY_Z[0] - PANEL_FLOOR_GAP)}", fs=6, offset=7, right=False)
-    draw_dim_v(ax, stx - 30, _dz(LT_STAY_Z[1]), _dz(BRACE_Z_TOP), f"{fmt_mm(BRACE_Z_TOP - LT_STAY_Z[1])}", fs=6, offset=7, right=False)
-    _midz = (_dz(LT_STAY_Z[0]) + _dz(LT_STAY_Z[1])) / 2
-    leader(ax, (stx + stw / 2, _midz), (stx + stw + 32, _midz), "swing stile\n(2×2×0.120 RHS)", col=C_OUT, fs=6, ha="left")
-    leader(ax, (stx + stw + 7, _dz(LT_STAY_Z[1])), (stx + stw + 44, _dz(LT_STAY_Z[1]) - 8), "stay lug ×2\n(Sheet 18 Detail B)", col=C_OUT, fs=6, ha="left")
+        return 26 + z * _dsc                 # floor Z0 → y26
+    stx, stw = Dx + 50, 60                    # beam stub left x + length (units)
+    ax.plot([stx - 44, stx + stw + 24], [_dz(0), _dz(0)], color=C_OUT, lw=1.3, zorder=3)       # floor line
+    ax.text(stx + stw + 26, _dz(0), "FLOOR (Z0)", fontsize=5.6, color=C_DIM, va="center", ha="left", **FONT)
+    _bh = LT_FRAME_RHS * _dsc
+    for z, lbl in zip(LT_STAY_Z, ("near bay BOTTOM beam", "near bay TOP beam")):
+        ax.add_patch(Rectangle((stx, _dz(z) - _bh / 2), stw, _bh, fc=C_STEEL, ec=C_OUT, lw=1.1, hatch="///", zorder=4))
+        ax.add_patch(Rectangle((stx + stw / 2 - 4, _dz(z) - _bh / 2 - LT_STAY_RING_H * _dsc), 8, LT_STAY_RING_H * _dsc, fc="none", ec=C_OUT, lw=1.3, zorder=5))   # folded ring
+        ax.text(stx + stw + 4, _dz(z), lbl, fontsize=5.4, color=C_DIM, va="center", ha="left", **FONT)
+        draw_dim_v(ax, stx - 30 + (z > LT_STAY_Z[0]) * 14, _dz(0), _dz(z), f"{fmt_mm(z)}", fs=6, offset=7, right=False)
+    leader(ax, (stx + stw / 2, _dz(LT_STAY_Z[1]) - _bh / 2 - LT_STAY_RING_H * _dsc), (stx + stw + 30, _dz(LT_STAY_Z[1]) - 28), "D-ring ×2, folded flat\ndown (Sheet 18 Detail B)", col=C_OUT, fs=6, ha="left")
 
     draw_notes(ax, [
         "TRANSPORT LOCK — SPEC:",
-        f"1. Two stays (top Z{LT_STAY_Z[1]}, bottom Z{LT_STAY_Z[0]} AFF — located in Detail B), each a couple: swing-stile lug ↔ 3/4in jaw-jaw turnbuckle ↔ near-wall anchor.",
-        f"2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with 3001T514 (RH) + 3001T714 (LH) jaw ends in place of its stub studs, 2995T902 jam nuts; both jaws pin (5/8in) through the {fmt_dia(LT_STAY_LUG_HOLE)} holes in the panel lug (pin horizontal) and the wall-anchor eye (pin vertical), 1/4in spacer washers each side of the {fmt_mm(LT_STAY_LUG_T)} lug and the 3/8in eye. Spans ~27–39in pin to pin (the stay is ~35in).",
-        "3. Panel receiver lug, near-wall anchor plates + stay eye, through-bolts + crush sleeves: SHEET 18.",
-        "4. ENGAGE the stays only after the panel is swung + latched at the transport angle; RELEASE both before swinging back.",
+        f"1. Two stays (ring Z{fmt_num(LT_STAY_Z[1])} + Z{fmt_num(LT_STAY_Z[0])} on the near bay top / bottom beam centers; wall anchors Z{LT_STAY_ANCHOR_Z[1]} / Z{LT_STAY_ANCHOR_Z[0]}), each: weld-on D-ring ↔ 3/4in hook-jaw turnbuckle ↔ near-wall anchor eye.",
+        "2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with a 3022T875 316 SS HOOK end (RH) at the panel ring and a 3001T714 LH jaw end at the wall eye (5/8in pin, spacer washers), 2995T902 jam nuts. The ring self-aligns to the stay line.",
+        "3. D-ring weld detail, near-wall anchor plates + stay eye, through-bolts + crush sleeves: SHEET 18.",
+        "4. ENGAGE the stays only after the panel is swung + latched at the transport angle (hook onto the ring); RELEASE both before swinging back.",
     ], 15, -52, spacing=9, fs=6.4, title_fs=7.2, color=C_OUT, title_color=C_OUT, width=440, wrap=150, border_color=C_DIM, font=FONT)
 
     title_block(ax, "SHEET 17 OF 18",
@@ -3090,14 +3080,14 @@ def sheet17():
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 18  —  Pivot + transport-lock plates: the three flat steel parts drawn as
 #   single-part blueprints at true mm. A: pivot floor mount plate (plan).
-#   B: transport-stay receiver lug (side + edge view). C: near-wall anchor plate.
+#   B: transport-stay D-ring on a bay beam (face view + section). C: near-wall anchor plate.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet18():
     from tbs_constants import (PIVOT_PLATE_W, PIVOT_PLATE_D, PIVOT_PLATE_T, PIVOT_PLATE_BOLT_DX,
                                PIVOT_PLATE_BOLT_DY, FLOOR_SUBPLATE_WALL_GAP,
                                LT_STAY_PLATE_HW, LT_STAY_PLATE_T, LT_STAY_BOLT_OFF,
-                               LT_STAY_BOLT_D, LT_STAY_LUG_T, LT_STAY_LUG_PROJ,
-                               LT_STAY_LUG_H, LT_STAY_LUG_HOLE, LT_STAY_LUG_EDGE, LT_STAY_LUG_SKEW,
+                               LT_STAY_BOLT_D, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD,
+                               LT_STAY_RING_W, LT_STAY_RING_H, LT_STAY_RING_WLL_KN, LT_STAY_RING_YD,
                                LT_STAY_BOLT_L, LT_STAY_SLEEVE_OD, LT_STAY_SLEEVE_ID, WALL_SLEEVE_L,
                                LT_STAY_EYE_T, LT_STAY_EYE_W, LT_STAY_EYE_HOLE, LT_STAY_EYE_PIN,
                                LT_STAY_EYE_TIP, LT_STAY_EYE_L, LT_STAY_EYE_WELD)
@@ -3145,52 +3135,34 @@ def sheet18():
     leader(ax, (ax0 + hw, ay0 + hd + FLOOR_SUBPLATE_WALL_GAP / 2), (ax0 + hw + 60, ay0 + hd + 30),
            f"{fmt_mm(FLOOR_SUBPLATE_WALL_GAP)} to the wall", col=C_OUT, fs=6.2, ha="left")
 
-    # ═══ DETAIL B — transport-stay receiver lug (side view on the stile + edge view) ═══
-    lp, lh, lt = LT_STAY_LUG_PROJ, LT_STAY_LUG_H, LT_STAY_LUG_T
-    sx0, sw, sh = 440, BRACE_RHS, 100                         # stile section (context, cut)
-    sz0 = 30
-    ax.text(sx0 + 70, 205, "DETAIL B — TRANSPORT-STAY RECEIVER LUG", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(sx0 + 70, 192, f"{lp}×{fmt_num(lh)}×{fmt_mm(lt)} steel plate · 2 REQ · welded to the left swing stile", ha="center", fontsize=6.3, color=C_DIM, **FONT)
-    ax.add_patch(Rectangle((sx0, sz0), sw, sh, fc="none", ec=C_OUT, lw=1.0, hatch="///", zorder=4))
-    ax.add_patch(Rectangle((sx0 + 3, sz0 + 3), sw - 6, sh - 6, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
-    leader(ax, (sx0, sz0 + 20), (sx0 - 8, sz0 - 22), "2×2×0.120in\nRHS stile", col=C_DIM, fs=6, ha="right")
-    lug_x, lug_z = sx0 + sw, sz0 + (sh - lh) / 2
-    ax.add_patch(Rectangle((lug_x, lug_z), lp, lh, **ln))
-    hcx, hcz = lug_x + lp - LT_STAY_LUG_EDGE, lug_z + lh / 2
-    ax.add_patch(Circle((hcx, hcz), LT_STAY_LUG_HOLE / 2, fc=BG, ec=C_OUT, lw=1.3, zorder=6))
-    ax.plot([hcx - 14, hcx + 14], [hcz, hcz], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
-    ax.plot([hcx, hcx], [hcz - 14, hcz + 14], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
-    ax.add_patch(Polygon([(lug_x, lug_z), (lug_x + 6, lug_z), (lug_x, lug_z + 6)], closed=True, fc=C_OUT, ec="none", zorder=7))
-    ax.add_patch(Polygon([(lug_x, lug_z + lh), (lug_x + 6, lug_z + lh), (lug_x, lug_z + lh - 6)], closed=True, fc=C_OUT, ec="none", zorder=7))
-    draw_dim_h(ax, lug_x, lug_x + lp, lug_z - 18, f"{fmt_mm(lp)}", fs=6.2, offset=8, above=False, font=FONT)
-    draw_dim_h(ax, hcx, lug_x + lp, lug_z + lh + 14, f"{fmt_mm(LT_STAY_LUG_EDGE)}", fs=6.0, offset=7, font=FONT)
-    draw_dim_v(ax, lug_x + lp + 14, lug_z, hcz, f"{lh // 2}mm", fs=6.0, offset=7, right=True, font=FONT)
-    draw_dim_v(ax, lug_x + lp + 14, hcz, lug_z + lh, f"{lh // 2}mm", fs=6.0, offset=7, right=True, font=FONT)
-    draw_dim_v(ax, lug_x + lp + 50, lug_z, lug_z + lh, f"{fmt_mm(lh)}", fs=6.2, offset=8, right=True, font=FONT)
-    leader(ax, (hcx - LT_STAY_LUG_HOLE / 2 * 0.7, hcz + LT_STAY_LUG_HOLE / 2 * 0.7), (lug_x + lp + 44, lug_z + lh + 60),
-           f"{fmt_dia(LT_STAY_LUG_HOLE)} THRU (5/8in jaw pin)", col=C_OUT, fs=6.2, ha="center")
-    leader(ax, (lug_x + 3, lug_z + lh - 3), (lug_x - 14, lug_z + lh + 42), "6mm fillet weld,\nall round to the stile", col=C_OUT, fs=6.2, ha="right")
-    # edge view (looking down the stile): lug thickness + the skew that lays it in the stay line
-    ez = -70
-    ax.text(sx0 + 70, ez + 46, "EDGE VIEW (from above)", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
-    ax.add_patch(Rectangle((sx0, ez - sw / 2), sw, sw, fc="none", ec=C_OUT, lw=1.0, hatch="///", zorder=4))
-    ax.add_patch(Rectangle((sx0 + 3, ez - sw / 2 + 3), sw - 6, sw - 6, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
-    _sk = math.radians(LT_STAY_LUG_SKEW)
-    dx_, dy_, nx_, ny_ = math.cos(_sk), -math.sin(_sk), math.sin(_sk), math.cos(_sk)
-    _root = [(lug_x, ez + k * (lt / 2) / math.cos(_sk)) for k in (1, -1)]          # root cut to the stile face
-    _tip = [(lug_x + dx_ * lp + k * nx_ * lt / 2, ez + dy_ * lp + k * ny_ * lt / 2) for k in (-1, 1)]
-    ax.add_patch(Polygon([_root[1], _tip[0], _tip[1], _root[0]], closed=True, **ln))
-    _hx, _hy = lug_x + dx_ * (lp - LT_STAY_LUG_EDGE), ez + dy_ * (lp - LT_STAY_LUG_EDGE)
-    ax.plot([_hx - nx_ * (lt / 2 + 6), _hx + nx_ * (lt / 2 + 6)], [_hy - ny_ * (lt / 2 + 6), _hy + ny_ * (lt / 2 + 6)],
-            color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
-    ax.plot([lug_x, lug_x + lp + 10], [ez, ez], color=C_DIM, lw=0.5, ls=(0, (4, 3)), zorder=3)          # face normal
-    ax.plot([lug_x, lug_x + dx_ * (lp + 18)], [ez, ez + dy_ * (lp + 18)], color=C_DIM, lw=0.5, ls=(0, (4, 3)), zorder=3)
-    ax.add_patch(Arc((lug_x, ez), 2 * (lp + 4), 2 * (lp + 4), theta1=-LT_STAY_LUG_SKEW, theta2=0, color=C_DIM, lw=0.6, zorder=6))
-    ax.text(lug_x + (lp + 9) * math.cos(_sk / 2), ez - (lp + 9) * math.sin(_sk / 2), f"{LT_STAY_LUG_SKEW}°",
-            ha="left", va="center", fontsize=6.2, color=C_DIM, **FONT)
-    leader(ax, (_tip[1][0] - 6 * dx_, _tip[1][1] - 6 * dy_), (lug_x + lp + 34, ez + 26), f"{fmt_mm(lt)} THK", col=C_OUT, fs=6.2, ha="left")
-    ax.text(lug_x + dx_ * (lp + 20), ez + dy_ * (lp + 20) - 6, "stay line\n(toward the near wall)", ha="center", va="top", fontsize=5.8, color=C_DIM, **FONT)
-    ax.text(sx0 + sw / 2, ez - sw / 2 - 12, "stile", ha="center", fontsize=5.8, color=C_DIM, **FONT)
+    # ═══ DETAIL B — transport-stay D-ring on a near bay beam (face view + section), McMaster 3028T31 ═══
+    rb, rbw, rr, rw, rh = LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD, LT_STAY_RING_W, LT_STAY_RING_H
+    bx0, bz0, bl = 445, 92, 3 * rb                            # beam face view: left x, bottom z, drawn length
+    ax.text(bx0 + 100, 205, "DETAIL B — TRANSPORT-STAY D-RING (3028T31)", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(bx0 + 100, 192, f"weld-on ring, WLL {LT_STAY_RING_WLL_KN:g} kN · 2 REQ · on the exterior face of the near bay top + bottom beams", ha="center", fontsize=6.3, color=C_DIM, **FONT)
+    ax.text(bx0 + bl / 2, bz0 + BRACE_RHS + 30, "FACE VIEW (exterior, ring folded down)", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
+    ax.add_patch(Rectangle((bx0, bz0), bl, BRACE_RHS, fc="none", ec=C_OUT, lw=1.0, hatch="///", zorder=4))      # beam face
+    cxr, czr = bx0 + bl / 2, bz0 + BRACE_RHS / 2
+    ax.add_patch(Rectangle((cxr - rb / 2, czr - rbw / 2), rb, rbw, **ln))                                       # weld base
+    ax.add_patch(Rectangle((cxr - rw / 2, czr - rh), rw, rr, **ln))                                             # ring far rod
+    for sx in (cxr - rw / 2, cxr + rw / 2 - rr):
+        ax.add_patch(Rectangle((sx, czr - rh), rr, rh - rbw / 2, **ln))                                         # ring legs
+    ax.plot([cxr, cxr], [czr - rh - 10, czr + rbw / 2 + 10], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
+    draw_dim_h(ax, cxr - rb / 2, cxr + rb / 2, bz0 + BRACE_RHS + 10, fmt_mm(rb), fs=6.0, offset=6, font=FONT)
+    draw_dim_h(ax, cxr - rw / 2, cxr + rw / 2, czr - rh - 16, fmt_mm(rw), fs=6.0, offset=6, above=False, font=FONT)
+    draw_dim_v(ax, cxr + rw / 2 + 12, czr - rh, czr, fmt_mm(rh), fs=6.0, offset=6, right=True, font=FONT)
+    draw_dim_v(ax, bx0 - 10, bz0, bz0 + BRACE_RHS, fmt_mm(BRACE_RHS), fs=6.0, offset=6, right=False, font=FONT)
+    leader(ax, (cxr + rb / 2 - 2, czr + rbw / 2 - 2), (cxr + rw / 2 + 30, czr + 6), "3mm fillet all round the base\n(= the wall; base along the beam)", col=C_OUT, fs=6.0, ha="left")
+    leader(ax, (cxr - rw / 2 + rr / 2, czr - rh / 2), (bx0 + 6, czr - rh - 44), f"{fmt_dia(rr)} rod ring — gravity folds it flat down;\nthe hook end pulls it out along the stay", col=C_OUT, fs=6.0, ha="left")
+    # section (X–Z): beam + base on the exterior face, ring pulled out horizontally toward the stay (transport)
+    sx0, sz0 = bx0 + 90, -95
+    ax.text(sx0 + 40, sz0 + BRACE_RHS + 18, "SECTION (transport: ring pulled out)", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
+    ax.add_patch(Rectangle((sx0, sz0), BRACE_RHS, BRACE_RHS, fc="none", ec=C_OUT, lw=1.0, hatch="///", zorder=4))
+    ax.add_patch(Rectangle((sx0 + 3, sz0 + 3), BRACE_RHS - 6, BRACE_RHS - 6, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
+    ax.add_patch(Rectangle((sx0 - rr, sz0 + BRACE_RHS / 2 - rbw / 2), rr, rbw, **ln))                           # base on the face
+    ax.add_patch(Rectangle((sx0 - rh, sz0 + BRACE_RHS / 2 - rr / 2), rh - rr, rr, fc="none", ec=C_OUT, lw=1.0, ls=(0, (4, 2)), zorder=6))   # ring, pulled out
+    ax.text(sx0 - rh / 2, sz0 + BRACE_RHS / 2 + 10, "← hook + stay", ha="center", va="bottom", fontsize=5.8, color=C_DIM, **FONT)
+    ax.text(sx0 + BRACE_RHS / 2, sz0 - 10, "near bay beam\n2×2×0.120 RHS", ha="center", va="top", fontsize=5.8, color=C_DIM, **FONT)
 
     # ═══ DETAIL C — near-wall anchor plate (front view + edge view) ═══
     hp, bo, br = LT_STAY_PLATE_HW, LT_STAY_BOLT_OFF, LT_STAY_BOLT_D / 2
@@ -3274,14 +3246,14 @@ def sheet18():
         "PLATE NOTES:",
         "1. Material A36 mild steel (Detail D: 304 stainless); break all edges; prime + matte-black paint after welding.",
         f"2. Detail A: post fillet-welded all round, centered on the plate; 4× M12 Gr.8.8 down into the tapped bosses on the left floor-anchor sub-plate (Walkway Report §5.2). The post axis is {fmt_mm(C_WID - PIVOT_YD)} off the far wall, so the plate is rectangular. The roof mount plate (Sheet 10) bolts to the roof rail.",
-        f"3. Detail B: {fmt_mm(lt)} steel eye lug, {fmt_dia(LT_STAY_LUG_HOLE)} pin hole for the 3/4in jaw-jaw turnbuckle (5/8in pin), turned {LT_STAY_LUG_SKEW}° off the stile face normal toward the near wall so it lies in the stay line in the transport pose (root cut to the face angle; the acute side stays above the 60° fillet limit), 6mm fillet weld all round to the left 2×2×0.120in RHS stile at the two stay heights (Sheet 17 Detail B). Side view is the lug's true shape.",
+        f"3. Detail B: McMaster 3028T31 weld-on D-ring (2in × 15/16in base, {fmt_dia(LT_STAY_RING_ROD)} rod, WLL {LT_STAY_RING_WLL_KN:g} kN), base horizontal along the near bay beam at Yd{fmt_num(LT_STAY_RING_YD)} on its exterior face (HDPE skin cut out around the base), 3mm fillet all round (= the 0.120in wall); the ring folds flat down by gravity and the turnbuckle hook end (3022T875) pulls it out along the stay.",
         f"4. Detail C: plate pair clamps the near wall with 4× M16×{LT_STAY_BOLT_L} Gr.8.8, 225 N·m. Each bolt carries a CRUSH SLEEVE ({fmt_in(LT_STAY_SLEEVE_OD)} OD × {fmt_in((LT_STAY_SLEEVE_OD - LT_STAY_SLEEVE_ID) / 2)} wall DOM, L≈{fmt_mm(WALL_SLEEVE_L)}, cut to the measured corrugation hollow) so the preload cannot fold the single wall sheet. The stay eye (Detail D) welds to the inside plate at its center.",
         f"5. Detail D: {fmt_stock(LT_STAY_EYE_T)} 304 eye, profiled; {fmt_mm(LT_STAY_EYE_WELD)} fillet all round its root onto the inside plate center (ER309L, 304 to A36), standing HORIZONTAL so the 5/8in jaw pin is vertical and the stay's few-degree plan angle swings free. Two 1/4in spacer washers fill the 0.938in jaw. Checked to AISC 360-16 §D5/§J7 (304 annealed, Fy 205 / Fu 515 MPa): pin bearing 56 kN governs (tension rupture 172 kN, shear rupture 185 kN, root weld 163 kN) — SF 37 with the whole 1.5 kN transport load on one stay (an evenly tensioned pair shares it, 0.74 kN each), and its ASD allowable (28 kN) exceeds the 23 kN turnbuckle rating (hingepanel report §5.2).",
     ], 40, -290, spacing=11, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=1000, wrap=190, border_color=C_DIM, font=FONT)
 
     title_block(ax, "SHEET 18 OF 18",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
-                subtitle="PIVOT + TRANSPORT-LOCK PLATES — FLOOR MOUNT PLATE · RECEIVER LUG · NEAR-WALL ANCHOR · STAY EYE",
+                subtitle="PIVOT + TRANSPORT-LOCK PLATES — FLOOR MOUNT PLATE · STAY D-RING · NEAR-WALL ANCHOR · STAY EYE",
                 scale_note="TRUE mm · DETAILS AT ONE SCALE · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet18.png"), dpi=DIAGRAM_DPI,

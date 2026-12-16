@@ -39,7 +39,7 @@ import tbs_draw as draw                          # shared drawing/material primi
 # metal-cap / rim-angle constants imported directly (ov re-exports the rest); keeps this
 # model self-contained so a lighttrap re-send doesn't force an edit to the plumbing-bearing
 # generate_sketchup_model.py (which would trip the interference-report gate).
-from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_BRG_STANDOFF, LT_BEAM_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, LOUVRE_CUT_W, LOUVRE_CUT_H
+from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, LOUVRE_CUT_W, LOUVRE_CUT_H
 
 # ── pull in shared helpers + constants ───────────────────────────────────────
 ruby_box, ruby_cylinder = draw.ruby_box, draw.ruby_cylinder
@@ -51,9 +51,11 @@ PANEL_CORNER_T = ov.PANEL_CORNER_T            # corner-zone thickness (report §
 PANEL_FLOOR_GAP = ov.PANEL_FLOOR_GAP          # 217 — center-zone leaf-bottom (= tbs_constants, via ov)
 from tbs_constants import PANEL_FLOOR_GAP_SIDE, FLOOR_PLATE_T
 from tbs_constants import (LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_BRG_BORE, LT_BRG_W, LT_STUB_FLANGE_OD,
-                           LT_STUB_FLANGE_T, LT_STUB_TOP_CLR, LT_RETAINER_OD, LT_RETAINER_T)
+                           LT_STUB_FLANGE_T, LT_RETAINER_OD, LT_RETAINER_T, LT_DRUM_Z_BOT, LT_TBEAM_Z0,
+                           LT_UBRG_ZC, LT_TOPRING_Z0, LT_TOPRING_H, LT_COLLAR_Z0, LT_COLLAR_H, LT_HUB_RUN_GAP,
+                           LT_STUB_SHAFT_L, LT_STUB_BOT_L)
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T
-from tbs_constants import PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CUT_YD, PANEL_FAN_BAND_Z   # panel_pivot (Phase 1)
+from tbs_constants import PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_FAN_BAND_Z   # panel_pivot (Phase 1)
 from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T
 from tbs_constants import (HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z,
                            HP_PULL_HANDLE_L, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_STANDOFF, HP_PULL_HANDLE_POST_IN,
@@ -69,7 +71,9 @@ from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W
                            HP_TOP_BRUSH_DROP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W,
                            DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L,
                            HP_BOX_NUT_H, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_TOP_BRUSH_FLANGE_W, HP_TOP_BRUSH_FLANGE_T,
-                           HP_TOP_BRUSH_CHAN_W, HP_TOP_BRUSH_HOLDER_H, HP_TOP_BRUSH_XC)
+                           HP_TOP_BRUSH_CHAN_W, HP_TOP_BRUSH_HOLDER_H, HP_TOP_BRUSH_XC, HP_STILE_CL_YD, HP_FIXED_BOX_YD1,
+                           LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD,
+                           LT_STAY_RING_W, LT_STAY_RING_H)
 
 # Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
 # outside the door frame). Each leaf is built in LOCAL coords with its origin at
@@ -132,7 +136,7 @@ CUT = ov.PANEL_CUT_YD                              # 180 — fixed-left / swing 
 FAR0 = ov.FAR_STRIP_YD0                            # 2287 — fixed-far strip start (= pivot)
 WALL_FAR = 2000                                    # context far extent — reaches the stay wall anchor
 from tbs_constants import LT_STAY_Z as STAY_Z      # (bottom, top) transport-stay heights — single-sourced
-LOCK_BOLT = (20, CUT + 25)                         # stay hook on the swinging frame's LEFT
+LOCK_BOLT = (20, HP_STILE_CL_YD)                   # the swinging frame's LEFT (free-edge) stile CL — sets the wall-anchor X
 # perimeter 50×50 RHS STILE (Yd≈205, centred on the stile at the swing cut) — STEEL load
 # path, not the 1/8″-HDPE skin. Relocated from the mid-corner (Yd350, which the rev11 plastic
 # skin left unbacked above the Z1225 ply band); the stile is also the farthest point from
@@ -434,9 +438,9 @@ def drum_housing(cx, cy):
     bearings live with the axle beams in drum_frame() (they carry the drum, not the
     housing skin)."""
     H, ZB, od = DRUM_H, PANEL_Z_BOT, OPENING_DEG
-    HZB, HZT = LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP   # skin main span (180..2167 — the beam INNER faces)
+    HZB, HZT = LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP   # skin main span (180..2184 — the beam INNER faces)
     HH = HZT - HZB
-    BEAM_TOP, BEAM_BOT = LT_CAGE_TOP, LT_CAGE_BOT   # 2217, 140 — beam OUTER faces; skin + channels + strips extend to here
+    BEAM_TOP, BEAM_BOT = LT_CAGE_TOP, LT_CAGE_BOT   # 2234, 140 — beam OUTER faces; skin + channels + strips extend to here
     CY0, CY1 = ov.DRUM_CAGE_YD_L, ov.DRUM_CAGE_YD_R  # cage rail Yd span (700..1662) — the strips reach these rails
     parts = []
     # Fixed HOUSING — two solid arcs leaving two od=80° openings (exterior 180° +
@@ -479,13 +483,13 @@ def drum_housing(cx, cy):
     # DRUM-END LIGHT SEALS — black closed-cell foam bands bonded to the housing bore at the drum's
     # top and bottom, wiped by the drum OD; they close the ends of the running gap. One band per
     # 100° housing arc (the openings carry none), modeled compressed to the gap.
-    for zs in (PANEL_Z_BOT, DRUM_H - LT_END_SEAL_W):
+    for zs in (LT_DRUM_Z_BOT, DRUM_H - LT_END_SEAL_W):
         for ac in (90, 270):
             parts.append(draw.ruby_arc_wall("LT Drum-end light seal (foam)", cx, cy, HOUSING_R - HOUSING_T,
                                           LT_RUN_GAP, LT_END_SEAL_W, gap_center_deg=(ac + 180) % 360,
                                           gap_deg=360 - (180 - od), color="#1A1A1A", z0=zs))
     # SKIN EXTENSION (2026-09-08) — extend the fixed skin from the beam INNER faces out to
-    # their OUTER faces to close the top/bottom gap: top HZT(2167)→top-beam-top(2217),
+    # their OUTER faces to close the top/bottom gap: top HZT(2184)→top-beam-top(2234),
     # bottom HZB(180)→bottom-beam-bottom(140). The two central axle beams pass through the skin at 90° + 270° (mid-arc) so
     # the extension is NOTCHED there (~4° half-angle) — the notch shows on the 2D cut sheet.
     NOTCH = LT_BEAM_NOTCH_DEG
@@ -553,7 +557,7 @@ def drum_rotor(cx=0, cy=0):
     revolves it (the revolving-door action). Pass (0,0) for the DC sub-component
     (origin on the drum axis); drum() passes the absolute drum center for the
     static overview build. Shown at the ENTER position (opening at exterior 180°)."""
-    H, ZB, od = DRUM_H, PANEL_Z_BOT, OPENING_DEG
+    H, ZB, od = DRUM_H, LT_DRUM_Z_BOT, OPENING_DEG   # drum Z derives from the cage + hub stacks (2112.5 / 244.5)
     parts = []
     parts.append(draw.ruby_arc_wall("LT Drum C-shell", cx, cy, DRUM_OR, DRUM_T, H - ZB,
                                   gap_center_deg=180, gap_deg=od,
@@ -584,21 +588,22 @@ def drum_rotor(cx=0, cy=0):
               (dRo, 0), (dRi, 0), (dRi, dLG), (dRi - dCT, dLG)]
         pts = [(cx + R * cr - sgn * Sc * sr, cy + R * sr + sgn * Sc * cr) for R, Sc in uv]
         parts.append(draw.ruby_prism(f"LT Drum edge channel ({e:.0f}deg)", pts, ZB, H - ZB, color=C_ALUM))
-    # Top stub shaft — Ø75, rises from the cap up through the upper bearing (H+30..H+55) to just
-    # under the top axle beam; the drum HANGS from it (end-retainer at the top, 2D Sheet 10/11).
-    parts.append(ruby_cylinder("LT Drum top shaft", cx, cy, H, LT_BRG_BORE / 2, LT_BEAM_STANDOFF - LT_STUB_TOP_CLR,
+    # Ø116 steel stub-shaft FLANGE at each cap — TURNED INTEGRAL with the stub (one part, no weld), bolted to the cap (6×M8 CSK), NESTED
+    # in the ring/collar bore with a 5mm running gap to the bearing face (2D Sheets 5/6).
+    FT, FG = LT_STUB_FLANGE_T, LT_HUB_RUN_GAP
+    parts.append(ruby_cylinder("LT Drum top stub flange (Ø116)", cx, cy, H, LT_STUB_FLANGE_OD / 2, FT, color=C_STEEL, axis="z"))
+    parts.append(ruby_cylinder("LT Drum bottom stub flange (Ø116)", cx, cy, ZB - FT, LT_STUB_FLANGE_OD / 2, FT, color=C_STEEL, axis="z"))
+    # Top stub shaft — Ø75, from the flange up through the upper bearing, faced FLUSH with the inner-race
+    # top; the drum HANGS from it via the end-retainer plate.
+    parts.append(ruby_cylinder("LT Drum top shaft", cx, cy, H + FT, LT_BRG_BORE / 2, LT_STUB_SHAFT_L,
                                color=C_STEEL, axis="z"))
-    # Bottom stub shaft — SHORT (Ø75), drops from the bottom cap into the lower (floating) bearing
-    # (ZB-25..ZB); it only locates, carries no hang (2D LOWER hub).
-    parts.append(ruby_cylinder("LT Drum bottom stub", cx, cy, LT_LBRG_Z0, LT_BRG_BORE / 2, 33,
+    # Bottom stub shaft — SHORT, from the flange down through the lower (floating) bearing, past its
+    # outer circlip; it only locates, carries no hang (2D LOWER hub).
+    parts.append(ruby_cylinder("LT Drum bottom stub", cx, cy, ZB - FT - LT_STUB_BOT_L, LT_BRG_BORE / 2, LT_STUB_BOT_L,
                                color=C_STEEL, axis="z"))
-    # Ø160 steel stub-shaft FLANGE at each cap — welded to the stub, bolted to the cap (4×M10 on Ø120
-    # PCD); carries the stub into the cap (2D Sheet 5/6). Top flange above the top cap; bottom below.
-    parts.append(ruby_cylinder("LT Drum top stub flange (Ø160)", cx, cy, H, LT_STUB_FLANGE_OD / 2, LT_STUB_FLANGE_T, color=C_STEEL, axis="z"))
-    parts.append(ruby_cylinder("LT Drum bottom stub flange (Ø160)", cx, cy, ZB - LT_STUB_FLANGE_T, LT_STUB_FLANGE_OD / 2, LT_STUB_FLANGE_T, color=C_STEEL, axis="z"))
-    # Ø90×4 END-RETAINER PLATE bolted to the UPPER stub-shaft end — its rim clamps the bearing inner
-    # race so the drum's hang runs through a bolted member, not a lone circlip (2D Sheet 5/6).
-    parts.append(ruby_cylinder("LT Drum end-retainer plate (Ø90×4)", cx, cy, H + LT_BEAM_STANDOFF - LT_STUB_TOP_CLR - LT_RETAINER_T, LT_RETAINER_OD / 2, LT_RETAINER_T, color="#9AA0A8", axis="z"))
+    # Ø90×4 END-RETAINER PLATE on the upper shaft end, clamping the inner-race top face; it sits in the
+    # 45mm ring's pocket, clear of the mount plate (LT_RETAINER_CLR).
+    parts.append(ruby_cylinder("LT Drum end-retainer plate (Ø90×4)", cx, cy, H + FT + LT_STUB_SHAFT_L, LT_RETAINER_OD / 2, LT_RETAINER_T, color="#9AA0A8", axis="z"))
     # Interior pull handle on a steel STILE spanning the two caps — the operator's pull load lands
     # in the structural Al caps, NOT the thin HDPE wall. Stile bolted to each cap (2D Sheet 1).
     STILE_W = LT_HANDLE_STILE_W
@@ -697,8 +702,10 @@ def pivot_link():
 
 
 def near_leaf():
-    """FIXED LEFT panel (Yd0..CUT) — does NOT swing; covers the near-wall strip past the
-    near upright. Own perimeter EPDM + the vertical cut seal the swinging panel butts."""
+    """FIXED LEFT panel (Yd0..HP_FIXED_BOX_YD1) — does NOT swing; covers the near-wall strip past the
+    near upright. It ends HP_CUT_GAP short of the free-edge stile (the stile dips ~3mm −Yd in the first degree of
+    swing); the vertical EPDM cut-seal bulb, bonded to its edge, spans the gap and the closed stile compresses it."""
+    CUT = HP_FIXED_BOX_YD1
     z0, z1 = CORNER_BOT, PANEL_Z_TOP   # bottom aligned to the adjacent swing corner + apron flap top (CORNER_BOT
     #                                    190), NOT the higher PANEL_FLOOR_GAP_SIDE — else the jamb floats above the
     #                                    plywood (2026-09-03: grey jamb left a gap to the plywood)
@@ -727,12 +734,12 @@ def near_leaf():
                             HP_LATCH_STRIKE_T, CUT - FWT - (HP_LATCH_YD - HP_LATCH_STRIKE_IN), HP_LATCH_H, color="#8890A0"))
     return '\n'.join(box + [
         # 12mm ply with a 45° chamfered inboard edge (Yd CUT) — the swing panel butts + the cut EPDM seals it.
-        draw.ruby_prism(f"Fixed left ply (Yd0-{CUT})", [(PLY_X0, 0), (PLY_X0, CUT), (40, CUT - CHAM), (40, 0)],
+        draw.ruby_prism(f"Fixed left ply (Yd0-{CUT:g})", [(PLY_X0, 0), (PLY_X0, CUT), (40, CUT - CHAM), (40, 0)],
                       z0, z1 - z0, color="#C8A060", alpha=1.0),
         ruby_box("EPDM fixed-panel top", -gt, 0, z1 - gw, gt, CUT, gw, color=C_GASKT),
         # bottom EPDM dropped — the fold-down apron + its top brush now seal the leaf-bottom interface.
         ruby_box("EPDM fixed-panel left", -gt, 0, z0, gt, gw, z1 - z0, color=C_GASKT),
-        ruby_box("EPDM cut seal (fixed-swing joint)", 0, CUT - HP_CUT_SEAL_W // 2, z0, 40, HP_CUT_SEAL_W, z1 - z0, color=C_GASKT),
+        ruby_box("EPDM cut seal (fixed-swing joint)", 0, CUT, z0, 40, HP_CUT_SEAL_W, z1 - z0, color=C_GASKT),
     ])
 
 
@@ -770,7 +777,7 @@ def drum_frame():
     """Steel support CAGE around the Ø800 drum: top+bottom perimeter rectangles + 4 posts,
     plus a central 50×50 RHS AXLE BEAM top and bottom spanning Yd at the drum axis. Each beam
     carries an SKF 6215 (Ø130) via a Ø240 steel MOUNT PLATE welded across it (the bearing ring's
-    Ø165 bolt circle is far wider than the 50mm beam, so it bolts to the plate, not the beam wall):
+    Ø200 bolt circle is far wider than the 50mm beam, so it bolts to the plate, not the beam wall):
     the UPPER bearing hangs BELOW the top beam so the drum is suspended; the LOWER floats ABOVE the
     bottom beam (radial locate). Per the 2D (Sheets 8/10). Fixed with the assembly."""
     s = LT_FRAME_RHS
@@ -778,7 +785,7 @@ def drum_frame():
     y0, y1 = ov.DRUM_CAGE_YD_L, ov.DRUM_CAGE_YD_R
     BW, BH = LT_AXLE_BEAM_W, LT_AXLE_BEAM_H     # 50×50 RHS axle beams (carry the SKF 6215s via a mount plate)
     PR = LT_BRG_PLATE_OD / 2                     # bearing mount-plate radius (Ø240) — the ring bolts to this, not the beam
-    z_tbeam = DRUM_H + LT_BEAM_STANDOFF          # TOP axle-beam UNDERSIDE (2167): upper bearing hangs below it
+    z_tbeam = LT_TBEAM_Z0                        # TOP axle-beam UNDERSIDE (2184): upper bearing hangs below it
     zt = LT_CAGE_TOP                             # cage/beam TOP (2267) — clears the 2388 ceiling by 121mm
     z_bbeam = LT_CAGE_BOT                        # BOTTOM axle-beam bottom: sits in the floor gap, below the Z130 sill
     zb = z_bbeam
@@ -799,54 +806,46 @@ def drum_frame():
     RTr = LT_TOPRING_OD / 2 - LT_BRG_OD / 2   # ring wall: Ø240 OD down to the Ø130 bearing seat
     RCr = LT_COLLAR_OD / 2 - LT_BRG_OD / 2
     # TOP hub — the isolated Al bearing RING (Ø240) seats the SKF 6215 + bolts UP (Ø200 CSK circle,
-    # clear of the Ø160 flange) to a Ø240 steel MOUNT PLATE welded under the beam; drum hangs (2D Sheet 5/10).
+    # clear of the Ø116 flange) to a Ø240 steel MOUNT PLATE welded under the beam; drum hangs (2D Sheet 5/10).
     p.append(ruby_box("Drum top axle beam (50×50 RHS)", DRUM_CX - BW // 2, y0, z_tbeam, BW, y1 - y0, BH, color=c))
     p.append(ruby_cylinder("Drum top bearing mount plate (Ø240×12)", DRUM_CX, DRUM_CY, z_tbeam - LT_BRG_PLATE_T, PR, LT_BRG_PLATE_T, color=c, axis="z"))
     p.append(draw.ruby_arc_wall("Drum upper bearing ring (Ø240 Al, isolated)", DRUM_CX, DRUM_CY, LT_TOPRING_OD / 2, RTr,
-                              (z_tbeam - LT_BRG_PLATE_T) - (DRUM_H + LT_BRG_STANDOFF), gap_center_deg=0, gap_deg=0, color=ca, z0=DRUM_H + LT_BRG_STANDOFF))
-    p.append(ruby_cylinder("Drum upper bearing (SKF 6215)", DRUM_CX, DRUM_CY, DRUM_H + LT_BRG_STANDOFF, LT_BRG_OD // 2, LT_BRG_W, color=cb, axis="z"))
+                              LT_TOPRING_H, gap_center_deg=0, gap_deg=0, color=ca, z0=LT_TOPRING_Z0))
+    p.append(ruby_cylinder("Drum upper bearing (SKF 6215)", DRUM_CX, DRUM_CY, LT_UBRG_ZC - LT_BRG_W / 2, LT_BRG_OD // 2, LT_BRG_W, color=cb, axis="z"))
     # BOTTOM hub — mirror: the steel bearing COLLAR (Ø240) seats the SKF 6215 + bolts DOWN to a Ø240
     # mount plate on the bottom beam; locates/floats (radial only — no hang) (per 2D LOWER hub).
     p.append(ruby_box("Drum bottom axle beam (50×40 RHS)", DRUM_CX - BW // 2, y0, z_bbeam, BW, y1 - y0, LT_BBEAM_H, color=c))
     p.append(ruby_cylinder("Drum bottom bearing mount plate (Ø240×12)", DRUM_CX, DRUM_CY, LT_BBEAM_Z1, PR, LT_BRG_PLATE_T, color=c, axis="z"))
     p.append(draw.ruby_arc_wall("Drum lower bearing collar (Ø240 steel)", DRUM_CX, DRUM_CY, LT_COLLAR_OD / 2, RCr,
-                              LT_BRG_W, gap_center_deg=0, gap_deg=0, color=c, z0=LT_LBRG_Z0))
+                              LT_COLLAR_H, gap_center_deg=0, gap_deg=0, color=c, z0=LT_COLLAR_Z0))
     p.append(ruby_cylinder("Drum lower bearing (SKF 6215, floating)", DRUM_CX, DRUM_CY, LT_LBRG_Z0, LT_BRG_OD // 2, LT_BRG_W, color=cb, axis="z"))
     return '\n'.join(p)
 
 
-from tbs_constants import (LT_STAY_LUG_T as LUG_T, LT_STAY_LUG_PROJ as LUG_PROJ,
-                           LT_STAY_LUG_H as LUG_H, LT_STAY_LUG_HOLE as LUG_HOLE,
-                           LT_STAY_LUG_EDGE as LUG_EDGE, LT_STAY_LUG_SKEW as LUG_SKEW)
 STILE_RHS = 50.8                                    # 2×2×0.120in free-edge stile (report §5.2)
 
 
+def stay_ring(z, name="Transport D-ring 3028T31"):
+    """Weld-on D-ring (McMaster 3028T31) on the exterior (X0) face of a near bay beam, base horizontal along Yd,
+    ring folded flat DOWN against the face by gravity (closed pose). Hingepanel Sheets 17/18."""
+    y, r, w, h = LT_STAY_RING_YD, LT_STAY_RING_ROD, LT_STAY_RING_W, LT_STAY_RING_H
+    return '\n'.join([
+        ruby_box(f"{name} base", -r, y - LT_STAY_RING_BASE_L / 2, z - LT_STAY_RING_BASE_W / 2, r, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, color=C_STEEL),
+        ruby_box(f"{name} leg", -r, y - w / 2, z - h, r, r, h, color=C_STEEL),
+        ruby_box(f"{name} leg", -r, y + w / 2 - r, z - h, r, r, h, color=C_STEEL),
+        ruby_box(f"{name} rod", -r, y - w / 2, z - h, r, w, r, color=C_STEEL),
+    ])
+
+
 def frame_hooks():
-    """The swinging leaf's free-edge (swing-cut) vertical STILE — a 2×2×0.120in steel RHS the
-    transport-stay lugs weld to (report §5.2, previously only referenced by LOCK_BOLT, not drawn)
-    — plus the two welded EYE LUGS (top + bottom). Each lug is a flat plate on the stile's
-    OUTBOARD (−X, door-opening) face, projecting at right angles toward the opening; the turnbuckle
-    jaw clevis-pins to the Ø17 hole. Swing DC child → moves with the leaf, visible in both states.
-    Detailed on hingepanel Sheet 17."""
+    """The swinging leaf's free-edge (swing-cut) vertical STILE (2×2×0.120in RHS) + the two transport-stay
+    D-RINGS welded to the exterior face of the near bay top + bottom beams (report §5.2, hingepanel Sheets 17/18).
+    Swing DC child → moves with the leaf, visible in both states."""
     _, by = LOCK_BOLT                                # by = stile centre Yd (at the swing cut)
     p = [ruby_box("Leaf free-edge stile (2×2×0.120 RHS)", 0, by - STILE_RHS / 2, PANEL_FLOOR_GAP_SIDE,
                   STILE_RHS, STILE_RHS, PANEL_Z_TOP - PANEL_FLOOR_GAP_SIDE, color=C_STEEL)]
-    for z in STAY_Z:
-        # eye lug: welded to the X=0 outboard face, projecting −X toward the door opening and turned
-        # LUG_SKEW about the stile axis (toward −Yd, the near wall) so it lies in the stay line; Ø17 pin
-        # hole set LUG_EDGE off the outboard tip.
-        p.append(ruby_box("Stay lug (frame)", -LUG_PROJ, by - LUG_T / 2, z - LUG_H / 2,
-                          LUG_PROJ, LUG_T, LUG_H, color=C_STEEL,
-                          holes=[(-LUG_PROJ + LUG_EDGE, z, LUG_HOLE / 2)], hole_axis="y"))
-        p.append(f"  ents.grep(Sketchup::Group)[-1].transform!(Geom::Transformation.rotation("
-                 f"[0, {draw.mm(by)}, 0], [0, 0, 1], {LUG_SKEW}.degrees))")
+    p += [stay_ring(z) for z in STAY_Z]
     return '\n'.join(p)
-
-
-def _lug_pin_local():
-    """The lug's pin-hole center (X, Yd) in the leaf's closed-pose coords (skewed lug)."""
-    r, a = LUG_PROJ - LUG_EDGE, math.radians(180 + LUG_SKEW)
-    return r * math.cos(a), LOCK_BOLT[1] + r * math.sin(a)
 
 
 # Permanent bolted wall anchors for the transport stays (top+bottom): the near wall can't
@@ -859,7 +858,7 @@ from tbs_constants import (LT_STAY_PLATE_HW as PLATE_HW, LT_STAY_PLATE_T as PLAT
 # Wall-anchor X: inboard of the hook's transport X, but CLAMPED so the plate right edge
 # clears the electrical panel (EP) on the same pinhole wall — the relocated top stay
 # (hooks on the perimeter stile) would otherwise overlap the EP left edge by a few mm.
-# The resulting ~4° plan angle the skewed panel lug (LT_STAY_LUG_SKEW) follows. Shared by stay_rods().
+# The panel end is a D-ring + hook, which self-aligns to the resulting plan angle. Shared by stay_rods().
 _EP_BACKING_L = ov.EP_X - 12   # EP plywood BACKING left edge (overhangs the battery column 12mm; = _ply_x0 in generate_electrical_model)
 ANCHOR_X = min(SOCKET[0], _EP_BACKING_L - 30 - PLATE_HW)   # plate right edge ≤ 1787 → 30mm clear of the backing (1817), not just EP_X (1829)
 
@@ -877,7 +876,7 @@ def wall_anchors():
     hx = ANCHOR_X
     wt = WALL_T
     p = []
-    for z in STAY_Z:
+    for z in LT_STAY_ANCHOR_Z:
         p += [
             ruby_box("Stay inside plate", hx - PLATE_HW, 0, z - PLATE_HW, 2 * PLATE_HW, PLATE_T, 2 * PLATE_HW, color=C_STEEL),
             ruby_box("Stay outside plate", hx - PLATE_HW, -wt - PLATE_T, z - PLATE_HW, 2 * PLATE_HW, PLATE_T, 2 * PLATE_HW, color=C_STEEL),
@@ -922,26 +921,40 @@ def _ruby_rod(name, p0, p1, radius, color, alpha=1.0, n=16):
         f'  mat.alpha = {alpha}', f'  grp.material = mat', ''])
 
 
+def stay_geometry():
+    """Per stay (bottom, top): the wall-eye pin E, the D-ring hinge B (transport pose), the hook bearing point H on the
+    ring pulled out along the stay, and the pin-to-hook span. The ring self-aligns to the stay line."""
+    out = []
+    ex, ey = ANCHOR_X, PLATE_T + EYE_PIN                       # wall-eye pin (anchor X clamped clear of the EP)
+    bx, by = _rot_pt(0, LT_STAY_RING_YD, LOCK)                # ring hinge on the beam's exterior face, transport pose
+    reach = LT_STAY_RING_H - LT_STAY_RING_ROD                 # hinge → the far rod the hook bears on
+    for zr, ze in zip(STAY_Z, LT_STAY_ANCHOR_Z):
+        d = (ex - bx, ey - by, ze - zr)
+        n = math.sqrt(sum(c * c for c in d))
+        u = tuple(c / n for c in d)
+        hk = (bx + u[0] * reach, by + u[1] * reach, zr + u[2] * reach)
+        out.append(dict(E=(ex, ey, ze), B=(bx, by, zr), H=hk, L=n - reach,
+                        plan_deg=math.degrees(math.atan2(d[1], d[0])), slope_deg=math.degrees(math.asin(u[2]))))
+    return out
+
+
 def stay_rods():
-    ex, ey = ANCHOR_X, PLATE_T + EYE_PIN              # wall-eye pin, clamped X to clear the EP
-    LHx, LHy = _rot_pt(*_lug_pin_local(), LOCK)       # LUG pin hole in the TRANSPORT pose
-    lug_dir = 180 + LUG_SKEW + LOCK                   # the lug's projection direction (world plan deg)
-    stay_dir = math.degrees(math.atan2(ey - LHy, ex - LHx))
-    assert abs((lug_dir - stay_dir + 180) % 360 - 180) < 1, f"stay {stay_dir:.1f}° vs lug {lug_dir}°: re-set LT_STAY_LUG_SKEW"
+    """The 3/4in hook-jaw turnbuckle stays in the TRANSPORT pose: LH jaw on the wall eye, RH hook on the panel D-ring
+    (drawn pulled out along the stay)."""
     cR, cT = "#8A8A92", "#6A6A72"                     # rod / turnbuckle barrel
     TURN_L = 362                                       # 2996T533 body, 14-1/4in
     p = []
-    for z in STAY_Z:
-        L = math.hypot(LHx - ex, LHy - ey)
-        ux, uy = (LHx - ex) / L, (LHy - ey) / L
-        pt = lambda t: (ex + ux * t, ey + uy * t, z)  # point t mm along the wall→lug line
-        b0 = (L - TURN_L) / 2                          # body centered between the two jaw ends
+    for g in stay_geometry():
+        (ex, ey, ze), (bx, by, zr), H, L = g["E"], g["B"], g["H"], g["L"]
+        u = tuple((H[k] - g["E"][k]) / L for k in range(3))
+        pt = lambda t: tuple(g["E"][k] + u[k] * t for k in range(3))
+        b0 = (L - TURN_L) / 2                          # body centered between the two ends
         p += [
-            ruby_box("Stay clevis (eye end)", ex - 12, ey - 12, z - 12, 24, 24, 24, color=C_STEEL),
+            ruby_box("Stay clevis (eye end)", ex - 12, ey - 12, ze - 12, 24, 24, 24, color=C_STEEL),
             _ruby_rod("Stay rod (eye side)", pt(0), pt(b0), ROD_R, cR),
             _ruby_rod("Turnbuckle barrel", pt(b0), pt(b0 + TURN_L), TURN_R, cT),
-            _ruby_rod("Stay rod (hook side)", pt(b0 + TURN_L), pt(L), ROD_R, cR),
-            ruby_box("Stay clevis (hook end)", LHx - 12, LHy - 12, z - 12, 24, 24, 24, color=C_STEEL),
+            _ruby_rod("Stay rod (hook side)", pt(b0 + TURN_L), H, ROD_R, cR),
+            _ruby_rod("Stay D-ring (pulled out)", (bx, by, zr), H, LT_STAY_RING_ROD / 2, C_STEEL),
         ]
     return '\n'.join(p)
 
@@ -1110,7 +1123,7 @@ def bay(part="all"):
     # The side/bottom walls run DOWN to the cage bottom beams (LT_CAGE_BOT), not just the Z217 floor gap,
     # so no light slot under the drum. The side walls STOP at the top beams (LT_CAGE_TOP) — no HDPE above
     # them — and the ROOF HDPE lies on the top beams and rivets down to them (2026-09-02).
-    z0, zc = LT_CAGE_BOT, LT_CAGE_TOP                     # 140 → 2217 (cage/beam top)
+    z0, zc = LT_CAGE_BOT, LT_CAGE_TOP                     # 140 → 2234 (cage/beam top)
     xf = ov.BAY_FRONT_X                                    # -890
     t = ov.BAY_WALL_T                                      # 3.18 (1/8" HDPE)
     depth = BAY_BACK_X - xf                                # 890 — mouth → panel plane; the center-zone jambs (welded to the
@@ -1212,7 +1225,7 @@ def drum_side_light_seals():
     spans the full Yd width (DRUM_CY±HOUSING_R = 781..1581), so these two strips complete a light-tight
     cross-section and block the straight-down-the-side light leak past the drum (2026-09-03)."""
     yL, yR = ov.DRUM_CAGE_YD_L, ov.DRUM_CAGE_YD_R
-    z0, z1 = LT_CAGE_BOT + 50, LT_CAGE_TOP - 50           # BETWEEN the top/bottom cage beams (190..2167) — the
+    z0, z1 = LT_CAGE_BOT + 50, LT_CAGE_TOP - 50           # BETWEEN the top/bottom cage beams (190..2184) — the
     #                                                       beams seal the ends; the baffle must not run through them
     t = ov.BAY_WALL_T
     yhn, yhf = DRUM_CY - HOUSING_R, DRUM_CY + HOUSING_R    # 781 / 1581 — housing outer surface, near / far
@@ -1259,13 +1272,13 @@ def far_bay_wall_frame():
     yR = ov.DRUM_CAGE_YD_R                 # 1662 — far cage face / far-wall Yd
     yf = PIVOT_YD                          # 2287 — pivot frame (the beams reach it)
     xf, xb = ov.BAY_FRONT_X, 0             # -890 .. 0 — tunnel depth (mouth → panel plane)
-    z0, z1 = PANEL_FLOOR_GAP_SIDE, LT_CAGE_TOP   # 282 .. 2217 — bay-wall bottom RAISED to the leaf-bottom line, ABOVE the fold-down apron's seal gap (Sheet 16: the apron's gap + fold path are clear)
+    z0, z1 = PANEL_FLOOR_GAP_SIDE, LT_CAGE_TOP   # 282 .. 2234 — bay-wall bottom RAISED to the leaf-bottom line, ABOVE the fold-down apron's seal gap (Sheet 16: the apron's gap + fold path are clear)
     t = ov.BAY_WALL_T
     xb2 = 0                                # FLUSH-FRONT with the cage post + frame jambs (door plane X0);
     #                                        full 50mm lap onto the cage, skin laps the beam like the jambs
     RS, rr = 50, 5
     c = C_STEEL
-    zt = LT_CAGE_TOP - RS                  # top beam Z2217..2267 (sits on the cage top)
+    zt = LT_CAGE_TOP - RS                  # top beam (its top flush with the cage top)
     zb = PANEL_FLOOR_GAP_SIDE              # bottom RAIL raised to the leaf-bottom line, above the apron (was LT_CAGE_BOT=140, inside the apron's seal gap)
     yj = HP_JAMB_YD_R + BRACE_RHS          # the beams butt the far center-zone jamb (hinge_panel)
     p = [
@@ -1299,12 +1312,12 @@ def near_bay_wall_frame():
     yn = CUT                               # 180 — near frame edge (left swing stile)
     ys = LOCK_BOLT[1] + STILE_RHS / 2      # the free-edge stile's inner face — the near beams start here
     xf = ov.BAY_FRONT_X                    # -890 — bay mouth
-    z0, z1 = PANEL_FLOOR_GAP_SIDE, LT_CAGE_TOP   # 282 .. 2217 — bay-wall bottom RAISED to the leaf-bottom line, ABOVE the fold-down apron's seal gap (Sheet 16: the apron's gap + fold path are clear)
+    z0, z1 = PANEL_FLOOR_GAP_SIDE, LT_CAGE_TOP   # 282 .. 2234 — bay-wall bottom RAISED to the leaf-bottom line, ABOVE the fold-down apron's seal gap (Sheet 16: the apron's gap + fold path are clear)
     t = ov.BAY_WALL_T
     xb2 = 0                                # FLUSH-FRONT with the cage post + frame jambs (door plane X0)
     RS, rr = 50, 5
     c = C_STEEL
-    zt = LT_CAGE_TOP - RS                  # top beam Z2217..2267 (cage top)
+    zt = LT_CAGE_TOP - RS                  # top beam (its top flush with the cage top)
     zb = PANEL_FLOOR_GAP_SIDE              # bottom RAIL raised to the leaf-bottom line, above the apron (was LT_CAGE_BOT=140, inside the apron's seal gap)
     p = [
         # the beams BUTT the leaf's free-edge stile (Sheet 8 "left swing stile", drawn by frame_hooks — one member)
@@ -1511,7 +1524,7 @@ def panel_pivot():
     # (carries the centered fan, travels with the leaf), split at the swing cut PANEL_CUT_YD.
     parts.append(ruby_box("Fan B fixed side part (18mm ply)",
                           0, 0, PANEL_FLOOR_GAP_SIDE,
-                          PANEL_CORNER_T, PANEL_CUT_YD, PANEL_FAN_BAND_Z - PANEL_FLOOR_GAP_SIDE,
+                          PANEL_CORNER_T, HP_FIXED_BOX_YD1, PANEL_FAN_BAND_Z - PANEL_FLOOR_GAP_SIDE,
                           color=C_PLY, alpha=0.6))
     parts.append(fan_b_mount_panel(0.6))   # shared builder (same swinging panel lighttrap swings)
     # Transport-lock support brackets (top + bottom): the near-wall stay anchors

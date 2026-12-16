@@ -585,14 +585,6 @@ LT_STAY_SLEEVE_ID = 22.2   # mm — 1/4in wall (SF ≥2 on the M16 preload at mi
 # Panel-side receiver: a welded steel eye lug on the swinging frame's left 2×2×0.120 RHS stile
 # — the turnbuckle jaw clevis-pins to it (the mate of the wall anchor above). Shared by the 3D
 # frame_hooks() and hingepanel Sheet 17.
-LT_STAY_LUG_T    = 10   # lug plate thickness (mm): + two 1/4in spacer washers = 22.7mm in the 23.8mm (0.938in) jaw
-LT_STAY_LUG_PROJ = 80   # lug projection from the stile face (mm): the jaw ears (~18mm behind the pin) clear the root weld
-LT_STAY_LUG_H    = 60   # lug height along the stile (mm)
-LT_STAY_LUG_HOLE = 17   # clevis-pin hole Ø (mm) — clears the 5/8in (15.9mm) turnbuckle jaw pin (3001T514/714)
-LT_STAY_LUG_EDGE = 38   # pin-hole center inset from the projecting tip (mm): AISC D5.2 a ≥ 1.33·b_e (29.5 ≥ 28.6mm);
-                        # inside the 46.8mm jaw throat; centered in LT_STAY_LUG_H
-LT_STAY_LUG_SKEW = 28   # deg the lug is turned about the stile axis off the face normal, toward the near wall, so the
-                        # plate lies in the stay line in the transport pose (3D asserts the stay is within 1° of it)
 # Wall-anchor stay EYE: a 304 stainless plate welded edge-on to the CENTER of the inside anchor plate,
 # lying HORIZONTAL (thin in Z) so the jaw pin stands vertical and the stay's ~4° plan angle (anchor X
 # clamped clear of the EP) swings freely about it. Sized to the 3001T514/714 jaw (5/8in pin, 0.938in
@@ -600,27 +592,22 @@ LT_STAY_LUG_SKEW = 28   # deg the lug is turned about the stile axis off the fac
 # wall_anchors()/stay_rods() and hingepanel Sheet 18 Detail D.
 LT_STAY_EYE_T    = 9.525   # 3/8in 304 plate: + two 1/4in spacer washers = 22.2mm in the 23.8mm jaw (1.6mm play)
 LT_STAY_EYE_W    = 52      # eye width (X): hole center → side edge 26mm = 1.53× the hole Ø
-LT_STAY_EYE_HOLE = LT_STAY_LUG_HOLE   # Ø17 — clears the 5/8in (15.9mm) jaw pin
+LT_STAY_EYE_HOLE = 17      # Ø17 — clears the 5/8in (15.9mm) jaw pin (3001T714)
 LT_STAY_EYE_PIN  = 48      # pin center off the inside-plate face (Yd): the jaw ears (~18mm behind the pin) clear the root weld
 LT_STAY_EYE_TIP  = 32      # pin center → eye tip (Yd): AISC D5.2 a ≥ 1.33·b_e (23.5 ≥ 23.3mm); inside the 46.8mm jaw throat
 LT_STAY_EYE_L    = LT_STAY_EYE_PIN + LT_STAY_EYE_TIP   # 80 — projection off the inside plate
 LT_STAY_EYE_WELD = 6       # fillet leg (mm), all round the root onto the inside plate (ER309L, 304 → A36)
-# Transport-stay heights (Z AFF, mm) — (bottom, top). Single-sourced for 2D (hingepanel Sheet 17) + 3D
-# (wall_anchors/frame_hooks). Spread to the frame limits 2026-09-28 to open the near-side egress passage
-# between the two stays and lengthen the couple arm (→1900mm, lower stay tension): bottom Z310 clears the
-# walkway deck + widened near-wall bracket; top Z2210 sits under the Z2244 frame header (BRACE_Z_TOP), lug-limited.
-LT_STAY_Z = (310, 2210)
+# Wall-anchor heights (Z AFF, mm) — (bottom, top): the near-wall anchor plates + eyes (unchanged 2026-12-15 when the
+# panel end moved to D-rings on the bay beams; the stays slope a few mm to the ring heights, LT_STAY_Z).
+LT_STAY_ANCHOR_Z = (310, 2210)
 PIVOT_POST_OD  = 89     # Ø89×8 CHS pivot post (mm) — carries the ~3.6kN·m swing cantilever, SF~3.7 (S355)
 PIVOT_POST_T   = 8      # pivot post wall thickness (mm)
-PANEL_FLOOR_GAP   = 217   # gap between panel bottom edge and floor (mm). RAISED 130→217 (2026-08-29)
-                          # so the drum's lower hub/cage bottom (hangs 87mm below the cap, so
-                          # LT_CAGE_BOT = this−87 = 130) CLEARS the tallest FIXED obstacle in the swing
-                          # path — the LEFT walkway's floor-leg cantilever POSTS (top Z115, they stay
-                          # bolted during the transport swing) — by 15mm (and the fixed tray rim Z70 by
-                          # 60mm) as the panel+drum swing across the container. Sets the drum bottom
-                          # (DRUM_H_LT top is ceiling-limited) → LT_DRUM_CLEAR_H / LT_OPERATOR_HEADROOM.
-                          # Also the swing-arc datum + drum sill.
-                          # (Derives PANEL_FLOOR_GAP_SIDE + the whole lower-hub stack + LT_CAGE_BOT.)
+PANEL_FLOOR_GAP   = 217   # gap between the center-zone leaf bottom edge and the floor (mm). RAISED 130→217
+                          # (2026-08-29) to ride over the tallest FIXED obstacle in the swing path — the
+                          # LEFT walkway's floor-leg cantilever POSTS (top Z115, bolted during the transport
+                          # swing) — and the fixed tray rim (Z70). NOT tied to the drum: the drum cage limits
+                          # (LT_CAGE_BOT / LT_CAGE_TOP) are their own inputs and the drum Z derives from them
+                          # (2026-12-15). Derives PANEL_FLOOR_GAP_SIDE + the leaf frame / skins.
 # (Derived swing geometry — PIVOT_X/PIVOT_YD/FAR_STRIP_YD0/DRUM_CAGE_* — is defined just
 #  below, after the brace/drum/bay constants it reads from.)
 # PANEL_SLIDE (the old 880mm slide travel) is fully retired (rev10) — all generators and
@@ -642,11 +629,8 @@ DRUM_D     = 800     # fixed housing OUTER diameter (mm) [rev8 Ø900; 2026-08-26
                      # overhung the cage rails). Passage (80° sideways entry) ~555→~487mm; the
                      # interior loss is accepted; below the ≥700 aspiration, as before]
 DRUM_R     = DRUM_D // 2                      # 400 — housing radius (visible footprint)
-DRUM_H_LT  = 2100    # drum CAP-TOP Z (mm) — LOWERED (was 2250) so the top hub stack seats
-                     # correctly: the upper axle beam sits ABOVE the cap (drum hangs from the
-                     # bearing BELOW that beam, per 2D Sheets 8/10), beam top = DRUM_H_LT+242 =
-                     # 2342, clearing the 2388 ceiling by 46mm. Drum height → LT_DRUM_HEIGHT /
-                     # LT_DRUM_CLEAR_H / LT_OPERATOR_HEADROOM (defined with the caps, below).
+# (DRUM_H_LT — the drum cap-top Z — is DERIVED below, after the cage limits + hub stack:
+#  the cage is the input, the drum fits inside it.)
 LT_HOUSING_R   = DRUM_R   # 400 — fixed housing radius
 LT_HOUSING_T   = 5        # housing wall (mm) — 3/16" UV-HDPE (US Plastics 46685, ≈5mm; modeled as 5) [rev9 B2: 3mm Al → 3/16" UV-HDPE plastic skin]
 LT_RUN_GAP     = 16       # drum↔housing running gap (mm) — the 0.480in (12.2mm) 8813T426 brush holder + ≥3mm clearance
@@ -661,15 +645,13 @@ LT_SHELL_ARC   = 360 - LT_OPENING_DEG   # 280 — drum shell / rim-angle / rivet
 # ── End caps — STRUCTURAL hub discs (carry the steel stub shafts into the SKF
 # 6215 bearings). rev (2026-08-21): HDPE → METAL; then both caps → ALUMINUM
 # (identical parts, lighter than the steel-bottom option). A steel stub shaft
-# can't weld to an Al cap, so BOTH stub shafts are BOLTED via a 4×M10 flange.
+# can't weld to an Al cap, so BOTH stub shafts are BOLTED via an integral flange (6×M8 CSK).
 # Full Ø discs (the opening is in the cylindrical shell only, not the caps).
 LT_CAP_TOP_T   = 8.0      # top cap: 8mm 6061-T6 aluminum plate
 LT_CAP_BOT_T   = 8.0      # bottom cap: 8mm 6061-T6 aluminum plate (identical to top)
 LT_CAP_OD      = round(2 * (LT_DRUM_OR - LT_DRUM_T)) - 3   # cap nests INSIDE the shell (shell laps over the rim)
-LT_DRUM_HEIGHT = DRUM_H_LT - PANEL_FLOOR_GAP                    # 1883 — drum overall: bottom-cap underside → top-cap top
-LT_DRUM_CLEAR_H = LT_DRUM_HEIGHT - LT_CAP_TOP_T - LT_CAP_BOT_T  # 1867 — standing clear height, cap inner face → cap inner face
 LT_OPERATOR_H  = 1780     # design operator height with shoes (mm)
-LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 87 — operator head → top-cap underside
+# (LT_DRUM_HEIGHT / LT_DRUM_CLEAR_H / LT_OPERATOR_HEADROOM derive from the hub stack — below.)
 # ── Shell → cap lap-and-fasten joint (2026-08-21; supersedes the extrusion weld).
 # The rim angle + shell lap + rivets follow the drum's 280° C-shell arc (LT_SHELL_ARC) —
 # NOT a full ring; the 80° operator opening has no shell/rim there.
@@ -757,7 +739,7 @@ FAR_STRIP_YD0  = PIVOT_YD                     # 2287 — fixed FAR strip spans P
                                              # ends the swinging panel AT the pivot so nothing swings
                                              # outboard of the door plane (#10)
 # Drum support CAGE — steel box around the Ø800 drum; swings with the assembly and carries
-# the drum revolve bearings. Full depth (Z PANEL_FLOOR_GAP..DRUM_H_LT) to react the drum
+# the drum revolve bearings. Full depth (Z LT_CAGE_BOT..LT_CAGE_TOP) to react the drum
 # overturning moment. Fine hardware (bearing Ø, stay plates/bolts, saddle/dowel dims) lives
 # in the lighttrap builder, cited from the design spec.
 DRUM_CAGE_X0   = BAY_FRONT_X            # -890 — cage outer face (= bay front)
@@ -779,7 +761,7 @@ LT_FRAME_T         = 3     # RHS wall (mm)
 LT_FRAME_PLATE_T   = 10    # top/bottom bearing-plate thickness (mm steel)
 LT_TOPRING_OD      = 240   # upper bearing seat: isolated 6061-T6 Al top ring OD (mm); ID = bearing OD.
                            # Widened 200→240 (2026-08-27) so the ring→plate CSK bolt circle clears the
-                           # Ø160 welded stub-shaft flange — the drum flange can pass the bolt heads on
+                           # stub flange (now Ø116, turned integral) — the drum flange can pass the bolt heads on
                            # assembly (ring bolted to the plate FIRST, then the drum stub inserted up).
 LT_COLLAR_OD       = 240   # lower bearing seat: steel collar OD (mm) — widened 210→240 to match.
 LT_RING_BOLT_PCD   = 200   # ring/collar → mount-plate CSK bolt circle (mm). Was 165/175 — pushed out
@@ -801,19 +783,15 @@ LT_AXLE_BEAM_T     = 3     # beam wall (mm)
 LT_AXLE_BEAM_SPAN  = DRUM_CAGE_YD_R - DRUM_CAGE_YD_L   # 962 — beam clear span (Yd)
 LT_BRG_PLATE_OD    = 240   # bearing mount-plate OD (mm) — matches the ring/collar OD; carries the ring's Ø200 6×M10 circle across the 50mm beam
 LT_BRG_PLATE_T     = 12    # mount-plate thickness (mm) — steel, welded to the beam; ring/collar bolt into it
-# Upper hang STUB SHAFT + cage-Z derivation (2026-08-26). The drum HANGS from the top SKF 6215;
-# the bearing sits ABOVE the drum cap on this stub, the mount plate + axle beam above it — so the
-# beam clears the rotating drum (a beam at the cap level would run through the drum). Stub 75 (was
-# 150) for ceiling clearance: cage top 2217, ~171mm under the 2388 lid. The bottom mirrors the top
-# (bearing → plate → beam), the lower bearing FLOATING (radial locate only).
-LT_STUB_SHAFT_L  = 75    # upper hang stub length (mm); Ø75 h6 into the SKF 6215 bore
-LT_BRG_STANDOFF  = LT_STUB_SHAFT_L - 20 - 25   # 30 — cap top → upper-bearing bottom (25 = SKF 6215 width B)
-LT_BEAM_STANDOFF = LT_STUB_SHAFT_L - 8         # 67 — cap top → top-axle-beam underside (mount plate fills the 12mm below it)
-LT_TBEAM_Z0      = DRUM_H_LT + LT_BEAM_STANDOFF          # 2167 — top-beam underside (= housing top)
-LT_CAGE_TOP      = LT_TBEAM_Z0 + LT_AXLE_BEAM_H          # 2217 — cage/beam TOP (clears 2388 by 171)
-LT_LBRG_Z0       = PANEL_FLOOR_GAP - 25                  # 192 — lower-bearing bottom (short stub below the bottom cap)
-LT_BBEAM_Z1      = LT_LBRG_Z0 - LT_BRG_PLATE_T           # 180 — bottom-beam top (the mount plate sits on it, up to LT_LBRG_Z0)
-LT_CAGE_BOT      = LT_BBEAM_Z1 - LT_BBEAM_H              # bottom-beam bottom Z (40mm beam → 25mm post clr)
+# Drum CAGE Z limits — the INPUTS (2026-12-15). The drum + hub stacks are derived to fit inside them
+# (DRUM_H_LT / LT_DRUM_Z_BOT, below), not the other way round. The drum HANGS from the top SKF 6215
+# (bearing below the top beam); the bottom bearing FLOATS above the bottom beam (radial locate only).
+LT_CAGE_TOP_CLR  = 15    # cage top → hinged-panel top-rail underside (HP_TOP_RAIL_Z0, asserted there)
+LT_CAGE_TOP      = 2234  # cage/top-beam TOP Z (mm) = HP_TOP_RAIL_Z0 2249.2 − ~15
+LT_CAGE_BOT      = 140   # cage/bottom-beam BOTTOM Z (mm) — rides over the left-walkway floor-leg
+                         # cantilever posts (top Z115) in the transport swing (check_swing_sweep.py)
+LT_TBEAM_Z0      = LT_CAGE_TOP - LT_AXLE_BEAM_H          # 2184 — top-beam underside (= housing top)
+LT_BBEAM_Z1      = LT_CAGE_BOT + LT_BBEAM_H              # 180 — bottom-beam top (the mount plate sits on it)
 # Fixed housing (outer light-seal skin) spans BEAM-TO-BEAM (top-beam under face → bottom-beam top
 # face): it rivets to the rolled rivet ring on the two beams (LT_HOUSING_RING_*) and skirts the hub gaps.
 LT_HOUSING_Z_BOT = LT_BBEAM_Z1                  # 180 — bottom-beam top face (housing bottom)
@@ -880,13 +858,55 @@ LT_DRUM_CHAN_RIVET_PITCH = 120  # rivets up the leg (mm) — Ø3.18 SS blind, sa
 # defined with the hinged-panel detail block.
 LT_BRG_BORE  = 75    # SKF 6215-2RS1 bore Ø (mm) = the Ø75 h6 stub shaft (SKF datasheet, eng-specs)
 LT_BRG_W     = 25    # SKF 6215-2RS1 width B (mm)
-LT_STUB_FLANGE_OD  = 160   # stub-shaft flange Ø (mm) — welded to the stub, bolted to the cap
-LT_STUB_FLANGE_T   = 15    # stub-shaft flange thickness (mm)
-LT_STUB_FLANGE_PCD = 120   # cap → flange 4×M10 CSK bolt circle (mm), tapped into the flange
-LT_STUB_TOP_CLR    = 3     # upper stub end → top-beam underside (mm): the shaft never reaches the beam
 LT_RETAINER_OD = 90   # upper end-retainer plate Ø (mm) — bolted to the shaft end, clamps the inner race
 LT_RETAINER_T  = 4    # end-retainer plate thickness (mm)
 LT_TOPRING_SHOULDER_D = 122   # upper ring LOCATED seat: bore steps Ø130 → Ø122 (drum side) — the outer-race shoulder
+# Bearing-seat stack (light-trap Sheets 5–6, mm from the bearing CENTER; + = toward the axle beam).
+LT_HUB_RING_BELOW    = 18   # ring/collar drum-side face below the bearing center
+LT_HUB_RING_ABOVE_UP = 27   # upper ring beam-side face — the pocket above the bearing holds the end-retainer
+LT_HUB_RING_ABOVE_LO = 20   # lower collar beam-side face
+LT_TOPRING_H = LT_HUB_RING_BELOW + LT_HUB_RING_ABOVE_UP   # 45 — upper Al ring height
+LT_COLLAR_H  = LT_HUB_RING_BELOW + LT_HUB_RING_ABOVE_LO   # 38 — lower steel collar height
+# Stub shaft + FLANGE — ONE PART, turned integral from a single bar (no weld: the Ø75 h6 bearing seat
+# stays true, and the Ø116 flange is small enough to turn from stock). Bolted to the cap; the flange
+# NESTS in the ring/collar bore (inside the Ø122 shoulder) close under the bearing.
+LT_STUB_BAR_D      = 127    # 5in 1045 round bar (Ø116 flange + ~5.5mm/side clean-up; 1045 for a hard, true h6 seat)
+LT_BRG_CHAMFER_R   = 1.5    # SKF 6215 inner-ring chamfer r1,2 min (0.0591in, eng-specs datasheet)
+LT_STUB_FILLET_R   = 1.0    # stub → flange shoulder fillet, under the bearing chamfer so the race can't ride it
+assert LT_STUB_FILLET_R < LT_BRG_CHAMFER_R
+LT_CIRCLIP_GROOVE_W = 2.65  # DIN 471 Ø75 groove width (90154A895: Ø72.0 × 2.65)
+LT_CIRCLIP_LAND     = 2.0   # shaft land beyond a circlip groove
+LT_STUB_FLANGE_CLR = 3      # flange OD → shoulder bore, radial (mm)
+LT_STUB_FLANGE_OD  = LT_TOPRING_SHOULDER_D - 2 * LT_STUB_FLANGE_CLR   # 116
+LT_STUB_FLANGE_T   = 15     # stub flange thickness (mm), integral with the stub
+LT_HUB_RUN_GAP     = 5      # flange face → bearing face running gap (rotating flange vs the fixed ring/collar)
+LT_STUB_FLANGE_BOLT_N = 6   # cap → flange M8 CSK, tapped into the flange (no nut)
+LT_STUB_FLANGE_BOLT_D = 8
+LT_STUB_FLANGE_PCD = (LT_BRG_BORE + LT_STUB_FLANGE_OD) / 2   # 95.5 — centered in the flange annulus
+LT_STUB_FLANGE_LIG = min(LT_STUB_FLANGE_PCD / 2 - LT_BRG_BORE / 2, LT_STUB_FLANGE_OD / 2 - LT_STUB_FLANGE_PCD / 2) - LT_STUB_FLANGE_BOLT_D / 2   # 6.25
+assert LT_STUB_FLANGE_LIG >= 4, LT_STUB_FLANGE_LIG
+# Hub stacks → drum Z (derived from the cage). Upper: beam → plate → ring (bearing center 27 below its
+# face) → bearing → 5mm gap → flange → cap. Lower mirrors it with the 38mm collar.
+LT_UBRG_ZC   = LT_TBEAM_Z0 - LT_BRG_PLATE_T - LT_HUB_RING_ABOVE_UP   # 2145 — upper bearing center
+LT_LBRG_ZC   = LT_BBEAM_Z1 + LT_BRG_PLATE_T + LT_HUB_RING_ABOVE_LO   # 212 — lower bearing center
+LT_HUB_CAP_DZ = LT_BRG_W / 2 + LT_HUB_RUN_GAP + LT_STUB_FLANGE_T     # 32.5 — bearing center → cap face
+DRUM_H_LT     = LT_UBRG_ZC - LT_HUB_CAP_DZ    # 2112.5 — drum CAP-TOP Z (top-cap top face)
+LT_DRUM_Z_BOT = LT_LBRG_ZC + LT_HUB_CAP_DZ    # 244.5 — drum BOTTOM Z (bottom-cap underside = drum sill)
+LT_BRG_STANDOFF  = LT_STUB_FLANGE_T + LT_HUB_RUN_GAP   # 20 — top cap → upper-bearing bottom
+LT_BEAM_STANDOFF = LT_TBEAM_Z0 - DRUM_H_LT             # 71.5 — top cap → top-beam underside
+LT_BEAM_STANDOFF_BOT = LT_DRUM_Z_BOT - LT_BBEAM_Z1     # 64.5 — bottom cap → bottom-beam top
+LT_LBRG_Z0       = LT_LBRG_ZC - LT_BRG_W / 2           # 199.5 — lower-bearing bottom
+LT_COLLAR_Z0     = LT_LBRG_ZC - LT_HUB_RING_ABOVE_LO   # 192 — lower collar bottom (on the mount plate)
+LT_TOPRING_Z0    = LT_UBRG_ZC - LT_HUB_RING_BELOW      # 2127 — upper ring bottom
+LT_STUB_SHAFT_L  = LT_HUB_RUN_GAP + LT_BRG_W           # 30 — upper stub, flange face → shaft end (flush with the inner race)
+LT_STUB_BOT_L    = LT_HUB_RUN_GAP + LT_BRG_W + LT_CIRCLIP_GROOVE_W + LT_CIRCLIP_LAND   # 34.65 — lower stub, flange face → shaft end (past the beam-side circlip groove; over the plate's Ø80 bore)
+assert LT_HUB_RUN_GAP >= LT_CIRCLIP_GROOVE_W + LT_CIRCLIP_LAND   # the drum-side circlip groove fits in the running gap
+LT_RETAINER_CLR  = LT_HUB_RING_ABOVE_UP - LT_BRG_W / 2 - LT_RETAINER_T   # 10.5 — end-retainer → mount plate (in the ring pocket)
+assert LT_RETAINER_CLR >= 5, LT_RETAINER_CLR
+assert LT_LBRG_ZC - 15 > LT_COLLAR_Z0          # lower stub end clears the mount plate
+LT_DRUM_HEIGHT = DRUM_H_LT - LT_DRUM_Z_BOT                      # 1868 — drum overall: bottom-cap underside → top-cap top
+LT_DRUM_CLEAR_H = LT_DRUM_HEIGHT - LT_CAP_TOP_T - LT_CAP_BOT_T  # 1852 — standing clear height, cap inner face → cap inner face
+LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 72 — operator head → top-cap underside
 LT_SILL_H      = 80   # housing SILL band height (mm) — closes each opening below the drum
 LT_HEADER_H    = 150  # housing HEADER band height (mm) — closes each opening above the drum
 LT_BEAM_NOTCH_DEG = 4   # half-angle (deg) of the skin-extension notch round each axle beam
@@ -1932,11 +1952,11 @@ HP_APERTURE_R       = LT_HOUSING_R + 18                                  # 418 �
 HP_JAMB_YD_L        = DRUM_CAGE_YD_L - BRACE_RHS   # 649.2 — near center-zone jamb (2×2×0.120 RHS) near face; butts + welds to the near cage post's outboard face
 HP_JAMB_YD_R        = DRUM_CAGE_YD_R               # 1662 — far center-zone jamb near face (welded to the far cage post's outboard face)
 HP_TOP_RAIL_Z0      = PANEL_Z_TOP - BRACE_RHS      # 2249.2 — leaf top rail underside (2×2 RHS, stile → pivot stile); the jambs butt under it
-HP_HEADER_Z0        = LT_CAGE_TOP - LT_FRAME_RHS   # 2167 — drum header = the cage's back top rail (50×50), Z2167–2217
+HP_HEADER_Z0        = LT_CAGE_TOP - LT_FRAME_RHS   # 2184 — drum header = the cage's back top rail (50×50), Z2184–2234
 HP_PULL_HANDLE_YD   = 683    # interior PANEL pull handle — grip Yd, on the near center-zone jamb's interior face
 HP_PULL_HANDLE_FOOT_W = 14   # 1871A65 standoff foot width (Yd) — must land fully on the jamb
 assert HP_JAMB_YD_L <= HP_PULL_HANDLE_YD - HP_PULL_HANDLE_FOOT_W / 2 and HP_PULL_HANDLE_YD + HP_PULL_HANDLE_FOOT_W / 2 <= HP_JAMB_YD_L + BRACE_RHS
-assert HP_TOP_RAIL_Z0 >= LT_CAGE_TOP               # the top rail clears the drum header / cage top
+assert abs(HP_TOP_RAIL_Z0 - LT_CAGE_TOP - LT_CAGE_TOP_CLR) < 1   # cage top ~15mm under the leaf top rail
 # swinging-leaf 2×2×0.120 RHS frame cut list (hingepanel Sheet 8 member schedule; parts panel-rhs-frame)
 HP_FRAME_VERT_L     = PANEL_Z_TOP - PANEL_FLOOR_GAP_SIDE                         # 2018 — free-edge stile + pivot-edge vertical (each)
 HP_FRAME_TOP_L      = (PIVOT_YD - BRACE_RHS) - (PANEL_CUT_YD + BRACE_RHS)         # 2005.4 — top rail (2×1×0.120 on edge), between the verticals
@@ -1959,6 +1979,16 @@ LT_HANDLE_STILE_W   = 40     # drum cap-to-cap handle stile section (mm)
 HP_FIXED_BOX_T      = 4      # fixed left box (opening-edge member) welded plate thickness
 HP_FIXED_PLY_T      = 12     # fixed left ply (12mm exterior BC) on the interior face of the 40mm corner zone
 HP_CUT_SEAL_W       = 12     # vertical cut-seal EPDM width (Yd), centered on the fixed↔swing cut
+HP_STILE_CL_YD      = PANEL_CUT_YD + 25    # 205 — leaf free-edge stile CL (Yd); its near face is HP_STILE_YD0
+HP_STILE_YD0        = HP_STILE_CL_YD - BRACE_RHS / 2   # 179.6
+# The free edge swings on an arc about the pivot, so in the first ~1° it moves slightly −Yd before it clears the 40mm
+# corner zone in X: HP_CUT_DIP = how far the stile's near face dips toward the fixed left box. The box + ply end
+# HP_CUT_GAP short of the stile (≥ dip + 3mm running clearance); the EPDM cut-seal bulb spans the gap.
+HP_CUT_DIP          = max(HP_STILE_YD0 - (PIVOT_YD + (x - PIVOT_X) * math.sin(math.radians(a / 20)) + (HP_STILE_YD0 - PIVOT_YD) * math.cos(math.radians(a / 20)))
+                          for a in range(0, SWING_LOCK_DEG * 20 + 1) for x in (0, BRACE_RHS / 4, BRACE_RHS / 2, 3 * BRACE_RHS / 4, BRACE_RHS)
+                          if PIVOT_X + (x - PIVOT_X) * math.cos(math.radians(a / 20)) - (HP_STILE_YD0 - PIVOT_YD) * math.sin(math.radians(a / 20)) <= PANEL_CORNER_T)   # ≈2.9
+HP_CUT_GAP          = math.ceil(HP_CUT_DIP + 3)          # 6 — box/ply end → stile face, closed
+HP_FIXED_BOX_YD1    = HP_STILE_YD0 - HP_CUT_GAP          # 173.6 — fixed left box + ply end (Yd)
 HP_LATCH_H          = 70     # cam-latch stand-off bar / bridge tab / strike doubler height (Z)
 HP_LATCH_BAR_W      = 40     # stand-off bar width (Yd)
 HP_LATCH_TAB_IN     = 30     # bridge tab starts this far below the latch axis (Yd)
@@ -1982,6 +2012,17 @@ HP_BOX_BOLT_YD      = DOOR_FRAME_FACE / 2   # 25 — stile CL
 HP_BOX_BOLT_ZS      = tuple(z for z in range(LT_FRAME_ANCHOR_PITCH * 3 // 2, PANEL_Z_TOP, LT_FRAME_ANCHOR_PITCH)
                             if all(abs(z - lz) > HP_LATCH_H * 2 for lz in HP_LATCH_ZS))   # (750, 1050, 1350, 1650, 2250) — clear of the anchors + the strike doublers
 assert HP_BOX_BOLT_L >= DOOR_FRAME_DEPTH + HP_BOX_SLEEVE_L + HP_FIXED_BOX_T + HP_BOX_NUT_H
+# Transport-stay PANEL end: a weld-on D-ring (McMaster 3028T31, the IBC-frame ibcf-dring) on the exterior (X0) face of each
+# near bay beam, base horizontal along Yd so the ring folds flat down by gravity; the turnbuckle HOOK end takes it.
+LT_STAY_RING_YD     = 300      # ring base CL (Yd) — inboard along the beam so the folded ring clears the fixed left box
+LT_STAY_RING_BASE_L = 50.8     # 2in base (along Yd)
+LT_STAY_RING_BASE_W = 23.8     # 15/16in base width
+LT_STAY_RING_ROD    = 9.525    # 3/8in rod
+LT_STAY_RING_W      = 84.1     # 3-5/16in ring width overall
+LT_STAY_RING_H      = 68.3     # 2-11/16in ring height overall (base → far rod)
+LT_STAY_RING_WLL_KN = 29.4     # 6,600 lb working load limit
+LT_STAY_Z = (PANEL_FLOOR_GAP_SIDE + LT_FRAME_RHS / 2, LT_CAGE_TOP - LT_FRAME_RHS / 2)   # (307, 2192) — the near bay bottom / top beam centers
+assert LT_STAY_RING_YD - LT_STAY_RING_W / 2 > HP_FIXED_BOX_YD1 + 50   # the folded ring clears the fixed left box with margin
 LT_BAY_EDGE_L_LEG   = 40     # bay side-wall edge L-angle leg (Al)
 LT_BAY_EDGE_L_T     = 3      # bay side-wall edge L-angle thickness
 LT_SIDE_SEAL_T      = 20     # drum side light-seal EPDM baffle thickness (X), centered on the drum axis

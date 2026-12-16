@@ -206,7 +206,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.1 — Open and secure the **cargo doors**.
 - [ ] 1.3.2 — Slack the bottom **wall-stay turnbuckle**.
 - [ ] 1.3.3 — Pull the **cotter** and clevis pin at the bottom wall-anchor eye.
-- [ ] 1.3.4 — Swing the bottom **stay** clear (or unpin both ends and stow it).
+- [ ] 1.3.4 — Unhook the bottom **stay** from its panel D-ring and swing it clear (or stow it).
 - [ ] 1.3.5 — Release the 2 **ratchet straps** on the evaporative cooler (near-walkway stowage).
 - [ ] 1.3.6 — Carry the **cooler** out through the door opening (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb, one person).
 - [ ] 1.3.7 — Set the **cooler** on the ground beside the pinhole wall, below the Ø200mm cooler inlet.
@@ -218,7 +218,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.13 — Carry in all the equipment from the §0.4 checklist.
 - [ ] 1.3.14 — Slack the top **wall-stay turnbuckle**.
 - [ ] 1.3.15 — Pull the **cotter** and clevis pin at the top wall-anchor eye.
-- [ ] 1.3.16 — Swing the top **stay** clear (or unpin both ends and stow it).
+- [ ] 1.3.16 — Unhook the top **stay** from its panel D-ring and swing it clear (or stow it).
 - [ ] 1.3.17 — Swing the **panel** back ~56° to the door plane, assisted.
 - [ ] 1.3.18 — Control its momentum at the stop.
 - [ ] 1.3.19 — Lift and turn both **1619A74 cam latches** to latch the panel to the door frame.
@@ -535,8 +535,8 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 4.3.12 — Release both **1619A74 cam latches** on the panel.
 - [ ] 4.3.13 — Swing the **panel** ~56° inboard, assisted.
 - [ ] 4.3.14 — Control its momentum at the stop.
-- [ ] 4.3.15 — Pin the top **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
-- [ ] 4.3.16 — Pin the other jaw to the top wall-anchor eye (spacer washers, cotter in).
+- [ ] 4.3.15 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
+- [ ] 4.3.16 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
 - [ ] 4.3.17 — Tension the top **turnbuckle**.
 - [ ] 4.3.18 — Carry the muslin out through the door opening.
 - [ ] 4.3.19 — Hang it to dry, horizontal if possible (poles or a rope line).
@@ -656,8 +656,8 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.24 — Release both **1619A74 cam latches** on the panel.
 - [ ] 5.5.25 — Swing the **panel** ~56° inboard, assisted.
 - [ ] 5.5.26 — Control its momentum at the stop.
-- [ ] 5.5.27 — Pin the top **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
-- [ ] 5.5.28 — Pin the other jaw to the top wall-anchor eye (spacer washers, cotter in).
+- [ ] 5.5.27 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
+- [ ] 5.5.28 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
 - [ ] 5.5.29 — Tension the top **turnbuckle**.
 - [ ] 5.5.30 — Tighten both **jam nuts** on the top turnbuckle.
 - [ ] 5.5.31 — Carry the **cooler** in (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb).
@@ -669,8 +669,8 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.37 — Set the two **end chocks** on the deck at each end of the stack.
 - [ ] 5.5.38 — Strap the stack to the **rest rails** (2 straps) and down through the grating to the **cantilever arms** (2 straps).
 - [ ] 5.5.39 — Take down the **shade canopy** and carry it in.
-- [ ] 5.5.40 — Pin the bottom **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
-- [ ] 5.5.41 — Pin the other jaw to the bottom wall-anchor eye (spacer washers, cotter in).
+- [ ] 5.5.40 — Hook the bottom **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
+- [ ] 5.5.41 — Pin the jaw end to the bottom wall-anchor eye (spacer washers, cotter in).
 - [ ] 5.5.42 — Tension the bottom **turnbuckle**.
 - [ ] 5.5.43 — Tighten both **jam nuts** on the bottom turnbuckle.
 - [ ] 5.5.44 — Close and latch the **cargo doors**.

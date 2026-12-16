@@ -626,8 +626,8 @@ Unchanged: follow [Operating Manual Phase 3](operating-manual.md#6-phase-3-expos
 - [ ] A4.3.12 — Release both **1619A74 cam latches** on the panel.
 - [ ] A4.3.13 — Swing the **panel** ~56° inboard, assisted.
 - [ ] A4.3.14 — Control its momentum at the stop.
-- [ ] A4.3.15 — Pin the top **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
-- [ ] A4.3.16 — Pin the other jaw to the top wall-anchor eye (spacer washers, cotter in).
+- [ ] A4.3.15 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
+- [ ] A4.3.16 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
 - [ ] A4.3.17 — Tension the top **turnbuckle**.
 - [ ] A4.3.18 — Carry the muslin out through the door opening, wearing gloves. ◆
 - [ ] A4.3.19 — Hang it to dry, horizontal if possible (poles or a rope line).
@@ -752,8 +752,8 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.24 — Release both **1619A74 cam latches** on the panel.
 - [ ] A5.5.25 — Swing the **panel** ~56° inboard, assisted.
 - [ ] A5.5.26 — Control its momentum at the stop.
-- [ ] A5.5.27 — Pin the top **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
-- [ ] A5.5.28 — Pin the other jaw to the top wall-anchor eye (spacer washers, cotter in).
+- [ ] A5.5.27 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
+- [ ] A5.5.28 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
 - [ ] A5.5.29 — Tension the top **turnbuckle**.
 - [ ] A5.5.30 — Tighten both **jam nuts** on the top turnbuckle.
 - [ ] A5.5.31 — Carry the **cooler** in (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb).
@@ -765,8 +765,8 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.37 — Set the two **end chocks** on the deck at each end of the stack.
 - [ ] A5.5.38 — Strap the stack to the **rest rails** (2 straps) and down through the grating to the **cantilever arms** (2 straps).
 - [ ] A5.5.39 — Take down the **shade canopy** and carry it in.
-- [ ] A5.5.40 — Pin the bottom **turnbuckle jaw** to its panel lug (a spacer washer each side, cotter in).
-- [ ] A5.5.41 — Pin the other jaw to the bottom wall-anchor eye (spacer washers, cotter in).
+- [ ] A5.5.40 — Hook the bottom **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
+- [ ] A5.5.41 — Pin the jaw end to the bottom wall-anchor eye (spacer washers, cotter in).
 - [ ] A5.5.42 — Tension the bottom **turnbuckle**.
 - [ ] A5.5.43 — Tighten both **jam nuts** on the bottom turnbuckle.
 - [ ] A5.5.44 — Close and latch the **cargo doors**.

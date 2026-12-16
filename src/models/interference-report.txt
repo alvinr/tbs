@@ -1,5 +1,5 @@
-routing-sources-sha: 53a63e671f74
-model=construction  pipes=2474 solids=1253  interferences=0
+routing-sources-sha: 0a00a5d23d2a
+model=construction  pipes=2474 solids=1265  interferences=0
 pipe-on-pipe crossings=12
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4583,2265,184)  centerline 10mm < 16mm
@@ -38,13 +38,18 @@ unsupported spans (>500mm)=0 new, 2 allowlisted
   [span-allowlisted] DV-01 recycle -> IBC-3 top cap (tote side)         530mm free from (4761,643,1108)
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 30  (0 OPEN, 30 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+grip-bolt orientation/grip flags: 35  (7 OPEN, 28 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
+  EDGE      Cheek Through-Bolt M5 R                  axis Yd D5  edge 4.0mm < 7mm  in Crush Tube R                  [OPEN]
+  EDGE      Cheek Through-Bolt M5 L                  axis Yd D5  edge 4.0mm < 7mm  in Crush Tube L                  [OPEN]
+  EDGE      Cheek Wing Bolt M5 L                     axis Z  D5  edge 4.0mm < 8mm  in Cheek Wing Nyloc M5 L         [OPEN]
+  EDGE      Cheek Wing Bolt M5 R                     axis Z  D5  edge 4.0mm < 8mm  in Cheek Wing Nyloc M5 R         [OPEN]
+  EDGE      Flange Self-Drilling Screw               axis Z  D5  edge 6.0mm < 7mm  in Pole Mount Flange (igus GFSM  [OPEN]
+  FLOATING  Cheek Through-Bolt Nyloc M5 L            axis X   pierces no structural member @ (305,1205,60)  [OPEN]
+  FLOATING  Cheek Through-Bolt Nyloc M5 R            axis X   pierces no structural member @ (4603,1205,60)  [OPEN]
   EDGE      FP combined beam TEK screw (near)        axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
   EDGE      FP combined beam TEK screw (far)         axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
   EDGE      Fan B (intake) fan screw M4              axis X  D4  edge 5.0mm < 6mm  in Fan B (intake) fan frame rig  [OK] the fan's own Ø4.3 holes sit 5mm from its frame edge (datasheet 172 vs 162mm pattern) — the manufacturer's hole, not a drilled joint
   EDGE      Foot→plate bolt M12                      axis X  D12  edge 6.0mm < 18mm  in Foot plate                    [OK] short vertical anchor bolt — AABB axis/edge artifact; nominal edge = 25mm ≥ 1.5·D both ways ((IBC_FOOT_PLATE−PCD)/2 in X, IBC_FOOT_BOLT_EDGE in Yd)
-  EDGE      Clamp Screw M5 R                         axis Z  D5  edge 6.3mm < 8mm  in Clamp Spacer Lower R          [OK] spray-bar clamp screw through its ½in-square spacer block — a compression sleeve around the screw, not a bearing plate; no 1.5·D edge rule
-  EDGE      Clamp Screw M5 L                         axis Z  D5  edge 6.3mm < 8mm  in Clamp Spacer Lower L          [OK] spray-bar clamp screw through its ½in-square spacer block — a compression sleeve around the screw, not a bearing plate; no 1.5·D edge rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BR             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer TL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule

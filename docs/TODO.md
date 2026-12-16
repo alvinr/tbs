@@ -13,13 +13,13 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 Rule: a side issue found mid-task goes on this list as **parked**, then we return to the **active thread**.
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
-**Active thread — film-plane cleanup** (started 2026-12-15)
+**Done — film-plane cleanup** (2026-12-15 → 12-16; move off this list at the next update)
 - [x] Pinhole centred on the image, X2442 / Z1253.5 (c142ec866)
 - [x] TR rail brake: 2× DIN 2093 C disc springs, 304 seat + cup, F3 View C (c142ec866)
 - [x] Fab lines: X/Z carriages, J1 spacers, lift-out brackets (c142ec866)
 - [x] Rack-back: **option A** (UHMW hard stop at FP_Y on each rail, FP_Y = focus datum) — built 55ad16cae (3D, F2 Detail S, E7, BOM, report, manual 1.9.1); X centring dropped by decision (artistic device, set by eye)
 - [x] M4 flat-heads split by grip: seat M4×8 92125A188, rack stop M4×10 92125A190 (198764614)
-- [ ] Cascade (`resend_models.py --stale`: film-plane-mechanism → walkway → lighttrap → water → ibc-stack → construction → overview; blank SketchUp doc); then re-run `check_film_plane_motion.py` on the live model. spraybar.skp already sent + saved + pushed (2026-12-16) — commit it, its generator and dependencies.yml with the cascade (the commit gate needs the construction interference report)
+- [x] Cascade: film-plane-mechanism, walkway, lighttrap, water, ibc-stack, spraybar, electrical, construction, overview re-sent + saved + pushed (2026-12-16); film-plane motion check PASS; EP right lip relieved for the BV-05 handle swing (the pinhole re-centre moved the valve 12mm)
 
 **Side batch — spray-bar review fixes (2026-12-16, rides the same cascade)**
 - [x] Carriage clamp screws flipped: heads countersunk in the TOP plate, tapped BOTTOM plate (3D, Sheets 2/5/6/12, report, BOM)
@@ -35,7 +35,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Source: spray cheek angle (304 1×1×⅛in, 1 ft), crush tube (304 5/16in × 0.035in, 1 ft), M5×55 + M5×16 hex + nylocs + washers (18-8)
 - [ ] Ball-joint flange screws drawn as #10 rounded Phillips heads in 3D (90415A129 head) — rides the cascade with the spray 3D flip
 
-**Queued next — manufacturing-ready blueprint pass** (order proposed, awaiting confirmation)
+**Active thread next — manufacturing-ready blueprint pass** (order proposed, awaiting confirmation)
 1. Hinged panel + light trap · 2. IBC frame + walkway · 3. Processing tray + spray bar · 4. Film plane · 5. Electrical · 6. Optics/pinhole + chem shelf
 
 **Parked — waiting on the owner (sourcing / inspection)**

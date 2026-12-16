@@ -25,6 +25,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov          # ruby helpers + component()
 import tbs_draw as draw                          # shared drawing/material primitives
 
+from tbs_constants import SPRAY_JET_NECK_L, SPRAY_JET_NECK_D, SPRAY_JET_BODY_W, SPRAY_JET_DROP, SPRAY_NOZZLE_TIP_D
+from tbs_constants import SPRAY_POLE_HAND_YD, SPRAY_POLE_HAND_Z, SPRAY_FEED_HOSE_ARM_DY, SPRAY_FEED_HOSE_RISE
+from tbs_constants import SPRAY_JOINT_SCREW_HEAD_D, SPRAY_JOINT_SCREW_HEAD_H, SPRAY_JOINT_SCREW_D, SPRAY_JOINT_SCREW_L
 from tbs_constants import SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T, SPRAY_JOINT_HOLE_PITCH, SPRAY_JOINT_STUD_D, SPRAY_JOINT_DOME_D, SPRAY_JOINT_BALL_Z
 from tbs_constants import (SPRAY_ARM_STUD_TIP, SPRAY_ARM_STUD_ENGAGE, SPRAY_ARM_JAMNUT_H, SPRAY_ARM_ADAPTER_BODY_D,
                            SPRAY_ARM_ADAPTER_BODY_L, SPRAY_ARM_ADAPTER_SPIGOT_D, SPRAY_ARM_ADAPTER_SPIGOT_L,
@@ -33,7 +36,7 @@ from tbs_constants import (SPRAY_ARM_STUD_TIP, SPRAY_ARM_STUD_ENGAGE, SPRAY_ARM_
 from tbs_constants import (SPRAY_CARRIAGE_AXLE_D, SPRAY_CARRIAGE_AXLE_L, SPRAY_CARRIAGE_X_C, SPRAY_CARRIAGE_SLOT_W,
                            SPRAY_CARRIAGE_SLOT_L, SPRAY_CARRIAGE_STRAP_T, SPRAY_CARRIAGE_STRAP_W, SPRAY_CARRIAGE_HOLE_D, SPRAY_CARRIAGE_BOLT_L, SPRAY_CARRIAGE_NUT_AF,
                            SPRAY_CARRIAGE_NUT_H, SPRAY_CARRIAGE_SADDLE_DX, SPRAY_CARRIAGE_SADDLE_DY, SPRAY_CARRIAGE_BOLT_D, SPRAY_CARRIAGE_HEAD_H,
-                           SPRAY_CARRIAGE_WING_W, SPRAY_CARRIAGE_WING_L, SPRAY_CARRIAGE_WING_Y0, SPRAY_CLAMP_HOLE_D,
+                           SPRAY_CARRIAGE_WING_W, SPRAY_CARRIAGE_WING_L, SPRAY_CARRIAGE_WING_Y0, SPRAY_CHEEK_HOLE_D,
                            spray_saddle_profile)
 from tbs_constants import (SPRAY_MANIFOLD_X_L, SPRAY_MANIFOLD_X_R, SPRAY_MANIFOLD_FOLD_L, SPRAY_MANIFOLD_CLIP_T, SPRAY_MANIFOLD_CLIP_WALL, SPRAY_MANIFOLD_TAIL,
                            SPRAY_NOZZLE_X_L, SPRAY_MANIFOLD_TIES, SPRAY_MANIFOLD_TIE_PITCH, SPRAY_MANIFOLD_TIE_W,
@@ -41,10 +44,11 @@ from tbs_constants import (SPRAY_MANIFOLD_X_L, SPRAY_MANIFOLD_X_R, SPRAY_MANIFOL
                            SPRAY_FEED_HOSE_OD, SPRAY_FEED_HOSE_ID, SPRAY_FEED_TEE_L, SPRAY_FEED_TEE_D,
                            SPRAY_FEED_TEE_BRANCH, SPRAY_FEED_BARB_IN, SPRAY_FEED_STUB_L, SPRAY_FEED_ELBOW_LEG,
                            SPRAY_FEED_ELBOW_D, SPRAY_FEED_ELBOW_Y)
-from tbs_constants import (SPRAY_CARRIAGE_PLATE_T, SPRAY_CARRIAGE_PLATE_RISE, SPRAY_CLAMP_PLATE_T, SPRAY_CLAMP_PLATE_W,
-                           SPRAY_CLAMP_PLATE_L, SPRAY_CLAMP_EDGE, SPRAY_CLAMP_BOLT_DY, SPRAY_CLAMP_BOLT_XP, SPRAY_CLAMP_X0,
-                           SPRAY_CLAMP_SCREW_D, SPRAY_CLAMP_HEAD_D, SPRAY_CLAMP_CSK_RECESS, SPRAY_CLAMP_SCREW_L,
-                           SPRAY_CLAMP_SPACER_W, SPRAY_CLAMP_SPACER_LO_H, SPRAY_CLAMP_SPACER_HI_H, PROC_TRAY_FLOOR_Z_LOW)
+from tbs_constants import (SPRAY_CARRIAGE_PLATE_T, SPRAY_CARRIAGE_PLATE_RISE, SPRAY_CARRIAGE_FOOT_W, SPRAY_CARRIAGE_X0,
+                           SPRAY_CHEEK_LEG, SPRAY_CHEEK_T, SPRAY_CHEEK_L, SPRAY_CHEEK_BOLT_D, SPRAY_CHEEK_BOLT_EDGE,
+                           SPRAY_CHEEK_BOLT_XP, SPRAY_CHEEK_BOLT_RISE, SPRAY_CHEEK_GRIP, SPRAY_CHEEK_BOLT_L,
+                           SPRAY_CRUSH_TUBE_OD, SPRAY_CRUSH_TUBE_L, SPRAY_CHEEK_WING_Y, SPRAY_CHEEK_WING_BOLT_L,
+                           SPRAY_M5_AF, SPRAY_M5_HEAD_H, SPRAY_M5_NYLOC_H, PROC_TRAY_FLOOR_Z_LOW)
 from tbs_constants import SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_L
 from tbs_constants import SPRAY_BAR_BEAM, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_T, SPRAY_BAR_POLY_OD, SPRAY_BAR_POLY_ID, SPRAY_BAR_Z_BOT, SPRAY_BAR_Z_TOP, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_WHEEL_W, SPRAY_BAR_WHEEL_SP, SPRAY_BAR_AXLE_Z, SPRAY_BAR_N_NOZZLES, SPRAY_BAR_NOZZLE_PITCH, SPRAY_BEAM_X_L, SPRAY_BEAM_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, C_ALUM, C_STEEL
 
@@ -133,32 +137,48 @@ def build_beam():
     # 90° down-jet nozzles — side-tapped (saddle-tee) into the poly manifold, spray straight down
     for i in range(SPRAY_BAR_N_NOZZLES):
         nx = SPRAY_NOZZLE_X_L + i * SPRAY_BAR_NOZZLE_PITCH
-        parts.append(draw.ruby_cylinder("Nozzle Body", nx, poly_cy, poly_cz - 12, 4, 12,
-                                      color=C_NOZZLE, axis="z"))
-        parts.append(draw.ruby_cylinder("Nozzle Tip", nx, poly_cy, poly_cz - 18, 6.5, 6,
-                                      color=C_NOZZLE, axis="z"))
+        neck_y = poly_cy + SPRAY_BAR_POLY_OD / 2 - SPRAY_JET_NECK_D / 2       # barb neck from inside the wall, at 3 o'clock
+        parts.append(draw.ruby_cylinder("Nozzle Barb Neck", nx, neck_y, poly_cz, SPRAY_JET_NECK_D / 2,
+                                      SPRAY_JET_NECK_L + SPRAY_JET_NECK_D / 2, color=C_NOZZLE, axis="y"))
+        body_y = poly_cy + SPRAY_BAR_POLY_OD / 2 + SPRAY_JET_NECK_L
+        parts.append(draw.ruby_box("Nozzle Body", nx - SPRAY_NOZZLE_TIP_D / 2, body_y, poly_cz - SPRAY_JET_DROP,
+                                   SPRAY_NOZZLE_TIP_D, SPRAY_JET_BODY_W, SPRAY_JET_DROP + SPRAY_JET_NECK_D / 2,
+                                   color=C_NOZZLE))
     for tx in spray_manifold_tie_xs():
         parts += _manifold_tie(tx, GY, ZB)
     return '\n'.join(parts)
 
 
-def _csk_head(name, cx, cy, z0, z1, r0, r1, color, n=12):
-    """A countersunk flat-head frustum: wide flush face (r0) at z0 tapering to the shank (r1) at z1 —
-    the 3D analogue of the 2D chamfered CSK head that sits flush in the clamp underside."""
-    ring = lambda z, r: [(cx + r * math.cos(2 * math.pi * i / n),
-                          cy + r * math.sin(2 * math.pi * i / n), z) for i in range(n)]
-    bot, top = ring(z0, r0), ring(z1, r1)
+def _dome_head(name, cx, cy, z0, d, h, color, n=16, k=4):
+    """A rounded (pan/dome) screw head: a spherical cap Ø`d` × `h` standing on z0, with a Phillips cross recessed in
+    its crown so it reads as a screw, not a disk."""
+    R = (d * d / 4 + h * h) / (2 * h)                      # sphere radius through the rim + crown
+    zc = z0 + h - R
+    rings = []
+    for m in range(k + 1):
+        rr = d / 2 * (1 - m / (k + 0.5))
+        zz = zc + math.sqrt(max(R * R - rr * rr, 0))
+        rings.append([(cx + rr * math.cos(2 * math.pi * i / n), cy + rr * math.sin(2 * math.pi * i / n), zz)
+                      for i in range(n)])
     P = lambda p: f'[{draw.mm(p[0])},{draw.mm(p[1])},{draw.mm(p[2])}]'
     L = [f'  # {name}', '  grp = ents.add_group', f'  grp.name = "{name}"', '  ge = grp.entities']
-    for i in range(n):                                   # tapered skirt (quads)
-        j = (i + 1) % n
-        L.append(f'  ge.add_face({P(bot[i])}, {P(bot[j])}, {P(top[j])}, {P(top[i])})')
-    L.append('  ge.add_face(' + ', '.join(P(p) for p in bot) + ')')   # flush bottom cap
+    base = rings[0]                                        # the cap's rim lies on z0
+    for a_, b_ in zip(rings, rings[1:]):
+        for i in range(n):
+            j = (i + 1) % n
+            L.append(f'  ge.add_face({P(a_[i])}, {P(a_[j])}, {P(b_[j])}, {P(b_[i])})')
+    L.append('  ge.add_face(' + ', '.join(P(p) for p in rings[-1]) + ')')
+    L.append('  ge.add_face(' + ', '.join(P(p) for p in base) + ')')
     r, g, b = draw.hex_to_rgb(color)
     L += [f'  mat = model.materials["{name}"] || model.materials.add("{name}")',
           f'  mat.color = Sketchup::Color.new({r}, {g}, {b})',
           '  grp.material = mat', '']
-    return '\n'.join(L)
+    slot_l, slot_w = d * 0.55, d * 0.12
+    out = ['\n'.join(L)]
+    for k_, (w_, d_) in enumerate(((slot_l, slot_w), (slot_w, slot_l))):
+        out.append(draw.ruby_box(f"{name} Phillips recess {k_}", cx - w_ / 2, cy - d_ / 2, z0 + h - 0.6, w_, d_, 0.65,
+                                 color="#1A1A1A"))
+    return out
 
 
 def _carriage(xend, side, din):
@@ -167,9 +187,8 @@ def _carriage(xend, side, din):
     through a slot in the wing. The Ø10 axle runs in X under the wing and bears on its underside; a formed saddle
     strap each side of the wheel cradles it, bolted up through the foot and the wing (M6 head under the foot,
     nyloc on the wing top).
-    The beam is sandwiched by a bottom + top clamp plate screwed together through spacers and the wings
-    (SPRAY_CLAMP_*). Wheel and axle share one X station, SPRAY_CARRIAGE_X_C in from the beam end; the wings and
-    the clamp share one X footprint, SPRAY_CLAMP_X0 past the open beam end to SPRAY_CLAMP_X_IN in from it."""
+    Each wing hangs on a 304 angle cheek through-bolted across the beam (SPRAY_CHEEK_*). Wheel and axle share one
+    X station, SPRAY_CARRIAGE_X_C in from the beam end; the wings and the cheeks share one X footprint, SPRAY_CARRIAGE_X0 past the open beam end to SPRAY_CARRIAGE_X_IN in from it."""
     parts = []
     ww, wd, az = SPRAY_BAR_WHEEL_W, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_AXLE_Z  # 20, 32, 36
     half = SPRAY_BAR_WHEEL_SP / 2          # 100 — wheel offset in Yd
@@ -177,10 +196,10 @@ def _carriage(xend, side, din):
     plate_t = SPRAY_CARRIAGE_PLATE_T
     plate_top = plate_z + plate_t
     cxc = xend + din * SPRAY_CARRIAGE_X_C   # wheel / axle CL
-    clx0 = xend + din * SPRAY_CLAMP_X0 - (SPRAY_CLAMP_PLATE_W if din < 0 else 0)   # clamp + wing outboard X (one footprint)
+    clx0 = xend + din * SPRAY_CARRIAGE_X0 - (SPRAY_CARRIAGE_FOOT_W if din < 0 else 0)   # cheek + wing outboard X (one footprint)
     wx0, wx1 = clx0, clx0 + SPRAY_CARRIAGE_WING_W
-    clamp_xs = [xend + din * (SPRAY_CLAMP_X0 + SPRAY_CLAMP_EDGE + k * SPRAY_CLAMP_BOLT_XP) for k in (0, 1)]
-    hr, chr_ = SPRAY_CARRIAGE_HOLE_D / 2, SPRAY_CLAMP_HOLE_D / 2
+    clamp_xs = [xend + din * (SPRAY_CARRIAGE_X0 + SPRAY_CHEEK_BOLT_EDGE + k * SPRAY_CHEEK_BOLT_XP) for k in (0, 1)]
+    hr, chr_ = SPRAY_CARRIAGE_HOLE_D / 2, SPRAY_CHEEK_HOLE_D / 2
     sx_s = (cxc - SPRAY_CARRIAGE_SADDLE_DX, cxc + SPRAY_CARRIAGE_SADDLE_DX)
 
     for s in (-1, 1):                       # near (-Yd) + far (+Yd) wing
@@ -190,7 +209,7 @@ def _carriage(xend, side, din):
         holes = [(cxc - SPRAY_CARRIAGE_SLOT_W / 2, cy - SPRAY_CARRIAGE_SLOT_L / 2,
                   cxc + SPRAY_CARRIAGE_SLOT_W / 2, cy + SPRAY_CARRIAGE_SLOT_L / 2)]
         holes += [(sx_, cy + k * SPRAY_CARRIAGE_SADDLE_DY, hr) for sx_ in sx_s for k in (-1, 1)]
-        holes += [(bx, GY + s * SPRAY_CLAMP_BOLT_DY, chr_) for bx in clamp_xs]
+        holes += [(bx, GY + s * SPRAY_CHEEK_WING_Y, chr_) for bx in clamp_xs]
         parts.append(draw.ruby_prism(f"Carriage Wing {side}", [(wx0, wy0), (wx1, wy0), (wx1, wy1), (wx0, wy1)],
                                      plate_z, plate_t, color=C_ALUM, holes=holes))
         parts.append(draw.ruby_cylinder(f"Wheel {side}", cxc - ww / 2, cy, az, wd / 2, ww,
@@ -211,30 +230,35 @@ def _carriage(xend, side, din):
                 parts.append(draw.ruby_hex_nut(f"Axle Saddle Nyloc M6 {side}", sx_, by, plate_top,
                                                SPRAY_CARRIAGE_NUT_AF, SPRAY_CARRIAGE_NUT_H, color=C_BOLT))
 
-    # ── beam clamp (Sheet 12): bottom + top plate sandwich the beam, the same X footprint as the wing (outer edge
-    # SPRAY_CLAMP_X0 past the open beam end); beside each beam face a LOWER and an UPPER spacer per screw capture the carriage wing.
-    # M5 flat heads come up through the countersunk bottom plate and thread into the tapped top plate,
-    # so nothing stands proud below (tray) or above (walkway arms). ──
-    ct, cw, cl = SPRAY_CLAMP_PLATE_T, SPRAY_CLAMP_PLATE_W, SPRAY_CLAMP_PLATE_L
-    parts.append(draw.ruby_box(f"Bottom Clamp {side}",
-                             clx0, GY - cl / 2, ZB - ct, cw, cl, ct, color=C_CLAMP))
-    parts.append(draw.ruby_box(f"Top Clamp {side}",
-                             clx0, GY - cl / 2, ZT, cw, cl, ct, color=C_CLAMP))
-    sw_, sr, hr = SPRAY_CLAMP_SPACER_W, SPRAY_CLAMP_SCREW_D / 2, SPRAY_CLAMP_HEAD_D / 2
-    head_z = ZB - ct + SPRAY_CLAMP_CSK_RECESS
-    for by_ in (GY - SPRAY_CLAMP_BOLT_DY, GY + SPRAY_CLAMP_BOLT_DY):   # near + far beam faces
+    # ── cheeks (Sheet 12): a 304 angle per wing — vertical leg on the beam face, through-bolted across the hollow beam
+    # to the opposite cheek over a crush tube; horizontal leg on the wing top, bolted to it (head under the wing, nyloc on the leg top). Nothing sits under the beam. ──
+    bw2, ct, cl = SPRAY_BAR_BEAM / 2, SPRAY_CHEEK_T, SPRAY_CHEEK_LEG
+    cz0 = plate_top
+    for s_ in (-1, 1):
+        y_face = GY + s_ * bw2
+        parts.append(draw.ruby_box(f"Cheek Angle Vertical Leg {side}", clx0, min(y_face, y_face + s_ * ct), cz0,
+                                   SPRAY_CHEEK_L, ct, cl, color=C_CLAMP))
+        parts.append(draw.ruby_box(f"Cheek Angle Horizontal Leg {side}", clx0, min(y_face, y_face + s_ * cl), cz0,
+                                   SPRAY_CHEEK_L, cl, ct, color=C_CLAMP))
         for bx_ in clamp_xs:
-            parts.append(draw.ruby_box(f"Clamp Spacer Lower {side}",
-                                     bx_ - sw_ / 2, by_ - sw_ / 2, ZB, sw_, sw_,
-                                     SPRAY_CLAMP_SPACER_LO_H, color=C_ALUM))
-            parts.append(draw.ruby_box(f"Clamp Spacer Upper {side}",
-                                     bx_ - sw_ / 2, by_ - sw_ / 2, plate_top, sw_, sw_,
-                                     SPRAY_CLAMP_SPACER_HI_H, color=C_ALUM))
-            parts.append(draw.ruby_cylinder(f"Clamp Screw M5 {side}",
-                                          bx_, by_, head_z, sr, SPRAY_CLAMP_SCREW_L,
-                                          color=C_BOLT, axis="z"))
-            parts.append(_csk_head(f"Clamp Screw CSK Head {side}", bx_, by_,
-                                   head_z, head_z + hr - sr, hr, sr, C_BOLT))
+            wy = GY + s_ * SPRAY_CHEEK_WING_Y
+            parts.append(draw.ruby_cylinder(f"Cheek Wing Bolt M5 {side}", bx_, wy, plate_z,
+                                            SPRAY_CHEEK_BOLT_D / 2, SPRAY_CHEEK_WING_BOLT_L, color=C_BOLT, axis="z"))
+            parts.append(draw.ruby_hex_nut(f"Cheek Wing Bolt Head M5 {side}", bx_, wy, plate_z - SPRAY_M5_HEAD_H,
+                                           SPRAY_M5_AF, SPRAY_M5_HEAD_H, color=C_BOLT))
+            parts.append(draw.ruby_hex_nut(f"Cheek Wing Nyloc M5 {side}", bx_, wy, cz0 + ct, SPRAY_M5_AF,
+                                           SPRAY_M5_NYLOC_H, color=C_BOLT))
+    bz = PROC_TRAY_FLOOR_Z_LOW + SPRAY_CHEEK_BOLT_RISE
+    g2 = SPRAY_CHEEK_GRIP / 2
+    for bx_ in clamp_xs:
+        parts.append(draw.ruby_cylinder(f"Cheek Through-Bolt M5 {side}", bx_, GY - g2, bz, SPRAY_CHEEK_BOLT_D / 2,
+                                        SPRAY_CHEEK_BOLT_L, color=C_BOLT, axis="y"))
+        parts.append(draw.ruby_hex_nut(f"Cheek Through-Bolt Head M5 {side}", bx_, GY - g2 - SPRAY_M5_HEAD_H, bz, SPRAY_M5_AF, SPRAY_M5_HEAD_H,
+                                       axis="y", color=C_BOLT))
+        parts.append(draw.ruby_hex_nut(f"Cheek Through-Bolt Nyloc M5 {side}", bx_, GY + g2, bz, SPRAY_M5_AF, SPRAY_M5_NYLOC_H, axis="y",
+                                       color=C_BOLT))
+        parts.append(draw.ruby_cylinder(f"Crush Tube {side}", bx_, GY - SPRAY_CRUSH_TUBE_L / 2, bz,
+                                        SPRAY_CRUSH_TUBE_OD / 2, SPRAY_CRUSH_TUBE_L, color=C_CLAMP, axis="y"))
     return parts
 
 
@@ -377,9 +401,10 @@ def build_feed_pole():
     for sxx in (cx - hp, cx + hp):
         for syy in (by - hp, by + hp):
             parts.append(draw.ruby_cylinder("Flange Self-Drilling Screw",
-                                          sxx, syy, ZT - 4, 1.8, 4 + ft, color=c_bolt, axis="z"))
-            parts.append(draw.ruby_cylinder("Flange Screw Head",
-                                          sxx, syy, ZT + ft, 3, 2.5, color=c_bolt, axis="z"))
+                                          sxx, syy, ZT + ft - SPRAY_JOINT_SCREW_L, SPRAY_JOINT_SCREW_D / 2,
+                                          SPRAY_JOINT_SCREW_L, color=c_bolt, axis="z"))
+            parts += _dome_head("Flange Screw Head (#10 rounded Phillips)", sxx, syy, ZT + ft,
+                                SPRAY_JOINT_SCREW_HEAD_D, SPRAY_JOINT_SCREW_HEAD_H, c_bolt)
     # housing dome around the ball (igumid G)
     parts.append(draw.ruby_cylinder("Ball-Joint Housing (igus GFSM-10)",
                                   cx, by, ZT + ft, SPRAY_JOINT_DOME_D / 2, SPRAY_JOINT_BALL_Z + 8 - ft, color="#3A3A40", axis="z"))
@@ -388,7 +413,7 @@ def build_feed_pole():
     # One axis from the ball center to the operator's hand: the M10 stud, the jam nut, the turned adapter on the
     # stud's last SPRAY_ARM_STUD_ENGAGE of thread, the slit arm tube over the adapter spigot (butting its shoulder),
     # the clamp collar centered on the spigot, then the pole from the tube's top end.
-    op_y, op_z = 640, 1300             # operator hand — pole raised ~25° steeper (toward vertical) for coil separation
+    op_y, op_z = SPRAY_POLE_HAND_YD, SPRAY_POLE_HAND_Z
     ball_z = ZT + SPRAY_JOINT_BALL_Z    # ball center inside the housing
     B = (cx, by, ball_z)
     O = (cx, op_y, op_z)
@@ -428,7 +453,7 @@ def build_feed_pole():
     # short hose stub on the branch of the reducing barbed tee spliced into the manifold at the beam CL (Sheet 7).
     # The branch points +Yd, level with the manifold, so nothing stands above the beam top but the hose itself.
     M = at(s_top)                            # tube top = pole joint
-    A = (cx, by - 24, ball_z + 20)          # arm base, near the ball joint
+    A = (cx, by - SPRAY_FEED_HOSE_ARM_DY, ball_z + SPRAY_FEED_HOSE_RISE)   # arm base, near the ball joint
     hr = SPRAY_FEED_HOSE_OD / 2
     hoff = SPRAY_ARM_COLLAR_OD / 2 + hr      # clamp-collar radius + hose radius — the hose clears the collar
     ey = poly_cy + SPRAY_FEED_ELBOW_Y        # elbow corner Yd

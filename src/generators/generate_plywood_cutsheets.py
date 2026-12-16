@@ -33,6 +33,7 @@ import generate_corridor_water_panel as cwp                    # noqa: E402  (co
 from tbs_constants import BA_PACK_W, BA_D  # noqa: E402
 from tbs_constants import APRON_LIP_DROP, HP_JAMB_YD_L, HP_STILE_YD0, HP_FIXED_BOX_YD1  # noqa: E402
 import generate_electrical_model as em                          # noqa: E402  (EP backboard notches — single source)
+from tbs_constants import BV05_Z  # noqa: E402
 import generate_lighttrap_model as lt                          # noqa: E402  (apron/stub bounding blanks — single source; 3D is authoritative)
 from tbs_drawing import draw_notes, leader, fmt_num, fmt_dia   # noqa: E402
 from tbs_title_block import title_block                        # noqa: E402
@@ -160,7 +161,7 @@ GROUPS = [
         dict(key="ep-backing-panel", stock=STOCK_HD, pieces=[
             ("EP electrical backboard", EP_BACK_W, EP_BACK_H, 1, "interior wall electrical backboard — MPPT / battery / inverter / disconnects / IP65 box (gear-column ply from the electrical model; finish-agnostic → shares the chem-shelf UV-white sheet)" + _cuts_note(CUTOUTS["EP electrical backboard"]).replace("valve cutout", "cantilever-plate notch")),
             ("EP side lip, shelf side (splash wall)", em.EP_SPLASH_D, em.EP_LIP_H, 1, "−X side lip beside the chem shelf, as deep as the shelf — splash wall between the shelf chemistry and the DC gear; UV-white face toward the shelf, edges sealed; 9mm rebates for the fascia + MPPT cross-member"),
-            ("EP side lip, far side", em.EP_LIP_D, em.EP_LIP_H, 1, "+X side lip; 9mm rebates for the fascia + MPPT cross-member"),
+            ("EP side lip, far side", em.EP_LIP_D, em.EP_LIP_H, 1, f"+X side lip; 9mm rebates for the fascia + MPPT cross-member; {em.EP_LIP_VALVE_NOTCH_D}mm-deep relief on the front edge, Z{BV05_Z - em.EP_LIP_VALVE_NOTCH_HALF}–{BV05_Z + em.EP_LIP_VALVE_NOTCH_HALF} (BV-05 handle)"),
             ("EP fascia (switch panel)", em.EP_XM_W, em.EP_FASCIA_H, 1, f"carries the switch row (main · PV · Cct-E · pumps) + the interior E-stop; seated 9mm into both lips; {len(em.EP_FASCIA_HOLES)} drilled cable holes + the E-stop window"),
             ("EP MPPT cross-member", em.EP_XM_W, em.EP_MPPT_XM_H, 1, f"MPPT 100/50 + the D/F relay block surface-mount on it; seated 9mm into both lips; {len(em.MPPT_XM_HOLES)} drilled PV-lead holes"),
             ("EP battery shelf", BA_PACK_W, BA_D, 1, "carries the optional 2nd battery pack over pack 1"),

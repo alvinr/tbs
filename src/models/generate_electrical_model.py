@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, CABLE_8AWG_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H, ANL_STUD_PITCH
-from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T, FP_X_L, FP_X_R
+from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T, FP_X_L, FP_X_R, BV05_Z
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z
 from tbs_constants import FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
@@ -158,6 +158,8 @@ EP_PLY_X0, EP_PLY_X1, EP_PLY_Z0 = EP_X - 12, EP_X + EP_COL_W + 12, BA_H_LO - 12 
 # wall as deep as the chem shelf), and the fascia + MPPT cross-member, each spanning the lips and seated 9mm into a
 # rebate in each.
 EP_LIP_H, EP_LIP_D = (EP_H_HI + 12) - (BA_H_LO - 12), 100
+# The +X lip's front edge is relieved where the BV-05 selector handle swings past it (pinhole wall, Z ≈ BV05_Z).
+EP_LIP_VALVE_NOTCH_D, EP_LIP_VALVE_NOTCH_HALF = 6, 60   # notch depth back from the lip front (Yd) · half-height about BV05_Z
 EP_XM_W = (EP_PLY_X1 - EP_PLY_X0) - 2 * 18 + 2 * 9
 EP_MPPT_XM_H = MPPT_H + 30
 
@@ -644,8 +646,15 @@ def power_core(external_links=True, links_only=False):
     for side, lx, ld in (("left", _ply_x0, EP_SPLASH_D), ("right", _ply_r - 18, EP_LIP_D)):
         notch = [(0, t + 2, BA_H_LO - 12, h + 2) for x0, x1, t, h in _cant if x0 < lx + 18 and x1 > lx]   # over a cantilever plate
         nm = "Plywood side lip (left, 18mm, shelf splash wall)" if side == "left" else f"Plywood side lip ({side}, 18mm)"
-        p.append(draw.ruby_box(nm, lx, 0, BA_H_LO - 12, 18, ld, _ply_h, color=draw.C_PLY,
-                               alpha=0.3, cutouts=notch or None, hole_axis="x"))
+        z_lo, z_hi = BA_H_LO - 12, BA_H_LO - 12 + _ply_h
+        if side == "right":                                # one board, its front edge relieved where the BV-05 handle swings
+            nz0, nz1 = BV05_Z - EP_LIP_VALVE_NOTCH_HALF, BV05_Z + EP_LIP_VALVE_NOTCH_HALF
+            spans = [(z_lo, nz0, ld, notch), (nz0, nz1, ld - EP_LIP_VALVE_NOTCH_D, []), (nz1, z_hi, ld, [])]
+        else:
+            spans = [(z_lo, z_hi, ld, notch)]
+        for z0_, z1_, d_, cut_ in spans:
+            p.append(draw.ruby_box(nm, lx, 0, z0_, 18, d_, z1_ - z0_, color=draw.C_PLY,
+                                   alpha=0.3, cutouts=cut_ or None, hole_axis="x"))
     # IP65 enclosure — ghosted weatherproof box over the fuse block + busbars + charge fuse (the DC
     # distribution terminals that need sealing), mounted ON the plywood (its back IS the plywood). The
     # MPPT, main disconnect, battery and inverter mount on the plywood outside it.

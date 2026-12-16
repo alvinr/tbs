@@ -2296,6 +2296,10 @@ SPRAY_JOINT_FLANGE, SPRAY_JOINT_FLANGE_T = 38, 6.5
 SPRAY_JOINT_HOLE_PITCH, SPRAY_JOINT_HOLE_D = 26, 5.3
 SPRAY_JOINT_H, SPRAY_JOINT_STUD_D, SPRAY_JOINT_THREAD_L = 43.5, 10, 16
 SPRAY_JOINT_DOME_D, SPRAY_JOINT_BALL_Z = 24, 13                    # dome Ø · ball center above the flange bottom (scaled)
+# Flange screws: McMaster 90415A129 #10 × 1in 18-8 Phillips rounded-head drilling screw (eng-specs drawing): head Ø0.373in ×
+# 0.133in, thread Ø0.19in, 1in under the head.
+SPRAY_JOINT_SCREW_HEAD_D, SPRAY_JOINT_SCREW_HEAD_H = 9.47, 3.38
+SPRAY_JOINT_SCREW_D, SPRAY_JOINT_SCREW_L = 4.83, 25.4
 # Wheel carriage (Sheet 5 arrangement): at each beam end two SEPARATE 6061 wings (a notched fork), one each side of
 # the beam, each carrying one wheel that pokes UP through a slot in its wing. The Ø10 axle runs in X BELOW the wing
 # and bears on its underside; two formed saddle straps (one each side of the wheel) cradle it, each bolted UP
@@ -2333,6 +2337,7 @@ SPRAY_CLAMP_SCREW_L  = 50      # M5×50 flat head (overall length, head included
 SPRAY_CLAMP_GRIP     = 2 * SPRAY_CLAMP_PLATE_T + SPRAY_BAR_BEAM_H             # = 50.8mm — top-plate top → bottom-plate underside
 SPRAY_CLAMP_TIP_IN   = round(SPRAY_CLAMP_GRIP - SPRAY_CLAMP_CSK_RECESS - SPRAY_CLAMP_SCREW_L, 2)  # = 0.3mm — tip above the bottom-plate underside
 SPRAY_CLAMP_ENGAGE   = round(SPRAY_CLAMP_PLATE_T - SPRAY_CLAMP_TIP_IN, 2)  # = 6.05mm of thread in the bottom plate (1.2d)
+SPRAY_CARRIAGE_BOTTOM_CLR = round(SPRAY_BAR_BEAM_BOT_RISE - SPRAY_CLAMP_PLATE_T, 2)  # = 2.65mm — bottom clamp plate (the carriage's lowest part) above the tray floor
 SPRAY_CLAMP_SPACER_W = 12.7    # 1/2in square 6061-T6 bar as purchased — block footprint Yd × X, centered on its screw
 # The spacer blocks sit FLUSH with the clamp-plate edges: each screw is half a block (rounded to the half mm) in from
 # the plate's end and side edges, so the block centered on it reaches the plate edge (0.15mm shy nominally — inside
@@ -2393,6 +2398,14 @@ SPRAY_MANIFOLD_CLIP_WALL = 3                                        # figure-8 w
 SPRAY_MANIFOLD_TAIL    = SPRAY_MANIFOLD_FOLD_L + SPRAY_MANIFOLD_CLIP_T + 4   # = 35mm — fold apex → tail end (4mm through the clamp)
 SPRAY_MANIFOLD_CUT_L   = SPRAY_MANIFOLD_L + 2 * SPRAY_MANIFOLD_TAIL  # = 4246mm — LDPE cut length: apex to apex + both fold-back tails
 SPRAY_NOZZLE_TIP_D     = 13                                          # jet tip Ø (DIG 110B, est. — no drawing on file)
+# Jet geometry (DIG 110B, sizes est. — no drawing on file; shape confirmed 2026-12-16): the barb pierces the manifold at
+# 3 o'clock (its outboard side, level with its CL), a neck projects sideways, and the jet body drops to a downward orifice.
+SPRAY_JET_NECK_L       = 4                                           # barb neck outside the manifold wall, Yd (mm)
+SPRAY_JET_NECK_D       = 8                                           # neck Ø (mm)
+SPRAY_JET_BODY_W       = 6                                           # jet body width along Yd (mm)
+SPRAY_JET_DROP         = 10                                          # manifold CL → orifice (body bottom) (mm)
+SPRAY_JET_Y_OFF        = SPRAY_BAR_POLY_OD / 2 + SPRAY_JET_NECK_L + SPRAY_JET_BODY_W / 2   # = 18.95mm — manifold CL → orifice, Yd
+SPRAY_JET_TIP_RISE     = SPRAY_BAR_BEAM_BOT_RISE + SPRAY_BAR_BEAM_H / 2 - SPRAY_JET_DROP  # = 18.05mm — orifice above the tray floor top
 SPRAY_NOZZLE_END_MIN   = math.ceil(SPRAY_MANIFOLD_FOLD_L + SPRAY_MANIFOLD_CLIP_T + SPRAY_NOZZLE_TIP_D / 2)  # = 38mm — fold apex → first jet CL: tip clear of the figure-8 clamp
 SPRAY_BAR_N_NOZZLES    = int((SPRAY_MANIFOLD_L - 2 * SPRAY_NOZZLE_END_MIN) // SPRAY_BAR_NOZZLE_PITCH) + 1   # = 42
 SPRAY_NOZZLE_X_L       = (SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2 - (SPRAY_BAR_N_NOZZLES - 1) * SPRAY_BAR_NOZZLE_PITCH // 2  # = 404mm

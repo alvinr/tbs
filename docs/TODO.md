@@ -28,7 +28,8 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Every blueprint on white: water-system, plywood cut-sheets, support detail (ae09e652b)
 - [x] Tidy-labels pass on spray-bar Sheets 1–14
 - [x] Beam-clearance dims: Sheet 2 '9mm SPRAY' → 9mm BEAM CLR; Sheet 1 tray drawn on its shims, its 27.5mm (container-floor datum) → 9mm BEAM CLR
-- [ ] Jet position + tip height: 3D (tip 10mm above floor, under the manifold), Sheet 2 (18mm, side of the manifold), Sheet 7 (hangs 20mm below the manifold, into the floor) and Sheet 1 disagree; no DIG 110B drawing — measure one, decide bottom vs side tap, then one SPRAY_NOZZLE_* set + JET TIP dim
+- [x] Jet = Sheet 2's side tap (barb at 3 o'clock, sideways neck, orifice down), one SPRAY_JET_* set in 3D + Sheets 1/2/4/6/7; JET TIP 18.1mm and CARRIAGE CLR 2.65mm (bottom clamp plate) dims added
+- [ ] DECISION — end jet vs fold-back tail: the side-tap end jets (est. 13mm wide) overlap the outboard tail end by ~3.5mm (tail to 35mm from the apex, jet CL at 38mm). Measure a 110B head; if wider than ~6mm, move the end jets in (40 jets keeps the CL clear) or shorten the tail
 - [ ] Ball-joint flange screws drawn as #10 rounded Phillips heads in 3D (90415A129 head) — rides the cascade with the spray 3D flip
 
 **Queued next — manufacturing-ready blueprint pass** (order proposed, awaiting confirmation)

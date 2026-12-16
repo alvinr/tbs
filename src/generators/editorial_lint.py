@@ -209,7 +209,9 @@ def warn_thousands_sep() -> list[str]:
                 continue                              # trailing operand is actually a decimal (formula)
             if m.end() < len(text) and text[m.end()] == "-":
                 continue                              # "4× 6061-T6": a count × an alloy designation
-            for op in (g for g in m.groups() if g):
+            for gi, op in ((i, g) for i, g in enumerate(m.groups(), 1) if g):
+                if m.end(gi) < len(text) and text[m.end(gi)].isalpha():
+                    continue                          # "1× 74405T157": a catalog number, not a quantity
                 if "," not in op and op.isdigit() and len(op) >= 4:
                     issues.append(f"{fn}:{_loc(text, m.start())}  "
                                   f"'{op}' (dimension) → '{int(op):,}'")

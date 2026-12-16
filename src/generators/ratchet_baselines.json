@@ -6,7 +6,7 @@
   "src/generators/generate_assembly_overview.py": 29,
   "src/generators/generate_electrical_diagram.py": 78,
   "src/generators/generate_favicon.py": 3,
-  "src/generators/generate_film_plane_mechanism.py": 231,
+  "src/generators/generate_film_plane_mechanism.py": 228,
   "src/generators/generate_floor_anchor_map.py": 19,
   "src/generators/generate_floorplan_diagram.py": 5,
   "src/generators/generate_hingepanel_diagram.py": 234,

@@ -42,7 +42,7 @@ from dataclasses import dataclass
 
 import costing # reconciliation guardrail (EXPECTED) + the cost cascade it still owns
 from tbs_constants import MAG_N_TOTAL, MAG_TAPE_LEN # muslin magnetic mount
-from tbs_constants import C_HGT, FP_RAIL_ZC_TOP, FP_RAIL_WEB, XSLIDE_UHMW_T, XSLIDE_CARR_LEN, XSLIDE_X_CARR_D, XSLIDE_CARR_H, XSLIDE_Z_CARR_W, XSLIDE_Z_CARR_D, FP_J1_SPACER_L, FP_LIFT_L_YD, FP_LIFT_L_W, FP_LIFT_L_UP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_KNOB_H, FP_BRAKE_SEAT_DROP, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_STUD_X, FP_TR_BRAKE_LEDGE_OVER, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_FORCE  # film-plane corner fab + TR brake
+from tbs_constants import C_HGT, FP_RAIL_ZC_TOP, FP_RAIL_WEB, XSLIDE_UHMW_T, XSLIDE_CARR_LEN, XSLIDE_X_CARR_D, XSLIDE_CARR_H, XSLIDE_Z_CARR_W, XSLIDE_Z_CARR_D, FP_J1_SPACER_L, FP_LIFT_L_YD, FP_LIFT_L_W, FP_LIFT_L_UP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_KNOB_H, FP_BRAKE_SEAT_DROP, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_STUD_X, FP_TR_BRAKE_LEDGE_OVER, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_FORCE, FP_RACK_STOP_L, FP_RACK_STOP_H, FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_SCREW_DEPTH  # film-plane corner fab + TR brake + rack-back stop
 from tbs_constants import LT_LSTUB_SPIGOT_D, LT_LSTUB_SPIGOT_L, LT_LSTUB_BOLT_N, LT_LSTUB_PCD, LT_STUB_BOT_L, LT_BRG_PLATE_BORE_UP, LT_BRG_PLATE_BORE_LO, LT_STUB_BAR_D, LT_STUB_FILLET_R, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD, LT_STUB_FLANGE_BOLT_N, LT_STUB_FLANGE_BOLT_D, LT_DRUM_HEIGHT  # drum hub
 from tbs_constants import LT_HOUSING_RING_R, LT_HOUSING_RING_N, LT_HOUSING_RING_ARC, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_SEG_L  # housing rivet ring
 from tbs_constants import PDH_MOUNT_BOLT_L, PDH_MOUNT_WASHER_T, PDH_PLATE_T, PDH_ADAPT_T, PDH_MOUNT_ENGAGE  # front-plate mount bolt
@@ -1151,7 +1151,7 @@ PARTS: list[Part] = [
          datasheet="eng-specs/92605A127_Stainless Steel Flat-Tip Set Screw.pdf"),
     Part("fp-pad-stock", "UHMW strip ⅛in × 6in × 1 ft, adhesive-ready (etched one side) — cross-slide pads", "plastics-sheet",
          "film", 1, "1 ft strip", 11.44, 11.44, "McMaster-Carr", part_no="4196A14", url="https://www.mcmaster.com/4196A14/",
-         spec="8 X pads 60 × 38.1 + 4 Z pads 54 × 38.1 (Sheet F4 D/E) from one 152 × 305mm strip. Etched face bonds into the carriage slot.",
+         spec="8 X pads 60 × 38.1 + 4 Z pads 54 × 38.1 (Sheet F4 D/E) + 4 rack-back stop faces 53.7 × 31.75 (F2 Detail S) + the TR brake pad Ø18 (F3 View C) from one 152 × 305mm strip. Etched face bonds to the part.",
          datasheet="eng-specs/4196A14_Slippery UHMW Polyethylene Strip.pdf"),
     Part("fp-j1-spacer", "6061 aluminum bar ¾ × 1in, 2 ft — J1 spacers (4 × 148mm, plain)", "aluminum",
          "film", 1, "2 ft bar", 24.32, 24.32, "McMaster-Carr", part_no="8975K14", url="https://www.mcmaster.com/8975K14/",
@@ -1172,6 +1172,14 @@ PARTS: list[Part] = [
          "film", 2, "ea", 15, 30, "Local fab",
          spec=f"Fab, est. — quote pending. From fp-liftout-angle: cut 2 × {FP_LIFT_L_YD[1] - FP_LIFT_L_YD[0]}mm, trim the horizontal leg to {FP_LIFT_L_W}mm and the vertical leg to {FP_LIFT_L_UP}mm, "
               "drill 2× Ø6.6 for the stub screws (countersunk in the stub's flange, not the bracket) + 1× Ø6.6 for the far thumb screw, deburr (F10 A–C). With them: tap M6 in each removable's bottom flange (thumb) and drill + countersink the stub flanges."),
+    Part("fp-rack-stop", "6061 aluminum flat bar ¼ × 1¼in, 1 ft — rack-back stop blocks (4 × 53.7mm)", "aluminum",
+         "film", 1, "1 ft bar", 8, 15, "McMaster-Carr", "Metal Supermarkets",
+         spec=f"SKU pending — source: 6061-T6 flat bar ¼ × 1¼in (6.35 × 31.75mm), 1 ft. 4 blocks × {FP_RACK_STOP_L:g}mm + kerf (≈220 of 305mm), one per rail far end (Sheet F2 Detail S). "
+              f"UHMW face from fp-pad-stock; 2× fp-brake-seat-screw each."),
+    Part("fp-rack-stop-fab", "Rack-back stops — cut 4, drill/tap, bond UHMW, match-drill the webs (Sheet F2 Detail S)", "fabrication-labor",
+         "film", 4, "ea", 8, 15, "Local fab",
+         spec=f"Fab, est. — quote pending. Cut + square the block, 2× M4×0.7 tapped {FP_RACK_STOP_SCREW_DEPTH}mm deep in the web end at ±{FP_RACK_STOP_SCREW_DZ}mm, bond a {FP_RACK_STOP_L:g} × {FP_RACK_STOP_H:g} × {XSLIDE_UHMW_T:g}mm UHMW face; "
+              "at install rack the skate to FP_Y, butt the face on the carriage plate's far edge, match-drill 2× Ø4.5 through the web and countersink its outer face."),
     Part("fp-cam-clamp", "McMaster 5128A63 low-profile hold-down toggle clamp (rail brake)", "fasteners-hardware",
          "film", 2, "ea", 12.93, 12.93, "McMaster-Carr", part_no="5128A63", url="https://www.mcmaster.com/5128A63/",
          spec="Toggle rail-brake — ONE per corner at BL + BR = 2 (TR has only 50mm to the ceiling: a star-knob brake, fp-tr-brake-*; TL has none: three corners fix the plane, locks C2 2026-12-12). Low-profile hold-down toggle clamp: base ~19×22mm (2× M4×0.7, ~15.7mm hole spacing), ~7.6mm profile closed, ~69mm handle, hold-down reach ~22mm, adjustable spindle. Mounts on the carriage plate (small mount tab/bracket to seat the base + aim the spindle); the UHMW-padded spindle pinches DOWN on the U-channel TOP FLANGE to lock the skate at depth for the shot + transport (self-reacting — load rollers react on the bottom flange, Section A-A / Sheet E5). $12.93 ea firm (2026-07-30). Handle needs swing clearance vs the rail/ACM — verify at the bench.",
@@ -1203,7 +1211,7 @@ PARTS: list[Part] = [
          spec="SKU pending. The 5128A63's own spindle is too short once the base sits on the seat ledge (its tip only reaches the base plane; the flange is 13mm below). Replace with a 40mm length of M4 rod, reusing the clamp's two nuts and neoprene tip."),
     Part("fp-brake-seat-screw", "M4×0.7 × 10 flat-head (90° countersunk) hex-drive screw, 18-8 SS — seat angle → carriage plate", "fasteners-hardware",
          "film", 1, "pk", 6, 9, "McMaster-Carr",
-         spec="SKU pending — source: M4×0.7 × 10mm flat-head (90° countersunk) hex-drive screw, 18-8 stainless, smallest pack (≥6). 2 per seat (BL, BR seat angles + the TR seat = 6 used): head flush in the seat leg, into M4 tapped holes match-drilled in the carriage plate's rail-side face 5mm above the leg bottom (Sheet F3 View C)."),
+         spec="SKU pending — source: M4×0.7 × 10mm flat-head (90° countersunk) hex-drive screw, 18-8 stainless, smallest pack (≥14). 2 per seat (BL, BR seat angles + the TR seat = 6): head flush in the seat leg, into M4 tapped holes match-drilled in the carriage plate's rail-side face 5mm above the leg bottom (Sheet F3 View C). + 2 per rack-back stop (×4 = 8): head flush in the web's outer face, into the block (Sheet F2 Detail S). 14 used."),
     Part("bolt-m4x12", "M4×0.7 × 12 hex bolt, 304 SS — toggle-clamp base mount", "fasteners-hardware",
          "film", 24, "ea", 11.18 / 24, 11.18 / 24, "McMaster-Carr", part_no="91280A134",
          url="https://www.mcmaster.com/91280A134/",

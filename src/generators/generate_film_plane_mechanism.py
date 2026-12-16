@@ -30,7 +30,7 @@ from matplotlib.patches import Rectangle, Circle, Arc, Ellipse, Polygon
 
 from tbs_constants import FP_X_L, FP_X_R, FP_Y, FP_Y_MIN, FP_W, FP_H, PH_X as PH_X_C, MAX_TILT_DEG, MAX_SWING_DEG, DIAGRAMS_DIR, FP_ANGLE_LEG, FP_ANGLE_T, MAG_SPACING, MAG_N_TOTAL, MAG_D, MUSLIN_CUT_W, MUSLIN_CUT_H, BRACE_Z_BOT, BRACE_Z_TOP, C_WID, C_LEN, C_HGT, WALL_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, DRUM_CY, DRUM_R, DRUM_CX, DRUM_D
 from tbs_constants import XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, XSLIDE_UHMW_T, XSLIDE_GIB_W, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_AXLE_OD, SKATE_ROLLER_SP, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, CARRIAGE_AXLE_ROW_SP, CARRIAGE_PLATE_KEEPER_EDGE, SKATE_LOAD_Z, SKATE_KEEPER_Z, SKATE_KEEPER_CLR, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H
-from tbs_constants import PH_D, FP_BRAKE_SEAT_SCREW_HOLE_D, FP_BRAKE_SEAT_SCREW_CSK_D, FP_STOP_EDGE, FP_STOP_PROUD, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_FORCE, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_T, FP_TR_BRAKE_SPRING_H0, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_SPRING_S, FP_TR_BRAKE_SPRING_E, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_LEDGE_OVER, FP_TR_BRAKE_STUD_X, FP_RAIL_BRAKE_SPINDLE_DY, FP_BRAKE_SEAT_DROP, FP_BRAKE_SEAT_T, FP_BRAKE_SEAT_SCREW_UP, FP_BRAKE_SEAT_SCREW_END, disc_spring_force, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_CLEVIS_LEG_H, FP_CLEVIS_END_R, clevis_leg_profile, FP_ZBAR_SCREW_Z, RWK_AH, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END
+from tbs_constants import PH_D, FP_BRAKE_SEAT_SCREW_HOLE_D, FP_BRAKE_SEAT_SCREW_CSK_D, FP_STOP_EDGE, FP_STOP_PROUD, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_FORCE, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_T, FP_TR_BRAKE_SPRING_H0, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_SPRING_S, FP_TR_BRAKE_SPRING_E, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_LEDGE_OVER, FP_TR_BRAKE_STUD_X, FP_RAIL_BRAKE_SPINDLE_DY, FP_BRAKE_SEAT_DROP, FP_BRAKE_SEAT_T, FP_BRAKE_SEAT_SCREW_UP, FP_BRAKE_SEAT_SCREW_END, FP_RACK_STOP_L, FP_RACK_STOP_H, FP_RACK_STOP_T, FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_SCREW_DEPTH, FP_RACK_STOP_YD, disc_spring_force, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_J1_SPACER_TRIM, FP_CLEVIS_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_SWIVEL, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_D, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_SCREW_X, FP_CLEVIS_LEG_H, FP_CLEVIS_END_R, clevis_leg_profile, FP_ZBAR_SCREW_Z, RWK_AH, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, SKATE_KEEPER_W, SKATE_KEEPER_AXLE_LEN, SKATE_AXLE_END
 from tbs_constants import XSLIDE_CARR_LEN, MUSLIN_FRAME_INSET, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, FP_HANGER_W, FP_HANGER_T, FP_FRAME_BOT_RAISE, FP_UJ_INSET, FP_FRAME_W, FP_FRAME_H, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_FRAME_Z1, J2_FILLET
 from tbs_constants import (RAIL_X_L, PIVOT_X, PIVOT_YD, PIVOT_POST_OD, PIVOT_PLATE_D, PIVOT_PLATE_T, FLOOR_PLATE_T, FLOOR_SUBPLATE_WALL_GAP, FP_RAIL_WEB,
                           FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_CORNER_SEAT_PLATE_T, C_HGT)
@@ -1636,6 +1636,9 @@ def right_flanged(ax):
             ax.add_patch(plt.Rectangle((yhd - 3, bz - 5), 6, 10, fc="#3A3A42", ec=OUT, lw=0.5, zorder=10))     # HEX HEAD — outside
             ax.add_patch(plt.Rectangle((ynt - 2.5, bz - 4.5), 5, 9, fc="#6A6A72", ec=OUT, lw=0.6, zorder=10))  # NUT — inside
     leader(ax, -20, rz1, 180, 138, "wall plate + seat → wall — EXTERIOR plate + 4× M12 (hex heads OUTSIDE);\nBR = combined corner plate (F11) · TR = wall-seat saddle (F9)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
+    _rect(ax, FP_RACK_STOP_YD, rz0 + 4, FP_RACK_STOP_T + XSLIDE_UHMW_T, rz1 - rz0 - 8, C_POLY, z=11)   # rack-back stop (to scale in Yd)
+    leader(ax, FP_RACK_STOP_YD, rz1 - 4, C_WID - 700, 128, f"RACK-BACK STOP at FP_Y ({FP_Y}mm) — UHMW-faced block on the web,\nevery rail's far end; the carriage plate bears on it (F2 Detail S)",
+           ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, C_WID - 20, rz0 - 4, C_WID - 300, -44, "BR: no end flange — the rail end butts the plate and\n2× M8 flat-head screw it DOWN to the seat (F11)",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     ax.text(-260, 190, "RIGHT RAIL — FIXED WALL-TO-WALL  (permanent; no transport split)",
@@ -2401,6 +2404,27 @@ def sheet_f2():
     leader(axN, FP_LIFT_NEAR_THUMB_YD + 3, FP_LIFT_THUMB_Z + 3, 100, 22, "M6×1 tapped THRU the web\n(thumb screw, as Detail F)", ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG)
     axF = _rem_detail([0.58, 0.265, 0.36, 0.15], "DETAIL F — REMOVABLE cut end (true scale)", remL - 80, remL + 10, [(remL + FP_LIFT_THUMB_YD, 5.0, "tap")])
     leader(axF, remL + FP_LIFT_THUMB_YD, t, remL + 22, D - 14, f"M6×1 tapped THRU the BOTTOM flange (Ø5 drill),\n{-FP_LIFT_FAR_THUMB_X}mm toward the web from its centerline —\nthe thumb screw comes up through the L (F10);\nno far dowel", ha="left", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG)
+    # ── DETAIL S — RACK-BACK HARD STOP (one per rail, far end): 6061 block + bonded UHMW face; S1 = face view (X × Z) from the
+    #    pinhole side, S2 = plan (X × Yd). Web end at x 0. ──
+    axS = fig.add_axes([0.005, 0.262, 0.15, 0.135]); axS.set_aspect("equal"); axS.axis("off")
+    sL, sH, sT, uT = FP_RACK_STOP_L, FP_RACK_STOP_H, FP_RACK_STOP_T, XSLIDE_UHMW_T
+    s2 = -(sT + uT) - 26                                          # S2 datum (plan) below S1
+    axS.set_xlim(-22, sL + 16); axS.set_ylim(s2 - 22, sH + 14)
+    axS.add_patch(Rectangle((0, 0), sL, sH, fc="white", ec=OUT, lw=1.1, zorder=3))
+    for dz in (-FP_RACK_STOP_SCREW_DZ, FP_RACK_STOP_SCREW_DZ):
+        zh = sH / 2 + dz
+        for e in (-1.65, 1.65):
+            axS.plot([0, FP_RACK_STOP_SCREW_DEPTH], [zh + e] * 2, color=OUT, lw=0.5, ls=(0, (2, 1.5)), zorder=4)
+    axS.plot([-4, sL + 4], [sH / 2] * 2, color=DIM, lw=0.4, ls=(0, (6, 2, 1, 2)), zorder=2)
+    draw_dim_h(axS, 0, sL, sH, fmt_mm(sL), fs=4.4, font=FONT, offset=3)
+    draw_dim_v(axS, sL, 0, sH, fmt_mm(sH), fs=4.4, font=FONT, offset=3, right=True)
+    draw_dim_v(axS, 0, sH / 2 - FP_RACK_STOP_SCREW_DZ, sH / 2 + FP_RACK_STOP_SCREW_DZ, fmt_mm(2 * FP_RACK_STOP_SCREW_DZ), fs=4.4, font=FONT, offset=4)
+    axS.add_patch(Rectangle((0, s2), sL, uT, fc="white", ec=OUT, lw=1.0, hatch="....", zorder=3))
+    axS.add_patch(Rectangle((0, s2 + uT), sL, sT, fc="white", ec=OUT, lw=1.1, zorder=3))
+    draw_dim_v(axS, sL, s2, s2 + uT, fmt_mm(uT), fs=4.0, font=FONT, offset=3, right=True)
+    draw_dim_v(axS, sL, s2 + uT, s2 + uT + sT, fmt_mm(sT), fs=4.0, font=FONT, offset=9, right=True)
+    axS.text(0, s2 - 4, f"S2 plan: UHMW (dotted) faces the pinhole; 2× M4 tapped {FP_RACK_STOP_SCREW_DEPTH}mm deep", fontsize=4.0, color=OUT, va="top", **FONT)
+    axS.set_title("DETAIL S — RACK-BACK STOP ×4", fontsize=6.0, fontweight="bold", color=OUT, loc="left", **FONT)
     axA.text(-430, len(cuts) * pitch - 30, "A — CUT LIST  (web face; length compressed — section = 795M51 catalog profile, no fab)",
              fontsize=7.6, fontweight="bold", color=OUT, ha="left", **FONT)
 
@@ -2418,6 +2442,9 @@ def sheet_f2():
         "onto 2× Ø8 dowels at its near end and its cut end rests on the L bracket; its thumb screws thread into an M6 tap in the web (near, Detail N) and in the bottom flange (far, Detail F).",
         "3. The left skate parks on the STUB and rolls across the cut when focusing closer — the L bracket (F10) carries the removable's end "
         "level with the stub and its upright stands against both webs, holding the two pieces in line; nothing stands proud inside the channel at the joint (thumb-screw tip under the roller track).",
+        f"4. RACK-BACK STOP (Detail S, every rail's far end): ¼ × 1¼in 6061 bar cut {fmt_mm(FP_RACK_STOP_L)}, {fmt_mm(XSLIDE_UHMW_T)} UHMW bonded on the pinhole face. "
+        f"Rack the skate to FP_Y, butt the block's UHMW face on the carriage plate's far edge (block centred on the web centerline, end on the web), "
+        f"match-drill 2× Ø4.5 through the web at ±{FP_RACK_STOP_SCREW_DZ}mm, countersink the web's outer face, M4×10 flat-heads flush. FP_Y is then the focus datum.",
     ], 10, 98, 3.6, fs=6.2, title_fs=6.8, color=DIM, width=55, wrap=140, font=FONT)
 
     ax_tb = fig.add_axes([0.06, 0.012, 0.88, 0.052]); ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")

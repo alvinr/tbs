@@ -17,7 +17,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Pinhole centred on the image, X2442 / Z1253.5 (c142ec866)
 - [x] TR rail brake: 2× DIN 2093 C disc springs, 304 seat + cup, F3 View C (c142ec866)
 - [x] Fab lines: X/Z carriages, J1 spacers, lift-out brackets (c142ec866)
-- [~] Rack-back: **option A** (UHMW hard stop at FP_Y on each rail, FP_Y = focus datum) — building · X centring: **none, by decision** (artistic device, set by eye)
+- [x] Rack-back: **option A** (UHMW hard stop at FP_Y on each rail, FP_Y = focus datum) — built (3D, F2 Detail S, E7, BOM, report, manual 1.9.1); X centring dropped by decision (artistic device, set by eye)
 - [ ] Cascade: film-plane-mechanism, lighttrap, walkway, water, construction, overview, pinhole-disc-holder, electrical (blank SketchUp doc); then re-run `check_film_plane_motion.py` on the live model
 
 **Queued next — manufacturing-ready blueprint pass** (order proposed, awaiting confirmation)
@@ -152,12 +152,7 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [ ] Rail-brake seat SKUs pending: 304 angle 1½ × ¾ × ⅛in (1 ft), M4 18-8 threaded rod (1 ft), M4×10 flat-heads (2026-12-13).
 - [x] E5 View A rail brake on the 3D/F3 geometry: spindle 11mm past the skate center (was drawn 44), seat-leg M4 screws shown (2026-12-15).
 - [ ] Optional: ask Aurora for a stainless high-misalignment rod end (HXAM is ±20° — too little) to replace the zinc 6960T25.
-- [~] Also: TR keeper rollers hit the far-saddle rail-fixing bolts at full rack-back; nothing centres the plane
-      (X/Z take-up split indeterminate). REVIEWED 2026-12-15 (drawn, not fixed): keeper claim FALSE — keepers run under the
-      top flange, 44mm above the flush M8 heads in the bottom flange; the LOAD rollers roll over the far M8 head. Real issue: no
-      rack-back stop — past FP_Y the BR X carriage meets the far corner plate at 3.2mm, TL/BL plates the far-flange M12 nuts
-      at 6.9mm, TR the upstand at 15.1mm. Centering: X indeterminate (±22mm at 0°, ±159mm at ~21°, ±55mm at 28°); Z set
-      by gravity. DECIDE: A hard stop at FP_Y / B move the far M8s out of the roller track / C1 scales or C2 equalizer cord.
+- [x] TR keeper rollers vs far-saddle bolts: claim false (keepers under the top flange, M8 heads flush in the bottom). Rack-back hard stop at FP_Y built on all four rails (F2 Detail S, E7, 3D, BOM) — every corner stops on it first; X centring: none, by decision (set by eye) (2026-12-15).
 - [x] Rebuild 3D + sheets + BOM; motion check PASS (2026-12-12).
 
 ## 📑 Parts spec-sheet audit + real-dimension impact (2026-11-27)

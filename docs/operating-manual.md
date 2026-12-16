@@ -307,7 +307,7 @@ The container arrives in transport mode: panel swung in and held by the two wall
 ### 1.9 Film Plane — Tilt, Swing and Focus
 Corner depths are in the [Film Plane Mechanism Report §5](film-plane-mechanism-report.md).
 
-- [ ] 1.9.1 — At each corner, roll the **skate** along its U-channel to the target depth.
+- [ ] 1.9.1 — At each corner, roll the **skate** along its U-channel to the target depth (full focal length: back against the **rack-back stop**, [Film Plane Mechanism](film-plane-mechanism-report.md)).
 - [ ] 1.9.2 — Release the three **slide levers** (X at BL, Z at BL and BR) — at tilt 0 the plane settles 1mm onto the bottom way stops — then slide the **Z and X cross-slides** to take up the arc.
 - [ ] 1.9.3 — Throw the **rail brake** to lock the skate at BL and BR, and turn the TR **star knob** down until it stops (step stool; TL has none — it follows the plane).
   - **Pure tilt:** TL + TR to one depth, BL + BR to another.

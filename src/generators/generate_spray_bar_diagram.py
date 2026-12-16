@@ -785,12 +785,12 @@ def draw_sheet2():
     ax2.plot([spray_lx, spray_rx], [spray_base_z, spray_base_z],        # wetted base line
              color=C_WATER, lw=1.1, alpha=0.75, zorder=9.3)
     leader(ax2, spray_apex_x, (nz_tip_z + spray_base_z) / 2,
-           spray_rx + 30, spray_base_z - 16,
+           spray_rx + 10, spray_base_z + 5,
            "45° SPRAY FAN",
-           fs=4.5, color=C_BLUE, font=FONT, zorder=15, bbox=LBL_BG)
+           fs=4.5, color=C_BLUE, font=FONT, zorder=15)
     leader(ax2, nz_barb_y + 2, pipe_cz, nz_barb_y + 15, pipe_cz + 5,
            f"90° DOWN-JET ×{N_NOZZLES}\n(SIDE-TAP BARB)",
-           fs=4.5, color=C_NOZZLE, font=FONT, zorder=15, bbox=LBL_BG)
+           fs=4.5, color=C_NOZZLE, font=FONT, zorder=15, lbl_bg=True)
 
     # ── Detail C callout ─────────────────────────────────────────────────
     ax2.add_patch(Circle((wheel1_yd, WHEEL_AXLE_Z), WHEEL_DIA / 2 + 8,

@@ -217,7 +217,7 @@ FROM 3W-DV-02 (heavily contaminated drain water)
 The tray and the spray-bar gantry are specified in the [Processing Tray & Spray Bar Report](processing-tray-and-spray-bar.md). Their role in the water system:
 
 - **Tray** — a permanent stainless steel tray on the optical-zone floor, sloped to a center pickup well. P-04 draws from the well through a hose that rises through the walkway grate, so neither the tray floor nor the container floor is penetrated.
-- **Spray bar** — a rolling gantry fed from BV-06 (spray on/off, above the selector BV-05) by a flexible hose; its <!-- BEGIN fact:spray_bar_nozzle_count -->42<!-- END fact:spray_bar_nozzle_count --> down-jet nozzles deliver either Blue (P-01) or Brown (P-02).
+- **Spray bar** — a rolling gantry fed from BV-06 (spray on/off, above the selector BV-05) by a flexible hose; its <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> down-jet nozzles deliver either Blue (P-01) or Brown (P-02).
 - **Liner** — a fresh 6-mil black LDPE sheet covers the tray each session, keeping prints off the stainless and simplifying cleanup.
 
 ---

@@ -29,7 +29,9 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Tidy-labels pass on spray-bar Sheets 1–14
 - [x] Beam-clearance dims: Sheet 2 '9mm SPRAY' → 9mm BEAM CLR; Sheet 1 tray drawn on its shims, its 27.5mm (container-floor datum) → 9mm BEAM CLR
 - [x] Jet = Sheet 2's side tap (barb at 3 o'clock, sideways neck, orifice down), one SPRAY_JET_* set in 3D + Sheets 1/2/4/6/7; JET TIP 18.1mm and CARRIAGE CLR 2.65mm (bottom clamp plate) dims added
-- [ ] DECISION — end jet vs fold-back tail: the side-tap end jets (est. 13mm wide) overlap the outboard tail end by ~3.5mm (tail to 35mm from the apex, jet CL at 38mm). Measure a 110B head; if wider than ~6mm, move the end jets in (40 jets keeps the CL clear) or shorten the tail
+- [x] 40 jets at 104mm pitch (end jets 60mm in, 19mm clear of the fold-back tails; footprints reach 1mm / 25mm past the muslin edges)
+- [ ] Jet wet footprint: coverage counts one pitch per jet, but a 90° cone from the 18mm orifice wets only ~36mm — confirm the 110B's real pattern at the bench (stripes between jets?)
+- [ ] DECISION — carriage without the bottom clamp plate (2.65mm floor clearance too tight): pick one of the three assembly options
 - [ ] Ball-joint flange screws drawn as #10 rounded Phillips heads in 3D (90415A129 head) — rides the cascade with the spray 3D flip
 
 **Queued next — manufacturing-ready blueprint pass** (order proposed, awaiting confirmation)

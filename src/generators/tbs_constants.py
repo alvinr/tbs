@@ -2284,7 +2284,7 @@ SPRAY_BAR_AXLE_Z     = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_AXLE_RISE      # = 36mm
 SPRAY_BAR_Z_BOT      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_BOT_RISE  # = 29mm beam bottom @ low corner (was 20)
 SPRAY_BAR_Z_TOP      = PROC_TRAY_FLOOR_Z_LOW + SPRAY_BAR_BEAM_TOP_RISE  # = 67.1mm beam top @ low corner
 SPRAY_BAR_TRAVEL     = PROC_TRAY_D  # = 2200mm (Yd travel, near rim to far rim)
-SPRAY_BAR_NOZZLE_PITCH = 100       # nozzle center-to-center pitch along the beam (mm) — 90° down-jets: a 90° cone at the ~50mm nozzle height gives a ~100mm footprint, so 100mm pitch = edge-to-edge along-beam coverage (was 150 for 180° flat-fans)
+SPRAY_BAR_NOZZLE_PITCH = 104       # jet center-to-center pitch along the beam (mm) — the 40 jets' pitch footprints span the muslin edge to edge (SPRAY_NOZZLE_EDGE_*) with the end jets clear of the fold-back tails
 SPRAY_BAR_HOSE_L     = 4000        # flexible hose length BV-06 to bar (mm) — reserved (spec; shopping-list ref)
 SPRAY_BAR_FEED_Z     = SPRAY_BAR_Z_BOT + SPRAY_BAR_BEAM_H // 2  # = 48mm — beam mid-height @ low corner
 SPRAY_BAR_SLIT_W     = 30          # walkway slit width for pole passage (mm)
@@ -2406,21 +2406,22 @@ SPRAY_JET_BODY_W       = 6                                           # jet body 
 SPRAY_JET_DROP         = 10                                          # manifold CL → orifice (body bottom) (mm)
 SPRAY_JET_Y_OFF        = SPRAY_BAR_POLY_OD / 2 + SPRAY_JET_NECK_L + SPRAY_JET_BODY_W / 2   # = 18.95mm — manifold CL → orifice, Yd
 SPRAY_JET_TIP_RISE     = SPRAY_BAR_BEAM_BOT_RISE + SPRAY_BAR_BEAM_H / 2 - SPRAY_JET_DROP  # = 18.05mm — orifice above the tray floor top
-SPRAY_NOZZLE_END_MIN   = math.ceil(SPRAY_MANIFOLD_FOLD_L + SPRAY_MANIFOLD_CLIP_T + SPRAY_NOZZLE_TIP_D / 2)  # = 38mm — fold apex → first jet CL: tip clear of the figure-8 clamp
-SPRAY_BAR_N_NOZZLES    = int((SPRAY_MANIFOLD_L - 2 * SPRAY_NOZZLE_END_MIN) // SPRAY_BAR_NOZZLE_PITCH) + 1   # = 42
-SPRAY_NOZZLE_X_L       = (SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2 - (SPRAY_BAR_N_NOZZLES - 1) * SPRAY_BAR_NOZZLE_PITCH // 2  # = 404mm
-SPRAY_NOZZLE_X_R       = SPRAY_NOZZLE_X_L + (SPRAY_BAR_N_NOZZLES - 1) * SPRAY_BAR_NOZZLE_PITCH                                    # = 4504mm
-SPRAY_NOZZLE_END_INSET = SPRAY_NOZZLE_X_L - SPRAY_MANIFOLD_X_L       # = 38mm — fold apex → end jet
-SPRAY_NOZZLE_EDGE_L    = FP_IMAGE_X_L - (SPRAY_NOZZLE_X_L - SPRAY_BAR_NOZZLE_PITCH // 2)   # = 21mm — left end-jet footprint past the muslin edge
-SPRAY_NOZZLE_EDGE_R    = (SPRAY_NOZZLE_X_R + SPRAY_BAR_NOZZLE_PITCH // 2) - FP_IMAGE_X_R   # = 45mm — right end-jet footprint past the muslin edge
+SPRAY_NOZZLE_END_MIN   = math.ceil(SPRAY_MANIFOLD_TAIL + SPRAY_NOZZLE_TIP_D / 2)  # = 42mm — fold apex → first jet CL: the side-tap jet body clear of the outboard fold-back tail
+_spray_n_fit           = int((SPRAY_MANIFOLD_L - 2 * SPRAY_NOZZLE_END_MIN) // SPRAY_BAR_NOZZLE_PITCH) + 1
+SPRAY_BAR_N_NOZZLES    = _spray_n_fit - _spray_n_fit % 2   # = 40 — even, so no jet lands on the center feed tee at the CL
+SPRAY_NOZZLE_X_L       = (SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2 - (SPRAY_BAR_N_NOZZLES - 1) * SPRAY_BAR_NOZZLE_PITCH // 2  # = 426mm
+SPRAY_NOZZLE_X_R       = SPRAY_NOZZLE_X_L + (SPRAY_BAR_N_NOZZLES - 1) * SPRAY_BAR_NOZZLE_PITCH                                    # = 4482mm
+SPRAY_NOZZLE_END_INSET = SPRAY_NOZZLE_X_L - SPRAY_MANIFOLD_X_L       # = 60mm — fold apex → end jet
+SPRAY_NOZZLE_EDGE_L    = FP_IMAGE_X_L - (SPRAY_NOZZLE_X_L - SPRAY_BAR_NOZZLE_PITCH // 2)   # = 1mm — left end-jet footprint past the muslin edge
+SPRAY_NOZZLE_EDGE_R    = (SPRAY_NOZZLE_X_R + SPRAY_BAR_NOZZLE_PITCH // 2) - FP_IMAGE_X_R   # = 25mm — right end-jet footprint past the muslin edge
 assert SPRAY_BAR_N_NOZZLES % 2 == 0, "odd jet count puts a jet on the center feed tee"
 assert SPRAY_NOZZLE_END_INSET >= SPRAY_NOZZLE_END_MIN
 assert SPRAY_NOZZLE_EDGE_L >= 0 and SPRAY_NOZZLE_EDGE_R >= 0, "end jets no longer cover the muslin edges"
 # Manifold ties (Sheets 2, 4, 9): UV-black nylon cable ties round the beam + manifold, each at a mid-gap between two jets.
 # The first pair sits one jet pitch either side of the CL (clear of the feed tee + ball-joint flange), then every
 # SPRAY_MANIFOLD_TIE_PITCH out to the end jets. Head on the beam's outboard (-Yd) face, clear of the jets and the tray.
-SPRAY_MANIFOLD_TIE_PITCH = 300
-SPRAY_MANIFOLD_TIE_X0    = SPRAY_BAR_NOZZLE_PITCH                    # = 100mm — first tie off the beam CL
+SPRAY_MANIFOLD_TIE_PITCH = 3 * SPRAY_BAR_NOZZLE_PITCH        # = 312mm — every third mid-gap
+SPRAY_MANIFOLD_TIE_X0    = SPRAY_BAR_NOZZLE_PITCH                    # = 104mm — first tie off the beam CL
 SPRAY_MANIFOLD_TIES_SIDE = int(((SPRAY_MANIFOLD_X_L + SPRAY_MANIFOLD_X_R) // 2 - SPRAY_MANIFOLD_TIE_X0 - SPRAY_NOZZLE_X_L)
                                // SPRAY_MANIFOLD_TIE_PITCH) + 1     # = 7 per side
 SPRAY_MANIFOLD_TIES      = 2 * SPRAY_MANIFOLD_TIES_SIDE              # = 14

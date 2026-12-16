@@ -310,7 +310,7 @@ spray_beam_tube_mm:
   owner: processing-tray-and-spray-bar.md
   display: comma
 
-# Spray-bar nozzle count — side-tapped 90° down-jets at 100mm pitch over the full beam width
+# Spray-bar nozzle count — side-tapped 90° down-jets at SPRAY_BAR_NOZZLE_PITCH over the full beam width
 # (= SPRAY_BAR_N_NOZZLES). INJECTION-ONLY (no aliases): a bare 2-digit count would false-positive
 # against unrelated numbers; filled only where a placeholder marks the nozzle count.
 spray_bar_nozzle_count:
@@ -346,6 +346,22 @@ spray_nozzle_end_inset_mm:
   constant: SPRAY_NOZZLE_END_INSET
   unit: mm
   owner: processing-tray-and-spray-bar.md
+
+spray_bar_nozzle_pitch_mm:
+  constant: SPRAY_BAR_NOZZLE_PITCH
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_nozzle_x_l_mm:
+  constant: SPRAY_NOZZLE_X_L
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_nozzle_x_r_mm:
+  constant: SPRAY_NOZZLE_X_R
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+  display: comma
 
 spray_nozzle_edge_l_mm:
   constant: SPRAY_NOZZLE_EDGE_L

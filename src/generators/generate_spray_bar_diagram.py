@@ -931,7 +931,7 @@ def draw_sheet2():
            fs=5, color=C_JOINT, ha="right", font=FONT, zorder=20)
 
     leader(ax2, bj_yd - SPRAY_JOINT_HOLE_PITCH / 2, BEAM_Z_TOP + SPRAY_JOINT_FLANGE_T,
-           bj_yd - 50, BEAM_Z_TOP + 4,
+           bj_yd - 50, BEAM_Z_TOP + 12,
            "4× #10 SELF-DRILLING SCREW\n(FLANGE → BEAM TOP WALL)",
            fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=20)
 

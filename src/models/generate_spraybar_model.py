@@ -45,6 +45,7 @@ from tbs_constants import (SPRAY_CARRIAGE_PLATE_T, SPRAY_CARRIAGE_PLATE_RISE, SP
                            SPRAY_CLAMP_PLATE_L, SPRAY_CLAMP_EDGE, SPRAY_CLAMP_BOLT_DY, SPRAY_CLAMP_BOLT_XP, SPRAY_CLAMP_X0,
                            SPRAY_CLAMP_SCREW_D, SPRAY_CLAMP_HEAD_D, SPRAY_CLAMP_CSK_RECESS, SPRAY_CLAMP_SCREW_L,
                            SPRAY_CLAMP_SPACER_W, SPRAY_CLAMP_SPACER_LO_H, SPRAY_CLAMP_SPACER_HI_H, PROC_TRAY_FLOOR_Z_LOW)
+from tbs_constants import SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_L
 from tbs_constants import SPRAY_BAR_BEAM, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_T, SPRAY_BAR_POLY_OD, SPRAY_BAR_POLY_ID, SPRAY_BAR_Z_BOT, SPRAY_BAR_Z_TOP, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_WHEEL_W, SPRAY_BAR_WHEEL_SP, SPRAY_BAR_AXLE_Z, SPRAY_BAR_N_NOZZLES, SPRAY_BAR_NOZZLE_PITCH, SPRAY_BEAM_X_L, SPRAY_BEAM_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, C_ALUM, C_STEEL
 
 TAGS = ["Beam", "Carriage L", "Carriage R", "Tray Ref", "Feed & Pole", "Tray", "Labels"]
@@ -63,7 +64,7 @@ C_BOLT   = "#80808A"   # axle + bolts
 
 # The beam spans the FULL TRAY width; the side manifold and its jets stop short of each carriage
 # (SPRAY_MANIFOLD_X_L..X_R, Sheet 9) so the pipe never passes through a wing, spacer or clamp plate.
-XL, XR = SPRAY_BEAM_X_L, SPRAY_BEAM_X_R                  # beam span = tray width (310..4598)
+XL, XR = SPRAY_BEAM_X_L, SPRAY_BEAM_X_R                  # station datums (310..4598); the tube runs to SPRAY_BEAM_TUBE_X_L/R
 MXL, MXR = SPRAY_MANIFOLD_X_L, SPRAY_MANIFOLD_X_R        # manifold fold apexes (366..4542)
 C_FITTING = "#9A9AA2"  # neutral grey barbed fittings
 C_TIE = "#1E1E1E"      # UV-black nylon cable ties
@@ -116,7 +117,8 @@ def build_beam():
     # open at both ends (no end caps)
     bt = SPRAY_BAR_BEAM_T
     parts.append(draw.ruby_prism("Spray Beam 38×38×1.6 304-SS SQ RHS",
-                                 [(GY - S / 2, ZB), (GY + S / 2, ZB), (GY + S / 2, ZT), (GY - S / 2, ZT)], XL, XR - XL,
+                                 [(GY - S / 2, ZB), (GY + S / 2, ZB), (GY + S / 2, ZT), (GY - S / 2, ZT)],
+                                 SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_L,
                                  color=C_SS, axis="x", holes=[(GY - S / 2 + bt, ZB + bt, GY + S / 2 - bt, ZT - bt)]))
     # 3/4" LDPE poly manifold — SIDE-mounted on the beam's inboard face (+ water core), fold apex to fold apex
     od = SPRAY_BAR_POLY_OD

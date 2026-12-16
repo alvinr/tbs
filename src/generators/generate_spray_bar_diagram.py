@@ -724,9 +724,8 @@ def draw_sheet2():
            '3/4" LDPE POLY MANIFOLD\n(SIDE-MOUNTED)',
            fs=5.5, color=C_POLY, font=FONT, zorder=15)
 
-    ax2.text(CARRIAGE_YD_CENTER, BEAM_Z_TOP + 4,
-             BEAM_SECT_LABEL, ha="center", va="bottom",
-             fontsize=6, color=C_FRAME, fontweight="bold", **FONT, zorder=15, bbox=LBL_BG)
+    leader(ax2, c_beam_r - BEAM_T, BEAM_Z_TOP - BEAM_H / 4, c_beam_r + 14, BEAM_Z_TOP + 16,
+           BEAM_SECT_LABEL, fs=6, color=C_FRAME, font=FONT, zorder=15)
 
     # ── Beam clamp: a bottom plate under the beam + a top plate over it; beside each beam
     #    face the carriage wing is captured between a lower and an upper spacer. An M5

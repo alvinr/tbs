@@ -2305,8 +2305,9 @@ SPRAY_CARRIAGE_AXLE_L     = 60
 SPRAY_CARRIAGE_PLATE_T    = 4.76                                     # 3/16in 6061-T6 sheet as purchased (spray-al-plate)
 SPRAY_CARRIAGE_PLATE_RISE = SPRAY_BAR_AXLE_RISE + SPRAY_CARRIAGE_AXLE_D // 2   # = 21mm — wing underside ON the axle top
 # Beam clamp (Sheet 12): a 304 bottom + top plate sandwich the beam at each carriage. Beside each beam face the
-# carriage wing is captured between a LOWER and an UPPER spacer block (one pair per screw). M5 flat-head screws come
-# up through the countersunk bottom plate and thread into the TAPPED top plate — nothing stands above the top plate:
+# carriage wing is captured between a LOWER and an UPPER spacer block (one pair per screw). M5 flat-head screws go
+# DOWN through the countersunk TOP plate (heads on top, driven from above with the bar on the tray) and thread into
+# the TAPPED bottom plate — nothing stands above the top plate or below the bottom plate:
 # at the far rim the carriage top passes under the Z89.6 walkway arms / right long beam (LEFT_WK_CANT_ARM_Z0), where
 # a nut + bolt tail would not fit. The plates, the spacer blocks and the wing share ONE X footprint, every outer edge
 # flush: the plate is the bar width as purchased and the wing is cut to the same width. The footprint's inboard
@@ -2324,14 +2325,14 @@ SPRAY_BEAM_TUBE_L    = SPRAY_BEAM_TUBE_X_R - SPRAY_BEAM_TUBE_X_L   # = 4323mm �
 SPRAY_BEAM_STOCK_L   = 5283                                        # one 17ft4in stick (spray-al-shs)
 assert SPRAY_BEAM_TUBE_L <= SPRAY_BEAM_STOCK_L, "beam tube longer than the stock stick"
 SPRAY_CLAMP_SCREW_D  = 5       # M5×0.8
-SPRAY_CLAMP_HOLE_D   = 5.5     # M5 clearance — bottom plate, spacers, wing; the top plate is tapped M5
+SPRAY_CLAMP_HOLE_D   = 5.5     # M5 clearance — top plate, spacers, wing; the bottom plate is tapped M5
 SPRAY_CLAMP_HEAD_D   = 10      # M5 flat-head head Ø, 90° (eng-specs/92125A212 drawing)
-SPRAY_CLAMP_CSK_D    = 11      # 90° countersink Ø in the bottom plates
-SPRAY_CLAMP_CSK_RECESS = (SPRAY_CLAMP_CSK_D - SPRAY_CLAMP_HEAD_D) / 2      # = 0.5mm — head face below the underside
+SPRAY_CLAMP_CSK_D    = 11      # 90° countersink Ø in the top plates
+SPRAY_CLAMP_CSK_RECESS = (SPRAY_CLAMP_CSK_D - SPRAY_CLAMP_HEAD_D) / 2      # = 0.5mm — head face below the top-plate top
 SPRAY_CLAMP_SCREW_L  = 50      # M5×50 flat head (overall length, head included)
-SPRAY_CLAMP_GRIP     = 2 * SPRAY_CLAMP_PLATE_T + SPRAY_BAR_BEAM_H             # = 50.8mm — bottom-plate underside → top-plate top
-SPRAY_CLAMP_TIP_BELOW = round(SPRAY_CLAMP_GRIP - SPRAY_CLAMP_CSK_RECESS - SPRAY_CLAMP_SCREW_L, 2)  # = 0.3mm — tip below the top-plate top
-SPRAY_CLAMP_ENGAGE   = round(SPRAY_CLAMP_PLATE_T - SPRAY_CLAMP_TIP_BELOW, 2)  # = 6.05mm of thread in the top plate (1.2d)
+SPRAY_CLAMP_GRIP     = 2 * SPRAY_CLAMP_PLATE_T + SPRAY_BAR_BEAM_H             # = 50.8mm — top-plate top → bottom-plate underside
+SPRAY_CLAMP_TIP_IN   = round(SPRAY_CLAMP_GRIP - SPRAY_CLAMP_CSK_RECESS - SPRAY_CLAMP_SCREW_L, 2)  # = 0.3mm — tip above the bottom-plate underside
+SPRAY_CLAMP_ENGAGE   = round(SPRAY_CLAMP_PLATE_T - SPRAY_CLAMP_TIP_IN, 2)  # = 6.05mm of thread in the bottom plate (1.2d)
 SPRAY_CLAMP_SPACER_W = 12.7    # 1/2in square 6061-T6 bar as purchased — block footprint Yd × X, centered on its screw
 # The spacer blocks sit FLUSH with the clamp-plate edges: each screw is half a block (rounded to the half mm) in from
 # the plate's end and side edges, so the block centered on it reaches the plate edge (0.15mm shy nominally — inside
@@ -2507,6 +2508,10 @@ assert SPRAY_CARRIAGE_COTTER_MAX > SPRAY_CARRIAGE_COTTER_D / 2, "no room for the
 # M10 ball stud and locked with the M10 jam nut (spray-arm-jamnut, 90710A125: 17mm A/F × 5mm). Along the arm axis, from
 # the ball center: the stud tip at SPRAY_ARM_STUD_TIP, the adapter on its last SPRAY_ARM_STUD_ENGAGE of thread with the
 # jam nut under it, the tube over the spigot butting the shoulder (generate_spraybar_model.build_feed_pole, Sheet 14).
+SPRAY_FEED_HOSE_ARM_DY = 24     # supply hose leaves the arm this far -Yd of the ball center, then runs level over the beam (mm)
+SPRAY_FEED_HOSE_RISE   = 20     # that level run's centerline above the ball center (mm)
+SPRAY_POLE_HAND_YD     = 640    # operator's hand on the pole T-handle, Yd (mm) — pole raised ~25° steeper for coil separation
+SPRAY_POLE_HAND_Z      = 1300   # operator's hand height (mm); the arm + pole axis runs ball center → this point
 SPRAY_ARM_TUBE_OD      = 25.4
 SPRAY_ARM_TUBE_WALL    = 1.65
 SPRAY_ARM_TUBE_ID      = round(SPRAY_ARM_TUBE_OD - 2 * SPRAY_ARM_TUBE_WALL, 1)   # = 22.1mm nominal (Ø21.0–23.2 by the OD tolerance)

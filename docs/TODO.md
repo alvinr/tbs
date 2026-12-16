@@ -18,7 +18,13 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] TR rail brake: 2× DIN 2093 C disc springs, 304 seat + cup, F3 View C (c142ec866)
 - [x] Fab lines: X/Z carriages, J1 spacers, lift-out brackets (c142ec866)
 - [x] Rack-back: **option A** (UHMW hard stop at FP_Y on each rail, FP_Y = focus datum) — built 55ad16cae (3D, F2 Detail S, E7, BOM, report, manual 1.9.1); X centring dropped by decision (artistic device, set by eye)
-- [ ] Cascade: film-plane-mechanism, lighttrap, walkway, water, construction, overview, pinhole-disc-holder, electrical (blank SketchUp doc); then re-run `check_film_plane_motion.py` on the live model
+- [x] M4 flat-heads split by grip: seat M4×8 92125A188, rack stop M4×10 92125A190 (198764614)
+- [ ] Cascade (`resend_models.py --stale`: film-plane-mechanism → walkway → lighttrap → water → ibc-stack → spraybar → construction → overview; blank SketchUp doc); then re-run `check_film_plane_motion.py` on the live model
+
+**Side batch — spray-bar review fixes (2026-12-16, rides the same cascade)**
+- [x] Carriage clamp screws flipped: heads countersunk in the TOP plate, tapped BOTTOM plate (3D, Sheets 2/5/6/12, report, BOM)
+- [x] Sheet 7 center feed: supply hose drawn down the arm, over the ball joint, onto the elbow (matches the 3D route; hand point + hose run now constants)
+- [x] Spray-bar sheets on a white background like the other blueprints
 
 **Queued next — manufacturing-ready blueprint pass** (order proposed, awaiting confirmation)
 1. Hinged panel + light trap · 2. IBC frame + walkway · 3. Processing tray + spray bar · 4. Film plane · 5. Electrical · 6. Optics/pinhole + chem shelf

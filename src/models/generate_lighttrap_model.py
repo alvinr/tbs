@@ -71,7 +71,7 @@ from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W
                            HP_TOP_BRUSH_DROP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W,
                            DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L,
                            HP_BOX_NUT_H, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_TOP_BRUSH_FLANGE_W, HP_TOP_BRUSH_FLANGE_T,
-                           HP_TOP_BRUSH_CHAN_W, HP_TOP_BRUSH_HOLDER_H, HP_TOP_BRUSH_XC, HP_STILE_CL_YD, HP_FIXED_BOX_YD1,
+                           HP_TOP_BRUSH_CHAN_W, HP_TOP_BRUSH_HOLDER_H, HP_TOP_BRUSH_XC, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_STILE_YD0,
                            LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD,
                            LT_STAY_RING_W, LT_STAY_RING_H)
 
@@ -740,6 +740,7 @@ def near_leaf():
         # bottom EPDM dropped — the fold-down apron + its top brush now seal the leaf-bottom interface.
         ruby_box("EPDM fixed-panel left", -gt, 0, z0, gt, gw, z1 - z0, color=C_GASKT),
         ruby_box("EPDM cut seal (fixed-swing joint)", 0, CUT, z0, 40, HP_CUT_SEAL_W, z1 - z0, color=C_GASKT),
+        fixed_lip_cleat(),
     ])
 
 
@@ -1494,9 +1495,18 @@ def apron_lip_geom():
     x0, x1 = APRON_X0 - APRON_STRIP_T, APRON_X0          # 4..22 — exterior of the strip face
     z0 = _STRIP_TOP - APRON_LIP_DROP                     # 246 — downstand bottom (register)
     parts = []
-    for nm, (y0, y1) in (("near", _STRIP_NEAR), ("far", _STRIP_FAR)):
+    for nm, (y0, y1) in (("near", (HP_STILE_YD0, _STRIP_NEAR[1])), ("far", _STRIP_FAR)):   # the near cleat starts at the free-edge stile
         parts.append(ruby_box(f"Leaf lip cleat ({nm})", x0, y0, z0, x1 - x0, y1 - y0, _STRIP_TOP - z0, color=C_PLY, alpha=0.95))
     return '\n'.join(parts)
+
+
+def fixed_lip_cleat():
+    """The near strip's lip register under the FIXED left box (Yd0..HP_FIXED_BOX_YD1): a fixed ply cleat, the same
+    section as the leaf lip cleat, screwed up into the box bottom — keeps the light path under the box closed while the
+    swinging cleat ends at the free-edge stile (Sheet 16)."""
+    x0, x1 = APRON_X0 - APRON_STRIP_T, APRON_X0
+    z0 = _STRIP_TOP - APRON_LIP_DROP
+    return ruby_box("Fixed lip cleat (under the fixed left box)", x0, 0, z0, x1 - x0, HP_FIXED_BOX_YD1, _STRIP_TOP - z0, color=C_PLY, alpha=0.95)
 
 
 # ── Assemble the Ruby script ─────────────────────────────────────────────────
@@ -1537,6 +1547,7 @@ def panel_pivot():
     parts.append(apron_base_geom())
     parts.append(apron_strips_geom())
     parts.append(apron_lip_geom())
+    parts.append(fixed_lip_cleat())
     return '\n'.join(parts)
 
 

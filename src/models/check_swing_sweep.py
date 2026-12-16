@@ -207,7 +207,7 @@ def _buried(b, boxes, px, py, ang, margin, a_start=0.0):
             a = a0 - a_start - (ang - a_start) * k / n
             X, Y = px + r * math.cos(a), py + r * math.sin(a)
             for q in near:
-                if q[0] - margin <= X <= q[3] + margin and q[1] - margin <= Y <= q[4] + margin and q[2] - margin < z < q[5] + margin:
+                if q[0] - margin <= X <= q[3] + margin and q[1] - margin <= Y <= q[4] + margin and q[2] - margin <= z <= q[5] + margin:
                     return True
     return False
 
@@ -229,7 +229,7 @@ def run(margin=0.0):
         dx = max(x0 - px, 0, px - x1); dy = max(y0 - py, 0, py - y1)
         rmin = math.hypot(dx, dy)
         for r, a0, z in polar:
-            if not (z0 < z < z1 and rmin <= r <= rmax):          # faces that only touch in Z are not a pass-through
+            if not (z0 <= z <= z1 and rmin <= r <= rmax):
                 continue
             n = max(2, int(r * (ang - a_s) / 4))             # ≤4mm of arc per step
             if any(x0 <= px + r * math.cos(a0 + a_s + (ang - a_s) * k / n) <= x1 and y0 <= py + r * math.sin(a0 + a_s + (ang - a_s) * k / n) <= y1

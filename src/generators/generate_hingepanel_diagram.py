@@ -2804,8 +2804,11 @@ def sheet16():
             fontsize=5.8, fontweight="bold", color="#204060", **FONT)
     ax.add_patch(Rectangle((PIVOT_YD, ez), WID - PIVOT_YD, ATOP, fc="#B8B8C0", ec=C_OUT, lw=1.0, hatch="xx", alpha=0.6))
     # ply LIP CLEAT screwed to the leaf — runs the corner zones, registers each strip top (Z286 band)
-    for y0, y1 in [(0, sL), (sR, STUB)]:
+    for y0, y1 in [(HP_STILE_YD0, sL), (sR, STUB)]:                                 # leaf lip cleats (swing with the leaf)
         ax.plot([y0, y1], [ez + ATOP - APRON_LIP_DROP / 2, ez + ATOP - APRON_LIP_DROP / 2], color=C_CLEAT, lw=5, solid_capstyle="butt", zorder=6)
+    ax.plot([0, HP_FIXED_BOX_YD1], [ez + ATOP - APRON_LIP_DROP / 2] * 2, color=C_FIXP, lw=5, solid_capstyle="butt", zorder=6)   # fixed cleat under the fixed left box
+    leader(ax, (HP_FIXED_BOX_YD1 / 2, ez + ATOP - APRON_LIP_DROP / 2), (HP_FIXED_BOX_YD1 / 2, ez + ATOP + 110),
+           f"FIXED lip cleat under the fixed left box\n(Yd0–{fmt_num(HP_FIXED_BOX_YD1)}; the leaf cleat starts at the stile)", col="#5A3F10", fw="bold", fs=6)
     leader(ax, (sL * 0.5, ez + ATOP - APRON_LIP_DROP / 2), (sL * 0.5, ez + ATOP + 58),
            "LIP cleat B1 — under the leaf, screwed UP into\nits bottom beam; strip top butts it (Detail E)", col="#3C6A96", fw="bold", fs=6)
     # BOTTOM draw latches (INTERIOR face) — one at each strip END, strip↔base joint (solid; this view IS the interior)
@@ -2970,7 +2973,7 @@ def sheet16():
         "PULL-OUT CORNER APRON — operation",
         f"• FIXED full-width base (Z0–{int(BASE_TOP)}, floor→cage), continuous across the door bottom, never moves. 18mm exterior SYP ply, flat-black interior. Top is a 45° chamfer, exterior-LOW → interior-HIGH — the interior shoulder backs the strip bottom.",
         f"• Two REMOVABLE PULL-OUT STRIPS at the corner zones (near Yd 0–{fmt_num(sL)}, far Yd {fmt_num(sR)}–{int(STUB)}), Z{fmt_num(BASE_TOP)}–{int(ATOP)}, 18mm ply. Each locates in the base chamfer at the bottom (EPDM — Detail D) and BUTTS the exterior LIP at the top (Detail E).",
-        f"• LIP cleat B1 (Detail E): an 18mm ply downstand UNDER the 40mm leaf (X4–22, Z{fmt_num(LIP_Z0)}–{int(ATOP)}) — no lap on the leaf face; #10 screws go UP through it into rivnuts in the leaf's 2×2 bottom beam. The strip's exterior top butts the downstand (EPDM); the register sits on the exterior (door) side.",
+        f"• LIP cleat B1 (Detail E): an 18mm ply downstand UNDER the 40mm leaf (X4–22, Z{fmt_num(LIP_Z0)}–{int(ATOP)}) — no lap on the leaf face; #10 screws go UP through it into rivnuts in the leaf's 2×2 bottom beam. The near leaf cleat starts at the free-edge stile; under the fixed left box (Yd0–{fmt_num(HP_FIXED_BOX_YD1)}) a FIXED cleat of the same section screws up into the box bottom, so the leaf cleat never runs under the fixed box. The strip's exterior top butts the downstand (EPDM); the register sits on the exterior (door) side.",
         "• STRIP batten B2 (new): a SECOND ply cleat on the pull-out strip's EXTERIOR face, COPLANAR with the lip batten B1 and just below it. The coplanar B1/B2 pair gives the exterior span latches a flat common plane (no shim), and sits entirely on the door side — clear of the darkroom.",
         "• DRAW LATCHES (Detail F): McMaster 1590A13 toggle draw latches, 4 per strip. TWO BOTTOM latches on the INTERIOR (darkroom) face (one at each strip END) span the strip↔base joint (keeper on the fixed base) and draw the strip DOWN onto its 45° chamfer seat. TWO EXTERIOR SPAN latches (one at each strip END) bridge B1↔B2 on the DOOR side (keeper on B1/leaf, body on B2/strip) and draw the strip UP against the leaf/lip. Keeping the top-joint clamp on the coplanar exterior battens keeps it OFF the darkroom face — clear of the film-plane beam that an interior top latch fouled (no shim, no darkroom reach). Nothing passes through the strip or the lip. Light-duty + cheap (1× 10-pack, $9.85, covers all 8 + 2 spare).",
         "• DATUM: the leaf's repeatable hard close-stop sets the strip's top datum (lip on the leaf exterior); the bottom locates in the fixed chamfer. The lip + chamfer LOCATE the strip; the draw latches CLAMP it (2 bottom inside + 2 exterior span). Released, nothing captures the strip — it simply slips up out of the chamfer.",

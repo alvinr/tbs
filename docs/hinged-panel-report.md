@@ -433,7 +433,7 @@ two **removable pull-out strips** at the corner zones (near Yd0–649, far Yd171
 center-zone jamb; Z130–282, 18mm exterior ply). The drum-bay center (jamb to jamb) has no pull-out — the fixed base closes Z8–130 and the
 drum's own vertical cage seals the center Z130→217. Each strip locates in a 45° chamfer in the base at
 the bottom (ext-low → int-high, so it gravity-seats exterior-down) and butts a ply **lip cleat** — a downstand
-under the leaf, screwed up into the leaf's 2×2 bottom beam — at the top (this cleat is batten **B1**); **1590A13 draw latches** hold the strip —
+under the leaf, screwed up into the leaf's 2×2 bottom beam — at the top (this cleat is batten **B1**; the near one starts at the free-edge stile, and under the fixed left box a fixed cleat of the same section takes over); **1590A13 draw latches** hold the strip —
 four per strip: two **bottom** latches on the interior face (one at each strip end) clamp it down onto the chamfer seat, and two **exterior span** latches (one at each strip end) bridge B1 and a second coplanar ply batten **B2** (added to the strip's exterior face) to clamp the strip up to the leaf/lip — on the door side, so nothing projects into the darkroom and the film-plane beam (which an interior top latch fouled) stays clear (Sheet 16 Details D–F). The apron ply cuts from
 the SYP sheets A–C ([Plywood Cut Sheets](plywood-cut-sheets.md)), so it buys no sheet of its own. In
 operation the strips are latched in and seal; for the transport swing the draw latches are released and the strips lifted out —

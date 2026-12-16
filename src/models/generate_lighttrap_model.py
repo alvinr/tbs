@@ -66,9 +66,10 @@ from tbs_constants import (HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT
                            APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP,
                            APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY)
 from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_T, HP_PULL_HANDLE_FOOT_W,
-                           HP_TOP_BRUSH_T, HP_TOP_BRUSH_DROP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W,
+                           HP_TOP_BRUSH_DROP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W,
                            DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L,
-                           HP_BOX_NUT_H, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS)
+                           HP_BOX_NUT_H, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_TOP_BRUSH_FLANGE_W, HP_TOP_BRUSH_FLANGE_T,
+                           HP_TOP_BRUSH_CHAN_W, HP_TOP_BRUSH_HOLDER_H, HP_TOP_BRUSH_XC)
 
 # Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
 # outside the door frame). Each leaf is built in LOCAL coords with its origin at
@@ -268,8 +269,8 @@ def _brush_bristles(z0, zlen, n=176):
     out = []
     for i in range(n):
         y = step * (i + 0.5)
-        out.append(ruby_box("Brush bristle", DOOR_FRAME_X0 - HP_TOP_BRUSH_T - 1, y, z0, 2, 2, zlen, color="#141414"))  # outer face
-        out.append(ruby_box("Brush bristle", DOOR_FRAME_X0 - 1, y, z0, 2, 2, zlen, color="#141414"))                   # inner face
+        for xb in (HP_TOP_BRUSH_XC - HP_TOP_BRUSH_CHAN_W / 2, HP_TOP_BRUSH_XC + HP_TOP_BRUSH_CHAN_W / 2 - 2):   # outer + inner bristle faces
+            out.append(ruby_box("Brush bristle", xb, y, z0, 2, 2, zlen, color="#141414"))
     return out
 
 
@@ -298,23 +299,18 @@ def door_frame(include_seal=True):
     for zc in range(LT_FRAME_ANCHOR_PITCH, int(C_HGT) - 200, LT_FRAME_ANCHOR_PITCH):
         for yc in (FW / 2, C_WID - FW / 2):
             parts.append(ruby_cylinder("Door frame anchor M10", x0 - 6, yc, zc, 6, FD + 6, axis="x", n=8, color="#40444A"))   # head on the frame's inner face, shank OUT into the container steel
-    # Bottom seal — the OLD full-width bottom brush (which sealed the previous Z130 leaf bottom)
-    # is RETIRED. The 217mm floor gap is now closed by the FOLD-DOWN APRONS + fixed center baffle
-    # (bottom_apron(), hingepanel Sheet 16); the apron's own TOP brush is the leaf interface, so a
-    # threshold brush here would be redundant.
-    lt = HP_TOP_BRUSH_T
-    # Top BRUSH seal — the mirror of the bottom: a filament strip on the frame top rail
-    # reaching to just below the panel top edge (Z=2270). It closes the panel-top↔frame gap
-    # as a light-tight bristle wall the panel + drum-box top edge SWEEPS THROUGH as the panel
-    # swings. The drum shaft stops below it, so the brush runs the FULL width as one
-    # continuous member — no notch — and meets across the center.
-    tz0 = PANEL_Z_TOP - HP_TOP_BRUSH_DROP  # 2270 — brush reaches 30mm past panel top; the panel +
-                                           # drum-box top edge DELIBERATELY overlaps this ~30mm
-                                           # (sweeps THROUGH the bristles, not a clash — see C_SEAL note)
-    th = C_HGT - tz0                       # up to the frame top / ceiling
-    parts.append(ruby_box("Door Frame top brush seal", x0 - lt, 0, tz0,
-                          lt, C_WID, th, color=C_SEAL))
-    parts.extend(_brush_bristles(2270, 70))        # bristles hang down to the panel top edge
+    # No bottom brush: the pull-out corner apron closes the floor gap (hingepanel Sheet 16).
+    # TOP BRUSH seal: a 74405T126-type strip brush in an 8813T426 holder screwed UNDER the frame top, full width,
+    # bristles hanging to HP_TOP_BRUSH_DROP below the panel top — a bristle wall across the panel-top gap, just
+    # exterior of the panel's EPDM top strip (hingepanel Sheets 3 Detail C, 12 Detail B).
+    tz0 = PANEL_Z_TOP - HP_TOP_BRUSH_DROP  # bristle tips
+    zh = C_HGT - FW                        # frame top's bottom face — the 8813T426 holder flange sits flat on it
+    assert HP_TOP_BRUSH_XC - HP_TOP_BRUSH_FLANGE_W / 2 >= DOOR_HINGE_X + CARGO_DOOR_LEAF_T / 2 + 10   # ≥10mm to the closed cargo-door leaf
+    parts.append(ruby_box("Door Frame top brush holder 8813T426", HP_TOP_BRUSH_XC - HP_TOP_BRUSH_FLANGE_W / 2, 0, zh - HP_TOP_BRUSH_FLANGE_T,
+                          HP_TOP_BRUSH_FLANGE_W, C_WID, HP_TOP_BRUSH_FLANGE_T, color=C_ALUM))
+    parts.append(ruby_box("Door Frame top brush seal", HP_TOP_BRUSH_XC - HP_TOP_BRUSH_CHAN_W / 2, 0, tz0,
+                          HP_TOP_BRUSH_CHAN_W, C_WID, zh - tz0, color=C_SEAL))
+    parts.extend(_brush_bristles(tz0, zh - HP_TOP_BRUSH_HOLDER_H - tz0))   # bristles hang from the holder channel past the panel top
 
     # ── Interface 2: drum-housing surround → frame EPDM ring (built by
     # housing_surround_seal()). It is bonded to the housing, so the transport

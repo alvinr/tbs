@@ -25,6 +25,9 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Carriage clamp screws flipped: heads countersunk in the TOP plate, tapped BOTTOM plate (3D, Sheets 2/5/6/12, report, BOM)
 - [x] Sheet 7 center feed: supply hose drawn down the arm, over the ball joint, onto the elbow (matches the 3D route; hand point + hose run now constants)
 - [x] Spray-bar sheets on a white background like the other blueprints
+- [x] Every blueprint on white: water-system, plywood cut-sheets, support detail (ae09e652b)
+- [x] Tidy-labels pass on spray-bar Sheets 1–14
+- [ ] Ball-joint flange screws drawn as #10 rounded Phillips heads in 3D (90415A129 head) — rides the cascade with the spray 3D flip
 
 **Queued next — manufacturing-ready blueprint pass** (order proposed, awaiting confirmation)
 1. Hinged panel + light trap · 2. IBC frame + walkway · 3. Processing tray + spray bar · 4. Film plane · 5. Electrical · 6. Optics/pinhole + chem shelf

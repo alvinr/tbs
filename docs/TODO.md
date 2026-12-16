@@ -9,6 +9,26 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 
 ---
 
+## 🧭 Working now — running list (read this first; update it every time we branch off)
+Rule: a side issue found mid-task goes on this list as **parked**, then we return to the **active thread**.
+Close an item here when it lands (commit hash), and move the next queued thread up.
+
+**Active thread — film-plane cleanup** (started 2026-12-15)
+- [x] Pinhole centred on the image, X2442 / Z1253.5 (c142ec866)
+- [x] TR rail brake: 2× DIN 2093 C disc springs, 304 seat + cup, F3 View C (c142ec866)
+- [x] Fab lines: X/Z carriages, J1 spacers, lift-out brackets (c142ec866)
+- [ ] Rack-back stop + X centring: **owner to choose** A / B / both and C1 / C2 (review PNG sent 2026-12-15), then build
+- [ ] Cascade: film-plane-mechanism, lighttrap, walkway, water, construction, overview, pinhole-disc-holder, electrical (blank SketchUp doc); then re-run `check_film_plane_motion.py` on the live model
+
+**Queued next — manufacturing-ready blueprint pass** (order proposed, awaiting confirmation)
+1. Hinged panel + light trap · 2. IBC frame + walkway · 3. Processing tray + spray bar · 4. Film plane · 5. Electrical · 6. Optics/pinhole + chem shelf
+
+**Parked — waiting on the owner (sourcing / inspection)**
+- [ ] Source: TR disc springs (DIN 2093 C 18×9.2×0.45, h0 0.6, 1.4310, ×2); X/Z carriage stock (304 rect bar 2 × 2½in 1 ft; 304 flat ⅝ × 2½in 1 ft); rail-brake seat parts (304 angle 1½ × ¾ × ⅛in, M4 rod, 6× M4×10 flat-heads)
+- [ ] Fab quotes: drum hub stubs (turning) + the existing fab-estimate lines — see *Fab estimates* below
+- [ ] Label overlaps: 15 real + 45 LEADER-X — owner inspecting
+- [ ] At receipt / fit-up: D-ring overall width (3028T31); uxcell axle-pin cotter-hole ≤3.55mm from tip; stay turnbuckle take-up (~1in left with the hook); spray end-jet slack 0.5mm
+
 ## 🗂️ Priority index (working order — update as items close)
 Groups over the items below; each line names the item's section. P1 done (2026-12-07).
 

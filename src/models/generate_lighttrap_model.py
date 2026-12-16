@@ -66,7 +66,8 @@ from tbs_constants import (HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT
                            APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP,
                            APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY)
 from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_T, HP_PULL_HANDLE_FOOT_W,
-                           HP_TOP_BRUSH_T, HP_TOP_BRUSH_DROP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W)
+                           HP_TOP_BRUSH_T, HP_TOP_BRUSH_DROP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W,
+                           DOOR_FRAME_X0)
 
 # Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
 # outside the door frame). Each leaf is built in LOCAL coords with its origin at
@@ -266,21 +267,21 @@ def _brush_bristles(z0, zlen, n=176):
     out = []
     for i in range(n):
         y = step * (i + 0.5)
-        out.append(ruby_box("Brush bristle", -33, y, z0, 2, 2, zlen, color="#141414"))  # outer face
-        out.append(ruby_box("Brush bristle", -21, y, z0, 2, 2, zlen, color="#141414"))  # inner face
+        out.append(ruby_box("Brush bristle", DOOR_FRAME_X0 - HP_TOP_BRUSH_T - 1, y, z0, 2, 2, zlen, color="#141414"))  # outer face
+        out.append(ruby_box("Brush bristle", DOOR_FRAME_X0 - 1, y, z0, 2, 2, zlen, color="#141414"))                   # inner face
     return out
 
 
 def door_frame(include_seal=True):
-    """2×2×0.120in steel SHS welded frame lining the cargo-door opening at X≈0. Sits
-    just exterior of the panel (X=-50.8..0); the EPDM gasket seals against it. #26: was
-    50×50×3 nominal — re-specced to 2in stock (the same sp-door-frame-rhs the parts registry carries).
+    """50×20×3 RHS frame lining the cargo-door opening, X = DOOR_FRAME_X0..DOOR_FRAME_X0+20 (−40..−20): one
+    EPDM thickness exterior of the panel, so the 40×20 perimeter EPDM (X−20..0) compresses between the frame's
+    50mm face and the panel exterior face. The top brush rides on the frame's exterior face.
 
     include_seal: append the interface-2 housing-surround EPDM ring (default True
     = operating; byte-identical). The transport model passes False and rebuilds
     that ring on the MOVING housing instead, so the seal retracts with it."""
     FW, FD = DOOR_FRAME_FACE, DOOR_FRAME_DEPTH   # 50 seal-landing FACE (X0 plane) × 20 DEPTH into container
-    x0 = -FD
+    x0 = DOOR_FRAME_X0
     # threshold rail runs full width — the suspended drum no longer reaches the
     # floor, so the doorway sill needs no notch. 50×20×3 RHS (was 2×2×0.120): no longer weight-bearing
     # (pivot post carries the panel) — only seal-compression + latch load. 50mm face keeps the seal landing.
@@ -292,10 +293,10 @@ def door_frame(include_seal=True):
     ]
     # BOLTED to the container's steel cargo-door opening — M10 @ ~300mm, heads on the interior face (through
     # the frame into the container). Reversible; no hot work on the container. (Left stile also carries the
-    # welded U-frame / opening-edge channel — see near_leaf.)
+    # fixed left box — see near_leaf.)
     for zc in range(LT_FRAME_ANCHOR_PITCH, int(C_HGT) - 200, LT_FRAME_ANCHOR_PITCH):
         for yc in (FW / 2, C_WID - FW / 2):
-            parts.append(ruby_cylinder("Door frame anchor M10", x0, yc, zc, 6, FD + 6, axis="x", n=8, color="#40444A"))
+            parts.append(ruby_cylinder("Door frame anchor M10", x0, yc, zc, 6, FD + HP_EPDM_T + 6, axis="x", n=8, color="#40444A"))
     # Bottom seal — the OLD full-width bottom brush (which sealed the previous Z130 leaf bottom)
     # is RETIRED. The 217mm floor gap is now closed by the FOLD-DOWN APRONS + fixed center baffle
     # (bottom_apron(), hingepanel Sheet 16); the apron's own TOP brush is the leaf interface, so a
@@ -310,7 +311,7 @@ def door_frame(include_seal=True):
                                            # drum-box top edge DELIBERATELY overlaps this ~30mm
                                            # (sweeps THROUGH the bristles, not a clash — see C_SEAL note)
     th = C_HGT - tz0                       # up to the frame top / ceiling
-    parts.append(ruby_box("Door Frame top brush seal", -20 - lt, 0, tz0,
+    parts.append(ruby_box("Door Frame top brush seal", x0 - lt, 0, tz0,
                           lt, C_WID, th, color=C_SEAL))
     parts.extend(_brush_bristles(2270, 70))        # bristles hang down to the panel top edge
 
@@ -707,7 +708,8 @@ def near_leaf():
     gw, gt = HP_EPDM_W, HP_EPDM_T
     # The fixed opening-edge member is a CLOSED BOX SECTION (welded 4mm plate tube, X0..28 × Yd0..CUT): an
     # exterior + interior wall (the HDPE + plywood skins rivet to these), a swing-facing wall carrying the
-    # cam-latch STRIKE DOUBLERS, and a wall-side closing wall. The exterior wall welds to the door-frame stile.
+    # cam-latch STRIKE DOUBLERS, and a wall-side closing wall. The exterior wall seals on the perimeter EPDM against
+    # the door-frame stile (20mm seal zone between them).
     # Runs parallel to the swing panel's opening-edge stile. FWT = wall thickness (hingepanel Sheets 8/9/12).
     FWT = HP_FIXED_BOX_T
     box = [

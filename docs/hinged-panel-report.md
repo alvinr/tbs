@@ -306,7 +306,7 @@ and its bearing + weld pattern require a structural engineer's sign-off** before
 | Model | McMaster 1619A74 lift-and-turn cam latch |
 | Quantity | 2 (both on the opening/free edge — top + bottom) |
 | Positions | 30mm onto the fixed strip from the swing cut (Yd 150); 500mm and 1,900mm from floor, for standing operation (the pivot edge is hinged and needs no latch — a frame stop takes the outward direction) |
-| Mounting | Through a 6mm steel **bridge tab** welded via a stand-off bar to the leaf's free-edge stile; the tab reaches back over the cut onto the fixed left box (a closed 28 × 180 × 4mm welded plate tube, welded to the door-frame stile). The cam bears on a 4mm strike doubler behind the box's interior wall and draws the leaf outward onto its stop; released, it turns up into an 18 × 52mm vertical slot so the leaf swings clear (Sheet 12 Detail A) |
+| Mounting | Through a 6mm steel **bridge tab** welded via a stand-off bar to the leaf's free-edge stile; the tab reaches back over the cut onto the fixed left box (a closed 28 × 180 × 4mm welded plate tube that seals on the perimeter EPDM against the door-frame stile). The cam bears on a 4mm strike doubler behind the box's interior wall and draws the leaf outward onto its stop; released, it turns up into an 18 × 52mm vertical slot so the leaf swings clear (Sheet 12 Detail A) |
 | Mounting face | **Interior** — deliberate safety design for emergency egress |
 | Seal compression | Compresses EPDM perimeter gasket against fixed door frame |
 
@@ -514,7 +514,7 @@ seals) for the swinging panel, and the structural anchor for the wall-stay eyes.
 | Parameter | Value |
 |-----------|-------|
 | Material | 50 × 20 × 3mm RHS mild steel (50mm seal-landing face) |
-| Position | X=0 (container end wall inner face) |
+| Position | X−40 to −20: one EPDM thickness exterior of the panel (X0), so the 40 × 20mm perimeter EPDM compresses between the frame's 50mm face and the panel's exterior face. It clears the closed cargo-door leaves (inner face X−55) by 15mm |
 | Function | Seal landing for the swinging-panel **vertical** perimeter + cut seals + housing-surround EPDM, plus the **top strip-brush** light seal |
 | Attachment | Bolted (M10 @ ~300mm) through the frame into the container's steel cargo-door opening — no hot work on the container |
 | Cut-seal landings | 2 × vertical EPDM landings (the swing cuts between the swinging panel and the fixed strips) |

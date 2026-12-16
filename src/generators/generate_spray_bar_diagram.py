@@ -143,8 +143,8 @@ WIT = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)   # faint witness 
 # outboard edge). All four wings are identical; every hole is whole/half mm from those two datum edges.
 WG_L, WG_W, WG_T = SPRAY_CARRIAGE_WING_L, SPRAY_CARRIAGE_WING_W, SPRAY_CARRIAGE_PLATE_T
 WG_WHY = WHEEL_SPACING_YD / 2 - SPRAY_CARRIAGE_WING_Y0      # 79 — wheel/slot CL from the inner edge (Yd)
-WG_WHX = SPRAY_CARRIAGE_X_C - SPRAY_CLAMP_X0                # 28.5 — wheel/slot CL from the outboard edge (X)
-WG_BEAM_END = -SPRAY_CLAMP_X0                               # 11.15 — beam end, in from the outboard edge (X)
+WG_WHX = SPRAY_CARRIAGE_X_C - SPRAY_CLAMP_X0                # 31.5 — wheel/slot CL from the outboard edge (X)
+WG_BEAM_END = -SPRAY_CLAMP_X0                               # 17.5 — beam end, in from the outboard edge (X)
 WG_SADDLE = [(WG_WHY + k * SPRAY_CARRIAGE_SADDLE_DY, WG_WHX + j * SPRAY_CARRIAGE_SADDLE_DX)
              for k in (-1, 1) for j in (-1, 1)]             # (Yd, X) — 4 saddle-bolt holes
 WG_CLAMP = [(SPRAY_CLAMP_BOLT_DY - SPRAY_CARRIAGE_WING_Y0, SPRAY_CLAMP_EDGE + k * SPRAY_CLAMP_BOLT_XP)
@@ -1448,10 +1448,12 @@ def draw_sheet5():
     y_dim = -wing_out - 14
     draw_dim_h(ax_w, wx0, wx1, y_dim, f"{fmt_mm(SPRAY_CARRIAGE_WING_W)}",
                offset=3, fs=5, font=FONT, above=False)
-    draw_dim_h(ax_w, bx0, cox, y_dim - 16, f"{fmt_mm(SPRAY_CARRIAGE_X_C)}", offset=3, fs=5, font=FONT, above=False)
+    draw_dim_h(ax_w, bx0, wx1, y_dim - 16, f"{fmt_mm(SPRAY_CLAMP_X_IN)}", offset=3, fs=5, font=FONT, above=False)
     draw_dim_h(ax_w, clx, bx0, y_dim - 16, f"{fmt_mm(-SPRAY_CLAMP_X0)}", offset=3, fs=5, font=FONT, above=False)
-    for xw in (bx0, cox):
+    for xw in (bx0, wx1):
         ax_w.plot([xw, xw], [-wing_out, y_dim - 16], **WIT)
+    ax_w.text(cox, -wing_out - 3, "WHEEL CL = WING CL", ha="center", va="top", fontsize=4.6, color=C_DIM, **FONT,
+              zorder=20)
     ax_w.plot([bx0, bx0], [-BEAM_W / 2, -wing_out], **WIT)
     ax_w.text(clx - 2, y_dim - 16, "OPEN BEAM END", ha="right", va="center", fontsize=5, color=C_DIM, **FONT,
               zorder=20)
@@ -2380,16 +2382,17 @@ def draw_sheet10():
     ax.plot([WG_SADDLE[2][0]] * 2, [WG_SADDLE[2][1], -48], **WIT)
     draw_dim_h(ax, 0, WG_SADDLE[2][0], -48, f"{fmt_mm(WG_SADDLE[2][0])}", offset=4, fs=5.8, font=FONT)
     # X stations from datum B (stacked right)
-    ax.plot([WG_SADDLE[1][0], WG_L + 10], [WG_SADDLE[0][1]] * 2, **WIT)
-    draw_dim_v(ax, WG_L + 10, 0, WG_SADDLE[0][1], f"{fmt_mm(WG_SADDLE[0][1])}", offset=4, fs=5.8, font=FONT, right=True)
-    ax.plot([s_y0 + SPRAY_CARRIAGE_SLOT_L, WG_L + 22], [s_x0] * 2, **WIT)
-    draw_dim_v(ax, WG_L + 22, 0, s_x0, f"{fmt_mm(s_x0)}", offset=4, fs=5.8, font=FONT, right=True)
+    # the saddle holes + slot are symmetric about the wing centerline (= the wheel CL): dimensioned from it, not datum B
+    for xw in (WG_SADDLE[0][1], WG_SADDLE[1][1]):
+        ax.plot([WG_SADDLE[3][0], WG_L + 10], [xw, xw], **WIT)
+    draw_dim_v(ax, WG_L + 10, WG_SADDLE[0][1], WG_SADDLE[1][1], f"{fmt_mm(2 * SPRAY_CARRIAGE_SADDLE_DX)} ON CL",
+               offset=4, fs=5.8, font=FONT, right=True)
+    ax.text(s_y0 - 6, WG_WHX + 1, "WING CL = WHEEL CL (centered)", ha="right", va="bottom",
+            fontsize=5.2, color=C_FRAME, **FONT)
     ax.plot([WG_CLAMP[0][0], WG_L + 34], [WG_CLAMP[0][1]] * 2, **WIT)
     draw_dim_v(ax, WG_L + 34, 0, WG_CLAMP[0][1], f"{fmt_mm(WG_CLAMP[0][1])}", offset=4, fs=5.8, font=FONT, right=True)
     ax.plot([WG_CLAMP[1][0], WG_L + 46], [WG_CLAMP[1][1]] * 2, **WIT)
     draw_dim_v(ax, WG_L + 46, 0, WG_CLAMP[1][1], f"{fmt_mm(WG_CLAMP[1][1])}", offset=4, fs=5.8, font=FONT, right=True)
-    ax.plot([WG_SADDLE[3][0], WG_L + 58], [WG_SADDLE[1][1]] * 2, **WIT)
-    draw_dim_v(ax, WG_L + 58, 0, WG_SADDLE[1][1], f"{fmt_mm(WG_SADDLE[1][1])}", offset=4, fs=5.8, font=FONT, right=True)
     # slot size, inside the slot
     draw_dim_h(ax, s_y0, s_y0 + SPRAY_CARRIAGE_SLOT_L, s_x0 + 4,
                f"{fmt_mm(SPRAY_CARRIAGE_SLOT_L)}", offset=3, fs=5.4, font=FONT, lbl_bg=True)
@@ -2594,7 +2597,7 @@ def draw_sheet11():
 
 
 def draw_sheet12():
-    # Beam-clamp parts (SPRAY_CLAMP_*), as built by generate_spraybar_model._carriage(): plate = the 2-1/4in bar
+    # Beam-clamp parts (SPRAY_CLAMP_*), as built by generate_spraybar_model._carriage(): plate = the 2-1/2in bar
     # width (no rip) × PLATE_L, the same X footprint as the carriage wing; screws EDGE in from the outboard edge and
     # the plate ends; one lower + one upper spacer per screw, the carriage wing between them.
     CW = SPRAY_CLAMP_PLATE_W             # plate X = the purchased bar width
@@ -2859,7 +2862,7 @@ def draw_sheet13():
                font=FONT, above=False)
     leader(ax, hole_x, -cl_ / 2, tip + L / 10, -foot, f"{fmt_dia(SPRAY_CARRIAGE_COTTER_D)} COTTER PIN, "
            f"{fmt_in(SPRAY_CARRIAGE_COTTER_D)} × {fmt_in(cl_)} 18-8 SS", fs=5.4, color="#CC0000", font=FONT, zorder=20)
-    leader(ax, -tip - head_t, head_d / 2, -tip - L / 4, foot, f"HEAD {fmt_dia(head_d)}", fs=5.4, color=C_FRAME,
+    leader(ax, -tip - head_t, head_d / 2, -tip - L / 4, foot, f"HEAD {fmt_dia(head_d)} — INBOARD SIDE", fs=5.4, color=C_FRAME,
            font=FONT, zorder=20)
     leader(ax, -SPRAY_CARRIAGE_SADDLE_DX, -foot, -tip - L / 6, -foot - L / 6, "SADDLE (A/B)",
            fs=5.4, color=C_FRAME, font=FONT, zorder=20)
@@ -2882,7 +2885,9 @@ def draw_sheet13():
         f"cotter hole must have its CL no more than {fmt_num(math.floor(SPRAY_CARRIAGE_COTTER_MAX * 10) / 10)}mm "
         "from the tip. Check on receipt (the listing gives no hole position); if it sits further in, cross-drill "
         f"{fmt_dia(SPRAY_CARRIAGE_COTTER_D)} at {fmt_mm(SPRAY_CARRIAGE_COTTER_D)} from the tip. Cotter pin: "
-        f"spray-cotter-pin, legs bent back.",
+        f"spray-cotter-pin, legs bent back. Fit the pin HEAD INBOARD and the cotter at the OUTBOARD (tray-rim) end: the pin tip "
+        f"is {fmt_mm(SPRAY_BEAM_X_L + SPRAY_CARRIAGE_X_C - SPRAY_CARRIAGE_AXLE_L / 2 - PROC_TRAY_X_L - SPRAY_BAR_TRAY_FLOOR)} "
+        "from the left rim, so a head there would leave less than 10mm.",
         "4. General linear ±0.5mm · holes +0.2/0 · deburr all edges.",
     ], 1.5, 96, spacing=5.6, fs=6.2, font=FONT, width=97, pad_x=1.5, wrap=118)
 

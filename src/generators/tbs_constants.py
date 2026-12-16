@@ -1947,6 +1947,7 @@ HP_FRAME_RHS_TOTAL  = 2 * HP_FRAME_VERT_L + HP_FRAME_TOP_L + 2 * HP_FRAME_JAMB_L
 HP_EPDM_W           = 40     # perimeter EPDM seal strip width (on the door-frame landing)
 HP_EPDM_T           = 20     # perimeter EPDM seal thickness (X) — in front of the panel exterior face (X−20..0)
 HP_TOP_BRUSH_T      = 12     # door-frame top brush strip thickness (X), on the frame's exterior face
+DOOR_FRAME_X0       = -(HP_EPDM_T + DOOR_FRAME_DEPTH)   # -40 — cargo-door frame exterior face; the frame sits X−40..−20, the perimeter EPDM compresses between its 50mm face (X−20) and the panel exterior face (X0)
 HP_TOP_BRUSH_DROP   = 30     # top brush reaches this far below the panel top edge (the panel sweeps through it)
 LT_DRUM_HANDLE_Z    = 900    # interior DRUM pull handle — grip center Z AFF (hinged-panel report §3)
 LT_HANDLE_STILE_W   = 40     # drum cap-to-cap handle stile section (mm)
@@ -2171,13 +2172,13 @@ SPRAY_CARRIAGE_PLATE_RISE = SPRAY_BAR_AXLE_RISE + SPRAY_CARRIAGE_AXLE_D // 2   #
 # at the far rim the carriage top passes under the Z89.6 walkway arms / right long beam (LEFT_WK_CANT_ARM_Z0), where
 # a nut + bolt tail would not fit. The plates, the spacer blocks and the wing share ONE X footprint, every outer edge
 # flush: the plate is the bar width as purchased and the wing is cut to the same width. The footprint's inboard
-# edge holds the manifold end (SPRAY_MANIFOLD_END_IN) where the 42-jet layout needs it, so the 2-1/4in bar runs
+# edge holds the manifold end (SPRAY_MANIFOLD_END_IN) where the 42-jet layout needs it, so the 2-1/2in bar runs
 # OUTBOARD past the open beam end (SPRAY_CLAMP_X0).
 SPRAY_CLAMP_PLATE_T  = 6.35    # 1/4in 304 flat bar (spray-beam-clamp, SKU pending)
-SPRAY_CLAMP_PLATE_W  = 57.15   # X along the beam = the 2-1/4in bar width as purchased; the carriage wing is the same width
+SPRAY_CLAMP_PLATE_W  = 63.5    # X along the beam = the 2-1/2in bar width as purchased (1/4 × 2-1/4in is not made); the carriage wing is the same width
 SPRAY_CLAMP_X_IN     = 46      # beam end → clamp/wing INBOARD edge (X)
-SPRAY_CLAMP_X0       = round(SPRAY_CLAMP_X_IN - SPRAY_CLAMP_PLATE_W, 2)   # = -11.15mm — plate/wing OUTBOARD edge, past the beam end
-SPRAY_CLAMP_OVERHANG = -SPRAY_CLAMP_X0                           # = 11.15mm — clamp + wing run past the open beam end
+SPRAY_CLAMP_X0       = round(SPRAY_CLAMP_X_IN - SPRAY_CLAMP_PLATE_W, 2)   # = -17.5mm — plate/wing OUTBOARD edge, past the beam end (10.5 / 11.5mm clear of the tray rim, left / right)
+SPRAY_CLAMP_OVERHANG = -SPRAY_CLAMP_X0                           # = 17.5mm — clamp + wing run past the open beam end
 SPRAY_CLAMP_SCREW_D  = 5       # M5×0.8
 SPRAY_CLAMP_HOLE_D   = 5.5     # M5 clearance — bottom plate, spacers, wing; the top plate is tapped M5
 SPRAY_CLAMP_HEAD_D   = 10      # M5 flat-head head Ø, 90° (eng-specs/92125A212 drawing)
@@ -2193,14 +2194,14 @@ SPRAY_CLAMP_SPACER_W = 12.7    # 1/2in square 6061-T6 bar as purchased — block
 # the bar's own width tolerance).
 SPRAY_CLAMP_EDGE     = math.ceil(SPRAY_CLAMP_SPACER_W)/2   # = 6.5mm — screw CL from every plate edge (Yd ends, X sides)
 SPRAY_CLAMP_BOLT_DY  = 26      # screw CL either side of the beam CL (Yd): the block's inner face 0.6mm off the beam face
-SPRAY_CLAMP_BOLT_XP  = round(SPRAY_CLAMP_PLATE_W - 2 * SPRAY_CLAMP_EDGE)   # = 44mm — screw pitch along the beam (X): EDGE in from the plate's outboard side
+SPRAY_CLAMP_BOLT_XP  = round(SPRAY_CLAMP_PLATE_W - 2 * SPRAY_CLAMP_EDGE, 2)   # = 50.5mm — screw pitch along the beam (X): EDGE in from BOTH plate sides, so the blocks sit flush on both edges
 SPRAY_CLAMP_PLATE_L  = 2 * (SPRAY_CLAMP_BOLT_DY + SPRAY_CLAMP_EDGE)  # = 65mm — plate cut length (Yd)
 assert SPRAY_CLAMP_BOLT_DY - SPRAY_CLAMP_SPACER_W / 2 > SPRAY_BAR_BEAM_W / 2, "spacer block runs into the beam face"
 SPRAY_CLAMP_SPACER_LO_H = SPRAY_CARRIAGE_PLATE_RISE - SPRAY_BAR_BEAM_BOT_RISE      # = 12mm — beam bottom → wing underside
 SPRAY_CLAMP_SPACER_HI_H = math.floor(SPRAY_BAR_BEAM_H - SPRAY_CLAMP_SPACER_LO_H - SPRAY_CARRIAGE_PLATE_T)  # = 21mm — wing top → just under the beam top (faced to fit)
 SPRAY_CLAMP_N        = 4       # screws (and spacer pairs) per carriage
 # Carriage geometry (Sheets 2, 5, 6, 10; generate_spraybar_model._carriage). X from the beam end, Yd from the beam CL.
-SPRAY_CARRIAGE_X_C        = round(SPRAY_CLAMP_X0 + SPRAY_CLAMP_EDGE + SPRAY_CLAMP_BOLT_XP / 2, 3)   # = 17.35mm — the one X station: wheel + axle CL (midway between the clamp screws; 28.5mm in from the wing's outboard edge)
+SPRAY_CARRIAGE_X_C        = round(SPRAY_CLAMP_X0 + SPRAY_CLAMP_EDGE + SPRAY_CLAMP_BOLT_XP / 2, 3)   # = 14.25mm — the one X station: wheel + axle CL (midway between the clamp screws = the wing's centerline)
 SPRAY_CARRIAGE_SLOT_CLR   = 2                                        # wheel → slot edge, all round
 SPRAY_CARRIAGE_SLOT_W     = SPRAY_BAR_WHEEL_W + 2 * SPRAY_CARRIAGE_SLOT_CLR     # = 24mm (X)
 SPRAY_CARRIAGE_SLOT_L     = SPRAY_BAR_WHEEL_DIA + 2 * SPRAY_CARRIAGE_SLOT_CLR   # = 36mm (Yd)
@@ -2211,10 +2212,10 @@ SPRAY_CARRIAGE_HOLE_D     = 6.6                                      # M6 cleara
 SPRAY_CARRIAGE_BOLT_L     = 20                                       # M6×20 saddle bolt (bolt-m6x20)
 SPRAY_CARRIAGE_NUT_AF, SPRAY_CARRIAGE_NUT_H = 10, 6                  # M6 nyloc, 10mm A/F × 6mm (nut-m6-nyloc)
 SPRAY_CARRIAGE_BOLT_D, SPRAY_CARRIAGE_HEAD_H = 6, 4                 # M6 shank · hex head 4mm high, 10mm A/F (eng-specs/91287A137 drawing)
-SPRAY_CARRIAGE_SADDLE_DX  = 18.5                                     # saddle (bolt) CL from the wheel CL, X: hole 3.2mm clear of the slot, strap 2.15mm clear of the wheel face, 3.65mm inside the wing edge
+SPRAY_CARRIAGE_SADDLE_DX  = 18.5                                     # saddle (bolt) CL from the wheel CL, X: hole 3.2mm clear of the slot, strap 2.15mm clear of the wheel face, 6.9mm inside each wing edge
 SPRAY_CARRIAGE_SADDLE_DY  = 16                                       # saddle bolt from the axle CL, Yd: the hole clears the strap's bend round the axle
 SPRAY_CARRIAGE_STRAP_FOOT = 23                                       # saddle foot end from the axle CL (Yd)
-SPRAY_CARRIAGE_WING_W     = SPRAY_CLAMP_PLATE_W                      # = 57.15mm — wing X = the clamp footprint, SPRAY_CLAMP_X0..SPRAY_CLAMP_X_IN from the beam end (both overhang the open beam end)
+SPRAY_CARRIAGE_WING_W     = SPRAY_CLAMP_PLATE_W                      # = 63.5mm — wing X = the clamp footprint, SPRAY_CLAMP_X0..SPRAY_CLAMP_X_IN from the beam end (both overhang the open beam end)
 SPRAY_CARRIAGE_WING_L     = 104                                      # wing Yd
 SPRAY_CARRIAGE_WING_END   = 25                                       # wheel CL → wing outer end (Yd)
 SPRAY_CARRIAGE_WING_Y0    = SPRAY_BAR_WHEEL_SP // 2 + SPRAY_CARRIAGE_WING_END - SPRAY_CARRIAGE_WING_L  # = 21mm — wing inner edge from the beam CL (1.95mm off the beam face)

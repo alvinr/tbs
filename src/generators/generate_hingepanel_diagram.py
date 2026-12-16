@@ -48,7 +48,7 @@ from tbs_constants import (HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH
     APRON_LATCH_IN_BAY, PIVOT_HUB_Z, FLOOR_PLATE_T)
 from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_HEADER_Z0, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_FOOT_W,
     HP_EPDM_W, HP_EPDM_T, HP_TOP_BRUSH_T, HP_TOP_BRUSH_DROP, HP_STILE_W, PANEL_FLOOR_GAP_SIDE, PANEL_BOTTOM_STEP, LT_FRAME_T,
-    HP_FRAME_VERT_L, HP_FRAME_TOP_L, HP_FRAME_JAMB_L, HP_FRAME_NEAR_L, HP_FRAME_FAR_L, HP_FRAME_RHS_TOTAL)
+    HP_FRAME_VERT_L, HP_FRAME_TOP_L, HP_FRAME_JAMB_L, HP_FRAME_NEAR_L, HP_FRAME_FAR_L, HP_FRAME_RHS_TOTAL, DOOR_FRAME_X0)
 from tbs_constants import (DIAGRAM_DPI, FONT, BG,
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WOOD, C_PLASTIC)
 
@@ -407,8 +407,9 @@ def sheet2():
     Y0_W  = 0                          # container-wall exterior face
     Y1_W  = WALL_T                     # = 40  wall inner face (= door-frame exterior)
     Y0_DF = Y1_W                       # door frame front (bolted to the wall opening)
-    Y1_DF = Y0_DF + DOOR_FRAME_DEPTH   # = 60  door-frame inner face
-    PANEL_EXT = Y1_DF                  # = 60  panel exterior (seal landing) — origin for the shared drum/cage X
+    Y1_DF = Y0_DF + DOOR_FRAME_DEPTH   # = 60  door-frame inner (seal-landing) face
+    PANEL_EXT = Y1_DF + HP_EPDM_T      # = 80  panel exterior — the perimeter EPDM compresses between the frame face and it
+    #                                    (origin for the shared drum/cage X: 3D X = depth − PANEL_EXT)
     Y0_PL = PANEL_EXT    # outer ply starts at the panel exterior
     Y1_PL = Y0_PL + PLY_T
     Y0_FR = Y1_PL        # frame layer
@@ -597,14 +598,14 @@ def sheet2():
            f"{fmt_mm(WALL_T)} CONTAINER WALL\n(door opening · M10 anchors)",
            col=C_OUT, fs=6.5, ha="left", va="center", relpos=(0, 0.5), arrow_style="->", lw=0.8, bbox=_bb)
     leader(ax, (D_XR + 310, Y0_DF + DOOR_FRAME_DEPTH / 2), (D_XR + 450, Y0_W - 85),
-           "50×20×3 RHS DOOR FRAME\npanel seals here · U-frame welds (opening edge)",
+           f"50×20×3 RHS DOOR FRAME (X{fmt_num(DOOR_FRAME_X0)}..{fmt_num(DOOR_FRAME_X0 + DOOR_FRAME_DEPTH)})\nthe {fmt_num(HP_EPDM_W)} × {fmt_mm(HP_EPDM_T)} EPDM compresses between it + the panel",
            col=C_OUT, fs=6.5, ha="left", va="center", relpos=(0, 0.5), arrow_style="->", lw=0.8, bbox=_bb)
     leader(ax, (D_XR + 370, Y0_PL + PLY_T / 2), (D_XR + 450, Y0_W - 30),
            f"OUTER SKIN — {fmt_in(PLY_T)} HDPE",
            col=C_OUT, fs=6.5, ha="left", va="center", relpos=(0, 0.5), arrow_style="->", lw=0.8, bbox=_bb)
-    leader(ax, (HP_JAMB_YD_L + BRACE_RHS / 2, PANEL_EXT + BRACE_RHS), (640, 225),
+    leader(ax, (HP_JAMB_YD_L + BRACE_RHS / 2, PANEL_EXT + BRACE_RHS), (640, 252),
            f"CENTER-ZONE JAMB — 2×2×0.120in RHS (Yd{fmt_num(HP_JAMB_YD_L)}–{fmt_num(HP_JAMB_YD_L + BRACE_RHS)}), welded to the cage post", col=C_OUT, fs=6.5, ha="right", va="bottom", relpos=(1, 0.5), arrow_style="->", lw=0.8)
-    leader(ax, (STEP_YD_L / 2, CORN_Y_IN - PANEL_FAN_PLY_T / 2), (640, 270),
+    leader(ax, (STEP_YD_L / 2, CORN_Y_IN - PANEL_FAN_PLY_T / 2), (640, 298),
            f"INNER SKIN — FLAT BLACK {fmt_in(PLY_T)} HDPE (18mm ply at the Fan-B band)", col=C_OUT, fs=6.5, ha="right", va="bottom", relpos=(1, 0.5), arrow_style="->", lw=0.8)
 
     # ── EPDM perimeter seal strips at panel edges ─────────────────────────────
@@ -858,7 +859,7 @@ def sheet3():
     Y0_W   = 0           # exterior face of container wall
     Y1_W   = WALL_T
     Y0_DF  = Y1_W        # 50×20×3 door frame, bolted into the opening (as Sheet 2)
-    PANEL_EXT = Y0_DF + DOOR_FRAME_DEPTH   # panel exterior — origin of the shared drum depth (DRUM_CX)
+    PANEL_EXT = Y0_DF + DOOR_FRAME_DEPTH + HP_EPDM_T   # panel exterior (one EPDM thickness inboard of the frame) — origin of the shared drum depth (DRUM_CX)
     Y0_PL  = PANEL_EXT   # outer skin
     Y1_PL  = Y0_PL + PLY_T
     Y0_FR  = Y1_PL       # framed core
@@ -1203,7 +1204,8 @@ def sheet3():
     _AX0 = PANEL_CORNER_T - APRON_STRIP_T                                   # apron exterior face X
     def bpoly(pts, **kw):
         ax.add_patch(Polygon([(BX(x), BY(z)) for x, z in pts], closed=True, **kw))
-    bpoly([(-DOOR_FRAME_DEPTH, 0), (0, 0), (0, DOOR_FRAME_FACE), (-DOOR_FRAME_DEPTH, DOOR_FRAME_FACE)], fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=21)   # threshold
+    _DFX1 = DOOR_FRAME_X0 + DOOR_FRAME_DEPTH                                 # frame seal-landing face (X−20)
+    bpoly([(DOOR_FRAME_X0, 0), (_DFX1, 0), (_DFX1, DOOR_FRAME_FACE), (DOOR_FRAME_X0, DOOR_FRAME_FACE)], fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=21)   # threshold
     bpoly([(0, 0), (PANEL_CORNER_T + 2 * BRACE_RHS, 0), (PANEL_CORNER_T + 2 * BRACE_RHS, _SPT), (0, _SPT)], fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=21)   # floor sub-plate
     bpoly([(_AX0, _SPT), (PANEL_CORNER_T, _SPT), (PANEL_CORNER_T, APRON_BASE_TOP), (_AX0, APRON_BASE_TOP - APRON_CHAM)],
           fc="#C8A56A", ec=C_OUT, lw=1.3, hatch="///", zorder=21)                                       # fixed apron base (45° seat)
@@ -1231,7 +1233,7 @@ def sheet3():
             ((_AX0 - APRON_STRIP_T / 2, _B2_TOP - APRON_B2_H / 2), (_B2_TOP - 30, "B2 batten on the strip — door-side span\nlatches bridge B1 ↔ B2 (Sheet 16)")),
             ((PANEL_CORNER_T - APRON_STRIP_T / 2, PANEL_FLOOR_GAP_SIDE - 60), (APRON_BASE_TOP + 40, "PULL-OUT strip (removable) — lifts out\nof the chamfer for the transport swing")),
             ((PANEL_CORNER_T - APRON_STRIP_T / 2, APRON_BASE_TOP / 2), (APRON_BASE_TOP / 2 + 5, "FIXED apron base — 45° chamfer\nseat + EPDM (never moves)")),
-            ((-DOOR_FRAME_DEPTH / 2, DOOR_FRAME_FACE / 2), (DOOR_FRAME_FACE / 2, "Door-frame threshold (50×20×3 RHS)\n— no seal lip"))]:
+            ((DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2, DOOR_FRAME_FACE / 2), (DOOR_FRAME_FACE / 2, "Door-frame threshold (50×20×3 RHS,\nX−40..−20) — no seal lip"))]:
         leader(ax, (BX(px), BY(pz)), (LXB, BY(ty)), txt, col=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
 
     # ══════════════════════════════════════════════════════════════════════════
@@ -1264,22 +1266,22 @@ def sheet3():
     ax.plot([cbx0, cbx1], [CY(hC), CY(hC)], color=C_OUT, lw=2.2, zorder=22)
     def crect(x0, h0, w, hh, **kw):
         ax.add_patch(Rectangle((CX(x0), CY(h0)), k * w, k * hh, **kw))
-    crect(-DOOR_FRAME_DEPTH, hC - DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, DOOR_FRAME_FACE, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=21)        # door-frame top (50×20×3)
-    crect(-DOOR_FRAME_DEPTH - HP_TOP_BRUSH_T, -HP_TOP_BRUSH_DROP, HP_TOP_BRUSH_T, hC + HP_TOP_BRUSH_DROP,
+    crect(DOOR_FRAME_X0, hC - DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, DOOR_FRAME_FACE, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=21)        # door-frame top (50×20×3)
+    crect(DOOR_FRAME_X0 - HP_TOP_BRUSH_T, -HP_TOP_BRUSH_DROP, HP_TOP_BRUSH_T, hC + HP_TOP_BRUSH_DROP,
           fc="#2FA84F", ec=C_OUT, lw=1.0, alpha=0.55, zorder=22)                                                                # top brush strip
-    for bx in (-DOOR_FRAME_DEPTH - HP_TOP_BRUSH_T + 2, -DOOR_FRAME_DEPTH - 2):
+    for bx in (DOOR_FRAME_X0 - HP_TOP_BRUSH_T + 2, DOOR_FRAME_X0 - 2):
         ax.plot([CX(bx), CX(bx)], [CY(-HP_TOP_BRUSH_DROP), CY(hC)], color="#202020", lw=0.8, zorder=23)                      # bristle rows
     crect(-HP_EPDM_T, -HP_EPDM_W, HP_EPDM_T, HP_EPDM_W, fc=C_GASKT, ec=C_OUT, lw=1.0, zorder=24)                               # EPDM strip
     crect(0, -100, PANEL_CORNER_T, 100, fc=C_ALUM, ec=C_OUT, lw=1.0, alpha=0.6, zorder=21)                                     # corner leaf
     crect(0, -BRACE_RHS, BRACE_RHS, BRACE_RHS, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=23)                                        # leaf top rail
-    ax.annotate("", xy=(CX(-DOOR_FRAME_DEPTH - HP_TOP_BRUSH_T - 2), CY(hC / 3)), xytext=(CX(-92), CY(hC / 3)),
+    ax.annotate("", xy=(CX(DOOR_FRAME_X0 - HP_TOP_BRUSH_T - 2), CY(hC / 3)), xytext=(CX(-92), CY(hC / 3)),
                 arrowprops=dict(arrowstyle="-|>", color="#D08000", lw=1.6), zorder=25)
-    ax.plot([CX(-DOOR_FRAME_DEPTH - HP_TOP_BRUSH_T)], [CY(hC / 3)], marker="x", ms=7, mew=2.2, color="#C02020", zorder=26)
+    ax.plot([CX(DOOR_FRAME_X0 - HP_TOP_BRUSH_T)], [CY(hC / 3)], marker="x", ms=7, mew=2.2, color="#C02020", zorder=26)
     ax.text(CX(-92), CY(hC / 3) - 40, "ext. light\nstopped by\nthe brush", fontsize=5.8, color="#A05000", ha="left", va="center", **FONT)
     draw_dim_v(ax, CX(BRACE_RHS + 15), CY(0), CY(hC), f"{fmt_mm(hC)}\ntop gap", offset=14, fs=5.8, right=True, color=C_DIM, font=FONT)
     for (px, ph), (th, txt) in [
-            ((-DOOR_FRAME_DEPTH / 2, hC - DOOR_FRAME_FACE / 2), (hC - 8, "Door-frame top (50×20×3 RHS)")),
-            ((-DOOR_FRAME_DEPTH - HP_TOP_BRUSH_T / 2, hC / 2), (hC / 2 + 8, f"TOP BRUSH strip on the frame's exterior face\n({fmt_mm(HP_TOP_BRUSH_T)}, to {fmt_mm(HP_TOP_BRUSH_DROP)} below the panel top) — the\npanel sweeps through it (Sheet 12 Detail B)")),
+            ((DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2, hC - DOOR_FRAME_FACE / 2), (hC - 8, "Door-frame top (50×20×3 RHS, X−40..−20)")),
+            ((DOOR_FRAME_X0 - HP_TOP_BRUSH_T / 2, hC / 2), (hC / 2 + 8, f"TOP BRUSH strip on the frame's exterior face\n({fmt_mm(HP_TOP_BRUSH_T)}, to {fmt_mm(HP_TOP_BRUSH_DROP)} below the panel top) — the\npanel sweeps through it (Sheet 12 Detail B)")),
             ((-HP_EPDM_T / 2, -HP_EPDM_W / 2), (-22, f"{fmt_num(HP_EPDM_W)} × {fmt_mm(HP_EPDM_T)} EPDM on the panel's exterior face")),
             ((BRACE_RHS / 2, -BRACE_RHS / 2), (-55, "Leaf top rail — 2×2×0.120 RHS (Sheet 8)")),
             ((PANEL_CORNER_T / 2, -85), (-88, f"Panel top edge Z{fmt_num(PANEL_Z_TOP)}"))]:
@@ -1932,7 +1934,7 @@ def _frame_ga(mirror=False):
 
     # ── fixed NEAR opening-edge BOX (Yd0..180): a CLOSED welded 4mm-plate tube, X0..28 deep, Z = the corner zone.
     #    Seen face-on here; its two internal walls (wall side + swing side) are hidden (dashed). The swing-side wall
-    #    carries the cam-latch STRIKE DOUBLERS; the exterior wall welds to the cargo-door frame stile. ──
+    #    carries the cam-latch STRIKE DOUBLERS; the exterior wall seals on the EPDM against the cargo-door frame stile. ──
     ax.add_patch(Rectangle((0, zbS), yL, zT - zbS, fc=C_STEEL, ec=C_OUT, lw=1.3, alpha=0.55, zorder=5))
     for wy in (BT, yL - BT):
         ax.plot([wy, wy], [zbS, zT], color=C_OUT, lw=0.8, ls=(0, (4, 3)), zorder=6)
@@ -1941,7 +1943,7 @@ def _frame_ga(mirror=False):
                                fc="none", ec=C_OUT, lw=0.9, ls=(0, (3, 2)), zorder=7))
     leader(ax, (yL / 2, 980), (-325, 990),
            f"FIXED LEFT BOX — CLOSED welded tube\n{fmt_mm(PANEL_CORNER_T - HP_FIXED_PLY_T)} × {fmt_mm(yL)} × {fmt_mm(BT)} wall (Yd0–{fmt_num(yL)}),\n"
-           f"Z{fmt_num(zbS)}–{fmt_num(zT)}; hinge panel BUTTS UP here.\nExterior wall WELDS to the cargo-door frame\n(50×20×3 RHS, bolted M10 @ 300).", col=C_OUT, fw="bold", fs=6)
+           f"Z{fmt_num(zbS)}–{fmt_num(zT)}; hinge panel BUTTS UP here.\nExterior wall seals on the EPDM against the\ncargo-door frame (50×20×3 RHS, bolted M10 @ 300).", col=C_OUT, fw="bold", fs=6)
     leader(ax, (yL - BT, HP_LATCH_ZS[0] + HP_LATCH_H), (-275, 760), "swing-side wall carries the\n2 cam-latch STRIKE DOUBLERS\n(hidden, dashed)", col=C_OUT, fs=6)
 
     # ── drum CAGE back face (cage weldment, Light-Trap Sheet 8): its two back posts + back rails. The back TOP
@@ -2349,13 +2351,14 @@ def sheet12():
     ax.text(Cx + 85, 205, "DETAIL B — TOP BRUSH STRIP", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
     ax.text(Cx + 85, 192, "section at the door-frame top · 1:1 · exterior LEFT → interior RIGHT", ha="center", fontsize=6.2, color=C_DIM, **FONT)
     FT, FD, FF = LT_FRAME_T, DOOR_FRAME_DEPTH, DOOR_FRAME_FACE
-    xb0, xb1 = -FD - HP_TOP_BRUSH_T, -FD                            # brush strip (holder + bristles) X
+    xf0, xf1 = DOOR_FRAME_X0, DOOR_FRAME_X0 + FD                    # door-frame top X (one EPDM thickness out from the panel)
+    xb0, xb1 = xf0 - HP_TOP_BRUSH_T, xf0                            # brush strip (holder + bristles) X
     zh0 = C_HGT - FF                                                # holder sits on the frame's 50mm face
     a, b = B(xb0 - 30, C_HGT); c, _ = B(BRACE_RHS + 20, C_HGT)
     ax.add_patch(Rectangle((a, b), c - a, 8, fc="#ECECEC", ec="none", hatch="////", lw=0, zorder=3))
     ax.plot([a, c], [b, b], color=C_OUT, lw=1.6, zorder=4)                                            # ceiling
-    bbox_(-FD, C_HGT - FF, 0, C_HGT, fc=C_STEEL, ec=C_OUT, lw=1.3, hatch="///", zorder=5)                 # frame top RHS
-    bbox_(-FD + FT, C_HGT - FF + FT, -FT, C_HGT - FT, fc=BG, ec=C_OUT, lw=0.5, zorder=5)                   # bore
+    bbox_(xf0, C_HGT - FF, xf1, C_HGT, fc=C_STEEL, ec=C_OUT, lw=1.3, hatch="///", zorder=5)                # frame top RHS
+    bbox_(xf0 + FT, C_HGT - FF + FT, xf1 - FT, C_HGT - FT, fc=BG, ec=C_OUT, lw=0.5, zorder=5)               # bore
     bbox_(xb0, zh0, xb1, C_HGT, fc=C_ALUM, ec=C_OUT, lw=1.2, zorder=6)                                    # Al holder on the exterior face
     for xx in (xb0 + 3, (xb0 + xb1) / 2, xb1 - 3):
         p, q = B(xx, zh0); _, r = B(xx, PANEL_Z_TOP - HP_TOP_BRUSH_DROP)
@@ -2365,13 +2368,15 @@ def sheet12():
     bbox_(0, PANEL_Z_TOP - BRACE_RHS, BRACE_RHS, PANEL_Z_TOP, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=5)      # leaf top rail
     _draw_bolt(ax, *B((xb0 + xb1) / 2, (zh0 + C_HGT) / 2), HP_TOP_BRUSH_T, d=5, vertical=False, head=-1, end="rivnut", wall=FT, zb=9)
     # dimensions — frame section, brush thickness, bristle reach below the panel top
-    draw_dim_h(ax, *[B(x, 0)[0] for x in (-FD, 0)], B(0, C_HGT)[1] + 12, fmt_mm(FD), offset=4, fs=5.6, font=FONT)
-    draw_dim_v(ax, B(5, 0)[0], *[B(0, z)[1] for z in (C_HGT - FF, C_HGT)], fmt_mm(FF), offset=6, fs=5.6, font=FONT, right=True)
-    draw_dim_h(ax, *[B(x, 0)[0] for x in (xb0, xb1)], B(0, C_HGT)[1] + 12, fmt_mm(HP_TOP_BRUSH_T), offset=4, fs=5.6, font=FONT)
+    ydim = B(0, C_HGT)[1] + 12                                                                            # dim row above the ceiling
+    draw_dim_h(ax, *[B(x, 0)[0] for x in (xf0, xf1)], ydim, fmt_mm(FD), offset=4, fs=5.6, font=FONT)
+    draw_dim_h(ax, *[B(x, 0)[0] for x in (xf1, 0)], ydim, f"{fmt_mm(HP_EPDM_T)} EPDM", offset=4, fs=5.6, font=FONT)
+    draw_dim_v(ax, B(xf1 + 5, 0)[0], *[B(0, z)[1] for z in (C_HGT - FF, C_HGT)], fmt_mm(FF), offset=6, fs=5.6, font=FONT, right=True)
+    draw_dim_h(ax, *[B(x, 0)[0] for x in (xb0, xb1)], ydim, fmt_mm(HP_TOP_BRUSH_T), offset=4, fs=5.6, font=FONT)
     draw_dim_v(ax, B(xb0 - 14, 0)[0], *[B(0, z)[1] for z in (PANEL_Z_TOP - HP_TOP_BRUSH_DROP, PANEL_Z_TOP)],
                fmt_mm(HP_TOP_BRUSH_DROP), offset=6, fs=5.6, font=FONT, right=False)
     lx = Cx + 140
-    leader(ax, B(-FD / 2, C_HGT - FF / 2), (lx, 178), "FIXED door-frame top\n50×20×3 RHS (hollow)", col=C_OUT, fs=6)
+    leader(ax, B((xf0 + xf1) / 2, C_HGT - FF / 2), (lx, 178), "FIXED door-frame top 50×20×3\nRHS, one EPDM thickness out", col=C_OUT, fs=6)
     leader(ax, B((xb0 + xb1) / 2, C_HGT - FF / 2), (lx, 150), "8813T53 Al holder on the\nframe's EXTERIOR face;\n#10 screw into a RIVNUT", col=C_OUT, fs=6)
     leader(ax, B((xb0 + xb1) / 2, PANEL_Z_TOP - HP_TOP_BRUSH_DROP / 2), (lx, 85), "74405T126 nylon brush —\nhangs below the panel top;\nthe panel sweeps through", col=C_OUT, fs=6)
     leader(ax, B(-HP_EPDM_T / 2, PANEL_Z_TOP - HP_EPDM_W / 2), (lx, 45), f"{fmt_num(HP_EPDM_W)} × {fmt_mm(HP_EPDM_T)} EPDM\n(panel exterior face)", col=C_OUT, fs=6)
@@ -2815,7 +2820,7 @@ def sheet16():
     ax.text(a0 + 10, 408, "SECTION A — corner apron", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)
     ax.text(a0 + 10, 392, "vertical section · ext LEFT → int RIGHT", ha="center", fontsize=6.2, color=C_DIM, **FONT)
     ax.plot([a0 - 46, a0 + 46], [0, 0], color=C_OUT, lw=1.6)
-    ax.add_patch(Rectangle(aA(-AX0 - DOOR_FRAME_DEPTH, 0), DOOR_FRAME_DEPTH, THR, fc=C_STEEL, ec=C_OUT, lw=1.2, hatch="///"))             # threshold sill (exterior)
+    ax.add_patch(Rectangle(aA(DOOR_FRAME_X0 - AX0, 0), DOOR_FRAME_DEPTH, THR, fc=C_STEEL, ec=C_OUT, lw=1.2, hatch="///"))             # threshold sill (exterior)
     # left floor-anchor sub-plate from the door frame (X0 = section x −22) inboard, under the base
     ax.add_patch(Rectangle(aA(-AX0, 0), 68, SPT, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=3))
     # fixed base, ON the sub-plate, top 45° chamfer (exterior LOW → interior HIGH — the interior shoulder backs the strip bottom)
@@ -2857,7 +2862,7 @@ def sheet16():
     leader(ax, aA(-29, 228), (LX, 186), "SPAN LATCH (1590A13) — bridges B1↔B2\non the DOOR side; draws the strip UP;\nno darkroom projection (Detail F)", col="#1c6b32", fw="bold", fs=6, ha="right")
     ax.text(LX, 116, "remove: release all\nfour latches (2 inside\n+ 2 door-side), lift off\nthe chamfer + stow", ha="right", va="center",
             fontsize=6, fontweight="bold", color="#C0392B", **FONT)
-    leader(ax, aA(-AX0 - DOOR_FRAME_DEPTH / 2, 30), (LX, 52), f"threshold sill\nZ0–{THR}", col=C_OUT, fs=6, ha="right")
+    leader(ax, aA(DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2 - AX0, 30), (LX, 52), f"threshold sill\nZ0–{THR}", col=C_OUT, fs=6, ha="right")
     # — right column (interior-side features: leaf, strip, bottom latch, chamfer, base) —
     leader(ax, aA(10, ATOP + 55), (RX, 372), f"swinging leaf\n(corner, Z{ATOP})", col="#1763C8", fs=6, ha="left")
     leader(ax, aA(14, 232), (RX, 318), f"PULL-OUT STRIP\n(removable) Z{BASE_TOP}–{ATOP}", col="#6B4A00", fw="bold", fs=6, ha="left")

@@ -206,8 +206,8 @@ manifold and spray straight down, at 100mm pitch between the carriages.
 | Cotter pins | 18-8 SS 1/8 × 3/4in, through the Ø3.2 hole at each axle-pin tip, outside the saddle (Sheet 13) | 4 | Retain the axle pins |
 | Axle saddles | Formed 304 SS 1/8 × 1/2in flat bar, a hump under the axle and a foot each side, from a <!-- BEGIN fact:spray_saddle_blank_mm -->56.6<!-- END fact:spray_saddle_blank_mm -->mm blank (Sheet 13) | 8 (2 per wheel) | Hold each axle up against the underside of its wing |
 | Saddle bolts | M6 × 20mm 304 hex bolt + M6 nyloc nut | 16 (2 per saddle) | Heads under the saddle feet, nuts on the wing top |
-| Carriage wings | 6061-T6 3/16in sheet, <!-- BEGIN fact:spray_clamp_plate_w_mm -->57.15<!-- END fact:spray_clamp_plate_w_mm --> × 104mm (the clamp-bar width), 24 × 36mm wheel slot | 4 (2 per carriage) | One each side of the beam; each carries a wheel; captured in the beam-clamp stack |
-| Beam clamp plates | 304 SS 1/4 × 2-1/4in bar, <!-- BEGIN fact:spray_clamp_plate_w_mm -->57.15<!-- END fact:spray_clamp_plate_w_mm --> × 65 × 6.35mm, the same footprint as the wing: bottom plate countersunk, top plate tapped M5 | 4 (2 per carriage) | Sandwich the beam and the carriage wings at each carriage |
+| Carriage wings | 6061-T6 3/16in sheet, <!-- BEGIN fact:spray_clamp_plate_w_mm -->63.5<!-- END fact:spray_clamp_plate_w_mm --> × 104mm (the clamp-bar width), 24 × 36mm wheel slot | 4 (2 per carriage) | One each side of the beam; each carries a wheel; captured in the beam-clamp stack |
+| Beam clamp plates | 304 SS 1/4 × 2-1/2in bar, <!-- BEGIN fact:spray_clamp_plate_w_mm -->63.5<!-- END fact:spray_clamp_plate_w_mm --> × 65 × 6.35mm, the same footprint as the wing: bottom plate countersunk, top plate tapped M5 | 4 (2 per carriage) | Sandwich the beam and the carriage wings at each carriage |
 | Spacer blocks | 6061-T6 1/2in square bar, a 12mm lower + 21mm upper block per screw, flush with the clamp-plate edges | 16 | Hold the wing at its height beside the beam; lower + wing + upper = the beam height |
 | Clamp screws | M5 × 50mm 18-8 SS flat head, into the tapped top plate (no nut) | 8 (4 per carriage) | Draw the clamp plates together |
 | Ball joint | igus igubal GFSM-10-AG-ES: 38mm square 4-hole flange, igumid G housing, M10 stainless ball stud, 40° pivot | 1 | Multi-axis arm articulation on beam top face |
@@ -340,7 +340,7 @@ with 1mm clearance and has a flat foot each side, bolted up through the feet and
 (heads under the feet, nyloc nuts on the wing top). The 1/2" strap clears the wheel face by 2mm. All eight
 saddles are cut from one 2 ft (610mm) length of flat bar (~58mm developed each).
 
-**Clearance over the laid muslin.** The wheels run on the bare tray floor at the beam ends, outboard of the muslin: each wheel's inboard face sits 38mm (left) and 62mm (right) clear of the muslin's side edges. The beam body sits 9mm above the floor (wheel radius 16 − bracket drop 7, constant across the traverse), so it clears the 0.5mm muslin by about 8.5mm. The beam therefore parks at the pinhole-wall end while the muslin is drawn in through the far drop slot, then rolls back over it to wash, with no lift mechanism. The loading steps are in the [Operating Manual §4.1](operating-manual.md).
+**Clearance over the laid muslin.** The wheels run on the bare tray floor at the beam ends, outboard of the muslin: each wheel's inboard face sits 41mm (left) and 65mm (right) clear of the muslin's side edges. The beam body sits 9mm above the floor (wheel radius 16 − bracket drop 7, constant across the traverse), so it clears the 0.5mm muslin by about 8.5mm. The beam therefore parks at the pinhole-wall end while the muslin is drawn in through the far drop slot, then rolls back over it to wash, with no lift mechanism. The loading steps are in the [Operating Manual §4.1](operating-manual.md).
 
 ### 3.5 Carriage Design
 
@@ -349,17 +349,17 @@ Each carriage is a notched fork: two flat aluminum wings, one each side of the b
 wing and bears on its underside (§3.4). The wings are captured in the beam-clamp stack, so the beam stays at
 its design height.
 
-- **Wings:** 3/16in (4.76mm) 6061-T6 sheet, <!-- BEGIN fact:spray_clamp_plate_w_mm -->57.15<!-- END fact:spray_clamp_plate_w_mm -->mm along the beam × 104mm across it — cut to the 2-1/4in
+- **Wings:** 3/16in (4.76mm) 6061-T6 sheet, <!-- BEGIN fact:spray_clamp_plate_w_mm -->63.5<!-- END fact:spray_clamp_plate_w_mm -->mm along the beam × 104mm across it — cut to the 2-1/2in
   clamp-bar width, so the wing, the clamp plates and the spacer blocks share one footprint, every outer edge flush.
   The footprint's inboard edge sits <!-- BEGIN fact:spray_clamp_x_in_mm -->46<!-- END fact:spray_clamp_x_in_mm -->mm in from the beam end, where the manifold end needs it, so it runs
-  <!-- BEGIN fact:spray_clamp_overhang_mm -->11.15<!-- END fact:spray_clamp_overhang_mm -->mm past the open beam end. The wheel and axle sit on one station <!-- BEGIN fact:spray_carriage_x_c_mm -->17.35<!-- END fact:spray_carriage_x_c_mm -->mm in from the beam end, midway
-  between the beam-clamp screws.
+  <!-- BEGIN fact:spray_clamp_overhang_mm -->17.5<!-- END fact:spray_clamp_overhang_mm -->mm past the open beam end. The wheel and axle sit on one station <!-- BEGIN fact:spray_carriage_x_c_mm -->14.25<!-- END fact:spray_carriage_x_c_mm -->mm in from the beam end, midway
+  between the beam-clamp screws — on the wing's centerline, so the slot and saddle holes are symmetric about it.
 - **Wheel slot:** 24 × 36mm, the wheel's 20 × 32mm plan footprint plus 2mm all round.
 - **Beam clamp:** A bottom clamp plate (under the beam) and a top clamp
   plate (over the beam) are drawn together by four screws, two each side of the
   beam. At each screw the wing sits between a lower and an upper aluminum spacer block,
   so the plates grip the beam and the wings together. Each screw is 6.5mm in from the plate's end
-  and side edges, half a 1/2in block, so the blocks centered on the screws sit flush with the plate edges.
+  and side edges (both sides), half a 1/2in block, so the blocks centered on the screws sit flush with the plate edges.
 - **Ball joint mount:** The ball joint flange is fastened to the beam top face with #10 self-drilling screws,
   keeping the socket housing below grating level.
 
@@ -374,7 +374,7 @@ saddles. The beam is then sandwiched between a top and bottom clamp plate screwe
 wings. Two identical carriages are required (left end and right end of beam). The assembled stack is
 Sheet 2 (§3.1).
 
-**Carriage wings (4 required, identical).** 3/16in 6061-T6 sheet cut to <!-- BEGIN fact:spray_clamp_plate_w_mm -->57.15<!-- END fact:spray_clamp_plate_w_mm --> × 104mm (the clamp-bar width), with a 24 × 36mm
+**Carriage wings (4 required, identical).** 3/16in 6061-T6 sheet cut to <!-- BEGIN fact:spray_clamp_plate_w_mm -->63.5<!-- END fact:spray_clamp_plate_w_mm --> × 104mm (the clamp-bar width), with a 24 × 36mm
 wheel slot, four Ø6.6mm holes for the axle-saddle bolts and two Ø5.5mm holes for the beam-clamp screws,
 all located from the beam-side edge and the outboard edge. The wing rests on the axle tops; the beam-clamp
 screws pass through it, capturing it between the lower and upper spacer blocks. The wing drawing is Sheet 10
@@ -383,7 +383,8 @@ in [Appendix A](#appendix-a-fabrication-drawings).
 **Wheel units (1 per wing, 4 total).** Each axle is held up against the wing underside by two formed
 1/8 × 1/2in 304 SS saddles, one each side of the wheel, each bolted up through its feet and the wing with
 2× M6 (heads under the saddle feet, nyloc nuts on the wing top). The saddle cradles the 10mm axle pin with 1mm clearance; a
-cotter pin through the hole at the pin's tip retains it. The saddle flat blank (<!-- BEGIN fact:spray_saddle_blank_mm -->56.6<!-- END fact:spray_saddle_blank_mm -->mm), the acetal wheel and the axle +
+cotter pin through the hole at the pin's tip retains it; the pin goes in head inboard, so the cotter end faces the
+tray rim (the head there would leave under 10mm). The saddle flat blank (<!-- BEGIN fact:spray_saddle_blank_mm -->56.6<!-- END fact:spray_saddle_blank_mm -->mm), the acetal wheel and the axle +
 cotter are drawn on Sheet 13 in [Appendix A](#appendix-a-fabrication-drawings).
 
 ![Sheet 5 — Detail C: Wheel Attachment](assets/spray-bar-sheet5.png)
@@ -391,7 +392,7 @@ cotter are drawn on Sheet 13 in [Appendix A](#appendix-a-fabrication-drawings).
 ![Sheet 6 — Detail D: Wheel Plan](assets/spray-bar-sheet6.png)
 
 **Beam attachment.** A top and bottom clamp plate sandwich the SHS vertically, flush with the wings and
-<!-- BEGIN fact:spray_clamp_overhang_mm -->11.15<!-- END fact:spray_clamp_overhang_mm -->mm past the open beam end. Four M5 flat-head screws per carriage, two each side of the beam, pass up through the
+<!-- BEGIN fact:spray_clamp_overhang_mm -->17.5<!-- END fact:spray_clamp_overhang_mm -->mm past the open beam end. Four M5 flat-head screws per carriage, two each side of the beam, pass up through the
 countersunk bottom plate, a lower spacer block, the carriage wing and an upper spacer block, and
 thread into the tapped top plate. There is no nut: at the far rim the top plate passes 5mm under the
 walkway arms, so nothing may stand above it. The clamp plate and spacer block drawing is Sheet 12 in
@@ -416,7 +417,7 @@ screw diameters). Medium-strength threadlocker holds it against vibration.
 
 **Carriage wings (×4), Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings))**
 
-1. Cut four <!-- BEGIN fact:spray_clamp_plate_w_mm -->57.15<!-- END fact:spray_clamp_plate_w_mm --> × 104mm blanks from the 3/16in sheet.
+1. Cut four <!-- BEGIN fact:spray_clamp_plate_w_mm -->63.5<!-- END fact:spray_clamp_plate_w_mm --> × 104mm blanks from the 3/16in sheet.
 2. Mark the wheel slot and the six holes from the two datum edges (the beam-side edge and the outboard edge).
 3. Drill the slot corners and cut out the 24 × 36mm slot; drill the four Ø6.6mm saddle holes and the two Ø5.5mm clamp holes on a drill press.
 4. Deburr the edges, slot and holes.
@@ -593,8 +594,8 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Subsystem | Cost Range |
 |-----------|-----------|
 | Processing tray | <!-- BEGIN costing:tray-low -->$1,429<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$2,077<!-- END costing:tray-high --> |
-| Spray bar assembly | <!-- BEGIN costing:spray-low -->$614<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$665<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$2,043<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$2,742<!-- END costing:tray-spray-total-high -->** |
+| Spray bar assembly | <!-- BEGIN costing:spray-low -->$619<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$670<!-- END costing:spray-high --> |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$2,048<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$2,747<!-- END costing:tray-spray-total-high -->** |
 
 ---
 
@@ -628,7 +629,7 @@ Shop drawings for the fabricated parts: cut lengths, station layouts, profiles a
 | 9 | Spray beam + manifold | Beam and manifold cut lengths, manifold ends, nozzle and tie stations, feed tee, carriage-clamp and ball-joint stations, datums and tolerances |
 | 10 | Wheel-carriage wing (4 req) | 3/16in 6061-T6 sheet: wheel slot and the 6-hole drilling (axle saddles + beam clamp) |
 | 11 | Processing-tray pan | 304 SS 1.5mm, 2 panels: rim fold, pressed sump well, center-seam bolt pattern |
-| 12 | Beam clamp plates (4 req) + spacer blocks (16 req) | 304 SS 1/4in plate cut from the 2-1/4in bar (the wing width): 4-hole pattern, countersunk bottom plates, tapped top plates; 6061-T6 lower and upper spacer blocks |
+| 12 | Beam clamp plates (4 req) + spacer blocks (16 req) | 304 SS 1/4in plate cut from the 2-1/2in bar (the wing width): 4-hole pattern, countersunk bottom plates, tapped top plates; 6061-T6 lower and upper spacer blocks |
 | 13 | Carriage small parts | Axle saddle (8 req): formed section + flat blank with bend lines and holes; acetal wheel (4 req): turning; axle pin + cotter: the cotter-hole limit |
 | 14 | Spray arm | Arm tube: OD, slit, cut length (open); turned arm adapter: body, spigot, M10 thread; assembly on the ball stud |
 

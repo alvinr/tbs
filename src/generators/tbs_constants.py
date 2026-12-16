@@ -920,7 +920,6 @@ DRUM_H_LT     = LT_UBRG_ZC - LT_HUB_CAP_DZ       # 2118.85 — drum CAP-TOP Z (t
 LT_DRUM_Z_BOT = LT_LBRG_ZC + LT_HUB_CAP_DZ_LO    # 229.65 — drum BOTTOM Z (bottom-cap underside = drum sill)
 LT_BRG_STANDOFF  = LT_STUB_FLANGE_T + LT_HUB_RUN_GAP   # 20 — top cap → upper-bearing bottom
 LT_BEAM_STANDOFF = LT_TBEAM_Z0 - DRUM_H_LT             # 65.15 — top cap → top-beam underside
-LT_BEAM_STANDOFF_BOT = LT_DRUM_Z_BOT - LT_BBEAM_Z1     # 49.65 — bottom cap → bottom-beam top
 LT_LBRG_Z0       = LT_LBRG_ZC - LT_BRG_W / 2           # 199.65 — lower-bearing bottom
 LT_COLLAR_Z0     = LT_LBRG_ZC - LT_HUB_RING_ABOVE_LO   # 192 — lower collar bottom (on the mount plate)
 LT_TOPRING_Z0    = LT_UBRG_ZC - LT_HUB_RING_BELOW      # 2133.35 — upper ring bottom

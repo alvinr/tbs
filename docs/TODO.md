@@ -92,12 +92,12 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 - [x] (2026-12-15: CROWDED 226 → 15; opt-in --leader-cross LEADER-X, 45) tidy_labels.py --overflow: measure a leader()'s TEXT box only — the annotate bbox includes the whole leader line, so any leader passing near a label reads as CROWDED (most of the 2026-12-15 flags were this).
 - [ ] Real label overlaps left after the tidy_labels fix (2026-12-15): assembly-fab-sheet1 (DUCT Ø200 / ELEC PANEL / PUMP text under balloons 4/5/8); film-plane-e3 (Flat 0° / Swing 14° / Swing 28° on one spot); line-of-sight (Waste IBC-4 × Blue IBC #2, Blue IBC #1 + Brown × Brown IBC); pinhole-wall-elevation (EP X=1829 × BAT X=1835, BATTERY BANK × 229mm); panel-spine-view-b (PUMP-MOUNT SHIRT × top-caps note); electrical-sheet3 (pull-cord legend × Duct Z=1900mm); container-floorplan (PANEL + DRUM swung × DRUM-EXIT punch-out); tray-slope-sheet1 (CENTER pickup × B). Plus 45 LEADER-X (leader lines through other labels — `tidy_labels.py --overflow --leader-cross`).
 
-## 🎞️ Film-plane corner — must support tilt + swing (2026-12-11) — OPEN, redesign
+## 🎞️ Film-plane corner — must support tilt + swing (2026-12-11) — redesign DONE 2026-12-12 (motion check PASS, re-checked 2026-12-15); follow-ups below
 The 2026-10-21 corner rebuild moved the X (purple) and Z (green) slide bars + the U-joint INBOARD behind the frame;
 the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/models/check_film_plane_motion.py`
 (steps tilt ±40° × swing ±28° about each U-joint, worst + centred take-up) FAILS on main (566 pairs).
-- [ ] Principle (decided): keep the purple and green bars OUTSIDE the frame footprint (as the pre-10-21 version did).
-- [ ] Work through layout alternatives with the real part sizes (Belden 68.3mm U-joint FIXED; 4040N12 base ∥ stub;
+- [x] Principle (decided): keep the purple and green bars OUTSIDE the frame footprint (as the pre-10-21 version did).
+- [x] Work through layout alternatives with the real part sizes (Belden 68.3mm U-joint FIXED; 4040N12 base ∥ stub;
       ¼×1½in 304 bars); depth shortfall → reduce focal length, not engineering.
 - [x] Chosen (2026-12-12): fix 1 (narrow the film) + fix 2 (raise the film bottom), sized for full tilt AND swing
       together. U-joint on the 2in frame-leg centreline (FP_UJ_INSET 25, stub through the leg + corner plate) — the
@@ -124,7 +124,7 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [x] Corner joint → super-swivel rod end 6960T25 + boot + clevis U from 89825K87 tube, all four corners (3D, E5/E6/F1/F6/F7, new F12, BOM, E10) (2026-12-12).
 - [x] Rod-end hardware SKUs firm: bolt 91247A723, locknut 97135A250, jam nut 92053A130, spacer 93441A473 (cut to 3/16in), clevis screw 92125A240, hanger screw 92125A212 (2026-12-13).
 - [ ] TR brake: size the disc springs (≈200 N at the stop) from a supplier chart + fab the 6mm seat/cup (2026-12-13).
-- [ ] Next model send (no rush — names only): film-plane-mechanism, lighttrap, walkway, water, overview, construction carry the 'Cam-brake …' → 'Rail-brake toggle clamp …' part rename (2026-12-14); .rb already regenerated.
+- [x] (re-sent in the 2026-12-15 cascades) Next model send (no rush — names only): film-plane-mechanism, lighttrap, walkway, water, overview, construction carry the 'Cam-brake …' → 'Rail-brake toggle clamp …' part rename (2026-12-14); .rb already regenerated.
 - [x] Transport STORAGE for the two removable left rail sections — DONE 2026-12-14: flat on the far walkway grating (X760–2842, two lanes under the film frame's bottom edge), bungeed to the grating (2× 3891T13 across both); manual 4.3.6–7 / 5.5.19–20 / 1.3.26. (~2.08m each, TL + BL): find a place + design the clips/cradle (the manual says "stow clipped to the near wall" — no location or hardware designed yet) (2026-12-13).
 - [x] LEFT rails tool-free lift-out: dowels + 1590A13 latch (near), L bracket + dowels + thumb screw (far); 3D, manual, BOM (2026-12-13).
 - [x] Lift-out 2D: E7, F2 (end details), F9 View D, F10 redrawn (2026-12-13).

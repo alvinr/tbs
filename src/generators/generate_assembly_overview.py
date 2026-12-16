@@ -37,9 +37,9 @@ os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 
 # ── Constants shared with previous session ────────────────────────────────────
 from tbs_constants import RAIL_OFF   # floor offset for all floor-standing equipment (mm)
-from tbs_constants import PH_F  # noqa: E402
+from tbs_constants import PH_F, LT_DRUM_HEIGHT  # noqa: E402
 from tbs_constants import DIAGRAM_DPI, BG
-DRUM_H_ELV = DRUM_H_LT   # 2100mm — revolving drum height in elevation view
+DRUM_H_ELV = DRUM_H_LT   # drum top-cap Z in the elevation view (the drum's own height is LT_DRUM_HEIGHT)
 
 # ── Palette ───────────────────────────────────────────────────────────────────
 C_INTERIOR = "#F4F4F4"
@@ -146,7 +146,7 @@ ax.add_patch(mpatches.Rectangle((-DRUM_R, RAIL_OFF), DRUM_D, DRUM_H_ELV,
 ax.plot([DRUM_CX, DRUM_CX], [RAIL_OFF, RAIL_OFF + DRUM_H_ELV + 100],
         color=C_CL, lw=0.7, ls="--", dashes=(6, 3), zorder=6)
 leader(ax, DRUM_CX, RAIL_OFF + DRUM_H_ELV + 60, -200, PH_H + 1250,
-       f"Hinged panel +\nRevolving drum  VERTICAL AXIS\nO{fmt_mm(DRUM_D)} x {fmt_mm(DRUM_H_ELV)} H",
+       f"Hinged panel +\nRevolving drum  VERTICAL AXIS\n{fmt_dia(DRUM_D)} x {fmt_mm(LT_DRUM_HEIGHT)} H",
        ha="right", fs=FS_SM)
 
 # Duct penetration — Ø200mm through pinhole wall for external evap cooler
@@ -172,7 +172,7 @@ ax.text(EP_X + EP_W/2, (EP_H_LO + EP_H_HI)/2,
         "Elec\npanel", ha="center", va="center",
         fontsize=FS_SM - 1, color=C_OUT, zorder=6)
 
-# Battery bank: X=1910-2240, Z=150-594 (2 packs stacked)
+# Battery bank (2 packs stacked) — BA_X / BA_W / BA_H_LO..BA_H_HI
 equip_rect(ax, BA_X, BA_H_LO, BA_W, BA_H_HI - BA_H_LO, C_BATT, zorder=4)
 ax.text(BA_X + BA_W/2, (BA_H_LO + BA_H_HI)/2,
         "Battery\nbank", ha="center", va="center",
@@ -573,7 +573,7 @@ ax2.plot([C_LEN, C_LEN], [RAIL_OFF, RAIL_OFF + DRUM_H_ELV + 100],
 # (waste drums eliminated in rev 5 — left zone is light trap only)
 
 ldr2(0, RAIL_OFF + DRUM_H_ELV * 0.3, -750, 900,
-    "Hinged panel +\nRevolving drum  Ø{0}mm × {1}mm H\n(cargo door, right in this view)".format(DRUM_D, DRUM_H_ELV),
+    f"Hinged panel +\nRevolving drum  {fmt_dia(DRUM_D)} × {fmt_mm(LT_DRUM_HEIGHT)} H\n(cargo door, right in this view)",
     ha="left", fs=FS_SM)
 
 # ── RIGHT END ZONE (appears on LEFT in this view) — 4× IBC 2×2 stack ────────

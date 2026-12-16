@@ -2861,7 +2861,7 @@ def draw_sheet13():
     draw_dim_h(ax, -tip, tip, -foot - L / 8, f"{fmt_dia(Ad)} × {fmt_mm(L)} 304 CLEVIS PIN", offset=3, fs=5.4,
                font=FONT, above=False)
     leader(ax, hole_x, -cl_ / 2, tip + L / 10, -foot, f"{fmt_dia(SPRAY_CARRIAGE_COTTER_D)} COTTER PIN, "
-           f"{fmt_in(SPRAY_CARRIAGE_COTTER_D)} × {fmt_in(cl_)} 18-8 SS", fs=5.4, color="#CC0000", font=FONT, zorder=20)
+           f"{fmt_in(SPRAY_CARRIAGE_COTTER_D)} × {fmt_in(cl_)} ZINC (98338A175)", fs=5.4, color="#CC0000", font=FONT, zorder=20)
     leader(ax, -tip - head_t, head_d / 2, -tip - L / 4, foot, f"HEAD {fmt_dia(head_d)} — INBOARD SIDE", fs=5.4, color=C_FRAME,
            font=FONT, zorder=20)
     leader(ax, -SPRAY_CARRIAGE_SADDLE_DX, -foot, -tip - L / 6, -foot - L / 6, "SADDLE (A/B)",

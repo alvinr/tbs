@@ -45,7 +45,7 @@ from tbs_constants import MAG_N_TOTAL, MAG_TAPE_LEN # muslin magnetic mount
 from tbs_constants import LT_HOUSING_RING_R, LT_HOUSING_RING_N, LT_HOUSING_RING_ARC, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_SEG_L  # housing rivet ring
 from tbs_constants import PDH_MOUNT_BOLT_L, PDH_MOUNT_WASHER_T, PDH_PLATE_T, PDH_ADAPT_T, PDH_MOUNT_ENGAGE  # front-plate mount bolt
 from tbs_constants import (HP_FRAME_VERT_L, HP_FRAME_TOP_L, HP_FRAME_JAMB_L, HP_FRAME_NEAR_L, HP_FRAME_FAR_L,  # hinged-panel 2×2 frame cut list
-                           HP_FRAME_RHS_TOTAL)
+                           HP_FRAME_RHS_TOTAL, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_BOLT_ZS)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -649,10 +649,11 @@ PARTS: list[Part] = [
     Part("spray-axle-pin", "10mm × 60mm 304 SS axle pin (4-pack)", "fasteners-hardware",
          "spray", 1, "pack", 5, 5, "Amazon", part_no="B0816MQ5T6",
          url="https://www.amazon.com/uxcell-Single-Hole-Clevis-Pins/dp/B0816MQ5T6", spec="Wheel axle pins — uxcell 10×60mm 304 SS clevis pins, 4-pack (B0816MQ5T6, exact: 14mm head, 3.2mm cotter hole). Centered on the wheel, the tip runs 5.15mm past the outer saddle face, so the cotter-hole CL must be ≤3.55mm from the tip (Sheet 13) — the listing gives no hole position: check on receipt, cross-drill Ø3.2 at 3.2mm from the tip if it sits further in."),
-    Part("spray-cotter-pin", "Cotter pins, 18-8 SS, 1/8 × 3/4in (axle retention)", "fasteners-hardware",
-         "spray", 1, "100-pack", 6, 12, "McMaster-Carr", "Home Depot",
-         spec="One per wheel axle (4 used + spares): through the Ø3.2 cross hole at the tip of each 10×60mm clevis pin (spray-axle-pin), outside the outer saddle face (Sheet 13), legs bent back. 18-8 stainless — the wash is in the wet zone. SKU pending: 1/8in (3.2mm) × 3/4in 18-8 SS extended-prong cotter pin, small pack.",
-         note="SKU pending — 1/8 × 3/4in 18-8 SS cotter pins, est. $6–12 (2026-12-15).", modeled_const="SPRAY_CARRIAGE_COTTER_D/_COTTER_L"),
+    Part("spray-cotter-pin", "Cotter pins, zinc-plated steel, 1/8 × 3/4in — McMaster 98338A175 (pack of 100)", "fasteners-hardware",
+         "spray", 1, "100-pack", 4.98, 4.98, "McMaster-Carr", part_no="98338A175", url="https://www.mcmaster.com/98338A175/",
+         datasheet="eng-specs/98338A175_Zinc-Plated Carbon Steel Cotter Pins.pdf",
+         spec="One per wheel axle (4 used + spares): through the Ø3.2 cross hole at the tip of each 10×60mm clevis pin (spray-axle-pin), outside the outer saddle face (Sheet 13), legs bent back. 98338A175 drawing: 0.120in (3.05mm) shank, 0.750in (19.05mm) long, 0.250in eye. Zinc-plated carbon steel by choice (2026-12-15): cheap and easy to replace if it rusts in the wet zone — inspect at each wash-down. McMaster $4.98/100 firm (2026-12-15, owner-quoted).",
+         modeled_const="SPRAY_CARRIAGE_COTTER_D/_COTTER_L"),
     Part("spray-saddle-clamp", "Axle saddle clamps ×8 (304 SS 1/8 × 1/2in flat-bar stock)", "fasteners-hardware",
          "spray", 1, "2 ft bar", 9.84, 9.84, "McMaster-Carr",
          spec='Axle retention (Sheets 2, 5, 6) — formed from 1/8" (3.18mm) × 1/2" (12.7mm) 304 SS flat bar: a hump cradling under the Ø10 axle (1mm clearance) with a flat foot each side, bolted UP through its feet and the carriage wing by 2× M6 (bolt-m6x20, Ø6.6 holes 32mm apart) — head under the foot, nyloc on the wing top. The axle bears on the wing underside; the saddle retains it. One each side of each wheel, 18.5mm off the wheel CL, so the 1/2in width clears the wheel face by 2mm (a 3/4in bar would foul it). 56.6mm blank per saddle (flat pattern, Sheet 13); all 8 cut from one 2 ft (610mm) length. SKU pending — the 304 1/8 × 1/2in multipurpose bar from the same McMaster family as 8992K797 (1/8 × 3/4in); priced at the 3/4in bar as a ceiling.', dims="3.18×12.7 flat bar, 56.6mm blank/pc", modeled_const="SPRAY_CARRIAGE_STRAP_T/_STRAP_W", note="SKU pending: 1/8 × 1/2in 304 flat bar, 2 ft, yields all 8 saddles (formed + drilled); est. at the 8992K797 1/8 × 3/4in price ($9.84, 2026-07-12)."),
@@ -1449,14 +1450,26 @@ PARTS: list[Part] = [
          datasheet="eng-specs/74405T126_Tight-Seal Strip Brush with Nylon Bristles.PDF"),
     Part("sp-door-fab", "Welding / fabrication", "fabrication-labor",
          "door", 1, "lot", 200, 350, "Local fab", spec="Frame assembly + BOLTED wall attachment (M10 @ ~300mm through the frame into the container's steel cargo-door opening — reversible, no hot work on the container) + the fixed left BOX (closed 28 × 180 × 4mm welded plate tube, Yd0–180, Z282–2300) that carries the 2 cam-latch strike doublers and seals on the perimeter EPDM against the door-frame left stile (frame X−40..−20, one EPDM thickness out from the panel)."),
+    Part("door-box-bolts", "Fixed left box → door-frame stile bolts: M8 + spacer sleeve + weld nut", "fasteners-hardware",
+         "door", len(HP_BOX_BOLT_ZS), "set", 2, 3.5, "McMaster-Carr",
+         spec=(f"{len(HP_BOX_BOLT_ZS)} sets, one per bolt (hingepanel Sheet 8): M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} Grade 8.8 hex bolt + washer from the door "
+               f"frame's exterior face through the 50×20×3 stile, a Ø{HP_BOX_SLEEVE_OD}×{HP_BOX_SLEEVE_L:.0f} steel spacer sleeve through the 40×20 perimeter "
+               "EPDM (the compression stop — the sleeve length is the compressed-EPDM gap), into an M8 weld nut welded inside the box's exterior wall "
+               "before the box is closed. On the stile CL between the M10 anchors, clear of the cam-latch strike doublers. Est.; SKU pending.")),
 
     # ═══ panel (hinged-panel §8 panel-structure row) — panel structure; sums to costing.PANEL ($1,124–$1,691) ═══
     Part("panel-rhs-frame", "2×2×0.120in steel SHS (6 m bulk lengths)", "steel-structural",
          "panel", int(-(-HP_FRAME_RHS_TOTAL * 1.05 // 6000)), "ea", 30, 40, "Metal Supermarkets",
          spec=(f"Swinging-leaf frame (hingepanel Sheet 8 member schedule): 2× verticals {HP_FRAME_VERT_L:.0f} (free-edge stile + pivot-edge), "
-               f"top rail {HP_FRAME_TOP_L:.0f}, 2× center-zone jambs {HP_FRAME_JAMB_L:.0f} (welded to the drum-cage back posts), "
+               f"2× center-zone jambs {HP_FRAME_JAMB_L:.0f} (welded to the drum-cage back posts), "
                f"corner bottom rails + top beams 2× {HP_FRAME_NEAR_L:.0f} + 2× {HP_FRAME_FAR_L:.0f} = {HP_FRAME_RHS_TOTAL / 1000:.1f} m "
-               "+ 5% kerf/offcut, in 6 m lengths. The drum header + sill are the cage's own back rails (lightlock).")),
+               "+ 5% kerf/offcut, in 6 m lengths. The drum header + sill are the cage's own back rails (lightlock); the top rail is 2×1 (panel-top-rail).")),
+    Part("panel-top-rail", "2×1×0.120in steel tube — leaf top rail, on edge", "steel-structural",
+         "panel", 1, "ea", 30, 45, "Metal Supermarkets", "Metals Depot",
+         spec=(f"Leaf top rail (hingepanel Sheet 8): 2×1×0.120in rectangular tube standing ON EDGE (50.8 tall × 25.4 deep, exterior face flush "
+               f"with the frame), 1 × {HP_FRAME_TOP_L:.0f} between the free-edge stile and the pivot-edge vertical. The 25.4 depth keeps the "
+               "transport swing clear of the TL film-rail joint. Carries the skin + frame tie only (no hinge/stay loads). Same section as the "
+               "walkway cantilever frame (walkway-cantilever-frame, bought as its own lot). Est. one ~2.1 m cut length; SKU pending.")),
     Part("panel-pp-skins", "1/8\" black HDPE sheet (48×96)", "plastics-sheet",
          "panel", 4, "sheet", 123.34, 123.34, "US Plastic Corp", "TAP Plastics", part_no="46684",
          url="https://www.usplastic.com/catalog/item.aspx?itemid=136961&catid=705",

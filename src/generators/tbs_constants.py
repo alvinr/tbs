@@ -217,7 +217,7 @@ FP_LIFT_THUMB_Z    = 21   # near thumb screw above the rail's bottom face (hole 
 FP_LIFT_THUMB_HEAD_D = 38    # thumb screw 96016A501: plastic knob Ø38 × 12.2, M6 × 10 thread (datasheet) (mm)
 FP_LIFT_THUMB_HEAD_H = 12.2
 FP_LIFT_THUMB_L    = 10   # thread length under the knob (mm)
-FP_LIFT_FAR_THUMB_X = -6  # far thumb screw: vertical, up through the L's bottom leg into a tap in the rail's bottom flange, this far from the flange centerline toward the web — hole edge ≥20mm from the L's free edge (mm)
+FP_LIFT_FAR_THUMB_X = 0   # far thumb screw: vertical, up through the L's bottom leg into a tap in the rail's bottom flange, ON the flange centerline (centered on the rail once the far dowel was dropped; the Ø38 knob then covers the flange width) — hole edge ~16mm from the L's free edge, > 1.5d (mm)
 FP_ZSTOP_ROOM      = 13   # green bar beyond the Z carriage's rest end (mm) — room for the rest-end stop screw (bar end stays 2.9mm above the BR grating)
 FP_STOP_EDGE       = 9    # stop set-screw centre from its bar end (mm): M6 set screw through the 6.35mm bar, 2.5mm proud on the pad side
 FP_STOP_PROUD      = 8 - 6.35  # M6×8 flat-tip set screw (92605A127) through the 6.35mm bar: 1.65mm proud into the carriage pad's path, flush behind (mm)
@@ -1939,11 +1939,12 @@ assert HP_JAMB_YD_L <= HP_PULL_HANDLE_YD - HP_PULL_HANDLE_FOOT_W / 2 and HP_PULL
 assert HP_TOP_RAIL_Z0 >= LT_CAGE_TOP               # the top rail clears the drum header / cage top
 # swinging-leaf 2×2×0.120 RHS frame cut list (hingepanel Sheet 8 member schedule; parts panel-rhs-frame)
 HP_FRAME_VERT_L     = PANEL_Z_TOP - PANEL_FLOOR_GAP_SIDE                         # 2018 — free-edge stile + pivot-edge vertical (each)
-HP_FRAME_TOP_L      = (PIVOT_YD - BRACE_RHS) - (PANEL_CUT_YD + BRACE_RHS)         # 2005.4 — top rail, between the verticals
+HP_FRAME_TOP_L      = (PIVOT_YD - BRACE_RHS) - (PANEL_CUT_YD + BRACE_RHS)         # 2005.4 — top rail (2×1×0.120 on edge), between the verticals
+HP_TOP_RAIL_D       = 25.4   # leaf top rail depth (X): 2×1×0.120 RHS standing on edge, 50.8 tall, exterior face flush with the frame — keeps the transport swing clear of the TL film-rail joint
 HP_FRAME_JAMB_L     = HP_TOP_RAIL_Z0 - PANEL_FLOOR_GAP                           # 2032.2 — center-zone jamb (each), under the top rail
 HP_FRAME_NEAR_L     = HP_JAMB_YD_L - (PANEL_CUT_YD + BRACE_RHS)                  # 418.4 — near-corner bottom rail / top beam (each)
 HP_FRAME_FAR_L      = (PIVOT_YD - BRACE_RHS) - (HP_JAMB_YD_R + BRACE_RHS)        # 523.4 — far-corner bottom rail / top beam (each)
-HP_FRAME_RHS_TOTAL  = 2 * HP_FRAME_VERT_L + HP_FRAME_TOP_L + 2 * HP_FRAME_JAMB_L + 2 * (HP_FRAME_NEAR_L + HP_FRAME_FAR_L)   # ≈12.0 m
+HP_FRAME_RHS_TOTAL  = 2 * HP_FRAME_VERT_L + 2 * HP_FRAME_JAMB_L + 2 * (HP_FRAME_NEAR_L + HP_FRAME_FAR_L)   # ≈10.0 m of 2×2×0.120 (the 2×1 top rail is separate)
 HP_EPDM_W           = 40     # perimeter EPDM seal strip width (on the door-frame landing)
 HP_EPDM_T           = 20     # perimeter EPDM seal thickness (X) — in front of the panel exterior face (X−20..0)
 HP_TOP_BRUSH_T      = 12     # door-frame top brush strip thickness (X), on the frame's exterior face
@@ -1966,6 +1967,17 @@ HP_LATCH_CAM_T      = 6      # cam plate thickness (X)
 HP_LATCH_ARM_L      = 44     # L-handle arm length (X), starting 10mm inside the head's outer face
 HP_LATCH_ARM_D      = 12     # L-handle arm Ø
 LT_FRAME_ANCHOR_PITCH = 300  # door-frame → container M10 anchor pitch up the stiles (mm)
+# fixed left box → door-frame stile: M8 bolts through the stile + a spacer sleeve across the EPDM zone into a weld nut
+# inside the box's exterior wall (welded in before the box is closed). On the stile CL, between the M10 anchors.
+HP_BOX_BOLT_D       = 8
+HP_BOX_BOLT_L       = 55     # M8×55: stile (20) + sleeve + box wall (4) + weld nut (6.5)
+HP_BOX_SLEEVE_OD    = 14     # spacer sleeve OD (fits inside the 40mm EPDM strip)
+HP_BOX_SLEEVE_L     = HP_EPDM_T   # = the compressed-EPDM gap (frame face → panel exterior face); the sleeve is the compression stop
+HP_BOX_NUT_H        = 6.5    # M8 weld nut height
+HP_BOX_BOLT_YD      = DOOR_FRAME_FACE / 2   # 25 — stile CL
+HP_BOX_BOLT_ZS      = tuple(z for z in range(LT_FRAME_ANCHOR_PITCH * 3 // 2, PANEL_Z_TOP, LT_FRAME_ANCHOR_PITCH)
+                            if all(abs(z - lz) > HP_LATCH_H * 2 for lz in HP_LATCH_ZS))   # (750, 1050, 1350, 1650, 2250) — clear of the anchors + the strike doublers
+assert HP_BOX_BOLT_L >= DOOR_FRAME_DEPTH + HP_BOX_SLEEVE_L + HP_FIXED_BOX_T + HP_BOX_NUT_H
 LT_BAY_EDGE_L_LEG   = 40     # bay side-wall edge L-angle leg (Al)
 LT_BAY_EDGE_L_T     = 3      # bay side-wall edge L-angle thickness
 LT_SIDE_SEAL_T      = 20     # drum side light-seal EPDM baffle thickness (X), centered on the drum axis
@@ -2344,7 +2356,7 @@ SPRAY_WHEEL_BORE_TOL   = 0.1        # +0.1/−0 on the bore
 SPRAY_CARRIAGE_AXLE_HEAD_D = 14
 SPRAY_CARRIAGE_AXLE_HEAD_T = 3          # head height (est. — the listing gives only the Ø)
 SPRAY_CARRIAGE_COTTER_D    = 3.2
-SPRAY_CARRIAGE_COTTER_L    = 19.05      # 1/8 × 3/4in 18-8 SS cotter pin (spray-cotter-pin)
+SPRAY_CARRIAGE_COTTER_L    = 19.05      # 1/8 × 3/4in zinc-plated cotter pin, 0.120in shank (McMaster 98338A175, spray-cotter-pin)
 SPRAY_CARRIAGE_AXLE_OVER   = round(SPRAY_CARRIAGE_AXLE_L / 2 - SPRAY_CARRIAGE_SADDLE_DX - SPRAY_CARRIAGE_STRAP_W / 2, 2)  # = 5.15mm
 SPRAY_CARRIAGE_COTTER_MAX  = round(SPRAY_CARRIAGE_AXLE_OVER - SPRAY_CARRIAGE_COTTER_D / 2, 2)   # = 3.55mm — tip → cotter-hole CL, max
 assert SPRAY_CARRIAGE_COTTER_MAX > SPRAY_CARRIAGE_COTTER_D / 2, "no room for the cotter hole outside the saddle"

@@ -67,7 +67,8 @@ from tbs_constants import (HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT
                            APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY)
 from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_T, HP_PULL_HANDLE_FOOT_W,
                            HP_TOP_BRUSH_T, HP_TOP_BRUSH_DROP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W,
-                           DOOR_FRAME_X0)
+                           DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L,
+                           HP_BOX_NUT_H, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS)
 
 # Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
 # outside the door frame). Each leaf is built in LOCAL coords with its origin at
@@ -296,7 +297,7 @@ def door_frame(include_seal=True):
     # fixed left box — see near_leaf.)
     for zc in range(LT_FRAME_ANCHOR_PITCH, int(C_HGT) - 200, LT_FRAME_ANCHOR_PITCH):
         for yc in (FW / 2, C_WID - FW / 2):
-            parts.append(ruby_cylinder("Door frame anchor M10", x0, yc, zc, 6, FD + HP_EPDM_T + 6, axis="x", n=8, color="#40444A"))
+            parts.append(ruby_cylinder("Door frame anchor M10", x0 - 6, yc, zc, 6, FD + 6, axis="x", n=8, color="#40444A"))   # head on the frame's inner face, shank OUT into the container steel
     # Bottom seal — the OLD full-width bottom brush (which sealed the previous Z130 leaf bottom)
     # is RETIRED. The 217mm floor gap is now closed by the FOLD-DOWN APRONS + fixed center baffle
     # (bottom_apron(), hingepanel Sheet 16); the apron's own TOP brush is the leaf interface, so a
@@ -375,9 +376,9 @@ def hinge_panel(seals=True):
     jz0, jz1 = PANEL_Z_BOT, HP_TOP_RAIL_Z0
     for nm, jy in (("L", HP_JAMB_YD_L), ("R", HP_JAMB_YD_R)):
         parts.append(ruby_box(f"Center-zone jamb {nm} (2×2×0.120 RHS)", 0, jy, jz0, BRACE_RHS, BRACE_RHS, jz1 - jz0, color=C_STEEL))
-    # Leaf TOP RAIL — free-edge stile → pivot-edge stile at the panel top (Sheet 8)
+    # Leaf TOP RAIL — free-edge stile → pivot-edge stile at the panel top (Sheet 8): 2×1×0.120 RHS on edge, exterior flush
     ry0 = LOCK_BOLT[1] + STILE_RHS / 2
-    parts.append(ruby_box("Leaf top rail (2×2×0.120 RHS)", 0, ry0, HP_TOP_RAIL_Z0, BRACE_RHS,
+    parts.append(ruby_box("Leaf top rail (2×1×0.120 RHS on edge)", 0, ry0, HP_TOP_RAIL_Z0, HP_TOP_RAIL_D,
                           (PIVOT_YD - HP_STILE_W) - ry0, PANEL_Z_TOP - HP_TOP_RAIL_Z0, color=C_STEEL))
 
     # (Housing-aperture neoprene lining strips omitted in this model — they read
@@ -718,6 +719,12 @@ def near_leaf():
         ruby_box("Fixed left box web (strike face)", FWT, CUT - FWT, z0, PLY_X0 - 2 * FWT, FWT, z1 - z0, color=C_STEEL, alpha=1.0),
         ruby_box("Fixed left box wall-side web", FWT, 0, z0, PLY_X0 - 2 * FWT, FWT, z1 - z0, color=C_STEEL, alpha=1.0),
     ]
+    # box → door-frame stile: M8 bolts from the frame's exterior face, through the stile + a spacer sleeve across the EPDM
+    # zone, into a weld nut inside the box's exterior wall (hingepanel Sheet 8)
+    for bz in HP_BOX_BOLT_ZS:
+        box.append(ruby_cylinder("Box→frame bolt M8", DOOR_FRAME_X0, HP_BOX_BOLT_YD, bz, HP_BOX_BOLT_D / 2, HP_BOX_BOLT_L, axis="x", n=8, color="#40444A"))
+        box.append(ruby_cylinder("Box→frame spacer sleeve", -HP_BOX_SLEEVE_L, HP_BOX_BOLT_YD, bz, HP_BOX_SLEEVE_OD / 2, HP_BOX_SLEEVE_L, axis="x", n=12, color=C_STEEL))
+        box.append(ruby_box("Box→frame weld nut M8", FWT, HP_BOX_BOLT_YD - HP_BOX_SLEEVE_OD / 2, bz - HP_BOX_SLEEVE_OD / 2, HP_BOX_NUT_H, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_OD, color="#40444A"))
     # cam-latch STRIKE DOUBLERS under the interior flange at the 2 latch heights — the cam bears on them
     for lz in HP_LATCH_ZS:
         box.append(ruby_box("Cam-latch strike doubler", PLY_X0 - FWT - HP_LATCH_STRIKE_T, HP_LATCH_YD - HP_LATCH_STRIKE_IN, lz - HP_LATCH_H // 2,

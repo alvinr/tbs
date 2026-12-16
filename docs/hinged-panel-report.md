@@ -63,7 +63,7 @@ zones are flush-faced panels that seal against the fixed door frame.
 |-----------|-------|
 | Frame material | 2×2×0.120in (50.8 × 3.05mm) steel SHS |
 | Outer dimensions | <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm wide. The panel is **not** floor-to-ceiling: the center zone runs Z<!-- BEGIN fact:hp_floor_gap_center_mm -->217<!-- END fact:hp_floor_gap_center_mm -->–<!-- BEGIN fact:hp_panel_top_mm -->2,300<!-- END fact:hp_panel_top_mm -->mm and the stepped corner zones Z<!-- BEGIN fact:hp_floor_gap_corner_mm -->282<!-- END fact:hp_floor_gap_corner_mm -->–<!-- BEGIN fact:hp_panel_top_mm -->2,300<!-- END fact:hp_panel_top_mm -->mm, inside the <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm door opening. The floor gap is closed by the pull-out apron and the top gap by the door-frame top brush (§6) |
-| Frame members | Free-edge stile + pivot-edge vertical, a top rail between them, two **center-zone jambs** (each butted and welded to a drum-cage back post's outboard face, so cage + frame are one weldment), and corner-zone bottom rails + top beams. The drum **header** and **sill** are the cage's own back top and bottom rails. Member schedule on Sheet 8 |
+| Frame members | Free-edge stile + pivot-edge vertical, a **top rail** between them (2×1×0.120in RHS standing on edge — 50.8mm tall × 25.4mm deep, exterior face flush, so the transport swing clears the left film-rail joint; it carries only the skins and ties the frame — no hinge or stay load — and the center jambs cut its free span to ~1,000mm; I ≈ 134,000mm⁴ vertical, 43,000mm⁴ lateral), two **center-zone jambs** (each butted and welded to a drum-cage back post's outboard face, so cage + frame are one weldment), and corner-zone bottom rails + top beams. The drum **header** and **sill** are the cage's own back top and bottom rails. Member schedule on Sheet 8 |
 | Skin (each face) | **1/8" HDPE plastic sheet** (same material as the drum/housing), set in U-channels — black-pigmented, light-tight, moisture/chemical-proof. **Exception:** an 18mm exterior-grade plywood band on the Fan B corner (bottom up to 1,225mm) for rigid fan/duct mounting + screw retention |
 | Interior finish | Black-pigmented sheet (HDPE) + flat-black touch-in — optically dead at visible wavelengths |
 | Frame joints | Welded; the top rail butts between the verticals and the jambs butt under it |
@@ -516,7 +516,7 @@ seals) for the swinging panel, and the structural anchor for the wall-stay eyes.
 | Material | 50 × 20 × 3mm RHS mild steel (50mm seal-landing face) |
 | Position | X−40 to −20: one EPDM thickness exterior of the panel (X0), so the 40 × 20mm perimeter EPDM compresses between the frame's 50mm face and the panel's exterior face. It clears the closed cargo-door leaves (inner face X−55) by 15mm |
 | Function | Seal landing for the swinging-panel **vertical** perimeter + cut seals + housing-surround EPDM, plus the **top strip-brush** light seal |
-| Attachment | Bolted (M10 @ ~300mm) through the frame into the container's steel cargo-door opening — no hot work on the container |
+| Attachment | Bolted (M10 @ ~300mm) from the frame's inner face outward into the container's steel cargo-door opening — no hot work on the container. The fixed left box bolts to the left stile across the 20mm EPDM zone: 5 × M8 through the stile and a spacer sleeve (the EPDM compression stop) into weld nuts inside the box wall, between the M10 anchors (Sheet 8) |
 | Cut-seal landings | 2 × vertical EPDM landings (the swing cuts between the swinging panel and the fixed strips) |
 | Bottom light seal | **Pull-out corner apron** — fixed full-width base (Z8–130, on the sub-plate) + 2 removable pull-out strips (corner zones, Z130–282) held by 1590A13 draw latches (4 per strip: 2 bottom interior clamping to the chamfer seat + 2 exterior span latches bridging battens B1↔B2, door-side, clamping up to the leaf/lip); removed + stowed inside for transport (see §6 path #3, Sheet 16) |
 | Top brush seal | Continuous nylon-filament **strip brush** in an Al holder on the **exterior face** of the frame top rail (screwed into rivnuts), bristles reaching ~30mm below the panel top edge, full panel-top width and **continuous across the center** (the drum does not reach the top, so no notch) — the panel + drum-box top edge sweeps through the bristles (see §6 path #4) |
@@ -531,11 +531,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$1,165<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$1,328<!-- END costing:hp-panel-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$1,165<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$1,333<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$3,455<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,401<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,172<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$1,492<!-- END costing:hp-swing-high --> |
-| Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$419<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$599<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,211<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$7,820<!-- END costing:hp-total-high -->** |
+| Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$429<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$616<!-- END costing:hp-doorframe-high --> |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,221<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$7,842<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

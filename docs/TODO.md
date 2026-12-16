@@ -27,6 +27,8 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Spray-bar sheets on a white background like the other blueprints
 - [x] Every blueprint on white: water-system, plywood cut-sheets, support detail (ae09e652b)
 - [x] Tidy-labels pass on spray-bar Sheets 1–14
+- [x] Beam-clearance dims: Sheet 2 '9mm SPRAY' → 9mm BEAM CLR; Sheet 1 tray drawn on its shims, its 27.5mm (container-floor datum) → 9mm BEAM CLR
+- [ ] Jet position + tip height: 3D (tip 10mm above floor, under the manifold), Sheet 2 (18mm, side of the manifold), Sheet 7 (hangs 20mm below the manifold, into the floor) and Sheet 1 disagree; no DIG 110B drawing — measure one, decide bottom vs side tap, then one SPRAY_NOZZLE_* set + JET TIP dim
 - [ ] Ball-joint flange screws drawn as #10 rounded Phillips heads in 3D (90415A129 head) — rides the cascade with the spray 3D flip
 
 **Queued next — manufacturing-ready blueprint pass** (order proposed, awaiting confirmation)

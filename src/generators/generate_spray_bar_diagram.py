@@ -206,6 +206,9 @@ def draw_sheet1():
     tray_vis_r = CUT_X
 
     ax.add_patch(Rectangle((tray_x_l, 0),
+                 tray_vis_r - tray_x_l, FLOOR_LOCAL - TRAY_FLOOR_Z,
+                 fc="#E8E4D8", ec=C_OUT, lw=0.5, hatch="xxx", zorder=3.5))     # tapered HDPE shims (low corner)
+    ax.add_patch(Rectangle((tray_x_l, FLOOR_LOCAL - TRAY_FLOOR_Z),
                  tray_vis_r - tray_x_l, TRAY_FLOOR_Z,
                  fc=C_TRAY, ec=C_OUT, lw=0.8, zorder=4))
     rim_w = 4
@@ -213,9 +216,9 @@ def draw_sheet1():
                  rim_w, PROC_TRAY_RIM,
                  fc=C_TRAY, ec=C_OUT, lw=1.0, zorder=5))
 
-    ax.text((tray_x_l + pole_x) / 2, TRAY_FLOOR_Z + 13,
-            "PROCESSING TRAY (304 SS)", ha="center", va="bottom",
-            fontsize=5, color=C_DIM, style="italic", **FONT, zorder=10)
+    tray_lbl_x = (tray_x_l + pole_x) / 3
+    leader(ax, tray_lbl_x, FLOOR_LOCAL - TRAY_FLOOR_Z / 2, tray_lbl_x + 60, Z_LO + 6,
+           "PROCESSING TRAY (304 SS) ON TAPERED HDPE SHIMS", fs=5, color=C_DIM, font=FONT, zorder=10, lbl_bg=True)
 
     # ── Left walkway grating (X=280-580) ─────────────────────────────────
     wk_l = WALKWAY_LEFT_X
@@ -282,7 +285,7 @@ def draw_sheet1():
                      nz_w, nz_h,
                      fc=C_NOZZLE, ec=C_FRAME, lw=0.8, zorder=10))
         fan_w = 40
-        fan_bot = TRAY_FLOOR_Z + 2
+        fan_bot = FLOOR_LOCAL + 2
         ax.plot([nz_x, nz_x - fan_w / 2], [BEAM_Z_BOT - nz_h, fan_bot],
                 color=C_WATER, lw=0.5, alpha=0.4, zorder=6)
         ax.plot([nz_x, nz_x + fan_w / 2], [BEAM_Z_BOT - nz_h, fan_bot],
@@ -439,8 +442,8 @@ def draw_sheet1():
                f"{fmt_mm(WALKWAY_H)} DECK",
                offset=6, fs=5, font=FONT)
 
-    draw_dim_v(ax, CUT_X + 60, TRAY_FLOOR_Z, BEAM_Z_BOT,
-               f"{fmt_mm(BEAM_Z_BOT - TRAY_FLOOR_Z)}\nSPRAY HGT",
+    draw_dim_v(ax, CUT_X + 60, FLOOR_LOCAL, BEAM_Z_BOT,
+               f"{fmt_mm(BEAM_Z_BOT - FLOOR_LOCAL)}\nBEAM CLR",
                offset=8, fs=4.5, font=FONT, right=True)
 
     draw_dim_v(ax, BV05_X - 60, 0, bv_z,
@@ -494,19 +497,19 @@ def draw_sheet1():
 
     # ── Simplified beam end + carriage indicator ─────────────────────────
     carriage_cx = SPRAY_BEAM_X_L + SPRAY_CARRIAGE_X_C
-    ax.scatter([carriage_cx], [TRAY_FLOOR_Z],
+    ax.scatter([carriage_cx], [FLOOR_LOCAL],
                s=250, c=C_NYLON, edgecolors=C_WHEEL, linewidths=1.5,
                marker='v', zorder=10.5)
-    ax.plot([carriage_cx, carriage_cx], [TRAY_FLOOR_Z, BEAM_Z_BOT],
+    ax.plot([carriage_cx, carriage_cx], [FLOOR_LOCAL, BEAM_Z_BOT],
             color=C_FRAME, lw=1.0, ls="--", zorder=10)
-    leader(ax, carriage_cx + 10, TRAY_FLOOR_Z - 3,
-           carriage_cx + 300, TRAY_FLOOR_Z + 140,
+    leader(ax, carriage_cx + 10, FLOOR_LOCAL - 3,
+           carriage_cx + 300, FLOOR_LOCAL + 140,
            "CARRIAGE\n(SEE CROSS SECTION)",
            fs=5, color=C_WHEEL, font=FONT, zorder=15)
 
     # ── Detail A callout ─────────────────────────────────────────────────
     callout_cx = beam_x_l + 40
-    callout_cz = (TRAY_FLOOR_Z + BEAM_Z_TOP) / 2
+    callout_cz = (FLOOR_LOCAL + BEAM_Z_TOP) / 2
     ax.add_patch(mpatches.Ellipse((callout_cx, callout_cz), 300, 90,
                  fc="none", ec="#CC0000", lw=1.5, ls="--", zorder=20))
     ax.text(callout_cx, BEAM_Z_TOP + 30,
@@ -987,7 +990,7 @@ def draw_sheet2():
     # beam-bottom clearance above the (raised) tray floor — was measured from the sheet
     # thickness TRAY_FLOOR_Z(2) instead of the floor top FLOOR_LOCAL(20)
     draw_dim_v(ax2, c_beam_l - 36, FLOOR_LOCAL, BEAM_Z_BOT,
-               f"{fmt_mm(BEAM_Z_BOT - FLOOR_LOCAL)}\nSPRAY",
+               f"{fmt_mm(BEAM_Z_BOT - FLOOR_LOCAL)}\nBEAM CLR",
                offset=6, fs=4.5, font=FONT)
 
     draw_dim_h(ax2, wk_yd_l, wk_yd_r, GRATE_Z_TOP + 5,

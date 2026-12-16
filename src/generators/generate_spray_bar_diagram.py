@@ -739,11 +739,11 @@ def draw_sheet2():
         ax2.add_patch(Rectangle((min(face, face + sign * ch_leg), ch_z0), ch_leg, ch_t,
                       fc=C_UCLAMP, ec=C_FRAME, lw=1.0, zorder=10))
         wb_y = CARRIAGE_YD_CENTER + sign * SPRAY_CHEEK_WING_Y
-        ax2.add_patch(Rectangle((wb_y - SPRAY_CHEEK_BOLT_D / 2, ch_z0 + ch_t - SPRAY_CHEEK_WING_BOLT_L),
+        ax2.add_patch(Rectangle((wb_y - SPRAY_CHEEK_BOLT_D / 2, plate_bot_z),
                       SPRAY_CHEEK_BOLT_D, SPRAY_CHEEK_WING_BOLT_L, fc=C_BOLT, ec=C_FRAME, lw=0.4, zorder=11))
-        ax2.add_patch(Rectangle((wb_y - SPRAY_M5_AF / 2, ch_z0 + ch_t), SPRAY_M5_AF, SPRAY_M5_HEAD_H,
+        ax2.add_patch(Rectangle((wb_y - SPRAY_M5_AF / 2, plate_bot_z - SPRAY_M5_HEAD_H), SPRAY_M5_AF, SPRAY_M5_HEAD_H,
                       fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=11))
-        ax2.add_patch(Rectangle((wb_y - SPRAY_M5_AF / 2, plate_bot_z - SPRAY_M5_NYLOC_H), SPRAY_M5_AF,
+        ax2.add_patch(Rectangle((wb_y - SPRAY_M5_AF / 2, ch_z0 + ch_t), SPRAY_M5_AF,
                       SPRAY_M5_NYLOC_H, fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=11))
     ax2.add_patch(Rectangle((CARRIAGE_YD_CENTER - SPRAY_CRUSH_TUBE_L / 2, tb_z - SPRAY_CRUSH_TUBE_OD / 2),
                   SPRAY_CRUSH_TUBE_L, SPRAY_CRUSH_TUBE_OD, fc="#D8D8DE", ec=C_FRAME, lw=0.6, zorder=9))
@@ -760,8 +760,8 @@ def draw_sheet2():
     leader(ax2, CARRIAGE_YD_CENTER - BEAM_W / 2 - ch_t / 2, ch_z0 + ch_leg * 0.4, CARRIAGE_YD_CENTER - 62, tb_z + 1,
            f"304 ANGLE CHEEK {fmt_in(ch_leg)}×{fmt_in(ch_leg)}×{fmt_in(ch_t)}\n(EACH SIDE, SHEET 12)",
            fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=15)
-    leader(ax2, CARRIAGE_YD_CENTER - SPRAY_CHEEK_WING_Y, plate_bot_z - SPRAY_M5_NYLOC_H, CARRIAGE_YD_CENTER - 4,
-           FLOOR_LOCAL + 7, f"M5×{SPRAY_CHEEK_WING_BOLT_L} CHEEK → WING\n(NYLOC UNDER THE WING)",
+    leader(ax2, CARRIAGE_YD_CENTER - SPRAY_CHEEK_WING_Y, plate_bot_z - SPRAY_M5_HEAD_H, CARRIAGE_YD_CENTER - 4,
+           FLOOR_LOCAL + 7, f"M5×{SPRAY_CHEEK_WING_BOLT_L} CHEEK → WING\n(HEAD UNDER, NYLOC ON TOP)",
            fs=4.5, color=C_BOLT, ha="center", font=FONT, zorder=15, lbl_bg=True)
 
     # 90° down-jet: barbs into the SIDE poly manifold and sprays DOWN-AND-IN over
@@ -1574,7 +1574,7 @@ def draw_sheet6():
         ax_d.add_patch(Rectangle((cx - slot_hw, wyd - slot_hl), 2 * slot_hw, 2 * slot_hl,
                        fc=C_BG, ec="#A06000", lw=0.9, zorder=4.2))
 
-    # ── Cheek-to-wing M5 nylocs under the wings (nothing under the beam) ──
+    # ── Cheek-to-wing M5 bolt heads under the wings (nothing under the beam) ──
     clp_half_d = SPRAY_CHEEK_WING_Y
     clx = bx0 + SPRAY_CARRIAGE_X0                     # cheek + wing outboard edge, past the open beam end
     for side in [-1, 1]:
@@ -1629,7 +1629,7 @@ def draw_sheet6():
 
     leader(ax_d, clx + SPRAY_CHEEK_BOLT_EDGE + SPRAY_CHEEK_BOLT_XP + SPRAY_M5_AF / 2, -clp_half_d,
            clx + SPRAY_CARRIAGE_FOOT_W + 50, -clp_half_d - 12,
-           "M5 NYLOCS — CHEEK → WING\n(NOTHING UNDER THE BEAM)",
+           "M5 BOLT HEADS — CHEEK → WING\n(NOTHING UNDER THE BEAM)",
            fs=5, color=C_FRAME, font=FONT, zorder=20)
 
     leader(ax_d, 30, BEAM_W / 2 + POLY_OD / 2,
@@ -2417,7 +2417,7 @@ def draw_sheet10():
     draw_notes_panel(fig, [0.04, 0.085, 0.92, 0.115], [
         "DATUMS & TOLERANCES",
         f"DATUM A = the beam-side (inner) edge, Yd0; DATUM B = the outboard edge, X0 (flush with the open beam end "
-        f"and the cheek angle, Sheet 12). The wing's inner edge sits {fmt_mm(SPRAY_CARRIAGE_WING_Y0 - BEAM_W / 2 - SPRAY_CHEEK_T)} clear of the cheek's vertical leg.",
+        f"and the cheek angle, Sheet 12). The wing's inner edge sits on the beam face, flush with the cheek's beam-side face.",
         f"General linear ±0.5mm · hole position ±0.3mm · holes +0.2/0 · slot +0.5/0 · deburr all edges, slot and holes.",
         f"Material: 6061-T6 aluminum, {fmt_in(WG_T)} sheet (spray-al-plate). {2 * SPRAY_CARRIAGE_WINGS} REQUIRED, identical "
         f"({SPRAY_CARRIAGE_WINGS} per carriage, one each side of the beam; flip for the far side).",
@@ -2687,7 +2687,7 @@ def draw_sheet12():
         f"{n_cheek} REQ (one per wing). Deburr. Cut list: {n_cheek} × {fmt_mm(L)} + kerfs from a 1 ft length.",
         f"2. CRUSH TUBE: 304 tube 5/16in OD × 0.035in wall (spray-crush-tube), cut to {fmt_mm(TL)} (the beam's inside "
         f"width less 0.1mm) and deburr; {n_tube} REQ. It stops the through-bolt crushing the 1.6mm beam walls.",
-        f"3. ASSEMBLE: bolt each cheek's horizontal leg to its wing (2× M5×{SPRAY_CHEEK_WING_BOLT_L} hex, nyloc under the wing). "
+        f"3. ASSEMBLE: bolt each cheek's horizontal leg to its wing (2× M5×{SPRAY_CHEEK_WING_BOLT_L} hex, head under the wing, nyloc on the leg top). "
         f"Clamp both cheeks on the beam at the station, match-drill {fmt_dia(H_D)} through cheek, both beam walls and "
         f"cheek in one pass; slide a crush tube in from the open beam end onto each hole (locate it with the bolt), then "
         f"fit 2× M5×{SPRAY_CHEEK_BOLT_L} hex through-bolts, washers, nyloc. Snug, not crushed.",

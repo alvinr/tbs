@@ -2324,7 +2324,7 @@ assert SPRAY_BEAM_TUBE_L <= SPRAY_BEAM_STOCK_L, "beam tube longer than the stock
 # Cheeks (Sheet 12; 2026-12-16 — replaces the top + bottom clamp plates, which left 2.65mm under the carriage): one 304
 # angle per wing. Its vertical leg sits on the beam face and is THROUGH-BOLTED across the beam to the opposite cheek
 # (2× M5 per carriage, a 304 crush tube inside the hollow beam); its horizontal leg lies on the wing top and is bolted
-# down through it (2× M5, nyloc under the wing). Nothing sits under the beam: the axle saddles are the carriage's
+# to it (2× M5, head under the wing, nyloc on the leg top); the wing's inner edge runs to the beam face. Nothing sits under the beam: the axle saddles are the carriage's
 # lowest part (SPRAY_CARRIAGE_BOTTOM_CLR).
 SPRAY_CHEEK_LEG      = 25.4    # 304 angle 1 × 1 × 1/8in (spray-cheek-angle)
 SPRAY_CHEEK_T        = 3.175
@@ -2341,7 +2341,7 @@ SPRAY_CHEEK_BOLT_L   = 55      # M5×55 hex through-bolt: the grip + washer + ny
 SPRAY_CRUSH_TUBE_OD, SPRAY_CRUSH_TUBE_ID = 7.94, 6.17                       # 5/16in OD × 0.035in wall 304 tube (spray-crush-tube)
 SPRAY_CRUSH_TUBE_L   = math.floor((SPRAY_BAR_BEAM_W - 2 * SPRAY_BAR_BEAM_T - 0.1) * 10) / 10   # = 34.8mm — wall to wall inside the beam, 0.1 short
 SPRAY_CHEEK_WING_Y   = 35      # wing bolts' Yd from the beam CL, on the horizontal leg
-SPRAY_CHEEK_WING_BOLT_L = 16   # M5×16 hex: leg + wing + nyloc under the wing
+SPRAY_CHEEK_WING_BOLT_L = 16   # M5×16 hex: head under the wing, up through wing + leg, nyloc on the leg top
 SPRAY_M5_AF, SPRAY_M5_HEAD_H, SPRAY_M5_NYLOC_H = 8, 3.5, 5        # M5 hex head / nyloc: 8mm A/F, head 3.5mm, nyloc 5mm (ISO 4017 / ISO 10511)
 assert SPRAY_BAR_BEAM_BOT_RISE + SPRAY_BAR_BEAM_T + SPRAY_CRUSH_TUBE_OD / 2 < SPRAY_CHEEK_BOLT_RISE < SPRAY_BAR_BEAM_TOP_RISE - SPRAY_BAR_BEAM_T - SPRAY_CRUSH_TUBE_OD / 2
 assert SPRAY_CHEEK_BOLT_RISE - SPRAY_CHEEK_HOLE_D / 2 > SPRAY_CHEEK_Z0 + SPRAY_CHEEK_T, "through-bolt hole runs into the horizontal leg"
@@ -2363,12 +2363,12 @@ SPRAY_CARRIAGE_SADDLE_DX  = 18.5                                     # saddle (b
 SPRAY_CARRIAGE_SADDLE_DY  = 16                                       # saddle bolt from the axle CL, Yd: the hole clears the strap's bend round the axle
 SPRAY_CARRIAGE_STRAP_FOOT = 23                                       # saddle foot end from the axle CL (Yd)
 SPRAY_CARRIAGE_WING_W     = SPRAY_CARRIAGE_FOOT_W                    # = 63.5mm — wing X = the carriage footprint, SPRAY_CARRIAGE_X0..SPRAY_CARRIAGE_X_IN
-SPRAY_CARRIAGE_WING_L     = 101                                      # wing Yd
-SPRAY_CARRIAGE_WING_END   = 25                                       # wheel CL → wing outer end (Yd)
-SPRAY_CARRIAGE_WING_Y0    = SPRAY_BAR_WHEEL_SP // 2 + SPRAY_CARRIAGE_WING_END - SPRAY_CARRIAGE_WING_L  # = 24mm — wing inner edge from the beam CL (1.8mm clear of the cheek's vertical leg)
+SPRAY_CARRIAGE_WING_L     = 106                                      # wing Yd
+SPRAY_CARRIAGE_WING_Y0    = SPRAY_BAR_BEAM_W / 2                     # = 19.05mm — wing inner edge from the beam CL: on the beam face, flush with the cheek's beam-side face
+SPRAY_CARRIAGE_WING_END   = round(SPRAY_CARRIAGE_WING_Y0 + SPRAY_CARRIAGE_WING_L - SPRAY_BAR_WHEEL_SP / 2, 2)   # = 25.05mm — wheel CL → wing outer end (Yd)
 SPRAY_CARRIAGE_WINGS      = 2                                        # per carriage (4 total, identical)
 SPRAY_CARRIAGE_BOTTOM_CLR = round(SPRAY_BAR_AXLE_RISE - SPRAY_CARRIAGE_STRAP_RI - SPRAY_CARRIAGE_STRAP_T, 2)   # = 6.82mm — axle-saddle hump (the carriage's lowest part) above the tray floor
-assert SPRAY_CARRIAGE_WING_Y0 > SPRAY_BAR_BEAM_W / 2 + SPRAY_CHEEK_T, "wing runs into the cheek leg"
+assert SPRAY_CARRIAGE_WING_Y0 >= SPRAY_BAR_BEAM_W / 2, "wing runs into the beam"
 
 # Side manifold extent + jet stations (Sheets 4, 9). The 3/4in LDPE manifold stops short of each carriage so it never
 # passes through a wing or cheek: its fold-back end (the fold apex) sits SPRAY_MANIFOLD_END_CLR inboard

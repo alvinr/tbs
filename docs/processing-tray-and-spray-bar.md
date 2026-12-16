@@ -206,10 +206,10 @@ manifold and spray straight down, at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -
 | Cotter pins | Zinc-plated steel 1/8 × 3/4in (McMaster 98338A175 — cheap, replace if rusted), through the Ø3.2 hole at each axle-pin tip, outside the saddle (Sheet 13) | 4 | Retain the axle pins |
 | Axle saddles | Formed 304 SS 1/8 × 1/2in flat bar, a hump under the axle and a foot each side, from a <!-- BEGIN fact:spray_saddle_blank_mm -->56.6<!-- END fact:spray_saddle_blank_mm -->mm blank (Sheet 13) | 8 (2 per wheel) | Hold each axle up against the underside of its wing |
 | Saddle bolts | M6 × 20mm 304 hex bolt + M6 nyloc nut | 16 (2 per saddle) | Heads under the saddle feet, nuts on the wing top |
-| Carriage wings | 6061-T6 3/16in sheet, <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 101mm, 24 × 36mm wheel slot | 4 (2 per carriage) | One each side of the beam; each carries a wheel; captured in the beam-clamp stack |
+| Carriage wings | 6061-T6 3/16in sheet, <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm, 24 × 36mm wheel slot | 4 (2 per carriage) | One each side of the beam; each carries a wheel; captured in the beam-clamp stack |
 | Carriage cheeks | 304 SS angle 1 × 1 × 1/8in, cut to <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm -->mm: vertical leg on the beam face, horizontal leg on the wing top | 4 (one per wing) | Hold each wing to the beam; nothing under the beam |
 | Cheek through-bolts | M5 × 55mm 18-8 hex, washers + nyloc, through both cheeks and both beam walls over a 304 crush tube (5/16in OD × 34.8mm) | 4 (2 per carriage) | Clamp the cheek pair across the beam; the tube stops the 1.6mm walls crushing |
-| Cheek-to-wing bolts | M5 × 16mm 18-8 hex, nyloc under the wing | 8 (2 per wing) | Fix each wing to its cheek |
+| Cheek-to-wing bolts | M5 × 16mm 18-8 hex, head under the wing, nyloc on the cheek leg | 8 (2 per wing) | Fix each wing to its cheek |
 | Ball joint | igus igubal GFSM-10-AG-ES: 38mm square 4-hole flange, igumid G housing, M10 stainless ball stud, 40° pivot | 1 | Multi-axis arm articulation on beam top face |
 | Self-drilling screws | #10 × 1in 18-8 SS, into the 1.6mm (0.062in) beam top wall (no internal access for nuts) | 4 | Fasten the ball-joint flange to the beam (26mm square pattern) |
 | Arm tube | 6061-T6 AL round tube, 1in OD × 0.065in wall (25.4 × 1.65mm), <!-- BEGIN fact:spray_arm_tube_l_mm -->640<!-- END fact:spray_arm_tube_l_mm -->mm cut from a 4 ft stick (the rest a spare arm), slit at the bottom (Sheet 14) | 1 | Vertical arm from ball joint to pole |
@@ -352,13 +352,13 @@ underside (§3.4). Each wing is bolted to a 304 angle cheek whose vertical leg s
 cheeks are through-bolted to each other across the beam, so the beam stays at its design height with nothing
 under it.
 
-- **Wings:** 3/16in (4.76mm) 6061-T6 sheet, <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm -->mm along the beam × 101mm across it, the inner edge 1.8mm
-  clear of the cheek's vertical leg. The wing and cheek share one footprint, every outer edge flush: the outboard
+- **Wings:** 3/16in (4.76mm) 6061-T6 sheet, <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm -->mm along the beam × 106mm across it, the inner edge on the beam face,
+  flush with the cheek's beam-side face. The wing and cheek share one footprint, every outer edge flush: the outboard
   edge is flush with the open beam end and the inboard edge sits where the manifold end needs it. The wheel and axle
   sit on the wing's centerline, so the slot and saddle holes are symmetric about it.
 - **Wheel slot:** 24 × 36mm, the wheel's 20 × 32mm plan footprint plus 2mm all round.
 - **Cheeks:** One 304 angle (1 × 1 × 1/8in) per wing, cut to the footprint. The horizontal leg lies on the wing
-  top and is bolted down through it (2× M5, nyloc under the wing); the vertical leg sits on the beam face. The
+  top and is bolted to it (2× M5, head under the wing, nyloc on the leg top); the vertical leg sits on the beam face. The
   two cheeks of a carriage are clamped across the beam by 2× M5 through-bolts, each over a 304 crush tube
   inside the hollow beam so the 1.6mm walls are not crushed. The bolts sit mid the vertical leg's flat,
   12.7mm in from each end of the cheek.
@@ -375,7 +375,7 @@ Each carriage is built from two wings, each carrying a wheel-and-axle unit held 
 saddles and bolted to a 304 angle cheek. The cheek pair is then through-bolted across the beam. Two identical carriages are required (left end and right end of beam). The assembled stack is
 Sheet 2 (§3.1).
 
-**Carriage wings (4 required, identical).** 3/16in 6061-T6 sheet cut to <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 101mm, with a 24 × 36mm
+**Carriage wings (4 required, identical).** 3/16in 6061-T6 sheet cut to <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm, with a 24 × 36mm
 wheel slot, four Ø6.6mm holes for the axle-saddle bolts and two Ø5.5mm holes for the cheek bolts,
 all located from the beam-side edge and the outboard edge. The wing rests on the axle tops; its cheek is
 bolted down onto it. The wing drawing is Sheet 10
@@ -410,7 +410,7 @@ carriage's highest point; the cheeks stop 2.3mm below it. The cheek and crush-tu
 
 **Carriage wings (×4), Sheet 10 ([Appendix A](#appendix-a-fabrication-drawings))**
 
-1. Cut four <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 101mm blanks from the 3/16in sheet.
+1. Cut four <!-- BEGIN fact:spray_carriage_foot_w_mm -->63.5<!-- END fact:spray_carriage_foot_w_mm --> × 106mm blanks from the 3/16in sheet.
 2. Mark the wheel slot and the six holes from the two datum edges (the beam-side edge and the outboard edge).
 3. Drill the slot corners and cut out the 24 × 36mm slot; drill the four Ø6.6mm saddle holes and the two Ø5.5mm cheek-bolt holes on a drill press.
 4. Deburr the edges, slot and holes.
@@ -432,7 +432,7 @@ carriage's highest point; the cheeks stop 2.3mm below it. The cheek and crush-tu
 
 1. Cut four 63.5mm lengths of the 1 × 1 × 1/8in 304 angle and deburr; drill the two Ø5.5mm wing-bolt holes in each horizontal leg.
 2. Cut four crush tubes, 34.8mm, from the 5/16in 304 tube and deburr.
-3. Bolt each cheek to its wing: 2× M5 × 16mm hex down through the leg and the wing, nyloc under the wing.
+3. Bolt each cheek to its wing: 2× M5 × 16mm hex up through the wing and the leg, head under the wing, nyloc on the leg top.
 
 **Beam attachment, Sheet 2**
 

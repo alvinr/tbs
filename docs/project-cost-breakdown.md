@@ -291,7 +291,7 @@ The panel + drum SWING ~56° about a vertical Ø89×8mm CHS pivot post, carrying
 | Stay-anchor crush sleeves, 1-3/8in OD × 1/4in DOM tube (1 ft → 8 sleeves) | $36 | $36 | $36 | 2026-11-22: one per M16 stay-anchor wall bolt, cut to the measured corrugation hollow; McMaster 7767T761 $35.88/ft firm |
 | Drop-in rail saddles + tapered dowels (×4, removable left film rails) | $80 | $105 | $130 | Local fab / McMaster |
 | Fixed door frame — 50×20×3 RHS members (×3) | $90 | $105 | $120 | Metal Supermarkets |
-| Fixed door frame — top strip-brush light seal (1× 74405T15 3in brush + 1× 8813T426 holder) | $67 | $66 | $66 | 2026-12-15: top only (bottom brush retired — pull-out apron); holder under the frame top. McMaster $28.88+$35.37/8ft ×2 = $128.50 firm; seal paths #3–#4 — panel sweeps through the bristles |
+| Fixed door frame — top strip-brush light seal (1× 74405T157 3in brush + 1× 8813T426 holder) | $67 | $66 | $66 | 2026-12-15: top only (bottom brush retired — pull-out apron); holder under the frame top. McMaster $28.88+$35.37/8ft ×2 = $128.50 firm; seal paths #3–#4 — panel sweeps through the bristles |
 | Fixed door frame — welding/fabrication + BOLTED wall attachment (M10 @ ~300 into the container door opening) + opening-edge U-channel | $200 | $275 | $350 | Local fab |
 | Fixed door frame — fixed-left-box bolts: M8 + spacer sleeve + weld nut (×5) | $10 | $14 | $18 | 2026-12-15: the box seals on the EPDM 20mm off the moved frame; est., SKU pending |
 | **Panel swing pivot + door frame total** | **$938.5** | **$1,208.5** | **$1,478.5** | |

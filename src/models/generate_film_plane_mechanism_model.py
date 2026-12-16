@@ -49,7 +49,7 @@ ruby_bolt = draw.ruby_bolt
 ruby_tri = draw.ruby_tri
 C_FILM = draw.C_FILM
 C_VALVE = draw.C_VALVE
-from tbs_constants import C_WID, LEFT_CUT_YD, FP_LIFT_L_UP, FP_ZLOCK_Y, FP_XLOCK_FROM_FILM, FP_CLEVIS_END_R, clevis_leg_profile, FP_LIFT_PIN_D, FP_LIFT_NEAR_PIN_L, FP_LIFT_THUMB_HEAD_D, FP_LIFT_THUMB_HEAD_H, FP_LIFT_THUMB_L, FP_LIFT_FAR_THUMB_X, FP_LIFT_NEAR_LEG_T, FP_LIFT_NEAR_LEG_L, FP_LIFT_NEAR_LEG_H, FP_LIFT_THUMB_Z, FP_LIFT_NEAR_PIN_YD, FP_LIFT_NEAR_THUMB_YD, FP_LIFT_L_T, FP_LIFT_L_YD, FP_LIFT_THUMB_YD, FP_ZSTOP_ROOM, FP_STOP_EDGE, FP_STOP_PROUD, FP_LOCK_LEVER_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_PAD_H, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_CLEVIS_BOLT_H, FP_ANGLE_T, FP_J1_COL_X, FP_HANGER_BOLT_X, XSLIDE_CARR_H, XSLIDE_X_SLOT_W, XSLIDE_X_SLOT_H, XSLIDE_Z_SLOT_W, XSLIDE_X_CARR_D, XSLIDE_X_SLOT_WALL, XSLIDE_X_NOTCH_D, XSLIDE_Z_CARR_W, XSLIDE_Z_CARR_D, XSLIDE_XBAR_Y, FP_LIFT_L_W, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_LOAD_Z, SKATE_KEEPER_Z, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H, XSLIDE_X_CARR_FILM, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET, C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR, C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT
+from tbs_constants import C_WID, LEFT_CUT_YD, FP_LIFT_L_UP, FP_ZLOCK_Y, FP_XLOCK_FROM_FILM, FP_CLEVIS_END_R, clevis_leg_profile, FP_LIFT_PIN_D, FP_LIFT_NEAR_PIN_L, FP_LIFT_THUMB_HEAD_D, FP_LIFT_THUMB_HEAD_H, FP_LIFT_THUMB_L, FP_LIFT_FAR_THUMB_X, FP_LIFT_NEAR_LEG_T, FP_LIFT_NEAR_LEG_L, FP_LIFT_NEAR_LEG_H, FP_LIFT_THUMB_Z, FP_LIFT_NEAR_PIN_YD, FP_LIFT_NEAR_THUMB_YD, FP_LIFT_L_T, FP_LIFT_L_YD, FP_LIFT_THUMB_YD, FP_ZSTOP_ROOM, FP_STOP_EDGE, FP_STOP_PROUD, FP_LOCK_LEVER_H, FP_TR_BRAKE_KNOB_D, FP_TR_BRAKE_KNOB_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_PAD_H, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_FORCE, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_LEDGE_OVER, FP_RAIL_BRAKE_PAD_X, FP_RAIL_BRAKE_SPINDLE_DY, FP_BRAKE_SEAT_DROP, FP_BRAKE_SEAT_T, FP_BRAKE_SEAT_SCREW_UP, FP_BRAKE_SEAT_SCREW_END, FP_ZKEEP_LIP_T, FP_ZKEEP_LIP_W, FP_ZKEEP_CLR, FP_J1_SCREW_Z, FP_ROD_END_EYE_OD, FP_ROD_END_HOUSING_T, FP_ROD_END_BALL_OD, FP_ROD_END_BALL_W, FP_ROD_END_RACE_OD, FP_ROD_END_THREAD, FP_ROD_END_THREAD_START, FP_ROD_END_CTR_LEN, FP_ROD_END_BOOT_W, FP_ROD_END_BOLT_D, FP_CLEVIS_W, FP_CLEVIS_T, FP_CLEVIS_LEN, FP_CLEVIS_SCREW_X, FP_CLEVIS_BOLT_H, FP_ANGLE_T, FP_J1_COL_X, FP_HANGER_BOLT_X, XSLIDE_CARR_H, XSLIDE_X_SLOT_W, XSLIDE_X_SLOT_H, XSLIDE_Z_SLOT_W, XSLIDE_X_CARR_D, XSLIDE_X_SLOT_WALL, XSLIDE_X_NOTCH_D, XSLIDE_Z_CARR_W, XSLIDE_Z_CARR_D, XSLIDE_XBAR_Y, FP_LIFT_L_W, FP_J1_SPACER_L, FP_J1_SPACER_TRIM, FP_J1_SPACER_W, FP_ZBAR_SCREW_Z, SKATE_AXLE_END, SKATE_AXLE_WASHER_T, SKATE_AXLE_CLIP_T, SKATE_KEEPER_W, FP_LOCK_LEVER_HUB_D, FP_LOCK_LEVER_HUB_H, FP_LOCK_LEVER_ARM, FP_BRIDGE_SCREW_YD_BOT, FP_BR_SEAT_SCREW_YD, XSLIDE_UHMW_T, XSLIDE_GIB_T, FP_RAIL_END_FLANGE_T, FP_RAIL_WALL_T, FP_RAIL_WEB_T, WALKWAY_WIDE_BRACKET_T, FP_CORNER_SEAT_PLATE_T, FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PROJ, FP_CORNER_SEAT_T, FP_CORNER_SEAT_GUSSET_H, CORNER_PLATE_LEG, CORNER_PLATE_CUT, CORNER_PLATE_T, CORNER_PLATE_HOLE_EDGE, CORNER_PLATE_HOLE_SP, CORNER_PLATE_HOLE_P0, FP_RAIL_WEB, RAIL_X_L, WALL_T, C_STEEL, UJOINT_OD, UJOINT_LEN, UJOINT_STUB_OD, XSLIDE_BAR_W, XSLIDE_BAR_T, XSLIDE_Z_BAR_LEN, XSLIDE_X_BAR_LEN, CARRIAGE_PLATE_W, CARRIAGE_PLATE_H, CARRIAGE_PLATE_T, SKATE_ROLLER_OD, SKATE_KEEPER_OD, SKATE_LOAD_Z, SKATE_KEEPER_Z, CARRIAGE_PLATE_TOP_Z, FP_RAIL_BRAKE_LEDGE_H, XSLIDE_X_CARR_FILM, FP_FRAME_SIDE_CLR, FP_XBAR_GAP, XSLIDE_CARR_WALL, XSLIDE_CARR_LEN, FP_HANGER_W, FP_HANGER_T, SPIN_BUSH_FLANGE_OD, SPIN_BUSH_FLANGE_T, SHAFT_COLLAR_OD, SHAFT_COLLAR_W, FP_RAIL_X_R_TRIM, FP_CARRIAGE_INSET, FP_FRAME_X_L, FP_FRAME_X_R, FP_FRAME_Z0, FP_UJ_INSET, C_FP_FRAME as C_FRAME, C_FP_TILT as C_TILT, C_FP_SWING as C_SWING, C_FP_CARRIAGE as C_CAR, C_FP_UJOINT as C_UJOINT, C_FP_UHMW as C_POLY, MAX_TILT_DEG, MAX_SWING_DEG, MAX_SWING_AT_FULL_TILT
 
 C_CLAMP = "#3A3A40"  # toggle rail-brake (fp-cam-clamp, McMaster 5128A63)
 
@@ -62,7 +62,7 @@ FP_Y_PARK = ov.PIVOT_YD - 50         # 2237 — the film-plane ASSEMBLY is DRAWN
                                      # ONLY: optics/nominal throw stay on FP_Y (2262). Carriage + cross-slides
                                      # + U-joint + film frame move together (they travel in Y for focus); the
                                      # depth rails run full-depth (y0..C_WID) and do NOT move.
-PH_X, PH_Z = ov.PH_X, ov.C_HGT // 2  # pinhole X (film-width centre) and Z (mid-height)
+PH_X, PH_Z = ov.PH_X, ov.PH_H  # pinhole X / Z — the image centre
 # ── 6061 Al U-CHANNEL rails, BOTH 3"×1.5" (Grainger 795M51, legs 0.2" / base 0.13") — the deflection is
 # ~25× overkill even at 3×1.5, so the 4×2 is unnecessary weight/cost. Wheels ride the OPEN channel;
 # the CLOSED web-back is the splice face (one section does the H-bar's two-U job). ──
@@ -435,20 +435,37 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
     if cin > 0 and zc > ov.C_HGT / 2:                      # TL: no rail brake — three brakes (BL, BR, TR) fix the plane
         return P
     tfz = zc + CD_BOT / 2                                  # top-flange top surface
+
+    def seat_screws(xo, d, leg, y0, y1, tfz):
+        """2× M4 × 10 flat-head: head flush in the seat leg's rail-side face, into M4 tapped in the carriage plate (F3 View C)."""
+        xh, L = xo + d * leg, 10
+        return [draw.ruby_flat_head(f"Rail-brake seat screw M4 flat-head (flush){suffix} {k}", min(xh, xh - d * L), y, tfz - FP_BRAKE_SEAT_DROP + FP_BRAKE_SEAT_SCREW_UP,
+                                    2, L, axis="x", head_end=1 if d > 0 else -1, color=C_STEEL)
+                for k, y in enumerate((y0 + FP_BRAKE_SEAT_SCREW_END, y1 - FP_BRAKE_SEAT_SCREW_END))]
     if zc > ov.C_HGT / 2:                                  # TR: 50mm to the ceiling — a star knob with a force-limited pad
-        sy = ty + 44
-        padx = cx + cin * 8
+        sy = (RY[0] + RY[1]) / 2 + FP_RAIL_BRAKE_SPINDLE_DY
+        padx = cx + cin * FP_RAIL_BRAKE_PAD_X
         xo = inb - cin * CARRIAGE_PLATE_T / 2
         d = -cin
-        stop = tfz + FP_TR_BRAKE_PAD_H + FP_TR_BRAKE_SPRING_H   # stud tip when the hub bottoms on the ledge
+        stop = tfz + FP_TR_BRAKE_STACK_H                       # stud tip when the hub bottoms on the ledge
         lt = stop + FP_TR_BRAKE_STUD                           # ledge top
         lb = lt - FP_TR_BRAKE_LEDGE_T
-        ox = padx + d * 14
-        seat = [(xo, lt), (ox, lt), (ox, lb), (xo + d * 4, lb), (xo + d * 4, tfz - 3), (xo, tfz - 3)]
-        P.append(draw.ruby_prism(f"TR brake seat 304 (6mm ledge, tapped M6){suffix}", seat, sy - 15, 30, color=C_STEEL, axis="y"))
-        P.append(draw.ruby_cylinder(f"TR brake spring cup 304 (welded under the ledge){suffix}", padx, sy, tfz + 1, 8, lb - tfz - 1, color=C_STEEL, axis="z"))
-        P.append(draw.ruby_cylinder(f"TR brake disc springs (≈200 N at the stop){suffix}", padx, sy, tfz + FP_TR_BRAKE_PAD_H, 6.4, FP_TR_BRAKE_SPRING_H, color="#6A6A72", axis="z"))
-        P.append(draw.ruby_cylinder(f"TR brake pad UHMW (on the top flange){suffix}", padx, sy, tfz, 6, FP_TR_BRAKE_PAD_H, color=C_POLY, axis="z"))
+        ox = padx + d * FP_TR_BRAKE_LEDGE_OVER
+        lg = FP_TR_BRAKE_LEG_T
+        seat = [(xo, lt), (ox, lt), (ox, lb), (xo + d * lg, lb), (xo + d * lg, tfz - FP_BRAKE_SEAT_DROP), (xo, tfz - FP_BRAKE_SEAT_DROP)]
+        P.append(draw.ruby_prism(f"TR brake seat 304 (6mm ledge, tapped M6){suffix}", seat, sy - FP_TR_BRAKE_SEAT_W / 2, FP_TR_BRAKE_SEAT_W, color=C_STEEL, axis="y"))
+        P += seat_screws(xo, d, lg, sy - FP_TR_BRAKE_SEAT_W / 2, sy + FP_TR_BRAKE_SEAT_W / 2, tfz)
+        cz0 = tfz + FP_TR_BRAKE_CUP_GAP
+        ring = lambda r: [(padx + r * math.cos(math.radians(a)), sy + r * math.sin(math.radians(a))) for a in range(0, 360, 15)]
+        P.append(draw.ruby_prism(f"TR brake spring cup 304 (welded under the ledge){suffix}", ring(FP_TR_BRAKE_CUP_OD / 2), cz0, lb - cz0,
+                                 color=C_STEEL, holes=[(padx, sy, FP_TR_BRAKE_CUP_BORE / 2)]))
+        P.append(draw.ruby_cylinder(f"TR brake pad UHMW (on the top flange){suffix}", padx, sy, tfz, FP_TR_BRAKE_SPRING_OD / 2, XSLIDE_UHMW_T, color=C_POLY, axis="z"))
+        P.append(draw.ruby_cylinder(f"TR brake pressure disc 304{suffix}", padx, sy, tfz + XSLIDE_UHMW_T, FP_TR_BRAKE_SPRING_OD / 2, FP_TR_BRAKE_DISC_T, color=C_STEEL, axis="z"))
+        dz = FP_TR_BRAKE_SPRING_H / FP_TR_BRAKE_SPRING_N
+        for k in range(FP_TR_BRAKE_SPRING_N):
+            P.append(draw.ruby_prism(f"TR brake disc spring DIN 2093 C 18x9.2x0.45 (≈{FP_TR_BRAKE_FORCE} N at the stop){suffix} {k + 1}", ring(FP_TR_BRAKE_SPRING_OD / 2),
+                                     tfz + FP_TR_BRAKE_PAD_H + k * dz, dz, color="#6A6A72", holes=[(padx, sy, FP_TR_BRAKE_SPRING_ID / 2)]))
+        P.append(draw.ruby_cylinder(f"TR brake thrust disc 304{suffix}", padx, sy, stop - FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_SPRING_OD / 2, FP_TR_BRAKE_DISC_T, color=C_STEEL, axis="z"))
         P.append(draw.ruby_cylinder(f"TR brake star knob stud M6{suffix}", padx, sy, stop, 3, FP_TR_BRAKE_STUD, color=C_STEEL, axis="z"))
         P.append(draw.ruby_cylinder(f"TR brake star knob 2907T56 hub{suffix}", padx, sy, lt, 7, FP_TR_BRAKE_KNOB_H / 2, color="#2A2A2A", axis="z"))
         lobes = []
@@ -461,17 +478,18 @@ def corner_skate_parts(cx, zc, fz, cin, ty, suffix):
     # 5128A63 to its drawing, turned to run ALONG the rail: base on a 304 seat angle off the plate's outboard face
     # (ledge FP_RAIL_BRAKE_LEDGE_H over the flange), spindle (M4, lengthened) down to the flange, handle pointing toward the pinhole.
     IN = 25.4
-    padx = cx + cin * 8                                    # spindle over the (inboard part of the) top flange
-    sy = ty + 44                                           # spindle Y
+    padx = cx + cin * FP_RAIL_BRAKE_PAD_X                  # spindle over the (inboard part of the) top flange
+    sy = (RY[0] + RY[1]) / 2 + FP_RAIL_BRAKE_SPINDLE_DY    # spindle Y
     xo = inb - cin * CARRIAGE_PLATE_T / 2                  # plate outboard face
     bw, bl, bt = 0.93 * IN, 0.94 * IN, 0.06 * IN           # base width (X) × length (Y) × thickness
     by0, by1 = sy - 0.75 * IN - bl, sy - 0.75 * IN         # base Y span (toward the pinhole from the spindle)
     bb = tfz + FP_RAIL_BRAKE_LEDGE_H                       # base underside = seat-ledge top
     d = -cin                                               # outboard direction (toward the rail)
     ox = padx + d * bw / 2                                 # base outboard edge X
-    st = 3.0                                               # seat angle thickness
-    seat = [(xo, bb), (ox, bb), (ox, bb - st), (xo + d * st, bb - st), (xo + d * st, tfz - 3), (xo, tfz - 3)]
+    st = FP_BRAKE_SEAT_T                                   # seat angle thickness (1/8in)
+    seat = [(xo, bb), (ox, bb), (ox, bb - st), (xo + d * st, bb - st), (xo + d * st, tfz - FP_BRAKE_SEAT_DROP), (xo, tfz - FP_BRAKE_SEAT_DROP)]
     P.append(draw.ruby_prism(f"Rail-brake seat angle 304 (on the plate face){suffix}", seat, by0 - 2, bl + 4, color=C_STEEL, axis="y"))
+    P += seat_screws(xo, d, st, by0 - 2, by1 + 2, tfz)
     P.append(draw.ruby_box(f"Rail-brake toggle clamp base (5128A63){suffix}", padx - bw / 2, by0, bb, bw, bl, bt, color=C_CLAMP))
     for dx in (-7.5, 6.0):
         P.append(draw.ruby_box(f"Rail-brake toggle clamp bracket (5128A63){suffix} {dx:+.0f}", padx + dx, by0 + 3, bb + bt, 1.5, bl - 6, 0.75 * IN - bt, color=C_CLAMP))

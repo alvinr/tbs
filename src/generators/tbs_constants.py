@@ -114,9 +114,7 @@ MUSLIN_T      = 0.5    # muslin fabric thickness (mm, approx)
 # Loading: the beam parks at the near/pinhole-wall end, the muslin is fed through the far drop-slot and
 # pulled across to the beam, then the beam rolls back over the laid muslin to wash (see the tray report).
 
-# ── Pinhole (recenterd on new film plane) ─────────────────────────────────────
-PH_X   = FP_X_L + FP_W // 2   # = 2454mm  [rev6: was 2637]
-PH_H   = 1194                  # height (mm) [unchanged]
+# ── Pinhole — centered on the IMAGE (PH_X / PH_H are defined with the image edges, below) ──
 # PH_F / PH_D / PH_FNO are derived from the disc-holder stack below (the pinhole sits inboard of the wall).
 
 # (The standard Ø600 pinhole wall frame + interchangeable pinhole/lens plate — PLATE_OD/PLATE_THK/
@@ -253,6 +251,11 @@ MUSLIN_CUT_H = FP_FRAME_H - 2 * MUSLIN_FRAME_INSET                         # 193
 FP_IMAGE_W, FP_IMAGE_H = MUSLIN_CUT_W, MUSLIN_CUT_H                        # active image (mm)
 FP_IMAGE_X_L = FP_FRAME_X_L + MUSLIN_FRAME_INSET                           # 375 — image left edge X
 FP_IMAGE_X_R = FP_FRAME_X_R - MUSLIN_FRAME_INSET                           # 4509 — image right edge X
+FP_IMAGE_Z_LO = FP_FRAME_Z0 + MUSLIN_FRAME_INSET                          # 287 — image bottom edge Z
+FP_IMAGE_Z_HI = FP_FRAME_Z1 - MUSLIN_FRAME_INSET                          # 2220 — image top edge Z
+PH_X   = (FP_IMAGE_X_L + FP_IMAGE_X_R) // 2  # 2442 — pinhole X on the image centre (2026-12-15; was the rail-span centre 2454)
+PH_H   = (FP_IMAGE_Z_LO + FP_IMAGE_Z_HI) / 2 # 1253.5 — pinhole height on the image centre (2026-12-15; was half the container height 1194)
+assert (FP_IMAGE_X_L + FP_IMAGE_X_R) % 2 == 0, "PH_X must land on a whole mm"
 # Input-stub SPIN bearing (2026-12-12): the U-joint's input stub turns freely in the hanger, so each corner is a
 # full 3-axis pivot (cross pins = tilt + swing, stub spin = the in-plane twist combined tilt + swing needs).
 FP_HANGER_W = 45             # 304 hanger plate width (mm) — cut from the 3/8 × 6 × 12in plate; sets the X-carriage notch
@@ -318,8 +321,46 @@ FP_TR_BRAKE_KNOB_D  = 32   # TR rail brake: DIN 6336 star knob (McMaster 2907T56
 FP_TR_BRAKE_KNOB_H  = 20   # knob head + hub height (mm) — 2907T56
 FP_TR_BRAKE_STUD    = 16   # knob stud length, M6 (mm) — 2907T56
 FP_TR_BRAKE_LEDGE_T = 6    # TR seat ledge thickness, tapped M6 — the knob hub bottoms on it (the force stop) (mm)
-FP_TR_BRAKE_SPRING_H = 2.0  # disc-spring stack height at the set (≈200 N) compression (mm)
-FP_TR_BRAKE_PAD_H   = 4.0  # UHMW pad + plunger under the springs (mm)
+
+def disc_spring_force(De, Di, t, h0, s, E=206000.0, nu=0.3):
+    """Load (N) of ONE disc spring without flats at deflection s (mm) — the Almen–László relation of DIN EN 16983
+    (ex-DIN 2093); it reproduces the DIN 2093 table loads (fasten.it DIN 2093 rows, 2026-12-15)."""
+    d = De / Di
+    K1 = (1 / math.pi) * ((d - 1) / d) ** 2 / ((d + 1) / (d - 1) - 2 / math.log(d))
+    return 4 * E / (1 - nu ** 2) * t ** 4 / (K1 * De ** 2) * (s / t) * ((h0 / t - s / t) * (h0 / t - s / (2 * t)) + 1)
+
+
+# TR brake disc springs: DIN 2093 series C 18 × 9.2 × 0.45 (h0 0.6, l0 1.05), stainless 1.4310 (E 190 GPa), 2 in SERIES
+# (opposed), guided on their OD in the cup bore. Series C is degressive: 0.5–1.0 h0 spans only 171–206 N, so the stop
+# sets the force within ±0.3mm of stack-up.
+FP_TR_BRAKE_SPRING_OD = 18     # De (mm)
+FP_TR_BRAKE_SPRING_ID = 9.2    # Di (mm)
+FP_TR_BRAKE_SPRING_T  = 0.45   # t (mm)
+FP_TR_BRAKE_SPRING_H0 = 0.6    # free cone height h0 (mm); free height l0 = t + h0 = 1.05
+FP_TR_BRAKE_SPRING_N  = 2      # discs in series
+FP_TR_BRAKE_SPRING_S  = 0.45   # deflection per disc at the stop (mm) = 0.75 h0
+FP_TR_BRAKE_SPRING_E  = 190000 # 1.4310 stainless (MPa)
+FP_TR_BRAKE_SPRING_H  = FP_TR_BRAKE_SPRING_N * (FP_TR_BRAKE_SPRING_T + FP_TR_BRAKE_SPRING_H0 - FP_TR_BRAKE_SPRING_S)  # 1.2 stack at the stop
+FP_TR_BRAKE_FORCE     = round(disc_spring_force(FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_SPRING_ID, FP_TR_BRAKE_SPRING_T,
+                                                FP_TR_BRAKE_SPRING_H0, FP_TR_BRAKE_SPRING_S, FP_TR_BRAKE_SPRING_E))   # 197 N pad load at the stop
+FP_TR_BRAKE_DISC_T    = 1.0    # 304 pressure disc (under the springs) + thrust disc (under the stud tip), Ø18 (mm)
+FP_TR_BRAKE_PAD_H     = XSLIDE_UHMW_T + FP_TR_BRAKE_DISC_T   # 4.2 — UHMW pad (fp-pad-stock) + pressure disc under the springs (mm)
+FP_TR_BRAKE_STACK_H   = FP_TR_BRAKE_PAD_H + FP_TR_BRAKE_SPRING_H + FP_TR_BRAKE_DISC_T   # 6.4 — top-flange top → stud tip at the stop (mm)
+FP_TR_BRAKE_CUP_OD    = 22     # 304 spring cup (ring) OD (mm)
+FP_TR_BRAKE_CUP_BORE  = 18.4   # cup bore: outer guide for the Ø18 discs + the Ø18 pad/discs (mm)
+FP_TR_BRAKE_CUP_GAP   = 1      # cup bottom above the top-flange top (mm)
+FP_TR_BRAKE_LEG_T     = 4      # TR seat leg (on the carriage plate's rail-side face) thickness (mm)
+FP_TR_BRAKE_SEAT_W    = 30     # TR seat width along Yd (mm)
+FP_TR_BRAKE_LEDGE_OVER = 14    # ledge end past the stud axis (mm)
+FP_RAIL_BRAKE_PAD_X   = 8      # spindle / stud axis inboard of the rail center (mm) — over the top flange
+FP_RAIL_BRAKE_SPINDLE_DY = 11  # spindle / stud Yd past the skate center, toward the far wall (mm)
+FP_BRAKE_SEAT_DROP    = 3      # seat leg bottom below the top-flange top (mm)
+FP_BRAKE_SEAT_T       = 3.175  # BL/BR toggle seat: 304 angle 1½ × ¾ × ⅛in (mm)
+FP_BRAKE_SEAT_SCREW_UP = 5     # seat-leg M4 flat-heads above the leg bottom (mm) — 2 per seat, match-drilled + tapped M4 into the plate
+FP_BRAKE_SEAT_SCREW_END = 6    # seat-leg M4 flat-heads in from each seat end along Yd (mm)
+FP_BRAKE_SEAT_SCREW_HOLE_D = 4.5   # M4 clearance hole in the seat leg (mm)
+FP_BRAKE_SEAT_SCREW_CSK_D  = 8.4   # 90° countersink Ø for the M4 flat-head (ISO 10642 head Ø8.4) (mm)
+FP_TR_BRAKE_STUD_X    = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 - FP_RAIL_BRAKE_PAD_X   # 22 — stud axis from the plate's rail-side face (mm)
 FP_RAIL_BRAKE_LEDGE_H = 13  # BL/BR toggle brake: seat-ledge top (= clamp base underside) above the top-flange top (mm) — the
                             # spindle's neoprene tip lifts ~6mm under the ledge on release; the ledge stands proud of the carriage-plate top
 FP_LOCK_LEVER_ARM   = 45   # handle length (mm) — 6267T43
@@ -2086,6 +2127,7 @@ WALKWAY_MAX_OVERHANG  = 100             # max grate cantilever past an end brack
 _NX0 = WALKWAY_LEFT_X + WALKWAY_W                       # near walkway start = 580
 _CANT0 = _NX0 + CONTAINER_RIB_SPACING // 2             # first cantilever station ≈ 698
 _SLIT_CX = (_NX0 + WALKWAY_RIGHT_X) // 2                # spray bar slit center X = 2454
+SPRAY_BAR_SLIT_X = _SLIT_CX                              # 2454 — spray-bar pole slit centre X in the near walkway (NOT the pinhole X — 12mm right of PH_X since 2026-12-15)
 SPRAY_BEAM_X_L  = PROC_TRAY_X_L + 30                    # = 310mm — left STATION DATUM (carriage/clamp X reference) — NOT the tube end: the tube runs SPRAY_CLAMP_OVERHANG past it (SPRAY_BEAM_TUBE_X_L)
 SPRAY_BEAM_X_R  = 2 * _SLIT_CX - SPRAY_BEAM_X_L         # = 4598mm — right STATION DATUM, mirrors X_L about the slit CL so the span is even — NOT the tube end (SPRAY_BEAM_TUBE_X_R)
 SPRAY_BEAM_SPAN = SPRAY_BEAM_X_R - SPRAY_BEAM_X_L       # = 4288mm — station-datum span (the support span for the sag check) — even, so the CL ball joint and nozzle stations land on whole mm; the jets span the manifold between the carriages (SPRAY_NOZZLE_X_L..X_R)

@@ -310,7 +310,7 @@ ripple into both.
 | f-number | f/1041 | f / d |
 | Container interior | 5893 × 2388mm | Full interior face |
 | Film plane (active image) | 4134 × 1933mm | The muslin: film frame (`FP_FRAME_*`, 4174 × 1973mm) less `MUSLIN_FRAME_INSET` (20mm) each side, X=375–4509mm; sized for ≥10mm worst-case corner clearance |
-| Pinhole X position | 2454mm | Center of active film plane (260 + 4389/2) |
+| Pinhole X position | 2442mm | `PH_X`: center of the image (375 + 4509)/2; pinhole height `PH_H` 1253.5mm = image center (287 + 2220)/2 |
 | Rail left X | 260mm | Left rail / film plane left edge (inboard of the pivot hub; PIVOT_X pinned at 175) |
 | Rail right X | 4649mm | Right rail / film plane right edge |
 | Rail span | 4389mm | RAIL_X_R − RAIL_X_L |

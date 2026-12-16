@@ -42,6 +42,7 @@ from dataclasses import dataclass
 
 import costing # reconciliation guardrail (EXPECTED) + the cost cascade it still owns
 from tbs_constants import MAG_N_TOTAL, MAG_TAPE_LEN # muslin magnetic mount
+from tbs_constants import C_HGT, FP_RAIL_ZC_TOP, FP_RAIL_WEB, XSLIDE_UHMW_T, XSLIDE_CARR_LEN, XSLIDE_X_CARR_D, XSLIDE_CARR_H, XSLIDE_Z_CARR_W, XSLIDE_Z_CARR_D, FP_J1_SPACER_L, FP_LIFT_L_YD, FP_LIFT_L_W, FP_LIFT_L_UP, FP_TR_BRAKE_LEG_T, FP_TR_BRAKE_STACK_H, FP_TR_BRAKE_STUD, FP_TR_BRAKE_KNOB_H, FP_BRAKE_SEAT_DROP, FP_TR_BRAKE_LEDGE_T, FP_TR_BRAKE_STUD_X, FP_TR_BRAKE_LEDGE_OVER, FP_TR_BRAKE_SEAT_W, FP_TR_BRAKE_CUP_OD, FP_TR_BRAKE_CUP_BORE, FP_TR_BRAKE_CUP_GAP, FP_TR_BRAKE_SPRING_OD, FP_TR_BRAKE_DISC_T, FP_TR_BRAKE_SPRING_N, FP_TR_BRAKE_SPRING_H, FP_TR_BRAKE_FORCE  # film-plane corner fab + TR brake
 from tbs_constants import LT_LSTUB_SPIGOT_D, LT_LSTUB_SPIGOT_L, LT_LSTUB_BOLT_N, LT_LSTUB_PCD, LT_STUB_BOT_L, LT_BRG_PLATE_BORE_UP, LT_BRG_PLATE_BORE_LO, LT_STUB_BAR_D, LT_STUB_FILLET_R, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD, LT_STUB_FLANGE_BOLT_N, LT_STUB_FLANGE_BOLT_D, LT_DRUM_HEIGHT  # drum hub
 from tbs_constants import LT_HOUSING_RING_R, LT_HOUSING_RING_N, LT_HOUSING_RING_ARC, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_SEG_L  # housing rivet ring
 from tbs_constants import PDH_MOUNT_BOLT_L, PDH_MOUNT_WASHER_T, PDH_PLATE_T, PDH_ADAPT_T, PDH_MOUNT_ENGAGE  # front-plate mount bolt
@@ -1139,7 +1140,7 @@ PARTS: list[Part] = [
          spec="One carriage plate per corner — carries the 4 rollers on their axles + the inboard lip; the U-joint/cross-slide stack bolts to it. The only fab piece of the skate. FIRM DESIGN (Sheet E5 View A): 80×173×6mm 6061-T6 (aluminum; min 171 tall for the keeper-axle edge distance; 173 so its bottom clears the left walkway grating over the whole focus travel, the lowest J1 M8 keeping a 12mm edge). Hole pattern: 4× Ø10 stub-axle holes on a 40(Yd)×38(Z) grid + 4× M8 (J1) to the Z-slide (28×44) + 2× M4 for the toggle-clamp base; all holes ≥2×Ø from the edges. Est. cost — firm at fab quote."),
     Part("fp-cross-slide", "304 flat-bar Z (tilt) + X (swing) cross-slides + UHMW pad + gib", "steel-structural",
          "film", 4, "set", 79, 129, "Metal Supermarkets", "McMaster-Carr",
-         spec="One 2-axis cross-slide stack per corner — 304 flat-bar Z (tilt) + X (swing) slides (gib + pad stock now fp-gib-stock / fp-pad-stock). MOUNT DEEP: the 38.1mm bar dimension runs in the gravity/load direction, NOT flat (Sheet E10 load case at W/2 per bottom corner — deep SF≈4.6, 2.3 at 2×; flat would fail; was quoted 10 vs flat 1.7; flat fails a 2× factor). FLAT-BAR STOCK: 304 SS ¼\"×1½\" (6.35×38.1mm); 8 pieces (4× 530mm Z-tilt + 4× 390mm X-swing, XSLIDE_*_BAR_LEN) ≈ 3.68m cut length; each way carries M6 set-screw end stops (2 green, 1 purple) → order 2× 8ft lengths (sized to the corner travel inside the rail-depth combined tilt+swing limit, 2026-12-12). 304 (not 316) — the cyanotype wash has no chloride, so 316's pitting resistance is unused; 304 is adequate in the splash zone. FLAT BAR FIRM: Metal Supermarkets ¼×1½×8ft 304 $134.73 (2026-08-01); 2× 8ft = $269.46 = ~$67/set of bar. UHMW pad + brass-tip gib + cut/assemble fab still est — the $316–516 range brackets bar + those adds; get a fab quote to firm the balance. The Z carriage is a C (T-slot): 3mm lips hook 5mm behind the green bar edges (F5)."),
+         spec="One 2-axis cross-slide stack per corner — 304 flat-bar Z (tilt) + X (swing) slides (gib + pad stock now fp-gib-stock / fp-pad-stock). MOUNT DEEP: the 38.1mm bar dimension runs in the gravity/load direction, NOT flat (Sheet E10 load case at W/2 per bottom corner — deep SF≈4.6, 2.3 at 2×; flat would fail; was quoted 10 vs flat 1.7; flat fails a 2× factor). FLAT-BAR STOCK: 304 SS ¼\"×1½\" (6.35×38.1mm); 8 pieces (4× 530mm Z-tilt + 4× 390mm X-swing, XSLIDE_*_BAR_LEN) ≈ 3.68m cut length; each way carries M6 set-screw end stops (2 green, 1 purple) → order 2× 8ft lengths (sized to the corner travel inside the rail-depth combined tilt+swing limit, 2026-12-12). 304 (not 316) — the cyanotype wash has no chloride, so 316's pitting resistance is unused; 304 is adequate in the splash zone. FLAT BAR FIRM: Metal Supermarkets ¼×1½×8ft 304 $134.73 (2026-08-01); 2× 8ft = $269.46 = ~$67/set of bar. UHMW pad + brass-tip gib + cut/assemble fab still est — the $316–516 range brackets bar + those adds; get a fab quote to firm the balance. The X + Z carriages are separate lines (fp-xz-carriage-stock / -fab). The Z carriage is a C (T-slot): 3mm lips hook 5mm behind the green bar edges (F5)."),
     Part("fp-gib-stock", "360 brass flat bar ½ × ¼in, 2 ft — cross-slide gibs (4 × 60mm)", "steel-structural",
          "film", 1, "2 ft bar", 19.29, 19.29, "McMaster-Carr", part_no="8954K411", url="https://www.mcmaster.com/8954K411/",
          datasheet="eng-specs/8954K405_Ultra-Machinable 360 Brass Bar.pdf",
@@ -1156,28 +1157,53 @@ PARTS: list[Part] = [
          "film", 1, "2 ft bar", 24.32, 24.32, "McMaster-Carr", part_no="8975K14", url="https://www.mcmaster.com/8975K14/",
          datasheet="eng-specs/9140T147_Multipurpose 6061 Aluminum Bar.pdf",
          spec="4 spacers 19.05 × 25.4 × 148mm (FP_J1_SPACER_W / _L, Sheet F4 View F) from one 610mm bar (4 × 148 + kerf = 601) — plain stock, no milling: narrower than the gap between the Z-carriage lips. 3× M8 tapped 12 deep from the back (J1, one column) + 3× M6 transfer-tapped through the Z bar. (checked 2026-12-13)"),
+    Part("fp-xz-carriage-stock", "304 stainless bar for the X + Z cross-slide carriages (Sheet F5)", "steel-structural",
+         "film", 1, "lot", 90, 150, "Metal Supermarkets", "Online Metals",
+         spec=f"Material, est. — SKU pending. X carriages 4 × {XSLIDE_CARR_LEN} × {XSLIDE_X_CARR_D} × {XSLIDE_CARR_H}mm from 304 rectangular bar 2 × 2½in "
+              f"(50.8 × 63.5mm), 1 ft (4 × {XSLIDE_CARR_LEN} + kerf); Z carriages 4 × {XSLIDE_Z_CARR_W} × {XSLIDE_Z_CARR_D} × {XSLIDE_CARR_H}mm from 304 flat bar "
+              f"⅝ × 2½in (15.9 × 63.5mm), 1 ft (4 × {XSLIDE_CARR_H} + kerf). Both machined to size (F5)."),
+    Part("fp-xz-carriage-fab", "X + Z cross-slide carriages — machine 8 + J2 weld (Sheet F5)", "fabrication-labor",
+         "film", 8, "ea", 40, 80, "Local fab",
+         spec="Fab, est. — quote pending. X carriage ×4: square the block, hanger notch across the back face, the through-slot for the purple way + pads + gib (+0.1/0), 2× M5 tapped in the notch floor (hanger), M6 lock tap, gib set-screw taps (F5). Z carriage ×4: the C slot with 3mm lips for the green way + pad, M6 lock tap; J2 — TIG-weld the purple way to its inboard face (6mm fillet all round, 308L), then finish the green slot square to the bar (F5 note 4)."),
+    Part("fp-j1-spacer-fab", "J1 spacers — cut 4 + drill/tap (Sheet F4 View F)", "fabrication-labor",
+         "film", 4, "ea", 10, 20, "Local fab",
+         spec=f"Fab, est. — quote pending. Cut 4 × {FP_J1_SPACER_L}mm from fp-j1-spacer, face the ends; 3× M8 tapped 12mm deep from the back (J1, one column) and 3× M6 transfer-tapped through the Z bar at assembly."),
+    Part("fp-liftout-bracket-fab", "Left-rail lift-out L brackets — cut 2 + trim + drill (Sheet F10)", "fabrication-labor",
+         "film", 2, "ea", 15, 30, "Local fab",
+         spec=f"Fab, est. — quote pending. From fp-liftout-angle: cut 2 × {FP_LIFT_L_YD[1] - FP_LIFT_L_YD[0]}mm, trim the horizontal leg to {FP_LIFT_L_W}mm and the vertical leg to {FP_LIFT_L_UP}mm, "
+              "drill 2× Ø6.6 for the stub screws (countersunk in the stub's flange, not the bracket) + 1× Ø6.6 for the far thumb screw, deburr (F10 A–C). With them: tap M6 in each removable's bottom flange (thumb) and drill + countersink the stub flanges."),
     Part("fp-cam-clamp", "McMaster 5128A63 low-profile hold-down toggle clamp (rail brake)", "fasteners-hardware",
          "film", 2, "ea", 12.93, 12.93, "McMaster-Carr", part_no="5128A63", url="https://www.mcmaster.com/5128A63/",
          spec="Toggle rail-brake — ONE per corner at BL + BR = 2 (TR has only 50mm to the ceiling: a star-knob brake, fp-tr-brake-*; TL has none: three corners fix the plane, locks C2 2026-12-12). Low-profile hold-down toggle clamp: base ~19×22mm (2× M4×0.7, ~15.7mm hole spacing), ~7.6mm profile closed, ~69mm handle, hold-down reach ~22mm, adjustable spindle. Mounts on the carriage plate (small mount tab/bracket to seat the base + aim the spindle); the UHMW-padded spindle pinches DOWN on the U-channel TOP FLANGE to lock the skate at depth for the shot + transport (self-reacting — load rollers react on the bottom flange, Section A-A / Sheet E5). $12.93 ea firm (2026-07-30). Handle needs swing clearance vs the rail/ACM — verify at the bench.",
          datasheet="eng-specs/5128A63_Low-Profile Hold-Down Toggle Clamp.PDF"),
     Part("fp-brake-seat", "304 stainless angle 1½ × ¾ × ⅛in, 1 ft — rail-brake seat angles (2 × 28mm)", "steel-structural",
          "film", 1, "1 ft stick", 15, 25, "McMaster-Carr",
-         spec="SKU pending. One per toggle rail brake (BL, BR): the clamp runs ALONG the rail, its 24 × 24mm base on the 1½in leg trimmed to a 34mm ledge, 10mm over the rail's top flange; the ¾in leg (trimmed to 16mm) screws to the carriage plate's outboard face (2× M4 flat-head). 2 × 28mm + kerf from 1 ft."),
+         spec="SKU pending — source: 304 stainless 90° angle, 1½ × ¾ × ⅛in (38.1 × 19.05 × 3.175mm), 1 ft. One per toggle rail brake (BL, BR), Sheet F3 View C3: the clamp runs ALONG the rail, its 24 × 24mm base on the 1½in leg trimmed to a 33.8mm ledge, 10mm over the rail's top flange (2× Ø4.5 match-drilled from the clamp base); the ¾in leg trimmed to 16mm, 2× M4 countersunk 6mm from each end, 5mm up, screwed to the carriage plate's rail-side face. 2 × 28mm + kerf from 1 ft."),
     Part("fp-tr-brake-knob", "Star knob DIN 6336, Ø32, M6×1 × 16mm 18-8 stud — TR rail brake", "fasteners-hardware",
          "film", 1, "ea", 3.46, 3.46, "McMaster-Carr", part_no="2907T56", url="https://www.mcmaster.com/2907T56/",
-         spec="TR rail brake (50mm to the ceiling — no toggle clamp or lever fits): knob head Ø32 × ~10mm + hub Ø14 × ~10mm; screws down until its hub bottoms on the 6mm tapped ledge, compressing the disc springs to ≈200 N on the UHMW pad (keeps the Ø19 acetal keeper roller under its contact limit). Top at Z2380, 8mm under the ceiling. (checked 2026-12-13)"),
-    Part("fp-tr-brake-seat", "TR rail-brake seat — 304, 6mm ledge (tapped M6) on a 4mm leg + Ø16 spring cup welded under the ledge", "steel-structural",
-         "film", 1, "ea", 12, 25, "Local fab",
-         spec="SKU pending (fab). Ledge 36 × 30mm at Z2354–2360, leg on the TR carriage plate's outboard face (2× M4 flat-head); cup Ø16 × 15mm open at the bottom holds the disc springs + UHMW pad (pad cut from fp-pad-stock)."),
-    Part("fp-tr-brake-springs", "Disc springs ~Ø12.5 × 6.2mm, stainless — TR brake force limit (≈200 N at the set deflection)", "fasteners-hardware",
-         "film", 1, "pk", 6, 12, "McMaster-Carr",
-         spec="SKU pending. A short stack (~2mm at the stop) sized from the supplier's load chart for ≈200 N at the deflection set by the knob hub bottoming on the ledge."),
+         spec=f"TR rail brake (50mm to the ceiling — no toggle clamp or lever fits): knob head Ø32 × ~10mm + hub Ø14 × ~10mm; screws down until its hub bottoms on the 6mm tapped ledge, compressing the 2 disc springs (fp-tr-brake-springs) to {FP_TR_BRAKE_FORCE} N on the UHMW pad (keeps the Ø19 acetal keeper roller under its contact limit). Top {C_HGT - FP_RAIL_ZC_TOP - FP_RAIL_WEB / 2 - FP_TR_BRAKE_STACK_H - FP_TR_BRAKE_STUD - FP_TR_BRAKE_KNOB_H:g}mm under the ceiling. (checked 2026-12-13)"),
+    Part("fp-tr-brake-seat", "TR rail-brake seat + spring cup + 2 discs — 304 fab (Sheet F3 View C)", "fabrication-labor",
+         "film", 1, "ea", 20, 45, "Local fab",
+         spec=f"Fab, est. — quote pending. SEAT: {FP_TR_BRAKE_LEG_T}mm leg ({FP_TR_BRAKE_STACK_H + FP_TR_BRAKE_STUD + FP_BRAKE_SEAT_DROP:g}mm tall) + {FP_TR_BRAKE_LEDGE_T}mm ledge "
+              f"({FP_TR_BRAKE_STUD_X + FP_TR_BRAKE_LEDGE_OVER:g}mm from the leg back), {FP_TR_BRAKE_SEAT_W}mm wide, 304, welded; ledge tapped M6 through on the stud axis "
+              f"{FP_TR_BRAKE_STUD_X:g}mm from the leg back. CUP: Ø{FP_TR_BRAKE_CUP_OD} 304 bar bored Ø{FP_TR_BRAKE_CUP_BORE:g} +0.1/0 through, "
+              f"fillet-welded under the ledge (bottom {FP_TR_BRAKE_CUP_GAP}mm above the top flange). DISCS: 2× Ø{FP_TR_BRAKE_SPRING_OD} × {FP_TR_BRAKE_DISC_T:g}mm 304 "
+              f"(pressure disc under the springs, thrust disc under the stud tip). The UHMW pad Ø{FP_TR_BRAKE_SPRING_OD} × {XSLIDE_UHMW_T:g}mm comes from fp-pad-stock. "
+              f"Material: 304 offcuts (hanger plate + Ø22 bar end). Leg → TR carriage plate: 2× fp-brake-seat-screw, match-drilled + tapped M4."),
+    Part("fp-tr-brake-springs", "Disc spring DIN 2093 (EN 16983) series C, 18 × 9.2 × 0.45mm, stainless 1.4310 — TR brake force limit", "fasteners-hardware",
+         "film", 1, "pk", 6, 12, "McMaster-Carr", "Lee Spring",
+         spec=f"SKU pending — source to this spec: De 18mm, Di 9.2mm, t 0.45mm, h0 0.6mm (free height l0 1.05mm), series C, no flats, "
+              f"1.4310 / 301 stainless (E 190 GPa); load 111 / 171 / 197 / 206 N at 0.25 / 0.5 / 0.75 / 1.0 h0. {FP_TR_BRAKE_SPRING_N} used, stacked in SERIES "
+              f"(opposed), guided on the OD in the Ø{FP_TR_BRAKE_CUP_BORE:g} cup bore; the knob hub bottoms on the ledge with the stack at "
+              f"{FP_TR_BRAKE_SPRING_H:g}mm = {FP_TR_BRAKE_FORCE} N (0.75 h0 per disc). ±0.3mm stack-up gives 171–206 N (Sheet F3 View C4). "
+              f"Buy the smallest pack (≥2); a spare pair is worth having. Load = Almen–László per EN 16983, matching the DIN 2093 table "
+              f"([fasten.it DIN 2093](https://fasten.it/en/norms/norm/din_2093))."),
     Part("fp-brake-spindle", "M4×0.7 threaded rod, 18-8 SS, 1 ft — lengthened rail-brake spindles (2 × 40mm)", "fasteners-hardware",
          "film", 1, "1 ft rod", 3, 6, "McMaster-Carr",
          spec="SKU pending. The 5128A63's own spindle is too short once the base sits on the seat ledge (its tip only reaches the base plane; the flange is 13mm below). Replace with a 40mm length of M4 rod, reusing the clamp's two nuts and neoprene tip."),
     Part("fp-brake-seat-screw", "M4×0.7 × 10 flat-head (90° countersunk) hex-drive screw, 18-8 SS — seat angle → carriage plate", "fasteners-hardware",
          "film", 1, "pk", 6, 9, "McMaster-Carr",
-         spec="SKU pending. 2 per seat (BL, BR seat angles + the TR seat = 6 used), into M4 tapped holes in the carriage plate's outboard face."),
+         spec="SKU pending — source: M4×0.7 × 10mm flat-head (90° countersunk) hex-drive screw, 18-8 stainless, smallest pack (≥6). 2 per seat (BL, BR seat angles + the TR seat = 6 used): head flush in the seat leg, into M4 tapped holes match-drilled in the carriage plate's rail-side face 5mm above the leg bottom (Sheet F3 View C)."),
     Part("bolt-m4x12", "M4×0.7 × 12 hex bolt, 304 SS — toggle-clamp base mount", "fasteners-hardware",
          "film", 24, "ea", 11.18 / 24, 11.18 / 24, "McMaster-Carr", part_no="91280A134",
          url="https://www.mcmaster.com/91280A134/",

@@ -109,7 +109,7 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [x] Pose table + CLAUDE.md on the image size (2026-12-12).
 - [ ] Pinhole X/Z re-centre on the image (X 375–4509, centre X2442 — unchanged by the 2026-12-13 clearance resize) once the frame is final.
 - [x] BOM: cross-slide bar lengths (4× 510 + 4× 375), hanger plate, spin bushing, collar, locks, 17-4PH stubs.
-- [ ] BOM: add the X/Z carriages, J1 spacer and left-rail bridges as fab parts (drawn on F5/F10).
+- [x] BOM: X/Z carriages (304 bar + machining + J2), J1 spacer machining and the lift-out L-bracket fab added as est. fab lines, quote pending (2026-12-15).
 - [x] J2 designed (2026-12-12): purple way TIG-welded to the Z carriage, F5.
 - [x] Drawing reorg phase 3 (2026-12-12): fab dims only on F sheets; F1 = fab-pack cover; E5 Diagram B = how the corner pivots.
 - [x] BR rail end: flange dropped — rail screwed down to the combined-plate seat (2× M8 flat-head, F2/F11) (2026-12-12).
@@ -123,17 +123,21 @@ the rotating frame cuts both bars from ~9° swing / ~10° tilt. `python3 src/mod
 - [x] Locks C2: 3 rail brakes (BL, BR, TR) + 3 M6 clamping levers (BL X, BL/BR Z); thumb screws + twist locks retired; manual 1.9 updated (2026-12-12). Lever SKU pending.
 - [x] Corner joint → super-swivel rod end 6960T25 + boot + clevis U from 89825K87 tube, all four corners (3D, E5/E6/F1/F6/F7, new F12, BOM, E10) (2026-12-12).
 - [x] Rod-end hardware SKUs firm: bolt 91247A723, locknut 97135A250, jam nut 92053A130, spacer 93441A473 (cut to 3/16in), clevis screw 92125A240, hanger screw 92125A212 (2026-12-13).
-- [ ] TR brake: size the disc springs (≈200 N at the stop) from a supplier chart + fab the 6mm seat/cup (2026-12-13).
+- [x] TR brake: 2× DIN 2093 C 18 × 9.2 × 0.45 stainless in series, 197 N at the stop (171–206 N over ±0.3mm); seat + Ø22/Ø18.4 cup + 304 pressure/thrust discs dimensioned on F3 View C, 3D + B-B to match (2026-12-15). Spring SKU pending.
 - [x] (re-sent in the 2026-12-15 cascades) Next model send (no rush — names only): film-plane-mechanism, lighttrap, walkway, water, overview, construction carry the 'Cam-brake …' → 'Rail-brake toggle clamp …' part rename (2026-12-14); .rb already regenerated.
 - [x] Transport STORAGE for the two removable left rail sections — DONE 2026-12-14: flat on the far walkway grating (X760–2842, two lanes under the film frame's bottom edge), bungeed to the grating (2× 3891T13 across both); manual 4.3.6–7 / 5.5.19–20 / 1.3.26. (~2.08m each, TL + BL): find a place + design the clips/cradle (the manual says "stow clipped to the near wall" — no location or hardware designed yet) (2026-12-13).
 - [x] LEFT rails tool-free lift-out: dowels + 1590A13 latch (near), L bracket + dowels + thumb screw (far); 3D, manual, BOM (2026-12-13).
 - [x] Lift-out 2D: E7, F2 (end details), F9 View D, F10 redrawn (2026-12-13).
 - [x] Re-send the frame-resize + left-rail lift-out cascade — done 2026-12-13 (all 11 models current, pushed to Sketchfab).
 - [ ] Rail-brake seat SKUs pending: 304 angle 1½ × ¾ × ⅛in (1 ft), M4 18-8 threaded rod (1 ft), M4×10 flat-heads (2026-12-13).
-- [ ] E5 View A still shows the rail brake schematically (Section A-A/B-B are to the drawing).
+- [x] E5 View A rail brake on the 3D/F3 geometry: spindle 11mm past the skate center (was drawn 44), seat-leg M4 screws shown (2026-12-15).
 - [ ] Optional: ask Aurora for a stainless high-misalignment rod end (HXAM is ±20° — too little) to replace the zinc 6960T25.
-- [ ] Also: TR keeper rollers hit the far-saddle rail-fixing bolts at full rack-back; nothing centres the plane
-      (X/Z take-up split indeterminate).
+- [~] Also: TR keeper rollers hit the far-saddle rail-fixing bolts at full rack-back; nothing centres the plane
+      (X/Z take-up split indeterminate). REVIEWED 2026-12-15 (drawn, not fixed): keeper claim FALSE — keepers run under the
+      top flange, 44mm above the flush M8 heads in the bottom flange; the LOAD rollers roll over the far M8 head. Real issue: no
+      rack-back stop — past FP_Y the BR X carriage meets the far corner plate at 3.2mm, TL/BL plates the far-flange M12 nuts
+      at 6.9mm, TR the upstand at 15.1mm. Centering: X indeterminate (±22mm at 0°, ±159mm at ~21°, ±55mm at 28°); Z set
+      by gravity. DECIDE: A hard stop at FP_Y / B move the far M8s out of the roller track / C1 scales or C2 equalizer cord.
 - [x] Rebuild 3D + sheets + BOM; motion check PASS (2026-12-12).
 
 ## 📑 Parts spec-sheet audit + real-dimension impact (2026-11-27)

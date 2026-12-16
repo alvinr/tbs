@@ -46,8 +46,8 @@ bamboo floor, corner castings, corner posts, structural corrugation ribs.*
 
 | Parameter | Value | Constant |
 |-----------|-------|----------|
-| Pinhole X position (long axis) | <!-- BEGIN cdm:PH_X -->2,454<!-- END cdm:PH_X -->mm | `PH_X` |
-| Pinhole center height | <!-- BEGIN cdm:PH_H -->1,194<!-- END cdm:PH_H -->mm | `PH_H` |
+| Pinhole X position (long axis) | <!-- BEGIN cdm:PH_X -->2,442<!-- END cdm:PH_X -->mm | `PH_X` |
+| Pinhole center height | <!-- BEGIN cdm:PH_H -->1253.5<!-- END cdm:PH_H -->mm | `PH_H` |
 | Pinhole diameter | Ø<!-- BEGIN cdm:PH_D -->2.15<!-- END cdm:PH_D -->mm | `PH_D` |
 | f-number | f/<!-- BEGIN fact:f_number -->1041<!-- END fact:f_number --> | `PH_FNO` |
 | Focal length | <!-- BEGIN fact:focal_length_mm -->2,238<!-- END fact:focal_length_mm -->mm | `PH_F` (= `C_WID`) |
@@ -99,7 +99,7 @@ stretch or twist; single-axis tilt/swing envelope (tilt ±40° / swing ±28°).*
 
 | Parameter | Value | Constant |
 |-----------|-------|----------|
-| Pinhole X (holder centers here) | <!-- BEGIN cdm:PH_X -->2,454<!-- END cdm:PH_X -->mm | `PH_X` |
+| Pinhole X (holder centers here) | <!-- BEGIN cdm:PH_X -->2,442<!-- END cdm:PH_X -->mm | `PH_X` |
 | Front plate Ø | Ø<!-- BEGIN cdm:PDH_PLATE_OD -->180<!-- END cdm:PDH_PLATE_OD --> | `PDH_PLATE_OD` |
 | Standard pinhole Ø | Ø<!-- BEGIN cdm:PH_D -->2.15<!-- END cdm:PH_D --> | `PH_D` (Rayleigh optimum) |
 

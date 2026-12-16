@@ -37,10 +37,10 @@ folded flat whenever the plane tilts or swings, so it places no limit on the swi
 sits left of the cone's left boundary at the shelf's deepest point (Yd 225):
 
     cone_left(225) = PH_X + (FP_X_L − PH_X) × 225 / FP_Y
-                   = 2,454 + (260 − 2,454) × 225 / 2,262
-                   = 2,454 − 218 = 2,236 mm
+                   = 2,442 + (260 − 2,442) × 225 / 2,262
+                   = 2,442 − 217 = 2,225 mm
 
-The shelf right edge (X 1,780) is **456 mm** left of the cone, so it cannot vignette at any
+The shelf right edge (X 1,780) is **445 mm** left of the cone, so it cannot vignette at any
 film-plane position.
 
 ### 2.2 Spatial Constraints
@@ -52,7 +52,7 @@ film-plane position.
 | Work surface height | 935 mm above the 140 mm walkway deck |
 | Walkway (widened) | <!-- BEGIN fact:walkway_near_wide_w_mm -->500<!-- END fact:walkway_near_wide_w_mm --> mm deep — ~275 mm pass when deployed, full clear when stowed |
 | Evap cooler (stow) | Slides under the deployed shelf |
-| Optical cone | 456 mm clear |
+| Optical cone | 445 mm clear |
 
 ---
 

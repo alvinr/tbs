@@ -36,6 +36,12 @@ film_plane_max_tilt:
     - '[Ff]ilm plane max tilt\s*\|\s*±(\d+(?:\.\d+)?)°'
     - 'tilt angle[s]?\s*up to\s*±(\d+(?:\.\d+)?)°'
 
+# INJECTION-ONLY — TR rail-brake pad load at the knob's stop (disc-spring stack, Sheet F3 View C4).
+fp_tr_brake_force:
+  constant: FP_TR_BRAKE_FORCE
+  unit: N
+  owner: film-plane-mechanism-report.md
+
 film_plane_max_swing:
   constant: MAX_SWING_DEG
   unit: deg

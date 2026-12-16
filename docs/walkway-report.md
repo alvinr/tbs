@@ -115,7 +115,7 @@ grating on both sides of it.
 
 **Sheet 9 — Detail F: Near-Walkway Bump-Out (pinhole wall, plan).** The 500mm-deep standing
 band over X<!-- BEGIN fact:walkway_near_wide_x_l_mm -->1,265<!-- END fact:walkway_near_wide_x_l_mm -->–<!-- BEGIN fact:walkway_near_wide_x_r_mm -->3,093<!-- END fact:walkway_near_wide_x_r_mm -->, its 5 widened wall-cantilever brackets on the ribs (the two end ones are the
-transition brackets), and the spray-bar pole slit at the pinhole (X2,454) — the
+transition brackets), and the spray-bar pole slit beside the pinhole (X2,454) — the
 pinhole-side counterpart to the left drum-exit punch-out (Sheet 5).
 
 ![TBS-001 Walkway — Sheet 9: Near-Walkway Bump-Out (Pinhole Wall)](assets/walkway-sheet9.png)

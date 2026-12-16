@@ -362,7 +362,7 @@ def tolerances_md():
         ("Bracket arm reach (tip X)", "B", "±2 mm", "grate-edge bearing only"),
         (f"Wall-bolt pattern (±{dx}/±{k.WALKWAY_BRACKET_BOLT_DX_WIDE} X, Z{k.WALKWAY_BRACKET_BOLT_Z_LO}/Z{k.WALKWAY_BRACKET_UPPER_BOLT_Z})", "B", "±0.5 mm", "must align reinf-plate + wall holes"),
         (f"Foot-anchor pattern (X +{k.LEFT_WK_CANT_FOOT_BOLT_DX[0]}/+{k.LEFT_WK_CANT_FOOT_BOLT_DX[1]}, ±{k.LEFT_WK_CANT_FOOT_BOLT_DY} Yd)", "A", "±1 mm", f"M12 in {fmt_dia(k.M12_CLR_D)} holes over the sub-plate's tapped bosses"),
-        (f"Spray-bar slit position (X{int(k.PH_X) if hasattr(k,'PH_X') else 2454})", "C", "±2 mm", "align to the traveling spray bar"),
+        (f"Spray-bar slit position (X{int(k.SPRAY_BAR_SLIT_X)})", "C", "±2 mm", "align to the traveling spray bar"),
         ("Muslin notch / drum-exit punch-out position", "B/C", "±3 mm", "clearance features"),
         ("Combined corner-plate seat Z (walkway beam + film rail)", "A+C", "±1 mm", "shared level interface with the film plane"),
         (f"Arm / rectangle-beam top Z{fmt_num(k.RWK_ARM_TOP)} (soffit Z{fmt_num(k.WALKWAY_BRACKET_ARM_Z0)} sets the spray-bar clearance)", "A", "+2 / −0 mm", "the soffit must NOT drop below the spray-bar clearance"),

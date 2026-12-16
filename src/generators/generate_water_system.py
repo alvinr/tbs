@@ -260,11 +260,11 @@ def draw_sheet1():
     ax1.set_ylim(Z_FOOT, 300)
     ax1.set_aspect("equal")
     ax1.axis("off")
-    ax1.set_facecolor("#F5F5F0")
-    fig1.patch.set_facecolor("#F5F5F0")
+    ax1.set_facecolor("white")
+    fig1.patch.set_facecolor("white")
 
     # ── Title block ───────────────────────────────────────────────────────────────
-    ax1.add_patch(plt.Rectangle((0, Z_FOOT), 450, 300 - Z_FOOT, fc="#F5F5F0", ec=C_FRAME, lw=2))
+    ax1.add_patch(plt.Rectangle((0, Z_FOOT), 450, 300 - Z_FOOT, fc="white", ec=C_FRAME, lw=2))
     title_block(ax1, f"SHEET 1 OF {TOTAL_SHEETS}",
                 drawing_title="WATER SYSTEM",
                 subtitle="System flow schematic (P&ID) — closed recycle loop",
@@ -622,8 +622,8 @@ def draw_sheet1():
 
 def draw_sheet2():
     fig2, ax2 = plt.subplots(1, 1, figsize=(18, 12))
-    fig2.patch.set_facecolor("#F5F5F0")
-    ax2.set_facecolor("#F5F5F0")
+    fig2.patch.set_facecolor("white")
+    ax2.set_facecolor("white")
     ax2.axis("off")
 
     # ── Title block ───────────────────────────────────────────────────────────────
@@ -765,8 +765,8 @@ def draw_sheet2():
 
 def draw_sheet3():
     fig3, ax3 = plt.subplots(1, 1, figsize=(18, 12))
-    fig3.patch.set_facecolor("#F5F5F0")
-    ax3.set_facecolor("#F5F5F0")
+    fig3.patch.set_facecolor("white")
+    ax3.set_facecolor("white")
     ax3.axis("off")
 
     # ── Title block ───────────────────────────────────────────────────────────────
@@ -985,14 +985,14 @@ def draw_sheet3():
 
 def draw_sheet4():
     fig4 = plt.figure(figsize=(20, 12))
-    fig4.patch.set_facecolor("#F5F5F0")
+    fig4.patch.set_facecolor("white")
     gs4 = GridSpec(2, 2, figure=fig4, width_ratios=[1, 1.2], height_ratios=[1.4, 1],
                    hspace=0.08, wspace=0.05)
     ax4a = fig4.add_subplot(gs4[0, 0])   # Detail A — top left
     ax4c = fig4.add_subplot(gs4[1, 0])   # Plan view — bottom left
     ax4b = fig4.add_subplot(gs4[:, 1])   # Section A-A — full right column
     for axx in (ax4a, ax4b, ax4c):
-        axx.set_facecolor("#F5F5F0")
+        axx.set_facecolor("white")
         axx.axis("off")
         axx.set_aspect("equal")
 

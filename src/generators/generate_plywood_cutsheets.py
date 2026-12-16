@@ -38,7 +38,7 @@ from tbs_drawing import draw_notes, leader, fmt_num, fmt_dia   # noqa: E402
 from tbs_title_block import title_block                        # noqa: E402
 
 TOTAL_SHEETS = 2
-C_BG = "#FAFAFA"
+C_BG = "white"
 C_STOCK = "#F0E9D8"      # stock-sheet ground
 C_STUB = "#C7B48A"       # fixed piece (e.g. the apron base), distinguished from a removable pull-out strip
 C_CUT = "#B0202A"        # guillotine saw-cut line (dashed red)

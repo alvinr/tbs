@@ -30,7 +30,7 @@ from tbs_title_block import title_block
 import generate_corridor_water_panel as cp
 
 TOTAL_SHEETS = 2
-C_BG = "#FAFAFA"
+C_BG = "white"
 
 # palette (C_OUT/C_DIM from tbs_constants)
 C_STEEL_D = "#6C6E76"

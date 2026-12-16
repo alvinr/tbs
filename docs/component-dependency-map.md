@@ -343,7 +343,7 @@ Equipment in the IBC corridor is shadow-free.*
 *Components: Ø89×8mm CHS pivot post on a thrust collar + top/bottom hub bearings (51118 thrust +
 2× Ø90 journal), 170×140×20 floor/roof mount plates (floor plate on the left floor-anchor sub-plate),
 drum support cage (2×2×0.120in steel SHS), top + bottom wall stays + 4-bolt wall anchor
-plates, 4× drop-in rail saddles + tapered dowels (for the removable left film rails).*
+plates.*
 
 *Reports: [Hinged Light-Trap Panel](hinged-panel-report.md) §5/§8 swing-pivot row (rotating transport system + locking wall stays, swing-pivot hardware); [Equipment Layout](equipment-layout-report.md) §2.1/§4 (left-zone panel placement + transport-mode positions).*
 

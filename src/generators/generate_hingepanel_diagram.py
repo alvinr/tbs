@@ -165,7 +165,7 @@ def sheet1():
             ha="center", va="top", fontweight="bold", **FONT, zorder=15, alpha=0.7)
     # Step dimension
     draw_dim_h(ax, STEP_YD_L, STEP_YD_R, -210,
-          f"{fmt_mm(STEP_YD_R - STEP_YD_L)} CENTER ZONE (DRUM {fmt_dia(DRUM_D)} + 50mm CLEARANCE EACH SIDE)", offset=20, fs=7, font=FONT)
+          f"{fmt_mm(STEP_YD_R - STEP_YD_L)} CENTER ZONE ({fmt_dia(DRUM_D)} DRUM HOUSING + ITS CAGE)", offset=20, fs=7, font=FONT)
     # ── Swing split: fixed-left / swinging / fixed-far + the vertical CUT lines ──
     # The fixed strips are bolted to the door FRAME (hatched); the swinging panel butts them
     # at the cut lines. Cut lines drawn bold and on top so they read at both panel edges.
@@ -2008,15 +2008,16 @@ def _frame_ga(mirror=False):
     rows = [
         "MEMBER SCHEDULE",
         f"(2×2×0.120in / {fmt_mm(RHS)} A500 SHS)",
-        f" Stile Yd{fmt_num(yL)} ...... 1 × {fmt_mm(L_vert)}",
-        f" Pivot vert Yd{fmt_num(yR)} 1 × {fmt_mm(L_vert)}",
+        f" Stile Yd{fmt_num(yL)} ...... 1 × {round(L_vert)}mm",
+        f" Pivot vert Yd{fmt_num(yR)} 1 × {round(L_vert)}mm",
 
-        f" Center jambs ..... 2 × {fmt_mm(L_jamb)}",
-        f" Corner btm rails . {fmt_mm(L_nr)} + {fmt_mm(L_fr)}",
-        f" Corner top beams . {fmt_mm(L_nr)} + {fmt_mm(L_fr)}",
+        f" Center jambs ..... 2 × {round(L_jamb)}mm",
+        f" Corner btm rails . {round(L_nr)} + {round(L_fr)}mm",
+        f" Corner top beams . {round(L_nr)} + {round(L_fr)}mm",
         f" Total 2×2 ≈ {total / 1000:.1f} m",
-        f" Top rail 2×1 edge 1 × {fmt_mm(L_top)}",
+        f" Top rail 2×1 edge 1 × {round(L_top)}mm",
         " (header + sill = cage rails)",
+        " Cut lengths ±0.5mm, square ends",
     ]
     if not mirror:   # the schedule lives on Sheet 8; the exterior mirror (Sheet 9) omits it (avoids the reversed-axis overflow)
         draw_notes(ax, rows, -650, 1560, spacing=25, fs=6.8, title_fs=7.4,
@@ -2025,8 +2026,8 @@ def _frame_ga(mirror=False):
 
     draw_dim_h(ax, yL, yR, -150, f"{fmt_mm(yR - yL)} SWINGING FRAME (Yd{fmt_num(yL)}–{fmt_num(yR)})", offset=20, fs=7, font=FONT)
     # horizontal component chain (near strip · corner · center frame · corner · far strip) — top row, above the cage dim
-    for x0, x1, t in ((0, yL, fmt_mm(yL)), (yL, jL, f"{fmt_mm(jL - yL)} corner"), (jL, jR + RHS, f"{fmt_mm(jR + RHS - jL)} center frame"),
-                      (jR + RHS, yR, f"{fmt_mm(yR - jR - RHS)} corner"), (yR, PW, fmt_mm(PW - yR))):
+    for x0, x1, t in ((0, yL, f"{round(yL)}mm"), (yL, jL, f"{round(jL - yL)}mm corner"), (jL, jR + RHS, f"{round(jR + RHS - jL)}mm center frame"),
+                      (jR + RHS, yR, f"{round(yR - jR - RHS)}mm corner"), (yR, PW, f"{round(PW - yR)}mm")):
         draw_dim_h(ax, x0, x1, PH + 135, t, offset=16, fs=6, font=FONT)
     draw_dim_h(ax, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, PH + 45, f"{fmt_mm(DRUM_CAGE_YD_R - DRUM_CAGE_YD_L)} drum cage", offset=16, fs=6, font=FONT)
     # vertical chains on the right: floor · cage · cage top → panel top → ceiling (inner); corner gap + stile (outer)

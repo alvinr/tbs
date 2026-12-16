@@ -778,6 +778,10 @@ def is_grip_bolt(name):
 # entry = (bolt-name substring, member substring | None, kind, reason).  member=None matches any member
 # (FLOATING/PROJECT have no gripped member).  Triaged 2026-10-22 against the live overview model.
 _SANCTIONED_BOLT = [
+    ("Cheek Wing Bolt", "Cheek Wing Nyloc", "EDGE",
+     "the bolt threads through its own nyloc nut — the nut is not a member plate"),
+    ("Cheek Through-Bolt", "Crush Tube", "EDGE",
+     "the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge"),
     ("X-way stop set screw", None, "FLOATING",
      "M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set"),
     ("Seat thumb screw", None, "FLOATING",

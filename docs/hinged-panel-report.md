@@ -132,7 +132,7 @@ is slightly lower than the whole-panel figure carried in the
 |  | Pivot collar / hub | clamps to leaf | 5.0 |
 | | **H subtotal** | | **13.0** |
 | | **MOVABLE TOTAL (carried-rotating)** | | **≈274** |
-| | *+ transport-only locks (stays + 4 saddles)* | engaged only when swung | +10 |
+| | *+ transport-only locks (stays + 4 saddles)* | engaged only when swung | +6 |
 
 **By material:** steel 190 kg (69%), HDPE 68 kg (25%), plywood 10 kg (4%), aluminum 3 kg (1%), EPDM/other 3 kg (1%).
 
@@ -534,9 +534,9 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 |----------|------------|--------------|
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$1,165<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$1,333<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$3,455<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,401<!-- END costing:hp-housing-high --> |
-| Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,228<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$1,548<!-- END costing:hp-swing-high --> |
+| Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,148<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$1,418<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$367<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$554<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,215<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$7,836<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,135<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$7,706<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

@@ -7,7 +7,7 @@ cargo-door hinged panel — TBS-001 rev 10.
 The panel + light-trap drum SWING ~56° about the vertical Ø89 pivot post for
 transport. "Movable" here means everything that rotates about that pivot. The two
 FIXED strips (Yd 0–PANEL_CUT_YD and PIVOT_YD–C_WID) and the FIXED pivot post are
-EXCLUDED; transport-only lock hardware (wall stays, rail saddles) is reported
+EXCLUDED; transport-only lock hardware (wall stays) is reported
 separately because it is engaged only when the leaf is swung in.
 
 This is the companion analysis to generate_weight_analysis.py (which carries the
@@ -154,7 +154,7 @@ def _material_of(item):
     return "Steel"
 
 
-LOCKS = [("Top + bottom wall stays", 6.0), ("Drop-in rail saddles (4)", 4.0)]
+LOCKS = [("Top + bottom wall stays", 6.0)]
 
 
 def summary(rows):

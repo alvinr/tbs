@@ -968,21 +968,6 @@ def _rail_clamp_bar(ys, z):
     return ruby_box("Rail clamp bar (removable)", 133, ys + 22, z + 40, 74, 36, 14, color="#7A7A82")
 
 
-def _rail_saddle(ys, z):
-    """Drop-in U-saddle CRADLE for a removable 40×40 rail end: shelf + X-side cheeks +
-    tapered locating dowel (to the film datum). STAYS put — the rail + its clamp bar (the
-    lift-out) come out for transport (see liftout_film_rail() / _rail_clamp_bar())."""
-    c, cdowel = C_STEEL, "#9A9AA2"
-    return '\n'.join([
-        ruby_box("Rail saddle shelf", 133, ys, z - 14, 74, 80, 14, color=c),
-        ruby_box("Rail saddle cheek -X", 133, ys, z, 12, 80, 44, color=c),
-        ruby_box("Rail saddle cheek +X", 195, ys, z, 12, 80, 44, color=c),
-        ruby_cylinder("Rail locating dowel (taper)", 170, ys + 40, z - 14, 5, 22, color=cdowel, axis="z"),
-    ])
-
-
-
-
 def door_leaf_local(side):
     """One ghosted ISO cargo-door leaf in LOCAL coords, origin at its vertical
     hinge. side 'near' (extends +Yd from the Yd=0 corner) or 'far' (extends -Yd

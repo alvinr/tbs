@@ -861,52 +861,79 @@ LT_BRG_W     = 25    # SKF 6215-2RS1 width B (mm)
 LT_RETAINER_OD = 90   # upper end-retainer plate Ø (mm) — bolted to the shaft end, clamps the inner race
 LT_RETAINER_T  = 4    # end-retainer plate thickness (mm)
 LT_TOPRING_SHOULDER_D = 122   # upper ring LOCATED seat: bore steps Ø130 → Ø122 (drum side) — the outer-race shoulder
-# Bearing-seat stack (light-trap Sheets 5–6, mm from the bearing CENTER; + = toward the axle beam).
-LT_HUB_RING_BELOW    = 18   # ring/collar drum-side face below the bearing center
-LT_HUB_RING_ABOVE_UP = 27   # upper ring beam-side face — the pocket above the bearing holds the end-retainer
-LT_HUB_RING_ABOVE_LO = 20   # lower collar beam-side face
-LT_TOPRING_H = LT_HUB_RING_BELOW + LT_HUB_RING_ABOVE_UP   # 45 — upper Al ring height
-LT_COLLAR_H  = LT_HUB_RING_BELOW + LT_HUB_RING_ABOVE_LO   # 38 — lower steel collar height
-# Stub shaft + FLANGE — ONE PART, turned integral from a single bar (no weld: the Ø75 h6 bearing seat
-# stays true, and the Ø116 flange is small enough to turn from stock). Bolted to the cap; the flange
-# NESTS in the ring/collar bore (inside the Ø122 shoulder) close under the bearing.
-LT_STUB_BAR_D      = 127    # 5in 1045 round bar (Ø116 flange + ~5.5mm/side clean-up; 1045 for a hard, true h6 seat)
 LT_BRG_CHAMFER_R   = 1.5    # SKF 6215 inner-ring chamfer r1,2 min (0.0591in, eng-specs datasheet)
+LT_CIRCLIP_GROOVE_W = 2.65  # DIN 471 Ø75 shaft groove width (90154A895: Ø72.0 × 2.65)
+LT_CIRCLIP_LAND     = 2.0   # shaft land beyond a circlip groove
+LT_DIN472_GROOVE_W  = 4.15  # DIN 472 Ø130 bore groove width (98455A170: Ø134.0 × 4.15)
+LT_DIN472_GROOVE_D  = (134.0 - 130) / 2   # 2.0 — bore groove depth (Ø134 groove in the Ø130 seat)
+LT_RING_LAND        = 2 * LT_DIN472_GROOVE_D   # 4.0 — ring land beyond the DIN 472 groove (≥ 2× groove depth)
+LT_HUB_RUN_GAP      = 5     # rotating part (flange / cap / shaft circlip) → fixed ring/collar/plate running gap
+# Bearing-seat stack (light-trap Sheets 5–6, mm from the bearing CENTER; + = toward the axle beam).
+# UPPER ring: drum-side shoulder (located outer race) + beam-side DIN 472 groove and its land — no pocket:
+# the end-retainer rises into the mount plate's centre hole instead. LOWER collar: ends flush with the
+# bearing's drum face (lip trimmed); its beam side leaves the shaft circlip a full running gap to the plate.
+LT_HUB_RING_BELOW    = 18   # upper ring drum-side face below the bearing center (Ø122 shoulder lip)
+LT_HUB_RING_ABOVE_UP = LT_BRG_W / 2 + LT_DIN472_GROOVE_W + LT_RING_LAND   # 20.65 — upper ring beam-side face
+assert LT_RING_LAND >= 2 * LT_DIN472_GROOVE_D
+LT_HUB_RING_BELOW_LO = LT_BRG_W / 2                                        # 12.5 — collar ends at the bearing face
+LT_HUB_RING_ABOVE_LO = LT_BRG_W / 2 + LT_CIRCLIP_GROOVE_W + LT_HUB_RUN_GAP  # 20.15 — collar beam-side face
+LT_TOPRING_H = LT_HUB_RING_BELOW + LT_HUB_RING_ABOVE_UP      # 38.65 — upper Al ring height
+LT_COLLAR_H  = LT_HUB_RING_BELOW_LO + LT_HUB_RING_ABOVE_LO   # 32.65 — lower steel collar height
+# UPPER stub + FLANGE — ONE PART, turned integral from a single bar (no weld: the Ø75 h6 bearing seat
+# stays true, and the Ø116 flange is small enough to turn from stock). Bolted to the cap; the flange
+# NESTS in the ring bore (inside the Ø122 shoulder) close under the bearing.
+LT_STUB_BAR_D      = 127    # 5in 1045 round bar (Ø116 flange + ~5.5mm/side clean-up; 1045 for a hard, true h6 seat)
 LT_STUB_FILLET_R   = 1.0    # stub → flange shoulder fillet, under the bearing chamfer so the race can't ride it
 assert LT_STUB_FILLET_R < LT_BRG_CHAMFER_R
-LT_CIRCLIP_GROOVE_W = 2.65  # DIN 471 Ø75 groove width (90154A895: Ø72.0 × 2.65)
-LT_CIRCLIP_LAND     = 2.0   # shaft land beyond a circlip groove
 LT_STUB_FLANGE_CLR = 3      # flange OD → shoulder bore, radial (mm)
 LT_STUB_FLANGE_OD  = LT_TOPRING_SHOULDER_D - 2 * LT_STUB_FLANGE_CLR   # 116
 LT_STUB_FLANGE_T   = 15     # stub flange thickness (mm), integral with the stub
-LT_HUB_RUN_GAP     = 5      # flange face → bearing face running gap (rotating flange vs the fixed ring/collar)
 LT_STUB_FLANGE_BOLT_N = 6   # cap → flange M8 CSK, tapped into the flange (no nut)
 LT_STUB_FLANGE_BOLT_D = 8
 LT_STUB_FLANGE_PCD = (LT_BRG_BORE + LT_STUB_FLANGE_OD) / 2   # 95.5 — centered in the flange annulus
 LT_STUB_FLANGE_LIG = min(LT_STUB_FLANGE_PCD / 2 - LT_BRG_BORE / 2, LT_STUB_FLANGE_OD / 2 - LT_STUB_FLANGE_PCD / 2) - LT_STUB_FLANGE_BOLT_D / 2   # 6.25
 assert LT_STUB_FLANGE_LIG >= 4, LT_STUB_FLANGE_LIG
-# Hub stacks → drum Z (derived from the cage). Upper: beam → plate → ring (bearing center 27 below its
-# face) → bearing → 5mm gap → flange → cap. Lower mirrors it with the 38mm collar.
-LT_UBRG_ZC   = LT_TBEAM_Z0 - LT_BRG_PLATE_T - LT_HUB_RING_ABOVE_UP   # 2145 — upper bearing center
-LT_LBRG_ZC   = LT_BBEAM_Z1 + LT_BRG_PLATE_T + LT_HUB_RING_ABOVE_LO   # 212 — lower bearing center
-LT_HUB_CAP_DZ = LT_BRG_W / 2 + LT_HUB_RUN_GAP + LT_STUB_FLANGE_T     # 32.5 — bearing center → cap face
-DRUM_H_LT     = LT_UBRG_ZC - LT_HUB_CAP_DZ    # 2112.5 — drum CAP-TOP Z (top-cap top face)
-LT_DRUM_Z_BOT = LT_LBRG_ZC + LT_HUB_CAP_DZ    # 244.5 — drum BOTTOM Z (bottom-cap underside = drum sill)
+# LOWER stub — a plain Ø75 1045 turned shaft, NO flange (radial load only: the drum hangs from the upper
+# hub). Its end face carries a SPIGOT into a bore in the bottom cap and 4× M8 CSK, driven through the
+# cap, into tapped holes in that face. Inner race: DIN 471 circlips both sides.
+LT_LSTUB_SPIGOT_D = 30      # spigot Ø (h7) into a Ø30 H7 blind bore in the 8mm bottom cap
+LT_LSTUB_SPIGOT_L = 5       # spigot length (bore depth 5.5 in the 8mm cap)
+LT_LSTUB_BOLT_N   = 4
+LT_LSTUB_PCD      = (LT_LSTUB_SPIGOT_D + LT_BRG_BORE) / 2     # 52.5 — centered in the end-face annulus
+LT_LSTUB_LIG      = min(LT_LSTUB_PCD / 2 - LT_LSTUB_SPIGOT_D / 2, LT_BRG_BORE / 2 - LT_LSTUB_PCD / 2) - LT_STUB_FLANGE_BOLT_D / 2   # 7.25
+assert LT_LSTUB_LIG >= 4, LT_LSTUB_LIG
+# UPPER mount plate becomes a RING: the rotating end-retainer + its M10 CSK head rise into the centre hole.
+LT_BRG_PLATE_BORE_UP = 100  # Ø100 — 5mm radial running clearance round the rotating Ø90 retainer; well inside the Ø130 ring seat
+LT_BRG_PLATE_BORE_LO = 80   # lower plate's clearance bore (the plain stub end sits over it)
+LT_RETAINER_SCREW_K  = 5.5  # ISO 10642 M10 flat-head height — stands 1.5 proud of the 4mm retainer
+assert LT_RETAINER_OD < LT_BRG_PLATE_BORE_UP < 130
+# Plate → beam fillet welds run along both beam edges; the Ø100 hole interrupts each over its chord.
+LT_BRG_PLATE_WELD_L = 2 * (2 * math.sqrt((LT_BRG_PLATE_OD / 2) ** 2 - (LT_AXLE_BEAM_W / 2) ** 2)
+                           - 2 * math.sqrt((LT_BRG_PLATE_BORE_UP / 2) ** 2 - (LT_AXLE_BEAM_W / 2) ** 2))   # 296 — remaining weld, both edges
+# Hub stacks → drum Z (derived from the cage). Upper: beam → plate → ring → bearing → 5mm gap → flange →
+# cap. Lower: beam → plate → collar → bearing → 5mm gap → cap (the stub's shoulder bears on the cap).
+LT_UBRG_ZC   = LT_TBEAM_Z0 - LT_BRG_PLATE_T - LT_HUB_RING_ABOVE_UP   # 2151.35 — upper bearing center
+LT_LBRG_ZC   = LT_BBEAM_Z1 + LT_BRG_PLATE_T + LT_HUB_RING_ABOVE_LO   # 212.15 — lower bearing center
+LT_HUB_CAP_DZ    = LT_BRG_W / 2 + LT_HUB_RUN_GAP + LT_STUB_FLANGE_T  # 32.5 — upper bearing center → cap face
+LT_HUB_CAP_DZ_LO = LT_BRG_W / 2 + LT_HUB_RUN_GAP                     # 17.5 — lower bearing center → cap face
+DRUM_H_LT     = LT_UBRG_ZC - LT_HUB_CAP_DZ       # 2118.85 — drum CAP-TOP Z (top-cap top face)
+LT_DRUM_Z_BOT = LT_LBRG_ZC + LT_HUB_CAP_DZ_LO    # 229.65 — drum BOTTOM Z (bottom-cap underside = drum sill)
 LT_BRG_STANDOFF  = LT_STUB_FLANGE_T + LT_HUB_RUN_GAP   # 20 — top cap → upper-bearing bottom
-LT_BEAM_STANDOFF = LT_TBEAM_Z0 - DRUM_H_LT             # 71.5 — top cap → top-beam underside
-LT_BEAM_STANDOFF_BOT = LT_DRUM_Z_BOT - LT_BBEAM_Z1     # 64.5 — bottom cap → bottom-beam top
-LT_LBRG_Z0       = LT_LBRG_ZC - LT_BRG_W / 2           # 199.5 — lower-bearing bottom
+LT_BEAM_STANDOFF = LT_TBEAM_Z0 - DRUM_H_LT             # 65.15 — top cap → top-beam underside
+LT_BEAM_STANDOFF_BOT = LT_DRUM_Z_BOT - LT_BBEAM_Z1     # 49.65 — bottom cap → bottom-beam top
+LT_LBRG_Z0       = LT_LBRG_ZC - LT_BRG_W / 2           # 199.65 — lower-bearing bottom
 LT_COLLAR_Z0     = LT_LBRG_ZC - LT_HUB_RING_ABOVE_LO   # 192 — lower collar bottom (on the mount plate)
-LT_TOPRING_Z0    = LT_UBRG_ZC - LT_HUB_RING_BELOW      # 2127 — upper ring bottom
+LT_TOPRING_Z0    = LT_UBRG_ZC - LT_HUB_RING_BELOW      # 2133.35 — upper ring bottom
 LT_STUB_SHAFT_L  = LT_HUB_RUN_GAP + LT_BRG_W           # 30 — upper stub, flange face → shaft end (flush with the inner race)
-LT_STUB_BOT_L    = LT_HUB_RUN_GAP + LT_BRG_W + LT_CIRCLIP_GROOVE_W + LT_CIRCLIP_LAND   # 34.65 — lower stub, flange face → shaft end (past the beam-side circlip groove; over the plate's Ø80 bore)
-assert LT_HUB_RUN_GAP >= LT_CIRCLIP_GROOVE_W + LT_CIRCLIP_LAND   # the drum-side circlip groove fits in the running gap
-LT_RETAINER_CLR  = LT_HUB_RING_ABOVE_UP - LT_BRG_W / 2 - LT_RETAINER_T   # 10.5 — end-retainer → mount plate (in the ring pocket)
-assert LT_RETAINER_CLR >= 5, LT_RETAINER_CLR
-assert LT_LBRG_ZC - 15 > LT_COLLAR_Z0          # lower stub end clears the mount plate
-LT_DRUM_HEIGHT = DRUM_H_LT - LT_DRUM_Z_BOT                      # 1868 — drum overall: bottom-cap underside → top-cap top
-LT_DRUM_CLEAR_H = LT_DRUM_HEIGHT - LT_CAP_TOP_T - LT_CAP_BOT_T  # 1852 — standing clear height, cap inner face → cap inner face
-LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 72 — operator head → top-cap underside
+LT_STUB_BOT_L    = LT_HUB_RUN_GAP + LT_BRG_W + LT_CIRCLIP_GROOVE_W + LT_CIRCLIP_LAND   # 34.65 — lower stub, cap underside → shaft end (past the beam-side circlip groove; over the plate's Ø80 bore)
+assert LT_HUB_RUN_GAP >= LT_CIRCLIP_GROOVE_W + LT_CIRCLIP_LAND   # each drum-side circlip groove fits in the running gap
+assert LT_DRUM_Z_BOT - (LT_COLLAR_Z0 + LT_COLLAR_H) >= LT_HUB_RUN_GAP - 1e-9                       # rotating cap → collar top
+assert (LT_LBRG_Z0 - LT_CIRCLIP_GROOVE_W) - LT_COLLAR_Z0 >= LT_HUB_RUN_GAP - 1e-9                   # beam-side circlip → plate
+LT_RETAINER_CLR  = LT_TBEAM_Z0 - (LT_UBRG_ZC + LT_BRG_W / 2 + max(LT_RETAINER_T, LT_RETAINER_SCREW_K))   # 14.65 — retainer screw head → top-beam underside (in the plate hole)
+assert LT_RETAINER_CLR >= 3, LT_RETAINER_CLR
+LT_DRUM_HEIGHT = DRUM_H_LT - LT_DRUM_Z_BOT                      # 1889.2 — drum overall: bottom-cap underside → top-cap top
+LT_DRUM_CLEAR_H = LT_DRUM_HEIGHT - LT_CAP_TOP_T - LT_CAP_BOT_T  # 1873.2 — standing clear height, cap inner face → cap inner face
+LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 93.2 — operator head → top-cap underside
 LT_SILL_H      = 80   # housing SILL band height (mm) — closes each opening below the drum
 LT_HEADER_H    = 150  # housing HEADER band height (mm) — closes each opening above the drum
 LT_BEAM_NOTCH_DEG = 4   # half-angle (deg) of the skin-extension notch round each axle beam

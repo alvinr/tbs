@@ -52,8 +52,8 @@ PANEL_FLOOR_GAP = ov.PANEL_FLOOR_GAP          # 217 — center-zone leaf-bottom 
 from tbs_constants import PANEL_FLOOR_GAP_SIDE, FLOOR_PLATE_T
 from tbs_constants import (LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_BRG_BORE, LT_BRG_W, LT_STUB_FLANGE_OD,
                            LT_STUB_FLANGE_T, LT_RETAINER_OD, LT_RETAINER_T, LT_DRUM_Z_BOT, LT_TBEAM_Z0,
-                           LT_UBRG_ZC, LT_TOPRING_Z0, LT_TOPRING_H, LT_COLLAR_Z0, LT_COLLAR_H, LT_HUB_RUN_GAP,
-                           LT_STUB_SHAFT_L, LT_STUB_BOT_L)
+                           LT_UBRG_ZC, LT_TOPRING_Z0, LT_TOPRING_H, LT_COLLAR_Z0, LT_COLLAR_H,
+                           LT_STUB_SHAFT_L, LT_STUB_BOT_L, LT_BRG_PLATE_BORE_UP, LT_BRG_PLATE_BORE_LO)
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T
 from tbs_constants import PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_FAN_BAND_Z   # panel_pivot (Phase 1)
 from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T
@@ -588,21 +588,20 @@ def drum_rotor(cx=0, cy=0):
               (dRo, 0), (dRi, 0), (dRi, dLG), (dRi - dCT, dLG)]
         pts = [(cx + R * cr - sgn * Sc * sr, cy + R * sr + sgn * Sc * cr) for R, Sc in uv]
         parts.append(draw.ruby_prism(f"LT Drum edge channel ({e:.0f}deg)", pts, ZB, H - ZB, color=C_ALUM))
-    # Ø116 steel stub-shaft FLANGE at each cap — TURNED INTEGRAL with the stub (one part, no weld), bolted to the cap (6×M8 CSK), NESTED
-    # in the ring/collar bore with a 5mm running gap to the bearing face (2D Sheets 5/6).
-    FT, FG = LT_STUB_FLANGE_T, LT_HUB_RUN_GAP
+    # Ø116 steel stub-shaft FLANGE on the TOP cap — TURNED INTEGRAL with the upper stub (one part, no weld),
+    # bolted to the cap (6×M8 CSK), NESTED in the ring bore with a 5mm running gap to the bearing (2D Sheets 5/6).
+    FT = LT_STUB_FLANGE_T
     parts.append(ruby_cylinder("LT Drum top stub flange (Ø116)", cx, cy, H, LT_STUB_FLANGE_OD / 2, FT, color=C_STEEL, axis="z"))
-    parts.append(ruby_cylinder("LT Drum bottom stub flange (Ø116)", cx, cy, ZB - FT, LT_STUB_FLANGE_OD / 2, FT, color=C_STEEL, axis="z"))
     # Top stub shaft — Ø75, from the flange up through the upper bearing, faced FLUSH with the inner-race
     # top; the drum HANGS from it via the end-retainer plate.
     parts.append(ruby_cylinder("LT Drum top shaft", cx, cy, H + FT, LT_BRG_BORE / 2, LT_STUB_SHAFT_L,
                                color=C_STEEL, axis="z"))
-    # Bottom stub shaft — SHORT, from the flange down through the lower (floating) bearing, past its
-    # outer circlip; it only locates, carries no hang (2D LOWER hub).
-    parts.append(ruby_cylinder("LT Drum bottom stub", cx, cy, ZB - FT - LT_STUB_BOT_L, LT_BRG_BORE / 2, LT_STUB_BOT_L,
+    # Bottom stub — a plain Ø75 shaft (NO flange): spigoted into the bottom cap + 4× M8 CSK through the cap
+    # into its end face; down through the lower (floating) bearing past its beam-side circlip. Radial only.
+    parts.append(ruby_cylinder("LT Drum bottom stub", cx, cy, ZB - LT_STUB_BOT_L, LT_BRG_BORE / 2, LT_STUB_BOT_L,
                                color=C_STEEL, axis="z"))
     # Ø90×4 END-RETAINER PLATE on the upper shaft end, clamping the inner-race top face; it sits in the
-    # 45mm ring's pocket, clear of the mount plate (LT_RETAINER_CLR).
+    # mount plate's Ø100 centre hole, clear of the top beam (LT_RETAINER_CLR).
     parts.append(ruby_cylinder("LT Drum end-retainer plate (Ø90×4)", cx, cy, H + FT + LT_STUB_SHAFT_L, LT_RETAINER_OD / 2, LT_RETAINER_T, color="#9AA0A8", axis="z"))
     # Interior pull handle on a steel STILE spanning the two caps — the operator's pull load lands
     # in the structural Al caps, NOT the thin HDPE wall. Stile bolted to each cap (2D Sheet 1).
@@ -809,14 +808,16 @@ def drum_frame():
     # TOP hub — the isolated Al bearing RING (Ø240) seats the SKF 6215 + bolts UP (Ø200 CSK circle,
     # clear of the Ø116 flange) to a Ø240 steel MOUNT PLATE welded under the beam; drum hangs (2D Sheet 5/10).
     p.append(ruby_box("Drum top axle beam (50×50 RHS)", DRUM_CX - BW // 2, y0, z_tbeam, BW, y1 - y0, BH, color=c))
-    p.append(ruby_cylinder("Drum top bearing mount plate (Ø240×12)", DRUM_CX, DRUM_CY, z_tbeam - LT_BRG_PLATE_T, PR, LT_BRG_PLATE_T, color=c, axis="z"))
+    p.append(draw.ruby_arc_wall("Drum top bearing mount plate (Ø240×12, Ø100 hole)", DRUM_CX, DRUM_CY, PR, PR - LT_BRG_PLATE_BORE_UP / 2,
+                                LT_BRG_PLATE_T, gap_center_deg=0, gap_deg=0, color=c, z0=z_tbeam - LT_BRG_PLATE_T))
     p.append(draw.ruby_arc_wall("Drum upper bearing ring (Ø240 Al, isolated)", DRUM_CX, DRUM_CY, LT_TOPRING_OD / 2, RTr,
                               LT_TOPRING_H, gap_center_deg=0, gap_deg=0, color=ca, z0=LT_TOPRING_Z0))
     p.append(ruby_cylinder("Drum upper bearing (SKF 6215)", DRUM_CX, DRUM_CY, LT_UBRG_ZC - LT_BRG_W / 2, LT_BRG_OD // 2, LT_BRG_W, color=cb, axis="z"))
     # BOTTOM hub — mirror: the steel bearing COLLAR (Ø240) seats the SKF 6215 + bolts DOWN to a Ø240
     # mount plate on the bottom beam; locates/floats (radial only — no hang) (per 2D LOWER hub).
     p.append(ruby_box("Drum bottom axle beam (50×40 RHS)", DRUM_CX - BW // 2, y0, z_bbeam, BW, y1 - y0, LT_BBEAM_H, color=c))
-    p.append(ruby_cylinder("Drum bottom bearing mount plate (Ø240×12)", DRUM_CX, DRUM_CY, LT_BBEAM_Z1, PR, LT_BRG_PLATE_T, color=c, axis="z"))
+    p.append(draw.ruby_arc_wall("Drum bottom bearing mount plate (Ø240×12, Ø80 bore)", DRUM_CX, DRUM_CY, PR, PR - LT_BRG_PLATE_BORE_LO / 2,
+                                LT_BRG_PLATE_T, gap_center_deg=0, gap_deg=0, color=c, z0=LT_BBEAM_Z1))
     p.append(draw.ruby_arc_wall("Drum lower bearing collar (Ø240 steel)", DRUM_CX, DRUM_CY, LT_COLLAR_OD / 2, RCr,
                               LT_COLLAR_H, gap_center_deg=0, gap_deg=0, color=c, z0=LT_COLLAR_Z0))
     p.append(ruby_cylinder("Drum lower bearing (SKF 6215, floating)", DRUM_CX, DRUM_CY, LT_LBRG_Z0, LT_BRG_OD // 2, LT_BRG_W, color=cb, axis="z"))

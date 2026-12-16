@@ -107,18 +107,18 @@ is slightly lower than the whole-panel figure carried in the
 |  | Center RHS frame | 2×2×0.120in SHS, 11.1m total | 50.8 |
 |  | HDPE center skins (1/8") | 2×1/8" HDPE, Ø800 aperture deducted | 12.2 |
 | | **A subtotal** | | **88.4** |
-| **B · Housing** | HDPE housing shell | Ø800×3/16", two 80° openings | 12.4 |
+| **B · Housing** | HDPE housing shell | Ø800×3/16", two 80° openings | 12.5 |
 |  | Steel flange/hub inserts | bolt inserts, isolation | 6.0 |
-| | **B subtotal** | | **18.4** |
-| **C · Drum** | HDPE C-shell | Ø758×1/8", one 80° opening | 10.5 |
+| | **B subtotal** | | **18.5** |
+| **C · Drum** | HDPE C-shell | Ø758×1/8", one 80° opening | 10.6 |
 |  | Al end caps (2) | Ø749×8mm 6061-T6 (bolted hubs) | 19.0 |
 |  | Rim-angle arcs (2) | 25×25×3 rolled R374, 6061-T6 Al, 280° arc | 1.4 |
 |  | Steel stub shafts (2) | Ø75×30 | 2.1 |
 |  | SKF 6215 bearings (2) | sealed deep-groove | 2.6 |
 |  | HDPE edge stiffeners (2) | ~0.30 kg/m | 1.1 |
 |  | Grab rail + misc | interior pull rail, fasteners | 4.0 |
-| | **C subtotal** | | **40.7** |
-| **D · Bay** | Punch-out bay walls | 1/8" HDPE, 6.33m² (0.89m deep) | 19.1 |
+| | **C subtotal** | | **40.8** |
+| **D · Bay** | Punch-out bay walls | 1/8" HDPE, 6.39m² (0.89m deep) | 19.3 |
 | **E · Cage** | Cage posts + rails + top axle beam | 2×2×0.120in steel SHS, 16.9m | 77.5 |
 |  | Bottom axle beam | 50×40×3 RHS, 0.96m | 3.8 |
 |  | Bearing mount plates (2) | Ø240×12 steel | 8.5 |
@@ -131,12 +131,12 @@ is slightly lower than the whole-panel figure carried in the
 | **H · Pivot (rotating)** | Thrust + journal bearings | carry leaf at pivot | 8.0 |
 |  | Pivot collar / hub | clamps to leaf | 5.0 |
 | | **H subtotal** | | **13.0** |
-| | **MOVABLE TOTAL (carried-rotating)** | | **≈273** |
+| | **MOVABLE TOTAL (carried-rotating)** | | **≈274** |
 | | *+ transport-only locks (stays + 4 saddles)* | engaged only when swung | +10 |
 
 **By material:** steel 190 kg (69%), HDPE 68 kg (25%), plywood 10 kg (4%), aluminum 3 kg (1%), EPDM/other 3 kg (1%).
 
-**Pivot loads.** The movable mass sits 1.16m from the swing axis (mass-weighted plan centroid), so it puts **3.1 kN·m** on the pivot post against the 3.6 kN·m the post is sized for, and **273 kg** on the thrust bearing against its 330 kg design load (§5.5). The hub reacts that moment through its two bushings as a 1.8 kN force pair. With the post held at floor and roof, the floor end sees 1.6 kN shear and 0.23 kN·m, which loads each floor-plate M12 to 1.3 kN (M12 Gr.8.8 proof load 50.6 kN).
+**Pivot loads.** The movable mass sits 1.16m from the swing axis (mass-weighted plan centroid), so it puts **3.1 kN·m** on the pivot post against the 3.6 kN·m the post is sized for, and **274 kg** on the thrust bearing against its 330 kg design load (§5.5). The hub reacts that moment through its two bushings as a 1.8 kN force pair. With the post held at floor and roof, the floor end sees 1.6 kN shear and 0.23 kN·m, which loads each floor-plate M12 to 1.3 kN (M12 Gr.8.8 proof load 50.6 kN).
 <!-- END movable:table -->
 
 All light-lock plastic — skins, drum, bay, housing — is one weld-compatible HDPE.
@@ -207,12 +207,12 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Housing openings | Two, **80° arc each, 180° apart** (full height) — one facing the exterior, one facing the interior/walkway |
 | Rotating drum | 1/8in HDPE C-shell, **Ø<!-- BEGIN fact:lt_drum_od_mm -->758<!-- END fact:lt_drum_od_mm -->mm OD** (~Ø<!-- BEGIN fact:lt_drum_bore_mm -->752<!-- END fact:lt_drum_bore_mm -->mm bore), single **80° opening**, edge-stiffened, rotates inside the housing on a <!-- BEGIN fact:lt_run_gap_mm -->16<!-- END fact:lt_run_gap_mm -->mm running gap |
 | Internal baffles | **None** — light-tightness is by the fixed-housing geometry (openings <90°, 180° apart; §3.5) |
-| Drum/housing height | <!-- BEGIN fact:lt_drum_height_mm -->1,868<!-- END fact:lt_drum_height_mm -->mm drum, bottom-cap underside (244.5mm AFF) to top-cap top (2,112.5mm AFF), derived to fit inside the cage (Z140 bottom, Z2,234 top — 15mm under the leaf top rail); <!-- BEGIN fact:lt_drum_clear_height_mm -->1,852<!-- END fact:lt_drum_clear_height_mm -->mm standing clear height between the cap inner faces |
+| Drum/housing height | <!-- BEGIN fact:lt_drum_height_mm -->1,889<!-- END fact:lt_drum_height_mm -->mm drum, bottom-cap underside (229.65mm AFF) to top-cap top (2,118.85mm AFF), derived to fit inside the cage (Z140 bottom, Z2,234 top — 15mm under the leaf top rail); <!-- BEGIN fact:lt_drum_clear_height_mm -->1,873<!-- END fact:lt_drum_clear_height_mm -->mm standing clear height between the cap inner faces |
 | Mounting | Carried with the panel: the panel bottom rides at the 217mm floor gap and the drum-cage underside clears the walkway posts and tray rim as it swings (§5.3). The operator steps up from the walkway deck into the drum |
 | Weight | §2.4 groups B (fixed housing) and C (rotating drum) |
 | Top cap | 8mm 6061-T6 aluminum disc, bolted stub-shaft hub (Ø116 steel flange, 6×M8 countersunk, nested in the bearing ring 5mm short of the bearing); the HDPE shell laps + SS-rivets + DP8010 to a rolled rim-angle riveted under the cap, and ends flush with the cap face (see Light-Trap Sheet 4) |
-| Bottom cap | 8mm 6061-T6 aluminum disc, matching the top — bolted stub-shaft hub, same lap-and-rivet shell joint |
-| Stub shafts (×2) | Ø75mm steel stub and Ø116 × 15mm flange turned as ONE part from 1045 Ø127 (5in) bar (no weld — the h6 bearing seat stays true; R1 shoulder fillet), the flange bolting to each aluminum cap (nylon-isolated); carry the drum in the upper + lower SKF 6215 bearings. The upper stub carries the hang (bearing sits above the cap on it, below the top axle beam); the lower is a short locating stub |
+| Bottom cap | 8mm 6061-T6 aluminum disc, same lap-and-rivet shell joint as the top; carries the plain lower stub on a Ø30 spigot + 4×M8 countersunk into the stub's end face (no flange). Its flex under an operator (~2mm at center for 1kN, simply supported) is the same with or without a flange |
+| Stub shafts (×2) | UPPER: Ø75mm steel stub and Ø116 × 15mm flange turned as ONE part from 1045 Ø127 (5in) bar (no weld — the h6 bearing seat stays true; R1 shoulder fillet), the flange bolting to the top cap (6×M8). LOWER: a plain Ø75 1045 shaft with no flange — the lower bearing carries radial load only (nylon-isolated); carry the drum in the upper + lower SKF 6215 bearings. The upper stub carries the hang (bearing sits above the cap on it, below the top axle beam); the lower is a short locating stub |
 | Surface treatment | Interior: black-pigmented sheet + flat-black at welds; exterior: UV-stabilized sheet (no primer) |
 
 **Light-Trap Sheet 10 — Combined top-end assembly.** A half-section showing the rotating shell-to-cap joint and the fixed housing-to-frame joint nested at one level, with the upper bearing and the running gap between them.
@@ -404,8 +404,8 @@ cantilever posts** (Z115), which stay bolted during the swing and stand taller t
 processing-tray rim (Z70–81 on the sloped floor). The cage clears the posts by **25mm** and the
 tray rim by at least 59mm (the bottom axle beam uses a shallower section to win 10mm). The cage
 limits (Z140 bottom, Z2,234 top) are the inputs; the drum is derived from them through the two
-hub stacks (Light-Trap Sheet 5), which puts the bottom cap at Z244.5 and leaves <!-- BEGIN fact:lt_drum_clear_height_mm -->1,852<!-- END fact:lt_drum_clear_height_mm -->mm clear between
-the cap inner faces, clearing a <!-- BEGIN fact:lt_operator_height_mm -->1,780<!-- END fact:lt_operator_height_mm -->mm operator by <!-- BEGIN fact:lt_operator_headroom_mm -->72<!-- END fact:lt_operator_headroom_mm -->mm.
+hub stacks (Light-Trap Sheet 5), which puts the bottom cap at Z229.65 and leaves <!-- BEGIN fact:lt_drum_clear_height_mm -->1,873<!-- END fact:lt_drum_clear_height_mm -->mm clear between
+the cap inner faces, clearing a <!-- BEGIN fact:lt_operator_height_mm -->1,780<!-- END fact:lt_operator_height_mm -->mm operator by <!-- BEGIN fact:lt_operator_headroom_mm -->93.2<!-- END fact:lt_operator_headroom_mm -->mm.
 
 **Why the panel bottom is stepped (corner zones at 282mm).** The 217mm gap above is the *center*
 zone, under the drum bay. The near/far **corner zones** of the panel bottom step **up** to **282mm**

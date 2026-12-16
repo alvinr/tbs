@@ -503,6 +503,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Cooler-inlet light-trap baffle box (fabricated) | 1 lot | Local fab | ventilation | pinhole-wall | $30–$60 |
 | Corner gusset 304 SS (clevis mount) — ¼in flat L-plate | 4 ea | Steel service center | film | far-walkway | $100–$160 |
 | Drop-in rail saddles + tapered dowels | 4 ea | Local fab | swing | left | $80–$130 |
+| Drum stubs — upper stub+flange (one turned part) + plain lower stub, 1045 | 2 ea | Steel service center | lightlock | left | $30–$50 |
 | Drum support cage, 2×2×0.120in steel SHS | 1 lot | Local fab | swing | left | $70–$120 |
 | [EMT canopy base plates + ground stakes (×4)](https://www.homedepot.com/p/317889187) (PDB-F-1-4) | 1 4-pack | Local fab | ventilation | pinhole-wall | $16 |
 | [EMT canopy corner pull elbows (×4)](https://www.homedepot.com/p/203776547) (94510) | 4 ea | Local fab | ventilation | pinhole-wall | $47 |
@@ -524,7 +525,6 @@ Where each part lives in the container — the pinhole wall between the left and
 | Steel angle 1×1×3/16in, 192in + 60in — right-walkway grating bearer + plywood mounting brackets | 1 lot | Steel service center | walkway | right | $147 |
 | Steel backing plate 60×205×8mm | 8 ea | Steel service center | ibc-frame | right | $32–$56 |
 | [Steel flat bar 25×3mm — ribbon support cross-brace](https://www.mcmaster.com/6775T373/) (6775T373) | 1 3ft bar | McMaster-Carr | water | pinhole-wall | $18 |
-| Stub shaft + flange — ONE turned part (1045 Ø127 bar) | 2 ea | Steel service center | lightlock | left | $30–$50 |
 | TR rail-brake seat — 304, 6mm ledge (tapped M6) on a 4mm leg + Ø16 spring cup welded under the ledge | 1 ea | Local fab | film | far-walkway | $12–$25 |
 | Transition bearing plate | 2 ea | Local fab | walkway | whole-container | $5–$10 |
 | Walkway-arm CJ crush sleeves | 4 ea | Local fab | ibc-frame | right | $3–$6 |

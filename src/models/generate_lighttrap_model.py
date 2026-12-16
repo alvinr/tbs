@@ -304,7 +304,7 @@ def door_frame(include_seal=True):
         for yc in (FW / 2, C_WID - FW / 2):
             parts.append(ruby_cylinder("Door frame anchor M10", x0 - 6, yc, zc, 6, FD + 6, axis="x", n=8, color="#40444A"))   # head on the frame's inner face, shank OUT into the container steel
     # No bottom brush: the pull-out corner apron closes the floor gap (hingepanel Sheet 16).
-    # TOP BRUSH seal: a 74405T126-type strip brush in an 8813T426 holder screwed UNDER the frame top, full width,
+    # TOP BRUSH seal: a 74405T15 (3in) strip brush in an 8813T426 holder screwed UNDER the frame top, full width,
     # bristles hanging to HP_TOP_BRUSH_DROP below the panel top — a bristle wall across the panel-top gap, just
     # exterior of the panel's EPDM top strip (hingepanel Sheets 3 Detail C, 12 Detail B).
     tz0 = PANEL_Z_TOP - HP_TOP_BRUSH_DROP  # bristle tips

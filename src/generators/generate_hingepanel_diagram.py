@@ -2280,7 +2280,7 @@ def sheet11():
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 12  —  Frame Hardware Attachments (two details)
 #   A — 1619A74 lift-and-turn cam latch on a bridge tab over the fixed left box (plan section).
-#   B — top brush strip: McMaster 74405T126 brush in an 8813T426 Al holder under the frame top,
+#   B — top brush strip: McMaster 74405T15 (3in) brush in an 8813T426 Al holder under the frame top,
 #       screwed to the FIXED door frame.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet12():

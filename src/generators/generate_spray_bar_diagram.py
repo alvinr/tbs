@@ -1197,8 +1197,9 @@ def draw_sheet4():
               ha="center", va="top", fontsize=5, color=C_DIM, **FONT, zorder=20)
 
     # beam, clamp top plate, the +Yd carriage wing (inboard edge = the manifold-end datum)
-    ax_a.add_patch(Rectangle((0, -BEAM_W / 2), X_HI - 10, BEAM_W, fc=C_SS, ec=C_FRAME, lw=1.6, zorder=3))
-    ax_a.plot([X_HI - 10, X_HI - 10], [-BEAM_W / 2 - 4, y_t + r + 4], color=C_FRAME, lw=1.2, ls=(0, (5, 3)), zorder=6)
+    x_break = X_HI - 10                  # break line, just inside the view edge
+    ax_a.add_patch(Rectangle((0, -BEAM_W / 2), x_break, BEAM_W, fc=C_SS, ec=C_FRAME, lw=1.6, zorder=3))
+    ax_a.plot([x_break, x_break], [-BEAM_W / 2 - 4, y_t + r + 4], color=C_FRAME, lw=1.2, ls=(0, (5, 3)), zorder=6)
     ax_a.add_patch(Rectangle((SPRAY_CLAMP_X0, -SPRAY_CLAMP_PLATE_L / 2), SPRAY_CLAMP_PLATE_W, SPRAY_CLAMP_PLATE_L,
                              fc=C_UCLAMP, ec=C_FRAME, lw=0.9, alpha=0.9, zorder=4.8))
     for wsgn in (-1, 1):
@@ -1207,9 +1208,9 @@ def draw_sheet4():
                                  fc=C_ALUM_FILL, ec=C_FRAME, lw=1.0, hatch="///", alpha=0.8, zorder=4.5))
 
     # manifold, fold-back, tail, figure-8 clamp, end jet (under the pipe — hidden)
-    ax_a.add_patch(Rectangle((apex + od, y_p - r), X_HI - 10 - apex - od, od, fc=C_POLY, ec=C_FRAME, lw=0.8,
+    ax_a.add_patch(Rectangle((apex + od, y_p - r), x_break - apex - od, od, fc=C_POLY, ec=C_FRAME, lw=0.8,
                              alpha=0.75, zorder=5))
-    ax_a.add_patch(Rectangle((apex + od, y_p - POLY_ID / 2), X_HI - 10 - apex - od, POLY_ID, fc=C_WATER, ec="none",
+    ax_a.add_patch(Rectangle((apex + od, y_p - POLY_ID / 2), x_break - apex - od, POLY_ID, fc=C_WATER, ec="none",
                              alpha=0.35, zorder=5.1))
     tail_end = apex + SPRAY_MANIFOLD_TAIL
     ax_a.add_patch(Rectangle((apex + od, y_t - r), tail_end - apex - od, od, fc=C_POLY, ec=C_FRAME, lw=0.8,
@@ -2239,8 +2240,9 @@ def draw_sheet9():
                offset=10, fs=6.0, font=FONT, above=False)
     draw_dim_h(ax, sx(0), sx(FIRST), sz(bz_bot - 280), f"{fmt_mm(FIRST)}  (1ST NOZZLE)",
                offset=10, fs=6.3, font=FONT, above=False)
-    ax.plot([sx(FIRST + PITCH), sx(FIRST + PITCH)], [sz(nz - 55), sz(bz_bot - 400)], **WIT)
-    ax.plot([sx(FIRST + 2 * PITCH), sx(FIRST + 2 * PITCH)], [sz(nz - 55), sz(bz_bot - 400)], **WIT)
+    pitch_wit = [sz(nz - 55), sz(bz_bot - 400)]     # nozzle-ring bottom → the pitch dim line
+    ax.plot([sx(FIRST + PITCH), sx(FIRST + PITCH)], pitch_wit, **WIT)
+    ax.plot([sx(FIRST + 2 * PITCH), sx(FIRST + 2 * PITCH)], pitch_wit, **WIT)
     draw_dim_h(ax, sx(FIRST + PITCH), sx(FIRST + 2 * PITCH), sz(bz_bot - 380),
                f"{fmt_mm(PITCH)}  (NOZZLE PITCH — TYP, {N} NOZZLES)", offset=10, fs=6.3, font=FONT, above=False)
     draw_dim_h(ax, sx(0), sx(TIES[0]), sz(bz_bot - 540), f"{fmt_mm(TIES[0])}  (1ST TIE)",

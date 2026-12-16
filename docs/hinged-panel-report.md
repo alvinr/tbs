@@ -640,6 +640,9 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 **Sheet 18 — Pivot + Transport-Lock Plates: pivot floor mount plate, transport-stay D-ring, near-wall anchor plate, wall-anchor stay eye**
 ![TBS-001 Hinged Panel — Sheet 18: Pivot + Transport-Lock Plates](assets/hingepanel-sheet18.png)
 
+**Sheet 19 — Fixed door frame: cut list, corner welds, M10 anchor + M8 box-bolt drilling, brush-holder rivnuts**
+![TBS-001 Hinged Panel — Sheet 19: Fixed Door Frame — Cut List + Drilling](assets/hingepanel-sheet19.png)
+
 **Light-Trap Sheet 2 — Housing cut sheet.**
 
 ![TBS-001 Light-Trap — Sheet 2: Housing Cylinder Cut Sheet](assets/lighttrap-sheet2.png)

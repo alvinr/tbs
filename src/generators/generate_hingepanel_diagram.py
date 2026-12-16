@@ -55,6 +55,8 @@ from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_HEADER
 from tbs_constants import (DIAGRAM_DPI, FONT, BG,
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WOOD, C_PLASTIC)
 
+HP_SHEETS = 19                     # sheets in the hinged-panel set
+
 # ── Palette (white engineering) ───────────────────────────────────────────────
 C_HOLLOW  = "#EEEEE8"  # framed hollow core between the HDPE skins
 C_LIGHT = "#FFE0A0"   # light-path indication (amber)
@@ -371,7 +373,7 @@ def sheet1():
             color=C_CL, fontsize=6.5, ha="center", va="bottom", **FONT, alpha=0.8, zorder=15)
 
     # ── Title block ───────────────────────────────────────────────────────────
-    title_block(ax, "SHEET 1 OF 18",
+    title_block(ax, f"SHEET 1 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="FRONT ELEVATION — EXTERIOR VIEW",
                 scale_note="SCALE 1:20",
@@ -829,7 +831,7 @@ def sheet2():
     ], X_LO + 20, (Y_LO + Y_TOP_DIMS) / 2 + 160, title="MATERIALS", fs=6, col_w=420)
 
     # ── Title block ────────────────────────────────────────────────────────────
-    title_block(ax, "SHEET 2 OF 18",
+    title_block(ax, f"SHEET 2 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle=f"PLAN CROSS-SECTION (SECTION A-A AT H={SECTION_AA_Z}mm) — HOUSED REVOLVING DOOR (HOUSING + C-SHELL DRUM, NO FINS)",
                 scale_note="EQUAL ASPECT  \u00b7  SCALE 1:20 (APPROX)  \u00b7  ALL DIMS IN mm",
@@ -1334,7 +1336,7 @@ def sheet3():
     leader(ax, (DDX(20), DDY(30)), (DDX(70), DDY(35)), "SWINGING panel edge\n(joint opens as it swings)", col=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
 
     # ── Title block (portrait sheet — taller box, smaller fonts, clipped) ──────
-    title_block(ax, "SHEET 3 OF 18",
+    title_block(ax, f"SHEET 3 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="DRUM ELEVATION — SECTION A-A: VERTICAL DRUM, WALKING HEIGHT",
                 scale_note="EQUAL ASPECT  \u00b7  SCALE 1:20 (APPROX)  \u00b7  ALL DIMS IN mm",
@@ -1455,7 +1457,7 @@ def sheet4():
     # panel's near-end (which sweeps to ~X1824/Yd964) — rule 35: never sit text on geometry.
     draw_notes(ax, notes, 1425, 2500, spacing=34, fs=6.5, width=985, font=FONT)
 
-    title_block(ax, "SHEET 4 OF 18",
+    title_block(ax, f"SHEET 4 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="ROTATING TRANSPORT + SWING CLEARANCE vs FILM-PLANE LEFT MECHANISM (PLAN)",
                 scale_note="PLAN VIEW · NOT TO SCALE · ALL DIMS IN mm",
@@ -1532,7 +1534,7 @@ def sheet5():
        color=C_OUT, title_color=C_OUT, width=232, wrap=80,
        border_color=C_DIM, font=FONT)
 
-    title_block(ax, "SHEET 5 OF 18", drawing_title="HINGED LIGHT-TRAP PANEL",
+    title_block(ax, f"SHEET 5 OF {HP_SHEETS}", drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="INTERIOR PULL HANDLE — MOUNTING DETAIL (HORIZONTAL SECTION)",
                 scale_note="DRAWN TO SCALE (isotropic ~1:1) · 50mm BAR · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045, scale=0.75)
@@ -1684,7 +1686,7 @@ def sheet6():
     ax.set_xlim(-260, xW2 + BAY_D + 260)
     ax.set_ylim(yB - 320, yA + H_PANEL + 300)
 
-    title_block(ax, "SHEET 6 OF 18",
+    title_block(ax, f"SHEET 6 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="HDPE SURROUND — FLAT-PATTERN CUT SHEETS (6 PIECES)",
                 scale_note="DRAWN TO SCALE (isotropic) · SCALE OFF THE 500mm BAR · ALL DIMS IN mm",
@@ -1870,7 +1872,7 @@ def sheet7():
        color=C_OUT, title_color=C_OUT, width=180, wrap=88,
        border_color=C_DIM, font=FONT)
 
-    title_block(ax, "SHEET 7 OF 18",
+    title_block(ax, f"SHEET 7 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="HDPE SURROUND — HOUSING JOIN & FRAME RIVET DETAILS",
                 scale_note="ENLARGED SECTIONS · THICKNESS EXAGGERATED · ALL DIMS IN mm",
@@ -2052,7 +2054,7 @@ def _frame_ga(mirror=False):
     ax.text(PW / 2, PH + 295, f"STEEL FRAME — GENERAL ARRANGEMENT ({_view})",
             ha="center", fontsize=11, fontweight="bold", color=C_OUT, **FONT)
 
-    title_block(ax, "SHEET 9 OF 18" if mirror else "SHEET 8 OF 18",
+    title_block(ax, f"SHEET 9 OF {HP_SHEETS}" if mirror else f"SHEET 8 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="STEEL FRAME — GA (EXTERIOR VIEW)" if mirror else "STEEL FRAME — GENERAL ARRANGEMENT + MEMBER SCHEDULE",
                 scale_note=("EXTERIOR ELEVATION (mirror of Sheet 8) · SCALE 1:20 · ALL DIMS IN mm" if mirror
@@ -2162,7 +2164,7 @@ def sheet10():
     ax.text(280, HGT + 150, "PIVOT-POST ASSEMBLY — SECTION ON THE SWING AXIS",
             ha="center", fontsize=11, fontweight="bold", color=C_OUT, **FONT)
 
-    title_block(ax, "SHEET 10 OF 18",
+    title_block(ax, f"SHEET 10 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="PIVOT-POST ASSEMBLY — SECTION (floor plate: Sheet 18)",
                 scale_note="SECTION 1:20 · ALL DIMS IN mm",
@@ -2268,7 +2270,7 @@ def sheet11():
     ], -340, -150, spacing=64, fs=6.4, title_fs=7.0, width=1420, wrap=96,
        color=C_OUT, title_color=C_OUT, border_color=C_DIM, font=FONT)
 
-    title_block(ax, "SHEET 11 OF 18",
+    title_block(ax, f"SHEET 11 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="FAN-B SWINGING MOUNT PANEL — FABRICATION (louvre opening, pockets, tee-nuts + frame-tab holes)",
                 scale_note="DRAWN TO SCALE · ALL DIMS IN mm",
@@ -2400,7 +2402,7 @@ def sheet12():
     leader(ax, B(HP_TOP_RAIL_D / 2, PANEL_Z_TOP - BRACE_RHS / 2), (lx, 118), f"leaf top rail (2×1 RHS on edge)\npanel top Z{fmt_num(PANEL_Z_TOP)}", col=C_OUT, fs=6)
     ax.text(Cx + 85, -40, "TOP ONLY — no bottom brush: the pull-out apron closes the bottom (Sheet 16).", ha="center", fontsize=6, color=C_DIM, **FONT)
 
-    title_block(ax, "SHEET 12 OF 18",
+    title_block(ax, f"SHEET 12 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="DOOR-FRAME HARDWARE — CAM LATCH · TOP BRUSH STRIP",
                 scale_note="ENLARGED DETAILS · ALL DIMS IN mm",
@@ -2479,7 +2481,7 @@ def sheet13():
     leader(ax, vB(6, 38), vB(-20, 46), "frame stile\n(to the side)", col=C_OUT, fs=6.0)
     leader(ax, vB(78, 8), vB(96, 6), "18mm ply\n(behind)", col=C_OUT, fs=6.0)
 
-    title_block(ax, "SHEET 13 OF 18",
+    title_block(ax, f"SHEET 13 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="PLYWOOD → FRAME ATTACHMENT — WELDED TAB + CAPTIVE TEE-NUT",
                 scale_note="SECTIONS TO SCALE (≈1:1) · ALL DIMS IN mm",
@@ -2564,7 +2566,7 @@ def sheet14():
         "post. No bolts pass through the closed stile; all-welded steel.",
         ], ox - 40 * s, oy - 130 * s, spacing=40, fs=6.0, width=800, font=FONT)
 
-    title_block(ax, "SHEET 14 OF 18",
+    title_block(ax, f"SHEET 14 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="FRAME → PIVOT-POST CONNECTION (hub hinge bracket)",
                 scale_note="ELEVATION + ENLARGED DETAIL · ALL DIMS IN mm",
@@ -2708,7 +2710,7 @@ def sheet15():
     ], WID + 45, 575, spacing=22, fs=5, title_fs=6, color="#403000",
        title_color="#806010", width=575, border_color="#806010", font=FONT)
 
-    title_block(ax, "SHEET 15 OF 18",
+    title_block(ax, f"SHEET 15 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="TRANSPORT-SWING BOTTOM CLEARANCE — DRUM CAGE vs FIXED POSTS/TRAY + PANEL vs WALL BRACKETS",
                 scale_note="SECTION Yd–Z · EQUAL ASPECT · ALL DIMS IN mm",
@@ -2984,7 +2986,7 @@ def sheet16():
     ], WID + 380, 892, spacing=19, fs=5.5, title_fs=6.4, color="#403000",
        title_color="#806010", width=450, wrap=50, border_color="#806010", font=FONT)
 
-    title_block(ax, "SHEET 16 OF 18",
+    title_block(ax, f"SHEET 16 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="PULL-OUT CORNER APRON + FIXED FULL-WIDTH BASE — removable under-leaf light seal",
                 scale_note="SECTION + ELEVATION · ALL DIMS IN mm",
@@ -3070,7 +3072,7 @@ def sheet17():
         "4. ENGAGE the stays only after the panel is swung + latched at the transport angle (hook onto the ring); RELEASE both before swinging back.",
     ], 15, -52, spacing=9, fs=6.4, title_fs=7.2, color=C_OUT, title_color=C_OUT, width=440, wrap=150, border_color=C_DIM, font=FONT)
 
-    title_block(ax, "SHEET 17 OF 18",
+    title_block(ax, f"SHEET 17 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="TRANSPORT LOCK — GA · ANCHOR SECTION · STAY LOCATIONS (plates: Sheet 18)",
                 scale_note="SCHEMATIC DETAILS · ALL DIMS IN mm",
@@ -3255,7 +3257,7 @@ def sheet18():
         f"5. Detail D: {fmt_stock(LT_STAY_EYE_T)} 304 eye, profiled; {fmt_mm(LT_STAY_EYE_WELD)} fillet all round its root onto the inside plate center (ER309L, 304 to A36), standing HORIZONTAL so the 5/8in jaw pin is vertical and the stay's few-degree plan angle swings free. Two 1/4in spacer washers fill the 0.938in jaw. Checked to AISC 360-16 §D5/§J7 (304 annealed, Fy 205 / Fu 515 MPa): pin bearing 56 kN governs (tension rupture 172 kN, shear rupture 185 kN, root weld 163 kN) — SF 37 with the whole 1.5 kN transport load on one stay (an evenly tensioned pair shares it, 0.74 kN each), and its ASD allowable (28 kN) exceeds the 23 kN turnbuckle rating (hingepanel report §5.2).",
     ], 40, -290, spacing=11, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=1000, wrap=190, border_color=C_DIM, font=FONT)
 
-    title_block(ax, "SHEET 18 OF 18",
+    title_block(ax, f"SHEET 18 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
                 subtitle="PIVOT + TRANSPORT-LOCK PLATES — FLOOR MOUNT PLATE · STAY D-RING · NEAR-WALL ANCHOR · STAY EYE",
                 scale_note="TRUE mm · DETAILS AT ONE SCALE · ALL DIMS IN mm",
@@ -3264,6 +3266,105 @@ def sheet18():
                 bbox_inches="tight", facecolor=BG)
     plt.close(fig)
     print("  docs/assets/hingepanel-sheet18.png saved")
+
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# SHEET 19 — Fixed door frame: cut list + drilling (as built by generate_lighttrap_model.door_frame()).
+# Interior elevation (Yd × Z, near wall Yd0 at LEFT) + a stile section at an anchor and at a box bolt.
+# ═══════════════════════════════════════════════════════════════════════════════
+def sheet19():
+    from tbs_constants import DOOR_FRAME_FACE as FW, DOOR_FRAME_DEPTH as FD, HP_BOX_SLEEVE_OD
+    W, H = C_WID, C_HGT
+    stile_l = H - 2 * FW
+    anchors = list(range(LT_FRAME_ANCHOR_PITCH, int(H) - 200, LT_FRAME_ANCHOR_PITCH))
+    t_wall = 3
+    fig = plt.figure(figsize=(15, 10.5))
+    fig.patch.set_facecolor(BG)
+
+    # ── interior elevation ──
+    ax = fig.add_axes([0.03, 0.20, 0.56, 0.76])
+    ax.set_facecolor(BG); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-420, W + 520); ax.set_ylim(-260, H + 220)
+    for x0, z0, w, h in ((0, 0, W, FW), (0, H - FW, W, FW), (0, FW, FW, stile_l), (W - FW, FW, FW, stile_l)):
+        ax.add_patch(Rectangle((x0, z0), w, h, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=4))
+    ax.plot([0, W], [H - FW - HP_TOP_BRUSH_FLANGE_T * 8] * 2, color=C_ALUM, lw=2.2, ls=(0, (6, 3)), zorder=5)
+    for yc in (FW / 2, W - FW / 2):
+        for zc in anchors:
+            ax.add_patch(Circle((yc, zc), 22, fc="white", ec=C_OUT, lw=1.0, zorder=6))
+            ax.plot([yc - 30, yc + 30], [zc, zc], color=C_OUT, lw=0.4, zorder=6)
+    for zc in HP_BOX_BOLT_ZS:
+        ax.add_patch(Rectangle((HP_BOX_BOLT_YD - 18, zc - 18), 36, 36, fc="#D9C27A", ec=C_OUT, lw=1.0, zorder=6))
+    # dims
+    draw_dim_h(ax, 0, W, H + 90, f"{fmt_mm(W)} TOP + THRESHOLD (cut)", offset=40, fs=7, font=FONT)
+    draw_dim_v(ax, W + 150, 0, H, f"{fmt_mm(H)} OVERALL", offset=50, fs=7, font=FONT, right=True)
+    draw_dim_v(ax, W + 80, FW, H - FW, f"{fmt_mm(stile_l)} STILE (cut)", offset=40, fs=6.5, font=FONT, right=True)
+    prev = 0
+    for zc in anchors:
+        ax.plot([W - FW / 2, W + 270], [zc, zc], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)
+    draw_dim_v(ax, W + 260, 0, anchors[0], f"{fmt_mm(anchors[0])}", offset=30, fs=5.8, font=FONT, right=True)
+    draw_dim_v(ax, W + 260, anchors[0], anchors[-1],
+               f"{len(anchors) - 1}× {fmt_mm(LT_FRAME_ANCHOR_PITCH)} = {fmt_mm(anchors[-1] - anchors[0])}", offset=30, fs=5.8,
+               font=FONT, right=True)
+    for zc in HP_BOX_BOLT_ZS:
+        ax.plot([-60, HP_BOX_BOLT_YD - 18], [zc, zc], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)
+        ax.text(-70, zc, f"Z{zc}", ha="right", va="center", fontsize=5.8, color=C_DIM, **FONT)
+    draw_dim_h(ax, 0, FW, -120, f"{fmt_mm(FW)} FACE", offset=-30, fs=6, font=FONT, above=False)
+    leader(ax, (FW / 2 + 22, anchors[1]), (420, anchors[1] + 160),
+           f"{2 * len(anchors)}× Ø11 THRU — M10 ANCHORS\n(both stiles, on the stile CL)", col=C_OUT, fs=6.2)
+    leader(ax, (HP_BOX_BOLT_YD + 18, HP_BOX_BOLT_ZS[2]), (420, HP_BOX_BOLT_ZS[2] + 120),
+           f"{len(HP_BOX_BOLT_ZS)}× Ø9 THRU — M{HP_BOX_BOLT_D} BOX BOLTS\n(left stile only → fixed left box, Sheet 8)",
+           col=C_OUT, fs=6.2)
+    leader(ax, (W / 2, H - FW - HP_TOP_BRUSH_FLANGE_T * 8), (W / 2, H - 420),
+           "8813T426 BRUSH HOLDER under the top member,\nfull width — #10 screws up into rivnuts (Sheet 12 Detail B)",
+           col=C_OUT, fs=6.2)
+    ax.text(W / 2, H + 190, "FIXED DOOR FRAME — INTERIOR ELEVATION (near wall Yd0 at LEFT)", ha="center", va="bottom",
+            fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(-380, -220, "○ Ø11 anchor   ■ Ø9 box bolt", ha="left", va="center", fontsize=6, color=C_DIM, **FONT)
+
+    # ── stile section at an anchor (X × Yd) ──
+    axs = fig.add_axes([0.63, 0.52, 0.34, 0.40])
+    axs.set_facecolor(BG); axs.set_aspect("equal"); axs.axis("off")
+    axs.set_xlim(-40, 90); axs.set_ylim(-34, 80)
+    axs.add_patch(Rectangle((0, 0), FD, FW, fc=C_STEEL, ec=C_OUT, lw=1.3, hatch="///", zorder=4))
+    axs.add_patch(Rectangle((t_wall, t_wall), FD - 2 * t_wall, FW - 2 * t_wall, fc=BG, ec=C_OUT, lw=0.5, zorder=4.5))
+    axs.add_patch(Rectangle((-14, 0), 14, FW, fc="#C9CCD2", ec=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=3))
+    axs.add_patch(Rectangle((-12, FW / 2 - 5), FD + 12 + 6, 10, fc="#8A8F98", ec=C_OUT, lw=0.6, zorder=6))
+    axs.add_patch(Rectangle((FD, FW / 2 - 8.5), 6.4, 17, fc="#8A8F98", ec=C_OUT, lw=0.8, zorder=6))
+    draw_dim_h(axs, 0, FD, -14, f"{fmt_mm(FD)}", offset=-6, fs=6, font=FONT, above=False)
+    draw_dim_v(axs, -22, 0, FW, f"{fmt_mm(FW)}", offset=-6, fs=6, font=FONT)
+    leader(axs, (FD + 6.4, FW / 2 + 8), (60, 66), "M10 hex head on the frame's\nINTERIOR face", col=C_OUT, fs=6)
+    leader(axs, (-10, FW / 2), (-30, -26), "shank out into the container's\ndoor-opening steel (match-drill)", col=C_OUT, fs=6, ha="left")
+    leader(axs, (FD / 2, t_wall / 2), (60, 6), f"50×{FD}×{t_wall} RHS", col=C_OUT, fs=6)
+    axs.text(-38, 76, "SECTION AT AN ANCHOR (plan)", ha="left", va="top", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
+
+    # ── notes ──
+    axn = fig.add_axes([0.62, 0.09, 0.36, 0.42]); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
+    draw_notes(axn, [
+        "FIXED DOOR FRAME — CUT LIST + DRILLING:",
+        f"1. Section: {FW}×{FD}×{t_wall} steel RHS (sp-door-frame-rhs — the IBC retaining-bar section). Top + threshold "
+        f"2× {round(W)}mm; stiles 2× {round(stile_l)}mm, butted BETWEEN them. Square cuts ±0.5mm.",
+        f"2. Weld the 4 corners {t_wall}mm fillet all round; check square — diagonals equal within 2mm. Matte black finish.",
+        f"3. Both stiles: {len(anchors)}× Ø11 thru both walls on the stile CL at Z{anchors[0]}–{anchors[-1]} "
+        f"@{LT_FRAME_ANCHOR_PITCH} — M10 anchors, head on the interior face, match-drilled into the container's "
+        "door-opening steel at install (no hot work on the container).",
+        f"4. Left stile only: {len(HP_BOX_BOLT_ZS)}× Ø9 thru both walls on the stile CL at "
+        f"Z{', '.join(str(z) for z in HP_BOX_BOLT_ZS)} — M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} box bolts, Ø{HP_BOX_SLEEVE_OD} "
+        "spacer sleeve, weld nut inside the fixed left box (Sheet 8).",
+        "5. Top member underside: the 8813T426 brush holder screws up into #10 rivnuts set in its bottom wall "
+        "(Sheet 12 Detail B).",
+        "6. Hole positions ±0.5mm · holes +0.2/0 · deburr.",
+    ], 1, 99, spacing=5.2, fs=6.2, font=FONT, width=98, wrap=82)
+
+    ax_tb = fig.add_axes([0.03, 0.005, 0.94, 0.05])
+    ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
+    title_block(ax_tb, f"SHEET 19 OF {HP_SHEETS}",
+                drawing_title="HINGED LIGHT-TRAP PANEL",
+                subtitle="FIXED DOOR FRAME — CUT LIST + DRILLING",
+                scale_note="ELEVATION ≈1:25 · SECTION ≈1:1 · ALL DIMS IN mm",
+                doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.7)
+    fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet19.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
+    plt.close(fig)
+    print("  docs/assets/hingepanel-sheet19.png saved")
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -3287,4 +3388,5 @@ if __name__ == "__main__":
     sheet16()
     sheet17()
     sheet18()
+    sheet19()
     print("Done.")

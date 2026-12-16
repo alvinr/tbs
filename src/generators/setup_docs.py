@@ -188,6 +188,7 @@ DIAG_IMAGE_FILES = [
     "hingepanel-sheet16.png",
     "hingepanel-sheet17.png",
     "hingepanel-sheet18.png",
+    "hingepanel-sheet19.png",
     "container-floorplan.png",
     "assembly-overview.png",
     "assembly-overview-fp.png",

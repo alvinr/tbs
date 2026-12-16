@@ -200,6 +200,8 @@
 
 ![TBS-001 Hinged Panel — Sheet 18: Pivot + Transport-Lock Plates (fabrication)](assets/hingepanel-sheet18.png)
 
+![TBS-001 Hinged Panel — Sheet 19: Fixed Door Frame — Cut List + Drilling (fabrication)](assets/hingepanel-sheet19.png)
+
 ---
 
 ## 12. Perimeter Walkway

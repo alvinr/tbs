@@ -2443,7 +2443,7 @@ def sheet13():
     ax.add_patch(Rectangle(dB(xp + PLY - 3, 96), 3, 12, fc="#A8763A", ec=C_OUT, lw=0.8, zorder=8))                # tee-nut flange on the ply FAR face
     _leader(ax, *dB(0, 48), bx0 - 24, 65, "frame RHS member\n(no bolt enters it)", color=C_OUT, fs=6.2)
     _leader(ax, *dB(R + 18, 71), bx0 + 75, 90, "L-tab base leg\nWELDED to the frame", color=C_OUT, fs=6.2)
-    _leader(ax, *dB(xp + 6, 102), bx0 + 160, 126, "M8 bolt → the tab\nUPSTAND (hex head on its face)", color=C_OUT, font=FONT_B, fs=6.2)
+    _leader(ax, *dB(xp + 6, 102), bx0 + 160, 126, "M8 bolt → the tab\nUPSTAND (hex head on\nits face)", color=C_OUT, font=FONT_B, fs=6.2)
     _leader(ax, *dB(xp + PLY - 1, 102), bx0 + 150, 158, "captive TEE-NUT in the ply\n(flange on the far/back face)", color=C_OUT, font=FONT_B, fs=6.2)
     # dims (to scale)
     draw_dim_h(ax, dB(xp, 0)[0], dB(xp + PLY, 0)[0], dB(0, 40)[1], fmt_mm(PLY), offset=-7, above=False, fs=5.6, font=FONT)
@@ -2451,7 +2451,7 @@ def sheet13():
     # material-CONNECTION dims: the tab base-leg reach (frame weld → upstand) + the upstand-plate thickness
     draw_dim_h(ax, dB(R, 0)[0], dB(xu, 0)[0], dB(0, 40)[1], f"{fmt_mm(TAB)} tab", offset=-7, above=False, fs=5.6, font=FONT)
     draw_dim_h(ax, dB(xu, 0)[0], dB(xp, 0)[0], dB(0, 40)[1], f"{fmt_mm(UP)} plate", offset=-7, above=False, fs=5.6, font=FONT)
-    draw_dim_v(ax, dB(xp + 25, 0)[0], dB(0, 69)[1], dB(0, 102)[1], "33mm", offset=8, fs=5.6, font=FONT, right=True)
+    draw_dim_v(ax, dB(xp + 25, 0)[0], dB(0, 69)[1], dB(0, 102)[1], "33mm", offset=5, fs=5.6, font=FONT, right=True)
     ax.plot([dB(xu, 69)[0], dB(xp + 23, 69)[0]], [dB(0, 69)[1], dB(0, 69)[1]], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)   # witness — weld base leg
     # locate the L-tab base leg on the RHS face (dim_v from the RHS edge) + label the upstand plate
     draw_dim_v(ax, dB(-9, 0)[0], dB(0, 48)[1], dB(0, 69)[1], "21mm", offset=7, fs=5.6, font=FONT, right=False)

@@ -2201,7 +2201,7 @@ def draw_sheet11():
         f"1. Stile: {fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS, spans + fastens between the two {fmt_stock(LT_CAP_TOP_T)} 6061-T6 Al caps (top + bottom ends identical).",
         f"2. Each open RHS end takes a SOLID STEEL PLUG (~{PLW}×{PLW}×{PLH}), TAPPED, locked in the tube by 2× GRUB (set) screws through the wall — anti-rotation + retention; the open section gets a solid fastening body.",
         "3. A single M10 COUNTERSUNK bolt is driven from the cap's OUTSIDE face (wrench-accessible), THROUGH the cap into the tapped plug — sealed with DP8010 for light-tightness. Pull load path: handle → tube → grub screws → plug → cap bolt → cap (lands in the structural cap, not the thin HDPE wall).",
-        f"4. Off-the-shelf pull handle McMaster 1871A65 (Ø0.5\" bent rod, {fmt_stock(HP_PULL_HANDLE_L)} long, {fmt_stock(HP_PULL_HANDLE_STANDOFF)} high) screws on through its two flat end tabs — 4× ¼\"-20 × ¾in pan-head screws (2 per tab, 1.00in apart) into 95105A143 RIVET-NUTS set in the hollow RHS wall (View B). No welds anywhere.",
+        f"4. Off-the-shelf pull handle McMaster 1871A65 (Ø0.5\" bent rod, {fmt_stock(HP_PULL_HANDLE_L)} long, {fmt_stock(HP_PULL_HANDLE_STANDOFF)} high) screws on through its two flat end tabs — 4× ¼\"-20 × ¾in pan-head screws, McMaster 90272A540 (2 per tab, 1.00in apart) into 95105A143 RIVET-NUTS set in the hollow RHS wall (View B). No welds anywhere.",
     ]
     draw_notes(ax, notes, X_LO + 40, -320, 20, fs=7, font=FONT, width=1270, wrap=165, title_color=TITLE_COL)
 

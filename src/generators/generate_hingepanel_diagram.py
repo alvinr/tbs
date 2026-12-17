@@ -1495,7 +1495,7 @@ def sheet5():
     _leader(ax, -SK - 8, hz, -150, hz + 40, "95105A143 ¼\"-20 RIVNUT\n(set in the RHS wall from outside,\nbefore the skin goes on)", color=C_OUT, fs=6.2, ha="right")
     _leader(ax, HP_PULL_HANDLE_FOOT_T + 4, hz - HP_PULL_HANDLE_HOLE_PITCH, 90, hz + 20,
             f"¼\"-20 × {fmt_in(HP_PULL_HANDLE_SCREW_L)} pan-head\n2 per tab = 4 per handle", color=C_OUT, fs=6.2, ha="left")
-    _leader(ax, SO - D / 2, -20, 72, 20, "McMaster 1871A65\nØ½in steel rod, bent,\nflat end tabs — matte black", color=C_OUT, fs=6.4, ha="left", font=FONT_B)
+    _leader(ax, SO - D / 2, -20, 72, 25, "McMaster 1871A65\nØ½in steel rod, bent,\nflat end tabs — matte black", color=C_OUT, fs=6.4, ha="left", font=FONT_B)
     draw_dim_v(ax, 262, -L / 2, L / 2, f"{fmt_stock(L)} overall (scaled)", offset=12, fs=6.2, font=FONT, right=True)
     draw_dim_v(ax, 232, -HP_PULL_HANDLE_HOLE_SPAN / 2, HP_PULL_HANDLE_HOLE_SPAN / 2, f"{fmt_stock(HP_PULL_HANDLE_HOLE_SPAN)} outer holes", offset=12, fs=6.2, font=FONT, right=True, lbl_bg=True)
     draw_dim_v(ax, 86, hz - HP_PULL_HANDLE_HOLE_PITCH, hz, fmt_stock(HP_PULL_HANDLE_HOLE_PITCH), offset=10, fs=6.0, font=FONT, right=True, lbl_bg=True)
@@ -1520,7 +1520,7 @@ def sheet5():
         "PULL HANDLE — FIT + LOAD PATH",
         f"1. Bought, not made: McMaster 1871A65 (unthreaded-through-hole-mount round pull handle) — the same part as the drum handle (Light-Trap Sheet 11). The 12.13in hole span, 1.00in pitch, 0.27in tab and 2.06in height are from the McMaster drawing; the overall length and tab width are scaled from it — confirm at receipt.",
         f"2. Set 4× 95105A143 ¼\"-20 rivnuts in the jamb's interior RHS wall (drill 25/64in) at the handle's hole pattern BEFORE the {fmt_stock(SK)} skin goes on; drill the skin clear of each rivnut flange.",
-        f"3. Screw the handle on with 4× ¼\"-20 × {fmt_in(HP_PULL_HANDLE_SCREW_L)} pan-head screws (~9mm thread in each rivnut). The pull load goes tab → screws → rivnuts → the STEEL jamb, never the HDPE skin.",
+        f"3. Screw the handle on with 4× ¼\"-20 × {fmt_in(HP_PULL_HANDLE_SCREW_L)} pan-head screws, McMaster 90272A540 (~9mm thread in each rivnut). The pull load goes tab → screws → rivnuts → the STEEL jamb, never the HDPE skin.",
         "4. Matte black keeps the interior optically dead (stray-light control for the pinhole).",
     ], -235, -300, spacing=10, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=600, wrap=150,
        border_color=C_DIM, font=FONT)

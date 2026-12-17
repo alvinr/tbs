@@ -1997,7 +1997,7 @@ LEFT_SUBPLATE_YD1 = C_WID - FLOOR_SUBPLATE_WALL_GAP                             
 # (a round plate would run into it) and the floor plate must stay off the tray (X ≤ PROC_TRAY_X_L).
 PIVOT_PLATE_W  = 170    # X (mm) — 2026-11-24: 200→170 so the tray-side edge sits 20mm off the tray (was 5mm)
 PIVOT_PLATE_D  = 140    # Yd (mm) — wall-side edge at PIVOT_YD + 70 = 2357
-PIVOT_PLATE_T  = 20
+PIVOT_PLATE_T  = 19.05   # ¾in A36 plate (20mm is not stocked metric in the US, 2026-12-17)
 PIVOT_PLATE_BOLT_DX = 60   # 4× M12 at ±60 X / ±45 Yd (120×90 pattern; edge 25 / 25mm); head clears the Ø89 post by ~5mm
 PIVOT_PLATE_BOLT_DY = 45
 PIVOT_HUB_Z    = (180, 2050)   # moving hub tube bottom / top Z (mm)

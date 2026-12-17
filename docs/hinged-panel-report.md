@@ -468,7 +468,7 @@ doors by +<!-- BEGIN fact:swung_door_clearance_mm -->29<!-- END fact:swung_door_
 
 The whole movable assembly swings on a **fixed Ø89 post** (3.500in OD × 0.250in wall welded steel tube —
 shared with the film plane's far-left rail ends), running floor→roof and **bolted at both ends**
-to 170 × 140 × 20mm mount plates. The post axis is only 75mm off the far wall, so the plates are
+to 170 × 140mm mount plates cut from ¾in (19.05mm) A36 plate. The post axis is only 75mm off the far wall, so the plates are
 rectangular to stay clear of it. The floor plate bolts down with 4× M12 into tapped bosses on the
 **left floor-anchor sub-plate** — the same self-tapped strongback the five walkway legs use, run on
 to the far wall (§5.2 of the [Walkway Report](walkway-report.md#52-floor-anchoring-sub-plate-strongback)),
@@ -537,11 +537,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$1,211<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$1,390<!-- END costing:hp-panel-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,472<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,606<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,400<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,871<!-- END costing:hp-housing-high --> |
-| Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,463<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$1,733<!-- END costing:hp-swing-high --> |
+| Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,775<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$2,045<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$849<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$999<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$7,923<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$8,993<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$9,496<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$10,521<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

@@ -2109,10 +2109,10 @@ def sheet10():
         ax.add_patch(Rectangle((bx - PIVOT_PLATE_BOLT_D / 2, 0), PIVOT_PLATE_BOLT_D, ST + PT, fc="#3A3A42", ec=C_OUT, lw=0.8, zorder=6))
         ax.add_patch(Rectangle((bx - 10, ST + PT), 20, 8, fc="#3A3A42", ec=C_OUT, lw=0.8, zorder=6))
     _leader(ax, cx - PW / 2 + 10, ST + PT / 2, LX, 260,
-           f"FLOOR MOUNT PLATE {PW}×{fmt_num(PD)}×{fmt_mm(PT)}\n— 4× M12 into tapped bosses on the\nfloor-anchor sub-plate (plan: Sheet 18)", color=C_OUT, relpos=(1, 0.5))
+           f"FLOOR MOUNT PLATE {PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12 into tapped bosses on the\nfloor-anchor sub-plate (plan: Sheet 18)", color=C_OUT, relpos=(1, 0.5))
     _leader(ax, cx - PW / 2 - 40, ST / 2, LX, 60,
            f"LEFT FLOOR-ANCHOR SUB-PLATE ({fmt_mm(ST)})\nshared with the walkway legs —\nself-tapped to the cross-members", color=C_OUT, relpos=(1, 0.5))
-    _leader(ax, cx - PW / 2 + 10, HGT - PT / 2, LX, HGT - 120, f"ROOF MOUNT PLATE {PW}×{fmt_num(PD)}×{fmt_mm(PT)}\n— bolted to the roof rail", color=C_OUT)
+    _leader(ax, cx - PW / 2 + 10, HGT - PT / 2, LX, HGT - 120, f"ROOF MOUNT PLATE {PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— bolted to the roof rail", color=C_OUT)
     # thrust collar (clamped on the post) + 51118 thrust bearing directly under the hub tube
     _tz = PIVOT_HUB_Z[0] - PIVOT_THRUST_H
     ax.add_patch(Rectangle((cx - PIVOT_COLLAR_OD / 2, PIVOT_COLLAR_Z0), PIVOT_COLLAR_OD, PIVOT_COLLAR_H, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=6))
@@ -3109,7 +3109,7 @@ def sheet18():
     ax0, ay0 = 175, 70                                        # plate center
     hw, hd = PW / 2, PD / 2
     ax.text(ax0, 205, "DETAIL A — PIVOT FLOOR MOUNT PLATE (plan)", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(ax0, 192, f"{PW}×{fmt_num(PD)}×{fmt_mm(PT)} A36 · 1 REQ · bolts DOWN onto the left floor-anchor sub-plate", ha="center", fontsize=6.3, color=C_DIM, **FONT)
+    ax.text(ax0, 192, f"{PW}×{fmt_num(PD)}mm × {fmt_stock(PT)} A36 · 1 REQ · bolts DOWN onto the left floor-anchor sub-plate", ha="center", fontsize=6.3, color=C_DIM, **FONT)
     wall_y = ay0 + hd + FLOOR_SUBPLATE_WALL_GAP
     ax.add_patch(Rectangle((ax0 - hw - 30, wall_y), PW + 60, 12, fc="none", ec=C_OUT, lw=0.8, hatch="xx", zorder=4))
     ax.text(ax0, wall_y + 20, "FAR SIDE WALL (inner face)", ha="center", fontsize=6, color=C_DIM, **FONT)
@@ -3172,7 +3172,7 @@ def sheet18():
     _edge = LT_STAY_PLATE_HW - LT_STAY_BOLT_OFF
     cx, cy = 865, 70
     ax.text(cx + 20, 205, "DETAIL C — NEAR-WALL ANCHOR PLATE", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(cx + 20, 192, f"{2 * hp}×{2 * hp}×{fmt_mm(LT_STAY_PLATE_T)} A36 · 4 REQ (inside + outside pair per stay)", ha="center", fontsize=6.3, color=C_DIM, **FONT)
+    ax.text(cx + 20, 192, f"{2 * hp}×{2 * hp}×{fmt_mm(LT_STAY_PLATE_T)} S355 (EN 10025-2) · 4 REQ (inside + outside pair per stay)", ha="center", fontsize=6.3, color=C_DIM, **FONT)
     ax.add_patch(Rectangle((cx - hp, cy - hp), 2 * hp, 2 * hp, **ln))
     for ddx in (-bo, bo):
         for ddz in (-bo, bo):
@@ -3247,7 +3247,7 @@ def sheet18():
 
     draw_notes(ax, [
         "PLATE NOTES:",
-        "1. Material A36 mild steel (Detail D: 304 stainless); break all edges; prime + matte-black paint after welding.",
+        "1. Material A36 mild steel (Detail C: S355, metric 12mm plate; Detail D: 304 stainless); break all edges; prime + matte-black paint after welding.",
         f"2. Detail A: post fillet-welded all round, centered on the plate; 4× M12 Gr.8.8 down into the tapped bosses on the left floor-anchor sub-plate (Walkway Report §5.2). The post axis is {fmt_mm(C_WID - PIVOT_YD)} off the far wall, so the plate is rectangular. The roof mount plate (Sheet 10) bolts to the roof rail.",
         f"3. Detail B: McMaster 3028T31 weld-on D-ring (2in × 15/16in base, {fmt_in(LT_STAY_RING_ROD)} rod, WLL {LT_STAY_RING_WLL_KN:g} kN), base horizontal along the near bay beam at Yd{fmt_num(LT_STAY_RING_YD)} on its exterior face (HDPE skin cut out around the base), 3mm fillet all round (= the 0.120in wall); the ring folds flat down by gravity and the turnbuckle hook end (3022T875) pulls it out along the stay.",
         f"4. Detail C: plate pair clamps the near wall with 4× M16×{LT_STAY_BOLT_L} Gr.8.8, 225 N·m. Each bolt carries a CRUSH SLEEVE ({fmt_stock(LT_STAY_SLEEVE_OD)} OD × {fmt_stock((LT_STAY_SLEEVE_OD - LT_STAY_SLEEVE_ID) / 2)} wall DOM, L≈{fmt_mm(round(WALL_SLEEVE_L))}, cut to the measured corrugation hollow) so the preload cannot fold the single wall sheet. The stay eye (Detail D) welds to the inside plate at its center.",

@@ -2115,8 +2115,8 @@ def sheet_e8():
         "plate sandwich the corrugated far wall, drawn up by 4× M12×75 through-bolts (hex heads outside; the 50mm grip "
         "is too long for the M12×70), each with a steel crush sleeve in the corrugation hollow. The bolt "
         "gauge is narrowed to 76mm (X222 / X298) so the bolts CLEAR the Ø89 post (X131–220).",
-        f"CLEARANCES:  the TL (top) bracket sits just BELOW the Z{C_HGT - PIVOT_PLATE_T} roof-mount plate; the BL (bottom) bracket sits "
-        f"ABOVE the Z{FLOOR_PLATE_T}–{FLOOR_PLATE_T + PIVOT_PLATE_T} floor-mount plate (on the floor-anchor sub-plate). A full 150-tall saddle would foul the roof-mount plate — which is why "
+        f"CLEARANCES:  the TL (top) bracket sits just BELOW the Z{fmt_num(C_HGT - PIVOT_PLATE_T)} roof-mount plate; the BL (bottom) bracket sits "
+        f"ABOVE the Z{FLOOR_PLATE_T}–{fmt_num(FLOOR_PLATE_T + PIVOT_PLATE_T)} floor-mount plate (on the floor-anchor sub-plate). A full 150-tall saddle would foul the roof-mount plate — which is why "
         "the rear ends carry the shallower flange bracket, not a saddle.",
     ], 10, 97, spacing=4.6, fs=7, title_fs=7.6, color=DIM, title_color=ANNO, font=FONT, width=60, wrap=125)
 

@@ -143,7 +143,7 @@ pull handle (McMaster 1871A65), housing-to-panel neoprene compression strip. Rep
 | Panel thickness | 120mm | — (hardcoded in scripts) |
 
 *Components: 2×2×0.120in steel frame, 1/8" HDPE plastic skins (both faces; 18mm-ply Fan-B mount band), 20mm EPDM compression
-gasket in machined channel + 2× vertical cut seals (Yd180/2287), vertical **Ø89 (3.500in OD × 0.750in wall) pivot
+gasket in machined channel + 2× vertical cut seals (Yd180/2287), vertical **Ø89 (3.500in OD × 0.250in wall) pivot
 post** (rev10 — the reused film far-left upright, on a thrust collar + top/bottom hub bearings;
 structural sign-off) carrying the ~56° transport swing, 2× McMaster 1619A74 lift-and-turn cam latches,
 top + bottom wall stays (transport lock), Ø800mm housed revolving-door light-lock aperture in the
@@ -336,11 +336,11 @@ Equipment in the IBC corridor is shadow-free.*
 |-----------|-------|----------|
 | Transport swing angle | <!-- BEGIN cdm:SWING_LOCK_DEG -->56<!-- END cdm:SWING_LOCK_DEG -->° | `SWING_LOCK_DEG` |
 | Pivot post position | X=175mm, Yd=2,287mm | `PIVOT_X`, `PIVOT_YD` |
-| Pivot post | 3.500in OD × 0.750in wall tube, Ø89 (reused film far-left upright) | `PIVOT_POST_OD`, `PIVOT_POST_T` |
+| Pivot post | 3.500in OD × 0.250in wall welded tube, Ø89 (reused film far-left upright) | `PIVOT_POST_OD`, `PIVOT_POST_T` |
 | Lock mechanism | top + bottom wall stays (hook + eye + turnbuckle) | — |
 | Swung door clearance | +<!-- BEGIN fact:swung_door_clearance_mm -->29<!-- END fact:swung_door_clearance_mm -->mm (bay front-right corner, to the closed-door inner face) | — |
 
-*Components: Ø89 (3.500in OD × 0.750in wall) pivot post on a thrust collar + top/bottom hub bearings (51118 thrust +
+*Components: Ø89 (3.500in OD × 0.250in wall) pivot post on a thrust collar + top/bottom hub bearings (51118 thrust +
 2× Ø90 journal), 170×140×20 floor/roof mount plates (floor plate on the left floor-anchor sub-plate),
 drum support cage (2×2×0.120in steel SHS), top + bottom wall stays + 4-bolt wall anchor
 plates.*

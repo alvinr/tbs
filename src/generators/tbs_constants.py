@@ -654,8 +654,8 @@ LT_STAY_EYE_WELD = 6       # fillet leg (mm), all round the root onto the inside
 # Wall-anchor heights (Z AFF, mm) — (bottom, top): the near-wall anchor plates + eyes (unchanged 2026-12-15 when the
 # panel end moved to D-rings on the bay beams; the stays slope a few mm to the ring heights, LT_STAY_Z).
 LT_STAY_ANCHOR_Z = (310, 2210)
-PIVOT_POST_OD  = 88.9   # pivot post OD (mm) — 3.500in OD × 0.750in wall steel tube stock (2026-12-17); carries the ~3.6kN·m swing cantilever
-PIVOT_POST_T   = 19.05  # pivot post wall (mm) — 0.750in
+PIVOT_POST_OD  = 88.9   # pivot post OD (mm) — 3.500in OD × 0.250in wall welded mild-steel tube (Metal Supermarkets, 2026-12-17); carries the ~3.6kN·m swing cantilever, σ≈113 MPa
+PIVOT_POST_T   = 6.35   # pivot post wall (mm) — 0.250in
 PANEL_FLOOR_GAP   = 217   # gap between the center-zone leaf bottom edge and the floor (mm). RAISED 130→217
                           # (2026-08-29) to ride over the tallest FIXED obstacle in the swing path — the
                           # LEFT walkway's floor-leg cantilever POSTS (top Z115, bolted during the transport
@@ -991,7 +991,7 @@ LT_OPERATOR_HEADROOM = LT_DRUM_CLEAR_H - LT_OPERATOR_H          # 93.2 — opera
 LT_SILL_H      = 80   # housing SILL band height (mm) — closes each opening below the drum
 LT_HEADER_H    = 150  # housing HEADER band height (mm) — closes each opening above the drum
 LT_BEAM_NOTCH_DEG = 4   # half-angle (deg) of the skin-extension notch round each axle beam
-LT_HANDLE_STILE_T      = 5    # handle stile wall (mm) — 40×40×5 SS RHS
+LT_HANDLE_STILE_T      = 3.05 # handle stile wall (mm) — 1.500 × 1.500 × 0.120in stainless RHS stock
 LT_HANDLE_STILE_PLUG_H = 40   # solid tapped plug in each stile end, depth (mm); section = the stile bore
 LT_HANDLE_STILE_BOLT_ENGAGE = 26   # M10 CSK cap bolt thread engagement into the plug (mm)
 HP_PULL_HANDLE_FOOT_T = 6    # 1871A65 foot pad thickness (mm)
@@ -2067,7 +2067,7 @@ HP_BRUSH_RIVNUT_N    = 9      # 1/4"-20 steel rivnuts (95105A143) in the door-fr
 HP_BRUSH_RIVNUT_EDGE = 50     # first/last rivnut in from each end; the rest evenly spaced between (mm)
 HP_BRUSH_RIVNUT_HOLE_D = 9.9  # 25/64in drill for the rivnut (95105A143 drawing; grips 0.027–0.165in walls)
 LT_DRUM_HANDLE_Z    = 900    # interior DRUM pull handle — grip center Z AFF (hinged-panel report §3)
-LT_HANDLE_STILE_W   = 40     # drum cap-to-cap handle stile section (mm)
+LT_HANDLE_STILE_W   = 38.1   # drum cap-to-cap handle stile section (mm) — 1.500in stock
 HP_FIXED_BOX_T      = 4      # fixed left box (opening-edge member) welded plate thickness
 HP_FIXED_PLY_T      = 12     # fixed left ply (12mm exterior BC) on the interior face of the 40mm corner zone
 HP_CUT_SEAL_W       = 12     # vertical cut-seal EPDM width (Yd), centered on the fixed↔swing cut

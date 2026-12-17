@@ -367,7 +367,7 @@ def draw_sheet1():
         draw_bolt(ax, stile_x - HP_PULL_HANDLE_FOOT_T / 2, gz, HP_PULL_HANDLE_FOOT_T, d=6.35, vertical=False, head=-1, end="rivnut",
                   wall=LT_HANDLE_STILE_T, csk=True)                                                       # foot → stile: 1/4" CSK (flush) into rivet-nut
     leader(ax, GX - hd / 2, LT_DRUM_HANDLE_Z + HP_PULL_HANDLE_L * 0.1, 780, LT_DRUM_HANDLE_Z - 320,
-           f"PULL HANDLE — off-the-shelf 12\" round pull handle (McMaster 1871A65,\nØ0.5\" bar),1/4\" through-holes BOLTED (tapped) at both feet to a \nsteel STILE ({LT_HANDLE_STILE_W}×{LT_HANDLE_STILE_W}×{LT_HANDLE_STILE_T} SS RHS) that spans + bolts to the two Al \ncaps — pull load into the caps · see MOUNT DETAIL",
+           f"PULL HANDLE — off-the-shelf 12\" round pull handle (McMaster 1871A65,\nØ0.5\" bar),1/4\" through-holes BOLTED (tapped) at both feet to a \nsteel STILE ({fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS) that spans + bolts to the two Al \ncaps — pull load into the caps · see MOUNT DETAIL",
            fs=6.5, color=C_OUT, ha="center", arrow_style="->", font=FONT)
     draw_dim_v(ax, GX - hd / 2 - 55, GZ0, GZ1, f"{fmt_mm(HP_PULL_HANDLE_L)} handle", offset=45, fs=6.5, font=FONT)
     draw_dim_h(ax, GX, stile_x, GZ1 + 75, f"{fmt_mm(HP_PULL_HANDLE_STANDOFF)} standoff", offset=45, fs=6.5, font=FONT)
@@ -2187,13 +2187,13 @@ def draw_sheet11():
            "M10 COUNTERSUNK BOLT — driven from the cap's OUTSIDE\nface (wrench-accessible), THROUGH the cap into the TAPPED\nplug; sealed (DP8010) for light-tightness",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     leader(ax, AX(6), AZ(-37), AX(43) + 46, AZ(-66),
-           f"SOLID STEEL PLUG (TAPPED, ~{PLW}×{PLW}×{PLH}) fills the open\n{LT_HANDLE_STILE_W}×{LT_HANDLE_STILE_W}×{T} RHS end + carries the cap-bolt thread.\nLoad path: handle → tube → grub screws → plug →\ncap bolt → cap",
+           f"SOLID STEEL PLUG (TAPPED, ~{fmt_num(PLW)}×{fmt_num(PLW)}×{PLH}) fills the open\n{fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} RHS end + carries the cap-bolt thread.\nLoad path: handle → tube → grub screws → plug →\ncap bolt → cap",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     leader(ax, AX(-LT_HANDLE_STILE_W / 2), AZ(-16), AX(-43) - 34, AZ(-8),
            "2× M8 GRUB SCREWS\nthru wall → seat on plug\n(lock + anti-rotation)",
            fs=6.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     leader(ax, AX(-LT_HANDLE_STILE_W / 2), AZ(sbot + 34), AX(-43) - 34, AZ(sbot + 78),
-           f"STILE — {LT_HANDLE_STILE_W}×{LT_HANDLE_STILE_W}×{T} SS RHS\n(spans cap → cap, ~2.1 m)", fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
+           f"STILE — {fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS\n(spans cap → cap, ~2.1 m)", fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
 
     # ══ VIEW B — HANDLE ARRANGEMENT (interior elevation · SCALE 1:2) ══════════
     B = 0.55
@@ -2232,7 +2232,7 @@ def draw_sheet11():
     # ══ Notes ═════════════════════════════════════════════════════════════════
     notes = [
         "PULL-HANDLE MOUNT  (interior face only — no fastener pierces the drum wall / no light leak)",
-        f"1. Stile: {LT_HANDLE_STILE_W}×{LT_HANDLE_STILE_W}×{LT_HANDLE_STILE_T} SS RHS, spans + fastens between the two {fmt_mm(LT_CAP_TOP_T)} 6061-T6 Al caps (top + bottom ends identical).",
+        f"1. Stile: {fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS, spans + fastens between the two {fmt_mm(LT_CAP_TOP_T)} 6061-T6 Al caps (top + bottom ends identical).",
         f"2. Each open RHS end takes a SOLID STEEL PLUG (~{PLW}×{PLW}×{PLH}), TAPPED, locked in the tube by 2× GRUB (set) screws through the wall — anti-rotation + retention; the open section gets a solid fastening body.",
         "3. A single M10 COUNTERSUNK bolt is driven from the cap's OUTSIDE face (wrench-accessible), THROUGH the cap into the tapped plug — sealed with DP8010 for light-tightness. Pull load path: handle → tube → grub screws → plug → cap bolt → cap (lands in the structural cap, not the thin HDPE wall).",
         f"4. Off-the-shelf pull handle McMaster 1871A65 (Ø0.5\" bar, {fmt_mm(HP_PULL_HANDLE_L)} long, {fmt_mm(HP_PULL_HANDLE_STANDOFF)} standoff) bolts at its two feet with 1/4\"-20 screws into RIVET-NUTS set in the hollow RHS wall (View B). No welds anywhere.",

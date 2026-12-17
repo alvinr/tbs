@@ -29,6 +29,7 @@ import math
 import textwrap
 import os
 
+from tbs_constants import LT_HANDLE_STILE_L
 from tbs_constants import C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_LT_DRUM, DRUM_CX, DRUM_CY, DRUM_D, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_LAP_H, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_PITCH, LT_RIVET_N, LT_RIM_LEG, LT_RIM_T, LT_RIM_RIVET_PITCH, LT_SHELL_ARC, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_PLATE_T, LT_TOPRING_OD, LT_COLLAR_OD, LT_RING_BOLT_PCD, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_AXLE_BEAM_H, LT_AXLE_BEAM_W, LT_AXLE_BEAM_T, LT_AXLE_BEAM_SPAN, LT_STUB_SHAFT_L, LT_BRG_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_TBEAM_Z0, LT_BBEAM_Z1, LT_EDGE_CHAN_LEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_END_BOLT, LT_STRIP_LEG, LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_HOUSING_ARC, LT_HOUSING_RIVET_PITCH, LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_N, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_N, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_WELD, LT_HOUSING_RIVET_DZ, LT_DRUM_CLEAR_H, LT_WIPER_N, LT_WIPER_TRIM, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_END_SEAL_T, LT_END_SEAL_W, DIAGRAM_DPI, DIAGRAMS_DIR, FONT, BG
 from tbs_constants import (LT_BRG_BORE, LT_BRG_OD, LT_BRG_W, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD,
                            LT_RETAINER_OD, LT_RETAINER_T, LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG,
@@ -2193,7 +2194,7 @@ def draw_sheet11():
            "2× M8 GRUB SCREWS\nthru wall → seat on plug\n(lock + anti-rotation)",
            fs=6.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     leader(ax, AX(-LT_HANDLE_STILE_W / 2), AZ(sbot + 34), AX(-43) - 34, AZ(sbot + 78),
-           f"STILE — {fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS\n(spans cap → cap, ~2.1 m)", fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
+           f"STILE — {fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS\n(spans cap → cap, {LT_HANDLE_STILE_L}mm)", fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
 
     # ══ VIEW B — HANDLE ARRANGEMENT (interior elevation · SCALE 1:2) ══════════
     B = 0.55
@@ -2344,11 +2345,12 @@ def draw_sheet13():
         ("Bearing mount plate", "Ø240 × 12 A36 disc", 2, "—", "welded across each axle beam (Sheets 5–6)"),
         ("Housing rivet-ring segment", "1×1×1/8in A36 angle", 4, f"{round(ring_arc)} arc",
          f"rolled leg-in, heel R{fmt_num(LT_HOUSING_RING_R)}, {ring_deg}° each (Sheet 9)"),
+        ("Handle stile (inside the drum)", f"{fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS", 1, f"{LT_HANDLE_STILE_L}", "cap inner face → cap inner face; tapped plug each end (Sheet 1)"),
         ("ALUMINUM", None),
         ("H-mullion (opening edge)", "Eagle SGN-113 H-divider", 4, f"{round(post)}", "arc panel in one slot, band in the other (Sheet 9 Detail B)"),
         ("Channel-support angle", "1×1×1/8in 6061-T6 angle", 4, f"{round(yd_span)}", "rail to rail across each opening, top + bottom (Sheet 8)"),
         ("Drum opening-edge channel", "10×15×2 6063-T5 U-channel", 2, f"{round(LT_DRUM_HEIGHT)}", "riveted @120 thru both legs + shell (Sheet 3)"),
-        ("Drum rim angle", f"{fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_T)} 6061-T6 angle", 2, "84in, rolled", "R377.5 under each cap (Sheet 4)"),
+        ("Drum rim angle", f"{fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_T)} 6061-T6 angle", 2, "2134 → rolled", "R377.5 under each cap (Sheet 4)"),
     ]
     fig = plt.figure(figsize=(15, 10))
     fig.patch.set_facecolor(BG)
@@ -2357,7 +2359,7 @@ def draw_sheet13():
             va="top", **FONT)
     cols = (0, 34, 58, 64, 74)
     heads = ("PART", "STOCK", "QTY", "CUT (mm)", "NOTE")
-    y = 92
+    y, ROW_P = 92, 3.4
     for x, h in zip(cols, heads):
         ax.text(x, y, h, fontsize=7.2, fontweight="bold", color=C_OUT, va="center", **FONT)
     ax.plot([0, 100], [y - 2, y - 2], color=C_OUT, lw=0.8)
@@ -2365,12 +2367,12 @@ def draw_sheet13():
     for r in rows:
         if r[1] is None:
             ax.text(0, y, r[0], fontsize=7.2, fontweight="bold", color=TITLE_COL, va="center", **FONT)
-            y -= 3.8
+            y -= ROW_P
             continue
         for x, v in zip(cols, r):
             ax.text(x, y, str(v), fontsize=6.6, color=C_OUT if x < 74 else C_DIM, va="center", **FONT)
-        ax.plot([0, 100], [y - 1.9, y - 1.9], color="#DDDDDD", lw=0.4)
-        y -= 3.8
+        ax.plot([0, 100], [y - ROW_P / 2, y - ROW_P / 2], color="#DDDDDD", lw=0.4)
+        y -= ROW_P
     draw_notes(ax, [
         "CUT-LIST NOTES:",
         f"1. Cage section {fmt_tube(R, R, LT_AXLE_BEAM_T)} SHS stock. Square cuts ±0.5mm; posts full height, rails butt between "
@@ -2380,7 +2382,7 @@ def draw_sheet13():
         "3. H-mullions and channel-support angles: drill the M8 end bolts and the 1/8in rivet lines at assembly, matched to "
         f"the arc panels (rivet pitch {LT_HOUSING_RIVET_PITCH}mm nominal along each arc, Sheet 9).",
         "4. HDPE skins and the drum shell are cut from Sheets 2 and 3; the caps and stubs are machined to Sheet 6.",
-    ], 0, 38, 3.0, fs=6.4, font=FONT, width=98, wrap=200, title_color=TITLE_COL)
+    ], 0, 33, 3.0, fs=6.4, font=FONT, width=98, wrap=200, title_color=TITLE_COL)
     title_block(ax, f"SHEET 13 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="CUT LIST — CAGE · AXLE BEAMS · RIVET RING · H-MULLIONS · CHANNELS · ANGLES",
                 scale_note="TABLE · ALL DIMS IN mm",

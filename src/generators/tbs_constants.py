@@ -2068,6 +2068,7 @@ HP_BRUSH_RIVNUT_EDGE = 50     # first/last rivnut in from each end; the rest eve
 HP_BRUSH_RIVNUT_HOLE_D = 9.9  # 25/64in drill for the rivnut (95105A143 drawing; grips 0.027–0.165in walls)
 LT_DRUM_HANDLE_Z    = 900    # interior DRUM pull handle — grip center Z AFF (hinged-panel report §3)
 LT_HANDLE_STILE_W   = 38.1   # drum cap-to-cap handle stile section (mm) — 1.500in stock
+LT_HANDLE_STILE_L   = round((DRUM_H_LT - LT_CAP_TOP_T) - (LT_DRUM_Z_BOT + LT_CAP_BOT_T))   # stile cut length, cap inner face → cap inner face (mm)
 HP_FIXED_BOX_T      = 4      # fixed left box (opening-edge member) welded plate thickness
 HP_FIXED_PLY_T      = 12     # fixed left ply (12mm exterior BC) on the interior face of the 40mm corner zone
 HP_CUT_SEAL_W       = 12     # vertical cut-seal EPDM width (Yd), centered on the fixed↔swing cut

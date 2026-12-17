@@ -901,7 +901,7 @@ LT_HOUSING_RIVET_Z_BOT = LT_HOUSING_RING_Z_BOT + LT_HOUSING_RIVET_DZ   # 194.3
 # 6063-T5 Al U-channel caps each, RIVETED through both legs + the 3.18mm shell HDPE. Legs
 # lie flat along the shell faces (base wraps the edge), so the radial proud is only the
 # channel wall (~2mm) — clears the 13mm drum↔housing gap; the compliant wipers deflect past.
-LT_DRUM_CHAN_W        = 12.7 # U-channel outside width (mm) — McMaster 9001K42 6063-T5, 1/2 × 1/2 × 1/8in; inside slot 6.35mm (3.18mm HDPE + clearance)
+LT_DRUM_CHAN_W        = 12.7 # U-channel outside width (mm) — McMaster 9001K428 6063-T5, 1/2 × 1/2 × 1/8in; inside slot 6.35mm (3.18mm HDPE + clearance)
 LT_DRUM_CHAN_LEG      = 12.7 # leg height (mm, 1/2in) — rivet land on the shell face
 LT_DRUM_CHAN_T        = 3.175 # channel wall (mm, 1/8in)
 LT_DRUM_CHAN_N        = 2    # channels total (1 drum opening × 2 edges)

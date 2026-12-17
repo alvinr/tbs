@@ -2528,9 +2528,9 @@ def sheet14():
     ax.text(cx - 200, 0, "FLOOR (Z0)", fontsize=6, color=C_DIM, va="center", ha="left", **FONT)
     for i, z in enumerate(HP_HINGE_BRKT_ZS):
         ax.plot([cx + SX, _lsr + i * 40], [z, z], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)  # witness to the bracket bottom
-        draw_dim_v(ax, _lsr + i * 40 + 20, 0, z, f"{fmt_mm(z)}", offset=8, fs=6.2, font=FONT, right=True)
-    draw_dim_v(ax, cx - RH - 30, HP_HINGE_BRKT_ZS[2], HP_HINGE_BRKT_ZS[2] + HP_HINGE_BRKT_H, fmt_mm(HP_HINGE_BRKT_H), offset=10, fs=6.0, font=FONT)
-    draw_dim_h(ax, cx, cx + SX, 150, f"{fmt_mm(SX)} axis → stile", offset=10, fs=6.0, font=FONT, above=False)
+        draw_dim_v(ax, _lsr + i * 40 + 20, 0, z, f"{fmt_mm(z)}", offset=24, fs=6.2, font=FONT, right=True)
+    draw_dim_v(ax, cx - RH - 30, HP_HINGE_BRKT_ZS[2], HP_HINGE_BRKT_ZS[2] + HP_HINGE_BRKT_H, fmt_mm(HP_HINGE_BRKT_H), offset=24, fs=6.0, font=FONT)
+    draw_dim_h(ax, cx, cx + SX, 150, f"{fmt_mm(SX)} axis → stile", offset=24, fs=6.0, font=FONT, above=False)
 
     # ── RIGHT: plan section through one bracket (true shape, mm about the pivot axis; +x toward the stile) ──
     ox, oy, s = 640, 900, 3.4
@@ -2543,15 +2543,15 @@ def sheet14():
     ax.add_patch(Polygon(br, closed=True, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6))                    # bracket, saddle-cut to the tube
     ax.add_patch(Rectangle(d(SX, -HP_STILE_W), HP_STILE_W * s, HP_STILE_W * s, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=5))   # stile
     ax.add_patch(Rectangle(d(SX + 3, -HP_STILE_W + 3), (HP_STILE_W - 6) * s, (HP_STILE_W - 6) * s, fc=BG, ec=C_OUT, lw=0.5, zorder=5))  # stile bore
-    ax.plot([d(-RH - 15, 0)[0], d(SX + HP_STILE_W + 15, 0)[0]], [oy, oy], color=C_CL, lw=0.7, ls=(0, (8, 3, 2, 3)), zorder=8)   # pivot line
-    ax.text(*d(SX + HP_STILE_W + 17, 0), "pivot line", fontsize=6, color=C_CL, va="center", **FONT)
+    ax.plot([d(-RH - 15, 0)[0], d(SX + HP_STILE_W + 25, 0)[0]], [oy, oy], color=C_CL, lw=0.7, ls=(0, (8, 3, 2, 3)), zorder=8)   # pivot line
+    ax.text(*d(SX + HP_STILE_W + 25, 0), "pivot line", fontsize=6, color=C_CL, va="center", **FONT)
     for wy, sgn in ((-HP_STILE_W, 1), (0, -1)):                                                         # fillet welds bracket→stile
         ax.add_patch(Polygon([d(SX, wy), d(SX, wy + sgn * 4), d(SX - 4, wy)], closed=True, fc=C_OUT, ec="none", zorder=7))
     _leader(ax, *d(-RH * 0.7, RH * 0.7), ox + 10, oy + 78 * s, f"moving hub tube {fmt_dia(PIVOT_HUB_OD)}\n(welded to the bracket's\nsaddle-cut end)", color=C_OUT, fs=6.5)
-    _leader(ax, *d(0, -RP * 0.5), ox - 220, oy - 45 * s, f"FIXED post {fmt_dia(PIVOT_POST_OD)}", color=C_OUT, fs=6.5)
-    _leader(ax, *d(SX + HP_STILE_W, -HP_STILE_W / 2), ox + 150 * s, oy - 60 * s, "LEAF PIVOT-EDGE STILE\n(2×2 RHS)", color=C_OUT, font=FONT_B, fs=6.5)
-    draw_dim_h(ax, d(RH, 0)[0], d(SX, 0)[0], oy + 18 * s, f"{fmt_mm(HP_HINGE_BRKT_L)} on the pivot line", offset=10, fs=5.8, font=FONT)
-    draw_dim_h(ax, d(0, 0)[0], d(SX, 0)[0], oy + 36 * s, f"{fmt_mm(SX)}", offset=10, fs=5.8, font=FONT)
+    _leader(ax, *d(0, -RP * 0.5), ox - 120, oy - 75 * s, f"FIXED post {fmt_dia(PIVOT_POST_OD)}", color=C_OUT, fs=6.5)
+    _leader(ax, *d(SX + HP_STILE_W / 2, -HP_STILE_W), ox + 150 * s, oy - 80 * s, "LEAF PIVOT-EDGE STILE\n(2×2 RHS)", color=C_OUT, font=FONT_B, fs=6.5)
+    draw_dim_h(ax, d(RH, 0)[0], d(SX, 0)[0], oy + 18 * s, f"{fmt_mm(HP_HINGE_BRKT_L)} on the pivot line", offset=24, fs=5.8, font=FONT)
+    draw_dim_h(ax, d(0, 0)[0], d(SX, 0)[0], oy + 36 * s, f"{fmt_mm(SX)}", offset=24, fs=5.8, font=FONT)
     draw_dim_v(ax, d(SX + HP_STILE_W, 0)[0] + 40, d(0, -HP_STILE_W)[1], oy, f"{fmt_mm(HP_STILE_W)} bracket = stile", offset=24, fs=5.8, font=FONT, right=True)
 
     draw_notes(ax, [
@@ -2561,7 +2561,7 @@ def sheet14():
         "FILLET-WELDED to it, its other end to the leaf's PIVOT-EDGE STILE — so",
         "the hub + leaf frame + drum cage swing as ONE weldment about the fixed",
         "post. No bolts pass through the closed stile; all-welded steel.",
-        ], ox - 40 * s, oy - 130 * s, spacing=40, fs=6.0, width=800, font=FONT)
+        ], ox - 40 * s, oy - 130 * s, spacing=40, fs=6.0, width=850, font=FONT)
 
     title_block(ax, f"SHEET 14 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",

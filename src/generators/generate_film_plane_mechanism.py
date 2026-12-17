@@ -1060,7 +1060,7 @@ def view_a(ax):
     draw_dim_v(ax, 108, 160 + FP_FRAME_BOT_RAISE, 270, f"{270 - 160 - FP_FRAME_BOT_RAISE}mm\nfilm bottom\nvs rail\ncentre", offset=14, fs=5.4, color=DIM, font=FONT)
 
     # ── leaders ──
-    leader(ax, 60, 270, -30, 350, "DEPTH RAIL (Y) — 3×1.5 6061 Al U-channel, web-vertical,\nruns in Yd; the traverse (~2.4 m floor rail)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(ax, 60, 270, -30, 370, "DEPTH RAIL (Y) — 3×1.5 6061 Al U-channel, web-vertical,\nruns in Yd; the traverse (~2.4 m floor rail)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, 190, 253, 232, 262, f"4-wheel acetal skate — {fmt_dia(SKATE_ROLLER_OD)} LOAD rollers on the bottom flange\n+ {fmt_dia(SKATE_KEEPER_OD)} KEEPER rollers under the top flange (captive)", ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, 210, 210, 232, 210, "wide carriage plate (red) — hangs from the skate axles", ha="left", fs=5.8, color=C_CAR, font=FONT, bbox=LBL_BG)
     leader(ax, _hy1 + 6, _bb + 23, 232, 440, "RAIL BRAKE (BL, BR) — 5128A63 hold-down toggle clamp along the rail:\nbase on a 304 seat angle, M4 spindle lengthened to the top flange,\nhandle toward the pinhole (end view: Section A-A)",
@@ -1220,16 +1220,16 @@ def section_aa(ax, top=False):
         draw_dim_h(ax, 5, 43, -10, fmt_mm(FP_RAIL_FLANGE), offset=7, fs=5.4, color=DIM, above=False, font=FONT)
     # leaders
     if not top:
-        leader(ax, 2, 38, -25, 28, "WEB (outboard,\nsplice face)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, 2, 70, -35, 85, "WEB (outboard,\nsplice face)", ha="left", fs=5.0, color=OUT, font=FONT)
     if not top:
-        leader(ax, 11, 6, -26, -28, f"{fmt_dia(SKATE_ROLLER_OD)} LOAD roller on {fmt_dia(SKATE_AXLE_OD)} axle —\nwide face, ~4mm\nto web + lip", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, 11, 6, -35, -28, f"{fmt_dia(SKATE_ROLLER_OD)} LOAD roller on {fmt_dia(SKATE_AXLE_OD)} axle —\nwide face, ~4mm\nto web + lip", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
         leader(ax, 23, zk + 1, 80, 74, f"KEEPER roller {fmt_dia(SKATE_KEEPER_OD)} — runs {fmt_mm(SKATE_KEEPER_CLR)} under\nthe top flange = anti-lift\n(shock / reversal)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
     if not top:
-        leader(ax, 41, 12, 80, 5, "LIP on the bottom flange —\nstops X walk-off on swing", ha="left", fs=5.0, color=C_TILT, font=FONT, bbox=LBL_BG)
+        leader(ax, 41, 12, 80, 5, "LIP on the bottom flange —\nstops X walk-off on swing", ha="left", fs=5.0, color=C_TILT, font=FONT, lbl_bg=True)
     if not top:
-        leader(ax, 57, 2, 80, -12, "M6 flat-head FLUSH in the plate → tapped axle;\nwasher + circlip on the free end (F3)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, 104, -17 if top else 33, 96, 0 if top else 50, "→ cross-slide stack (Z/X)\n→ rod end → film corner", ha="left", fs=5.0, color=DIM, font=FONT, bbox=LBL_BG)
+        leader(ax, 57, 2, 80, -12, "M6 flat-head FLUSH in the plate → tapped axle;\nwasher + circlip on the free end (F3)", ha="left", fs=5.0, color=OUT, font=FONT, lbl_bg=True)
+    leader(ax, 104, -17 if top else 33, 96, 0 if top else 50, "→ cross-slide stack (Z/X)\n→ rod end → film corner", ha="left", fs=5.0, color=DIM, font=FONT, lbl_bg=True)
     ax.text(-26, 142, "SECTION B-B — TOP carriage (TR knob brake; TL none)" if top else "SECTION A-A — BOTTOM (weight) carriage",
             fontsize=6.8, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
     ax.text(-26, 135, "as A-A; the carriage plate grows DOWN" if top else "web-vertical channel",
@@ -1520,7 +1520,7 @@ def _stub_carrier(ax):
         _rect(ax, dx - 3, -9.5, 6, 9.5 + t + 6, C_PIN, z=7)                                    # M6 flat-head + nyloc
     draw_dim_h(ax, -W / 2, W / 2, -12, f"{fmt_stock(W)} tube", fs=4.4, font=FONT, above=False)
     draw_dim_h(ax, -gap, gap, t + 3, f"{fmt_mm(2 * gap)} inside (ref)", fs=4.4, font=FONT)
-    draw_dim_v(ax, -W / 2 - 4, yc, yc + FP_ROD_END_CTR_LEN, f"{FP_ROD_END_CTR_LEN}mm ball → shank end", fs=4.4, font=FONT)
+    draw_dim_v(ax, -W / 2 - 15, yc, yc + FP_ROD_END_CTR_LEN, f"{FP_ROD_END_CTR_LEN}mm ball → shank end", offset=8, fs=4.4, font=FONT)
     leader(ax, gap + t / 2, W - 10, 30, 64, "clevis U: 36mm ring of\n2×2×0.18in 304 tube, one wall\ncut off (89825K87) — Sheet F12", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, 8, hy0 + FP_HANGER_T + 4, 16, 108, "shank ½-20 through a Ø13 hole;\na jam nut each side", fs=4.4, color=OUT, font=FONT, bbox=LBL_BG, ha="left")
     leader(ax, -FP_CLEVIS_SCREW_X, -6, -48, -26, "2× M6×20 flat-head from the\nimage side (flush) + nyloc", fs=4.6, color=C_PIN, font=FONT, bbox=LBL_BG, ha="left")

@@ -508,7 +508,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [360 brass flat bar ½ × ¼in, 2 ft — cross-slide gibs (4 × 60mm)](https://www.mcmaster.com/8954K411/) (8954K411) | 1 2 ft bar | McMaster-Carr | film | far-walkway | $19 |
 | Aperture dark slide / cap | 1 ea | Local fab | optics | pinhole-wall | $15–$30 |
 | Baffle duct sheet metal (fans) | 1 lot | Local fab | ventilation | whole-container | $30 |
-| [Bearing mount plates — low-carbon steel bar 1/2 × 10in × 2 ft (McMaster 7702N731), both Ø240 discs](https://www.mcmaster.com/7702N731/) (7702N731) | 1 ea | McMaster-Carr | lightlock | left | $209 |
+| [Bearing mount plates — low-carbon steel bar 1/2 × 10in × 3 ft (McMaster 7702N733), both Ø240 discs](https://www.mcmaster.com/7702N733/) (7702N733) | 1 ea | McMaster-Carr | lightlock | left | $209 |
 | Cantilever bracket — standard (near/far) | 11 ea | Local fab | walkway | whole-container | $330–$550 |
 | Cantilever bracket — widened (near) | 5 ea | Local fab | walkway | whole-container | $200–$350 |
 | Combined corner plate (right corners) | 2 ea | Local fab | walkway | right | $50–$80 |

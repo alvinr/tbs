@@ -1900,10 +1900,10 @@ def _frame_ga(mirror=False):
     CR = LT_FRAME_RHS                       # drum-cage RHS (50×50)
     BT = HP_FIXED_BOX_T
 
-    fig, ax = plt.subplots(figsize=(16, 15))
+    fig, ax = plt.subplots(figsize=(20, 15))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(*( (PW + 360, -560) if mirror else (-560, PW + 360) ))   # reversed x → mirror (exterior view)
+    ax.set_xlim(*( (PW + 900, -1100) if mirror else (-1100, PW + 900) ))   # reversed x → mirror (exterior view)
     ax.set_ylim(-360, PH + 320)
 
     def vbar(x, z0, z1, label=None, lp=None):        # vertical RHS member

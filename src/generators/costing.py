@@ -236,7 +236,7 @@ LIGHTLOCK = [
     LineItem("1.500 × 1.500 × 0.120in SS RHS pull-handle stile (cap→cap), 76in", 99, 99, 99, "carries the pull load into the Al caps (not the HDPE wall); $99.73 firm (Metal Supermarkets, 2026-12-17)."),
     LineItem("Matte-black interior finish", 40, 55, 70, "scuff + flat-black touch-in"),
     LineItem("Bolts/nuts/isolation washers — cap/ring/collar/stile/handle/edge/housing (SS)", 95, 95, 95, "≈$95 firm, McMaster (F1–F7 + W; one pack per line). 2026-08-25: F5 handle feet → 1/4\" rivet-nuts in the hollow wall (+$8); F2/F3 ring/collar→beam → CSK M10 91294A334 (−$6)."),
-    LineItem("Bearing mount plates ×2 — 1/2 × 10in × 2 ft steel bar (McMaster 7702N731)", 209, 209, 209, "2026-08-26: REPLACES the ring/collar rivet-nuts (−$53) — the ring's Ø165 bolt circle is far wider than the 50mm axle beam, so it taps into a Ø230×12 steel plate fillet-welded across the beam (the 12mm plate taps directly). ~3.4 kg ea; est. material + cut."),
+    LineItem("Bearing mount plates ×2 — 1/2 × 10in × 3 ft steel bar (McMaster 7702N733)", 209, 209, 209, "2026-08-26: REPLACES the ring/collar rivet-nuts (−$53) — the ring's Ø165 bolt circle is far wider than the 50mm axle beam, so it taps into a Ø230×12 steel plate fillet-welded across the beam (the 12mm plate taps directly). ~3.4 kg ea; est. material + cut."),
     LineItem("Blind rivets + backup washers — brush-holder → drum OD (97447A015)", 16, 16, 16, "$10.78 rivets + ~$5 backup washers (blind side, no pull-through in the soft HDPE); the holder is primary-bonded with DP8010."),
     LineItem("Fabrication — roll + weld 2 cylinders, roll rim-angle, fit metal caps/bearings (16–22 hrs)", 800, 975, 1150, "Local plastic + metal fab"),
 ]

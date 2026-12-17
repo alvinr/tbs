@@ -122,7 +122,7 @@ interchangeable ICP-02 Ø80 carrier (SS-302 pinhole board or a Copal/Compur 0/1/
 | Housing rivet ring heel radius (rolled 1×1×1/8in steel angle, 4 segments) | <!-- BEGIN cdm:LT_HOUSING_RING_R -->395<!-- END cdm:LT_HOUSING_RING_R -->mm | `LT_HOUSING_RING_*` |
 | Drum outer radius (rotating) | <!-- BEGIN cdm:LT_DRUM_OR -->379<!-- END cdm:LT_DRUM_OR -->mm | `LT_DRUM_OR` |
 | Opening arc (each) | <!-- BEGIN cdm:LT_OPENING_DEG -->80<!-- END cdm:LT_OPENING_DEG -->° | `LT_OPENING_DEG` |
-| Top Z (walkway-lifted) | <!-- BEGIN cdm:DRUM_H_LT -->2118.85<!-- END cdm:DRUM_H_LT -->mm | `DRUM_H_LT` |
+| Top Z (walkway-lifted) | <!-- BEGIN cdm:DRUM_H_LT -->2118.05<!-- END cdm:DRUM_H_LT -->mm | `DRUM_H_LT` |
 
 *Components: fixed Ø800 aluminum housing with two 80° openings (exterior + interior-onto-walkway,
 180° apart); single-opening C-shell rotating drum (Ø<!-- BEGIN fact:lt_drum_od_mm -->758<!-- END fact:lt_drum_od_mm -->, ~Ø<!-- BEGIN fact:lt_drum_bore_mm -->752<!-- END fact:lt_drum_bore_mm --> bore, NO internal fins) — light-tight

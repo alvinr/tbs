@@ -120,7 +120,7 @@ is slightly lower than the whole-panel figure carried in the
 | | **C subtotal** | | **40.8** |
 | **D · Bay** | Punch-out bay walls | 1/8" HDPE, 6.39m² (0.89m deep) | 19.3 |
 | **E · Cage** | Cage posts + rails + top axle beam | 2×2×0.120in steel SHS, 16.9m | 77.5 |
-|  | Bottom axle beam | 50×40×3 RHS, 0.96m | 3.8 |
+|  | Bottom axle beam | 2×1-1/2×0.120in steel RHS, 0.96m | 3.8 |
 |  | Bearing mount plates (2) | Ø240×12 steel | 8.5 |
 | | **E subtotal** | | **89.8** |
 | **F · Seals** | Perimeter EPDM gasket | 20mm, 9.0m | 0.5 |
@@ -207,7 +207,7 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Housing openings | Two, **80° arc each, 180° apart** (full height) — one facing the exterior, one facing the interior/walkway |
 | Rotating drum | 1/8in HDPE C-shell, **Ø<!-- BEGIN fact:lt_drum_od_mm -->758<!-- END fact:lt_drum_od_mm -->mm OD** (~Ø<!-- BEGIN fact:lt_drum_bore_mm -->752<!-- END fact:lt_drum_bore_mm -->mm bore), single **80° opening**, edge-stiffened, rotates inside the housing on a <!-- BEGIN fact:lt_run_gap_mm -->16<!-- END fact:lt_run_gap_mm -->mm running gap |
 | Internal baffles | **None** — light-tightness is by the fixed-housing geometry (openings <90°, 180° apart; §3.5) |
-| Drum/housing height | <!-- BEGIN fact:lt_drum_height_mm -->1,889<!-- END fact:lt_drum_height_mm -->mm drum, bottom-cap underside (229.65mm AFF) to top-cap top (2,118.85mm AFF), derived to fit inside the cage (Z140 bottom, Z2,234 top — 15mm under the leaf top rail); <!-- BEGIN fact:lt_drum_clear_height_mm -->1,873<!-- END fact:lt_drum_clear_height_mm -->mm standing clear height between the cap inner faces |
+| Drum/housing height | <!-- BEGIN fact:lt_drum_height_mm -->1,890<!-- END fact:lt_drum_height_mm -->mm drum, bottom-cap underside (229.65mm AFF) to top-cap top (2,118.85mm AFF), derived to fit inside the cage (Z140 bottom, Z2,234 top — 15mm under the leaf top rail); <!-- BEGIN fact:lt_drum_clear_height_mm -->1,874<!-- END fact:lt_drum_clear_height_mm -->mm standing clear height between the cap inner faces |
 | Mounting | Carried with the panel: the panel bottom rides at the 217mm floor gap and the drum-cage underside clears the walkway posts and tray rim as it swings (§5.3). The operator steps up from the walkway deck into the drum |
 | Weight | §2.4 groups B (fixed housing) and C (rotating drum) |
 | Top cap | 8mm 6061-T6 aluminum disc, bolted stub-shaft hub (Ø116 steel flange, 6×M8 countersunk, nested in the bearing ring 5mm short of the bearing); the HDPE shell laps + SS-rivets + DP8010 to a rolled rim-angle riveted under the cap, and ends flush with the cap face (see Light-Trap Sheet 4) |
@@ -408,8 +408,8 @@ cantilever posts** (Z115), which stay bolted during the swing and stand taller t
 processing-tray rim (Z70–81 on the sloped floor). The cage clears the posts by **25mm** and the
 tray rim by at least 59mm (the bottom axle beam uses a shallower section to win 10mm). The cage
 limits (Z140 bottom, Z2,234 top) are the inputs; the drum is derived from them through the two
-hub stacks (Light-Trap Sheet 5), which puts the bottom cap at Z229.65 and leaves <!-- BEGIN fact:lt_drum_clear_height_mm -->1,873<!-- END fact:lt_drum_clear_height_mm -->mm clear between
-the cap inner faces, clearing a <!-- BEGIN fact:lt_operator_height_mm -->1,780<!-- END fact:lt_operator_height_mm -->mm operator by <!-- BEGIN fact:lt_operator_headroom_mm -->93.2<!-- END fact:lt_operator_headroom_mm -->mm.
+hub stacks (Light-Trap Sheet 5), which puts the bottom cap at Z229.65 and leaves <!-- BEGIN fact:lt_drum_clear_height_mm -->1,874<!-- END fact:lt_drum_clear_height_mm -->mm clear between
+the cap inner faces, clearing a <!-- BEGIN fact:lt_operator_height_mm -->1,780<!-- END fact:lt_operator_height_mm -->mm operator by <!-- BEGIN fact:lt_operator_headroom_mm -->94.3<!-- END fact:lt_operator_headroom_mm -->mm.
 
 **Why the panel bottom is stepped (corner zones at 282mm).** The 217mm gap above is the *center*
 zone, under the drum bay. The near/far **corner zones** of the panel bottom step **up** to **282mm**

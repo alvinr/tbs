@@ -731,7 +731,7 @@ def sheet2():
     leader(ax, (_CGR - 25, cage_yb + 25), (D_XR + 400, cage_yb + 40),
            "DRUM SUPPORT CAGE (4-wall 50×50 steel box) — WELDED\nto the frame: the center-zone jambs weld to the back\ncorner posts' outboard faces (cage + frame = one weldment)", col=C_STEEL, fs=6)
     leader(ax, (_CGL + (_CGR - _CGL) * 0.32, cage_yb + RAIL / 2), (D_XL + 50, cage_yb - 120),
-           f"CAGE TOP PERIMETER RAILS\n(50×50 RHS ring, above the\nH={SECTION_AA_Z} cut — shown hidden)", col=C_STEEL, fs=5.8)
+           f"CAGE TOP PERIMETER RAILS\n({fmt_in(LT_FRAME_RHS)[:-2]}×{fmt_in(LT_FRAME_RHS)} SHS ring, above the\nH={SECTION_AA_Z} cut — shown hidden)", col=C_STEEL, fs=5.8)
     # cage → frame connection: the cage's BACK corner posts LAND INSIDE the frame jambs — the cage
     # interior face (CAGE_YT) sits at panel depth ~90mm, WITHIN the 40–160 frame depth — so cage +
     # frame are ONE weldment, welded along the embedded overlap (matches the 3D lighttrap model, where
@@ -1797,7 +1797,7 @@ def sheet7():
     _wt = 8                                           # drawn wall (exaggerated; true 3mm) — the RHS is hollow
     ax.add_patch(Rectangle((bx, by), bw, bh, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=3))
     ax.add_patch(Rectangle((bx + _wt, by + _wt), bw - 2 * _wt, bh - 2 * _wt, fc=BG, ec=C_OUT, lw=0.9, zorder=3.5))  # hollow
-    leader(ax, (bx + 5, by + _wt / 2), (120, 50), "frame top/bottom BEAM 50×50×3 RHS\n(HOLLOW — cap rivets to its outer wall)", col=C_OUT)
+    leader(ax, (bx + 5, by + _wt / 2), (120, 50), "frame top/bottom BEAM 2×2×0.120in SHS\n(HOLLOW — cap rivets to its outer wall)", col=C_OUT)
     # Plain HDPE cap ON the outside (top) of the beam — NO cut-out
     capz = by + bh                                  # cap underside = beam outer face
     ax.add_patch(Rectangle((30, capz), 150, 14, fc=C_PLASTIC, ec=C_OUT, lw=1.4, zorder=4))
@@ -1834,7 +1834,7 @@ def sheet7():
     # top/bottom rails (one weldment), so riveting the surround here ties it to the panel frame.
     fx, fy, fw, ft = 210, 96, 96, 12
     ax.add_patch(Rectangle((fx, fy), fw, ft, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=4))
-    leader(ax, (fx + 20, fy), (206, 52), "drum-CAGE post 50×50×3 RHS\n(welded into the panel frame)", col=C_OUT)
+    leader(ax, (fx + 20, fy), (206, 52), "drum-CAGE post 2×2×0.120in SHS\n(welded into the panel frame)", col=C_OUT)
     # HDPE surround skin lapped OVER the flange
     ax.add_patch(Rectangle((fx + 8, fy + ft), fw - 8, 10, fc=C_PLASTIC, ec=C_OUT, lw=1.4, zorder=5))
     leader(ax, (fx + 30, fy + ft + 5), (220, 160), f"HDPE surround lap\n{fmt_in(T_SKIN)} skin/wall", col=C_OUT)

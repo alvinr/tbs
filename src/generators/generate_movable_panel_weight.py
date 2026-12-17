@@ -37,7 +37,7 @@ RHO_EPDM  = 140       # closed-cell EPDM/neoprene compression foam (typ.)
 
 # 2×2×0.120in steel SHS (#26: was 50×50×3 nominal): 50.8² − 44.7² = 582 mm² → 4.57 kg/m
 RHS_KG_PER_M = (50.8**2 - 44.7**2) * 1e-6 * RHO_STEEL
-# Bottom axle beam: 50×40×3 RHS (LT_BBEAM_H deep)
+# Bottom axle beam: 2 × 1-1/2 × 0.120in RHS (LT_BBEAM_H deep)
 BBEAM_KG_PER_M = (k.LT_AXLE_BEAM_W * k.LT_BBEAM_H
                   - (k.LT_AXLE_BEAM_W - 2 * k.LT_AXLE_BEAM_T) * (k.LT_BBEAM_H - 2 * k.LT_AXLE_BEAM_T)) * 1e-6 * RHO_STEEL
 G = 9.81
@@ -123,7 +123,7 @@ def _rows():
     rhs_len = 4 * cage_post + 4 * cage_depth + 4 * bay_w + bay_w
     add("E Cage", "Cage posts + rails + top axle beam", f"2×2×0.120in steel SHS, {rhs_len:.1f}m",
         rhs_len * RHS_KG_PER_M, cage_c)
-    add("E Cage", "Bottom axle beam", f"{k.LT_AXLE_BEAM_W}×{k.LT_BBEAM_H}×{k.LT_AXLE_BEAM_T} RHS, {bay_w:.2f}m",
+    add("E Cage", "Bottom axle beam", f"2×1-1/2×0.120in steel RHS, {bay_w:.2f}m",
         bay_w * BBEAM_KG_PER_M, drum_c)
     plate = math.pi * (k.LT_BRG_PLATE_OD / 2000.0) ** 2 * (k.LT_BRG_PLATE_T / 1000.0) * RHO_STEEL
     add("E Cage", "Bearing mount plates (2)", f"Ø{k.LT_BRG_PLATE_OD}×{k.LT_BRG_PLATE_T} steel", 2 * plate, drum_c)

@@ -37,7 +37,7 @@ from tbs_constants import (LT_BRG_BORE, LT_BRG_OD, LT_BRG_W, LT_STUB_FLANGE_OD, 
                            HP_PULL_HANDLE_FOOT_T, HP_PULL_HANDLE_FOOT_H, LT_FRAME_WELD, LT_RUN_GAP, LT_DRUM_HEIGHT,
                            LT_LBRG_Z0, LT_BBEAM_H, LT_BEAM_STANDOFF, LT_HOUSING_RIVET_Z_TOP, LT_HOUSING_RIVET_Z_BOT,
                            LT_TOPRING_SHOULDER_D)
-from tbs_drawing import (
+from tbs_drawing import (fmt_tube, 
     draw_dim_h, draw_dim_v, draw_rect, draw_circle, draw_cl_v, draw_cl_h,
     leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in,
 )
@@ -331,7 +331,7 @@ def draw_sheet1():
            fs=6, color=C_OUT, ha="center", arrow_style="->", font=FONT)
     leader(ax, X_AX, z_ubrg + LT_BRG_W + LT_BRG_PLATE_T / 2 + 30,
            HO_L - 275, Z_TBM1 + 260,
-           f"TOP AXLE BEAM {LT_AXLE_BEAM_W}×{LT_AXLE_BEAM_H} (end-on)\non the {fmt_dia(LT_BRG_PLATE_OD)} mount plate\n(spans Yd — full span on Sheet 8)",
+           f"TOP AXLE BEAM {fmt_tube(LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T)} (end-on)\non the {fmt_dia(LT_BRG_PLATE_OD)} mount plate\n(spans Yd — full span on Sheet 8)",
            fs=6, color=C_DIM, ha="center", arrow_style="->", font=FONT)
 
     # ── Grab rail on a STEEL STILE spanning the two caps — the pull load goes into the
@@ -1609,10 +1609,10 @@ def draw_sheet8():
            f"CORNER POST\n{RHS}×{RHS}×{LT_FRAME_T} RHS (×4)\nwelded into panel rails",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     leader(ax, *fe(cyl + 150, Z_CTOP - BH / 2), *fe(cyl - 80, Z_CTOP + 110),
-           f"TOP AXLE BEAM {LT_AXLE_BEAM_H}×{LT_AXLE_BEAM_W}×{LT_AXLE_BEAM_T} RHS\nCLEAR above the cap — bearing\nhangs below (drum hangs from it)",
+           f"TOP AXLE BEAM {fmt_tube(LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T)} SHS\nCLEAR above the cap — bearing\nhangs below (drum hangs from it)",
            fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     leader(ax, *fe(cyl + 150, Z_CBOT + LT_BBEAM_H / 2), *fe(cyl + 280, Z_CBOT - 130),
-           f"BOTTOM AXLE BEAM {LT_AXLE_BEAM_W}×{LT_BBEAM_H} RHS\n+ floor anchor (lower bearing sits above it)",
+           f"BOTTOM AXLE BEAM {fmt_tube(LT_AXLE_BEAM_W, LT_BBEAM_H, LT_AXLE_BEAM_T)} RHS\n+ floor anchor (lower bearing sits above it)",
            fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     leader(ax, *fe(CY + LT_BRG_OD / 2, z_ubrg + LT_BRG_W / 2),
            *fe(CY + 370, z_ubrg + 220), "SKF 6215 ×2\n(upper hangs below top beam;\nlower floats above bottom beam)", fs=6.5,
@@ -1710,7 +1710,7 @@ def draw_sheet8():
     draw_dim_v(ax, fp(cx0, 0)[0] - 80, fp(cx0, cyl)[1], fp(cx0, cyr)[1],
                f"{fmt_mm(cW_y)} (Yd)", offset=55, fs=7, font=FONT)
     leader(ax, hc[0] + LT_AXLE_BEAM_W / 2, hc[1] + 120, fp(cx1, cyr)[0] + 70, fp(cx1, cyr)[1] - 270,
-           f"AXLE BEAM {LT_AXLE_BEAM_H}×{LT_AXLE_BEAM_W} RHS\ncarries central SKF 6215 at midspan",
+           f"AXLE BEAM {fmt_tube(LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T)} SHS\ncarries central SKF 6215 at midspan",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     leader(ax, *fp(cx0 + RHS / 2, cyr - RHS / 2), fp(cx0, cyr)[0] - 40, fp(cx0, cyr)[1] + 50,
            f"CORNER POST + PERIMETER RAILS\n{RHS}×{RHS}×{LT_FRAME_T} RHS welded box",
@@ -1746,7 +1746,7 @@ def draw_sheet8():
     notes = [
         "SUPPORT FRAME — INTEGRATED STEEL WELDED BOX CAGE (part of the swing-panel weldment)",
         f"Box: {RHS}×{RHS}×{LT_FRAME_T} steel RHS — 4 corner posts + perimeter rails (welded). No jamb posts: the two HDPE arc panels slide into 4 Al H-mullions at the opening edges (below).",
-        f"Axle beams: top {LT_AXLE_BEAM_H}×{LT_AXLE_BEAM_W}×{LT_AXLE_BEAM_T} steel RHS (= the perimeter section), bottom {LT_AXLE_BEAM_W}×{LT_BBEAM_H}×{LT_AXLE_BEAM_T} (shallower: the lower bearing floats, and it holds the cage clear of the walkway floor-leg posts) — the {fmt_mm(LT_AXLE_BEAM_SPAN)} span is barely stressed, δ≈0.3mm under the hung drum), span Yd ({fmt_mm(LT_AXLE_BEAM_SPAN)}) at the drum axis; carry the SKF 6215 at midspan (drum hangs from the top beam).",
+        f"Axle beams: top {fmt_tube(LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T)} steel SHS (= the perimeter section), bottom {fmt_tube(LT_AXLE_BEAM_W, LT_BBEAM_H, LT_AXLE_BEAM_T)} (shallower: the lower bearing floats, and it holds the cage clear of the walkway floor-leg posts) — the {fmt_mm(LT_AXLE_BEAM_SPAN)} span is barely stressed, δ≈0.3mm under the hung drum), span Yd ({fmt_mm(LT_AXLE_BEAM_SPAN)}) at the drum axis; carry the SKF 6215 at midspan (drum hangs from the top beam).",
         f"Bearing mount plate: {fmt_dia(LT_BRG_PLATE_OD)}×{LT_BRG_PLATE_T} steel disc welded across each beam — the ring/collar bolt to THIS, not the beam wall (their {fmt_dia(LT_RING_BOLT_PCD)} bolt circle is far wider than the {fmt_mm(LT_AXLE_BEAM_W)} beam). Seats: upper isolated 6061-T6 Al ring ({fmt_dia(LT_TOPRING_OD)}, {LT_FRAME_MOUNT_BOLT_TOP}×M10); lower steel collar ({fmt_dia(LT_COLLAR_OD)}, {LT_FRAME_MOUNT_BOLT_BOT}×M10).",
         f"Housing = TWO 100° HDPE arc panels (no welded seam) that slide into {LT_HBAR_N}× Al H-mullions (Eagle SGN-113 H-divider) at the opening edges + sill/header band pieces; the panels' top/bottom rows blind-rivet to a rolled steel RIVET RING welded to the beams (Sheet 9). The H-mullion ends bolt (M{LT_HBAR_END_BOLT} via L-clip) to 4× 1×1×1/8 Al angle SUPPORT STRIPS (gold, plan — one across each opening top+bottom, rail-to-rail) that blind-rivet to the beams — see Sheet 9. Drum rotates free inside.",
         "The cage is welded into the panel top/bottom rails → one structure, swings together. Panel frame owned by the hinged-panel report.",
@@ -1818,7 +1818,7 @@ def draw_sheet9():
     draw_dim_v(ax, HOUT + 45, ZA - RDZ, ZA, f"{fmt_mm(round(LT_HOUSING_RIVET_DZ, 1))} RIVET ROW\n(below the beam face)", offset=40, fs=6.2, right=True, font=FONT)
     draw_dim_h(ax, 0, HOUT, ZA - RL - 215, f"{fmt_mm(LT_HOUSING_T)} (3/16in) SKIN", offset=24, fs=6.2, above=False, font=FONT)
     leader(ax, -230, ZA + _fw / 2, -150, ZA + BMH + 55,
-           f"TOP AXLE BEAM {LT_AXLE_BEAM_H}×{LT_AXLE_BEAM_W}×{LT_AXLE_BEAM_T} RHS (Sheet 8) — runs radially\nthrough the skin notch (EPDM light-seal, note 2)",
+           f"TOP AXLE BEAM {fmt_tube(LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T)} SHS (Sheet 8) — runs radially\nthrough the skin notch (EPDM light-seal, note 2)",
            fs=6.5, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     leader(ax, -RL * 0.45, ZA - RT, -172, ZA - 125,
            f"RIVET RING\n{fmt_in(LT_HOUSING_RING_LEG)}×{fmt_in(LT_HOUSING_RING_LEG)}×{fmt_in(LT_HOUSING_RING_T)} A36\nangle, rolled\nLEG-IN, heel R{fmt_num(LT_HOUSING_RING_R)}",
@@ -2112,10 +2112,10 @@ def draw_sheet10():
            f"RUNNING GAP {fmt_mm(LT_RUN_GAP)} — {LT_WIPER_N}× 74405T126 strip brushes in\n8813T426 holders FLANGE-RIVETED to the ROTATING\ndrum OD, bristles wiping the fixed bore\n(Sheets 4/7)",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     leader(ax, LT_AXLE_BEAM_SPAN / 2 - 60, Z_BEAM0 + LT_AXLE_BEAM_H / 2, 575, Z_BEAM0 + 120,
-           f"AXLE BEAM {LT_AXLE_BEAM_H}×{LT_AXLE_BEAM_W} steel RHS — carries the central\nbearing + the fixed housing;\nswing-panel weldment (Sheet 8)",
+           f"AXLE BEAM {fmt_tube(LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T)} steel SHS — carries the central\nbearing + the fixed housing;\nswing-panel weldment (Sheet 8)",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     leader(ax, POST_R0 + LT_FRAME_RHS / 2, -35, 575, -35,
-           f"CAGE CORNER POST {LT_FRAME_RHS}×{LT_FRAME_RHS}×{LT_FRAME_T} RHS\nframes the beam end · welded to the panel\nrails (Sheet 8)",
+           f"CAGE CORNER POST {fmt_tube(LT_FRAME_RHS, LT_FRAME_RHS, LT_AXLE_BEAM_T)} SHS\nframes the beam end · welded to the panel\nrails (Sheet 8)",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
     leader(ax, HOR_, -110, 575, -130, f"FIXED HOUSING {fmt_dia(DRUM_D)} (outer skin)\nrotating drum Ø{2 * LT_DRUM_OR} inside",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
@@ -2336,11 +2336,11 @@ def draw_sheet13():
     shs_total = 4 * post + 4 * rail_x + 4 * rail_y + beam
     rows = [
         ("STEEL — welded cage (part of the swing-panel weldment)", None),
-        ("Corner post", f"{R}×{R}×{LT_AXLE_BEAM_T} SHS", 4, f"{round(post)}", "full height Z{0}–{1}".format(LT_CAGE_BOT, LT_CAGE_TOP)),
-        ("Rail, along X (top + bottom, near + far)", f"{R}×{R}×{LT_AXLE_BEAM_T} SHS", 4, f"{round(rail_x)}", "butts between the posts"),
-        ("Rail, along Yd (top + bottom, front + back)", f"{R}×{R}×{LT_AXLE_BEAM_T} SHS", 4, f"{round(rail_y)}", "butts between the posts"),
-        ("Top axle beam (drum axis)", f"{LT_AXLE_BEAM_W}×{LT_AXLE_BEAM_H}×{LT_AXLE_BEAM_T} SHS", 1, f"{round(beam)}", "butts between the X rails"),
-        ("Bottom axle beam (drum axis)", f"{LT_AXLE_BEAM_W}×{LT_BBEAM_H}×{LT_AXLE_BEAM_T} RHS", 1, f"{round(beam)}", "butts between the X rails"),
+        ("Corner post", f"{fmt_tube(R, R, LT_AXLE_BEAM_T)} SHS", 4, f"{round(post)}", "full height Z{0}–{1}".format(LT_CAGE_BOT, LT_CAGE_TOP)),
+        ("Rail, along X (top + bottom, near + far)", f"{fmt_tube(R, R, LT_AXLE_BEAM_T)} SHS", 4, f"{round(rail_x)}", "butts between the posts"),
+        ("Rail, along Yd (top + bottom, front + back)", f"{fmt_tube(R, R, LT_AXLE_BEAM_T)} SHS", 4, f"{round(rail_y)}", "butts between the posts"),
+        ("Top axle beam (drum axis)", f"{fmt_tube(LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T)} SHS", 1, f"{round(beam)}", "butts between the X rails"),
+        ("Bottom axle beam (drum axis)", f"{fmt_tube(LT_AXLE_BEAM_W, LT_BBEAM_H, LT_AXLE_BEAM_T)} RHS", 1, f"{round(beam)}", "butts between the X rails"),
         ("Bearing mount plate", "Ø240 × 12 A36 disc", 2, "—", "welded across each axle beam (Sheets 5–6)"),
         ("Housing rivet-ring segment", "1×1×1/8in A36 angle", 4, f"{round(ring_arc)} arc",
          f"rolled leg-in, heel R{fmt_num(LT_HOUSING_RING_R)}, {ring_deg}° each (Sheet 9)"),
@@ -2373,7 +2373,7 @@ def draw_sheet13():
         y -= 3.8
     draw_notes(ax, [
         "CUT-LIST NOTES:",
-        f"1. Cage section {R}mm as modeled (2in SHS nominal). Square cuts ±0.5mm; posts full height, rails butt between "
+        f"1. Cage section {fmt_tube(R, R, LT_AXLE_BEAM_T)} SHS stock. Square cuts ±0.5mm; posts full height, rails butt between "
         f"the posts, axle beams butt between the X rails; weld every junction all round (Sheet 8). 2×2 SHS total ≈ {shs_total / 1000:.1f} m.",
         f"2. Rivet-ring arc is measured on the heel (R{fmt_num(LT_HOUSING_RING_R)}); roll long and trim each segment to {ring_deg}° — "
         "the ring ends stop 5mm clear of the H-mullion flanges (Sheet 9).",

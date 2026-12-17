@@ -810,8 +810,8 @@ APRON_FIX_W    = 200    # far-pivot FIXED region width (Yd): the pull-out strips
 # (outer skin). Members = steel RHS matching the panel; top/bottom bearing plates. The
 # two 80° openings' free HDPE edges are stiffened by bonded Al U-channels (below), NOT
 # steel jamb posts (dropped 2026-08-23 — lighter, and the housing is one rolled sheet).
-LT_FRAME_RHS       = 50    # cage post / rail RHS section (mm; ~2" SHS, matches the panel frame)
-LT_FRAME_T         = 3     # RHS wall (mm)
+LT_FRAME_RHS       = 50.8  # cage post / rail section = 2 × 2 × 0.120in SHS stock (mm; matches the panel frame)
+LT_FRAME_T         = 3.05  # RHS wall (mm) — 0.120in stock
 LT_FRAME_PLATE_T   = 10    # top/bottom bearing-plate thickness (mm steel)
 LT_TOPRING_OD      = 240   # upper bearing seat: isolated 6061-T6 Al top ring OD (mm); ID = bearing OD.
                            # Widened 200→240 (2026-08-27) so the ring→plate CSK bolt circle clears the
@@ -828,12 +828,12 @@ LT_FRAME_MOUNT_BOLT_BOT = 8   # collar → mount-plate bolts (M10)
 # 100×50 was unnecessary. The bearing RING/collar (Ø240 OD, Ø200 bolt circle) is far
 # wider than the 50mm beam, so it bolts to a BEARING MOUNT PLATE welded across the beam —
 # NOT the beam wall (only 2 of 6 bolts would land on a 50mm beam).
-LT_AXLE_BEAM_H     = 50    # TOP beam depth (mm) — 50×50×3 steel RHS (carries the ~330kg drum hang)
-LT_BBEAM_H         = 40    # BOTTOM beam depth (mm) — 40mm-deep RHS, shallower than the top: the lower
+LT_AXLE_BEAM_H     = 50.8  # TOP beam depth (mm) — 2 × 2 × 0.120in SHS stock (carries the ~330kg drum hang)
+LT_BBEAM_H         = 38.1  # BOTTOM beam depth (mm) — 2 × 1-1/2 × 0.120in RHS stock, shallower than the top: the lower
                           # bearing FLOATS (radial-only, low load), so a shallower beam is fine, and it
                           # lifts the cage bottom 10mm to hold 25mm clearance over the Z115 floor-leg posts
-LT_AXLE_BEAM_W     = 50    # beam width (mm)
-LT_AXLE_BEAM_T     = 3     # beam wall (mm)
+LT_AXLE_BEAM_W     = 50.8  # beam width (mm) — 2in stock
+LT_AXLE_BEAM_T     = 3.05  # beam wall (mm) — 0.120in stock
 LT_AXLE_BEAM_SPAN  = DRUM_CAGE_YD_R - DRUM_CAGE_YD_L   # 962 — beam clear span (Yd)
 LT_BRG_PLATE_OD    = 240   # bearing mount-plate OD (mm) — matches the ring/collar OD; carries the ring's Ø200 6×M10 circle across the 50mm beam
 LT_BRG_PLATE_T     = 12    # mount-plate thickness (mm) — steel, welded to the beam; ring/collar bolt into it

@@ -1018,13 +1018,13 @@ def sheet3():
                 [BRKT_ARM_Z + z_off - 3, BRKT_ARM_Z + z_off + 3],
                 color=C_OUT, lw=0.6, zorder=5)
 
-    _leader(ax, WK_START + (WK_END - WK_START) / 2, WALKWAY_H + 5,
-           WK_START + (WK_END - WK_START) / 2 + 300, WALKWAY_H + 200,
+    _leader(ax, WK_START, WALKWAY_H - 5,
+           WK_START + (WK_END - WK_START) / 2 + 350, WALKWAY_H - 5,
            f"WALKWAY DECK — REMOVABLE\n(lifts out for transport;\nno swing interference)\n{fmt_mm(WALKWAY_GRATE_T)} grate at Z={fmt_mm(WALKWAY_H)}",
            color=C_WALKWAY, fs=5.5)
 
     # Walkway deck height dimension
-    draw_dim_v(ax, WK_END + 30, H_FLOOR, WALKWAY_H,
+    draw_dim_v(ax, WK_START + 15, H_FLOOR, WALKWAY_H,
           f"{fmt_mm(WALKWAY_H)}\nDECK", offset=30, fs=6, right=True, font=FONT)
 
     # ── Panel-swing transport note ───────────────────────────────────────────
@@ -1236,7 +1236,7 @@ def sheet3():
             ((BRACE_RHS / 2, PANEL_FLOOR_GAP_SIDE + BRACE_RHS / 2), (ZB_T - 25, "Leaf bottom beam — 2×2×0.120 RHS\n(corner leaf bottom at the step line)")),
             ((_AX0 - APRON_STRIP_T / 2, PANEL_FLOOR_GAP_SIDE - APRON_LIP_DROP / 2), (PANEL_FLOOR_GAP_SIDE - 5, "LIP cleat B1 (ply) — downstand under the\nleaf; the strip top butts it (Sheet 16)")),
             ((_AX0 - APRON_STRIP_T / 2, _B2_TOP - APRON_B2_H / 2), (_B2_TOP - 30, "B2 batten on the strip — door-side span\nlatches bridge B1 ↔ B2 (Sheet 16)")),
-            ((PANEL_CORNER_T - APRON_STRIP_T / 2, PANEL_FLOOR_GAP_SIDE - 60), (APRON_BASE_TOP + 40, "PULL-OUT strip (removable) — lifts out\nof the chamfer for the transport swing")),
+            ((PANEL_CORNER_T - APRON_STRIP_T / 2, PANEL_FLOOR_GAP_SIDE - 90), (APRON_BASE_TOP + 40, "PULL-OUT strip (removable) — lifts out\nof the chamfer for the transport swing")),
             ((PANEL_CORNER_T - APRON_STRIP_T / 2, APRON_BASE_TOP / 2), (APRON_BASE_TOP / 2 + 5, "FIXED apron base — 45° chamfer\nseat + EPDM (never moves)")),
             ((DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2, DOOR_FRAME_FACE / 2), (DOOR_FRAME_FACE / 2, f"Door-frame threshold (2×1×0.120in RHS,\nX{fmt_num(DOOR_FRAME_X0)}..−20) — no seal lip"))]:
         _leader(ax, BX(px), BY(pz), LXB, BY(ty), txt, color=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
@@ -1289,7 +1289,7 @@ def sheet3():
     draw_dim_v(ax, CX(BRACE_RHS + 15), CY(0), CY(hC), f"{fmt_mm(hC)}\ntop gap", offset=14, fs=5.8, right=True, color=C_DIM, font=FONT)
     for (px, ph), (th, txt) in [
             ((DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2, hC - DOOR_FRAME_FACE / 2), (hC - 8, f"Door-frame top (2×1×0.120in RHS, X{fmt_num(DOOR_FRAME_X0)}..−20)")),
-            ((HP_TOP_BRUSH_XC, hC / 3), (hC / 2 + 8, f"TOP BRUSH under the frame top (8813T426 holder),\nbristles to {fmt_mm(HP_TOP_BRUSH_DROP)} below the panel top, just\nexterior of the EPDM (Sheet 12 Detail B)")),
+            ((HP_TOP_BRUSH_XC, hC / 3), (hC / 2 -20, f"TOP BRUSH under the frame top (8813T426 holder),\nbristles to {fmt_mm(HP_TOP_BRUSH_DROP)} below the panel top, just\nexterior of the EPDM (Sheet 12 Detail B)")),
             ((-HP_EPDM_T / 2, -HP_EPDM_W / 2), (-22, f"{fmt_num(HP_EPDM_W)} × {fmt_mm(HP_EPDM_T)} EPDM on the panel's exterior face")),
             ((HP_TOP_RAIL_D / 2, -BRACE_RHS / 2), (-55, "Leaf top rail — 2×1×0.120 RHS on edge (Sheet 8)")),
             ((PANEL_CORNER_T / 2, -85), (-88, f"Panel top edge Z{fmt_num(PANEL_Z_TOP)}"))]:
@@ -1308,9 +1308,6 @@ def sheet3():
     dbx0, dbx1 = DDX(-180), DDX(220)
     dby0, dby1 = DDY(-64), DDY(60)
 
-#         cbx0, cbx1 = CX(-98), CX(300)
-#     cby0, cby1 = CY(-108), CY(102)
-
     ax.add_patch(Rectangle((dbx0, dby0), dbx1 - dbx0, dby1 - dby0,
                            fc="#FBFBFD", ec=C_DIM, lw=1.0, ls=(0, (5, 3)), zorder=2))
     ax.text((dbx0 + dbx1) / 2, dby1 + 30, "DETAIL D — VERTICAL CUT SEAL",
@@ -1318,22 +1315,22 @@ def sheet3():
     ax.text((dbx0 + dbx1) / 2, dby1 + 8,
             "plan section at the fixed↔swing joint (Yd180 / Yd2287)  ·  enlarged ~3.3:1",
             ha="center", va="bottom", fontsize=6.4, color=C_DIM, **FONT)
-    ax.text(DDX(-75), DDY(48), "EXTERIOR", fontsize=6, color="#5060A0",
+    ax.text(DDX(-110), DDY(48), "EXTERIOR", fontsize=6, color="#5060A0",
             ha="left", va="center", fontweight="bold", **FONT)
-    ax.text(DDX(100), DDY(48), "INTERIOR", fontsize=6, color="#407040",
+    ax.text(DDX(90), DDY(48), "INTERIOR", fontsize=6, color="#407040",
             ha="right", va="center", fontweight="bold", **FONT)
     # fixed strip edge (lower) + EPDM cut bulb (centre) + swinging panel edge (upper)
     _cs = HP_CUT_GAP / 2                     # the fixed edge ends HP_CUT_GAP short of the swinging stile
-    ax.add_patch(Rectangle((DDX(0), DDY(-50)), k * PANEL_CORNER_T, k * (50 - _cs), fc="#C8A060", ec=C_OUT,
+    ax.add_patch(Rectangle((DDX(-45), DDY(-50)), k * PANEL_CORNER_T, k * (50 - _cs), fc="#C8A060", ec=C_OUT,
                            lw=1.3, hatch="\\\\\\", zorder=22))                 # fixed strip
-    ax.add_patch(Rectangle((DDX(0), DDY(_cs)), k * PANEL_CORNER_T, k * (50 - _cs), fc=C_ALUM, ec=C_OUT,
+    ax.add_patch(Rectangle((DDX(-45), DDY(_cs)), k * PANEL_CORNER_T, k * (50 - _cs), fc=C_ALUM, ec=C_OUT,
                            lw=1.3, zorder=22))                                  # swinging panel
-    ax.add_patch(Rectangle((DDX(0), DDY(-_cs)), k * PANEL_CORNER_T, k * HP_CUT_GAP, fc=C_GASKT, ec=C_OUT,
+    ax.add_patch(Rectangle((DDX(-45), DDY(-_cs)), k * PANEL_CORNER_T, k * HP_CUT_GAP, fc=C_GASKT, ec=C_OUT,
                            lw=1.0, zorder=24))                                  # EPDM cut seal
-    ax.plot([DDX(0), DDX(0)], [DDY(-52), DDY(52)], color=C_CL, lw=0.8, ls=(0, (6, 4)), zorder=20)
-    _leader(ax, DDX(20), DDY(-30), DDX(70), DDY(-40), "FIXED strip edge\n(bolted to the door frame)", color=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
-    _leader(ax, DDX(8), DDY(0), DDX(70), DDY(2), f"EPDM cut-seal bulb across the {fmt_mm(HP_CUT_GAP)} running gap —\nbonded to the fixed edge, compressed by the shut\nstile (the stile dips {HP_CUT_DIP:.1f}mm in the first degree)", color=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
-    _leader(ax, DDX(20), DDY(30), DDX(70), DDY(35), "SWINGING panel edge\n(joint opens as it swings)", color=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
+    ax.plot([DDX(-45), DDX(-45)], [DDY(-52), DDY(52)], color=C_CL, lw=0.8, ls=(0, (6, 4)), zorder=20)
+    _leader(ax, DDX(0), DDY(-30), DDX(40), DDY(-40), "FIXED strip edge\n(bolted to the door frame)", color=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
+    _leader(ax, DDX(0), DDY(0), DDX(40), DDY(2), f"EPDM cut-seal bulb across the {fmt_mm(HP_CUT_GAP)} running\ngap — bonded to the fixed edge, compressed\nby the shut stile (the stile dips {HP_CUT_DIP:.1f}mm\nin the first degree)", color=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
+    _leader(ax, DDX(0), DDY(30), DDX(40), DDY(35), "SWINGING panel edge\n(joint opens as it swings)", color=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
 
     # ── Title block (portrait sheet — taller box, smaller fonts, clipped) ──────
     title_block(ax, f"SHEET 3 OF {HP_SHEETS}",

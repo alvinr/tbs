@@ -1918,7 +1918,7 @@ def _frame_ga(mirror=False):
 
     # ── fixed FAR strip (pivot side) — ghosted context ──
     ax.add_patch(Rectangle((yR, zbS), PW - yR, zT - zbS, fc="#EEF0F2", ec=C_DIM, lw=0.6, ls=(0, (5, 3)), zorder=1))
-    ax.text((yR + PW) / 2, PH / 2, "FIXED far strip\n(bolted to door\nframe — no swing)", ha="center",
+    ax.text((yR + PW) / 2 + 60, PH / 2, "FIXED far strip (bolted to door frame — no swing)", ha="center",
             va="center", fontsize=6.6, color=C_DIM, rotation=90, **FONT, zorder=2)
 
     # container CARGO-DOOR FRAME (2×1×0.120in RHS) — FULL perimeter, floor to ceiling. It sits just exterior of the
@@ -1947,13 +1947,13 @@ def _frame_ga(mirror=False):
     for lz in HP_LATCH_ZS:                                                                                   # strike doublers (behind the interior wall)
         ax.add_patch(Rectangle((HP_LATCH_YD - HP_LATCH_STRIKE_IN, lz - HP_LATCH_H / 2), yB - BT - (HP_LATCH_YD - HP_LATCH_STRIKE_IN), HP_LATCH_H,
                                fc="none", ec=C_OUT, lw=0.9, ls=(0, (3, 2)), zorder=7))
-    _leader(ax, yB / 2, 980, -325, 990,
+    _leader(ax, yB / 2, 980, -425, 990,
            f"FIXED LEFT BOX — CLOSED welded tube\n{fmt_mm(PANEL_CORNER_T - HP_FIXED_PLY_T)} × {fmt_mm(yB)} × {fmt_mm(BT)} wall (Yd0–{fmt_num(yB)}),\n"
            f"Z{fmt_num(zbS)}–{fmt_num(zT)}; ends {fmt_mm(HP_CUT_GAP)} short of the swing stile (EPDM bulb).\nExterior wall seals on the EPDM against the\ncargo-door frame (2×1×0.120in RHS, bolted M10 @ 300).", color=C_OUT, font=FONT_B, fs=6)
     _leader(ax, yB - BT, HP_LATCH_ZS[0] + HP_LATCH_H, -275, 760, "swing-side wall carries the\n2 cam-latch STRIKE DOUBLERS\n(hidden, dashed)", color=C_OUT, fs=6)
     for bz in HP_BOX_BOLT_ZS:                                                                                # box → frame-stile bolts
         ax.add_patch(Circle((HP_BOX_BOLT_YD, bz), HP_BOX_BOLT_D, fc=C_OUT, ec=C_OUT, lw=0.6, zorder=9))
-    _leader(ax, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS[-1], -300, 2330,
+    _leader(ax, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS[-1], -350, 2330,
            f"{len(HP_BOX_BOLT_ZS)}× M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} box → stile bolts: through the\nframe stile + a {fmt_mm(HP_BOX_SLEEVE_L)} spacer sleeve (EPDM zone)\ninto a weld nut inside the box wall", color=C_OUT, fs=6)
 
     # ── drum CAGE back face (cage weldment, Light-Trap Sheet 8): its two back posts + back rails. The back TOP
@@ -1969,7 +1969,7 @@ def _frame_ga(mirror=False):
            f"SILL = the cage's back BOTTOM rail\n(Z{fmt_num(LT_CAGE_BOT)}–{fmt_num(LT_CAGE_BOT + CR)}; the apron base brush sweeps it)", color=C_OUT, fs=6)
 
     # ── swinging-frame members (2×2×0.120in RHS) ──
-    vbar(yL, zbS, zT, "LEFT SWING STILE\n(2×2×0.120in RHS; the transport-stay\nD-rings are on the near bay beams, Sheet 17)", (PH * 0.78, (-260, PH * 0.86)))
+    vbar(yL, zbS, zT, "LEFT SWING STILE\n(2×2×0.120in RHS; the transport-stay\nD-rings are on the near bay beams, Sheet 17)", (PH * 0.68, (-350, PH * 0.86)))
     vbar(yR - RHS, zbS, zT)                                   # pivot-side vertical
     hbar(zTR, yL + RHS, yR - RHS)                             # top rail — butts between the two verticals
     for x0, x1 in ((yL + RHS, jL), (jR + RHS, yR - RHS)):     # corner-zone bottom rails + top beams (stile/pivot vert → jamb)

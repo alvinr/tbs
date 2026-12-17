@@ -1493,7 +1493,7 @@ def sheet5():
     _leader(ax, -SK / 2, -60, -150, -95, f"{fmt_stock(SK)} HDPE interior skin", color=C_OUT, fs=6.2, ha="right")
     hz = L / 2 - (L - HP_PULL_HANDLE_HOLE_SPAN) / 2
     _leader(ax, -SK - 8, hz, -150, hz + 40, "95105A143 ¼\"-20 RIVNUT\n(set in the RHS wall from outside,\nbefore the skin goes on)", color=C_OUT, fs=6.2, ha="right")
-    _leader(ax, HP_PULL_HANDLE_FOOT_T + 4, hz - HP_PULL_HANDLE_HOLE_PITCH, 90, hz + 20,
+    _leader(ax, HP_PULL_HANDLE_FOOT_T + 4, hz - HP_PULL_HANDLE_HOLE_PITCH, 90, hz + 40,
             f"¼\"-20 × {fmt_in(HP_PULL_HANDLE_SCREW_L)} pan-head\n2 per tab = 4 per handle", color=C_OUT, fs=6.2, ha="left")
     _leader(ax, SO - D / 2, -20, 72, 25, "McMaster 1871A65\nØ½in steel rod, bent,\nflat end tabs — matte black", color=C_OUT, fs=6.4, ha="left", font=FONT_B)
     draw_dim_v(ax, 262, -L / 2, L / 2, f"{fmt_stock(L)} overall (scaled)", offset=12, fs=6.2, font=FONT, right=True)
@@ -1513,7 +1513,7 @@ def sheet5():
         ax.plot([xb, xb], [ZB, ZE], color=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=4)
     tbs_drawing.pull_handle_1871a65(ax, lambda v, w: (bx + v, w), view="face")
     draw_dim_h(ax, bx - RHS / 2, bx + RHS / 2, ZB - 14, f"{fmt_stock(RHS)} jamb", offset=10, fs=6.0, font=FONT, above=False)
-    draw_dim_h(ax, bx - HP_PULL_HANDLE_FOOT_W / 2, bx + HP_PULL_HANDLE_FOOT_W / 2, L / 2 + 14, f"{fmt_mm(HP_PULL_HANDLE_FOOT_W)} tab (scaled)", offset=8, fs=6.0, font=FONT, lbl_bg=True)
+    draw_dim_h(ax, bx - HP_PULL_HANDLE_FOOT_W / 2, bx + HP_PULL_HANDLE_FOOT_W / 2, L / 2 + 32, f"{fmt_mm(HP_PULL_HANDLE_FOOT_W)} tab (scaled)", offset=6, fs=6.0, font=FONT)
     _leader(ax, bx + 4, hz, bx + 60, hz - 40, "4× screw heads on\nthe two flat tabs —\ncentered on the jamb", color=C_OUT, fs=6.2, ha="left")
 
     draw_notes(ax, [

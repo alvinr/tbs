@@ -188,7 +188,7 @@ def sheet1():
     # ── bottom-step callout (corner zones raised to clear the walkway cantilever legs) ──
     for _sx in (PANEL_CORNER_YD_L, PANEL_CORNER_YD_R):
         ax.plot([_sx, _sx], [ZB, ZS], color="#B00", lw=2.0, zorder=12)
-    draw_dim_v(ax, PANEL_CORNER_YD_L - 45, ZB, ZS, f"{fmt_mm(STEP)}", offset=14, fs=6, font=FONT, right=False)
+    draw_dim_v(ax, PANEL_CORNER_YD_L - 45, ZB, ZS, f"{fmt_mm(STEP)}", offset=5, fs=6, font=FONT, right=False)
     ax.text(PW / 2, -145,
             f"BOTTOM STEPPED UP {fmt_mm(STEP)} AT BOTH CORNER ZONES — clears the bare walkway cantilever legs (walkway removed for transport, Sheet 15)",
             ha="center", va="center", fontsize=6.4, color="#B00", fontweight="bold", **FONT, zorder=15)

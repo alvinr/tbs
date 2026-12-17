@@ -899,3 +899,56 @@ def draw_pipe_end(ax, cx, cz, r_data, wall_data, fc="#B0B0B8", ec="#333333",
                                  zorder=zorder))
     ax.add_patch(mpatches.Circle((cx, cz), r_data - wall_data,
                                  fc=bore_fc, ec="none", zorder=zorder + 1))
+
+
+# ── McMaster 1871A65 round pull handle (both the hinged-panel + drum handles) ─────────────────────────────────────
+# A bent Ø½in rod with a flat 0.27in end tab at each end; each tab takes two ¼"-20 screws, 1.00in apart, into
+# rivet-nuts in the RHS behind it. `xy(u, w)` maps the handle's local mm — u out from the mounting face, w along the
+# handle from its center (or v across it, for the face view) — to axes coords, so one profile serves every sheet's
+# scale and orientation. The caller draws the wall / skin it mounts on.
+def pull_handle_1871a65(ax, xy, *, view="side", behind=0.0, zorder=8, fc="#4A4A4A"):
+    """Draw the handle. view="side": profile (u, w) with the 4 screws + rivet-nuts in section; `behind` = the
+    thickness between the mounting face and the RHS wall (the ⅛in skin on the panel, 0 on the drum stile).
+    view="face": looking at the mounting face (v across, w along) — tabs, rod and the 4 screw heads."""
+    from tbs_constants import (HP_PULL_HANDLE_L as L, HP_PULL_HANDLE_STANDOFF as SO, HP_PULL_HANDLE_BAR_D as D,
+                               HP_PULL_HANDLE_FOOT_T as T, HP_PULL_HANDLE_FOOT_H as FH, HP_PULL_HANDLE_FOOT_W as FW,
+                               HP_PULL_HANDLE_RAMP as RP, HP_PULL_HANDLE_HOLE_IN as HI,
+                               HP_PULL_HANDLE_HOLE_PITCH as HP, HP_PULL_HANDLE_SCREW_L as SL, HP_RIVNUT_FLANGE_D,
+                               HP_RIVNUT_FLANGE_T, HP_RIVNUT_BODY_D, HP_RIVNUT_L, HP_PULL_HANDLE_SCREW_HEAD_D,
+                               HP_PULL_HANDLE_SCREW_HEAD_H)
+
+    def poly(pts, **kw):
+        ax.add_patch(mpatches.Polygon([xy(a, b) for a, b in pts], closed=True, **kw))
+
+    def box(a0, a1, b0, b1, **kw):
+        poly([(a0, b0), (a1, b0), (a1, b1), (a0, b1)], **kw)
+
+    holes = [s * (L / 2 - HI - k * HP) for s in (-1, 1) for k in (0, 1)]
+    tab_w = L / 2 - FH                                     # inner end of each flat tab
+    grip_w = tab_w - RP                                    # where the straight grip starts
+    steel = dict(fc=fc, ec=C_OUT, lw=0.9, zorder=zorder)
+    if view == "face":
+        box(-D / 2, D / 2, -tab_w - 2, tab_w + 2, **steel)                                   # rod, seen end-on to the face
+        for s in (-1, 1):
+            poly([(-FW / 2, s * L / 2), (FW / 2, s * L / 2), (FW / 2, s * tab_w), (D / 2, s * (tab_w - 8)),
+                  (-D / 2, s * (tab_w - 8)), (-FW / 2, s * tab_w)], **steel)                 # flat tab + its taper
+        for w in holes:
+            c = xy(0, w)
+            r = abs(xy(HP_RIVNUT_FLANGE_D / 2, w)[0] - c[0]) or abs(xy(0, w + HP_RIVNUT_FLANGE_D / 2)[1] - c[1])
+            ax.add_patch(mpatches.Circle(c, r * 0.94, fc="#C0C0C0", ec=C_OUT, lw=0.7, zorder=zorder + 1))
+        return
+    # side profile — the Ø½in rod: tab → bend → straight grip → bend → tab
+    outer = [(T, -tab_w), (SO, -grip_w), (SO, grip_w), (T, tab_w)]
+    inner = [(0, tab_w - 0.7 * D), (SO - D, grip_w - 0.4 * D), (SO - D, -grip_w + 0.4 * D), (0, -tab_w + 0.7 * D)]
+    poly(outer + inner, **steel)
+    for s in (-1, 1):
+        box(0, T, s * tab_w, s * L / 2, **steel)                                             # flat end tab on the face
+    shank, head_h, head_d = 6.35, HP_PULL_HANDLE_SCREW_HEAD_H, HP_PULL_HANDLE_SCREW_HEAD_D
+    for w in holes:
+        box(T, T + head_h, w - head_d / 2, w + head_d / 2, fc="#C0C0C0", ec=C_OUT, lw=0.7, zorder=zorder + 2)  # pan head
+        box(T - SL, T, w - shank / 2, w + shank / 2, fc="#9AA0A8", ec=C_OUT, lw=0.6, zorder=zorder + 1)      # ¾in screw
+        fl = -behind                                                                           # RHS wall outer face
+        box(fl, fl + HP_RIVNUT_FLANGE_T, w - HP_RIVNUT_FLANGE_D / 2, w + HP_RIVNUT_FLANGE_D / 2,
+            fc="#A87A3A", ec=C_OUT, lw=0.5, zorder=zorder + 1)                                 # rivnut flange, outside the wall
+        box(fl - HP_RIVNUT_L + HP_RIVNUT_FLANGE_T, fl, w - HP_RIVNUT_BODY_D / 2,
+            w + HP_RIVNUT_BODY_D / 2, fc="#A87A3A", ec=C_OUT, lw=0.5, zorder=zorder)           # barrel through the wall into the hollow

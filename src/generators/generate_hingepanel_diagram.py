@@ -38,7 +38,7 @@ from tbs_constants import LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STU
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_STANDOFF, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T, HP_LATCH_SLOT
 from tbs_constants import (HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D,
     HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, HP_FIXED_BOX_T, HP_FIXED_PLY_T,
-    HP_PULL_HANDLE_L, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_STANDOFF, HP_PULL_HANDLE_POST_IN, HP_PULL_HANDLE_Z,
+    HP_PULL_HANDLE_L, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_STANDOFF, HP_PULL_HANDLE_HOLE_IN, HP_PULL_HANDLE_HOLE_PITCH, HP_PULL_HANDLE_Z,
     LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, LT_FRAME_ANCHOR_PITCH, LT_FRAME_RHS, LT_AXLE_BEAM_W, LT_BRG_OD,
     LT_TOPRING_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_SIDE_SEAL_T, LT_DRUM_BORE, LT_DRUM_T, PANEL_CORNER_T, PANEL_FAN_PLY_T,
     PIVOT_POST_T, PIVOT_X, PANEL_Z_TOP, LT_CAGE_BOT, LT_BBEAM_Z1, LT_TBEAM_Z0, SWING_LOCK_DEG,
@@ -308,11 +308,11 @@ def sheet1():
     # Interior feature on this exterior view → dashed (like the latches above).
     # Mounted on the LEFT drum-aperture jamb (frame), just left of the Ø800 housing.
     HXD, HZD, HGL, HFW = HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, HP_PULL_HANDLE_L, HP_PULL_HANDLE_FOOT_W   # Yd (near jamb) / grip center Z / 1871A65 grip / foot width
-    ax.add_patch(Rectangle((HXD - HFW, HZD - HGL / 2), 2 * HFW, HGL, fc="none",
+    ax.add_patch(Rectangle((HXD - HFW / 2, HZD - HGL / 2), HFW, HGL, fc="none",
                            ec="#204080", lw=1.3, ls=(0, (4, 2)), zorder=8))
-    for bz in (HZD - HGL / 2 + HP_PULL_HANDLE_POST_IN, HZD + HGL / 2 - HP_PULL_HANDLE_POST_IN):
-        ax.add_patch(Circle((HXD, bz), 9, fc="#204080", ec="#204080", lw=0.8, zorder=9))
-    _leader(ax, HXD - HFW, HZD + HGL / 2,
+    for bz in (HZD + sg * (HGL / 2 - HP_PULL_HANDLE_HOLE_IN - k * HP_PULL_HANDLE_HOLE_PITCH) for sg in (-1, 1) for k in (0, 1)):
+        ax.add_patch(Circle((HXD, bz), 6, fc="#204080", ec="#204080", lw=0.8, zorder=9))     # the 4 screws (2 per end tab)
+    _leader(ax, HXD - HFW / 2, HZD + HGL / 2,
            -490, HZD + 560,
            "INTERIOR PULL HANDLE (§4.3)\nbolted to the drum-aperture jamb (frame) —\npull the panel open from inside",
            color="#204080", font=FONT_B)
@@ -1067,13 +1067,9 @@ def sheet3():
     stile_x = D_CX_DEPTH + LT_DRUM_OR - LT_DRUM_T - LT_HANDLE_STILE_W
     ax.add_patch(plt.Rectangle((stile_x, H_DRUM_BOT), LT_HANDLE_STILE_W, H_DRUM_TOP - H_DRUM_BOT,
                                 fc=C_STEEL, ec=C_OUT, lw=0.8, alpha=0.6, zorder=6))
-    HH, HB = HP_PULL_HANDLE_L, HP_PULL_HANDLE_BAR_D
-    hx = stile_x - HP_PULL_HANDLE_STANDOFF                 # grip CL
-    ax.add_patch(plt.Rectangle((hx - HB / 2, H_HANDLE - HH / 2), HB, HH,
-                                fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=7))
-    for bz in (H_HANDLE - HH / 2, H_HANDLE + HH / 2):     # arms at the grip ends, bolted to the stile
-        ax.add_patch(plt.Rectangle((hx, bz - HB / 2), HP_PULL_HANDLE_STANDOFF, HB,
-                                    fc=C_STEEL, ec=C_OUT, lw=0.8, zorder=7))
+    HH = HP_PULL_HANDLE_L
+    hx = stile_x - HP_PULL_HANDLE_STANDOFF + HP_PULL_HANDLE_BAR_D / 2      # grip CL
+    tbs_drawing.pull_handle_1871a65(ax, lambda u, w: (stile_x - u, H_HANDLE + w), view="side", zorder=7, fc=C_STEEL)
     _leader(ax, hx, H_HANDLE + HH / 4, Y1_PL2 + 200, H_HANDLE + 250,
            "INT. HANDLE (1871A65)\n(bolted to the\ncap-to-cap stile)", fs=5.5)
 
@@ -1465,75 +1461,73 @@ def sheet4():
     print("  docs/assets/hingepanel-sheet4.png saved")
 
 def sheet5():
-    """Sheet 5 — interior pull-handle mounting detail. Horizontal section through the
-    panel's left drum-aperture jamb: the matte-black McMaster 1871A65 round pull handle
-    (the SAME off-the-shelf part as the interior drum handle) screwed into RIVNUTS set in
-    the near wall of the 2×2×0.120in steel frame RHS — the load reacts into the STEEL, not
-    the HDPE skin (rivnuts because the 3mm tube wall can't be tapped)."""
-    fig, ax = plt.subplots(figsize=(11, 8.0))
+    """Sheet 5 — interior pull-handle mounting detail. The off-the-shelf McMaster 1871A65 round pull handle (the SAME
+    part as the interior drum handle) as McMaster draws it: a bent Ø½in rod with a flat end tab each end, each tab
+    screwed with 2× ¼"-20 into RIVNUTS set in the near wall of the 2×2×0.120in steel jamb — the load reacts into the
+    STEEL, not the HDPE skin. View A: vertical section along the jamb; View B: the jamb face from the interior."""
+    from tbs_constants import (HP_PULL_HANDLE_HOLE_SPAN, HP_PULL_HANDLE_HOLE_PITCH, HP_PULL_HANDLE_FOOT_T, HP_PULL_HANDLE_FOOT_H,
+                               HP_PULL_HANDLE_FOOT_W, HP_PULL_HANDLE_SCREW_L)
+    L, SO, D = HP_PULL_HANDLE_L, HP_PULL_HANDLE_STANDOFF, HP_PULL_HANDLE_BAR_D
+    RHS, SK, WT = BRACE_RHS, PANEL_SKIN_T, LT_FRAME_T
+    ZE, ZB = L / 2 + 30, -L / 2 - 62                      # jamb drawn to these Z, then broken
+    fig, ax = plt.subplots(figsize=(13, 12))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(-95, 215); ax.set_ylim(-150, 150)
+    ax.set_xlim(-250, 420); ax.set_ylim(-470, 270)
 
-    ax.text(60, 135, "INTERIOR PULL HANDLE — MOUNTING DETAIL", ha="center",
+    ax.text(85, 255, "INTERIOR PULL HANDLE — McMaster 1871A65, AS BOUGHT", ha="center",
             fontsize=12, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(60, 116, "Horizontal section through the swinging-panel drum-aperture frame jamb",
+    ax.text(85, 240, "off-the-shelf · the same handle as the interior drum handle · no fabrication — 4 rivnuts in the jamb",
             ha="center", fontsize=8, color=C_DIM, **FONT)
 
-    # exterior ↔ interior axis (exterior = door plane on the left, container interior right)
-    ax.annotate("", xy=(150, 95), xytext=(80, 95),
-                arrowprops=dict(arrowstyle="-|>", color=C_DIM, lw=1.4))
-    ax.text(115, 84, "INTERIOR →", ha="center", fontsize=7.5, color=C_DIM, **FONT)
-    ax.text(-58, 88, "← EXTERIOR\n(door plane)", ha="center", fontsize=7.5, color=C_DIM, **FONT)
+    # ═══ VIEW A — vertical section along the near center-zone jamb (X out of the face → right, Z up) ═══
+    ax.text(-20, 214, "VIEW A — SECTION ALONG THE JAMB", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    x0 = -SK - RHS                                       # jamb exterior-side face
+    for xa in (x0, -SK - WT):                            # the two cut walls of the 2×2 RHS
+        ax.add_patch(Rectangle((xa, ZB), WT, ZE - ZB, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="////", zorder=3))
+    ax.add_patch(Rectangle((-SK, ZB), SK, ZE - ZB, fc=C_PLASTIC, ec=C_OUT, lw=0.8, zorder=4))
+    for zb in (ZB, ZE):
+        ax.plot([x0 - 8, x0 + RHS * 0.4, x0 + RHS * 0.55, 8], [zb, zb + 6, zb - 6, zb], color=C_OUT, lw=1.0, zorder=5)
+    tbs_drawing.pull_handle_1871a65(ax, lambda u, w: (u, w), view="side", behind=SK)
+    _leader(ax, x0 + RHS / 2, ZB + 30, -150, ZB + 10, f"near center-zone JAMB\n{fmt_tube(RHS, RHS, WT)}\nsteel RHS (hollow)", color=C_OUT, fs=6.2, ha="right")
+    _leader(ax, -SK / 2, -60, -150, -95, f"{fmt_stock(SK)} HDPE interior skin", color=C_OUT, fs=6.2, ha="right")
+    hz = L / 2 - (L - HP_PULL_HANDLE_HOLE_SPAN) / 2
+    _leader(ax, -SK - 8, hz, -150, hz + 40, "95105A143 ¼\"-20 RIVNUT\n(set in the RHS wall from outside,\nbefore the skin goes on)", color=C_OUT, fs=6.2, ha="right")
+    _leader(ax, HP_PULL_HANDLE_FOOT_T + 4, hz - HP_PULL_HANDLE_HOLE_PITCH, 90, hz + 20,
+            f"¼\"-20 × {fmt_in(HP_PULL_HANDLE_SCREW_L)} pan-head\n2 per tab = 4 per handle", color=C_OUT, fs=6.2, ha="left")
+    _leader(ax, SO - D / 2, -20, 72, 20, "McMaster 1871A65\nØ½in steel rod, bent,\nflat end tabs — matte black", color=C_OUT, fs=6.4, ha="left", font=FONT_B)
+    draw_dim_v(ax, 262, -L / 2, L / 2, f"{fmt_stock(L)} overall (scaled)", offset=12, fs=6.2, font=FONT, right=True)
+    draw_dim_v(ax, 232, -HP_PULL_HANDLE_HOLE_SPAN / 2, HP_PULL_HANDLE_HOLE_SPAN / 2, f"{fmt_stock(HP_PULL_HANDLE_HOLE_SPAN)} outer holes", offset=12, fs=6.2, font=FONT, right=True, lbl_bg=True)
+    draw_dim_v(ax, 86, hz - HP_PULL_HANDLE_HOLE_PITCH, hz, fmt_stock(HP_PULL_HANDLE_HOLE_PITCH), offset=10, fs=6.0, font=FONT, right=True, lbl_bg=True)
+    draw_dim_h(ax, 0, SO, -L / 2 - 22, "", offset=10, fs=6.2, font=FONT, above=False)
+    ax.text(SO + 6, -L / 2 - 22, f"{fmt_stock(SO)} off the face", ha="left", va="center", fontsize=6.2, color=C_DIM, **FONT)
+    _leader(ax, HP_PULL_HANDLE_FOOT_T, L / 2 - HP_PULL_HANDLE_FOOT_H + 6, 60, 100, f"flat end tab {HP_PULL_HANDLE_FOOT_T / 25.4:.2f}in ({fmt_mm(HP_PULL_HANDLE_FOOT_T)}) thick", color=C_OUT, fs=6.0, ha="left")
+    for w in (hz, hz - HP_PULL_HANDLE_HOLE_PITCH):
+        ax.plot([12, 86], [w, w], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
 
-    # 2×2×0.120in steel frame member (3mm walls)
-    RHS, SK, FP = BRACE_RHS, PANEL_SKIN_T, 5          # frame, skin, handle foot-plate thickness
-    xf = RHS + SK                                     # skin interior face = handle mounting face
-    xg = xf + FP + HP_PULL_HANDLE_STANDOFF            # grip bar near edge
-    gc = xg + HP_PULL_HANDLE_BAR_D / 2                # grip bar CL
-    ax.add_patch(Rectangle((0, -RHS / 2), RHS, RHS, fc=C_STEEL, ec=C_OUT, lw=1.8, zorder=3))
-    ax.add_patch(Rectangle((3, -RHS / 2 + 3), RHS - 6, RHS - 6, fc=BG, ec=C_OUT, lw=1.0, zorder=4))
-    _leader(ax, RHS / 2, -RHS / 2, 50, -50, "2×2×0.120in steel frame jamb\n(beside drum aperture)", color=C_OUT)
-    # 1/8″ HDPE interior skin on the +X face
-    ax.add_patch(Rectangle((RHS, -RHS / 2), SK, RHS, fc=C_PLASTIC, ec=C_OUT, lw=0.8, zorder=4))
-    _leader(ax, RHS + SK / 2, 20, 65, 90, "1/8″ HDPE\ninterior skin", color=C_OUT)
-    # 1871A65 round pull handle (SAME part as the interior drum handle): foot plate,
-    # two ~52mm standoff posts, Ø12.7 grip bar (vertical → a circle in this section).
-    HA = 0.65
-    ax.add_patch(Rectangle((xf, -20), FP, 40, fc="#202020", ec=C_OUT, lw=1.0, alpha=HA, zorder=5))   # foot plate
-    for fy in (-15, 15):
-        ax.add_patch(Rectangle((xf + FP, fy - 4), HP_PULL_HANDLE_STANDOFF, 8, fc="#202020", ec=C_OUT, lw=0.8, alpha=HA, zorder=5))  # standoff post
-    ax.add_patch(Circle((gc, 0), HP_PULL_HANDLE_BAR_D / 2, fc="#202020", ec=C_OUT, lw=1.2, alpha=HA, zorder=6))         # Ø12.7 grip bar
-    _leader(ax, gc, HP_PULL_HANDLE_BAR_D / 2 + 1, 150, 58,
-           "12\" round pull handle — McMaster 1871A65\n(Ø½in bar) — SAME as the interior drum handle;\nmatte-black (optically dead)", color=C_OUT, font=FONT_B)
-    # 2× 1/4" screws through the feet into RIVNUTS set in the near RHS wall (load into steel, not the skin)
-    for by in (-15, 15):
-        _draw_bolt(ax, xf, by, 10, d=6, vertical=False, head=1, end="rivnut", wall=3, zb=7)
-    _leader(ax, 49, 15, 0, 58,
-           "2× 1/4\" screws into RIVNUTS in the near\nRHS wall (can't tap the 3mm tube; load\nreacts into STEEL, not the HDPE skin)", color=C_OUT, font=FONT_B)
-
-    # ── dimensions (prove the drawing is to scale) ──
-    draw_dim_h(ax, 0, RHS, -62, fmt_in(RHS), offset=10, fs=6.5, font=FONT, above=False)          # frame width
-    draw_dim_v(ax, 128, -HP_PULL_HANDLE_BAR_D / 2, HP_PULL_HANDLE_BAR_D / 2, f"Ø{fmt_in(HP_PULL_HANDLE_BAR_D)} bar", offset=9, fs=6.2, font=FONT, right=True)   # grip bar Ø
-    draw_dim_h(ax, xf + FP, xg, 40, f"~{fmt_mm(HP_PULL_HANDLE_STANDOFF)} standoff", offset=9, fs=6.0, font=FONT)             # handle projection
-    ax.text(110, -30, f"grip bar runs VERTICAL, ~{fmt_mm(HP_PULL_HANDLE_L)}\n(shown here in cross-section)", ha="center", va="top", fontsize=5.8, color=C_DIM, **FONT)
-    # ── scale bar (50mm) ──
-    sbx0 = -88
-    ax.plot([sbx0, sbx0 + 50], [-118, -118], color=C_OUT, lw=2.2, zorder=9)
-    for xt in (sbx0, sbx0 + 25, sbx0 + 50):
-        ax.plot([xt, xt], [-118, -111], color=C_OUT, lw=1.1, zorder=9)
-    ax.text(sbx0 + 25, -128, "0   25   50 mm", ha="center", fontsize=6.2, color=C_OUT, **FONT)
+    # ═══ VIEW B — the jamb face from the interior (Yd across, Z up) ═══
+    bx = 335
+    ax.text(bx, 214, "VIEW B — FROM THE INTERIOR", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    ax.add_patch(Rectangle((bx - RHS / 2, ZB), RHS, ZE - ZB, fc=C_PLASTIC, ec=C_OUT, lw=0.8, alpha=0.6, zorder=3))
+    for xb in (bx - RHS / 2, bx + RHS / 2):
+        ax.plot([xb, xb], [ZB, ZE], color=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=4)
+    tbs_drawing.pull_handle_1871a65(ax, lambda v, w: (bx + v, w), view="face")
+    draw_dim_h(ax, bx - RHS / 2, bx + RHS / 2, ZB - 14, f"{fmt_stock(RHS)} jamb", offset=10, fs=6.0, font=FONT, above=False)
+    draw_dim_h(ax, bx - HP_PULL_HANDLE_FOOT_W / 2, bx + HP_PULL_HANDLE_FOOT_W / 2, L / 2 + 14, f"{fmt_mm(HP_PULL_HANDLE_FOOT_W)} tab (scaled)", offset=8, fs=6.0, font=FONT, lbl_bg=True)
+    _leader(ax, bx + 4, hz, bx + 60, hz - 40, "4× screw heads on\nthe two flat tabs —\ncentered on the jamb", color=C_OUT, fs=6.2, ha="left")
 
     draw_notes(ax, [
-        "PULL HANDLE — LOAD PATH",
-        "The handle screws into RIVNUTS set in the 2×2×0.120in RHS wall — the swing load reacts into the STEEL frame, never the HDPE skin. Same off-the-shelf pull handle (McMaster 1871A65) as the interior drum handle. Matte-black keeps the interior optically dead (stray-light control for the pinhole).",
-    ], 60, -78, spacing=5.4, fs=7.0, title_fs=7.6, ha="center",
-       color=C_OUT, title_color=C_OUT, width=232, wrap=80,
+        "PULL HANDLE — FIT + LOAD PATH",
+        f"1. Bought, not made: McMaster 1871A65 (unthreaded-through-hole-mount round pull handle) — the same part as the drum handle (Light-Trap Sheet 11). The 12.13in hole span, 1.00in pitch, 0.27in tab and 2.06in height are from the McMaster drawing; the overall length and tab width are scaled from it — confirm at receipt.",
+        f"2. Set 4× 95105A143 ¼\"-20 rivnuts in the jamb's interior RHS wall (drill 25/64in) at the handle's hole pattern BEFORE the {fmt_stock(SK)} skin goes on; drill the skin clear of each rivnut flange.",
+        f"3. Screw the handle on with 4× ¼\"-20 × {fmt_in(HP_PULL_HANDLE_SCREW_L)} pan-head screws (~9mm thread in each rivnut). The pull load goes tab → screws → rivnuts → the STEEL jamb, never the HDPE skin.",
+        "4. Matte black keeps the interior optically dead (stray-light control for the pinhole).",
+    ], -235, -300, spacing=10, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=600, wrap=150,
        border_color=C_DIM, font=FONT)
 
     title_block(ax, f"SHEET 5 OF {HP_SHEETS}", drawing_title="HINGED LIGHT-TRAP PANEL",
-                subtitle="INTERIOR PULL HANDLE — MOUNTING DETAIL (HORIZONTAL SECTION)",
-                scale_note="DRAWN TO SCALE (isotropic ~1:1) · 50mm BAR · ALL DIMS IN mm",
+                subtitle="INTERIOR PULL HANDLE — McMASTER 1871A65 ON THE JAMB (SECTION + FACE VIEW)",
+                scale_note="1:1 · ALL DIMS IN mm (inch stock inch-first)",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045, scale=0.75)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet5.png"), dpi=DIAGRAM_DPI,
                 bbox_inches="tight", facecolor=BG)

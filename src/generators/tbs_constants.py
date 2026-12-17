@@ -994,8 +994,13 @@ LT_BEAM_NOTCH_DEG = 4   # half-angle (deg) of the skin-extension notch round eac
 LT_HANDLE_STILE_T      = 3.05 # handle stile wall (mm) — 1.500 × 1.500 × 0.120in stainless RHS stock
 LT_HANDLE_STILE_PLUG_H = 40   # solid tapped plug in each stile end, depth (mm); section = the stile bore
 LT_HANDLE_STILE_BOLT_ENGAGE = 26   # M10 CSK cap bolt thread engagement into the plug (mm)
-HP_PULL_HANDLE_FOOT_T = 6    # 1871A65 foot pad thickness (mm)
-HP_PULL_HANDLE_FOOT_H = 32   # 1871A65 foot pad length along the mounting face (mm)
+HP_PULL_HANDLE_FOOT_T = 6.86 # 1871A65 flat end-tab thickness, 0.27in (datasheet)
+HP_PULL_HANDLE_FOOT_H = 56   # 1871A65 flat end-tab length on the mounting face (~2.2in, scaled from the McMaster drawing — confirm at receipt)
+HP_PULL_HANDLE_RAMP   = 45   # 1871A65 bend: tab end → start of the straight grip, along the handle (~1.75in, scaled)
+HP_PULL_HANDLE_HOLE_PITCH = 25.4  # 1871A65: 2 screw holes per tab, 1.00in apart (datasheet)
+HP_PULL_HANDLE_SCREW_L    = 19.05 # 1/4"-20 × 3/4in pan-head: tab 6.86 + ⅛in skin + rivnut flange → ~9mm into the 95105A143 rivnut
+HP_PULL_HANDLE_SCREW_HEAD_D, HP_PULL_HANDLE_SCREW_HEAD_H = 12.7, 4.8   # 1/4"-20 pan head (drawn)
+HP_RIVNUT_FLANGE_D, HP_RIVNUT_FLANGE_T, HP_RIVNUT_BODY_D, HP_RIVNUT_L = 12.7, 0.76, 9.9, 14.7   # 95105A143 1/4"-20 rivnut (datasheet)
 LT_FRAME_WELD  = 6   # fillet leg (mm) — cage member junctions + bearing mount plate → beam
 
 # Transport swung-panel door clearance — the bay front-right corner (BAY_FRONT_X, PANEL_CORNER_YD_R),
@@ -2024,10 +2029,11 @@ PIVOT_COLLAR_OD     = 150    # thrust collar OD
 PIVOT_COLLAR_H      = 25     # thrust collar height
 PIVOT_THRUST_OD     = 120    # 51118 thrust bearing (Ø90 × Ø120 × 22) — OD
 PIVOT_THRUST_H      = 22     # 51118 thrust bearing height; it sits directly under the hub tube (PIVOT_HUB_Z[0])
-HP_PULL_HANDLE_L    = 308    # McMaster 1871A65 12in round pull handle — overall grip length (both the panel + drum handles)
+HP_PULL_HANDLE_HOLE_SPAN = 308.1  # McMaster 1871A65: outer screw-hole centers 12.13in apart (datasheet) — both the panel + drum handles
+HP_PULL_HANDLE_L    = 331    # 1871A65 overall tab-end to tab-end (~13.05in, scaled from the McMaster drawing)
+HP_PULL_HANDLE_HOLE_IN = (HP_PULL_HANDLE_L - HP_PULL_HANDLE_HOLE_SPAN) / 2   # tab end → outer hole CL
 HP_PULL_HANDLE_BAR_D = 12.7  # 1871A65 grip bar Ø (1/2in)
-HP_PULL_HANDLE_STANDOFF = 52 # 1871A65 standoff (2.06in) — mounting face → grip
-HP_PULL_HANDLE_POST_IN = 18  # standoff-post CL inset from each grip end
+HP_PULL_HANDLE_STANDOFF = 52.32 # 1871A65 overall height off the mounting face, 2.06in (datasheet)
 HP_PULL_HANDLE_Z    = 1300   # interior PANEL pull handle — grip center Z AFF
 HP_APERTURE_R       = LT_HOUSING_R + 18                                  # 418 — panel aperture radius around the Ø800 housing
 HP_JAMB_YD_L        = DRUM_CAGE_YD_L - BRACE_RHS   # 649.2 — near center-zone jamb (2×2×0.120 RHS) near face; butts + welds to the near cage post's outboard face
@@ -2035,7 +2041,7 @@ HP_JAMB_YD_R        = DRUM_CAGE_YD_R               # 1662 — far center-zone ja
 HP_TOP_RAIL_Z0      = PANEL_Z_TOP - BRACE_RHS      # 2249.2 — leaf top rail underside (2×2 RHS, stile → pivot stile); the jambs butt under it
 HP_HEADER_Z0        = LT_CAGE_TOP - LT_FRAME_RHS   # 2184 — drum header = the cage's back top rail (50×50), Z2184–2234
 HP_PULL_HANDLE_YD   = 683    # interior PANEL pull handle — grip Yd, on the near center-zone jamb's interior face
-HP_PULL_HANDLE_FOOT_W = 14   # 1871A65 standoff foot width (Yd) — must land fully on the jamb
+HP_PULL_HANDLE_FOOT_W = 15   # 1871A65 end-tab width (~0.6in, scaled) — must land fully on the jamb
 assert HP_JAMB_YD_L <= HP_PULL_HANDLE_YD - HP_PULL_HANDLE_FOOT_W / 2 and HP_PULL_HANDLE_YD + HP_PULL_HANDLE_FOOT_W / 2 <= HP_JAMB_YD_L + BRACE_RHS
 assert abs(HP_TOP_RAIL_Z0 - LT_CAGE_TOP - LT_CAGE_TOP_CLR) < 1   # cage top ~15mm under the leaf top rail
 # swinging-leaf 2×2×0.120 RHS frame cut list (hingepanel Sheet 8 member schedule; parts panel-rhs-frame)

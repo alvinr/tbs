@@ -31,13 +31,8 @@ import os
 
 from tbs_constants import LT_HANDLE_STILE_L
 from tbs_constants import C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_LT_DRUM, DRUM_CX, DRUM_CY, DRUM_D, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_LAP_H, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_PITCH, LT_RIVET_N, LT_RIM_LEG, LT_RIM_T, LT_RIM_RIVET_PITCH, LT_SHELL_ARC, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_PLATE_T, LT_TOPRING_OD, LT_COLLAR_OD, LT_RING_BOLT_PCD, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_AXLE_BEAM_H, LT_AXLE_BEAM_W, LT_AXLE_BEAM_T, LT_AXLE_BEAM_SPAN, LT_STUB_SHAFT_L, LT_BRG_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_TBEAM_Z0, LT_BBEAM_Z1, LT_EDGE_CHAN_LEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_END_BOLT, LT_STRIP_LEG, LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_HOUSING_ARC, LT_HOUSING_RIVET_PITCH, LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_N, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_N, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_WELD, LT_HOUSING_RIVET_DZ, LT_DRUM_CLEAR_H, LT_WIPER_N, LT_WIPER_TRIM, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_END_SEAL_T, LT_END_SEAL_W, DIAGRAM_DPI, DIAGRAMS_DIR, FONT, BG
-from tbs_constants import (LT_BRG_BORE, LT_BRG_OD, LT_BRG_W, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD,
-                           LT_RETAINER_OD, LT_RETAINER_T, LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG,
-                           LT_HANDLE_STILE_W, LT_HANDLE_STILE_T, LT_HANDLE_STILE_PLUG_H, LT_HANDLE_STILE_BOLT_ENGAGE,
-                           HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_L, HP_PULL_HANDLE_STANDOFF, LT_DRUM_HANDLE_Z,
-                           HP_PULL_HANDLE_FOOT_T, HP_PULL_HANDLE_FOOT_H, LT_FRAME_WELD, LT_RUN_GAP, LT_DRUM_HEIGHT,
-                           LT_LBRG_Z0, LT_BBEAM_H, LT_BEAM_STANDOFF, LT_HOUSING_RIVET_Z_TOP, LT_HOUSING_RIVET_Z_BOT,
-                           LT_TOPRING_SHOULDER_D)
+from tbs_constants import LT_BRG_BORE, LT_BRG_OD, LT_BRG_W, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD, LT_RETAINER_OD, LT_RETAINER_T, LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T, LT_HANDLE_STILE_PLUG_H, LT_HANDLE_STILE_BOLT_ENGAGE, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_L, HP_PULL_HANDLE_STANDOFF, LT_DRUM_HANDLE_Z, LT_FRAME_WELD, LT_RUN_GAP, LT_DRUM_HEIGHT, LT_LBRG_Z0, LT_BBEAM_H, LT_BEAM_STANDOFF, LT_HOUSING_RIVET_Z_TOP, LT_HOUSING_RIVET_Z_BOT, LT_TOPRING_SHOULDER_D
+import tbs_drawing
 from tbs_drawing import (fmt_tube, fmt_shape, fmt_stock, 
     draw_dim_h, draw_dim_v, draw_rect, draw_circle, draw_cl_v, draw_cl_h,
     leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in,
@@ -350,28 +345,12 @@ def draw_sheet1():
     GX = stile_x - HP_PULL_HANDLE_STANDOFF                                       # grip standoff, inboard of the stile
     GZ0, GZ1 = LT_DRUM_HANDLE_Z - HP_PULL_HANDLE_L / 2, LT_DRUM_HANDLE_Z + HP_PULL_HANDLE_L / 2
     hd = HP_PULL_HANDLE_BAR_D
-    hbar = "#C9CCD2"
-    # rounded round-bar pull handle (1871A65): grip parallel to the stile + two arms to the feet, drawn
-    # as a capsule silhouette so the corners read ROUNDED, like a bent pipe (not a squared bracket).
-    def capsule(x0, z0, x1, z1):
-        ang = math.atan2(z1 - z0, x1 - x0)
-        nx, nz = -math.sin(ang) * hd / 2, math.cos(ang) * hd / 2
-        ax.add_patch(mpatches.Polygon([(x0 + nx, z0 + nz), (x1 + nx, z1 + nz),
-                                       (x1 - nx, z1 - nz), (x0 - nx, z0 - nz)], closed=True, fc=hbar, ec="none", zorder=9))
-        for cx0, cz0 in ((x0, z0), (x1, z1)):
-            ax.add_patch(mpatches.Circle((cx0, cz0), hd / 2, fc=hbar, ec="none", zorder=9))
-    capsule(GX, GZ0 + hd, GX, GZ1 - hd)                          # grip (vertical)
-    capsule(GX, GZ0 + hd, stile_x - 4, GZ0)                      # bottom arm (rounded corner)
-    capsule(GX, GZ1 - hd, stile_x - 4, GZ1)                      # top arm (rounded corner)
-    for gz in (GZ0, GZ1):                                        # two flat feet, BOLTED to the stile (no welds)
-        draw_rect(ax, stile_x - HP_PULL_HANDLE_FOOT_T, gz - HP_PULL_HANDLE_FOOT_H / 2, HP_PULL_HANDLE_FOOT_T, HP_PULL_HANDLE_FOOT_H, fc=C_STEEL, lw=1.0, zorder=8)   # flat foot pad
-        draw_bolt(ax, stile_x - HP_PULL_HANDLE_FOOT_T / 2, gz, HP_PULL_HANDLE_FOOT_T, d=6.35, vertical=False, head=-1, end="rivnut",
-                  wall=LT_HANDLE_STILE_T, csk=True)                                                       # foot → stile: 1/4" CSK (flush) into rivet-nut
+    tbs_drawing.pull_handle_1871a65(ax, lambda u, w: (stile_x - u, LT_DRUM_HANDLE_Z + w), view="side", zorder=8, fc="#C9CCD2")   # flat end tabs, 2 screws each into rivnuts
     leader(ax, GX - hd / 2, LT_DRUM_HANDLE_Z + HP_PULL_HANDLE_L * 0.1, 780, LT_DRUM_HANDLE_Z - 320,
-           f"PULL HANDLE — off-the-shelf 12\" round pull handle (McMaster 1871A65,\nØ0.5\" bar),1/4\" through-holes BOLTED (tapped) at both feet to a \nsteel STILE ({fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS) that spans + bolts to the two Al \ncaps — pull load into the caps · see MOUNT DETAIL",
+           f"PULL HANDLE — off-the-shelf 12\" round pull handle (McMaster 1871A65,\nØ0.5\" bent rod, flat end tabs) — 4× ¼\"-20 into rivnuts, 2 per tab, in a \nsteel STILE ({fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS) that spans + bolts to the two Al \ncaps — pull load into the caps · see MOUNT DETAIL",
            fs=6.5, color=C_OUT, ha="center", arrow_style="->", font=FONT)
-    draw_dim_v(ax, GX - hd / 2 - 55, GZ0, GZ1, f"{fmt_mm(HP_PULL_HANDLE_L)} handle", offset=45, fs=6.5, font=FONT)
-    draw_dim_h(ax, GX, stile_x, GZ1 + 75, f"{fmt_mm(HP_PULL_HANDLE_STANDOFF)} standoff", offset=45, fs=6.5, font=FONT)
+    draw_dim_v(ax, GX - hd / 2 - 55, GZ0, GZ1, f"{fmt_stock(HP_PULL_HANDLE_L)} handle", offset=45, fs=6.5, font=FONT)
+    draw_dim_h(ax, GX, stile_x, GZ1 + 75, f"{fmt_stock(HP_PULL_HANDLE_STANDOFF)} standoff", offset=45, fs=6.5, font=FONT)
     draw_dim_v(ax, GX - hd / 2 - 150, Z_CAP_B, LT_DRUM_HANDLE_Z, f"{fmt_mm(LT_DRUM_HANDLE_Z - Z_CAP_B)}\n(cap inner edge → grip CL)",
                offset=45, fs=6.5, font=FONT)
 
@@ -2208,37 +2187,23 @@ def draw_sheet11():
     for zz in (BZ(HP_PULL_HANDLE_L / 2 + 55), BZ(HP_PULL_HANDLE_L / 2 + 62), BZ(-HP_PULL_HANDLE_L / 2 - 55), BZ(-HP_PULL_HANDLE_L / 2 - 62)):  # break marks
         ax.plot([BX(-LT_HANDLE_STILE_W / 2) + 3, BX(LT_HANDLE_STILE_W / 2) - 3], [zz - 3, zz + 3], color=C_OUT, lw=0.6, zorder=8)
 
-    def cap_bar(x0, z0, x1, z1):
-        ang = math.atan2(z1 - z0, x1 - x0)
-        nx, nz = -math.sin(ang) * B * hd / 2, math.cos(ang) * B * hd / 2
-        ax.add_patch(mpatches.Polygon([(BX(x0) + nx, BZ(z0) + nz), (BX(x1) + nx, BZ(z1) + nz),
-                                       (BX(x1) - nx, BZ(z1) - nz), (BX(x0) - nx, BZ(z0) - nz)],
-                                      closed=True, fc="#C9CCD2", ec=C_OUT, lw=1.0, zorder=8))
-        for cx0, cz0 in ((x0, z0), (x1, z1)):
-            ax.add_patch(mpatches.Circle((BX(cx0), BZ(cz0)), B * hd / 2, fc="#C9CCD2", ec=C_OUT, lw=1.0, zorder=8))
-    gxo = -HP_PULL_HANDLE_STANDOFF
-    cap_bar(gxo, -HP_PULL_HANDLE_L / 2 + hd, gxo, HP_PULL_HANDLE_L / 2 - hd)          # grip (parallel to stile)
-    cap_bar(gxo, -HP_PULL_HANDLE_L / 2 + hd, -LT_HANDLE_STILE_W / 2 - 4, -HP_PULL_HANDLE_L / 2)     # bottom arm
-    cap_bar(gxo, HP_PULL_HANDLE_L / 2 - hd, -LT_HANDLE_STILE_W / 2 - 4, HP_PULL_HANDLE_L / 2)       # top arm
-    for gz in (-HP_PULL_HANDLE_L / 2, HP_PULL_HANDLE_L / 2):                          # 2 feet, bolted to the stile via rivet-nuts in the hollow wall
-        draw_rect(ax, BX(-LT_HANDLE_STILE_W / 2 - HP_PULL_HANDLE_FOOT_T), BZ(gz - HP_PULL_HANDLE_FOOT_H / 2), B * HP_PULL_HANDLE_FOOT_T, B * HP_PULL_HANDLE_FOOT_H, fc=C_STEEL, lw=0.9, zorder=7)
-        draw_bolt(ax, BX(-LT_HANDLE_STILE_W / 2 - HP_PULL_HANDLE_FOOT_T / 2), BZ(gz), B * HP_PULL_HANDLE_FOOT_T, d=B * 6.35, vertical=False, head=-1, end="rivnut",
-                  wall=B * LT_HANDLE_STILE_T, csk=True, zb=9)
-    draw_dim_v(ax, BX(gxo) - B * hd - 46, BZ(-HP_PULL_HANDLE_L / 2), BZ(HP_PULL_HANDLE_L / 2), f"{fmt_mm(HP_PULL_HANDLE_L)} HANDLE", offset=28, fs=6.5, font=FONT)
-    draw_dim_h(ax, BX(gxo), BX(-LT_HANDLE_STILE_W / 2), BZ(-HP_PULL_HANDLE_L / 2) - 40, f"{fmt_mm(HP_PULL_HANDLE_STANDOFF)} STANDOFF", offset=26, fs=6.5, above=False, font=FONT)
+    gxo = -LT_HANDLE_STILE_W / 2 - HP_PULL_HANDLE_STANDOFF + hd / 2                  # grip CL
+    tbs_drawing.pull_handle_1871a65(ax, lambda u, w: (BX(-LT_HANDLE_STILE_W / 2 - u), BZ(w)), view="side", zorder=8, fc="#C9CCD2")
+    draw_dim_v(ax, BX(gxo) - B * hd - 46, BZ(-HP_PULL_HANDLE_L / 2), BZ(HP_PULL_HANDLE_L / 2), f"{fmt_stock(HP_PULL_HANDLE_L)} HANDLE", offset=28, fs=6.5, font=FONT)
+    draw_dim_h(ax, BX(-LT_HANDLE_STILE_W / 2 - HP_PULL_HANDLE_STANDOFF), BX(-LT_HANDLE_STILE_W / 2), BZ(-HP_PULL_HANDLE_L / 2) - 40, f"{fmt_stock(HP_PULL_HANDLE_STANDOFF)} STANDOFF", offset=26, fs=6.5, above=False, font=FONT)
     leader(ax, BX(gxo), BZ(HP_PULL_HANDLE_L / 4), BX(LT_HANDLE_STILE_W * 0.9), BZ(HP_PULL_HANDLE_L / 4 + 40),
-           f"McMaster 1871A65 — Ø{fmt_in(HP_PULL_HANDLE_BAR_D)} round pull\nhandle; bolted at both feet (2× 1/4\"-20 into\nRIVET-NUTS set in the hollow 5mm RHS wall)",
+           f"McMaster 1871A65 — Ø{fmt_in(HP_PULL_HANDLE_BAR_D)} bent\nrod, flat end tabs; 4× ¼\"-20 × ¾in\nscrews (2 per tab) into\nRIVET-NUTS in the 0.120in\nRHS wall",
            fs=6.2, color=C_OUT, ha="left", arrow_style="->", font=FONT)
 
     # ══ Notes ═════════════════════════════════════════════════════════════════
     notes = [
         "PULL-HANDLE MOUNT  (interior face only — no fastener pierces the drum wall / no light leak)",
-        f"1. Stile: {fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS, spans + fastens between the two {fmt_mm(LT_CAP_TOP_T)} 6061-T6 Al caps (top + bottom ends identical).",
+        f"1. Stile: {fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS, spans + fastens between the two {fmt_stock(LT_CAP_TOP_T)} 6061-T6 Al caps (top + bottom ends identical).",
         f"2. Each open RHS end takes a SOLID STEEL PLUG (~{PLW}×{PLW}×{PLH}), TAPPED, locked in the tube by 2× GRUB (set) screws through the wall — anti-rotation + retention; the open section gets a solid fastening body.",
         "3. A single M10 COUNTERSUNK bolt is driven from the cap's OUTSIDE face (wrench-accessible), THROUGH the cap into the tapped plug — sealed with DP8010 for light-tightness. Pull load path: handle → tube → grub screws → plug → cap bolt → cap (lands in the structural cap, not the thin HDPE wall).",
-        f"4. Off-the-shelf pull handle McMaster 1871A65 (Ø0.5\" bar, {fmt_mm(HP_PULL_HANDLE_L)} long, {fmt_mm(HP_PULL_HANDLE_STANDOFF)} standoff) bolts at its two feet with 1/4\"-20 screws into RIVET-NUTS set in the hollow RHS wall (View B). No welds anywhere.",
+        f"4. Off-the-shelf pull handle McMaster 1871A65 (Ø0.5\" bent rod, {fmt_stock(HP_PULL_HANDLE_L)} long, {fmt_stock(HP_PULL_HANDLE_STANDOFF)} high) screws on through its two flat end tabs — 4× ¼\"-20 × ¾in pan-head screws (2 per tab, 1.00in apart) into 95105A143 RIVET-NUTS set in the hollow RHS wall (View B). No welds anywhere.",
     ]
-    draw_notes(ax, notes, X_LO + 40, -320, 20, fs=7, font=FONT, width=900, wrap=120, title_color=TITLE_COL)
+    draw_notes(ax, notes, X_LO + 40, -320, 20, fs=7, font=FONT, width=1270, wrap=165, title_color=TITLE_COL)
 
     title_block(ax, f"SHEET 11 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
                 subtitle="PULL-HANDLE MOUNT — STILE → CAP PLUG JOINT + HANDLE ARRANGEMENT",

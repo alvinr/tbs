@@ -43,6 +43,29 @@ from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR
 
 # ── pull in shared helpers + constants ───────────────────────────────────────
 ruby_box, ruby_cylinder = draw.ruby_box, draw.ruby_cylinder
+
+
+def pull_handle_1871a65(tag, x_face, sign, y, zc, color):
+    """McMaster 1871A65 round pull handle as bought: a bent Ø½in rod with a flat end tab each end, each tab held by
+    2 ¼"-20 screws into rivnuts. x_face = the mounting face; sign = +1/−1 the side the handle stands out to."""
+    from tbs_constants import (HP_PULL_HANDLE_L as L, HP_PULL_HANDLE_STANDOFF as SO, HP_PULL_HANDLE_BAR_D as D,
+                               HP_PULL_HANDLE_FOOT_T as T, HP_PULL_HANDLE_FOOT_H as FH, HP_PULL_HANDLE_FOOT_W as FW,
+                               HP_PULL_HANDLE_RAMP as RP, HP_PULL_HANDLE_HOLE_IN as HI, HP_PULL_HANDLE_HOLE_PITCH as PI,
+                               HP_PULL_HANDLE_SCREW_HEAD_D as HD, HP_PULL_HANDLE_SCREW_HEAD_H as HH)
+    tab_w, grip_w = L / 2 - FH, L / 2 - FH - RP
+    xg = x_face + sign * (SO - D / 2)                                     # grip CL
+    xt = x_face + sign * T / 2
+    out = []
+    for s in (-1, 1):
+        z0, z1 = sorted((zc + s * tab_w, zc + s * L / 2))
+        out.append(ruby_box(f"{tag} end tab", min(x_face, x_face + sign * T), y - FW / 2, z0, T, FW, z1 - z0, color=color))
+        out.append(draw.ruby_pipe(f"{tag} bend", (xt, y, zc + s * tab_w), (xg, y, zc + s * grip_w), D / 2, color=color))
+        for k in (0, 1):
+            zh = zc + s * (L / 2 - HI - k * PI)
+            out.append(ruby_cylinder(f"{tag} screw 1/4-20", min(x_face + sign * T, x_face + sign * (T + HH)), y, zh,
+                                     HD / 2, HH, axis="x", n=12, color="#8A8F98"))
+    out.append(ruby_cylinder(f"{tag} grip (McMaster 1871A65)", xg, y, zc - grip_w, D / 2, 2 * grip_w, axis="z", color=color))
+    return out
 component = draw.component
 C_WID, C_HGT, WALL_T = ov.C_WID, ov.C_HGT, ov.WALL_T
 DRUM_CX, DRUM_CY, DRUM_R, DRUM_H = ov.DRUM_CX, ov.DRUM_CY, ov.DRUM_R, ov.DRUM_H_LT
@@ -57,23 +80,8 @@ from tbs_constants import (LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_BRG_BOR
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T
 from tbs_constants import PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_FAN_BAND_Z   # panel_pivot (Phase 1)
 from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T
-from tbs_constants import (HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z,
-                           HP_PULL_HANDLE_L, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_STANDOFF, HP_PULL_HANDLE_POST_IN,
-                           LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN,
-                           HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T,
-                           HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_ANCHOR_PITCH, LT_FRAME_RHS, LT_BRG_OD,
-                           LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0,
-                           PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_STRIP_T,
-                           APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ,
-                           APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP,
-                           APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY)
-from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_T, HP_PULL_HANDLE_FOOT_W,
-                           HP_TOP_BRUSH_DROP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W,
-                           DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L,
-                           HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_TOP_BRUSH_FLANGE_W, HP_TOP_BRUSH_FLANGE_T,
-                           HP_TOP_BRUSH_CHAN_W, HP_TOP_BRUSH_HOLDER_H, HP_TOP_BRUSH_XC, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_STILE_YD0,
-                           LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD,
-                           LT_STAY_RING_W, LT_STAY_RING_H)
+from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_ANCHOR_PITCH, LT_FRAME_RHS, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
+from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_T, HP_TOP_BRUSH_DROP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_TOP_BRUSH_FLANGE_W, HP_TOP_BRUSH_FLANGE_T, HP_TOP_BRUSH_CHAN_W, HP_TOP_BRUSH_HOLDER_H, HP_TOP_BRUSH_XC, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD, LT_STAY_RING_W, LT_STAY_RING_H
 
 # Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
 # outside the door frame). Each leaf is built in LOCAL coords with its origin at
@@ -412,19 +420,13 @@ def hinge_panel(seals=True):
         parts.append(cam_latch(lz))
 
     # Interior pull handle — off-the-shelf McMaster 1871A65 round pull handle (the SAME part as the
-    # drum handle; ~308mm grip, 52mm standoff), screwed into 1/4"-20 rivet-nuts in the structural
+    # drum handle; bent rod, flat end tabs, 2.06in high), 4 screws into 1/4"-20 rivet-nuts in the structural
     # FRAME: the left drum-aperture jamb (the 120mm center-zone stud just left of the Ø800 housing),
     # NOT the 1/8″ HDPE skin. Interior face. The swing pivots on the FAR edge, so this near-of-center
     # jamb keeps good leverage while landing the load on steel right beside the drum (report §4.3).
     hy = HP_PULL_HANDLE_YD                                # on the near center-zone jamb (HP_JAMB_YD_L..+2in)
-    hz0, hz1 = HP_PULL_HANDLE_Z - HP_PULL_HANDLE_L // 2, HP_PULL_HANDLE_Z + HP_PULL_HANDLE_L // 2   # 1146..1454 grip span (1871A65)
     xf = BRACE_RHS + PANEL_SKIN_T                         # jamb interior face + the interior HDPE skin (Sheet 5)
-    ho, fw = HP_PULL_HANDLE_STANDOFF, HP_PULL_HANDLE_FOOT_W   # standoff + foot width (1871A65)
-    for hz in (hz0 + HP_PULL_HANDLE_POST_IN, hz1 - HP_PULL_HANDLE_POST_IN):                       # two standoff posts off the jamb face
-        parts.append(ruby_box("Pull-handle standoff", xf, hy - fw / 2, hz - fw / 2 - 1, ho, fw, fw + 2,
-                              color="#202020"))
-    parts.append(ruby_box("Pull-handle grip (1871A65)", xf + ho, hy - fw / 2, hz0,
-                          fw, fw, hz1 - hz0, color="#202020"))
+    parts += pull_handle_1871a65("Pull handle", xf, +1, hy, HP_PULL_HANDLE_Z, "#202020")
     return '\n'.join(parts)
 
 
@@ -610,13 +612,8 @@ def drum_rotor(cx=0, cy=0):
     z_stile0, z_stile1 = ZB + DRUM_CAP_T, H - DRUM_CAP_T     # between the two caps
     parts.append(ruby_box("LT Handle stile", stile_x, cy - STILE_W / 2, z_stile0,
                           STILE_W, STILE_W, z_stile1 - z_stile0, color=C_STEEL))
-    # Off-the-shelf 12" round pull handle (McMaster 1871A65, Ø0.5" bar), BOLTED at both feet to the stile.
-    gx = stile_x - HP_PULL_HANDLE_STANDOFF                   # grip standoff (2.06"), inboard of the stile
-    g0, g1 = LT_DRUM_HANDLE_Z - HP_PULL_HANDLE_L // 2, LT_DRUM_HANDLE_Z + HP_PULL_HANDLE_L // 2   # 308mm (12") overall, centered at 900
-    parts.append(ruby_cylinder("LT Pull handle (McMaster 1871A65)", gx, cy, g0, HP_PULL_HANDLE_BAR_D / 2, g1 - g0, color=C_STEEL, axis="z"))
-    for bz in (g0, g1):                                      # 2 feet → arm to the stile, BOLTED (1/4", no welds)
-        parts.append(ruby_box("LT Pull-handle arm", gx, cy - HP_PULL_HANDLE_BAR_D / 2, bz - HP_PULL_HANDLE_BAR_D / 2,
-                              stile_x - gx, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_BAR_D, color=C_STEEL))
+    # Off-the-shelf McMaster 1871A65 round pull handle, screwed through its two flat end tabs (2 screws each) into rivnuts in the stile.
+    parts += pull_handle_1871a65("LT Pull handle", stile_x, -1, cy, LT_DRUM_HANDLE_Z, C_STEEL)
     # Running-gap light-seal WIPER — N vertical 74405T126 strip brushes, each in an 8813T426
     # center-channel holder: the flat flange bonds + rivets to the drum OD, the channel hangs below
     # it and the bristles cross the gap to the fixed housing bore. Spaced 93° on the 280° wall

@@ -254,7 +254,7 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 
 | Item | Specification |
 |------|--------------|
-| Entry handle | Off-the-shelf 12″ (308mm) round pull handle ([McMaster 1871A65](https://www.mcmaster.com/1871A65/), Ø0.5″ bar, 2.06″ standoff), interior face only, at 900mm height — **bolted at both feet** (1/4″ screws into **1/4″-20 rivet-nuts** set in the hollow RHS wall — a blind insert gives full thread engagement and can't strip the thin wall) to a steel **stile that spans and bolts to the two Al caps**. The stile is a 40×40×5 SS RHS (an open tube), so each end is fitted with a **solid tapped steel plug**, locked in the tube by **2× grub (set) screws** through the wall (anti-rotation + retention); a single **M10 countersunk bolt** is then driven from the cap's outside face (wrench-accessible), through the cap into the tapped plug — sealed with DP8010 for light-tightness. The pull load lands in the structural caps (not the thin HDPE wall) via handle → tube → grub screws → plug → cap bolt → cap. No welds. Mount + plug detail on Light-Trap Sheet 11 |
+| Entry handle | Off-the-shelf round pull handle ([McMaster 1871A65](https://www.mcmaster.com/1871A65/): a bent Ø0.5″ rod with a flat end tab each end, 12.13″ between the outer holes, 2.06″ high), interior face only, at 900mm height — **screwed through its two end tabs** (2× 1/4″-20 × 3/4″ screws per tab into **1/4″-20 rivet-nuts** set in the hollow RHS wall — a blind insert gives full thread engagement and can't strip the thin wall) to a steel **stile that spans and bolts to the two Al caps**. The stile is a 1.500 × 1.500 × 0.120in SS RHS (an open tube), so each end is fitted with a **solid tapped steel plug**, locked in the tube by **2× grub (set) screws** through the wall (anti-rotation + retention); a single **M10 countersunk bolt** is then driven from the cap's outside face (wrench-accessible), through the cap into the tapped plug — sealed with DP8010 for light-tightness. The pull load lands in the structural caps (not the thin HDPE wall) via handle → tube → grub screws → plug → cap bolt → cap. No welds. Mount + plug detail on Light-Trap Sheet 11 |
 | Panel bolts | 8 × M10 countersunk flat-head bolts (lower collar) + 6 × M10 (upper ring), stainless — flush in the ring/collar underside, tapped into the Ø240×12 steel mount plates (welded across the axle beams) |
 | Lap-joint fasteners | **Shell→cap** (rotating drum): rolled 25×25×3 6061-T6 Al rim-angle + **1/8" (Ø3.18mm) 18-8 SS blind rivets** @ ~60mm (drill Ø3.3 / #30) + 3M DP8010 structural bond (light-tight lap), grip 6.2mm → [McMaster 97525A425](https://www.mcmaster.com/97525A425/). **Housing→frame**: the skin's top and bottom rows rivet to the rolled steel rivet ring (row below) — SS blind rivets @ ~150mm (no bond), grip 8.2mm (5mm HDPE + 1/8in ring leg, inside the 0.313–0.375in range of [McMaster 97525A435](https://www.mcmaster.com/97525A435/)); light-tightness is carried by the drum + running-gap wipers, so the skin edge is a structural fix, not a light seal. |
 | Housing rivet ring | **1×1×1/8in A36 steel angle, rolled leg-in** so its heel sits on the housing bore, in four segments — one behind each 100° arc at the top and at the bottom, the ends stopping just short of the H-mullion flanges. The top segments hang under the top axle beam, the bottom segments sit on the bottom beam, and each is fillet-welded to its beam at mid-arc; the skin rivets through its upright leg. It sits above the drum's top cap and below its bottom cap, clear of the rotating drum and the running-gap seals, and stays inside the housing arcs, clear of both openings. Section, plan and dimensions on Light-Trap Sheet 9; rivet rows on the Sheet 2 cut sheet |
@@ -332,8 +332,8 @@ mechanisms and are drawn on their own blueprints.
 
 | Parameter | Value |
 |-----------|-------|
-| Type | McMaster 1871A65 round pull handle (Ø12.7 bar, ~308mm grip, 52mm standoff) — the **same off-the-shelf part as the interior drum handle** |
-| Mounting | Screwed into **1/4"-20 rivet-nuts** set in the interior wall of the 2×2×0.120in SHS center-zone jamb — the swing load reacts into the **steel** frame, not the HDPE skin (rivnuts because the 3mm tube wall can't be tapped and there is no back-access to a nut) |
+| Type | McMaster 1871A65 round pull handle (bent Ø0.5″ rod, flat end tabs, 2.06″ high) — the **same off-the-shelf part as the interior drum handle** |
+| Mounting | 4× 1/4"-20 × 3/4" screws, 2 through each end tab, into **1/4"-20 rivet-nuts** set in the interior wall of the 2×2×0.120in SHS center-zone jamb — the swing load reacts into the **steel** frame, not the HDPE skin (rivnuts because the 3mm tube wall can't be tapped and there is no back-access to a nut) |
 | Position | Interior face of the **swinging** panel, on the **near center-zone jamb** (grip at Yd<!-- BEGIN fact:hp_pull_handle_yd_mm -->683<!-- END fact:hp_pull_handle_yd_mm -->). The transport swing pivots on the **far** edge (§5), so this near-of-center jamb keeps the operator's leverage while landing the load on frame steel right beside the drum (rather than the unbacked HDPE skin) |
 | Finish | **Matte-black powder-coat** — the interior must stay optically dead (stray-light control for the pinhole), so the handle is not left bare/reflective |
 
@@ -538,10 +538,10 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,472<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,606<!-- END costing:hp-panel-high --> |
-| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,400<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,871<!-- END costing:hp-housing-high --> |
+| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,407<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,881<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,775<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$2,045<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$849<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$999<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$9,496<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$10,521<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$9,503<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$10,531<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 
@@ -555,7 +555,7 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Running-gap wiper — strip brush (4 lines × 8 ft) + center-channel Al holders (4 × 8 ft) | [McMaster 74405T126](https://www.mcmaster.com/74405T126/) / [McMaster 8813T426](https://www.mcmaster.com/8813T42-8813T426/) | 5/16″ backing, 0.010″ black nylon, 17.5mm bristle; brush slides into the holder, holder DP8010-bonded + riveted (backup washers) to the drum OD; one 8 ft piece per line |
 | Drum-end foam seal, 1/2″ + 1/4″ stacked × 1″ (~2.8m) | [McMaster 93375K29](https://www.mcmaster.com/93375K29/) + [93375K27](https://www.mcmaster.com/93375K27/) | Black closed-cell, soft, acrylic adhesive back, −70 to 200°F; 10 ft each |
 | Silicone bead sealant | McMaster-Carr #7587A3 or equivalent | Black, UV-stable |
-| Round pull handle — 12″ (×1) | [McMaster-Carr 1871A65](https://www.mcmaster.com/1871A65/) | Off-the-shelf Ø0.5″ bar, 12.13″, 1/4″ through-hole feet; bolts to the stile (interior face only) |
+| Round pull handle — 12″ (×1) | [McMaster-Carr 1871A65](https://www.mcmaster.com/1871A65/) | Off-the-shelf bent Ø0.5″ rod, flat end tabs with 2 × 1/4″ holes each (12.13″ outer holes); screws to the stile (interior face only) |
 | Matte-black interior finish | Black-pigmented sheet; rattle-can / local shop | Touch-in at welds |
 | Plastic fabrication (rolling, hot-air / extrusion welding, fitting) | Local plastic shop | Estimate 16–22 hrs labor |
 
@@ -597,7 +597,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| 5 | Interior pull handle mount | McMaster 1871A65 handle on 1/4"-20 rivet-nuts in the 2×2 RHS center-zone jamb: section and standoff |
+| 5 | Interior pull handle mount | McMaster 1871A65 handle as bought on 4 × 1/4"-20 rivet-nuts in the 2×2 RHS center-zone jamb: section along the jamb + face view |
 | 6 | HDPE surround | Flat-pattern cut sheets for the six 1/8" HDPE pieces (two face skins, two bay side walls, floor and roof caps) |
 | 7 | HDPE surround joins | Detail A: cap → frame and housing-skin butt with caulk bead; Detail B: surround → cage rivet lap (rivet, drill, pitch, DP8010) |
 | 8 | Swinging-panel steel frame (interior) | Front elevation, zone widths, member schedule with cut lengths, corner and cage welds |

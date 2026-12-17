@@ -19,13 +19,13 @@ All prices USD.
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $3,455 | $4,401 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $1,515 | $1,972 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,680 | $3,546 |
-| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $1,165 | $1,333 |
+| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $1,167 | $1,336 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $294 | $306 |
 | 8. Cooling & ventilation | $1,169 | $1,319 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$30,894** | **~$39,638** |
+| **TOTAL (base build + 50-print run)** | **~$30,896** | **~$39,641** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -53,12 +53,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 120 | $6,350–$7,015 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 68 | $6,387–$8,100 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 68 | $6,390–$8,102 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 87 | $5,549–$6,249 |
 | far-walkway | the film-plane wall, up to the far walkway | 67 | $4,476–$5,375 |
 | center | the processing tray + spray bar, print tools + process consumables | 61 | $2,734–$3,426 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 43 | $6,133–$8,910 |
-| **Total** | | **446** | **$31,630–$39,075** |
+| **Total** | | **446** | **$31,632–$39,078** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -86,7 +86,7 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Item | Qty | Supplier | Systems | Zones | Est. cost |
 |------|-----|----------|---------|-------|-----------|
-| [1"×1"×1/8" Al angle, 8 ft — corner-zone stiffener grid](https://www.grainger.com/product/2EYP1) (2EYP1) | 4 ea | Grainger | panel | left | $49 |
+| [1"×1"×1/8" Al angle, 8 ft — corner-zone skin ribs](https://www.grainger.com/product/2EYP1) (2EYP1) | 3 ea | Grainger | panel | left | $37 |
 | 1×1×1/8in 6061-T6 Al angle — channel-support beams (×4) + rivets | 4 4ft | Metals Depot | lightlock | left | $69 |
 | 25×25×3 6061-T6 Al angle — 2 rim rings (rolled R377.5) | 1 lot | Online Metals | lightlock | left | $45–$90 |
 | [6061 aluminum bar ¾ × 1in, 2 ft — J1 spacers (4 × 148mm, plain)](https://www.mcmaster.com/8975K14/) (8975K14) | 1 2 ft bar | McMaster-Carr | film | far-walkway | $24 |
@@ -103,7 +103,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | ICP-01 front-plate stock — 6061-T6 round bar Ø190×22 | 1 ea | Steel service center | front-board | pinhole-wall | $22 |
 | ICP-03 retaining-ring stock — 6061-T6 | 1 ea | Steel service center | front-board | pinhole-wall | $8 |
 | [Telescoping aluminum pool pole, 4–8 ft](https://www.amazon.com/dp/B0FHPSPD4T) (B0FHPSPD4T) | 1 ea | Amazon | spray | center | $15 |
-| **aluminum subtotal** | | | | | **$1,963–$2,426** |
+| **aluminum subtotal** | | | | | **$1,950–$2,413** |
 
 ### bearings-motion
 
@@ -342,7 +342,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Lift-and-turn tight-hold cam latch (McMaster 1619A74)](https://www.mcmaster.com/1619A74/) (1619A74) | 2 ea | McMaster-Carr | panel | left | $61 |
 | [12" round pull handle — McMaster 1871A65 (same as the drum handle) + 1/4" screws into rivnuts, matte-black](https://www.mcmaster.com/1871A65/) (1871A65) | 1 ea | McMaster-Carr | panel | left | $6 |
 | [1/4"-20 zinc machine screws (ply-mount interfaces)](https://www.homedepot.com/p/Everbilt-1-4-in-20-x-1-in-Combo-Truss-Head-Zinc-Plated-Machine-Screw-4-Pack-826771/317479749) (826771) | 10 4-pack | Local fab | water | right | $16 |
-| [1/8" 18-8 SS blind rivets — HDPE surround → frame lap (100-pack ×2)](https://www.mcmaster.com/97525A435/) (97525A435) | 2 pack | McMaster-Carr | panel | left | $29 |
+| [1/8" 18-8 SS blind rivets — HDPE surround + corner skins (100-pack ×3)](https://www.mcmaster.com/97525A435/) (97525A435) | 3 pack | McMaster-Carr | panel | left | $44 |
 | [M6×25 SHCS 18-8 SS, 4× (plate → adapter)](https://www.mcmaster.com/92314A669/) (92314A669) | 4 ea | McMaster-Carr | front-board | pinhole-wall | $11 |
 | [M6 flat washer, 18-8 SS, 4× (under the mount-bolt heads)](https://www.mcmaster.com/91455a120/) (91455A120) | 4 ea | McMaster-Carr | front-board | pinhole-wall | $2 |
 | [M6 knurled thumb screws, 4× (retaining ring)](https://www.mcmaster.com/99607A293/) (99607A293) | 4 ea | McMaster-Carr | front-board | pinhole-wall | $35 |
@@ -384,7 +384,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Grating clips](https://www.usplastic.com/catalog/item.aspx?sku=49307) (49307) | 30 ea | US Plastic Corp | walkway | whole-container | $338 |
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped boss)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | left | $30 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 9 ft | McMaster-Carr | walkway | whole-container | $116 |
-| **fasteners-hardware subtotal** | | | | | **$3,679–$3,849** |
+| **fasteners-hardware subtotal** | | | | | **$3,694–$3,864** |
 
 ### optics
 
@@ -624,7 +624,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 89 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,880–$8,698 |
-| McMaster-Carr | 180 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $5,269–$5,361 |
+| McMaster-Carr | 180 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $5,284–$5,376 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | Steel service center | 31 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $2,544–$3,496 |
 | US Plastic Corp | 16 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,865 |
@@ -640,7 +640,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Metals Depot | 4 | aluminum, steel-structural | $442–$510 |
 | Inverter Supply | 2 | electrical-distribution, electrical-power | $396 |
 | Central Coast Plastics | 1 | plastics-sheet | $380 |
-| Grainger | 3 | aluminum, seals-gaskets | $379 |
+| Grainger | 3 | aluminum, seals-gaskets | $367 |
 | Fictiv | 1 | fabrication-labor | $150–$350 |
 | Fabric Direct | 1 | substrate-fabric | $300 |
 | igus | 2 | bearings-motion | $288 |

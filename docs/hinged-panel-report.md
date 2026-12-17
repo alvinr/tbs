@@ -536,11 +536,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$1,165<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$1,333<!-- END costing:hp-panel-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$1,167<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$1,336<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$3,455<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,401<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,148<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$1,418<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$367<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$554<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,135<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$7,706<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,137<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$7,709<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 
@@ -646,6 +646,9 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 
 **Sheet 19 — Fixed door frame: cut list, corner welds, M10 anchor + M8 box-bolt drilling, brush-holder rivnuts**
 ![TBS-001 Hinged Panel — Sheet 19: Fixed Door Frame — Cut List + Drilling](assets/hingepanel-sheet19.png)
+
+**Sheet 20 — Corner-zone skins: 1/8in HDPE both faces, edges floating in Al U-channel, one vertical Al angle rib per skin riveted through slots**
+![TBS-001 Hinged Panel — Sheet 20: Corner-Zone Skins](assets/hingepanel-sheet20.png)
 
 **Light-Trap Sheet 2 — Housing cut sheet.**
 

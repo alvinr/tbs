@@ -202,6 +202,8 @@
 
 ![TBS-001 Hinged Panel — Sheet 19: Fixed Door Frame — Cut List + Drilling (fabrication)](assets/hingepanel-sheet19.png)
 
+![TBS-001 Hinged Panel — Sheet 20: Corner-Zone Skins (fabrication)](assets/hingepanel-sheet20.png)
+
 ---
 
 ## 12. Perimeter Walkway

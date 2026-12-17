@@ -2054,6 +2054,14 @@ HP_TOP_BRUSH_CHAN_W   = 11.43  # 0.450in channel (bristles hang from it)
 HP_TOP_BRUSH_HOLDER_H = 12.2   # 0.480in holder overall height
 HP_TOP_BRUSH_XC     = DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2 + 1   # -29 — holder CL, 1mm inboard of the frame CL so the flange clears the closed cargo-door leaf (X−55) by 10mm
 HP_TOP_BRUSH_DROP   = 30     # top brush reaches this far below the panel top edge (the panel sweeps through it)
+# Corner-zone skins (hingepanel Sheet 20, 2026-12-16): each corner is skinned both faces in 1/8in HDPE whose edges
+# FLOAT in an Al U-channel riveted to the frame; one vertical 1×1×1/8in Al angle rib per skin, on the corner's CL,
+# riveted through short vertical slots (one round datum hole at mid-height) so the skin can grow — HDPE moves ~10×
+# steel, and a skin pinned tight oil-cans between fixings. No horizontal ribs: the bays are >3:1, so they add <15%.
+HP_SKIN_CTE        = 150e-6   # HDPE linear expansion (/K, typical 120–200e-6)
+HP_SKIN_DT         = 30       # design temperature swing (K)
+HP_SKIN_RIVET_P    = 300      # skin → rib and U-channel → frame rivet pitch (mm)
+HP_SKIN_SLOT_L     = 8        # vertical slot length for the skin → rib rivets (mm), Ø3.3 wide
 HP_BRUSH_RIVNUT_N    = 9      # 1/4"-20 steel rivnuts (95105A143) in the door-frame top's underside, holding the 8813T426 holder
 HP_BRUSH_RIVNUT_EDGE = 50     # first/last rivnut in from each end; the rest evenly spaced between (mm)
 HP_BRUSH_RIVNUT_HOLE_D = 9.9  # 25/64in drill for the rivnut (95105A143 drawing; grips 0.027–0.165in walls)

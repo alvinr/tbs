@@ -56,7 +56,7 @@ bought or steel is cut.
 | 1.6 | Install **IBC-4** (Waste, far column bottom) and plumb its **top cap out to the corridor face**: the **draw dip tube** and the **waste-merge cap inflow**, each with its 2in × ½in bushing and flex jumper — *these runs can't go in once Blue IBC-2 is stacked* | 1.5 | ☐ |
 | 1.7 | Stack **Blue IBC-2** on IBC-4 and plumb its **top cap out to the corridor face** (the **draw dip tube** and the **X1 fill inflow**, each with its bushing and flex jumper), then fit the **frame top ring + retaining bars** to trap all four totes | 1.6 | ☐ |
 | 1.8 | Survey the floor cross-members, then lay and self-tap the **left-walkway floor-anchor sub-plate** (its size and holes depend on the container; the swing-pivot floor plate and the Phase-3 floor-leg cantilevers bolt to it) | 1.7 | ☐ |
-| 1.9 | Install the **hinge panel** (light-trap door — *excluding* the light-trap drum), its swing-pivot floor plate bolted to the 1.8 sub-plate | 1.3, 1.8 | ☐ |
+| 1.9 | Install the **hinge panel** (light-trap door — *excluding* the light-trap drum), its swing-pivot floor plate bolted to the 1.8 sub-plate. First set out the **fixed door frame** from the **actual cargo-door inner face**: it is not flat (lock rods, cam keepers, hinges, seals stand proud), so measure the real door, shim or notch the frame to keep its seal face flat and plumb, and confirm the brush holder clears the closed leaves by 10mm ([Hinged Panel Sheet 19](hinged-panel-report.md)) | 1.3, 1.8 | ☐ |
 
 **Exit gate:** frame square, totes restrained, IBC plumbing pressure-checked, left sub-plate fixed.
 

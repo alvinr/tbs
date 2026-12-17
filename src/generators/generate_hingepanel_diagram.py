@@ -32,7 +32,7 @@ import os
 from tbs_constants import LT_PASSAGE_W, C_LT_DRUM, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_BRACKET_T, DIAGRAMS_DIR, DRUM_D as LT_HOUSING_D, DRUM_H_LT, LT_HOUSING_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, PANEL_CUT_YD, PIVOT_YD, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, BRACE_RHS, LT_CAGE_TOP, PIVOT_POST_OD, C_HGT, FAN_DIAM, LT_DRUM_OR, LT_OPENING_DEG, RAIL_X_L, FP_Y_MIN, FP_Y, PANEL_CENTER_T, DRUM_CY, BAY_FRONT_X, BAY_BACK_X, BAY_WALL_T, PANEL_SKIN_T, LT_RIVET_HOLE, LT_RIVET_PITCH, SWUNG_DOOR_CLEARANCE_MM, DRUM_CX as LT_DRUM_CX, DRUM_CAGE_X0, DRUM_CAGE_X1, DOOR_FRAME_DEPTH, DOOR_FRAME_FACE, C_WID
 from tbs_title_block import title_block
 import tbs_drawing
-from tbs_drawing import draw_dim_h, draw_dim_v, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock
+from tbs_drawing import fmt_tube, draw_dim_h, draw_dim_v, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock
 from tbs_constants import LT_DRUM_CLEAR_H, LT_OPERATOR_H, LT_OPERATOR_HEADROOM, LT_CAP_TOP_T, LT_CAP_BOT_T, PANEL_FLOOR_GAP, LT_DRUM_Z_BOT
 from tbs_constants import LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_W, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, DUCT_HEIGHT
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_STANDOFF, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T, HP_LATCH_SLOT
@@ -52,6 +52,7 @@ from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_HEADER
     HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_L, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS,
     HP_TOP_BRUSH_FLANGE_W, HP_TOP_BRUSH_FLANGE_T, HP_TOP_BRUSH_CHAN_W, HP_TOP_BRUSH_HOLDER_H, HP_TOP_BRUSH_XC,
     HP_STILE_YD0, HP_FIXED_BOX_YD1, HP_CUT_GAP, HP_CUT_DIP)
+from tbs_constants import DOOR_FRAME_T
 from tbs_constants import (DIAGRAM_DPI, FONT, BG,
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WOOD, C_PLASTIC)
 
@@ -407,7 +408,7 @@ def sheet2():
     FRAME_T = PT - 2 * PLY_T   # framed core (reference — the envelope less the two skins)
 
     # Y positions (depth) — TWO distinct members sit in front of the panel, matching the 3D:
-    # the 40mm CONTAINER WALL, then the 50×20×3 RHS DOOR FRAME bolted into the opening. The panel
+    # the 40mm CONTAINER WALL, then the 2×1×0.120in RHS DOOR FRAME bolted into the opening. The panel
     # seals against the door frame's inner face (= the panel exterior).
     Y0_W  = 0                          # container-wall exterior face
     Y1_W  = WALL_T                     # = 40  wall inner face (= door-frame exterior)
@@ -495,7 +496,7 @@ def sheet2():
     # hatched panel steel). Drawn at the side zones; the drum opening is cut out.
     for _fx, _fw in [(0, D_XL), (D_XR, PW - D_XR)]:
         ax.add_patch(Rectangle((_fx, Y0_W), _fw, WALL_T, fc="#5A5E66", ec=C_OUT, lw=1.1, alpha=0.9, zorder=3.2))
-    # 50×20×3 RHS DOOR FRAME (Y0_DF..Y1_DF) bolted into the opening, in front of the panel — the
+    # 2×1×0.120in RHS DOOR FRAME (Y0_DF..Y1_DF) bolted into the opening, in front of the panel — the
     # panel EPDM seals against its inner face. Distinct lighter steel so it reads apart from the wall.
     for _fx, _fw in [(0, D_XL), (D_XR, PW - D_XR)]:
         ax.add_patch(Rectangle((_fx, Y0_DF), _fw, DOOR_FRAME_DEPTH, fc=C_STEEL, ec=C_OUT, lw=1.0, alpha=0.9, zorder=3.3))
@@ -603,7 +604,7 @@ def sheet2():
            f"{fmt_mm(WALL_T)} CONTAINER WALL\n(door opening · M10 anchors)",
            col=C_OUT, fs=6.5, ha="left", va="center", relpos=(0, 0.5), arrow_style="->", lw=0.8, bbox=_bb)
     leader(ax, (D_XR + 310, Y0_DF + DOOR_FRAME_DEPTH / 2), (D_XR + 450, Y0_W - 85),
-           f"50×20×3 RHS DOOR FRAME (X{fmt_num(DOOR_FRAME_X0)}..{fmt_num(DOOR_FRAME_X0 + DOOR_FRAME_DEPTH)})\nthe {fmt_num(HP_EPDM_W)} × {fmt_mm(HP_EPDM_T)} EPDM compresses between it + the panel",
+           f"{fmt_tube(DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, DOOR_FRAME_T)} RHS DOOR FRAME (X{fmt_num(DOOR_FRAME_X0)}..{fmt_num(DOOR_FRAME_X0 + DOOR_FRAME_DEPTH)})\nthe {fmt_num(HP_EPDM_W)} × {fmt_mm(HP_EPDM_T)} EPDM compresses between it + the panel",
            col=C_OUT, fs=6.5, ha="left", va="center", relpos=(0, 0.5), arrow_style="->", lw=0.8, bbox=_bb)
     leader(ax, (D_XR + 370, Y0_PL + PLY_T / 2), (D_XR + 450, Y0_W - 30),
            f"OUTER SKIN — {fmt_in(PLY_T)} HDPE",
@@ -863,7 +864,7 @@ def sheet3():
     # Depth positions (horizontal axis in this view)
     Y0_W   = 0           # exterior face of container wall
     Y1_W   = WALL_T
-    Y0_DF  = Y1_W        # 50×20×3 door frame, bolted into the opening (as Sheet 2)
+    Y0_DF  = Y1_W        # 2×1×0.120in door frame, bolted into the opening (as Sheet 2)
     PANEL_EXT = Y0_DF + DOOR_FRAME_DEPTH + HP_EPDM_T   # panel exterior (one EPDM thickness inboard of the frame) — origin of the shared drum depth (DRUM_CX)
     Y0_PL  = PANEL_EXT   # outer skin
     Y1_PL  = Y0_PL + PLY_T
@@ -929,7 +930,7 @@ def sheet3():
     ax.add_patch(plt.Rectangle((Y0_W, H_FLOOR), WALL_T, H_BRG_TOP + 100,
                                 fc=C_STEEL, ec=C_OUT, lw=0.8, hatch="///", zorder=3))
 
-    # ── Door frame (50×20×3 RHS) between the wall and the panel ─────────────
+    # ── Door frame (2×1×0.120in RHS) between the wall and the panel ─────────────
     ax.add_patch(plt.Rectangle((Y0_DF, H_FLOOR), DOOR_FRAME_DEPTH, H_BRG_TOP + 90,
                                 fc=C_STEEL, ec=C_OUT, lw=0.6, zorder=3))
 
@@ -1238,7 +1239,7 @@ def sheet3():
             ((_AX0 - APRON_STRIP_T / 2, _B2_TOP - APRON_B2_H / 2), (_B2_TOP - 30, "B2 batten on the strip — door-side span\nlatches bridge B1 ↔ B2 (Sheet 16)")),
             ((PANEL_CORNER_T - APRON_STRIP_T / 2, PANEL_FLOOR_GAP_SIDE - 60), (APRON_BASE_TOP + 40, "PULL-OUT strip (removable) — lifts out\nof the chamfer for the transport swing")),
             ((PANEL_CORNER_T - APRON_STRIP_T / 2, APRON_BASE_TOP / 2), (APRON_BASE_TOP / 2 + 5, "FIXED apron base — 45° chamfer\nseat + EPDM (never moves)")),
-            ((DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2, DOOR_FRAME_FACE / 2), (DOOR_FRAME_FACE / 2, "Door-frame threshold (50×20×3 RHS,\nX−40..−20) — no seal lip"))]:
+            ((DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2, DOOR_FRAME_FACE / 2), (DOOR_FRAME_FACE / 2, f"Door-frame threshold (2×1×0.120in RHS,\nX{fmt_num(DOOR_FRAME_X0)}..−20) — no seal lip"))]:
         leader(ax, (BX(px), BY(pz)), (LXB, BY(ty)), txt, col=C_DIM, fs=6.0, ha="left", zorder=24, lw=0.8)
 
     # ══════════════════════════════════════════════════════════════════════════
@@ -1271,7 +1272,7 @@ def sheet3():
     ax.plot([cbx0, cbx1], [CY(hC), CY(hC)], color=C_OUT, lw=2.2, zorder=22)
     def crect(x0, h0, w, hh, **kw):
         ax.add_patch(Rectangle((CX(x0), CY(h0)), k * w, k * hh, **kw))
-    crect(DOOR_FRAME_X0, hC - DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, DOOR_FRAME_FACE, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=21)        # door-frame top (50×20×3)
+    crect(DOOR_FRAME_X0, hC - DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, DOOR_FRAME_FACE, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=21)        # door-frame top (2×1×0.120in)
     hH = hC - DOOR_FRAME_FACE                                                                                                   # frame top's bottom face
     bx0, bx1 = HP_TOP_BRUSH_XC - HP_TOP_BRUSH_CHAN_W / 2, HP_TOP_BRUSH_XC + HP_TOP_BRUSH_CHAN_W / 2
     crect(HP_TOP_BRUSH_XC - HP_TOP_BRUSH_FLANGE_W / 2, hH - HP_TOP_BRUSH_FLANGE_T, HP_TOP_BRUSH_FLANGE_W, HP_TOP_BRUSH_FLANGE_T,
@@ -1288,7 +1289,7 @@ def sheet3():
     ax.text(CX(-92), CY(hC / 3) - 40, "ext. light\nstopped by\nthe brush", fontsize=5.8, color="#A05000", ha="left", va="center", **FONT)
     draw_dim_v(ax, CX(BRACE_RHS + 15), CY(0), CY(hC), f"{fmt_mm(hC)}\ntop gap", offset=14, fs=5.8, right=True, color=C_DIM, font=FONT)
     for (px, ph), (th, txt) in [
-            ((DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2, hC - DOOR_FRAME_FACE / 2), (hC - 8, "Door-frame top (50×20×3 RHS, X−40..−20)")),
+            ((DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2, hC - DOOR_FRAME_FACE / 2), (hC - 8, f"Door-frame top (2×1×0.120in RHS, X{fmt_num(DOOR_FRAME_X0)}..−20)")),
             ((HP_TOP_BRUSH_XC, hC / 3), (hC / 2 + 8, f"TOP BRUSH under the frame top (8813T426 holder),\nbristles to {fmt_mm(HP_TOP_BRUSH_DROP)} below the panel top, just\nexterior of the EPDM (Sheet 12 Detail B)")),
             ((-HP_EPDM_T / 2, -HP_EPDM_W / 2), (-22, f"{fmt_num(HP_EPDM_W)} × {fmt_mm(HP_EPDM_T)} EPDM on the panel's exterior face")),
             ((HP_TOP_RAIL_D / 2, -BRACE_RHS / 2), (-55, "Leaf top rail — 2×1×0.120 RHS on edge (Sheet 8)")),
@@ -1924,7 +1925,7 @@ def _frame_ga(mirror=False):
     ax.text((yR + PW) / 2, PH / 2, "FIXED far strip\n(bolted to door\nframe — no swing)", ha="center",
             va="center", fontsize=6.6, color=C_DIM, rotation=90, **FONT, zorder=2)
 
-    # container CARGO-DOOR FRAME (50×20×3 RHS) — FULL perimeter, floor to ceiling. It sits just exterior of the
+    # container CARGO-DOOR FRAME (2×1×0.120in RHS) — FULL perimeter, floor to ceiling. It sits just exterior of the
     # panel plane, so in the INTERIOR view (Sheet 8) it is ghosted BEHIND; in the EXTERIOR mirror (Sheet 9) it is
     # drawn solid, IN FRONT of the frame. Bolted M10 @ ~300 to the container; the fixed left box welds to its stile.
     DFW = 30                                                                                   # drawn width (schematic; actual 50mm face)
@@ -1952,7 +1953,7 @@ def _frame_ga(mirror=False):
                                fc="none", ec=C_OUT, lw=0.9, ls=(0, (3, 2)), zorder=7))
     leader(ax, (yB / 2, 980), (-325, 990),
            f"FIXED LEFT BOX — CLOSED welded tube\n{fmt_mm(PANEL_CORNER_T - HP_FIXED_PLY_T)} × {fmt_mm(yB)} × {fmt_mm(BT)} wall (Yd0–{fmt_num(yB)}),\n"
-           f"Z{fmt_num(zbS)}–{fmt_num(zT)}; ends {fmt_mm(HP_CUT_GAP)} short of the swing stile (EPDM bulb).\nExterior wall seals on the EPDM against the\ncargo-door frame (50×20×3 RHS, bolted M10 @ 300).", col=C_OUT, fw="bold", fs=6)
+           f"Z{fmt_num(zbS)}–{fmt_num(zT)}; ends {fmt_mm(HP_CUT_GAP)} short of the swing stile (EPDM bulb).\nExterior wall seals on the EPDM against the\ncargo-door frame (2×1×0.120in RHS, bolted M10 @ 300).", col=C_OUT, fw="bold", fs=6)
     leader(ax, (yB - BT, HP_LATCH_ZS[0] + HP_LATCH_H), (-275, 760), "swing-side wall carries the\n2 cam-latch STRIKE DOUBLERS\n(hidden, dashed)", col=C_OUT, fs=6)
     for bz in HP_BOX_BOLT_ZS:                                                                                # box → frame-stile bolts
         ax.add_patch(Circle((HP_BOX_BOLT_YD, bz), HP_BOX_BOLT_D, fc=C_OUT, ec=C_OUT, lw=0.6, zorder=9))
@@ -2354,7 +2355,7 @@ def sheet12():
     leader(ax, P(xf + 50, yc + 6), (Ax + 176, 120), "LIFT-AND-TURN HANDLE\n(interior face — egress)", col=C_OUT, fw="bold", fs=5.6)
 
     # ═══ DETAIL B — door-frame TOP brush strip (section X–Z at the frame top, 1:1 mm; matches the 3D) ═══
-    #   The 8813T426 holder flange screws flat UNDER the 50×20×3 door-frame top; the brush bristles hang just exterior
+    #   The 8813T426 holder flange screws flat UNDER the 2×1×0.120in door-frame top; the brush bristles hang just exterior
     #   of the panel's EPDM top strip to below the panel top. There is no bottom brush: the pull-out apron closes the bottom.
     Cx = 250
     Z0B = PANEL_Z_TOP - HP_TOP_BRUSH_DROP - HP_EPDM_W          # detail bottom datum (Z)
@@ -2395,7 +2396,7 @@ def sheet12():
     draw_dim_v(ax, B(xg0 - 6, 0)[0], *[B(0, z)[1] for z in (PANEL_Z_TOP - HP_TOP_BRUSH_DROP, PANEL_Z_TOP)],
                fmt_mm(HP_TOP_BRUSH_DROP), offset=6, fs=5.6, font=FONT, right=False)
     lx = Cx + 140
-    leader(ax, B((xf0 + xf1) / 2, C_HGT - FF / 2), (lx, 178), "FIXED door-frame top 50×20×3\nRHS, one EPDM thickness out", col=C_OUT, fs=6)
+    leader(ax, B((xf0 + xf1) / 2, C_HGT - FF / 2), (lx, 178), f"FIXED door-frame top\n{fmt_tube(DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, DOOR_FRAME_T)}\nRHS, one EPDM thickness out", col=C_OUT, fs=6)
     leader(ax, B(xg1 - 3, zh0 - HP_TOP_BRUSH_FLANGE_T / 2), (lx, 150), "8813T426 Al holder, flange flat\nUNDER the frame top; 1/4\"-20 screws\nup into RIVNUTS", col=C_OUT, fs=6)
     leader(ax, B(HP_TOP_BRUSH_XC, PANEL_Z_TOP - HP_TOP_BRUSH_DROP / 2), (lx, 85), "nylon strip brush (5/16in backing)\nhangs past the panel top, just\nexterior of the EPDM", col=C_OUT, fs=6)
     leader(ax, B(-HP_EPDM_T / 2, PANEL_Z_TOP - HP_EPDM_W / 2), (lx, 45), f"{fmt_num(HP_EPDM_W)} × {fmt_mm(HP_EPDM_T)} EPDM\n(panel exterior face)", col=C_OUT, fs=6)
@@ -2752,7 +2753,7 @@ def sheet16():
     WID  = PW
     sL, sR = HP_JAMB_YD_L, HP_JAMB_YD_R + BRACE_RHS   # pull-out strips end at the center-zone jambs (3D _STRIP_NEAR/_FAR)
     STUB = WID - APRON_FIX_W     # 2162 — far pull-out strip ends here; beyond it is the TRAVELLING pivot-corner leaf
-    THR  = DOOR_FRAME_FACE       # threshold sill top Z (50×20×3 door-frame threshold, face vertical)
+    THR  = DOOR_FRAME_FACE       # threshold sill top Z (2×1×0.120in door-frame threshold, face vertical)
     BASE_TOP = APRON_BASE_TOP    # 130 — fixed base top, 10mm under the swept drum-cage bottom (Z140)
     SH   = ATOP - BASE_TOP       # 152 — pull-out strip height (base top → corner leaf bottom Z282)
     BAYB = PBOT_CTR              # bay bottom cap Z (center)
@@ -3277,7 +3278,7 @@ def sheet19():
     W, H = C_WID, C_HGT
     stile_l = H - 2 * FW
     anchors = list(range(LT_FRAME_ANCHOR_PITCH, int(H) - 200, LT_FRAME_ANCHOR_PITCH))
-    t_wall = 3
+    t_wall = DOOR_FRAME_T
     fig = plt.figure(figsize=(15, 10.5))
     fig.patch.set_facecolor(BG)
 
@@ -3338,16 +3339,16 @@ def sheet19():
     draw_dim_v(axs, -22, 0, FW, f"{fmt_mm(FW)}", offset=-6, fs=6, font=FONT)
     leader(axs, (FD + 6.4, FW / 2 + 8), (60, 66), "M10 hex head on the frame's\nINTERIOR face", col=C_OUT, fs=6)
     leader(axs, (-10, FW / 2), (-30, -26), "shank out into the container's\ndoor-opening steel (match-drill)", col=C_OUT, fs=6, ha="left")
-    leader(axs, (FD / 2, t_wall / 2), (60, 6), f"50×{FD}×{t_wall} RHS", col=C_OUT, fs=6)
+    leader(axs, (FD / 2, t_wall / 2), (60, 6), f"{fmt_tube(FW, FD, t_wall)} RHS", col=C_OUT, fs=6)
     axs.text(-38, 76, "SECTION AT AN ANCHOR (plan)", ha="left", va="top", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
 
     # ── notes ──
     axn = fig.add_axes([0.62, 0.09, 0.36, 0.42]); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
     draw_notes(axn, [
         "FIXED DOOR FRAME — CUT LIST + DRILLING:",
-        f"1. Section: {FW}×{FD}×{t_wall} steel RHS (sp-door-frame-rhs — the IBC retaining-bar section). Top + threshold "
+        f"1. Section: {fmt_tube(FW, FD, t_wall)} steel RHS (sp-door-frame-rhs — the same tube as the leaf top rail). Top + threshold "
         f"2× {round(W)}mm; stiles 2× {round(stile_l)}mm, butted BETWEEN them. Square cuts ±0.5mm.",
-        f"2. Weld the 4 corners {t_wall}mm fillet all round; check square — diagonals equal within 2mm. Matte black finish.",
+        f"2. Weld the 4 corners 3mm fillet all round; check square — diagonals equal within 2mm. Matte black finish.",
         f"3. Both stiles: {len(anchors)}× Ø11 thru both walls on the stile CL at Z{anchors[0]}–{anchors[-1]} "
         f"@{LT_FRAME_ANCHOR_PITCH} — M10 anchors, head on the interior face, match-drilled into the container's "
         "door-opening steel at install (no hot work on the container).",
@@ -3357,7 +3358,10 @@ def sheet19():
         f"5. Top member underside: {HP_BRUSH_RIVNUT_N}× 25/64in (Ø{HP_BRUSH_RIVNUT_HOLE_D}) holes, {HP_BRUSH_RIVNUT_EDGE}mm in from "
         f"each end and evenly spaced between, for 1/4\"-20 steel rivnuts (95105A143). The 8813T426 brush holder "
         "screws up into them with 1/4\"-20 × 1/2in pan-head screws (90272A537) through its flange (Sheet 12 Detail B).",
-        "6. Hole positions ±0.5mm · holes +0.2/0 · deburr.",
+        "6. SET OUT FROM THE ACTUAL DOOR (Phase 1): the cargo doors' inner face is not flat — lock rods, cam keepers, "
+        "hinges and seals stand proud of it. Measure the real door before cutting: shim or notch the frame so its seal "
+        "face stays flat and plumb, and confirm the brush holder still clears the closed leaves by 10mm.",
+        "7. Hole positions ±0.5mm · holes +0.2/0 · deburr.",
     ], 1, 99, spacing=5.2, fs=6.2, font=FONT, width=98, wrap=82)
 
     ax_tb = fig.add_axes([0.03, 0.005, 0.94, 0.05])

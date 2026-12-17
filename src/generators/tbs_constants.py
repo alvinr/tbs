@@ -764,8 +764,9 @@ HP_LATCH_FACE_X = BRACE_RHS + HP_LATCH_STANDOFF + HP_LATCH_TAB_T   # 69.8 — ha
 # Container cargo-door frame section — 50×20×3 RHS (reuses the IBC retaining-bar section, ibcf-rhs),
 # lighter than the old 2×2×0.120 tube: the frame is NO LONGER weight-bearing (the pivot post carries the
 # hinge panel), it only takes seal-compression + cam-latch load. 50mm FACE = the seal landing; 20mm DEPTH.
-DOOR_FRAME_FACE  = 50                # seal-landing face width (mm)
-DOOR_FRAME_DEPTH = 20                # section depth into the container (mm)
+DOOR_FRAME_FACE  = 50.8              # seal-landing face width (mm) — 2 × 1 × 0.120in RHS stock (= the leaf top-rail tube)
+DOOR_FRAME_DEPTH = 25.4              # section depth (mm) — the 1in side of the 2 × 1 × 0.120in RHS
+DOOR_FRAME_T     = 3.05              # wall (mm) — 0.120in stock
 # Closed ISO cargo-door LEAF thickness (X) — ~40mm corrugation depth + peripheral tube frame ≈ 60mm.
 # The closed leaf straddles the door plane (X=0), so its INNER face sits +CARGO_DOOR_LEAF_T/2 inboard;
 # that is the surface the swung transport panel must clear (see SWUNG_DOOR_CLEARANCE_MM). Single-sourced
@@ -2052,7 +2053,7 @@ HP_TOP_BRUSH_FLANGE_W = 31.75  # McMaster 8813T426 center-channel holder: 1.250i
 HP_TOP_BRUSH_FLANGE_T = 1.27   # 0.050in wall
 HP_TOP_BRUSH_CHAN_W   = 11.43  # 0.450in channel (bristles hang from it)
 HP_TOP_BRUSH_HOLDER_H = 12.2   # 0.480in holder overall height
-HP_TOP_BRUSH_XC     = DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2 + 1   # -29 — holder CL, 1mm inboard of the frame CL so the flange clears the closed cargo-door leaf (X−55) by 10mm
+HP_TOP_BRUSH_XC     = round(-HP_EPDM_T - HP_TOP_BRUSH_CHAN_W / 2 - 3.3, 1)   # -29 — holder CL, set from the panel's EPDM top strip (bristles 3.3mm exterior of it), so the flange clears the closed cargo-door leaf (X−55) by 10mm whatever the frame depth
 HP_TOP_BRUSH_DROP   = 30     # top brush reaches this far below the panel top edge (the panel sweeps through it)
 # Corner-zone skins (hingepanel Sheet 20, 2026-12-16): each corner is skinned both faces in 1/8in HDPE whose edges
 # FLOAT in an Al U-channel riveted to the frame; one vertical 1×1×1/8in Al angle rib per skin, on the corner's CL,
@@ -2095,7 +2096,7 @@ LT_FRAME_ANCHOR_PITCH = 300  # door-frame → container M10 anchor pitch up the 
 # fixed left box → door-frame stile: M8 bolts through the stile + a spacer sleeve across the EPDM zone into a weld nut
 # inside the box's exterior wall (welded in before the box is closed). On the stile CL, between the M10 anchors.
 HP_BOX_BOLT_D       = 8
-HP_BOX_BOLT_L       = 55     # M8×55: stile (20) + sleeve + box wall (4) + weld nut (6.5)
+HP_BOX_BOLT_L       = 60     # M8×60: stile (25.4) + sleeve (20) + box wall (4) + weld nut (6.5) = 55.9, + thread past the nut
 HP_BOX_SLEEVE_OD    = 14     # spacer sleeve OD (fits inside the 40mm EPDM strip)
 HP_BOX_SLEEVE_L     = HP_EPDM_T   # = the compressed-EPDM gap (frame face → panel exterior face); the sleeve is the compression stop
 HP_BOX_NUT_H        = 6.5    # M8 weld nut height

@@ -74,8 +74,8 @@ The frame weldment is drawn on Sheets 8–9 and the plywood-band attachment on S
 ### 2.3 Perimeter Seals
 
 A closed-cell EPDM compression gasket, 40mm wide × 20mm thick, runs the two **vertical** edges of the panel
-on its exterior face (in front of the panel, on the 50mm seal-landing face of the fixed door frame,
-50 × 20 × 3mm RHS) and compresses when the two opening-edge cam latches engage. The **top** edge is a
+on its exterior face (in front of the panel, on the 2in seal-landing face of the fixed door frame,
+2 × 1 × 0.120in RHS) and compresses when the two opening-edge cam latches engage. The **top** edge is a
 **nylon strip-brush** light seal on the door frame's exterior face (§6, path #4): because the panel edge
 **sweeps sideways** through the seal as it swings, a brush passes the edge through cleanly where a
 compression EPDM would drag and deform. The **bottom** is closed by the pull-out corner apron (§6, path #3).
@@ -518,8 +518,8 @@ seals) for the swinging panel, and the structural anchor for the wall-stay eyes.
 
 | Parameter | Value |
 |-----------|-------|
-| Material | 50 × 20 × 3mm RHS mild steel (50mm seal-landing face) |
-| Position | X−40 to −20: one EPDM thickness exterior of the panel (X0), so the 40 × 20mm perimeter EPDM compresses between the frame's 50mm face and the panel's exterior face. It clears the closed cargo-door leaves (inner face X−55) by 15mm |
+| Material | 2 × 1 × 0.120in (50.8 × 25.4 × 3.05mm) RHS mild steel, the same tube as the leaf top rail (2in seal-landing face) |
+| Position | X−45.4 to −20: one EPDM thickness exterior of the panel (X0), so the 40 × 20mm perimeter EPDM compresses between the frame's 2in face and the panel's exterior face. It clears the closed cargo-door leaves (inner face X−55) by 9.6mm; the brush holder clears them by 10mm. The door's inner face is not flat (lock rods, keepers, hinges), so the frame is set out from the actual door at install (construction Phase 1) |
 | Function | Seal landing for the swinging-panel **vertical** perimeter + cut seals + housing-surround EPDM, plus the **top strip-brush** light seal |
 | Attachment | Bolted (M10 @ ~300mm) from the frame's inner face outward into the container's steel cargo-door opening — no hot work on the container. The fixed left box bolts to the left stile across the 20mm EPDM zone: 5 × M8 through the stile and a spacer sleeve (the EPDM compression stop) into weld nuts inside the box wall, between the M10 anchors (Sheet 8) |
 | Cut-seal landings | 2 × vertical EPDM landings (the swing cuts between the swinging panel and the fixed strips) |

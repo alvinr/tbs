@@ -3017,7 +3017,7 @@ def sheet17():
     _leader(ax, Ax + 20, 112, Ax + 6, 152, "near bay beam\n(2×2 RHS, top + bottom)", color=C_OUT, fs=6, ha="left")
     ax.add_patch(Rectangle((Ax + 46, 80), 6, 10, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=5))                # D-ring weld base
     ax.add_patch(Arc((Ax + 52, 85), 52, 22, theta1=-90, theta2=90, color=C_OUT, lw=2.2, zorder=6))        # D-ring pulled out along the stay
-    _leader(ax, Ax + 70, 95, Ax + 62, 162, "weld-on D-ring 3028T31\n(Sheet 18 Detail B)", color=C_OUT, fs=6)
+    _leader(ax, Ax + 70, 95, Ax + 70, 162, "weld-on D-ring 3028T31\n(Sheet 18 Detail B)", color=C_OUT, fs=6)
     ax.add_patch(Rectangle((Ax + 94, 81), 20, 8, fc="#9AA0A6", ec=C_OUT, lw=1.0, zorder=6))              # jaw + rod
     ax.add_patch(Rectangle((Ax + 114, 78), 26, 14, fc="#8A8F98", ec=C_OUT, lw=1.1, zorder=7))            # barrel
     ax.add_patch(Rectangle((Ax + 140, 81), 26, 8, fc="#9AA0A6", ec=C_OUT, lw=1.0, zorder=6))             # rod + eye

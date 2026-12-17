@@ -279,7 +279,7 @@ def _brush_bristles(z0, zlen, n=176):
 
 
 def door_frame(include_seal=True):
-    """50×20×3 RHS frame lining the cargo-door opening, X = DOOR_FRAME_X0..DOOR_FRAME_X0+20 (−40..−20): one
+    """2×1×0.120in RHS frame lining the cargo-door opening, X = DOOR_FRAME_X0..DOOR_FRAME_X0+DOOR_FRAME_DEPTH (−45.4..−20): one
     EPDM thickness exterior of the panel, so the 40×20 perimeter EPDM (X−20..0) compresses between the frame's
     50mm face and the panel exterior face. The top brush rides on the frame's exterior face.
 
@@ -289,13 +289,13 @@ def door_frame(include_seal=True):
     FW, FD = DOOR_FRAME_FACE, DOOR_FRAME_DEPTH   # 50 seal-landing FACE (X0 plane) × 20 DEPTH into container
     x0 = DOOR_FRAME_X0
     # threshold rail runs full width — the suspended drum no longer reaches the
-    # floor, so the doorway sill needs no notch. 50×20×3 RHS (was 2×2×0.120): no longer weight-bearing
+    # floor, so the doorway sill needs no notch. 2×1×0.120in RHS (was 2×2×0.120): no longer weight-bearing
     # (pivot post carries the panel) — only seal-compression + latch load. 50mm face keeps the seal landing.
     parts = [
-        ruby_box("Door Frame threshold (50×20×3)", x0, 0, 0, FD, C_WID, FW, color=C_RAIL),
-        ruby_box("Door Frame top (50×20×3)", x0, 0, C_HGT - FW, FD, C_WID, FW, color=C_RAIL),
-        ruby_box("Door Frame left stile (50×20×3)", x0, 0, 0, FD, FW, C_HGT, color=C_RAIL),
-        ruby_box("Door Frame right stile (50×20×3)", x0, C_WID - FW, 0, FD, FW, C_HGT, color=C_RAIL),
+        ruby_box("Door Frame threshold (2×1×0.120in RHS)", x0, 0, 0, FD, C_WID, FW, color=C_RAIL),
+        ruby_box("Door Frame top (2×1×0.120in RHS)", x0, 0, C_HGT - FW, FD, C_WID, FW, color=C_RAIL),
+        ruby_box("Door Frame left stile (2×1×0.120in RHS)", x0, 0, 0, FD, FW, C_HGT, color=C_RAIL),
+        ruby_box("Door Frame right stile (2×1×0.120in RHS)", x0, C_WID - FW, 0, FD, FW, C_HGT, color=C_RAIL),
     ]
     # BOLTED to the container's steel cargo-door opening — M10 @ ~300mm, heads on the interior face (through
     # the frame into the container). Reversible; no hot work on the container. (Left stile also carries the
@@ -566,7 +566,7 @@ def drum_rotor(cx=0, cy=0):
                                color=C_ALUM, axis="z"))
     parts.append(ruby_cylinder("LT Drum bottom cap", cx, cy, ZB, DRUM_CAP_R, DRUM_CAP_T,
                                color=C_ALUM, axis="z"))
-    # Rolled 25×25×3 Al rim angle at each cap rim (280° C-shell arc — NOT a full ring; the 80° opening
+    # Rolled 1 × 1 × 1/8in Al rim angle at each cap rim (280° C-shell arc — NOT a full ring; the 80° opening
     # has no shell/rim), INSIDE the drum: flat leg against the cap's inner face, lip toward the interior.
     # The shell laps + rivets to the lip and ends flush with the cap's outer face.
     for leg_z, lip_z in ((ZB + DRUM_CAP_T, ZB + DRUM_CAP_T), (H - DRUM_CAP_T - LT_RIM_T, H - DRUM_CAP_T - LT_RIM_LEG)):
@@ -654,9 +654,9 @@ def drum():
 # docs/superpowers/specs/2026-06-08-cargo-door-rotating-panel-design.md
 
 def axle():
-    """FIXED pivot: a Ø89×8 CHS post (the film far-left upright reused), floor-to-roof,
+    """FIXED pivot: a Ø89 post (3.500in OD × 0.250in wall welded tube; the film far-left upright reused), floor-to-roof,
     bolted at both ends + a thrust collar the assembly rests on. Carries the swing
-    cantilever (σ~95 MPa, SF~3.7 on S355)."""
+    cantilever (σ≈113 MPa, SF≈3.1 on a 355 MPa yield)."""
     from tbs_constants import (PIVOT_PLATE_W as PW, PIVOT_PLATE_D as PD, PIVOT_PLATE_T as PT,
                                PIVOT_PLATE_BOLT_DX as BDX, PIVOT_PLATE_BOLT_DY as BDY, FLOOR_PLATE_T)
     c = C_STEEL
@@ -807,7 +807,7 @@ def drum_frame():
     RCr = LT_COLLAR_OD / 2 - LT_BRG_OD / 2
     # TOP hub — the isolated Al bearing RING (Ø240) seats the SKF 6215 + bolts UP (Ø200 CSK circle,
     # clear of the Ø116 flange) to a Ø240 steel MOUNT PLATE welded under the beam; drum hangs (2D Sheet 5/10).
-    p.append(ruby_box("Drum top axle beam (50×50 RHS)", DRUM_CX - BW // 2, y0, z_tbeam, BW, y1 - y0, BH, color=c))
+    p.append(ruby_box("Drum top axle beam (2×2×0.120in SHS)", DRUM_CX - BW // 2, y0, z_tbeam, BW, y1 - y0, BH, color=c))
     p.append(draw.ruby_arc_wall("Drum top bearing mount plate (Ø240×12, Ø100 hole)", DRUM_CX, DRUM_CY, PR, PR - LT_BRG_PLATE_BORE_UP / 2,
                                 LT_BRG_PLATE_T, gap_center_deg=0, gap_deg=0, color=c, z0=z_tbeam - LT_BRG_PLATE_T))
     p.append(draw.ruby_arc_wall("Drum upper bearing ring (Ø240 Al, isolated)", DRUM_CX, DRUM_CY, LT_TOPRING_OD / 2, RTr,
@@ -815,7 +815,7 @@ def drum_frame():
     p.append(ruby_cylinder("Drum upper bearing (SKF 6215)", DRUM_CX, DRUM_CY, LT_UBRG_ZC - LT_BRG_W / 2, LT_BRG_OD // 2, LT_BRG_W, color=cb, axis="z"))
     # BOTTOM hub — mirror: the steel bearing COLLAR (Ø240) seats the SKF 6215 + bolts DOWN to a Ø240
     # mount plate on the bottom beam; locates/floats (radial only — no hang) (per 2D LOWER hub).
-    p.append(ruby_box("Drum bottom axle beam (50×40 RHS)", DRUM_CX - BW // 2, y0, z_bbeam, BW, y1 - y0, LT_BBEAM_H, color=c))
+    p.append(ruby_box("Drum bottom axle beam (2×1-1/2×0.120in RHS)", DRUM_CX - BW // 2, y0, z_bbeam, BW, y1 - y0, LT_BBEAM_H, color=c))
     p.append(draw.ruby_arc_wall("Drum bottom bearing mount plate (Ø240×12, Ø80 bore)", DRUM_CX, DRUM_CY, PR, PR - LT_BRG_PLATE_BORE_LO / 2,
                                 LT_BRG_PLATE_T, gap_center_deg=0, gap_deg=0, color=c, z0=LT_BBEAM_Z1))
     p.append(draw.ruby_arc_wall("Drum lower bearing collar (Ø240 steel)", DRUM_CX, DRUM_CY, LT_COLLAR_OD / 2, RCr,

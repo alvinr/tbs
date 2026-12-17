@@ -195,20 +195,44 @@ def swing_boxes():
     return [(name, _bbox(P, v)) for name, P, v in _faces(blk) if not SWING_NOT_MOVING.search(name) and not SWING_ERASED.search(name)]
 
 
+def _arc_hits_rect(px, py, r, a_lo, a_hi, x0, y0, x1, y1):
+    """True when the arc of radius r about (px, py), from angle a_lo to a_hi (a_hi - a_lo < 2π), touches the
+    closed rectangle [x0, x1] × [y0, y1]: a connected arc meets it only if an end lies inside or it crosses an edge."""
+    for a in (a_lo, a_hi):
+        X, Y = px + r * math.cos(a), py + r * math.sin(a)
+        if x0 <= X <= x1 and y0 <= Y <= y1:
+            return True
+    if r <= 0.0:
+        return False
+    span, tau = a_hi - a_lo, 2 * math.pi
+    for xe in (x0, x1):
+        c = (xe - px) / r
+        if -1.0 <= c <= 1.0:
+            t = math.acos(c)
+            for a in (t, -t):
+                if y0 <= py + r * math.sin(a) <= y1 and (a - a_lo) % tau <= span:
+                    return True
+    for ye in (y0, y1):
+        c = (ye - py) / r
+        if -1.0 <= c <= 1.0:
+            t = math.asin(c)
+            for a in (t, math.pi - t):
+                if x0 <= px + r * math.cos(a) <= x1 and (a - a_lo) % tau <= span:
+                    return True
+    return False
+
+
 def _buried(b, boxes, px, py, ang, margin, a_start=0.0):
-    """True when a point of fixed box b, swept back through 0..ang about the pivot, lies inside a swinging box (+margin)."""
+    """True when a point of fixed box b, swept back through a_start..ang about the pivot, lies inside a swinging box (+margin)."""
     x0, y0, z0, x1, y1, z1 = b
     pts = [(x0 + (x1 - x0) * i / 3, y0 + (y1 - y0) * j / 3, z0 + (z1 - z0) * k / 3) for i in range(4) for j in range(4) for k in range(4)]
     near = [q for _, q in boxes if q[2] - margin <= z1 and q[5] + margin >= z0]
     for x, y, z in pts:
         r, a0 = math.hypot(x - px, y - py), math.atan2(y - py, x - px)
-        n = max(2, int(r * (ang - a_start) / 4))
-        for k in range(n + 1):
-            a = a0 - a_start - (ang - a_start) * k / n
-            X, Y = px + r * math.cos(a), py + r * math.sin(a)
-            for q in near:
-                if q[0] - margin <= X <= q[3] + margin and q[1] - margin <= Y <= q[4] + margin and q[2] - margin <= z <= q[5] + margin:
-                    return True
+        for q in near:
+            if q[2] - margin <= z <= q[5] + margin and _arc_hits_rect(px, py, r, a0 - ang, a0 - a_start, q[0] - margin,
+                                                                      q[1] - margin, q[3] + margin, q[4] + margin):
+                return True
     return False
 
 
@@ -231,9 +255,7 @@ def run(margin=0.0):
         for r, a0, z in polar:
             if not (z0 <= z <= z1 and rmin <= r <= rmax):
                 continue
-            n = max(2, int(r * (ang - a_s) / 4))             # ≤4mm of arc per step
-            if any(x0 <= px + r * math.cos(a0 + a_s + (ang - a_s) * k / n) <= x1 and y0 <= py + r * math.sin(a0 + a_s + (ang - a_s) * k / n) <= y1
-                   for k in range(n + 1)):
+            if _arc_hits_rect(px, py, r, a0 + a_s, a0 + ang, x0, y0, x1, y1):
                 hits.append((comp, name, b)); break
         else:
             if (b[4] - b[1]) * (b[3] - b[0]) < 400 * 400 and _buried(b, bxs, px, py, ang, margin, a_s):   # small fixed parts only

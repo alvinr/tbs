@@ -2396,7 +2396,7 @@ def sheet12():
                fmt_mm(HP_TOP_BRUSH_DROP), offset=6, fs=5.6, font=FONT, right=False)
     lx = Cx + 140
     leader(ax, B((xf0 + xf1) / 2, C_HGT - FF / 2), (lx, 178), "FIXED door-frame top 50×20×3\nRHS, one EPDM thickness out", col=C_OUT, fs=6)
-    leader(ax, B(xg1 - 3, zh0 - HP_TOP_BRUSH_FLANGE_T / 2), (lx, 150), "8813T426 Al holder, flange flat\nUNDER the frame top; #10 screws\nup into RIVNUTS", col=C_OUT, fs=6)
+    leader(ax, B(xg1 - 3, zh0 - HP_TOP_BRUSH_FLANGE_T / 2), (lx, 150), "8813T426 Al holder, flange flat\nUNDER the frame top; 1/4\"-20 screws\nup into RIVNUTS", col=C_OUT, fs=6)
     leader(ax, B(HP_TOP_BRUSH_XC, PANEL_Z_TOP - HP_TOP_BRUSH_DROP / 2), (lx, 85), "nylon strip brush (5/16in backing)\nhangs past the panel top, just\nexterior of the EPDM", col=C_OUT, fs=6)
     leader(ax, B(-HP_EPDM_T / 2, PANEL_Z_TOP - HP_EPDM_W / 2), (lx, 45), f"{fmt_num(HP_EPDM_W)} × {fmt_mm(HP_EPDM_T)} EPDM\n(panel exterior face)", col=C_OUT, fs=6)
     leader(ax, B(HP_TOP_RAIL_D / 2, PANEL_Z_TOP - BRACE_RHS / 2), (lx, 118), f"leaf top rail (2×1 RHS on edge)\npanel top Z{fmt_num(PANEL_Z_TOP)}", col=C_OUT, fs=6)
@@ -3273,7 +3273,7 @@ def sheet18():
 # Interior elevation (Yd × Z, near wall Yd0 at LEFT) + a stile section at an anchor and at a box bolt.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet19():
-    from tbs_constants import DOOR_FRAME_FACE as FW, DOOR_FRAME_DEPTH as FD, HP_BOX_SLEEVE_OD
+    from tbs_constants import DOOR_FRAME_FACE as FW, DOOR_FRAME_DEPTH as FD, HP_BOX_SLEEVE_OD, HP_BRUSH_RIVNUT_N, HP_BRUSH_RIVNUT_EDGE, HP_BRUSH_RIVNUT_HOLE_D
     W, H = C_WID, C_HGT
     stile_l = H - 2 * FW
     anchors = list(range(LT_FRAME_ANCHOR_PITCH, int(H) - 200, LT_FRAME_ANCHOR_PITCH))
@@ -3294,6 +3294,9 @@ def sheet19():
             ax.plot([yc - 30, yc + 30], [zc, zc], color=C_OUT, lw=0.4, zorder=6)
     for zc in HP_BOX_BOLT_ZS:
         ax.add_patch(Rectangle((HP_BOX_BOLT_YD - 18, zc - 18), 36, 36, fc="#D9C27A", ec=C_OUT, lw=1.0, zorder=6))
+    rn_pitch = (W - 2 * HP_BRUSH_RIVNUT_EDGE) / (HP_BRUSH_RIVNUT_N - 1)
+    for k in range(HP_BRUSH_RIVNUT_N):
+        ax.plot([HP_BRUSH_RIVNUT_EDGE + k * rn_pitch], [H - FW / 2], marker="v", ms=5, color="#2E86C1", zorder=7)
     # dims
     draw_dim_h(ax, 0, W, H + 90, f"{fmt_mm(W)} TOP + THRESHOLD (cut)", offset=40, fs=7, font=FONT)
     draw_dim_v(ax, W + 150, 0, H, f"{fmt_mm(H)} OVERALL", offset=50, fs=7, font=FONT, right=True)
@@ -3315,11 +3318,12 @@ def sheet19():
            f"{len(HP_BOX_BOLT_ZS)}× Ø9 THRU — M{HP_BOX_BOLT_D} BOX BOLTS\n(left stile only → fixed left box, Sheet 8)",
            col=C_OUT, fs=6.2)
     leader(ax, (W / 2, H - FW - HP_TOP_BRUSH_FLANGE_T * 8), (W / 2, H - 420),
-           "8813T426 BRUSH HOLDER under the top member,\nfull width — #10 screws up into rivnuts (Sheet 12 Detail B)",
+           f"8813T426 BRUSH HOLDER under the top member, full width —\n{HP_BRUSH_RIVNUT_N}× 1/4\"-20 screws up into rivnuts (Sheet 12 Detail B)",
            col=C_OUT, fs=6.2)
     ax.text(W / 2, H + 190, "FIXED DOOR FRAME — INTERIOR ELEVATION (near wall Yd0 at LEFT)", ha="center", va="bottom",
             fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(-380, -220, "○ Ø11 anchor   ■ Ø9 box bolt", ha="left", va="center", fontsize=6, color=C_DIM, **FONT)
+    ax.text(-380, -220, "○ Ø11 anchor   ■ Ø9 box bolt   ▼ 25/64in rivnut (top member underside)", ha="left", va="center",
+            fontsize=6, color=C_DIM, **FONT)
 
     # ── stile section at an anchor (X × Yd) ──
     axs = fig.add_axes([0.63, 0.52, 0.34, 0.40])
@@ -3350,8 +3354,9 @@ def sheet19():
         f"4. Left stile only: {len(HP_BOX_BOLT_ZS)}× Ø9 thru both walls on the stile CL at "
         f"Z{', '.join(str(z) for z in HP_BOX_BOLT_ZS)} — M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} box bolts, Ø{HP_BOX_SLEEVE_OD} "
         "spacer sleeve, weld nut inside the fixed left box (Sheet 8).",
-        "5. Top member underside: the 8813T426 brush holder screws up into #10 rivnuts set in its bottom wall "
-        "(Sheet 12 Detail B).",
+        f"5. Top member underside: {HP_BRUSH_RIVNUT_N}× 25/64in (Ø{HP_BRUSH_RIVNUT_HOLE_D}) holes, {HP_BRUSH_RIVNUT_EDGE}mm in from "
+        f"each end and evenly spaced between, for 1/4\"-20 steel rivnuts (95105A143). The 8813T426 brush holder "
+        "screws up into them with 1/4\"-20 × 1/2in pan-head screws (90272A537) through its flange (Sheet 12 Detail B).",
         "6. Hole positions ±0.5mm · holes +0.2/0 · deburr.",
     ], 1, 99, spacing=5.2, fs=6.2, font=FONT, width=98, wrap=82)
 

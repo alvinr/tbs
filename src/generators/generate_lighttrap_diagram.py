@@ -674,11 +674,11 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
     # ── SECTION A-A — radial section through the rim (SCALE 7:1, isotropic) ───
     S = 7                                    # drawn = real mm × 7 (both axes)
     CAPT = S * LT_CAP_TOP_T                   # cap thickness (8mm)
-    LEGT = S * LT_RIM_T                        # rim-angle leg thickness (3mm)
+    LEGT = S * LT_RIM_T                        # rim-angle leg thickness (1/8in)
     LIP  = S * LT_LAP_H                        # lap / standing-lip height (25mm)
     SHT  = S * LT_DRUM_T                       # shell thickness (3.18mm)
     DPT  = S * 1.0                             # DP8010 bead (~1mm)
-    RIML = S * LT_RIM_LEG                      # rim flat-leg length (25mm)
+    RIML = S * LT_RIM_LEG                      # rim flat-leg length (1in)
     RVD  = S * LT_RIVET_D                      # rivet Ø (3.18mm, 1/8")
     ax.text(-150, 260, "SECTION A–A  (shell → cap rim · SCALE 7:1)",
             ha="center", va="top", fontsize=8.5, color=TITLE_COL, fontweight="bold",
@@ -2348,7 +2348,7 @@ def draw_sheet13():
         ("H-mullion (opening edge)", "Eagle SGN-113 H-divider", 4, f"{round(post)}", "arc panel in one slot, band in the other (Sheet 9 Detail B)"),
         ("Channel-support angle", "1×1×1/8in 6061-T6 angle", 4, f"{round(yd_span)}", "rail to rail across each opening, top + bottom (Sheet 8)"),
         ("Drum opening-edge channel", "10×15×2 6063-T5 U-channel", 2, f"{round(LT_DRUM_HEIGHT)}", "riveted @120 thru both legs + shell (Sheet 3)"),
-        ("Drum rim angle", "25×25×3 6061-T6 angle", 2, "rolled", "R377.5 under each cap (Sheet 4)"),
+        ("Drum rim angle", f"{fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_T)} 6061-T6 angle", 2, "84in, rolled", "R377.5 under each cap (Sheet 4)"),
     ]
     fig = plt.figure(figsize=(15, 10))
     fig.patch.set_facecolor(BG)

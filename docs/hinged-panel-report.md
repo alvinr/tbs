@@ -112,12 +112,12 @@ is slightly lower than the whole-panel figure carried in the
 | | **B subtotal** | | **18.5** |
 | **C · Drum** | HDPE C-shell | Ø758×1/8", one 80° opening | 10.6 |
 |  | Al end caps (2) | Ø749×8mm 6061-T6 (bolted hubs) | 19.0 |
-|  | Rim-angle arcs (2) | 25×25×3 rolled R374, 6061-T6 Al, 280° arc | 1.4 |
+|  | Rim-angle arcs (2) | 25.4×25.4×3.175 rolled R374, 6061-T6 Al, 280° arc | 1.5 |
 |  | Steel stub shafts (2) | Ø75×30 | 2.1 |
 |  | SKF 6215 bearings (2) | sealed deep-groove | 2.6 |
 |  | HDPE edge stiffeners (2) | ~0.30 kg/m | 1.1 |
 |  | Grab rail + misc | interior pull rail, fasteners | 4.0 |
-| | **C subtotal** | | **40.8** |
+| | **C subtotal** | | **40.9** |
 | **D · Bay** | Punch-out bay walls | 1/8" HDPE, 6.39m² (0.89m deep) | 19.3 |
 | **E · Cage** | Cage posts + rails + top axle beam | 2×2×0.120in steel SHS, 16.9m | 77.5 |
 |  | Bottom axle beam | 2×1-1/2×0.120in steel RHS, 0.96m | 3.8 |
@@ -538,10 +538,10 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$1,137<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$1,291<!-- END costing:hp-panel-high --> |
-| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$3,455<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,401<!-- END costing:hp-housing-high --> |
+| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$3,515<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,431<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,381<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$1,651<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$742<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$929<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,715<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$8,272<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$6,775<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$8,302<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

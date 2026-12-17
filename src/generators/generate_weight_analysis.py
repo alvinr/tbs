@@ -183,8 +183,8 @@ def _lighttrap_weight():
     # End caps — FULL Ø855 discs, both 8mm 6061-T6 Al (2026-08-21; bottom steel → Al).
     cap_area = math.pi * (LT_CAP_OD / 2 / 1000.0) ** 2
     drum_cap_kg = cap_area * ((LT_CAP_TOP_T + LT_CAP_BOT_T) / 1000.0) * RHO_ALUM
-    # Rolled rim-angle arcs (25×25×3) at each cap rim — both 6061-T6 Al, 280° C-shell arc.
-    rim_area = (LT_RIM_LEG * LT_RIM_T + (LT_RIM_LEG - LT_RIM_T) * LT_RIM_T) * 1e-6  # 25×25×3 angle (m²)
+    # Rolled rim-angle arcs (1 × 1 × 1/8in) at each cap rim — both 6061-T6 Al, 280° C-shell arc.
+    rim_area = (LT_RIM_LEG * LT_RIM_T + (LT_RIM_LEG - LT_RIM_T) * LT_RIM_T) * 1e-6  # 1 × 1 × 1/8in angle (m²)
     rim_kg = 2 * (LT_SHELL_ARC / 360) * math.pi * (LT_CAP_OD / 1000.0) * rim_area * RHO_ALUM
     # Steel stub shafts (Ø75×150, bearing fit) + 2 sealed bearings; the interior pull-handle
     # STILE (1.500 × 1.500 × 0.120in SS RHS, cap→cap — bolts to the caps so it ROTATES with the drum) + its 2

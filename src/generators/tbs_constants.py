@@ -709,8 +709,8 @@ LT_OPERATOR_H  = 1780     # design operator height with shoes (mm)
 # ── Shell → cap lap-and-fasten joint (2026-08-21; supersedes the extrusion weld).
 # The rim angle + shell lap + rivets follow the drum's 280° C-shell arc (LT_SHELL_ARC) —
 # NOT a full ring; the 80° operator opening has no shell/rim there.
-LT_RIM_LEG     = 25       # rim-angle leg (mm) — rolled 280° arc at each cap rim, provides the rivetable lip
-LT_RIM_T       = 3        # rim-angle thickness (mm); 25×25×3 6061-T6 Al, riveted to both caps over the 280° arc
+LT_RIM_LEG     = 25.4     # rim-angle leg (mm) — 1in stock — rolled 280° arc at each cap rim, provides the rivetable lip
+LT_RIM_T       = 3.175    # rim-angle thickness (mm); 1 × 1 × 1/8in 6061-T6 Al angle stock, riveted to both caps over the 280° arc
 LT_LAP_H       = 25       # shell lap over each cap rim (mm)
 LT_RIVET_D     = 3.18     # 1/8" 18-8 SS blind rivet, low-profile head (McMaster 97525A425 shell→cap / 97525A435 housing→frame)
 LT_RIVET_HOLE  = 3.3      # drill hole Ø (mm) — #30 drill, 0.129–0.133" per the rivet datasheet

@@ -2650,8 +2650,8 @@ def sheet15():
     # ── walkway grate — LIFTED OUT (ghost dashed at Z115..140) ──
     ax.add_patch(Rectangle((0, ARM_TOP), WID, WALKWAY_GRATE_T, fc="#EEEEEE", ec=C_DIM,
                            lw=1.0, ls=(0, (5, 3)), alpha=0.45, zorder=2))
-    ax.text(WID * 0.30, ARM_TOP + WALKWAY_GRATE_T + 8, f"WALKWAY GRATE — LIFTED OUT (ghosted, Z{ARM_TOP}–{WALKWAY_H})",
-            ha="center", va="bottom", fontsize=6.6, color=C_DIM, style="italic", **FONT, zorder=6)
+    ax.text(WID * 0.15, ARM_TOP + WALKWAY_GRATE_T - 20, f"WALKWAY GRATE — LIFTED OUT (ghosted, Z{ARM_TOP}–{WALKWAY_H})",
+            ha="center", va="bottom", fontsize=5.5, color=C_DIM, style="italic", **FONT, zorder=6)
 
     # ── DRUM-CAGE lower beam — SWEPT transport position (ghosted): the panel+drum swing across the
     #    container, so the cage bottom (Z130) passes over the FIXED floor-leg posts (Z115) + tray (Z70).

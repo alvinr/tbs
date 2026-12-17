@@ -42,7 +42,6 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 
 **Parked — waiting on the owner (sourcing / inspection)**
 - [ ] Re-send construction + overview (pivot plate ¾in, box spacer Ø16, handles) — `resend_models.py construction overview` with a blank anchor doc (lighttrap done 087a9201b)
-- [ ] Shelf hinge screws: the line wants 18-8 SS (splash zone) but its SKU 90272A540 is zinc-plated steel — pick an SS SKU for the shelf (the pull handles keep the zinc 90272A540 pack)
 - [ ] Source: TR disc springs (DIN 2093 C 18×9.2×0.45, h0 0.6, 1.4310, ×2); X/Z carriage stock (304 rect bar 2 × 2½in 1 ft; 304 flat ⅝ × 2½in 1 ft); rail-brake seat parts (304 angle 1½ × ¾ × ⅛in, M4 rod; M4 flat-heads firmed 2026-12-16)
 - [ ] Fab quotes: drum hub stubs (turning) + waterjet the 2 drum caps (Ø749 from the 5/16in plates) and the 2 Ø240 mount discs (from the 1/2in 10 × 10in plates) + the existing fab-estimate lines — see *Fab estimates* below
 - [ ] Phase 1 fit-up: set out the fixed door frame from the ACTUAL cargo-door inner face (not flat — lock rods, keepers, hinges); shim/notch to keep the seal face flat + plumb; confirm the 10mm brush-holder clearance (construction 1.9, HP Sheet 19 note 6)

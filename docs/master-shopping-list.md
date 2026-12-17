@@ -356,7 +356,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Ratchet straps, 25mm](https://www.homedepot.com/p/312994495) (FH0829) | 1 4-pack | Local fab | ventilation | pinhole-wall | $10 |
 | [304 SS chain — 2 tension stays](https://www.mcmaster.com/3392T51-3392T512/) (3392T51) | 1 3ft | McMaster-Carr | shelf | pinhole-wall | $24 |
 | [1/4"-20 steel shoulder eye bolt — shelf front-corner chain anchor](https://www.mcmaster.com/3014T45/) (3014T45) | 2 ea | McMaster-Carr | shelf | pinhole-wall | $8 |
-| [1/4"-20 SS machine screws — hinge leaves (both)](https://www.mcmaster.com/90272A540/) (90272A540) | 8 ea | McMaster-Carr | shelf | pinhole-wall | $14 |
+| [1/4"-20 × 3/4in zinc-plated steel pan-head screws — hinge leaves (both) + both pull handles](https://www.mcmaster.com/90272A540/) (90272A540) | 8 ea | McMaster-Carr | shelf | pinhole-wall | $14 |
 | [Extra-clearance continuous (piano) hinge, 600 mm, SS](https://www.mcmaster.com/14835A33/) (14835A33) | 1 ea | McMaster-Carr | shelf | pinhole-wall | $56 |
 | [304 SS quick-links](https://www.mcmaster.com/8947T25/) (8947T25) | 4 ea | McMaster-Carr | shelf | pinhole-wall | $12 |
 | [1/4"-20 pronged tee-nut (ply attach)](https://www.homedepot.com/p/Everbilt-1-4-in-20-Zinc-Plated-Tee-Nut-4-Pack-825001/317478995) (825001) | 2 4-pack | Local fab | shelf | pinhole-wall | $3 |

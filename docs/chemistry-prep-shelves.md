@@ -81,7 +81,7 @@ inert in the splash zone.
 
 ![Chemistry Prep Shelf — Sheet 2: Section (fold-down mechanism)](assets/shelf-sheet2.png)
 
-**Piano hinge:** a 304 SS extra-clearance continuous hinge runs the full 600 mm back edge. The shelf leaf screws (1/4-20 SS) into a row of ply
+**Piano hinge:** a 304 SS extra-clearance continuous hinge runs the full 600 mm back edge. The shelf leaf screws (1/4-20 zinc-plated, easily replaced) into a row of ply
 tee-nuts; the wall leaf is tapped 1/4-20 into a 6 mm cleat. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch (25 mm
 off the pin line), so hinge, tee-nuts and cleat align, 8 screws in all. The wide hinge leaf puts the tee-nut row
 **25 mm** in from the board edge; a 1 in-open hinge would leave only ~7 mm of ply. The pinhole wall is
@@ -157,7 +157,7 @@ acceptable because the shelf is down only while mixing.
 1. Cut the 18 mm ply board to 600 × 225; seal the cut edges; fit the 15 mm HDPE spill lip to all four edges (the back lip butts the hinge leaf).
 2. Set the pronged tee-nuts into the ply underside — the hinge screw row along the back edge + one at each front corner.
 3. Weld the 8 mm backing plates to the pinhole-wall crests (behind the hinge cleat + one per chain anchor); tap them M8; bolt the 6 mm hinge cleat on (M8×25 into the tapped plate).
-4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (1/4-20 SS screws).
+4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (1/4-20 zinc-plated screws).
 5. Thread a 1/4-20 steel shoulder eye bolt into each front-corner tee-nut; cap/grind the ~7 mm protruding tip.
 6. Fit an M8 eye bolt into each chain wall anchor ~230 mm above the hinge; hang a chain (quick-links) from each wall eye to the shelf eye.
 7. Deploy; choose the chain link each quick-link engages so the board sits level on a spirit level, then close the quick-links.

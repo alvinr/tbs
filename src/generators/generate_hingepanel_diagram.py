@@ -537,7 +537,7 @@ def sheet2():
         _blind_rivet(ax, fx, CAGE_YB + 6.5, 270, 13, d=6)
     _leader(ax, DRUM_CAGE_YD_L + 170, CAGE_YB, DRUM_CAGE_YD_L - 230, CAGE_YB - 200,
            "FRONT-face HDPE riveted\nto the front cage frame", color="#4a5a70", fs=5.8)
-    _leader(ax, post_face_L, D_YB, STEP_YD_L - 240, D_YB - 150,
+    _leader(ax, post_face_L, D_YB, STEP_YD_L - 360, D_YB - 100,
            "1/8″ HDPE bay SIDE skin — sits FLAT on the\nOUTSIDE face of the cage post; blind-riveted\nSTRAIGHT THROUGH into the post (see DETAIL below)", color="#4a5a70", fs=5.8)
 
     # ── ENLARGED DETAIL — HDPE side skin → cage post (the skin lies FLAT on the post's OUTSIDE face and
@@ -716,7 +716,7 @@ def sheet2():
     #    cross-section light-tight — blocks the straight-down-the-side leak (matches the 3D lighttrap). ──
     for bx0, bx1 in ((_CGL, D_XL), (D_XR, _CGR)):
         ax.add_patch(Rectangle((bx0, D_CY - LT_SIDE_SEAL_T / 2), bx1 - bx0, LT_SIDE_SEAL_T, fc=C_GASKT, ec=C_OUT, lw=1.0, zorder=11.5))
-    _leader(ax, (_CGL + D_XL) / 2, D_CY + 10, D_XL - 300, D_CY + 300,
+    _leader(ax, (_CGL + D_XL) / 2, D_CY + 10, D_XL - 340, D_CY + 250,
            "DRUM SIDE LIGHT SEAL (both sides)\nEPDM baffle: housing → cage side wall\n— blocks the down-the-side light leak", color=C_GASKT, font=FONT_B, fs=6)
     # ── EDGE L-ANGLES on the side-skin VERTICAL edges (both ends of each side wall): the post leg rivets to
     #    the cage corner post, the upstand backs the HDPE edge + the HDPE rivets to it (matches the 3D). ──
@@ -726,7 +726,7 @@ def sheet2():
         ax.add_patch(Rectangle((px, py), LEG_A + LT_A, LT_A, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=11.7))
     _edge_l(_CGL - LT_A, cage_yb, _CGL - LT_A, cage_yb - LT_A)                       # near-front
     _edge_l(_CGR, cage_yb, _CGR - LEG_A, cage_yb - LT_A)                             # far-front
-    _leader(ax, _CGL - LT_A, cage_yb + LEG_A / 2, 930, Y_HI - 120,
+    _leader(ax, _CGL - LT_A, cage_yb + LEG_A / 2, 100, Y_LO + 300,
            "EDGE L-ANGLE (Al, 2× — each side skin's MOUTH edge)\npost leg riveted to the front cage post · HDPE riveted to the upstand;\nthe back edge stops at the panel plane against the jamb (DP8010 bead)", color=C_OUT, font=FONT_B, fs=5.8)
     _leader(ax, _CGR - 25, cage_yb + 25, D_XR + 400, cage_yb + 40,
            "DRUM SUPPORT CAGE (4-wall 50×50 steel box) — WELDED\nto the frame: the center-zone jambs weld to the back\ncorner posts' outboard faces (cage + frame = one weldment)", color=C_STEEL, fs=6)

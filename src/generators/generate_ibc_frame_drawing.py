@@ -1248,7 +1248,7 @@ def sheet5():
     # notch depths are sub-30mm → stated as notes (not stacked micro-dims, which crowd the 25.4mm arm); the
     # half-lap line already shows the split visually.
     ax.text(XT - 20, az + ah/2 + 35, f"TIP notch\narm {fmt_mm(ARM_KEEP['inner'])} / beam {fmt_mm(BEAM_KEEP['inner'])}", fontsize=5.0, ha="center", color=C_DIM, **FONT)
-    ax.text(XOUT0 - 70, az + ah/2 + 15, f"POST notch\narm {fmt_mm(ARM_KEEP['outer'])} / beam {fmt_mm(BEAM_KEEP['outer'])}", fontsize=5.0, ha="center", color=C_DIM, **FONT)
+    ax.text(XOUT0 - 70, az + ah/2 + 26, f"POST notch\narm {fmt_mm(ARM_KEEP['outer'])} / beam {fmt_mm(BEAM_KEEP['outer'])}", fontsize=5.0, ha="center", color=C_DIM, **FONT)
     p_bz, p_ht = az - ah/2 - 12, 132                                                       # end-plate bottom just below the arm; TALLER, extends UP so both bolts sit above the arm
     ax.add_patch(Rectangle((XUP - ep_x, p_bz), ep_x, p_ht, fc=C_STEEL, ec=C_OUT, alpha=0.75, lw=1.4, zorder=9))  # end-plate (welded to arm, extends up)
     ax.add_patch(Rectangle((XUP + 60, p_bz), ep_x, p_ht, fc=C_STEEL, ec=C_OUT, alpha=0.75, lw=1.4, zorder=9))    # rear backing plate

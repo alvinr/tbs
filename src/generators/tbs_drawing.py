@@ -20,6 +20,7 @@ Usage
 import math
 
 import numpy as np
+import matplotlib.artist
 import matplotlib.patches as mpatches
 
 from tbs_constants import C_OUT, C_CL, C_DIM, C_PIPE_FRESH, C_PIPE_RECYCLE
@@ -93,6 +94,61 @@ def fmt_stock(mm: float) -> str:
     return f"{fmt_in(mm)} ({fmt_mm(mm)})"
 
 
+# ── Dimension-line terminators ──────────────────────────────────────────────────────────────────────────────────
+# A dimension's two arrowheads are a fixed size on the PAGE (points), so a span that is short on the page makes them
+# collide. Standard practice (ASME Y14.5 / ISO 129): when the span can't hold both heads, the arrows move OUTSIDE the
+# witness lines and point in. The choice is made at DRAW time from the final page scale (a sheet may set its limits
+# after drawing), and the tips land exactly on the witness lines (no shrink).
+DIM_ARROW_MIN_PT = 16      # span on the page (points) below which the arrows go outside
+DIM_ARROW_OUT_PT = 10      # length of each outside arrow (points)
+
+
+class _DimArrows(matplotlib.artist.Artist):
+    def __init__(self, p1, p2, color, lw, zorder):
+        super().__init__()
+        self.p1, self.p2, self._kw = p1, p2, dict(color=color, lw=lw, shrinkA=0, shrinkB=0)
+        self.set_zorder(zorder)
+
+    def _patches(self):
+        ax = self.axes
+        a, b = ax.transData.transform([self.p1, self.p2])          # display pixels at the CURRENT dpi (savefig's)
+        px_per_pt = self.figure.dpi / 72.0
+        span = float(np.hypot(*(b - a)))
+        if span >= DIM_ARROW_MIN_PT * px_per_pt or span == 0:
+            return [mpatches.FancyArrowPatch(self.p1, self.p2, arrowstyle="<->", mutation_scale=10, **self._kw)]
+        u = (b - a) / span
+        inv = ax.transData.inverted()
+        o1, o2 = inv.transform([a - u * DIM_ARROW_OUT_PT * px_per_pt, b + u * DIM_ARROW_OUT_PT * px_per_pt])
+        return [mpatches.FancyArrowPatch(tuple(o1), self.p1, arrowstyle="->", mutation_scale=10, **self._kw),
+                mpatches.FancyArrowPatch(tuple(o2), self.p2, arrowstyle="->", mutation_scale=10, **self._kw),
+                mpatches.FancyArrowPatch(self.p1, self.p2, arrowstyle="-", **self._kw)]
+
+    def draw(self, renderer):
+        if not self.get_visible():
+            return
+        for pa in self._patches():
+            pa.set_figure(self.figure)
+            pa.axes = self.axes
+            pa.set_transform(self.axes.transData)
+            pa.set_clip_on(False)
+            pa.draw(renderer)
+
+    def get_window_extent(self, renderer=None):
+        from matplotlib.transforms import Bbox
+        boxes = []
+        for pa in self._patches():
+            pa.set_figure(self.figure)
+            pa.axes = self.axes
+            pa.set_transform(self.axes.transData)
+            boxes.append(pa.get_window_extent(renderer))
+        return Bbox.union(boxes)
+
+
+def dim_arrows(ax, p1, p2, *, color=C_DIM, lw=0.8, zorder=15):
+    """A dimension line's arrows between p1 and p2 (data coords), outside the witness lines when the span is short."""
+    ax.add_artist(_DimArrows(p1, p2, color, lw, zorder))
+
+
 def draw_dim_h(ax, x1, x2, y, label, *, offset=12, fs=6.5, color=C_DIM,
                lw=0.8, tick_lw=0.6, zorder=15, above=True, font=None,
                perpendicular=False, lbl_bg=False):
@@ -118,9 +174,7 @@ def draw_dim_h(ax, x1, x2, y, label, *, offset=12, fs=6.5, color=C_DIM,
     extra = {"bbox": LBL_BG} if lbl_bg else {}
 
     tick = abs(offset) * 0.3
-    ax.annotate("", xy=(x2, y), xytext=(x1, y),
-                arrowprops=dict(arrowstyle="<->", color=color, lw=lw),
-                zorder=zorder)
+    dim_arrows(ax, (x1, y), (x2, y), color=color, lw=lw, zorder=zorder)
     ax.plot([x1, x1], [y - tick, y + tick], color=color, lw=tick_lw,
             zorder=zorder)
     ax.plot([x2, x2], [y - tick, y + tick], color=color, lw=tick_lw,
@@ -157,9 +211,7 @@ def draw_dim_v(ax, x, y1, y2, label, *, offset=12, fs=6.5, color=C_DIM,
     """
     extra = {"bbox": LBL_BG} if lbl_bg else {}
     tick = abs(offset) * 0.3
-    ax.annotate("", xy=(x, y2), xytext=(x, y1),
-                arrowprops=dict(arrowstyle="<->", color=color, lw=lw),
-                zorder=zorder)
+    dim_arrows(ax, (x, y1), (x, y2), color=color, lw=lw, zorder=zorder)
     ax.plot([x - tick, x + tick], [y1, y1], color=color, lw=tick_lw,
             zorder=zorder)
     ax.plot([x - tick, x + tick], [y2, y2], color=color, lw=tick_lw,

@@ -90,6 +90,7 @@ Never hardcode positions or colors that exist in `tbs_constants.py`.
 | `draw_notes(ax, notes, x, y_top, spacing)` | Formatted notes block with title |
 | `draw_legend(ax, items, x, y)` | Color legend block |
 
+- **Short dimensions get their arrows OUTSIDE automatically** (ASME Y14.5 / ISO 129): `draw_dim_h` / `draw_dim_v` measure the span on the *page* at draw time; under `tbs_drawing.DIM_ARROW_MIN_PT` (16pt) the two heads would collide, so a short arrow sits outside each witness line pointing in. Tips always land exactly on the witness lines. Leave ~10pt clear beyond each end of a short dim (no text, no neighboring dim crossing). A raw two-headed `annotate("<->")` used as a DIMENSION should call `tbs_drawing.dim_arrows(ax, p1, p2)` instead so it gets the same rule (travel / motion arrows can stay as annotate).
 - **`draw_dim_h` / `draw_dim_v` / `leader` take `lbl_bg=True`** → an opaque white rounded box behind the label (the shared `tbs_drawing.LBL_BG` style, single-sourced so it can't drift between helpers), for a dim/leader label sitting on hatch / ghost / a filled body. Prefer moving the label to a clear pocket first; use `lbl_bg=True` when the frame is full. (Raw `ax.text` uses `bbox=tbs_drawing.LBL_BG`.)
 
 ### `tbs_title_block.py` — Standard title block

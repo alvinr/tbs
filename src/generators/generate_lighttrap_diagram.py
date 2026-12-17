@@ -696,7 +696,7 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
 
     # ── Section dimensions + callouts (all to the 7:1 geometry) ──────────────
     draw_dim_v(ax, DPT + SHT + 40, LIPB, -CAPT, f"{fmt_mm(LT_LAP_H)} LAP", offset=42, fs=6.5, right=True, font=FONT)
-    draw_dim_h(ax, DPT, DPT + SHT, 8, f"{fmt_in(LT_DRUM_T)} SHELL", offset=30, fs=6.2, font=FONT)
+    draw_dim_h(ax, DPT, DPT + SHT, 36, f"{fmt_in(LT_DRUM_T)} SHELL", offset=30, fs=6.2, font=FONT)
     draw_dim_v(ax, -360, -CAPT, 0, f"{fmt_stock(LT_CAP_TOP_T)} CAP", offset=44, fs=6.2, font=FONT)
     # rivet positions (dim_v: shell-rivet CL height on the lap; dim_h: leg-rivet in from the lip)
     draw_dim_v(ax, DPT + SHT + 130, rz, -CAPT, f"{fmt_mm(LT_LAP_H / 2)}", offset=40, fs=6.0, right=True, font=FONT)
@@ -1204,7 +1204,7 @@ def draw_sheet6():
                           d=10 * s2, head=1, end="tapped", csk=True, zb=8)
             draw_dim_h(ax, cx - plate_hw, cx + plate_hw, sz - plate_tz - 22, f"{fmt_dia(LT_BRG_PLATE_OD)} MOUNT PLATE",
                        offset=28, fs=6.4, above=False, font=FONT)
-            draw_dim_v(ax, cx + plate_hw + 34, sz - plate_tz, sz, f"{fmt_stock(LT_BRG_PLATE_T)}",
+            draw_dim_v(ax, cx + plate_hw + 72, sz - plate_tz, sz, f"{fmt_stock(LT_BRG_PLATE_T)}",
                        offset=30, fs=6.4, right=True, font=FONT)
             leader(ax, cx - plate_hw + 50, sz - plate_tz / 2, cx - plate_hw - 20, sz - plate_tz - 70,
                    f"{fmt_dia(LT_BRG_PLATE_OD)} × {fmt_stock(LT_BRG_PLATE_T)} STEEL MOUNT PLATE\n(fillet-welded to the bottom beam; collar taps in — 8× M10)", fs=6.4, color=C_OUT,
@@ -1717,8 +1717,8 @@ def draw_sheet8():
     PSC = 0.9                                              # plate shown at a smaller scale (wide + thin)
     draw_rect(ax, bxi, szi, LT_BRG_PLATE_OD * PSC, LT_BRG_PLATE_T * SCi, fc=C_STEEL, lw=1.4, zorder=6)
     draw_dim_h(ax, bxi, bxi + LT_BRG_PLATE_OD * PSC, szi - 26, f"{fmt_dia(LT_BRG_PLATE_OD)}", offset=26, fs=6.2, above=False, font=FONT)
-    draw_dim_v(ax, bxi - 26, szi, szi + LT_BRG_PLATE_T * SCi, f"{fmt_stock(LT_BRG_PLATE_T)}", offset=26, fs=6.2, font=FONT)
-    ax.text(bxi + LT_BRG_PLATE_OD * PSC / 2, szi + LT_BRG_PLATE_T * SCi + 18,
+    draw_dim_v(ax, bxi - 26, szi, szi + LT_BRG_PLATE_T * SCi, f"{fmt_stock(LT_BRG_PLATE_T)}", offset=26, fs=6.2, font=FONT, perpendicular=True)
+    ax.text(bxi + LT_BRG_PLATE_OD * PSC / 2, szi + LT_BRG_PLATE_T * SCi + 30,
             f"{fmt_dia(LT_BRG_PLATE_OD)} × {fmt_stock(LT_BRG_PLATE_T)} STEEL bearing mount plate (×2)\nwelded across the beam · ring/collar bolt to it", ha="center",
             va="bottom", fontsize=6.5, color=C_OUT, **FONT, zorder=9)
 
@@ -2169,7 +2169,7 @@ def draw_sheet11():
     leader(ax, AX(6), AZ(-37), AX(43) + 46, AZ(-66),
            f"SOLID STEEL PLUG (TAPPED, ~{fmt_num(PLW)}×{fmt_num(PLW)}×{PLH}) fills the open\n{fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} RHS end + carries the cap-bolt thread.\nLoad path: handle → tube → grub screws → plug →\ncap bolt → cap",
            fs=6.5, color=C_OUT, ha="left", arrow_style="->", font=FONT)
-    leader(ax, AX(-LT_HANDLE_STILE_W / 2), AZ(-16), AX(-43) - 34, AZ(-8),
+    leader(ax, AX(-LT_HANDLE_STILE_W / 2), AZ(-16), AX(-43) - 64, AZ(-8),
            "2× M8 GRUB SCREWS\nthru wall → seat on plug\n(lock + anti-rotation)",
            fs=6.2, color=C_OUT, ha="right", arrow_style="->", font=FONT)
     leader(ax, AX(-LT_HANDLE_STILE_W / 2), AZ(sbot + 34), AX(-43) - 34, AZ(sbot + 78),

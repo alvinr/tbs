@@ -2586,7 +2586,7 @@ def draw_sheet9():
             draw_rect(ax, x + hx * s_, y + hy * s_, hw * s_, hh * s_, fc="#F4F4F4", color=C_OUT, lw=1.0, zorder=4)
         draw_dim_h(ax, x, x + w * s_, y - 13, fmt_mm(w), offset=4, fs=5.6, above=False, font=FONT)
         draw_dim_v(ax, x - 13, y, y + h * s_, fmt_mm(h), offset=4, fs=5.6, font=FONT)
-        ax.text(x + w * s_ / 2, y + h * s_ + 10, title, ha="center", fontsize=6.1, fontweight="bold", color=C_OUT, **FONT)
+        ax.text(x, y + h * s_ + 10, title, ha="left", fontsize=6.1, fontweight="bold", color=C_OUT, **FONT)
 
     piece(0, 300, W, H, f"1) FACE PLATE — {W}×{fmt_num(H)}×{fmt_mm(FT)} (cutouts: Sheet 8)")
     piece(200, 300, W + 2 * (T + FL), H + 2 * (T + FL), f"2) FLANGE — {fmt_mm(T)}, {fmt_mm(FL)} wide",

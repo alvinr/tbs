@@ -2121,12 +2121,12 @@ def sheet10():
     # moving hub tube
     for sgn in (-1, 1):
         ax.add_patch(Rectangle((cx + sgn * PIVOT_BUSH_OD / 2, PIVOT_HUB_Z[0]), sgn * (PIVOT_HUB_OD - PIVOT_BUSH_OD) / 2, PIVOT_HUB_Z[1] - PIVOT_HUB_Z[0], fc=C_ALUM, ec=C_OUT, lw=1.1, zorder=3))
-    _leader(ax, cx - PIVOT_HUB_OD / 2, 1150, LX, 1150, f"MOVING HUB TUBE ({fmt_dia(PIVOT_HUB_OD)}, machined)\nswings with the frame", color=C_OUT)
+    _leader(ax, cx - PIVOT_HUB_OD / 2, 1400, LX, 1400, f"MOVING HUB TUBE ({fmt_dia(PIVOT_HUB_OD)}, machined)\nswings with the frame", color=C_OUT)
     # iglide journal bushings (radial) — react the overturning couple
     for z in PIVOT_BUSH_Z:
         for sgn in (-1, 1):
             ax.add_patch(Rectangle((cx + sgn * R, z), sgn * (PIVOT_BUSH_OD / 2 - R), BUSH_H, fc="#C08040", ec=C_OUT, lw=1.0, zorder=6))   # between the post + the hub bore
-    _leader(ax, cx - PIVOT_BUSH_OD / 2, PIVOT_BUSH_Z[1] + BUSH_H / 2, LX, 2020, f"iglide J flange bushing (×2, one at each\nhub end) JFM-9095-100 — {fmt_dia(PIVOT_BUSH_OD)} OD × {fmt_mm(PIVOT_BUSH_L)},\npressed into the hub; radial + overturning couple", color=C_OUT)
+    _leader(ax, cx - PIVOT_BUSH_OD / 2, PIVOT_BUSH_Z[1] + BUSH_H / 2, LX, 2020, f"iglide J flange bushing (×2, one at\neach hub end)\nJFM-9095-100 — {fmt_dia(PIVOT_BUSH_OD)} OD × {fmt_mm(PIVOT_BUSH_L)},\npressed into the hub;\nradial + overturning couple", color=C_OUT)
     # 3 frame→hub hinge brackets (on the +X side, toward the frame) + the leaf pivot-edge stile they weld to
     _sx = cx + PIVOT_X - HP_STILE_X0 - HP_STILE_W                 # stile inboard face (true distance from the axis)
     for z in HP_HINGE_BRKT_ZS:

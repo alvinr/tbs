@@ -2704,7 +2704,7 @@ def sheet15():
         f"    (step {fmt_mm(P_SIDE - P_CTR)}) — now over-clears the Z180/200 wall legs.",
         f"  • drum clear height {fmt_mm(LT_DRUM_CLEAR_H)} (clears a {fmt_mm(LT_OPERATOR_H)} operator by {fmt_mm(LT_OPERATOR_HEADROOM)}).",
         "Only the walkway GRATE lifts out; the floor-leg posts + tray stay.",
-    ], WID + 45, 575, spacing=22, fs=5, title_fs=6, color="#403000",
+    ], WID * 0.75, 875, spacing=22, fs=5, title_fs=6, color="#403000",
        title_color="#806010", width=575, border_color="#806010", font=FONT)
 
     title_block(ax, f"SHEET 15 OF {HP_SHEETS}",

@@ -2462,7 +2462,7 @@ def sheet10():
     draw_dim_v(ax, xoff_nw_r + 58, y, y + WW, f"{fmt_mm(WW)}", offset=12, fs=4.5, right=True, font=FONT)
     chain([0, lift_c, xoff_nw_l, slit_c - SPRAY_BAR_SLIT_W / 2, slit_c + SPRAY_BAR_SLIT_W / 2, xoff_nw_r, nf_len], y - 92)
     draw_dim_v(ax, slit_c + SPRAY_BAR_SLIT_W / 2 + 30, y + PROC_TRAY_YD_NEAR, y + WW,
-               f"{fmt_mm(WW - PROC_TRAY_YD_NEAR)} SLIT", offset=12, fs=4.5, right=True, lbl_bg=True, font=FONT)
+               f"{fmt_mm(WW - PROC_TRAY_YD_NEAR)} SLIT", offset=32, fs=4.5, right=True, lbl_bg=True, font=FONT)
 
     # ── FAR piece (4049 × 300, spray slit, seam) ──
     y = 650
@@ -2476,7 +2476,7 @@ def sheet10():
     draw_dim_v(ax, -60, y, y + W, f"{fmt_mm(W)}", offset=12, fs=4.5, right=False, font=FONT)
     chain([0, slit_c - SPRAY_BAR_SLIT_W / 2, slit_c + SPRAY_BAR_SLIT_W / 2, far_seam, nf_len], y - 92)
     draw_dim_v(ax, slit_c + SPRAY_BAR_SLIT_W / 2 + 30, y, y + far_slit,
-               f"{fmt_mm(far_slit)} SLIT", offset=12, fs=4.5, right=True, lbl_bg=True, font=FONT)
+               f"{fmt_mm(far_slit)}\nSLIT", offset=32, fs=4.5, right=True, lbl_bg=True, font=FONT)
 
     # ── Notes / legend ──
     notes = [

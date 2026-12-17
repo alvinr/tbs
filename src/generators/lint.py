@@ -1443,6 +1443,47 @@ def gate_label_decimals() -> tuple[bool, list[str]]:
     return (not dec), (dec or [f"{len(scripts)} staged generator(s): no label prints more than one decimal"])
 
 
+def _inch_scope(rel: str) -> bool:
+    return bool(re.fullmatch(r"src/generators/generate_\w+\.py", rel))
+
+
+def _inch_scan_tree() -> dict:
+    import check_dims
+    out = {}
+    for rel in _git(["ls-files", "src/generators"]).split():
+        if _inch_scope(rel) and os.path.exists(os.path.join(ROOT, rel)):
+            n = len(check_dims.inch_as_mm(open(os.path.join(ROOT, rel), encoding="utf-8").read()))
+            if n:
+                out[rel] = n
+    return out
+
+
+def gate_inch_stock_labels() -> tuple[bool, list[str]]:
+    """Purchased imperial stock is labelled inch-first (fmt_stock / fmt_tube / fmt_in, mm in brackets); a label that
+    prints an inch-stock constant through fmt_mm / fmt_dia / fmt_num may only fall, per staged generator (ratchet)."""
+    import check_dims
+    files = sorted(f for f in _staged() if _inch_scope(f))
+    if not files:
+        return True, ["no staged diagram generator"]
+    base = _ratchet_baselines().get("inch_as_mm", {})
+    issues, lower = [], []
+    for f in files:
+        t = _index_text(f)
+        if t is None:
+            continue
+        hits = check_dims.inch_as_mm(t)
+        b = base.get(f, 0)
+        if len(hits) > b:
+            issues.append(f"{f}: {len(hits)} inch-stock label(s) printed as mm (baseline {b}):")
+            issues += [f"    line {ln}: {msg}" for ln, msg in hits]
+        elif len(hits) < b:
+            lower.append(f"{os.path.basename(f)} {b}→{len(hits)}")
+    if issues:
+        return False, issues + ["(per-file inch-stock label ratchet — see ratchet_baselines.json; list all: check_dims.py --inch)"]
+    return True, [f"{len(files)} staged generator(s) at or below baseline"
+                  + (f"; lock in the drop: python3 src/generators/lint.py --ratchet-baseline ({', '.join(lower)})" if lower else "")]
+
+
 # ── One change reaches EVERY view of a part ──────────────────────────────────
 # The recurring drift: each view (a 3D builder, every 2D sheet) holds its own typed-in numbers for a part, and a
 # change reaches some copies but not others. Three safeguards (baselines in ratchet_baselines.json):
@@ -1799,7 +1840,13 @@ def _ratchet_baseline_cmd(admit: list[str]) -> int:
     pg = gaps if (_PART_GAPS in admit or _PART_GAPS not in d) else min(gaps, d[_PART_GAPS])
     if pg != d.get(_PART_GAPS):
         print(f"  {_PART_GAPS}: {d.get(_PART_GAPS, '-')} → {pg}")
-    d["literal_geometry"], d[_PART_GAPS] = new, pg
+    old_i, cur_i = d.get("inch_as_mm", {}), _inch_scan_tree()
+    seed_i = "inch_as_mm" not in d
+    new_i = {f: (n if (seed_i or f in admit) else min(n, old_i[f])) for f, n in cur_i.items() if seed_i or f in admit or f in old_i}
+    for f in sorted(set(old_i) | set(new_i)):
+        if old_i.get(f) != new_i.get(f):
+            print(f"  inch_as_mm  {f}: {old_i.get(f, 0)} → {new_i.get(f, 0)}")
+    d["literal_geometry"], d[_PART_GAPS], d["inch_as_mm"] = new, pg, new_i
     with open(_RATCHET_FILE, "w", encoding="utf-8") as fh:
         json.dump(d, fh, indent=1, sort_keys=True)
         fh.write("\n")
@@ -1841,6 +1888,7 @@ GATES = [
     ("IBC frame: cut list == 3D model, load blocks current", gate_ibc_frame),
     ("drawing labels: no length printed to more than one decimal (staged generators)", gate_label_decimals),
     ("no NEW typed-in geometry literal in a drawing call (per-file ratchet)", gate_literal_geometry),
+    ("purchased inch stock labelled inch-first, not as mm (per-file ratchet)", gate_inch_stock_labels),
     ("part views move together: every registered 2D view staged or byte-identical", gate_part_views),
     ("purchased parts drawn in 3D: modeled_const + datasheet gaps only go down (ratchet)", gate_purchased_part_gaps),
 ]

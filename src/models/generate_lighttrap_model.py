@@ -70,7 +70,7 @@ from tbs_constants import (HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT
 from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_T, HP_PULL_HANDLE_FOOT_W,
                            HP_TOP_BRUSH_DROP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W,
                            DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L,
-                           HP_BOX_NUT_H, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_TOP_BRUSH_FLANGE_W, HP_TOP_BRUSH_FLANGE_T,
+                           HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_TOP_BRUSH_FLANGE_W, HP_TOP_BRUSH_FLANGE_T,
                            HP_TOP_BRUSH_CHAN_W, HP_TOP_BRUSH_HOLDER_H, HP_TOP_BRUSH_XC, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_STILE_YD0,
                            LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD,
                            LT_STAY_RING_W, LT_STAY_RING_H)
@@ -726,7 +726,7 @@ def near_leaf():
     for bz in HP_BOX_BOLT_ZS:
         box.append(ruby_cylinder("Box→frame bolt M8", DOOR_FRAME_X0, HP_BOX_BOLT_YD, bz, HP_BOX_BOLT_D / 2, HP_BOX_BOLT_L, axis="x", n=8, color="#40444A"))
         box.append(ruby_cylinder("Box→frame spacer sleeve", -HP_BOX_SLEEVE_L, HP_BOX_BOLT_YD, bz, HP_BOX_SLEEVE_OD / 2, HP_BOX_SLEEVE_L, axis="x", n=12, color=C_STEEL))
-        box.append(ruby_box("Box→frame weld nut M8", FWT, HP_BOX_BOLT_YD - HP_BOX_SLEEVE_OD / 2, bz - HP_BOX_SLEEVE_OD / 2, HP_BOX_NUT_H, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_OD, color="#40444A"))
+        box.append(ruby_box("Box→frame weld nut M8", FWT, HP_BOX_BOLT_YD - HP_BOX_NUT_W / 2, bz - HP_BOX_NUT_W / 2, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_NUT_W, color="#40444A"))
     # cam-latch STRIKE DOUBLERS under the interior flange at the 2 latch heights — the cam bears on them
     for lz in HP_LATCH_ZS:
         box.append(ruby_box("Cam-latch strike doubler", PLY_X0 - FWT - HP_LATCH_STRIKE_T, HP_LATCH_YD - HP_LATCH_STRIKE_IN, lz - HP_LATCH_H // 2,

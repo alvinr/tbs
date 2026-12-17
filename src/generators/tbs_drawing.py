@@ -82,6 +82,12 @@ def fmt_tube(w: float, h: float, t: float) -> str:
             f"({fmt_num(w)} × {fmt_num(h)} × {fmt_num(t)}mm)")
 
 
+def fmt_shape(*dims: float) -> str:
+    """An angle / channel / bar section, every size a stock fraction, inch first with the mm in brackets:
+    ½ × ½ × ⅛in (12.7 × 12.7 × 3.2mm)."""
+    return " × ".join(fmt_in(d)[:-2] for d in dims) + "in (" + " × ".join(fmt_num(d) for d in dims) + "mm)"
+
+
 def fmt_stock(mm: float) -> str:
     """A purchased-stock dimension, inch size first so the shop reads the stock: 44.45 → '1¾in (44.5mm)'."""
     return f"{fmt_in(mm)} ({fmt_mm(mm)})"

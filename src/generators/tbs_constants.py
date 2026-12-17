@@ -2098,9 +2098,10 @@ LT_FRAME_ANCHOR_PITCH = 300  # door-frame → container M10 anchor pitch up the 
 # inside the box's exterior wall (welded in before the box is closed). On the stile CL, between the M10 anchors.
 HP_BOX_BOLT_D       = 8
 HP_BOX_BOLT_L       = 60     # M8×60: stile (25.4) + sleeve (20) + box wall (4) + weld nut (6.5) = 55.9, + thread past the nut
-HP_BOX_SLEEVE_OD    = 14     # spacer sleeve OD (fits inside the 40mm EPDM strip)
+HP_BOX_SLEEVE_OD    = 16     # spacer OD — McMaster 92871A847 18-8 SS M8 spacer, 16 OD × 20 (fits inside the 40mm EPDM strip)
 HP_BOX_SLEEVE_L     = HP_EPDM_T   # = the compressed-EPDM gap (frame face → panel exterior face); the sleeve is the compression stop
-HP_BOX_NUT_H        = 6.5    # M8 weld nut height
+HP_BOX_NUT_H        = 6.5    # M8 square weld nut height — McMaster 93975A740
+HP_BOX_NUT_W        = 14     # M8 square weld nut width
 HP_BOX_BOLT_YD      = DOOR_FRAME_FACE / 2   # 25 — stile CL
 HP_BOX_BOLT_ZS      = tuple(z for z in range(LT_FRAME_ANCHOR_PITCH * 3 // 2, PANEL_Z_TOP, LT_FRAME_ANCHOR_PITCH)
                             if all(abs(z - lz) > HP_LATCH_H * 2 for lz in HP_LATCH_ZS))   # (750, 1050, 1350, 1650, 2250) — clear of the anchors + the strike doublers

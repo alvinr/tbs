@@ -48,7 +48,7 @@ from tbs_constants import LT_LSTUB_SPIGOT_D, LT_LSTUB_SPIGOT_L, LT_LSTUB_BOLT_N,
 from tbs_constants import LT_HOUSING_RING_R, LT_HOUSING_RING_N, LT_HOUSING_RING_ARC, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_SEG_L  # housing rivet ring
 from tbs_constants import PDH_MOUNT_BOLT_L, PDH_MOUNT_WASHER_T, PDH_PLATE_T, PDH_ADAPT_T, PDH_MOUNT_ENGAGE  # front-plate mount bolt
 from tbs_constants import (HP_FRAME_VERT_L, HP_FRAME_TOP_L, HP_FRAME_JAMB_L, HP_FRAME_NEAR_L, HP_FRAME_FAR_L,  # hinged-panel 2×2 frame cut list
-                           HP_FRAME_RHS_TOTAL, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_BOLT_ZS)
+                           HP_FRAME_RHS_TOTAL, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_BOLT_ZS, HP_BOX_NUT_H)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -1454,7 +1454,7 @@ PARTS: list[Part] = [
     Part("sp-drum-cage", "Drum support cage, 2×2×0.120in steel SHS", "steel-structural",
          "swing", 1, "lot", 70, 120, "Local fab", spec="FAB ONLY (cut + weld) — the 2 × 2 × 0.120in SHS is ordered with the leaf frame on panel-rhs-frame (one cutting plan). Steel welded box cage carrying the Ø800 housing + drum on the swinging leaf — 4 corner posts + perimeter rails + the TOP axle beam at the drum axis in 2 × 2 × 0.120in (50.8 × 50.8 × 3.05mm) steel SHS stock ( the 962mm span is barely stressed, δ≈0.3mm); the BOTTOM axle beam is 2 × 1-1/2 × 0.120in (50.8 × 38.1 × 3.05mm) steel RHS (shallower — the lower bearing floats, and it holds the cage clear of the walkway floor-leg posts; bought as sp-bottom-axle-beam). The 2× Ø240×12 bearing mount plates (ll-mount-plates) are fillet-welded across the beams (steel↔steel) — the SKF 6215 ring/collar tap into them. Material inside the local-fab lot, so no separate per-ft line."),
     Part("sp-wall-stays", "Wall-stay 4-bolt anchor plates + D-ring welds (fab, ×2 stays)", "fasteners-hardware",
-         "swing", 2, "set", 15, 30, "Local fab", spec="Transport lock steelwork per stay: welding the panel-side D-ring (sp-stay-dring) to the near bay beam (3mm fillet all round its base, HDPE skin cut out around it) + inside/outside wall anchor plates (150×150×12 A36 pair, 4× M16×90 Gr.8.8 through-bolts per anchor @ 90mm square, 225 N·m, each with a crush sleeve — sp-stay-wall-sleeve) + profiling and ER309L welding of the 304 anchor eye (material: sp-stay-eye); hingepanel Sheets 17–18. The stay itself is sp-stay-turnbuckle + sp-stay-hook (panel ring) + sp-stay-jaw-lh (wall eye). Est. (material + fab), firm at fab quote."),
+         "swing", 2, "set", 15, 30, "Local fab", spec="Transport lock steelwork per stay: welding the panel-side D-ring (sp-stay-dring) to the near bay beam (3mm fillet all round its base, HDPE skin cut out around it) + inside/outside wall anchor plates (150×150×12 A36 pair, 4× M16×90 Gr.8.8 through-bolts per anchor @ 90mm square, 225 N·m, each with a crush sleeve — sp-stay-wall-sleeve) + profiling and ER309L welding of the 304 anchor eye (material: sp-stay-eye); hingepanel Sheets 17–18. Plate material (2026-12-17): 12mm is stocked metric in the US as S355 (EN 10025-2, yield 355 MPa vs A36 250) — Online Metals 12mm S355 plate, 12 × 12in, two pieces carry the 4 blanks (2 × 150 + kerf per side); price at order. The stay itself is sp-stay-turnbuckle + sp-stay-hook (panel ring) + sp-stay-jaw-lh (wall eye). Est. (material + fab), firm at fab quote."),
     Part("sp-stay-eye", "Wall-anchor stay eye stock — 3/8 × 2-1/2in 304 SS flat bar, 1 ft (2 eyes)", "fasteners-hardware",
          "swing", 1, "1 ft bar", 35, 55, "McMaster-Carr", "Online Metals",
          spec="Material for the 2 wall-anchor stay eyes (hingepanel Sheet 18 Detail D): each 80 × 52mm with an R26 D-end and a Ø17 pin hole 48mm off the root, profiled (waterjet / saw + grind) from 3/8in (9.5mm) 304 bar — 2 × 80mm + kerfs from 1 ft. 3/8in so two 1/4in spacer washers fill the 0.938in 3001T514/714 jaw. Welded edge-on (6mm ER309L fillet all round) to the inside A36 anchor plate; fab in sp-wall-stays. SKU pending (McMaster multipurpose 304 bar, 3/8 × 2-1/2in, 1 ft) — est. until priced.",
@@ -1497,23 +1497,38 @@ PARTS: list[Part] = [
          datasheet="eng-specs/74405T157_Tight-Seal Strip Brush with Nylon Bristles.pdf"),
     Part("sp-door-fab", "Welding / fabrication", "fabrication-labor",
          "door", 1, "lot", 200, 350, "Local fab", spec="Frame assembly + BOLTED wall attachment (M10 @ ~300mm through the frame into the container's steel cargo-door opening — reversible, no hot work on the container) + the fixed left BOX (closed 28 × 180 × 4mm welded plate tube, Yd0–180, Z282–2300) that carries the 2 cam-latch strike doublers and seals on the perimeter EPDM against the door-frame left stile (frame X−40..−20, one EPDM thickness out from the panel)."),
-    Part("door-box-bolts", "Fixed left box → door-frame stile bolts: M8 + spacer sleeve + weld nut", "fasteners-hardware",
-         "door", len(HP_BOX_BOLT_ZS), "set", 2, 3.5, "McMaster-Carr",
-         spec=(f"{len(HP_BOX_BOLT_ZS)} sets, one per bolt (hingepanel Sheet 8): M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} Grade 8.8 hex bolt + washer from the door "
-               f"frame's exterior face through the 2×1×0.120in stile, a Ø{HP_BOX_SLEEVE_OD}×{HP_BOX_SLEEVE_L:.0f} steel spacer sleeve through the 40×20 perimeter "
-               "EPDM (the compression stop — the sleeve length is the compressed-EPDM gap), into an M8 weld nut welded inside the box's exterior wall "
-               "before the box is closed. On the stile CL between the M10 anchors, clear of the cam-latch strike doublers. Est.; SKU pending.")),
+    Part("door-box-bolts-m8", f"Fixed left box → door-frame stile bolt — M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} Class 8.8 hex head (McMaster 91280A550, 25-pack, {len(HP_BOX_BOLT_ZS)} used)", "fasteners-hardware",
+         "door", 1, "pack-25", 12.62, 12.62, "McMaster-Carr", part_no="91280A550", url="https://www.mcmaster.com/91280A550/",
+         spec=(f"{len(HP_BOX_BOLT_ZS)} used, one per box bolt (hingepanel Sheet 8): M8 × 1.25 × 60mm Class 8.8 zinc-plated hex head, 22mm min thread, "
+               f"from the door frame's exterior face through the 2×1×0.120in stile, the spacer (door-box-bolts-spacer) across the EPDM zone and the box wall "
+               f"into the weld nut (door-box-bolts-weldnut). Grip: stile 25.4 + spacer {HP_BOX_SLEEVE_L:.0f} + box wall 4 + nut {HP_BOX_NUT_H} + washer 1.6 = 57.5mm. On the stile CL between the M10 anchors, "
+               "clear of the cam-latch strike doublers. 2026-12-17 owner pick."),
+         datasheet="eng-specs/91280A550_Medium-Strength Class 8.8 Steel Hex Head Screw.pdf"),
+    Part("door-box-bolts-washer", f"M8 Class 8.8 steel washer, 16mm OD × 8.4mm ID × 1.6mm (McMaster 91455A130, 100-pack, {len(HP_BOX_BOLT_ZS)} used)", "fasteners-hardware",
+         "door", 1, "pack-100", 8.80, 8.80, "McMaster-Carr", part_no="91455A130", url="https://www.mcmaster.com/91455A130/",
+         spec="Under each box-bolt head on the door frame's exterior face. 2026-12-17 owner pick.",
+         datasheet="eng-specs/91455A130_Class 8.8 Steel General Purpose Washer.pdf"),
+    Part("door-box-bolts-weldnut", f"M8 square weld nut, unfinished steel, 14mm wide × {HP_BOX_NUT_H}mm (McMaster 93975A740, 100-pack, {len(HP_BOX_BOLT_ZS)} used)", "fasteners-hardware",
+         "door", 1, "pack-100", 18.12, 18.12, "McMaster-Carr", part_no="93975A740", url="https://www.mcmaster.com/93975A740/",
+         spec=(f"Projection-welded inside the fixed left box's exterior wall before the box is closed, one per box bolt; Ø8.4 hole in the 4mm wall. "
+               f"Square (four projections) for the strongest hold; unfinished steel to weld to the uncoated box plate. Chosen from the McMaster M8 weld-nut range 2026-12-17."),
+         note="datasheet not yet downloaded"),
+    Part("door-box-bolts-spacer", f"M8 unthreaded spacer, 18-8 stainless, {HP_BOX_SLEEVE_OD}mm OD × {HP_BOX_SLEEVE_L:.0f}mm × 8.4mm ID (McMaster 92871A847)", "fasteners-hardware",
+         "door", len(HP_BOX_BOLT_ZS), "ea", 7.11, 7.11, "McMaster-Carr", part_no="92871A847", url="https://www.mcmaster.com/92871A847/",
+         spec=(f"The compression stop: one per box bolt through the 40×20 perimeter EPDM between the stile and the box — its {HP_BOX_SLEEVE_L:.0f}mm length is the "
+               "compressed-EPDM gap. The only metal M8 spacer at 20mm long in the McMaster range (aluminum stops at M6, plastic would creep under preload). "
+               "$7.11 each at 1–9. Chosen 2026-12-17."),
+         note="datasheet not yet downloaded"),
 
     # ═══ panel (hinged-panel §8 panel-structure row) — panel structure; sums to costing.PANEL ($1,124–$1,691) ═══
-    Part("panel-rhs-frame", "2 × 2 × 0.120in steel SHS — 3× 288in + 1× 192in sticks (swing-leaf frame + drum cage)", "steel-structural",
+    Part("panel-rhs-frame", "2 × 2 × 0.120in steel SHS — 4× 240in + 1× 120in sticks (swing-leaf frame + drum cage)", "steel-structural",
          "panel", 1, "lot", 134, 179, "Metal Supermarkets", "Metals Depot",
          spec=(f"Swinging-leaf frame (hingepanel Sheet 8 member schedule): 2× verticals {HP_FRAME_VERT_L:.0f} (free-edge stile + pivot-edge), "
                f"2× center-zone jambs {HP_FRAME_JAMB_L:.0f} (welded to the drum-cage back posts), "
                f"corner bottom rails + top beams 2× {HP_FRAME_NEAR_L:.0f} + 2× {HP_FRAME_FAR_L:.0f} = {HP_FRAME_RHS_TOTAL / 1000:.1f} m"
                ". The drum header + sill are the cage's own back rails (lightlock); the top rail is 2×1 (panel-top-rail). "
                "ONE ORDER with the drum cage (sp-drum-cage, LT Sheet 13: 4× 2094 posts, 4× 838 + 4× 860 rails, 1× 860 top axle beam) — 26.0 m of 2×2. "
-               "CUTTING PLAN (288in = 7315mm, 1/8in kerf): STICK 1 — 2094 + 2094 + 2094 + 860 (≈160 offcut); STICK 2 — 2094 + 2032 + 2018 + 838 (≈320); "
-               "STICK 3 — 2032 + 2018 + 838 + 838 + 860 + 523 (≈190); 192in STICK 4 — 838 + 860 + 860 + 860 + 523 + 418 + 418 (≈45 — order 200in if cut to length). "
+               "CUTTING PLAN (Metal Supermarkets max 240in = 6096mm; 1/8in kerf): STICK 1 — 2094 + 2094 + 860 + 860 (≈175 offcut); STICK 2 — 2094 + 2094 + 860 + 860 (≈175); STICK 3 — 2032 + 2018 + 860 + 838 (≈335); STICK 4 — 2032 + 2018 + 838 + 838 (≈357); 120in STICK 5 — 838 + 523 + 523 + 418 + 418 (≈310). If only full 240in sticks are sold, stick 5 is a 240in with ≈3.3 m spare. "
                "Est. at the Metals Depot $/m until the Metal Supermarkets quote.")),
     Part("panel-top-rail", "2×1×0.120in steel tube — leaf top rail, on edge", "steel-structural",
          "panel", 1, "ea", 0, 0, "Metal Supermarkets", "Metals Depot",

@@ -5,11 +5,17 @@
 saved) and reports
   • DECIMALS — a dimension or leader label printing a length to more than one decimal (use tbs_drawing.fmt_mm /
     fmt_dia / fmt_stock — whole mm or x.5 for fabricated sizes, the inch size for purchased stock);
+  • INCH — (static, --inch) a label that prints an inch-stock constant (a 1/16in multiple that isn't a whole mm, e.g. 12.7,
+    7.94, 38.1) through fmt_mm / fmt_dia / fmt_num instead of inch-first (fmt_stock / fmt_tube / fmt_in) — purchased
+    imperial stock reads as the size the shop orders, the mm in brackets;
   • SPAN — a dimension whose label disagrees with the length it is drawn across by more than 0.6mm (a typed number
     that has drifted from the geometry). Views drawn at a scale other than 1:1 legitimately differ, so SPAN is
     advisory; DECIMALS is the gate.
     python3 src/generators/check_dims.py src/generators/generate_x.py [...]   # report; exit 1 on DECIMALS
+    python3 src/generators/check_dims.py --inch [generate_x.py ...]          # list INCH labels (default: every generator)
 """
+import ast
+import glob
 import json
 import os
 import re
@@ -81,6 +87,84 @@ def scan(script: str) -> tuple[list[str], list[str]]:
     return dec, span
 
 
+_SIXTEENTH = 25.4 / 16
+# constants that happen to be 1/16in multiples but aren't purchased imperial stock (a metric container sheet, a position)
+_NOT_STOCK = {"CONTAINER_WALL_SHEET_T", "SPRAY_CHEEK_BOLT_EDGE"}
+
+
+def _is_inch_stock(v) -> bool:
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or v <= 0 or abs(v - round(v)) < 0.05:
+        return False
+    return abs(v / _SIXTEENTH - round(v / _SIXTEENTH)) < 0.012
+
+
+def inch_as_mm(text: str) -> list[tuple[int, str]]:
+    """(line, finding) for each fmt_mm / fmt_dia / fmt_num call fed an inch-stock tbs_constants value (directly, via an
+    `import … as`, or a plain local alias) on a line that doesn't also print that name inch-first."""
+    sys.path.insert(0, _HERE)
+    import tbs_constants as tc
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return []
+    lines = text.splitlines()
+
+    def scope_alias(body_nodes, inherited: dict) -> dict:
+        """name → tbs_constants name for one scope: its own imports + plain `X = CONST` / tuple aliases override the
+        enclosing scope; any other assignment to a name drops it (a local that isn't the constant)."""
+        al = dict(inherited)
+        for n in body_nodes:
+            if isinstance(n, ast.ImportFrom) and n.module == "tbs_constants":
+                al.update({a.asname or a.name: a.name for a in n.names})
+            elif isinstance(n, ast.Assign) and len(n.targets) == 1:
+                t, v = n.targets[0], n.value
+                pairs = (list(zip(t.elts, v.elts)) if isinstance(t, ast.Tuple) and isinstance(v, ast.Tuple)
+                         else [(e, None) for e in t.elts] if isinstance(t, ast.Tuple) else [(t, v)])
+                for tt, vv in pairs:
+                    if isinstance(tt, ast.Name):
+                        if isinstance(vv, ast.Name) and vv.id in al:
+                            al[tt.id] = al[vv.id]
+                        else:
+                            al.pop(tt.id, None)
+        return al
+
+    def own_nodes(fn):
+        """Every node in fn's body, not descending into nested defs."""
+        stack, out = list(fn.body), []
+        while stack:
+            n = stack.pop()
+            out.append(n)
+            if not isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):
+                stack.extend(ast.iter_child_nodes(n))
+        return sorted(out, key=lambda n: (getattr(n, "lineno", 0), getattr(n, "col_offset", 0)))
+
+    out = []
+
+    def visit(nodes, al):
+        for n in nodes:
+            if isinstance(n, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                visit(own_nodes(n), scope_alias(own_nodes(n), al))
+                continue
+            if isinstance(n, ast.FormattedValue) and isinstance(n.value, ast.Name) and n.value.id in al:
+                name, how = n.value.id, f"{{{n.value.id}}}"            # a raw f-string interpolation: prints 12.7, 3.175…
+            elif (isinstance(n, ast.Call) and isinstance(n.func, ast.Name) and n.func.id in ("fmt_mm", "fmt_dia", "fmt_num")
+                    and n.args and isinstance(n.args[0], ast.Name) and n.args[0].id in al):
+                name, how = n.args[0].id, f"{n.func.id}({n.args[0].id})"
+            else:
+                continue
+            const = al[name]
+            if const in _NOT_STOCK or not _is_inch_stock(getattr(tc, const, None)):
+                continue
+            ln = lines[n.lineno - 1]
+            if f"fmt_in({name}" in ln or f"fmt_stock({name}" in ln or "fmt_tube(" in ln or "fmt_shape(" in ln:
+                continue
+            out.append((n.lineno, f"{how} prints inch stock {getattr(tc, const):g}mm as mm — use fmt_stock / fmt_tube / fmt_in"))
+
+    top = own_nodes(tree)
+    visit(top, scope_alias(top, {}))
+    return sorted(out)
+
+
 def check(scripts: list[str]) -> tuple[list[str], list[str]]:
     dec, span = [], []
     for s in scripts:
@@ -91,6 +175,12 @@ def check(scripts: list[str]) -> tuple[list[str], list[str]]:
 
 
 if __name__ == "__main__":
+    if "--inch" in sys.argv:
+        files = [a for a in sys.argv[1:] if a != "--inch"] or sorted(glob.glob(os.path.join(_HERE, "generate_*.py")))
+        hits = [f"{os.path.relpath(f)}:{ln} {msg}" for f in files for ln, msg in inch_as_mm(open(f, encoding="utf-8").read())]
+        print("\n".join(hits))
+        print(f"{len(hits)} INCH label(s)")
+        sys.exit(0)
     d, w = check(sys.argv[1:])
     for x in d:
         print("  ✗ " + x)

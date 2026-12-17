@@ -79,10 +79,10 @@ SECTION_AA_Z = 1000    # Section A-A plan-cut height (Sheet 1 cut line → Sheet
 FONT_B = {**FONT, "fontweight": "bold"}
 
 
-def _leader(ax, x_tip, y_tip, x_txt, y_txt, label, *, color=C_DIM, ha="center", arrow_style="-|>", font=FONT, **kw):
+def _leader(ax, x_tip, y_tip, x_txt, y_txt, label, *, color=C_DIM, ha="center", arrow_style="-|>", lbl_bg=False, font=FONT, **kw):
     """tbs_drawing.leader with this set's defaults: dim-gray, centered label, solid arrowhead, house font."""
     tbs_drawing.leader(ax, x_tip, y_tip, x_txt, y_txt, label, color=color, ha=ha, arrow_style=arrow_style,
-                       font=font, **kw)
+                       font=font, lbl_bg=lbl_bg, **kw)
 
 
 
@@ -117,7 +117,7 @@ def sheet1():
     # container floor + ceiling (the door opening) — context for the panel's floor gap + top gap
     for zc, lbl in ((0, "FLOOR Z0"), (PH, f"CEILING Z{fmt_num(PH)}")):
         ax.plot([0, PW], [zc, zc], color=C_DIM, lw=1.0, ls=(0, (6, 3)), zorder=1)
-        ax.text(-20, zc, lbl, ha="right", va="center", fontsize=6, color=C_DIM, **FONT, zorder=15)
+        ax.text(-20, zc - 20, lbl, ha="right", va="center", fontsize=6, color=C_DIM, **FONT, zorder=15)
 
     def sbot(x0, x1, ztop, base):
         """Stepped-bottom band polygon: center bottom at `base`, corner bottoms at base+STEP."""
@@ -130,9 +130,9 @@ def sheet1():
     FR = BRACE_RHS  # visible frame width at face (2×2 SHS)
     ax.add_patch(Polygon(sbot(FR, PW - FR, ZT - FR, ZB + FR), closed=True,
                          fc=C_PLASTIC, ec=C_OUT, lw=0.8, zorder=3))
-    ax.text(PW / 4 - 225, PH * 0.62 - 130,
+    ax.text(PW / 4 - 220, PH * 0.62 - 130,
             "1/8″ HDPE PLASTIC SKIN\n(U-channel set\nflat-black interior)",
-            color=C_DIM, fontsize=6.5, ha="center", va="center", **FONT, zorder=15, alpha=0.8)
+            color=C_DIM, fontsize=6.5, ha="center", va="center", **FONT, zorder=15, alpha=0.8, bbox=tbs_drawing.LBL_BG)
     # Fan B corner keeps an 18mm PLYWOOD mount band (bottom up to PANEL_FAN_BAND_Z)
     from tbs_constants import PANEL_FAN_BAND_Z as _PFBZ
     ax.add_patch(Rectangle((FR, ZS + FR), PANEL_CORNER_YD_L - FR, _PFBZ - ZS - FR,
@@ -179,7 +179,7 @@ def sheet1():
         ax.plot([cx, cx], [ZS, ZT], color="#A000A0", lw=2.6, ls=(0, (5, 2)), zorder=11)
         ax.text(cx, PH + 35, f"CUT @ Yd{fmt_num(cx)}\n(fixed ↔ swing)", color="#A000A0", fontsize=6,
                 ha="center", va="bottom", fontweight="bold", **FONT, zorder=15)
-    _leader(ax, _FAR + (PW - _FAR) / 2, PH / 2 - 250, PW + 325, PH / 2 - 250,
+    _leader(ax, _FAR + (PW - _FAR) / 2, PH / 2 - 250, PW + 410, PH / 2 - 250,
            f"FIXED FAR STRIP (Yd{fmt_num(_FAR)}–{fmt_num(PW)})\nbolted to the door frame —\ndoes NOT swing", color="#6a4010", fs=6)
     _leader(ax, _CUT / 2, FR + 250, -430, FR + 250,
            f"FIXED LEFT PANEL (Yd0–{fmt_num(_CUT)})\nbolted to the door frame —\ndoes NOT swing", color="#6a4010", fs=6)
@@ -259,7 +259,7 @@ def sheet1():
     hx_handle = DX + DRUM_D - HW - 20
     ax.add_patch(Rectangle((hx_handle, HY - HH / 2), HW, HH,
                             fc="none", ec=C_OUT, lw=1.2, ls=(0, (4, 3)), zorder=7))
-    _leader(ax, hx_handle + HW / 2, HY, DX + DRUM_D - 340, HY + 260,
+    _leader(ax, hx_handle + HW / 2, HY, DX + DRUM_D - 380, HY + 280,
            "DRUM PULL HANDLE (McMaster 1871A65)\n(interior face — hidden; bolted to\nthe cap-to-cap stile, Light-Trap Sheet 11)", lbl_bg=True)
 
     # ── Transport: the panel + drum SWING about the vertical PIVOT POST ──────
@@ -269,7 +269,7 @@ def sheet1():
     PIVOT_R = PIVOT_POST_OD / 2   # far-edge pivot post — interior side of the panel, so hidden (dashed) here
     ax.add_patch(Rectangle((PIVOT_YD - PIVOT_R, 0), PIVOT_POST_OD, PH,
                             fc="none", ec="#5A5AA0", lw=1.4, ls=(0, (5, 3)), zorder=12))
-    _leader(ax, PIVOT_YD + PIVOT_R, PH * 0.55, PW + 375, PH / 2,
+    _leader(ax, PIVOT_YD + PIVOT_R, PH * 0.75, PW + 375, PH * 0.8,
            f"PIVOT POST\n{fmt_dia(PIVOT_POST_OD)} CHS\n(vertical swing axis)",
            color="#5A5AA0", fs=6, font=FONT_B)
     # swing direction arc on the near (left) side
@@ -326,7 +326,7 @@ def sheet1():
     # The panel opens INWARD only (into the container about the Ø89 pivot); a stop on
     # the fixed frame takes the outward direction — the cam latches hold it shut (Sheet 12).
     _leader(ax, PW, PH * 0.36,
-           PW + 275, PH * 0.25,
+           PW + 410, PH * 0.25,
            "OPENS INWARD ONLY\n(swings into the container;\na frame stop takes the\noutward direction — Sheet 12)",
            color="#204080", font=FONT_B)
 
@@ -339,16 +339,16 @@ def sheet1():
 
     # ── EPDM seal leader ─────────────────────────────────────────────────────
     _leader(ax, PW - S, PH / 2 + 200,
-           PW + 420, PH / 2 + 300,
+           PW + 410, PH / 2 + 320,
            f"{fmt_num(HP_EPDM_W)} × {fmt_mm(HP_EPDM_T)} EPDM GASKET\n(VERTICAL EDGES — the top is a\nstrip brush, the bottom the\npull-out apron; Sheets 3/16)")
 
     # ── Dimension lines ───────────────────────────────────────────────────────
     # Panel width
     draw_dim_h(ax, 0, PW, PH + 200, f"{fmt_mm(PW)}  (CONTAINER INTERIOR WIDTH)", offset=20, fs=7, font=FONT)
     # Panel height chain: floor gap (center) · panel (center) · top gap; corner zone height outboard
-    for z0, z1, t in ((0, ZB, f"{fmt_mm(ZB)} gap"), (ZB, ZT, f"{fmt_mm(ZT - ZB)} center"), (ZT, PH, f"{fmt_mm(PH - ZT)} gap")):
+    for z0, z1, t in ((0, ZB, f"{fmt_mm(ZB)}\ngap"), (ZB, ZT, f"{fmt_mm(ZT - ZB)} center"), (ZT, PH, f"{fmt_mm(PH - ZT)}\ngap")):
         draw_dim_v(ax, PW + 75, z0, z1, t, offset=55, fs=7, right=True, font=FONT)
-    draw_dim_v(ax, PW + 230, ZS, ZT, f"{fmt_mm(ZT - ZS)} corner", offset=55, fs=7, right=True, font=FONT)
+    draw_dim_v(ax, PW + 150, ZS, ZT, f"{fmt_mm(ZT - ZS)} corner", offset=55, fs=7, right=True, font=FONT)
     # Drum diameter
     draw_dim_h(ax, DX, DX + DRUM_D, DY_TOP - DRUM_R / 2, f"{fmt_dia(DRUM_D)}mm DRUM", offset=30, fs=7, font=FONT)
     draw_dim_v(ax, DX - 200, DY_BOT + LT_CAP_BOT_T, DY_TOP - LT_CAP_TOP_T, f"{fmt_mm(LT_DRUM_CLEAR_H)} CLEAR HEIGHT", offset=45, fs=7, right=True, font=FONT)
@@ -601,7 +601,7 @@ def sheet2():
     _bb = dict(fc="#EEF2F8", ec="none", pad=1.5)
     _leader(ax, D_XR + 250, Y0_W + WALL_T / 2, D_XR + 450, Y0_W - 150,
            f"{fmt_mm(WALL_T)} CONTAINER WALL\n(door opening · M10 anchors)",
-           color=C_OUT, fs=6.5, ha="left", va="center", relpos=(0, 0.5), arrow_style="->", lw=0.8, bbox=_bb)
+           color=C_OUT, fs=6.5, ha="left", va="center", relpos=(0, 0.5), arrow_style="->", lw=0.8)
     _leader(ax, D_XR + 310, Y0_DF + DOOR_FRAME_DEPTH / 2, D_XR + 450, Y0_W - 85,
            f"{fmt_tube(DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, DOOR_FRAME_T)} RHS DOOR FRAME (X{fmt_num(DOOR_FRAME_X0)}..{fmt_num(DOOR_FRAME_X0 + DOOR_FRAME_DEPTH)})\nthe {fmt_num(HP_EPDM_W)} × {fmt_mm(HP_EPDM_T)} EPDM compresses between it + the panel",
            color=C_OUT, fs=6.5, ha="left", va="center", relpos=(0, 0.5), arrow_style="->", lw=0.8, bbox=_bb)

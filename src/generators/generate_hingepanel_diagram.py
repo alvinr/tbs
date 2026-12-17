@@ -2394,9 +2394,9 @@ def sheet12():
     lx = Cx + 140
     _leader(ax, *B((xf0 + xf1) / 2, C_HGT - FF / 2), lx, 178, f"FIXED door-frame top\n{fmt_tube(DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, DOOR_FRAME_T)}\nRHS, one EPDM thickness out", color=C_OUT, fs=6)
     _leader(ax, *B(xg1 - 3, zh0 - HP_TOP_BRUSH_FLANGE_T / 2), lx, 150, "8813T426 Al holder, flange flat\nUNDER the frame top; 1/4\"-20 screws\nup into RIVNUTS", color=C_OUT, fs=6)
-    _leader(ax, *B(HP_TOP_BRUSH_XC, PANEL_Z_TOP - HP_TOP_BRUSH_DROP / 2), lx, 85, "nylon strip brush (5/16in backing)\nhangs past the panel top, just\nexterior of the EPDM", color=C_OUT, fs=6)
+    _leader(ax, *B(HP_TOP_BRUSH_XC, PANEL_Z_TOP + 5), lx, 85, "nylon strip brush (5/16in backing)\nhangs past the panel top, just\nexterior of the EPDM", color=C_OUT, fs=6)
     _leader(ax, *B(-HP_EPDM_T / 2, PANEL_Z_TOP - HP_EPDM_W / 2), lx, 45, f"{fmt_num(HP_EPDM_W)} × {fmt_mm(HP_EPDM_T)} EPDM\n(panel exterior face)", color=C_OUT, fs=6)
-    _leader(ax, *B(HP_TOP_RAIL_D / 2, PANEL_Z_TOP - BRACE_RHS / 2), lx, 118, f"leaf top rail (2×1 RHS on edge)\npanel top Z{fmt_num(PANEL_Z_TOP)}", color=C_OUT, fs=6)
+    _leader(ax, *B(HP_TOP_RAIL_D / 2, PANEL_Z_TOP - BRACE_RHS / 2), lx, 15, f"leaf top rail (2×1 RHS on edge)\npanel top Z{fmt_num(PANEL_Z_TOP)}", color=C_OUT, fs=6)
     ax.text(Cx + 85, -40, "TOP ONLY — no bottom brush: the pull-out apron closes the bottom (Sheet 16).", ha="center", fontsize=6, color=C_DIM, **FONT)
 
     title_block(ax, f"SHEET 12 OF {HP_SHEETS}",

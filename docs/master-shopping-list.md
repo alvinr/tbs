@@ -491,6 +491,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | 2×1×0.120in steel tube — leaf top rail, on edge | 1 ea | Steel service center | panel | left | $30–$45 |
 | 2×2×0.120in steel SHS (6 m bulk lengths) | 4 ea | Steel service center | ibc-frame | right | $120–$180 |
 | 2×2×0.120in steel SHS (6 m bulk lengths) | 2 ea | Steel service center | panel | left | $60–$80 |
+| 3.500in OD × 0.750in wall steel tube pivot post (1× 2380mm) + machined hub / thrust collar | 1 ea | Steel service center | swing | left | $180–$300 |
 | 304 flat-bar Z (tilt) + X (swing) cross-slides + UHMW pad + gib | 4 set | Steel service center | film | far-walkway | $316–$516 |
 | 304 SS angle 1 × 1 × 1/8in, 1 ft — carriage cheeks (4 × 63.5mm) | 1 1 ft | McMaster-Carr | spray | center | $15–$25 |
 | [304 SS square tube 1½×1½×0.062in, single 17ft4in *](https://www.metalsdepot.com/stainless-steel-products/304-stainless-steel-square-tube) | 1 ea | Metals Depot | spray | center | $183 |
@@ -540,7 +541,6 @@ Where each part lives in the container — the pinhole wall between the left and
 | Wall-hanger inside plate — 4mm steel, 60×205mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $160 |
-| Ø89×8mm CHS pivot post + machined hub / thrust collar | 1 ea | Steel service center | swing | left | $180–$300 |
 | **steel-structural subtotal** | | | | | **$3,801–$5,619** |
 
 ### substrate-fabric

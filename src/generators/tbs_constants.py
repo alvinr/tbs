@@ -654,8 +654,8 @@ LT_STAY_EYE_WELD = 6       # fillet leg (mm), all round the root onto the inside
 # Wall-anchor heights (Z AFF, mm) — (bottom, top): the near-wall anchor plates + eyes (unchanged 2026-12-15 when the
 # panel end moved to D-rings on the bay beams; the stays slope a few mm to the ring heights, LT_STAY_Z).
 LT_STAY_ANCHOR_Z = (310, 2210)
-PIVOT_POST_OD  = 89     # Ø89×8 CHS pivot post (mm) — carries the ~3.6kN·m swing cantilever, SF~3.7 (S355)
-PIVOT_POST_T   = 8      # pivot post wall thickness (mm)
+PIVOT_POST_OD  = 88.9   # pivot post OD (mm) — 3.500in OD × 0.750in wall steel tube stock (2026-12-17); carries the ~3.6kN·m swing cantilever
+PIVOT_POST_T   = 19.05  # pivot post wall (mm) — 0.750in
 PANEL_FLOOR_GAP   = 217   # gap between the center-zone leaf bottom edge and the floor (mm). RAISED 130→217
                           # (2026-08-29) to ride over the tallest FIXED obstacle in the swing path — the
                           # LEFT walkway's floor-leg cantilever POSTS (top Z115, bolted during the transport

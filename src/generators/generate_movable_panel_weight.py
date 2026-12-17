@@ -41,7 +41,7 @@ RHS_KG_PER_M = (50.8**2 - 44.7**2) * 1e-6 * RHO_STEEL
 BBEAM_KG_PER_M = (k.LT_AXLE_BEAM_W * k.LT_BBEAM_H
                   - (k.LT_AXLE_BEAM_W - 2 * k.LT_AXLE_BEAM_T) * (k.LT_BBEAM_H - 2 * k.LT_AXLE_BEAM_T)) * 1e-6 * RHO_STEEL
 G = 9.81
-PIVOT_MOMENT_DESIGN_KNM = 3.6     # Ø89×8 CHS post sized at SF 3.7 for this moment (report §5.5)
+PIVOT_MOMENT_DESIGN_KNM = 3.6     # Ø89 post (3.500in OD × 0.750in wall) — SF ≈ 6 at this moment (report §5.5)
 THRUST_DESIGN_KG = 330
 M12_PROOF_KN = 84.3 * 600 / 1000  # tensile stress area × 8.8 proof stress            # 51118 thrust-bearing design load (report §5.5)
 

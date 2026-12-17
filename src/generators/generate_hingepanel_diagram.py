@@ -2100,10 +2100,10 @@ def sheet10():
 
     # ── pivot section (true scale) ────────────────────────────────────────────
     ax.plot([cx, cx], [-40, HGT + 40], color=C_CL, lw=0.8, ls=(0, (8, 4)), zorder=2)   # axis
-    # fixed post (Ø89×8 CHS)
+    # fixed post (3.500in OD × 0.750in wall tube)
     ax.add_patch(Rectangle((cx - R, ST), 2 * R, HGT - ST, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=4))
     ax.add_patch(Rectangle((cx - R + PIVOT_POST_T, ST), 2 * R - 2 * PIVOT_POST_T, HGT - ST, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
-    leader(ax, (cx - R, 1620), (LX, 1620), "FIXED Ø89×8 CHS POST (S355)\n3\" NPS Sch-80, floor→roof —\ncarries the 3.6 kN·m swing\ncantilever (SF 3.7)", col=C_OUT, fw="bold")
+    leader(ax, (cx - R, 1620), (LX, 1620), f"FIXED Ø89 POST — {fmt_in(PIVOT_POST_OD)[:-2]}in OD ×\n{PIVOT_POST_T / 25.4:.3f}in WALL TUBE, floor→roof —\ncarries the 3.6 kN·m swing\ncantilever (SF ≈ 6)", col=C_OUT, fw="bold")
     # floor-anchor sub-plate (on the floor) + floor/roof mount plates (section across X)
     ax.add_patch(Rectangle((cx - PW / 2 - 60, 0), PW + 120, ST, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="////", zorder=5))
     ax.add_patch(Rectangle((cx - PW / 2, ST), PW, PT, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))

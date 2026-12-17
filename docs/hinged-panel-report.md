@@ -293,8 +293,8 @@ whole panel swinging open.
 
 | Parameter | Value |
 |-----------|-------|
-| Type | Vertical **Ø89×8 CHS pivot post** (shared with the film plane's far-left rail ends) on a thrust bearing + top/bottom hub bushings (§5.5) — **STRUCTURAL SIGN-OFF REQUIRED** |
-| Quantity | 1 post (carries the full bay + housing + drum swing cantilever, ~3.6 kN·m, SF ~3.7 in S355) |
+| Type | Vertical **Ø89 pivot post (3.500in OD × 0.750in wall tube)** (shared with the film plane's far-left rail ends) on a thrust bearing + top/bottom hub bushings (§5.5) — **STRUCTURAL SIGN-OFF REQUIRED** |
+| Quantity | 1 post (carries the full bay + housing + drum swing cantilever, ~3.6 kN·m, SF ≈ 6 against a 355 MPa yield) |
 | Position | Far-left panel edge |
 | Mounting | Post bolted at floor and roof (§5.5); the swinging frame rotates on the hub (vertical axis ⇒ balanced at any angle, no gravity torque) |
 | Swing | ~<!-- BEGIN fact:panel_swing_deg -->56<!-- END fact:panel_swing_deg -->° inboard to the transport position (locked by the top + bottom wall stays); swings clear of the door plane for personnel/equipment access |
@@ -466,7 +466,7 @@ doors by +<!-- BEGIN fact:swung_door_clearance_mm -->29<!-- END fact:swung_door_
 
 ### 5.5 Pivot-Post Assembly
 
-The whole movable assembly swings on a **fixed Ø89×8 CHS post** (3" NPS Sch-80, S355 —
+The whole movable assembly swings on a **fixed Ø89 post** (3.500in OD × 0.750in wall steel tube —
 shared with the film plane's far-left rail ends), running floor→roof and **bolted at both ends**
 to 170 × 140 × 20mm mount plates. The post axis is only 75mm off the far wall, so the plates are
 rectangular to stay clear of it. The floor plate bolts down with 4× M12 into tapped bosses on the
@@ -474,7 +474,8 @@ rectangular to stay clear of it. The floor plate bolts down with 4× M12 into ta
 to the far wall (§5.2 of the [Walkway Report](walkway-report.md#52-floor-anchoring-sub-plate-strongback)),
 because the container's cross-member stations aren't standardized. The roof plate is bolted to the
 roof rail. The post is a **structural positioning member** carrying the ~3.6 kN·m swing cantilever
-(SF 3.7); the floor-anchor loads are in §2.4.
+(σ ≈ 58 MPa, SF ≈ 6 against a 355 MPa yield); the floor-anchor loads are in §2.4. It is cut to the measured
+floor-to-ceiling height at install (about 2,380mm), since the container roof is not flat.
 
 The **moving hub** rides the post and swings with the frame: a **51118 single-direction
 thrust bearing** at the base carries the ~330 kg vertical load, and **two iglide J journal

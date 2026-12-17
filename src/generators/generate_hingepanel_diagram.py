@@ -339,7 +339,7 @@ def sheet1():
 
     # ── EPDM seal leader ─────────────────────────────────────────────────────
     _leader(ax, PW - S, PH / 2 + 200,
-           PW + 320, PH / 2 + 300,
+           PW + 420, PH / 2 + 300,
            f"{fmt_num(HP_EPDM_W)} × {fmt_mm(HP_EPDM_T)} EPDM GASKET\n(VERTICAL EDGES — the top is a\nstrip brush, the bottom the\npull-out apron; Sheets 3/16)")
 
     # ── Dimension lines ───────────────────────────────────────────────────────
@@ -885,7 +885,7 @@ def sheet3():
     H_DRUM_BOT = H_CAP_BOT + LT_CAP_BOT_T        # drum floor = bottom-cap top face
     H_DRUM_TOP = DRUM_H_LT - LT_CAP_TOP_T        # top-cap underside
     H_BRG_TOP  = DRUM_H_LT                       # top-cap top face
-    assert H_DRUM_TOP - H_DRUM_BOT == LT_DRUM_CLEAR_H
+    assert abs(H_DRUM_TOP - H_DRUM_BOT - LT_DRUM_CLEAR_H) < 1e-6
     H_HANDLE   = LT_DRUM_HANDLE_Z                # interior handle height AFF (hinged-panel report §3)
 
     # ── Data range → figure size ──────────────────────────────────────────────

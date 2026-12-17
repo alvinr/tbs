@@ -701,8 +701,8 @@ LT_SHELL_ARC   = 360 - LT_OPENING_DEG   # 280 — drum shell / rim-angle / rivet
 # (identical parts, lighter than the steel-bottom option). A steel stub shaft
 # can't weld to an Al cap, so BOTH stub shafts are BOLTED via an integral flange (6×M8 CSK).
 # Full Ø discs (the opening is in the cylindrical shell only, not the caps).
-LT_CAP_TOP_T   = 8.0      # top cap: 8mm 6061-T6 aluminum plate
-LT_CAP_BOT_T   = 8.0      # bottom cap: 8mm 6061-T6 aluminum plate (identical to top)
+LT_CAP_TOP_T   = 7.94     # top cap: 5/16in (7.94mm) 6061-T651 aluminum plate stock
+LT_CAP_BOT_T   = 7.94     # bottom cap: 5/16in 6061-T651 aluminum plate (identical to top)
 LT_CAP_OD      = round(2 * (LT_DRUM_OR - LT_DRUM_T)) - 3   # cap nests INSIDE the shell (shell laps over the rim)
 LT_OPERATOR_H  = 1780     # design operator height with shoes (mm)
 # (LT_DRUM_HEIGHT / LT_DRUM_CLEAR_H / LT_OPERATOR_HEADROOM derive from the hub stack — below.)
@@ -837,7 +837,7 @@ LT_AXLE_BEAM_W     = 50.8  # beam width (mm) — 2in stock
 LT_AXLE_BEAM_T     = 3.05  # beam wall (mm) — 0.120in stock
 LT_AXLE_BEAM_SPAN  = DRUM_CAGE_YD_R - DRUM_CAGE_YD_L   # 962 — beam clear span (Yd)
 LT_BRG_PLATE_OD    = 240   # bearing mount-plate OD (mm) — matches the ring/collar OD; carries the ring's Ø200 6×M10 circle across the 50mm beam
-LT_BRG_PLATE_T     = 12    # mount-plate thickness (mm) — steel, welded to the beam; ring/collar bolt into it
+LT_BRG_PLATE_T     = 12.7  # mount-plate thickness (mm) — 1/2in A36 plate stock — steel, welded to the beam; ring/collar bolt into it
 # Drum CAGE Z limits — the INPUTS (2026-12-15). The drum + hub stacks are derived to fit inside them
 # (DRUM_H_LT / LT_DRUM_Z_BOT, below), not the other way round. The drum HANGS from the top SKF 6215
 # (bearing below the top beam); the bottom bearing FLOATS above the bottom beam (radial locate only).
@@ -901,9 +901,9 @@ LT_HOUSING_RIVET_Z_BOT = LT_HOUSING_RING_Z_BOT + LT_HOUSING_RIVET_DZ   # 194.3
 # 6063-T5 Al U-channel caps each, RIVETED through both legs + the 3.18mm shell HDPE. Legs
 # lie flat along the shell faces (base wraps the edge), so the radial proud is only the
 # channel wall (~2mm) — clears the 13mm drum↔housing gap; the compliant wipers deflect past.
-LT_DRUM_CHAN_W        = 10   # U-channel outside width (mm; 6063-T5 Al) — inside slot 6mm (3.18mm HDPE + clearance)
-LT_DRUM_CHAN_LEG      = 15   # leg height (mm) — rivet land on the shell face
-LT_DRUM_CHAN_T        = 2    # channel wall (mm)
+LT_DRUM_CHAN_W        = 12.7 # U-channel outside width (mm) — McMaster 9001K42 6063-T5, 1/2 × 1/2 × 1/8in; inside slot 6.35mm (3.18mm HDPE + clearance)
+LT_DRUM_CHAN_LEG      = 12.7 # leg height (mm, 1/2in) — rivet land on the shell face
+LT_DRUM_CHAN_T        = 3.175 # channel wall (mm, 1/8in)
 LT_DRUM_CHAN_N        = 2    # channels total (1 drum opening × 2 edges)
 LT_DRUM_CHAN_RIVET_PITCH = 120  # rivets up the leg (mm) — Ø3.18 SS blind, same family as the rim/housing joints
 

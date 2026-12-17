@@ -2222,13 +2222,13 @@ def sheet11():
            f"6× {fmt_dia(FAN_B_POCKET_D)} × {fmt_mm(FAN_B_POCKET_DEPTH)} DEEP nut pocket\n(exterior face) + Ø7.2 THRU", color=C_OUT, fs=6.0)
     _leader(ax, fcx + FAN_B_ADAPT_SCR_Y, fcy - FAN_B_ADAPT_SCR_Z, BW + 230, fcy - 330,
            f"4× Ø3.6 × 20mm DEEP pilot\n(#10 SS wood screw, adapter plate)", color=C_OUT, fs=6.0)
-    _leader(ax, fcx, fcy + tn_off + 11, fcx + 60, fcy + 290,
+    _leader(ax, fcx - 5, fcy + tn_off, -225, fcy + 290,
            "2× Ø10mm THRU, M8 tee-nut set from\nthe exterior face (duct flange)", color="#8a5a1f", fs=6.0)
     ax.text(fcx, fcy - FAN_B_ADAPT_H / 2 - 12, f"adapter plate {fmt_num(FAN_B_ADAPT_W)} × {fmt_mm(FAN_B_ADAPT_H)} (ref.)", ha="center",
             va="top", fontsize=5.8, color=C_DIM, **FONT, zorder=7)
     # opening located by its lower-left corner; hole patterns by center pitch (witness lines to the features)
-    draw_dim_h(ax, fcx - cw, fcx + cw, fcy + ch - 22, fmt_mm(LOUVRE_CUT_W), offset=8, fs=6.0, font=FONT, above=False)
-    draw_dim_v(ax, fcx - cw + 18, fcy - ch, fcy + ch, fmt_mm(LOUVRE_CUT_H), offset=8, fs=6.0, font=FONT, right=True)
+    draw_dim_h(ax, fcx - cw, fcx + cw, fcy + ch - 25, fmt_mm(LOUVRE_CUT_W), offset=8, fs=6.0, font=FONT, above=False)
+    draw_dim_v(ax, fcx - cw + 25, fcy - ch, fcy + ch, fmt_mm(LOUVRE_CUT_H), offset=8, fs=6.0, font=FONT, right=True)
     yt = fcy + FAN_B_ADAPT_H / 2 + 20
     draw_dim_h(ax, fcx - LOUVRE_STUD_PX / 2, fcx + LOUVRE_STUD_PX / 2, yt, f"{fmt_stock(LOUVRE_STUD_PX)} (pockets)", offset=8, fs=6.0, font=FONT)
     draw_dim_h(ax, fcx - FAN_B_ADAPT_SCR_Y, fcx + FAN_B_ADAPT_SCR_Y, yt + 40, f"{2 * FAN_B_ADAPT_SCR_Y}mm (pilots)", offset=8, fs=6.0, font=FONT)
@@ -2237,10 +2237,10 @@ def sheet11():
     for x in (fcx - FAN_B_ADAPT_SCR_Y, fcx + FAN_B_ADAPT_SCR_Y):
         ax.plot([x, x], [fcy + FAN_B_ADAPT_SCR_Z, yt + 40], **WL)
     xr = fcx + FAN_B_ADAPT_W / 2 + 25
-    draw_dim_v(ax, xr, fcy - LOUVRE_STUD_PZ / 2, fcy + LOUVRE_STUD_PZ / 2, f"{fmt_mm(LOUVRE_STUD_PZ)} (pockets, mid pair on CL)", offset=8, fs=6.0, font=FONT, right=True)
+    draw_dim_v(ax, xr - 10, fcy - LOUVRE_STUD_PZ / 2, fcy + LOUVRE_STUD_PZ / 2, f"{fmt_mm(LOUVRE_STUD_PZ)} (pockets, mid pair on CL)", offset=8, fs=6.0, font=FONT, right=True)
     draw_dim_v(ax, xr + 45, fcy - FAN_B_ADAPT_SCR_Z, fcy + FAN_B_ADAPT_SCR_Z, f"{2 * FAN_B_ADAPT_SCR_Z}mm (pilots)", offset=8, fs=6.0, font=FONT, right=True)
     xl = fcx - FAN_B_ADAPT_W / 2 - 25
-    draw_dim_v(ax, xl, fcy - tn_off, fcy + tn_off, f"{fmt_mm(2 * tn_off)} (tee-nuts, on CL)", offset=8, fs=6.0, font=FONT, right=False)
+    draw_dim_v(ax, xl + 10, fcy - tn_off, fcy + tn_off, f"{fmt_mm(2 * tn_off)} (tee-nuts, on CL)", offset=8, fs=6.0, font=FONT, right=False)
     for y in (fcy - tn_off, fcy + tn_off):
         ax.plot([xl, fcx], [y, y], **WL)
     for y in (fcy - LOUVRE_STUD_PZ / 2, fcy + LOUVRE_STUD_PZ / 2):
@@ -2264,12 +2264,12 @@ def sheet11():
         "• 3 ply pieces: this swinging fan-mount panel + a fixed side part (pinhole side) + the fold-down apron → Plywood Cut Sheets.",
         "• Fan CENTERED; fan/duct → Ventilation Sheet 3; ply→frame tee-nut → Sheet 13.",
         f"• Viewed from the EXTERIOR face; louvre on a {fmt_mm(FAN_B_ADAPT_T)} adapter plate → Ventilation Sheet 3.",
-    ], -340, -150, spacing=64, fs=6.4, title_fs=7.0, width=1420, wrap=96,
+    ], -320, -150, spacing=24, fs=6.4, title_fs=7.0, width=1250, wrap=96,
        color=C_OUT, title_color=C_OUT, border_color=C_DIM, font=FONT)
 
     title_block(ax, f"SHEET 11 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
-                subtitle="FAN-B SWINGING MOUNT PANEL — FABRICATION (louvre opening, pockets, tee-nuts + frame-tab holes)",
+                subtitle="FAN-B SWINGING MOUNT PANEL — FABRICATION\nlouvre opening, pockets, tee-nuts + frame-tab holes",
                 scale_note="DRAWN TO SCALE · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet11.png"), dpi=DIAGRAM_DPI,

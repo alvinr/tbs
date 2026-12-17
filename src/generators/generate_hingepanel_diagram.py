@@ -1780,7 +1780,7 @@ def sheet7():
     fig, ax = plt.subplots(figsize=(17, 9))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(0, 340)
+    ax.set_xlim(-45, 382)
     ax.set_ylim(-40, 205)
 
     # ═══ DETAIL A — cap → frame + housing-skin join (plain cap, riveted to the frame) ══════════

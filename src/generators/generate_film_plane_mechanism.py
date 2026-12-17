@@ -2073,7 +2073,7 @@ def sheet_e8():
     axBb = fig.add_axes([0.52, 0.395, 0.46, 0.27])
     _pz1 = FLOOR_PLATE_T + PIVOT_PLATE_T
     _sec(axBb, -45, 385, botf_bot, "BL", FLOOR_PLATE_T, _pz1, "floor mount plate", 0, "FLOOR", _pz1, botf_bot - 5)
-    fig.text(0.75, 0.668, "⋮   Ø89 pivot post continuous  floor → ceiling   ⋮", fontsize=6, ha="center", color=DIM, **FONT)
+    fig.text(0.75, 0.668, "┆   Ø89 pivot post continuous  floor → ceiling   ┆", fontsize=6, ha="center", color=DIM, **FONT)
     fig.text(0.75, 0.965, "VIEW B — SECTION (broken; looking along the rail axis)", fontsize=7, ha="center", fontweight="bold", color=ANNO, **FONT)
 
     # ── VIEW C — VERTICAL SECTION (X–Z through the bolt plane): bolt ↔ rail ↔ post clearance ──

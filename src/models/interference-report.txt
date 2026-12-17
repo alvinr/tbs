@@ -38,10 +38,7 @@ unsupported spans (>500mm)=0 new, 2 allowlisted
   [span-allowlisted] DV-01 recycle -> IBC-3 top cap (tote side)         530mm free from (4761,643,1108)
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
-grip-bolt orientation/grip flags: 37  (3 OPEN, 34 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
-  EDGE      Flange Self-Drilling Screw               axis Z  D5  edge 6.0mm < 7mm  in Pole Mount Flange (igus GFSM  [OPEN]
-  FLOATING  Cheek Through-Bolt Nyloc M5 L            axis X   pierces no structural member @ (305,1205,60)  [OPEN]
-  FLOATING  Cheek Through-Bolt Nyloc M5 R            axis X   pierces no structural member @ (4603,1205,60)  [OPEN]
+grip-bolt orientation/grip flags: 37  (0 OPEN, 37 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
   EDGE      FP combined beam TEK screw (near)        axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
   EDGE      FP combined beam TEK screw (far)         axis X  D6  edge 3.7mm < 9mm  in RWk Long beam X4523 lower     [OK] TEK self-driller (half-lap hold-down) into the beam flange — thread-former, no 1.5·D edge rule
   EDGE      Cheek Through-Bolt M5 R                  axis Yd D5  edge 4.0mm < 7mm  in Crush Tube R                  [OK] the spray-bar cheek through-bolt runs INSIDE its crush tube (a sleeve between the beam walls), not through a plate edge
@@ -50,6 +47,7 @@ grip-bolt orientation/grip flags: 37  (3 OPEN, 34 sanctioned)  (EDGE = hole < 1.
   EDGE      Cheek Wing Bolt M5 R                     axis Z  D5  edge 4.0mm < 8mm  in Cheek Wing Nyloc M5 R         [OK] the bolt threads through its own nyloc nut — the nut is not a member plate
   EDGE      Fan B (intake) fan screw M4              axis X  D4  edge 5.0mm < 6mm  in Fan B (intake) fan frame rig  [OK] the fan's own Ø4.3 holes sit 5mm from its frame edge (datasheet 172 vs 162mm pattern) — the manufacturer's hole, not a drilled joint
   EDGE      Foot→plate bolt M12                      axis X  D12  edge 6.0mm < 18mm  in Foot plate                    [OK] short vertical anchor bolt — AABB axis/edge artifact; nominal edge = 25mm ≥ 1.5·D both ways ((IBC_FOOT_PLATE−PCD)/2 in X, IBC_FOOT_BOLT_EDGE in Yd)
+  EDGE      Flange Self-Drilling Screw               axis Z  D5  edge 6.0mm < 7mm  in Pole Mount Flange (igus GFSM  [OK] the igus GFSM-10's own Ø5.3 holes on its 26mm pattern in the 38mm flange (eng-specs datasheet: m 26, h 38, N 5.3) — the maker's hole, not a drilled joint; the #10 self-driller grips the beam top wall
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer BR             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
   EDGE      Rod end bolt 1/2-13 x 2-1/2 (on the tilt axis X  D13  edge 6.5mm < 19mm  in Rod end spacer TL             [OK] film-plane rod-end bolt passes through its boot spacer — a round sleeve on the bolt, not a plate; no edge-distance rule
@@ -74,5 +72,7 @@ grip-bolt orientation/grip flags: 37  (3 OPEN, 34 sanctioned)  (EDGE = hole < 1.
   FLOATING  Cage floor rivet                         axis Yd  pierces no structural member @ (-850,708,137)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Near wall cage rivet                     axis Z   pierces no structural member @ (-865,697,200)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Far wall cage rivet                      axis Z   pierces no structural member @ (-865,1671,200)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
+  FLOATING  Cheek Through-Bolt Nyloc M5 L            axis X   pierces no structural member @ (305,1205,60)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
+  FLOATING  Cheek Through-Bolt Nyloc M5 R            axis X   pierces no structural member @ (4603,1205,60)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
   PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 48mm past the grip @ (4663,-19,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design
   PROJECT   Fan B (intake) flange bolt M8            axis X   shank 37mm past the grip @ (24,416,585)  [OK] Fan-B duct flange M8 threads into the captive tee-nut through the 40mm ply band (band not in the structural solid set)

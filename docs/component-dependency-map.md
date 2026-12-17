@@ -400,9 +400,9 @@ Right: cantilever rectangle — a closed 2×1×0.120in steel frame (2 long beams
 where the long beams cross), on wall cleats at the left corners and combined corner plates (shared with
 the bottom film rail BR) at the right corners. No floor contact, no roof penetrations — clears IBC stack entirely.
 
-Left: removable lift-out, 25mm grating resting on butt joints (no brackets —
-panel conflict, must remove before the panel swings to transport). No floor contact on
-any section. 4 removable sections.*
+Left: lift-out 25mm grating on 5 fixed floor-leg cantilever brackets (no wall brackets —
+panel conflict); the grate lifts out before the panel swings to transport, the brackets stay
+bolted to the floor outside the tray. 4 removable sections.*
 
 *Reports: [Walkway](walkway-report.md) §3/§4/§5/§8 (near/far wall-cantilevered, right cantilever rectangle, left removable lift-out, grating spec).*
 

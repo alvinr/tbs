@@ -2577,7 +2577,7 @@ def sheet14():
 # SHEET 15  —  Bottom Clearance Cross-Section (Yd–Z), walkway grate lifted out.
 #   The HARD-LIMIT envelope for the swinging panel's bottom edge in transport: it must
 #   clear the BARE wall-cantilever bracket legs (Z180 std / Z200 widened) at the near+far
-#   side walls AND the left lift-out floor-leg cantilever posts (top Z115). Derived rule:
+#   side walls AND the left walkway's fixed floor-leg cantilever posts (top Z115). Derived rule:
 #   15mm clearance over the tallest obstacle at each Yd → center bottom Z130, stepped side
 #   bottoms Z195. Reconciles the 2D set with the stepped-frame bottom seen in the 3D model.
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -2638,14 +2638,14 @@ def sheet15():
            f"NEAR side-wall bracket\n(fixed): leg Z{WALL_LEG},\narm Z{round(ARM_BOT)}–{ARM_TOP}", color=C_OUT, fs=6.2)
     _leader(ax, WID - 22, WALL_LEG, WID - 230, 400, "FAR side-wall bracket\n(fixed, mirror)", color=C_OUT, fs=6.2)
 
-    # ── left lift-out FLOOR-LEG cantilever posts (Yd 250..2110) — remain when the grate lifts out ──
+    # ── left walkway FLOOR-LEG cantilever posts (Yd 250..2110) — fixed; only the grate lifts out ──
     for yd in LEFT_WK_CANT_LEG_YDS:
         pw = LEFT_WK_CANT_POST_W
         ax.add_patch(Rectangle((yd - pw / 2, 0), pw, ARM_BOT, fc=C_STEEL, ec=C_OUT, lw=0.9, zorder=3))
         ax.add_patch(Rectangle((yd - pw / 2 - 8, 0), pw + 16, 8, fc=C_STEEL, ec=C_OUT, lw=0.7, zorder=3))     # foot plate
         ax.add_patch(Rectangle((yd - pw / 2, ARM_BOT), pw, ARM_TOP - ARM_BOT, fc=C_STEEL, ec=C_OUT, lw=0.7, zorder=3))
     _leader(ax, 1180, ARM_TOP, 1180, -100,
-           f"LEFT lift-out FLOOR-LEG cantilevers (×{len(LEFT_WK_CANT_LEG_YDS)} @ Yd {'/'.join(str(y) for y in LEFT_WK_CANT_LEG_YDS)})\nposts REMAIN when the grate lifts out — top Z{ARM_TOP}", color=C_OUT, fs=6.4)
+           f"LEFT walkway FLOOR-LEG cantilevers — FIXED, bolted down (×{len(LEFT_WK_CANT_LEG_YDS)} @ Yd {'/'.join(str(y) for y in LEFT_WK_CANT_LEG_YDS)})\nonly the grate lifts out; the posts stay — top Z{ARM_TOP}", color=C_OUT, fs=6.4)
 
     # ── walkway grate — LIFTED OUT (ghost dashed at Z115..140) ──
     ax.add_patch(Rectangle((0, ARM_TOP), WID, WALKWAY_GRATE_T, fc="#EEEEEE", ec=C_DIM,

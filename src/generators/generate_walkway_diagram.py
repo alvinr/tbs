@@ -476,7 +476,7 @@ def sheet1():
         f"3. Near/far: wall-cantilevered brackets ({fmt_mm(WALKWAY_BRACKET_T)} plate) at {fmt_mm(WALKWAY_BRACKET_SPACING)} centers from the X={LXR} butt joint;"
         f" the near door-end band lifts out with the left walkway for the panel swing.",
         f"4. Right: CANTILEVER RECTANGLE \u2014 closed 2\u00d71in-tube frame on 2 arms off the IBC uprights + combined corner plates.",
-        f"5. Left: REMOVABLE LIFT-OUT \u2014 5 FLOOR-LEG CANTILEVER brackets on the floor (X{LEFT_WK_CANT_LEG_X}, outside tray),",
+        f"5. Left: LIFT-OUT GRATE on 5 FIXED FLOOR-LEG CANTILEVER brackets bolted to the floor (X{LEFT_WK_CANT_LEG_X}, outside tray),",
         f"   arms reach the grate inner edge (X={LXR}); 3 extend to X{LEFT_WK_CANT_WIDE_REACH} on the drum-exit punch-out. See sheets 5/6.",
         f"6. ZERO tray contact \u2014 all supports outside or above tray. Open area: {PROC_OPEN_AREA:.1f} m\u00b2.",
         f"7. {n_brackets_total} wall brackets (near + far): {n_brackets_total - len(_wide_brkt)} standard + {len(_wide_brkt)} widened.",
@@ -901,7 +901,7 @@ def sheet2():
          "   arms.",
         f"8. Right walkway: CANTILEVER RECTANGLE off the",
         f"   IBC frame + combined corner plates. See Sheet 3.",
-        f"9. Left walkway: REMOVABLE LIFT-OUT on 5",
+        f"9. Left walkway: LIFT-OUT GRATE on 5 fixed",
         f"   floor-leg cantilever brackets. See Sheets 5/6.",
         f"10. Drilled plate face + bolt pattern: Sheet 11.",
     ]
@@ -1370,7 +1370,7 @@ def sheet4():
     notes_x = (20)
     notes_top = (-50)
     notes = [
-        "LEFT WALKWAY \u2014 REMOVABLE LIFT-OUT:",
+        "LEFT WALKWAY \u2014 LIFT-OUT GRATE:",
         f"1. NO wall brackets \u2014 panel occupies end wall.",
         f"2. Inner edge (X={LEFT_WK_R}): carried by FLOOR-LEG CANTILEVER arms (5 brackets; 3 extend to X{LEFT_WK_CANT_WIDE_REACH} on the punch-out). See sheets 5/6.",
         f"3. Brackets bolted to BARE FLOOR outboard of the tray (X<{LEFT_WK_L}) \u2014 zero tray/wall contact.",

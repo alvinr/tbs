@@ -1846,12 +1846,12 @@ PRINTS_LQG_MONTH_W1      = math.ceil(1000 / WASH1_TO_WASTE_L)                   
 #       2 long beams + 2 end beams, picked up at mid-span by 2 arms off the IBC
 #       corridor uprights; wall cleats + combined corner plates at the corners.
 #       Zero tray contact.
-#   Left walkway (cargo door end):  REMOVABLE LIFT-OUT — no wall brackets.
+#   Left walkway (cargo door end):  LIFT-OUT GRATE — no wall brackets.
 #       Panel (hinged door) occupies the end wall at X=0 and SWINGS ~56° about
-#       the pivot for transport.  Left walkway must be removed before the swing.
+#       the pivot for transport.  The left walkway grate must be lifted out before the swing.
 #       Left corners use butt joints (no miter) so near/far walkways start at
 #       X=580 — clear of the door-end panel swing sweep.
-#       Only the left walkway (X=280–580) needs removal for transport.
+#       Only the left walkway grate (X=280–580) is removed for transport; its floor-leg brackets stay.
 #       Carried on 5 floor-standing CANTILEVER brackets (LEFT_WK_CANT_* block below):
 #       posts on the bare container floor just outboard of the tray L edge, each arm
 #       cantilevering 300mm over the tray to the grate inner edge (580); the drum-exit
@@ -1970,7 +1970,7 @@ WALKWAY_LEFT_WIDE_YD_R = 1560   # punch-out Yd end
 # floor-level spray bar (possible only after the +50 walkway raise lifted the grate). Standard
 # brackets carry the grate inner edge (X=580); brackets on the drum-exit punch-out (Yd 800-1560)
 # get EXTENDED arms to X=880 (WIDE_REACH) so the widened section is supported, not cantilevered. Zero tray
-# contact; grate + brackets lift out for transport. Validated in the cantilever-study exploration (retired 2026-06-07).
+# contact; only the grate lifts out for transport — the brackets stay bolted down. Validated in the cantilever-study exploration (retired 2026-06-07).
 LEFT_WK_CANT_LEG_X    = WALKWAY_LEFT_X - 30           # leg centreline (bare floor, just outboard of the tray L edge = WALKWAY_LEFT_X)
 LEFT_WK_CANT_LEG_YDS  = (250, 800, 1180, 1560, 2110)  # 5 brackets; 3 land on the punch-out (800/1180/1560)
 LEFT_WK_CANT_POST     = 50.8  # post section (mm) — 2×2×0.120in steel SHS (#26 — 50mm nominal isn't stock, 2in is)
@@ -2742,7 +2742,7 @@ if __name__ == "__main__":
     print(f"  Tray sump:      X={PROC_TRAY_DRAIN_X}  Yd={PROC_TRAY_DRAIN_YD}")
     print(f"  Walkway:        std={WALKWAY_W}mm  wide={WALKWAY_NEAR_WIDE_W}mm (X={WALKWAY_NEAR_WIDE_X_L}–{WALKWAY_NEAR_WIDE_X_R})")
     print(f"  Right walkway:  CANTILEVER RECTANGLE  (40×40 SHS frame + 2 IBC-upright arms + combined corner plates)")
-    print(f"  Left walkway:   REMOVABLE LIFT-OUT  span={WALKWAY_LEFT_SPAN}mm  ({len(LEFT_WK_CANT_LEG_YDS)} floor-leg cantilevers)")
+    print(f"  Left walkway:   LIFT-OUT GRATE  span={WALKWAY_LEFT_SPAN}mm  ({len(LEFT_WK_CANT_LEG_YDS)} floor-leg cantilevers)")
     print(f"  Walkway open:   X={PROC_OPEN_X_L}–{PROC_OPEN_X_R}  Yd={PROC_OPEN_YD_N}–{PROC_OPEN_YD_F}  area={PROC_OPEN_AREA:.2f} m²")
     print(f"  Evap cooler:    EXTERNAL — duct Ø{EVAP_DUCT_D}mm at X={EVAP_DUCT_X} Z={EVAP_DUCT_Z}")
     print(f"  EP:             X={EP_X}–{EP_X+EP_W}  Z={EP_H_LO}–{EP_H_HI} [rev7: raised]")

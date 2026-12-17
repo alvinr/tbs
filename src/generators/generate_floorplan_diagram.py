@@ -488,9 +488,9 @@ def floor_plan():
     LW_MID_Y = (NY + FYO) / 2
     LW_NOTE_X = -PAD_L + 120
     leader(ax, LXR, LW_MID_Y, LW_NOTE_X + 400, LW_MID_Y + 200,
-           f"LEFT WALKWAY — REMOVABLE LIFT-OUT\n"
+           f"LEFT WALKWAY — LIFT-OUT GRATE\n"
            f"X={WALKWAY_LEFT_X}–{fmt_mm(LXR)}\n"
-           "Remove for transport (panel+drum swing 56°)",
+           "Lift the grate for transport (panel+drum swing 56°);\nthe floor-leg brackets stay",
            fs=6.0, color="#204820", ha="right", va="bottom", arrow_style="->", lw=1.0,
            zorder=14, font={**FONT, "fontweight": "bold"},
            bbox=dict(boxstyle="round,pad=0.3", fc="#F0FFF0", ec="#408040", lw=0.9))

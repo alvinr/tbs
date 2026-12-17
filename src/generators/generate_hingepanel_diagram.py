@@ -270,7 +270,7 @@ def sheet1():
     ax.add_patch(Rectangle((PIVOT_YD - PIVOT_R, 0), PIVOT_POST_OD, PH,
                             fc="none", ec="#5A5AA0", lw=1.4, ls=(0, (5, 3)), zorder=12))
     _leader(ax, PIVOT_YD + PIVOT_R, PH * 0.75, PW + 375, PH * 0.8,
-           f"PIVOT POST\n{fmt_dia(PIVOT_POST_OD)} CHS\n(vertical swing axis)",
+           f"PIVOT POST\n{fmt_in(PIVOT_POST_OD)} OD ({fmt_dia(PIVOT_POST_OD)}) tube\n(vertical swing axis)",
            color="#5A5AA0", fs=6, font=FONT_B)
     # swing direction arc on the near (left) side
     arr_y = -150
@@ -2137,7 +2137,7 @@ def sheet10():
            f"3× HINGE BRACKET {fmt_mm(HP_HINGE_BRKT_H)} tall\n(hub → stile) — Sheet 14", color=C_OUT, font=FONT_B)
     draw_dim_v(ax, cx - 180, 0, HGT, f"{fmt_mm(HGT)} floor→roof", offset=16, fs=6.6, font=FONT)
     # diameters (dim_h) + component lengths (dim_v) on the pivot post
-    draw_dim_h(ax, cx - R, cx + R, HGT + 60, f"{fmt_dia(PIVOT_POST_OD)} CHS post", offset=14, fs=6.4, font=FONT)
+    draw_dim_h(ax, cx - R, cx + R, HGT + 60, f"{fmt_in(PIVOT_POST_OD)} OD ({fmt_dia(PIVOT_POST_OD)}) post", offset=14, fs=6.4, font=FONT)
     draw_dim_h(ax, cx - PIVOT_HUB_OD / 2, cx + PIVOT_HUB_OD / 2, 1000, f"{fmt_dia(PIVOT_HUB_OD)} hub tube", offset=14, fs=6.2, font=FONT)  # plate size is dimensioned on Sheet 18
     draw_dim_v(ax, cx + 300, PIVOT_HUB_Z[0], PIVOT_HUB_Z[1], f"{fmt_mm(PIVOT_HUB_Z[1] - PIVOT_HUB_Z[0])} hub tube", offset=16, fs=6.2, font=FONT, right=True)
     _bc = [z + BUSH_H / 2 for z in PIVOT_BUSH_Z]
@@ -2518,7 +2518,7 @@ def sheet14():
         ax.add_patch(Rectangle((cx + RH, z), HP_HINGE_BRKT_L, HP_HINGE_BRKT_H, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=5))   # hinge bracket (welded hub↔stile)
         for jz in (z, z + HP_HINGE_BRKT_H):                                                                        # weld ticks at the stile
             ax.add_patch(Polygon([(cx + SX, jz), (cx + SX - 8, jz), (cx + SX, jz + (6 if jz == z else -6))], closed=True, fc=C_OUT, ec="none", zorder=7))
-    _leader(ax, cx - (RH + RP) / 2, 1400, cx - 275, 1500, f"MOVING HUB TUBE ({fmt_dia(PIVOT_HUB_OD)})\nrides the fixed {fmt_dia(PIVOT_POST_OD)} post\n(Sheet 10)", color=C_OUT, fs=6.5)
+    _leader(ax, cx - (RH + RP) / 2, 1400, cx - 275, 1500, f"MOVING HUB TUBE ({fmt_dia(PIVOT_HUB_OD)})\nrides the fixed {fmt_in(PIVOT_POST_OD)} ({fmt_dia(PIVOT_POST_OD)}) post\n(Sheet 10)", color=C_OUT, fs=6.5)
     _leader(ax, cx + RH + HP_HINGE_BRKT_L / 2, HP_HINGE_BRKT_ZS[0], cx - 250, 500, "3× HINGE BRACKET\nwelded to hub + stile", color=C_OUT, font=FONT_B, fs=6.5)
     _leader(ax, cx + SX + HP_STILE_W, 2000, cx + 550, 2200, "LEAF PIVOT-EDGE STILE\n(2×2 RHS — TRAVELS with\nthe leaf)", color=C_OUT, font=FONT_B, fs=6.5)
     ax.text(cx + 40, HGT + 130, "ELEVATION — 3 brackets up the hub", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)
@@ -2548,7 +2548,7 @@ def sheet14():
     for wy, sgn in ((-HP_STILE_W, 1), (0, -1)):                                                         # fillet welds bracket→stile
         ax.add_patch(Polygon([d(SX, wy), d(SX, wy + sgn * 4), d(SX - 4, wy)], closed=True, fc=C_OUT, ec="none", zorder=7))
     _leader(ax, *d(-RH * 0.7, RH * 0.7), ox + 10, oy + 78 * s, f"moving hub tube {fmt_dia(PIVOT_HUB_OD)}\n(welded to the bracket's\nsaddle-cut end)", color=C_OUT, fs=6.5)
-    _leader(ax, *d(0, -RP * 0.5), ox - 120, oy - 75 * s, f"FIXED post {fmt_dia(PIVOT_POST_OD)}", color=C_OUT, fs=6.5)
+    _leader(ax, *d(0, -RP * 0.5), ox - 120, oy - 75 * s, f"FIXED post {fmt_in(PIVOT_POST_OD)} ({fmt_dia(PIVOT_POST_OD)})", color=C_OUT, fs=6.5)
     _leader(ax, *d(SX + HP_STILE_W / 2, -HP_STILE_W), ox + 150 * s, oy - 80 * s, "LEAF PIVOT-EDGE STILE\n(2×2 RHS)", color=C_OUT, font=FONT_B, fs=6.5)
     draw_dim_h(ax, d(RH, 0)[0], d(SX, 0)[0], oy + 18 * s, f"{fmt_mm(HP_HINGE_BRKT_L)} on the pivot line", offset=24, fs=5.8, font=FONT)
     draw_dim_h(ax, d(0, 0)[0], d(SX, 0)[0], oy + 36 * s, f"{fmt_mm(SX)}", offset=24, fs=5.8, font=FONT)
@@ -3093,7 +3093,7 @@ def sheet18():
                                LT_STAY_RING_W, LT_STAY_RING_H, LT_STAY_RING_WLL_KN, LT_STAY_RING_YD,
                                LT_STAY_BOLT_L, LT_STAY_SLEEVE_OD, LT_STAY_SLEEVE_ID, WALL_SLEEVE_L,
                                LT_STAY_EYE_T, LT_STAY_EYE_W, LT_STAY_EYE_HOLE, LT_STAY_EYE_PIN,
-                               LT_STAY_EYE_TIP, LT_STAY_EYE_L, LT_STAY_EYE_WELD)
+                               LT_STAY_EYE_TIP, LT_STAY_EYE_L, LT_STAY_EYE_WELD, LT_FRAME_T)
     fig, ax = plt.subplots(figsize=(18, 11))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
@@ -3134,7 +3134,7 @@ def sheet18():
         ax.plot([ax0 + bdx, ax0 + hw + 22], [ay0 + ddy, ay0 + ddy], **wit)
     _leader(ax, ax0 + bdx + 5, ay0 + bdy + 5, ax0 + hw + 72, ay0 + hd - 22, f"4× {fmt_dia(PIVOT_PLATE_HOLE_D)} THRU (M{PIVOT_PLATE_BOLT_D})", color=C_OUT, fs=6.2, ha="left")
     _leader(ax, ax0 + PIVOT_POST_OD / 2, ay0 - 12, ax0 + hw + 45, ay0 - 20,
-           f"{fmt_dia(PIVOT_POST_OD)} post, centered —\nfillet-welded all round", color=C_OUT, fs=6.2, ha="left")
+           f"{fmt_in(PIVOT_POST_OD)} OD ({fmt_dia(PIVOT_POST_OD)}) post, centered —\nfillet-welded all round", color=C_OUT, fs=6.2, ha="left")
     _leader(ax, ax0 + hw, ay0 + hd + FLOOR_SUBPLATE_WALL_GAP / 2, ax0 + hw + 60, ay0 + hd + 30,
            f"{fmt_mm(FLOOR_SUBPLATE_WALL_GAP)} to the wall", color=C_OUT, fs=6.2, ha="left")
 
@@ -3151,12 +3151,12 @@ def sheet18():
     for sx in (cxr - rw / 2, cxr + rw / 2 - rr):
         ax.add_patch(Rectangle((sx, czr - rh), rr, rh - rbw / 2, **ln))                                         # ring legs
     ax.plot([cxr, cxr], [czr - rh - 10, czr + rbw / 2 + 10], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
-    draw_dim_h(ax, cxr - rb / 2, cxr + rb / 2, bz0 + BRACE_RHS + 10, fmt_mm(rb), fs=6.0, offset=6, font=FONT)
-    draw_dim_h(ax, cxr - rw / 2, cxr + rw / 2, czr - rh - 16, fmt_mm(rw), fs=6.0, offset=6, above=False, font=FONT)
-    draw_dim_v(ax, cxr + rw / 2 + 12, czr - rh, czr, fmt_mm(rh), fs=6.0, offset=6, right=True, font=FONT)
-    draw_dim_v(ax, bx0 - 10, bz0, bz0 + BRACE_RHS, fmt_mm(BRACE_RHS), fs=6.0, offset=6, right=False, font=FONT)
-    _leader(ax, cxr + rb / 2 - 2, czr + rbw / 2 - 2, cxr + rw / 2 + 30, czr + 6, "3mm fillet all round the base\n(= the wall; base along the beam)", color=C_OUT, fs=6.0, ha="left")
-    _leader(ax, cxr - rw / 2 + rr / 2, czr - rh / 2, bx0 + 6, czr - rh - 44, f"{fmt_dia(rr)} rod ring — gravity folds it flat down;\nthe hook end pulls it out along the stay", color=C_OUT, fs=6.0, ha="left")
+    draw_dim_h(ax, cxr - rb / 2, cxr + rb / 2, bz0 + BRACE_RHS + 10, fmt_stock(rb), fs=6.0, offset=6, font=FONT)
+    draw_dim_h(ax, cxr - rw / 2, cxr + rw / 2, czr - rh - 16, fmt_stock(rw), fs=6.0, offset=6, above=False, font=FONT, lbl_bg=True)
+    draw_dim_v(ax, cxr + rw / 2 + 12, czr - rh, czr, fmt_stock(rh), fs=6.0, offset=6, right=True, font=FONT, lbl_bg=True)
+    draw_dim_v(ax, bx0 - 10, bz0, bz0 + BRACE_RHS, fmt_stock(BRACE_RHS), fs=6.0, offset=6, right=False, font=FONT)
+    _leader(ax, cxr + rb / 2 - 2, czr + rbw / 2 - 2, cxr + rw / 2 + 62, czr + 6, "3mm fillet all round the base\n(= the wall; base along the beam)", color=C_OUT, fs=6.0, ha="left")
+    _leader(ax, cxr - rw / 2, czr - rh + 14, bx0 + 6, czr - rh - 58, f"{fmt_in(rr)} ({fmt_dia(rr)}) rod ring — gravity folds it flat down;\nthe hook end pulls it out along the stay", color=C_OUT, fs=6.0, ha="left", relpos=(0, 1))
     # section (X–Z): beam + base on the exterior face, ring pulled out horizontally toward the stay (transport)
     sx0, sz0 = bx0 + 90, -95
     ax.text(sx0 + 40, sz0 + BRACE_RHS + 18, "SECTION (transport: ring pulled out)", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
@@ -3165,7 +3165,7 @@ def sheet18():
     ax.add_patch(Rectangle((sx0 - rr, sz0 + BRACE_RHS / 2 - rbw / 2), rr, rbw, **ln))                           # base on the face
     ax.add_patch(Rectangle((sx0 - rh, sz0 + BRACE_RHS / 2 - rr / 2), rh - rr, rr, fc="none", ec=C_OUT, lw=1.0, ls=(0, (4, 2)), zorder=6))   # ring, pulled out
     ax.text(sx0 - rh / 2, sz0 + BRACE_RHS / 2 + 10, "← hook + stay", ha="center", va="bottom", fontsize=5.8, color=C_DIM, **FONT)
-    ax.text(sx0 + BRACE_RHS / 2, sz0 - 10, "near bay beam\n2×2×0.120 RHS", ha="center", va="top", fontsize=5.8, color=C_DIM, **FONT)
+    ax.text(sx0 + BRACE_RHS / 2, sz0 - 10, "near bay beam RHS\n" + fmt_tube(BRACE_RHS, BRACE_RHS, LT_FRAME_T).replace(" (", "\n("), ha="center", va="top", fontsize=5.8, color=C_DIM, **FONT)
 
     # ═══ DETAIL C — near-wall anchor plate (front view + edge view) ═══
     hp, bo, br = LT_STAY_PLATE_HW, LT_STAY_BOLT_OFF, LT_STAY_BOLT_D / 2
@@ -3249,8 +3249,8 @@ def sheet18():
         "PLATE NOTES:",
         "1. Material A36 mild steel (Detail D: 304 stainless); break all edges; prime + matte-black paint after welding.",
         f"2. Detail A: post fillet-welded all round, centered on the plate; 4× M12 Gr.8.8 down into the tapped bosses on the left floor-anchor sub-plate (Walkway Report §5.2). The post axis is {fmt_mm(C_WID - PIVOT_YD)} off the far wall, so the plate is rectangular. The roof mount plate (Sheet 10) bolts to the roof rail.",
-        f"3. Detail B: McMaster 3028T31 weld-on D-ring (2in × 15/16in base, {fmt_dia(LT_STAY_RING_ROD)} rod, WLL {LT_STAY_RING_WLL_KN:g} kN), base horizontal along the near bay beam at Yd{fmt_num(LT_STAY_RING_YD)} on its exterior face (HDPE skin cut out around the base), 3mm fillet all round (= the 0.120in wall); the ring folds flat down by gravity and the turnbuckle hook end (3022T875) pulls it out along the stay.",
-        f"4. Detail C: plate pair clamps the near wall with 4× M16×{LT_STAY_BOLT_L} Gr.8.8, 225 N·m. Each bolt carries a CRUSH SLEEVE ({fmt_in(LT_STAY_SLEEVE_OD)} OD × {fmt_in((LT_STAY_SLEEVE_OD - LT_STAY_SLEEVE_ID) / 2)} wall DOM, L≈{fmt_mm(WALL_SLEEVE_L)}, cut to the measured corrugation hollow) so the preload cannot fold the single wall sheet. The stay eye (Detail D) welds to the inside plate at its center.",
+        f"3. Detail B: McMaster 3028T31 weld-on D-ring (2in × 15/16in base, {fmt_in(LT_STAY_RING_ROD)} rod, WLL {LT_STAY_RING_WLL_KN:g} kN), base horizontal along the near bay beam at Yd{fmt_num(LT_STAY_RING_YD)} on its exterior face (HDPE skin cut out around the base), 3mm fillet all round (= the 0.120in wall); the ring folds flat down by gravity and the turnbuckle hook end (3022T875) pulls it out along the stay.",
+        f"4. Detail C: plate pair clamps the near wall with 4× M16×{LT_STAY_BOLT_L} Gr.8.8, 225 N·m. Each bolt carries a CRUSH SLEEVE ({fmt_stock(LT_STAY_SLEEVE_OD)} OD × {fmt_stock((LT_STAY_SLEEVE_OD - LT_STAY_SLEEVE_ID) / 2)} wall DOM, L≈{fmt_mm(round(WALL_SLEEVE_L))}, cut to the measured corrugation hollow) so the preload cannot fold the single wall sheet. The stay eye (Detail D) welds to the inside plate at its center.",
         f"5. Detail D: {fmt_stock(LT_STAY_EYE_T)} 304 eye, profiled; {fmt_mm(LT_STAY_EYE_WELD)} fillet all round its root onto the inside plate center (ER309L, 304 to A36), standing HORIZONTAL so the 5/8in jaw pin is vertical and the stay's few-degree plan angle swings free. Two 1/4in spacer washers fill the 0.938in jaw. Checked to AISC 360-16 §D5/§J7 (304 annealed, Fy 205 / Fu 515 MPa): pin bearing 56 kN governs (tension rupture 172 kN, shear rupture 185 kN, root weld 163 kN) — SF 37 with the whole 1.5 kN transport load on one stay (an evenly tensioned pair shares it, 0.74 kN each), and its ASD allowable (28 kN) exceeds the 23 kN turnbuckle rating (hingepanel report §5.2).",
     ], 40, -290, spacing=11, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=1000, wrap=190, border_color=C_DIM, font=FONT)
 

@@ -3023,9 +3023,9 @@ def sheet17():
     _leader(ax, Ax + 180, 85, Ax + 190, 134, "near-wall anchor\n(Sheet 18 Detail C)", color=C_OUT, fs=6)
 
     # ═══ NEAR-WALL ANCHOR — section through the wall (plates: Sheet 18) ═══
-    px, syd = 70, -32
-    ax.text(106, 32, "NEAR-WALL ANCHOR — SECTION on the stay-EYE centerline", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(106, 24, "plate pair sandwiches the wall · the 4× M16 clamp bolts are off this line (Sheet 18 Detail C)", ha="center", fontsize=5.6, color=C_DIM, **FONT)
+    px, syd = 80, -32
+    ax.text(130, 32, "NEAR-WALL ANCHOR — SECTION on the stay-EYE centerline", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(130, 24, "plate pair sandwiches the wall · the 4× M16 clamp bolts are off this line (Sheet 18 Detail C)", ha="center", fontsize=5.6, color=C_DIM, **FONT)
     ax.add_patch(Rectangle((px, syd), 9, 40, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))
     ax.add_patch(Rectangle((px + 9, syd + 6), 8, 28, fc=C_STEEL, ec=C_OUT, lw=0.9, hatch="////", zorder=4))
     ax.add_patch(Rectangle((px + 17, syd), 9, 40, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))
@@ -3045,7 +3045,7 @@ def sheet17():
     def _dz(z):
         return 26 + z * _dsc                 # floor Z0 → y26
     stx, stw = Dx + 50, 60                    # beam stub left x + length (units)
-    ax.plot([stx - 44, stx + stw + 24], [_dz(0), _dz(0)], color=C_OUT, lw=1.3, zorder=3)       # floor line
+    ax.plot([stx, stx + stw + 24], [_dz(0), _dz(0)], color=C_OUT, lw=1.3, zorder=3)       # floor line
     ax.text(stx + stw + 26, _dz(0), "FLOOR (Z0)", fontsize=5.6, color=C_DIM, va="center", ha="left", **FONT)
     _bh = LT_FRAME_RHS * _dsc
     for z, lbl in zip(LT_STAY_Z, ("near bay BOTTOM beam", "near bay TOP beam")):

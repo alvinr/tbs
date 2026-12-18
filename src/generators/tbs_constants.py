@@ -2115,6 +2115,9 @@ assert HP_BOX_BOLT_L >= DOOR_FRAME_DEPTH + HP_BOX_SLEEVE_L + HP_FIXED_BOX_T + HP
 # Transport-stay PANEL end: a weld-on D-ring (McMaster 3028T31, the IBC-frame ibcf-dring) on the exterior (X0) face of each
 # near bay beam, base horizontal along Yd so the ring folds flat down by gravity; the turnbuckle HOOK end takes it.
 LT_STAY_RING_YD     = 300      # ring base CL (Yd) — inboard along the beam so the folded ring clears the fixed left box
+LT_STAY_EP_CLR      = 30       # wall-anchor plate edge → the EP plywood backboard (mm)
+EP_PLY_MARGIN       = 12       # EP plywood backboard overhang past the electrical column each side (mm)
+LT_STAY_ANCHOR_X    = EP_X - EP_PLY_MARGIN - LT_STAY_EP_CLR - LT_STAY_PLATE_HW   # 1712 — wall-anchor plate CL (X from the door-end frame): as far toward the panel's swung hook as the EP backboard allows
 LT_STAY_RING_BASE_L = 50.8     # 2in base (along Yd)
 LT_STAY_RING_BASE_W = 23.8     # 15/16in base width
 LT_STAY_RING_ROD    = 9.525    # 3/8in rod

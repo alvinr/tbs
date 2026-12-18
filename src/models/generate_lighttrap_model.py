@@ -858,8 +858,9 @@ from tbs_constants import (LT_STAY_PLATE_HW as PLATE_HW, LT_STAY_PLATE_T as PLAT
 # clears the electrical panel (EP) on the same pinhole wall — the relocated top stay
 # (hooks on the perimeter stile) would otherwise overlap the EP left edge by a few mm.
 # The panel end is a D-ring + hook, which self-aligns to the resulting plan angle. Shared by stay_rods().
-_EP_BACKING_L = ov.EP_X - 12   # EP plywood BACKING left edge (overhangs the battery column 12mm; = _ply_x0 in generate_electrical_model)
-ANCHOR_X = min(SOCKET[0], _EP_BACKING_L - 30 - PLATE_HW)   # plate right edge ≤ 1787 → 30mm clear of the backing (1817), not just EP_X (1829)
+from tbs_constants import LT_STAY_ANCHOR_X
+ANCHOR_X = min(SOCKET[0], LT_STAY_ANCHOR_X)                # the EP clamp governs (the swung hook X is further toward the panel)
+assert ANCHOR_X == LT_STAY_ANCHOR_X, "wall-anchor X no longer set by the EP clamp — update LT_STAY_ANCHOR_X"
 
 
 def _eye_outline(hx):

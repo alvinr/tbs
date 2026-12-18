@@ -2995,12 +2995,12 @@ def sheet16():
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet17():
     from tbs_constants import (LT_STAY_PLATE_T, LT_STAY_Z, LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_H, LT_STAY_RING_W,
-                               LT_FRAME_RHS)
+                               LT_FRAME_RHS, LT_STAY_ANCHOR_X, LT_STAY_PLATE_HW, LT_STAY_EP_CLR, EP_PLY_MARGIN, EP_X, EP_COL_W)
     fig, ax = plt.subplots(figsize=(13, 9.5))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
     ax.set_xlim(0, 470)
-    ax.set_ylim(-150, 220)
+    ax.set_ylim(-212, 220)
 
     # ═══ DETAIL A — transport-lock general arrangement (one stay, swung pose) ═══
     Ax = 6
@@ -3011,6 +3011,7 @@ def sheet17():
     _leader(ax, Ax + 20, 112, Ax + 6, 152, "near bay beam\n(2×2 RHS, top + bottom)", color=C_OUT, fs=6, ha="left")
     ax.add_patch(Rectangle((Ax + 46, 80), 6, 10, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=5))                # D-ring weld base
     ax.add_patch(Arc((Ax + 52, 85), 52, 22, theta1=-90, theta2=90, color=C_OUT, lw=2.2, zorder=6))        # D-ring pulled out along the stay
+    ax.plot([Ax + 52, Ax + 52], [74, 96], color=C_OUT, lw=2.2, solid_capstyle="round", zorder=6)          # the D's straight bar, held in the weld base
     _leader(ax, Ax + 70, 95, Ax + 70, 162, "weld-on D-ring 3028T31\n(Sheet 18 Detail B)", color=C_OUT, fs=6)
     ax.add_patch(Rectangle((Ax + 94, 81), 20, 8, fc="#9AA0A6", ec=C_OUT, lw=1.0, zorder=6))              # jaw + rod
     ax.add_patch(Rectangle((Ax + 114, 78), 26, 14, fc="#8A8F98", ec=C_OUT, lw=1.1, zorder=7))            # barrel
@@ -3040,7 +3041,7 @@ def sheet17():
     # ═══ DETAIL B — STAY LOCATIONS (near bay beams, exterior elevation · heights from the floor) ═══
     Dx = 250
     ax.text(Dx + 40, 205, "DETAIL B — STAY LOCATIONS", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(Dx + 40, 192, f"exterior face of the near bay beams · D-ring base CL at Yd{fmt_num(LT_STAY_RING_YD)}", ha="center", fontsize=6.3, color=C_DIM, **FONT)
+    ax.text(Dx + 60, 192, f"exterior face of the near bay beams (ring base CL Yd{fmt_num(LT_STAY_RING_YD)})", ha="center", fontsize=6.3, color=C_DIM, **FONT)
     _dsc = 139.0 / PANEL_Z_TOP                # Z(mm) → sheet units
     def _dz(z):
         return 26 + z * _dsc                 # floor Z0 → y26
@@ -3054,6 +3055,30 @@ def sheet17():
         ax.text(stx + stw + 4, _dz(z), lbl, fontsize=5.4, color=C_DIM, va="center", ha="left", **FONT)
         draw_dim_v(ax, stx - 30 + (z > LT_STAY_Z[0]) * 14, _dz(0), _dz(z), f"≈{fmt_mm(round(z))} CL", fs=6, offset=7, right=False)
     _leader(ax, stx + stw / 2, _dz(LT_STAY_Z[1]) - _bh / 2 - LT_STAY_RING_H * _dsc, stx + stw + 30, _dz(LT_STAY_Z[1]) - 28, "D-ring ×2, folded flat\ndown (Sheet 18 Detail B)", color=C_OUT, fs=6, ha="left")
+    draw_dim_h(ax, stx, stx + stw / 2, _dz(LT_STAY_Z[1]) + _bh / 2 + 6, f"≈{fmt_mm(round(LT_STAY_RING_YD - HP_STILE_YD0))} ring CL", fs=5.6, offset=5, font=FONT)
+    ax.text(stx - 2, _dz(LT_STAY_Z[1]) + _bh / 2 + 16, f"from the free-edge stile face (Yd{fmt_num(HP_STILE_YD0)}) — same on both beams",
+            fontsize=5.0, color=C_DIM, ha="left", va="bottom", **FONT)
+
+    # ═══ DETAIL C — NEAR-WALL ANCHOR LOCATIONS (near wall, interior elevation · X from the door-end frame) ═══
+    cx0, cz0, kx, kz = 292, -70, 0.07, 0.027          # X0 / floor → sheet units (schematic: X and Z at different scales)
+    def _cx(x): return cx0 + x * kx
+    def _cz(z): return cz0 + z * kz
+    ax.text(_cx(1100), _cz(C_HGT) + 12, "DETAIL C — NEAR-WALL ANCHOR LOCATIONS", ha="center", fontsize=7.2, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(_cx(1100), _cz(C_HGT) + 5, "near wall, interior elevation · X from the door-end frame (X0) · schematic", ha="center", fontsize=5.2, color=C_DIM, **FONT)
+    xr = EP_X + EP_COL_W + 30
+    ax.plot([_cx(0), _cx(xr)], [_cz(0)] * 2, color=C_OUT, lw=1.2, zorder=3)
+    ax.plot([_cx(0), _cx(xr)], [_cz(C_HGT)] * 2, color=C_OUT, lw=0.8, zorder=3)
+    ax.plot([_cx(0)] * 2, [_cz(0), _cz(C_HGT)], color=C_OUT, lw=1.6, zorder=3)
+    ax.text(_cx(0) - 2, _cz(C_HGT / 2), "door-end\nframe X0", ha="right", va="center", fontsize=5.0, color=C_DIM, **FONT)
+    ax.add_patch(Rectangle((_cx(EP_X - EP_PLY_MARGIN), _cz(0)), (EP_COL_W + 2 * EP_PLY_MARGIN) * kx, C_HGT * kz, fc="#E6E6E6", ec=C_DIM,
+                           lw=0.6, ls=(0, (3, 2)), zorder=2))
+    ax.text(_cx(EP_X + EP_COL_W / 2), _cz(C_HGT / 2), "EP\nbackboard", ha="center", va="center", fontsize=5.0, color=C_DIM, **FONT)
+    hp = LT_STAY_PLATE_HW
+    for k, z in enumerate(LT_STAY_ANCHOR_Z):
+        ax.add_patch(Rectangle((_cx(LT_STAY_ANCHOR_X - hp), _cz(z) - 3), 2 * hp * kx, 6, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=5))
+        draw_dim_v(ax, _cx(LT_STAY_ANCHOR_X - hp) - 8 - 14 * (1 - k), _cz(0), _cz(z), f"{fmt_mm(z)}", fs=5.2, offset=5, right=False, perpendicular=(k == 0))
+    draw_dim_h(ax, _cx(0), _cx(LT_STAY_ANCHOR_X), _cz(0) - 14, f"X{LT_STAY_ANCHOR_X} plate CL", fs=5.4, offset=5, above=False, font=FONT)
+    draw_dim_h(ax, _cx(LT_STAY_ANCHOR_X + hp), _cx(EP_X - EP_PLY_MARGIN), _cz(C_HGT * 0.72), f"{fmt_mm(LT_STAY_EP_CLR)} clear", fs=5.0, offset=4, font=FONT, lbl_bg=True)
 
     draw_notes(ax, [
         "TRANSPORT LOCK — SPEC:",
@@ -3061,7 +3086,7 @@ def sheet17():
         "2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with a 3022T875 316 SS HOOK end (RH) at the panel ring and a 3001T714 LH jaw end at the wall eye (5/8in pin, spacer washers), 2995T902 jam nuts. The ring self-aligns to the stay line.",
         "3. D-ring weld detail, near-wall anchor plates + stay eye, through-bolts + crush sleeves: SHEET 18.",
         "4. ENGAGE the stays only after the panel is swung + latched at the transport angle (hook onto the ring); RELEASE both before swinging back.",
-    ], 15, -52, spacing=9, fs=6.4, title_fs=7.2, color=C_OUT, title_color=C_OUT, width=440, wrap=150, border_color=C_DIM, font=FONT)
+    ], 15, -104, spacing=9, fs=6.4, title_fs=7.2, color=C_OUT, title_color=C_OUT, width=440, wrap=136, border_color=C_DIM, font=FONT)
 
     title_block(ax, f"SHEET 17 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",

@@ -1470,8 +1470,8 @@ PARTS: list[Part] = [
                "4× Ø16 holes @ 90mm square. 12mm is stocked metric in the US as S355 (EN 10025-2, yield 355 MPa — stronger than the A36 it replaces), "
                "so the design stays 12mm. Online Metals $312.55, firm 2026-12-17 (Zoro lists the same grade at $1,346.99). Cutting + drilling on sp-wall-stays.")),
     Part("sp-stay-eye", "Wall-anchor stay eye stock — 3/8 × 2-1/2in 304 SS flat bar, 1 ft (2 eyes)", "fasteners-hardware",
-         "swing", 1, "1 ft bar", 35, 55, "McMaster-Carr", "Online Metals",
-         spec="Material for the 2 wall-anchor stay eyes (hingepanel Sheet 18 Detail D): each 80 × 52mm with an R26 D-end and a Ø17 pin hole 48mm off the root, profiled (waterjet / saw + grind) from 3/8in (9.5mm) 304 bar — 2 × 80mm + kerfs from 1 ft. 3/8in so two 1/4in spacer washers fill the 0.938in 3001T514/714 jaw. Welded edge-on (6mm ER309L fillet all round) to the inside A36 anchor plate; fab in sp-wall-stays. SKU pending (McMaster multipurpose 304 bar, 3/8 × 2-1/2in, 1 ft) — est. until priced.",
+         "swing", 1, "1 ft bar", 32.02, 32.02, "McMaster-Carr", part_no="8992K724", url="https://www.mcmaster.com/8992K724/", datasheet="eng-specs/8992K687_Multipurpose 304 Stainless Steel Bar.pdf",
+         spec="Material for the 2 wall-anchor stay eyes (hingepanel Sheet 18 Detail D): each 80 × 52mm with an R26 D-end and a Ø17 pin hole 48mm off the root, profiled (waterjet / saw + grind) from 3/8in (9.5mm) 304 bar — 2 × 80mm + kerfs from 1 ft. 3/8in so two 1/4in spacer washers fill the 0.938in 3001T514/714 jaw. Welded edge-on (6mm ER309L fillet all round) to the inside A36 anchor plate; fab in sp-wall-stays. McMaster 8992K724 multipurpose 304 bar, 1 ft, $32.02 (checked 2026-12-18); the drawing on file is the family's 8992K687 (3/8 × 2 × 12in) — the eye needs the 2-1/2in width.",
          modeled_const="LT_STAY_EYE_*"),
     Part("sp-stay-turnbuckle", "Turnbuckle, 3/4in-10, 12in take-up (body; stub ends replaced by jaws)", "fasteners-hardware",
          "swing", 2, "ea", 74.14, 74.14, "McMaster-Carr", part_no="2996T533", url="https://www.mcmaster.com/2996T533/",

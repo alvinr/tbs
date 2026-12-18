@@ -3446,7 +3446,7 @@ def sheet20():
     draw_notes(axn, [
         "CORNER-ZONE SKINS — FABRICATION:",
         f"1. Skins: 1/8in black HDPE (panel-pp-skins), both faces of each corner — 4 pieces. {rows[0]}. {rows[1]}.",
-        f"2. Edges: an Al 1/8-panel U-channel (panel-u-channel) riveted to the frame face at {HP_SKIN_RIVET_P}mm runs round "
+        f"2. Edges: an Al U-channel with a 3/16in slot (McMaster 9001K936, panel-u-channel) riveted to the frame face at {HP_SKIN_RIVET_P}mm runs round "
         "every skin edge; the skin is cut short (note 1) so it floats in the slot — it moves ~10× steel "
         f"({HP_SKIN_CTE * 1e6:.0f}e-6/K over a {HP_SKIN_DT}K swing).",
         f"3. Ribs: one 1×1×1/8in Al angle per skin on the corner CL, ends butted to the frame (no end fixing). Rivet the skin "

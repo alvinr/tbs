@@ -111,6 +111,7 @@ is no separate publish step to run afterward.
   - more than one printed decimal.
 
   The overlap check now understands one-piece valves and which parts appear in the same scene.
+- **Panel U-channel sourced:** McMaster 9001K936 6063 aluminum, a 3/16in slot so the ⅛in HDPE skin floats, 17 × 8 ft at $18.77 ($319, was an estimate of $120–200). Hinged panel Sheet 20 names it.
 
 ## [0.20] — 2026-12-03
 

@@ -32,9 +32,9 @@ import os
 from tbs_constants import LT_PASSAGE_W, C_LT_DRUM, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_BRACKET_T, DIAGRAMS_DIR, DRUM_D as LT_HOUSING_D, DRUM_H_LT, LT_HOUSING_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, PANEL_CUT_YD, PIVOT_YD, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, BRACE_RHS, LT_CAGE_TOP, PIVOT_POST_OD, C_HGT, FAN_DIAM, LT_DRUM_OR, LT_OPENING_DEG, RAIL_X_L, FP_Y_MIN, FP_Y, PANEL_CENTER_T, DRUM_CY, BAY_FRONT_X, BAY_BACK_X, BAY_WALL_T, PANEL_SKIN_T, LT_RIVET_HOLE, LT_RIVET_PITCH, SWUNG_DOOR_CLEARANCE_MM, DRUM_CX as LT_DRUM_CX, DRUM_CAGE_X0, DRUM_CAGE_X1, DOOR_FRAME_DEPTH, DOOR_FRAME_FACE, C_WID
 from tbs_title_block import title_block
 import tbs_drawing
-from tbs_drawing import fmt_tube, draw_dim_h, draw_dim_v, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock
+from tbs_drawing import fmt_tube, draw_dim_h, draw_dim_v, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, wood_screw_shank
 from tbs_constants import LT_DRUM_CLEAR_H, LT_OPERATOR_H, LT_OPERATOR_HEADROOM, LT_CAP_TOP_T, LT_CAP_BOT_T, PANEL_FLOOR_GAP, LT_DRUM_Z_BOT
-from tbs_constants import LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_W, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, DUCT_HEIGHT
+from tbs_constants import LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_W, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, FAN_B_ADAPT_SCR_L, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, DUCT_HEIGHT
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_STANDOFF, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T, HP_LATCH_SLOT
 from tbs_constants import (HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D,
     HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, HP_FIXED_BOX_T, HP_FIXED_PLY_T,
@@ -1722,7 +1722,7 @@ def _draw_bolt(ax, cx, cz, length, *, d=10, vertical=True, head=-1, end="nut", c
     wider HEAD at the `head` end and a hex NUT / tapped thread / rivet-nut at the far end.
     cx,cz = shank mid; length = grip along the axis; d = nominal Ø drawn. head=-1 → head at the
     −axis end (below/left); +1 → +axis end. csk=True → flush countersunk head. end: 'nut' |
-    'tapped' (no nut) | 'rivnut' (flanged insert spanning `wall`)."""
+    'tapped' (no nut) | 'rivnut' (flanged insert spanning `wall`) | 'point' (wood screw)."""
     SHK, HN = "#8A8F98", C_STEEL
     hh, hw = d * 0.6, d * 1.9
     g = length / 2
@@ -1741,9 +1741,18 @@ def _draw_bolt(ax, cx, cz, length, *, d=10, vertical=True, head=-1, end="nut", c
         into = 1 if head < 0 else -1
         cw = hw * 0.85
         tu = hu + into * hh * 1.4
-        pts = [pmap(hu, -cw / 2), pmap(hu, cw / 2), pmap(tu, d / 2),
-               pmap(fu, d / 2), pmap(fu, -d / 2), pmap(tu, -d / 2)]
-        ax.add_patch(Polygon(pts, closed=True, fc=SHK, ec=C_OUT, lw=0.9, zorder=zb))
+        if end == "point":
+            ax.add_patch(Polygon([pmap(hu, -cw / 2), pmap(hu, cw / 2), pmap(tu, d / 2), pmap(tu, -d / 2)],
+                                 closed=True, fc=SHK, ec=C_OUT, lw=0.9, zorder=zb + 1))
+            wood_screw_shank(ax, pmap, tu, fu, d, fc=SHK, zorder=zb)
+        else:
+            pts = [pmap(hu, -cw / 2), pmap(hu, cw / 2), pmap(tu, d / 2),
+                   pmap(fu, d / 2), pmap(fu, -d / 2), pmap(tu, -d / 2)]
+            ax.add_patch(Polygon(pts, closed=True, fc=SHK, ec=C_OUT, lw=0.9, zorder=zb))
+    elif end == "point":
+        wood_screw_shank(ax, pmap, hu, fu, d, fc=SHK, zorder=zb)
+        rect(hu - (hh if head < 0 else 0), hu + (0 if head < 0 else hh), -hw / 2, hw / 2,
+             fc=HN, ec=C_OUT, lw=0.9, zorder=zb + 1)
     else:
         rect(-g, g, -d / 2, d / 2, fc=SHK, ec=C_OUT, lw=0.8, zorder=zb)
         rect(hu - (hh if head < 0 else 0), hu + (0 if head < 0 else hh), -hw / 2, hw / 2,
@@ -2213,7 +2222,7 @@ def sheet11():
     _leader(ax, fcx + LOUVRE_STUD_PX / 2, fcy + LOUVRE_STUD_PZ / 2, BW + 150, fcy + 300,
            f"6× {fmt_dia(FAN_B_POCKET_D)} × {fmt_mm(FAN_B_POCKET_DEPTH)} DEEP nut pocket\n(exterior face) + Ø7.2 THRU", color=C_OUT, fs=6.0)
     _leader(ax, fcx + FAN_B_ADAPT_SCR_Y, fcy - FAN_B_ADAPT_SCR_Z, BW + 208, fcy - 352,
-           f"4× Ø3.6 × 20mm DEEP pilot\n(#10 SS wood screw, adapter plate)", color=C_OUT, fs=6.0)
+           f"4× Ø3.6 × {fmt_mm(int(FAN_B_ADAPT_SCR_L - FAN_B_ADAPT_T))} DEEP pilot\n(#10 × {fmt_in(FAN_B_ADAPT_SCR_L)} SS wood screw, adapter plate)", color=C_OUT, fs=6.0)
     _leader(ax, fcx - 5, fcy + tn_off, -225, fcy + 290,
            "2× Ø10mm THRU, M8 tee-nut set from\nthe exterior face (duct flange)", color="#8a5a1f", fs=6.0)
     ax.text(fcx, fcy - FAN_B_ADAPT_H / 2 - 12, f"adapter plate {fmt_num(FAN_B_ADAPT_W)} × {fmt_mm(FAN_B_ADAPT_H)} (ref.)", ha="center",
@@ -2490,7 +2499,7 @@ def sheet13():
     zlo, zhi = Z0 - 70, Z0 + 70
     ax.add_patch(Rectangle(dC(0, zlo), PLY, Z0 - zlo, fc=C_WOOD, ec=C_OUT, lw=1.3, zorder=4))
     ax.add_patch(Rectangle(dC(PLY, Z0 - HP_BAND_CLEAT_H), HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, fc="#D8BC88", ec=C_OUT, lw=1.3, hatch="//", zorder=4))
-    _draw_bolt(ax, *dC(19, Z0 - HP_BAND_CLEAT_H / 2), 38, d=4, vertical=False, head=-1, end="tapped", csk=True, zb=8)
+    _draw_bolt(ax, *dC(19, Z0 - HP_BAND_CLEAT_H / 2), 38, d=4, vertical=False, head=-1, end="point", csk=True, zb=8)
     for sg, xf in ((-1, 0), (1, R)):
         xo = xf if sg > 0 else xf - HP_UCH_W
         ax.add_patch(Rectangle(dC(xo, Z0 - HP_UCH_H), HP_UCH_W, HP_UCH_T, fc=C_ALUM, ec=C_OUT, lw=0.9, zorder=6))

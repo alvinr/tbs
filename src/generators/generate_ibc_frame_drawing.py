@@ -47,7 +47,7 @@ from matplotlib.patches import Rectangle, Circle, Polygon
 from tbs_constants import WALL_SLEEVE_OD, WALL_SLEEVE_ID, IBC_BOTTLE_TOP_Z
 from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, PANEL_FRAME_TOP_Z, WALKWAY_RIGHT_X, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, hatch_rect, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, hatch_rect, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, wood_screw_shank
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
 from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, STRAP_ASSY_WLL_KG, STRAP_ASSY_WLL_LB, IBC_CEILING_CLEARANCE_MM
 from tbs_constants import (RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_XS, RWK_BEARER_W, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W,
@@ -1104,7 +1104,7 @@ def sheet4():
 
     def screw(X_head, X_tip, Yd, head_dir):                     # wood screw in section: shank + head outside X_head
         (hu_, hv_), (tu_, _) = P(X_head, Yd), P(X_tip, Yd)
-        ax.add_patch(Rectangle((min(hu_, tu_), hv_ - 2.5), abs(hu_ - tu_), 5, fc=C_SHANK, ec=C_OUT, lw=0.7, zorder=9))
+        wood_screw_shank(ax, lambda u, v: (u, hv_ + v), hu_, tu_, 5, fc=C_SHANK, zorder=9)
         ax.add_patch(Rectangle((hu_ if head_dir > 0 else hu_ - 5, hv_ - 6), 5, 12, fc=C_BOLT, ec=C_OUT, lw=0.7, zorder=9))
         return hu_ + head_dir * 5, hv_
     sx0, sx1 = cwp.SHIRT_X, cwp.SHIRT_X + cwp.EQT

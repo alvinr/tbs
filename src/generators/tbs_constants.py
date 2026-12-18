@@ -2675,6 +2675,8 @@ assert LOUVRE_STUD_L < FAN_A_BOX_D and LOUVRE_FILTER_D < FAN_A_BOX_D   # studs (
 # into the band and the plate screws to the ply at its corners — removable from outside, duct untouched.
 FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T = 320, 290, 3
 FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z = 145, 130       # #10 SS wood-screw half-pitch (outside the louvre plate)
+FAN_B_ADAPT_SCR_L = 19.05                            # #10 × 3/4in: a 1in screw would come through the bare 18mm band
+assert FAN_B_ADAPT_SCR_L - FAN_B_ADAPT_T < PANEL_FAN_PLY_T - 1
 LOUVRE_STUD_TRIM = 14                                # Fan B studs cut to this length behind the louvre plate (mm)
 FAN_B_POCKET_D, FAN_B_POCKET_DEPTH = 14, 12          # nut pockets in the band (clear a 1/4-20 nut's corners)
 assert LOUVRE_STUD_TRIM - FAN_B_ADAPT_T < FAN_B_POCKET_DEPTH < PANEL_FAN_PLY_T   # the band is bare ply: the pocket stops inside it

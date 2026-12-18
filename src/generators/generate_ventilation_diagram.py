@@ -16,7 +16,7 @@ import matplotlib.patches as mpatches
 import math
 import os
 from tbs_constants import FAN_A_EXT_FRAME, FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D
-from tbs_constants import PANEL_FAN_PLY_T, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, LOUVRE_STUD_TRIM, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH
+from tbs_constants import PANEL_FAN_PLY_T, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_L, LOUVRE_STUD_TRIM, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH
 from tbs_constants import (
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL,
     FAN_DIAM, DUCT_DEPTH, DUCT_HEIGHT,
@@ -26,7 +26,7 @@ from tbs_constants import (
     DIAGRAMS_DIR,
     SWUNG_DOOR_CLEARANCE_MM,
 )
-from tbs_drawing import draw_dim_h, draw_dim_v, draw_rect, leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_stock
+from tbs_drawing import draw_dim_h, draw_dim_v, draw_rect, leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, wood_screw_shank
 from tbs_title_block import title_block
 from tbs_constants import FAN_A_H, DIAGRAM_DPI, RAIL_X_L, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, FAN_DRAW_W, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
 
@@ -50,7 +50,7 @@ def draw_bolt(ax, cx, cz, length, *, d=10, vertical=True, head=-1, end="nut", cs
     wider HEAD at the `head` end and, at the far end, a hex NUT / rivet-nut / tapped thread. cx,cz = shank
     mid; `length` = grip along the axis; d = nominal Ø (drawn TO SCALE in mm). head = -1 → head at the
     −axis end; +1 → +axis end. end: 'nut' hex nut · 'rivnut' flanged threaded insert spanning `wall` ·
-    'tapped' into a tapped hole (no nut)."""
+    'tapped' into a tapped hole (no nut) · 'point' a wood screw (threaded shank tapering to a point)."""
     SHK, HN = "#8A8F98", C_STEEL
     hh, hw = d * 0.6, d * 1.9                              # head/nut along-axis / across
     g = length / 2
@@ -65,7 +65,10 @@ def draw_bolt(ax, cx, cz, length, *, d=10, vertical=True, head=-1, end="nut", cs
         return (cx + v, cz + u) if vertical else (cx + u, cz + v)
     hu = -g if head < 0 else g
     fu = g if head < 0 else -g
-    rect(-g, g, -d / 2, d / 2, fc=SHK, ec=C_OUT, lw=0.8, zorder=zb)                        # shank
+    if end == "point":
+        wood_screw_shank(ax, pmap, hu, fu, d, fc=SHK, zorder=zb)
+    else:
+        rect(-g, g, -d / 2, d / 2, fc=SHK, ec=C_OUT, lw=0.8, zorder=zb)                    # shank
     rect(hu - (hh if head < 0 else 0), hu + (0 if head < 0 else hh), -hw / 2, hw / 2,
          fc=HN, ec=C_OUT, lw=0.9, zorder=zb + 1)                                           # protruding hex head
     if end == "nut":
@@ -783,14 +786,14 @@ def draw_sheet3():
         draw_rect(ax, lx0 + LOUVRE_T, sz - LOUVRE_STUD_D / 2, LOUVRE_STUD_TRIM, LOUVRE_STUD_D, fc="#3A3A42", lw=0.4, zorder=9)
         draw_rect(ax, GX, sz - 5.6, 5.6, 11.2, fc="#3A3A42", lw=0.4, zorder=9)
     for sz in (FCZ - FAN_B_ADAPT_SCR_Y, FCZ + FAN_B_ADAPT_SCR_Y):    # adapter → ply: #10 wood screws (beyond the cut, at ±Z)
-        draw_bolt(ax, ax0 + (AT + 22) / 2, sz, AT + 22, d=4.8, vertical=False, head=-1, end="tapped", zb=6)
+        draw_bolt(ax, ax0 + FAN_B_ADAPT_SCR_L / 2, sz, FAN_B_ADAPT_SCR_L, d=4.8, vertical=False, head=-1, end="point", zb=6)
     ann(ax, f"McMaster 5708N17 louvre ({fmt_num(LOUVRE_W)}×{fmt_mm(LOUVRE_H)}, mesh filter behind the hoods)\n"
             f"bolted on the bench to a {fmt_mm(AT)} 5052 ADAPTER PLATE {FAN_B_ADAPT_W}×{fmt_mm(FAN_B_ADAPT_H)}",
         (lx0 - LOUVRE_HOOD, FCZ + 80), (lx0 - 250, FCZ + 120))
     ann(ax, f"6× 1/4in louvre studs cut to {fmt_mm(LOUVRE_STUD_TRIM)}; nut on the plate drops into a\n"
             f"{fmt_dia(FAN_B_POCKET_D)} × {fmt_mm(FAN_B_POCKET_DEPTH)} pocket in the band (mid pair shown)",
         (GX + 4, FCZ + LOUVRE_STUD_PX / 2), (lx0 - 250, pz1 + 15))
-    ann(ax, "4× #10 × 1in 304 SS wood screw, plate corners → ply\n(beyond the cut) — louvre removable from outside",
+    ann(ax, f"4× #10 × {fmt_in(FAN_B_ADAPT_SCR_L)} 304 SS wood screw, plate corners → ply\n(beyond the cut) — louvre removable from outside",
         (ax0, FCZ - FAN_B_ADAPT_SCR_Y), (lx0 - 260, FCZ - FAN_B_ADAPT_SCR_Y - 40))
     draw_dim_h(ax, GX, dx(FAN_B_POCKET_DEPTH), pz0 - 8, f"{fmt_mm(FAN_B_POCKET_DEPTH)} pocket", fs=6.5, zorder=10, color=C_DIM, above=False)
 

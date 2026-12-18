@@ -418,6 +418,21 @@ def bolt_holes(ax, cx, cy, bc_r, n, d_r, *, color=C_OUT, lw=1.0,
         draw_circle(ax, bx, by, d_r, lw=lw, color=color, zorder=zorder)
 
 
+def wood_screw_shank(ax, pmap, u_head, u_tip, d, *, fc="#8A8F98", zorder=10):
+    """Wood-screw shank in section: a Ø`d` shank from `u_head` that tapers to a POINT at `u_tip`, with
+    thread ticks on its far half. `pmap(u, v)` maps (along-axis, across-axis) to plot coordinates."""
+    s = 1 if u_tip > u_head else -1
+    u_cone = u_tip - s * d * 1.6
+    pts = [pmap(u_head, -d / 2), pmap(u_head, d / 2), pmap(u_cone, d / 2), pmap(u_tip, 0), pmap(u_cone, -d / 2)]
+    ax.add_patch(mpatches.Polygon(pts, closed=True, fc=fc, ec=C_OUT, lw=0.8, zorder=zorder))
+    pitch = max(d * 0.55, 1.5)
+    u = u_head + (u_tip - u_head) * 0.45
+    while s * (u_cone - u) > 0:
+        (x0, y0), (x1, y1) = pmap(u - s * pitch * 0.3, -d / 2), pmap(u + s * pitch * 0.3, d / 2)
+        ax.plot([x0, x1], [y0, y1], color=C_OUT, lw=0.45, zorder=zorder + 0.5)
+        u += s * pitch
+
+
 # ── Hatching ─────────────────────────────────────────────────────────────────
 
 # ── Label placement ─────────────────────────────────────────────────────────

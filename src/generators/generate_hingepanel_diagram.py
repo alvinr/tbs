@@ -2069,7 +2069,7 @@ def _frame_ga(mirror=False):
             f" W2  Corner bottom rails → stile / pivot vertical + jambs: all round (×4 ends)",
             f" W3  Corner top beams → stile / pivot vertical + jambs: all round (×4 ends)",
             f" W4  Center jambs → top-rail underside: all round (×2)",
-            f" W5  Jambs → drum-cage back posts' outboard faces: {fmt_mm(HP_JAMB_STITCH_L)} @ {fmt_mm(HP_JAMB_STITCH_P)} stitch, both edges (×2)",
+            f" W5  Jambs → drum-cage back posts' outboard faces: {fmt_mm(HP_JAMB_STITCH_L)} @ {fmt_mm(HP_JAMB_STITCH_P)} stitch, both edges (×2); seal the gaps between stitches with paintable seam sealer before the finish",
             " W6  Hinge brackets → hub tube + pivot vertical: Sheet 14",
             " W7  Latch stand-off bar + bridge tab → stile: Sheet 12 Detail A",
             "Sequence: cut all members square, jig flat, tack every joint, check",

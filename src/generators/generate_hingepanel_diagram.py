@@ -3063,7 +3063,7 @@ def sheet17():
         ax.add_patch(Rectangle((_cx(LT_STAY_ANCHOR_X + hp), _cz(z) - 3), 2 * hp * kx, 6, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=5))
         draw_dim_v(ax, _cx(LT_STAY_ANCHOR_X - hp) + 8 + 14 * (1 - k), _cz(0), _cz(z), f"{fmt_mm(z)}", fs=5.2, offset=5, right=True, perpendicular=(k == 0))
     draw_dim_h(ax, _cx(LT_STAY_ANCHOR_X), _cx(0), _cz(0) - 17, f"X{LT_STAY_ANCHOR_X} plate CL", fs=5.4, offset=5, above=False, font=FONT)
-    draw_dim_h(ax, _cx(EP_X - EP_PLY_MARGIN), _cx(LT_STAY_ANCHOR_X + hp), _cz(C_HGT * 0.72), f"{fmt_mm(LT_STAY_EP_CLR)} clear", fs=5.0, offset=4, font=FONT, lbl_bg=True)
+    draw_dim_h(ax, _cx(EP_X - EP_PLY_MARGIN), _cx(LT_STAY_ANCHOR_X + hp), _cz(C_HGT * 0.72), f"{fmt_mm(LT_STAY_EP_CLR)} clear", fs=5.0, offset=12, font=FONT, lbl_bg=True)
 
     draw_notes(ax, [
         "TRANSPORT LOCK — SPEC:",

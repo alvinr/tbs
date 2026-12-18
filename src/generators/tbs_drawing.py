@@ -835,8 +835,9 @@ def draw_legend(ax, items, x, y, *, row_h=46, swatch_w=32, swatch_h=28,
         Each item is (color, label) or (color, alpha, label) or
         (color, alpha, hatch, label).
     x, y : float
-        Top-left corner of the legend box.
+        Top-left corner of the legend box ON THE PAGE (also on a mirrored, x-inverted axes).
     """
+    sx = -1 if ax.xaxis_inverted() else 1
     n = len(items)
     rows_per_col = (n + cols - 1) // cols
     if col_w is None:
@@ -845,10 +846,10 @@ def draw_legend(ax, items, x, y, *, row_h=46, swatch_w=32, swatch_h=28,
     box_h = rows_per_col * row_h + 50
     fkw = dict(fontfamily="monospace") if font is None else font
 
-    ax.add_patch(mpatches.Rectangle((x, y - box_h), box_w, box_h,
+    ax.add_patch(mpatches.Rectangle((x, y - box_h), sx * box_w, box_h,
                                      fc="#FAFAFA", ec=C_DIM, lw=0.8,
                                      zorder=zorder))
-    ax.text(x + box_w / 2, y - 16, title,
+    ax.text(x + sx * box_w / 2, y - 16, title,
             color=C_OUT, fontsize=title_fs, ha="center", va="center",
             fontweight="bold", **fkw, zorder=zorder + 1)
 
@@ -864,14 +865,14 @@ def draw_legend(ax, items, x, y, *, row_h=46, swatch_w=32, swatch_h=28,
 
         c = i // rows_per_col
         r = i % rows_per_col
-        ix = x + pad + c * col_w
+        ix = x + sx * (pad + c * col_w)
         iy = y - 50 - r * row_h
 
-        ax.add_patch(mpatches.Rectangle((ix, iy - swatch_h / 2), swatch_w,
+        ax.add_patch(mpatches.Rectangle((ix, iy - swatch_h / 2), sx * swatch_w,
                                          swatch_h, fc=color, ec=C_OUT,
                                          lw=0.8, alpha=alpha, hatch=hatch,
                                          zorder=zorder + 1))
-        ax.text(ix + swatch_w + 10, iy, label, color=C_DIM, fontsize=fs,
+        ax.text(ix + sx * (swatch_w + 10), iy, label, color=C_DIM, fontsize=fs,
                 ha="left", va="center", **fkw, zorder=zorder + 1)
 
 

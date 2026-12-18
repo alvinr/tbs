@@ -142,7 +142,7 @@ def sheet1():
     for sx in (-1, 1):
         _hole(ax, cx + sx*FOOT_PCD/2, hy, HOLE_CLR)
     ax.text(cx, y1 + 64, "TOTE SIDE (upright outer face)", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    ax.text(cx, y0 - 58, "CORRIDOR-SIDE TAB", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
+    ax.text(cx, y0 - 58, "CORRIDOR-SIDE TAB\nplan, FAR column (near = mirror)", fontsize=5, va="top", ha="center", color=C_DIM, **FONT, zorder=6)
     draw_dim_h(ax, cx - FOOT_W/2, cx + FOOT_W/2, y1 + 34, fmt_mm(FOOT_W), fs=6, font=FONT)
     draw_dim_v(ax, cx + FOOT_W/2 + 22, y0, y1, fmt_mm(FD), fs=6, font=FONT)
     draw_dim_h(ax, cx - FOOT_PCD/2, cx + FOOT_PCD/2, y0 - 20, fmt_mm(FOOT_PCD), fs=6, font=FONT, above=False)
@@ -247,7 +247,8 @@ def sheet2():
     draw_dim_v(ax, fx + CLEAT_LEG + 18, fy, fy + CLEAT_UP, fmt_mm(CLEAT_UP), fs=6, font=FONT)
     draw_dim_v(ax, fx - 16, fy + CLEAT_T, hyc, fmt_mm(CLEAT_BOLT_Z), fs=5.5, font=FONT)             # hole up from the bar seat (→ 18mm edge in the 50 web)
     ax.text(fx + CLEAT_LEG/2, fy - 16, "vertical (drilled) leg — face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    # PLAN VIEW (top-down) — the L's vertical leg ALSO welds to the corridor upright (Yd along +x, X depth along +y)
+    # PLAN VIEW (top-down) — the L's vertical leg ALSO welds to the corridor upright. FAR column shown (−Yd along +x,
+    # X depth along +y → seen from above); the near-column cleat is its mirror
     px0, pyb = 130, 58
     ax.add_patch(Rectangle((px0 + CLEAT_LEG, pyb - 5), 24, barW + CLEAT_T + 10, fc=C_FRAME, ec=C_OUT, alpha=0.5, lw=1.0, zorder=4))  # upright (corridor end)
     ax.text(px0 + CLEAT_LEG + 12, pyb + barW/2, "upright", fontsize=4.2, ha="center", va="center", color=C_DIM, rotation=90, **FONT, zorder=7)
@@ -260,7 +261,7 @@ def sheet2():
     ax.add_patch(Rectangle((bxp - 4, pyb - 6), 8, CLEAT_T + barW + CLEAT_T + 12, fc="#D8D8DC", ec=C_OUT, lw=0.7, zorder=8))  # horizontal bolt (along X → vertical here): leg → bar → backing plate
     ax.add_patch(Rectangle((bxp - 7, pyb - 6), 14, 5, fc=C_STEEL, ec=C_OUT, lw=0.8, zorder=9))                          # head (L side)
     ax.add_patch(Rectangle((bxp - 7, pyb + CLEAT_T + barW + CLEAT_T + 1, ), 14, 5, fc=C_STEEL, ec=C_OUT, lw=0.8, zorder=9))  # nut (backing-plate side)
-    ax.text(px0 + CLEAT_LEG + 32, pyb + barW / 2, "PLAN (top-down) — L (near) +\nbacking plate (far); 1 horizontal\nbolt; L also welds to the\nupright (W3)", fontsize=4.0, ha="left", va="center", color=C_DIM, **FONT, zorder=7)
+    ax.text(px0 + CLEAT_LEG + 32, pyb + barW / 2, "PLAN (top-down), FAR column\n(near column = mirror) — L on the\nbar front + backing plate behind;\n1 horizontal bolt; L also welds\nto the upright (W3)", fontsize=4.0, ha="left", va="center", color=C_DIM, **FONT, zorder=7)
     _specbox(ax, 40, 306, [f"1× {fmt_dia(HOLE_CLR)} (M12×65) — BC-C, HORIZONTAL through",
                            "the leg + the bar's 50mm web (~18mm edge)",
                            "end section (L) · drilled leg face (R) · plan (below)"])

@@ -389,7 +389,8 @@ def sheet1():
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 2  —  Plan Cross-Section at drum mid-height (looking down)
 # Equal aspect — all coordinates in real mm.
-# X = panel width direction.
+# X = panel width direction (Yd), REVERSED on the page: Yd0 (near wall) at the RIGHT, as in the Sheet 1
+#     exterior elevation above it, so the plan is seen from ABOVE (exterior at the bottom, interior up).
 # Y = depth direction (0 = container exterior face, positive into container).
 #
 # NOTE: This section cuts through the CENTER ZONE (120mm thick) of the
@@ -469,7 +470,7 @@ def sheet2():
     fig, ax = plt.subplots(figsize=(FIG_W, FIG_H))
     fig.patch.set_facecolor(BG)
     ax.set_facecolor(BG)
-    ax.set_xlim(X_LO, X_HI)
+    ax.set_xlim(X_HI, X_LO)     # reversed: Yd0 (near wall) at the RIGHT — the plan seen from above, under the Sheet 1 exterior elevation
     ax.set_ylim(Y_LO, Y_HI)
     ax.set_aspect("equal")
     ax.axis("off")
@@ -616,17 +617,17 @@ def sheet2():
     _bb = dict(fc="#EEF2F8", ec="none", pad=1.5)
     _leader(ax, D_XR + 250, Y0_W + WALL_T / 2, D_XR + 450, Y0_W - 150,
            f"{fmt_mm(WALL_T)} CONTAINER WALL\n(door opening · M10 anchors)",
-           color=C_OUT, fs=6.5, ha="left", va="center", relpos=(0, 0.5), arrow_style="->", lw=0.8)
+           color=C_OUT, fs=6.5, ha="right", va="center", relpos=(1, 0.5), arrow_style="->", lw=0.8)
     _leader(ax, D_XR + 310, Y0_DF + DOOR_FRAME_DEPTH / 2, D_XR + 450, Y0_W - 85,
            f"{fmt_tube(DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, DOOR_FRAME_T)} RHS DOOR FRAME (X{fmt_num(DOOR_FRAME_X0)}..{fmt_num(DOOR_FRAME_X0 + DOOR_FRAME_DEPTH)})\nthe {fmt_shape(HP_EPDM_W, HP_EPDM_T)} EPDM compresses to {fmt_mm(HP_EPDM_GAP)} between it + the panel",
-           color=C_OUT, fs=6.5, ha="left", va="center", relpos=(0, 0.5), arrow_style="->", lw=0.8, bbox=_bb)
+           color=C_OUT, fs=6.5, ha="right", va="center", relpos=(1, 0.5), arrow_style="->", lw=0.8, bbox=_bb)
     _leader(ax, D_XR + 370, Y0_PL + PLY_T / 2, D_XR + 450, Y0_W - 30,
            f"OUTER SKIN — {fmt_in(PLY_T)} HDPE",
-           color=C_OUT, fs=6.5, ha="left", va="center", relpos=(0, 0.5), arrow_style="->", lw=0.8, bbox=_bb)
+           color=C_OUT, fs=6.5, ha="right", va="center", relpos=(1, 0.5), arrow_style="->", lw=0.8, bbox=_bb)
     _leader(ax, HP_JAMB_YD_L + BRACE_RHS / 2, PANEL_EXT + BRACE_RHS, 640, 298,
-           f"CENTER-ZONE JAMB — 2×2×0.120in RHS (Yd{fmt_num(HP_JAMB_YD_L)}–{fmt_num(HP_JAMB_YD_L + BRACE_RHS)}), welded to the cage post", color=C_OUT, fs=6.5, ha="right", va="bottom", relpos=(1, 0.5), arrow_style="->", lw=0.8)
+           f"CENTER-ZONE JAMB — 2×2×0.120in RHS (Yd{fmt_num(HP_JAMB_YD_L)}–{fmt_num(HP_JAMB_YD_L + BRACE_RHS)}), welded to the cage post", color=C_OUT, fs=6.5, ha="left", va="bottom", relpos=(0, 0.5), arrow_style="->", lw=0.8)
     _leader(ax, FAN_B_BAND_YC, PANEL_EXT + PANEL_FAN_PLY_T / 2, 560, 252,
-           f"NEAR BAY — bare {fmt_mm(PANEL_FAN_PLY_T)} Fan-B ply band (this cut is below Z{fmt_num(PANEL_FAN_BAND_Z)})", color=C_OUT, fs=6.5, ha="right", va="bottom", relpos=(1, 0.5), arrow_style="->", lw=0.8)
+           f"NEAR BAY — bare {fmt_mm(PANEL_FAN_PLY_T)} Fan-B ply band (this cut is below Z{fmt_num(PANEL_FAN_BAND_Z)})", color=C_OUT, fs=6.5, ha="left", va="bottom", relpos=(0, 0.5), arrow_style="->", lw=0.8)
 
     # ── EPDM perimeter seal strips at panel edges ─────────────────────────────
     # HP_EPDM_W wide (Yd), drawn at the closed gap HP_EPDM_GAP IN FRONT of the panel exterior face — on the
@@ -685,7 +686,7 @@ def sheet2():
            "BRUSH SEAL\n(DOUBLED NYLON)\n— light-tight gap seal", color=C_BRUSH, fs=6)
     _fb = HP_CORNER_BAYS[1]
     _leader(ax, _fb[1] + (_fb[2] - _fb[1]) * 0.3, PANEL_EXT + HP_CORNER_X1 - PANEL_SKIN_T / 2, PW - 560, Y_INT + 150,
-           f"FAR BAY — {fmt_in(PANEL_SKIN_T)} HDPE skins floating in 9001K936 channels\non both faces of the 2×2 frame + an Al angle rib each,\n{fmt_stock(HP_CORNER_ENV_T)} skin to skin (Sheet 20)", color=C_OUT, fs=6, ha="right")
+           f"FAR BAY — {fmt_in(PANEL_SKIN_T)} HDPE skins floating in 9001K936 channels\non both faces of the 2×2 frame + an Al angle rib each,\n{fmt_stock(HP_CORNER_ENV_T)} skin to skin (Sheet 20)", color=C_OUT, fs=6, ha="left")
 
     # ── Drum: draw filled circle on top to cut out the drum hole ─────────────
     # First stamp BG color over wall/panel where drum sits, then draw drum ring
@@ -792,13 +793,13 @@ def sheet2():
     ax.plot([D_CX, D_CX], [D_CY - DR - CL_EXT, D_CY + DR + CL_EXT],
             color=C_CL, lw=0.8, ls="--", zorder=7, alpha=0.6)
     ax.text(_CGR + 25, D_CY, "CL",
-            color=C_CL, fontsize=7, ha="left", va="center", **FONT, zorder=15)
+            color=C_CL, fontsize=7, ha="right", va="center", **FONT, zorder=15)
 
     # ── Light-tightness note ──────────────────────────────────────────────────
     ax.text(D_XR + 125, D_CY - DR * 0.78,
             f"Two {OD}° openings, 180° apart;\nthe housing's solid wall always\ncovers the opening the drum\n"
             "isn't aligned with → NO straight-\nline sight at any rotation.\nSee Light-Trap Sheet 7 (enter / transit / exit).",
-            color="#2E8B57", fontsize=6.4, ha="left", va="center", **FONT, zorder=15)
+            color="#2E8B57", fontsize=6.4, ha="right", va="center", **FONT, zorder=15)
 
     # ── Dimension lines ────────────────────────────────────────────────────────
     DIM_X_R = D_XR + PAD_X * 0.35   # right-side dim column
@@ -809,15 +810,15 @@ def sheet2():
     # Container wall thickness — arrow + inline label (no leader, avoids crossing
     # the nearby CONTAINER END WALL and OUTER PLY leader lines)
     draw_dim_v(ax, DIM_X_R, Y0_W, Y1_W,
-          f"  {fmt_mm(WALL_T)}", fs=6.5, right=True, font=FONT, lbl_bg=True)
+          f"  {fmt_mm(WALL_T)}", fs=6.5, right=False, font=FONT, lbl_bg=True)
 
     # Panel overall thickness — arrow + inline label
     draw_dim_v(ax, DIM_X_R, PANEL_EXT, Y1_PL2,
-          f"  {fmt_mm(PT)}", fs=6.5, right=True, font=FONT, lbl_bg=True)
+          f"  {fmt_mm(PT)}", fs=6.5, right=False, font=FONT, lbl_bg=True)
 
     # Exterior drum overhang — 45° leader going south-left
     ext_oh_mid = (D_YB + Y0_W) / 2
-    draw_dim_v(ax, D_XL - 150, D_YB, Y0_W, f"{fmt_mm(Y0_W - D_YB)} EXT. OVERHANG", fs=6, right=True, font=FONT)
+    draw_dim_v(ax, D_XL - 150, D_YB, Y0_W, f"{fmt_mm(Y0_W - D_YB)} EXT. OVERHANG", fs=6, right=False, font=FONT)
 
     # Interior drum overhang dimension
     # (No interior overhang: the drum sits in the exterior punch-out; its back edge is ~flush with the
@@ -837,7 +838,7 @@ def sheet2():
 
     # Corner zone thickness dimension
     draw_dim_v(ax, (HP_CORNER_BAYS[1][1] + HP_CORNER_BAYS[1][2]) / 2 + 60, PANEL_EXT + HP_CORNER_X0, CORN_Y_IN,
-          f"{fmt_stock(HP_CORNER_ENV_T)}", fs=6, right=True, font=FONT, lbl_bg=True)
+          f"{fmt_stock(HP_CORNER_ENV_T)}", fs=6, right=False, font=FONT, lbl_bg=True)
 
     # ── Material legend ───────────────────────────────────────────────────────
     draw_legend(ax, [
@@ -846,7 +847,7 @@ def sheet2():
         (C_ALUM, "Al corner stiffener rib"),
         (C_STEEL, "steel RHS frame / wall"),
         (C_GASKT, f"{fmt_shape(HP_EPDM_W, HP_EPDM_T)} EPDM seal"),
-    ], X_LO + 20, (Y_LO + Y_TOP_DIMS) / 2 + 160, title="MATERIALS", fs=6, col_w=420)
+    ], X_LO + 480, (Y_LO + Y_TOP_DIMS) / 2 + 160, title="MATERIALS", fs=6, col_w=420)
 
     # ── Title block ────────────────────────────────────────────────────────────
     title_block(ax, f"SHEET 2 OF {HP_SHEETS}",
@@ -2661,26 +2662,27 @@ def sheet14():
     draw_dim_v(ax, cx - RH - 30, HP_HINGE_BRKT_ZS[2], HP_HINGE_BRKT_ZS[2] + HP_HINGE_BRKT_H, fmt_mm(HP_HINGE_BRKT_H), fs=6.0, font=FONT)
     draw_dim_h(ax, cx, cx + SX, 150, f"{fmt_mm(SX)} axis → stile", fs=6.0, font=FONT, above=False, lbl_bg=True)
 
-    # ── RIGHT: plan section through one bracket (true shape, mm about the pivot axis; +x toward the stile) ──
+    # ── RIGHT: plan section through one bracket (true shape, mm about the pivot axis; +x toward the stile = −X, as in
+    #    the elevation; +y = +Yd drawn DOWN the page so the plan is seen from above — the near-wall side is up) ──
     ox, oy, s = 640, 900, 3.4
-    def d(x, y): return (ox + x * s, oy + y * s)
-    ax.text(ox + 60 * s, oy + 110 * s, "DETAIL — HINGE BRACKET (plan section)", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    def d(x, y): return (ox + x * s, oy - y * s)
+    ax.text(ox + 60 * s, oy + 110 * s, "DETAIL — HINGE BRACKET (plan section, looking down)", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
     ax.add_patch(Circle(d(0, 0), RH * s, fc=C_ALUM, ec=C_OUT, lw=1.3, alpha=0.6, zorder=4))          # moving hub tube
     ax.add_patch(Circle(d(0, 0), RP * s, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))                     # FIXED post
     ys = [-HP_STILE_W + HP_STILE_W * i / 12 for i in range(13)]
     br = [d(SX, -HP_STILE_W)] + [d(math.sqrt(RH ** 2 - y ** 2), y) for y in ys] + [d(SX, 0)]
     ax.add_patch(Polygon(br, closed=True, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6))                    # bracket, saddle-cut to the tube
-    ax.add_patch(Rectangle(d(SX, -HP_STILE_W), HP_STILE_W * s, HP_STILE_W * s, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=5))   # stile
-    ax.add_patch(Rectangle(d(SX + 3, -HP_STILE_W + 3), (HP_STILE_W - 6) * s, (HP_STILE_W - 6) * s, fc=BG, ec=C_OUT, lw=0.5, zorder=5))  # stile bore
+    ax.add_patch(Rectangle(d(SX, 0), HP_STILE_W * s, HP_STILE_W * s, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=5))   # stile
+    ax.add_patch(Rectangle(d(SX + 3, -3), (HP_STILE_W - 6) * s, (HP_STILE_W - 6) * s, fc=BG, ec=C_OUT, lw=0.5, zorder=5))  # stile bore
     ax.plot([d(-RH - 15, 0)[0], d(SX + HP_STILE_W + 25, 0)[0]], [oy, oy], color=C_CL, lw=0.7, ls=(0, (8, 3, 2, 3)), zorder=8)   # pivot line
     ax.text(*d(SX + HP_STILE_W + 25, 0), "pivot line", fontsize=6, color=C_CL, va="center", **FONT)
     for wy, sgn in ((-HP_STILE_W, 1), (0, -1)):                                                         # fillet welds bracket→stile
         ax.add_patch(Polygon([d(SX, wy), d(SX, wy + sgn * 4), d(SX - 4, wy)], closed=True, fc=C_OUT, ec="none", zorder=7))
-    _leader(ax, *d(-RH * 0.7, RH * 0.7), ox - 50, oy + 78 * s, f"moving hub tube {fmt_dia(PIVOT_HUB_OD)}\n(welded to the bracket's\nsaddle-cut end)", color=C_OUT, fs=6.5)
-    _leader(ax, *d(0, -RP * 0.5), ox - 75, oy - 75 * s, f"FIXED post {fmt_in(PIVOT_POST_OD)} ({fmt_dia(PIVOT_POST_OD)})", color=C_OUT, fs=6.5)
-    _leader(ax, *d(SX + HP_STILE_W / 2, -HP_STILE_W), ox + 150 * s, oy - 80 * s, "LEAF PIVOT-EDGE STILE\n(2×2 RHS)", color=C_OUT, font=FONT_B, fs=6.5)
-    draw_dim_h(ax, d(RH, 0)[0], d(SX, 0)[0], oy + 18 * s, f"{fmt_mm(HP_HINGE_BRKT_L)} on the pivot line", fs=5.8, font=FONT)
-    draw_dim_h(ax, d(0, 0)[0], d(SX, 0)[0], oy + 36 * s, f"{fmt_mm(SX)}", fs=5.8, font=FONT)
+    _leader(ax, *d(-RH * 0.7, -RH * 0.7), ox - 50, oy + 78 * s, f"moving hub tube {fmt_dia(PIVOT_HUB_OD)}\n(welded to the bracket's\nsaddle-cut end)", color=C_OUT, fs=6.5)
+    _leader(ax, *d(0, RP * 0.5), ox - 75, oy - 75 * s, f"FIXED post {fmt_in(PIVOT_POST_OD)} ({fmt_dia(PIVOT_POST_OD)})", color=C_OUT, fs=6.5)
+    _leader(ax, *d(SX + HP_STILE_W / 2, -HP_STILE_W), ox + 150 * s, oy + 80 * s, "LEAF PIVOT-EDGE STILE\n(2×2 RHS)", color=C_OUT, font=FONT_B, fs=6.5)
+    draw_dim_h(ax, d(RH, 0)[0], d(SX, 0)[0], oy - 18 * s, f"{fmt_mm(HP_HINGE_BRKT_L)} on the pivot line", fs=5.8, font=FONT, above=False)
+    draw_dim_h(ax, d(0, 0)[0], d(SX, 0)[0], oy - 36 * s, f"{fmt_mm(SX)}", fs=5.8, font=FONT, above=False)
     draw_dim_v(ax, d(SX + HP_STILE_W, 0)[0] + 40, d(0, -HP_STILE_W)[1], oy, f"{fmt_mm(HP_STILE_W)} bracket\n= stile", fs=5.8, font=FONT, right=True)
 
     draw_notes(ax, [

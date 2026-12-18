@@ -3219,9 +3219,12 @@ def sheet_f9():
     axC.text(-40, pw + 22, f"C — EXTERIOR PLATE  ({pt}mm, 4× Ø13.5)", fontsize=7.2, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── View D — LEFT drop-in seat variant (BL/TL near), seat PLAN + side gusset: dowels + gusset instead of the M8 holes ──
+    #    Yd runs RIGHT → LEFT (the near wall at the right): the plan is seen from above (cargo-door edge at the bottom) and the
+    #    gusset elevation below it is seen from the cargo-door side.
     axD = fig.add_axes([0.65, 0.335, 0.27, 0.28]); axD.set_aspect("equal"); axD.axis("off")
     ze = -sw / 2 - 28 - FP_LIFT_NEAR_LEG_H                                                                 # gusset elevation: seat-top line
-    axD.set_xlim(-30, proj + 70); axD.set_ylim(ze - 34, sw / 2 + 36)
+    axD.set_xlim(proj + 70, -30); axD.set_ylim(ze - 34, sw / 2 + 36)
+    xD_l, xD_r = axD.get_xlim()                                                                            # page-left / page-right edges
     axD.add_patch(Rectangle((0, -sw / 2), proj, sw, fc="white", ec=OUT, lw=1.2, zorder=3))                # seat, from the back-plate face
     axD.add_patch(Rectangle((0, -sw / 2), pt, sw, fc="white", ec=OUT, lw=1.0, zorder=4))                  # upstand
     axD.plot([-6, proj + 6], [0, 0], color=DIM, lw=0.5, ls=(0, (8, 2, 1, 2)), zorder=4)                    # rail flange centerline
@@ -3240,23 +3243,23 @@ def sheet_f9():
     axD.plot([hx_] * 2, [hz_, ze - FP_CORNER_SEAT_T - 6], **WIT)
     draw_dim_h(axD, pt, pt + FP_LIFT_NEAR_LEG_L, ze - FP_CORNER_SEAT_T - 18, f"{FP_LIFT_NEAR_LEG_L}mm", fs=4.8, font=FONT, above=False)
     draw_dim_h(axD, pt, hx_, ze - FP_CORNER_SEAT_T - 6, f"{fmt_mm(hx_ - pt)}", fs=4.6, font=FONT, above=False)
-    draw_dim_v(axD, -8, ze, ze + FP_LIFT_NEAR_LEG_H, f"{FP_LIFT_NEAR_LEG_H}mm", fs=4.8, font=FONT)
-    draw_dim_v(axD, hx_ + 14, ze, hz_, f"{FP_LIFT_THUMB_Z}mm", fs=4.6, font=FONT, right=True)
+    draw_dim_v(axD, -8, ze, ze + FP_LIFT_NEAR_LEG_H, f"{FP_LIFT_NEAR_LEG_H}mm", fs=4.8, font=FONT, right=True)
+    draw_dim_v(axD, hx_ + 14, ze, hz_, f"{FP_LIFT_THUMB_Z}mm", fs=4.6, font=FONT)
     axD.plot([hx_, hx_ + 14], [hz_] * 2, **WIT)
-    axD.text(proj + 22, ze + 4, "weld: bottom (outer side only)\n+ the upstand edge", fontsize=4.6, color=DIM, **FONT)
-    axD.text(-30, ze + FP_LIFT_NEAR_LEG_H + 8, "side gusset, from the cargo-door side", fontsize=5.4, fontweight="bold", color=OUT, **FONT)
+    axD.text(proj + 22, ze + 4, "weld: bottom (outer side only)\n+ the upstand edge", fontsize=4.6, color=DIM, ha="right", **FONT)
+    axD.text(xD_r, ze + FP_LIFT_NEAR_LEG_H + 8, "side gusset, from the cargo-door side", fontsize=5.4, fontweight="bold", color=OUT, ha="right", **FONT)
     draw_dim_h(axD, 0, FP_LIFT_NEAR_PIN_YD[0], -sw / 2 - 8, f"{FP_LIFT_NEAR_PIN_YD[0]}mm", fs=4.8, font=FONT, above=False)
     draw_dim_h(axD, FP_LIFT_NEAR_PIN_YD[0], FP_LIFT_NEAR_PIN_YD[1], -sw / 2 - 8, f"{FP_LIFT_NEAR_PIN_YD[1] - FP_LIFT_NEAR_PIN_YD[0]}mm", fs=4.8, font=FONT, above=False)
-    draw_dim_v(axD, -16, lo - FP_LIFT_NEAR_LEG_T, lo, f"{FP_LIFT_NEAR_LEG_T}mm", fs=4.6, font=FONT)
-    draw_dim_v(axD, -26, lo, 0, f"{fmt_mm(-lo)}", fs=4.6, font=FONT)
-    draw_dim_v(axD, proj + 8, 0, 9, "9mm", fs=4.8, font=FONT, right=True)
-    draw_dim_v(axD, proj + 22, -sw / 2, sw / 2, f"{sw}mm", fs=5.0, font=FONT, right=True)
+    draw_dim_v(axD, -16, lo - FP_LIFT_NEAR_LEG_T, lo, f"{FP_LIFT_NEAR_LEG_T}mm", fs=4.6, font=FONT, right=True)
+    draw_dim_v(axD, -26, lo, 0, f"{fmt_mm(-lo)}", fs=4.6, font=FONT, right=True)
+    draw_dim_v(axD, proj + 8, 0, 9, "9mm", fs=4.8, font=FONT)
+    draw_dim_v(axD, proj + 22, -sw / 2, sw / 2, f"{sw}mm", fs=5.0, font=FONT)
     draw_dim_h(axD, 0, pt, sw / 2 + 6, f"{pt}mm", fs=4.6, font=FONT)
     draw_dim_h(axD, 0, proj, sw / 2 + 16, f"{proj}mm", fs=5.0, font=FONT)
-    draw_dim_v(axD, proj + 8, ze - FP_CORNER_SEAT_T, ze, f"{FP_CORNER_SEAT_T}mm", fs=4.6, font=FONT, right=True)
-    leader(axD, FP_LIFT_NEAR_PIN_YD[1] + 3, 12, proj + 20, sw / 2 + 8, f"2× {fmt_dia(FP_LIFT_PIN_D)} H7 THRU\n(dowels {fmt_dia(FP_LIFT_PIN_D)}×{FP_LIFT_NEAR_PIN_L}, pressed)", ha="left", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(axD, pt + FP_LIFT_NEAR_LEG_L * 0.6, ze + FP_LIFT_NEAR_LEG_H * 0.25, proj + 5, ze + FP_LIFT_NEAR_LEG_H - 12, f"SIDE GUSSET — new A36 plate, {FP_LIFT_NEAR_LEG_T}mm, right\ntriangle {FP_LIFT_NEAR_LEG_L} × {FP_LIFT_NEAR_LEG_H}mm in the seat/upstand corner at\nthe cargo-door edge; inner face flush with the\nrail web (plan above). Ø6.6 = M6 thumb screw,\nits edge ≥20mm from the sloped edge.", ha="left", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
-    axD.text(-30, sw / 2 + 30, "D — LEFT SEAT (BL/TL near), seat PLAN", fontsize=7.0, fontweight="bold", color=OUT, ha="left", **FONT)
+    draw_dim_v(axD, proj + 8, ze - FP_CORNER_SEAT_T, ze, f"{FP_CORNER_SEAT_T}mm", fs=4.6, font=FONT)
+    leader(axD, FP_LIFT_NEAR_PIN_YD[1] + 3, 12, proj + 20, sw / 2 + 8, f"2× {fmt_dia(FP_LIFT_PIN_D)} H7 THRU\n(dowels {fmt_dia(FP_LIFT_PIN_D)}×{FP_LIFT_NEAR_PIN_L}, pressed)", ha="right", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    leader(axD, pt + FP_LIFT_NEAR_LEG_L * 0.6, ze + FP_LIFT_NEAR_LEG_H * 0.25, xD_l, ze + FP_LIFT_NEAR_LEG_H * 0.6, f"SIDE GUSSET — new A36 plate,\n{FP_LIFT_NEAR_LEG_T}mm, right triangle {FP_LIFT_NEAR_LEG_L} × {FP_LIFT_NEAR_LEG_H}mm\nin the seat/upstand corner at\nthe cargo-door edge; inner face\nflush with the rail web (plan\nabove). Ø6.6 = M6 thumb screw,\nits edge ≥20mm from the sloped\nedge.", ha="left", fs=4.8, color=OUT, font=FONT, bbox=LBL_BG)
+    axD.text(xD_l, sw / 2 + 30, "D — LEFT SEAT (BL/TL near), seat PLAN", fontsize=7.0, fontweight="bold", color=OUT, ha="left", **FONT)
 
     # ── notes ──────────────────────────────────────────────────────────────────
     ax_n = fig.add_axes([0.06, 0.085, 0.90, 0.22]); ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100); ax_n.axis("off")
@@ -3339,32 +3342,32 @@ def sheet_f10():
     thumb, thumb_w = c0 + FP_LIFT_THUMB_YD, scr_w + FP_LIFT_FAR_THUMB_X   # vertical thumb screw, through the bottom leg
     lbl_offset=6
 
-    def lplan(ax):                                           # horizontal leg, seen from above
+    def lplan(ax):                                           # horizontal leg, seen from above (Yd runs right → left, cargo-door edge at the bottom)
         _outline(ax, [(0, 0), (LL, 0), (LL, hw), (0, hw)])
         ax.plot([0, LL], [lt] * 2, color=OUT, lw=0.9, zorder=5)                                 # vertical leg (its top edge band)
         ax.plot([c0] * 2, [-4, hw + 4], color=DIM, lw=0.6, ls=(0, (6, 2, 1, 2)), zorder=4)
-        ax.text(c0 + 2, hw + 4, "CUT", fontsize=4.8, color=DIM, va="bottom", **FONT)
+        ax.text(c0 + 2, hw + 4, "CUT", fontsize=4.8, color=DIM, va="bottom", ha="right", **FONT)
         for x in scrs:
             _hole(ax, x, scr_w, 3.3)
             ax.plot([x, x], [scr_w, -14], **WIT)
         draw_dim_h(ax, 0, LL, -26, f"{LL}mm", fs=5.6, font=FONT, above=False)
         draw_dim_h(ax, 0, scrs[0], -14, fmt_mm(scrs[0]), fs=5.0, font=FONT, above=False)
         draw_dim_h(ax, scrs[0], scrs[1], -14, fmt_mm(scrs[1] - scrs[0]), fs=5.0, font=FONT, above=False)
-        draw_dim_v(ax, LL + 8, 0, hw, fmt_mm(hw), fs=5.0, font=FONT, right=True)
+        draw_dim_v(ax, LL + 8, 0, hw, fmt_mm(hw), fs=5.0, font=FONT)
         ax.plot([-40, 0], [lt, lt], **WIT)                    # datum: the vertical leg's inner face
-        draw_dim_v(ax, -10, lt, scr_w, fmt_mm(scr_w - lt), fs=5.0, font=FONT)
+        draw_dim_v(ax, -10, lt, scr_w, fmt_mm(scr_w - lt), fs=5.0, font=FONT, right=True)
         _hole(ax, thumb, thumb_w, 3.3)
         ax.plot([thumb] * 2, [thumb_w, hw + 10], **WIT); ax.plot([thumb, -24], [thumb_w] * 2, **WIT)
         draw_dim_h(ax, 0, thumb, hw + 10, fmt_mm(thumb), fs=5.0, font=FONT)
-        draw_dim_v(ax, -24, lt, thumb_w, fmt_mm(thumb_w - lt), fs=5.0, font=FONT)
-        leader(ax, thumb + 3, thumb_w + 3, thumb + 10, hw + 26, f"Ø6.6 — M6 thumb screw up into the rail's tapped\nbottom flange (hole edge {fmt_mm(hw - thumb_w - 3.3)} off the free edge)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
-        leader(ax, scrs[1] + 3, scr_w - 3, LL + 14, -18, "2× Ø6.6 (M6 flat-head\ndown from the stub, nyloc below)", ha="left", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        draw_dim_v(ax, -24, lt, thumb_w, fmt_mm(thumb_w - lt), fs=5.0, font=FONT, right=True)
+        leader(ax, thumb + 3, thumb_w + 3, thumb + 10, hw + 26, f"Ø6.6 — M6 thumb screw up into the rail's tapped\nbottom flange (hole edge {fmt_mm(hw - thumb_w - 3.3)} off the free edge)", ha="right", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
+        leader(ax, scrs[1] + 3, scr_w - 3, LL + 14, -18, "2× Ø6.6 (M6 flat-head\ndown from the stub, nyloc below)", ha="right", fs=5.0, color=OUT, font=FONT, bbox=LBL_BG)
 
-    def lfront(ax):                                          # vertical leg, seen from the cargo-door side
+    def lfront(ax):                                          # vertical leg, seen from the cargo-door side (Yd right → left, as View A)
         _outline(ax, [(0, 0), (LL, 0), (LL, FP_LIFT_L_UP), (0, FP_LIFT_L_UP)])
         ax.plot([0, LL], [lt] * 2, color=OUT, lw=0.6, ls=(0, (2, 1.5)), zorder=5)             # horizontal leg behind
         draw_dim_h(ax, 0, LL, -10, fmt_mm(LL), fs=5.6, font=FONT, above=False)
-        draw_dim_v(ax, LL + 8, 0, FP_LIFT_L_UP, f"{fmt_mm(FP_LIFT_L_UP)} (trimmed)", fs=5.0, font=FONT, right=True)
+        draw_dim_v(ax, LL + 8, 0, FP_LIFT_L_UP, f"{fmt_mm(FP_LIFT_L_UP)} (trimmed)", fs=5.0, font=FONT)
         ax.text(LL / 2, 28, "no holes — it locates the rail web", fontsize=5.0, color=DIM, ha="center", **FONT)
 
     def lend(ax):                                            # end profile, the rail phantom seated in it
@@ -3408,8 +3411,8 @@ def sheet_f10():
         "(hex heads outside, nuts on the flange). Weld per AWS D1.1, 6mm fillet; zinc-rich prime. L bracket: 304, break edges, no finish.",
     ]
     _fab_sheet("F10", "film-plane-f10.png", "Left-rail lift-out hardware + far-left fixing — 304 L bracket (thumb screw), far flange + exterior plate",
-               [([0.03, 0.62, 0.42, 0.31], (-50, LL + 60), (-52, hw + 40), "A — L BRACKET, horizontal leg (plan)", lplan),
-                ([0.03, 0.34, 0.33, 0.25], (-30, LL + 40), (-40, FP_ANGLE_LEG + 24), "B — L BRACKET, vertical leg (cargo-door side)", lfront),
+               [([0.03, 0.62, 0.42, 0.31], (LL + 60, -50), (-52, hw + 40), "A — L BRACKET, horizontal leg (plan)", lplan),
+                ([0.03, 0.34, 0.33, 0.25], (LL + 40, -30), (-40, FP_ANGLE_LEG + 24), "B — L BRACKET, vertical leg (cargo-door side)", lfront),
                 ([0.37, 0.34, 0.12, 0.25], (-24, hw + 22), (-20, CD + 24), "C — END", lend),
                 ([0.52, 0.40, 0.44, 0.53], (-45, fl_w + 110), (-55, fl_h + 30), "D — FAR FLANGE / EXTERIOR PLATE", flange)], notes)
 

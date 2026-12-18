@@ -2316,7 +2316,8 @@ def draw_sheet10():
     hd, chd = SPRAY_CARRIAGE_HOLE_D / 2, SPRAY_CHEEK_HOLE_D / 2
     s_y0, s_x0 = WG_WHY - SPRAY_CARRIAGE_SLOT_L / 2, WG_WHX - SPRAY_CARRIAGE_SLOT_W / 2   # slot located corner
 
-    # ── PLAN view (looking down Z — Yd → right from datum A, X ↑ from datum B) + edge section below ──
+    # ── PLAN view (looking down Z — Yd outward → right from datum A, X ↑ from datum B: the −Yd wing at the LEFT beam
+    #    end, or the +Yd wing at the right end; the other two are this plate turned over) + edge section below ──
     ax = fig.add_axes([0.04, 0.22, 0.92, 0.75])
     ax.set_facecolor(C_BG); ax.set_aspect("equal"); ax.axis("off")
     ax.set_xlim(-62, WG_L + 96); ax.set_ylim(-104, WG_W + 46)
@@ -2380,7 +2381,7 @@ def draw_sheet10():
     leader(ax, s_y0 + SPRAY_CARRIAGE_SLOT_L, s_x0, WG_L + 8, -10,
            f"WHEEL SLOT\n{fmt_dia(WHEEL_DIA)} × {fmt_mm(WHEEL_WIDTH)} wheel + {fmt_mm(SPRAY_CARRIAGE_SLOT_CLR)} all round",
            fs=5.6, color=C_FRAME, font=FONT)
-    ax.text(0, WG_W + 36, "PLAN  (looking down Z — Yd × X)", ha="left", va="bottom",
+    ax.text(0, WG_W + 36, "PLAN, looking down — the −Yd wing at the LEFT beam end (Yd outward → right, X ↑)", ha="left", va="bottom",
             fontsize=8, fontweight="bold", color=C_FRAME, **FONT)
 
     # ── EDGE SECTION on the slot CL (thickness exaggerated), same Yd scale as the plan ──
@@ -2423,13 +2424,14 @@ def draw_sheet11():
     fig = plt.figure(figsize=(17, 12))
     fig.patch.set_facecolor(C_BG)
 
-    # ══ PLAN (looking down Z; near rim at TOP) ═════════════════════════════════
+    # ══ PLAN (looking down Z; X right, Yd up — near rim at the BOTTOM) ═════════
     ax = fig.add_axes([0.05, 0.42, 0.90, 0.54])
     ax.set_facecolor(C_BG); ax.axis("off"); ax.set_aspect("equal")
-    # plan y = depth, near rim (Yd0) at TOP → plot y = D - Yd
+    # plot y = D - Yd on an INVERTED y axis → Yd runs UP the page (near rim Yd0 at the bottom), so with X to the
+    # right the plan is seen from above
     def py(yd): return D - yd
     M = 520
-    ax.set_xlim(-M, W + M); ax.set_ylim(-M - 60, D + M)
+    ax.set_xlim(-M, W + M); ax.set_ylim(D + M, -M - 60)
 
     # pan outline
     ax.add_patch(Rectangle((0, 0), W, D, fill=False, ec=C_FRAME, lw=1.6, zorder=6))
@@ -2457,7 +2459,7 @@ def draw_sheet11():
                            fill=False, ec=C_FRAME, lw=1.3, zorder=9))
     ax.plot([sx0, sx1], [py(sy1) + PROC_TRAY_SUMP_D, py(sy0)], color="#AEAEAE", lw=0.0)  # noop keep bounds
 
-    # DATUM marker at near-rim left corner (local 0,0 → plot top-left)
+    # DATUM marker at near-rim left corner (local 0,0 → page bottom-left)
     dx, dyv = 0, py(0)
     ax.plot([dx], [dyv], marker="s", ms=7, mfc="white", mec=C_FRAME, mew=1.2, zorder=12)
     leader(ax, dx, dyv, -M + 60, dyv + 230,
@@ -2466,24 +2468,24 @@ def draw_sheet11():
 
     # ── dimensions ──
     draw_dim_h(ax, 0, W, -M + 180, f"{fmt_mm(W)} — OVERALL (2 panels, field-bolted)",
-               fs=7.5, font=FONT, above=False)
-    draw_dim_h(ax, 0, seam_r, -M + 360, f"PANEL (each) {fmt_mm(PANEL_W)} (cut)", fs=6.5, font=FONT, above=False)
+               fs=7.5, font=FONT, above=True)
+    draw_dim_h(ax, 0, seam_r, -M + 360, f"PANEL (each) {fmt_mm(PANEL_W)} (cut)", fs=6.5, font=FONT, above=True)
     draw_dim_v(ax, -M + 200, 0, D, f"{fmt_mm(D)}", fs=7.5, font=FONT, right=False)
-    # rim fold inset (near-rim, top-right corner — clear of the sump)
+    # rim fold inset (near-rim, bottom-right corner — clear of the sump)
     draw_dim_v(ax, W + 120, py(0), py(0) - rim, f"{fmt_mm(rim)}", fs=6.0, font=FONT, right=True)
     leader(ax, W - rim, py(rim), W - (W * 0.10), py(rim) + 160,
            f"RIM FOLD LINE — up-bend {fmt_mm(rim)} (all 4 sides)", ha="left", fs=6.0, color=C_FRAME, font=FONT)
 
-    # ── center seam: lap note (into lower-right interior) + bolt pitch (mid, right of seam) ──
+    # ── center seam: lap note (into the upper-right interior) + bolt pitch (mid, right of seam) ──
     leader(ax, cx, py(1500), cx + 560, py(1700),
            f"CENTER SEAM — {fmt_mm(SEAM_LAP)} shingle LAP (uphill over downhill), bolt row {fmt_mm(SEAM_BOLT_EDGE)}\nin from the over-panel edge; silicone-bedded + {SEAM_N_BOLTS}× M6×16 serrated flange nut (underside)",
            ha="left", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG)
-    # pitch dim between two MIDDLE bolts (clear of the top sump zone)
+    # pitch dim between two MIDDLE bolts (clear of the near-rim sump zone)
     bx = cx + 170
     ya, yb = SEAM_BOLT_MARGIN + 5 * SEAM_BOLT_PITCH, SEAM_BOLT_MARGIN + 6 * SEAM_BOLT_PITCH
     ax.plot([cx, bx], [py(ya), py(ya)], **WIT); ax.plot([cx, bx], [py(yb), py(yb)], **WIT)
     draw_dim_v(ax, bx, py(ya), py(yb), f"{fmt_mm(SEAM_BOLT_PITCH)} PITCH", fs=6.0, font=FONT, right=True)
-    # end margin dim at the FAR rim (empty bottom), last bolt → far rim
+    # end margin dim at the FAR rim (empty top), last bolt → far rim
     ylast = SEAM_BOLT_MARGIN + (SEAM_N_BOLTS - 1) * SEAM_BOLT_PITCH
     ax.plot([cx, bx], [py(ylast), py(ylast)], **WIT); ax.plot([0, bx], [py(D), py(D)], **WIT)
     draw_dim_v(ax, bx, py(ylast), py(D), f"{fmt_mm(SEAM_BOLT_MARGIN)} END", fs=5.5, font=FONT, right=True, lbl_bg=True)
@@ -2491,8 +2493,8 @@ def draw_sheet11():
     # ── sump: CL dim (high, clear of datum) + size dims + label into interior ──
     ax.plot([sump_x, sump_x], [py(0), py(0) + 400], **WIT)
     draw_dim_h(ax, 0, sump_x, py(0) + 350, f"SUMP CL  {fmt_mm(sump_x)} (from left edge)",
-               fs=6.0, font=FONT, above=True)
-    draw_dim_h(ax, sx0, sx1, py(sy1) - 60, f"{fmt_mm(PROC_TRAY_SUMP_W)}", fs=5.5, font=FONT, above=False, lbl_bg=True)
+               fs=6.0, font=FONT, above=False)
+    draw_dim_h(ax, sx0, sx1, py(sy1) - 60, f"{fmt_mm(PROC_TRAY_SUMP_W)}", fs=5.5, font=FONT, above=True, lbl_bg=True)
     draw_dim_v(ax, sx0 - 70, py(0), py(PROC_TRAY_SUMP_D), f"{fmt_mm(PROC_TRAY_SUMP_D)}", fs=5.5, font=FONT, right=False, lbl_bg=True)
     leader(ax, sump_x, py(PROC_TRAY_SUMP_D), sump_x + 250, py(460),
            f"PRESSED SUMP WELL {fmt_num(PROC_TRAY_SUMP_W)}×{fmt_mm(PROC_TRAY_SUMP_D)} × {fmt_mm(PROC_TRAY_SUMP_Z)} DEEP\n(stamped during forming — see SECTION)",
@@ -2505,7 +2507,7 @@ def draw_sheet11():
     ax.plot([gut_dim_x - 30, rim * 3], [py(gy), py(gy)], **WIT)
     draw_dim_v(ax, gut_dim_x, py(0), py(gy), f"{fmt_mm(PROC_TRAY_GUTTER_W)}", fs=5.5, font=FONT, right=False)
 
-    ax.text(W / 2, D + M - 40, "PLAN — PAN (looking down · near rim at top · X across · Yd down)",
+    ax.text(W / 2, -M - 20, "PLAN — PAN (looking down · X across · Yd up · near rim at the bottom)",
             ha="center", va="top", fontsize=8.5, fontweight="bold", color=C_FRAME, **FONT)
 
     # ══ SECTION (Yd × Z; vertical scale exaggerated) ══════════════════════════
@@ -2640,7 +2642,7 @@ def draw_sheet12():
     draw_dim_v(ax, L + dx - 2, 0, wb_y, f"{fmt_mm(wb_y)}", fs=6, font=FONT, right=True)
     leader(ax, E + XP + hr * 0.7, wb_y + hr * 0.7, E + XP - 4, LEG + 8,
            f"2× {fmt_dia(H_D)} THRU — WING BOLTS (same X as B)", fs=5.8, color=C_FRAME, font=FONT)
-    ax.text(0, -12, "vertical-leg outer face (beam side) at the bottom edge", ha="left", va="top", fontsize=5.5,
+    ax.text(0, -12, "looking down on the +Yd cheek at the LEFT beam end · vertical-leg outer face (beam side) at the bottom edge", ha="left", va="top", fontsize=5.5,
             color=C_DIM, **FONT)
     ax.text(-14, LEG / 2, "C", ha="left", va="center", fontsize=9, fontweight="bold", color=C_FRAME, **FONT)
 

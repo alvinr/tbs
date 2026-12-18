@@ -1397,7 +1397,8 @@ def sheet4():
 #   just outboard of the tray L edge (X<280) + a vertical post to the grate bottom +
 #   a cantilever arm reaching IN over the tray to the grate inner edge (X=580). The 3
 #   on the drum-exit punch-out (Yd 800–1560) get EXTENDED 4×1 arms to X=880.
-# View: looking along Yd (same as sheets 1, 3, 5).
+# View: looking DOWN — Yd runs right → left (near wall Yd0 at the RIGHT, as hinged-panel Sheets 1/2),
+#   X up the page toward the tray.
 # Zero processing tray contact — all supports outside or above the tray; the arm
 # underside (Z≈90) clears the full-width spray-bar top and the tray rim.
 # Scale ≈ 3.5:1 for clarity.
@@ -1424,7 +1425,7 @@ def sheet5():
 
     fig, ax = plt.subplots(figsize=(18, 8.5))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
-    ax.set_xlim(-110, 2460)                   # Yd (along the walkway)
+    ax.set_xlim(2460, -110)                   # Yd (along the walkway), reversed: near wall Yd0 at the RIGHT → seen from above
     ax.set_ylim(-360, 980)                    # X (reach toward the tray)
     ax.set_aspect("equal"); ax.axis("off")
     ax.text(1181, 955, "DETAIL C - LEFT WALKWAY SUPPORT + DRUM-EXIT PUNCH-OUT (plan, looking down)",
@@ -1436,7 +1437,7 @@ def sheet5():
             ha="center", va="center", fontsize=6, color="#3A7AB0", style="italic", zorder=2)
     # Tray rim line at X=280
     ax.plot([0, C_WID], [tray_x, tray_x], color=C_TRAY, lw=1.6, zorder=3)
-    ax.text(-95, legx - 8, "TRAY RIM (X280)\ntray + spray bar STAY at floor level",
+    ax.text(C_WID + 85, legx - 8, "TRAY RIM (X280)\ntray + spray bar STAY at floor level",
             ha="left", va="top", fontsize=5.5, color=C_TRAY, zorder=3)
 
     # Grate footprint + drum-exit punch-out
@@ -1472,9 +1473,9 @@ def sheet5():
     ax.text(1181, chain_x - 26, "BRACKET Yd SPACING (3 land on the punch-out edges 800/1560 + center 1180)",
             ha="center", va="top", fontsize=6, color=C_OUT, **FONT)
 
-    # Reach dims (left side)
-    draw_dim_v(ax, -55, legx, std, f"{fmt_mm(std - legx)} std (post CL)", fs=5.5, right=False, font=FONT)
-    draw_dim_v(ax, -100, legx, wide, f"{fmt_mm(wide - legx)} wide (post CL)", fs=5.5, right=False, font=FONT)
+    # Reach dims (near-wall side — page right)
+    draw_dim_v(ax, -55, legx, std, f"{fmt_mm(std - legx)} std (post CL)", fs=5.5, right=True, font=FONT)
+    draw_dim_v(ax, -100, legx, wide, f"{fmt_mm(wide - legx)} wide (post CL)", fs=5.5, right=True, font=FONT)
     # Punch-out Yd extent
     draw_dim_h(ax, wyl, wyr, wide + 30, f"{fmt_mm(wyr - wyl)} punch-out", fs=6, font=FONT)
 
@@ -1489,7 +1490,7 @@ def sheet5():
         "6. grate + punch-out lift out together before panel transport; brackets stay floor-bolted.",
         "   No kerb. Bracket section on Sheet 6.",
     ]
-    draw_notes(ax, notes, 10, -25, spacing=24, fs=6, ha="left", width=950, font=FONT)
+    draw_notes(ax, notes, C_WID - 10, -25, spacing=24, fs=6, ha="left", width=950, font=FONT)
 
     title_block(ax, "SHEET 5 OF 11",
                 drawing_title="PERIMETER WALKWAY",
@@ -1952,7 +1953,8 @@ def sheet7():
 # from 500mm (widened) to 300mm (standard).  Shows bearing plate on bracket
 # arm, M saddle clips, and grating bearing bar pattern.
 # Horizontal = Yd (0 = wall, positive toward container center)
-# Vertical   = X (negative = wide side, positive = narrow side)
+# Vertical   = X about the bracket, increasing DOWN the page: the X1265 (WALKWAY_NEAR_WIDE_X_L) bracket seen
+#              from above (wide side, +X, at the bottom); the X3093 bracket is its mirror
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet8():
     SC = 2.0  # 1:2 scale
@@ -1999,7 +2001,7 @@ def sheet8():
     C_GUSSET     = "#909098"
 
     # Bracket center is at X=0 in local coords
-    # Wide grating on the -X side (left in diagram), std on +X side (right)
+    # Wide grating at the bottom of the page (plot y < 0), standard at the top
 
     # ── Wall ─────────────────────────────────────────────────────────────────
     ax.add_patch(Rectangle(((-40), (-SHOW_X)),
@@ -2047,7 +2049,7 @@ def sheet8():
            color=C_DIM, fs=5.5, ha="left", va="bottom",
            arrow_style="-|>", font=FONT)
 
-    # ── Wide grating (−X side) ───────────────────────────────────────────────
+    # ── Wide grating (bottom) ────────────────────────────────────────────────
     # Grating extends from Yd=0 to Yd=W_WIDE (500mm), from X=-SHOW_X to X≈0
     gw_x0 = -SHOW_X
     gw_x1 = -BEARING_PLATE_W / 2  # ends at bearing plate edge
@@ -2060,7 +2062,7 @@ def sheet8():
             ha="center", va="center", fontsize=7, color=C_OUT, backgroundcolor="#FFFFFF",
             **FONT, zorder=20, alpha=0.8)
 
-    # ── Standard grating (+X side) ───────────────────────────────────────────
+    # ── Standard grating (top) ──────────────────────────────────────────────
     gs_x0 = BEARING_PLATE_W / 2   # starts at bearing plate edge
     gs_x1 = SHOW_X
     ax.add_patch(Rectangle(((0), (gs_x0)),
@@ -2173,7 +2175,7 @@ def sheet8():
             ha="center", va="top", fontsize=9, color=C_OUT,
             weight="bold", **FONT, zorder=20)
     ax.text((W_WIDE / 2), (TITLE_Y - 35),
-            "LOOKING DOWN · WALL AT LEFT · Yd HORIZONTAL · X VERTICAL",
+            f"LOOKING DOWN · WALL AT LEFT · Yd → RIGHT · X ↓ — X{fmt_mm(WALKWAY_NEAR_WIDE_X_L)} BRACKET (X{fmt_mm(WALKWAY_NEAR_WIDE_X_R)} IS ITS MIRROR)",
             ha="center", va="top", fontsize=6, color=C_DIM,
             **FONT, zorder=20)
 
@@ -2197,7 +2199,7 @@ def sheet8():
     title_block(ax, "SHEET 8 OF 11",
                 drawing_title="PERIMETER WALKWAY",
                 subtitle="WIDTH TRANSITION DETAIL — PLAN VIEW AT BRACKET",
-                scale_note="SCALE 1:2 · LOOKING DOWN · Yd HORIZONTAL / X VERTICAL",
+                scale_note="SCALE 1:2 · LOOKING DOWN · Yd → RIGHT / X ↓",
                 height=0.06)
 
     fig.savefig(os.path.join(DIAGRAMS_DIR, "walkway-sheet8.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
@@ -2379,13 +2381,14 @@ def sheet10():
         """A butt joint between two grate pieces (each landing on a support)."""
         ax.plot([x, x], [y0 - 20, y1 + 20], color=C_OUT, lw=1.6, ls=(0, (5, 3)), zorder=8)
 
-    def clips(x0, x1, y, n_edge=2, ysp=None):
-        """Tick the clip positions along a bearing edge from x0..x1 at `pitch`, + the two ends."""
+    def clips(x0, x1, y, n_edge=2, ysp=None, mx=lambda v: v):
+        """Tick the clip positions along a bearing edge from x0..x1 at `pitch`, + the two ends (`mx` maps a piece
+        coordinate to the page — the Yd-running pieces are drawn mirrored)."""
         xs = list(np.arange(x0, x1 + 1, pitch))
         if xs[-1] < x1 - 30:
             xs.append(x1)
         for x in xs:
-            ax.plot([x], [y], marker="s", ms=3.4, color=C_CLIP, zorder=9)
+            ax.plot([mx(x)], [y], marker="s", ms=3.4, color=C_CLIP, zorder=9)
         return len(xs)
 
     def chain(pts, y_dim):
@@ -2394,44 +2397,48 @@ def sheet10():
             if b - a >= 25:
                 draw_dim_h(ax, a, b, y_dim, f"{fmt_mm(b - a)}", fs=4.5, above=False, font=FONT)
 
+    # The LEFT + RIGHT pieces run along Yd: drawn seen from above with X up the page, so Yd runs right → left
+    # (far wall Yd2362 at the piece's left end) — `yd` maps a Yd station to the page.
+    def yd(v): return lr_len - v
+
     y = 2850
-    # ── LEFT piece (2362 × 300, punch-out to 600 over Yd800-1560, muslin notch) ──
+    # ── LEFT piece (2362 × 300, punch-out to 600 over Yd800-1560, muslin notch — both on the tray edge, up) ──
     ax.add_patch(Rectangle((0, y), lr_len, W, fc=C_GRP, ec=C_OUT, lw=1.4, zorder=5))
-    ax.add_patch(Rectangle((lw_l, y + W), lw_r - lw_l, lw_w - W, fc=C_GRP, ec=C_OUT, lw=1.4, zorder=5))  # punch-out
-    ax.text(lw_l + (lw_r - lw_l) / 2, y + W + (lw_w - W) / 2, "DRUM-EXIT\nPUNCH-OUT\n600 deep",
+    ax.add_patch(Rectangle((yd(lw_r), y + W), lw_r - lw_l, lw_w - W, fc=C_GRP, ec=C_OUT, lw=1.4, zorder=5))  # punch-out
+    ax.text(yd((lw_l + lw_r) / 2), y + W + (lw_w - W) / 2, "DRUM-EXIT\nPUNCH-OUT\n600 deep",
             ha="center", va="center", fontsize=6, color="#206020", fontweight="bold", **FONT, zorder=7)
-    ax.add_patch(Rectangle((mn0, y), mnw, mnd, fc="#FFFFFF", ec=C_CUT, lw=1.1, ls=(0, (3, 2)), zorder=6))  # muslin notch
-    ax.text(0, y + lw_w + 80, "LEFT WALKWAY GRATE (removable lift-out) — 1 pc, no clips (gravity)",
+    ax.add_patch(Rectangle((yd(mn0 + mnw), y + W - mnd), mnw, mnd, fc="#FFFFFF", ec=C_CUT, lw=1.1, ls=(0, (3, 2)), zorder=6))  # muslin notch
+    ax.text(0, y + lw_w + 80, "LEFT WALKWAY GRATE (removable lift-out) — 1 pc, no clips (gravity) · from above: tray edge UP, far wall LEFT",
             ha="left", va="bottom", fontsize=7, color=C_OUT, fontweight="bold", **FONT)
     draw_dim_h(ax, 0, lr_len, y - 60, f"{fmt_mm(lr_len)}", fs=4.5, above=False, font=FONT)
     draw_dim_v(ax, -60, y, y + W, f"{fmt_mm(W)}", fs=5.5, right=False, font=FONT)
     # cutout dims — punch-out (width above, 600 depth on the right) + muslin notch depth + position chain
-    draw_dim_h(ax, lw_l, lw_r, y + lw_w + 30, f"{fmt_mm(lw_r - lw_l)}", fs=4.5, font=FONT)
-    draw_dim_v(ax, lw_r + 58, y, y + lw_w, f"{fmt_mm(lw_w)}", fs=4.5, right=True, font=FONT)
-    draw_dim_v(ax, mn0 - 26, y, y + mnd, f"{fmt_mm(mnd)}", fs=4.5, right=False, font=FONT)
-    ax.text(mn0 + mnw + 20, y + mnd / 2, f"MUSLIN NOTCH {mnd}×{mnw}", ha="left", va="center",
+    draw_dim_h(ax, yd(lw_r), yd(lw_l), y + lw_w + 30, f"{fmt_mm(lw_r - lw_l)}", fs=4.5, font=FONT)
+    draw_dim_v(ax, yd(lw_l) + 58, y, y + lw_w, f"{fmt_mm(lw_w)}", fs=4.5, right=True, font=FONT, lbl_bg=True)
+    draw_dim_v(ax, yd(mn0 + mnw) - 26, y + W - mnd, y + W, f"{fmt_mm(mnd)}", fs=4.5, right=False, font=FONT)
+    ax.text(yd(mn0) + 20, y + W - mnd / 2, f"MUSLIN NOTCH {mnd}×{mnw}", ha="left", va="center",
             fontsize=5.5, color=C_CUT, **FONT, zorder=9)
-    chain([0, lw_l, lw_r, mn0, mn0 + mnw, lr_len], y - 108)
+    chain([yd(v) for v in (0, lw_l, lw_r, mn0, mn0 + mnw, lr_len)], y - 108)
 
-    # ── RIGHT piece (2362 × 245, muslin notch) ──
+    # ── RIGHT piece (2362 × 245, muslin notch on the tray edge, down) ──
     y = 2250
     ax.add_patch(Rectangle((0, y), lr_len, RW, fc=C_GRP, ec=C_OUT, lw=1.4, zorder=5))
-    ax.add_patch(Rectangle((mn0, y), mnw, mnd, fc="#FFFFFF", ec=C_CUT, lw=1.1, ls=(0, (3, 2)), zorder=6))
-    rj = [round(yd + RWK_ARM_W / 2) for yd in RWK_UP_YDS]      # splits at the cantilever-arm centers
+    ax.add_patch(Rectangle((yd(mn0 + mnw), y), mnw, mnd, fc="#FFFFFF", ec=C_CUT, lw=1.1, ls=(0, (3, 2)), zorder=6))
+    rj = [round(u + RWK_ARM_W / 2) for u in RWK_UP_YDS]      # splits at the cantilever-arm centers (Yd)
     for jx in rj:
-        joint(jx, y, y + RW)
-    ax.text((rj[0] + rj[1]) / 2, y + RW / 2, "CENTER\n(corridor\nbridge)", ha="center", va="center",
+        joint(yd(jx), y, y + RW)
+    ax.text(yd((rj[0] + rj[1]) / 2), y + RW / 2, "CENTER\n(corridor\nbridge)", ha="center", va="center",
             fontsize=4.5, color=C_OUT, **FONT, zorder=7)
-    nc = sum(clips(a, b, y - 8) + clips(a, b, y + RW + 8) for a, b in zip([0] + rj, rj + [lr_len]))
-    ax.text(0, y + RW + 80, f"RIGHT WALKWAY GRATE (cantilever) — 3 pcs split at the arm centers · {nc} clips (WF5)",
+    nc = sum(clips(a, b, y - 8, mx=yd) + clips(a, b, y + RW + 8, mx=yd) for a, b in zip([0] + rj, rj + [lr_len]))
+    ax.text(0, y + RW + 80, f"RIGHT WALKWAY GRATE (cantilever) — 3 pcs split at the arm centers · {nc} clips (WF5) · from above: tray edge DOWN, far wall LEFT",
             ha="left", va="bottom", fontsize=7, color=C_OUT, fontweight="bold", **FONT)
     draw_dim_h(ax, 0, lr_len, y - 60, f"{fmt_mm(lr_len)}", fs=4.5, above=False, font=FONT)
     draw_dim_v(ax, -60, y, y + RW, f"{fmt_mm(RW)}", fs=4.5, right=False, font=FONT)
     # muslin notch — depth + width + position chain
-    draw_dim_v(ax, mn0 - 26, y, y + mnd, f"{fmt_mm(mnd)}", fs=4.5, right=False, font=FONT)
-    ax.text(mn0 + mnw + 20, y + mnd / 2, f"MUSLIN NOTCH {mnd}×{mnw}", ha="left", va="center",
+    draw_dim_v(ax, yd(mn0 + mnw) - 26, y, y + mnd, f"{fmt_mm(mnd)}", fs=4.5, right=False, font=FONT)
+    ax.text(yd(mn0) + 20, y + mnd / 2, f"MUSLIN NOTCH {mnd}×{mnw}", ha="left", va="center",
             fontsize=5.5, color=C_CUT, **FONT, zorder=9)
-    chain([0, rj[0], rj[1], mn0, mn0 + mnw, lr_len], y - 108)
+    chain([yd(v) for v in (0, rj[0], rj[1], mn0, mn0 + mnw, lr_len)], y - 108)
 
     # ── NEAR piece (4049 × 300, widened to 500 over X1165-3193, spray slit, GRP seam) ──
     y = 1350

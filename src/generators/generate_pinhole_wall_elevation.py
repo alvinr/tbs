@@ -73,6 +73,8 @@ Z_HI = C_HGT + PAD_Z_TOP         # 2838
 YD_EXAG = 1.5                    # plan view Yd exaggeration factor
 PLAN_Y_LO = -240                 # plan Y range (plan_sy units)
 PLAN_Y_HI = 1260
+PLAN_WALL_Y = 960                # plan y of the pinhole wall (Yd=0): Yd runs DOWN the page so the plan, under
+                                 # the mirrored interior elevation (X increasing to the left), is seen from above
 
 def sx(x_mm):
     """X position in mm — axis inversion handles interior-view mirror."""
@@ -679,15 +681,15 @@ EP_DEPTH_YD     = 160    # electrical panel box depth (mm)
 BA_DEPTH_YD     = BA_D
 
 def plan_sy(yd_mm):
-    """Convert Yd (mm from wall) to plan view y coordinate (1.5× exag.)."""
-    return yd_mm * YD_EXAG
+    """Convert Yd (mm from wall) to plan view y coordinate (1.5× exag., wall at the top)."""
+    return PLAN_WALL_Y - yd_mm * YD_EXAG
 
 def plan_block(xl, xr, yd_near, yd_far, label, fc, *,
                ec=C_OUT, lw=1.0, ls="-", alpha=0.75,
                label_fs=4.5, label_color=C_OUT, zorder=5):
     """Draw a component footprint rectangle on the plan view (ax2)."""
-    y_draw = plan_sy(yd_near)
-    h_draw = plan_sy(yd_far) - plan_sy(yd_near)
+    y_draw = plan_sy(yd_far)
+    h_draw = plan_sy(yd_near) - plan_sy(yd_far)
     ax2.add_patch(mpatches.FancyBboxPatch(
         (xl, y_draw), xr - xl, h_draw,
         boxstyle="square,pad=0", fc=fc, ec=ec,
@@ -702,13 +704,13 @@ def plan_block(xl, xr, yd_near, yd_far, label, fc, *,
 # ── Container wall line (Yd=0) ──────────────────────────────────────────────
 ax2.plot([0, C_LEN], [plan_sy(0), plan_sy(0)],
         color=C_OUT, lw=2.5, zorder=2)
-ax2.text(C_LEN / 2, plan_sy(0) - 36,
-        "PINHOLE WALL (Yd = 0)", ha="center", va="top",
+ax2.text(C_LEN / 2, plan_sy(0) + 36,
+        "PINHOLE WALL (Yd = 0)", ha="center", va="bottom",
         fontsize=5, color=C_OUT, fontweight="bold", zorder=10, **FONT)
 
 # ── Walkway grating zone (X=580-4629, Yd=0-300mm) ──────────────────────────
 ax2.add_patch(mpatches.FancyBboxPatch(
-    (WK_X_L, plan_sy(0)), WK_X_R - WK_X_L, plan_sy(WALKWAY_W) - plan_sy(0),
+    (WK_X_L, plan_sy(WALKWAY_W)), WK_X_R - WK_X_L, plan_sy(0) - plan_sy(WALKWAY_W),
     boxstyle="square,pad=0", fc="#F0F0F0", ec="none", alpha=0.5, zorder=1))
 for hx in range(int(WK_X_L), int(WK_X_R), 200):
     ax2.plot([hx, hx + 100],
@@ -721,8 +723,8 @@ ax2.text(500, plan_sy(WALKWAY_W / 2),
 # ── Walkway outer edge (Yd=300mm) ──────────────────────────────────────────
 ax2.plot([0, C_LEN], [plan_sy(WALKWAY_W), plan_sy(WALKWAY_W)],
         color=C_OUT, lw=1.0, ls="--", zorder=2)
-ax2.text(50, plan_sy(WALKWAY_W) + 18,
-        "WALKWAY OUTER EDGE (Yd = 300)", ha="left", va="bottom",
+ax2.text(50, plan_sy(WALKWAY_W) - 18,
+        "WALKWAY OUTER EDGE (Yd = 300)", ha="right", va="top",
         fontsize=4.5, color=C_DIM, zorder=10, **FONT)
 
 # ── Component footprints ────────────────────────────────────────────────────
@@ -764,7 +766,7 @@ for solid_pass in (False, True):
                    lw=lw_c, ls=ls_c, alpha=alpha, zorder=zo,
                    label_fs=lbl_fs, label_color=lbl_col)
 
-# Z range annotations inside solid components (lower portion)
+# Z range annotations inside solid components (wall-side portion)
 for k, (name, xl, xr, yn, yf, color, zr) in enumerate(plan_comps):
     if not comp_solid[k]:
         continue
@@ -777,15 +779,15 @@ for k, (name, xl, xr, yn, yf, color, zr) in enumerate(plan_comps):
 ax2.plot([PROC_TRAY_X_L, PROC_TRAY_X_R],
         [plan_sy(PROC_TRAY_YD_NEAR), plan_sy(PROC_TRAY_YD_NEAR)],
         color=C_TRAY_EC, lw=0.8, ls=":", zorder=4)
-ax2.text(PROC_TRAY_X_R - 150, plan_sy(PROC_TRAY_YD_NEAR) + 12,
-        "PROC TRAY NEAR RIM (Yd = 80)", ha="right", va="bottom",
+ax2.text(PROC_TRAY_X_R - 150, plan_sy(PROC_TRAY_YD_NEAR) - 12,
+        "PROC TRAY NEAR RIM (Yd = 80)", ha="right", va="top",
         fontsize=4.0, color=C_TRAY_EC, zorder=10, **FONT)
 
 # ── Widened walkway section (EP/BAT zone, 500mm) ───────────────────────────
 ax2.add_patch(mpatches.FancyBboxPatch(
-    (WALKWAY_NEAR_WIDE_X_L, plan_sy(WALKWAY_W)),
+    (WALKWAY_NEAR_WIDE_X_L, plan_sy(WALKWAY_NEAR_WIDE_W)),
     WALKWAY_NEAR_WIDE_X_R - WALKWAY_NEAR_WIDE_X_L,
-    plan_sy(WALKWAY_NEAR_WIDE_W) - plan_sy(WALKWAY_W),
+    plan_sy(WALKWAY_W) - plan_sy(WALKWAY_NEAR_WIDE_W),
     boxstyle="square,pad=0", fc="#E8FFE8", ec="#66AA66",
     lw=1.0, ls="--", alpha=0.4, zorder=2))
 ax2.text((WALKWAY_NEAR_WIDE_X_L + WALKWAY_NEAR_WIDE_X_R) / 2,
@@ -818,8 +820,8 @@ for _yd_val in range(0, 601, 100):
     ax2.text(_yd_scale_x - 24, _y, f"{_yd_val}",
             ha="left", va="center", fontsize=4.0, color=C_DIM,
             zorder=10, **FONT)
-ax2.text(_yd_scale_x - 24, plan_sy(300) + 75,
-        "Yd (mm)\n↑ INTO CONTAINER", ha="left", va="bottom",
+ax2.text(_yd_scale_x - 24, plan_sy(600) - 40,
+        "Yd (mm)\n↓ INTO CONTAINER", ha="left", va="top",
         fontsize=4, color=C_DIM, fontweight="bold", zorder=10, **FONT)
 
 # ── Section title ───────────────────────────────────────────────────────────

@@ -82,7 +82,7 @@ from tbs_constants import PANEL_CORNER_YD_L, PANEL_CORNER_YD_R
 from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T
 from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_ANCHOR_PITCH, LT_FRAME_RHS, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
 from tbs_constants import (HP_CORNER_BAYS, hp_skin_gap, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF,
-                           HP_RIB_W, HP_RIB_T)
+                           HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES)
 from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_T, HP_TOP_BRUSH_DROP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_TOP_BRUSH_FLANGE_W, HP_TOP_BRUSH_FLANGE_T, HP_TOP_BRUSH_CHAN_W, HP_TOP_BRUSH_HOLDER_H, HP_TOP_BRUSH_XC, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD, LT_STAY_RING_H
 
 # Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
@@ -373,33 +373,53 @@ def corner_beams():
                      for tag, z in (("top", zt), ("bottom", zb)))
 
 
+def _gaps(lo, hi, cuts):
+    """[lo, hi] less each (c0, c1) cut — the runs left between notches."""
+    runs, z = [], lo
+    for c0, c1 in sorted(cuts):
+        if c1 > lo and c0 < hi:
+            if c0 > z:
+                runs.append((z, c0))
+            z = max(z, c1)
+    return runs + ([(z, hi)] if z < hi else [])
+
+
 def corner_skins():
     """Corner-zone skins (hingepanel Sheet 20), both faces of each corner bay: 1/8in HDPE floating in a 9001K936 Al
     U-channel whose inner leg is bonded to the frame face round the bay (open end flush with the bay edge), so each skin
-    stands HP_SKIN_STANDOFF off the frame face; one 1×1×1/8in Al angle rib per skin on the bay CL."""
-    R, L, W, H, T = BRACE_RHS, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T
+    stands HP_SKIN_STANDOFF off the frame face; one 1×1×1/8in Al angle rib per skin on the bay CL. On the interior face the
+    stile-side channel stops HP_NOTCH_CLR short of each stile fitting (HP_SKIN_NOTCHES) and the skin is notched round it."""
+    R, L, W, H, T, C = BRACE_RHS, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_NOTCH_CLR
     so, st = HP_SKIN_STANDOFF, PANEL_SKIN_T
     p = []
     for nm, y0, y1, z0, z1 in HP_CORNER_BAYS:
         gy, gz = hp_skin_gap(y1 - y0 + 2 * L), hp_skin_gap(z1 - z0 + 2 * L)
         sy0, sy1, sz0, sz1 = y0 - (L - gy), y1 + (L - gy), z0 - (L - gz), z1 + (L - gz)
         yc = (y0 + y1) / 2
+        stile_edge = "near" if nm == "NEAR" else "far"
         for face, sg, xf in (("exterior", -1, 0), ("interior", 1, R)):
+            cuts = [(c0 - C, c1 + C) for c0, c1 in HP_SKIN_NOTCHES[nm]] if sg > 0 else []
             xs = xf + sg * so if sg > 0 else xf - so - st          # skin's low-X face
             xo = xf if sg > 0 else xf - W                          # channel's low-X face
-            p.append(ruby_box(f"Corner skin {nm} {face} (1/8in HDPE)", xs, sy0, sz0, st, sy1 - sy0, sz1 - sz0,
-                              color=C_PLASTIC, alpha=0.6))
+            skin = f"Corner skin {nm} {face} (1/8in HDPE)"
+            if cuts:   # field + the notched strip along the stile-side edge
+                ya, yb = (y0 + C, sy1) if stile_edge == "near" else (sy0, y1 - C)
+                ea, eb = (sy0, y0 + C) if stile_edge == "near" else (y1 - C, sy1)
+                p.append(ruby_box(skin, xs, ya, sz0, st, yb - ya, sz1 - sz0, color=C_PLASTIC, alpha=0.6))
+                p += [ruby_box(f"{skin} edge", xs, ea, za, st, eb - ea, zb_ - za, color=C_PLASTIC, alpha=0.6)
+                      for za, zb_ in _gaps(sz0, sz1, cuts)]
+            else:
+                p.append(ruby_box(skin, xs, sy0, sz0, st, sy1 - sy0, sz1 - sz0, color=C_PLASTIC, alpha=0.6))
             # channel per edge: web on the frame side + the two legs (inner bonded to the frame, outer over the skin)
-            for edge, ya, yb, za, zb_, along_z in (("near", y0 - H, y0, z0 - H, z1 + H, True),
-                                                   ("far", y1, y1 + H, z0 - H, z1 + H, True),
-                                                   ("bottom", y0, y1, z0 - H, z0, False),
-                                                   ("top", y0, y1, z1, z1 + H, False)):
-                web = (ya, yb - (H - T), za, zb_) if edge == "near" else (ya + (H - T), yb, za, zb_) if edge == "far" else \
-                      (ya, yb, za, zb_ - (H - T)) if edge == "bottom" else (ya, yb, za + (H - T), zb_)
+            for edge, ya, yb, za, zb_ in (("near", y0 - H, y0, z0 - H, z1 + H), ("far", y1, y1 + H, z0 - H, z1 + H),
+                                          ("bottom", y0, y1, z0 - H, z0), ("top", y0, y1, z1, z1 + H)):
                 tag = f"Corner U-channel 9001K936 {nm} {face} {edge}"
-                p.append(ruby_box(f"{tag} web", xo, web[0], web[2], W, web[1] - web[0], web[3] - web[2], color=C_ALUM))
-                for leg, xl in (("bonded leg", xf - T if sg < 0 else xf), ("outer leg", xo if sg < 0 else xo + W - T)):
-                    p.append(ruby_box(f"{tag} {leg}", xl, ya, za, T, yb - ya, zb_ - za, color=C_ALUM))
+                for za, zb_ in (_gaps(za, zb_, cuts) if edge == stile_edge else [(za, zb_)]):
+                    web = (ya, yb - (H - T), za, zb_) if edge == "near" else (ya + (H - T), yb, za, zb_) if edge == "far" else \
+                          (ya, yb, za, zb_ - (H - T)) if edge == "bottom" else (ya, yb, za + (H - T), zb_)
+                    p.append(ruby_box(f"{tag} web", xo, web[0], web[2], W, web[1] - web[0], web[3] - web[2], color=C_ALUM))
+                    for leg, xl in (("bonded leg", xf - T if sg < 0 else xf), ("outer leg", xo if sg < 0 else xo + W - T)):
+                        p.append(ruby_box(f"{tag} {leg}", xl, ya, za, T, yb - ya, zb_ - za, color=C_ALUM))
             # rib: flat leg on the skin's inner face, upright leg into the cavity (ends butted to the frame)
             xr = xf + sg * so - (HP_RIB_T if sg > 0 else 0)
             p.append(ruby_box(f"Corner rib {nm} {face} (1×1×1/8in Al angle) flat", xr, yc - HP_RIB_W / 2, z0,

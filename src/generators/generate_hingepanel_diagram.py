@@ -3380,8 +3380,9 @@ def sheet20():
     from tbs_constants import (HP_SKIN_CTE, HP_SKIN_DT, HP_SKIN_RIVET_P, HP_SKIN_SLOT_L, PANEL_FAN_BAND_Z,
                                PANEL_FLOOR_GAP_SIDE, PIVOT_YD, HP_JAMB_YD_L, HP_JAMB_YD_R, PANEL_CUT_YD,
                                HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_UCH_SLOT, HP_UCH_LEG, HP_SKIN_STANDOFF, HP_CORNER_BAYS,
-                               hp_skin_gap, HP_RIB_W, HP_RIB_T)
+                               hp_skin_gap, HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES)
     R = BRACE_RHS
+    _zr = lambda cuts: ", Z".join(f"{fmt_num(a - HP_NOTCH_CLR)}–{fmt_num(b + HP_NOTCH_CLR)}" for a, b in cuts)
     corners = (("NEAR", PANEL_CUT_YD, HP_JAMB_YD_L + R, PANEL_FAN_BAND_Z),
                ("FAR", HP_JAMB_YD_R, PIVOT_YD, PANEL_FLOOR_GAP_SIDE))
     z_top = PANEL_Z_TOP
@@ -3469,6 +3470,10 @@ def sheet20():
         "under 15%.",
         "5. Rivets (skin → rib only): 1/8in 18-8 SS blind, grip 0.188–0.250in (97525A425, panel-surround-rivets), "
         "drill #30 (Ø3.3); interior faces matte black.",
+        f"6. Interior skins only: the stile-side channel stops {HP_NOTCH_CLR}mm short of each fitting welded to the stile, "
+        f"and the skin edge is notched round it to {HP_NOTCH_CLR}mm inside the bay edge — NEAR: the cam-latch stand-off bar "
+        f"(Z{_zr(HP_SKIN_NOTCHES['NEAR'])}); FAR: the 3 hub hinge brackets (Z{_zr(HP_SKIN_NOTCHES['FAR'])}). "
+        "The exterior skin is unbroken.",
     ], 1, 99, spacing=3, fs=6.5, font=FONT, width=75, wrap=88)
     ax_tb = fig.add_axes([0.03, 0.005, 0.94, 0.05])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")

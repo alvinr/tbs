@@ -2113,6 +2113,13 @@ HP_LATCH_H          = 70     # cam-latch stand-off bar / bridge tab / strike dou
 HP_LATCH_BAR_W      = 40     # stand-off bar width (Yd)
 HP_LATCH_TAB_IN     = 30     # bridge tab starts this far below the latch axis (Yd)
 HP_LATCH_STRIKE_IN  = 50     # strike doubler starts this far below the latch axis (Yd), runs to the box web
+# Interior-face corner skins meet fittings welded to the stile faces their edge channel bonds to: the cam-latch stand-off bar
+# (near, free-edge stile) and the hub hinge brackets (far, pivot stile). The interior channel stops HP_NOTCH_CLR short of each
+# and the interior skin is notched round it (hingepanel Sheet 20). (z0, z1) per fitting on that corner's stile-side edge.
+HP_NOTCH_CLR = 3
+HP_SKIN_NOTCHES = {"NEAR": tuple((z - HP_LATCH_H / 2, z + HP_LATCH_H / 2) for z in HP_LATCH_ZS
+                                 if z + HP_LATCH_H / 2 > HP_CORNER_BAYS[0][3] - HP_UCH_H),
+                   "FAR": tuple((z, z + HP_HINGE_BRKT_H) for z in HP_HINGE_BRKT_ZS)}
 HP_LATCH_HEAD_L     = 32     # 1619A74 head length (1.26in) — handle-side face → body
 HP_LATCH_HEAD_D     = 20     # 1619A74 head Ø
 HP_LATCH_SHANK_D    = 16     # 1619A74 shank Ø

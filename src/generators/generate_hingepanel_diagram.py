@@ -3457,7 +3457,7 @@ def sheet20():
         "4. No horizontal ribs: the bays are more than 3:1 tall, so a horizontal rib would cut the mid-bay deflection by "
         "under 15%.",
         "5. Rivets: 1/8in 18-8 SS blind (panel-surround-rivets), drill #30 (Ø3.3); interior faces matte black.",
-    ], 1, 99, spacing=5.2, fs=6.2, font=FONT, width=98, wrap=88)
+    ], 1, 99, spacing=3, fs=6.5, font=FONT, width=75, wrap=88)
     ax_tb = fig.add_axes([0.03, 0.005, 0.94, 0.05])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 20 OF {HP_SHEETS}", drawing_title="HINGED LIGHT-TRAP PANEL",

@@ -19,13 +19,13 @@ All prices USD.
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,376 | $4,816 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $2,733 | $3,153 |
 | 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,680 | $3,546 |
-| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $3,140 | $3,176 |
+| 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $3,164 | $3,177 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $294 | $306 |
 | 8. Cooling & ventilation | $1,169 | $1,319 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$35,008** | **~$43,077** |
+| **TOTAL (base build + 50-print run)** | **~$35,032** | **~$43,078** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -53,12 +53,12 @@ Where each part lives in the container — the pinhole wall between the left and
 | Zone | Where | Line items | Est. cost |
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 120 | $6,350–$7,015 |
-| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 79 | $10,503–$11,538 |
+| left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 82 | $10,526–$11,540 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 87 | $5,549–$6,249 |
 | far-walkway | the film-plane wall, up to the far walkway | 67 | $4,476–$5,375 |
 | center | the processing tray + spray bar, print tools + process consumables | 61 | $2,734–$3,426 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 43 | $6,133–$8,910 |
-| **Total** | | **457** | **$35,745–$42,514** |
+| **Total** | | **460** | **$35,769–$42,516** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -80,8 +80,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Primer + paint](https://www.homedepot.com/p/202056392) (7769830) | 1 lot | Local fab | ibc-frame | right | $30–$50 |
 | [Silicone bead sealant (black, UV-stable)](https://www.homedepot.com/p/331895623) (RDX1001bl) | 1 ea | Local fab | lightlock | left | $20 |
 | [Thread seal tape (PTFE)](https://www.homedepot.com/p/202280392) (178523) | 1 5-pack | Local fab | water | right | $2 |
+| [Titebond II Premium wood glue, 16 oz](https://www.homedepot.com/p/Titebond-II-16-oz-Premium-Wood-Glue-5004/100144210) (5004) | 1 16 oz | Local fab | panel | left | $9 |
 | [West System G/flex 650-8 toughened epoxy (two 4 fl oz bottles)](https://www.aircraftspruce.com/catalog/cspages/gflex3.php) (650-8) | 1 ea | Aircraft Spruce | panel | left | $32–$36 |
-| **adhesives-finishes subtotal** | | | | | **$706–$796** |
+| **adhesives-finishes subtotal** | | | | | **$715–$805** |
 
 ### aluminum
 
@@ -342,7 +343,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Threaded encased ceramic disc magnet, 42mm OD × 9mm, M6 × 1 stud, powder-coated steel case (McMaster 5819K127)](https://www.mcmaster.com/5819K127/) (5819K127) | 86 ea | McMaster-Carr | clamp | far-walkway | $482 |
 | [Two-arm knob, M6 × 1 female thread (McMaster 65035K26)](https://www.mcmaster.com/65035K26/) (65035K26) | 86 ea | McMaster-Carr | clamp | far-walkway | $155 |
 | [Draw latch — apron pull-out strips (McMaster 1590A13, 10-pack — 8 used)](https://www.mcmaster.com/1590A13/) (1590A13) | 1 10-pack | McMaster-Carr | panel | left | $10 |
-| [Webbing stow strap w/ cam buckle — pull-out strips (×2)](https://www.globalindustrial.com/p/s-hook-loop-cam-tie-down-strap-1500-lb-capacity-1-x-4-pack-of-2) (WBB3143311) | 2 ea | Global Industrial | panel | left | $16–$22 |
+| [Cam-buckle stow strap, 1in × 4ft, S-hook + loop (2-pack) — pull-out strips](https://www.globalindustrial.com/p/s-hook-loop-cam-tie-down-strap-1500-lb-capacity-1-x-4-pack-of-2?q=WBB3143311) (WBB3143311) | 1 2-pack | Global Industrial | panel | left | $20 |
+| [#10-24 twist-resistant rivet nut, zinc yellow-chromate steel, 0.02–0.13in grip (25-pack) — apron lip cleats B1](https://www.mcmaster.com/95105A127/) (95105A127) | 1 25-pack | McMaster-Carr | panel | left | $7 |
+| [#10-24 × 1-3/4in Phillips flat-head machine screw, zinc-plated steel (100-pack) — apron lip cleats B1](https://www.mcmaster.com/90273A423/) (90273A423) | 1 100-pack | McMaster-Carr | panel | left | $19 |
 | [Lift-and-turn tight-hold cam latch (McMaster 1619A74)](https://www.mcmaster.com/1619A74/) (1619A74) | 2 ea | McMaster-Carr | panel | left | $61 |
 | Fan-B band fixings: 6 welded frame tabs + M8 bolts/tee-nuts + the 2×4 top cleat + screws | 1 lot | Local fab | panel | left | $15–$25 |
 | [12" round pull handle — McMaster 1871A65 (same as the drum handle) + 1/4" screws into rivnuts, matte-black](https://www.mcmaster.com/1871A65/) (1871A65) | 1 ea | McMaster-Carr | panel | left | $6 |
@@ -389,7 +392,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Grating clips](https://www.usplastic.com/catalog/item.aspx?sku=49307) (49307) | 30 ea | US Plastic Corp | walkway | whole-container | $338 |
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped boss)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | left | $30 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 9 ft | McMaster-Carr | walkway | whole-container | $116 |
-| **fasteners-hardware subtotal** | | | | | **$3,759–$3,931** |
+| **fasteners-hardware subtotal** | | | | | **$3,789–$3,955** |
 
 ### optics
 
@@ -568,10 +571,10 @@ Where each part lives in the container — the pinhole wall between the left and
 | [EP plywood set (18mm): backboard ~425×1,425mm + 2 side lips, fascia, MPPT cross-member, battery shelf](https://www.homedepot.com/p/302874373) (302874373) | 1 cut from the shelf sheet | shared (Plywood Cut Sheets) | electrical | pinhole-wall | $0 |
 | [Fan B near-corner ply (swinging mount panel + fixed side part from the SYP sheets A–C offcut; cooler base from the UV-white sheet D)](https://www.homedepot.com/p/303564747) (303564747) | 1 cut from the SYP sheets A–C | shared (Plywood Cut Sheets) | panel | left | $0 |
 | [Pinhole-wall filter-skid backing ply (23/32" exterior)](https://www.homedepot.com/p/23-32-in-x-4-ft-x-8-ft-RTD-Southern-Yellow-Pine-Wood-Sheathing-Plywood-129323/303564747) (303564747) | 2 sheet | Local fab | water | pinhole-wall | $59 |
-| Pull-out corner apron — fixed full-width base + 2 removable corner strips + leaf lip battens (B1) + 2 strip battens (B2) (18mm ext ply, from the SYP sheets A–C offcut) + CSK wood screws | 1 lot | Bolt Depot | panel | left | $24–$40 |
+| [Pull-out corner apron — fixed full-width base + 2 removable corner strips + leaf lip battens (B1) + 2 strip battens (B2) (18mm ext ply, from the SYP sheets A–C offcut) + CSK wood screws](https://www.mcmaster.com/90031A201/) (90031A201) | 1 100-pack | McMaster-Carr | panel | left | $9 |
 | [Pump-mount shirt ply (23/32" exterior)](https://www.homedepot.com/p/23-32-in-x-4-ft-x-8-ft-RTD-Southern-Yellow-Pine-Wood-Sheathing-Plywood-129323/303564747) (303564747) | 1 cut from the shared SYP sheets | shared (Plywood Cut Sheets) | water | right | $0 |
 | [UV-coated white plywood (work surface)](https://www.homedepot.com/p/302874373) (BPI6WUV2I) | 1 4'×8' 18mm sheet | Local fab | shelf | pinhole-wall | $73 |
-| **timber-ply subtotal** | | | | | **$214–$230** |
+| **timber-ply subtotal** | | | | | **$199** |
 
 ### tools-safety
 
@@ -633,8 +636,8 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 89 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,871–$8,654 |
-| McMaster-Carr | 189 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, tools-safety | $6,391–$6,475 |
+| Local fab | 90 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $5,880–$8,663 |
+| McMaster-Carr | 192 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $6,426–$6,509 |
 | Steel service center | 35 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $5,626–$6,428 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 16 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,865 |
@@ -669,7 +672,6 @@ Where each part lives in the container — the pinhole wall between the left and
 | B&H | 1 | tools-safety | $58 |
 | AutomationDirect | 1 | electrical-distribution | $52 |
 | ECMDI | 2 | ducting-ventilation | $20–$40 |
-| Bolt Depot | 1 | timber-ply | $24–$40 |
 | DripDepot | 4 | fasteners-hardware, plumbing-fittings | $38–$40 |
 | Fresh Water Systems | 1 | water-equipment | $36 |
 | Aircraft Spruce | 1 | adhesives-finishes | $32–$36 |
@@ -679,7 +681,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Zoro | 2 | electrical-distribution, fasteners-hardware | $18–$28 |
 | CountryMax (Aqueon) | 1 | seals-gaskets | $17–$25 |
 | Stouffer | 1 | tools-safety | $24 |
-| Global Industrial | 1 | fasteners-hardware | $16–$22 |
+| Global Industrial | 1 | fasteners-hardware | $20 |
 | Harbor Freight | 1 | fasteners-hardware | $3 |
 | shared (Plywood Cut Sheets) | 3 | timber-ply | $0 |
 | (cut from walkway-right-bearer) | 2 | fasteners-hardware | $0 |

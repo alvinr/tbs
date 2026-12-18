@@ -35,7 +35,7 @@ TRANSPORT_AWAY = re.compile(r"removable|evap cooler \(|flex duct|push-in couplin
 TRANSPORT_STAYS = re.compile(r"U-rail STUB|Rail joint L bracket|Rail joint thumb screw", re.I)   # TL/BL film-rail parts that stay put for transport: the stub + its far-joint L + thumb screw
 # the swing DC builds the full panel then ERASES the un-split corners + full-width seals (generate_lighttrap_model), and the
 # fixed film-plane left rig is emitted inside the same ruby block — neither swings
-SWING_ERASED = re.compile(r"^(Panel near corner|Panel far corner .40mm.|EPDM seal left|EPDM seal right|EPDM seal bottom L$|EPDM seal bottom R$|EPDM seal top$)"
+SWING_ERASED = re.compile(r"^(EPDM seal left|EPDM seal right|EPDM seal bottom L$|EPDM seal bottom R$|EPDM seal top$)"
                           r"|^(U-rail|Rail far flange|Rail joint|Bridge |Saddle|Seat |FP |Hub )")
 SWING_NOT_MOVING = re.compile(r"removable|apron strip|draw latch|latch keeper|latch bail|\bstay\b|clevis|turnbuckle", re.I)
 _REGION = (-1000, 2700, -45, 2400, 0, 2400)   # X, Yd, Z window the swing can reach at the door end (both walls)

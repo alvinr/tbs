@@ -2068,6 +2068,8 @@ HP_TOP_BRUSH_DROP   = 30     # top brush reaches this far below the panel top ed
 HP_SKIN_CTE        = 150e-6   # HDPE linear expansion (/K, typical 120–200e-6)
 HP_SKIN_DT         = 30       # design temperature swing (K)
 HP_SKIN_RIVET_P    = 300      # skin → rib rivet pitch (mm)
+HP_RIB_W           = 25.4     # skin rib: 1×1×1/8in Al angle, leg (mm)
+HP_RIB_T           = 3.175    # skin rib wall (mm)
 HP_SKIN_SLOT_L     = 8        # vertical slot length for the skin → rib rivets (mm), Ø3.3 wide
 # Edge channel, McMaster 9001K936 (6063, 2026-12-17): its inner leg is BONDED flat on the frame face (DP8010, full
 # length) — a rivet through a leg would sit in the slot the skin slides in, and no tool reaches into a 3/16in slot.
@@ -2089,6 +2091,16 @@ HP_FIXED_PLY_T      = 12     # fixed left ply (12mm exterior BC) on the interior
 HP_CUT_SEAL_W       = 12     # vertical cut-seal EPDM width (Yd), centered on the fixed↔swing cut
 HP_STILE_CL_YD      = PANEL_CUT_YD + 25    # 205 — leaf free-edge stile CL (Yd); its near face is HP_STILE_YD0
 HP_STILE_YD0        = HP_STILE_CL_YD - BRACE_RHS / 2   # 179.6
+# Corner-zone skin bays (hingepanel Sheet 20 + the 3D corner_skins): (name, Yd0, Yd1, Z0, Z1) = the clear opening between
+# the frame members' inner edges; the U-channels bond on the frame round it. The near bay starts at the Fan-B ply band top.
+HP_CORNER_BAYS = (("NEAR", HP_STILE_YD0 + BRACE_RHS, HP_JAMB_YD_L, PANEL_FAN_BAND_Z, LT_CAGE_TOP - BRACE_RHS),
+                  ("FAR", HP_JAMB_YD_R + BRACE_RHS, PIVOT_YD - HP_STILE_W, PANEL_FLOOR_GAP_SIDE + BRACE_RHS, LT_CAGE_TOP - BRACE_RHS))
+
+
+def hp_skin_gap(span):
+    """End gap (mm) a floating skin edge keeps from the channel web over a span (bay + both slot depths)."""
+    return math.ceil(HP_SKIN_CTE * span * HP_SKIN_DT / 2) + 1
+
 # The free edge swings on an arc about the pivot, so in the first ~1° it moves slightly −Yd before it clears the 40mm
 # corner zone in X: HP_CUT_DIP = how far the stile's near face dips toward the fixed left box. The box + ply end
 # HP_CUT_GAP short of the stile (≥ dip + 3mm running clearance); the EPDM cut-seal bulb spans the gap.

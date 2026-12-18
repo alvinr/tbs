@@ -13,16 +13,16 @@
   "src/generators/generate_assembly_overview.py": 29,
   "src/generators/generate_electrical_diagram.py": 78,
   "src/generators/generate_favicon.py": 3,
-  "src/generators/generate_film_plane_mechanism.py": 228,
+  "src/generators/generate_film_plane_mechanism.py": 227,
   "src/generators/generate_floor_anchor_map.py": 19,
   "src/generators/generate_floorplan_diagram.py": 5,
-  "src/generators/generate_hingepanel_diagram.py": 153,
+  "src/generators/generate_hingepanel_diagram.py": 141,
   "src/generators/generate_ibc_frame_drawing.py": 87,
   "src/generators/generate_ibc_plate_schedule.py": 12,
   "src/generators/generate_ibc_stacking_diagram.py": 41,
   "src/generators/generate_joint_options.py": 28,
   "src/generators/generate_joint_study.py": 43,
-  "src/generators/generate_lighttrap_diagram.py": 115,
+  "src/generators/generate_lighttrap_diagram.py": 113,
   "src/generators/generate_line_of_sight.py": 1,
   "src/generators/generate_logo_final.py": 31,
   "src/generators/generate_logos.py": 59,
@@ -46,7 +46,7 @@
   "src/models/generate_electrical_model.py": 60,
   "src/models/generate_film_plane_mechanism_model.py": 15,
   "src/models/generate_ibc_model.py": 1,
-  "src/models/generate_lighttrap_model.py": 14,
+  "src/models/generate_lighttrap_model.py": 13,
   "src/models/generate_mini_tbs_model.py": 4,
   "src/models/generate_pinhole_disc_holder_model.py": 1,
   "src/models/generate_pinhole_water_panel.py": 13,
@@ -55,5 +55,5 @@
   "src/models/generate_walkway_model.py": 11,
   "src/models/tbs_draw.py": 3
  },
- "purchased-part-gaps": 47
+ "purchased-part-gaps": 48
 }

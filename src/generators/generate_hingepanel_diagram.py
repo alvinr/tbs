@@ -3378,24 +3378,24 @@ def sheet19():
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet20():
     from tbs_constants import (HP_SKIN_CTE, HP_SKIN_DT, HP_SKIN_RIVET_P, HP_SKIN_SLOT_L, PANEL_FAN_BAND_Z,
-                               PANEL_FLOOR_GAP_SIDE, PIVOT_YD, HP_JAMB_YD_L, HP_JAMB_YD_R, LT_CAGE_TOP, PANEL_CUT_YD,
-                               HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_UCH_SLOT, HP_UCH_LEG, HP_SKIN_STANDOFF)
+                               PANEL_FLOOR_GAP_SIDE, PIVOT_YD, HP_JAMB_YD_L, HP_JAMB_YD_R, PANEL_CUT_YD,
+                               HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_UCH_SLOT, HP_UCH_LEG, HP_SKIN_STANDOFF, HP_CORNER_BAYS,
+                               hp_skin_gap, HP_RIB_W, HP_RIB_T)
     R = BRACE_RHS
     corners = (("NEAR", PANEL_CUT_YD, HP_JAMB_YD_L + R, PANEL_FAN_BAND_Z),
                ("FAR", HP_JAMB_YD_R, PIVOT_YD, PANEL_FLOOR_GAP_SIDE))
     z_top = PANEL_Z_TOP
-    rib_top = LT_CAGE_TOP - R                  # corner top beam underside
     fig = plt.figure(figsize=(15, 10.5))
     fig.patch.set_facecolor(BG)
     sched = []
-    for k_, (nm, y0, y1, zb) in enumerate(corners):
+    for k_, ((nm, y0, y1, zb), (_, by0, by1, rib_bot, rib_top)) in enumerate(zip(corners, HP_CORNER_BAYS)):
         w, h = y1 - y0, z_top - zb
-        gz = math.ceil(HP_SKIN_CTE * h * HP_SKIN_DT / 2) + 1          # end gap each end inside the channel
-        gy = math.ceil(HP_SKIN_CTE * w * HP_SKIN_DT / 2) + 1
-        rib_bot = zb + (R if nm == "FAR" else 0)                       # far: bottom rail top · near: the ply band top
+        gy, gz = hp_skin_gap(by1 - by0 + 2 * HP_UCH_LEG), hp_skin_gap(rib_top - rib_bot + 2 * HP_UCH_LEG)   # edge → channel web
+        sy0, sy1 = by0 - (HP_UCH_LEG - gy), by1 + (HP_UCH_LEG - gy)    # skin = bay + its slot overlap each edge
+        sz0, sz1 = rib_bot - (HP_UCH_LEG - gz), rib_top + (HP_UCH_LEG - gz)
         rib_l = rib_top - rib_bot
         n_rv = int(rib_l // HP_SKIN_RIVET_P) + 1
-        sched.append((nm, w, h, gy, gz, rib_l, n_rv))
+        sched.append((nm, sy1 - sy0, sz1 - sz0, by1 - by0, rib_l, gy, gz, n_rv))
         ax = fig.add_axes([0.03 + 0.25 * k_, 0.20, 0.23, 0.74])
         ax.set_facecolor(BG); ax.set_aspect("equal"); ax.axis("off")
         ax.set_xlim(y0 - 260, y1 + 230); ax.set_ylim(min(zb, PANEL_FLOOR_GAP_SIDE) - 120, z_top + 200)
@@ -3405,9 +3405,9 @@ def sheet20():
             ax.text(y0 + w / 2, (PANEL_FLOOR_GAP_SIDE + zb) / 2, "18mm PLY\nFAN-B BAND\n(Sheet 11)", ha="center",
                     va="center", fontsize=6, color=C_OUT, **FONT)
         ax.add_patch(Rectangle((y0, zb), w, h, fc=C_PLASTIC, ec=C_OUT, lw=1.3, alpha=0.8, zorder=3))
-        ax.add_patch(Rectangle((y0 + 4, zb + 4), w - 8, h - 8, fill=False, ec="#2E86C1", lw=1.2, ls=(0, (5, 2)), zorder=4))
+        ax.add_patch(Rectangle((sy0, sz0), sy1 - sy0, sz1 - sz0, fill=False, ec="#2E86C1", lw=1.2, ls=(0, (5, 2)), zorder=4))
         yc = (y0 + y1) / 2
-        ax.add_patch(Rectangle((yc - 12.7, rib_bot), 25.4, rib_l, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=5))
+        ax.add_patch(Rectangle((yc - HP_RIB_W / 2, rib_bot), HP_RIB_W, rib_l, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=5))
         zr = [rib_bot + (rib_l - (n_rv - 1) * HP_SKIN_RIVET_P) / 2 + i * HP_SKIN_RIVET_P for i in range(n_rv)]
         zmid = zr[len(zr) // 2]
         for zz in zr:
@@ -3418,8 +3418,8 @@ def sheet20():
         draw_dim_h(ax, y0, y1, z_top + 70, f"{fmt_mm(w)} (frame)", fs=6.2, font=FONT)
         draw_dim_v(ax, y1 + 80, zb, z_top, f"{fmt_mm(h)} (frame)", fs=6.2, font=FONT, right=True)
         draw_dim_v(ax, y0 - 70, rib_bot, rib_top, f"{round(rib_l)}mm RIB", fs=6.2, font=FONT)
-        ax.plot([y0 - 75, yc - 12.7], [rib_top, rib_top], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)
-        ax.plot([y0 - 75, yc - 12.7], [rib_bot, rib_bot], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)
+        ax.plot([y0 - 75, yc - HP_RIB_W / 2], [rib_top, rib_top], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)
+        ax.plot([y0 - 75, yc - HP_RIB_W / 2], [rib_bot, rib_bot], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)
         draw_dim_h(ax, y0, yc, zb - 60, f"{fmt_mm(yc - y0)} to rib CL", fs=6, font=FONT, above=False)
         ax.text(y0 + w / 2, z_top + 170, f"{nm} CORNER (Yd{fmt_num(y0)}–{fmt_num(y1)}) — EXTERIOR FACE", ha="center",
                 va="bottom", fontsize=7.6, fontweight="bold", color=C_OUT, **FONT)
@@ -3428,7 +3428,7 @@ def sheet20():
     axs = fig.add_axes([0.53, 0.58, 0.45, 0.36]); axs.set_facecolor(BG); axs.set_aspect("equal"); axs.axis("off")
     axs.set_xlim(-30, 200); axs.set_ylim(-40, 90)
     axs.add_patch(Rectangle((0, 0), R, R, fc=C_STEEL, ec=C_OUT, lw=1.2, hatch="///", zorder=4))
-    gy_max = max(r[3] for r in sched)
+    gy_max = max(r[5] for r in sched)
     x_web, x_skin = R - HP_UCH_H, R - HP_UCH_LEG + gy_max
     so, st, cw, ct = HP_SKIN_STANDOFF, PANEL_SKIN_T, HP_UCH_W, HP_UCH_T
     for face, sg in ((R, 1), (0, -1)):
@@ -3439,8 +3439,8 @@ def sheet20():
         z_skin = face + so if sg > 0 else face - so - st
         axs.add_patch(Rectangle((x_skin, z_skin), R + 160 - x_skin, st, fc=C_PLASTIC, ec=C_OUT, lw=0.8, zorder=5))
         z_rib = face + sg * so
-        axs.add_patch(Rectangle((150, z_rib if sg < 0 else z_rib - 3.2), 25.4, 3.2, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=6))
-        axs.add_patch(Rectangle((150, z_rib if sg < 0 else z_rib - 25.4), 3.2, 25.4, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=6))
+        axs.add_patch(Rectangle((150, z_rib if sg < 0 else z_rib - HP_RIB_T), HP_RIB_W, HP_RIB_T, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=6))
+        axs.add_patch(Rectangle((150, z_rib if sg < 0 else z_rib - HP_RIB_W), HP_RIB_T, HP_RIB_W, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=6))
     draw_dim_h(axs, x_web + ct, x_skin, R + cw + 4, f"{gy_max}mm", fs=5.6, font=FONT)
     draw_dim_v(axs, R + 30, R, R + so, fmt_stock(so), fs=5.6, font=FONT, right=True, perpendicular=True)
     _leader(axs, R / 2, R / 2, 20, 78, "2×2×0.120in RHS frame\n(stile / jamb / rail)", color=C_OUT, fs=6.2)
@@ -3451,8 +3451,8 @@ def sheet20():
     _leader(axs, 163, 14, 186, -12, "1×1×1/8in Al angle rib —\none per skin, on the corner CL", color=C_OUT, fs=6.2, ha="right")
     axs.text(-28, 88, "SECTION AT A RIB (plan, ≈1:2)", ha="left", va="top", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
     # notes
-    rows = [f"{nm}: skin {fmt_mm(w)} × {fmt_mm(h)} frame size, cut {gy}mm short each side and {gz}mm short each end; "
-            f"2 ribs × {round(rib_l)}mm; {2 * n_rv} rib rivets" for nm, w, h, gy, gz, rib_l, n_rv in sched]
+    rows = [f"{nm}: skin {fmt_mm(sw)} × {fmt_mm(sh)} (the {fmt_mm(bw)} × {fmt_mm(bh)} bay, edges {gy}mm off the channel web "
+            f"each side and {gz}mm each end); 2 ribs × {round(bh)}mm; {2 * n_rv} rib rivets" for nm, sw, sh, bw, bh, gy, gz, n_rv in sched]
     axn = fig.add_axes([0.53, 0.09, 0.45, 0.46]); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
     draw_notes(axn, [
         "CORNER-ZONE SKINS — FABRICATION:",

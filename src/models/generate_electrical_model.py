@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov   # helpers + conventions (Overview)
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H, CORD_GRIP_D, CORD_GRIP_L, CABLE_2_0_R, CABLE_8AWG_R, ANL_BLK_L, ANL_BLK_W, ANL_BLK_H, ANL_STUD_PITCH
-from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T, FP_X_L, FP_X_R, BV05_Z
+from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T, FP_X_L, FP_X_R, BV05_Z, EP_PLY_MARGIN
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z
 from tbs_constants import FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
@@ -153,7 +153,7 @@ def neg_screw(col, row):
 
 from tbs_constants import SHELF_DEPTH  # noqa: E402
 EP_SPLASH_D = SHELF_DEPTH                  # shelf-side lip depth: as deep as the chem shelf beside it (spill / splash wall)
-EP_PLY_X0, EP_PLY_X1, EP_PLY_Z0 = EP_X - 12, EP_X + EP_COL_W + 12, BA_H_LO - 12   # EP backboard extents (12mm margin)
+EP_PLY_X0, EP_PLY_X1, EP_PLY_Z0 = EP_X - EP_PLY_MARGIN, EP_X + EP_COL_W + EP_PLY_MARGIN, BA_H_LO - EP_PLY_MARGIN   # EP backboard extents
 # The EP's 18mm ply cut pieces (sizes shared with the plywood cut sheets): two side lips (the shelf-side one a splash
 # wall as deep as the chem shelf), and the fascia + MPPT cross-member, each spanning the lips and seated 9mm into a
 # rebate in each.

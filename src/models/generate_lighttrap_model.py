@@ -827,13 +827,17 @@ STILE_RHS = 50.8                                    # 2×2×0.120in free-edge st
 def stay_ring(z, name="Transport D-ring 3028T31"):
     """Weld-on D-ring (McMaster 3028T31) on the exterior (X0) face of a near bay beam, base horizontal along Yd,
     ring folded flat DOWN against the face by gravity (closed pose). Hingepanel Sheets 17/18."""
-    y, r, w, h = LT_STAY_RING_YD, LT_STAY_RING_ROD, LT_STAY_RING_W, LT_STAY_RING_H
-    return '\n'.join([
-        ruby_box(f"{name} base", -r, y - LT_STAY_RING_BASE_L / 2, z - LT_STAY_RING_BASE_W / 2, r, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, color=C_STEEL),
-        ruby_box(f"{name} leg", -r, y - w / 2, z - h, r, r, h, color=C_STEEL),
-        ruby_box(f"{name} leg", -r, y + w / 2 - r, z - h, r, r, h, color=C_STEEL),
-        ruby_box(f"{name} rod", -r, y - w / 2, z - h, r, w, r, color=C_STEEL),
-    ])
+    from tbs_constants import LT_STAY_RING_BASE_H
+    from tbs_drawing import d_ring_path
+    y, r = LT_STAY_RING_YD, LT_STAY_RING_ROD
+    xr = -LT_STAY_RING_BASE_H / 2                             # ring plane: the straight leg runs through the clip's middle
+    cl = d_ring_path(0.0, n_arc=12)                           # the bought ring's rod centerline (u along Yd, v down from the leg)
+    pts = [(xr, y + u, z - v) for u, v in cl]
+    p = [ruby_box(f"{name} clip", -LT_STAY_RING_BASE_H, y - LT_STAY_RING_BASE_L / 2, z - LT_STAY_RING_BASE_W / 2,
+                  LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, color=C_STEEL)]
+    p += [draw.ruby_pipe(f"{name} rod", a, b, r / 2, color=C_STEEL, n=10) for a, b in zip(pts, pts[1:])]
+    p.append(draw.ruby_pipe(f"{name} straight leg", pts[-1], pts[0], r / 2, color=C_STEEL, n=10))
+    return '\n'.join(p)
 
 
 def frame_hooks():

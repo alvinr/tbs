@@ -3097,7 +3097,7 @@ def sheet18():
                                LT_STAY_RING_W, LT_STAY_RING_H, LT_STAY_RING_WLL_KN, LT_STAY_RING_YD,
                                LT_STAY_BOLT_L, LT_STAY_SLEEVE_OD, LT_STAY_SLEEVE_ID, WALL_SLEEVE_L,
                                LT_STAY_EYE_T, LT_STAY_EYE_W, LT_STAY_EYE_HOLE, LT_STAY_EYE_PIN,
-                               LT_STAY_EYE_TIP, LT_STAY_EYE_L, LT_STAY_EYE_WELD)
+                               LT_STAY_EYE_TIP, LT_STAY_EYE_L, LT_STAY_EYE_WELD, LT_STAY_RING_BASE_H)
     fig, ax = plt.subplots(figsize=(18, 11))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
@@ -3146,29 +3146,27 @@ def sheet18():
     rb, rbw, rr, rw, rh = LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD, LT_STAY_RING_W, LT_STAY_RING_H
     bx0, bz0, bl = 445, 92, 3 * rb                            # beam face view: left x, bottom z, drawn length
     ax.text(bx0 + 100, 205, "DETAIL B — TRANSPORT-STAY D-RING (3028T31)", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(bx0 + 100, 192, f"weld-on ring, WLL {LT_STAY_RING_WLL_KN:g} kN · 2 REQ · on the exterior face of the near bay top + bottom beams", ha="center", fontsize=6.3, color=C_DIM, **FONT)
+    ax.text(bx0 + 100, 192, f"weld-on · WLL {LT_STAY_RING_WLL_KN:g} kN · 2 REQ · exterior face, near bay top + bottom beams", ha="center", fontsize=6.3, color=C_DIM, **FONT)
     ax.text(bx0 + bl / 2, bz0 + BRACE_RHS + 30, "FACE VIEW (exterior, ring folded down)", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
     ax.add_patch(Rectangle((bx0, bz0), bl, BRACE_RHS, fc="none", ec=C_OUT, lw=1.0, hatch="///", zorder=4))      # beam face
     cxr, czr = bx0 + bl / 2, bz0 + BRACE_RHS / 2
-    ax.add_patch(Rectangle((cxr - rb / 2, czr - rbw / 2), rb, rbw, **ln))                                       # weld base
-    ax.add_patch(Rectangle((cxr - rw / 2, czr - rh), rw, rr, **ln))                                             # ring far rod
-    for sx in (cxr - rw / 2, cxr + rw / 2 - rr):
-        ax.add_patch(Rectangle((sx, czr - rh), rr, rh - rbw / 2, **ln))                                         # ring legs
-    ax.plot([cxr, cxr], [czr - rh - 10, czr + rbw / 2 + 10], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
+    tbs_drawing.d_ring_3028t31(ax, lambda u, v: (cxr + u, czr - v), view="face", zorder=6)                  # the bought ring, folded flat down
+    rbot = czr - (rh - rr / 2)                                                                                 # arc outer (lowest point)
+    ax.plot([cxr, cxr], [rbot - 10, czr + rbw / 2 + 10], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
     draw_dim_h(ax, cxr - rb / 2, cxr + rb / 2, bz0 + BRACE_RHS + 10, fmt_stock(rb), fs=6.0, offset=6, font=FONT)
-    draw_dim_h(ax, cxr - rw / 2, cxr + rw / 2, czr - rh - 16, fmt_stock(rw), fs=6.0, offset=6, above=False, font=FONT, lbl_bg=True)
-    draw_dim_v(ax, cxr + rw / 2 + 12, czr - rh, czr, fmt_stock(rh), fs=6.0, offset=6, right=True, font=FONT, lbl_bg=True)
+    draw_dim_h(ax, cxr - rw / 2, cxr + rw / 2, rbot - 16, fmt_stock(rw), fs=6.0, offset=6, above=False, font=FONT, lbl_bg=True)
+    draw_dim_v(ax, cxr + rw / 2 + 12, rbot, czr + rr / 2, fmt_stock(rh), fs=6.0, offset=6, right=True, font=FONT, lbl_bg=True)
     draw_dim_v(ax, bx0 - 10, bz0, bz0 + BRACE_RHS, fmt_stock(BRACE_RHS), fs=6.0, offset=6, right=False, font=FONT)
     _leader(ax, cxr + rb / 2 - 2, czr + rbw / 2 - 2, cxr + rw / 2 + 62, czr + 6, "3mm fillet all round\nthe base (= the wall;\nbase along the beam)", color=C_OUT, fs=6.0, ha="left")
-    _leader(ax, cxr - rw / 2, czr - rh + 14, bx0 - 20, czr - rh - 58, f"{fmt_in(rr)} ({fmt_dia(rr)}) rod ring — gravity folds it flat down;\nthe hook end pulls it out along the stay", color=C_OUT, fs=6.0, ha="left", relpos=(0, 1))
+    _leader(ax, cxr - rw / 2 + rr / 2, czr - (rh - rr) + (rw - rr) / 2 - 4, bx0 - 20, rbot - 50, f"{fmt_in(rr)} ({fmt_dia(rr)}) rod bent into a D — gravity folds it flat down;\nthe hook end pulls it out along the stay", color=C_OUT, fs=6.0, ha="left", relpos=(0, 1))
     # section (X–Z): beam + base on the exterior face, ring pulled out horizontally toward the stay (transport)
     sx0, sz0 = bx0 + 90, -95
     ax.text(sx0 + 40, sz0 + BRACE_RHS + 18, "SECTION (transport: ring pulled out)", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
     ax.add_patch(Rectangle((sx0, sz0), BRACE_RHS, BRACE_RHS, fc="none", ec=C_OUT, lw=1.0, hatch="///", zorder=4))
     ax.add_patch(Rectangle((sx0 + 3, sz0 + 3), BRACE_RHS - 6, BRACE_RHS - 6, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
-    ax.add_patch(Rectangle((sx0 - rr, sz0 + BRACE_RHS / 2 - rbw / 2), rr, rbw, **ln))                           # base on the face
-    ax.add_patch(Rectangle((sx0 - rh, sz0 + BRACE_RHS / 2 - rr / 2), rh - rr, rr, fc="none", ec=C_OUT, lw=1.0, ls=(0, (4, 2)), zorder=6))   # ring, pulled out
-    ax.text(sx0 - rh * 0.6, sz0 + BRACE_RHS / 2 + 10, "← hook + stay", ha="center", va="bottom", fontsize=5.8, color=C_DIM, **FONT)
+    tbs_drawing.d_ring_3028t31(ax, lambda u, v: (sx0 - u, sz0 + BRACE_RHS / 2 + v), view="edge", zorder=6)   # clip + ring edge-on, pulled out
+    draw_dim_h(ax, sx0 - LT_STAY_RING_BASE_H, sx0, sz0 + BRACE_RHS / 2 - rbw / 2 - 8, f"~{fmt_in(LT_STAY_RING_BASE_H)} clip (scaled)", fs=5.4, offset=9, above=False, font=FONT, lbl_bg=True)
+    ax.text(sx0 - rh * 0.7, sz0 + BRACE_RHS / 2 + 10, "← hook + stay", ha="center", va="bottom", fontsize=5.8, color=C_DIM, **FONT)
     ax.text(sx0 + BRACE_RHS / 2, sz0 - 10, "near bay beam RHS\n" + fmt_tube(BRACE_RHS, BRACE_RHS, LT_FRAME_T).replace(" (", "\n("), ha="center", va="top", fontsize=5.8, color=C_DIM, **FONT)
 
     # ═══ DETAIL C — near-wall anchor plate (front view + edge view) ═══

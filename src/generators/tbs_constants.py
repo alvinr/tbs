@@ -2123,6 +2123,8 @@ LT_STAY_RING_BASE_W = 23.8     # 15/16in base width
 LT_STAY_RING_ROD    = 9.525    # 3/8in rod
 LT_STAY_RING_W      = 84.1     # 3-5/16in ring width overall
 LT_STAY_RING_H      = 68.3     # 2-11/16in ring height overall (base → far rod)
+LT_STAY_RING_BASE_H = 19       # weld-on clip height off the mounting face (~3/4in, scaled from the McMaster drawing — confirm at receipt)
+LT_STAY_RING_CORNER_R = 5      # D-ring rod-centerline radius at the two straight-leg corners (scaled from the McMaster drawing)
 LT_STAY_RING_WLL_KN = 29.4     # 6,600 lb working load limit
 LT_STAY_Z = (PANEL_FLOOR_GAP_SIDE + LT_FRAME_RHS / 2, LT_CAGE_TOP - LT_FRAME_RHS / 2)   # (307.4, 2208.6) — the near bay bottom / top beam centers (half the 2in tube); drawings print them rounded — the ring is centered on the tube by eye
 assert LT_STAY_RING_YD - LT_STAY_RING_W / 2 > HP_FIXED_BOX_YD1 + 50   # the folded ring clears the fixed left box with margin

@@ -2990,8 +2990,8 @@ def sheet16():
 
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 17  —  Transport lock (pulled off Sheet 12): the whole swung-panel stay on
-#   one focused sheet — general arrangement, the anchor section through the wall,
-#   and the stay locations. The D-ring + anchor plates are dimensioned on Sheet 18.
+#   one focused sheet — general arrangement, the D-ring locations on the panel, and
+#   the wall-anchor locations on the near wall. The D-ring + anchor plates are dimensioned on Sheet 18.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet17():
     from tbs_constants import (LT_STAY_PLATE_T, LT_STAY_Z, LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_H, LT_STAY_RING_W,
@@ -3023,21 +3023,6 @@ def sheet17():
     ax.add_patch(Rectangle((Ax + 190, 55), 8, 60, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))               # exterior plate
     _leader(ax, Ax + 180, 85, Ax + 190, 134, "near-wall anchor\n(Sheet 18 Detail C)", color=C_OUT, fs=6)
 
-    # ═══ NEAR-WALL ANCHOR — section through the wall (plates: Sheet 18) ═══
-    px, syd = 80, -32
-    ax.text(130, 32, "NEAR-WALL ANCHOR — SECTION on the stay-EYE centerline", ha="center", fontsize=6.6, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(130, 24, "plate pair sandwiches the wall · the 4× M16 clamp bolts are off this line (Sheet 18 Detail C)", ha="center", fontsize=5.6, color=C_DIM, **FONT)
-    ax.add_patch(Rectangle((px, syd), 9, 40, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))
-    ax.add_patch(Rectangle((px + 9, syd + 6), 8, 28, fc=C_STEEL, ec=C_OUT, lw=0.9, hatch="////", zorder=4))
-    ax.add_patch(Rectangle((px + 17, syd), 9, 40, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))
-    ax.add_patch(Rectangle((px - 6, syd + 17), 38, 6, fc="#8A8F98", ec=C_OUT, lw=1.0, zorder=7))
-    ax.add_patch(Rectangle((px - 9, syd + 13), 4, 14, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=8))
-    ax.add_patch(Rectangle((px + 31, syd + 13), 4, 14, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=8))
-    ax.add_patch(Circle((px + 42, syd + 10), 6, fc=BG, ec=C_OUT, lw=1.2, zorder=6))
-    ax.plot([px + 48, px + 80], [syd + 10, syd + 10], color="#101010", lw=2.0, zorder=6)
-    _leader(ax, px + 18, syd + 30, px + 65, syd + 30, f"2× {fmt_mm(LT_STAY_PLATE_T)}\nA36 plate", color=C_OUT, fs=6)
-    _leader(ax, px + 60, syd + 10, px + 88, syd + 24, "welded stay EYE + turnbuckle rod\n(NOT a clamp bolt)", color=C_OUT, fs=5.6, ha="left")
-
     # ═══ DETAIL B — STAY LOCATIONS (near bay beams, exterior elevation · heights from the floor) ═══
     Dx = 250
     ax.text(Dx + 40, 205, "DETAIL B — STAY LOCATIONS", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
@@ -3061,7 +3046,7 @@ def sheet17():
 
     # ═══ DETAIL C — NEAR-WALL ANCHOR LOCATIONS (near wall seen from INSIDE: facing −Yd, so +X runs to the LEFT) ═══
     xr = EP_X + EP_COL_W + 30                          # drawn wall length (X0 → just past the EP column)
-    cx0, cz0, kx, kz = 292, -70, 0.07, 0.027           # sheet units (schematic: X and Z at different scales)
+    cx0, cz0, kx, kz = 22, -72, 0.088, 0.031           # sheet units (schematic: X and Z at different scales)
     def _cx(x): return cx0 + (xr - x) * kx           # mirrored: X0 at the RIGHT
     def _cz(z): return cz0 + z * kz
     ax.text(_cx(xr / 2), _cz(C_HGT) + 12, "DETAIL C — NEAR-WALL ANCHOR LOCATIONS", ha="center", fontsize=7.2, fontweight="bold", color=C_OUT, **FONT)
@@ -3077,7 +3062,7 @@ def sheet17():
     for k, z in enumerate(LT_STAY_ANCHOR_Z):
         ax.add_patch(Rectangle((_cx(LT_STAY_ANCHOR_X + hp), _cz(z) - 3), 2 * hp * kx, 6, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=5))
         draw_dim_v(ax, _cx(LT_STAY_ANCHOR_X - hp) + 8 + 14 * (1 - k), _cz(0), _cz(z), f"{fmt_mm(z)}", fs=5.2, offset=5, right=True, perpendicular=(k == 0))
-    draw_dim_h(ax, _cx(LT_STAY_ANCHOR_X), _cx(0), _cz(0) - 14, f"X{LT_STAY_ANCHOR_X} plate CL", fs=5.4, offset=5, above=False, font=FONT)
+    draw_dim_h(ax, _cx(LT_STAY_ANCHOR_X), _cx(0), _cz(0) - 17, f"X{LT_STAY_ANCHOR_X} plate CL", fs=5.4, offset=5, above=False, font=FONT)
     draw_dim_h(ax, _cx(EP_X - EP_PLY_MARGIN), _cx(LT_STAY_ANCHOR_X + hp), _cz(C_HGT * 0.72), f"{fmt_mm(LT_STAY_EP_CLR)} clear", fs=5.0, offset=4, font=FONT, lbl_bg=True)
 
     draw_notes(ax, [
@@ -3090,7 +3075,7 @@ def sheet17():
 
     title_block(ax, f"SHEET 17 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
-                subtitle="TRANSPORT LOCK — GA · ANCHOR SECTION · STAY LOCATIONS (plates: Sheet 18)",
+                subtitle="TRANSPORT LOCK — GA · STAY LOCATIONS · WALL-ANCHOR LOCATIONS (plates: Sheet 18)",
                 scale_note="SCHEMATIC DETAILS · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet17.png"), dpi=DIAGRAM_DPI,

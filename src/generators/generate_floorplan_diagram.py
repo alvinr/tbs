@@ -414,14 +414,14 @@ def floor_plan():
             **FONT, alpha=0.8, zorder=5)
 
     # ── Dimension annotations ─────────────────────────────────────────────────
-    draw_dim_h(ax, 0, C_LEN, C_WID + 300, f"{fmt_mm(C_LEN)}  ({C_LEN/304.8:.1f}ft)  INTERIOR LENGTH", offset=25, font=FONT)
+    draw_dim_h(ax, 0, C_LEN, C_WID + 300, f"{fmt_mm(C_LEN)}  ({C_LEN/304.8:.1f}ft)  INTERIOR LENGTH", font=FONT)
     draw_dim_v(ax, C_LEN + 200, 0, C_WID,
-          f"{fmt_mm(C_WID)}\nINTERIOR\nWIDTH\n(=FOCAL\nLENGTH)", offset=55, right=True, font=FONT)
-    draw_dim_h(ax, 0, ZONE_L_END, -PAD_B + 600, f"{fmt_mm(ZONE_L_END)}\nLEFT ZONE", offset=25, fs=6, font=FONT)
-    draw_dim_h(ax, ZONE_L_END, ZONE_R_START, -PAD_B + 600, f"{fmt_mm(ZONE_R_START-ZONE_L_END)} OPTICAL ZONE", offset=25, fs=6, font=FONT)
-    draw_dim_h(ax, ZONE_R_START, C_LEN, -PAD_B + 600, f"{fmt_mm(C_LEN-ZONE_R_START)} RIGHT ZONE", offset=25, fs=6, font=FONT)
-    draw_dim_h(ax, FP_X_L, FP_X_R, C_WID + 200, f"{fmt_mm(FP_W)}  FILM PLANE WIDTH", offset=25, fs=6, font=FONT)
-    draw_dim_v(ax, PAD_L + 100, 0, FP_Y+100, f"Y={fmt_mm(FP_Y)}\nFILM PLANE\nDEPTH", offset=25, fs=6, right=True, font=FONT)
+          f"{fmt_mm(C_WID)}\nINTERIOR\nWIDTH\n(=FOCAL\nLENGTH)", right=True, font=FONT)
+    draw_dim_h(ax, 0, ZONE_L_END, -PAD_B + 600, f"{fmt_mm(ZONE_L_END)}\nLEFT ZONE", fs=6, font=FONT)
+    draw_dim_h(ax, ZONE_L_END, ZONE_R_START, -PAD_B + 600, f"{fmt_mm(ZONE_R_START-ZONE_L_END)} OPTICAL ZONE", fs=6, font=FONT)
+    draw_dim_h(ax, ZONE_R_START, C_LEN, -PAD_B + 600, f"{fmt_mm(C_LEN-ZONE_R_START)} RIGHT ZONE", fs=6, font=FONT)
+    draw_dim_h(ax, FP_X_L, FP_X_R, C_WID + 200, f"{fmt_mm(FP_W)}  FILM PLANE WIDTH", fs=6, font=FONT)
+    draw_dim_v(ax, PAD_L + 100, 0, FP_Y+100, f"Y={fmt_mm(FP_Y)}\nFILM PLANE\nDEPTH", fs=6, right=True, font=FONT)
 
     # ── Shadow-free proof callout ─────────────────────────────────────────────
 #     proof_x = C_LEN/2

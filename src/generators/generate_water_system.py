@@ -744,11 +744,11 @@ def draw_sheet2():
              ha="center", va="center", fontsize=6, color="#333", zorder=6)
 
     # Dimensions — using shared helpers from tbs_drawing.
-    draw_dim_h(ax2, 0, C_LEN, -300, f"{fmt_mm(C_LEN)} (CONTAINER INTERIOR)", offset=100, fs=6.5, above=False)
-    draw_dim_v(ax2, -200, 0, C_WID, f"{fmt_mm(C_WID)}", offset=120, fs=6.5, right=False)
-    draw_dim_h(ax2, IBC_COL_X, IBC_COL_X + IBC_W, C_WID + 120, f"IBC col: {fmt_mm(IBC_W)}", offset=100, fs=6.5, above=True)
-    draw_dim_h(ax2, 0, ZONE_L_END, C_WID + 120, f"LEFT END ZONE: {fmt_mm(ZONE_L_END)}", offset=100, fs=6.5, color="#805000", above=True)
-    draw_dim_h(ax2, ZONE_R_START, C_LEN, C_WID + 560, f"RIGHT END ZONE: {fmt_mm(C_LEN - ZONE_R_START)}", offset=100, fs=6.5, color="#004080", above=True)
+    draw_dim_h(ax2, 0, C_LEN, -300, f"{fmt_mm(C_LEN)} (CONTAINER INTERIOR)", fs=6.5, above=False)
+    draw_dim_v(ax2, -200, 0, C_WID, f"{fmt_mm(C_WID)}", fs=6.5, right=False)
+    draw_dim_h(ax2, IBC_COL_X, IBC_COL_X + IBC_W, C_WID + 120, f"IBC col: {fmt_mm(IBC_W)}", fs=6.5, above=True)
+    draw_dim_h(ax2, 0, ZONE_L_END, C_WID + 120, f"LEFT END ZONE: {fmt_mm(ZONE_L_END)}", fs=6.5, color="#805000", above=True)
+    draw_dim_h(ax2, ZONE_R_START, C_LEN, C_WID + 560, f"RIGHT END ZONE: {fmt_mm(C_LEN - ZONE_R_START)}", fs=6.5, color="#004080", above=True)
 
     # Orientation arrow — points toward pinhole wall (bottom, Yd=0)
     ax2.annotate("", xy=(C_LEN + 250, 200), xytext=(C_LEN + 250, 800),
@@ -899,7 +899,7 @@ def draw_sheet3():
     # ── Dimensions ───────────────────────────────────────────────────────────────
     # Tray width (X direction)
     draw_dim_h(ax3, (0), (PROC_TRAY_W), (PROC_TRAY_D + 310),
-               f"{fmt_mm(PROC_TRAY_W)}", offset=93, fs=6.5, above=True)
+               f"{fmt_mm(PROC_TRAY_W)}", fs=6.5, above=True)
 
 
     # ax3.annotate("", xy=(OX + TRAY_DRAW_W, OY + TRAY_DRAW_H + 0.6),
@@ -912,11 +912,11 @@ def draw_sheet3():
 
     # Tray depth (Yd direction)
     draw_dim_v(ax3, (-310), (PROC_TRAY_D), (0),
-               f"{fmt_mm(PROC_TRAY_D)}", offset=93, fs=6.5, right=False)
+               f"{fmt_mm(PROC_TRAY_D)}", fs=6.5, right=False)
 
     # Drain X position dimension
     draw_dim_h(ax3, (drain_local_x), (0), (-170),
-               f"{fmt_mm(drain_local_x)} from left edge", offset=58, fs=6.5, above=False)
+               f"{fmt_mm(drain_local_x)} from left edge", fs=6.5, above=False)
 
     # ── Walkway positions (dashed outlines) ──────────────────────────────────────
     WK_COLOR = "#8D6E63"
@@ -1209,7 +1209,7 @@ def draw_sheet4():
     # ── Detail dimensions ────────────────────────────────────────────────────────
     # Rim top to floor
     draw_dim_v(ax4a, (tray_yd_near - 45), (0), (RIM_TOP),
-               f"{fmt_mm(RIM_TOP)}\nRIM TOP AFF", offset=3, fs=7, right=False)
+               f"{fmt_mm(RIM_TOP)}\nRIM TOP AFF", fs=7, right=False)
 
     # Tray floor height (20mm — too short for dim_v label, use leader)
     leader(ax4a, (sump_yd_end + 20), (TRAY_BASE_Z),
@@ -1224,19 +1224,19 @@ def draw_sheet4():
     # Sump width (Yd extent)
     draw_dim_h(ax4a, (sump_yd_start), (sump_yd_end),
                (sump_z_floor - 8),
-               f"{fmt_mm(PROC_TRAY_SUMP_D)}", offset=1.6, fs=7, above=False)
+               f"{fmt_mm(PROC_TRAY_SUMP_D)}", fs=7, above=False)
 
     # Pickup clearance from sump floor
     draw_dim_v(ax4a, (tube_yd + TUBE_OD/2 + 8), (sump_z_floor), (tube_z_bot),
-               "5mm", offset=1.2, fs=6, right=True)
+               "5mm", fs=6, right=True)
 
     # Sump to wall
     draw_dim_h(ax4a, (0), (sump_yd_start), (FLOOR_T - 12),
-               f"{fmt_mm(sump_yd_start)}", offset=1.6, fs=7, above=False)
+               f"{fmt_mm(sump_yd_start)}", fs=7, above=False)
 
     # Walkway deck height
     draw_dim_v(ax4a, (WALKWAY_W + 105), (0), (WK_DECK_H),
-               f"{fmt_mm(WK_DECK_H)} DECK", offset=2, fs=6.5, right=True)
+               f"{fmt_mm(WK_DECK_H)} DECK", fs=6.5, right=True)
 
     # ── Detail leaders ───────────────────────────────────────────────────────────
     leader(ax4a, (tube_yd), (tube_z_bot + foot_valve_h/2),
@@ -1378,11 +1378,11 @@ def draw_sheet4():
     # ── Dimensions ───────────────────────────────────────────────────────────────
     # Rim top above floor
     draw_dim_v(ax4b, (tray_yd_near - 50), (0), (RIM_TOP_B),
-               f"{fmt_mm(RIM_TOP_B)}", offset=4.8, fs=6.5, right=False)
+               f"{fmt_mm(RIM_TOP_B)}", fs=6.5, right=False)
 
     # Walkway
     draw_dim_v(ax4b, (WALKWAY_W + 265), (0), (WK_DECK_H),
-               f"{fmt_mm(WK_DECK_H)}", offset=4.8, fs=6, right=True)
+               f"{fmt_mm(WK_DECK_H)}", fs=6, right=True)
 
     # ── Labels ───────────────────────────────────────────────────────────────────
     leader(ax4b, (WALKWAY_W/2), (WK_DECK_H),
@@ -1479,7 +1479,7 @@ def draw_sheet4():
     # ── Dimension: sump → P-04 (X distance) ─────────────────────────────────────
     draw_dim_h(ax4c, (SUMP_X), (P04_SKID_X),
                (SKID_YD - 62),
-               f"{fmt_mm(P04_SKID_X - SUMP_X)}", offset=4, fs=6)
+               f"{fmt_mm(P04_SKID_X - SUMP_X)}", fs=6)
 
     # ── Notes axes (full-width strip above title block) ─────────────────────────
     ax4_notes = fig4.add_axes([0.04, 0.06, 0.92, 0.10])

@@ -201,16 +201,16 @@ def draw_board(ax, b):
                 _rect(ax, gx - cp.DSW_GLAND_OD / 2, sz0 - cp.DSW_GLAND_L, cp.DSW_GLAND_OD, cp.DSW_GLAND_L, "#2C2C2C", ec=C_OUT, lw=0.6, z=7)
             leader(ax, cp.DSW_X + cp.DSW_W, sz0 + cp.DSW_H / 2, bx1 + 175, sz0 + cp.DSW_H / 2 + (25 if i else -25), slabel,
                    fs=6.0, color=C_OUT, ha="left", va="center", font=FONT, bbox=LBL_BG)
-            draw_dim_v(ax, bx1 + 95 + 45 * i, z0, sz0, f"{fmt_mm(sz0 - z0)}", offset=10, fs=6.0, right=True, font=FONT)
-        draw_dim_h(ax, bx0, cp.DSW_X, z0 - 30, f"{fmt_mm(cp.DSW_X - bx0)}", offset=12, fs=6.0, above=False, font=FONT)
-        draw_dim_h(ax, cp.DSW_X, cp.DSW_X + cp.DSW_W, z0 - 30, f"{fmt_mm(cp.DSW_W)}", offset=12, fs=6.0, above=False, font=FONT)
+            draw_dim_v(ax, bx1 + 95 + 45 * i, z0, sz0, f"{fmt_mm(sz0 - z0)}", fs=6.0, right=True, font=FONT)
+        draw_dim_h(ax, bx0, cp.DSW_X, z0 - 30, f"{fmt_mm(cp.DSW_X - bx0)}", fs=6.0, above=False, font=FONT)
+        draw_dim_h(ax, cp.DSW_X, cp.DSW_X + cp.DSW_W, z0 - 30, f"{fmt_mm(cp.DSW_W)}", fs=6.0, above=False, font=FONT)
 
     # dimensions: board size + the clip-row span
-    draw_dim_h(ax, bx0, bx1, z0 - (80 if b["side"] == "near-upper" else 35), f"{fmt_mm(bw)}", offset=15, fs=6.6, above=False, font=FONT)
-    draw_dim_v(ax, bx0 - 165, z0, z1, f"{fmt_mm(h)}", offset=16, fs=6.6, right=False, font=FONT)
+    draw_dim_h(ax, bx0, bx1, z0 - (80 if b["side"] == "near-upper" else 35), f"{fmt_mm(bw)}", fs=6.6, above=False, font=FONT)
+    draw_dim_v(ax, bx0 - 165, z0, z1, f"{fmt_mm(h)}", fs=6.6, right=False, font=FONT)
     czs = [c["z"] for c in clips if c["vertical"]]
     if czs and max(czs) != min(czs):
-        draw_dim_v(ax, bx1 + 45, min(czs), max(czs), f"{fmt_mm(max(czs) - min(czs))}", offset=16, fs=6.2, right=True, font=FONT)
+        draw_dim_v(ax, bx1 + 45, min(czs), max(czs), f"{fmt_mm(max(czs) - min(czs))}", fs=6.2, right=True, font=FONT)
 
     wall = "film-plane wall" if b["ddir"] < 0 else "walkway wall"
     ax.text((bx0 + bx1) / 2, z0 - 135, f"{b['name'].upper()} BOARD", ha="center", va="top",
@@ -325,8 +325,8 @@ def draw_flush_section(ax):
     leader(ax, X0, yd_back, px0 - 10, yd_post_far + 20,
            "ply back face FLUSH\nwith post wall-side face", fs=6.0, color=C_PLY_E, ha="right", va="center", font=FONT, bbox=LBL_BG)
 
-    draw_dim_v(ax, X0 + 165, yd_back, yd_face, f"{fmt_mm(EQT)}", offset=13, fs=6.2, right=True, font=FONT)
-    draw_dim_h(ax, px1, px1 + LL, yd_back - LT - 30, fmt_stock(LL), offset=12, fs=6.2, above=False, font=FONT)
+    draw_dim_v(ax, X0 + 165, yd_back, yd_face, f"{fmt_mm(EQT)}", fs=6.2, right=True, font=FONT)
+    draw_dim_h(ax, px1, px1 + LL, yd_back - LT - 30, fmt_stock(LL), fs=6.2, above=False, font=FONT)
     ax.text((px0 + X0 + 120) / 2, yd_post_far + 46, "L-BRACKET FLUSH-MOUNT — PLAN SECTION (near wall; far wall mirrored)",
             ha="center", va="bottom", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
 

@@ -98,8 +98,8 @@ def sheet1():
 
     # navigation clearance behind the deployed shelf
     draw_dim_v(ax, SHELF_X_R + 60, SHELF_DEPTH, WALKWAY_NEAR_WIDE_W,
-               f"{fmt_mm(WALKWAY_NEAR_WIDE_W - SHELF_DEPTH)}\npass (deployed)", offset=8, fs=6, right=True, font=FONT)
-    draw_dim_h(ax, SHELF_X_L, SHELF_X_R, -120, f"{fmt_mm(SHELF_W)}", offset=6, fs=7, font=FONT)
+               f"{fmt_mm(WALKWAY_NEAR_WIDE_W - SHELF_DEPTH)}\npass (deployed)", fs=6, right=True, font=FONT)
+    draw_dim_h(ax, SHELF_X_L, SHELF_X_R, -120, f"{fmt_mm(SHELF_W)}", fs=7, font=FONT)
 
     notes = [
         "CHEM SHELF — WALL-HINGED FOLD-DOWN (PLAN):",
@@ -168,11 +168,11 @@ def sheet2():
     evap_top = EVAP_STOW_Z + EVAP_H
 
     # dimensions
-    draw_dim_v(ax, -70, 0, SHELF_H, f"{fmt_mm(SHELF_H)} AFF", offset=10, fs=6, right=False, font=FONT)
-    draw_dim_v(ax, 310, DECK_Z, SHELF_H, f"{fmt_mm(SHELF_H - DECK_Z)} above deck", offset=10, fs=6, right=True, font=FONT)
-    draw_dim_h(ax, 0, SHELF_DEPTH, SHELF_H - SHELF_T - 80, f"{fmt_mm(SHELF_DEPTH)} deep", offset=6, fs=6, font=FONT)
+    draw_dim_v(ax, -70, 0, SHELF_H, f"{fmt_mm(SHELF_H)} AFF", fs=6, right=False, font=FONT)
+    draw_dim_v(ax, 310, DECK_Z, SHELF_H, f"{fmt_mm(SHELF_H - DECK_Z)} above deck", fs=6, right=True, font=FONT)
+    draw_dim_h(ax, 0, SHELF_DEPTH, SHELF_H - SHELF_T - 80, f"{fmt_mm(SHELF_DEPTH)} deep", fs=6, font=FONT)
     # clearance between the deployed shelf underside and the evap top
-    draw_dim_v(ax, 250, evap_top, shelf_under, f"{fmt_mm(shelf_under - evap_top)}\nclearance", offset=6, fs=6, right=True, font=FONT)
+    draw_dim_v(ax, 250, evap_top, shelf_under, f"{fmt_mm(shelf_under - evap_top)}\nclearance", fs=6, right=True, font=FONT)
 
     notes = [
         "FOLD-DOWN MECHANISM (SECTION):",

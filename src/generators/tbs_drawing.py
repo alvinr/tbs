@@ -18,6 +18,8 @@ Usage
 """
 
 import math
+import os
+import sys
 
 import numpy as np
 import matplotlib.artist
@@ -108,6 +110,7 @@ class _DimArrows(matplotlib.artist.Artist):
         super().__init__()
         self.p1, self.p2, self._kw = p1, p2, dict(color=color, lw=lw, shrinkA=0, shrinkB=0)
         self.set_zorder(zorder)
+        self.set_clip_on(False)
 
     def _patches(self):
         ax = self.axes
@@ -149,10 +152,25 @@ def dim_arrows(ax, p1, p2, *, color=C_DIM, lw=0.8, zorder=15):
     ax.add_artist(_DimArrows(p1, p2, color, lw, zorder))
 
 
-def draw_dim_h(ax, x1, x2, y, label, *, offset=12, fs=6.5, color=C_DIM,
+# A dimension label sits a fixed gap off its line ON THE PAGE (points), and the end ticks are a fixed length, so a label
+# never touches its line and never drifts away from it as the sheet scale changes (a data-unit offset did both).
+DIM_LABEL_GAP_PT = 2.5     # line → label edge
+DIM_TICK_PT = 3.0          # half-length of an end tick
+
+
+def _pt_offset(ax, dx_pt, dy_pt):
+    from matplotlib.transforms import ScaledTranslation
+    return ax.transData + ScaledTranslation(dx_pt / 72.0, dy_pt / 72.0, ax.figure.dpi_scale_trans)
+
+
+def _dim_gap(fs, lbl_bg):
+    return DIM_LABEL_GAP_PT + (0.3 * fs if lbl_bg else 0.0)     # LBL_BG pads by 0.3 × the font size
+
+
+def draw_dim_h(ax, x1, x2, y, label, *, fs=6.5, color=C_DIM,
                lw=0.8, tick_lw=0.6, zorder=15, above=True, font=None,
                perpendicular=False, lbl_bg=False):
-    """Horizontal dimension line with extension ticks and centered label.
+    """Horizontal dimension line with end ticks and a centered label.
 
     Parameters
     ----------
@@ -160,11 +178,10 @@ def draw_dim_h(ax, x1, x2, y, label, *, offset=12, fs=6.5, color=C_DIM,
     x1, x2        : left and right x coordinates
     y             : y position of the dimension line
     label         : dimension text
-    offset        : distance from dimension line to label (and tick half-length)
     fs            : font size
     color         : line and text color
     lw            : arrow line weight
-    tick_lw       : extension tick line weight
+    tick_lw       : end tick line weight
     zorder        : drawing order
     above         : if True label goes above the line, else below
     font          : optional dict e.g. {"fontfamily": "monospace"}
@@ -172,25 +189,18 @@ def draw_dim_h(ax, x1, x2, y, label, *, offset=12, fs=6.5, color=C_DIM,
     lbl_bg        : if True the label gets an opaque white rounded box (LBL_BG)
     """
     extra = {"bbox": LBL_BG} if lbl_bg else {}
-
-    tick = abs(offset) * 0.3
     dim_arrows(ax, (x1, y), (x2, y), color=color, lw=lw, zorder=zorder)
-    ax.plot([x1, x1], [y - tick, y + tick], color=color, lw=tick_lw,
-            zorder=zorder)
-    ax.plot([x2, x2], [y - tick, y + tick], color=color, lw=tick_lw,
-            zorder=zorder)
-    label_y = y + abs(offset) * 0.55 if above else y - abs(offset) * 0.55
-    va = "bottom" if above else "top"
-    rot = 90 if perpendicular else 0
-    kw = font or {}
-    ax.text((x1 + x2) / 2, label_y, label, ha="center", va=va,
-            fontsize=fs, color=color, rotation=rot, zorder=zorder, **extra, **kw)
+    ax.plot([x1, x2], [y, y], ls="none", marker="|", ms=2 * DIM_TICK_PT, mew=tick_lw, color=color, zorder=zorder)
+    gap = _dim_gap(fs, lbl_bg)
+    ax.text((x1 + x2) / 2, y, label, ha="center", va="bottom" if above else "top",
+            transform=_pt_offset(ax, 0, gap if above else -gap),
+            fontsize=fs, color=color, rotation=90 if perpendicular else 0, zorder=zorder, **extra, **(font or {}))
 
 
-def draw_dim_v(ax, x, y1, y2, label, *, offset=12, fs=6.5, color=C_DIM,
+def draw_dim_v(ax, x, y1, y2, label, *, fs=6.5, color=C_DIM,
                lw=0.8, tick_lw=0.6, zorder=15, right=False, font=None,
                perpendicular=False, lbl_bg=False):
-    """Vertical dimension line with extension ticks and centered label.
+    """Vertical dimension line with end ticks and a centered label.
 
     Parameters
     ----------
@@ -198,11 +208,10 @@ def draw_dim_v(ax, x, y1, y2, label, *, offset=12, fs=6.5, color=C_DIM,
     x             : x position of the dimension line
     y1, y2        : bottom and top y coordinates
     label         : dimension text
-    offset        : distance from dimension line to label (and tick half-length)
     fs            : font size
     color         : line and text color
     lw            : arrow line weight
-    tick_lw       : extension tick line weight
+    tick_lw       : end tick line weight
     zorder        : drawing order
     right         : if True label goes to the right of the line, else left
     font          : optional dict e.g. {"fontfamily": "monospace"}
@@ -210,24 +219,40 @@ def draw_dim_v(ax, x, y1, y2, label, *, offset=12, fs=6.5, color=C_DIM,
     lbl_bg        : if True the label gets an opaque white rounded box (LBL_BG)
     """
     extra = {"bbox": LBL_BG} if lbl_bg else {}
-    tick = abs(offset) * 0.3
     dim_arrows(ax, (x, y1), (x, y2), color=color, lw=lw, zorder=zorder)
-    ax.plot([x - tick, x + tick], [y1, y1], color=color, lw=tick_lw,
-            zorder=zorder)
-    ax.plot([x - tick, x + tick], [y2, y2], color=color, lw=tick_lw,
-            zorder=zorder)
-    rot = 0 if perpendicular else 90
-    if right:
-        ax.text(x + abs(offset) * 0.6, (y1 + y2) / 2, label,
-                ha="left", va="center", fontsize=fs, color=color,
-                rotation=rot, zorder=zorder, **extra, **(font or {}))
-    else:
-        ax.text(x - abs(offset) * 0.6, (y1 + y2) / 2, label,
-                ha="right", va="center", fontsize=fs, color=color,
-                rotation=rot, zorder=zorder, **extra, **(font or {}))
+    ax.plot([x, x], [y1, y2], ls="none", marker="_", ms=2 * DIM_TICK_PT, mew=tick_lw, color=color, zorder=zorder)
+    gap = _dim_gap(fs, lbl_bg)
+    # "right"/"left" is on the PAGE: on a mirrored (x-inverted) axes the label still lands on the requested side
+    ax.text(x, (y1 + y2) / 2, label, ha="left" if right else "right", va="center",
+            transform=_pt_offset(ax, gap if right else -gap, 0),
+            fontsize=fs, color=color, rotation=0 if perpendicular else 90, zorder=zorder, **extra, **(font or {}))
 
 
 # ── Leader lines ─────────────────────────────────────────────────────────────
+
+_HERE = os.path.abspath(__file__)
+
+
+def _call_site(x_txt, y_txt):
+    """Where the generator placed this label: the first frame up the stack that is not tbs_drawing and not a wrapper
+    taking x_txt/y_txt itself. ``identity`` is False when a wrapper transformed the text position on the way (a
+    mirrored-coords helper), so tidy_labels --apply knows it can't map a new position back to the call's literals."""
+    f, callee, identity = sys._getframe(2), "leader", True
+    while f is not None:
+        co = f.f_code
+        params = co.co_varnames[:co.co_argcount + co.co_kwonlyargcount]
+        if os.path.abspath(co.co_filename) != _HERE and not {"x_txt", "y_txt"} <= set(params):
+            return dict(file=co.co_filename, line=f.f_lineno, callee=callee, identity=identity)
+        if {"x_txt", "y_txt"} <= set(params):
+            loc = f.f_locals
+            try:
+                identity &= abs(loc["x_txt"] - x_txt) < 1e-9 and abs(loc["y_txt"] - y_txt) < 1e-9
+            except Exception:
+                identity = False
+            callee = co.co_name
+        f = f.f_back
+    return None
+
 
 def leader(ax, x_tip, y_tip, x_txt, y_txt, label, *, fs=6.5, color=C_OUT,
            ha="left", va="center", arrow_style="-", lw=0.7, zorder=15,
@@ -260,14 +285,16 @@ def leader(ax, x_tip, y_tip, x_txt, y_txt, label, *, fs=6.5, color=C_OUT,
         ann_kw["bbox"] = LBL_BG
     if bbox is not None:
         ann_kw["bbox"] = bbox
-    ax.annotate(label, xy=(x_tip, y_tip), xytext=(x_txt, y_txt),
-                fontsize=fs, color=color, ha=ha, va=va, zorder=zorder,
-                rotation=rotation,
-                arrowprops=dict(arrowstyle=arrow_style, linestyle=":",
-                                color=color, lw=lw,
-                                connectionstyle="arc3,rad=0.0",
-                                **({"relpos": relpos} if relpos else {})),
-                **ann_kw, **kw)
+    ann = ax.annotate(label, xy=(x_tip, y_tip), xytext=(x_txt, y_txt),
+                      fontsize=fs, color=color, ha=ha, va=va, zorder=zorder,
+                      rotation=rotation,
+                      arrowprops=dict(arrowstyle=arrow_style, linestyle=":",
+                                      color=color, lw=lw,
+                                      connectionstyle="arc3,rad=0.0",
+                                      **({"relpos": relpos} if relpos else {})),
+                      **ann_kw, **kw)
+    ann._tbs_src = _call_site(x_txt, y_txt)
+    return ann
 
 
 # ── Center lines ─────────────────────────────────────────────────────────────
@@ -593,11 +620,143 @@ def hatch_rect(ax, x, y, w, h, *, color="#AAAAAA", hatch="///",
 
 # ── Notes block ────────────────────────────────────────────────────────────
 
+class _NotesBlock(matplotlib.artist.Artist):
+    """A notes block laid out at DRAW time: each note word-wraps to the box's width as measured on the page, the line
+    pitch never drops below the font's line height, and the border grows to the wrapped line count. A box is sized in
+    data units but its text is in points, so a layout fixed at call time overran its border whenever the sheet scale
+    changed afterwards (a later set_xlim)."""
+
+    LINE_H = 1.25          # minimum line pitch, × the font size
+
+    def __init__(self, notes, x, y_top, spacing, *, fs, title_fs, color, title_color, ha, pad_x, pad_y, width,
+                 border_color, border_lw, zorder, font, wrap):
+        super().__init__()
+        self.notes, self.x, self.y_top, self.spacing = list(notes), x, y_top, spacing
+        self.fs, self.title_fs, self.color, self.title_color, self.ha = fs, title_fs, color, title_color, ha
+        self.pad_x, self.pad_y, self.width, self.wrap = pad_x, pad_y, width, wrap
+        self.border_color, self.border_lw, self.font = border_color, border_lw, font
+        self.set_zorder(zorder)
+        self.set_clip_on(False)
+        self._texts, self._rect = [], None
+        self.overrun = []           # lines still wider than the box after wrapping (one unbreakable word)
+
+    def _text(self, s, is_title, xy=(0, 0)):
+        import matplotlib.text as mtext
+        t = mtext.Text(*xy, s, ha=self.ha, va="top",
+                       fontsize=self.title_fs if is_title else self.fs,
+                       color=self.title_color if is_title else self.color,
+                       fontweight="bold" if is_title else "normal", **self.font)
+        t.set_figure(self.figure)
+        t.set_zorder(self.get_zorder() + 1)
+        t.set_clip_on(False)
+        return t
+
+    def _width_px(self, s, is_title, renderer):
+        return self._text(s, is_title).get_window_extent(renderer).width
+
+    def _wrap_measured(self, line, is_title, avail_px, renderer):
+        import re as _re
+        m = _re.match(r"^(\d+\.\s+|[-*•]\s+)", line)
+        indent = " " * len(m.group(1)) if m else ""
+        words, out, cur = line.split(" "), [], ""
+        for w in words:
+            trial = (cur + " " + w) if cur else w
+            if cur and self._width_px(trial, is_title, renderer) > avail_px:
+                out.append(cur)
+                cur = indent + w
+            else:
+                cur = trial
+        out.append(cur)
+        return out
+
+    def _lines(self, renderer, avail_px):
+        import re as _re, textwrap as _tw
+        display = []
+        for i, line in enumerate(self.notes):
+            is_title = (i == 0)
+            if avail_px is not None:
+                pieces = self._wrap_measured(line, is_title, avail_px, renderer)
+            elif self.wrap:
+                m = _re.match(r"^(\d+\.\s+|[-*•]\s+)", line)
+                indent = " " * len(m.group(1)) if m else ""
+                pieces = _tw.wrap(line, width=self.wrap, subsequent_indent=indent,
+                                  break_long_words=False, break_on_hyphens=False) or [""]
+            else:
+                pieces = [line]
+            display += [(p, is_title) for p in pieces]
+        return display
+
+    def _layout(self, renderer):
+        ax = self.axes
+        renderer = renderer or self.figure.canvas.get_renderer()
+        td = ax.transData
+        px_per_pt = self.figure.dpi / 72.0
+        avail_px = None
+        if self.width is not None:
+            avail_px = abs(td.transform((self.x + self.width, self.y_top))[0] - td.transform((self.x, self.y_top))[0])
+        display = self._lines(renderer, avail_px)
+        # line pitch: the author's spacing, floored at the font's line height on the page
+        x0p, y0p = td.transform((self.x, self.y_top))
+        sp_px = abs(td.transform((self.x, self.y_top - self.spacing))[1] - y0p)
+        pitch_px = max(sp_px, self.LINE_H * self.fs * px_per_pt)
+        inv = td.inverted()
+        pitch = abs(self.y_top - inv.transform((x0p, y0p - pitch_px))[1])
+        self._texts, self.overrun = [], []
+        for j, (line, is_title) in enumerate(display):
+            self._texts.append(self._text(line, is_title, (self.x, self.y_top - j * pitch)))
+            if avail_px is not None and self._width_px(line, is_title, renderer) > avail_px + 1:
+                self.overrun.append(line)
+        self._rect = None
+        if self.width is None:
+            return
+        n = len(display)
+        box_top = self.y_top + self.pad_y
+        box_bot = self.y_top - n * pitch - self.pad_y
+        sign = -1 if ax.get_xlim()[0] > ax.get_xlim()[1] else 1     # mirrored axes: width runs in the reading direction
+        if self.ha == "center":
+            box_left_x = self.x - sign * (self.width / 2 + self.pad_x)
+        elif self.ha == "right":
+            box_left_x = self.x - sign * (self.width + self.pad_x)
+        else:
+            box_left_x = self.x - sign * self.pad_x
+        self._rect = mpatches.FancyBboxPatch(
+            (box_left_x, box_bot), sign * (self.width + 2 * self.pad_x), box_top - box_bot,
+            boxstyle="square,pad=0", fc="white", ec=self.border_color, lw=self.border_lw, zorder=self.get_zorder(),
+            clip_on=False)
+
+    def _parts(self):
+        return ([self._rect] if self._rect is not None else []) + self._texts
+
+    def get_children(self):
+        return self._parts()
+
+    def draw(self, renderer):
+        if not self.get_visible():
+            return
+        self._layout(renderer)
+        for a in self._parts():
+            a.set_figure(self.figure)
+            a.axes = self.axes
+            a.set_transform(self.axes.transData)
+            a.draw(renderer)
+
+    def get_window_extent(self, renderer=None):
+        from matplotlib.transforms import Bbox
+        self._layout(renderer)
+        boxes = []
+        for a in self._parts():
+            a.set_figure(self.figure)
+            a.axes = self.axes
+            a.set_transform(self.axes.transData)
+            boxes.append(a.get_window_extent(renderer))
+        return Bbox.union(boxes) if boxes else Bbox.null()
+
+
 def draw_notes(ax, notes, x, y_top, spacing, *, fs=7, title_fs=None,
                color=C_DIM, title_color=C_OUT, ha="left", pad_x=None,
                pad_y=None, width=None, border_color=C_OUT, border_lw=0.6,
                zorder=15, font=None, wrap=None):
-    """Draw a bordered notes block with bold first line.
+    """Draw a bordered notes block with a bold first line.
 
     Parameters
     ----------
@@ -607,98 +766,30 @@ def draw_notes(ax, notes, x, y_top, spacing, *, fs=7, title_fs=None,
     x, y_top : float
         Top-left anchor of the text block in axes data coordinates.
     spacing : float
-        Vertical distance between lines in axes data units.
-    fs : float
-        Font size for body lines (default 7).
-    title_fs : float or None
-        Font size for the title line; defaults to *fs* + 0.5.
-    color : str
-        Body text color.
-    title_color : str
-        Title (first line) color.
+        Line pitch in data units — floored at the font's line height on the page, so lines never overlap.
+    fs, title_fs : float
+        Body / title font size (title defaults to *fs* + 0.5).
+    color, title_color : str
+        Body / title text color.
     ha : str
         Horizontal alignment — 'left', 'center', or 'right'.
-    pad_x : float or None
-        Horizontal padding inside border (data units). Defaults to spacing.
-    pad_y : float or None
-        Vertical padding inside border (data units). Defaults to spacing * 0.5.
-    width : float
-        Border width in data units.  The border extends *width* data units
-        from the text anchor in the reading direction (rightward on normal
-        axes, leftward on mirrored axes).
-    border_color : str
-        Border rectangle edge color.
-    border_lw : float
-        Border line width.
-    zorder : int
-        Drawing layer.
-    font : dict or None
-        Extra font kwargs (e.g. ``{"fontfamily": "monospace"}``).
+    pad_x, pad_y : float or None
+        Padding inside the border (data units). Default spacing / spacing × 0.5.
+    width : float or None
+        Border width in data units, extending from the anchor in the reading direction (leftward on mirrored
+        axes). With a width, every note WORD-WRAPS to it as measured on the page at draw time (hanging indent
+        past a "N. " / bullet prefix) and the border grows to fit, so text can't overrun the box. No width → no
+        border.
+    wrap : int or None
+        Character wrap for a borderless block (width=None). Ignored when width is given.
+    border_color, border_lw, zorder, font
+        Border style, layer, extra font kwargs (e.g. ``{"fontfamily": "monospace"}``).
     """
-    if title_fs is None:
-        title_fs = fs + 0.5
-    if pad_x is None:
-        pad_x = spacing
-    if pad_y is None:
-        pad_y = spacing * 0.5
-    if font is None:
-        font = {}
-
-    # Build display lines: optionally WORD-WRAP each note to `wrap` characters,
-    # with a HANGING INDENT so continuation lines align past a "N. " (digit +
-    # period + space) or bullet list prefix.  (Alignment is exact in monospace.)
-    if wrap:
-        import re as _re, textwrap as _tw
-        display = []   # (text, is_title)
-        for i, line in enumerate(notes):
-            is_title = (i == 0)
-            m = _re.match(r"^(\d+\.\s+|[-*•]\s+)", line)
-            indent = " " * len(m.group(1)) if m else ""
-            for piece in (_tw.wrap(line, width=wrap, subsequent_indent=indent,
-                                   break_long_words=False, break_on_hyphens=False) or [""]):
-                display.append((piece, is_title))
-    else:
-        display = [(line, i == 0) for i, line in enumerate(notes)]
-
-    # Draw display lines in data coords
-    for j, (line, is_title) in enumerate(display):
-        y = y_top - j * spacing
-        ax.text(x, y, line, ha=ha, va="top",
-                fontsize=title_fs if is_title else fs,
-                color=title_color if is_title else color,
-                fontweight="bold" if is_title else "normal",
-                zorder=zorder + 1, **font)
-
-    # Border rectangle in data coords
-    if width is None:
-        return  # no border when width not specified
-
-    n = len(display)
-    box_top = y_top + pad_y
-    box_bot = y_top - (n) * spacing - pad_y
-    box_h = box_top - box_bot
-
-    # Handle mirrored (inverted) X axis: width extends in reading direction
-    x_inverted = ax.get_xlim()[0] > ax.get_xlim()[1]
-    sign = -1 if x_inverted else 1
-
-    if ha == "center":
-        box_left_x = x - sign * (width / 2 + pad_x)
-    elif ha == "right":
-        box_left_x = x - sign * (width + pad_x)
-    else:  # left
-        box_left_x = x - sign * pad_x
-    box_w = sign * (width + 2 * pad_x)
-
-    rect = mpatches.FancyBboxPatch(
-        (box_left_x, box_bot), box_w, box_h,
-        boxstyle="square,pad=0", fc="white", ec=border_color,
-        lw=border_lw, zorder=zorder,
-        # Patches are clipped to the axes by default; a notes box anchored at/near the axes edge would
-        # be cut (only a corner drew) while the unclipped text overflowed. Draw it in full — bbox_inches
-        # ="tight" then includes it — so notes near the edge no longer need per-diagram xlim/ylim surgery.
-        clip_on=False)
-    ax.add_patch(rect)
+    ax.add_artist(_NotesBlock(
+        notes, x, y_top, spacing, fs=fs, title_fs=fs + 0.5 if title_fs is None else title_fs, color=color,
+        title_color=title_color, ha=ha, pad_x=spacing if pad_x is None else pad_x,
+        pad_y=spacing * 0.5 if pad_y is None else pad_y, width=width, border_color=border_color,
+        border_lw=border_lw, zorder=zorder, font=font or {}, wrap=wrap))
 
 
 def draw_notes_panel(fig, rect, notes, *, fs=7, title_fs=None, font=None, width=0.94):

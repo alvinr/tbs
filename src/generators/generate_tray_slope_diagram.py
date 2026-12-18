@@ -145,8 +145,7 @@ def sheet4():
     ax.add_patch(Polygon([(160, PROC_TRAY_FLOOR_Z_LOW), (160, PROC_TRAY_GUTTER_Z_CENTER),
                  (95, PROC_TRAY_GUTTER_Z_CENTER), (80, PROC_TRAY_FLOOR_Z_LOW)], closed=True, facecolor=C_GUT, edgecolor="#204060"))
     ax.add_patch(Rectangle((100, 0), 40, PROC_TRAY_GUTTER_Z_CENTER, facecolor=C_WATER))
-    draw_dim_v(ax, 60, 0, PROC_TRAY_FLOOR_Z_LOW, f"{fmt_mm(PROC_TRAY_SUMP_Z)}\nbudget",
-               offset=13, fs=8, color="#B00", lw=1.3, perpendicular=True, font=dict(fontweight="bold"))
+    draw_dim_v(ax, 60, 0, PROC_TRAY_FLOOR_Z_LOW, f"{fmt_mm(PROC_TRAY_SUMP_Z)}\nbudget", fs=8, color="#B00", lw=1.3, perpendicular=True, font=dict(fontweight="bold"))
     ax.text(300, 40, "fall-off into the gutter", fontsize=8.5, color=C_WATER)
     ax.set_xlim(40, 510); ax.set_ylim(-8, 150); ax.set_xlabel("Yd (mm): near rim → inboard"); ax.set_ylabel("Z (mm), exag.")
     ax.set_title("Near-rim fall-off (center)", fontsize=9.5); ax.grid(True, ls=":", lw=0.4, alpha=0.4)

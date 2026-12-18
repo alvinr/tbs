@@ -74,8 +74,8 @@ Never hardcode positions or colors that exist in `tbs_constants.py`.
 
 | Function | Purpose |
 |----------|---------|
-| `draw_dim_h(ax, x1, x2, y, label)` | Horizontal dimension line with ticks |
-| `draw_dim_v(ax, x, y1, y2, label)` | Vertical dimension line with ticks |
+| `draw_dim_h(ax, x1, x2, y, label)` | Horizontal dimension line with ticks; label a fixed gap off the line (points) |
+| `draw_dim_v(ax, x, y1, y2, label)` | Vertical dimension line with ticks; label a fixed gap off the line (points) |
 | `leader(ax, x_tip, y_tip, x_txt, y_txt, label)` | Leader line from component to label |
 | `place_label(ax, x, y, label)` | Auto-positioned component label (collision-aware) |
 | `register_pipe(x1, y1, x2, y2)` | Register pipe segment for label collision avoidance |
@@ -87,13 +87,16 @@ Never hardcode positions or colors that exist in `tbs_constants.py`.
 | `draw_rect(ax, x, y, w, h)` | Rectangle |
 | `bolt_holes(ax, cx, cy, bc_r, n, d_r)` | Bolt hole pattern on PCD |
 | `hatch_rect(ax, x, y, w, h)` | Cross-hatched section fill |
-| `draw_notes(ax, notes, x, y_top, spacing)` | Formatted notes block with title |
+| `draw_notes(ax, notes, x, y_top, spacing)` | Formatted notes block with title; with a `width` it word-wraps to the box on the page at draw time |
 | `draw_legend(ax, items, x, y)` | Color legend block |
 
 - **Short dimensions get their arrows OUTSIDE automatically** (ASME Y14.5 / ISO 129): `draw_dim_h` / `draw_dim_v` measure the span on the *page* at draw time; under `tbs_drawing.DIM_ARROW_MIN_PT` (16pt) the two heads would collide, so a short arrow sits outside each witness line pointing in. Tips always land exactly on the witness lines. Leave ~10pt clear beyond each end of a short dim (no text, no neighboring dim crossing). A raw two-headed `annotate("<->")` used as a DIMENSION should call `tbs_drawing.dim_arrows(ax, p1, p2)` instead so it gets the same rule (travel / motion arrows can stay as annotate).
+- **Dimension labels and notes are laid out on the PAGE, not in mm.** `draw_dim_h/v` put the label `DIM_LABEL_GAP_PT` off the line with `DIM_TICK_PT` end ticks (there is no `offset=`); `right=`/`above=` are page sides, also on a mirrored axes. `draw_notes` with a `width` wraps each note to that width at draw time and grows its border, so a later limit change can't make text overrun the box. `leader()` returns its annotation and records its call site, which `tidy_labels --suggest/--apply` uses to name and rewrite the line.
 - **`draw_dim_h` / `draw_dim_v` / `leader` take `lbl_bg=True`** → an opaque white rounded box behind the label (the shared `tbs_drawing.LBL_BG` style, single-sourced so it can't drift between helpers), for a dim/leader label sitting on hatch / ghost / a filled body. Prefer moving the label to a clear pocket first; use `lbl_bg=True` when the frame is full. (Raw `ax.text` uses `bbox=tbs_drawing.LBL_BG`.)
 
 ### `tbs_title_block.py` — Standard title block
+
+`title_block` is the sheet FRAME and sizes itself at draw time (`_TitleFrame`): it spans everything drawn on the figure — every axes and figure text — never narrower than the axes it was called on, and drops below the lowest content, keeping its height. The drawing scale never changes; the saved page (`bbox_inches="tight"`) grows to fit. So no sheet needs limits or `PAD_*` tuned just to keep labels inside the frame or off the title block.
 
 ```python
 from tbs_title_block import title_block

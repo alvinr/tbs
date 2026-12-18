@@ -918,12 +918,11 @@ def draw_sheet2():
     DIM_X = OX - 210
 
     draw_dim_h(ax, OX, OX+clen, DIM_Y-600, f"{fmt_mm(C_LEN)}  (container interior length)",
-               above=False, offset=40, fs=7.5)
+               above=False, fs=7.5)
     draw_dim_h(ax, fp_l_x, fp_r_x, DIM_Y - 425,
                f"Film plane  {fmt_mm(FP_X_R-FP_X_L)}",
-               above=False, offset=40, fs=7.5)
-    draw_dim_v(ax, DIM_X-250, OY, OY+cwid,  f"{fmt_mm(C_WID)}  (optical depth / interior width)",
-               offset=40, fs=7.5)
+               above=False, fs=7.5)
+    draw_dim_v(ax, DIM_X-250, OY, OY+cwid,  f"{fmt_mm(C_WID)}  (optical depth / interior width)", fs=7.5)
 
     # ── Component key (right of container) ───────────────────────────────────
     KX = C_LEN + WT_MM + 1550
@@ -1360,50 +1359,49 @@ def draw_sheet3():
     # Overall wall width
     draw_dim_h(ax, OX, OX + wlen, OY - 280,
                f"{fmt_mm(C_LEN)}  (interior length)",
-               above=False, offset=32, fs=7.5)
+               above=False, fs=7.5)
     # Overall wall height
     draw_dim_v(ax, OX - 360, OY, OY + whgt,
-               f"{fmt_mm(TBS_C_HGT)}",
-               offset=32, fs=7.5)
+               f"{fmt_mm(TBS_C_HGT)}", fs=7.5)
 
     # EP height dimensions — dim line to the left of EP (mirrored)
     ep_x_l = wx(EP_X)  # right edge in drawing (mirrored)
     draw_dim_v(ax, ep_x_l, OY, (EP_H_LO),
-               f"{fmt_mm(EP_H_LO)}", offset=20, fs=6.5)
+               f"{fmt_mm(EP_H_LO)}", fs=6.5)
     draw_dim_v(ax, ep_x_l - 340, (EP_H_LO), (EP_H_HI),
-               f"{fmt_mm(EP_H_HI - EP_H_LO)}", offset=20, fs=6.5)
+               f"{fmt_mm(EP_H_HI - EP_H_LO)}", fs=6.5)
 
     # Battery height dimensions — dim line to the left of BAT (mirrored)
     ba_x_l = wx(BA_X)  # right edge in drawing (mirrored)
     draw_dim_v(ax, ba_x_l + 60, OY, (BA_H_LO),
-               f"{BA_H_LO}\nmm", offset=20, fs=6.5)
+               f"{BA_H_LO}\nmm", fs=6.5)
     draw_dim_v(ax, ba_x_l + 60, (BA_H_LO), (BA_STACK_TOP),
-               f"{fmt_mm(BA_STACK_TOP - BA_H_LO)}", offset=20, fs=6.5, right=True)
+               f"{fmt_mm(BA_STACK_TOP - BA_H_LO)}", fs=6.5, right=True)
 
     # Pinhole height
     draw_dim_v(ax, ph_x - 80, OY, (PH_H),
-               f"{fmt_mm(PH_H)}", offset=20, fs=6.5, right=True)
+               f"{fmt_mm(PH_H)}", fs=6.5, right=True)
 
     # Trunking height callout
     draw_dim_v(ax, OX - 200, (TK_Z), OY + whgt,
-               f"Trunking\n{fmt_mm(TK_H_MM)}", offset=20, fs=6.0)
+               f"Trunking\n{fmt_mm(TK_H_MM)}", fs=6.0)
 
     # Pull switch cord length
     ps_dim_x = wx(PS_X_MM)  # mirrored offset
     draw_dim_v(ax, ps_dim_x, (CORD_HANG_Z), (PS_Z_MM),
-               f"Cord {fmt_mm(PS_Z_MM - CORD_HANG_Z)}", offset=20, fs=6.0, right=True)
+               f"Cord {fmt_mm(PS_Z_MM - CORD_HANG_Z)}", fs=6.0, right=True)
 
     # ── Horizontal X dimensions for key equipment ─────────────────────────────
     DIM_Z_TOP = OY + whgt + 160
     draw_dim_h(ax, wx(EP_X + EP_W), wx(EP_X), DIM_Z_TOP + 140,
                f"EP  X={EP_X}–{EP_X+EP_W}",
-               above=True, offset=20, fs=6.0)
+               above=True, fs=6.0)
     draw_dim_h(ax, wx(BA_X + BA_W), wx(BA_X), DIM_Z_TOP,
                f"BAT  X={BA_X}–{BA_X+BA_W}",
-               above=True, offset=20, fs=6.0)
+               above=True, fs=6.0)
     # Duct penetration position
     draw_dim_v(ax, duct_cx + duct_r + 60, OY, duct_cz,
-               f"Duct Z={fmt_mm(EVAP_DUCT_Z)}", offset=20, fs=6.0, right=True)
+               f"Duct Z={fmt_mm(EVAP_DUCT_Z)}", fs=6.0, right=True)
 
     # ── Component key (right of elevation) ────────────────────────────────────
     KX = OX + wlen + 480
@@ -1954,9 +1952,9 @@ def draw_sheet6():
 
     # Dimensions
     draw_dim_h(ax_a, (0), (PLATE_W), (-30),
-               f"{fmt_mm(PLATE_W)}", offset=(8), fs=7, above=False, font=FONT)
+               f"{fmt_mm(PLATE_W)}", fs=7, above=False, font=FONT)
     draw_dim_v(ax_a, (-30), (0), (PLATE_H),
-               f"{fmt_mm(PLATE_H)}", offset=(8), fs=7, font=FONT)
+               f"{fmt_mm(PLATE_H)}", fs=7, font=FONT)
 
     # Leaders
     leader(ax_a, (MC4_X), (PP_MC4_ZS[-1] + MC4_R + 5),
@@ -2111,7 +2109,7 @@ def draw_sheet6():
            fs=6, color=C_OUT, ha="left", arrow_style="-|>", font=FONT)
     leader(ax_b, (crest_x + wall_int) / 2, cut_bot - fl_draw * 0.5, -ext_pad + 20, cut_bot - fl_draw - 2,
            "FLASHING + SILICONE in the valleys\n(water- + light-tight)", fs=6, color=C_GASKT, ha="left", va="top", arrow_style="-|>", font=FONT)
-    draw_dim_v(ax_b, face_x1 + hood_d + 12, 0, plate_h_draw, f"{fmt_mm(PLATE_H)} PLATE", offset=5, fs=6, right=True, font=FONT)
+    draw_dim_v(ax_b, face_x1 + hood_d + 12, 0, plate_h_draw, f"{fmt_mm(PLATE_H)} PLATE", fs=6, right=True, font=FONT)
     ax_b.text(-ext_pad + 12, -40, f"Deepest device (shore-inlet cover, {fmt_mm(PWR_PANEL_PROUD)}) ends {fmt_mm(PWR_PANEL_SKIN_CLR)} inside the skin — within the ISO envelope. Depth axis not to scale.",
               fontsize=5.6, color=C_DIM, ha="left", va="bottom", **FONT)
 
@@ -2517,20 +2515,20 @@ def draw_sheet8():
     cut_r = nema_xL + _NEMA_W                        # shared cutout right edge (shore-inlet == duplex)
     # ── baseline dim_h (X) stacked below · circles by centre, cutouts by their LEFT + shared RIGHT edge ──
     for k, xv in enumerate([MI, mc4L, mc4R, _EST_X, nema_xL, dup_xL, cut_r, W - MI]):
-        draw_dim_h(ax, 0, xv, -30 - k * 23, fmt_mm(xv), offset=4, fs=5.2, above=False, font=FONT)
-    draw_dim_h(ax, 0, W, -30 - 8 * 23, f"{fmt_mm(W)} OVERALL", offset=6, fs=6.4, above=False, font=FONT)
+        draw_dim_h(ax, 0, xv, -30 - k * 23, fmt_mm(xv), fs=5.2, above=False, font=FONT)
+    draw_dim_h(ax, 0, W, -30 - 8 * 23, f"{fmt_mm(W)} OVERALL", fs=6.4, above=False, font=FONT)
     # ── baseline dim_v (Y) stacked left · circles by centre, cutouts by their BOTTOM edge ──
     y_dims = [MI, dup_yB, _MC4_Y0, _EST_Y, _MC4_Y1, nema_yB, _MC4_Y2, H - MI]
     for k, yv in enumerate(y_dims):
-        draw_dim_v(ax, -30 - k * 23, 0, yv, fmt_mm(yv), offset=4, fs=5.2, font=FONT)
-    draw_dim_v(ax, -30 - 8 * 23, 0, H, f"{fmt_mm(H)} OVERALL", offset=6, fs=6.4, font=FONT)
+        draw_dim_v(ax, -30 - k * 23, 0, yv, fmt_mm(yv), fs=5.2, font=FONT)
+    draw_dim_v(ax, -30 - 8 * 23, 0, H, f"{fmt_mm(H)} OVERALL", fs=6.4, font=FONT)
     # ── internal cutout dimensions: width (dim_h, below the cutout) + height (dim_v, left of it) ──
-    draw_dim_h(ax, nema_xL, nema_xL + _NEMA_W, nema_yB - 11, f"{fmt_mm(_NEMA_W)}", offset=4, fs=5.2, above=False, font=FONT)
-    draw_dim_v(ax, nema_xL - 11, nema_yB, nema_yB + _NEMA_H, f"{fmt_mm(_NEMA_H)}", offset=4, fs=5.2, font=FONT)
-    draw_dim_h(ax, dup_xL, dup_xL + _DUP_W, dup_yB - 11, f"{fmt_mm(_DUP_W)}", offset=4, fs=5.2, above=False, font=FONT)
-    draw_dim_v(ax, dup_xL - 11, dup_yB, dup_yB + _DUP_H, f"{fmt_mm(_DUP_H)}", offset=4, fs=5.2, font=FONT)
+    draw_dim_h(ax, nema_xL, nema_xL + _NEMA_W, nema_yB - 11, f"{fmt_mm(_NEMA_W)}", fs=5.2, above=False, font=FONT)
+    draw_dim_v(ax, nema_xL - 11, nema_yB, nema_yB + _NEMA_H, f"{fmt_mm(_NEMA_H)}", fs=5.2, font=FONT)
+    draw_dim_h(ax, dup_xL, dup_xL + _DUP_W, dup_yB - 11, f"{fmt_mm(_DUP_W)}", fs=5.2, above=False, font=FONT)
+    draw_dim_v(ax, dup_xL - 11, dup_yB, dup_yB + _DUP_H, f"{fmt_mm(_DUP_H)}", fs=5.2, font=FONT)
     # wall-cutout size (top)
-    draw_dim_h(ax, FL, W - FL, H + 20, f"{fmt_mm(CW)} WALL CUTOUT (⌀ opening) · {fmt_mm(CH)} tall", offset=6, fs=6, above=True, font=FONT)
+    draw_dim_h(ax, FL, W - FL, H + 20, f"{fmt_mm(CW)} WALL CUTOUT (⌀ opening) · {fmt_mm(CH)} tall", fs=6, above=True, font=FONT)
 
     # ── faint dotted projection (witness) lines — trace each baseline dim to its feature ──
     proj = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
@@ -2584,8 +2582,8 @@ def draw_sheet9():
         if hole:
             hx, hy, hw, hh = hole
             draw_rect(ax, x + hx * s_, y + hy * s_, hw * s_, hh * s_, fc="#F4F4F4", color=C_OUT, lw=1.0, zorder=4)
-        draw_dim_h(ax, x, x + w * s_, y - 13, fmt_mm(w), offset=4, fs=5.6, above=False, font=FONT)
-        draw_dim_v(ax, x - 13, y, y + h * s_, fmt_mm(h), offset=4, fs=5.6, font=FONT)
+        draw_dim_h(ax, x, x + w * s_, y - 13, fmt_mm(w), fs=5.6, above=False, font=FONT)
+        draw_dim_v(ax, x - 13, y, y + h * s_, fmt_mm(h), fs=5.6, font=FONT)
         ax.text(x, y + h * s_ + 10, title, ha="left", fontsize=6.1, fontweight="bold", color=C_OUT, **FONT)
 
     piece(0, 300, W, H, f"1) FACE PLATE — {W}×{fmt_num(H)}×{fmt_mm(FT)} (cutouts: Sheet 8)")

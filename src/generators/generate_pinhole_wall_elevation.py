@@ -585,15 +585,15 @@ rx1 = rx0 - 150  # second, 150mm further right
 
 # Full container height
 draw_dim_v(ax, rx0, sz(0), sz(C_HGT),
-           f"{fmt_mm(C_HGT)}", offset=60, fs=5, right=False)
+           f"{fmt_mm(C_HGT)}", fs=5, right=False)
 
 # Walkway deck height
 draw_dim_v(ax, rx1, sz(0), sz(WALKWAY_H),
-           f"{fmt_mm(WALKWAY_H)}", offset=60, fs=5, right=False)
+           f"{fmt_mm(WALKWAY_H)}", fs=5, right=False)
 
 # Electrical panel Z range
 draw_dim_v(ax, rx1, sz(EP_H_LO), sz(EP_H_HI),
-           f"{fmt_mm(EP_H_HI - EP_H_LO)}\nEP Height", offset=120, fs=5, right=False)
+           f"{fmt_mm(EP_H_HI - EP_H_LO)}\nEP Height", fs=5, right=False)
 
 # Left-side vertical dims (IBC end = X=C_LEN, left in display)
 # With inverted axis, higher X = further left in display
@@ -601,7 +601,7 @@ lx0 = C_LEN + 45
 
 # Pinhole height
 draw_dim_v(ax, lx0, sz(0), sz(PH_H),
-           f"{fmt_mm(PH_H)}\nContainer floor to Pinhole", offset=120, fs=5, right=True)
+           f"{fmt_mm(PH_H)}\nContainer floor to Pinhole", fs=5, right=True)
 
 # ── Horizontal dims below floor ─────────────────────────────────────────────
 row1_z = -60     # first dim row, 60mm below floor
@@ -611,20 +611,20 @@ ba_r = BA_X + BA_W
 
 # Duct → EP gap
 draw_dim_h(ax, sx(EVAP_DUCT_X), sx(EP_X), row1_z,
-           f"{fmt_mm(EP_X - EVAP_DUCT_X)}", offset=45, fs=4.5, above=False)
+           f"{fmt_mm(EP_X - EVAP_DUCT_X)}", fs=4.5, above=False)
 
 # BAT right → Pinhole
 draw_dim_h(ax, sx(ba_r), sx(PH_X), row1_z,
-           f"{fmt_mm(PH_X - ba_r)}", offset=45, fs=4.5, above=False)
+           f"{fmt_mm(PH_X - ba_r)}", fs=4.5, above=False)
 
 # Full container length (below all)
 draw_dim_h(ax, sx(0), sx(C_LEN), row2_z,
-           f"{fmt_mm(C_LEN)}", offset=45, fs=5, above=False)
+           f"{fmt_mm(C_LEN)}", fs=5, above=False)
 
 # ── EP top → ceiling clearance — DIMENSIONED at rx1, continuing the EP chain
 #    (1500→2100→2388). A ≥30mm clearance is a dimension, not a leader callout (skill P7). ──
 draw_dim_v(ax, rx1, sz(EP_H_HI), sz(C_HGT),
-           f"{fmt_mm(C_HGT - EP_H_HI)}\nEP to Ceiling", offset=120, fs=5, right=False)
+           f"{fmt_mm(C_HGT - EP_H_HI)}\nEP to Ceiling", fs=5, right=False)
 
 # ═══════════════════════════════════════════════════════════════════════════
 # 6. X-POSITION ANNOTATIONS (absolute positions along top)
@@ -806,7 +806,7 @@ _dim_items = [
 ]
 for _dx_mm, _yd_max, _dlabel, _dcolor in _dim_items:
     draw_dim_v(ax2, _dx_mm, plan_sy(0), plan_sy(_yd_max),
-               _dlabel, offset=30, fs=4.5, color=_dcolor,
+               _dlabel, fs=4.5, color=_dcolor,
                right=False, font=FONT)
 
 # ── Yd scale marks (right side = low X with inverted axis) ─────────────────

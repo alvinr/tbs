@@ -301,12 +301,12 @@ def sheet1():
             ha="center", va="center", fontsize=5.5, color=C_OUT,
             backgroundcolor="#FFFFFF", bbox=bbox, fontweight="bold", **FONT, zorder=9)
     draw_dim_v(ax, WXL - 40, NY, WW,
-               f"{fmt_mm(WW)}", offset=50, fs=6, right=False, font=FONT)
+               f"{fmt_mm(WW)}", fs=6, right=False, font=FONT)
     # Dimension the ACTUAL drawn bump-out (snapped to the widened-bracket ribs WXL_B..WXR_B),
     # not the un-snapped nominal WXL..WXR — otherwise the extension lines and value (1114mm)
     # overshoot the deck edges that are really drawn.
     draw_dim_h(ax, WXL_B, WXR_B, WW + 30,
-               f"{fmt_mm(round((WXR_B - WXL_B)))} BUMP-OUT", offset=50, fs=6, font=FONT)
+               f"{fmt_mm(round((WXR_B - WXL_B)))} BUMP-OUT", fs=6, font=FONT)
 
     # EP + battery ghost outlines (wall-mounted equipment that drives bump-out)
     C_EQUIP_GHOST = "#808080"
@@ -438,7 +438,7 @@ def sheet1():
     # ── Dimension lines ──────────────────────────────────────────────────────
     # Walkway width dimension (near walkway)
     draw_dim_v(ax, PROC_TRAY_X_L - 140, WALKWAY_NEAR_YD, WALKWAY_NEAR_YD + WALKWAY_W,
-               f"{fmt_mm(WALKWAY_W)}", offset=50, fs=6, right=True, font=FONT)
+               f"{fmt_mm(WALKWAY_W)}", fs=6, right=True, font=FONT)
 
     # Bracket spacing callout
     # Find two adjacent bracket positions on near walkway for dimensioning
@@ -447,8 +447,7 @@ def sheet1():
     brkt_x0 = LXR + WALKWAY_BRACKET_SPACING // 2
     brkt_x1 = brkt_x0 + WALKWAY_BRACKET_SPACING
     draw_dim_h(ax, brkt_x0, brkt_x1, -40,
-               f"{fmt_mm(WALKWAY_BRACKET_SPACING)} BRACKET SPACING (TYP.)",
-               offset=50, fs=6, above=False, font=FONT)
+               f"{fmt_mm(WALKWAY_BRACKET_SPACING)} BRACKET SPACING (TYP.)", fs=6, above=False, font=FONT)
 
     # ── Legend ────────────────────────────────────────────────────────────────
     draw_legend(ax, [
@@ -802,42 +801,42 @@ def sheet2():
     # ── Dimension lines ──────────────────────────────────────────────────────
     # Walkway width (= bracket arm cantilever)
     draw_dim_h(ax, (0), (WALKWAY_W), (grate_top + 55),
-               f"{fmt_mm(WALKWAY_W)} WALKWAY WIDTH", offset=(8), fs=7, font=FONT)
+               f"{fmt_mm(WALKWAY_W)} WALKWAY WIDTH", fs=7, font=FONT)
 
     # Deck height (floor to grate top)
     draw_dim_v(ax, (WALKWAY_W + 22), (0), (grate_top),
-               f"{fmt_mm(WALKWAY_H)} DECK TOP", offset=(6), fs=7, right=True, font=FONT)
+               f"{fmt_mm(WALKWAY_H)} DECK TOP", fs=7, right=True, font=FONT)
 
     # Grate thickness
     draw_dim_v(ax, (WALKWAY_W + 5), (grate_bot), (grate_top),
-               f"{fmt_mm(WALKWAY_GRATE_T)} DECK\nHEIGHT", offset=(8), fs=6.5, right=True, font=FONT)
+               f"{fmt_mm(WALKWAY_GRATE_T)} DECK\nHEIGHT", fs=6.5, right=True, font=FONT)
 
     # Bracket vertical leg height
     draw_dim_v(ax, (reinf_yd - BOLT_HEAD - 45), (0), (BRKT_VERT),
-               f"{fmt_mm(BRKT_VERT)} VERT LEG", offset=(8), fs=6.5, right=False, font=FONT)
+               f"{fmt_mm(BRKT_VERT)} VERT LEG", fs=6.5, right=False, font=FONT)
 
     # Bracket arm height
     draw_dim_v(ax, (WALKWAY_W + 5), (0), (brkt_arm_z),
-               f"{fmt_mm(brkt_arm_z)} ARM TOP", offset=(8), fs=6.5, right=True, font=FONT)
+               f"{fmt_mm(brkt_arm_z)} ARM TOP", fs=6.5, right=True, font=FONT)
 
     # Tray rim height
     draw_dim_v(ax, (TRAY_RIM_YD + 15), (0), (PROC_TRAY_RIM),
-               f"{fmt_mm(PROC_TRAY_RIM)}", offset=(8), fs=6.5, right=True,
+               f"{fmt_mm(PROC_TRAY_RIM)}", fs=6.5, right=True,
                color=C_TRAY, font=FONT)
 
     # Clearance above rim (grate bottom to rim top)
     clr = grate_bot - PROC_TRAY_RIM
     draw_dim_v(ax, (TRAY_RIM_YD + 15), (PROC_TRAY_RIM), (grate_bot),
-               f"{fmt_mm(clr)}\nCLR", offset=(8), fs=6.5, right=True,
+               f"{fmt_mm(clr)}\nCLR", fs=6.5, right=True,
                color="#208020", font=FONT)
 
     # Corrugation depth
     draw_dim_h(ax, (-CORR_DEPTH), (0), (-22),
-               f"{fmt_mm(CORR_DEPTH)}\nCORR", offset=(10), fs=6, above=False, font=FONT)
+               f"{fmt_mm(CORR_DEPTH)}\nCORR", fs=6, above=False, font=FONT)
 
     # Wall to tray rim
     draw_dim_h(ax, (0), (TRAY_RIM_YD), (-35),
-               f"{fmt_mm(TRAY_RIM_YD)}", offset=(10), fs=6, above=False, font=FONT)
+               f"{fmt_mm(TRAY_RIM_YD)}", fs=6, above=False, font=FONT)
 
     # ── Operator shoes (pair, US size 9 = ~270mm long × 100mm wide) ────────
     # In this cross-section (looking along X), shoes appear as their width
@@ -1099,11 +1098,11 @@ def sheet3():
 
     # ── Dimensions ───────────────────────────────────────────────────────────
     draw_dim_h(ax, (WK_L_X), (WK_R_X), (-90),
-               f"{fmt_mm(WALKWAY_RIGHT_W)}", offset=(9), fs=7, above=False, font=FONT)
+               f"{fmt_mm(WALKWAY_RIGHT_W)}", fs=7, above=False, font=FONT)
     # Label to the LEFT (right=False) so it doesn't overhang X_HI — otherwise the dim text
     # pokes past the axes box and the (transAxes) title block reads narrower than the crop.
     draw_dim_v(ax, (PLAN_X_R - 25), (0), (C_WID),
-               f"{fmt_mm(C_WID)}", offset=(8), fs=6.5, right=False, font=FONT)
+               f"{fmt_mm(C_WID)}", fs=6.5, right=False, font=FONT)
 
     # ── Notes ────────────────────────────────────────────────────────────────
     notes = [
@@ -1337,8 +1336,7 @@ def sheet4():
     # X=PANEL_INNER (~1000), ~SWEEP_OVER (~530mm) PAST the X=470 butt joint — through
     # the zone the removable left walkway + edge beam have vacated, riding the Z130 gap.
     draw_dim_h(ax, (LEFT_WK_R), (PANEL_INNER), (grate_top + 45),
-               f"{fmt_mm(SWEEP_OVER)} CAGE SWEEPS PAST X={LEFT_WK_R}\n(LEFT WALKWAY REMOVED FIRST)",
-               offset=(5), fs=6.5, color="#CC4422", font=FONT)
+               f"{fmt_mm(SWEEP_OVER)} CAGE SWEEPS PAST X={LEFT_WK_R}\n(LEFT WALKWAY REMOVED FIRST)", fs=6.5, color="#CC4422", font=FONT)
     # Vertical guide line at the panel front face
     ax.plot([(PANEL_INNER), (PANEL_INNER)], [(0), (grate_top + 55)],
             color="#CC4422", lw=0.6, ls=":", alpha=0.5, zorder=3)
@@ -1347,23 +1345,23 @@ def sheet4():
 
     # ── Left walkway span dimension ──────────────────────────────────────────
     draw_dim_h(ax, (LEFT_WK_L), (LEFT_WK_R), (grate_top + 45),
-               f"{fmt_mm(WALKWAY_W)} LEFT WALKWAY", offset=(5), fs=7, font=FONT)
+               f"{fmt_mm(WALKWAY_W)} LEFT WALKWAY", fs=7, font=FONT)
 
     # ── Height dimensions (right side) ───────────────────────────────────────
     dim_x = near_wk_end + 40
     # Grate top
     draw_dim_v(ax, (dim_x-30), (0), (grate_top),
-               f"{fmt_mm(round(grate_top))}\nDECK", offset=(6), fs=6, right=True, font=FONT)
+               f"{fmt_mm(round(grate_top))}\nDECK", fs=6, right=True, font=FONT)
     # Beam ledge height (grating bears here)
     draw_dim_v(ax, (dim_x), (0), (BRKT_ARM_Z),
-               f"{fmt_mm(BRKT_ARM_Z)}\nLEDGE", offset=(30), fs=6, right=True, font=FONT)
+               f"{fmt_mm(BRKT_ARM_Z)}\nLEDGE", fs=6, right=True, font=FONT)
     # Tray rim
     draw_dim_v(ax, (tray_x + 10), (0), (PROC_TRAY_RIM),
-               f"{fmt_mm(PROC_TRAY_RIM)}", offset=(6), fs=6, right=True,
+               f"{fmt_mm(PROC_TRAY_RIM)}", fs=6, right=True,
                color=C_TRAY, font=FONT)
     # Panel bottom
     draw_dim_v(ax, (LEFT_WK_L - 200), (0), (PANEL_FLOOR_GAP),
-               f"{fmt_mm(PANEL_FLOOR_GAP)} PANEL BOTTOM", offset=(6), fs=5.5, right=False,
+               f"{fmt_mm(PANEL_FLOOR_GAP)} PANEL BOTTOM", fs=5.5, right=False,
                color="#CC4422", font=FONT)
 
     # ── Notes ────────────────────────────────────────────────────────────────
@@ -1470,15 +1468,15 @@ def sheet5():
     chain_x = 60
     pts = [0] + list(yds) + [C_WID]
     for a, b in zip(pts[:-1], pts[1:]):
-        draw_dim_h(ax, a, b, chain_x, f"{fmt_mm(round(b - a))}", offset=6, fs=5.5, above=False, font=FONT)
+        draw_dim_h(ax, a, b, chain_x, f"{fmt_mm(round(b - a))}", fs=5.5, above=False, font=FONT)
     ax.text(1181, chain_x - 26, "BRACKET Yd SPACING (3 land on the punch-out edges 800/1560 + center 1180)",
             ha="center", va="top", fontsize=6, color=C_OUT, **FONT)
 
     # Reach dims (left side)
-    draw_dim_v(ax, -55, legx, std, f"{fmt_mm(std - legx)} std (post CL)", offset=6, fs=5.5, right=False, font=FONT)
-    draw_dim_v(ax, -100, legx, wide, f"{fmt_mm(wide - legx)} wide (post CL)", offset=6, fs=5.5, right=False, font=FONT)
+    draw_dim_v(ax, -55, legx, std, f"{fmt_mm(std - legx)} std (post CL)", fs=5.5, right=False, font=FONT)
+    draw_dim_v(ax, -100, legx, wide, f"{fmt_mm(wide - legx)} wide (post CL)", fs=5.5, right=False, font=FONT)
     # Punch-out Yd extent
-    draw_dim_h(ax, wyl, wyr, wide + 30, f"{fmt_mm(wyr - wyl)} punch-out", offset=5, fs=6, font=FONT)
+    draw_dim_h(ax, wyl, wyr, wide + 30, f"{fmt_mm(wyr - wyl)} punch-out", fs=6, font=FONT)
 
     notes = [
         "FLOOR-LEG CANTILEVER SUPPORT:",
@@ -1577,7 +1575,7 @@ def sheet6():
            f"SPRAY BAR ({fmt_in(SPRAY_BAR_BEAM_W)} SQ SS)\n(rides the sloped floor)",
            color=C_OUT, fs=5.5, ha="left", va="bottom", arrow_style="-|>", font=FONT)
     # The key clearance: arm underside over the spray-bar top (computed from the constants)
-    draw_dim_v(axA, std_reach + 5, sb1, arm_z0, f"≈{fmt_mm(math.floor(arm_z0 - sb1))}", offset=8, fs=6, right=True, font=FONT)
+    draw_dim_v(axA, std_reach + 5, sb1, arm_z0, f"≈{fmt_mm(math.floor(arm_z0 - sb1))}", fs=6, right=True, font=FONT)
     axA.text(std_reach - 52, (sb1 + arm_z0) / 2, "SPRAY-BAR\nCLEARANCE", ha="right", va="center",
              fontsize=5, color="#208020", fontweight="bold", **FONT)
     # WF4a — winged TEKs self-tap the sub-plate DOWN into the door sill + cross-members (drive from above).
@@ -1594,12 +1592,11 @@ def sheet6():
     axA.annotate("", xy=(std_reach - 6, grate_bot + 4), xytext=(std_reach - 6, grate_bot + 30),
                  arrowprops=dict(arrowstyle="-|>", color="#208020", lw=2.0))
     # Key vertical dims
-    draw_dim_v(axA, 95, 0, grate_bot, f"{fmt_mm(grate_bot)}", offset=6, fs=6, right=False, font=FONT)
-    draw_dim_h(axA, legx, std_reach, arm_z0 - 16, f"{fmt_mm(std_reach - legx)} reach (post CL)",
-               offset=4, fs=6, above=True, font=FONT)
+    draw_dim_v(axA, 95, 0, grate_bot, f"{fmt_mm(grate_bot)}", fs=6, right=False, font=FONT)
+    draw_dim_h(axA, legx, std_reach, arm_z0 - 16, f"{fmt_mm(std_reach - legx)} reach (post CL)", fs=6, above=True, font=FONT)
     # Foot plate length (fab dim). The post-height dim_v is already drawn on the left (grate_bot), so no
     # second one here (obs 3).
-    draw_dim_h(axA, fx0, fx0 + fl, -30, f"{fmt_mm(fl)} FOOT", offset=4, fs=5.5, above=False, font=FONT)
+    draw_dim_h(axA, fx0, fx0 + fl, -30, f"{fmt_mm(fl)} FOOT", fs=5.5, above=False, font=FONT)
 
     # ── Notes ──
     notes = [
@@ -1886,25 +1883,25 @@ def sheet7():
 
     # ── Dimensions ───────────────────────────────────────────────────────────
     draw_dim_h(ax, (0), (W_ARM_W), (grate_top + 75),
-               f"{fmt_mm(W_ARM_W)} WIDENED ARM", offset=(8), fs=7, font=FONT)
+               f"{fmt_mm(W_ARM_W)} WIDENED ARM", fs=7, font=FONT)
     draw_dim_h(ax, (0), (WALKWAY_W), (grate_top + 55),
-               f"{fmt_mm(WALKWAY_W)} STD (REF)", offset=(5), fs=5.5,
+               f"{fmt_mm(WALKWAY_W)} STD (REF)", fs=5.5,
                color="#808080", font=FONT)
     draw_dim_v(ax, (W_ARM_W + 20), (0), (grate_top),
-               f"{fmt_mm(WALKWAY_H)}\nDECK TOP", offset=(8), fs=7, right=True, font=FONT)
+               f"{fmt_mm(WALKWAY_H)}\nDECK TOP", fs=7, right=True, font=FONT)
     draw_dim_v(ax, (W_ARM_W + 5), (grate_bot), (grate_top),
-               f"{fmt_mm(WALKWAY_GRATE_T)}", offset=(8), fs=6.5, right=True, font=FONT)
+               f"{fmt_mm(WALKWAY_GRATE_T)}", fs=6.5, right=True, font=FONT)
     draw_dim_v(ax, (reinf_yd - BOLT_HEAD - 45), (0), (W_BRKT_VERT),
-               f"{fmt_mm(W_BRKT_VERT)}\nVERT LEG", offset=(8), fs=6.5, right=False, font=FONT)
+               f"{fmt_mm(W_BRKT_VERT)}\nVERT LEG", fs=6.5, right=False, font=FONT)
     draw_dim_v(ax, (W_ARM_W + 5), (0), (brkt_arm_z),
-               f"{fmt_mm(brkt_arm_z)} ARM TOP", offset=(8), fs=6.5, right=True, font=FONT)
+               f"{fmt_mm(brkt_arm_z)} ARM TOP", fs=6.5, right=True, font=FONT)
     draw_dim_v(ax, (TRAY_RIM_YD + 15), (0), (PROC_TRAY_RIM),
-               f"{fmt_mm(PROC_TRAY_RIM)}", offset=(8), fs=6.5, right=True,
+               f"{fmt_mm(PROC_TRAY_RIM)}", fs=6.5, right=True,
                color=C_TRAY, font=FONT)
     draw_dim_h(ax, (-CORR_DEPTH), (0), (-22),
-               f"{fmt_mm(CORR_DEPTH)}\nCORR", offset=(10), fs=6, above=False, font=FONT)
+               f"{fmt_mm(CORR_DEPTH)}\nCORR", fs=6, above=False, font=FONT)
     draw_dim_h(ax, (0), (TRAY_RIM_YD), (-22),
-               f"{fmt_mm(TRAY_RIM_YD)}", offset=(10), fs=6, above=False, font=FONT)
+               f"{fmt_mm(TRAY_RIM_YD)}", fs=6, above=False, font=FONT)
 
     # ── Axis label ───────────────────────────────────────────────────────────
     ax.text((YD_HI / 2), (Z_LO + 5),
@@ -2140,22 +2137,20 @@ def sheet8():
 
     # ── Dimension: standard grating width ────────────────────────────────────
     draw_dim_h(ax, (0), (W_STD), (SHOW_X - 20),
-               f"{fmt_mm(W_STD)}", color=C_DIM, fs=6, offset=(8), lbl_bg=True, font=FONT)
+               f"{fmt_mm(W_STD)}", color=C_DIM, fs=6, lbl_bg=True, font=FONT)
 
     # ── Dimension: widened grating width ─────────────────────────────────────
     draw_dim_h(ax, (0), (W_WIDE), (-SHOW_X + 20),
-               f"{fmt_mm(W_WIDE)}", color=C_DIM, fs=6, offset=(8), lbl_bg=True, font=FONT)
+               f"{fmt_mm(W_WIDE)}", color=C_DIM, fs=6, lbl_bg=True, font=FONT)
 
     # ── Dimension: bearing plate width ───────────────────────────────────────
     draw_dim_v(ax, (ARM_LEN + 40),
                (-BEARING_PLATE_W / 2), (BEARING_PLATE_W / 2),
-               f"{fmt_mm(BEARING_PLATE_W)}", color=C_DIM, fs=5.5,
-               offset=(8), lbl_bg=True, font=FONT)
+               f"{fmt_mm(BEARING_PLATE_W)}", color=C_DIM, fs=5.5, lbl_bg=True, font=FONT)
 
     # ── Dimension: tray lip to wall ──────────────────────────────────────────
     draw_dim_h(ax, (0), (TRAY_LIP), (SHOW_X - 60),
-               f"{fmt_mm(TRAY_LIP)}", color="#4A8A4A", fs=5.5,
-               offset=(8), lbl_bg=True, font=FONT)
+               f"{fmt_mm(TRAY_LIP)}", color="#4A8A4A", fs=5.5, lbl_bg=True, font=FONT)
 
     # ── Edge labels ──────────────────────────────────────────────────────────
     ax.annotate("", xy=((W_STD), (SHOW_X - 5)),
@@ -2304,12 +2299,12 @@ def sheet9():
     ax.text(x1 - 200, -172, "toward IBC", ha="center", va="top", fontsize=6, color=C_OUT, style="italic", **FONT)
 
     # ── Dimensions ───────────────────────────────────────────────────────────
-    draw_dim_v(ax, WXL - 90, 0, WW, f"{fmt_mm(WW)}", offset=20, fs=5.5, right=False, lbl_bg=True, font=FONT)
-    draw_dim_v(ax, nxl + 100, 0, W, f"{fmt_mm(W)}", offset=20, fs=5.5, right=False, lbl_bg=True, font=FONT)
-    draw_dim_h(ax, WXL, WXR, WW + 60, f"{fmt_mm(round(WXR - WXL))} BUMP-OUT (X{WXL}-{WXR})", offset=6, fs=6.5, font=FONT)
+    draw_dim_v(ax, WXL - 90, 0, WW, f"{fmt_mm(WW)}", fs=5.5, right=False, lbl_bg=True, font=FONT)
+    draw_dim_v(ax, nxl + 100, 0, W, f"{fmt_mm(W)}", fs=5.5, right=False, lbl_bg=True, font=FONT)
+    draw_dim_h(ax, WXL, WXR, WW + 60, f"{fmt_mm(round(WXR - WXL))} BUMP-OUT (X{WXL}-{WXR})", fs=6.5, font=FONT)
     # rib spacing between two widened brackets
     draw_dim_h(ax, wide_st[0], wide_st[1], -110,
-               f"{fmt_mm(round(WALKWAY_BRACKET_SPACING))} rib", offset=20, fs=5.5, above=False, font=FONT)
+               f"{fmt_mm(round(WALKWAY_BRACKET_SPACING))} rib", fs=5.5, above=False, font=FONT)
 
     # ── Notes ────────────────────────────────────────────────────────────────
     notes = [
@@ -2397,7 +2392,7 @@ def sheet10():
         """A dimension chain along a piece bottom locating every cutout edge (skips <25mm slivers)."""
         for a, b in zip(sorted(set(pts))[:-1], sorted(set(pts))[1:]):
             if b - a >= 25:
-                draw_dim_h(ax, a, b, y_dim, f"{fmt_mm(b - a)}", offset=12, fs=4.5, above=False, font=FONT)
+                draw_dim_h(ax, a, b, y_dim, f"{fmt_mm(b - a)}", fs=4.5, above=False, font=FONT)
 
     y = 2850
     # ── LEFT piece (2362 × 300, punch-out to 600 over Yd800-1560, muslin notch) ──
@@ -2408,12 +2403,12 @@ def sheet10():
     ax.add_patch(Rectangle((mn0, y), mnw, mnd, fc="#FFFFFF", ec=C_CUT, lw=1.1, ls=(0, (3, 2)), zorder=6))  # muslin notch
     ax.text(0, y + lw_w + 80, "LEFT WALKWAY GRATE (removable lift-out) — 1 pc, no clips (gravity)",
             ha="left", va="bottom", fontsize=7, color=C_OUT, fontweight="bold", **FONT)
-    draw_dim_h(ax, 0, lr_len, y - 60, f"{fmt_mm(lr_len)}", offset=12, fs=4.5, above=False, font=FONT)
-    draw_dim_v(ax, -60, y, y + W, f"{fmt_mm(W)}", offset=10, fs=5.5, right=False, font=FONT)
+    draw_dim_h(ax, 0, lr_len, y - 60, f"{fmt_mm(lr_len)}", fs=4.5, above=False, font=FONT)
+    draw_dim_v(ax, -60, y, y + W, f"{fmt_mm(W)}", fs=5.5, right=False, font=FONT)
     # cutout dims — punch-out (width above, 600 depth on the right) + muslin notch depth + position chain
-    draw_dim_h(ax, lw_l, lw_r, y + lw_w + 30, f"{fmt_mm(lw_r - lw_l)}", offset=12, fs=4.5, font=FONT)
-    draw_dim_v(ax, lw_r + 58, y, y + lw_w, f"{fmt_mm(lw_w)}", offset=12, fs=4.5, right=True, font=FONT)
-    draw_dim_v(ax, mn0 - 26, y, y + mnd, f"{fmt_mm(mnd)}", offset=12, fs=4.5, right=False, font=FONT)
+    draw_dim_h(ax, lw_l, lw_r, y + lw_w + 30, f"{fmt_mm(lw_r - lw_l)}", fs=4.5, font=FONT)
+    draw_dim_v(ax, lw_r + 58, y, y + lw_w, f"{fmt_mm(lw_w)}", fs=4.5, right=True, font=FONT)
+    draw_dim_v(ax, mn0 - 26, y, y + mnd, f"{fmt_mm(mnd)}", fs=4.5, right=False, font=FONT)
     ax.text(mn0 + mnw + 20, y + mnd / 2, f"MUSLIN NOTCH {mnd}×{mnw}", ha="left", va="center",
             fontsize=5.5, color=C_CUT, **FONT, zorder=9)
     chain([0, lw_l, lw_r, mn0, mn0 + mnw, lr_len], y - 108)
@@ -2430,10 +2425,10 @@ def sheet10():
     nc = sum(clips(a, b, y - 8) + clips(a, b, y + RW + 8) for a, b in zip([0] + rj, rj + [lr_len]))
     ax.text(0, y + RW + 80, f"RIGHT WALKWAY GRATE (cantilever) — 3 pcs split at the arm centers · {nc} clips (WF5)",
             ha="left", va="bottom", fontsize=7, color=C_OUT, fontweight="bold", **FONT)
-    draw_dim_h(ax, 0, lr_len, y - 60, f"{fmt_mm(lr_len)}", offset=12, fs=4.5, above=False, font=FONT)
-    draw_dim_v(ax, -60, y, y + RW, f"{fmt_mm(RW)}", offset=12, fs=4.5, right=False, font=FONT)
+    draw_dim_h(ax, 0, lr_len, y - 60, f"{fmt_mm(lr_len)}", fs=4.5, above=False, font=FONT)
+    draw_dim_v(ax, -60, y, y + RW, f"{fmt_mm(RW)}", fs=4.5, right=False, font=FONT)
     # muslin notch — depth + width + position chain
-    draw_dim_v(ax, mn0 - 26, y, y + mnd, f"{fmt_mm(mnd)}", offset=12, fs=4.5, right=False, font=FONT)
+    draw_dim_v(ax, mn0 - 26, y, y + mnd, f"{fmt_mm(mnd)}", fs=4.5, right=False, font=FONT)
     ax.text(mn0 + mnw + 20, y + mnd / 2, f"MUSLIN NOTCH {mnd}×{mnw}", ha="left", va="center",
             fontsize=5.5, color=C_CUT, **FONT, zorder=9)
     chain([0, rj[0], rj[1], mn0, mn0 + mnw, lr_len], y - 108)
@@ -2455,14 +2450,14 @@ def sheet10():
     nc = sum(clips(a, b, y - 8) + clips(a, b, y + W + 8) for a, b in zip([0] + nj, nj + [nf_len]))
     ax.text(0, y + W + 280, f"NEAR WALKWAY GRATE — 4 pcs (door-end lift-out band · standard · widened · standard) · {nc} clips (WF5) · slit {fmt_mm(SPRAY_BAR_SLIT_W)}",
             ha="left", va="bottom", fontsize=7, color=C_OUT, fontweight="bold", **FONT)
-    draw_dim_v(ax, -60, y, y + W, f"{fmt_mm(W)}", offset=12, fs=4.5, right=False, font=FONT)
+    draw_dim_v(ax, -60, y, y + W, f"{fmt_mm(W)}", fs=4.5, right=False, font=FONT)
     # cutout dims — bump-out (width above, 500 depth on the right) + position chain (incl. the 30 slit);
     # the position chain replaces the overall length line on the long near/far sections (2026-08-19)
-    draw_dim_h(ax, xoff_nw_l, xoff_nw_r, y + WW + 30, f"{fmt_mm(xoff_nw_r - xoff_nw_l)}", offset=12, fs=4.5, font=FONT)
-    draw_dim_v(ax, xoff_nw_r + 58, y, y + WW, f"{fmt_mm(WW)}", offset=12, fs=4.5, right=True, font=FONT)
+    draw_dim_h(ax, xoff_nw_l, xoff_nw_r, y + WW + 30, f"{fmt_mm(xoff_nw_r - xoff_nw_l)}", fs=4.5, font=FONT)
+    draw_dim_v(ax, xoff_nw_r + 58, y, y + WW, f"{fmt_mm(WW)}", fs=4.5, right=True, font=FONT)
     chain([0, lift_c, xoff_nw_l, slit_c - SPRAY_BAR_SLIT_W / 2, slit_c + SPRAY_BAR_SLIT_W / 2, xoff_nw_r, nf_len], y - 92)
     draw_dim_v(ax, slit_c + SPRAY_BAR_SLIT_W / 2 + 30, y + PROC_TRAY_YD_NEAR, y + WW,
-               f"{fmt_mm(WW - PROC_TRAY_YD_NEAR)} SLIT", offset=32, fs=4.5, right=True, lbl_bg=True, font=FONT)
+               f"{fmt_mm(WW - PROC_TRAY_YD_NEAR)} SLIT", fs=4.5, right=True, lbl_bg=True, font=FONT)
 
     # ── FAR piece (4049 × 300, spray slit, seam) ──
     y = 650
@@ -2473,10 +2468,10 @@ def sheet10():
     nc = clips(0, nf_len, y - 8) + clips(0, nf_len, y + W + 8)
     ax.text(0, y + W + 80, f"FAR WALKWAY GRATE — 2 pcs spliced at the seam · {nc} clips (WF5) · spray-bar slit {fmt_mm(SPRAY_BAR_SLIT_W)}",
             ha="left", va="bottom", fontsize=7, color=C_OUT, fontweight="bold", **FONT)
-    draw_dim_v(ax, -60, y, y + W, f"{fmt_mm(W)}", offset=12, fs=4.5, right=False, font=FONT)
+    draw_dim_v(ax, -60, y, y + W, f"{fmt_mm(W)}", fs=4.5, right=False, font=FONT)
     chain([0, slit_c - SPRAY_BAR_SLIT_W / 2, slit_c + SPRAY_BAR_SLIT_W / 2, far_seam, nf_len], y - 92)
     draw_dim_v(ax, slit_c + SPRAY_BAR_SLIT_W / 2 + 30, y, y + far_slit,
-               f"{fmt_mm(far_slit)}\nSLIT", offset=32, fs=4.5, right=True, lbl_bg=True, font=FONT)
+               f"{fmt_mm(far_slit)}\nSLIT", fs=4.5, right=True, lbl_bg=True, font=FONT)
 
     # ── Notes / legend ──
     notes = [
@@ -2568,16 +2563,16 @@ def sheet11():
             leader(ax, tip[0], tip[1], tx, tz, txt, color=C_BOLT, fs=5.5, ha=ha, va=va,
                    arrow_style="-|>", font=FONT)
         dim_x2 = pl2 - 40
-        draw_dim_v(ax, dim_x2, 0, bolt_z_lo, f"{fmt_mm(bolt_z_lo)}", offset=4, fs=6.5, right=True, font=FONT)
-        draw_dim_v(ax, dim_x2, bolt_z_lo, bolt_z_hi, f"{fmt_mm(bolt_z_hi - bolt_z_lo)}", offset=4, fs=6.5,
+        draw_dim_v(ax, dim_x2, 0, bolt_z_lo, f"{fmt_mm(bolt_z_lo)}", fs=6.5, right=True, font=FONT)
+        draw_dim_v(ax, dim_x2, bolt_z_lo, bolt_z_hi, f"{fmt_mm(bolt_z_hi - bolt_z_lo)}", fs=6.5,
                    right=True, font=FONT)
-        draw_dim_v(ax, dim_x2, bolt_z_hi, vert, f"{fmt_mm(vert - bolt_z_hi)}", offset=4, fs=6.5, right=True, font=FONT)
-        draw_dim_v(ax, dim_x2 - 8, 0, vert, f"{fmt_mm(vert)}", offset=4, fs=6, right=False, font=FONT)
-        draw_dim_h(ax, pl2, -bolt_x_off, bolt_z_lo - 22, f"{fmt_mm(plate_w / 2 - bolt_x_off)}", offset=4, fs=6,
+        draw_dim_v(ax, dim_x2, bolt_z_hi, vert, f"{fmt_mm(vert - bolt_z_hi)}", fs=6.5, right=True, font=FONT)
+        draw_dim_v(ax, dim_x2 - 8, 0, vert, f"{fmt_mm(vert)}", fs=6, right=False, font=FONT)
+        draw_dim_h(ax, pl2, -bolt_x_off, bolt_z_lo - 22, f"{fmt_mm(plate_w / 2 - bolt_x_off)}", fs=6,
                    above=False, lbl_bg=True, font=FONT)
-        draw_dim_h(ax, -bolt_x_off, bolt_x_off, bolt_z_lo - 22, f"{fmt_mm(bolt_x_off * 2)}", offset=4, fs=6.5,
+        draw_dim_h(ax, -bolt_x_off, bolt_x_off, bolt_z_lo - 22, f"{fmt_mm(bolt_x_off * 2)}", fs=6.5,
                    above=False, lbl_bg=True, font=FONT)
-        draw_dim_h(ax, pl2, pr2, -16, f"{fmt_mm(plate_w)} PLATE", offset=4, fs=6, above=False, font=FONT)
+        draw_dim_h(ax, pl2, pr2, -16, f"{fmt_mm(plate_w)} PLATE", fs=6, above=False, font=FONT)
         ax.text(0, vert + 20, f"MOUNTING PLATE\n{fmt_mm(t)} STEEL · {plate_w}×{fmt_mm(vert)}",
                 ha="center", va="bottom", fontsize=6.5, color=C_OUT, fontweight="bold", **FONT, zorder=15)
         a, b = ax.get_xlim()
@@ -2660,14 +2655,14 @@ def sheet11():
     leader(axB, anchor_oxs[0] - HOLE_R_B * 0.7, anchor_oys[0] - HOLE_R_B * 0.7, -fl / 2 + 20, FY - fw / 2 - 45,
            f"WF4b · {nb}× M12 TO SUB-PLATE", color=C_BOLT, fs=6, ha="center", va="top",
            arrow_style="-|>", font=FONT)
-    draw_dim_h(axB, -fl / 2, fl / 2, FY - fw / 2 - 8, f"{fmt_mm(fl)}", offset=4, fs=6, above=False, font=FONT)
-    draw_dim_v(axB, fl / 2 + 8, FY - fw / 2, FY + fw / 2, f"{fmt_mm(fw)}", offset=6, fs=6, right=True, font=FONT)
+    draw_dim_h(axB, -fl / 2, fl / 2, FY - fw / 2 - 8, f"{fmt_mm(fl)}", fs=6, above=False, font=FONT)
+    draw_dim_v(axB, fl / 2 + 8, FY - fw / 2, FY + fw / 2, f"{fmt_mm(fw)}", fs=6, right=True, font=FONT)
     draw_dim_h(axB, anchor_oxs[0], anchor_oxs[1], FY + fw / 2 + 12,
-               f"{fmt_mm(round(anchor_oxs[1] - anchor_oxs[0]))}", offset=4, fs=5.5, above=True, font=FONT)
+               f"{fmt_mm(round(anchor_oxs[1] - anchor_oxs[0]))}", fs=5.5, above=True, font=FONT)
     draw_dim_h(axB, -fl / 2, anchor_oxs[0], FY + fw / 2 + 12,
-               f"{fmt_mm(round(anchor_oxs[0] + fl / 2))}", offset=4, fs=5.5, above=True, font=FONT)
+               f"{fmt_mm(round(anchor_oxs[0] + fl / 2))}", fs=5.5, above=True, font=FONT)
     draw_dim_v(axB, -fl / 2 - 10, anchor_oys[0], anchor_oys[1],
-               f"{fmt_mm(round(anchor_oys[1] - anchor_oys[0]))}", offset=5, fs=5.5, right=False, font=FONT)
+               f"{fmt_mm(round(anchor_oys[1] - anchor_oys[0]))}", fs=5.5, right=False, font=FONT)
     a, b = axB.get_xlim()
     draw_notes(axB, [
         "FOOT PLATE NOTES:",

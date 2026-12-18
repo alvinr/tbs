@@ -50,7 +50,7 @@ def dia_stack(ax, cx, edge_y, dias_labels, dirn, step=48, fs=5, off=5):
     """Stacked concentric-Ø dimensions, progressively offset so nothing overlaps."""
     for i, (d, lbl) in enumerate(dias_labels):
         y = edge_y + dirn * (30 + i * step)
-        draw_dim_h(ax, cx - d / 2, cx + d / 2, y, lbl, above=(dirn > 0), fs=fs, offset=off)
+        draw_dim_h(ax, cx - d / 2, cx + d / 2, y, lbl, above=(dirn > 0), fs=fs)
 
 
 def _thumb_screw_positions(cx, cy, pcd, s):
@@ -96,7 +96,7 @@ def draw_sheet1():
         (s(PDH_RING_OD), f'{fmt_dia(PDH_RING_OD)} RETAINING RING'),
         (s(BOLT_BC),     f'{fmt_dia(BOLT_BC)} B.C. · {BOLT_N}× M6 MOUNT BOLT'),
     ], dirn=-1, step=s(26))
-    draw_dim_v(axf, cx + r + 18, cy - r, cy + r, f'{fmt_dia(PDH_PLATE_OD)}', right=True, fs=5, offset=12)
+    draw_dim_v(axf, cx + r + 18, cy - r, cy + r, f'{fmt_dia(PDH_PLATE_OD)}', right=True, fs=5)
     leader(axf, cx + s(PDH_TS_PCD / 2) * 0.71, cy + s(PDH_TS_PCD / 2) * 0.71, cx + r - 100, cy + r * 1.1,
            f'{PDH_TS_N}× M{PDH_TS_D} KNURLED\nTHUMB SCREW @ {fmt_dia(PDH_TS_PCD)}', fs=4.6, color=C_DIM, arrow_style='->', ha='left')
     leader(axf, cx - s(PDH_RING_ID / 2) + 1, cy + 2, cx - r - 6, cy + 95, f'Ø{PDH_PINHOLE_D} PINHOLE\n(in the disc)', fs=4.6, color=C_DIM, arrow_style='->', ha='right')
@@ -147,8 +147,8 @@ def draw_sheet2():
         (s(PDH_TS_PCD),      f'{fmt_dia(PDH_TS_PCD)} B.C. · {PDH_TS_N}× M{PDH_TS_D} TAP (THUMB SCREWS)'),
         (s(SEAL_D),          f'{fmt_dia(SEAL_D)} SEAL GROOVE CL · {fmt_mm(PDH_SEAL_GROOVE_W)} WIDE × {fmt_mm(PDH_SEAL_GROOVE_DEP)} DEEP (ADAPTER FACE) · {fmt_mm(PDH_SEAL_CS)} O-RING'),
     ], dirn=-1, step=s(20), fs=4.4)
-    draw_dim_v(axp, cx + r + 16, cy - r, cy + r, f'{fmt_dia(PDH_PLATE_OD)} OD', right=True, fs=5, offset=12)
-    draw_dim_v(axp, cx + r + 44, cy - s(BOLT_BC / 2), cy + s(BOLT_BC / 2), f'{fmt_dia(BOLT_BC)} ({BOLT_N}× M6 MOUNT)', right=True, fs=4.6, offset=12)
+    draw_dim_v(axp, cx + r + 16, cy - r, cy + r, f'{fmt_dia(PDH_PLATE_OD)} OD', right=True, fs=5)
+    draw_dim_v(axp, cx + r + 44, cy - s(BOLT_BC / 2), cy + s(BOLT_BC / 2), f'{fmt_dia(BOLT_BC)} ({BOLT_N}× M6 MOUNT)', right=True, fs=4.6)
     axp.text(cx, cy - r - 108, f'PANEL A — ICP-01 FRONT PLATE\n6061-T6 · {fmt_dia(PDH_PLATE_OD)} × {fmt_mm(PDH_PLATE_T)} · {fmt_dia(PDH_TAPER_BORE)} scene taper',
              ha='center', fontsize=5, style='italic', color='#333')
 
@@ -181,7 +181,7 @@ def draw_sheet2():
     draw_circle(axd, dx, dy, 4.0, lw=0.8, color=C_OUT, fill=True, fc=C_PIN)   # pinhole (enlarged to read)
     draw_cl(axd, dx, dy, s3(PDH_DISC_OD / 2) * 1.15)
     draw_dim_v(axd, dx + s3(PDH_DISC_OD / 2) + 14, dy - s3(PDH_DISC_OD / 2), dy + s3(PDH_DISC_OD / 2),
-               f'{fmt_dia(PDH_DISC_OD)}', right=True, fs=5, offset=12)
+               f'{fmt_dia(PDH_DISC_OD)}', right=True, fs=5)
     leader(axd, dx, dy, dx + s3(PDH_DISC_OD * 0.4), dy - 120, f'Ø{PDH_PINHOLE_D} PINHOLE\n(SS-302 shim, camera face)', fs=5, color=C_DIM, arrow_style='->', ha='left')
     leader(axd, dx - s3(PDH_CARRIER_CSK_D / 2), dy, dx - s3(PDH_DISC_OD * 0.42), dy + 96, f'{fmt_dia(PDH_CARRIER_BORE)} BORE · {PDH_CARRIER_CSK}° CSK TO {fmt_dia(PDH_CARRIER_CSK_D)}\n(scene face; shim bonds on the camera face)', fs=5, color=C_DIM, arrow_style='->', ha='left')
     axd.text(dx, dy - s3(PDH_DISC_OD / 2) - 70,
@@ -403,7 +403,7 @@ def draw_sheet5():
     draw_circle(axl, cx, cy, s(PDH_LENS_COPAL0 / 2), lw=LW_THIN, color=C_HID, ls='--')                       # alt: Copal 0
     draw_circle(axl, cx, cy, s(PDH_LENS_COPAL3 / 2), lw=LW_THIN, color=C_HID, ls='--')                       # alt: Copal 3
     draw_cl(axl, cx, cy, s(PDH_DISC_OD / 2) * 1.15)
-    draw_dim_v(axl, cx + s(PDH_DISC_OD / 2) + 16, cy - s(PDH_DISC_OD / 2), cy + s(PDH_DISC_OD / 2), f'{fmt_dia(PDH_DISC_OD)} CARRIER', right=True, fs=5, offset=12)
+    draw_dim_v(axl, cx + s(PDH_DISC_OD / 2) + 16, cy - s(PDH_DISC_OD / 2), cy + s(PDH_DISC_OD / 2), f'{fmt_dia(PDH_DISC_OD)} CARRIER', right=True, fs=5)
     dia_stack(axl, cx, cy - s(PDH_DISC_OD / 2), [
         (s(PDH_LENS_COPAL0), f'{fmt_dia(PDH_LENS_COPAL0)} COPAL 0'),
         (s(PDH_LENS_COPAL1), f'{fmt_dia(PDH_LENS_COPAL1)} COPAL 1 (shown)'),

@@ -313,19 +313,19 @@ DIM_TOP   = C_HGT + 250
 DIM_BOT   = -250
 DIM_RIGHT = C_LEN + 350
 
-draw_dim_h(ax, 0, C_LEN, DIM_TOP, f"Container length  {fmt_mm(C_LEN)}", offset=100, fs=FS_SM)
+draw_dim_h(ax, 0, C_LEN, DIM_TOP, f"Container length  {fmt_mm(C_LEN)}", fs=FS_SM)
 draw_dim_h(ax, ZONE_L_END, ZONE_R_START, DIM_TOP + 200,
-           f"Optical zone  {fmt_mm(ZONE_R_START-ZONE_L_END)}", offset=80, fs=FS_SM, color=C_CL)
+           f"Optical zone  {fmt_mm(ZONE_R_START-ZONE_L_END)}", fs=FS_SM, color=C_CL)
 draw_dim_h(ax, FP_X_L, FP_X_R, DIM_TOP + 360,
-           f"Film plane  {fmt_mm(FP_X_R-FP_X_L)}", offset=80, fs=FS_SM, color=C_CL)
-draw_dim_v(ax, DIM_RIGHT - 225,        0, C_HGT, f"H={fmt_mm(C_HGT)}",     offset=50, fs=FS_SM)
-draw_dim_v(ax, DIM_RIGHT - 100,  0, PH_H,  f"PH H={fmt_mm(PH_H)}",   offset=50, fs=FS_SM)
+           f"Film plane  {fmt_mm(FP_X_R-FP_X_L)}", fs=FS_SM, color=C_CL)
+draw_dim_v(ax, DIM_RIGHT - 225,        0, C_HGT, f"H={fmt_mm(C_HGT)}", fs=FS_SM)
+draw_dim_v(ax, DIM_RIGHT - 100,  0, PH_H,  f"PH H={fmt_mm(PH_H)}", fs=FS_SM)
 
 # Left / right zone widths
 draw_dim_h(ax, 0, ZONE_L_END, DIM_BOT - 80,
-           f"L zone\n{fmt_mm(ZONE_L_END)}", offset=60, fs=FS_SM - 0.5, color="#805000")
+           f"L zone\n{fmt_mm(ZONE_L_END)}", fs=FS_SM - 0.5, color="#805000")
 draw_dim_h(ax, ZONE_R_START, C_LEN, DIM_BOT - 80,
-           f"R zone\n{fmt_mm(C_LEN-ZONE_R_START)}", offset=60, fs=FS_SM - 0.5, color="#004080")
+           f"R zone\n{fmt_mm(C_LEN-ZONE_R_START)}", fs=FS_SM - 0.5, color="#004080")
 
 ax.text(C_LEN/2, DIM_BOT - 300,
         f"All equipment in shadow-free end zones (X<{ZONE_L_END} or X>{ZONE_R_START}), on pinhole wall (Yd=0), or in IBC corridor",
@@ -431,9 +431,9 @@ def ldr2(x_tip, y_tip, x_txt, y_txt, label, fs=FS_SM, color=C_OUT, ha="left"):
     """Leader line in mirrored coords."""
     leader(ax2, mx(x_tip), y_tip, mx(x_txt), y_txt, label, fs=fs, color=color, ha=ha)
 
-def dim2h(x1, x2, y, label, offset=80, fs=FS_SM, color=C_DIM):
+def dim2h(x1, x2, y, label, fs=FS_SM, color=C_DIM):
     """Horizontal dimension in mirrored coords (x1 < x2 in real space)."""
-    draw_dim_h(ax2, mx(x2), mx(x1), y, label, offset=offset, fs=fs, color=color)
+    draw_dim_h(ax2, mx(x2), mx(x1), y, label, fs=fs, color=color)
 
 # ── Zone fills ────────────────────────────────────────────────────────────────
 ax2.add_patch(mpatches.Rectangle((mx(ZONE_L_END), 0), ZONE_L_END, C_HGT,
@@ -508,7 +508,7 @@ for rx in [RAIL_X_L, RAIL_X_R]:
 
 # Rail span dimension
 # dim2h(RAIL_X_L, RAIL_X_R, C_HGT + 280,
-#      f"Rail span  {fmt_mm(RAIL_SPAN)}  (= film plane width)", offset=80, color=RAIL_CLR)
+#      f"Rail span  {fmt_mm(RAIL_SPAN)}  (= film plane width)", color=RAIL_CLR)
 
 # ── FILM PLANE carriage (symbolic) ───────────────────────────────────────────
 # Carriage shown at mid-height and a representative depth (schematic only)
@@ -662,11 +662,11 @@ DIM_TOP2   = C_HGT + 250
 DIM_BOT2   = -250
 DIM_LEFT2  = C_LEN + 350   # left in plot = far end (X=C_LEN) in real coords
 
-draw_dim_h(ax2, 0, C_LEN, DIM_TOP2, f"Container length  {fmt_mm(C_LEN)}", offset=80, fs=FS_SM)
+draw_dim_h(ax2, 0, C_LEN, DIM_TOP2, f"Container length  {fmt_mm(C_LEN)}", fs=FS_SM)
 
-dim2h(FP_X_L, FP_X_R, DIM_TOP2 + 200, f"Rail span  {fmt_mm(RAIL_SPAN)}", offset=80, color=RAIL_CLR)
+dim2h(FP_X_L, FP_X_R, DIM_TOP2 + 200, f"Rail span  {fmt_mm(RAIL_SPAN)}", color=RAIL_CLR)
 
-draw_dim_v(ax2, DIM_LEFT2, 0, C_HGT, f"H={fmt_mm(C_HGT)}", offset=80, fs=FS_SM)
+draw_dim_v(ax2, DIM_LEFT2, 0, C_HGT, f"H={fmt_mm(C_HGT)}", fs=FS_SM)
 
 ax2.text(C_LEN/2, DIM_BOT2 - 280,
         f"Optical cone illuminates full {fmt_mm(FP_W)} × {fmt_mm(C_HGT)} film plane"
@@ -676,12 +676,10 @@ ax2.text(C_LEN/2, DIM_BOT2 - 280,
 # Zone width dimension lines — dim2h handles mirroring correctly
 # IBC zone: real X = ZONE_R_START–C_LEN  (appears on LEFT in this view)
 dim2h(ZONE_R_START, C_LEN, DIM_BOT2 - 80,
-      f"IBC zone  {fmt_mm(C_LEN - ZONE_R_START)}",
-      offset=70, fs=FS_SM - 0.5, color="#004080")
+      f"IBC zone  {fmt_mm(C_LEN - ZONE_R_START)}", fs=FS_SM - 0.5, color="#004080")
 # Drum zone: real X = 0–ZONE_L_END  (appears on RIGHT in this view)
 dim2h(0, ZONE_L_END, DIM_BOT2 - 80,
-      f"Drum zone  {fmt_mm(ZONE_L_END)}",
-      offset=70, fs=FS_SM - 0.5, color="#805000")
+      f"Drum zone  {fmt_mm(ZONE_L_END)}", fs=FS_SM - 0.5, color="#805000")
 
 # ── Legend ────────────────────────────────────────────────────────────────────
 LEG2_X = C_LEN + 420
@@ -1001,11 +999,9 @@ ax_op.text(C_WID - 160, 15, "EPDM seal",
 
 # Panel thickness dims
 draw_dim_v(ax_op, PANEL_CORNER_YD_L / 2, OP_PANEL_X,
-           OP_PANEL_X + PANEL_CORNER_T, f"{fmt_mm(PANEL_CORNER_T)}",
-           offset=60, fs=FS_SM - 1)
+           OP_PANEL_X + PANEL_CORNER_T, f"{fmt_mm(PANEL_CORNER_T)}", fs=FS_SM - 1)
 draw_dim_v(ax_op, LT_DRUM_YD_CENTER, OP_PANEL_X,
-           OP_PANEL_X + PANEL_CENTER_T, f"{fmt_mm(PANEL_CENTER_T)}",
-           offset=60, fs=FS_SM - 1, right=True)
+           OP_PANEL_X + PANEL_CENTER_T, f"{fmt_mm(PANEL_CENTER_T)}", fs=FS_SM - 1, right=True)
 
 # Cam latch indicators (4x, interior face) — label to the left with leader lines
 latch_yds = [200, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, C_WID - 200]

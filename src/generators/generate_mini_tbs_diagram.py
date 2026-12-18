@@ -255,12 +255,12 @@ ax.text(BOX_D + PREP_D / 2, BOX_H - WALL_T - 15, "PREP BOX", ha="center", va="to
         fontsize=FS_MD, fontweight="bold", color=C_DIM, alpha=0.5)
 
 # ── Cross-section dimensions ────────────────────────────────────────────────
-draw_dim_h(ax, 0, BOX_D, -45, f"Camera box  {fmt_mm(BOX_D)}  (18\"  =  focal length)", offset=15)
-draw_dim_h(ax, BOX_D, TOTAL_D, -45, f"Prep box  {fmt_mm(PREP_D)}  (18\")", offset=15)
-draw_dim_h(ax, 0, TOTAL_D, -75, f"Total length  {fmt_mm(TOTAL_D)}  (36\")", offset=15)
-draw_dim_v(ax, -50, 0, BOX_H, f"{fmt_mm(BOX_H)} (16\")", offset=15)
+draw_dim_h(ax, 0, BOX_D, -45, f"Camera box  {fmt_mm(BOX_D)}  (18\"  =  focal length)")
+draw_dim_h(ax, BOX_D, TOTAL_D, -45, f"Prep box  {fmt_mm(PREP_D)}  (18\")")
+draw_dim_h(ax, 0, TOTAL_D, -75, f"Total length  {fmt_mm(TOTAL_D)}  (36\")")
+draw_dim_v(ax, -50, 0, BOX_H, f"{fmt_mm(BOX_H)} (16\")")
 draw_dim_v(ax, BOX_D + 10, paper_y1, paper_y2,
-           f"Paper  {fmt_mm(PAPER_H)} (10\")", offset=12, color=C_CL, right=True)
+           f"Paper  {fmt_mm(PAPER_H)} (10\")", color=C_CL, right=True)
 
 # ── Cross-section leaders ───────────────────────────────────────────────────
 leader(ax, WALL_T / 2, ph_y, -PAD + 10, ph_y + 100,
@@ -334,13 +334,13 @@ for cx in [arm_cx1, arm_cx2]:
 # (the end face is a solid wall carrying the arm sleeves — no hinge; extraction is via the top flaps)
 
 # Dimensions
-draw_dim_h(ax, 0, EF_W, -60, f"End face width  {fmt_mm(EF_W)}  (18\")", offset=12)
-draw_dim_v(ax, EF_W + 50, 0, EF_H, f"End face height\n{fmt_mm(EF_H)}  (16\")", offset=12, right=True)
+draw_dim_h(ax, 0, EF_W, -60, f"End face width  {fmt_mm(EF_W)}  (18\")")
+draw_dim_v(ax, EF_W + 50, 0, EF_H, f"End face height\n{fmt_mm(EF_H)}  (16\")", right=True)
 draw_dim_h(ax, arm_cx1, arm_cx2, EF_H + 40,
-           f"Armhole spacing  {fmt_mm(SLEEVE_SPACING)}", offset=10, fs=FS_SM - 0.5)
+           f"Armhole spacing  {fmt_mm(SLEEVE_SPACING)}", fs=FS_SM - 0.5)
 draw_dim_h(ax, arm_cx1 - SLEEVE_D / 2, arm_cx1 + SLEEVE_D / 2,
            arm_cy - SLEEVE_D / 2 - 45,
-           f"{fmt_dia(SLEEVE_D)}mm (4\")", offset=10, fs=FS_SM - 0.5)
+           f"{fmt_dia(SLEEVE_D)}mm (4\")", fs=FS_SM - 0.5)
 
 # Leaders
 leader(ax, arm_cx1, arm_cy, 80, arm_cy + 75,
@@ -475,13 +475,13 @@ for sign in [1, -1]:
 
 # ── Dimensions ───────────────────────────────────────────────────────────
 draw_dim_v(ax, -90, -hole_r, hole_r,
-           f"{fmt_dia(SLEEVE_D)}mm\n(4\")", offset=10, fs=FS_SM - 0.5)
+           f"{fmt_dia(SLEEVE_D)}mm\n(4\")", fs=FS_SM - 0.5)
 draw_dim_h(ax, -fold_back, 0, wall_top + 30,
-           f"Fold-back\n{fmt_mm(fold_back)}", offset=8, fs=FS_SM - 1)
+           f"Fold-back\n{fmt_mm(fold_back)}", fs=FS_SM - 1)
 draw_dim_h(ax, 0, wall_thick, wall_top + 5,
-           f"{fmt_mm(wall_thick)}\nwall", offset=8, fs=FS_SM - 1)
+           f"{fmt_mm(wall_thick)}\nwall", fs=FS_SM - 1)
 draw_dim_h(ax, wall_x + wall_thick, elastic_x, wall_bot - 25,
-           f"Sleeve ~450mm (18\")\n(shown truncated)", offset=8, fs=FS_SM - 1)
+           f"Sleeve ~450mm (18\")\n(shown truncated)", fs=FS_SM - 1)
 
 # ── Leaders ──────────────────────────────────────────────────────────────
 leader(ax, wall_x + wall_thick / 2, wall_top - 5, -20, wall_top + 15,
@@ -599,11 +599,11 @@ ax.text(TOTAL_D - WALL_T / 2 + 40, BOX_W/2, "ARM-SLEEVE\nWALL", ha="center", va=
         fontsize=FS_SM - 1, color=C_DIM, fontweight="bold")
 
 # Dimensions
-draw_dim_h(ax, 0, TOTAL_D, -55, f"Total  {fmt_mm(TOTAL_D)}  (36\")", offset=8, fs=FS_SM - 0.5)
+draw_dim_h(ax, 0, TOTAL_D, -55, f"Total  {fmt_mm(TOTAL_D)}  (36\")", fs=FS_SM - 0.5)
 draw_dim_v(ax, -60, 0, BOX_W,
-           f"{fmt_mm(BOX_W)}", offset=-20, right=True, fs=FS_SM - 0.5)
-draw_dim_h(ax, 0, BOX_D, -30, f"Camera  {fmt_mm(BOX_D)}", offset=8, fs=FS_SM - 0.5)
-draw_dim_h(ax, BOX_D, TOTAL_D, -30, f"Prep  {fmt_mm(PREP_D)}", offset=8, fs=FS_SM - 0.5)
+           f"{fmt_mm(BOX_W)}", right=True, fs=FS_SM - 0.5)
+draw_dim_h(ax, 0, BOX_D, -30, f"Camera  {fmt_mm(BOX_D)}", fs=FS_SM - 0.5)
+draw_dim_h(ax, BOX_D, TOTAL_D, -30, f"Prep  {fmt_mm(PREP_D)}", fs=FS_SM - 0.5)
 
 # Leaders
 leader(ax, panel_plan_x, BOX_W / 2 + 90, panel_plan_x - 50, BOX_W - 90,

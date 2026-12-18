@@ -249,33 +249,33 @@ def sheet1():
     # ── Dimension lines ───────────────────────────────────────────────────────
     # IBC height (bottom tier)
     draw_dim_v(ax, (IBC_FAR_Y + IBC_D + 80), (0), (IBC_H_1000),
-               f"{IBC_H_1000}mm IBC HEIGHT", offset=(22), fs=6, right=True, font=FONT)
+               f"{IBC_H_1000}mm IBC HEIGHT", fs=6, right=True, font=FONT)
 
     # Stack total height (direct-stack, no deck)
     draw_dim_v(ax, (IBC_FAR_Y + IBC_D + 120), (0), (IBC_H_STK_1000),
-               f"{IBC_H_STK_1000}mm 2x STACK", offset=(22), fs=6,
+               f"{IBC_H_STK_1000}mm 2x STACK", fs=6,
                right=True, font=FONT)
 
     # Ceiling clearance (tight — the critical dimension)
     draw_dim_v(ax, (IBC_FAR_Y + IBC_D + 120), (IBC_H_STK_1000), (C_HGT),
-               f"{CEIL_CLEAR}mm CLEARANCE", offset=(22), fs=6,
+               f"{CEIL_CLEAR}mm CLEARANCE", fs=6,
                right=True, font=FONT)
 
     # Container interior width
     draw_dim_h(ax, (0), (C_WID), (-90),
-               f"{C_WID}mm  INTERIOR WIDTH", offset=(5), fs=6.5, font=FONT)
+               f"{C_WID}mm  INTERIOR WIDTH", fs=6.5, font=FONT)
 
     # Near column Yd position
     draw_dim_h(ax, (0), (BLUE_IBC_Y), (IBC_H_1000 + 80),
-               f"{BLUE_IBC_Y}mm", offset=(5), fs=5.5, font=FONT)
+               f"{BLUE_IBC_Y}mm", fs=5.5, font=FONT)
 
     # IBC depth
     draw_dim_h(ax, (BLUE_IBC_Y), (BLUE_IBC_Y + IBC_D), (IBC_H_1000 + 80),
-               f"{IBC_D}mm\nIBC DEPTH", offset=(5), fs=5.5, font=FONT)
+               f"{IBC_D}mm\nIBC DEPTH", fs=5.5, font=FONT)
 
     # Plumbing corridor between columns
     draw_dim_h(ax, (BLUE_IBC_Y + IBC_D), (IBC_FAR_Y), (IBC_H_1000 + 80),
-               f"{IBC_GAP}mm\nCORRIDOR", offset=(5), fs=5.5, font=FONT)
+               f"{IBC_GAP}mm\nCORRIDOR", fs=5.5, font=FONT)
 
     # ── Right walkway (ghost, for context) ────────────────────────────────────
     # The right walkway is at the IBC end, perpendicular to this view
@@ -554,14 +554,14 @@ def sheet3():
     # ── Dimensions ───────────────────────────────────────────────────────────
     dim_yd = bx0 - t - fl - 60
     for port_z in (EXT_DRAIN_3_H, EXT_DRAIN_4_H, EXT_FILL_1_H):
-        draw_dim_v(ax, dim_yd, 0, port_z, f"{port_z}mm", offset=5, fs=5.5, font=FONT)
+        draw_dim_v(ax, dim_yd, 0, port_z, f"{port_z}mm", fs=5.5, font=FONT)
         dim_yd -= 60
-    draw_dim_v(ax, bx1 + t + fl + 60, bz0, bz1, fmt_mm(bz1 - bz0), offset=5, fs=5.5, right=True, font=FONT)
-    draw_dim_v(ax, bx1 + t + fl + 130, 0, bz0, fmt_mm(bz0), offset=5, fs=5.5, right=True, font=FONT)
-    draw_dim_h(ax, bx0, bx1, bz0 - t - fl - 40, fmt_mm(bx1 - bx0), offset=5, fs=5.5, font=FONT)
-    draw_dim_h(ax, port_y, cl_yd, bz1 + t + fl + 40, f"{fmt_mm(abs(cl_yd - port_y))} OFF CL", offset=5, fs=5.5, font=FONT)
-    draw_dim_v(ax, C_WID + 80, 0, C_HGT, f"{C_HGT}mm\nCONTAINER HEIGHT", offset=5, fs=6, right=True, font=FONT)
-    draw_dim_h(ax, 0, C_WID, -100, f"{C_WID}mm  CONTAINER WIDTH", offset=5, fs=6.5, font=FONT)
+    draw_dim_v(ax, bx1 + t + fl + 60, bz0, bz1, fmt_mm(bz1 - bz0), fs=5.5, right=True, font=FONT)
+    draw_dim_v(ax, bx1 + t + fl + 130, 0, bz0, fmt_mm(bz0), fs=5.5, right=True, font=FONT)
+    draw_dim_h(ax, bx0, bx1, bz0 - t - fl - 40, fmt_mm(bx1 - bx0), fs=5.5, font=FONT)
+    draw_dim_h(ax, port_y, cl_yd, bz1 + t + fl + 40, f"{fmt_mm(abs(cl_yd - port_y))} OFF CL", fs=5.5, font=FONT)
+    draw_dim_v(ax, C_WID + 80, 0, C_HGT, f"{C_HGT}mm\nCONTAINER HEIGHT", fs=6, right=True, font=FONT)
+    draw_dim_h(ax, 0, C_WID, -100, f"{C_WID}mm  CONTAINER WIDTH", fs=6.5, font=FONT)
 
     # ── Notes ────────────────────────────────────────────────────────────────
     notes = [
@@ -925,28 +925,28 @@ def sheet4():
     # ── Dimensions ───────────────────────────────────────────────────────────
     # Corridor width
     draw_dim_v(ax, (IBC_COL_X - 80), (near_col_r), (far_col_l),
-               f"{CORRIDOR_W}mm\nCORRIDOR", offset=(5), fs=6, font=FONT)
+               f"{CORRIDOR_W}mm\nCORRIDOR", fs=6, font=FONT)
 
     # IBC depth (near column)
     draw_dim_v(ax, (IBC_COL_X - 80), (BLUE_IBC_Y), (near_col_r),
-               f"{IBC_D}mm", offset=(5), fs=5.5, font=FONT)
+               f"{IBC_D}mm", fs=5.5, font=FONT)
 
     # Wall clearance
     draw_dim_v(ax, (IBC_COL_X - 120), (0), (BLUE_IBC_Y),
-               f"{BLUE_IBC_Y}mm", offset=(5), fs=5.5, font=FONT)
+               f"{BLUE_IBC_Y}mm", fs=5.5, font=FONT)
 
     # Far column depth
     draw_dim_v(ax, (IBC_COL_X - 80), (IBC_FAR_Y), (IBC_FAR_Y + IBC_D),
-               f"{IBC_D}mm", offset=(5), fs=5.5, font=FONT)
+               f"{IBC_D}mm", fs=5.5, font=FONT)
 
     # IBC width (along X)
     draw_dim_h(ax, (IBC_COL_X), (IBC_COL_X + IBC_W),
                (IBC_FAR_Y + IBC_D + 120),
-               f"{IBC_W}mm IBC WIDTH", offset=(5), fs=6, font=FONT)
+               f"{IBC_W}mm IBC WIDTH", fs=6, font=FONT)
 
     # Container width (wall to wall)
     draw_dim_v(ax, (C_LEN + 225), (0), (C_WID),
-               f"{C_WID}mm (WALL TO WALL)", offset=(10), fs=6, right=True, font=FONT)
+               f"{C_WID}mm (WALL TO WALL)", fs=6, right=True, font=FONT)
 
     # ── Notes (single block, in the right margin directly under the legend) ──
     notes = [
@@ -1183,16 +1183,16 @@ def sheet5():
                            (EXT_DRAIN_3_H, f"X3: {EXT_DRAIN_3_H}mm"),
                            (EXT_FILL_1_H, f"X1: {EXT_FILL_1_H}mm"),]:
         draw_dim_v(ax, (dim_yd), (0), (port_z),
-                   label, offset=(30), fs=5.5, right=True, font=FONT)
+                   label, fs=5.5, right=True, font=FONT)
         dim_yd += 50
 
     # Container interior width
     draw_dim_h(ax, (0), (C_WID), (-80),
-               f"{C_WID}mm  INTERIOR WIDTH", offset=(10), above=False, fs=6, font=FONT)
+               f"{C_WID}mm  INTERIOR WIDTH", above=False, fs=6, font=FONT)
 
     # Corridor width
     draw_dim_h(ax, (near_col_r), (far_col_l), (C_HGT - 30),
-               f"{CORRIDOR_W}mm CORRIDOR", offset=(5), fs=5.5, font=FONT)
+               f"{CORRIDOR_W}mm CORRIDOR", fs=5.5, font=FONT)
 
     # ── Notes ────────────────────────────────────────────────────────────────
     notes = [

@@ -285,20 +285,18 @@ def sheet1():
     DIM_BOT  = -350
     DIM_LEFT = -450
 
-    draw_dim_h(ax, 0, C_LEN, DIM_TOP - 150, f"Container interior  {fmt_mm(C_LEN)}",
-               offset=80, fs=FS_SM)
+    draw_dim_h(ax, 0, C_LEN, DIM_TOP - 150, f"Container interior  {fmt_mm(C_LEN)}", fs=FS_SM)
     draw_dim_h(ax, ZONE_L_END, ZONE_R_START, DIM_TOP,
-               f"Optical zone (film plane rail span)  {fmt_mm(ZONE_R_START-ZONE_L_END)}",
-               offset=80, fs=FS_SM, color=C_CL)
+               f"Optical zone (film plane rail span)  {fmt_mm(ZONE_R_START-ZONE_L_END)}", fs=FS_SM, color=C_CL)
     draw_dim_h(ax, 0, ZONE_L_END, DIM_BOT+100,
-               f"Left zone\n{fmt_mm(ZONE_L_END)}", offset=80, fs=FS_SM, color="#805000")
+               f"Left zone\n{fmt_mm(ZONE_L_END)}", fs=FS_SM, color="#805000")
     draw_dim_h(ax, ZONE_R_START, C_LEN, DIM_BOT+100,
-               f"Right zone\n{fmt_mm(C_LEN-ZONE_R_START)}", offset=80, fs=FS_SM, color="#004080")
+               f"Right zone\n{fmt_mm(C_LEN-ZONE_R_START)}", fs=FS_SM, color="#004080")
     draw_dim_h(ax, 0, PH_X, DIM_BOT-220,
-               f"Pinhole X={fmt_mm(PH_X)}", offset=80, fs=FS_SM)
-    draw_dim_v(ax, C_LEN+200, 0, C_HGT, f"H={fmt_mm(C_HGT)}", offset=80, fs=FS_SM)
-    draw_dim_v(ax, C_LEN+400, 0, RAIL_OFF, f"Rail offset\n{fmt_mm(RAIL_OFF)}", offset=80, fs=FS_SM)
-    draw_dim_v(ax, DIM_LEFT, 0, PH_H, f"PH H={fmt_mm(PH_H)}", offset=80, fs=FS_SM)
+               f"Pinhole X={fmt_mm(PH_X)}", fs=FS_SM)
+    draw_dim_v(ax, C_LEN+200, 0, C_HGT, f"H={fmt_mm(C_HGT)}", fs=FS_SM)
+    draw_dim_v(ax, C_LEN+400, 0, RAIL_OFF, f"Rail offset\n{fmt_mm(RAIL_OFF)}", fs=FS_SM)
+    draw_dim_v(ax, DIM_LEFT, 0, PH_H, f"PH H={fmt_mm(PH_H)}", fs=FS_SM)
 
     # ── Reference table ───────────────────────────────────────────────────────
     REF_X  = C_LEN + 800
@@ -490,18 +488,16 @@ def sheet2():
     DIM_LEFT = -330
     DIM_R    = C_WID + 330
 
-    draw_dim_h(ax, 0, C_WID, DIM_TOP - 150, f"Panel / container width  {fmt_mm(C_WID)}",
-               offset=50, fs=FS_SM)
+    draw_dim_h(ax, 0, C_WID, DIM_TOP - 150, f"Panel / container width  {fmt_mm(C_WID)}", fs=FS_SM)
     draw_dim_h(ax, DRUM_LEFT, DRUM_RIGHT, -150,
-               f"Drum O{fmt_mm(DRUM_D)}", offset=50, fs=FS_SM, above=False)
+               f"Drum O{fmt_mm(DRUM_D)}", fs=FS_SM, above=False)
     draw_dim_h(ax, 0, DRUM_CY, DIM_TOP-225,
-               f"Drum center  {fmt_mm(DRUM_CY)} (= CW/2)", offset=50, fs=FS_SM)
+               f"Drum center  {fmt_mm(DRUM_CY)} (= CW/2)", fs=FS_SM)
 
-    draw_dim_v(ax, DIM_R - 150, 0, C_HGT, f"H={fmt_mm(C_HGT)}", offset=50, fs=FS_SM)
+    draw_dim_v(ax, DIM_R - 150, 0, C_HGT, f"H={fmt_mm(C_HGT)}", fs=FS_SM)
     draw_dim_v(ax, DIM_R - 50, RAIL_OFF, RAIL_OFF+DRUM_H_ELV,
-               f"Drum H  {fmt_mm(DRUM_H_ELV)}", offset=50, fs=FS_SM)
-    draw_dim_v(ax, DIM_LEFT+200, 0, RAIL_OFF, f"Rail offset\n{fmt_mm(RAIL_OFF)}",
-               offset=50, fs=FS_SM)
+               f"Drum H  {fmt_mm(DRUM_H_ELV)}", fs=FS_SM)
+    draw_dim_v(ax, DIM_LEFT+200, 0, RAIL_OFF, f"Rail offset\n{fmt_mm(RAIL_OFF)}", fs=FS_SM)
 
     # ── Title block ───────────────────────────────────────────────────────────
     title_block(ax, "SHEET 2 OF 2",

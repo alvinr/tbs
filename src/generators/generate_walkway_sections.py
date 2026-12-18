@@ -330,10 +330,9 @@ def sheet1():
     leader(ax, CHAN_X1 - 6, (RIBBON_Z + OD / 2 + DECK_ZB) / 2, CHAN_X1, 175,
            f"pipe crown FLUSH\nwith deck underside (Z{fmt_num(DECK_ZB)})", color=C_DIM, fs=5.4,
            ha="left", va="center", arrow_style="-|>", font=FONT)
-    draw_dim_v(ax, X_HI - 105, 0, WALKWAY_H, f"{fmt_mm(WALKWAY_H)}", offset=5, fs=5.6, font=FONT)
-    draw_dim_v(ax, PROC_TRAY_X_R, PROC_TRAY_RIM, BEAM_Z_BOT, f"≈{fmt_mm(math.floor(BEAM_Z_BOT - PROC_TRAY_RIM))}",
-               offset=5, fs=5.4, font=FONT)
-    draw_dim_h(ax, PROC_TRAY_X_R+3, IBC_COL_X, 20, f"{fmt_mm(IBC_COL_X - PROC_TRAY_X_R)}", offset=4, fs=5.4,
+    draw_dim_v(ax, X_HI - 105, 0, WALKWAY_H, f"{fmt_mm(WALKWAY_H)}", fs=5.6, font=FONT)
+    draw_dim_v(ax, PROC_TRAY_X_R, PROC_TRAY_RIM, BEAM_Z_BOT, f"≈{fmt_mm(math.floor(BEAM_Z_BOT - PROC_TRAY_RIM))}", fs=5.4, font=FONT)
+    draw_dim_h(ax, PROC_TRAY_X_R+3, IBC_COL_X, 20, f"{fmt_mm(IBC_COL_X - PROC_TRAY_X_R)}", fs=5.4,
                above=False, font=FONT)
 
     # ── Notes ────────────────────────────────────────────────────────────────
@@ -438,10 +437,9 @@ def sheet2():
     leader(ax, CHAN_X1 - 6, (RIBBON_Z + OD / 2 + DECK_ZB) / 2, CHAN_X1, 175,
            f"pipe crown FLUSH\nwith deck underside (Z{fmt_num(DECK_ZB)})", color=C_DIM, fs=5.4,
            ha="left", va="center", arrow_style="-|>", font=FONT)
-    draw_dim_v(ax, PROC_TRAY_X_R, PROC_TRAY_RIM, BEAM_Z_BOT, f"≈{fmt_mm(math.floor(BEAM_Z_BOT - PROC_TRAY_RIM))}",
-               offset=5, fs=5.4, font=FONT)
-    draw_dim_v(ax, X_HI - 105, 0, WALKWAY_H, f"{fmt_mm(WALKWAY_H)}", offset=5, fs=5.6, font=FONT)
-    draw_dim_h(ax, TXR+3, IBC_COL_X, 20, f"{fmt_mm(IBC_COL_X - TXR)}", offset=4, fs=5.4, above=False, font=FONT)
+    draw_dim_v(ax, PROC_TRAY_X_R, PROC_TRAY_RIM, BEAM_Z_BOT, f"≈{fmt_mm(math.floor(BEAM_Z_BOT - PROC_TRAY_RIM))}", fs=5.4, font=FONT)
+    draw_dim_v(ax, X_HI - 105, 0, WALKWAY_H, f"{fmt_mm(WALKWAY_H)}", fs=5.6, font=FONT)
+    draw_dim_h(ax, TXR+3, IBC_COL_X, 20, f"{fmt_mm(IBC_COL_X - TXR)}", fs=5.4, above=False, font=FONT)
 
     notes = [
         "SECTION C-C NOTES",
@@ -554,16 +552,15 @@ def sheet3():
         leader(ax, xx, RIBBON_OVER_Z, CHAN_X0 + 30, lz - 100, f"{tag} ({cn})", color=col, fs=5.4,
                ha="right", va="center", arrow_style="-|>", font=FONT)
     # crest clears the arm top
-    draw_dim_v(ax, CHAN_X1 + 60, ARM_ZT, RIBBON_OVER_Z - OD / 2, f"{fmt_mm(RIBBON_OVER_Z - OD / 2 - ARM_ZT)}\nover arm top",
-               offset=5, fs=5.2, font=FONT)
+    draw_dim_v(ax, CHAN_X1 + 60, ARM_ZT, RIBBON_OVER_Z - OD / 2, f"{fmt_mm(RIBBON_OVER_Z - OD / 2 - ARM_ZT)}\nover arm top", fs=5.2, font=FONT)
     # past the cantilever each lane comes back to FLUSH and crosses the OPEN corridor bay (no outer beam) into the corridor
     ax.text((UP_X1 + X_HI) / 2, 235, "(past the cantilever the lanes stay\nFLUSH, cross the OPEN corridor bay\n(no outer beam between the arms),\nthen drop the tray-edge slot — in-plane in E-E)",
             fontsize=5.0, ha="center", va="center", color=C_DIM, zorder=10, **FONT)
 
     # ── Dimensions ───────────────────────────────────────────────────────────
-    draw_dim_v(ax, X_HI - 34, BRAIL_Z, RAIL_ZB, f"{fmt_mm(RAIL_ZB - BRAIL_Z)}\n(rail→rail)", offset=5, fs=5.4, font=FONT)
-    draw_dim_v(ax, ARM_X0 - 22, 0, ARM_ZT, f"{fmt_mm(ARM_ZT)}\nto arm top", offset=5, fs=5.4, font=FONT)
-    draw_dim_h(ax, PROC_TRAY_X_R, UP_X0, 40, f"{fmt_mm(UP_X0 - PROC_TRAY_X_R)} gap\n(rim→upright)", offset=4, fs=5.2, above=True, font=FONT)
+    draw_dim_v(ax, X_HI - 34, BRAIL_Z, RAIL_ZB, f"{fmt_mm(RAIL_ZB - BRAIL_Z)}\n(rail→rail)", fs=5.4, font=FONT)
+    draw_dim_v(ax, ARM_X0 - 22, 0, ARM_ZT, f"{fmt_mm(ARM_ZT)}\nto arm top", fs=5.4, font=FONT)
+    draw_dim_h(ax, PROC_TRAY_X_R, UP_X0, 40, f"{fmt_mm(UP_X0 - PROC_TRAY_X_R)} gap\n(rim→upright)", fs=5.2, above=True, font=FONT)
 
     notes = [
         "SECTION D-D NOTES  (frame = water.skp deep-box cp.frame())",
@@ -847,7 +844,7 @@ def sheet6():
     axB.text(cx + 125, zx(fz + (top_new - fz) / 2), "Ø32 wheels +\n40×25 SS beam", fontsize=5.6,
              ha="left", va="center", color=C_OUT, **FONT)
     # clearance dimension (new)
-    draw_dim_v(axB, cx, zx(top_new), zx(DECK_ZB), f"{fmt_mm(DECK_ZB - top_new)} CLEAR", offset=3, fs=7, right=True, font=FONT)
+    draw_dim_v(axB, cx, zx(top_new), zx(DECK_ZB), f"{fmt_mm(DECK_ZB - top_new)} CLEAR", fs=7, right=True, font=FONT)
     leader(axB, PROC_TRAY_X_L + 3, zx(ttop[0] + PROC_TRAY_RIM), PROC_TRAY_X_L + 480, zx(ttop[0] + PROC_TRAY_RIM + 26),
            f"pan/rim highest at the far-left corner\n(floor Z{fmt_num(ttop[0])}, rim top Z{fmt_num(tray_rim_top_z(PROC_TRAY_X_L, ydc))})",
            color="#3C5A6E", fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)

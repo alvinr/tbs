@@ -281,8 +281,8 @@ ax.text(C_LEN / 2, -350,
         f"(X={FP_X_L} & X={FP_X_R}, Yd={FP_Y}mm)",
         ha="center", va="top", fontsize=FS_SM, color=C_DIM, zorder=10)
 
-draw_dim_h(ax, 0, C_LEN, -320, f"{C_LEN}mm", offset=70, fs=FS_SM, color=C_DIM, lw=0.8)
-draw_dim_v(ax, -450, 0, C_WID, f"{C_WID}mm", offset=90, fs=FS_SM, color=C_DIM, lw=0.8)
+draw_dim_h(ax, 0, C_LEN, -320, f"{C_LEN}mm", fs=FS_SM, color=C_DIM, lw=0.8)
+draw_dim_v(ax, -450, 0, C_WID, f"{C_WID}mm", fs=FS_SM, color=C_DIM, lw=0.8)
 
 # Legend box
 ax.text(PA_X_LO + 60, PA_Y_HI - 60,
@@ -372,8 +372,8 @@ ax.text(C_WID / 2, -320,
         f"Cone spread in HEIGHT — Pinhole at H={PH_H}mm",
         ha="center", va="top", fontsize=FS_SM, color=C_DIM, zorder=10)
 
-draw_dim_h(ax, 0, C_WID, -270, f"{C_WID}mm (optical depth)", offset=60, fs=FS_SM, color=C_DIM, lw=0.8)
-draw_dim_v(ax, -280, 0, C_HGT, f"{C_HGT}mm", offset=70, fs=FS_SM, color=C_DIM, lw=0.8)
+draw_dim_h(ax, 0, C_WID, -270, f"{C_WID}mm (optical depth)", fs=FS_SM, color=C_DIM, lw=0.8)
+draw_dim_v(ax, -280, 0, C_HGT, f"{C_HGT}mm", fs=FS_SM, color=C_DIM, lw=0.8)
 
 
 # ── Title block (full-figure overlay) ──────────────���──────────────────────────

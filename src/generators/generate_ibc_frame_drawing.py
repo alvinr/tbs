@@ -543,56 +543,45 @@ def sheet1():
     # ── Dimensions ──────────────────────────────────────────────────────────
     # Overall width
     draw_dim_h(ax, (0), (FRAME_FOOTPRINT_W), (-185),
-               f"{FRAME_FOOTPRINT_W}mm  FRAME WIDTH (WALL-TO-WALL)",
-               offset=(9), fs=6, font=FONT, above=False)
+               f"{FRAME_FOOTPRINT_W}mm  FRAME WIDTH (WALL-TO-WALL)", fs=6, font=FONT, above=False)
 
     # Near column
     draw_dim_h(ax, (BLUE_IBC_Y), (NEAR_COL_R), (-145),
-               f"{IBC_D}mm  IBC DEPTH",
-               offset=(9), fs=5.5, font=FONT)
+               f"{IBC_D}mm  IBC DEPTH", fs=5.5, font=FONT)
 
     # Corridor
     draw_dim_h(ax, (NEAR_COL_R), (FAR_COL_L), (-145),
-               f"{CORRIDOR_W}mm\nCORRIDOR",
-               offset=(9), fs=5.5, font=FONT)
+               f"{CORRIDOR_W}mm\nCORRIDOR", fs=5.5, font=FONT)
 
     # Far column
     draw_dim_h(ax, (IBC_FAR_Y), (IBC_FAR_Y + IBC_D), (-145),
-               f"{IBC_D}mm  IBC DEPTH",
-               offset=(9), fs=5.5, font=FONT)
+               f"{IBC_D}mm  IBC DEPTH", fs=5.5, font=FONT)
 
     # Heights (right side): direct-stack junction, 2x stack, ceiling clearance.
     dim_yd = IBC_FAR_Y + IBC_D + FRAME_RHS + 80
     draw_dim_v(ax, (dim_yd), (0), (PLATFORM_Z),
-               f"{PLATFORM_Z}mm JUNCTION",
-               offset=(42), fs=5.5, right=True, font=FONT)
+               f"{PLATFORM_Z}mm JUNCTION", fs=5.5, right=True, font=FONT)
     draw_dim_v(ax, (dim_yd + 60), (0), (STACK_Z),
-               f"{STACK_Z}mm 2x STACK",
-               offset=(42), fs=5.5, right=True, font=FONT)
+               f"{STACK_Z}mm 2x STACK", fs=5.5, right=True, font=FONT)
     draw_dim_v(ax, (dim_yd + 60), (STACK_Z), (C_HGT),
-               f"{C_HGT - STACK_Z}mm\nCLEARANCE",
-               offset=(112), fs=5.5, right=False, font=FONT)
+               f"{C_HGT - STACK_Z}mm\nCLEARANCE", fs=5.5, right=False, font=FONT)
 
     # RHS member size
     draw_dim_h(ax, (POST_NEAR_YD), (POST_NEAR_YD + FRAME_RHS),
                (TOP_Z + 60),
-               fmt_stock(FRAME_RHS), offset=(32), fs=5.5, font=FONT)
+               fmt_stock(FRAME_RHS), fs=5.5, font=FONT)
 
     # IBC anatomy dimensions (left side of near column)
     anat_yd = BLUE_IBC_Y - FRAME_RHS - 90
     draw_dim_v(ax, (anat_yd), (0), (IBC_PALLET_H),
-               f"{IBC_PALLET_H}mm PALLET",
-               offset=(42), fs=5, font=FONT)
+               f"{IBC_PALLET_H}mm PALLET", fs=5, font=FONT)
     draw_dim_v(ax, (anat_yd), (IBC_PALLET_H), (IBC_BOTTLE_TOP),
-               f"{IBC_BOTTLE_TOP - IBC_PALLET_H}mm BOTTLE",
-               offset=(42), fs=5, font=FONT)
+               f"{IBC_BOTTLE_TOP - IBC_PALLET_H}mm BOTTLE", fs=5, font=FONT)
     draw_dim_v(ax, (anat_yd), (IBC_H_1000 - IBC_CAGE_RAIL_W), (IBC_H_1000),
-               f"{IBC_CAGE_RAIL_W}mm RAIL",
-               offset=(82), fs=5, font=FONT)
+               f"{IBC_CAGE_RAIL_W}mm RAIL", fs=5, font=FONT)
     # Valve height
     draw_dim_v(ax, (anat_yd - 60), (0), (IBC_VALVE_Z),
-               f"{IBC_VALVE_Z}mm VALVE CL",
-               offset=(42), fs=5, font=FONT)
+               f"{IBC_VALVE_Z}mm VALVE CL", fs=5, font=FONT)
 
     # ── Member labels (restraint frame — lighter callouts) ──────────────────
     leader(ax, (NEAR_COL_R + FRAME_RHS / 2), (TOP_Z * 0.7),
@@ -809,19 +798,18 @@ def sheet2():
     # ── Dimensions ──────────────────────────────────────────────────────────
     # Overall depth
     draw_dim_h(ax, (FX_FRONT), (FX_BACK + FRAME_RHS), (-160),
-               f"{FRAME_FOOTPRINT_D}mm  FRAME DEPTH",
-               offset=(10), fs=6, font=FONT, above=False)
+               f"{FRAME_FOOTPRINT_D}mm  FRAME DEPTH", fs=6, font=FONT, above=False)
 
 
     # Heights (right side)
     dim_x = FRAME_FOOTPRINT_D + 80
     draw_dim_v(ax, (dim_x), (0), (PLATFORM_Z),
-               f"{PLATFORM_Z}mm", offset=(10), fs=5.5, right=True, font=FONT)
+               f"{PLATFORM_Z}mm", fs=5.5, right=True, font=FONT)
     draw_dim_v(ax, (dim_x + 60), (PLATFORM_Z), (TOP_Z),
-               f"{TOP_Z - PLATFORM_Z}mm", offset=(10), fs=5.5,
+               f"{TOP_Z - PLATFORM_Z}mm", fs=5.5,
                right=True, font=FONT)
     draw_dim_v(ax, (dim_x + 120), (0), (TOP_Z),
-               f"{TOP_Z}mm TOTAL", offset=(10), fs=5.5,
+               f"{TOP_Z}mm TOTAL", fs=5.5,
                right=True, font=FONT)
 
     # ── Member labels ───────────────────────────────────────────────────────
@@ -968,31 +956,29 @@ def sheet3():
     # ── Dimensions ──────────────────────────────────────────────────────────
     # Overall depth
     draw_dim_h(ax, (FX_FRONT), (FRAME_FOOTPRINT_D), (-120),
-               f"{FRAME_FOOTPRINT_D}mm  FRAME DEPTH",
-               offset=(8), fs=6, font=FONT)
+               f"{FRAME_FOOTPRINT_D}mm  FRAME DEPTH", fs=6, font=FONT)
 
     # Overall width
     dim_x = IBC_W + 60                 # right of the tote footprints (box is only 450 deep)
     draw_dim_v(ax, (dim_x + 50), (0), (FRAME_FOOTPRINT_W),
-               f"{FRAME_FOOTPRINT_W}mm FRAME WIDTH",
-               offset=(8), fs=6, right=True, font=FONT)
+               f"{FRAME_FOOTPRINT_W}mm FRAME WIDTH", fs=6, right=True, font=FONT)
 
     # Near column depth
     draw_dim_v(ax, (dim_x + 80), (BLUE_IBC_Y), (NEAR_COL_R),
-               f"{IBC_D}mm", offset=(8), fs=5.5, right=True, font=FONT)
+               f"{IBC_D}mm", fs=5.5, right=True, font=FONT)
 
     # Corridor
     draw_dim_v(ax, (dim_x + 80), (NEAR_COL_R), (FAR_COL_L),
-               f"{CORRIDOR_W}mm", offset=(8), fs=5.5, right=True, font=FONT)
+               f"{CORRIDOR_W}mm", fs=5.5, right=True, font=FONT)
 
     # Far column depth
     draw_dim_v(ax, (dim_x + 80), (IBC_FAR_Y), (IBC_FAR_Y + IBC_D),
-               f"{IBC_D}mm", offset=(8), fs=5.5, right=True, font=FONT)
+               f"{IBC_D}mm", fs=5.5, right=True, font=FONT)
 
     # Front retaining bar depth
     draw_dim_h(ax, (FX_FRONT), (FX_FRONT + IBC_FRONT_BAR_D),
                (FRAME_FOOTPRINT_W + 80),
-               f"{IBC_FRONT_BAR_D}mm BAR", offset=(8), fs=5.5, font=FONT)
+               f"{IBC_FRONT_BAR_D}mm BAR", fs=5.5, font=FONT)
 
     # ── Notes ───────────────────────────────────────────────────────────────
     notes = [
@@ -1238,9 +1224,9 @@ def sheet5():
            f"M5×{RWK_HL_SCREW_L} flat-head hold-down, from the TOP\n(×4 — 1 per lap; see detail)", fs=5.3, font=FONT, ha="left")
     for n0, n1 in ((XIN0, XIN1), (XOUT0, XOUT1)):                                          # LOCATE each M5 tapped hole: dim_h along the arm (from the notch edge → CL)
         draw_dim_h(ax, n0, (n0 + n1) / 2, az + ah/2 + 15, fmt_mm(RWK_BEARER_W / 2), fs=4.6, font=FONT, above=True)
-    draw_dim_v(ax, XT - 46, az - ah/2, az + ah/2, f"{fmt_mm(RWK_AH)} bar", fs=4.8, font=FONT, offset=8)   # the bar depth, off the tip face
+    draw_dim_v(ax, XT - 46, az - ah/2, az + ah/2, f"{fmt_mm(RWK_AH)} bar", fs=4.8, font=FONT)   # the bar depth, off the tip face
     for n0, key in ((XIN0, "inner"), (XOUT0, "outer")):                                    # each half-lap SLOT depth, cut down from the arm top
-        draw_dim_v(ax, n0 - 14, _hlz(ARM_KEEP[key]), az + ah/2, f"{fmt_mm(BEAM_KEEP[key])} slot", fs=4.6, font=FONT, offset=8)
+        draw_dim_v(ax, n0 - 14, _hlz(ARM_KEEP[key]), az + ah/2, f"{fmt_mm(BEAM_KEEP[key])} slot", fs=4.6, font=FONT)
     ax.text((XIN0 + XIN1) / 2 + 8, az - ah/2 - 9, "M5 tap", fontsize=4.4, ha="left", color=C_DIM, **FONT)
     ax.text((XIN1 + XOUT0)/2, az, "2×1 SOLID STEEL BAR", fontsize=7.5, ha="center", va="center", **FONT, zorder=8)
     leader(ax, (XIN0+XIN1)/2, az + ah/2, (XIN0+XIN1)/2 + 55, az + 84, "inner long beam\n(at the arm tip)", fs=6, font=FONT, ha="left")

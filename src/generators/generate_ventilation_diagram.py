@@ -494,7 +494,7 @@ def draw_sheet2():
                     color=C_OUT, lw=0.4, alpha=0.4, zorder=5)
     ann(ax, "CONTAINER WALL\ncorrugated steel\n(wall thickness exaggerated)",
         (WALL_X + WALL_T / 2, wz1 - 5), (WALL_X - 130, WZT + 5))
-    draw_dim_v(ax, WALL_X + WALL_T + 18, HB, HT, f"{fmt_dia(FAN_DIAM)}\nwall hole", offset=8, fs=6.5, zorder=10, color=C_DIM)
+    draw_dim_v(ax, WALL_X + WALL_T + 18, HB, HT, f"{fmt_dia(FAN_DIAM)}\nwall hole", fs=6.5, zorder=10, color=C_DIM)
 
     # ── Exterior louvre BOX FRAME (hat section, 3mm 5052 Al): back flange on the corrugation crests (#14 TEK at its
     #    corners, sealed over the valleys), 25mm walls, a face carrying the 5708N17 louvre. The louvre's 1/4in studs pass
@@ -671,18 +671,14 @@ def draw_sheet2():
             color=C_DIM, lw=1.0, ls=":")
 
     # ── Dimension lines ───────────────────────────────────────────────────────
-    draw_dim_h(ax, DX, DX + DD, DZ - 35, f"{fmt_mm(DUCT_DEPTH)}  (duct depth)",
-               offset=10, fs=7.5, zorder=10, color=C_DIM)
-    draw_dim_v(ax, DX + 30, DZ, DZ + DH, f"{fmt_mm(DUCT_HEIGHT)}",
-               offset=10, fs=7.5, zorder=10, color=C_DIM)
-    draw_dim_h(ax, WALL_X, WALL_X + WALL_T, DZ + DH + 25, "wall",
-               offset=10, fs=7.5, zorder=10, color=C_DIM)
+    draw_dim_h(ax, DX, DX + DD, DZ - 35, f"{fmt_mm(DUCT_DEPTH)}  (duct depth)", fs=7.5, zorder=10, color=C_DIM)
+    draw_dim_v(ax, DX + 30, DZ, DZ + DH, f"{fmt_mm(DUCT_HEIGHT)}", fs=7.5, zorder=10, color=C_DIM)
+    draw_dim_h(ax, WALL_X, WALL_X + WALL_T, DZ + DH + 25, "wall", fs=7.5, zorder=10, color=C_DIM)
     ax.plot([WALL_X, WALL_X], [DZ + DH, DZ + DH + 30],
             color=C_DIM, lw=0.5, ls=":")
     ax.plot([WALL_X + WALL_T, WALL_X + WALL_T], [DZ + DH, DZ + DH + 30],
             color=C_DIM, lw=0.5, ls=":")
-    draw_dim_h(ax, FB, FB + PF_BD, DZ - 30, f"{fmt_mm(FAN_BODY_D)}\n(fan body)",
-               offset=10, fs=7.5, zorder=10, color=C_DIM)
+    draw_dim_h(ax, FB, FB + PF_BD, DZ - 30, f"{fmt_mm(FAN_BODY_D)}\n(fan body)", fs=7.5, zorder=10, color=C_DIM)
 
     # ── Notes ─────────────────────────────────────────────────────────────────
     draw_notes(ax, [
@@ -775,7 +771,7 @@ def draw_sheet3():
         (PLY_X0 + PLY_T / 2, pz1 - 5), (PLY_X0 + 90, pz1 + 22))
     ann(ax, "1/8\" HDPE skin\n(each face)",
         (PLY_X1 + SKIN_T / 2, pz0 + 12), (PLY_X1 + 70, pz0 - 22))
-    draw_dim_v(ax, GX - AT - LOUVRE_T - LOUVRE_HOOD - 12, cut0, cut1, f"{fmt_mm(CW)} louvre opening", offset=10, fs=6.5, zorder=10, color=C_DIM, right=False)
+    draw_dim_v(ax, GX - AT - LOUVRE_T - LOUVRE_HOOD - 12, cut0, cut1, f"{fmt_mm(CW)} louvre opening", fs=6.5, zorder=10, color=C_DIM, right=False)
 
     # ── Louvre (McMaster 5708N17) on a 3mm 5052 adapter plate on the exterior skin ──
     ax0 = GX - AT
@@ -803,7 +799,7 @@ def draw_sheet3():
         (GX + 4, FCZ + LOUVRE_STUD_PX / 2), (lx0 - 250, pz1 + 15))
     ann(ax, "4× #10 × 1in 304 SS wood screw, plate corners → ply\n(beyond the cut) — louvre removable from outside",
         (ax0, FCZ - FAN_B_ADAPT_SCR_Y), (lx0 - 260, FCZ - FAN_B_ADAPT_SCR_Y - 40))
-    draw_dim_h(ax, GX, dx(FAN_B_POCKET_DEPTH), pz0 - 8, f"{fmt_mm(FAN_B_POCKET_DEPTH)} pocket", offset=10, fs=6.5, zorder=10, color=C_DIM, above=False)
+    draw_dim_h(ax, GX, dx(FAN_B_POCKET_DEPTH), pz0 - 8, f"{fmt_mm(FAN_B_POCKET_DEPTH)} pocket", fs=6.5, zorder=10, color=C_DIM, above=False)
 
     # ── Duct MOUNTING FLANGE on the interior skin; 2× M8 from the interior through flange + skin into captive
     #    TEE-NUTS in the ply, at the flange TOP + BOTTOM (above + below this cut — hidden) ──
@@ -868,9 +864,9 @@ def draw_sheet3():
     ax.text(-200, pz0 - 30, "EXTERIOR", ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
     ax.text(DX + DD * 0.65, DZ - 85, "INTERIOR (container)", ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
 
-    draw_dim_h(ax, DX, DX + DD, DZ - 55, f"{fmt_mm(DUCT_DEPTH)}  (baffle duct)", offset=10, fs=7.5, zorder=10, color=C_DIM)
-    draw_dim_h(ax, PLY_X0, PLY_X1, pz1 + 8, f"{fmt_mm(PLY_T)} ply", offset=10, fs=7, zorder=10, color=C_DIM)
-    draw_dim_h(ax, fanx0, fanx0 + PF_BD, DZ - 30, f"{fmt_mm(FAN_BODY_D)}\n(fan body)", offset=10, fs=7.5, zorder=10, color=C_DIM)
+    draw_dim_h(ax, DX, DX + DD, DZ - 55, f"{fmt_mm(DUCT_DEPTH)}  (baffle duct)", fs=7.5, zorder=10, color=C_DIM)
+    draw_dim_h(ax, PLY_X0, PLY_X1, pz1 + 8, f"{fmt_mm(PLY_T)} ply", fs=7, zorder=10, color=C_DIM)
+    draw_dim_h(ax, fanx0, fanx0 + PF_BD, DZ - 30, f"{fmt_mm(FAN_BODY_D)}\n(fan body)", fs=7.5, zorder=10, color=C_DIM)
 
     draw_notes(ax, [
         "FAN B — SAME FAN, DUCT and FAN JOINT as Fan A, DIFFERENT FIXING",
@@ -995,12 +991,12 @@ def draw_sheet5():
                                ((BY + 52, GAP + 20), (BY + 52, H + 70))):
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=CL, lw=1.4))
     ax.text(BY + 60, H + 76, "AIR OUT (top slot)", fontsize=8, color=CL)
-    draw_dim_h(ax, 0, D, -40, f"{fmt_mm(D)}", offset=6, fs=8, above=False)
-    draw_dim_h(ax, 0, BY, H + 34, f"{fmt_mm(BY)}", offset=6, fs=8)
-    draw_dim_h(ax, BY + TT, D, H + 34, f"{fmt_mm(D - BY - TT)} SLOT", offset=6, fs=8)
-    draw_dim_v(ax, D + 26, 0, H, f"{fmt_mm(H)}", offset=6, fs=8, right=True)
-    draw_dim_v(ax, BY + 30, 0, GAP, f"{fmt_mm(GAP)}", offset=6, fs=8, right=True)
-    draw_dim_v(ax, -WALL_T - 120, 0, IZ, f"{fmt_mm(IZ)}", offset=6, fs=8)
+    draw_dim_h(ax, 0, D, -40, f"{fmt_mm(D)}", fs=8, above=False)
+    draw_dim_h(ax, 0, BY, H + 34, f"{fmt_mm(BY)}", fs=8)
+    draw_dim_h(ax, BY + TT, D, H + 34, f"{fmt_mm(D - BY - TT)} SLOT", fs=8)
+    draw_dim_v(ax, D + 26, 0, H, f"{fmt_mm(H)}", fs=8, right=True)
+    draw_dim_v(ax, BY + 30, 0, GAP, f"{fmt_mm(GAP)}", fs=8, right=True)
+    draw_dim_v(ax, -WALL_T - 120, 0, IZ, f"{fmt_mm(IZ)}", fs=8)
     leader(ax, BY + TT, H * 0.55, D + 70, H * 0.62, "BAFFLE — hung from the lid,\nstops above the floor", fs=7.5, color=C, arrow_style="->", ha="left")
     leader(ax, EVAP_SEAT_L / 2, IZ - R - 3, D + 70, IZ - R - 40, f"Ø8in GASKET SEAT, {fmt_mm(EVAP_SEAT_L)}\n(EPDM lip — the coupling\nseals here)", fs=7.5, color=C, arrow_style="->", ha="left")
     ax.text(D / 2 + 40, -150, "TWO 180° TURNS: in at the back → DOWN the back channel →\nunder the baffle → UP the front channel → out the top.\nNo straight line from the inlet to the slot.",
@@ -1016,9 +1012,9 @@ def draw_sheet5():
     for sy in (-112, H + 60):
         ax.plot([FX + IX, FX + IX], [sy, sy + 22], color=C, lw=1.6)
         ax.text(FX + IX - 8, sy + 11, "A", ha="right", va="center", fontsize=10, fontweight="bold", color=C)
-    draw_dim_h(ax, FX, FX + W, -40, f"{fmt_mm(W)}", offset=6, fs=8, above=False)
-    draw_dim_h(ax, FX, FX + IX, -80, f"{fmt_mm(IX)}", offset=6, fs=8, above=False)
-    draw_dim_v(ax, FX + W + 26, 0, IZ, f"{fmt_mm(IZ)}", offset=6, fs=8, right=True)
+    draw_dim_h(ax, FX, FX + W, -40, f"{fmt_mm(W)}", fs=8, above=False)
+    draw_dim_h(ax, FX, FX + IX, -80, f"{fmt_mm(IX)}", fs=8, above=False)
+    draw_dim_v(ax, FX + W + 26, 0, IZ, f"{fmt_mm(IZ)}", fs=8, right=True)
     ax.text(FX + W / 2, H + 30, f"TOP SLOT {fmt_num(W - 2 * TT)} × {fmt_mm(D - BY - TT)} (front half of the top)", ha="center", fontsize=8, color=CL)
     ax.text(FX + W + 60, H * 0.35, f"Wall position (container):\nX{EVAP_BOX_X0}–{EVAP_BOX_X1}, Z{EVAP_BOX_Z0}–{EVAP_BOX_Z1}\ninlet center X{EVAP_DUCT_X}, Z{EVAP_DUCT_Z}",
             fontsize=8, color=C, va="top")

@@ -450,18 +450,18 @@ def draw_corridor_panel():
 
     # ── DIMENSIONS ──────────────────────────────────────────────────
     draw_dim_h(ax, sx(0), sx(PANEL_W), sz(-50),
-               f"{fmt_mm(PANEL_W)}", offset=4.8, fs=6, color=C_DIM, font=FONT)
+               f"{fmt_mm(PANEL_W)}", fs=6, color=C_DIM, font=FONT)
     _p1z = P01_Z + PORT_ZOFF
     draw_dim_h(ax, sx(CORR_PORT_IN), sx(CORR_PORT_OUT), sz(P01_Z + PUMP_H + 40),
-               f"{fmt_mm(CORR_PORT_OUT - CORR_PORT_IN)} PORT TIPS", offset=3.2, fs=5, color=C_DIM, font=FONT)
+               f"{fmt_mm(CORR_PORT_OUT - CORR_PORT_IN)} PORT TIPS", fs=5, color=C_DIM, font=FONT)
     draw_dim_h(ax, sx(LANE_IN), sx(CORR_PORT_IN), sz(_p1z - 45),
-               f"≈{round(CORR_PORT_IN - LANE_IN)}mm", offset=3.0, fs=4.4, color=C_DIM, above=False, font=FONT)   # adapter + elbow stack (fittings set it)
+               f"≈{round(CORR_PORT_IN - LANE_IN)}mm", fs=4.4, color=C_DIM, above=False, font=FONT)   # adapter + elbow stack (fittings set it)
     draw_dim_v(ax, sx(PUMP_COL_C + PUMP_W / 2 + 15),
                sz(P05_Z), sz(P05_Z + PUMP_H),
-               f"{fmt_mm(PUMP_H)}", offset=4.8, fs=5.5, color=C_DIM,
+               f"{fmt_mm(PUMP_H)}", fs=5.5, color=C_DIM,
                right=True, font=FONT)
     draw_dim_v(ax, sx(-30), sz(0), sz(PANEL_H),
-               f"{fmt_mm(PANEL_H)}", offset=8.0, fs=7, color=C_DIM,
+               f"{fmt_mm(PANEL_H)}", fs=7, color=C_DIM,
                right=False, font=FONT)
     ax.text(sx(PANEL_W + 30), sz(0),
             f"Z={PANEL_Z_AFF}\nAFF", ha="left", va="center",
@@ -622,7 +622,7 @@ def _corridor_cross_section():
             ha="center", va="center",
             fontsize=4.0, color=C_PLY_EC, fontweight="bold", zorder=10, **FONT)
     draw_dim_h(ax, cs_yd(IBC_NEAR_END), cs_yd(CORRIDOR_FAR), cs_z(Z_CS_MAX + 10),
-               "270mm CORRIDOR", offset=3.2, fs=5.5, color=C_DIM, font=FONT)
+               "270mm CORRIDOR", fs=5.5, color=C_DIM, font=FONT)
     ax.text(cs_yd(YD_MAX / 2), cs_z(-15) - 14.4,
             "Yd (mm from pinhole wall) →", ha="center", va="top",
             fontsize=5.5, color=C_DIM, zorder=10, **FONT)
@@ -864,9 +864,9 @@ def draw_pinhole_panel():
 
     # ── DIMENSIONS ──────────────────────────────────────────────────
     draw_dim_h(ax_p, pwx(BD_XR), pwx(BD_XL), pwz(BD_ZB - 50),
-               f"{fmt_mm(BD_XR - BD_XL)}", offset=10, fs=7, color=C_DIM, font=FONT)
+               f"{fmt_mm(BD_XR - BD_XL)}", fs=7, color=C_DIM, font=FONT)
     draw_dim_v(ax_p, pwx(BD_XL) + 40, pwz(BD_ZB), pwz(BD_ZT),
-               f"{fmt_mm(BD_ZT - BD_ZB)}", offset=12, fs=7, color=C_DIM,
+               f"{fmt_mm(BD_ZT - BD_ZB)}", fs=7, color=C_DIM,
                right=True, font=FONT)
     ax_p.text(pwx(F3_CX) + 90, pwz(HEAD_Z) + 20,
               f"FILTER HEAD\nZ={fmt_mm(HEAD_Z)} AFF", ha="left", va="bottom",
@@ -1088,7 +1088,7 @@ def spine_view(side):
     # ~34mm chase gap (shirt back ≈5070 → panel front 5104) + 6 spacer blocks
     for bz in (320, 920, 1560):
         _rect(SHIRTX1, bz, PANX - SHIRTX1, 80, C_PLYB, ec=C_OUT, lw=0.6, z0=7)
-    draw_dim_h(axb, SHIRTX1, PANX, 60, f"{fmt_mm(PANX - SHIRTX1)}\nchase", offset=4,
+    draw_dim_h(axb, SHIRTX1, PANX, 60, f"{fmt_mm(PANX - SHIRTX1)}\nchase",
                fs=5, above=False, font=FB)
     axb.text(SHIRTX1 + (PANX - SHIRTX1) / 2 + 90, 1700,
              "6× SPACER\nBLOCKS", fontsize=4.6, ha="center", va="center",
@@ -1357,7 +1357,7 @@ def spine_view(side):
                  fontweight="bold", color=col, zorder=15, **FB)
 
     # ── Dimensions ───────────────────────────────────────────────────────────
-    draw_dim_h(axb, PANX, SPX1, 150, f"{fmt_mm(SPX1 - PANX)} spine depth", offset=4,
+    draw_dim_h(axb, PANX, SPX1, 150, f"{fmt_mm(SPX1 - PANX)} spine depth",
                fs=5.5, above=False, font=FB)
 
     # ── Notes (right margin) ─────────────────────────────────────────────────

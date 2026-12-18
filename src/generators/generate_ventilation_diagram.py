@@ -458,7 +458,7 @@ def draw_sheet2():
     wz1     = DZ + DH + FL_OH        # 380 — wall / flange top
 
     # ── Canvas ────────────────────────────────────────────────────────────────
-    fig, ax = plt.subplots(figsize=(24, 14), dpi=DIAGRAM_DPI)
+    fig, ax = plt.subplots(figsize=(14, 10), dpi=DIAGRAM_DPI)
     fig.patch.set_facecolor("white")
     ax.set_facecolor("white")
     ax.set_xlim(-250, 850)
@@ -489,7 +489,7 @@ def draw_sheet2():
         for zi in range(int(z0), int(z1), 8):
             ax.plot([WALL_X, WALL_X + WALL_T], [zi, zi + 10],
                     color=C_OUT, lw=0.4, alpha=0.4, zorder=5)
-    _leader(ax, WALL_X + WALL_T / 2, wz1 - 5, WALL_X - 130, WZT + 5, "CONTAINER WALL\ncorrugated steel\n(wall thickness exaggerated)")
+    _leader(ax, WALL_X + WALL_T / 2, wz1 + 10, WALL_X - 130, WZT - 75, "CONTAINER WALL\ncorrugated steel\n(wall thickness exaggerated)")
     draw_dim_v(ax, WALL_X + WALL_T + 18, HB, HT, f"{fmt_dia(FAN_DIAM)}\nwall hole", fs=6.5, zorder=10, color=C_DIM)
 
     # ── Exterior louvre BOX FRAME (hat section, 3mm 5052 Al): back flange on the corrugation crests (#14 TEK at its
@@ -515,9 +515,9 @@ def draw_sheet2():
         sz = FCZ + sg * LOUVRE_STUD_PX / 2
         ax.add_patch(mpatches.Rectangle((GX, sz - LOUVRE_STUD_D / 2), LOUVRE_STUD_L, LOUVRE_STUD_D, fc="#606068", ec=C_OUT, lw=0.4, zorder=7))
         ax.add_patch(mpatches.Rectangle((GX + BT, sz - 5.6), 5.6, 11.2, fc="#404040", ec=C_OUT, lw=0.4, zorder=7))
-    _leader(ax, GX - LOUVRE_T - LOUVRE_HOOD / 2, FCZ + 90, GX - 150, FCZ + 175, "McMaster 5708N17 louvre (NEMA 3R, mesh filter)\non the box face")
+    _leader(ax, GX - LOUVRE_T - LOUVRE_HOOD / 2, FCZ + 90, GX - 150, FCZ + 50, "McMaster 5708N17 louvre (NEMA 3R, mesh filter)\non the box face")
     _leader(ax, GX + LOUVRE_STUD_L / 2, FCZ - LOUVRE_STUD_PX / 2, GX - 150, FCZ - 200, f"6× 1/4in louvre studs → Ø7 holes in the face,\nnuts inside the box (stud ends {fmt_mm(BD - LOUVRE_STUD_L)} short of the wall)")
-    _leader(ax, WALL_X - BT / 2, FCZ + HO - 8, WALL_X - 150, FCZ + 250, f"Louvre box frame: 3mm 5052 Al hat section, {fmt_mm(BD)} deep —\nback flange {fmt_mm(FAN_A_EXT_FRAME)} sq. on the crests, 4× #14 TEK,\nsealed over the valleys (blueprint: Sheet 4)")
+    _leader(ax, WALL_X - BT / 2, FCZ + HO - 8, WALL_X - 150, FCZ + 200, f"Louvre box frame: 3mm 5052 Al hat section,\n{fmt_mm(BD)} deep — back flange {fmt_mm(FAN_A_EXT_FRAME)} sq.\non the crests, 4× #14 TEK, sealed over the\nvalleys (blueprint: Sheet 4)")
 
     # ── Baffle duct housing — the top & bottom walls TURN OUT 90° at the fan end to form the duct flange ──
     draw_rect(ax, DX, DZ, DD, DH, fc="#F5F5F5", lw=2.0, zorder=3)
@@ -536,7 +536,7 @@ def draw_sheet2():
         lip_z = zc - FL_T if zc == HB else zc               # lip sits just OUTSIDE the airflow hole
         draw_rect(ax, WALL_X, lip_z, DX + FL_T - WALL_X, FL_T, fc=C_ALUM, lw=1.2, zorder=6)   # wrap lip: over the wall at the hole edge
         tek_screw(ax, DX + FL_T - 10, tz, 20, d=5, head=1)                                    # TEK self-drills into the wall face (clears the duct walls)
-    _leader(ax, DX + FL_T, wz0 + FL_OH * 0.45, DX + 55, wz0 - 55, "Wall mounting BRACKET (L-angle) — wraps\naround the hole edge; TEK self-drilling screws\ninto the wall (NO through-bolt)")
+    _leader(ax, DX + FL_T, wz0 + FL_OH * 0.45, DX + 125, wz0 - 55, "Wall mounting BRACKET (L-angle) — wraps\naround the hole edge; TEK self-drilling screws\ninto the wall (NO through-bolt)")
 
     # ── Baffles ───────────────────────────────────────────────────────────────
     AIR_GAP = 75                            # airflow gap left by each baffle (S-path)
@@ -610,7 +610,7 @@ def draw_sheet2():
 
     ax.text(FB + PF_BD + 25, FCZ + FAN_FRAME_W / 2 + 10,
             f"AXIAL FAN — Orion OD172SAP-12HB, {FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · Cct A/B · {FAN_DRAW_W:g}W · 230 CFM\n"
-            f"Fan A (exhaust, this sheet): L-bracket wraps the hole edge + Tek screws · Fan B: plywood panel via tee-nuts (SHEET 3)",
+            f"· Fan A (exhaust, this sheet): L-bracket wraps the hole edge + Tek screws\n· Fan B: plywood panel via tee-nuts (SHEET 3)",
             ha="left", va="bottom", fontsize=8.0, fontweight="bold", color=C_OUT, zorder=10)
 
     # ── Airflow arrows ────────────────────────────────────────────────────────
@@ -648,9 +648,9 @@ def draw_sheet2():
             ha="left", va="top", fontsize=7.0, color=C_DIM, style="italic", zorder=10)
 
     # ── Zone labels ───────────────────────────────────────────────────────────
-    ax.text(-70, wz0 - 10, "EXTERIOR",
+    ax.text(-150, wz0 - 10, "EXTERIOR",
             ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
-    ax.text(DX + (FB + PF_BD - DX) / 2, wz0 + 15,
+    ax.text(DX + (FB + PF_BD - DX) / 2, wz0 - 10,
             "INTERIOR (container)",
             ha="center", va="top", fontsize=9.0, color=C_DIM, fontweight="bold", zorder=10)
     ax.plot([WALL_X + WALL_T / 2, WALL_X + WALL_T / 2], [wz0 - 20, wz0 - 5],
@@ -668,13 +668,14 @@ def draw_sheet2():
 
     # ── Notes ─────────────────────────────────────────────────────────────────
     draw_notes(ax, [
-        f"FAN A — Orion OD172SAP-12HB AXIAL FAN ({FAN_FRAME_W}×{fmt_mm(FAN_FRAME_H)})  ·  wall-mounted (this sheet)",
+        "NOTES",
+        f"1. FAN A — Orion OD172SAP-12HB AXIAL FAN ({FAN_FRAME_W}×{fmt_mm(FAN_FRAME_H)})  ·  wall-mounted (this sheet)",
         "Fan A (exhaust, far end wall) fixes to the steel wall with an L-bracket wrapping the hole edge + Tek self-drilling screws.",
-        "Fan B (intake, cargo-door panel) uses the SAME fan body + baffle duct but a DIFFERENT fixing — see SHEET 3.",
-        f"Total depth from wall (each):  {fmt_mm(DUCT_DEPTH)} baffle duct + {fmt_mm(PF_BD)} fan = {fmt_mm(DUCT_DEPTH + PF_BD)}",
+        "2. Fan B (intake, cargo-door panel) uses the SAME fan body + baffle duct but a DIFFERENT fixing — see SHEET 3.",
+        f"3. Total depth from wall (each):  {fmt_mm(DUCT_DEPTH)} baffle duct + {fmt_mm(PF_BD)} fan = {fmt_mm(DUCT_DEPTH + PF_BD)}",
         "Shadow margins:  Fan A → +894mm clear of cone right edge  ·  Fan B → +275mm clear of cone left edge  ✓",
-    ], x=350, y_top=80, spacing=15,
-       fs=7.5, title_fs=8.5, title_color=C_CL, width=300,
+    ], x=450, y_top=80, spacing=15,
+       fs=7.5, title_fs=8.5, title_color=C_CL, width=500, wrap=60,
        border_color=C_CL, border_lw=1.0)
 
     title_block(ax, "SHEET 2 OF 5",

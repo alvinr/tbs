@@ -3310,10 +3310,10 @@ def sheet19():
     for zc in HP_BOX_BOLT_ZS:
         ax.plot([-60, HP_BOX_BOLT_YD - 18], [zc, zc], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)
         ax.text(-70, zc, f"Z{zc}", ha="right", va="center", fontsize=5.8, color=C_DIM, **FONT)
-    draw_dim_h(ax, 0, FW, -120, f"{fmt_stock(FW)} FACE", offset=-30, fs=6, font=FONT, above=False)
+    draw_dim_h(ax, 0, FW, -50, f"{fmt_stock(FW)} FACE", offset=-30, fs=6, font=FONT, above=False)
     _leader(ax, FW / 2 + 22, anchors[1], 420, anchors[1] + 160,
            f"{2 * len(anchors)}× Ø11 THRU — M10 ANCHORS\n(both stiles, on the stile CL)", color=C_OUT, fs=6.2)
-    _leader(ax, HP_BOX_BOLT_YD + 18, HP_BOX_BOLT_ZS[2], 420, HP_BOX_BOLT_ZS[2] + 120,
+    _leader(ax, HP_BOX_BOLT_YD + 18, HP_BOX_BOLT_ZS[2], 600, HP_BOX_BOLT_ZS[2] + 120,
            f"{len(HP_BOX_BOLT_ZS)}× Ø9 THRU — M{HP_BOX_BOLT_D} BOX BOLTS\n(left stile only → fixed left box, Sheet 8)",
            color=C_OUT, fs=6.2)
     _leader(ax, W / 2, H - FW - HP_TOP_BRUSH_FLANGE_T * 8, W / 2, H - 420,
@@ -3360,7 +3360,7 @@ def sheet19():
         "hinges and seals stand proud of it. Measure the real door before cutting: shim or notch the frame so its seal "
         "face stays flat and plumb, and confirm the brush holder still clears the closed leaves by 10mm.",
         "7. Hole positions ±0.5mm · holes +0.2/0 · deburr.",
-    ], 1, 99, spacing=5.2, fs=6.2, font=FONT, width=98, wrap=82)
+    ], 1, 99, spacing=3, fs=6, font=FONT, width=75, wrap=82)
 
     ax_tb = fig.add_axes([0.03, 0.005, 0.94, 0.05])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")

@@ -39,6 +39,7 @@ os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 from tbs_constants import RAIL_OFF   # floor offset for all floor-standing equipment (mm)
 from tbs_constants import PH_F, LT_DRUM_HEIGHT  # noqa: E402
 from tbs_constants import DIAGRAM_DPI, BG
+from tbs_constants import WALL_T, CARGO_DOOR_LEAF_T, HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_FACE_X
 DRUM_H_ELV = DRUM_H_LT   # drum top-cap Z in the elevation view (the drum's own height is LT_DRUM_HEIGHT)
 
 # ── Palette ───────────────────────────────────────────────────────────────────
@@ -124,12 +125,12 @@ corrugation_marks(ax, C_HGT, 0, C_LEN, step=600)
 # ── LEFT END ZONE — revolving drum ────────────────────────────────────────────
 
 # Hinged panel — stepped profile: swinging corner bays (2×2 RHS frame + HDPE skins both faces,
-# HP_CORNER_X0..X1 skin to skin), 120mm center zone. The 40mm fixed left box sits behind the corner envelope.
+# HP_CORNER_X0..X1 skin to skin), 120mm center zone. The fixed left box (PANEL_CORNER_T) sits behind the corner envelope.
 # In this side elevation (X-H plane), the stepped depth is visible.
 # Center zone (drum housing, Yd=653-1709) shown at 120mm depth.
-# Container wall (40mm steel) drawn outside at X=-40 to 0.
-ax.add_patch(mpatches.Rectangle((-40, 0), 40, C_HGT,
-             facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=0.8, alpha=0.5, zorder=4))
+# Container wall (WALL_T steel) drawn outside the panel.
+ax.add_patch(mpatches.Rectangle((-WALL_T, 0), WALL_T, C_HGT,
+             facecolor=C_WALL, edgecolor=C_OUT, linewidth=0.8, alpha=0.5, zorder=4))
 # Swinging corner envelope — visible in side elevation as dominant depth
 ax.add_patch(mpatches.Rectangle((HP_CORNER_X0, 0), HP_CORNER_ENV_T, C_HGT,
              facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=0.6, alpha=0.7, zorder=4))
@@ -753,8 +754,8 @@ OP_PANEL_X  = 0
 TR_SWING_DEG = SWING_LOCK_DEG
 
 # Container exterior face and door thickness
-CONT_WALL = 40   # container wall thickness (schematic)
-DOOR_T    = 60   # ISO door leaf thickness (schematic)
+CONT_WALL = WALL_T
+DOOR_T    = CARGO_DOOR_LEAF_T
 
 # Light trap drum center in Yd
 LT_DRUM_YD_CENTER = (PANEL_CORNER_YD_L + PANEL_CORNER_YD_R) / 2  # = 1181mm
@@ -1004,22 +1005,16 @@ draw_dim_v(ax_op, PANEL_CORNER_YD_L / 2, OP_PANEL_X + HP_CORNER_X0,
 draw_dim_v(ax_op, LT_DRUM_YD_CENTER, OP_PANEL_X,
            OP_PANEL_X + PANEL_CENTER_T, f"{fmt_mm(PANEL_CENTER_T)}", fs=FS_SM - 1, right=True)
 
-# Cam latch indicators (4x, interior face) — label to the left with leader lines
-latch_yds = [200, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, C_WID - 200]
+# Cam latches: 2× McMaster 1619A74 on the free-edge stile's bridge tab (one Yd in plan, Z = HP_LATCH_ZS)
 latch_label_x = -CONT_WALL - DOOR_T - 250  # below the door closure plane
 latch_label_yd = -120  # left of container wall
-for yd in latch_yds:
-    t = HP_CORNER_X1 if (yd < PANEL_CORNER_YD_L or yd > PANEL_CORNER_YD_R) else PANEL_CENTER_T
-    ax_op.plot(yd, OP_PANEL_X + t - 5, marker="x", markersize=5,
-              color="#CC2020", mew=1.2, zorder=8)
-    # Leader line: 45° diagonal from latch marker, then horizontal to label
-    latch_top = OP_PANEL_X + t - 5
-    drop = latch_top - latch_label_x  # vertical distance to shared line
-    diag_yd = yd - drop              # 45° means equal horizontal and vertical offset
-    ax_op.plot([yd, diag_yd, latch_label_yd], [latch_top, latch_label_x, latch_label_x],
-              color="#CC2020", lw=0.6, zorder=7)
+latch_top = OP_PANEL_X + HP_LATCH_FACE_X
+ax_op.plot(HP_LATCH_YD, latch_top, marker="x", markersize=5, color="#CC2020", mew=1.2, zorder=8)
+drop = latch_top - latch_label_x
+ax_op.plot([HP_LATCH_YD, HP_LATCH_YD - drop, latch_label_yd], [latch_top, latch_label_x, latch_label_x],
+           color="#CC2020", lw=0.6, zorder=7)
 ax_op.text(latch_label_yd, latch_label_x - 40,
-           "Cam latches \u00d74\n(Southco C2-33, interior face)",
+           f"Cam latches \u00d7{len(HP_LATCH_ZS)} (McMaster 1619A74,\ninterior face, Z{' + Z'.join(str(z) for z in HP_LATCH_ZS)})",
            ha="left", va="top", fontsize=FS_SM - 0.5, color="#CC2020", zorder=8)
 
 

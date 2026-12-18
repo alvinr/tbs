@@ -1473,7 +1473,7 @@ def sheet5():
     fig, ax = plt.subplots(figsize=(13, 12))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(-250, 420); ax.set_ylim(-470, 270)
+    ax.set_xlim(-318, 498); ax.set_ylim(-470, 270)
 
     ax.text(85, 255, "INTERIOR PULL HANDLE — McMaster 1871A65, AS BOUGHT", ha="center",
             fontsize=12, fontweight="bold", color=C_OUT, **FONT)
@@ -1522,7 +1522,7 @@ def sheet5():
         f"2. Set 4× 95105A143 ¼\"-20 rivnuts in the jamb's interior RHS wall (drill 25/64in) at the handle's hole pattern BEFORE the {fmt_stock(SK)} skin goes on; drill the skin clear of each rivnut flange.",
         f"3. Screw the handle on with 4× ¼\"-20 × {fmt_in(HP_PULL_HANDLE_SCREW_L)} pan-head screws, McMaster 90272A540 (~9mm thread in each rivnut). The pull load goes tab → screws → rivnuts → the STEEL jamb, never the HDPE skin.",
         "4. Matte black keeps the interior optically dead (stray-light control for the pinhole).",
-    ], -235, -300, spacing=10, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=640, wrap=150,
+    ], -300, -300, spacing=10, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=780, wrap=172,
        border_color=C_DIM, font=FONT)
 
     title_block(ax, f"SHEET 5 OF {HP_SHEETS}", drawing_title="HINGED LIGHT-TRAP PANEL",

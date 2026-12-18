@@ -1513,7 +1513,7 @@ def sheet5():
         ax.plot([xb, xb], [ZB, ZE], color=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=4)
     tbs_drawing.pull_handle_1871a65(ax, lambda v, w: (bx + v, w), view="face")
     draw_dim_h(ax, bx - RHS / 2, bx + RHS / 2, ZB - 14, f"{fmt_stock(RHS)} jamb", offset=10, fs=6.0, font=FONT, above=False)
-    draw_dim_h(ax, bx - HP_PULL_HANDLE_FOOT_W / 2, bx + HP_PULL_HANDLE_FOOT_W / 2, L / 2 + 32, f"{fmt_mm(HP_PULL_HANDLE_FOOT_W)} tab (scaled)", offset=6, fs=6.0, font=FONT)
+    draw_dim_h(ax, bx - HP_PULL_HANDLE_FOOT_W / 2, bx + HP_PULL_HANDLE_FOOT_W / 2, L / 2 + 36, f"{fmt_mm(HP_PULL_HANDLE_FOOT_W)} tab (scaled)", offset=6, fs=6.0, font=FONT)
     _leader(ax, bx + 4, hz, bx + 60, hz - 40, "4× screw heads on\nthe two flat tabs —\ncentered on the jamb", color=C_OUT, fs=6.2, ha="left")
 
     draw_notes(ax, [
@@ -1522,7 +1522,7 @@ def sheet5():
         f"2. Set 4× 95105A143 ¼\"-20 rivnuts in the jamb's interior RHS wall (drill 25/64in) at the handle's hole pattern BEFORE the {fmt_stock(SK)} skin goes on; drill the skin clear of each rivnut flange.",
         f"3. Screw the handle on with 4× ¼\"-20 × {fmt_in(HP_PULL_HANDLE_SCREW_L)} pan-head screws, McMaster 90272A540 (~9mm thread in each rivnut). The pull load goes tab → screws → rivnuts → the STEEL jamb, never the HDPE skin.",
         "4. Matte black keeps the interior optically dead (stray-light control for the pinhole).",
-    ], -235, -300, spacing=10, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=600, wrap=150,
+    ], -235, -300, spacing=10, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=640, wrap=150,
        border_color=C_DIM, font=FONT)
 
     title_block(ax, f"SHEET 5 OF {HP_SHEETS}", drawing_title="HINGED LIGHT-TRAP PANEL",

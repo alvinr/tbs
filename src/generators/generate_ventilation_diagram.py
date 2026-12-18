@@ -38,10 +38,9 @@ C_VEST  = "#EEF5EE"   # vestibule interior
 TITLE_COL = "#0F2D5E"
 
 
-def ann(ax, text, xy, xytext, size=7.5):
-    """Leader-line annotation — thin wrapper around shared leader()."""
-    leader(ax, xy[0], xy[1], xytext[0], xytext[1], text,
-           fs=size, color=C_OUT, ha="center", va="center",
+def _leader(ax, x_tip, y_tip, x_txt, y_txt, label, *, fs=7.5):
+    """tbs_drawing.leader with this set's defaults: centered label, arrowhead, 0.9 line, drawn on top."""
+    leader(ax, x_tip, y_tip, x_txt, y_txt, label, fs=fs, color=C_OUT, ha="center", va="center",
            arrow_style="->", lw=0.9, zorder=10)
 
 
@@ -205,10 +204,8 @@ def draw_sheet1():
                 xytext=(pf_a_x0 + PF_T + 16.25, FA_Y),
                 arrowprops=dict(arrowstyle="-|>", color="#D32F2F", lw=1.2, alpha=0.6), zorder=6)
 
-    ann(ax, f"Cct A  |  Orion OD172SAP-12HB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · 5A / 16AWG / {FAN_DRAW_W:g}W / 230 CFM",
-        (FA_X, FA_Y - R_PF), (FA_X + 35, FA_Y - 55), size=7.5)
-    ann(ax, f"HIGH POSITION\n{fmt_mm(FAN_A_H)} AFF",
-        (FA_X, FA_Y - R_PF), (FA_X + 30, FA_Y - 25), size=7.5)
+    _leader(ax, FA_X, FA_Y - R_PF, FA_X + 35, FA_Y - 55, f"Cct A  |  Orion OD172SAP-12HB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · 5A / 16AWG / {FAN_DRAW_W:g}W / 230 CFM", fs=7.5)
+    _leader(ax, FA_X, FA_Y - R_PF, FA_X + 30, FA_Y - 25, f"HIGH POSITION\n{fmt_mm(FAN_A_H)} AFF", fs=7.5)
 
     # ── INTAKE FAN B (right end wall — cargo door panel, identical compact axial panel fan, low position)
     # Same fan, duct, and mounting as Fan A.
@@ -254,10 +251,8 @@ def draw_sheet1():
                 xytext=(pf_x0 - 1.25, FB_Y),
                 arrowprops=dict(arrowstyle="-|>", color=C_CL, lw=1.2, alpha=0.6), zorder=6)
 
-    ann(ax, f"Cct B  |  Orion OD172SAP-12HB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · 5A / 16AWG / {FAN_DRAW_W:g}W / 230 CFM\n275mm cone margin",
-        (FB_X, FB_Y + R_PF), (FB_X - 50, FB_Y + 55), size=7.5)
-    ann(ax, "LOW POSITION\n~600mm AFF",
-        (FB_X, FB_Y + R_PF), (FB_X - 30, FB_Y + 25), size=7.5)
+    _leader(ax, FB_X, FB_Y + R_PF, FB_X - 50, FB_Y + 55, f"Cct B  |  Orion OD172SAP-12HB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · 5A / 16AWG / {FAN_DRAW_W:g}W / 230 CFM\n275mm cone margin", fs=7.5)
+    _leader(ax, FB_X, FB_Y + R_PF, FB_X - 30, FB_Y + 25, "LOW POSITION\n~600mm AFF", fs=7.5)
 
     # ── EVAP COOLER (ground-placed outside, pinhole wall at X=EVAP_DUCT_X=1000mm) ──
     # Left wall = far end (X=5893), right wall = door end (X=0).
@@ -292,8 +287,7 @@ def draw_sheet1():
     # Airflow arrow: duct → into the container at the high penetration.
     ax.annotate("", xy=(EC_WALL_X - 15, ec_z), xytext=(EC_WALL_X, ec_z),
                 arrowprops=dict(arrowstyle="-|>", color=C_CL, lw=2.0), zorder=7)
-    ann(ax, f"Light-safe baffled intake\n(Ø200mm, HIGH — Z={fmt_mm(EVAP_DUCT_Z)})",
-        (EC_WALL_X, ec_z), (EC_WALL_X - 50, ec_z + 22.5))
+    _leader(ax, EC_WALL_X, ec_z, EC_WALL_X - 50, ec_z + 22.5, f"Light-safe baffled intake\n(Ø200mm, HIGH — Z={fmt_mm(EVAP_DUCT_Z)})")
 
     # ── Cross-ventilation airflow path ────────────────────────────────────────
     # Curved arrow from intake Fan B (right wall, low) diagonally to exhaust Fan A (left wall, high)
@@ -495,8 +489,7 @@ def draw_sheet2():
         for zi in range(int(z0), int(z1), 8):
             ax.plot([WALL_X, WALL_X + WALL_T], [zi, zi + 10],
                     color=C_OUT, lw=0.4, alpha=0.4, zorder=5)
-    ann(ax, "CONTAINER WALL\ncorrugated steel\n(wall thickness exaggerated)",
-        (WALL_X + WALL_T / 2, wz1 - 5), (WALL_X - 130, WZT + 5))
+    _leader(ax, WALL_X + WALL_T / 2, wz1 - 5, WALL_X - 130, WZT + 5, "CONTAINER WALL\ncorrugated steel\n(wall thickness exaggerated)")
     draw_dim_v(ax, WALL_X + WALL_T + 18, HB, HT, f"{fmt_dia(FAN_DIAM)}\nwall hole", fs=6.5, zorder=10, color=C_DIM)
 
     # ── Exterior louvre BOX FRAME (hat section, 3mm 5052 Al): back flange on the corrugation crests (#14 TEK at its
@@ -522,12 +515,9 @@ def draw_sheet2():
         sz = FCZ + sg * LOUVRE_STUD_PX / 2
         ax.add_patch(mpatches.Rectangle((GX, sz - LOUVRE_STUD_D / 2), LOUVRE_STUD_L, LOUVRE_STUD_D, fc="#606068", ec=C_OUT, lw=0.4, zorder=7))
         ax.add_patch(mpatches.Rectangle((GX + BT, sz - 5.6), 5.6, 11.2, fc="#404040", ec=C_OUT, lw=0.4, zorder=7))
-    ann(ax, "McMaster 5708N17 louvre (NEMA 3R, mesh filter)\non the box face",
-        (GX - LOUVRE_T - LOUVRE_HOOD / 2, FCZ + 90), (GX - 150, FCZ + 175))
-    ann(ax, f"6× 1/4in louvre studs → Ø7 holes in the face,\nnuts inside the box (stud ends {fmt_mm(BD - LOUVRE_STUD_L)} short of the wall)",
-        (GX + LOUVRE_STUD_L / 2, FCZ - LOUVRE_STUD_PX / 2), (GX - 150, FCZ - 200))
-    ann(ax, f"Louvre box frame: 3mm 5052 Al hat section, {fmt_mm(BD)} deep —\nback flange {fmt_mm(FAN_A_EXT_FRAME)} sq. on the crests, 4× #14 TEK,\nsealed over the valleys (blueprint: Sheet 4)",
-        (WALL_X - BT / 2, FCZ + HO - 8), (WALL_X - 150, FCZ + 250))
+    _leader(ax, GX - LOUVRE_T - LOUVRE_HOOD / 2, FCZ + 90, GX - 150, FCZ + 175, "McMaster 5708N17 louvre (NEMA 3R, mesh filter)\non the box face")
+    _leader(ax, GX + LOUVRE_STUD_L / 2, FCZ - LOUVRE_STUD_PX / 2, GX - 150, FCZ - 200, f"6× 1/4in louvre studs → Ø7 holes in the face,\nnuts inside the box (stud ends {fmt_mm(BD - LOUVRE_STUD_L)} short of the wall)")
+    _leader(ax, WALL_X - BT / 2, FCZ + HO - 8, WALL_X - 150, FCZ + 250, f"Louvre box frame: 3mm 5052 Al hat section, {fmt_mm(BD)} deep —\nback flange {fmt_mm(FAN_A_EXT_FRAME)} sq. on the crests, 4× #14 TEK,\nsealed over the valleys (blueprint: Sheet 4)")
 
     # ── Baffle duct housing — the top & bottom walls TURN OUT 90° at the fan end to form the duct flange ──
     draw_rect(ax, DX, DZ, DD, DH, fc="#F5F5F5", lw=2.0, zorder=3)
@@ -546,8 +536,7 @@ def draw_sheet2():
         lip_z = zc - FL_T if zc == HB else zc               # lip sits just OUTSIDE the airflow hole
         draw_rect(ax, WALL_X, lip_z, DX + FL_T - WALL_X, FL_T, fc=C_ALUM, lw=1.2, zorder=6)   # wrap lip: over the wall at the hole edge
         tek_screw(ax, DX + FL_T - 10, tz, 20, d=5, head=1)                                    # TEK self-drills into the wall face (clears the duct walls)
-    ann(ax, "Wall mounting BRACKET (L-angle) — wraps\naround the hole edge; TEK self-drilling screws\ninto the wall (NO through-bolt)",
-        (DX + FL_T, wz0 + FL_OH * 0.45), (DX + 55, wz0 - 55))
+    _leader(ax, DX + FL_T, wz0 + FL_OH * 0.45, DX + 55, wz0 - 55, "Wall mounting BRACKET (L-angle) — wraps\naround the hole edge; TEK self-drilling screws\ninto the wall (NO through-bolt)")
 
     # ── Baffles ───────────────────────────────────────────────────────────────
     AIR_GAP = 75                            # airflow gap left by each baffle (S-path)
@@ -561,12 +550,8 @@ def draw_sheet2():
     B2_Z = DZ + SK
     draw_rect(ax, B2_X, B2_Z, BF_T, B2_H, fc=C_OUT, lw=0.5, zorder=5)
 
-    ann(ax, "Baffle 1 (full height,\nwelded top+bottom)\n75mm AIRFLOW gap\nnear side",
-        (B1_X + BF_T / 2, B1_Z + B1_H * 0.6),
-        (B1_X - 50, B1_Z + B1_H * 0.6 + 20))
-    ann(ax, "Baffle 2 (full height,\nwelded top+bottom)\n75mm AIRFLOW gap\nfar side",
-        (B2_X + BF_T / 2, B2_Z + B2_H * 0.4),
-        (B2_X + 50, B2_Z + B2_H * 0.4 - 30))
+    _leader(ax, B1_X + BF_T / 2, B1_Z + B1_H * 0.6, B1_X - 50, B1_Z + B1_H * 0.6 + 20, "Baffle 1 (full height,\nwelded top+bottom)\n75mm AIRFLOW gap\nnear side")
+    _leader(ax, B2_X + BF_T / 2, B2_Z + B2_H * 0.4, B2_X + 50, B2_Z + B2_H * 0.4 - 30, "Baffle 2 (full height,\nwelded top+bottom)\n75mm AIRFLOW gap\nfar side")
     ax.text(DX + DD / 2, DZ + SK + int_h * 0.5,
             "FLAT BLACK\nPOWDER COAT\nALL INTERIOR FACES",
             ha="center", va="center", fontsize=7.0, color="#808080",
@@ -586,10 +571,8 @@ def draw_sheet2():
     for sz in (FCZ - FAN_HOLE_SP / 2, FCZ + FAN_HOLE_SP / 2):   # fan → plate: M4 through the fan's 3mm front flange, into M4 taps
         draw_bolt(ax, FB - (FL_T - FAN_FLANGE_T) / 2, sz, FL_T + FAN_FLANGE_T, d=4, vertical=False, head=1, end="tapped", zb=9)
         draw_rect(ax, FB, sz - 5, FAN_FLANGE_T, 10, fc="#9AA4B0", lw=0.6, zorder=8)                                   # fan flange ear
-    ann(ax, "Duct walls TURN OUT 90° into the duct flange; the 5mm fan\nADAPTER plate butts it — 4× M5 + nut through both · same both fans",
-        (FX + FL_T / 2, DZ + DH + FL_OH / 2), (FX + 30, wz1 + 20))
-    ann(ax, f"Fan → adapter plate: 4× M4 through the fan's 3mm front-flange\nØ4.3 holes ({FAN_HOLE_SP}×{fmt_mm(FAN_HOLE_SP_V)}) into M4 taps in the plate",
-        (FB + FAN_FLANGE_T, FCZ - FAN_HOLE_SP / 2), (FB + 300, DZ - 25))
+    _leader(ax, FX + FL_T / 2, DZ + DH + FL_OH / 2, FX + 30, wz1 + 20, "Duct walls TURN OUT 90° into the duct flange; the 5mm fan\nADAPTER plate butts it — 4× M5 + nut through both · same both fans")
+    _leader(ax, FB + FAN_FLANGE_T, FCZ - FAN_HOLE_SP / 2, FB + 300, DZ - 25, f"Fan → adapter plate: 4× M4 through the fan's 3mm front-flange\nØ4.3 holes ({FAN_HOLE_SP}×{fmt_mm(FAN_HOLE_SP_V)}) into M4 taps in the plate")
 
     # ── Panel fan body ────────────────────────────────────────────────────────
     draw_rect(ax, FB, FCZ - FAN_FRAME_W / 2, PF_BD, FAN_FRAME_W,
@@ -765,8 +748,7 @@ def draw_sheet3():
     cut0, cut1 = FCZ - CW / 2, FCZ + CW / 2
     draw_rect(ax, PLY_X0, pz0, PLY_T, cut0 - pz0, fc=C_WOOD, lw=1.3, zorder=5)      # below the opening
     draw_rect(ax, PLY_X0, cut1, PLY_T, pz1 - cut1, fc=C_WOOD, lw=1.3, zorder=5)     # above the opening
-    ann(ax, f"{fmt_mm(PLY_T)} exterior PLYWOOD band, bare — edges sealed + painted\n(Fan-B mount — hingepanel Sheet 11)",
-        (PLY_X0 + PLY_T / 2, pz1 - 5), (PLY_X0 + 90, pz1 + 22))
+    _leader(ax, PLY_X0 + PLY_T / 2, pz1 - 5, PLY_X0 + 90, pz1 + 22, f"{fmt_mm(PLY_T)} exterior PLYWOOD band, bare — edges sealed + painted\n(Fan-B mount — hingepanel Sheet 11)")
     draw_dim_v(ax, GX - AT - LOUVRE_T - LOUVRE_HOOD - 12, cut0, cut1, f"{fmt_mm(CW)} louvre opening", fs=6.5, zorder=10, color=C_DIM, right=False)
 
     # ── Louvre (McMaster 5708N17) on a 3mm 5052 adapter plate on the ply exterior face ──
@@ -789,31 +771,25 @@ def draw_sheet3():
             ax.plot([GX, GX + LOUVRE_NUT_H], [sz + f * LOUVRE_NUT_AF] * 2, color=C_OUT, lw=0.5, zorder=11)
     for sz in (FCZ - FAN_B_ADAPT_SCR_Y, FCZ + FAN_B_ADAPT_SCR_Y):    # adapter → ply: #10 wood screws (beyond the cut, at ±Z)
         draw_bolt(ax, ax0 + FAN_B_ADAPT_SCR_L / 2, sz, FAN_B_ADAPT_SCR_L, d=4.8, vertical=False, head=-1, end="point", zb=6)
-    ann(ax, f"McMaster 5708N17 louvre ({fmt_num(LOUVRE_W)}×{fmt_mm(LOUVRE_H)}, mesh filter behind the hoods)\n"
-            f"bolted on the bench to a {fmt_mm(AT)} 5052 ADAPTER PLATE {FAN_B_ADAPT_W}×{fmt_mm(FAN_B_ADAPT_H)}",
-        (lx0 - LOUVRE_HOOD, FCZ + 80), (lx0 - 250, FCZ + 120))
-    ann(ax, f"LOUVRE STUD — 6× 1/4in, fixed in the louvre flange, cut to {fmt_mm(LOUVRE_STUD_TRIM)};\n"
-            f"passes through the adapter plate (mid pair shown)",
-        (GX + LOUVRE_NUT_H + 3, FCZ + LOUVRE_STUD_PX / 2), (lx0 - 250, pz1 + 15))
-    ann(ax, f"1/4-20 HEX NUT tightened on the plate's ply side, sunk in a\n"
-            f"{fmt_dia(FAN_B_POCKET_D)} × {fmt_mm(FAN_B_POCKET_DEPTH)} POCKET drilled in the band — so the plate lies flat on the ply",
-        (GX + LOUVRE_NUT_H / 2, FCZ - LOUVRE_STUD_PX / 2 - LOUVRE_NUT_AF / 2), (lx0 - 250, FCZ - FAN_B_ADAPT_SCR_Y + 15))
-    ann(ax, f"4× #10 × {fmt_in(FAN_B_ADAPT_SCR_L)} 304 SS wood screw, plate corners → ply\n(beyond the cut) — louvre removable from outside",
-        (ax0, FCZ - FAN_B_ADAPT_SCR_Y), (lx0 - 260, FCZ - FAN_B_ADAPT_SCR_Y - 40))
+    _leader(ax, lx0 - LOUVRE_HOOD, FCZ + 80, lx0 - 250, FCZ + 120, f"McMaster 5708N17 louvre ({fmt_num(LOUVRE_W)}×{fmt_mm(LOUVRE_H)}, mesh filter behind the hoods)\n"
+            f"bolted on the bench to a {fmt_mm(AT)} 5052 ADAPTER PLATE {FAN_B_ADAPT_W}×{fmt_mm(FAN_B_ADAPT_H)}")
+    _leader(ax, GX + LOUVRE_NUT_H + 3, FCZ + LOUVRE_STUD_PX / 2, lx0 - 250, pz1 + 15, f"LOUVRE STUD — 6× 1/4in, fixed in the louvre flange, cut to {fmt_mm(LOUVRE_STUD_TRIM)};\n"
+            f"passes through the adapter plate (mid pair shown)")
+    _leader(ax, GX + LOUVRE_NUT_H / 2, FCZ - LOUVRE_STUD_PX / 2 - LOUVRE_NUT_AF / 2, lx0 - 250, FCZ - FAN_B_ADAPT_SCR_Y + 15, f"1/4-20 HEX NUT tightened on the plate's ply side, sunk in a\n"
+            f"{fmt_dia(FAN_B_POCKET_D)} × {fmt_mm(FAN_B_POCKET_DEPTH)} POCKET drilled in the band — so the plate lies flat on the ply")
+    _leader(ax, ax0, FCZ - FAN_B_ADAPT_SCR_Y, lx0 - 260, FCZ - FAN_B_ADAPT_SCR_Y - 40, f"4× #10 × {fmt_in(FAN_B_ADAPT_SCR_L)} 304 SS wood screw, plate corners → ply\n(beyond the cut) — louvre removable from outside")
     draw_dim_h(ax, GX, dx(FAN_B_POCKET_DEPTH), pz0 - 8, f"{fmt_mm(FAN_B_POCKET_DEPTH)} pocket", fs=6.5, zorder=10, color=C_DIM, above=False)
 
     # ── Duct MOUNTING FLANGE on the ply interior face; 2× M8 from the interior through the flange into captive
     #    TEE-NUTS in the ply, at the flange TOP + BOTTOM (above + below this cut — hidden) ──
     for z0, z1 in [(wz0, FCZ - FAN_DIAM / 2), (FCZ + FAN_DIAM / 2, wz1)]:
         draw_rect(ax, MFX, z0, FL_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
-    ann(ax, "duct MOUNTING FLANGE\n(on the ply interior face)",
-        (MFX + FL_T / 2, wz0 + 4), (MFX + 70, wz0 - 45))
+    _leader(ax, MFX + FL_T / 2, wz0 + 4, MFX + 70, wz0 - 45, "duct MOUNTING FLANGE\n(on the ply interior face)")
     hid = dict(fill=False, ec=C_OUT, lw=0.8, ls=(0, (3, 2)), zorder=8)          # hidden: above/below the cut
     ax.add_patch(mpatches.Rectangle((PLY_X0, FCZ - 4), MFX + FL_T - PLY_X0, 8, **hid))         # M8 shank
     ax.add_patch(mpatches.Rectangle((MFX + FL_T, FCZ - 6.6), 5.4, 13.2, **hid))                # hex head
     ax.add_patch(mpatches.Rectangle((PLY_X0, FCZ - 11), 1.5, 22, **hid))                       # tee-nut flange
-    ann(ax, f"2× M8 from the interior → captive TEE-NUT in the ply, at the flange\ntop + bottom (±{fmt_mm(DH // 2 + FL_OH // 2)}, above/below this cut — hidden)",
-        (MFX + FL_T, FCZ + 4), (MFX + 150, wz1 + 30))
+    _leader(ax, MFX + FL_T, FCZ + 4, MFX + 150, wz1 + 30, f"2× M8 from the interior → captive TEE-NUT in the ply, at the flange\ntop + bottom (±{fmt_mm(DH // 2 + FL_OH // 2)}, above/below this cut — hidden)")
 
     # ── Baffle duct (interior of the ply) — light-trap, same as Fan A ──
     draw_rect(ax, DX, DZ, DD, DH, fc="#F5F5F5", lw=2.0, zorder=3)
@@ -850,8 +826,7 @@ def draw_sheet3():
             xb = fanx0 + PF_BD * bxo
             ax.plot([xb - 5, xb + 5], [FCZ + sgn * hub_d / 2, FCZ + sgn * (PF_R - 6)],
                     color=C_DIM, lw=1.3, alpha=0.55, zorder=7)
-    ann(ax, f"{FAN_FRAME_W}×{fmt_mm(FAN_FRAME_H)} AXIAL FAN (Orion OD172SAP-12HB) — Fan B (intake)\nINSIDE, on the adapter plate at the duct mouth (4× M4 into taps) · SAME joint as Fan A · Cct B · {FAN_DRAW_W:g}W",
-        (fanx0 + PF_BD / 2, FCZ + FAN_FRAME_W / 2 + 4), (fanx0 + PF_BD / 2 + 20, FCZ + FAN_FRAME_W / 2 + 120))
+    _leader(ax, fanx0 + PF_BD / 2, FCZ + FAN_FRAME_W / 2 + 4, fanx0 + PF_BD / 2 + 20, FCZ + FAN_FRAME_W / 2 + 120, f"{FAN_FRAME_W}×{fmt_mm(FAN_FRAME_H)} AXIAL FAN (Orion OD172SAP-12HB) — Fan B (intake)\nINSIDE, on the adapter plate at the duct mouth (4× M4 into taps) · SAME joint as Fan A · Cct B · {FAN_DRAW_W:g}W")
 
     # ── Airflow (intake): outside → louvre → band opening → baffle S-path → fan → into container ──
     pc = C_CL

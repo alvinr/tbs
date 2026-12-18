@@ -2541,8 +2541,8 @@ def sheet14():
     ax.text(*d(SX + HP_STILE_W + 25, 0), "pivot line", fontsize=6, color=C_CL, va="center", **FONT)
     for wy, sgn in ((-HP_STILE_W, 1), (0, -1)):                                                         # fillet welds bracket→stile
         ax.add_patch(Polygon([d(SX, wy), d(SX, wy + sgn * 4), d(SX - 4, wy)], closed=True, fc=C_OUT, ec="none", zorder=7))
-    _leader(ax, *d(-RH * 0.7, RH * 0.7), ox + 10, oy + 78 * s, f"moving hub tube {fmt_dia(PIVOT_HUB_OD)}\n(welded to the bracket's\nsaddle-cut end)", color=C_OUT, fs=6.5)
-    _leader(ax, *d(0, -RP * 0.5), ox - 120, oy - 75 * s, f"FIXED post {fmt_in(PIVOT_POST_OD)} ({fmt_dia(PIVOT_POST_OD)})", color=C_OUT, fs=6.5)
+    _leader(ax, *d(-RH * 0.7, RH * 0.7), ox - 50, oy + 78 * s, f"moving hub tube {fmt_dia(PIVOT_HUB_OD)}\n(welded to the bracket's\nsaddle-cut end)", color=C_OUT, fs=6.5)
+    _leader(ax, *d(0, -RP * 0.5), ox - 75, oy - 75 * s, f"FIXED post {fmt_in(PIVOT_POST_OD)} ({fmt_dia(PIVOT_POST_OD)})", color=C_OUT, fs=6.5)
     _leader(ax, *d(SX + HP_STILE_W / 2, -HP_STILE_W), ox + 150 * s, oy - 80 * s, "LEAF PIVOT-EDGE STILE\n(2×2 RHS)", color=C_OUT, font=FONT_B, fs=6.5)
     draw_dim_h(ax, d(RH, 0)[0], d(SX, 0)[0], oy + 18 * s, f"{fmt_mm(HP_HINGE_BRKT_L)} on the pivot line", offset=24, fs=5.8, font=FONT)
     draw_dim_h(ax, d(0, 0)[0], d(SX, 0)[0], oy + 36 * s, f"{fmt_mm(SX)}", offset=24, fs=5.8, font=FONT)

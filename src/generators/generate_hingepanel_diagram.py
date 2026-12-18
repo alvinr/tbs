@@ -2801,9 +2801,9 @@ def sheet16():
     for y0, y1 in [(HP_STILE_YD0, sL), (sR, STUB)]:                                 # leaf lip cleats (swing with the leaf)
         ax.plot([y0, y1], [ez + ATOP - APRON_LIP_DROP / 2, ez + ATOP - APRON_LIP_DROP / 2], color=C_CLEAT, lw=5, solid_capstyle="butt", zorder=6)
     ax.plot([0, HP_FIXED_BOX_YD1], [ez + ATOP - APRON_LIP_DROP / 2] * 2, color=C_FIXP, lw=5, solid_capstyle="butt", zorder=6)   # fixed cleat under the fixed left box
-    _leader(ax, HP_FIXED_BOX_YD1 / 2, ez + ATOP - APRON_LIP_DROP / 2, HP_FIXED_BOX_YD1 / 2, ez + ATOP + 110,
+    _leader(ax, HP_FIXED_BOX_YD1 / 2, ez + ATOP - APRON_LIP_DROP / 2, HP_FIXED_BOX_YD1 / 2 + 70, ez + ATOP + 110,
            f"FIXED lip cleat under the fixed left box\n(Yd0–{fmt_num(HP_FIXED_BOX_YD1)}; the leaf cleat starts at the stile)", color="#5A3F10", font=FONT_B, fs=6)
-    _leader(ax, sL * 0.5, ez + ATOP - APRON_LIP_DROP / 2, sL * 0.5, ez + ATOP + 58,
+    _leader(ax, sL * 0.5, ez + ATOP - APRON_LIP_DROP / 2, sL * 0.5 + 90, ez + ATOP + 58,
            "LIP cleat B1 — under the leaf, screwed UP into\nits bottom beam; strip top butts it (Detail E)", color="#3C6A96", font=FONT_B, fs=6)
     # BOTTOM draw latches (INTERIOR face) — one at each strip END, strip↔base joint (solid; this view IS the interior)
     for ly in LAT_YS:
@@ -2825,7 +2825,7 @@ def sheet16():
     draw_dim_h(ax, STUB, PIVOT_YD, ez - 45, f"{fmt_mm(PIVOT_YD - STUB)} pivot leaf", offset=-12, fs=5.6, font=FONT)
 
     # ══ SECTION A (X–Z) — corner apron: full stack + removal (bottom-left) ══
-    a0 = 272
+    a0 = 580
     RX = a0 + 86                 # right label column (interior-side features)
     LX = a0 - 86                 # left label column (exterior-side features)
     def aA(x, z): return (a0 + x, z)
@@ -2887,7 +2887,7 @@ def sheet16():
     draw_dim_v(ax, a0 + 32, BASE_TOP, ATOP, f"{fmt_mm(SH)}", offset=10, fs=6, font=FONT)
 
     # ══ DETAIL D (bottom-right, enlarged 7:1) — base↔strip 45° chamfer joint ══
-    d0, dbz, SD = 1430, -382, 7.0
+    d0, dbz, SD = 1930, -382, 7.0
     def dD(x, z): return (d0 + x * SD, dbz + z * SD)
     T, xc = APRON_STRIP_T, 16
     ax.text(d0 + 17 * SD, -98, "DETAIL D — base↔strip chamfer", ha="center", fontsize=9.5, fontweight="bold", color=C_OUT, **FONT)
@@ -2907,7 +2907,7 @@ def sheet16():
     draw_dim_v(ax, d0 - 26, dbz, dbz + T * SD, fmt_mm(T), offset=10, fs=6, font=FONT)
 
     # ══ DETAIL E (bottom-left, enlarged ~3:1) — LIP cleat B1 under the leaf (matches the 3D) ══
-    e0, ebz, SE = 300, -357, 3.2
+    e0, ebz, SE = 600, -357, 3.2
     def eE(x, z): return (e0 + x * SE, ebz + z * SE)
     LT_ = APRON_STRIP_T                                                                                # pull-out strip thickness
     LPT = APRON_STRIP_T                                                                                # lip cleat thickness
@@ -2939,7 +2939,7 @@ def sheet16():
     draw_dim_h(ax, *[eE(x, 0)[0] for x in (XL0, -LPT)], ebz - DRP * SE - 20, fmt_mm(AX0 - LPT), offset=-8, fs=5.6, font=FONT)
 
     # ══ DETAIL F (top-right) — EXTERIOR SPAN LATCH bridging the lip batten B1 + the strip batten B2 ══
-    f0 = 1360
+    f0 = 1860
     ax.text(f0 + 90, 408, "DETAIL F — exterior span latch (B1↔B2)", ha="center", fontsize=8.5, fontweight="bold", color=C_OUT, **FONT)
     ax.text(f0 + 90, 392, "1590A13 draw latch bridges the leaf lip batten B1 + the strip batten B2 on the DOOR side · draws the strip UP · clears the darkroom film beam", ha="center", fontsize=4.7, color=C_DIM, **FONT)
     # --- SECTION (ext LEFT → int RIGHT): strip + leaf (right); their coplanar exterior battens B1/B2 (left); span latch (far left) ---

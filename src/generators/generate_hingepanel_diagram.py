@@ -3059,26 +3059,26 @@ def sheet17():
     ax.text(stx - 2, _dz(LT_STAY_Z[1]) + _bh / 2 + 16, f"from the free-edge stile face (Yd{fmt_num(HP_STILE_YD0)}) — same on both beams",
             fontsize=5.0, color=C_DIM, ha="left", va="bottom", **FONT)
 
-    # ═══ DETAIL C — NEAR-WALL ANCHOR LOCATIONS (near wall, interior elevation · X from the door-end frame) ═══
-    cx0, cz0, kx, kz = 292, -70, 0.07, 0.027          # X0 / floor → sheet units (schematic: X and Z at different scales)
-    def _cx(x): return cx0 + x * kx
+    # ═══ DETAIL C — NEAR-WALL ANCHOR LOCATIONS (near wall seen from INSIDE: facing −Yd, so +X runs to the LEFT) ═══
+    xr = EP_X + EP_COL_W + 30                          # drawn wall length (X0 → just past the EP column)
+    cx0, cz0, kx, kz = 292, -70, 0.07, 0.027           # sheet units (schematic: X and Z at different scales)
+    def _cx(x): return cx0 + (xr - x) * kx           # mirrored: X0 at the RIGHT
     def _cz(z): return cz0 + z * kz
-    ax.text(_cx(1100), _cz(C_HGT) + 12, "DETAIL C — NEAR-WALL ANCHOR LOCATIONS", ha="center", fontsize=7.2, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(_cx(1100), _cz(C_HGT) + 5, "near wall, interior elevation · X from the door-end frame (X0) · schematic", ha="center", fontsize=5.2, color=C_DIM, **FONT)
-    xr = EP_X + EP_COL_W + 30
-    ax.plot([_cx(0), _cx(xr)], [_cz(0)] * 2, color=C_OUT, lw=1.2, zorder=3)
-    ax.plot([_cx(0), _cx(xr)], [_cz(C_HGT)] * 2, color=C_OUT, lw=0.8, zorder=3)
+    ax.text(_cx(xr / 2), _cz(C_HGT) + 12, "DETAIL C — NEAR-WALL ANCHOR LOCATIONS", ha="center", fontsize=7.2, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(_cx(xr / 2), _cz(C_HGT) + 5, "near wall seen from INSIDE the darkroom · X from the door-end frame (X0) · schematic", ha="center", fontsize=5.2, color=C_DIM, **FONT)
+    ax.plot([_cx(xr), _cx(0)], [_cz(0)] * 2, color=C_OUT, lw=1.2, zorder=3)
+    ax.plot([_cx(xr), _cx(0)], [_cz(C_HGT)] * 2, color=C_OUT, lw=0.8, zorder=3)
     ax.plot([_cx(0)] * 2, [_cz(0), _cz(C_HGT)], color=C_OUT, lw=1.6, zorder=3)
-    ax.text(_cx(0) - 2, _cz(C_HGT / 2), "door-end\nframe X0", ha="right", va="center", fontsize=5.0, color=C_DIM, **FONT)
-    ax.add_patch(Rectangle((_cx(EP_X - EP_PLY_MARGIN), _cz(0)), (EP_COL_W + 2 * EP_PLY_MARGIN) * kx, C_HGT * kz, fc="#E6E6E6", ec=C_DIM,
+    ax.text(_cx(0) + 2, _cz(C_HGT / 2), "door-end\nframe X0", ha="left", va="center", fontsize=5.0, color=C_DIM, **FONT)
+    ax.add_patch(Rectangle((_cx(EP_X + EP_COL_W + EP_PLY_MARGIN), _cz(0)), (EP_COL_W + 2 * EP_PLY_MARGIN) * kx, C_HGT * kz, fc="#E6E6E6", ec=C_DIM,
                            lw=0.6, ls=(0, (3, 2)), zorder=2))
     ax.text(_cx(EP_X + EP_COL_W / 2), _cz(C_HGT / 2), "EP\nbackboard", ha="center", va="center", fontsize=5.0, color=C_DIM, **FONT)
     hp = LT_STAY_PLATE_HW
     for k, z in enumerate(LT_STAY_ANCHOR_Z):
-        ax.add_patch(Rectangle((_cx(LT_STAY_ANCHOR_X - hp), _cz(z) - 3), 2 * hp * kx, 6, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=5))
-        draw_dim_v(ax, _cx(LT_STAY_ANCHOR_X - hp) - 8 - 14 * (1 - k), _cz(0), _cz(z), f"{fmt_mm(z)}", fs=5.2, offset=5, right=False, perpendicular=(k == 0))
-    draw_dim_h(ax, _cx(0), _cx(LT_STAY_ANCHOR_X), _cz(0) - 14, f"X{LT_STAY_ANCHOR_X} plate CL", fs=5.4, offset=5, above=False, font=FONT)
-    draw_dim_h(ax, _cx(LT_STAY_ANCHOR_X + hp), _cx(EP_X - EP_PLY_MARGIN), _cz(C_HGT * 0.72), f"{fmt_mm(LT_STAY_EP_CLR)} clear", fs=5.0, offset=4, font=FONT, lbl_bg=True)
+        ax.add_patch(Rectangle((_cx(LT_STAY_ANCHOR_X + hp), _cz(z) - 3), 2 * hp * kx, 6, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=5))
+        draw_dim_v(ax, _cx(LT_STAY_ANCHOR_X - hp) + 8 + 14 * (1 - k), _cz(0), _cz(z), f"{fmt_mm(z)}", fs=5.2, offset=5, right=True, perpendicular=(k == 0))
+    draw_dim_h(ax, _cx(LT_STAY_ANCHOR_X), _cx(0), _cz(0) - 14, f"X{LT_STAY_ANCHOR_X} plate CL", fs=5.4, offset=5, above=False, font=FONT)
+    draw_dim_h(ax, _cx(EP_X - EP_PLY_MARGIN), _cx(LT_STAY_ANCHOR_X + hp), _cz(C_HGT * 0.72), f"{fmt_mm(LT_STAY_EP_CLR)} clear", fs=5.0, offset=4, font=FONT, lbl_bg=True)
 
     draw_notes(ax, [
         "TRANSPORT LOCK — SPEC:",

@@ -159,13 +159,13 @@ def sheet1():
                 ls=(0, (6, 3)), zorder=4, alpha=0.8)
     # Zone labels (positioned between step lines and panel edges)
     ax.text(STEP_YD_L / 2, ZT - 120,
-            "40mm CORNER ZONE", color="#C04010", fontsize=6,
+            f"CORNER ZONE — swinging {fmt_stock(HP_CORNER_ENV_T)}\n+ fixed box {fmt_mm(PANEL_CORNER_T)}", color="#C04010", fontsize=6,
             ha="center", va="top", fontweight="bold", **FONT, zorder=15, alpha=0.7)
     ax.text(STEP_YD_L + 330, ZT - 470,
-            "120mm CENTER ZONE\n(DRUM HOUSING)", color="#C04010", fontsize=6,
+            f"{fmt_mm(PANEL_CENTER_T)} CENTER ZONE\n(DRUM HOUSING)", color="#C04010", fontsize=6,
             ha="center", va="top", fontweight="bold", **FONT, zorder=15, alpha=0.7)
     ax.text((STEP_YD_R + PW) / 2, ZT - 120,
-            "40mm CORNER ZONE", color="#C04010", fontsize=6,
+            f"CORNER ZONE — swinging\n{fmt_stock(HP_CORNER_ENV_T)}", color="#C04010", fontsize=6,
             ha="center", va="top", fontweight="bold", **FONT, zorder=15, alpha=0.7)
     # Step dimension
     draw_dim_h(ax, STEP_YD_L, STEP_YD_R, -210,
@@ -764,7 +764,7 @@ def sheet2():
     # revolve bearing — CENTERED on the drum axis (the bore label is offset below it instead)
     ax.add_patch(Circle((D_CX, D_CY), LT_BRG_OD / 2, fc="#5A5AA0", ec=C_OUT, lw=1.3, zorder=12))
     _leader(ax, _CGR - 40, D_CY - cb_t / 2, D_XR + 350, D_CY - 150,
-           f"DRUM CAGE CROSS-BEAM (top +\nbottom) carrying the central\n{fmt_dia(LT_TOPRING_OD)}/{fmt_dia(LT_BRG_OD)} revolve bearing", color=C_STEEL, fs=6)
+           f"DRUM CAGE CROSS-BEAM (top +\nbottom) carrying the central\nSKF 6215 bearing ({fmt_dia(LT_BRG_OD)} OD) in its\n{fmt_dia(LT_TOPRING_OD)} ring", color=C_STEEL, fs=6)
     # daylight ray at ENTER: enters bore from exterior, blocked at interior by drum
     ax.annotate("", xy=(D_CX, D_CY + LT_DRUM_OR * 0.9), xytext=(D_CX, D_YB - 70),
                 arrowprops=dict(arrowstyle="-|>", color="#D08000", lw=1.8), zorder=12)
@@ -1665,13 +1665,13 @@ def sheet6():
     # ── materials / fabrication notes ────────────────────────────────────────
     notes = [
         "HDPE SURROUND — FABRICATION NOTES",
-        f"• Material: {fmt_in(PANEL_SKIN_T)} black UV-HDPE sheet — US Plastics 46684; interior face flat-black.",
-        "• 6 pieces: 2 center-zone face skins · 2 bay Yd side walls · upper + lower floor/roof caps.",
-        "• Bay = 4-wall corner-welded box (extrusion-welded seams); caps close the top + bottom.",
-        f"• Side walls + caps stop at the panel plane ({fmt_mm(BAY_D)} deep): each side wall's back edge butts its center-zone jamb (SHEET 8) with a DP8010 bead.",
-        f"• Rivet each wall/skin lap to the drum CAGE posts/rails (welded into the panel frame) — FRONT + SIDE faces — with 1/8\" 18-8 SS blind rivets @ {fmt_mm(RIV_P)} (drill {fmt_dia(LT_RIVET_HOLE)}). Cage/rivet lap detail → SHEET 7.",
-        "• Caps are PLAIN plates (no cut-out): they sit on the OUTSIDE of the top/bottom frame beams and blind-rivet to them; the housing outer skin's top/bottom edge butts the cap underside + a caulk bead seals it (Detail A, SHEET 7). No extrusion-weld, no neoprene.",
-        "• Personnel opening trimmed to the housing at assembly — align to SHEET 2 (plan).",
+        f"1. Material: {fmt_in(PANEL_SKIN_T)} black UV-HDPE sheet — US Plastics 46684; interior face flat-black.",
+        "2. 6 pieces: 2 center-zone face skins · 2 bay Yd side walls · upper + lower floor/roof caps.",
+        "3. Bay = 4-wall corner-welded box (extrusion-welded seams); caps close the top + bottom.",
+        f"4. Side walls + caps stop at the panel plane ({fmt_mm(BAY_D)} deep): each side wall's back edge butts its center-zone jamb (SHEET 8) with a DP8010 bead.",
+        f"5. Rivet each wall/skin lap to the drum CAGE posts/rails (welded into the panel frame) — FRONT + SIDE faces — with 1/8\" 18-8 SS blind rivets @ {fmt_mm(RIV_P)} (drill {fmt_dia(LT_RIVET_HOLE)}). Cage/rivet lap detail → SHEET 7.",
+        "6. Caps are PLAIN plates (no cut-out): they sit on the OUTSIDE of the top/bottom frame beams and blind-rivet to them; the housing outer skin's top/bottom edge butts the cap underside + a caulk bead seals it (Detail A, SHEET 7). The caps are riveted, not extrusion-welded; no neoprene.",
+        "7. Personnel opening trimmed to the housing at assembly — align to SHEET 2 (plan).",
     ]
     draw_notes(ax, notes, xW1, yB + BAY_D, spacing=34, fs=6.5, title_fs=7.0,
                color=C_OUT, title_color=C_OUT, width=2400, wrap=110,
@@ -1838,7 +1838,7 @@ def sheet7():
     ax.add_patch(Rectangle((hx, _skin_b), hw, capz - _skin_b, fc=C_PLASTIC, ec=C_OUT, lw=1.4, zorder=5))
     _bk = [(hx - 3, _skin_b + 4), (hx + hw * 0.30, _skin_b - 3), (hx + hw * 0.62, _skin_b + 4), (hx + hw + 3, _skin_b - 2)]
     ax.plot([p[0] for p in _bk], [p[1] for p in _bk], color=C_OUT, lw=1.2, zorder=6)   # break (skin continues below)
-    _leader(ax, hx, 62, 16, 96, f"{fmt_dia(DRUM_D)} housing OUTER SKIN {fmt_mm(T_HOUS)}\nextends to the beam outer face (Sheet 2/9)\n— top/bottom edge BUTTS the cap", color=C_OUT)
+    _leader(ax, hx, 62, 16, 96, f"{fmt_dia(DRUM_D)} housing OUTER SKIN {fmt_in(T_HOUS)} HDPE\nextends to the beam outer face (Sheet 2/9)\n— top/bottom edge BUTTS the cap", color=C_OUT)
     _leader(ax, hx - 3, _skin_b + 2, 2, 52, "housing skin is SECURED lower down —\nlapped + riveted to the drum cage\n(SEE DETAIL B · plan Sheet 2)", color=C_OUT, font=FONT_B, fs=6)
     # caulk FILLET (triangle) in each re-entrant corner where the housing skin meets the cap underside
     # — a sealant fillet, like Detail B's bead (not a rectangular cap).
@@ -2676,7 +2676,7 @@ def sheet14():
     draw_dim_v(ax, d(SX + HP_STILE_W, 0)[0] + 40, d(0, -HP_STILE_W)[1], oy, f"{fmt_mm(HP_STILE_W)} bracket\n= stile", fs=5.8, font=FONT, right=True)
 
     draw_notes(ax, [
-        "NOTES",
+        "NOTES:",
         "Each bracket is a solid steel block the stile's width, on the near-wall side of the pivot line; its hub end "
         "is saddle-cut to the tube and FILLET-WELDED to it, its other end to the leaf's PIVOT-EDGE STILE — so the hub "
         "+ leaf frame + drum cage swing as ONE weldment about the fixed post. No bolts pass through the closed stile; "

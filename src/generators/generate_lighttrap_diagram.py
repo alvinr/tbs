@@ -386,7 +386,7 @@ def draw_sheet1():
     ax.text(px + pr + 30, pz, "INT", ha="left", va="center", fontsize=6.5,
             color="#407040", **FONT, zorder=15)
     ax.text(px, pz - pr - 60,
-            f"PLAN (schematic) — two {LT_OPENING_DEG}° openings\n180° apart · detail Sheets 2 & 6",
+            f"PLAN (schematic) — two {LT_OPENING_DEG}° openings\n180° apart · detail Sheets 2 & 3",
             ha="center", va="top", fontsize=6.5, color=C_DIM, **FONT, zorder=15)
 
     title_block(ax, f"SHEET 1 OF {LT_SHEETS}", drawing_title="REVOLVING LIGHT-TRAP",
@@ -815,7 +815,7 @@ def draw_sheet4():                           # Sheet 4 — drum secure (shell→
         f"2. The angle sits UNDER each cap (flat leg against the cap's inner face, lip toward the drum interior); the shell sleeves {fmt_mm(LT_LAP_H)} over the lip and ends FLUSH with the cap's outer face — nothing stands proud of the drum ends. Section shows the top cap; the bottom is mirrored.",
         "3. Apply 3M DP8010 bead to the lap (structural LSE bond + light seal); clamp.",
         f"4. Drill #30 (Ø{fmt_num(LT_RIVET_HOLE)}), set {fmt_num(LT_RIVET_N)}× {fmt_in(LT_RIVET_D)} SS blind rivets per cap (McMaster 97525A425, low-profile head, ~{fmt_mm(LT_RIVET_PITCH)} pitch), wet in DP8010.",
-        "5. DP8010 (wet in the lap + the open mandrel bore) keeps the joint light-tight; supersedes the extrusion weld.",
+        "5. DP8010 (wet in the lap + the open mandrel bore) keeps the joint light-tight.",
         "SECTION A–A 7:1 (isotropic) · CAP PLAN 1:2 · fastener symbols schematic · ALL DIMS IN mm",
     ]
     draw_notes(ax, notes, X_LO + 60, -350, 24, fs=7, font=FONT, width=1200,
@@ -1717,7 +1717,7 @@ def draw_sheet8():
     notes = [
         "SUPPORT FRAME — INTEGRATED STEEL WELDED BOX CAGE (part of the swing-panel weldment)",
         f"Box: {fmt_tube(RHS, RHS, LT_FRAME_T)} steel RHS — 4 corner posts + perimeter rails (welded). No jamb posts: the two HDPE arc panels slide into 4 Al H-mullions at the opening edges (below).",
-        f"Axle beams: top {fmt_tube(LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T)} steel SHS (= the perimeter section), bottom {fmt_tube(LT_AXLE_BEAM_W, LT_BBEAM_H, LT_AXLE_BEAM_T)} (shallower: the lower bearing floats, and it holds the cage clear of the walkway floor-leg posts) — the {fmt_mm(LT_AXLE_BEAM_SPAN)} span is barely stressed, δ≈0.3mm under the hung drum), span Yd ({fmt_mm(LT_AXLE_BEAM_SPAN)}) at the drum axis; carry the SKF 6215 at midspan (drum hangs from the top beam).",
+        f"Axle beams: top {fmt_tube(LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T)} steel SHS (= the perimeter section), bottom {fmt_tube(LT_AXLE_BEAM_W, LT_BBEAM_H, LT_AXLE_BEAM_T)} (shallower: the lower bearing floats, and it holds the cage clear of the walkway floor-leg posts) — the {fmt_mm(LT_AXLE_BEAM_SPAN)} span is barely stressed, δ≈0.3mm under the hung drum, span Yd ({fmt_mm(LT_AXLE_BEAM_SPAN)}) at the drum axis; carry the SKF 6215 at midspan (drum hangs from the top beam).",
         f"Bearing mount plate: {fmt_dia(LT_BRG_PLATE_OD)} × {fmt_stock(LT_BRG_PLATE_T)} steel disc welded across each beam — the ring/collar bolt to THIS, not the beam wall (their {fmt_dia(LT_RING_BOLT_PCD)} bolt circle is far wider than the {fmt_stock(LT_AXLE_BEAM_W)} beam). Seats: upper isolated 6061-T6 Al ring ({fmt_dia(LT_TOPRING_OD)}, {LT_FRAME_MOUNT_BOLT_TOP}×M10); lower steel collar ({fmt_dia(LT_COLLAR_OD)}, {LT_FRAME_MOUNT_BOLT_BOT}×M10).",
         f"Housing = TWO 100° HDPE arc panels (no welded seam) that slide into {LT_HBAR_N}× Al H-mullions (Eagle SGN-113 H-divider) at the opening edges + sill/header band pieces; the panels' top/bottom rows blind-rivet to a rolled steel RIVET RING welded to the beams (Sheet 9). The H-mullion ends bolt (M{LT_HBAR_END_BOLT} via L-clip) to 4× 1×1×1/8 Al angle SUPPORT STRIPS (gold, plan — one across each opening top+bottom, rail-to-rail) that blind-rivet to the beams — see Sheet 9. Drum rotates free inside.",
         "The cage is welded into the panel top/bottom rails → one structure, swings together. Panel frame owned by the hinged-panel report.",
@@ -1892,7 +1892,7 @@ def draw_sheet9():
     notes = [
         "HOUSING → FRAME ATTACHMENT  (fixed outer skin — does NOT rotate)",
         f"1. The skin extends to the beam OUTER faces; its top + bottom rows BLIND-RIVET to a rolled steel RIVET RING behind it (SECTION A-A): {fmt_in(LT_HOUSING_RING_LEG)}×{fmt_in(LT_HOUSING_RING_LEG)}×{fmt_in(LT_HOUSING_RING_T)} A36 angle rolled leg-in, heel R{fmt_num(LT_HOUSING_RING_R)} on the bore, {LT_HOUSING_RING_N} segments of {LT_HOUSING_RING_ARC:.1f}° (one per 100° arc per end). Top segments hang under the top beam, bottom ones sit on the bottom beam; each is welded to its beam at mid-arc ({fmt_mm(LT_HOUSING_RING_WELD)} fillet). The beams meet the skin only at the notches, so the ring is what the rivets grip. 97525A435 Ø1/8\" 18-8 SS, {fmt_mm(LT_HOUSING_T)} HDPE + {fmt_mm(LT_HOUSING_RING_T)} leg; set from outside.",
-        f"2. The two central axle beams PASS THROUGH the wall at 90° + 270° (beam half-span {fmt_num(LT_AXLE_BEAM_SPAN / 2)} > housing R{int(DRUM_D // 2)}), so each extension band is NOTCHED around the beam (≈{fmt_mm(round(2 * LT_BEAM_NOTCH_DEG / 360 * 2 * math.pi * LT_HOUSING_R))} — see Sheet 2). A closed-cell EPDM foam LIGHT-SEAL (ll-beam-notch-seal) wraps the beam at each of the 4 notches + a DP8010/silicone bead — a STATIC light-tight seal (beam + housing both fixed). WITHOUT it the notch is a light leak.",
+        f"2. The two central axle beams PASS THROUGH the wall at 90° + 270° (beam half-span {fmt_num(LT_AXLE_BEAM_SPAN / 2)} > housing R{int(DRUM_D // 2)}), so each extension band is NOTCHED around the beam (≈{fmt_mm(round(2 * LT_BEAM_NOTCH_DEG / 360 * 2 * math.pi * LT_HOUSING_R))} — see Sheet 2). A closed-cell EPDM foam LIGHT-SEAL wraps the beam at each of the 4 notches + a DP8010/silicone bead — a STATIC light-tight seal (beam + housing both fixed). WITHOUT it the notch is a light leak.",
         f"3. Drill #30 (Ø{fmt_num(LT_RIVET_HOLE)}) through skin + ring leg, {LT_HOUSING_RIVET_N}× {fmt_in(LT_RIVET_D)} SS blind rivets per edge ({LT_HOUSING_RIVETS_PER_ARC} per arc at an even pitch, half a pitch in from each H-mullion — all on the ring and clear of the beam weld; Sheet 2); light-tightness is carried by the drum + running-gap wipers (the skin edge is a structural fix, not a light seal).",
         f"4. NO WELDED SEAM — the housing is TWO 100° arc panels that SLIDE into {LT_HBAR_N} opening-edge Al H-MULLIONS (DETAIL B; Eagle SGN-113 H-divider). One slot takes the arc-panel edge (full height); the sill/header BAND pieces (glued/riveted) take the opposite slot at top + bottom. Riveted thru the flange + HDPE @ ~{fmt_mm(LT_HBAR_RIVET_PITCH)}.",
         f"5. The 4 H-mullions run full height and their ends bolt (1× M{LT_HBAR_END_BOLT}/end via L-clip) to 4 formed-Al SUPPORT STRIPS — one across each opening (top + bottom), rail-to-rail; each strip blind-rivets to the frame beams (Sheet 8).",
@@ -2279,15 +2279,15 @@ def draw_sheet12():
 def draw_sheet13():
     from tbs_constants import (LT_FRAME_RHS, LT_CAGE_TOP, LT_CAGE_BOT, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L,
                                DRUM_CAGE_YD_R, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T, LT_BBEAM_H,
-                               LT_HOUSING_RING_R, LT_HOUSING_RIVET_PITCH, LT_DRUM_HEIGHT)
+                               LT_HOUSING_RING_R, LT_HOUSING_RIVET_PITCH, LT_DRUM_HEIGHT, LT_HOUSING_RING_ARC,
+                               LT_HOUSING_RING_SEG_L, LT_HOUSING_RING_N, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_DRUM_CHAN_W,
+                               LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_SHELL_ARC, LT_CAP_OD)
     R = LT_FRAME_RHS
     post = LT_CAGE_TOP - LT_CAGE_BOT
     x_span = DRUM_CAGE_X1 - DRUM_CAGE_X0
     yd_span = DRUM_CAGE_YD_R - DRUM_CAGE_YD_L
     rail_x, rail_y = x_span - 2 * R, yd_span - 2 * R
     beam = yd_span - 2 * R
-    ring_deg = 93.3
-    ring_arc = math.radians(ring_deg) * LT_HOUSING_RING_R
     shs_total = 4 * post + 4 * rail_x + 4 * rail_y + beam
     rows = [
         ("STEEL — welded cage (part of the swing-panel weldment)", None),
@@ -2296,15 +2296,15 @@ def draw_sheet13():
         ("Rail, along Yd (top + bottom, front + back)", f"{fmt_tube(R, R, LT_AXLE_BEAM_T)} SHS", 4, f"{round(rail_y)}", "butts between the posts"),
         ("Top axle beam (drum axis)", f"{fmt_tube(LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_AXLE_BEAM_T)} SHS", 1, f"{round(beam)}", "butts between the X rails"),
         ("Bottom axle beam (drum axis)", f"{fmt_tube(LT_AXLE_BEAM_W, LT_BBEAM_H, LT_AXLE_BEAM_T)} RHS", 1, f"{round(beam)}", "butts between the X rails"),
-        ("Bearing mount plate", "Ø240 × 12 A36 disc", 2, "—", "welded across each axle beam (Sheets 5–6)"),
-        ("Housing rivet-ring segment", "1×1×1/8in A36 angle", 4, f"{round(ring_arc)} arc",
-         f"rolled leg-in, heel R{fmt_num(LT_HOUSING_RING_R)}, {ring_deg}° each (Sheet 9)"),
+        ("Bearing mount plate", f"{fmt_dia(LT_BRG_PLATE_OD)} × {fmt_stock(LT_BRG_PLATE_T)} A36 disc", 2, "—", "welded across each axle beam (Sheets 5–6)"),
+        ("Housing rivet-ring segment", "1×1×1/8in A36 angle", LT_HOUSING_RING_N, f"{round(LT_HOUSING_RING_SEG_L)} arc",
+         f"rolled leg-in, heel R{fmt_num(LT_HOUSING_RING_R)}, {LT_HOUSING_RING_ARC:.1f}° each (Sheet 9)"),
         ("Handle stile (inside the drum)", f"{fmt_tube(LT_HANDLE_STILE_W, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T)} SS RHS", 1, f"{LT_HANDLE_STILE_L}", "cap inner face → cap inner face; tapped plug each end (Sheet 1)"),
         ("ALUMINUM", None),
         ("H-mullion (opening edge)", "Eagle SGN-113 H-divider", 4, f"{round(post)}", "arc panel in one slot, band in the other (Sheet 9 Detail B)"),
         ("Channel-support angle", "1×1×1/8in 6061-T6 angle", 4, f"{round(yd_span)}", "rail to rail across each opening, top + bottom (Sheet 8)"),
-        ("Drum opening-edge channel", "10×15×2 6063-T5 U-channel", 2, f"{round(LT_DRUM_HEIGHT)}", "riveted @120 thru both legs + shell (Sheet 3)"),
-        ("Drum rim angle", f"{fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_T)} 6061-T6 angle", 2, "2134 → rolled", "R377.5 under each cap (Sheet 4)"),
+        ("Drum opening-edge channel", f"{fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} U-channel 9001K428", LT_DRUM_CHAN_N, f"{round(LT_DRUM_HEIGHT)}", f"riveted @{LT_DRUM_CHAN_RIVET_PITCH} thru both legs + shell (Sheet 3)"),
+        ("Drum rim angle", f"{fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_T)} 6061-T6 angle", 2, f"{round(math.radians(LT_SHELL_ARC) * LT_CAP_OD / 2)} arc", f"rolled {LT_SHELL_ARC}° to R{fmt_num(LT_CAP_OD / 2)}, 1 × 84in stick each (Sheet 4)"),
     ]
     fig = plt.figure(figsize=(15, 10))
     fig.patch.set_facecolor(BG)
@@ -2331,7 +2331,7 @@ def draw_sheet13():
         "CUT-LIST NOTES:",
         f"1. Cage section {fmt_tube(R, R, LT_AXLE_BEAM_T)} SHS stock. Square cuts ±0.5mm; posts full height, rails butt between "
         f"the posts, axle beams butt between the X rails; weld every junction all round (Sheet 8). 2×2 SHS total ≈ {shs_total / 1000:.1f} m.",
-        f"2. Rivet-ring arc is measured on the heel (R{fmt_num(LT_HOUSING_RING_R)}); roll long and trim each segment to {ring_deg}° — "
+        f"2. Rivet-ring arc is measured on the heel (R{fmt_num(LT_HOUSING_RING_R)}); roll long and trim each segment to {LT_HOUSING_RING_ARC:.1f}° — "
         "the ring ends stop 5mm clear of the H-mullion flanges (Sheet 9).",
         "3. H-mullions and channel-support angles: drill the M8 end bolts and the 1/8in rivet lines at assembly, matched to "
         f"the arc panels (rivet pitch {LT_HOUSING_RIVET_PITCH}mm nominal along each arc, Sheet 9).",

@@ -2102,7 +2102,7 @@ def sheet10():
         bx = cx + sgn * PIVOT_PLATE_BOLT_DX
         ax.add_patch(Rectangle((bx - PIVOT_PLATE_BOLT_D / 2, 0), PIVOT_PLATE_BOLT_D, ST + PT, fc="#3A3A42", ec=C_OUT, lw=0.8, zorder=6))
         ax.add_patch(Rectangle((bx - 10, ST + PT), 20, 8, fc="#3A3A42", ec=C_OUT, lw=0.8, zorder=6))
-    _leader(ax, cx - PW / 2 + 10, ST + PT / 2, LX, 260,
+    _leader(ax, cx - PW / 2 + 10, ST + PT / 2, LX - 40, 260,
            f"FLOOR MOUNT PLATE {PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12 into tapped bosses on the\nfloor-anchor sub-plate (plan: Sheet 18)", color=C_OUT, relpos=(1, 0.5))
     _leader(ax, cx - PW / 2 - 40, ST / 2, LX, 60,
            f"LEFT FLOOR-ANCHOR SUB-PLATE ({fmt_mm(ST)})\nshared with the walkway legs —\nself-tapped to the cross-members", color=C_OUT, relpos=(1, 0.5))
@@ -2138,18 +2138,18 @@ def sheet10():
     draw_dim_v(ax, cx + 240, _bc[0], _bc[1], f"{fmt_mm(_bc[1] - _bc[0])} bushing ctrs", offset=16, fs=6.0, font=FONT, right=True)
     # dim_v — the 3 hinge-bracket (leaf) connection heights, ordinate from the floor (Z0)
     _bkr = _sx + HP_STILE_W                                      # right edge of the stile
-    ax.plot([cx - R, _bkr + 200], [0, 0], color=C_OUT, lw=1.0, zorder=2)          # floor baseline
-    ax.text(_bkr + 204, 0, "FLOOR (Z0)", fontsize=6, color=C_DIM, va="center", ha="left", **FONT)
+    ax.plot([cx - R, _bkr + 230], [0, 0], color=C_OUT, lw=1.0, zorder=2)          # floor baseline
+    ax.text(_bkr + 250, 0, "FLOOR (Z0)", fontsize=6, color=C_DIM, va="center", ha="left", **FONT)
     for i, z in enumerate(HP_HINGE_BRKT_ZS):
         ax.plot([_bkr, _bkr + 100 + i * 36], [z, z], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)   # witness to the bracket bottom
-        draw_dim_v(ax, _bkr + 120 + i * 40, 0, z, f"{fmt_mm(z)}", offset=8, fs=6.0, font=FONT, right=True)
+        draw_dim_v(ax, _bkr + 150 + i * 40, 0, z, f"{fmt_mm(z)}", offset=8, fs=6.0, font=FONT, right=True)
 
     # ── RIGHT: frame→hub bracket is detailed on its own sheet ─────────────────
     draw_notes(ax, [
         "FRAME → HUB BRACKET",
         "3 hinge brackets FILLET-WELDED to both the hub tube and the leaf's pivot-edge stile (hub + leaf + cage = one weldment). Drawn full-size on SHEET 14 (Frame → Pivot-Post Connection).",
-    ], 925, 820, spacing=30, fs=6.6, title_fs=7.6, ha="center",
-       color=C_OUT, title_color=C_OUT, width=420, wrap=28,
+    ], 925, 820, spacing=30, fs=6, title_fs=6.5, ha="center",
+       color=C_OUT, title_color=C_OUT, width=380, wrap=28,
        border_color=C_DIM, font=FONT)
 
     ax.text(280, HGT + 150, "PIVOT-POST ASSEMBLY — SECTION ON THE SWING AXIS",

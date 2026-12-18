@@ -254,7 +254,7 @@ def floor_plan():
     # rev10: the panel + punch-out bay + drum REVOLVE about the vertical Ø89 pivot
     # post (PIVOT_X, PIVOT_YD = the film far-left upright) to clear the cargo doors.
     # The old "slide 300mm on HGR20 ceiling rails" ghost is retired. The fixed strips
-    # (Yd 0–PANEL_CUT_YD near, FAR_STRIP_YD0–C_WID far) do NOT swing. Drawn faint so
+    # (the fixed left box near, the fixed far box past the pivot) do NOT swing. Drawn faint so
     # the swept footprint reads against the operational equipment (swing-clearance check).
     GHOST_LS = (0, (6, 4))
     GHOST_A  = 0.30

@@ -83,7 +83,7 @@ from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T
 from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_ANCHOR_PITCH, LT_FRAME_RHS, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
 from tbs_constants import (HP_CORNER_BAYS, hp_skin_gap, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF,
                            HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES)
-from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_GAP, HP_TOP_LANDING_H, HP_TOP_LANDING_Z0, HP_TOP_LANDING_L, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD, LT_STAY_RING_H
+from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_GAP, HP_TOP_LANDING_H, HP_TOP_LANDING_Z0, HP_TOP_LANDING_L, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_FAR_BOX_YD0, HP_FAR_BOX_D, HP_STILE_Z0, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD, LT_STAY_RING_H
 
 # Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
 # outside the door frame). Each leaf is built in LOCAL coords with its origin at
@@ -784,16 +784,30 @@ def near_leaf(seals=True):
 
 
 def far_leaf():
-    """NO fixed jamb at the pivot (2026-08-31): the pivot-corner plywood TRAVELS with the swinging
-    leaf (built in the swing DC by pivot_corner_leaf()), wrapping to the Ø89 post with a clearance notch so
-    the leaf swings as one piece. This static part keeps only the container far-WALL vertical EPDM the
-    closed leaf edge seals against + a short fixed corner seal past the pivot line (Yd PIVOT_YD..C_WID)."""
+    """FIXED far box at the pivot end — the mirror of the near box: a closed 4mm welded tube (X0..HP_FAR_BOX_D ×
+    Yd HP_FAR_BOX_YD0..C_WID) bolted to the door-frame far stile across the EPDM gap (M8 + spacer into weld nuts),
+    its exterior wall sealing on the far-wall EPDM and a vertical EPDM cut seal on its swing-side face that the
+    leaf's pivot-edge stile closes on. Closes the Yd PIVOT_YD..EPDM slot at the door plane. The stile corner swings
+    AWAY from it (−Yd, +X), so nothing on the leaf crosses it (hingepanel Sheets 3 Detail D / 8 / 9)."""
     gw, gt = HP_EPDM_W, HP_EPDM_GAP
     z0, z1 = PANEL_FLOOR_GAP, PANEL_Z_TOP
-    return '\n'.join([
+    zb = HP_STILE_Z0
+    FWT, D, y0, y1 = HP_FIXED_BOX_T, HP_FAR_BOX_D, HP_FAR_BOX_YD0, C_WID
+    parts = [
+        ruby_box("Fixed far box exterior wall", 0, y0, zb, FWT, y1 - y0, z1 - zb, color=C_STEEL, alpha=1.0),
+        ruby_box("Fixed far box interior wall", D - FWT, y0, zb, FWT, y1 - y0, z1 - zb, color=C_STEEL, alpha=1.0),
+        ruby_box("Fixed far box swing-side web", FWT, y0, zb, D - 2 * FWT, FWT, z1 - zb, color=C_STEEL, alpha=1.0),
+        ruby_box("Fixed far box wall-side web", FWT, y1 - FWT, zb, D - 2 * FWT, FWT, z1 - zb, color=C_STEEL, alpha=1.0),
+        ruby_box("EPDM far cut seal (fixed-swing joint)", 0, y0 - HP_CUT_SEAL_W, zb, D, HP_CUT_SEAL_W, z1 - zb, color=C_GASKT),
         ruby_box("EPDM fixed-far right (far wall)", -gt, C_WID - gw, z0, gt, gw, z1 - z0, color=C_GASKT),
         ruby_box("EPDM pivot-corner seal (past pivot)", -gt, PIVOT_YD, z1 - gw, gt, C_WID - PIVOT_YD, gw, color=C_GASKT),
-    ])
+    ]
+    by = C_WID - HP_BOX_BOLT_YD
+    for bz in HP_BOX_BOLT_ZS:
+        parts.append(ruby_cylinder("Far box→frame bolt M8", DOOR_FRAME_X0, by, bz, HP_BOX_BOLT_D / 2, HP_BOX_BOLT_L, axis="x", n=8, color="#40444A"))
+        parts.append(ruby_cylinder("Far box→frame spacer sleeve", -HP_BOX_SLEEVE_L, by, bz, HP_BOX_SLEEVE_OD / 2, HP_BOX_SLEEVE_L, axis="x", n=12, color=C_STEEL))
+        parts.append(ruby_box("Far box→frame weld nut M8", FWT, by - HP_BOX_NUT_W / 2, bz - HP_BOX_NUT_W / 2, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_NUT_W, color="#40444A"))
+    return '\n'.join(parts)
 
 
 def pivot_corner_leaf():
@@ -1568,7 +1582,7 @@ def generate_ruby():
         component("Fixed Door Frame", "Door Frame", door_frame(include_seal=False)),
         component("Pivot Axle (Ø89 post + bearings)", "Pivot Axle", axle()),
         component("Fixed left panel", "Near Leaf", near_leaf()),
-        component("Fixed far strip", "Far Leaf", far_leaf()),
+        component("Fixed far box", "Far Leaf", far_leaf()),
         component("Processing Tray (partial)", "Processing Tray", processing_tray_partial()),
         component("Walkways (near + far, partial)", "Walkways", walkways_partial()),
         # Film-plane left FIXED rig (parked carriage/skate/U-joint + parking STUB + wall-seat saddles/hangers)

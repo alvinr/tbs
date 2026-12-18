@@ -53,7 +53,7 @@ from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_HEADER
     HP_FRAME_VERT_L, HP_FRAME_TOP_L, HP_FRAME_JAMB_L, HP_FRAME_NEAR_L, HP_FRAME_FAR_L, HP_FRAME_RHS_TOTAL, DOOR_FRAME_X0,
     HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_L, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS,
     HP_TOP_LANDING_H, HP_TOP_LANDING_Z0, HP_TOP_LANDING_L, HP_TOP_WELD, HP_FRAME_WELD, HP_JAMB_STITCH_L, HP_JAMB_STITCH_P,
-    HP_STILE_YD0, HP_FIXED_BOX_YD1, HP_CUT_GAP, HP_CUT_DIP)
+    HP_STILE_YD0, HP_FIXED_BOX_YD1, HP_CUT_GAP, HP_CUT_DIP, HP_FAR_BOX_YD0, HP_FAR_BOX_D)
 from tbs_constants import DOOR_FRAME_T
 from tbs_constants import (DIAGRAM_DPI, FONT, BG,
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WOOD, C_PLASTIC)
@@ -182,7 +182,7 @@ def sheet1():
         ax.text(cx, PH + 35, f"CUT @ Yd{fmt_num(cx)}\n(fixed ↔ swing)", color="#A000A0", fontsize=6,
                 ha="center", va="bottom", fontweight="bold", **FONT, zorder=15)
     _leader(ax, _FAR + (PW - _FAR) / 2, PH / 2 - 250, PW + 410, PH / 2 - 250,
-           f"FIXED FAR STRIP (Yd{fmt_num(_FAR)}–{fmt_num(PW)})\nbolted to the door frame —\ndoes NOT swing", color="#6a4010", fs=6)
+           f"FIXED FAR BOX (Yd{fmt_num(HP_FAR_BOX_YD0)}–{fmt_num(PW)})\nbolted to the door frame —\ndoes NOT swing", color="#6a4010", fs=6)
     _leader(ax, _CUT / 2, FR + 250, -430, FR + 250,
            f"FIXED LEFT PANEL (Yd0–{fmt_num(_CUT)})\nbolted to the door frame —\ndoes NOT swing", color="#6a4010", fs=6)
     ax.text(PW / 2, PANEL_FLOOR_GAP + 60, f"SWINGING PANEL  (Yd{fmt_num(_CUT)} → {fmt_num(_FAR)}, pivots {SWING_LOCK_DEG}°)", color="#1763C8",
@@ -581,6 +581,8 @@ def sheet2():
     ax.add_patch(Rectangle((0, X(0)), HP_FIXED_BOX_YD1, BOX_D, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=4))
     ax.add_patch(Rectangle((FB, X(FB)), HP_FIXED_BOX_YD1 - 2 * FB, BOX_D - 2 * FB, fc=C_HOLLOW, ec=C_OUT, lw=0.5, zorder=4.1))
     ax.add_patch(Rectangle((0, X(BOX_D)), HP_FIXED_BOX_YD1, HP_FIXED_PLY_T, fc=C_WOOD, ec=C_OUT, lw=0.8, zorder=4))
+    ax.add_patch(Rectangle((HP_FAR_BOX_YD0, X(0)), PW - HP_FAR_BOX_YD0, HP_FAR_BOX_D, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=4))   # fixed far box
+    ax.add_patch(Rectangle((HP_FAR_BOX_YD0 + FB, X(FB)), PW - HP_FAR_BOX_YD0 - 2 * FB, HP_FAR_BOX_D - 2 * FB, fc=C_HOLLOW, ec=C_OUT, lw=0.5, zorder=4.1))
     rhs(HP_STILE_YD0)
     ax.add_patch(Rectangle((FAN_B_BAND_YC - FAN_B_BAND_W_CUT / 2, X(0)), FAN_B_BAND_W_CUT, PANEL_FAN_PLY_T,
                            fc=C_WOOD, ec=C_OUT, lw=0.9, zorder=4))
@@ -1407,6 +1409,7 @@ def sheet4():
             color="#5A5AA0", fs=6.5, ha="left", va="bottom", zorder=12)
 
     ax.add_patch(Rectangle((0, 0), PANEL_CORNER_T, HP_FIXED_BOX_YD1, fc="#C8A060", ec=C_OUT, lw=1.2, zorder=8))   # fixed left box (does NOT swing)
+    ax.add_patch(Rectangle((0, HP_FAR_BOX_YD0), HP_FAR_BOX_D, PW - HP_FAR_BOX_YD0, fc="#C8A060", ec=C_OUT, lw=1.2, zorder=8))   # fixed far box (does NOT swing)
 
     # swinging assembly (panel CUT..FAR0 + bay + drum): CAMERA (deployed) + SWUNG 56°
     def draw_moving(deg, ec, alpha, ls, hatch):
@@ -1947,9 +1950,14 @@ def _frame_ga(mirror=False):
         ax.add_patch(Rectangle((x0, z), x1 - x0, RHS, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=5))
         ax.add_patch(Rectangle((x0 + 1.6, z + 1.6), x1 - x0 - 3.2, RHS - 3.2, fc="none", ec=C_OUT, lw=0.4, zorder=5))
 
-    # ── past the pivot (Yd PIVOT_YD..C_WID): no panel — the closed leaf edge seals on the far-wall EPDM ──
-    ax.text((yR + PW) / 2, PH / 2, "past the pivot: no panel — the leaf edge seals on the far-wall EPDM", ha="center",
-            va="center", fontsize=6.6, color=C_DIM, rotation=90, **FONT, zorder=2)
+    # ── fixed FAR box (Yd HP_FAR_BOX_YD0..C_WID): the near box's mirror at the pivot end — closes the door plane past
+    #    the leaf's pivot stile; bolted to the far door-frame stile, EPDM cut seal on its swing face ──
+    ax.add_patch(Rectangle((HP_FAR_BOX_YD0, zbS), PW - HP_FAR_BOX_YD0, zT - zbS, fc=C_STEEL, ec=C_OUT, lw=1.3, alpha=0.55, zorder=5))
+    for bz in HP_BOX_BOLT_ZS:
+        ax.add_patch(Circle((PW - HP_BOX_BOLT_YD, bz), HP_BOX_BOLT_D, fc=C_OUT, ec=C_OUT, lw=0.6, zorder=9))
+    _leader(ax, (HP_FAR_BOX_YD0 + PW) / 2, PH * 0.80, PW + RHS * 5, PH * 0.80,
+           f"FIXED FAR BOX — {fmt_mm(HP_FIXED_BOX_T)} welded tube\n{fmt_mm(HP_FAR_BOX_D)} × {fmt_mm(PW - HP_FAR_BOX_YD0)} (Yd{fmt_num(HP_FAR_BOX_YD0)}–{fmt_num(PW)}),\n"
+           f"Z{fmt_num(zbS)}–{fmt_num(zT)}; {len(HP_BOX_BOLT_ZS)}× M{HP_BOX_BOLT_D} to the far stile\n(as the left box); EPDM cut seal on its\nswing face — the pivot stile closes on it", color=C_OUT, font=FONT_B, fs=6, ha=("right" if mirror else "left"))
 
     # container CARGO-DOOR FRAME (2×1×0.120in RHS) — FULL perimeter, floor to ceiling. It sits just exterior of the
     # panel plane, so in the INTERIOR view (Sheet 8) it is ghosted BEHIND; in the EXTERIOR mirror (Sheet 9) it is

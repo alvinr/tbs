@@ -640,7 +640,7 @@ def draw_sheet2():
         return (ix(Xs), OY + wt + Yds * S_yd)
 
     # Swinging leaf — stepped profile rotated about the pivot (each zone a swung polygon); the fixed
-    # left box and far strip stay at the door plane
+    # left box and the fixed far box stay at the door plane
     for (yd_lo, yd_hi, x_lo, x_hi) in [
         (HP_STILE_YD0, PANEL_CORNER_YD_L, HP_CORNER_X0, HP_CORNER_X1),
         (PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, 0, PANEL_CENTER_T),

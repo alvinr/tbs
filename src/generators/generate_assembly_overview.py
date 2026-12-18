@@ -39,7 +39,7 @@ os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 from tbs_constants import RAIL_OFF   # floor offset for all floor-standing equipment (mm)
 from tbs_constants import PH_F, LT_DRUM_HEIGHT  # noqa: E402
 from tbs_constants import DIAGRAM_DPI, BG
-from tbs_constants import WALL_T, CARGO_DOOR_LEAF_T, HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_FACE_X
+from tbs_constants import WALL_T, CARGO_DOOR_LEAF_T, HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_FACE_X, HP_FAR_BOX_YD0, HP_FAR_BOX_D
 DRUM_H_ELV = DRUM_H_LT   # drum top-cap Z in the elevation view (the drum's own height is LT_DRUM_HEIGHT)
 
 # ── Palette ───────────────────────────────────────────────────────────────────
@@ -833,6 +833,7 @@ def draw_stepped_panel(ax, panel_x_outer, alpha=0.85, swing_deg=0):
     swung panel is shorter than the full panel width."""
     zones = [
         (0, HP_FIXED_BOX_YD1, 0, PANEL_CORNER_T, C_HINGE_PANEL),                     # fixed left box
+        (HP_FAR_BOX_YD0, C_WID, 0, HP_FAR_BOX_D, C_HINGE_PANEL),                     # fixed far box (past the pivot)
         (HP_STILE_YD0, PANEL_CORNER_YD_L, HP_CORNER_X0, HP_CORNER_X1, C_HINGE_PANEL),  # near swinging corner
         (PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, 0, PANEL_CENTER_T, C_PANEL_C),          # center
         (PANEL_CORNER_YD_R, FAR_STRIP_YD0, HP_CORNER_X0, HP_CORNER_X1, C_HINGE_PANEL), # far swinging corner, to the pivot
@@ -940,11 +941,12 @@ draw_stepped_panel(ax_tr, OP_PANEL_X, swing_deg=TR_SWING_DEG)
 draw_light_trap_drum(ax_tr, OP_PANEL_X, swing_deg=TR_SWING_DEG)
 
 # The fixed left box (Yd 0..HP_FIXED_BOX_YD1) does NOT swing — the cargo doors close outboard of it.
-# Past the pivot (FAR_STRIP_YD0..C_WID) there is no fixed panel, only the EPDM corner seal.
-ax_tr.add_patch(mpatches.Rectangle(
-    (0, OP_PANEL_X), HP_FIXED_BOX_YD1, PANEL_CORNER_T,
-    facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=1.0,
-    alpha=0.95, zorder=6))
+# Neither does the fixed far box past the pivot (HP_FAR_BOX_YD0..C_WID).
+for _y0, _y1, _d in ((0, HP_FIXED_BOX_YD1, PANEL_CORNER_T), (HP_FAR_BOX_YD0, C_WID, HP_FAR_BOX_D)):
+    ax_tr.add_patch(mpatches.Rectangle(
+        (_y0, OP_PANEL_X), _y1 - _y0, _d,
+        facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=1.0,
+        alpha=0.95, zorder=6))
 
 # Door closure plane line
 ax_tr.plot([0, C_WID], [-CONT_WALL, -CONT_WALL], color="#CC2020", lw=1.2,

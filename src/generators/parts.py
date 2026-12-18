@@ -1516,28 +1516,28 @@ PARTS: list[Part] = [
                f"flush with the frame's seal face, so the panel's top EPDM compresses on it. Metal Supermarkets $155.11 per 8 ft (checked 2026-12-18)."),
          note="2026-12-18: replaces the top strip brush (74405T157 + 8813T426 holder + 9 rivnuts) — EPDM on all four edges."),
     Part("sp-door-fab", "Welding / fabrication", "fabrication-labor",
-         "door", 1, "lot", 200, 350, "Local fab", spec="Frame assembly + BOLTED wall attachment (M10 @ ~300mm through the frame into the container's steel cargo-door opening — reversible, no hot work on the container) + the fixed left BOX (closed 28 × 180 × 4mm welded plate tube, Yd0–180, Z282–2300) that carries the 2 cam-latch strike doublers and seals on the perimeter EPDM against the door-frame left stile (one compressed-EPDM gap out from the panel)."),
-    Part("door-box-bolts-m8", f"Fixed left box → door-frame stile bolt — M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} Class 8.8 hex head (McMaster 91280A550, 25-pack, {len(HP_BOX_BOLT_ZS)} used)", "fasteners-hardware",
+         "door", 1, "lot", 250, 420, "Local fab", spec="Frame assembly + BOLTED wall attachment (M10 @ ~300mm through the frame into the container's steel cargo-door opening — reversible, no hot work on the container) + the fixed FAR box at the pivot end (the same 4mm welded tube, 28 × 69mm, Z282–2300, bolted to the far stile, EPDM cut seal on its swing face; hingepanel Sheets 8/9) + the fixed left BOX (closed 28 × 180 × 4mm welded plate tube, Yd0–180, Z282–2300) that carries the 2 cam-latch strike doublers and seals on the perimeter EPDM against the door-frame left stile (one compressed-EPDM gap out from the panel)."),
+    Part("door-box-bolts-m8", f"Fixed left box → door-frame stile bolt — M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} Class 8.8 hex head (McMaster 91280A550, 25-pack, {2 * len(HP_BOX_BOLT_ZS)} used — near + far box)", "fasteners-hardware",
          "door", 1, "pack-25", 12.62, 12.62, "McMaster-Carr", part_no="91280A550", url="https://www.mcmaster.com/91280A550/",
-         spec=(f"{len(HP_BOX_BOLT_ZS)} used, one per box bolt (hingepanel Sheet 8): M8 × 1.25 × 60mm Class 8.8 zinc-plated hex head, 22mm min thread, "
+         spec=(f"{2 * len(HP_BOX_BOLT_ZS)} used, one per box bolt, near + far box (hingepanel Sheet 8): M8 × 1.25 × 60mm Class 8.8 zinc-plated hex head, 22mm min thread, "
                f"from the door frame's exterior face through the 2×1×0.120in stile, the spacer (door-box-bolts-spacer) across the EPDM zone and the box wall "
                f"into the weld nut (door-box-bolts-weldnut). Grip: stile 25.4 + spacer {HP_BOX_SLEEVE_L:.0f} + box wall 4 + nut {HP_BOX_NUT_H} + washer 1.6 = {25.4 + HP_BOX_SLEEVE_L + 4 + HP_BOX_NUT_H + 1.6:.1f}mm. On the stile CL between the M10 anchors, "
                "clear of the cam-latch strike doublers. 2026-12-17 owner pick."),
          datasheet="eng-specs/91280A550_Medium-Strength Class 8.8 Steel Hex Head Screw.pdf"),
-    Part("door-box-bolts-washer", f"M8 Class 8.8 steel washer, 16mm OD × 8.4mm ID × 1.6mm (McMaster 91455A130, 100-pack, {len(HP_BOX_BOLT_ZS)} used)", "fasteners-hardware",
+    Part("door-box-bolts-washer", f"M8 Class 8.8 steel washer, 16mm OD × 8.4mm ID × 1.6mm (McMaster 91455A130, 100-pack, {2 * len(HP_BOX_BOLT_ZS)} used)", "fasteners-hardware",
          "door", 1, "pack-100", 8.80, 8.80, "McMaster-Carr", part_no="91455A130", url="https://www.mcmaster.com/91455A130/",
          spec="Under each box-bolt head on the door frame's exterior face. 2026-12-17 owner pick.",
          datasheet="eng-specs/91455A130_Class 8.8 Steel General Purpose Washer.pdf"),
-    Part("door-box-bolts-weldnut", f"M8 square weld nut, unfinished steel, 14mm wide × {HP_BOX_NUT_H}mm (McMaster 93975A740, 100-pack, {len(HP_BOX_BOLT_ZS)} used)", "fasteners-hardware",
+    Part("door-box-bolts-weldnut", f"M8 square weld nut, unfinished steel, 14mm wide × {HP_BOX_NUT_H}mm (McMaster 93975A740, 100-pack, {2 * len(HP_BOX_BOLT_ZS)} used)", "fasteners-hardware",
          "door", 1, "pack-100", 18.12, 18.12, "McMaster-Carr", part_no="93975A740", url="https://www.mcmaster.com/93975A740/",
-         spec=(f"Projection-welded inside the fixed left box's exterior wall before the box is closed, one per box bolt; Ø8.4 hole in the 4mm wall. "
+         spec=(f"Projection-welded inside each fixed box's exterior wall before the box is closed, one per box bolt; Ø8.4 hole in the 4mm wall. "
                f"Square (four projections) for the strongest hold; unfinished steel to weld to the uncoated box plate. Chosen from the McMaster M8 weld-nut range 2026-12-17."),
          datasheet="eng-specs/93975A740_Square Weld Nuts.pdf"),
     Part("door-box-bolts-spacer", f"M8 unthreaded spacer, 18-8 stainless, {HP_BOX_SLEEVE_OD}mm OD × {HP_BOX_SLEEVE_L:.0f}mm × 8.4mm ID (McMaster 92871A844)", "fasteners-hardware",
-         "door", len(HP_BOX_BOLT_ZS), "ea", 6.90, 6.90, "McMaster-Carr", part_no="92871A844", url="https://www.mcmaster.com/92871A844/",
+         "door", 2 * len(HP_BOX_BOLT_ZS), "ea", 5.88, 5.88, "McMaster-Carr", part_no="92871A844", url="https://www.mcmaster.com/92871A844/",
          spec=(f"The compression stop: one per box bolt through the perimeter EPDM between the stile and the box — its {HP_BOX_SLEEVE_L:.0f}mm length is the "
                f"closed EPDM gap, compressing the {HP_EPDM_T}mm (3/4in) 8694K97 strip {(1 - HP_BOX_SLEEVE_L / HP_EPDM_T) * 100:.0f}%. 18-8 SS, ASTM A582, 16mm OD, 8.4mm ID; "
-               "McMaster's M8 16mm-OD range runs 11/15/16mm (no 14mm). $6.90 each at 1–9 (checked 2026-12-18); the drawing on file is the family's 20mm 92871A847."),
+               "McMaster's M8 16mm-OD range runs 11/15/16mm (no 14mm). $5.88 each at 10-up (10 = near + far box; checked 2026-12-18); the drawing on file is the family's 20mm 92871A847."),
          datasheet="eng-specs/92871A847_18-8 Stainless Steel Unthreaded Spacer.pdf"),
 
     # ═══ panel (hinged-panel §8 panel-structure row) — panel structure; sums to costing.PANEL ($1,124–$1,691) ═══

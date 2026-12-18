@@ -42,7 +42,7 @@ _REGION = (-1000, 2700, -45, 2400, 0, 2400)   # X, Yd, Z window the swing can re
 # The light trap's OWN fixed parts (lighttrap ruby): the door frame, the fixed left box + ply, the fixed far strip.
 # Their EPDM / brush seals are designed contacts; and a part the closed leaf already touches is only a hit if the
 # swing still runs into it past LT_START_DEG (the first fraction of a degree is the seal/butt line opening).
-LT_FIXED_COMPONENTS = ("Fixed Door Frame", "Fixed left panel", "Fixed far strip")
+LT_FIXED_COMPONENTS = ("Fixed Door Frame", "Fixed left panel", "Fixed far box")
 LT_DESIGNED_CONTACT = re.compile(r"EPDM|brush|bristle", re.I)
 LT_START_DEG = 0.5
 LT_SWING_THROUGH = re.compile(r"Cam latch", re.I)   # leaf parts that pass THROUGH the fixed box by design (the released cam + shank leave by its slot)

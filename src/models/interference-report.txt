@@ -1,4 +1,4 @@
-routing-sources-sha: d1c61e537258
+routing-sources-sha: fb33cea12d45
 model=construction  pipes=2474 solids=1389  interferences=0
 pipe-on-pipe crossings=12
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
@@ -57,8 +57,8 @@ grip-bolt orientation/grip flags: 37  (0 OPEN, 37 sanctioned)  (EDGE = hole < 1.
   EDGE      M6×25 mount bolt 1                       axis Yd D6  edge 7.0mm < 9mm  in Disc-holder retaining ring    [OK] AABB artifact — the Ø150 mount bolts sit at r75, outside the Ø120 retaining ring (r60); the ring's square bounding box corners onto the bolt circle
   EDGE      M6×25 mount bolt 2                       axis Yd D6  edge 7.0mm < 9mm  in Disc-holder retaining ring    [OK] AABB artifact — the Ø150 mount bolts sit at r75, outside the Ø120 retaining ring (r60); the ring's square bounding box corners onto the bolt circle
   EDGE      Box→frame bolt M8                        axis X  D8  edge 8.0mm < 12mm  in Box→frame spacer sleeve       [OK] the M8 runs THROUGH its 16mm-OD SS spacer sleeve (the EPDM compression stop) — a sleeve round the bolt, not a bearing plate; no 1.5·D edge rule
-  EDGE      Door frame anchor M10                    axis X  D12  edge 14.6mm < 18mm  in EPDM Seal Right               [OK] worst edge measured to the EPDM seal (non-structural); the M10 anchors into the door frame with full edge
-  EDGE      Door frame anchor M10                    axis X  D12  edge 14.6mm < 18mm  in EPDM Seal Left                [OK] worst edge measured to the EPDM seal (non-structural); the M10 anchors into the door frame with full edge
+  EDGE      Door frame anchor M10                    axis X  D12  edge 12.7mm < 18mm  in EPDM Seal Right               [OK] worst edge measured to the EPDM seal (non-structural); the M10 anchors into the door frame with full edge
+  EDGE      Door frame anchor M10                    axis X  D12  edge 12.7mm < 18mm  in EPDM Seal Left                [OK] worst edge measured to the EPDM seal (non-structural); the M10 anchors into the door frame with full edge
   EDGE      IBC Wall Through-Bolt M12                axis Yd D14  edge 18.0mm < 21mm  in Wall Hanger Plate             [OK] drawn-D14 conservative; at nominal M12 the 18mm edge = 1.5·D exactly — OK
   FLOATING  Rod end shank 1/2-20 (through the hanger axis Yd  pierces no structural member @ (381,2325,293)  [OK] the shank passes through the X-carriage hanger (Ø13 hole, a jam nut each side) — the hanger is a mechanism part, outside the structural solid set
   FLOATING  X-way stop set screw M6 BL 2             axis Yd  pierces no structural member @ (710,2288,183)  [OK] M6 end-stop set screw threaded through the purple X way — the way is a mechanism part, outside the structural solid set

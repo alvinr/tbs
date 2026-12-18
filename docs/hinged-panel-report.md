@@ -50,11 +50,11 @@ while keeping the corners flush with the container walls.
 
 | Zone | Width (mm) | Thickness (mm) | Construction |
 |------|-----------|----------------|--------------|
-| Near corner | 653 | 40 | 1/8" HDPE skin + 1"×1"×⅛" 6061 Al stiffener grid + 1/8" HDPE skin (40mm framed); **18mm-ply Fan-B mount band** bottom→1,225mm |
+| Near corner | 653 | 63.5 (fixed box 40) | Fixed left box (Yd 0–173.6, does not swing): 4mm welded steel tube + 12mm ply, 40mm deep. Swinging bay: 2×2×0.120in steel frame with 1/8" HDPE skins floating in bonded 9001K936 channels off both faces, a 1"×1"×⅛" Al angle rib on each, 63.5mm skin to skin; below 1,225mm the bay is the bare **18mm-ply Fan-B mount band** |
 | Center | 1,056 | 120 | 1/8" HDPE skin + 2×2×0.120in steel SHS frame + 1/8" HDPE skin |
-| Far corner | 653 | 40 | 1/8" HDPE skin + 1"×1"×⅛" 6061 Al stiffener grid + 1/8" HDPE skin (40mm framed) |
+| Far corner | 653 | 63.5 | 2×2×0.120in steel frame with 1/8" HDPE skins floating in bonded 9001K936 channels off both faces, a 1"×1"×⅛" Al angle rib on each, 63.5mm skin to skin |
 
-The 80mm step between the corner and center zones houses the light-trap housing; the corner
+The step between the corner and center zones houses the light-trap housing; the corner
 zones are flush-faced panels that seal against the fixed door frame.
 
 ### 2.2 Frame
@@ -73,7 +73,7 @@ The frame weldment is drawn on Sheets 8–9 and the plywood-band attachment on S
 
 ### 2.3 Perimeter Seals
 
-A closed-cell EPDM compression gasket, 40mm wide × 20mm thick, runs the two **vertical** edges of the panel
+A closed-cell EPDM compression gasket, 38.1mm (1-1/2in) wide × 20mm thick, runs the two **vertical** edges of the panel
 on its exterior face (in front of the panel, on the 2in seal-landing face of the fixed door frame,
 2 × 1 × 0.120in RHS) and compresses when the two opening-edge cam latches engage. The **top** edge is a
 **nylon strip-brush** light seal on the door frame's exterior face (§6, path #4): because the panel edge

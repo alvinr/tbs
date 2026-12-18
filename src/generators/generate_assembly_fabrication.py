@@ -31,8 +31,8 @@ import matplotlib.patches as mpatches
 import os
 
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, draw_cl_h, draw_cl_v, hatch_rect, fmt_mm, fmt_dia
-from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, PH_X, PH_H, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, DRUM_H_LT, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_H_LO, PUMP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, RAIL_X_L, RAIL_X_R, FAN_A_H, FAN_B_H, FAN_B_YD, FAN_DIAM, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP
+from tbs_drawing import draw_dim_h, draw_dim_v, draw_cl_h, draw_cl_v, hatch_rect, fmt_mm, fmt_dia, fmt_stock
+from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, PH_X, PH_H, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, DRUM_H_LT, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, PUMP_W, PUMP_H_LO, PUMP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, HP_CORNER_X0, HP_CORNER_ENV_T, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, RAIL_X_L, RAIL_X_R, FAN_A_H, FAN_B_H, FAN_B_YD, FAN_DIAM, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP
 
 os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 
@@ -143,9 +143,8 @@ def sheet1():
             ha="left", va="bottom", fontsize=FS_SM-1, color=C_OUT, zorder=8)
 
     # ── LEFT END ZONE — hinged panel + drum ─────────────────────────────────
-    # Hinged panel — stepped profile (rev 4): 40mm corners, 120mm center
-    # Corner zone (40mm) shown as solid, center zone (120mm) as dashed outline
-    ax.add_patch(mpatches.Rectangle((0, 0), PANEL_CORNER_T, C_HGT,
+    # Hinged panel — stepped profile: swinging corner envelope (skin to skin) solid, center zone (120mm) dashed
+    ax.add_patch(mpatches.Rectangle((HP_CORNER_X0, 0), HP_CORNER_ENV_T, C_HGT,
                  facecolor=C_ALUM, edgecolor=C_OUT, linewidth=0.8, alpha=0.7, zorder=4))
     ax.add_patch(mpatches.Rectangle((0, 0), PANEL_CENTER_T, C_HGT,
                  facecolor="none", edgecolor=C_OUT, linewidth=0.6, ls=(0, (4, 3)),
@@ -395,7 +394,7 @@ def sheet2():
                  facecolor="none", edgecolor=C_OUT, linewidth=1.6, zorder=5))
 
     # ── Hinged panel — stepped profile (fills end opening) ──────────────────
-    # Corner zones: Yd=0-653 and Yd=1709-2362, 40mm thick
+    # Swinging corner zones: Yd=180-653 and Yd=1709-2362, skin to skin; fixed left box Yd=0-174, 40mm
     # Center zone: Yd=653-1709, 120mm thick (drum housing)
     ax.add_patch(mpatches.Rectangle((0, 0), C_WID, C_HGT,
                  facecolor=C_ALUM, edgecolor=C_OUT, linewidth=1.0,
@@ -406,7 +405,7 @@ def sheet2():
         ax.plot([yd, yd], [0, C_HGT], color="#C04010", lw=1.0,
                 ls=(0, (5, 3)), alpha=0.7, zorder=4)
     ax.text(C_WID*0.12, C_HGT*0.93,
-            f"HINGED PANEL (STEPPED)\n{C_WID}x{fmt_mm(C_HGT)}\nCorner: {fmt_mm(PANEL_CORNER_T)}  Center: {fmt_mm(PANEL_CENTER_T)}",
+            f"HINGED PANEL (STEPPED)\n{C_WID}x{fmt_mm(C_HGT)}\nSwinging corners: {fmt_stock(HP_CORNER_ENV_T)}\n(skin to skin)\nFixed box: {fmt_mm(PANEL_CORNER_T)}\nCenter: {fmt_mm(PANEL_CENTER_T)}",
             ha="left", va="top", fontsize=FS_SM, color=C_DIM, zorder=6)
 
     # ── Revolving drum (vertical axis, centered at CW/2) ───────────────────────

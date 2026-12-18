@@ -30,8 +30,8 @@ import matplotlib.patches as mpatches
 import os
 
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, fmt_mm, fmt_dia
-from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_W, PH_X, PH_H, PH_D, PH_FNO, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, DRUM_H_LT, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, BA_X, BA_W, BA_H_LO, BA_H_HI, EQPANEL_X, EQPANEL_T, EQPANEL_Z_LO, EQPANEL_Z_HI, PWP_FILTER_X1, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, BB_OD, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, RAIL_X_L, RAIL_X_R, RAIL_SPAN, FAN_A_H, FAN_B_H, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WALL, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_FAN, C_ALUM
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, fmt_mm, fmt_dia, fmt_stock
+from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_W, PH_X, PH_H, PH_D, PH_FNO, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, DRUM_H_LT, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, BA_X, BA_W, BA_H_LO, BA_H_HI, EQPANEL_X, EQPANEL_T, EQPANEL_Z_LO, EQPANEL_Z_HI, PWP_FILTER_X1, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, BB_OD, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, HP_CORNER_X0, HP_CORNER_X1, HP_CORNER_ENV_T, HP_STILE_YD0, HP_FIXED_BOX_YD1, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, RAIL_X_L, RAIL_X_R, RAIL_SPAN, FAN_A_H, FAN_B_H, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WALL, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_FAN, C_ALUM
 
 os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 
@@ -123,15 +123,15 @@ corrugation_marks(ax, C_HGT, 0, C_LEN, step=600)
 
 # ── LEFT END ZONE — revolving drum ────────────────────────────────────────────
 
-# Hinged panel — stepped profile (rev 4): 40mm corner zones, 120mm center zone.
+# Hinged panel — stepped profile: swinging corner bays (2×2 RHS frame + HDPE skins both faces,
+# HP_CORNER_X0..X1 skin to skin), 120mm center zone. The 40mm fixed left box sits behind the corner envelope.
 # In this side elevation (X-H plane), the stepped depth is visible.
-# Corner zones (majority of panel width) shown at 40mm depth inside X=0.
 # Center zone (drum housing, Yd=653-1709) shown at 120mm depth.
 # Container wall (40mm steel) drawn outside at X=-40 to 0.
 ax.add_patch(mpatches.Rectangle((-40, 0), 40, C_HGT,
              facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=0.8, alpha=0.5, zorder=4))
-# Corner zone panel (40mm, X=0 to 40) — visible in side elevation as dominant depth
-ax.add_patch(mpatches.Rectangle((0, 0), PANEL_CORNER_T, C_HGT,
+# Swinging corner envelope — visible in side elevation as dominant depth
+ax.add_patch(mpatches.Rectangle((HP_CORNER_X0, 0), HP_CORNER_ENV_T, C_HGT,
              facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=0.6, alpha=0.7, zorder=4))
 # Center zone panel (120mm, X=0 to 120) — shown as dashed outline behind corner
 ax.add_patch(mpatches.Rectangle((0, 0), PANEL_CENTER_T, C_HGT,
@@ -551,12 +551,12 @@ ldr2(RAIL_X_R, C_HGT - 300, RAIL_X_R - 650, C_HGT - 600,
     f"Floor rail  X={fmt_mm(RAIL_X_R)}\n(right rail, far-end side)", ha="right", fs=FS_SM, color=RAIL_CLR)
 
 # ── LEFT END ZONE (appears on RIGHT in this view) — drum ─────────────────────
-# Hinged panel — stepped profile (rev 4): container wall outside, then
-# corner zones (40mm) and center zone (120mm) inside.
+# Hinged panel — stepped profile: container wall outside, then the swinging
+# corner envelope (skin to skin) and center zone (120mm) inside.
 ax2.add_patch(mpatches.Rectangle((C_LEN, 0), 40, C_HGT,
              facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=0.8, alpha=0.5, zorder=4))
-# Corner zone (40mm inside)
-ax2.add_patch(mpatches.Rectangle((C_LEN - PANEL_CORNER_T, 0), PANEL_CORNER_T, C_HGT,
+# Swinging corner envelope
+ax2.add_patch(mpatches.Rectangle((C_LEN - HP_CORNER_X1, 0), HP_CORNER_ENV_T, C_HGT,
              facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=0.6, alpha=0.4, zorder=4))
 # Center zone outline (120mm inside, dashed — deeper zone behind)
 ax2.add_patch(mpatches.Rectangle((C_LEN - PANEL_CENTER_T, 0), PANEL_CENTER_T, C_HGT,
@@ -828,20 +828,21 @@ def draw_stepped_panel(ax, panel_x_outer, alpha=0.85, swing_deg=0):
     the pivot. panel_x_outer = X of the panel's exterior face (0 = operational).
     Each zone is a polygon through its 4 rotated corners (deg=0 \u21D2 rectangles).
     When swung, only the SWINGING part (Yd PANEL_CUT_YD..FAR_STRIP_YD0) rotates \u2014
-    the fixed near/far strips stay at the door plane (drawn separately), so the
+    the fixed left box stays at the door plane (drawn separately), so the
     swung panel is shorter than the full panel width."""
     zones = [
-        (0, PANEL_CORNER_YD_L, PANEL_CORNER_T, C_HINGE_PANEL),              # near corner (40mm)
-        (PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_T, C_PANEL_C),  # center (120mm)
-        (PANEL_CORNER_YD_R, C_WID, PANEL_CORNER_T, C_HINGE_PANEL),          # far corner (40mm)
+        (0, HP_FIXED_BOX_YD1, 0, PANEL_CORNER_T, C_HINGE_PANEL),                     # fixed left box
+        (HP_STILE_YD0, PANEL_CORNER_YD_L, HP_CORNER_X0, HP_CORNER_X1, C_HINGE_PANEL),  # near swinging corner
+        (PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, 0, PANEL_CENTER_T, C_PANEL_C),          # center
+        (PANEL_CORNER_YD_R, FAR_STRIP_YD0, HP_CORNER_X0, HP_CORNER_X1, C_HINGE_PANEL), # far swinging corner, to the pivot
     ]
     # clip to the swinging part when swung; full width when operational
     yd_lo, yd_hi = (PANEL_CUT_YD, FAR_STRIP_YD0) if swing_deg else (0, C_WID)
-    for yd0, yd1, t, fc in zones:
+    for yd0, yd1, dx0, dx1, fc in zones:
         y0, y1 = max(yd0, yd_lo), min(yd1, yd_hi)
         if y1 <= y0:
             continue
-        x0, x1 = panel_x_outer, panel_x_outer + t
+        x0, x1 = panel_x_outer + dx0, panel_x_outer + dx1
         pts = [_swing(x0, y0, swing_deg), _swing(x1, y0, swing_deg),
                _swing(x1, y1, swing_deg), _swing(x0, y1, swing_deg)]
         ax.add_patch(mpatches.Polygon(pts, closed=True, facecolor=fc,
@@ -924,11 +925,12 @@ draw_container_doors(ax_tr, closed=True)
 draw_pivot_post(ax_tr)
 
 # Ghost: operational (0°) panel position (dashed outline)
-for yd0, w, t in [(0, PANEL_CORNER_YD_L, PANEL_CORNER_T),
-                   (PANEL_CORNER_YD_L, PANEL_CENTER_W, PANEL_CENTER_T),
-                   (PANEL_CORNER_YD_R, C_WID - PANEL_CORNER_YD_R, PANEL_CORNER_T)]:
+for yd0, w, dx0, t in [(0, HP_FIXED_BOX_YD1, 0, PANEL_CORNER_T),
+                        (HP_STILE_YD0, PANEL_CORNER_YD_L - HP_STILE_YD0, HP_CORNER_X0, HP_CORNER_ENV_T),
+                        (PANEL_CORNER_YD_L, PANEL_CENTER_W, 0, PANEL_CENTER_T),
+                        (PANEL_CORNER_YD_R, C_WID - PANEL_CORNER_YD_R, HP_CORNER_X0, HP_CORNER_ENV_T)]:
     ax_tr.add_patch(mpatches.Rectangle(
-        (yd0, OP_PANEL_X), w, t,
+        (yd0, OP_PANEL_X + dx0), w, t,
         facecolor="none", edgecolor=C_GHOST, linewidth=0.8,
         ls=(0, (4, 3)), alpha=0.6, zorder=2))
 
@@ -936,13 +938,12 @@ for yd0, w, t in [(0, PANEL_CORNER_YD_L, PANEL_CORNER_T),
 draw_stepped_panel(ax_tr, OP_PANEL_X, swing_deg=TR_SWING_DEG)
 draw_light_trap_drum(ax_tr, OP_PANEL_X, swing_deg=TR_SWING_DEG)
 
-# Fixed strips (Yd 0..PANEL_CUT_YD near, FAR_STRIP_YD0..C_WID far) do NOT swing —
-# the cargo doors close outboard of the fixed near strip.
-for (y0, y1) in [(0, PANEL_CUT_YD), (FAR_STRIP_YD0, C_WID)]:
-    ax_tr.add_patch(mpatches.Rectangle(
-        (y0, OP_PANEL_X), y1 - y0, PANEL_CORNER_T,
-        facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=1.0,
-        alpha=0.95, zorder=6))
+# The fixed left box (Yd 0..HP_FIXED_BOX_YD1) does NOT swing — the cargo doors close outboard of it.
+# Past the pivot (FAR_STRIP_YD0..C_WID) there is no fixed panel, only the EPDM corner seal.
+ax_tr.add_patch(mpatches.Rectangle(
+    (0, OP_PANEL_X), HP_FIXED_BOX_YD1, PANEL_CORNER_T,
+    facecolor=C_HINGE_PANEL, edgecolor=C_OUT, linewidth=1.0,
+    alpha=0.95, zorder=6))
 
 # Door closure plane line
 ax_tr.plot([0, C_WID], [-CONT_WALL, -CONT_WALL], color="#CC2020", lw=1.2,
@@ -998,8 +999,8 @@ ax_op.text(C_WID - 160, 15, "EPDM seal",
            ha="left", va="center", fontsize=FS_SM - 1, color="#5A3020", zorder=8)
 
 # Panel thickness dims
-draw_dim_v(ax_op, PANEL_CORNER_YD_L / 2, OP_PANEL_X,
-           OP_PANEL_X + PANEL_CORNER_T, f"{fmt_mm(PANEL_CORNER_T)}", fs=FS_SM - 1)
+draw_dim_v(ax_op, PANEL_CORNER_YD_L / 2, OP_PANEL_X + HP_CORNER_X0,
+           OP_PANEL_X + HP_CORNER_X1, f"{fmt_stock(HP_CORNER_ENV_T)}", fs=FS_SM - 1)
 draw_dim_v(ax_op, LT_DRUM_YD_CENTER, OP_PANEL_X,
            OP_PANEL_X + PANEL_CENTER_T, f"{fmt_mm(PANEL_CENTER_T)}", fs=FS_SM - 1, right=True)
 
@@ -1008,7 +1009,7 @@ latch_yds = [200, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, C_WID - 200]
 latch_label_x = -CONT_WALL - DOOR_T - 250  # below the door closure plane
 latch_label_yd = -120  # left of container wall
 for yd in latch_yds:
-    t = PANEL_CORNER_T if (yd < PANEL_CORNER_YD_L or yd > PANEL_CORNER_YD_R) else PANEL_CENTER_T
+    t = HP_CORNER_X1 if (yd < PANEL_CORNER_YD_L or yd > PANEL_CORNER_YD_R) else PANEL_CENTER_T
     ax_op.plot(yd, OP_PANEL_X + t - 5, marker="x", markersize=5,
               color="#CC2020", mew=1.2, zorder=8)
     # Leader line: 45° diagonal from latch marker, then horizontal to label
@@ -1024,7 +1025,7 @@ ax_op.text(latch_label_yd, latch_label_x - 40,
 
 # ── Shared legend (bottom center of figure) ─────────────────────────────────
 legend_items3 = [
-    (C_HINGE_PANEL,    "Panel corner zone (40mm)"),
+    (C_HINGE_PANEL,    f"Panel corner zone (swinging {fmt_stock(HP_CORNER_ENV_T)},\nfixed box {fmt_mm(PANEL_CORNER_T)})"),
     (C_PANEL_C,  "Panel center zone (120mm)"),
     (C_LT_DRUM, "Revolving light trap drum"),
     (C_CONT_DR,  "ISO container door"),

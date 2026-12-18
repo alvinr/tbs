@@ -573,7 +573,7 @@ def cone_right(y):
 # Center zone (Yd=653–1709): full RHS frame housing the Ø800 light-trap housing.
 # rev (2026-07-22): skin firmed to 1/8" (3.18mm) black HDPE — US Plastics 46684
 # (nearest imperial stock; all light-lock plastic now one weld-compatible material).
-PANEL_CORNER_T    = 40    # corner zone ENVELOPE thickness (mm) — HDPE skin + 1"×1"×1/8" 6061 Al stiffener grid + HDPE skin on a 40mm frame (was a solid 3mm Al core; SS/weight audit 2026-07-29)
+PANEL_CORNER_T    = 40    # FIXED left box + fixed ply depth (mm); the swinging corner bays are HP_CORNER_ENV_T (2×2 frame + floating skins)
 PANEL_CENTER_T    = 120   # center zone ENVELOPE thickness (mm) — HDPE skin + 84mm RHS frame + HDPE skin
 PANEL_STEP        = PANEL_CENTER_T - PANEL_CORNER_T  # = 80mm step depth
 PANEL_SKIN_T      = 3.18  # panel skin thickness (mm) — 1/8" black HDPE (US Plastics 46684; rev11 was 18mm ply, nom 1/8″ HDPE), U-channel set
@@ -2046,7 +2046,7 @@ HP_FRAME_JAMB_L     = HP_TOP_RAIL_Z0 - PANEL_FLOOR_GAP                          
 HP_FRAME_NEAR_L     = HP_JAMB_YD_L - (PANEL_CUT_YD + BRACE_RHS)                  # 418.4 — near-corner bottom rail / top beam (each)
 HP_FRAME_FAR_L      = (PIVOT_YD - BRACE_RHS) - (HP_JAMB_YD_R + BRACE_RHS)        # 523.4 — far-corner bottom rail / top beam (each)
 HP_FRAME_RHS_TOTAL  = 2 * HP_FRAME_VERT_L + 2 * HP_FRAME_JAMB_L + 2 * (HP_FRAME_NEAR_L + HP_FRAME_FAR_L)   # ≈10.0 m of 2×2×0.120 (the 2×1 top rail is separate)
-HP_EPDM_W           = 40     # perimeter EPDM seal strip width (on the door-frame landing)
+HP_EPDM_W           = 38.1   # perimeter EPDM seal strip width (on the door-frame landing) — McMaster 8694K97, 1-1/2in
 HP_EPDM_T           = 20     # perimeter EPDM seal thickness (X) — in front of the panel exterior face (X−20..0)
 DOOR_FRAME_X0       = -(HP_EPDM_T + DOOR_FRAME_DEPTH)   # -40 — cargo-door frame exterior face; the frame sits X−40..−20, the perimeter EPDM compresses between its 50mm face (X−20) and the panel exterior face (X0)
 HP_TOP_BRUSH_FLANGE_W = 31.75  # McMaster 8813T426 center-channel holder: 1.250in flange, flat on the door-frame top's BOTTOM face
@@ -2073,6 +2073,9 @@ HP_UCH_T           = 2.381    # 3/32in wall
 HP_UCH_SLOT        = HP_UCH_W - 2 * HP_UCH_T                      # 3/16in slot the skin floats in
 HP_UCH_LEG         = HP_UCH_H - HP_UCH_T                          # inside leg depth
 HP_SKIN_STANDOFF   = HP_UCH_T + (HP_UCH_SLOT - PANEL_SKIN_T) / 2  # frame face → skin, skin centered in the slot
+HP_CORNER_X0       = -(HP_SKIN_STANDOFF + PANEL_SKIN_T)             # -6.35 — swinging corner bay: exterior skin's outer face
+HP_CORNER_X1       = BRACE_RHS + HP_SKIN_STANDOFF + PANEL_SKIN_T    # 57.15 — interior skin's outer face
+HP_CORNER_ENV_T    = HP_CORNER_X1 - HP_CORNER_X0                    # 63.5 — swinging corner, skin to skin (PANEL_CORNER_T = the fixed left box + ply)
 assert HP_UCH_SLOT > PANEL_SKIN_T
 HP_BRUSH_RIVNUT_N    = 9      # 1/4"-20 steel rivnuts (95105A143) in the door-frame top's underside, holding the 8813T426 holder
 HP_BRUSH_RIVNUT_EDGE = 50     # first/last rivnut in from each end; the rest evenly spaced between (mm)
@@ -2148,7 +2151,7 @@ LT_FRAME_ANCHOR_PITCH = 300  # door-frame → container M10 anchor pitch up the 
 # inside the box's exterior wall (welded in before the box is closed). On the stile CL, between the M10 anchors.
 HP_BOX_BOLT_D       = 8
 HP_BOX_BOLT_L       = 60     # M8×60: stile (25.4) + sleeve (20) + box wall (4) + weld nut (6.5) = 55.9, + thread past the nut
-HP_BOX_SLEEVE_OD    = 16     # spacer OD — McMaster 92871A847 18-8 SS M8 spacer, 16 OD × 20 (fits inside the 40mm EPDM strip)
+HP_BOX_SLEEVE_OD    = 16     # spacer OD — McMaster 92871A847 18-8 SS M8 spacer, 16 OD × 20 (fits inside the HP_EPDM_W strip)
 HP_BOX_SLEEVE_L     = HP_EPDM_T   # = the compressed-EPDM gap (frame face → panel exterior face); the sleeve is the compression stop
 HP_BOX_NUT_H        = 6.5    # M8 square weld nut height — McMaster 93975A740
 HP_BOX_NUT_W        = 14     # M8 square weld nut width

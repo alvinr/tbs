@@ -624,8 +624,8 @@ def draw_sheet2():
     # for transport — they no longer slide. Drawn as a faint swung ghost.
     import numpy as _np
     from tbs_constants import (
-        PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CORNER_T, PANEL_CENTER_T,
-        PANEL_CORNER_YD_L, PANEL_CORNER_YD_R,
+        PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CENTER_T,
+        PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, HP_CORNER_X0, HP_CORNER_X1, HP_STILE_YD0, FAR_STRIP_YD0,
     )
     GHOST_ALPHA = 0.18
     GHOST_EC = "#808080"
@@ -639,13 +639,14 @@ def draw_sheet2():
         Xs, Yds = _sw(X, Yd)
         return (ix(Xs), OY + wt + Yds * S_yd)
 
-    # Panel — stepped profile rotated about the pivot (each zone a swung polygon)
-    for (yd_lo, yd_hi, thick) in [
-        (0, PANEL_CORNER_YD_L, PANEL_CORNER_T),
-        (PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_T),
-        (PANEL_CORNER_YD_R, C_WID, PANEL_CORNER_T),
+    # Swinging leaf — stepped profile rotated about the pivot (each zone a swung polygon); the fixed
+    # left box and far strip stay at the door plane
+    for (yd_lo, yd_hi, x_lo, x_hi) in [
+        (HP_STILE_YD0, PANEL_CORNER_YD_L, HP_CORNER_X0, HP_CORNER_X1),
+        (PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, 0, PANEL_CENTER_T),
+        (PANEL_CORNER_YD_R, FAR_STRIP_YD0, HP_CORNER_X0, HP_CORNER_X1),
     ]:
-        poly = [_pt(0, yd_lo), _pt(thick, yd_lo), _pt(thick, yd_hi), _pt(0, yd_hi)]
+        poly = [_pt(x_lo, yd_lo), _pt(x_hi, yd_lo), _pt(x_hi, yd_hi), _pt(x_lo, yd_hi)]
         ax.add_patch(mpatches.Polygon(poly, closed=True,
                      fc="#B0A090", ec=GHOST_EC, lw=1.0, ls=GHOST_LS,
                      alpha=GHOST_ALPHA, zorder=4))

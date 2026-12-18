@@ -109,7 +109,7 @@ screw can share one.
   screw SKU pending). *(−1 SKU; the 5/16 thread family gone.)*
 - **#14 self-drillers — the two 410-SS *structural* anchors are grip-justified, NOT merged** (the IBC foot
   needs 3¼″ through 6mm plate + 28mm ply + steel; the walkway leg needs 2″ — different stacks, like the M12
-  wall lengths). The side-board bracket screws (`bracket-tek-screws`) are 1/4in × 1in 82° flat-head self-drillers, countersunk flush in the angle leg (SKU pending); McMaster **90822A620** (#14×1″ HWH 410-SS) is left on the bonding screw only; the walkway
+  wall lengths). The side-board bracket screws (`bracket-tek-screws`) are McMaster 92485A705 1/4in × 3/4in 82° flat-head thread-cutting screws (410 SS) into a drilled post wall, countersunk flush in the angle leg; McMaster **90822A620** (#14×1″ HWH 410-SS) is left on the bonding screw only; the walkway
   half-lap hold-down (`walkway-arm-holddown`) is an M5×25 18-8 flat-head into a tapped arm (2026-12-15), so it no longer shares it.
 - **⅛″ blind rivets — consolidation EVALUATED, INFEASIBLE (2026-09-07).** No single 1/8″ grip spans both laps:
   the shell/rim laps are 0.188–0.25″ (97525A425) and the housing/surround laps are 0.313–0.375″ (97525A435),

@@ -195,7 +195,7 @@ are the standard values for the grade.
 | CJ | Walkway cantilever arm → front upright (arm end-plate → **rear backing plate**, bolted through the upright; **bearing-type — both bolts above the arm**, clear of the corridor bottom rail + the welded arm; internal crush sleeve per bolt) | M12×100 hex through-bolt | Gr.8.8 zinc | 2 arms × 2 bolts = 4 | **~90 N·m** (85–95 band) | flat both ends | nyloc nut |
 | BC-W | Front-bar wall end → wall-hanger **L-cleat** — the SAME joint as the post end: the bar drops into the L, **1 HORIZONTAL** M12×65 through the vertical leg + the bar's 50mm web (nut on a far-web backing plate). The L is welded to the inside wall plate; the inside + outside plates clamp the container wall via WH | M12×65 hex (92800A481, 18-8 SS) | A2-70 (18-8 SS) | 1 per bar × 8 = 8 | **~50 N·m** with anti-seize | flat | nyloc nut |
 | RP2 | Rear-panel L-bracket → back upright (the leg, toward the sealed end) | shop weld **W7** (no fastener) | — | 6 brackets | — | — | — |
-| SP2 | Side-panel pipe-run L-bracket → side post (screw leg) | 1/4in × 1in 82° flat-head self-drilling screw, #5 point, countersunk flush in the leg so the side board butts it | 410 SS | 2 per bracket × 16 = 32 | driven to seat — no torque spec (self-drilling; light pipe load) | bonded washer | thread-forming, self-locking |
+| SP2 | Side-panel pipe-run L-bracket → side post (screw leg) | [McMaster 92485A705](https://www.mcmaster.com/92485A705/) 1/4in × 3/4in 82° flat-head thread-cutting screw (Type F), into a #1 (0.228in) hole through leg + post wall, leg opened to F (0.257in) and countersunk flush so the side board butts it | 410 SS | 2 per bracket × 16 = 32 | driven to seat — no torque spec (light pipe load) | — (flush CSK head) | thread-cutting, self-locking |
 
 **Marks** (grouped by the part each joint belongs to): **FA** floor-anchor (1 sub-plate self-tap · 2 foot→boss) · **BC** front bar-cleat (**-C** corridor end · **-W** wall end, same detail) · **WH** wall-hanger · **CJ** cantilever-arm joint (walkway arm → upright, IBC-owned) · **RP** rear panel (1 panel→bracket · 2 bracket→post, welded W7 · 3 shirt→block→panel) · **SP** side-panel pipe-run (1 panel→bracket · 2 bracket→post). Welds carry their own **W1–W7** marks (below).
 
@@ -288,7 +288,7 @@ with no welding on-site.** Build in four phases:
 
 **Phase 2 — Bolt-on fit-out (no hot work, on the finished frame).** TEK-screw the pipe-run L-brackets to the posts
 (SP2), then hang the side boards (SP1) screw the rear panel to the welded rear-panel brackets (RP1) and the shirt through its spacer blocks into the rear panel (RP3). Because
-the SP2 screws are self-drillers into the post wall, those brackets can be located, adjusted, or replaced on the painted
+the SP2 screws are thread-cutting screws into a drilled post wall, those brackets can be located, adjusted, or replaced on the painted
 frame without touching a welder.
 
 **Phase 3 — Install + anchor in the container.** Survey the floor cross-member stations (§3.6), lay the floor-anchor

@@ -241,14 +241,14 @@ PARTS: list[Part] = [
          "water", 1, "lot", 10, 11, "Home Depot", part_no="45818207007643", url="https://www.homedepot.com/b/Hardware-Fasteners-Screws/SPAX/N-5yc1vZc2b9Z1z0vxdw",
          spec="RP1: 6× #10 × 3/4in exterior wood screws, sealed-end side, each rear-panel bracket upstand into the rear panel. RP3: 12× #10 × 2-1/2in exterior wood screws from the corridor, shirt → 2-ply spacer block (2× 18mm) → rear panel (~9mm bite). Plus the spacer-block glue. Price est. Candidate: SPAX 1/4in × 3in exterior washer-head structural lag, 12-pack ($10.53) (search listing 2026-12-11 — confirm at order).",
          panel="Corridor"),
-    Part("bracket-tek-screws", "32× 1/4in flat-head self-drilling screws (side-board bracket → post, SP2)", "fasteners-hardware",
-         "water", 32, "ea", 25 / 32, 45 / 32, "McMaster-Carr",
-         spec=(f"1/4in (#14) × 1in, 82° FLAT head (countersunk), self-drilling #5 point (drills to 0.5in — the 3/16in angle leg + the 3mm RHS post "
-               f"wall is ~7.8mm), 410 stainless for the damp container. 2 per bracket × 16 = 32 (SP2): the head sits {SP2_SCREW_HEAD_H}mm deep in the "
-               f"{STEEL_ANGLE_T}mm leg, flush, so the side board butts the leg (IBC frame Sheet 4 Detail E). No weld — they go onto the finished frame. "
-               "Est. — McMaster SKU and price pending (the registry had no flat-head drilling screw; the old 90822A620 hex-washer head stood 6.1mm "
-               "proud and drills only 0.21in)."),
-         panel="Corridor"),
+    Part("bracket-tek-screws", "32× 1/4in × 3/4in flat-head thread-cutting screws, 410 SS (side-board bracket → post, SP2) — 2× 25-pack", "fasteners-hardware",
+         "water", 32, "ea", 2 * 8.89 / 32, 2 * 8.89 / 32, "McMaster-Carr", part_no="92485A705", url="https://www.mcmaster.com/92485A705/",
+         spec=(f"McMaster 92485A705: 410 stainless Phillips flat-head thread-cutting screw, 1/4in Type F (ASME), 20 TPI, 3/4in long, 82° standard "
+               f"head 0.477in × 0.153in ({SP2_SCREW_HEAD_H}mm — flush in the {STEEL_ANGLE_T}mm angle leg, so the side board butts the leg; IBC frame "
+               f"Sheet 4 Detail E). 2 per bracket × 16 = 32 (SP2). Drill #1 (0.228in) through leg + post wall, open the leg to F (0.257in) clearance, "
+               f"countersink 82°, drive — the 3/4in length leaves ~11mm past the 7.8mm grip inside the hollow post. No weld; goes onto the finished frame. "
+               "$8.89/25 × 2 packs (checked 2026-12-18); dims + #1 drill confirmed on the 92485A705 drawing."),
+         panel="Corridor", datasheet="eng-specs/92485A705_Phillips Flat Head Thread-Cutting Screw for Metal.pdf"),
     # — #29 pump-run supports: side ply boards (cut from corridor-panel-ply-18) + TEK-screwed angle L-brackets + cushioned P-clips —
     Part("pump-support-brackets", "16× steel L-brackets (side-panel pipe-run boards) + 4 skid standoff clamps", "fasteners-hardware",
          "water", 1, "lot", 0, 0, "(cut from walkway-right-bearer)",

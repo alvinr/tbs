@@ -1659,10 +1659,11 @@ PROC_TRAY_DRAIN_YD = PROC_TRAY_YD_NEAR  # = 80mm — at the near rim (low edge o
 
 STEEL_ANGLE_LEG    = 25.4         # 1×1×3/16in steel equal-leg angle — leg (mm); one stock for the right-walkway grating bearer + the plywood mounting brackets
 STEEL_ANGLE_T      = 4.8          # 1×1×3/16in steel angle — leg thickness (mm)
-# SP2 — IBC side-post L-bracket screws: 1/4in × 1in 82° flat-head self-drilling (#5 point, 410 SS), countersunk flush in the
+# SP2 — IBC side-post L-bracket screws: McMaster 92485A705, 1/4in × 3/4in 82° flat-head thread-cutting (Type F, 410 SS) into a
+# #1-drilled post wall, countersunk flush in the
 # angle leg so the side board butts the leg (IBC frame Sheet 4 Detail E)
-SP2_SCREW_D, SP2_SCREW_HEAD_D, SP2_SCREW_L = 6.35, 12.9, 25.4
-SP2_SCREW_HEAD_H = round((SP2_SCREW_HEAD_D - SP2_SCREW_D) / (2 * math.tan(math.radians(41))), 1)   # 3.8 — 82° head depth
+SP2_SCREW_D, SP2_SCREW_HEAD_D, SP2_SCREW_HEAD_H, SP2_SCREW_L = 6.35, 12.12, 3.89, 19.05   # 0.477in × 0.153in head (92485A705 listing)
+SP2_PILOT_D, SP2_CLEAR_D = 5.79, 6.53   # #1 (0.228in) through leg + post wall; leg opened to F (0.257in) clearance before countersinking
 assert SP2_SCREW_HEAD_H < STEEL_ANGLE_T
 BV05_X             = PH_X - 150   # BV-05 selector + BV-06 on/off riser X on the pinhole wall — 150mm toward the EP of the pinhole centerline, clear of the tray-sump suction riser
 BV05_YD            = 0           # BV-05 spray selector on pinhole wall (Yd=0) — reserved (spec; not yet drawn)

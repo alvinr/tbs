@@ -1561,8 +1561,9 @@ PARTS: list[Part] = [
     Part("panel-fanb-ply", "Fan B near-corner ply (swinging mount panel + fixed side part from the SYP sheets A–C offcut; cooler base from the UV-white sheet D)", "timber-ply",
          "panel", 1, "cut from the SYP sheets A–C", 0.0, 0.0, "shared (Plywood Cut Sheets)", part_no="303564747", url="https://www.homedepot.com/p/303564747",
          spec='23/32" (18mm) RTD Southern Yellow Pine exterior sheathing. The Fan B near corner is THREE ply pieces: '
-              'the SWINGING fan-mount panel (473×943, Yd180→653, carries the Ø150 fan CENTERED, travels with the hinge '
-              'leaf), the FIXED side part (180×943, Yd0→180, stays on the pinhole side), and the pull-out corner apron '
+              'the SWINGING fan-mount band (415×890 cut, set into the near corner bay stile → near jamb on the bottom beam, '
+              'exterior face flush with the frame; carries the fan, travels with the hinge leaf; bare ply, edges sealed + '
+              'painted — hingepanel Sheets 11/13), the FIXED side part (180×940, Yd0→180, stays on the pinhole side), and the pull-out corner apron '
               '(base + strips + lip cleats, billed separately as panel-bottom-apron). Those two upright pieces NEST INTO THE SYP OFFCUT (Plywood Cut Sheets, sheets A–C) and the cooler stowage '
               'base plate (600×350) is cut from the UV-white sheet D, so no separate sheet is bought '
               '(was a dedicated ¾" PT sheet, retired 2026-09-30). STANDARD exterior per the project rule — PT was '
@@ -1575,6 +1576,12 @@ PARTS: list[Part] = [
     Part("panel-u-channel", "Aluminum U-channel, 3/16in slot (McMaster 9001K936, 8 ft)", "aluminum",
          "panel", 17, "ea", 18.77, 18.77, "McMaster-Carr", part_no="9001K936", url="https://www.mcmaster.com/9001K936/", modeled_const="HP_UCH_W", datasheet="eng-specs/9001K936_Architectural 6063 Aluminum U-Channel.pdf",
          spec="Gasket retainer + 1/8\" HDPE-skin retention (perimeter + housing-surround + stiffener grid). SECTION: Architectural 6063 aluminum U-channel, 3/32in wall, 1/2in high × 3/8in wide outside → 0.19in (4.8mm) inside slot × 0.41in (10.3mm) inside leg: ~1.6mm play round the 3.18mm PANEL_SKIN_T skin, so it floats (hingepanel Sheet 20 note 2). Its inner leg is BONDED flat on the frame face with DP8010 (panel DP8010 line), open end flush with the frame's bay edge — no rivets (a rivet head would sit in the slot the skin slides in); the skin stands HP_SKIN_STANDOFF (3.2mm) off the face. TOTAL LENGTH: 40m → 17 × 8 ft sticks (41.5m). $18.77 per 8 ft stick (checked 2026-12-17)."),
+    Part("panel-fanb-band-fix", "Fan-B band fixings: 6 welded frame tabs + M8 bolts/tee-nuts + the 2×4 top cleat + screws", "fasteners-hardware",
+         "panel", 1, "lot", 15, 25, "Home Depot", "McMaster-Carr",
+         spec="Hingepanel Sheet 13 Details B/C. Band → frame: 6 flat tabs 6 × 36 × 40mm cut from steel flat-bar offcut, welded edge-on to the free-edge stile + near jamb bay faces (3 each), lying on the ply's interior face; 6× M8 × 20mm hex bolts from the interior into 6× M8 pronged tee-nuts set from the ply's exterior face (flange counterbored flush). Top cleat: one 8 ft 2×4 ripped to 33 × 38mm × 415mm (the near interior skin's bottom channel bonds to it), glued (panel-gflex) + 4× #8 × 1-1/2in flat-head wood screws from the ply's exterior face. Est.; firm at order."),
+    Part("panel-gflex", "West System G/flex 650-8 toughened epoxy (two 4 fl oz bottles)", "adhesives-finishes",
+         "panel", 1, "ea", 32.14, 35.74, "Aircraft Spruce", "Zoro", part_no="650-8", url="https://www.aircraftspruce.com/catalog/cspages/gflex3.php",
+         spec="Aluminum → wood bonds DP8010 is not specified for: the two near-corner skin bottom channels (9001K936) onto the Fan-B ply face and the top cleat face, and the cleat → ply glue line (hingepanel Sheet 13 Detail C, Sheet 20 note 7). West System lists aluminum, metals and difficult-to-bond woods; 1:1 mix. $35.74 Aircraft Spruce / $32.14 Zoro (search listing, checked 2026-12-17 — confirm at order)."),
     Part("ll-dp8010", "3M Scotch-Weld DP8010 structural acrylic adhesive (1.52 fl oz / 45 mL cartridge)", "adhesives-finishes",
          "panel", 3, "ea", 76.29, 76.29, "McMaster-Carr", "3M", part_no="7467A36", url="https://www.mcmaster.com/7467A36/",
          spec="Bonds the 9001K936 edge channel's inner leg (12.7mm wide) flat on the frame face, ~40m: a ~0.2mm bond line ≈ 100 mL + nozzle waste → 3 cartridges. Clean + prime the steel. Same SKU as the light-trap laps (lightlock line). $76.29 firm."),

@@ -16,7 +16,7 @@ import matplotlib.patches as mpatches
 import math
 import os
 from tbs_constants import FAN_A_EXT_FRAME, FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D
-from tbs_constants import PANEL_FAN_PLY_T, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, LOUVRE_STUD_TRIM, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, PANEL_SKIN_T
+from tbs_constants import PANEL_FAN_PLY_T, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, LOUVRE_STUD_TRIM, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH
 from tbs_constants import (
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL,
     FAN_DIAM, DUCT_DEPTH, DUCT_HEIGHT,
@@ -713,7 +713,7 @@ def draw_sheet2():
 # ─────────────────────────────────────────────────────────────────────────────
 
 def draw_sheet3():
-    C_WOOD, C_HDPE = "#C9A66B", "#7FA8C9"
+    C_WOOD = "#C9A66B"
 
     DD    = DUCT_DEPTH               # 300 baffle duct
     DH    = DUCT_HEIGHT             # 200
@@ -724,14 +724,13 @@ def draw_sheet3():
     FL_OH = 30                      # flange overhang past the duct
     FL_T  = 5                       # flange plate thickness
     PLY_T = PANEL_FAN_PLY_T         # plywood band
-    SKIN_T = 6                      # 1/8" HDPE skin (exaggerated for legibility)
     AW, AT = FAN_B_ADAPT_W, FAN_B_ADAPT_T   # louvre adapter plate (3mm 5052)
     CW = LOUVRE_CUT_W                       # louvre opening, cut through the band (this plan cuts its width)
 
     # X = 0 at the plywood band's EXTERIOR face. Exterior (air in) on −X, interior on +X.
     PLY_X0 = 0
     PLY_X1 = PLY_T                   # 18 — ply interior face
-    MFX    = PLY_X1 + SKIN_T         # 24 — interior skin face: the duct's mounting flange seats here
+    MFX    = PLY_X1                  # ply interior face: the duct's mounting flange seats here
     DX     = MFX + FL_T              # 29 — baffle duct starts behind its mounting flange
     FX     = DX + DD                 # duct interior mouth — the fan butts its turned-out flange here
     DZ     = 150                     # duct bottom
@@ -741,10 +740,10 @@ def draw_sheet3():
     wz0    = DZ - FL_OH
     wz1    = DZ + DH + FL_OH
     pz0, pz1 = FCZ - AW / 2 - 25, FCZ + AW / 2 + 25     # panel drawn past the adapter plate
-    GX     = PLY_X0 - SKIN_T          # exterior skin face: the adapter plate seats here
+    GX     = PLY_X0                   # ply exterior face: the adapter plate seats here
 
-    def dx(real):                     # true depth from the exterior skin face → drawn X (skin exaggerated)
-        return GX + real * SKIN_T / PANEL_SKIN_T if real <= PANEL_SKIN_T else real - PANEL_SKIN_T
+    def dx(real):                     # depth from the exterior face → drawn X
+        return GX + real
 
     fig, ax = plt.subplots(figsize=(24, 14), dpi=DIAGRAM_DPI)
     fig.patch.set_facecolor("white"); ax.set_facecolor("white")
@@ -759,21 +758,15 @@ def draw_sheet3():
             "captive tee-nuts (hingepanel Sheet 11), the louvre on an adapter plate outside  ·  Exterior left → Interior right  ·  Dimensions in mm",
             ha="center", va="center", fontsize=8.0, color=C_DIM)
 
-    # ── Hinge PANEL at the Fan-B corner: 1/8" HDPE skin · 18mm plywood band · 1/8" HDPE skin, the louvre
-    #    opening cut through all three layers ──
+    # ── Hinge PANEL at the Fan-B corner: the bare 18mm plywood band, the louvre opening cut through ──
     cut0, cut1 = FCZ - CW / 2, FCZ + CW / 2
-    for x0, w, fc in [(PLY_X0 - SKIN_T, SKIN_T, C_HDPE),             # exterior HDPE skin
-                      (PLY_X0, PLY_T, C_WOOD),                       # 18mm plywood band
-                      (PLY_X1, SKIN_T, C_HDPE)]:                     # interior HDPE skin
-        draw_rect(ax, x0, pz0, w, cut0 - pz0, fc=fc, lw=1.3, zorder=5)      # below the opening
-        draw_rect(ax, x0, cut1, w, pz1 - cut1, fc=fc, lw=1.3, zorder=5)     # above the opening
-    ann(ax, f"{fmt_mm(PLY_T)} exterior PLYWOOD band\n(Fan-B mount — hingepanel Sheet 11)",
+    draw_rect(ax, PLY_X0, pz0, PLY_T, cut0 - pz0, fc=C_WOOD, lw=1.3, zorder=5)      # below the opening
+    draw_rect(ax, PLY_X0, cut1, PLY_T, pz1 - cut1, fc=C_WOOD, lw=1.3, zorder=5)     # above the opening
+    ann(ax, f"{fmt_mm(PLY_T)} exterior PLYWOOD band, bare — edges sealed + painted\n(Fan-B mount — hingepanel Sheet 11)",
         (PLY_X0 + PLY_T / 2, pz1 - 5), (PLY_X0 + 90, pz1 + 22))
-    ann(ax, "1/8\" HDPE skin\n(each face)",
-        (PLY_X1 + SKIN_T / 2, pz0 + 12), (PLY_X1 + 70, pz0 - 22))
     draw_dim_v(ax, GX - AT - LOUVRE_T - LOUVRE_HOOD - 12, cut0, cut1, f"{fmt_mm(CW)} louvre opening", fs=6.5, zorder=10, color=C_DIM, right=False)
 
-    # ── Louvre (McMaster 5708N17) on a 3mm 5052 adapter plate on the exterior skin ──
+    # ── Louvre (McMaster 5708N17) on a 3mm 5052 adapter plate on the ply exterior face ──
     ax0 = GX - AT
     for z0, z1 in [(FCZ - AW / 2, cut0), (cut1, FCZ + AW / 2)]:
         draw_rect(ax, ax0, z0, AT, z1 - z0, fc=C_ALUM, lw=1.1, zorder=7)
@@ -801,11 +794,11 @@ def draw_sheet3():
         (ax0, FCZ - FAN_B_ADAPT_SCR_Y), (lx0 - 260, FCZ - FAN_B_ADAPT_SCR_Y - 40))
     draw_dim_h(ax, GX, dx(FAN_B_POCKET_DEPTH), pz0 - 8, f"{fmt_mm(FAN_B_POCKET_DEPTH)} pocket", fs=6.5, zorder=10, color=C_DIM, above=False)
 
-    # ── Duct MOUNTING FLANGE on the interior skin; 2× M8 from the interior through flange + skin into captive
+    # ── Duct MOUNTING FLANGE on the ply interior face; 2× M8 from the interior through the flange into captive
     #    TEE-NUTS in the ply, at the flange TOP + BOTTOM (above + below this cut — hidden) ──
     for z0, z1 in [(wz0, FCZ - FAN_DIAM / 2), (FCZ + FAN_DIAM / 2, wz1)]:
         draw_rect(ax, MFX, z0, FL_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
-    ann(ax, "duct MOUNTING FLANGE\n(on the interior skin)",
+    ann(ax, "duct MOUNTING FLANGE\n(on the ply interior face)",
         (MFX + FL_T / 2, wz0 + 4), (MFX + 70, wz0 - 45))
     hid = dict(fill=False, ec=C_OUT, lw=0.8, ls=(0, (3, 2)), zorder=8)          # hidden: above/below the cut
     ax.add_patch(mpatches.Rectangle((PLY_X0, FCZ - 4), MFX + FL_T - PLY_X0, 8, **hid))         # M8 shank
@@ -881,7 +874,7 @@ def draw_sheet3():
     title_block(ax, "SHEET 3 OF 5",
                 drawing_title="FAN B MOUNT — PLYWOOD PANEL (TEE-NUT FIXING)",
                 subtitle=f"Fan B on the swinging cargo-door panel  ·  fan INSIDE at the duct mouth  ·  M8 into captive tee-nuts in the {fmt_mm(PLY_T)} ply  ·  louvre on an adapter plate outside",
-                scale_note="Dimensions in mm — skin/ply thickness exaggerated",
+                scale_note="Dimensions in mm",
                 doc_id="TBS-LT · Light Trap & Ventilation")
     plt.savefig(os.path.join(DIAGRAMS_DIR, "ventilation-sheet3.png"), dpi=DIAGRAM_DPI, bbox_inches="tight",
                 pad_inches=0.10, facecolor="white")

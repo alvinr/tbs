@@ -1897,16 +1897,10 @@ WALKWAY_BRACKET_SPACING = CONTAINER_RIB_SPACING  # bracket spacing along walkway
 # if a future leg comes within 50mm. Center zone (drum bay, Yd PANEL_CORNER_YD_L..R) stays at PANEL_FLOOR_GAP.
 PANEL_FLOOR_GAP_SIDE = max(282, WALKWAY_BRACKET_H + 50)  # 282 — corner-zone stepped panel bottom (mm); see above
 PANEL_BOTTOM_STEP    = PANEL_FLOOR_GAP_SIDE - PANEL_FLOOR_GAP                                  # corner step-up
-# Fan B near corner — split into a SWINGING plywood mount panel (carries the fan, travels with the leaf)
-# and a FIXED plywood side part (stays on the pinhole side). Both run floor-gap line → band top; the swing
-# cut (PANEL_CUT_YD) divides them. Single source for hingepanel Sheet 11 + lighttrap + overview + the cut sheet.
-FAN_B_BAND_W = PANEL_CORNER_YD_L - PANEL_CUT_YD           # 473 — SWINGING mount-panel width (Yd180→653); fan centered on it
+# Fan B near corner — a SWINGING plywood mount band (carries the fan, travels with the leaf; FAN_B_BAND_*, after
+# HP_CORNER_BAYS) and a FIXED plywood side part (stays on the pinhole side, floor-gap line → band top).
 FAN_B_FIXED_W = PANEL_CUT_YD                             # 180 — FIXED side-part width (Yd0→180, to the pinhole side)
-FAN_B_BAND_H = PANEL_FAN_BAND_Z - PANEL_FLOOR_GAP_SIDE    # 943 — height (both pieces) = floor-gap line (282) → band top (1225)
-# 5mm CUT sizes for the Fan-B swinging band (between-members → round DOWN into its opening; single
-# source read by the lighttrap 3D, hingepanel Sheet 11, and the plywood cut sheet).
-FAN_B_BAND_W_CUT = FAN_B_BAND_W - FAN_B_BAND_W % 5        # 470 — swinging panel cut width (473 opening)
-FAN_B_BAND_H_CUT = FAN_B_BAND_H - FAN_B_BAND_H % 5        # 940 — band cut height (943 opening)
+FAN_B_FIXED_H_CUT = (PANEL_FAN_BAND_Z - PANEL_FLOOR_GAP_SIDE) // 5 * 5   # 940 — fixed side-part cut height (943 opening)
 # Cantilever bracket ARM section — REDESIGNED to the US IBC/OSHA basis (60 psf + 300 lbf concentrated,
 # IBC Table 1607.1; walkway_load.py). The as-drawn 8mm×10mm plate arm yielded at ~25 lbf; the governing
 # case is the 300 lbf tip point load (M = 400 N·m std / 667 N·m widened). Arm DEPTH is capped at 25.4mm
@@ -2095,6 +2089,25 @@ HP_STILE_YD0        = HP_STILE_CL_YD - BRACE_RHS / 2   # 179.6
 # the frame members' inner edges; the U-channels bond on the frame round it. The near bay starts at the Fan-B ply band top.
 HP_CORNER_BAYS = (("NEAR", HP_STILE_YD0 + BRACE_RHS, HP_JAMB_YD_L, PANEL_FAN_BAND_Z, LT_CAGE_TOP - BRACE_RHS),
                   ("FAR", HP_JAMB_YD_R + BRACE_RHS, PIVOT_YD - HP_STILE_W, PANEL_FLOOR_GAP_SIDE + BRACE_RHS, LT_CAGE_TOP - BRACE_RHS))
+# Fan-B mount band: bare 18mm exterior ply set INTO the near corner bay below the skins (free-edge stile → near jamb,
+# bottom beam → PANEL_FAN_BAND_Z), exterior face flush with the frame's (X0), on flat tabs welded to the stile + jamb
+# (hingepanel Sheet 13 Detail B). 5mm cut sizes round DOWN into the opening; the band top sits at PANEL_FAN_BAND_Z.
+FAN_B_BAND_Y0 = HP_STILE_YD0 + BRACE_RHS                  # 230.4 — opening near edge (stile face)
+FAN_B_BAND_W = HP_JAMB_YD_L - FAN_B_BAND_Y0               # 418.8 — opening width
+FAN_B_BAND_H = PANEL_FAN_BAND_Z - (PANEL_FLOOR_GAP_SIDE + BRACE_RHS)   # 892.2 — bottom beam top → band top
+FAN_B_BAND_W_CUT = int(FAN_B_BAND_W // 5 * 5)                 # 415
+FAN_B_BAND_H_CUT = int(FAN_B_BAND_H // 5 * 5)                 # 890
+FAN_B_BAND_YC = FAN_B_BAND_Y0 + FAN_B_BAND_W / 2          # 439.8 — band CL (Yd), cut centered in the opening
+# The near skins' bottom channels land on the band (Option A, Sheet 13 Detail C): the exterior one on the ply face, the
+# interior one on a timber cleat glued + screwed along the ply's interior top edge, its face flush with the frame's.
+HP_BAND_CLEAT_T = BRACE_RHS - PANEL_FAN_PLY_T             # 32.8 — X, ply interior face → frame interior face
+HP_BAND_CLEAT_H = 38.1                                    # Z — a 2×4 ripped to width (1.5in actual)
+# Band → frame: flat steel tabs welded edge-on to the stile + jamb bay faces, lying on the ply's interior face; one M8
+# per tab from the interior into a pronged tee-nut set from the exterior face (Sheet 13 Detail B, Sheet 11 holes).
+HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H = 6, 36, 40   # thickness (X) · reach off the member face (Yd) · height (Z)
+HP_BAND_TAB_BOLT = 25                                     # bolt CL off the member face (Yd)
+HP_BAND_TAB_ZS = (120, 440, 760)                          # tab CLs up from the band bottom, each edge
+assert HP_BAND_TAB_ZS[-1] + HP_BAND_TAB_H / 2 < FAN_B_BAND_H_CUT - HP_BAND_CLEAT_H   # clear of the top cleat
 
 
 def hp_skin_gap(span):
@@ -2664,8 +2677,7 @@ FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T = 320, 290, 3
 FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z = 145, 130       # #10 SS wood-screw half-pitch (outside the louvre plate)
 LOUVRE_STUD_TRIM = 14                                # Fan B studs cut to this length behind the louvre plate (mm)
 FAN_B_POCKET_D, FAN_B_POCKET_DEPTH = 14, 12          # nut pockets in the band (clear a 1/4-20 nut's corners)
-FAN_B_PANEL_T = 2 * PANEL_SKIN_T + PANEL_FAN_PLY_T    # real build at the fan: HDPE skin + 18mm ply + HDPE skin
-assert LOUVRE_STUD_TRIM - FAN_B_ADAPT_T < FAN_B_POCKET_DEPTH < FAN_B_PANEL_T - PANEL_SKIN_T
+assert LOUVRE_STUD_TRIM - FAN_B_ADAPT_T < FAN_B_POCKET_DEPTH < PANEL_FAN_PLY_T   # the band is bare ply: the pocket stops inside it
 assert FAN_B_ADAPT_SCR_Y > LOUVRE_W / 2 + 5 and FAN_B_ADAPT_SCR_Z > LOUVRE_H / 2 + 5
 assert LOUVRE_STUD_PX / 2 - FAN_B_POCKET_D / 2 - LOUVRE_CUT_W / 2 >= 5   # ply web between a pocket and the cutout
 FAN_A_H     = round(XPORT_BOX_Z1 + XPORT_BOX_T + XPORT_BOX_FLANGE + 5 + FAN_A_EXT_FRAME / 2)   # 2153 — fan A center height AFF (mm): its exterior grille frame sits 5mm above the X-port recess box flange, on the sealed end wall in the clear plumbing corridor
@@ -2677,7 +2689,8 @@ FAN_B_H     = 700    # fan B center height AFF (mm — LOW; intake near floor). 
 # wall — its conduit then runs along that wall; only a flex whip (with swing slack)
 # bridges to the swinging panel so it follows the ~56° transport rotation.
 FAN_A_YD    = EXT_FILL_YD  # = 1181mm — directly ABOVE the X1 fill port, in the 270mm plumbing corridor (clear full-height of the 1000L stack; relocated from Yd1996, which the taller 1000L totes buried — see ibc-reconfig-v2)
-FAN_B_YD    = (PANEL_CUT_YD + PANEL_CORNER_YD_L) // 2  # 416 — CENTERED (whole mm; the 473 span is odd, so 0.5 left of true center) on the swinging Fan-B mount panel (Yd PANEL_CUT_YD→PANEL_CORNER_YD_L); derived so the fan tracks the panel.
+FAN_B_YD    = (PANEL_CUT_YD + PANEL_CORNER_YD_L) // 2  # 416 — fan CL: the cut → near-jamb span center; 24mm toward the stile of the band CL (FAN_B_BAND_YC)
+assert FAN_B_BAND_Y0 + 20 < FAN_B_YD - FAN_B_ADAPT_W / 2 and FAN_B_YD + FAN_B_ADAPT_W / 2 < FAN_B_BAND_Y0 + FAN_B_BAND_W - 20   # adapter plate inside the band
 
 # Baffle duct (one per fan, welded galvanized steel)
 # Fan A: duct extends into container interior from wall

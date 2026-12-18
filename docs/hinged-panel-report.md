@@ -101,12 +101,12 @@ is slightly lower than the whole-panel figure carried in the
 <!-- BEGIN movable:table -->
 | Group | Component | Construction | kg |
 |-------|-----------|-------------|---:|
-| **A · Skins + frame** | Fan ply band (18mm) | Fan B corner, 0.473m × 1.01m, 2 faces | 10.3 |
+| **A · Skins + frame** | Fan ply band (18mm) | Fan B corner, 0.415m × 0.89m, set into the bay | 4.0 |
 |  | HDPE corner skins (1/8") | near above band + far, 2 faces | 12.3 |
 |  | Corner Al stiffener grid | 1×1×1/8 6061 angle, 6.88m | 2.8 |
 |  | Center RHS frame | 2×2×0.120in SHS, 11.1m total | 50.8 |
 |  | HDPE center skins (1/8") | 2×1/8" HDPE, Ø800 aperture deducted | 12.2 |
-| | **A subtotal** | | **88.4** |
+| | **A subtotal** | | **82.1** |
 | **B · Housing** | HDPE housing shell | Ø800×3/16", two 80° openings | 12.5 |
 |  | Steel flange/hub inserts | bolt inserts, isolation | 6.0 |
 | | **B subtotal** | | **18.5** |
@@ -131,12 +131,12 @@ is slightly lower than the whole-panel figure carried in the
 | **H · Pivot (rotating)** | Thrust + journal bearings | carry leaf at pivot | 8.0 |
 |  | Pivot collar / hub | clamps to leaf | 5.0 |
 | | **H subtotal** | | **13.0** |
-| | **MOVABLE TOTAL (carried-rotating)** | | **≈274** |
+| | **MOVABLE TOTAL (carried-rotating)** | | **≈268** |
 | | *+ transport-only locks (stays + 4 saddles)* | engaged only when swung | +6 |
 
-**By material:** steel 190 kg (69%), HDPE 68 kg (25%), plywood 10 kg (4%), aluminum 3 kg (1%), EPDM/other 3 kg (1%).
+**By material:** steel 190 kg (71%), HDPE 68 kg (25%), plywood 4 kg (1%), aluminum 3 kg (1%), EPDM/other 3 kg (1%).
 
-**Pivot loads.** The movable mass sits 1.16m from the swing axis (mass-weighted plan centroid), so it puts **3.1 kN·m** on the pivot post against the 3.6 kN·m the post is sized for, and **274 kg** on the thrust bearing against its 330 kg design load (§5.5). The hub reacts that moment through its two bushings as a 1.8 kN force pair. With the post held at floor and roof, the floor end sees 1.6 kN shear and 0.23 kN·m, which loads each floor-plate M12 to 1.3 kN (M12 Gr.8.8 proof load 50.6 kN).
+**Pivot loads.** The movable mass sits 1.14m from the swing axis (mass-weighted plan centroid), so it puts **3.0 kN·m** on the pivot post against the 3.6 kN·m the post is sized for, and **268 kg** on the thrust bearing against its 330 kg design load (§5.5). The hub reacts that moment through its two bushings as a 1.7 kN force pair. With the post held at floor and roof, the floor end sees 1.5 kN shear and 0.22 kN·m, which loads each floor-plate M12 to 1.2 kN (M12 Gr.8.8 proof load 50.6 kN).
 <!-- END movable:table -->
 
 All light-lock plastic — skins, drum, bay, housing — is one weld-compatible HDPE.
@@ -155,8 +155,14 @@ wet darkroom, and weld-sealed with the same material and process as the drum and
 Each sheet floats in its U-channel to absorb HDPE's higher thermal expansion, and a
 1"×1"×⅛" aluminum stiffener grid at ~400–450mm centers keeps the sheet flat at the EPDM seal
 line. The one exception is the Fan B corner, which carries an **18mm plywood band** (bottom
-up to 1,225mm) for rigid fan/duct mounting and screw retention; its openings, pockets and
-pilot holes are on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
+up to 1,225mm) for rigid fan/duct mounting and screw retention. The band is bare exterior ply
+set into the near corner bay, its exterior face flush with the frame's, on six flat tabs welded
+to the stile and jamb. Its openings, pockets and pilot holes are on Sheet 11 and its tabs on
+Sheet 13 ([Appendix A](#appendix-a-fabrication-drawings)). The near skins' bottom edge lands on
+the band rather than on steel: the exterior channel bonds to the ply face and the interior one to
+a cleat along the ply's top edge, both with a toughened epoxy
+([West System G/flex 650](https://www.aircraftspruce.com/catalog/cspages/gflex3.php)) in place of DP8010
+(Sheet 13 Detail C).
 
 The band's plywood stock and cut nesting are single-sourced on the
 [Plywood Cut Sheets](plywood-cut-sheets.md) — it is cut, with the corridor and pinhole-wall
@@ -537,11 +543,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,884<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,938<!-- END costing:hp-panel-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,931<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,998<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,400<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,871<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,884<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$2,154<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$849<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$999<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,017<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$10,962<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,064<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$11,022<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 
@@ -604,7 +610,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 | 9 | Swinging-panel steel frame (exterior) | Mirror elevation from outside the door: the fastener/hardware face |
 | 11 | Fan-B mount band | 18mm ply band: louvre opening, nut pockets, adapter-plate pilots, duct tee-nuts, frame-tab tee-nut holes |
 | 12 | Door-frame hardware | Detail A: cam-latch bridge tab, stand-off bar, strike doubler and release slot; Detail B: top brush strip in its Al holder under the frame top |
-| 13 | Plywood → frame attachment | Welded L-tab and captive tee-nut: tab, upstand plate and M8 bolt position |
+| 13 | Fan-B ply band → frame + near skin bottom edge | Detail B: flat tab welded to the stile / jamb, M8 into a captive tee-nut. Detail C: the near skins' bottom channels bonded to the ply face and its top cleat |
 | 14 | Hub hinge brackets | Heights of the three brackets up the hub, bracket plate section and fillet welds to the hub and pivot-edge stile |
 | 18 | Pivot + transport-lock plates | Detail A: pivot floor mount plate; Detail B: transport-stay D-ring on a near bay beam; Detail C: near-wall anchor plate; Detail D: wall-anchor stay eye — outlines, hole patterns, thicknesses and welds |
 | Light-Trap 2 | Fixed housing | Developed flat: two 100° arc panels, the axle-beam notch in each, the H-mullion edges and the sill/header band pieces |
@@ -636,7 +642,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 **Sheet 12 — Door-Frame Hardware: cam-latch keeper + brush-strip holder (two details)** — the transport lock is drawn on Sheet 17, its plates on Sheet 18.
 ![TBS-001 Hinged Panel — Sheet 12: Frame Hardware Attachments](assets/hingepanel-sheet12.png)
 
-**Sheet 13 — Plywood → Frame Attachment (enlarged): welded tab + captive tee-nut**
+**Sheet 13 — Fan-B Ply Band: frame tabs (Detail B) + the near skins' bottom edge on the band (Detail C)**
 ![TBS-001 Hinged Panel — Sheet 13: Plywood → Frame Attachment](assets/hingepanel-sheet13.png)
 
 **Sheet 14 — Frame → Pivot-Post Connection: the 3 welded hinge brackets tying the moving hub to the center-zone jamb**

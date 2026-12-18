@@ -39,7 +39,7 @@ import tbs_draw as draw                          # shared drawing/material primi
 # metal-cap / rim-angle constants imported directly (ov re-exports the rest); keeps this
 # model self-contained so a lighttrap re-send doesn't force an edit to the plumbing-bearing
 # generate_sketchup_model.py (which would trip the interference-report gate).
-from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, LOUVRE_CUT_W, LOUVRE_CUT_H
+from tbs_constants import LT_CAP_TOP_T, LT_CAP_OD, LT_RIM_LEG, LT_RIM_T, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_STRIP_LEG, LT_STRIP_T, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_WIPER_N, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_RUN_GAP, LT_END_SEAL_W, LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_BBEAM_H, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_BBEAM_Z1, LT_LBRG_Z0, LT_TOPRING_OD, LT_COLLAR_OD, LT_RIVET_PITCH, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_Z_TOP, LT_HOUSING_RING_Z_BOT, C_LT_DRUM, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_BAND_YC, HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, PANEL_FAN_PLY_T, PANEL_FAN_BAND_Z, FAN_B_BAND_Y0, FAN_B_BAND_W, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_ZS, LOUVRE_CUT_W, LOUVRE_CUT_H
 
 # ── pull in shared helpers + constants ───────────────────────────────────────
 ruby_box, ruby_cylinder = draw.ruby_box, draw.ruby_cylinder
@@ -1053,16 +1053,24 @@ def door_leaf_local(side):
 # ── Fan B on the hinge panel (reused from Overview's shared builder) ─────────
 
 def fan_b_mount_panel(alpha=0.5):
-    """SWINGING Fan-B plywood mount panel (Yd CUT→PANEL_CORNER_YD_L = 473×943, fan CENTERED on it,
-    floor-gap line → band top). SHARED single source: lighttrap dc_body (swings) + overview (static,
-    in place) both emit THIS, so the band can't drift between the two models."""
-    y0, z0, y1, z1 = CUT, PANEL_FLOOR_GAP_SIDE, CUT + FAN_B_BAND_W_CUT, PANEL_FLOOR_GAP_SIDE + FAN_B_BAND_H_CUT   # 470×940 cut
+    """SWINGING Fan-B mount band: bare 18mm ply set into the near corner bay (free-edge stile → near jamb, bottom beam →
+    PANEL_FAN_BAND_Z), exterior face flush with the frame at X0, louvre opening cut through; plus the cleat along its
+    interior top edge that the near interior skin's bottom channel bonds to (hingepanel Sheet 13 Details B/C). SHARED
+    single source: lighttrap dc_body (swings) + overview (static, in place) both emit THIS."""
+    y0 = FAN_B_BAND_YC - FAN_B_BAND_W_CUT / 2
+    y1, z1 = y0 + FAN_B_BAND_W_CUT, PANEL_FAN_BAND_Z
+    z0 = z1 - FAN_B_BAND_H_CUT
     cy0, cy1 = FAN_B_YD - LOUVRE_CUT_W / 2, FAN_B_YD + LOUVRE_CUT_W / 2      # louvre opening cut through the band
     cz0, cz1 = FAN_B_H - LOUVRE_CUT_H / 2, FAN_B_H + LOUVRE_CUT_H / 2
-    return '\n'.join(ruby_box(f"Fan B mount band (18mm ply) {nm}", 0, a, b, em.FAN_B_BAND_T, w, h, color=C_PLY, alpha=alpha)
-                     for nm, a, b, w, h in (("below", y0, z0, y1 - y0, cz0 - z0), ("above", y0, cz1, y1 - y0, z1 - cz1),
-                                            ("left", y0, cz0, cy0 - y0, cz1 - cz0), ("right", cy1, cz0, y1 - cy1, cz1 - cz0)))
-
+    out = [ruby_box(f"Fan B mount band (18mm ply) {nm}", 0, a, b, PANEL_FAN_PLY_T, w, h, color=C_PLY, alpha=alpha)
+           for nm, a, b, w, h in (("below", y0, z0, y1 - y0, cz0 - z0), ("above", y0, cz1, y1 - y0, z1 - cz1),
+                                  ("left", y0, cz0, cy0 - y0, cz1 - cz0), ("right", cy1, cz0, y1 - cy1, cz1 - cz0))]
+    out.append(ruby_box("Fan B band top cleat (2x4 ripped, glued + screwed)", PANEL_FAN_PLY_T, y0, z1 - HP_BAND_CLEAT_H,
+                        HP_BAND_CLEAT_T, y1 - y0, HP_BAND_CLEAT_H, color=C_PLY, alpha=alpha))
+    for nm, ya in (("stile", FAN_B_BAND_Y0), ("jamb", FAN_B_BAND_Y0 + FAN_B_BAND_W - HP_BAND_TAB_L)):
+        out += [ruby_box(f"Fan B band tab ({nm}, 6mm steel)", PANEL_FAN_PLY_T, ya, z0 + zt - HP_BAND_TAB_H / 2,
+                         HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, color=C_STEEL) for zt in HP_BAND_TAB_ZS]
+    return '\n'.join(out)
 
 def fan_b():
     return '\n'.join(em.fan_duct("Fan B (intake)", em.FAN_B_BAND_T, -1, FAN_B_YD, FAN_B_H, em.FAN_B_BAND_T, mount="teenut"))

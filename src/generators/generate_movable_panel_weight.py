@@ -67,8 +67,9 @@ def _rows():
     # ── A. Stepped framed panel (swing zone only) — rev11: 1/8" HDPE skins + Fan ply band ──
     ts = k.PANEL_SKIN_T / 1000.0                                # 0.00318 m HDPE skin
     band = (k.PANEL_FAN_BAND_Z - k.PANEL_FLOOR_GAP) / 1000.0    # ply band height ≈ 0.995 m
-    add("A Skins + frame", "Fan ply band (18mm)", f"Fan B corner, {w_near:.3f}m × {band:.2f}m, 2 faces",
-        2 * (w_near * band) * 0.018 * RHO_PLY, (0.0, (k.PANEL_CUT_YD + k.PANEL_CORNER_YD_L) / 2))
+    bw, bh = k.FAN_B_BAND_W_CUT / 1000.0, k.FAN_B_BAND_H_CUT / 1000.0
+    add("A Skins + frame", "Fan ply band (18mm)", f"Fan B corner, {bw:.3f}m × {bh:.2f}m, set into the bay",
+        bw * bh * k.PANEL_FAN_PLY_T / 1000.0 * RHO_PLY, (0.0, k.FAN_B_BAND_YC))
     add("A Skins + frame", "HDPE corner skins (1/8\")", f"near above band + far, 2 faces",
         2 * (w_near * (H - band) + w_far * H) * ts * RHO_HDPE)
     # Corner-zone stiffener grid (weight audit 2026-07-29): 1"×1"×1/8" 6061 Al angle rib

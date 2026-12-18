@@ -2172,8 +2172,9 @@ def sheet10():
 #   Sheet 3; the ply→frame welded-tab + captive tee-nut is Sheet 13.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet11():
-    from tbs_constants import (FAN_B_BAND_W_CUT as BW, FAN_B_BAND_H_CUT as BH,   # 470×940 cut; single source
-                               FAN_B_YD, FAN_B_H, PANEL_FLOOR_GAP_SIDE, PANEL_CUT_YD)
+    from tbs_constants import (HP_BAND_CLEAT_H, FAN_B_BAND_W_CUT as BW, FAN_B_BAND_H_CUT as BH, FAN_B_BAND_YC, FAN_B_BAND_W,
+                               FAN_B_YD, FAN_B_H, PANEL_FAN_BAND_Z, HP_BAND_TAB_BOLT, HP_BAND_TAB_ZS)
+    by0, bz0 = FAN_B_BAND_YC - BW / 2, PANEL_FAN_BAND_Z - BH      # band lower-left corner (Yd, Z) in place
     FR = FAN_DIAM / 2                       # 75 — Ø150 fan cutout
 
     fig, ax = plt.subplots(figsize=(11, 13))
@@ -2184,13 +2185,12 @@ def sheet11():
 
     ax.text(BW / 2, BH + 150, "FAN-B SWINGING MOUNT PANEL — FABRICATION", ha="center", fontsize=11,
             fontweight="bold", color=C_OUT, **FONT)
-    ax.text(BW / 2, BH + 72, "18mm exterior ply · fan CENTERED · swings with the leaf · stock + cut nesting → Plywood Cut Sheets",
+    ax.text(BW / 2, BH + 72, "18mm exterior ply, bare · set into the near corner bay · swings with the leaf · stock + cut nesting → Plywood Cut Sheets",
             ha="center", fontsize=6.6, color=C_DIM, **FONT)
     # the band (drawn to scale, standalone — NOT the 4'×8' cut sheet)
     ax.add_patch(Rectangle((0, 0), BW, BH, fc=C_WOOD, ec=C_OUT, lw=1.5, alpha=0.55, zorder=3))
-    # Ø150 fan cutout + 4 bolt holes — the fan is CENTERED on this swinging panel: horizontal = the panel
-    # center (FAN_B_YD − PANEL_CUT_YD = BW/2), vertical = the fan's wall height (FAN_B_H − floor-gap line).
-    fcx, fcy = FAN_B_YD - PANEL_CUT_YD, FAN_B_H - PANEL_FLOOR_GAP_SIDE
+    # louvre opening on the fan CL, located from the band's lower-left corner as it sits in the bay
+    fcx, fcy = FAN_B_YD - by0, FAN_B_H - bz0
     cw, ch = LOUVRE_CUT_W / 2, LOUVRE_CUT_H / 2      # louvre opening, cut through (the filter sits in it)
     ax.add_patch(Rectangle((fcx - cw, fcy - ch), 2 * cw, 2 * ch, fc=BG, ec=C_OUT, lw=1.3, zorder=6))
     ax.text(fcx + 12, fcy - 25, "louvre opening\n(thru, on fan CL)", ha="center", va="center",
@@ -2239,22 +2239,32 @@ def sheet11():
         ax.plot([fcx + LOUVRE_STUD_PX / 2, xr], [y, y], **WL)
     for y in (fcy - FAN_B_ADAPT_SCR_Z, fcy + FAN_B_ADAPT_SCR_Z):
         ax.plot([fcx + FAN_B_ADAPT_SCR_Y, xr + 45], [y, y], **WL)
-    # frame-tab T-nut holes along the two vertical edges (to the jamb + stile) — ~320mm pitch, within the band
-    zz_list = [120 + i * 320 for i in range(4) if 120 + i * 320 <= BH - 120]
-    for ex in (30, BW - 30):
+    # frame-tab tee-nut holes along the two vertical edges (stile + jamb tabs, Sheet 13 Detail B)
+    zz_list = HP_BAND_TAB_ZS
+    e_tab = HP_BAND_TAB_BOLT - (FAN_B_BAND_W - BW) / 2              # bolt CL off the ply edge
+    for ex in (e_tab, BW - e_tab):
         for zz in zz_list:
             ax.add_patch(Circle((ex, zz), 6, fc="#A8763A", ec=C_OUT, lw=0.8, zorder=7))
-    _leader(ax, BW - 30, zz_list[-1], BW + 210, BH - 120, "frame-tab T-nut holes\n(both edges @ ~320mm)\n— attach detail Sheet 13", color="#8a5a1f", fs=6.2)
+    _leader(ax, BW - e_tab, zz_list[-1], BW + 210, BH - 120, f"6× Ø10mm THRU, M8 tee-nut set\nfrom the exterior face (frame tabs,\n{fmt_mm(e_tab)} in from each edge) — Sheet 13", color="#8a5a1f", fs=6.2)
+    draw_dim_v(ax, -30, 0, zz_list[0], fmt_mm(zz_list[0]), fs=6.0, font=FONT, right=False)
+    for za, zb_ in zip(zz_list, zz_list[1:]):
+        draw_dim_v(ax, -30, za, zb_, fmt_mm(zb_ - za), fs=6.0, font=FONT, right=False)
+    for zz in zz_list:
+        ax.plot([-30, e_tab], [zz, zz], **WL)
+    ax.add_patch(Rectangle((0, BH - HP_BAND_CLEAT_H), BW, HP_BAND_CLEAT_H, fill=False, ec=C_DIM, lw=0.8, ls=(0, (6, 3)), zorder=6))
+    ax.text(BW / 2, BH - HP_BAND_CLEAT_H / 2, "top cleat (interior face, hidden) — Sheet 13 C", ha="center", va="center",
+            fontsize=5.8, color=C_DIM, **FONT, zorder=7)
     # dimensions
     draw_dim_h(ax, 0, BW, BH + 20, f"{fmt_mm(BW)}", fs=6.6, font=FONT)
-    draw_dim_v(ax, -70, 0, BH, f"{fmt_mm(BH)}", fs=6.6, font=FONT)
+    draw_dim_v(ax, -95, 0, BH, f"{fmt_mm(BH)}", fs=6.6, font=FONT)
     draw_dim_v(ax, BW + 80, 0, fcy, f"{fmt_mm(fcy)} to fan CL", fs=6.0, font=FONT, right=True)
-    draw_dim_h(ax, 0, fcx, fcy - ch - 150, f"{fmt_mm(fcx)} (fan CL)", fs=6.0, font=FONT, above=False)
+    draw_dim_h(ax, 0, fcx, 50, f"{fmt_mm(fcx)} (fan CL)", fs=6.0, font=FONT, above=False)
 
     draw_notes(ax, [
         "FAN-B SWINGING MOUNT PANEL",
-        "• 3 ply pieces: this swinging fan-mount panel + a fixed side part (pinhole side) + the fold-down apron → Plywood Cut Sheets.",
-        "• Fan CENTERED; fan/duct → Ventilation Sheet 3; ply→frame tee-nut → Sheet 13.",
+        "• Set into the near corner bay (stile → near jamb, on the bottom beam), exterior face flush with the frame's; top edge at the skins' datum.",
+        "• Fan/duct → Ventilation Sheet 3; ply→frame tabs + the top cleat → Sheet 13.",
+        "• Bare exterior ply: seal the edges + paint; matte black on the interior face.",
         f"• Viewed from the EXTERIOR face; louvre on a {fmt_mm(FAN_B_ADAPT_T)} adapter plate → Ventilation Sheet 3.",
     ], -320, -150, spacing=24, fs=6.4, title_fs=7.0, width=1250, wrap=96,
        color=C_OUT, title_color=C_OUT, border_color=C_DIM, font=FONT)
@@ -2403,76 +2413,119 @@ def sheet12():
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# SHEET 13  —  Plywood → Frame attachment (enlarged): welded tab + captive tee-nut
+# SHEET 13  —  Fan-B ply band: frame tabs (Detail B) + the near skins' bottom edge on the band (Detail C)
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet13():
-    fig, ax = plt.subplots(figsize=(12, 10.8))
+    from tbs_constants import (HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H, HP_BAND_TAB_BOLT, HP_BAND_CLEAT_T,
+                               HP_BAND_CLEAT_H, FAN_B_BAND_W, FAN_B_BAND_W_CUT, PANEL_FAN_BAND_Z, HP_UCH_W, HP_UCH_H,
+                               HP_UCH_T, HP_UCH_LEG, HP_SKIN_STANDOFF, HP_CORNER_BAYS, hp_skin_gap)
+    fig, ax = plt.subplots(figsize=(19, 10.8))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(0, 250)
-    ax.set_ylim(-95, 250)     # extra bottom room so the rotated-90° companion clears the title block
+    ax.set_xlim(0, 450)
+    ax.set_ylim(-95, 250)
+    WL = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)
 
-    # ── DETAIL B — plywood → frame (welded tab + captive tee-nut) ──
-    bx0, byy, sB = 60, 40, 1.0
-    def dB(x, y): return (bx0 + x * sB, byy + y * sB)
-    R, TAB, UP, PLY = BRACE_RHS, 36, 7, PANEL_FAN_PLY_T   # frame RHS · tab reach · upstand plate · ply
-    xu, xp = R + TAB, R + TAB + UP                         # upstand face · ply face
-    ax.text(bx0 + 90, 200, "PLYWOOD → FRAME ATTACHMENT", ha="center", fontsize=10, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(bx0 + 90, 188, "welded steel tab + pronged captive tee-nut (IBC convention)", ha="center", fontsize=7, color=C_DIM, **FONT)
-    ax.text(bx0 + 65, 180, "PLAN SECTION (horizontal cut)", ha="center", fontsize=6.6, color=C_DIM, **FONT)
-    # frame RHS (vertical stile, cut) · welded L-tab · ply edge-on · bolt through the tab UPSTAND
-    ax.add_patch(Rectangle(dB(0, 48), R, R, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=5))     # frame RHS
-    ax.add_patch(Rectangle(dB(3, 51), R - 6, R - 6, fc=BG, ec=C_OUT, lw=0.5, zorder=5))                        # RHS bore
-    ax.add_patch(Rectangle(dB(R, 66), TAB + 4, UP, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=6))                   # L-tab base leg (welded to the frame) — LOW, clear of the bolt
-    ax.add_patch(Polygon([dB(R, 73), dB(R, 66), dB(R + 8, 66)], closed=True, fc=C_OUT, ec="none", zorder=7))  # weld fillet
-    ax.add_patch(Rectangle(dB(xu, 60), UP, 58, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=6))                   # L-tab upstand (parallel to the ply)
-    ax.add_patch(Rectangle(dB(xp, 56), PLY, 66, fc=C_WOOD, ec=C_OUT, lw=1.3, zorder=5))                    # 18mm ply (edge-on)
-    # bolt — standard section convention (_draw_bolt): hex head bearing on the tab-upstand face, shank
-    # through the upstand + into the captive TEE-NUT in the ply. Placed HIGH on the tab, well clear of
-    # the weld base leg, so it cannot read as passing through the frame.
-    _draw_bolt(ax, dB(xp + 4, 102)[0], dB(xp + 4, 102)[1], 22 * sB, d=6, vertical=False, head=-1, end="tapped", zb=9)
-    ax.add_patch(Rectangle(dB(xp, 99), PLY - 3, 6, fc="#A8763A", ec=C_OUT, lw=0.8, zorder=8))                 # tee-nut barrel (in the ply)
-    ax.add_patch(Rectangle(dB(xp + PLY - 3, 96), 3, 12, fc="#A8763A", ec=C_OUT, lw=0.8, zorder=8))                # tee-nut flange on the ply FAR face
-    _leader(ax, *dB(0, 48), bx0 - 24, 65, "frame RHS member\n(no bolt enters it)", color=C_OUT, fs=6.2)
-    _leader(ax, *dB(R + 18, 71), bx0 + 75, 90, "L-tab base leg\nWELDED to the frame", color=C_OUT, fs=6.2)
-    _leader(ax, *dB(xp + 6, 102), bx0 + 160, 126, "M8 bolt → the tab\nUPSTAND (hex head on\nits face)", color=C_OUT, font=FONT_B, fs=6.2)
-    _leader(ax, *dB(xp + PLY - 1, 102), bx0 + 150, 158, "captive TEE-NUT in the ply\n(flange on the far/back face)", color=C_OUT, font=FONT_B, fs=6.2)
-    # dims (to scale)
-    draw_dim_h(ax, dB(xp, 0)[0], dB(xp + PLY, 0)[0], dB(0, 40)[1], fmt_mm(PLY), above=False, fs=5.6, font=FONT)
-    draw_dim_h(ax, dB(0, 0)[0], dB(R, 0)[0], dB(0, 40)[1], f"{fmt_in(R)} RHS", above=False, fs=5.6, font=FONT)
-    # material-CONNECTION dims: the tab base-leg reach (frame weld → upstand) + the upstand-plate thickness
-    draw_dim_h(ax, dB(R, 0)[0], dB(xu, 0)[0], dB(0, 40)[1], f"{fmt_mm(TAB)} tab", above=False, fs=5.6, font=FONT)
-    draw_dim_h(ax, dB(xu, 0)[0], dB(xp, 0)[0], dB(0, 40)[1], f"{fmt_mm(UP)} plate", above=False, fs=5.6, font=FONT)
-    draw_dim_v(ax, dB(xp + 25, 0)[0], dB(0, 69)[1], dB(0, 102)[1], "33mm", fs=5.6, font=FONT, right=True)
-    ax.plot([dB(xu, 69)[0], dB(xp + 23, 69)[0]], [dB(0, 69)[1], dB(0, 69)[1]], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)   # witness — weld base leg
-    # locate the L-tab base leg on the RHS face (dim_v from the RHS edge) + label the upstand plate
-    draw_dim_v(ax, dB(-9, 0)[0], dB(0, 48)[1], dB(0, 69)[1], "21mm", fs=5.6, font=FONT, right=False)
-    ax.plot([dB(0, 48)[0], dB(-9, 48)[0]], [dB(0, 48)[1], dB(0, 48)[1]], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=2)
-    _leader(ax, *dB(xu + 3, 88), bx0 + 150, 100, "L-tab UPSTAND plate\n(vertical — the bolt seats here)", color=C_OUT, font=FONT_B, fs=6.0)
+    # ── DETAIL B — plan section through a tab: X (exterior → interior) left → right, Yd up the page ──
+    R, PLY, T, L, B = BRACE_RHS, PANEL_FAN_PLY_T, HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_BOLT
+    g = (FAN_B_BAND_W - FAN_B_BAND_W_CUT) / 2                       # ply edge → member face
+    bx0, byy = 70, 40
+    def dB(x, y): return (bx0 + x, byy + y)
+    ax.text(bx0 + 60, 200, "DETAIL B — PLY BAND → FRAME TAB", ha="center", fontsize=10, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(bx0 + 60, 188, "flat steel tab welded to the stile / jamb + pronged captive tee-nut", ha="center", fontsize=7, color=C_DIM, **FONT)
+    ax.text(bx0 + 60, 180, "PLAN SECTION through a tab (stile shown; the jamb is the mirror)", ha="center", fontsize=6.6, color=C_DIM, **FONT)
+    ax.add_patch(Rectangle(dB(0, 0), R, R, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=5))           # stile RHS
+    ax.add_patch(Rectangle(dB(3, 3), R - 6, R - 6, fc=BG, ec=C_OUT, lw=0.5, zorder=5))
+    ax.add_patch(Rectangle(dB(0, R + g), PLY, 60, fc=C_WOOD, ec=C_OUT, lw=1.3, zorder=5))                  # ply, in the bay
+    ax.add_patch(Rectangle(dB(PLY, R), T, L, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=6))                      # tab, on the ply's interior face
+    ax.add_patch(Polygon([dB(PLY + T, R), dB(PLY + T + 6, R), dB(PLY + T, R + 6)], closed=True, fc=C_OUT, ec="none", zorder=7))
+    ax.add_patch(Rectangle(dB(0, R + B - 12), 1.5, 24, fc="#A8763A", ec=C_OUT, lw=0.8, zorder=8))         # tee-nut flange, counterbored flush
+    ax.add_patch(Rectangle(dB(1.5, R + B - 5), 10, 10, fc="#A8763A", ec=C_OUT, lw=0.8, zorder=8))           # tee-nut barrel
+    _draw_bolt(ax, *dB(PLY + T - 10, R + B), 20, d=8, vertical=False, head=1, end="tapped", zb=9)
+    ax.plot([bx0 - 10, bx0 + PLY + 10], [byy + R + g + 60] * 2, color=C_DIM, lw=0.6, ls=(0, (8, 3)))
+    ax.text(bx0 - 22, byy - 6, "EXTERIOR", ha="center", fontsize=6.2, color=C_DIM, **FONT)
+    ax.text(bx0 + R + 22, byy - 6, "INTERIOR", ha="center", fontsize=6.2, color=C_DIM, **FONT)
+    _leader(ax, *dB(R / 2, 6), bx0 - 40, byy + 20, "free-edge stile\n2×2×0.120 RHS", color=C_OUT, fs=6.2, ha="right")
+    _leader(ax, *dB(PLY / 2, R + 50), bx0 - 40, byy + 130, f"{fmt_mm(PLY)} Fan-B ply (bare),\nexterior face FLUSH with\nthe frame's (Sheet 11)", color=C_OUT, fs=6.2, ha="right")
+    _leader(ax, *dB(PLY + T / 2, R + L - 4), bx0 + 110, byy + 120, f"tab {fmt_mm(T)} × {fmt_mm(L)} × {fmt_mm(HP_BAND_TAB_H)} steel,\nWELDED to the stile face,\nlies on the ply's interior face", color=C_OUT, font=FONT_B, fs=6.2)
+    _leader(ax, *dB(PLY + T + 3, R + 3), bx0 + 110, byy + 20, "fillet weld\n(interior side)", color=C_OUT, fs=6.2)
+    _leader(ax, *dB(PLY + T + 3, R + B), bx0 + 110, byy + 78, "M8 × 20mm hex bolt from\nthe INTERIOR, head on the tab", color=C_OUT, font=FONT_B, fs=6.2)
+    _leader(ax, *dB(0.7, R + B + 10), bx0 - 40, byy + 88, "M8 pronged TEE-NUT set from\nthe exterior face, flange\ncounterbored flush", color=C_OUT, font=FONT_B, fs=6.2, ha="right")
+    draw_dim_h(ax, dB(0, 0)[0], dB(PLY, 0)[0], byy - 16, fmt_mm(PLY), above=False, fs=5.6, font=FONT)
+    draw_dim_h(ax, dB(PLY, 0)[0], dB(PLY + T, 0)[0], byy - 16, fmt_mm(T), above=False, fs=5.6, font=FONT)
+    draw_dim_h(ax, dB(0, 0)[0], dB(R, 0)[0], byy - 28, f"{fmt_in(R)} RHS", above=False, fs=5.6, font=FONT)
+    xd = dB(PLY + T + 18, 0)[0]
+    draw_dim_v(ax, xd, dB(0, R)[1], dB(0, R + B)[1], fmt_mm(B), fs=5.6, font=FONT, right=True)
+    draw_dim_v(ax, xd + 14, dB(0, R)[1], dB(0, R + L)[1], fmt_mm(L), fs=5.6, font=FONT, right=True)
+    ax.plot([dB(PLY + T, 0)[0], xd + 14], [dB(0, R + L)[1]] * 2, **WL)
+    ax.plot([dB(PLY + T + 10, 0)[0], xd], [dB(0, R + B)[1]] * 2, **WL)
 
-    # ── COMPANION: rotated 90° view (looking along the bolt axis) — the bolt seats in the tab plate;
-    #    the frame stile is off to the side, so the bolt does NOT pass through the frame. ──
+    # ── COMPANION — view along the bolt axis from the interior ──
     def hexpts(cx0, cy0, r):
         return [(cx0 + r * math.cos(math.radians(60 * k + 30)), cy0 + r * math.sin(math.radians(60 * k + 30))) for k in range(6)]
-    vby = -52
+    vby = -74
     def vB(x, y): return (bx0 + x, vby + y)
-    ax.text(bx0 + 45, vby + 54, "ROTATED 90° — bolt seats in the TAB, not the frame", ha="center", fontsize=7.5, fontweight="bold", color=C_OUT, **FONT)
-    ax.text(bx0 + 45, vby + 45, "(view along the bolt axis)", ha="center", fontsize=6.2, color=C_DIM, **FONT)
-    ax.add_patch(Rectangle(vB(66, 2), 20, 38, fc=C_WOOD, ec=C_OUT, lw=1.0, ls=(0, (4, 2)), zorder=3))     # ply behind (dashed)
-    ax.add_patch(Rectangle(vB(0, 0), 12, 42, fc=C_STEEL, ec=C_OUT, lw=1.3, hatch="///", zorder=4))         # frame stile (edge-on)
-    ax.add_patch(Rectangle(vB(12, 16), 9, 10, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=4))                     # welded base leg (edge)
-    ax.add_patch(Polygon([vB(12, 26), vB(12, 16), vB(18, 16)], closed=True, fc=C_OUT, ec="none", zorder=5))  # weld
-    ax.add_patch(Rectangle(vB(21, 4), 44, 34, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))                      # tab upstand plate (face-on)
-    hx, hy = vB(44, 21)
-    ax.add_patch(Polygon(hexpts(hx, hy, 7), closed=True, fc="#8A8F98", ec=C_OUT, lw=1.1, zorder=7))         # bolt hex head on the tab face
+    ax.text(bx0 + 45, vby + 62, "FROM THE INTERIOR — along the bolt axis", ha="center", fontsize=7.5, fontweight="bold", color=C_OUT, **FONT)
+    ax.add_patch(Rectangle(vB(R + g - 20, -4), 95, 56, fc=C_WOOD, ec=C_OUT, lw=1.0, ls=(0, (4, 2)), zorder=3))   # ply behind
+    ax.add_patch(Rectangle(vB(-20, -4), R, 56, fc=C_STEEL, ec=C_OUT, lw=1.3, hatch="///", zorder=4))  # stile face
+    ax.add_patch(Rectangle(vB(R - 20, 4), L, HP_BAND_TAB_H, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))             # tab face-on
+    ax.add_patch(Polygon([vB(R - 20, 4), vB(R - 20 + 5, 4), vB(R - 20 + 5, 44), vB(R - 20, 44)], closed=True, fc=C_OUT, ec="none", zorder=6))
+    hx, hy = vB(R - 20 + B, 24)
+    ax.add_patch(Polygon(hexpts(hx, hy, 6.5), closed=True, fc="#8A8F98", ec=C_OUT, lw=1.1, zorder=7))
     ax.add_patch(Circle((hx, hy), 2.2, fc="#606568", ec="none", zorder=8))
-    _leader(ax, hx, hy, *vB(110, 34), "M8 bolt seats in\nthe tab plate", color=C_OUT, font=FONT_B, fs=6.0)
-    _leader(ax, *vB(6, 38), *vB(-20, 46), "frame stile\n(to the side)", color=C_OUT, fs=6.0)
-    _leader(ax, *vB(78, 8), *vB(96, 6), "18mm ply\n(behind)", color=C_OUT, fs=6.0)
+    _leader(ax, hx, hy, *vB(130, 40), "M8 head on the tab", color=C_OUT, font=FONT_B, fs=6.0)
+    _leader(ax, *vB(-10, 30), *vB(-40, 50), "stile", color=C_OUT, fs=6.0, ha="right")
+    _leader(ax, *vB(R - 18, 10), *vB(-40, 4), "weld along the\ntab end", color=C_OUT, fs=6.0, ha="right")
+    _leader(ax, *vB(110, 0), *vB(130, 8), "ply (beyond)", color=C_OUT, fs=6.0)
+    draw_dim_v(ax, vB(R - 20 + L + 8, 0)[0], vB(0, 4)[1], vB(0, 44)[1], fmt_mm(HP_BAND_TAB_H), fs=5.6, font=FONT, right=True)
+
+    # ── DETAIL C — vertical section at the band top, mid-bay: the near skins' bottom channels land on the band ──
+    nb = HP_CORNER_BAYS[0]
+    gz = hp_skin_gap(nb[4] - nb[3] + 2 * HP_UCH_LEG)
+    Z0 = PANEL_FAN_BAND_Z
+    cx0, cz0 = 330, 70
+    def dC(x, z): return (cx0 + x, cz0 + (z - Z0))
+    ax.text(cx0 + 20, 200, "DETAIL C — NEAR SKINS' BOTTOM EDGE ON THE BAND", ha="center", fontsize=10, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(cx0 + 20, 188, "vertical section, mid-bay · exterior left → interior right", ha="center", fontsize=7, color=C_DIM, **FONT)
+    zlo, zhi = Z0 - 70, Z0 + 70
+    ax.add_patch(Rectangle(dC(0, zlo), PLY, Z0 - zlo, fc=C_WOOD, ec=C_OUT, lw=1.3, zorder=4))
+    ax.add_patch(Rectangle(dC(PLY, Z0 - HP_BAND_CLEAT_H), HP_BAND_CLEAT_T, HP_BAND_CLEAT_H, fc="#D8BC88", ec=C_OUT, lw=1.3, hatch="//", zorder=4))
+    _draw_bolt(ax, *dC(19, Z0 - HP_BAND_CLEAT_H / 2), 38, d=4, vertical=False, head=-1, end="tapped", csk=True, zb=8)
+    for sg, xf in ((-1, 0), (1, R)):
+        xo = xf if sg > 0 else xf - HP_UCH_W
+        ax.add_patch(Rectangle(dC(xo, Z0 - HP_UCH_H), HP_UCH_W, HP_UCH_T, fc=C_ALUM, ec=C_OUT, lw=0.9, zorder=6))
+        for xl in ((xf - HP_UCH_T, xo) if sg < 0 else (xf, xo + HP_UCH_W - HP_UCH_T)):
+            ax.add_patch(Rectangle(dC(xl, Z0 - HP_UCH_H), HP_UCH_T, HP_UCH_H, fc=C_ALUM, ec=C_OUT, lw=0.9, zorder=6))
+        ax.plot([dC(xf, 0)[0]] * 2, [dC(0, Z0 - HP_UCH_H)[1], dC(0, Z0)[1]], color="#D4A017", lw=2.0, zorder=7)
+        xs = xf + HP_SKIN_STANDOFF if sg > 0 else xf - HP_SKIN_STANDOFF - PANEL_SKIN_T
+        ax.add_patch(Rectangle(dC(xs, Z0 - HP_UCH_LEG + gz), PANEL_SKIN_T, zhi - (Z0 - HP_UCH_LEG + gz), fc=C_PLASTIC, ec=C_OUT, lw=0.9, zorder=5))
+    ax.plot([dC(-25, 0)[0], dC(R + 25, 0)[0]], [dC(0, zlo)[1]] * 2, color=C_DIM, lw=0.6, ls=(0, (8, 3)))
+    ax.plot([dC(-25, 0)[0], dC(R + 45, 0)[0]], [dC(0, Z0)[1]] * 2, **WL)
+    ax.text(dC(R + 47, 0)[0], dC(0, Z0)[1], f"Z{fmt_num(Z0)} band top", va="center", fontsize=6, color=C_DIM, **FONT)
+    _leader(ax, *dC(PLY / 2, zlo + 25), cx0 - 60, cz0 - 50, f"{fmt_mm(PLY)} Fan-B ply", color=C_OUT, fs=6.2, ha="right")
+    _leader(ax, *dC(PLY + HP_BAND_CLEAT_T - 6, Z0 - HP_BAND_CLEAT_H + 6), cx0 + 75, cz0 - 55,
+            f"CLEAT {fmt_mm(HP_BAND_CLEAT_T)} × {fmt_stock(HP_BAND_CLEAT_H)} × {fmt_mm(FAN_B_BAND_W_CUT)} — a 2×4 ripped;\n"
+            "G/flex-glued to the ply, face FLUSH with the\nframe's interior face", color=C_OUT, font=FONT_B, fs=6.2, ha="left")
+    _leader(ax, *dC(-4, Z0 - HP_BAND_CLEAT_H / 2), cx0 - 60, cz0 - 15, "4× #8 × 1-1/2in flat-head wood\nscrew from the exterior face", color=C_OUT, fs=6.2, ha="right")
+    _leader(ax, *dC(-HP_UCH_W / 2, Z0 - HP_UCH_H + 1), cx0 - 60, cz0 + 25, "9001K936 channel — inner leg\nG/flex-bonded to the PLY face", color=C_OUT, font=FONT_B, fs=6.2, ha="right")
+    _leader(ax, *dC(R + HP_UCH_W / 2, Z0 - HP_UCH_H + 1), cx0 + 75, cz0 + 25, "9001K936 channel — inner leg\nG/flex-bonded to the CLEAT face", color=C_OUT, font=FONT_B, fs=6.2, ha="left")
+    _leader(ax, *dC(R + HP_SKIN_STANDOFF + 1.5, Z0 + 50), cx0 + 75, cz0 + 58, "1/8in HDPE skins float in the\nchannels, as every edge (Sheet 20)", color=C_OUT, fs=6.2, ha="left")
+    draw_dim_h(ax, dC(0, 0)[0], dC(PLY, 0)[0], dC(0, zhi)[1] + 10, fmt_mm(PLY), fs=5.6, font=FONT)
+    draw_dim_h(ax, dC(PLY, 0)[0], dC(R, 0)[0], dC(0, zhi)[1] + 10, fmt_mm(HP_BAND_CLEAT_T), fs=5.6, font=FONT)
+    draw_dim_h(ax, dC(0, 0)[0], dC(R, 0)[0], dC(0, zhi)[1] + 22, f"{fmt_in(R)} frame depth", fs=5.6, font=FONT)
+    draw_dim_v(ax, dC(R + 30, 0)[0], dC(0, Z0 - HP_BAND_CLEAT_H)[1], dC(0, Z0)[1], fmt_stock(HP_BAND_CLEAT_H), fs=5.6, font=FONT, right=True)
+    ax.plot([dC(R, 0)[0], dC(R + 30, 0)[0]], [dC(0, Z0 - HP_BAND_CLEAT_H)[1]] * 2, **WL)
+
+    draw_notes(ax, [
+        "PLY BAND → FRAME",
+        f"1. The band sits in the near corner bay on the bottom beam, {fmt_mm(g)} clear of the stile + jamb each side, exterior face flush with the frame's.",
+        f"2. 6 tabs, 3 on the stile + 3 on the jamb (Z from the band bottom: Sheet 11). Weld them with the ply clamped in place so each tab bears on it.",
+        "3. Bond the near skins' bottom channels with G/flex 650 (aluminum → wood); every other channel edge is DP8010 on primed steel (Sheet 20).",
+    ], 235, -45, spacing=11, fs=6.4, title_fs=7.0, width=205, wrap=95, color=C_OUT, title_color=C_OUT, border_color=C_DIM, font=FONT)
 
     title_block(ax, f"SHEET 13 OF {HP_SHEETS}",
                 drawing_title="HINGED LIGHT-TRAP PANEL",
-                subtitle="PLYWOOD → FRAME ATTACHMENT — WELDED TAB + CAPTIVE TEE-NUT",
+                subtitle="FAN-B PLY BAND — FRAME TABS (B) + THE NEAR SKINS' BOTTOM EDGE (C)",
                 scale_note="SECTIONS TO SCALE (≈1:1) · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.045)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet13.png"), dpi=DIAGRAM_DPI,
@@ -3380,7 +3433,8 @@ def sheet20():
     from tbs_constants import (HP_SKIN_CTE, HP_SKIN_DT, HP_SKIN_RIVET_P, HP_SKIN_SLOT_L, PANEL_FAN_BAND_Z,
                                PANEL_FLOOR_GAP_SIDE, PIVOT_YD, HP_JAMB_YD_L, HP_JAMB_YD_R, PANEL_CUT_YD,
                                HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_UCH_SLOT, HP_UCH_LEG, HP_SKIN_STANDOFF, HP_CORNER_BAYS,
-                               hp_skin_gap, HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES)
+                               hp_skin_gap, HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES, FAN_B_BAND_YC,
+                               FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT)
     R = BRACE_RHS
     _zr = lambda cuts: ", Z".join(f"{fmt_num(a - HP_NOTCH_CLR)}–{fmt_num(b + HP_NOTCH_CLR)}" for a, b in cuts)
     corners = (("NEAR", PANEL_CUT_YD, HP_JAMB_YD_L + R, PANEL_FAN_BAND_Z),
@@ -3401,9 +3455,9 @@ def sheet20():
         ax.set_facecolor(BG); ax.set_aspect("equal"); ax.axis("off")
         ax.set_xlim(y0 - 260, y1 + 230); ax.set_ylim(min(zb, PANEL_FLOOR_GAP_SIDE) - 120, z_top + 200)
         if nm == "NEAR":
-            ax.add_patch(Rectangle((y0, PANEL_FLOOR_GAP_SIDE), w, zb - PANEL_FLOOR_GAP_SIDE, fc=C_WOOD, ec=C_OUT, lw=0.8,
-                                   zorder=2))
-            ax.text(y0 + w / 2, (PANEL_FLOOR_GAP_SIDE + zb) / 2, "18mm PLY\nFAN-B BAND\n(Sheet 11)", ha="center",
+            ax.add_patch(Rectangle((FAN_B_BAND_YC - FAN_B_BAND_W_CUT / 2, zb - FAN_B_BAND_H_CUT), FAN_B_BAND_W_CUT,
+                                   FAN_B_BAND_H_CUT, fc=C_WOOD, ec=C_OUT, lw=0.8, zorder=2))
+            ax.text(FAN_B_BAND_YC, zb - FAN_B_BAND_H_CUT / 2, "18mm PLY\nFAN-B BAND\n(Sheet 11)", ha="center",
                     va="center", fontsize=6, color=C_OUT, **FONT)
         ax.add_patch(Rectangle((y0, zb), w, h, fc=C_PLASTIC, ec=C_OUT, lw=1.3, alpha=0.8, zorder=3))
         ax.add_patch(Rectangle((sy0, sz0), sy1 - sy0, sz1 - sz0, fill=False, ec="#2E86C1", lw=1.2, ls=(0, (5, 2)), zorder=4))
@@ -3474,6 +3528,9 @@ def sheet20():
         f"and the skin edge is notched round it to {HP_NOTCH_CLR}mm inside the bay edge — NEAR: the cam-latch stand-off bar "
         f"(Z{_zr(HP_SKIN_NOTCHES['NEAR'])}); FAR: the 3 hub hinge brackets (Z{_zr(HP_SKIN_NOTCHES['FAR'])}). "
         "The exterior skin is unbroken.",
+        "7. NEAR bottom edge (Z" + fmt_num(PANEL_FAN_BAND_Z) + ", the Fan-B band top): no steel behind it — the exterior channel "
+        "bonds to the ply face and the interior one to the band's top cleat, both with G/flex 650 epoxy (panel-gflex), "
+        "not DP8010 (Sheet 13 Detail C).",
     ], 1, 99, spacing=3, fs=6.5, font=FONT, width=75, wrap=88)
     ax_tb = fig.add_axes([0.03, 0.005, 0.94, 0.05])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")

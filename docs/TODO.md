@@ -45,8 +45,8 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Use it in each system's blueprint pass: `tidy_labels.py --overflow --leader-cross --apply <gen>` then crop-zoom. Baseline after the change (all generators): ON-GEOMETRY 279, LEADER-X 40, CROWDED 14, DENSE 12; OUTSIDE-FRAME / ON-TITLE-BLOCK / ARROW-X 0. Biggest: plywood cut-sheets 96 (Sheet 2: Sheet C/D labels collide — pre-existing), electrical 61, film plane 42, IBC stacking 22, hinged panel 15.
 
 - [x] panel-u-channel firm: McMaster 9001K936 (6063, 3/16in slot × 0.41in leg — the 3.18mm skin floats with ~1.6mm play), 17 × 8 ft @ $18.77 = $319 (2026-12-17; was est. $120–200).
-- [ ] U-channel → frame rivets: the ~56 counted in panel-surround-rivets are 97525A435 (grip 0.313–0.375in), but channel leg 3/32in + frame wall 0.120in = 0.21in — source a ⅛in 18-8 blind rivet with a ~0.19–0.25in grip.
-- [ ] Hinged panel Sheet 20 section draws the U-channel as a schematic 18 × 10 box beside the skin — draw the true 9001K936 section (½in leg × ⅜in, 3/16 slot) and settle how it rivets to the frame (which leg, skin stand-off) — needs a before/after proposal.
+- [x] Corner-skin edge channel BONDED (option A, 2026-12-17): 9001K936 inner leg on the frame face with DP8010 (3 cartridges), skin 3.2mm off the face (HP_UCH_* / HP_SKIN_STANDOFF); Sheet 20 section + notes redrawn. Panel rivets → 97525A425 (grip 0.188–0.250in fits the 0.245in surround lap and 0.25in rib lap; 97525A435 didn't), 3 → 2 packs.
+- [ ] 3D: the lighttrap/overview corner panels are a 40mm translucent block, not skins on a frame — the real corner zone is ~63.5mm thick (50.8 RHS + 2 × (3.2 stand-off + 3.18 skin)). Model it true and re-run the transport-swing check + cargo-door clearance before the corner zones are built.
 
 **Parked — waiting on the owner (sourcing / inspection)**
 - [ ] Source: TR disc springs (DIN 2093 C 18×9.2×0.45, h0 0.6, 1.4310, ×2); X/Z carriage stock (304 rect bar 2 × 2½in 1 ft; 304 flat ⅝ × 2½in 1 ft); rail-brake seat parts (304 angle 1½ × ¾ × ⅛in, M4 rod; M4 flat-heads firmed 2026-12-16)

@@ -2062,13 +2062,22 @@ HP_TOP_BRUSH_HOLDER_H = 12.2   # 0.480in holder overall height
 HP_TOP_BRUSH_XC     = round(-HP_EPDM_T - HP_TOP_BRUSH_CHAN_W / 2 - 3.3, 1)   # -29 — holder CL, set from the panel's EPDM top strip (bristles 3.3mm exterior of it), so the flange clears the closed cargo-door leaf (X−55) by 10mm whatever the frame depth
 HP_TOP_BRUSH_DROP   = 30     # top brush reaches this far below the panel top edge (the panel sweeps through it)
 # Corner-zone skins (hingepanel Sheet 20, 2026-12-16): each corner is skinned both faces in 1/8in HDPE whose edges
-# FLOAT in an Al U-channel riveted to the frame; one vertical 1×1×1/8in Al angle rib per skin, on the corner's CL,
+# FLOAT in an Al U-channel bonded to the frame face; one vertical 1×1×1/8in Al angle rib per skin, on the corner's CL,
 # riveted through short vertical slots (one round datum hole at mid-height) so the skin can grow — HDPE moves ~10×
 # steel, and a skin pinned tight oil-cans between fixings. No horizontal ribs: the bays are >3:1, so they add <15%.
 HP_SKIN_CTE        = 150e-6   # HDPE linear expansion (/K, typical 120–200e-6)
 HP_SKIN_DT         = 30       # design temperature swing (K)
-HP_SKIN_RIVET_P    = 300      # skin → rib and U-channel → frame rivet pitch (mm)
+HP_SKIN_RIVET_P    = 300      # skin → rib rivet pitch (mm)
 HP_SKIN_SLOT_L     = 8        # vertical slot length for the skin → rib rivets (mm), Ø3.3 wide
+# Edge channel, McMaster 9001K936 (6063, 2026-12-17): its inner leg is BONDED flat on the frame face (DP8010, full
+# length) — a rivet through a leg would sit in the slot the skin slides in, and no tool reaches into a 3/16in slot.
+HP_UCH_W           = 9.525    # 3/8in outside, across the skin
+HP_UCH_H           = 12.7     # 1/2in outside, along the skin (leg)
+HP_UCH_T           = 2.381    # 3/32in wall
+HP_UCH_SLOT        = HP_UCH_W - 2 * HP_UCH_T                      # 3/16in slot the skin floats in
+HP_UCH_LEG         = HP_UCH_H - HP_UCH_T                          # inside leg depth
+HP_SKIN_STANDOFF   = HP_UCH_T + (HP_UCH_SLOT - PANEL_SKIN_T) / 2  # frame face → skin, skin centered in the slot
+assert HP_UCH_SLOT > PANEL_SKIN_T
 HP_BRUSH_RIVNUT_N    = 9      # 1/4"-20 steel rivnuts (95105A143) in the door-frame top's underside, holding the 8813T426 holder
 HP_BRUSH_RIVNUT_EDGE = 50     # first/last rivnut in from each end; the rest evenly spaced between (mm)
 HP_BRUSH_RIVNUT_HOLE_D = 9.9  # 25/64in drill for the rivnut (95105A143 drawing; grips 0.027–0.165in walls)

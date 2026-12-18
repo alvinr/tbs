@@ -111,7 +111,7 @@ is no separate publish step to run afterward.
   - more than one printed decimal.
 
   The overlap check now understands one-piece valves and which parts appear in the same scene.
-- **Panel U-channel sourced:** McMaster 9001K936 6063 aluminum, a 3/16in slot so the ⅛in HDPE skin floats, 17 × 8 ft at $18.77 ($319, was an estimate of $120–200). Hinged panel Sheet 20 names it.
+- **Panel U-channel sourced and bonded:** McMaster 9001K936 6063 aluminum, a 3/16in slot so the ⅛in HDPE skin floats, 17 × 8 ft at $18.77 ($319, was an estimate of $120–200). Its inner leg is bonded flat on the frame face with DP8010, since a rivet through a leg would sit in the slot, so the corner skins stand 3.2mm off the frame (hinged panel Sheet 20 section redrawn). The panel's rivets are now 97525A425, whose 0.188–0.250in grip fits the 0.245in skin-on-frame lap; the 97525A435 listed before was too long.
 
 ## [0.20] — 2026-12-03
 

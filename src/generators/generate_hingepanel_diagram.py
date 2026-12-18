@@ -3373,12 +3373,13 @@ def sheet19():
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# SHEET 20 — Corner-zone skins: 1/8in HDPE both faces, edges floating in Al U-channel, one vertical Al angle rib
+# SHEET 20 — Corner-zone skins: 1/8in HDPE both faces, edges floating in a bonded Al U-channel, one vertical Al angle rib
 # per skin on the corner CL, riveted through short vertical slots (HP_SKIN_*). Near corner above the Fan-B ply band.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet20():
     from tbs_constants import (HP_SKIN_CTE, HP_SKIN_DT, HP_SKIN_RIVET_P, HP_SKIN_SLOT_L, PANEL_FAN_BAND_Z,
-                               PANEL_FLOOR_GAP_SIDE, PIVOT_YD, HP_JAMB_YD_L, HP_JAMB_YD_R, LT_CAGE_TOP, PANEL_CUT_YD)
+                               PANEL_FLOOR_GAP_SIDE, PIVOT_YD, HP_JAMB_YD_L, HP_JAMB_YD_R, LT_CAGE_TOP, PANEL_CUT_YD,
+                               HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_UCH_SLOT, HP_UCH_LEG, HP_SKIN_STANDOFF)
     R = BRACE_RHS
     corners = (("NEAR", PANEL_CUT_YD, HP_JAMB_YD_L + R, PANEL_FAN_BAND_Z),
                ("FAR", HP_JAMB_YD_R, PIVOT_YD, PANEL_FLOOR_GAP_SIDE))
@@ -3394,8 +3395,7 @@ def sheet20():
         rib_bot = zb + (R if nm == "FAR" else 0)                       # far: bottom rail top · near: the ply band top
         rib_l = rib_top - rib_bot
         n_rv = int(rib_l // HP_SKIN_RIVET_P) + 1
-        n_ch = int(2 * (w + h) // HP_SKIN_RIVET_P)
-        sched.append((nm, w, h, gy, gz, rib_l, n_rv, n_ch))
+        sched.append((nm, w, h, gy, gz, rib_l, n_rv))
         ax = fig.add_axes([0.03 + 0.25 * k_, 0.20, 0.23, 0.74])
         ax.set_facecolor(BG); ax.set_aspect("equal"); ax.axis("off")
         ax.set_xlim(y0 - 260, y1 + 230); ax.set_ylim(min(zb, PANEL_FLOOR_GAP_SIDE) - 120, z_top + 200)
@@ -3423,43 +3423,57 @@ def sheet20():
         draw_dim_h(ax, y0, yc, zb - 60, f"{fmt_mm(yc - y0)} to rib CL", fs=6, font=FONT, above=False)
         ax.text(y0 + w / 2, z_top + 170, f"{nm} CORNER (Yd{fmt_num(y0)}–{fmt_num(y1)}) — EXTERIOR FACE", ha="center",
                 va="bottom", fontsize=7.6, fontweight="bold", color=C_OUT, **FONT)
-    # section (plan) through the corner at a rib
+    # section (plan) through the corner at a rib — the 9001K936 channel's inner leg is bonded on each frame face, its
+    # open end flush with the frame's bay edge; the skin floats centered in the slot, HP_SKIN_STANDOFF off the face
     axs = fig.add_axes([0.53, 0.58, 0.45, 0.36]); axs.set_facecolor(BG); axs.set_aspect("equal"); axs.axis("off")
     axs.set_xlim(-30, 200); axs.set_ylim(-40, 90)
     axs.add_patch(Rectangle((0, 0), R, R, fc=C_STEEL, ec=C_OUT, lw=1.2, hatch="///", zorder=4))
-    for zf in (-PANEL_SKIN_T, R):
-        axs.add_patch(Rectangle((R - 6, zf), 160, PANEL_SKIN_T, fc=C_PLASTIC, ec=C_OUT, lw=0.8, zorder=5))
-    for zf, sg in ((-PANEL_SKIN_T - 2, -1), (R + PANEL_SKIN_T + 2, 1)):
-        axs.add_patch(Rectangle((R - 14, min(zf, zf - sg * 10)), 18, 10, fill=False, ec="#2E86C1", lw=1.4, zorder=6))
-    for zf, sg in ((0, 1), (R, -1)):
-        axs.add_patch(Rectangle((150, zf if sg > 0 else zf - 3.2), 25.4, 3.2, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=6))
-        axs.add_patch(Rectangle((150, zf if sg > 0 else zf - 25.4), 3.2, 25.4, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=6))
+    gy_max = max(r[3] for r in sched)
+    x_web, x_skin = R - HP_UCH_H, R - HP_UCH_LEG + gy_max
+    so, st, cw, ct = HP_SKIN_STANDOFF, PANEL_SKIN_T, HP_UCH_W, HP_UCH_T
+    for face, sg in ((R, 1), (0, -1)):
+        u = [(x_web, face), (R, face), (R, face + sg * ct), (x_web + ct, face + sg * ct),
+             (x_web + ct, face + sg * (cw - ct)), (R, face + sg * (cw - ct)), (R, face + sg * cw), (x_web, face + sg * cw)]
+        axs.add_patch(Polygon(u, closed=True, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=6))
+        axs.plot([x_web, R], [face, face], color="#D4A017", lw=1.6, zorder=7, solid_capstyle="butt")
+        z_skin = face + so if sg > 0 else face - so - st
+        axs.add_patch(Rectangle((x_skin, z_skin), R + 160 - x_skin, st, fc=C_PLASTIC, ec=C_OUT, lw=0.8, zorder=5))
+        z_rib = face + sg * so
+        axs.add_patch(Rectangle((150, z_rib if sg < 0 else z_rib - 3.2), 25.4, 3.2, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=6))
+        axs.add_patch(Rectangle((150, z_rib if sg < 0 else z_rib - 25.4), 3.2, 25.4, fc=C_ALUM, ec=C_OUT, lw=0.8, zorder=6))
+    draw_dim_h(axs, x_web + ct, x_skin, R + cw + 4, f"{gy_max}mm", fs=5.6, font=FONT)
+    draw_dim_v(axs, R + 30, R, R + so, fmt_stock(so), fs=5.6, font=FONT, right=True, perpendicular=True)
     _leader(axs, R / 2, R / 2, 20, 78, "2×2×0.120in RHS frame\n(stile / jamb / rail)", color=C_OUT, fs=6.2)
-    _leader(axs, R + 2, R + PANEL_SKIN_T + 7, 90, 78, "Al U-CHANNEL riveted to the frame —\nthe skin edge FLOATS in its slot", color=C_OUT, fs=6.2)
-    _leader(axs, 110, R + PANEL_SKIN_T / 2, 120, 66, "1/8in HDPE skin (both faces)", color=C_OUT, fs=6.2)
-    _leader(axs, 163, 12, 186, -26, "1×1×1/8in Al angle rib —\none per skin, on the corner CL", color=C_OUT, fs=6.2, ha="right")
+    _leader(axs, R - HP_UCH_H / 2, -cw + 1, 64, -30,
+            f"9001K936 Al U-channel {fmt_in(HP_UCH_H)} × {fmt_in(HP_UCH_W)}, {fmt_in(HP_UCH_SLOT)} slot —\n"
+            "inner leg BONDED to the frame face (DP8010)", color=C_OUT, fs=6.2)
+    _leader(axs, 110, R + so + st / 2, 120, 72, "1/8in HDPE skin (both faces) —\nFLOATS in the slot", color=C_OUT, fs=6.2)
+    _leader(axs, 163, 14, 186, -12, "1×1×1/8in Al angle rib —\none per skin, on the corner CL", color=C_OUT, fs=6.2, ha="right")
     axs.text(-28, 88, "SECTION AT A RIB (plan, ≈1:2)", ha="left", va="top", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
     # notes
     rows = [f"{nm}: skin {fmt_mm(w)} × {fmt_mm(h)} frame size, cut {gy}mm short each side and {gz}mm short each end; "
-            f"2 ribs × {round(rib_l)}mm; {2 * n_rv} rib rivets; ~{2 * n_ch} channel rivets" for nm, w, h, gy, gz, rib_l, n_rv, n_ch in sched]
+            f"2 ribs × {round(rib_l)}mm; {2 * n_rv} rib rivets" for nm, w, h, gy, gz, rib_l, n_rv in sched]
     axn = fig.add_axes([0.53, 0.09, 0.45, 0.46]); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
     draw_notes(axn, [
         "CORNER-ZONE SKINS — FABRICATION:",
         f"1. Skins: 1/8in black HDPE (panel-pp-skins), both faces of each corner — 4 pieces. {rows[0]}. {rows[1]}.",
-        f"2. Edges: an Al U-channel with a 3/16in slot (McMaster 9001K936, panel-u-channel) riveted to the frame face at {HP_SKIN_RIVET_P}mm runs round "
-        "every skin edge; the skin is cut short (note 1) so it floats in the slot — it moves ~10× steel "
-        f"({HP_SKIN_CTE * 1e6:.0f}e-6/K over a {HP_SKIN_DT}K swing).",
+        f"2. Edges: an Al U-channel (McMaster 9001K936, panel-u-channel; {fmt_in(HP_UCH_SLOT)} slot) runs round every skin "
+        "edge, its inner leg BONDED flat on the frame face with DP8010 along its full length, open end flush with the "
+        "frame's bay edge — no rivets (a rivet head would sit in the slot the skin slides in). Bond to clean, primed "
+        f"steel. The skin sits centered in the slot, {fmt_stock(HP_SKIN_STANDOFF)} off the frame face, cut short "
+        f"(note 1) so it floats — it moves ~10× steel ({HP_SKIN_CTE * 1e6:.0f}e-6/K over a {HP_SKIN_DT}K swing).",
         f"3. Ribs: one 1×1×1/8in Al angle per skin on the corner CL, ends butted to the frame (no end fixing). Rivet the skin "
         f"to it at {HP_SKIN_RIVET_P}mm: ROUND Ø3.3 hole at the middle rivet (the datum), Ø3.3 × {HP_SKIN_SLOT_L}mm VERTICAL "
         "slots at the rest, so the skin grows both ways from mid-height.",
         "4. No horizontal ribs: the bays are more than 3:1 tall, so a horizontal rib would cut the mid-bay deflection by "
         "under 15%.",
-        "5. Rivets: 1/8in 18-8 SS blind (panel-surround-rivets), drill #30 (Ø3.3); interior faces matte black.",
+        "5. Rivets (skin → rib only): 1/8in 18-8 SS blind, grip 0.188–0.250in (97525A425, panel-surround-rivets), "
+        "drill #30 (Ø3.3); interior faces matte black.",
     ], 1, 99, spacing=3, fs=6.5, font=FONT, width=75, wrap=88)
     ax_tb = fig.add_axes([0.03, 0.005, 0.94, 0.05])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 20 OF {HP_SHEETS}", drawing_title="HINGED LIGHT-TRAP PANEL",
-                subtitle="CORNER-ZONE SKINS — HDPE BOTH FACES · FLOATING U-CHANNEL EDGES · VERTICAL Al RIB",
+                subtitle="CORNER-ZONE SKINS — HDPE BOTH FACES · FLOATING EDGES IN BONDED U-CHANNEL · VERTICAL Al RIB",
                 scale_note="ELEVATIONS ≈1:20 · SECTION ≈1:2 · ALL DIMS IN mm",
                 doc_id="TBS-001 · Hinged Light-Trap Panel", height=0.7)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "hingepanel-sheet20.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)

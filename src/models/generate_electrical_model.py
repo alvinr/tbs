@@ -108,6 +108,7 @@ from tbs_constants import PULL_SW_X, PULL_SW_YD    # noqa: E402 — single-sourc
 # Fan A on the sealed end wall; Fan B terminates at a fixed WALL BOX (the fan itself is
 # on the swing panel, reached by a flex connector — not part of the rigid conduit).
 from tbs_constants import PANEL_FAN_PLY_T as FAN_B_BAND_T   # bare Fan-B ply band; exterior face X=0
+from tbs_constants import TEENUT_M8_FLANGE_T, TEENUT_M8_FLANGE_D, TEENUT_M8_BARREL_L, TEENUT_M8_BARREL_D, FAN_B_ADAPT_SCR_L
 _FAN_FLT, _FAN_PT = 5, 5   # duct mounting flange / fan adapter plate thickness (the fan_duct stack)
 
 
@@ -1558,11 +1559,12 @@ def fan_duct(tag, wall_x, ext, yc, zc, sub_t, mount="bracket"):
         else:
             ring(f"{tag} duct mounting flange", min(xi, leg_face), flt, fl_w / 2, draw.C_STEEL)
             for z in (zc - dh / 2 - flo / 2, zc + dh / 2 + flo / 2):     # 2× M8 into captive tee-nuts, top + bottom (clear of the louvre's mid studs)
-                tn = xo - ext * 3                                       # tee-nut flange seat, under the exterior skin
-                hex_screw(f"{tag} flange bolt M8", leg_face, ext, yc, z, 4, abs(tn - leg_face))
-                out.append(draw.ruby_cylinder(f"{tag} tee-nut M8 barrel", min(tn, tn - ext * 18), yc, z, 5.5, 18,
+                tn = xo - ext * TEENUT_M8_FLANGE_T                      # flange counterbored flush in the exterior face
+                tb = tn - ext * TEENUT_M8_BARREL_L                      # barrel end, inside the ply
+                hex_screw(f"{tag} flange bolt M8", leg_face, ext, yc, z, 4, abs(tb - leg_face))
+                out.append(draw.ruby_cylinder(f"{tag} tee-nut M8 barrel", min(tn, tb), yc, z, TEENUT_M8_BARREL_D / 2, TEENUT_M8_BARREL_L,
                                               color=C_TEE, axis="x"))
-                out.append(draw.ruby_cylinder(f"{tag} tee-nut M8 flange", min(tn, tn + ext * 1.5), yc, z, 11, 1.5,
+                out.append(draw.ruby_cylinder(f"{tag} tee-nut M8 flange", min(xo, tn), yc, z, TEENUT_M8_FLANGE_D / 2, TEENUT_M8_FLANGE_T,
                                               color=C_TEE, axis="x", n=16))
             aw, ah, at = FAN_B_ADAPT_W / 2, FAN_B_ADAPT_H / 2, FAN_B_ADAPT_T   # louvre adapter plate on the exterior skin
             cw, ch = LOUVRE_CUT_W / 2, LOUVRE_CUT_H / 2
@@ -1572,7 +1574,7 @@ def fan_duct(tag, wall_x, ext, yc, zc, sub_t, mount="bracket"):
             for sy in (-1, 1):                          # adapter plate → ply: #10 SS wood screw at the corners
                 for sz in (-1, 1):
                     hex_screw(f"{tag} adapter screw #10 SS wood", xo + ext * at, -ext, yc + sy * FAN_B_ADAPT_SCR_Y,
-                              zc + sz * FAN_B_ADAPT_SCR_Z, 2.4, at + 20)
+                              zc + sz * FAN_B_ADAPT_SCR_Z, 2.4, FAN_B_ADAPT_SCR_L)
             g_face = xo + ext * at
         plate_t, stud_l = (FAN_A_BOX_T, LOUVRE_STUD_L) if mount == "bracket" else (FAN_B_ADAPT_T, LOUVRE_STUD_TRIM)
         lw2, lh2 = LOUVRE_W / 2, LOUVRE_H / 2           # McMaster 5708N17 louvre: plate, hoods, 6 studs + nuts, filter

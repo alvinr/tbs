@@ -2107,6 +2107,9 @@ HP_BAND_CLEAT_H = 38.1                                    # Z — a 2×4 ripped 
 HP_BAND_TAB_T, HP_BAND_TAB_L, HP_BAND_TAB_H = 6, 36, 40   # thickness (X) · reach off the member face (Yd) · height (Z)
 HP_BAND_TAB_BOLT = 25                                     # bolt CL off the member face (Yd)
 HP_BAND_TAB_ZS = (120, 440, 760)                          # tab CLs up from the band bottom, each edge
+TEENUT_M8_FLANGE_T, TEENUT_M8_FLANGE_D = 1.5, 22   # M8 4-prong tee-nut flange: counterbored flush in the ply face it is set from
+TEENUT_M8_BARREL_L, TEENUT_M8_BARREL_D = 10, 11   # barrel behind the flange — stays inside the 18mm ply
+assert TEENUT_M8_FLANGE_T + TEENUT_M8_BARREL_L < PANEL_FAN_PLY_T
 assert HP_BAND_TAB_ZS[-1] + HP_BAND_TAB_H / 2 < FAN_B_BAND_H_CUT - HP_BAND_CLEAT_H   # clear of the top cleat
 
 

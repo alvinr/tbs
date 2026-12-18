@@ -33,6 +33,7 @@ from tbs_constants import LT_PASSAGE_W, C_LT_DRUM, WALKWAY_H, WALKWAY_GRATE_T, W
 from tbs_title_block import title_block
 import tbs_drawing
 from tbs_drawing import fmt_tube, draw_dim_h, draw_dim_v, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, wood_screw_shank
+from tbs_constants import TEENUT_M8_FLANGE_T, TEENUT_M8_FLANGE_D, TEENUT_M8_BARREL_L, TEENUT_M8_BARREL_D
 from tbs_constants import LT_DRUM_CLEAR_H, LT_OPERATOR_H, LT_OPERATOR_HEADROOM, LT_CAP_TOP_T, LT_CAP_BOT_T, PANEL_FLOOR_GAP, LT_DRUM_Z_BOT
 from tbs_constants import LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_W, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, FAN_B_ADAPT_SCR_L, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, DUCT_HEIGHT
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_STANDOFF, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T, HP_LATCH_SLOT
@@ -2448,8 +2449,8 @@ def sheet13():
     ax.add_patch(Rectangle(dB(0, R + g), PLY, 60, fc=C_WOOD, ec=C_OUT, lw=1.3, zorder=5))                  # ply, in the bay
     ax.add_patch(Rectangle(dB(PLY, R), T, L, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=6))                      # tab, on the ply's interior face
     ax.add_patch(Polygon([dB(PLY + T, R), dB(PLY + T + 6, R), dB(PLY + T, R + 6)], closed=True, fc=C_OUT, ec="none", zorder=7))
-    ax.add_patch(Rectangle(dB(0, R + B - 12), 1.5, 24, fc="#A8763A", ec=C_OUT, lw=0.8, zorder=8))         # tee-nut flange, counterbored flush
-    ax.add_patch(Rectangle(dB(1.5, R + B - 5), 10, 10, fc="#A8763A", ec=C_OUT, lw=0.8, zorder=8))           # tee-nut barrel
+    ax.add_patch(Rectangle(dB(0, R + B - TEENUT_M8_FLANGE_D / 2), TEENUT_M8_FLANGE_T, TEENUT_M8_FLANGE_D, fc="#A8763A", ec=C_OUT, lw=0.8, zorder=8))   # tee-nut flange, counterbored flush
+    ax.add_patch(Rectangle(dB(TEENUT_M8_FLANGE_T, R + B - TEENUT_M8_BARREL_D / 2), TEENUT_M8_BARREL_L, TEENUT_M8_BARREL_D, fc="#A8763A", ec=C_OUT, lw=0.8, zorder=8))
     _draw_bolt(ax, *dB(PLY + T - 10, R + B), 20, d=8, vertical=False, head=1, end="tapped", zb=9)
     ax.plot([bx0 - 10, bx0 + PLY + 10], [byy + R + g + 60] * 2, color=C_DIM, lw=0.6, ls=(0, (8, 3)))
     ax.text(bx0 - 22, byy - 6, "EXTERIOR", ha="center", fontsize=6.2, color=C_DIM, **FONT)

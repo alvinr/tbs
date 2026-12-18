@@ -784,12 +784,12 @@ def draw_sheet3():
     #    TEE-NUTS in the ply, at the flange TOP + BOTTOM (above + below this cut — hidden) ──
     for z0, z1 in [(wz0, FCZ - FAN_DIAM / 2), (FCZ + FAN_DIAM / 2, wz1)]:
         draw_rect(ax, MFX, z0, FL_T, z1 - z0, fc=C_ALUM, lw=1.2, zorder=6)
-    _leader(ax, MFX + FL_T / 2, wz0 + 4, MFX + 70, wz0 - 45, "duct MOUNTING FLANGE\n(on the ply interior face)")
+    _leader(ax, MFX + FL_T / 2, wz0 + 4, MFX + 90, wz0 + 4, "duct MOUNTING FLANGE\n(on the ply interior face)")
     hid = dict(fill=False, ec=C_OUT, lw=0.8, ls=(0, (3, 2)), zorder=8)          # hidden: above/below the cut
     ax.add_patch(mpatches.Rectangle((PLY_X0, FCZ - 4), MFX + FL_T - PLY_X0, 8, **hid))         # M8 shank
     ax.add_patch(mpatches.Rectangle((MFX + FL_T, FCZ - 6.6), 5.4, 13.2, **hid))                # hex head
     ax.add_patch(mpatches.Rectangle((PLY_X0, FCZ - 11), 1.5, 22, **hid))                       # tee-nut flange
-    _leader(ax, MFX + FL_T, FCZ + 4, MFX + 150, wz1 + 30, f"2× M8 from the interior → captive TEE-NUT in the ply, at the flange\ntop + bottom (±{fmt_mm(DH // 2 + FL_OH // 2)}, above/below this cut — hidden)")
+    _leader(ax, MFX + FL_T, FCZ + 4, MFX + 175, wz1 + 30, f"2× M8 from the interior → captive TEE-NUT in the ply, at the flange\ntop + bottom (±{fmt_mm(DH // 2 + FL_OH // 2)}, above/below this cut — hidden)")
 
     # ── Baffle duct (interior of the ply) — light-trap, same as Fan A ──
     draw_rect(ax, DX, DZ, DD, DH, fc="#F5F5F5", lw=2.0, zorder=3)
@@ -845,12 +845,13 @@ def draw_sheet3():
     draw_dim_h(ax, fanx0, fanx0 + PF_BD, DZ - 30, f"{fmt_mm(FAN_BODY_D)}\n(fan body)", fs=7.5, zorder=10, color=C_DIM)
 
     draw_notes(ax, [
-        "FAN B — SAME FAN, DUCT and FAN JOINT as Fan A, DIFFERENT FIXING",
+        "NOTES",
+        "1. FAN B — SAME FAN, DUCT and FAN JOINT as Fan A, DIFFERENT FIXING",
         "Fan A (sheet 2) fixes to the container END WALL with an L-bracket + Tek screws (no through-bolt).",
-        f"Fan B is on the SWINGING cargo-door panel — its duct flange bolts to the panel's {fmt_mm(PLY_T)} exterior PLYWOOD",
+        f"2. Fan B is on the SWINGING cargo-door panel — its duct flange bolts to the panel's {fmt_mm(PLY_T)} exterior PLYWOOD",
         "band with 2× M8 from the interior into captive TEE-NUTS in the ply, top + bottom of the flange.",
-        "Both fans sit INSIDE at the duct's interior mouth; only the 5708N17 louvre is on the exterior.",
-        "Fan B's louvre rides on a 3mm adapter plate (nuts in pockets) — 4 screws, duct untouched.",
+        "3. Both fans sit INSIDE at the duct's interior mouth; only the 5708N17 louvre is on the exterior.",
+        "4. Fan B's louvre rides on a 3mm adapter plate (nuts in pockets) — 4 screws, duct untouched.",
     ], x=250, y_top=40, spacing=15, fs=7.5, title_fs=8.5, title_color=C_CL, width=500, wrap=40,
        border_color=C_CL, border_lw=1.0)
 

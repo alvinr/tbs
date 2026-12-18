@@ -2685,6 +2685,8 @@ FAN_B_ADAPT_SCR_L = 19.05                            # #10 × 3/4in: a 1in screw
 assert FAN_B_ADAPT_SCR_L - FAN_B_ADAPT_T < PANEL_FAN_PLY_T - 1
 LOUVRE_STUD_TRIM = 14                                # Fan B studs cut to this length behind the louvre plate (mm)
 FAN_B_POCKET_D, FAN_B_POCKET_DEPTH = 14, 12          # nut pockets in the band (clear a 1/4-20 nut's corners)
+LOUVRE_NUT_AF, LOUVRE_NUT_H = 11.11, 5.56             # 1/4-20 hex nut: 7/16in across flats × 7/32in thick
+assert LOUVRE_NUT_AF / 0.866 < FAN_B_POCKET_D and FAN_B_ADAPT_T + LOUVRE_NUT_H <= LOUVRE_STUD_TRIM
 assert LOUVRE_STUD_TRIM - FAN_B_ADAPT_T < FAN_B_POCKET_DEPTH < PANEL_FAN_PLY_T   # the band is bare ply: the pocket stops inside it
 assert FAN_B_ADAPT_SCR_Y > LOUVRE_W / 2 + 5 and FAN_B_ADAPT_SCR_Z > LOUVRE_H / 2 + 5
 assert LOUVRE_STUD_PX / 2 - FAN_B_POCKET_D / 2 - LOUVRE_CUT_W / 2 >= 5   # ply web between a pocket and the cutout

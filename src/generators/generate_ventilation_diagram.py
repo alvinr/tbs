@@ -16,7 +16,7 @@ import matplotlib.patches as mpatches
 import math
 import os
 from tbs_constants import FAN_A_EXT_FRAME, FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D
-from tbs_constants import PANEL_FAN_PLY_T, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_L, LOUVRE_STUD_TRIM, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH
+from tbs_constants import PANEL_FAN_PLY_T, LOUVRE_H, FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_L, LOUVRE_STUD_TRIM, FAN_B_POCKET_D, FAN_B_POCKET_DEPTH, LOUVRE_NUT_AF, LOUVRE_NUT_H
 from tbs_constants import (
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL,
     FAN_DIAM, DUCT_DEPTH, DUCT_HEIGHT,
@@ -783,16 +783,21 @@ def draw_sheet3():
     for sz in (FCZ - LOUVRE_STUD_PX / 2, FCZ + LOUVRE_STUD_PX / 2):   # mid studs (in the cut): nut on the plate, in a pocket
         pr = FAN_B_POCKET_D / 2
         draw_rect(ax, GX, sz - pr, dx(FAN_B_POCKET_DEPTH) - GX, 2 * pr, fc="white", lw=0.8, zorder=8)
-        draw_rect(ax, lx0 + LOUVRE_T, sz - LOUVRE_STUD_D / 2, LOUVRE_STUD_TRIM, LOUVRE_STUD_D, fc="#3A3A42", lw=0.4, zorder=9)
-        draw_rect(ax, GX, sz - 5.6, 5.6, 11.2, fc="#3A3A42", lw=0.4, zorder=9)
+        draw_rect(ax, lx0 + LOUVRE_T, sz - LOUVRE_STUD_D / 2, LOUVRE_STUD_TRIM, LOUVRE_STUD_D, fc="#8A8F98", lw=0.6, zorder=9)
+        draw_rect(ax, GX, sz - LOUVRE_NUT_AF / 2, LOUVRE_NUT_H, LOUVRE_NUT_AF, fc=C_STEEL, lw=0.9, zorder=10)
+        for f in (-0.25, 0.25):                      # hex flats seen side-on
+            ax.plot([GX, GX + LOUVRE_NUT_H], [sz + f * LOUVRE_NUT_AF] * 2, color=C_OUT, lw=0.5, zorder=11)
     for sz in (FCZ - FAN_B_ADAPT_SCR_Y, FCZ + FAN_B_ADAPT_SCR_Y):    # adapter → ply: #10 wood screws (beyond the cut, at ±Z)
         draw_bolt(ax, ax0 + FAN_B_ADAPT_SCR_L / 2, sz, FAN_B_ADAPT_SCR_L, d=4.8, vertical=False, head=-1, end="point", zb=6)
     ann(ax, f"McMaster 5708N17 louvre ({fmt_num(LOUVRE_W)}×{fmt_mm(LOUVRE_H)}, mesh filter behind the hoods)\n"
             f"bolted on the bench to a {fmt_mm(AT)} 5052 ADAPTER PLATE {FAN_B_ADAPT_W}×{fmt_mm(FAN_B_ADAPT_H)}",
         (lx0 - LOUVRE_HOOD, FCZ + 80), (lx0 - 250, FCZ + 120))
-    ann(ax, f"6× 1/4in louvre studs cut to {fmt_mm(LOUVRE_STUD_TRIM)}; nut on the plate drops into a\n"
-            f"{fmt_dia(FAN_B_POCKET_D)} × {fmt_mm(FAN_B_POCKET_DEPTH)} pocket in the band (mid pair shown)",
-        (GX + 4, FCZ + LOUVRE_STUD_PX / 2), (lx0 - 250, pz1 + 15))
+    ann(ax, f"LOUVRE STUD — 6× 1/4in, fixed in the louvre flange, cut to {fmt_mm(LOUVRE_STUD_TRIM)};\n"
+            f"passes through the adapter plate (mid pair shown)",
+        (GX + LOUVRE_NUT_H + 3, FCZ + LOUVRE_STUD_PX / 2), (lx0 - 250, pz1 + 15))
+    ann(ax, f"1/4-20 HEX NUT tightened on the plate's ply side, sunk in a\n"
+            f"{fmt_dia(FAN_B_POCKET_D)} × {fmt_mm(FAN_B_POCKET_DEPTH)} POCKET drilled in the band — so the plate lies flat on the ply",
+        (GX + LOUVRE_NUT_H / 2, FCZ - LOUVRE_STUD_PX / 2 - LOUVRE_NUT_AF / 2), (lx0 - 250, FCZ - FAN_B_ADAPT_SCR_Y + 15))
     ann(ax, f"4× #10 × {fmt_in(FAN_B_ADAPT_SCR_L)} 304 SS wood screw, plate corners → ply\n(beyond the cut) — louvre removable from outside",
         (ax0, FCZ - FAN_B_ADAPT_SCR_Y), (lx0 - 260, FCZ - FAN_B_ADAPT_SCR_Y - 40))
     draw_dim_h(ax, GX, dx(FAN_B_POCKET_DEPTH), pz0 - 8, f"{fmt_mm(FAN_B_POCKET_DEPTH)} pocket", fs=6.5, zorder=10, color=C_DIM, above=False)

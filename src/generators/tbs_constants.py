@@ -2052,6 +2052,8 @@ HP_FRAME_JAMB_L     = HP_TOP_RAIL_Z0 - PANEL_FLOOR_GAP                          
 HP_FRAME_NEAR_L     = HP_JAMB_YD_L - (PANEL_CUT_YD + BRACE_RHS)                  # 418.4 — near-corner bottom rail / top beam (each)
 HP_FRAME_FAR_L      = (PIVOT_YD - BRACE_RHS) - (HP_JAMB_YD_R + BRACE_RHS)        # 523.4 — far-corner bottom rail / top beam (each)
 HP_FRAME_RHS_TOTAL  = 2 * HP_FRAME_VERT_L + 2 * HP_FRAME_JAMB_L + 2 * (HP_FRAME_NEAR_L + HP_FRAME_FAR_L)   # ≈10.0 m of 2×2×0.120 (the 2×1 top rail is separate)
+HP_FRAME_WELD       = 3      # swinging-frame fillet (mm) — ≈ the 0.120in wall; ER70S-6 MIG (hingepanel Sheet 8 weld schedule)
+HP_JAMB_STITCH_L, HP_JAMB_STITCH_P = 50, 200   # jamb → drum-cage back post: intermittent fillet, length @ pitch, both edges
 HP_EPDM_W           = 38.1   # perimeter EPDM seal strip width (on the door-frame landing) — McMaster 8694K97, 1-1/2in
 HP_EPDM_T           = 19.05  # perimeter EPDM strip FREE thickness — McMaster 8694K97, 3/4in
 HP_EPDM_GAP         = 15     # closed (compressed) EPDM thickness = the frame face → panel exterior face gap, set by the box spacer sleeve (92871A844, 15mm)

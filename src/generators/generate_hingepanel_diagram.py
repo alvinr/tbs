@@ -52,7 +52,7 @@ from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_HEADER
     HP_EPDM_W, HP_EPDM_T, HP_EPDM_GAP, HP_STILE_W, PANEL_FLOOR_GAP_SIDE, PANEL_BOTTOM_STEP, LT_FRAME_T,
     HP_FRAME_VERT_L, HP_FRAME_TOP_L, HP_FRAME_JAMB_L, HP_FRAME_NEAR_L, HP_FRAME_FAR_L, HP_FRAME_RHS_TOTAL, DOOR_FRAME_X0,
     HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_L, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS,
-    HP_TOP_LANDING_H, HP_TOP_LANDING_Z0, HP_TOP_LANDING_L, HP_TOP_WELD,
+    HP_TOP_LANDING_H, HP_TOP_LANDING_Z0, HP_TOP_LANDING_L, HP_TOP_WELD, HP_FRAME_WELD, HP_JAMB_STITCH_L, HP_JAMB_STITCH_P,
     HP_STILE_YD0, HP_FIXED_BOX_YD1, HP_CUT_GAP, HP_CUT_DIP)
 from tbs_constants import DOOR_FRAME_T
 from tbs_constants import (DIAGRAM_DPI, FONT, BG,
@@ -1957,9 +1957,8 @@ def _frame_ga(mirror=False):
         ax.add_patch(Rectangle((x0, z), x1 - x0, RHS, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=5))
         ax.add_patch(Rectangle((x0 + 1.6, z + 1.6), x1 - x0 - 3.2, RHS - 3.2, fc="none", ec=C_OUT, lw=0.4, zorder=5))
 
-    # ── fixed FAR strip (pivot side) — ghosted context ──
-    ax.add_patch(Rectangle((yR, zbS), PW - yR, zT - zbS, fc="#EEF0F2", ec=C_DIM, lw=0.6, ls=(0, (5, 3)), zorder=1))
-    ax.text((yR + PW) / 2 + 60, PH / 2, "FIXED far strip (bolted to door frame — no swing)", ha="center",
+    # ── past the pivot (Yd PIVOT_YD..C_WID): no panel — the closed leaf edge seals on the far-wall EPDM ──
+    ax.text((yR + PW) / 2, PH / 2, "past the pivot: no panel — the leaf edge seals on the far-wall EPDM", ha="center",
             va="center", fontsize=6.6, color=C_DIM, rotation=90, **FONT, zorder=2)
 
     # container CARGO-DOOR FRAME (2×1×0.120in RHS) — FULL perimeter, floor to ceiling. It sits just exterior of the
@@ -2041,6 +2040,47 @@ def _frame_ga(mirror=False):
 
     for lz in HP_LATCH_ZS:
         bubble(HP_LATCH_YD, lz, 12, "cam latch\n(Sheet 12 Detail A)", ((yL + jL) / 2, lz))
+
+    # ── weld marks: a fillet triangle at every frame joint + a W-tag (schedule below; Sheet 8 only) ──
+    C_WLD, wt = "#C04040", RHS * 0.35
+    def fillet(x, z, dx, dz):                         # small filled triangle in the joint corner (dx, dz = ±1)
+        ax.add_patch(Polygon([(x, z), (x + dx * wt, z), (x, z + dz * wt)], closed=True, fc=C_WLD, ec="none", zorder=8))
+    def wtag(x, z, tag):
+        ax.text(x, z, tag, ha="center", va="center", fontsize=6.2, fontweight="bold", color=C_WLD, **FONT, zorder=10,
+                bbox=dict(fc=BG, ec=C_WLD, lw=0.6, pad=1.2, boxstyle="round,pad=0.25"))
+    for xe, dx in ((yL + RHS, 1), (yR - RHS, -1)):                                        # W1 top rail → verticals
+        fillet(xe, zTR, dx, -1); fillet(xe, zTR + RHS, dx, 1)
+        wtag(xe + dx * RHS * 1.6, zTR - RHS * 0.9, "W1")
+    for zr, tag in ((zbS, "W2"), (zHB, "W3")):                                            # W2 corner bottom rails · W3 corner top beams
+        for xe, dx in ((yL + RHS, 1), (jL, -1), (jR + RHS, 1), (yR - RHS, -1)):
+            fillet(xe, zr, dx, -1); fillet(xe, zr + RHS, dx, 1)
+        for xm in ((yL + RHS + jL) / 2, (jR + RHS + yR - RHS) / 2):
+            wtag(xm, zr + RHS * (2.0 if tag == "W2" else -1.0), tag)
+    for xj in (jL, jR):                                                                    # W4 jamb tops → top rail underside
+        fillet(xj, zTR, -1, -1); fillet(xj + RHS, zTR, 1, -1)
+        wtag(xj + RHS / 2, zTR - RHS * 1.4, "W4")
+    for xj, xe in ((jL, jL + RHS), (jR, jR)):                                              # W5 jamb → cage back post (stitched)
+        for zs in range(int(LT_CAGE_BOT + CR), int(LT_CAGE_TOP - CR), HP_JAMB_STITCH_P):
+            ax.plot([xe, xe], [zs, zs + HP_JAMB_STITCH_L], color=C_WLD, lw=2.4, solid_capstyle="butt", zorder=8)
+        wtag(xe + (RHS if xe == jL + RHS else -RHS) * 1.3, (LT_CAGE_BOT + LT_CAGE_TOP) / 2 - RHS * 6, "W5")
+    if not mirror:
+        wrows = [
+            "WELD SCHEDULE (swinging frame + cage = one weldment)",
+            f"All fillets {fmt_mm(HP_FRAME_WELD)}, ER70S-6 MIG (E70xx), on {fmt_tube(RHS, RHS, LT_FRAME_T)} SHS",
+            f" W1  Top rail (2×1 on edge) → stile + pivot vertical: all round, both ends (×2)",
+            f" W2  Corner bottom rails → stile / pivot vertical + jambs: all round (×4 ends)",
+            f" W3  Corner top beams → stile / pivot vertical + jambs: all round (×4 ends)",
+            f" W4  Center jambs → top-rail underside: all round (×2)",
+            f" W5  Jambs → drum-cage back posts' outboard faces: {fmt_mm(HP_JAMB_STITCH_L)} @ {fmt_mm(HP_JAMB_STITCH_P)} stitch, both edges (×2)",
+            " W6  Hinge brackets → hub tube + pivot vertical: Sheet 14",
+            " W7  Latch stand-off bar + bridge tab → stile: Sheet 12 Detail A",
+            "Sequence: cut all members square, jig flat, tack every joint, check",
+            "diagonals equal within 2mm, then weld alternate sides joint by joint to",
+            "limit pull. Grind welds flush on the faces the HDPE skins and U-channels",
+            "bond to. Matte black finish after welding.",
+        ]
+        draw_notes(ax, wrows, PW + RHS * 6, PH * 0.62, spacing=RHS / 2, fs=6.6, title_fs=7.2,
+                   color=C_OUT, title_color=C_WLD, width=RHS * 12, border_color=C_WLD, font=FONT, zorder=11)
 
     # ── member schedule (in the clear near-corner white space) — lengths computed from the frame geometry ──
     L_vert, L_top, L_jamb = HP_FRAME_VERT_L, HP_FRAME_TOP_L, HP_FRAME_JAMB_L

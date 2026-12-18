@@ -562,10 +562,7 @@ def _ink_paths(ax, renderer):
         if isinstance(a, mlines.Line2D) and a.get_linestyle() in ("None", "none", ""):
             continue
         try:
-            if isinstance(a, mlines.Line2D):
-                path = a.get_transform().transform_path(a.get_path())
-            else:
-                path = a.get_transform().transform_path(a.get_path())
+            path = a.get_transform().transform_path(a.get_path())
             bb = path.get_extents()
         except Exception:
             continue
@@ -687,6 +684,7 @@ def _suggest_for(t, fig, ax, renderer, tbs):
     band = max([tb.y1 for tb in tbs], default=abox.y0)
     tip = ax.transData.transform(t.xy)
     step = max(bb.height * 0.6, 4 * pt)
+    from matplotlib.transforms import Bbox
     best = None
     n = int(SUGGEST_R_PT * pt / step)
     for i in range(-n, n + 1):
@@ -695,7 +693,6 @@ def _suggest_for(t, fig, ax, renderer, tbs):
             d = math.hypot(dx, dy)
             if d == 0 or d > SUGGEST_R_PT * pt:
                 continue
-            from matplotlib.transforms import Bbox
             nb = Bbox.from_extents(bb.x0 + dx, bb.y0 + dy, bb.x1 + dx, bb.y1 + dy)
             if nb.x0 < abox.x0 + pad or nb.x1 > abox.x1 - pad or nb.y1 > abox.y1 - pad or nb.y0 < band + pad:
                 continue
@@ -743,7 +740,6 @@ def _apply_suggestions(sugs):
     label, the position reached leader() unchanged, and each argument is a number or `expr ± number` (the literal
     absorbs the shift). Returns (applied, skipped-with-reason)."""
     import ast
-    import inspect
     by_file, applied, skipped = {}, 0, []
     counts = {}
     for src, old, new, text, kind in sugs:

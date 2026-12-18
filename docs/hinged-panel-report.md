@@ -543,11 +543,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$2,931<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$2,998<!-- END costing:hp-panel-high --> |
-| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,400<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,871<!-- END costing:hp-housing-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,140<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,176<!-- END costing:hp-panel-high --> |
+| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,376<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,816<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,884<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$2,154<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$849<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$999<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,064<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$11,022<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,249<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$11,145<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 
@@ -562,7 +562,7 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Drum-end foam seal, 1/2″ + 1/4″ stacked × 1″ (~2.8m) | [McMaster 93375K29](https://www.mcmaster.com/93375K29/) + [93375K27](https://www.mcmaster.com/93375K27/) | Black closed-cell, soft, acrylic adhesive back, −70 to 200°F; 10 ft each |
 | Silicone bead sealant | McMaster-Carr #7587A3 or equivalent | Black, UV-stable |
 | Round pull handle — 12″ (×1) | [McMaster-Carr 1871A65](https://www.mcmaster.com/1871A65/) | Off-the-shelf bent Ø0.5″ rod, flat end tabs with 2 × 1/4″ holes each (12.13″ outer holes); screws to the stile (interior face only) |
-| Matte-black interior finish | Black-pigmented sheet; rattle-can / local shop | Touch-in at welds |
+| Matte-black weld touch-in | Rust-Oleum Stops Rust flat black aerosol 7776830 ×2 (Home Depot / Lowe's) | The HDPE is black-pigmented; only the welds are painted |
 | Plastic fabrication (rolling, hot-air / extrusion welding, fitting) | Local plastic shop | Estimate 16–22 hrs labor |
 
 The priced line items are in the Master Shopping List above and the [Project Cost Breakdown](project-cost-breakdown.md) §7.

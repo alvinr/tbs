@@ -989,12 +989,19 @@ def pull_handle_1871a65(ax, xy, *, view="side", behind=0.0, zorder=8, fc="#4A4A4
             r = abs(xy(HP_RIVNUT_FLANGE_D / 2, w)[0] - c[0]) or abs(xy(0, w + HP_RIVNUT_FLANGE_D / 2)[1] - c[1])
             ax.add_patch(mpatches.Circle(c, r * 0.94, fc="#C0C0C0", ec=C_OUT, lw=0.7, zorder=zorder + 1))
         return
-    # side profile — the Ø½in rod: tab → bend → straight grip → bend → tab
-    outer = [(T, -tab_w), (SO, -grip_w), (SO, grip_w), (T, tab_w)]
-    inner = [(0, tab_w - 0.7 * D), (SO - D, grip_w - 0.4 * D), (SO - D, -grip_w + 0.4 * D), (0, -tab_w + 0.7 * D)]
-    poly(outer + inner, **steel)
-    for s in (-1, 1):
-        box(0, T, s * tab_w, s * L / 2, **steel)                                             # flat end tab on the face
+    # side profile — ONE continuous outline: tab → bend → straight grip → bend → tab. The bend's inner edge runs from the
+    # tab end on the face to the grip's inner edge; its outer edge is that line offset by the rod Ø (true thickness),
+    # cut where it meets the tab's top face (u = T) and the grip's outer face (u = SO).
+    du, dw = SO - D, grip_w - tab_w                                   # inner bend line, top half: (0, tab_w) → (SO − D, grip_w)
+    n = math.hypot(du, dw)
+    nu, nw = -dw / n, du / n                                          # unit normal toward +u (away from the face)
+    if nu < 0:
+        nu, nw = -nu, -nw
+    ou, ow = nu * D, tab_w + nw * D                                   # a point on the outer bend line
+    w_at = lambda u: ow + (u - ou) * dw / du                          # outer bend line: w as a function of u
+    wa, wb = w_at(T), w_at(SO)
+    top = [(SO - D, grip_w), (0, tab_w), (0, L / 2), (T, L / 2), (T, wa), (SO, wb)]
+    poly(top + [(u, -w) for u, w in reversed(top)], **steel)
     shank, head_h, head_d = 6.35, HP_PULL_HANDLE_SCREW_HEAD_H, HP_PULL_HANDLE_SCREW_HEAD_D
     for w in holes:
         box(T, T + head_h, w - head_d / 2, w + head_d / 2, fc="#C0C0C0", ec=C_OUT, lw=0.7, zorder=zorder + 2)  # pan head

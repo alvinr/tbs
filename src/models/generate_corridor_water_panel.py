@@ -1014,7 +1014,8 @@ SHIRT_CLEAT_N = 2 * len(SHIRT_CLEAT_Z) * SHIRT_CLEAT_PLIES   # 2 Yd edges × 3 s
 # (one leg welded to each post inner face, landing leg behind the ply → ply bolts to it).  The
 # pump risers on that wall P-clip to the board.  FAR (film-plane side): DV-01 recycle + P-02
 # discharge + P-01→ACC-01.  NEAR: P-02 suction (BV-03 mid) + P-05 inlet.
-SB_X0, SB_X1 = FRONT_X + S, BACK_X           # board X span (front post inner +X face → back post inner −X face)
+SB_X0, SB_X1 = FRONT_X + S, BACK_X           # post window X (front post inner +X face → back post inner −X face)
+SB_BX0 = SB_X0 + STEEL_ANGLE_T                # board −X end: butts the front bracket's screw leg (its CSK heads sit flush in the leg)
 SB_NEAR_Z = (270, 1080)                       # near board Z extent — top raised to back BV-14's upper clip; bottom down to under the IBC-3 tee (Z290) so the lower Brown riser legs clip to it; tabs auto-relocate to z0+35 / z1-35
 SB_FAR_Z  = SB_NEAR_Z                          # far board Z extent — the same size as the near board (one cut); tabs auto-relocate to z0+35 / z1-35
 SB_FAR_SLIT_R = RP + (LC_3225T27["H"] - LC_3225T27["ID"]) / 2 + 3   # 17 — the drop's P-clip loop + 3mm
@@ -1033,7 +1034,7 @@ YW_CUT = _r5dn((YD_FAR - S) - (YD_NEAR + S))   # 165 — rear-panel + shirt boar
 REAR_TOP_Z = X1_CROSS_Z - RP - 5                # rear panel top: just under the X1 crossing, which passes over it (no hole); the Cct-C
 #   busbar mounts on its front face above the pump shirt (top PANEL_TOP_Z), and P-03 -> X4 gets a full hole (at the X4 port height)
 PH_CUT = _r5dn(REAR_TOP_Z - S)                 # rear-panel board height
-BW_CUT = _r5dn(SB_X1 - SB_X0)                  # 395 — pump-run board X length (opening 399)
+BW_CUT = _r5dn(int(SB_X1 - SB_X0 - 2 * STEEL_ANGLE_T))   # 385 — pump-run board X length, between the two brackets' screw legs
 # Riser planes — the pipe back sits ~2.5mm off each board's corridor face (RP + gap), i.e. flush on it.
 # PORT-TURN planes: every run off a corridor pump port turns ONE elbow radius out of the port tip (the
 # elbow sits right on the port; the flex jumper moves to the first straight leg AFTER the turn).  The
@@ -1263,7 +1264,7 @@ def board_cutouts(side):
     """The routed valve windows (x0, x1, z0, z1) in one side board, clipped to it; overlapping windows merge into
     one opening (a single routed pocket)."""
     z0, z1 = {"far": SB_FAR_Z, "near": SB_NEAR_Z, "near-upper": SB_NEAR_UP_Z, "far-upper": SB_FAR_UP_Z}[side]
-    x0, x1 = SB_X0, SB_X0 + BW_CUT
+    x0, x1 = SB_BX0, SB_BX0 + BW_CUT
     win = [(max(a, x0), min(b, x1), max(c, z0), min(d, z1)) for a, b, c, d in
            (_valve_window(vx, vz, ax, sz) for sd, _, vx, vz, ax, sz in board_valves() if sd == side)
            if b > x0 and a < x1 and d > z0 and c < z1]
@@ -1370,7 +1371,7 @@ def support_board_specs():
         name, tag = {"far": ("far-lower", "far"), "near": ("near-lower", "near-lo"),
                      "near-upper": ("near-upper", "near-hi"), "far-upper": ("far-upper", "far-hi")}[side]
         specs.append(dict(side=side, name=name, tag=tag, wall_yd=wall_yd, ddir=ddir, by=wall_yd - EQT if ddir < 0 else wall_yd,
-                          back_yd=wall_yd, face_yd=face_yd, x=(SB_X0, SB_X0 + BW_CUT), z=(z0, z1), w=BW_CUT, t=EQT,
+                          back_yd=wall_yd, face_yd=face_yd, x=(SB_BX0, SB_BX0 + BW_CUT), z=(z0, z1), w=BW_CUT, t=EQT,
                           cutouts=wins, brackets=brackets, risers_x=tuple(risers_x), clamp_z=tuple(clamp_z),
                           clips=clips, extra_clips=[], run_clips=[]))
     sb = {s["side"]: s for s in specs}
@@ -1420,10 +1421,10 @@ def support_boards(sides=SB_SIDES):
     sb = {s["side"]: s for s in support_board_specs() if s["side"] in sides}
     for s in sb.values():
         side, ddir, back_yd, (z0, z1) = s["side"], s["ddir"], s["back_yd"], s["z"]
-        p.append(draw.ruby_box(f"Pump-run support board ({side}, 18mm ply)", SB_X0, s["by"], z0, s["w"], s["t"], z1 - z0,
+        p.append(draw.ruby_box(f"Pump-run support board ({side}, 18mm ply)", SB_BX0, s["by"], z0, s["w"], s["t"], z1 - z0,
                                color=draw.C_PLY, cutouts=s["cutouts"], hole_axis="y"))   # ONE sheet, valve windows routed out
         for px, xdir, bz in s["brackets"]:
-            # ONE piece of 1×1×3/16 angle: a leg flat on the post inner face (TEK-screwed, SP2) and a
+            # ONE piece of 1×1×3/16 angle: a leg flat on the post inner face (CSK self-drilling screws, SP2) and a
             # landing leg behind the ply back face (the ply bolts to it, SP1).
             yc = back_yd + (T if ddir < 0 else -T)      # landing leg's outer face
             sy = ddir                                    # from the corner toward the ply

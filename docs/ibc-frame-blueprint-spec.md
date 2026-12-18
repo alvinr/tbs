@@ -16,8 +16,8 @@ walkway-arm connection, folded into §3.4–3.6 + the cut list).
 - **NEW — Plate Fabrication Schedule (2 sheets)**: every plate 1:1 with hole Ø/positions/PCD (foot, hanger
   backing, hanger pocket as back-plate + seat faces, cleat, rear-panel tab, pipe-run L).
 - **Design refinements:** wall-hanger back-plate + seat standardized to 60 mm (reuse the backing stock);
-  **BC-W → 1 centered bolt** (redundancy not strength); **rear-panel + pipe-run brackets W6/W7 → #14 TEK
-  self-drillers (RP2/SP2)** — bolt-on to a painted frame, no hot work; `IBC_WBKT_* → FP_CORNER_SEAT_*` rename.
+  **BC-W → 1 centered bolt** (redundancy not strength); **pipe-run brackets W6 → 1/4in flat-head (CSK)
+  self-drillers (SP2)** — bolt-on to a painted frame, no hot work; `IBC_WBKT_* → FP_CORNER_SEAT_*` rename.
 
 **Remaining / next:** (1) **3D-model reconciliation** — DONE 2026-08-16: pocket → 60/60 + centered BC-W bolt +
 the left-cantilever foot-X0 missed-cascade fix; all 6 affected models re-sent/saved/uploaded, drift-free.

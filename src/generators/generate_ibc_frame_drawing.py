@@ -1143,15 +1143,15 @@ def sheet4():
     ax.text(qx + 27, qy + 95, "SIDE\nPOST", fontsize=6, ha="center", va="center", **FONT, zorder=8)
     ax.add_patch(Rectangle((qx + 55, qy + 60), 12, 90, fc=C_STEEL, ec=C_OUT, alpha=0.6, lw=1, zorder=6))         # L weld leg
     ax.add_patch(Rectangle((qx + 55, qy + 60), 120, 12, fc=C_STEEL, ec=C_OUT, alpha=0.6, lw=1, zorder=6))         # L landing leg
-    for sz in (qy + 82, qy + 128):                                                                   # 2× TEK self-drillers (replaces the W7 weld)
-        ax.plot([qx + 67, qx + 48], [sz, sz], color=C_BOLT, lw=1.5, zorder=8)                         # TEK shaft: through the weld leg → into the post wall
-        ax.add_patch(Rectangle((qx + 63, sz - 4), 5, 8, fc=C_BOLT, ec=C_OUT, lw=0.6, zorder=9))       # TEK hex-washer head
-    ax.add_patch(Rectangle((qx + 70, qy + 72), 120, 20, fc=C_PALLET, ec=C_OUT, lw=1, alpha=0.6, zorder=5))  # side-panel ply board (on the landing leg)
+    for sz in (qy + 82, qy + 128):                                                                   # 2× flat-head self-drillers (replaces the W7 weld)
+        ax.plot([qx + 64, qx + 48], [sz, sz], color=C_BOLT, lw=1.5, zorder=8)                         # shaft: through the screw leg → into the post wall
+        ax.fill([qx + 67, qx + 67, qx + 63, qx + 63], [sz - 5, sz + 5, sz + 2, sz - 2], color=C_BOLT, zorder=9)   # CSK head, flush in the leg
+    ax.add_patch(Rectangle((qx + 67, qy + 72), 120, 20, fc=C_PALLET, ec=C_OUT, lw=1, alpha=0.6, zorder=5))  # side-panel ply board, butting the screw leg
     # captive tee-nut RECTANGLE on the board TOP + a CSK screw driven UP from below the landing leg
     ax.add_patch(Rectangle((qx + 120, qy + 88), 18, 8, fc=C_BOLT, ec=C_OUT, lw=0.9, zorder=8))        # tee-nut rectangle (board back/top)
     ax.add_patch(Rectangle((qx + 125, qy + 60), 8, 32, fc=C_SHANK, ec=C_OUT, lw=0.7, zorder=8))       # screw shank up through the leg+board
     ax.fill([qx + 123, qx + 135, qx + 132, qx + 126], [qy + 60, qy + 60, qy + 66, qy + 66], color=C_BOLT, zorder=9)  # CSK head under the leg
-    leader(ax, qx + 61, qy + 105, qx + 40, qy - 60, "1×1×⅛ L → post:\n2× #14 TEK (SP2)", fs=6, font=FONT, ha="left")
+    leader(ax, qx + 61, qy + 105, qx + 40, qy - 60, "1×1×3/16 L → post:\n2× 1/4in flat-head self-drilling,\nCSK flush in the leg (SP2);\nthe board butts the leg", fs=6, font=FONT, ha="left")
     leader(ax, qx + 138, qy + 90, qx + 176, qy + 160, "board → tee-nut\n+ CSK (SP1)", fs=6, font=FONT, ha="left")
 
     # (DETAIL F removed — the walkway arm → upright CJ connection is fully drawn on Sheet 5: the VIEW A
@@ -1164,7 +1164,7 @@ def sheet4():
         f"• All welds E70xx per §3.5 (W1–W7); grind zinc at weld zones. A36 plate; A500 Gr.B RHS. Deburr holes. Datums A/B/C + tolerances: Sheet {TOTAL_SHEETS} + §3.7.",
         "• Hanger (A): 2 through-bolts fix the HANGER to the wall (not the bar), 50mm wrench clearance. The bar drops into the L-cleat welded to the inside plate (W5) — 1× HORIZONTAL M12×65 through the upstand + the bar web (BC-W).",
         "• Cleat (B): the corridor end drops into the L-cleat welded to the upright (W3) — the SAME joint as the wall end: 1× HORIZONTAL M12×65 (BC-C).",
-        "• Brackets: D rear-panel L welded to the back upright (RP2/W7); RP1 screws the upstand to the rear panel, RP3 (corridor side) shirt → 2-ply block → rear panel. E side pipe-board L TEK-screwed (SP2, 2× #14 — no weld) → tee-nut + CSK (SP1).",
+        "• Brackets: D rear-panel L welded to the back upright (RP2/W7); RP1 screws the upstand to the rear panel, RP3 (corridor side) shirt → 2-ply block → rear panel. E side pipe-board L screwed (SP2, 2× 1/4in flat-head self-drilling, countersunk flush so the board butts the leg — no weld) → tee-nut + CSK (SP1).",
         "• Walkway arm: bolted end-plate, BEARING-TYPE (2× M12 both above the arm), no frame weld → fully detailed on Sheet 5. Straps → stacking Sheet 2 (ops).",
         f"• Where used: A/B {ibc_frame_cutlist.geometry()['n_bars']} retaining-bar ends · C lash rings · D {ibc_frame_cutlist.geometry()['n_rear_brk']} rear-panel brackets · E {ibc_frame_cutlist.geometry()['n_side_brk']} side-panel pipe-run brackets · walkway-arm CJ (4× M12) → Sheet 5.",
     ], 44, 40, spacing=24, fs=6.4, font=FONT, width=1300, wrap=150)
@@ -1471,7 +1471,7 @@ def sheet6():
         "W5 — Wall-hanger L-cleat ↔ inside plate: 4mm fillet (×8 hangers; the bar is BOLTED to the L-cleat via BC-W, not welded).",
         "W6 — Ribbon cross-beam ↔ walkway bearer: 4mm fillet, both ends (×4 — on the plumbing-corridor ribbon, not the tote frame).",
         "W7 — Rear-panel L-bracket leg ↔ back upright inboard face: 4mm fillet, both leg edges (×6, at the shirt spacer-block heights; RP2).",
-        "• Grind zinc back at all weld zones. The side-board L-brackets are TEK-screwed (SP2 — no hot work on the finished frame).",
+        "• Grind zinc back at all weld zones. The side-board L-brackets are screwed with countersunk self-drilling screws (SP2 — no hot work on the finished frame).",
     ], 44, -70, spacing=24, fs=6.6, font=FONT, width=1200)
 
     title_block(ax, f"SHEET 6 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",

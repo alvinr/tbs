@@ -83,7 +83,7 @@ from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T
 from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_ANCHOR_PITCH, LT_FRAME_RHS, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
 from tbs_constants import (HP_CORNER_BAYS, hp_skin_gap, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF,
                            HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES)
-from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_T, HP_TOP_BRUSH_DROP, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_TOP_BRUSH_FLANGE_W, HP_TOP_BRUSH_FLANGE_T, HP_TOP_BRUSH_CHAN_W, HP_TOP_BRUSH_HOLDER_H, HP_TOP_BRUSH_XC, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD, LT_STAY_RING_H
+from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_GAP, HP_TOP_LANDING_H, HP_TOP_LANDING_Z0, HP_TOP_LANDING_L, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD, LT_STAY_RING_H
 
 # Cargo-door hinge X (vertical hinge axis, at the leaf-thickness centerline just
 # outside the door frame). Each leaf is built in LOCAL coords with its origin at
@@ -99,14 +99,11 @@ C_PLASTIC = draw.C_PLASTIC                       # 1/8″ HDPE panel skins + bay
 C_DRUM, C_GASKT, C_RAIL, C_CARR = draw.C_DRUM, draw.C_GASKT, draw.C_RAIL, draw.C_CARR
 # The two seal TYPES render in DISTINCT colors (2026-08-31) so they can never be confused
 # with each other — nor with the steel-grey structure:
-#   C_SEAL  (green)  = the BRUSH seals — the panel edge SWEEPS THROUGH them.
-#   C_GASKT (brown)  = the EPDM compression seals that STAY (panel perimeter left/right, the vertical
+#   C_SEAL  (green)  = the BRUSH seals — a moving part runs through them (drum running gap, apron base).
+#   C_GASKT (brown)  = the EPDM compression seals (panel perimeter on all four edges, the vertical
 #                      cut seals, and the housing-surround ring) — the project-standard gasket brown.
 # (Both were formerly two shades of GREEN, which read as one thing; brown EPDM + green brush is the
 # clear split. The door-frame seal LIPS are NOT C_RAIL steel-grey — that read as structure, 2026-07-18.)
-# DELIBERATE OVERLAP: the panel + drum-box top edge intentionally overlaps the top brush seal
-# ~30mm and sweeps THROUGH it as the panel swings — a brush, not a compression EPDM (which would
-# drag under the sideways sweep). The overlap is by design; do not "fix" it.
 C_SEAL  = "#2FA84F"   # BRUSH seals (green)
 C_GASKT = draw.C_GASKT  # EPDM compression seals — project-standard gasket brown (#5A3020), distinct from the green brush
 C_SHELL, C_VALVE = draw.C_SHELL, draw.C_VALVE
@@ -258,8 +255,8 @@ def housing_surround_seal():
     APER_L..APER_R, Z floor-gap..housing-top). Bonded to the housing, so it
     RETRACTS WITH THE HOUSING — the transport model builds it on the moving
     housing rather than on the fixed frame."""
-    gw_h, gt_h = 40, 20                    # gasket face width, X-thickness
-    hx0 = -gt_h                            # exterior face (X=-20..0)
+    gw_h, gt_h = HP_EPDM_W, HP_EPDM_GAP    # gasket face width, closed X-thickness
+    hx0 = -gt_h                            # exterior face
     hz0, hz1 = PANEL_FLOOR_GAP, DRUM_H     # housing footprint Z (130..2100)
     parts = [
         ruby_box("Housing surround seal bottom", hx0, APER_L, hz0,
@@ -274,24 +271,10 @@ def housing_surround_seal():
     return '\n'.join(parts)
 
 
-def _brush_bristles(z0, zlen, n=176):
-    """Thin near-black vertical bristle lines annotating a top/bottom strip-brush seal across
-    the door-frame width (Z=z0..z0+zlen), drawn on BOTH long faces of the 12mm strip — outer
-    face (X≈-32) and inner/panel face (X≈-20) — so the green seal strip reads as a brush the
-    panel edge sweeps through. n lines per face → 2n total."""
-    step = C_WID / n
-    out = []
-    for i in range(n):
-        y = step * (i + 0.5)
-        for xb in (HP_TOP_BRUSH_XC - HP_TOP_BRUSH_CHAN_W / 2, HP_TOP_BRUSH_XC + HP_TOP_BRUSH_CHAN_W / 2 - 2):   # outer + inner bristle faces
-            out.append(ruby_box("Brush bristle", xb, y, z0, 2, 2, zlen, color="#141414"))
-    return out
-
-
 def door_frame(include_seal=True):
-    """2×1×0.120in RHS frame lining the cargo-door opening, X = DOOR_FRAME_X0..DOOR_FRAME_X0+DOOR_FRAME_DEPTH (−45.4..−20): one
-    EPDM thickness exterior of the panel, so the 40×20 perimeter EPDM (X−20..0) compresses between the frame's
-    50mm face and the panel exterior face. The top brush rides on the frame's exterior face.
+    """2×1×0.120in RHS frame lining the cargo-door opening, X = DOOR_FRAME_X0..DOOR_FRAME_X0+DOOR_FRAME_DEPTH: one
+    compressed-EPDM gap (HP_EPDM_GAP) exterior of the panel, so the perimeter EPDM compresses between the frame's
+    2in face and the panel exterior face on all four edges — the top on the 3×1 landing under the top rail.
 
     include_seal: append the interface-2 housing-surround EPDM ring (default True
     = operating; byte-identical). The transport model passes False and rebuilds
@@ -313,18 +296,10 @@ def door_frame(include_seal=True):
     for zc in range(LT_FRAME_ANCHOR_PITCH, int(C_HGT) - 200, LT_FRAME_ANCHOR_PITCH):
         for yc in (FW / 2, C_WID - FW / 2):
             parts.append(ruby_cylinder("Door frame anchor M10", x0 - 6, yc, zc, 6, FD + 6, axis="x", n=8, color="#40444A"))   # head on the frame's inner face, shank OUT into the container steel
-    # No bottom brush: the pull-out corner apron closes the floor gap (hingepanel Sheet 16).
-    # TOP BRUSH seal: a 74405T157 (3in) strip brush in an 8813T426 holder screwed UNDER the frame top, full width,
-    # bristles hanging to HP_TOP_BRUSH_DROP below the panel top — a bristle wall across the panel-top gap, just
-    # exterior of the panel's EPDM top strip (hingepanel Sheets 3 Detail C, 12 Detail B).
-    tz0 = PANEL_Z_TOP - HP_TOP_BRUSH_DROP  # bristle tips
-    zh = C_HGT - FW                        # frame top's bottom face — the 8813T426 holder flange sits flat on it
-    assert HP_TOP_BRUSH_XC - HP_TOP_BRUSH_FLANGE_W / 2 >= DOOR_HINGE_X + CARGO_DOOR_LEAF_T / 2 + 10   # ≥10mm to the closed cargo-door leaf
-    parts.append(ruby_box("Door Frame top brush holder 8813T426", HP_TOP_BRUSH_XC - HP_TOP_BRUSH_FLANGE_W / 2, 0, zh - HP_TOP_BRUSH_FLANGE_T,
-                          HP_TOP_BRUSH_FLANGE_W, C_WID, HP_TOP_BRUSH_FLANGE_T, color=C_ALUM))
-    parts.append(ruby_box("Door Frame top brush seal", HP_TOP_BRUSH_XC - HP_TOP_BRUSH_CHAN_W / 2, 0, tz0,
-                          HP_TOP_BRUSH_CHAN_W, C_WID, zh - tz0, color=C_SEAL))
-    parts.extend(_brush_bristles(tz0, zh - HP_TOP_BRUSH_HOLDER_H - tz0))   # bristles hang from the holder channel past the panel top
+    # TOP SEAL LANDING: 3×1×0.120in RHS welded under the frame top, between the stiles, its face in the frame's
+    # landing plane — the panel's EPDM top strip compresses on it (hingepanel Sheets 3 Detail C, 12 Detail B).
+    parts.append(ruby_box("Door Frame top seal landing (3×1×0.120in RHS)", x0, FW, HP_TOP_LANDING_Z0, FD, HP_TOP_LANDING_L,
+                          HP_TOP_LANDING_H, color=C_RAIL))
 
     # ── Interface 2: drum-housing surround → frame EPDM ring (built by
     # housing_surround_seal()). It is bonded to the housing, so the transport
@@ -458,11 +433,11 @@ def hinge_panel(seals=True):
     # (Housing-aperture neoprene lining strips omitted in this model — they read
     # as distracting brown bands flanking the drum opening.)
 
-    # EPDM perimeter gasket — 20mm strips on the panel exterior face, compressed
+    # EPDM perimeter gasket — 8694K97 strips on the panel exterior face, drawn at the closed gap HP_EPDM_GAP, compressed
     # against the door frame (and the top/bottom seal lips) by the cam latches.
     # (seals=False when aggregated into overview/construction — they draw it via light_seal().)
     if seals:
-        gw, gt = HP_EPDM_W, HP_EPDM_T
+        gw, gt = HP_EPDM_W, HP_EPDM_GAP
         z0, z1 = PANEL_Z_BOT, PANEL_Z_TOP
         dg0, dg1 = DRUM_CY - HOUSING_R - 15, DRUM_CY + HOUSING_R + 15  # clear housing aperture
         # bottom + top strips run on the panel edges, notched around the housing
@@ -771,11 +746,11 @@ def near_leaf(seals=True):
     z0, z1 = CORNER_BOT, PANEL_Z_TOP   # bottom aligned to the adjacent swing corner + apron flap top (CORNER_BOT
     #                                    190), NOT the higher PANEL_FLOOR_GAP_SIDE — else the jamb floats above the
     #                                    plywood (2026-09-03: grey jamb left a gap to the plywood)
-    gw, gt = HP_EPDM_W, HP_EPDM_T
+    gw, gt = HP_EPDM_W, HP_EPDM_GAP
     # The fixed opening-edge member is a CLOSED BOX SECTION (welded 4mm plate tube, X0..28 × Yd0..CUT): an
     # exterior + interior wall (the HDPE + plywood skins rivet to these), a swing-facing wall carrying the
     # cam-latch STRIKE DOUBLERS, and a wall-side closing wall. The exterior wall seals on the perimeter EPDM against
-    # the door-frame stile (20mm seal zone between them).
+    # the door-frame stile (the HP_EPDM_GAP seal zone between them).
     # Runs parallel to the swing panel's opening-edge stile. FWT = wall thickness (hingepanel Sheets 8/9/12).
     FWT = HP_FIXED_BOX_T
     box = [
@@ -813,7 +788,7 @@ def far_leaf():
     leaf (built in the swing DC by pivot_corner_leaf()), wrapping to the Ø89 post with a clearance notch so
     the leaf swings as one piece. This static part keeps only the container far-WALL vertical EPDM the
     closed leaf edge seals against + a short fixed corner seal past the pivot line (Yd PIVOT_YD..C_WID)."""
-    gw, gt = HP_EPDM_W, HP_EPDM_T
+    gw, gt = HP_EPDM_W, HP_EPDM_GAP
     z0, z1 = PANEL_FLOOR_GAP, PANEL_Z_TOP
     return '\n'.join([
         ruby_box("EPDM fixed-far right (far wall)", -gt, C_WID - gw, z0, gt, gw, z1 - z0, color=C_GASKT),
@@ -1617,7 +1592,7 @@ def generate_ruby():
         # Fan B corner: 18mm PLYWOOD mount band (leaf bottom up to PANEL_FAN_BAND_Z); the HDPE corner skins sit above it.
         fan_b_mount_panel(0.5),
         # swing panel + its top seal now run to the PIVOT line (the pivot-corner plywood travels with it).
-        ruby_box("EPDM seal top (trimmed)", -20, CUT, PANEL_Z_TOP - 40, 20, PIVOT_YD - CUT, 40, color=C_GASKT, alpha=0.5),
+        ruby_box("EPDM seal top (trimmed)", -HP_EPDM_GAP, CUT, PANEL_Z_TOP - HP_EPDM_W, HP_EPDM_GAP, PIVOT_YD - CUT, HP_EPDM_W, color=C_GASKT, alpha=0.5),
         # panel bottom EPDM (L/R, trimmed) dropped — superseded by the fold-down apron + its top brush.
         bay(),
         far_bay_wall_frame(),             # FAR wall (pivot side): rails to cage + rivets STRAIGHT to the post

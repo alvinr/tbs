@@ -130,10 +130,10 @@ def _rows():
     add("E Cage", "Bearing mount plates (2)", f"Ø{k.LT_BRG_PLATE_OD}×{k.LT_BRG_PLATE_T} steel", 2 * plate, drum_c)
 
     # ── F. Seals on the moving leaf ──
-    xsec = 0.020 * 0.020
+    xsec = (k.HP_EPDM_W / 1000.0) * (k.HP_EPDM_T / 1000.0)
     perim = 2 * H + 2 * (w_near + w_ctr + w_far)
-    add("F Seals", "Perimeter EPDM gasket", f"20mm, {perim:.1f}m", perim * xsec * RHO_EPDM)
-    add("F Seals", "Housing-surround EPDM ring", f"20mm, Ø{k.DRUM_D}", house_circ * xsec * RHO_EPDM)
+    add("F Seals", "Perimeter EPDM gasket", f"{k.HP_EPDM_W:g} × {k.HP_EPDM_T:g}mm, {perim:.1f}m", perim * xsec * RHO_EPDM)
+    add("F Seals", "Housing-surround EPDM ring", f"{k.HP_EPDM_W:g} × {k.HP_EPDM_T:g}mm, Ø{k.DRUM_D}", house_circ * xsec * RHO_EPDM)
     add("F Seals", "Drum wipers + felt/brush", "top/bottom + opening edges", 2.0)
 
     # ── G. Latches ──

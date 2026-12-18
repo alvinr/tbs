@@ -18,7 +18,7 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
-from tbs_constants import IBC_FRONT_BAR_W, IBC_FOOT_BOLT_EDGE, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
+from tbs_constants import IBC_FRONT_BAR_W, IBC_FOOT_BOLT_EDGE, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, IBC_BAR_ZS, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
@@ -282,9 +282,9 @@ def tote_restraint():
     bar_h = IBC_FRONT_BAR_W                # 50 — the bar's tall (vertical) web
     # TWO bars per tote face (upper + lower), both in the slot → share the forward thrust (49 CFR 393.102
     # loaded case: 1/tier fails SF 0.75, 2/tier gives SF 1.49 bar-alone / 3.97 with the friction mat).
-    bar_zs = (500, 950, 1500, 1950)        # bottom tier (500,950) + top tier (1500,1950); each bar has its
+    bar_zs = IBC_BAR_ZS                    # bottom tier pair + top tier pair; each bar has its
     #   OWN hanger, so the pair is spread ~450mm to give each hanger's straddling bolts wrench clearance
-    tier_zs = (500, 1500)                  # lower bar of each tier — D-ring reference
+    tier_zs = IBC_BAR_ZS[::2]              # lower bar of each tier — D-ring reference
     hp_t = 4                               # wall-hanger back-plate thickness (Yd) — bars butt it, not the wall
     # Bars BUTT the corridor uprights (corridor end) AND the wall-hanger back plates (wall end) — each bar
     # ends at its mating face, not overlapping through, so both the cleated + hung joints read as joined.
@@ -1424,7 +1424,7 @@ def support_boards(sides=SB_SIDES):
         p.append(draw.ruby_box(f"Pump-run support board ({side}, 18mm ply)", SB_BX0, s["by"], z0, s["w"], s["t"], z1 - z0,
                                color=draw.C_PLY, cutouts=s["cutouts"], hole_axis="y"))   # ONE sheet, valve windows routed out
         for px, xdir, bz in s["brackets"]:
-            # ONE piece of 1×1×3/16 angle: a leg flat on the post inner face (CSK self-drilling screws, SP2) and a
+            # ONE piece of 1×1×3/16 angle: a leg flat on the post inner face (CSK thread-cutting screws, SP2) and a
             # landing leg behind the ply back face (the ply bolts to it, SP1).
             yc = back_yd + (T if ddir < 0 else -T)      # landing leg's outer face
             sy = ddir                                    # from the corner toward the ply

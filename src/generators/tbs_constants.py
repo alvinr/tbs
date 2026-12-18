@@ -1568,6 +1568,7 @@ IBC_FRONT_BAR_D    = 20    # bar depth in the -X (forward) load direction (mm) �
 IBC_FRONT_BAR_W    = 50    # bar width, vertical (mm)
 IBC_FRONT_BAR_T    = 3     # bar wall thickness (mm)
 IBC_FRONT_BAR_N_PER_TIER = 2   # bars per tote face (upper + lower) — R5
+IBC_BAR_ZS         = (500, 950, 1500, 1950)   # front retaining bars, bottom Z: lower tier pair + upper tier pair, ~450 apart so each bar's own hanger has bolt wrench clearance
 # Floor feet — one under each of the 4 corridor uprights
 IBC_FOOT_PLATE     = 150   # foot plate length along X (mm)
 IBC_FOOT_PLATE_T   = 12    # foot plate thickness (mm)

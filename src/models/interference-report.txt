@@ -1,4 +1,4 @@
-routing-sources-sha: 0132dc8100d4
+routing-sources-sha: 038b3f5fdeb6
 model=construction  pipes=2474 solids=1389  interferences=0
 pipe-on-pipe crossings=12
   PIPE  J1 screw M8 flat-head (plate → spacer, flush

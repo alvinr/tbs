@@ -2121,7 +2121,7 @@ LT_STAY_RING_ROD    = 9.525    # 3/8in rod
 LT_STAY_RING_W      = 84.1     # 3-5/16in ring width overall
 LT_STAY_RING_H      = 68.3     # 2-11/16in ring height overall (base → far rod)
 LT_STAY_RING_WLL_KN = 29.4     # 6,600 lb working load limit
-LT_STAY_Z = (PANEL_FLOOR_GAP_SIDE + LT_FRAME_RHS / 2, LT_CAGE_TOP - LT_FRAME_RHS / 2)   # (307, 2192) — the near bay bottom / top beam centers
+LT_STAY_Z = (PANEL_FLOOR_GAP_SIDE + LT_FRAME_RHS / 2, LT_CAGE_TOP - LT_FRAME_RHS / 2)   # (307.4, 2208.6) — the near bay bottom / top beam centers (half the 2in tube); drawings print them rounded — the ring is centered on the tube by eye
 assert LT_STAY_RING_YD - LT_STAY_RING_W / 2 > HP_FIXED_BOX_YD1 + 50   # the folded ring clears the fixed left box with margin
 LT_BAY_EDGE_L_LEG   = 40     # bay side-wall edge L-angle leg (Al)
 LT_BAY_EDGE_L_T     = 3      # bay side-wall edge L-angle thickness

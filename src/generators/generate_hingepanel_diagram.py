@@ -3052,12 +3052,12 @@ def sheet17():
         ax.add_patch(Rectangle((stx, _dz(z) - _bh / 2), stw, _bh, fc=C_STEEL, ec=C_OUT, lw=1.1, hatch="///", zorder=4))
         ax.add_patch(Rectangle((stx + stw / 2 - 4, _dz(z) - _bh / 2 - LT_STAY_RING_H * _dsc), 8, LT_STAY_RING_H * _dsc, fc="none", ec=C_OUT, lw=1.3, zorder=5))   # folded ring
         ax.text(stx + stw + 4, _dz(z), lbl, fontsize=5.4, color=C_DIM, va="center", ha="left", **FONT)
-        draw_dim_v(ax, stx - 30 + (z > LT_STAY_Z[0]) * 14, _dz(0), _dz(z), f"{fmt_mm(z)}", fs=6, offset=7, right=False)
+        draw_dim_v(ax, stx - 30 + (z > LT_STAY_Z[0]) * 14, _dz(0), _dz(z), f"≈{fmt_mm(round(z))} CL", fs=6, offset=7, right=False)
     _leader(ax, stx + stw / 2, _dz(LT_STAY_Z[1]) - _bh / 2 - LT_STAY_RING_H * _dsc, stx + stw + 30, _dz(LT_STAY_Z[1]) - 28, "D-ring ×2, folded flat\ndown (Sheet 18 Detail B)", color=C_OUT, fs=6, ha="left")
 
     draw_notes(ax, [
         "TRANSPORT LOCK — SPEC:",
-        f"1. Two stays (ring Z{fmt_num(LT_STAY_Z[1])} + Z{fmt_num(LT_STAY_Z[0])} on the near bay top / bottom beam centers; wall anchors Z{LT_STAY_ANCHOR_Z[1]} / Z{LT_STAY_ANCHOR_Z[0]}), each: weld-on D-ring ↔ 3/4in hook-jaw turnbuckle ↔ near-wall anchor eye.",
+        f"1. Two stays (ring centered on the near bay top / bottom beam face, ≈Z{round(LT_STAY_Z[1])} / Z{round(LT_STAY_Z[0])}; wall anchors Z{LT_STAY_ANCHOR_Z[1]} / Z{LT_STAY_ANCHOR_Z[0]}), each: weld-on D-ring ↔ 3/4in hook-jaw turnbuckle ↔ near-wall anchor eye.",
         "2. Turnbuckle: McMaster 2996T533 body (3/4in-10, 12in take-up) with a 3022T875 316 SS HOOK end (RH) at the panel ring and a 3001T714 LH jaw end at the wall eye (5/8in pin, spacer washers), 2995T902 jam nuts. The ring self-aligns to the stay line.",
         "3. D-ring weld detail, near-wall anchor plates + stay eye, through-bolts + crush sleeves: SHEET 18.",
         "4. ENGAGE the stays only after the panel is swung + latched at the transport angle (hook onto the ring); RELEASE both before swinging back.",

@@ -133,7 +133,7 @@ def sheet1():
     # upright footprint flush with the TOTE-SIDE edge (top); BACK ×2 centered in X, FRONT ×2 DX toward the tray
     ax.add_patch(Rectangle((cx - IBC_FRAME_RHS/2, y1 - IBC_FRAME_RHS), IBC_FRAME_RHS, IBC_FRAME_RHS,
                            fc="none", ec=C_CL, lw=0.9, ls=(0, (5, 3)), zorder=5))
-    ax.text(cx, y1 - IBC_FRAME_RHS/2, "BACK ×2\nupright", fontsize=4.3, ha="center", va="center", color=C_CL, **FONT, zorder=6)
+    ax.text(cx + IBC_FRAME_RHS/2 + 4, y1 - IBC_FRAME_RHS/2, "BACK ×2\nupright", fontsize=4.3, ha="left", va="center", color=C_CL, **FONT, zorder=6)
     ax.add_patch(Rectangle((cx - fdx - IBC_FRAME_RHS/2, y1 - IBC_FRAME_RHS), IBC_FRAME_RHS, IBC_FRAME_RHS,
                            fc="none", ec="#B03030", lw=1.0, ls=(0, (2, 2)), zorder=6))
     ax.text(cx - FOOT_W/2 - 6, y1 - IBC_FRAME_RHS/2, "FRONT ×2", fontsize=4.3, ha="right", va="center", color="#B03030", **FONT, zorder=7)
@@ -201,7 +201,7 @@ def sheet1():
 
     title_block(ax, f"PLATE SHEET 1 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",
                 subtitle="PLATE FABRICATION SCHEDULE — STRUCTURAL PLATES",
-                scale_note="1:1 — verify vs the 100 mm scale bar; dims in mm", height=0.05)
+                scale_note="1:1 — verify vs the 100 mm scale bar; dims in mm", height=0.065)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "ibc-plate-schedule-sheet1.png"), dpi=DIAGRAM_DPI,
                 bbox_inches="tight", facecolor=BG)
     plt.close(fig)
@@ -226,15 +226,16 @@ def sheet2():
     ax.add_patch(Rectangle((cx, cy), CLEAT_T, CLEAT_UP, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=6))        # vertical leg (bar FRONT − welded to the upright, W3)
     ax.add_patch(Rectangle((cx, cy), CLEAT_T + barW, CLEAT_T, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=6))  # horizontal leg (bar sits on)
     ax.add_patch(Rectangle((cx + CLEAT_T, cy + CLEAT_T), barW, barH, fc=C_FRAME, ec=C_OUT, lw=1.0, alpha=0.35, zorder=5))  # bar, dropped in (ghost)
-    ax.text(cx + CLEAT_T + barW/2, cy + CLEAT_T + barH/2, "bar\n50×20\ndrops in", fontsize=4.6, ha="center", va="center", color=C_DIM, **FONT, zorder=7)
+    leader(ax, cx + CLEAT_T + barW / 2, cy + CLEAT_T + barH / 8, cx + CLEAT_T + barW + CLEAT_T + 8, cy,
+           "bar 50×20 drops in", fs=4.6, font=FONT, ha="left", color=C_DIM)
     ax.add_patch(Rectangle((cx + CLEAT_T + barW, cy + CLEAT_T), CLEAT_T, barH, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=6))  # BACKING PLATE on the bar's far web (nut spreader)
-    ax.text(cx + CLEAT_T + barW + 22, cy + CLEAT_T + barH * 0.8, "backing\nplate", fontsize=4.2, ha="left", va="center", color=C_DIM, **FONT, zorder=7)
+    ax.text(cx + CLEAT_T + barW + CLEAT_T + 4, cy + CLEAT_T + barH - 4, "backing plate", fontsize=4.2, ha="left", va="center", color=C_DIM, **FONT, zorder=7)
     bz_ = cy + CLEAT_T + CLEAT_BOLT_Z                                                                  # bolt at the bar mid-height
     ax.add_patch(Rectangle((cx - 10, bz_ - 8), 10, 16, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=8))         # hex head (front)
     ax.add_patch(Rectangle((cx, bz_ - 4), CLEAT_T + barW + CLEAT_T + 5, 8, fc="#D8D8DC", ec=C_OUT, lw=0.8, zorder=8))  # shank through the leg + bar + backing plate (protrudes only through the nut)
     ax.add_patch(Rectangle((cx + CLEAT_T + barW + CLEAT_T, bz_ - 7), 5, 14, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=8))  # nut — FLUSH on the backing-plate surface
     draw_dim_v(ax, cx - 24, cy, cy + CLEAT_UP, fmt_mm(CLEAT_UP), fs=5.5, font=FONT)                  # vertical-leg height
-    draw_dim_h(ax, cx, cx + CLEAT_T + barW, cy - 16, fmt_mm(CLEAT_T + barW), fs=5.5, font=FONT, above=False)   # horizontal-leg reach
+    draw_dim_h(ax, cx, cx + CLEAT_T + barW, cy - 16, fmt_mm(CLEAT_T + barW), fs=5.5, font=FONT, above=True)   # horizontal-leg reach
     ax.text(cx - 6, cy + CLEAT_UP + 26, "END SECTION — bar drops into the L;\nvertical leg welds to the upright (W3)", fontsize=4.8, ha="left", color=C_DIM, **FONT, zorder=7)
     ax.text(cx + CLEAT_T + barW + 16, bz_, "1× M12×65 (BC-C)\nhorizontal", fontsize=4.8, ha="left", va="center", color=C_DIM, **FONT, zorder=8)
     # FACE view of the vertical (drilled) leg — 90 long × 58 tall, 1 hole at the bar mid-height
@@ -259,7 +260,7 @@ def sheet2():
     ax.add_patch(Rectangle((bxp - 4, pyb - 6), 8, CLEAT_T + barW + CLEAT_T + 12, fc="#D8D8DC", ec=C_OUT, lw=0.7, zorder=8))  # horizontal bolt (along X → vertical here): leg → bar → backing plate
     ax.add_patch(Rectangle((bxp - 7, pyb - 6), 14, 5, fc=C_STEEL, ec=C_OUT, lw=0.8, zorder=9))                          # head (L side)
     ax.add_patch(Rectangle((bxp - 7, pyb + CLEAT_T + barW + CLEAT_T + 1, ), 14, 5, fc=C_STEEL, ec=C_OUT, lw=0.8, zorder=9))  # nut (backing-plate side)
-    ax.text(px0 + CLEAT_LEG/2, pyb - 15, "PLAN (top-down) — L (near) + backing plate (far); 1 horizontal bolt; L also welds to the upright (W3)", fontsize=4.0, ha="center", color=C_DIM, **FONT, zorder=7)
+    ax.text(px0 + CLEAT_LEG + 32, pyb + barW / 2, "PLAN (top-down) — L (near) +\nbacking plate (far); 1 horizontal\nbolt; L also welds to the\nupright (W3)", fontsize=4.0, ha="left", va="center", color=C_DIM, **FONT, zorder=7)
     _specbox(ax, 40, 306, [f"1× {fmt_dia(HOLE_CLR)} (M12×65) — BC-C, HORIZONTAL through",
                            "the leg + the bar's 50mm web (~18mm edge)",
                            "end section (L) · drilled leg face (R) · plan (below)"])
@@ -302,14 +303,14 @@ def sheet2():
 
     _scale_bar(ax, 60, -70)
     draw_notes(ax, [
+        "NOTES:",
         "• Holes: Plate 4 Ø14 (M12×65), Plate 5 Ø5.5 (#10 screw), Plate 6 Ø7 (¼-20). Cut square, deburr all edges. A36.",
-        "• Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 upstand welds to the upright (W3); Plate 5",
-        "  leg welds to the back upright (RP2/W7); Plate 6 TEK-screws to the post (SP2) — no weld.",
-    ], 470, -40, spacing=18, fs=6.2, font=FONT, width=860)
+        "• Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 upstand welds to the upright (W3); Plate 5 leg welds to the back upright (RP2/W7); Plate 6 TEK-screws to the post (SP2) — no weld.",
+    ], 470, 0, spacing=16, fs=6.2, font=FONT, width=860)
 
     title_block(ax, f"PLATE SHEET 2 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",
                 subtitle="PLATE FABRICATION SCHEDULE — ANGLE BRACKETS",
-                scale_note="1:1 — verify vs the 100 mm scale bar; dims in mm", height=0.05)
+                scale_note="1:1 — verify vs the 100 mm scale bar; dims in mm", height=0.065)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "ibc-plate-schedule-sheet2.png"), dpi=DIAGRAM_DPI,
                 bbox_inches="tight", facecolor=BG)
     plt.close(fig)

@@ -33,11 +33,11 @@ import generate_ibc_model as ib              # tote cap-port positions (single s
 from water_3d import water_3d                # live water.skp pipe routes (sheets 4–5 are projected from it)
 
 from tbs_title_block import title_block
-from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num,
+from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, LBL_BG,
                          valve_ball, valve_check,
                          draw_pipe_path as _tbs_pipe_path,
                          draw_pipe_end as _tbs_pipe_end)
-from tbs_constants import PUMP_PIPE_OD, PUMP_PIPE_WALL, IBC_CAP_D, STRAP_ASSY_WLL_KG, BLUE_SUPPLY_L
+from tbs_constants import IBC_BAR_ZS, PUMP_PIPE_OD, PUMP_PIPE_WALL, IBC_CAP_D, STRAP_ASSY_WLL_KG, BLUE_SUPPLY_L
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL, C_WALL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
 
 # ── Palette ───────────────────────────────────────────────────────────────────
@@ -186,7 +186,7 @@ def sheet1():
     # ── Restraint frame (deep 4-leg box — direct-stack, no platform) ──
     near_col_r = BLUE_IBC_Y + IBC_D          # 1046 — near corridor edge
     far_col_l  = IBC_FAR_Y                   # 1316 — far corridor edge
-    junction_z = IBC_H_1000                  # 1168 — direct-stack junction
+    junction_z = IBC_H_1000                  # direct-stack junction
     top_z = IBC_H_STK_1000 - 40              # 2296 — restraint frame top
     C_BOLT = "#3A3A42"
     corridor_uprights = [near_col_r, far_col_l - FRAME_RHS]
@@ -203,9 +203,9 @@ def sheet1():
         ax.add_patch(Rectangle(((ring_y0), (rz)), (ring_w), (FRAME_RHS),
                                fc=C_FRAME, ec=C_OUT, lw=1.2, zorder=7, alpha=0.8))
     leader(ax, ((ring_y0 + far_col_l - FRAME_RHS) / 2), (top_z - FRAME_RHS / 2),
-           (far_col_l + 170), (top_z - 430),
+           (far_col_l + 170), (top_z - 236),
            "TOP + BOTTOM RINGS\n2×2×0.120in SHS — tie the near +\nfar uprights (back pair too)",
-           color=C_FRAME, fs=6, ha="left", va="bottom", arrow_style="-|>", font=FONT)
+           color=C_FRAME, fs=6, ha="right", va="bottom", arrow_style="-|>", font=FONT)
 
     # Floor feet: each runs from its upright's tote-side face inboard (corridor-side tab carries the bolts).
     for uyd in corridor_uprights:
@@ -220,16 +220,16 @@ def sheet1():
         ax.plot([(col_l), (col_r)], [(junction_z)] * 2, color=C_OUT, lw=2.2, zorder=8)
 
     # Front retaining bars — TWO per tote face (4 levels) + wall hangers + D-ring holders.
-    for bz in (500, 950, 1500, 1950):
+    for bz in IBC_BAR_ZS:
         for y0, y1 in ((0, near_col_r + FRAME_RHS), (far_col_l - FRAME_RHS, C_WID)):
             ax.add_patch(Rectangle(((y0), (bz)), (y1 - y0), (FRAME_RHS),
                                    fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="xx", zorder=9, alpha=0.6))
-    for bz in (500, 950, 1500, 1950):   # wall hangers — one identical 2-bolt hanger per bar
+    for bz in IBC_BAR_ZS:   # wall hangers — one identical 2-bolt hanger per bar
         for wyd, din in ((0, 1), (C_WID, -1)):
             ax.add_patch(Rectangle(((min(wyd, wyd + din * 60)), (bz - 8)), (60),
                                    (FRAME_RHS + 16), fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=10, alpha=0.9))
     for ydh in (520, C_WID - 520):
-        for bz in (500, 1500):
+        for bz in IBC_BAR_ZS[::2]:
             ax.add_patch(Circle(((ydh), (bz + FRAME_RHS / 2)), (15),
                                 fc="none", ec=C_STEEL, lw=2.0, zorder=11))
 
@@ -238,18 +238,18 @@ def sheet1():
     ax.text((corr_cx), (junction_z / 2), f"PLUMBING\nCORRIDOR\n{IBC_GAP}mm",
             ha="center", va="center", fontsize=6.5, color=C_CL, fontweight="bold", **FONT, zorder=15)
     leader(ax, (near_col_r + FRAME_RHS / 2), (top_z * 0.72),
-           (near_col_r - 90), (top_z * 0.72 + 40),
+           (near_col_r - 90), (top_z * 0.72 + 90),
            "DEEP-BOX FRONT UPRIGHTS\n2×2×0.120in SHS (x2, full height)\non flange feet (back pair 450mm behind)",
            color=C_FRAME, fs=6, ha="left", va="bottom", arrow_style="-|>", font=FONT)
-    leader(ax, (near_col_r + FRAME_RHS), (1760 + FRAME_RHS / 2),
-           (near_col_r - 90), (1980),
-           "FRONT RETAINING BARS (x8, 2/tier)\nZ500/950 + Z1500/1950 — slide-stop +\nD-ring lashing; wall ends drop\ninto Simpson joist hangers",
-           color=C_STEEL, fs=6, ha="left", va="bottom", arrow_style="-|>", font=FONT)
+    leader(ax, (near_col_r - 60), (IBC_BAR_ZS[2] + FRAME_RHS),
+           (near_col_r - 90), (1580),
+           f"FRONT RETAINING BARS (x8, 2/tier)\nZ{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]} — slide-stop +\nweld-on ring lashing; wall ends drop\ninto the wall-hanger L-cleats",
+           color=C_FRAME, fs=6, ha="left", va="bottom", arrow_style="-|>", font=FONT)
 
     # ── Dimension lines ───────────────────────────────────────────────────────
     # IBC height (bottom tier)
     draw_dim_v(ax, (IBC_FAR_Y + IBC_D + 80), (0), (IBC_H_1000),
-               f"{IBC_H_1000}mm IBC HEIGHT", fs=6, right=True, font=FONT)
+               f"{IBC_H_1000}mm IBC HEIGHT", fs=6, right=False, font=FONT)
 
     # Stack total height (direct-stack, no deck)
     draw_dim_v(ax, (IBC_FAR_Y + IBC_D + 120), (0), (IBC_H_STK_1000),
@@ -259,7 +259,7 @@ def sheet1():
     # Ceiling clearance (tight — the critical dimension)
     draw_dim_v(ax, (IBC_FAR_Y + IBC_D + 120), (IBC_H_STK_1000), (C_HGT),
                f"{CEIL_CLEAR}mm CLEARANCE", fs=6,
-               right=True, font=FONT)
+               right=True, font=FONT, lbl_bg=True)
 
     # Container interior width
     draw_dim_h(ax, (0), (C_WID), (-90),
@@ -290,10 +290,10 @@ def sheet1():
         "CROSS-SECTION NOTES:",
         "1. Section through IBC stack, looking +X toward sealed end (near/pinhole wall at right, far wall at left).",
         f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: 65kg tare, {IBC_W}x{IBC_D}x{IBC_H_1000}mm. Brown/Waste bottom, Blue on top (clean supply, {BLUE_SUPPLY_L} L total).",
-        f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, 450mm apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{fmt_num(IBC_FOOT_PLATE_D)}x{IBC_FOOT_PLATE_T} floor feet",
-        f"   ({IBC_FOOT_BOLT_N}x M12 each, in the corridor-side tab — nothing under a pallet). The totes DIRECT-STACK (no deck) so no platform/wall-seat brackets are needed. ~{FRAME_WEIGHT}kg.",
+        f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, 450mm apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{fmt_num(IBC_FOOT_PLATE_D)}x{IBC_FOOT_PLATE_T} floor feet "
+        f"({IBC_FOOT_BOLT_N}x M12 each, in the corridor-side tab — nothing under a pallet). The totes DIRECT-STACK (no deck) so no platform/wall-seat brackets are needed. ~{FRAME_WEIGHT}kg.",
         f"4. {IBC_GAP}mm plumbing corridor between columns for internal pipe routing.",
-        "5. Front retaining bars (8x, 2/tote face, Z500/950 + Z1500/1950) at the IBC front stop the totes sliding out; wall ends drop into the wall-hanger L-cleats.",
+        f"5. Front retaining bars (8x, 2/tote face, Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]}) at the IBC front stop the totes sliding out; wall ends drop into the wall-hanger L-cleats.",
         f"6. Weld-on lashing rings on the front bars; ratchet straps over each stack tie down to them ({STRAP_ASSY_WLL_KG:,}kg assembly WLL).",
         "7. Corridor Plumbing Panel at the corridor mouth, reached from the right walkway (see Sheets 4-5).",
     ]
@@ -328,8 +328,8 @@ def sheet2():
     ax.set_xlim(-260, 2900); ax.set_ylim(-820, 2760); ax.set_aspect("equal"); ax.axis("off")
     C_STRAP = "#C08020"
 
-    bar_zs   = (500, 950, 1500, 1950)          # 8 front retaining bars (2/tote face)
-    tier_low = (500, 1500)                      # lower bar of each tier = the lash-ring bar
+    bar_zs   = IBC_BAR_ZS          # 8 front retaining bars (2/tote face)
+    tier_low = IBC_BAR_ZS[::2]                     # lower bar of each tier = the lash-ring bar
     ring_yds = (520, 940, 1422, 1842)           # 4 D-ring lash points per tier (2 per column)
     cols = ((BLUE_IBC_Y, BLUE_IBC_Y + IBC_D, "NEAR COLUMN\n(Blue top / Brown bottom)"),
             (IBC_FAR_Y, IBC_FAR_Y + IBC_D, "FAR COLUMN\n(Blue top / Waste bottom)"))
@@ -342,7 +342,7 @@ def sheet2():
         for z0, fc in ((0, "#E8E4DA"), (IBC_H_1000, "#EAF0F6")):
             ax.add_patch(Rectangle((y0, z0), y1 - y0, IBC_H_1000, fc=fc, ec=C_OUT, lw=1.2, alpha=0.65, zorder=2))
         ax.text((y0 + y1) / 2, IBC_H_1000 + 12, "— direct-stack junction —", ha="center", fontsize=5.5,
-                color=C_DIM, **FONT, zorder=6)
+                color=C_DIM, bbox=LBL_BG, **FONT, zorder=9)
         ax.text((y0 + y1) / 2, 2440, lbl, ha="center", fontsize=7, **FONT, zorder=6)
 
     # 8 front retaining bars across each column
@@ -351,8 +351,8 @@ def sheet2():
             ax.add_patch(Rectangle((y0, bz), y1 - y0, 50, fc=C_STEEL, ec=C_OUT, lw=1.0,
                                    hatch="xx", alpha=0.75, zorder=4))
     leader(ax, cols[1][1], 950 + 25, 2470, 1250,
-           "8 front retaining bars\n(2/tote face, Z500/950 + Z1500/1950)\nconstruction → Frame Sheet 4",
-           color=C_STEEL, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
+           f"8 front retaining bars\n(2/tote face, Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]})\nconstruction → Frame Sheet 4",
+           color=C_FRAME, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
 
     # 8 lash rings on the lower bar of each tier + 2 straps per column over the stack
     for (y0, y1, _) in cols:
@@ -368,14 +368,14 @@ def sheet2():
     leader(ax, cols[1][1] - 106, 2360, 2470, 2250,
            f"2× 2\" ratchet strap / stack\nover the top → lash rings\n({STRAP_ASSY_WLL_KG:,} kg WLL each)",
            color=C_STRAP, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
-    leader(ax, ring_yds[0], 525, ring_yds[0] - 60, 300,
-           "8 weld-on lash rings\n(4/tier, on the lower bar)", color=C_STRAP, fs=6.5, ha="right",
+    leader(ax, ring_yds[0], 525, ring_yds[0] + 60, 300,
+           "8 weld-on lash\nrings (4/tier, on\nthe lower bar)", color=C_STRAP, fs=6.5, ha="left",
            arrow_style="-|>", font=FONT)
 
     # side walls + sealed-end trap note (the other 3 directions)
     for wx in (-40, 2372):
         ax.add_patch(Rectangle((wx, 0), 40, 2360, fc=C_STEEL, ec=C_OUT, lw=1, hatch="///", alpha=0.5, zorder=1))
-    ax.text(-150, 1180, "SIDE WALL\n(30mm gap —\nlateral trap)", ha="center", fontsize=6, color=C_DIM, **FONT)
+    ax.text(-50, 1180, "SIDE WALL\n(30mm gap —\nlateral\ntrap)", ha="right", fontsize=6, color=C_DIM, **FONT)
 
     draw_notes(ax, [
         "SECURING NOTES:",
@@ -442,11 +442,11 @@ def sheet3():
             ha="center", va="top", fontsize=6, color=C_DIM, **FONT)
 
     # Wall labels
-    ax.text((-20), (C_HGT / 2), "FAR\nWALL",
-            ha="right", va="center", fontsize=6, color=C_DIM,
+    ax.text((0), (C_HGT + 30), "FAR WALL",
+            ha="right", va="bottom", fontsize=6, color=C_DIM,
             fontweight="bold", **FONT, rotation=0)
-    ax.text((C_WID + 20), (C_HGT / 2), "NEAR\nWALL\n(PINHOLE)",
-            ha="left", va="center", fontsize=6, color=C_DIM,
+    ax.text((C_WID), (C_HGT + 30), "NEAR WALL (PINHOLE)",
+            ha="left", va="bottom", fontsize=6, color=C_DIM,
             fontweight="bold", **FONT, rotation=0)
     ax.text((C_WID / 2), (C_HGT + 30),
             "SEALED END WALL — EXTERIOR VIEW",
@@ -464,7 +464,7 @@ def sheet3():
     # ── Ghost IBC outlines and stacking frame (behind wall) ────────────────
     # yd_ext = C_WID - yd_internal; with invert_xaxis (above) this lands the
     # near/pinhole wall at LEFT, far wall at RIGHT (correct exterior orientation)
-    platform_z = IBC_H_1000                        # 1168 - direct-stack junction
+    platform_z = IBC_H_1000                        # direct-stack junction
     top_tier_z = platform_z   # 1072mm
 
     # Near column (internal Yd 30–1046) → external Yd 1316–2332
@@ -559,7 +559,7 @@ def sheet3():
     draw_dim_v(ax, bx1 + t + fl + 60, bz0, bz1, fmt_mm(bz1 - bz0), fs=5.5, right=True, font=FONT)
     draw_dim_v(ax, bx1 + t + fl + 130, 0, bz0, fmt_mm(bz0), fs=5.5, right=True, font=FONT)
     draw_dim_h(ax, bx0, bx1, bz0 - t - fl - 40, fmt_mm(bx1 - bx0), fs=5.5, font=FONT)
-    draw_dim_h(ax, port_y, cl_yd, bz1 + t + fl + 40, f"{fmt_mm(abs(cl_yd - port_y))} OFF CL", fs=5.5, font=FONT)
+    draw_dim_h(ax, port_y, cl_yd, bz1 + t + fl + 40, f"{fmt_mm(abs(cl_yd - port_y))} OFF CL", fs=5.5, font=FONT, lbl_bg=True)
     draw_dim_v(ax, C_WID + 80, 0, C_HGT, f"{C_HGT}mm\nCONTAINER HEIGHT", fs=6, right=True, font=FONT)
     draw_dim_h(ax, 0, C_WID, -100, f"{C_WID}mm  CONTAINER WIDTH", fs=6.5, font=FONT)
 
@@ -570,8 +570,8 @@ def sheet3():
         "2. Recess box: 3mm mild steel, welded into a cut opening in the end wall, flange lapping the skin; paint to match. No cover.",
         "3. 2\" PP camlock male adapters + tethered dust caps sit INSIDE the box — nothing projects past the wall skin (ISO envelope).",
         f"4. Ports on the X-port lane at a {XPORT_PITCH}mm pitch: set each cap's cam levers VERTICAL so they open clear of the next cap.",
-        "5. X1 fill tees to BOTH Blue totes through their TOP CAPS (BV-16 / BV-17).",
-        "   X3/X4 drains are PUMP-driven by design (P-05->X3, P-03->X4) — see Water System Report §7.",
+        "5. X1 fill tees to BOTH Blue totes through their TOP CAPS (BV-16 / BV-17). "
+        "X3/X4 drains are PUMP-driven by design (P-05->X3, P-03->X4) — see Water System Report §7.",
         "6. Interior connections routed through the plumbing corridor (see Sheet 4).",
     ]
     draw_notes(ax, notes, (YD_HI - 25), (Z_LO + 350), spacing=(18),
@@ -654,15 +654,25 @@ def _draw_tote_plumbing(ax, proj, depth, zorder=8):
             ax.add_patch(Circle(a, od / 2 + 6, fc="none", ec="#E0A800", lw=2.2, zorder=zorder + 2))
         else:
             ax.plot([a[0], b[0]], [a[1], b[1]], color="#E0A800", lw=4.5, alpha=0.9, solid_capstyle="butt", zorder=zorder + 2)
+    sgn = -1 if ax.xaxis_inverted() else 1
+    pts = {tag: proj(c) for tag, c in valves.items()}
     for tag, c in valves.items():
-        x, y = proj(c)
+        x, y = pts[tag]
         if tag == "CV-1":
             valve_check(ax, x, y, 13, C_PIPE_FRESH, zorder=zorder + 4)
         else:
             valve_ball(ax, x, y, 13, C_OUT, zorder=zorder + 4)
-        dx = -20 if ax.xaxis_inverted() else 20        # beside the symbol (screen-right), not above it
-        ax.text(x + dx, y, tag, ha="left", va="center", fontsize=5, color="#000000",
-                fontweight="bold", **FONT, zorder=zorder + 5)
+        # a valve close on its screen-right would sit under a beside-tag: that tag goes below the symbol,
+        # alternating above along a crowded run so neighbouring tags don't stack side by side
+        crowded = any(0 < sgn * (qx - x) < 120 and abs(qy - y) < 30 for t, (qx, qy) in pts.items() if t != tag)
+        if crowded:
+            rank = sum(1 for t, (qx, qy) in pts.items() if t != tag and 0 < sgn * (x - qx) < 120 and abs(qy - y) < 30)
+            up = rank % 2 == 1
+            ax.text(x, y + (20 if up else -20), tag, ha="center", va="bottom" if up else "top", fontsize=5,
+                    color="#000000", fontweight="bold", bbox=LBL_BG, **FONT, zorder=zorder + 5)
+        else:
+            ax.text(x + sgn * 20, y, tag, ha="left", va="center", fontsize=5, color="#000000",
+                    fontweight="bold", bbox=LBL_BG, **FONT, zorder=zorder + 5)
     return runs
 
 
@@ -727,7 +737,7 @@ def sheet4():
     ax.text(((X_LO + C_LEN) / 2), (C_WID + WALL_T + 10),
             "FAR WALL (Yd=2362)", ha="center", va="bottom",
             fontsize=6, color=C_DIM, **FONT)
-    ax.text((C_LEN + WALL_T + 10), (C_WID / 2),
+    ax.text((C_LEN + WALL_T + 10), (C_WID * 0.3),
             f"SEALED END WALL (X={C_LEN}mm)", ha="left", va="center",
             fontsize=6.5, color=C_DIM, fontweight="bold", **FONT, rotation=90)
 
@@ -785,9 +795,9 @@ def sheet4():
             ax.add_patch(Rectangle(((ux), (uyd)), (FRAME_RHS), (FRAME_RHS),
                                     fc=C_FRAME, ec=C_OUT, lw=1.3, zorder=7, alpha=0.9))
     leader(ax, (box_front_x + FRAME_RHS / 2), (far_col_l - FRAME_RHS),
-           (box_front_x + 30), (far_col_l + 380),
-           f"DEEP 4-LEG BOX FRAME\n50x50x3 RHS — 4 uprights + top/bottom rings\n(front X{box_front_x} + back X{box_back_x}, {cp.DEPTH}mm deep)",
-           color=C_FRAME, fs=5.5, ha="left", va="bottom", arrow_style="-|>", font=FONT)
+           (box_front_x - 60), (far_col_l + 300),
+           f"DEEP 4-LEG BOX FRAME\n50x50x3 RHS — 4 uprights +\ntop/bottom rings (front X{box_front_x}\n+ back X{box_back_x}, {cp.DEPTH}mm deep)",
+           color=C_FRAME, fs=5.5, ha="right", va="bottom", arrow_style="-|>", font=FONT)
 
     # ── D-ring lashing points (on the FRONT retaining bars, at the box front) ──
     dring_color = "#D0A030"
@@ -796,7 +806,7 @@ def sheet4():
                              (10), fc=dring_color, ec=C_OUT,
                              lw=0.8, zorder=11))
     ax.text((box_front_x - 10), (520 - 25),
-            "D-RING (TYP. 8x)", ha="right", va="top",
+            "LASH RING (TYP. 8x)", ha="right", va="top",
             fontsize=5, color=dring_color, fontweight="bold", **FONT, zorder=15)
 
     # ── Plumbing corridor shading ────────────────────────────────────────────
@@ -806,7 +816,7 @@ def sheet4():
     ax.add_patch(Rectangle(((IBC_COL_X - 65), (corr_yd_lo)),
                             (IBC_W + 130), (corr_yd_hi - corr_yd_lo),
                             fc=C_CL, ec="none", alpha=0.08, zorder=4))
-    ax.text((IBC_COL_X + IBC_W * 0.1), (corr_cx),
+    ax.text((IBC_COL_X + IBC_W * 0.75), (corr_cx - 45),
             f"PLUMBING CORRIDOR\n{CORRIDOR_W}mm",
             ha="center", va="center", fontsize=7, color=C_CL,
             fontweight="bold", **FONT, zorder=10)
@@ -857,7 +867,7 @@ def sheet4():
 
     # Leader with panel contents
     leader(ax, (ep_face_x - BB_OD / 2), (ep_yd_near),
-           (ep_face_x - 260), (ep_yd_near - 220),
+           (ep_face_x - 34), (ep_yd_near - 246),
            "CORRIDOR PLUMBING PANEL\n"
            "Backing Board (18mm exterior ply)\n"
            "P-01/P-02/P-03/P-05 pumps (Shurflo 2088)\n"
@@ -886,9 +896,9 @@ def sheet4():
                       ("X3 BROWN DRAIN", route["P-05 -> X3 end-wall port"][-1]),
                       ("X4 WASTE DRAIN", route["P-03 -> X4 end-wall port"][-1])):
         ax.add_patch(Circle((C_LEN, pt[1]), 22, fc=C_PORT, ec=C_OUT, lw=1.0, zorder=13))
-    leader(ax, C_LEN, route["X1 fill -> IBC-1 top cap"][0][1], C_LEN + 120, C_WID / 2 + 330,
+    leader(ax, C_LEN, route["X1 fill -> IBC-1 top cap"][0][1], C_LEN + 290, C_WID / 2 + 150,
            f"END-WALL PORTS (camlock bulkheads)\nX1 FILL  Z{EXT_FILL_1_H}mm\nX3 BROWN DRAIN  Z{EXT_DRAIN_3_H}mm\nX4 WASTE DRAIN  Z{EXT_DRAIN_4_H}mm",
-           fs=5.5, color=C_PORT, ha="left", va="bottom", font=FONT)
+           fs=5.5, color=C_PORT, ha="left", va="top", font=FONT)
 
     # ── Legend ───────────────────────────────────────────────────────────────
     leg_x = (C_LEN + 270)        # right of the container, in the free margin
@@ -951,26 +961,26 @@ def sheet4():
     # ── Notes (single block, in the right margin directly under the legend) ──
     notes = [
         "INTERNAL PLUMBING PLAN NOTES:",
-        "1. 4x 275-gal (1000L) caged composite IBCs in 2x2 direct-stack",
-        "  (Brown/Waste bottom, Blue top). Top tier visible; bottom",
-        "  tier dashed. Pipe routes are projected from the 3D model.",
-        "2. Every tote connects through its TOP CAP only (Cary 26WA34,",
-        "   two 2in NPT ports, each a 2in MNPT × 1/2in FNPT bushing):",
-        "   a dip-tube draw + one inflow. No tote-wall penetrations;",
-        "   each bottom outlet is capped (clean-out only).",
-        "3. Each tote breathes through a Cary 26BX34 vent in the",
-        "   bottle top beside the cap (passive, no vent valve).",
-        "4. Tote lines are 1/2in Sch-40 PVC; a 1/2in braided-hose flex",
-        "   jumper on each cap line takes up tote movement.",
-        "5. Ball valves SMC PVC250 1/2in at the corridor valve station",
-        "   (BV-12/13 draws, BV-16/17 fills) and down the near board",
-        "   (BV-14 IBC-3 draw, BV-15 IBC-4 draw).",
-        f"6. Runs cross under the upper pallet to the {CORRIDOR_W}mm corridor;",
-        "   the bottom tier's runs are fitted before its Blue tote stacks on.",
-        f"7. Corridor plumbing panel (18mm exterior ply) at X={EQPANEL_X}: pumps",
-        "   P-01/P-02/P-03/P-05 + ACC-01 (filters + P-04 on the Pinhole Wall panel).",
-        f"8. Deep 4-leg box frame: 4 uprights (front X{int(cp.FRONT_X)} + back X{int(cp.BACK_X)})",
-        f"   + top/bottom rings + 4 flange feet. ~{FRAME_WEIGHT}kg.",
+        "1. 4x 275-gal (1000L) caged composite IBCs in 2x2 direct-stack "
+        "(Brown/Waste bottom, Blue top). Top tier visible; bottom "
+        "tier dashed. Pipe routes are projected from the 3D model.",
+        "2. Every tote connects through its TOP CAP only (Cary 26WA34, "
+        "two 2in NPT ports, each a 2in MNPT × 1/2in FNPT bushing): "
+        "a dip-tube draw + one inflow. No tote-wall penetrations; "
+        "each bottom outlet is capped (clean-out only).",
+        "3. Each tote breathes through a Cary 26BX34 vent in the "
+        "bottle top beside the cap (passive, no vent valve).",
+        "4. Tote lines are 1/2in Sch-40 PVC; a 1/2in braided-hose flex "
+        "jumper on each cap line takes up tote movement.",
+        "5. Ball valves SMC PVC250 1/2in at the corridor valve station "
+        "(BV-12/13 draws, BV-16/17 fills) and down the near board "
+        "(BV-14 IBC-3 draw, BV-15 IBC-4 draw).",
+        f"6. Runs cross under the upper pallet to the {CORRIDOR_W}mm corridor; "
+        "the bottom tier's runs are fitted before its Blue tote stacks on.",
+        f"7. Corridor plumbing panel (18mm exterior ply) at X={EQPANEL_X}: pumps "
+        "P-01/P-02/P-03/P-05 + ACC-01 (filters + P-04 on the Pinhole Wall panel).",
+        f"8. Deep 4-leg box frame: 4 uprights (front X{int(cp.FRONT_X)} + back X{int(cp.BACK_X)}) "
+        f"+ top/bottom rings + 4 flange feet. ~{FRAME_WEIGHT}kg.",
     ]
     draw_notes(ax, notes, leg_x, leg_box_bot - (55), spacing=(18),
                fs=7, font=FONT, width=850)
@@ -1055,10 +1065,10 @@ def sheet5():
             "SEALED END WALL — INTERNAL PLUMBING ELEVATION (FROM INSIDE, LOOKING +X · NEAR/PINHOLE WALL AT RIGHT, FAR WALL AT LEFT)",
             ha="center", va="bottom", fontsize=8, color=C_OUT,
             fontweight="bold", **FONT, zorder=15)
-    ax.text((-45), (C_HGT / 2), "NEAR\nWALL\n(Yd=0)",
+    ax.text((-60), (C_HGT / 2), "NEAR WALL (Yd=0)",
             ha="center", va="center", fontsize=5.5, color=C_DIM, **FONT,
             rotation=90)
-    ax.text((C_WID + 45), (C_HGT / 2), "FAR\nWALL\n(Yd=2362)",
+    ax.text((C_WID + 60), (C_HGT / 2), "FAR WALL (Yd=2362)",
             ha="center", va="center", fontsize=5.5, color=C_DIM, **FONT,
             rotation=90)
 
@@ -1070,7 +1080,7 @@ def sheet5():
     # ── IBCs (shown in elevation, flanking the corridor) ─────────────────────
     near_col_r = BLUE_IBC_Y + IBC_D   # 1046
     far_col_l  = IBC_FAR_Y            # 1316
-    platform_z = IBC_H_1000             # 1168 - direct-stack junction
+    platform_z = IBC_H_1000             # direct-stack junction
 
     ibc_data = [
         ("IBC-3\nBROWN\n(recycled)", BLUE_IBC_Y, 0, IBC_D, IBC_H_1000, C_BROWN_IBC),
@@ -1137,7 +1147,7 @@ def sheet5():
         near = yd < IBC_FAR_Y
         lx = cy + (-380 if near else 380)      # out over the tote, away from the corridor
         leader(ax, cy, ct - 25, lx, ct - 260, f"{tote} TOP CAP\n{inflow}\n{draw_}",
-               fs=5.5, color=C_OUT, ha="left" if near else "right", va="top", font=FONT)
+               fs=5.5, color=C_OUT, ha="right" if near else "left", va="top", font=FONT)
 
     # End-wall ports — the runs end on the sealed wall, so each port reads end-on
     bh_outer_r = 38
@@ -1197,10 +1207,10 @@ def sheet5():
     # ── Notes ────────────────────────────────────────────────────────────────
     notes = [
         "INTERNAL PLUMBING ELEVATION NOTES:",
-        "1. Sealed end wall internal plumbing, from inside looking +X (near/pinhole wall at right, far wall at left). Pipe routes are projected",
-        "   from the 3D model; runs at different depths overlap in this view (see Sheet 4 for the plan).",
-        "2. Every tote connects through its TOP CAP only — Cary 26WA34, two 2in NPT ports, each a 2in MNPT × 1/2in FNPT bushing (McMaster 4596K437):",
-        "   a dip-tube draw + one inflow per tote. No tote-wall penetrations; each bottom outlet is capped (clean-out only).",
+        "1. Sealed end wall internal plumbing, from inside looking +X (near/pinhole wall at right, far wall at left). Pipe routes are projected "
+        "from the 3D model; runs at different depths overlap in this view (see Sheet 4 for the plan).",
+        "2. Every tote connects through its TOP CAP only — Cary 26WA34, two 2in NPT ports, each a 2in MNPT × 1/2in FNPT bushing (McMaster 4596K437): "
+        "a dip-tube draw + one inflow per tote. No tote-wall penetrations; each bottom outlet is capped (clean-out only).",
         "3. Each tote breathes through a Cary 26BX34 pressure/vacuum vent in the bottle top beside the cap — no vent valves.",
         "4. Tote lines are 1/2in Sch-40 PVC, each with a 1/2in braided-hose flex jumper at the cap.",
         "5. The bottom tier's cap lines run under the upper pallet's open underside to the corridor face; fit them before the Blue tote stacks on.",

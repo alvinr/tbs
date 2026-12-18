@@ -2871,15 +2871,15 @@ def sheet16():
     # — left column (exterior-side features: lip, removal note, sill) —
     # — left column (exterior / door-side features: battens B1+B2, span latch, removal, sill) —
     _leader(ax, *aA(-APRON_STRIP_T / 2, LIP_Z0 + APRON_LIP_DROP / 2), LX, 352, "LIP cleat B1 — ply downstand UNDER the\nleaf, screwed up into its 2×2 bottom beam;\nthe strip top butts it (Detail E)", color="#3C6A96", font=FONT_B, fs=6, ha="right")
-    _leader(ax, *aA(-16, 220), LX, 252, "B2 batten — NEW ply cleat on the\nSTRIP exterior face, COPLANAR with B1", color="#3C6A96", font=FONT_B, fs=6, ha="right")
-    _leader(ax, *aA(-29, 228), LX, 186, "SPAN LATCH (1590A13) — bridges B1↔B2\non the DOOR side; draws the strip UP;\nno darkroom projection (Detail F)", color="#1c6b32", font=FONT_B, fs=6, ha="right")
+    _leader(ax, *aA(-16, 220), LX, 180, "B2 batten — NEW ply cleat on the\nSTRIP exterior face, COPLANAR with B1", color="#3C6A96", font=FONT_B, fs=6, ha="right")
+    _leader(ax, *aA(-29, 228), LX, 250, "SPAN LATCH (1590A13) — bridges B1↔B2\non the DOOR side; draws the strip UP;\nno darkroom projection (Detail F)", color="#1c6b32", font=FONT_B, fs=6, ha="right")
     ax.text(LX, 116, "remove: release all\nfour latches (2 inside\n+ 2 door-side), lift off\nthe chamfer + stow", ha="right", va="center",
             fontsize=6, fontweight="bold", color="#C0392B", **FONT)
     _leader(ax, *aA(DOOR_FRAME_X0 + DOOR_FRAME_DEPTH / 2 - AX0, 30), LX, 52, f"threshold sill ({fmt_in(THR)} RHS)\nZ0–{fmt_num(THR)}", color=C_OUT, fs=6, ha="right")
     # — right column (interior-side features: leaf, strip, bottom latch, chamfer, base) —
     _leader(ax, *aA(10, ATOP + 55), RX, 372, f"swinging leaf\n(corner, Z{ATOP})", color="#1763C8", fs=6, ha="left")
     _leader(ax, *aA(14, 232), RX, 318, f"PULL-OUT STRIP\n(removable) Z{BASE_TOP}–{ATOP}", color="#6B4A00", font=FONT_B, fs=6, ha="left")
-    _leader(ax, *aA(TW + 7, BASE_TOP + 20), RX, 244, "BOTTOM draw latch (1590A13) —\nINTERIOR face, strip↔base, one at\neach strip END (draws DOWN); Detail F", color="#1c6b32", font=FONT_B, fs=6, ha="left")
+    _leader(ax, *aA(TW + 7, BASE_TOP + 20), RX, 244, "BOTTOM draw latch (1590A13) — INTERIOR face,\nstrip↔base, one at each strip END\n(draws DOWN); Detail F", color="#1c6b32", font=FONT_B, fs=6, ha="left")
     _leader(ax, *aA(14, BASE_TOP - 6), RX, 150, "45° chamfer + EPDM\n(ext-low → int-high;\nlocates strip bottom — Detail D)", color=C_EPDM, font=FONT_B, fs=6, ha="left")
     _leader(ax, *aA(10, 60), RX, 78, f"FIXED BASE\nZ{SPT}–{int(BASE_TOP)} on the sub-plate", color="#5A3F10", font=FONT_B, fs=6, ha="left")
     _leader(ax, *aA(36, SPT / 2), RX, 22, f"left floor-anchor sub-plate\n{fmt_mm(SPT)} steel (X0 → tray edge)", color=C_OUT, fs=6, ha="left")
@@ -2932,7 +2932,7 @@ def sheet16():
     ax.text(*eE(XL0 + HB + 3, 1), f"leaf bottom Z{ATOP}", ha="left", va="bottom", fontsize=5.6, color="#1763C8", **FONT)
     # screw UP through the cleat into a rivnut in the beam's bottom wall
     _draw_bolt(ax, *eE(-LPT / 2, -DRP / 2), DRP * SE, d=4 * SE, vertical=True, head=-1, end="rivnut", wall=LT_FRAME_T * SE, zb=7)
-    _leader(ax, *eE(-LPT / 2, -DRP + 4), e0 - 30 * SE, ebz - 46 * SE, "#10 screw UP through B1 into a\nRIVNUT in the beam's bottom wall\n@ ~150mm pitch (no lap)", color=C_OUT, font=FONT_B, fs=6, ha="right")
+    _leader(ax, *eE(-LPT / 2, -DRP + 4), e0 - 40 * SE, ebz - 46 * SE, "#10 screw UP through B1 into a\nRIVNUT in the beam's bottom wall\n@ ~150mm pitch (no lap)", color=C_OUT, font=FONT_B, fs=6, ha="right")
     _leader(ax, *eE(-LPT + 2, -DRP / 2), e0 - 32 * SE, ebz - 12 * SE, "LIP cleat B1 (ply, X4–22)\nunder the leaf; downstand\n= strip register", color="#3C6A96", font=FONT_B, fs=6, ha="right")
     _leader(ax, *eE(0.5, -DRP + 3), e0 + 26 * SE, ebz - 42 * SE, "EPDM butt seal\n(strip ↔ lip)", color=C_EPDM, font=FONT_B, fs=6, ha="left")
     draw_dim_v(ax, e0 + (XL0 + HB + 6) * SE, ebz - DRP * SE, ebz, f"downstand {fmt_mm(DRP)}", offset=10, fs=5.6, font=FONT, right=True)

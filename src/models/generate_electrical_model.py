@@ -107,7 +107,7 @@ from tbs_constants import PULL_SW_X, PULL_SW_YD    # noqa: E402 — single-sourc
 
 # Fan A on the sealed end wall; Fan B terminates at a fixed WALL BOX (the fan itself is
 # on the swing panel, reached by a flex connector — not part of the rigid conduit).
-FAN_B_BAND_T = 40   # Fan-B mount band as drawn (18mm ply + HDPE skins envelope); exterior face X=0
+from tbs_constants import PANEL_FAN_PLY_T as FAN_B_BAND_T   # bare Fan-B ply band; exterior face X=0
 _FAN_FLT, _FAN_PT = 5, 5   # duct mounting flange / fan adapter plate thickness (the fan_duct stack)
 
 

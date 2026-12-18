@@ -45,7 +45,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Use it in each system's blueprint pass: `tidy_labels.py --overflow --leader-cross --apply <gen>` then crop-zoom. Baseline after the change (all generators): ON-GEOMETRY 279, LEADER-X 40, CROWDED 14, DENSE 12; OUTSIDE-FRAME / ON-TITLE-BLOCK / ARROW-X 0. Biggest: plywood cut-sheets 96 (Sheet 2: Sheet C/D labels collide — pre-existing), electrical 61, film plane 42, IBC stacking 22, hinged panel 15.
 
 - [x] panel-u-channel firm: McMaster 9001K936 (6063, 3/16in slot × 0.41in leg — the 3.18mm skin floats with ~1.6mm play), 17 × 8 ft @ $18.77 = $319 (2026-12-17; was est. $120–200).
-- [x] Corner-skin edge channel BONDED (option A, 2026-12-17): 9001K936 inner leg on the frame face with DP8010 (3 cartridges), skin 3.2mm off the face (HP_UCH_* / HP_SKIN_STANDOFF); Sheet 20 section + notes redrawn. Panel rivets → 97525A425 (grip 0.188–0.250in fits the 0.245in surround lap and 0.25in rib lap; 97525A435 didn't), 3 → 2 packs.
+- [x] Corner-skin edge channel BONDED (option A, 2026-12-17): 9001K936 inner leg on the frame face with DP8010 (3 cartridges), skin 3.2mm off the face (HP_UCH_* / HP_SKIN_STANDOFF); Sheet 20 section + notes redrawn. Panel rivets → 97525A425 (grip 0.188–0.250in fits the 0.245in surround lap and 0.25in rib lap; 97525A435 didn't), 3 → 2 packs. DP8010 kept over VHB tape (confirmed 2026-12-17).
 - [ ] 3D: the lighttrap/overview corner panels are a 40mm translucent block, not skins on a frame — the real corner zone is ~63.5mm thick (50.8 RHS + 2 × (3.2 stand-off + 3.18 skin)). Model it true and re-run the transport-swing check + cargo-door clearance before the corner zones are built.
 
 **Parked — waiting on the owner (sourcing / inspection)**

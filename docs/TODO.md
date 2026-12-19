@@ -15,7 +15,7 @@ Rule: a side issue found mid-task goes on this list as **parked**, then we retur
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
 **Open — sourcing follow-ups**
-- [ ] TR rail-brake disc springs (fp-tr-brake-springs): Springmasters D1892045 is the exact DIN 2093 C 18 × 9.2 × 0.45 — enquire for stainless 1.4310 + price (spring steel is acceptable: 186–223 N); record the price when quoted.
+- [ ] TR rail-brake disc springs (fp-tr-brake-springs): NEEDS A QUOTE — Belleville Springs S1892045 (1.4310, exact DIN 2093 C 18 × 9.2 × 0.45, 197 N); record the price when quoted. Re-send film-plane-mechanism / overview / construction / walkway / water for the Ø18.3 cup bore.
 
 **Done — film-plane cleanup** (2026-12-15 → 12-16; move off this list at the next update)
 - [x] Pinhole centred on the image, X2442 / Z1253.5 (c142ec866)

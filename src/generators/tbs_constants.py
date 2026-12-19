@@ -330,8 +330,9 @@ def disc_spring_force(De, Di, t, h0, s, E=206000.0, nu=0.3):
     return 4 * E / (1 - nu ** 2) * t ** 4 / (K1 * De ** 2) * (s / t) * ((h0 / t - s / t) * (h0 / t - s / (2 * t)) + 1)
 
 
-# TR brake disc springs: DIN 2093 series C 18 × 9.2 × 0.45 (h0 0.6, l0 1.05), stainless 1.4310 (E 190 GPa), 2 in SERIES
-# (opposed), guided on their OD in the cup bore. Series C is degressive: 0.5–1.0 h0 spans only 171–206 N, so the stop
+# TR brake disc springs: DIN 2093 series C 18 × 9.2 × 0.45 (h0 0.6, l0 1.05), stainless 1.4310 (E 190 GPa) — Belleville Springs
+# S1892045, whose table gives 197 N at 0.75 h0 — 2 in SERIES (opposed, rims lightly greased; 2.1mm free, far inside the
+# maker's 3 × De series limit), guided on their OD in the cup bore. Series C is degressive: 0.5–1.0 h0 spans only 171–206 N, so the stop
 # sets the force within ±0.3mm of stack-up.
 FP_TR_BRAKE_SPRING_OD = 18     # De (mm)
 FP_TR_BRAKE_SPRING_ID = 9.2    # Di (mm)
@@ -347,7 +348,7 @@ FP_TR_BRAKE_DISC_T    = 1.0    # 304 pressure disc (under the springs) + thrust 
 FP_TR_BRAKE_PAD_H     = XSLIDE_UHMW_T + FP_TR_BRAKE_DISC_T   # 4.2 — UHMW pad (fp-pad-stock) + pressure disc under the springs (mm)
 FP_TR_BRAKE_STACK_H   = FP_TR_BRAKE_PAD_H + FP_TR_BRAKE_SPRING_H + FP_TR_BRAKE_DISC_T   # 6.4 — top-flange top → stud tip at the stop (mm)
 FP_TR_BRAKE_CUP_OD    = 22     # 304 spring cup (ring) OD (mm)
-FP_TR_BRAKE_CUP_BORE  = 18.4   # cup bore: outer guide for the Ø18 discs + the Ø18 pad/discs (mm)
+FP_TR_BRAKE_CUP_BORE  = 18.3   # cup bore: OD guide for the Ø18 discs + the Ø18 pad/discs — De + 0.30 total guide clearance (DIN 2093, De 16–20mm) (mm)
 FP_TR_BRAKE_CUP_GAP   = 1      # cup bottom above the top-flange top (mm)
 FP_TR_BRAKE_LEG_T     = 4      # TR seat leg (on the carriage plate's rail-side face) thickness (mm)
 FP_TR_BRAKE_SEAT_W    = 30     # TR seat width along Yd (mm)

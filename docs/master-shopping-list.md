@@ -348,7 +348,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Unthreaded spacer, zinc-plated low-carbon steel, ½in screw (0.508in ID) × 23/32in OD × ½in — boot spacers (cut to 3/16in), 10-pack](https://www.mcmaster.com/93441A473/) (93441A473) | 1 pk | McMaster-Carr | film | far-walkway | $11 |
 | [Ø10mm 304 SS rod, −0.036/0 (h9), 1½ ft — skate axles (fab: tapped M6 one end, DIN 471 groove the other)](https://www.mcmaster.com/1272T41/) (1272T41) | 2 1.5 ft rod | McMaster-Carr | film | far-walkway | $53 |
 | [Star knob DIN 6336, Ø32, M6×1 × 16mm 18-8 stud — TR rail brake](https://www.mcmaster.com/2907T56/) (2907T56) | 1 ea | McMaster-Carr | film | far-walkway | $3 |
-| [Disc spring DIN 2093 (EN 16983) series C, 18 × 9.2 × 0.45mm, stainless 1.4310 — TR brake force limit](https://www.springmasters.com/disc-springs/din-2093/) (D1892045) | 1 pk | Springmasters | film | far-walkway | $6–$12 |
+| [Disc spring DIN 2093 (EN 16983) series C, 18 × 9.2 × 0.45mm, stainless 1.4310 (Belleville Springs S1892045) — TR brake force limit](https://www.bellevillesprings.com/products/s1892045/) (S1892045) | 1 pk | Belleville Springs | film | far-walkway | $6–$12 |
 | [M6×1 × 8 set screw, flat tip, 18-8 SS, 3mm hex — cross-slide end stops, 25-pack](https://www.mcmaster.com/92605A127/) (92605A127) | 1 pk | McMaster-Carr | film | far-walkway | $5 |
 | [Stainless hose clamp, 3/4in–1-3/4in (#20)](https://www.homedepot.com/p/202309386) (100592) | 16 ea | Local fab | water | right | $40 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 3 ft | McMaster-Carr | ibc-frame | right | $39 |
@@ -733,7 +733,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | CountryMax (Aqueon) | 1 | seals-gaskets | $17–$25 |
 | Stouffer | 1 | tools-safety | $24 |
 | Global Industrial | 1 | fasteners-hardware | $20 |
-| Springmasters | 1 | fasteners-hardware | $6–$12 |
+| Belleville Springs | 1 | fasteners-hardware | $6–$12 |
 | Harbor Freight | 1 | fasteners-hardware | $3 |
 | shared (Plywood Cut Sheets) | 3 | timber-ply | $0 |
 | (cut from bracket-angle-stock) | 2 | fasteners-hardware | $0 |

@@ -2617,7 +2617,7 @@ def sheet_f3():
         "5. The rail brakes (Sheet E5, Sections A-A/B-B) lock the skate to the rail once the plane is set — toggle clamps at BL + BR, a spring-limited star knob at TR (none at TL).",
         f"6. RAIL-BRAKE SEATS (View C, 304): TR seat = {lg}mm leg + {lt_}mm ledge, {W2}mm wide, welded; cup = {fmt_dia(FP_TR_BRAKE_CUP_OD)} 304 bar bored "
         f"{fmt_dia(FP_TR_BRAKE_CUP_BORE)}, fillet-welded under the ledge on the stud axis, then tap the M6 through. In the cup, bottom up: UHMW pad {fmt_dia(FP_TR_BRAKE_SPRING_OD)} × "
-        f"{XSLIDE_UHMW_T}mm (bonded) → 304 pressure disc {fmt_dia(FP_TR_BRAKE_SPRING_OD)} × {FP_TR_BRAKE_DISC_T}mm → {ns} disc springs, opposed → 304 thrust disc → stud tip. The knob hub "
+        f"{XSLIDE_UHMW_T}mm (bonded) → 304 pressure disc {fmt_dia(FP_TR_BRAKE_SPRING_OD)} × {FP_TR_BRAKE_DISC_T}mm → {ns} disc springs (S1892045, 1.4310), opposed, rims lightly greased → 304 thrust disc → stud tip. The knob hub "
         f"bottoms on the ledge with the stack at {fmt_mm(FP_TR_BRAKE_SPRING_H)} = {FP_TR_BRAKE_FORCE} N (C4); check at the bench with a scale, shim the pad to set. "
         f"Seat legs: 2× M4×{FP_BRAKE_SEAT_SCREW_L} flat-head each, head flush; match-drill + tap M4 into the carriage plate {fmt_mm(FP_BRAKE_SEAT_SCREW_UP)} above the leg bottom.",
     ], 10, 98, 3.4, fs=6.2, title_fs=6.8, color=DIM, width=50, wrap=135, font=FONT)

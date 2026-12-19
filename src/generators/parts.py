@@ -1275,14 +1275,17 @@ PARTS: list[Part] = [
               f"fillet-welded under the ledge (bottom {FP_TR_BRAKE_CUP_GAP}mm above the top flange). DISCS: 2× Ø{FP_TR_BRAKE_SPRING_OD} × {FP_TR_BRAKE_DISC_T:g}mm 304 "
               f"(pressure disc under the springs, thrust disc under the stud tip). The UHMW pad Ø{FP_TR_BRAKE_SPRING_OD} × {XSLIDE_UHMW_T:g}mm comes from fp-pad-stock. "
               f"Material: 304 offcuts (hanger plate + Ø22 bar end). Leg → TR carriage plate: 2× fp-brake-seat-screw, match-drilled + tapped M4."),
-    Part("fp-tr-brake-springs", "Disc spring DIN 2093 (EN 16983) series C, 18 × 9.2 × 0.45mm, stainless 1.4310 — TR brake force limit", "fasteners-hardware",
-         "film", 1, "pk", 6, 12, "Springmasters", part_no="D1892045", url="https://www.springmasters.com/disc-springs/din-2093/",
-         spec=f"Springmasters D1892045 (UK; DIN 2093 stock list, 2026-12-19): 18 × 9.2 × 0.45, cone 0.6, total 1.05 — the exact size; their table gives 214 N at 75% deflection, matching the Almen–László calc for spring steel (E 206 GPa). ORDER IN STAINLESS 1.4310 if offered (197 N at the stop, 171–206 N band); their stock spring steel runs 186–223 N on the same stack-up (+8%) — acceptable, wax/oil it (dry TR corner). McMaster (96445K452/K241, 0.7/1.0mm) and Lee Spring (no 9.2 ID at 18 OD; nearest M00620-0050 ×4 → 162–223 N + a 2.1mm taller stack) were checked and rejected 2026-12-19. Price pending — enquire. Spec: De 18mm, Di 9.2mm, t 0.45mm, h0 0.6mm (free height l0 1.05mm), series C, no flats, "
-              f"1.4310 / 301 stainless (E 190 GPa); load 111 / 171 / 197 / 206 N at 0.25 / 0.5 / 0.75 / 1.0 h0. {FP_TR_BRAKE_SPRING_N} used, stacked in SERIES "
-              f"(opposed), guided on the OD in the Ø{FP_TR_BRAKE_CUP_BORE:g} cup bore; the knob hub bottoms on the ledge with the stack at "
-              f"{FP_TR_BRAKE_SPRING_H:g}mm = {FP_TR_BRAKE_FORCE} N (0.75 h0 per disc). ±0.3mm stack-up gives 171–206 N (Sheet F3 View C4). "
-              f"Buy the smallest pack (≥2); a spare pair is worth having. Load = Almen–László per EN 16983, matching the DIN 2093 table "
-              f"([fasten.it DIN 2093](https://fasten.it/en/norms/norm/din_2093))."),
+    Part("fp-tr-brake-springs", "Disc spring DIN 2093 (EN 16983) series C, 18 × 9.2 × 0.45mm, stainless 1.4310 (Belleville Springs S1892045) — TR brake force limit", "fasteners-hardware",
+         "film", 1, "pk", 6, 12, "Belleville Springs", "Springmasters", part_no="S1892045", url="https://www.bellevillesprings.com/products/s1892045/",
+         spec=f"NEEDS A QUOTE — Belleville Springs (UK) S1892045, X12CrNi 17 7 / 1.4310 stainless: De 18, Di 9.2, t 0.45, cone 0.6, total 1.05 — the exact size; "
+              f"maker's table 163 / 185 / 197 / 203 N at 45 / 60 / 75 / 90% deflection (matches the Almen–László calc, E 190 GPa). Quote-only (no price, pack or MOQ shown) — "
+              f"enquire for 4 ({FP_TR_BRAKE_SPRING_N} used + a spare pair). Fallback: the same size in phosphated spring steel (Belleville D1892045 / Springmasters "
+              f"D1892045, 214 N at 75%, 186–223 N on the stack-up — wax/oil it). {FP_TR_BRAKE_SPRING_N} used, stacked in SERIES (opposed), rims lightly greased, guided on "
+              f"the OD in the Ø{FP_TR_BRAKE_CUP_BORE:g} cup bore (De + the maker's 0.30 DIN 2093 guide clearance); the knob hub bottoms on the ledge with the stack at "
+              f"{FP_TR_BRAKE_SPRING_H:g}mm = {FP_TR_BRAKE_FORCE} N (0.75 h0 per disc); ±0.3mm stack-up gives 171–206 N (Sheet F3 View C4). DIN Group 1 load tolerance "
+              f"is +25 / −7.5% at 0.75 h0, so check at the bench with a scale and shim the pad to set (F3 note 6). McMaster 96445K452/K241 and Lee Spring "
+              f"(nearest M00620-0050 ×4) were checked and rejected 2026-12-19. Est. $6–12 until quoted.",
+         note="NEEDS A QUOTE — 2026-12-19: Belleville Springs S1892045 (stainless) chosen; Springmasters / Belleville D1892045 (steel) the fallback"),
     Part("fp-brake-spindle", "M4×0.7 threaded rod, 18-8 SS, 300mm (McMaster 90024A221) — lengthened rail-brake spindles (2 × 40mm)", "fasteners-hardware",
          "film", 1, "300mm rod", 6.24, 6.24, "McMaster-Carr", part_no="90024A221", url="https://www.mcmaster.com/90024A221/", datasheet="eng-specs/90024A221_18-8 Stainless Steel Threaded Rod.pdf",
          spec="$6.24 (checked 2026-12-19); 2 × 40mm cut from the 300mm rod. The 5128A63's own spindle is too short once the base sits on the seat ledge (its tip only reaches the base plane; the flange is 13mm below). Replace with a 40mm length of M4 rod, reusing the clamp's two nuts and neoprene tip."),

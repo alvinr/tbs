@@ -1249,9 +1249,9 @@ PARTS: list[Part] = [
          "film", 2, "ea", 15, 30, "Local fab",
          spec=f"Fab, est. — quote pending. From fp-liftout-angle: cut 2 × {FP_LIFT_L_YD[1] - FP_LIFT_L_YD[0]}mm, trim the horizontal leg to {FP_LIFT_L_W}mm and the vertical leg to {FP_LIFT_L_UP}mm, "
               "drill 2× Ø6.6 for the stub screws (countersunk in the stub's flange, not the bracket) + 1× Ø6.6 for the far thumb screw, deburr (F10 A–C). With them: tap M6 in each removable's bottom flange (thumb) and drill + countersink the stub flanges."),
-    Part("fp-rack-stop", "6061 aluminum flat bar ¼ × 1¼in, 1 ft (McMaster 8975K775) — rack-back stop blocks (4 × 53.7mm)", "aluminum",
-         "film", 1, "1 ft bar", 5.65, 5.65, "McMaster-Carr", "Metal Supermarkets", part_no="8975K775", url="https://www.mcmaster.com/8975K775/", datasheet="eng-specs/8975K775_Multipurpose 6061 Aluminum Bar.pdf",
-         spec=f"$5.65 (checked 2026-12-19; datasheet 0.250 × 1.250 × 12in — the quote listed 8975K597, confirm at order). 6061-T6 flat bar ¼ × 1¼in (6.35 × 31.75mm), 1 ft. 4 blocks × {FP_RACK_STOP_L:g}mm + kerf (≈220 of 305mm), one per rail far end (Sheet F2 Detail S). "
+    Part("fp-rack-stop", "6061 aluminum flat bar ¼ × 1¼in, 1 ft (McMaster 8975K597) — rack-back stop blocks (4 × 53.7mm)", "aluminum",
+         "film", 1, "1 ft bar", 5.65, 5.65, "McMaster-Carr", "Metal Supermarkets", part_no="8975K597", url="https://www.mcmaster.com/8975K597/", datasheet="eng-specs/8975K775_Multipurpose 6061 Aluminum Bar.pdf",
+         spec=f"$5.65 (checked 2026-12-19; the 8975K775 sheet is the family drawing, 0.250 × 1.250 × 12in). 6061-T6 flat bar ¼ × 1¼in (6.35 × 31.75mm), 1 ft. 4 blocks × {FP_RACK_STOP_L:g}mm + kerf (≈220 of 305mm), one per rail far end (Sheet F2 Detail S). "
               f"UHMW face from fp-pad-stock; 2× fp-rack-stop-screw each."),
     Part("fp-rack-stop-fab", "Rack-back stops — cut 4, drill/tap, bond UHMW, match-drill the webs (Sheet F2 Detail S)", "fabrication-labor",
          "film", 4, "ea", 8, 15, "Local fab",
@@ -1513,10 +1513,10 @@ PARTS: list[Part] = [
          "lightlock", 1, "pack-10", 9, 16, "McMaster-Carr",
          spec=f"F2, {LT_FRAME_MOUNT_BOLT_TOP} used: through the {LT_TOPRING_H}mm hard-anodized 6061 upper bearing ring into the M10-tapped 1/2in steel mount plate, head flush in the ring's drum-side face (90° countersink Ø{LT_SEAT_CSK_D:g}) — {LT_TOPRING_BOLT_ENGAGE:.2f}mm of thread in the 12.7mm plate, tip inside it. Tef-Gel on the threads and under the heads (ll-barrier-compound). Same family as the 91294A334 M10×35 (Ø20 × 5.5 head, light-trap Sheets 5/6). SKU pending — McMaster 91294A family; est. $9–16 per 10.",
          note="SKU pending — 2026-12-18: replaces the 91294A334 M10×35, which could not reach through the 38.65mm ring"),
-    Part("ll-csk-m10x45", f"M10×1.5 × {LT_COLLAR_BOLT_L} hex-drive flat head, ISO 10642 class 10.9 black-oxide (10-pack) — F3 lower steel collar → mount plate", "fasteners-hardware",
-         "lightlock", 1, "pack-10", 8, 15, "McMaster-Carr",
-         spec=f"F3, {LT_FRAME_MOUNT_BOLT_BOT} used: through the {LT_COLLAR_H}mm A36 lower bearing collar into the M10-tapped 1/2in steel mount plate, head flush in the collar's drum-side face (90° countersink Ø{LT_SEAT_CSK_D:g}) — {LT_COLLAR_BOLT_ENGAGE:.2f}mm of thread in the 12.7mm plate, tip inside it (light-trap Sheets 5/6). SKU pending — McMaster 91294A family; est. $8–15 per 10.",
-         note="SKU pending — 2026-12-18: replaces the 91294A334 M10×35, which could not reach through the 32.65mm collar"),
+    Part("ll-csk-m10x45", f"M10×1.5 × {LT_COLLAR_BOLT_L} hex-drive flat head, ISO 10642 class 10.9 black-oxide (McMaster 91294A336, 10-pack) — F3 lower steel collar → mount plate", "fasteners-hardware",
+         "lightlock", 1, "pack-10", 12.32, 12.32, "McMaster-Carr", part_no="91294A336", url="https://www.mcmaster.com/91294A336/", datasheet="eng-specs/91294A336_Black-Oxide Alloy Steel Hex Drive Flat Head Screw.pdf",
+         spec=f"F3, {LT_FRAME_MOUNT_BOLT_BOT} used: through the {LT_COLLAR_H}mm A36 lower bearing collar into the M10-tapped 1/2in steel mount plate, head flush in the collar's drum-side face (90° countersink Ø{LT_SEAT_CSK_D:g}) — {LT_COLLAR_BOLT_ENGAGE:.2f}mm of thread in the 12.7mm plate, tip inside it (light-trap Sheets 5/6). Ø20 × 5.5mm head, 6mm hex drive (datasheet). $12.32/10 (checked 2026-12-19).",
+         note="2026-12-19: SKU 91294A336. 2026-12-18: replaces the 91294A334 M10×35, which could not reach through the 32.65mm collar"),
     Part("ll-csk-m10x35", "M10×1.5 × 35 hex-drive flat head, black-oxide alloy steel (McMaster 91294A334, 10-pack) — F4 stile → cap", "fasteners-hardware",
          "lightlock", 1, "pack-10", 5.22, 5.22, "McMaster-Carr", part_no="91294A334", url="https://www.mcmaster.com/91294A334/",
          spec="F4, 2 used: one at each end of the pull-handle stile, driven from the cap's OUTSIDE face through the 5/16in cap into the tapped steel end plug (26mm engagement), DP8010 in the thread for light-tightness (light-trap Sheet 11). Ø20 × 5.5 head, 90° CSK (datasheet). $5.22/10.",

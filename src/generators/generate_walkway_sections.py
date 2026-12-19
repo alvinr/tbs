@@ -317,11 +317,11 @@ def sheet1():
     # ── The four ribbon lanes IN-PLANE here, in the channel between the beams (Z104.5, flush) ──
     # At the near end the lines are still in the ribbon; each drops off-section to its wall feature.
     _ribbon_circles(ax, z=RIBBON_Z, z0=12)
-    for (xx, col, tag), lz in zip(RIBBON_LANES, (225, 190, 155, 122)):
+    for (xx, col, tag), lz in zip(RIBBON_LANES, (170, 150, 130, 110)):
         cn = {C_BLUE: "blue", C_BROWN: "brown", C_WASTE: "waste"}[col]
-        leader(ax, xx, RIBBON_Z, CHAN_X0 - 30, lz, f"{tag} ({cn})", color=col, fs=5.6,
+        leader(ax, xx, RIBBON_Z, CHAN_X0 - 60, lz, f"{tag} ({cn})", color=col, fs=5.6,
                ha="right", va="center", arrow_style="-|>", font=FONT)
-    ax.text((CHAN_X0 + CHAN_X1) / 2, RIBBON_Z + 40,
+    ax.text((CHAN_X0 + CHAN_X1) / 2 - 20, RIBBON_Z + 40,
             f"4-lane ribbon\n(26mm pitch, crown Z{DECK_ZB} — flush)", fontsize=5.4, ha="center", va="bottom",
             color=C_OUT, zorder=13, **FONT)
 
@@ -330,7 +330,7 @@ def sheet1():
     leader(ax, CHAN_X1 - 6, (RIBBON_Z + OD / 2 + DECK_ZB) / 2, CHAN_X1, 175,
            f"pipe crown FLUSH\nwith deck underside (Z{fmt_num(DECK_ZB)})", color=C_DIM, fs=5.4,
            ha="left", va="center", arrow_style="-|>", font=FONT)
-    draw_dim_v(ax, X_HI - 105, 0, WALKWAY_H, f"{fmt_mm(WALKWAY_H)}", fs=5.6, font=FONT)
+    draw_dim_v(ax, X_HI - 97, 0, WALKWAY_H, f"{fmt_mm(WALKWAY_H)}", fs=5.6, font=FONT)
     draw_dim_v(ax, PROC_TRAY_X_R, PROC_TRAY_RIM, BEAM_Z_BOT, f"≈{fmt_mm(math.floor(BEAM_Z_BOT - PROC_TRAY_RIM))}", fs=5.4, font=FONT)
     draw_dim_h(ax, PROC_TRAY_X_R+3, IBC_COL_X, 20, f"{fmt_mm(IBC_COL_X - PROC_TRAY_X_R)}", fs=5.4,
                above=False, font=FONT)
@@ -395,7 +395,7 @@ def sheet2():
     _rect(ax, X_LO, 0, TXR - X_LO, 3, C_TRAY, lw=0.9, z0=5)
     _rect(ax, X_LO, 3, TXR - X_LO, 39, "#BFD8EA", ec="none", z0=4, alpha=0.55)          # wash water
     _rect(ax, TXR - 4, 0, 8, PROC_TRAY_RIM, C_TRAY, lw=0.9, z0=6)                        # right end wall
-    ax.text(X_LO + 300, 30, "processing tray  (basin CUT here, wash water)", fontsize=6,
+    ax.text(X_LO + 250, 30, "processing tray  (basin CUT here, wash water)", fontsize=6,
             ha="left", va="center", color="#3C5A6E", **FONT)
 
     # right walkway grate deck + support beams (overhead, same as B-B)
@@ -425,11 +425,11 @@ def sheet2():
     # ── The four ribbon lanes IN-PLANE here (they run the length under the grate) ──
     _ribbon_circles(ax, z=RIBBON_Z, z0=12)
     # Labels pulled LEFT into the clear zone above the tray, never over the IBC-3 tote.
-    for (xx, col, tag), lz in zip(RIBBON_LANES, (225, 190, 155, 122)):
+    for (xx, col, tag), lz in zip(RIBBON_LANES, (170, 150, 130, 110)):
         cn = {C_BLUE: "blue", C_BROWN: "brown", C_WASTE: "waste"}[col]
-        leader(ax, xx, RIBBON_Z, CHAN_X0 - 30, lz, f"{tag} ({cn})", color=col, fs=5.6,
+        leader(ax, xx, RIBBON_Z, CHAN_X0 - 60, lz, f"{tag} ({cn})", color=col, fs=5.6,
                ha="right", va="center", arrow_style="-|>", font=FONT)
-    ax.text((CHAN_X0 + CHAN_X1) / 2, RIBBON_Z + 40,
+    ax.text((CHAN_X0 + CHAN_X1) / 2 - 20, RIBBON_Z + 40,
             f"4-lane ribbon\n(26mm pitch, crown Z{DECK_ZB} — flush)", fontsize=5.4, ha="center", va="bottom",
             color=C_OUT, zorder=13, **FONT)
 
@@ -438,7 +438,7 @@ def sheet2():
            f"pipe crown FLUSH\nwith deck underside (Z{fmt_num(DECK_ZB)})", color=C_DIM, fs=5.4,
            ha="left", va="center", arrow_style="-|>", font=FONT)
     draw_dim_v(ax, PROC_TRAY_X_R, PROC_TRAY_RIM, BEAM_Z_BOT, f"≈{fmt_mm(math.floor(BEAM_Z_BOT - PROC_TRAY_RIM))}", fs=5.4, font=FONT)
-    draw_dim_v(ax, X_HI - 105, 0, WALKWAY_H, f"{fmt_mm(WALKWAY_H)}", fs=5.6, font=FONT)
+    draw_dim_v(ax, X_HI - 97, 0, WALKWAY_H, f"{fmt_mm(WALKWAY_H)}", fs=5.6, font=FONT)
     draw_dim_h(ax, TXR+3, IBC_COL_X, 20, f"{fmt_mm(IBC_COL_X - TXR)}", fs=5.4, above=False, font=FONT)
 
     notes = [
@@ -518,10 +518,10 @@ def sheet3():
     for bx in BEAM_XS:                                                                      # long bearers (Yd-running, cut)
         _rect(ax, bx, BEAM_Z_BOT, BEAM_W, DECK_ZB - BEAM_Z_BOT, C_STEEL, ec="#3A3A40", lw=1.0, z0=6, hatch="\\\\\\\\")
     _rect(ax, WALKWAY_RIGHT_X, DECK_ZB, WALKWAY_RIGHT_W, WALKWAY_GRATE_T, C_GRATE, lw=1.0, z0=7)  # deck
-    leader(ax, 4500, ARM_ZB, 4358, 55,
+    leader(ax, 4500, ARM_ZB, 4358, 66,
            f"walkway support: cantilever arm\n+ long bearers (hatched), tops Z{fmt_num(ARM_ZT)}, 1in deep\n[arm clamps to the deep-box upright X{fmt_num(UP_X0)}]",
            color="#3A3A40", fs=5.2, ha="left", va="top", arrow_style="-|>", font=FONT)
-    leader(ax, WALKWAY_RIGHT_X + 90, WALKWAY_H, 4200, 210, "right walkway grate deck",
+    leader(ax, WALKWAY_RIGHT_X + 30, WALKWAY_H, 4200, 185, "right walkway grate deck",
            color=C_OUT, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
 
     # ── Deep-box FRONT upright + front foot (extends UNDER the tray) + M12 + bottom rail + retaining bar ──
@@ -529,15 +529,15 @@ def sheet3():
     _rect(ax, RAIL_X0, RAIL_ZB, RAIL_X1 - RAIL_X0, RAIL_ZT - RAIL_ZB, C_STEEL, lw=0.9, z0=7)  # retaining bar Z560
     leader(ax, (UP_X0 + UP_X1) / 2, 500, UP_X1 + 22, 540, f"corridor deep-box FRONT upright\n(2×2in SHS, X{fmt_num(UP_X0)})",
            color=C_DIM, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
-    leader(ax, FOOT_X1 - 12, SUB_ZT + IBC_FOOT_PLATE_T / 2, 4716, 190,
+    leader(ax, FOOT_X1 - 45, SUB_ZT + IBC_FOOT_PLATE_T / 2, UP_X1 + 10, 190,
            f"front floor foot {IBC_FOOT_PLATE}×{fmt_num(IBC_FOOT_PLATE_D)}×{IBC_FOOT_PLATE_T}\n(Z{SUB_ZT}–{FRAME_Z0}); left edge\n{fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray;\n{IBC_FOOT_BOLT_N}× M12 beyond the cut (dashed)",
-           color="#B03030", fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT)
-    leader(ax, 4860, SUB_ZT / 2, 4716, 140,
+           color="#B03030", fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT, relpos=(0, 0))
+    leader(ax, FOOT_X1 + 6, SUB_ZT / 2, UP_X1 + 25, 125,
            f"floor-anchor sub-plate {fmt_mm(SUB_ZT)}\n(Z0–{SUB_ZT}), corridor only (FA1)",
-           color=C_DIM, fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT)
-    leader(ax, X_HI - 60, BRAIL_Z, X_HI - 40, 92, f"bottom ring rail (Z{FRAME_Z0}–{fmt_num(BRAIL_Z)})",
-           color=C_DIM, fs=5.6, ha="right", va="center", arrow_style="-|>", font=FONT)
-    leader(ax, (RAIL_X0 + RAIL_X1) / 2, RAIL_ZT, RAIL_X1 + 24, RAIL_ZT + 40,
+           color=C_DIM, fs=5.2, ha="left", va="center", arrow_style="-|>", font=FONT, relpos=(0.5, 0))
+    ax.text(X_HI - 45, (FRAME_Z0 + BRAIL_Z) / 2, f"bottom ring rail\n(Z{FRAME_Z0}–{fmt_num(BRAIL_Z)})",
+            fontsize=5.6, ha="center", va="center", color=C_OUT, zorder=12, **FONT)
+    leader(ax, (RAIL_X0 + RAIL_X1) / 2, RAIL_ZT, RAIL_X1 + 45, RAIL_ZT + 40,
            "retaining bar (ring rail) Z560", color=C_DIM, fs=6, ha="left", va="center",
            arrow_style="-|>", font=FONT)
 
@@ -545,20 +545,22 @@ def sheet3():
     # At Yd≈1066 (mid-cantilever) the ribbon has risen through the grate (at Yd1000) and crests at
     # RIBBON_OVER_Z, passing OVER the arm top (Z115) / deck top (Z140) — never through the steel (Rule 5).
     _ribbon_circles(ax, z=RIBBON_OVER_Z, z0=12)
-    ax.text((CHAN_X0 + CHAN_X1) / 2, RIBBON_OVER_Z + OD, f"4-lane ribbon LOOPING OVER\nthe cantilever (crest Z{fmt_num(RIBBON_OVER_Z)})",
+    ax.text(CHAN_X1 + 68, RIBBON_OVER_Z + OD, f"4-lane ribbon LOOPING OVER\nthe cantilever (crest Z{fmt_num(RIBBON_OVER_Z)})",
             fontsize=5.6, ha="center", va="bottom", color=C_OUT, fontweight="bold", zorder=13, **FONT)
-    for (xx, col, tag), lz in zip(RIBBON_LANES, (430, 390, 300, 260)):
+    for (xx, col, tag), lz in zip(RIBBON_LANES, (400, 370, 340, 310)):
         cn = {C_BLUE: "blue", C_BROWN: "brown", C_WASTE: "waste"}[col]
         leader(ax, xx, RIBBON_OVER_Z, CHAN_X0 + 30, lz - 100, f"{tag} ({cn})", color=col, fs=5.4,
-               ha="right", va="center", arrow_style="-|>", font=FONT)
+               ha="right", va="center", arrow_style="-|>", font=FONT, relpos=(1, 0.5))
     # crest clears the arm top
-    draw_dim_v(ax, CHAN_X1 + 60, ARM_ZT, RIBBON_OVER_Z - OD / 2, f"{fmt_mm(RIBBON_OVER_Z - OD / 2 - ARM_ZT)}\nover arm top", fs=5.2, font=FONT)
+    draw_dim_v(ax, CHAN_X1 + 60, ARM_ZT, RIBBON_OVER_Z - OD / 2, "", fs=5.2, right=True, font=FONT)
+    ax.text(CHAN_X1 + 68, (ARM_ZT + RIBBON_OVER_Z - OD / 2) / 2, f"{fmt_mm(RIBBON_OVER_Z - OD / 2 - ARM_ZT)}\nover arm top",
+            fontsize=5.2, ha="left", va="center", color=C_DIM, zorder=13, **FONT)
     # past the cantilever each lane comes back to FLUSH and crosses the OPEN corridor bay (no outer beam) into the corridor
-    ax.text((UP_X1 + X_HI) / 2, 235, "(past the cantilever the lanes stay\nFLUSH, cross the OPEN corridor bay\n(no outer beam between the arms),\nthen drop the tray-edge slot — in-plane in E-E)",
+    ax.text((UP_X1 + X_HI) / 2 - 20, 245, "(past the cantilever the lanes\nstay FLUSH, cross the OPEN\ncorridor bay (no outer beam\nbetween the arms), then drop\nthe tray-edge slot — in-plane\nin E-E)",
             fontsize=5.0, ha="center", va="center", color=C_DIM, zorder=10, **FONT)
 
     # ── Dimensions ───────────────────────────────────────────────────────────
-    draw_dim_v(ax, X_HI - 34, BRAIL_Z, RAIL_ZB, f"{fmt_mm(RAIL_ZB - BRAIL_Z)}\n(rail→rail)", fs=5.4, font=FONT)
+    draw_dim_v(ax, X_HI - 34, BRAIL_Z, RAIL_ZB, f"{fmt_mm(RAIL_ZB - BRAIL_Z)}\n(rail→rail)", fs=5.4, right=True, font=FONT)
     draw_dim_v(ax, ARM_X0 - 22, 0, ARM_ZT, f"{fmt_mm(ARM_ZT)}\nto arm top", fs=5.4, font=FONT)
     draw_dim_h(ax, PROC_TRAY_X_R, UP_X0, 40, f"{fmt_mm(UP_X0 - PROC_TRAY_X_R)} gap\n(rim→upright)", fs=5.2, above=True, font=FONT)
 
@@ -621,7 +623,7 @@ def sheet4():
     _rect(ax, cp.BACK_X, _BASE, 18, _ghost_top - _BASE, C_GHOST, ec="none", z0=1, alpha=0.08)   # rear panel ply
     _rect(ax, 4934, _BASE, 100, _ghost_top - _BASE, C_GHOST, ec=C_GHOST, lw=0.8, z0=1, alpha=0.10, ls="--")  # pump column (P-01/02/05/03 + ACC)
     ax.text(UP_X0 - 4, _ghost_top, "front\nupright", fontsize=4.8, ha="right", va="top", color=C_GHOST, **FONT)
-    ax.text(cp.BACK_X + 60, _ghost_top, "back upright\n+ rear panel", fontsize=4.8, ha="left", va="top", color=C_GHOST, **FONT)
+    ax.text(cp.BACK_X + 60, _ghost_top - 40, "back\nupright +\nrear panel", fontsize=4.8, ha="left", va="top", color=C_GHOST, **FONT)
 
     # ── the REAL corridor pipe routing, projected from the 3D (captured live) ──
     _draw_lanes(ax, [(xz, _CORRIDOR_COL.get(col, C_DIM)) for _nm, xz, col in runs])

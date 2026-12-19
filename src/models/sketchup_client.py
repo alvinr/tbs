@@ -137,7 +137,8 @@ def send_model(ruby, name=None, host=HOST, port=PORT, timeout=30.0):
         raise SketchupError(f"refusing --send of '{name}': the active SketchUp doc is "
                             f"'{title or '(untitled)'}'. Open {name}.skp in SketchUp (or a blank doc with "
                             f"TBS_SEND_INTO_BLANK=1 for a new model) and send again.")
-    return send_ruby(ruby, host=host, port=port, timeout=timeout)
+    # SketchUp replies only once the whole build has run; a multi-MB model (construction ~11.5MB) outlasts 30s.
+    return send_ruby(ruby, host=host, port=port, timeout=max(timeout, 30.0 + len(ruby) / 50_000))
 
 
 def _result_text(result):

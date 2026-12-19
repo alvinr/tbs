@@ -5,7 +5,8 @@
 
 Computes every cut member of the deep-4-leg restraint frame and the plumbing-corridor metal it carries from
 the SAME constants and expressions the 3D builders use (`generate_corridor_water_panel.frame()`,
-`tote_restraint()`, `support_boards()`, `ribbon_supports()`), and `check_against_model()` builds those
+`tote_restraint()`, `support_boards()`, `ribbon_supports()`, plus the walkway model's `ibc_cantilever_arms()` for the
+CJ arm weldments that bolt to the front uprights), and `check_against_model()` builds those
 builders in-process and compares every member's size + quantity against what the 3D actually draws.
 Emits a markdown table + a stock-ordering summary (linear length per section, so the shop can buy sticks).
 Run:
@@ -17,6 +18,7 @@ Run:
 Lengths are the fabrication CUT sizes (member-to-member butt lengths); add saw kerf per shop practice.
 """
 import inspect
+import math
 import os
 import re
 import sys
@@ -28,9 +30,12 @@ import generate_corridor_water_panel as cp   # noqa: E402  (frame geometry: FRON
 import generate_sketchup_model as ov          # noqa: E402  (IBC_FOOT_*/IBC_FRONT_*/FLOOR_PLATE_T/RWK_X_*/C_WID)
 import tbs_constants as k                      # noqa: E402
 try:
-    from tbs_drawing import fmt_num           # noqa: E402
+    from tbs_drawing import fmt_num, fmt_dia, fmt_in, fmt_shape    # noqa: E402
 except ImportError:                            # dependency-free weight-gate path: only the masses are read there
     def fmt_num(v): return f"{v:g}"
+    def fmt_dia(v): return f"Ø{v:g}"
+    def fmt_in(mm): return f"{mm / 25.4:g}in"
+    def fmt_shape(*d): return " × ".join(f"{v:g}" for v in d) + "mm"
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REPORT = os.path.join(_ROOT, "docs", "ibc-stacking-report.md")
@@ -93,6 +98,13 @@ def geometry():
         "ribbon_L": round(cp.RIBBON_SUP_X[1] - cp.RIBBON_SUP_X[0], 1),   # butts between the long beams' inner faces
         "n_ribbon": len(cp.RIBBON_SUP_YD),
         "angle": (k.STEEL_ANGLE_LEG, k.STEEL_ANGLE_T),
+        "arm_L": (k.RWK_X_UP - k.IBC_CJ_PLATE_T) - k.RWK_X_L,       # solid arm: tip (inner long beam) → end-plate
+        "n_arms": len(k.RWK_UP_YDS),
+        "cj_ep": (k.IBC_CJ_PLATE_W, k.RWK_J6_EP_H, k.IBC_CJ_PLATE_T),
+        "cj_bp": (k.IBC_CJ_PLATE_W,                                  # rear backing plate: bottom-ring X-rail top → end-plate top
+                  round(k.RWK_ARM_TOP - k.IBC_CJ_PLATE_DROP + k.RWK_J6_EP_H - cp.FRAME_BASE_Z - S, 1), k.IBC_CJ_PLATE_T),
+        "cj_sleeve_L": round(S - 2 * k.IBC_FRAME_T, 1),             # CJ crush sleeve: the upright's inside bore
+        "n_cj_bolts": len(k.RWK_UP_YDS) * len(k.RWK_J6_BOLT_ZS),
     }
     return g
 
@@ -104,6 +116,10 @@ Member = namedtuple("Member", "item sec mat size qty note model kg frame", defau
 
 def _kg(area_mm2, length_mm):
     return area_mm2 * length_mm * 1e-9 * RHO_STEEL
+
+
+def _ring(od, id_):
+    return math.pi / 4 * (od ** 2 - id_ ** 2)
 
 
 def members():
@@ -182,6 +198,22 @@ def members():
         Member("Weld-on lashing ring", "forged ring + base", "—", "purchased", N_LASH_RINGS,
                "not a cut member — on the lower front bar of each tier, W4",
                (("D-Ring Holder", None, N_LASH_RINGS),), None, False),
+        Member("WH wall-bolt crush sleeve", f"{fmt_in(k.WALL_SLEEVE_OD)} OD DOM tube", "steel",
+               f"{fmt_num(k.WALL_SLEEVE_L)} mm", 2 * g["n_bars"],
+               f"{fmt_dia(k.WALL_SLEEVE_OD)}/{fmt_dia(k.WALL_SLEEVE_ID)} (1in × 0.188in wall); one per WH through-bolt, across the corrugation "
+               "hollow (plate → sleeve → wall sheet); cut each to the MEASURED hollow depth (ibc-wall-sleeve)", (), _kg(_ring(k.WALL_SLEEVE_OD, k.WALL_SLEEVE_ID), k.WALL_SLEEVE_L), False),
+        Member("Walkway cantilever arm", f"{fmt_in(k.RWK_ARM_W)[:-2]}×{fmt_in(k.RWK_AH)} bar ({fmt_num(k.RWK_ARM_W)}×{fmt_num(k.RWK_AH)})", A36, f"{fmt_num(g['arm_L'])} mm",
+               g["n_arms"], "solid bar; tip at the inner long beam → the CJ end-plate; 2 half-lap notches (frame Sheet 5); "
+               "counted in the walkway weight", (), _kg(k.RWK_ARM_W * k.RWK_AH, g["arm_L"]), False),
+        Member("CJ end-plate", f"{k.IBC_CJ_PLATE_T} mm plate", A36, "×".join(fmt_num(v) for v in g["cj_ep"]) + " mm",
+               g["n_arms"], f"welded to the arm end (W8); 2× Ø{fmt_num(k.M12_CLR_D)} on the CL (frame Sheet 5)",
+               (("RWk CJ end-plate*", g["cj_ep"], g["n_arms"]),), _kg(g["cj_ep"][0] * g["cj_ep"][1], k.IBC_CJ_PLATE_T), False),
+        Member("CJ rear backing plate", f"{k.IBC_CJ_PLATE_T} mm plate", A36, "×".join(fmt_num(v) for v in g["cj_bp"]) + " mm",
+               g["n_arms"], f"behind the front upright, rests on the bottom-ring X-rail; 2× Ø{fmt_num(k.M12_CLR_D)} (frame Sheet 5)",
+               (("RWk CJ backing plate*", g["cj_bp"], g["n_arms"]),), _kg(g["cj_bp"][0] * g["cj_bp"][1], k.IBC_CJ_PLATE_T), False),
+        Member("CJ crush sleeve", "steel tube offcut", "steel", f"{fmt_num(g['cj_sleeve_L'])} mm",
+               g["n_cj_bolts"], "bore clears M12; inside the front upright on each CJ bolt, cut to the upright's inside bore (walkway-arm-sleeves)",
+               (), None, False),
     ]
 
 
@@ -220,6 +252,7 @@ def stock_summary():
         (f"{k.IBC_FRONT_BAR_W}×{g['bar_d']}×{k.IBC_FRONT_BAR_T} RHS (front bars)", Lbar, 24),
         ("1×1×3/16 angle (rear-panel + side-panel brackets; bracket-angle-stock)", Lang, 5),
         (f"{RIBBON_BAR[0]}×{RIBBON_BAR[1]} flat bar (ribbon cross-beams)", g["n_ribbon"] * g["ribbon_L"], 3),
+        (f"{fmt_shape(k.RWK_ARM_W, k.RWK_AH)} solid bar (walkway cantilever arms)", g["n_arms"] * g["arm_L"], 3),
     ]
 
 
@@ -239,19 +272,27 @@ def render_md():
     return "\n".join(lines)
 
 
+ARM_PART = "RWk center cantilever Yd"    # ibc_cantilever_arms() segment names: "<ARM_PART><yd> full|notch"
+
+
 def _model_inventory():
     """Build the 3D frame + corridor metal in-process and count every drawn part as
     (name, sorted bbox dims rounded to 0.1 mm, is_steel)."""
     import tbs_draw as draw
+    import generate_walkway_model as wm
     inv = Counter()
-    inv.pos = {"sub_plate": [], "foot_bolts": []}     # as-built locations the plate schedule dimensions
+    inv.pos = {"sub_plate": [], "foot_bolts": [], "rings": [], "arms": Counter()}   # as-built locations the drawings dimension
     orig = {n: getattr(draw, n) for n in ("ruby_box", "ruby_prism", "ruby_cylinder")}
+    wm_box = wm.ruby_box
 
     def _key(name, dims, color):
         return (name, tuple(sorted(round(d, 1) for d in dims)) if dims else None, color == draw.C_STEEL)
 
     def box(name, x, y, z, w, d, h, *a, **kw):
-        inv[_key(name, (w, d, h), kw.get("color"))] += 1
+        if name.startswith(ARM_PART):                 # the solid arm is built as notched X-segments: sum them per arm
+            inv.pos["arms"][name.split()[3]] += w
+        else:
+            inv[_key(name, (w, d, h), kw.get("color"))] += 1
         if name == "Floor-anchor sub-plate":
             inv.pos["sub_plate"].append((x, y))
         return orig["ruby_box"](name, x, y, z, w, d, h, *a, **kw)
@@ -265,17 +306,22 @@ def _model_inventory():
         inv[_key(name, None, kw.get("color"))] += 1
         if name == "Foot→plate bolt M12":
             inv.pos["foot_bolts"].append((cx, cy))
+        if name == "D-Ring Holder":
+            inv.pos["rings"].append(round(cy, 1))
         return orig["ruby_cylinder"](name, cx, cy, cz, radius, height, *a, **kw)
 
     draw.ruby_box, draw.ruby_prism, draw.ruby_cylinder = box, prism, cyl
+    wm.ruby_box = box
     try:
         cp.frame()
         cp.tote_restraint()
         cp.support_boards()
         cp.ribbon_supports()
+        wm.ibc_cantilever_arms()
     finally:
         for n, f in orig.items():
             setattr(draw, n, f)
+        wm.ruby_box = wm_box
     return inv
 
 
@@ -299,6 +345,12 @@ def check_against_model():
             if got != n:
                 seen = ", ".join(f"{c}× {key[1]}" for key, c in hits) or "none"
                 problems.append(f"{m.item}: cut list {n}× {name} {want or ''} — 3D has {got} matching (3D: {seen})")
+    arms = sorted(round(v, 1) for v in inv.pos["arms"].values())
+    if arms != [round(g["arm_L"], 1)] * g["n_arms"]:
+        problems.append(f"walkway cantilever arms: cut list {g['n_arms']}× {fmt_num(g['arm_L'])} mm — 3D builds {arms}")
+    rings = sorted(set(inv.pos["rings"]))
+    if rings != sorted(float(y) for y in k.IBC_LASH_RING_YDS):
+        problems.append(f"lashing-ring Yd stations: IBC_LASH_RING_YDS {k.IBC_LASH_RING_YDS} ≠ 3D {rings}")
     if len(inv.pos["sub_plate"]) == 1:
         ox, oy = inv.pos["sub_plate"][0]
         built = sorted((round(x - ox, 1), round(y - oy, 1)) for x, y in inv.pos["foot_bolts"])

@@ -208,13 +208,15 @@ Torque sources: M12 8.8 zinc/dry ≈ 88 N·m ([Fastenal torque-tension, K = 0.20
 
 | ID | Joint | Fillet leg | Extent | SF |
 |----|-------|-----------|--------|-----|
-| W1 | Upright ↔ top/bottom ring | 5 mm | all-around | min fillet |
+| W1 | Upright ↔ top/bottom ring (×14 SHS rail ends) | 5 mm | all-around | min fillet |
 | W2 | Floor foot-plate ↔ upright base | 6 mm | all-around | min fillet |
 | W3 | Bar-end cleat ↔ upright | 4 mm | both cleat legs | **<!-- BEGIN ibcload:w3_sf -->34<!-- END ibcload:w3_sf -->** (demand <!-- BEGIN ibcload:w3_demand_kn -->1.9<!-- END ibcload:w3_demand_kn --> kN) |
 | W4 | Weld-on lashing ring ↔ front bar | 6 mm | all-around the ring base | **<!-- BEGIN ibcload:w4_sf -->9.1<!-- END ibcload:w4_sf -->** (demand = strap WLL <!-- BEGIN ibcload:w4_demand_kn -->14.8<!-- END ibcload:w4_demand_kn --> kN) |
 | W5 | Wall-hanger L-cleat ↔ inside plate (the hanger weldment — the bar is *bolted* to the L via BC-W, not welded) | 4 mm | — | min fillet |
 | W6 | Ribbon cross-beam ↔ walkway bearer (×4 ends) | 4 mm | both ends | min fillet |
 | W7 | Rear-panel L-bracket leg ↔ back upright inboard face (RP2, ×6 — at the shirt spacer-block heights Z410–470 / 950–1010 both edges, Z1590–1650 near · Z1370–1430 far) | 4 mm | both leg edges | min fillet |
+| W8 | Walkway cantilever arm ↔ CJ end plate (×2) | 5 mm | all-around | min fillet |
+| W9 | Narrowed front bottom rail (20×35 bar) ↔ front uprights (×2 rail ends) | 5 mm | all-around | min fillet |
 
 The rear-panel bracket (**RP2**) is **shop-welded** (W7): its leg runs toward the sealed end, flat on the back upright's inboard face, and the upstand stands behind the rear panel at a shirt spacer-block height, so RP1 screws the upstand to the rear panel from the sealed-end side and RP3, from the corridor, runs through the shirt and the 2-ply block into the rear panel. The side-panel pipe-run L-bracket (**SP2**) is **not welded** — it attaches to the post with **two 1/4in flat-head thread-cutting screws** ([McMaster 92485A705](https://www.mcmaster.com/92485A705/), countersunk flush in the leg) so it can be added to the finished, painted frame with no hot work and stays adjustable; both carry only light static loads (panel ~33 N/bracket; pipe runs lighter).
 
@@ -264,7 +266,7 @@ General (unspecified) dimensions: ISO 13920 Class B. Break sharp edges; deburr a
 
 ### 3.8 Assembly + Weld Sequence
 
-The frame is **shop-welded and bolts out in the field**. All hot work is done in the shop (§3.5, W1–W7): the
+The frame is **shop-welded and bolts out in the field**. All hot work is done in the shop (§3.5, W1–W9): the
 deep 4-leg box itself, plus the welded sub-parts — the bar-end cleats on the uprights (W3), the lashing rings on
 the front bars (W4), the wall-hanger weldments (W5) and the ribbon cross-beams on the walkway bearers (W6).
 Everything is then joined with fasteners (FA–SP2) — the wall hangers to the walls, the retaining bars, the
@@ -328,6 +330,11 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | Side-panel L-bracket (SP) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 | 50 mm long | 16 | 2 per post per side board; screwed to the post with 2× 1/4in flat-head thread-cutting screws (SP2, 92485A705), board bolts to the landing leg (SP1) (Plate 6) |
 | Ribbon cross-beam | 25×3 flat bar | A36 | 143 mm | 4 | butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9) |
 | Weld-on lashing ring | forged ring + base | — | purchased | 8 | not a cut member — on the lower front bar of each tier, W4 |
+| WH wall-bolt crush sleeve | 1in OD DOM tube | steel | 28.4 mm | 16 | Ø25.4/Ø15.9 (1in × 0.188in wall); one per WH through-bolt, across the corrugation hollow (plate → sleeve → wall sheet); cut each to the MEASURED hollow depth (ibc-wall-sleeve) |
+| Walkway cantilever arm | 2×1in bar (50.8×25.4) | A36 | 336 mm | 2 | solid bar; tip at the inner long beam → the CJ end-plate; 2 half-lap notches (frame Sheet 5); counted in the walkway weight |
+| CJ end-plate | 8 mm plate | A36 | 65×190×8 mm | 2 | welded to the arm end (W8); 2× Ø13.5 on the CL (frame Sheet 5) |
+| CJ rear backing plate | 8 mm plate | A36 | 65×156.2×8 mm | 2 | behind the front upright, rests on the bottom-ring X-rail; 2× Ø13.5 (frame Sheet 5) |
+| CJ crush sleeve | steel tube offcut | steel | 44.8 mm | 4 | bore clears M12; inside the front upright on each CJ bolt, cut to the upright's inside bore (walkway-arm-sleeves) |
 
 **Stock (buy sticks; add saw kerf + ~10% drop):**
 
@@ -337,6 +344,7 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | 50×20×3 RHS (front bars) | 8.34 m (27.3 ft) | 2 × 24 ft |
 | 1×1×3/16 angle (rear-panel + side-panel brackets; bracket-angle-stock) | 1.16 m (3.8 ft) | 1 × 5 ft |
 | 25×3 flat bar (ribbon cross-beams) | 0.57 m (1.9 ft) | 1 × 3 ft |
+| 2 × 1in (50.8 × 25.4mm) solid bar (walkway cantilever arms) | 0.67 m (2.2 ft) | 1 × 3 ft |
 <!-- END cutlist -->
 
 Frame Sheet 7 carries this cut list for the shop, with the fabrication notes and the corner-joint and lashing-ring weld details ([Appendix A](#appendix-a-fabrication-drawings)). The fabricated (non-stick) parts are dimensioned 1:1 with their hole patterns and J/W callouts on the Plate Fabrication Schedule (Plates 1–10, [Appendix A](#appendix-a-fabrication-drawings)); each cut-list row names its plate.
@@ -492,7 +500,7 @@ Shop drawings for the restraint frame: joint details, the walkway cantilever arm
 |-------|------|------------------------|
 | Frame Sheet 4 | Frame joints | DETAIL A wall hanger, B bar→upright L-cleat, C weld-on lashing rings, D rear-panel bracket, E side-panel pipe-run L-bracket — each with its weld (W) and fastener callouts |
 | Frame Sheet 5 | Walkway cantilever arm (×2) | VIEW A side elevation with the two half-lap notches dimensioned, PLAN VIEW with the plate→post through-bolts, the END-PLATE + rear backing plate (2× M12 both above the arm, 5 mm fillet all round), and the half-lap M5 flat-head hold-down section |
-| Frame Sheet 6 | Frame weldment | Weld map: W1–W7 ticked on a schematic front elevation, with the weld schedule (size, extent, qty, SF) |
+| Frame Sheet 6 | Frame weldment | Weld map: W1–W9 ticked on a schematic front elevation, with the weld schedule (size, extent, qty, SF) |
 | Frame Sheet 7 | Frame members + welds | Member cut list and stock summary, datums A/B/C and functional tolerances, material + fabrication notes, DETAIL A corner joint (W1 fillet) and DETAIL B weld-on lashing ring (W4) |
 | Plate Schedule Sheet 1 | Plates 1–3 | 1:1 PLATE 1 floor foot, PLATE 2 wall-hanger exterior backing plate, PLATE 3 wall hanger (inside plate + welded L-cleat) — outline dims, hole Ø + centers, thickness, material, qty |
 | Plate Schedule Sheet 2 | Plates 4–6 | 1:1 PLATE 4 bar-end L-cleat (corridor, BC-C), PLATE 5 rear-panel tab, PLATE 6 side-panel L-bracket — L-section end + drilled-leg face for each |

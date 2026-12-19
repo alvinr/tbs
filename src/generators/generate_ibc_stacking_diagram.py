@@ -38,6 +38,10 @@ from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt
                          draw_pipe_path as _tbs_pipe_path,
                          draw_pipe_end as _tbs_pipe_end)
 from tbs_constants import IBC_BAR_ZS, PUMP_PIPE_OD, PUMP_PIPE_WALL, IBC_CAP_D, STRAP_ASSY_WLL_KG, BLUE_SUPPLY_L
+from tbs_constants import (IBC_FRONT_BAR_W, IBC_FRONT_RAIL_H, IBC_LASH_RING_YDS, FLOOR_PLATE_T, CONTAINER_CORRUGATION_DEPTH,
+                           EQPANEL_T as PLY_T)
+import ibc_frame_cutlist as cl              # frame weight + wall-hanger/cleat sizes (mirrors of the 3D tote_restraint)
+import ibc_frame_load as fl                 # tote tare
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL, C_WALL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
 
 # ── Palette ───────────────────────────────────────────────────────────────────
@@ -58,7 +62,13 @@ FRAME_PLATFORM_H  = 1060  # platform height (1010 + 50mm clearance plate)
 FRAME_PLATFORM_T  = FRAME_RHS  # platform beam depth = RHS size
 FRAME_LIP_H    = 40     # anti-rotation lip height above platform
 FRAME_LIP_T    = 5      # lip thickness (steel plate)
-FRAME_WEIGHT   = 123    # kg (restraint deep 4-leg box: 4 uprights + rings + 4 feet + front bars + hangers + exterior wall plates); see weight-distribution-report §3.3
+FRAME_WEIGHT   = int(cl.frame_weight_kg() + 0.5)   # kg — the restraint frame from its cut list (ibc_frame_cutlist), as the weight report
+HANGER_T, EXT_T, CLEAT_T = cl.HANGER_T, cl.EXT_PLATE_T, cl.CLEAT_T
+WH_BOLT_BELOW, WH_EDGE, WH_SEAT_END = cl.WH_BOLT_BELOW, cl.WH_EDGE, cl.WH_SEAT_END
+WH_PLATE_H     = cl.geometry()["wh_plate_h"]
+RING_R         = 15     # lash-ring marker radius (drawn)
+SHELL_T        = CONTAINER_CORRUGATION_DEPTH   # side-wall / floor / ceiling band, drawn
+SIDE_GAP       = min(BLUE_IBC_Y, C_WID - (IBC_FAR_Y + IBC_D))   # tote ↔ side-wall gap (each side)
 
 # D-ring lashing
 DRING_SIZE     = 25     # D-ring strap width (mm)
@@ -123,18 +133,18 @@ def sheet1():
                             (YD_HI - YD_LO), (30),
                             fc=C_FLOOR, ec=C_OUT, lw=1.5, hatch="///", zorder=2))
     # Near wall (left)
-    ax.add_patch(Rectangle(((-30), (0)),
-                            (30), (C_HGT),
+    ax.add_patch(Rectangle(((-SHELL_T), (0)),
+                            (SHELL_T), (C_HGT),
                             fc=C_WALL, ec=C_OUT, lw=1.5, hatch="///", zorder=2))
     # Far wall (right)
     ax.add_patch(Rectangle(((C_WID), (0)),
-                            (30), (C_HGT),
+                            (SHELL_T), (C_HGT),
                             fc=C_WALL, ec=C_OUT, lw=1.5, hatch="///", zorder=2))
 
     # Floor/ceiling/wall labels
     ax.text((C_WID / 2), (-45), "CONTAINER FLOOR",
             ha="center", va="top", fontsize=6, color=C_DIM, **FONT)
-    ax.text((C_WID / 2), (C_HGT + 45), "CONTAINER CEILING (Z=2388mm)",
+    ax.text((C_WID / 2), (C_HGT + 45), f"CONTAINER CEILING (Z={C_HGT}mm)",
             ha="center", va="bottom", fontsize=6, color=C_DIM, **FONT)
     ax.text((-50), (C_HGT * 0.45), "NEAR WALL",
             ha="center", va="center", fontsize=5.5, color=C_DIM, **FONT,
@@ -191,46 +201,59 @@ def sheet1():
     C_BOLT = "#3A3A42"
     corridor_uprights = [near_col_r, far_col_l - FRAME_RHS]
 
-    # Full-height corridor uprights (the deep-box FRONT pair, seen edge-on in section).
+    # Full-height corridor uprights (the deep-box FRONT pair, seen edge-on in section), standing on the foot plates,
+    # which sit on the floor-anchor sub-plate.
+    base_z = cp.FRAME_BASE_Z
     for uyd in corridor_uprights:
-        ax.add_patch(Rectangle(((uyd), (0)), (FRAME_RHS), (top_z),
+        ax.add_patch(Rectangle(((uyd), (base_z)), (FRAME_RHS), (top_z - base_z),
                                fc=C_FRAME, ec=C_OUT, lw=1.2, zorder=7, alpha=0.85))
 
-    # Top + bottom rings tie the near & far uprights (deep-box front ring pair, seen edge-on).
+    # Top + bottom rings tie the near & far uprights (deep-box front ring pair, seen edge-on). The FRONT bottom rail is
+    # the narrowed 20×35 bar; the back bottom rail (2in SHS) shows above it, behind.
     ring_y0 = near_col_r + FRAME_RHS
     ring_w  = (far_col_l - FRAME_RHS) - ring_y0
-    for rz in (0, top_z - FRAME_RHS):
-        ax.add_patch(Rectangle(((ring_y0), (rz)), (ring_w), (FRAME_RHS),
-                               fc=C_FRAME, ec=C_OUT, lw=1.2, zorder=7, alpha=0.8))
+    for rz, rh, al in ((top_z - FRAME_RHS, FRAME_RHS, 0.8), (base_z, FRAME_RHS, 0.3), (base_z, IBC_FRONT_RAIL_H, 0.8)):
+        ax.add_patch(Rectangle(((ring_y0), (rz)), (ring_w), (rh),
+                               fc=C_FRAME, ec=C_OUT, lw=1.2, zorder=7, alpha=al))
     leader(ax, ((ring_y0 + far_col_l - FRAME_RHS) / 2), (top_z - FRAME_RHS / 2),
            (far_col_l + 170), (top_z - 236),
            "TOP + BOTTOM RINGS\n2×2×0.120in SHS — tie the near +\nfar uprights (back pair too)",
            color=C_FRAME, fs=6, ha="right", va="bottom", arrow_style="-|>", font=FONT)
 
-    # Floor feet: each runs from its upright's tote-side face inboard (corridor-side tab carries the bolts).
+    # Floor-anchor sub-plate (corridor only, between the uprights' outer faces) + the floor feet on it: each foot runs
+    # from its upright's tote-side face inboard (the corridor-side tab carries the FA2 bolts).
+    ax.add_patch(Rectangle((near_col_r, 0), far_col_l - near_col_r, FLOOR_PLATE_T, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=8))
     for uyd in corridor_uprights:
         inner = uyd + IBC_FRAME_RHS / 2 < C_WID / 2
         f0 = uyd if inner else uyd + IBC_FRAME_RHS - IBC_FOOT_PLATE_D
         by = f0 + IBC_FOOT_PLATE_D - IBC_FOOT_BOLT_EDGE if inner else f0 + IBC_FOOT_BOLT_EDGE
-        ax.add_patch(Rectangle((f0, 0), IBC_FOOT_PLATE_D, IBC_FOOT_PLATE_T, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=8))
-        ax.plot([by, by], [IBC_FOOT_PLATE_T, -26], color=C_BOLT, lw=1.8, zorder=9)
+        ax.add_patch(Rectangle((f0, FLOOR_PLATE_T), IBC_FOOT_PLATE_D, IBC_FOOT_PLATE_T, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=8))
+        ax.plot([by, by], [base_z, 0], color=C_BOLT, lw=1.8, zorder=9)
 
     # Direct-stack junction line (totes bear cage-on-cage, no deck).
     for col_l, col_r in [(BLUE_IBC_Y, near_col_r), (IBC_FAR_Y, IBC_FAR_Y + IBC_D)]:
         ax.plot([(col_l), (col_r)], [(junction_z)] * 2, color=C_OUT, lw=2.2, zorder=8)
 
-    # Front retaining bars — TWO per tote face (4 levels) + wall hangers + D-ring holders.
+    # Front retaining bars — TWO per tote face (4 levels), 50 tall × 20 deep, in front of the totes: each butts the
+    # wall hanger's inside plate and the upright's outside face.  Wall hangers: the 205-tall inside plate (the L-cleat
+    # the bar sits in is welded to it) + the exterior backing plate outside the wall.  Lash rings: 4 per tier.
     for bz in IBC_BAR_ZS:
-        for y0, y1 in ((0, near_col_r + FRAME_RHS), (far_col_l - FRAME_RHS, C_WID)):
-            ax.add_patch(Rectangle(((y0), (bz)), (y1 - y0), (FRAME_RHS),
+        for y0, y1 in ((HANGER_T, near_col_r), (far_col_l, C_WID - HANGER_T)):
+            ax.add_patch(Rectangle(((y0), (bz)), (y1 - y0), (IBC_FRONT_BAR_W),
                                    fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="xx", zorder=9, alpha=0.6))
     for bz in IBC_BAR_ZS:   # wall hangers — one identical 2-bolt hanger per bar
+        pz0 = bz - WH_BOLT_BELOW - WH_EDGE
         for wyd, din in ((0, 1), (C_WID, -1)):
-            ax.add_patch(Rectangle(((min(wyd, wyd + din * 60)), (bz - 8)), (60),
-                                   (FRAME_RHS + 16), fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=10, alpha=0.9))
-    for ydh in (520, C_WID - 520):
+            ax.add_patch(Rectangle(((min(wyd, wyd + din * HANGER_T)), (pz0)), (HANGER_T),
+                                   (WH_PLATE_H), fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=10, alpha=0.9))      # inside plate
+            ax.add_patch(Rectangle(((min(wyd, wyd + din * WH_SEAT_END)), (bz - CLEAT_T)), (WH_SEAT_END),
+                                   (CLEAT_T), fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=10, alpha=0.9))         # L-cleat seat
+            wo = wyd - din * SHELL_T
+            ax.add_patch(Rectangle(((min(wo, wo - din * EXT_T)), (pz0)), (EXT_T),
+                                   (WH_PLATE_H), fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=10, alpha=0.9))      # exterior backing plate
+    for ydh in IBC_LASH_RING_YDS:
         for bz in IBC_BAR_ZS[::2]:
-            ax.add_patch(Circle(((ydh), (bz + FRAME_RHS / 2)), (15),
+            ax.add_patch(Circle(((ydh), (bz + IBC_FRONT_BAR_W / 2)), (RING_R),
                                 fc="none", ec=C_STEEL, lw=2.0, zorder=11))
 
     # Corridor label + restraint callouts (lighter).
@@ -239,7 +262,7 @@ def sheet1():
             ha="center", va="center", fontsize=6.5, color=C_CL, fontweight="bold", **FONT, zorder=15)
     leader(ax, (near_col_r + FRAME_RHS / 2), (top_z * 0.72),
            (near_col_r - 90), (top_z * 0.72 + 90),
-           "DEEP-BOX FRONT UPRIGHTS\n2×2×0.120in SHS (x2, full height)\non flange feet (back pair 450mm behind)",
+           f"DEEP-BOX FRONT UPRIGHTS\n2×2×0.120in SHS (x2, full height)\non flange feet (back pair {fmt_mm(cp.DEPTH)} behind)",
            color=C_FRAME, fs=6, ha="left", va="bottom", arrow_style="-|>", font=FONT)
     leader(ax, (near_col_r - 60), (IBC_BAR_ZS[2] + FRAME_RHS),
            (near_col_r - 90), (1580),
@@ -289,8 +312,8 @@ def sheet1():
     notes = [
         "CROSS-SECTION NOTES:",
         "1. Section through IBC stack, looking +X toward sealed end (near/pinhole wall at right, far wall at left).",
-        f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: 65kg tare, {IBC_W}x{IBC_D}x{IBC_H_1000}mm. Brown/Waste bottom, Blue on top (clean supply, {BLUE_SUPPLY_L} L total).",
-        f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, 450mm apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{fmt_num(IBC_FOOT_PLATE_D)}x{IBC_FOOT_PLATE_T} floor feet "
+        f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: {fl.TOTE_TARE}kg tare, {IBC_W}x{IBC_D}x{IBC_H_1000}mm. Brown/Waste bottom, Blue on top (clean supply, {BLUE_SUPPLY_L} L total).",
+        f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, {fmt_mm(cp.DEPTH)} apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{fmt_num(IBC_FOOT_PLATE_D)}x{IBC_FOOT_PLATE_T} floor feet "
         f"({IBC_FOOT_BOLT_N}x M12 each, in the corridor-side tab — nothing under a pallet). The totes DIRECT-STACK (no deck) so no platform/wall-seat brackets are needed. ~{FRAME_WEIGHT}kg.",
         f"4. {IBC_GAP}mm plumbing corridor between columns for internal pipe routing.",
         f"5. Front retaining bars (8x, 2/tote face, Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]}) at the IBC front stop the totes sliding out; wall ends drop into the wall-hanger L-cleats.",
@@ -330,7 +353,7 @@ def sheet2():
 
     bar_zs   = IBC_BAR_ZS          # 8 front retaining bars (2/tote face)
     tier_low = IBC_BAR_ZS[::2]                     # lower bar of each tier = the lash-ring bar
-    ring_yds = (520, 940, 1422, 1842)           # 4 D-ring lash points per tier (2 per column)
+    ring_yds = IBC_LASH_RING_YDS                # 4 lash rings per tier (2 per bar / column)
     cols = ((BLUE_IBC_Y, BLUE_IBC_Y + IBC_D, "NEAR COLUMN\n(Blue top / Brown bottom)"),
             (IBC_FAR_Y, IBC_FAR_Y + IBC_D, "FAR COLUMN\n(Blue top / Waste bottom)"))
 
@@ -348,7 +371,7 @@ def sheet2():
     # 8 front retaining bars across each column
     for bz in bar_zs:
         for (y0, y1, _) in cols:
-            ax.add_patch(Rectangle((y0, bz), y1 - y0, 50, fc=C_STEEL, ec=C_OUT, lw=1.0,
+            ax.add_patch(Rectangle((y0, bz), y1 - y0, IBC_FRONT_BAR_W, fc=C_STEEL, ec=C_OUT, lw=1.0,
                                    hatch="xx", alpha=0.75, zorder=4))
     leader(ax, cols[1][1], 950 + 25, 2470, 1250,
            f"8 front retaining bars\n(2/tote face, Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]})\nconstruction → Frame Sheet 4",
@@ -359,30 +382,30 @@ def sheet2():
         cr = [yd for yd in ring_yds if y0 <= yd <= y1]
         for bz in tier_low:
             for yd in cr:
-                ax.add_patch(Circle((yd, bz + 25), 22, fc="none", ec=C_STRAP, lw=3.2, zorder=8))
+                ax.add_patch(Circle((yd, bz + IBC_FRONT_BAR_W / 2), 22, fc="none", ec=C_STRAP, lw=3.2, zorder=8))
         # 2 straps per stack: each loops over the tote top down to a lash ring on each side
         top_z = 2360
         for bz in tier_low:
-            ax.plot([cr[0], cr[0], cr[1], cr[1]], [bz + 25, top_z, top_z, bz + 25],
+            ax.plot([cr[0], cr[0], cr[1], cr[1]], [bz + IBC_FRONT_BAR_W / 2, top_z, top_z, bz + IBC_FRONT_BAR_W / 2],
                     color=C_STRAP, lw=2.6, zorder=7)
     leader(ax, cols[1][1] - 106, 2360, 2470, 2250,
            f"2× 2\" ratchet strap / stack\nover the top → lash rings\n({STRAP_ASSY_WLL_KG:,} kg WLL each)",
            color=C_STRAP, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
-    leader(ax, ring_yds[0], 525, ring_yds[0] + 60, 300,
-           "8 weld-on lash\nrings (4/tier, on\nthe lower bar)", color=C_STRAP, fs=6.5, ha="left",
+    leader(ax, ring_yds[0], IBC_BAR_ZS[0] + IBC_FRONT_BAR_W / 2, ring_yds[0] + 60, 300,
+           f"{cl.N_LASH_RINGS} weld-on lash\nrings (4/tier, on\nthe lower bar)", color=C_STRAP, fs=6.5, ha="left",
            arrow_style="-|>", font=FONT)
 
     # side walls + sealed-end trap note (the other 3 directions)
-    for wx in (-40, 2372):
-        ax.add_patch(Rectangle((wx, 0), 40, 2360, fc=C_STEEL, ec=C_OUT, lw=1, hatch="///", alpha=0.5, zorder=1))
-    ax.text(-50, 1180, "SIDE WALL\n(30mm gap —\nlateral\ntrap)", ha="right", fontsize=6, color=C_DIM, **FONT)
+    for wx in (-SHELL_T, C_WID):
+        ax.add_patch(Rectangle((wx, 0), SHELL_T, C_HGT, fc=C_STEEL, ec=C_OUT, lw=1, hatch="///", alpha=0.5, zorder=1))
+    ax.text(-50, 1180, f"SIDE WALL\n({fmt_mm(SIDE_GAP)} gap —\nlateral\ntrap)", ha="right", fontsize=6, color=C_DIM, **FONT)
 
     draw_notes(ax, [
         "SECURING NOTES:",
         "1. Fastening + weld CONSTRUCTION details (cleat, wall hanger, lash-ring weld, brackets) → see IBC SUPPORT FRAME fabrication set, Sheets 4 + 7.",
-        "2. The 8 weld-on lash rings sit on the lower retaining bar of each tier (4 per tier).",
+        f"2. The {cl.N_LASH_RINGS} weld-on lash rings sit on the lower retaining bar of each tier (2 per bar, 4 per tier).",
         "3. Two 2\" ratchet straps per stack pass over the tote top and ratchet down to the lash rings; re-check tension after 50 km. Friction mats sit under each tote.",
-        "4. The totes are otherwise trapped by the side walls (30mm gap) + the sealed end wall.",
+        f"4. The totes are otherwise trapped by the side walls ({fmt_mm(SIDE_GAP)} gap each side) + the sealed end wall.",
     ], -240, -150, spacing=66, fs=7, font=FONT, width=3000, wrap=120)
 
     title_block(ax, "SHEET 2 OF 5",
@@ -567,7 +590,7 @@ def sheet3():
     notes = [
         "EXTERNAL BULKHEAD PORT NOTES:",
         f"1. 3x 2\" PP bulkheads (Banjo TF200) clamp through the recess box's back plate, ~{fmt_mm(round(C_LEN - cp.XPORT_BACK_X + t))} inside the wall's interior face.",
-        "2. Recess box: 3mm mild steel, welded into a cut opening in the end wall, flange lapping the skin; paint to match. No cover.",
+        f"2. Recess box: {fmt_mm(XPORT_BOX_T)} mild steel, welded into a cut opening in the end wall, flange lapping the skin; paint to match. No cover.",
         "3. 2\" PP camlock male adapters + tethered dust caps sit INSIDE the box — nothing projects past the wall skin (ISO envelope).",
         f"4. Ports on the X-port lane at a {XPORT_PITCH}mm pitch: set each cap's cam levers VERTICAL so they open clear of the next cap.",
         "5. X1 fill tees to BOTH Blue totes through their TOP CAPS (BV-16 / BV-17). "
@@ -735,7 +758,7 @@ def sheet4():
             "NEAR WALL (PINHOLE, Yd=0)", ha="center", va="top",
             fontsize=6, color=C_DIM, **FONT)
     ax.text(((X_LO + C_LEN) / 2), (C_WID + WALL_T + 10),
-            "FAR WALL (Yd=2362)", ha="center", va="bottom",
+            f"FAR WALL (Yd={C_WID})", ha="center", va="bottom",
             fontsize=6, color=C_DIM, **FONT)
     ax.text((C_LEN + WALL_T + 10), (C_WID * 0.3),
             f"SEALED END WALL (X={C_LEN}mm)", ha="left", va="center",
@@ -796,17 +819,17 @@ def sheet4():
                                     fc=C_FRAME, ec=C_OUT, lw=1.3, zorder=7, alpha=0.9))
     leader(ax, (box_front_x + FRAME_RHS / 2), (far_col_l - FRAME_RHS),
            (box_front_x - 60), (far_col_l + 300),
-           f"DEEP 4-LEG BOX FRAME\n50x50x3 RHS — 4 uprights +\ntop/bottom rings (front X{box_front_x}\n+ back X{box_back_x}, {cp.DEPTH}mm deep)",
+           f"DEEP 4-LEG BOX FRAME\n2×2×0.120in SHS — 4 uprights +\ntop/bottom rings (front X{box_front_x}\n+ back X{box_back_x}, {cp.DEPTH}mm deep)",
            color=C_FRAME, fs=5.5, ha="right", va="bottom", arrow_style="-|>", font=FONT)
 
     # ── D-ring lashing points (on the FRONT retaining bars, at the box front) ──
     dring_color = "#D0A030"
-    for dyd in [520, near_col_r - 40, far_col_l + 40, C_WID - 520]:
-        ax.add_patch(Circle(((box_front_x + FRAME_RHS / 2), (dyd)),
+    for dyd in IBC_LASH_RING_YDS:
+        ax.add_patch(Circle(((box_front_x), (dyd)),
                              (10), fc=dring_color, ec=C_OUT,
                              lw=0.8, zorder=11))
-    ax.text((box_front_x - 10), (520 - 25),
-            "LASH RING (TYP. 8x)", ha="right", va="top",
+    ax.text((box_front_x - 10), (IBC_LASH_RING_YDS[0] - 25),
+            f"LASH RING (TYP. {cl.N_LASH_RINGS}x)", ha="right", va="top",
             fontsize=5, color=dring_color, fontweight="bold", **FONT, zorder=15)
 
     # ── Plumbing corridor shading ────────────────────────────────────────────
@@ -869,7 +892,7 @@ def sheet4():
     leader(ax, (ep_face_x - BB_OD / 2), (ep_yd_near),
            (ep_face_x - 34), (ep_yd_near - 246),
            "CORRIDOR PLUMBING PANEL\n"
-           "Backing Board (18mm exterior ply)\n"
+           f"Backing Board ({PLY_T}mm exterior ply)\n"
            "P-01/P-02/P-03/P-05 pumps (Shurflo 2088)\n"
            "ACC-01 accumulator (125 PSI)\n"
            "(filters, P-04, SV-02, DV-02 → Pinhole Wall panel)",
@@ -977,7 +1000,7 @@ def sheet4():
         "(BV-14 IBC-3 draw, BV-15 IBC-4 draw).",
         f"6. Runs cross under the upper pallet to the {CORRIDOR_W}mm corridor; "
         "the bottom tier's runs are fitted before its Blue tote stacks on.",
-        f"7. Corridor plumbing panel (18mm exterior ply) at X={EQPANEL_X}: pumps "
+        f"7. Corridor plumbing panel ({PLY_T}mm exterior ply) at X={EQPANEL_X}: pumps "
         "P-01/P-02/P-03/P-05 + ACC-01 (filters + P-04 on the Pinhole Wall panel).",
         f"8. Deep 4-leg box frame: 4 uprights (front X{int(cp.FRONT_X)} + back X{int(cp.BACK_X)}) "
         f"+ top/bottom rings + 4 flange feet. ~{FRAME_WEIGHT}kg.",
@@ -1044,12 +1067,12 @@ def sheet5():
                             (YD_HI - YD_LO), (30),
                             fc=C_FLOOR, ec=C_OUT, lw=1.5, hatch="///", zorder=2))
     # Near wall (left)
-    ax.add_patch(Rectangle(((-30), (0)),
-                            (30), (C_HGT),
+    ax.add_patch(Rectangle(((-SHELL_T), (0)),
+                            (SHELL_T), (C_HGT),
                             fc=C_WALL, ec=C_OUT, lw=1.5, hatch="///", zorder=2))
     # Far wall (right)
     ax.add_patch(Rectangle(((C_WID), (0)),
-                            (30), (C_HGT),
+                            (SHELL_T), (C_HGT),
                             fc=C_WALL, ec=C_OUT, lw=1.5, hatch="///", zorder=2))
 
     # Interior face lines
@@ -1068,7 +1091,7 @@ def sheet5():
     ax.text((-60), (C_HGT / 2), "NEAR WALL (Yd=0)",
             ha="center", va="center", fontsize=5.5, color=C_DIM, **FONT,
             rotation=90)
-    ax.text((C_WID + 60), (C_HGT / 2), "FAR WALL (Yd=2362)",
+    ax.text((C_WID + 60), (C_HGT / 2), f"FAR WALL (Yd={C_WID})",
             ha="center", va="center", fontsize=5.5, color=C_DIM, **FONT,
             rotation=90)
 

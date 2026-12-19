@@ -1610,6 +1610,35 @@ IBC_FRONT_RAIL_H   = 35    # FRONT bottom Yd-rail height (mm, < the full RHS 50.
                            # plates but trimmed so its top (12+35=47) clears the lowest corridor pipe (blue at Z50)
 IBC_FRONT_RAIL_W   = 20    # FRONT bottom Yd-rail WIDTH in X (mm, < the full RHS 50.8) — narrowed + flush with the
                            # front uprights' +X face so it runs BETWEEN the front foot's two bolts (heads clear)
+# Weld-on lashing-ring Yd stations (the lower front bar of each tier: 2 per bar, 4 per tier, 8 in all) — mirror of
+# generate_corridor_water_panel.tote_restraint(), policed by ibc_frame_cutlist.check_against_model(). Clear of the
+# corridor-end L-cleats (near leg Yd956–1046, far Yd1316–1406); symmetric about the container CL.
+IBC_LASH_RING_YD_OUT = 520     # outer ring, from each side wall (mm)
+IBC_LASH_RING_YD_IN  = 900     # inner ring, from each side wall (mm)
+IBC_LASH_RING_YDS    = (IBC_LASH_RING_YD_OUT, IBC_LASH_RING_YD_IN, C_WID - IBC_LASH_RING_YD_IN, C_WID - IBC_LASH_RING_YD_OUT)
+# Walkway-arm CJ end-plate + rear backing plate — mirror of generate_walkway_model.ibc_cantilever_arms() (ep_t, ep_w,
+# ep_bz = arm top − drop), policed by ibc_frame_cutlist.check_against_model().
+IBC_CJ_PLATE_T    = 8      # end-plate + rear backing-plate thickness (X, mm)
+IBC_CJ_PLATE_W    = 65     # plate width (Yd, mm) — the 2in arm + weld toe each side
+IBC_CJ_PLATE_DROP = 78     # end-plate bottom below the arm top RWK_ARM_TOP (mm)
+# Bolt lengths (parts.py: bolt-m12x70 WH wall, bolt-m12x65-ss BC-C/BC-W cleat, bolt-m12x100 CJ)
+IBC_WH_BOLT_L = 70
+IBC_BC_BOLT_L = 65
+IBC_CJ_BOLT_L = 100
+# M12 hardware envelopes for the fastener stacks drawn in section (McMaster drawings in eng-specs/: 92800A481 +
+# 91280A732 hex heads, 93475A290 + 91166A290 flat washers (2.3–2.7 thick), 91202A246 split washer, 90591A181 nut,
+# 94645A230 zinc nyloc; the 18-8 nyloc 93625A400 is sized from its parts.py spec until its drawing is on file).
+M12_D                       = 12
+M12_HEAD_AF, M12_HEAD_H     = 19, 7.5
+M12_WASHER_OD, M12_WASHER_T = 24, 2.5
+M12_SPLIT_OD, M12_SPLIT_T   = 21.1, 2.5
+M12_NUT_AF, M12_NUT_H       = 19, 10
+M12_NYLOC_SS_AF, M12_NYLOC_SS_H = 18, 15
+M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H = 19, 12
+# Fillet-weld legs (mm) per weld mark — the frame weld schedule (ibc-stacking-report §3.5; frame Sheet 6). W8 = the walkway-arm
+# CJ end-plate ↔ arm weld, W9 = the narrowed front bottom rail (20×35 bar) ↔ front upright (sized as the W1 ring welds).
+IBC_WELD_LEG = {"W1": 5, "W2": 6, "W3": 4, "W4": 6, "W5": 4, "W6": 4, "W7": 4, "W8": 5}
+IBC_WELD_LEG["W9"] = IBC_WELD_LEG["W1"]
 # Film-plane CORNER SEAT — welded wall seat bracket that props each film-plane
 # platform-beam OUTER end at the side wall (renamed from IBC_WBKT_* 2026-08-15:
 # the name misread as the IBC wall hanger, but this is the film-plane corner seat;

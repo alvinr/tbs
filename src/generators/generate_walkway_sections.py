@@ -54,7 +54,7 @@ OD = 21.0
 PIPE_WALL = 2.5   # OD21 HDPE wall for draw_pipe_path (parallel-sided pipe + elbow fittings)
 CORR_X_LO, CORR_X_HI = 4580, 5480   # E-E corridor-elevation X window (pump column + end-wall ports)
 
-# Right-walkway support (long beams run in Yd → cut as boxes at these X, Z80-115).
+# Right-walkway support (long beams run in Yd → cut as boxes at these X, Z RWK_BEARER_Z0–RWK_ARM_TOP).
 BEAM_XS = list(RWK_BEARER_XS)                # (4329, 4523.2) — the 2×1×0.120in inner + outer long beams
 BEAM_W  = RWK_BEARER_W                        # 50.8 (2×1×0.120in RHS width)
 BEAM_Z_BOT = RWK_BEARER_Z0                    # 89.6 soffit (2×1 tube spans Z89.6–DECK_ZB=115, 25.4 deep)
@@ -744,9 +744,9 @@ def sheet5():
     # far cantilever arm + long bearers + deck
     _rect(ax, ARM_X0, ARM_ZB, ARM_X1 - ARM_X0, ARM_ZT - ARM_ZB, C_STEEL, lw=1.0, z0=6)
     for bx in BEAM_XS:
-        _rect(ax, bx, 80, BEAM_W, DECK_ZB - 80, C_STEEL, ec="#3A3A40", lw=1.0, z0=6, hatch="\\\\\\\\")
+        _rect(ax, bx, BEAM_Z_BOT, BEAM_W, DECK_ZB - BEAM_Z_BOT, C_STEEL, ec="#3A3A40", lw=1.0, z0=6, hatch="\\\\\\\\")
     _rect(ax, WALKWAY_RIGHT_X, DECK_ZB, WALKWAY_RIGHT_W, WALKWAY_GRATE_T, C_GRATE, lw=1.0, z0=7)
-    leader(ax, 4500, ARM_ZB, 4358, 60, "walkway support: far cantilever arm (Z70–115)\n+ long bearers (Z80–115, hatched)", color="#3A3A40", fs=5.2, ha="left", va="top", arrow_style="-|>", font=FONT)
+    leader(ax, 4500, ARM_ZB, 4358, 60, f"walkway support: far cantilever arm (Z{fmt_num(ARM_ZB)}–{fmt_num(ARM_ZT)})\n+ long bearers (Z{fmt_num(BEAM_Z_BOT)}–{fmt_num(DECK_ZB)}, hatched)", color="#3A3A40", fs=5.2, ha="left", va="top", arrow_style="-|>", font=FONT)
     leader(ax, WALKWAY_RIGHT_X + 90, WALKWAY_H, 4358, 175, f"right walkway grate deck (Z{WALKWAY_H - WALKWAY_GRATE_T}–{WALKWAY_H})", color=C_OUT, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
     # far upright + far foot (also under tray) + M12 + bottom rail + retaining bar
     _frame_base(ax, X_HI, Z_HI - Z_LO)

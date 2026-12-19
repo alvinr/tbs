@@ -23,7 +23,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle, Circle
 
-from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T
+from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, SP2_CLEAR_D, SP2_SCREW_HEAD_D
+from tbs_constants import (M12_D, M12_HEAD_AF, M12_HEAD_H, M12_WASHER_OD, M12_WASHER_T, M12_NYLOC_SS_AF, M12_NYLOC_SS_H,
+                           IBC_BC_BOLT_L)
 from tbs_constants import (IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD,
                            IBC_FOOT_BOLT_N, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FRONT_BAR_W,
                            IBC_FRONT_FOOT_DX, DIAGRAM_DPI, FONT, BG, DIAGRAMS_DIR,
@@ -79,6 +81,8 @@ TAB_HOLE_TOP          = 25        # hole center down from the tab top
 # Side-panel L-bracket (1×1×3/16 angle, bracket-angle-stock; SP1: 1× ¼-20 flat-head into a captive tee-nut).
 PRUN_LEG, PRUN_T, PRUN_LEN = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.SIDE_BRK_H
 PRUN_HOLE_D                = 7    # Ø7 clearance for ¼-20
+SP2_HOLE_END = PRUN_LEN / 4                  # SP2 screw holes (screw leg): quarter points along the length …
+SP2_HOLE_Y   = (PRUN_T + PRUN_LEG) / 2        # … on the leg flat's CL, measured from the heel
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -97,6 +101,32 @@ def _hole(ax, cx, cy, d, *, cl=14):
     ax.add_patch(Circle((cx, cy), r, fc=C_HOLE, ec=C_OUT, lw=1.3, zorder=8))
     ax.plot([cx - cl, cx + cl], [cy, cy], color=C_CL, lw=0.5, zorder=7)
     ax.plot([cx, cx], [cy - cl, cy + cl], color=C_CL, lw=0.5, zorder=7)
+
+
+C_BOLT, C_SHANK = "#3A3A42", "#D8D8DC"
+SS_WASHER = (M12_WASHER_OD, M12_WASHER_T)
+
+
+def fastener(ax, x, y, L, grip, *, k=1.0, sgn=1, head=(M12_HEAD_AF, M12_HEAD_H), w_head=(SS_WASHER,),
+             w_nut=(SS_WASHER,), nut=(M12_NYLOC_SS_AF, M12_NYLOC_SS_H), d=M12_D, zo=9):
+    """An M12 bolt in SECTION along ±x (sgn) at k× scale: the hex head bearing at x, its washer(s), `grip` mm of clamped
+    material (drawn by the caller), the nut-side washer(s) and the nut; the shank runs L from under the head (bolts are
+    not sectioned, so it is drawn over the washers). Sizes are (across-flats, thickness). Returns the shank-end x."""
+    def seg(a, b, h, z, **kw):
+        a, b = x + sgn * a * k, x + sgn * b * k
+        ax.add_patch(Rectangle((min(a, b), y - h * k / 2), abs(b - a), h * k, ec=C_OUT, zorder=z, **kw))
+    s = 0.0
+    for od, t in w_head:
+        seg(s, s + t, od, zo, fc=C_STEEL, lw=0.6)
+        s += t
+    s += grip
+    for od, t in w_nut:
+        seg(s, s + t, od, zo, fc=C_STEEL, lw=0.6)
+        s += t
+    seg(0, L, d, zo + 0.5, fc=C_SHANK, lw=0.6)
+    seg(-head[1], 0, head[0], zo + 1, fc=C_BOLT, lw=0.8)
+    seg(s, s + nut[1], nut[0], zo + 1, fc=C_BOLT, lw=0.8)
+    return x + sgn * L * k
 
 
 def _specbox(ax, x, y, lines):
@@ -125,7 +155,7 @@ def sheet1():
 
     # ── PLATE 1 — IBC FLOOR FOOT (upright at the tote-side edge, 2× Ø14 in the corridor-side tab) ──
     FD = IBC_FOOT_PLATE_D
-    _panel(ax, 20, 40, 420, 340, "PLATE 1 — IBC FLOOR FOOT", "A36 · 12 mm · ×4 (2 back + 2 front-offset)")
+    _panel(ax, 20, 40, 420, 340, "PLATE 1 — IBC FLOOR FOOT", f"A36 · {FOOT_T} mm · ×{_QTY['Foot plate']} (2 back + 2 front-offset)")
     cx, cy = 175, 205
     fdx = IBC_FRONT_FOOT_DX
     y0, y1 = cy - FD/2, cy + FD/2
@@ -188,15 +218,15 @@ def sheet1():
     hsx, hsy = spx + HANGER_L_BOLT, spy + CLEAT_T + CLEAT_BOLT_Z
     _hole(ax, hsx, hsy, HOLE_CLR, cl=10)
     ax.text(spx + HANGER_L_LEN/2, spy + CLEAT_UP + 14, "L-CLEAT UPSTAND FACE", fontsize=6.5, ha="center", fontweight="bold", **FONT, zorder=6)
-    ax.text(spx + HANGER_L_LEN/2, spy - 40, f"1× {fmt_dia(HOLE_CLR)} (BC-W) — HORIZONTAL M12×65", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
+    ax.text(spx + HANGER_L_LEN/2, spy - 40, f"1× {fmt_dia(HOLE_CLR)} (BC-W) — HORIZONTAL M12×{IBC_BC_BOLT_L}", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     ax.text(spx + HANGER_L_LEN/2, spy - 52, "L-cleat cut + drilled per PLATE 7 (Sheet 3)", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     ax.text(spx + HANGER_L_LEN/2, spy - 70, "L plate end fillet-welded\nto the inside plate (W5)", fontsize=5, ha="center", va="top", color=C_CL, **FONT, zorder=6)
 
     _scale_bar(ax, 60, -70)
     draw_notes(ax, [
         "NOTES:",
-        "• All holes Ø14 = M12 clearance (Plates 1–3). Deburr both faces. A36 mild-steel plate.",
-        "• Datums: hole centers ±1 mm, foot bolt pitch ±0.5 mm (§3.7). Backing (2) + inside plate (3) share the 60mm stock; their WH holes align through the wall.",
+        f"1. All holes {fmt_dia(HOLE_CLR)} = M12 clearance (Plates 1–3). Deburr both faces. A36 mild-steel plate.",
+        f"2. Datums: hole centers ±1 mm, foot bolt pitch ±0.5 mm (§3.7). Backing (2) + inside plate (3) share the {fmt_mm(BACK_W)} stock; their WH holes align through the wall.",
     ], 470, 0, spacing=16, fs=6.2, font=FONT, width=860, wrap=140)
 
     title_block(ax, f"PLATE SHEET 1 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",
@@ -219,7 +249,7 @@ def sheet2():
             fontweight="bold", ha="center", **FONT)
 
     # ── PLATE 4 — BAR-END L-CLEAT (angle; the bar DROPS INTO the corner, 1× horizontal M12 through the tall web) ──
-    _panel(ax, 20, 40, 420, 340, "PLATE 4 — BAR-END L-CLEAT", f"A36 8mm L-angle · {CLEAT_LEG} long · bar drops in · 1× M12 horizontal · ×{_QTY['Bar-end L-cleat — corridor (BC-C)']}")
+    _panel(ax, 20, 40, 420, 340, "PLATE 4 — BAR-END L-CLEAT", f"A36 {CLEAT_T}mm L-angle · {CLEAT_LEG} long · bar drops in · 1× M12 horizontal · ×{_QTY['Bar-end L-cleat — corridor (BC-C)']}")
     barW, barH = CLEAT_W, IBC_FRONT_BAR_W                                                              # bar 20 (X) × 50 (Z)
     # END SECTION (looking along the bar): the L corner + the 50×20 bar dropped in + the horizontal bolt
     cx, cy = 120, 120
@@ -227,22 +257,23 @@ def sheet2():
     ax.add_patch(Rectangle((cx, cy), CLEAT_T + barW, CLEAT_T, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=6))  # horizontal leg (bar sits on)
     ax.add_patch(Rectangle((cx + CLEAT_T, cy + CLEAT_T), barW, barH, fc=C_FRAME, ec=C_OUT, lw=1.0, alpha=0.35, zorder=5))  # bar, dropped in (ghost)
     leader(ax, cx + CLEAT_T + barW / 2, cy + CLEAT_T + barH / 8, cx + CLEAT_T + barW + CLEAT_T + 8, cy,
-           "bar 50×20 drops in", fs=4.6, font=FONT, ha="left", color=C_DIM)
+           f"bar {IBC_FRONT_BAR_W}×{IBC_FRONT_BAR_D} drops in", fs=4.6, font=FONT, ha="left", color=C_DIM)
     ax.add_patch(Rectangle((cx + CLEAT_T + barW, cy + CLEAT_T), CLEAT_T, barH, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=6))  # BACKING PLATE on the bar's far web (nut spreader)
     ax.text(cx + CLEAT_T + barW + CLEAT_T + 4, cy + CLEAT_T + barH - 4, "backing plate", fontsize=4.2, ha="left", va="center", color=C_DIM, **FONT, zorder=7)
     bz_ = cy + CLEAT_T + CLEAT_BOLT_Z                                                                  # bolt at the bar mid-height
-    ax.add_patch(Rectangle((cx - 10, bz_ - 8), 10, 16, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=8))         # hex head (front)
-    ax.add_patch(Rectangle((cx, bz_ - 4), CLEAT_T + barW + CLEAT_T + 5, 8, fc="#D8D8DC", ec=C_OUT, lw=0.8, zorder=8))  # shank through the leg + bar + backing plate (protrudes only through the nut)
-    ax.add_patch(Rectangle((cx + CLEAT_T + barW + CLEAT_T, bz_ - 7), 5, 14, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=8))  # nut — FLUSH on the backing-plate surface
+    fastener(ax, cx - M12_WASHER_T, bz_, IBC_BC_BOLT_L, CLEAT_T + barW + CLEAT_T)                      # M12×65 18-8: washer each end + 18-8 nyloc on the backing plate
     draw_dim_v(ax, cx - 24, cy, cy + CLEAT_UP, fmt_mm(CLEAT_UP), fs=5.5, font=FONT)                  # vertical-leg height
     draw_dim_h(ax, cx, cx + CLEAT_T + barW, cy - 16, fmt_mm(CLEAT_T + barW), fs=5.5, font=FONT, above=True)   # horizontal-leg reach
     ax.text(cx - 6, cy + CLEAT_UP + 26, "END SECTION — bar drops into the L;\nvertical leg welds to the upright (W3)", fontsize=4.8, ha="left", color=C_DIM, **FONT, zorder=7)
-    ax.text(cx + CLEAT_T + barW + 16, bz_, "1× M12×65 (BC-C)\nhorizontal", fontsize=4.8, ha="left", va="center", color=C_DIM, **FONT, zorder=8)
+    leader(ax, cx - M12_WASHER_T - M12_HEAD_H, bz_ + M12_HEAD_AF / 2, cx - 36, cy + CLEAT_UP + 22,
+           f"1× M12×{IBC_BC_BOLT_L} 18-8\n(BC-C): 18-8\nwasher each end\n+ 18-8 nyloc", fs=4.6, font=FONT, ha="right", va="top", color=C_DIM)
     # FACE view of the vertical (drilled) leg — 90 long × 58 tall, 1 hole at the bar mid-height
     fx, fy = 290, 120
     ax.add_patch(Rectangle((fx, fy), CLEAT_LEG, CLEAT_UP, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
-    hxc, hyc = fx + CLEAT_LEG/2, fy + CLEAT_T + CLEAT_BOLT_Z                                            # hole at mid-length, bar mid-height
+    hxc, hyc = fx + cl.CLEAT_BOLT_C, fy + CLEAT_T + CLEAT_BOLT_Z                                        # hole CLEAT_BOLT_C from the upright end, bar mid-height
     _hole(ax, hxc, hyc, HOLE_CLR, cl=10)
+    draw_dim_h(ax, fx, hxc, fy + CLEAT_T, fmt_mm(cl.CLEAT_BOLT_C), fs=5.5, font=FONT, lbl_bg=True)       # hole from the upright (welded) end
+    ax.text(fx + 3, fy + CLEAT_UP - 3, "upright\nend", fontsize=4.2, ha="left", va="top", color=C_DIM, **FONT, zorder=6)
     draw_dim_h(ax, fx, fx + CLEAT_LEG, fy + CLEAT_UP + 16, fmt_mm(CLEAT_LEG), fs=6, font=FONT)
     draw_dim_v(ax, fx + CLEAT_LEG + 18, fy, fy + CLEAT_UP, fmt_mm(CLEAT_UP), fs=6, font=FONT)
     draw_dim_v(ax, fx - 16, fy + CLEAT_T, hyc, fmt_mm(CLEAT_BOLT_Z), fs=5.5, font=FONT)             # hole up from the bar seat (→ 18mm edge in the 50 web)
@@ -254,16 +285,17 @@ def sheet2():
     ax.text(px0 + CLEAT_LEG + 12, pyb + barW/2, "upright", fontsize=4.2, ha="center", va="center", color=C_DIM, rotation=90, **FONT, zorder=7)
     ax.add_patch(Rectangle((px0, pyb + CLEAT_T), CLEAT_LEG, barW, fc=C_FRAME, ec=C_OUT, alpha=0.35, lw=1.0, zorder=5))   # bar on the horizontal leg (90 Yd × 20 X)
     ax.add_patch(Rectangle((px0, pyb), CLEAT_LEG, CLEAT_T, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=6))                      # vertical leg (front strip — the L side)
-    ax.add_patch(Rectangle((px0 + 18, pyb + CLEAT_T + barW), CLEAT_LEG - 36, CLEAT_T, fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=6))  # BACKING PLATE on the bar's far web (nut side)
+    ax.add_patch(Rectangle((px0 + CLEAT_LEG - cl.CLEAT_BOLT_C - cl.SPREADER[0] / 2, pyb + CLEAT_T + barW), cl.SPREADER[0], CLEAT_T,
+                           fc=C_STEEL, ec=C_OUT, lw=1.1, zorder=6))                                                  # BACKING PLATE on the bar's far web (nut side), centered on the bolt
     ax.text(px0 - 2, pyb + CLEAT_T, "L side", fontsize=4.0, ha="right", va="center", color=C_DIM, **FONT, zorder=7)
     ax.text(px0 - 2, pyb + CLEAT_T + barW + CLEAT_T, "backing plate", fontsize=4.0, ha="right", va="center", color=C_DIM, **FONT, zorder=7)
-    bxp = px0 + CLEAT_LEG * 0.5
+    bxp = px0 + CLEAT_LEG - cl.CLEAT_BOLT_C                                                         # bolt CLEAT_BOLT_C from the upright end
     ax.add_patch(Rectangle((bxp - 4, pyb - 6), 8, CLEAT_T + barW + CLEAT_T + 12, fc="#D8D8DC", ec=C_OUT, lw=0.7, zorder=8))  # horizontal bolt (along X → vertical here): leg → bar → backing plate
     ax.add_patch(Rectangle((bxp - 7, pyb - 6), 14, 5, fc=C_STEEL, ec=C_OUT, lw=0.8, zorder=9))                          # head (L side)
     ax.add_patch(Rectangle((bxp - 7, pyb + CLEAT_T + barW + CLEAT_T + 1, ), 14, 5, fc=C_STEEL, ec=C_OUT, lw=0.8, zorder=9))  # nut (backing-plate side)
     ax.text(px0 + CLEAT_LEG + 32, pyb + barW / 2, "PLAN (top-down), FAR column\n(near column = mirror) — L on the\nbar front + backing plate behind;\n1 horizontal bolt; L also welds\nto the upright (W3)", fontsize=4.0, ha="left", va="center", color=C_DIM, **FONT, zorder=7)
-    _specbox(ax, 40, 306, [f"1× {fmt_dia(HOLE_CLR)} (M12×65) — BC-C, HORIZONTAL through",
-                           "the leg + the bar's 50mm web (~18mm edge)",
+    _specbox(ax, 40, 306, [f"1× {fmt_dia(HOLE_CLR)} (M12×{IBC_BC_BOLT_L}) — BC-C, HORIZONTAL through",
+                           f"the leg + the bar's {IBC_FRONT_BAR_W}mm web (~{fmt_mm(CLEAT_BOLT_Z - HOLE_CLR / 2)} edge)",
                            "end section (L) · drilled leg face (R) · plan (below)"])
 
     # ── PLATE 5 — REAR-PANEL TAB (1×1×3/16 angle, 1× Ø5.5/#10) ──
@@ -299,14 +331,24 @@ def sheet2():
     draw_dim_h(ax, fx3, fx3 + PRUN_LEN, fy3 + PRUN_LEG + 18, fmt_mm(PRUN_LEN), fs=6, font=FONT)
     draw_dim_h(ax, fx3, fx3 + PRUN_LEN/2, fy3 - 16, fmt_mm(PRUN_LEN / 2), fs=5.5, font=FONT, above=False)
     ax.text(fx3 + PRUN_LEN/2, fy3 - 45, "landing (drilled) leg — face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
+    fx4, fy4 = 1180, 150                                                                             # SCREW-leg face: the 2 SP2 holes
+    ax.add_patch(Rectangle((fx4, fy4), PRUN_LEN, PRUN_LEG, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=4))
+    for hx_ in (fx4 + SP2_HOLE_END, fx4 + PRUN_LEN - SP2_HOLE_END):
+        ax.add_patch(Circle((hx_, fy4 + SP2_HOLE_Y), SP2_SCREW_HEAD_D / 2, fc="none", ec=C_OUT, lw=0.8, ls=(0, (2, 1.5)), zorder=8))   # 82° csk Ø
+        _hole(ax, hx_, fy4 + SP2_HOLE_Y, SP2_CLEAR_D, cl=8)
+    draw_dim_h(ax, fx4, fx4 + PRUN_LEN, fy4 + PRUN_LEG + 18, fmt_mm(PRUN_LEN), fs=6, font=FONT)
+    leader(ax, fx4 + PRUN_LEN - SP2_HOLE_END, fy4 + SP2_HOLE_Y - SP2_SCREW_HEAD_D / 2, lx, fy4 - 55,
+           f"2× {fmt_dia(SP2_CLEAR_D)} (F) + 82° csk to {fmt_dia(SP2_SCREW_HEAD_D)} (SP2),\n{fmt_mm(SP2_HOLE_END)} from each end, {fmt_mm(SP2_HOLE_Y)} from the heel;\n#1 pilot on through the post wall — drilled in place",
+           fs=4.6, font=FONT, ha="left", va="top")
+    ax.text(fx4 + PRUN_LEN / 2, fy4 + PRUN_LEG + 36, "screw leg — face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     _specbox(ax, 1000, 320, [f"1× {fmt_dia(PRUN_HOLE_D)} + 82° csk (¼-20 flat-head) — SP1 board fixing,",
                              "mid-length, centered on the leg; 1×1×3/16 angle stock"])
 
     _scale_bar(ax, 60, -70)
     draw_notes(ax, [
         "NOTES:",
-        "• Holes: Plate 4 Ø14 (M12×65), Plate 5 Ø5.5 (#10 screw), Plate 6 Ø7 + 82° csk (¼-20 flat-head). Cut square, deburr all edges. A36.",
-        "• Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 upstand welds to the upright (W3); Plate 5 leg welds to the back upright (RP2/W7); Plate 6 screws to the post (SP2: 2× McMaster 92485A705 1/4in flat-head thread-cutting, holes drilled in place) — no weld.",
+        f"1. Holes: Plate 4 {fmt_dia(HOLE_CLR)} (M12×{IBC_BC_BOLT_L}), Plate 5 {fmt_dia(TAB_HOLE_D)} (#10 screw), Plate 6 {fmt_dia(PRUN_HOLE_D)} + 82° csk (¼-20 flat-head, SP1) and 2× {fmt_dia(SP2_CLEAR_D)} + 82° csk to {fmt_dia(SP2_SCREW_HEAD_D)} (SP2). Cut square, deburr all edges. A36.",
+        "2. Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 upstand welds to the upright (W3); Plate 5 leg welds to the back upright (RP2/W7); Plate 6 screws to the post (SP2: 2× McMaster 92485A705 1/4in flat-head thread-cutting, holes drilled in place) — no weld.",
     ], 470, 0, spacing=16, fs=6.2, font=FONT, width=860)
 
     title_block(ax, f"PLATE SHEET 2 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",
@@ -358,9 +400,9 @@ def sheet3():
     draw_dim_h(ax, fx, hx, fy - 18, fmt_mm(cl.CLEAT_BOLT_W), fs=5.5, font=FONT, above=False)
     draw_dim_v(ax, fx + cl.CLEAT_LEN_W + 18, fy, hy, fmt_mm(hole_z), fs=5.5, font=FONT, right=True)
     ax.text(fx + cl.CLEAT_LEN_W / 2, fy - 50, "UPSTAND FACE (plate end left)", fontsize=5.2, ha="center", **FONT, zorder=6)
-    _specbox(ax, 40, 690, [f"1× {fmt_dia(HOLE_CLR)} (M12×65, BC-W) — horizontal, through the",
-                           "upstand + the bar's 50mm web; the L starts at the",
-                           "4mm inside plate's face, fillet-welded to it (W5, PLATE 3)"])
+    _specbox(ax, 40, 690, [f"1× {fmt_dia(HOLE_CLR)} (M12×{IBC_BC_BOLT_L}, BC-W) — horizontal, through the",
+                           f"upstand + the bar's {IBC_FRONT_BAR_W}mm web; the L starts at the",
+                           f"{cl.HANGER_T}mm inside plate's face, fillet-welded to it (W5, PLATE 3)"])
 
     # ── PLATE 9 — RIBBON CROSS-BEAM ──
     rw, rt = cl.RIBBON_BAR

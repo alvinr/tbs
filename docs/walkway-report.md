@@ -274,7 +274,7 @@ edge. The 140mm deck height puts these arms clear of the floor-level spray bar.
 
 | Component | Specification |
 |-----------|--------------|
-| Post (×5) | 2×2×0.120in steel SHS, ~115mm tall, on the floor-anchor sub-plate (outside the tray; trimmed by the plate thickness so deck level and clearances hold) |
+| Post (×5) | 2×2×0.120in steel SHS, 99mm tall, standing on its 8mm foot plate on the 8mm floor-anchor sub-plate (outside the tray; trimmed by both plates so deck level and clearances hold) |
 | Foot plate | 165×60×8mm steel plate, bolted with **4× M12×30** into the sub-plate's tapped bosses (§5.2) |
 | Arm — standard (×2) | 2×1×0.120in steel tube reaching X=580mm, the grate inner edge (SF 2.06) |
 | Arm — punch-out (×3) | **4×1×0.120in** steel tube extended to X=880mm under the drum-exit punch-out (SF 1.99) |
@@ -286,7 +286,7 @@ The grate rests on the arms, located laterally by butting the near/far grate edg
 straight out — no fasteners, no kerb — with **zero tray contact**: the posts stand on bare floor
 outside the tray and the arms cantilever over it. Every arm and right-rectangle beam has its
 underside; across the 1:200 tray profile that clears the traveling spray beam by at
-least 11.5mm and the tray rim by at least 8.6mm, both at the far (high) rim (§9). The brackets sit outside the panel's transport-swing
+least 6.0mm and the tray rim by at least 9.4mm at the floor legs (the walkway-wide minimum is 5.1mm, at the far-wall brackets — §9). The brackets sit outside the panel's transport-swing
 footprint, so the grate lifts out before the panel swings and the floor-bolted posts stay put. No
 through-wall hardware is needed.
 
@@ -492,7 +492,7 @@ practical fillets for the plate thickness.
 |------|-------|----------|-------|-----|--------|--------|--------|
 | WF1 | Standard bracket → wall rib | M12×70 hex, [91280A732](https://www.mcmaster.com/91280A732/) | Gr.8.8 zinc | 3/brkt × 11 = 33 | ~90 N·m | flat both ends | plain nut + split-lock |
 | WF2 | Widened bracket → wall rib | M12×70 hex, [91280A732](https://www.mcmaster.com/91280A732/) | Gr.8.8 zinc | 4/brkt × 5 = 20 | ~90 N·m | flat both ends | plain nut + split-lock |
-| WF3 | Right-walkway wall cleat + combined corner plate → wall | M12×70 hex, [91280A732](https://www.mcmaster.com/91280A732/) | Gr.8.8 zinc | 2/cleat × 2 + 4/plate × 2 = 12 | ~90 N·m | flat both ends | plain nut + split-lock |
+| WF3 | Right-walkway wall cleat + combined corner plate → wall | M12×70 hex (cleats), [91280A732](https://www.mcmaster.com/91280A732/) · M12×75 (corner plates), [91280A734](https://www.mcmaster.com/91280A734/) | Gr.8.8 zinc | 2/cleat × 2 + 4/plate × 2 = 12 | ~90 N·m | flat both ends | plain nut + split-lock |
 | WF6 | Crush sleeve in the corrugation, every wall bolt (WF1–WF3) | Ø25.4/Ø15.9 DOM steel tube × 28.4 mm, cut to measured depth | 1020 DOM | 65 | — | — | — |
 | WF4a | Floor-anchor sub-plate → sill + cross-members (§5.2) | #14×3½″ self-driller (90822A536) | 410 SS | container-dependent (~20) | driven to seat (no torque spec) | bonded washer | thread-forming (self-locking) |
 | WF4b | Floor-leg foot plate → sub-plate (tapped boss) | M12×30 into tapped boss | Gr.8.8 zinc | 4/foot × 5 = 20 | snug + locker | split-lock under head | thread-locker (tapped boss) |
@@ -512,7 +512,7 @@ practical fillets for the plate thickness.
 | WW5 | Rectangle long ↔ end-beam corners (right walkway) | 5mm | closed-frame corners; AWS D1.1 min (tube ≤6mm) |
 | WW6 | Floor-leg 4×1 arm → 2×2 post (GOVERNING) | 5mm all-round | root M 807 N·m → 313 N/mm vs 1018 N/mm, SF 3.3 |
 | WW7 | Floor-leg post → foot plate (GOVERNING) | 5mm all-round | base M 807 N·m → SF 3.3; also carries the 1334 N vertical in shear |
-| WW8 | Wall cleat — back-plate + shelf + upstand | 5mm | AWS D1.1 min; the long beam bears on the shelf, TEK-locked |
+| WW8 | Wall cleat — back-plate + shelf | 5mm | AWS D1.1 min; the long beam bears on the shelf, TEK-locked |
 | WW9 | Combined corner plate — beam seat + upstand | 5mm | AWS D1.1 min; shared with the BR film rail |
 | CJ/W (IBC-owned) | Half-lap seat + arm end-plate welds | 5mm | IBC-frame schedule — cross-ref, not scheduled here |
 <!-- END load:welds -->
@@ -579,16 +579,18 @@ are in the **IBC-frame** cut list, not here.
 |--------|-------|-------------|-----|
 | Near/far bracket arm — standard | 2×1×0.120in tube | 300 | 11 |
 | Near/far bracket arm — widened | 3×1×0.120in tube | 500 | 5 |
-| Right-rectangle long beam (inner cranked + outer) | 2×1×0.120in tube | 2362 | 2 |
+| Right-rectangle inner long beam (cranked: mitred + welded at the 4 bends) | 2×1×0.120in tube | 2429 | 1 |
+| Right-rectangle outer long beam — near run | 2×1×0.120in tube | 1087 | 1 |
+| Right-rectangle outer long beam — far run | 2×1×0.120in tube | 1087 | 1 |
 | Right-rectangle end beam | 2×1×0.120in tube | 143 | 2 |
-| Floor-leg post | 2×2×0.120in SHS | 115 | 5 |
+| Floor-leg post | 2×2×0.120in SHS | 99 | 5 |
 | Floor-leg arm — standard | 2×1×0.120in tube | 305 | 2 |
 | Floor-leg arm — drum-exit punch-out | 4×1×0.120in tube | 605 | 3 |
 | **Stock summary (net, add kerf/waste)** | | | |
-| 2×1×0.120in tube | — | 8920 = 29.3 ft | — |
+| 2×1×0.120in tube | — | 8798 = 28.9 ft | — |
 | 3×1×0.120in tube | — | 2500 = 8.2 ft | — |
 | 4×1×0.120in tube | — | 1815 = 6.0 ft | — |
-| 2×2×0.120in SHS | — | 575 = 1.9 ft | — |
+| 2×2×0.120in SHS | — | 495 = 1.6 ft | — |
 | *IBC-post center arms (×2, solid 2×1 bar)* | | | *IBC-frame cut list* |
 <!-- END load:cutlist -->
 

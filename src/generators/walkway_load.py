@@ -26,6 +26,7 @@ Run:  python3 src/generators/walkway_load.py              # print the full valid
       python3 src/generators/walkway_load.py --inject     # fill the §9 table in walkway-report.md
       python3 src/generators/walkway_load.py --check-blocks
 """
+import math
 import os
 import re
 import sys
@@ -157,6 +158,7 @@ def wall_bolt_check():
 # ── Wall-bolt length: grip through ONE corrugated sheet ──────────────────────
 M12_WASHER_T, M12_SPLIT_T, M12_NUT_M, M12_PITCH = 2.5, 2.5, 10.8, 1.75   # ISO 7089 / DIN 127 / ISO 4032
 WALL_BOLT_L = 70
+WF3_CORNER_BOLT_L = 75   # combined corner plates: 10 + 30 + 10 grip (91280A734)
 
 
 def wall_bolt_grip_check():
@@ -168,6 +170,10 @@ def wall_bolt_grip_check():
         grip = k.WALKWAY_REINF_T + k.CONTAINER_CORRUGATION_DEPTH + leg
         need = grip + 2 * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M + 2 * M12_PITCH
         out.append((label, leg, grip, need, WALL_BOLT_L - (grip + 2 * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M)))
+    cgrip = (k.FP_CORNER_SEAT_PLATE_T + 2) * 2 + k.CONTAINER_CORRUGATION_DEPTH          # WF3 combined corner plate: interior + exterior 10mm plates
+    cneed = cgrip + 2 * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M + 2 * M12_PITCH
+    out_corner = (cgrip, cneed, WF3_CORNER_BOLT_L - (cgrip + 2 * M12_WASHER_T + M12_SPLIT_T + M12_NUT_M))
+    assert WF3_CORNER_BOLT_L >= cneed, out_corner
     worst = max(out, key=lambda r: r[3])
     _row("Wall-bolt length (M12×70)", f"needs {worst[3]:.0f} mm", f"{WALL_BOLT_L} mm", "—",
          f"grip {out[0][2]:.0f} mm std / {out[1][2]:.0f} mm widened = {k.WALKWAY_REINF_T} plate + "
@@ -175,7 +181,8 @@ def wall_bolt_grip_check():
          f"protrudes {out[1][4]:.1f}–{out[0][4]:.1f} mm past the nut")
     return ("\n## WALL-BOLT LENGTH (single corrugated sheet) ##\n" + "\n".join(
         f"  {lab}: grip {g:.0f} mm -> needs {n:.1f} mm of M12×{WALL_BOLT_L}; protrusion {pr:.1f} mm"
-        for lab, _, g, n, pr in out))
+        for lab, _, g, n, pr in out) +
+        f"\n  WF3 corner plate: grip {out_corner[0]:.0f} mm -> needs {out_corner[1]:.1f} mm of M12×{WF3_CORNER_BOLT_L}; protrusion {out_corner[2]:.1f} mm")
 
 
 # ── 6-9. Left-walkway FLOOR-LEG cantilever (arm + post + foot anchors) ────────
@@ -273,7 +280,7 @@ FASTENERS = [
      "Gr.8.8 zinc", f"3/brkt × {N_STD_BRK} = {WF1_BOLTS}", "~90 N·m", "flat both ends", "plain nut + split-lock"),
     ("WF2", "Widened bracket → wall rib", "M12×70 hex, [91280A732](https://www.mcmaster.com/91280A732/)",
      "Gr.8.8 zinc", f"4/brkt × {N_WIDE_BRK} = {WF2_BOLTS}", "~90 N·m", "flat both ends", "plain nut + split-lock"),
-    ("WF3", "Right-walkway wall cleat + combined corner plate → wall", "M12×70 hex, [91280A732](https://www.mcmaster.com/91280A732/)",
+    ("WF3", "Right-walkway wall cleat + combined corner plate → wall", "M12×70 hex (cleats), [91280A732](https://www.mcmaster.com/91280A732/) · M12×75 (corner plates), [91280A734](https://www.mcmaster.com/91280A734/)",
      "Gr.8.8 zinc", f"{k.RWK_CLEAT_WALL_BOLTS}/cleat × 2 + {k.FP_BR_PLATE_WALL_BOLTS}/plate × 2 = {k.WF3_WALL_BOLTS}", "~90 N·m", "flat both ends", "plain nut + split-lock"),
     ("WF6", "Crush sleeve in the corrugation, every wall bolt (WF1–WF3)", f"Ø{k.WALL_SLEEVE_OD}/Ø{k.WALL_SLEEVE_ID} DOM steel tube × {k.WALL_SLEEVE_L} mm, cut to measured depth",
      "1020 DOM", f"{WF1_BOLTS + WF2_BOLTS + k.WF3_WALL_BOLTS}", "—", "—", "—"),
@@ -337,7 +344,7 @@ def weld_rows():
          f"root M {m_fl:.0f} N·m → {d6:.0f} N/mm vs {c6:.0f} N/mm, SF {sf6:.1f}"),
         ("WW7", "Floor-leg post → foot plate (GOVERNING)", "5mm all-round",
          f"base M {m_fl:.0f} N·m → SF {sf7:.1f}; also carries the {P_CONC:.0f} N vertical in shear"),
-        ("WW8", "Wall cleat — back-plate + shelf + upstand", "5mm", "AWS D1.1 min; the long beam bears on the shelf, TEK-locked"),
+        ("WW8", "Wall cleat — back-plate + shelf", "5mm", "AWS D1.1 min; the long beam bears on the shelf, TEK-locked"),
         ("WW9", "Combined corner plate — beam seat + upstand", "5mm", "AWS D1.1 min; shared with the BR film rail"),
         ("CJ/W (IBC-owned)", "Half-lap seat + arm end-plate welds", "5mm", "IBC-frame schedule — cross-ref, not scheduled here"),
     ]
@@ -386,12 +393,17 @@ def cut_list_md():
     fl_std = round(k.LEFT_WK_CANT_STD_REACH - arm_x0)
     fl_wide = round(k.LEFT_WK_CANT_WIDE_REACH - arm_x0)
     end_beam = round(k.RWK_BEARER_XS[1] - (k.RWK_X_L + k.RWK_BEARER_W))
-    post_h = round(k.WALKWAY_H - k.WALKWAY_GRATE_T)   # ~115 floor→grate bottom
+    post_h = round(k.WALKWAY_H - k.WALKWAY_GRATE_T - k.FLOOR_PLATE_T - k.LEFT_WK_CANT_FOOT[2])   # 99 — foot-plate top → grate bottom (3D)
+    inner_len = (k.C_WID - 2 * 8) - 2 * k.RWK_CRANK_RAMP + 2 * math.hypot(k.RWK_CRANK_RAMP, k.RWK_CRANK_DX)   # cranked inner beam, Yd8..C_WID-8, developed
+    outer_near = k.RWK_UP_YDS[0] + k.RWK_ARM_W - 10                    # outer run: combined plate (Yd10) → near arm
+    outer_far = (k.C_WID - 10) - k.RWK_UP_YDS[1]                        # far arm → combined plate
     # (member, stock section, length mm, qty)
     members = [
         ("Near/far bracket arm — standard", "2×1×0.120in tube", k.WALKWAY_W, 11),
         ("Near/far bracket arm — widened", "3×1×0.120in tube", k.WALKWAY_NEAR_WIDE_W, 5),
-        ("Right-rectangle long beam (inner cranked + outer)", "2×1×0.120in tube", k.C_WID, 2),
+        ("Right-rectangle inner long beam (cranked: mitred + welded at the 4 bends)", "2×1×0.120in tube", inner_len, 1),
+        ("Right-rectangle outer long beam — near run", "2×1×0.120in tube", outer_near, 1),
+        ("Right-rectangle outer long beam — far run", "2×1×0.120in tube", outer_far, 1),
         ("Right-rectangle end beam", "2×1×0.120in tube", end_beam, 2),
         ("Floor-leg post", "2×2×0.120in SHS", post_h, 5),
         ("Floor-leg arm — standard", "2×1×0.120in tube", fl_std, 2),
@@ -401,7 +413,7 @@ def cut_list_md():
     for name, stock, ln, qty in members:
         lines.append(f"| {name} | {stock} | {ln:.0f} | {qty} |")
     # stock linear-feet (net; add cut/kerf waste at the shop)
-    tube_2x1 = 11 * k.WALKWAY_W + 2 * fl_std + 2 * k.C_WID + 2 * end_beam
+    tube_2x1 = 11 * k.WALKWAY_W + 2 * fl_std + inner_len + outer_near + outer_far + 2 * end_beam
     tube_3x1 = 5 * k.WALKWAY_NEAR_WIDE_W
     tube_4x1 = 3 * fl_wide
     shs_2x2 = 5 * post_h

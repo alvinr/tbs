@@ -158,8 +158,8 @@ def sheet1():
         ax.plot([sx, sx], [ZB, ZT], color="#C04010", lw=1.2,
                 ls=(0, (6, 3)), zorder=4, alpha=0.8)
     # Zone labels (positioned between step lines and panel edges)
-    ax.text(STEP_YD_L / 2, ZT - 120,
-            f"CORNER ZONE — swinging {fmt_stock(HP_CORNER_ENV_T)}\n+ fixed box {fmt_mm(PANEL_CORNER_T)}", color="#C04010", fontsize=6,
+    ax.text((HP_FIXED_BOX_YD1 + STEP_YD_L) / 2, ZT - 120,
+            f"CORNER ZONE — swinging\n{fmt_stock(HP_CORNER_ENV_T)} + fixed\nbox {fmt_mm(PANEL_CORNER_T)}", color="#C04010", fontsize=6,
             ha="center", va="top", fontweight="bold", **FONT, zorder=15, alpha=0.7)
     ax.text(STEP_YD_L + 330, ZT - 470,
             f"{fmt_mm(PANEL_CENTER_T)} CENTER ZONE\n(DRUM HOUSING)", color="#C04010", fontsize=6,
@@ -1047,11 +1047,11 @@ def sheet3():
             ha="center", va="top", fontsize=5.5, color="#1763C8",
             fontweight="bold", **FONT, zorder=15)
 
-    # ── Bottom + top caps (8mm 6061 Al; the SKF 6215 hubs sit below / above them) ──
-    for z0, t, lbl, dz, va in ((H_CAP_BOT, LT_CAP_BOT_T, "BOTTOM CAP 8mm Al — SKF 6215 lower hub below", -25, "top"),
-                               (H_DRUM_TOP, LT_CAP_TOP_T, "TOP CAP 8mm Al — SKF 6215 upper hub above", 25 + LT_CAP_TOP_T, "bottom")):
+    # ── Bottom + top caps (5/16in 6061 Al; the SKF 6215 hubs sit below / above them) ──
+    for z0, t, lbl, dz, va in ((H_CAP_BOT, LT_CAP_BOT_T, f"BOTTOM CAP {fmt_stock(LT_CAP_BOT_T)} Al —\nSKF 6215 lower hub below", -25, "top"),
+                               (H_DRUM_TOP, LT_CAP_TOP_T, f"TOP CAP {fmt_stock(LT_CAP_TOP_T)} Al —\nSKF 6215 upper hub above", 25 + LT_CAP_TOP_T, "bottom")):
         ax.add_patch(plt.Rectangle((D_DEPTH_L, z0), DRUM_D, t, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=6))
-        ax.text(D_DEPTH_L + 20, z0 + dz, lbl, ha="left", va=va, fontsize=5.5, color=C_OUT, **FONT, zorder=15)
+        ax.text(D_DEPTH_L + 20, z0 + dz, lbl, ha="left", va=va, fontsize=5.5, color=C_OUT, bbox=tbs_drawing.LBL_BG, **FONT, zorder=15)
 
     # ── Drum body (tall rectangle, depth D_DEPTH_L→D_DEPTH_R, H_DRUM_BOT→H_DRUM_TOP)
     # This is the key visual: a tall vertical rectangle showing the drum is vertical
@@ -1070,7 +1070,7 @@ def sheet3():
     # A fixed Ø800 housing with a single-opening C-shell drum (no fins); the whole
     # ~Ø758 bore is clear. In this elevation the bore reads as open space
     # (light-tightness is by the housing geometry — see Sheet 2 plan and Light-Trap Sheet 7).
-    ax.text(D_CX_DEPTH / 2 - 150, H_DRUM_BOT + (H_DRUM_TOP - H_DRUM_BOT) * 0.62,
+    ax.text((D_DEPTH_L + D_CX_DEPTH) / 2, H_DRUM_BOT + (H_DRUM_TOP - H_DRUM_BOT) * 0.62,
             f"Single-opening C-shell\n~{fmt_dia(LT_DRUM_BORE)} clear bore\nFlat black interior",
             ha="center", va="center", fontsize=6.5, color=C_DIM,
             **FONT, alpha=0.7, zorder=15)
@@ -1136,8 +1136,8 @@ def sheet3():
     # ── Center line (vertical drum axis) ──────────────────────────────────────
     ax.plot([D_CX_DEPTH, D_CX_DEPTH], [H_FLOOR - 80, H_BRG_TOP + 120],
             color=C_CL, lw=0.9, ls="--", zorder=6)
-    ax.text(D_CX_DEPTH - 75, H_BRG_TOP - 240, "CL\nDRUM AXIS\n(VERTICAL)",
-            ha="left", va="bottom", fontsize=6.5, color=C_CL, **FONT, zorder=15)
+    ax.text(D_CX_DEPTH - 15, H_BRG_TOP - 240, "CL\nDRUM AXIS\n(VERTICAL)",
+            ha="right", va="bottom", fontsize=6.5, color=C_CL, **FONT, zorder=15)
 
     # ── Entry / exit arrows ───────────────────────────────────────────────────
     # Person enters from EXTERIOR, pushes drum, exits to INTERIOR
@@ -1156,7 +1156,7 @@ def sheet3():
     ax.text(D_DEPTH_R + 150, EAR_Y + 500, "EXIT\n(to interior /\ndarkroom)",
             ha="left", va="bottom", fontsize=7, color="#20A060", **FONT, zorder=15)
 
-    ax.text(D_CX_DEPTH /2 - 150, H_FLOOR + DRUM_H * 0.2,
+    ax.text((D_DEPTH_L + D_CX_DEPTH) / 2, H_FLOOR + DRUM_H * 0.2,
             "DRUM REVOLVES ABOUT\nTHE VERTICAL AXIS —\nPUSH WALL TO ENTER/EXIT",
             ha="center", va="center", fontsize=6.5, color=C_DIM,
             **FONT, alpha=0.75, zorder=15)
@@ -2660,7 +2660,7 @@ def sheet14():
     #    the elevation; +y = +Yd drawn DOWN the page so the plan is seen from above — the near-wall side is up) ──
     ox, oy, s = 640, 900, 3.4
     def d(x, y): return (ox + x * s, oy - y * s)
-    ax.text(ox + 60 * s, oy + 110 * s, "DETAIL — HINGE BRACKET (plan section, looking down)", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(ox + 80 * s, oy + 110 * s, "DETAIL — HINGE BRACKET (plan section, looking down)", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
     ax.add_patch(Circle(d(0, 0), RH * s, fc=C_ALUM, ec=C_OUT, lw=1.3, alpha=0.6, zorder=4))          # moving hub tube
     ax.add_patch(Circle(d(0, 0), RP * s, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))                     # FIXED post
     ys = [-HP_STILE_W + HP_STILE_W * i / 12 for i in range(13)]
@@ -3132,10 +3132,8 @@ def sheet16():
                APRON_BRUSH_SCREW_L * SG, d=4.2 * SG, vertical=False, head=+1, end="point", zb=6)
     _leader(ax, *gG(RX0 + LT_FRAME_RHS * 0.8, LT_CAGE_BOT + LT_FRAME_RHS * 0.7), RXG, gG(0, LT_CAGE_BOT + LT_FRAME_RHS - 6)[1],
            "cage back BOTTOM rail\n(2×2 SHS) — swings off\nthe brush with the panel", color=C_OUT, fs=6, ha="left")
-    _leader(ax, *gG(BXC, LT_CAGE_BOT - 4), RXG, gG(0, LT_CAGE_BOT - 2)[1],
-           f"bristles {fmt_mm(TIP - APRON_HOLDER_Z1)} free, tips\n{fmt_mm(APRON_BRUSH_REACH)} past the rail bottom", color=C_OUT, fs=6, ha="left")
     _leader(ax, *gG(BXC + APRON_BRUSH_BACKING / 2, APRON_BRUSH_Z0 + 1), RXG, gG(0, APRON_BRUSH_Z0 + 8)[1],
-           f"1in TIGHT-SEAL STRIP BRUSH (74715T207):\n1/8in SS backing, 0.008in black nylon,\n{fmt_mm(cgR - cgL)} (Yd{fmt_num(cgL)}–{fmt_num(cgR)})", color=C_OUT, font=FONT_B, fs=6, ha="left")
+           f"1in TIGHT-SEAL STRIP BRUSH (74715T207):\n1/8in SS backing, 0.008in black nylon,\n{fmt_mm(cgR - cgL)} (Yd{fmt_num(cgL)}–{fmt_num(cgR)}); bristles\n{fmt_mm(TIP - APRON_HOLDER_Z1)} free, tips {fmt_mm(APRON_BRUSH_REACH)} past the rail", color=C_OUT, font=FONT_B, fs=6, ha="left")
     _leader(ax, *gG(HX0 + HW, (APRON_BRUSH_SCREW_Z + ZCB) / 2), RXG, gG(0, (APRON_BRUSH_SCREW_Z + ZCB) / 2 - 4)[1],
            "Al HOLDER 8813T54 (Style C) — 5/8in\nflange on the base face, drill Ø4.5", color=C_OUT, font=FONT_B, fs=6, ha="left")
     _leader(ax, *gG(HX0 + HW + 1.5, APRON_BRUSH_SCREW_Z - 1), RXG, gG(0, GZ0 + 2)[1],
@@ -3144,8 +3142,8 @@ def sheet16():
     WIT = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
     for z, x in ((APRON_BRUSH_Z0, BXC - APRON_BRUSH_BACKING / 2), (TIP, BXC - 1), (APRON_BRUSH_SCREW_Z, HX0)):
         ax.plot([gG(-8, 0)[0], gG(x, 0)[0]], [gG(0, z)[1]] * 2, **WIT)
-    ax.plot([gG(6, 0)[0], gG(AX0, 0)[0]], [gG(0, BASE_TOP)[1]] * 2, **WIT)
-    draw_dim_v(ax, gG(8, 0)[0], gG(0, BASE_TOP)[1], gG(0, LT_CAGE_BOT)[1], f"{fmt_mm(LT_CAGE_BOT - BASE_TOP)} GAP", fs=5.8, font=FONT)
+    ax.plot([gG(PANEL_CORNER_T, 0)[0], gG(DRUM_CAGE_X1 + 6, 0)[0]], [gG(0, BASE_TOP)[1]] * 2, **WIT)
+    draw_dim_v(ax, gG(DRUM_CAGE_X1 + 4, 0)[0], gG(0, BASE_TOP)[1], gG(0, LT_CAGE_BOT)[1], f"{fmt_mm(LT_CAGE_BOT - BASE_TOP)} GAP", fs=5.8, font=FONT, right=True)
     draw_dim_v(ax, gG(-6, 0)[0], gG(0, APRON_BRUSH_Z0)[1], gG(0, TIP)[1], f"{fmt_stock(APRON_BRUSH_H)} BRUSH", fs=5.8, font=FONT)
     draw_dim_v(ax, gG(8, 0)[0], gG(0, APRON_BRUSH_SCREW_Z)[1], gG(0, BASE_TOP)[1], f"{fmt_mm(BASE_TOP - APRON_BRUSH_SCREW_Z)}", fs=5.8, font=FONT)
 
@@ -3342,7 +3340,10 @@ def sheet18():
     ax.plot([cxr, cxr], [rbot - 10, czr + rbw / 2 + 10], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=7)
     draw_dim_h(ax, cxr - rb / 2, cxr + rb / 2, bz0 + BRACE_RHS + 10, fmt_stock(rb), fs=6.0, font=FONT)
     draw_dim_h(ax, cxr - rw / 2, cxr + rw / 2, rbot - 16, fmt_stock(rw), fs=6.0, above=False, font=FONT, lbl_bg=True)
-    draw_dim_v(ax, cxr + rw / 2 + 12, rbot, czr + rr / 2, fmt_stock(rh), fs=6.0, right=True, font=FONT, lbl_bg=True)
+    x_rh = bx0 + bl + BRACE_RHS / 5                                                                           # ring-height dim, clear of the beam
+    for zz in (rbot, czr + rr / 2):
+        ax.plot([cxr, x_rh + 2], [zz, zz], color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
+    draw_dim_v(ax, x_rh, rbot, czr + rr / 2, fmt_stock(rh), fs=6.0, right=True, font=FONT)
     draw_dim_v(ax, bx0 - 10, bz0, bz0 + BRACE_RHS, fmt_stock(BRACE_RHS), fs=6.0, right=False, font=FONT)
     _leader(ax, cxr + rb / 2 - 2, czr + rbw / 2 - 2, cxr + rw / 2 + 62, czr + 6, "3mm fillet all round\nthe base (= the wall;\nbase along the beam)", color=C_OUT, fs=6.0, ha="left")
     _leader(ax, cxr - rw / 2 + rr / 2, czr - (rh - rr) + (rw - rr) / 2 - 4, bx0 - 20, rbot - 50, f"{fmt_in(rr)} ({fmt_dia(rr)}) rod bent into a D — gravity folds it flat down;\nthe hook end pulls it out along the stay", color=C_OUT, fs=6.0, ha="left", relpos=(0, 1))
@@ -3510,21 +3511,42 @@ def sheet19():
     ax.text(-380, -220, "○ Ø11 anchor   ■ Ø9 box bolt", ha="left", va="center",
             fontsize=6, color=C_DIM, **FONT)
 
-    # ── stile section at an anchor (X × Yd) ──
+    # ── stile section at an anchor (X × Yd) ── frame X0..FD (X0 = its exterior face, on the container steel)
+    from tbs_constants import (LT_FRAME_ANCHOR_L, LT_FRAME_ANCHOR_D, LT_FRAME_RIVNUT_BULGE, LT_FRAME_ANCHOR_HEAD_K, LT_FRAME_ANCHOR_HEAD_S, LT_FRAME_WASHER_OD,
+                               LT_FRAME_WASHER_T, LT_FRAME_RIVNUT_FL_D, LT_FRAME_RIVNUT_FL_T, LT_FRAME_RIVNUT_BODY_D,
+                               LT_FRAME_RIVNUT_SET_L, LT_FRAME_POST_WALL)
     axs = fig.add_axes([0.63, 0.52, 0.34, 0.40])
     axs.set_facecolor(BG); axs.set_aspect("equal"); axs.axis("off")
-    axs.set_xlim(-40, 90); axs.set_ylim(-34, 80)
+    axs.set_xlim(-62, 90); axs.set_ylim(-34, 80)
+    yc = FW / 2
+    xs0 = -LT_FRAME_RIVNUT_FL_T                                   # container steel face (the frame stands off on the flanges)
+    xs1 = xs0 - LT_FRAME_POST_WALL                                # back of the corner-post wall — hollow beyond
+    x_head = FD + LT_FRAME_WASHER_T
+    x_tip = x_head - LT_FRAME_ANCHOR_L
     axs.add_patch(Rectangle((0, 0), FD, FW, fc=C_STEEL, ec=C_OUT, lw=1.3, hatch="///", zorder=4))
     axs.add_patch(Rectangle((t_wall, t_wall), FD - 2 * t_wall, FW - 2 * t_wall, fc=BG, ec=C_OUT, lw=0.5, zorder=4.5))
-    axs.add_patch(Rectangle((-14, 0), 14, FW, fc="#C9CCD2", ec=C_OUT, lw=0.8, ls=(0, (4, 2)), zorder=3))
-    axs.add_patch(Rectangle((-12, FW / 2 - 5), FD + 12 + 6, 10, fc="#8A8F98", ec=C_OUT, lw=0.6, zorder=6))
-    axs.add_patch(Rectangle((FD, FW / 2 - 8.5), 6.4, 17, fc="#8A8F98", ec=C_OUT, lw=0.8, zorder=6))
+    post_ext, brk = LT_FRAME_RIVNUT_FL_D / 2, 2 * LT_FRAME_RIVNUT_SET_L                         # post drawn past the frame · break line in the hollow
+    axs.add_patch(Rectangle((xs1, -post_ext), LT_FRAME_POST_WALL, FW + 2 * post_ext, fc="#C9CCD2", ec=C_OUT, lw=0.9, hatch="xx", zorder=3))
+    axs.plot([xs1 - brk, xs1 - brk], [-post_ext, FW + post_ext], color=C_OUT, lw=0.6, ls=(0, (4, 2)), zorder=3)      # hollow section beyond (break)
+    rb = LT_FRAME_RIVNUT_BODY_D / 2
+    axs.add_patch(Rectangle((xs0 - LT_FRAME_RIVNUT_SET_L, yc - rb), LT_FRAME_RIVNUT_SET_L, 2 * rb, fc="#B8A060", ec=C_OUT, lw=0.8, zorder=5))
+    axs.add_patch(Rectangle((xs1 - LT_FRAME_RIVNUT_BULGE, yc - rb - LT_FRAME_RIVNUT_BULGE), LT_FRAME_RIVNUT_BULGE, 2 * (rb + LT_FRAME_RIVNUT_BULGE), fc="#B8A060", ec=C_OUT, lw=0.8, zorder=5))   # set bulge behind the wall
+    axs.add_patch(Rectangle((xs0, yc - LT_FRAME_RIVNUT_FL_D / 2), LT_FRAME_RIVNUT_FL_T, LT_FRAME_RIVNUT_FL_D, fc="#B8A060", ec=C_OUT, lw=0.8, zorder=5))
+    axs.add_patch(Rectangle((x_tip, yc - LT_FRAME_ANCHOR_D / 2), x_head - x_tip, LT_FRAME_ANCHOR_D, fc="#8A8F98", ec=C_OUT, lw=0.6, zorder=6))          # M10 shank
+    axs.add_patch(Rectangle((FD, yc - LT_FRAME_WASHER_OD / 2), LT_FRAME_WASHER_T, LT_FRAME_WASHER_OD, fc=C_STEEL, ec=C_OUT, lw=0.7, zorder=6))
+    axs.add_patch(Rectangle((x_head, yc - LT_FRAME_ANCHOR_HEAD_S / 2), LT_FRAME_ANCHOR_HEAD_K, LT_FRAME_ANCHOR_HEAD_S, fc="#8A8F98", ec=C_OUT, lw=0.8, zorder=6))
     draw_dim_h(axs, 0, FD, -14, f"{fmt_stock(FD)}", fs=6, font=FONT, above=False)
-    draw_dim_v(axs, -22, 0, FW, f"{fmt_stock(FW)}", fs=6, font=FONT)
-    _leader(axs, FD + 6.4, FW / 2 + 8, 60, 66, "M10 hex head on the frame's\nINTERIOR face", color=C_OUT, fs=6)
-    _leader(axs, -10, FW / 2, -30, -26, "shank out into the container's\ndoor-opening steel (match-drill)", color=C_OUT, fs=6, ha="left")
-    _leader(axs, FD / 2, t_wall / 2, 60, 6, f"{fmt_tube(FW, FD, t_wall)} RHS", color=C_OUT, fs=6)
-    axs.text(-38, 76, "SECTION AT AN ANCHOR (plan)", ha="left", va="top", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
+    draw_dim_v(axs, FD + LT_FRAME_WASHER_T + LT_FRAME_ANCHOR_HEAD_K + LT_FRAME_RIVNUT_FL_D, 0, FW, f"{fmt_stock(FW)}", fs=6, font=FONT, right=True)
+    draw_dim_h(axs, xs1, xs0, -24, f"{fmt_mm(LT_FRAME_POST_WALL)} wall", fs=5.6, font=FONT, above=False)
+    _leader(axs, x_head + LT_FRAME_ANCHOR_HEAD_K, yc + 6, 60, 76,
+           f"M10×{LT_FRAME_ANCHOR_L} hex head (91280A642) +\nwasher (91166A280), INTERIOR face", color=C_OUT, fs=6)
+    _leader(axs, xs0 - LT_FRAME_RIVNUT_SET_L / 2, yc + rb, -58, 70,
+           f"M10 RIVET NUT 95105A207 in a\nmatch-drilled Ø{fmt_num(LT_FRAME_RIVNUT_BODY_D)} hole; flange\n{fmt_mm(LT_FRAME_RIVNUT_FL_T)} under the frame", color=C_OUT, fs=6, ha="left")
+    _leader(axs, xs1 + LT_FRAME_POST_WALL / 2, -6, -58, -30,
+           "container rear corner post — MEASURE\nthe wall (rivet nut grips 3.8–7.9mm)", color=C_OUT, fs=6, ha="left")
+    _leader(axs, x_tip + 2, yc - 5, -58, 8, f"tip {fmt_mm(abs(x_tip - (xs0 - LT_FRAME_RIVNUT_SET_L)))}\ninto the hollow", color=C_OUT, fs=6, ha="left")
+    _leader(axs, FD / 2 + 4, t_wall / 2, 58, -8, f"{fmt_tube(FW, FD, t_wall)} RHS", color=C_OUT, fs=6, ha="left")
+    axs.text(-60, 80, "SECTION AT AN ANCHOR (plan)", ha="left", va="top", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
 
     # ── notes ──
     axn = fig.add_axes([0.62, 0.09, 0.36, 0.42]); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")

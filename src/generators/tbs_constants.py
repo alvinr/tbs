@@ -2175,6 +2175,18 @@ HP_LATCH_CAM_T      = 6      # cam plate thickness (X)
 HP_LATCH_ARM_L      = 44     # L-handle arm length (X), starting 10mm inside the head's outer face
 HP_LATCH_ARM_D      = 12     # L-handle arm Ø
 LT_FRAME_ANCHOR_PITCH = 300  # door-frame → container M10 anchor pitch up the stiles (mm)
+LT_FRAME_ANCHOR_L     = 50     # M10×50 hex head, class 8.8 zinc (91280A642): length under the head
+LT_FRAME_ANCHOR_D     = 10     # M10 shank
+LT_FRAME_RIVNUT_BULGE = 1.6    # set rivet nut's collapsed bulge behind the wall (drawn)
+LT_FRAME_ANCHOR_HEAD_K = 6.4   # hex head height (91280A642 datasheet)
+LT_FRAME_ANCHOR_HEAD_S = 17    # hex head across flats
+LT_FRAME_WASHER_OD    = 20     # M10 flat washer (91166A280)
+LT_FRAME_WASHER_T     = 2
+LT_FRAME_RIVNUT_FL_D  = 17.4   # M10 twist-resistant rivet nut (95105A207): flange Ø
+LT_FRAME_RIVNUT_FL_T  = 0.9    # flange thickness — sits between the frame and the container steel
+LT_FRAME_RIVNUT_BODY_D = 13.5  # body Ø = drill Ø
+LT_FRAME_RIVNUT_SET_L = 10.8   # installed length under the flange (3.8–7.9mm grip)
+LT_FRAME_POST_WALL    = 6      # container rear corner-post wall — nominal; MEASURE before drilling (3.8–7.9mm for 95105A207)
 # fixed left box → door-frame stile: M8 bolts through the stile + a spacer sleeve across the EPDM zone into a weld nut
 # inside the box's exterior wall (welded in before the box is closed). On the stile CL, between the M10 anchors.
 HP_BOX_BOLT_D       = 8

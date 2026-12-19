@@ -36,6 +36,15 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Source: spray cheek angle (304 1×1×⅛in, 1 ft), crush tube (304 5/16in × 0.035in, 1 ft), M5×55 + M5×16 hex + nylocs + washers (18-8)
 - [ ] Ball-joint flange screws drawn as #10 rounded Phillips heads in 3D (90415A129 head) — rides the cascade with the spray 3D flip
 
+**Open — system 2 pile-1 follow-ups (2026-12-19, from the drawing pass)**
+- [ ] CJ bolt: 3D draws it 74.8 long, parts specify M12×100 (~16mm past the nyloc) — size it to the stack (likely M12×80) and make the 3D read the constant.
+- [ ] CJ crush sleeve tube size isn't specified anywhere (drawn at the WH sleeve's 1in OD) — spec it; 18-8 M12 nyloc height drawn 15 from the parts text (DIN 985 ≈ 12) — confirm from the 93625A400 datasheet.
+- [ ] W2 / W4 are 6mm fillets on 3mm walls — size to the wall; `ibc_frame_load.weld_results` should read `IBC_WELD_LEG` instead of its own 6 / 4.
+- [ ] Walkway grating: the 3D insets each grate's wall edge 8–10mm from the wall, the Sheet 10 cut plan uses nominal 300 / 2,362 pieces — decide which is right before the cut plan is final.
+- [ ] Walkway Sheet 4 + walkway-sections Sheets 3/5 still draw the tray at floor level (not on the raised pan); Sheet 9 draws the near deck as one L-piece (3D: lift-out band + 3 panels); the near-rim gutter isn't on the Sheet 2/7 tray sections.
+- [ ] `tbs_drawing.draw_legend` title offset is a fixed 16 data units — put it in points (walkway Sheet 1 uses a `title=""` workaround).
+- [ ] Stale comments: corridor panel 3D says X4654 / X5104 (real 4673 / 5123); walkway model label 'Z70 seat' (seat top Z89.6) and `cantilevers()` '170mm leg'; stacking diagram dead constants (`FRAME_FOOTPRINT_D`, 'CEIL_CLEAR 368mm').
+
 **Open — system 2 pile-2 decisions (2026-12-19)**
 - [ ] Walkway grating clips: the Fibergrate Type M clip hooks a beam flange but the walkway supports are closed 2×1 tubes; Sheet 8 says bolted, the code comment says TEK, no clip fastener is registered — pick a clip that suits a closed tube (or a saddle/through-bolt) and register it.
 - [ ] Cranked inner walkway beam: MITRED-AND-WELDED (decided 2026-12-19) — draw the mitre cuts + a WW weld mark on the walkway sheets.

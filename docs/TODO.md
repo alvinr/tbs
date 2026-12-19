@@ -10,8 +10,12 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 ---
 
 ## 🧭 Working now — running list (read this first; update it every time we branch off)
+
 Rule: a side issue found mid-task goes on this list as **parked**, then we return to the **active thread**.
 Close an item here when it lands (commit hash), and move the next queued thread up.
+
+**Open — sourcing follow-ups**
+- [ ] Apron-base brush (panel-apron-brush, Sheet 16 Detail G): get the sourced ¾in brush's SKU + profile, then set APRON_BRUSH_FL_H/FL_T and check the #8 screw's distance below the ply top edge (nominal 7mm flange puts it ~3.5mm down — too close; if the real flange is under ~10mm, add an aluminum backer bar screwed lower on the base face).
 
 **Done — film-plane cleanup** (2026-12-15 → 12-16; move off this list at the next update)
 - [x] Pinhole centred on the image, X2442 / Z1253.5 (c142ec866)

@@ -443,7 +443,7 @@ The gap would otherwise be a straight light path, so it is closed by the **pull-
 (Sheet 16; light path #3 in §6): a **fixed full-width base** (Z8–130, continuous across the door bottom, never moves; it stands on the 8mm left floor-anchor sub-plate, which runs under it from the door frame) plus
 two **removable pull-out strips** at the corner zones (near Yd0–649, far Yd1713–2162 — each ends at a
 center-zone jamb; Z130–282, 18mm exterior ply). The drum-bay center (jamb to jamb) has no pull-out — the fixed base closes Z8–130 and the
-drum's own vertical cage seals the center Z130→217. Each strip locates in a 45° chamfer in the base at
+drum's own vertical cage seals the center Z130→217; the 10mm gap between the base top and the cage's bottom rail is closed by a ¾in flanged strip brush screwed to the base's interior face, its bristles sweeping the rail (Sheet 16 Detail G). Each strip locates in a 45° chamfer in the base at
 the bottom (ext-low → int-high, so it gravity-seats exterior-down) and butts a ply **lip cleat** — a downstand
 under the leaf, screwed up into the leaf's 2×2 bottom beam — at the top (this cleat is batten **B1**; the near one starts at the free-edge stile, and under the fixed left box a fixed cleat of the same section takes over); **1590A13 draw latches** hold the strip —
 four per strip: two **bottom** latches on the interior face (one at each strip end) clamp it down onto the chamfer seat, and two **exterior span** latches (one at each strip end) bridge B1 and a second coplanar ply batten **B2** (added to the strip's exterior face) to clamp the strip up to the leaf/lip — on the door side, so nothing projects into the darkroom and the film-plane beam (which an interior top latch fouled) stays clear (Sheet 16 Details D–F). The apron ply cuts from
@@ -518,7 +518,7 @@ position. Five light ingress paths are sealed:
 inside the container with all seals engaged, after every mode conversion
 ([Operating Manual §1.4 and §1.8](operating-manual.md)).
 
-**Sheet 16 — Pull-Out Corner Apron: fixed full-width base + removable corner strips closing the floor gap (Section A + Details D–F: chamfer, leaf lip register, 1590A13 draw latch)**
+**Sheet 16 — Pull-Out Corner Apron: fixed full-width base + removable corner strips closing the floor gap (Section A + Details D–G: chamfer, leaf lip register, 1590A13 draw latch, apron brush)**
 ![TBS-001 Hinged Panel — Sheet 16: Pull-Out Corner Apron](assets/hingepanel-sheet16.png)
 
 ---
@@ -548,11 +548,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,131<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,201<!-- END costing:hp-panel-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,087<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,185<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,787<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,539<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,463<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$3,106<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,243<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,543<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,624<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,389<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,580<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,373<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

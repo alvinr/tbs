@@ -50,7 +50,7 @@ from tbs_constants import LT_HOUSING_RING_R, LT_HOUSING_RING_N, LT_HOUSING_RING_
 from tbs_constants import (LT_HOUSING_R, LT_CAGE_TOP, LT_CAGE_BOT, LT_DRUM_OR, LT_SHELL_ARC, LT_CAP_OD, LT_TOPRING_H, LT_COLLAR_H, LT_TOPRING_BOLT_L, LT_COLLAR_BOLT_L,  # light-trap audit 2026-12-18
                            LT_TOPRING_BOLT_ENGAGE, LT_COLLAR_BOLT_ENGAGE, LT_SEAT_CSK_D, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_FRAME_ANCHOR_PITCH, LT_HANDLE_STILE_PLUG_H,
                            PIVOT_HUB_Z, PIVOT_HUB_OD, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, HP_HINGE_BRKT_H, HP_HINGE_BRKT_L, HP_HINGE_BRKT_ZS, HP_FIXED_PLY_T, HP_FIXED_BOX_YD1, PANEL_Z_TOP, WALKWAY_GRATE_CLIP_N)
-from tbs_constants import (LT_WIPER_N, LT_WIPER_HOLDER_FL, LT_HOLDER_RIVET_PITCH, LT_END_SEAL_W, LT_LAP_H, LT_SIDE_SEAL_T, DRUM_CY, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, HP_EPDM_W,
+from tbs_constants import (LT_WIPER_N, LT_WIPER_HOLDER_FL, LT_HOLDER_RIVET_PITCH, APRON_BRUSH_H, APRON_BRUSH_FL_H, APRON_BRUSH_REACH, APRON_BRUSH_Z0, APRON_BRUSH_SCREW_PITCH, APRON_BASE_TOP, LT_CAGE_BOT, LT_END_SEAL_W, LT_LAP_H, LT_SIDE_SEAL_T, DRUM_CY, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, HP_EPDM_W,
                            LT_HBAR_T, LT_HBAR_CLIP_L, LT_HBAR_CLIP_RIVETS, LT_STRIP_LEG, LT_STRIP_T)  # light-trap DP8010 + baffle EPDM + L-clip demand
 from tbs_constants import PDH_MOUNT_BOLT_L, PDH_MOUNT_WASHER_T, PDH_PLATE_T, PDH_ADAPT_T, PDH_MOUNT_ENGAGE  # front-plate mount bolt
 from tbs_constants import (SPRAY_MANIFOLD_TIES, SPRAY_MANIFOLD_TIE_LOOP, SPRAY_MANIFOLD_TIE_X0, SPRAY_MANIFOLD_TIE_PITCH, SPRAY_BAR_HOSE_L, SP2_SCREW_HEAD_H, STEEL_ANGLE_T, WF3_WALL_BOLTS, RWK_CLEAT_WALL_BOLTS, FP_BR_PLATE_WALL_BOLTS, HP_FRAME_VERT_L, HP_FRAME_TOP_L, HP_FRAME_JAMB_L, HP_FRAME_NEAR_L, HP_FRAME_FAR_L,  # hinged-panel 2×2 frame cut list
@@ -1841,14 +1841,14 @@ PARTS: list[Part] = [
     Part("panel-bottom-apron-screws", "#10-24 × 1-3/4in Phillips flat-head machine screw, zinc-plated steel (100-pack) — apron lip cleats B1", "fasteners-hardware",
          "panel", 1, "100-pack", 19.08, 19.08, "McMaster-Carr", part_no="90273A423", url="https://www.mcmaster.com/90273A423/", datasheet="eng-specs/90273A423_Zinc-Plated Steel Phillips Flat Head Screw.pdf",
          spec="10 used: up through each B1 lip cleat, countersunk (82°) into its underside so the strip's register face stays flat — 8 into the rivet nuts, 2 into tapped #10-24 holes in the fixed left box's 4mm bottom plate (past the rivet nut's grip). 36mm of ply + the 0.8mm rivet-nut flange leaves ~7mm in the 12mm rivet nut. $19.08/100 (checked 2026-12-18)."),
-    Part("ll-wiper-brush", "Tight-seal strip brush, 5/16in backing, black nylon, 8 ft (McMaster 74405T126) — apron-base cage-bottom brush", "seals-gaskets",
-         "panel", 1, "8ft", 28.88, 28.88, "McMaster-Carr", part_no="74405T126", url="https://www.mcmaster.com/74405T126/",
-         spec="One 962mm length across the drum-cage width (Yd700–1662) on the top of the fixed apron base (Z130), its bristles sweeping the swinging cage's bottom (Z140) to close the center floor gap (3D apron_base_geom 'Apron base top brush'; named on hingepanel Sheets 8/9). Same SKU as the running-gap wiper (lightlock line). $28.88 firm (2026-11-23).",
-         datasheet="eng-specs/74405T126_Tight-Seal Strip Brush with Nylon Bristles.PDF"),
-    Part("ll-wiper-holder", "Center-channel aluminum holder for 5/16in strip brush, 8 ft (McMaster 8813T426) — apron-base cage-bottom brush", "seals-gaskets",
-         "panel", 1, "8ft", 35.15, 35.15, "McMaster-Carr", part_no="8813T426", url="https://www.mcmaster.com/8813T42-8813T426/",
-         spec="Holds the apron-base brush (one 962mm cut). The holder is 12.2mm tall and the gap it closes is only 10mm (base top Z130 → cage bottom Z140), so its channel sits in a routed groove in the base top — the mount is not yet detailed on Sheet 16. Same SKU as the running-gap holders (lightlock line). $35.15 firm (2026-11-23).",
-         datasheet="eng-specs/8813T426_Holder for Tight-Seal Conveyor Brushes.pdf"),
+    Part("panel-apron-brush", "Flanged strip brush, 3/4in overall, black nylon, ≥1m — apron-base brush on the base's interior face", "seals-gaskets",
+         "panel", 1, "ea", 15, 40, "McMaster-Carr",
+         spec=f"One {DRUM_CAGE_YD_R - DRUM_CAGE_YD_L:.0f}mm length across the drum-cage width (Yd{DRUM_CAGE_YD_L:.0f}–{DRUM_CAGE_YD_R:.0f}), its flat flange screwed to the INTERIOR face of the fixed apron base (Z{APRON_BRUSH_Z0:.0f}–{APRON_BRUSH_Z0 + APRON_BRUSH_FL_H:.0f}), bristles standing up past the base top (Z{APRON_BASE_TOP}) {APRON_BRUSH_REACH}mm into the swinging cage's back bottom rail (Z{LT_CAGE_BOT}) to close the center floor gap (hingepanel Sheet 16 Detail G; 3D apron_base_geom). SPEC: straight flat-flange strip brush, {APRON_BRUSH_H}mm (3/4in) overall flange-bottom → bristle tip — the shortest made; black nylon, 0.006–0.010in; flange pre-punched or drillable for #8 screws; cut to length. Decided 2026-12-19 (Option A, face mount — replaces the 74405T126 + 8813T426 that could not fit the 10mm gap). SKU pending — being sourced; est. $15–40.",
+         note="2026-12-19: new — face-mounted 3/4in brush replaces the apron 74405T126 + 8813T426 (SKU pending)"),
+    Part("panel-apron-brush-screws", "#8 × 5/8in pan-head wood screw, zinc (100-pack) — apron-base brush flange", "fasteners-hardware",
+         "panel", 1, "pack-100", 5, 8, "McMaster-Carr",
+         spec=f"{math.ceil((DRUM_CAGE_YD_R - DRUM_CAGE_YD_L) / APRON_BRUSH_SCREW_PITCH) + 1} used: through the apron-brush flange (panel-apron-brush) into the 18mm ply base's interior face @ {APRON_BRUSH_SCREW_PITCH}mm, one ~10mm in from each end; pilot-drill Ø2.8. Phillips pan head, zinc-plated steel, #8 × 5/8in (15.9mm). SKU pending — McMaster default; est. $5–8 per 100.",
+         note="SKU pending — McMaster default (estimate, 2026-12-19)"),
     Part("wood-glue", "Titebond II Premium wood glue, 16 oz", "adhesives-finishes",
          "panel", 1, "16 oz", 8.98, 8.98, "Home Depot", part_no="5004", url="https://www.homedepot.com/p/Titebond-II-16-oz-Premium-Wood-Glue-5004/100144210",
          spec="Water-resistant PVA (ANSI Type II) for the apron's B2 battens → strips (with the 90031A201 screws). Home Depot store SKU 107209, $8.98 (checked 2026-12-18)."),

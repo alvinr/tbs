@@ -2869,7 +2869,9 @@ def sheet16():
     from tbs_constants import (PANEL_FLOOR_GAP_SIDE as ATOP, PANEL_FLOOR_GAP as PBOT_CTR,
                                PANEL_CORNER_YD_L as jL, PANEL_CORNER_YD_R as jR, LT_CAGE_BOT,
                                DRUM_CAGE_YD_L as cgL, DRUM_CAGE_YD_R as cgR, APRON_FIX_W,
-                               LEFT_SUBPLATE_YD0 as SP0, LEFT_SUBPLATE_YD1 as SP1, FLOOR_PLATE_T as SPT)
+                               LEFT_SUBPLATE_YD0 as SP0, LEFT_SUBPLATE_YD1 as SP1, FLOOR_PLATE_T as SPT,
+                               APRON_BRUSH_H, APRON_BRUSH_FL_H, APRON_BRUSH_FL_T, APRON_BRUSH_REACH, APRON_BRUSH_Z0,
+                               APRON_BRUSH_SCREW_PITCH, APRON_BRUSH_SCREW_L, LT_FRAME_RHS, DRUM_CAGE_X1)
     WID  = PW
     sL, sR = HP_JAMB_YD_L, HP_JAMB_YD_R + BRACE_RHS   # pull-out strips end at the center-zone jambs (3D _STRIP_NEAR/_FAR)
     STUB = WID - APRON_FIX_W     # 2162 — far pull-out strip ends here; beyond it is the TRAVELLING pivot-corner leaf
@@ -2949,6 +2951,12 @@ def sheet16():
             color="#1763C8", lw=1.6, ls=(0, (6, 3)))
     ax.text(WID / 2, ez + ATOP + 20, f"swinging leaf bottom (stepped Z{PBOT_CTR} ctr / Z{ATOP} corners)",
             ha="center", fontsize=6.6, color="#1763C8", **FONT)
+    # APRON BRUSH on the base's interior face across the drum-cage width (Detail G): flange below Z130, bristles up to the cage
+    ax.add_patch(Rectangle((cgL, ez + APRON_BRUSH_Z0), cgR - cgL, APRON_BRUSH_FL_H, fc="#4A4A4A", ec=C_OUT, lw=0.8, zorder=7))
+    ax.add_patch(Rectangle((cgL, ez + APRON_BRUSH_Z0 + APRON_BRUSH_FL_H), cgR - cgL, LT_CAGE_BOT - APRON_BRUSH_Z0 - APRON_BRUSH_FL_H,
+                           fc="#151515", ec="none", hatch="||||", alpha=0.85, zorder=7))
+    _leader(ax, cgL + 60, ez + APRON_BRUSH_Z0 + APRON_BRUSH_FL_H / 2, cgL + 30, ez + 98,
+           "APRON BRUSH on the base's interior face (Detail G)", color=C_OUT, font=FONT_B, fs=6, ha="left", lbl_bg=True)
     draw_dim_h(ax, 0, sL, ez - 45, f"{fmt_mm(sL)} near strip", fs=6, font=FONT)
     draw_dim_h(ax, sL, sR, ez - 45, f"{fmt_mm(sR - sL)} drum-bay center (fixed, jamb to jamb)", fs=6, font=FONT)
     draw_dim_h(ax, sR, STUB, ez - 45, f"{fmt_mm(STUB - sR)} far strip", fs=6, font=FONT)
@@ -3092,6 +3100,44 @@ def sheet16():
     _leader(ax, f0 + 61, SJ + 92, f0 + 150, SJ + 104, "B1 + B2 COPLANAR on the door\nside — the span latch needs no\nshim and no darkroom reach", color="#3C6A96", font=FONT_B, fs=6, ha="left")
     ax.text(f0 + 90, 26, "exterior-operated (cargo doors open in use); nothing projects past the darkroom face → clears the film beam", ha="center", va="center", fontsize=5.1, color="#555", **FONT)
 
+    # ══ DETAIL G (bottom center) — apron brush on the base's interior face, under the cage back bottom rail ══
+    SG, g0, gbz, GZ0 = 5.5, 1150, -600, 108
+    def gG(x, z): return (g0 + x * SG, gbz + (z - GZ0) * SG)
+    RX0 = DRUM_CAGE_X1 - LT_FRAME_RHS                                                                  # rail exterior face X
+    TIP = LT_CAGE_BOT + APRON_BRUSH_REACH
+    FTOP = APRON_BRUSH_Z0 + APRON_BRUSH_FL_H
+    LXG, RXG = gG(-14, 0)[0], gG(PANEL_CORNER_T + 26, 0)[0]                                             # label columns
+    ax.text(gG(25, 0)[0], -98, "DETAIL G — apron brush (drum-bay center)", ha="center", fontsize=9.5, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(gG(25, 0)[0], -116, "section across the base · ext LEFT → int RIGHT · closed · ~5:1", ha="center", fontsize=6.0, color=C_DIM, **FONT)
+    ax.add_patch(Polygon([gG(AX0, GZ0), gG(PANEL_CORNER_T, GZ0), gG(PANEL_CORNER_T, BASE_TOP), gG(AX0, BASE_TOP)], closed=True,
+                         fc=C_FIXP, ec=C_OUT, lw=1.4, hatch="///", zorder=3))                         # fixed base (broken below)
+    ax.plot([gG(AX0 - 3, 0)[0], gG(PANEL_CORNER_T + 3, 0)[0]], [gbz] * 2, color=C_OUT, lw=0.8, ls=(0, (6, 2, 1, 2)), zorder=4)
+    ax.add_patch(Rectangle(gG(RX0, LT_CAGE_BOT), LT_FRAME_RHS * SG, LT_FRAME_RHS * SG, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=3))   # cage back bottom rail
+    ax.add_patch(Rectangle(gG(RX0 + LT_FRAME_T, LT_CAGE_BOT + LT_FRAME_T), (LT_FRAME_RHS - 2 * LT_FRAME_T) * SG,
+                           (LT_FRAME_RHS - 2 * LT_FRAME_T) * SG, fc=BG, ec=C_OUT, lw=0.6, zorder=4))
+    ax.add_patch(Rectangle(gG(PANEL_CORNER_T, APRON_BRUSH_Z0), APRON_BRUSH_FL_T * SG, APRON_BRUSH_FL_H * SG, fc="#4A4A4A", ec=C_OUT, lw=1.0, zorder=5))
+    for k in range(6):
+        bx = gG(PANEL_CORNER_T + 0.3 + k * (APRON_BRUSH_FL_T - 0.6) / 5, 0)[0]
+        ax.plot([bx, bx], [gG(0, FTOP)[1], gG(0, LT_CAGE_BOT)[1]], color="#151515", lw=0.7, zorder=5)
+        ax.plot([bx, bx - 1.2 * SG], [gG(0, LT_CAGE_BOT)[1]] * 2, color="#151515", lw=0.7, zorder=5)   # tips lay over on the rail
+    _draw_bolt(ax, *gG(PANEL_CORNER_T + APRON_BRUSH_FL_T - APRON_BRUSH_SCREW_L / 2, APRON_BRUSH_Z0 + APRON_BRUSH_FL_H / 2),
+               APRON_BRUSH_SCREW_L * SG, d=4.2 * SG, vertical=False, head=+1, end="point", zb=6)
+    _leader(ax, *gG(RX0 + LT_FRAME_RHS * 0.8, LT_CAGE_BOT + LT_FRAME_RHS * 0.7), RXG, gG(0, LT_CAGE_BOT + LT_FRAME_RHS - 6)[1],
+           "cage back BOTTOM rail\n(2×2 SHS) — swings off\nthe brush with the panel", color=C_OUT, fs=6, ha="left")
+    _leader(ax, *gG(PANEL_CORNER_T + 1.2, LT_CAGE_BOT - 3), RXG, gG(0, LT_CAGE_BOT - 1)[1],
+           f"bristles {fmt_mm(TIP - FTOP)} free, tips\n{fmt_mm(APRON_BRUSH_REACH)} past the rail bottom", color=C_OUT, fs=6, ha="left")
+    _leader(ax, *gG(PANEL_CORNER_T + APRON_BRUSH_FL_T, APRON_BRUSH_Z0 + 0.8), RXG, gG(0, GZ0 + 3)[1],
+           f"3/4in FLANGED STRIP BRUSH, black\nnylon, {fmt_mm(cgR - cgL)} (Yd{fmt_num(cgL)}–{fmt_num(cgR)})", color=C_OUT, font=FONT_B, fs=6, ha="left")
+    _leader(ax, *gG(PANEL_CORNER_T + APRON_BRUSH_FL_T + 1.5, APRON_BRUSH_Z0 + APRON_BRUSH_FL_H / 2), RXG, gG(0, APRON_BRUSH_Z0 + 1)[1],
+           f"#8 × 5/8in pan-head wood\nscrew @ {APRON_BRUSH_SCREW_PITCH}mm, pilot Ø2.8", color=C_OUT, font=FONT_B, fs=6, ha="left")
+    _leader(ax, *gG(AX0 + 5, GZ0 + 6), LXG, gG(0, GZ0 + 3)[1], f"FIXED BASE, 18mm\nply, top Z{fmt_num(BASE_TOP)}", color="#5A3F10", font=FONT_B, fs=6, ha="right")
+    WIT = dict(color="#AEAEAE", lw=0.5, ls=(0, (1, 3)), zorder=4)
+    for z, x in ((APRON_BRUSH_Z0, PANEL_CORNER_T), (TIP, PANEL_CORNER_T + 1)):
+        ax.plot([gG(-8, 0)[0], gG(x, 0)[0]], [gG(0, z)[1]] * 2, **WIT)
+    ax.plot([gG(6, 0)[0], gG(AX0, 0)[0]], [gG(0, BASE_TOP)[1]] * 2, **WIT)
+    draw_dim_v(ax, gG(8, 0)[0], gG(0, BASE_TOP)[1], gG(0, LT_CAGE_BOT)[1], f"{fmt_mm(LT_CAGE_BOT - BASE_TOP)} GAP", fs=5.8, font=FONT)
+    draw_dim_v(ax, gG(-6, 0)[0], gG(0, APRON_BRUSH_Z0)[1], gG(0, TIP)[1], f"{fmt_stock(APRON_BRUSH_H)} BRUSH", fs=5.8, font=FONT)
+
     # ══ notes ══
     draw_notes(ax, [
         "PULL-OUT CORNER APRON — operation",
@@ -3102,7 +3148,7 @@ def sheet16():
         "• DRAW LATCHES (Detail F): McMaster 1590A13 toggle draw latches, 4 per strip. TWO BOTTOM latches on the INTERIOR (darkroom) face (one at each strip END) span the strip↔base joint (keeper on the fixed base) and draw the strip DOWN onto its 45° chamfer seat. TWO EXTERIOR SPAN latches (one at each strip END) bridge B1↔B2 on the DOOR side (keeper on B1/leaf, body on B2/strip) and draw the strip UP against the leaf/lip. Keeping the top-joint clamp on the coplanar exterior battens keeps it OFF the darkroom face — clear of the film-plane beam that an interior top latch fouled (no shim, no darkroom reach). Nothing passes through the strip or the lip. Light-duty + cheap (1× 10-pack, $9.85, covers all 8 + 2 spare).",
         "• DATUM: the leaf's repeatable hard close-stop sets the strip's top datum (lip on the leaf exterior); the bottom locates in the fixed chamfer. The lip + chamfer LOCATE the strip; the draw latches CLAMP it (2 bottom inside + 2 exterior span). Released, nothing captures the strip — it simply slips up out of the chamfer.",
         "• TRANSPORT: release all four latches (2 bottom from inside + 2 span from the door side), lift each strip up off its chamfer seat and strap it inside; the empty corner lets the leaf sweep through. No floor hinge — nothing folds onto the tray.",
-        f"• CENTER (drum bay, Yd {fmt_num(sL)}–{fmt_num(sR)}, jamb to jamb): NO pull-out — the fixed base closes Z0–{int(BASE_TOP)} and the drum's own cage seals Z{fmt_num(BASE_TOP)}→{int(BAYB)} (bay cap) as it sweeps. Base continuous under the bay.",
+        f"• CENTER (drum bay, Yd {fmt_num(sL)}–{fmt_num(sR)}, jamb to jamb): NO pull-out — the fixed base closes Z0–{int(BASE_TOP)} and the drum's own cage seals Z{fmt_num(BASE_TOP)}→{int(BAYB)} (bay cap) as it sweeps. Base continuous under the bay. The {fmt_mm(LT_CAGE_BOT - BASE_TOP)} base↔cage gap is closed by a 3/4in flanged strip brush screwed to the base's interior face (Yd {fmt_num(cgL)}–{fmt_num(cgR)}), bristles sweeping the cage's back bottom rail (Detail G).",
         "• LIGHT SEAL: light-tight joints with EPDM at every seam — the 45° base↔strip chamfer, the strip↔lip butt, and the strip ends↔jambs. The strip lifts straight off its chamfer seat — no binding.",
     ], WID + 380, 892, spacing=19, fs=5.5, title_fs=6.4, color="#403000",
        title_color="#806010", width=450, wrap=50, border_color="#806010", font=FONT)

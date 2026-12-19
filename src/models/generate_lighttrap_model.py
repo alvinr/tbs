@@ -80,7 +80,7 @@ from tbs_constants import (LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_BRG_BOR
 from tbs_constants import HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_TAB_T, HP_LATCH_FACE_X, HP_LATCH_CAM_D, HP_LATCH_STRIKE_T
 from tbs_constants import PANEL_CORNER_YD_L, PANEL_CORNER_YD_R
 from tbs_constants import DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, CARGO_DOOR_LEAF_T
-from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_ANCHOR_PITCH, LT_FRAME_RHS, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
+from tbs_constants import HP_APERTURE_R, HP_FIXED_PLY_T, HP_FIXED_BOX_T, HP_CUT_SEAL_W, HP_PULL_HANDLE_YD, HP_PULL_HANDLE_Z, LT_DRUM_HANDLE_Z, LT_HANDLE_STILE_W, HP_LATCH_H, HP_LATCH_BAR_W, HP_LATCH_TAB_IN, HP_LATCH_STRIKE_IN, HP_LATCH_HEAD_L, HP_LATCH_HEAD_D, HP_LATCH_SHANK_D, HP_LATCH_CAM_REACH, HP_LATCH_CAM_T, HP_LATCH_ARM_L, HP_LATCH_ARM_D, LT_FRAME_ANCHOR_PITCH, LT_FRAME_RHS, LT_BRG_OD, LT_BAY_EDGE_L_LEG, LT_BAY_EDGE_L_T, LT_SIDE_SEAL_T, PIVOT_PLATE_BOLT_D, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD, PIVOT_COLLAR_H, PIVOT_THRUST_OD, PIVOT_THRUST_H, APRON_BASE_TOP, APRON_BRUSH_Z0, APRON_BRUSH_FL_H, APRON_BRUSH_FL_T, APRON_STRIP_T, APRON_CHAM, APRON_LIP_DROP, APRON_B2_GAP, APRON_B2_H, APRON_LATCH_W, APRON_LATCH_PRJ, APRON_LATCH_BODY_H, APRON_LATCH_KEEPER_H, APRON_LATCH_KEEPER_T, APRON_LATCH_GAP, APRON_LATCH_IN_STILE, APRON_LATCH_IN_BAY
 from tbs_constants import (HP_CORNER_BAYS, hp_skin_gap, HP_UCH_LEG, HP_UCH_W, HP_UCH_H, HP_UCH_T, HP_SKIN_STANDOFF,
                            HP_RIB_W, HP_RIB_T, HP_NOTCH_CLR, HP_SKIN_NOTCHES)
 from tbs_constants import HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_EPDM_W, HP_EPDM_GAP, HP_TOP_LANDING_H, HP_TOP_LANDING_Z0, HP_TOP_LANDING_L, BRACE_RHS, PANEL_SKIN_T, BAY_BACK_X, HP_STILE_W, DOOR_FRAME_X0, HP_TOP_RAIL_D, HP_BOX_BOLT_D, HP_BOX_BOLT_L, HP_BOX_SLEEVE_OD, HP_BOX_SLEEVE_L, HP_BOX_NUT_H, HP_BOX_NUT_W, HP_BOX_BOLT_YD, HP_BOX_BOLT_ZS, HP_STILE_CL_YD, HP_FIXED_BOX_YD1, HP_FAR_BOX_YD0, HP_FAR_BOX_D, HP_STILE_Z0, HP_STILE_YD0, LT_STAY_ANCHOR_Z, LT_STAY_RING_YD, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD, LT_STAY_RING_H
@@ -1406,8 +1406,9 @@ def apron_base_geom():
     """FIXED full-width base (Z8..130, on the floor-anchor sub-plate), continuous — never moves. 18mm ply (X22..40), built as ONE
     continuous prism per Yd zone (chamfer integral to the base, not a separate wedge): the corner zones
     have the 45° chamfered top (ext-low X22=Z112 → int-high X40=Z130) = the pull-out strip seat (Sheet 16
-    Detail D); the center + far-pivot top is flat at Z130. Plus a strip brush over the drum-cage width
-    (Z130→140) sweeping the swinging cage bottom to close the center gap."""
+    Detail D); the center + far-pivot top is flat at Z130. Plus a 3/4in flanged strip brush screwed to the base's
+    interior face across the drum-cage width, its bristles standing up past Z130 to sweep the swinging cage's back
+    bottom rail (Z140) and close the center gap (Sheet 16 Detail G). Bristles drawn to the rail bottom."""
     cgL, cgR = ov.DRUM_CAGE_YD_L, ov.DRUM_CAGE_YD_R      # 700, 1662 — cage width the top brush spans
     segs = [(_STRIP_NEAR[0], _STRIP_NEAR[1], True),      # near corner — chamfered strip seat
             (_STRIP_NEAR[1], _STRIP_FAR[0], False),      # center drum bay — flat top
@@ -1419,10 +1420,11 @@ def apron_base_geom():
         top = [(40, APRON_BASE_TOP), (APRON_X0, _Z_BODY)] if cham else [(40, APRON_BASE_TOP), (APRON_X0, APRON_BASE_TOP)]
         parts.append(_prism_xz("Apron fixed base (chamfered seat)" if cham else "Apron fixed base",
                      [(APRON_X0, FLOOR_PLATE_T), (40, FLOOR_PLATE_T)] + top, y0, y1 - y0, C_PLY, 1.0))
-    parts.append(ruby_box("Apron base top brush (cage)", -1, cgL, APRON_BASE_TOP, 30, cgR - cgL, LT_CAGE_BOT - APRON_BASE_TOP, color=C_SEAL))
+    zb, zf = APRON_BRUSH_Z0, APRON_BRUSH_Z0 + APRON_BRUSH_FL_H
+    parts.append(ruby_box("Apron base brush flange (interior face)", 40, cgL, zb, APRON_BRUSH_FL_T, cgR - cgL, APRON_BRUSH_FL_H, color=C_SEAL))
     for i in range(int((cgR - cgL) // 12)):
         yc = cgL + 6 + i * 12
-        parts.append(ruby_box("Apron base brush bristle", 8, yc, APRON_BASE_TOP, 2, 2, LT_CAGE_BOT - APRON_BASE_TOP, color="#141414"))
+        parts.append(ruby_box("Apron base brush bristle", 40.5, yc, zf, 1.5, 2, LT_CAGE_BOT - zf, color="#141414"))
     return '\n'.join(parts)
 
 

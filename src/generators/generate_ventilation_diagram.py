@@ -332,9 +332,9 @@ def draw_sheet1():
     DRUM_BOX_MID_Y = CY + CH / 2  # vertical center of drum box
     DRUM_BOX_TOP_Y = CY + CH      # top of drum box
     # Note box — placed above the drum box, right-aligned just inside the sheet edge (xlim W).
-    NOTE_RX = 597.5               # right edge of note box
-    NOTE_W  = 92.5                # note box width
-    NOTE_H  = 27.5                # note box height
+    NOTE_RX = 585               # right edge of note box
+    NOTE_W  = 80                # note box width
+    NOTE_H  = 10                # note box height
     NOTE_LX = NOTE_RX - NOTE_W
     NOTE_CX = NOTE_LX + NOTE_W / 2
     NOTE_CY = DRUM_BOX_TOP_Y + 22.5  # above drum box
@@ -351,7 +351,7 @@ def draw_sheet1():
     # Leader arrow from note bottom to drum box top-center
     DRUM_BOX_CX = DRUM_BOX_X + 18.75  # drum box horizontal center
     ax.annotate("", xy=(DRUM_BOX_CX, DRUM_BOX_TOP_Y),
-                xytext=(NOTE_CX, NOTE_CY - NOTE_H / 2),
+                xytext=(NOTE_CX, NOTE_CY - NOTE_H / 2 - 2),
                 arrowprops=dict(arrowstyle="->", color="#C07030", lw=1.0),
                 zorder=12)
 
@@ -360,9 +360,9 @@ def draw_sheet1():
     # slide). The LEFT film rails (TL+BL) lift out of their saddles + the LEFT WALKWAY
     # (X 280–580mm) lifts out so the swinging cage can transition the X=260 rail plane.
     # The walkway is LOWERED (deck Z=130) and stays in place during camera operation.
-    TN_W  = 92.5
-    TN_H  = 23.75
-    TN_RX = 597.5
+    TN_W  = 80
+    TN_H  = 10
+    TN_RX = 585
     TN_LX = TN_RX - TN_W
     TN_CX = TN_LX + TN_W / 2
     TN_CY = CY - 13.75             # just below drum box bottom
@@ -378,7 +378,7 @@ def draw_sheet1():
             fontweight="bold", zorder=12)
     # Leader arrow from note top to drum box bottom-center
     ax.annotate("", xy=(DRUM_BOX_CX, CY),
-                xytext=(TN_CX, TN_CY + TN_H / 2),
+                xytext=(TN_CX, TN_CY + TN_H / 2 + 2),
                 arrowprops=dict(arrowstyle="->", color="#1565C0", lw=1.0),
                 zorder=12)
 

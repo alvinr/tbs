@@ -25,8 +25,8 @@ supplier live.
 A bin-packer nests all pieces of one grade and thickness onto the fewest 4×8 sheets, **mixing
 pieces across subsystems**. Every layout is **guillotine-cuttable**: each cut is a straight 90°
 edge-to-edge pass. The drawing numbers the cuts (dashed red) in
-cutting order and gives the sheet and cut counts. The packer allows only the **1mm nominal-size
-slack** (a full-width 1,220mm piece cuts from a 1,219mm sheet), so no piece runs past a sheet edge or
+cutting order and gives the sheet and cut counts. Every piece must fit its space
+exactly (no slack), and a 6mm saw-kerf allowance is kept between neighboring pieces, so no piece runs past a sheet edge or
 into a neighbor. It minimizes the sheet count first, then the number of cuts. ↻ marks a piece rotated 90° to fit, and
 shaded pieces are fixed.
 

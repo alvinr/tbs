@@ -1334,19 +1334,14 @@ def far_bay_wall_frame():
 
 def near_bay_wall_frame():
     """NEAR bay wall (pinhole side / right) — mirror of the far wall: at the mouth edge the HDPE blind-rivets STRAIGHT
-    into the near cage post (no L-angle — hingepanel Sheet 2). Plus the rivet row fixing the Fan-B ply band's bottom
-    edge along the near bottom beam (corner_beams)."""
+    into the near cage post (no L-angle — hingepanel Sheet 2). The Fan-B ply band is held by its welded frame tabs +
+    M8 (hingepanel Sheet 13, fan_b_band), not rivets."""
     yL = ov.DRUM_CAGE_YD_L                 # 700 — near cage face
-    yn = CUT                               # 180 — near frame edge (left swing stile)
     xf = ov.BAY_FRONT_X                    # -890 — bay mouth
     z0, z1 = PANEL_FLOOR_GAP_SIDE, LT_CAGE_TOP   # 282 .. 2234 — bay-wall bottom RAISED to the leaf-bottom line, ABOVE the fold-down apron's seal gap (Sheet 16: the apron's gap + fold path are clear)
     t = ov.BAY_WALL_T
     rr = 5
     p = []
-    ny = int((yL - yn - 80) // LT_RIVET_PITCH)
-    for i in range(ny + 1):
-        p.append(draw.ruby_cylinder("Near bay rivet", -6, yn + 40 + i * LT_RIVET_PITCH, CORNER_BOT + 20, rr, 6, axis="x", n=8,
-                                    color="#C9CCD2"))
     # rivet line down the drum-side edge STRAIGHT into the near cage post
     nz = int((z1 - z0 - 120) // LT_RIVET_PITCH)
     for i in range(nz + 1):

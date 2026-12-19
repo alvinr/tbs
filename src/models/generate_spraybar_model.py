@@ -481,7 +481,7 @@ def build_feed_pole():
                                     SPRAY_FEED_BARB_IN, color=C_FITTING, axis="y"))
     parts.append(draw.ruby_cylinder("Center Feed Elbow Barb", cx, ey, poly_cz + body, barb_r,
                                     SPRAY_FEED_BARB_IN, color=C_FITTING, axis="z"))
-    # grey zip-tie loops binding the hose to the pole at ~200mm intervals (report §3.12)
+    # UV-black zip-tie loops binding the hose to the pole at ~200mm intervals (report §3.12)
     for q1, q2 in ((O, M), (M, A)):
         dd = (0.0, q2[1] - q1[1], q2[2] - q1[2])
         seg_l = math.sqrt(dd[1] ** 2 + dd[2] ** 2)
@@ -501,7 +501,7 @@ def build_feed_pole():
                 loop.append((cyz[0] + ca, cyz[1] + sb * vh[1], cyz[2] + sb * vh[2]))
             for k in range(10):
                 parts.append(draw.ruby_pipe("Zip Tie", loop[k], loop[(k + 1) % 10], 1.2,
-                                          color="#888888", n=6))
+                                          color=C_TIE, n=6))
     return '\n'.join(parts)
 
 

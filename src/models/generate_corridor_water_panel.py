@@ -313,10 +313,10 @@ def tote_restraint():
             p.append(draw.ruby_cylinder("D-Ring Holder", front_x - 6, ydh, bz + bar_h / 2, 16, 10,
                                       color=draw.C_STEEL, axis="x"))
     # Wall joist hangers — ONE identical 2-bolt hanger per bar (symmetric pair, fab-identical), each
-    # through-bolted (2× M12×65) to its own exterior backing plate. 8 hangers × 2 bolts = 16 wall
+    # through-bolted (2× M12×70) to its own exterior backing plate. 8 hangers × 2 bolts = 16 wall
     # penetrations (same as the old 4 hangers × 4 bolts); each bar-end carries only ¼ of the tote
     # thrust (~1.8 kN loaded) so a 2-bolt hanger runs SF ~9 (ibc_frame_load.py). The bolt is drawn as
-    # a generic through-bolt cylinder; the M12×65 length spec lives in the 2D drawings + parts.py.
+    # a generic through-bolt cylinder; the M12×70 length spec lives in the 2D drawings + parts.py.
     # Backing plate is TALL (rotated 90°): the 2 through-bolts stack VERTICALLY, one ≥50mm BELOW the seat
     # and one ≥50mm ABOVE the bar, so there is wrench clearance to tighten them (the natural joist-hanger
     # pattern). The pocket back-plate + exterior backing plate both grow to span the bolt pair.
@@ -515,7 +515,8 @@ MOUTH_SPINE_X   = (FRONT_X + S + 6, BACK_X)     # clear of the front frame's Yd 
 MOUTH_SPINE_Z   = (ov.FLOOR_PLATE_T, 280)       # on the sub-plate; top above the waste clips
 MOUTH_WASTE_CLIP_XS = (4800, 5040)              # DV-02 waste clips on the +Yd face, either side of the P-02→ACC-02 hole
 MOUTH_RECYCLE_X = 4900                          # P-02→ACC-02 crossing X (−X of the ACC-01/P-01 column) — drilled through the spine
-MOUTH_CLEAT     = (2 * EQT, 100)                # rear cleat X × Z (screwed to the board's +Yd face and the rear panel)
+SPINE_CLEAT_W   = 2 * EQT - 1                   # 35 — spine → rear-panel cleat width: cut from a 35mm offcut strip (plywood band C1), 1mm under the 2-ply stack it laps
+MOUTH_CLEAT     = (SPINE_CLEAT_W, 100)          # rear cleat X × Z (screwed to the board's +Yd face and the rear panel)
 MOUTH_CLIPS = ((4790, MOUTH_WASTE_Z, 1), (5060, MOUTH_WASTE_Z, 1), (4760, MOUTH_BLUE_Z, -1), (4960, MOUTH_BLUE_Z, -1))   # (X, Z, tab)
 BROWN_TAP = (4880, CTR_Y - PORT_REACH - PORT_ADAPTER_L, ov.IBC_PALLET_H + 140)   # (4880,1101,308) — the SINGLE shared
 #   tap RAISED +50mm (was +90/z258) to lift the P-02/P-05 brown inlet runs clear of the blue supply trunk's
@@ -1024,7 +1025,6 @@ SB_FAR_NOTCH = (PXC - SB_FAR_SLIT_R, PXC + SB_FAR_SLIT_R, ACC_PZ - RP - 12, _piz
 #   the strip below it (from the board foot) ties the two halves together.  The drop P-clips with the loop in the slit
 #   and the tab on a block on the board face beside it (SB_FAR_SLIT_CLIP_Z)
 SB_FAR_SLIT_CLIP_Z = (500, 700)
-SB_NEAR_NOTCH = (PXC - RP - 12, SB_X1, SB_NEAR_Z[0], 480)   # (x0, x1, z0, z1) — bottom +X corner notched around the ACC-01 Blue outlet drop (X=PXC)
 P05_LIFT_X, P05_CROSS_Z = 4900, 450   # P-05 inlet riser: rise before the pump column (the Blue trunk drops at X=PXC from Z383 to Z200)
 
 # ── 5mm ply-board CUT sizes (single source for every consumer: this model, the cut sheet, panel_layout).
@@ -1035,6 +1035,7 @@ REAR_TOP_Z = X1_CROSS_Z - RP - 5                # rear panel top: just under the
 #   busbar mounts on its front face above the pump shirt (top PANEL_TOP_Z), and P-03 -> X4 gets a full hole (at the X4 port height)
 PH_CUT = _r5dn(REAR_TOP_Z - S)                 # rear-panel board height
 BW_CUT = _r5dn(int(SB_X1 - SB_X0 - 2 * STEEL_ANGLE_T))   # 385 — pump-run board X length, between the two brackets' screw legs
+SB_NEAR_NOTCH = (PXC - RP - 12, SB_BX0 + BW_CUT, SB_NEAR_Z[0], 480)   # (x0, x1, z0, z1) — bottom +X corner notched around the ACC-01 Blue outlet drop (X=PXC); open to the board's +X end
 # Riser planes — the pipe back sits ~2.5mm off each board's corridor face (RP + gap), i.e. flush on it.
 # PORT-TURN planes: every run off a corridor pump port turns ONE elbow radius out of the port tip (the
 # elbow sits right on the port; the flex jumper moves to the first straight leg AFTER the turn).  The
@@ -1299,7 +1300,7 @@ def lower_spine(part="all"):
     if part in ("all", "boards"):
         p.append(draw.ruby_box("Drain-riser lower spine (18mm ply)", x0, y0, z0, x1 - x0, EQT, z1 - z0, color=draw.C_PLY))
         for cz in LOW_SPINE_CLEAT_Z:
-            p.append(draw.ruby_box("Drain-riser lower spine cleat (18mm ply)", x0, y0 - EQT, cz, 2 * EQT, EQT, 100, color=draw.C_PLY))
+            p.append(draw.ruby_box("Drain-riser lower spine cleat (18mm ply)", x0, y0 - EQT, cz, SPINE_CLEAT_W, EQT, 100, color=draw.C_PLY))
     for rx, zb, zt in () if part == "boards" else ((IBC4_DRAW_X, STACK_IN_Z, z1), (MERGE4[0], z0, WASTE_ENTRY_Z)):
         for frac in (0.25, 0.75):
             p.append(clip_on_block("Spine riser P-clip", rx, int(zb + (zt - zb) * frac), face, IBC4_DRAW_YD, True, flush_ok=True))

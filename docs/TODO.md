@@ -52,7 +52,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] DECIDE: top-tote cap pipes now hit the ceiling with the mats (X1_HI_Z pipe top Z2394 vs ceiling 2388) — (a) rail clearance 15 → ~5mm, or (b) a ¼in mat between the tiers (42.6mm headroom). Hold the re-send (overview, ibc-stack, construction, film-plane-mechanism, water) until decided.
 - [ ] DECIDE: CJ bolt — M12×80 (91280A735) is 7mm short for the stack (needs ≥87.3mm) → M12×90 (part number needed); the 3D CJ bolt should start at the head-washer face with IBC_CJ_BOLT_L.
 - [ ] DECIDE: walkway grating at full nominal size clashes 8–10mm with ~20 wall plates (the decks run wall to wall: 2,362 needed vs 2,342 between the 10mm plates) — (a) cut plan → the 3D's inset sizes, (b) full-size pieces notched ~10 × 100–120mm at each bracket plate, (c) shift the near/far decks 10mm inboard (left/right unsolved). grp-cutplan.png (from the 3D) and walkway Sheet 10 (nominal) already disagree.
-- [ ] Pivot floor plate (option C proposed: nut welded under each hole in a Ø24 ply counterbore) and tote straps (A front-to-back to an end-wall ring, or B side-to-side to low side-wall + upright rings) — options sent 2026-12-19.
+- [ ] DECIDED 2026-12-19, to implement with the re-send batch: pivot floor plate option C (an M12 weld nut under each of the 4 sub-plate holes, in a Ø24 ply counterbore — parts + floor-anchor map + hingepanel Sheet 10/18 + report); tote straps option A (front-bar ring → over the top tote lengthwise → a weld-on D-ring on the end wall in the 46mm side gap at each back corner, 2 per stack — 3D, stacking Sheet 2, report §4.2, parts).
 
 **Open — sourcing follow-ups**
 

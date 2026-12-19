@@ -515,10 +515,19 @@ def draw_sheet1():
 
 
 # ── Sheet-2 label helpers (measure real text extents so a label wraps to fit its box, else leads out) ──
-_LBL_FS = 5.4
-LEAD_STEP = 170            # min vertical spacing between leader labels in a sheet's label column (mm)
+_LBL_FS = 7.0              # in-box piece name
+_DIM_FS = 6.5              # in-box W×H
+_LEAD_FS = 7.0             # leader callout (name + W×H)
+_BADGE_FS = 6.0            # cut-order number
+_HEAD_FS, _SUB_FS = 11.0, 7.5
+LEAD_WRAP = 20             # characters per leader-callout line (keeps the label column narrow)
+LEAD_STUB_PT = 10          # leader run from the sheet edge out to its label column
+SHEET_GAP_PT = 16          # clear space between a sheet (or its label column) and the next sheet
+ROW_GAP_PT = 28            # clear space between rows of sheets
 BADGE_R = 40               # cut-order badge radius (mm on the sheet)
-_PX_PAD = 12               # px breathing room inside a box before a label is deemed not to fit
+_PAD_PT = 6                # breathing room inside a box before a label is deemed not to fit
+INF_COST = 1e9             # a leader crossing another leader outweighs any amount of leader length
+BADGE_HIT_MM = 250         # a leader through a badge or cut-out costs as much as this much extra drop
 
 
 def _txt_wh(renderer, s, fs):
@@ -526,22 +535,17 @@ def _txt_wh(renderer, s, fs):
     return w, h
 
 
-def _data_per_px(ax):
-    inv = ax.transData.inverted()
-    o = inv.transform((0, 0))
-    return abs(inv.transform((1, 0))[0] - o[0]), abs(inv.transform((0, 1))[1] - o[1])
-
-
-def _box_px(ax, x0, y0, w, h):
-    p0 = ax.transData.transform((x0, y0))
-    p1 = ax.transData.transform((x0 + w, y0 + h))
-    return abs(p1[0] - p0[0]), abs(p1[1] - p0[1])
+def _block_wh(renderer, text, fs, linespacing=1.3):
+    lines = text.split("\n")
+    lh = _txt_wh(renderer, "Ag", fs)[1]
+    return max(_txt_wh(renderer, ln, fs)[0] for ln in lines), lh * (1 + linespacing * (len(lines) - 1))
 
 
 def _wrap_fit(renderer, label, fs, avail_line_px, avail_stack_px, extra_lines=1):
     """Fewest-line wrap of `label` whose widest line fits `avail_line_px` and whose stack
     (lines + extra_lines for the dims) fits `avail_stack_px`. None if it can't fit at all."""
-    aw, ah = avail_line_px - _PX_PAD, avail_stack_px - _PX_PAD
+    pad = renderer.points_to_pixels(_PAD_PT)
+    aw, ah = avail_line_px - pad, avail_stack_px - pad
     if aw < 14 or ah < 14:
         return None
     lh = _txt_wh(renderer, "Ag", fs)[1] * 1.35
@@ -555,15 +559,132 @@ def _wrap_fit(renderer, label, fs, avail_line_px, avail_stack_px, extra_lines=1)
     return chosen
 
 
+def _label_plan(renderer, pl, mm_px):
+    """Split one sheet's pieces at a scale of `mm_px` (mm per px) into in-box labels and leader callouts."""
+    inside, leads = [], []
+    for (x, yb, w, h, label, rot) in pl:
+        short = ("↻ " if rot else "") + label.split(" (")[0]
+        dims = f"{fmt_num(w)}×{fmt_num(h)}"
+        rotate = h > w * 1.5
+        bw, bh = w / mm_px, h / mm_px
+        lines = _wrap_fit(renderer, short, _LBL_FS, bh if rotate else bw, bw if rotate else bh)
+        if lines is None:
+            leads.append((x + w, yb, h, "\n".join(textwrap.wrap(short, LEAD_WRAP, break_on_hyphens=False) + [dims])))
+        else:
+            inside.append((x, yb, w, h, lines, dims, rotate))
+    return inside, leads
+
+
+def _seg_hits(rect, p, q):
+    """True if segment p→q passes through rect (x0, y0, x1, y1) — Liang–Barsky clip."""
+    (x0, y0, x1, y1), (px, py), (dx, dy) = rect, p, (q[0] - p[0], q[1] - p[1])
+    t0, t1 = 0.0, 1.0
+    for d, lo, hi, v in ((dx, x0, x1, px), (dy, y0, y1, py)):
+        if d == 0:
+            if not lo <= v <= hi:
+                return False
+            continue
+        a, b = sorted(((lo - v) / d, (hi - v) / d))
+        t0, t1 = max(t0, a), min(t1, b)
+        if t0 > t1:
+            return False
+    return True
+
+
+def _clash(rect, rects, segs):
+    """How badly `rect` is blocked: summed overlap area with `rects` plus a full-area penalty per crossing segment."""
+    x0, y0, x1, y1 = rect
+    area = sum(max(0, min(x1, a1) - max(x0, a0)) * max(0, min(y1, b1) - max(y0, b0)) for a0, b0, a1, b1 in rects)
+    return area + sum((x1 - x0) * (y1 - y0) for p, q in segs if _seg_hits(rect, p, q))
+
+
+def _slide_spot(box, bw, bh, rects, segs):
+    """Center for a bw×bh label inside piece `box`: the clearest spot, nearest the piece center first."""
+    x, y, w, h = box
+    sx, sy = max(0, w - bw), max(0, h - bh)
+    steps = (0, 0.08, -0.08, 0.16, -0.16, 0.25, -0.25, 0.33, -0.33, 0.42, -0.42, 0.5, -0.5)
+    cands = sorted(((fx, fy) for fx in steps for fy in steps), key=lambda f: abs(f[0] * sx) + abs(f[1] * sy))
+    best = None
+    for fx, fy in cands:
+        cx, cy = x + w / 2 + fx * sx, y + h / 2 + fy * sy
+        c = _clash((cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2), rects, segs)
+        if best is None or c < best[0]:
+            best = (c, cx, cy)
+        if c == 0:
+            break
+    return best[1], best[2]
+
+
+def _crosses(p1, p2, q1, q2):
+    o = lambda a, b, c: (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+    return o(p1, p2, q1) * o(p1, p2, q2) < 0 and o(q1, q2, p1) * o(q1, q2, p2) < 0
+
+
+def _stack_leaders(stack, lx, gap, rects):
+    """Stack leader labels down the column at `lx`: each level with its piece where it can be, the tip slid along the
+    piece's edge to miss the badges, and the label order shuffled until no leader crosses another."""
+    def place(order):
+        out, prev, cost = [], INF, 0
+        for tipx, yb, h, txt, half in order:
+            best = None
+            for f in (0.5, 0.3, 0.7, 0.15, 0.85, 0.05, 0.95):
+                tip = (tipx, yb + f * h)
+                ly = min(tip[1], prev - half)
+                on_tip = sum(_seg_hits(b, tip, tip) for b in rects)
+                hits = sum(_seg_hits(b, tip, (lx, ly)) for b in rects) - on_tip
+                c = (hits + on_tip / 2) * BADGE_HIT_MM + (tip[1] - ly)
+                if best is None or c < best[0]:
+                    best = (c, tip, ly)
+            c, tip, ly = best
+            prev = ly - half - gap
+            cost += c + sum(_crosses(tip, (lx, ly), t, (lx, y)) for t, y, _ in out) * INF_COST
+            out.append((tip, ly, txt))
+        return cost, out
+    order = sorted(stack, key=lambda t: -(t[1] + t[2] / 2))
+    cost, out = place(order)
+    improved = True
+    while improved:                                             # move any one label to any other slot while it helps
+        improved = False
+        for i in range(len(order)):
+            for j in range(len(order)):
+                rest = order[:i] + order[i + 1:]
+                trial = rest[:j] + [order[i]] + rest[j:]
+                c, o = place(trial)
+                if c < cost:
+                    order, cost, out, improved = trial, c, o, True
+    return out
+
+
+def _layout(renderer, sheets, mm_px, nrows, pt_px):
+    """Lay the sheets out in `nrows` rows at `mm_px`, each followed by its leader-label column;
+    returns (width, height, header band, origins, label plans), all in mm."""
+    pt_mm = pt_px * mm_px
+    plans = [_label_plan(renderer, s[3], mm_px) for s in sheets]
+    col_mm = [(LEAD_STUB_PT * pt_mm + max(_block_wh(renderer, t, _LEAD_FS)[0] for *_box, t in leads) * mm_px)
+              if leads else 0 for _inside, leads in plans]
+    head_mm = (_HEAD_FS + _SUB_FS) * 1.6 * pt_mm
+    per_row = -(-len(sheets) // nrows)
+    row_h = max(s[2][1] for s in sheets) + head_mm
+    origins, width = [], 0
+    for i, s in enumerate(sheets):
+        if i % per_row == 0:
+            x = 0
+        origins.append((x, -(i // per_row) * (row_h + ROW_GAP_PT * pt_mm)))
+        x += s[2][0] + col_mm[i] + SHEET_GAP_PT * pt_mm
+        width = max(width, x)
+    height = nrows * row_h + (nrows - 1) * ROW_GAP_PT * pt_mm
+    return width, height, head_mm, origins, plans
+
+
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 2 — OPTIMIZED NESTING (bin-packed stock sheets, pieces mixed across subsystems)
 # ═══════════════════════════════════════════════════════════════════════════════
 def draw_sheet2():
-    fig = plt.figure(figsize=(22, 9))              # wide, to match the row-of-sheets content aspect
+    fig = plt.figure(figsize=(22, 9))
     fig.patch.set_facecolor(C_BG)
-    ax = fig.add_axes([0.035, 0.11, 0.93, 0.80])
+    ax = fig.add_axes([0.035, 0.11, 0.93, 0.82])
     ax.set_facecolor(C_BG)
-    ax.set_aspect("equal", adjustable="datalim")   # keep the axes box put (don't shrink onto the title block)
+    ax.set_aspect("equal", adjustable="datalim")
     ax.axis("off")
 
     # every physical sheet, in group order, with its sequential buyer letter (A, B, C…)
@@ -573,17 +694,38 @@ def draw_sheet2():
         for i, pl in enumerate(bins):
             sheets.append((letters[i], g["thick"], g["stock"], pl))
 
-    COLS = 4
-    GAPX, GAPY = 720, 1050
-    CELLW, CELLH = 1220, 2440
-    origins = []
-    for idx in range(len(sheets)):
-        origins.append((idx % COLS * (CELLW + GAPX), -(idx // COLS) * (CELLH + GAPY)))
+    # 1) scale: the largest that fits the axes — the label columns are sized in points, so iterate to a fixed point,
+    #    and take the row count (1–3) that gives the biggest drawing
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    pt_px = fig.dpi / 72
+    ax_w, ax_h = ax.bbox.width, ax.bbox.height
+    best = None
+    for nrows in range(1, min(3, len(sheets)) + 1):
+        mm_px = sum(s[2][0] for s in sheets) / ax_w
+        for _ in range(8):
+            width, height, head_mm, origins, plans = _layout(r, sheets, mm_px, nrows, pt_px)
+            fit = max(width / ax_w, height / ax_h)
+            if abs(fit - mm_px) < 1e-3 * mm_px:
+                break
+            mm_px = fit
+        if best is None or mm_px < best[0]:
+            best = (mm_px, width, height, head_mm, origins, plans)
+    mm_px, width, height, head_mm, origins, plans = best
+    pt_mm = pt_px * mm_px
+    top = max(s[2][1] for s in sheets) + head_mm
+    xl = (width - ax_w * mm_px) / 2 - SHEET_GAP_PT * pt_mm / 2
+    yt = top + (ax_h * mm_px - height) / 2
+    ax.set_xlim(xl, xl + ax_w * mm_px)
+    ax.set_ylim(yt - ax_h * mm_px, yt)
 
-    # 1) grounds + piece rectangles + guillotine cut lines + sheet headers
+    # 2) grounds + piece rectangles + guillotine cut lines + sheet headers
     total_cuts = 0
+    obstacles = []                                              # per sheet: badge + cut-out boxes an in-box label must dodge
     for (letter, thick, stock, pl), (ox, oy) in zip(sheets, origins):
         w0, h0 = stock
+        rects = []
+        obstacles.append(rects)
         used = sum(w * h for (_x, _y, w, h, _l, _r) in pl)
         util = 100 * used / (w0 * h0)
         ncuts, segs = cut_plan(w0, h0, pl)
@@ -596,6 +738,7 @@ def draw_sheet2():
                 cx0, cy0, cw, ch = (v0, u0, v1 - v0, u1 - u0) if rot else (u0, v0, u1 - u0, v1 - v0)
                 ax.add_patch(Rectangle((ox + x + cx0, oy + yb + cy0), cw, ch, fc=C_STOCK, ec=C_OUT, lw=0.7,
                                        ls=(0, (3, 1.5)), zorder=4))
+                rects.append((ox + x + cx0, oy + yb + cy0, ox + x + cx0 + cw, oy + yb + cy0 + ch))
         placed_badges = []                                      # nudge a badge off any already placed on this sheet
         for n, (sx0, sy0, sx1, sy1) in enumerate(segs, 1):      # guillotine saw cuts, in cut order
             ax.plot([ox + sx0, ox + sx1], [oy + sy0, oy + sy1], color=C_CUT, lw=0.9,
@@ -606,66 +749,52 @@ def draw_sheet2():
             spots = [(ox + sx0, oy + c) if vert else (ox + c, oy + sy0) for c in cands]
             off = 2 * BADGE_R + 6                                # second tier: just beside the cut, still on its line's side
             spots += [(sx + d, sy) if vert else (sx, sy + d) for sx, sy in spots[:3] for d in (off, -off)]
+            end = BADGE_R + 6                                    # third tier: just past either end, on the cut's own line
+            spots += [(ox + sx0, oy + v) if vert else (ox + v, oy + sy0) for v in (lo - end, hi + end)
+                      if 0 <= v <= (h0 if vert else w0)]
             gap = lambda s: min(((s[0] - px) ** 2 + (s[1] - py) ** 2 for px, py in placed_badges), default=INF)
             bx, by = next((s for s in spots if gap(s) > (2 * BADGE_R + 8) ** 2), max(spots, key=gap))
             placed_badges.append((bx, by))
+            rects.append((bx - BADGE_R, by - BADGE_R, bx + BADGE_R, by + BADGE_R))
             ax.add_patch(Circle((bx, by), BADGE_R, fc="white", ec=C_CUT, lw=0.8, zorder=7))
-            ax.text(bx, by, str(n), ha="center", va="center", fontsize=4.4,
+            ax.text(bx, by, str(n), ha="center", va="center", fontsize=_BADGE_FS,
                     fontweight="bold", color=C_CUT, zorder=8, **FONT)
-        ax.text(ox + w0 / 2, oy + h0 + 120, f"SHEET {letter}", ha="center", fontsize=9.0,
-                fontweight="bold", color=C_OUT, **FONT)
-        ax.text(ox + w0 / 2, oy + h0 + 34, f"{thick}mm · {w0}×{h0} · {util:.0f}% used · {ncuts} cuts",
-                ha="center", fontsize=6.4, color=C_DIM, **FONT)
+        sub_y = oy + h0 + _SUB_FS * 0.6 * pt_mm
+        ax.text(ox + w0 / 2, sub_y, f"{thick}mm · {w0}×{h0} · {util:.0f}% used · {ncuts} cuts",
+                ha="center", va="bottom", fontsize=_SUB_FS, color=C_DIM, **FONT)
+        ax.text(ox + w0 / 2, sub_y + _SUB_FS * 1.5 * pt_mm, f"SHEET {letter}", ha="center", va="bottom",
+                fontsize=_HEAD_FS, fontweight="bold", color=C_OUT, **FONT)
 
-    # 2) fix the view so transData/renderer are valid for text measurement
-    maxx = max(ox + s[2][0] for s, (ox, oy) in zip(sheets, origins))
-    minx = min(ox for ox, oy in origins)
-    maxy = max(oy + s[2][1] for s, (ox, oy) in zip(sheets, origins))
-    miny = min(oy for ox, oy in origins)
-    ax.set_xlim(minx - 80, maxx + 780)                         # right pad holds the leader-label column
-    ax.set_ylim(miny - 100, maxy + 330)                        # top pad holds the per-sheet header labels
-    fig.canvas.draw()
-    r = fig.canvas.get_renderer()
-    dpp_x, dpp_y = _data_per_px(ax)
-
-    # 3) piece labels — wrap inside the box; if it still won't fit, defer to a leader (one per piece)
-    for (letter, thick, stock, pl), (ox, oy) in zip(sheets, origins):
+    # 3) piece labels — leaders first (to the sheet's label column), then the in-box labels slid clear of the
+    #    badges, the routed cut-outs and those leader lines
+    lh = _txt_wh(r, "Ag", _LBL_FS)[1] * 1.3 * mm_px
+    for (letter, thick, stock, pl), (ox, oy), (inside, leads), rects in zip(sheets, origins, plans, obstacles):
         w0, h0 = stock
-        leads = []
-        for (x, yb, w, h, label, rot) in pl:
-            short = ("↻ " if rot else "") + label.split(" (")[0]
-            dims = f"{fmt_num(w)}×{fmt_num(h)}"
-            cx, cy = ox + x + w / 2, oy + yb + h / 2
-            bw, bh = _box_px(ax, ox + x, oy + yb, w, h)
-            rotate = h > w * 1.5
-            lines = _wrap_fit(r, short, _LBL_FS, bh if rotate else bw, bw if rotate else bh)
-            if lines is None:
-                leads.append((ox + x + w, cy, f"{short}\n{dims}"))
-                continue
-            # center the (label block + dims line) as one stack; label above, dims one line below
-            lh = _txt_wh(r, "Ag", _LBL_FS)[1] * 1.3 * (dpp_x if rotate else dpp_y)
-            n = len(lines)
+        lx = ox + w0 + LEAD_STUB_PT * pt_mm
+        stack = [(ox + tipx, oy + yb, h, txt, _block_wh(r, txt, _LEAD_FS)[1] * mm_px / 2) for tipx, yb, h, txt in leads]
+        segs = []
+        for tip, ly, txt in _stack_leaders(stack, lx, _LEAD_FS * 0.5 * pt_mm, rects):
+            segs.append((tip, (lx, ly)))
+            leader(ax, *tip, lx, ly, txt, fs=_LEAD_FS, color=C_OUT, ha="left",
+                   va="center", arrow_style="-", lw=0.6, font=FONT, relpos=(0, 0.5))
+        for (x, yb, w, h, lines, dims, rotate) in inside:
             body = "\n".join(lines)
-            lbl_off, dim_off = lh / 2, n * lh / 2               # label center up ½ line; dims center down n/2 lines
+            pad = _PAD_PT * pt_mm
+            tw = max(_block_wh(r, body, _LBL_FS)[0], _txt_wh(r, dims, _DIM_FS)[0]) * mm_px + pad
+            body_h, dims_h = len(lines) * lh, lh * _DIM_FS / _LBL_FS
+            th = body_h + dims_h + pad
+            cx, cy = _slide_spot((ox + x, oy + yb, w, h), th if rotate else tw, tw if rotate else th, rects, segs)
+            split = (body_h - dims_h) / 2                       # name block above the split, W×H line below it
             if rotate:
-                ax.text(cx + lbl_off, cy, body, rotation=90, ha="center", va="center",
+                ax.text(cx - split, cy, body, rotation=90, ha="left", va="center",
                         linespacing=1.3, fontsize=_LBL_FS, color=C_OUT, **FONT)
-                ax.text(cx - dim_off, cy, dims, rotation=90, ha="center", va="center",
-                        fontsize=_LBL_FS - 0.6, color=C_DIM, **FONT)
+                ax.text(cx - split, cy, dims, rotation=90, ha="right", va="center",
+                        fontsize=_DIM_FS, color=C_DIM, **FONT)
             else:
-                ax.text(cx, cy + lbl_off, body, ha="center", va="center",
+                ax.text(cx, cy - split, body, ha="center", va="bottom",
                         linespacing=1.3, fontsize=_LBL_FS, color=C_OUT, **FONT)
-                ax.text(cx, cy - dim_off, dims, ha="center", va="center",
-                        fontsize=_LBL_FS - 0.6, color=C_DIM, **FONT)
-        # leader column down the sheet's right gap
-        lx = ox + w0 + 80
-        leads.sort(key=lambda t: -t[1])
-        prev = INF
-        for i, (tipx, tipy, txt) in enumerate(leads):
-            ly = min(tipy, prev - LEAD_STEP)                    # level with its piece where it can be → short, near-horizontal leaders
-            prev = ly
-            leader(ax, tipx, tipy, lx, ly, txt, fs=5.0, color=C_OUT, ha="left",
-                   va="center", arrow_style="-", lw=0.6, font=FONT)
+                ax.text(cx, cy - split, dims, ha="center", va="top",
+                        fontsize=_DIM_FS, color=C_DIM, **FONT)
 
     fig.text(0.5, 0.975, "PLYWOOD NESTING — OPTIMIZED CUT LAYOUT",
              ha="center", fontsize=14, fontweight="bold", color=C_OUT, **FONT)

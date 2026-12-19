@@ -1287,7 +1287,7 @@ def draw_sheet3():
 
     # Pull switch label
     leader(ax, wx(PS_X_MM + sw_x_off), (CORD_HANG_Z),
-           wx(PS_X_MM) + 200, (CORD_HANG_Z) - 240,
+           wx(PS_X_MM) - 150, (CORD_HANG_Z) - 240,
            "Pull-cord switches\nD = safelight (red)\nG = white light\nCords end ~1180mm AFF\n(above the deployed shelf)",
            fs=6.5, color="#606080")
 

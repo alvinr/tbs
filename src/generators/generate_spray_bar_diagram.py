@@ -51,7 +51,7 @@ from tbs_constants import (SPRAY_CARRIAGE_AXLE_D, SPRAY_CARRIAGE_AXLE_L, SPRAY_C
 from tbs_constants import (SPRAY_MANIFOLD_X_L, SPRAY_MANIFOLD_END_IN, SPRAY_MANIFOLD_END_CLR,
                            SPRAY_MANIFOLD_FOLD_L, SPRAY_MANIFOLD_CLIP_T, SPRAY_MANIFOLD_CLIP_WALL, SPRAY_MANIFOLD_TAIL, SPRAY_MANIFOLD_CUT_L, SPRAY_NOZZLE_X_L, SPRAY_NOZZLE_END_INSET,
                            SPRAY_NOZZLE_TIP_D, SPRAY_MANIFOLD_TIES, SPRAY_MANIFOLD_TIES_SIDE, SPRAY_MANIFOLD_TIE_PITCH,
-                           SPRAY_MANIFOLD_TIE_X0, SPRAY_MANIFOLD_TIE_W, SPRAY_MANIFOLD_TIE_T,
+                           SPRAY_MANIFOLD_TIE_X0, SPRAY_MANIFOLD_TIE_W, SPRAY_MANIFOLD_TIE_T, SPRAY_MANIFOLD_TIE_L,
                            spray_manifold_tie_xs, spray_tie_loop, SPRAY_FEED_HOSE_OD, SPRAY_FEED_HOSE_ID,
                            SPRAY_FEED_TEE_L, SPRAY_FEED_TEE_D, SPRAY_FEED_TEE_BRANCH, SPRAY_FEED_BARB_IN,
                            SPRAY_FEED_STUB_L, SPRAY_FEED_ELBOW_LEG, SPRAY_FEED_ELBOW_D, SPRAY_FEED_ELBOW_Y)
@@ -938,7 +938,7 @@ def draw_sheet2():
            fs=4.5, color=C_BOLT, font=FONT, zorder=20)
     leader(ax2, bj_yd + ADAPT_OD / 2, (adapt_bot_z + arm_base_z_bj) / 2,
            bj_yd + 40, (adapt_bot_z + arm_base_z_bj) / 2 - 4,
-           "TURNED AL ADAPTER\nM10 female → Ø22 spigot\n+ M10 jam nut",
+           f"TURNED AL ADAPTER\nM10 female → {fmt_dia(SPRAY_ARM_ADAPTER_SPIGOT_D)} spigot\n+ M10 jam nut",
            fs=4.5, color=C_JOINT, font=FONT, zorder=20)
 
     leader(ax2, bj_yd - ARM_OD / 2, arm_base_z_bj + 50,
@@ -2070,12 +2070,12 @@ def draw_sheet8():
     leader(ax, seam + LAP * 0.8, z_r + SIL / 2, seam + 34, z_r - 22,
            "SILICONE BED (lap)\n+ top bead (step)", fs=6.5, color="#a04030", font=FONT)
     leader(ax, bx - 3, z_r - T - 6, bx - 34, z_r - T - 16,
-           "M6×16 316-SS + serrated\nflange nut, ×12 along the seam", fs=6.5, color=C_BOLT_L, font=FONT)
+           f"M6×16 316-SS + serrated\nflange nut, ×{SEAM_N_BOLTS} along the seam", fs=6.5, color=C_BOLT_L, font=FONT)
 
     # Dims
     draw_dim_h(ax, seam, seam + LAP, z_l + T + 7, f"{fmt_mm(LAP)} LAP", fs=6, font=FONT)
     draw_dim_v(ax, seam - 82, z_l, z_l + T, "", fs=5.5, font=FONT)
-    ax.text(seam - 87, z_l + T / 2, "1.5mm", ha="right", va="center", fontsize=5.5, color=C_DIM, **FONT)
+    ax.text(seam - 87, z_l + T / 2, fmt_mm(TRAY_FLOOR_Z), ha="right", va="center", fontsize=5.5, color=C_DIM, **FONT)
 
     ax.text(seam, 42, "TRAY CENTER-SEAM LAP JOINT — SECTION ACROSS THE SEAM",
             ha="center", va="top", fontsize=8, color=C_FRAME, fontweight="bold", **FONT)
@@ -2087,17 +2087,17 @@ def draw_sheet8():
     ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100)
     draw_notes(ax_n, [
         "TRAY CENTER-SEAM NOTES:",
-        "1. The tray ships as 2 equal 16 ga (1.5mm) 304-SS panels (each fits the cargo door); joined in the field at the midpoint.",
+        f"1. The tray ships as 2 equal 16 ga ({fmt_mm(TRAY_FLOOR_Z)}) 304-SS panels (each fits the cargo door); joined in the field at the midpoint.",
         f"2. LAP joint, shingle-oriented: the UPHILL panel laps {fmt_mm(LAP)} OVER the downhill panel so wash water sheets off the step (no dam on the 1:200 sloped floor).",
         "3. Silicone bed through the full lap + a top bead at the lap edge = the seam seal.",
-        "4. 12× M6×16 (316 SS) + serrated flange nuts underneath, evenly along the 2,200mm seam. Grip ≈ 4mm (2× 1.5 panels + bed).",
+        f"4. {SEAM_N_BOLTS}× M6×16 (316 SS) + serrated flange nuts underneath, evenly along the {PROC_TRAY_D:,}mm seam. Grip ≈ 4mm (2× {TRAY_FLOOR_Z} panels + bed).",
     ], 2, 96, spacing=15, fs=7, title_fs=7.5, color=C_DIM, title_color=C_FRAME, font=FONT, width=72, pad_x=1.5, pad_y=4)
 
     ax_tb = fig.add_axes([0.04, 0.005, 0.92, 0.06])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 8 OF {TOTAL_SHEETS}",
                 drawing_title="PROCESSING TRAY",
-                subtitle="DETAIL C — CENTER-SEAM SHINGLE-LAP JOINT",
+                subtitle="CENTER-SEAM SHINGLE-LAP JOINT",
                 scale_note="SECTION · AXES IN mm · THICKNESS EXAGGERATED",
                 height=0.7)
     _save(fig, "spray-bar-sheet8")
@@ -2300,7 +2300,7 @@ def draw_sheet9():
         "4. cut length (overall) .... ±1.5mm",
         "5. beam: 304 SS 1½×1½×0.062in sq. tube — both ends OPEN, flush with the carriages",
         f"6. manifold: 3/4\" LDPE ({fmt_dia(POLY)}/{fmt_dia(SPRAY_BAR_POLY_ID)}), cut {fmt_mm(SPRAY_MANIFOLD_CUT_L)} — fold-back ends, figure-8 clamps",
-        f"7. manifold held to the beam by {SPRAY_MANIFOLD_TIES} nylon ties (11in), head on the outboard face",
+        f"7. manifold held to the beam by {SPRAY_MANIFOLD_TIES} nylon ties ({fmt_in(SPRAY_MANIFOLD_TIE_L)}), head on the outboard face",
         "8. NO beam-wall drilling — the jets side-tap the EXTERNAL manifold; jet holes: punch with the 1/4in barb hole punch (spray-hole-punch)",
         f"9. pre-camber {fmt_mm(SPRAY_BEAM_CAMBER)} ±{fmt_mm(SPRAY_BEAM_CAMBER_TOL)} UP at mid-span — see PRE-CAMBER detail",
     ]
@@ -2473,7 +2473,7 @@ def draw_sheet11():
     dx, dyv = 0, py(0)
     ax.plot([dx], [dyv], marker="s", ms=7, mfc="white", mec=C_FRAME, mew=1.2, zorder=12)
     leader(ax, dx, dyv, -M + 60, dyv + 230,
-           "DATUM\n(pan near-rim LEFT corner;\ncontainer X280 / Yd80)",
+           f"DATUM\n(pan near-rim LEFT corner;\ncontainer X{PROC_TRAY_X_L} / Yd{PROC_TRAY_YD_NEAR})",
            ha="left", fs=6.0, color=C_FRAME, font=FONT)
 
     # ── dimensions ──
@@ -2558,7 +2558,7 @@ def draw_sheet11():
     leader(axs, sump_yd1 / 2, 0, 160, -12, f"PRESSED SUMP — {fmt_mm(PROC_TRAY_SUMP_Z)} below pan floor, bottom on Z0",
            ha="left", fs=5.5, color=C_FRAME, font=FONT)
     leader(axs, D * 0.6, floor_top(D * 0.6), D * 0.6 + 60, floor_top(D * 0.6) + 40,
-           "PAN SHEET 304 SS 1.5mm (flat)", ha="left", fs=5.5, color=C_FRAME, font=FONT)
+           f"PAN SHEET 304 SS {fmt_mm(TRAY_FLOOR_Z)} (flat)", ha="left", fs=5.5, color=C_FRAME, font=FONT)
     leader(axs, D * 0.35, shim_near + (shim_far - shim_near) * 0.35 - 1, D * 0.35, 44,
            f"TAPERED HDPE SHIM STRIPS (×{PROC_TRAY_SHIM_N}) — set the 1:200 Yd fall (far→near)",
            ha="left", fs=5.5, color=C_FRAME, font=FONT)
@@ -2569,8 +2569,8 @@ def draw_sheet11():
     axn = fig.add_axes([0.05, 0.065, 0.90, 0.05]); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
     draw_notes(axn, [
         "DATUMS & TOLERANCES:",
-        "1. Datum: pan near-rim LEFT corner (container X280 / Yd80).  Material: 304 SS 1.5mm sheet.",
-        "2. General linear ±1.0mm; seam-bolt + sump pattern ±0.5mm.  Forming: press-formed 50mm rim up-bend (all 4 sides) + pressed sump well.",
+        f"1. Datum: pan near-rim LEFT corner (container X{PROC_TRAY_X_L} / Yd{PROC_TRAY_YD_NEAR}).  Material: 304 SS {fmt_mm(TRAY_FLOOR_Z)} sheet.",
+        f"2. General linear ±1.0mm; seam-bolt + sump pattern ±0.5mm.  Forming: press-formed {fmt_mm(PROC_TRAY_RIM)} rim up-bend (all 4 sides) + pressed sump well.",
         "3. 2 equal panels, field-bolted at the center shingle lap (uphill over downhill), silicone-bedded.  Pan is FLAT — the 1:200 fall is set by the tapered HDPE shims beneath.",
     ], 2, 92, spacing=22, fs=6, font=FONT, width=64, pad_x=1.5)
 
@@ -2579,7 +2579,7 @@ def draw_sheet11():
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 11 OF {TOTAL_SHEETS}",
                 drawing_title="PROCESSING-TRAY PAN",
-                subtitle="FABRICATION — 304 SS 1.5mm, 2-PANEL",
+                subtitle=f"FABRICATION — 304 SS {fmt_mm(TRAY_FLOOR_Z)}, 2-PANEL",
                 scale_note="PLAN 1:25 · SECTION Yd×Z EXAGGERATED — ALL DIMS IN mm",
                 height=0.7)
     _save(fig, "spray-bar-sheet11")

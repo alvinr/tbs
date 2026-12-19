@@ -974,10 +974,10 @@ assert LT_LSTUB_LIG >= 4, LT_LSTUB_LIG
 # UPPER mount plate becomes a RING: the rotating end-retainer + its M10 CSK head rise into the centre hole.
 LT_BRG_PLATE_BORE_UP = 100  # Ø100 — 5mm radial running clearance round the rotating Ø90 retainer; well inside the Ø130 ring seat
 LT_BRG_PLATE_BORE_LO = 80   # lower plate's clearance bore (the plain stub end sits over it)
-LT_RETAINER_SCREW_K  = 5.5  # ISO 10642 M10 flat-head height — stands 1.5 proud of the 4mm retainer
-LT_RETAINER_SCREW_L  = 25   # M10×25 ISO 10642 retainer screw (ll-csk-m10x25) — length incl. the flush-ish head
-LT_RETAINER_SCREW_REACH = LT_RETAINER_SCREW_L - (LT_RETAINER_SCREW_K - LT_RETAINER_T) - LT_RETAINER_T   # 19.5 — shank below the retainer into the shaft end
-LT_RETAINER_TAP_D    = 22   # full-thread depth of the M10×1.5 hole in the upper stub-shaft end (tap drill Ø8.5 to ~26)
+LT_RETAINER_SCREW_K  = 6.4  # M10 hex head height (92314A787 datasheet) — stands on the 4mm retainer
+LT_RETAINER_SCREW_L  = 25   # M10×25 18-8 hex-head retainer screw (ll-csk-m10x25, 92314A787) — length under the head
+LT_RETAINER_SCREW_REACH = LT_RETAINER_SCREW_L - LT_RETAINER_T   # 21 — shank below the retainer into the shaft end
+LT_RETAINER_TAP_D    = 24   # full-thread depth of the M10×1.5 hole in the upper stub-shaft end (tap drill Ø8.5 to ~28; 45mm of solid stub + flange behind it)
 LT_RETAINER_TAP_DRILL = 8.5  # M10×1.5 tap drill
 assert LT_RETAINER_TAP_D >= LT_RETAINER_SCREW_REACH + 2, (LT_RETAINER_TAP_D, LT_RETAINER_SCREW_REACH)
 assert LT_RETAINER_OD < LT_BRG_PLATE_BORE_UP < 130
@@ -1002,7 +1002,7 @@ LT_STUB_BOT_L    = LT_HUB_RUN_GAP + LT_BRG_W + LT_CIRCLIP_GROOVE_W + LT_CIRCLIP_
 assert LT_HUB_RUN_GAP >= LT_CIRCLIP_GROOVE_W + LT_CIRCLIP_LAND   # each drum-side circlip groove fits in the running gap
 assert LT_DRUM_Z_BOT - (LT_COLLAR_Z0 + LT_COLLAR_H) >= LT_HUB_RUN_GAP - 1e-9                       # rotating cap → collar top
 assert (LT_LBRG_Z0 - LT_CIRCLIP_GROOVE_W) - LT_COLLAR_Z0 >= LT_HUB_RUN_GAP - 1e-9                   # beam-side circlip → plate
-LT_RETAINER_CLR  = LT_TBEAM_Z0 - (LT_UBRG_ZC + LT_BRG_W / 2 + max(LT_RETAINER_T, LT_RETAINER_SCREW_K))   # 14.65 — retainer screw head → top-beam underside (in the plate hole)
+LT_RETAINER_CLR  = LT_TBEAM_Z0 - (LT_UBRG_ZC + LT_BRG_W / 2 + LT_RETAINER_T + LT_RETAINER_SCREW_K)   # retainer screw head top → top-beam underside (in the plate hole)
 assert LT_RETAINER_CLR >= 3, LT_RETAINER_CLR
 LT_DRUM_HEIGHT = DRUM_H_LT - LT_DRUM_Z_BOT                      # 1889.2 — drum overall: bottom-cap underside → top-cap top
 LT_DRUM_CLEAR_H = LT_DRUM_HEIGHT - LT_CAP_TOP_T - LT_CAP_BOT_T  # 1873.2 — standing clear height, cap inner face → cap inner face

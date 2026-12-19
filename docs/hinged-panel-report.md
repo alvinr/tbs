@@ -235,7 +235,7 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Bearings (×2) | [SKF 6215-2RS1](https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6215-2RS1) (75mm ID, 130mm OD, 25mm wide, sealed, C3 clearance): 68.9 kN basic dynamic, 49 kN static load rating, −40 to +120°C |
 | Upper bearing mount | 6061-T6 aluminum top ring, hard-anodized (MIL-A-8625 Type III, ~50µm) to isolate it from the steel, 6 × M10×50 flat heads into the Ø240 × 1/2in steel mount plate welded across the frame top beam (the drum hangs from it); Tef-Gel barrier compound on the ring/plate face and the screws (Light-Trap Sheet 6) |
 | Lower bearing mount | Bolted A36 steel floor collar, 8 × M10×45 flat heads into the Ø240 × 1/2in steel mount plate welded across the frame bottom beam (collar bolted, not welded) |
-| Axial retention | INNER race: LOWER (floating) shaft — DIN 471 circlip each side. UPPER (located) shaft, which carries the drum's hanging weight — a drum-side DIN 471 circlip + a bolted END-RETAINER PLATE (Ø90×4 steel, central M10 CSK screw into the shaft end) whose rim clamps the inner-race face, so the hang runs through a positive bolted member rather than a single circlip. OUTER race: upper bearing LOCATED (seats on a Ø122 machined shoulder, drum side, + a DIN 472 retaining ring, beam side); lower bearing FLOATING (plain Ø130 H7 bore, outer race free to slide) |
+| Axial retention | INNER race: LOWER (floating) shaft — DIN 471 circlip each side. UPPER (located) shaft, which carries the drum's hanging weight — a drum-side DIN 471 circlip + a bolted END-RETAINER PLATE (Ø90×4 steel, central M10×25 hex-head screw into the shaft end) whose rim clamps the inner-race face, so the hang runs through a positive bolted member rather than a single circlip. OUTER race: upper bearing LOCATED (seats on a Ø122 machined shoulder, drum side, + a DIN 472 retaining ring, beam side); lower bearing FLOATING (plain Ø130 H7 bore, outer race free to slide) |
 
 **Light-Trap Sheet 5 — Bearing hub and stub shaft (assembly).** How the parts stack at the top and bottom bearings, and how each race is retained axially.
 
@@ -549,10 +549,10 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,087<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,185<!-- END costing:hp-panel-high --> |
-| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,787<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,539<!-- END costing:hp-housing-high --> |
+| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,793<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,537<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,463<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$3,106<!-- END costing:hp-swing-high --> |
-| Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,243<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,543<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,580<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,373<!-- END costing:hp-total-high -->** |
+| Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,241<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,531<!-- END costing:hp-doorframe-high --> |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,584<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,359<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

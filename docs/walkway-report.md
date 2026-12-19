@@ -230,8 +230,8 @@ carry stiffly on the corner supports alone (load check: §9).
 
 | Corner | Support | Fixing |
 |--------|---------|--------|
-| Left, near + far | **Wall cleat** — 8mm steel back-plate + exterior reinforcing plate + a shelf the long beam lands on | 2× M12 through-bolts (sandwich the wall, sealed); beam locked to the shelf by one 1/4-14 self-drilling screw |
-| Right, near + far | **Combined corner plate** — a single 10mm plate that carries BOTH the walkway right beam AND the bottom-right film rail (BR) | 4× M12, permanently bolted (interior + exterior plate sandwich the wall); beam locked to the upstand by one 1/4-14 self-drilling screw |
+| Left, near + far | **Wall cleat** — 8mm steel back-plate + exterior reinforcing plate + a shelf the long beam lands on | 2× M12 through-bolts (sandwich the wall, sealed); beam locked to the shelf by one #12 × 2in #5-point self-drilling screw (90420A612) |
+| Right, near + far | **Combined corner plate** — a single 10mm plate that carries BOTH the walkway right beam AND the bottom-right film rail (BR) | 4× M12, permanently bolted (interior + exterior plate sandwich the wall); beam locked to the upstand by one #12 × 2in #5-point self-drilling screw (90420A612) |
 
 The **combined corner plate** is the key coupling: the walkway's right long beam
 and the film plane's bottom-right rail terminate at the same position, so a

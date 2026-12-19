@@ -21,14 +21,14 @@
 | **5a. Power & electrical system (solar · 1× LiFePO4 · MPPT · distribution · lighting · protection · master pump switch + drain-pump switches)** | $4,271 | $4,415 | $4,562 |
 | **5b. Ventilation & cooling system (2 fans · evap cooler **+ 12V→120V inverter** · light-safe baffle-duct fab · shade canopy)** | $1,169 | $1,229 | $1,319 |
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $4,815 | $5,165 | $5,517 |
-| **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $2,645 | $3,086 | $3,544 |
+| **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $2,648 | $3,086 | $3,541 |
 | **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays)** | $3,704 | $4,170 | $4,637 |
 | **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $3,125 | $3,158 | $3,191 |
 | **6d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension)** | $294 | $301 | $306 |
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,090 | $1,480 | $2,660 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$36,728** | **$41,546** | **$54,732** |
+| **TOTAL (excl. own transport, lens)** | **$36,731** | **$41,546** | **$54,729** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -273,13 +273,13 @@ Left walkway: removable lift-out grate on 5 floor-leg cantilever brackets bolted
 | Combined corner plates, 10mm steel (×2) | $50 | $65 | $80 | Right corners — shared with the bottom film rail |
 | M12×70 partial-thread bolts + nuts/washers (×12, WF3) | $34 | $34 | $34 | 2026-12-18: −$19 — WF3 20 → 12 bolts (2 per wall cleat + 4 per combined corner plate, as modeled) at the shared-pack rate (it had carried its own pack prices on top of the shared packs). 91280A732 + plain nut + 4 flat + split /bolt; wall cleats + combined plates (the 2 center arms bolt via the CJ end-plate — now in the IBC-frame §5 aggregate, −4 bolts) |
 | 316 SS hold-down clips (Fibergrate 710200 Type M2, US Plastic 49307, ×36) | $406 | $406 | $405 | Near/far/right walkway GRP grating retention |
-| Right-walkway beam-lock self-drilling screws, 1/4-14 × 2in 410 SS (×4, 1 pack) | $8 | $11 | $14 | 2026-12-18: new — one per wall cleat + combined corner plate (modeled, unregistered); SKU pending, est. |
+| Right-walkway beam-lock self-drilling screws, #12 × 2in #5-point coated 18-8 SS (90420A612, ×4, 1 pack) | $11 | $11 | $11 | 2026-12-18: new — one per wall cleat + combined corner plate (modeled, unregistered); SKU pending, est. |
 | Walkway steel primer + paint (Rust-Oleum Stops Rust, as the IBC frame) | $30 | $40 | $50 | 2026-12-18: new — no finish was specified for the walkway steel; same products as ibcf-paint, est. |
 | Exterior wall-bolt sealant — walkway share (65 of 113 bolts, 2 polyurethane cartridges) | $11 | $14 | $18 | 2026-12-18: new — weather-seal on every exterior M12 wall penetration; SKU pending, est. |
 | Left floor-leg cantilever brackets (×5) | $65 | $80 | $105 | 2×2×0.120in posts + 2×1×0.120in arms + foot plates |
 | Floor-anchor sub-plate (strongback) + self-drilling TEKs + leg bolts | $133 | $178 | $223 | One continuous self-tapped sub-plate under the 5-leg line (the legs sit at ~one X; cross-member pitch not standardized). ~1,900×350×8 steel (material est) + #14×3½″ TEKs (×20) + 20× M12×30 leg bolts into tapped bosses; finalized on the acquired container |
 | Fabrication (brackets, cantilever frame, install) | $345 | $488 | $625 | 11 std + 5 widened brackets, right cantilever frame, 5 left floor-leg brackets, install |
-| **Perimeter walkway total** | **$2,645** | **$3,086** | **$3,544** | |
+| **Perimeter walkway total** | **$2,648** | **$3,086** | **$3,541** | |
 <!-- END costing:walkway -->
 
 ---
@@ -509,14 +509,14 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Power & electrical system (solar · 1× LiFePO4 · distribution · lighting · protection · master pump switch) | $4,271 |
 | Ventilation & cooling system (2 fans · evap cooler + inverter · light-safe baffle-duct fab · shade canopy) | $1,169 |
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,815 |
-| Perimeter walkway (4 sections, removable, GRP grating) | $2,645 |
+| Perimeter walkway (4 sections, removable, GRP grating) | $2,648 |
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,704 |
 | Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $3,125 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $294 |
 | Cyanotype chemistry + substrate (50 prints) | $1,090 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$36,368** |
+| **Scenario A total** | **~$36,371** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment

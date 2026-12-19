@@ -474,7 +474,7 @@ def draw_sheet2():
             ha="center", va="center", fontsize=13, fontweight="bold",
             color=TITLE_COL)
     ax.text(cx, 475,
-            "TBS-001  ·  Horizontal section through fan axis, looking down  ·  Exterior left → Interior right  ·  "
+            "TBS-001  ·  Horizontal section through fan axis, looking down  ·  Exterior left → Interior right, near side up  ·  "
             "Baffles full-height (welded top+bottom), air gap on alternating sides  ·  Dimensions in mm",
             ha="center", va="center", fontsize=8.0, color=C_DIM)
 
@@ -490,7 +490,7 @@ def draw_sheet2():
             ax.plot([WALL_X, WALL_X + WALL_T], [zi, zi + 10],
                     color=C_OUT, lw=0.4, alpha=0.4, zorder=5)
     _leader(ax, WALL_X + WALL_T / 2, wz1 + 10, WALL_X - 130, WZT - 75, "CONTAINER WALL\ncorrugated steel\n(wall thickness exaggerated)")
-    draw_dim_v(ax, WALL_X + WALL_T + 18, HB, HT, f"{fmt_dia(FAN_DIAM)}\nwall hole", fs=6.5, zorder=10, color=C_DIM)
+    draw_dim_v(ax, WALL_X + WALL_T + 18, HB, HT, f"{fmt_dia(FAN_DIAM)} wall hole", fs=6.5, zorder=10, color=C_DIM)
 
     # ── Exterior louvre BOX FRAME (hat section, 3mm 5052 Al): back flange on the corrugation crests (#14 TEK at its
     #    corners, sealed over the valleys), 25mm walls, a face carrying the 5708N17 louvre. The louvre's 1/4in studs pass
@@ -542,16 +542,16 @@ def draw_sheet2():
     AIR_GAP = 75                            # airflow gap left by each baffle (S-path)
     B1_X = DX + int_d * 0.30
     B1_H = int_h - AIR_GAP
-    B1_Z = DZ + SK + int_h - B1_H
+    B1_Z = DZ + SK                          # Baffle 1 (wall side) stands on the far wall: its gap is on the NEAR side (up — plan from above)
     draw_rect(ax, B1_X, B1_Z, BF_T, B1_H, fc=C_OUT, lw=0.5, zorder=5)
 
     B2_X = DX + int_d * 0.70
     B2_H = int_h - AIR_GAP
-    B2_Z = DZ + SK
+    B2_Z = DZ + SK + int_h - B2_H           # Baffle 2 (fan side) hangs from the near wall: its gap is on the FAR side (down)
     draw_rect(ax, B2_X, B2_Z, BF_T, B2_H, fc=C_OUT, lw=0.5, zorder=5)
 
-    _leader(ax, B1_X + BF_T / 2, B1_Z + B1_H * 0.6, B1_X - 50, B1_Z + B1_H * 0.6 + 20, "Baffle 1 (full height,\nwelded top+bottom)\n75mm AIRFLOW gap\nnear side")
-    _leader(ax, B2_X + BF_T / 2, B2_Z + B2_H * 0.4, B2_X + 50, B2_Z + B2_H * 0.4 - 30, "Baffle 2 (full height,\nwelded top+bottom)\n75mm AIRFLOW gap\nfar side")
+    _leader(ax, B1_X + BF_T, B1_Z + B1_H * 0.3, B1_X + 55, B1_Z + B1_H * 0.15, "Baffle 1 —\n75mm gap\nnear side")
+    _leader(ax, B2_X, B2_Z + B2_H * 0.7, B2_X - 55, B2_Z + B2_H * 0.85, "Baffle 2 —\n75mm gap\nfar side")
     ax.text(DX + DD / 2, DZ + SK + int_h * 0.5,
             "FLAT BLACK\nPOWDER COAT\nALL INTERIOR FACES",
             ha="center", va="center", fontsize=7.0, color="#808080",
@@ -591,13 +591,8 @@ def draw_sheet2():
             xb = FB + PF_BD * bxo
             ax.plot([xb - 5, xb + 5], [FCZ + sgn * hub_d / 2, FCZ + sgn * (PF_R - 6)],
                     color=C_DIM, lw=1.3, alpha=0.55, zorder=7)
-    ax.text(FB, FCZ + PF_R + 10, "INLET\n(air enters)",
-            ha="center", va="bottom", fontsize=7.0, color=C_CL, fontweight="bold", zorder=10)
-    ax.text(FB + PF_BD, FCZ + PF_R + 10, "OUTLET\n(air exits)",
-            ha="center", va="bottom", fontsize=7.0, color="#D32F2F", fontweight="bold", zorder=10)
-    ax.text(FB + PF_BD / 2, FCZ - PF_R - 10,
-            "← FAN AXIS HORIZONTAL →\nair flows along this axis",
-            ha="center", va="top", fontsize=7.0, color=C_DIM, style="italic", zorder=10)
+    ax.text(FB + PF_BD + 8, FCZ + PF_R - 4, "INLET (duct side) → OUTLET (container side)\nfan axis horizontal, air flows along it",
+            ha="left", va="top", fontsize=7.0, color=C_DIM, style="italic", zorder=10)
 
     # ── Wiring run ────────────────────────────────────────────────────────────
     wr_x = FB + PF_BD + 5
@@ -615,8 +610,8 @@ def draw_sheet2():
 
     # ── Airflow arrows ────────────────────────────────────────────────────────
     mid_z = FCZ
-    gap1_z = DZ + SK
-    gap2_z = DZ + SK + int_h - int_h * 0.35
+    gap1_z = DZ + SK + int_h - int_h * 0.35
+    gap2_z = DZ + SK
     z_gap1 = gap1_z + int_h * 0.35 / 2
     z_gap2 = gap2_z + int_h * 0.35 / 2
     pc, plw = C_CL, 1.6
@@ -658,7 +653,7 @@ def draw_sheet2():
 
     # ── Dimension lines ───────────────────────────────────────────────────────
     draw_dim_h(ax, DX, DX + DD, DZ - 35, f"{fmt_mm(DUCT_DEPTH)}  (duct depth)", fs=7.5, zorder=10, color=C_DIM)
-    draw_dim_v(ax, DX + 30, DZ, DZ + DH, f"{fmt_mm(DUCT_HEIGHT)}", fs=7.5, zorder=10, color=C_DIM)
+    draw_dim_v(ax, DX + 50, DZ, DZ + DH, f"{fmt_mm(DUCT_HEIGHT)}", fs=7.5, zorder=10, color=C_DIM)
     draw_dim_h(ax, WALL_X, WALL_X + WALL_T, DZ + DH + 25, "wall", fs=7.5, zorder=10, color=C_DIM)
     ax.plot([WALL_X, WALL_X], [DZ + DH, DZ + DH + 30],
             color=C_DIM, lw=0.5, ls=":")

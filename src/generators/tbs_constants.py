@@ -746,6 +746,7 @@ LT_WIPER_HOLDER_H  = 12.19  # holder overall height, flange face → slot face (
 LT_WIPER_HOLDER_FL = 31.75  # holder flange width (mm) — 1.250in (8813T426)
 LT_WIPER_HOLDER_CH = 11.43  # holder channel outer width (mm) — 0.450in (8813T426)
 LT_HOLDER_RIVET_PITCH = 120 # holder flange → drum OD blind rivets: ONE row along one side of the channel (mm pitch); the DP8010 bond is primary
+LT_HOLDER_WASHER_T = 0.43  # #4 18-8 backup washer under each holder rivet's bulb, 0.017in (92141A005) — part of the rivet grip
 # Drum-end light seal — a black closed-cell foam band bonded to the housing bore at the top and
 # bottom of the drum, wiped by the drum OD; closes the ends of the running gap. Thicker than
 # the gap so it stays compressed. Four arcs (the housing's two 100° arcs, top + bottom).

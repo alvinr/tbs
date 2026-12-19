@@ -37,10 +37,8 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Ball-joint flange screws drawn as #10 rounded Phillips heads in 3D (90415A129 head) — rides the cascade with the spray 3D flip
 
 **Open — system 2 pile-1 follow-ups (2026-12-19, from the drawing pass)**
-- [ ] CJ bolt: 3D draws it 74.8 long, parts specify M12×100 (~16mm past the nyloc) — size it to the stack (likely M12×80) and make the 3D read the constant.
 - [ ] CJ crush sleeve tube size isn't specified anywhere (drawn at the WH sleeve's 1in OD) — spec it; 18-8 M12 nyloc height drawn 15 from the parts text (DIN 985 ≈ 12) — confirm from the 93625A400 datasheet.
 - [ ] W2 / W4 are 6mm fillets on 3mm walls — size to the wall; `ibc_frame_load.weld_results` should read `IBC_WELD_LEG` instead of its own 6 / 4.
-- [ ] Walkway grating: the 3D insets each grate's wall edge 8–10mm from the wall, the Sheet 10 cut plan uses nominal 300 / 2,362 pieces — decide which is right before the cut plan is final.
 - [ ] Walkway Sheet 4 + walkway-sections Sheets 3/5 still draw the tray at floor level (not on the raised pan); Sheet 9 draws the near deck as one L-piece (3D: lift-out band + 3 panels); the near-rim gutter isn't on the Sheet 2/7 tray sections.
 - [ ] `tbs_drawing.draw_legend` title offset is a fixed 16 data units — put it in points (walkway Sheet 1 uses a `title=""` workaround).
 - [ ] Stale comments: corridor panel 3D says X4654 / X5104 (real 4673 / 5123); walkway model label 'Z70 seat' (seat top Z89.6) and `cantilevers()` '170mm leg'; stacking diagram dead constants (`FRAME_FOOTPRINT_D`, 'CEIL_CLEAR 368mm').
@@ -49,8 +47,8 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Walkway grating clips: the Fibergrate Type M clip hooks a beam flange but the walkway supports are closed 2×1 tubes; Sheet 8 says bolted, the code comment says TEK, no clip fastener is registered — pick a clip that suits a closed tube (or a saddle/through-bolt) and register it.
 - [ ] Cranked inner walkway beam: MITRED-AND-WELDED (decided 2026-12-19) — draw the mitre cuts + a WW weld mark on the walkway sheets.
 - [ ] Welding to the container shell is acceptable (decided 2026-12-19) — the walkway exterior reinforcing plates can be stitch-welded across the corrugation crests; confirm the crest spacing on the real wall.
-- [ ] Front-bar crush spacers at the BC bolts: spec given 2026-12-19 for sourcing (DOM tube, ID ≥ 12.5mm, cut to the bar's inside depth); insertion needs one bar wall opened to the spacer OD.
-- [ ] Tote straps: as drawn they can't cross the totes and there's only 68mm of headroom — no answer yet.
+- [ ] Tote straps: the specified scheme (both ends on front-bar rings, 'over the top') only wraps the top front edge, can't pass between the stacked totes, and has 68mm (→ ~30 with mats) of headroom — problem diagram sent 2026-12-19; needs a redesign (e.g. a rear anchor at the sealed end, or straps around the cage sides).
+- [~] Approved 2026-12-19, in progress: BC front plate laps the upright + 2 self-drilling screws into the bar (no backing plate/nut behind the bar; crush spacers dropped); front bar → 2×¾×0.120in; CJ bolt → M12×80; FA2/WF4b relief holes in the floor ply (option B; the pivot plate is still open); walkway grating at full nominal sizes (3D follows the cut plan); friction mats (19mm) into the models.
 
 **Open — sourcing follow-ups**
 

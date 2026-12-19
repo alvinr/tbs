@@ -23,12 +23,12 @@
 | **6. Housed revolving-door light lock (plastic-skin custom fabrication)** | $4,802 | $5,166 | $5,532 |
 | **6a. Perimeter walkway (4 sections + drum-exit punch-out)** | $2,645 | $3,086 | $3,544 |
 | **6b. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays)** | $3,704 | $4,170 | $4,637 |
-| **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $3,105 | $3,147 | $3,189 |
+| **6c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle)** | $3,124 | $3,159 | $3,194 |
 | **6d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension)** | $294 | $301 | $306 |
 | **7. Printmaking — 50 prints (cyanotype; Low=Lean, Mid=Standard, High=Rich tier)** | $1,090 | $1,480 | $2,660 |
 | **8. Transportation (per deployment)** | $300 | $750 | $2,000 |
 | **9. Licenses & permits (per-deployment permits; High adds CDL)** | $10 | $300 | $7,320 |
-| **TOTAL (excl. own transport, lens)** | **$36,695** | **$41,536** | **$54,745** |
+| **TOTAL (excl. own transport, lens)** | **$36,714** | **$41,548** | **$54,750** |
 <!-- END costing:scenario -->
 
 *Line 7 (cyanotype printmaking) brackets the **Mike Ware New Cyanotype** concentration tiers — **Low = Lean ⅓-Ware, Mid = Standard ½-Ware, High = Rich full-Ware** — including the ~<!-- BEGIN costing:pcb-muslin-run -->$300<!-- END costing:pcb-muslin-run --> muslin substrate (§10.1). The [Sensitizer Trials](sensitizer-trials.md) pin the tier.*
@@ -511,12 +511,12 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Revolving drum light trap (plastic-skin custom fabrication) | $4,802 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $2,645 |
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $3,704 |
-| Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $3,105 |
+| Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $3,124 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $294 |
 | Cyanotype chemistry + substrate (50 prints) | $1,090 |
 | Transport per deployment (local) | $400 |
 | Permits (minimal) | $50 |
-| **Scenario A total** | **~$36,335** |
+| **Scenario A total** | **~$36,354** |
 <!-- END costing:scenario-a -->
 
 ### Scenario B — Recommended build, regional deployment
@@ -534,13 +534,13 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 | Revolving drum light trap (plastic-skin custom fabrication) | $5,166 |
 | Perimeter walkway (4 sections, removable, GRP grating) | $3,086 |
 | Panel swing pivot + fixed door frame (Ø89 pivot + bearings + cage + wall stays + door frame) | $4,170 |
-| Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $3,147 |
+| Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay + handle) | $3,159 |
 | Chemistry prep shelf (fold-down board + tap trunk extension) | $301 |
 | Cyanotype chemistry + substrate (50 prints) | $1,480 |
 | Rodenstock Apo-Ronar 1,200mm lens | $800 |
 | Transport per deployment (50–100 miles) | $900 |
 | Permits (typical public land) | $300 |
-| **Scenario B total (excl. CDL)** | **~$42,336** |
+| **Scenario B total (excl. CDL)** | **~$42,348** |
 <!-- END costing:scenario-b -->
 
 ### Scenario C — Full production, own transport, CDL
@@ -548,11 +548,11 @@ Permit requirements vary by jurisdiction. Estimates below are based on general k
 <!-- BEGIN costing:scenario-c -->
 | Item | Cost |
 |------|------|
-| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $41,436 |
+| Scenario B build (less the $900 commercial transport, replaced here by owned transport) | $41,448 |
 | CDL Class A training + medical + DMV | $6,570 |
 | QuickLoadz self-loading trailer | $35,000 |
 | Ford F-350+ pickup (if needed) | $50,000–$80,000 (new) |
-| **Scenario C total** | **~$133,006–$163,006** |
+| **Scenario C total** | **~$133,018–$163,018** |
 <!-- END costing:scenario-c -->
 
 *Own transport only makes sense if the camera will be deployed frequently. For fewer than 60 moves, commercial hire is cheaper.*

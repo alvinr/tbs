@@ -15,7 +15,7 @@ Rule: a side issue found mid-task goes on this list as **parked**, then we retur
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
 **Open — sourcing follow-ups**
-- [ ] Apron-base brush holder (panel-apron-brush-holder, Sheet 16 Detail G): source the straight-flange Al holder for the 1/8in-backing 74715T2 brush, then set APRON_HOLDER_T/H/LIP/WALL from its datasheet and re-send lighttrap/construction/overview if they move.
+- [ ] Re-send lighttrap / construction / overview for the apron brush (74715T207 in the 8813T54 holder) — source + 2D committed, held on request until the brush/holder were settled.
 
 **Done — film-plane cleanup** (2026-12-15 → 12-16; move off this list at the next update)
 - [x] Pinhole centred on the image, X2442 / Z1253.5 (c142ec866)

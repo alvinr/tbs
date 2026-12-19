@@ -443,7 +443,7 @@ The gap would otherwise be a straight light path, so it is closed by the **pull-
 (Sheet 16; light path #3 in §6): a **fixed full-width base** (Z8–130, continuous across the door bottom, never moves; it stands on the 8mm left floor-anchor sub-plate, which runs under it from the door frame) plus
 two **removable pull-out strips** at the corner zones (near Yd0–649, far Yd1713–2162 — each ends at a
 center-zone jamb; Z130–282, 18mm exterior ply). The drum-bay center (jamb to jamb) has no pull-out — the fixed base closes Z8–130 and the
-drum's own vertical cage seals the center Z130→217; the 10mm gap between the base top and the cage's bottom rail is closed by a 1in stainless-backed strip brush ([McMaster 74715T2](https://www.mcmaster.com/74715T2/)) in a side-flange aluminum holder screwed to the base's interior face, its bristles sweeping the rail (Sheet 16 Detail G). Each strip locates in a 45° chamfer in the base at
+drum's own vertical cage seals the center Z130→217; the 10mm gap between the base top and the cage's bottom rail is closed by a 1in stainless-backed strip brush ([McMaster 74715T207](https://www.mcmaster.com/74715T207/)) in a side-flange aluminum holder ([McMaster 8813T54](https://www.mcmaster.com/8813T54/)) screwed to the base's interior face, its bristles sweeping the rail (Sheet 16 Detail G). Each strip locates in a 45° chamfer in the base at
 the bottom (ext-low → int-high, so it gravity-seats exterior-down) and butts a ply **lip cleat** — a downstand
 under the leaf, screwed up into the leaf's 2×2 bottom beam — at the top (this cleat is batten **B1**; the near one starts at the free-edge stile, and under the fixed left box a fixed cleat of the same section takes over); **1590A13 draw latches** hold the strip —
 four per strip: two **bottom** latches on the interior face (one at each strip end) clamp it down onto the chamfer seat, and two **exterior span** latches (one at each strip end) bridge B1 and a second coplanar ply batten **B2** (added to the strip's exterior face) to clamp the strip up to the leaf/lip — on the door side, so nothing projects into the darkroom and the film-plane beam (which an interior top latch fouled) stays clear (Sheet 16 Details D–F). The apron ply cuts from
@@ -548,11 +548,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,105<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,189<!-- END costing:hp-panel-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,124<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,194<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,802<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,532<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,463<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$3,106<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,241<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,531<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,611<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,358<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,630<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,363<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

@@ -4,6 +4,8 @@
 
 # IBC Stacking Frame — Definitive Blueprint Spec
 
+> **Historical record (2026-12-19).** The geometry and counts below are the August 2026 plan and have since moved on — e.g. 2× M12×70 per wall hanger on a 60×205 plate (not 4× on 100×135), FA2 = 2 per foot (8, not 16), the bar line at X4673, flat-plate (not folded) hangers. The sources of record are the 3D model (`generate_corridor_water_panel.py` `frame`/`tote_restraint`), the cut list (`ibc_frame_cutlist.py`), the frame drawings and `ibc-stacking-report.md` §3.5; open items live in `TODO.md`.
+
 **Status:** **Phases A–E COMPLETE (2026-08-15)** — restraint validated + redesigned (A), fastener + weld
 schedule (B), datum/tolerance scheme (C), fab-detail sheets (D), cascade (E). **Scope extended to the whole
 IBC-corridor metal construction** (corridor-panel brackets / pipe-run L-brackets / ribbon cross-beams /

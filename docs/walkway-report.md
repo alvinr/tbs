@@ -139,7 +139,7 @@ for its longer arm with heavier (10mm) plate, a wider blank for greater wall
 engagement, and the additional bolt for higher moment capacity.
 
 **Attachment:** same through-wall stack-up as §3.1, but **4× M12** in a rectangular
-pattern — two lower bolts straddling the 10mm gusset at ±32mm X, two upper 30mm above
+pattern — two lower bolts straddling the 10mm gusset at ±32mm X, two upper 35mm above
 the deck — through a 120×200×6mm reinforcing plate. The drilled plate is on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 **Width transition:** The fixed near deck is three grate panels — standard, widened, standard — that
@@ -185,7 +185,7 @@ The right walkway is supported by cantilevers off the IBC frame: the IBC stack f
 
 A rectangular frame sits directly under the deck,
 its 1in dimension the depth so the full-width 1½in spray beam — which rides the Yd-sloped tray floor —
-clears the soffit by **11.6mm** at every travel position. A shallow section is less stiff on its
+clears the soffit by at least **5.1mm** (at the far end of travel, Yd2280; table in §6). A shallow section is less stiff on its
 own, so the rectangle is **picked up at mid-span by two center cantilever arms** (§4.2); with them the
 deflection stays well under 1mm. The frame:
 
@@ -471,8 +471,8 @@ steel cross-members (~5.3 kN each).
 The **right walkway** is a **2×1×0.120in cantilever frame** — a continuous inner beam, two outer-beam
 segments, and two end beams, with an **open bay in the outer rail over the corridor** — picked up at mid-span
 by two arms off the IBC corridor uprights and at its corners by wall cleats (left) + combined corner plates
-(right). Its long/end beams and the arm half-lap notch are validated in `ibc_frame_load.py` (`outer_beam_frame_check`, SF 7.1;
-`arm_notch_check`, SF 2.03) and cross-referenced above; the **arm→upright connection (joint CJ) is IBC-frame-owned**
+(right). Its long/end beams and the arm half-lap notch are validated in `ibc_frame_load.py` (`outer_beam_frame_check`, SF 7.3;
+`arm_notch_check`, SF 2.13) and cross-referenced above; the **arm→upright connection (joint CJ) is IBC-frame-owned**
 and drawn on IBC-frame Sheet 5, so it is cross-referenced, not re-validated here (see the
 [IBC Stacking Report §3.4](ibc-stacking-report.md)).
 
@@ -604,7 +604,7 @@ Flat-plate parts with their hole sizes and positions (the bolt patterns are refe
 | Reinforcing plate — std | 100×200 | 6 | 3× Ø13.5 (M12) | ±27 X @ Z42; 0 @ Z175 (triangular) | 11 |
 | Reinforcing plate — widened | 120×200 | 6 | 4× Ø13.5 (M12) | ±32 X @ Z35 & Z175 (rectangular) | 5 |
 | Bracket vertical leg — std / widened | 100×200 / 120×200 | 8 / 10 | matches reinf plate | same bolt pattern; arm + gusset welded on | 11 / 5 |
-| Combined corner plate | 150×~271 | 10 | 4× Ø13.5 corner | shared with the BR film rail (fp_combined_corner_plate) | 2 |
+| Combined corner plate (interior + exterior pair) | 201×~271 | 10 | 4× Ø13.5 corner | shared with the BR film rail (fp_combined_corner_plate); the exterior plate sandwiches the wall | 4 |
 | Wall cleat (back + ext + shelf) | 90×(bolt span) | 8 | 2× Ø13.5 horizontal | below-shelf + above-beam, clear of the beam edge | 2 |
 | Transition bearing plate | 40×500 | 5 | — | welded to the arm top at each 300↔500 width step | 2 |
 | *CJ arm end + backing plates (×4)* | 65×190 | 8 | 2× Ø13.5 (M12) | *IBC-frame plate schedule* | — |

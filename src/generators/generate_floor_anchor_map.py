@@ -216,7 +216,7 @@ def sheet(fig):
     ax.add_patch(Polygon([(tek_x-dia/2, body_bot), (tek_x+dia/2, body_bot), (tek_x, tip_z)], closed=True, fc="#6E6E78", ec=C_OUT, lw=1.0, zorder=6))  # drill point
     draw_dim_h(ax, tek_x-dia/2, tek_x+dia/2, head_z+13, f"{fmt_dia(dia)}", fs=5.5, above=True, font=FONT)  # the SCREW DIAMETER
     leader(ax, tek_x-dia/2-1, base_y+10, tek_x-108, base_y-24,
-           "FA1 / WF4a  winged #14×3.25\" TEK\n(self-taps the member; wings ream the ply)",
+           "FA1 / WF4a  winged #14×3½in TEK (90822A536)\n(self-taps the member; wings ream the ply)",
            fs=6, color=C_BOLT, font=FONT, ha="center")
 
     # ── FA2 foot → sub-plate tapped boss ───────────────────────────────────────

@@ -18,14 +18,14 @@ All prices USD.
 | 6. Electrical — power, circuits, wiring | $4,271 | $4,562 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,816 | $5,518 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,704 | $4,637 |
-| 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,648 | $3,541 |
+| 7b. Perimeter walkway (4 sections + drum-exit punch-out) | $2,698 | $3,621 |
 | 7c. Hinged panel structure (stepped frame + HDPE skins + Al core + EPDM + cam latches + B2 bay + pull handle) | $3,125 | $3,191 |
 | 7d. Chemistry prep shelf (fold-down UV-white ply board + hinge/stays + TAP-01 trunk extension) | $294 | $306 |
 | 8. Cooling & ventilation | $1,169 | $1,319 |
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$37,016** | **~$45,984** |
+| **TOTAL (base build + 50-print run)** | **~$37,066** | **~$46,064** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -54,11 +54,11 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 120 | $6,362–$7,027 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 122 | $11,899–$13,739 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 96 | $5,532–$6,269 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 96 | $5,582–$6,349 |
 | far-walkway | the film-plane wall, up to the far walkway | 68 | $4,490–$5,377 |
 | center | the processing tray + spray bar, print tools + process consumables | 63 | $3,232–$3,967 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 45 | $6,238–$9,040 |
-| **Total** | | **514** | **$37,753–$45,419** |
+| **Total** | | **514** | **$37,803–$45,499** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -352,7 +352,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M6×1 × 8 set screw, flat tip, 18-8 SS, 3mm hex — cross-slide end stops, 25-pack](https://www.mcmaster.com/92605A127/) (92605A127) | 1 pk | McMaster-Carr | film | far-walkway | $5 |
 | [Stainless hose clamp, 3/4in–1-3/4in (#20)](https://www.homedepot.com/p/202309386) (100592) | 16 ea | Local fab | water | right | $40 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 3 ft | McMaster-Carr | ibc-frame | right | $39 |
-| [Weld-on lashing ring, 1½" ID](https://www.mcmaster.com/3028t31/) (3028T31) | 8 ea | McMaster-Carr | ibc-frame | right | $40 |
+| [Weld-on D-ring, 3/8in rod (McMaster 3028T31)](https://www.mcmaster.com/3028t31/) (3028T31) | 8 ea | McMaster-Carr | ibc-frame | right | $40 |
 | [Self-drilling screw, #14×3½″ 410 SS (sub-plate → cross-members)](https://www.mcmaster.com/90822A536/) (90822A536) | 12 ea | McMaster-Carr | ibc-frame | right | $19 |
 | [M12×30 hex bolt, Gr.8.8 zinc (foot → sub-plate tapped boss)](https://www.mcmaster.com/91280A716/) (91280A716) | 8 ea | McMaster-Carr | ibc-frame | right | $12 |
 | [2" (50mm) ratchet strap, 3,333 lb WLL](https://www.homedepot.com/p/331257450) (82827) | 4 ea | Local fab | ibc-frame | right | $68 |
@@ -566,7 +566,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Bearing mount plates — low-carbon steel bar 1/2 × 10in × 3 ft (McMaster 7702N733), both Ø240 discs](https://www.mcmaster.com/7702N733/) (7702N733) | 1 ea | McMaster-Carr | lightlock | left | $209 |
 | Cantilever bracket — standard (near/far) | 11 ea | Local fab | walkway | whole-container | $330–$550 |
 | Cantilever bracket — widened (near) | 5 ea | Local fab | walkway | whole-container | $200–$350 |
-| Combined corner plate (right corners) | 2 ea | Local fab | walkway | right | $50–$80 |
+| Combined corner plate (right corners) — interior + exterior pair | 4 ea | Local fab | walkway | right | $100–$160 |
 | Cooler-inlet light-trap baffle box (fabricated) | 1 lot | Local fab | ventilation | pinhole-wall | $30–$60 |
 | Corner gusset 304 SS (clevis mount) — ¼in flat L-plate | 4 ea | Steel service center | film | far-walkway | $100–$160 |
 | Drum support cage, 2×2×0.120in steel SHS | 1 lot | Local fab | swing | left | $70–$120 |
@@ -599,7 +599,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Wall-hanger inside plate — 4mm steel, 60×205mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $160 |
-| **steel-structural subtotal** | | | | | **$7,140–$9,048** |
+| **steel-structural subtotal** | | | | | **$7,190–$9,128** |
 
 ### substrate-fabric
 
@@ -685,7 +685,7 @@ Where each part lives in the container — the pinhole wall between the left and
 
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
-| Local fab | 91 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $6,047–$8,914 |
+| Local fab | 91 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $6,097–$8,994 |
 | McMaster-Carr | 236 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $7,539–$7,817 |
 | Steel service center | 43 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $6,517–$7,629 |
 | containermgt.com | 1 | container | $2,000–$3,500 |

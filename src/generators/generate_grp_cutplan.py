@@ -34,9 +34,11 @@ C_SEAM = "#B00020"
 
 
 def _norm(pts, swap=False):
-    """Move an outline to (0,0) with its long axis along X (the panel length)."""
+    """Move an outline to (0,0) with its long axis along X (the panel length). `swap` turns a Yd-long piece
+    a quarter turn — a rotation, never a transpose (a mirror), so every piece stays GRIT FACE UP as seen
+    from above (the model outlines are world X-Yd, viewed from above)."""
     if swap:
-        pts = [(y, x) for x, y in pts]
+        pts = [(y, -x) for x, y in pts]
     x0, y0 = min(p[0] for p in pts), min(p[1] for p in pts)
     return [(x - x0, y - y0) for x, y in pts]
 
@@ -183,9 +185,10 @@ def main():
     n = 1
     for i, (ax, placed) in enumerate(zip(axes[:, 0], panels)):
         n = draw_panel(ax, placed, f'PANEL {chr(65 + i)}  —  36" × 120" ({fmt_num(PANEL_W)} × {fmt_num(PANEL_L)} mm)', n)
-    fig.suptitle(f"TBS-001  ·  GRP Walkway Grating Cut Plan  ·  {len(panels)}× 36\"×120\" molded-FRP panels",
+    fig.suptitle(f"TBS-001  ·  GRP Walkway Grating Cut Plan  ·  {len(panels)}× 36\"×120\" molded-FRP panels  ·  GRIT FACE UP",
                  fontsize=11, fontweight="bold", y=0.995)
-    fig.text(0.5, 0.008, "Piece outlines come from the walkway 3D model · blue = cut piece (tabs + notches integral) · "
+    fig.text(0.5, 0.008, "ALL PIECES DRAWN GRIT FACE UP (the walking face, seen from above) — mark out and cut with the grit face up; a flipped piece is a mirror-image part · "
+             "piece outlines come from the walkway 3D model · blue = cut piece (tabs + notches integral) · "
              "tan = offcut · red line = seam, on a wall bracket within the 10 ft panel length · "
              "riser holes + ribbon slots are field-cut at fit-up", ha="center", fontsize=6.5, color="#505050")
     fig.tight_layout(rect=(0, 0.02, 1, 0.97))

@@ -1522,7 +1522,7 @@ def draw_sheet6():
     ax_d.set_ylim(D_YD_LO, D_YD_HI)
 
     ax_d.text(0, D_YD_HI - 2,
-              "DETAIL D — WHEEL ATTACHMENT PLAN",
+              "DETAIL D — WHEEL ATTACHMENT PLAN — FROM BELOW",
               ha="center", va="top", fontsize=8, color="#AA6600",
               fontweight="bold", **FONT, zorder=20)
     ax_d.text(0, D_YD_HI - 10,
@@ -1663,7 +1663,7 @@ def draw_sheet6():
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 6 OF {TOTAL_SHEETS}",
                 drawing_title="SPRAY BAR ASSEMBLY",
-                subtitle="DETAIL D — WHEEL ATTACHMENT PLAN (LOOKING UP FROM TRAY)",
+                subtitle="DETAIL D — WHEEL ATTACHMENT PLAN, FROM BELOW (LOOKING UP FROM THE TRAY)",
                 scale_note="AXES IN mm",
                 height=0.7)
 

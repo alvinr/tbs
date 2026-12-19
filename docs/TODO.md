@@ -14,9 +14,6 @@ outstanding work, not a history log). Detailed sub-trackers are linked where the
 Rule: a side issue found mid-task goes on this list as **parked**, then we return to the **active thread**.
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
-**Open — sourcing follow-ups**
-- [ ] TR rail-brake disc springs (fp-tr-brake-springs): NEEDS A QUOTE — Belleville Springs S1892045 (1.4310, exact DIN 2093 C 18 × 9.2 × 0.45, 197 N); record the price when quoted.
-
 **Done — film-plane cleanup** (2026-12-15 → 12-16; move off this list at the next update)
 - [x] Pinhole centred on the image, X2442 / Z1253.5 (c142ec866)
 - [x] TR rail brake: 2× DIN 2093 C disc springs, 304 seat + cup, F3 View C (c142ec866)
@@ -104,7 +101,7 @@ Groups over the items below; each line names the item's section. P1 done (2026-1
 - [x] Spray-arm joint (igus GFSM-10-AG-ES, built 2026-12-11): M10×1.5 18-8 SS jam nut = McMaster 90710A125 — *Spray bar*
 
 **P3 — Parts + sourcing (desk work)**
-- [ ] Phone/quote items, DEFERRED until ordering (2026-12-11): ECMDI 8in gasketed end cap + 351924A price; Lenox Laser pinhole quote (SS-3/8-DISC ~2150/1500/3000µm); SK Grimes lens-board drilling
+- [ ] Phone/quote items, DEFERRED until ordering (2026-12-11): Belleville Springs S1892045 × 4 (fp-tr-brake-springs, 1.4310 TR brake disc springs — quote requested 2026-12-19, slow; record the price in parts.py when it arrives); ECMDI 8in gasketed end cap + 351924A price; Lenox Laser pinhole quote (SS-3/8-DISC ~2150/1500/3000µm); SK Grimes lens-board drilling
 - [ ] Spec sheets: Cary breather (no sheet published — request with the order); spec-sheet audit of every part vs the models. 2026-12-09: 116 parts now link their eng-specs sheet; McMaster sheets are filed under the exact variant number, so a part can be on disk under a sibling number — 2026-12-09 peeked each family file and linked the ones whose dimensions match (7767T236, 7767T761, 8992K797, 8497K273, 8576K232, 6775T373, 14835A33, 74405T126). McMaster complete; 7467A36 + 1086N12 have no McMaster drawing (catalog spec recorded); Grainger 795M51, 2EYP1, 398ZW9; US Plastic 22136, 22365, 22210, 30754; Snyder 34700795; FM25W-KIT + the 3 cartridges; SKF 6215-2RS, 51118, igus JFM-9095-100; Blue Sea 5005 (MRBF fuse); Renogy 50in tilt mount; IP65 box B08282SQPT; MC4 bulkhead; HitLights LED strip; NEMA inlet; W5320 outlet
 - [ ] Lighting relay + pull-switch parts on arrival: drill each 6515N11 cover to the 6969N11 neck nut (thread not on the drawing); cable sourced 2026-12-11 (Syston 5703-50WH 18/4, 5.0mm OD + 5602-SB-GY-50 18/2) — *Lighting (2026-12-09)*
 - [x] Whole-pack pricing audit — done 2026-12-11: 19 single-system pack-sold parts now cost whole packs (+$110)

@@ -1,10 +1,9 @@
 {
  "inch_as_mm": {
   "src/generators/generate_film_plane_mechanism.py": 15,
-  "src/generators/generate_ibc_frame_drawing.py": 8,
+  "src/generators/generate_ibc_frame_drawing.py": 5,
   "src/generators/generate_spray_bar_diagram.py": 6,
-  "src/generators/generate_ventilation_diagram.py": 1,
-  "src/generators/generate_walkway_diagram.py": 3
+  "src/generators/generate_ventilation_diagram.py": 1
  },
  "literal_geometry": {
   "src/generators/component_glyphs.py": 6,
@@ -17,9 +16,9 @@
   "src/generators/generate_floor_anchor_map.py": 19,
   "src/generators/generate_floorplan_diagram.py": 5,
   "src/generators/generate_hingepanel_diagram.py": 138,
-  "src/generators/generate_ibc_frame_drawing.py": 85,
-  "src/generators/generate_ibc_plate_schedule.py": 12,
-  "src/generators/generate_ibc_stacking_diagram.py": 41,
+  "src/generators/generate_ibc_frame_drawing.py": 62,
+  "src/generators/generate_ibc_plate_schedule.py": 9,
+  "src/generators/generate_ibc_stacking_diagram.py": 30,
   "src/generators/generate_joint_options.py": 28,
   "src/generators/generate_joint_study.py": 43,
   "src/generators/generate_lighttrap_diagram.py": 112,
@@ -38,7 +37,7 @@
   "src/generators/generate_tray_research.py": 14,
   "src/generators/generate_tray_slope_diagram.py": 7,
   "src/generators/generate_ventilation_diagram.py": 48,
-  "src/generators/generate_walkway_diagram.py": 48,
+  "src/generators/generate_walkway_diagram.py": 47,
   "src/generators/generate_walkway_sections.py": 16,
   "src/generators/generate_water_system.py": 47,
   "src/generators/ibc_frame_load.py": 9,

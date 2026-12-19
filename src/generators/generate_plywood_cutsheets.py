@@ -16,7 +16,7 @@ the spec fixes them (EP backboard, pump-mount shirt, side boards, Fan-B band, co
 supplier / SKU stay single-sourced in `parts.py` (cross-referenced by the `key` column). So the cut
 figures can't drift from the geometry, and the money can't drift from the registry.
 
-    python3 src/generators/generate_plywood_cutsheets.py     # → docs/assets/plywood-cutsheets-sheet1/2.png
+    python3 src/generators/generate_plywood_cutsheets.py     # → docs/assets/plywood-cutsheets-sheet1/2/3.png
 """
 import os
 import sys
@@ -24,7 +24,7 @@ import textwrap
 
 import matplotlib.pyplot as plt
 from matplotlib.font_manager import FontProperties
-from matplotlib.patches import Circle, Rectangle
+from matplotlib.patches import Circle, ConnectionPatch, Rectangle
 
 sys.path.insert(0, os.path.dirname(__file__))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
@@ -35,10 +35,10 @@ from tbs_constants import APRON_LIP_DROP, HP_JAMB_YD_L, HP_STILE_YD0, HP_FIXED_B
 import generate_electrical_model as em                          # noqa: E402  (EP backboard notches — single source)
 from tbs_constants import BV05_Z  # noqa: E402
 import generate_lighttrap_model as lt                          # noqa: E402  (apron/stub bounding blanks — single source; 3D is authoritative)
-from tbs_drawing import draw_notes, leader, fmt_num, fmt_dia   # noqa: E402
+from tbs_drawing import draw_notes, draw_dim_h, draw_dim_v, leader, fmt_num, fmt_dia   # noqa: E402
 from tbs_title_block import title_block                        # noqa: E402
 
-TOTAL_SHEETS = 2
+TOTAL_SHEETS = 3
 C_BG = "white"
 C_STOCK = "#F0E9D8"      # stock-sheet ground
 C_STUB = "#C7B48A"       # fixed piece (e.g. the apron base), distinguished from a removable pull-out strip
@@ -178,8 +178,9 @@ _DERIVED = {PINHOLE_W, PINHOLE_HALF, PWP_PANEL_H, APR_BASE_W, APR_BASE_H, APR_NE
             *PUMPRUN_H.values(), MOUTH_W, MOUTH_H, FAN_B_BAND_W_CUT, FAN_B_BAND_H_CUT, FAN_B_FIXED_W, FAN_B_FIXED_H_CUT}
 
 CUT_MARGIN = 6       # saw kerf reserved between adjacent pieces (mm)
-FIT_TOL = 5          # plywood cut tolerance — a piece up to 5mm over a free rect still fits (a full-width
-#                      1220mm piece cuts from a 1219mm sheet; the 1mm is inside the tolerance)
+BADGE_R = 40         # cut-order badge radius (mm on the sheet)
+FIT_TOL = 1          # nominal-size slack only: a full-width 1220mm piece cuts from a 1219mm sheet. Any more lets a
+#                      piece run past its free rect — short at a sheet edge, or into a neighbor
 
 
 def _group_pieces(g):
@@ -417,6 +418,62 @@ for _g, _bins in PACKED:
     _SHEET_LETTERS[_g["gid"]] = [chr(ord("A") + _gi + _i) for _i in range(len(_bins))]
     _gi += len(_bins)
 
+# A thin guillotine strip packed with small pieces is too dense to read at nesting scale (its cut badges and
+# leaders pile up): Sheet 2 shows each such band as one offcut and Sheet 3 enlarges it with its own cuts.
+BAND_SMALL = 4 * BADGE_R   # a band's short side and every piece in it at most this (two badges can't sit along it)
+
+
+def _regions(w0, h0, segs):
+    """Every guillotine region of a sheet as ((x0, y0, x1, y1), [cut numbers inside it]) — cut_plan lists the cuts
+    depth-first, so a region's cuts are one contiguous run starting with the cut that splits it."""
+    out = []
+
+    def rec(x0, y0, x1, y1, i):
+        start = i
+        if i < len(segs):
+            sx0, sy0, sx1, sy1 = segs[i]
+            vert = abs(sx0 - sx1) < _E and x0 + _E < sx0 < x1 - _E and abs(sy0 - y0) < _E and abs(sy1 - y1) < _E
+            hor = abs(sy0 - sy1) < _E and y0 + _E < sy0 < y1 - _E and abs(sx0 - x0) < _E and abs(sx1 - x1) < _E
+            if vert:
+                i = rec(x0, y0, sx0, y1, i + 1)
+                i = rec(sx0, y0, x1, y1, i)
+            elif hor:
+                i = rec(x0, y0, x1, sy0, i + 1)
+                i = rec(x0, sy0, x1, y1, i)
+        out.append(((x0, y0, x1, y1), list(range(start + 1, i + 1))))
+        return i
+
+    rec(0, 0, w0, h0, 0)
+    return out
+
+
+def _detail_bands():
+    """The dense bands: (sheet letter, group, sheet pieces, region, band pieces, band cuts as (cut number,
+    segment), band name e.g. "C1"). A band is a guillotine region whose short side and every piece are
+    at most BAND_SMALL, holding ≥2 pieces and ≥2 cuts, and not inside another band."""
+    bands = []
+    for g, bins in PACKED:
+        w0, h0 = g["stock"]
+        for i, pl in enumerate(bins):
+            _n, segs = cut_plan(w0, h0, pl)
+            taken = []
+            for (x0, y0, x1, y1), nums in sorted(_regions(w0, h0, segs), key=lambda rg: -(rg[0][2] - rg[0][0]) * (rg[0][3] - rg[0][1])):
+                pcs = [p for p in pl if p[0] < x1 and p[0] + p[2] > x0 and p[1] < y1 and p[1] + p[3] > y0]
+                if (min(x1 - x0, y1 - y0) > BAND_SMALL or len(pcs) < 2 or len(nums) < 2
+                        or max(max(p[2], p[3]) for p in pcs) > BAND_SMALL
+                        or any(t[0] <= x0 and x1 <= t[2] and t[1] <= y0 and y1 <= t[3] for t in taken)):
+                    continue
+                over = [p for p in pcs if p[0] < x0 - _E or p[1] < y0 - _E
+                        or p[0] + p[2] > x1 + FIT_TOL + _E or p[1] + p[3] > y1 + FIT_TOL + _E]
+                assert not over, f"pieces {over} run past band {(x0, y0, x1, y1)} by more than FIT_TOL"
+                taken.append((x0, y0, x1, y1))
+                bands.append((_SHEET_LETTERS[g["gid"]][i], g, pl, (x0, y0, x1, y1), pcs,
+                              [(n, segs[n - 1]) for n in nums]))
+    return [b + (f"{b[0]}{sum(1 for o in bands[:k + 1] if o[0] == b[0])}",) for k, b in enumerate(bands)]
+
+
+BANDS = _detail_bands()
+
 
 def _letter_span(gid):
     ls = _SHEET_LETTERS[gid]
@@ -524,7 +581,6 @@ LEAD_WRAP = 20             # characters per leader-callout line (keeps the label
 LEAD_STUB_PT = 10          # leader run from the sheet edge out to its label column
 SHEET_GAP_PT = 16          # clear space between a sheet (or its label column) and the next sheet
 ROW_GAP_PT = 28            # clear space between rows of sheets
-BADGE_R = 40               # cut-order badge radius (mm on the sheet)
 _PAD_PT = 6                # breathing room inside a box before a label is deemed not to fit
 INF_COST = 1e9             # a leader crossing another leader outweighs any amount of leader length
 BADGE_HIT_MM = 250         # a leader through a badge or cut-out costs as much as this much extra drop
@@ -688,11 +744,18 @@ def draw_sheet2():
     ax.axis("off")
 
     # every physical sheet, in group order, with its sequential buyer letter (A, B, C…)
+    #    — the detailed band drawn as ONE offcut, its own cuts left to Sheet 3
     sheets = []
     for g, bins in PACKED:
         letters = _SHEET_LETTERS[g["gid"]]
         for i, pl in enumerate(bins):
-            sheets.append((letters[i], g["thick"], g["stock"], pl))
+            shown, skip = pl, set()
+            for b_letter, _g, _pl, (x0, y0, x1, y1), pcs, band_cuts, name in BANDS:
+                if b_letter == letters[i]:
+                    label = f"Band {name}: {len(pcs)} pieces, see Sheet 3"
+                    shown = [p for p in shown if p not in pcs] + [(x0, y0, x1 - x0, y1 - y0, label, False)]
+                    skip |= {n for n, _sg in band_cuts}
+            sheets.append((letters[i], g["thick"], g["stock"], shown, (pl, skip)))
 
     # 1) scale: the largest that fits the axes — the label columns are sized in points, so iterate to a fixed point,
     #    and take the row count (1–3) that gives the biggest drawing
@@ -722,13 +785,13 @@ def draw_sheet2():
     # 2) grounds + piece rectangles + guillotine cut lines + sheet headers
     total_cuts = 0
     obstacles = []                                              # per sheet: badge + cut-out boxes an in-box label must dodge
-    for (letter, thick, stock, pl), (ox, oy) in zip(sheets, origins):
+    for (letter, thick, stock, pl, (pl_cut, skip)), (ox, oy) in zip(sheets, origins):
         w0, h0 = stock
         rects = []
         obstacles.append(rects)
         used = sum(w * h for (_x, _y, w, h, _l, _r) in pl)
         util = 100 * used / (w0 * h0)
-        ncuts, segs = cut_plan(w0, h0, pl)
+        ncuts, segs = cut_plan(w0, h0, pl_cut)
         total_cuts += ncuts
         ax.add_patch(Rectangle((ox, oy), w0, h0, fc=C_STOCK, ec=C_OUT, lw=1.6, zorder=2))
         for (x, yb, w, h, label, rot) in pl:
@@ -741,6 +804,8 @@ def draw_sheet2():
                 rects.append((ox + x + cx0, oy + yb + cy0, ox + x + cx0 + cw, oy + yb + cy0 + ch))
         placed_badges = []                                      # nudge a badge off any already placed on this sheet
         for n, (sx0, sy0, sx1, sy1) in enumerate(segs, 1):      # guillotine saw cuts, in cut order
+            if n in skip:
+                continue
             ax.plot([ox + sx0, ox + sx1], [oy + sy0, oy + sy1], color=C_CUT, lw=0.9,
                     ls=(0, (5, 2)), zorder=6)
             vert = abs(sx1 - sx0) < 1                            # slide the badge ALONG its own cut (stays on-sheet)
@@ -768,7 +833,7 @@ def draw_sheet2():
     # 3) piece labels — leaders first (to the sheet's label column), then the in-box labels slid clear of the
     #    badges, the routed cut-outs and those leader lines
     lh = _txt_wh(r, "Ag", _LBL_FS)[1] * 1.3 * mm_px
-    for (letter, thick, stock, pl), (ox, oy), (inside, leads), rects in zip(sheets, origins, plans, obstacles):
+    for (letter, thick, stock, _pl, _cut), (ox, oy), (inside, leads), rects in zip(sheets, origins, plans, obstacles):
         w0, h0 = stock
         lx = ox + w0 + LEAD_STUB_PT * pt_mm
         stack = [(ox + tipx, oy + yb, h, txt, _block_wh(r, txt, _LEAD_FS)[1] * mm_px / 2) for tipx, yb, h, txt in leads]
@@ -812,8 +877,163 @@ def draw_sheet2():
     _save(fig, "plywood-cutsheets-sheet2.png", tight=False)
 
 
+# ═══════════════════════════════════════════════════════════════════════════════
+# SHEET 3 — ENLARGED BANDS (thin guillotine strips of small pieces, each cut apart in its sheet's order)
+# ═══════════════════════════════════════════════════════════════════════════════
+_D_FS, _D_DIM_FS, _D_BADGE_FS = 9.0, 8.0, 8.0
+D_BADGE_PT = 9             # enlarged-detail badge radius
+D_SIDE_IN = 1.1            # detail axes margin either side of the band (room for the height dim)
+D_BAND_FRAC = 0.4          # an enlarged band fills at most this share of its panel's height
+
+
+def _band_panel(fig, band, row, notes):
+    """One enlarged band in the figure-fraction rectangle `row` (left, bottom, width, height): the band with its
+    cuts, badges and dims on the right, a locator of its stock sheet on the left, level with the band."""
+    letter, g, pl, (x0, y0, x1, y1), pcs, cuts, name = band
+    w0, h0 = g["stock"]
+    rl, rb, rw, rh = row
+    ax = fig.add_axes([rl + rw * 0.22, rb, rw * 0.78, rh])
+    ax.set_aspect("equal", adjustable="datalim")
+    ax.axis("off")
+    fig.canvas.draw()
+    r = fig.canvas.get_renderer()
+    aw_in, ah_in = ax.bbox.width / fig.dpi, ax.bbox.height / fig.dpi
+    bw, bh = x1 - x0, y1 - y0
+    mm_in = max(bw / (aw_in - 2 * D_SIDE_IN), bh / (ah_in * D_BAND_FRAC))
+    pt_mm = mm_in / 72
+    mm_px = mm_in / fig.dpi
+    top = max(y1, max(p[1] + p[3] for p in pcs))
+    ax.set_xlim((x0 + x1) / 2 - aw_in * mm_in / 2, (x0 + x1) / 2 + aw_in * mm_in / 2)
+    ax.set_ylim(top - ah_in * mm_in, top)
+
+    ax.add_patch(Rectangle((x0, y0), bw, bh, fc=C_STOCK, ec=C_OUT, lw=1.6, zorder=2))
+    for (x, yb, w, h, label, rot) in pcs:
+        ax.add_patch(Rectangle((x, yb), w, h, fc=C_STUB if _is_fixed(label) else C_WOOD, ec=C_OUT, lw=1.2, zorder=3))
+        name_txt = ("↻ " if rot else "") + label
+        rotate = h > w * 1.5
+        fit = _wrap_fit(r, name_txt, _D_FS, (h if rotate else w) / mm_px, (w if rotate else h) / mm_px)
+        lines = fit or textwrap.wrap(name_txt, LEAD_WRAP)
+        cx, cy = x + w / 2, yb + h / 2
+        if rotate:
+            ax.text(cx, cy, "\n".join(lines), rotation=90, ha="left", va="center", linespacing=1.2,
+                    fontsize=_D_FS, color=C_OUT, **FONT)
+            ax.text(cx, cy, f"{fmt_num(w)}×{fmt_num(h)}", rotation=90, ha="right", va="center",
+                    fontsize=_D_DIM_FS, color=C_DIM, **FONT)
+        else:
+            ax.text(cx, cy, "\n".join(lines), ha="center", va="bottom", linespacing=1.2,
+                    fontsize=_D_FS, color=C_OUT, **FONT)
+            ax.text(cx, cy, f"{fmt_num(w)}×{fmt_num(h)}", ha="center", va="top",
+                    fontsize=_D_DIM_FS, color=C_DIM, **FONT)
+
+    # cuts, numbered in the sheet's own order; each badge sits just past an end of its cut — alternate ends by
+    # position so cuts one kerf apart never share a side
+    br = D_BADGE_PT * pt_mm
+    lo_y, hi_x = y0 - 2 * br, x1
+    for k, (n, (sx0, sy0, sx1, sy1)) in enumerate(sorted(cuts, key=lambda c: (c[1][0], c[1][1]))):
+        ax.plot([sx0, sx1], [sy0, sy1], color=C_CUT, lw=1.4, ls=(0, (6, 2)), zorder=6)
+        vert = abs(sx1 - sx0) < _E
+        far = k % 2 == 0
+        if vert:
+            end = max(sy0, sy1, top) if far else min(sy0, sy1)
+            bx, by = sx0, end + (1.5 * br if far else -1.5 * br)
+            ax.plot([sx0, bx], [max(sy0, sy1) if far else end, by], color=C_CUT, lw=0.8, ls=(0, (2, 2)), zorder=6)
+        else:
+            end = max(sx0, sx1) if far else min(sx0, sx1)
+            bx, by = end + (1.5 * br if far else -1.5 * br), sy0
+            ax.plot([end, bx], [sy0, by], color=C_CUT, lw=0.8, ls=(0, (2, 2)), zorder=6)
+        ax.add_patch(Circle((bx, by), br, fc="white", ec=C_CUT, lw=1.0, zorder=7))
+        ax.text(bx, by, str(n), ha="center", va="center", fontsize=_D_BADGE_FS, fontweight="bold",
+                color=C_CUT, zorder=8, **FONT)
+        lo_y, hi_x = min(lo_y, by - br), max(hi_x, bx + br)
+
+    # dimensions along the band's long side (each piece, then the band), the short side beside it
+    dim_y = lo_y - _D_DIM_FS * 1.5 * pt_mm
+    if bw >= bh:
+        for (x, yb, w, h, label, rot) in sorted(pcs):
+            draw_dim_h(ax, x, x + w, dim_y, f"{fmt_num(w)}mm", fs=_D_DIM_FS, above=False, font=FONT)
+        dim_y -= _D_DIM_FS * 3.5 * pt_mm
+        draw_dim_h(ax, x0, x1, dim_y, f"{fmt_num(bw)}mm BAND", fs=_D_DIM_FS, above=False, font=FONT)
+        draw_dim_v(ax, hi_x + _D_DIM_FS * 3 * pt_mm, y0, y1, f"{fmt_num(bh)}mm", fs=_D_DIM_FS, right=True, font=FONT)
+    else:
+        dim_x = hi_x + _D_DIM_FS * 1.5 * pt_mm
+        for (x, yb, w, h, label, rot) in sorted(pcs, key=lambda p: p[1]):
+            draw_dim_v(ax, dim_x, yb, yb + h, f"{fmt_num(h)}mm", fs=_D_DIM_FS, right=True, font=FONT)
+        draw_dim_v(ax, dim_x + _D_DIM_FS * 5 * pt_mm, y0, y1, f"{fmt_num(bh)}mm BAND", fs=_D_DIM_FS, right=True,
+                   font=FONT)
+        draw_dim_h(ax, x0, x1, dim_y, f"{fmt_num(bw)}mm", fs=_D_DIM_FS, above=False, font=FONT)
+
+    if notes:
+        draw_notes(ax, notes, min(x0, (x0 + x1) / 2 - aw_in * mm_in * 0.35), dim_y - _D_DIM_FS * 4 * pt_mm,
+                   _D_FS * 1.5 * pt_mm, fs=7.5, title_fs=8.0, width=max(bw, aw_in * mm_in * 0.7), color=C_OUT,
+                   title_color=C_OUT, border_color=C_DIM, font=FONT)
+
+    # center the panel's content in its axes
+    fig.canvas.draw()
+    frame = {ax.patch, ax.xaxis, ax.yaxis, ax.title, ax._left_title, ax._right_title, *ax.spines.values()}
+    ext = [a.get_window_extent(r) for a in ax.get_children() if a not in frame]
+    lo, hi = min(e.y0 for e in ext), max(e.y1 for e in ext)
+    shift = ((ax.bbox.y0 + ax.bbox.y1) / 2 - (lo + hi) / 2) * mm_px
+    ax.set_ylim(ax.get_ylim()[0] - shift, ax.get_ylim()[1] - shift)
+    ax.set_title(f"BAND {name} — SHEET {letter}, cuts {cuts[0][0]}–{cuts[-1][0]} of {len(cut_plan(w0, h0, pl)[1])} "
+                 f"· {fmt_num(bw)}×{fmt_num(bh)}mm offcut", fontsize=_HEAD_FS, fontweight="bold", color=C_OUT,
+                 y=(hi + shift / mm_px - ax.bbox.y0) / ax.bbox.height, pad=_HEAD_FS, **FONT)
+
+    # locator: the whole stock sheet, the band picked out, its callout box level with the enlarged band
+    m = BADGE_R * 2
+    loc_top = ax.transData.transform((x0, top))[1] / fig.bbox.height
+    ax_l = fig.add_axes([rl, rb, rw * 0.18, loc_top - rb], anchor="NW")
+    ax_l.set_aspect("equal", adjustable="box")
+    ax_l.axis("off")
+    ax_l.add_patch(Rectangle((0, 0), w0, h0, fc=C_STOCK, ec=C_OUT, lw=1.2, zorder=2))
+    for (x, yb, w, h, label, _rot) in pl:
+        if (x, yb, w, h, label, _rot) not in pcs:
+            ax_l.add_patch(Rectangle((x, yb), w, h, fc=C_STUB if _is_fixed(label) else C_WOOD, ec=C_OUT, lw=0.6,
+                                     zorder=3))
+    ax_l.add_patch(Rectangle((x0, y0), bw, bh, fc=C_CUT, ec=C_CUT, lw=1.2, zorder=4))
+    ax_l.add_patch(Rectangle((x0 - m / 2, y0 - m / 2), bw + m, bh + m, fill=False, ec=C_CUT, lw=1.0,
+                             ls=(0, (4, 2)), zorder=5))
+    ax_l.set_xlim(-m, w0 + m)
+    ax_l.set_ylim(-m, max(h0, y1 + m / 2))
+    ax_l.set_title(f"SHEET {letter} — LOCATOR\n{g['thick']}mm · {w0}×{h0}", fontsize=_HEAD_FS - 1,
+                   fontweight="bold", color=C_OUT, **FONT)
+    fig.add_artist(ConnectionPatch(xyA=(x1 + m / 2, y1 + m / 2), coordsA=ax_l.transData, xyB=(x0, top),
+                                   coordsB=ax.transData, color=C_CUT, lw=0.8, ls=(0, (4, 3)), zorder=1))
+
+
+def draw_sheet3():
+    fig = plt.figure(figsize=(22, 9))
+    fig.patch.set_facecolor(C_BG)
+    rows = len(BANDS)
+    band_top, band_bot = 0.89, 0.13
+    rh = (band_top - band_bot) / rows
+    notes = [
+        "CUTTING A BAND:",
+        "1. Each band is an offcut freed by its stock sheet's earlier cuts (Sheet 2). Saw it apart in the numbered "
+        "order; the numbers continue that sheet's sequence.",
+        f"2. Cuts paired {CUT_MARGIN}mm apart bracket the saw-kerf allowance between neighboring pieces.",
+    ]
+    for k, band in enumerate(BANDS):
+        _band_panel(fig, band, (0.035, band_top - (k + 1) * rh, 0.93, rh), notes if k == rows - 1 else None)
+
+    names = ", ".join(b[6] for b in BANDS)
+    fig.text(0.5, 0.975, "PLYWOOD NESTING — ENLARGED BANDS",
+             ha="center", fontsize=14, fontweight="bold", color=C_OUT, **FONT)
+    fig.text(0.5, 0.952, f"thin strips of small pieces shown on Sheet 2 as one offcut each ({names}) · "
+             f"dashed red = saw cut, circled number = cutting order · shaded = FIXED piece",
+             ha="center", fontsize=8.5, color=C_DIM, **FONT)
+
+    ax_tb = fig.add_axes([0.035, 0.02, 0.93, 0.08])
+    ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
+    title_block(ax_tb, f"SHEET 3 OF {TOTAL_SHEETS}", drawing_title="PLYWOOD CUT SHEETS",
+                subtitle=f"ENLARGED BANDS — {names}",
+                scale_note="ENLARGED DETAIL · PIECES TO SCALE · ALL DIMS IN mm",
+                doc_id="TBS-001 · Plywood Cut Sheets", height=0.92)
+    _save(fig, "plywood-cutsheets-sheet3.png", tight=False)
+
 if __name__ == "__main__":
     print("Generating plywood cut sheets...")
     draw_sheet1()
     draw_sheet2()
+    if BANDS:
+        draw_sheet3()
     print("Done.")

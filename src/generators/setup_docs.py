@@ -239,6 +239,7 @@ DIAG_IMAGE_FILES = [
     "shelf-sheet5.png",
     "plywood-cutsheets-sheet1.png",
     "plywood-cutsheets-sheet2.png",
+    "plywood-cutsheets-sheet3.png",
     "pinhole-wall-elevation.png",
     "panel-layout.png",
     "support-detail-sheet1.png",

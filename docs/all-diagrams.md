@@ -450,6 +450,8 @@
 
 ![Plywood Cut Sheets — Sheet 2: Nesting layout (cut per stock sheet)](assets/plywood-cutsheets-sheet2.png)
 
+![Plywood Cut Sheets — Sheet 3: Enlarged bands (thin strips of small pieces)](assets/plywood-cutsheets-sheet3.png)
+
 ## 24. See Also
 
 - [Engineering Overview](engineering-diagrams.md) — the system assembly these diagrams detail

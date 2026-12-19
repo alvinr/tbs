@@ -517,7 +517,7 @@ def draw_sheet2():
         ax.add_patch(mpatches.Rectangle((GX + BT, sz - 5.6), 5.6, 11.2, fc="#404040", ec=C_OUT, lw=0.4, zorder=7))
     _leader(ax, GX - LOUVRE_T - LOUVRE_HOOD / 2, FCZ + 90, GX - 150, FCZ + 50, "McMaster 5708N17 louvre (NEMA 3R, mesh filter)\non the box face")
     _leader(ax, GX + LOUVRE_STUD_L / 2, FCZ - LOUVRE_STUD_PX / 2, GX - 150, FCZ - 200, f"6× 1/4in louvre studs → Ø7 holes in the face,\nnuts inside the box (stud ends {fmt_mm(BD - LOUVRE_STUD_L)} short of the wall)")
-    _leader(ax, WALL_X - BT / 2, FCZ + HO - 8, WALL_X - 150, FCZ + 200, f"Louvre box frame: 3mm 5052 Al hat section,\n{fmt_mm(BD)} deep — back flange {fmt_mm(FAN_A_EXT_FRAME)} sq.\non the crests, 4× #14 TEK, sealed over the\nvalleys (blueprint: Sheet 4)")
+    _leader(ax, WALL_X - BT / 2, FCZ + HO - 8, WALL_X - 150, FCZ + 190, f"Louvre box frame: 3mm 5052 Al hat section,\n{fmt_mm(BD)} deep — back flange {fmt_mm(FAN_A_EXT_FRAME)} sq.\non the crests, 4× #14 TEK, sealed over the\nvalleys (blueprint: Sheet 4)")
 
     # ── Baffle duct housing — the top & bottom walls TURN OUT 90° at the fan end to form the duct flange ──
     draw_rect(ax, DX, DZ, DD, DH, fc="#F5F5F5", lw=2.0, zorder=3)
@@ -557,7 +557,7 @@ def draw_sheet2():
             ha="center", va="center", fontsize=7.0, color="#808080",
             style="italic", alpha=0.85, zorder=9)
     ax.text(300, -50,
-            "LIGHT-TIGHT: each baffle is FULL height, welded to the duct top & bottom (no edge gap); the two "
+            "LIGHT-TIGHT: each baffle is FULL height, welded to the duct top & bottom (no edge gap);\nthe two "
             "plates take opposite sides (75mm air gap each) — air winds left↔right (horizontal S-path) while the line of sight stays blocked.",
             ha="center", va="center", fontsize=8.5, color=TITLE_COL, fontweight="bold", zorder=9)
 
@@ -620,7 +620,7 @@ def draw_sheet2():
                 arrowprops=dict(arrowstyle="-|>", color=pc, lw=2.5), zorder=8)
     ax.text(WALL_X - GL_W - 65, mid_z, "OUTSIDE\nAIR IN",
             ha="right", va="center", fontsize=9.0, color=pc, fontweight="bold", zorder=10)
-    ax.annotate("", xy=(DX + 10, mid_z), xytext=(WALL_X + WALL_T - 3, mid_z),
+    ax.annotate("", xy=(DX + 10, mid_z), xytext=(WALL_X + WALL_T - 20, mid_z),
                 arrowprops=dict(arrowstyle="-|>", color=pc, lw=plw), zorder=7)
     # S-path through baffles
     ax.annotate("", xy=(B1_X - 12, z_gap1), xytext=(B1_X - 12, mid_z),
@@ -669,7 +669,7 @@ def draw_sheet2():
         "2. Fan B (intake, cargo-door panel) uses the SAME fan body + baffle duct but a DIFFERENT fixing — see SHEET 3.",
         f"3. Total depth from wall (each):  {fmt_mm(DUCT_DEPTH)} baffle duct + {fmt_mm(PF_BD)} fan = {fmt_mm(DUCT_DEPTH + PF_BD)}",
         "Shadow margins:  Fan A → +894mm clear of cone right edge  ·  Fan B → +275mm clear of cone left edge  ✓",
-    ], x=450, y_top=80, spacing=15,
+    ], x=300, y_top=80, spacing=15,
        fs=7.5, title_fs=8.5, title_color=C_CL, width=500, wrap=60,
        border_color=C_CL, border_lw=1.0)
 

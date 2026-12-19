@@ -30,15 +30,16 @@ sys.path.insert(0, os.path.dirname(__file__))
 from tbs_constants import (DIAGRAM_DPI, C_STEEL, IBC_FRAME_RHS, IBC_FRAME_T, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T,  # noqa: E402
                            CONTAINER_CORRUGATION_DEPTH,
                            IBC_FRONT_BAR_D, IBC_FRONT_BAR_W, IBC_FRONT_BAR_T,
-                           IBC_FRONT_BAR_N_PER_TIER,
+                           IBC_FRONT_BAR_N_PER_TIER, IBC_WELD_LEG, IBC_BC_SCREW_N,
                            RWK_ARM_W, RWK_AH, RWK_X_UP, RWK_X_L, RWK_BEARER_W,
                            RWK_BEARER_XS, RWK_UP_YDS, RWK_ARM_BOT, RWK_ARM_TOP, RWK_HL_TIP, RWK_HL_POST,
                            RWK_J6_BOLT_ZS, C_WID)
 try:
-    from tbs_drawing import fmt_mm, fmt_num  # noqa: E402
+    from tbs_drawing import fmt_mm, fmt_num, fmt_tube  # noqa: E402
 except ImportError:                          # dependency-free gate path (ImportError, not ModuleNotFoundError)
     def fmt_num(v): return f"{v:g}"
     def fmt_mm(v): return f"{v:g}mm"
+    def fmt_tube(*d): return " × ".join(f"{v:g}" for v in d) + "mm"
 
 # ── FMCSA 49 CFR 393.102 load basis ──────────────────────────────────────────
 G       = 9.81
@@ -58,8 +59,8 @@ M_DRAINED   = TOTE_TARE                    # return trip: Blue totes drained
 M_LOADED    = TOTE_TARE + TOTE_FILL_L      # deployment trip: a full top-tier Blue tote (965 kg) — governs
 
 # ── Member / fastener properties ─────────────────────────────────────────────
-# Front retaining bar 50x20x3 RHS, oriented 20mm-deep in the -X (forward) load direction
-# (50mm vertical, gap-constrained by the 25mm film-rail clearance) -> bends about its WEAK axis.
+# Front retaining bar 2 × ¾ × 0.120in RHS, oriented ¾in-deep in the -X (forward) load direction
+# (2in vertical, gap-constrained by the slot in front of the tote face) -> bends about its WEAK axis.
 BAR_H_LOAD = float(IBC_FRONT_BAR_D)   # section depth in the forward (bending) direction (mm)
 BAR_W      = float(IBC_FRONT_BAR_W)   # section width (vertical) (mm)
 BAR_T      = float(IBC_FRONT_BAR_T)   # wall (mm)
@@ -71,9 +72,10 @@ WALL_T     = 1.6      # container corrugated side-wall sheet thickness (mm)
 # M12 fasteners (coarse 1.75): tensile stress area
 AS_M12   = 84.3       # mm^2
 N_HANGER_BOLTS = 2    # M12x70 Gr.8.8 per wall hanger (one identical hanger per bar)
-N_CLEAT_BOLTS  = 1    # M12x65 A2-70 per bar-end L-cleat (1 horizontal bolt through the L leg + bar web)
+# Bar -> upright (BC-C): the bar bears forward on the L-cleat's front plate, which is fillet-welded to the upright's
+# front face along its top + bottom edges (W3, 2 × the upright width). The self-drillers only keep the bar in the L.
+W3_LEN = 2 * IBC_FRAME_RHS   # mm of W3 fillet per joint
 FUB_88   = 800.0      # Gr.8.8 ultimate (MPa)
-FUB_A2   = 700.0      # A2-70 (18-8 SS) ultimate (MPa)
 
 # Lashing (per stack)
 STRAP_WLL_N = 3333 * 4.4482   # 2" ratchet strap assembly WLL (lb -> N) = 14,826 N
@@ -123,9 +125,10 @@ def compute(m, label, mu=MU, bar=(BAR_H_LOAD, BAR_W, BAR_T), n_bars_per_tote=1, 
     bear_cap = N_HANGER_BOLTS * FU_MILD * 12.0 * WALL_T
     sf_wall_bear = bear_cap / r_wall if r_wall else float("inf")
 
-    # 3. Front-bar -> upright cleat, 1x M12x65 A2-70 in shear (per-bar upright-end reaction)
+    # 3. Front-bar -> upright cleat: the front plate's W3 fillets in shear (per-bar upright-end reaction)
     r_upr = bc_fwd / (2.0 * n_bars_per_tote)
-    sf_cleat = bolt_shear_cap(FUB_A2, N_CLEAT_BOLTS) / r_upr if r_upr else float("inf")
+    cleat_cap = fillet_cap(IBC_WELD_LEG["W3"], W3_LEN)
+    sf_cleat = cleat_cap / r_upr if r_upr else float("inf")
 
     # 4. Tiedown straps over the stack, side to side: aggregate WLL vs 1/2 the tote weight (393.106(d))
     sf_strap = (n_straps * STRAP_WLL_N) / (TIEDOWN_FRAC * m * G)
@@ -135,7 +138,7 @@ def compute(m, label, mu=MU, bar=(BAR_H_LOAD, BAR_W, BAR_T), n_bars_per_tote=1, 
         "bar": (m_dem, m_cap, sf_bar),
         "hanger_bolt": (r_wall, bolt_shear_cap(FUB_88, N_HANGER_BOLTS), sf_hanger_bolt),
         "wall_bear": (r_wall, bear_cap, sf_wall_bear),
-        "cleat": (r_upr, bolt_shear_cap(FUB_A2, N_CLEAT_BOLTS), sf_cleat),
+        "cleat": (r_upr, cleat_cap, sf_cleat),
         "strap": (TIEDOWN_FRAC * m * G, n_straps * STRAP_WLL_N, sf_strap),
     }
 
@@ -145,7 +148,7 @@ def _fmt(r):
     z = z_rhs(*bs)
     lines = [
         f"\n=== {r['label']}  (per-tote m = {r['m']:.0f} kg) ===",
-        f"  bar {bs[1]:.0f}x{bs[0]:.0f}x{bs[2]:.0f} RHS  mu={r['mu']:.2f}",
+        f"  bar {fmt_tube(bs[1], bs[0], bs[2])} RHS  mu={r['mu']:.2f}",
         f"  49 CFR 393.102 forward blocking force BC = m*g*(c_x - mu_mat)"
         f" = {r['m']:.0f}*9.81*({r['cx']:.3g}-{r['mu']:.2f}) = {r['bc_fwd']:.0f} N",
         f"  {'element':<34}{'demand':>12}{'capacity':>12}{'SF':>8}",
@@ -158,7 +161,7 @@ def _fmt(r):
     row(f"front bar bending (Z={z:.0f}mm3, wk)", r["bar"], "Nm")
     row("wall-hanger bolts (2x M12x70 8.8)", r["hanger_bolt"], "N")
     row("wall bearing (1.6mm, 2 holes)", r["wall_bear"], "N")
-    row("bar->upright cleat (1x M12x65 A2)", r["cleat"], "N")
+    row(f"bar->upright cleat (W3 2x{fmt_num(IBC_FRAME_RHS)}mm)", r["cleat"], "N")
     row("tiedown straps (393.106(d))", r["strap"], "N")
     return "\n".join(lines)
 
@@ -175,10 +178,11 @@ def fillet_cap(leg_mm, length_mm):
 
 
 def weld_results():
-    """W4 lashing ring -> front bar (one strap's WLL; ~110mm fillet around the ring base) and W3 bar-end cleat ->
-    upright (per-bar reaction BC/4, loaded, bare; ~80mm fillet): (demand N, capacity N) each."""
+    """W4 lashing ring -> front bar (one strap's WLL; ~110mm fillet around the ring base) and W3 bar-end cleat front
+    plate -> upright front face (per-bar reaction BC/4, loaded, bare; top + bottom fillets across the upright width):
+    (demand N, capacity N) each."""
     cleat_dem = blocking_force_mu(M_LOADED, CX_FWD, MU) / (2.0 * IBC_FRONT_BAR_N_PER_TIER)
-    return {"W4": (STRAP_WLL_N, fillet_cap(6, 110)), "W3": (cleat_dem, fillet_cap(4, 80))}
+    return {"W4": (STRAP_WLL_N, fillet_cap(IBC_WELD_LEG["W4"], 110)), "W3": (cleat_dem, fillet_cap(IBC_WELD_LEG["W3"], W3_LEN))}
 
 
 def weld_schedule():
@@ -186,9 +190,11 @@ def weld_schedule():
              f"  {'weld':<40}{'leg':>6}{'demand':>10}{'cap':>10}{'SF':>7}"]
     w = weld_results()
     ring_dem, ring_cap = w["W4"]
-    lines.append(f"  {'W4 lashing ring->bar (6mm, all-around)':<40}{'6mm':>6}{ring_dem:>9.0f}{ring_cap:>9.0f}{ring_cap/ring_dem:>7.1f}")
+    w4, w3 = IBC_WELD_LEG["W4"], IBC_WELD_LEG["W3"]
+    lines.append(f"  {f'W4 lashing ring->bar ({w4}mm, all-around)':<40}{f'{w4}mm':>6}{ring_dem:>9.0f}{ring_cap:>9.0f}{ring_cap/ring_dem:>7.1f}")
     cleat_dem, cleat_cap = w["W3"]
-    lines.append(f"  {'W3 cleat->upright (4mm)':<40}{'4mm':>6}{cleat_dem:>9.0f}{cleat_cap:>9.0f}{cleat_cap/cleat_dem:>7.1f}")
+    lines.append(f"  {f'W3 front plate->upright (2x{fmt_num(IBC_FRAME_RHS)}mm)':<40}{f'{w3}mm':>6}{cleat_dem:>9.0f}{cleat_cap:>9.0f}{cleat_cap/cleat_dem:>7.1f}")
+    lines.append(f"  BC-C/BC-W: {IBC_BC_SCREW_N}x #12-14 self-drillers per joint hold the bar in the L (no thrust path).")
     lines.append("  W1 upright<->ring (5mm all-around), W2 foot-plate<->upright (6mm all-around),")
     lines.append("  W5 hanger seat<->pocket (4mm) — minimum practical fillets; restraint load << capacity.")
     return "\n".join(lines)
@@ -463,7 +469,7 @@ def render_png(path=None):
         (f"   … same bars, WLL case ({CX_FWD_WLL} g, no mat)", f"{rLw['bar'][0]:,.0f} N·m", f"{rLw['bar'][1]:,.0f} N·m", rLw['bar'][2], ""),
         ("Wall-hanger bolts WH (2× M12×70, shear)",      f"{rL['hanger_bolt'][0]:,.0f} N", f"{rL['hanger_bolt'][1]:,.0f} N", rL['hanger_bolt'][2], ""),
         ("Corrugated-wall bearing (backing plate)",      f"{rL['wall_bear'][0]:,.0f} N", f"{rL['wall_bear'][1]:,.0f} N", rL['wall_bear'][2], ""),
-        ("Corridor cleat bolts BC-C (1× M12×65, shear)",   f"{rL['cleat'][0]:,.0f} N", f"{rL['cleat'][1]:,.0f} N", rL['cleat'][2], ""),
+        (f"Corridor cleat BC-C (W3 2× {fmt_num(IBC_FRAME_RHS)}mm fillet)",   f"{rL['cleat'][0]:,.0f} N", f"{rL['cleat'][1]:,.0f} N", rL['cleat'][2], ""),
         ("2× 2\" straps vs ½ tote weight (393.106(d))",   f"{rL['strap'][0]:,.0f} N", f"{rL['strap'][1]:,.0f} N", rL['strap'][2], ""),
         ("Walkway-arm end-plate CJ (service, +1 kN)",    f"{m_conn:,.0f} N·m", f"{endplate_cap:,.0f} N", sf_endplate, "svc"),
         ("Front upright bending (service)",              f"{m_conn:,.0f} N·m", "—", sf_upr, "svc"),
@@ -490,7 +496,7 @@ def render_png(path=None):
 
     fig.suptitle("IBC STACKING FRAME — TRANSPORT RESTRAINT LOAD CASE  ·  FMCSA 49 CFR 393.102",
                  fontsize=14, fontweight="bold", y=0.965)
-    fig.text(0.5, 0.925, "driven from tbs_constants + ibc_frame_load.py  ·  restraint-only deep 4-leg box  ·  2× 50×20×3 bars/tote + friction mat + 2 straps/stack",
+    fig.text(0.5, 0.925, f"driven from tbs_constants + ibc_frame_load.py  ·  restraint-only deep 4-leg box  ·  {IBC_FRONT_BAR_N_PER_TIER}× {fmt_tube(IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T)} bars/tote + friction mat + 2 straps/stack",
              ha="center", fontsize=9, color="#555")
     fig.text(0.5, 0.018, "IBC FRAME — LOAD CASE  ·  TBS-001  ·  see report §3.4  ·  © 2026 Alvin Richards",
              ha="center", fontsize=8, color="#777")
@@ -524,7 +530,7 @@ def _transport_table():
     rL = compute(M_LOADED, "loaded", n_bars_per_tote=n, n_straps=2)
     rLm = compute(M_LOADED, "loaded+mat", mu=MU_MAT, n_bars_per_tote=n, n_straps=2)
     rLw = compute(M_LOADED, "loaded WLL", n_bars_per_tote=n, n_straps=2, cx=CX_FWD_WLL)
-    bar = f"{n} × {IBC_FRONT_BAR_W:.0f}×{IBC_FRONT_BAR_D:.0f}×{IBC_FRONT_BAR_T:.0f}"
+    bar = f"{n} × {fmt_tube(IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T)}"
     import ibc_frame_cutlist as cl
     wh_plate = f"{cl.WH_PLATE_W}×{fmt_num(cl.geometry()['wh_plate_h'])}×{cl.EXT_PLATE_T}"
     rows = [
@@ -534,7 +540,7 @@ def _transport_table():
         f"| Front retaining bar — WLL case ({CX_FWD_WLL} g) | {rLw['bar'][0]:,.0f} N·m | {rLw['bar'][1]:,.0f} N·m | {rLw['bar'][2]:.2f} | — |",
         f"| Wall-hanger bolts ({N_HANGER_BOLTS} × M12×70 Gr.8.8 per bar) | {rL['hanger_bolt'][0]:,.0f} N | {_sig(rL['hanger_bolt'][1])} N | {_sf(rL['hanger_bolt'][2])} | — |",
         f"| Wall bearing ({wh_plate} plate, {WALL_T}mm wall, {N_HANGER_BOLTS} holes) | {rL['wall_bear'][0]:,.0f} N | {_sig(rL['wall_bear'][1])} N | {_sf(rL['wall_bear'][2])} | — |",
-        f"| Bar → upright cleat ({N_CLEAT_BOLTS} × M12×65 A2, shear) | {rL['cleat'][0]:,.0f} N | {_sig(rL['cleat'][1])} N | {_sf(rL['cleat'][2])} | — |",
+        f"| Bar → upright cleat (front plate W3, 2 × {fmt_num(IBC_FRAME_RHS)}mm × {IBC_WELD_LEG['W3']}mm fillet) | {rL['cleat'][0]:,.0f} N | {_sig(rL['cleat'][1])} N | {_sf(rL['cleat'][2])} | — |",
         f"| Tiedown straps — aggregate WLL vs ½ tote weight (2 straps/stack) | {rL['strap'][0]:,.0f} N | {_sig(rL['strap'][1])} N | {_sf(rL['strap'][2])} | — |",
     ]
     return "\n".join(rows)
@@ -621,7 +627,7 @@ def main():
           f"frame RHS={IBC_FRAME_RHS}mm  foot={IBC_FOOT_PLATE}x{IBC_FOOT_PLATE}x{IBC_FOOT_PLATE_T}")
 
     n = IBC_FRONT_BAR_N_PER_TIER   # 2 — adopted design (R5)
-    print(f"\n########## AS-DESIGNED — {n} x 50x20x3 bars/tote + friction mat + 2 straps/stack ##########")
+    print(f"\n########## AS-DESIGNED — {n} x {fmt_tube(IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T)} bars/tote + friction mat + 2 straps/stack ##########")
     # Bar-alone (mat degraded/absent, no friction credit) is the positive-blocking floor;
     # the friction mat credits 50% of the tote weight against the forward thrust.
     print(_fmt(compute(M_DRAINED, "DRAINED (return trip — Blue drained), bar-alone",
@@ -633,7 +639,7 @@ def main():
     print(_fmt(compute(M_LOADED,  "LOADED — bar-alone, 0.435 g working-load-limit case",
                        n_bars_per_tote=n, n_straps=2, cx=CX_FWD_WLL)))
 
-    print("\n########## WHY DOUBLED — single 50x20x3 bar fails the loaded case ##########")
+    print("\n########## WHY DOUBLED — a single bar per tote fails the loaded case ##########")
     print(_fmt(compute(M_LOADED,  "LOADED — as-was 1 bar/tote, no mat (SUPERSEDED)",
                        n_bars_per_tote=1)))
 

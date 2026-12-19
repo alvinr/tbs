@@ -33,10 +33,11 @@ import generate_ibc_model as ib              # tote cap-port positions (single s
 from water_3d import water_3d                # live water.skp pipe routes (sheets 4–5 are projected from it)
 
 from tbs_title_block import title_block
-from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, LBL_BG,
+from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_in, LBL_BG,
                          valve_ball, valve_check,
                          draw_pipe_path as _tbs_pipe_path,
                          draw_pipe_end as _tbs_pipe_end)
+from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_CEILING_CLEARANCE_MM
 from tbs_constants import IBC_BAR_ZS, PUMP_PIPE_OD, PUMP_PIPE_WALL, IBC_CAP_D, STRAP_ASSY_WLL_KG, BLUE_SUPPLY_L
 from tbs_constants import (IBC_FRONT_BAR_W, IBC_FRONT_RAIL_H, IBC_LASH_RING_YDS, FLOOR_PLATE_T, CONTAINER_CORRUGATION_DEPTH,
                            EQPANEL_T as PLY_T)
@@ -79,8 +80,8 @@ GATE_H         = 300    # gate panel height (mm)
 GATE_BOLT_D    = 12     # M12 bolts
 GATE_BOLT_N    = 4      # bolts per gate
 
-# Rubber mat
-MAT_T          = 12     # rubber friction mat thickness (mm)
+# Rubber friction mat (2 runner strips under each tote, under its −Yd / +Yd pallet runners)
+MAT_T          = IBC_MAT_T
 
 # IBC cage post visual width
 CAGE_POST_W    = 40     # visual representation of cage uprights
@@ -89,12 +90,18 @@ CAGE_POST_W    = 40     # visual representation of cage uprights
 IBC_GAP        = IBC_FAR_Y - (BLUE_IBC_Y + IBC_D)  # = 270mm (plumbing corridor)
 
 # Ceiling clearance
-CEIL_CLEAR     = C_HGT - IBC_H_STK_1000  # = 368mm
+CEIL_CLEAR     = fmt_num(IBC_CEILING_CLEARANCE_MM)   # stack top → ceiling (mm), on the mats
 
 # Fill/drain port
 PORT_DIA       = 50     # 2" NPT visual diameter (mm)
 FILL_PORT_Z    = 1800   # fill port center height
 DRAIN_PORT_Z   = 200    # drain port center height
+
+
+def _mats(ax, yd, z0, d=IBC_D, zorder=6):
+    """The two friction-mat runner strips under a tote whose base is at z0 (Yd–Z section)."""
+    for y0 in (yd, yd + d - IBC_MAT_STRIP_W):
+        ax.add_patch(Rectangle((y0, z0 - MAT_T), IBC_MAT_STRIP_W, MAT_T, fc=C_RUBBER, ec=C_OUT, lw=0.6, zorder=zorder))
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -149,7 +156,7 @@ def sheet1():
     ax.text((-50), (C_HGT * 0.45), "NEAR WALL",
             ha="center", va="center", fontsize=5.5, color=C_DIM, **FONT,
             rotation=90)
-    ax.text((C_WID + 45), (C_HGT * 0.55), "FAR WALL",
+    ax.text((C_WID + 45), (C_HGT * 0.78), "FAR WALL",
             ha="center", va="center", fontsize=5.5, color=C_DIM, **FONT,
             rotation=90)
 
@@ -165,17 +172,18 @@ def sheet1():
     # Far column:  Yd = IBC_FAR_Y  to IBC_FAR_Y + IBC_D
 
     # v2 layout (unchanged): Brown/Waste bottom, Blue on top; DIRECT-STACK so the
-    # top tier sits at IBC_H_1000 (cage-on-cage, no platform deck).
+    # top tier sits on a friction mat over the bottom tier's cage top (cage-on-cage, no platform deck).
     ibc_data = [
-        ("IBC-3\nBROWN\n(recycled)", BLUE_IBC_Y, 0, IBC_D, IBC_H_1000, C_BROWN_IBC),
-        ("IBC-1\nBLUE\n(clean supply)", BLUE_IBC_Y, IBC_H_1000,
+        ("IBC-3\nBROWN\n(recycled)", BLUE_IBC_Y, IBC_Z0_BOT, IBC_D, IBC_H_1000, C_BROWN_IBC),
+        ("IBC-1\nBLUE\n(clean supply)", BLUE_IBC_Y, IBC_Z0_TOP,
          IBC_D, IBC_H_1000, C_BLUE_IBC),
-        ("IBC-4\nWASTE", IBC_FAR_Y, 0, IBC_D, IBC_H_1000, C_WASTE_IBC),
-        ("IBC-2\nBLUE\n(clean supply)", IBC_FAR_Y, IBC_H_1000,
+        ("IBC-4\nWASTE", IBC_FAR_Y, IBC_Z0_BOT, IBC_D, IBC_H_1000, C_WASTE_IBC),
+        ("IBC-2\nBLUE\n(clean supply)", IBC_FAR_Y, IBC_Z0_TOP,
          IBC_D, IBC_H_1000, C_BLUE_IBC),
     ]
 
     for label, yd, z, d, h, color in ibc_data:
+        _mats(ax, yd, z)
         # IBC body (translucent tank)
         ax.add_patch(Rectangle(((yd), (z)),
                                 (d), (h),
@@ -196,8 +204,8 @@ def sheet1():
     # ── Restraint frame (deep 4-leg box — direct-stack, no platform) ──
     near_col_r = BLUE_IBC_Y + IBC_D          # 1046 — near corridor edge
     far_col_l  = IBC_FAR_Y                   # 1316 — far corridor edge
-    junction_z = IBC_H_1000                  # direct-stack junction
-    top_z = IBC_H_STK_1000 - 40              # 2296 — restraint frame top
+    junction_z = IBC_Z0_TOP                  # direct-stack junction (top of the upper mat)
+    top_z = IBC_FRAME_TOP_Z                  # restraint frame top (as cp.frame)
     C_BOLT = "#3A3A42"
     corridor_uprights = [near_col_r, far_col_l - FRAME_RHS]
 
@@ -234,7 +242,7 @@ def sheet1():
     for col_l, col_r in [(BLUE_IBC_Y, near_col_r), (IBC_FAR_Y, IBC_FAR_Y + IBC_D)]:
         ax.plot([(col_l), (col_r)], [(junction_z)] * 2, color=C_OUT, lw=2.2, zorder=8)
 
-    # Front retaining bars — TWO per tote face (4 levels), 50 tall × 20 deep, in front of the totes: each butts the
+    # Front retaining bars — TWO per tote face (4 levels), 2in tall × ¾in deep, in front of the totes: each butts the
     # wall hanger's inside plate and the upright's outside face.  Wall hangers: the 205-tall inside plate (the L-cleat
     # the bar sits in is welded to it) + the exterior backing plate outside the wall.  Lash rings: 4 per tier.
     for bz in IBC_BAR_ZS:
@@ -271,12 +279,12 @@ def sheet1():
 
     # ── Dimension lines ───────────────────────────────────────────────────────
     # IBC height (bottom tier)
-    draw_dim_v(ax, (IBC_FAR_Y + IBC_D + 80), (0), (IBC_H_1000),
+    draw_dim_v(ax, (IBC_FAR_Y + IBC_D + 80), (IBC_Z0_BOT), (IBC_Z0_BOT + IBC_H_1000),
                f"{IBC_H_1000}mm IBC HEIGHT", fs=6, right=False, font=FONT)
 
     # Stack total height (direct-stack, no deck)
     draw_dim_v(ax, (IBC_FAR_Y + IBC_D + 120), (0), (IBC_H_STK_1000),
-               f"{IBC_H_STK_1000}mm 2x STACK", fs=6,
+               f"{fmt_num(IBC_H_STK_1000)}mm 2x STACK + 2 MATS", fs=6,
                right=True, font=FONT)
 
     # Ceiling clearance (tight — the critical dimension)
@@ -312,7 +320,7 @@ def sheet1():
     notes = [
         "CROSS-SECTION NOTES:",
         "1. Section through IBC stack, looking +X toward sealed end (near/pinhole wall at right, far wall at left).",
-        f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: {fl.TOTE_TARE}kg tare, {IBC_W}x{IBC_D}x{IBC_H_1000}mm. Brown/Waste bottom, Blue on top (clean supply, {BLUE_SUPPLY_L} L total).",
+        f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: {fl.TOTE_TARE}kg tare, {IBC_W}x{IBC_D}x{IBC_H_1000}mm, on 2 rubber friction-mat runner strips ({fmt_in(IBC_MAT_T)} thick, {fmt_in(IBC_MAT_STRIP_W)} wide). Brown/Waste bottom, Blue on top (clean supply, {BLUE_SUPPLY_L} L total).",
         f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, {fmt_mm(cp.DEPTH)} apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{fmt_num(IBC_FOOT_PLATE_D)}x{IBC_FOOT_PLATE_T} floor feet "
         f"({IBC_FOOT_BOLT_N}x M12 each, in the corridor-side tab — nothing under a pallet). The totes DIRECT-STACK (no deck) so no platform/wall-seat brackets are needed. ~{FRAME_WEIGHT}kg.",
         f"4. {IBC_GAP}mm plumbing corridor between columns for internal pipe routing.",
@@ -362,9 +370,10 @@ def sheet2():
 
     # tote ghosts (2 columns × 2 tiers, direct-stacked)
     for (y0, y1, lbl) in cols:
-        for z0, fc in ((0, "#E8E4DA"), (IBC_H_1000, "#EAF0F6")):
+        for z0, fc in ((IBC_Z0_BOT, "#E8E4DA"), (IBC_Z0_TOP, "#EAF0F6")):
             ax.add_patch(Rectangle((y0, z0), y1 - y0, IBC_H_1000, fc=fc, ec=C_OUT, lw=1.2, alpha=0.65, zorder=2))
-        ax.text((y0 + y1) / 2, IBC_H_1000 + 12, "— direct-stack junction —", ha="center", fontsize=5.5,
+            _mats(ax, y0, z0, d=y1 - y0, zorder=3)
+        ax.text((y0 + y1) / 2, IBC_Z0_TOP + 12, "— direct-stack junction (on the mat) —", ha="center", fontsize=5.5,
                 color=C_DIM, bbox=LBL_BG, **FONT, zorder=9)
         ax.text((y0 + y1) / 2, 2440, lbl, ha="center", fontsize=7, **FONT, zorder=6)
 
@@ -384,11 +393,11 @@ def sheet2():
             for yd in cr:
                 ax.add_patch(Circle((yd, bz + IBC_FRONT_BAR_W / 2), 22, fc="none", ec=C_STRAP, lw=3.2, zorder=8))
         # 2 straps per stack: each loops over the tote top down to a lash ring on each side
-        top_z = 2360
+        top_z = IBC_H_STK_1000
         for bz in tier_low:
             ax.plot([cr[0], cr[0], cr[1], cr[1]], [bz + IBC_FRONT_BAR_W / 2, top_z, top_z, bz + IBC_FRONT_BAR_W / 2],
                     color=C_STRAP, lw=2.6, zorder=7)
-    leader(ax, cols[1][1] - 106, 2360, 2470, 2250,
+    leader(ax, cols[1][1] - 106, IBC_H_STK_1000, 2470, 2250,
            f"2× 2\" ratchet strap / stack\nover the top → lash rings\n({STRAP_ASSY_WLL_KG:,} kg WLL each)",
            color=C_STRAP, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, ring_yds[0], IBC_BAR_ZS[0] + IBC_FRONT_BAR_W / 2, ring_yds[0] + 60, 300,
@@ -487,8 +496,7 @@ def sheet3():
     # ── Ghost IBC outlines and stacking frame (behind wall) ────────────────
     # yd_ext = C_WID - yd_internal; with invert_xaxis (above) this lands the
     # near/pinhole wall at LEFT, far wall at RIGHT (correct exterior orientation)
-    platform_z = IBC_H_1000                        # direct-stack junction
-    top_tier_z = platform_z   # 1072mm
+    top_tier_z = IBC_Z0_TOP                        # top-tier base, on its mat
 
     # Near column (internal Yd 30–1046) → external Yd 1316–2332
     near_ext_l = C_WID - (BLUE_IBC_Y + IBC_D)     # 1316
@@ -496,9 +504,9 @@ def sheet3():
     far_ext_l  = C_WID - (IBC_FAR_Y + IBC_D)      # 30
 
     ghost_ibcs = [
-        ("IBC-3\nBROWN",  near_ext_l, 0,          C_BROWN_IBC),
+        ("IBC-3\nBROWN",  near_ext_l, IBC_Z0_BOT, C_BROWN_IBC),
         ("IBC-1\nBLUE",   near_ext_l, top_tier_z, C_BLUE_IBC),
-        ("IBC-4\nWASTE",  far_ext_l,  0,          C_WASTE_IBC),
+        ("IBC-4\nWASTE",  far_ext_l,  IBC_Z0_BOT, C_WASTE_IBC),
         ("IBC-2\nBLUE",   far_ext_l,  top_tier_z, C_BLUE_IBC),
     ]
     for label, yd_l, z_base, color in ghost_ibcs:
@@ -524,7 +532,7 @@ def sheet3():
 
     # Stacking frame (ghost) — deep-box BACK uprights + top/bottom rings (no platform beam;
     # the totes direct-stack). Yd mirrored for the exterior (sealed-end) view.
-    fr_top_z = IBC_H_STK_1000 - 40           # 2296 (matches cp.frame)
+    fr_top_z = IBC_FRAME_TOP_Z               # matches cp.frame
     ghost_uyds = [C_WID - (BLUE_IBC_Y + IBC_D + FRAME_RHS),   # 1266 (mirrored)
                   C_WID - IBC_FAR_Y]                          # 1046 (mirrored)
     for uyd in ghost_uyds:
@@ -637,10 +645,10 @@ _TOTE_VALVES = ("BV-12", "BV-13", "BV-14", "BV-15", "BV-16", "BV-17", "CV-1")
 _EC = {C_PIPE_FRESH: "#1A4A90", C_PIPE_RECYCLE: "#3E2A1A", C_PIPE_WASTE: "#111111"}
 # (tote, column Yd, tier base Z, inflow, draw) — what each cap's two ports carry
 _TOTE_CAPS = [
-    ("IBC-1", BLUE_IBC_Y, IBC_H_1000, "X1 FILL in (BV-16)", "DRAW → BV-12 → P-01"),
-    ("IBC-2", IBC_FAR_Y, IBC_H_1000, "X1 FILL in (BV-17)", "DRAW → BV-13 → P-01"),
-    ("IBC-3", BLUE_IBC_Y, 0, "DV-01 RECYCLE in", "DRAW → BV-14 → P-02 / P-05"),
-    ("IBC-4", IBC_FAR_Y, 0, "WASTE MERGE in (CV-2 / CV-3)", "DRAW → BV-15 → P-03"),
+    ("IBC-1", BLUE_IBC_Y, IBC_Z0_TOP, "X1 FILL in (BV-16)", "DRAW → BV-12 → P-01"),
+    ("IBC-2", IBC_FAR_Y, IBC_Z0_TOP, "X1 FILL in (BV-17)", "DRAW → BV-13 → P-01"),
+    ("IBC-3", BLUE_IBC_Y, IBC_Z0_BOT, "DV-01 RECYCLE in", "DRAW → BV-14 → P-02 / P-05"),
+    ("IBC-4", IBC_FAR_Y, IBC_Z0_BOT, "WASTE MERGE in (CV-2 / CV-3)", "DRAW → BV-15 → P-03"),
 ]
 
 
@@ -905,7 +913,7 @@ def sheet4():
     # Top caps: the top tier's caps solid, the bottom tier's (under the upper pallet) dashed
     for tote, yd, z0, inflow, draw_ in _TOTE_CAPS:
         cx, cy, _ = _cap_center(yd, z0)
-        top = z0 > 0
+        top = z0 == IBC_Z0_TOP
         ax.add_patch(Circle((cx, cy), IBC_CAP_D / 2, fc="white" if top else "none", ec=C_OUT,
                             lw=1.2 if top else 0.8, ls="-" if top else "--", alpha=0.9, zorder=7 if top else 6))
         near = yd < IBC_FAR_Y
@@ -1103,18 +1111,19 @@ def sheet5():
     # ── IBCs (shown in elevation, flanking the corridor) ─────────────────────
     near_col_r = BLUE_IBC_Y + IBC_D   # 1046
     far_col_l  = IBC_FAR_Y            # 1316
-    platform_z = IBC_H_1000             # direct-stack junction
+    platform_z = IBC_Z0_TOP             # top-tier base (direct stack, on the mat)
 
     ibc_data = [
-        ("IBC-3\nBROWN\n(recycled)", BLUE_IBC_Y, 0, IBC_D, IBC_H_1000, C_BROWN_IBC),
+        ("IBC-3\nBROWN\n(recycled)", BLUE_IBC_Y, IBC_Z0_BOT, IBC_D, IBC_H_1000, C_BROWN_IBC),
         ("IBC-1\nBLUE\n(clean supply)", BLUE_IBC_Y, platform_z,
          IBC_D, IBC_H_1000, C_BLUE_IBC),
-        ("IBC-4\nWASTE", IBC_FAR_Y, 0, IBC_D, IBC_H_1000, C_WASTE_IBC),
+        ("IBC-4\nWASTE", IBC_FAR_Y, IBC_Z0_BOT, IBC_D, IBC_H_1000, C_WASTE_IBC),
         ("IBC-2\nBLUE\n(clean supply)", IBC_FAR_Y, platform_z,
          IBC_D, IBC_H_1000, C_BLUE_IBC),
     ]
 
     for label, yd, z, d, h, color in ibc_data:
+        _mats(ax, yd, z, zorder=4.5)
         ax.add_patch(Rectangle(((yd), (z)),
                                 (d), (h),
                                 fc=color, ec=C_OUT, lw=1.5, alpha=0.25, zorder=4))
@@ -1129,7 +1138,7 @@ def sheet5():
 
     # ── Deep 4-leg box: corridor uprights (front pair, edge-on) tied by rings ──
     #    The totes direct-stack (no deck), so there is NO inter-tier platform beam.
-    fr_top_z = IBC_H_STK_1000 - 40           # 2296 — restraint frame top (matches cp.frame)
+    fr_top_z = IBC_FRAME_TOP_Z               # restraint frame top (matches cp.frame)
     for uyd in [near_col_r, far_col_l - FRAME_RHS]:
         ax.add_patch(Rectangle(((uyd), (0)),
                                 (FRAME_RHS), (fr_top_z),

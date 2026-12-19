@@ -47,13 +47,15 @@ from matplotlib.patches import Rectangle, Circle, Polygon
 from tbs_constants import WALL_SLEEVE_OD, IBC_BOTTLE_TOP_Z, IBC_BAR_ZS, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T
 from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, PANEL_FRAME_TOP_Z, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_shape, wood_screw_shank
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_shape, fmt_tube, wood_screw_shank
 from tbs_constants import (WALL_T, IBC_FRAME_T, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, IBC_LASH_RING_YDS, IBC_CJ_PLATE_T, IBC_CJ_PLATE_W,
-                           IBC_CJ_PLATE_DROP, IBC_WH_BOLT_L, IBC_BC_BOLT_L, IBC_CJ_BOLT_L, IBC_WELD_LEG, M12_CLR_D, M12_D,
+                           IBC_CJ_PLATE_DROP, IBC_WH_BOLT_L, IBC_CJ_BOLT_L, IBC_WELD_LEG, M12_CLR_D, M12_D,
                            M12_HEAD_AF, M12_HEAD_H, M12_WASHER_OD, M12_WASHER_T, M12_SPLIT_OD, M12_SPLIT_T, M12_NUT_AF, M12_NUT_H,
-                           M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H, M12_NYLOC_SS_H, WALL_SLEEVE_L, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T)
+                           M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H, WALL_SLEEVE_L, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T)
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
 from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, STRAP_ASSY_WLL_KG, STRAP_ASSY_WLL_LB, IBC_CEILING_CLEARANCE_MM
+from tbs_constants import (IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_BC_SCREW_D,
+                           IBC_BC_SCREW_L, IBC_BC_SCREW_HEAD_D, IBC_BC_SCREW_HEAD_H, IBC_BC_SCREW_N, IBC_MAT_N_STRIPS)
 from tbs_constants import (RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_XS, RWK_BEARER_W, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W,
                            RWK_AH, RWK_J6_EP_H, RWK_J6_BOLT_ZS, RWK_HL_TIP, RWK_HL_POST, RWK_HL_SCREW_D, RWK_HL_SCREW_L, RWK_HL_SCREW_HEAD_D)
 import sys
@@ -88,9 +90,12 @@ POST_NEAR_YD = NEAR_COL_R             # 1046
 POST_FAR_YD  = FAR_COL_L - FRAME_RHS  # 1266
 
 # Heights (ibc-reconfig-v2: 1000L direct-stack, restraint-only frame)
-PLATFORM_Z = IBC_H_1000                # direct-stack junction (cage-on-cage, no deck)
-STACK_Z    = IBC_H_STK_1000            # 2336 — stack top
-TOP_Z      = IBC_H_STK_1000 - 40       # 2296 — restraint frame top
+Z0_BOT     = IBC_Z0_BOT                # bottom-tier tote base (on its floor friction mat)
+PLATFORM_Z = IBC_Z0_TOP                # top-tier tote base: direct-stack junction (on the mat over the lower cage, no deck)
+STACK_Z    = IBC_H_STK_1000            # stack top (2 totes + 2 mat layers)
+TOP_Z      = IBC_FRAME_TOP_Z           # restraint frame top (frame-bound — it does not follow the mats)
+BAR_STOCK  = fmt_tube(IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T)   # front retaining bar RHS
+C_MAT      = "#2B2B2B"                 # rubber friction mat
 
 # Frame X positions (frame-local, 0 = front/IBC-corridor mouth). Deep 4-leg box: a
 # FRONT pair (X4654) + a BACK pair 450mm behind (X5104), tied by top + bottom rings.
@@ -162,10 +167,12 @@ N_BAR = ibc_frame_cutlist.geometry()["n_bars"]
 HANGER_T, EXT_T, CLEAT_T = ibc_frame_cutlist.HANGER_T, ibc_frame_cutlist.EXT_PLATE_T, ibc_frame_cutlist.CLEAT_T
 WH_BOLT_BELOW, WH_BOLT_ABOVE, WH_EDGE = ibc_frame_cutlist.WH_BOLT_BELOW, ibc_frame_cutlist.WH_BOLT_ABOVE, ibc_frame_cutlist.WH_EDGE
 WH_PLATE_H = ibc_frame_cutlist.geometry()["wh_plate_h"]
-WH_SEAT_END, WH_BOLT_YD = ibc_frame_cutlist.WH_SEAT_END, ibc_frame_cutlist.WH_BOLT_YD
-CLEAT_LEN_C, CLEAT_BOLT_C = ibc_frame_cutlist.CLEAT_LEN_C, ibc_frame_cutlist.CLEAT_BOLT_C
-SPREADER_W, SPREADER_H = ibc_frame_cutlist.SPREADER
-SPREADER_Z0 = ibc_frame_cutlist.SPREADER_Z0
+WH_SEAT_END = ibc_frame_cutlist.WH_SEAT_END
+CLEAT_LEN_C, CLEAT_FP_LEN_C = ibc_frame_cutlist.CLEAT_LEN_C, ibc_frame_cutlist.CLEAT_FP_LEN_C
+SCREW_YD_C, SCREW_YD_W, SCREW_CLR = ibc_frame_cutlist.SCREW_YD_C, ibc_frame_cutlist.SCREW_YD_W, ibc_frame_cutlist.SCREW_CLR
+BC_SCREW = f"#12-14 × {fmt_in(IBC_BC_SCREW_L)} hex-washer-head self-driller (#3 point)"
+BC_PLATE = f"{fmt_in(CLEAT_T)} ({fmt_num(CLEAT_T)}mm)"
+BAR_TOTE_GAP = TOTE_X_L - IBC_FRONT_BAR_D             # bar back face → tote face
 
 # ── IBC anatomy derived heights ─────────────────────────────────────────────
 # (base constants imported from tbs_constants.py)
@@ -291,12 +298,17 @@ def _foot_plan(ax, cx, post_yd, *, zo=7):
 # Ghost IBC helpers — show cage/pallet anatomy as context for frame interface
 # ═══════════════════════════════════════════════════════════════════════════════
 def _ghost_ibc_elev(ax, yd, z_base, width, *, label="", zo=2.5, valve="face", label_x=None):
-    """Draw a ghost IBC in elevation view showing pallet, bottle, cage anatomy.
+    """Draw a ghost IBC in elevation view showing pallet, bottle, cage anatomy, on its friction mat.
 
     yd      — left edge Yd position
-    z_base  — bottom of pallet (Z=0 for bottom tier, Z=platform for top tier)
+    z_base  — bottom of pallet (Z0_BOT for the bottom tier, PLATFORM_Z for the top tier)
     width   — IBC width in this view direction (IBC_D for front, IBC_W for side)
     """
+    # Friction mat under the pallet: 2 runner strips along X (seen end-on looking along X; one band looking along Yd)
+    strips = ((0, IBC_MAT_STRIP_W), (width - IBC_MAT_STRIP_W, IBC_MAT_STRIP_W)) if width == IBC_D else ((0, width),)
+    for off, w in strips:
+        ax.add_patch(Rectangle((yd + off, z_base - IBC_MAT_T), w, IBC_MAT_T, fc=C_MAT, ec=C_MAT, lw=0.5, alpha=0.7,
+                               zorder=zo + 0.4))
     # Pallet base
     ax.add_patch(Rectangle(((yd), (z_base)),
                             (width), (IBC_PALLET_H),
@@ -446,10 +458,10 @@ def sheet1():
 
     # ── Ghost IBC outlines (cage/pallet anatomy) — v2 layout: Brown/Waste bottom,
     #    Blue on top; DIRECT-STACK so the top tier sits at the junction (no deck). ──
-    plat_top = PLATFORM_Z                       # top tier bears directly on the lower tote
-    _ghost_ibc_elev(ax, BLUE_IBC_Y, 0, IBC_D,
+    plat_top = PLATFORM_Z                       # top tier bears on the lower tote's cage through its mat
+    _ghost_ibc_elev(ax, BLUE_IBC_Y, Z0_BOT, IBC_D,
                     label="IBC-3\n(BROWN, BOT NEAR)")
-    _ghost_ibc_elev(ax, IBC_FAR_Y, 0, IBC_D,
+    _ghost_ibc_elev(ax, IBC_FAR_Y, Z0_BOT, IBC_D,
                         label="IBC-4\n(WASTE, BOT FAR)")
     # Top tier (direct-stack)
     _ghost_ibc_elev(ax, BLUE_IBC_Y, plat_top, IBC_D,
@@ -477,7 +489,7 @@ def sheet1():
         _foot_elev(ax, y0, y1 - y0)
         _foot_bolt_heads(ax, (by,))
 
-    # Direct-stack junction line (totes bear cage-on-cage — no deck).
+    # Direct-stack junction line (top tier on its mat over the lower cage — no deck).
     for col_l, col_r in [(BLUE_IBC_Y, NEAR_COL_R), (IBC_FAR_Y, IBC_FAR_Y + IBC_D)]:
         ax.plot([(col_l), (col_r)], [(PLATFORM_Z)] * 2,
                 color=C_OUT, lw=2.0, zorder=8)
@@ -493,17 +505,17 @@ def sheet1():
         for y0, y1 in ((HANGER_T, NEAR_COL_R), (FAR_COL_L, C_WID - HANGER_T)):
             _rhs_rect(ax, y0, bz, y1 - y0, IBC_FRONT_BAR_W,
                       fc=C_STEEL, alpha=0.55, lw=1.0, zo=9)
-    # Wall hangers: the bar's wall end drops into the SAME L-cleat as the post end (horizontal leg the bar sits on +
-    # upstand on the bar front, 1 horizontal BC-W bolt through the upstand + the bar web), welded to an INSIDE plate.
+    # Wall hangers: the bar's wall end drops into an L-cleat (horizontal leg the bar sits on + front plate on the bar
+    # front, 2 self-drillers through the front plate into the bar's front wall, BC-W), welded to an INSIDE plate.
     # That inside plate + an OUTSIDE backing plate clamp the container wall with 2× M12 (WH) through-bolts run
     # HORIZONTALLY through both plates (head out, nut in) — the full stack is Sheet 4 Detail A.
     def _seg(a, b, z0, h, **kw):
         ax.add_patch(Rectangle((min(a, b), z0), abs(b - a), h, **kw))
 
-    def _bolt_end_on(yc, zc):
-        ax.add_patch(Circle((yc, zc), M12_HEAD_AF / 2, fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=13))
-        ax.plot([yc - M12_D / 2, yc + M12_D / 2], [zc, zc], color=C_OUT, lw=0.8, zorder=14)
-        ax.plot([yc, yc], [zc - M12_D / 2, zc + M12_D / 2], color=C_OUT, lw=0.8, zorder=14)
+    def _screws_end_on(y_end, din, offs, zc):
+        """The BC self-drillers seen head-on (along X): a washer-head circle each, `offs` from the L's anchored end."""
+        for off in offs:
+            ax.add_patch(Circle((y_end + din * off, zc), IBC_BC_SCREW_HEAD_D / 2, fc=C_BOLT, ec=C_OUT, lw=0.6, zorder=13))
 
     def _wall_hanger(wall_yd, din, bz):
         wo = wall_yd - din * WALL_T                    # wall OUTER face (the wall envelope)
@@ -514,12 +526,12 @@ def sheet1():
         _seg(wall_yd, ipf, z0, WH_PLATE_H, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=8)                       # INSIDE plate
         lend = wall_yd + din * WH_SEAT_END
         _seg(ipf, lend, bz - CLEAT_T, CLEAT_T, fc=C_FRAME, ec=C_OUT, lw=0.9, zorder=8)                   # L horizontal leg (bar sits on it)
-        _seg(ipf, lend, bz - CLEAT_T, IBC_FRONT_BAR_W + CLEAT_T, fc=C_FRAME, ec=C_OUT, lw=0.9, alpha=0.45, zorder=11)   # L upstand (bar FRONT)
+        _seg(ipf, lend, bz - CLEAT_T, IBC_FRONT_BAR_W + CLEAT_T, fc=C_FRAME, ec=C_OUT, lw=0.9, alpha=0.45, zorder=11)   # L front plate (bar FRONT)
         for zz in (bz - WH_BOLT_BELOW, bz + IBC_FRONT_BAR_W + WH_BOLT_ABOVE):                           # 2× WH, head out / nut in
             _seg(hf, hf + din * IBC_WH_BOLT_L, zz - M12_D / 2, M12_D, fc=C_SHANK, ec=C_OUT, lw=0.7, zorder=12)
             _seg(hf, hf - din * M12_HEAD_H, zz - M12_HEAD_AF / 2, M12_HEAD_AF, fc=C_BOLT, ec=C_OUT, lw=0.7, zorder=13)
             _seg(ipf, ipf + din * M12_NUT_H, zz - M12_NUT_AF / 2, M12_NUT_AF, fc=C_BOLT, ec=C_OUT, lw=0.7, zorder=13)
-        _bolt_end_on(wall_yd + din * WH_BOLT_YD, bz + IBC_FRONT_BAR_W / 2)                               # BC-W, along X (end-on here)
+        _screws_end_on(ipf, din, SCREW_YD_W, bz + IBC_FRONT_BAR_W / 2)                                  # BC-W self-drillers, head-on
     for bz in IBC_BAR_ZS:
         _wall_hanger(0, +1, bz)
         _wall_hanger(C_WID, -1, bz)
@@ -528,18 +540,21 @@ def sheet1():
             ax.add_patch(Circle(((ydh), (bz + IBC_FRONT_BAR_W / 2)), (RING_ID + RING_T) / 2,
                                 fc="none", ec=C_STEEL, lw=2.0, zorder=11))
 
-    # ── Each bar's CORRIDOR-END connection: the BC-C L-cleat welded to the upright's outside face (W3) + 1 horizontal
-    #    bolt through the upstand + the bar web.  (The wall end is drawn above; details on Sheet 4.)
+    # ── Each bar's CORRIDOR-END connection (BC-C): the L-cleat's front plate runs on across the upright's front face and
+    #    is welded there along its top + bottom edges (W3); 2 self-drillers fix it to the bar.  (Details on Sheet 4.)
     for bz in IBC_BAR_ZS:
         bmid = bz + IBC_FRONT_BAR_W / 2
         # near at NEAR_COL_R (leg runs −Yd toward the wall), far at FAR_COL_L (leg runs +Yd toward the wall)
         for post_face, din in ((NEAR_COL_R, -1), (FAR_COL_L, +1)):
             legx = min(post_face, post_face + din * CLEAT_LEN_C)
+            fpx = min(post_face - din * FRAME_RHS, post_face + din * CLEAT_LEN_C)
             ax.add_patch(Rectangle((legx, bz - CLEAT_T), CLEAT_LEN_C, CLEAT_T, fc=C_FRAME, ec=C_OUT, lw=0.9, zorder=8))      # horizontal leg (under the bar)
-            ax.add_patch(Rectangle((legx, bz - CLEAT_T), CLEAT_LEN_C, IBC_FRONT_BAR_W + CLEAT_T, fc=C_FRAME, ec=C_OUT, lw=0.9,
-                                   alpha=0.45, zorder=11))                                                    # upstand (bar FRONT −X), welded W3
-            _weld_tick(ax, post_face, bmid, side=('left' if din < 0 else 'right'), size=10)   # W3 weld
-            _bolt_end_on(post_face + din * CLEAT_BOLT_C, bmid)                                   # BC-C, along X (end-on here)
+            ax.add_patch(Rectangle((fpx, bz - CLEAT_T), CLEAT_FP_LEN_C, IBC_FRONT_BAR_W + CLEAT_T, fc=C_FRAME, ec=C_OUT, lw=0.9,
+                                   alpha=0.45, zorder=11))                                                    # front plate (bar + upright FRONT, −X)
+            upc = post_face - din * FRAME_RHS / 2                                                             # upright center
+            _weld_tick(ax, upc, bz + IBC_FRONT_BAR_W, side='up', size=8)                                     # W3 top edge
+            _weld_tick(ax, upc, bz - CLEAT_T, side='down', size=8)                                           # W3 bottom edge
+            _screws_end_on(post_face, din, SCREW_YD_C, bmid)                                                  # BC-C self-drillers, head-on
 
     # ── Weld symbols: W1 top ring + W9 front bottom rail, at each upright's inner face ──
     for wz in (TOP_Z - FRAME_RHS / 2, BASE_Z + IBC_FRONT_RAIL_H / 2):
@@ -573,11 +588,11 @@ def sheet1():
     # Heights (right side): direct-stack junction, 2x stack, ceiling clearance.
     dim_yd = IBC_FAR_Y + IBC_D + FRAME_RHS + 80
     draw_dim_v(ax, (dim_yd), (0), (PLATFORM_Z),
-               f"{PLATFORM_Z}mm JUNCTION", fs=5.5, right=True, font=FONT)
+               f"{fmt_mm(PLATFORM_Z)} JUNCTION", fs=5.5, right=True, font=FONT)
     draw_dim_v(ax, (dim_yd + 60), (0), (STACK_Z),
-               f"{STACK_Z}mm 2x STACK", fs=5.5, right=True, font=FONT)
+               f"{fmt_mm(STACK_Z)} 2x STACK\n(incl. 2 mats)", fs=5.5, right=True, font=FONT)
     draw_dim_v(ax, (dim_yd + 60), (STACK_Z), (C_HGT),
-               f"{C_HGT - STACK_Z}mm\nCLEARANCE", fs=5.5, right=False, font=FONT)
+               f"{fmt_mm(IBC_CEILING_CLEARANCE_MM)}\nCLEARANCE", fs=5.5, right=False, font=FONT)
 
     # RHS member size
     draw_dim_h(ax, (POST_NEAR_YD), (POST_NEAR_YD + FRAME_RHS),
@@ -586,14 +601,14 @@ def sheet1():
 
     # IBC anatomy dimensions (left side of near column)
     anat_yd = BLUE_IBC_Y - FRAME_RHS - 90
-    draw_dim_v(ax, (anat_yd), (0), (IBC_PALLET_H),
+    draw_dim_v(ax, (anat_yd), (Z0_BOT), (Z0_BOT + IBC_PALLET_H),
                f"{IBC_PALLET_H}mm PALLET", fs=5, font=FONT)
-    draw_dim_v(ax, (anat_yd), (IBC_PALLET_H), (IBC_BOTTLE_TOP),
+    draw_dim_v(ax, (anat_yd), (Z0_BOT + IBC_PALLET_H), (Z0_BOT + IBC_BOTTLE_TOP),
                f"{IBC_BOTTLE_TOP - IBC_PALLET_H}mm BOTTLE", fs=5, font=FONT)
-    draw_dim_v(ax, (anat_yd), (IBC_H_1000 - IBC_CAGE_RAIL_W), (IBC_H_1000),
+    draw_dim_v(ax, (anat_yd), (Z0_BOT + IBC_H_1000 - IBC_CAGE_RAIL_W), (Z0_BOT + IBC_H_1000),
                f"{IBC_CAGE_RAIL_W}mm RAIL", fs=5, font=FONT)
-    # Valve height
-    draw_dim_v(ax, (anat_yd - 60), (0), (IBC_VALVE_Z),
+    # Valve height (above the tote base)
+    draw_dim_v(ax, (anat_yd - 60), (Z0_BOT), (Z0_BOT + IBC_VALVE_Z),
                f"{IBC_VALVE_Z}mm VALVE CL", fs=5, font=FONT)
 
     # ── Member labels (restraint frame — lighter callouts) ──────────────────
@@ -617,39 +632,39 @@ def sheet1():
 
     leader(ax, (NEAR_COL_R - 60), (IBC_BAR_ZS[-1] + FRAME_RHS / 2),
            (NEAR_COL_R - 70), (1800),
-           f"FRONT RETAINING BARS (×{N_BAR}, 2/tier)\n{IBC_FRONT_BAR_W}×{IBC_FRONT_BAR_D}×{IBC_FRONT_BAR_T} RHS at IBC front\n({fmt_mm(TOTE_X_L)} gap), Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]} — slide-stop\n+ weld-on ring lash points",
+           f"FRONT RETAINING BARS (×{N_BAR}, 2/tier)\n{BAR_STOCK} RHS at IBC front\n({fmt_mm(TOTE_X_L)} gap), Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]} — slide-stop\n+ weld-on ring lash points",
            color=C_OUT, fs=5.5, ha="left", va="bottom",
            arrow_style="-|>", font=FONT)
 
     leader(ax, (NEAR_COL_R - 40), (1500 + FRAME_RHS / 2),
            (NEAR_COL_R - 60), (1430),
-           f"BC-C CORRIDOR-END L-CLEAT (×{N_BAR})\nL-angle welded to the upright (W3); bar drops in,\n1× M12×{IBC_BC_BOLT_L} HORIZONTAL through the leg + web (BC-C)\n— see Sheet 4 Det B / Plate 4",
+           f"BC-C CORRIDOR-END L-CLEAT (×{N_BAR})\n{fmt_in(CLEAT_T)} plate L; its front plate laps the upright's\nfront face, welded top + bottom (W3); bar drops in,\n{IBC_BC_SCREW_N}× #12-14 self-drillers into the bar (BC-C)\n— see Sheet 4 Det B / Plate 4",
            color=C_OUT, fs=5.5, ha="left", va="top",
            arrow_style="-|>", font=FONT)
 
     leader(ax, (30), (1500 + FRAME_RHS / 2),
            (520), (1700),
-           f"WALL HANGER (×{N_BAR}, 1/bar)\nSAME L-cleat as the post end (1× M12×{IBC_BC_BOLT_L} BC-W\nhorizontal); the inside + outside plates clamp\nthe wall — 2× M12×{IBC_WH_BOLT_L} (WH), head out / nut in",
+           f"WALL HANGER (×{N_BAR}, 1/bar)\nL-cleat welded to the inside plate (W5), bar\nscrewed in ({IBC_BC_SCREW_N}× #12-14, BC-W); the inside +\noutside plates clamp the wall — 2× M12×{IBC_WH_BOLT_L}\n(WH), head out / nut in",
            color=C_OUT, fs=5.5, ha="left", va="top",
            arrow_style="-|>", font=FONT)
 
     # ── IBC anatomy labels ──────────────────────────────────────────────────
-    leader(ax, (BLUE_IBC_Y + IBC_D * 0.8), (IBC_PALLET_H - 20),
-           (BLUE_IBC_Y + IBC_D * 0.8 - 70), (IBC_PALLET_H + 60),
+    leader(ax, (BLUE_IBC_Y + IBC_D * 0.8), (Z0_BOT + IBC_PALLET_H - 20),
+           (BLUE_IBC_Y + IBC_D * 0.8 - 70), (Z0_BOT + IBC_PALLET_H + 60),
            f"PALLET BASE\n{IBC_PALLET_H}mm (STEEL/PLASTIC)\nFORK POCKETS",
            color=C_PALLET, fs=5, ha="right", va="bottom",
            arrow_style="-|>", font=FONT)
 
     # Pull the valve callout into the bottom-tier face just left of the valve
     # (short leader, rule 67), clear above the PALLET BASE callout below it.
-    leader(ax, (BLUE_IBC_Y + IBC_D / 2), (IBC_VALVE_Z),
-           (BLUE_IBC_Y + IBC_D / 2 - 80), (IBC_VALVE_Z + 75),
-           f"TOTE OUTLET\n(CAPPED)\nZ={IBC_VALVE_Z}mm",
+    leader(ax, (BLUE_IBC_Y + IBC_D / 2), (Z0_BOT + IBC_VALVE_Z),
+           (BLUE_IBC_Y + IBC_D / 2 - 80), (Z0_BOT + IBC_VALVE_Z + 75),
+           f"TOTE OUTLET\n(CAPPED)\n{IBC_VALVE_Z}mm above\nthe tote base",
            color=C_CAGE, fs=5, ha="left", va="bottom",
            arrow_style="-|>", font=FONT)
 
-    leader(ax, (BLUE_IBC_Y + IBC_CAGE_INSET), (IBC_H_1000 - 50),
-           (BLUE_IBC_Y + 75), (IBC_H_1000 + 100),
+    leader(ax, (BLUE_IBC_Y + IBC_CAGE_INSET), (Z0_BOT + IBC_H_1000 - 50),
+           (BLUE_IBC_Y + 75), (Z0_BOT + IBC_H_1000 + 100),
            f"CAGE TOP RAIL\n{IBC_CAGE_TUBE_D}mm Ø TUBE\nLASHING STRAP BEARS HERE",
            color=C_CAGE, fs=5, ha="right", va="bottom",
            arrow_style="-|>", font=FONT)
@@ -658,15 +673,15 @@ def sheet1():
            (plat_top + IBC_PALLET_H / 2),
            (IBC_FAR_Y + IBC_D * 0.5),
            (plat_top + IBC_PALLET_H / 2 + 140),
-           "UPPER TOTE BEARS DIRECTLY\nON THE LOWER TOTE CAGE\n(direct stack, no deck)",
+           f"UPPER TOTE BEARS ON THE\nLOWER TOTE CAGE THROUGH A\n{fmt_in(IBC_MAT_T)} FRICTION MAT\n(direct stack, no deck)",
            color=C_PALLET, fs=5, ha="center", va="bottom",
            arrow_style="-|>", font=FONT)
 
     # ── Notes (explanatory; fab notes, cut list + tolerances are on Sheet 7) ──
     notes = [
         "FRONT ELEVATION NOTES:",
-        f"1. RESTRAINT, not load-bearing: the totes DIRECT-STACK cage-on-cage ({IBC_CEILING_CLEARANCE_MM}mm ceiling headroom, no deck between tiers). A DEEP 4-LEG BOX (front + back upright pairs, {FRAME_FOOTPRINT_D}mm apart, tied by top + bottom rings) at the IBC front restrains them.",
-        f"2. Front retaining bars (×{N_BAR}, 2/tote face) stop the totes sliding out the front. Each end drops into an L-cleat with 1× horizontal M12: the corridor end on the upright (BC-C), the wall end on the wall hanger (BC-W).",
+        f"1. RESTRAINT, not load-bearing: the totes DIRECT-STACK cage-on-cage on {fmt_in(IBC_MAT_T)} rubber friction mats (one under each tote, floor + between tiers; {fmt_mm(IBC_CEILING_CLEARANCE_MM)} ceiling headroom, no deck between tiers). A DEEP 4-LEG BOX (front + back upright pairs, {FRAME_FOOTPRINT_D}mm apart, tied by top + bottom rings) at the IBC front restrains them.",
+        f"2. Front retaining bars (×{N_BAR}, 2/tote face) stop the totes sliding out the front. Each end drops into a {fmt_in(CLEAT_T)} plate L-cleat and is held by {IBC_BC_SCREW_N}× #12-14 self-drillers through its front plate into the bar's front wall: the corridor end on the upright (BC-C, front plate welded to the upright face, W3), the wall end on the wall hanger (BC-W).",
         f"3. IBC anatomy: Basco 275-gal caged tote, {IBC_W}×{IBC_D}×{IBC_H_1000}mm — {IBC_PALLET_H}mm pallet base + HDPE bottle + galvanized wire cage. Brown/Waste bottom, Blue on top.",
         f"4. Cage top rail ({IBC_CAGE_TUBE_D}mm Ø tube) is the highest point; the lashing straps bear on it.",
         f"5. Tote outlet: 2\" NPS male, capped (no factory valve), centered on the 1,000mm walkway (−X) face, CL Z={IBC_VALVE_Z}mm above each tote base. Every tote fills and draws by dip tube through its 6\" top cap.",
@@ -710,7 +725,7 @@ def sheet2():
     X_HI = TOTE_X_L + IBC_W + 260      # the full tote runs back past the box; height dims beyond it
     Z_NOTES = -430                     # notes block top: BELOW the diagram (house convention — drawing on top, notes at the bottom)
     Z_LO = -1000
-    Z_HI = PANEL_FRAME_TOP_Z + 200     # headroom for the top-tier IBC ghost (tops out ~Z2398, above the frame's 2296)
+    Z_HI = PANEL_FRAME_TOP_Z + 200     # headroom for the top-tier IBC ghost (tops out at STACK_Z, above the frame top)
 
     fig, ax = plt.subplots(figsize=(20, 19))
     fig.patch.set_facecolor(BG)
@@ -733,7 +748,7 @@ def sheet2():
     plat_top = PLATFORM_Z
     # Bottom tier
     tier_lbl_x = (FX_BACK + FRAME_RHS + TOTE_X_L + IBC_W) / 2      # the open part of the tote, behind the box
-    _ghost_ibc_elev(ax, ibc_x_offset, 0, IBC_W, valve="edge",
+    _ghost_ibc_elev(ax, ibc_x_offset, Z0_BOT, IBC_W, valve="edge",
                     label="BOTTOM TIER\n(IBC-3 OR IBC-4)", label_x=tier_lbl_x)
     # Top tier
     _ghost_ibc_elev(ax, ibc_x_offset, plat_top, IBC_W, valve="edge",
@@ -763,7 +778,7 @@ def sheet2():
            f"FRONT BOTTOM RAIL {IBC_FRONT_RAIL_W}×{IBC_FRONT_RAIL_H} BAR\n(end-on, hidden) — between the\nfront foot's 2 FA2 bolts (W9)",
            color=C_OUT, fs=5.2, ha="left", va="bottom", arrow_style="-|>", font=FONT)
 
-    # ── Direct-stack junction line (totes bear cage-on-cage — no deck) ──────
+    # ── Direct-stack junction line (top tier on its mat over the lower cage — no deck) ──────
     ax.plot([(ibc_x_offset), (ibc_x_offset + IBC_W)], [(PLATFORM_Z)] * 2,
             color=C_OUT, lw=2.0, zorder=8)
 
@@ -771,6 +786,12 @@ def sheet2():
     for bz in IBC_BAR_ZS:
         _rhs_rect(ax, FX_FRONT, bz, IBC_FRONT_BAR_D, IBC_FRONT_BAR_W,
                   fc=C_STEEL, alpha=0.6, lw=1.0, zo=8)
+        # its end L-cleat (end-on): the front plate on the bar's −X face + the leg under it, and a BC self-driller
+        ax.add_patch(Rectangle((FX_FRONT - CLEAT_T, bz - CLEAT_T), CLEAT_T, IBC_FRONT_BAR_W + CLEAT_T, fc=C_FRAME, ec=C_OUT,
+                               lw=0.8, zorder=8.5))
+        ax.add_patch(Rectangle((FX_FRONT, bz - CLEAT_T), IBC_FRONT_BAR_D, CLEAT_T, fc=C_FRAME, ec=C_OUT, lw=0.8, zorder=8.5))
+        ax.add_patch(Rectangle((FX_FRONT - CLEAT_T - IBC_BC_SCREW_HEAD_H, bz + (IBC_FRONT_BAR_W - IBC_BC_SCREW_HEAD_D) / 2),
+                               IBC_BC_SCREW_HEAD_H, IBC_BC_SCREW_HEAD_D, fc=C_BOLT, ec=C_OUT, lw=0.5, zorder=9))
 
     # ── W1 ring↔upright welds at each corner (the near and far legs overlap in this along-Yd view) ──
     for rz in (BASE_Z + FRAME_RHS / 2, TOP_Z - FRAME_RHS / 2):        # bottom-ring mid / top-ring mid
@@ -836,9 +857,9 @@ def sheet2():
     # Heights (right side)
     dim_x = TOTE_X_L + IBC_W + 60
     draw_dim_v(ax, (dim_x), (0), (PLATFORM_Z),
-               f"{PLATFORM_Z}mm", fs=5.5, right=True, font=FONT)
+               fmt_mm(PLATFORM_Z), fs=5.5, right=True, font=FONT)
     draw_dim_v(ax, (dim_x + 60), (PLATFORM_Z), (TOP_Z),
-               f"{TOP_Z - PLATFORM_Z}mm", fs=5.5,
+               fmt_mm(TOP_Z - PLATFORM_Z), fs=5.5,
                right=True, font=FONT)
     draw_dim_v(ax, (dim_x + 120), (0), (TOP_Z),
                f"{TOP_Z}mm TOTAL", fs=5.5,
@@ -854,7 +875,7 @@ def sheet2():
 
     leader(ax, (FX_FRONT + IBC_FRONT_BAR_D), (IBC_BAR_ZS[2] + IBC_FRONT_BAR_W / 2),
            (FX_FRONT + FRAME_RHS + 25), (1650),
-           f"FRONT RETAINING BARS\n(end-on) — Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} +\nZ{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]}, slide-stop\n+ lashing",
+           f"FRONT RETAINING BARS\n(end-on, in their L-cleats) —\nZ{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]},\nslide-stop + lashing",
            color=C_OUT, fs=5.5, ha="left", va="bottom",
            arrow_style="-|>", font=FONT)
 
@@ -862,7 +883,7 @@ def sheet2():
     notes = [
         "SIDE ELEVATION NOTES (RESTRAINT-ONLY FRAME):",
         f"1. DEEP 4-LEG BOX at the IBC front: a FRONT upright pair at the corridor mouth + a BACK pair {FRAME_FOOTPRINT_D}mm behind, tied by top + bottom rings. It carries the Corridor pump panel + drain-riser spine on the back uprights; the direct-stacked totes need only restraint.",
-        f"2. Totes DIRECT-STACK cage-on-cage at Z={PLATFORM_Z}mm (no deck, {IBC_CEILING_CLEARANCE_MM}mm ceiling headroom). Restraint = box + front retaining bars + lashing.",
+        f"2. Totes DIRECT-STACK cage-on-cage, each on a {fmt_in(IBC_MAT_T)} rubber friction mat (bottom tier on its floor mat, top tier at Z{fmt_num(PLATFORM_Z)}; no deck, {fmt_mm(IBC_CEILING_CLEARANCE_MM)} ceiling headroom). Restraint = box + front retaining bars + lashing.",
         f"3. Each upright base (×4): {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}×{FOOT_PLATE_T}mm foot plate, {FOOT_BOLT_N}× M12 (corridor-side tab) to the ONE corridor-only floor-anchor sub-plate (self-taps to the cross-members, §3.6); front feet clear the tray.",
         f"4. Front retaining bars (Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]}) stop the totes sliding out the front; each wall end drops into its wall-hanger L-cleat (BC-W).",
         f"5. RIGHT-WALKWAY CANTILEVER ARMS: 2× {fmt_shape(RWK_ARM_W, RWK_AH)} SOLID steel bar project off the front to carry the walkway; each bolts to a FRONT box upright through a welded end-plate + rear backing plate (CJ, Sheet 5).",
@@ -931,6 +952,10 @@ def sheet3():
     for y0, y1 in ((HANGER_T, NEAR_COL_R), (FAR_COL_L, FRAME_FOOTPRINT_W - HANGER_T)):
         _rhs_rect(ax, FX_FRONT, y0, IBC_FRONT_BAR_D, y1 - y0,
                   fc=C_STEEL, alpha=0.55, lw=1.0)
+    # The L-cleat front plates on the bars' −X face: corridor end (BC-C) lapping the upright's front face, wall end (BC-W)
+    for fy0, flen in ((NEAR_COL_R - CLEAT_LEN_C, CLEAT_FP_LEN_C), (FAR_COL_L - FRAME_RHS, CLEAT_FP_LEN_C),
+                      (HANGER_T, WH_SEAT_END - HANGER_T), (FRAME_FOOTPRINT_W - WH_SEAT_END, WH_SEAT_END - HANGER_T)):
+        ax.add_patch(Rectangle((FX_FRONT - CLEAT_T, fy0), CLEAT_T, flen, fc=C_FRAME, ec=C_OUT, lw=0.8, zorder=6))
     # The narrowed FRONT bottom rail (20×35 bar) lies under the top ring, flush with the uprights' +X face (hidden).
     ax.add_patch(Rectangle((FX_FRONT + FRAME_RHS - IBC_FRONT_RAIL_W, POST_NEAR_YD + FRAME_RHS), IBC_FRONT_RAIL_W,
                            POST_FAR_YD - (POST_NEAR_YD + FRAME_RHS), fc="none", ec=C_OUT, lw=1.0, ls=(0, (3, 2)), zorder=8))
@@ -1022,13 +1047,13 @@ def sheet3():
     # Front retaining bar depth
     draw_dim_h(ax, (FX_FRONT), (FX_FRONT + IBC_FRONT_BAR_D),
                (FRAME_FOOTPRINT_W + 80),
-               f"{IBC_FRONT_BAR_D}mm BAR", fs=5.5, font=FONT)
+               f"{fmt_stock(IBC_FRONT_BAR_D)} BAR", fs=5.5, font=FONT)
 
     # ── Notes ───────────────────────────────────────────────────────────────
     notes = [
         "PLAN VIEW NOTES (RESTRAINT-ONLY FRAME):",
         f"1. DEEP 4-LEG BOX: 4 uprights (front + back pair, {FRAME_FOOTPRINT_D}mm apart) between Yd {NEAR_COL_R}/{FAR_COL_L} (outer faces) on {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}×{FOOT_PLATE_T}mm floor feet ({FOOT_BOLT_N}× M12 each, corridor side), tied by top + bottom rings. It carries the Corridor pump panel + drain-riser spine on the back uprights; the totes need only restraint.",
-        "2. Front retaining bars run in Yd at the IBC front (wall → upright per column) and stop the totes sliding out the front; each wall end drops into its wall-hanger L-cleat (BC-W).",
+        f"2. Front retaining bars ({BAR_STOCK} RHS) run in Yd at the IBC front (wall → upright per column), front face flush with the uprights' front face, and stop the totes sliding out the front; each end drops into an L-cleat whose front plate (dark, on the −X face) is screwed to the bar — the corridor end's plate laps the upright and is welded to it (BC-C, W3), the wall end's is on the wall hanger (BC-W).",
         f"3. {CORRIDOR_W}mm plumbing corridor (Yd {NEAR_COL_R}-{FAR_COL_L}) stays clear between the IBC columns.",
         f"4. IBC ghost outline shows pallet footprint (brown), bottle inset (blue), cage corner tubes ({IBC_CAGE_TUBE_D}mm Ø, gray circles). Brown/Waste bottom, Blue top.",
         "5. RIGHT-WALKWAY CANTILEVER ARMS: 2× 2×1 SOLID steel bar project off the front (−X) to carry the right walkway; each bolts to a FRONT box upright through a welded end-plate + rear backing plate (CJ, Sheet 5).",
@@ -1067,7 +1092,7 @@ def sheet4():
 
     # ── DETAIL A — WALL HANGER (Z–Yd section at a WH bolt line, 1:1-ish): the hanger is BOLTED to the wall through an
     #    inner flat of the corrugated skin — plate → crush sleeve across the hollow → skin → inside plate; the bar
-    #    drops into the welded L-cleat and takes 1 horizontal BC-W bolt (end-on here). ──
+    #    drops into the welded L-cleat and is held by 2 self-drillers through its front plate (BC-W, head-on here). ──
     ax0, ay0 = 20, 470
     _dcell(ax, ax0, ay0, 420, 380, f"DETAIL A — WALL HANGER (section, ×{N_BAR})")
     KA = 1.25
@@ -1103,13 +1128,12 @@ def sheet4():
             for y_, sy in ((-CORR - EXT_T - M12_WASHER_T, -1), (-SKIN, -1)):
                 ax.add_patch(Polygon([PA(y_, zz), PA(y_ + sy * SEAL_LEG, zz), PA(y_, zz + sz * SEAL_LEG)], closed=True,
                                      fc=C_SEAL, ec=C_SEAL, lw=0.5, zorder=12))
-    jbx, jbz = PA(WH_BOLT_YD, IBC_FRONT_BAR_W / 2)                                                           # BC-W: 1× HORIZONTAL M12 (along X) — END-ON
-    ax.add_patch(Circle((jbx, jbz), M12_HEAD_AF / 2 * KA, fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=10))
-    ax.plot([jbx - M12_D / 2 * KA, jbx + M12_D / 2 * KA], [jbz, jbz], color=C_SHANK, lw=0.8, zorder=11)
-    ax.plot([jbx, jbx], [jbz - M12_D / 2 * KA, jbz + M12_D / 2 * KA], color=C_SHANK, lw=0.8, zorder=11)
+    for off in SCREW_YD_W:                                                                                  # BC-W: 2 self-drillers — HEAD-ON
+        jbx, jbz = PA(HANGER_T + off, IBC_FRONT_BAR_W / 2)
+        ax.add_patch(Circle((jbx, jbz), IBC_BC_SCREW_HEAD_D / 2 * KA, fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=10))
     ax.text(*PA(bar_end - IBC_FRONT_BAR_W / 2, IBC_FRONT_BAR_W / 2), "BAR →", fontsize=5.6, ha="center", va="center", **FONT, zorder=8)
     draw_dim_v(ax, wy - 74, PA(0, bolt_zs[0])[1], PA(0, bolt_zs[1])[1], fmt_mm(BACK_BOLT_PITCH), fs=5.6, font=FONT)
-    leader(ax, *PA(HANGER_T + M12_WASHER_T + M12_SPLIT_T + M12_NUT_H, bolt_zs[1]), wy + 45, zb + 108,
+    leader(ax, *PA(HANGER_T + M12_WASHER_T + M12_SPLIT_T + M12_NUT_H, bolt_zs[1]), wy + 45, zb + 132,
            f"2× M12×{IBC_WH_BOLT_L} (WH), head\nOUT; flat washer each\nend, split washer + nut\nINSIDE (+ up to 2 shims\nif shallower)", fs=5.0, font=FONT, ha="left", va="bottom")
     leader(ax, *PA(-CORR - EXT_T / 2, pz1 - WH_EDGE * 3), ax0 + 6, zb + 75,
            f"{WH_PLATE}×{EXT_T}\nA36 backing\nplate", fs=5.0, font=FONT, ha="left", va="bottom")
@@ -1117,20 +1141,21 @@ def sheet4():
            "SEALANT BEAD:\nskin hole +\nhead/washer", fs=5.0, font=FONT, ha="left", va="top")
     leader(ax, *PA(-(CORR + SKIN) / 2, bolt_zs[0] - WALL_SLEEVE_OD / 2), ax0 + 6, ay0 + 52,
            f"CRUSH SLEEVE ×2,\n{fmt_in(WALL_SLEEVE_OD)} OD DOM ×\n{fmt_mm(WALL_SLEEVE_L)}, cut to\nthe hollow", fs=5.0, font=FONT, ha="left", va="top")
-    leader(ax, jbx, jbz + M12_HEAD_AF / 2 * KA, wy + 62, zb + 68,
-           f"1× M12×{IBC_BC_BOLT_L} (BC-W)\nHORIZONTAL, end-on:\nL upstand + bar web", fs=5.0, font=FONT, ha="left", va="bottom")
+    leader(ax, jbx, jbz + IBC_BC_SCREW_HEAD_D / 2 * KA, wy + 62, zb + 68,
+           f"{IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)}\nself-drillers (BC-W),\nhead-on: front plate\n→ bar front wall", fs=5.0, font=FONT, ha="left", va="bottom")
     leader(ax, *PA(HANGER_T, -CLEAT_T), wy + 62, zb - 30, "L-cleat ↔ inside\nplate weld (W5)", fs=5.0, font=FONT, ha="left", va="top")
     leader(ax, *PA(-SKIN / 2, pz0 + WH_EDGE), wy + 62, zb - 75, f"wall skin {fmt_mm(SKIN)}\n(inner flat); outer\nflat beyond (dashed)",
            fs=5.0, font=FONT, ha="left", va="top")
     ax.text(wy - 40, ay0 + 8, "OUTSIDE", fontsize=6, ha="center", **FONT)
     ax.text(wy + 70, ay0 + 8, "INSIDE", fontsize=6, ha="center", **FONT)
 
-    # ── DETAIL B — BAR→UPRIGHT L-CLEAT (END SECTION looking along the bar, X across): the bar drops into the L and ONE
-    #    horizontal bolt runs through the upstand + the bar's 50mm web + the nut backing plate. ──
+    # ── DETAIL B — BAR→UPRIGHT L-CLEAT (BC-C/W3): an END SECTION looking along the bar (X across) + a FRONT VIEW of the
+    #    front plate (looking +X).  The bar drops into the L; its front plate runs on across the upright's front face,
+    #    welded there top + bottom (W3); 2 self-drillers through the plate hold the bar.  Nothing passes the bar. ──
     bx0, by0 = 470, 470
     _dcell(ax, bx0, by0, 420, 380, f"DETAIL B — BAR→UPRIGHT L-CLEAT (BC-C/W3, ×{N_BAR})")
     KB = 2.5
-    ex, ez = bx0 + 110, by0 + 120                                 # bar FRONT face (X) / bar seat (Z)
+    ex, ez = bx0 + 75, by0 + 150                                  # bar FRONT face = upright front face (X) / bar seat (Z)
 
     def PB(x, z):
         return ex + x * KB, ez + z * KB
@@ -1139,26 +1164,62 @@ def sheet4():
         (u0, v0), (u1, v1) = PB(x0, z0), PB(x1, z1)
         ax.add_patch(Rectangle((u0, v0), u1 - u0, v1 - v0, **kw))
     BW, BD, BT = IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T
-    boxB(0, FRAME_RHS, -CLEAT_T - FRAME_RHS / 2, BW + FRAME_RHS / 2, fc=C_FRAME, ec=C_DIM, alpha=0.18, ls=(0, (4, 3)), lw=1.0, zorder=4)   # upright BEHIND
-    ax.text(*PB(FRAME_RHS / 2 + BD / 2, BW + FRAME_RHS / 3), "upright\n(behind)", fontsize=5.2, ha="center", va="center", color=C_DIM, **FONT, zorder=8)
-    boxB(-CLEAT_T, 0, -CLEAT_T, BW, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6)                              # upstand (bar FRONT)
-    boxB(0, BD, -CLEAT_T, 0, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6)                                    # horizontal leg (bar sits on it)
-    boxB(0, BD, 0, BW, fc=C_FRAME, ec=C_OUT, alpha=0.5, lw=1.2, zorder=5)                               # bar 50×20×3 RHS, cut
-    boxB(BT, BD - BT, BT, BW - BT, fc=BG, ec=C_OUT, lw=0.8, zorder=5.5)                                 # its hollow
-    boxB(BD, BD + CLEAT_T, SPREADER_Z0, SPREADER_Z0 + SPREADER_H, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=6)   # nut backing plate (far web)
+    W3 = IBC_WELD_LEG["W3"]
+    up_z0, up_z1 = -CLEAT_T - 3 * W3, BW + 3 * W3                                                     # upright shown past the welds
+    boxB(0, FRAME_RHS, up_z0, up_z1, fc=C_FRAME, ec=C_DIM, alpha=0.18, ls=(0, (4, 3)), lw=1.0, zorder=4)   # upright BEHIND
+    ax.text(*PB(FRAME_RHS * 0.72, BW * 0.75), "upright\n(behind)", fontsize=5.2, ha="center", va="center", color=C_DIM, **FONT, zorder=8)
+    boxB(-CLEAT_T, 0, -CLEAT_T, BW, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6)                          # front plate (bar FRONT)
+    boxB(0, BD, -CLEAT_T, 0, fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=6)                                  # horizontal leg (bar sits on it)
+    boxB(0, BD, 0, BW, fc=C_FRAME, ec=C_OUT, alpha=0.5, lw=1.2, zorder=5)                             # bar RHS, cut
+    boxB(BT, BD - BT, BT, BW - BT, fc=BG, ec=C_OUT, lw=0.8, zorder=5.5)                               # its hollow
+    for z, sz in ((BW, 1), (-CLEAT_T, -1)):                                                         # W3 fillets on the upright face (behind)
+        ax.add_patch(Polygon([PB(0, z), PB(-W3, z), PB(0, z + sz * W3)], closed=True, fc=C_WELD, ec=C_WELD, lw=0.6, zorder=7))
+    sz_ = BW / 2                                                                                     # self-driller at the bar mid-height
+    boxB(-CLEAT_T - IBC_BC_SCREW_HEAD_H, -CLEAT_T, sz_ - IBC_BC_SCREW_HEAD_D / 2, sz_ + IBC_BC_SCREW_HEAD_D / 2,
+         fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=9)                                                       # hex washer head
+    boxB(-CLEAT_T, -CLEAT_T + IBC_BC_SCREW_L, sz_ - IBC_BC_SCREW_D / 2, sz_ + IBC_BC_SCREW_D / 2,
+         fc=C_SHANK, ec=C_OUT, lw=0.7, zorder=8.5)                                                    # shank: plate → bar front wall
     tx_ = PB(TOTE_X_L, 0)[0]
-    ax.plot([tx_, tx_], [PB(0, -CLEAT_T - FRAME_RHS / 2)[1], PB(0, BW + FRAME_RHS / 2)[1]], color=C_CAGE, lw=0.8, ls=(0, (6, 3)), zorder=4)
-    ax.text(tx_ + 3, PB(0, -CLEAT_T - FRAME_RHS / 2)[1] + 4, "tote face", fontsize=5, color=C_CAGE, ha="left", va="bottom", **FONT, zorder=8)
-    _weld_tick(ax, *PB(-CLEAT_T, BW), side='left', size=8)                                               # W3 (L ↔ upright)
-    bxh, bzh = PB(-CLEAT_T - M12_WASHER_T, BW / 2)
-    fastener(ax, bxh, bzh, IBC_BC_BOLT_L, CLEAT_T + BD + CLEAT_T, k=KB)                                  # 18-8 bolt, washers + nyloc
-    draw_dim_v(ax, PB(-CLEAT_T, 0)[0] - 52, *(PB(0, z)[1] for z in (0, BW)), fmt_mm(BW), fs=5.6, font=FONT)
-    leader(ax, *PB(-CLEAT_T, -CLEAT_T), bx0 + 10, ez - 45, f"L FILLET WELDED\nto the upright\n(W3 {IBC_WELD_LEG['W3']}mm)", fs=5.4, font=FONT, ha="left", va="top")
-    leader(ax, *PB(BD + CLEAT_T + M12_WASHER_T + M12_NYLOC_SS_H, BW / 2), ex + 165, ez + 150,
-           f"1× M12×{IBC_BC_BOLT_L} 18-8\n(BC-C), HORIZONTAL:\n18-8 washer each\nend + 18-8 nyloc", fs=5.4, font=FONT, ha="left", va="bottom")
-    leader(ax, *PB(BD + CLEAT_T, SPREADER_Z0 + SPREADER_H / 4), ex + 165, ez - 10,
-           f"NUT BACKING PLATE\n{SPREADER_W}×{SPREADER_H}×{CLEAT_T}\n(Plate 10)", fs=5.4, font=FONT, ha="left", va="top")
-    ax.text(*PB(BD / 2, BW * 0.2), f"BAR\n{BW}×{BD}\n×{BT}", fontsize=5, ha="center", va="center", zorder=8, **FONT)
+    ax.plot([tx_, tx_], [PB(0, up_z0)[1], PB(0, up_z1)[1]], color=C_CAGE, lw=0.8, ls=(0, (6, 3)), zorder=4)
+    ax.text(tx_ + 2, PB(0, BW * 0.1)[1], "tote face", fontsize=5, color=C_CAGE, rotation=90, ha="left", va="bottom", **FONT, zorder=8)
+    draw_dim_v(ax, PB(-CLEAT_T, 0)[0] - 30, *(PB(0, z)[1] for z in (0, BW)), fmt_stock(BW), fs=5.6, font=FONT)
+    leader(ax, *PB(-W3 / 2, BW + W3 / 2), bx0 + 10, by0 + 352,
+           f"W3: front plate → upright\nfront face, {W3}mm fillet,\ntop + bottom edges\n(2 × {fmt_mm(FRAME_RHS)})",
+           fs=5.2, font=FONT, ha="left", va="top")
+    leader(ax, *PB(BD / 2, BW - BT / 2), bx0 + 185, by0 + 352,
+           "BAR " + BAR_STOCK.replace(" (", "\n(") + f" RHS,\nfront face flush with the\nupright face; its back\n~{BAR_TOTE_GAP:.0f}mm off the tote face",
+           fs=5.2, font=FONT, ha="left", va="top")
+    leader(ax, *PB(-CLEAT_T - IBC_BC_SCREW_HEAD_H, sz_), bx0 + 10, by0 + 62,
+           f"{IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)} hex-washer-\nhead self-drillers (#3 point),\n15/64in (Ø{SCREW_CLR:.1f}) in the front plate,\ninto the bar's front wall only",
+           fs=5.2, font=FONT, ha="left", va="top")
+    leader(ax, *PB(BD * 0.7, -CLEAT_T), bx0 + 225, by0 + 62,
+           f"{BC_PLATE}\nPLATE L: leg under\nthe bar + front\nplate (Plate 4)", fs=5.2, font=FONT, ha="left", va="top")
+    # FRONT VIEW of the front plate (looking +X): the bar part (L length) + the upright part (W3 top + bottom), the 2 screws
+    KF = 1.15
+    fx0, fz0 = bx0 + 232, by0 + 150
+
+    def PF(y, z):                                                                                   # y from the plate's wall end
+        return fx0 + y * KF, fz0 + (z + CLEAT_T) * KF
+    lv = BW + CLEAT_T
+    ax.add_patch(Rectangle(PF(CLEAT_LEN_C, -CLEAT_T - 3 * W3), FRAME_RHS * KF, (lv + 6 * W3) * KF, fc=C_FRAME, ec=C_DIM,
+                           alpha=0.18, ls=(0, (4, 3)), lw=0.9, zorder=4))                             # upright behind
+    ax.add_patch(Rectangle(PF(0, -CLEAT_T), CLEAT_FP_LEN_C * KF, lv * KF, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=6))
+    for z in (-CLEAT_T, BW):                                                                         # W3 along the upright part
+        ax.plot([PF(CLEAT_LEN_C, z)[0], PF(CLEAT_FP_LEN_C, z)[0]], [PF(0, z)[1]] * 2, color=C_WELD, lw=2.6, zorder=8)
+    for off in SCREW_YD_C:
+        ax.add_patch(Circle(PF(CLEAT_LEN_C - off, BW / 2), IBC_BC_SCREW_HEAD_D / 2 * KF, fc=C_BOLT, ec=C_OUT, lw=0.7, zorder=9))
+    ax.text(fx0 + CLEAT_FP_LEN_C * KF / 2, PF(0, BW)[1] + 44, "FRONT VIEW (looking +X)", fontsize=5.4, ha="center",
+            fontweight="bold", **FONT, zorder=8)
+    ax.text(*PF(CLEAT_LEN_C / 2, BW * 0.2), "on the bar", fontsize=4.8, ha="center", color=C_DIM, **FONT, zorder=8)
+    ax.text(*PF(CLEAT_LEN_C + FRAME_RHS / 2, BW * 0.2), "on the\nupright", fontsize=4.8, ha="center", color=C_DIM, **FONT, zorder=8)
+    ztop = PF(0, BW)[1]
+    s1, s2 = (PF(CLEAT_LEN_C - o, 0)[0] for o in sorted(SCREW_YD_C, reverse=True))
+    draw_dim_h(ax, s1, s2, ztop + 10, fmt_mm(abs(SCREW_YD_C[1] - SCREW_YD_C[0])), fs=5, font=FONT)
+    draw_dim_h(ax, s2, PF(CLEAT_LEN_C, 0)[0], ztop + 10, fmt_mm(min(SCREW_YD_C)), fs=5, font=FONT)
+    zbot = PF(0, -CLEAT_T)[1]
+    draw_dim_h(ax, PF(0, 0)[0], PF(CLEAT_LEN_C, 0)[0], zbot - 10, fmt_mm(CLEAT_LEN_C), fs=5, font=FONT, above=False)
+    draw_dim_h(ax, PF(CLEAT_LEN_C, 0)[0], PF(CLEAT_FP_LEN_C, 0)[0], zbot - 10, fmt_mm(FRAME_RHS), fs=5, font=FONT, above=False)
+    draw_dim_h(ax, PF(0, 0)[0], PF(CLEAT_FP_LEN_C, 0)[0], zbot - 30, f"{fmt_mm(CLEAT_FP_LEN_C)} FRONT PLATE", fs=5, font=FONT, above=False)
 
     # ── DETAIL C — FRONT-BAR LASH RINGS: base on the bar's FRONT face at mid-height (as the 3D); 2 per bar, 4 per tier ──
     lx0, ly0 = 940, 470
@@ -1276,8 +1337,8 @@ def sheet4():
     draw_notes(ax, [
         "NOTES:",
         f"1. All welds E70xx per §3.5 (W1–W9, Sheet 6); grind zinc at weld zones. A36 plate; A500 Gr.B RHS. Deburr holes. Datums A/B/C + tolerances: Sheet {TOTAL_SHEETS} + §3.7.",
-        f"2. Hanger (A): 2 through-bolts fix the HANGER to the wall (not the bar), 50mm wrench clearance; a crush sleeve spans the corrugation hollow and sealant beds every exterior penetration. The bar drops into the L-cleat welded to the inside plate (W5) — 1× HORIZONTAL M12×{IBC_BC_BOLT_L} through the upstand + the bar web (BC-W).",
-        f"3. Cleat (B): the corridor end drops into the L-cleat welded to the upright (W3) — the SAME joint as the wall end: 1× HORIZONTAL M12×{IBC_BC_BOLT_L} 18-8 (BC-C), 18-8 washer each end, 18-8 nyloc on the nut backing plate.",
+        f"2. Hanger (A): 2 through-bolts fix the HANGER to the wall (not the bar), 50mm wrench clearance; a crush sleeve spans the corrugation hollow and sealant beds every exterior penetration. The bar drops into the L-cleat welded to the inside plate (W5) — {IBC_BC_SCREW_N}× #12-14 self-drillers through its front plate into the bar's front wall (BC-W).",
+        f"3. Cleat (B): the corridor end drops into a {BC_PLATE} plate L-cleat whose front plate runs on across the upright's front face and is fillet-welded there top + bottom (W3, 2 × {fmt_mm(FRAME_RHS)}); {IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)} self-drillers through Ø{SCREW_CLR:g} holes in the front plate into the bar's front wall (BC-C) — nothing passes through the bar or past the tote face.",
         "4. Brackets: D rear-panel L welded to the back upright (RP2/W7); RP1 screws the upstand to the rear panel, RP3 (corridor side) shirt → 2-ply block → rear panel. E side pipe-board L screwed (SP2, 2× 1/4in flat-head thread-cutting 92485A705 into a #1-drilled post wall, countersunk flush so the board butts the leg — no weld) → tee-nut + CSK (SP1).",
         "5. Walkway arm: bolted end-plate, BEARING-TYPE (2× M12 both above the arm); the end-plate is welded to the arm (W8), no weld on the frame → fully detailed on Sheet 5. Straps → stacking Sheet 2 (ops).",
         f"6. Where used: A/B {N_BAR} retaining-bar ends each · C {N_LASH_RINGS} lash rings · D {ibc_frame_cutlist.geometry()['n_rear_brk']} rear-panel brackets · E {ibc_frame_cutlist.geometry()['n_side_brk']} side-panel pipe-run brackets · walkway-arm CJ ({ibc_frame_cutlist.geometry()['n_cj_bolts']}× M12) → Sheet 5.",
@@ -1543,6 +1604,7 @@ def sheet6():
     # OUTSIDE (column-facing) edge — near = xLo, far = xRo — extending outward to the wall; corridor carries no bar.
     xLo, xRo = xL - upw / 2, xR + upw / 2               # upright OUTSIDE (column-facing) edges
     bar_zs = (210, 320, 480, 590)                      # lower tier (210,320) + upper tier (480,590)
+    bar_h6, leg_h6 = 24, 11                            # schematic bar height / cleat-leg depth
     for bz in bar_zs:
         ax.add_patch(Rectangle((wallL, bz), xLo - wallL, 24, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=6))   # NEAR bar
         ax.add_patch(Rectangle((xRo, bz), wallR - xRo, 24, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=6))     # FAR bar
@@ -1574,10 +1636,13 @@ def sheet6():
     _weld_tick(ax, xRo, zb, side='right', size=7)
     _weld_tick(ax, xLo + bxo, zb + bzo, side='left', size=5)
     _weld_tick(ax, xRo + bxo, zb + bzo, side='right', size=5)
-    # W3 — bar-end cleat↔upright (OUTSIDE edge): ALL 8 cleats (4 bars × 2 ends)
+    # W3 — bar-end cleat front plate↔upright FRONT face, along the plate's top + bottom edges where it laps the upright:
+    # ALL 8 corridor-end cleats (4 bars × 1 corridor end), 2 fillets each
     for bz in bar_zs:
-        _weld_tick(ax, xLo, bz + 5, side='left', size=5)
-        _weld_tick(ax, xRo, bz + 5, side='right', size=5)
+        for px0 in (xLo, xRo - upw):
+            ax.add_patch(Rectangle((px0, bz - leg_h6), upw, bar_h6 + leg_h6, fc=C_STEEL, ec=C_OUT, lw=0.9, alpha=0.55, zorder=7.5))   # front plate on the upright
+            _weld_tick(ax, px0 + upw / 2, bz + bar_h6, side='up', size=4)
+            _weld_tick(ax, px0 + upw / 2, bz - leg_h6, side='down', size=4)
     # W4 — lashing ring↔bar: ALL 8 (4 per tier × 2 tiers)
     for bz in (210, 480):
         for rx in (310, 450, 824, 1000):
@@ -1591,7 +1656,7 @@ def sheet6():
     leader(ax, xLi, zt - upw / 2, xL - 150, zt + 26, f"W1 (×{N_W1} SHS ring-rail ends)", fs=6.6, font=FONT, ha="right")
     leader(ax, xRi, zb + rail_h / 2, xR + 140, zb - 40, f"W9 (×{N_W9} front bottom\nrail ends)", fs=6.6, font=FONT, ha="left", va="top")
     leader(ax, xLo, zb, xLo - 130, zb - 30, "W2 (×4 feet)", fs=6.6, font=FONT, ha="right")
-    leader(ax, xRo, 485, xRo + 130, 430, f"W3 (×{N_BAR} cleats)", fs=6.6, font=FONT, ha="left")
+    leader(ax, xRo - upw / 2, bar_zs[2] + bar_h6 + 4, xRo + 130, 430, f"W3 (×{N_BAR} cleats,\ntop + bottom edges)", fs=6.6, font=FONT, ha="left")
     leader(ax, 310, 210 + 12, 230, 120, f"W4 (×{N_LASH_RINGS} rings)", fs=6.6, font=FONT, ha="right")
     leader(ax, xRi + bxo, zs7(cwp.SHIRT_CLEAT_Z_FAR[-1] + cwp.SHIRT_CLEAT_H / 2) + bzo, xR + bxo + 60, zt - 40,
            "W7 (×6 rear-panel brackets,\nback pair inboard faces)", fs=6.6, font=FONT, ha="left")
@@ -1605,9 +1670,9 @@ def sheet6():
         "WELD SCHEDULE (FILLET, E70xx; §3.5):",
         f"W1 — Upright ↔ 2in SHS ring rail: {W['W1']}mm fillet, ALL-AROUND (×{N_W1} rail ends; min fillet).",
         f"W2 — Foot plate ↔ upright base: {W['W2']}mm fillet, ALL-AROUND (×4 feet; min fillet).",
-        f"W3 — Bar-end cleat ↔ upright: {W['W3']}mm fillet, BOTH cleat legs (×{N_BAR} cleats; SF {w3_cap / w3_dem:.0f}, demand {w3_dem / 1000:.1f} kN).",
+        f"W3 — Corridor-end (BC-C) cleat front plate ↔ upright FRONT face: {W['W3']}mm fillet along its top + bottom edges, 2 × {fmt_mm(FRAME_RHS)} (the upright width) (×{N_BAR} cleats; SF {w3_cap / w3_dem:.0f}, demand {w3_dem / 1000:.1f} kN).",
         f"W4 — Lashing ring ↔ front bar: {W['W4']}mm fillet, ALL-AROUND the ring base (×{N_LASH_RINGS} rings; SF {w4_cap / w4_dem:.1f} vs strap WLL {w4_dem / 1000:.1f} kN).",
-        f"W5 — Wall-hanger L-cleat ↔ inside plate: {W['W5']}mm fillet (×{N_BAR} hangers; the bar is BOLTED to the L-cleat via BC-W, not welded).",
+        f"W5 — Wall-hanger L-cleat ↔ inside plate: {W['W5']}mm fillet (×{N_BAR} hangers; the bar is SCREWED to the L-cleat's front plate — BC-W self-drillers — not welded).",
         f"W6 — Ribbon cross-beam ↔ walkway bearer: {W['W6']}mm fillet, both ends (×{G['n_ribbon']} — on the plumbing-corridor ribbon, not the tote frame).",
         f"W7 — Rear-panel L-bracket leg ↔ back upright inboard face: {W['W7']}mm fillet, both leg edges (×{G['n_rear_brk']}, at the shirt spacer-block heights; RP2).",
         f"W8 — Walkway-arm CJ end-plate ↔ arm end: {W['W8']}mm fillet, ALL ROUND (×{G['n_arms']}; the arm weldment, Sheet 5).",
@@ -1641,11 +1706,13 @@ def _cut_list_table(ax, x0, y_top, w):
     ax.plot([x0 + 6, x0 + w - 6], [y + 6, y + 6], color=C_OUT, lw=0.8, zorder=6)
     for item, sec, mat, size, qty, note in ibc_frame_cutlist.cut_list():
         lines = textwrap.wrap(note, 98) or [""]
-        for cx, t in zip(cols[:5], (item, sec, mat, size, str(qty))):
-            ax.text(cx, y, t, fontsize=fs, va="top", **FONT, zorder=6)
+        sec_lines = textwrap.wrap(sec, 32) or [""]                       # SECTION + CUT SIZE columns are narrow: wrap long entries
+        size_lines = textwrap.wrap(size, 20) or [""]
+        for cx, t in zip(cols[:5], (item, "\n".join(sec_lines), mat, "\n".join(size_lines), str(qty))):
+            ax.text(cx, y, t, fontsize=fs, va="top", linespacing=row_h / (fs * 1.45), **FONT, zorder=6)
         for k, ln in enumerate(lines):
             ax.text(cols[5], y - k * row_h, ln, fontsize=fs, va="top", color=C_DIM, **FONT, zorder=6)
-        y -= row_h * len(lines) + 4
+        y -= row_h * max(len(lines), len(size_lines), len(sec_lines)) + 4
         ax.plot([x0 + 6, x0 + w - 6], [y + 4, y + 4], color="#C8C8C8", lw=0.5, zorder=5)
     y -= 6
     ax.text(x0 + 10, y, "STOCK (buy sticks; add saw kerf + ~10% drop):", fontsize=fs, fontweight="bold", va="top", **FONT, zorder=6)
@@ -1719,7 +1786,7 @@ def sheet7():
     bh = IBC_FRONT_BAR_W * K
     ax.add_patch(Rectangle((bx0, bz0), 310, bh, fc="white", ec=C_OUT, lw=1.4, zorder=4))                 # front bar face
     _break(ax, bx0 + 310, bz0 - 4, bz0 + bh + 4)
-    ax.text(bx0 + 42, bz0 + bh - 8, f"{IBC_FRONT_BAR_W}×{IBC_FRONT_BAR_D}×{IBC_FRONT_BAR_T}", fontsize=5.6, va="top", **FONT, zorder=8)
+    ax.text(bx0 + 42, bz0 + bh - 8, BAR_STOCK, fontsize=5.6, va="top", **FONT, zorder=8)
     rcx = bx0 + 140
     ro, ri = (RING_ID / 2 + RING_T) * K, RING_ID / 2 * K
     rcz = bz0 + bh / 2 - ro + 18                                                         # ring folded down from its base
@@ -1730,7 +1797,7 @@ def sheet7():
     for sx_ in (-1, 1):
         ax.add_patch(Polygon([(rcx + sx_ * bw_ / 2, bz0 + bh / 2 - bt_ / 2), (rcx + sx_ * bw_ / 2, bz0 + bh / 2 + bt_ / 2),
                               (rcx + sx_ * (bw_ / 2 + IBC_WELD_LEG["W4"] * K), bz0 + bh / 2 - bt_ / 2)], closed=True, fc=C_OUT, ec=C_OUT, zorder=8))
-    draw_dim_v(ax, bx0 + 30, bz0, bz0 + bh, fmt_mm(IBC_FRONT_BAR_W), fs=5.8, font=FONT)
+    draw_dim_v(ax, bx0 + 30, bz0, bz0 + bh, fmt_stock(IBC_FRONT_BAR_W), fs=5.8, font=FONT)
     draw_dim_h(ax, rcx - ri, rcx + ri, rcz - ro - 22, f"{fmt_dia(RING_ID)} ID", fs=5.8, font=FONT, above=False)
     leader(ax, rcx - (ri + ro) / 2, rcz - 10, bx0 + 6, rcz - 60, f"{fmt_stock(RING_T)}\nTHK RING", fs=5.8, font=FONT, ha="left")
     leader(ax, rcx + bw_ / 2 + 4, bz0 + bh / 2 - 6, rcx + ro + 12, bz0 - 14,
@@ -1743,13 +1810,13 @@ def sheet7():
     # ── FABRICATION NOTES ──
     draw_notes(ax, [
         "MATERIAL + FABRICATION NOTES (IBC-CORRIDOR METAL FRAME):",
-        f"1. All frame RHS: 2×2×0.120in steel, A500 Grade B; plates A36. Fillet welds per §3.5, E70xx, continuous: W1 upright↔ring {IBC_WELD_LEG['W1']}mm, W2 foot↔upright {IBC_WELD_LEG['W2']}mm, W3 cleat↔upright {IBC_WELD_LEG['W3']}mm, W4 lashing ring {IBC_WELD_LEG['W4']}mm, W5 hanger L-cleat↔inside plate {IBC_WELD_LEG['W5']}mm, W7 rear-panel bracket {IBC_WELD_LEG['W7']}mm, W8 walkway-arm end-plate {IBC_WELD_LEG['W8']}mm, W9 front bottom rail {IBC_WELD_LEG['W9']}mm (map: Sheet 6).",
+        f"1. All frame RHS: 2×2×0.120in steel, A500 Grade B; plates A36. Fillet welds per §3.5, E70xx, continuous: W1 upright↔ring {IBC_WELD_LEG['W1']}mm, W2 foot↔upright {IBC_WELD_LEG['W2']}mm, W3 BC-C cleat front plate↔upright front face {IBC_WELD_LEG['W3']}mm (top + bottom), W4 lashing ring {IBC_WELD_LEG['W4']}mm, W5 hanger L-cleat↔inside plate {IBC_WELD_LEG['W5']}mm, W7 rear-panel bracket {IBC_WELD_LEG['W7']}mm, W8 walkway-arm end-plate {IBC_WELD_LEG['W8']}mm, W9 front bottom rail {IBC_WELD_LEG['W9']}mm (map: Sheet 6).",
         f"2. Floor feet (×4): {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}×{FOOT_PLATE_T}mm plate welded to each leg base, flush with its tote-side face; each bolts ({FOOT_BOLT_N}× M12 in the corridor-side tab, FA2) to the corridor-only floor-anchor sub-plate (FA1 → cross-members; §3.6). Front feet shift +{fmt_mm(IBC_FRONT_FOOT_DX)} clear of the tray.",
-        f"3. Front retaining bars (×{N_BAR}, {IBC_FRONT_BAR_W}×{IBC_FRONT_BAR_D}×{IBC_FRONT_BAR_T} RHS, 2/tote face): each end drops into an {CLEAT_T}mm L-cleat and takes 1× horizontal M12×{IBC_BC_BOLT_L} through the upstand + the bar's {IBC_FRONT_BAR_W}mm web — corridor end BC-C (L welded to the upright, W3), wall end BC-W (L welded to the {HANGER_T}mm inside wall plate, W5).",
+        f"3. Front retaining bars (×{N_BAR}, {BAR_STOCK} RHS, 2/tote face, front face flush with the uprights' front face): each end drops into a {BC_PLATE} plate L-cleat and is held by {IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)} self-drillers through Ø{SCREW_CLR:g} holes in its front plate into the bar's front wall — corridor end BC-C (front plate laps the upright, welded W3), wall end BC-W (L welded to the {HANGER_T}mm inside wall plate, W5). Nothing passes through the bar or past the tote face.",
         f"4. Wall hangers (×{N_BAR}): the inside plate + a {WH_PLATE}×{ibc_frame_cutlist.EXT_PLATE_T}mm EXTERIOR backing plate clamp the container wall with 2× M12×{IBC_WH_BOLT_L} (WH, hex heads outside, {fmt_mm(BACK_BOLT_PITCH)} pitch); a steel crush sleeve on each bolt fills the corrugation hollow so the preload cannot collapse it.",
         f"5. Weld-on lashing rings (×{N_LASH_RINGS}, 2 per bar) on the lower front bar of each tier (Detail B); 2× 2\" ratchet straps over each stack, {STRAP_ASSY_WLL_KG:,} kg assembly WLL.",
         "6. Grind zinc back at every weld zone. Deburr all holes; break sharp edges. Finish after welding: Rust-Oleum Stops Rust primer + enamel (§3.8).",
-        f"7. Total frame weight: ~{int(ibc_frame_cutlist.frame_weight_kg() + 0.5)} kg — every frame member in the table above (section × length × {ibc_frame_cutlist.RHO_STEEL:,} kg/m³) + M12 hardware + 8% weld/primer + 4 friction mats; the walkway arm weldments are carried in the walkway weight.",
+        f"7. Total frame weight: ~{int(ibc_frame_cutlist.frame_weight_kg() + 0.5)} kg — every frame member in the table above (section × length × {ibc_frame_cutlist.RHO_STEEL:,} kg/m³) + M12 + BC self-driller hardware + 8% weld/primer + the {IBC_MAT_N_STRIPS} friction-mat strips; the walkway arm weldments are carried in the walkway weight.",
     ], 30, r2 - 400, spacing=24, fs=6.6, font=FONT, width=1300, wrap=200)
 
     title_block(ax, f"SHEET 7 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",

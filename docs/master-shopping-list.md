@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,189 | $5,076 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $8,584 | $9,971 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $8,538 | $9,903 |
 | 6. Electrical — power, circuits, wiring | $4,271 | $4,562 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,816 | $5,518 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,719 | $4,610 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$37,096** | **~$46,060** |
+| **TOTAL (base build + 50-print run)** | **~$37,050** | **~$45,992** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -54,11 +54,11 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-------|-----------|-----------|
 | pinhole-wall | along the pinhole wall, between the left + right walkways (EP, chem shelf, filter skid, optics) | 120 | $6,362–$7,027 |
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 122 | $11,914–$13,712 |
-| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 96 | $5,594–$6,369 |
+| right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 92 | $5,520–$6,284 |
 | far-walkway | the film-plane wall, up to the far walkway | 68 | $4,490–$5,377 |
-| center | the processing tray + spray bar, print tools + process consumables | 63 | $3,232–$3,967 |
+| center | the processing tray + spray bar, print tools + process consumables | 66 | $3,261–$3,986 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 46 | $6,241–$9,043 |
-| **Total** | | **515** | **$37,832–$45,495** |
+| **Total** | | **514** | **$37,787–$45,428** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -68,7 +68,6 @@ Where each part lives in the container — the pinhole wall between the left and
 |------|-----|----------|---------|-------|-----------|
 | [3M Scotch-Weld DP8010 structural acrylic adhesive (1.52 fl oz / 45 mL cartridge)](https://www.mcmaster.com/7467A36/) (7467A36) | 11 ea | McMaster-Carr | lightlock, panel, tray | left, center | $839 |
 | Anodize — front plate + ring (service) | 1 job | Pac-Nor Anodizing | front-board | pinhole-wall | $40–$80 |
-| Anti-seize compound for stainless threads, ~1 oz brush-top or tube | 1 ea | McMaster-Carr | ibc-frame | right | $8–$15 |
 | [Dielectric grease, marine-grade (terminal protection)](https://www.amazon.com/dp/B0D6R543V2) (B0D6R543V2) | 1 ea | Amazon | electrical | pinhole-wall | $9 |
 | Exterior wall-bolt sealant — one-part polyurethane, 10.1 fl oz cartridge (2 cartridges, shared) | 113 bolt | McMaster-Carr | film, ibc-frame, swing, walkway | left, right, far-walkway, whole-container | $20–$30 |
 | [Flat black aerosol, 12 oz — Rust-Oleum Stops Rust Protective Enamel 7776830 (light-trap weld touch-in)](https://www.homedepot.com/p/Rust-Oleum-Stops-Rust-12-oz-Protective-Enamel-Flat-Black-Spray-Paint-7776830/100670370) (7776830) | 2 can | Local fab | lightlock | left | $14 |
@@ -87,7 +86,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Thread seal tape (PTFE)](https://www.homedepot.com/p/202280392) (178523) | 1 5-pack | Local fab | water | right | $2 |
 | [Titebond II Premium wood glue, 16 oz](https://www.homedepot.com/p/Titebond-II-16-oz-Premium-Wood-Glue-5004/100144210) (5004) | 1 16 oz | Local fab | panel | left | $9 |
 | [West System G/flex 650-8 toughened epoxy (two 4 fl oz bottles)](https://www.aircraftspruce.com/catalog/cspages/gflex3.php) (650-8) | 1 ea | Aircraft Spruce | panel | left | $32–$36 |
-| **adhesives-finishes subtotal** | | | | | **$1,374–$1,529** |
+| **adhesives-finishes subtotal** | | | | | **$1,366–$1,514** |
 
 ### aluminum
 
@@ -284,20 +283,22 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M6×1.0 × 16 hex bolt, 316 SS — tray center-seam lap joint](https://www.mcmaster.com/93635A210/) (93635A210) | 12 ea | McMaster-Carr | tray | center | $16 |
 | [M6×1.0 × 20 hex bolt, 304 SS (A2-70)](https://www.mcmaster.com/91287A137/) (91287A137) | 20 ea | McMaster-Carr | electrical, spray | pinhole-wall, center | $18 |
 | [M8×1.25 × 25 hex bolt, Grade 8.8 zinc — shelf hinge cleat](https://www.mcmaster.com/91280A534/) (91280A534) | 4 ea | McMaster-Carr | shelf | pinhole-wall | $19 |
-| [M12×100 hex through-bolt, Grade 8.8 zinc](https://www.mcmaster.com/91280A770/) (91280A770) | 4 ea | McMaster-Carr | ibc-frame | right | $19 |
-| [M12×65 hex bolt, 18-8 SS (partial thread)](https://www.mcmaster.com/92800A481/) (92800A481) | 16 ea | McMaster-Carr | ibc-frame | right | $40 |
 | [M12×70 hex through-bolt, Grade 8.8 zinc, partial-thread](https://www.mcmaster.com/91280A732/) (91280A732) | 93 ea | McMaster-Carr | film, ibc-frame, walkway | right, far-walkway, whole-container | $176 |
 | [M12×75 hex through-bolt, Grade 8.8 zinc, fully threaded](https://www.mcmaster.com/91280A010/) (91280A010) | 8 ea | McMaster-Carr | film | far-walkway | $23 |
 | [M12×75 hex through-bolt, class 8.8 zinc, partially threaded (McMaster 91280A734, 10-pack) — WF3 combined corner plates](https://www.mcmaster.com/91280A734/) (91280A734) | 1 pack-10 | McMaster-Carr | walkway | whole-container | $18 |
+| M12×90 hex through-bolt, Grade 8.8 zinc, partially threaded (10-pack) | 1 pack-10 | McMaster-Carr | ibc-frame | right | $18–$24 |
 | [M6 flat washer, SS](https://www.mcmaster.com/91455a120/) (91455A120) | 8 ea | McMaster-Carr | electrical | pinhole-wall | $3 |
 | [M8 flat washer, SS](https://www.mcmaster.com/98689A673/) (98689A673) | 4 ea | McMaster-Carr | shelf | pinhole-wall | $2 |
 | [M12 flat washer, zinc](https://www.mcmaster.com/91166a290/) (91166A290) | 444 ea | McMaster-Carr | film, ibc-frame, walkway | right, far-walkway, whole-container | $49 |
 | [M12 split lock washer, zinc](https://www.mcmaster.com/91202A246/) (91202A246) | 145 ea | McMaster-Carr | film, ibc-frame, swing, walkway | left, right, far-walkway, whole-container | $24 |
-| [M12 flat washer, 18-8 SS — McMaster 93475A290 (BC-C + BC-W)](https://www.mcmaster.com/93475A290/) (93475A290) | 32 ea | McMaster-Carr | ibc-frame | right | $8–$16 |
 | [M4×0.7 hex nut, 304 SS](https://www.mcmaster.com/91828A231/) (91828A231) | 24 ea | McMaster-Carr | film | far-walkway | $7 |
 | [M6×1.0 flange nut, serrated SS](https://www.mcmaster.com/96194A101/) (96194A101) | 12 ea | McMaster-Carr | tray | center | $5 |
 | [M6×1.0 nylon-insert locknut, 18-8 SS, 10mm × 6mm](https://www.mcmaster.com/93625A250/) (93625A250) | 36 ea | McMaster-Carr | electrical, film, spray | pinhole-wall, far-walkway, center | $11 |
 | [M12 hex nut, plain](https://www.mcmaster.com/90591A181/) (90591A181) | 109 ea | McMaster-Carr | film, ibc-frame, walkway | right, far-walkway, whole-container | $38 |
+| M5×0.8 × 16 hex head, 18-8 SS (100-pack) — cheek → wing | 1 pack-100 | McMaster-Carr | spray | center | $15 |
+| [M5×0.8 × 55 hex head, 18-8 SS (McMaster 92314A657, 50-pack) — carriage cheek through-bolts](https://www.mcmaster.com/92314A657/) (92314A657) | 1 pack-50 | McMaster-Carr | spray | center | $16 |
+| [M5×0.8 nylon-insert locknut, 18-8 SS (McMaster 93625A200, 100-pack) — carriage cheeks](https://www.mcmaster.com/93625A200/) (93625A200) | 1 pack-100 | McMaster-Carr | spray | center | $9 |
+| [M5 flat washer, 18-8 SS, 5.3 × 10 × 1mm (McMaster 93475A240, 100-pack) — carriage cheeks](https://www.mcmaster.com/93475A240/) (93475A240) | 1 pack-100 | McMaster-Carr | spray | center | $4 |
 | [Fixed left box → door-frame stile bolt — M8×60 Class 8.8 hex head (McMaster 91280A550, 25-pack, 10 used — near + far box)](https://www.mcmaster.com/91280A550/) (91280A550) | 1 pack-25 | McMaster-Carr | door | left | $13 |
 | [M8×1.25 × 20 hex-drive flat head, black-oxide alloy steel (McMaster 91294A284, 50-pack) — F1 cap → stub](https://www.mcmaster.com/91294A284/) (91294A284) | 1 pack-50 | McMaster-Carr | lightlock | left | $14 |
 | [M8×1.25 × 8 cup-point set screw, alloy steel (McMaster 91390A139, 100-pack) — stile end-plug locks](https://www.mcmaster.com/91390A139/) (91390A139) | 1 pack-100 | McMaster-Carr | lightlock | left | $17 |
@@ -308,7 +309,6 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M10×1.5 × 35 hex-drive flat head, black-oxide alloy steel (McMaster 91294A334, 10-pack) — F4 stile → cap](https://www.mcmaster.com/91294A334/) (91294A334) | 1 pack-10 | McMaster-Carr | lightlock | left | $5 |
 | [M10×1.5 × 45 hex-drive flat head, ISO 10642 class 10.9 black-oxide (McMaster 91294A336, 10-pack) — F3 lower steel collar → mount plate](https://www.mcmaster.com/91294A336/) (91294A336) | 1 pack-10 | McMaster-Carr | lightlock | left | $12 |
 | [M10×1.5 × 50 hex-drive flat head, ISO 10642 class 10.9 black-oxide (McMaster 91294A337, 10-pack) — F2 upper Al ring → mount plate](https://www.mcmaster.com/91294A337/) (91294A337) | 1 pack-10 | McMaster-Carr | lightlock | left | $13 |
-| [M12×1.75 nylon-insert locknut, 18-8 SS (McMaster 93625A400, 10-pack ×2) (BC-C + BC-W)](https://www.mcmaster.com/93625A400/) (93625A400) | 2 pack-10 | McMaster-Carr | ibc-frame | right | $16 |
 | [M12×1.75 nylon-insert locknut, zinc steel — McMaster 94645A230 (CJ, pack of 10)](https://www.mcmaster.com/94645A230/) (94645A230) | 4 ea | McMaster-Carr | ibc-frame | right | $10 |
 | [#14 × 1in 410 SS self-drilling TEK screw (bonding cable → container body), 25-pack, 1 used](https://www.mcmaster.com/90822A620/) (90822A620) | 1 pack-25 | McMaster-Carr | electrical | pinhole-wall | $13 |
 | [32× 1/4in × 3/4in flat-head thread-cutting screws, 410 SS (side-board bracket → post, SP2) — 2× 25-pack](https://www.mcmaster.com/92485A705/) (92485A705) | 32 ea | McMaster-Carr | water | right | $18 |
@@ -353,9 +353,10 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M6×1 × 8 set screw, flat tip, 18-8 SS, 3mm hex — cross-slide end stops, 25-pack](https://www.mcmaster.com/92605A127/) (92605A127) | 1 pk | McMaster-Carr | film | far-walkway | $5 |
 | [Stainless hose clamp, 3/4in–1-3/4in (#20)](https://www.homedepot.com/p/202309386) (100592) | 16 ea | Local fab | water | right | $40 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 3 ft | McMaster-Carr | ibc-frame | right | $39 |
+| #12-14 × 3/4in hex-washer-head self-drilling screw, #3 point (100-pack) — front-bar cleats | 1 pack-100 | McMaster-Carr | ibc-frame | right | $8–$15 |
 | [Weld-on D-ring, 3/8in rod (McMaster 3028T31)](https://www.mcmaster.com/3028t31/) (3028T31) | 8 ea | McMaster-Carr | ibc-frame | right | $40 |
 | [Self-drilling screw, #14×3½″ 410 SS (sub-plate → cross-members)](https://www.mcmaster.com/90822A536/) (90822A536) | 12 ea | McMaster-Carr | ibc-frame | right | $19 |
-| [M12×30 hex bolt, Gr.8.8 zinc (foot → sub-plate tapped boss)](https://www.mcmaster.com/91280A716/) (91280A716) | 8 ea | McMaster-Carr | ibc-frame | right | $12 |
+| [M12×30 hex bolt, Gr.8.8 zinc (foot → sub-plate tapped hole)](https://www.mcmaster.com/91280A716/) (91280A716) | 8 ea | McMaster-Carr | ibc-frame | right | $12 |
 | [2" (50mm) ratchet strap, 3,333 lb WLL](https://www.homedepot.com/p/331257450) (82827) | 4 ea | Local fab | ibc-frame | right | $68 |
 | [Bearing retaining rings + upper end-retainer plate](https://www.mcmaster.com/90154A895/) (90154A895) | 1 lot | McMaster-Carr | lightlock | left | $19 |
 | Drum transport lock — steel lock pin + receiver (DESIGN PENDING, estimate) | 1 lot | McMaster-Carr | lightlock | left | $25–$60 |
@@ -416,20 +417,19 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Clamp-style shaft collar, 25mm/1" bore, SS](https://www.ruland.com/cl-16-st.html) (CL-16-ST) | 1 ea | Ruland | spray | center | $28–$33 |
 | [M10×1.5 jam nut, SS — McMaster 90710A125 (pack of 25)](https://www.mcmaster.com/90710A125/) (90710A125) | 1 pack of 25 | McMaster-Carr | spray | center | $9 |
 | [10mm × 60mm 304 SS axle pin (4-pack)](https://www.amazon.com/uxcell-Single-Hole-Clevis-Pins/dp/B0816MQ5T6) (B0816MQ5T6) | 1 pack | Amazon | spray | center | $5 |
-| M5 18-8 SS hex bolts + nylocs + washers — carriage cheeks | 1 set | McMaster-Carr | spray | center | $15–$25 |
 | [Cotter pins, zinc-plated steel, 1/8 × 3/4in — McMaster 98338A175 (pack of 100)](https://www.mcmaster.com/98338A175/) (98338A175) | 1 100-pack | McMaster-Carr | spray | center | $5 |
 | UV-black nylon cable ties, 11in (280mm), 50 lb — spray manifold to beam | 1 100-pack | Local fab | spray | center | $6–$10 |
 | [Figure-8 end clamps, 3/4in poly](https://www.dripdepot.com/figure-8-tubing-end-clamp-size-three-quarter-inch) (1533) | 1 10-pack | DripDepot | spray | center | $4 |
-| Axle saddle clamps ×8 (304 SS 1/8 × 1/2in flat-bar stock) | 1 2 ft bar | McMaster-Carr | spray | center | $10 |
+| [Axle saddle clamps ×8 (304 SS 1/8 × 1/2in flat-bar stock, McMaster 8992K113, 2 ft)](https://www.mcmaster.com/8992K113/) (8992K113) | 1 2 ft bar | McMaster-Carr | spray | center | $8 |
 | [#10 × 1in 18-8 SS self-drilling screws (25-pack)](https://www.mcmaster.com/90415A129/) (90415A129) | 1 25-pack | McMaster-Carr | spray | center | $6 |
 | [Nylon zip ties, 8in (200mm)](https://www.harborfreight.com/8-inch-black-cable-ties-pack-of-100-34635.html) (34635) | 1 100-pack | Harbor Freight | spray | center | $3 |
 | [1/4"-20 pronged tee-nut (ply-mount interfaces)](https://www.homedepot.com/p/Everbilt-1-4-in-20-Zinc-Plated-Tee-Nut-4-Pack-825001/317478995) (825001) | 16 4-pack | Local fab | water | right | $25 |
 | Half-lap hold-down screws (M5×25 flat-head, 18-8 SS) | 1 pk | McMaster-Carr | ibc-frame | right | $6–$10 |
 | [Self-drilling screw, #14×3½″ 410 SS (sub-plate → sill/cross-members)](https://www.mcmaster.com/90822A536/) (90822A536) | 20 ea | McMaster-Carr | walkway | left | $32 |
 | [Grating clips](https://www.usplastic.com/catalog/item.aspx?sku=49307) (49307) | 36 ea | US Plastic Corp | walkway | whole-container | $406 |
-| [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped boss)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | left | $30 |
+| [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped hole)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | left | $30 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 9 ft | McMaster-Carr | walkway | whole-container | $116 |
-| **fasteners-hardware subtotal** | | | | | **$4,251–$4,466** |
+| **fasteners-hardware subtotal** | | | | | **$4,224–$4,433** |
 
 ### optics
 
@@ -539,6 +539,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | 12mm steel plate, 150 × 100 cut | 4 ea | Steel service center | ibc-frame | right | $20–$40 |
 | 1×1×1/8in A36 steel angle, 10 ft — housing rivet ring (4 rolled segments) | 1 10ft | Steel service center | lightlock | left | $53 |
 | 2 × 1-1/2 × 0.120in mild-steel RHS, 36in — bottom axle beam (one 860mm cut) | 1 ea | Steel service center | swing | left | $82 |
+| 2 × ¾ × 0.120in steel RHS, A500 (bulk 20–24 ft sticks) — front retaining bars | 2 ea | Steel service center | ibc-frame | right | $60–$90 |
 | 2.000 × 1.000 × 0.120in mild-steel welded RHS — 180in STICK 2 (door-frame stile + leaf top rail) | 1 ea | Steel service center | door | left | $212 |
 | 2.000 × 1.000 × 0.120in mild-steel welded RHS — 288in STICK 1 (door-frame top + threshold + stile) | 1 ea | Steel service center | door | left | $294 |
 | 2.000 × 2.000 × 0.120in mild-steel SHS — 120in STICK 5 (drum-cage + leaf-frame shorts) | 1 ea | Steel service center | panel | left | $176 |
@@ -558,7 +559,6 @@ Where each part lives in the container — the pinhole wall between the left and
 | [304/304L stainless angle 2 × 2 × ¼in, 1 ft — left-rail lift-out L brackets (2 × 73mm)](https://www.mcmaster.com/8993K69/) (8993K69) | 1 1 ft stick | McMaster-Carr | film | far-walkway | $36 |
 | [360 brass flat bar ½ × ¼in, 2 ft — cross-slide gibs (4 × 60mm)](https://www.mcmaster.com/8954K411/) (8954K411) | 1 2 ft bar | McMaster-Carr | film | far-walkway | $19 |
 | 4-1/2in OD × 1/2in wall DOM steel tube, 76in — moving pivot hub (Ø112 finished) | 1 ea | Steel service center | swing | left | $250–$420 |
-| 50×20×3 steel RHS, A500 (bulk 20–24 ft sticks) — front retaining bars | 2 ea | Steel service center | ibc-frame | right | $60–$90 |
 | A36 hot-rolled steel sheet, 8 ga (0.164in ≈ 4.2mm), 24 × 96in — fixed left + far boxes, strike doublers (+ bridge-tab / stand-off offcuts) | 1 ea | Steel service center | door | left | $120–$220 |
 | A36 steel plate, 1 × 6 × 6in — pivot thrust collar blank (Ø150 × 25) | 1 ea | McMaster-Carr | swing | left | $20–$40 |
 | A36 steel plate, 1-1/2 × 10 × 10in — lower bearing collar blank (Ø240) | 1 ea | Steel service center | lightlock | left | $70–$120 |
@@ -578,9 +578,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | Floor-anchor sub-plate (strongback) — steel 619×270×8mm A36, 8× M12 tapped | 1 ea | Steel service center | ibc-frame | right | $25–$50 |
 | Floor-anchor sub-plate (strongback) — steel ~2,170×280×8mm A36 | 1 ea | Steel service center | walkway | left | $90–$180 |
 | Floor-leg cantilever bracket (left walkway, ×5) | 5 ea | Metals Depot | walkway | left | $65–$105 |
-| Front-bar L-cleat angle 8mm A36 (bar seat, BC-C/BC-W) | 16 ea | Steel service center | ibc-frame | right | $12–$40 |
+| Front-bar L-cleat, 5/16in A36 plate (bar seat + front plate, BC-C/BC-W) | 16 ea | Steel service center | ibc-frame | right | $12–$40 |
 | Hinge wall cleat, 6mm steel | 1 lot | Local fab | shelf | pinhole-wall | $10 |
-| L-cleat nut backing plate 40×50×8mm | 16 ea | Steel service center | ibc-frame | right | $10–$19 |
 | [Low-carbon steel bar 3/4 × 7 × 6in (McMaster 9143K797) — pivot floor + roof mount plates, ×2](https://www.mcmaster.com/9143K797/) (9143K797) | 2 ea | McMaster-Carr | swing | left | $109 |
 | Narrowed front bottom rail — A36 bar 20×35mm, 168mm | 1 ea | Steel service center | ibc-frame | right | $5–$10 |
 | Pivot floor/roof mount plates + 3 hinge brackets — cut, drill, weld | 1 lot | Local fab | swing | left | $70–$120 |
@@ -600,7 +599,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Wall-hanger inside plate — 4mm steel, 60×205mm (the wall-end L-cleat welds to it, W5) | 8 ea | Local fab | ibc-frame | right | $60–$100 |
 | Wall-seat saddle 10mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $68 |
 | Wall-seat saddle 8mm A36 plate (ICP-11) | 1 sheet | Steel service center | film | far-walkway | $160 |
-| **steel-structural subtotal** | | | | | **$7,190–$9,128** |
+| **steel-structural subtotal** | | | | | **$7,181–$9,109** |
 
 ### substrate-fabric
 
@@ -687,8 +686,8 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 92 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $6,127–$9,044 |
-| McMaster-Carr | 232 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $7,484–$7,708 |
-| Steel service center | 43 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $6,517–$7,629 |
+| McMaster-Carr | 232 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $7,449–$7,661 |
+| Steel service center | 42 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $6,508–$7,610 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 16 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,624 |
 | Amazon | 39 | adhesives-finishes, aluminum, electrical-distribution, fabric-textile, fasteners-hardware, tools-safety, water-equipment | $2,081–$2,096 |

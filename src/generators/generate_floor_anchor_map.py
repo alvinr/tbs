@@ -191,17 +191,18 @@ def sheet(fig):
     ax.add_patch(Rectangle((mx-45, base_y), 90, 4, fill=False, edgecolor=C_OUT, lw=1.2))
     ax.add_patch(Rectangle((mx-45, base_y-50), 6, 50, facecolor=C_STEEL, edgecolor=C_OUT, lw=1.0))        # web down
     # plywood deck + sub-plate on top
-    ax.add_patch(Rectangle((10, base_y+4), 290, 28, facecolor=C_PLY, edgecolor=C_OUT, lw=1.0, zorder=2))  # 28mm ply
-    plate_y = base_y + 32
-    hatch_rect(ax, 10, plate_y, 290, 8, color=C_PLATE)
-    ax.add_patch(Rectangle((10, plate_y), 290, 8, fill=False, edgecolor=C_OUT, lw=1.4, zorder=3))
+    PLY, PT = k.CONTAINER_FLOOR_PLY_T, k.FLOOR_PLATE_T
+    ax.add_patch(Rectangle((10, base_y+4), 290, PLY, facecolor=C_PLY, edgecolor=C_OUT, lw=1.0, zorder=2))
+    plate_y = base_y + 4 + PLY
+    hatch_rect(ax, 10, plate_y, 290, PT, color=C_PLATE)
+    ax.add_patch(Rectangle((10, plate_y), 290, PT, fill=False, edgecolor=C_OUT, lw=1.4, zorder=3))
 
     # layer callouts — leaders to a right-hand column, each tip on its layer's edge
     LX = 330
     leader(ax, mx+25, base_y+2, LX * 0.5, base_y-50, "STEEL CROSS-MEMBER\n~4mm C-section, ~45mm flange",
            fs=6, color=C_DIM, font=FONT)
-    leader(ax, 300, base_y+18, LX, base_y+26, "28mm PLY", fs=6, color="#6B5A33", font=FONT)
-    leader(ax, 300, plate_y+4, LX, plate_y+18, "SUB-PLATE ~8mm STEEL", fs=6.5, color=C_OUT, font=FONT)
+    leader(ax, 300, base_y+18, LX, base_y+26, f"{fmt_mm(PLY)} PLY", fs=6, color="#6B5A33", font=FONT)
+    leader(ax, 300, plate_y+4, LX, plate_y+18, f"SUB-PLATE ~{fmt_mm(PT)} STEEL", fs=6.5, color=C_OUT, font=FONT)
 
     # ── FA1 winged TEK — drawn as a screw WITH its diameter (house convention) ──
     tek_x, dia = mx, 6.3                                    # #14 ~Ø6.3mm, drawn to scale
@@ -219,16 +220,21 @@ def sheet(fig):
            "FA1 / WF4a  winged #14×3½in TEK (90822A536)\n(self-taps the member; wings ream the ply)",
            fs=6, color=C_BOLT, font=FONT, ha="center")
 
-    # ── FA2 foot → sub-plate tapped boss ───────────────────────────────────────
-    foot_x = 248
-    ax.add_patch(Rectangle((foot_x-40, plate_y+8), 80, 12, facecolor=C_STEEL, edgecolor=C_OUT, lw=1.2, zorder=4))  # foot
-    leader(ax, foot_x+40, plate_y+14, LX, plate_y+40, "FOOT", fs=6, color=C_DIM, font=FONT)
-    ax.add_patch(Rectangle((foot_x-9, plate_y-13), 18, 13, facecolor=C_PLATE, edgecolor=C_OUT, lw=1.0, zorder=4))  # tapped boss
-    ax.add_patch(Rectangle((foot_x-3.5, plate_y-9), 7, 29, fc="#6E6E78", ec=C_OUT, lw=1.0, zorder=5))             # M12 shank (shows diameter)
-    ax.add_patch(Rectangle((foot_x-8, plate_y+20), 16, 4, fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=6))                # hex head
-    leader(ax, foot_x, plate_y-11, foot_x+28, base_y-28,
-           "FA2 / WF4b  M12×30 into a TAPPED BOSS\n(drive from above, no underside access)",
+    # ── FA2 / WF4b foot → the sub-plate's own TAPPED hole; the M12×30 runs on into a relief drilled in the ply ──
+    foot_x, FT, BL = 248, k.IBC_FOOT_PLATE_T, k.FLOOR_BOLT_L
+    RD, RH = k.FLOOR_RELIEF_D, k.FLOOR_RELIEF_DEPTH
+    foot_top = plate_y + PT + FT
+    ax.add_patch(Rectangle((foot_x-40, plate_y+PT), 80, FT, facecolor=C_STEEL, edgecolor=C_OUT, lw=1.2, zorder=4))  # foot
+    leader(ax, foot_x+40, plate_y+PT+FT/2, LX, plate_y+40, "FOOT", fs=6, color=C_DIM, font=FONT)
+    ax.add_patch(Rectangle((foot_x-RD/2, plate_y-RH), RD, RH, facecolor="white", edgecolor=C_OUT, lw=0.9, zorder=4))  # relief in the ply
+    ax.add_patch(Rectangle((foot_x-k.IBC_FOOT_BOLT_D/2, foot_top-BL), k.IBC_FOOT_BOLT_D, BL, fc="#6E6E78", ec=C_OUT, lw=1.0, zorder=5))  # M12×30 shank
+    ax.add_patch(Rectangle((foot_x-8, foot_top), 16, 4, fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=6))                # hex head
+    leader(ax, foot_x-k.IBC_FOOT_BOLT_D/2, plate_y+PT/2, foot_x+10, base_y-28,
+           f"FA2 / WF4b  M12×{BL} into the plate's TAPPED hole\n(drive from above, no underside access)",
            fs=6, color=C_OUT, font=FONT, ha="center")
+    leader(ax, foot_x+RD/2, plate_y-RH/2, LX-12, base_y-6,
+           f"{fmt_dia(RD)} × {fmt_mm(RH)} RELIEF drilled\nin the ply under each\ntapped hole BEFORE the\nplate is laid",
+           fs=6, color=C_OUT, font=FONT, ha="left")
 
     ax.text(155, 140, "SECTION — anchor stack (thickness exaggerated for clarity)",
             ha="center", fontsize=7.5, fontweight="bold", color=C_OUT, **FONT)

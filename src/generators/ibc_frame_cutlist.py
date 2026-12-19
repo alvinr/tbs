@@ -30,12 +30,13 @@ import generate_corridor_water_panel as cp   # noqa: E402  (frame geometry: FRON
 import generate_sketchup_model as ov          # noqa: E402  (IBC_FOOT_*/IBC_FRONT_*/FLOOR_PLATE_T/RWK_X_*/C_WID)
 import tbs_constants as k                      # noqa: E402
 try:
-    from tbs_drawing import fmt_num, fmt_dia, fmt_in, fmt_shape    # noqa: E402
+    from tbs_drawing import fmt_num, fmt_dia, fmt_in, fmt_shape, fmt_tube    # noqa: E402
 except ImportError:                            # dependency-free weight-gate path: only the masses are read there
     def fmt_num(v): return f"{v:g}"
     def fmt_dia(v): return f"Ø{v:g}"
     def fmt_in(mm): return f"{mm / 25.4:g}in"
     def fmt_shape(*d): return " × ".join(f"{v:g}" for v in d) + "mm"
+    def fmt_tube(*d): return " × ".join(f"{v:g}" for v in d) + "mm"
 
 _ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 REPORT = os.path.join(_ROOT, "docs", "ibc-stacking-report.md")
@@ -51,15 +52,15 @@ EXT_PLATE_T = 8          # exterior backing plate thickness
 WH_BOLT_BELOW = 61       # lower WH bolt below the bar seat
 WH_BOLT_ABOVE = 58       # upper WH bolt above the bar top
 WH_EDGE = 18             # WH hole centre from each plate end
-CLEAT_T = 8              # bar-end L-cleat plate thickness
-CLEAT_LEN_C = 90         # corridor-end (BC-C) L-cleat length along the bar
+CLEAT_T = k.IBC_BC_CLEAT_T          # bar-end L-cleat plate thickness (5/16in)
+CLEAT_LEN_C = k.IBC_BC_CLEAT_LEN    # corridor-end (BC-C) L-cleat length along the bar
+CLEAT_FP_LEN_C = CLEAT_LEN_C + ov.IBC_FRAME_RHS   # its front plate: the L length + the upright's front face (W3 laps there)
 WH_SEAT_END = 70         # wall-end L-cleat's corridor end, from the wall face
-WH_BOLT_YD = 28          # BC-W bolt, from the wall face
 CLEAT_LEN_W = WH_SEAT_END - HANGER_T   # wall-end (BC-W) L-cleat length: from the inside plate's face (welded W5)
-CLEAT_BOLT_C = 45        # BC-C bolt from the upright end of the L
-CLEAT_BOLT_W = WH_BOLT_YD - HANGER_T   # BC-W bolt from the plate (welded) end of the L
-SPREADER = (50, 40)      # L-cleat nut backing plate (Yd × Z), CLEAT_T thick
-SPREADER_Z0 = 5          # spreader bottom above the bar seat
+# BC self-drillers: IBC_BC_SCREW_N side by side, IBC_BC_SCREW_PITCH apart, centered on each L's length along the bar
+SCREW_YD_C = tuple(CLEAT_LEN_C / 2 + s * k.IBC_BC_SCREW_PITCH / 2 for s in (-1, 1))   # from the upright end of the L
+SCREW_YD_W = tuple(CLEAT_LEN_W / 2 + s * k.IBC_BC_SCREW_PITCH / 2 for s in (-1, 1))   # from the plate (welded) end of the L
+SCREW_CLR = 5.95         # #12 free-fit clearance drill (15/64in) in the front plate; the screw drills + threads the bar wall
 SUBPLATE_TAIL = 30       # sub-plate run past the back feet' +X edge
 REAR_BRK_H = 60          # rear-panel bracket height (angle length)
 SIDE_BRK_H = 50          # side-panel L-bracket height (angle length)
@@ -89,7 +90,7 @@ def geometry():
         "sub_x0": sub_x0,
         "feet_x0": feet_x0,
         "wh_plate_h": k.IBC_FRONT_BAR_W + WH_BOLT_BELOW + WH_BOLT_ABOVE + 2 * WH_EDGE,   # bolts straddle the 50mm bar
-        "cleat_legs": (bar_d + CLEAT_T, k.IBC_FRONT_BAR_W + CLEAT_T),   # horizontal leg (incl. upstand) × upstand height (covers the bar front)
+        "cleat_legs": (bar_d + CLEAT_T, k.IBC_FRONT_BAR_W + CLEAT_T),   # horizontal leg (incl. front plate) × front-plate height (covers the bar front)
         "foot_bolts": [(round(x0 + fp / 2 + sx * k.IBC_FOOT_BOLT_PCD / 2 - sub_x0, 1), round(yb, 1))
                        for x0 in feet_x0 for sx in (-1, 1)
                        for yb in (fd - k.IBC_FOOT_BOLT_EDGE, (cp.YD_FAR - cp.YD_NEAR) - fd + k.IBC_FOOT_BOLT_EDGE)],   # sub-plate-local FA2 holes
@@ -132,16 +133,17 @@ def members():
     aL, aT = g["angle"]
     rw, rt = RIBBON_BAR
     frw, frh = g["front_rail"]
-    sw, sh = SPREADER
     bw, bt = k.IBC_FRONT_BAR_W, k.IBC_FRONT_BAR_T
     A_SHS = S ** 2 - (S - 2 * k.IBC_FRAME_T) ** 2
     A_BAR = bw * bar_d - (bw - 2 * bt) * (bar_d - 2 * bt)
     A_L = lh * CLEAT_T + (lv - CLEAT_T) * CLEAT_T
+    A_LEG, A_FP = bar_d * CLEAT_T, lv * CLEAT_T                      # BC-C: leg under the bar + the longer front plate
     A_ANG = (2 * aL - aT) * aT
     RHS = f"{fmt_num(S)}×{fmt_num(S)}×3 SHS (2×2×0.120in)"
-    BAR = f"{k.IBC_FRONT_BAR_W}×{bar_d}×{k.IBC_FRONT_BAR_T} RHS"
+    BAR = f"{fmt_tube(k.IBC_FRONT_BAR_W, bar_d, k.IBC_FRONT_BAR_T)} RHS"
     ANG = f"1×1×3/16 angle ({fmt_num(aL)}×{fmt_num(aL)}×{fmt_num(aT)})"
-    LSEC = f"{CLEAT_T} mm plate L ({fmt_num(lh)}×{fmt_num(lv)})"
+    LSEC = f"{fmt_in(CLEAT_T)} ({fmt_num(CLEAT_T)} mm) plate L ({fmt_num(lh)}×{fmt_num(lv)})"
+    SCR = f"{k.IBC_BC_SCREW_N}× Ø{SCREW_CLR:g} (15/64in drill) for #12-14 × ¾in self-drillers"
     A500, A36 = "A500 Gr.B", "A36"
     n_up = 4
     return [
@@ -173,18 +175,18 @@ def members():
         Member("Wall-hanger inside plate", f"{HANGER_T} mm plate", A36, f"{WH_PLATE_W}×{fmt_num(whh)}×{HANGER_T} mm", g["n_bars"],
                "inside the side wall; the wall-end L-cleat is welded to it (W5) (Plate 3)",
                (("Wall Hanger Plate", (WH_PLATE_W, HANGER_T, whh), g["n_bars"]),), _kg(WH_PLATE_W * whh, HANGER_T)),
-        Member("Bar-end L-cleat — corridor (BC-C)", LSEC, A36, f"{CLEAT_LEN_C} mm long", g["n_bars"],
-               f"bar drops into the L; 1× Ø{HOLE_CLR} at {CLEAT_BOLT_C} mm; upstand welded to the upright (W3) (Plate 4)",
+        Member("Bar-end L-cleat — corridor (BC-C)", LSEC, A36,
+               f"leg {CLEAT_LEN_C} mm, front plate {fmt_num(CLEAT_FP_LEN_C)} mm", g["n_bars"],
+               f"bar drops into the L; the front plate runs on across the upright's front face, fillet-welded top + bottom "
+               f"(W3); {SCR} at {' / '.join(fmt_num(v) for v in SCREW_YD_C)} mm from the upright end (Plate 4)",
                (("Bar cleat leg (BC-C)", (bar_d, CLEAT_LEN_C, CLEAT_T), g["n_bars"]),
-                ("Bar cleat upstand (BC-C/W3)", (CLEAT_T, CLEAT_LEN_C, lv), g["n_bars"])), _kg(A_L, CLEAT_LEN_C)),
+                ("Bar cleat front plate (BC-C/W3)", (CLEAT_T, CLEAT_FP_LEN_C, lv), g["n_bars"])),
+               _kg(A_LEG, CLEAT_LEN_C) + _kg(A_FP, CLEAT_FP_LEN_C)),
         Member("Bar-end L-cleat — wall (BC-W)", LSEC, A36, f"{CLEAT_LEN_W} mm long", g["n_bars"],
-               f"starts at the inside plate's face; bar drops into the L; 1× Ø{HOLE_CLR} at {CLEAT_BOLT_W} mm from the plate end; welded to the inside plate (W5) (Plate 7)",
+               f"starts at the inside plate's face; bar drops into the L; {SCR} at "
+               f"{' / '.join(fmt_num(v) for v in SCREW_YD_W)} mm from the plate end; welded to the inside plate (W5) (Plate 7)",
                (("Wall Hanger L-leg (BC-W)", (bar_d, CLEAT_LEN_W, CLEAT_T), g["n_bars"]),
-                ("Wall Hanger L-upstand (BC-W/W)", (CLEAT_T, CLEAT_LEN_W, lv), g["n_bars"])), _kg(A_L, CLEAT_LEN_W)),
-        Member("L-cleat nut backing plate", f"{CLEAT_T} mm plate", A36, f"{sw}×{sh}×{CLEAT_T} mm", 2 * g["n_bars"],
-               f"1 per L-cleat (BC-C + BC-W) on the bar's far web, 1× Ø{HOLE_CLR} (Plate 10)",
-               (("Bar cleat backing plate (BC-C)", (CLEAT_T, sw, sh), g["n_bars"]),
-                ("Wall Hanger backing plate (BC-W)", (CLEAT_T, sw, sh), g["n_bars"])), _kg(sw * sh, CLEAT_T)),
+                ("Wall Hanger L-front plate (BC-W/W)", (CLEAT_T, CLEAT_LEN_W, lv), g["n_bars"])), _kg(A_L, CLEAT_LEN_W)),
         Member("Rear-panel bracket (RP)", ANG, A36, f"{REAR_BRK_H} mm long", g["n_rear_brk"],
                "leg welded to the back upright (RP2 / W7), upstand drilled Ø5.5 for the RP1 screw (Plate 5)",
                (("Rear-panel bracket (1×1×3/16 angle)", (aL, aL, REAR_BRK_H), g["n_rear_brk"]),), _kg(A_ANG, REAR_BRK_H)),
@@ -218,8 +220,13 @@ def members():
 
 
 M12_KG = 0.10            # one M12 bolt + nut + washers
-N_MATS, MAT_KG = 4, 3.0  # rubber friction mats under the tote interfaces
+BC_SCREW_KG = 0.01       # one #12-14 × ¾in self-drilling screw
 WELD_ALLOW = 1.08        # weld metal + primer on the steel
+
+
+def mat_kg():
+    """Rubber friction mats: every runner strip at every tote interface (section × length × IBC_MAT_RHO)."""
+    return k.IBC_MAT_N_STRIPS * k.IBC_MAT_STRIP_L * k.IBC_MAT_STRIP_W * k.IBC_MAT_T * 1e-9 * k.IBC_MAT_RHO
 
 
 def frame_steel_kg():
@@ -229,11 +236,13 @@ def frame_steel_kg():
 
 
 def frame_weight_kg():
-    """IBC restraint-frame weight: the cut-list steel + its M12 hardware (FA2 foot, WH wall, BC-C + BC-W bar bolts),
-    plus the weld/primer allowance, plus the friction mats. The weight analysis and frame Sheet 7 both read this."""
+    """IBC restraint-frame weight: the cut-list steel + its hardware (FA2 foot + WH wall M12s, BC-C + BC-W bar
+    self-drillers), plus the weld/primer allowance, plus the friction mats. The weight analysis and frame Sheet 7 both
+    read this."""
     g = geometry()
-    n_m12 = len(g["foot_bolts"]) + 2 * g["n_bars"] + 2 * g["n_bars"]
-    return (frame_steel_kg() + n_m12 * M12_KG) * WELD_ALLOW + N_MATS * MAT_KG
+    n_m12 = len(g["foot_bolts"]) + 2 * g["n_bars"]
+    n_scr = 2 * g["n_bars"] * k.IBC_BC_SCREW_N
+    return (frame_steel_kg() + n_m12 * M12_KG + n_scr * BC_SCREW_KG) * WELD_ALLOW + mat_kg()
 
 
 def cut_list():
@@ -249,7 +258,7 @@ def stock_summary():
     Lang = g["n_rear_brk"] * REAR_BRK_H + g["n_side_brk"] * SIDE_BRK_H
     return [
         (f"{fmt_num(g['S'])}×{fmt_num(g['S'])}×3 SHS (uprights + rings)", L50, 24),
-        (f"{k.IBC_FRONT_BAR_W}×{g['bar_d']}×{k.IBC_FRONT_BAR_T} RHS (front bars)", Lbar, 24),
+        (f"{fmt_tube(k.IBC_FRONT_BAR_W, g['bar_d'], k.IBC_FRONT_BAR_T)} RHS (front bars)", Lbar, 24),
         ("1×1×3/16 angle (rear-panel + side-panel brackets; bracket-angle-stock)", Lang, 5),
         (f"{RIBBON_BAR[0]}×{RIBBON_BAR[1]} flat bar (ribbon cross-beams)", g["n_ribbon"] * g["ribbon_L"], 3),
         (f"{fmt_shape(k.RWK_ARM_W, k.RWK_AH)} solid bar (walkway cantilever arms)", g["n_arms"] * g["arm_L"], 3),

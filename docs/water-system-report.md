@@ -279,7 +279,7 @@ each pump runs for the full volume ([Daily Consumption Report](daily-consumption
 assist would need the drain ports and their routing changed substantially, so it is not used. CV-1 stops backflow out of X1. Each port takes a tethered camlock dust
 cap whenever no hose is connected.
 
-Every tote fills through its top cap. The stacked totes leave only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm of headroom
+Every tote fills through its top cap. The stacked totes leave only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->29.9<!-- END fact:ibc_ceiling_clearance_mm -->mm of headroom
 above the top-tier caps, so the cap fittings are low-profile and each line turns horizontal right above its port.
 
 ---

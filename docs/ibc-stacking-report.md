@@ -51,7 +51,7 @@ The body of the report covers what the stacking system is and why; the shop draw
 | Bottom outlet | Ordered as a 2" NPS male threaded outlet with no factory valve, bottom center of the 1,000mm face (the walkway face here). Every tote draws by dip tube through its top cap (the top-tier outlets also sit inside the film plane's travel envelope), so all four outlets are capped; IBC-3's and IBC-4's double as maintenance clean-outs ([Plumbing Report §3.1](plumbing-report.md)). Factory valve options for reference: S60×6 coarse on the Schütz, 2" NPS male on ULINE H-3886, and Schütz DN80 butterfly, DN150 screw-on butterfly and DN50 ball valves ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)). Outlet height above the base (`IBC_VALVE_Z`) is confirmed by Schütz |
 | Top fill cap | DN150 / 6" opening; fitted with a two-port cap (two 2" NPT ports). IBC-4: one port for the inflow, one plugged. IBC-1, IBC-2, IBC-3: one port for the fill (IBC-3: the DV-01 recycle), one for the dip-tube draw. Every tote breathes through a 2" NPS pressure/vacuum vent in the bottle top beside the cap ([Plumbing Report §3.1](plumbing-report.md)) |
 | Stacking rating | 2-high in transport for contents up to density 1.5; 4-high static ([Schütz datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)) |
-| Fill | **through the top cap**; top tier: the cage top sits <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm under the ceiling; bottom tier: the design takes 50mm from the cap top to the upper tote's pallet underside (the gap IBC double-stack kits require on steel pallets, e.g. [Willsgarden](https://willsgarden.com/ibc-tote-double-stack-kit-standard-flow)). Both to be confirmed on a supplied tote |
+| Fill | **through the top cap**; top tier: the cage top sits <!-- BEGIN fact:ibc_ceiling_clearance_mm -->29.9<!-- END fact:ibc_ceiling_clearance_mm -->mm under the ceiling; bottom tier: the design takes 50mm from the cap top to the upper tote's pallet underside (the gap IBC double-stack kits require on steel pallets, e.g. [Willsgarden](https://willsgarden.com/ibc-tote-double-stack-kit-standard-flow)). Both to be confirmed on a supplied tote |
 | Tare weight | 65 kg per tote, design value. Published: 56 kg (steel pallet) / 59 kg (plastic pallet) for the Schütz MX 1000 ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)), 128 lb / 58 kg for ULINE H-3886 |
 | Full weight (at the <!-- BEGIN fact:ibc_capacity_l -->1,000<!-- END fact:ibc_capacity_l --> L design ceiling) | ~1,065 kg per tote |
 | Total tare (4 totes) | ~260 kg; water load see [weight-distribution report](weight-distribution-report.md) |
@@ -74,8 +74,8 @@ The body of the report covers what the stacking system is and why; the shop draw
 | Column X range | 4,693–5,893mm (flush to the sealed end wall) |
 | Plumbing corridor | Yd=1,046–1,316mm (<!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm gap between columns) |
 | Single IBC height | 1,160mm |
-| Stacked height (2 totes, direct-stack cage-on-cage) | <!-- BEGIN fact:ibc_stack_height_mm -->2,320<!-- END fact:ibc_stack_height_mm -->mm (2 × 1,160mm — no deck/mat between tiers) |
-| Ceiling clearance | <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm (<!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm --> − <!-- BEGIN fact:ibc_stack_height_mm -->2,320<!-- END fact:ibc_stack_height_mm -->mm) — tight but transport-validated (see [weight report](weight-distribution-report.md)) |
+| Stacked height (2 totes, direct-stack cage-on-cage) | <!-- BEGIN fact:ibc_stack_height_mm -->2,358<!-- END fact:ibc_stack_height_mm -->mm (2 × 1,160mm — no deck/mat between tiers) |
+| Ceiling clearance | <!-- BEGIN fact:ibc_ceiling_clearance_mm -->29.9<!-- END fact:ibc_ceiling_clearance_mm -->mm (<!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm --> − <!-- BEGIN fact:ibc_stack_height_mm -->2,358<!-- END fact:ibc_stack_height_mm -->mm) — tight but transport-validated (see [weight report](weight-distribution-report.md)) |
 
 ---
 
@@ -84,7 +84,7 @@ The body of the report covers what the stacking system is and why; the shop draw
 ### 3.1 General Arrangement
 
 The 1,000L caged totes **direct-stack cage-on-cage** — the upper tote's pallet base
-bears directly on the lower tote's cage top, leaving only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->68<!-- END fact:ibc_ceiling_clearance_mm -->mm of ceiling headroom.
+bears directly on the lower tote's cage top, leaving only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->29.9<!-- END fact:ibc_ceiling_clearance_mm -->mm of ceiling headroom.
 There is no room for (and no need for) a load-bearing platform deck between tiers, so
 the frame is **restraint-only**: it carries no vertical service load, it only keeps the
 totes from moving during transport.
@@ -123,7 +123,7 @@ and the walkway-arm connection are validated and scheduled in §3.4–3.5 alongs
 | Exterior backing plates | 8 × 60 × 205 × 8mm steel (one per hanger), on the **outside** of the container side walls (hex heads outside) — spread the totes' transport thrust into the thin corrugated wall so the bolts can't pull through |
 | Weld-on lashing rings | 8 on the front bars (4 per tier); 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg) assembly WLL (2" strap-limited), 2 straps per stack |
 | Panel mount | the box carries the Corridor (pump) Plumbing Panel + drain-riser spine on the back uprights, and the right-walkway cantilever arms on the front uprights |
-| Frame weight | ~<!-- BEGIN weight:wt-c-ibc-restraint-frame -->137<!-- END weight:wt-c-ibc-restraint-frame --> kg — every cut member in the [cut list](#39-member-cut-list) (section × length × 7,850 kg/m³) + the M12 hardware + 8% weld/primer + the 4 friction mats; see the [weight report](weight-distribution-report.md) |
+| Frame weight | ~<!-- BEGIN weight:wt-c-ibc-restraint-frame -->174<!-- END weight:wt-c-ibc-restraint-frame --> kg — every cut member in the [cut list](#39-member-cut-list) (section × length × 7,850 kg/m³) + the M12 hardware + 8% weld/primer + the 4 friction mats; see the [weight report](weight-distribution-report.md) |
 | Joints | Welded (fillet weld throughout — sizes scheduled in §3.5); the walkway-arm connection is a bolted end-plate (CJ), not a frame weld |
 
 ![TBS-001 IBC Frame — Sheet 2: Side Elevation](assets/ibc-frame-sheet2.png)
@@ -145,20 +145,20 @@ therefore designed for the loaded case, not just the drained one.
 
 **Load basis — [FMCSA 49 CFR 393.102](https://www.law.cornell.edu/cfr/text/49/393.102)** (the US federal cargo-securement performance criteria for commercial road transport). Two criteria, each applied separately: the **breaking-strength** case, **0.8 g forward** (braking), 0.5 g rearward and 0.5 g lateral, must not exceed the restraint's breaking strength; the **working-load-limit** case, 0.435 g forward, 0.5 g rearward and 0.25 g lateral, must not exceed its working load limit. Steel members are checked against **yield** in both cases, which is conservative for a breaking-strength criterion; no further safety factor is applied, so the reported SF is capacity over demand. A blocking (positive-restraint) device must carry **BC ≥ m · g · (c − mat credit)**. Part 393 credits **no friction** for bare surfaces; an unrated friction mat resists **50% of the weight** on it ([49 CFR 393.108(g)](https://www.law.cornell.edu/cfr/text/49/393.108)). Tiedowns must have an aggregate working load limit of at least **half the cargo weight** ([49 CFR 393.106(d)](https://www.law.cornell.edu/cfr/text/49/393.106)). Forward (0.8 g) governs: it is the only direction with no wall to trap the totes (the side walls trap laterally, the sealed end wall rearward). The design mass is a full top-tier Blue tote, **965 kg** (65 kg tare + <!-- BEGIN fact:blue_fill_per_tote_l -->900<!-- END fact:blue_fill_per_tote_l --> L). Computed in [`ibc_frame_load.py`](https://github.com/alvinr/tbs/blob/main/src/generators/ibc_frame_load.py).
 
-The forward thrust is blocked by the **front retaining bars**, seated in the 25mm film-rail slot — which limits each bar to a **20mm depth in the load direction** (weak-axis bending). A single bar per tote face fails this case (bending SF **<!-- BEGIN ibcload:single_bar_sf -->0.75<!-- END ibcload:single_bar_sf -->**). The design therefore uses **two bars per tote face** sharing the thrust, plus friction matting to cut the demand:
+The forward thrust is blocked by the **front retaining bars**, seated in the 25mm film-rail slot — which limits each bar to a **20mm depth in the load direction** (weak-axis bending). A single bar per tote face fails this case (bending SF **<!-- BEGIN ibcload:single_bar_sf -->0.71<!-- END ibcload:single_bar_sf -->**). The design therefore uses **two bars per tote face** sharing the thrust, plus friction matting to cut the demand:
 
 <!-- BEGIN ibcload:transport_table -->
 | Element | Demand (loaded, 0.8 g) | Capacity | SF (bar-alone) | SF (+ friction mat) |
 |---|---|---|---|---|
-| Front retaining bar — bending (2 × 50×20×3, weak-axis) | 495 N·m | 738 N·m | **1.49** | **3.97** |
-| Front retaining bar — WLL case (0.435 g) | 269 N·m | 738 N·m | 2.74 | — |
+| Front retaining bar — bending (2 × 2 × ¾ × 0.120in (50.8 × 19.1 × 3mm), weak-axis) | 495 N·m | 705 N·m | **1.42** | **3.80** |
+| Front retaining bar — WLL case (0.435 g) | 269 N·m | 705 N·m | 2.62 | — |
 | Wall-hanger bolts (2 × M12×70 Gr.8.8 per bar) | 1,893 N | 80,900 N | 43 | — |
-| Wall bearing (60×205×8 plate, 1.6mm wall, 2 holes) | 1,893 N | 15,400 N | 8.1 | — |
-| Bar → upright cleat (1 × M12×65 A2, shear) | 1,893 N | 35,400 N | 19 | — |
+| Wall bearing (60×205.8×8 plate, 1.6mm wall, 2 holes) | 1,893 N | 15,400 N | 8.1 | — |
+| Bar → upright cleat (front plate W3, 2 × 50.8mm × 4mm fillet) | 1,893 N | 82,700 N | 44 | — |
 | Tiedown straps — aggregate WLL vs ½ tote weight (2 straps/stack) | 4,733 N | 29,700 N | 6.3 | — |
 <!-- END ibcload:transport_table -->
 
-The two bars give **defense in depth**: as positive blocking they pass on their own (**SF <!-- BEGIN ibcload:bar_sf -->1.49<!-- END ibcload:bar_sf -->**, mat degraded or absent); the friction mat's 50% credit lifts the margin to **SF <!-- BEGIN ibcload:bar_mat_sf -->3.97<!-- END ibcload:bar_mat_sf -->**. Everything downstream of the bars is comfortably strong — the wall-hanger bolts, the corrugated-wall bearing (backing-plate-spread), the cleat bolts, and the tiedown straps all clear SF ≥ <!-- BEGIN ibcload:downstream_min_sf -->6<!-- END ibcload:downstream_min_sf -->. On the return trip, with the Blue totes **drained**, every element clears SF ≥ <!-- BEGIN ibcload:drained_min_sf -->22<!-- END ibcload:drained_min_sf -->.
+The two bars give **defense in depth**: as positive blocking they pass on their own (**SF <!-- BEGIN ibcload:bar_sf -->1.42<!-- END ibcload:bar_sf -->**, mat degraded or absent); the friction mat's 50% credit lifts the margin to **SF <!-- BEGIN ibcload:bar_mat_sf -->3.80<!-- END ibcload:bar_mat_sf -->**. Everything downstream of the bars is comfortably strong — the wall-hanger bolts, the corrugated-wall bearing (backing-plate-spread), the cleat bolts, and the tiedown straps all clear SF ≥ <!-- BEGIN ibcload:downstream_min_sf -->6<!-- END ibcload:downstream_min_sf -->. On the return trip, with the Blue totes **drained**, every element clears SF ≥ <!-- BEGIN ibcload:drained_min_sf -->21<!-- END ibcload:drained_min_sf -->.
 
 - **Front retaining bars** (two per tote face, 50×20×3 RHS, ~1,046mm span) share each tote's forward thrust into the floor feet + wall hangers.
 - **Wall joist hangers** — **one identical 2-bolt hanger per bar**, each **through-bolted (2 × M12×70) to a 60×205×8mm exterior backing plate** on the outside of each side wall — the plate spreads the bolt load so the thin corrugated wall cannot pull through. That is 16 wall penetrations in all (8 hangers × 2 bolts). M12×70 (partial thread, the single standardized zinc wall length) spans the ~42–54mm sandwich (8mm plate + corrugation + 4mm hanger). The wall is one 1.6mm corrugated sheet, so a 1in OD × 0.188in wall steel **crush sleeve** on each bolt fills the corrugation hollow behind the backing plate; without it the bolt preload would collapse the corrugation. Each sleeve is cut to the hollow measured on the purchased container (see [Walkway §3.1](walkway-report.md#31-cantilever-bracket-design) for the shared detail and check). **Both ends of the bar use the same L-cleat** — the corridor-end **BC-C** and the wall-end **BC-W** each drop the bar into an L-angle and run a single horizontal M12×65 through the L's vertical leg + the bar's 50mm web, with a small nut-side **backing plate** spreading the load into the bar's far web.
@@ -210,7 +210,7 @@ Torque sources: M12 8.8 zinc/dry ≈ 88 N·m ([Fastenal torque-tension, K = 0.20
 |----|-------|-----------|--------|-----|
 | W1 | Upright ↔ top/bottom ring (×14 SHS rail ends) | 5 mm | all-around | min fillet |
 | W2 | Floor foot-plate ↔ upright base | 6 mm | all-around | min fillet |
-| W3 | Bar-end cleat ↔ upright | 4 mm | both cleat legs | **<!-- BEGIN ibcload:w3_sf -->34<!-- END ibcload:w3_sf -->** (demand <!-- BEGIN ibcload:w3_demand_kn -->1.9<!-- END ibcload:w3_demand_kn --> kN) |
+| W3 | Bar-end cleat ↔ upright | 4 mm | both cleat legs | **<!-- BEGIN ibcload:w3_sf -->44<!-- END ibcload:w3_sf -->** (demand <!-- BEGIN ibcload:w3_demand_kn -->1.9<!-- END ibcload:w3_demand_kn --> kN) |
 | W4 | Weld-on lashing ring ↔ front bar | 6 mm | all-around the ring base | **<!-- BEGIN ibcload:w4_sf -->9.1<!-- END ibcload:w4_sf -->** (demand = strap WLL <!-- BEGIN ibcload:w4_demand_kn -->14.8<!-- END ibcload:w4_demand_kn --> kN) |
 | W5 | Wall-hanger L-cleat ↔ inside plate (the hanger weldment — the bar is *bolted* to the L via BC-W, not welded) | 4 mm | — | min fillet |
 | W6 | Ribbon cross-beam ↔ walkway bearer (×4 ends) | 4 mm | both ends | min fillet |
@@ -318,14 +318,13 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | Ring rail — Yd (cross) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 168 mm | 3 | top ring ×2 + back bottom rail; butts between uprights |
 | Front bottom rail — Yd (narrowed) | 20×35 bar | A36 | 168 mm | 1 | 20 mm wide × 35 mm tall, flush with the front uprights' +X face — runs between the front foot bolts |
 | Ring rail — X (deep) | 50.8×50.8×3 SHS (2×2×0.120in) | A500 Gr.B | 399 mm | 4 | 2 rings × 2 Yd-faces; ties front↔back uprights |
-| Front retaining bar | 50×20×3 RHS | A500 Gr.B | 1,042 mm | 8 | 2 per tote face; inside wall plate → upright (near + far columns identical length) |
+| Front retaining bar | 2 × ¾ × 0.120in (50.8 × 19.1 × 3mm) RHS | A500 Gr.B | 1,042 mm | 8 | 2 per tote face; inside wall plate → upright (near + far columns identical length) |
 | Foot plate | 12 mm plate | A36 | 150×100×12 mm | 4 | 2× Ø14 holes, 100mm apart, 25mm in from the corridor-side edge (Plate 1) |
 | Floor-anchor sub-plate | 8 mm plate | A36 | 619×270×8 mm | 1 | 8× M12 tapped (FA2); TEK holes drilled to the surveyed cross-members (FA1, Plate 8) |
-| Exterior wall backing plate | 8 mm plate | A36 | 60×205×8 mm | 8 | one per wall hanger, outside the side wall; spreads the M12×70 (WH) load into the corrugated wall (Plate 2) |
-| Wall-hanger inside plate | 4 mm plate | A36 | 60×205×4 mm | 8 | inside the side wall; the wall-end L-cleat is welded to it (W5) (Plate 3) |
-| Bar-end L-cleat — corridor (BC-C) | 8 mm plate L (28×58) | A36 | 90 mm long | 8 | bar drops into the L; 1× Ø14 at 45 mm; upstand welded to the upright (W3) (Plate 4) |
-| Bar-end L-cleat — wall (BC-W) | 8 mm plate L (28×58) | A36 | 66 mm long | 8 | starts at the inside plate's face; bar drops into the L; 1× Ø14 at 24 mm from the plate end; welded to the inside plate (W5) (Plate 7) |
-| L-cleat nut backing plate | 8 mm plate | A36 | 50×40×8 mm | 16 | 1 per L-cleat (BC-C + BC-W) on the bar's far web, 1× Ø14 (Plate 10) |
+| Exterior wall backing plate | 8 mm plate | A36 | 60×205.8×8 mm | 8 | one per wall hanger, outside the side wall; spreads the M12×70 (WH) load into the corrugated wall (Plate 2) |
+| Wall-hanger inside plate | 4 mm plate | A36 | 60×205.8×4 mm | 8 | inside the side wall; the wall-end L-cleat is welded to it (W5) (Plate 3) |
+| Bar-end L-cleat — corridor (BC-C) | 5/16in (7.9 mm) plate L (27×58.7) | A36 | leg 90 mm, front plate 140.8 mm | 8 | bar drops into the L; the front plate runs on across the upright's front face, fillet-welded top + bottom (W3); 2× Ø5.95 (15/64in drill) for #12-14 × ¾in self-drillers at 25 / 65 mm from the upright end (Plate 4) |
+| Bar-end L-cleat — wall (BC-W) | 5/16in (7.9 mm) plate L (27×58.7) | A36 | 66 mm long | 8 | starts at the inside plate's face; bar drops into the L; 2× Ø5.95 (15/64in drill) for #12-14 × ¾in self-drillers at 13 / 53 mm from the plate end; welded to the inside plate (W5) (Plate 7) |
 | Rear-panel bracket (RP) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 | 60 mm long | 6 | leg welded to the back upright (RP2 / W7), upstand drilled Ø5.5 for the RP1 screw (Plate 5) |
 | Side-panel L-bracket (SP) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 | 50 mm long | 16 | 2 per post per side board; screwed to the post with 2× 1/4in flat-head thread-cutting screws (SP2, 92485A705), board bolts to the landing leg (SP1) (Plate 6) |
 | Ribbon cross-beam | 25×3 flat bar | A36 | 143 mm | 4 | butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9) |
@@ -341,7 +340,7 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | Section | Total cut length | ≈ sticks |
 |---------|------------------|----------|
 | 50.8×50.8×3 SHS (uprights + rings) | 11.14 m (36.5 ft) | 2 × 24 ft |
-| 50×20×3 RHS (front bars) | 8.34 m (27.3 ft) | 2 × 24 ft |
+| 2 × ¾ × 0.120in (50.8 × 19.1 × 3mm) RHS (front bars) | 8.34 m (27.3 ft) | 2 × 24 ft |
 | 1×1×3/16 angle (rear-panel + side-panel brackets; bracket-angle-stock) | 1.16 m (3.8 ft) | 1 × 5 ft |
 | 25×3 flat bar (ribbon cross-beams) | 0.57 m (1.9 ft) | 1 × 3 ft |
 | 2 × 1in (50.8 × 25.4mm) solid bar (walkway cantilever arms) | 0.67 m (2.2 ft) | 1 × 3 ft |
@@ -461,9 +460,9 @@ the stacking structure and the totes it restrains.
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,502<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$2,099<!-- END costing:ibc-frame-high --> |
+| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,428<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$2,013<!-- END costing:ibc-frame-high --> |
 | IBC totes (4×) | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> |
-| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,102<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,699<!-- END costing:ibc-total-high -->** |
+| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,028<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,613<!-- END costing:ibc-total-high -->** |
 
 ---
 

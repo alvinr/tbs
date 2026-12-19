@@ -764,9 +764,9 @@ BAY_WALL_T  = 3.18                     # bay box wall thickness (mm) — 1/8" HD
 # ── Film-plane demountable brace cage (rev: rigidity + drum + walkway) ────────
 BRACE_RHS   = 50.8                   # brace member section 2×2×0.120in steel SHS (50.8mm; #26 — 50mm nominal isn't stock, 2in is)
 HP_LATCH_FACE_X = BRACE_RHS + HP_LATCH_STANDOFF + HP_LATCH_TAB_T   # 69.8 — handle-side face of the bridge tab (X from the stile exterior face; the stile is 2in SHS)
-# Container cargo-door frame section — 50×20×3 RHS (reuses the IBC retaining-bar section, ibcf-rhs),
-# lighter than the old 2×2×0.120 tube: the frame is NO LONGER weight-bearing (the pivot post carries the
-# hinge panel), it only takes seal-compression + cam-latch load. 50mm FACE = the seal landing; 20mm DEPTH.
+# Container cargo-door frame section — 2 × 1 × 0.120in RHS, lighter than the old 2×2×0.120 tube: the frame is
+# NO LONGER weight-bearing (the pivot post carries the hinge panel), it only takes seal-compression + cam-latch
+# load. The 2in FACE = the seal landing.
 DOOR_FRAME_FACE  = 50.8              # seal-landing face width (mm) — 2 × 1 × 0.120in RHS stock (= the leaf top-rail tube)
 DOOR_FRAME_DEPTH = 25.4              # section depth (mm) — the 1in side of the 2 × 1 × 0.120in RHS
 DOOR_FRAME_T     = 3.05              # wall (mm) — 0.120in stock
@@ -1450,12 +1450,23 @@ STRAP_ASSY_WLL_KG = round(STRAP_ASSY_WLL_LB * 0.45359237)  # = 1512 kg
 # caged composite; a compatible 600 L tote does NOT exist, so "600 L"/"1000 L" are
 # FILL LEVELS, not tote sizes. Reference tote (2026-11-26): Basco 275-gal UN-rated, 47.24×39.37×45.67in =
 # 1200×1000×1160 mm (same envelope as the Schütz MX 1000; was the US 48×40×46in = 1219×1016×1168).
-# The totes' own cage frames DIRECT-STACK cage-on-cage to 2320 mm → ~68 mm headroom under the 2388 mm ceiling
-# (so the support frame is RESTRAINT-ONLY — no load-bearing deck between tiers).
+# The totes' own cage frames DIRECT-STACK cage-on-cage (a friction mat under each tote) to IBC_H_STK_1000 under the
+# 2388 mm ceiling (so the support frame is RESTRAINT-ONLY — no load-bearing deck between tiers).
 # Layout is UNCHANGED from main: two Blue on top, Brown + Waste on the bottom.
 IBC_H_1000  = 1160   # 275-gal (≈1000 L) caged tote overall height (mm) — Basco 45.67in (Schütz MX 1000: 1160)
-IBC_H_STK_1000 = 2 * IBC_H_1000   # 2320 mm 2× stacked
-IBC_CEILING_CLEARANCE_MM = C_HGT - IBC_H_STK_1000   # = 68mm — direct-stack ceiling headroom (was restated raw in ~5 docs) (injected via facts.yml ibc_ceiling_clearance_mm)
+# Rubber friction mat (parts.py ibcf-antislip-mat, Home Depot MATT1006: one 4 × 6ft × ¾in stall mat) under every tote
+# interface — 2 on the container floor under the bottom totes + 2 on the bottom totes' cage tops under the top totes.
+# The mat is cut lengthwise into 9in runner strips, one under each long (X) pallet runner of a tote, the full tote length.
+IBC_MAT_T         = 19.05   # ¾in mat thickness (mm)
+IBC_MAT_STRIP_W   = 228.6   # 9in strip width (Yd) — the 6ft mat cut into 8 (mm)
+IBC_MAT_STRIP_L   = IBC_W   # strip length along X = the tote length (the mat's 4ft width trimmed) (mm)
+IBC_MAT_N_STRIPS  = 8       # 2 per interface × 4 interfaces
+IBC_MAT_RHO       = 1200    # recycled-rubber stall-mat density (kg/m³) — PLACEHOLDER until the mat is weighed
+IBC_Z0_BOT     = IBC_MAT_T                              # 19.05 — bottom-tote base Z (on its floor mat)
+IBC_Z0_TOP     = IBC_Z0_BOT + IBC_H_1000 + IBC_MAT_T    # 1198.1 — top-tote base Z (on the mat over the bottom tote's cage top)
+IBC_H_STK_1000 = IBC_Z0_TOP + IBC_H_1000                # 2358.1 — stack top: 2 totes + 2 mat layers
+IBC_CEILING_CLEARANCE_MM = C_HGT - IBC_H_STK_1000   # = 29.9mm — direct-stack ceiling headroom (injected via facts.yml ibc_ceiling_clearance_mm)
+IBC_FRAME_TOP_Z = 2 * IBC_H_1000 - 40                   # 2280 — restraint-frame top (upright top); frame-bound, it stays put under the mats
 
 # IBC cage/pallet anatomy (Basco 275-gal reference tote; sub-dimensions PLACEHOLDERS until a purchased tote is measured)
 # Three parts: steel/plastic pallet base, HDPE blow-molded bottle, galvanized wire cage.
@@ -1571,7 +1582,6 @@ IBC_FAR_Y   = CORRIDOR_YD_FAR   # 1316 — far column Yd start (mm); 46mm clear 
 WASTE_IBC_Y = IBC_FAR_Y   # Waste is directly below Blue #2 (same Y column)
 
 # IBC right edge: IBC_COL_X + IBC_W = 4693 + 1200 = 5893mm = C_LEN ✓
-# Stack height (v2 1000L direct-stack): 2 × 1168 = 2336mm  (ceiling 2388mm → 52mm headroom ✓)
 # (legacy "600L" stack was 2 × 1010 = 2020mm — see IBC_H_600 / IBC_H_STK below)
 
 # ── IBC stacking-frame structural securing (rev 10: simple-span retrofit) ─────
@@ -1581,13 +1591,14 @@ WASTE_IBC_Y = IBC_FAR_Y   # Waste is directly below Blue #2 (same Y column)
 # The live model reads these in src/models/generate_corridor_water_panel.py → frame()/tote_restraint().
 IBC_FRAME_RHS      = 50.8  # 2×2×0.120in steel SHS (50.8mm; #26 — 50mm nominal isn't stock, 2in is)
 IBC_FRAME_T        = 3     # RHS wall thickness (mm) ≈ 0.120in — reserved (spec; not yet drawn)
-# Front transport-restraint bars (50×20×3 RHS) — TWO per tote face (upper + lower), both in the
-# ~25mm film-rail slot at X4654. Two per face because a single weak-axis bar fails the loaded-transport
-# case (49 CFR 393.102, SF 0.75); two bars share the face load → SF 1.49 bar-alone / 3.97 with the
-# friction mat (ibc_frame_load.py).
-IBC_FRONT_BAR_D    = 20    # bar depth in the -X (forward) load direction (mm) — slot-constrained
-IBC_FRONT_BAR_W    = 50    # bar width, vertical (mm)
-IBC_FRONT_BAR_T    = 3     # bar wall thickness (mm)
+# Front transport-restraint bars (2 × ¾ × 0.120in RHS) — TWO per tote face (upper + lower), both in the
+# 20mm slot between the front-upright face (X4673) and the tote face (IBC_COL_X). Two per face because a
+# single weak-axis bar fails the loaded-transport case (49 CFR 393.102); two bars share the face load
+# (SFs: ibc_frame_load.py). The bar's front face is flush with the upright front face, so the L-cleat
+# front plate lies flat across both; its back face sits 0.95mm off the tote.
+IBC_FRONT_BAR_D    = 19.05  # ¾in — bar depth in the -X (forward) load direction (mm) — slot-constrained
+IBC_FRONT_BAR_W    = 50.8   # 2in — bar width, vertical (mm)
+IBC_FRONT_BAR_T    = 3.05   # 0.120in — bar wall thickness (mm)
 IBC_FRONT_BAR_N_PER_TIER = 2   # bars per tote face (upper + lower) — R5
 IBC_BAR_ZS         = (500, 950, 1500, 1950)   # front retaining bars, bottom Z: lower tier pair + upper tier pair, ~450 apart so each bar's own hanger has bolt wrench clearance
 # Floor feet — one under each of the 4 corridor uprights
@@ -1604,6 +1615,13 @@ FLOOR_PLATE_T      = 8     # floor-anchor sub-plate (strongback) thickness (mm) 
                            # amount — the frame TOP (TOP_Z, tote-stack-derived) and everything above are
                            # unchanged. Shared IBC + walkway. See ibc-stacking §3.6 / walkway §5.2.
 IBC_FOOT_BOLT_D    = 12    # M12 floor anchor bolt
+FLOOR_BOLT_L       = 30    # M12×30 — the IBC foot (FA2) + walkway floor-leg (WF4b) bolts into the sub-plate's tapped holes
+# Relief hole drilled in the container floor ply under each tapped sub-plate hole before the plate is laid: the
+# M12×30 runs on through the plate's thread into the ply (thinnest foot: the 8mm walkway leg foot → 14mm past the
+# plate underside), so it bottoms in the relief, not on the ply.
+CONTAINER_FLOOR_PLY_T = 28 # container floor plywood thickness (mm) — the 28mm ISO floor deck over the steel cross-members
+FLOOR_RELIEF_D     = 14    # Ø14 relief hole (mm)
+FLOOR_RELIEF_DEPTH = 15    # relief depth into the floor ply (mm)
 IBC_FOOT_BOLT_PCD  = 100   # X pitch of the foot's bolt pair (mm) — ±50mm from the plate CL, in the tab
 IBC_FOOT_BOLT_N    = 2     # foot→sub-plate bolts per foot (one row, in the corridor-side tab)
 IBC_FRONT_RAIL_H   = 35    # FRONT bottom Yd-rail height (mm, < the full RHS 50.8) — stays LOW on the foot
@@ -1621,10 +1639,22 @@ IBC_LASH_RING_YDS    = (IBC_LASH_RING_YD_OUT, IBC_LASH_RING_YD_IN, C_WID - IBC_L
 IBC_CJ_PLATE_T    = 8      # end-plate + rear backing-plate thickness (X, mm)
 IBC_CJ_PLATE_W    = 65     # plate width (Yd, mm) — the 2in arm + weld toe each side
 IBC_CJ_PLATE_DROP = 78     # end-plate bottom below the arm top RWK_ARM_TOP (mm)
-# Bolt lengths (parts.py: bolt-m12x70 WH wall, bolt-m12x65-ss BC-C/BC-W cleat, bolt-m12x100 CJ)
+# Bolt lengths (parts.py: bolt-m12x70 WH wall, bolt-m12x100 CJ)
 IBC_WH_BOLT_L = 70
-IBC_BC_BOLT_L = 65
 IBC_CJ_BOLT_L = 100
+# Bar-end L-cleats (BC-C at the corridor upright, BC-W at the wall hanger): a horizontal leg the bar sits on + a
+# FRONT PLATE on the bar's −X face. At the corridor end the front plate runs on past the bar end across the
+# upright's full front face (IBC_FRAME_RHS) and is fillet-welded there along its top + bottom edges (W3); at the
+# wall end the L is welded to the hanger inside plate (W5). Each front plate is screwed to the bar's front wall —
+# nothing runs through the bar, so nothing reaches past the tote face.
+IBC_BC_CLEAT_T  = 7.94    # 5/16in plate — L leg + front plate
+IBC_BC_CLEAT_LEN = 90    # corridor-end (BC-C) L length along the bar (Yd); its front plate adds the upright width
+IBC_BC_SCREW_D  = 5.49    # #12-14 self-drilling, hex washer head, #3 point — #12 = 0.216in major Ø
+IBC_BC_SCREW_L  = 19.05   # ¾in under the head: front plate (5/16in) + the bar's 0.120in front wall + the drill point
+IBC_BC_SCREW_HEAD_D = 12.2  # hex-washer-head washer Ø (0.48in, ASME B18.6.4 #12 max) — PLACEHOLDER until the SKU's drawing is on file
+IBC_BC_SCREW_HEAD_H = 4.4   # head height incl. washer (0.172in) — PLACEHOLDER, as above
+IBC_BC_SCREW_N  = 2       # screws per joint, side by side along the bar at its mid-height
+IBC_BC_SCREW_PITCH = 40   # their spacing along the bar (Yd), centered on the L's length along the bar (mm)
 # M12 hardware envelopes for the fastener stacks drawn in section (McMaster drawings in eng-specs/: 92800A481 +
 # 91280A732 hex heads, 93475A290 + 91166A290 flat washers (2.3–2.7 thick), 91202A246 split washer, 90591A181 nut,
 # 94645A230 zinc nyloc; the 18-8 nyloc 93625A400 is sized from its parts.py spec until its drawing is on file).

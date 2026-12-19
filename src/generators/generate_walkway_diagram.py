@@ -30,6 +30,7 @@ from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_legend,
 from tbs_constants import RWK_CLEAT_WALL_BOLTS, FP_BR_PLATE_WALL_BOLTS, M12_CLR_D, BA_D, C_LEN, C_WID, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_GRP_PANEL_L, WALKWAY_GRATE_CLIP_N, WALKWAY_BRACKET_H, WALKWAY_BRACKET_UPPER_BOLT_Z, WALKWAY_BRACKET_T, WALKWAY_BRACKET_SPACING, WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T, WALKWAY_REINF_W_WIDE, WALKWAY_REINF_H_WIDE, WALKWAY_GUSSET_REACH, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_DX_WIDE, WALKWAY_BRACKET_BOLT_Z_LO, WALKWAY_BRACKET_ARM_H, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, IBC_COL_X, IBC_W, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, RAIL_X_L, RAIL_X_R, SPRAY_BAR_SLIT_X, WALKWAY_BRACKET_ARM_Z0, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, NEAR_GRATE_HOLES, PROC_OPEN_X_L, PROC_OPEN_X_R, PROC_OPEN_YD_N, PROC_OPEN_YD_F, PROC_OPEN_AREA, PANEL_FLOOR_GAP, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_W, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_X0, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_FOOT_BOLT_DX, LEFT_WK_CANT_FOOT_BOLT_DY, FLOOR_PLATE_T, LEFT_WK_CANT_ARM_Z0, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, SPRAY_BAR_Z_BOT, SPRAY_BAR_Z_TOP, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X0, SPRAY_BAR_SLIT_W, EP_X, EP_W, BA_X, BA_W, EVAP_W, EVAP_D, EVAP_STOW_X, EVAP_STOW_YD, DIAGRAMS_DIR
 from tbs_constants import SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_W, SOLAR_PANEL_T, SOLAR_STOW_X0, SOLAR_STOW_FOAM, SOLAR_REST_FACE_YD, SOLAR_REST_RAIL_T, SOLAR_REST_RAIL_OVER, SOLAR_REST_LOW_X0, EVAP_WEIGHT_KG
 from tbs_constants import WALKWAY_TRANSITION_PLATE_W, WALKWAY_TRANSITION_PLATE_T, SPRAY_BAR_BEAM_W
+from tbs_constants import CONTAINER_FLOOR_PLY_T, FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH, FLOOR_BOLT_L, M12_D
 from tbs_constants import WALKWAY_BRACKET_BOLT_Z_LO_WIDE, WALKWAY_NEAR_LIFTOUT_X_R, RAIL_OFF_BOT, RWK_UP_YDS, RWK_ARM_W
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
 from tbs_constants import tray_rim_top_z, spray_beam_top_z, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T, WALL_SLEEVE_OD, WALL_SLEEVE_ID, WALL_SLEEVE_L
@@ -1586,8 +1587,9 @@ def sheet6():
     axA.set_ylim(-175, 205)
     axA.text(XW / 2, 196, f"FLOOR-LEG CANTILEVER BRACKET (section at the Yd{yd_s} bracket, looking along Yd)",
              ha="center", va="bottom", fontsize=8, color=C_OUT, fontweight="bold", **FONT)
-    # Container floor (hatched)
-    axA.add_patch(Rectangle((0, -14), XW, 14, fc=C_FLOOR, ec=C_OUT, lw=1.0, hatch="///", zorder=2))
+    # Container floor ply (hatched)
+    ply = CONTAINER_FLOOR_PLY_T
+    axA.add_patch(Rectangle((0, -ply), XW, ply, fc=C_FLOOR, ec=C_OUT, lw=1.0, hatch="///", zorder=2))
     # Processing tray — the RAISED pan (floor rises 1:200 toward the far rim), near-left rim wall at X=TX
     tray_fz, rim_top = _tray_pan(axA, TX, XW, floor_at, 4, 2)
     axA.add_patch(Rectangle((TX + 4, tray_fz), XW - (TX + 4), PROC_TRAY_RIM - 8, fc="#BFE0F0", ec="none", alpha=0.45, zorder=2))
@@ -1631,13 +1633,19 @@ def sheet6():
     # WF4a — winged TEKs self-tap the sub-plate DOWN into the door sill + cross-members (drive from above).
     _teks = [15] + [sp_x0 + (i + 0.5) * (sp_x1 - sp_x0) / 5 for i in range(1, 5)]
     for xx in _teks:
-        axA.plot([xx, xx], [pt, -18], color=C_BOLT, lw=1.5, zorder=4)               # TEK shaft into the floor
-        axA.plot(xx, -18, 'v', color=C_BOLT, ms=4, mew=0, zorder=4)                 # drill point (sub-plate → sill/cross-members, WF4a; see note 2)
-    # WF4b — foot → sub-plate tapped-boss bolts (M12, drive from above, 2 of 4 visible; outboard, clear of the post).
+        axA.plot([xx, xx], [pt, -ply - 4], color=C_BOLT, lw=1.5, zorder=4)          # TEK shaft through the floor ply
+        axA.plot(xx, -ply - 4, 'v', color=C_BOLT, ms=4, mew=0, zorder=4)            # drill point (sub-plate → sill/cross-members, WF4a; see note 2)
+    # WF4b — foot → the sub-plate's tapped holes (M12×30, drive from above, 2 of 4 visible; outboard, clear of the post).
+    # The bolt runs on through the plate into a relief drilled in the floor ply before the plate is laid.
     for dx in LEFT_WK_CANT_FOOT_BOLT_DX:
         ax_ = fx0 + dx
+        axA.add_patch(Rectangle((ax_ - FLOOR_RELIEF_D / 2, -FLOOR_RELIEF_DEPTH), FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH,
+                                fc=BG, ec=C_OUT, lw=0.8, zorder=3))                                   # relief in the ply
         axA.add_patch(Rectangle((ax_ - M12_HEX_AF / 2, pt + ft), M12_HEX_AF, M12_HEAD_K, fc=C_BOLT, ec=C_OUT, lw=0.9, zorder=9))  # hex head on the foot
-        axA.plot([ax_, ax_], [pt + ft, pt], color=C_BOLT, lw=1.8, zorder=8)                          # M12 into the tapped boss on the plate
+        axA.add_patch(Rectangle((ax_ - M12_D / 2, pt + ft - FLOOR_BOLT_L), M12_D, FLOOR_BOLT_L, fc=C_BOLT, ec=C_OUT, lw=0.6, zorder=8))  # M12×30 shank
+    leader(axA, fx0 + LEFT_WK_CANT_FOOT_BOLT_DX[0] - FLOOR_RELIEF_D / 2, -FLOOR_RELIEF_DEPTH / 2, 8, -58,
+           f"WF4b M12×{FLOOR_BOLT_L} into the plate's tapped hole;\n{fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} RELIEF in the ply under each",
+           color=C_OUT, fs=5.5, ha="left", va="top", arrow_style="-|>", font=FONT)
     # Load arrow at the arm tip
     axA.annotate("", xy=(std_reach - 6, grate_bot + 4), xytext=(std_reach - 6, grate_bot + 30),
                  arrowprops=dict(arrowstyle="-|>", color="#208020", lw=2.0))
@@ -1647,19 +1655,19 @@ def sheet6():
     # Foot plate length + the post's cut length (foot top → grate bottom) — fab dims
     draw_dim_v(axA, legx - post / 2 - 40, post_z0, grate_bot, f"{fmt_mm(grate_bot - post_z0)} POST", fs=5.5,
                right=False, lbl_bg=True, font=FONT)
-    draw_dim_h(axA, fx0, fx0 + fl, -30, f"{fmt_mm(fl)} FOOT", fs=5.5, above=False, font=FONT)
+    draw_dim_h(axA, fx0, fx0 + fl, -ply - 12, f"{fmt_mm(fl)} FOOT", fs=5.5, above=False, font=FONT)
 
     # ── Notes ──
     notes = [
         f"FLOOR-LEG CANTILEVER BRACKET (x{len(LEFT_WK_CANT_LEG_YDS)}, at Yd {'/'.join(str(y) for y in LEFT_WK_CANT_LEG_YDS)}):",
         f"1. Bolted to the floor outside the tray (X<{PROC_TRAY_X_L}) — ZERO tray contact, ZERO wall fixings.",
-        f"2. 2×2×0.120 steel SHS post, {fmt_mm(grate_bot - post_z0)} (foot top Z{fmt_num(post_z0)} to grate bottom Z{grate_bot}) + {nb}x M12 per foot into the floor-anchor SUB-PLATE's tapped bosses (WF4b); the plate self-taps to the cross-members (WF4a; §5.2). Foot plate: Sheet 11.",
+        f"2. 2×2×0.120 steel SHS post, {fmt_mm(grate_bot - post_z0)} (foot top Z{fmt_num(post_z0)} to grate bottom Z{grate_bot}) + {nb}x M12×{FLOOR_BOLT_L} per foot into the floor-anchor SUB-PLATE's tapped holes (WF4b), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply before the plate is laid; the plate self-taps to the cross-members (WF4a; §5.2). Foot plate: Sheet 11.",
         f"3. Arm top Z{fmt_num(grate_bot)} (2×1×0.120in, 1in deep) carries the grate inner edge (X{fmt_num(LEFT_WK_CANT_STD_REACH)}); the 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a 4×1×0.120 arm (IBC/OSHA SF 1.99).",
         f"4. The arm soffit (Z{fmt_num(arm_z0)}) clears the traveling spray beam by >={fmt_mm(_SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_LEG)}"
         f" — worst at the Yd{yd_s} bracket, where the 1:200 pan floor is highest (drawn).",
         "5. The grate lifts out for transport; the brackets stay bolted (permanent).",
     ]
-    draw_notes(axA, notes, 4, -48, spacing=9, fs=6.5, ha="left", wrap=110, width=XW - 8, font=FONT)
+    draw_notes(axA, notes, 4, -ply - 52, spacing=9, fs=6.5, ha="left", wrap=110, width=XW - 8, font=FONT)
 
     title_block(axA, "SHEET 6 OF 11",
                 drawing_title="PERIMETER WALKWAY",
@@ -2730,7 +2738,7 @@ def sheet11():
     draw_notes(axB, [
         "FOOT PLATE NOTES:",
         f"1. {fl}×{fw}×{fmt_mm(ft)} steel plate; post (dashed) on its tray-side end, welded all round (WW7).",
-        f"2. {nb}× {fmt_dia(HOLE_D)} holes, both columns on the door side of the post: M12×30 into the floor-anchor sub-plate's tapped bosses (WF4b).",
+        f"2. {nb}× {fmt_dia(HOLE_D)} holes, both columns on the door side of the post: M12×{FLOOR_BOLT_L} into the floor-anchor sub-plate's tapped holes (WF4b), over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply.",
         f"3. Hole rows ±{fmt_mm(LEFT_WK_CANT_FOOT_BOLT_DY)} about the bracket CL.",
         f"4. Qty {len(LEFT_WK_CANT_LEG_YDS)}. Section: Sheet 6.",
     ], a + 5, -50, spacing=7, fs=5.5, title_fs=6, color=C_DIM, title_color=C_OUT, font=FONT,

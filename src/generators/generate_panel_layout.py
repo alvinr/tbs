@@ -1075,14 +1075,14 @@ def spine_view(side):
 
     # ── Rear panel (edge-on) ─────────────────────────────────────────────────
     _rect(PANX, PAN_ZB, PANX1 - PANX, PAN_ZT - PAN_ZB, C_PLYB, lw=1.3, z0=6)
-    leader(axb, PANX1, 640, 5640, 520,
+    leader(axb, PANX1, 640, 5620, 520,
            f"18mm REAR PANEL\n(edge-on)\nX={fmt_num(PANX)}–{fmt_num(PANX1)}\nZ={fmt_num(PAN_ZB)}–{fmt_num(PAN_ZT)}",
            color=C_OUT, fs=6, ha=_ha("left"), va="top", arrow_style="-|>", font=FB)
 
     # ── 18mm pump-mount shirt (in FRONT of the rear panel, −X) ───────────────
     _rect(SHIRTX0, SHIRT_ZB, SHIRTX1 - SHIRTX0, SHIRT_ZT - SHIRT_ZB,
           C_PLYB, lw=1.2, z0=6, alpha=0.85)
-    leader(axb, (SHIRTX0 + SHIRTX1) / 2, 480, 4210, 600,
+    leader(axb, (SHIRTX0 + SHIRTX1) / 2, 480, 4200, 650,
            f"{fmt_mm(SHIRTX1 - SHIRTX0)} PUMP-MOUNT SHIRT",   # dims + cam-clamp detail live in Note 1
            color="#7A6A40", fs=5.5, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
     # ~34mm chase gap (shirt back ≈5070 → panel front 5104) + 6 spacer blocks
@@ -1114,7 +1114,7 @@ def spine_view(side):
     # VIEW B (mirror) draws the +Yd discharge runs.
     axb.add_patch(mpatches.Polygon(cwp.spine_profile(), closed=True, facecolor=C_PLYB, edgecolor=C_OUT,
                                    lw=1.2, zorder=8, alpha=0.55))   # same outline as the 3D: CV-1 notch in the top edge
-    leader(axb, SPX1 - 60, (SPINE_ZB + cwp.SPINE_Z1) / 2, 6050, 1640,
+    leader(axb, SPX1 - 60, (SPINE_ZB + cwp.SPINE_Z1) / 2, 6050, 1940,
            f"DRAIN-RISER UPPER SPINE\n18mm ply, teed perpendicular off the rear\n"
            f"panel (a T in plan) — X={fmt_num(PANX)}–{fmt_num(SPX1)}, Z={fmt_num(SPINE_ZB)}–{fmt_num(SPINE_ZT)};\n"
            "X1 / X3 / X4 P-clip to its far face",
@@ -1231,7 +1231,7 @@ def spine_view(side):
     mx, _, mz = cwp.MERGE4
     _rect(mx - 15, mz - 32, 30, 64, "white", ec=C_WASTEB, lw=1.4, z0=13)
     _rect(mx - 36, mz - 15, 21, 30, "white", ec=C_WASTEB, lw=1.4, z0=13)
-    leader(axb, mx + 15, mz, 5640, 640,
+    leader(axb, mx + 15, mz, 5620, 320,
            "IBC-4 MERGE TEE\n(DV-01 + DV-02 waste,\none-way legs:\nCV-2 / CV-3)",
            color="#555", fs=5.5, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
     # DV-01 — pH-gated filtered-line diverter at the corridor mouth (input from SV-01 on the −X
@@ -1338,9 +1338,9 @@ def spine_view(side):
         # DV-01 RECYCLE → up the far board → −X → −Yd under IBC-3's cage rail → +X over the bottle top → its top cap
         rc = run3d("DV-01 recycle -> IBC-3 top cap", C_BROWNB, zorder=11)
         rx, rz = rc[0][0][-1], rc[0][1][-1]
-        leader(axb, rx, rz, 5330, 960, "DV-01 RECYCLE → IBC-3 top cap (Brown buffer)\n−Yd in under the cage rail, flex jumper",
+        leader(axb, rx, rz, 4330, 960, "DV-01 RECYCLE → IBC-3 top cap (Brown buffer)\n−Yd in under the cage rail, flex jumper",
                color=C_BROWNB, fs=4.6, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
-        leader(axb, 5600, W["runs"]["P-05 -> X3 end-wall port"][-1][2], 6120, 1820,
+        leader(axb, 5600, W["runs"]["P-05 -> X3 end-wall port"][-1][2], 6220, 1820,
                "+Yd DISCHARGE face (near):\nX3 / X4 pump discharges → end-wall ports",
                color=C_BROWNB, fs=5.2, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
 
@@ -1380,7 +1380,7 @@ def spine_view(side):
         f"8. Spine riser X-lanes (3D): IBC-4 draw {fmt_num(cwp.IBC4_DRAW_X)}, waste merge + riser {fmt_num(cwp.MERGE4[0])}, X1 station drop {fmt_num(X1X)}. End-wall ports: X1 fill Z{fmt_num(X1_PORT_Z)}, X3 Z{fmt_num(X3_PORT_Z)}, X4 Z{fmt_num(X4_PORT_Z)}.",
         "9. X1 fill runs 2\" DC camlock → CV-1 → over the rear frame rail → the corridor-front valve station → fill tee → BV-16 (IBC-1) / BV-17 (IBC-2) → both Blue top caps. The DV-01 recycle and the IBC-4 waste merge enter IBC-3 / IBC-4 top caps: in under the cage rail, over the bottle top, up into the upper pallet's open underside and down into the cap.",
         f"10. PIPE: 1\" PVC Sch-40 (IBC fill/drain + recycle) and 1/2\" PVC (pump runs), threaded at components. The IBC-4 draw riser and the waste riser P-clip flush (tabs on nylon washers) to the lower spine; the X3 / X4 lines to the upper spine's far face. ⊙ = a leg along Yd toward you, ⊗ = away; gold = braided flex jumper.",
-    ], mxa(6800), 2440, spacing=34, fs=9.3, ha="left", width=950, wrap=45, font=FB)
+    ], mxa(7200), 2440, spacing=34, fs=7, ha="left", width=1000, wrap=55, font=FB)
 
     # ── SYMBOL KEY (top-left screen corner; mxa anchors the screen-left edge,
     #    and draw_symbol_key lays out in screen space for the reversed View-B axis) ──

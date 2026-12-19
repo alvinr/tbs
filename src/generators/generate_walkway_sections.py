@@ -28,13 +28,13 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path, fmt_mm, fmt_num
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path, fmt_mm, fmt_num, fmt_shape
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "models"))
 import generate_corridor_water_panel as cp   # ribbon geometry (single source)
 import generate_pinhole_water_panel as pw    # P-02/DV-01/SV-01 + ribbon corridor ends (water.skp build)
 from tbs_constants import IBC_COL_X, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, PROC_TRAY_X_R, PROC_TRAY_X_L, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_D, PROC_TRAY_SUMP_Z, PROC_TRAY_SUMP_W, PROC_TRAY_DRAIN_X, PROC_TRAY_FLOOR_Z_LOW, tray_floor_z, tray_rim_top_z, spray_beam_top_z, DIAGRAMS_DIR
-from tbs_constants import RWK_X_UP, RWK_ARM_BOT, RWK_ARM_TOP
+from tbs_constants import RWK_X_UP, RWK_ARM_BOT, RWK_ARM_TOP, IBC_BAR_ZS, IBC_FRONT_BAR_W, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_BEAM_W, SPRAY_BAR_BEAM_H
 from tbs_constants import FLOOR_PLATE_T, IBC_FOOT_PLATE, IBC_FOOT_PLATE_D, IBC_FOOT_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FOOT_TRAY_GAP, IBC_FRONT_FOOT_DX
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_DIM, C_STEEL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
 
@@ -104,7 +104,7 @@ FOOT_X0, FOOT_X1 = _FOOT_CX - IBC_FOOT_PLATE / 2, _FOOT_CX + IBC_FOOT_PLATE / 2 
 SUB_X0, SUB_X1 = FOOT_X0, cp.BACK_X + cp.S / 2 + IBC_FOOT_PLATE / 2 + 30          # sub-plate X span (= the 3D)
 M12_XS = [_FOOT_CX - IBC_FOOT_BOLT_PCD / 2, _FOOT_CX + IBC_FOOT_BOLT_PCD / 2]   # the foot's bolts (corridor-side tab, beyond the cut)
 BRAIL_X0, BRAIL_Z = UP_X1, FRAME_Z0 + cp.S                        # deep-box BOTTOM ring rail (X), Z20–70.8 — BRAIL_Z = its top
-RAIL_X0, RAIL_X1, RAIL_ZB, RAIL_ZT = cp.FRONT_X, IBC_COL_X, 560, 610         # front retaining bar (ring rail) Z560
+RAIL_X0, RAIL_X1, RAIL_ZB, RAIL_ZT = cp.FRONT_X, IBC_COL_X, IBC_BAR_ZS[0], IBC_BAR_ZS[0] + IBC_FRONT_BAR_W   # lowest front retaining bar
 
 
 def _rect(ax, x, z, w, h, fc, ec=C_OUT, lw=0.9, hatch=None, z0=5, alpha=1.0, ls="-"):
@@ -510,7 +510,7 @@ def sheet3():
     # ── AVAILABLE ROUTING SPACE — the corridor volume PAST the front upright, above the bottom rail ──
     _rect(ax, UP_X1, BRAIL_Z, X_HI - UP_X1, RAIL_ZB - BRAIL_Z, "#DCEFDD",
           ec="#6FAF72", lw=0.8, z0=3, alpha=0.5, ls=(0, (4, 2)))
-    ax.text((UP_X1 + X_HI) / 2, 340, "AVAILABLE ROUTING\nSPACE (corridor,\nX4704→5104 between\nthe frame uprights)",
+    ax.text((UP_X1 + X_HI) / 2, 340, f"AVAILABLE ROUTING\nSPACE (corridor,\nX{fmt_num(UP_X1)}→{fmt_num(cp.BACK_X)} between\nthe frame uprights)",
             fontsize=6.0, ha="center", va="center", color="#3C7A40", fontweight="bold", zorder=4, **FONT)
 
     # ── Walkway support (cantilever arm + long bearers) + grate deck ─────────
@@ -538,7 +538,7 @@ def sheet3():
     ax.text(X_HI - 45, (FRAME_Z0 + BRAIL_Z) / 2, f"bottom ring rail\n(Z{FRAME_Z0}–{fmt_num(BRAIL_Z)})",
             fontsize=5.6, ha="center", va="center", color=C_OUT, zorder=12, **FONT)
     leader(ax, (RAIL_X0 + RAIL_X1) / 2, RAIL_ZT, RAIL_X1 + 45, RAIL_ZT + 40,
-           "retaining bar (ring rail) Z560", color=C_DIM, fs=6, ha="left", va="center",
+           f"retaining bar Z{RAIL_ZB}–{RAIL_ZT}", color=C_DIM, fs=6, ha="left", va="center",
            arrow_style="-|>", font=FONT)
 
     # ── The RIBBON LOOPS UP OVER the cantilever here — 4 lanes at the crest (RIBBON_OVER_Z), clearing the arm ──
@@ -712,7 +712,7 @@ def sheet4():
 def sheet5():
     """SECTION F-F — through the FAR cantilever (Yd≈1286), X–Z looking +Yd.  Mirror of D-D:
     the far cantilever arm + far upright + far foot (also under the tray).  The ribbon loops
-    over the NEAR cantilever only; the blue SV-01 → DV-01 return corridor lane (Yd1241) is the
+    over the NEAR cantilever only; the brown SV-01 → DV-01 return corridor lane (Yd1241) is the
     nearest line, ghosted just -Yd."""
     X_LO, X_HI = 4245, 4880
     Z_LO, Z_HI = -80, 720
@@ -747,22 +747,22 @@ def sheet5():
         _rect(ax, bx, 80, BEAM_W, DECK_ZB - 80, C_STEEL, ec="#3A3A40", lw=1.0, z0=6, hatch="\\\\\\\\")
     _rect(ax, WALKWAY_RIGHT_X, DECK_ZB, WALKWAY_RIGHT_W, WALKWAY_GRATE_T, C_GRATE, lw=1.0, z0=7)
     leader(ax, 4500, ARM_ZB, 4358, 60, "walkway support: far cantilever arm (Z70–115)\n+ long bearers (Z80–115, hatched)", color="#3A3A40", fs=5.2, ha="left", va="top", arrow_style="-|>", font=FONT)
-    leader(ax, WALKWAY_RIGHT_X + 90, WALKWAY_H, 4358, 175, "right walkway grate deck (Z115–130)", color=C_OUT, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
+    leader(ax, WALKWAY_RIGHT_X + 90, WALKWAY_H, 4358, 175, f"right walkway grate deck (Z{WALKWAY_H - WALKWAY_GRATE_T}–{WALKWAY_H})", color=C_OUT, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
     # far upright + far foot (also under tray) + M12 + bottom rail + retaining bar
     _frame_base(ax, X_HI, Z_HI - Z_LO)
     _rect(ax, RAIL_X0, RAIL_ZB, RAIL_X1 - RAIL_X0, RAIL_ZT - RAIL_ZB, C_STEEL, lw=0.9, z0=7)   # retaining bar
-    leader(ax, (UP_X0 + UP_X1) / 2, 500, UP_X1 + 22, 540, "corridor deep-box FAR upright\n(50×50 RHS)", color=C_DIM, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
+    leader(ax, (UP_X0 + UP_X1) / 2, 500, UP_X1 + 22, 540, "corridor deep-box FAR upright\n(2×2in SHS)", color=C_DIM, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
     leader(ax, FOOT_X0 + 10, SUB_ZT + IBC_FOOT_PLATE_T, PROC_TRAY_X_R - 150, 35, f"far floor foot {IBC_FOOT_PLATE}×{fmt_num(IBC_FOOT_PLATE_D)}×{IBC_FOOT_PLATE_T} —\nLEFT EDGE {fmt_mm(IBC_FOOT_TRAY_GAP)} CLEAR OF THE TRAY", color="#B03030", fs=5.5, ha="left", va="top", arrow_style="-|>", font=FONT)
     leader(ax, (RAIL_X0 + RAIL_X1) / 2, RAIL_ZT, RAIL_X1 + 54, RAIL_ZT + 40, "retaining bar (ring rail)", color=C_DIM, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
-    # nearest corridor lane (blue SV-01 → DV-01 return, Yd1241) — ghost, -Yd of this plane
-    ax.add_patch(Circle((4772, 235), OD / 2, facecolor="none", edgecolor=C_BLUE, lw=1.4, ls="--", zorder=9))
-    ax.text(4772, 219, "blue SV-01 → DV-01 return\n(Yd1241, ghost, −Yd)", fontsize=4.8, ha="center", va="top", color=C_BLUE, zorder=10, **FONT)
+    # nearest corridor lane (brown SV-01 → DV-01 return, Yd1241) — ghost, -Yd of this plane
+    ax.add_patch(Circle((4772, 235), OD / 2, facecolor="none", edgecolor=C_BROWN, lw=1.4, ls="--", zorder=9))
+    ax.text(4772, 219, "brown SV-01 → DV-01 return\n(Yd1241, ghost, −Yd)", fontsize=4.8, ha="center", va="top", color=C_BROWN, zorder=10, **FONT)
 
     notes = [
         "SECTION F-F NOTES",
         f"1. Far cantilever (Yd≈1286) — mirrors D-D on the far side of the corridor: arm off the FAR IBC upright (X{UP_X0}); foot X{fmt_num(FOOT_X0)}–{fmt_num(FOOT_X1)} on the {fmt_mm(SUB_ZT)} floor-anchor sub-plate, {fmt_mm(IBC_FOOT_TRAY_GAP)} clear of the tray.",
         "2. The ribbon loops over the NEAR cantilever only and drops into the corridor by Yd1120 — no line crosses this far cantilever.",
-        "3. The nearest corridor lane is the blue SV-01 → DV-01 return (Yd1241), just −Yd of this plane — ghosted.  See E-E for the lanes in-plane.",
+        "3. The nearest corridor lane is the brown SV-01 → DV-01 return (Yd1241), just −Yd of this plane — ghosted.  See E-E for the lanes in-plane.",
     ]
     draw_notes(ax, notes, X_LO + 8, Z_HI - 60, 7.4, fs=6.0,
                font=FONT, width=280, wrap=72, border_color=C_DIM, border_lw=0.7)
@@ -839,11 +839,11 @@ def sheet6():
     axB.text(WALKWAY_LEFT_X + WALKWAY_W / 2, zx(DECK_ZB + WALKWAY_GRATE_T + 3), "LEFT WALKWAY GRATE (LEVEL Z%d)" % DECK_ZB,
              fontsize=5.6, ha="center", va="bottom", color=C_DIM, **FONT)
     # spray carriage under the LEFT walkway (worst case) — envelope box floor→beam-top
-    cx = WALKWAY_LEFT_X + WALKWAY_W                      # 570 — beam inner end at the walkway edge
+    cx = WALKWAY_LEFT_X + WALKWAY_W                      # beam inner end at the walkway edge
     fz = tray_floor_z(cx, ydc)
     top_new = spray_beam_top_z(cx, ydc)
     axB.add_patch(Rectangle((cx - 40, zx(fz)), 150, zx(top_new - fz), fc="#C9D6E4", ec=C_OUT, lw=1.1, zorder=9))
-    axB.text(cx + 125, zx(fz + (top_new - fz) / 2), "Ø32 wheels +\n40×25 SS beam", fontsize=5.6,
+    axB.text(cx + 125, zx(fz + (top_new - fz) / 2), f"Ø{SPRAY_BAR_WHEEL_DIA} wheels +\n{fmt_shape(SPRAY_BAR_BEAM_W, SPRAY_BAR_BEAM_H)} SS beam", fontsize=5.6,
              ha="left", va="center", color=C_OUT, **FONT)
     # clearance dimension (new)
     draw_dim_v(axB, cx, zx(top_new), zx(DECK_ZB), f"{fmt_mm(DECK_ZB - top_new)} CLEAR", fs=7, right=True, font=FONT)

@@ -305,7 +305,7 @@ def draw_flush_section(ax):
                          closed=True, facecolor=C_CUSH, edgecolor=C_OUT, lw=0.6, zorder=10))
     # fastener (our conventional #30 ply-mount joint, SP1): 1/4-20 FLAT-HEAD machine screw from the
     # landing-leg side → captive pronged TEE-NUT in the ply corridor face.  Screw clamps leg→ply.
-    bx = px1 + 26
+    bx = px1 + LT + (LL - LT) / 2                  # mid of the landing leg's free length, clear of the screw leg
     # shank through the landing leg + into the ply to the tee-nut barrel
     ax.add_patch(Rectangle((bx - 2.5, yd_back - LT), 5, EQT + LT - 4, facecolor=C_CUSH, edgecolor="none", zorder=8))
     # countersunk flat head, flush in the landing-leg back face (widens to the outer face)
@@ -334,7 +334,7 @@ def draw_flush_section(ax):
 
     draw_dim_v(ax, X0 + 165, yd_back, yd_face, f"{fmt_mm(EQT)}", fs=6.2, right=True, font=FONT)
     draw_dim_h(ax, px1, px1 + LL, yd_back - LT - 30, fmt_stock(LL), fs=6.2, above=False, font=FONT)
-    ax.text((px0 + X0 + 120) / 2, yd_post_far + 46, "L-BRACKET FLUSH-MOUNT — PLAN SECTION (near wall; far wall mirrored)",
+    ax.text((px0 + X0 + 120) / 2, yd_post_far + 46, "DETAIL A — L-BRACKET FLUSH-MOUNT — PLAN SECTION (near wall; far wall mirrored)",
             ha="center", va="bottom", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
 
 
@@ -353,25 +353,30 @@ def draw_pclip(ax):
     _rect(ax, bx0, bz0, bx1 - bx0, EQT, C_PLY, ec=C_PLY_E, lw=1.4, z=2)
     ax.text(bx1 - 16, bz0 + EQT / 2, "18mm ply", ha="center", va="center", fontsize=6.2, color="#5C4A28", zorder=4, **FONT)
 
-    # riser Ø21 + EPDM cushion, sitting just above the board face
-    pcx, pcz = 44, bz1 + RP + 5
+    # riser Ø21 + EPDM cushion; the clip band's outer face rests ON the board face (nothing enters the ply)
+    CT = 1.0                                                      # clip band thickness (drawn)
+    rb = RP + 6.5
+    pcx, pcz = 44, bz1 + rb + CT / 2
     ax.add_patch(Circle((pcx, pcz), RP + 4, facecolor=C_CUSH, edgecolor="none", zorder=3))
     ax.add_patch(Circle((pcx, pcz), RP, facecolor=C_BROWN, edgecolor=C_OUT, lw=1.2, zorder=4))
 
     # P-clip band wrapping the cushion, one flat foot strap to the LEFT, screwed straight down
-    rb = RP + 6.5
     ax.add_patch(Arc((pcx, pcz), 2 * rb, 2 * rb, angle=0, theta1=235, theta2=195, lw=3.0, edgecolor=C_CLIP, zorder=5))
     footx = 10
     band_end_x = pcx - 9.5                                        # the ~235° band end, sitting on the board face
-    ax.plot([band_end_x, footx - 3], [bz1 + 2, bz1 + 2], color=C_CLIP, lw=3.0, zorder=5)   # foot strap along the board
-    ax.add_patch(Rectangle((footx - 9, bz1 - 1), 18, 4, facecolor=C_CLIP, edgecolor=C_OUT, lw=0.6, zorder=6))  # flat foot on the board
+    ax.plot([band_end_x, footx - 3], [bz1 + CT / 2, bz1 + CT / 2], color=C_CLIP, lw=3.0, zorder=5)   # foot strap along the board
+    ax.add_patch(Rectangle((footx - 9, bz1), 18, 2 * CT, facecolor=C_CLIP, edgecolor=C_OUT, lw=0.6, zorder=6))  # tab (two band layers) ON the board face
 
     # fastener: #10 WOOD SCREW into the ply — the P-clip only restrains the pipe (near-zero
     # load), so unlike the weight-bearing L-bracket it needs no captive tee-nut
     tipz = bz0 + 3
-    ax.add_patch(Polygon([(footx - 6, bz1 + 3), (footx + 6, bz1 + 3), (footx + 2.5, bz1 - 1), (footx - 2.5, bz1 - 1)],
-                         closed=True, facecolor=C_CUSH, edgecolor=C_OUT, lw=0.6, zorder=9))                                   # countersunk head in the foot
-    ax.add_patch(Polygon([(footx - 2.6, bz1 - 1), (footx + 2.6, bz1 - 1), (footx + 1.5, tipz + 3), (footx, tipz), (footx - 1.5, tipz + 3)],
+    ht = bz1 + 2 * CT                                              # pan head sits ON the tab
+    HW, HH = 9.4, 3.0                                              # #10 pan head: 0.37in dia × 0.12in tall
+    ax.add_patch(Polygon([(footx - HW / 2, ht), (footx + HW / 2, ht), (footx + HW / 2, ht + HH * 0.6), (footx + HW / 3, ht + HH),
+                          (footx - HW / 3, ht + HH), (footx - HW / 2, ht + HH * 0.6)],
+                         closed=True, facecolor=C_CUSH, edgecolor=C_OUT, lw=0.6, zorder=9))                                   # pan head on the tab
+    ax.add_patch(Rectangle((footx - 2.4, bz1), 4.8, ht - bz1, facecolor=C_CUSH, edgecolor="none", zorder=8))                  # shank through the tab
+    ax.add_patch(Polygon([(footx - 2.6, bz1), (footx + 2.6, bz1), (footx + 1.5, tipz + 3), (footx, tipz), (footx - 1.5, tipz + 3)],
                          closed=True, facecolor=C_CUSH, edgecolor=C_OUT, lw=0.5, zorder=7))                                   # tapered threaded shank → point (bites into ply, does NOT pass through)
     for tz in (bz1 - 4, bz1 - 9, bz1 - 14):
         ax.plot([footx - 2.4, footx + 2.4], [tz + 1.3, tz - 1.3], color="white", lw=0.7, zorder=8)                            # thread ticks
@@ -379,8 +384,8 @@ def draw_pclip(ax):
     leader(ax, pcx, pcz, pcx + 30, pcz + 26, "Ø21 riser", fs=6.2, color=C_BROWN, ha="left", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, pcx + RP + 2, pcz - 4, pcx + 34, pcz - 2, "EPDM cushion", fs=6.2, color=C_CUSH, ha="left", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, pcx - rb, pcz + 4, pcx - 8, pcz + 30, '1/2" loop clamp\n(3225T27)', fs=6.2, color=C_CLIP, ha="left", va="center", font=FONT, bbox=LBL_BG)
-    leader(ax, footx + 2, bz0 + 8, footx - 28, bz0 - 4, "#10 wood screw\n(pipe restraint only —\nno tee-nut needed)", fs=6.0, color=C_CUSH, ha="right", va="center", font=FONT, bbox=LBL_BG)
-    ax.text(34, 40, "P-CLIP DETAIL — MOUNTED AT RIGHT ANGLES TO THE BOARD", ha="center", va="bottom", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
+    leader(ax, footx + 2, bz0 + 8, footx - 28, bz0 - 4, "#10 pan-head wood screw\n(pipe restraint only —\nno tee-nut needed)", fs=6.0, color=C_CUSH, ha="right", va="center", font=FONT, bbox=LBL_BG)
+    ax.text(34, 40, "DETAIL B — P-CLIP, MOUNTED AT RIGHT ANGLES TO THE BOARD", ha="center", va="bottom", fontsize=8, fontweight="bold", color=C_OUT, **FONT)
 
 
 def draw_sheet2():
@@ -389,7 +394,7 @@ def draw_sheet2():
 
     fig.text(0.5, 0.955, "PUMP-RUN SUPPORT BOARDS — MOUNTING DETAILS", ha="center",
              fontsize=15, fontweight="bold", color=C_OUT, **FONT)
-    fig.text(0.5, 0.925, "Flush-mount L-bracket section · P-clip detail · fabrication schedule · all dims in mm",
+    fig.text(0.5, 0.925, "Detail A: flush-mount L-bracket section · Detail B: P-clip · fabrication schedule · all dims in mm",
              ha="center", fontsize=8.5, color=C_DIM, **FONT)
 
     ax_sec = fig.add_axes([0.05, 0.42, 0.46, 0.46]); ax_sec.set_facecolor(C_BG)
@@ -413,7 +418,7 @@ def draw_sheet2():
         ("Bracket screw", f"{TEK_PER_BRACKET * n_brk}", f"1/4in × 3/4in 82° flat-head thread-cutting (Type F, McMaster 92485A705), {TEK_PER_BRACKET} per bracket (SP2)"),
         ("Board mount screw", "—", "1/4-20 CSK machine screw + captive pronged tee-nut (SP1, board->bracket)"),
         ("P-clip (cushioned)", f"{n_clips}", '1/2" loop clamp, EPDM-lined (McMaster 3225T27)'),
-        ("P-clip screw", f"{n_clips}", '#10 x 1" wood screw, one per clip (pipe restraint only — no tee-nut)'),
+        ("P-clip screw", f"{n_clips}", '#10 × 3/4in pan-head wood screw, one per clip (pipe restraint only — no tee-nut; a 1in would come out the back of the 18mm board)'),
     ]
     y = 0.93
     step = 0.86 / len(rows)

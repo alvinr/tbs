@@ -2208,16 +2208,22 @@ LT_SIDE_SEAL_T      = 20     # drum side light-seal EPDM baffle thickness (X), c
 LT_BRG_OD           = 130    # SKF 6215 drum bearing OD (Ø75 × Ø130 × 25)
 APRON_BASE_TOP      = LT_CAGE_BOT - 10          # 130 — pull-out apron fixed base top, 10mm under the swept cage bottom
 APRON_STRIP_T       = 18                        # 18mm exterior ply (apron base + strips + lip/B2 battens)
-# Apron-base brush (drum-bay center): a 3/4in flanged strip brush screwed to the base's INTERIOR face, bristles standing up
-# past the base top into the swinging cage's back bottom rail (hingepanel Sheet 16 Detail G). The flange size is nominal
-# until the brush SKU is known; the overall height is fixed (3/4in is the shortest brush on the market).
-APRON_BRUSH_H       = 19.05    # overall height, flange bottom → bristle tip (3/4in)
-APRON_BRUSH_FL_H    = 7        # flange (backing) height — nominal
-APRON_BRUSH_FL_T    = 2.5      # flange thickness — nominal
+# Apron-base brush (drum-bay center): a 1in tight-seal strip brush (McMaster 74715T2, 1/8in SS backing) held in a
+# straight side-flange aluminum holder screwed to the base's INTERIOR face, bristles standing up past the base top into
+# the swinging cage's back bottom rail (hingepanel Sheet 16 Detail G). Holder size is nominal until its SKU is known.
+APRON_BRUSH_H       = 25.4     # brush overall, backing bottom → bristle tip (1in, 74715T2)
+APRON_BRUSH_BACKING = 3.18     # 1/8in square stainless backing
 APRON_BRUSH_REACH   = 2        # bristle tips this far past the cage bottom (light-tight sweep)
-APRON_BRUSH_Z0      = LT_CAGE_BOT + APRON_BRUSH_REACH - APRON_BRUSH_H   # 122.95 — flange bottom
-APRON_BRUSH_SCREW_PITCH = 150  # #8 pan-head wood screws through the flange into the ply face
+APRON_BRUSH_Z0      = LT_CAGE_BOT + APRON_BRUSH_REACH - APRON_BRUSH_H   # 116.6 — brush backing bottom
+APRON_HOLDER_T      = 6        # holder depth off the base face (flange + channel) — nominal; channel clear 3.4 > the 3.18 backing
+APRON_HOLDER_H      = 25       # holder flange height — nominal
+APRON_HOLDER_LIP    = 1.3      # channel lip above the backing top — nominal
+APRON_HOLDER_WALL   = 1.3      # holder wall (0.050in) — nominal
+APRON_HOLDER_Z1     = APRON_BRUSH_Z0 + APRON_BRUSH_BACKING + APRON_HOLDER_LIP   # holder top
+APRON_HOLDER_Z0     = APRON_HOLDER_Z1 - APRON_HOLDER_H                          # holder bottom
+APRON_BRUSH_SCREW_PITCH = 150  # #8 × 5/8in pan-head screws (91555A118) through the holder flange into the ply face
 APRON_BRUSH_SCREW_L = 15.9     # #8 × 5/8in
+APRON_BRUSH_SCREW_Z = (APRON_HOLDER_Z0 + APRON_BRUSH_Z0 - APRON_HOLDER_WALL) / 2   # screw row, in the flange below the channel
 APRON_CHAM          = APRON_STRIP_T             # 18 — 45° base↔strip chamfer across the thickness
 APRON_LIP_DROP      = 36     # lip batten B1 downstand below the corner leaf bottom (the strip-top register)
 APRON_B2_GAP        = 4      # strip batten B2 top sits this far under the lip downstand bottom

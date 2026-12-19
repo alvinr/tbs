@@ -15,7 +15,7 @@ Rule: a side issue found mid-task goes on this list as **parked**, then we retur
 Close an item here when it lands (commit hash), and move the next queued thread up.
 
 **Open — sourcing follow-ups**
-- [ ] Re-send lighttrap / construction / overview for the apron brush (74715T207 in the 8813T54 holder) — source + 2D committed, held on request until the brush/holder were settled.
+- [ ] TR rail-brake disc springs (fp-tr-brake-springs): the McMaster conical springs for a 9mm shaft (96445K452 0.7mm, 96445K241 1.0mm, chrome-vanadium) are far too stiff — 0–421 N on the ±0.3mm stack-up vs the 171–206 N roller limit. Source the DIN 2093 C 18 × 9.2 × 0.45 stainless from a disc-spring supplier, or redesign the brake.
 
 **Done — film-plane cleanup** (2026-12-15 → 12-16; move off this list at the next update)
 - [x] Pinhole centred on the image, X2442 / Z1253.5 (c142ec866)

@@ -1276,8 +1276,8 @@ PARTS: list[Part] = [
               f"(pressure disc under the springs, thrust disc under the stud tip). The UHMW pad Ø{FP_TR_BRAKE_SPRING_OD} × {XSLIDE_UHMW_T:g}mm comes from fp-pad-stock. "
               f"Material: 304 offcuts (hanger plate + Ø22 bar end). Leg → TR carriage plate: 2× fp-brake-seat-screw, match-drilled + tapped M4."),
     Part("fp-tr-brake-springs", "Disc spring DIN 2093 (EN 16983) series C, 18 × 9.2 × 0.45mm, stainless 1.4310 — TR brake force limit", "fasteners-hardware",
-         "film", 1, "pk", 6, 12, "McMaster-Carr", "Lee Spring",
-         spec=f"SKU pending — source to this spec: De 18mm, Di 9.2mm, t 0.45mm, h0 0.6mm (free height l0 1.05mm), series C, no flats, "
+         "film", 1, "pk", 6, 12, "Springmasters", part_no="D1892045", url="https://www.springmasters.com/disc-springs/din-2093/",
+         spec=f"Springmasters D1892045 (UK; DIN 2093 stock list, 2026-12-19): 18 × 9.2 × 0.45, cone 0.6, total 1.05 — the exact size; their table gives 214 N at 75% deflection, matching the Almen–László calc for spring steel (E 206 GPa). ORDER IN STAINLESS 1.4310 if offered (197 N at the stop, 171–206 N band); their stock spring steel runs 186–223 N on the same stack-up (+8%) — acceptable, wax/oil it (dry TR corner). McMaster (96445K452/K241, 0.7/1.0mm) and Lee Spring (no 9.2 ID at 18 OD; nearest M00620-0050 ×4 → 162–223 N + a 2.1mm taller stack) were checked and rejected 2026-12-19. Price pending — enquire. Spec: De 18mm, Di 9.2mm, t 0.45mm, h0 0.6mm (free height l0 1.05mm), series C, no flats, "
               f"1.4310 / 301 stainless (E 190 GPa); load 111 / 171 / 197 / 206 N at 0.25 / 0.5 / 0.75 / 1.0 h0. {FP_TR_BRAKE_SPRING_N} used, stacked in SERIES "
               f"(opposed), guided on the OD in the Ø{FP_TR_BRAKE_CUP_BORE:g} cup bore; the knob hub bottoms on the ledge with the stack at "
               f"{FP_TR_BRAKE_SPRING_H:g}mm = {FP_TR_BRAKE_FORCE} N (0.75 h0 per disc). ±0.3mm stack-up gives 171–206 N (Sheet F3 View C4). "

@@ -732,7 +732,7 @@ LT_HOUSING_RIVET_N = 2 * LT_HOUSING_RIVETS_PER_ARC   # 12 per top/bottom edge (2
 # McMaster 74405T126 tight-seal strip brush — 5/16in (7.94mm) square metal backing, 1in overall,
 # 0.010in BLACK nylon; black bristles absorb stray light, the dense fill blocks it. Each strip
 # slides into a McMaster 8813T426 center-channel aluminum holder: a 1.25in flat flange BONDED
-# (DP8010) + blind-riveted to the drum OD either side of the channel, the channel hanging below
+# (DP8010) + blind-riveted to the drum OD (one row along one side of the channel), the channel hanging below
 # it so the bristles exit at 90° to the flange, across the gap; bristles lay over onto the bore.
 # 8 ft (2.44m) stock → ONE continuous piece per strip. The strips stop short of the end-seal
 # bands (LT_END_SEAL_W) at the drum's top and bottom.
@@ -744,6 +744,7 @@ LT_WIPER_HOLDER_W  = 1.27   # holder wall (mm) — 0.050in (8813T426)
 LT_WIPER_HOLDER_H  = 12.19  # holder overall height, flange face → slot face (mm) — 0.480in (8813T426)
 LT_WIPER_HOLDER_FL = 31.75  # holder flange width (mm) — 1.250in (8813T426)
 LT_WIPER_HOLDER_CH = 11.43  # holder channel outer width (mm) — 0.450in (8813T426)
+LT_HOLDER_RIVET_PITCH = 120 # holder flange → drum OD blind rivets: ONE row along one side of the channel (mm pitch); the DP8010 bond is primary
 # Drum-end light seal — a black closed-cell foam band bonded to the housing bore at the top and
 # bottom of the drum, wiped by the drum OD; closes the ends of the running gap. Thicker than
 # the gap so it stays compressed. Four arcs (the housing's two 100° arcs, top + bottom).

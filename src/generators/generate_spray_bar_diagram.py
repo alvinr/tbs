@@ -177,7 +177,7 @@ def draw_sheet1():
     CUT_X = int(pole_x) + 300
     X_LO = -100
     X_HI = CUT_X + 150
-    Z_LO = -50
+    Z_LO = -110
     PIPE_SKIP = 500
     HBREAK2_Z = 250
     Z_HI = 800
@@ -215,7 +215,7 @@ def draw_sheet1():
                  fc=C_TRAY, ec=C_OUT, lw=1.0, zorder=5))
 
     tray_lbl_x = (tray_x_l + pole_x) / 3
-    leader(ax, tray_lbl_x, FLOOR_LOCAL - TRAY_FLOOR_Z / 2, tray_lbl_x + 60, Z_LO + 6,
+    leader(ax, tray_lbl_x, FLOOR_LOCAL - TRAY_FLOOR_Z / 2, tray_lbl_x + 60, Z_LO + 65,
            "PROCESSING TRAY (304 SS) ON TAPERED HDPE SHIMS", fs=5, color=C_DIM, font=FONT, zorder=10, lbl_bg=True)
 
     # ── Left walkway grating (X=280-580) ─────────────────────────────────
@@ -425,18 +425,19 @@ def draw_sheet1():
     # ── Centerline through beam and slit ─────────────────────────────────
     ax.plot([pole_x, pole_x], [Z_LO, Z_HI - 200],
             color=C_CL, lw=0.8, ls=(0, (10, 4, 2, 4)), zorder=1.5)
-    ax.text(pole_x - 1, Z_LO, "CL BEAM CENTER",
-            ha="center", va="bottom", fontsize=4.5, color=C_CL, **FONT, zorder=2)
+    ax.text(pole_x - 1, Z_LO - 3, "CL BEAM CENTER",
+            ha="center", va="top", fontsize=4.5, color=C_CL, **FONT, zorder=2)
 
     # ── Dimensions ───────────────────────────────────────────────────────
-    draw_dim_h(ax, beam_x_l, beam_vis_r, BEAM_Z_BOT - 50,
+    draw_dim_h(ax, beam_x_l, beam_vis_r, Z_LO + 30,
                f"{fmt_mm(beam_length)} BEAM (CONTINUES →)", fs=5, font=FONT, above=False, lbl_bg=True)
 
     draw_dim_v(ax, beam_x_l - 150, 0, GRATE_Z_TOP,
                f"{fmt_mm(WALKWAY_H)} DECK", fs=5, font=FONT)
 
-    draw_dim_v(ax, CUT_X + 60, FLOOR_LOCAL, BEAM_Z_BOT,
-               f"{fmt_mm(BEAM_Z_BOT - FLOOR_LOCAL)}\nBEAM CLR", fs=4.5, font=FONT, right=True)
+    draw_dim_v(ax, CUT_X + 60, FLOOR_LOCAL, BEAM_Z_BOT, "", fs=4.5, font=FONT, right=True)
+    ax.text(CUT_X + 75, (FLOOR_LOCAL + BEAM_Z_BOT) / 2, f"{fmt_mm(BEAM_Z_BOT - FLOOR_LOCAL)}\nBEAM CLR",
+            ha="left", va="center", fontsize=4.5, color=C_DIM, **FONT, zorder=15)
 
     draw_dim_v(ax, BV05_X - 60, 0, bv_z,
                f"{fmt_mm(round(bv_z_real))} BV-06", fs=4.5, font=FONT)
@@ -494,7 +495,7 @@ def draw_sheet1():
     ax.plot([carriage_cx, carriage_cx], [FLOOR_LOCAL, BEAM_Z_BOT],
             color=C_FRAME, lw=1.0, ls="--", zorder=10)
     leader(ax, carriage_cx + 10, FLOOR_LOCAL - 3,
-           carriage_cx + 300, FLOOR_LOCAL + 140,
+           carriage_cx + 40, Z_LO + 65,
            "CARRIAGE\n(SEE CROSS SECTION)",
            fs=5, color=C_WHEEL, font=FONT, zorder=15)
 
@@ -505,7 +506,7 @@ def draw_sheet1():
                  fc="none", ec="#CC0000", lw=1.5, ls="--", zorder=20))
     ax.text(callout_cx, BEAM_Z_TOP + 30,
             "DETAIL A", ha="center", va="bottom", fontsize=7, color="#CC0000",
-            fontweight="bold", **FONT, zorder=20)
+            fontweight="bold", **FONT, zorder=20, bbox=LBL_BG)
 
     # ── Title block ──────────────────────────────────────────────────────
     ax_tb = fig.add_axes([0.04, 0.005, 0.92, 0.04])
@@ -587,8 +588,8 @@ def draw_sheet2():
     # weld tick at the base↔lip junction
     ax2.add_patch(Circle((tray_yd_start, shim_top + TRAY_FLOOR_Z), 2.6,
                   fc="none", ec="#B03030", lw=1.0, zorder=6))
-    ax2.text(340, FLOOR_LOCAL + PROC_TRAY_RIM + 4,
-             "WELDED 304-SS PAN (base + lip welded) — lifted whole on the shim ramp",
+    ax2.text(366, FLOOR_LOCAL + PROC_TRAY_RIM + 4,
+             "WELDED 304-SS PAN (base + lip welded)\n— lifted whole on the shim ramp",
              ha="center", va="bottom",
              fontsize=6, color=C_DIM, style="italic", **FONT, zorder=10)
     leader(ax2, (tray_yd_start + C_YD_HI) / 2, shim_top / 2,
@@ -718,7 +719,7 @@ def draw_sheet2():
            '3/4" LDPE POLY MANIFOLD\n(SIDE-MOUNTED)',
            fs=5.5, color=C_POLY, font=FONT, zorder=15)
 
-    leader(ax2, c_beam_r - BEAM_T, BEAM_Z_TOP - BEAM_H / 4, c_beam_r + 14, BEAM_Z_TOP + 16,
+    leader(ax2, c_beam_r - BEAM_T, BEAM_Z_TOP - BEAM_H / 4, c_beam_r + 18, BEAM_Z_TOP + 16,
            BEAM_SECT_LABEL, fs=6, color=C_FRAME, font=FONT, zorder=15)
 
     # ── Cheeks (section at the cheek bolts): a 304 angle per wing — vertical leg on the beam face, through-bolted
@@ -750,12 +751,12 @@ def draw_sheet2():
     ax2.add_patch(Rectangle((CARRIAGE_YD_CENTER + g2, tb_z - SPRAY_M5_AF / 2), SPRAY_M5_NYLOC_H, SPRAY_M5_AF,
                   fc=C_BOLT, ec=C_FRAME, lw=0.5, zorder=11))
 
-    leader(ax2, CARRIAGE_YD_CENTER - g2 - SPRAY_M5_HEAD_H, tb_z, CARRIAGE_YD_CENTER - 62, tb_z + 10,
+    leader(ax2, CARRIAGE_YD_CENTER - g2 - SPRAY_M5_HEAD_H, tb_z, CARRIAGE_YD_CENTER - 62, tb_z + 19,
            f"M5×{SPRAY_CHEEK_BOLT_L} THROUGH-BOLT + NYLOC\n(304 CRUSH TUBE INSIDE)",
-           fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=15)
-    leader(ax2, CARRIAGE_YD_CENTER - BEAM_W / 2 - ch_t / 2, ch_z0 + ch_leg * 0.4, CARRIAGE_YD_CENTER - 62, tb_z + 1,
+           fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=15, relpos=(1, 0.5))
+    leader(ax2, CARRIAGE_YD_CENTER - BEAM_W / 2 - ch_t / 2, ch_z0 + ch_leg * 0.4, CARRIAGE_YD_CENTER - 62, tb_z + 11,
            f"304 ANGLE CHEEK {fmt_in(ch_leg)}×{fmt_in(ch_leg)}×{fmt_in(ch_t)}\n(EACH SIDE, SHEET 12)",
-           fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=15)
+           fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=15, relpos=(1, 0.5))
     leader(ax2, CARRIAGE_YD_CENTER - SPRAY_CHEEK_WING_Y, plate_bot_z - SPRAY_M5_HEAD_H, CARRIAGE_YD_CENTER - 4,
            FLOOR_LOCAL + 7, f"M5×{SPRAY_CHEEK_WING_BOLT_L} CHEEK → WING\n(HEAD UNDER, NYLOC ON TOP)",
            fs=4.5, color=C_BOLT, ha="center", font=FONT, zorder=15, lbl_bg=True)
@@ -780,9 +781,10 @@ def draw_sheet2():
                  color=C_WATER, lw=1.1, alpha=0.75, zorder=9.3)
     ax2.plot([spray_lx, spray_rx], [spray_base_z, spray_base_z],        # wetted base line
              color=C_WATER, lw=1.1, alpha=0.75, zorder=9.3)
-    leader(ax2, spray_apex_x, (nz_tip_z + spray_base_z) / 2,
-           spray_rx + 10, spray_base_z + 5,
-           "45° SPRAY FAN",
+    fan_lbl_z = nz_tip_z - (nz_tip_z - spray_base_z) / 4
+    leader(ax2, spray_apex_x + spray_half / 4, fan_lbl_z,
+           spray_rx + 6, fan_lbl_z,
+           "45° SPRAY\nFAN",
            fs=4.5, color=C_BLUE, font=FONT, zorder=15)
     leader(ax2, nz_barb_y + 2, pipe_cz, nz_barb_y + 15, pipe_cz + 5,
            f"90° DOWN-JET ×{N_NOZZLES}\n(SIDE-TAP BARB)",
@@ -931,7 +933,7 @@ def draw_sheet2():
            fs=4.5, color=C_BOLT, ha="right", font=FONT, zorder=20)
 
     leader(ax2, bj_yd - COLLAR_OD / 2, pinch_z + COLLAR_H / 2,
-           bj_yd - 58, pinch_z + 5,
+           bj_yd - 58, pinch_z + 3,
            "25mm CLAMP COLLAR\n(pinches slit tube\nonto the spigot)",
            fs=4.5, color=C_BOLT, font=FONT, zorder=20)
     leader(ax2, bj_yd + ADAPT_OD / 2, (adapt_bot_z + arm_base_z_bj) / 2,
@@ -965,7 +967,7 @@ def draw_sheet2():
 
     # wheel diameter (Ø32) — true circle in this view; dim on the left wheel
     draw_dim_v(ax2, wheel1_yd - WHEEL_DIA / 2 - 20, WHEEL_AXLE_Z - WHEEL_DIA / 2,
-               WHEEL_AXLE_Z + WHEEL_DIA / 2, f"{fmt_dia(WHEEL_DIA)}", fs=5, font=FONT)
+               WHEEL_AXLE_Z + WHEEL_DIA / 2, f"{fmt_dia(WHEEL_DIA)}", fs=5, font=FONT, right=True)
 
     # under-grate clearance — measured from the carriage's HIGHEST part (was the wheel plate)
     clearance_c = GRATE_Z_BOT - carriage_top_z
@@ -980,15 +982,19 @@ def draw_sheet2():
 
     # beam-bottom clearance above the (raised) tray floor — was measured from the sheet
     # thickness TRAY_FLOOR_Z(2) instead of the floor top FLOOR_LOCAL(20)
-    draw_dim_v(ax2, c_beam_l - 36, FLOOR_LOCAL, BEAM_Z_BOT,
-               f"{fmt_mm(BEAM_Z_BOT - FLOOR_LOCAL)}\nBEAM CLR", fs=4.5, font=FONT)
+    draw_dim_v(ax2, c_beam_l - 36, FLOOR_LOCAL, BEAM_Z_BOT, "", fs=4.5, font=FONT)
+    ax2.text(c_beam_l - 38, (FLOOR_LOCAL + BEAM_Z_BOT) / 2, f"{fmt_mm(BEAM_Z_BOT - FLOOR_LOCAL)}\nBEAM CLR",
+             ha="right", va="center", fontsize=4.5, color=C_DIM, **FONT, zorder=15)
     # carriage underside — the axle-saddle hump is the lowest part of the carriage (wheels aside)
     draw_dim_v(ax2, wheel2_yd + SPRAY_CARRIAGE_STRAP_RI + SPRAY_CARRIAGE_STRAP_T + 6, FLOOR_LOCAL,
-               FLOOR_LOCAL + SPRAY_CARRIAGE_BOTTOM_CLR,
-               f"{fmt_mm(SPRAY_CARRIAGE_BOTTOM_CLR)}\nCARRIAGE CLR", fs=4.5, font=FONT, right=True, lbl_bg=True)
+               FLOOR_LOCAL + SPRAY_CARRIAGE_BOTTOM_CLR, "", fs=4.5, font=FONT, right=True)
+    ax2.text(wheel2_yd + SPRAY_CARRIAGE_STRAP_RI + SPRAY_CARRIAGE_STRAP_T + 8,
+             FLOOR_LOCAL + SPRAY_CARRIAGE_BOTTOM_CLR / 2, f"{fmt_mm(SPRAY_CARRIAGE_BOTTOM_CLR)}\nCARRIAGE CLR",
+             ha="left", va="center", fontsize=4.5, color=C_DIM, **FONT, zorder=15)
     # jet orifice height above the floor
-    draw_dim_v(ax2, nz_body_y + SPRAY_JET_BODY_W + 3, FLOOR_LOCAL, FLOOR_LOCAL + SPRAY_JET_TIP_RISE,
-               f"{fmt_mm(SPRAY_JET_TIP_RISE)}\nJET TIP", fs=4.5, font=FONT, right=True, lbl_bg=True)
+    draw_dim_v(ax2, spray_rx + 3, FLOOR_LOCAL, FLOOR_LOCAL + SPRAY_JET_TIP_RISE, "", fs=4.5, font=FONT, right=True)
+    ax2.text(spray_rx + 5, FLOOR_LOCAL + SPRAY_JET_TIP_RISE / 4, f"{fmt_mm(SPRAY_JET_TIP_RISE)}\nJET TIP",
+             ha="left", va="center", fontsize=4.5, color=C_DIM, **FONT, zorder=15)
 
     draw_dim_h(ax2, wk_yd_l, wk_yd_r, GRATE_Z_TOP + 5,
                f"{fmt_mm(WALKWAY_W)} WALKWAY", fs=5, font=FONT)
@@ -1115,11 +1121,11 @@ def draw_sheet3():
                    SLIT_WIDTH, far_slit_bot - far_slit_top,
                    fc="#FF4444", ec="#CC0000", lw=1.5, alpha=0.6, zorder=7))
 
-    leader(ax_p, pole_x, -10,
-           pole_x - 500, -220,
+    leader(ax_p, slit_x, (near_slit_top + near_slit_bot) / 2,
+           pole_x - 120, near_slit_bot + 130,
            f"{fmt_mm(SLIT_WIDTH)} SLIT @ BEAM CENTER\n(WALKWAY EDGE TO TRAY LIP —\n"
            f"NEAR {fmt_mm(near_slit_bot - near_slit_top)}, FAR {fmt_mm(far_slit_bot - far_slit_top)})",
-           fs=5, color="#CC0000", font=FONT, zorder=20)
+           fs=5, color="#CC0000", ha="right", font=FONT, zorder=20)
 
     ax_p.plot([pole_x, pole_x], [-5, WALKWAY_W + 5],
               color="#CC0000", lw=0.8, ls="-.", zorder=6.5)
@@ -1230,14 +1236,14 @@ def draw_sheet4():
 
     # labels (into the open space above / right / below)
     fold_tip = (apex + od + od * np.cos(np.radians(135)), (y_p + y_t) / 2 + od * np.sin(np.radians(135)))
-    leader(ax_a, *fold_tip, 40, 140, "180° FOLD-BACK — LEVEL,\nTAIL AWAY FROM THE BEAM",
-           fs=5.5, color=C_POLY, ha="right", font=FONT, zorder=20, bbox=LBL_BG)
+    leader(ax_a, *fold_tip, 63, 140, "180° FOLD-BACK — LEVEL,\nTAIL AWAY FROM THE BEAM",
+           fs=5.5, color=C_POLY, font=FONT, zorder=20, bbox=LBL_BG)
     leader(ax_a, clip_x + SPRAY_MANIFOLD_CLIP_T, y_t + 4, 112, 104,
            "FIGURE-8 END CLAMP\n(DRIPDEPOT 1533)", fs=5.5, color=C_FRAME, font=FONT, zorder=20)
-    leader(ax_a, 125, y_p + 4, 120, 72, '3/4" LDPE MANIFOLD', fs=5.5, color=C_POLY, font=FONT, zorder=20)
-    leader(ax_a, jet_x + SPRAY_NOZZLE_TIP_D / 2, y_p + SPRAY_JET_Y_OFF, 105, -48,
+    leader(ax_a, 125, y_p + 4, X_HI - 3, y_p + 4, '3/4" LDPE MANIFOLD', fs=5.5, color=C_POLY, font=FONT, zorder=20)
+    leader(ax_a, jet_x + SPRAY_NOZZLE_TIP_D / 2, y_p + SPRAY_JET_Y_OFF, X_HI - 3, y_p + SPRAY_JET_Y_OFF + 20,
            "END JET (SIDE TAP, OUTBOARD)", fs=5.5, color=C_NOZZLE, font=FONT, zorder=20)
-    leader(ax_a, 150, -BEAM_W / 4, 125, -75, BEAM_SECT_LABEL, fs=5.5, color=C_FRAME, font=FONT, zorder=20)
+    leader(ax_a, 150, -BEAM_W / 4, X_HI - 3, -BEAM_W / 4, BEAM_SECT_LABEL, fs=5.5, color=C_FRAME, font=FONT, zorder=20)
     leader(ax_a, SPRAY_CARRIAGE_X_C, -wing_out + 20, -22, -wing_out - 4, "CARRIAGE WING\n(SHEET 10)",
            fs=5.5, color=C_FRAME, ha="right", font=FONT, zorder=20)
     leader(ax_a, 3, -BEAM_W / 2 - SPRAY_CHEEK_LEG + 3, -22, -BEAM_W / 2 - SPRAY_CHEEK_LEG + 14, "CHEEK\n(SHEET 12)",
@@ -1249,7 +1255,9 @@ def draw_sheet4():
                    (jet_x, y_p + r)):
         ax_a.plot([xw, xw], [yw, y_d + 46], **WIT)
     draw_dim_h(ax_a, SPRAY_CARRIAGE_X0, apex, y_d + 42, f"{fmt_mm(SPRAY_MANIFOLD_END_IN_TUBE)} BEAM END → APEX", fs=5, font=FONT)
-    draw_dim_h(ax_a, wing_x1, apex, y_d + 28, f"{fmt_mm(SPRAY_MANIFOLD_END_CLR)} CLR", fs=5, font=FONT)
+    draw_dim_h(ax_a, wing_x1, apex, y_d + 28, "", fs=5, font=FONT)
+    ax_a.text(wing_x1 - 2, y_d + 28, f"{fmt_mm(SPRAY_MANIFOLD_END_CLR)} CLR", ha="right", va="center", fontsize=5,
+              color=C_DIM, **FONT, zorder=15)
     draw_dim_h(ax_a, apex, jet_x, y_d + 14, f"{fmt_mm(SPRAY_NOZZLE_END_INSET)} END JET", fs=5, font=FONT)
     draw_dim_h(ax_a, apex, clip_x, y_d, f"{fmt_mm(SPRAY_MANIFOLD_FOLD_L)} CLAMP", fs=5, font=FONT)
 
@@ -1271,7 +1279,7 @@ def draw_sheet4():
     for yc in (y_p, y_t):
         ax_s.add_patch(Circle((yc, zc), r, fc=C_POLY, ec=C_FRAME, lw=0.8, zorder=3))
         ax_s.add_patch(Circle((yc, zc), POLY_ID / 2, fc=C_WATER, ec=C_FRAME, lw=0.4, alpha=0.6, zorder=3.1))
-    leader(ax_s, y_t + r, zc - 6, y_t + 8, -16, "TAIL (FOLDED BACK)", fs=5, color=C_POLY, font=FONT)
+    leader(ax_s, y_t + r, zc - 6, y_t + 8, -8, "TAIL (FOLDED BACK)", fs=5, color=C_POLY, font=FONT)
     leader(ax_s, y_p - r * 0.5, zc + r * 0.87, y_p - 8, zc + r + 12, "MANIFOLD", fs=5, color=C_POLY, ha="right",
            font=FONT)
     leader(ax_s, y_t + rim * 0.7, zc + rim * 0.7, y_t + 10, BEAM_H + 10, "FIGURE-8 CLAMP", fs=5, color=C_FRAME,
@@ -1428,7 +1436,7 @@ def draw_sheet5():
 
     # ── Labels ───────────────────────────────────────────────────────────
     leader(ax_w, cox + wh_x, WHEEL_SPACING_YD / 2 + wh_y - 4,
-           cox + 120, WHEEL_SPACING_YD / 2 + 10,
+           cox + 95, WHEEL_SPACING_YD / 2 + 10,
            f"{fmt_dia(WHEEL_DIA)} WHEEL THROUGH SLOT\nIN WING ({fmt_mm(WHEEL_WIDTH)} TREAD)",
            fs=5, color=C_WHEEL, font=FONT, zorder=20)
 
@@ -1443,7 +1451,7 @@ def draw_sheet5():
            fs=5, color=C_FRAME, font=FONT, zorder=20)
 
     leader(ax_w, clx + SPRAY_CARRIAGE_FOOT_W, -clp_half + 4,
-           clx + SPRAY_CARRIAGE_FOOT_W + 60, -clp_half - 40,
+           clx + SPRAY_CARRIAGE_FOOT_W + 45, -clp_half - 30,
            f"304 CHEEK ×2 — 2× M5 THROUGH-BOLTS + 4× M5 WING BOLTS",
            fs=5, color=C_FRAME, font=FONT, zorder=20)
 
@@ -1463,13 +1471,15 @@ def draw_sheet5():
               zorder=20)
     y_m = wing_out + 14
     tie1 = bx0 + spray_manifold_tie_xs()[0] - SPRAY_BEAM_X_L
-    leader(ax_w, tie1, -BEAM_W / 2 - SPRAY_MANIFOLD_TIE_T, tie1 - 30, -BEAM_W / 2 - 34,
+    leader(ax_w, tie1, -BEAM_W / 2 - SPRAY_MANIFOLD_TIE_T, tie1 + 20, -BEAM_W / 2 - 34,
            f"NYLON TIE ×{SPRAY_MANIFOLD_TIES}\n@ {fmt_mm(SPRAY_MANIFOLD_TIE_PITCH)} (SHEET 9)", fs=5, color=C_TIE,
-           ha="right", font=FONT, zorder=20)
+           font=FONT, zorder=20)
     for xw, y0w in ((wx0, wing_out), (wx1, wing_out), (apex_x, BEAM_W / 2 + 2 * POLY_OD)):
         ax_w.plot([xw, xw], [y0w, y_m + 18], **WIT)
     draw_dim_h(ax_w, wx0, apex_x, y_m + 14, f"{fmt_mm(SPRAY_MANIFOLD_END_IN_TUBE)} MANIFOLD END", fs=5, font=FONT)
-    draw_dim_h(ax_w, wx1, apex_x, y_m, f"{fmt_mm(SPRAY_MANIFOLD_END_CLR)} CLR", fs=5, font=FONT)
+    draw_dim_h(ax_w, wx1, apex_x, y_m, "", fs=5, font=FONT)
+    ax_w.text(wx1 - 2, y_m, f"{fmt_mm(SPRAY_MANIFOLD_END_CLR)} CLR", ha="right", va="center", fontsize=5, color=C_DIM,
+              **FONT, zorder=15)
 
     # ── Notes (below the drawing) ────────────────────────────────────────
     draw_notes(ax_w, [
@@ -1812,14 +1822,14 @@ def draw_sheet7():
     # labels
     leader(ax_cf, py, zc - SPRAY_FEED_TEE_D / 2, py + 14, -24,
            "3/4×3/4×1/2in BARBED TEE\n(DRIPDEPOT 14683), BRANCH +Yd", fs=5, color=C_FRAME, font=FONT, zorder=20)
-    leader(ax_cf, stub0 + SPRAY_FEED_STUB_L / 2, zc - hr, stub0 + 46, zc - 30,
+    leader(ax_cf, stub0 + SPRAY_FEED_STUB_L / 2, zc - hr, stub0 + 46, zc - 41,
            f"1/2in HOSE STUB, {fmt_mm(SPRAY_FEED_STUB_L)}\n(CUT FROM THE SUPPLY HOSE)", fs=5, color=C_HOSE, font=FONT,
            zorder=20)
     leader(ax_cf, ey + SPRAY_FEED_ELBOW_D / 2, zc + 4, ey + 18, zc + 34,
            "1/2 × 1/2in 90°\nBARBED ELBOW", fs=5, color=C_FRAME, font=FONT, zorder=20)
     leader(ax_cf, ey + hr, zc + body + 8, ey + 18, zc + 76,
            "1/2in BRAIDED SUPPLY\nHOSE (FROM BV-06,\nDOWN THE ARM)", fs=5, color=C_HOSE, font=FONT, zorder=20)
-    leader(ax_cf, -bw2, BEAMH * 0.3, -bw2 - 8, -24, BEAM_SECT_LABEL, fs=5, color=C_FRAME, ha="right", font=FONT,
+    leader(ax_cf, -bw2, BEAMH * 0.3, -bw2 - 8, -12, BEAM_SECT_LABEL, fs=5, color=C_FRAME, ha="right", font=FONT,
            zorder=20)
     leader(ax_cf, SPRAY_JOINT_DOME_D / 2, BEAMH + SPRAY_JOINT_FLANGE_T + 4, SPRAY_JOINT_DOME_D / 2 + 14,
            BEAMH + SPRAY_JOINT_FLANGE_T + 8, "igus GFSM-10 BALL JOINT\n4× #10 SELF-DRILLERS → BEAM TOP",
@@ -1889,9 +1899,9 @@ def draw_sheet7():
            fs=5, color=C_POLY, font=FONT, zorder=20)
     leader(ax_nz, body_x1, pz, body_x1 + 4, pz + 9, "90° DOWN-JET (DIG 110B)\nBARB AT 3 O'CLOCK,\nORIFICE DOWN",
            fs=5, color=C_NOZZLE, font=FONT, zorder=20)
-    leader(ax_nz, ro - POLY_WALL / 2, pz - SPRAY_JET_NECK_D / 2 - 0.5, 2, -6,
+    leader(ax_nz, ro - POLY_WALL / 2, pz - SPRAY_JET_NECK_D / 2 - 0.5, bx0 + 4, SPRAY_BAR_BEAM_BOT_RISE / 2,
            f"JET HOLE IN THE {fmt_mm(POLY_WALL)} WALL:\nPUNCH WITH THE 1/4in BARB\nHOLE PUNCH (spray-hole-punch)",
-           fs=5, color="#CC0000", font=FONT, zorder=20, lbl_bg=True)
+           fs=5, color="#CC0000", font=FONT, zorder=20, relpos=(1, 0.5))
     leader(ax_nz, bx0 + BEAMH / 2, SPRAY_BAR_BEAM_BOT_RISE + BEAMH, bx0 + 6, n_yt - 18, BEAM_SECT_LABEL,
            fs=5, color=C_FRAME, font=FONT, zorder=20)
     ax_nz.text(bx0 + 2, -7, "TRAY FLOOR (TOP)", ha="left", va="center", fontsize=4.5, color=C_DIM,
@@ -2057,14 +2067,15 @@ def draw_sheet8():
     leader(ax, seam - 45, z_l + T, seam - 72, z_l + T + 8,
            "UPHILL PANEL\n(laps OVER — shingle)", fs=6.5, color=C_FRAME, font=FONT)
     leader(ax, seam + 55, z_r - T, seam + 60, z_r - T - 13, "DOWNHILL PANEL", fs=6.5, color=C_FRAME, font=FONT)
-    leader(ax, seam + LAP / 2, z_r + SIL / 2, seam + 34, z_r - 22,
+    leader(ax, seam + LAP * 0.8, z_r + SIL / 2, seam + 34, z_r - 22,
            "SILICONE BED (lap)\n+ top bead (step)", fs=6.5, color="#a04030", font=FONT)
     leader(ax, bx - 3, z_r - T - 6, bx - 34, z_r - T - 16,
            "M6×16 316-SS + serrated\nflange nut, ×12 along the seam", fs=6.5, color=C_BOLT_L, font=FONT)
 
     # Dims
     draw_dim_h(ax, seam, seam + LAP, z_l + T + 7, f"{fmt_mm(LAP)} LAP", fs=6, font=FONT)
-    draw_dim_v(ax, seam - 82, z_l, z_l + T, "1.5mm", fs=5.5, font=FONT)
+    draw_dim_v(ax, seam - 82, z_l, z_l + T, "", fs=5.5, font=FONT)
+    ax.text(seam - 87, z_l + T / 2, "1.5mm", ha="right", va="center", fontsize=5.5, color=C_DIM, **FONT)
 
     ax.text(seam, 42, "TRAY CENTER-SEAM LAP JOINT — SECTION ACROSS THE SEAM",
             ha="center", va="top", fontsize=8, color=C_FRAME, fontweight="bold", **FONT)
@@ -2072,7 +2083,7 @@ def draw_sheet8():
             ha="center", va="top", fontsize=5.5, color=C_DIM, **FONT)
 
     # Notes
-    ax_n = fig.add_axes([0.05, 0.08, 0.90, 0.18]); ax_n.axis("off")
+    ax_n = fig.add_axes([0.05, 0.12, 0.90, 0.18]); ax_n.axis("off")
     ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100)
     draw_notes(ax_n, [
         "TRAY CENTER-SEAM NOTES:",
@@ -2080,7 +2091,7 @@ def draw_sheet8():
         f"2. LAP joint, shingle-oriented: the UPHILL panel laps {fmt_mm(LAP)} OVER the downhill panel so wash water sheets off the step (no dam on the 1:200 sloped floor).",
         "3. Silicone bed through the full lap + a top bead at the lap edge = the seam seal.",
         "4. 12× M6×16 (316 SS) + serrated flange nuts underneath, evenly along the 2,200mm seam. Grip ≈ 4mm (2× 1.5 panels + bed).",
-    ], 2, 96, spacing=15, fs=7, title_fs=7.5, color=C_DIM, title_color=C_FRAME, font=FONT, width=96)
+    ], 2, 96, spacing=15, fs=7, title_fs=7.5, color=C_DIM, title_color=C_FRAME, font=FONT, width=72, pad_x=1.5, pad_y=4)
 
     ax_tb = fig.add_axes([0.04, 0.005, 0.92, 0.06])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
@@ -2185,8 +2196,8 @@ def draw_sheet9():
     # ── ball-joint mount at the centreline (top face, 4 self-tap screws) ───────
     ax.add_patch(Rectangle((sx(HALF) - sz(55), sz(bz_top)), sz(55), sz(60),
                            fill=False, ec=C_FRAME, lw=1.2, zorder=8))
-    leader(ax, sx(HALF), sz(bz_top + 60), sx(HALF - 880), sz(bz_top + 210),
-           "BALL-JOINT MOUNT @ CL (beam center)\nigus GFSM-10 38mm flange · 4× #10 SS self-drill, 26mm square",
+    leader(ax, sx(HALF), sz(bz_top + 60), sx(HALF + 60), sz(bz_top + 150),
+           "BALL-JOINT MOUNT @ CL (beam center)\nigus GFSM-10 38mm flange ·\n4× #10 SS self-drill, 26mm square",
            fs=6.2, color=C_FRAME, font=FONT, zorder=15)
 
     # ── symmetry / break at the centreline ────────────────────────────────────
@@ -2282,21 +2293,20 @@ def draw_sheet9():
 
     # ── datums & tolerances note block ────────────────────────────────────────
     notes = [
-        "DATUMS & TOLERANCES",
-        " A = left beam end (X0)   ·   datum axis = beam centerline",
-        " general linear .......... ±1.0mm",
-        " nozzle-station pitch .... ±0.5mm (non-cumulative)",
-        " cut length (overall) .... ±1.5mm",
-        " beam: 304 SS 1½×1½×0.062in sq. tube — both ends OPEN, flush with the carriages",
-        f" manifold: 3/4\" LDPE ({fmt_dia(POLY)}/{fmt_dia(SPRAY_BAR_POLY_ID)}), cut {fmt_mm(SPRAY_MANIFOLD_CUT_L)} — fold-back ends, figure-8 clamps",
-        f" manifold held to the beam by {SPRAY_MANIFOLD_TIES} nylon ties (11in), head on the outboard face",
-        " NO beam-wall drilling — the jets side-tap the EXTERNAL manifold;",
-        "   jet holes: punch with the 1/4in barb hole punch (spray-hole-punch)",
-        f" pre-camber {fmt_mm(SPRAY_BEAM_CAMBER)} ±{fmt_mm(SPRAY_BEAM_CAMBER_TOL)} UP at mid-span — see PRE-CAMBER detail",
+        "DATUMS & TOLERANCES:",
+        "1. A = left beam end (X0)   ·   datum axis = beam centerline",
+        "2. general linear .......... ±1.0mm",
+        "3. nozzle-station pitch .... ±0.5mm (non-cumulative)",
+        "4. cut length (overall) .... ±1.5mm",
+        "5. beam: 304 SS 1½×1½×0.062in sq. tube — both ends OPEN, flush with the carriages",
+        f"6. manifold: 3/4\" LDPE ({fmt_dia(POLY)}/{fmt_dia(SPRAY_BAR_POLY_ID)}), cut {fmt_mm(SPRAY_MANIFOLD_CUT_L)} — fold-back ends, figure-8 clamps",
+        f"7. manifold held to the beam by {SPRAY_MANIFOLD_TIES} nylon ties (11in), head on the outboard face",
+        "8. NO beam-wall drilling — the jets side-tap the EXTERNAL manifold; jet holes: punch with the 1/4in barb hole punch (spray-hole-punch)",
+        f"9. pre-camber {fmt_mm(SPRAY_BEAM_CAMBER)} ±{fmt_mm(SPRAY_BEAM_CAMBER_TOL)} UP at mid-span — see PRE-CAMBER detail",
     ]
     axn = fig.add_axes([0.045, 0.045, 0.52, 0.20])
     axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
-    draw_notes(axn, notes, 60, 126, spacing=9, fs=6, font=FONT, width=46)
+    draw_notes(axn, notes, 20, 126, spacing=9, fs=6, font=FONT, width=76, pad_x=2)
 
     # ── title block ───────────────────────────────────────────────────────────
     ax_tb = fig.add_axes([0.04, 0.005, 0.92, 0.04])
@@ -2396,11 +2406,11 @@ def draw_sheet10():
 
     # ── notes ────────────────────────────────────────────────────────────────
     draw_notes_panel(fig, [0.04, 0.085, 0.92, 0.115], [
-        "DATUMS & TOLERANCES",
-        f"DATUM A = the beam-side (inner) edge, Yd0; DATUM B = the outboard edge, X0 (flush with the open beam end "
+        "DATUMS & TOLERANCES:",
+        f"1. DATUM A = the beam-side (inner) edge, Yd0; DATUM B = the outboard edge, X0 (flush with the open beam end "
         f"and the cheek angle, Sheet 12). The wing's inner edge sits on the beam face, flush with the cheek's beam-side face.",
-        f"General linear ±0.5mm · hole position ±0.3mm · holes +0.2/0 · slot +0.5/0 · deburr all edges, slot and holes.",
-        f"Material: 6061-T6 aluminum, {fmt_in(WG_T)} sheet (spray-al-plate). {2 * SPRAY_CARRIAGE_WINGS} REQUIRED, identical "
+        f"2. General linear ±0.5mm · hole position ±0.3mm · holes +0.2/0 · slot +0.5/0 · deburr all edges, slot and holes.",
+        f"3. Material: 6061-T6 aluminum, {fmt_in(WG_T)} sheet (spray-al-plate). {2 * SPRAY_CARRIAGE_WINGS} REQUIRED, identical "
         f"({SPRAY_CARRIAGE_WINGS} per carriage, one each side of the beam; flip for the far side).",
     ], fs=6.2, font=FONT)
 
@@ -2478,7 +2488,7 @@ def draw_sheet11():
 
     # ── center seam: lap note (into the upper-right interior) + bolt pitch (mid, right of seam) ──
     leader(ax, cx, py(1500), cx + 560, py(1700),
-           f"CENTER SEAM — {fmt_mm(SEAM_LAP)} shingle LAP (uphill over downhill), bolt row {fmt_mm(SEAM_BOLT_EDGE)}\nin from the over-panel edge; silicone-bedded + {SEAM_N_BOLTS}× M6×16 serrated flange nut (underside)",
+           f"CENTER SEAM — {fmt_mm(SEAM_LAP)} shingle LAP (uphill over\ndownhill), bolt row {fmt_mm(SEAM_BOLT_EDGE)} in from the over-panel\nedge; silicone-bedded + {SEAM_N_BOLTS}× M6×16 serrated\nflange nut (underside)",
            ha="left", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG)
     # pitch dim between two MIDDLE bolts (clear of the near-rim sump zone)
     bx = cx + 170
@@ -2488,14 +2498,18 @@ def draw_sheet11():
     # end margin dim at the FAR rim (empty top), last bolt → far rim
     ylast = SEAM_BOLT_MARGIN + (SEAM_N_BOLTS - 1) * SEAM_BOLT_PITCH
     ax.plot([cx, bx], [py(ylast), py(ylast)], **WIT); ax.plot([0, bx], [py(D), py(D)], **WIT)
-    draw_dim_v(ax, bx, py(ylast), py(D), f"{fmt_mm(SEAM_BOLT_MARGIN)} END", fs=5.5, font=FONT, right=True, lbl_bg=True)
+    draw_dim_v(ax, bx, py(ylast), py(D), "", fs=5.5, font=FONT, right=True)
+    ax.text(bx + 30, py(D) - 70, f"{fmt_mm(SEAM_BOLT_MARGIN)} END", ha="left", va="center", fontsize=5.5, color=C_DIM,
+            **FONT, zorder=15)
 
     # ── sump: CL dim (high, clear of datum) + size dims + label into interior ──
     ax.plot([sump_x, sump_x], [py(0), py(0) + 400], **WIT)
     draw_dim_h(ax, 0, sump_x, py(0) + 350, f"SUMP CL  {fmt_mm(sump_x)} (from left edge)",
                fs=6.0, font=FONT, above=False)
     draw_dim_h(ax, sx0, sx1, py(sy1) - 60, f"{fmt_mm(PROC_TRAY_SUMP_W)}", fs=5.5, font=FONT, above=True, lbl_bg=True)
-    draw_dim_v(ax, sx0 - 70, py(0), py(PROC_TRAY_SUMP_D), f"{fmt_mm(PROC_TRAY_SUMP_D)}", fs=5.5, font=FONT, right=False, lbl_bg=True)
+    draw_dim_v(ax, sx0 - 70, py(0), py(PROC_TRAY_SUMP_D), "", fs=5.5, font=FONT, right=False)
+    ax.text(sx0 - 70, py(0) + 70, f"{fmt_mm(PROC_TRAY_SUMP_D)}", ha="center", va="top", fontsize=5.5, color=C_DIM,
+            **FONT, zorder=15)
     leader(ax, sump_x, py(PROC_TRAY_SUMP_D), sump_x + 250, py(460),
            f"PRESSED SUMP WELL {fmt_num(PROC_TRAY_SUMP_W)}×{fmt_mm(PROC_TRAY_SUMP_D)} × {fmt_mm(PROC_TRAY_SUMP_Z)} DEEP\n(stamped during forming — see SECTION)",
            ha="left", fs=6.0, color=C_FRAME, font=FONT)
@@ -2554,11 +2568,11 @@ def draw_sheet11():
     # ══ notes ═════════════════════════════════════════════════════════════════
     axn = fig.add_axes([0.05, 0.065, 0.90, 0.05]); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
     draw_notes(axn, [
-        "DATUMS & TOLERANCES",
-        "Datum: pan near-rim LEFT corner (container X280 / Yd80).  Material: 304 SS 1.5mm sheet.",
-        "General linear ±1.0mm; seam-bolt + sump pattern ±0.5mm.  Forming: press-formed 50mm rim up-bend (all 4 sides) + pressed sump well.",
-        "2 equal panels, field-bolted at the center shingle lap (uphill over downhill), silicone-bedded.  Pan is FLAT — the 1:200 fall is set by the tapered HDPE shims beneath.",
-    ], 20, 92, spacing=22, fs=6, font=FONT, width=56)
+        "DATUMS & TOLERANCES:",
+        "1. Datum: pan near-rim LEFT corner (container X280 / Yd80).  Material: 304 SS 1.5mm sheet.",
+        "2. General linear ±1.0mm; seam-bolt + sump pattern ±0.5mm.  Forming: press-formed 50mm rim up-bend (all 4 sides) + pressed sump well.",
+        "3. 2 equal panels, field-bolted at the center shingle lap (uphill over downhill), silicone-bedded.  Pan is FLAT — the 1:200 fall is set by the tapered HDPE shims beneath.",
+    ], 2, 92, spacing=22, fs=6, font=FONT, width=64, pad_x=1.5)
 
     # ══ title block ═══════════════════════════════════════════════════════════
     ax_tb = fig.add_axes([0.04, 0.005, 0.92, 0.06])
@@ -2796,17 +2810,17 @@ def draw_sheet13():
     for xw in (sad_o, hole_x, tip):
         ax.plot([xw, xw], [Ad / 2, foot + L / 4], **WIT)
     draw_dim_h(ax, sad_o, tip, foot + L / 10, f"{fmt_mm(SPRAY_CARRIAGE_AXLE_OVER)} PAST THE SADDLE",
-               fs=5.4, font=FONT)
+               fs=5.4, font=FONT, lbl_bg=True)
     draw_dim_h(ax, hole_x, tip, foot + L / 4, f"≤ {fmt_num(math.floor(SPRAY_CARRIAGE_COTTER_MAX * 10) / 10)}mm "
                "TIP → COTTER-HOLE CL", fs=5.4, font=FONT)
     draw_dim_h(ax, -tip, tip, -foot - L / 8, f"{fmt_dia(Ad)} × {fmt_mm(L)} 304 CLEVIS PIN", fs=5.4,
                font=FONT, above=False)
     leader(ax, hole_x, -cl_ / 2, tip + L / 10, -foot, f"{fmt_dia(SPRAY_CARRIAGE_COTTER_D)} COTTER PIN, "
            f"{fmt_in(SPRAY_CARRIAGE_COTTER_D)} × {fmt_in(cl_)} ZINC (98338A175)", fs=5.4, color="#CC0000", font=FONT, zorder=20)
-    leader(ax, -tip - head_t, head_d / 2, -tip - L / 4, foot, f"HEAD {fmt_dia(head_d)} — INBOARD SIDE", fs=5.4, color=C_FRAME,
+    leader(ax, -tip - head_t, head_d / 2, -tip - L / 4, foot + L / 10, f"HEAD {fmt_dia(head_d)} — INBOARD SIDE", fs=5.4, color=C_FRAME,
            font=FONT, zorder=20)
-    leader(ax, -SPRAY_CARRIAGE_SADDLE_DX, -foot, -tip - L / 6, -foot - L / 6, "SADDLE (A/B)",
-           fs=5.4, color=C_FRAME, font=FONT, zorder=20)
+    leader(ax, -SPRAY_CARRIAGE_SADDLE_DX, -foot, -tip - L / 12, -foot - L / 16, "SADDLE (A/B)",
+           fs=5.4, color=C_FRAME, ha="right", font=FONT, zorder=20)
 
     # ── notes ──
     axn = fig.add_axes([0.52, 0.17, 0.45, 0.34]); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
@@ -2926,8 +2940,8 @@ def draw_sheet14():
     ax.add_patch(Rectangle((cx0, -BD * 0.7), CW, BD * 1.4, fc="#9A9AA2", ec=C_FRAME, lw=1.0, alpha=0.85, zorder=7))
     for xw in (0, cx0, cx0 + CW, PL):
         ax.plot([xw, xw], [OD / 2, BD * 1.05], **WIT)
-    draw_dim_h(ax, 0, cx0, BD, f"{fmt_mm(cx0)}", fs=5.2, font=FONT)
-    draw_dim_h(ax, cx0, cx0 + CW, BD * 0.8, f"{fmt_stock(CW)} COLLAR", fs=5.2, font=FONT)
+    draw_dim_h(ax, 0, cx0, BD, f"{fmt_mm(cx0)}", fs=5.2, font=FONT, lbl_bg=True)
+    draw_dim_h(ax, cx0, cx0 + CW, BD * 0.8, f"{fmt_stock(CW)} COLLAR", fs=5.2, font=FONT, lbl_bg=True)
     draw_dim_h(ax, xl, xl + eng, -BD * 0.8, f"{fmt_mm(eng)} STUD IN", fs=5.2, font=FONT, above=False)
     leader(ax, xn + nut_h / 2, BD / 3, xn - BL, BD * 0.8, f"M10 JAM NUT ({fmt_mm(nut_h)})", fs=5.2, color=C_FRAME,
            font=FONT, zorder=20)

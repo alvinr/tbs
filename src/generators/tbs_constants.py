@@ -934,6 +934,17 @@ LT_HUB_RING_BELOW_LO = LT_BRG_W / 2                                        # 12.
 LT_HUB_RING_ABOVE_LO = LT_BRG_W / 2 + LT_CIRCLIP_GROOVE_W + LT_HUB_RUN_GAP  # 20.15 — collar beam-side face
 LT_TOPRING_H = LT_HUB_RING_BELOW + LT_HUB_RING_ABOVE_UP      # 38.65 — upper Al ring height
 LT_COLLAR_H  = LT_HUB_RING_BELOW_LO + LT_HUB_RING_ABOVE_LO   # 32.65 — lower steel collar height
+# Ring/collar → mount-plate screws: M10×1.5 ISO 10642 hex-drive flat head, class 10.9 black-oxide (McMaster 91294A family),
+# head flush in the drum-side face, through the seat into the tapped 1/2in plate; the tip stays inside the plate.
+LT_SEAT_BOLT_D        = 10
+LT_TOPRING_BOLT_L     = 50     # upper Al ring: 6× M10×50
+LT_COLLAR_BOLT_L      = 45     # lower steel collar: 8× M10×45
+LT_SEAT_BOLT_CLR_D    = 11     # clearance hole through the ring/collar
+LT_SEAT_CSK_D         = 20.5   # 90° countersink Ø — the 91294A head is Ø20 × 5.5 (datasheet), seats flush
+LT_SEAT_CSK_DEPTH     = (LT_SEAT_CSK_D - LT_SEAT_BOLT_CLR_D) / 2   # 4.75 — countersink depth
+LT_TOPRING_BOLT_ENGAGE = LT_TOPRING_BOLT_L - LT_TOPRING_H          # 11.35 — thread in the 12.7 plate
+LT_COLLAR_BOLT_ENGAGE  = LT_COLLAR_BOLT_L - LT_COLLAR_H            # 12.35
+assert LT_SEAT_BOLT_D <= LT_TOPRING_BOLT_ENGAGE < LT_BRG_PLATE_T and LT_SEAT_BOLT_D <= LT_COLLAR_BOLT_ENGAGE < LT_BRG_PLATE_T
 # UPPER stub + FLANGE — ONE PART, turned integral from a single bar (no weld: the Ø75 h6 bearing seat
 # stays true, and the Ø116 flange is small enough to turn from stock). Bolted to the cap; the flange
 # NESTS in the ring bore (inside the Ø122 shoulder) close under the bearing.
@@ -1658,7 +1669,7 @@ PROC_TRAY_DRAIN_X  = 2386       # FIXED (2026-08-12: kept at 2386 when FP_X_L→
 #                                 clear walkway grate bay, clearing the X2526 cantilever bracket by 50mm
 PROC_TRAY_DRAIN_YD = PROC_TRAY_YD_NEAR  # = 80mm — at the near rim (low edge of the Yd fall)
 
-STEEL_ANGLE_LEG    = 25.4         # 1×1×3/16in steel equal-leg angle — leg (mm); one stock for the right-walkway grating bearer + the plywood mounting brackets
+STEEL_ANGLE_LEG    = 25.4         # 1×1×3/16in steel equal-leg angle — leg (mm); the plywood mounting-bracket stock (bracket-angle-stock)
 STEEL_ANGLE_T      = 4.8          # 1×1×3/16in steel angle — leg thickness (mm)
 # SP2 — IBC side-post L-bracket screws: McMaster 92485A705, 1/4in × 3/4in 82° flat-head thread-cutting (Type F, 410 SS) into a
 # #1-drilled post wall, countersunk flush in the
@@ -1878,7 +1889,6 @@ WALKWAY_H       = 140    # deck height above floor (mm) = grate-underside Z115 +
 #       and spray bar do NOT rise. Panel swing sweeps the bare Z115 brackets (walkway lifted out for
 #       transport) → PANEL_FLOOR_GAP is NOT tied to this. Costs ~60mm film-plane bottom (was 130/15mm).
 WALKWAY_GRATE_T = 25     # grating thickness (mm) — 1" McNichols MS-S-100 molded FRP (real product min; 15mm molded FRP doesn't exist, 2.60 lb/sf). Sits on the SAME Z115 arm → deck top 140.
-WALKWAY_GRATE_CLIP_PITCH = 610  # FRP hold-down clip spacing (mm) — 24" along the supported (bearing) edges + one at each panel corner; standard McNichols/Fibergrate molded-grating clip guidance for a pedestrian deck (2026-08-19)
 WALKWAY_H_PREV  = 100    # original deck height (pre-lowering) — reserved (history; kept for reference)
 WALKWAY_NEAR_LIFTOUT_X_R = 950  # the NEAR deck's door-end band (X≈580–950, Yd0–300) is a
                          # REMOVABLE lift-out for transport — the swing sweeps this band to X≈896
@@ -1906,8 +1916,6 @@ PANEL_FLOOR_GAP_SIDE = max(282, WALKWAY_BRACKET_H + 50)  # 282 — corner-zone s
 PANEL_BOTTOM_STEP    = PANEL_FLOOR_GAP_SIDE - PANEL_FLOOR_GAP                                  # corner step-up
 # Fan B near corner — a SWINGING plywood mount band (carries the fan, travels with the leaf; FAN_B_BAND_*, after
 # HP_CORNER_BAYS) and a FIXED plywood side part (stays on the pinhole side, floor-gap line → band top).
-FAN_B_FIXED_W = PANEL_CUT_YD                             # 180 — FIXED side-part width (Yd0→180, to the pinhole side)
-FAN_B_FIXED_H_CUT = (PANEL_FAN_BAND_Z - PANEL_FLOOR_GAP_SIDE) // 5 * 5   # 940 — fixed side-part cut height (943 opening)
 # Cantilever bracket ARM section — REDESIGNED to the US IBC/OSHA basis (60 psf + 300 lbf concentrated,
 # IBC Table 1607.1; walkway_load.py). The as-drawn 8mm×10mm plate arm yielded at ~25 lbf; the governing
 # case is the 300 lbf tip point load (M = 400 N·m std / 667 N·m widened). Arm DEPTH is capped at 25.4mm
@@ -2268,13 +2276,25 @@ RWK_ARM_W = 50.8                                       # 2in — arm width in Yd
 RWK_HL_TIP  = round(RWK_ARM_BOT + 6, 1)               # 95.6 — TIP crossing split: arm keeps 6 (M≈30 Nm); inner beam keeps 19.4 (1in bar: one side of each split is x.4; 2026-12-14, was 5.4/20)
 RWK_HL_POST = round(RWK_ARM_TOP - 9, 1)              # 106.0 — POST crossing split: outer beam keeps 9; arm keeps 16.4 (M≈267 Nm, needs ≥15.9 for SF 2 — 10/15.4 gave SF 1.88) (2026-12-14, was 9.4/16)
 RWK_HL_SCREW_D = 5    # half-lap hold-down: M5 flat-head DOWN from the top, countersunk flush in the long beam's 0.120 top wall
-RWK_HL_SCREW_L = 25   # (head Ø10 × 2.8, 92125A family drawing), threaded into an M5 tap in the solid arm — installs in place; tip 0.4 above the arm's underside
+RWK_HL_SCREW_L = 25   # 18-8 SS hex-drive flat head, ISO 10642 (head Ø10 × 2.8, McMaster 92125A family drawing), threaded into an M5 tap in the solid arm — installs in place; tip 0.4 above the arm's underside
 RWK_HL_SCREW_HEAD_D = 10
+# WF3 — right-walkway wall anchors: each wall cleat (left corners) takes 2 horizontal M12 wall bolts (one below the
+# shelf, one above the beam) and each combined corner plate (right corners) 4 (its corners); near + far wall.
+RWK_CLEAT_WALL_BOLTS = 2
+FP_BR_PLATE_WALL_BOLTS = 4
+WF3_WALL_BOLTS = 2 * (RWK_CLEAT_WALL_BOLTS + FP_BR_PLATE_WALL_BOLTS)   # = 12
 RWK_BEARER_W = 50.8                                    # 2in — long-beam width in X (2×1in section)
 RWK_BEARER_XS = (RWK_X_L, RWK_X_R - RWK_BEARER_W)      # long-beam left edges
 RWK_BEARER_Z0 = RWK_ARM_TOP - RWK_AH                   # 89.6 — long-beam soffit (2×1in, 1in deep — #26: 2×⅞ non-stock). Deck kept at 140 (Option B), so 11.5mm spray-beam clearance. Stiffness held by the 2 mid-span center arms (built below).
 RWK_X_UP = IBC_COL_X - 20                              # 4673 — deep-box FRONT upright (= cp.FRONT_X); reconciled from the stale +60/4734 portal (flag 4)
 RWK_UP_YDS = (CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR - IBC_FRAME_RHS)   # 1046, 1266
+# Grate hold-down clips (WF5): one at each corner of every clipped grate piece, no intermediates and no clip shared
+# across a butt joint (2026-12-18). The left deck lifts out by gravity (no clips).
+WALKWAY_GRP_PANEL_L = 3048            # 10 ft molded-GRP panel length (mm)
+WALKWAY_RIGHT_GRATE_PIECES = len(RWK_UP_YDS) + 1                        # 3 — split at the cantilever-arm centers
+WALKWAY_NEAR_GRATE_PIECES  = 4                                          # door-end lift-out band · standard · widened · standard
+WALKWAY_FAR_GRATE_PIECES   = math.ceil((WALKWAY_RIGHT_X - (WALKWAY_LEFT_X + WALKWAY_W)) / WALKWAY_GRP_PANEL_L)   # 2 — one seam
+WALKWAY_GRATE_CLIP_N = 4 * (WALKWAY_RIGHT_GRATE_PIECES + WALKWAY_NEAR_GRATE_PIECES + WALKWAY_FAR_GRATE_PIECES)   # 36
 # CJ BEARING-TYPE end-plate.  BOTH M12 sit ABOVE the arm weld toe (Z120) as a tension bolt group; the taller
 # plate bears compression at the bottom against the upright.  This clears the 3-way corner congestion — the
 # corridor bottom frame X-rail (Z12–63) runs below with NO bolt near it, and neither bolt fouls the welded

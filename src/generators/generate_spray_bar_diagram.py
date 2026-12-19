@@ -1969,13 +1969,13 @@ def draw_sheet7():
     ax_pole.plot([hose_x, hose_x + 20, p_xr - 8], [hose_top, hose_top + 30, hose_top + 50],
                  color=C_BLUE, lw=6, alpha=0.45, solid_capstyle="butt", zorder=5)  # hose leaves toward BV-06
 
-    # grey zip-tie loops binding arm + hose
+    # UV-black zip-tie loops binding arm + hose
     for zt in zt_zs:
         ax_pole.add_patch(Rectangle((-ARM_OD / 2 - 5, zt - 3),
                           (hose_r + 5) - (-ARM_OD / 2 - 5), 6,
-                          fc="#9A9A9A", ec=C_FRAME, lw=0.7, zorder=7))
+                          fc=C_TIE, ec=C_FRAME, lw=0.7, zorder=7))
         ax_pole.add_patch(Rectangle((hose_r + 4, zt - 5), 6, 10,
-                          fc="#6E6E6E", ec=C_FRAME, lw=0.5, zorder=7.5))        # tie head
+                          fc=C_TIE, ec=C_FRAME, lw=0.5, zorder=7.5))        # tie head
 
     # T-handle at the operator end
     ax_pole.add_patch(Rectangle((-ARM_OD / 2, pole_z1 - 6), ARM_OD, 12,
@@ -1993,7 +1993,7 @@ def draw_sheet7():
     leader(ax_pole, p_xr - 20, hose_top + 46, p_xr - 50, hose_top + 110,
            "TO BV-06", fs=5, color=C_BLUE, font=FONT, zorder=20)
     leader(ax_pole, hose_r + 7, zt_zs[1], p_xr - 50, zt_zs[1] + 85,
-           "GRAY ZIP-TIE LOOP\n(@ ~200mm)", fs=5, color="#707070", font=FONT, zorder=20)
+           "UV-BLACK ZIP-TIE LOOP\n(@ ~200mm)", fs=5, color=C_OUT, font=FONT, zorder=20)
     leader(ax_pole, 0, pole_z1 + 12, p_xl + 30, pole_z1 - 30,
            "T-HANDLE", fs=5, color=C_FRAME, font=FONT, zorder=20)
     leader(ax_pole, 0, arm_z0, p_xl + 40, 80,

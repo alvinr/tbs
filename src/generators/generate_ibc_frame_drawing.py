@@ -1609,7 +1609,7 @@ def sheet7():
         f"3. Front retaining bars (×8, 50×20×3 RHS, 2/tote face): each end drops into an 8mm L-cleat and takes 1× horizontal M12×65 through the upstand + the bar's 50mm web — corridor end BC-C (L welded to the upright, W3), wall end BC-W (L welded to the 4mm inside wall plate, W5).",
         f"4. Wall hangers (×8): the inside plate + a {WH_PLATE}×{ibc_frame_cutlist.EXT_PLATE_T}mm EXTERIOR backing plate clamp the container wall with 2× M12×70 (WH, hex heads outside, {fmt_mm(BACK_BOLT_PITCH)} pitch); a steel crush sleeve on each bolt fills the corrugation hollow so the preload cannot collapse it.",
         f"5. Weld-on lashing rings (×8) on the lower front bar of each tier (Detail B); 2× 2\" ratchet straps over each stack, {STRAP_ASSY_WLL_KG:,} kg assembly WLL.",
-        "6. Grind zinc back at every weld zone. Deburr all holes; break sharp edges. Surface finish is set at the fab/quoting stage (§3.8).",
+        "6. Grind zinc back at every weld zone. Deburr all holes; break sharp edges. Finish after welding: Rust-Oleum Stops Rust primer + enamel (§3.8).",
         f"7. Total frame weight: ~{int(ibc_frame_cutlist.frame_weight_kg() + 0.5)} kg — every cut member in the table above (section × length × {ibc_frame_cutlist.RHO_STEEL:,} kg/m³) + M12 hardware + 8% weld/primer + 4 friction mats.",
     ], 30, r2 - 400, spacing=24, fs=6.6, font=FONT, width=1300, wrap=200)
 

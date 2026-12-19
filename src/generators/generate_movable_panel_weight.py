@@ -72,11 +72,10 @@ def _rows():
         bw * bh * k.PANEL_FAN_PLY_T / 1000.0 * RHO_PLY, (0.0, k.FAN_B_BAND_YC))
     add("A Skins + frame", "HDPE corner skins (1/8\")", f"near above band + far, 2 faces",
         2 * (w_near * (H - band) + w_far * H) * ts * RHO_HDPE)
-    # Corner-zone stiffener grid (weight audit 2026-07-29): 1"×1"×1/8" 6061 Al angle rib
-    # grid (per corner 1 vertical + 2 horizontal) replaces the former solid 3mm Al core.
+    # Corner-zone ribs (hingepanel Sheet 20): one vertical 1"×1"×1/8" 6061 Al angle per skin, 2 skins per corner.
     angle_kg_per_m = (25.4 * 3.175 + (25.4 - 3.175) * 3.175) * 1e-6 * RHO_ALUM
-    rib_len = (H + 2 * w_near) + (H + 2 * w_far)
-    add("A Skins + frame", "Corner Al stiffener grid", f"1×1×1/8 6061 angle, {rib_len:.2f}m",
+    rib_len = sum(2 * (top - bot) for _, _, _, bot, top in k.HP_CORNER_BAYS) / 1000.0
+    add("A Skins + frame", "Corner Al stiffener ribs", f"1×1×1/8 6061 angle, 4 vertical, {rib_len:.2f}m",
         rib_len * angle_kg_per_m)
     frame_len = 2 * (w_ctr + H) + 4 * w_ctr
     add("A Skins + frame", "Center RHS frame", f"2×2×0.120in SHS, {frame_len:.1f}m total",

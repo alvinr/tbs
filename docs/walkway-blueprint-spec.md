@@ -53,7 +53,7 @@ model *before* dimensioning, because you cannot blueprint geometry that is about
 | Combined corner plate (right ×2) | 10 mm plate, 150 mm wide — carries the walkway right beam (70 mm seat) AND the film bottom/top rail (150 mm seat); 4× M12 permanent, interior+exterior sandwich (`fp_combined_corner_plate`) |
 | Wall cleat (left corners of right walkway ×2) | 8 mm back-plate + exterior plate + shelf; M12 through-bolt |
 | Floor-leg cantilever bracket (left walkway ×5) | 2×2×0.120in SHS post (~115 mm, `LEFT_WK_CANT_POST`) + arm (`LEFT_WK_CANT_ARM_*`): **2×1×0.120in** for the 2 std legs (reach X580, SF 2.06) / **4×1×0.120in** for the 3 drum-exit punch-out legs (reach X880, IBC/OSHA SF 1.99) + 165×60×8 foot plate (F3 outrigger, `LEFT_WK_CANT_FOOT`); **4× M12** each into a continuous floor-anchor **sub-plate** (self-tapped to the sill + cross-members; §5.1a) (`LEFT_WK_CANT_FOOT_BOLT_N`) |
-| Grate retention | 316 SS hold-down clips (near/far/right, 610 mm/24" centers + corners, `WALKWAY_GRATE_CLIP_PITCH`); gravity lift-out (left) |
+| Grate retention | 316 SS hold-down clips (near/far/right, one at each piece corner, `WALKWAY_GRATE_CLIP_N` = 36); gravity lift-out (left) |
 | Grate cut features | spray-bar slits (30 mm, near+far), left drum-exit punch-out (600 mm, Yd800–1560), near bump-out (500 mm, X1055–3083), muslin notches (100×150, left+right) |
 
 ## Load basis — IBC 2021 / ASCE 7 / OSHA 1910.22

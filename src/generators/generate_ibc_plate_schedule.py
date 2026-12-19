@@ -72,11 +72,11 @@ CLEAT_BOLT_Z = IBC_FRONT_BAR_W / 2     # single horizontal bolt at the bar mid-h
 
 # Rear-panel bracket / TAB (angle leg welded to the post, RP2/W7; RP1: 1× #10 × 3/4in wood screw through the tab into
 # the rear panel).
-TAB_LEG, TAB_T, TAB_H = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.REAR_BRK_H   # 1×1×3/16 angle (walkway-bearer stock)
+TAB_LEG, TAB_T, TAB_H = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.REAR_BRK_H   # 1×1×3/16 angle (bracket-angle-stock)
 TAB_HOLE_D            = 5.5       # Ø5.5 clearance for a #10 wood screw
 TAB_HOLE_TOP          = 25        # hole center down from the tab top
 
-# Side-panel L-bracket (1×1×3/16 angle, walkway-bearer stock; SP1: 1× ¼-20 up into a captive tee-nut).
+# Side-panel L-bracket (1×1×3/16 angle, bracket-angle-stock; SP1: 1× ¼-20 flat-head into a captive tee-nut).
 PRUN_LEG, PRUN_T, PRUN_LEN = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.SIDE_BRK_H
 PRUN_HOLE_D                = 7    # Ø7 clearance for ¼-20
 
@@ -283,14 +283,14 @@ def sheet2():
     draw_dim_v(ax, fx2 - 20, fy2 + TAB_H - TAB_HOLE_TOP, fy2 + TAB_H, fmt_mm(TAB_HOLE_TOP), fs=5.5, font=FONT)
     ax.text(fx2 + TAB_LEG/2, fy2 - 16, "TAB face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     _specbox(ax, 560, 320, [f"1× {fmt_dia(TAB_HOLE_D)} (#10) — RP1 screw into the rear panel;",
-                            f"{fmt_mm(TAB_HOLE_TOP)} from the tab top,", "centered on the leg; walkway-bearer angle"])
+                            f"{fmt_mm(TAB_HOLE_TOP)} from the tab top,", "centered on the leg; 1×1×3/16 angle stock"])
 
     # ── PLATE 6 — SIDE-PANEL L-BRACKET (1×1×3/16 angle, 1× Ø7/¼-20) ──
     _panel(ax, 900, 40, 440, 340, "PLATE 6 — SIDE-PANEL L-BRACKET", f"1×1×3/16 angle · L{PRUN_LEN} · ×{_QTY['Side-panel L-bracket (SP)']}")
     lx, ly = 1000, 150
     ax.add_patch(Polygon([(lx, ly), (lx + PRUN_LEG, ly), (lx + PRUN_LEG, ly + PRUN_T), (lx + PRUN_T, ly + PRUN_T),
                           (lx + PRUN_T, ly + PRUN_LEG), (lx, ly + PRUN_LEG)], closed=True, fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))  # one piece of angle
-    ax.text(lx - 6, ly + PRUN_LEG + 8, "screw leg\n2× TEK (SP2)", fontsize=5, **FONT, zorder=6)
+    ax.text(lx - 6, ly + PRUN_LEG + 45, "screw leg: 2× 1/4in flat-head\nthread-cutting (SP2, drilled in place)", fontsize=5, **FONT, zorder=6)
     draw_dim_v(ax, lx - 13, ly, ly + PRUN_LEG, fmt_in(PRUN_LEG), fs=5.5, font=FONT)                 # vertical weld-leg outside length
     draw_dim_h(ax, lx, lx + PRUN_LEG, ly - 13, fmt_in(PRUN_LEG), fs=5.5, font=FONT, above=False)    # horizontal landing-leg outside length
     fx3, fy3 = 1070, 150
@@ -299,14 +299,14 @@ def sheet2():
     draw_dim_h(ax, fx3, fx3 + PRUN_LEN, fy3 + PRUN_LEG + 18, fmt_mm(PRUN_LEN), fs=6, font=FONT)
     draw_dim_h(ax, fx3, fx3 + PRUN_LEN/2, fy3 - 16, fmt_mm(PRUN_LEN / 2), fs=5.5, font=FONT, above=False)
     ax.text(fx3 + PRUN_LEN/2, fy3 - 45, "landing (drilled) leg — face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    _specbox(ax, 1000, 320, [f"1× {fmt_dia(PRUN_HOLE_D)} (¼-20) — SP1 board fixing (mid-length),",
-                             "centered on the leg; walkway-bearer 1×1×3/16 angle"])
+    _specbox(ax, 1000, 320, [f"1× {fmt_dia(PRUN_HOLE_D)} + 82° csk (¼-20 flat-head) — SP1 board fixing,",
+                             "mid-length, centered on the leg; 1×1×3/16 angle stock"])
 
     _scale_bar(ax, 60, -70)
     draw_notes(ax, [
         "NOTES:",
-        "• Holes: Plate 4 Ø14 (M12×65), Plate 5 Ø5.5 (#10 screw), Plate 6 Ø7 (¼-20). Cut square, deburr all edges. A36.",
-        "• Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 upstand welds to the upright (W3); Plate 5 leg welds to the back upright (RP2/W7); Plate 6 TEK-screws to the post (SP2) — no weld.",
+        "• Holes: Plate 4 Ø14 (M12×65), Plate 5 Ø5.5 (#10 screw), Plate 6 Ø7 + 82° csk (¼-20 flat-head). Cut square, deburr all edges. A36.",
+        "• Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 upstand welds to the upright (W3); Plate 5 leg welds to the back upright (RP2/W7); Plate 6 screws to the post (SP2: 2× McMaster 92485A705 1/4in flat-head thread-cutting, holes drilled in place) — no weld.",
     ], 470, 0, spacing=16, fs=6.2, font=FONT, width=860)
 
     title_block(ax, f"PLATE SHEET 2 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",

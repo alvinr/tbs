@@ -138,7 +138,7 @@ the count/cost gap is tracked, not fabricated.
 | M4×0.7 ×24 | toggle-clamp bases → carriage | the carriage mount detail (film-plane) |
 | M12 anchors ×12 | pivot floor/roof mount plates | the floor cross-member / roof-rail engagement (Sheet 10) |
 | M12 ×6 | pivot hinge brackets → jamb | likely an existing M12 length — confirm at blueprint |
-| M10 (all) | light-trap + door | **KEPT** (2026-09-07) — the light-trap's single CSK size; already itemized in the `ll-fasteners` lot |
+| M10 (all) | light-trap + door | **KEPT** (2026-09-07) — the light-trap's single CSK size; itemized as `ll-csk-m10x50` / `-x45` / `-x35` / `-x25` (ring, collar, stile, retainer) |
 
 ## The model to copy
 The M12 *fasteners* are already single-SKU across the whole camera — one plain nut (127 off), one flat washer

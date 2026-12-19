@@ -230,8 +230,8 @@ carry stiffly on the corner supports alone (load check: §9).
 
 | Corner | Support | Fixing |
 |--------|---------|--------|
-| Left, near + far | **Wall cleat** — 8mm steel back-plate + exterior reinforcing plate + a shelf the long beam lands on | M12 through-bolts (sandwich the wall, sealed) |
-| Right, near + far | **Combined corner plate** — a single 10mm plate that carries BOTH the walkway right beam AND the bottom-right film rail (BR) | 4× M12, permanently bolted (interior + exterior plate sandwich the wall) |
+| Left, near + far | **Wall cleat** — 8mm steel back-plate + exterior reinforcing plate + a shelf the long beam lands on | 2× M12 through-bolts (sandwich the wall, sealed); beam locked to the shelf by one 1/4-14 self-drilling screw |
+| Right, near + far | **Combined corner plate** — a single 10mm plate that carries BOTH the walkway right beam AND the bottom-right film rail (BR) | 4× M12, permanently bolted (interior + exterior plate sandwich the wall); beam locked to the upstand by one 1/4-14 self-drilling screw |
 
 The **combined corner plate** is the key coupling: the walkway's right long beam
 and the film plane's bottom-right rail terminate at the same position, so a
@@ -409,8 +409,9 @@ hold-down-clip positions are dimensioned on the Sheet 10 grate cut-plan
 
 **Near and far walkways** use 316 SS hold-down clips that clamp the GRP panel
 down onto the bracket arm (a stainless clamp clip — not a TEK screw driven into a
-steel bearing bar, since FRP isn't screwed through). Clips are spaced at 610mm (24in) along the
-bearing edges, plus one at each panel corner (WF5).
+steel bearing bar, since FRP isn't screwed through). There is one clip at each corner of every clipped
+grate piece — no intermediate clips and none shared across a butt joint — so the 9 clipped pieces (near 4, far 2,
+right 3) take 36 (WF5).
 
 **Right walkway** uses the same stainless hold-down clips, clamped to the 2×1 long beams of the
 cantilever rectangle (§4.1).
@@ -491,11 +492,11 @@ practical fillets for the plate thickness.
 |------|-------|----------|-------|-----|--------|--------|--------|
 | WF1 | Standard bracket → wall rib | M12×70 hex, [91280A732](https://www.mcmaster.com/91280A732/) | Gr.8.8 zinc | 3/brkt × 11 = 33 | ~90 N·m | flat both ends | plain nut + split-lock |
 | WF2 | Widened bracket → wall rib | M12×70 hex, [91280A732](https://www.mcmaster.com/91280A732/) | Gr.8.8 zinc | 4/brkt × 5 = 20 | ~90 N·m | flat both ends | plain nut + split-lock |
-| WF3 | Right-walkway wall cleat + combined corner plate → wall | M12×70 hex, [91280A732](https://www.mcmaster.com/91280A732/) | Gr.8.8 zinc | 20 | ~90 N·m | flat both ends | plain nut + split-lock |
-| WF6 | Crush sleeve in the corrugation, every wall bolt (WF1–WF3) | Ø25.4/Ø15.9 DOM steel tube × 28.4 mm, cut to measured depth | 1020 DOM | 73 | — | — | — |
+| WF3 | Right-walkway wall cleat + combined corner plate → wall | M12×70 hex, [91280A732](https://www.mcmaster.com/91280A732/) | Gr.8.8 zinc | 2/cleat × 2 + 4/plate × 2 = 12 | ~90 N·m | flat both ends | plain nut + split-lock |
+| WF6 | Crush sleeve in the corrugation, every wall bolt (WF1–WF3) | Ø25.4/Ø15.9 DOM steel tube × 28.4 mm, cut to measured depth | 1020 DOM | 65 | — | — | — |
 | WF4a | Floor-anchor sub-plate → sill + cross-members (§5.2) | #14×3½″ self-driller (90822A536) | 410 SS | container-dependent (~20) | driven to seat (no torque spec) | bonded washer | thread-forming (self-locking) |
 | WF4b | Floor-leg foot plate → sub-plate (tapped boss) | M12×30 into tapped boss | Gr.8.8 zinc | 4/foot × 5 = 20 | snug + locker | split-lock under head | thread-locker (tapped boss) |
-| WF5 | Grating hold-down clip → bracket arm / long beam | M-type FRP grating clip + bolt | 316 SS | 610 mm (24") along bearing edges + corners | snug | — | — |
+| WF5 | Grating hold-down clip → bracket arm / long beam | M-type FRP grating clip + bolt | 316 SS | 36: one at each corner of every clipped piece | snug | — | — |
 | CJ (IBC-owned) | Center-arm end-plate → IBC upright + half-lap hold-down | M12×100 + M5×25 flat-head | Gr.8.8 / 18-8 SS | cross-ref | — | — | see IBC-frame Sheet 5 |
 <!-- END load:fasteners -->
 
@@ -523,9 +524,15 @@ WF1/WF2/WF4b hole patterns on the Sheet 11 plates; **WF5**
 (grating clips) is dimensioned on the Sheet 10 cut-plan ([Appendix A](#appendix-a-fabrication-drawings)).
 
 All M12 Gr.8.8 wall bolts torque to **~90 N·m** with a
-flat washer each end, a plain nut, and a split-lock washer. The floor-anchor sub-plate's self-drillers
-(WF4a) are driven to seat; each leg foot bolts to the plate's tapped bosses. Grating hold-down clips sit at 610mm (24in) pitch along the bearing
-edges (WF5).
+flat washer each end, a plain nut, and a split-lock washer; each exterior hole and bolt head is bedded in
+one-part polyurethane sealant. The floor-anchor sub-plate's self-drillers
+(WF4a) are driven to seat; each leg foot bolts to the plate's tapped bosses. Grating hold-down clips sit one at each corner of every clipped grate piece
+(WF5).
+
+**Finish.** All walkway steel — brackets, plates, the right cantilever frame, the cleats and corner plates, the
+floor-leg brackets and the floor sub-plate — is wire-brushed and painted after welding with Rust-Oleum Stops Rust
+primer + enamel, the same finish as the IBC frame ([ibc-stacking-report §3.8](ibc-stacking-report.md#38-assembly-weld-sequence)).
+The GRP grating needs no coating; only its cut edges are sealed (the Fibergrate edge-seal kit).
 
 ### 10.3 Datums & Tolerances
 

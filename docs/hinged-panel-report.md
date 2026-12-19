@@ -62,7 +62,7 @@ zones are flush-faced panels that seal against the fixed door frame.
 | Parameter | Value |
 |-----------|-------|
 | Frame material | 2×2×0.120in (50.8 × 3.05mm) steel SHS |
-| Outer dimensions | <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm wide. The panel is **not** floor-to-ceiling: the center zone runs Z<!-- BEGIN fact:hp_floor_gap_center_mm -->217<!-- END fact:hp_floor_gap_center_mm -->–<!-- BEGIN fact:hp_panel_top_mm -->2,300<!-- END fact:hp_panel_top_mm -->mm and the stepped corner zones Z<!-- BEGIN fact:hp_floor_gap_corner_mm -->282<!-- END fact:hp_floor_gap_corner_mm -->–<!-- BEGIN fact:hp_panel_top_mm -->2,300<!-- END fact:hp_panel_top_mm -->mm, inside the <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm door opening. The floor gap is closed by the pull-out apron and the top gap by the door-frame top brush (§6) |
+| Outer dimensions | <!-- BEGIN fact:container_width_mm -->2,362<!-- END fact:container_width_mm -->mm wide. The panel is **not** floor-to-ceiling: the center zone runs Z<!-- BEGIN fact:hp_floor_gap_center_mm -->217<!-- END fact:hp_floor_gap_center_mm -->–<!-- BEGIN fact:hp_panel_top_mm -->2,300<!-- END fact:hp_panel_top_mm -->mm and the stepped corner zones Z<!-- BEGIN fact:hp_floor_gap_corner_mm -->282<!-- END fact:hp_floor_gap_corner_mm -->–<!-- BEGIN fact:hp_panel_top_mm -->2,300<!-- END fact:hp_panel_top_mm -->mm, inside the <!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm -->mm door opening. The floor gap is closed by the pull-out apron and the top gap by the EPDM on the door-frame top seal landing (§6) |
 | Frame members | Free-edge stile + pivot-edge vertical, a **top rail** between them (2×1×0.120in RHS standing on edge — 50.8mm tall × 25.4mm deep, exterior face flush, so the transport swing clears the left film-rail joint; it carries only the skins and ties the frame — no hinge or stay load — and the center jambs cut its free span to ~1,000mm; I ≈ 134,000mm⁴ vertical, 43,000mm⁴ lateral), two **center-zone jambs** (each butted and welded to a drum-cage back post's outboard face, so cage + frame are one weldment), and corner-zone bottom rails + top beams. The drum **header** and **sill** are the cage's own back top and bottom rails. Member schedule on Sheet 8 |
 | Skin (each face) | **1/8" HDPE plastic sheet** (same material as the drum/housing), set in U-channels — black-pigmented, light-tight, moisture/chemical-proof. **Exception:** an 18mm exterior-grade plywood band on the Fan B corner (bottom up to 1,225mm) for rigid fan/duct mounting + screw retention |
 | Interior finish | Black-pigmented sheet (HDPE) + flat-black touch-in — optically dead at visible wavelengths |
@@ -107,10 +107,10 @@ is slightly lower than the whole-panel figure carried in the
 |-------|-----------|-------------|---:|
 | **A · Skins + frame** | Fan ply band (18mm) | Fan B corner, 0.415m × 0.89m, set into the bay | 4.0 |
 |  | HDPE corner skins (1/8") | near above band + far, 2 faces | 12.3 |
-|  | Corner Al stiffener grid | 1×1×1/8 6061 angle, 6.88m | 2.8 |
+|  | Corner Al stiffener ribs | 1×1×1/8 6061 angle, 4 vertical, 5.62m | 2.3 |
 |  | Center RHS frame | 2×2×0.120in SHS, 11.1m total | 50.8 |
 |  | HDPE center skins (1/8") | 2×1/8" HDPE, Ø800 aperture deducted | 12.2 |
-| | **A subtotal** | | **82.1** |
+| | **A subtotal** | | **81.6** |
 | **B · Housing** | HDPE housing shell | Ø800×3/16", two 80° openings | 12.5 |
 |  | Steel flange/hub inserts | bolt inserts, isolation | 6.0 |
 | | **B subtotal** | | **18.5** |
@@ -138,7 +138,7 @@ is slightly lower than the whole-panel figure carried in the
 | | **MOVABLE TOTAL (carried-rotating)** | | **≈268** |
 | | *+ transport-only locks (stays + 4 saddles)* | engaged only when swung | +6 |
 
-**By material:** steel 190 kg (71%), HDPE 68 kg (25%), plywood 4 kg (1%), EPDM/other 3 kg (1%), aluminum 3 kg (1%).
+**By material:** steel 190 kg (71%), HDPE 68 kg (25%), plywood 4 kg (1%), EPDM/other 3 kg (1%), aluminum 2 kg (1%).
 
 **Pivot loads.** The movable mass sits 1.14m from the swing axis (mass-weighted plan centroid), so it puts **3.0 kN·m** on the pivot post against the 3.6 kN·m the post is sized for, and **268 kg** on the thrust bearing against its 330 kg design load (§5.5). The hub reacts that moment through its two bushings as a 1.7 kN force pair. With the post held at floor and roof, the floor end sees 1.5 kN shear and 0.22 kN·m, which loads each floor-plate M12 to 1.2 kN (M12 Gr.8.8 proof load 50.6 kN).
 <!-- END movable:table -->
@@ -156,9 +156,8 @@ container payload.
 
 The skins are black-pigmented 1/8" HDPE: light-tight, moisture- and chemical-proof in the
 wet darkroom, and weld-sealed with the same material and process as the drum and housing.
-Each sheet floats in its U-channel to absorb HDPE's higher thermal expansion, and a
-1"×1"×⅛" aluminum stiffener grid at ~400–450mm centers keeps the sheet flat at the EPDM seal
-line. The one exception is the Fan B corner, which carries an **18mm plywood band** (bottom
+Each corner skin floats in its U-channel to absorb HDPE's higher thermal expansion, and one
+vertical 1"×1"×⅛" aluminum rib on its centerline keeps it flat (Sheet 20). The one exception is the Fan B corner, which carries an **18mm plywood band** (bottom
 up to 1,225mm) for rigid fan/duct mounting and screw retention. The band is bare exterior ply
 set into the near corner bay, its exterior face flush with the frame's, on six flat tabs welded
 to the stile and jamb. Its openings, pockets and pilot holes are on Sheet 11 and its tabs on
@@ -215,14 +214,14 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 |------|--------------|
 | Fixed housing shell | 5mm (3/16in) UV-HDPE, Ø800mm OD, built as **two 100° arc panels that slide into 4 opening-edge Al H-mullions** ([Eagle SGN-113 H-divider](https://eagle-aluminum.com/product/aluminum-h-divider-1-38-for-316-material/)) + glued/riveted sill/header band pieces — **no welded seam**. The panels extend to the beam OUTER faces, set in the punch-out bay. The two axle beams cross at 90°/270°, so each panel is notched at its center (Light-Trap Sheet 2) and meets the beams only there; the panels' top and bottom rows **blind-rivet to a rolled steel rivet ring** behind the skin (SS blind rivets @ ~150mm — no bond; see *Housing rivet ring* below and Light-Trap Sheet 9) |
 | Housing openings | Two, **80° arc each, 180° apart** (full height) — one facing the exterior, one facing the interior/walkway |
-| Rotating drum | 1/8in HDPE C-shell, **Ø<!-- BEGIN fact:lt_drum_od_mm -->758<!-- END fact:lt_drum_od_mm -->mm OD** (~Ø<!-- BEGIN fact:lt_drum_bore_mm -->752<!-- END fact:lt_drum_bore_mm -->mm bore), single **80° opening**, edge-stiffened, rotates inside the housing on a <!-- BEGIN fact:lt_run_gap_mm -->16<!-- END fact:lt_run_gap_mm -->mm running gap |
+| Rotating drum | 1/8in HDPE C-shell, **Ø<!-- BEGIN fact:lt_drum_od_mm -->758<!-- END fact:lt_drum_od_mm -->mm OD** (~Ø<!-- BEGIN fact:lt_drum_bore_mm -->752<!-- END fact:lt_drum_bore_mm -->mm bore), single **80° opening**, edge-stiffened, rotates inside the housing on a <!-- BEGIN fact:lt_run_gap_mm -->16<!-- END fact:lt_run_gap_mm -->mm running gap. The 280° blank is wider than a 48in sheet, so it is cut as two half-blanks joined by an extrusion-welded butt seam at mid-arc, clear of the brush-holder lines, welded flat before rolling (Light-Trap Sheet 3) |
 | Internal baffles | **None** — light-tightness is by the fixed-housing geometry (openings <90°, 180° apart; §3.5) |
 | Drum/housing height | <!-- BEGIN fact:lt_drum_height_mm -->1,889<!-- END fact:lt_drum_height_mm -->mm drum, bottom-cap underside (229.65mm AFF) to top-cap top (2,118.85mm AFF), derived to fit inside the cage (Z140 bottom, Z2,234 top — 15mm under the leaf top rail); <!-- BEGIN fact:lt_drum_clear_height_mm -->1,873<!-- END fact:lt_drum_clear_height_mm -->mm standing clear height between the cap inner faces |
 | Mounting | Carried with the panel: the panel bottom rides at the 217mm floor gap and the drum-cage underside clears the walkway posts and tray rim as it swings (§5.3). The operator steps up from the walkway deck into the drum |
 | Weight | §2.4 groups B (fixed housing) and C (rotating drum) |
-| Top cap | 8mm 6061-T6 aluminum disc, bolted stub-shaft hub (Ø116 steel flange, 6×M8 countersunk, nested in the bearing ring 5mm short of the bearing); the HDPE shell laps + SS-rivets + DP8010 to a rolled rim-angle riveted under the cap, and ends flush with the cap face (see Light-Trap Sheet 4) |
-| Bottom cap | 8mm 6061-T6 aluminum disc, same lap-and-rivet shell joint as the top; carries the plain lower stub on a Ø30 spigot + 4×M8 countersunk into the stub's end face (no flange). Its flex under an operator (~2mm at center for 1kN, simply supported) is the same with or without a flange |
-| Stub shafts (×2) | UPPER: Ø75mm steel stub and Ø116 × 15mm flange turned as ONE part from 1045 Ø127 (5in) bar (no weld — the h6 bearing seat stays true; R1 shoulder fillet), the flange bolting to the top cap (6×M8). LOWER: a plain Ø75 1045 shaft with no flange — the lower bearing carries radial load only (nylon-isolated); carry the drum in the upper + lower SKF 6215 bearings. The upper stub carries the hang (bearing sits above the cap on it, below the top axle beam); the lower is a short locating stub |
+| Top cap | 5/16in (7.94mm) 6061-T651 aluminum disc, bolted stub-shaft hub (Ø116 steel flange, 6×M8 countersunk, nested in the bearing ring 5mm short of the bearing); the HDPE shell laps + SS-rivets + DP8010 to a rolled rim-angle riveted under the cap, and ends flush with the cap face (see Light-Trap Sheet 4) |
+| Bottom cap | 5/16in (7.94mm) 6061-T651 aluminum disc, same lap-and-rivet shell joint as the top; carries the plain lower stub on a Ø30 spigot + 4×M8 countersunk into the stub's end face (no flange). Its flex under an operator (~2mm at center for 1kN, simply supported) is the same with or without a flange |
+| Stub shafts (×2) | UPPER: Ø75mm steel stub and Ø116 × 15mm flange turned as ONE part from 1045 Ø127 (5in) bar (no weld — the h6 bearing seat stays true; R1 shoulder fillet), the flange bolting to the top cap (6×M8). LOWER: a plain Ø75 1045 shaft with no flange — the lower bearing carries radial load only; carry the drum in the upper + lower SKF 6215 bearings. The upper stub carries the hang (bearing sits above the cap on it, below the top axle beam); the lower is a short locating stub |
 | Surface treatment | Interior: black-pigmented sheet + flat-black at welds; exterior: UV-stabilized sheet (no primer) |
 
 **Light-Trap Sheet 10 — Combined top-end assembly.** A half-section showing the rotating shell-to-cap joint and the fixed housing-to-frame joint nested at one level, with the upper bearing and the running gap between them.
@@ -234,8 +233,8 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Item | Specification |
 |------|--------------|
 | Bearings (×2) | [SKF 6215-2RS1](https://www.skf.com/group/products/rolling-bearings/ball-bearings/deep-groove-ball-bearings/productid-6215-2RS1) (75mm ID, 130mm OD, 25mm wide, sealed, C3 clearance): 68.9 kN basic dynamic, 49 kN static load rating, −40 to +120°C |
-| Upper bearing mount | Isolated aluminum top ring, 6×M10 into the Ø240×12 steel mount plate welded across the frame top beam (the drum hangs from it) |
-| Lower bearing mount | Bolted steel floor collar, 8×M10 into the Ø240×12 steel mount plate welded across the frame bottom beam (collar bolted, not welded) |
+| Upper bearing mount | 6061-T6 aluminum top ring, hard-anodized (MIL-A-8625 Type III, ~50µm) to isolate it from the steel, 6 × M10×50 flat heads into the Ø240 × 1/2in steel mount plate welded across the frame top beam (the drum hangs from it); Tef-Gel barrier compound on the ring/plate face and the screws (Light-Trap Sheet 6) |
+| Lower bearing mount | Bolted A36 steel floor collar, 8 × M10×45 flat heads into the Ø240 × 1/2in steel mount plate welded across the frame bottom beam (collar bolted, not welded) |
 | Axial retention | INNER race: LOWER (floating) shaft — DIN 471 circlip each side. UPPER (located) shaft, which carries the drum's hanging weight — a drum-side DIN 471 circlip + a bolted END-RETAINER PLATE (Ø90×4 steel, central M10 CSK screw into the shaft end) whose rim clamps the inner-race face, so the hang runs through a positive bolted member rather than a single circlip. OUTER race: upper bearing LOCATED (seats on a Ø122 machined shoulder, drum side, + a DIN 472 retaining ring, beam side); lower bearing FLOATING (plain Ø130 H7 bore, outer race free to slide) |
 
 **Light-Trap Sheet 5 — Bearing hub and stub shaft (assembly).** How the parts stack at the top and bottom bearings, and how each race is retained axially.
@@ -265,10 +264,10 @@ commercial comparison is in [Light Trap Selection](light-trap-selection.md).
 | Item | Specification |
 |------|--------------|
 | Entry handle | Off-the-shelf round pull handle ([McMaster 1871A65](https://www.mcmaster.com/1871A65/): a bent Ø0.5″ rod with a flat end tab each end, 12.13″ between the outer holes, 2.06″ high), interior face only, at 900mm height — **screwed through its two end tabs** (2× 1/4″-20 × 3/4″ screws per tab into **1/4″-20 rivet-nuts** set in the hollow RHS wall — a blind insert gives full thread engagement and can't strip the thin wall) to a steel **stile that spans and bolts to the two Al caps**. The stile is a 1.500 × 1.500 × 0.120in SS RHS (an open tube), so each end is fitted with a **solid tapped steel plug**, locked in the tube by **2× grub (set) screws** through the wall (anti-rotation + retention); a single **M10 countersunk bolt** is then driven from the cap's outside face (wrench-accessible), through the cap into the tapped plug — sealed with DP8010 for light-tightness. The pull load lands in the structural caps (not the thin HDPE wall) via handle → tube → grub screws → plug → cap bolt → cap. No welds. Mount + plug detail on Light-Trap Sheet 11 |
-| Panel bolts | 8 × M10 countersunk flat-head bolts (lower collar) + 6 × M10 (upper ring), stainless — flush in the ring/collar underside, tapped into the Ø240×12 steel mount plates (welded across the axle beams) |
-| Lap-joint fasteners | **Shell→cap** (rotating drum): rolled 25×25×3 6061-T6 Al rim-angle + **1/8" (Ø3.18mm) 18-8 SS blind rivets** @ ~60mm (drill Ø3.3 / #30) + 3M DP8010 structural bond (light-tight lap), grip 6.2mm → [McMaster 97525A425](https://www.mcmaster.com/97525A425/). **Housing→frame**: the skin's top and bottom rows rivet to the rolled steel rivet ring (row below) — SS blind rivets @ ~150mm (no bond), grip 8.2mm (5mm HDPE + 1/8in ring leg, inside the 0.313–0.375in range of [McMaster 97525A435](https://www.mcmaster.com/97525A435/)); light-tightness is carried by the drum + running-gap wipers, so the skin edge is a structural fix, not a light seal. |
+| Seat screws | 6 × M10×50 (upper ring) + 8 × M10×45 (lower collar) ISO 10642 hex-drive flat heads, class 10.9 black-oxide alloy steel — head flush in the drum-side face (Ø11 clearance, 90° countersink Ø20.5 × 4.75mm deep), 11.35 / 12.35mm of thread in the tapped Ø240 × 1/2in (12.7mm) steel mount plates welded across the axle beams, tips inside the plate (Light-Trap Sheets 5 and 6) |
+| Lap-joint fasteners | **Shell→cap** (rotating drum): rolled 25×25×3 6061-T6 Al rim-angle + **1/8" (Ø3.18mm) 18-8 SS blind rivets** @ ~60mm (drill Ø3.3 / #30) + 3M DP8010 structural bond (light-tight lap), grip 6.2mm → [McMaster 97525A425](https://www.mcmaster.com/97525A425/); the rim angle's flat leg → cap (11.1mm), the drum opening-edge channels and the housing H-mullions take a 1/8in 18-8 SS blind rivet with a 0.375–0.500in grip. **Housing→frame**: the skin's top and bottom rows rivet to the rolled steel rivet ring (row below) — SS blind rivets @ ~150mm (no bond), grip 8.2mm (5mm HDPE + 1/8in ring leg, inside the 0.313–0.375in range of [McMaster 97525A435](https://www.mcmaster.com/97525A435/)); light-tightness is carried by the drum + running-gap wipers, so the skin edge is a structural fix, not a light seal. |
 | Housing rivet ring | **1×1×1/8in A36 steel angle, rolled leg-in** so its heel sits on the housing bore, in four segments — one behind each 100° arc at the top and at the bottom, the ends stopping just short of the H-mullion flanges. The top segments hang under the top axle beam, the bottom segments sit on the bottom beam, and each is fillet-welded to its beam at mid-arc; the skin rivets through its upright leg. It sits above the drum's top cap and below its bottom cap, clear of the rotating drum and the running-gap seals, and stays inside the housing arcs, clear of both openings. Section, plan and dimensions on Light-Trap Sheet 9; rivet rows on the Sheet 2 cut sheet |
-| Opening-edge H-mullions + support strips | The housing's 4 opening edges are **Al H-mullions** ([Eagle SGN-113 H-divider](https://eagle-aluminum.com/product/aluminum-h-divider-1-38-for-316-material/)) — the two arc panels slide into one slot, the sill/header bands into the other (no welded seam); riveted thru the flange + HDPE. (The **drum**'s 2 opening edges keep a riveted 6063-T5 Al U-channel.) The 4 H-mullion ends bolt (1× M8/end via L-clip) to **4 formed-Al support strips** — one across each opening (top + bottom), rail-to-rail; each strip blind-rivets to the frame beams (Light-Trap Sheets 8 and 9). |
+| Opening-edge H-mullions + support strips | The housing's 4 opening edges are **Al H-mullions** ([Eagle SGN-113 H-divider](https://eagle-aluminum.com/product/aluminum-h-divider-1-38-for-316-material/)) — the two arc panels slide into one slot, the sill/header bands into the other (no welded seam); riveted thru the flange + HDPE. (The **drum**'s 2 opening edges keep a riveted 6063-T5 Al U-channel.) The 4 H-mullion ends bolt (1× M8/end via L-clip) to **4 Al angle support strips** (1×1×1/8in) — one across each opening (top + bottom), rail-to-rail; each strip blind-rivets to the frame beams (Light-Trap Sheets 8 and 9). |
 
 ### 3.5 Light Path and Access
 
@@ -478,7 +477,7 @@ doors by +<!-- BEGIN fact:swung_door_clearance_mm -->29<!-- END fact:swung_door_
 The whole movable assembly swings on a **fixed Ø89 post** (3.500in OD × 0.250in wall welded steel tube —
 shared with the film plane's far-left rail ends), running floor→roof and **bolted at both ends**
 to 170 × 140mm mount plates cut from ¾in (19.05mm) A36 plate. The post axis is only 75mm off the far wall, so the plates are
-rectangular to stay clear of it. The floor plate bolts down with 4× M12 into tapped bosses on the
+rectangular to stay clear of it. The floor plate bolts down with 4× M12×40 Gr.8.8 into tapped bosses on the
 **left floor-anchor sub-plate** — the same self-tapped strongback the five walkway legs use, run on
 to the far wall (§5.2 of the [Walkway Report](walkway-report.md#52-floor-anchoring-sub-plate-strongback)),
 because the container's cross-member stations aren't standardized. The roof plate is bolted to the
@@ -489,8 +488,11 @@ floor-to-ceiling height at install (about 2,380mm), since the container roof is 
 The **moving hub** rides the post and swings with the frame: a **51118 single-direction
 thrust bearing** at the base carries the ~330 kg vertical load, and **two iglide J journal
 bushings** (JFM-9095-100, top + bottom) take the radial load and the overturning couple. The
-hub ties to the panel through **three welded hinge brackets** bolting to the steel center-zone
-jamb (2× M12 each, through the RHS into a backing plate — not the HDPE skin). The pivot post,
+hub ties to the panel through **three solid steel hinge brackets**, each saddle-cut to the hub tube and
+fillet-welded to it and to the leaf's pivot-edge stile — hub, leaf frame and drum cage are one weldment,
+with no bolts through the closed stile (Sheet 14). The hub is a 4-1/2in DOM tube turned to Ø112 and
+bored Ø95 at each end for the bushings; it rests through the thrust bearing on a Ø150 × 25mm steel
+thrust collar fixed on the post (Sheet 10). The pivot post,
 its bearings, and the frame→hub bracket still require a **structural sign-off** before fab.
 The hinge-bracket weldment is Sheet 14 and the floor mount plate Sheet 18 ([Appendix A](#appendix-a-fabrication-drawings)).
 
@@ -531,7 +533,7 @@ seals) for the swinging panel, and the structural anchor for the wall-stay eyes.
 | Material | 2 × 1 × 0.120in (50.8 × 25.4 × 3.05mm) RHS mild steel, the same tube as the leaf top rail (2in seal-landing face) |
 | Position | X−40.4 to −15: one closed EPDM gap (15mm) exterior of the panel (X0), so the 3/4in perimeter EPDM compresses 21% between the frame's 2in face and the panel's exterior face. It clears the closed cargo-door leaves (inner face X−55) by 14.6mm. The door's inner face is not flat (lock rods, keepers, hinges), so the frame is set out from the actual door at install (construction Phase 1) |
 | Function | Seal landing for the swinging-panel perimeter EPDM (all four edges, the top on the landing) + cut seals + housing-surround EPDM |
-| Attachment | Bolted (M10 @ ~300mm) from the frame's inner face outward into the container's steel cargo-door opening — no hot work on the container. The fixed left box bolts to the left stile across the 15mm EPDM gap: 5 × M8 through the stile and a 15mm spacer sleeve (McMaster 92871A844, the EPDM compression stop) into weld nuts inside the box wall, between the M10 anchors (Sheet 8); the fixed far box bolts to the right stile the same way |
+| Attachment | Bolted: 14 × M10×50, 7 up each stile at 300mm (none on the top or threshold), from the frame's inner face outward into M10 rivet nuts set in the container's steel cargo-door opening — no hot work on the container (Sheet 19). The fixed left box bolts to the left stile across the 15mm EPDM gap: 5 × M8 through the stile and a 15mm spacer sleeve (McMaster 92871A844, the EPDM compression stop) into weld nuts inside the box wall, between the M10 anchors (Sheet 8); the fixed far box bolts to the right stile the same way, so each stile carries 5 box bolts |
 | Cut-seal landings | 2 × vertical EPDM landings (the swing cuts between the swinging panel and the fixed strips) |
 | Bottom light seal | **Pull-out corner apron** — fixed full-width base (Z8–130, on the sub-plate) + 2 removable pull-out strips (corner zones, Z130–282) held by 1590A13 draw latches (4 per strip: 2 bottom interior clamping to the chamfer seat + 2 exterior span latches bridging battens B1↔B2, door-side, clamping up to the leaf/lip); removed + stowed inside for transport (see §6 path #3, Sheet 16) |
 | Top seal landing | 3 × 1 × 0.120in RHS, one piece between the stiles, welded under the frame top rail with a continuous fillet both sides (light-tight), its 1in side in X flush with the frame's seal face; the panel's top EPDM compresses on it (see §6 path #4, Sheets 12 and 19) |
@@ -546,24 +548,24 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,129<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,142<!-- END costing:hp-panel-high --> |
-| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,558<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$4,998<!-- END costing:hp-housing-high --> |
-| Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$1,889<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$2,139<!-- END costing:hp-swing-high --> |
-| Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,010<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,180<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$10,586<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$11,459<!-- END costing:hp-total-high -->** |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,073<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,143<!-- END costing:hp-panel-high --> |
+| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,610<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,327<!-- END costing:hp-housing-high --> |
+| Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,462<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$3,104<!-- END costing:hp-swing-high --> |
+| Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,208<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,528<!-- END costing:hp-doorframe-high --> |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,353<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,102<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 
 | Item | Supplier | Part / Notes |
 |------|----------|-------------|
-| 5mm (3/16in) UV-HDPE sheet (housing, ~7 m²) + 1/8" HDPE sheet (drum, ~7 m²) | [TAP Plastics](https://www.tapplastics.com/) / Curbell Plastics (SoCal); or Online Metals plastics | Housing = 2 rolled arc panels (H-mullion joints, no weld); drum = rolled + extrusion-welded C-shell |
-| 8mm 6061-T6 aluminum plate (2 caps, Ø749) + 25×25×3 6061-T6 Al angle (2 rim rings) | [Online Metals](https://www.onlinemetals.com/) / Industrial Metal Supply (SoCal) | Water-jet the cap discs + hub bolt circle; roll the angle to R374 |
+| 5mm (3/16in) UV-HDPE sheet (housing, ~7 m²) + 1/8" HDPE sheet (drum, ~7 m²) | [TAP Plastics](https://www.tapplastics.com/) / Curbell Plastics (SoCal); or Online Metals plastics | Housing = 2 rolled arc panels (H-mullion joints, no weld), one per sheet; drum = two half-blanks extrusion-welded at mid-arc, then rolled |
+| 5/16in 6061-T651 aluminum plate (2 caps, Ø749) + 1×1×1/8in 6061-T6 Al angle (2 rim rings) | [Online Metals](https://www.onlinemetals.com/) / Industrial Metal Supply (SoCal) | Water-jet the cap discs + hub bolt circle; roll the angle to R374.5 |
 | 1/8" 18-8 SS blind rivets — [97525A425](https://www.mcmaster.com/97525A425/) (shell→cap) + [97525A435](https://www.mcmaster.com/97525A435/) (housing→frame) — + 3M Scotch-Weld DP8010 adhesive | [McMaster-Carr](https://www.mcmaster.com/); [3M DP8010](https://www.3m.com/3M/en_US/p/d/b40071180/) | Shell→cap ~31/cap @ ~60mm; housing→frame ~12/edge @ ~150mm; drill Ø3.3 (#30); DP8010 is the structural bond + light seal for HDPE (low surface energy) |
 | SKF 6215-2RS1 bearing (×2) | Bearing World — Anaheim CA; or Applied Industrial Technologies | 75mm ID, sealed, C3 clearance |
-| 75mm × 75mm steel stub shaft (×2) | Pacific Coast Steel or any steel service center | 75mm Ø solid round bar, cut to length |
+| 1045 round bar Ø5in × 6in — both stub shafts | [McMaster-Carr 8924K526](https://www.mcmaster.com/8924K526/) / Metal Supermarkets | One length turns the upper stub + flange and the plain lower stub |
 | Running-gap wiper — strip brush (4 lines × 8 ft) + center-channel Al holders (4 × 8 ft) | [McMaster 74405T126](https://www.mcmaster.com/74405T126/) / [McMaster 8813T426](https://www.mcmaster.com/8813T42-8813T426/) | 5/16″ backing, 0.010″ black nylon, 17.5mm bristle; brush slides into the holder, holder DP8010-bonded + riveted (backup washers) to the drum OD; one 8 ft piece per line |
 | Drum-end foam seal, 1/2″ + 1/4″ stacked × 1″ (~2.8m) | [McMaster 93375K29](https://www.mcmaster.com/93375K29/) + [93375K27](https://www.mcmaster.com/93375K27/) | Black closed-cell, soft, acrylic adhesive back, −70 to 200°F; 10 ft each |
-| Silicone bead sealant | McMaster-Carr #7587A3 or equivalent | Black, UV-stable |
+| Silicone bead sealant | [Maxisil black natural-stone silicone, 10.5 oz (Home Depot RDX1001bl)](https://www.homedepot.com/p/331895623) | Black, UV-stable, neutral-cure |
 | Round pull handle — 12″ (×1) | [McMaster-Carr 1871A65](https://www.mcmaster.com/1871A65/) | Off-the-shelf bent Ø0.5″ rod, flat end tabs with 2 × 1/4″ holes each (12.13″ outer holes); screws to the stile (interior face only) |
 | Matte-black weld touch-in | Rust-Oleum Stops Rust flat black aerosol 7776830 ×2 (Home Depot / Lowe's) | The HDPE is black-pigmented; only the welds are painted |
 | Plastic fabrication (rolling, hot-air / extrusion welding, fitting) | Local plastic shop | Estimate 16–22 hrs labor |

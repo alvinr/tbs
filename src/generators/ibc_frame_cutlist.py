@@ -173,7 +173,7 @@ def members():
                "leg welded to the back upright (RP2 / W7), upstand drilled Ø5.5 for the RP1 screw (Plate 5)",
                (("Rear-panel bracket (1×1×3/16 angle)", (aL, aL, REAR_BRK_H), g["n_rear_brk"]),), _kg(A_ANG, REAR_BRK_H)),
         Member("Side-panel L-bracket (SP)", ANG, A36, f"{SIDE_BRK_H} mm long", g["n_side_brk"],
-               "2 per post per side board; TEK-screwed to the post (SP2), board bolts to the landing leg (SP1) (Plate 6)",
+               "2 per post per side board; screwed to the post with 2× 1/4in flat-head thread-cutting screws (SP2, 92485A705), board bolts to the landing leg (SP1) (Plate 6)",
                (("Support L-bracket (*", (aL, aL, SIDE_BRK_H), g["n_side_brk"]),), _kg(A_ANG, SIDE_BRK_H)),
         Member("Ribbon cross-beam", f"{rw}×{rt} flat bar", A36, f"{fmt_num(g['ribbon_L'])} mm", g["n_ribbon"],
                "butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9)",
@@ -218,7 +218,7 @@ def stock_summary():
     return [
         (f"{fmt_num(g['S'])}×{fmt_num(g['S'])}×3 SHS (uprights + rings)", L50, 24),
         (f"{k.IBC_FRONT_BAR_W}×{g['bar_d']}×{k.IBC_FRONT_BAR_T} RHS (front bars)", Lbar, 24),
-        ("1×1×3/16 angle (rear-panel + side-panel brackets; walkway-bearer stock)", Lang, 20),
+        ("1×1×3/16 angle (rear-panel + side-panel brackets; bracket-angle-stock)", Lang, 5),
         (f"{RIBBON_BAR[0]}×{RIBBON_BAR[1]} flat bar (ribbon cross-beams)", g["n_ribbon"] * g["ribbon_L"], 3),
     ]
 

@@ -616,7 +616,7 @@ def sheet2():
     # ── Layer labels (leaders from center zone) ───────────────────────────────
     _bb = dict(fc="#EEF2F8", ec="none", pad=1.5)
     _leader(ax, D_XR + 250, Y0_W + WALL_T / 2, D_XR + 450, Y0_W - 150,
-           f"{fmt_mm(WALL_T)} CONTAINER WALL\n(door opening · M10 anchors)",
+           f"{fmt_mm(WALL_T)} CONTAINER WALL\n(door opening · M10 anchors up the stiles)",
            color=C_OUT, fs=6.5, ha="right", va="center", relpos=(1, 0.5), arrow_style="->", lw=0.8)
     _leader(ax, D_XR + 310, Y0_DF + DOOR_FRAME_DEPTH / 2, D_XR + 450, Y0_W - 85,
            f"{fmt_tube(DOOR_FRAME_FACE, DOOR_FRAME_DEPTH, DOOR_FRAME_T)} RHS DOOR FRAME (X{fmt_num(DOOR_FRAME_X0)}..{fmt_num(DOOR_FRAME_X0 + DOOR_FRAME_DEPTH)})\nthe {fmt_shape(HP_EPDM_W, HP_EPDM_T)} EPDM compresses to {fmt_mm(HP_EPDM_GAP)} between it + the panel",
@@ -641,27 +641,24 @@ def sheet2():
 
     # (The exterior band along Y0..Y1_W is the container CARGO-DOOR FRAME the panel seals against — labeled
     #  below; per Option 1 there is no separate solid "end wall" at the opening, so no duplicate stile here.
-    #  M10 anchor heads mark the frame→container bolts.)
-    for df_x, df_wid in ((0, D_XL), (D_XR, PW - D_XR)):
-        for ay in range(int(df_x) + 120, int(df_x + df_wid) - 60, LT_FRAME_ANCHOR_PITCH):
-            ax.add_patch(Circle((ay, Y0_W + WALL_T / 2), 5, fc="#2A2E34", ec=C_OUT, lw=0.5, zorder=6.2))  # M10 → container
+    #  M10 anchor heads mark the frame→container bolts — up the two stiles only, on the stile CL.)
+    for ay in (DOOR_FRAME_FACE / 2, PW - DOOR_FRAME_FACE / 2):
+        ax.add_patch(Circle((ay, Y0_W + WALL_T / 2), 5, fc="#2A2E34", ec=C_OUT, lw=0.5, zorder=6.2))  # M10 → container
 
-    # ── Edge light seals + pivot post (plan) ─────────────────────────────────
-    C_BRUSH = "#806040"
+    # ── Swing-cut EPDM seals + pivot post (plan) ─────────────────────────────
+    # As the 3D near_leaf()/far_leaf() + Sheet 3 Detail D: an EPDM bulb bonded to each FIXED box's swing-side
+    # edge fills the HP_CUT_GAP running gap to the swinging stile, full corner depth.
     R_post    = PIVOT_POST_OD / 2   # Ø89 CHS pivot post — a round section in this plan cut
     POST_WALL = PIVOT_POST_T
-    brush_w = 8
 
-    # LEFT (opening) edge — swings free; a doubled brush seal closes the light gap
-    ax.add_patch(Rectangle((-brush_w, Y0_W), brush_w, Y1_PL2 - Y0_W,
-                            fc=C_BRUSH, ec=C_OUT, lw=0.5, zorder=6, alpha=0.8))
-    ax.add_patch(Rectangle((0, Y0_W), brush_w, Y1_PL2 - Y0_W,
-                            fc=C_BRUSH, ec=C_OUT, lw=0.5, zorder=6, alpha=0.8))
-    _leader(ax, 0, Y0_W + WALL_T / 2,
+    # NEAR (opening) cut — fixed left box edge (Yd HP_FIXED_BOX_YD1) → free-edge stile
+    ax.add_patch(Rectangle((HP_FIXED_BOX_YD1, X(0)), HP_CUT_GAP, PANEL_CORNER_T,
+                            fc=C_GASKT, ec=C_OUT, lw=0.6, zorder=6.6))
+    _leader(ax, HP_FIXED_BOX_YD1 + HP_CUT_GAP / 2, X(PANEL_CORNER_T / 2),
            -260, Y_TOP_DIMS - 380,
-           "OPENING EDGE — swings free\n(doubled brush seal\ncloses the light gap)", color=C_BRUSH, fs=6)
+           "NEAR CUT — EPDM CUT SEAL\n(bulb on the fixed left box edge,\nSheet 3 Detail D)", color=C_GASKT, fs=6)
 
-    # RIGHT (far) edge — the vertical PIVOT POST (Ø89 CHS swing axis) + brush seal
+    # FAR (pivot) cut — fixed far box swing face (Yd HP_FAR_BOX_YD0) ← leaf pivot-edge stile + the PIVOT POST
     # The post is a round pipe running floor→roof; in this plan cut it reads as a full
     # Ø89 annulus (outer wall + bore), not a bar — on the swing axis (PIVOT_YD, PIVOT_X), just inboard of the panel.
     rail_right_x = PW + 60          # label column
@@ -673,17 +670,15 @@ def sheet2():
             color=C_CL, lw=0.6, ls=(0, (7, 3)), zorder=4)
     ax.add_patch(Circle((post_cx, post_cy), R_post, fc="#5A5AA0", ec=C_OUT, lw=1.2, zorder=5))
     ax.add_patch(Circle((post_cx, post_cy), R_post - POST_WALL, fc=BG, ec=C_OUT, lw=0.8, zorder=5))
-    ax.add_patch(Rectangle((PW - brush_w, Y0_W), brush_w, Y1_PL2 - Y0_W,
-                            fc=C_BRUSH, ec=C_OUT, lw=0.5, zorder=6, alpha=0.8))
-    ax.add_patch(Rectangle((PW, Y0_W), brush_w, Y1_PL2 - Y0_W,
-                            fc=C_BRUSH, ec=C_OUT, lw=0.5, zorder=6, alpha=0.8))
+    ax.add_patch(Rectangle((HP_FAR_BOX_YD0 - HP_CUT_GAP, X(0)), HP_CUT_GAP, HP_FAR_BOX_D,
+                            fc=C_GASKT, ec=C_OUT, lw=0.6, zorder=6.6))
 
     _leader(ax, post_cx + R_post * 0.71, post_cy + R_post * 0.71,
            rail_right_x + 200, Y_TOP_DIMS - 230,
            "PIVOT POST Ø89 CHS\n(vertical swing axis)", color="#5A5AA0", fs=6)
-    _leader(ax, PW - brush_w / 2, Y_INT - 25,
+    _leader(ax, HP_FAR_BOX_YD0 - HP_CUT_GAP / 2, X(HP_FAR_BOX_D / 2),
            PW + 190, Y_INT + 170,
-           "BRUSH SEAL\n(DOUBLED NYLON)\n— light-tight gap seal", color=C_BRUSH, fs=6)
+           "FAR CUT — EPDM CUT SEAL\n(bulb on the fixed far box\nswing face, Sheet 3 Detail D)", color=C_GASKT, fs=6)
     _fb = HP_CORNER_BAYS[1]
     _leader(ax, _fb[1] + (_fb[2] - _fb[1]) * 0.3, PANEL_EXT + HP_CORNER_X1 - PANEL_SKIN_T / 2, PW - 560, Y_INT + 150,
            f"FAR BAY — {fmt_in(PANEL_SKIN_T)} HDPE skins floating in 9001K936 channels\non both faces of the 2×2 frame + an Al angle rib each,\n{fmt_stock(HP_CORNER_ENV_T)} skin to skin (Sheet 20)", color=C_OUT, fs=6, ha="left")
@@ -1879,7 +1874,7 @@ def sheet7():
     # (flange ft + HDPE 10) so the factory head BUTTS the HDPE outer face and the blind head the flange back.
     _blind_rivet(ax, fx + 40, fy + (ft + 10) / 2.0, 90, ft + 10, d=RIV_D)
     _leader(ax, fx + 40, fy + ft + 16, 300, 160,
-           f"1/8\" 18-8 SS blind rivet\nMcMaster 97525A435\ndrill {fmt_dia(LT_RIVET_HOLE)} @ {fmt_mm(LT_RIVET_PITCH)}", color=C_OUT)
+           f"1/8\" 18-8 SS blind rivet\nMcMaster 97525A425\ndrill {fmt_dia(LT_RIVET_HOLE)} @ {fmt_mm(LT_RIVET_PITCH)}", color=C_OUT)
     # the post's SIDE face (steel) turns down from the flange — the HDPE wraps this corner
     ax.add_patch(Rectangle((fx + fw - ft, fy - 44), ft, 44 + ft, fc=C_STEEL, ec=C_OUT, lw=1.4, hatch="///", zorder=4))  # post side wall (steel behind the HDPE)
     ax.add_patch(Rectangle((fx + fw, fy - 44), 8, 44 + ft, fc=C_PLASTIC, ec=C_OUT, lw=1.4, zorder=5))                   # HDPE lap down the side face
@@ -1962,7 +1957,7 @@ def _frame_ga(mirror=False):
 
     # container CARGO-DOOR FRAME (2×1×0.120in RHS) — FULL perimeter, floor to ceiling. It sits just exterior of the
     # panel plane, so in the INTERIOR view (Sheet 8) it is ghosted BEHIND; in the EXTERIOR mirror (Sheet 9) it is
-    # drawn solid, IN FRONT of the frame. Bolted M10 @ ~300 to the container; the fixed left box welds to its stile.
+    # drawn solid, IN FRONT of the frame. Bolted M10 @ 300 up the two stiles only (Sheet 19); the fixed boxes bolt to the stiles.
     DFW = 30                                                                                   # drawn width (schematic; actual 50mm face)
     df_z = 8.5 if mirror else 1.5
     df_a, df_ls = 0.9, "-"
@@ -1972,9 +1967,6 @@ def _frame_ga(mirror=False):
     for az in range(LT_FRAME_ANCHOR_PITCH, int(PH) - 200, LT_FRAME_ANCHOR_PITCH):                                                  # M10 anchor heads — the two stiles
         ax.add_patch(Circle((DFW / 2, az), 6, fc="#40444A", ec=C_OUT, lw=0.5, zorder=df_z + 0.2))
         ax.add_patch(Circle((PW - DFW / 2, az), 6, fc="#40444A", ec=C_OUT, lw=0.5, zorder=df_z + 0.2))
-    for ay in range(400, int(PW) - 300, 400):                                                  # M10 anchor heads — threshold + top
-        ax.add_patch(Circle((ay, DFW / 2), 6, fc="#40444A", ec=C_OUT, lw=0.5, zorder=df_z + 0.2))
-        ax.add_patch(Circle((ay, PH - DFW / 2), 6, fc="#40444A", ec=C_OUT, lw=0.5, zorder=df_z + 0.2))
 
     # ── fixed NEAR opening-edge BOX (Yd0..180): a CLOSED welded 4mm-plate tube, X0..28 deep, Z = the corner zone.
     #    Seen face-on here; its two internal walls (wall side + swing side) are hidden (dashed). The swing-side wall
@@ -1988,7 +1980,7 @@ def _frame_ga(mirror=False):
                                fc="none", ec=C_OUT, lw=0.9, ls=(0, (3, 2)), zorder=7))
     _leader(ax, yB / 2, 980, -425, 990,
            f"FIXED LEFT BOX — CLOSED welded tube\n{fmt_mm(PANEL_CORNER_T - HP_FIXED_PLY_T)} × {fmt_mm(yB)} × {fmt_mm(BT)} wall (Yd0–{fmt_num(yB)}),\n"
-           f"Z{fmt_num(zbS)}–{fmt_num(zT)}; ends {fmt_mm(HP_CUT_GAP)} short of the swing stile (EPDM bulb).\nExterior wall seals on the EPDM against the\ncargo-door frame (2×1×0.120in RHS, bolted M10 @ 300).", color=C_OUT, font=FONT_B, fs=6)
+           f"Z{fmt_num(zbS)}–{fmt_num(zT)}; ends {fmt_mm(HP_CUT_GAP)} short of the swing stile (EPDM bulb).\nExterior wall seals on the EPDM against the\ncargo-door frame (2×1×0.120in RHS, M10 @ 300 up the stiles).", color=C_OUT, font=FONT_B, fs=6)
     _leader(ax, yB - BT, HP_LATCH_ZS[0] + HP_LATCH_H, -275, 760, "swing-side wall carries the\n2 cam-latch STRIKE DOUBLERS\n(hidden, dashed)", color=C_OUT, fs=6)
     for bz in HP_BOX_BOLT_ZS:                                                                                # box → frame-stile bolts
         ax.add_patch(Circle((HP_BOX_BOLT_YD, bz), HP_BOX_BOLT_D, fc=C_OUT, ec=C_OUT, lw=0.6, zorder=9))
@@ -2191,15 +2183,17 @@ def sheet10():
         ax.add_patch(Rectangle((bx - PIVOT_PLATE_BOLT_D / 2, 0), PIVOT_PLATE_BOLT_D, ST + PT, fc="#3A3A42", ec=C_OUT, lw=0.8, zorder=6))
         ax.add_patch(Rectangle((bx - 10, ST + PT), 20, 8, fc="#3A3A42", ec=C_OUT, lw=0.8, zorder=6))
     _leader(ax, cx - PW / 2 + 10, ST + PT / 2, LX - 40, 260,
-           f"FLOOR MOUNT PLATE {PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12 into tapped bosses on the\nfloor-anchor sub-plate (plan: Sheet 18)", color=C_OUT, relpos=(1, 0.5))
+           f"FLOOR MOUNT PLATE {PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12×40 Gr.8.8 (McMaster 91280A720) into\ntapped bosses on the floor-anchor sub-plate\n(plan: Sheet 18)", color=C_OUT, relpos=(1, 0.5))
     _leader(ax, cx - PW / 2 - 40, ST / 2, LX, 60,
            f"LEFT FLOOR-ANCHOR SUB-PLATE ({fmt_mm(ST)})\nshared with the walkway legs —\nself-tapped to the cross-members", color=C_OUT, relpos=(1, 0.5))
-    _leader(ax, cx - PW / 2 + 10, HGT - PT / 2, LX, HGT - 120, f"ROOF MOUNT PLATE\n{PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— bolted to the roof rail", color=C_OUT)
+    _leader(ax, cx - PW / 2 + 10, HGT - PT / 2, LX, HGT - 120, f"ROOF MOUNT PLATE\n{PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12×40 Gr.8.8, bolted\nto the roof rail", color=C_OUT)
     # thrust collar (clamped on the post) + 51118 thrust bearing directly under the hub tube
     _tz = PIVOT_HUB_Z[0] - PIVOT_THRUST_H
     ax.add_patch(Rectangle((cx - PIVOT_COLLAR_OD / 2, PIVOT_COLLAR_Z0), PIVOT_COLLAR_OD, PIVOT_COLLAR_H, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=6))
     ax.add_patch(Rectangle((cx - PIVOT_THRUST_OD / 2, _tz), PIVOT_THRUST_OD, PIVOT_THRUST_H, fc="#5A5AA0", ec=C_OUT, lw=1.1, zorder=6))
-    _leader(ax, cx - PIVOT_THRUST_OD / 2, _tz + PIVOT_THRUST_H / 2, LX, 500, f"51118 THRUST BEARING (Ø90×{PIVOT_THRUST_OD}×{fmt_mm(PIVOT_THRUST_H)})\ncarries ~330 kg vertical\n— single-direction", color=C_OUT, relpos=(1, 0.5))
+    _leader(ax, cx - PIVOT_COLLAR_OD / 2, PIVOT_COLLAR_Z0 + PIVOT_COLLAR_H / 2, LX, 500,
+           f"THRUST COLLAR {fmt_dia(PIVOT_COLLAR_OD)} × {fmt_mm(PIVOT_COLLAR_H)} steel,\nØ{fmt_stock(PIVOT_POST_OD)} bore — fixed on the post\nat Z{fmt_num(PIVOT_COLLAR_Z0)}; the 51118 rests on it", color=C_OUT, relpos=(1, 0.5))
+    _leader(ax, cx - PIVOT_THRUST_OD / 2, _tz + PIVOT_THRUST_H / 2, LX, 800, f"51118 THRUST BEARING (Ø90×{PIVOT_THRUST_OD}×{fmt_mm(PIVOT_THRUST_H)})\ncarries ~330 kg vertical\n— single-direction", color=C_OUT, relpos=(1, 0.5))
     # moving hub tube
     for sgn in (-1, 1):
         ax.add_patch(Rectangle((cx + sgn * PIVOT_BUSH_OD / 2, PIVOT_HUB_Z[0]), sgn * (PIVOT_HUB_OD - PIVOT_BUSH_OD) / 2, PIVOT_HUB_Z[1] - PIVOT_HUB_Z[0], fc=C_ALUM, ec=C_OUT, lw=1.1, zorder=3))
@@ -2305,7 +2299,7 @@ def sheet11():
     _leader(ax, fcx + FAN_B_ADAPT_SCR_Y, fcy - FAN_B_ADAPT_SCR_Z, BW + 208, fcy - 400,
            f"4× Ø3.6 × {fmt_mm(int(FAN_B_ADAPT_SCR_L - FAN_B_ADAPT_T))} DEEP pilot\n(#10 × {fmt_in(FAN_B_ADAPT_SCR_L)} SS wood screw, adapter plate)", color=C_OUT, fs=6.0)
     _leader(ax, fcx - 5, fcy + tn_off, -225, fcy + 250,
-           "2× Ø10mm THRU, M8 tee-nut set from\nthe exterior face (duct flange)", color="#8a5a1f", fs=6.0)
+           "2× Ø10mm THRU, M8 tee-nut set from\nthe exterior face + M8×20 flange bolt\nfrom inside (duct flange)", color="#8a5a1f", fs=6.0)
     ax.text(fcx, fcy - FAN_B_ADAPT_H / 2 - 12, f"adapter plate {fmt_num(FAN_B_ADAPT_W)} × {fmt_mm(FAN_B_ADAPT_H)} (ref.)", ha="center",
             va="top", fontsize=5.8, color=C_DIM, **FONT, zorder=7)
     # opening located by its lower-left corner; hole patterns by center pitch (witness lines to the features)
@@ -3428,7 +3422,8 @@ def sheet19():
             ax.add_patch(Circle((yc, zc), 22, fc="white", ec=C_OUT, lw=1.0, zorder=6))
             ax.plot([yc - 30, yc + 30], [zc, zc], color=C_OUT, lw=0.4, zorder=6)
     for zc in HP_BOX_BOLT_ZS:
-        ax.add_patch(Rectangle((HP_BOX_BOLT_YD - 18, zc - 18), 36, 36, fc="#D9C27A", ec=C_OUT, lw=1.0, zorder=6))
+        for by in (HP_BOX_BOLT_YD, W - HP_BOX_BOLT_YD):      # left stile → fixed left box; right stile → fixed far box
+            ax.add_patch(Rectangle((by - 18, zc - 18), 36, 36, fc="#D9C27A", ec=C_OUT, lw=1.0, zorder=6))
     # dims
     draw_dim_h(ax, 0, W, H + 90, f"{fmt_mm(W)} TOP + THRESHOLD (cut)", fs=7, font=FONT)
     draw_dim_v(ax, W + 150, 0, H, f"{fmt_mm(H)} OVERALL", fs=7, font=FONT, right=True)
@@ -3446,8 +3441,8 @@ def sheet19():
     draw_dim_h(ax, 0, FW, -50, f"{fmt_stock(FW)} FACE", fs=6, font=FONT, above=False)
     _leader(ax, FW / 2 + 22, anchors[1], 420, anchors[1] + 160,
            f"{2 * len(anchors)}× Ø11 THRU — M10 ANCHORS\n(both stiles, on the stile CL)", color=C_OUT, fs=6.2)
-    _leader(ax, HP_BOX_BOLT_YD + 18, HP_BOX_BOLT_ZS[2], 600, HP_BOX_BOLT_ZS[2] + 120,
-           f"{len(HP_BOX_BOLT_ZS)}× Ø9 THRU — M{HP_BOX_BOLT_D} BOX BOLTS\n(left stile only → fixed left box, Sheet 8)",
+    _leader(ax, HP_BOX_BOLT_YD + 18, HP_BOX_BOLT_ZS[2], 780, HP_BOX_BOLT_ZS[2] + 120,
+           f"{2 * len(HP_BOX_BOLT_ZS)}× Ø9 THRU — M{HP_BOX_BOLT_D} BOX BOLTS, {len(HP_BOX_BOLT_ZS)} per stile\n(left → fixed left box, right → fixed far box; Sheet 8)",
            color=C_OUT, fs=6.2)
     _leader(ax, W / 2, H - FW - HP_TOP_LANDING_H / 2, W / 2, H - 420,
            f"TOP SEAL LANDING {fmt_tube(HP_TOP_LANDING_H, FD, t_wall)} RHS × {fmt_mm(HP_TOP_LANDING_L)},\n"
@@ -3484,9 +3479,10 @@ def sheet19():
         f"3. Both stiles: {len(anchors)}× Ø11 thru both walls on the stile CL at Z{anchors[0]}–{anchors[-1]} "
         f"@{LT_FRAME_ANCHOR_PITCH} — M10 anchors, head on the interior face, match-drilled into the container's "
         "door-opening steel at install (no hot work on the container).",
-        f"4. Left stile only: {len(HP_BOX_BOLT_ZS)}× Ø9 thru both walls on the stile CL at "
-        f"Z{', '.join(str(z) for z in HP_BOX_BOLT_ZS)} — M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} box bolts (91280A550) + washers (91455A130), Ø{HP_BOX_SLEEVE_OD} "
-        f"× {fmt_mm(HP_BOX_SLEEVE_L)} SS spacer (92871A844), M8 square weld nut (93975A740) inside the fixed left box (Sheet 8).",
+        f"4. Both stiles: {len(HP_BOX_BOLT_ZS)}× Ø9 thru both walls on the stile CL at "
+        f"Z{', '.join(str(z) for z in HP_BOX_BOLT_ZS)} ({2 * len(HP_BOX_BOLT_ZS)} in all) — left stile → the fixed left box, right stile → the fixed far box. "
+        f"M{HP_BOX_BOLT_D}×{HP_BOX_BOLT_L} box bolts (91280A550) + washers (91455A130), Ø{HP_BOX_SLEEVE_OD} "
+        f"× {fmt_mm(HP_BOX_SLEEVE_L)} SS spacer (92871A844), M8 square weld nut (93975A740) inside each box (Sheet 8).",
         f"5. Top seal landing: {fmt_tube(HP_TOP_LANDING_H, FD, t_wall)} RHS cut {round(HP_TOP_LANDING_L)}mm, set under the top member "
         f"between the stiles, its 1in side in X flush with the frame's seal face. {fmt_mm(HP_TOP_WELD)} fillet both sides to the top member, "
         "CONTINUOUS (light-tight), ends welded to the stiles. The panel's top EPDM compresses on it (Sheet 12 Detail B).",

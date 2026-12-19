@@ -631,7 +631,7 @@ def _rwk_wall_cleat(tag, x, wall_yd, din):
     bt = 8                                                   # plate thickness (Yd)
     shelf_top = RWK_ARM_BOT                                  # beam bottom = shelf top (89.6)
     bolt_lo = shelf_top - 10 - 30                            # 30mm below the shelf underside
-    bolt_hi = WALKWAY_H + k.WALKWAY_BOLT_GRATE_CLEAR + 9      # 174 — M10 nut (circumradius ~8.25) clears the grate deck (Z140) by 25mm; still well above the beam top (Z115)
+    bolt_hi = k.WALKWAY_BRACKET_UPPER_BOLT_Z                  # 175 — M12 nut clears the grate deck by WALKWAY_BOLT_GRATE_CLEAR (as the cantilever brackets); well above the beam top (Z115)
     pz0, pz1 = bolt_lo - 18, bolt_hi + 18                    # plate spans both bolts + ≥1.5·D edge margin
     piy = wall_yd if din > 0 else wall_yd - bt
     poy = -WALL_T - bt if din > 0 else C_WID + WALL_T
@@ -642,8 +642,10 @@ def _rwk_wall_cleat(tag, x, wall_yd, din):
         ruby_box(f"RWk wall cleat shelf ({tag})", x - 45, shelf_y, shelf_top - 10, 90, 55, 10, color=C_STEEL),
     ]
     blo, bhi = min(piy, poy), max(piy, poy) + bt
-    for bz in (bolt_lo, bolt_hi):                            # 2 HORIZONTAL wall bolts, both CLEAR of the beam
-        out.append(ruby_bolt(f"RWk wall bolt ({tag}) Z{int(bz)}", x, blo, bz, bhi - blo, radius=5, axis="y", color=C_STEEL, head="base", nut="far"))
+    wall_bz = (bolt_lo, bolt_hi)                             # 2 HORIZONTAL M12 wall bolts (WF3), both CLEAR of the beam
+    assert len(wall_bz) == k.RWK_CLEAT_WALL_BOLTS
+    for bz in wall_bz:
+        out.append(ruby_bolt(f"RWk wall bolt ({tag}) Z{int(bz)}", x, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL, head="base", nut="far"))
     # TEK screw locking the beam DOWN onto the shelf — vertical self-driller through the shelf + beam.
     out.append(ruby_bolt(f"RWk beam TEK screw ({tag})", x, shelf_y + 27, shelf_top - 10,
                          (RWK_ARM_TOP + 4) - (shelf_top - 10), radius=3, axis="z", color="#3A3A42", head="far", nut=None))
@@ -668,7 +670,7 @@ def fp_combined_corner_plate(wall_yd, din, cx=None):
     sy = wall_yd + 10 if din > 0 else wall_yd - 10 - 55   # shelves PROJECT from the plate inboard face (Yd10) so they BUTT the plate (a seam shows), not bury into it
     # Plate WIDENED inboard by one bearer width (to x_in) so the walkway beam — pulled inboard to X4523
     # by F1 — is BACKED by the plate. The beam rests on the WELDED SHELF (right-beam seat) and is locked
-    # by 2 TEK screws (not bolted through). The plate's 4 wall through-bolts sit at the plate CORNERS, the
+    # by 1 horizontal TEK screw (not bolted through). The plate's 4 wall through-bolts sit at the plate CORNERS, the
     # LOW pair dropped BELOW the beam so they don't foul it; the outboard region carries the BR film rail
     # (seated + end-flanged). (F2 rework, 2026-08-18.)
     x_in = cx + pw / 2 - FP_BR_PLATE_W                     # plate inboard edge — whole-mm plate width, backs the walkway beam
@@ -686,9 +688,10 @@ def fp_combined_corner_plate(wall_yd, din, cx=None):
     ]
     blo, bhi = min(piy, poy), max(piy, poy) + 10
     # 4 wall through-bolts at the plate CORNERS — LOW pair BELOW the beam, HIGH pair near the top.
-    for bx in (x_in + 20, x_out - 20):
-        for bz in (RWK_ARM_TOP - FP_BR_PLATE_BOLT_DROP, rail_top - 15):
-            out.append(ruby_bolt(f"FP combined bolt M12 ({tag}) X{int(bx)} Z{int(bz)}", bx, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL, head="base", nut="far"))
+    corner_bolts = [(bx, bz) for bx in (x_in + 20, x_out - 20) for bz in (RWK_ARM_TOP - FP_BR_PLATE_BOLT_DROP, rail_top - 15)]
+    assert len(corner_bolts) == k.FP_BR_PLATE_WALL_BOLTS
+    for bx, bz in corner_bolts:
+        out.append(ruby_bolt(f"FP combined bolt M12 ({tag}) X{int(bx)} Z{int(bz)}", bx, blo, bz, bhi - blo, radius=6, axis="y", color=C_STEEL, head="base", nut="far"))
     # Beam locked to the upstand by 1 HORIZONTAL TEK screw (axis X) through the beam web + the upstand.
     out.append(ruby_bolt(f"FP combined beam TEK screw ({tag})", x_in - 4, sy + 28, (RWK_ARM_BOT + RWK_ARM_TOP) / 2,
                          RWK_BEARER_W + 16, radius=3, axis="x", color="#3A3A42", head="base", nut=None))

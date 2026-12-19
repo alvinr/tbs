@@ -866,6 +866,8 @@ LT_HBAR_T        = 3    # web + flange wall (mm; 6063-T5 Al)
 LT_HBAR_N        = 4    # H-mullions total (2 openings × 2 edges)
 LT_HBAR_RIVET_PITCH = 120  # rivets up the flange (mm) — same 1/8" SS domed-head as the other joints
 LT_HBAR_END_BOLT = 8    # M8 bolt each mullion end → the support strip (via L-clip)
+LT_HBAR_CLIP_L   = 40   # L-clip length (mm) — cut from the 1×1×1/8in support-strip offcuts (ll-channel-strip)
+LT_HBAR_CLIP_RIVETS = 2 # 1/8in SS blind rivets per L-clip → mullion (grip = clip leg + LT_HBAR_T)
 # Back-compat aliases (edge stiffener renamed U-channel → H-mullion 2026-09-09):
 LT_EDGE_CHAN_LEG = LT_HBAR_LEG
 
@@ -972,6 +974,11 @@ assert LT_LSTUB_LIG >= 4, LT_LSTUB_LIG
 LT_BRG_PLATE_BORE_UP = 100  # Ø100 — 5mm radial running clearance round the rotating Ø90 retainer; well inside the Ø130 ring seat
 LT_BRG_PLATE_BORE_LO = 80   # lower plate's clearance bore (the plain stub end sits over it)
 LT_RETAINER_SCREW_K  = 5.5  # ISO 10642 M10 flat-head height — stands 1.5 proud of the 4mm retainer
+LT_RETAINER_SCREW_L  = 25   # M10×25 ISO 10642 retainer screw (ll-csk-m10x25) — length incl. the flush-ish head
+LT_RETAINER_SCREW_REACH = LT_RETAINER_SCREW_L - (LT_RETAINER_SCREW_K - LT_RETAINER_T) - LT_RETAINER_T   # 19.5 — shank below the retainer into the shaft end
+LT_RETAINER_TAP_D    = 22   # full-thread depth of the M10×1.5 hole in the upper stub-shaft end (tap drill Ø8.5 to ~26)
+LT_RETAINER_TAP_DRILL = 8.5  # M10×1.5 tap drill
+assert LT_RETAINER_TAP_D >= LT_RETAINER_SCREW_REACH + 2, (LT_RETAINER_TAP_D, LT_RETAINER_SCREW_REACH)
 assert LT_RETAINER_OD < LT_BRG_PLATE_BORE_UP < 130
 # Plate → beam fillet welds run along both beam edges; the Ø100 hole interrupts each over its chord.
 LT_BRG_PLATE_WELD_L = 2 * (2 * math.sqrt((LT_BRG_PLATE_OD / 2) ** 2 - (LT_AXLE_BEAM_W / 2) ** 2)

@@ -30,6 +30,7 @@ import textwrap
 import os
 
 from tbs_constants import LT_HANDLE_STILE_L
+from tbs_constants import LT_HBAR_CLIP_L, LT_HBAR_CLIP_RIVETS, LT_STRIP_T
 from tbs_constants import C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_LT_DRUM, DRUM_CX, DRUM_CY, DRUM_D, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, LT_CAP_TOP_T, LT_CAP_BOT_T, LT_CAP_OD, LT_LAP_H, LT_RIVET_D, LT_RIVET_HOLE, LT_RIVET_PITCH, LT_RIVET_N, LT_RIM_LEG, LT_RIM_T, LT_RIM_RIVET_PITCH, LT_SHELL_ARC, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, LT_FRAME_RHS, LT_FRAME_T, LT_FRAME_PLATE_T, LT_TOPRING_OD, LT_COLLAR_OD, LT_RING_BOLT_PCD, LT_FRAME_MOUNT_BOLT_TOP, LT_FRAME_MOUNT_BOLT_BOT, LT_AXLE_BEAM_H, LT_AXLE_BEAM_W, LT_AXLE_BEAM_T, LT_AXLE_BEAM_SPAN, LT_STUB_SHAFT_L, LT_BRG_STANDOFF, LT_CAGE_TOP, LT_CAGE_BOT, LT_HOUSING_Z_BOT, LT_HOUSING_Z_TOP, LT_BRG_PLATE_OD, LT_BRG_PLATE_T, LT_TBEAM_Z0, LT_BBEAM_Z1, LT_EDGE_CHAN_LEG, LT_HBAR_SLOT, LT_HBAR_LEG, LT_HBAR_T, LT_HBAR_N, LT_HBAR_RIVET_PITCH, LT_HBAR_END_BOLT, LT_STRIP_LEG, LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T, LT_DRUM_CHAN_N, LT_DRUM_CHAN_RIVET_PITCH, LT_HOUSING_ARC, LT_HOUSING_RIVET_PITCH, LT_HOUSING_RIVETS_PER_ARC, LT_HOUSING_RIVET_N, LT_HOUSING_RING_LEG, LT_HOUSING_RING_T, LT_HOUSING_RING_R, LT_HOUSING_RING_ARC, LT_HOUSING_RING_N, LT_HOUSING_RING_END_CLR, LT_HOUSING_RING_WELD, LT_HOUSING_RIVET_DZ, LT_DRUM_CLEAR_H, LT_WIPER_N, LT_WIPER_TRIM, LT_WIPER_SPACING, LT_WIPER_BACKING, LT_WIPER_HOLDER_W, LT_WIPER_HOLDER_H, LT_WIPER_HOLDER_FL, LT_WIPER_HOLDER_CH, LT_END_SEAL_T, LT_END_SEAL_W, DIAGRAM_DPI, DIAGRAMS_DIR, FONT, BG
 from tbs_constants import LT_BRG_BORE, LT_BRG_OD, LT_BRG_W, LT_STUB_FLANGE_OD, LT_STUB_FLANGE_T, LT_STUB_FLANGE_PCD, LT_RETAINER_OD, LT_RETAINER_T, LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_HANDLE_STILE_W, LT_HANDLE_STILE_T, LT_HANDLE_STILE_PLUG_H, LT_HANDLE_STILE_BOLT_ENGAGE, HP_PULL_HANDLE_BAR_D, HP_PULL_HANDLE_L, HP_PULL_HANDLE_STANDOFF, LT_DRUM_HANDLE_Z, LT_FRAME_WELD, LT_RUN_GAP, LT_DRUM_HEIGHT, LT_LBRG_Z0, LT_BBEAM_H, LT_BEAM_STANDOFF, LT_HOUSING_RIVET_Z_TOP, LT_HOUSING_RIVET_Z_BOT, LT_TOPRING_SHOULDER_D
 import tbs_drawing
@@ -50,7 +51,8 @@ from tbs_constants import (LT_HUB_RING_BELOW as HUB_RING_BELOW, LT_HUB_RING_ABOV
                            LT_HUB_CAP_DZ_LO, LT_HUB_RING_BELOW_LO, LT_LSTUB_SPIGOT_D, LT_LSTUB_SPIGOT_L, LT_LSTUB_BOLT_N,
                            LT_LSTUB_PCD, LT_LSTUB_LIG, LT_BRG_PLATE_BORE_UP, LT_BRG_PLATE_BORE_LO, LT_BRG_PLATE_WELD_L)
 from tbs_constants import (LT_SEAT_BOLT_D, LT_TOPRING_BOLT_L, LT_COLLAR_BOLT_L, LT_SEAT_BOLT_CLR_D, LT_SEAT_CSK_D,
-                           LT_TOPRING_BOLT_ENGAGE, LT_COLLAR_BOLT_ENGAGE)
+                           LT_TOPRING_BOLT_ENGAGE, LT_COLLAR_BOLT_ENGAGE,
+                           LT_RETAINER_TAP_D, LT_RETAINER_TAP_DRILL, LT_RETAINER_SCREW_L, LT_RETAINER_SCREW_REACH)
 LSTUB_BOLTS = f"{LT_LSTUB_BOLT_N}×M{LT_STUB_FLANGE_BOLT_D}"   # bottom cap → plain lower stub end face
 RING_SCREWS = f"{LT_FRAME_MOUNT_BOLT_TOP}× M{LT_SEAT_BOLT_D}×{LT_TOPRING_BOLT_L}"      # upper Al ring → mount plate
 COLLAR_SCREWS = f"{LT_FRAME_MOUNT_BOLT_BOT}× M{LT_SEAT_BOLT_D}×{LT_COLLAR_BOLT_L}"     # lower steel collar → mount plate
@@ -1267,15 +1269,16 @@ def draw_sheet6():
         ax.plot([cx - sh_r, cx - sh_r + 8], [zc, zc], color=C_OUT, lw=1.2, zorder=8)
         ax.plot([cx + sh_r - 8, cx + sh_r], [zc, zc], color=C_OUT, lw=1.2, zorder=8)
     # M10 tapped hole in the BEAM-SIDE end — UPPER shaft only (end-retainer-plate screw)
-    _thd = 5.25 * s2                                                                     # Ø10.5 tap drill (shown)
-    _tdp = 16 * s2                                                                       # M10 ×16 tapped depth
+    _thd = LT_RETAINER_TAP_DRILL / 2 * s2                                                # tap drill (shown)
+    _tdp = LT_RETAINER_TAP_D * s2                                                        # full-thread depth
     draw_rect(ax, cx - _thd, ez + shaft_L - _tdp, 2 * _thd, _tdp, fc="white", lw=1.0, zorder=8)
-    for _k in (6, 14, 22, 30):
-        _tz = ez + shaft_L - _k
-        ax.plot([cx - _thd, cx - _thd + 5], [_tz, _tz + 4], color=C_OUT, lw=0.6, zorder=9)
-        ax.plot([cx + _thd - 5, cx + _thd], [_tz + 4, _tz], color=C_OUT, lw=0.6, zorder=9)
-    leader(ax, cx + _thd, ez + shaft_L - 18, cx + fl_r + 70, ez + shaft_L - 18,
-           "M10 ×16 TAPPED (beam end,\nUPPER shaft) — retainer-plate screw", fs=6.4,
+    _pitch = _tdp / 4
+    for _i in range(4):
+        _tz = ez + shaft_L - _pitch * (_i + 0.5)
+        ax.plot([cx - _thd, cx - _thd + _thd * 0.6], [_tz, _tz + _pitch * 0.35], color=C_OUT, lw=0.6, zorder=9)
+        ax.plot([cx + _thd - _thd * 0.6, cx + _thd], [_tz + _pitch * 0.35, _tz], color=C_OUT, lw=0.6, zorder=9)
+    leader(ax, cx + _thd, ez + shaft_L - _tdp / 2, cx + fl_r + 70, ez + shaft_L - _tdp / 2,
+           f"M10 × {fmt_mm(LT_RETAINER_TAP_D)} FULL THREAD, Ø{fmt_num(LT_RETAINER_TAP_DRILL)} drill\n(beam end, UPPER shaft) — M10×{LT_RETAINER_SCREW_L}\nretainer screw reaches {fmt_mm(LT_RETAINER_SCREW_REACH)}", fs=6.4,
            color=C_OUT, ha="left", arrow_style="->", font=FONT)
     draw_cl_v(ax, cx, ez - fl_t - 16, ez + shaft_L + 16)
     draw_dim_v(ax, cx - fl_r - 34, ez, ez + shaft_L, f"{fmt_mm(LT_STUB_SHAFT_L)} LG\n({fmt_dia(LT_BRG_BORE)})", fs=7, font=FONT)
@@ -1336,7 +1339,7 @@ def draw_sheet6():
 
     notes = [
         "MACHINED COMPONENTS  (end cap + bearing seats + stub-shaft — assembled on Sheet 5)",
-        f"Bearing seat bores {fmt_dia(LT_BRG_OD)} H7 for the SKF 6215 OD. Stub shaft {fmt_dia(LT_BRG_BORE)} h6, circlip groove Ø72 × 2.65 (INNER-race retention; McMaster 90154A895, ext, Ø75). LOWER shaft (NO flange — radial load only): plain {fmt_dia(LT_BRG_BORE)} h6 × {fmt_mm(LT_STUB_BOT_L)} 1045, {fmt_dia(LT_LSTUB_SPIGOT_D)} × {fmt_mm(LT_LSTUB_SPIGOT_L)} spigot into the bottom cap, {LSTUB_BOLTS} tapped in its end face on {fmt_dia(LT_LSTUB_PCD)} PCD (ligament {fmt_mm(LT_LSTUB_LIG)}); a groove each side of the bearing (2 clips). UPPER shaft (carries the hang): drum-side groove only — the beam-side clip is REPLACED by a bolted END-RETAINER PLATE ({fmt_dia(LT_RETAINER_OD)} × {LT_RETAINER_T} mild steel, central Ø10.5 c'bore for an M10×25 flat-head CSK screw) into an M10 ×16 tapped hole in the beam-side shaft end; its rim clamps the inner-race face, so the hang is on a bolted member, not one circlip. OUTER race — UPPER ring LOCATED: the bore steps {fmt_dia(LT_BRG_OD)}→{fmt_dia(LT_TOPRING_SHOULDER_D)} to form a ~4mm-high shoulder (drum end, outer-race abutment) + a retaining-ring groove Ø134 × 4.15 (beam end; McMaster 98455A170, int, Ø130). LOWER collar: plain {fmt_dia(LT_BRG_OD)} H7 bore, FLOATING (outer race free to slide — the upper bearing is the located one).",
+        f"Bearing seat bores {fmt_dia(LT_BRG_OD)} H7 for the SKF 6215 OD. Stub shaft {fmt_dia(LT_BRG_BORE)} h6, circlip groove Ø72 × 2.65 (INNER-race retention; McMaster 90154A895, ext, Ø75). LOWER shaft (NO flange — radial load only): plain {fmt_dia(LT_BRG_BORE)} h6 × {fmt_mm(LT_STUB_BOT_L)} 1045, {fmt_dia(LT_LSTUB_SPIGOT_D)} × {fmt_mm(LT_LSTUB_SPIGOT_L)} spigot into the bottom cap, {LSTUB_BOLTS} tapped in its end face on {fmt_dia(LT_LSTUB_PCD)} PCD (ligament {fmt_mm(LT_LSTUB_LIG)}); a groove each side of the bearing (2 clips). UPPER shaft (carries the hang): drum-side groove only — the beam-side clip is REPLACED by a bolted END-RETAINER PLATE ({fmt_dia(LT_RETAINER_OD)} × {LT_RETAINER_T} mild steel, central Ø10.5 + 90° csk for an M10×{LT_RETAINER_SCREW_L} flat-head screw) into an M10 × {fmt_mm(LT_RETAINER_TAP_D)} full-thread hole (Ø{fmt_num(LT_RETAINER_TAP_DRILL)} tap drill) in the beam-side shaft end; its rim clamps the inner-race face, so the hang is on a bolted member, not one circlip. OUTER race — UPPER ring LOCATED: the bore steps {fmt_dia(LT_BRG_OD)}→{fmt_dia(LT_TOPRING_SHOULDER_D)} to form a ~4mm-high shoulder (drum end, outer-race abutment) + a retaining-ring groove Ø134 × 4.15 (beam end; McMaster 98455A170, int, Ø130). LOWER collar: plain {fmt_dia(LT_BRG_OD)} H7 bore, FLOATING (outer race free to slide — the upper bearing is the located one).",
         f"FASTENING — cap → flange: M8 countersunk bolt in the cap (Ø9 clearance) threading into the TAPPED stub-shaft flange on the {fmt_dia(LT_STUB_FLANGE_PCD)} PCD — the flange is a machined steel part, so it is tapped directly (no nut; bolt ends flush in the flange). Ring + collar → MOUNT PLATE: {SEAT_SCREW} — ring {RING_SCREWS}, collar {COLLAR_SCREWS} ({SEAT_CSK}; {fmt_mm(LT_TOPRING_BOLT_ENGAGE)} / {fmt_mm(LT_COLLAR_BOLT_ENGAGE)} of thread in the {fmt_stock(LT_BRG_PLATE_T)} plate, tips inside it) — tapped into the {fmt_dia(LT_BRG_PLATE_OD)} × {fmt_stock(LT_BRG_PLATE_T)} steel plate that is fillet-welded across the {fmt_tube(LT_AXLE_BEAM_W, LT_AXLE_BEAM_H, LT_FRAME_T)} beam (steel↔steel — part of the cage weldment); the {fmt_in(LT_BRG_PLATE_T)} plate is thick enough to tap directly, so no rivet-nuts, and the wide plate catches the {fmt_dia(LT_RING_BOLT_PCD)} bolt circle the {fmt_stock(LT_AXLE_BEAM_W)} beam cannot.",
         f"UPPER RING FINISH: HARD-ANODIZE the 6061 ring all over, MIL-A-8625 Type III (~50µm). The coating grows ~25µm per surface, so machine the {fmt_dia(LT_BRG_OD)} H7 bore, the {fmt_dia(LT_TOPRING_SHOULDER_D)} shoulder and the DIN 472 groove +0.05mm on Ø before anodizing so the fits hold after coating. Assemble with Tef-Gel (or an equivalent PTFE barrier compound) on the ring↔plate face and on the {LT_FRAME_MOUNT_BOLT_TOP} screws — the anodize + compound keep the Al ring off the steel plate and bearing (no pad, no geometry change).",
         "RINGS + STUB 2.2:1 · CAP 1:2 (isotropic) · bolt holes shown enlarged · ALL DIMS IN mm",
@@ -1483,7 +1486,7 @@ def draw_sheet7():
     notes = [
         "SEALS & LIGHT-PATH",
         "Amber rays = the light path — daylight enters an aligned opening and is stopped by the drum's opaque wall before it can reach the far opening; at mid-rotation both openings are blocked at entry.",
-        f"Running-gap wiper: {LT_WIPER_N}× vertical McMaster 74405T126 strip brushes (5/16\" backing, 0.010\" BLACK nylon, {fmt_mm(LT_WIPER_TRIM)} trim) slid into 8813T426 center-channel Al holders bonded + FLANGE-RIVETED to the rotating drum OD at {LT_WIPER_SPACING:.0f}° spacing ({fmt_in(LT_RIVET_D)} blind rivets, McMaster 97447A015, either side of the channel); the {fmt_mm(LT_WIPER_HOLDER_H)} holder clears the bore by {fmt_mm(LT_RUN_GAP - LT_WIPER_HOLDER_H)} and the bristles lay over onto it across the {fmt_mm(LT_RUN_GAP)} gap. 8 ft stock → each line is ONE continuous piece, stopping short of the end-seal bands.",
+        f"Running-gap wiper: {LT_WIPER_N}× vertical McMaster 74405T126 strip brushes (5/16\" backing, 0.010\" BLACK nylon, {fmt_mm(LT_WIPER_TRIM)} trim) slid into 8813T426 center-channel Al holders bonded + FLANGE-RIVETED to the rotating drum OD at {LT_WIPER_SPACING:.0f}° spacing ({fmt_in(LT_RIVET_D)} blind rivets, McMaster 97525A420, either side of the channel); the {fmt_mm(LT_WIPER_HOLDER_H)} holder clears the bore by {fmt_mm(LT_RUN_GAP - LT_WIPER_HOLDER_H)} and the bristles lay over onto it across the {fmt_mm(LT_RUN_GAP)} gap. 8 ft stock → each line is ONE continuous piece, stopping short of the end-seal bands.",
         f"Strip count: {LT_WIPER_SPACING:.0f}° spacing ≤ the {int(round(180 - LT_OPENING_DEG))}° housing material arc, so ≥1 strip always sits in each arc between the openings at every rotation → the annular gap can never carry light EXT↔INT.",
         f"Top + bottom ends: a {fmt_in(LT_END_SEAL_T)} black closed-cell foam band bonded to the fixed housing bore and compressed by the drum OD closes the running gap so a ray can't bypass the brushes over the top/bottom — SEE SHEET 12. The brushes seal the gap circumferentially; the foam bands seal its ends.",
         f"Light-tight by geometry: each opening {LT_OPENING_DEG}° (<90°); the drum's {LT_SHELL_ARC}° wall bridges the two 180°-apart housing openings at every rotation. Interior flat-black; residual scatter killed at the matte wall. ALL DIMS IN mm.",
@@ -1706,7 +1709,7 @@ def draw_sheet8():
         rrect(fp(ex - STRIP_W / 2, cyl), STRIP_W, cW_y, fc="#C9A24A", color=C_OUT, lw=1.2, zorder=6)
     leader(ax, *fp(CX + HR * math.cos(math.radians(-LT_OPENING_DEG / 2)), cyr - 140),
            fp(cx1, cyr)[0] - 280, fp(cx1, cyr)[1] + 200,
-           "1×1×1/8 Al ANGLE SUPPORT STRIP (×4: each\nopening, top + bottom) — rail-to-rail across\nthe opening; the H-mullion ends bolt to the up-leg",
+           f"1×1×1/8 Al ANGLE SUPPORT STRIP (×4: each\nopening, top + bottom) — rail-to-rail across\nthe opening; the H-mullion ends bolt to the up-leg\nvia an L-clip (M{LT_HBAR_END_BOLT} + {LT_HBAR_CLIP_RIVETS}× 97525A425 rivets — Sheet 9 note 5)",
            fs=6.3, color="#8A6A20", ha="left", arrow_style="->", font=FONT)
     # plan dims + labels
     draw_dim_h(ax, fp(cx0, cyl)[0], fp(cx1, cyl)[0], fp(0, cyl)[1] - 80,
@@ -1928,7 +1931,7 @@ def draw_sheet9():
         f"2. The two central axle beams PASS THROUGH the wall at 90° + 270° (beam half-span {fmt_num(LT_AXLE_BEAM_SPAN / 2)} > housing R{int(DRUM_D // 2)}), so each extension band is NOTCHED around the beam (≈{fmt_mm(round(2 * LT_BEAM_NOTCH_DEG / 360 * 2 * math.pi * LT_HOUSING_R))} — see Sheet 2). A closed-cell EPDM foam LIGHT-SEAL wraps the beam at each of the 4 notches + a DP8010/silicone bead — a STATIC light-tight seal (beam + housing both fixed). WITHOUT it the notch is a light leak.",
         f"3. Drill #30 (Ø{fmt_num(LT_RIVET_HOLE)}) through skin + ring leg, {LT_HOUSING_RIVET_N}× {fmt_in(LT_RIVET_D)} SS blind rivets per edge ({LT_HOUSING_RIVETS_PER_ARC} per arc at an even pitch, half a pitch in from each H-mullion — all on the ring and clear of the beam weld; Sheet 2); light-tightness is carried by the drum + running-gap wipers (the skin edge is a structural fix, not a light seal).",
         f"4. NO WELDED SEAM — the housing is TWO 100° arc panels that SLIDE into {LT_HBAR_N} opening-edge Al H-MULLIONS (DETAIL B; Eagle SGN-113 H-divider). One slot takes the arc-panel edge (full height); the sill/header BAND pieces (glued/riveted) take the opposite slot at top + bottom. Riveted thru the flange + HDPE @ ~{fmt_mm(LT_HBAR_RIVET_PITCH)} — {fmt_in(LT_RIVET_D)} 18-8 SS blind, grip 0.375–0.500in (SKU pending; flange + slot + flange {fmt_mm(LT_HBAR_SLOT + 2 * LT_HBAR_T)}).",
-        f"5. The 4 H-mullions run full height and their ends bolt (1× M{LT_HBAR_END_BOLT}/end via L-clip) to 4 formed-Al SUPPORT STRIPS — one across each opening (top + bottom), rail-to-rail; each strip blind-rivets to the frame beams (Sheet 8).",
+        f"5. The 4 H-mullions run full height and their ends bolt (1× M{LT_HBAR_END_BOLT}/end via L-clip) to 4 formed-Al SUPPORT STRIPS — one across each opening (top + bottom), rail-to-rail; each strip blind-rivets to the frame beams (Sheet 8). L-CLIP: {fmt_mm(LT_HBAR_CLIP_L)} of the 1×1×1/8in strip angle; its other leg fixes to the mullion web with {LT_HBAR_CLIP_RIVETS}× {fmt_in(LT_RIVET_D)} 18-8 SS blind rivets (McMaster 97525A425, grip {fmt_mm(round(LT_STRIP_T + LT_HBAR_T, 1))} = clip {fmt_mm(LT_STRIP_T)} + web {fmt_mm(LT_HBAR_T)}; drill #30).",
         f"6. MID-HEIGHT STIFFENER (optional — field-confirm): each ~{fmt_mm(LT_HOUSING_Z_TOP - LT_HOUSING_Z_BOT)}-tall 100° arc panel is edge-supported only (its two H-mullions + the rivet rings). If the built panel reads floppy, add a mid-height Al angle ring (arc'd to R{int(DRUM_D // 2)}, blind-riveted across the panel, ends on the X-near/far frame rails). Not currently fitted.",
         "SECTION A–A 7:1 · DETAIL B 7:1 · HOUSING PLAN 1:2 · fastener symbols schematic · ALL DIMS IN mm",
     ]
@@ -2336,6 +2339,7 @@ def draw_sheet13():
         ("ALUMINUM", None),
         ("H-mullion (opening edge)", "Eagle SGN-113 H-divider", 4, f"{round(post)}", "arc panel in one slot, band in the other (Sheet 9 Detail B)"),
         ("Channel-support angle", "1×1×1/8in 6061-T6 angle", 4, f"{round(yd_span)}", "rail to rail across each opening, top + bottom (Sheet 8)"),
+        ("H-mullion L-clip", "1×1×1/8in 6061-T6 angle (offcut)", 2 * LT_HBAR_N, f"{LT_HBAR_CLIP_L}", f"M{LT_HBAR_END_BOLT} to the strip, {LT_HBAR_CLIP_RIVETS}× rivets to the mullion (Sheet 9)"),
         ("Drum opening-edge channel", f"{fmt_shape(LT_DRUM_CHAN_W, LT_DRUM_CHAN_LEG, LT_DRUM_CHAN_T)} U-channel 9001K428", LT_DRUM_CHAN_N, f"{round(LT_DRUM_HEIGHT)}", f"riveted @{LT_DRUM_CHAN_RIVET_PITCH} thru both legs + shell (Sheet 3)"),
         ("Drum rim angle", f"{fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_LEG)[:-2]} × {fmt_in(LT_RIM_T)} 6061-T6 angle", 2, f"{round(math.radians(LT_SHELL_ARC) * LT_CAP_OD / 2)} arc", f"rolled {LT_SHELL_ARC}° to R{fmt_num(LT_CAP_OD / 2)}, 1 × 84in stick each (Sheet 4)"),
     ]

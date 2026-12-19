@@ -3477,7 +3477,7 @@ def sheet19():
         f"2× {round(W)}mm; stiles 2× {round(stile_l)}mm, butted BETWEEN them. Square cuts ±0.5mm.",
         f"2. Weld the 4 corners 3mm fillet all round; check square — diagonals equal within 2mm. Matte black finish.",
         f"3. Both stiles: {len(anchors)}× Ø11 thru both walls on the stile CL at Z{anchors[0]}–{anchors[-1]} "
-        f"@{LT_FRAME_ANCHOR_PITCH} — M10 anchors, head on the interior face, match-drilled into the container's "
+        f"@{LT_FRAME_ANCHOR_PITCH} — M10 anchors, head on the interior face, into M10 rivet nuts set in match-drilled holes in the container's "
         "door-opening steel at install (no hot work on the container).",
         f"4. Both stiles: {len(HP_BOX_BOLT_ZS)}× Ø9 thru both walls on the stile CL at "
         f"Z{', '.join(str(z) for z in HP_BOX_BOLT_ZS)} ({2 * len(HP_BOX_BOLT_ZS)} in all) — left stile → the fixed left box, right stile → the fixed far box. "

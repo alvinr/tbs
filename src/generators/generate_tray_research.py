@@ -81,15 +81,15 @@ def sheet1():
     # foot-valve pickup in the sump
     ax.add_patch(Rectangle((near + 40, Z(z_low - pp_t - sump_drop) + 3), 26, Z(28),
                            fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=11))
-    leader(ax, near + 53, Z(z_low - pp_t - sump_drop) + Z(20), near + 430, Z(z_hi + rim) - Z(6),
+    leader(ax, near + 53, Z(z_low - pp_t - sump_drop) + 3 + Z(28), near + 150, Z(z_low) + Z(14),
            "1\" foot-valve pickup -> P-04", fs=6.2, color=C_OUT)
 
     # weld flags — floor-to-wall corners + one representative floor butt-weld
     _weld(ax, near + pp_t + 2, Z(z_low) + 2)
     _weld(ax, far - pp_t - 2, Z(z_hi) + 2)
     _weld(ax, (near + far) / 2, Z((z_low + z_hi) / 2 - pp_t) + 2)
-    leader(ax, (near + far) / 2, Z((z_low + z_hi) / 2 - pp_t) + 20, (near + far) / 2 + 250,
-           Z(z_hi + rim) - Z(4), "hot-air / extrusion PP welds\n(seamless, watertight)",
+    leader(ax, (near + far) / 2, Z((z_low + z_hi) / 2 - pp_t) + 20, (near + far) / 2 + 150,
+           Z((z_low + z_hi) / 2) + Z(12), "hot-air / extrusion PP welds\n(seamless, watertight)",
            fs=6.2, color="#C0392B")
 
     # dimensions
@@ -102,10 +102,10 @@ def sheet1():
     ax.text(near + 0.42 * (far - near), Z(z_hi + rim) - Z(22), "1:200 fall to the near-rim gutter and center pickup",
             fontsize=6.4, color=C_CL, ha="center", va="top", style="italic", zorder=12)
 
-    ax.text(near, Z(z_hi + rim) + 78, "WELDED-PP BASIN on a sloped plywood sub-floor",
+    ax.text(near, Z(z_hi + rim) + 100, "WELDED-PP BASIN on a sloped plywood sub-floor",
             fontsize=9, color=C_OUT, fontweight="bold", va="bottom")
-    ax.text(far, Z(ply_far_top) - 14, "sloped exterior-ply sub-floor\n(sets the fall + continuous support)",
-            fontsize=6.2, color="#6B4E2E", ha="right", va="top")
+    ax.text(far - 30, Z(ply_far_top) - 14, "sloped exterior-ply sub-floor\n(sets the fall + continuous support)",
+            fontsize=6.2, color="#6B4E2E", ha="right", va="top", zorder=12)
 
     ax.set_xlim(near - 260, far + 260)
     ax.set_ylim(Z(0) - 70, Z(z_hi + rim) + 150)
@@ -165,7 +165,7 @@ def sheet2():
            "near-rim gutter", fs=6.4, color=C_OUT)
     draw_dim_h(axp, 0, W, D + 90, f"{PROC_TRAY_W:,}mm")
     draw_dim_v(axp, -70, 0, D, f"{PROC_TRAY_D:,}mm")
-    axp.text(0, D + 150, "EVALUATED — welded PP: 4 sheets, butt-welded into ONE seamless basin (red = welds)",
+    axp.text(0, D + 230, "EVALUATED — welded PP: 4 sheets, butt-welded into ONE seamless basin (red = welds)",
              fontsize=8.5, color=C_OUT, fontweight="bold", va="bottom")
     axp.set_xlim(-160, W + 60); axp.set_ylim(-40, D + 210)
     axp.set_aspect("equal"); axp.axis("off")

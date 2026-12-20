@@ -45,7 +45,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 
 - [ ] hingepanel-sheet2.png needs regenerating after the draw_legend fix (rides the next hingepanel regen).
 
-- [ ] 3028T31 D-ring is rated 2,000 lb 'weight capacity' (McMaster page, 2026-12-20; was carried as 6,600) — it now governs the tie-down assembly (SF 3.76 as designed). Confirm the rating holds for an off-axis pull: the corridor straps pull 60° above the ring axis (side-gap 37°). Also confirm the real container's corner post doesn't occupy Yd 0–46 at the end wall.
+- [ ] Confirm the real container's corner post doesn't occupy Yd 0–46 at the end wall (the end-wall D-ring plates sit there). (3028T31 off-axis pull — corridor 60°, side-gap 37° — accepted 2026-12-20: even at half the 2,000 lb rating the tie-down SF stays ≈1.9.)
 - [ ] Confirm pack + price for sp-pivot-floor-bolts (91280A722) and source sp-pivot-weld-nut (DIN 929 M12); file the 93625A400 (18-8 M12 nyloc) drawing to confirm the 12mm DIN 985 height.
 
 **Open — sourcing follow-ups**

@@ -342,7 +342,7 @@ mechanisms and are drawn on their own blueprints.
 | Parameter | Value |
 |-----------|-------|
 | Type | McMaster 1871A65 round pull handle (bent Ø0.5″ rod, flat end tabs, 2.06″ high) — the **same off-the-shelf part as the interior drum handle** |
-| Mounting | 4× 1/4"-20 × 3/4" screws, 2 through each end tab, into **1/4"-20 rivet-nuts** set in the interior wall of the 2×2×0.120in SHS center-zone jamb — the swing load reacts into the **steel** frame, not the HDPE skin (rivnuts because the 3mm tube wall can't be tapped and there is no back-access to a nut) |
+| Mounting | 4× M6 × 20 pan-head screws, 2 through each end tab, into **M6 twist-resistant rivet nuts** (Ø10 drill) set in the interior wall of the 2×2×0.120in SHS center-zone jamb — the swing load reacts into the **steel** frame, not the HDPE skin (rivnuts because the 3mm tube wall can't be tapped and there is no back-access to a nut) |
 | Position | Interior face of the **swinging** panel, on the **near center-zone jamb** (grip at Yd<!-- BEGIN fact:hp_pull_handle_yd_mm -->683<!-- END fact:hp_pull_handle_yd_mm -->). The transport swing pivots on the **far** edge (§5), so this near-of-center jamb keeps the operator's leverage while landing the load on frame steel right beside the drum (rather than the unbacked HDPE skin) |
 | Finish | **Matte-black powder-coat** — the interior must stay optically dead (stray-light control for the pinhole), so the handle is not left bare/reflective |
 
@@ -548,11 +548,11 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,125<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,191<!-- END costing:hp-panel-high --> |
-| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,840<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,532<!-- END costing:hp-housing-high --> |
+| Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,102<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,171<!-- END costing:hp-panel-high --> |
+| Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,841<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,539<!-- END costing:hp-housing-high --> |
 | Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,591<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$3,141<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,241<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,531<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,797<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,395<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,775<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,382<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 
@@ -608,7 +608,7 @@ Shop drawings for every fabricated part: cut patterns, weldments, joints, hole p
 
 | Sheet | Part | What it gives the shop |
 |-------|------|------------------------|
-| 5 | Interior pull handle mount | McMaster 1871A65 handle as bought on 4 × 1/4"-20 rivet-nuts in the 2×2 RHS center-zone jamb: section along the jamb + face view |
+| 5 | Interior pull handle mount | McMaster 1871A65 handle as bought on 4 × M6 rivet nuts in the 2×2 RHS center-zone jamb: section along the jamb + face view |
 | 6 | HDPE surround | Flat-pattern cut sheets for the six 1/8" HDPE pieces (two face skins, two bay side walls, floor and roof caps) |
 | 7 | HDPE surround joins | Detail A: cap → frame and housing-skin butt with caulk bead; Detail B: surround → cage rivet lap (rivet, drill, pitch, DP8010) |
 | 8 | Swinging-panel steel frame (interior) | Front elevation, zone widths, member schedule with cut lengths, corner and cage welds |

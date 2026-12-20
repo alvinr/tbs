@@ -341,7 +341,7 @@ def sheet2():
     _specbox(ax, 560, 320, [f"1× {fmt_dia(TAB_HOLE_D)} (#10) — RP1 screw into the rear panel;",
                             f"{fmt_mm(TAB_HOLE_TOP)} from the tab top,", "centered on the leg; 1×1×3/16 angle stock"])
 
-    # ── PLATE 6 — SIDE-PANEL L-BRACKET (1×1×3/16 angle, 1× Ø7/¼-20) ──
+    # ── PLATE 6 — SIDE-PANEL L-BRACKET (1×1×3/16 angle, 1× Ø6.6/M6) ──
     _panel(ax, 900, 40, 440, 340, "PLATE 6 — SIDE-PANEL L-BRACKET", f"1×1×3/16 angle · L{PRUN_LEN} · ×{_QTY['Side-panel L-bracket (SP)']}")
     lx, ly = 1000, 150
     ax.add_patch(Polygon([(lx, ly), (lx + PRUN_LEG, ly), (lx + PRUN_LEG, ly + PRUN_T), (lx + PRUN_T, ly + PRUN_T),
@@ -371,7 +371,7 @@ def sheet2():
     _scale_bar(ax, 60, -70)
     draw_notes(ax, [
         "NOTES:",
-        f"1. Holes: Plate 4 Ø{cl.SCREW_CLR:g} (#12 self-drillers), Plate 5 {fmt_dia(TAB_HOLE_D)} (#10 screw), Plate 6 {fmt_dia(PRUN_HOLE_D)} + 82° csk (¼-20 flat-head, SP1) and 2× {fmt_dia(SP2_CLEAR_D)} + 82° csk to {fmt_dia(SP2_SCREW_HEAD_D)} (SP2). Cut square, deburr all edges. A36.",
+        f"1. Holes: Plate 4 Ø{cl.SCREW_CLR:g} (#12 self-drillers), Plate 5 {fmt_dia(TAB_HOLE_D)} (#10 screw), Plate 6 {fmt_dia(PRUN_HOLE_D)} + 90° csk (M6 flat-head, SP1) and 2× {fmt_dia(SP2_CLEAR_D)} + 82° csk to {fmt_dia(SP2_SCREW_HEAD_D)} (SP2). Cut square, deburr all edges. A36.",
         "2. Each plate shown twice: L-section end + drilled-leg face. Attach: Plate 4 front plate welds to the upright's front face, top + bottom edges (W3); Plate 5 leg welds to the back upright (RP2/W7); Plate 6 screws to the post (SP2: 2× McMaster 92485A705 1/4in flat-head thread-cutting, holes drilled in place) — no weld.",
     ], 470, 0, spacing=16, fs=6.2, font=FONT, width=860)
 

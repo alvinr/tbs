@@ -225,7 +225,7 @@ WELD_ALLOW = 1.08        # weld metal + primer on the steel
 
 
 def mat_kg():
-    """Rubber friction mats: every runner strip at every tote interface (section × length × IBC_MAT_RHO)."""
+    """Rubber friction pads: every pad at every tote interface (section × length × IBC_MAT_RHO)."""
     return k.IBC_MAT_N_STRIPS * k.IBC_MAT_STRIP_L * k.IBC_MAT_STRIP_W * k.IBC_MAT_T * 1e-9 * k.IBC_MAT_RHO
 
 

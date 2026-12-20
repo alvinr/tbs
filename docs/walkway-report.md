@@ -63,7 +63,7 @@ The 300mm width is kept for now. Widening to 457mm would cover more of the open 
 every wall-bracket arm (the 500mm widened arm already needs the 3×1 tube at SF 1.83), so it would
 mean re-sizing the brackets and re-checking tray access.
 
-The grating is cut as ten pieces from two molded GRP stock panels (2× 36″×120″): the left walkway is one piece, the near deck four panels and the right deck three sections. The far deck, the only run longer than a 10 ft panel, splices at a single seam over a wall bracket. The cut plan and the nesting are in [Appendix A](#appendix-a-fabrication-drawings).
+The grating is cut as ten pieces from two molded GRP stock panels (2× 36″×120″): the left walkway is one piece, the near deck four panels and the right deck three sections. The far deck, the only run longer than a 10 ft panel, splices at a single seam over a wall bracket. Every grate edge at a wall stands 10mm off it, clear of the 8–10mm bracket plates: the near and far decks keep their full 300mm depth and sit 10mm inboard (their inner edge 10mm past the arm tips), and the left and right decks, which run wall to wall, are cut to 2,342mm. The cut plan and the nesting are in [Appendix A](#appendix-a-fabrication-drawings).
 
 ---
 

@@ -1469,10 +1469,10 @@ def sheet4():
 def sheet5():
     """Sheet 5 — interior pull-handle mounting detail. The off-the-shelf McMaster 1871A65 round pull handle (the SAME
     part as the interior drum handle) as McMaster draws it: a bent Ø½in rod with a flat end tab each end, each tab
-    screwed with 2× ¼"-20 into RIVNUTS set in the near wall of the 2×2×0.120in steel jamb — the load reacts into the
+    screwed with 2× M6 into RIVNUTS set in the near wall of the 2×2×0.120in steel jamb — the load reacts into the
     STEEL, not the HDPE skin. View A: vertical section along the jamb; View B: the jamb face from the interior."""
     from tbs_constants import (HP_PULL_HANDLE_HOLE_SPAN, HP_PULL_HANDLE_HOLE_PITCH, HP_PULL_HANDLE_FOOT_T, HP_PULL_HANDLE_FOOT_H,
-                               HP_PULL_HANDLE_FOOT_W, HP_PULL_HANDLE_SCREW_L)
+                               HP_PULL_HANDLE_FOOT_W, HP_PULL_HANDLE_SCREW_L, HP_RIVNUT_FLANGE_T, HP_RIVNUT_DRILL_D)
     L, SO, D = HP_PULL_HANDLE_L, HP_PULL_HANDLE_STANDOFF, HP_PULL_HANDLE_BAR_D
     RHS, SK, WT = BRACE_RHS, PANEL_SKIN_T, LT_FRAME_T
     ZE, ZB = L / 2 + 30, -L / 2 - 62                      # jamb drawn to these Z, then broken
@@ -1498,9 +1498,9 @@ def sheet5():
     _leader(ax, x0 + RHS / 2, ZB + 30, -150, ZB + 10, f"near center-zone JAMB\n{fmt_tube(RHS, RHS, WT)}\nsteel RHS (hollow)", color=C_OUT, fs=6.2, ha="right")
     _leader(ax, -SK / 2, -60, -150, -95, f"{fmt_stock(SK)} HDPE interior skin", color=C_OUT, fs=6.2, ha="right")
     hz = L / 2 - (L - HP_PULL_HANDLE_HOLE_SPAN) / 2
-    _leader(ax, -SK - 8, hz, -150, hz + 40, "95105A143 ¼\"-20 RIVNUT\n(set in the RHS wall from outside,\nbefore the skin goes on)", color=C_OUT, fs=6.2, ha="right")
+    _leader(ax, -SK - 8, hz, -150, hz + 40, "M6 RIVNUT (0.7–4.2mm grip)\n(set in the RHS wall from outside,\nbefore the skin goes on)", color=C_OUT, fs=6.2, ha="right")
     _leader(ax, HP_PULL_HANDLE_FOOT_T + 4, hz - HP_PULL_HANDLE_HOLE_PITCH, 90, hz + 40,
-            f"¼\"-20 × {fmt_in(HP_PULL_HANDLE_SCREW_L)} pan-head\n2 per tab = 4 per handle", color=C_OUT, fs=6.2, ha="left")
+            f"M6 × {fmt_mm(HP_PULL_HANDLE_SCREW_L)} pan-head\n2 per tab = 4 per handle", color=C_OUT, fs=6.2, ha="left")
     _leader(ax, SO - D / 2, -20, 72, 25, "McMaster 1871A65\nØ½in steel rod, bent,\nflat end tabs — matte black", color=C_OUT, fs=6.4, ha="left", font=FONT_B)
     draw_dim_v(ax, 262, -L / 2, L / 2, f"{fmt_stock(L)} overall (scaled)", fs=6.2, font=FONT, right=True)
     draw_dim_v(ax, 232, -HP_PULL_HANDLE_HOLE_SPAN / 2, HP_PULL_HANDLE_HOLE_SPAN / 2, f"{fmt_stock(HP_PULL_HANDLE_HOLE_SPAN)} outer holes", fs=6.2, font=FONT, right=True, lbl_bg=True)
@@ -1525,8 +1525,8 @@ def sheet5():
     draw_notes(ax, [
         "PULL HANDLE — FIT + LOAD PATH",
         f"1. Bought, not made: McMaster 1871A65 (unthreaded-through-hole-mount round pull handle) — the same part as the drum handle (Light-Trap Sheet 11). The 12.13in hole span, 1.00in pitch, 0.27in tab and 2.06in height are from the McMaster drawing; the overall length and tab width are scaled from it — confirm at receipt.",
-        f"2. Set 4× 95105A143 ¼\"-20 rivnuts in the jamb's interior RHS wall (drill 25/64in) at the handle's hole pattern BEFORE the {fmt_stock(SK)} skin goes on; drill the skin clear of each rivnut flange.",
-        f"3. Screw the handle on with 4× ¼\"-20 × {fmt_in(HP_PULL_HANDLE_SCREW_L)} pan-head screws, McMaster 90272A540 (~9mm thread in each rivnut). The pull load goes tab → screws → rivnuts → the STEEL jamb, never the HDPE skin.",
+        f"2. Set 4× M6×1.0 twist-resistant steel rivnuts (0.7–4.2mm grip) in the jamb's interior RHS wall ({fmt_dia(HP_RIVNUT_DRILL_D)} drill) at the handle's hole pattern BEFORE the {fmt_stock(SK)} skin goes on; drill the skin clear of each rivnut flange.",
+        f"3. Screw the handle on with 4× M6 × {fmt_mm(HP_PULL_HANDLE_SCREW_L)} pan-head screws (ISO 7045, zinc) ({fmt_mm(round(HP_PULL_HANDLE_SCREW_L - HP_PULL_HANDLE_FOOT_T - SK - HP_RIVNUT_FLANGE_T))} of thread in each rivnut). The pull load goes tab → screws → rivnuts → the STEEL jamb, never the HDPE skin.",
         "4. Matte black keeps the interior optically dead (stray-light control for the pinhole).",
     ], -300, -300, spacing=10, fs=6.6, title_fs=7.4, color=C_OUT, title_color=C_OUT, width=780, wrap=172,
        border_color=C_DIM, font=FONT)
@@ -3070,8 +3070,8 @@ def sheet16():
     ax.plot([eE(XL0, 0)[0], eE(LT_ + 4, 0)[0]], [eE(0, 0)[1], eE(0, 0)[1]], color="#1763C8", lw=0.9, ls=(0, (4, 3)), zorder=6)
     ax.text(*eE(XL0 + HB + 3, 1), f"leaf bottom Z{ATOP}", ha="left", va="bottom", fontsize=5.6, color="#1763C8", **FONT)
     # screw UP through the cleat into a rivnut in the beam's bottom wall
-    _draw_bolt(ax, *eE(-LPT / 2, -DRP / 2), DRP * SE, d=4 * SE, vertical=True, head=-1, end="rivnut", wall=LT_FRAME_T * SE, zb=7)
-    _leader(ax, *eE(-LPT / 2, -DRP + 4), e0 - 40 * SE, ebz - 46 * SE, "#10 screw UP through B1 into a\nRIVNUT in the beam's bottom wall\n@ ~150mm pitch (no lap)", color=C_OUT, font=FONT_B, fs=6, ha="right")
+    _draw_bolt(ax, *eE(-LPT / 2, -DRP / 2), DRP * SE, d=6 * SE, vertical=True, head=-1, end="rivnut", csk=True, wall=LT_FRAME_T * SE, zb=7)
+    _leader(ax, *eE(-LPT / 2, -DRP + 4), e0 - 40 * SE, ebz - 46 * SE, "M6 × 45mm flat-head (90° csk) UP\nthrough B1 into an M6 RIVNUT in the\nbeam's bottom wall @ ~150mm pitch", color=C_OUT, font=FONT_B, fs=6, ha="right")
     _leader(ax, *eE(-LPT + 2, -DRP / 2), e0 - 32 * SE, ebz - 12 * SE, "LIP cleat B1 (ply, X4–22)\nunder the leaf; downstand\n= strip register", color="#3C6A96", font=FONT_B, fs=6, ha="right")
     _leader(ax, *eE(0.5, -DRP + 3), e0 + 26 * SE, ebz - 42 * SE, "EPDM butt seal\n(strip ↔ lip)", color=C_EPDM, font=FONT_B, fs=6, ha="left")
     draw_dim_v(ax, e0 + (XL0 + HB + 6) * SE, ebz - DRP * SE, ebz, f"downstand {fmt_mm(DRP)}", fs=5.6, font=FONT, right=True)
@@ -3152,7 +3152,7 @@ def sheet16():
         "PULL-OUT CORNER APRON — operation",
         f"• FIXED full-width base (Z0–{int(BASE_TOP)}, floor→cage), continuous across the door bottom, never moves. 18mm exterior SYP ply, flat-black interior. Top is a 45° chamfer, exterior-LOW → interior-HIGH — the interior shoulder backs the strip bottom.",
         f"• Two REMOVABLE PULL-OUT STRIPS at the corner zones (near Yd 0–{fmt_num(sL)}, far Yd {fmt_num(sR)}–{int(STUB)}), Z{fmt_num(BASE_TOP)}–{int(ATOP)}, 18mm ply. Each locates in the base chamfer at the bottom (EPDM — Detail D) and BUTTS the exterior LIP at the top (Detail E).",
-        f"• LIP cleat B1 (Detail E): an 18mm ply downstand UNDER the leaf's bottom beam (X4–22, Z{fmt_num(LIP_Z0)}–{int(ATOP)}) — no lap on the leaf face; #10 screws go UP through it into rivnuts in the leaf's 2×2 bottom beam. The near leaf cleat starts at the free-edge stile; under the fixed left box (Yd0–{fmt_num(HP_FIXED_BOX_YD1)}) a FIXED cleat of the same section screws up into the box bottom, so the leaf cleat never runs under the fixed box. The strip's exterior top butts the downstand (EPDM); the register sits on the exterior (door) side.",
+        f"• LIP cleat B1 (Detail E): an 18mm ply downstand UNDER the leaf's bottom beam (X4–22, Z{fmt_num(LIP_Z0)}–{int(ATOP)}) — no lap on the leaf face; M6 × 45mm flat-head screws (90° csk in the B1 underside) go UP through it into M6 rivnuts in the leaf's 2×2 bottom beam (tapped M6 in the fixed box's 4mm bottom plate). The near leaf cleat starts at the free-edge stile; under the fixed left box (Yd0–{fmt_num(HP_FIXED_BOX_YD1)}) a FIXED cleat of the same section screws up into the box bottom, so the leaf cleat never runs under the fixed box. The strip's exterior top butts the downstand (EPDM); the register sits on the exterior (door) side.",
         "• STRIP batten B2 (new): a SECOND ply cleat on the pull-out strip's EXTERIOR face, COPLANAR with the lip batten B1 and just below it. The coplanar B1/B2 pair gives the exterior span latches a flat common plane (no shim), and sits entirely on the door side — clear of the darkroom.",
         "• DRAW LATCHES (Detail F): McMaster 1590A13 toggle draw latches, 4 per strip. TWO BOTTOM latches on the INTERIOR (darkroom) face (one at each strip END) span the strip↔base joint (keeper on the fixed base) and draw the strip DOWN onto its 45° chamfer seat. TWO EXTERIOR SPAN latches (one at each strip END) bridge B1↔B2 on the DOOR side (keeper on B1/leaf, body on B2/strip) and draw the strip UP against the leaf/lip. Keeping the top-joint clamp on the coplanar exterior battens keeps it OFF the darkroom face — clear of the film-plane beam that an interior top latch fouled (no shim, no darkroom reach). Nothing passes through the strip or the lip. Light-duty + cheap (1× 10-pack, $9.85, covers all 8 + 2 spare).",
         "• DATUM: the leaf's repeatable hard close-stop sets the strip's top datum (lip on the leaf exterior); the bottom locates in the fixed chamfer. The lip + chamfer LOCATE the strip; the draw latches CLAMP it (2 bottom inside + 2 exterior span). Released, nothing captures the strip — it simply slips up out of the chamfer.",

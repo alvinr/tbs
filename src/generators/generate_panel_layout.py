@@ -924,10 +924,11 @@ def draw_pinhole_panel():
                 height=0.05)
 
     # ── MOUNTING DETAIL (side section) — how each Big Blue head fixes to the ply ──
-    #   Each housing head sits in an FM25W-KIT bracket; its ear takes a 1/4-20 machine screw
-    #   through a 25mm ply-offcut standoff and the 18mm ply into a back-face pronged tee-nut
+    #   Each housing head sits in an FM25W-KIT bracket; its ear takes an M6 × 60 pan-head screw
+    #   through a 25mm ply-offcut standoff and the 18mm ply into a back-face M6 pronged tee-nut
     #   (parts filter-skid-frame / filter-machine-screws / filter-hdpe-spacer); the Ø184 sump
     #   hangs below and clears the wall.
+    FILTER_SCREW_L = 60                                     # ear (~9) + 25 standoff + 18 ply → through the tee-nut
     axd = fig.add_axes([0.725, 0.60, 0.20, 0.30])
     axd.set_facecolor("white")
     axd.set_xlim(-50, 160); axd.set_ylim(-165, 150); axd.set_aspect("equal"); axd.axis("off")
@@ -941,11 +942,11 @@ def draw_pinhole_panel():
     axd.add_patch(mpatches.Rectangle((34, 40), 95, 60, fc="#3A70B0", ec=C_OUT, lw=1.0, alpha=0.85, zorder=6))  # head
     axd.add_patch(mpatches.Rectangle((45, -150), 90, 190, fc=C_FILTER, ec=C_OUT, lw=1.2, alpha=0.5, zorder=4))  # Ø184 sump
     axd.text(90, -55, "Ø184\nsump", ha="center", va="center", fontsize=6, color=C_OUT, zorder=7, **FONT)
-    axd.plot([-18, 34], [66, 66], color="#505058", lw=2.6, zorder=8, solid_capstyle="butt")     # 1/4-20 machine screw
+    axd.plot([34 - FILTER_SCREW_L, 34], [66, 66], color="#505058", lw=2.6, zorder=8, solid_capstyle="butt")     # M6 pan-head screw
     axd.add_patch(mpatches.Rectangle((-21, 57), 3, 18, fc="#808088", ec=C_OUT, lw=0.5, zorder=9))  # tee-nut flange (back face)
     axd.add_patch(mpatches.Rectangle((-18, 62), 10, 8, fc="#808088", ec=C_OUT, lw=0.5, zorder=9))  # tee-nut barrel
     axd.add_patch(mpatches.Rectangle((30, 62), 5, 8, fc="#505058", ec=C_OUT, lw=0.5, zorder=9))  # screw head
-    leader(axd, 14, 67, 52, 116, "1/4-20 machine screw\ninto back-face tee-nut",
+    leader(axd, 14, 67, 52, 116, f"M6 × {fmt_mm(FILTER_SCREW_L)} pan-head + washer\ninto back-face M6 tee-nut",
            color="#505058", fs=5.3, ha="left", va="top", arrow_style="-|>", font=FONT)
     leader(axd, 12, 55, -36, 96, "25mm ply\nstandoff",
            color=C_PLY_EC, fs=5.3, ha="right", va="bottom", arrow_style="-|>", font=FONT)

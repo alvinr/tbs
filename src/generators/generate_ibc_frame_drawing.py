@@ -54,7 +54,7 @@ from tbs_constants import (WALL_T, IBC_FRAME_T, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL
                            M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H, WALL_SLEEVE_L, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T)
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
 from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, STRAP_ASSY_WLL_KG, STRAP_ASSY_WLL_LB, IBC_CEILING_CLEARANCE_MM
-from tbs_constants import (IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_BC_SCREW_D,
+from tbs_constants import (IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_MAT_STRIP_L, IBC_MAT_PAD_XS, IBC_BC_SCREW_D,
                            IBC_BC_SCREW_L, IBC_BC_SCREW_HEAD_D, IBC_BC_SCREW_HEAD_H, IBC_BC_SCREW_N, IBC_MAT_N_STRIPS)
 from tbs_constants import (RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_XS, RWK_BEARER_W, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W,
                            RWK_AH, RWK_J6_EP_H, RWK_J6_BOLT_ZS, RWK_HL_TIP, RWK_HL_POST, RWK_HL_SCREW_D, RWK_HL_SCREW_L, RWK_HL_SCREW_HEAD_D)
@@ -304,8 +304,9 @@ def _ghost_ibc_elev(ax, yd, z_base, width, *, label="", zo=2.5, valve="face", la
     z_base  — bottom of pallet (Z0_BOT for the bottom tier, PLATFORM_Z for the top tier)
     width   — IBC width in this view direction (IBC_D for front, IBC_W for side)
     """
-    # Friction mat under the pallet: 2 runner strips along X (seen end-on looking along X; one band looking along Yd)
-    strips = ((0, IBC_MAT_STRIP_W), (width - IBC_MAT_STRIP_W, IBC_MAT_STRIP_W)) if width == IBC_D else ((0, width),)
+    # Friction mat pads under the pallet runners (2 seen end-on looking along X; 3 along the tote looking along Yd)
+    strips = (((0, IBC_MAT_STRIP_W), (width - IBC_MAT_STRIP_W, IBC_MAT_STRIP_W)) if width == IBC_D
+              else tuple((px, IBC_MAT_STRIP_L) for px in IBC_MAT_PAD_XS))     # end-on: 2 runner pads · side-on: 3 pads
     for off, w in strips:
         ax.add_patch(Rectangle((yd + off, z_base - IBC_MAT_T), w, IBC_MAT_T, fc=C_MAT, ec=C_MAT, lw=0.5, alpha=0.7,
                                zorder=zo + 0.4))

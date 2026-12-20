@@ -1019,9 +1019,11 @@ HP_PULL_HANDLE_FOOT_T = 6.86 # 1871A65 flat end-tab thickness, 0.27in (datasheet
 HP_PULL_HANDLE_FOOT_H = 56   # 1871A65 flat end-tab length on the mounting face (~2.2in, scaled from the McMaster drawing — confirm at receipt)
 HP_PULL_HANDLE_RAMP   = 45   # 1871A65 bend: tab end → start of the straight grip, along the handle (~1.75in, scaled)
 HP_PULL_HANDLE_HOLE_PITCH = 25.4  # 1871A65: 2 screw holes per tab, 1.00in apart (datasheet)
-HP_PULL_HANDLE_SCREW_L    = 19.05 # 1/4"-20 × 3/4in pan-head: tab 6.86 + ⅛in skin + rivnut flange → ~9mm into the 95105A143 rivnut
-HP_PULL_HANDLE_SCREW_HEAD_D, HP_PULL_HANDLE_SCREW_HEAD_H = 12.7, 4.8   # 1/4"-20 pan head (drawn)
-HP_RIVNUT_FLANGE_D, HP_RIVNUT_FLANGE_T, HP_RIVNUT_BODY_D, HP_RIVNUT_L = 12.7, 0.76, 9.9, 14.7   # 95105A143 1/4"-20 rivnut (datasheet)
+HP_PULL_HANDLE_SCREW_D    = 6     # M6×1.0 — the handle's 1/4in screw holes pass it
+HP_PULL_HANDLE_SCREW_L    = 20    # M6 × 20 pan-head: tab 6.86 + ⅛in skin + rivnut flange → ~9mm into the M6 rivnut
+HP_PULL_HANDLE_SCREW_HEAD_D, HP_PULL_HANDLE_SCREW_HEAD_H = 12.0, 4.6   # ISO 7045 M6 pan head (dk, k max)
+HP_RIVNUT_FLANGE_D, HP_RIVNUT_FLANGE_T, HP_RIVNUT_BODY_D, HP_RIVNUT_L = 12.7, 0.8, 9.9, 14.7   # M6×1.0 twist-resistant steel rivnut, 0.7–4.2mm grip (McMaster catalog row; confirm on the SKU drawing)
+HP_RIVNUT_DRILL_D = 10    # M6 rivnut hole (catalog drill size)
 LT_FRAME_WELD  = 6   # fillet leg (mm) — cage member junctions + bearing mount plate → beam
 
 # Transport swung-panel door clearance — the bay front-right corner (BAY_FRONT_X, PANEL_CORNER_YD_R),
@@ -1456,12 +1458,17 @@ STRAP_ASSY_WLL_KG = round(STRAP_ASSY_WLL_LB * 0.45359237)  # = 1512 kg
 IBC_H_1000  = 1160   # 275-gal (≈1000 L) caged tote overall height (mm) — Basco 45.67in (Schütz MX 1000: 1160)
 # Rubber friction mat (parts.py ibcf-antislip-mat, Home Depot MATT1006: one 4 × 6ft × ¾in stall mat) under every tote
 # interface — 2 on the container floor under the bottom totes + 2 on the bottom totes' cage tops under the top totes.
-# The mat is cut lengthwise into 9in runner strips, one under each long (X) pallet runner of a tote, the full tote length.
-IBC_MAT_T         = 19.05   # ¾in mat thickness (mm)
-IBC_MAT_STRIP_W   = 228.6   # 9in strip width (Yd) — the 6ft mat cut into 8 (mm)
-IBC_MAT_STRIP_L   = IBC_W   # strip length along X = the tote length (the mat's 4ft width trimmed) (mm)
-IBC_MAT_N_STRIPS  = 8       # 2 per interface × 4 interfaces
-IBC_MAT_RHO       = 1200    # recycled-rubber stall-mat density (kg/m³) — PLACEHOLDER until the mat is weighed
+# The mat is ¼in SBR rubber sheet (McMaster 8634K14, 36in wide, sold by the foot) cut into 3 × 12in PADS, 3 under each
+# long (X) pallet runner of a tote (both ends + the middle): only the pads touch, so the tote's whole weight bears on rubber
+# and the friction credit is the same as a full mat (decided 2026-12-19; replaces ¾in full-length strips, which lifted the
+# stack 38mm and put the top-tote cap pipes into the ceiling).
+IBC_MAT_T         = 6.35    # ¼in SBR (mm)
+IBC_MAT_STRIP_W   = 76.2    # pad width across the runner (Yd) — 3in (mm)
+IBC_MAT_STRIP_L   = 304.8   # pad length along the runner (X) — 12in (mm)
+IBC_MAT_PADS_PER_RUNNER = 3
+IBC_MAT_PAD_XS    = (0.0, (IBC_W - IBC_MAT_STRIP_L) / 2, IBC_W - IBC_MAT_STRIP_L)   # pad X offsets from the tote front
+IBC_MAT_N_STRIPS  = IBC_MAT_PADS_PER_RUNNER * 2 * 4   # 24 pads: 3 per runner × 2 runners × 4 tote interfaces
+IBC_MAT_RHO       = 1500    # SBR rubber density (kg/m³) — ~1.5 g/cm³
 IBC_Z0_BOT     = IBC_MAT_T                              # 19.05 — bottom-tote base Z (on its floor mat)
 IBC_Z0_TOP     = IBC_Z0_BOT + IBC_H_1000 + IBC_MAT_T    # 1198.1 — top-tote base Z (on the mat over the bottom tote's cage top)
 IBC_H_STK_1000 = IBC_Z0_TOP + IBC_H_1000                # 2358.1 — stack top: 2 totes + 2 mat layers
@@ -2341,6 +2348,11 @@ WALKWAY_TRANSITION_PLATE_W = 40     # transition bearing plate, X (flat bar on t
 WALKWAY_TRANSITION_PLATE_T = 5      # its thickness — the transition arm is set down by this so the deck stays level
 WALKWAY_WIDE_BRACKET_T = 10             # widened bracket plate thickness (mm) — heavier than std 8mm
 WALKWAY_WIDE_BRACKET_H = 200            # widened bracket vertical leg height (mm) — taller for 4-bolt pattern
+# Every grate WALL edge stands off the wall by the widest wall plate (widened bracket / combined corner plate) so it
+# clears the 8–10mm bracket plates. The near/far decks keep their full nominal depth and shift inboard by the gap
+# (their inner edge sits the gap past the arm tips); the left/right decks run wall to wall in Yd and are trimmed.
+WALKWAY_GRATE_WALL_GAP = WALKWAY_WIDE_BRACKET_T                  # 10
+WALKWAY_LR_GRATE_L     = C_WID - 2 * WALKWAY_GRATE_WALL_GAP      # 2342 — left/right deck length (Yd) between the plates
 # ── Muslin-drop notches (rev 2026-07-23) ──
 # A grate notch bitten out of the INBOARD (open-tray-facing) edge of the LEFT and RIGHT walkways,
 # at the far end (near the image plane), so the exposed muslin can be slid off the image plane

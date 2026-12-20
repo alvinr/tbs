@@ -254,7 +254,7 @@ TNUT_HINGE_PITCH = (SHELF_W - 2 * TNUT_MARGIN_X) / (TNUT_HINGE_N - 1)   # = 150m
 TNUT_HINGE_YD = 25                                 # hinge tee-nut row inset — 25mm ply edge distance (tee-nut flange fully on-board); mid-leaf of the 38.1mm extra-clearance hinge leaf (14835A33)
 TNUT_EYE_X    = 30                                 # front-corner eye-bolt tee-nut inset from each side
 TNUT_EYE_YD   = SHELF_DEPTH - 20                   # eye-bolt tee-nut inset from the front edge
-TNUT_HOLE_D   = 8                                  # tee-nut barrel hole (5/16") — Ø8
+TNUT_HOLE_D   = 8                                  # M6 pronged tee-nut barrel hole — Ø8
 LIP_W         = 15                                 # spill-lip width (4 edges — closed tray)
 HINGE_XS      = [TNUT_MARGIN_X + i * TNUT_HINGE_PITCH for i in range(TNUT_HINGE_N)]
 EYE_XS        = [TNUT_EYE_X, SHELF_W - TNUT_EYE_X]
@@ -275,7 +275,7 @@ _TOL_ROWS = [
     "GENERAL TOLERANCES + DATUMS (unless noted)",
     "Linear: ply cut ±0.5mm · steel plate cut ±0.3mm · Angular ±0.5°",
     "Hole positions ±0.2mm · tee-nut pitch 150mm / gauge 25mm (±0.2mm)",
-    "Tee-nut Ø8 +0.2/0 · hinge Ø7 clr ±0.2mm · M8 backing Ø9 clr ±0.2mm",
+    "Tee-nut Ø8 +0.2/0 · hinge Ø6.6 clr ±0.2mm · M8 backing Ø9 clr ±0.2mm",
     "Datum A = board back (hinge) edge · B = left edge · plates: wall face",
     "Deployed level ±1mm / 225mm depth (chain-set) · break edges 0.5mm",
 ]
@@ -291,7 +291,8 @@ HINGE_OPEN    = 76.2     # open width (3in) — both leaves flat
 HINGE_LEAF    = 38.1     # each leaf, pin-line to edge (1.5in)
 HINGE_BARREL  = 10.16    # knuckle barrel Ø (0.400in — extra-clearance)
 HINGE_GAUGE   = TNUT_HINGE_YD   # hole gauge from the pin line = the 25mm board row (mid-leaf)
-HINGE_DRILL_D = 7        # 1/4-20 clearance in each leaf (Ø~7)
+HINGE_DRILL_D = 6.6      # M6 clearance in each leaf (ISO 273 medium)
+HINGE_SCREW_SHELF_L, HINGE_SCREW_WALL_L = 20, 8   # M6 pan-head: leaf 1.9 + 18mm ply → tee-nut · leaf + 6mm tapped cleat (flush, no protrusion)
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
@@ -336,7 +337,7 @@ def sheet4():
 
     # callouts (right side — front-corner eye tee-nut + lip; hinge row is dimensioned + noted)
     leader(ax, EYE_XS[1], TNUT_EYE_YD, SHELF_W + 44, TNUT_EYE_YD,
-           "2× Ø8 tee-nut — front corner\n(1/4-20 eye bolt → chain)", fs=6, font=FONT, ha="left")
+           "2× Ø8 tee-nut — front corner\n(M6 shoulder eye bolt → chain)", fs=6, font=FONT, ha="left")
     leader(ax, SHELF_W - LIP_W, 110, SHELF_W + 44, 150,
            f"{fmt_mm(LIP_W)} HDPE spill lip\n(4 edges — closed tray)", fs=6, font=FONT, ha="left")
     leader(ax, SHELF_W - LIP_W, LIP_BACK + LIP_W / 2, SHELF_W + 44, LIP_BACK - 40,
@@ -349,11 +350,11 @@ def sheet4():
     # notes (top — clear of the board + dims)
     draw_notes(ax, [
         "BOARD FAB — 18mm UV-coated white ply; ply-primary (NO steel frame). Seal all cut edges.",
-        f"HINGE ROW (back/bottom edge): {fmt_num(TNUT_HINGE_N)}× {fmt_dia(TNUT_HOLE_D)} pronged tee-nut (825001) at "
+        f"HINGE ROW (back/bottom edge): {fmt_num(TNUT_HINGE_N)}× {fmt_dia(TNUT_HOLE_D)} M6 pronged tee-nut at "
         f"{fmt_mm(TNUT_HINGE_PITCH)} pitch, {fmt_mm(TNUT_MARGIN_X)} side margin — seat from the BACK face.",
         f"Piano hinge 14835A33 (extra-clearance) supplied BLANK — {fmt_in(HINGE_OPEN)} open / {fmt_in(HINGE_LEAF)} leaf. Hinge row sits "
         "25mm off the back edge (full ply edge distance; the tee-nut flange seats clear of the edge); drill "
-        "both leaves to this pitch. Pan/truss-head 1/4-20 machine screws into the tee-nuts.",
+        f"both leaves to this pitch. M6 × {fmt_mm(HINGE_SCREW_SHELF_L)} pan-head screws into the tee-nuts.",
         "SPILL LIP — 15mm HDPE on all 4 edges (closed tray; inert in the splash zone). The back lip butts "
         "the hinge leaf (Yd 38mm); the outer 38mm strip is the hinge-leaf zone. Front corners: 2× Ø8 tee-nut "
         "for the chain eye bolts.",
@@ -383,8 +384,8 @@ def sheet5():
     HS_Y = cy0 + CL_H - TNUT_HINGE_YD                        # wall-leaf hinge-screw row: 25mm below the fold (top) edge
     M8_Y = cy0 + 14                                          # M8 cleat→backing row: near the bottom, clear of the leaf
     ax.add_patch(Rectangle((cx0, cy0), CL_W, CL_H, fc="white", ec=C_OUT, lw=1.2, zorder=3))
-    for x in HINGE_XS:                                        # wall-leaf hinge-screw holes (tapped 1/4-20)
-        ax.add_patch(Circle((cx0 + x, HS_Y), 3.6, fc="white", ec=C_OUT, lw=0.9, zorder=5))
+    for x in HINGE_XS:                                        # wall-leaf hinge-screw holes (tapped M6)
+        ax.add_patch(Circle((cx0 + x, HS_Y), 3.0, fc="white", ec=C_OUT, lw=0.9, zorder=5))
     for x in HINGE_XS:                                        # M8 cleat→backing bolts (1 per hinge bolt)
         ax.add_patch(Circle((cx0 + x, M8_Y), 5, fc="white", ec=C_OUT, lw=1.1, zorder=5))
     draw_dim_h(ax, cx0, cx0 + CL_W, cy0 - 40, f"{fmt_mm(CL_W)}", fs=6, font=FONT, above=False)
@@ -396,7 +397,7 @@ def sheet5():
     draw_dim_v(ax, cx0 - 16, HS_Y, cy0 + CL_H, f"{fmt_mm(TNUT_HINGE_YD)}", fs=5.0, font=FONT)
     draw_dim_v(ax, cx0 - 40, cy0, M8_Y, f"{fmt_mm(M8_Y - cy0)}", fs=5.0, font=FONT)
     leader(ax, cx0 + HINGE_XS[1], HS_Y, cx0 + HINGE_XS[1], cy0 + CL_H + 42,
-           f"hinge-screw holes — {TNUT_HINGE_N}× TAPPED 1/4-20 at {fmt_mm(TNUT_HINGE_PITCH)} (wall leaf → cleat)", fs=5.6, font=FONT, ha="center")
+           f"hinge-screw holes — {TNUT_HINGE_N}× TAPPED M6 (Ø5 tap drill) at {fmt_mm(TNUT_HINGE_PITCH)} (wall leaf → cleat)", fs=5.6, font=FONT, ha="center")
     leader(ax, cx0 + HINGE_XS[-1], M8_Y, cx0 + CL_W + 20, cy0 + 4,
            f"{TNUT_HINGE_N}× Ø9 clear → TAPPED M8 backing plate", fs=5.6, font=FONT, ha="left")
     ax.text(cx0, cy0 + CL_H + 60, f"HINGE CLEAT — 6mm steel, 600mm long (the {fmt_in(HINGE_LEAF)} wall leaf bolts to it)",
@@ -446,7 +447,7 @@ def sheet5():
     leader(ax, HX0 + HINGE_XS[-1], HY0 - HINGE_GAUGE, HX0 + SHELF_W + 24, HY0 - HINGE_LEAF - 8,
            "WALL LEAF → the cleat holes (above)", fs=5.8, font=FONT, ha="left")
     leader(ax, HX0 + HINGE_XS[1], HY0 + HINGE_GAUGE, HX0 + HINGE_XS[1], HY0 + HINGE_LEAF + 14,
-           f"{fmt_dia(HINGE_DRILL_D)} clear (1/4-20), both leaves", fs=5.8, font=FONT, ha="center")
+           f"{fmt_dia(HINGE_DRILL_D)} clear (M6), both leaves", fs=5.8, font=FONT, ha="center")
     hx = [0] + HINGE_XS + [SHELF_W]
     for a, b in zip(hx[:-1], hx[1:]):
         draw_dim_h(ax, HX0 + a, HX0 + b, HY0 - HINGE_LEAF - 16, fmt_mm(b - a), fs=5.2, font=FONT, above=False)
@@ -458,7 +459,7 @@ def sheet5():
         f"HINGE DRILLING — drill BOTH leaves {TNUT_HINGE_N}× at {fmt_mm(TNUT_HINGE_PITCH)} pitch, "
         f"{fmt_mm(TNUT_MARGIN_X)} margin, gauge {fmt_mm(HINGE_GAUGE)} off the pin line (mid-leaf). Shelf leaf → board "
         "tee-nuts (Sheet 4); wall leaf → the tapped cleat above.",
-        f"Pan/truss-head 1/4-20 machine screws. Open {fmt_in(HINGE_OPEN)} / leaf {fmt_in(HINGE_LEAF)} / barrel 0.400in (extra-clearance). "
+        f"M6 pan-head screws (ISO 7045): {fmt_mm(HINGE_SCREW_SHELF_L)} shelf leaf, {fmt_mm(HINGE_SCREW_WALL_L)} wall leaf. Open {fmt_in(HINGE_OPEN)} / leaf {fmt_in(HINGE_LEAF)} / barrel 0.400in (extra-clearance). "
         "Deburr; keep the knuckle clear.",
     ], 20, HY0 - HINGE_LEAF - 90, spacing=17, fs=6, width=1000, wrap=120, font=FONT)
 

@@ -51,7 +51,7 @@ The body of the report covers what the stacking system is and why; the shop draw
 | Bottom outlet | Ordered as a 2" NPS male threaded outlet with no factory valve, bottom center of the 1,000mm face (the walkway face here). Every tote draws by dip tube through its top cap (the top-tier outlets also sit inside the film plane's travel envelope), so all four outlets are capped; IBC-3's and IBC-4's double as maintenance clean-outs ([Plumbing Report §3.1](plumbing-report.md)). Factory valve options for reference: S60×6 coarse on the Schütz, 2" NPS male on ULINE H-3886, and Schütz DN80 butterfly, DN150 screw-on butterfly and DN50 ball valves ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)). Outlet height above the base (`IBC_VALVE_Z`) is confirmed by Schütz |
 | Top fill cap | DN150 / 6" opening; fitted with a two-port cap (two 2" NPT ports). IBC-4: one port for the inflow, one plugged. IBC-1, IBC-2, IBC-3: one port for the fill (IBC-3: the DV-01 recycle), one for the dip-tube draw. Every tote breathes through a 2" NPS pressure/vacuum vent in the bottle top beside the cap ([Plumbing Report §3.1](plumbing-report.md)) |
 | Stacking rating | 2-high in transport for contents up to density 1.5; 4-high static ([Schütz datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)) |
-| Fill | **through the top cap**; top tier: the cage top sits <!-- BEGIN fact:ibc_ceiling_clearance_mm -->29.9<!-- END fact:ibc_ceiling_clearance_mm -->mm under the ceiling; bottom tier: the design takes 50mm from the cap top to the upper tote's pallet underside (the gap IBC double-stack kits require on steel pallets, e.g. [Willsgarden](https://willsgarden.com/ibc-tote-double-stack-kit-standard-flow)). Both to be confirmed on a supplied tote |
+| Fill | **through the top cap**; top tier: the cage top sits <!-- BEGIN fact:ibc_ceiling_clearance_mm -->55.3<!-- END fact:ibc_ceiling_clearance_mm -->mm under the ceiling; bottom tier: the design takes 50mm from the cap top to the upper tote's pallet underside (the gap IBC double-stack kits require on steel pallets, e.g. [Willsgarden](https://willsgarden.com/ibc-tote-double-stack-kit-standard-flow)). Both to be confirmed on a supplied tote |
 | Tare weight | 65 kg per tote, design value. Published: 56 kg (steel pallet) / 59 kg (plastic pallet) for the Schütz MX 1000 ([datasheet](https://www.schuetz-packaging.net/schuetz-usa/en/ibcs/ecobulk/ecobulk-mx/)), 128 lb / 58 kg for ULINE H-3886 |
 | Full weight (at the <!-- BEGIN fact:ibc_capacity_l -->1,000<!-- END fact:ibc_capacity_l --> L design ceiling) | ~1,065 kg per tote |
 | Total tare (4 totes) | ~260 kg; water load see [weight-distribution report](weight-distribution-report.md) |
@@ -74,8 +74,8 @@ The body of the report covers what the stacking system is and why; the shop draw
 | Column X range | 4,693–5,893mm (flush to the sealed end wall) |
 | Plumbing corridor | Yd=1,046–1,316mm (<!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm gap between columns) |
 | Single IBC height | 1,160mm |
-| Stacked height (2 totes, direct-stack cage-on-cage) | <!-- BEGIN fact:ibc_stack_height_mm -->2,358<!-- END fact:ibc_stack_height_mm -->mm (2 × 1,160mm — no deck/mat between tiers) |
-| Ceiling clearance | <!-- BEGIN fact:ibc_ceiling_clearance_mm -->29.9<!-- END fact:ibc_ceiling_clearance_mm -->mm (<!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm --> − <!-- BEGIN fact:ibc_stack_height_mm -->2,358<!-- END fact:ibc_stack_height_mm -->mm) — tight but transport-validated (see [weight report](weight-distribution-report.md)) |
+| Stacked height (2 totes, direct-stack cage-on-cage) | <!-- BEGIN fact:ibc_stack_height_mm -->2,333<!-- END fact:ibc_stack_height_mm -->mm (2 × 1,160mm — no deck/mat between tiers) |
+| Ceiling clearance | <!-- BEGIN fact:ibc_ceiling_clearance_mm -->55.3<!-- END fact:ibc_ceiling_clearance_mm -->mm (<!-- BEGIN fact:container_height_mm -->2,388<!-- END fact:container_height_mm --> − <!-- BEGIN fact:ibc_stack_height_mm -->2,333<!-- END fact:ibc_stack_height_mm -->mm) — tight but transport-validated (see [weight report](weight-distribution-report.md)) |
 
 ---
 
@@ -84,7 +84,7 @@ The body of the report covers what the stacking system is and why; the shop draw
 ### 3.1 General Arrangement
 
 The 1,000L caged totes **direct-stack cage-on-cage** — the upper tote's pallet base
-bears directly on the lower tote's cage top, leaving only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->29.9<!-- END fact:ibc_ceiling_clearance_mm -->mm of ceiling headroom.
+bears directly on the lower tote's cage top, leaving only <!-- BEGIN fact:ibc_ceiling_clearance_mm -->55.3<!-- END fact:ibc_ceiling_clearance_mm -->mm of ceiling headroom.
 There is no room for (and no need for) a load-bearing platform deck between tiers, so
 the frame is **restraint-only**: it carries no vertical service load, it only keeps the
 totes from moving during transport.
@@ -118,12 +118,12 @@ and the walkway-arm connection are validated and scheduled in §3.4–3.5 alongs
 | Uprights | 4 full-height (deep 4-leg box: front pair at the corridor mouth + back pair ~450mm behind), tied by butt-jointed top + bottom rings |
 | Floor anchorage | 4 × 150 × 100 × 12mm flange-plate feet (the upright plus a corridor-side tab), each bolting (2 × M12 in the tab) to a shared steel **floor-anchor sub-plate** that self-taps into the container's cross-members (§3.6); the two front feet are shifted toward the sealed end so the plate clears the processing-tray rim |
 | Front retaining bars | **8 × 50×20×3 RHS** — **two per tote face** (upper + lower), both seated in the 25mm gap to the film rail, wall → upright per column. Two per face so the loaded-transport case passes (§3.4) |
-| Friction matting | **4 × rubber friction mat** under the tote interfaces (2 on the floor + 2 on the lower-tote cage tops) — resists half the tote weight against the forward thrust (§3.4) |
+| Friction matting | **¼in SBR rubber pads** under the tote interfaces (2 on the floor + 2 on the lower-tote cage tops): 3 pads under each long pallet runner, 24 in all — resists half the tote weight against the forward thrust (§3.4) |
 | Wall joist hangers | **8 × identical 2-bolt wall hanger** — a 4 mm inside plate with the bar's 8 mm L-cleat welded to it (W5) — one per bar, each **through-bolted (2 × M12×70) to an exterior backing plate** (M12×70 spans the 8mm plate + corrugation + 4mm hanger grip), each with a steel **crush sleeve** filling the corrugation hollow; 16 wall penetrations in all |
 | Exterior backing plates | 8 × 60 × 205 × 8mm steel (one per hanger), on the **outside** of the container side walls (hex heads outside) — spread the totes' transport thrust into the thin corrugated wall so the bolts can't pull through |
 | Weld-on lashing rings | 8 on the front bars (4 per tier); 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg) assembly WLL (2" strap-limited), 2 straps per stack |
 | Panel mount | the box carries the Corridor (pump) Plumbing Panel + drain-riser spine on the back uprights, and the right-walkway cantilever arms on the front uprights |
-| Frame weight | ~<!-- BEGIN weight:wt-c-ibc-restraint-frame -->174<!-- END weight:wt-c-ibc-restraint-frame --> kg — every cut member in the [cut list](#39-member-cut-list) (section × length × 7,850 kg/m³) + the M12 hardware + 8% weld/primer + the 4 friction mats; see the [weight report](weight-distribution-report.md) |
+| Frame weight | ~<!-- BEGIN weight:wt-c-ibc-restraint-frame -->129<!-- END weight:wt-c-ibc-restraint-frame --> kg — every cut member in the [cut list](#39-member-cut-list) (section × length × 7,850 kg/m³) + the M12 hardware + 8% weld/primer + the 4 friction mats; see the [weight report](weight-distribution-report.md) |
 | Joints | Welded (fillet weld throughout — sizes scheduled in §3.5); the walkway-arm connection is a bolted end-plate (CJ), not a frame weld |
 
 ![TBS-001 IBC Frame — Sheet 2: Side Elevation](assets/ibc-frame-sheet2.png)
@@ -383,9 +383,10 @@ provide vertical tie-down. Together these restrain both tiers in all six DOF.
 
 | Parameter | Value |
 |-----------|-------|
-| Quantity | 4 (one under each tote: 2 on the container floor, 2 on the lower-tote cage tops) |
-| Type | Rubber cargo friction matting — cut to the tote pallet footprint |
-| Purpose | An unrated friction mat resists 50% of the weight on it ([49 CFR 393.108(g)](https://www.law.cornell.edu/cfr/text/49/393.108)), which lifts the front-bar margin from SF 1.49 to 3.97 (§3.4) — the primary "totes don't shift" lever |
+| Quantity | 24 pads, 6 under each tote (2 totes on the container floor, 2 on the lower-tote cage tops): 3 under each long pallet runner, at both ends and the middle |
+| Type | ¼in (6.35mm) SBR rubber sheet ([McMaster 8634K14](https://www.mcmaster.com/8634K14/), 36in wide), cut into 3 × 12in pads — 2 ft of sheet |
+| Why pads | Only the pads touch, so each tote's whole weight bears on rubber and the friction credit equals a full mat. The ¼in pads lift the stack 12.7mm, leaving <!-- BEGIN fact:ibc_ceiling_clearance_mm -->55.3<!-- END fact:ibc_ceiling_clearance_mm -->mm ceiling headroom so the top-tote cap pipes clear the ceiling |
+| Purpose | An unrated friction mat resists 50% of the weight on it ([49 CFR 393.108(g)](https://www.law.cornell.edu/cfr/text/49/393.108)), which lifts the front-bar margin from SF <!-- BEGIN ibcload:bar_sf -->1.42<!-- END ibcload:bar_sf --> to <!-- BEGIN ibcload:bar_mat_sf -->3.80<!-- END ibcload:bar_mat_sf --> (§3.4) — the primary "totes don't shift" lever |
 | Note | A manufacturer-rated mat may be credited at its rating; the design takes only the 50% unrated value |
 
 ![TBS-001 IBC Stacking — Sheet 2: Securing Arrangement](assets/ibc-stacking-sheet2.png)
@@ -460,9 +461,9 @@ the stacking structure and the totes it restrains.
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,438<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$2,013<!-- END costing:ibc-frame-high --> |
+| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,443<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$2,018<!-- END costing:ibc-frame-high --> |
 | IBC totes (4×) | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> |
-| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,038<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,613<!-- END costing:ibc-total-high -->** |
+| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,043<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,618<!-- END costing:ibc-total-high -->** |
 
 ---
 

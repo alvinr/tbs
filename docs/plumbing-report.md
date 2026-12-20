@@ -251,7 +251,7 @@ to the station's fill tee; risers go up from it through **BV-16** (IBC-1) and **
 tubes come down through **BV-12** (IBC-1) and **BV-13** (IBC-2) into the draw tee, which drops to BV-01 and P-01.
 All five station risers share one plane, as close to the far-upper board as the corridor frame's far top rail lets them rise past it, which leaves the corridor clear in front of the station. X1 crosses over the rear panel, steps out just far enough to pass the draw IBC-2 riser and runs along the far-upper board's corridor face, then steps back onto that plane and drops. The four valves sit side by side at hand height, each held by a P-clip 70mm below and above, clear of the valve body; the lanes are spaced so each valve's union nut clears the neighboring riser, BV-17 sits 90mm above BV-16, and BV-12 (nearest the corridor mouth) sits lowest, below BV-16, so it hides none of the valves behind it. BV-12 and BV-17 are fitted with the union at the top. All four
 have their handles pointing straight at the operator, closing toward −X (out toward the corridor mouth).
-The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->29.9<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
+The cap-to-ceiling gap (top tier, <!-- BEGIN fact:ibc_ceiling_clearance_mm -->55.3<!-- END fact:ibc_ceiling_clearance_mm -->mm) and the cap-to-pallet gap (bottom tier) are to be
 confirmed on a measured tote.
 
 **Spray selection uses two 1/2″ valves, BV-05 and BV-06,** rather than one 3-way L-port. Both the
@@ -554,7 +554,7 @@ The frame provides rigid lateral restraint — the panel does not contact the
 container walls directly.
 
 The **Pinhole Wall Filter Skid** uses no separate frame: each housing is carried in its own **FM25W-KIT
-single-housing bracket** carrying the ~5kg filled housing. Each bracket fixes with **two 1/4"-20 zinc machine screws** (+ a washer spanning the 5/16-sized ear
+single-housing bracket** carrying the ~5kg filled housing. Each bracket fixes with **two M6 × 60 zinc pan-head machine screws** (+ an M6 large washer spanning the 5/16-sized ear
 bore) through its ears into **back-face pronged tee-nuts in the 18mm plywood backing** — a
 re-torqueable joint, not wood or lag screws. 25mm plywood-offcut standoff blocks behind each ear
 space the housing off the ply so the sump bowl hangs free and clears for cartridge changes.

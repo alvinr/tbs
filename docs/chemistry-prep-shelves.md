@@ -71,7 +71,7 @@ film-plane position.
 **Work surface:** 18 mm UV-coated white plywood ([Home Depot BPI6WUV2I](https://www.homedepot.com/p/302874373)):
 resistant to cyanotype solutions and pH 3–4 citric acid, non-absorbent, wipe-clean, and white so the
 chemistry is easy to see. The plywood is the whole structure (no frame); every attachment lands in a
-**pronged 1/4-20 tee-nut in the ply underside**, the project's ply-mount standard.
+**pronged M6 tee-nut in the ply underside**, the project's ply-mount standard.
 
 **Spill lip:** a 15 mm **HDPE** lip closes all four sides: front and both ends at the board edge,
 and the back lip against the hinge leaf (~38 mm in). HDPE, an offcut of the light-trap stock, is
@@ -81,15 +81,15 @@ inert in the splash zone.
 
 ![Chemistry Prep Shelf — Sheet 2: Section (fold-down mechanism)](assets/shelf-sheet2.png)
 
-**Piano hinge:** a 304 SS extra-clearance continuous hinge runs the full 600 mm back edge. The shelf leaf screws (1/4-20 zinc-plated, easily replaced) into a row of ply
-tee-nuts; the wall leaf is tapped 1/4-20 into a 6 mm cleat. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch (25 mm
+**Piano hinge:** a 304 SS extra-clearance continuous hinge runs the full 600 mm back edge. The shelf leaf screws (M6 × 20 zinc-plated pan heads, easily replaced) into a row of ply
+tee-nuts; the wall leaf screws (M6 × 8) into a 6 mm cleat tapped M6. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch (25 mm
 off the pin line), so hinge, tee-nuts and cleat align, 8 screws in all. The wide hinge leaf puts the tee-nut row
 **25 mm** in from the board edge; a 1 in-open hinge would leave only ~7 mm of ply. The pinhole wall is
 corrugated, so the cleat and both chain anchors bolt (M8×25) into **flat 8 mm steel backing plates
 welded to the wall crests and tapped M8**, giving flat anchors with nothing loose behind the wall.
 The board swings between horizontal (deployed) and vertical (stowed); the chains slacken as it folds up.
 
-**Stays:** two **304 SS chains** run from M8 eye bolts above the hinge to a **1/4-20 steel shoulder eye
+**Stays:** two **304 SS chains** run from M8 eye bolts above the hinge to an **M6 forged steel shoulder eye
 bolt** in each front corner. Deployed, they carry the front edge in tension; quick-links at the ends
 set the length, and with it the level.
 
@@ -109,8 +109,8 @@ Design load **25 kg** (bottles, cylinders, roller tray, scale), carried by the *
 | Board bending (18mm ply, 600 wide, 225mm span, 25kg UDL) | 7.3 N·m | 324 N·m (assumed 10 MPa) | **44** |
 | Board midspan deflection | 0.02 mm (L/11930) | — | — |
 | Chain stay tension (per chain, 46° from horizontal) | 91 N | 5,338 N (WLL) | **59** |
-| Front-corner eyebolt (1/4-20 shoulder, ~45° off-axis, 30% of in-line rating) | 91 N | 667 N | **7** |
-| Front-corner tee-nut pull-out (1/4-20 4-prong, 18mm ply) | 65 N | 1,300 N (assumed) | **20** |
+| Front-corner eyebolt (M6 shoulder, ~45° off-axis, 30% of in-line rating) | 91 N | 667 N | **7** |
+| Front-corner tee-nut pull-out (M6 4-prong, 18mm ply) | 65 N | 1,300 N (assumed) | **20** |
 <!-- END chem-shelf-load -->
 
 Every element clears with a large margin; the front-corner eyebolts (SF 7) are the governing element.
@@ -157,8 +157,8 @@ acceptable because the shelf is down only while mixing.
 1. Cut the 18 mm ply board to 600 × 225; seal the cut edges; fit the 15 mm HDPE spill lip to all four edges (the back lip butts the hinge leaf).
 2. Set the pronged tee-nuts into the ply underside — the hinge screw row along the back edge + one at each front corner.
 3. Weld the 8 mm backing plates to the pinhole-wall crests (behind the hinge cleat + one per chain anchor); tap them M8; bolt the 6 mm hinge cleat on (M8×25 into the tapped plate).
-4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (1/4-20 zinc-plated screws).
-5. Thread a 1/4-20 steel shoulder eye bolt into each front-corner tee-nut; cap/grind the ~7 mm protruding tip.
+4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (M6 × 20 zinc-plated pan heads).
+5. Thread an M6 forged steel shoulder eye bolt into each front-corner tee-nut; cap/grind the ~7 mm protruding tip.
 6. Fit an M8 eye bolt into each chain wall anchor ~230 mm above the hinge; hang a chain (quick-links) from each wall eye to the shelf eye.
 7. Deploy; choose the chain link each quick-link engages so the board sits level on a spirit level, then close the quick-links.
 8. Fit the cam latch (1619A74) + keeper; verify the board folds up flat and latches clear of the wall equipment.

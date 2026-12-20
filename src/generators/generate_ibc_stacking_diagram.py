@@ -37,7 +37,7 @@ from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt
                          valve_ball, valve_check,
                          draw_pipe_path as _tbs_pipe_path,
                          draw_pipe_end as _tbs_pipe_end)
-from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_CEILING_CLEARANCE_MM
+from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_MAT_STRIP_L, IBC_MAT_N_STRIPS, IBC_CEILING_CLEARANCE_MM
 from tbs_constants import IBC_BAR_ZS, PUMP_PIPE_OD, PUMP_PIPE_WALL, IBC_CAP_D, STRAP_ASSY_WLL_KG, BLUE_SUPPLY_L
 from tbs_constants import (IBC_FRONT_BAR_W, IBC_FRONT_RAIL_H, IBC_LASH_RING_YDS, FLOOR_PLATE_T, CONTAINER_CORRUGATION_DEPTH,
                            EQPANEL_T as PLY_T)
@@ -80,7 +80,7 @@ GATE_H         = 300    # gate panel height (mm)
 GATE_BOLT_D    = 12     # M12 bolts
 GATE_BOLT_N    = 4      # bolts per gate
 
-# Rubber friction mat (2 runner strips under each tote, under its −Yd / +Yd pallet runners)
+# Rubber friction pads (3 under each of a tote's −Yd / +Yd pallet runners; end-on in the Yd–Z section)
 MAT_T          = IBC_MAT_T
 
 # IBC cage post visual width
@@ -99,7 +99,7 @@ DRAIN_PORT_Z   = 200    # drain port center height
 
 
 def _mats(ax, yd, z0, d=IBC_D, zorder=6):
-    """The two friction-mat runner strips under a tote whose base is at z0 (Yd–Z section)."""
+    """The friction pads under a tote whose base is at z0, seen end-on under its two runners (Yd–Z section)."""
     for y0 in (yd, yd + d - IBC_MAT_STRIP_W):
         ax.add_patch(Rectangle((y0, z0 - MAT_T), IBC_MAT_STRIP_W, MAT_T, fc=C_RUBBER, ec=C_OUT, lw=0.6, zorder=zorder))
 
@@ -320,7 +320,7 @@ def sheet1():
     notes = [
         "CROSS-SECTION NOTES:",
         "1. Section through IBC stack, looking +X toward sealed end (near/pinhole wall at right, far wall at left).",
-        f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: {fl.TOTE_TARE}kg tare, {IBC_W}x{IBC_D}x{IBC_H_1000}mm, on 2 rubber friction-mat runner strips ({fmt_in(IBC_MAT_T)} thick, {fmt_in(IBC_MAT_STRIP_W)} wide). Brown/Waste bottom, Blue on top (clean supply, {BLUE_SUPPLY_L} L total).",
+        f"2. 4x identical 275-gal (~1000 L) caged composite IBCs. Each: {fl.TOTE_TARE}kg tare, {IBC_W}x{IBC_D}x{IBC_H_1000}mm, on {IBC_MAT_N_STRIPS // 4} rubber friction pads ({fmt_in(IBC_MAT_T)} SBR, {fmt_in(IBC_MAT_STRIP_W)} × {fmt_in(IBC_MAT_STRIP_L)}, 3 per pallet runner). Brown/Waste bottom, Blue on top (clean supply, {BLUE_SUPPLY_L} L total).",
         f"3. RESTRAINT-ONLY frame: a DEEP 4-LEG BOX (front + back upright pairs, {fmt_mm(cp.DEPTH)} apart, tied by top + bottom rings) on {IBC_FOOT_PLATE}x{fmt_num(IBC_FOOT_PLATE_D)}x{IBC_FOOT_PLATE_T} floor feet "
         f"({IBC_FOOT_BOLT_N}x M12 each, in the corridor-side tab — nothing under a pallet). The totes DIRECT-STACK (no deck) so no platform/wall-seat brackets are needed. ~{FRAME_WEIGHT}kg.",
         f"4. {IBC_GAP}mm plumbing corridor between columns for internal pipe routing.",

@@ -1061,7 +1061,7 @@ def draw_pipe_end(ax, cx, cz, r_data, wall_data, fc="#B0B0B8", ec="#333333",
 
 
 # ── McMaster 1871A65 round pull handle (both the hinged-panel + drum handles) ─────────────────────────────────────
-# A bent Ø½in rod with a flat 0.27in end tab at each end; each tab takes two ¼"-20 screws, 1.00in apart, into
+# A bent Ø½in rod with a flat 0.27in end tab at each end; each tab takes two M6 screws, 1.00in apart, into
 # rivet-nuts in the RHS behind it. `xy(u, w)` maps the handle's local mm — u out from the mounting face, w along the
 # handle from its center (or v across it, for the face view) — to axes coords, so one profile serves every sheet's
 # scale and orientation. The caller draws the wall / skin it mounts on.
@@ -1074,7 +1074,7 @@ def pull_handle_1871a65(ax, xy, *, view="side", behind=0.0, zorder=8, fc="#4A4A4
                                HP_PULL_HANDLE_RAMP as RP, HP_PULL_HANDLE_HOLE_IN as HI,
                                HP_PULL_HANDLE_HOLE_PITCH as HP, HP_PULL_HANDLE_SCREW_L as SL, HP_RIVNUT_FLANGE_D,
                                HP_RIVNUT_FLANGE_T, HP_RIVNUT_BODY_D, HP_RIVNUT_L, HP_PULL_HANDLE_SCREW_HEAD_D,
-                               HP_PULL_HANDLE_SCREW_HEAD_H)
+                               HP_PULL_HANDLE_SCREW_HEAD_H, HP_PULL_HANDLE_SCREW_D)
 
     def poly(pts, **kw):
         ax.add_patch(mpatches.Polygon([xy(a, b) for a, b in pts], closed=True, **kw))
@@ -1109,10 +1109,10 @@ def pull_handle_1871a65(ax, xy, *, view="side", behind=0.0, zorder=8, fc="#4A4A4
     wa, wb = w_at(T), w_at(SO)
     top = [(SO - D, grip_w), (0, tab_w), (0, L / 2), (T, L / 2), (T, wa), (SO, wb)]
     poly(top + [(u, -w) for u, w in reversed(top)], **steel)
-    shank, head_h, head_d = 6.35, HP_PULL_HANDLE_SCREW_HEAD_H, HP_PULL_HANDLE_SCREW_HEAD_D
+    shank, head_h, head_d = HP_PULL_HANDLE_SCREW_D, HP_PULL_HANDLE_SCREW_HEAD_H, HP_PULL_HANDLE_SCREW_HEAD_D
     for w in holes:
         box(T, T + head_h, w - head_d / 2, w + head_d / 2, fc="#C0C0C0", ec=C_OUT, lw=0.7, zorder=zorder + 2)  # pan head
-        box(T - SL, T, w - shank / 2, w + shank / 2, fc="#9AA0A8", ec=C_OUT, lw=0.6, zorder=zorder + 1)      # ¾in screw
+        box(T - SL, T, w - shank / 2, w + shank / 2, fc="#9AA0A8", ec=C_OUT, lw=0.6, zorder=zorder + 1)      # M6 screw
         fl = -behind                                                                           # RHS wall outer face
         box(fl, fl + HP_RIVNUT_FLANGE_T, w - HP_RIVNUT_FLANGE_D / 2, w + HP_RIVNUT_FLANGE_D / 2,
             fc="#A87A3A", ec=C_OUT, lw=0.5, zorder=zorder + 1)                                 # rivnut flange, outside the wall

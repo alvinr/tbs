@@ -442,7 +442,7 @@ def draw_sheet2():
     draw_notes(ax_nt, [
         "NOTES:",
         f"1. L-brackets screwed to the post inner faces (2× 1/4in flat-head thread-cutting 92485A705, SP2: drill #1 (Ø{SP2_PILOT_D}) through leg + post wall, open the leg to F (Ø{SP2_CLEAR_D}) and countersink 82° flush in the {fmt_in(LT)} leg; no weld); the board butts the screw legs; ply back face seats flush with the post wall-side face.",
-        "2. The weight-bearing board->L-bracket mounts use 1/4-20 machine screws into captive tee-nuts (SP1, re-torqueable); the P-clips carry only pipe restraint, so they take a simple #12 pan-head wood screw with a #12 flat washer over the 0.266in clamp hole.",
+        "2. The weight-bearing board->L-bracket mounts use M6 flat-head screws into captive M6 tee-nuts (SP1, re-torqueable); the P-clips carry only pipe restraint, so they take a simple #12 pan-head wood screw with a #12 flat washer over the 0.266in clamp hole.",
         "3. P-clip cushion (EPDM) isolates the Ø21 riser and takes the pump vibration off the ply.",
         "4. All steel hot-dip galvanized or painted; the splash zone is chloride-free (no 316 needed).",
     ], 0.0, 1.0, 0.10, fs=6.9, title_fs=7.4, width=1.0, wrap=64, font=FONT)

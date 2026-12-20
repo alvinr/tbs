@@ -71,14 +71,14 @@ set-screws** are different head classes — they stay.
 nut on the tray (it spreads clamp load on the thin 1.5 mm panel). Keep **both lengths** (×16 tray 4 mm lap /
 ×20 carriage-clamp) and the **316/304 material split** (tray 316 was a deliberate keep — the wash is
 chloride-free). (The earlier plan to absorb the retired M5 at ×16 was moot — the chem-shelf redesign retired M5
-by moving the ply attachment to 1/4-20 tee-nuts, not a fold into M6 CSK; see M5 below.)
+by moving the ply attachment to pronged tee-nuts (now M6), not a fold into M6 CSK; see M5 below.)
 - **Landed:** the nut merge was a registry change (no geometry) — the 4× plain electrical-panel M6 nuts are now `nut-m6-nyloc` (`parts.py`), leaving two M6 nut families (serrated flange on the tray + nyloc everywhere else).
 
 ### M5 — family RETIRED via the chem-shelf design (2026-09-07)
 The muslin is now held by magnets ([Muslin Magnetic Mount](film-clamp-mechanism-report.md)), which use no screws, leaving
 M5×16 CSK on only the **chem-shelf ply-panel attachment** (8 off, countersunk from the old steel shelf frame).
 The chem-shelf blueprint then removed that frame entirely — the redesign is **plywood-primary**, so the panel
-attachments land in **1/4-20 pronged tee-nuts** (the ply-mount standard), not a countersunk screw into a thin
+attachments land in **M6 pronged tee-nuts** (the ply-mount standard), not a countersunk screw into a thin
 frame leg. The predicted flange-bolt direction was overtaken by the tee-nut standard.
 **Decision (2026-09-07):** **M5 retired.** With its last use gone, the metric families are **M4 · M6 · M8 · M10 ·
 M12 (5)**. No M5 SKU remains in `parts.py`.
@@ -107,6 +107,7 @@ screw can share one.
   filter housings. The bracket ear already passes ⁵⁄₁₆″, so a ¼″ screw + a ¼″ flat washer (spanning the ear
   bore) clamps fine — retired the ⁵⁄₁₆″-18 family into the ¼″-20 ply-mount standard (¼-20 × 2½″ + washer,
   screw SKU pending). *(−1 SKU; the 5/16 thread family gone.)*
+- **Ply-mount + rivnut joints ¼″-20 / #10-24 → M6 (2026-12-19).** Metric by preference: every pronged tee-nut ply joint, the filter housings (M6 × 60 + M6 washer), the chem shelf, the pull-handle and apron-B1 rivet nuts (one M6 twist-resistant rivnut) moved to M6. Wood screws and thread-forming screws into steel stay inch.
 - **#14 self-drillers — the two 410-SS *structural* anchors are grip-justified, NOT merged** (the IBC foot
   needs 3¼″ through 6mm plate + 28mm ply + steel; the walkway leg needs 2″ — different stacks, like the M12
   wall lengths). The side-board bracket screws (`bracket-tek-screws`) are McMaster 92485A705 1/4in × 3/4in 82° flat-head thread-cutting screws (410 SS) into a drilled post wall, countersunk flush in the angle leg; McMaster **90822A620** (#14×1″ HWH 410-SS) is left on the bonding screw only; the walkway

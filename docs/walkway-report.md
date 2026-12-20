@@ -577,8 +577,8 @@ are in the **IBC-frame** cut list, not here.
 <!-- BEGIN load:cutlist -->
 | Member | Stock | Length (mm) | Qty |
 |--------|-------|-------------|-----|
-| Near/far bracket arm — standard | 2×1×0.120in tube | 310 | 11 |
-| Near/far bracket arm — widened | 3×1×0.120in tube | 510 | 5 |
+| Near/far bracket arm — standard | 2×1×0.120in tube | 302 | 11 |
+| Near/far bracket arm — widened | 3×1×0.120in tube | 500 | 5 |
 | Right-rectangle inner long beam (cranked: mitred + welded at the 4 bends) | 2×1×0.120in tube | 2429 | 1 |
 | Right-rectangle outer long beam — near run | 2×1×0.120in tube | 1087 | 1 |
 | Right-rectangle outer long beam — far run | 2×1×0.120in tube | 1087 | 1 |
@@ -587,8 +587,8 @@ are in the **IBC-frame** cut list, not here.
 | Floor-leg arm — standard | 2×1×0.120in tube | 305 | 2 |
 | Floor-leg arm — drum-exit punch-out | 4×1×0.120in tube | 605 | 3 |
 | **Stock summary (net, add kerf/waste)** | | | |
-| 2×1×0.120in tube | — | 8908 = 29.2 ft | — |
-| 3×1×0.120in tube | — | 2550 = 8.4 ft | — |
+| 2×1×0.120in tube | — | 8820 = 28.9 ft | — |
+| 3×1×0.120in tube | — | 2500 = 8.2 ft | — |
 | 4×1×0.120in tube | — | 1815 = 6.0 ft | — |
 | 2×2×0.120in SHS | — | 495 = 1.6 ft | — |
 | *IBC-post center arms (×2, solid 2×1 bar)* | | | *IBC-frame cut list* |

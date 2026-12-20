@@ -397,10 +397,12 @@ def cut_list_md():
     inner_len = (k.C_WID - 2 * 8) - 2 * k.RWK_CRANK_RAMP + 2 * math.hypot(k.RWK_CRANK_RAMP, k.RWK_CRANK_DX)   # cranked inner beam, Yd8..C_WID-8, developed
     outer_near = k.RWK_UP_YDS[0] + k.RWK_ARM_W - 10                    # outer run: combined plate (Yd10) → near arm
     outer_far = (k.C_WID - 10) - k.RWK_UP_YDS[1]                        # far arm → combined plate
+    arm_std = k.WALKWAY_ARM_REACH - k.WALKWAY_BRACKET_T                 # tube as cut: plate face → arm tip
+    arm_wide = k.WALKWAY_ARM_REACH_WIDE - k.WALKWAY_WIDE_BRACKET_T
     # (member, stock section, length mm, qty)
     members = [
-        ("Near/far bracket arm — standard", "2×1×0.120in tube", k.WALKWAY_ARM_REACH, 11),
-        ("Near/far bracket arm — widened", "3×1×0.120in tube", k.WALKWAY_ARM_REACH_WIDE, 5),
+        ("Near/far bracket arm — standard", "2×1×0.120in tube", arm_std, 11),
+        ("Near/far bracket arm — widened", "3×1×0.120in tube", arm_wide, 5),
         ("Right-rectangle inner long beam (cranked: mitred + welded at the 4 bends)", "2×1×0.120in tube", inner_len, 1),
         ("Right-rectangle outer long beam — near run", "2×1×0.120in tube", outer_near, 1),
         ("Right-rectangle outer long beam — far run", "2×1×0.120in tube", outer_far, 1),
@@ -413,8 +415,8 @@ def cut_list_md():
     for name, stock, ln, qty in members:
         lines.append(f"| {name} | {stock} | {ln:.0f} | {qty} |")
     # stock linear-feet (net; add cut/kerf waste at the shop)
-    tube_2x1 = 11 * k.WALKWAY_ARM_REACH + 2 * fl_std + inner_len + outer_near + outer_far + 2 * end_beam
-    tube_3x1 = 5 * k.WALKWAY_ARM_REACH_WIDE
+    tube_2x1 = 11 * arm_std + 2 * fl_std + inner_len + outer_near + outer_far + 2 * end_beam
+    tube_3x1 = 5 * arm_wide
     tube_4x1 = 3 * fl_wide
     shs_2x2 = 5 * post_h
     lines += [

@@ -554,7 +554,7 @@ The frame provides rigid lateral restraint — the panel does not contact the
 container walls directly.
 
 The **Pinhole Wall Filter Skid** uses no separate frame: each housing is carried in its own **FM25W-KIT
-single-housing bracket** carrying the ~5kg filled housing. Each bracket fixes with **two M6 × 60 zinc pan-head machine screws** (+ an M6 large washer spanning the 5/16-sized ear
+single-housing bracket** carrying the ~5kg filled housing. Each bracket fixes with **two M6 × 60 zinc pan-head machine screws** (+ an Ø18 oversized M6 washer spanning the 5/16-sized ear
 bore) through its ears into **back-face pronged tee-nuts in the 18mm plywood backing** — a
 re-torqueable joint, not wood or lag screws. 25mm plywood-offcut standoff blocks behind each ear
 space the housing off the ply so the sump bowl hangs free and clears for cartridge changes.

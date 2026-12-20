@@ -47,7 +47,7 @@ ruby_box, ruby_cylinder = draw.ruby_box, draw.ruby_cylinder
 
 def pull_handle_1871a65(tag, x_face, sign, y, zc, color):
     """McMaster 1871A65 round pull handle as bought: a bent Ø½in rod with a flat end tab each end, each tab held by
-    2 ¼"-20 screws into rivnuts. x_face = the mounting face; sign = +1/−1 the side the handle stands out to."""
+    2 M6 screws into rivnuts. x_face = the mounting face; sign = +1/−1 the side the handle stands out to."""
     from tbs_constants import (HP_PULL_HANDLE_L as L, HP_PULL_HANDLE_STANDOFF as SO, HP_PULL_HANDLE_BAR_D as D,
                                HP_PULL_HANDLE_FOOT_T as T, HP_PULL_HANDLE_FOOT_H as FH, HP_PULL_HANDLE_FOOT_W as FW,
                                HP_PULL_HANDLE_RAMP as RP, HP_PULL_HANDLE_HOLE_IN as HI, HP_PULL_HANDLE_HOLE_PITCH as PI,
@@ -62,7 +62,7 @@ def pull_handle_1871a65(tag, x_face, sign, y, zc, color):
         out.append(draw.ruby_pipe(f"{tag} bend", (xt, y, zc + s * tab_w), (xg, y, zc + s * grip_w), D / 2, color=color))
         for k in (0, 1):
             zh = zc + s * (L / 2 - HI - k * PI)
-            out.append(ruby_cylinder(f"{tag} screw 1/4-20", min(x_face + sign * T, x_face + sign * (T + HH)), y, zh,
+            out.append(ruby_cylinder(f"{tag} screw M6", min(x_face + sign * T, x_face + sign * (T + HH)), y, zh,
                                      HD / 2, HH, axis="x", n=12, color="#8A8F98"))
     out.append(ruby_cylinder(f"{tag} grip (McMaster 1871A65)", xg, y, zc - grip_w, D / 2, 2 * grip_w, axis="z", color=color))
     return out
@@ -461,7 +461,7 @@ def hinge_panel(seals=True):
         parts.append(cam_latch(lz))
 
     # Interior pull handle — off-the-shelf McMaster 1871A65 round pull handle (the SAME part as the
-    # drum handle; bent rod, flat end tabs, 2.06in high), 4 screws into 1/4"-20 rivet-nuts in the structural
+    # drum handle; bent rod, flat end tabs, 2.06in high), 4 screws into M6 rivet-nuts in the structural
     # FRAME: the left drum-aperture jamb (the 120mm center-zone stud just left of the Ø800 housing),
     # NOT the 1/8″ HDPE skin. Interior face. The swing pivots on the FAR edge, so this near-of-center
     # jamb keeps good leverage while landing the load on steel right beside the drum (report §4.3).

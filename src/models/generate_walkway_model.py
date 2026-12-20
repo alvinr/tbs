@@ -41,7 +41,7 @@ sys.path.insert(0, os.path.dirname(__file__))
 import generate_sketchup_model as ov
 import tbs_draw as draw                          # shared drawing/material primitives
 import tbs_constants as k                       # right-hanger constants ov doesn't re-export
-from tbs_constants import (FP_CORNER_SEAT_PLATE_W, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, FP_BR_CLEAT_UP_H, FP_RAIL_WEB, FP_RAIL_ZC_BOT, IBC_FOOT_PLATE_T, FLOOR_PLATE_T, IBC_FRAME_RHS, NEAR_GRATE_HOLES, RAIL_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, RWK_CRANK_DX, RWK_CRANK_N0, RWK_CRANK_N1, RWK_CRANK_Y0, RWK_CRANK_Y1, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z, RWK_HL_POST, RWK_HL_TIP, RWK_HL_SCREW_D, RWK_HL_SCREW_L, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_NOTCH_FLOOR, RWK_UP_YDS, RWK_X_L, RWK_X_R, RWK_X_UP, WALKWAY_BRACKET_T, WALKWAY_GRATE_T, WALKWAY_H, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_LEFT_X, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X1, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_W)   # walkway builders (Phase 1, moved from overview)
+from tbs_constants import (FP_CORNER_SEAT_PLATE_W, FP_BR_PLATE_W, FP_BR_PLATE_ARM_DROP, FP_BR_PLATE_BOLT_DROP, FP_BR_CLEAT_UP_H, FP_RAIL_WEB, FP_RAIL_ZC_BOT, IBC_FOOT_PLATE_T, FLOOR_PLATE_T, IBC_FRAME_RHS, NEAR_GRATE_HOLES, RAIL_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, RWK_CRANK_DX, RWK_CRANK_N0, RWK_CRANK_N1, RWK_CRANK_Y0, RWK_CRANK_Y1, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, RWK_GRATE_Z, RWK_HL_POST, RWK_HL_TIP, RWK_HL_SCREW_D, RWK_HL_SCREW_L, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_NOTCH_FLOOR, RWK_UP_YDS, RWK_X_L, RWK_X_R, RWK_X_UP, WALKWAY_GRATE_T, WALKWAY_H, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_LEFT_X, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X1, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_RIGHT_W, WALKWAY_RIGHT_X, WALKWAY_W)   # walkway builders (Phase 1, moved from overview)
 
 ruby_box = draw.ruby_box
 ruby_cylinder = draw.ruby_cylinder
@@ -61,9 +61,9 @@ WK_NEAR_WIDE_W = ov.WALKWAY_NEAR_WIDE_W
 WK_LEFT_WIDE_W, WK_LEFT_WIDE_YL, WK_LEFT_WIDE_YR = (
     ov.WALKWAY_LEFT_WIDE_W, ov.WALKWAY_LEFT_WIDE_YD_L, ov.WALKWAY_LEFT_WIDE_YD_R)
 BRK_T, BRK_H = ov.WALKWAY_BRACKET_T, ov.WALKWAY_BRACKET_H
-PLATE_BUTT = k.WALKWAY_WIDE_BRACKET_T   # 10 — every grate wall-edge is held off the wall by the WIDEST wall
-                                        # plate thickness (widened bracket / FP combined corner plate = 10mm) so
-                                        # the deck BUTTS the plate face instead of spearing it (grate stays full-size)
+PLATE_BUTT = k.WALKWAY_GRATE_WALL_GAP   # 10 — every grate wall-edge stands off the wall by the WIDEST wall plate
+                                        # (widened bracket / FP combined corner plate) so it clears the plates: the
+                                        # near/far decks keep full depth and shift inboard, the left/right decks trim
 R_X, R_W = ov.WALKWAY_RIGHT_X, k.WALKWAY_RIGHT_W
 # (rev12: the ceiling-hung bearer/hanger/ceiling-plate constants are retired —
 #  the right walkway is now right_walkway_cantilever().)
@@ -169,18 +169,18 @@ def container_ghost():
 def far_deck_rect():
     """(x, yd, length, depth) of the FAR deck grate — shared by the 3D and the GRP cut plan."""
     near_x_l = WK_LEFT_X + WK_W
-    return near_x_l, WK_FAR_YD, WK_RIGHT_X - near_x_l, WK_W - BRK_T
+    return near_x_l, C_WID - PLATE_BUTT - WK_W, WK_RIGHT_X - near_x_l, WK_W
 
 
 def near_removable_rect():
     """(x, yd, length, depth) of the near deck's door-end removable band."""
     near_x_l = WK_LEFT_X + WK_W
     liftout_x = min(ov.WALKWAY_NEAR_LIFTOUT_X_R, WK_NEAR_WIDE_XL)   # X950 (sweep X≈896 +50mm)
-    return near_x_l, BRK_T, liftout_x - near_x_l, WK_W - BRK_T
+    return near_x_l, PLATE_BUTT, liftout_x - near_x_l, WK_W
 
 
 def far_deck(alpha=None):
-    """The FAR walkway deck grate (WALL edge inset by the bracket plate thickness). SINGLE OWNER —
+    """The FAR walkway deck grate (full depth, shifted inboard clear of the wall plates). SINGLE OWNER —
     the overview model calls this so the far deck can't drift from the walkway model."""
     x, y, l, d = far_deck_rect()
     return ruby_box("Walkway Far", x, y, GRATE_Z, l, d, GRATE_T, color=C_WALKWAY, alpha=alpha)
@@ -199,9 +199,6 @@ def walkway_decks():
     'gates'. Geometry mirrors the overview's walkways() (minus the brackets,
     which are their own tag here)."""
     t = GRATE_T
-    # Inset each deck's WALL edge by the bracket plate thickness so the grate sits on the
-    # INSIDE of the gusset-bracket plates (which mount flat on the wall) instead of through
-    # them — matches the overview fix.
     # Near/far grates start at the left-walkway inner edge (X = WK_LEFT_X+WK_W). With the
     # floor-leg cantilever redesign there is no full-width kerb beam to cut around.
     near_x_l = WK_LEFT_X + WK_W
@@ -747,13 +744,13 @@ def near_fixed_deck_panels(x0):
     butt joint bears on a transition plate welded on that bracket's arm. Shared by the 3D and the GRP cut plan."""
     xr = WALKWAY_RIGHT_X
     wxl, wxr, ww = WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W
-    rect = lambda a, b, d: [(a, PLATE_BUTT), (b, PLATE_BUTT), (b, d), (a, d)]
+    rect = lambda a, b, d: [(a, PLATE_BUTT), (b, PLATE_BUTT), (b, PLATE_BUTT + d), (a, PLATE_BUTT + d)]
     return [("left", rect(x0, wxl, WALKWAY_W)), ("widened", rect(wxl, wxr, ww)), ("right", rect(wxr, xr, WALKWAY_W))]
 
 
 def near_fixed_deck_grate(name, x0, z, t, color, alpha=None):
-    """The FIXED near-walkway deck: three panels (near_fixed_deck_panels) butted on the transition brackets. The wall
-    edge is inset one standard bracket-plate thickness. The removable door-end lift-out band (near_x_l..X950) is a
+    """The FIXED near-walkway deck: three panels (near_fixed_deck_panels) butted on the transition brackets, full
+    depth, shifted inboard by WALKWAY_GRATE_WALL_GAP. The removable door-end lift-out band (near_x_l..X950) is a
     SEPARATE piece by design (it lifts out for transport) and is drawn by the caller. Each panel takes the sump /
     TAP-01 / BV-05 riser clearance holes that fall inside it."""
     out = []
@@ -877,11 +874,6 @@ def walkways(include_right=True, include_right_hangers=None, grates_only=False):
         include_right_hangers = include_right
     grate_z = WALKWAY_H - WALKWAY_GRATE_T   # 115mm — grate bottom (raised +50)
     t = WALKWAY_GRATE_T                      # 15mm — thin grate
-    # The near/far decks rest on the gusset-bracket ARMS, which start at the plate's inner
-    # face (y_arm = wall_yd + bracket_t). Inset each deck's WALL edge by the plate thickness
-    # so the grate sits on the INSIDE of those plates instead of being drawn through them.
-    bt = WALKWAY_BRACKET_T                    # 8mm  — standard bracket plate (wall-edge inset)
-
     near_x_l = WALKWAY_LEFT_X + WALKWAY_W
     near_x_r = WALKWAY_RIGHT_X
     # The near/far grates run along the side walls from the left-walkway inner edge

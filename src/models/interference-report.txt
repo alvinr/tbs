@@ -1,5 +1,5 @@
-routing-sources-sha: d58a196834e4
-model=construction  pipes=2474 solids=1389  interferences=0
+routing-sources-sha: 48bc48a3b216
+model=construction  pipes=2474 solids=1373  interferences=0
 pipe-on-pipe crossings=12
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4583,2265,184)  centerline 10mm < 16mm
@@ -34,8 +34,8 @@ parts inside a walkway cantilever=0
 film-plane parts in a walkway over the focus travel=0
 cables through an electrical part=0
 unsupported spans (>500mm)=0 new, 2 allowlisted
-  [span-allowlisted] X1 fill (tote side) -> IBC-2 top cap               540mm free from (4867,1316,2346)
-  [span-allowlisted] DV-01 recycle -> IBC-3 top cap (tote side)         530mm free from (4761,643,1108)
+  [span-allowlisted] X1 fill (tote side) -> IBC-2 top cap               540mm free from (4867,1316,2358)
+  [span-allowlisted] DV-01 recycle -> IBC-3 top cap (tote side)         530mm free from (4761,643,1114)
 
 ── grip-bolt orientation/grip audit (--bolts, advisory) ──
 grip-bolt orientation/grip flags: 35  (0 OPEN, 35 sanctioned)  (EDGE = hole < 1.5xD from a member edge; FLOATING = pierces nothing; PROJECT = shank > 25mm past the grip)
@@ -73,4 +73,4 @@ grip-bolt orientation/grip flags: 35  (0 OPEN, 35 sanctioned)  (EDGE = hole < 1.
   FLOATING  Far wall cage rivet                      axis Z   pierces no structural member @ (-865,1671,200)  [OK] light-trap drum cage rivet into the thin cage frame (excluded) — a rivet, not a grip bolt
   FLOATING  Cheek Through-Bolt Nyloc M5 L            axis X   pierces no structural member @ (305,1205,60)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
   FLOATING  Cheek Through-Bolt Nyloc M5 R            axis X   pierces no structural member @ (4603,1205,60)  [OK] a nyloc nut, not a bolt — its name contains 'Bolt'; it sits on the through-bolt tail against the far cheek leg
-  PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 48mm past the grip @ (4663,-19,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design
+  PROJECT   IBC Wall Through-Bolt M12                axis Yd  shank 48mm past the grip @ (4662,-19,439)  [OK] projection = the container-wall penetration length (the wall shell is not in the structural solid set) — by design

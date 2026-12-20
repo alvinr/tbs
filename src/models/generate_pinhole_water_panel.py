@@ -22,6 +22,7 @@ import generate_walkway_model as wm   # walkway builders (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 import generate_corridor_water_panel as cp
 import generate_spraybar_model as sb        # owns spray_bar() (Phase 1)
+from tbs_constants import IBC_H_STK_1000
 from tbs_constants import PRINTS_NO_RECYCLE, PRINTS_PER_RESUPPLY, RECYCLE_SUPPLY_GAIN_PCT, PWP_SV02_Z, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)        # the new corridor plumbing panel (same connected system)
 
@@ -113,7 +114,7 @@ def ibc_slice():
     """A thin slice of the near IBC column at its front face (X=IBC_COL_X) — shows the
     space to the LEFT (high X) is taken, so the wet end can't extend past it."""
     return draw.ruby_box("IBC slice (space taken)", ov.IBC_COL_X, ov.BLUE_IBC_Y, 0,
-                       120, VIEW_DEPTH - ov.BLUE_IBC_Y, 2 * ov.IBC_H_1000,
+                       120, VIEW_DEPTH - ov.BLUE_IBC_Y, IBC_H_STK_1000,
                        color=draw.C_IBC_BLUE, alpha=0.30)
 
 

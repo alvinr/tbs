@@ -18,11 +18,13 @@ sys.path.insert(0, _HERE)
 import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
+from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z
+from tbs_constants import IBC_BC_CLEAT_T, IBC_BC_CLEAT_LEN, IBC_BC_SCREW_D, IBC_BC_SCREW_L, IBC_BC_SCREW_PITCH
 from tbs_constants import IBC_FRONT_BAR_W, IBC_FOOT_BOLT_EDGE, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, IBC_BAR_ZS, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
 
 # ── deep-box frame geometry (from the fork; one source) ──
 S       = ov.IBC_FRAME_RHS               # 50.8×50.8 RHS (2×2×0.120in)
-TOP_Z   = 2 * ov.IBC_H_1000 - 40         # 2296 — frame reaches near the stack top
+TOP_Z   = IBC_FRAME_TOP_Z                # 2280 — frame top (frame-bound: it does not follow the totes up their mats)
 # Equipment-panel top — DROPPED to the underside of the Fan A exhaust baffle so the corridor is
 # open across the fan window (Z1900-2100), letting air pass THROUGH the panel to Fan A.  Tied to
 # the fan so it can't drift (was DV_Z+DVB=2191, a stale Phase-1 tie to the now-relocated DV-02).
@@ -277,9 +279,17 @@ def tote_restraint():
     deep box was forked; ibc_rack now lives only in the archived right-cantilever study).
     Lives with the IBC stack, not the pump frame."""
     p = []
-    front_x = ov.IBC_COL_X - 20            # 4654 — bars in the gap just in front of the tote face
-    bar_d = ov.IBC_FRONT_BAR_D             # 20 — 50×20×3 RHS, slot-constrained depth in -X
-    bar_h = IBC_FRONT_BAR_W                # 50 — the bar's tall (vertical) web
+    front_x = FRONT_X                      # bar front face flush with the front-upright face, in the slot before the tote face
+    bar_d = ov.IBC_FRONT_BAR_D             # 2 × ¾ × 0.120in RHS, ¾in deep in -X (slot-constrained)
+    bar_h = IBC_FRONT_BAR_W                # its 2in vertical web
+    lt = IBC_BC_CLEAT_T                 # 5/16in L-cleat plate (leg + front plate)
+    scr_l, scr_r = IBC_BC_SCREW_L, IBC_BC_SCREW_D / 2
+
+    def front_plate_screws(tag, yc, bz):
+        # self-drillers through the front plate into the bar's front wall only — head on the walkway (−X) side
+        return [draw.ruby_bolt(f"BC self-drilling screw #12-14x3/4 ({tag})", front_x - lt, yc + dy, bz + bar_h / 2, scr_l,
+                               radius=scr_r, axis="x", color=C_BOLT, head="base", nut=None)
+                for dy in (-IBC_BC_SCREW_PITCH / 2, IBC_BC_SCREW_PITCH / 2)]
     # TWO bars per tote face (upper + lower), both in the slot → share the forward thrust (49 CFR 393.102
     # loaded case: 1/tier fails SF 0.75, 2/tier gives SF 1.49 bar-alone / 3.97 with the friction mat).
     bar_zs = IBC_BAR_ZS                    # bottom tier pair + top tier pair; each bar has its
@@ -293,17 +303,16 @@ def tote_restraint():
         wdir = -1 if i == 0 else 1             # toward-wall direction the cleat leg extends UNDER the bar
         for bz in bar_zs:
             p.append(draw.ruby_box("Front Retaining Bar", front_x, y0, bz, bar_d, y1 - y0, bar_h, color=draw.C_STEEL))
-            # BC-C/W3 corridor-end connection (Detail B): an L-ANGLE fillet-welded to the upright — a horizontal
-            # leg the bar sits on + a vertical leg on the bar's FRONT (−X) face — the bar drops into the corner
-            # and a SINGLE horizontal M12 (BC-C) runs through the vertical leg + the bar's tall (50mm) web, so the
-            # hole gets full edge distance and the bolt secures the unsupported direction (2026-08-18).
-            lt, llen = 8, 90                                                     # leg thickness / reach along the bar (Yd)
+            # BC-C/W3 corridor-end connection (Detail B): an L-cleat — a horizontal leg the bar sits on + a FRONT
+            # PLATE on the bar's −X face that runs on past the bar end across the upright's whole front face, where
+            # it is fillet-welded along its top + bottom edges (W3). The bar drops into the L; 2 self-drillers fix
+            # the front plate to the bar's front wall (they secure the bar — the forward thrust bears on the plate).
+            llen = IBC_BC_CLEAT_LEN                                                   # leg reach along the bar (Yd)
             leg_y0 = cor_yd - llen if wdir < 0 else cor_yd
+            fp_y0 = leg_y0 if wdir < 0 else cor_yd - S                           # front plate: L length + the upright width
             p.append(draw.ruby_box("Bar cleat leg (BC-C)", front_x, leg_y0, bz - lt, bar_d, llen, lt, color=draw.C_STEEL))          # horizontal leg UNDER the bar
-            p.append(draw.ruby_box("Bar cleat upstand (BC-C/W3)", front_x - lt, leg_y0, bz - lt, lt, llen, bar_h + lt, color=draw.C_STEEL))  # vertical leg on the bar FRONT (−X), welded to the upright
-            p.append(draw.ruby_box("Bar cleat backing plate (BC-C)", front_x + bar_d, cor_yd + wdir * 45 - 25, bz + 5, lt, 50, 40, color=draw.C_STEEL))  # nut-side spreader on the bar's far web
-            p.append(draw.ruby_bolt("IBC Bar Cleat Bolt M12x65 (BC-C)", front_x - lt, cor_yd + wdir * 45, bz + bar_h / 2,
-                                  bar_d + 2 * lt, radius=6, axis="x", color=C_BOLT, head="base", nut="far"))                 # SINGLE horizontal bolt: leg + bar web + backing plate
+            p.append(draw.ruby_box("Bar cleat front plate (BC-C/W3)", front_x - lt, fp_y0, bz - lt, lt, llen + S, bar_h + lt, color=draw.C_STEEL))  # on the bar + upright FRONT (−X) faces, welded to the upright
+            p += front_plate_screws("BC-C", cor_yd + wdir * llen / 2, bz)
     # D-ring lashing holders — 4 per tier × 2 tiers = 8 (matches ibc-frame drawing §4.1); on the LOWER
     # bar of each tier (one per tier) so the ring count stays 8 despite the doubled bars.
     # Yd positions clear of the corridor-end cleat legs (near leg 956–1046, far leg 1316–1406) so the
@@ -335,12 +344,11 @@ def tote_restraint():
             # back (= tote front), NOT projecting into the tote (was front_x−8 → +52, 32mm into the tote).
             hx0 = front_x + bar_d - pocket_w                  # inside plate / backing-plate X start
             p.append(draw.ruby_box("Wall Hanger Plate", hx0, p_y, plate_z0, pocket_w, ht, ext_ph, color=draw.C_STEEL))
-            # SAME L-cleat as the post end (welded to the inside plate): a horizontal leg the bar sits on +
-            # a vertical leg on the bar FRONT, with 1 HORIZONTAL BC-W bolt through the leg + the bar's 50mm web.
-            lt2 = 8
-            p.append(draw.ruby_box("Wall Hanger L-leg (BC-W)", front_x, s_y, bz - lt2, bar_d, dep - ht, lt2, color=draw.C_STEEL))          # horizontal leg (bar sits on it)
-            p.append(draw.ruby_box("Wall Hanger L-upstand (BC-W/W)", front_x - lt2, s_y, bz - lt2, lt2, dep - ht, bar_h + lt2, color=draw.C_STEEL))  # vertical leg on the bar FRONT
-            p.append(draw.ruby_box("Wall Hanger backing plate (BC-W)", front_x + bar_d, wall_yd + din * 28 - 25, bz + 5, lt2, 50, 40, color=draw.C_STEEL))  # nut-side spreader on the bar's far web
+            # The wall-end L-cleat (welded to the inside plate, W5): a horizontal leg the bar sits on + a front
+            # plate on the bar FRONT, screwed to the bar's front wall as at the post end.
+            p.append(draw.ruby_box("Wall Hanger L-leg (BC-W)", front_x, s_y, bz - lt, bar_d, dep - ht, lt, color=draw.C_STEEL))          # horizontal leg (bar sits on it)
+            p.append(draw.ruby_box("Wall Hanger L-front plate (BC-W/W)", front_x - lt, s_y, bz - lt, lt, dep - ht, bar_h + lt, color=draw.C_STEEL))  # front plate on the bar FRONT
+            p += front_plate_screws("BC-W", s_y + (dep - ht) / 2, bz)
             ecx = hx0 + pocket_w / 2
             plate_y = (-ov.WALL_T - ext_pt) if din > 0 else (ov.C_WID + ov.WALL_T)
             bolt_cy = (-ov.WALL_T - ext_pt) if din > 0 else (ov.C_WID - 10)
@@ -349,10 +357,6 @@ def tote_restraint():
             for bolt_z in (bolt_lo, bolt_hi):   # 2 through-bolts, ≥50mm clear of the bar + seat
                 p.append(draw.ruby_bolt("IBC Wall Through-Bolt M12", ecx, bolt_cy, bolt_z, 58, radius=7,
                                       axis="y", color=C_BOLT, head="far", nut="base"))  # head outside, nut inside
-            # BC-W retention bolt: ONE HORIZONTAL M12 through the L's vertical leg + the bar's 50mm web (like BC-C at
-            # the post) — good edge distance; the L-corner carries the load, the bolt secures the unsupported direction.
-            p.append(draw.ruby_bolt("IBC Bar Retention Bolt M12 (BC-W)", front_x - lt2, wall_yd + din * 28,
-                                  bz + bar_h / 2, bar_d + 2 * lt2, radius=6, axis="x", color=C_BOLT, head="base", nut="far"))
     return "\n".join(p)
 
 
@@ -457,7 +461,7 @@ TEE_BR, TEE_CR = RP + 5, RP + 9   # tee(): body radius, socket-cuff radius, bran
 CLIP_SHIM = EQT
 SPINE_FACE_NEAR = 1206                   # drain-riser spine −Yd face
 SPINE_RISER_YD  = SPINE_FACE_NEAR - CLIP_SHIM - RP   # 1177.5 — the three waste risers + the IBC-4 merge
-X4_OUT_Z     = IBC_VALVE_Z   # 140 — bottom-tier outlet CL (outlets capped; the Blue trunk clip still sits clear of it)
+X4_OUT_Z     = IBC_Z0_BOT + IBC_VALVE_Z   # bottom-tier outlet CL (outlets capped; the Blue trunk clip still sits clear of it)
 X4_WRAP_Z       = 1640   # IBC-4 draw riser turns off the spine here (BV-15's lever has hand room under the P-03 cable clips above), −X through panel + shirt in the pump gap (z1520–1740), below BV-07
 CDK    = "#3A3A42"                       # dark fittings / motor cans
 DVB    = DV_SMC639["BODY"]               # diverter body block (SMC 639)
@@ -474,8 +478,8 @@ BV_FWD_X = 4770                           # BV-02/BV-07 forward-loop riser X —
 Z_ACC0  = 1780                            # ACC-01 BOTTOM — raised clear of the pipe runs below it
 # Bottom-tier cap inflow: in through the cage mesh midway between the bottle top and the cage top rail, then up into
 # the open underside of the upper pallet and down into the cap port (IBC_STACK_CAP_CLEAR over the cap).
-STACK_IN_Z = (IBC_BOTTLE_TOP_Z + IBC_H_1000 - IBC_CAGE_RAIL_W) / 2   # 1107.5
-CAP_HI_Z   = IBC_CAP_TOP_Z + IBC_STACK_CAP_CLEAR - RP - 4            # 1166.5 — 4mm under the upper pallet deck
+STACK_IN_Z = IBC_Z0_BOT + (IBC_BOTTLE_TOP_Z + IBC_H_1000 - IBC_CAGE_RAIL_W) / 2   # bottom tote: midway bottle top → cage rail
+CAP_HI_Z   = IBC_Z0_BOT + IBC_CAP_TOP_Z + IBC_STACK_CAP_CLEAR - RP - 4            # bottom tote: over its cap, under the upper pallet deck
 IBC4_DRAW_X = 5192          # IBC-4 draw lane: between the rear frame upright (X≤5174) + the Cct C drops (X5168) and the cap rim (X5217), −X of the waste inflow (X5293+) so the two never cross;
 #   the line leaves the cap −X, drops to STACK_IN_Z, runs −Yd through the spine and rises up its −Yd face
 BV15_X = 4900               # BV-15 on the IBC-4 draw's Z1700 run toward the mouth, +X of the drain-pump switch boxes (X4810–4860)
@@ -864,7 +868,7 @@ def _cap_inflow(p, nm, yd, approach, col, split=False):
     """Bottom-tier top-cap inflow. `approach` ends in the corridor at (x, y, STACK_IN_Z); the line then runs into the
     tote through the cage mesh under the top rail, along X over the bottle top beside the cap, rises into the upper
     pallet's open underside and turns down (hard elbow) into the cap's 2in x 1/2in bushing. Flex jumper on the X run."""
-    (cx, cy, ctop), _ = ib.cap_ports(yd, 0)
+    (cx, cy, ctop), _ = ib.cap_ports(yd, IBC_Z0_BOT)
     into = -1 if yd < IBC_FAR_Y else 1
     yr = yd + IBC_D / 2 - into * (IBC_CAP_D / 2 + RP + 10)
     x, bz = approach[-1][0], ctop + CAP_BUSH_H
@@ -924,7 +928,7 @@ def _piz(key): return PSTACK[key] + PVB_H - 18                    # port Z for a
 # X1 fresh-fill distribution fitting (top of the corridor, near the sealed end): a TEE —
 # +X X1 inlet (branch), ±Yd run to both Blue totes (IBC-1/IBC-2).  Blue is fill-only fresh water.
 X1_CV_X  = ov.C_LEN - 220              # X1 in-line check valve, just inboard of the X1 bulkhead + its last spine clip (seats in the spine top)
-X1_HI_Z  = IBC_H_STK_1000 + RP + 15  # 2345.5 — the X1 run crosses IBC-2's cage top rail 15mm clear (ceiling 2388)
+X1_HI_Z  = IBC_H_STK_1000 + RP + 15  # the top-tote cap lines cross the top cage rails 15mm clear (ceiling C_HGT)
 CAP_BUSH_H = BUSH_4596K437["HEAD_T"]      # bushing head proud of the cap port
 CAP_BUSH_R = BUSH_4596K437["AF"] / 2
 CAP_FITTED = ("IBC Blue #1", "IBC Blue #2", "IBC Brown (developer)", "IBC Waste")          # totes whose cap inflow port carries a line fitting (no plug drawn)
@@ -957,10 +961,11 @@ STN_CLIP_ZS = (1700, 2100)    # riser clips on the far-upper board, above the va
 STN_VALVE_ZS = {"fill IBC-1": STN_VALVE_Z, "fill IBC-2": STN_VALVE_Z + 90, "draw IBC-1": 1330, "draw IBC-2": 1620}   # BV-12 (nearest the corridor mouth) below BV-16, so it hides none of the station valves behind it
 STN_DRAW_TEE_X = FRONT_X + 221     # 4875 — the draw tee sits right over BV-01's riser (its line rises straight into it)
 STN_DRAW_TEE_Z = STN_TEE_Z - TEE_ELBOW_GAP     # the draw tee (branch down) a full fitting gap below the fill tee (branch up)
-DIP_FOOT_Z = IBC_H_1000 + ov.IBC_PALLET_H + 30   # dip-tube foot, 30mm above the Blue bottle floor — design choice
+DIP_FOOT_DZ = ov.IBC_PALLET_H + 30               # dip-tube foot above its tote's base: 30mm above the bottle floor — design choice
+DIP_FOOT_Z = IBC_Z0_TOP + DIP_FOOT_DZ            # top-tier (Blue) dip-tube foot
 SB_NEAR_UP_Z = (1260, 1950)                   # UPPER near board — backs BV-02 (P-05) + BV-07 (P-03) valves + risers; extended DOWN to the Z1300 P-05-inlet brown horizontal and UP to the Z1902 P-03 grey horizontal
 SB_FAR_UP_Z = (SB_NEAR_UP_Z[0], 2200)    # UPPER far board — backs the Blue valve-station risers; bottom level with the near-upper board's
-SB_FAR_UP_BRK_Z0 = IBC_H_1000 + ov.IBC_PALLET_H + 5 + 25   # 1340 — its lower brackets' center: the board foot sits beside the IBC-2
+SB_FAR_UP_BRK_Z0 = IBC_Z0_TOP + ov.IBC_PALLET_H + 5 + 25   # its lower brackets' center: the board foot sits beside the IBC-2
 #   pallet deck (top Z1310), and the bracket's landing leg behind the ply would cut into it, so those brackets sit 5mm above the deck
 X1_CROSS_Z = SB_FAR_UP_Z[1] + RP    # 2211 — the X1 crossing toward the station: over the (lowered) rear panel, then RESTING on the
                                     # far-upper board's top edge, under the frame's top rail (Z2229)
@@ -1069,7 +1074,7 @@ BV02_YD = PORT_TURN_YD_IN              # BV-02/BV-07 suction risers — also the
 IBC3_DRAW_X, IBC3_LOW_X, IBC3_JOG_Z = 4790, 4745, 700
 IBC3_CAP_EXIT_X = 5400                # the draw leaves the cap +X, clear of the cap rim, so it never crosses the recycle (Yd642)
 IBC3_DIP_YD = 975                     # the draw runs -X at STACK_IN_Z along this lane, inside the corridor face
-IBC3_DOSE_HOLE = (4780, ib.BROWN_IBC_Y + 254, IBC_BOTTLE_TOP_Z)   # citric-acid dosing hole: bottle top at the walkway
+IBC3_DOSE_HOLE = (4780, ib.BROWN_IBC_Y + 254, IBC_Z0_BOT + IBC_BOTTLE_TOP_Z)   # citric-acid dosing hole: bottle top at the walkway
 #   (−X) edge, wall half (clear of the recycle Yd642 and the draw Yd975); ½in drilled, closed with a 9277K33 cork
 BV01_Z, BV03_Z = 960, 600            # BV-01 (P-01 suction, on its stand-off lane above the board turn) / BV-03 (P-02 suction, lever clear below the 1in IBC-3 draw's Z700 jog elbow) on the near board
 VALVE_STANDOFF_YD = SB_RISER_YD_NEAR + round(2 * PVC40_EL90_H["1/2"] + 5)   # BV-01 / BV-03 stand off the near board here (operator access): two 1/2in elbow hubs + 5mm between
@@ -1540,10 +1545,10 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
     tip = DV_REACH                                  # 78 — diverter port-stub tip
     dvm, dvp = CTR_Y - tip, CTR_Y + tip                  # 1103 / 1259 — DV-02 run−/run+ Yd
     xe  = ov.IBC_COL_X + 300                             # 4974 — tote side-entry X
-    bz  = ov.IBC_H_1000 - 38                             # 1130 — Brown entry, threaded into the TOP of the brown
+    bz  = IBC_Z0_BOT + ov.IBC_H_1000 - 38                # Brown entry, threaded into the TOP of the brown
     #   bottle (z168–1148): above the P-04 suction approach (tops at z1102) and below the bottle top.
     #   (The old 1276 sat 128mm ABOVE the brown tote, at the Blue #1 pallet level — looked like the blue IBC.)
-    wz  = ov.IBC_PALLET_H + ov.IBC_H_1000 - 106           # 1204 — the corridor-DV-02 route's high run (not sump_on_skid)
+    wz  = IBC_Z0_BOT + ov.IBC_PALLET_H + ov.IBC_H_1000 - 106   # — the corridor-DV-02 route's high run (not sump_on_skid)
 
     # P-04 SUCTION ← processing-tray SUMP (near-right corner).  COMPROMISE: this run can't pass under
     # the IBC tote (it sits on its pallet on the floor — no room under it) and there isn't room under
@@ -1645,8 +1650,8 @@ def plumbing(part="all", sump_on_skid=False, tote_side=None):
           (bvx, STN_DRAW_YD, loopz), (bvx, STN_DRAW_YD, STN_DRAW_TEE_Z)])
     pipe("Draw tee -> P-01 suction", _p01s, draw.C_BLUE)
     p.append(tee("Blue draw tee", STN_DRAW_TEE_X, STN_DRAW_YD, STN_DRAW_TEE_Z, run="x", branch="z-"))
-    (_, _, _), (d1x, d1y, d1t) = ib.cap_ports(BLUE_IBC_Y, ov.IBC_H_1000)      # IBC-1 outer port
-    (d2x, d2y, d2t), _ = ib.cap_ports(IBC_FAR_Y, ov.IBC_H_1000)               # IBC-2 corridor-side port
+    (_, _, _), (d1x, d1y, d1t) = ib.cap_ports(BLUE_IBC_Y, IBC_Z0_TOP)      # IBC-1 outer port
+    (d2x, d2y, d2t), _ = ib.cap_ports(IBC_FAR_Y, IBC_Z0_TOP)               # IBC-2 corridor-side port
     for nm, tag, lane, cx, cy, ctop in (("IBC-1", "BV-12", "draw IBC-1", d1x, d1y, d1t),
                                          ("IBC-2", "BV-13", "draw IBC-2", d2x, d2y, d2t)):
         rx = STN_X[lane]
@@ -1770,8 +1775,8 @@ def drains_ports(sump_on_skid=False, tote_side=None):
     p.append(check_valve("X1 one-way valve", X1_CV_X, ty, x1z, "x"))   # in-line, just after the camlock
     xd, x1r, x2r = STN_X["X1 drop"], STN_X["fill IBC-1"], STN_X["fill IBC-2"]
     y1r, fy = STN_YD["fill IBC-1"], STN_FILL_YD
-    (c1x, c1y, c1t), _ = ib.cap_ports(BLUE_IBC_Y, ov.IBC_H_1000)              # IBC-1 corridor-side port
-    _, (c2x, c2y, c2t) = ib.cap_ports(IBC_FAR_Y, ov.IBC_H_1000)               # IBC-2 outer port
+    (c1x, c1y, c1t), _ = ib.cap_ports(BLUE_IBC_Y, IBC_Z0_TOP)              # IBC-1 corridor-side port
+    _, (c2x, c2y, c2t) = ib.cap_ports(IBC_FAR_Y, IBC_Z0_TOP)               # IBC-2 outer port
     for nm, cx, cy, ctop in (("IBC-1", c1x, c1y, c1t), ("IBC-2", c2x, c2y, c2t)):
         p.append(draw.ruby_cylinder(f"{nm} cap fill bushing (2in MNPT x 1/2in FNPT)", cx, cy, ctop,
                                     CAP_BUSH_R, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
@@ -1819,14 +1824,14 @@ def drains_ports(sump_on_skid=False, tote_side=None):
     if sump_on_skid:
         # ── IBC-3 BROWN: dip tube in the cap's outer port (the bottom outlet is capped as a clean-out) → under the
         #    upper pallet → corridor → down the near board through BV-14 → tee at the P-02 riser foot → P-02 / P-05 ──
-        (_, _, _), (d3x, d3y, d3t) = ib.cap_ports(ib.BROWN_IBC_Y, 0)
+        (_, _, _), (d3x, d3y, d3t) = ib.cap_ports(ib.BROWN_IBC_Y, IBC_Z0_BOT)
         tx3, ty3, tz3 = IBC3_TEE
         cap3 = [draw.ruby_cylinder("IBC-3 cap draw bushing (2in MNPT x 1/2in FNPT)", d3x, d3y, d3t,
                                    CAP_BUSH_R, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z")]
         p.append(cap3[0])
         if _tote_split(tote_side, "IBC-3"):
             sides["IBC-3"] = cap3
-        cap_wp = [(d3x, d3y, DIP_FOOT_Z - ov.IBC_H_1000), (d3x, d3y, CAP_HI_Z), (IBC3_CAP_EXIT_X, d3y, CAP_HI_Z),
+        cap_wp = [(d3x, d3y, IBC_Z0_BOT + DIP_FOOT_DZ), (d3x, d3y, CAP_HI_Z), (IBC3_CAP_EXIT_X, d3y, CAP_HI_Z),
                   (IBC3_CAP_EXIT_X, d3y, STACK_IN_Z), (IBC3_CAP_EXIT_X, IBC3_DIP_YD, STACK_IN_Z)]
         corr_wp = [(IBC3_DRAW_X, IBC3_DIP_YD, STACK_IN_Z), (IBC3_DRAW_X, ty3, STACK_IN_Z), (IBC3_DRAW_X, ty3, IBC3_JOG_Z), (IBC3_LOW_X, ty3, IBC3_JOG_Z),
                    (IBC3_LOW_X, ty3, tz3), (tx3, ty3, tz3)]
@@ -1908,15 +1913,15 @@ def drains_ports(sump_on_skid=False, tote_side=None):
     #   grey loop sits tight to the shirt instead of bulging toward the walkway (jog is in the P-05↔P-03 gap)
     spine_yd = IBC4_DRAW_YD         # draw-riser lane, flush on the lower spine's +Yd face; also the
                                    #   bottom-pickup approach Yd, so the riser rises STRAIGHT up it
-    (_, _, _), (d4x, d4y, _) = ib.cap_ports(WASTE_IBC_Y, 0)
+    (_, _, _), (d4x, d4y, _) = ib.cap_ports(WASTE_IBC_Y, IBC_Z0_BOT)
     n4 = len(p)
-    p.append(draw.ruby_cylinder("IBC-4 cap draw bushing (2in MNPT x 1/2in FNPT)", d4x, d4y, IBC_CAP_TOP_Z,
+    p.append(draw.ruby_cylinder("IBC-4 cap draw bushing (2in MNPT x 1/2in FNPT)", d4x, d4y, IBC_Z0_BOT + IBC_CAP_TOP_Z,
                                 CAP_BUSH_R, CAP_BUSH_H, color=C_PIPE_FITTING, axis="z"))
     _flex_jumper(p, "IBC-4 draw (cap)", (IBC4_DRAW_X, d4y, STACK_IN_Z), (IBC4_DRAW_X, YD_FAR, STACK_IN_Z),
                  draw.C_PIPE_WASTE, start=2 * RP + 6)
     if _tote_split(tote_side, "IBC-4"):
         sides["IBC-4"] = list(p[n4:])
-    _p4d = [(d4x, d4y, DIP_FOOT_Z - ov.IBC_H_1000), (d4x, d4y, CAP_HI_Z),   # dip tube up out of the outer port
+    _p4d = [(d4x, d4y, IBC_Z0_BOT + DIP_FOOT_DZ), (d4x, d4y, CAP_HI_Z),   # dip tube up out of the outer port
                     (IBC4_DRAW_X, d4y, CAP_HI_Z), (IBC4_DRAW_X, d4y, STACK_IN_Z),     # −X off the cap, down beside it
                     (IBC4_DRAW_X, spine_yd, STACK_IN_Z),                             # −Yd over the bottle top, through the spine
                     (IBC4_DRAW_X, spine_yd, turn6),                                  # ↑ up the spine's −Yd face

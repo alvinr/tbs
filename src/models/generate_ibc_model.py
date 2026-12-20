@@ -39,13 +39,14 @@ from tbs_constants import (IBC_PALLET_H, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y,
                            IBC_CAP_D, IBC_CAP_H, IBC_CAP_TOP_Z, IBC_CAP_PORT_D,
                            IBC_CAP_PORT_OFF, IBC_CAP_VENT_H, IBC_BOTTLE_TOP_Z,
                            IBC_PALLET_DECK_OFF, IBC_PALLET_RUNNER_W, IBC_BREATHER_HOLE_D, IBC_BREATHER_OFF, IBC_BOTTLE_TOP_Z,
-                           IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_CAGE_TUBE_D)
+                           IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_CAGE_TUBE_D,
+                           IBC_Z0_BOT, IBC_Z0_TOP, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_MAT_STRIP_L, IBC_MAT_PAD_XS)
 
 TOTES = [
-    ("IBC Brown (developer)", BROWN_IBC_Y, 0, draw.C_IBC_BROWN),
-    ("IBC Blue #1", BLUE_IBC_Y, IBC_H_1000, draw.C_IBC_BLUE),
-    ("IBC Waste", WASTE_IBC_Y, 0, draw.C_IBC_WASTE),
-    ("IBC Blue #2", IBC_FAR_Y, IBC_H_1000, draw.C_IBC_BLUE),
+    ("IBC Brown (developer)", BROWN_IBC_Y, IBC_Z0_BOT, draw.C_IBC_BROWN),
+    ("IBC Blue #1", BLUE_IBC_Y, IBC_Z0_TOP, draw.C_IBC_BLUE),
+    ("IBC Waste", WASTE_IBC_Y, IBC_Z0_BOT, draw.C_IBC_WASTE),
+    ("IBC Blue #2", IBC_FAR_Y, IBC_Z0_TOP, draw.C_IBC_BLUE),
 ]
 
 TAGS = ["Context", "IBC Tanks", "IBC Frame", "Plumbing & Panel",
@@ -198,6 +199,7 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
     elif cols == "far-top":
         totes = totes[3:4]    # Blue #2, stacked on IBC-4
     for nm, yd, z0, col in totes:
+        parts.append(_mat(nm, yd, z0))
         parts.append(_pallet(nm, yd, z0, draw.mute_hex(draw.C_PALLET, mute), alpha if mute else None))
         parts.append(draw.ruby_box(f"{nm} bottle",
                               IBC_COL_X + IBC_BOTTLE_INSET_X, yd + IBC_BOTTLE_INSET_Y, z0 + pal,
@@ -206,6 +208,19 @@ def ibc_stack(alpha=0.55, mute=0.0, cols="both"):
         parts.append(_outlet(nm, yd, z0))
         parts.append(_cage(nm, yd, z0, alpha))
     return '\n'.join(parts)
+
+
+C_MAT = "#2B2B2B"   # black rubber
+
+
+def _mat(nm, yd, z0):
+    """The friction mat under a tote: 3 pads under each long (X) pallet runner (ends + middle),
+    on the floor (bottom tier) or on the lower tote's cage top (top tier)."""
+    w = IBC_MAT_STRIP_W
+    return "\n".join(draw.ruby_box(f"{nm} friction mat pad {s} {i + 1}", IBC_COL_X + px, y0, z0 - IBC_MAT_T, IBC_MAT_STRIP_L, w,
+                                    IBC_MAT_T, color=C_MAT)
+                      for s, y0 in (("-Yd", yd), ("+Yd", yd + IBC_D - w))
+                      for i, px in enumerate(IBC_MAT_PAD_XS))
 
 
 def _pallet(nm, yd, z0, col, alpha):
@@ -327,8 +342,9 @@ def generate_ruby():
         draw.component("Corridor Plumbing", "Plumbing & Panel", cp.plumbing(sump_on_skid=True)),
         draw.component("Corridor Drains + X-ports", "Plumbing & Panel", cp.drains_ports(sump_on_skid=True)),
         draw.component("TAP-01 + Spray Supply", "Plumbing & Panel", pw.tap01_supply()),
-        # NB: "Ribbon Support Cross-beams" (cp.ribbon_supports() — the 4 welded under-grate
-        #     cross-beams) removed — not of interest in this model.
+        # The 4 welded under-grate ribbon cross-beams carry the DV-02 waste run under the right deck — kept so the
+        # span check sees them here too.
+        draw.component("Ribbon Support Cross-beams", "Plumbing & Panel", cp.ribbon_supports()),
         # Full right-walkway support (inner + 2 outer beam segments + end beams + cantilever
         # arms + wall cleats) — the SAME shared builder the overview/walkway models use, so the
         # corridor/ribbon pipes can be clash-checked against the beams they thread past IN THIS

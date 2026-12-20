@@ -606,9 +606,9 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Subsystem | Cost Range |
 |-----------|-----------|
-| Processing tray | <!-- BEGIN costing:tray-low -->$2,774<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,645<!-- END costing:tray-high --> |
+| Processing tray | <!-- BEGIN costing:tray-low -->$2,776<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,647<!-- END costing:tray-high --> |
 | Spray bar assembly | <!-- BEGIN costing:spray-low -->$642<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$667<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,416<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,312<!-- END costing:tray-spray-total-high -->** |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,418<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,314<!-- END costing:tray-spray-total-high -->** |
 
 ---
 

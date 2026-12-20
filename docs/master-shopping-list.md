@@ -14,7 +14,7 @@ All prices USD.
 | 2. Interior conversion (light-seal, paint, ventilation) | $205 | $255 |
 | 3. Pinhole optics plate | $35 | $70 |
 | 4. Film plane mechanism (4-corner U-channel + acetal skate + 304 cross-slide + U-joint, incl. wall-seat saddles) | $4,189 | $5,066 |
-| 5. Print washing — water system (incl. IBC stacking frame) | $9,485 | $11,032 |
+| 5. Print washing — water system (incl. IBC stacking frame) | $9,487 | $11,034 |
 | 6. Electrical — power, circuits, wiring | $4,271 | $4,562 |
 | 7. Housed revolving-door light lock (plastic-skin custom fabrication) | $4,839 | $5,531 |
 | 7a. Panel swing pivot + fixed door frame (Ø89 post + bearings + cage + wall stays + door frame) | $3,860 | $4,720 |
@@ -25,7 +25,7 @@ All prices USD.
 | 9. Printmaking chemistry — cyanotype, 50 prints (Low = Lean, High = Rich tier) | $1,090 | $2,660 |
 | 10. Printmaking tools & consumables | $436 | $436 |
 | 11. Safety & PPE | $162 | $162 |
-| **TOTAL (base build + 50-print run)** | **~$38,310** | **~$47,464** |
+| **TOTAL (base build + 50-print run)** | **~$38,312** | **~$47,466** |
 <!-- END costing:master-summary -->
 
 *Optional additions: lens plate (+$400–$1,500), self-haul transport (+$30,000–$40,000).*
@@ -56,9 +56,9 @@ Where each part lives in the container — the pinhole wall between the left and
 | left | the door end, up to the left walkway (light trap, hinged panel, swing pivot) | 123 | $12,061–$13,819 |
 | right | the IBC end, up to the right walkway (totes, frame, corridor plumbing) | 93 | $5,604–$6,378 |
 | far-walkway | the film-plane wall, up to the far walkway | 68 | $4,489–$5,366 |
-| center | the processing tray + spray bar, print tools + process consumables | 67 | $4,109–$5,005 |
+| center | the processing tray + spray bar, print tools + process consumables | 67 | $4,110–$5,006 |
 | whole-container | the box itself, interior finishes, lighting, safety kit, common walkway parts | 49 | $6,377–$9,260 |
-| **Total** | | **523** | **$39,046–$46,900** |
+| **Total** | | **523** | **$39,047–$46,901** |
 <!-- END parts:zones -->
 
 <!-- BEGIN parts:master -->
@@ -292,7 +292,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [M12 flat washer, zinc](https://www.mcmaster.com/91166a290/) (91166A290) | 476 ea | McMaster-Carr | film, ibc-frame, walkway | right, far-walkway, whole-container | $52 |
 | [M12 split lock washer, zinc](https://www.mcmaster.com/91202A246/) (91202A246) | 153 ea | McMaster-Carr | film, ibc-frame, swing, walkway | left, right, far-walkway, whole-container | $25 |
 | [M4×0.7 hex nut, 304 SS](https://www.mcmaster.com/91828A231/) (91828A231) | 24 ea | McMaster-Carr | film | far-walkway | $7 |
-| [M6×1.0 flange nut, serrated SS](https://www.mcmaster.com/96194A101/) (96194A101) | 24 ea | McMaster-Carr | tray | center | $5 |
+| [M6×1.0 serrated flange nut, 18-8 SS](https://www.mcmaster.com/97400A101/) (97400A101) | 24 ea | McMaster-Carr | tray | center | $6 |
 | [M6×1.0 nylon-insert locknut, 18-8 SS, 10mm × 6mm](https://www.mcmaster.com/93625A250/) (93625A250) | 36 ea | McMaster-Carr | electrical, film, spray | pinhole-wall, far-walkway, center | $11 |
 | [M12 hex nut, plain](https://www.mcmaster.com/90591A181/) (90591A181) | 117 ea | McMaster-Carr | film, ibc-frame, walkway | right, far-walkway, whole-container | $41 |
 | M5×0.8 × 16 hex head, 18-8 SS (100-pack) — cheek → wing | 1 pack-100 | McMaster-Carr | spray | center | $15 |
@@ -434,7 +434,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | [Grating clips](https://www.usplastic.com/catalog/item.aspx?sku=49307) (49307) | 36 ea | US Plastic Corp | walkway | whole-container | $406 |
 | [M12×30 hex bolt, Gr.8.8 zinc (leg foot → sub-plate tapped hole)](https://www.mcmaster.com/91280A716/) (91280A716) | 20 ea | McMaster-Carr | walkway | left | $30 |
 | [Wall-bolt crush sleeve stock — 1in OD × 0.188in wall DOM steel tube](https://www.mcmaster.com/7767T236/) (7767T236) | 9 ft | McMaster-Carr | walkway | whole-container | $116 |
-| **fasteners-hardware subtotal** | | | | | **$4,357–$4,587** |
+| **fasteners-hardware subtotal** | | | | | **$4,359–$4,588** |
 
 ### optics
 
@@ -695,7 +695,7 @@ Where each part lives in the container — the pinhole wall between the left and
 | Supplier | Line items | Types | Est. cost |
 |----------|-----------|-------|-----------|
 | Local fab | 88 | adhesives-finishes, aluminum, ducting-ventilation, electrical-distribution, electrical-power, fabrication-labor, fasteners-hardware, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $6,149–$9,109 |
-| McMaster-Carr | 242 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $8,074–$8,239 |
+| McMaster-Carr | 242 | adhesives-finishes, aluminum, bearings-motion, ducting-ventilation, electrical-distribution, fasteners-hardware, plastics-sheet, plumbing-fittings, seals-gaskets, steel-structural, timber-ply, tools-safety | $8,076–$8,241 |
 | Steel service center | 44 | aluminum, ducting-ventilation, plumbing-fittings, steel-structural | $6,544–$7,674 |
 | containermgt.com | 1 | container | $2,000–$3,500 |
 | US Plastic Corp | 17 | fasteners-hardware, plastics-sheet, plumbing-fittings | $2,743 |

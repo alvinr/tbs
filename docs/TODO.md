@@ -50,10 +50,9 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Confirm pack + price for sp-pivot-floor-bolts (91280A722) and source sp-pivot-weld-nut (DIN 929 M12); file the 93625A400 (18-8 M12 nyloc) drawing to confirm the 12mm DIN 985 height.
 
 **Open — sourcing follow-ups**
-- [ ] Tray pickup may draw air: the Boshart foot valve stands upright (Ø32 × 85.6mm, 50.8mm screen from ~Z5), but once the tray drains the water stands only to the gutter floor (~Z7.9) and the 6.4mm well — most of the screen is in air at the end of every drain. Pre-existing (the old well was ~1mm). Decide: a low-profile bottom-draw pickup (strainer plate in the well) vs accepting P-04 losing prime at the end of the drain.
+- [ ] Tray pickup may draw air: the Boshart foot valve stands upright (Ø32 × 85.6mm, 50.8mm screen from ~Z5), but once the tray drains the water stands only to the gutter floor (~Z7.9) and the 6.4mm well — most of the screen is in air at the end of every drain. Pre-existing (the old well was ~1mm). Decide: a low-profile bottom-draw pickup (strainer plate in the well) vs accepting P-04 losing prime at the end of the drain. Current part: tray-foot-valve, US Plastic Corp 20155 (Boshart 17FVSS-050), $23.77 — owner looking for an alternative (2026-12-20).
 - [ ] Gutter wheel bridge: the 3D sets its top on tray_floor_z (leg 7.1–7.5mm), Sheet 11 Detail B draws 7.0mm clear (= the offset) — sub-mm; align the 3D to tray_sheet_z at the next tray re-send.
-- [ ] Tray pan: quote 3 × 304 16 ga 2B 72 × 120in sheets (est. $350–490 each) and the fab (brake offset + rims with dog-ear corners, pressed 6.4mm well, 24 seam holes, 2 gutter bridges; est. $500–900). Confirm a 72in-wide 16 ga 304 sheet is stocked.
-- [ ] Tray seam nut `nut-m6-flange` (96194A101) — its datasheet is 'Medium-Strength Steel', not stainless, in the wet zone under the pan: re-source an 18-8/316 M6 serrated flange nut.
+- [ ] Tray pan sheet — OUTSTANDING (Metal Supermarkets site down, 2026-12-20): quote 3 × 304 16 ga 2B 72 × 120in sheets (est. $350–490 each; confirm a 72in-wide 16 ga 304 sheet is stocked) and the fab (pressed 6.4mm well, 24 seam holes, 7mm brake offset + rims with dog-ear corners, 2 gutter bridges; est. $500–900).
 - [ ] Spray beam arch: bench-accept at receipt — on its two carriage stations, dry, manifold fitted, mid-span rise 1.5 ±1mm to a string line (check_spray_sweep.py margins assume the +1 limit).
 
 **Active thread — manufacturing-ready blueprint pass** (order confirmed 2026-12-16)

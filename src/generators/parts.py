@@ -674,9 +674,9 @@ PARTS: list[Part] = [
     Part("bolt-m6-tray", "M6×1.0 × 16 hex bolt, 316 SS — tray seam lap joints", "fasteners-hardware",
          "tray", PROC_TRAY_SEAM_BOLT_N, "ea", 15.86 / PROC_TRAY_SEAM_BOLT_N, 15.86 / PROC_TRAY_SEAM_BOLT_N, "McMaster-Carr", part_no="93635A210", url="https://www.mcmaster.com/93635A210/", spec="Tray seam LAP-joint bolts, 12 per seam × 2 seams, head up (316 SS, wet zone) + M6 serrated flange nuts underneath. Through both overlapped 1.5mm panels + silicone bed. Grip ≈ 4mm → M6×16. Pitch M6×1.0 coarse. $15.86/pack of 25. Whole pack costed: 1× 25-pack = $15.86 (2026-12-11 pack audit).",
          datasheet="eng-specs/93635A210_316 Stainless Steel Hex Head Screw.PDF"),
-    Part("nut-m6-flange", "M6×1.0 flange nut, serrated SS", "fasteners-hardware",
-         "tray", PROC_TRAY_SEAM_BOLT_N, "ea", 4.71 / PROC_TRAY_SEAM_BOLT_N, 4.71 / PROC_TRAY_SEAM_BOLT_N, "McMaster-Carr", part_no="96194A101", url="https://www.mcmaster.com/96194A101/", spec="Serrated flange nut — tray panel bolts. Pitch M6×1.0 coarse — confirmed vs 96194A101 PDF 2026-07-29 (matches the mating bolt). $4.71/pack of 100. Whole pack costed: 1× 100-pack = $4.71 (2026-12-11 pack audit).",
-         datasheet="eng-specs/96194A101_Medium-Strength Steel Serrated Flange Nut.PDF"),
+    Part("nut-m6-flange", "M6×1.0 serrated flange nut, 18-8 SS", "fasteners-hardware",
+         "tray", PROC_TRAY_SEAM_BOLT_N, "ea", 6.09 / PROC_TRAY_SEAM_BOLT_N, 6.09 / PROC_TRAY_SEAM_BOLT_N, "McMaster-Carr", part_no="97400A101", url="https://www.mcmaster.com/97400A101/", spec="Serrated flange nut, 18-8 stainless (wet zone, under the pan) — the tray seam bolts (bolt-m6-tray, M6×1.0). $6.09/pack of 50 (checked 2026-12-20); whole pack costed (24 used). Replaces 96194A101 (medium-strength steel, not stainless) 2026-12-20.",
+         datasheet="eng-specs/97400A101_18-8 Stainless Steel Serrated Flange Nuts.pdf"),
     # tray-liner RETIRED 2026-07-27 — the per-session containment liner is cut from the same
     # 6-mil black poly roll as ldpe-sheeting (Film-Gard 8 ft × 100 ft, ~10 liners/roll); a
     # separate $8 line double-counted the material. See ldpe-sheeting.

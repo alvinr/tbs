@@ -523,7 +523,7 @@ def sheet1():
             color="#CC0000", lw=1.2, ls=(0, (4, 3)), zorder=5)
     ax.add_patch(Circle((PIVOT_X, PIVOT_YD), 48, fc="#CC0000", ec=C_OUT,
                         lw=1.0, zorder=6))
-    ax.text(PIVOT_X + 90, PIVOT_YD, fmt_stock(PIVOT_POST_OD) + " PIVOT", ha="left", va="center",
+    ax.text(PIVOT_X + 90, PIVOT_YD, fmt_in(PIVOT_POST_OD) + " PIVOT", ha="left", va="center",
             fontsize=5.5, color="#CC0000", **FONT, bbox=bbox, zorder=8)
     _mid = sweep_arc[int(len(sweep_arc) * 0.55)]
     ax.text(_mid[0] + 750, _mid[1] + 350,

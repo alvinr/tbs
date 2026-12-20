@@ -294,8 +294,7 @@ SKATE_AXLE_CLIP_T   = 1.0   # DIN 471 Ø10 external circlip (mm)
 SKATE_AXLE_END      = 1.4   # shaft left beyond the circlip groove (mm) — sized so the turned axles cut to whole mm (44 / 40)
 SKATE_ROLLER_SP = 40     # load-roller pitch along the rail (Yd) on the carriage plate (mm)
 # Skate carriage plate — 6mm 6061-T6; the MOVING part the 4-wheel skate + Z-slide + rail brake mount to
-# (Sheet 3 View A). H needs ≥171 so the top keeper-axle row clears its ≥2×Ø10 edge distance; rounded UP
-# to 185 per the 5mm cut rule (sheared from a 12×20 sheet — the extra 4mm keeps the edge-distance margin).
+# (Sheet F3 View B). H needs ≥171 so the top keeper-axle row clears its ≥2×Ø10 edge distance (CARRIAGE_PLATE_H).
 CARRIAGE_PLATE_W  = 80   # plate width along Yd (mm)
 CARRIAGE_PLATE_H  = 173  # plate height along Z (mm) — min 171 (keeper-axle edge); 173 so its bottom (Z142) clears the left walkway grating (top Z140) over the whole focus travel, the lowest J1 M8 keeping a 12mm (1.5d) edge (2026-12-14; was 185)
 CARRIAGE_PLATE_T  = 6    # plate thickness (mm) — 6061-T6
@@ -356,7 +355,7 @@ FP_TR_BRAKE_LEDGE_OVER = 14    # ledge end past the stud axis (mm)
 FP_RAIL_BRAKE_PAD_X   = 8      # spindle / stud axis inboard of the rail center (mm) — over the top flange
 FP_RAIL_BRAKE_SPINDLE_DY = 11  # spindle / stud Yd past the skate center, toward the far wall (mm)
 FP_BRAKE_SEAT_DROP    = 3      # seat leg bottom below the top-flange top (mm)
-FP_BRAKE_SEAT_T       = 3.175  # BL/BR toggle seat: 304 angle 1½ × ¾ × ⅛in (mm)
+FP_BRAKE_SEAT_T       = 3.175  # BL/BR toggle seat: 304 angle 1½ × 1½ × ⅛in, one leg trimmed (mm)
 FP_BRAKE_SEAT_SCREW_UP = 5     # seat-leg M4 flat-heads above the leg bottom (mm) — 2 per seat, match-drilled + tapped M4 into the plate
 FP_BRAKE_SEAT_SCREW_END = 6    # seat-leg M4 flat-heads in from each seat end along Yd (mm)
 FP_BRAKE_SEAT_SCREW_L = 8      # seat-leg M4 flat-head length (92125A188): 4.8mm thread in the 6mm carriage plate, tip 1.2mm short of its inboard face (mm)
@@ -1338,6 +1337,7 @@ SHELF_YD_NEAR  = 0       # back edge — hinged on the pinhole wall (Yd0)
 SHELF_DEPTH    = 225     # shelf depth in Yd (deployed projection) — reduced 300→225 for more walk-around clearance at the chem shelf (275mm past the shelf back to the widened deck edge)
 SHELF_YD_FAR   = SHELF_YD_NEAR + SHELF_DEPTH   # front edge when deployed (= 225; derived so it can't drift from SHELF_DEPTH)
 SHELF_H        = 1075    # deployed work-surface (board top) height AFF (mm) — 935mm above the Z140 walkway deck; ~36.8in, just over the 36in US counter standard
+SHELF_STAY_RISE = 230    # chain wall-anchor height above the hinge line (mm) — chemistry-prep-shelves §3.2
 SHELF_T        = 18      # shelf board thickness (mm) — 18mm ply, ply-primary (steel frame removed 2026-09-07, chem-shelf-blueprint-spec.md)
 SHELF_STAY_N   = 2       # support stays (wall-above to front corners; carry the load)
 SHELF_STOW_TOP_Z = SHELF_H + SHELF_DEPTH  # 1300 — folded-up (transport) top; the tap top aligns here
@@ -3103,12 +3103,9 @@ DUCT_HEIGHT = 200    # baffle duct opening height (mm)
 # Shadow margins — distance from fan assembly to nearest cone edge (at worst depth)
 # Fan A: duct extends inward from X=C_LEN wall
 FAN_A_MARGIN = C_LEN - ZONE_R_START - FAN_DIAM // 2 - DUCT_DEPTH   # = 869mm ✓
-# Fan B: mounted on panel — intake grille on panel inner face, no duct on interior side.
-# Shadow margin is panel inner face to ZONE_L_END = 40mm (corner zone thickness).
-# Fan at Yd=365mm (rev9/B2 swap, near pinhole wall): still at X=0, behind the
-# X=260–4649 active image-plane zone, so no cone intrusion (and still in a 40mm
-# corner zone — now the NEAR corner instead of the far one).
-FAN_B_MARGIN = PANEL_CORNER_T   # the corner-zone panel thickness
+# Fan B: on the door-end panel at Yd FAN_B_YD; its baffle duct + fan body reach DUCT_DEPTH + FAN_BODY_D inboard of X0.
+# Shadow margin = the image cone's left edge at that Yd, less that reach.
+FAN_B_MARGIN = round(cone_left(FAN_B_YD) - DUCT_DEPTH - FAN_BODY_D)   # ≈1,705mm
 
 # ── Output directories ────────────────────────────────────────────────────────
 DIAGRAMS_DIR = os.environ.get("TBS_DIAGRAMS_DIR") or os.path.join(PROJECT_ROOT, "docs", "assets")  # co-located with the docs that cite them (assets/<name>) so GitHub renders them in-repo; env override: lint regenerates to a temp dir to byte-diff the cascade

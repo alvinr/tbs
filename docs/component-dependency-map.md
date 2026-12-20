@@ -166,7 +166,7 @@ B2 punch-out bay.*
 | Baffle duct depth | <!-- BEGIN cdm:DUCT_DEPTH -->300<!-- END cdm:DUCT_DEPTH -->mm | `DUCT_DEPTH` |
 | Baffle duct height | <!-- BEGIN cdm:DUCT_HEIGHT -->200<!-- END cdm:DUCT_HEIGHT -->mm | `DUCT_HEIGHT` |
 | Fan A shadow margin (from cone) | <!-- BEGIN cdm:FAN_A_MARGIN -->869<!-- END cdm:FAN_A_MARGIN -->mm | `FAN_A_MARGIN` |
-| Fan B shadow margin (from cone) | <!-- BEGIN cdm:FAN_B_MARGIN -->40<!-- END cdm:FAN_B_MARGIN -->mm | `FAN_B_MARGIN` |
+| Fan B shadow margin (from cone) | <!-- BEGIN cdm:FAN_B_MARGIN -->1,709<!-- END cdm:FAN_B_MARGIN -->mm | `FAN_B_MARGIN` |
 
 *Components: Fan A — 150mm compact axial panel fan, sealed end wall, exhaust, Circuit A,
 in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm plumbing corridor directly **above the X1 fill port** — the only
@@ -220,7 +220,7 @@ AC isolation/GFCI/equipotential-bonding: [Electrical §7.6](electrical-report.md
 
 *Components: 3× 200W monocrystalline solar panels (roof-mounted), Victron SmartSolar MPPT 100/50,
 1× 100Ah LiFePO4 battery (<!-- BEGIN fact:battery_usable_wh -->1,200<!-- END fact:battery_usable_wh -->Wh standard; 2nd pack ghosted = plug-in → 200Ah / 2,400Wh),
-Victron Blue Smart IP65 shore charger, NEMA 5-15R weatherproof inlet, Blue Sea 5026 12-circuit
+Victron Blue Smart IP65 shore charger, NEMA 5-15P weatherproof inlet, Blue Sea 5026 12-circuit
 fuse block, IP65 enclosure (300×200×130mm). Battery protection chain: 200A MRBF terminal fuse →
 ML-RBS remote contactor → m-Series main disconnect; external emergency E-stop on the power-panel
 face trips the contactor (kills all DC from outside). 4 AWG ground wire + 8ft copper stake.*

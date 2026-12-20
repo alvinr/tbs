@@ -43,7 +43,7 @@ C_STEEL = '#B0B0B0'
 C_GASKT = '#5A3020'   # neoprene washer
 C_DISC  = '#707070'   # SS-302 disc
 C_PIN   = '#101010'   # pinhole aperture
-C_CUT_BLUE = '#2060A0' # section cutting-plane / centre line
+C_CUT_BLUE = '#2060A0' # section cutting-plane / center line
 
 
 def dia_stack(ax, cx, edge_y, dias_labels, dirn, step=48, fs=5, off=5):
@@ -143,7 +143,7 @@ def draw_sheet2():
     draw_cl(axp, cx, cy, r * 1.08)
     dia_stack(axp, cx, cy - r, [
         (s(PDH_APERTURE),    f'{fmt_dia(PDH_APERTURE)} LIGHT APERTURE (THRU)'),
-        (s(PDH_DISC_SEAT_D), f'{fmt_dia(PDH_DISC_SEAT_D)} × {PDH_DISC_SEAT_DEP} DISC SEAT (CAMERA FACE)'),
+        (s(PDH_DISC_SEAT_D), f'{fmt_dia(PDH_DISC_SEAT_D)} × {fmt_mm(PDH_DISC_SEAT_DEP)} DEEP DISC SEAT (CAMERA FACE)'),
         (s(PDH_TS_PCD),      f'{fmt_dia(PDH_TS_PCD)} B.C. · {PDH_TS_N}× M{PDH_TS_D} TAP (THUMB SCREWS)'),
         (s(SEAL_D),          f'{fmt_dia(SEAL_D)} SEAL GROOVE CL · {fmt_mm(PDH_SEAL_GROOVE_W)} WIDE × {fmt_mm(PDH_SEAL_GROOVE_DEP)} DEEP (ADAPTER FACE) · {fmt_mm(PDH_SEAL_CS)} O-RING'),
     ], dirn=-1, step=s(20), fs=4.4)
@@ -189,7 +189,7 @@ def draw_sheet2():
              ha='center', fontsize=5, style='italic', color='#333')
 
     _tol_block(fig, [0.03, 0.125, 0.94, 0.15], [
-        f"Bores: {fmt_dia(PDH_DISC_SEAT_D)} disc seat H7 (+0.035/0) · {fmt_dia(PDH_APERTURE)} aperture +0.2/0 · {fmt_dia(PDH_RING_ID)} ring bore ±0.1",
+        f"Bores: {fmt_dia(PDH_DISC_SEAT_D)} disc seat H7 (+0.035/0) × {fmt_mm(PDH_DISC_SEAT_DEP)} deep +0.1/0 · {fmt_dia(PDH_APERTURE)} aperture +0.2/0 · {fmt_dia(PDH_RING_ID)} ring bore ±0.1",
         f"PCDs: {fmt_dia(BOLT_BC)} mount ±0.15 · {fmt_dia(PDH_TS_PCD)} thumb-screw tap ±0.2 positional · tapped holes ⊥ to face 0.1",
         "Surfaces: mating/seal faces Ra 1.6 · bores Ra 3.2 · others Ra 6.3 · break sharp edges 0.3×45°",
         f"Datum A = plate camera face · B = {fmt_dia(PDH_DISC_SEAT_D)} seat axis · finish: black hard-anodize after machining",
@@ -284,7 +284,7 @@ def draw_sheet3():
     axsec.annotate('', xy=(xw0 - 14, ry), xytext=(xw0 - 84, ry), arrowprops=dict(arrowstyle='-|>', color='#C08000', lw=1.7))
     axsec.text(xw0 - 86, ry + 24, 'LIGHT\n(scene)', fontsize=5, color='#8a5a00', ha='left')
     leader(axsec, xw0 + wt / 2, ry + sy(PDH_WALL_APT / 2) + 8, xw0 - 30, ry + rad + 8, f'CORRUGATED WALL\n{fmt_dia(PDH_WALL_APT)} CUT', fs=4.8, color=C_DIM, arrow_style='->', ha='right')
-    leader(axsec, xa0 + at / 2, ry + sy(PDH_ADAPT_OD / 2) - 8, xa0 + 46, ry + rad + 22, f'WALL-FRAME ADAPTER (welded)\n{fmt_dia(PDH_ADAPT_APT)} apt · 4× M6 TAP @ {fmt_dia(BOLT_BC)}', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
+    leader(axsec, xa0 + at / 2, ry + sy(PDH_ADAPT_OD / 2) - 8, xa0 + 46, ry + rad + 22, f'WALL-FRAME ADAPTER (welded)\n{fmt_dia(PDH_ADAPT_APT)} apt · {BOLT_N}× M6 TAP @ {fmt_dia(BOLT_BC)}', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
     leader(axsec, xp0 + pt, ry - sy(BOLT_BC / 2), xp0 + pt + 120, ry - rad - 6, f'{BOLT_N}× M6×{PDH_MOUNT_BOLT_L} SHCS + WASHER\n(plate → adapter)', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
     leader(axsec, xp0 + pt + sx(PDH_RING_T), ry + sy(PDH_RING_ID / 2), xp0 + pt + 140, ry + rad - 80, 'RETAINING RING + CARRIER\n(pinhole / lens · swapped from inside)', fs=4.8, color=C_DIM, arrow_style='->', ha='left')
     leader(axsec, xp0 + pt + sx(PDH_RING_T) + sx(4), ry - sy(PDH_TS_PCD / 2), xp0 + pt + 150, ry - rad + 34, f'{PDH_TS_N}× M{PDH_TS_D} THUMB SCREW\n(ring → plate tap @ {fmt_dia(PDH_TS_PCD)})', fs=4.8, color=C_DIM, arrow_style='->', ha='left')

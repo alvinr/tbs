@@ -28,6 +28,7 @@ from tbs_constants import (
 )
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_rect, leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, wood_screw_shank
 from tbs_title_block import title_block
+from tbs_constants import C_WID, FAN_B_H, FAN_B_YD, FAN_A_MARGIN, SWING_LOCK_DEG, cone_left
 from tbs_constants import C_WOOD, FAN_A_H, DIAGRAM_DPI, RAIL_X_L, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, FAN_DRAW_W, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
 
 # ── Local palette (not in tbs_constants — specific to this diagram) ──────────
@@ -152,7 +153,7 @@ def draw_sheet1():
 
     # Interior label
     ax.text(CX + CW/2, CY + CH/2,
-            "CONTAINER INTERIOR\n5898mm long × 2352mm wide",
+            f"CONTAINER INTERIOR\n{fmt_mm(C_LEN)} long × {fmt_mm(C_WID)} wide",
             ha="center", va="center", fontsize=9.0, color=C_DIM,
             style="italic", zorder=3)
 
@@ -162,7 +163,7 @@ def draw_sheet1():
     PF_T  = 4      # fan body thickness, sheet mm (51mm real, schematic)
     R_PF  = 9.5    # fan impeller radius (Ø144.5 venturi real, schematic)
     BD_W  = 20     # baffle duct schematic depth
-    FA_Y  = CY + CH - WT - CH * 0.18    # high position (sealed-end corridor, below X1)
+    FA_Y  = CY + CH - WT - CH * 0.18    # high position (sealed-end corridor, above X1)
 
     # Baffle duct box — between interior face of left wall and panel fan
     bd_a_x0 = CX + WT                      # right edge of left wall = duct left face
@@ -204,7 +205,7 @@ def draw_sheet1():
                 xytext=(pf_a_x0 + PF_T + 16.25, FA_Y),
                 arrowprops=dict(arrowstyle="-|>", color="#D32F2F", lw=1.2, alpha=0.6), zorder=6)
 
-    _leader(ax, FA_X, FA_Y - R_PF, FA_X + 35, FA_Y - 55, f"Cct A  |  Orion OD172SAP-12HB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · 5A / 16AWG / {FAN_DRAW_W:g}W / 230 CFM", fs=7.5)
+    _leader(ax, FA_X, FA_Y - R_PF, FA_X + 35, FA_Y - 55, f"Cct A  |  Orion OD172SAP-12HB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · 5A / 12 AWG / {FAN_DRAW_W:g}W / 230 CFM", fs=7.5)
     _leader(ax, FA_X, FA_Y - R_PF, FA_X + 30, FA_Y - 25, f"HIGH POSITION\n{fmt_mm(FAN_A_H)} AFF", fs=7.5)
 
     # ── INTAKE FAN B (right end wall — cargo door panel, identical compact axial panel fan, low position)
@@ -251,8 +252,8 @@ def draw_sheet1():
                 xytext=(pf_x0 - 1.25, FB_Y),
                 arrowprops=dict(arrowstyle="-|>", color=C_CL, lw=1.2, alpha=0.6), zorder=6)
 
-    _leader(ax, FB_X, FB_Y + R_PF, FB_X - 50, FB_Y + 55, f"Cct B  |  Orion OD172SAP-12HB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · 5A / 16AWG / {FAN_DRAW_W:g}W / 230 CFM\n275mm cone margin", fs=7.5)
-    _leader(ax, FB_X, FB_Y + R_PF, FB_X - 30, FB_Y + 25, "LOW POSITION\n~600mm AFF", fs=7.5)
+    _leader(ax, FB_X, FB_Y + R_PF, FB_X - 50, FB_Y + 55, f"Cct B  |  Orion OD172SAP-12HB axial fan\n{FAN_FRAME_W}×{FAN_FRAME_H}×{fmt_mm(FAN_BODY_D)} · 5A / 12 AWG (16 AWG swing flex) / {FAN_DRAW_W:g}W / 230 CFM\n{fmt_mm(round(cone_left(FAN_B_YD) - DUCT_DEPTH - FAN_BODY_D))} clear of the cone at Yd {fmt_mm(FAN_B_YD)}", fs=7.5)
+    _leader(ax, FB_X, FB_Y + R_PF, FB_X - 30, FB_Y + 25, f"LOW POSITION\n{fmt_mm(FAN_B_H)} AFF", fs=7.5)
 
     # ── EVAP COOLER (ground-placed outside, pinhole wall at X=EVAP_DUCT_X=1000mm) ──
     # Left wall = far end (X=5893), right wall = door end (X=0).
@@ -287,7 +288,7 @@ def draw_sheet1():
     # Airflow arrow: duct → into the container at the high penetration.
     ax.annotate("", xy=(EC_WALL_X - 15, ec_z), xytext=(EC_WALL_X, ec_z),
                 arrowprops=dict(arrowstyle="-|>", color=C_CL, lw=2.0), zorder=7)
-    _leader(ax, EC_WALL_X, ec_z, EC_WALL_X - 50, ec_z + 22.5, f"Light-safe baffled intake\n(Ø200mm, HIGH — Z={fmt_mm(EVAP_DUCT_Z)})")
+    _leader(ax, EC_WALL_X, ec_z, EC_WALL_X - 50, ec_z + 22.5, f"Light-safe baffled intake\n({fmt_dia(EVAP_DUCT_D)}, HIGH — Z={fmt_mm(EVAP_DUCT_Z)})")
 
     # ── Cross-ventilation airflow path ────────────────────────────────────────
     # Curved arrow from intake Fan B (right wall, low) diagonally to exhaust Fan A (left wall, high)
@@ -307,7 +308,7 @@ def draw_sheet1():
     ax.plot([CX + WT, CX + CW - WT], [TK_Y, TK_Y],
             color=C_PIPE, lw=4.0, solid_capstyle="round", zorder=4)
     ax.text((CX + WT + CX + CW - WT)/2, TK_Y + 5.5,
-            "40 × 25mm PVC cable trunking  (Circuits A, B, D, E)",
+            "40 × 25mm PVC cable trunking  (Circuits A, B, C1, D, F + E-AC)",
             ha="center", va="bottom", fontsize=7.5, color=C_PIPE, fontweight="bold")
     # Drop conduits
     for dx, dy in [(FA_X, FA_Y + R_PF), (FB_X, FB_Y + R_PF),
@@ -344,7 +345,7 @@ def draw_sheet1():
         zorder=11))
     ax.text(NOTE_CX, NOTE_CY,
             "SWING-OUT (rev10): CARGO PANEL + DRUM REVOLVE\n"
-            "~56° ABOUT THE PIVOT POST FOR TRANSPORT\n"
+            f"~{SWING_LOCK_DEG}° ABOUT THE PIVOT POST FOR TRANSPORT\n"
             f"LEFT film rail (TL+BL) lifts out to clear the X={RAIL_X_L} plane",
             ha="center", va="center", fontsize=6.5, color="#7A3A00",
             fontweight="bold", zorder=12)
@@ -372,7 +373,7 @@ def draw_sheet1():
         zorder=11))
     ax.text(TN_CX, TN_CY,
             "TRANSPORT (rev10): strike the LEFT film rails + lift out\n"
-            "the left walkway → cargo panel + drum SWING ~56° about\n"
+            f"the left walkway → cargo panel + drum SWING ~{SWING_LOCK_DEG}° about\n"
             f"the pivot post, clearing the door (closed-door inner face +{fmt_mm(SWUNG_DOOR_CLEARANCE_MM)})",
             ha="center", va="center", fontsize=6.2, color="#0D47A1",
             fontweight="bold", zorder=12)
@@ -517,7 +518,7 @@ def draw_sheet2():
         ax.add_patch(mpatches.Rectangle((GX + BT, sz - 5.6), 5.6, 11.2, fc="#404040", ec=C_OUT, lw=0.4, zorder=7))
     _leader(ax, GX - LOUVRE_T - LOUVRE_HOOD / 2, FCZ + 90, GX - 150, FCZ + 50, "McMaster 5708N17 louvre (NEMA 3R, mesh filter)\non the box face")
     _leader(ax, GX + LOUVRE_STUD_L / 2, FCZ - LOUVRE_STUD_PX / 2, GX - 150, FCZ - 200, f"6× 1/4in louvre studs → Ø7 holes in the face,\nnuts inside the box (stud ends {fmt_mm(BD - LOUVRE_STUD_L)} short of the wall)")
-    _leader(ax, WALL_X - BT / 2, FCZ + HO - 8, WALL_X - 150, FCZ + 190, f"Louvre box frame: 3mm 5052 Al hat section,\n{fmt_mm(BD)} deep — back flange {fmt_mm(FAN_A_EXT_FRAME)} sq.\non the crests, 4× #14 TEK, sealed over the\nvalleys (blueprint: Sheet 4)")
+    _leader(ax, WALL_X - BT / 2, FCZ + HO - 8, WALL_X - 150, FCZ + 190, f"Louvre box frame: {fmt_mm(FAN_A_BOX_T)} 5052 Al hat section,\n{fmt_mm(BD)} deep — back flange {fmt_mm(FAN_A_EXT_FRAME)} sq.\non the crests, 4× #14 TEK, sealed over the\nvalleys (blueprint: Sheet 4)")
 
     # ── Baffle duct housing — the top & bottom walls TURN OUT 90° at the fan end to form the duct flange ──
     draw_rect(ax, DX, DZ, DD, DH, fc="#F5F5F5", lw=2.0, zorder=3)
@@ -572,7 +573,7 @@ def draw_sheet2():
         draw_bolt(ax, FB - (FL_T - FAN_FLANGE_T) / 2, sz, FL_T + FAN_FLANGE_T, d=4, vertical=False, head=1, end="tapped", zb=9)
         draw_rect(ax, FB, sz - 5, FAN_FLANGE_T, 10, fc="#9AA4B0", lw=0.6, zorder=8)                                   # fan flange ear
     _leader(ax, FX + FL_T / 2, DZ + DH + FL_OH / 2, FX + 30, wz1 + 20, "Duct walls TURN OUT 90° into the duct flange; the 5mm fan\nADAPTER plate butts it — 4× M5 + nut through both · same both fans")
-    _leader(ax, FB + FAN_FLANGE_T, FCZ - FAN_HOLE_SP / 2, FB + 300, DZ - 25, f"Fan → adapter plate: 4× M4 through the fan's 3mm front-flange\nØ4.3 holes ({FAN_HOLE_SP}×{fmt_mm(FAN_HOLE_SP_V)}) into M4 taps in the plate")
+    _leader(ax, FB + FAN_FLANGE_T, FCZ - FAN_HOLE_SP / 2, FB + 300, DZ - 25, f"Fan → adapter plate: 4× M4 through the fan's {fmt_mm(FAN_FLANGE_T)} front-flange\nØ4.3 holes ({FAN_HOLE_SP}×{fmt_mm(FAN_HOLE_SP_V)}) into M4 taps in the plate")
 
     # ── Panel fan body ────────────────────────────────────────────────────────
     draw_rect(ax, FB, FCZ - FAN_FRAME_W / 2, PF_BD, FAN_FRAME_W,
@@ -600,7 +601,7 @@ def draw_sheet2():
     ax.plot([wr_x, wr_x + 80], [wr_z, wr_z],
             color=C_PIPE, lw=2.5, solid_capstyle="round", zorder=5)
     ax.text(wr_x + 85, wr_z,
-            "16 AWG wiring → Cct A/B\n→ electrical panel\n(all inside container)",
+            "12 AWG wiring → Cct A/B\n→ electrical panel\n(all inside container)",
             ha="left", va="center", fontsize=7.5, color=C_PIPE, zorder=10)
 
     ax.text(FB + PF_BD + 25, FCZ + FAN_FRAME_W / 2 + 10,
@@ -668,7 +669,7 @@ def draw_sheet2():
         "Fan A (exhaust, far end wall) fixes to the steel wall with an L-bracket wrapping the hole edge + Tek self-drilling screws.",
         "2. Fan B (intake, cargo-door panel) uses the SAME fan body + baffle duct but a DIFFERENT fixing — see SHEET 3.",
         f"3. Total depth from wall (each):  {fmt_mm(DUCT_DEPTH)} baffle duct + {fmt_mm(PF_BD)} fan = {fmt_mm(DUCT_DEPTH + PF_BD)}",
-        "Shadow margins:  Fan A → +894mm clear of cone right edge  ·  Fan B → +275mm clear of cone left edge  ✓",
+        f"Shadow margins:  Fan A → +{fmt_mm(FAN_A_MARGIN)} clear of the image-plane right edge  ·  Fan B → +{fmt_mm(round(cone_left(FAN_B_YD) - DUCT_DEPTH - PF_BD))} clear of the cone left edge at its Yd  ✓",
     ], x=300, y_top=80, spacing=15,
        fs=7.5, title_fs=8.5, title_color=C_CL, width=500, wrap=60,
        border_color=C_CL, border_lw=1.0)
@@ -846,7 +847,7 @@ def draw_sheet3():
         f"2. Fan B is on the SWINGING cargo-door panel — its duct flange bolts to the panel's {fmt_mm(PLY_T)} exterior PLYWOOD",
         "band with 2× M8 from the interior into captive TEE-NUTS in the ply, top + bottom of the flange.",
         "3. Both fans sit INSIDE at the duct's interior mouth; only the 5708N17 louvre is on the exterior.",
-        "4. Fan B's louvre rides on a 3mm adapter plate (nuts in pockets) — 4 screws, duct untouched.",
+        f"4. Fan B's louvre rides on a {fmt_mm(FAN_B_ADAPT_T)} adapter plate (nuts in pockets) — 4 screws, duct untouched.",
     ], x=250, y_top=40, spacing=15, fs=7.5, title_fs=8.5, title_color=C_CL, width=500, wrap=40,
        border_color=C_CL, border_lw=1.0)
 
@@ -917,7 +918,7 @@ def draw_sheet4():
     draw_dim_h(ax, SX - BD, SX, -FL / 2 - 22, f"{fmt_mm(BD)}", fs=8, color=C, above=False)
     leader(ax, SX - BT / 2, FL / 2 - 10, SX + 60, FL / 2 - 60, f"{fmt_mm(BT)} 5052-H32 Al, folded\n+ corners welded or riveted", fs=7.5, color=C, arrow_style="->", ha="left")
     draw_notes(ax, [
-        f"Material: 3mm 5052-H32 aluminum sheet, hat section — {fmt_mm(FL)} sq. back flange, {fmt_mm(BD)} walls, {fmt_mm(FC)} sq. face. Deburr all edges.",
+        f"Material: {fmt_mm(FAN_A_BOX_T)} 5052-H32 aluminum sheet, hat section — {fmt_mm(FL)} sq. back flange, {fmt_mm(BD)} walls, {fmt_mm(FC)} sq. face. Deburr all edges.",
         f"Face: {fmt_num(CW)} × {fmt_mm(CH)} opening for the McMaster 5708N17 louvre (its mesh filter sits in the box behind it); 6× Ø7 for the louvre's 1/4in studs, nuts inside.",
         f"The studs ({fmt_mm(LOUVRE_STUD_L)}) end {fmt_mm(BD - LOUVRE_STUD_L)} short of the wall; the filter ({fmt_mm(LOUVRE_FILTER_D)} deep) clears it by {fmt_mm(BD - LOUVRE_FILTER_D)}.",
         "BOX → WALL: 4× #14 TEK self-drilling screws through the back flange corners into the corrugation crests; silicone bead over the valleys.",
@@ -997,7 +998,7 @@ def draw_sheet5():
         f"  3  Floor  {fmt_num(W - 2 * T)} × {fmt_num(D - 2 * T)}      4  Front  {fmt_num(W - 2 * T)} × {H}      5  Lid (over the back channel only)  {fmt_num(W - 2 * T)} × {BY}",
         f"  6  Baffle  {fmt_num(W - 2 * T)} × {fmt_num(H - GAP)} (hangs from the lid, {fmt_mm(GAP)} above the floor)      7  Ø8in seat ring, {fmt_mm(EVAP_SEAT_L)} + EPDM lip gasket",
         "Mount: back plate screwed to the pinhole wall through the corrugation crests, sealant bead all round — light-tight.",
-        f"Fits the 56° transport swing of the hinged panel (≥30mm at Z1800–2000; check_swing_sweep.py). Air path ≥ ~{BY * W / 32400:.0%} of the Ø8in duct area.",
+        f"Fits the {SWING_LOCK_DEG}° transport swing of the hinged panel (≥30mm at Z1800–2000; check_swing_sweep.py). Air path ≥ ~{BY * W / 32400:.0%} of the Ø8in duct area.",
     ], -250, -250, 24, fs=8.5, color=C)
     title_block(ax, "SHEET 5 OF 5",
                 drawing_title="COOLER-INLET LIGHT-TRAP BAFFLE BOX",

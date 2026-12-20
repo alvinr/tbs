@@ -23,6 +23,7 @@ from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_cl, draw_notes, dr
 from tbs_title_block import title_block
 from tbs_constants import DIAGRAM_DPI, FONT, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_FITTING, PUMP_YD_SPAN
 from tbs_constants import PH_D, BA_STACK_TOP  # noqa: E402
+from tbs_constants import cone_left
 
 # ── Local constants (computed from tbs_constants) ────────────────────────────
 # Pipe colors for Blue circuit (only Blue supply remains on this wall)
@@ -36,7 +37,7 @@ WK_X_L = PROC_TRAY_X_L + WALKWAY_W   # 580mm — near walkway left edge (past le
 WK_X_R = PROC_TRAY_X_R               # 4629mm — near walkway right edge
 
 # Pull-cord switches — ceiling-mounted, left of the electrical panel (cleared)
-PS_X_D, PS_X_G = (x + 20 for x in PULL_SW_X)   # switch D / G cord X (tbs_constants PULL_SW_X)
+PS_X_D, PS_X_F = (x + 20 for x in PULL_SW_X)   # switch D / F cord X (tbs_constants PULL_SW_X)
 PS_Z = C_HGT - 30           # 2358mm — ceiling-mounted switch body Z
 CORD_HANG_Z = PULL_CORD_BOTTOM_Z   # 1180 — cord bottom; clears the deployed chem shelf below
 
@@ -178,7 +179,7 @@ conduit_drops = [
     (BA_X + BA_W / 2,      BA_STACK_TOP),            # battery bank
     (PWR_PANEL_X + PWR_PANEL_W / 2, PWR_PANEL_Z + PWR_PANEL_H),  # ext power panel
     (PS_X_D,               PS_Z + 15),                # pull-cord switch D
-    (PS_X_G,               PS_Z + 15),                # pull-cord switch G
+    (PS_X_F,               PS_Z + 15),                # pull-cord switch F
 ]
 conduit_w = CONDUIT_OD       # conduit width in mm
 for cx_mm, ztop_mm in conduit_drops:
@@ -206,7 +207,7 @@ for gx in range(int(WK_X_L), int(WK_X_R), 80):
 
 # Label
 ax.text(sx((WK_X_L + WK_X_R) * 0.6), sz(WALKWAY_H + 5),
-        "NEAR WALKWAY DECK (Z=100mm)", ha="center", va="bottom",
+        f"NEAR WALKWAY DECK (Z={fmt_mm(WALKWAY_H)})", ha="center", va="bottom",
         fontsize=4.5, color=C_DIM, zorder=10, **FONT)
 
 # ── Walkway brackets (cantilever arms at rib positions) ─────────────────────
@@ -285,7 +286,7 @@ ax.plot(sx(TUBE_X), sz(TUBE_Z_BOT), 's',
 
 # Labels — positioned to be readable at combined elevation scale
 ax.text(sx(PROC_TRAY_X_L + 350), sz(TRAY_RIM_TOP / 2),
-        "PROCESSING TRAY (304 SS, 50mm RIM)", ha="left", va="center",
+        f"PROCESSING TRAY (304 SS, {fmt_mm(PROC_TRAY_RIM)} RIM)", ha="left", va="center",
         fontsize=4.0, color=C_TRAY_EC, zorder=10, **FONT)
 
 ax.text(sx(SUMP_X_L - 40), sz(TRAY_FLOOR_Z / 2 + 20),
@@ -347,7 +348,7 @@ equip_block(EP_X, EP_H_LO, EP_W, EP_H_HI - EP_H_LO,
 
 # ── Battery bank (BAT) ────────────────────────────────────────────────────
 equip_block(BA_X, BA_H_LO, BA_W, BA_STACK_TOP - BA_H_LO,
-            "BATTERY\nBANK\n(2× stacked)", C_BATT, label_fs=4.5, label_color="white")
+            "BATTERY\nBANK\n(+ 2nd slot)", C_BATT, label_fs=4.5, label_color="white")
 
 # ── Pinhole aperture ──────────────────────────────────────────────────────
 ph_r = 15  # drawing radius (exaggerated for visibility)
@@ -549,7 +550,7 @@ leader(ax, sx(TAP_X + SPOUT_DX), sz(TAP_Z),
        "TAP-01", fs=4.5, color=C_DIM, zorder=10)
 
 # ── Pull-cord switches ───────────────────────────────────────────────────
-for psx, plabel in [(PS_X_D, "D"), (PS_X_G, "G")]:
+for psx, plabel in [(PS_X_D, "D"), (PS_X_F, "F")]:
     # Switch body (small rectangle at ceiling)
     sw_w, sw_h = 30, 30
     equip_block(psx - sw_w / 2, PS_Z - sw_h / 2, sw_w, sw_h,
@@ -650,7 +651,7 @@ for ix_mm, ilabel in items:
 # ═══════════════════════════════════════════════════════════════════════════
 notes = [
     "NOTES",
-    f"1. Blue supply pipe: ½\" PVC Sch-40 (OD=21mm) at Z={SUPPLY_Z} (below walkway grating),"
+    f"1. Blue supply pipe: ½\" PVC Sch-40 (OD={fmt_mm(PUMP_PIPE_OD)}) at Z={SUPPLY_Z} (below walkway grating),"
     f" from IBC zone to spray bar. BV-05 selector at Z={BV05_Z}, BV-06 on/off above it at Z={BV06_Z} (waist height), {fmt_mm(PH_X - BV05_X)} toward the EP of the pinhole centerline."
     " Chemistry tap branch (¾\") rises to shelf.",
     f"2. Evap cooler is EXTERNAL — its only presence on this wall is the {fmt_dia(EVAP_DUCT_D)}mm duct penetration at X={EVAP_DUCT_X}, Z={EVAP_DUCT_Z}.",
@@ -661,8 +662,8 @@ notes = [
     "4. Ext. power panel (dashed) is a penetration box on the EXTERIOR face — no interior conflict.",
     f"5. Chemistry shelf (dashed) is ceiling-hung, projecting Yd0–{fmt_mm(SHELF_DEPTH)} into the near walkway zone.",
     "6. Shelf hanger rods pass through cable trunking zone — requires grommets/slots in trunking lid.",
-    f"7. Battery bank: 2×100Ah LiFePO4 stacked, {fmt_mm(BA_D)} deep. Right edge (X={BA_X + BA_W}) clears the pinhole cone"
-    f" left boundary (X=2319 at Yd=0) by {2319 - (BA_X + BA_W)}mm.",
+    f"7. Battery bank: 1×100Ah LiFePO4 (2nd-pack slot stacked above), {fmt_mm(BA_D)} deep. Right edge (X={BA_X + BA_W}) clears the pinhole cone"
+    f" left boundary (X={round(cone_left(BA_D))} at the pack face, Yd={BA_D}) by {fmt_mm(round(cone_left(BA_D)) - (BA_X + BA_W))}.",
     f"8. EP gear mounted high (Z={EP_H_LO}–{EP_H_HI}) to clear the {fmt_mm(WALKWAY_NEAR_WIDE_W)} widened walkway below.",
     f"9. Processing tray sump at the center pickup (X={PROC_TRAY_DRAIN_X}), floor sloped to the center drain.",
 ]
@@ -717,14 +718,14 @@ for hx in range(int(WK_X_L), int(WK_X_R), 200):
             [plan_sy(0), plan_sy(WALKWAY_W)],
             color="#D8D8D8", lw=0.2, zorder=1)
 ax2.text(500, plan_sy(WALKWAY_W / 2),
-        "NEAR WALKWAY\n(300mm)", ha="center", va="center",
+        f"NEAR WALKWAY\n({fmt_mm(WALKWAY_W)})", ha="center", va="center",
         fontsize=5, color="#BBBBBB", style="italic", zorder=2, **FONT)
 
 # ── Walkway outer edge (Yd=300mm) ──────────────────────────────────────────
 ax2.plot([0, C_LEN], [plan_sy(WALKWAY_W), plan_sy(WALKWAY_W)],
         color=C_OUT, lw=1.0, ls="--", zorder=2)
 ax2.text(50, plan_sy(WALKWAY_W) - 18,
-        "WALKWAY OUTER EDGE (Yd = 300)", ha="right", va="top",
+        f"WALKWAY OUTER EDGE (Yd = {WALKWAY_W})", ha="right", va="top",
         fontsize=4.5, color=C_DIM, zorder=10, **FONT)
 
 # ── Component footprints ────────────────────────────────────────────────────
@@ -780,7 +781,7 @@ ax2.plot([PROC_TRAY_X_L, PROC_TRAY_X_R],
         [plan_sy(PROC_TRAY_YD_NEAR), plan_sy(PROC_TRAY_YD_NEAR)],
         color=C_TRAY_EC, lw=0.8, ls=":", zorder=4)
 ax2.text(PROC_TRAY_X_R - 150, plan_sy(PROC_TRAY_YD_NEAR) - 12,
-        "PROC TRAY NEAR RIM (Yd = 80)", ha="right", va="top",
+        f"PROC TRAY NEAR RIM (Yd = {PROC_TRAY_YD_NEAR})", ha="right", va="top",
         fontsize=4.0, color=C_TRAY_EC, zorder=10, **FONT)
 
 # ── Widened walkway section (EP/BAT zone, 500mm) ───────────────────────────

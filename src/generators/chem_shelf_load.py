@@ -17,15 +17,15 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from tbs_constants import SHELF_W, SHELF_DEPTH  # noqa: E402
+from tbs_constants import SHELF_W, SHELF_DEPTH, SHELF_T, SHELF_STAY_RISE  # noqa: E402
 
 # ── Design basis ─────────────────────────────────────────────────────────────
 G            = 9.81
 LOAD_KG      = 25.0                 # design mixing load (bottles, cylinders, roller tray, scale) — report §3.3
-PLY_T        = 18.0                 # plywood board thickness (mm) — the structural member (frame removed)
+PLY_T        = float(SHELF_T)       # plywood board thickness (mm) — the structural member (frame removed)
 PLY_RHO      = 600.0               # plywood density (kg/m^3, ~exterior/phenolic) — self-weight
 STAY_N       = 2                    # chain stays (one per front corner)
-STAY_RISE    = 230.0               # wall-anchor height above the hinge line (mm) — report §3.2
+STAY_RISE    = float(SHELF_STAY_RISE)   # wall-anchor height above the hinge line (mm) — report §3.2
 TNUT_N_STAY  = 1                    # tee-nuts carrying each stay eye bolt
 
 # Material allowables

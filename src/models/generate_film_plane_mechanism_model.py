@@ -563,7 +563,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
                                     FP_LIFT_THUMB_HEAD_D / 2, FP_LIFT_THUMB_HEAD_H, color="#2A2A2A", axis="z"))
         P.append(draw.ruby_cylinder(f"Rail joint thumb screw M6 stud {tag}", tx_, ty_, botf - lt, 3, FP_LIFT_THUMB_L, color=C_STEEL, axis="z"))   # tip 1.4mm under the roller track
         # No floor post at the cut: the stub (Yd LEFT_CUT_YD→C_WID) is anchored at the pivot post (= film
-        # far-left post) + the far wall, and the cut is only ~197mm cantilevered from it — the removable's
+        # far-left post) + the far wall, and the cut is only ~155mm cantilevered from it — the removable's
         # welded bridge BEARS on the stub, whose pivot-post anchor carries the reaction, so a floor post
         # (which would foul the sliding carriage) is unnecessary.
         P.append(draw.ruby_box(f"Rail far flange (pivot post) {tag}", cx - 60, ov.C_WID - FP_RAIL_END_FLANGE_T, botf - 14, 120, FP_RAIL_END_FLANGE_T, sec_h + 24, color=C_CROSS))
@@ -705,7 +705,7 @@ def film_plane():
     # The film plane is NOT a bare sheet butted to the corner brackets. It is a rigid ACM BACKING captured in a
     # 2x2 6061 Al angle PERIMETER FRAME (plain 6061-T6, 2"×2"×1/8" — an EXPENDABLE part; plain Al in the
     # splash-not-immersed cyanotype zone, replaced on pitting, chosen over 304 SS for weight + cost):
-    # the ACM seats against the frame's in-plane leg; the muslin is clamped onto the ACM by spring clips on the upstand (Sheet E9); and
+    # the ACM seats against the frame's in-plane leg; the muslin is held on the ACM by magnets on a receptive strip; and
     # the frame's four CORNERS bolt onto the frame
     # 304 SS corner plates — which carry it through the U-joint to the cross-slides. So the load path is
     # ACM → angle frame → 304 SS corner plate → U-joint, never a butt joint. The corner plate is STEEL

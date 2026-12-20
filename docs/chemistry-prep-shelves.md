@@ -85,7 +85,7 @@ inert in the splash zone.
 tee-nuts; the wall leaf screws (M6 × 8) into a 6 mm cleat tapped M6. The hinge is supplied **blank**: both leaves are drilled 4× at the same 150 mm pitch (25 mm
 off the pin line), so hinge, tee-nuts and cleat align, 8 screws in all. The wide hinge leaf puts the tee-nut row
 **25 mm** in from the board edge; a 1 in-open hinge would leave only ~7 mm of ply. The pinhole wall is
-corrugated, so the cleat and both chain anchors bolt (M8×25) into **flat 8 mm steel backing plates
+corrugated, so the cleat (M8×25 bolts) and both chain anchors (M8 eye bolts) screw into **flat 8 mm steel backing plates
 welded to the wall crests and tapped M8**, giving flat anchors with nothing loose behind the wall.
 The board swings between horizontal (deployed) and vertical (stowed); the chains slacken as it folds up.
 

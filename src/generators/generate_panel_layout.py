@@ -43,6 +43,7 @@ import matplotlib.patches as mpatches
 from tbs_constants import C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, C_PIPE_FITTING
 from tbs_constants import C_OUT, C_DIM, C_STEEL, DIAGRAMS_DIR, PUMP_PIPE_OD, PUMP_PIPE_WALL, EQPANEL_X, EQPANEL_H, DIAGRAM_DPI, FONT, C_WALL
 from tbs_constants import PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR
+from tbs_constants import EQPANEL_T, EQPANEL_Z_LO, CORRIDOR_W, WALKWAY_H, BB_H, SUMP_SUCTION_WALL_RUN_Z
 from tbs_constants import BB_OD, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z, PWP_SV01_X, PWP_SV01_Z, PWP_SROW_Z0, PWP_SV02_Z, PWP_DV02_Z, PWP_ACC2_X, PWP_ACC2_Z0, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path as _tbs_pipe_path, valve_ball, valve_3way, valve_check, fmt_mm, fmt_dia, fmt_num
 import sys as _sys
@@ -55,16 +56,16 @@ from water_3d import water_3d   # the live water.skp build, captured in-process 
 
 
 # ── Panel geometry ────────────────────────────────────────────────────────
-PANEL_T      = 18    # plywood thickness (mm)
+PANEL_T      = EQPANEL_T    # plywood thickness (mm)
 PANEL_YD     = cwp.YD_NEAR  # 1046 — panel near edge Yd (mm from pinhole wall)
 PANEL_WALL_X = EQPANEL_X  # panel face X position (= EQPANEL_X)
 from tbs_constants import WALKWAY_W   # standard walkway width (mm)
-WALKWAY_Z    = 100   # walkway grating top (mm AFF)
+WALKWAY_Z    = WALKWAY_H   # walkway grating top (mm AFF)
 
 # Panel face dimensions (new orientation: spans corridor)
-PANEL_W  = 270   # face width (mm, Yd span: 1046–1316)
+PANEL_W  = CORRIDOR_W   # face width (mm, Yd span: 1046–1316)
 PANEL_H  = EQPANEL_H  # face height (mm, =2060; Z span: 250–2310)
-PANEL_Z_AFF = 200  # panel bottom Z above finished floor
+PANEL_Z_AFF = EQPANEL_Z_LO  # panel bottom Z above finished floor
 
 # ── Shurflo 2088 pump dimensions ─────────────────────────────────────────
 PUMP_W   = 2 * cwp.PVB_R                  # 100 — upright body Ø (3D pump_unit)
@@ -81,8 +82,8 @@ ACC_OD  = 2 * cwp.ACC_R    # 127 — body OD (mm)
 ACC_LEN = 200    # body length (mm) — real SeaFlo 0.75L ~200; KEEP IN SYNC with the 3D equipment_panel() ACC cylinder
 
 # ── Filter housing (separate, 4.5"×20") ──────────────────────────────────
-FILT_OD  = 184   # housing OD (mm) — = tbs_constants BB_OD (real Big Blue 4.5×20 = Ø184; diameter same 10↔20"); KEEP IN SYNC
-FILT_H   = 594   # total height (mm) — head + sump (4.5×20) — = tbs_constants BB_H; KEEP IN SYNC
+FILT_OD  = BB_OD   # housing OD (mm) — real Big Blue 4.5×20 (diameter same 10↔20")
+FILT_H   = BB_H   # total height (mm) — head + sump (4.5×20)
 FILT_GAP = 30    # gap between housings (mm)
 FILT_HEAD = 70   # head section height (mm)
 
@@ -306,7 +307,7 @@ def draw_corridor_panel():
 
     # Panel label (near top)
     ax.text(sx(PANEL_W / 2), sz(PANEL_H - 30),
-            f"18mm EXTERIOR PLY\n{fmt_mm(PANEL_W)} x {fmt_mm(PANEL_H)}",
+            f"{fmt_mm(PANEL_T)} EXTERIOR PLY\n{fmt_mm(PANEL_W)} x {fmt_mm(PANEL_H)}",
             ha="center", va="top",
             fontsize=5.5, color=C_PLY_EC, zorder=4, **FONT)
 
@@ -317,7 +318,7 @@ def draw_corridor_panel():
     SB_T = 18
     for xb, z0b, z1b in ((0, cwp.SB_NEAR_Z[0], cwp.SB_NEAR_Z[1]), (0, cwp.SB_NEAR_UP_Z[0], cwp.SB_NEAR_UP_Z[1]), (PANEL_W - SB_T, cwp.SB_FAR_Z[0], cwp.SB_FAR_Z[1])):
         rect(xb, z0b - PANEL_Z_AFF, SB_T, z1b - z0b, C_PLY, C_PLY_EC, lw=1.0, zorder=6, alpha=0.9)   # 3D AFF → panel Z
-    ax.text(sx(SB_T + 6), sz(1450), "NEAR SIDE\nSUPPORT BOARDS\n(edge-on, on\nTEK-screwed\nL-brackets)",
+    ax.text(sx(SB_T + 6), sz((P05_Z + PUMP_H + P03_Z) / 2), "NEAR SIDE\nSUPPORT BOARDS\n(edge-on, on\nTEK-screwed\nL-brackets)",
             ha="left", va="center", fontsize=4.0, color=C_PLY_EC, zorder=9, **FONT)
     ax.text(sx(PANEL_W + 8), sz(560), "FAR SIDE\nSUPPORT BOARD\n(edge-on)",
             ha="left", va="center", fontsize=4.0, color=C_PLY_EC, zorder=9, **FONT)
@@ -449,7 +450,7 @@ def draw_corridor_panel():
                     alpha=0.75, solid_capstyle="butt", ls=ls, zorder=Z_DISCH + 3)
 
     # ── DIMENSIONS ──────────────────────────────────────────────────
-    draw_dim_h(ax, sx(0), sx(PANEL_W), sz(-50),
+    draw_dim_h(ax, sx(0), sx(PANEL_W), sz(-85),
                f"{fmt_mm(PANEL_W)}", fs=6, color=C_DIM, font=FONT)
     _p1z = P01_Z + PORT_ZOFF
     draw_dim_h(ax, sx(CORR_PORT_IN), sx(CORR_PORT_OUT), sz(P01_Z + PUMP_H + 40),
@@ -492,7 +493,7 @@ def draw_corridor_panel():
     # ── NOTES ───────────────────────────────────────────────────────
     notes = [
         "CORRIDOR PLUMBING PANEL — IBC PLUMBING CORRIDOR:",
-        f"1. Panel: 18mm exterior ply spanning corridor Yd={PANEL_YD}-{PANEL_YD + PANEL_W} (270mm).",
+        f"1. Panel: {fmt_mm(PANEL_T)} exterior ply spanning corridor Yd={PANEL_YD}-{PANEL_YD + PANEL_W} ({fmt_mm(PANEL_W)}).",
         f"2. Panel face at X={PANEL_WALL_X}, equipment protrudes toward open end (-X direction).",
         f"3. Panel height: Z={PANEL_Z_AFF}-{fmt_mm(PANEL_Z_AFF + PANEL_H)} AFF ({fmt_mm(PANEL_H)}).",
         "4. SINGLE vertical pump column (bottom→top): ACC-01, P-01 (Blue supply),"
@@ -590,7 +591,7 @@ def _corridor_cross_section():
         (cs_yd(0), cs_z(0)), WALKWAY_W / YD_MAX * CS_W_IN, WALKWAY_Z / Z_CS_MAX * CS_H_IN,
         fc=C_WALK, ec=C_NEW, lw=1.0, zorder=4, alpha=0.6))
     ax.text(cs_yd(WALKWAY_W / 2), cs_z(WALKWAY_Z / 2),
-            "WALKWAY\n300mm", ha="center", va="center",
+            f"WALKWAY\n{fmt_mm(WALKWAY_W)}", ha="center", va="center",
             fontsize=4, color=C_NEW, fontweight="bold", zorder=5, **FONT)
     C_IBC_CS = "#E0D8C8"
     C_IBC_CS_EC = "#B0A898"
@@ -618,11 +619,11 @@ def _corridor_cross_section():
         panel_w_draw, cs_z(200) - cs_z(40),
         fc=C_PLY, ec=C_PLY_EC, lw=1.5, zorder=5, alpha=0.7))
     ax.text(cs_yd((IBC_NEAR_END + CORRIDOR_FAR) / 2), cs_z(120),
-            f"18mm PANEL\nSPANS CORRIDOR\n(Z={PANEL_Z_AFF}-{PANEL_Z_AFF + PANEL_H})",
+            f"{fmt_mm(PANEL_T)} PANEL\nSPANS CORRIDOR\n(Z={PANEL_Z_AFF}-{PANEL_Z_AFF + PANEL_H})",
             ha="center", va="center",
             fontsize=4.0, color=C_PLY_EC, fontweight="bold", zorder=10, **FONT)
     draw_dim_h(ax, cs_yd(IBC_NEAR_END), cs_yd(CORRIDOR_FAR), cs_z(Z_CS_MAX + 10),
-               "270mm CORRIDOR", fs=5.5, color=C_DIM, font=FONT)
+               f"{fmt_mm(CORRIDOR_W)} CORRIDOR", fs=5.5, color=C_DIM, font=FONT)
     ax.text(cs_yd(YD_MAX / 2), cs_z(-15) - 14.4,
             "Yd (mm from pinhole wall) →", ha="center", va="top",
             fontsize=5.5, color=C_DIM, zorder=10, **FONT)
@@ -834,7 +835,7 @@ def draw_pinhole_panel():
         xs, zs = pcs[0] if idx == 0 else pcs[-1]
         x, z = (xs[0], zs[0]) if idx == 0 else (xs[-1], zs[-1])
         leader(ax_p, pwx(x), pwz(z), pwx(x + dx), pwz(z + dz), txt, fs=5.8, color=col, ha=ha, va="center", font=FONT)
-    end_note(ts, 0, "FROM TRAY SUMP\n(along the wall at Z230)", C_BROWN, -120, -60, "left")
+    end_note(ts, 0, f"FROM TRAY SUMP\n(along the wall at Z{SUMP_SUCTION_WALL_RUN_Z})", C_BROWN, -120, -60, "left")
     end_note(ab, -1, "→ BV-05 spray selector", C_BROWN, -110, 60, "left")
     end_note(sv, -1, "→ DV-01 (corridor mouth,\nunder-walkway ribbon)", C_BROWN, -260, -110, "left")
     end_note(dw, -1, "DV-02 waste → IBC-4\n(ribbon, CV-3 at the merge)", C_BLACK_SYS, -30, -215, "center")
@@ -880,7 +881,7 @@ def draw_pinhole_panel():
            "P-04 Shurflo 2088\n12V · 3.5 GPM · 45 PSI\n(tray-drain pump)",
            fs=6, color=C_PUMP_EC, ha="right", va="center", font=FONT)
     leader(ax_p, pwx(F2_CX), pwz(SUMP_ZB + 40), pwx(3500), pwz(1650),
-           "Big Blue 4.5\"×20\" housing\n(Ø184 sump to Z1746, head Z2262–2340;\n"
+           f"Big Blue 4.5\"×20\" housing\n({fmt_dia(BB_OD)} sump to Z{PWP_FILTER_BOT_Z}, head Z{PWP_FILTER_HEAD_Z}–{PWP_FILTER_TOP_Z};\n"
            "F-01 5µm → F-02 KDF-55 → F-03 GAC)",
            fs=6, color=C_FILTER, ha="left", va="center", font=FONT)
 
@@ -906,7 +907,7 @@ def draw_pinhole_panel():
         f" heads Z≈{round((PWP_FILTER_HEAD_Z + PWP_FILTER_TOP_Z) / 2)}, sump bottoms Z≈{PWP_FILTER_BOT_Z} AFF (4.5×20).",
         "10. PIPE: 1\" PVC Sch-40 (filter loop) / ½\" (recycle-spray); housings in FM25W-KIT"
         " brackets, machine-screwed to the ply (detail). Routes are projected from the 3D; every pipe"
-        f" clips to the ply on a {fmt_mm(cwp.CLIP_SHIM)} offcut block (grey), incl. the Z230 tray-suction run and"
+        f" clips to the ply on a {fmt_mm(cwp.CLIP_SHIM)} offcut block (grey), incl. the Z{SUMP_SUCTION_WALL_RUN_Z} tray-suction run and"
         " the three corridor drops (SV-01→DV-01, DV-02 waste, P-02→ACC-02) on the extended board.",
     ]
     draw_notes(ax_p, notes, pwx(2600), pwz(1560), spacing=32,
@@ -941,7 +942,7 @@ def draw_pinhole_panel():
     axd.add_patch(mpatches.Rectangle((25, 48), 9, 40, fc="#3A70B0", ec=C_OUT, lw=1.0, zorder=6)) # head mounting ear
     axd.add_patch(mpatches.Rectangle((34, 40), 95, 60, fc="#3A70B0", ec=C_OUT, lw=1.0, alpha=0.85, zorder=6))  # head
     axd.add_patch(mpatches.Rectangle((45, -150), 90, 190, fc=C_FILTER, ec=C_OUT, lw=1.2, alpha=0.5, zorder=4))  # Ø184 sump
-    axd.text(90, -55, "Ø184\nsump", ha="center", va="center", fontsize=6, color=C_OUT, zorder=7, **FONT)
+    axd.text(90, -55, f"{fmt_dia(BB_OD)}\nsump", ha="center", va="center", fontsize=6, color=C_OUT, zorder=7, **FONT)
     axd.plot([34 - FILTER_SCREW_L, 34], [66, 66], color="#505058", lw=2.6, zorder=8, solid_capstyle="butt")     # M6 pan-head screw
     axd.add_patch(mpatches.Rectangle((-21, 57), 3, 18, fc="#808088", ec=C_OUT, lw=0.5, zorder=9))  # tee-nut flange (back face)
     axd.add_patch(mpatches.Rectangle((-18, 62), 10, 8, fc="#808088", ec=C_OUT, lw=0.5, zorder=9))  # tee-nut barrel

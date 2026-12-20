@@ -188,7 +188,7 @@ def draw_sheet1():
         ax.plot([gx - hw, gx + hw], [yg, yg],
                 color=C_GND, lw=1.6 - i * 0.3, zorder=4)
     ax.text(gx + 13.75, gy0 - 6.25,
-            "CHASSIS EARTH\n8ft copper ground stake\n+ container body bond",
+            "CHASSIS BOND\n4 AWG shell + chassis bond to (−) bus\n+ optional 8ft earth stake (soil sites)",
             ha="left", va="center", fontsize=7.5, color=C_GND, zorder=5)
 
     # ── SHORE CHARGER BRANCH (center-top, same row as battery) ───────────────
@@ -205,11 +205,11 @@ def draw_sheet1():
     mid_y = SC_Y + 13.75
     ax.annotate("", xy=(SC_X, mid_y), xytext=(LX + LW, mid_y),
                 arrowprops=dict(arrowstyle="-|>", color="#A07820", lw=2.0), zorder=5)
-    wlabel(ax, LX + LW + 3.75, mid_y + 5, "4 AWG  |  Charge return")
+    wlabel(ax, LX + LW + 3.75, mid_y + 5, "Factory leads  |  20A, 5026 slot 10")
 
-    # NEMA 5-15R inlet below shore charger
+    # NEMA 5-15P inlet below shore charger
     rbox(ax, SC_X, SC_Y - 33.75, SC_W, 20,
-         "NEMA 5-15R INLET  (external penetration box — pinhole wall)",
+         "NEMA 5-15P INLET  (external penetration box — pinhole wall)",
          "Weatherproof  |  Shore power input when grid power available",
          fc="white", ec=C_OUT, lw=1.0, ts=8.5, ss=7.5, bold=False)
     varrow(ax, SC_X + SC_W / 2, SC_Y - 13.75, SC_Y, col="#A07820")
@@ -281,6 +281,7 @@ def draw_sheet1():
     ax.plot([ex + 2.5, ex + ew - 2.5], [ey + eh - 13.75, ey + eh - 13.75],
             color=C_DIM, lw=0.7)
     import calculate_energy_budget as _eb
+    from tbs_constants import C_LEN, FAN_A_YD, FAN_B_YD, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, EVAP_DUCT_D
     ev = _eb._energy_values()
     summary = [
         ("Battery capacity",    f"100Ah × 12V = {ev['battery-wh-1pack']}Wh  (standard, 1 pack; +2nd → {ev['battery-wh-2pack']}Wh)"),
@@ -303,18 +304,18 @@ def draw_sheet1():
     circuits = [
         # letter, name, fuse, wire, load, note, color
         ("A", f"VENTILATION FAN\nEXHAUST  ({fmt_num(FAN_FRAME_W)}×{fmt_mm(FAN_FRAME_H)})",  "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
-         "Sealed end wall (X=5893mm)  |  below X1, in corridor  |  Yd=1181mm", C_ALUM),
+         f"Sealed end wall (X={fmt_mm(C_LEN)})  |  above X1, in corridor  |  Yd={fmt_mm(FAN_A_YD)}", C_ALUM),
         ("B", f"VENTILATION FAN\nINTAKE  ({fmt_num(FAN_FRAME_W)}×{fmt_mm(FAN_FRAME_H)})",   "5A",  "12 AWG", f"{FAN_DRAW_W:g}W",
-         "Cargo door panel (X=0)  |  low position  |  Yd=365mm", C_ALUM),
+         f"Cargo door panel (X=0)  |  low position  |  Yd={fmt_mm(FAN_B_YD)}", C_ALUM),
         ("C1", "WATER PUMPS\n(corridor)",       "15A", "12 AWG", f"{PUMP_DRAW_W}W",
-         "P-01/02/03/05, corridor panel (Yd=1046–1316)  |  one at a time  |  P-03/05 local sw S-03/05", C_PUMP_TINT),
+         f"P-01/02/03/05, corridor panel (Yd={CORRIDOR_YD_NEAR}–{fmt_mm(CORRIDOR_YD_FAR)})  |  one at a time  |  P-03/05 local sw S-03/05", C_PUMP_TINT),
         ("C2", "TRAY-DRAIN PUMP\n(P-04)",       "10A", "12 AWG", f"{PUMP_DRAW_W}W",
          "P-04, filter skid  |  own fuse  |  2-pole master switch gangs C1+C2", C_PUMP_TINT),
         ("D", "SAFELIGHT\ninterior + drum",  "5A",  "12 AWG", f"{SAFELIGHT_W}W",
-         "3× red LED strips (ceiling, N–S)  |  pull-cord switch", "#FFEEDD"),
+         "3× red LED strips (ceiling, N–S) + drum  |  pull-cord switch", "#FFEEDD"),
         ("E", "EVAP COOLER\n(120V AC via inverter)",  "40A", "8 AWG", f"{EVAP_COOLER_W_BUS}W",
-         "Inverter→AC unit  |  GFCI  |  200mm duct (see §7.6)", C_EVAP_TINT),
-        ("F", "WHITE LED STRIPS ×4\n(general lighting)",  "15A", "12 AWG", "106W",
+         f"Inverter→AC unit  |  GFCI  |  {fmt_dia(EVAP_DUCT_D)} duct (see §7.6)", C_EVAP_TINT),
+        ("F", "WHITE LED STRIPS ×4\n(general lighting)",  "15A", "12 AWG", f"{_eb.WHITE_LIGHT_W}W",
          "3 over tray (X=600/2350/2454) + 1 corridor COB strips  |  pull-cord switch  |  non-operational only", "#FFFFF0"),
     ]
 
@@ -336,7 +337,7 @@ def draw_sheet1():
     ax.annotate("", xy=(SP_X, bus_y), xytext=(LX + LW, bus_y),
                 arrowprops=dict(arrowstyle="-|>", color=C_CL, lw=3.0), zorder=5)
     wlabel(ax, (LX + LW + SP_X) / 2, bus_y + 5.5,
-           "Distribution bus  |  2 AWG", ha="center")
+           "Distribution bus  |  4 AWG jumper", ha="center")
 
     # Column offsets — spec columns shrunk to give more room to LOCATION / NOTE
     NOTE_OFF = 123.75   # note column starts at CB_X + NOTE_OFF
@@ -441,7 +442,8 @@ def draw_sheet1():
 
 def draw_sheet2():
     from matplotlib.patches import Polygon as MplPolygon
-    from tbs_constants import C_LEN as TBS_C_LEN, C_WID as TBS_C_WID, FP_H, PH_X as TBS_PH_X, PH_D, PH_FNO, FP_X_L, FP_X_R, ZONE_L_END, ZONE_R_START, EVAP_DUCT_X, EVAP_DUCT_D, EP_X, EP_W, BA_X, BA_W, CORRIDOR_YD_NEAR, CORRIDOR_W, EQPANEL_W, EQPANEL_X, BB_OD, IBC_COL_X, IBC_W, IBC_D, BLUE_IBC_Y, IBC_FAR_Y, DRUM_D, DRUM_R, FAN_A_YD, FAN_B_YD, DIAGRAMS_DIR
+    from tbs_constants import C_LEN as TBS_C_LEN, C_WID as TBS_C_WID, FP_H, PH_X as TBS_PH_X, PH_D, PH_FNO, FP_X_L, FP_X_R, ZONE_L_END, ZONE_R_START, EVAP_DUCT_X, EVAP_DUCT_D, EP_X, EP_W, BA_X, BA_W, CORRIDOR_YD_NEAR, CORRIDOR_W, EQPANEL_W, EQPANEL_X, BB_OD, IBC_COL_X, IBC_W, IBC_D, BLUE_IBC_Y, IBC_FAR_Y, DRUM_D, DRUM_R, FAN_A_YD, FAN_B_YD, FP_Y, DIAGRAMS_DIR
+    from calculate_energy_budget import WHITE_LIGHT_W
 
     # ── mm-first coordinate system ───────────────────────────────────────────
     # Axes show mm directly.  Interior: X 0→C_LEN, Yd 0→C_WID.
@@ -492,7 +494,7 @@ def draw_sheet2():
             color=TITLE_COL)
     ax.text(FIG_CX, title_y - 170,
             "Top-down plan view  ·  All dimensions in mm  "
-            "·  Pinhole on bottom long wall — optical axis crosses container width (2362mm)",
+            f"·  Pinhole on bottom long wall — optical axis crosses container width ({fmt_mm(C_WID)})",
             ha="center", va="center", fontsize=8.0, color=C_DIM)
 
     ph_x     = PH_X_MM
@@ -519,7 +521,7 @@ def draw_sheet2():
             fontsize=7.0, color=C_OUT, ha="right", va="center",
             fontweight="bold")
     ax.text(OX + clen + 60, OY + cwid/2,
-            "FAR END\n(X=5893mm)",
+            f"FAR END\n(X={fmt_mm(C_LEN)})",
             fontsize=7.0, color=C_DIM, ha="left", va="center")
     ax.text(OX + clen/2, OY + cwid - wt + 410,
             "20FT ISO CONTAINER  —  INTERIOR  (top-down plan)",
@@ -659,7 +661,7 @@ def draw_sheet2():
                  alpha=GHOST_ALPHA, zorder=4))
 
     # Label
-    ax.text(gd_cx, gd_cy, "Panel + drum\n(swung 56°, transport)",
+    ax.text(gd_cx, gd_cy, f"Panel + drum\n(swung {SWING_LOCK_DEG}°, transport)",
             ha="center", va="center", fontsize=6.0, color="#808080",
             style="italic", zorder=5)
 
@@ -715,7 +717,7 @@ def draw_sheet2():
             color="#808080", lw=1.2, ls=":", zorder=4)
 
     # ── Fans ──────────────────────────────────────────────────────────────────
-    # Fan A — EXHAUST: RIGHT short wall = sealed end (X=C_LEN), Yd=1181mm (below the X1 fill port, in the plumbing corridor)
+    # Fan A — EXHAUST: RIGHT short wall = sealed end (X=C_LEN), Yd=FAN_A_YD (above the X1 fill port, in the plumbing corridor)
     FA_X = OX + clen - wt/2
     FA_Y = OY + wt + FAN_A_YD * S_yd
     ax.add_patch(plt.Circle((FA_X, FA_Y), 110,
@@ -767,7 +769,7 @@ def draw_sheet2():
         wl_dw = max(WL_STRIP_W * S_xi, 40)
         ax.add_patch(mpatches.Rectangle((wl_dx, wl_ty1), wl_dw, wl_ty2 - wl_ty1,
                      fc=C_LED, ec=C_OUT, lw=0.8, zorder=5, alpha=0.9))
-        ax.text(wl_dx + wl_dw / 2, wl_ty1 - 20, "G",
+        ax.text(wl_dx + wl_dw / 2, wl_ty1 - 20, "F",
                 ha="center", va="top", fontsize=6.5, fontweight="bold",
                 color=C_OUT, zorder=6)
     # 1 corridor strip — thin E–W rectangle over the plumbing panel
@@ -776,7 +778,7 @@ def draw_sheet2():
     wl_cd = max(WL_STRIP_W * S_yd, 40)
     ax.add_patch(mpatches.Rectangle((min(wl_cx0, wl_cx1), wl_cy), abs(wl_cx1 - wl_cx0), wl_cd,
                  fc=C_LED, ec=C_OUT, lw=0.8, zorder=5, alpha=0.9))
-    ax.text((wl_cx0 + wl_cx1) / 2, wl_cy + wl_cd + 15, "G",
+    ax.text((wl_cx0 + wl_cx1) / 2, wl_cy + wl_cd + 15, "F",
             ha="center", va="bottom", fontsize=6.5, fontweight="bold",
             color=C_OUT, zorder=6)
 
@@ -797,7 +799,7 @@ def draw_sheet2():
     ps_mid_x = ix(PS_X_MM)
     leader(ax, ps_mid_x, OY + wt + PS_YD * S_yd,
            ps_mid_x - 550, OY + cwid * 0.22,
-           "Pull-cord switches\nD=safelight\nG=white",
+           "Pull-cord switches\nD=safelight\nF=white",
            fs=6.5, color="#606080")
 
     # ── Cable trunking — pinhole wall face, full interior length ──────────────
@@ -853,17 +855,17 @@ def draw_sheet2():
     # BAT — Battery bank
     leader(ax, BA_DX + BA_DW * 0.9, OY + wt + WALL_MOUNT_H,
            BA_DX - BA_DW * 0.1, OY + cwid * 0.25,
-           "Battery bank (BAT)\n2×100Ah LiFePO4",
+           "Battery bank (BAT)\n1×100Ah LiFePO4 + 2nd-pack slot",
            fs=6.5, color=C_BATT)
     # Fan A — Exhaust (far end wall)
     leader(ax, FA_X + 50, FA_Y + 50,
            FA_X + 600, FA_Y + 250,
-           f"Exhaust fan (A)\n6\" DC  {FAN_DRAW_W:g}W",
+           f"Exhaust fan (A)\nOD172SAP  {FAN_DRAW_W:g}W",
            fs=6.5, ha="right")
     # Fan B — Intake (cargo door panel)
     leader(ax, FB_X - 50, FB_Y + 50,
            FB_X - 480, FB_Y + 350,
-           f"Intake fan (B)\n6\" DC  {FAN_DRAW_W:g}W",
+           f"Intake fan (B)\nOD172SAP  {FAN_DRAW_W:g}W",
            fs=6.5)
     # Pump — Cct C1 (corridor pumps on the plumbing panel)
     leader(ax, PUMP_CX, OY + wt + (CORRIDOR_YD_NEAR + CORRIDOR_W/2) * S_yd,
@@ -887,7 +889,7 @@ def draw_sheet2():
     led_mid_cy = OY + wt + (WL_TRAY_YD1 * 0.5) * S_yd
     leader(ax, ix(WL_TRAY_X[0]), led_mid_cy,
            ix(WL_TRAY_X[0]) + 100, OY + cwid * 0.40,
-           "LED strips (G)\n4× COB  4000K white\n3 tray + 1 corridor",
+           "LED strips (F)\n4× COB  4000K white\n3 tray + 1 corridor",
            fs=6.5, color="#808000")
     # External power panel
     leader(ax, PP_DX + PP_DW * 4/5, PP_DY + (PP_DH * 0.5),
@@ -936,23 +938,23 @@ def draw_sheet2():
         ("EP",    C_ELEC,    "ELECTRICAL PANEL (EP)",
          f"EP panel  |  MPPT + fuse block  |  Pinhole wall face, X={fmt_mm(EP_X)}"),
         ("BAT",   C_BATT,    "BATTERY BANK (BAT)",
-         f"2×100Ah LiFePO4 12V  |  2,400Wh  |  Pinhole wall face, X={fmt_mm(BA_X)}"),
+         f"1×100Ah LiFePO4 12V (std; busbar wired for a 2nd pack)  |  Pinhole wall face, X={fmt_mm(BA_X)}"),
         ("A",     C_ALUM,    "EXHAUST FAN — Cct A",
-         "6\" inline DC  |  5A / 12 AWG / 60W  |  Sealed end wall (X=5893mm), below X1  |  Yd=1181mm"),
+         f"Orion OD172SAP axial  |  5A / 12 AWG / {FAN_DRAW_W:g}W  |  Sealed end wall (X={fmt_mm(C_LEN)}), above X1  |  Yd={fmt_mm(FAN_A_YD)}"),
         ("B",     C_ALUM,    "INTAKE FAN — Cct B",
-         "6\" inline DC  |  5A / 12 AWG / 60W  |  Cargo door panel (X=0), low  |  Yd=365mm"),
+         f"Orion OD172SAP axial  |  5A / 12 AWG / {FAN_DRAW_W:g}W  |  Cargo door panel (X=0), low  |  Yd={fmt_mm(FAN_B_YD)}"),
         ("C1/C2", C_PUMP,    "PUMPS — Cct C1 + C2",
          f"P-01/02/03/05 corridor (C1, 15A/12 AWG) + P-04 tray drain (C2, 10A/12 AWG)  |  12V DC  |  2-pole master switch"),
         ("D",     "#FFD700", "SAFELIGHT — Cct D",
          f"3× red LED strips  |  5A / 12 AWG / {SAFELIGHT_W}W  |  Ceiling N–S at X≈{', '.join(str(x) for x in SL_POSITIONS)}"),
         ("E",     C_EVAP,    "EVAP COOLER — Cct E",
-         f"120V AC {EVAP_COOLER_W_AC}W via inverter ({EVAP_COOLER_W_BUS}W on 12V bus)  |  40A / 10 AWG DC + GFCI  |  duct at X={fmt_mm(EVAP_DUCT_X)}"),
+         f"120V AC {EVAP_COOLER_W_AC}W via inverter ({EVAP_COOLER_W_BUS}W on 12V bus)  |  40A / 8 AWG DC + GFCI  |  duct at X={fmt_mm(EVAP_DUCT_X)}"),
         ("F",     C_LED,     "WHITE LED STRIPS — Cct F",
-         "4× COB strips (3 tray + 1 corridor)  |  15A / 12 AWG / 106W  |  Pull-cord switch, non-operational only"),
-        ("D/G",   C_SWITCH,  "PULL-CORD SWITCHES",
-         f"SPST 6A ceiling switches  |  D=safelight, F=white light  |  Left of EP (cleared), X≈{round(PS_X_MM)}mm"),
+         f"4× COB strips (3 tray + 1 corridor)  |  15A / 12 AWG / {WHITE_LIGHT_W}W  |  Pull-cord switch, non-operational only"),
+        ("D/F",   C_SWITCH,  "PULL-CORD SWITCHES",
+         f"Pull-chain switches (relay coils)  |  D=safelight, F=white light  |  Left of EP (cleared), X≈{round(PS_X_MM)}mm"),
         ("EXT\nPWR",C_ALUM,"EXTERNAL POWER PANEL",
-         "3×MC4 solar + NEMA 5-15R AC  |  Fabricated penetration box  |  Pinhole wall"),
+         "3×MC4 PV + shore inlet + NEMA 5-15R + E-stop  |  Fabricated penetration box  |  Pinhole wall"),
     ]
     for j, (badge, bc, title_k, spec) in enumerate(key_rows):
         ky = KY - 140 - j * 250
@@ -971,13 +973,13 @@ def draw_sheet2():
     notes = [
         "DRAWING NOTES:",
         f"1. Pinhole at X={fmt_mm(TBS_PH_X)} on bottom long wall (recentered on new film plane). "
-        f"Film plane X={FP_X_L}\u2013{fmt_mm(FP_X_R)} ({fmt_mm(FP_X_R-FP_X_L)} wide) at Yd=2262mm. f/{PH_FNO}.",
+        f"Film plane X={FP_X_L}\u2013{fmt_mm(FP_X_R)} ({fmt_mm(FP_X_R-FP_X_L)} wide) at Yd={fmt_mm(FP_Y)} (racked back). f/{PH_FNO}.",
         f"2. Shadow-free end zones: Left X=0\u2013{fmt_mm(FP_X_L)} (light trap), ",
-        f"Right X={FP_X_R}\u20135893mm (IBCs only). Evap cooler external via "
-        f"\u00d8{fmt_mm(EVAP_DUCT_D)} duct at X={fmt_mm(EVAP_DUCT_X)}. Amber cone \u2014 keep entirely clear.",
+        f"Right X={FP_X_R}\u2013{fmt_mm(C_LEN)} (IBCs only). Evap cooler external via "
+        f"{fmt_dia(EVAP_DUCT_D)} duct at X={fmt_mm(EVAP_DUCT_X)}. Amber cone \u2014 keep entirely clear.",
         "3. Cable trunking (40\u00d725mm PVC) on pinhole wall face (Yd=0) \u2014 outside "
         "optical cone. Drop conduits (10mm corrugated) to each device.",
-        "4. Light trap (housed revolving door, \u00d8900mm vertical axis) in left end zone \u2014 "
+        f"4. Light trap (housed revolving door, {fmt_dia(DRUM_D)} vertical axis) in left end zone \u2014 "
         "integral to cargo-door hinged panel. See Hinged Panel drawings (\u00a712).",
         "5. Circuit F (white LED strips) and Circuit D (safelight) are independently switched ",
         "via pull-cord ceiling switches on the pinhole wall. White light must be off during operation.",
@@ -1081,11 +1083,11 @@ def draw_sheet3():
     # Ceiling line
     ax.plot([OX - 120, OX + wlen + 120], [OY + whgt, OY + whgt],
             color=C_OUT, lw=3.0, zorder=3)
-    ax.text(OX + wlen / 2, OY + whgt + 48, "CEILING (Z=2388mm)",
+    ax.text(OX + wlen / 2, OY + whgt + 48, f"CEILING (Z={fmt_mm(C_HGT)})",
             ha="center", va="bottom", fontsize=7.5, color=C_DIM)
 
     # Wall labels
-    ax.text(OX - 60, OY + whgt / 2, "FAR\nEND\n(X=5893)",
+    ax.text(OX - 60, OY + whgt / 2, f"FAR\nEND\n(X={fmt_mm(C_LEN)})",
             ha="right", va="center", fontsize=7.0, color=C_DIM)
     ax.text(OX + wlen + 60, OY + whgt / 2, "CARGO\nDOOR\nEND\n(X=0)",
             ha="left", va="center", fontsize=7.0, color=C_OUT,
@@ -1229,7 +1231,7 @@ def draw_sheet3():
 
     # ── Battery bank (wall-mounted) ───────────────────────────────────────────
     wall_equip(BA_X, BA_H_LO, BA_STACK_TOP, BA_W,
-               "BATTERY BANK", "2×100Ah LiFePO4 (stacked)", C_BATT)
+               "BATTERY BANK", "1×100Ah LiFePO4 (+ 2nd-pack slot)", C_BATT)
 
     # (Pump manifold removed from pinhole wall — now on plumbing panel in IBC corridor)
 
@@ -1288,7 +1290,7 @@ def draw_sheet3():
     # Pull switch label
     leader(ax, wx(PS_X_MM + sw_x_off), (CORD_HANG_Z),
            wx(PS_X_MM) - 150, (CORD_HANG_Z) - 240,
-           "Pull-cord switches\nD = safelight (red)\nG = white light\nCords end ~1180mm AFF\n(above the deployed shelf)",
+           f"Pull-cord switches\nD = safelight (red)\nF = white light\nCords end ~{fmt_mm(PULL_CORD_BOTTOM_Z)} AFF\n(above the deployed shelf)",
            fs=6.5, color="#606080")
 
     # ── LED strips (ceiling-mounted) — 3 tray runs end-on + 1 corridor run in-plane ──
@@ -1304,7 +1306,7 @@ def draw_sheet3():
         lx = wx(lp_x) - LED3_MARK_MM / 2   # mirrored, centered on the strip
         ax.add_patch(mpatches.Rectangle((lx, LED_Z), LED3_MARK_MM, LED_H_MM,
                      fc=C_LED, ec=C_OUT, lw=1.0, zorder=5))
-        ax.text(lx + LED3_MARK_MM / 2, LED_Z + LED_H_MM / 2, "G",
+        ax.text(lx + LED3_MARK_MM / 2, LED_Z + LED_H_MM / 2, "F",
                 ha="center", va="center", fontsize=6.0, fontweight="bold",
                 color=C_OUT, zorder=6)
         ax.plot([lx + LED3_MARK_MM / 2, lx + LED3_MARK_MM / 2], [LED_Z + LED_H_MM, tk_y],
@@ -1314,7 +1316,7 @@ def draw_sheet3():
     corr_lx, corr_lw = min(cx0, cx1), abs(cx1 - cx0)
     ax.add_patch(mpatches.Rectangle((corr_lx, LED_Z), corr_lw, LED_H_MM,
                  fc=C_LED, ec=C_OUT, lw=1.0, zorder=5))
-    ax.text(corr_lx + corr_lw / 2, LED_Z + LED_H_MM / 2, "G",
+    ax.text(corr_lx + corr_lw / 2, LED_Z + LED_H_MM / 2, "F",
             ha="center", va="center", fontsize=6.0, fontweight="bold",
             color=C_OUT, zorder=6)
     ax.plot([corr_lx + corr_lw / 2, corr_lx + corr_lw / 2], [LED_Z + LED_H_MM, tk_y],
@@ -1325,7 +1327,7 @@ def draw_sheet3():
     mid_led_cz = (LED_Z + LED_H_MM)
     leader(ax, mid_led_cx, mid_led_cz - 40,
            mid_led_cx - 600, mid_led_cz - 200,
-           "LED strips (G)\n4× COB 4000K\n3 tray + 1 corridor",
+           "LED strips (F)\n4× COB 4000K\n3 tray + 1 corridor",
            fs=6.5, color="#808000")
 
     # ── Safelight strips — three ceiling-mounted N–S strips ───
@@ -1418,8 +1420,8 @@ def draw_sheet3():
         ("#F5C8A0", "WATER PUMPS",   f"Cct C1/C2  |  P-01/02/03/05 corridor (C1, Yd={CORRIDOR_YD_NEAR}–{CORRIDOR_YD_NEAR + CORRIDOR_W}) + P-04 tray drain (C2, filter skid)"),
         (C_EVAP,    "DUCT PENETRATION",  f"Cct E  |  {fmt_dia(EVAP_DUCT_D)}mm at X={EVAP_DUCT_X}, Z={fmt_mm(EVAP_DUCT_Z)}  |  Evap cooler external"),
         (C_ALUM,    "EXT POWER PANEL",   f"Penetration box  |  X={PWR_PANEL_X}–{PWR_PANEL_X+PWR_PANEL_W}  |  3×MC4 + NEMA"),
-        ("#FFFFF0", "LED STRIPS (G)",    "4× COB 4000K  |  Ceiling-mount  |  3 tray (X=600/2350/2454) + 1 corridor"),
-        ("#E0E0FF", "PULL SWITCHES",     f"Ccts D & F  |  SPST 6A  |  X≈{round(PS_X_MM)}mm  |  Cord to ~1500mm AFF"),
+        ("#FFFFF0", "LED STRIPS (F)",    "4× COB 4000K  |  Ceiling-mount  |  3 tray (X=600/2350/2454) + 1 corridor"),
+        ("#E0E0FF", "PULL SWITCHES",     f"Ccts D & F  |  SPST 6A  |  X≈{round(PS_X_MM)}mm  |  Cord to ~{fmt_mm(PULL_CORD_BOTTOM_Z)} AFF"),
         ("#FFD700", "SAFELIGHT (D)",     f"3× red LED strips  |  Ceiling N–S  |  X≈{', '.join(str(x) for x in SL3_POSITIONS)}"),
     ]
     for j, (fc, title_k, spec) in enumerate(key_items):
@@ -1436,9 +1438,9 @@ def draw_sheet3():
     notes = [
         "DRAWING NOTES:",
         "1. Elevation looking toward pinhole wall (Yd=0) from inside the container. EP and battery wall-mounted; corridor pumps (P-01/02/03/05+ACC)",
-        "in the IBC corridor (Yd=1046), P-04 + the 3-stage filters on the pinhole wall; evap cooler external via duct.",
-        "2. Cable trunking runs horizontally at the ceiling corner rail (Z\u22482363mm). Drop conduits (10mm corrugated, shown dashed) descend to each device.",
-        "3. Pull-cord switches at ceiling height, cords hang to ~1500mm above walkway deck (~900mm AFF). D=safelight (red), G=white light.",
+        f"in the IBC corridor (Yd={CORRIDOR_YD_NEAR}), P-04 + the 3-stage filters on the pinhole wall; evap cooler external via duct.",
+        f"2. Cable trunking runs horizontally at the ceiling corner rail (Z\u2248{fmt_mm(TK_Z)}). Drop conduits (10mm corrugated, shown dashed) descend to each device.",
+        f"3. Pull-cord switches at ceiling height, cords hang to ~{fmt_mm(PULL_CORD_BOTTOM_Z)} AFF (clear above the deployed shelf). D=safelight (red), F=white light.",
         "4. LED strips (Circuit F) are ceiling-mounted — 3 over the processing tray + 1 along the IBC/plumbing corridor. Connected to Circuit F via trunking. Non-operational only.",
     ]
     key_bottom = KY - 100 - (len(key_items) - 1) * 220 - 120
@@ -1489,7 +1491,7 @@ def draw_sheet4():
     # ── Panel (to scale) ──
     ax.add_patch(R((0, 0), PW, PH, fc="#EFE6CC", ec=C_OUT, lw=1.6, zorder=2))
     leader(ax, 0, PH - 55, -95, PH + 15,
-           "CORRIDOR PLUMBING\nPANEL — 18mm ply\n270 × 2060mm", fs=6.2, color=C_OUT, ha="right")
+           f"CORRIDOR PLUMBING\nPANEL — {fmt_mm(pl.PANEL_T)} ply\n{fmt_num(PW)} × {fmt_mm(PH)}", fs=6.2, color=C_OUT, ha="right")
 
     # ── ACC-01 (passive accumulator — unpowered, drawn for context) ──
     ax.add_patch(mpatches.FancyBboxPatch((pl.ACC_YD - pl.ACC_OD / 2, pl.ACC_Z), pl.ACC_OD, pl.ACC_LEN,
@@ -1628,6 +1630,7 @@ def draw_sheet5():
     in world X, then mirrored (_mirror_panel) so it reads as the operator sees it from inside. Component sizes/positions read from tbs_constants (same as the 3D).
     """
     from tbs_constants import EP_RISER_X, EP_RISER_W, EP_RISER_JOG_Z
+    import calculate_energy_budget as _eb
     from tbs_constants import (IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, EP_H_LO, EP_H_HI, EP_W, EP_COL_W, EP_X, MPPT_W, MPPT_H,
                                FUSEBLK_W, BUSBAR_L, BUSBAR_H, BUSBAR_NEG_DZ, BUSBAR_POS_DZ, DISCONNECT_D, M6006_DIAL_D, M6006_PADDLE_W, C_BATT,
                                BA_H_LO, BA_H_HI, BA_W, BA_X, BA_PACK_W, BA_STACK_Z2, BA_SHELF_T, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_H, CONTACTOR_X, MRBF_X, MRBF_Z, MRBF_L, INVERTER_X,
@@ -1640,9 +1643,9 @@ def draw_sheet5():
         ("B", "Vent fan — intake",   "5A",  "12 AWG", f"{FAN_DRAW_W:g} W",   "#E67E22"),
         ("C1", "Corridor pumps",     "15A", "12 AWG", f"{PUMP_DRAW_W} W",   C_CCT_C1),
         ("C2", "Tray-drain P-04",    "10A", "12 AWG", f"{PUMP_DRAW_W} W",   C_CCT_C2),
-        ("D", "Safelight",           "5A",  "12 AWG", "15 W",   "#8E44AD"),
+        ("D", "Safelight",           "5A",  "12 AWG", f"{SAFELIGHT_W} W",   "#8E44AD"),
         ("E", "Evap cooler (inv.)",  "40A", "8 AWG", f"{EVAP_COOLER_W_BUS} W",   "#16A085"),
-        ("F", "White LED strip ×4",  "15A", "12 AWG", "106 W",  "#F1C40F"),
+        ("F", "White LED strip ×4",  "15A", "12 AWG", f"{_eb.WHITE_LIGHT_W} W",  "#F1C40F"),
         ("SC", "Shore charger IN",   "20A", "factory", "180 W", "#2E7D5A"),
     ]
 
@@ -1965,7 +1968,7 @@ def draw_sheet6():
 
     leader(ax_a, (NEMA_X + NEMA_W + 5), (NEMA_Y + NEMA_H / 2),
            (PLATE_W + 25), (NEMA_Y + NEMA_H / 2 + 10),
-           "NEMA 5-15R\nWEATHERPROOF INLET\n120V AC SHORE POWER",
+           "NEMA 5-15P\nWEATHERPROOF INLET\n120V AC SHORE POWER",
            fs=6.5, color=C_AC, ha="left", arrow_style="-|>", font=FONT)
 
     leader(ax_a, (DT_X + 20), (DT_Y),
@@ -2174,7 +2177,7 @@ def draw_sheet6():
               ha="center", **FONT)
 
     sbox(ax_c, 45, row_bot, 30, 9,
-         "PENETRATION BOX", "NEMA 5-15R inlet", fc=C_ALUM)
+         "PENETRATION BOX", "NEMA 5-15P inlet", fc=C_ALUM)
     sarrow(ax_c, 75, row_bot + 4.5, 100, col=C_AC)
 
     sbox(ax_c, 100, row_bot, 32, 9,
@@ -2393,7 +2396,7 @@ def draw_sheet7():
     # negative return
     wire([(BX, BY - 62), (BX, 250)]); dot(BX, 250)
     ground(BX + 130, 250); wire([(BX, 250), (BX + 130, 250)]); dot(BX + 130, 250)
-    txt(BX + 150, 232, "CHASSIS EARTH\n8ft stake + body bond", fs=5.6, ha="left", va="top")
+    txt(BX + 150, 232, "CHASSIS BOND (4 AWG)\n+ optional 8ft stake", fs=5.6, ha="left", va="top")
 
     # ═══ E-STOP CONTROL LOOP (holds K1 coil in) ═══
     CLY = 470

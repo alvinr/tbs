@@ -41,14 +41,16 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 
 from tbs_constants import C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE, C_PIPE_FITTING
-from tbs_constants import C_OUT, C_DIM, C_STEEL, DIAGRAMS_DIR, PUMP_PIPE_OD, PUMP_PIPE_WALL, EQPANEL_X, EQPANEL_H, DIAGRAM_DPI, FONT, C_WALL
+from tbs_constants import C_OUT, C_DIM, C_STEEL, DIAGRAMS_DIR, PUMP_PIPE_OD, PUMP_PIPE_WALL, DIAGRAM_DPI, FONT, C_WALL
+from tbs_constants import CPANEL_X, CPANEL_SHIRT_X, CPANEL_YD, CPANEL_W, CPANEL_Z0, CPANEL_H, CPANEL_Z1, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_SHIRT_H, IBC_FRAME_TOP_Z, IBC_FRAME_RHS, FLOOR_PLATE_T, IBC_FOOT_PLATE_T
 from tbs_constants import PWP_PANEL_NOTCH_BR, PWP_PANEL_NOTCH_TR
-from tbs_constants import EQPANEL_T, EQPANEL_Z_LO, CORRIDOR_W, WALKWAY_H, BB_H, SUMP_SUCTION_WALL_RUN_Z
+from tbs_constants import EQPANEL_T, CORRIDOR_W, WALKWAY_H, BB_H, SUMP_SUCTION_WALL_RUN_Z
 from tbs_constants import BB_OD, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, PWP_FILTER_HEAD_Z, PWP_SV01_X, PWP_SV01_Z, PWP_SROW_Z0, PWP_SV02_Z, PWP_DV02_Z, PWP_ACC2_X, PWP_ACC2_Z0, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_pipe_path as _tbs_pipe_path, valve_ball, valve_3way, valve_check, fmt_mm, fmt_dia, fmt_num
 import sys as _sys
 _sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "models"))
 import generate_corridor_water_panel as cwp   # corridor-panel geometry — single source for the side-section (was hard-coded + stale)
+import generate_pinhole_water_panel as pw     # owns the Cct-C distribution block on the rear panel
 from tbs_title_block import title_block
 
 
@@ -56,23 +58,23 @@ from water_3d import water_3d   # the live water.skp build, captured in-process 
 
 
 # ── Panel geometry ────────────────────────────────────────────────────────
+# Corridor front elevation: horizontal = Yd from the corridor near edge (PANEL_YD), vertical = Z AFF.
 PANEL_T      = EQPANEL_T    # plywood thickness (mm)
-PANEL_YD     = cwp.YD_NEAR  # 1046 — panel near edge Yd (mm from pinhole wall)
-PANEL_WALL_X = EQPANEL_X  # panel face X position (= EQPANEL_X)
+PANEL_YD     = cwp.YD_NEAR  # 1046 — corridor near edge Yd = the elevation's Yd origin
+BOARD_Y0     = CPANEL_YD - PANEL_YD   # 50.8 — rear panel + shirt near edge (between the rear uprights)
 from tbs_constants import WALKWAY_W   # standard walkway width (mm)
 WALKWAY_Z    = WALKWAY_H   # walkway grating top (mm AFF)
 
-# Panel face dimensions (new orientation: spans corridor)
-PANEL_W  = CORRIDOR_W   # face width (mm, Yd span: 1046–1316)
-PANEL_H  = EQPANEL_H  # face height (mm, =2060; Z span: 250–2310)
-PANEL_Z_AFF = EQPANEL_Z_LO  # panel bottom Z above finished floor
+PANEL_W  = CPANEL_W     # 165 — rear panel + shirt board width (Yd)
+PANEL_H  = CPANEL_H     # 2140 — rear panel board height
+SHIRT_H  = CPANEL_SHIRT_H   # 1575 — pump shirt height
+FRAME_BASE_Z = FLOOR_PLATE_T + IBC_FOOT_PLATE_T   # 20 — deep-box upright base
 
 # ── Shurflo 2088 pump dimensions ─────────────────────────────────────────
 PUMP_W   = 2 * cwp.PVB_R                  # 100 — upright body Ø (3D pump_unit)
 PUMP_BODY_H = cwp.PVB_H                   # 180 — body height
 PUMP_H   = cwp.PVB_H + cwp.PCAP_H         # 210 — body + head
 PORT_ZOFF = cwp.PVB_H - 18                # 162 — port centerline above the pump base (3D pz)
-from tbs_constants import PUMP_D   # depth from panel (mm) — real Shurflo 2088 (4.5")
 from tbs_constants import IBC_D    # IBC tote depth (mm) — used by the cross-section strip
 PUMP_GAP = 40    # vertical gap between pumps (mm)
 PORT_HALF = 30   # half of port-to-port spacing (mm)
@@ -105,23 +107,23 @@ R_PORT_OUT = R_COL - PORT_HALF       # 145 — left (outlet/discharge)
 # generate_corridor_water_panel.py).  All pumps centered on the corridor center
 # (3D Yd1181 → panel-Yd 135); IN/suction on the LEFT (panel-Yd 55 = 3D Yd1101,
 # faces -Yd / near wall), OUT/discharge on the RIGHT (panel-Yd 215 = 3D Yd1261).
-# Bottom→top: ACC-01 (dead-leg), P-01, P-04, P-05, P-03.  Panel-Z = (3D AFF Z) − 200.
+# Bottom→top: ACC-01 (dead-leg), P-01, P-04, P-05, P-03.  Z is the 3D Z AFF.
 PUMP_COL_C    = cwp.CTR_Y - PANEL_YD      # 135 — pump-column center (3D Yd1181)
 CORR_PORT_IN  = cwp.PIY - PANEL_YD        # 71.5 — IN port TIP (Shurflo 2088-554-144: 127mm across the tips)
 CORR_PORT_OUT = cwp.POY - PANEL_YD        # 198.5 — OUT port TIP
 LANE_IN  = cwp.PORT_TURN_YD_IN - PANEL_YD    # near-board suction riser lane (adapter + turn elbow off the IN tip)
 LANE_OUT = cwp.PORT_TURN_YD_OUT - PANEL_YD   # 237 — far-board discharge riser lane
 
-# Pump body bases (panel-Z = 3D AFF − 200):
-P01_Z = cwp.PSTACK["P-01"] - PANEL_Z_AFF   # P-01 Blue supply
-P04_Z = cwp.PSTACK["P-04"] - PANEL_Z_AFF   # P-02 Brown recycle (in the tray-drain pump's vacated corridor slot)
-P05_Z = cwp.PSTACK["P-05"] - PANEL_Z_AFF   # P-05 Brown drain
-P03_Z = cwp.PSTACK["P-03"] - PANEL_Z_AFF   # P-03 Waste drain
+# Pump body bases (Z AFF):
+P01_Z = cwp.PSTACK["P-01"]   # P-01 Blue supply
+P04_Z = cwp.PSTACK["P-04"]   # P-02 Brown recycle (in the tray-drain pump's vacated corridor slot)
+P05_Z = cwp.PSTACK["P-05"]   # P-05 Brown drain
+P03_Z = cwp.PSTACK["P-03"]   # P-03 Waste drain
 
 # ACC-01 — Ø127 × 200 cylinder at the very bottom, below P-01.
 ACC_YD = PUMP_COL_C
-ACC_Z  = cwp.ACC_Z0 - PANEL_Z_AFF       # ACC bottom (3D ACC_Z0)
-ACC_PORT_Z = cwp.ACC_PZ - PANEL_Z_AFF   # ACC IN/OUT port centerline (3D ACC_PZ)
+ACC_Z  = cwp.ACC_Z0       # ACC bottom (3D ACC_Z0)
+ACC_PORT_Z = cwp.ACC_PZ   # ACC IN/OUT port centerline (3D ACC_PZ)
 ACC_PORT_L = 30                          # ACC IN/OUT port stub length (= the 3D port cylinders)
 
 # ── PINHOLE WALL PANEL layout ────────────────────────────────────────────
@@ -161,15 +163,15 @@ C_WALL_HATCH = "#999999"
 
 # ── Layout ───────────────────────────────────────────────────────────────
 FW  = 13.0
-FH  = 33.0
+FH  = 34.5
 
 X_SHOW_L = -130
 X_SHOW_R = 400
 Z_SHOW_L = -100
-Z_SHOW_R = 2160
+Z_SHOW_R = 2300
 
 OX = 104
-OZ = 280
+OZ = 260
 
 
 def sx(x_mm):
@@ -294,6 +296,8 @@ def draw_ball_valve(x, z, label, color):
 # ═══════════════════════════════════════════════════════════════════════════
 def draw_corridor_panel():
     fig = _new_panel_fig()
+    EXIT_L = -70    # label column past the left corridor edge (near wall / walkway)
+    EXIT_R = 340    # label column past the right corridor edge (far wall / sealed end)
 
     # Title above panel
     ax.text(sx(PANEL_W / 2), sz(Z_SHOW_R) + 12,
@@ -301,26 +305,55 @@ def draw_corridor_panel():
             ha="center", va="bottom",
             fontsize=8, color=C_DIM, fontweight="bold", zorder=10, **FONT)
 
-    # 1. Panel outline (18mm plywood)
-    rect(0, 0, PANEL_W, PANEL_H,
-         C_PLY, C_PLY_EC, lw=2.0, zorder=3, alpha=0.5)
+    # 1. Deep-box frame (ghost): the corner uprights at both corridor edges + the rear ring rails.
+    S = IBC_FRAME_RHS
+    for y0 in (0, CORRIDOR_W - S):
+        rect(y0, FRAME_BASE_Z, S, IBC_FRAME_TOP_Z - FRAME_BASE_Z, C_FRAME_FILL, C_OUT, lw=0.6, zorder=2, alpha=0.25)
+    for z0 in (FRAME_BASE_Z, IBC_FRAME_TOP_Z - S):
+        rect(S, z0, CORRIDOR_W - 2 * S, S, C_FRAME_FILL, C_OUT, lw=0.6, zorder=2, alpha=0.25)
+    ax.plot([sx(0), sx(CORRIDOR_W)], [sz(0), sz(0)], color=C_OUT, lw=1.5, zorder=3)
+    leader(ax, sx(CORRIDOR_W - S / 2), sz(IBC_FRAME_TOP_Z - S / 2), sx(EXIT_R), sz(IBC_FRAME_TOP_Z + 40),
+           f"DEEP-BOX FRAME (ghost)\n2in SHS uprights + rings,\ntop Z={fmt_mm(IBC_FRAME_TOP_Z)}",
+           fs=5.0, color=C_DIM, ha="left", va="center", font=FONT)
 
-    # Panel label (near top)
-    ax.text(sx(PANEL_W / 2), sz(PANEL_H - 30),
-            f"{fmt_mm(PANEL_T)} EXTERIOR PLY\n{fmt_mm(PANEL_W)} x {fmt_mm(PANEL_H)}",
-            ha="center", va="top",
-            fontsize=5.5, color=C_PLY_EC, zorder=4, **FONT)
+    # 2. Rear panel (frame-bound, full height) + the pump shirt 36mm in front of it (both 18mm exterior ply).
+    rect(BOARD_Y0, CPANEL_Z0, PANEL_W, PANEL_H, C_PLY, C_PLY_EC, lw=1.6, zorder=3, alpha=0.45)
+    rect(BOARD_Y0, CPANEL_SHIRT_Z0, PANEL_W, SHIRT_H, C_PLY, C_PLY_EC, lw=1.4, zorder=3.5, alpha=0.6)
+    _rz = (CPANEL_Z1 + pw.DIST_BLOCK_Z) / 2                # open rear-panel face above the dist block
+    leader(ax, sx(BOARD_Y0 + PANEL_W / 2), sz(_rz), sx(EXIT_R), sz(_rz),
+           f"REAR PANEL — {fmt_mm(PANEL_T)} exterior ply\n{fmt_mm(PANEL_W)} × {fmt_mm(PANEL_H)}, face X={fmt_num(CPANEL_X)}",
+           fs=5.0, color=C_PLY_EC, ha="left", va="center", font=FONT)
+    _sz = (P05_Z + PUMP_H + P03_Z) / 2                     # shirt face in the P-05 / P-03 gap
+    leader(ax, sx(BOARD_Y0 + PANEL_W), sz(_sz), sx(EXIT_R), sz(_sz),
+           f"PUMP SHIRT — {fmt_mm(PANEL_T)} exterior ply\n{fmt_mm(PANEL_W)} × {fmt_mm(SHIRT_H)}, face X={fmt_num(CPANEL_SHIRT_X)}\n"
+           f"(pumps + ACC-01 mount to it)",
+           fs=5.0, color=C_PLY_EC, ha="left", va="center", font=FONT)
+
+    # 3. Cct-C 12V distribution block on the rear panel's front face, above the shirt (cables down the chase).
+    bx0, by0, bz0, _bdx, bdy, bdz = pw.dist_block_box()
+    rect(by0 - PANEL_YD, bz0, bdy, bdz, "#3A3A42", C_OUT, lw=1.0, zorder=7)
+    leader(ax, sx(by0 - PANEL_YD + bdy), sz(bz0 + bdz / 2), sx(EXIT_R), sz(bz0 + bdz / 2 + 25),
+           "12V DIST. BLOCK (Cct C1)\non the rear panel face,\ncables down the chase",
+           fs=5.0, color=C_OUT, ha="left", va="center", font=FONT)
 
     # ── #29 pump-run SIDE SUPPORT BOARDS — edge-on at the near/far corridor walls (this
     #    front-elevation plane cuts through them); each is an 18mm ply board recessed flush on
     #    TEK-screwed steel L-brackets (SP2), the risers P-clipped to it. NEAR wall = local Yd 0 (lower +
     #    upper board, the upper backing BV-02/BV-07); FAR wall = local Yd PANEL_W. Z extents from cwp.SB_*.
     SB_T = 18
-    for xb, z0b, z1b in ((0, cwp.SB_NEAR_Z[0], cwp.SB_NEAR_Z[1]), (0, cwp.SB_NEAR_UP_Z[0], cwp.SB_NEAR_UP_Z[1]), (PANEL_W - SB_T, cwp.SB_FAR_Z[0], cwp.SB_FAR_Z[1])):
-        rect(xb, z0b - PANEL_Z_AFF, SB_T, z1b - z0b, C_PLY, C_PLY_EC, lw=1.0, zorder=6, alpha=0.9)   # 3D AFF → panel Z
+    for xb, z0b, z1b in ((0, cwp.SB_NEAR_Z[0], cwp.SB_NEAR_Z[1]), (0, cwp.SB_NEAR_UP_Z[0], cwp.SB_NEAR_UP_Z[1]),
+                         (CORRIDOR_W - SB_T, cwp.SB_FAR_Z[0], cwp.SB_FAR_Z[1]), (CORRIDOR_W - SB_T, cwp.SB_FAR_UP_Z[0], cwp.SB_FAR_UP_Z[1])):
+        rect(xb, z0b, SB_T, z1b - z0b, C_PLY, C_PLY_EC, lw=1.0, zorder=6, alpha=0.9)
+    # S-05 / S-03 drain-pump switch boxes on the near-upper board (edge-on from here), toggle toward the corridor.
+    for pump, sw in (("P-05", "S-05"), ("P-03", "S-03")):
+        z0 = cwp.DSW_Z0[pump]
+        ax.add_patch(mpatches.Rectangle((sx(SB_T), sz(z0)), cwp.DSW_D, cwp.DSW_H, fc="none", ec="#6A6F74",
+                                        lw=0.9, ls=(0, (3, 1.5)), zorder=9))
+        ax.text(sx(SB_T + 4), sz(z0 + cwp.DSW_H - 4), f"{sw}\nSWITCH\nBOX", ha="left", va="top",
+                fontsize=4.0, color="#4A4F54", fontweight="bold", zorder=10, **FONT)
     ax.text(sx(SB_T + 6), sz((P05_Z + PUMP_H + P03_Z) / 2), "NEAR SIDE\nSUPPORT BOARDS\n(edge-on, on\nTEK-screwed\nL-brackets)",
             ha="left", va="center", fontsize=4.0, color=C_PLY_EC, zorder=9, **FONT)
-    ax.text(sx(PANEL_W + 8), sz(560), "FAR SIDE\nSUPPORT BOARD\n(edge-on)",
+    ax.text(sx(CORRIDOR_W + 8), sz(cwp.SB_FAR_Z[0] + 120), "FAR SIDE\nSUPPORT BOARDS\n(edge-on)",
             ha="left", va="center", fontsize=4.0, color=C_PLY_EC, zorder=9, **FONT)
 
     # ── PUMPS — SINGLE VERTICAL COLUMN ────────────────────────────────────
@@ -345,7 +378,7 @@ def draw_corridor_panel():
         rect(y0, ACC_PORT_Z - PIPE_OD / 2, ACC_PORT_L, PIPE_OD, C_PIPE_FILL, C_PIPE_EC, lw=0.5, zorder=Z_DISCH + 2)
 
     # ── Zone label ────────────────────────────────────────────────────────
-    ax.text(sx(PANEL_W + 8), sz((P01_Z + P03_Z + PUMP_H) / 2),
+    ax.text(sx(CORRIDOR_W + 8), sz(P05_Z + 60),
             "PUMP COLUMN\n(4 transfer pumps,\nupright, in line)",
             ha="left", va="center",
             fontsize=5.5, color=C_PUMP_EC, fontweight="bold", zorder=10, **FONT)
@@ -359,11 +392,9 @@ def draw_corridor_panel():
     #  in this elevation — their full routes are on Spine View A.
     # ════════════════════════════════════════════════════════════════
     W = water_3d()
-    EXIT_L = -70    # label column past the left panel edge (near wall / walkway)
-    EXIT_R = 340    # label column past the right panel edge (far wall / sealed end)
 
     def py(p):
-        return p[1] - PANEL_YD, p[2] - PANEL_Z_AFF
+        return p[1] - PANEL_YD, p[2]
 
     def endon(y, z, toward):
         r = PIPE_OD / 2 + 2
@@ -450,8 +481,10 @@ def draw_corridor_panel():
                     alpha=0.75, solid_capstyle="butt", ls=ls, zorder=Z_DISCH + 3)
 
     # ── DIMENSIONS ──────────────────────────────────────────────────
-    draw_dim_h(ax, sx(0), sx(PANEL_W), sz(-85),
-               f"{fmt_mm(PANEL_W)}", fs=6, color=C_DIM, font=FONT)
+    draw_dim_h(ax, sx(BOARD_Y0), sx(BOARD_Y0 + PANEL_W), sz(-40),
+               f"{fmt_mm(PANEL_W)} BOARDS", fs=5.5, color=C_DIM, font=FONT)
+    draw_dim_h(ax, sx(0), sx(CORRIDOR_W), sz(-85),
+               f"{fmt_mm(CORRIDOR_W)} CORRIDOR", fs=6, color=C_DIM, font=FONT)
     _p1z = P01_Z + PORT_ZOFF
     draw_dim_h(ax, sx(CORR_PORT_IN), sx(CORR_PORT_OUT), sz(P01_Z + PUMP_H + 40),
                f"{fmt_mm(CORR_PORT_OUT - CORR_PORT_IN)} PORT TIPS", fs=5, color=C_DIM, font=FONT)
@@ -461,31 +494,28 @@ def draw_corridor_panel():
                sz(P05_Z), sz(P05_Z + PUMP_H),
                f"{fmt_mm(PUMP_H)}", fs=5.5, color=C_DIM,
                right=True, font=FONT)
-    draw_dim_v(ax, sx(-30), sz(0), sz(PANEL_H),
-               f"{fmt_mm(PANEL_H)}", fs=7, color=C_DIM,
+    draw_dim_v(ax, sx(-30), sz(CPANEL_Z0), sz(CPANEL_Z1),
+               f"{fmt_mm(PANEL_H)} REAR PANEL (Z={fmt_num(CPANEL_Z0)}–{fmt_num(CPANEL_Z1)})", fs=6.0, color=C_DIM,
                right=False, font=FONT)
-    ax.text(sx(PANEL_W + 30), sz(0),
-            f"Z={PANEL_Z_AFF}\nAFF", ha="left", va="center",
-            fontsize=5.5, color=C_DIM, zorder=10, **FONT)
+    draw_dim_v(ax, sx(-52), sz(CPANEL_SHIRT_Z0), sz(CPANEL_SHIRT_Z1),
+               f"{fmt_mm(SHIRT_H)} SHIRT (Z={fmt_num(CPANEL_SHIRT_Z0)}–{fmt_num(CPANEL_SHIRT_Z1)})", fs=5.5, color=C_DIM,
+               right=False, font=FONT)
+    ax.text(sx(CORRIDOR_W + 8), sz(0), "FLOOR\nZ=0", ha="left", va="center",
+            fontsize=5.0, color=C_DIM, zorder=10, **FONT)
 
     # ── LEADERS ─────────────────────────────────────────────────────
     leader(ax,
-           sx(PUMP_COL_C - PUMP_W / 2), sz(P04_Z + PUMP_H / 2),
-           sx(X_SHOW_L + 10), sz(P04_Z + PUMP_H / 2 + 120),
+           sx(PUMP_COL_C + PUMP_W / 2), sz(P04_Z + PUMP_BODY_H / 2),
+           sx(EXIT_R), sz(P05_Z - 120),
            f"Shurflo 2088-554-144\n12V · 3.5 GPM · 45 PSI\n1/2\"-14 NPSM ports,\n"
            f"{fmt_mm(cwp.PUMP_YD_SPAN)} across the tips",
-           fs=5.5, color=C_PUMP_EC, font=FONT)
+           fs=5.5, color=C_PUMP_EC, ha="left", va="center", font=FONT)
     leader(ax,
            sx(ACC_YD - ACC_OD / 2), sz(ACC_Z + ACC_LEN / 2),
-           sx(ACC_YD - 200), sz(ACC_Z + ACC_LEN / 2 + 60),
+           sx(EXIT_L), sz(ACC_Z + ACC_LEN / 2 + 60),
            f"ACC-01: 0.75L ACCUM.\n{fmt_dia(ACC_OD)} × {fmt_mm(ACC_LEN)}",
-           fs=5.5, color=C_BLUE_EC, font=FONT)
-    max_depth = PUMP_D
-    leader(ax,
-           sx(PUMP_COL_C), sz(PANEL_H + 10),
-           sx(X_SHOW_L + 50), sz(PANEL_H + 40),
-           f"MAX PROTRUSION: {fmt_mm(max_depth)}\nFROM PANEL FACE (in -X)",
-           fs=5.5, color=C_NEW, font=FONT)
+           fs=5.5, color=C_BLUE_EC, ha="right", va="center", font=FONT)
+    pump_front_x = cwp.PXC - cwp.PVB_R
 
     # ── CROSS-SECTION STRIP ─────────────────────────────────────────
     _corridor_cross_section()
@@ -493,9 +523,15 @@ def draw_corridor_panel():
     # ── NOTES ───────────────────────────────────────────────────────
     notes = [
         "CORRIDOR PLUMBING PANEL — IBC PLUMBING CORRIDOR:",
-        f"1. Panel: {fmt_mm(PANEL_T)} exterior ply spanning corridor Yd={PANEL_YD}-{PANEL_YD + PANEL_W} ({fmt_mm(PANEL_W)}).",
-        f"2. Panel face at X={PANEL_WALL_X}, equipment protrudes toward open end (-X direction).",
-        f"3. Panel height: Z={PANEL_Z_AFF}-{fmt_mm(PANEL_Z_AFF + PANEL_H)} AFF ({fmt_mm(PANEL_H)}).",
+        f"1. Rear panel: {fmt_mm(PANEL_T)} exterior ply, {fmt_mm(PANEL_W)} × {fmt_mm(PANEL_H)}, recessed between the"
+        f" deep-box frame's rear uprights — front face X={fmt_num(CPANEL_X)}, Yd={fmt_num(CPANEL_YD)}–{fmt_num(CPANEL_YD + PANEL_W)},"
+        f" Z={fmt_num(CPANEL_Z0)}–{fmt_num(CPANEL_Z1)} AFF; screwed to the frame's angle brackets.",
+        f"2. Pump shirt: {fmt_mm(PANEL_T)} exterior ply, {fmt_mm(PANEL_W)} × {fmt_mm(SHIRT_H)}, front face X={fmt_num(CPANEL_SHIRT_X)},"
+        f" Z={fmt_num(CPANEL_SHIRT_Z0)}–{fmt_num(CPANEL_SHIRT_Z1)}; tied to the rear panel by {cwp.SHIRT_CLEAT_PLIES}-ply spacer blocks"
+        f" ({fmt_mm(CPANEL_X - CPANEL_SHIRT_X - PANEL_T)} cable chase). Its top stops under Fan A's baffle duct.",
+        f"3. Equipment hangs toward the walkway (−X): pump axis X={fmt_num(cwp.PXC)}, body front X={fmt_num(pump_front_x)}"
+        f" ({fmt_mm(CPANEL_SHIRT_X - pump_front_x)} proud of the shirt). The Cct C1 12V distribution block sits on the rear"
+        " panel face above the shirt; its bus and pump taps run down the chase.",
         "4. SINGLE vertical pump column (bottom→top): ACC-01, P-01 (Blue supply),"
         " P-02 (Brown recycle), P-05 (Brown drain), P-03 (Waste drain).",
         "5. ACC-01: 0.75L bladder accumulator on the Blue supply, dead-leg below P-01.",
@@ -508,10 +544,10 @@ def draw_corridor_panel():
         "8. P-02 pulls IBC-3 (Brown buffer) and discharges to ACC-02 (recycle-spray damper"
         " on the pinhole-wall skid) → BV-05 → spray bar.",
         "9. The tray-drain skid (P-04 · SV-02 · DV-02) is on the PINHOLE WALL panel, not here.",
-        f"10. Max protrusion: {fmt_mm(max_depth)}. The filter train + tray-drain skid are on the PINHOLE WALL panel.",
+        "10. Side support boards (edge-on here) carry the suction/discharge risers and the S-05 / S-03 drain-pump switch boxes.",
         "11. PIPE: 1/2\" PVC Sch-40 pump runs (solvent-weld) + threaded transitions at components; a braided flex"
         " jumper (gold; dashed where hidden behind the pump) on the first straight leg after each port turn."
-        f" Pumps + ACC cam-clamp to a {fmt_mm(cwp.EQT)} ply shirt; 4-bolt brackets.",
+        " Pumps + ACC mount to the shirt on 4-bolt brackets.",
         f"12. Pump-base Z (AFF): ACC-01 {cwp.ACC_Z0} · P-01 {cwp.PSTACK['P-01']} · P-02 {cwp.PSTACK['P-04']}"
         f" · P-05 {cwp.PSTACK['P-05']} · P-03 {cwp.PSTACK['P-03']}.",
     ]
@@ -519,7 +555,7 @@ def draw_corridor_panel():
                fs=6, wrap=80, width=425, color=C_DIM, title_color=C_NEW, font=FONT)
 
     # ── SYMBOL KEY ──────────────────────────────────────────────────
-    draw_symbol_key(ax, 575, 2540, r=11, row=58, fs=6.5, w=300)
+    draw_symbol_key(ax, 600, 1350, r=11, row=58, fs=6.5, w=300)
 
     # ── TITLE BLOCK ─────────────────────────────────────────────────
     title_block(ax, "CORRIDOR PANEL",
@@ -612,14 +648,14 @@ def _corridor_cross_section():
     for yd_edge in [IBC_NEAR_END, CORRIDOR_FAR]:
         ax.plot([cs_yd(yd_edge), cs_yd(yd_edge)], [cs_z(0), cs_z(Z_CS_MAX)],
                 color=C_IBC_CS_EC, lw=1.0, zorder=3)
-    panel_left_draw = cs_yd(IBC_NEAR_END)
-    panel_w_draw = (CORRIDOR_FAR - IBC_NEAR_END) / YD_MAX * CS_W_IN
+    panel_left_draw = cs_yd(CPANEL_YD)
+    panel_w_draw = PANEL_W / YD_MAX * CS_W_IN
     ax.add_patch(mpatches.Rectangle(
         (panel_left_draw, cs_z(40)),
         panel_w_draw, cs_z(200) - cs_z(40),
         fc=C_PLY, ec=C_PLY_EC, lw=1.5, zorder=5, alpha=0.7))
     ax.text(cs_yd((IBC_NEAR_END + CORRIDOR_FAR) / 2), cs_z(120),
-            f"{fmt_mm(PANEL_T)} PANEL\nSPANS CORRIDOR\n(Z={PANEL_Z_AFF}-{PANEL_Z_AFF + PANEL_H})",
+            "REAR\nPANEL\n+ SHIRT",
             ha="center", va="center",
             fontsize=4.0, color=C_PLY_EC, fontweight="bold", zorder=10, **FONT)
     draw_dim_h(ax, cs_yd(IBC_NEAR_END), cs_yd(CORRIDOR_FAR), cs_z(Z_CS_MAX + 10),

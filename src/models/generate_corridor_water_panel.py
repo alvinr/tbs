@@ -19,6 +19,7 @@ import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z
+from tbs_constants import CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, CPANEL_FRAME_X, CPANEL_X, CPANEL_CHASE_PLIES, CPANEL_SHIRT_X, CPANEL_W, CPANEL_H, CPANEL_X1_BOARD_TOP_Z, CPANEL_TOP_CLEAR, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_PUMP_CX
 from tbs_constants import IBC_BOX_DEPTH, ibc_endwall_ring_z
 from tbs_constants import IBC_ENDWALL_PLATED_YDS, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_DZ, ibc_endwall_ring_x
 from tbs_constants import IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, IBC_STRAP_W, IBC_STRAP_T, IBC_STRAP_PAIRS, ibc_strap_path, LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W
@@ -31,11 +32,11 @@ TOP_Z   = IBC_FRAME_TOP_Z                # 2280 — frame top (frame-bound: it d
 # Equipment-panel top — DROPPED to the underside of the Fan A exhaust baffle so the corridor is
 # open across the fan window (Z1900-2100), letting air pass THROUGH the panel to Fan A.  Tied to
 # the fan so it can't drift (was DV_Z+DVB=2191, a stale Phase-1 tie to the now-relocated DV-02).
-PANEL_TOP_Z = 1900   # rear panel top: clear under Fan A's baffle duct and the ceiling cable lanes
-YD_NEAR, YD_FAR = 1046, 1316             # plumbing-corridor edges
-FRONT_X = ov.IBC_COL_X - 20              # 4673 — front uprights on the wall-bar line
+PANEL_TOP_Z = CPANEL_SHIRT_Z1   # 1900 — pump-shirt top: clear under Fan A's baffle duct and the ceiling cable lanes
+YD_NEAR, YD_FAR = CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR   # plumbing-corridor edges
+FRONT_X = CPANEL_FRAME_X                 # 4673 — front uprights on the wall-bar line
 DEPTH   = IBC_BOX_DEPTH                  # deep box (≈⅓ tote depth)
-BACK_X  = FRONT_X + DEPTH                 # 5123 — the REAR panel plane (pumps mount here, face -X)
+BACK_X  = CPANEL_X                        # 5123 (= FRONT_X + DEPTH) — the REAR panel plane (pumps mount here, face -X)
 EQT     = ov.EQPANEL_T                    # 18mm ply
 
 # Frame base + FRONT bottom Yd-rail X-center, hoisted to module scope so the 2D corridor
@@ -412,7 +413,7 @@ def tote_straps():
 
 # Cut-defining Z/X bounds of the ply shirt + drain-riser spine — named so the Plywood Cut Sheets
 # generator derives the same piece sizes (single source; it can't drift from this model).
-SHIRT_Z0    = 325    # pump-shirt bottom Z (raised to clear the brown P-05 inlet elbow at z298-318)
+SHIRT_Z0    = CPANEL_SHIRT_Z0    # 325 — pump-shirt bottom Z (raised to clear the brown P-05 inlet elbow at z298-318)
 SPINE_Z0    = EXT_DRAIN_3_H - 40   # UPPER drain-riser spine bottom Z: cut just under the X3 clip — it carries only the far-face
                                    # X3 / X4 clips + the X1 run on its top edge (the risers moved to the lower spine on the near side)
 LOW_SPINE_Z = (280, 1600)          # LOWER drain-riser spine Z: bottom over the low waste merge tee (top Z267); top under the IBC-4
@@ -523,7 +524,7 @@ PVB_R, PVB_H, PCAP_H = 50, 180, 30       # vertical body radius / height, head/c
 PORT_REACH = PUMP_YD_SPAN / 2            # 63.5 — center → port tip (Shurflo 2088-554-144: 5.00in/127mm across the
                                          #   1/2in-14 NPSM male ports) → a 13.5mm port stub off the Ø100 body
 PORT_ADAPTER_L = 16.5                    # 1/2in FNPT×slip adapter threaded onto each port; the turn elbow seats on it
-PXC     = FACE_X - 120                    # pump body center X (upright, in front of the panel)
+PXC     = CPANEL_PUMP_CX                  # 5003 — pump body center X (upright, in front of the panel)
 BV_FWD_X = 4770                           # BV-02/BV-07 forward-loop riser X — pulled toward the walkway edge (near the front post inner face 4704.8) for operator reach (#29)
 Z_ACC0  = 1780                            # ACC-01 BOTTOM — raised clear of the pipe runs below it
 # Bottom-tier cap inflow: in through the cage mesh midway between the bottle top and the cage top rail, then up into
@@ -1014,7 +1015,7 @@ STN_DRAW_TEE_Z = STN_TEE_Z - TEE_ELBOW_GAP     # the draw tee (branch down) a fu
 DIP_FOOT_DZ = ov.IBC_PALLET_H + 30               # dip-tube foot above its tote's base: 30mm above the bottle floor — design choice
 DIP_FOOT_Z = IBC_Z0_TOP + DIP_FOOT_DZ            # top-tier (Blue) dip-tube foot
 SB_NEAR_UP_Z = (1260, 1950)                   # UPPER near board — backs BV-02 (P-05) + BV-07 (P-03) valves + risers; extended DOWN to the Z1300 P-05-inlet brown horizontal and UP to the Z1902 P-03 grey horizontal
-SB_FAR_UP_Z = (SB_NEAR_UP_Z[0], 2200)    # UPPER far board — backs the Blue valve-station risers; bottom level with the near-upper board's
+SB_FAR_UP_Z = (SB_NEAR_UP_Z[0], CPANEL_X1_BOARD_TOP_Z)    # UPPER far board — backs the Blue valve-station risers; bottom level with the near-upper board's
 SB_FAR_UP_BRK_Z0 = IBC_Z0_TOP + ov.IBC_PALLET_H + 5 + 25   # its lower brackets' center: the board foot sits beside the IBC-2
 #   pallet deck (top Z1310), and the bracket's landing leg behind the ply would cut into it, so those brackets sit 5mm above the deck
 X1_CROSS_Z = SB_FAR_UP_Z[1] + RP    # 2211 — the X1 crossing toward the station: over the (lowered) rear panel, then RESTING on the
@@ -1051,8 +1052,8 @@ ACC_PZ = ACC_Z0 + 28                        # ACC-01 IN/OUT port Z — at the BO
 def acc_in():  return (PXC, CTR_Y + ACC_R + 30, ACC_PZ)   # +Yd (from P-01 OUT)
 def acc_out(): return (PXC, CTR_Y - ACC_R - 30, ACC_PZ)   # −Yd (to the supply trunk)
 
-SHIRT_CLEAT_PLIES = 2                       # spacer blocks = 2 laminated layers of the 18mm ply
-SHIRT_X = BACK_X - (1 + SHIRT_CLEAT_PLIES) * EQT   # 5069 — pump-mount shirt front face: the chase behind it is exactly the
+SHIRT_CLEAT_PLIES = CPANEL_CHASE_PLIES      # 2 — spacer blocks = 2 laminated layers of the 18mm ply
+SHIRT_X = CPANEL_SHIRT_X                    # 5069 (= BACK_X - 3 plies) — pump-mount shirt front face: the chase behind it is exactly the
 #   2-ply spacer block deep (36mm); 2.5mm clear of the ACC-01 back (PXC + ACC_R)
 DV02X   = SHIRT_X - DVB / 2                  # 5028.5 — 3W-DV-02 box BACK mounts FLUSH on the (raised) shirt front
 #   face, so the shirt SUPPORTS DV-02; its feed + both run legs nudge +X to follow (toward the sealed end)
@@ -1085,10 +1086,11 @@ P05_LIFT_X, P05_CROSS_Z = 4900, 450   # P-05 inlet riser: rise before the pump c
 # ── 5mm ply-board CUT sizes (single source for every consumer: this model, the cut sheet, panel_layout).
 #    The board shrinks DOWN into its opening (frame/openings unchanged); positions stay on the opening edge.
 def _r5dn(v): v = round(v); return v - v % 5
-YW_CUT = _r5dn((YD_FAR - S) - (YD_NEAR + S))   # 165 — rear-panel + shirt board Yd width (opening 168)
-REAR_TOP_Z = X1_CROSS_Z - RP - 5                # rear panel top: just under the X1 crossing, which passes over it (no hole); the Cct-C
+YW_CUT = CPANEL_W                               # 165 — rear-panel + shirt board Yd width (opening 168)
+REAR_TOP_Z = X1_CROSS_Z - RP - CPANEL_TOP_CLEAR                # rear panel top: just under the X1 crossing, which passes over it (no hole); the Cct-C
 #   busbar mounts on its front face above the pump shirt (top PANEL_TOP_Z), and P-03 -> X4 gets a full hole (at the X4 port height)
-PH_CUT = _r5dn(REAR_TOP_Z - S)                 # rear-panel board height
+PH_CUT = CPANEL_H                              # rear-panel board height
+assert YW_CUT == _r5dn((YD_FAR - S) - (YD_NEAR + S)) and PH_CUT == _r5dn(REAR_TOP_Z - S), "CPANEL_W / CPANEL_H drifted from the board openings"
 BW_CUT = _r5dn(int(SB_X1 - SB_X0 - 2 * STEEL_ANGLE_T))   # 385 — pump-run board X length, between the two brackets' screw legs
 SB_NEAR_NOTCH = (PXC - RP - 12, SB_BX0 + BW_CUT, SB_NEAR_Z[0], 480)   # (x0, x1, z0, z1) — bottom +X corner notched around the ACC-01 Blue outlet drop (X=PXC); open to the board's +X end
 # Riser planes — the pipe back sits ~2.5mm off each board's corridor face (RP + gap), i.e. flush on it.

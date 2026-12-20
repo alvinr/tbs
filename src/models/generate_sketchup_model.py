@@ -38,6 +38,7 @@ import argparse
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "generators"))
 from tbs_constants import BA_PACK_W, EP_CTRL_FACE_YD, EP_ESTOP_DX, EP_ESTOP_Z, ESTOP_PLATE_T, ESTOP_PROUD, ESTOP_BTN_L, C_LEN, C_WID, C_HGT, WALL_T, PP_ESTOP_XY, PWR_PANEL_FACE_Y, PWR_PANEL_X, PWR_PANEL_Z, FAN_A_YD, FAN_A_H, DUCT_DEPTH, FAN_BODY_D, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, PROC_TRAY_FLOOR_Z_LOW, tray_floor_z, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_BRACKET_T, WALKWAY_BRACKET_H, CONTAINER_RIB_SPACING, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, PH_X, PH_H, PH_D, FP_X_L, FP_X_R, FP_H, FP_Y, RAIL_X_R, FP_RAIL_WEB, FP_RAIL_FLANGE, FP_RAIL_BUILD_BOT, FP_RAIL_GUIDE_GAP, FP_RAIL_ZC_BOT, FP_RAIL_ZC_TOP, FP_FILM_TOP, BAY_FRONT_X, BAY_WALL_T, PANEL_CENTER_T, PANEL_CORNER_T, PANEL_FLOOR_GAP, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, PIVOT_POST_OD, DRUM_CAGE_X0, DRUM_CAGE_X1, DRUM_CAGE_YD_L, DRUM_CAGE_YD_R, WALKWAY_NEAR_LIFTOUT_X_R, BB_OD, BB_H, EQPANEL_T, IBC_COL_X, IBC_H_1000, IBC_PALLET_H, BLUE_IBC_Y, IBC_FRAME_RHS, IBC_FRONT_BAR_D, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, FLOOR_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FRONT_FOOT_DX, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, FP_CORNER_SEAT_PLATE_T, DRUM_CX, DRUM_CY, DRUM_R, DRUM_H_LT, LT_HOUSING_R, LT_HOUSING_T, LT_DRUM_OR, LT_DRUM_T, LT_OPENING_DEG, EP_X, EP_H_HI, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_H, SHELF_T, SHELF_DEPTH, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_STOW_TOP_Z, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, FAN_BODY_D, FAN_A_YD, FAN_A_H, FAN_B_YD, FAN_B_H, DUCT_DEPTH, DUCT_HEIGHT, BV05_X, BV05_Z, BV06_Z, TAP_X, TAP_Z, TAP_PIPE_OD, PUMP_PIPE_OD, SPRAY_BAR_FEED_Z, SPRAY_BAR_TRAY_FLOOR, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_Z, SUMP_SUCTION_WALL_RUN_Z, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_YD, PWP_P02_X, PWP_SV01_X, PWP_WAIST_Z, PWP_SV01_Z, PWP_PANEL_X0, PWP_PANEL_X1, PWP_PANEL_Z0, PWP_PANEL_H, PWP_SROW_Z0, PWP_ACC2_X, PWP_ACC2_Z0, RWK_X_L, RWK_X_R, RWK_ARM_BOT, RWK_ARM_TOP, RWK_AH, RWK_ARM_W, RWK_BEARER_W, RWK_X_UP, RWK_J6_BOLT_ZS, RWK_J6_EP_H, RWK_RIBBON_NOTCH_YDS, PDH_PLATE_OD, PDH_RING_OD, PDH_PLATE_T, PDH_RING_T, PDH_ADAPT_OD, PDH_ADAPT_T, PDH_MOUNT_BC, PDH_MOUNT_N, PDH_SEAL_D, PDH_SEAL_GROOVE_W, PDH_SEAL_GROOVE_DEP, PH_INBOARD, PDH_MOUNT_BOLT_L, PDH_MOUNT_WASHER_T, PDH_MOUNT_WASHER_OD, PDH_MOUNT_HEAD_D, PDH_MOUNT_HEAD_H, BA_X, BA_D, BA_H_LO, BA_H_HI, SOLAR_ARRAY_Z, SOLAR_PANEL_W, SOLAR_PANEL_L, SOLAR_GAP, SOLAR_TILT_DEG
+from tbs_constants import SHELF_STAY_RISE, SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF
 from tbs_constants import HP_EPDM_W, HP_EPDM_GAP, PANEL_Z_TOP
 from generate_pinhole_disc_holder_model import ruby_annulus  # noqa: E402
 
@@ -474,19 +475,20 @@ def shelf():
     parts.append(ruby_box("Chem Shelf (board, deployed)",
                           SHELF_X_L, SHELF_YD_NEAR, z0,
                           SHELF_W, SHELF_DEPTH, SHELF_T, color=C_SHELF))
-    # spill lip — front edge + two ends
-    lip = 15
-    parts.append(ruby_box("Chem Shelf lip (front)",
-                          SHELF_X_L, SHELF_YD_FAR - 6, SHELF_H, SHELF_W, 6, lip, color=C_SHELF))
-    for ex in (SHELF_X_L, SHELF_X_R - 6):
+    # spill lip — 4 edges: front + back run the full width (the back one butts the hinge leaf), the ends between them
+    lt, back = SHELF_LIP_T, SHELF_YD_NEAR + SHELF_HINGE_LEAF
+    for nm, yd in (("front", SHELF_YD_FAR - lt), ("back", back)):
+        parts.append(ruby_box(f"Chem Shelf lip ({nm})",
+                              SHELF_X_L, yd, SHELF_H, SHELF_W, lt, SHELF_LIP_H, color=C_SHELF))
+    for ex in (SHELF_X_L, SHELF_X_R - lt):
         parts.append(ruby_box("Chem Shelf lip (end)",
-                              ex, SHELF_YD_NEAR, SHELF_H, 6, SHELF_DEPTH, lip, color=C_SHELF))
+                              ex, back + lt, SHELF_H, lt, SHELF_YD_FAR - lt - back - lt, SHELF_LIP_H, color=C_SHELF))
     # piano hinge along the back edge on the pinhole wall
     parts.append(ruby_cylinder("Chem Shelf piano hinge",                    # barrel under the board's back-bottom corner
                                SHELF_X_L, SHELF_YD_NEAR + 6, SHELF_H - SHELF_T - 6, 6, SHELF_W,
                                color=C_STEEL, axis="x"))
     # two SS chain stays — wall eye bolt (above the hinge) down to a front-corner eye bolt (tension)
-    stay_z = SHELF_H + 230
+    stay_z = SHELF_H + SHELF_STAY_RISE
     for sx in (SHELF_X_L + 30, SHELF_X_R - 30):
         parts.append(ruby_pipe("Chem Shelf chain stay (SS)",
                                (sx, SHELF_YD_NEAR, stay_z), (sx, SHELF_YD_FAR - 10, SHELF_H),
@@ -560,10 +562,10 @@ def lighting_wiring():
 
     # Colour-coded branch circuits — OWNED by the electrical model (em's per-circuit routing), so the
     # overview matches electrical.skp instead of re-drawing grey conduits. Each circuit leaves the TOP of
-    # its own coloured fuse's output screw and routes to its load. D (safelight) + G (white LED) are the ceiling-lighting
+    # its own coloured fuse's output screw and routes to its load. D (safelight) + F (white LED) are the ceiling-lighting
     # circuits; A/B (fans) are on the Fan-Wiring tag, C (pumps) via the master switch + pw.panel_power,
     # E (cooler/inverter) on the Electrical tag.
-    parts.append(em._multi_run("F", em.LED_ENDS))      # 3× white LED
+    parts.append(em._multi_run("F", em.LED_ENDS))      # 4× white LED
     parts.append(em._multi_run("D", em.SAFE_ENDS))     # 3× safelight
     # Cct C: connect fuse C DOWN to the master switch (the switched feed onward to the pumps is drawn by
     # pw.panel_power), so fuse C isn't left unconnected. SINGLE OWNER — shared with the electrical model.

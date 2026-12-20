@@ -43,7 +43,7 @@ from tbs_constants import FP_CORNER_SEAT_PLATE_W, FP_CORNER_SEAT_PLATE_T, FP_X_L
 from tbs_constants import FUSEBLK_SLOT_X, FUSEBLK_SCREW_IN, FUSEBLK_NEG_X, FUSEBLK_NEG_Z, FUSEBLK_NEG_STUD, FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z, FUSEBLK_SLOT, FUSEBLK_H
 from tbs_constants import IP65_ENCL_YD, EP_RISER_X, EP_RISER_W, EP_RISER_D, EP_RISER_JOG_Z
 from tbs_constants import FAN_B_ADAPT_W, FAN_B_ADAPT_H, FAN_B_ADAPT_T, FAN_B_ADAPT_SCR_Y, FAN_B_ADAPT_SCR_Z, LOUVRE_STUD_TRIM
-from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, BUSBAR_NEG_DZ, BUSBAR_POS_DZ, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, EQPANEL_X, EQPANEL_YD, EQPANEL_YD_SPAN, PUMP_H_HI, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
+from tbs_constants import FAN_A_BOX_D, FAN_A_BOX_T, FAN_A_BOX_FACE, FAN_A_BOX_TEK, LOUVRE_W, LOUVRE_H, LOUVRE_T, LOUVRE_CUT_W, LOUVRE_CUT_H, LOUVRE_STUD_PX, LOUVRE_STUD_PZ, LOUVRE_STUD_D, LOUVRE_STUD_L, LOUVRE_HOOD, LOUVRE_FILTER_D, EP_NEG_LANE_X, BA_X, BA_PACK_W, EP_CTRL_FACE_YD, ESTOP_BTN_D, ESTOP_BTN_L, ESTOP_NECK_D, ESTOP_PROUD, ESTOP_BODY_W, ESTOP_BODY_H, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, ESTOP_PLATE_T, ESTOP_WINDOW_W, ESTOP_WINDOW_H, EP_ESTOP_DX, EP_ESTOP_Z, LED_CH_W, LED_CH_H, IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D, IP65_ENCL_X, IP65_ENCL_Z0, SOLAR_ARRAY_Z, SOLAR_GAP, SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_T, SOLAR_PANEL_W, SOLAR_TILT_DEG, WALL_T, C_LEN, FAN_DIAM, EP_X, EP_W, EP_H_LO, EP_H_HI, EP_COL_W, EP_POST_Z, PV_DISC_X, PV_DISC_Z, EP_DISC_Z, BA_H_LO, BA_H_HI, BA_D, BA_TERM_INSET, C_CCT_C1, C_CCT_C2, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_Z, PWR_PANEL_D, PWR_PANEL_BOX_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FACE_Y, PWR_PANEL_FLANGE, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_VF, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PP_INLET_COVER, PP_DUPLEX_COVER, INVERTER_X, INVERTER_Z, INVERTER_W, INVERTER_H, INVERTER_D, SOLAR_ARRAY_X, SOLAR_ARRAY_YD, MPPT_W, MPPT_D, MPPT_H, FUSEBLK_W, FUSEBLK_D, BUSBAR_L, BUSBAR_W, BUSBAR_H, BUSBAR_NEG_DZ, BUSBAR_POS_DZ, M6006_FACE, M6006_BODY_D, M6006_KNOB_L, M6006_DIAL_D, M6006_PADDLE_W, CONTACTOR_W, CONTACTOR_D, CONTACTOR_H, MRBF_L, MRBF_W, MRBF_H, MRBF_X, MRBF_Z, CONTACTOR_X, SHORE_CHG_X, SHORE_CHG_Z, SHORE_CHG_W, SHORE_CHG_D, SHORE_CHG_H, BA_STACK_Z2, BA_SHELF_T, FAN_A_YD, FAN_A_H, FAN_A_EXT_FRAME, FAN_B_YD, FAN_B_H, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, DUCT_DEPTH, DUCT_HEIGHT, EVAP_W, EVAP_D, EVAP_H, EVAP_DUCT_X, EVAP_DUCT_Z, EVAP_DUCT_D, EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN, PULL_CORD_BOTTOM_Z
 
 TAGS = ["Context", "Context Loads", "Solar Array", "Power Core", "Battery", "External Panel",
         "Inverter", "Circuit Runs", "Clips", "Lighting", "Labels"]
@@ -85,23 +85,19 @@ CCT = {
 }
 
 # ── Load fixtures — geometry MATCHES the overview's lighting_wiring() (the plan) ──
-# White LED (Cct F): 4 COB strips — 3 over the tray (X≈600/2350 parallel to the drum-side
-# reds + 1 at the tray's X-center), + 1 rotated 90° running the IBC/plumbing corridor length.
-# The 3rd tray run takes Circuit F to ~8.8A, so its feed is rewired 14→12 AWG on a 15A fuse.
-# (x0,y0,w_x,w_yd)
-_TRAY_CX = (ov.PROC_TRAY_X_L + ov.PROC_TRAY_X_R) // 2   # 2454 — processing-tray X center
-LED_PANELS = [(600, 100, 40, ov.C_WID - 200),
-              (2350, 100, 40, ov.C_WID - 200),
-              (_TRAY_CX, 100, 40, ov.C_WID - 200),
-              (ov.IBC_COL_X, EQPANEL_YD - 20, ov.C_LEN - ov.IBC_COL_X - 43, 40)]
+# White LED (Cct F): 2 COB strips over the tray + 2 rotated 90° bracketing the plumbing corridor
+# (tbs_constants WHITE_LED_*). (x0,y0,w_x,w_yd)
+from tbs_constants import CPANEL_X, CPANEL_YD, CPANEL_W, CPANEL_SHIRT_Z1  # noqa: E402
+from tbs_constants import (WHITE_LED_LANE, WHITE_LED_TRAY_X, WHITE_LED_TRAY_YD, WHITE_LED_TRAY_L,  # noqa: E402
+                           WHITE_LED_CORR_YD, WHITE_LED_CORR_L)
+LED_PANELS = ([(x, WHITE_LED_TRAY_YD, WHITE_LED_LANE, WHITE_LED_TRAY_L) for x in WHITE_LED_TRAY_X]
+              + [(ov.IBC_COL_X, yd, WHITE_LED_CORR_L, WHITE_LED_LANE) for yd in WHITE_LED_CORR_YD])
 SAFE_XS = [500, 2250, 4150]
 # Circuit-drop endpoints (x, yd, z) — conduit lands per the overview.
-LED_ENDS = [(620, 100, ov.C_HGT - 40),
-            (2370, 100, ov.C_HGT - 40),
-            (_TRAY_CX + 20, 100, ov.C_HGT - 40),
-            (ov.IBC_COL_X + 60, EQPANEL_YD, ov.C_HGT - 40)]
+LED_ENDS = ([(x + WHITE_LED_LANE / 2, WHITE_LED_TRAY_YD, ov.C_HGT - 40) for x in WHITE_LED_TRAY_X]
+            + [(ov.IBC_COL_X + 60, yd + WHITE_LED_LANE / 2, ov.C_HGT - 40) for yd in WHITE_LED_CORR_YD])
 SAFE_ENDS = [(sx + 20, 100, ov.C_HGT - 25) for sx in SAFE_XS]
-# Ceiling pull-cord switches (D, G) — in the ~80mm clear band ahead of the pinhole wall, left of the
+# Ceiling pull-cord switches (D, F) — in the ~80mm clear band ahead of the pinhole wall, left of the
 # cooler-inlet take-off and right of the power panel's left edge, clear of the transport swing (tbs_constants PULL_SW_X). Single-sourced so electrical + overview draw the SAME switches.
 from tbs_constants import PULL_SW_X, PULL_SW_YD    # noqa: E402 — single-sourced (3D + every 2D sheet)
 
@@ -125,7 +121,7 @@ _FANB_BOX_X = 420   # Fan B wall-box X — shifted +120mm toward the pinhole to 
 LOADS = {
     "A": (_FAN_A_X, FAN_A_YD, _FAN_A_TOP),                          # Fan A, end wall
     "B": (_FANB_BOX_X, 22.5, FAN_B_H + 45),                          # Fan B wall box (entry on Cct B's trunk lane — no ceiling jog)
-    "C1": (EQPANEL_X, EQPANEL_YD + EQPANEL_YD_SPAN / 2, PUMP_H_HI),  # corridor pump zone @ panel
+    "C1": (CPANEL_X, CPANEL_YD + CPANEL_W / 2, CPANEL_SHIRT_Z1),  # corridor rear panel, above the pump shirt (Cct-C block)
     "E": (INVERTER_X + INVERTER_W / 2, INVERTER_D / 2, INVERTER_Z + INVERTER_H / 2),
 }
 
@@ -594,7 +590,7 @@ def context_loads():
                          FAN_B_H - 45, 80, 60, 90, color=CCT["B"][0], alpha=0.20))
     # (The Cct-C pump-zone ghost was removed: circuit_runs() now draws the REAL corridor pump
     # distribution via pw.panel_power() — dist block + bus + branches — so the ghost was both
-    # redundant and stale, sitting at the retired EQPANEL_X layout rather than the real cp pumps.)
+    # redundant and stale, sitting at a retired single-board layout rather than the real cp pumps.)
     # (The LED + safelight strips are now REAL fixtures — light_fixtures() — not ghosts; the fan
     # loads below stay ghosted since those fixtures live in other models.)
     return '\n'.join(p)
@@ -1336,8 +1332,8 @@ def solar_array():
 
 def circuit_runs():
     """Ceiling cable-trunking spine + the 7 color-coded circuits (A,B,C1,C2,D,E,F) to their loads.
-    Single-load circuits (A,B,C,E,F) trace fuse-block→load; the lighting circuits
-    (G white LED, D safelight) fan out to ALL three of their ceiling fixtures."""
+    Single-load circuits (A,B,C,E) trace fuse-block→load; the lighting circuits
+    (F white LED, D safelight) fan out to ALL of their ceiling fixtures."""
     p = [cable_trunking()]
     for cct in ("A", "B"):
         p.append(_run(cct, LOADS[cct]))
@@ -1348,7 +1344,7 @@ def circuit_runs():
     p.append(cct_c_feed())
     import generate_pinhole_water_panel as pw   # late: pw owns the Cct-C pump distribution (water panel)
     p.append(pw.panel_power(include_switch=False))
-    p.append(_multi_run("F", LED_ENDS))    # 3× white LED (incl. rotated IBC-end panel)
+    p.append(_multi_run("F", LED_ENDS))    # 4× white LED (2 tray + 2 corridor)
     p.append(_multi_run("D", SAFE_ENDS))   # 3× safelight
     p.append(fan_b_flex())
     p.append(circuit_returns())

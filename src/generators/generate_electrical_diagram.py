@@ -23,11 +23,14 @@ import os
 from tbs_constants import MSW_DX, MSW_BOX_ZC
 from tbs_constants import ESTOP_BTN_D, ESTOP_BODY_D, ESTOP_HOLE_D, ESTOP_PLATE_W, ESTOP_PLATE_H, EP_ESTOP_DX, EP_ESTOP_Z, IBC_COL_X, C_BLUE_IBC, C_EVAP, C_ELEC, C_BATT, C_PUMP, DIAGRAMS_DIR, PWR_PANEL_W, PWR_PANEL_H, PWR_PANEL_D, PWR_PANEL_SHROUD_T, PWR_PANEL_FLANGE, PWR_PANEL_FACE_Y, PWR_PANEL_PROUD, PWR_PANEL_SKIN_CLR, PWR_PANEL_BOX_D, PWR_PANEL_COVER_D, PWR_PANEL_COVER_T, PP_MC4_XS, PP_MC4_ZS, PP_ESTOP_XY, PP_INLET, PP_DUPLEX, PWR_PANEL_CUTOUT_W, PWR_PANEL_CUTOUT_H, EVAP_COOLER_W_AC, EVAP_COOLER_W_BUS, C_CCT_C1, C_CCT_C2, C_CCT_C_DK
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, draw_pipe_path, LBL_BG, fmt_mm, fmt_dia, fmt_num, fmt_in
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, draw_rect, draw_circle, LBL_BG, fmt_mm, fmt_dia, fmt_num, fmt_in
 from component_glyphs import (draw_mc4_bulkhead, draw_nema_inlet,
                               draw_wr_duplex_outlet)
 from tbs_constants import PUMP_YD_SPAN, PUMP_DRAW_W, PUMP_DRAW_A, SAFELIGHT_W, FAN_DRAW_W, FAN_FRAME_W, FAN_FRAME_H
 from tbs_constants import PH_FNO  # noqa: E402
+from tbs_constants import WHITE_LED_TRAY_X, WHITE_LED_TRAY_YD, WHITE_LED_TRAY_L, WHITE_LED_CORR_YD, WHITE_LED_CORR_L  # noqa: E402
+WL_TRAY_N, WL_CORR_N = len(WHITE_LED_TRAY_X), len(WHITE_LED_CORR_YD)
+WL_TRAY_XS = '/'.join(str(x) for x in WHITE_LED_TRAY_X)
 from tbs_constants import PULL_SW_X, PULL_SW_YD, DIAGRAM_DPI, FONT, C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WALL
 
 # ── Palette ───────────────────────────────────────────────────────────────────
@@ -316,7 +319,7 @@ def draw_sheet1():
         ("E", "EVAP COOLER\n(120V AC via inverter)",  "40A", "8 AWG", f"{EVAP_COOLER_W_BUS}W",
          f"Inverter→AC unit  |  GFCI  |  {fmt_dia(EVAP_DUCT_D)} duct (see §7.6)", C_EVAP_TINT),
         ("F", "WHITE LED STRIPS ×4\n(general lighting)",  "15A", "12 AWG", f"{_eb.WHITE_LIGHT_W}W",
-         "3 over tray (X=600/2350/2454) + 1 corridor COB strips  |  pull-cord switch  |  non-operational only", "#FFFFF0"),
+         f"{WL_TRAY_N} over tray (X={WL_TRAY_XS}) + {WL_CORR_N} along the corridor, COB strips  |  pull-cord switch  |  non-operational only", "#FFFFF0"),
     ]
 
     SP_X  = ex - 12.5      # spine x
@@ -442,7 +445,7 @@ def draw_sheet1():
 
 def draw_sheet2():
     from matplotlib.patches import Polygon as MplPolygon
-    from tbs_constants import C_LEN as TBS_C_LEN, C_WID as TBS_C_WID, FP_H, PH_X as TBS_PH_X, PH_D, PH_FNO, FP_X_L, FP_X_R, ZONE_L_END, ZONE_R_START, EVAP_DUCT_X, EVAP_DUCT_D, EP_X, EP_W, BA_X, BA_W, CORRIDOR_YD_NEAR, CORRIDOR_W, EQPANEL_W, EQPANEL_X, BB_OD, IBC_COL_X, IBC_W, IBC_D, BLUE_IBC_Y, IBC_FAR_Y, DRUM_D, DRUM_R, FAN_A_YD, FAN_B_YD, FP_Y, DIAGRAMS_DIR
+    from tbs_constants import C_LEN as TBS_C_LEN, C_WID as TBS_C_WID, FP_H, PH_X as TBS_PH_X, PH_D, PH_FNO, FP_X_L, FP_X_R, ZONE_L_END, ZONE_R_START, EVAP_DUCT_X, EVAP_DUCT_D, EP_X, EP_W, BA_X, BA_W, CORRIDOR_YD_NEAR, CORRIDOR_W, PUMP_X, CPANEL_ZONE_W, IBC_COL_X, IBC_W, IBC_D, BLUE_IBC_Y, IBC_FAR_Y, DRUM_D, DRUM_R, FAN_A_YD, FAN_B_YD, FP_Y, DIAGRAMS_DIR
     from calculate_energy_budget import WHITE_LIGHT_W
 
     # ── mm-first coordinate system ───────────────────────────────────────────
@@ -676,7 +679,7 @@ def draw_sheet2():
             color=C_OUT, zorder=8)
 
     # CORRIDOR PUMPS (Yd=1046) — P-01/02/03/05 + ACC (P-04 + the filters are on the pinhole wall)
-    equip(EQPANEL_X - BB_OD, CORRIDOR_YD_NEAR, EQPANEL_W, CORRIDOR_W,
+    equip(PUMP_X, CORRIDOR_YD_NEAR, CPANEL_ZONE_W, CORRIDOR_W,
           "C", C_PUMP, "Corridor pumps")
 
     # RIGHT END ZONE — 4× IBC in 2×2 stack
@@ -755,16 +758,14 @@ def draw_sheet2():
         ax.text(sl_dx + sl_dw + 30, (sl_dy1 + sl_dy2) / 2, "D",
                 ha="left", va="center", fontsize=6.5, fontweight="bold", color=C_OUT)
 
-    # ── White LED strips (Circuit F) — 4× COB runs: 3 over the tray + 1 corridor ──
+    # ── White LED strips (Circuit F) — 4× COB runs: 2 over the tray + 2 bracketing the corridor ──
     C_LED = "#FFFFF0"
     WL_STRIP_W = 20          # strip width (mm)
-    WL_TRAY_X  = [600, 2350, 2454]   # 3 N–S tray runs (X=600/2350 + tray-center 2454)
-    WL_TRAY_YD0, WL_TRAY_YD1 = 100, 2262            # full tray depth (Yd)
-    WL_CORR_X0, WL_CORR_X1, WL_CORR_YD = IBC_COL_X, 5850, 1026   # E–W IBC/plumbing-corridor run
-    # 3 tray strips — thin N–S rectangles
-    wl_ty1 = OY + wt + WL_TRAY_YD0 * S_yd
-    wl_ty2 = OY + wt + WL_TRAY_YD1 * S_yd
-    for wl_x in WL_TRAY_X:
+    WL_CORR_X0, WL_CORR_X1 = IBC_COL_X, IBC_COL_X + WHITE_LED_CORR_L   # E–W IBC/plumbing-corridor runs
+    # tray strips — thin N–S rectangles
+    wl_ty1 = OY + wt + WHITE_LED_TRAY_YD * S_yd
+    wl_ty2 = OY + wt + (WHITE_LED_TRAY_YD + WHITE_LED_TRAY_L) * S_yd
+    for wl_x in WHITE_LED_TRAY_X:
         wl_dx = ix(wl_x)
         wl_dw = max(WL_STRIP_W * S_xi, 40)
         ax.add_patch(mpatches.Rectangle((wl_dx, wl_ty1), wl_dw, wl_ty2 - wl_ty1,
@@ -772,12 +773,13 @@ def draw_sheet2():
         ax.text(wl_dx + wl_dw / 2, wl_ty1 - 20, "F",
                 ha="center", va="top", fontsize=6.5, fontweight="bold",
                 color=C_OUT, zorder=6)
-    # 1 corridor strip — thin E–W rectangle over the plumbing panel
+    # 2 corridor strips — thin E–W rectangles either side of the plumbing panel
     wl_cx0, wl_cx1 = ix(WL_CORR_X0), ix(WL_CORR_X1)
-    wl_cy = OY + wt + WL_CORR_YD * S_yd
     wl_cd = max(WL_STRIP_W * S_yd, 40)
-    ax.add_patch(mpatches.Rectangle((min(wl_cx0, wl_cx1), wl_cy), abs(wl_cx1 - wl_cx0), wl_cd,
-                 fc=C_LED, ec=C_OUT, lw=0.8, zorder=5, alpha=0.9))
+    for wl_yd in WHITE_LED_CORR_YD:
+        wl_cy = OY + wt + wl_yd * S_yd
+        ax.add_patch(mpatches.Rectangle((min(wl_cx0, wl_cx1), wl_cy), abs(wl_cx1 - wl_cx0), wl_cd,
+                     fc=C_LED, ec=C_OUT, lw=0.8, zorder=5, alpha=0.9))
     ax.text((wl_cx0 + wl_cx1) / 2, wl_cy + wl_cd + 15, "F",
             ha="center", va="bottom", fontsize=6.5, fontweight="bold",
             color=C_OUT, zorder=6)
@@ -815,7 +817,7 @@ def draw_sheet2():
 
     # ── Circuit runs off the trunk, in their circuit colors, from the 3D model's own route points (plan = X, Yd) ──
     DUCT_CX = ix(EVAP_DUCT_X)
-    PUMP_CX = ix((EQPANEL_X - BB_OD) + EQPANEL_W / 2)
+    PUMP_CX = ix(PUMP_X + CPANEL_ZONE_W / 2)
     _sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models"))
     import generate_electrical_model as em
     import generate_pinhole_water_panel as pw
@@ -885,11 +887,11 @@ def draw_sheet2():
            f"Evap cooler (E)\n120V AC {EVAP_COOLER_W_AC}W via inverter\nExternal + duct",
            fs=6.5, color=C_EVAP)
     # LED strips — Cct F (label the middle tray strip)
-    led_mid_cx = ix(WL_TRAY_X[1])
-    led_mid_cy = OY + wt + (WL_TRAY_YD1 * 0.5) * S_yd
-    leader(ax, ix(WL_TRAY_X[0]), led_mid_cy,
-           ix(WL_TRAY_X[0]) + 100, OY + cwid * 0.40,
-           "LED strips (F)\n4× COB  4000K white\n3 tray + 1 corridor",
+    led_mid_cx = ix(WHITE_LED_TRAY_X[-1])
+    led_mid_cy = OY + wt + ((WHITE_LED_TRAY_YD + WHITE_LED_TRAY_L) * 0.5) * S_yd
+    leader(ax, ix(WHITE_LED_TRAY_X[0]), led_mid_cy,
+           ix(WHITE_LED_TRAY_X[0]) + 100, OY + cwid * 0.40,
+           f"LED strips (F)\n{WL_TRAY_N + WL_CORR_N}× COB  4000K white\n{WL_TRAY_N} tray + {WL_CORR_N} corridor",
            fs=6.5, color="#808000")
     # External power panel
     leader(ax, PP_DX + PP_DW * 4/5, PP_DY + (PP_DH * 0.5),
@@ -950,7 +952,7 @@ def draw_sheet2():
         ("E",     C_EVAP,    "EVAP COOLER — Cct E",
          f"120V AC {EVAP_COOLER_W_AC}W via inverter ({EVAP_COOLER_W_BUS}W on 12V bus)  |  40A / 8 AWG DC + GFCI  |  duct at X={fmt_mm(EVAP_DUCT_X)}"),
         ("F",     C_LED,     "WHITE LED STRIPS — Cct F",
-         f"4× COB strips (3 tray + 1 corridor)  |  15A / 12 AWG / {WHITE_LIGHT_W}W  |  Pull-cord switch, non-operational only"),
+         f"{WL_TRAY_N + WL_CORR_N}× COB strips ({WL_TRAY_N} tray + {WL_CORR_N} corridor)  |  15A / 12 AWG / {WHITE_LIGHT_W}W  |  Pull-cord switch, non-operational only"),
         ("D/F",   C_SWITCH,  "PULL-CORD SWITCHES",
          f"Pull-chain switches (relay coils)  |  D=safelight, F=white light  |  Left of EP (cleared), X≈{round(PS_X_MM)}mm"),
         ("EXT\nPWR",C_ALUM,"EXTERNAL POWER PANEL",
@@ -1293,13 +1295,13 @@ def draw_sheet3():
            f"Pull-cord switches\nD = safelight (red)\nF = white light\nCords end ~{fmt_mm(PULL_CORD_BOTTOM_Z)} AFF\n(above the deployed shelf)",
            fs=6.5, color="#606080")
 
-    # ── LED strips (ceiling-mounted) — 3 tray runs end-on + 1 corridor run in-plane ──
-    # The 3 tray strips run N–S (perpendicular to this X–Z elevation) → shown end-on as
-    # small marks; the corridor strip runs E–W (in-plane) → a thin horizontal strip.
+    # ── LED strips (ceiling-mounted) — 2 tray runs end-on + 2 corridor runs in-plane ──
+    # The tray strips run N–S (perpendicular to this X–Z elevation) → shown end-on as
+    # small marks; the corridor strips run E–W (in-plane, one behind the other) → a thin horizontal strip.
     LED_H_MM = 20    # strip thickness shown in elevation
     LED_Z = C_HGT - TK_H_MM - LED_H_MM - 10   # just below trunking
-    LED3_TRAY_X = [600, 2350, 2454]
-    LED3_CORR_X0, LED3_CORR_X1 = IBC_COL_X, 5850
+    LED3_TRAY_X = WHITE_LED_TRAY_X
+    LED3_CORR_X0, LED3_CORR_X1 = IBC_COL_X, IBC_COL_X + WHITE_LED_CORR_L
     LED3_MARK_MM = 70   # end-on mark width (mm)
     C_LED = "#FFFFF0"
     for lp_x in LED3_TRAY_X:
@@ -1311,7 +1313,7 @@ def draw_sheet3():
                 color=C_OUT, zorder=6)
         ax.plot([lx + LED3_MARK_MM / 2, lx + LED3_MARK_MM / 2], [LED_Z + LED_H_MM, tk_y],
                 color=C_PIPE, lw=2.0, solid_capstyle="round", zorder=4)
-    # Corridor strip — in-plane, spans X≈4674→5850 at ceiling Z
+    # Corridor strips — in-plane at ceiling Z
     cx0, cx1 = wx(LED3_CORR_X0), wx(LED3_CORR_X1)   # mirrored
     corr_lx, corr_lw = min(cx0, cx1), abs(cx1 - cx0)
     ax.add_patch(mpatches.Rectangle((corr_lx, LED_Z), corr_lw, LED_H_MM,
@@ -1323,11 +1325,11 @@ def draw_sheet3():
             color=C_PIPE, lw=2.0, solid_capstyle="round", zorder=4)
 
     # LED strip leader (label the middle tray strip)
-    mid_led_cx = wx(LED3_TRAY_X[1])
+    mid_led_cx = wx(LED3_TRAY_X[-1])
     mid_led_cz = (LED_Z + LED_H_MM)
     leader(ax, mid_led_cx, mid_led_cz - 40,
            mid_led_cx - 600, mid_led_cz - 200,
-           "LED strips (F)\n4× COB 4000K\n3 tray + 1 corridor",
+           f"LED strips (F)\n{WL_TRAY_N + WL_CORR_N}× COB 4000K\n{WL_TRAY_N} tray + {WL_CORR_N} corridor",
            fs=6.5, color="#808000")
 
     # ── Safelight strips — three ceiling-mounted N–S strips ───
@@ -1420,7 +1422,7 @@ def draw_sheet3():
         ("#F5C8A0", "WATER PUMPS",   f"Cct C1/C2  |  P-01/02/03/05 corridor (C1, Yd={CORRIDOR_YD_NEAR}–{CORRIDOR_YD_NEAR + CORRIDOR_W}) + P-04 tray drain (C2, filter skid)"),
         (C_EVAP,    "DUCT PENETRATION",  f"Cct E  |  {fmt_dia(EVAP_DUCT_D)}mm at X={EVAP_DUCT_X}, Z={fmt_mm(EVAP_DUCT_Z)}  |  Evap cooler external"),
         (C_ALUM,    "EXT POWER PANEL",   f"Penetration box  |  X={PWR_PANEL_X}–{PWR_PANEL_X+PWR_PANEL_W}  |  3×MC4 + NEMA"),
-        ("#FFFFF0", "LED STRIPS (F)",    "4× COB 4000K  |  Ceiling-mount  |  3 tray (X=600/2350/2454) + 1 corridor"),
+        ("#FFFFF0", "LED STRIPS (F)",    f"{WL_TRAY_N + WL_CORR_N}× COB 4000K  |  Ceiling-mount  |  {WL_TRAY_N} tray (X={WL_TRAY_XS}) + {WL_CORR_N} corridor"),
         ("#E0E0FF", "PULL SWITCHES",     f"Ccts D & F  |  SPST 6A  |  X≈{round(PS_X_MM)}mm  |  Cord to ~{fmt_mm(PULL_CORD_BOTTOM_Z)} AFF"),
         ("#FFD700", "SAFELIGHT (D)",     f"3× red LED strips  |  Ceiling N–S  |  X≈{', '.join(str(x) for x in SL3_POSITIONS)}"),
     ]
@@ -1441,7 +1443,7 @@ def draw_sheet3():
         f"in the IBC corridor (Yd={CORRIDOR_YD_NEAR}), P-04 + the 3-stage filters on the pinhole wall; evap cooler external via duct.",
         f"2. Cable trunking runs horizontally at the ceiling corner rail (Z\u2248{fmt_mm(TK_Z)}). Drop conduits (10mm corrugated, shown dashed) descend to each device.",
         f"3. Pull-cord switches at ceiling height, cords hang to ~{fmt_mm(PULL_CORD_BOTTOM_Z)} AFF (clear above the deployed shelf). D=safelight (red), F=white light.",
-        "4. LED strips (Circuit F) are ceiling-mounted — 3 over the processing tray + 1 along the IBC/plumbing corridor. Connected to Circuit F via trunking. Non-operational only.",
+        f"4. LED strips (Circuit F) are ceiling-mounted — {WL_TRAY_N} over the processing tray + {WL_CORR_N} along the IBC/plumbing corridor. Connected to Circuit F via trunking. Non-operational only.",
     ]
     key_bottom = KY - 100 - (len(key_items) - 1) * 220 - 120
     notes_y_top = key_bottom - 120
@@ -1466,14 +1468,14 @@ def draw_sheet3():
 def draw_sheet4():
     """SHEET 4 — Corridor Plumbing-Panel Pump Power (Circuit C1 — corridor), scale elevation.
 
-    Engineering elevation of the corridor plumbing panel (matches panel-layout.png):
-    the single vertical pump column (ACC-01 + P-01/P-02/P-05/P-03) drawn to scale,
-    powered from a 12V distribution block that is fed from the MASTER pump switch on
-    the EP (electrical panel) via the ceiling trunk → curved-elbow branches to each
-    pump. The two drain pumps (P-05, P-03) are switched locally by S-05 / S-03 on the
-    near-upper side board, so they are off during a wash. P-04 (Tray drain) is on
-    its own circuit C2 to the pinhole-wall filter skid (not drawn here). Routing follows pipe
-    conventions (parallel-wall conduit + curved elbow fittings, never hard corners).
+    Engineering elevation of the corridor plumbing panel as built in 3D (matches panel-layout.png):
+    the rear panel + pump shirt and the single vertical pump column (ACC-01 + P-01/P-02/P-05/P-03)
+    drawn to scale, powered from the 12V distribution block on the rear panel's face above the
+    shirt, fed from the MASTER pump switch on the EP via the ceiling trunk. The Cct-C runs are
+    projected from the live 3D build: the bus drops down the shirt/rear-panel chase and taps
+    into each pump's back; the drain pumps' leads (P-05, P-03) loop out through the shirt to
+    S-05 / S-03 on the near-upper side board, so they are off during a wash. P-04 (Tray drain)
+    is on its own circuit C2 to the pinhole-wall filter skid (not drawn here).
     """
     from tbs_constants import DIAGRAMS_DIR
     import generate_panel_layout as pl
@@ -1484,14 +1486,30 @@ def draw_sheet4():
     ax.set_aspect("equal")
     ax.axis("off")
 
-    PW, PH = pl.PANEL_W, pl.PANEL_H                       # 270 × 2060 (to scale)
-    pcx, pw, ph = pl.PUMP_COL_C, PUMP_YD_SPAN, pl.PUMP_H  # column center · 127 across the port tips (datasheet envelope) × body + head
-    p_left = pcx - pw / 2                                 # 71.5 — pump left edge
+    import generate_corridor_water_panel as cwp
+    import generate_pinhole_water_panel as pw
+    import generate_electrical_model as em
+    from water_3d import water_3d
+    from tbs_constants import CORRIDOR_W, CPANEL_Z0, CPANEL_Z1, CPANEL_SHIRT_Z0, CPANEL_SHIRT_Z1, CPANEL_SHIRT_X, CPANEL_X, IBC_FRAME_RHS, IBC_FRAME_TOP_Z, EQPANEL_T
+    PW, PH = pl.PANEL_W, pl.PANEL_H                       # rear panel + shirt board width × rear-panel height (to scale)
+    Y0 = pl.PANEL_YD                                      # corridor near edge = drawing Yd origin; vertical = Z AFF
+    pcx, pw_, ph = pl.PUMP_COL_C, PUMP_YD_SPAN, pl.PUMP_H  # column center · 127 across the port tips (datasheet envelope) × body + head
+    p_left = pcx - pw_ / 2                                # pump envelope left edge
 
-    # ── Panel (to scale) ──
-    ax.add_patch(R((0, 0), PW, PH, fc="#EFE6CC", ec=C_OUT, lw=1.6, zorder=2))
-    leader(ax, 0, PH - 55, -95, PH + 15,
-           f"CORRIDOR PLUMBING\nPANEL — {fmt_mm(pl.PANEL_T)} ply\n{fmt_num(PW)} × {fmt_mm(PH)}", fs=6.2, color=C_OUT, ha="right")
+    # ── Deep-box frame uprights (ghost) + rear panel + pump shirt (to scale, from the 3D) ──
+    S = IBC_FRAME_RHS
+    for y0 in (0, CORRIDOR_W - S):
+        ax.add_patch(R((y0, pl.FRAME_BASE_Z), S, IBC_FRAME_TOP_Z - pl.FRAME_BASE_Z, fc="#D8D8DE", ec="#9A9AA2", lw=0.6, zorder=1))
+    ax.add_patch(R((pl.BOARD_Y0, CPANEL_Z0), PW, PH, fc="#EFE6CC", ec=C_OUT, lw=1.4, zorder=2))
+    ax.add_patch(R((pl.BOARD_Y0, CPANEL_SHIRT_Z0), PW, pl.SHIRT_H, fc="#E4D8B4", ec=C_OUT, lw=1.1, zorder=2.5))
+    ax.plot([0, CORRIDOR_W], [0, 0], color=C_OUT, lw=1.4, zorder=2)
+    leader(ax, pl.BOARD_Y0, CPANEL_Z1 - 40, -95, CPANEL_Z1 + 60,
+           f"REAR PANEL — {fmt_mm(pl.PANEL_T)} ply\n{fmt_num(PW)} × {fmt_mm(PH)}, face X={fmt_num(CPANEL_X)}", fs=6.0, color=C_OUT, ha="right")
+    leader(ax, pl.BOARD_Y0, CPANEL_SHIRT_Z0 + 60, -95, CPANEL_SHIRT_Z0 + 60,
+           f"PUMP SHIRT — {fmt_mm(pl.PANEL_T)} ply\n{fmt_num(PW)} × {fmt_mm(pl.SHIRT_H)}, face X={fmt_num(CPANEL_SHIRT_X)}\n"
+           f"(Cct C bus runs in the {fmt_mm(CPANEL_X - CPANEL_SHIRT_X - EQPANEL_T)} chase behind it)", fs=5.6, color=C_OUT, ha="right")
+    sb0, sb1 = cwp.SB_NEAR_UP_Z
+    ax.add_patch(R((0, sb0), EQPANEL_T, sb1 - sb0, fc="#E4D8B4", ec="#A09060", lw=0.8, zorder=3))
 
     # ── ACC-01 (passive accumulator — unpowered, drawn for context) ──
     ax.add_patch(mpatches.FancyBboxPatch((pl.ACC_YD - pl.ACC_OD / 2, pl.ACC_Z), pl.ACC_OD, pl.ACC_LEN,
@@ -1499,47 +1517,54 @@ def draw_sheet4():
     ax.text(pl.ACC_YD, pl.ACC_Z + pl.ACC_LEN / 2, "ACC-01", ha="center", va="center",
             fontsize=6.6, fontweight="bold", zorder=8)
 
-    # ── Pumps (single vertical column, real Z) + electrical terminals ──
+    # ── Pumps (single vertical column, real Z) ──
     pumps = [("P-01", pl.P01_Z, "Blue supply"), ("P-02", pl.P04_Z, "Brown recycle"),
              ("P-05", pl.P05_Z, "Brown drain"), ("P-03", pl.P03_Z, "Waste drain")]
-    term = {}
     for nm, zb, sub in pumps:
-        ax.add_patch(R((p_left, zb), pw, ph, fc="#B4B4BC", ec=C_OUT, lw=1.3, zorder=6))
+        ax.add_patch(R((p_left, zb), pw_, ph, fc="#B4B4BC", ec=C_OUT, lw=1.3, zorder=6))
         ax.text(pcx, zb + ph / 2 + 14, nm, ha="center", va="center", fontsize=9, fontweight="bold", zorder=8)
         ax.text(pcx, zb + ph / 2 - 35, sub, ha="center", va="center", fontsize=5.4, color="#444", zorder=8)
-        tz = zb + ph / 2
-        ax.add_patch(R((p_left - 15, tz - 13), 15, 26, fc="#242424", ec=C_OUT, lw=0.8, zorder=7))
-        term[nm] = (p_left - 15, tz)                      # terminal left face (branch lands here)
 
-    # ── 12V distribution block: full-width header bar (fed from the EP master switch) ──
-    mcx = PW / 2
-    ax.add_patch(R((6, 1866), PW - 12, 96, fc="#5A5A64", ec=C_OUT, lw=1.2, zorder=7))
-    ax.text(mcx, 1930, "12V DIST. BLOCK", ha="center", va="center", fontsize=6.0,
-            color="white", fontweight="bold", zorder=9)
-    ax.text(mcx, 1892, "from EP master sw", ha="center", va="center", fontsize=5.0,
-            color="#DADADA", zorder=9)
+    # ── 12V distribution block on the rear panel's front face, above the shirt ──
+    _bx, by0, bz0, _bdx, bdy, bdz = pw.dist_block_box()
+    ax.add_patch(R((by0 - Y0, bz0), bdy, bdz, fc="#5A5A64", ec=C_OUT, lw=1.2, zorder=7))
+    leader(ax, by0 - Y0, bz0 + bdz / 2, -95, bz0 + bdz / 2 + 20,
+           "12V DIST. BLOCK\non the rear panel face", fs=6.0, color=C_OUT, ha="right")
 
-    # ── Circuit-C feed (switched at the EP master switch) into the block ──
-    draw_pipe_path(ax, [mcx, mcx], [PH + 300, 1962], 17, 2.5, fc=CC, ec=CDK, zorder=5)
-    ax.text(mcx, PH + 330, "CIRCUIT C1 · 12 AWG · 15A\n(switched at the EP 2-pole master switch,\nvia ceiling trunk)",
+    # ── Circuit-C wiring, projected from the 3D (water_3d): solid in front of the shirt, dashed where it runs in
+    #    the chase behind it; a dot where a run turns along X (end-on) into a pump back or a switch gland. ──
+    W = water_3d()
+    chase_x = CPANEL_SHIRT_X + EQPANEL_T - 1
+    for name, wps in W["runs"].items():
+        if not name.startswith("Cct C"):
+            continue
+        for a, b in zip(wps, wps[1:]):
+            if min(a[0], b[0]) < cwp.FRONT_X - 300:       # the EP / skid end of a run is off this elevation
+                continue
+            ya, yb = max(a[1] - Y0, -80), max(b[1] - Y0, -80)
+            if abs(ya - yb) < 0.5 and abs(a[2] - b[2]) < 0.5:
+                ax.add_patch(Circle((yb, b[2]), 6, fc=CC, ec=CDK, lw=0.6, zorder=11))
+                continue
+            za, zb_ = a[2], b[2]
+            cuts = [za, CPANEL_SHIRT_Z1, zb_] if min(za, zb_) < CPANEL_SHIRT_Z1 < max(za, zb_) else [za, zb_]
+            for z0, z1 in zip(cuts, cuts[1:]):                # behind the shirt only up to its top
+                hidden = min(a[0], b[0]) > chase_x and max(z0, z1) <= CPANEL_SHIRT_Z1
+                ax.plot([ya, yb], [z0, z1], color=CC, lw=2.0, ls=(0, (3, 2)) if hidden else "-",
+                        solid_capstyle="round", zorder=10 if not hidden else 5.5)
+    ax.text(pcx, em.TRUNK_Z + 40, "CIRCUIT C1 · 12 AWG · 15A\n(switched at the EP 2-pole master switch,\nvia the ceiling trunk)",
             ha="center", va="bottom", fontsize=6.4, color=CC, fontweight="bold")
+    _bus_z = (pl.P05_Z + ph + pl.P03_Z) / 2
+    leader(ax, pcx, _bus_z, CORRIDOR_W + 70, _bus_z + 250,
+           "Cct C bus — down the chase\n(dashed: behind the shirt);\n● = tap into the pump back",
+           fs=5.8, color=CC, ha="left")
 
-    # ── Curved-elbow branch conduits: block → each pump terminal. Own lane each, longest
-    #    drop = outermost, so runs never cross (each stops at its pump). ──
-    lanes = {"P-01": 16, "P-02": 26, "P-05": 36, "P-03": 46}
-    for nm, zb, sub in pumps:
-        ln = lanes[nm]
-        tx, tz = term[nm]
-        draw_pipe_path(ax, [ln, ln, tx], [1866, tz, tz], 12, 1.8, fc=CC, ec=CDK, zorder=4)
-
-    # ── Drain-pump switches in the P-05 / P-03 branches (physically on the near-upper side board) ──
-    s05z = (pl.P05_Z + ph + pl.P03_Z) / 2                 # in the gap between the P-05 and P-03 bodies
-    for nm, sw, sz, lz, side in (("P-05", "S-05", s05z, s05z - 60, "BV-02"), ("P-03", "S-03", 1848, 1790, "BV-07")):
-        ln = lanes[nm]
-        ax.add_patch(R((ln - 8, sz - 9), 16, 18, fc="#2C2C2C", ec=C_OUT, lw=0.9, zorder=9))
-        ax.add_patch(R((ln - 4, sz - 5), 8, 10, fc="#C0392B", ec="none", zorder=10))
-        leader(ax, ln - 8, sz, -95, lz, f"{sw} — {nm} drain switch\n(near-upper side board,\nbeside {side})",
-               fs=5.6, color=C_OUT, ha="right")
+    # ── Drain-pump switches S-05 / S-03 on the near-upper side board (edge-on here) ──
+    for nm, sw, side in (("P-05", "S-05", "BV-02"), ("P-03", "S-03", "BV-07")):
+        z0 = cwp.DSW_Z0[nm]
+        ax.add_patch(R((EQPANEL_T, z0), cwp.DSW_D, cwp.DSW_H, fc="#8A8F94", ec=C_OUT, lw=0.9, zorder=9, alpha=0.85))
+        ax.add_patch(Circle((EQPANEL_T + cwp.DSW_D / 2, z0 + cwp.DSW_H / 2), cwp.TOGGLE_D, fc="#C0392B", ec="none", zorder=12))
+        leader(ax, EQPANEL_T, z0 + cwp.DSW_H / 2, -95, z0 + cwp.DSW_H / 2 + 30,
+               f"{sw} — {nm} drain switch\n(near-upper side board,\nbeside {side})", fs=5.6, color=C_OUT, ha="right")
 
     # ── Right-side callouts ──
     draw_notes(ax, [
@@ -1549,29 +1574,30 @@ def draw_sheet4():
         "selector BV-05 picks which one delivers. The drain pumps P-05 / P-03 are switched locally "
         "(S-05 / S-03), ON only for a pump-out.",
         "",
-        "14 AWG marine-duplex branches — curved elbow fittings (pipe convention), one per pump.",
+        "14 AWG marine-duplex branches: the bus drops down the chase behind the shirt and taps "
+        "straight into each pump's back; the P-05 / P-03 leads loop out through the shirt to their switch.",
         "",
         "P-04 (Tray drain) is on its own circuit C2 from the EP, on the pinhole-wall filter skid.",
         "",
         "ACC-01 is a passive accumulator — unpowered.",
-    ], PW + 90, 1500, spacing=32, fs=6.2, width=740, wrap=44)
+    ], CORRIDOR_W + 90, 1450, spacing=32, fs=6.2, width=740, wrap=44)
 
     # xlim encompasses ALL content — the CORRIDOR leader (left) and the notes block (right) — so the
     # transAxes title block spans the full page width (and its left cell is wide enough for the © line).
     ax.set_xlim(-431, 1433)
-    ax.set_ylim(-820, PH + 470)
+    ax.set_ylim(-820, em.TRUNK_Z + 300)
 
     # ── Notes + title block (clear band below the panel) ──
     draw_notes(ax, [
         "CIRCUIT C1 — PUMP POWER:",
         "The 12 AWG / 15A Circuit-C feed is switched at the MASTER pump switch on the EP (Sheet 5),",
-        "runs the ceiling trunk to this panel's 12V distribution block, then a 14 AWG marine branch to each",
-        "pump. The four corridor pumps stack in a single column (bottom→top: ACC-01, P-01, P-02, P-05,",
-        "P-03); P-04 (Tray drain) is on its own C2 feed (pole 2) to the pinhole-wall filter skid. The EP master",
-        "switch is the circuit cutoff; the drain pumps also have local switches S-05 / S-03 (IP68 toggles",
-        "in sealed boxes on the near-upper side board) so they stay off during a wash. C1 runs one pump at a",
-        f"time ({PUMP_DRAW_A}A) on its 15A fuse; C2 carries P-04 alone. Curved elbow fittings (pipe",
-        "convention). Wet zone: sealed, above the spill line.",
+        "runs the ceiling trunk down onto the 12V distribution block on the rear panel, then a 14 AWG",
+        "marine bus down the shirt chase to each pump. The four pumps stack in a single column",
+        "(bottom→top: ACC-01, P-01, P-02, P-05, P-03); P-04 (Tray drain) is on its own C2 feed",
+        "(pole 2) to the pinhole-wall filter skid. The EP master switch is the circuit cutoff; the drain",
+        "pumps also have local switches S-05 / S-03 (IP68 toggles in sealed boxes on the near-upper",
+        f"side board) so they stay off during a wash. C1 runs one pump at a time ({PUMP_DRAW_A}A) on its 15A fuse;",
+        "C2 carries P-04 alone. Wet zone: sealed, above the spill line.",
         "See Plumbing Report §2.2 / Electrical §7.3.",
     ], -280, -80, spacing=44, fs=6.6, width=1600)
 

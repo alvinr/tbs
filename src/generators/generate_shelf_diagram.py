@@ -26,6 +26,7 @@ from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_dia, fmt_num, fmt_in, fmt_stock
 from tbs_constants import WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_NEAR_WIDE_W, SHELF_X_L, SHELF_X_R, SHELF_W, SHELF_YD_NEAR, SHELF_YD_FAR, SHELF_DEPTH, SHELF_H, SHELF_T, SHELF_STOW_TOP_Z, SHELF_STAY_N, TAP_X, TAP_Z, BA_X, BA_W, BA_D, EP_X, EP_W, EVAP_STOW_X, EVAP_W, EVAP_D, EVAP_H, EVAP_STOW_Z, cone_left, C_OUT, C_DIM, C_BATT, C_ELEC, C_EVAP, DIAGRAMS_DIR
 from tbs_constants import DIAGRAM_DPI, FONT, BG
+from tbs_constants import SHELF_LIP_T, SHELF_LIP_H, SHELF_HINGE_LEAF, SHELF_BACKING_T, SHELF_CLEAT_T
 from chem_shelf_load import STAY_RISE
 
 C_SHELF   = "#C8B06A"    # shelf ply (UV-coated) — warm tan fill
@@ -149,7 +150,7 @@ def sheet2():
     # DEPLOYED shelf (horizontal at Z = SHELF_H)
     ax.add_patch(Rectangle((0, SHELF_H - SHELF_T), SHELF_DEPTH, SHELF_T,
                            fc=C_SHELF, ec=C_OUT, lw=1.4, zorder=6))
-    ax.add_patch(Rectangle((SHELF_DEPTH - 6, SHELF_H), 6, 15, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))  # front lip
+    ax.add_patch(Rectangle((SHELF_DEPTH - SHELF_LIP_T, SHELF_H), SHELF_LIP_T, SHELF_LIP_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))  # front lip
     ax.text(SHELF_DEPTH / 2, SHELF_H - SHELF_T - 20, "SHELF (deployed)", fontsize=6, color="#5a4a18",
             ha="center", va="top", fontweight="bold", **FONT)
     # piano hinge at the back
@@ -213,14 +214,14 @@ def sheet3():
     for (bz, bh) in [(SHELF_H - 8, 68), (STAY_Z - 14, 28)]:
         ax.add_patch(Rectangle((-6, bz), BACKING_T, bh, fc="white", ec=C_OUT, lw=1.0, hatch="///", zorder=3))
     leader(ax, -6, SHELF_H + 30, -60, SHELF_H + 60,
-           f"{fmt_mm(BACKING_T)} BACKING PLATE (welded to wall)\n(flat load anchor — behind the\nhinge cleat + each chain\nwall anchor; TAPPED M8)",
+           f"{fmt_in(BACKING_T)} BACKING PLATE (welded to wall)\n(flat load anchor — behind the\nhinge cleat + each chain\nwall anchor; TAPPED M8)",
            color=C_OUT, fs=6, ha="right", font=FONT)
 
     # hinge: wall leaf + knuckle + shelf leaf
     ax.add_patch(Rectangle((0, SHELF_H - 4), 8, 60, fc=C_HINGE, ec=C_OUT, lw=1.0, zorder=4))   # wall leaf (up)
     ax.add_patch(Circle((10, SHELF_H), 8, fc="#9098A0", ec=C_OUT, lw=1.0, zorder=6))            # knuckle
     ax.add_patch(Rectangle((10, SHELF_H - SHELF_T), SHELF_DEPTH - 10, SHELF_T, fc=C_SHELF, ec=C_OUT, lw=1.2, zorder=5))  # shelf board (full deployed depth)
-    ax.add_patch(Rectangle((SHELF_DEPTH - 6, SHELF_H), 6, 15, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))  # front lip
+    ax.add_patch(Rectangle((SHELF_DEPTH - SHELF_LIP_T, SHELF_H), SHELF_LIP_T, SHELF_LIP_H, fc=C_SHELF, ec=C_OUT, lw=0.8, zorder=6))  # front lip
     leader(ax, 10, SHELF_H, 35, SHELF_H + 50, "PIANO HINGE\n(continuous, along the\nback edge)",
            color=C_HINGE, fs=6.5, ha="left", font=FONT)
     leader(ax, 65, SHELF_H - SHELF_T, 120, SHELF_H + SHELF_T - 60,
@@ -265,12 +266,12 @@ TNUT_EYE_X    = 30                                 # front-corner eye-bolt tee-n
 TNUT_EYE_YD   = SHELF_DEPTH - 20                   # eye-bolt tee-nut inset from the front edge
 TNUT_HOLE_D   = 8                                  # M6 pronged tee-nut barrel hole — Ø8 (98965A320 drill 7.9)
 EYE_TNUT_HOLE_D = 9.5                              # M8 pronged tee-nut barrel hole (front-corner eye bolts) — 98965A106 drill 9.5
-LIP_W         = 15                                 # spill-lip width (4 edges — closed tray)
+LIP_W         = SHELF_LIP_T                        # spill-lip strip thickness (4 edges — closed tray)
 HINGE_XS      = [TNUT_MARGIN_X + i * TNUT_HINGE_PITCH for i in range(TNUT_HINGE_N)]
 EYE_XS        = [TNUT_EYE_X, SHELF_W - TNUT_EYE_X]
 EYE_THREAD_L  = 18                                 # M8 eye bolt 4843T13 thread length (datasheet) — equals the ply
-BACKING_T     = 8                                  # welded wall backing plates (hinge + chain anchors), tapped M8
-CLEAT_T       = 6                                  # hinge wall cleat
+BACKING_T     = SHELF_BACKING_T                    # welded wall backing plates (hinge + chain anchors), tapped M8
+CLEAT_T       = SHELF_CLEAT_T                      # hinge wall cleat
 CLEAT_L       = SHELF_W                            # cleat + hinge-backing plate run the full hinge length
 CLEAT_M8_CLR_D = 9                                 # M8 clearance in the cleat (ISO 273 medium)
 
@@ -293,12 +294,12 @@ def _tol_block(ax, x, y_top, *, width, spacing=24, fs=5.6):
 
 # ── Piano hinge 14835A33 extra-clearance (blank) geometry — from the McMaster 14835A33 datasheet ──
 HINGE_OPEN    = 76.2     # open width (3in) — both leaves flat
-HINGE_LEAF    = 38.1     # each leaf, pin-line to edge (1.5in)
+HINGE_LEAF    = SHELF_HINGE_LEAF   # each leaf, pin-line to edge (1.5in)
 HINGE_BARREL_IN = 0.400  # knuckle barrel Ø (in) — extra-clearance
 HINGE_BARREL  = HINGE_BARREL_IN * 25.4
 HINGE_GAUGE   = TNUT_HINGE_YD   # hole gauge from the pin line = the 25mm board row (mid-leaf)
 HINGE_DRILL_D = 6.6      # M6 clearance in each leaf (ISO 273 medium)
-HINGE_SCREW_SHELF_L, HINGE_SCREW_WALL_L = 20, 8   # M6 pan-head: leaf 1.9 + 18mm ply → tee-nut · leaf + 6mm tapped cleat (flush, no protrusion)
+HINGE_SCREW_SHELF_L, HINGE_SCREW_WALL_L = 20, 8   # M6 pan-head: leaf 1.9 + 18mm ply → tee-nut · leaf + ¼in tapped cleat (ends inside the cleat, no protrusion)
 
 _TOL_ROWS = [
     "GENERAL TOLERANCES + DATUMS (unless noted)",
@@ -355,7 +356,7 @@ def sheet4():
     leader(ax, EYE_XS[1], TNUT_EYE_YD, SHELF_W + 44, TNUT_EYE_YD,
            f"2× {fmt_dia(EYE_TNUT_HOLE_D)} M8 tee-nut — front corner\n(M8 eye bolt 4843T13 → chain)", fs=6, font=FONT, ha="left")
     leader(ax, SHELF_W - LIP_W, 110, SHELF_W + 44, 150,
-           f"{fmt_mm(LIP_W)} HDPE spill lip\n(4 edges — closed tray)", fs=6, font=FONT, ha="left")
+           f"{fmt_in(LIP_W)} HDPE spill lip, {fmt_mm(SHELF_LIP_H)} tall\n(4 edges — closed tray)", fs=6, font=FONT, ha="left")
     leader(ax, SHELF_W - LIP_W, LIP_BACK + LIP_W / 2, SHELF_W + 44, LIP_BACK - 40,
            "4th lip butts the\nhinge leaf (back edge)", fs=6, font=FONT, ha="left")
 
@@ -371,7 +372,7 @@ def sheet4():
         f"Piano hinge 14835A33 (extra-clearance) supplied BLANK — {fmt_in(HINGE_OPEN)} open / {fmt_in(HINGE_LEAF)} leaf. Hinge row sits "
         f"{fmt_mm(TNUT_HINGE_YD)} off the back edge (full ply edge distance; the tee-nut flange seats clear of the edge); drill "
         f"both leaves to this pitch. M6 × {fmt_mm(HINGE_SCREW_SHELF_L)} pan-head screws (92005A428) into the tee-nuts.",
-        f"SPILL LIP — {fmt_mm(LIP_W)} HDPE on all 4 edges (closed tray; inert in the splash zone). The back lip butts "
+        f"SPILL LIP — {fmt_in(LIP_W)} × {fmt_mm(SHELF_LIP_H)} tall HDPE strip (light-trap housing sheet offcut) on all 4 edges (closed tray; inert in the splash zone). The back lip butts "
         f"the {fmt_in(HINGE_LEAF)} hinge leaf; the strip under the leaf is the hinge-leaf zone. Front corners: {len(EYE_XS)}× "
         f"{fmt_dia(EYE_TNUT_HOLE_D)} M8 pronged tee-nut (98965A106) for the M8 chain eye bolts "
         f"(4843T13; {fmt_mm(EYE_THREAD_L)} thread = the {fmt_mm(SHELF_T)} ply).",
@@ -396,7 +397,7 @@ def sheet5():
     ax.set_xlim(-115, 1830); ax.set_ylim(0, 820)
     ax.set_aspect("equal"); ax.axis("off")
 
-    # ── Hinge cleat + its 8mm hinge-backing plate (drawn 1:1-ish, top zone) ──
+    # ── Hinge cleat + its hinge-backing plate (drawn 1:1-ish, top zone) ──
     cx0, cy0, CL_W, CL_H = 60, 640, CLEAT_L, 60
     HS_Y = cy0 + CL_H - TNUT_HINGE_YD                        # wall-leaf hinge-screw row: 25mm below the fold (top) edge
     M8_Y = cy0 + 14                                          # M8 cleat→backing row: near the bottom, clear of the leaf
@@ -417,7 +418,7 @@ def sheet5():
            f"hinge-screw holes — {TNUT_HINGE_N}× TAPPED M6 (Ø5 tap drill) at {fmt_mm(TNUT_HINGE_PITCH)} (wall leaf → cleat)", fs=5.6, font=FONT, ha="center")
     leader(ax, cx0 + HINGE_XS[-1], M8_Y, cx0 + CL_W + 20, cy0 + 4,
            f"{TNUT_HINGE_N}× {fmt_dia(CLEAT_M8_CLR_D)} clear → TAPPED M8 backing plate", fs=5.6, font=FONT, ha="left")
-    ax.text(cx0, cy0 + CL_H + 60, f"HINGE CLEAT — {fmt_mm(CLEAT_T)} steel, {fmt_mm(CL_W)} long (the {fmt_in(HINGE_LEAF)} wall leaf bolts to it)",
+    ax.text(cx0, cy0 + CL_H + 60, f"HINGE CLEAT — {fmt_in(CLEAT_T)} steel, {fmt_mm(CL_W)} long (the {fmt_in(HINGE_LEAF)} wall leaf bolts to it)",
             fontsize=6.5, color=C_OUT, ha="left", **FONT)
 
     # ── backing plates (mid zone) ──
@@ -433,7 +434,7 @@ def sheet5():
     for a, b in zip(bx[:-1], bx[1:]):
         draw_dim_h(ax, hbx + a, hbx + b, hby - 18, fmt_mm(b - a), fs=5.0, font=FONT, above=False)
     draw_dim_v(ax, hbx - 40, hby, hby + HB_H / 2, f"{fmt_mm(HB_H / 2)}", fs=5.0, font=FONT)
-    ax.text(hbx, hby + HB_H + 14, f"HINGE-BACKING PLATE — {fmt_mm(BACKING_T)} steel (welded to wall crests; {TNUT_HINGE_N}× TAPPED M8)",
+    ax.text(hbx, hby + HB_H + 14, f"HINGE-BACKING PLATE — {fmt_in(BACKING_T)} steel (welded to wall crests; {TNUT_HINGE_N}× TAPPED M8)",
             fontsize=6.2, color=C_OUT, ha="left", **FONT)
 
     # chain-anchor backing plate (small, ×2)
@@ -447,7 +448,7 @@ def sheet5():
     draw_dim_v(ax, abx - 16, aby, aby + AB / 2, f"{fmt_mm(AB / 2)}", fs=5.0, font=FONT)
     leader(ax, abx + AB / 2, aby + AB / 2, abx + AB + 30, aby + AB + 20,
            "TAPPED M8 —\nchain wall-anchor eye bolt", fs=5.6, font=FONT, ha="left")
-    ax.text(abx, aby + AB + 44, f"CHAIN-ANCHOR PLATE ×{SHELF_STAY_N} — {fmt_mm(BACKING_T)} steel", fontsize=6.2, color=C_OUT, ha="left", **FONT)
+    ax.text(abx, aby + AB + 44, f"CHAIN-ANCHOR PLATE ×{SHELF_STAY_N} — {fmt_in(BACKING_T)} steel", fontsize=6.2, color=C_OUT, ha="left", **FONT)
 
     # ── piano hinge drilling (blank 14835A33 extra-clearance, opened flat — bottom zone) ──
     HX0, HY0 = 60, 285                               # strip left x (aligned with the cleat + backing plate), pin-line y

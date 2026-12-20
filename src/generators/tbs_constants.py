@@ -291,17 +291,20 @@ SKATE_AXLE_OD   = 10     # axle OD (mm) — Ø10 304 shaft, M6 tapped one end, D
 SKATE_KEEPER_W  = 12     # keeper roller width (mm, cut)
 SKATE_AXLE_WASHER_T = 1.6   # DIN 433 M10 washer under the circlip (mm)
 SKATE_AXLE_CLIP_T   = 1.0   # DIN 471 Ø10 external circlip (mm)
-SKATE_AXLE_END      = 1.4   # shaft left beyond the circlip groove (mm) — sized so the turned axles cut to whole mm (44 / 40)
+SKATE_AXLE_END_MIN  = 1.0   # least shaft left beyond the circlip groove (mm); SKATE_AXLE_END (below) tops it up to a whole-mm axle
 SKATE_ROLLER_SP = 40     # load-roller pitch along the rail (Yd) on the carriage plate (mm)
-# Skate carriage plate — 6mm 6061-T6; the MOVING part the 4-wheel skate + Z-slide + rail brake mount to
+# Skate carriage plate — ¼in 6061-T6 bar (imperial stock); the MOVING part the 4-wheel skate + Z-slide + rail brake mount to
 # (Sheet F3 View B). H needs ≥171 so the top keeper-axle row clears its ≥2×Ø10 edge distance (CARRIAGE_PLATE_H).
 CARRIAGE_PLATE_W  = 80   # plate width along Yd (mm)
 CARRIAGE_PLATE_H  = 173  # plate height along Z (mm) — min 171 (keeper-axle edge); 173 so its bottom (Z142) clears the left walkway grating (top Z140) over the whole focus travel, the lowest J1 M8 keeping a 12mm (1.5d) edge (2026-12-14; was 185)
-CARRIAGE_PLATE_T  = 6    # plate thickness (mm) — 6061-T6
+CARRIAGE_PLATE_T  = 6.35 # plate thickness (mm) = ¼in 6061-T6 (2026-12-20; was 6mm metric, never sourced)
 CARRIAGE_AXLE_ROW_SP = 38  # Z gap between the load-axle row and the keeper-axle row (mm)
 CARRIAGE_PLATE_KEEPER_EDGE = 24  # keeper-axle row → plate TOP edge (mm, Sheet F3 View B), >2×Ø10. The plate's
 # Skate axle lengths (mm): plate rail-side face → past the circlip on the free end (the axle butts the plate; the M6
 # flat-head through the plate clamps it, head flush in the outer face). Load roller centred on the rail, keeper too.
+# The shaft end past the groove takes up the plate's fractional thickness so both axles cut to whole mm.
+_AXLE_TO_CLIP = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_ROLLER_W / 2 + SKATE_AXLE_WASHER_T + SKATE_AXLE_CLIP_T
+SKATE_AXLE_END   = round(math.ceil(_AXLE_TO_CLIP + SKATE_AXLE_END_MIN) - _AXLE_TO_CLIP, 3)   # 1.575 on the ¼in plate
 _AXLE_CLIP_STACK = SKATE_AXLE_WASHER_T + SKATE_AXLE_CLIP_T + SKATE_AXLE_END
 # Skate Z stack, from the rail WEB-CENTRE (mm): the load rollers bear on the bottom flange, the keeper row sits
 # CARRIAGE_AXLE_ROW_SP above them, captive under the top flange; the carriage plate hangs off the keeper row.
@@ -310,8 +313,15 @@ SKATE_KEEPER_Z       = SKATE_LOAD_Z + CARRIAGE_AXLE_ROW_SP                      
 SKATE_KEEPER_CLR     = FP_RAIL_WEB / 2 - FP_RAIL_WALL_T - SKATE_KEEPER_Z - SKATE_KEEPER_OD / 2     # 2.4 keeper → top-flange underside (lift)
 CARRIAGE_PLATE_TOP_Z = SKATE_KEEPER_Z + CARRIAGE_PLATE_KEEPER_EDGE                                 # 45.0 carriage-plate top edge
 assert 0 < SKATE_KEEPER_CLR < 5, "keeper rollers no longer captive under the top flange"
+SKATE_WEB_CLR        = (FP_RAIL_FLANGE - SKATE_ROLLER_W) / 2 - FP_RAIL_WEB_T                       # 5.7 load roller (centred on the rail) → web inner face
 SKATE_AXLE_LEN        = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_ROLLER_W / 2 + _AXLE_CLIP_STACK   # 44 load axle
 SKATE_KEEPER_AXLE_LEN = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 + SKATE_KEEPER_W / 2 + _AXLE_CLIP_STACK   # 40 keeper axle
+assert abs(SKATE_AXLE_LEN - round(SKATE_AXLE_LEN)) < 1e-6 and abs(SKATE_KEEPER_AXLE_LEN - round(SKATE_KEEPER_AXLE_LEN)) < 1e-6, \
+    "skate axles no longer cut to whole mm"
+SKATE_AXLE_SCREW_L = 12    # M6 flat-head, outer face → tapped axle end (fp-axle-screw); overall length incl. the head (mm)
+SKATE_AXLE_TAP_DEPTH = 10  # M6×1 tapped depth in the axle's plate end (mm, Sheet F3)
+SKATE_AXLE_SCREW_ENGAGE = SKATE_AXLE_SCREW_L - CARRIAGE_PLATE_T   # 5.65 thread in the 304 axle (≥0.8d, a standard nut's height)
+assert 0.8 * 6 <= SKATE_AXLE_SCREW_ENGAGE < SKATE_AXLE_TAP_DEPTH, "axle M6: thread engagement / tapped depth"
 # Film-plane locks (C2): 3 rail brakes (BL, BR, TR) + 3 slide levers at the bottom (BL X, BL Z, BR Z).
 FP_LOCK_LEVER_HUB_D = 16   # M6 adjustable clamping lever (McMaster 6267T43, 303 SS stud) — hub Ø (mm, est)
 FP_LOCK_LEVER_HUB_H = 24.5 # hub projection proud of the face (mm) — McMaster 6267T43 drawing
@@ -358,7 +368,7 @@ FP_BRAKE_SEAT_DROP    = 3      # seat leg bottom below the top-flange top (mm)
 FP_BRAKE_SEAT_T       = 3.175  # BL/BR toggle seat: 304 angle 1½ × 1½ × ⅛in, one leg trimmed (mm)
 FP_BRAKE_SEAT_SCREW_UP = 5     # seat-leg M4 flat-heads above the leg bottom (mm) — 2 per seat, match-drilled + tapped M4 into the plate
 FP_BRAKE_SEAT_SCREW_END = 6    # seat-leg M4 flat-heads in from each seat end along Yd (mm)
-FP_BRAKE_SEAT_SCREW_L = 8      # seat-leg M4 flat-head length (92125A188): 4.8mm thread in the 6mm carriage plate, tip 1.2mm short of its inboard face (mm)
+FP_BRAKE_SEAT_SCREW_L = 8      # seat-leg M4 flat-head length (92125A188): through the ⅛in seat leg, 4.8mm thread in the ¼in carriage plate, tip 1.5mm short of its inboard face (mm)
 # RACK-BACK HARD STOP (2026-12-15) — one per rail at the far end: a 6061 block across the channel (web inner face → past the
 # carriage plate) with a bonded UHMW face; the carriage plate's far edge bears on it at FP_Y, so FP_Y is the repeatable
 # focus datum. Sits on the web centreline between the far-left flange's M12 nuts (zc ± 30) and inside the channel opening.
@@ -370,10 +380,42 @@ FP_RACK_STOP_SCREW_DZ = 8      # 2× M4 flat-heads through the web into the bloc
 FP_RACK_STOP_SCREW_DEPTH = 10  # M4 tapped depth in the block end (mm)
 FP_RACK_STOP_SCREW_L = 10      # rack-stop M4 flat-head length (92125A190): 6.7mm thread past the 3.3mm web, 3.3mm short of the tapped depth (mm)
 FP_RACK_STOP_YD = FP_Y + FP_SKATE_YC + CARRIAGE_PLATE_W / 2                    # 2335 — UHMW stop face Yd (= carriage-plate far edge at FP_Y)
-FP_RACK_STOP_L  = FP_RAIL_FLANGE / 2 - FP_RAIL_WEB_T + FP_CARRIAGE_INSET + CARRIAGE_PLATE_T / 2 + FP_RACK_STOP_OVER   # 53.7 — block length along X (mm)
+FP_RACK_STOP_L  = FP_RAIL_FLANGE / 2 - FP_RAIL_WEB_T + FP_CARRIAGE_INSET + CARRIAGE_PLATE_T / 2 + FP_RACK_STOP_OVER   # 53.9 — block length along X (mm)
+# RAIL LIP (2026-12-20) — the purchased 795M51 channel has plain flanges, so nothing inside it faces back toward the web:
+# without a stop the skate can walk inboard off the bottom flange. A ¼in square 6061 bar screwed along each rail's
+# bottom flange at the toe (outer face flush with the toe) is that stop; M3 flat-heads up from below, flush in the
+# flange underside so the rail still sits flat on its seats and brackets (Sheet F2 Detail L, Sheet E5 Section A-A).
+FP_LIP_BAR        = 6.35   # lip bar section (mm) = ¼in square 6061-T6
+FP_LIP_X_IN       = FP_RAIL_FLANGE / 2 - FP_LIP_BAR   # 12.65 — lip inner face, inboard of the rail centre (mm)
+SKATE_LIP_CLR     = FP_LIP_X_IN - SKATE_ROLLER_W / 2  # 2.65 — load roller face → lip (the inboard X play)
+FP_LIP_SCREW_L    = 10     # M3 flat-head length incl. the head (mm): 4.9mm of thread in the bar
+FP_LIP_SCREW_PITCH = 300   # max screw pitch along the lip (mm)
+FP_LIP_SCREW_END  = 25     # first / last screw from a lip end (mm)
+FP_LIP_JOINT_GAP  = 1      # left rails: each lip piece stops this short of the removable/stub cut (mm)
+FP_LIP_YD0 = math.floor(FP_Y_MIN + FP_SKATE_YC - SKATE_ROLLER_SP / 2 - SKATE_ROLLER_OD / 2) - 5   # 92 — 5mm past the rollers' nearest reach
+FP_LIP_YD1 = math.ceil(FP_Y + FP_SKATE_YC + SKATE_ROLLER_SP / 2 + SKATE_ROLLER_OD / 2) + 5        # 2336 — 5mm past their farthest reach (under the rack stop)
+FP_LIP_SPACER_CLR = SKATE_ROLLER_OD / 2 - 7 - FP_LIP_BAR   # 2.5 — Ø14 load-axle spacer (fp-axle-spacer) over the lip top
+assert SKATE_LIP_CLR > 0 and FP_LIP_SPACER_CLR > 1 and FP_LIP_SCREW_L - FP_RAIL_WALL_T < FP_LIP_BAR, "rail lip: roller / spacer / screw fit"
+assert FP_LIP_BAR < FP_RAIL_WEB / 2 - FP_RACK_STOP_H / 2 - FP_RAIL_WALL_T, "rail lip runs under the rack-back stop"
+
+
+def lip_pieces(left):
+    """(Yd0, Yd1) of each lip bar on a rail — the left rails split at the removable/stub cut."""
+    if not left:
+        return [(FP_LIP_YD0, FP_LIP_YD1)]
+    return [(FP_LIP_YD0, LEFT_CUT_YD - FP_LIP_JOINT_GAP), (LEFT_CUT_YD + FP_LIP_JOINT_GAP, FP_LIP_YD1)]
+
+
+def lip_screw_yds(y0, y1):
+    """Screw stations along one lip piece: FP_LIP_SCREW_END in from each end, evenly at ≤ FP_LIP_SCREW_PITCH."""
+    span = y1 - y0 - 2 * FP_LIP_SCREW_END
+    n = max(1, math.ceil(span / FP_LIP_SCREW_PITCH))
+    return [round(y0 + FP_LIP_SCREW_END + k * span / n, 1) for k in range(n + 1)]
+
+
 FP_BRAKE_SEAT_SCREW_HOLE_D = 4.5   # M4 clearance hole in the seat leg (mm)
 FP_BRAKE_SEAT_SCREW_CSK_D  = 8.4   # 90° countersink Ø for the M4 flat-head (ISO 10642 head Ø8.4) (mm)
-FP_TR_BRAKE_STUD_X    = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 - FP_RAIL_BRAKE_PAD_X   # 22 — stud axis from the plate's rail-side face (mm)
+FP_TR_BRAKE_STUD_X    = FP_CARRIAGE_INSET - CARRIAGE_PLATE_T / 2 - FP_RAIL_BRAKE_PAD_X   # 21.8 — stud axis from the plate's rail-side face (mm)
 FP_RAIL_BRAKE_LEDGE_H = 13  # BL/BR toggle brake: seat-ledge top (= clamp base underside) above the top-flange top (mm) — the
                             # spindle's neoprene tip lifts ~6mm under the ledge on release; the ledge stands proud of the carriage-plate top
 FP_LOCK_LEVER_ARM   = 45   # handle length (mm) — 6267T43
@@ -382,6 +424,12 @@ FP_BR_SEAT_SCREW_YD    = (12, 37)     # rail end → seat: 2× M8 flat-head, Yd 
 # J1 spacer (6061, between the carriage plate and the green Z way): the Z carriage's open face slides in the plane of the
 # spacer's front face, so the spacer may be WIDER than the bar — wide enough for the 4× M8 J1 pattern.
 FP_J1_SPACER_W         = 25.4         # spacer width along Yd (mm) — plain ¾ × 1in 6061 bar, centred on the green bar; narrower than the gap between the Z-carriage lips
+FP_J1_SPACER_T         = 19.05        # spacer thickness along X (mm) — the bar's ¾in face, plate → green bar
+FP_ZBAR_X              = CARRIAGE_PLATE_T / 2 + FP_J1_SPACER_T   # 22.2 — green bar's plate-side face from the carriage-plate centre (mm); the X stack of the cross-slides starts here
+FP_J1_SCREW_L          = 20           # J1 M8 flat-head length incl. the head (mm): through the ¼in plate into the 6061 spacer
+FP_J1_TAP_DEPTH        = 16           # J1 M8 tapped depth from the spacer's back face (mm)
+FP_J1_SCREW_ENGAGE     = FP_J1_SCREW_L - CARRIAGE_PLATE_T   # 13.65 thread in the spacer
+assert 1.5 * 8 <= FP_J1_SCREW_ENGAGE < FP_J1_TAP_DEPTH < FP_J1_SPACER_T, "J1 M8: ≥1.5d thread in 6061, blind in the spacer"
 FP_J1_COL_X            = 35           # J1 column (= the green bar centreline) from the carriage plate's frame-side edge (mm) — sets the whole Y stack of the cross-slides
 FP_J1_SPACER_L         = 148         # spacer length (mm) — 4 cut from ONE 24in bar (McMaster 8975K624: 4×148 + kerf = 601 < 610)
 FP_ZKEEP_LIP_T         = 3.0          # Z carriage is a C: lips this thick behind the green bar's edges (mm)
@@ -462,8 +510,8 @@ PDH_MOUNT_BC      = 150   # mount bolt circle to the wall-frame adapter
 PDH_MOUNT_N       = 4     # 4× M6 mount bolts
 PDH_MOUNT_D       = 7     # M6 clearance hole
 PDH_SEAL_D        = 171   # O-ring groove centerline Ø on the plate's adapter face — sized for a stock 170 ID × 2.5 O-ring (free CL Ø172.5, ~0.9% circumferential squeeze, so it presses on the outer wall and stays put); outside the Ø150 bolt circle so it also blocks light along the tapped holes; 5.3mm wall to the Ø7 mount holes, 2.8mm to the plate edge
-PDH_MOUNT_BOLT_L  = 25    # M6 SHCS length, plate → adapter (McMaster 92314A669)
-PDH_MOUNT_WASHER_T = 1.6  # M6 flat washer under each head (McMaster 91455A120)
+PDH_MOUNT_BOLT_L  = 25    # M6 SHCS length, plate → adapter (McMaster 91292A138)
+PDH_MOUNT_WASHER_T = 1.6  # M6 flat washer under each head (McMaster 93475A250)
 PDH_MOUNT_WASHER_OD = 12
 PDH_MOUNT_HEAD_D  = 10    # M6 socket-head cap screw head Ø × height (ISO 4762)
 PDH_MOUNT_HEAD_H  = 6
@@ -1262,19 +1310,10 @@ CONTACTOR_W, CONTACTOR_D, CONTACTOR_H = 95.25, 51.56, 138.94  # Blue Sea ML-RBS 
 MRBF_L, MRBF_W, MRBF_H = 60.9, 20.0, 44.5   # Blue Sea 5191 MRBF holder + 5187 200A fuse (eng-specs/5191.jpg, 5175-5190_Dimensions.jpg): length X · width Yd · stud height
 MRBF_X, MRBF_Z = EP_X + 140, 672            # above the contactor; its + riser at X+170 stays clear of the − riser (X+200)
 
-# ── Equipment panel — IBC plumbing corridor (rev 7: walkway reorg) ───────
-# 18mm exterior ply panel spanning ACROSS the IBC plumbing corridor (Yd
-# direction), perpendicular to the sealed end wall.  Panel face (equipment
-# side) faces the open end (lower X = accessible from walkway).  Equipment
-# protrudes from panel face toward open end.
-# Contains pumps (P-01, P-02, P-04), ACC-01, and 3× Big Blue filter housings.
-# Pumps on near-wall side (Yd=1046–1173), filters on far-wall side (Yd=1186–1316).
-# Filters at bottom of panel (Z=200–1280), pumps at top (Z=1320–2220).
-EQPANEL_X       = 4874    # panel face X (mm) — ibc-reconfig-v2: moved FORWARD (was 5240) to the corridor front for walkway/operator reach-in access; ply X=4874–4892, equipment hangs toward -X (tip ~4744, clear of the film rail X=4649). Mounts on the deep-box corridor frame (front upright ~X4654).
-EQPANEL_T       = 18      # panel thickness in X (mm) — ply extends toward sealed end (X=4874–4892)
-EQPANEL_Z_LO    = 250     # panel bottom Z (mm) — keeps ~120mm above the raised walkway deck [+50 raise; was 200]
-EQPANEL_Z_HI    = 2310    # panel top Z (mm) — in the plumbing corridor (no totes there), below ceiling (2388); IBC stack is 2336mm in the flanking columns
-EQPANEL_H       = EQPANEL_Z_HI - EQPANEL_Z_LO   # = 2060mm
+# ── Plumbing-panel ply (both panels) + the corridor C1 endpoint ───────
+# The corridor plumbing panel's boards (rear panel + pump shirt) are the CPANEL_* constants below
+# (after the IBC frame); the pinhole-wall panel is PWP_PANEL_*.
+EQPANEL_T       = 18      # plumbing-panel exterior ply thickness (mm) — rear panel, pump shirt, side boards, pinhole-wall backing
 
 # IBC plumbing corridor dimensions (derived from IBC layout: Yd=30+1016=1046 to 1316)
 CORRIDOR_YD_NEAR = 1046    # near IBC column far face Yd (mm) — BLUE_IBC_Y + IBC_D
@@ -1283,11 +1322,8 @@ CORRIDOR_W       = CORRIDOR_YD_FAR - CORRIDOR_YD_NEAR  # = 270mm
 
 # Panel Yd extent (spans full corridor, perpendicular to container walls)
 EQPANEL_YD       = CORRIDOR_YD_NEAR     # = 1046 — near edge Yd
-EQPANEL_YD_FAR   = CORRIDOR_YD_FAR      # = 1316 — far edge Yd
+EQPANEL_YD_FAR   = CORRIDOR_YD_FAR      # reserved — = 1316, far edge Yd
 EQPANEL_YD_SPAN  = CORRIDOR_W           # = 270mm — panel width in Yd
-
-# Backward-compatible X footprint for elevation views (left-edge + width)
-EQPANEL_W       = EQPANEL_T + 130   # = 148mm — total X footprint (ply + max protrusion BB_OD)
 
 # Pump zone — near side of panel face (Yd=1046–1173)
 # Pumps protrude from panel face toward open end (lower X).
@@ -1297,7 +1333,6 @@ ACC_L        = 0.75    # accumulator water volume (L)
 PLY_RHO_KG_M3 = 600    # exterior plywood density (kg/m³)
 PUMP_D       = 114     # pump protrusion from panel face in -X direction (mm) — real Shurflo 2088 height (4.5"); was 100
 PUMP_YD_SPAN = 127     # pump width across the 1/2"-14 NPSM port tips (mm) — Shurflo 2088-554-144 datasheet 5.00in
-PUMP_X       = EQPANEL_X - PUMP_D   # pump zone left edge X for elevation views
 PUMP_W       = PUMP_D               # = 100 — pump zone width in X for elevation views
 
 # ── 12V DC house bus — electrical power ratings (single home; energy-budget imports these) ──
@@ -1339,6 +1374,11 @@ SHELF_YD_FAR   = SHELF_YD_NEAR + SHELF_DEPTH   # front edge when deployed (= 225
 SHELF_H        = 1075    # deployed work-surface (board top) height AFF (mm) — 935mm above the Z140 walkway deck; ~36.8in, just over the 36in US counter standard
 SHELF_STAY_RISE = 230    # chain wall-anchor height above the hinge line (mm) — chemistry-prep-shelves §3.2
 SHELF_T        = 18      # shelf board thickness (mm) — 18mm ply, ply-primary (steel frame removed 2026-09-07, chem-shelf-blueprint-spec.md)
+SHELF_LIP_T    = 3 / 16 * 25.4   # 4.76 — spill-lip HDPE strip thickness (offcut of the 3/16in ll-hdpe-housing sheet)
+SHELF_LIP_H    = 15      # spill-lip height above the board top (mm)
+SHELF_HINGE_LEAF = 38.1  # piano-hinge leaf, pin line to edge (McMaster 14835A33, 1½in) — the back lip butts it
+SHELF_BACKING_T = 5 / 16 * 25.4  # 7.94 — welded wall backing plates (hinge + chain anchors), tapped M8
+SHELF_CLEAT_T  = 1 / 4 * 25.4    # 6.35 — hinge wall cleat
 SHELF_STAY_N   = 2       # support stays (wall-above to front corners; carry the load)
 SHELF_STOW_TOP_Z = SHELF_H + SHELF_DEPTH  # 1300 — folded-up (transport) top; the tap top aligns here
 
@@ -1448,6 +1488,22 @@ PUMP_PIPE_WALL = 3       # pipe wall thickness (mm)
 IBC_W       = 1200   # IBC overall length along X (mm) — Basco 275-gal tote 47.24in (= Schütz MX 1000), includes cage
 IBC_D       = 1000   # IBC overall depth along Yd (mm) — Basco 39.37in, includes cage
 IBC_COL_X   = C_LEN - IBC_W   # = 4693mm — flush to the sealed end wall
+
+# ── White work lighting (Circuit F) — 12V COB strips in ceiling channels ─────
+# 2 N–S runs over the tray, parallel to the drum-side red safelights, + 2 E–W runs bracketing the
+# 270mm plumbing corridor so the plumbing panel is lit from both sides. Each run sits on a 40mm lane.
+WHITE_LED_LANE    = 40
+WHITE_LED_TRAY_X  = (600, 2350)                                       # tray-run lane left edge X
+WHITE_LED_TRAY_YD = 100                                               # tray-run start Yd
+WHITE_LED_TRAY_L  = C_WID - 2 * WHITE_LED_TRAY_YD                     # 2162 — tray-run length (Yd)
+WHITE_LED_CORR_YD = (CORRIDOR_YD_NEAR - 20, CORRIDOR_YD_FAR - WHITE_LED_LANE)   # corridor-run lane near edge Yd
+WHITE_LED_CORR_L  = C_LEN - IBC_COL_X - 43                            # 1157 — corridor-run length (X), clear of Fan A
+WHITE_LED_RUN_M   = round((len(WHITE_LED_TRAY_X) * WHITE_LED_TRAY_L + len(WHITE_LED_CORR_YD) * WHITE_LED_CORR_L) / 1000, 2)   # 6.64 — lit length (m)
+WHITE_LED_W_FT, WHITE_LED_LM_FT = 4.2, 426                            # HitLights L2712V-40D3-1630-U
+WHITE_LIGHT_W     = round(WHITE_LED_RUN_M / 0.3048 * WHITE_LED_W_FT)  # 91 — Circuit F load (W)
+WHITE_LIGHT_A     = round(WHITE_LIGHT_W / DC_BUS_V, 1)                # 7.6 — Circuit F current (A)
+WHITE_LIGHT_LM    = int(round(WHITE_LED_RUN_M / 0.3048 * WHITE_LED_LM_FT, -2))   # 9,300 lm
+WHITE_LIGHT_LUX   = int(round(WHITE_LIGHT_LM / (C_LEN * C_WID / 1e6) * 0.55 * 0.80, -1))  # maintained work-plane avg (CU 0.55 × LLF 0.80)
 IBC_H_600   = 1010   # 640L IBC overall height (mm) — includes pallet base + cage + bottle
 IBC_H_STK   = 2020   # 2× stacked height (mm)
 DRING_3028T31_WLL_LB = 2000                                # McMaster 3028T31 weld-on D-ring 'weight capacity' (product page, checked 2026-12-20; the drawing gives none)
@@ -1605,6 +1661,29 @@ WASTE_IBC_Y = IBC_FAR_Y   # Waste is directly below Blue #2 (same Y column)
 # The live model reads these in src/models/generate_corridor_water_panel.py → frame()/tote_restraint().
 IBC_FRAME_RHS      = 50.8  # 2×2×0.120in steel SHS (50.8mm; #26 — 50mm nominal isn't stock, 2in is)
 IBC_FRAME_T        = 0.120 * 25.4   # RHS wall thickness (mm): 0.120in = 3.048
+
+# ── Corridor plumbing panel — REAR PANEL + PUMP SHIRT (built by src/models/generate_corridor_water_panel.py) ──
+# Two 18mm exterior-ply boards recessed between the deep-box frame's REAR uprights: the rear panel (frame-bound,
+# full height) and, 36mm in front of it, the pump-mount shirt the pumps + ACC-01 cam-clamp to. Equipment hangs −X
+# toward the walkway; the Cct-C cables run in the chase between the two boards.
+CPANEL_FRAME_X     = IBC_COL_X - 20                     # 4673 — deep-box frame FRONT uprights (on the wall-bar line)
+CPANEL_X           = CPANEL_FRAME_X + IBC_BOX_DEPTH     # 5123 — rear panel FRONT face (the rear uprights' −X face)
+CPANEL_CHASE_PLIES = 2                                  # shirt → rear-panel chase depth, in 18mm ply spacer layers (36mm)
+CPANEL_SHIRT_X     = CPANEL_X - (1 + CPANEL_CHASE_PLIES) * EQPANEL_T   # 5069 — pump shirt FRONT face
+CPANEL_YD          = CORRIDOR_YD_NEAR + IBC_FRAME_RHS    # 1096.8 — both boards' near edge (between the rear uprights)
+CPANEL_W           = round(CORRIDOR_W - 2 * IBC_FRAME_RHS) // 5 * 5   # 165 — board Yd width, cut to 5mm under the 168.4 opening
+CPANEL_YD_FAR      = CPANEL_YD + CPANEL_W                # 1261.8 — both boards' far edge
+CPANEL_Z0          = IBC_FRAME_RHS                       # 50.8 — rear panel bottom (opening edge)
+CPANEL_X1_BOARD_TOP_Z = 2200                             # far-upper pump-run board top: the X1 fill crossing rests on it, over the rear panel
+CPANEL_TOP_CLEAR   = 5                                   # rear panel top under the X1 crossing's soffit
+CPANEL_H           = round(CPANEL_X1_BOARD_TOP_Z - CPANEL_TOP_CLEAR - CPANEL_Z0) // 5 * 5   # 2140 — rear panel cut height
+CPANEL_Z1          = CPANEL_Z0 + CPANEL_H                # 2190.8 — rear panel top
+CPANEL_SHIRT_Z0    = 325                                 # pump shirt bottom (clears the brown P-05 inlet elbow at Z298–318)
+CPANEL_SHIRT_Z1    = 1900                                # pump shirt top: under Fan A's baffle duct (the corridor stays open across the fan window)
+CPANEL_SHIRT_H     = CPANEL_SHIRT_Z1 - CPANEL_SHIRT_Z0   # 1575 — pump shirt cut height
+CPANEL_PUMP_CX     = CPANEL_X - 120                      # 5003 — pump column axis X (P-01/02/05/03 + ACC-01, upright, on the corridor center)
+PUMP_X             = CPANEL_PUMP_CX - PUMP_D / 2         # 4946 — pump zone front (−X) edge for plan/elevation views (PUMP_W deep, centered on the column)
+CPANEL_ZONE_W      = CPANEL_X + EQPANEL_T - PUMP_X       # 195 — corridor-panel equipment footprint in X: pump front → rear panel back face
 # Front transport-restraint bars (2 × ¾ × 0.120in RHS) — TWO per tote face (upper + lower), both in the
 # 20mm slot between the front-upright face (X4673) and the tote face (IBC_COL_X). Two per face because a
 # single weak-axis bar fails the loaded-transport case (49 CFR 393.102); two bars share the face load
@@ -1756,6 +1835,7 @@ IBC_WELD_LEG["W9"] = IBC_WELD_LEG["W1"]
 # the IBC retaining-bar wall hanger is the separate 2-bolt / 60-wide unit in the
 # corridor model + the plate schedule, NOT these 150-wide / 4-bolt values).
 FP_RAIL_END_FLANGE_T     = 12    # rail end-flange plate thickness (mm): the BR rail end flanges on the combined corner plates + the far-left flange the left stub butts
+FP_FARLEFT_BOLT_L        = 75    # far-left flange → far-wall through-bolt length, M12×75 (parts.py bolt-m12x75); washer + split + nut inside
 FP_CORNER_SEAT_PLATE_W   = 150   # back-plate width along X (mm)
 FP_CORNER_SEAT_PLATE_T   = 8     # back-plate / gusset web thickness (mm)
 FP_CORNER_SEAT_PROJ = 110   # horizontal seat projection into container (mm)
@@ -1776,7 +1856,7 @@ FP_BR_CLEAT_UP_H = 25   # BR corner plate: walkway-beam cleat upstand height abo
 # rail + floor-level beam) that the panel bolts to. The live model reads these in
 # src/models/generate_corridor_water_panel.py → frame().
 PANEL_FRAME_X      = IBC_COL_X + IBC_W // 2 - IBC_FRAME_RHS // 2  # 5258 — middle corridor X-station (RHS -X edge)
-PANEL_FRAME_TOP_Z  = EQPANEL_Z_HI   # 2310 — extended uprights / top rail level
+PANEL_FRAME_TOP_Z  = IBC_FRAME_TOP_Z   # 2280 — corridor frame top (upright top / top ring)
 PANEL_FRAME_YD_N   = CORRIDOR_YD_NEAR  # 1046 — near corridor upright — reserved (alias; code uses CORRIDOR_YD_NEAR)
 PANEL_FRAME_YD_F   = CORRIDOR_YD_FAR   # 1316 — far corridor upright — reserved (alias; code uses CORRIDOR_YD_FAR)
 
@@ -3186,8 +3266,8 @@ if __name__ == "__main__":
     print(f"  IBC 2x2 stack:  X={IBC_COL_X}–{IBC_COL_X+IBC_W}  near Yd={BLUE_IBC_Y}  far Yd={IBC_FAR_Y}")
     print(f"  IBC corridor:   Yd={CORRIDOR_YD_NEAR}–{CORRIDOR_YD_FAR}  width={CORRIDOR_W}mm")
     print(f"  IBC stack H:    {IBC_H_STK}mm  (ceiling {C_HGT}mm → headroom {C_HGT - IBC_H_STK}mm)")
-    print(f"  Eq panel:       face X={EQPANEL_X}  T={EQPANEL_T}mm  Z={EQPANEL_Z_LO}–{EQPANEL_Z_HI}  Yd={EQPANEL_YD}–{EQPANEL_YD_FAR} (spans corridor)")
-    print(f"  Pumps on panel: X={PUMP_X}–{EQPANEL_X}  Z={PUMP_H_LO}–{PUMP_H_HI}  Yd={PUMP_YD}  depth={PUMP_D}mm  Yd_span={PUMP_YD_SPAN}mm")
+    print(f"  Corridor panel: rear X={CPANEL_X}  shirt X={CPANEL_SHIRT_X}  T={EQPANEL_T}mm  Z={CPANEL_Z0}–{CPANEL_Z1}  Yd={CPANEL_YD}–{CPANEL_YD_FAR}")
+    print(f"  Pumps on panel: X={PUMP_X}–{PUMP_X + PUMP_W}  Z={PUMP_H_LO}–{PUMP_H_HI}  Yd={PUMP_YD}  depth={PUMP_D}mm  Yd_span={PUMP_YD_SPAN}mm")
     print(f"  Filters:        F1 Z={F1_Z}  F2 Z={F2_Z}  F3 Z={F3_Z}  Yd={FSKID_YD}  X protrusion={BB_OD}mm")
     print(f"  Filter housing: OD={BB_OD}mm  H={BB_H}mm (4.5\"×10\")")
     print(f"  Proc tray:      X={PROC_TRAY_X_L}–{PROC_TRAY_X_R}  Yd={PROC_TRAY_YD_NEAR}–{PROC_TRAY_YD_FAR}  rim={PROC_TRAY_RIM}mm")

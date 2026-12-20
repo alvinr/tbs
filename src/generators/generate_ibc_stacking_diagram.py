@@ -24,7 +24,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle
 
-from tbs_constants import C_LEN, C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, WALKWAY_W, WALKWAY_RIGHT_X, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_Z0, XPORT_BOX_Z1, XPORT_CAP_D, XPORT_CAP_LEVER_SPAN, XPORT_PITCH, EQPANEL_X, EQPANEL_T, EQPANEL_YD, IBC_FRAME_RHS, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, IBC_FOOT_BOLT_N, BB_OD, DIAGRAMS_DIR
+from tbs_constants import C_LEN, C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, WALKWAY_W, WALKWAY_RIGHT_X, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_Z0, XPORT_BOX_Z1, XPORT_CAP_D, XPORT_CAP_LEVER_SPAN, XPORT_PITCH, CPANEL_X, CPANEL_SHIRT_X, CPANEL_YD, CPANEL_W, CORRIDOR_YD_NEAR, PUMP_X, CPANEL_ZONE_W, IBC_FRAME_RHS, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, IBC_FOOT_BOLT_N, DIAGRAMS_DIR
 sys_models = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "models")
 if sys_models not in os.sys.path:
     os.sys.path.insert(0, sys_models)
@@ -1008,31 +1008,19 @@ def sheet4():
             "CARGO\nDOOR\nEND", ha="right", va="center",
             fontsize=5, color=C_DIM, **FONT)
 
-    # ── Equipment panel (backing board + equipment depth) ────────────────
-    # Panel spans ACROSS corridor (Yd direction), perpendicular to sealed end wall.
-    # Panel face at X=EQPANEL_X (4874 — v2 corridor-mouth position), ply extends toward sealed end.
-    # Equipment protrudes toward open end (lower X).
-    ep_face_x = EQPANEL_X                      # 4874 — equipment face
-    ep_back_x = ep_face_x + EQPANEL_T          # 4892 — plywood back face
-    ep_yd_near = EQPANEL_YD                    # 1046
-    ep_yd_far  = EQPANEL_YD + CORRIDOR_W       # 1316
-    ep_depth_x = ep_face_x - 130               # deepest protrusion is now the pumps/ACC-01 (~130) — filters relocated to the Pinhole Wall panel
-
-    # Full panel assembly footprint (backing board + equipment depth)
-    ax.add_patch(Rectangle(((ep_depth_x), (ep_yd_near)),
-                            (ep_back_x - ep_depth_x), (CORRIDOR_W),
+    # ── Corridor plumbing panel: rear panel + pump shirt (18mm ply, between the rear uprights) + the pump zone ──
+    ep_yd_near = CORRIDOR_YD_NEAR
+    ax.add_patch(Rectangle((PUMP_X, ep_yd_near), CPANEL_ZONE_W, CORRIDOR_W,
                             fc=C_PLY, ec="#A09060", lw=1.5, alpha=0.3, zorder=5))
-
-    # Plywood backing board (thin strip at back)
-    ax.add_patch(Rectangle(((ep_face_x), (ep_yd_near)),
-                            (EQPANEL_T), (CORRIDOR_W),
-                            fc=C_PLY, ec="#A09060", lw=1.5, zorder=6))
+    for bx in (CPANEL_SHIRT_X, CPANEL_X):
+        ax.add_patch(Rectangle((bx, CPANEL_YD), PLY_T, CPANEL_W,
+                                fc=C_PLY, ec="#A09060", lw=1.5, zorder=6))
 
     # Leader with panel contents
-    leader(ax, (ep_face_x - BB_OD / 2), (ep_yd_near),
-           (ep_face_x - 34), (ep_yd_near - 246),
+    leader(ax, PUMP_X + CPANEL_ZONE_W / 2, ep_yd_near,
+           PUMP_X - 34, ep_yd_near - 246,
            "CORRIDOR PLUMBING PANEL\n"
-           f"Backing Board ({PLY_T}mm exterior ply)\n"
+           f"Rear panel + pump shirt ({PLY_T}mm exterior ply)\n"
            "P-01/P-02/P-03/P-05 pumps (Shurflo 2088)\n"
            "ACC-01 accumulator (125 PSI)\n"
            "(filters, P-04, SV-02, DV-02 → Pinhole Wall panel)",
@@ -1140,7 +1128,7 @@ def sheet4():
         "(BV-14 IBC-3 draw, BV-15 IBC-4 draw).",
         f"6. Runs cross under the upper pallet to the {CORRIDOR_W}mm corridor; "
         "the bottom tier's runs are fitted before its Blue tote stacks on.",
-        f"7. Corridor plumbing panel ({PLY_T}mm exterior ply) at X={EQPANEL_X}: pumps "
+        f"7. Corridor plumbing panel: {PLY_T}mm exterior-ply rear panel at X={fmt_num(CPANEL_X)} + pump shirt at X={fmt_num(CPANEL_SHIRT_X)}: pumps "
         "P-01/P-02/P-03/P-05 + ACC-01 (filters + P-04 on the Pinhole Wall panel).",
         f"8. Deep 4-leg box frame: 4 uprights (front X{int(cp.FRONT_X)} + back X{int(cp.BACK_X)}) "
         f"+ top/bottom rings + 4 flange feet. ~{FRAME_WEIGHT}kg.",

@@ -208,8 +208,8 @@ def floor_plan():
                "CHEM SHELF", label_color="#000000", zorder=7, alpha=0.85)
 
     # ── EQUIPMENT PANEL (IBC plumbing corridor, Yd=1046) ────────────────────
-    equip_rect(ax, EQPANEL_X, CORRIDOR_YD_NEAR, EQPANEL_W, CORRIDOR_W,
-               C_PUMP, "EQUIP PANEL\n(PUMPS+FILTERS)", label_color="#000000", zorder=7, alpha=0.8)
+    equip_rect(ax, PUMP_X, CORRIDOR_YD_NEAR, CPANEL_ZONE_W, CORRIDOR_W,
+               C_PUMP, "PUMP\nPANEL", label_color="#000000", zorder=7, alpha=0.8)
 
     # External power panel (penetration box, exterior of pinhole wall)
     PP_DEPTH = 60   # schematic depth of the flange + proud devices on the exterior face

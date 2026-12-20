@@ -236,7 +236,13 @@ C — water pumps P-01–P-05 (P-04 on the pinhole-wall filter skid, others in t
 
 | Parameter | Value | Constant |
 |-----------|-------|----------|
-| Left edge X | <!-- BEGIN cdm:PUMP_X -->4,760<!-- END cdm:PUMP_X -->mm | `PUMP_X` |
+| Rear panel front face X | <!-- BEGIN cdm:CPANEL_X -->5,123<!-- END cdm:CPANEL_X -->mm | `CPANEL_X` (= `CPANEL_FRAME_X` + `IBC_BOX_DEPTH`) |
+| Pump shirt front face X | <!-- BEGIN cdm:CPANEL_SHIRT_X -->5,069<!-- END cdm:CPANEL_SHIRT_X -->mm | `CPANEL_SHIRT_X` (2-ply chase in front of the rear panel) |
+| Board width (Yd), both boards | <!-- BEGIN cdm:CPANEL_W -->165<!-- END cdm:CPANEL_W -->mm, from Yd <!-- BEGIN cdm:CPANEL_YD -->1096.8<!-- END cdm:CPANEL_YD --> | `CPANEL_W`, `CPANEL_YD` |
+| Rear panel height | <!-- BEGIN cdm:CPANEL_H -->2,140<!-- END cdm:CPANEL_H -->mm, Z <!-- BEGIN cdm:CPANEL_Z0 -->50.8<!-- END cdm:CPANEL_Z0 -->–<!-- BEGIN cdm:CPANEL_Z1 -->2190.8<!-- END cdm:CPANEL_Z1 --> | `CPANEL_H`, `CPANEL_Z0`, `CPANEL_Z1` |
+| Pump shirt height | <!-- BEGIN cdm:CPANEL_SHIRT_H -->1,575<!-- END cdm:CPANEL_SHIRT_H -->mm, Z <!-- BEGIN cdm:CPANEL_SHIRT_Z0 -->325<!-- END cdm:CPANEL_SHIRT_Z0 -->–<!-- BEGIN cdm:CPANEL_SHIRT_Z1 -->1,900<!-- END cdm:CPANEL_SHIRT_Z1 --> | `CPANEL_SHIRT_H`, `CPANEL_SHIRT_Z0`, `CPANEL_SHIRT_Z1` |
+| Pump column axis X | <!-- BEGIN cdm:CPANEL_PUMP_CX -->5,003<!-- END cdm:CPANEL_PUMP_CX -->mm | `CPANEL_PUMP_CX` |
+| Pump-zone front edge X | <!-- BEGIN cdm:PUMP_X -->4,946<!-- END cdm:PUMP_X -->mm | `PUMP_X` |
 | Pump-zone width (X, elevation) | <!-- BEGIN cdm:PUMP_W -->114<!-- END cdm:PUMP_W -->mm | `PUMP_W` |
 | Height range | 900–1,400mm | `PUMP_H_LO`, `PUMP_H_HI` |
 | Depth from pinhole wall | 1,046mm | `PUMP_YD` (= `CORRIDOR_YD_NEAR`) |
@@ -246,7 +252,7 @@ C — water pumps P-01–P-05 (P-04 on the pinhole-wall filter skid, others in t
 P-02 Brown recycle via filter, P-03 waste evacuation, P-04 tray sump pickup),
 two 0.75 L pressure accumulators — ACC-01 (corridor, damps the main filter loop) and ACC-02 (on the filter skid, damps the recycle-spray pump P-02), a two-port top cap per tote, a 2" NPS male bottom outlet per tote, all four capped (every tote drawn by dip tube through its cap; IBC-3 through BV-14, IBC-4 through BV-15; the IBC-3/IBC-4 outlets double as clean-outs),
 the Blue valve station (X1 → CV-1 → fill tee → BV-16 / BV-17 → both Blue caps; dip tubes → BV-12 / BV-13 → draw tee → BV-01 → P-01; every tote vented by a bottle-top pressure/vacuum breather), Circuit C.
-Mounted on 18mm exterior ply plumbing panel (near IBC column face), in the IBC plumbing corridor.*
+Mounted on the corridor plumbing panel in the IBC plumbing corridor: an 18mm exterior-ply rear panel recessed between the deep-box frame's rear uprights + an 18mm pump shirt in front of it (the Circuit C cables run in the chase between them); built by `generate_corridor_water_panel.py` `rear_panel()`, drawn in `panel-layout.png` and electrical Sheet 4.*
 
 *Reports: [Plumbing](plumbing-report.md) §2.2/§2.3/§3/§6 (corridor pump zone P-01/P-02/P-03/P-05, accumulator ACC-01, valves, panel mounting); [Processing System](water-system-report.md) §7 (equipment layout).*
 

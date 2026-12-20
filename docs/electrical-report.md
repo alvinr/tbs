@@ -49,8 +49,8 @@ Complete power flow from solar panels through controller, battery bank, fuse blo
 | C2 | Tray-drain pump **P-04** (12V DC Shurflo 2088) | <!-- BEGIN fact:pump_draw_w -->62<!-- END fact:pump_draw_w -->W | Intermittent — **may run with C1** (continuous-wash option, §7.3) |
 | D | Safelight — interior + drum | <!-- BEGIN fact:safelight_w -->39<!-- END fact:safelight_w -->W | Loading phase only (~45 min) |
 | E | Evaporative cooler — Hessaire MC18M (120V AC) via 12V→120V inverter | <!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus -->W on 12V bus | Continuous during operation |
-| F | White LED strip ×4 (general lighting) | ~106W | Non-operational periods only |
-| **Total peak (all on)** | | **<!-- BEGIN energy:peak-w -->412<!-- END energy:peak-w -->W** | Not all simultaneous |
+| F | White LED strip ×4 (general lighting) | ~<!-- BEGIN fact:white_light_w -->91<!-- END fact:white_light_w -->W | Non-operational periods only |
+| **Total peak (all on)** | | **<!-- BEGIN energy:peak-w -->397<!-- END energy:peak-w -->W** | Not all simultaneous |
 
 > **Circuit E is the only AC load.** The cooler is a commodity 120V AC swamp cooler driven by a dedicated 12V→120V pure-sine inverter; its <!-- BEGIN fact:evap_cooler_w_ac -->85<!-- END fact:evap_cooler_w_ac --> W AC draw is **<!-- BEGIN fact:evap_cooler_w_bus -->97<!-- END fact:evap_cooler_w_bus --> W on the 12 V battery bus** (÷0.88 inverter efficiency). See [§7.6 AC Isolation & Safety](#ac-safety) for the grounding/GFCI design.
 
@@ -58,7 +58,7 @@ Complete power flow from solar panels through controller, battery bank, fuse blo
 
 *Consumption — the per-session itemization, the daily model, and the disconnected-endurance analysis — is covered in full by the **[Daily Consumption Report](daily-consumption-report.md)**. This report sizes the hardware; the headline figures only:*
 
-- **Per session:** ~<!-- BEGIN energy:wh-session -->479<!-- END energy:wh-session --> Wh in a cooling month, dominated by the fans + evaporative cooler; the cooler runs only in months whose average high is above 22°C ([Daily Consumption §7](daily-consumption-report.md)).
+- **Per session:** ~<!-- BEGIN energy:wh-session -->467<!-- END energy:wh-session --> Wh in a cooling month, dominated by the fans + evaporative cooler; the cooler runs only in months whose average high is above 22°C ([Daily Consumption §7](daily-consumption-report.md)).
 - **Battery:** 1 × 100 Ah LiFePO4 = <!-- BEGIN energy:battery-wh-1pack -->1,200<!-- END energy:battery-wh-1pack --> Wh usable (standard build); busbar provisioned for a 2nd parallel pack (→ 200 Ah, no rewiring).
 - **Solar:** 600 W array ≈ <!-- BEGIN energy:solar-wh-day -->2,965<!-- END energy:solar-wh-day --> Wh/day on an average Palm Springs day, ~<!-- BEGIN energy:solar-wh-day-min -->2,258<!-- END energy:solar-wh-day-min --> Wh/day in December (NLR [PVWatts v8](https://developer.nlr.gov/api/pvwatts/v8.json?api_key=DEMO_KEY&lat=33.83&lon=-116.55&system_capacity=0.6&azimuth=180&tilt=30&array_type=0&module_type=0&losses=14)) — **solar-positive in every month**, even at 4 prints a day.
 
@@ -160,7 +160,7 @@ Sheet 6 gives the panel arrangement, the cross-section through the recessed pan,
 TBS-001 requires two mutually exclusive lighting modes:
 
 - **Safelight (Circuit D):** Red 12V **COB** LED strip (Super Bright LEDs, in 981 channels + frosted diffuser), ceiling-mounted running near→far wall (X=520 / 2270 / 4170) plus the inner drum face, each shortened to clear the optical cone. Used during loading and development when photosensitive material is present. Red is cyanotype-safe (the process responds only to UV/blue). One 5m reel cut across the runs, <!-- BEGIN fact:safelight_w -->39<!-- END fact:safelight_w -->W total (16.4ft × 2.4 W/ft per the [SBL COB2 cut sheet](https://www.superbrightleds.com/led-strips-and-bars/5m-rgb-single-color-cob-led-strip-light-cob-series-led-tape-light-ip20-24v-red-green-blue+color-red+volts-12~vdc); 3.3A — within the 5A fuse; on the single 12 AWG distribution gauge), dimmable, always available.
-- **White light (Circuit F):** Four 12V COB LED strips (in aluminum channels + frosted diffusers) — three over the tray, plus one running the length of the IBC/plumbing corridor to light the plumbing panel — for setup, maintenance, cleaning, and any non-operational work. ~106W total. White light fogs the sensitizer, so Circuit F is off whenever photosensitive material is exposed.
+- **White light (Circuit F):** Four 12V COB LED strips (in aluminum channels + frosted diffusers) — two over the tray, plus two running the length of the IBC/plumbing corridor, one each side of the aisle, to light the plumbing panel — for setup, maintenance, cleaning, and any non-operational work. ~<!-- BEGIN fact:white_light_w -->91<!-- END fact:white_light_w -->W total. White light fogs the sensitizer, so Circuit F is off whenever photosensitive material is exposed.
 
 Each circuit has its own pull-chain switch (§6.3); they are **not** interlocked, so keeping Circuit F off during the light-sensitive phases is a procedural control ([Operating Manual Phases 2–4](operating-manual.md)).
 
@@ -168,16 +168,16 @@ Each circuit has its own pull-chain switch (§6.3); they are **not** interlocked
 | Parameter | Specification |
 |-----------|--------------|
 | Type | 12V DC COB LED strip, 4000K neutral white (HitLights, 16.4 ft reels) |
-| Runs | 4 ceiling runs in aluminum channels + frosted diffusers — three ~2,162mm over the tray (parallel to the drum-side red safelights + one at the tray center) + one over the IBC/plumbing corridor |
-| Power | ~106W (4.2 W/ft × ~25 ft) → ~8.8A |
-| Luminous output | 426 lm/ft → ~10,700 lm total |
-| Illuminance | **~330 lux maintained** work-plane average (760 lux lumens-to-area × CU ≈ 0.55 × LLF ≈ 0.80 — see below) |
+| Runs | 4 ceiling runs in aluminum channels + frosted diffusers — two ~2,162mm over the tray (parallel to the drum-side red safelights) + two ~1,157mm along the IBC/plumbing corridor, one each side of the 270mm aisle |
+| Power | ~<!-- BEGIN fact:white_light_w -->91<!-- END fact:white_light_w -->W (4.2 W/ft × <!-- BEGIN fact:white_led_run_m -->6.64<!-- END fact:white_led_run_m -->m) → ~<!-- BEGIN fact:white_light_a -->7.6<!-- END fact:white_light_a -->A |
+| Luminous output | 426 lm/ft → ~<!-- BEGIN fact:white_light_lm -->9,300<!-- END fact:white_light_lm --> lm total |
+| Illuminance | **~<!-- BEGIN fact:white_light_lux -->290<!-- END fact:white_light_lux --> lux maintained** work-plane average (lumens-to-area × CU ≈ 0.55 × LLF ≈ 0.80 — see below) |
 | Mounting | Surface aluminum channels (LED Profiles 981) on the ceiling |
 | Dimmable | Yes (inline 12V PWM dimmer) |
-| Circuit | F (15A fuse, 12 AWG) — 8.8A draw |
-| Approximate cost | <!-- BEGIN parts:cost:led-strip -->$75–85<!-- END parts:cost:led-strip --> (2 reels) + <!-- BEGIN parts:cost:led-channel -->$189<!-- END parts:cost:led-channel --> (8 ft channel lengths) + <!-- BEGIN parts:cost:led-connectors -->$32<!-- END parts:cost:led-connectors --> connectors/dimmers |
+| Circuit | F (15A fuse, 12 AWG) — <!-- BEGIN fact:white_light_a -->7.6<!-- END fact:white_light_a -->A draw |
+| Approximate cost | <!-- BEGIN parts:cost:led-strip -->$75–85<!-- END parts:cost:led-strip --> (2 reels) + <!-- BEGIN parts:cost:led-channel -->$162<!-- END parts:cost:led-channel --> (8 ft channel lengths) + <!-- BEGIN parts:cost:led-connectors -->$32<!-- END parts:cost:led-connectors --> connectors/dimmers |
 
-The ~10,700 lumens over the ~14 m² floor give a **~330 lux maintained work-plane average** (the table's CU/LLF deration). The **matte-black interior** (0% sheen, [Container report](container-report.md)) kills the wall/ceiling bounce a normal room adds, yet the level still sits mid-range in the **250–300 lux workshop target**. The COB-in-channel strip gives an even, glare-free, dimmable wash that runs cool. At ~8.8A, Circuit F exceeds a 10A fuse's 8.0A derate, so it runs on a **15A fuse and 12 AWG** (the single distribution gauge; the same 15A fuse as Circuit C).
+The ~<!-- BEGIN fact:white_light_lm -->9,300<!-- END fact:white_light_lm --> lumens over the ~14 m² floor give a **~<!-- BEGIN fact:white_light_lux -->290<!-- END fact:white_light_lux --> lux maintained work-plane average** (the table's CU/LLF deration). The **matte-black interior** (0% sheen, [Container report](container-report.md)) kills the wall/ceiling bounce a normal room adds, yet the level still sits inside the **250–300 lux workshop target**. The COB-in-channel strip gives an even, glare-free, dimmable wash that runs cool. At ~<!-- BEGIN fact:white_light_a -->7.6<!-- END fact:white_light_a -->A, Circuit F would sit at a 10A fuse's 8.0A derate, so it runs on a **15A fuse and 12 AWG** (the single distribution gauge; the same 15A fuse as Circuit C).
 
 ### 6.3 Pull-Cord Switches and Lighting Relays
 The two lighting circuits are relay-switched. Each circuit's fused output feeds a 12V relay standing on the floor of the EP's IP65 enclosure, and the relay carries the lighting current; a ceiling pull-chain switch only carries the relay coils (~0.15A each). Circuit F draws 8.8A, more than any pull-chain switch is rated for at 12V DC, so switching it directly is not an option.
@@ -221,7 +221,7 @@ Front elevation of the EP plywood panel (mirrors the 3D model), **reach-optimize
 | D | Safelight (3× ceiling strips + drum) | 5A | 12 AWG | ~15m (3 branches + drum) |
 | E | Evaporative cooler **inverter** (12V DC input) — own 5005 40A ANL + 6006 disconnect off the (+) busbar | 40A | 8 AWG | ~1m (busbar → inverter) |
 | E-AC | Inverter 120V AC out → panel cooler outlet | (GFCI at inverter) | 12 AWG (fixed run in trunk) | ~4m |
-| F | White LED strip ×4 (general lighting) | 15A | 12 AWG | ~14m feed (4 runs ~7.7m lit, 8.8A) |
+| F | White LED strip ×4 (general lighting) | 15A | 12 AWG | ~14m feed (4 runs <!-- BEGIN fact:white_led_run_m -->6.64<!-- END fact:white_led_run_m -->m lit, <!-- BEGIN fact:white_light_a -->7.6<!-- END fact:white_light_a -->A) |
 | — | Main battery fuse | 200A | 2/0 AWG | ~0.5m (battery to busbar) |
 | — | PV array disconnect (load-break isolator) | — | 10 AWG | array → MPPT (at power panel) |
 | — | MPPT charge-line fuse | 60A | 6 AWG | MPPT → battery (~0.5m) |
@@ -360,10 +360,10 @@ hardware the electrical system feeds — evaporative cooler, 12V→120V inverter
 
 | Subtotal | Est. cost |
 |----------|-----------|
-| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,415<!-- END costing:elec-system-total -->** |
+| **Electrical system total** (standard 1-pack build) | **~<!-- BEGIN costing:elec-system-total -->$4,389<!-- END costing:elec-system-total -->** |
 | **Shade canopy** | **~<!-- BEGIN costing:elec-canopy-total -->$236<!-- END costing:elec-canopy-total -->** |
 | **Cooling** (evap cooler + inverter + external cord) | **~<!-- BEGIN costing:elec-cooling-total -->$242<!-- END costing:elec-cooling-total -->** |
-| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,893<!-- END costing:elec-grand-total -->** |
+| **Systems grand total** | **~<!-- BEGIN costing:elec-grand-total -->$4,867<!-- END costing:elec-grand-total -->** |
 
 *The electrical system total is the **standard 1-pack build** and equals the
 [Master Shopping List](master-shopping-list.md?system=electrical) electrical subtotal (the authoritative

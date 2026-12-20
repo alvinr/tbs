@@ -30,8 +30,8 @@ import matplotlib.patches as mpatches
 import os
 
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, fmt_mm, fmt_dia, fmt_stock
-from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_W, PH_X, PH_H, PH_D, PH_FNO, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, DRUM_H_LT, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, BA_X, BA_W, BA_H_LO, BA_H_HI, EQPANEL_X, EQPANEL_T, EQPANEL_Z_LO, EQPANEL_Z_HI, PWP_FILTER_X1, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, BB_OD, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, HP_CORNER_X0, HP_CORNER_X1, HP_CORNER_ENV_T, HP_STILE_YD0, HP_FIXED_BOX_YD1, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, RAIL_X_L, RAIL_X_R, RAIL_SPAN, FAN_A_H, FAN_B_H, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WALL, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_FAN, C_ALUM
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, fmt_mm, fmt_dia, fmt_stock, fmt_num
+from tbs_constants import C_LEN, C_WID, C_HGT, FP_X_L, FP_X_R, FP_Y, FP_W, PH_X, PH_H, PH_D, PH_FNO, ZONE_L_END, ZONE_R_START, DRUM_CX, DRUM_D, DRUM_R, DRUM_H_LT, EVAP_DUCT_X, EVAP_DUCT_D, EVAP_DUCT_Z, EP_X, EP_W, EP_H_LO, EP_H_HI, PWR_PANEL_X, PWR_PANEL_W, PWR_PANEL_H, BA_X, BA_W, BA_H_LO, BA_H_HI, PUMP_X, CPANEL_ZONE_W, CPANEL_Z0, CPANEL_Z1, CPANEL_YD, CPANEL_YD_FAR, PWP_FILTER_X1, PWP_FILTER_X3, PWP_FILTER_TOP_Z, PWP_FILTER_BOT_Z, BB_OD, IBC_COL_X, IBC_W, IBC_H_STK_1000, IBC_H_1000, PANEL_CORNER_T, PANEL_CENTER_T, PANEL_CORNER_YD_L, PANEL_CORNER_YD_R, PANEL_CENTER_W, HP_CORNER_X0, HP_CORNER_X1, HP_CORNER_ENV_T, HP_STILE_YD0, HP_FIXED_BOX_YD1, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, FAR_STRIP_YD0, RAIL_X_L, RAIL_X_R, RAIL_SPAN, FAN_A_H, FAN_B_H, DUCT_HEIGHT, DIAGRAMS_DIR, C_OUT, C_CL, C_DIM, C_WALL, C_WASTE_IBC, C_LT_DRUM, C_BLUE_IBC, C_BROWN_IBC, C_ELEC, C_BATT, C_PUMP, C_HINGE_PANEL, C_FAN, C_ALUM
 
 os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 
@@ -181,12 +181,12 @@ ax.text(BA_X + BA_W/2, (BA_H_LO + BA_H_HI)/2,
 
 # Corridor plumbing panel zone (pumps P-01/03/04/05 + ACC-01, Yd=1046–1316). The 3-stage
 # filter bank + P-02 moved to the PINHOLE-WALL panel (added below).
-EQ_ZONE_X = EQPANEL_X - BB_OD          # corridor equipment zone left edge
-EQ_ZONE_W = EQPANEL_X + EQPANEL_T - EQ_ZONE_X
-equip_rect(ax, EQ_ZONE_X, EQPANEL_Z_LO, EQ_ZONE_W, EQPANEL_Z_HI - EQPANEL_Z_LO, C_PUMP,
+EQ_ZONE_X = PUMP_X                     # corridor equipment zone: pump front → rear panel back
+EQ_ZONE_W = CPANEL_ZONE_W
+equip_rect(ax, EQ_ZONE_X, CPANEL_Z0, EQ_ZONE_W, CPANEL_Z1 - CPANEL_Z0, C_PUMP,
            alpha=0.50, ec=C_OUT, lw=0.7, zorder=3)
-ax.text(EQ_ZONE_X + EQ_ZONE_W/2, (EQPANEL_Z_LO + EQPANEL_Z_HI)/2,
-        "Equip panel\n[Yd=1046]", ha="center", va="center",
+ax.text(EQ_ZONE_X + EQ_ZONE_W/2, (CPANEL_Z0 + CPANEL_Z1)/2,
+        f"Equip panel\n[Yd={fmt_num(CPANEL_YD)}]", ha="center", va="center",
         fontsize=FS_SM - 1, color=C_OUT, zorder=6)
 
 leader(ax, EP_X + EP_W, (EP_H_LO + EP_H_HI)/2, EP_X + 500, 2000,
@@ -194,8 +194,8 @@ leader(ax, EP_X + EP_W, (EP_H_LO + EP_H_HI)/2, EP_X + 500, 2000,
        ha="left", fs=FS_SM)
 leader(ax, BA_X + BA_W, BA_H_HI, BA_X + (BA_W*2), 800,
        f"Battery bank\nX={BA_X}–{fmt_mm(BA_X+BA_W)}", ha="left", fs=FS_SM)
-leader(ax, EQ_ZONE_X + EQ_ZONE_W, (EQPANEL_Z_LO + EQPANEL_Z_HI)/2, EQ_ZONE_X + 1500, 700,
-       f"Corridor plumbing panel  (pumps + ACC-01, Yd=1046–1316)\nX={EQ_ZONE_X}–{fmt_mm(EQ_ZONE_X+EQ_ZONE_W)}", ha="left", fs=FS_SM)
+leader(ax, EQ_ZONE_X + EQ_ZONE_W, (CPANEL_Z0 + CPANEL_Z1)/2, EQ_ZONE_X + 1500, 700,
+       f"Corridor plumbing panel  (pumps + ACC-01, Yd={fmt_num(CPANEL_YD)}–{fmt_num(CPANEL_YD_FAR)})\nX={fmt_num(EQ_ZONE_X)}–{fmt_mm(EQ_ZONE_X+EQ_ZONE_W)}", ha="left", fs=FS_SM)
 
 # Pinhole-wall filter panel — 3-stage Big Blue bank (F1/F2/F3) + P-02, high under the ceiling (Yd≈0)
 FLT_X0 = PWP_FILTER_X1 - BB_OD // 2
@@ -603,7 +603,7 @@ ldr2(IBC_COL_X + IBC_W/2 + 400, IBC_H_STK_1000, C_LEN - 50, 2800,
 for xw, yw, ww, hw, col, lbl in [
     (EP_X,   EP_H_LO,   EP_W,  EP_H_HI  - EP_H_LO,  C_ELEC, "Elec panel\n[Yd=0 wall]"),
     (BA_X,   BA_H_LO,   BA_W,  BA_H_HI  - BA_H_LO,  C_BATT, "Battery\n[Yd=0]"),
-    (EQ_ZONE_X, EQPANEL_Z_LO, EQ_ZONE_W, EQPANEL_Z_HI - EQPANEL_Z_LO, C_PUMP, "Equip panel\n[Yd=1046]"),
+    (EQ_ZONE_X, CPANEL_Z0, EQ_ZONE_W, CPANEL_Z1 - CPANEL_Z0, C_PUMP, f"Equip panel\n[Yd={fmt_num(CPANEL_YD)}]"),
     (PWR_PANEL_X, (EP_H_LO + EP_H_HI) / 2 - PWR_PANEL_H / 2,
      PWR_PANEL_W, PWR_PANEL_H, C_ALUM, "Ext pwr panel\n[exterior]"),
 ]:

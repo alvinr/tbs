@@ -447,6 +447,14 @@ def kit(part="all", p02_on_corridor=False, ibc3_cap_split=False):
 DIST_BLOCK_Z = cp.PANEL_TOP_Z + 150   # Cct-C busbar center: on the rear panel's FRONT face above the pump shirt (top Z1900),
 #   facing the operator; its cables run down the shirt/rear-panel chase
 DIST_BLOCK_X = cp.BACK_X - 24          # busbar center X (48 deep off the rear panel's front face)
+
+
+def dist_block_box():
+    """(x0, y0, z0, dx, dy, dz) of the Cct-C 12V distribution block on the rear panel's front face: it spans
+    every cable lane leaving its bottom face (the bus drop at the corridor center + the S-05 / S-03 line leads)."""
+    ys = [cp.CTR_Y] + [cp.DSW_LINE_YD[k] for k in ("P-05", "P-03")]
+    y0, y1 = min(ys) - 25, max(ys) + 12
+    return DIST_BLOCK_X - 24, y0, DIST_BLOCK_Z - 45, 48, y1 - y0, 90
 P04_DROP_X = ov.PWP_PANEL_X0 + 20       # P-04's Cct-C2 branch drops at the skid backing's pinhole-side edge, clear of the filters
 P04_BODY_X = ov.PWP_FILTER_X1 + 30      # P-04 body-center X on the filter skid
 TAP_YD = ov.PROC_TRAY_YD_NEAR - 11     # 69 — blue trunk / TAP-01 / BV-04 lane: butts the tray near rim (Yd80)
@@ -780,9 +788,7 @@ def panel_power(include_switch=True, part="all"):
         p.append(draw.ruby_pipe_run("Cct C branch P-04 (filter skid)", _p04br, cr, color=PWR))
         p.append(draw.ruby_clip_run("Cct C branch P-04", _p04br, avoid=draw.run_boxes(p04_suction_pts(), cp.RP), r=cr))
         # ── 12V DISTRIBUTION BLOCK on the REVERSE of the corridor panel + bus + back-taps to pumps ──
-        _ys = [by] + [cp.DSW_LINE_YD[k] for k in ("P-05", "P-03")]       # every cable lane leaving the busbar's bottom face
-        _y0, _y1 = min(_ys) - 25, max(_ys) + 12
-        p.append(draw.ruby_box("12V distribution block (Cct C, rear)", DIST_BLOCK_X - 24, _y0, zc - 45, 48, _y1 - _y0, 90, color="#3A3A42"))   # on the rear panel's front face, facing the corridor; spans every cable lane
+        p.append(draw.ruby_box("12V distribution block (Cct C, rear)", *dist_block_box(), color="#3A3A42"))   # on the rear panel's front face, facing the corridor
         # power bus down the back, with SMOOTH elbows turning into the TOP (P-03) and BOTTOM (P-01)
         # pumps as one continuous run; the two middle pumps tee off the bus.
         xin = cp.PXC + cp.PVB_R - 10                      # 5024 — tap tip, 10mm into each pump back

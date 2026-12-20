@@ -13,9 +13,12 @@
 
 The water-handling equipment mounts on **two plumbing panels**:
 
-- The **Corridor Plumbing Panel** — an 18mm exterior-grade plywood board (white face for visibility) mounted vertically at the
-  front (cargo-door-facing) mouth of the IBC plumbing corridor on the front-portal frame
-  (<!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor width × 2,060mm tall). It carries the transfer pumps
+- The **Corridor Plumbing Panel** — two 18mm exterior-grade plywood boards recessed between the rear uprights of the
+  deep-box corridor frame, facing the walkway across the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor: the
+  rear panel (<!-- BEGIN fact:corridor_panel_w_mm -->165<!-- END fact:corridor_panel_w_mm --> × <!-- BEGIN fact:corridor_panel_h_mm -->2,140<!-- END fact:corridor_panel_h_mm -->mm,
+  front face at X<!-- BEGIN fact:corridor_panel_x_mm -->5,123<!-- END fact:corridor_panel_x_mm -->) and, 36mm in front of it, the pump-mount
+  shirt (<!-- BEGIN fact:corridor_panel_w_mm -->165<!-- END fact:corridor_panel_w_mm --> × <!-- BEGIN fact:corridor_shirt_h_mm -->1,575<!-- END fact:corridor_shirt_h_mm -->mm)
+  that the pumps and ACC-01 clamp to; the Circuit C cables run in the chase between them. It carries the transfer pumps
   (P-01 Blue supply, P-02 Brown recycle, P-03 waste, P-05 Brown drain), the pressure
   accumulator (ACC-01), and the pump-suction isolation valves.
 - The **Pinhole Wall Filter Skid** — the filter train + the tray-drain skid mounted on the
@@ -548,10 +551,10 @@ welded mild-steel recess box in the end wall, so nothing projects past the conta
 
 ### 6.1 Panel Mounting
 
-The **Corridor Plumbing Panel** is secured to the IBC restraint front-portal frame uprights
-(at the corridor mouth) at four points using L-brackets with M10 bolts.
-The frame provides rigid lateral restraint — the panel does not contact the
-container walls directly.
+The **Corridor Plumbing Panel**'s rear panel is recessed into the back opening of the deep-box corridor frame, flush
+with the rear uprights' inside faces, and screws to six 1×1×3/16in steel angle brackets welded to those uprights (three
+per upright, at the shirt spacer-block heights). The pump shirt is tied back to the rear panel through two-ply 18mm
+spacer blocks at both edges; one screw per station runs from the corridor through shirt, block and rear panel. The frame provides rigid lateral restraint — neither board touches the container walls.
 
 The **Pinhole Wall Filter Skid** uses no separate frame: each housing is carried in its own **FM25W-KIT
 single-housing bracket** carrying the ~5kg filled housing. Each bracket fixes with **two M6 × 60 zinc pan-head machine screws** (+ an Ø18 oversized M6 washer spanning the 5/16-sized ear
@@ -562,21 +565,20 @@ space the housing off the ply so the sump bowl hangs free and clears for cartrid
 ### 6.2 Pump Mounting
 
 Each Shurflo 2088 mounts on a stainless steel 4-bolt bracket (Shurflo OEM
-accessory). The bracket screws through the plywood panel. Pump body orientation
+accessory) screwed to the pump shirt. Pump body orientation
 is vertical with ports at the head (top), facing left and
-right. This orientation minimizes the footprint on the 270mm-wide
-panel and allows gravity to assist with priming.
+right. This orientation keeps the column inside the <!-- BEGIN fact:corridor_panel_w_mm -->165<!-- END fact:corridor_panel_w_mm -->mm-wide
+shirt and allows gravity to assist with priming.
 
 ### 6.3 Corridor Panel Protrusion Envelope
 
-| Component | Protrusion from panel face (-X) |
-|-----------|-------------------------------|
-| Pump body (Shurflo 2088) | 114mm |
-| Accumulator (ACC-01) | 127mm |
-| Pipe fittings + valves | ~50mm |
+| Component | Front (−X) face | Proud of the pump shirt |
+|-----------|-----------------|-------------------------|
+| Pump body (Shurflo 2088) | X4953 | 116mm |
+| Accumulator (ACC-01) | X4940 | 130mm |
 
-The deepest item stands ~130mm proud of the panel face (tip ≈ X4744), clear of the film-plane
-right rail at X<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm -->.
+The suction-valve loops and the valve-station risers come forward to about X4745 for reach from the walkway, still
+inside the deep-box frame and clear of the film-plane right rail at X<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm -->.
 
 ---
 

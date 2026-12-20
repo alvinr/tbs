@@ -796,6 +796,38 @@ corridor_width_mm:
   aliases:
     - '(\d+)\s?mm\s+(?:plumbing\s+)?corridor'
 
+corridor_panel_w_mm:
+  constant: CPANEL_W
+  unit: mm
+  owner: plumbing-report.md
+  aliases:
+    - 'rear panel \((\d+)\s?(?:×|x)\s?\d,?\d{3}\s?mm'
+    - 'pump[- ]mount shirt \((\d+)\s?(?:×|x)\s?\d,?\d{3}\s?mm'
+
+corridor_panel_h_mm:
+  constant: CPANEL_H
+  unit: mm
+  display: comma
+  owner: plumbing-report.md
+  aliases:
+    - 'rear panel \(\d+\s?(?:×|x)\s?(\d,?\d{3})\s?mm'
+
+corridor_shirt_h_mm:
+  constant: CPANEL_SHIRT_H
+  unit: mm
+  display: comma
+  owner: plumbing-report.md
+  aliases:
+    - 'pump[- ]mount shirt \(\d+\s?(?:×|x)\s?(\d,?\d{3})\s?mm'
+
+corridor_panel_x_mm:
+  constant: CPANEL_X
+  unit: mm
+  display: comma
+  owner: plumbing-report.md
+  aliases:
+    - 'rear panel[^.]{0,40}front face (?:at )?X\s?=?\s?(\d,?\d{3})'
+
 container_rib_spacing_mm:
   constant: CONTAINER_RIB_SPACING
   unit: mm
@@ -1075,3 +1107,29 @@ floor_relief_depth_mm:
   owner: ibc-stacking-report.md
   aliases:
     - 'Ø\d+ × (\d+)mm relief hole'
+
+white_light_w:
+  constant: WHITE_LIGHT_W
+  unit: W
+  owner: electrical-report.md
+
+white_light_lm:
+  constant: WHITE_LIGHT_LM
+  unit: lm
+  owner: electrical-report.md
+  display: comma
+
+white_light_lux:
+  constant: WHITE_LIGHT_LUX
+  unit: lux
+  owner: electrical-report.md
+
+white_led_run_m:
+  constant: WHITE_LED_RUN_M
+  unit: m
+  owner: electrical-report.md
+
+white_light_a:
+  constant: WHITE_LIGHT_A
+  unit: A
+  owner: electrical-report.md

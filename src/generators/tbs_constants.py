@@ -1745,10 +1745,10 @@ M12_SPLIT_OD, M12_SPLIT_T   = 21.1, 2.5
 M12_NUT_AF, M12_NUT_H       = 19, 10
 M12_NYLOC_SS_AF, M12_NYLOC_SS_H = 18, 12   # DIN 985 M12: s 18, h 12
 M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H = 19, 12
-# Fillet-weld legs (mm) per weld mark — the frame weld schedule (ibc-stacking-report §3.5; frame Sheet 6). W2/W4 join
-# 0.120in (3mm) walls (upright base, front bar), so their leg is the wall thickness. W8 = the walkway-arm
+# Fillet-weld legs (mm) per weld mark — the frame weld schedule (ibc-stacking-report §3.5; frame Sheet 6). W1/W2/W4/W9 join
+# 0.120in (3mm) walls (upright base, ring rails, front bar), so their leg is the wall thickness. W8 = the walkway-arm
 # CJ end-plate ↔ arm weld, W9 = the narrowed front bottom rail (20×35 bar) ↔ front upright (sized as the W1 ring welds).
-IBC_WELD_LEG = {"W1": 5, "W2": 3, "W3": 4, "W4": 3, "W5": 4, "W6": 4, "W7": 4, "W8": 5}
+IBC_WELD_LEG = {"W1": 3, "W2": 3, "W3": 4, "W4": 3, "W5": 4, "W6": 4, "W7": 4, "W8": 5}
 IBC_WELD_LEG["W9"] = IBC_WELD_LEG["W1"]
 # Film-plane CORNER SEAT — welded wall seat bracket that props each film-plane
 # platform-beam OUTER end at the side wall (renamed from IBC_WBKT_* 2026-08-15:

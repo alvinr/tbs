@@ -36,7 +36,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Ball-joint flange screws drawn as #10 rounded Phillips heads in 3D (90415A129 head) — rides the cascade with the spray 3D flip
 
 **Open — system 2 pile-1 follow-ups (2026-12-19, from the drawing pass)**
-- [x] W2 / W4 → 3mm (the wall), report legs generated (2026-12-20). W1 (upright ↔ ring rail) and W9 (front bottom rail ↔ upright) are still 5mm fillets on 0.120in walls — same mismatch (W8 joins solid bar to 8mm plate, fine).
+- [x] W1 / W2 / W4 / W9 → 3mm (the wall), report legs generated (2026-12-20).
 
 **Open — system 2 pile-2 decisions (2026-12-19)**
 - [x] Approved 2026-12-19, DONE in source (models not yet re-sent): BC front plate laps the upright + 2 self-drillers into the bar (bolts/backing plates/nylocs/anti-seize removed; W3 = 2 × 50.8mm, SF 43.7); front bar 2×¾×0.120 (SF 1.42 / 3.80 with mat); FA2/WF4b relief holes; friction mats modeled (19.05mm, ~50 kg; stack top 2,358mm, headroom 29.9mm).
@@ -44,7 +44,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Resolved 2026-12-19 (2a74a736f): ceiling clash → ¼in SBR friction pads 8634K14 (55.3mm headroom); CJ bolt M12×90 91280A737; grating 10mm off the walls (near/far shifted full depth, left/right 2342, arms 310/510, notch Yd1902–2052); inch machine-screw joints → M6; spray cheek angle + crush tube sourced.
 
 - [ ] hingepanel-sheet2.png needs regenerating after the draw_legend fix (rides the next hingepanel regen).
-- [ ] On the next overview re-send: drop the unused WALKWAY_FAR_YD import in generate_sketchup_model.py (the routing-source gate needs a live interference report).
+- [ ] interference-report.txt was refreshed from the live OVERVIEW (2026-12-20, for the WALKWAY_FAR_YD import cleanup) — it was a construction report; the next construction re-send restores it. Overview flags 3 label tips off their part (NEAR WALKWAY, NEAR LIFT-OUT, FAR WALKWAY — nearest part is the optical cone): check those label anchors.
 
 - [ ] Confirm the real container's corner post doesn't occupy Yd 0–46 at the end wall (the end-wall D-ring plates sit there). (3028T31 off-axis pull — corridor 60°, side-gap 37° — accepted 2026-12-20: even at half the 2,000 lb rating the tie-down SF stays ≈1.9.)
 - [ ] Confirm pack + price for sp-pivot-floor-bolts (91280A722) and source sp-pivot-weld-nut (DIN 929 M12); file the 93625A400 (18-8 M12 nyloc) drawing to confirm the 12mm DIN 985 height.

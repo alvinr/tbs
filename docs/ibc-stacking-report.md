@@ -209,7 +209,7 @@ Torque sources: M12 8.8 zinc/dry ≈ 88 N·m ([Fastenal torque-tension, K = 0.20
 
 | ID | Joint | Fillet leg | Extent | SF |
 |----|-------|-----------|--------|-----|
-| W1 | Upright ↔ top/bottom ring (×14 SHS rail ends) | <!-- BEGIN ibcload:w1_leg -->5 mm<!-- END ibcload:w1_leg --> | all-around | min fillet |
+| W1 | Upright ↔ top/bottom ring (×14 SHS rail ends) | <!-- BEGIN ibcload:w1_leg -->3 mm<!-- END ibcload:w1_leg --> | all-around | min fillet |
 | W2 | Floor foot-plate ↔ upright base | <!-- BEGIN ibcload:w2_leg -->3 mm<!-- END ibcload:w2_leg --> | all-around | min fillet |
 | W3 | Corridor-end cleat (BC-C) front plate ↔ upright front face | <!-- BEGIN ibcload:w3_leg -->4 mm<!-- END ibcload:w3_leg --> | top + bottom edges across the upright, 2 × 50.8 mm | **<!-- BEGIN ibcload:w3_sf -->44<!-- END ibcload:w3_sf -->** (demand <!-- BEGIN ibcload:w3_demand_kn -->1.9<!-- END ibcload:w3_demand_kn --> kN) |
 | W4 | Weld-on lashing ring ↔ front bar (×4), and each end-wall D-ring clip ↔ its inside plate (×4) | <!-- BEGIN ibcload:w4_leg -->3 mm<!-- END ibcload:w4_leg --> | all-around the ring base | **<!-- BEGIN ibcload:w4_sf -->4.5<!-- END ibcload:w4_sf -->** (demand = strap WLL <!-- BEGIN ibcload:w4_demand_kn -->14.8<!-- END ibcload:w4_demand_kn --> kN) |
@@ -217,7 +217,7 @@ Torque sources: M12 8.8 zinc/dry ≈ 88 N·m ([Fastenal torque-tension, K = 0.20
 | W6 | Ribbon cross-beam ↔ walkway bearer (×4 ends) | <!-- BEGIN ibcload:w6_leg -->4 mm<!-- END ibcload:w6_leg --> | both ends | min fillet |
 | W7 | Rear-panel L-bracket leg ↔ back upright inboard face (RP2, ×6 — at the shirt spacer-block heights Z410–470 / 950–1010 both edges, Z1590–1650 near · Z1370–1430 far) | <!-- BEGIN ibcload:w7_leg -->4 mm<!-- END ibcload:w7_leg --> | both leg edges | min fillet |
 | W8 | Walkway cantilever arm ↔ CJ end plate (×2) | <!-- BEGIN ibcload:w8_leg -->5 mm<!-- END ibcload:w8_leg --> | all-around | min fillet |
-| W9 | Narrowed front bottom rail (20×35 bar) ↔ front uprights (×2 rail ends) | <!-- BEGIN ibcload:w9_leg -->5 mm<!-- END ibcload:w9_leg --> | all-around | min fillet |
+| W9 | Narrowed front bottom rail (20×35 bar) ↔ front uprights (×2 rail ends) | <!-- BEGIN ibcload:w9_leg -->3 mm<!-- END ibcload:w9_leg --> | all-around | min fillet |
 
 The rear-panel bracket (**RP2**) is **shop-welded** (W7): its leg runs toward the sealed end, flat on the back upright's inboard face, and the upstand stands behind the rear panel at a shirt spacer-block height, so RP1 screws the upstand to the rear panel from the sealed-end side and RP3, from the corridor, runs through the shirt and the 2-ply block into the rear panel. The side-panel pipe-run L-bracket (**SP2**) is **not welded** — it attaches to the post with **two 1/4in flat-head thread-cutting screws** ([McMaster 92485A705](https://www.mcmaster.com/92485A705/), countersunk flush in the leg) so it can be added to the finished, painted frame with no hot work and stays adjustable; both carry only light static loads (panel ~33 N/bracket; pipe runs lighter).
 

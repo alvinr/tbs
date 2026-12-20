@@ -44,6 +44,11 @@ from tbs_constants import (IBC_FRONT_BAR_W, IBC_FRONT_RAIL_H, IBC_LASH_RING_YDS,
 import ibc_frame_cutlist as cl              # frame weight + wall-hanger/cleat sizes (mirrors of the 3D tote_restraint)
 import ibc_frame_load as fl                 # tote tare
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL, C_WALL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
+from tbs_constants import (IBC_STRAP_PAIRS, IBC_ENDWALL_DRING_Z, IBC_ENDWALL_DRING_YDS, IBC_ENDWALL_DRING_OFF,
+                           ibc_strap_path, LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD,
+                           LT_STAY_RING_W, LT_STAY_RING_H, IBC_MAT_PAD_XS, IBC_FRONT_BAR_D, IBC_CAGE_INSET, IBC_CAGE_TUBE_D,
+                           FAN_A_H, DUCT_DEPTH, DUCT_HEIGHT)
+import math
 
 # ── Palette ───────────────────────────────────────────────────────────────────
 C_FRAME = "#606068"
@@ -55,14 +60,7 @@ C_PLY   = "#D4C8A0"
 
 # ── Frame constants (from equipment-layout-report.md §5) ──────────────────────
 FRAME_RHS      = 50.8   # 2×2×0.120in steel SHS (#26)
-FRAME_T        = 3      # wall thickness
-FRAME_FOOTPRINT_W = C_WID  # frame footprint width (across Yd, wall-to-wall via brackets)
-FRAME_FOOTPRINT_D = 1284  # frame footprint depth (along X, 65mm overhang cargo-door side, flush to end wall)
 CORRIDOR_W = IBC_FAR_Y - (BLUE_IBC_Y + IBC_D)  # = 270mm plumbing corridor between columns
-FRAME_PLATFORM_H  = 1060  # platform height (1010 + 50mm clearance plate)
-FRAME_PLATFORM_T  = FRAME_RHS  # platform beam depth = RHS size
-FRAME_LIP_H    = 40     # anti-rotation lip height above platform
-FRAME_LIP_T    = 5      # lip thickness (steel plate)
 FRAME_WEIGHT   = int(cl.frame_weight_kg() + 0.5)   # kg — the restraint frame from its cut list (ibc_frame_cutlist), as the weight report
 HANGER_T, EXT_T, CLEAT_T = cl.HANGER_T, cl.EXT_PLATE_T, cl.CLEAT_T
 WH_BOLT_BELOW, WH_EDGE, WH_SEAT_END = cl.WH_BOLT_BELOW, cl.WH_EDGE, cl.WH_SEAT_END
@@ -70,15 +68,8 @@ WH_PLATE_H     = cl.geometry()["wh_plate_h"]
 RING_R         = 15     # lash-ring marker radius (drawn)
 SHELL_T        = CONTAINER_CORRUGATION_DEPTH   # side-wall / floor / ceiling band, drawn
 SIDE_GAP       = min(BLUE_IBC_Y, C_WID - (IBC_FAR_Y + IBC_D))   # tote ↔ side-wall gap (each side)
-
-# D-ring lashing
-DRING_SIZE     = 25     # D-ring strap width (mm)
-DRING_STANDOFF = 30     # standoff from frame corner
-
-# Access gate
-GATE_H         = 300    # gate panel height (mm)
-GATE_BOLT_D    = 12     # M12 bolts
-GATE_BOLT_N    = 4      # bolts per gate
+FAN_A_FLANGE_OVER = 30  # Fan A wall bracket / mouth flange overhang past the duct (electrical model fan_duct: flo)
+FAN_A_BRKT_T      = 5   # Fan A wall bracket leg thickness (electrical model _FAN_FLT)
 
 # Rubber friction pads (3 under each of a tote's −Yd / +Yd pallet runners; end-on in the Yd–Z section)
 MAT_T          = IBC_MAT_T
@@ -94,8 +85,6 @@ CEIL_CLEAR     = fmt_num(IBC_CEILING_CLEARANCE_MM)   # stack top → ceiling (mm
 
 # Fill/drain port
 PORT_DIA       = 50     # 2" NPT visual diameter (mm)
-FILL_PORT_Z    = 1800   # fill port center height
-DRAIN_PORT_Z   = 200    # drain port center height
 
 
 def _mats(ax, yd, z0, d=IBC_D, zorder=6):
@@ -344,20 +333,35 @@ def sheet1():
 
 
 # ═══════════════════════════════════════════════════════════════════════════════
-# SHEET 2 — Fastening Details
-#
-# Three detail views:
-#   A — D-ring lashing point cross-section
-#   B — Anti-rotation lip on platform perimeter
-#   C — Access gate front elevation
+# SHEET 2 — Securing arrangement (the rigger's plan): front elevation (Yd–Z) + side elevation (X–Z) of the strap
+# route, and Detail A (plan) of an end-wall D-ring in the 46mm gap.
 # ═══════════════════════════════════════════════════════════════════════════════
+def _endwall_ring_face(ax, xz, zorder=8):
+    """The end-wall D-ring seen on its face (side elevation): ring pulled out −X, plane X–Z. xz(u, v) maps the ring's
+    local (u along the straight leg, v away from it) to the page."""
+    from matplotlib.path import Path
+    from matplotlib.patches import PathPatch, Polygon
+    from tbs_drawing import d_ring_outline
+    outer, inner = d_ring_outline()
+    o = [xz(u, v) for u, v in outer]
+    i = [xz(u, v) for u, v in reversed(inner)]
+    codes = [Path.MOVETO] + [Path.LINETO] * (len(o) - 1) + [Path.CLOSEPOLY] + [Path.MOVETO] + [Path.LINETO] * (len(i) - 1) + [Path.CLOSEPOLY]
+    ax.add_patch(PathPatch(Path(o + [o[0]] + i + [i[0]], codes), fc="#9AA0A8", ec=C_OUT, lw=0.8, zorder=zorder))
+    bh, bl = LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L
+    ax.add_patch(Polygon([xz(-bl / 2, -bh / 2), xz(bl / 2, -bh / 2), xz(bl / 2, bh / 2), xz(-bl / 2, bh / 2)], closed=True,
+                         fc="#B0B0B8", ec=C_OUT, lw=0.9, zorder=zorder + 1))
+
+
 def sheet2():
-    """Sheet 2 — SECURING ARRANGEMENT (lash-point locations + strap routing, the rigger's plan).
+    """Sheet 2 — SECURING ARRANGEMENT (lash points + strap routing, the rigger's plan).
     Fastening + weld CONSTRUCTION details live on the IBC Support Frame fabrication set (Sheet 4)."""
-    fig, ax = plt.subplots(figsize=(16, 12))
+    fig, ax = plt.subplots(figsize=(30.5, 12))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
-    ax.set_xlim(-260, 2900); ax.set_ylim(-820, 2760); ax.set_aspect("equal"); ax.axis("off")
+    ax.set_xlim(-260, 5800); ax.set_ylim(-820, 2760); ax.set_aspect("equal"); ax.axis("off")
     C_STRAP = "#C08020"
+    bh, bl, bw, rod = LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD
+    rz = IBC_ENDWALL_DRING_Z
+    paths = [ibc_strap_path(f, r) for f, r in IBC_STRAP_PAIRS]
 
     bar_zs   = IBC_BAR_ZS          # 8 front retaining bars (2/tote face)
     tier_low = IBC_BAR_ZS[::2]                     # lower bar of each tier = the lash-ring bar
@@ -365,19 +369,18 @@ def sheet2():
     cols = ((BLUE_IBC_Y, BLUE_IBC_Y + IBC_D, "NEAR COLUMN\n(Blue top / Brown bottom)"),
             (IBC_FAR_Y, IBC_FAR_Y + IBC_D, "FAR COLUMN\n(Blue top / Waste bottom)"))
 
-    ax.text(1181, 2660, "SECURING ARRANGEMENT — LASH POINTS + STRAP ROUTING",
+    ax.text(2770, 2660, "SECURING ARRANGEMENT — LASH POINTS + STRAP ROUTING",
             ha="center", fontsize=12, fontweight="bold", **FONT)
+    ax.text(1181, 2560, "FRONT ELEVATION (looking +X at the stack fronts)", ha="center", fontsize=8.5, fontweight="bold", **FONT)
 
-    # tote ghosts (2 columns × 2 tiers, direct-stacked)
+    # ── FRONT ELEVATION (Yd across, Z up) ─────────────────────────────────────
     for (y0, y1, lbl) in cols:
         for z0, fc in ((IBC_Z0_BOT, "#E8E4DA"), (IBC_Z0_TOP, "#EAF0F6")):
             ax.add_patch(Rectangle((y0, z0), y1 - y0, IBC_H_1000, fc=fc, ec=C_OUT, lw=1.2, alpha=0.65, zorder=2))
             _mats(ax, y0, z0, d=y1 - y0, zorder=3)
-        ax.text((y0 + y1) / 2, IBC_Z0_TOP + 12, "— direct-stack junction (on the mat) —", ha="center", fontsize=5.5,
+        ax.text((y0 + y1) / 2, IBC_Z0_TOP + 12, "— direct-stack junction (on the pads) —", ha="center", fontsize=5.5,
                 color=C_DIM, bbox=LBL_BG, **FONT, zorder=9)
         ax.text((y0 + y1) / 2, 2440, lbl, ha="center", fontsize=7, **FONT, zorder=6)
-
-    # 8 front retaining bars across each column
     for bz in bar_zs:
         for (y0, y1, _) in cols:
             ax.add_patch(Rectangle((y0, bz), y1 - y0, IBC_FRONT_BAR_W, fc=C_STEEL, ec=C_OUT, lw=1.0,
@@ -385,42 +388,119 @@ def sheet2():
     leader(ax, cols[1][1], 950 + 25, 2470, 1250,
            f"8 front retaining bars\n(2/tote face, Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]})\nconstruction → Frame Sheet 4",
            color=C_FRAME, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
-
-    # 8 lash rings on the lower bar of each tier + 2 straps per column over the stack
-    for (y0, y1, _) in cols:
-        cr = [yd for yd in ring_yds if y0 <= yd <= y1]
-        for bz in tier_low:
-            for yd in cr:
-                ax.add_patch(Circle((yd, bz + IBC_FRONT_BAR_W / 2), 22, fc="none", ec=C_STRAP, lw=3.2, zorder=8))
-        # 2 straps per stack: each loops over the tote top down to a lash ring on each side
-        top_z = IBC_H_STK_1000
-        for bz in tier_low:
-            ax.plot([cr[0], cr[0], cr[1], cr[1]], [bz + IBC_FRONT_BAR_W / 2, top_z, top_z, bz + IBC_FRONT_BAR_W / 2],
-                    color=C_STRAP, lw=2.6, zorder=7)
-    leader(ax, cols[1][1] - 106, IBC_H_STK_1000, 2470, 2250,
-           f"2× 2\" ratchet strap / stack\nover the top → lash rings\n({STRAP_ASSY_WLL_KG:,} kg WLL each)",
+    for bz in tier_low:
+        for yd in ring_yds:
+            ax.add_patch(Circle((yd, bz + IBC_FRONT_BAR_W / 2), 22, fc="none", ec=C_STRAP, lw=3.2, zorder=8))
+    for (fyd, ryd), P in zip(IBC_STRAP_PAIRS, paths):      # front run up the tote face, top run edge-on, side run down to the ring
+        ax.plot([fyd, fyd, P[3][1], P[4][1], ryd], [P[0][2], P[2][2], P[3][2], P[4][2], rz], color=C_STRAP, lw=2.6, zorder=7)
+        ax.add_patch(Rectangle((ryd - bw / 2, rz - bl / 2), bw, bl, fc="#B0B0B8", ec=C_OUT, lw=0.9, zorder=9))           # clip
+        ax.add_patch(Rectangle((ryd - rod / 2, rz - LT_STAY_RING_W / 2), rod, LT_STAY_RING_W, fc="#9AA0A8", ec=C_OUT, lw=0.8, zorder=10))   # ring, end-on
+    leader(ax, ring_yds[2], IBC_H_STK_1000, 2470, 2250,
+           f"2× 2\" ratchet strap / stack: top-tier\nfront ring → up the face → over the top\n→ down the side to an end-wall D-ring\n({STRAP_ASSY_WLL_KG:,} kg WLL each)",
            color=C_STRAP, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
-    leader(ax, ring_yds[0], IBC_BAR_ZS[0] + IBC_FRONT_BAR_W / 2, ring_yds[0] + 60, 300,
-           f"{cl.N_LASH_RINGS} weld-on lash\nrings (4/tier, on\nthe lower bar)", color=C_STRAP, fs=6.5, ha="left",
+    leader(ax, IBC_ENDWALL_DRING_YDS[3] + bw / 2, rz, 2470, 1800,
+           f"4 END-WALL D-RINGS (3028T31), Z{rz},\nbeside each back corner —\nSide elevation + Detail A",
+           color=C_STRAP, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, ring_yds[0], IBC_BAR_ZS[0] + IBC_FRONT_BAR_W / 2, BLUE_IBC_Y + 60, 300,
+           f"{cl.N_LASH_RINGS} weld-on lash rings (4/tier,\non the lower bar); the top-tier\n4 take the straps", color=C_STRAP, fs=6.5, ha="left",
            arrow_style="-|>", font=FONT)
-
-    # side walls + sealed-end trap note (the other 3 directions)
     for wx in (-SHELL_T, C_WID):
         ax.add_patch(Rectangle((wx, 0), SHELL_T, C_HGT, fc=C_STEEL, ec=C_OUT, lw=1, hatch="///", alpha=0.5, zorder=1))
     ax.text(-50, 1180, f"SIDE WALL\n({fmt_mm(SIDE_GAP)} gap —\nlateral\ntrap)", ha="right", fontsize=6, color=C_DIM, **FONT)
 
+    # ── SIDE ELEVATION (X across, Z up) — from the near side wall, looking +Yd ──
+    X0, SX0 = cp.FRONT_X - 113, 3350
+
+    def sx(x):
+        return SX0 + (x - X0)
+    ax.text(sx(5250), 2560, "SIDE ELEVATION (from the near side wall)", ha="center", fontsize=8.5, fontweight="bold", **FONT)
+    ax.plot([sx(X0), sx(C_LEN)], [0, 0], color=C_OUT, lw=1.2, zorder=3)
+    ax.add_patch(Rectangle((sx(X0), C_HGT), C_LEN - X0, SHELL_T, fc=C_STEEL, ec=C_OUT, lw=1, hatch="///", alpha=0.5, zorder=1))
+    ax.add_patch(Rectangle((sx(C_LEN), 0), SHELL_T, C_HGT + SHELL_T, fc=C_STEEL, ec=C_OUT, lw=1, hatch="///", alpha=0.5, zorder=1))
+    ax.text(sx(C_LEN) + SHELL_T + 12, C_HGT - 90, "SEALED\nEND WALL", fontsize=6, color=C_DIM, ha="left", **FONT)
+    for z0, fc in ((IBC_Z0_BOT, "#E8E4DA"), (IBC_Z0_TOP, "#EAF0F6")):
+        ax.add_patch(Rectangle((sx(IBC_COL_X), z0), IBC_W, IBC_H_1000, fc=fc, ec=C_OUT, lw=1.2, alpha=0.65, zorder=2))
+        for px in IBC_MAT_PAD_XS:
+            ax.add_patch(Rectangle((sx(IBC_COL_X + px), z0 - MAT_T), IBC_MAT_STRIP_L, MAT_T, fc=C_RUBBER, ec=C_OUT, lw=0.6, zorder=3))
+    for bz in bar_zs:
+        ax.add_patch(Rectangle((sx(cp.FRONT_X), bz), IBC_FRONT_BAR_D, IBC_FRONT_BAR_W, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=4))
+    ring_sym_r = 16                         # lash-ring symbol radius (end-on view)
+    for bz in tier_low:
+        ax.add_patch(Circle((sx(cp.FRONT_X - 6), bz + IBC_FRONT_BAR_W / 2), ring_sym_r, fc="none", ec=C_STRAP, lw=2.4, zorder=8))
+    hid = dict(fc="none", ec=C_DIM, lw=0.8, ls=(0, (4, 3)), zorder=3)              # corridor items behind the near stack
+    ax.add_patch(Rectangle((sx(cp.FRONT_X), cp.FRAME_BASE_Z), cp.BACK_X - cp.FRONT_X, cp.TOP_Z - cp.FRAME_BASE_Z, **hid))
+    xbz0, xbz1 = XPORT_BOX_Z0 - XPORT_BOX_T, XPORT_BOX_Z1 + XPORT_BOX_T
+    ax.add_patch(Rectangle((sx(cp.XPORT_BACK_X), xbz0), C_LEN - cp.XPORT_BACK_X, xbz1 - xbz0, **hid))
+    fan_z0, fan_z1 = FAN_A_H - DUCT_HEIGHT / 2 - FAN_A_FLANGE_OVER, FAN_A_H + DUCT_HEIGHT / 2 + FAN_A_FLANGE_OVER
+    ax.add_patch(Rectangle((sx(C_LEN - FAN_A_BRKT_T - DUCT_DEPTH), FAN_A_H - DUCT_HEIGHT / 2), DUCT_DEPTH, DUCT_HEIGHT, **hid))
+    ax.add_patch(Rectangle((sx(C_LEN - FAN_A_BRKT_T), fan_z0), FAN_A_BRKT_T, fan_z1 - fan_z0, fc=C_DIM, ec=C_DIM, lw=0.8, zorder=3))
+    for P, ls, lw in ((paths[0], "-", 2.6), (paths[1], (0, (6, 3)), 2.0)):
+        ax.plot([sx(p[0]) for p in P], [p[2] for p in P], color=C_STRAP, lw=lw, ls=ls, zorder=7)
+    x_leg = C_LEN - bh / 2
+    _endwall_ring_face(ax, lambda u, v: (sx(x_leg - v), rz + u))
+    pull = math.degrees(math.atan2(paths[0][4][2] - rz, paths[0][5][0] - paths[0][4][0]))
+    pull_c = math.degrees(math.atan2(paths[1][4][2] - rz, paths[1][5][0] - paths[1][4][0]))
+    LXS = sx(C_LEN) + SHELL_T + 230                                               # side-view label column, right of the end wall
+    leader(ax, sx(paths[0][4][0] - 60), paths[0][4][2] + 60, LXS, 2250,
+           f"OUTER STRAP — down the tote side in the\n{fmt_mm(SIDE_GAP)} wall gap (pulls {pull:.0f}° above\nthe ring's axis)",
+           color=C_STRAP, fs=6.3, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, sx(paths[1][4][0] - 120), paths[1][4][2] + 55, LXS, 1990,
+           f"CORRIDOR-SIDE STRAP (hidden) — leaves the\ntop past the deep-box frame, hugs the tote\nface inside the Fan A flange ({pull_c:.0f}°)",
+           color=C_STRAP, fs=6.3, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, sx(x_leg - LT_STAY_RING_H / 2), rz - LT_STAY_RING_W / 2, LXS, 1700,
+           f"END-WALL D-RING 3028T31 (clip vertical),\nZ{rz} — between the X-port box top\n(Z{xbz1:.0f}) and the Fan A bracket (Z{fan_z0:.0f})",
+           color=C_OUT, fs=6.3, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, sx(cp.XPORT_BACK_X), xbz0 + 60, LXS, 1300, "X-port recess box (corridor, hidden)",
+           color=C_DIM, fs=6, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, sx(cp.BACK_X), cp.TOP_Z - 300, LXS, 1100, "deep-box frame (corridor, hidden)",
+           color=C_DIM, fs=6, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, sx(cp.FRONT_X - 6) - 16, tier_low[1] + IBC_FRONT_BAR_W / 2, sx(X0) + 20, 900,
+           "top-tier front\nlash ring", color=C_STRAP, fs=6, ha="center", arrow_style="-|>", font=FONT)
+    draw_dim_v(ax, sx(C_LEN) + SHELL_T + 70, 0, rz, f"{rz}mm", fs=6.5, font=FONT, right=True)
+    leader(ax, sx(IBC_COL_X + 900), IBC_H_STK_1000 + IBC_CEILING_CLEARANCE_MM / 2, LXS, 2480,
+           f"{CEIL_CLEAR}mm headroom over the\nstrap's top run", color=C_DIM, fs=6, ha="left", arrow_style="-|>", font=FONT)
+
+    # ── DETAIL A — an end-wall D-ring in the wall gap (plan, ×3) ─────────────────
+    K, DX0, DY0, XA = 3, 3500, -640, C_LEN - 300
+
+    def dp(x, yd):
+        return (DX0 + (x - XA) * K, DY0 + yd * K)
+
+    def drect(x0, y0, w, h, **kw):
+        ax.add_patch(Rectangle(dp(x0, y0), w * K, h * K, **kw))
+    ax.text(DX0 + 450, -170, "DETAIL A — END-WALL D-RING IN THE WALL GAP (plan, ×3)", ha="center", fontsize=8.5, fontweight="bold", **FONT)
+    drect(XA, -SHELL_T / 3, C_LEN - XA + SHELL_T / 3, SHELL_T / 3, fc=C_STEEL, ec=C_OUT, lw=0.9, hatch="///", alpha=0.5, zorder=2)
+    drect(C_LEN, -SHELL_T / 3, SHELL_T / 3, 140 + SHELL_T / 3, fc=C_STEEL, ec=C_OUT, lw=0.9, hatch="///", alpha=0.5, zorder=2)
+    drect(XA, BLUE_IBC_Y, C_LEN - XA, 140 - BLUE_IBC_Y, fc="#EAF0F6", ec=C_OUT, lw=1.0, alpha=0.65, zorder=2)
+    ax.add_patch(Circle(dp(C_LEN - IBC_CAGE_INSET, BLUE_IBC_Y + IBC_CAGE_INSET), IBC_CAGE_TUBE_D / 2 * K, fc="#C8C8C8", ec=C_OUT, lw=0.9, zorder=3))
+    ryd = IBC_ENDWALL_DRING_YDS[0]
+    drect(C_LEN - bh, ryd - bw / 2, bh, bw, fc="#B0B0B8", ec=C_OUT, lw=1.0, zorder=6)
+    drect(x_leg - (LT_STAY_RING_H - rod / 2), ryd - rod / 2, LT_STAY_RING_H, rod, fc="#9AA0A8", ec=C_OUT, lw=0.9, zorder=5)
+    P = paths[0]
+    ax.plot([dp(XA, P[4][1])[0], dp(P[4][0], P[4][1])[0], dp(P[5][0], P[5][1])[0]],
+            [dp(XA, P[4][1])[1], dp(P[4][0], P[4][1])[1], dp(P[5][0], P[5][1])[1]], color=C_STRAP, lw=2.5, zorder=7)
+    leader(ax, *dp(C_LEN, ryd + bw / 2), *dp(C_LEN + 45, 95),
+           "3028T31 clip, 2in long side\nVERTICAL, fillet-welded all\nround to the end wall", color=C_OUT, fs=6, ha="left", arrow_style="-|>", font=FONT)
+    leader(ax, *dp(P[5][0] - 20, ryd - rod / 2), *dp(XA + 200, -70), "ring pulled out −X, swings in plan", color=C_OUT, fs=6, ha="center", arrow_style="-|>", font=FONT)
+    leader(ax, *dp(XA + 30, P[4][1] + 2), *dp(XA - 15, 100), "strap on the tote side\n→ hook on the ring", color=C_STRAP, fs=6, ha="right", arrow_style="-|>", font=FONT)
+    ax.text(*dp(XA + 10, -20), "SIDE WALL", fontsize=6, color=C_DIM, ha="left", va="center", **FONT)
+    ax.text(*dp(XA + 150, 100), "TOTE (cage)", fontsize=6, color=C_DIM, ha="center", va="center", **FONT)
+    draw_dim_v(ax, dp(C_LEN, 0)[0] + SHELL_T + 40, dp(C_LEN, 0)[1], dp(C_LEN, BLUE_IBC_Y)[1], fmt_mm(SIDE_GAP), fs=6, font=FONT, right=True)
+    draw_dim_v(ax, dp(XA, 0)[0] - 30, dp(XA, 0)[1], dp(XA, ryd)[1], fmt_mm(ryd), fs=6, font=FONT, right=False)
+    draw_dim_h(ax, dp(C_LEN - bh, 0)[0], dp(C_LEN, 0)[0], dp(0, -SHELL_T / 3)[1] - 25, fmt_mm(bh), fs=6, font=FONT, above=False)
+
     draw_notes(ax, [
         "SECURING NOTES:",
         "1. Fastening + weld CONSTRUCTION details (cleat, wall hanger, lash-ring weld, brackets) → see IBC SUPPORT FRAME fabrication set, Sheets 4 + 7.",
-        f"2. The {cl.N_LASH_RINGS} weld-on lash rings sit on the lower retaining bar of each tier (2 per bar, 4 per tier).",
-        "3. Two 2\" ratchet straps per stack pass over the tote top and ratchet down to the lash rings; re-check tension after 50 km. Friction mats sit under each tote.",
-        f"4. The totes are otherwise trapped by the side walls ({fmt_mm(SIDE_GAP)} gap each side) + the sealed end wall.",
+        f"2. The {cl.N_LASH_RINGS} weld-on lash rings sit on the lower retaining bar of each tier (2 per bar, 4 per tier). The 4 straps hook the top-tier rings (Yd {', '.join(fmt_num(y) for y in ring_yds)}).",
+        f"3. Each strap: ratchet on its front ring, up the tote face, over the top tote to a side edge, down that side to a 3028T31 D-ring welded to the END WALL beside the back corner (Z{rz}, clip CL {fmt_mm(IBC_ENDWALL_DRING_OFF)} off the tote side); 2 per stack, one each side. Hook the wall end before the top tote goes in; tension only at the front ratchet; re-check after 50 km.",
+        f"4. The totes are otherwise trapped by the side walls ({fmt_mm(SIDE_GAP)} gap each side) + the sealed end wall; friction pads under each tote.",
     ], -240, -150, spacing=66, fs=7, font=FONT, width=3000, wrap=120)
 
     title_block(ax, "SHEET 2 OF 5",
                 drawing_title="IBC STACKING & SECURING",
                 subtitle="SECURING ARRANGEMENT — LASH POINTS + STRAP ROUTING",
-                scale_note="Front elevation — dims in mm")
+                scale_note="Front + side elevation 1:1 mm · Detail A ×3")
     fig.savefig(os.path.join(DIAGRAMS_DIR, "ibc-stacking-sheet2.png"), dpi=DIAGRAM_DPI, bbox_inches="tight", facecolor=BG)
     plt.close(fig)
     print("  docs/assets/ibc-stacking-sheet2.png saved")

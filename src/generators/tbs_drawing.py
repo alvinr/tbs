@@ -24,6 +24,7 @@ import sys
 import numpy as np
 import matplotlib.artist
 import matplotlib.patches as mpatches
+import matplotlib.transforms as mtransforms
 
 from tbs_constants import C_OUT, C_CL, C_DIM, C_PIPE_FRESH, C_PIPE_RECYCLE
 
@@ -824,9 +825,17 @@ def draw_notes_panel(fig, rect, notes, *, fs=7, title_fs=None, font=None, width=
 
 # ── Legend box ──────────────────────────────────────────────────────────────
 
+def _data_per_pt(ax):
+    """Data units per typographic point along Y on `ax` at its current figure size + limits (equal-aspect
+    axes resolved first). The title block grows the page, never the drawing scale, so this holds at save."""
+    ax.apply_aspect()
+    y0, y1 = ax.get_ylim()
+    return abs(y1 - y0) / (ax.get_window_extent().height * 72.0 / ax.figure.dpi)
+
+
 def draw_legend(ax, items, x, y, *, row_h=46, swatch_w=32, swatch_h=28,
                 pad=20, title="LEGEND", title_fs=7.5, fs=6, cols=1,
-                col_w=None, font=None, zorder=14):
+                col_w=None, font=None, zorder=14, title_pad_pt=3):
     """Draw a boxed legend with color swatches.
 
     Parameters
@@ -836,6 +845,9 @@ def draw_legend(ax, items, x, y, *, row_h=46, swatch_w=32, swatch_h=28,
         (color, alpha, hatch, label).
     x, y : float
         Top-left corner of the legend box ON THE PAGE (also on a mirrored, x-inverted axes).
+    title_pad_pt : float
+        Gap (points) between the box top and the title, and below the title. The title sits a fixed distance
+        down the PAGE from the box top whatever the sheet scale; the first row drops to clear it.
     """
     sx = -1 if ax.xaxis_inverted() else 1
     n = len(items)
@@ -843,15 +855,19 @@ def draw_legend(ax, items, x, y, *, row_h=46, swatch_w=32, swatch_h=28,
     if col_w is None:
         col_w = swatch_w + pad + 350
     box_w = cols * col_w + 2 * pad
-    box_h = rows_per_col * row_h + 50
+    head = (2 * title_pad_pt + 1.25 * title_fs) * _data_per_pt(ax) if title else 0
+    off0 = max(50, head + row_h / 2)                      # box top -> first row center (data)
+    box_h = rows_per_col * row_h + off0
     fkw = dict(fontfamily="monospace") if font is None else font
 
     ax.add_patch(mpatches.Rectangle((x, y - box_h), sx * box_w, box_h,
                                      fc="#FAFAFA", ec=C_DIM, lw=0.8,
                                      zorder=zorder))
-    ax.text(x + sx * box_w / 2, y - 16, title,
-            color=C_OUT, fontsize=title_fs, ha="center", va="center",
-            fontweight="bold", **fkw, zorder=zorder + 1)
+    if title:
+        ax.text(x + sx * box_w / 2, y, title,
+                transform=mtransforms.offset_copy(ax.transData, fig=ax.figure, y=-title_pad_pt, units="points"),
+                color=C_OUT, fontsize=title_fs, ha="center", va="top",
+                fontweight="bold", **fkw, zorder=zorder + 1)
 
     for i, item in enumerate(items):
         if len(item) == 2:
@@ -866,7 +882,7 @@ def draw_legend(ax, items, x, y, *, row_h=46, swatch_w=32, swatch_h=28,
         c = i // rows_per_col
         r = i % rows_per_col
         ix = x + sx * (pad + c * col_w)
-        iy = y - 50 - r * row_h
+        iy = y - off0 - r * row_h
 
         ax.add_patch(mpatches.Rectangle((ix, iy - swatch_h / 2), sx * swatch_w,
                                          swatch_h, fc=color, ec=C_OUT,

@@ -773,11 +773,12 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.45 — Switch off all circuits except the safelight standby.
 - [ ] A5.5.46 — Check each tote sits square on its **friction pads**, 3 under each pallet runner ([IBC Stacking Report §4.4](ibc-stacking-report.md#44-friction-matting)).
 - [ ] A5.5.47 — Check both **self-drilling screws** in each front-bar cleat are seated, 16 cleats ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
-- [ ] A5.5.48 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
-- [ ] A5.5.49 — Re-check their tension after the first 50 km.
-- [ ] A5.5.50 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
-- [ ] A5.5.51 — Check **BV-02** and **BV-07** are closed.
-- [ ] A5.5.52 — Check **S-05** and **S-03** are OFF.
+- [ ] A5.5.48 — Check each of the 4 **IBC tote straps** is hooked on its **end-wall D-ring** and its top-tier **front lash ring**, over the top tote ([IBC Stacking Report §4.2](ibc-stacking-report.md#42-ratchet-straps)).
+- [ ] A5.5.49 — Tighten the 4 strap **ratchets** at the front rings.
+- [ ] A5.5.50 — Re-check their tension after the first 50 km.
+- [ ] A5.5.51 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
+- [ ] A5.5.52 — Check **BV-02** and **BV-07** are closed.
+- [ ] A5.5.53 — Check **S-05** and **S-03** are OFF.
 
 #### A5.6 Operational Mode Conversion (Setting Up)
 Follow [Operating Manual §1.3](operating-manual.md#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (Operating Manual §1.7.3) and do the dark-adaptation check (Operating Manual §1.4.5).

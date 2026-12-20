@@ -104,7 +104,7 @@ def geometry():
         "cj_ep": (k.IBC_CJ_PLATE_W, k.RWK_J6_EP_H, k.IBC_CJ_PLATE_T),
         "cj_bp": (k.IBC_CJ_PLATE_W,                                  # rear backing plate: bottom-ring X-rail top → end-plate top
                   round(k.RWK_ARM_TOP - k.IBC_CJ_PLATE_DROP + k.RWK_J6_EP_H - cp.FRAME_BASE_Z - S, 1), k.IBC_CJ_PLATE_T),
-        "cj_sleeve_L": round(S - 2 * k.IBC_FRAME_T, 1),             # CJ crush sleeve: the upright's inside bore
+        "cj_sleeve_L": k.IBC_CJ_SLEEVE_L,                           # CJ crush sleeve: the upright's inside bore
         "n_cj_bolts": len(k.RWK_UP_YDS) * len(k.RWK_J6_BOLT_ZS),
     }
     return g
@@ -200,6 +200,10 @@ def members():
         Member("Weld-on lashing ring", "forged ring + base", "—", "purchased", N_LASH_RINGS,
                "not a cut member — on the lower front bar of each tier, W4",
                (("D-Ring Holder", None, N_LASH_RINGS),), None, False),
+        Member("End-wall D-ring (3028T31)", "forged ring + clip", "—", "purchased", len(k.IBC_ENDWALL_DRING_YDS),
+               f"not a cut member — welded to the sealed END WALL beside each stack's back corner, clip vertical, Z{k.IBC_ENDWALL_DRING_Z}; "
+               "the tote strap's wall end (ibc-stacking Sheet 2)",
+               (("End-wall D-ring 3028T31 clip", None, len(k.IBC_ENDWALL_DRING_YDS)),), None, False),
         Member("WH wall-bolt crush sleeve", f"{fmt_in(k.WALL_SLEEVE_OD)} OD DOM tube", "steel",
                f"{fmt_num(k.WALL_SLEEVE_L)} mm", 2 * g["n_bars"],
                f"{fmt_dia(k.WALL_SLEEVE_OD)}/{fmt_dia(k.WALL_SLEEVE_ID)} (1in × 0.188in wall); one per WH through-bolt, across the corrugation "
@@ -213,9 +217,10 @@ def members():
         Member("CJ rear backing plate", f"{k.IBC_CJ_PLATE_T} mm plate", A36, "×".join(fmt_num(v) for v in g["cj_bp"]) + " mm",
                g["n_arms"], f"behind the front upright, rests on the bottom-ring X-rail; 2× Ø{fmt_num(k.M12_CLR_D)} (frame Sheet 5)",
                (("RWk CJ backing plate*", g["cj_bp"], g["n_arms"]),), _kg(g["cj_bp"][0] * g["cj_bp"][1], k.IBC_CJ_PLATE_T), False),
-        Member("CJ crush sleeve", "steel tube offcut", "steel", f"{fmt_num(g['cj_sleeve_L'])} mm",
-               g["n_cj_bolts"], "bore clears M12; inside the front upright on each CJ bolt, cut to the upright's inside bore (walkway-arm-sleeves)",
-               (), None, False),
+        Member("CJ crush sleeve", f"{fmt_in(k.IBC_CJ_SLEEVE_OD)} OD DOM tube", "steel", f"{fmt_num(g['cj_sleeve_L'])} mm",
+               g["n_cj_bolts"], f"{fmt_dia(k.IBC_CJ_SLEEVE_OD)}/{fmt_dia(k.IBC_CJ_SLEEVE_ID)} (1in × 0.188in wall, the WH sleeve stock); inside the front "
+               "upright on each CJ bolt, cut to the upright's inside bore (walkway-arm-sleeves)",
+               (), _kg(_ring(k.IBC_CJ_SLEEVE_OD, k.IBC_CJ_SLEEVE_ID), k.IBC_CJ_SLEEVE_L), False),
     ]
 
 

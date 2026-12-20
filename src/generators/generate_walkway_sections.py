@@ -36,6 +36,7 @@ import generate_pinhole_water_panel as pw    # P-02/DV-01/SV-01 + ribbon corrido
 from tbs_constants import IBC_COL_X, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, PROC_TRAY_X_R, PROC_TRAY_X_L, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_D, PROC_TRAY_SUMP_Z, PROC_TRAY_SUMP_W, PROC_TRAY_DRAIN_X, PROC_TRAY_FLOOR_Z_LOW, tray_floor_z, tray_rim_top_z, spray_beam_top_z, DIAGRAMS_DIR
 from tbs_constants import IBC_FRONT_BAR_D, IBC_Z0_BOT
 from tbs_constants import RWK_X_UP, RWK_ARM_BOT, RWK_ARM_TOP, IBC_BAR_ZS, IBC_FRONT_BAR_W, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_BEAM_W, SPRAY_BAR_BEAM_H
+from tbs_constants import SPRAY_BAR_TRAY_FLOOR
 from tbs_constants import FLOOR_PLATE_T, IBC_FOOT_PLATE, IBC_FOOT_PLATE_D, IBC_FOOT_PLATE_T, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FOOT_TRAY_GAP, IBC_FRONT_FOOT_DX
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_DIM, C_STEEL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
 
@@ -111,6 +112,23 @@ RAIL_X0, RAIL_X1, RAIL_ZB, RAIL_ZT = cp.FRONT_X, cp.FRONT_X + IBC_FRONT_BAR_D, I
 def _rect(ax, x, z, w, h, fc, ec=C_OUT, lw=0.9, hatch=None, z0=5, alpha=1.0, ls="-"):
     ax.add_patch(Rectangle((x, z), w, h, facecolor=fc, edgecolor=ec,
                             linewidth=lw, hatch=hatch, zorder=z0, alpha=alpha, linestyle=ls))
+
+
+def _tray_cut(ax, x_lo, yd, ghost=False):
+    """The RAISED processing-tray pan cut (or, `ghost`, seen beyond the plane) at plan depth `yd`: its support
+    (Z0 → pan underside), the 1.5mm pan floor at tray_floor_z, the wash water and the right-end rim standing
+    PROC_TRAY_RIM above the local floor — as the 3D (generate_pinhole_water_panel.processing_tray).
+    Returns (floor Z, rim-top Z)."""
+    fz, rt = tray_floor_z(PROC_TRAY_X_R, yd), tray_rim_top_z(PROC_TRAY_X_R, yd)
+    pan_t, rim_t = SPRAY_BAR_TRAY_FLOOR, 4
+    xl = max(x_lo, PROC_TRAY_X_L)
+    kw = dict(ec=C_GHOST, alpha=0.5, ls="--") if ghost else dict(ec=C_OUT)
+    _rect(ax, xl, 0, PROC_TRAY_X_R - xl, fz - pan_t, "#E6E0D2", lw=0.5, hatch=None if ghost else "xx", z0=3, **kw)
+    _rect(ax, xl, fz - pan_t, PROC_TRAY_X_R - xl, pan_t, C_TRAY, lw=0.9, z0=4, **kw)
+    if not ghost:
+        _rect(ax, xl, fz, PROC_TRAY_X_R - rim_t - xl, PROC_TRAY_RIM - 8, "#BFD8EA", ec="none", z0=3, alpha=0.55)
+    _rect(ax, PROC_TRAY_X_R - rim_t, fz - pan_t, rim_t, rt - (fz - pan_t), C_TRAY, lw=1.0, z0=5, **kw)
+    return fz, rt
 
 
 def _frame_base(ax, x_hi, z_top):
@@ -282,9 +300,8 @@ def sheet1():
     ax.text(X_LO + 12, -52, "container floor", fontsize=6, ha="left", va="top", color=C_DIM, **FONT)
 
     # ── Processing tray near rim (basin behind the plane at Yd80 — ghost) ─────
-    _rect(ax, X_LO, 0, PROC_TRAY_X_R - X_LO, 2, C_TRAY, ec=C_GHOST, lw=0.7, z0=3, alpha=0.5, ls="--")
-    _rect(ax, PROC_TRAY_X_R - 3, 0, 6, PROC_TRAY_RIM, C_TRAY, ec=C_GHOST, lw=0.8, z0=3, alpha=0.6, ls="--")
-    ax.text(X_LO + 40, PROC_TRAY_RIM + 6, "processing tray  (behind plane, Yd80+)", fontsize=5.8,
+    tray_fz, rim_top = _tray_cut(ax, X_LO, PROC_TRAY_YD_NEAR, ghost=True)
+    ax.text(X_LO + 40, rim_top + 6, f"processing tray — raised pan (behind plane, Yd{PROC_TRAY_YD_NEAR}+)", fontsize=5.8,
             ha="left", va="bottom", color=C_GHOST, **FONT)
 
     # ── IBC-3 tote (beyond the gap, X≥4674 — cut here, rises out of frame) ────
@@ -332,7 +349,7 @@ def sheet1():
            f"pipe crown FLUSH\nwith deck underside (Z{fmt_num(DECK_ZB)})", color=C_DIM, fs=5.4,
            ha="left", va="center", arrow_style="-|>", font=FONT)
     draw_dim_v(ax, X_HI - 97, 0, WALKWAY_H, f"{fmt_mm(WALKWAY_H)}", fs=5.6, font=FONT)
-    draw_dim_v(ax, PROC_TRAY_X_R, PROC_TRAY_RIM, BEAM_Z_BOT, f"≈{fmt_mm(math.floor(BEAM_Z_BOT - PROC_TRAY_RIM))}", fs=5.4, font=FONT)
+    draw_dim_v(ax, PROC_TRAY_X_R, rim_top, BEAM_Z_BOT, f"≈{fmt_mm(math.floor(BEAM_Z_BOT - rim_top))}", fs=5.4, font=FONT)
     draw_dim_h(ax, PROC_TRAY_X_R+3, IBC_COL_X, 20, f"{fmt_mm(IBC_COL_X - PROC_TRAY_X_R)}", fs=5.4,
                above=False, font=FONT)
 
@@ -340,7 +357,7 @@ def sheet1():
     notes = [
         "SECTION B-B NOTES",
         "1. X–Z elevation looking +Yd near the pinhole-wall END of the ribbon (Yd≈62), where the four corridor↔pinhole-wall lines run TOGETHER as a flat ribbon under the right-walkway grate.",
-        f"2. The four lanes (26mm pitch, FLUSH — pipe crown at the deck underside Z{fmt_num(DECK_ZB)}) sit in the clear channel BETWEEN the two 2×1×0.120in long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}), above the tray rim (Z{fmt_num(PROC_TRAY_RIM)}), tucked under the grate.",
+        f"2. The four lanes (26mm pitch, FLUSH — pipe crown at the deck underside Z{fmt_num(DECK_ZB)}) sit in the clear channel BETWEEN the two 2×1×0.120in long beams (≈X{fmt_num(round(CHAN_X0))}–{fmt_num(round(CHAN_X1))}), above the tray rim (Z{fmt_num(rim_top)} at the near rim — the pan is raised), tucked under the grate.",
         f"3. A welded {cp.RIBBON_SUP_BAR[0]}×{cp.RIBBON_SUP_BAR[1]} flat-bar cross-brace butted between the beams (top Z{fmt_num(cp.RIBBON_SUP_TOP_Z)} = the pipe soffit) carries the ribbon at each support station.",
         "4. Lane order (outer → inner): brown P-02 → ACC-02, blue trunk → TAP-01, gray DV-02 waste → IBC-4, brown SV-01 → DV-01 filtered return.",
         "5. Off-section (−Yd) each lane turns up the pinhole wall to its skid connection: ACC-02, TAP-01 + the spray valves, DV-02, SV-01.",
@@ -393,10 +410,8 @@ def sheet2():
     ax.text(X_LO + 12, -52, "container floor", fontsize=6, ha="left", va="top", color=C_DIM, **FONT)
 
     # processing tray — CUT here (basin floor + wash water + right end wall)
-    _rect(ax, X_LO, 0, TXR - X_LO, 3, C_TRAY, lw=0.9, z0=5)
-    _rect(ax, X_LO, 3, TXR - X_LO, 39, "#BFD8EA", ec="none", z0=4, alpha=0.55)          # wash water
-    _rect(ax, TXR - 4, 0, 8, PROC_TRAY_RIM, C_TRAY, lw=0.9, z0=6)                        # right end wall
-    ax.text(X_LO + 250, 30, "processing tray  (basin CUT here, wash water)", fontsize=6,
+    tray_fz, rim_top = _tray_cut(ax, X_LO, Y_CUT)
+    ax.text(X_LO + 250, tray_fz + 10, "processing tray  (raised pan CUT here, wash water)", fontsize=6,
             ha="left", va="center", color="#3C5A6E", **FONT)
 
     # right walkway grate deck + support beams (overhead, same as B-B)
@@ -438,7 +453,7 @@ def sheet2():
     leader(ax, CHAN_X1 - 6, (RIBBON_Z + OD / 2 + DECK_ZB) / 2, CHAN_X1, 175,
            f"pipe crown FLUSH\nwith deck underside (Z{fmt_num(DECK_ZB)})", color=C_DIM, fs=5.4,
            ha="left", va="center", arrow_style="-|>", font=FONT)
-    draw_dim_v(ax, PROC_TRAY_X_R, PROC_TRAY_RIM, BEAM_Z_BOT, f"≈{fmt_mm(math.floor(BEAM_Z_BOT - PROC_TRAY_RIM))}", fs=5.4, font=FONT)
+    draw_dim_v(ax, PROC_TRAY_X_R, rim_top, BEAM_Z_BOT, f"≈{fmt_mm(math.floor(BEAM_Z_BOT - rim_top))}", fs=5.4, font=FONT)
     draw_dim_v(ax, X_HI - 97, 0, WALKWAY_H, f"{fmt_mm(WALKWAY_H)}", fs=5.6, font=FONT)
     draw_dim_h(ax, TXR+3, IBC_COL_X, 20, f"{fmt_mm(IBC_COL_X - TXR)}", fs=5.4, above=False, font=FONT)
 
@@ -495,13 +510,10 @@ def sheet3():
     _rect(ax, X_LO, -40, X_HI - X_LO, 40, C_FLOOR, lw=1.0, hatch="////", z0=2)
 
     # processing tray — CUT here (Yd1066 is inside the tray Yd80-2280): basin floor + wash water + RIGHT-END RIM
-    tx_l = max(X_LO, PROC_TRAY_X_L)
-    _rect(ax, tx_l, 0, PROC_TRAY_X_R - tx_l, 3, C_TRAY, lw=0.9, z0=4)                       # basin floor
-    _rect(ax, tx_l, 3, PROC_TRAY_X_R - 4 - tx_l, PROC_TRAY_RIM - 8, "#BFD8EA", ec="none", z0=3, alpha=0.55)  # wash water
-    _rect(ax, PROC_TRAY_X_R - 4, 0, 4, PROC_TRAY_RIM, C_TRAY, lw=1.0, z0=5)                 # RIGHT-END RIM (4mm wall, inner face of X4629, Z0-50)
-    leader(ax, PROC_TRAY_X_R - 2, PROC_TRAY_RIM, PROC_TRAY_X_R - 25, PROC_TRAY_RIM + 10,
-           f"processing tray right-end rim", color="#3C5A6E",
-           fs=5.8, ha="right", va="bottom", arrow_style="-|>", font=FONT)
+    tray_fz, rim_top = _tray_cut(ax, X_LO, 1066)                                            # raised pan + RIGHT-END RIM (inner face of X4629)
+    leader(ax, PROC_TRAY_X_R - 2, tray_fz + 10, PROC_TRAY_X_R - 25, -58,
+           f"processing tray right-end rim (raised pan, floor Z{fmt_num(round(tray_fz, 1))})", color="#3C5A6E",
+           fs=5.8, ha="right", va="center", arrow_style="-|>", font=FONT)
 
     # IBC-3 tote (behind this plane, Yd≤1046) — ghost
     _rect(ax, IBC_COL_X, IBC_Z0_BOT, X_HI - IBC_COL_X, Z_HI - Z_LO, C_IBC_B, ec=C_GHOST, lw=0.9, z0=1, alpha=0.10, ls="--")
@@ -731,11 +743,8 @@ def sheet5():
 
     _rect(ax, X_LO, -40, X_HI - X_LO, 40, C_FLOOR, lw=1.0, hatch="////", z0=2)                 # floor
     # tray — CUT here too (Yd1286 is inside the tray Yd80-2280): basin + wash water + right rim
-    tx_l = max(X_LO, PROC_TRAY_X_L)
-    _rect(ax, tx_l, 0, PROC_TRAY_X_R - 4 - tx_l, 3, C_TRAY, lw=0.9, z0=4)
-    _rect(ax, tx_l, 3, PROC_TRAY_X_R - 4 - tx_l, PROC_TRAY_RIM - 8, "#BFD8EA", ec="none", z0=3, alpha=0.55)
-    _rect(ax, PROC_TRAY_X_R - 4, 0, 4, PROC_TRAY_RIM, C_TRAY, lw=1.0, z0=5)
-    ax.text(tx_l + 60, 30, "processing tray (basin cut) + right-end rim", fontsize=5.6, ha="left", va="center", color="#3C5A6E", **FONT)
+    tray_fz, rim_top = _tray_cut(ax, X_LO, 1286)
+    ax.text(max(X_LO, PROC_TRAY_X_L) + 60, tray_fz + 20, "processing tray (raised pan cut) + right-end rim", fontsize=5.6, ha="left", va="center", color="#3C5A6E", **FONT)
     # IBC-4 (Waste, far column) tote just beyond the gap — ghost
     _rect(ax, IBC_COL_X, IBC_Z0_BOT, X_HI - IBC_COL_X, Z_HI - Z_LO, "#777777", ec=C_GHOST, lw=0.9, z0=1, alpha=0.12, ls="--")
     ax.text((IBC_COL_X + X_HI) /2, 680, "IBC-4 tote", fontsize=6, ha="center", va="center", color=C_GHOST, zorder=2, **FONT)

@@ -233,6 +233,33 @@ def corner_plate_check():
             "  10 mm plate, permanently bolted; non-governing.")
 
 
+# ── Cranked inner long beam — mitered butt welds at the 4 bends (WW10) ─────────
+def _crank_weld():
+    """The inner beam spans the far arm → far wall cleat; the 300 lbf point at the bend nearest midspan gives the
+    worst bend moment (simply supported — conservative vs the continuous beam). At a 45° bend the moment resolves
+    into bending + torsion on the ramp; the full-penetration miter butt weld develops the tube, so the check is
+    the tube section at the joint (von Mises on Fy)."""
+    y0, y1 = k.RWK_UP_YDS[1] + k.RWK_ARM_W / 2, k.C_WID - k.WALKWAY_BRACKET_T
+    span = y1 - y0
+    a = min(k.RWK_CRANK_BENDS, key=lambda y: abs(y - (y0 + y1) / 2)) - y0
+    m = P_CONC * a * (span - a) / span / 1e3
+    w, h, t = k.RWK_BEARER_W, k.RWK_AH, k.WALKWAY_BRACKET_ARM_T
+    th = math.radians(k.RWK_CRANK_DEG)
+    sig = m * 1e3 * math.cos(th) / z_rhs(h, w, t)
+    tau = m * 1e3 * math.sin(th) / (2 * (w - t) * (h - t) * t)
+    svm = math.hypot(sig, math.sqrt(3) * tau)
+    return m, span, svm, FY / svm
+
+
+def crank_weld_check():
+    m, span, svm, sf = _crank_weld()
+    _row("Cranked inner beam — miter welds (WW10)", f"{m:.0f} N·m", f"{FY:.0f} MPa", f"{sf:.1f}",
+         f"300 lbf at the bend nearest midspan of the {span:.0f} mm far-arm → cleat span; {k.RWK_CRANK_DEG:.0f}° bend = bending + torsion, "
+         f"{svm:.0f} MPa von Mises in the tube; CJP miter butt develops the tube")
+    return ("\n## CRANKED INNER BEAM — MITER BUTT WELDS (WW10) ##\n"
+            f"  bend moment {m:.0f} N·m (span {span:.0f} mm) -> {svm:.0f} MPa von Mises at the {k.RWK_CRANK_DEG:.0f}° miter: SF {sf:.1f} on Fy {FY:.0f} MPa")
+
+
 # ── 11-12. Right cantilever rectangle + arm->upright CJ (cross-referenced) ────
 def soffit_clearance_check():
     """Arm / beam soffit vs the tray rim and the traveling spray beam over the whole 1:200 tray
@@ -286,10 +313,12 @@ FASTENERS = [
      "1020 DOM", f"{WF1_BOLTS + WF2_BOLTS + k.WF3_WALL_BOLTS}", "—", "—", "—"),
     ("WF4a", "Floor-anchor sub-plate → sill + cross-members (§5.2)", "#14×3½″ self-driller (90822A536)",
      "410 SS", "container-dependent (~20)", "driven to seat (no torque spec)", "bonded washer", "thread-forming (self-locking)"),
-    ("WF4b", "Floor-leg foot plate → sub-plate (tapped boss)", "M12×30 into tapped boss",
+    ("WF4b", "Floor-leg foot plate → sub-plate (tapped boss)", "M12×30 into tapped boss (tip into a floor-ply relief hole)",
      "Gr.8.8 zinc", "4/foot × 5 = 20", "snug + locker", "split-lock under head", "thread-locker (tapped boss)"),
-    ("WF5", "Grating hold-down clip → bracket arm / long beam", "M-type FRP grating clip + bolt",
-     "316 SS", f"{k.WALKWAY_GRATE_CLIP_N}: one at each corner of every clipped piece", "snug", "—", "—"),
+    ("WF5", "Grating hold-down clip → bracket arm / long beam (closed tube)",
+     f"Type M saddle clip + M{k.WALKWAY_CLIP_SCREW_D}×{k.WALKWAY_CLIP_SCREW_L} A4 screw into an M{k.WALKWAY_CLIP_SCREW_D} rivet nut "
+     f"([95105A183](https://www.mcmaster.com/95105A183/), Ø{k.WALKWAY_CLIP_RIVNUT_DRILL} drill) in the tube top wall; tapped M{k.WALKWAY_CLIP_SCREW_D} in a solid flat-bar arm",
+     "316 SS clip + A4 screw; zinc steel rivet nut", f"{k.WALKWAY_GRATE_CLIP_N}: one at each corner of every clipped piece", "snug (~5 N·m)", "—", "—"),
 ]
 
 
@@ -299,7 +328,7 @@ def fastener_table_md():
     for r in FASTENERS:
         lines.append("| " + " | ".join(r) + " |")
     lines.append(f"| CJ (IBC-owned) | Center-arm end-plate → IBC upright + half-lap hold-down | "
-                 f"M12×100 + M{k.RWK_HL_SCREW_D}×{k.RWK_HL_SCREW_L} flat-head | Gr.8.8 / 18-8 SS | cross-ref | — | — | see IBC-frame Sheet 5 |")
+                 f"M12×{k.IBC_CJ_BOLT_L} + M{k.RWK_HL_SCREW_D}×{k.RWK_HL_SCREW_L} flat-head | Gr.8.8 / 18-8 SS | cross-ref | — | — | see IBC-frame Sheet 5 |")
     return "\n".join(lines)
 
 
@@ -346,6 +375,8 @@ def weld_rows():
          f"base M {m_fl:.0f} N·m → SF {sf7:.1f}; also carries the {P_CONC:.0f} N vertical in shear"),
         ("WW8", "Wall cleat — back-plate + shelf", "5mm", "AWS D1.1 min; the long beam bears on the shelf, TEK-locked"),
         ("WW9", "Combined corner plate — beam seat + upstand", "5mm", "AWS D1.1 min; shared with the BR film rail"),
+        ("WW10", f"Cranked inner long beam — {k.RWK_CRANK_MITER_DEG:g}° miter butt joints at the 4 bends (right walkway)",
+         "CJP all-round (0.120in wall)", f"bend moment {_crank_weld()[0]:.0f} N·m → SF {_crank_weld()[3]:.1f} (tube developed)"),
         ("CJ/W (IBC-owned)", "Half-lap seat + arm end-plate welds", "5mm", "IBC-frame schedule — cross-ref, not scheduled here"),
     ]
 
@@ -388,13 +419,35 @@ def _mm_ft(mm):
     return f"{mm/304.8:.1f} ft"
 
 
+def crank_pieces():
+    """[(piece, long-point length, short-point length)] — the cranked inner long beam (Yd RWK_CLEAT_T..C_WID−RWK_CLEAT_T)
+    sawn as 5 pieces with RWK_CRANK_MITER_DEG miters (k.rwk_crank_corners), lengths measured along the tube edges."""
+    y0, y1 = k.WALKWAY_BRACKET_T, k.C_WID - k.WALKWAY_BRACKET_T
+    c = k.rwk_crank_corners(k.RWK_X_L)
+    edge = lambda p, q: math.hypot(q[0] - p[0], q[1] - p[1])
+    runs = [("near run", (k.RWK_X_L, y0), (k.RWK_X_L + k.RWK_BEARER_W, y0), c[0][0], c[0][1])]
+    runs += [(nm, c[i][0], c[i][1], c[i + 1][0], c[i + 1][1]) for i, nm in enumerate(("ramp-out", "jog", "ramp-in"))]
+    runs += [("far run", c[3][0], c[3][1], (k.RWK_X_L, y1), (k.RWK_X_L + k.RWK_BEARER_W, y1))]
+    out = []
+    for nm, li, ri, lo, ro in runs:
+        a, b = edge(li, lo), edge(ri, ro)
+        out.append((nm, max(a, b), min(a, b)))
+    return out
+
+
+def _miter_note(lp, sp):
+    m = f"{k.RWK_CRANK_MITER_DEG:g}°"
+    return (f"{m} miter both ends, parallel; {sp:.0f} mm each edge" if abs(lp - sp) < 0.5 else
+            f"{m} miter; long point {lp:.0f} / short point {sp:.0f} mm")
+
+
 def cut_list_md():
     arm_x0 = k.LEFT_WK_CANT_LEG_X + k.LEFT_WK_CANT_POST / 2
     fl_std = round(k.LEFT_WK_CANT_STD_REACH - arm_x0)
     fl_wide = round(k.LEFT_WK_CANT_WIDE_REACH - arm_x0)
     end_beam = round(k.RWK_BEARER_XS[1] - (k.RWK_X_L + k.RWK_BEARER_W))
     post_h = round(k.WALKWAY_H - k.WALKWAY_GRATE_T - k.FLOOR_PLATE_T - k.LEFT_WK_CANT_FOOT[2])   # 99 — foot-plate top → grate bottom (3D)
-    inner_len = (k.C_WID - 2 * 8) - 2 * k.RWK_CRANK_RAMP + 2 * math.hypot(k.RWK_CRANK_RAMP, k.RWK_CRANK_DX)   # cranked inner beam, Yd8..C_WID-8, developed
+    inner = crank_pieces()
     outer_near = k.RWK_UP_YDS[0] + k.RWK_ARM_W - 10                    # outer run: combined plate (Yd10) → near arm
     outer_far = (k.C_WID - 10) - k.RWK_UP_YDS[1]                        # far arm → combined plate
     arm_std = k.WALKWAY_ARM_REACH - k.WALKWAY_BRACKET_T                 # tube as cut: plate face → arm tip
@@ -403,7 +456,8 @@ def cut_list_md():
     members = [
         ("Near/far bracket arm — standard", "2×1×0.120in tube", arm_std, 11),
         ("Near/far bracket arm — widened", "3×1×0.120in tube", arm_wide, 5),
-        ("Right-rectangle inner long beam (cranked: mitred + welded at the 4 bends)", "2×1×0.120in tube", inner_len, 1),
+    ] + [(f"Right-rectangle inner long beam — {name} ({_miter_note(lp, sp)})", "2×1×0.120in tube", lp, 1)
+         for name, lp, sp in inner] + [
         ("Right-rectangle outer long beam — near run", "2×1×0.120in tube", outer_near, 1),
         ("Right-rectangle outer long beam — far run", "2×1×0.120in tube", outer_far, 1),
         ("Right-rectangle end beam", "2×1×0.120in tube", end_beam, 2),
@@ -415,7 +469,7 @@ def cut_list_md():
     for name, stock, ln, qty in members:
         lines.append(f"| {name} | {stock} | {ln:.0f} | {qty} |")
     # stock linear-feet (net; add cut/kerf waste at the shop)
-    tube_2x1 = 11 * arm_std + 2 * fl_std + inner_len + outer_near + outer_far + 2 * end_beam
+    tube_2x1 = 11 * arm_std + 2 * fl_std + sum(lp for _, lp, _ in inner) + outer_near + outer_far + 2 * end_beam
     tube_3x1 = 5 * arm_wide
     tube_4x1 = 3 * fl_wide
     shs_2x2 = 5 * post_h
@@ -499,6 +553,7 @@ def full_report():
         floor_leg_check(),
         corner_plate_check(),
         soffit_clearance_check(),
+        crank_weld_check(),
         cross_refs(),
         # reuse the detailed IBC-frame blocks verbatim (single source):
         arm_notch_check(),

@@ -211,12 +211,12 @@ over the low‑traffic corridor.
 sits at the tray-facing edge, directly over the **inner** long beam — and the
 rigid batten on the muslin's bottom edge has to drop straight down through it into the tray. Rather
 than cut the beam (which would sever a continuous member at mid-span of its ~1.1m end bay), the inner
-beam is **cranked outboard 100mm** — the full notch depth — over the notch, with ~100mm angled ramps
-each side, vacating the entire notch footprint
-so the rod passes clear, while the beam stays **one continuous, uncut member** — bending and tension
-continuity fully preserved. The grating loses no support (the notch already voids the deck there; the
+beam is **cranked outboard 100mm** — the full notch depth — over the notch, with 45° ramps each side,
+vacating the entire notch footprint so the rod passes clear. It is built from **five 2×1 pieces mitered 22.5°
+and CJP butt-welded at the four 45° bends (WW10)**, so the full tube section carries across each joint
+(SF 2.5 at the worst bend); the jog's inboard corners land on the notch ends. The grating loses no support (the notch already voids the deck there; the
 outboard strip still bears on the cranked beam and the outer beam). The left-walkway notch needs no
-such treatment — it falls between floor-leg brackets, with no beam beneath it. See **Sheet 3 (Detail A)**.
+such treatment — it falls between floor-leg brackets, with no beam beneath it. See **Sheet 3 (Detail A)**, and **Detail G** for the miters.
 
 ### 4.2 Center Cantilever Arms
 
@@ -299,9 +299,9 @@ sill and steel cross-members, each good for ~5.3 kN in 4mm steel.
 
 ### 5.2 Floor Anchoring — Sub-Plate (Strongback)
 
-The five floor-legs — and the hinged panel's pivot post, whose floor plate sits on the far end — do **not** screw straight into the floor. They bolt to one continuous steel **sub-plate** (a strongback) that lies flat on the floor, self-taps down into the door-end sill and the cross-members it spans (WF4a), and carries tapped bosses the leg feet bolt up into (WF4b). The plate runs from the first leg to 5mm short of the far wall so the pivot post's 170 × 140 × 20mm floor plate lands on it too ([Hinged Panel Report §5.5](hinged-panel-report.md#55-pivot-post-assembly)). This is the project-wide floor-anchoring standard, shared with the IBC frame feet (see [IBC Stacking Report §3.6](ibc-stacking-report.md#36-floor-anchoring-sub-plate-strongback-standard)).
+The five floor-legs — and the hinged panel's pivot post, whose floor plate sits on the far end — do **not** screw straight into the floor. They bolt to one continuous steel **sub-plate** (a strongback) that lies flat on the floor, self-taps down into the door-end sill and the cross-members it spans (WF4a), and carries tapped bosses the leg feet bolt up into (WF4b). The plate runs from the first leg to 5mm short of the far wall so the pivot post's 170 × 140mm × ¾in floor plate lands on it too, bolted through 4 clearance holes into M12 weld nuts welded under the plate, each in a Ø24 × 18mm counterbore in the floor ply instead of a relief ([Hinged Panel Report §5.5](hinged-panel-report.md#55-pivot-post-assembly)). This is the project-wide floor-anchoring standard, shared with the IBC frame feet (see [IBC Stacking Report §3.6](ibc-stacking-report.md#36-floor-anchoring-sub-plate-strongback-standard)).
 
-Each WF4b M12×30 passes through the 8mm leg foot and the plate's thread and leaves ~14mm of tail below the plate, so a **Ø14 × 15mm relief hole** is drilled into the 28mm container floor ply under every tapped hole before the plate is laid. The bolt tip ends in the relief instead of bottoming on the ply, so the bolt clamps the foot rather than jacking the plate off the floor. The relief is drawn in the anchor stack on the floor-anchoring sheet below.
+Each WF4b M12×30 passes through the 8mm leg foot and the plate's thread and leaves ~14mm of tail below the plate, so a **Ø<!-- BEGIN fact:floor_relief_d_mm -->14<!-- END fact:floor_relief_d_mm --> × <!-- BEGIN fact:floor_relief_depth_mm -->15<!-- END fact:floor_relief_depth_mm -->mm relief hole** is drilled into the 28mm container floor ply under every tapped hole before the plate is laid. The bolt tip ends in the relief instead of bottoming on the ply, so the bolt clamps the foot rather than jacking the plate off the floor. The relief is drawn in the anchor stack on the floor-anchoring sheet below.
 
 A plate is needed because container cross-members are **not dimensionally standardized**: [ISO 1496-1](https://law.resource.org/pub/us/cfr/ibr/004/iso.1496-1.1990.pdf) fixes only that intermediate transverse members sit **≤1,000mm apart** (or the container is flat-bottomed), and [the pitch and stations vary by maker](https://www.discovercontainers.com/shipping-container-components-classifications/) — [CIMC](https://www.cimc-equilink.com/media/3659.html) uses a ~45mm-flange C-section at ~300mm, but it is not guaranteed. The continuous plate removes the lottery: it runs from the door-end sill (guaranteed bottom-end-rail steel) across the first cross-members, and self-drillers ([#14×3½″, 410 SS](https://www.cedengineering.com/userfiles/D06-006%20-%20Shipping%20Containers%20-%20US.pdf)) fix it down wherever the steel actually is. The map and the standard are drawn on the floor-anchoring sheets:
 
@@ -409,14 +409,15 @@ hold-down-clip positions are dimensioned on the Sheet 10 grate cut-plan
 | Right (IBC end) | 316 SS hold-down clips | Rectangle long beams | Release clips, lift grating |
 | Left (cargo door) | Gravity (floor-leg arms) | Floor-leg cantilever arms | Lift straight up — no fasteners |
 
-**Near and far walkways** use 316 SS hold-down clips that clamp the GRP panel
-down onto the bracket arm (a stainless clamp clip — not a TEK screw driven into a
-steel bearing bar, since FRP isn't screwed through). There is one clip at each corner of every clipped
+**Near and far walkways** use 316 SS Type M saddle clips that clamp the GRP panel down onto the bracket
+arm: the clip's crown bears on two grate bars and one A4 M6×40 screw drops between them into an M6 rivet
+nut in the closed 2×1 tube's top wall. The tube has no flange to hook and no access for a nut, and the
+rivet-nut thread survives repeated removal (tapped M6 at the right-walkway flat-bar arms and the Sheet 8
+bearing plates). There is one clip at each corner of every clipped
 grate piece — no intermediate clips and none shared across a butt joint — so the 9 clipped pieces (near 4, far 2,
 right 3) take 36 (WF5).
 
-**Right walkway** uses the same stainless hold-down clips, clamped to the 2×1 long beams of the
-cantilever rectangle (§4.1).
+**Right walkway** uses the same clips and M6 fixings on the 2×1 long beams of the cantilever rectangle (§4.1).
 
 **Left walkway** uses gravity retention only (§5.1), so it can be removed quickly
 before the hinged panel swings for transport.
@@ -452,6 +453,7 @@ so they cannot drift from the geometry.
 | Combined corner plate | 1612 N | 161856 N | 100 | 10 mm plate, 4× M12; shared with the BR film rail |
 | Soffit clearance — tray rim | rim Z70–81 | soffit Z89.6 | — | min 8.6 mm at the far rim (Yd2280); 19.6 mm at the near rim |
 | Soffit clearance — spray beam | beam top Z73–84 | soffit Z89.6 | — | min 5.1 mm at the far end of travel (Yd2280) |
+| Cranked inner beam — miter welds (WW10) | 354 N·m | 250 MPa | 2.5 | 300 lbf at the bend nearest midspan of the 1063 mm far-arm → cleat span; 45° bend = bending + torsion, 100 MPa von Mises in the tube; CJP miter butt develops the tube |
 | RWK long beam (cross-ref) | person + grate | SF 7.3 | 7.3 | ibc_frame_load.outer_beam_frame_check — two SS segments (open corridor bay), full section |
 | RWK arm half-lap notch (cross-ref) | 267 N·m | SF 2.13 | 2.13 | ibc_frame_load.arm_notch_check — solid-bar rebalanced split |
 | Arm→upright CJ (IBC-owned) | 418 N·m | SF 29 | 29 | ibc_frame_load.service_loads — drawn on IBC-frame Sheet 5, cross-ref only |
@@ -497,9 +499,9 @@ practical fillets for the plate thickness.
 | WF3 | Right-walkway wall cleat + combined corner plate → wall | M12×70 hex (cleats), [91280A732](https://www.mcmaster.com/91280A732/) · M12×75 (corner plates), [91280A734](https://www.mcmaster.com/91280A734/) | Gr.8.8 zinc | 2/cleat × 2 + 4/plate × 2 = 12 | ~90 N·m | flat both ends | plain nut + split-lock |
 | WF6 | Crush sleeve in the corrugation, every wall bolt (WF1–WF3) | Ø25.4/Ø15.9 DOM steel tube × 28.4 mm, cut to measured depth | 1020 DOM | 65 | — | — | — |
 | WF4a | Floor-anchor sub-plate → sill + cross-members (§5.2) | #14×3½″ self-driller (90822A536) | 410 SS | container-dependent (~20) | driven to seat (no torque spec) | bonded washer | thread-forming (self-locking) |
-| WF4b | Floor-leg foot plate → sub-plate (tapped boss) | M12×30 into tapped boss | Gr.8.8 zinc | 4/foot × 5 = 20 | snug + locker | split-lock under head | thread-locker (tapped boss) |
-| WF5 | Grating hold-down clip → bracket arm / long beam | M-type FRP grating clip + bolt | 316 SS | 36: one at each corner of every clipped piece | snug | — | — |
-| CJ (IBC-owned) | Center-arm end-plate → IBC upright + half-lap hold-down | M12×100 + M5×25 flat-head | Gr.8.8 / 18-8 SS | cross-ref | — | — | see IBC-frame Sheet 5 |
+| WF4b | Floor-leg foot plate → sub-plate (tapped boss) | M12×30 into tapped boss (tip into a floor-ply relief hole) | Gr.8.8 zinc | 4/foot × 5 = 20 | snug + locker | split-lock under head | thread-locker (tapped boss) |
+| WF5 | Grating hold-down clip → bracket arm / long beam (closed tube) | Type M saddle clip + M6×40 A4 screw into an M6 rivet nut ([95105A183](https://www.mcmaster.com/95105A183/), Ø10 drill) in the tube top wall; tapped M6 in a solid flat-bar arm | 316 SS clip + A4 screw; zinc steel rivet nut | 36: one at each corner of every clipped piece | snug (~5 N·m) | — | — |
+| CJ (IBC-owned) | Center-arm end-plate → IBC upright + half-lap hold-down | M12×90 + M5×25 flat-head | Gr.8.8 / 18-8 SS | cross-ref | — | — | see IBC-frame Sheet 5 |
 <!-- END load:fasteners -->
 
 ### 10.2 Weld Schedule
@@ -516,12 +518,13 @@ practical fillets for the plate thickness.
 | WW7 | Floor-leg post → foot plate (GOVERNING) | 5mm all-round | base M 807 N·m → SF 3.3; also carries the 1334 N vertical in shear |
 | WW8 | Wall cleat — back-plate + shelf | 5mm | AWS D1.1 min; the long beam bears on the shelf, TEK-locked |
 | WW9 | Combined corner plate — beam seat + upstand | 5mm | AWS D1.1 min; shared with the BR film rail |
+| WW10 | Cranked inner long beam — 22.5° miter butt joints at the 4 bends (right walkway) | CJP all-round (0.120in wall) | bend moment 354 N·m → SF 2.5 (tube developed) |
 | CJ/W (IBC-owned) | Half-lap seat + arm end-plate welds | 5mm | IBC-frame schedule — cross-ref, not scheduled here |
 <!-- END load:welds -->
 
 **Weld-location map** — each mark is ticked at its joint on the detail sheets: **WW1/WW3** on Sheet 2
 (standard bracket), **WW2/WW3** on Sheet 7 (widened), **WW6/WW7** on Sheet 6 (floor-leg), and
-**WW5/WW8/WW9** on Sheet 3 (right cantilever rectangle). **WF1–WF5** land on the same sheets, with the
+**WW5/WW8/WW9** on Sheet 3 (right cantilever rectangle), **WW10** on Sheet 3 Detail G (cranked-beam miters). **WF1–WF5** land on the same sheets, with the
 WF1/WF2/WF4b hole patterns on the Sheet 11 plates; **WF5**
 (grating clips) is dimensioned on the Sheet 10 cut-plan ([Appendix A](#appendix-a-fabrication-drawings)).
 
@@ -581,7 +584,11 @@ are in the **IBC-frame** cut list, not here.
 |--------|-------|-------------|-----|
 | Near/far bracket arm — standard | 2×1×0.120in tube | 302 | 11 |
 | Near/far bracket arm — widened | 3×1×0.120in tube | 500 | 5 |
-| Right-rectangle inner long beam (cranked: mitred + welded at the 4 bends) | 2×1×0.120in tube | 2429 | 1 |
+| Right-rectangle inner long beam — near run (22.5° miter; long point 1794 / short point 1773 mm) | 2×1×0.120in tube | 1794 | 1 |
+| Right-rectangle inner long beam — ramp-out (22.5° miter both ends, parallel; 141 mm each edge) | 2×1×0.120in tube | 141 | 1 |
+| Right-rectangle inner long beam — jog (22.5° miter; long point 192 / short point 150 mm) | 2×1×0.120in tube | 192 | 1 |
+| Right-rectangle inner long beam — ramp-in (22.5° miter both ends, parallel; 141 mm each edge) | 2×1×0.120in tube | 141 | 1 |
+| Right-rectangle inner long beam — far run (22.5° miter; long point 202 / short point 181 mm) | 2×1×0.120in tube | 202 | 1 |
 | Right-rectangle outer long beam — near run | 2×1×0.120in tube | 1087 | 1 |
 | Right-rectangle outer long beam — far run | 2×1×0.120in tube | 1087 | 1 |
 | Right-rectangle end beam | 2×1×0.120in tube | 143 | 2 |
@@ -589,7 +596,7 @@ are in the **IBC-frame** cut list, not here.
 | Floor-leg arm — standard | 2×1×0.120in tube | 305 | 2 |
 | Floor-leg arm — drum-exit punch-out | 4×1×0.120in tube | 605 | 3 |
 | **Stock summary (net, add kerf/waste)** | | | |
-| 2×1×0.120in tube | — | 8820 = 28.9 ft | — |
+| 2×1×0.120in tube | — | 8863 = 29.1 ft | — |
 | 3×1×0.120in tube | — | 2500 = 8.2 ft | — |
 | 4×1×0.120in tube | — | 1815 = 6.0 ft | — |
 | 2×2×0.120in SHS | — | 495 = 1.6 ft | — |

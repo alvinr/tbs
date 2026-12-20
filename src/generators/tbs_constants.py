@@ -1452,12 +1452,12 @@ STRAP_ASSY_WLL_KG = round(STRAP_ASSY_WLL_LB * 0.45359237)  # = 1512 kg
 # caged composite; a compatible 600 L tote does NOT exist, so "600 L"/"1000 L" are
 # FILL LEVELS, not tote sizes. Reference tote (2026-11-26): Basco 275-gal UN-rated, 47.24×39.37×45.67in =
 # 1200×1000×1160 mm (same envelope as the Schütz MX 1000; was the US 48×40×46in = 1219×1016×1168).
-# The totes' own cage frames DIRECT-STACK cage-on-cage (a friction mat under each tote) to IBC_H_STK_1000 under the
+# The totes' own cage frames DIRECT-STACK cage-on-cage (friction pads under each tote) to IBC_H_STK_1000 under the
 # 2388 mm ceiling (so the support frame is RESTRAINT-ONLY — no load-bearing deck between tiers).
 # Layout is UNCHANGED from main: two Blue on top, Brown + Waste on the bottom.
 IBC_H_1000  = 1160   # 275-gal (≈1000 L) caged tote overall height (mm) — Basco 45.67in (Schütz MX 1000: 1160)
-# Rubber friction mat (parts.py ibcf-antislip-mat, Home Depot MATT1006: one 4 × 6ft × ¾in stall mat) under every tote
-# interface — 2 on the container floor under the bottom totes + 2 on the bottom totes' cage tops under the top totes.
+# Rubber friction pads (parts.py ibcf-antislip-mat) under every tote interface — 2 on the container floor under the
+# bottom totes + 2 on the bottom totes' cage tops under the top totes.
 # The mat is ¼in SBR rubber sheet (McMaster 8634K14, 36in wide, sold by the foot) cut into 3 × 12in PADS, 3 under each
 # long (X) pallet runner of a tote (both ends + the middle): only the pads touch, so the tote's whole weight bears on rubber
 # and the friction credit is the same as a full mat (decided 2026-12-19; replaces ¾in full-length strips, which lifted the
@@ -1469,10 +1469,10 @@ IBC_MAT_PADS_PER_RUNNER = 3
 IBC_MAT_PAD_XS    = (0.0, (IBC_W - IBC_MAT_STRIP_L) / 2, IBC_W - IBC_MAT_STRIP_L)   # pad X offsets from the tote front
 IBC_MAT_N_STRIPS  = IBC_MAT_PADS_PER_RUNNER * 2 * 4   # 24 pads: 3 per runner × 2 runners × 4 tote interfaces
 IBC_MAT_RHO       = 1500    # SBR rubber density (kg/m³) — ~1.5 g/cm³
-IBC_Z0_BOT     = IBC_MAT_T                              # 19.05 — bottom-tote base Z (on its floor mat)
-IBC_Z0_TOP     = IBC_Z0_BOT + IBC_H_1000 + IBC_MAT_T    # 1198.1 — top-tote base Z (on the mat over the bottom tote's cage top)
-IBC_H_STK_1000 = IBC_Z0_TOP + IBC_H_1000                # 2358.1 — stack top: 2 totes + 2 mat layers
-IBC_CEILING_CLEARANCE_MM = C_HGT - IBC_H_STK_1000   # = 29.9mm — direct-stack ceiling headroom (injected via facts.yml ibc_ceiling_clearance_mm)
+IBC_Z0_BOT     = IBC_MAT_T                              # 6.35 — bottom-tote base Z (on its floor pads)
+IBC_Z0_TOP     = IBC_Z0_BOT + IBC_H_1000 + IBC_MAT_T    # 1172.7 — top-tote base Z (on the pads over the bottom tote's cage top)
+IBC_H_STK_1000 = IBC_Z0_TOP + IBC_H_1000                # 2332.7 — stack top: 2 totes + 2 pad layers
+IBC_CEILING_CLEARANCE_MM = C_HGT - IBC_H_STK_1000   # = 55.3mm — direct-stack ceiling headroom (injected via facts.yml ibc_ceiling_clearance_mm)
 IBC_FRAME_TOP_Z = 2 * IBC_H_1000 - 40                   # 2280 — restraint-frame top (upright top); frame-bound, it stays put under the mats
 
 # IBC cage/pallet anatomy (Basco 275-gal reference tote; sub-dimensions PLACEHOLDERS until a purchased tote is measured)
@@ -1639,8 +1639,46 @@ IBC_FRONT_RAIL_W   = 20    # FRONT bottom Yd-rail WIDTH in X (mm, < the full RHS
 # generate_corridor_water_panel.tote_restraint(), policed by ibc_frame_cutlist.check_against_model(). Clear of the
 # corridor-end L-cleats (near leg Yd956–1046, far Yd1316–1406); symmetric about the container CL.
 IBC_LASH_RING_YD_OUT = 520     # outer ring, from each side wall (mm)
-IBC_LASH_RING_YD_IN  = 900     # inner ring, from each side wall (mm)
+IBC_LASH_RING_YD_IN  = 800     # inner ring, from each side wall (mm) — far enough from the corridor edge that its strap
+                               # crosses the top to the side edge PAST the deep-box rear frame (X5123), above its top
 IBC_LASH_RING_YDS    = (IBC_LASH_RING_YD_OUT, IBC_LASH_RING_YD_IN, C_WID - IBC_LASH_RING_YD_IN, C_WID - IBC_LASH_RING_YD_OUT)
+# Tote straps (ibc-stacking §4.2, decided 2026-12-19): each runs from a top-tier front-bar lash ring, up the tote front,
+# over the top tote to a side edge, and down that side to a weld-on D-ring (McMaster 3028T31, the lash-ring part) on the
+# sealed END WALL, beside the back corner — 2 per stack, one each side. The ring's 2in clip stands vertical in the 46mm
+# gap (its 84mm-wide ring cannot lie across it), so the ring swings in plan and the strap pulls in the ring's plane.
+# Clip center Z: the far corridor ring sits between the X-port recess box top and the Fan A interior bracket (the
+# tightest corner); all four share it. Its clip CL is centered in the 46mm wall gap, mirrored on the corridor side.
+IBC_STRAP_W          = 50.8    # 2in webbing (Keeper 82827)
+IBC_STRAP_T          = 2       # webbing thickness as drawn (mm)
+IBC_ENDWALL_DRING_Z  = 1976    # clip center Z (ring legs Z1934–2018)
+IBC_ENDWALL_DRING_OFF = BLUE_IBC_Y / 2    # 23 — clip CL off the tote's side face
+IBC_ENDWALL_DRING_YDS = (BLUE_IBC_Y - IBC_ENDWALL_DRING_OFF, BLUE_IBC_Y + IBC_D + IBC_ENDWALL_DRING_OFF,
+                         IBC_FAR_Y - IBC_ENDWALL_DRING_OFF, IBC_FAR_Y + IBC_D + IBC_ENDWALL_DRING_OFF)   # 23, 1069, 1293, 2339
+IBC_STRAP_JOG_L      = 150     # the strap hugs the stack side to this far short of the ring, so on the corridor side it
+                               # passes inside the Fan A mouth flange (3mm off it) before jogging out to the ring
+IBC_STRAP_PAIRS = tuple(zip(IBC_LASH_RING_YDS, IBC_ENDWALL_DRING_YDS))   # (front ring Yd, end-wall ring Yd), one per strap
+assert C_WID - (IBC_FAR_Y + IBC_D) == BLUE_IBC_Y   # the far stack's wall gap equals the near one
+
+
+def ibc_strap_path(front_yd, ring_yd):
+    """Strap centerline waypoints (X, Yd, Z): front lash ring → over the upper top-tier bar → cage top-front edge →
+    across the top to the side edge → the end-wall D-ring's far rod. The top run and the side run are one straight line
+    when the top and side faces are unfolded about the side edge, which is how a taut strap lies."""
+    t = IBC_STRAP_T
+    fx = IBC_COL_X - 20                                        # front-bar front face (= RWK_X_UP)
+    top = IBC_H_STK_1000
+    edge_yd = min((BLUE_IBC_Y, BLUE_IBC_Y + IBC_D, IBC_FAR_Y, IBC_FAR_Y + IBC_D), key=lambda e: abs(e - ring_yd))
+    out_s = 1 if ring_yd > edge_yd else -1                     # outward (off the tote) direction in Yd
+    A = (fx - 6, front_yd, IBC_BAR_ZS[2] + IBC_FRONT_BAR_W / 2)
+    B = (fx - t / 2, front_yd, IBC_BAR_ZS[3] + IBC_FRONT_BAR_W + t / 2)
+    C = (IBC_COL_X + IBC_CAGE_INSET - IBC_CAGE_RAIL_W / 2, front_yd, top + t / 2)
+    E = (C_LEN - LT_STAY_RING_BASE_H / 2 - (LT_STAY_RING_H - LT_STAY_RING_ROD), ring_yd, IBC_ENDWALL_DRING_Z)
+    w_c, w_e = abs(front_yd - edge_yd), -(top - IBC_ENDWALL_DRING_Z)
+    xd = C[0] + (E[0] - C[0]) * w_c / (w_c - w_e)
+    D = (xd, edge_yd + out_s * t / 2, top + t / 2)
+    xf = E[0] - IBC_STRAP_JOG_L                                # leaves the side face here and twists into the ring
+    F = (xf, D[1], D[2] + (E[2] - D[2]) * (xf - xd) / (E[0] - xd))
+    return [A, B, C, D, F, E]
 # Walkway-arm CJ end-plate + rear backing plate — mirror of generate_walkway_model.ibc_cantilever_arms() (ep_t, ep_w,
 # ep_bz = arm top − drop), policed by ibc_frame_cutlist.check_against_model().
 IBC_CJ_PLATE_T    = 8      # end-plate + rear backing-plate thickness (X, mm)
@@ -1649,6 +1687,13 @@ IBC_CJ_PLATE_DROP = 78     # end-plate bottom below the arm top RWK_ARM_TOP (mm)
 # Bolt lengths (parts.py: bolt-m12x70 WH wall, bolt-m12x100 CJ)
 IBC_WH_BOLT_L = 70
 IBC_CJ_BOLT_L = 90
+# CJ crush sleeve inside the front upright on each CJ bolt: cut from the WH wall-sleeve stock (1in OD × 0.188in wall DOM,
+# McMaster 7767T236 — Ø15.9 bore slides over the M12), length = the upright's inside width, so the preload bears on
+# the sleeve, not the 0.120in SHS walls.
+IBC_CJ_SLEEVE_OD = WALL_SLEEVE_OD
+IBC_CJ_SLEEVE_ID = WALL_SLEEVE_ID
+IBC_CJ_SLEEVE_L  = round(IBC_FRAME_RHS - 2 * IBC_FRAME_T, 1)   # 44.8
+assert IBC_CJ_SLEEVE_OD < IBC_FRAME_RHS - 2 * IBC_FRAME_T and IBC_CJ_SLEEVE_ID > IBC_FOOT_BOLT_D + 1   # fits the bore, clears the M12
 # Bar-end L-cleats (BC-C at the corridor upright, BC-W at the wall hanger): a horizontal leg the bar sits on + a
 # FRONT PLATE on the bar's −X face. At the corridor end the front plate runs on past the bar end across the
 # upright's full front face (IBC_FRAME_RHS) and is fillet-welded there along its top + bottom edges (W3); at the
@@ -1664,13 +1709,14 @@ IBC_BC_SCREW_N  = 2       # screws per joint, side by side along the bar at its 
 IBC_BC_SCREW_PITCH = 40   # their spacing along the bar (Yd), centered on the L's length along the bar (mm)
 # M12 hardware envelopes for the fastener stacks drawn in section (McMaster drawings in eng-specs/: 92800A481 +
 # 91280A732 hex heads, 93475A290 + 91166A290 flat washers (2.3–2.7 thick), 91202A246 split washer, 90591A181 nut,
-# 94645A230 zinc nyloc; the 18-8 nyloc 93625A400 is sized from its parts.py spec until its drawing is on file).
+# 94645A230 zinc nyloc; the 18-8 nyloc 93625A400 has no drawing on file — it is the DIN 985 envelope, which the 93625A
+# series matches where drawings are on file: 93625A200 M5 = 8 × 5, 93625A250 M6 = 10 × 6).
 M12_D                       = 12
 M12_HEAD_AF, M12_HEAD_H     = 19, 7.5
 M12_WASHER_OD, M12_WASHER_T = 24, 2.5
 M12_SPLIT_OD, M12_SPLIT_T   = 21.1, 2.5
 M12_NUT_AF, M12_NUT_H       = 19, 10
-M12_NYLOC_SS_AF, M12_NYLOC_SS_H = 18, 15
+M12_NYLOC_SS_AF, M12_NYLOC_SS_H = 18, 12   # DIN 985 M12: s 18, h 12
 M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H = 19, 12
 # Fillet-weld legs (mm) per weld mark — the frame weld schedule (ibc-stacking-report §3.5; frame Sheet 6). W8 = the walkway-arm
 # CJ end-plate ↔ arm weld, W9 = the narrowed front bottom rail (20×35 bar) ↔ front upright (sized as the W1 ring welds).
@@ -2109,6 +2155,17 @@ assert PIVOT_X + PIVOT_PLATE_W / 2 <= PROC_TRAY_X_L
 #    3D light-trap model (generate_lighttrap_model.py). Each was the same literal in both; one home here. ──
 PIVOT_PLATE_BOLT_D  = 12     # M12 — pivot floor/roof plate → sub-plate bolts
 PIVOT_PLATE_HOLE_D  = 14     # clearance hole for the M12 (floor mount plate, Sheet 18)
+# Floor plate → sub-plate: an 8mm plate holds only 8mm of M12 thread, so each of the 4 sub-plate holes is drilled to
+# clearance and an M12 HEX weld nut (DIN 929) is fillet-welded under it; the nut sits in a counterbore in the floor ply.
+# Hex, not the DIN 928 square nut: the square's 25.5mm diagonal will not turn in a Ø24 counterbore; the hex's 21.9 does.
+PIVOT_WELD_NUT_AF   = 19     # DIN 929 M12: s = 19mm across flats (ISO 21670, its successor, is 18 — either fits)
+PIVOT_WELD_NUT_H    = 10     # DIN 929 M12: m = 10mm (weld projections collapse into the weld)
+PIVOT_CBORE_D       = 24     # Ø24 counterbore in the floor ply under each sub-plate hole (hex across corners 21.9)
+PIVOT_FLOOR_BOLT_L  = 45     # M12×45 (McMaster 91280A722): washer + plate + sub-plate + the full nut + ~3 pitches past it
+PIVOT_FLOOR_BOLT_PAST = PIVOT_FLOOR_BOLT_L - (M12_SPLIT_T + PIVOT_PLATE_T + FLOOR_PLATE_T + PIVOT_WELD_NUT_H)   # 5.45 — tip past the nut
+PIVOT_CBORE_DEPTH   = math.ceil(PIVOT_WELD_NUT_H + PIVOT_FLOOR_BOLT_PAST + 2)   # 18 — nut + tip + 2mm; leaves 10mm of ply over the cross-member
+assert PIVOT_FLOOR_BOLT_PAST >= 2 * 1.75 and PIVOT_CBORE_DEPTH <= CONTAINER_FLOOR_PLY_T - 8
+assert PIVOT_CBORE_D > PIVOT_WELD_NUT_AF / math.cos(math.radians(30)) + 1
 PIVOT_COLLAR_Z0     = 130    # thrust collar bottom Z (clamped on the fixed post)
 PIVOT_COLLAR_OD     = 150    # thrust collar OD
 PIVOT_COLLAR_H      = 25     # thrust collar height
@@ -2409,6 +2466,23 @@ WALKWAY_RIGHT_GRATE_PIECES = len(RWK_UP_YDS) + 1                        # 3 — 
 WALKWAY_NEAR_GRATE_PIECES  = 4                                          # door-end lift-out band · standard · widened · standard
 WALKWAY_FAR_GRATE_PIECES   = math.ceil((WALKWAY_RIGHT_X - (WALKWAY_LEFT_X + WALKWAY_W)) / WALKWAY_GRP_PANEL_L)   # 2 — one seam
 WALKWAY_GRATE_CLIP_N = 4 * (WALKWAY_RIGHT_GRATE_PIECES + WALKWAY_NEAR_GRATE_PIECES + WALKWAY_FAR_GRATE_PIECES)   # 36
+# Clip hold-down into a CLOSED tube (2026-12-19): the saddle (Type M) clip's crown bears on the grate top and one A4
+# M6 screw drops between the bars into an M6 RIVET NUT set in the support tube's top wall — blind (no access inside
+# the tube), a full machine thread the 0.120in wall can't give, and the screw comes out for a lift-out piece. The
+# rivet nut is the shared McMaster 95105A183 (ll-rivnut-m6; eng-specs): Ø10 drill, flange Ø12.7 × 0.8, installed
+# 9.7, grip 0.7–4.2mm. A solid support (the right-walkway flat-bar arms) is tapped M6 direct.
+WALKWAY_CLIP_SCREW_D, WALKWAY_CLIP_SCREW_L = 6, 40
+WALKWAY_CLIP_CROWN_T = 3        # saddle-clip crown thickness over the grate (est. — confirm on the clip at order)
+WALKWAY_CLIP_RIVNUT_DRILL, WALKWAY_CLIP_RIVNUT_FLANGE_D, WALKWAY_CLIP_RIVNUT_FLANGE_T = 10, 12.7, 0.8
+WALKWAY_CLIP_RIVNUT_BODY_D, WALKWAY_CLIP_RIVNUT_L = 9.9, 9.7
+assert (WALKWAY_GRATE_T + WALKWAY_CLIP_CROWN_T - WALKWAY_CLIP_SCREW_L
+        > -(WALKWAY_BRACKET_ARM_H - WALKWAY_BRACKET_ARM_T)), "clip screw bottoms out in the 1in support tube"
+assert WALKWAY_GRATE_T + WALKWAY_CLIP_CROWN_T - WALKWAY_CLIP_SCREW_L < -(WALKWAY_CLIP_RIVNUT_L - WALKWAY_CLIP_RIVNUT_FLANGE_T), \
+    "clip screw doesn't reach through the rivet nut"
+# Container side-wall corrugation profile (ISO 20ft trapezoid, as electrical Sheet 9 draws it) — the crests the
+# exterior reinforcing plates may be stitch-welded to. CONFIRM ON THE REAL WALL before cutting plates.
+CONTAINER_CORR_CREST, CONTAINER_CORR_WEB, CONTAINER_CORR_VALLEY = 72, 68, 70
+CONTAINER_CORR_PITCH = CONTAINER_CORR_CREST + 2 * CONTAINER_CORR_WEB + CONTAINER_CORR_VALLEY   # 278 — crest to crest
 # CJ BEARING-TYPE end-plate.  BOTH M12 sit ABOVE the arm weld toe (Z120) as a tension bolt group; the taller
 # plate bears compression at the bottom against the upright.  This clears the 3-way corner congestion — the
 # corridor bottom frame X-rail (Z12–63) runs below with NO bolt near it, and neither bolt fouls the welded
@@ -2442,15 +2516,42 @@ NEAR_GRATE_HOLES   = [(PROC_TRAY_DRAIN_X, 104, 16),          # tray-sump → P-0
 # Inner long beam is CRANKED outboard around the muslin-drop rod slot: the rigid muslin batten drops
 # straight down at the tray edge (X=RWK_X_L), which sits over the inner beam — so over the notch Yd the
 # beam is jogged outboard by the full notch depth (its inboard face moves R_X0→R_X1) with angled ramps,
-# vacating the entire notch footprint for the rod while the beam stays ONE continuous (uncut) member.
+# vacating the entire notch footprint for the rod (5 mitered + welded tube pieces — see RWK_CRANK_MITER_DEG).
 # Right walkway only — the left notch falls between floor-leg brackets, no beam under it. Tied to the
 # muslin-notch constants so the crank can't drift from the notch it clears.
 RWK_CRANK_N0   = WALKWAY_MUSLIN_NOTCH_YD0                              # 1902 — notch Yd start
 RWK_CRANK_N1   = WALKWAY_MUSLIN_NOTCH_YD0 + WALKWAY_MUSLIN_NOTCH_DY    # 2052 — notch Yd end
 RWK_CRANK_DX   = WALKWAY_MUSLIN_NOTCH_R_X1 - WALKWAY_MUSLIN_NOTCH_R_X0 # 100 — jog = notch depth (clears the full notch)
-RWK_CRANK_RAMP = 100                                                  # angled ramp Yd length each side
-RWK_CRANK_Y0   = RWK_CRANK_N0 - RWK_CRANK_RAMP                        # 1802 — ramp-out start
-RWK_CRANK_Y1   = RWK_CRANK_N1 + RWK_CRANK_RAMP                        # 2152 — ramp-in end
+RWK_CRANK_RAMP = 100                                                  # angled ramp Yd length each side (centerline)
+# MITERED AND WELDED (2026-12-19): five 2×1 tube pieces — near run · ramp-out · jog · ramp-in · far run — joined by
+# full-penetration miter butt welds at the 4 bends (WW10). Each bend turns RWK_CRANK_DEG; every piece end is sawn
+# RWK_CRANK_MITER_DEG off square (the bisector), so the ramps keep the full tube width. A miter corner sits
+# RWK_CRANK_MITER_SET in Yd off its centerline bend; the jog's two bends are set that far OUTSIDE the notch so its
+# inboard (inside) corners land exactly on N0/N1 and the notch stays fully clear.
+RWK_CRANK_DEG       = math.degrees(math.atan2(RWK_CRANK_DX, RWK_CRANK_RAMP))                 # 45.0
+RWK_CRANK_MITER_DEG = RWK_CRANK_DEG / 2                                                     # 22.5
+RWK_CRANK_MITER_SET = RWK_BEARER_W / 2 * math.tan(math.radians(RWK_CRANK_MITER_DEG))       # 10.5
+RWK_CRANK_Y0   = RWK_CRANK_N0 - RWK_CRANK_MITER_SET - RWK_CRANK_RAMP  # 1791.5 — ramp-out bend (centerline)
+RWK_CRANK_Y1   = RWK_CRANK_N1 + RWK_CRANK_MITER_SET + RWK_CRANK_RAMP  # 2162.5 — ramp-in bend (centerline)
+RWK_CRANK_BENDS = (RWK_CRANK_Y0, RWK_CRANK_N0 - RWK_CRANK_MITER_SET, RWK_CRANK_N1 + RWK_CRANK_MITER_SET, RWK_CRANK_Y1)
+
+
+def rwk_crank_corners(x):
+    """[(inboard, outboard)] miter corners (x, yd) at the 4 bends of the cranked inner long beam whose straight runs
+    have their inboard face at X=x. The centerline (x + RWK_BEARER_W/2) jogs +RWK_CRANK_DX between the bends."""
+    hw = RWK_BEARER_W / 2
+    c = x + hw
+    pts = [(c, RWK_CRANK_BENDS[0] - 1.0), (c, RWK_CRANK_BENDS[0]), (c + RWK_CRANK_DX, RWK_CRANK_BENDS[1]),
+           (c + RWK_CRANK_DX, RWK_CRANK_BENDS[2]), (c, RWK_CRANK_BENDS[3]), (c, RWK_CRANK_BENDS[3] + 1.0)]
+    out = []
+    for p0, v, p1 in zip(pts, pts[1:], pts[2:]):
+        a = (v[0] - p0[0], v[1] - p0[1]); b = (p1[0] - v[0], p1[1] - v[1])
+        la, lb = math.hypot(*a), math.hypot(*b)
+        na, nb = (-a[1] / la, a[0] / la), (-b[1] / lb, b[0] / lb)       # inboard (left of travel, −X) normals
+        m = (na[0] + nb[0], na[1] + nb[1])
+        k = hw / (m[0] * na[0] + m[1] * na[1])
+        out.append(((v[0] + m[0] * k, v[1] + m[1] * k), (v[0] - m[0] * k, v[1] - m[1] * k)))
+    return out
 
 # Open processing area (center, clear of walkways):
 PROC_OPEN_X_L  = WALKWAY_LEFT_X + WALKWAY_W   # = 580mm

@@ -55,6 +55,8 @@ from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_HEADER
     HP_TOP_LANDING_H, HP_TOP_LANDING_Z0, HP_TOP_LANDING_L, HP_TOP_WELD, HP_FRAME_WELD, HP_JAMB_STITCH_L, HP_JAMB_STITCH_P,
     HP_STILE_YD0, HP_FIXED_BOX_YD1, HP_CUT_GAP, HP_CUT_DIP, HP_FAR_BOX_YD0, HP_FAR_BOX_D)
 from tbs_constants import DOOR_FRAME_T
+from tbs_constants import (PIVOT_WELD_NUT_AF, PIVOT_WELD_NUT_H, PIVOT_CBORE_D, PIVOT_CBORE_DEPTH, PIVOT_FLOOR_BOLT_L,
+    PIVOT_FLOOR_BOLT_PAST, M12_SPLIT_T, M12_SPLIT_OD, M12_HEAD_AF, M12_HEAD_H, CONTAINER_FLOOR_PLY_T)
 from tbs_constants import (DIAGRAM_DPI, FONT, BG,
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WOOD, C_PLASTIC)
 
@@ -2175,15 +2177,20 @@ def sheet10():
     ax.add_patch(Rectangle((cx - R + PIVOT_POST_T, ST), 2 * R - 2 * PIVOT_POST_T, HGT - ST, fc=BG, ec=C_OUT, lw=0.5, zorder=4))
     _leader(ax, cx - R, 1620, LX, 1620, f"FIXED Ø89 POST — {fmt_in(PIVOT_POST_OD)[:-2]}in OD ×\n{PIVOT_POST_T / 25.4:.3f}in WALL TUBE, floor→roof —\ncarries the 3.6 kN·m swing\ncantilever (SF ≈ 3.1)", color=C_OUT, font=FONT_B)
     # floor-anchor sub-plate (on the floor) + floor/roof mount plates (section across X)
-    ax.add_patch(Rectangle((cx - PW / 2 - 60, 0), PW + 120, ST, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="////", zorder=5))
+    SP_HANG = 60                            # sub-plate + floor ply drawn this far past the mount plate each side (section is cut off there)
+    ax.add_patch(Rectangle((cx - PW / 2 - SP_HANG, 0), PW + 2 * SP_HANG, ST, fc=C_STEEL, ec=C_OUT, lw=1.0, hatch="////", zorder=5))
     ax.add_patch(Rectangle((cx - PW / 2, ST), PW, PT, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))
     ax.add_patch(Rectangle((cx - PW / 2, HGT - PT), PW, PT, fc=C_STEEL, ec=C_OUT, lw=1.3, zorder=5))
-    for sgn in (-1, 1):                     # 2 of the 4 M12 (section through one bolt row)
+    ax.add_patch(Rectangle((cx - PW / 2 - SP_HANG, -CONTAINER_FLOOR_PLY_T), PW + 2 * SP_HANG, CONTAINER_FLOOR_PLY_T, fc=C_WOOD, ec=C_OUT, lw=0.8, zorder=4))   # container floor ply
+    for sgn in (-1, 1):                     # 2 of the 4 M12 (section through one bolt row): through plate + sub-plate into a weld nut
         bx = cx + sgn * PIVOT_PLATE_BOLT_DX
-        ax.add_patch(Rectangle((bx - PIVOT_PLATE_BOLT_D / 2, 0), PIVOT_PLATE_BOLT_D, ST + PT, fc="#3A3A42", ec=C_OUT, lw=0.8, zorder=6))
+        ax.add_patch(Rectangle((bx - PIVOT_CBORE_D / 2, -PIVOT_CBORE_DEPTH), PIVOT_CBORE_D, PIVOT_CBORE_DEPTH, fc=BG, ec=C_OUT, lw=0.6, zorder=5))
+        ax.add_patch(Rectangle((bx - PIVOT_WELD_NUT_AF / 2, -PIVOT_WELD_NUT_H), PIVOT_WELD_NUT_AF, PIVOT_WELD_NUT_H, fc="#3A3A42", ec=C_OUT, lw=0.6, zorder=6))
+        tip = ST + PT + M12_SPLIT_T - PIVOT_FLOOR_BOLT_L
+        ax.add_patch(Rectangle((bx - PIVOT_PLATE_BOLT_D / 2, tip), PIVOT_PLATE_BOLT_D, ST + PT - tip, fc="#3A3A42", ec=C_OUT, lw=0.8, zorder=6))
         ax.add_patch(Rectangle((bx - 10, ST + PT), 20, 8, fc="#3A3A42", ec=C_OUT, lw=0.8, zorder=6))
     _leader(ax, cx - PW / 2 + 10, ST + PT / 2, LX - 40, 260,
-           f"FLOOR MOUNT PLATE {PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12×40 Gr.8.8 (McMaster 91280A720) into\ntapped bosses on the floor-anchor sub-plate\n(plan: Sheet 18)", color=C_OUT, relpos=(1, 0.5))
+           f"FLOOR MOUNT PLATE {PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8 (McMaster 91280A722) through\nthe sub-plate into M12 weld nuts under it\n(plan + bolt section: Sheet 18)", color=C_OUT, relpos=(1, 0.5))
     _leader(ax, cx - PW / 2 - 40, ST / 2, LX, 60,
            f"LEFT FLOOR-ANCHOR SUB-PLATE ({fmt_mm(ST)})\nshared with the walkway legs —\nself-tapped to the cross-members", color=C_OUT, relpos=(1, 0.5))
     _leader(ax, cx - PW / 2 + 10, HGT - PT / 2, LX, HGT - 120, f"ROOF MOUNT PLATE\n{PW}×{fmt_num(PD)}mm × {fmt_stock(PT)}\n— 4× M12×40 Gr.8.8, bolted\nto the roof rail", color=C_OUT)
@@ -3435,10 +3442,42 @@ def sheet18():
     _leader(ax, svx + LT_STAY_EYE_L - 10, svz - et / 2, svx + LT_STAY_EYE_L + 20, svz - 34, f"{fmt_stock(et)} THK", color=C_OUT, fs=6.2, ha="left")
     _leader(ax, svx + 3, svz + et / 2 + 2, svx + 26, svz + 34, "ER309L both faces", color=C_OUT, fs=6.2, ha="left")
 
+    # ═══ DETAIL E — floor-plate bolt stack (section through one bolt, 1:1) ═══
+    ebx, ey0 = 765, -192                                      # bolt CL / sub-plate underside (= floor ply top)
+    ST18, sub_x0, sub_x1 = FLOOR_PLATE_T, 700, 845
+    ax.text(860, -98, "DETAIL E — FLOOR-PLATE BOLT (section)", ha="center", fontsize=9, fontweight="bold", color=C_OUT, **FONT)
+    ax.text(860, -111, "4 REQ · M12 weld nut under each sub-plate hole, in a floor-ply counterbore", ha="center", fontsize=6.3, color=C_DIM, **FONT)
+    ax.add_patch(Rectangle((sub_x0, ey0 - CONTAINER_FLOOR_PLY_T), sub_x1 - sub_x0, CONTAINER_FLOOR_PLY_T, fc=C_WOOD, ec=C_OUT, lw=0.9, zorder=3))
+    ax.add_patch(Rectangle((ebx - PIVOT_CBORE_D / 2, ey0 - PIVOT_CBORE_DEPTH), PIVOT_CBORE_D, PIVOT_CBORE_DEPTH, fc=BG, ec=C_OUT, lw=0.9, zorder=4))
+    ax.add_patch(Rectangle((sub_x0, ey0), sub_x1 - sub_x0, ST18, fc="none", ec=C_OUT, lw=1.1, hatch="///", zorder=4))
+    ax.add_patch(Rectangle((ebx - (PW / 2 - bdx), ey0 + ST18), sub_x1 - (ebx - (PW / 2 - bdx)), PT,
+                           fc="none", ec=C_OUT, lw=1.3, hatch="\\\\\\", zorder=4))
+    ax.add_patch(Rectangle((ebx - PIVOT_WELD_NUT_AF / 2, ey0 - PIVOT_WELD_NUT_H), PIVOT_WELD_NUT_AF, PIVOT_WELD_NUT_H, fc="#9AA0A8", ec=C_OUT, lw=1.0, zorder=5))
+    for s in (-1, 1):                                         # 3mm fillet nut → sub-plate underside
+        ax.add_patch(Polygon([(ebx + s * PIVOT_WELD_NUT_AF / 2, ey0), (ebx + s * (PIVOT_WELD_NUT_AF / 2 + 3), ey0),
+                              (ebx + s * PIVOT_WELD_NUT_AF / 2, ey0 - 3)], closed=True, fc=C_OUT, ec="none", zorder=6))
+    e_tip = ey0 + ST18 + PT + M12_SPLIT_T - PIVOT_FLOOR_BOLT_L
+    e_top = ey0 + ST18 + PT
+    ax.add_patch(Rectangle((ebx - PIVOT_PLATE_BOLT_D / 2, e_tip), PIVOT_PLATE_BOLT_D, e_top - e_tip, fc="#6E6E78", ec=C_OUT, lw=0.9, zorder=7))
+    ax.add_patch(Rectangle((ebx - M12_SPLIT_OD / 2, e_top), M12_SPLIT_OD, M12_SPLIT_T, fc="#B0B0B8", ec=C_OUT, lw=0.8, zorder=7))
+    ax.add_patch(Rectangle((ebx - M12_HEAD_AF / 2, e_top + M12_SPLIT_T), M12_HEAD_AF, M12_HEAD_H, fc="#3A3A42", ec=C_OUT, lw=0.9, zorder=7))
+    ax.plot([ebx, ebx], [e_tip - 6, e_top + M12_SPLIT_T + M12_HEAD_H + 6], color=C_CL, lw=0.6, ls=(0, (6, 2, 2, 2)), zorder=8)
+    _leader(ax, ebx + M12_HEAD_AF / 2, e_top + M12_SPLIT_T + M12_HEAD_H / 2, 870, -150,
+            f"M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8 (91280A722) + split lock", color=C_OUT, fs=6.0, ha="left")
+    _leader(ax, sub_x1, ey0 + ST18 + PT / 2, 870, -164, f"{fmt_stock(PT)} FLOOR MOUNT PLATE, {fmt_dia(PIVOT_PLATE_HOLE_D)} hole", color=C_OUT, fs=6.0, ha="left")
+    _leader(ax, sub_x1, ey0 + ST18 / 2, 870, -178, f"{fmt_mm(ST18)} SUB-PLATE, {fmt_dia(PIVOT_PLATE_HOLE_D)} clearance (not tapped)", color=C_OUT, fs=6.0, ha="left")
+    _leader(ax, ebx + PIVOT_WELD_NUT_AF / 2, ey0 - PIVOT_WELD_NUT_H / 2, 870, -196,
+            f"DIN 929 M12 HEX WELD NUT ({PIVOT_WELD_NUT_AF}mm A/F × {fmt_mm(PIVOT_WELD_NUT_H)}),\n3mm fillet on 3 flats, CL on the hole", color=C_OUT, fs=6.0, ha="left")
+    _leader(ax, ebx + PIVOT_CBORE_D / 2, ey0 - PIVOT_CBORE_DEPTH + 3, 870, -220,
+            f"{fmt_dia(PIVOT_CBORE_D)} × {fmt_mm(PIVOT_CBORE_DEPTH)} COUNTERBORE in the\n{fmt_mm(CONTAINER_FLOOR_PLY_T)} floor ply, before the plate is laid", color=C_OUT, fs=6.0, ha="left")
+    draw_dim_v(ax, ebx - PIVOT_CBORE_D / 2 - 24, ey0 - PIVOT_CBORE_DEPTH, ey0, fmt_mm(PIVOT_CBORE_DEPTH), fs=5.6, font=FONT, right=False)
+    draw_dim_v(ax, sub_x0 - 10, ey0 - CONTAINER_FLOOR_PLY_T, ey0, fmt_mm(CONTAINER_FLOOR_PLY_T), fs=5.6, font=FONT, right=False)
+    draw_dim_h(ax, ebx - PIVOT_CBORE_D / 2, ebx + PIVOT_CBORE_D / 2, ey0 - CONTAINER_FLOOR_PLY_T - 10, fmt_dia(PIVOT_CBORE_D), fs=5.6, font=FONT, above=False)
+
     draw_notes(ax, [
         "PLATE NOTES:",
         "1. Material A36 mild steel (Detail C: S355, metric 12mm plate; Detail D: 304 stainless); break all edges; prime + matte-black paint after welding.",
-        f"2. Detail A: post fillet-welded all round, centered on the plate; 4× M12 Gr.8.8 down into the tapped bosses on the left floor-anchor sub-plate (Walkway Report §5.2). The post axis is {fmt_mm(C_WID - PIVOT_YD)} off the far wall, so the plate is rectangular. The roof mount plate (Sheet 10) bolts to the roof rail.",
+        f"2. Detail A: post fillet-welded all round, centered on the plate; 4× M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8 down through the left floor-anchor sub-plate into M12 hex weld nuts welded under it, each in a {fmt_dia(PIVOT_CBORE_D)} × {fmt_mm(PIVOT_CBORE_DEPTH)} counterbore in the floor ply (Detail E): the full {fmt_mm(PIVOT_WELD_NUT_H)} nut is engaged and the tip runs {PIVOT_FLOOR_BOLT_PAST:.1f}mm past it, clear of the cross-member under the ply (Walkway Report §5.2). The post axis is {fmt_mm(C_WID - PIVOT_YD)} off the far wall, so the plate is rectangular. The roof mount plate (Sheet 10) bolts to the roof rail.",
         f"3. Detail B: McMaster 3028T31 weld-on D-ring (2in × 15/16in base, {fmt_in(LT_STAY_RING_ROD)} rod, WLL {LT_STAY_RING_WLL_KN:g} kN), base horizontal along the near bay beam at Yd{fmt_num(LT_STAY_RING_YD)} on its exterior face (HDPE skin cut out around the base), 3mm fillet all round (= the 0.120in wall); the ring folds flat down by gravity and the turnbuckle hook end (3022T875) pulls it out along the stay.",
         f"4. Detail C: plate pair clamps the near wall with 4× M16×{LT_STAY_BOLT_L} Gr.8.8, 225 N·m. Each bolt carries a CRUSH SLEEVE ({fmt_stock(LT_STAY_SLEEVE_OD)} OD × {fmt_stock((LT_STAY_SLEEVE_OD - LT_STAY_SLEEVE_ID) / 2)} wall DOM, L≈{fmt_mm(round(WALL_SLEEVE_L))}, cut to the measured corrugation hollow) so the preload cannot fold the single wall sheet. The stay eye (Detail D) welds to the inside plate at its center.",
         f"5. Detail D: {fmt_stock(LT_STAY_EYE_T)} 304 eye, profiled; {fmt_mm(LT_STAY_EYE_WELD)} fillet all round its root onto the inside plate center (ER309L, 304 to A36), standing HORIZONTAL so the 5/8in jaw pin is vertical and the stay's few-degree plan angle swings free. Two 1/4in spacer washers fill the 0.938in jaw. Checked to AISC 360-16 §D5/§J7 (304 annealed, Fy 205 / Fu 515 MPa): pin bearing 56 kN governs (tension rupture 172 kN, shear rupture 185 kN, root weld 163 kN) — SF 37 with the whole 1.5 kN transport load on one stay (an evenly tensioned pair shares it, 0.74 kN each), and its ASD allowable (28 kN) exceeds the 23 kN turnbuckle rating (hingepanel report §5.2).",

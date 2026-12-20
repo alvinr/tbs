@@ -44,7 +44,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Polygon
 
-from tbs_constants import WALL_SLEEVE_OD, IBC_BOTTLE_TOP_Z, IBC_BAR_ZS, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T
+from tbs_constants import WALL_SLEEVE_OD, IBC_CJ_SLEEVE_OD, IBC_CJ_SLEEVE_ID, IBC_CJ_SLEEVE_L, IBC_BOTTLE_TOP_Z, IBC_BAR_ZS, IBC_FRONT_BAR_D, IBC_FRONT_BAR_T
 from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, PANEL_FRAME_TOP_Z, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_shape, fmt_tube, wood_screw_shank
@@ -825,7 +825,7 @@ def sheet2():
     _rhs_rect(ax, FX_FRONT - ARM_EP_T, ARM_EP_Z0, ARM_EP_T, ARM_EP_Z1 - ARM_EP_Z0, fc=C_STEEL, alpha=0.85, zo=8)      # end-plate (front, welded to arm)
     _rhs_rect(ax, FX_FRONT + FRAME_RHS, ARM_BP_Z0, ARM_EP_T, ARM_EP_Z1 - ARM_BP_Z0, fc=C_STEEL, alpha=0.85, zo=8)     # rear backing plate
     for bz in RWK_J6_BOLT_ZS:                                                        # 2× M12 — HORIZONTAL, both ABOVE the arm
-        _rhs_rect(ax, FX_FRONT + FRAME_T, bz - WALL_SLEEVE_OD / 2, FRAME_RHS - 2 * FRAME_T, WALL_SLEEVE_OD,
+        _rhs_rect(ax, FX_FRONT + FRAME_T, bz - IBC_CJ_SLEEVE_OD / 2, IBC_CJ_SLEEVE_L, IBC_CJ_SLEEVE_OD,
                   fc="#D0D0D8", lw=0.6, alpha=1.0, zo=8.5)                           # crush sleeve inside the post
         fastener(ax, FX_FRONT - ARM_EP_T - M12_WASHER_T, bz, IBC_CJ_BOLT_L, CJ_GRIP, w_head=(ZN_WASHER,),
                  w_nut=(ZN_WASHER,), nut=CJ_NUT)
@@ -1418,7 +1418,7 @@ def sheet5():
     ax.add_patch(Rectangle((XUP + UPW, p_bz), ep_x, p_ht, fc=C_STEEL, ec=C_OUT, alpha=0.75, lw=1.4, zorder=9))   # rear backing plate
     bz_lo = az + ah/2 + 22
     for bz in (bz_lo, bz_lo + (max(RWK_J6_BOLT_ZS) - min(RWK_J6_BOLT_ZS)) * KJ):           # BOTH bolts ABOVE the arm (bearing-type) — clears the arm AND the corridor rail below
-        ax.add_patch(Rectangle((XUP + FRAME_T * KJ, bz - WALL_SLEEVE_OD / 2 * KJ), UPW - 2 * FRAME_T * KJ, WALL_SLEEVE_OD * KJ,
+        ax.add_patch(Rectangle((XUP + FRAME_T * KJ, bz - IBC_CJ_SLEEVE_OD / 2 * KJ), IBC_CJ_SLEEVE_L * KJ, IBC_CJ_SLEEVE_OD * KJ,
                                fc="#D0D0D8", ec=C_OUT, lw=0.6, zorder=8.5))                 # crush sleeve inside the post
         fastener(ax, XUP - ep_x - M12_WASHER_T * KJ, bz, IBC_CJ_BOLT_L, CJ_GRIP, k=KJ, w_head=(ZN_WASHER,),
                  w_nut=(ZN_WASHER,), nut=CJ_NUT, zo=10)
@@ -1451,7 +1451,7 @@ def sheet5():
     ax.add_patch(Rectangle((XUP, py - dw/2 - 4), UPW, dw + 8, fc=C_FRAME, ec=C_OUT, alpha=0.5, lw=1.2, zorder=6))           # upright (POST), top-down
     ax.text(XUP + UPW / 2, py + dw / 4, "POST", fontsize=5.0, ha="center", va="center", color=C_DIM, **FONT, zorder=8)
     ax.add_patch(Rectangle((XUP + UPW, py - dw/2 - 6), ep_x, dw + 12, fc=C_STEEL, ec=C_OUT, alpha=0.75, lw=1.4, zorder=7))  # rear backing plate edge
-    ax.add_patch(Rectangle((XUP + FRAME_T * KJ, py - WALL_SLEEVE_OD / 2 * KJ), UPW - 2 * FRAME_T * KJ, WALL_SLEEVE_OD * KJ,
+    ax.add_patch(Rectangle((XUP + FRAME_T * KJ, py - IBC_CJ_SLEEVE_OD / 2 * KJ), IBC_CJ_SLEEVE_L * KJ, IBC_CJ_SLEEVE_OD * KJ,
                            fc="#D0D0D8", ec=C_OUT, lw=0.6, zorder=8.5))                                                 # crush sleeve
     fastener(ax, XUP - ep_x - M12_WASHER_T * KJ, py, IBC_CJ_BOLT_L, CJ_GRIP, k=KJ, w_head=(ZN_WASHER,), w_nut=(ZN_WASHER,),
              nut=CJ_NUT, zo=10)                                                                                          # M12×100: washer + end-plate + post (sleeve) + backing plate + washer + nyloc
@@ -1548,7 +1548,7 @@ def sheet5():
         f"2. Crosses BOTH long beams → TWO half-lap notches (X-located on VIEW A): outer {fmt_mm(RWK_X_UP - RWK_X_R)} from the post, inner at the tip, {fmt_mm(GAP)} clear.",
         f"3. Notch REBALANCED to the moment (solid bar): TIP (M≈{m_tip:.0f} N·m) arm keeps {fmt_mm(ARM_KEEP['inner'])} / beam {fmt_mm(BEAM_KEEP['inner'])};  POST (M≈{m_post:.0f} N·m) arm keeps {fmt_mm(ARM_KEEP['outer'])} (SF≈{sf_post:.1f}) — the beam's {fmt_mm(BEAM_KEEP['outer'])} notch is a BEARING SEAT, so the beam spans simply-supported on its full section.",
         f"4. HOLD-DOWN: 1× M{RWK_HL_SCREW_D}×{RWK_HL_SCREW_L} flat-head per lap (×4), DOWN from the top through the beam's top wall (countersunk flush) into an M{RWK_HL_SCREW_D} tap in the solid arm — installs in place. Datum = arm TOP Z{fmt_num(RWK_ARM_TOP)} (grate seat); the {fmt_in(RWK_AH)} bar hangs below it.",
-        f"5. CJ (bearing-type): an end-plate WELDED to the arm end (W8, {IBC_WELD_LEG['W8']}mm all round) → 2× M12×{IBC_CJ_BOLT_L} Gr.8.8 (central column, BOTH above the arm; {fmt_dia(M12_CLR_D)} holes), flat washer each end, a {fmt_mm(ibc_frame_cutlist.geometry()['cj_sleeve_L'])} crush sleeve inside the post, zinc nyloc → REAR backing plate on the bottom-ring X-rail — drawn on the END-PLATE detail.",
+        f"5. CJ (bearing-type): an end-plate WELDED to the arm end (W8, {IBC_WELD_LEG['W8']}mm all round) → 2× M12×{IBC_CJ_BOLT_L} Gr.8.8 (central column, BOTH above the arm; {fmt_dia(M12_CLR_D)} holes), flat washer each end, a {fmt_in(IBC_CJ_SLEEVE_OD)} OD × {fmt_dia(IBC_CJ_SLEEVE_ID)} bore DOM crush sleeve × {fmt_mm(IBC_CJ_SLEEVE_L)} inside the post (the WH sleeve stock), zinc nyloc → REAR backing plate on the bottom-ring X-rail — drawn on the END-PLATE detail.",
     ], 30, -30, spacing=30, fs=6.2, font=FONT, width=1310, wrap=160)
 
     title_block(ax, f"SHEET 5 OF {TOTAL_SHEETS}",

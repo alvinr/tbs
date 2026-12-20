@@ -1001,3 +1001,17 @@ hp_pull_handle_yd_mm:
   unit: mm
   owner: hinged-panel-report.md
   display: comma
+
+floor_relief_d_mm:
+  constant: FLOOR_RELIEF_D
+  unit: mm
+  owner: ibc-stacking-report.md
+  aliases:
+    - 'Ø(\d+) × \d+mm relief hole'
+
+floor_relief_depth_mm:
+  constant: FLOOR_RELIEF_DEPTH
+  unit: mm
+  owner: ibc-stacking-report.md
+  aliases:
+    - 'Ø\d+ × (\d+)mm relief hole'

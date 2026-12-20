@@ -186,7 +186,7 @@ are the standard values for the grade.
 | ID | Joint | Fastener | Grade | Qty | Torque | Washers | Locking |
 |----|-------|----------|-------|-----|--------|---------|---------|
 | FA1 | Floor-anchor sub-plate → cross-members (self-tap) — a shared steel plate (§3.6) spanning the members the 4 feet cross; self-drillers fix it down through the plate + ply into each member flange, driven from above | #14×3½″ self-driller (90822A536) | 410 SS | container-dependent (~12; 2–3 per member spanned) | driven to seat — no torque (self-drilling) | bonded washer | thread-forming, self-locking |
-| FA2 | Foot-plate → sub-plate (tapped boss) — each 150×100×12 welded foot bolts down through its corridor-side tab into tapped bosses on the sub-plate (drive from above, no underside access); the bolt tip runs on past the plate into a Ø14 × 15mm relief hole drilled in the floor ply under each tapped hole, so it never bottoms on the ply | M12×30 into tapped boss | Gr.8.8 zinc | 2 per foot × 4 = 8 | snug + locker (near-zero uplift demand) | split-lock under head | thread-locker (tapped boss) |
+| FA2 | Foot-plate → sub-plate (tapped boss) — each 150×100×12 welded foot bolts down through its corridor-side tab into tapped bosses on the sub-plate (drive from above, no underside access); the bolt tip runs on past the plate into a Ø<!-- BEGIN fact:floor_relief_d_mm -->14<!-- END fact:floor_relief_d_mm --> × <!-- BEGIN fact:floor_relief_depth_mm -->15<!-- END fact:floor_relief_depth_mm -->mm relief hole drilled in the floor ply under each tapped hole, so it never bottoms on the ply | M12×30 into tapped boss | Gr.8.8 zinc | 2 per foot × 4 = 8 | snug + locker (near-zero uplift demand) | split-lock under head | thread-locker (tapped boss) |
 | BC-C | Front-bar corridor end → upright **L-cleat** — the bar sits on the L's leg; the cleat's front plate laps the bar's front face and runs on across the upright (welded there, W3). The L carries the load; the screws keep the bar in the L | #12-14 × ¾in hex-washer-head self-drilling screw, #3 point (ibcf-bc-screws), through a Ø5.95 clearance hole in the front plate into the bar's 0.120in front wall | 410 SS or corrosion-resistant coated | 2 per cleat × 8 = 16 | driven to seat — no torque (self-drilling) | — (washer head) | thread-forming |
 | WH | Wall hanger → side wall → exterior backing plate | M12×70 through-bolt (91280A732) | Gr.8.8 zinc | 16 | **~90 N·m** (85–95 band) | flat (head, outside) + flat + split-lock (nut, inside) | plain nut + split-lock washer; exterior hole + head bedded in polyurethane sealant |
 | RP1 | Rear panel → L-bracket upstand (off the back upright) — driven from the sealed-end side through the upstand into the rear panel | #10 × 3/4in exterior wood screw through a Ø5.5 hole in the upstand | coated exterior | 1 per bracket × 6 = 6 | driven to seat (light static load) | — | — |
@@ -232,7 +232,7 @@ The sub-plate exists because the container floor cross-members are **not dimensi
 
 Both the sub-plate and the feet stay inside the corridor. Each foot runs from its upright's tote-side face inboard: the upright sits on the outer part of the plate and a corridor-side tab carries the two bolts, 25mm in from its edge. The sub-plate spans only between the uprights' outer faces (Yd 1,046–1,316). Nothing sits under a bottom-tote pallet, so the totes stand on their friction pads on the floor (§4.4).
 
-Each FA2 M12×30 runs through the foot and the sub-plate's thread and on past the plate's underside, so a **Ø14 × 15mm relief hole** is drilled into the 28mm container floor ply under every tapped hole before the plate is laid. The bolt tip ends in the relief rather than bottoming on the ply, so the bolt pulls the foot down instead of jacking the plate up. The walkway floor legs (WF4b) use the same relief ([Walkway §5.2](walkway-report.md#52-floor-anchoring-sub-plate-strongback)); the anchor stack is drawn on the floor-anchor map below and in section on Plate 8.
+Each FA2 M12×30 runs through the foot and the sub-plate's thread and on past the plate's underside, so a **Ø<!-- BEGIN fact:floor_relief_d_mm -->14<!-- END fact:floor_relief_d_mm --> × <!-- BEGIN fact:floor_relief_depth_mm -->15<!-- END fact:floor_relief_depth_mm -->mm relief hole** is drilled into the 28mm container floor ply under every tapped hole before the plate is laid. The bolt tip ends in the relief rather than bottoming on the ply, so the bolt pulls the foot down instead of jacking the plate up. The walkway floor legs (WF4b) use the same relief ([Walkway §5.2](walkway-report.md#52-floor-anchoring-sub-plate-strongback)); the anchor stack is drawn on the floor-anchor map below and in section on Plate 8.
 
 > **Plate dimensions are container-dependent.** The sub-plate outline (§3.9 cut list, Plate 8), the number of members spanned, and the TEK count are **finalized against the actual acquired container** — survey the cross-member stations (and any forklift pockets) on receipt, then cut the plate and drill its TEK clearance holes to the surveyed members. The feet and their bolt pattern (2 per foot, 100mm pitch) do **not** change — only the plate adapts to the box.
 
@@ -297,14 +297,14 @@ the SP2 screws are thread-cutting screws into a drilled post wall, those bracket
 frame without touching a welder.
 
 **Phase 3 — Install + anchor in the container.** Survey the floor cross-member stations (§3.6), lay the floor-anchor
-sub-plate, mark and drill the Ø14 × 15mm relief holes into the floor ply under its tapped holes, drill its TEK
+sub-plate, mark and drill the Ø<!-- BEGIN fact:floor_relief_d_mm -->14<!-- END fact:floor_relief_d_mm --> × <!-- BEGIN fact:floor_relief_depth_mm -->15<!-- END fact:floor_relief_depth_mm -->mm relief holes into the floor ply under its tapped holes, drill its TEK
 clearance holes to the located members, and self-tap it down (FA1). Set the box on the
 plate, shim to datum A, and bolt the four feet into the plate's tapped bosses (FA2). Through-bolt each wall hanger
 to the side wall via its exterior backing plate (WH) — the backing plate spreads the load into the thin
 corrugated wall.
 
 **Phase 4 — Load the totes + secure.** Lay three friction pads under each pallet runner's line on the floor, set
-the bottom totes, lay three pads per runner on each bottom tote's cage top and set the top totes (§4.4). Drop the
+the bottom totes, lay three pads per runner on each bottom tote's cage top and set the top totes (§4.4) — before each top tote goes in, hook and mouse its two straps' wall ends on the end-wall D-rings and lay the straps along the ceiling. Drop the
 front retaining bars into their L-cleats and drive 2 self-drilling screws through each cleat's front plate into the
 bar — the corridor end at its upright cleat (BC-C), the wall end at its hanger cleat (BC-W). Then lash down per §4. Transport
 removes nothing from the frame; only the tote straps are released at the destination.
@@ -333,11 +333,12 @@ Cut sizes are member-to-member butt lengths — add saw kerf per shop practice.
 | Side-panel L-bracket (SP) | 1×1×3/16 angle (25.4×25.4×4.8) | A36 | 50 mm long | 16 | 2 per post per side board; screwed to the post with 2× 1/4in flat-head thread-cutting screws (SP2, 92485A705), board bolts to the landing leg (SP1) (Plate 6) |
 | Ribbon cross-beam | 25×3 flat bar | A36 | 143 mm | 4 | butts between the right-walkway long beams' inner faces under the pipe ribbon (the lines rest on it), welded W6 both ends (Plate 9) |
 | Weld-on lashing ring | forged ring + base | — | purchased | 8 | not a cut member — on the lower front bar of each tier, W4 |
+| End-wall D-ring (3028T31) | forged ring + clip | — | purchased | 4 | not a cut member — welded to the sealed END WALL beside each stack's back corner, clip vertical, Z1976; the tote strap's wall end (ibc-stacking Sheet 2) |
 | WH wall-bolt crush sleeve | 1in OD DOM tube | steel | 28.4 mm | 16 | Ø25.4/Ø15.9 (1in × 0.188in wall); one per WH through-bolt, across the corrugation hollow (plate → sleeve → wall sheet); cut each to the MEASURED hollow depth (ibc-wall-sleeve) |
 | Walkway cantilever arm | 2×1in bar (50.8×25.4) | A36 | 336 mm | 2 | solid bar; tip at the inner long beam → the CJ end-plate; 2 half-lap notches (frame Sheet 5); counted in the walkway weight |
 | CJ end-plate | 8 mm plate | A36 | 65×190×8 mm | 2 | welded to the arm end (W8); 2× Ø13.5 on the CL (frame Sheet 5) |
 | CJ rear backing plate | 8 mm plate | A36 | 65×156.2×8 mm | 2 | behind the front upright, rests on the bottom-ring X-rail; 2× Ø13.5 (frame Sheet 5) |
-| CJ crush sleeve | steel tube offcut | steel | 44.8 mm | 4 | bore clears M12; inside the front upright on each CJ bolt, cut to the upright's inside bore (walkway-arm-sleeves) |
+| CJ crush sleeve | 1in OD DOM tube | steel | 44.8 mm | 4 | Ø25.4/Ø15.9 (1in × 0.188in wall, the WH sleeve stock); inside the front upright on each CJ bolt, cut to the upright's inside bore (walkway-arm-sleeves) |
 
 **Stock (buy sticks; add saw kerf + ~10% drop):**
 
@@ -360,10 +361,10 @@ Frame Sheet 7 carries this cut list for the shop, with the fabrication notes and
 
 | Parameter | Value |
 |-----------|-------|
-| Quantity | 8 total (4 per tier) |
-| Type | 1½" (38mm) ID weld-on tie-down ring, ½" thick, zinc-plated steel |
+| Quantity | 12: 8 on the front bars (4 per tier) + 4 on the end wall |
+| Type | Weld-on D-ring, 3/8in rod, 3-5/16 × 2-11/16in on a 2 × 15/16in clip, zinc-plated steel |
 | Working load limit | 6,600 lb (2,994 kg) ring — assembly strap-limited to 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg) |
-| Mounting | Fillet-welded directly to the front retaining bars (integrated weld base — no separate plate) |
+| Mounting | Fillet-welded all round — the front retaining bars (integrated clip), and the sealed end wall beside each stack's back corner, clip vertical at Z1976 |
 | Supplier | McMaster-Carr #3028T31 |
 
 ### 4.2 Ratchet Straps
@@ -372,8 +373,9 @@ Frame Sheet 7 carries this cut list for the shop, with the fabrication notes and
 |-----------|-------|
 | Type | 2" (50mm) ratchet strap (Keeper 82827) |
 | Working load limit | 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg) |
-| Routing | ring to ring, over IBC top, 1 strap per tier per side |
-| Total straps | 4 (2 per tier) |
+| Routing | Top-tier front lash ring → up the tote face → over the top tote to a side edge → down that side to an end-wall D-ring beside the back corner (Sheet 2). The outer strap runs in the 46mm wall gap; the corridor strap leaves the top past the deep-box frame and passes inside the Fan A flange. Pulls 28–36° above the ring's axis |
+| Total straps | 4 (2 per stack, one each side) |
+| Install | Hook and mouse the wall end on its D-ring before the top tote goes in; tension and release only at the front ratchet |
 | Pre-transport | Ratcheted tight for transport ([Operating Manual §5.5](operating-manual.md)) |
 
 ### 4.3 Wall Trapping
@@ -465,9 +467,9 @@ the stacking structure and the totes it restrains.
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,443<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$2,018<!-- END costing:ibc-frame-high --> |
+| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,460<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$2,032<!-- END costing:ibc-frame-high --> |
 | IBC totes (4×) | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> |
-| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,043<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,618<!-- END costing:ibc-total-high -->** |
+| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,060<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,632<!-- END costing:ibc-total-high -->** |
 
 ---
 

@@ -477,8 +477,11 @@ doors by +<!-- BEGIN fact:swung_door_clearance_mm -->29<!-- END fact:swung_door_
 The whole movable assembly swings on a **fixed Ø89 post** (3.500in OD × 0.250in wall welded steel tube —
 shared with the film plane's far-left rail ends), running floor→roof and **bolted at both ends**
 to 170 × 140mm mount plates cut from ¾in (19.05mm) A36 plate. The post axis is only 75mm off the far wall, so the plates are
-rectangular to stay clear of it. The floor plate bolts down with 4× M12×40 Gr.8.8 into tapped bosses on the
-**left floor-anchor sub-plate** — the same self-tapped strongback the five walkway legs use, run on
+rectangular to stay clear of it. The floor plate bolts down with 4× M12×45 Gr.8.8 through the
+**left floor-anchor sub-plate** into M12 hex weld nuts (DIN 929) welded under its holes; each nut sits in a
+Ø24 × 18mm counterbore drilled in the floor ply before the plate is laid, so the bolt engages the full 10mm nut
+and its tip stops in the counterbore, clear of the cross-member under the ply (Sheet 18 Detail E). The sub-plate is
+ the same self-tapped strongback the five walkway legs use, run on
 to the far wall (§5.2 of the [Walkway Report](walkway-report.md#52-floor-anchoring-sub-plate-strongback)),
 because the container's cross-member stations aren't standardized. The roof plate is bolted to the
 roof rail. The post is a **structural positioning member** carrying the ~3.6 kN·m swing cantilever
@@ -494,7 +497,7 @@ with no bolts through the closed stile (Sheet 14). The hub is a 4-1/2in DOM tube
 bored Ø95 at each end for the bushings; it rests through the thrust bearing on a Ø150 × 25mm steel
 thrust collar fixed on the post (Sheet 10). The pivot post,
 its bearings, and the frame→hub bracket still require a **structural sign-off** before fab.
-The hinge-bracket weldment is Sheet 14 and the floor mount plate Sheet 18 ([Appendix A](#appendix-a-fabrication-drawings)).
+The hinge-bracket weldment is Sheet 14 and the floor mount plate Sheet 18 (Detail E: the floor-bolt section, weld nut + ply counterbore) ([Appendix A](#appendix-a-fabrication-drawings)).
 
 **Sheet 10 — Pivot-Post Assembly (section on the swing axis)**
 ![TBS-001 Hinged Panel — Sheet 10: Pivot-Post Assembly](assets/hingepanel-sheet10.png)
@@ -550,9 +553,9 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 |----------|------------|--------------|
 | Panel structure (incl. B2 bay + pull handle) | <!-- BEGIN costing:hp-panel-low -->$3,109<!-- END costing:hp-panel-low --> | <!-- BEGIN costing:hp-panel-high -->$3,174<!-- END costing:hp-panel-high --> |
 | Housing + drum (plastic skin) | <!-- BEGIN costing:hp-housing-low -->$4,839<!-- END costing:hp-housing-low --> | <!-- BEGIN costing:hp-housing-high -->$5,531<!-- END costing:hp-housing-high --> |
-| Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,591<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$3,141<!-- END costing:hp-swing-high --> |
+| Swing pivot hardware | <!-- BEGIN costing:hp-swing-low -->$2,619<!-- END costing:hp-swing-low --> | <!-- BEGIN costing:hp-swing-high -->$3,189<!-- END costing:hp-swing-high --> |
 | Fixed door frame | <!-- BEGIN costing:hp-doorframe-low -->$1,241<!-- END costing:hp-doorframe-low --> | <!-- BEGIN costing:hp-doorframe-high -->$1,531<!-- END costing:hp-doorframe-high --> |
-| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,780<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,377<!-- END costing:hp-total-high -->** |
+| **Total** | **<!-- BEGIN costing:hp-total-low -->$11,808<!-- END costing:hp-total-low -->** | **<!-- BEGIN costing:hp-total-high -->$13,425<!-- END costing:hp-total-high -->** |
 
 ### Light-Lock Raw Material Suppliers (US / SoCal)
 

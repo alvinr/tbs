@@ -89,8 +89,9 @@ Each bracket is a welded assembly — an 8mm steel plate (vertical mounting leg 
 
 **Attachment:** 3× M12×70 through-bolts per bracket, in a triangular pattern. The container
 side wall is a single 1.6mm corrugated Corten sheet. The bracket leg (8mm) bolts against the
-inner face of a corrugation, and a 6mm exterior reinforcing plate (100×200mm), welded across
-the corrugation on the outside, gives the bolt heads a bearing face. Each bolt therefore passes
+inner face of a corrugation, and a 6mm exterior reinforcing plate (350×200mm) gives the bolt heads a bearing face: centered on the bolt
+valley, it spans both neighboring outer crest flats (278mm pitch + 72mm crest) and is stitch-welded to each
+(WW4, 2 × 50mm, top + bottom edge); where two neighboring brackets land one pitch apart, their plates are cut as one. Each bolt therefore passes
 through the leg, the wall sheet and the ~30mm corrugation depth to the plate: a 44mm grip (46mm
 on the widened bracket), which the M12×70 covers with a flat washer each end, a split-lock and
 the nut, with 6–8mm protruding (§9). A steel **crush sleeve** (1in OD × 0.188in wall DOM tube,
@@ -140,7 +141,7 @@ engagement, and the additional bolt for higher moment capacity.
 
 **Attachment:** same through-wall stack-up as §3.1, but **4× M12** in a rectangular
 pattern — two lower bolts straddling the 10mm gusset at ±32mm X, two upper 35mm above
-the deck — through a 120×200×6mm reinforcing plate. The drilled plate is on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
+the deck — through the same 350×200×6mm reinforcing plate. The drilled plate is on Sheet 11 ([Appendix A](#appendix-a-fabrication-drawings)).
 
 **Width transition:** The fixed near deck is three grate panels — standard, widened, standard — that
 butt at the two transition brackets (the door-end band ahead of them is a separate lift-out, §5.4) (the end widened brackets), where the grating changes from
@@ -443,7 +444,7 @@ so they cannot drift from the geometry.
 | Wall bracket STD arm | 414 N·m | 838 N·m | 2.03 | 2×1×0.120 tube, 310 mm; tip defl 1.6 mm (L/199) |
 | Wall bracket WIDE arm | 681 N·m | 1222 N·m | 1.80 | 3×1×0.120 tube, 510 mm; deflection-governed, tip L/107 |
 | Wall bolt tension (M12 8.8) | 3110 N | 60696 N | 20 | root-moment couple, 133 mm lever |
-| Reinforcing plate → outer crests (WW4) | 3110 N | 203616 N | 65 | 5 mm stitch welds, 200 mm (2 × 50 mm on each bridged crest) |
+| Reinforcing plate → outer crests (WW4) | 3110 N | 203616 N | 65 | 5 mm stitch welds, 200 mm (2 × 50 mm on each of the 2 bridged crests) |
 | Crush sleeve under preload | 122 MPa | 250 MPa | 2.05 | Ø25.4/Ø15.9 tube, 37.5 kN at 90 N·m; bears on the 1.6 mm sheet at SF 2.83 (Corten 345 MPa) |
 | Wall-bolt length (M12×70) | needs 68 mm | 70 mm | — | grip 44 mm std / 46 mm widened = 6 plate + 30 corrugation (one 1.6 mm sheet) + 8/10 leg; protrudes 5.7–7.7 mm past the nut |
 | Floor-leg STD arm | 406 N·m | 838 N·m | 2.06 | 2×1×0.120, 305 mm cant. |
@@ -512,7 +513,7 @@ practical fillets for the plate thickness.
 | WW1 | Std bracket 2×1 arm → 8mm leg (GOVERNING) | 5mm all-round | root M 414 N·m → 321 N/mm vs 1018 N/mm, SF 3.2 |
 | WW2 | Widened 3×1 arm → 10mm leg (GOVERNING) | 5mm all-round | root M 681 N·m → SF 2.9 |
 | WW3 | Gusset → leg + gusset → arm | 5mm | braces the arm root; AWS D1.1 min for 8/10mm plate |
-| WW4 | Reinforcing plate → outer corrugation crests | 5mm stitched, 2 × 50mm per crest | carries the wall-bolt tension into the wall (§9) |
+| WW4 | Reinforcing plate → outer corrugation crests | 5mm stitched, 2 × 50mm on each of 2 crests | carries the wall-bolt tension into the wall (§9) |
 | WW5 | Rectangle long ↔ end-beam corners (right walkway) | 5mm | closed-frame corners; AWS D1.1 min (tube ≤6mm) |
 | WW6 | Floor-leg 4×1 arm → 2×2 post (GOVERNING) | 5mm all-round | root M 807 N·m → 313 N/mm vs 1018 N/mm, SF 3.3 |
 | WW7 | Floor-leg post → foot plate (GOVERNING) | 5mm all-round | base M 807 N·m → SF 3.3; also carries the 1334 N vertical in shear |
@@ -612,9 +613,9 @@ Flat-plate parts with their hole sizes and positions (the bolt patterns are refe
 | Plate | Blank (mm) | Thk (mm) | Holes | Positions / PCD | Qty |
 |-------|-----------|----------|-------|-----------------|-----|
 | Foot plate | 165×60 | 8 | 4× Ø13.5 (M12) | X +20/+60 from left edge × Yd ±18 | 5 |
-| Reinforcing plate — std | 100×200 | 6 | 3× Ø13.5 (M12) | ±27 X @ Z42; 0 @ Z175 (triangular) | 11 |
-| Reinforcing plate — widened | 120×200 | 6 | 4× Ø13.5 (M12) | ±32 X @ Z35 & Z175 (rectangular) | 5 |
-| Bracket vertical leg — std / widened | 100×200 / 120×200 | 8 / 10 | matches reinf plate | same bolt pattern; arm + gusset welded on | 11 / 5 |
+| Reinforcing plate — std | 350×200 | 6 | 3× Ø13.5 (M12) | ±27 X @ Z42; 0 @ Z175 (triangular) | 11 |
+| Reinforcing plate — widened | 350×200 | 6 | 4× Ø13.5 (M12) | ±32 X @ Z35 & Z175 (rectangular) | 5 |
+| Bracket vertical leg — std / widened | 100×200 / 120×200 | 8 / 10 | same holes as the reinf plate | same bolt pattern; arm + gusset welded on | 11 / 5 |
 | Combined corner plate (interior + exterior pair) | 201×~271 | 10 | 4× Ø13.5 corner | shared with the BR film rail (fp_combined_corner_plate); the exterior plate sandwiches the wall | 4 |
 | Wall cleat (back + ext + shelf) | 90×(bolt span) | 8 | 2× Ø13.5 horizontal | below-shelf + above-beam, clear of the beam edge | 2 |
 | Transition bearing plate | 40×500 | 5 | — | welded to the arm top at each 300↔500 width step | 2 |

@@ -134,7 +134,7 @@ def wall_bolt_check():
     # With the exterior plate bridging the corrugation, the bolt tension does not punch the sheet:
     # the plate carries it into the outer crests through its WW4 stitch welds. The crush sleeve
     # carries the bolt preload across the hollow, bearing on the 1.6 mm sheet.
-    ww4_len = 4 * 50.0                                  # 2 stitches × 50 mm on each of the 2 bridged crests
+    ww4_len = k.WALKWAY_WW4_CRESTS * k.WALKWAY_WW4_STITCHES * k.WALKWAY_WW4_STITCH_L
     cap_ww4 = _fillet_cap_permm(5) * ww4_len
     sf_ww4 = cap_ww4 / t_up
     preload = TORQUE_WALL * 1e3 / (0.2 * 12.0)          # T = K·F·d, K≈0.2 (dry zinc)
@@ -145,7 +145,8 @@ def wall_bolt_check():
     _row("Wall bolt tension (M12 8.8)", f"{t_up:.0f} N", f"{t_cap:.0f} N", f"{sf_bolt:.0f}",
          f"root-moment couple, {lever:.0f} mm lever")
     _row("Reinforcing plate → outer crests (WW4)", f"{t_up:.0f} N", f"{cap_ww4:.0f} N", f"{sf_ww4:.0f}",
-         f"5 mm stitch welds, {ww4_len:.0f} mm (2 × 50 mm on each bridged crest)")
+         f"5 mm stitch welds, {ww4_len:.0f} mm ({k.WALKWAY_WW4_STITCHES} × {k.WALKWAY_WW4_STITCH_L} mm on each of the "
+         f"{k.WALKWAY_WW4_CRESTS} bridged crests)")
     _row("Crush sleeve under preload", f"{s_sleeve:.0f} MPa", f"{FY:.0f} MPa", f"{sf_sleeve:.2f}",
          f"Ø{k.WALL_SLEEVE_OD}/Ø{k.WALL_SLEEVE_ID} tube, {preload / 1e3:.1f} kN at {TORQUE_WALL:.0f} N·m; "
          f"bears on the 1.6 mm sheet at SF {sf_sheet:.2f} (Corten {FY_CORTEN:.0f} MPa)")
@@ -367,7 +368,7 @@ def weld_rows():
         ("WW2", "Widened 3×1 arm → 10mm leg (GOVERNING)", "5mm all-round",
          f"root M {P_CONC*k.WALKWAY_ARM_REACH_WIDE/1e3:.0f} N·m → SF {sf2:.1f}"),
         ("WW3", "Gusset → leg + gusset → arm", "5mm", "braces the arm root; AWS D1.1 min for 8/10mm plate"),
-        ("WW4", "Reinforcing plate → outer corrugation crests", "5mm stitched, 2 × 50mm per crest", "carries the wall-bolt tension into the wall (§9)"),
+        ("WW4", "Reinforcing plate → outer corrugation crests", f"5mm stitched, {k.WALKWAY_WW4_STITCHES} × {k.WALKWAY_WW4_STITCH_L}mm on each of {k.WALKWAY_WW4_CRESTS} crests", "carries the wall-bolt tension into the wall (§9)"),
         ("WW5", "Rectangle long ↔ end-beam corners (right walkway)", "5mm", "closed-frame corners; AWS D1.1 min (tube ≤6mm)"),
         ("WW6", "Floor-leg 4×1 arm → 2×2 post (GOVERNING)", "5mm all-round",
          f"root M {m_fl:.0f} N·m → {d6:.0f} N/mm vs {c6:.0f} N/mm, SF {sf6:.1f}"),
@@ -498,7 +499,7 @@ def plate_schedule_md():
          f"±{dx} X @ Z{zlo}; 0 @ Z{zhi} (triangular)", "11"),
         ("Reinforcing plate — widened", f"{k.WALKWAY_REINF_W_WIDE}×{k.WALKWAY_REINF_H_WIDE}", f"{k.WALKWAY_REINF_T:.0f}", f"4× {fmt_dia(k.M12_CLR_D)} (M12)",
          f"±{dxw} X @ Z{zlow} & Z{zhi} (rectangular)", "5"),
-        ("Bracket vertical leg — std / widened", f"{k.WALKWAY_REINF_W}×{k.WALKWAY_REINF_H} / {k.WALKWAY_REINF_W_WIDE}×{k.WALKWAY_REINF_H_WIDE}", "8 / 10", "matches reinf plate",
+        ("Bracket vertical leg — std / widened", f"{k.WALKWAY_BRACKET_PLATE_W}×{k.WALKWAY_BRACKET_H} / {k.WALKWAY_BRACKET_PLATE_W_WIDE}×{k.WALKWAY_WIDE_BRACKET_H}", "8 / 10", "same holes as the reinf plate",
          "same bolt pattern; arm + gusset welded on", "11 / 5"),
         ("Combined corner plate (interior + exterior pair)", f"{k.FP_CORNER_SEAT_PLATE_W + k.RWK_BEARER_W:.0f}×~271", f"{k.FP_CORNER_SEAT_PLATE_T + 2:.0f}", f"4× {fmt_dia(k.M12_CLR_D)} corner",
          "shared with the BR film rail (fp_combined_corner_plate); the exterior plate sandwiches the wall", "4"),

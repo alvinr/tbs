@@ -43,12 +43,9 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 
 - [x] Resolved 2026-12-19 (2a74a736f): ceiling clash → ¼in SBR friction pads 8634K14 (55.3mm headroom); CJ bolt M12×90 91280A737; grating 10mm off the walls (near/far shifted full depth, left/right 2342, arms 310/510, notch Yd1902–2052); inch machine-screw joints → M6; spray cheek angle + crush tube sourced.
 
-- [ ] DECIDE: walkway exterior reinforcing plate (WW4) can't bridge two corrugation crests — a 100/120mm plate vs a 278mm pitch (72mm crest flats); brackets at 457mm pitch land anywhere on the profile, so the '2 × 50mm on each of 2 crests' weld assumed in walkway_load can't be built (strength is fine: ~4mm of 5mm fillet carries 3.1 kN). Options: widen plates to ~260mm; bolt-only (crush sleeves) at valley stations; move stations onto crests.
-- [ ] DECIDE: 3D processing tray has no near-rim gutter (generate_pinhole_water_panel.processing_tray) — the 2D sheets now draw the 100mm gutter; add it to the 3D?
 - [ ] hingepanel-sheet2.png needs regenerating after the draw_legend fix (rides the next hingepanel regen).
 
-- [ ] DECIDE: end-wall strap D-rings — the corridor-side rings (Yd 1069 / 1293) land on the ~2mm corrugated end panel with a near-normal 14.8 kN design pull: (a) ~150×150×6mm doubler stitch-welded across the crests, or (b) a through-bolted plate + exterior backing plate (as the wall hangers). The outer rings probably land on the corner posts — confirm on the real container.
-- [ ] DECIDE: the 4 bottom-tier front lash rings now carry no strap — keep as spare lash points, or drop them (the 3028T31 count would fall 12 → 8).
+- [ ] DECIDE: corridor-side end-wall strap D-rings (Yd 1069 / 1293) — option B (through-bolted plates) is built for the 2 side-gap rings, but at Z1976 the corridor pair has no room inside (95mm between the X-port box top Z1928 and the Fan A bracket Z2023; plate needs 154mm) or outside (X-port + Fan A louvre flanges leave 5mm). Options: drop both to ~Z1280 (below the X-port flange) with plates, or keep them welded direct to the 2mm end panel. Also confirm the real container's corner post doesn't occupy Yd 0–46 at the end wall.
 - [ ] Confirm pack + price for sp-pivot-floor-bolts (91280A722) and source sp-pivot-weld-nut (DIN 929 M12); file the 93625A400 (18-8 M12 nyloc) drawing to confirm the 12mm DIN 985 height.
 
 **Open — sourcing follow-ups**

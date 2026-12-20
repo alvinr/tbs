@@ -590,6 +590,10 @@ WALL_T            = 40    # container wall envelope depth (mm) — nominal solid
 # if the actual container measures shallower. MEASURE the real container to confirm before ordering.
 CONTAINER_CORRUGATION_DEPTH = 30   # mm — side-wall corrugation, conservative max of the 25–30mm ISO range
 CONTAINER_WALL_SHEET_T = 1.6      # mm — side-wall Corten sheet; ONE sheet, folded into the corrugation
+# Side-wall corrugation profile (ISO 20ft trapezoid, as electrical Sheet 9 draws it): outer crest flat · web (plan run) ·
+# valley (the inner flat a wall bolt passes, its crush sleeve filling the hollow outside it). CONFIRM ON THE REAL WALL.
+CONTAINER_CORR_CREST, CONTAINER_CORR_WEB, CONTAINER_CORR_VALLEY = 72, 68, 70
+CONTAINER_CORR_PITCH = CONTAINER_CORR_CREST + 2 * CONTAINER_CORR_WEB + CONTAINER_CORR_VALLEY   # 278 — crest to crest
 # Wall through-bolts cross the corrugation's hollow between the wall sheet and the exterior plate that
 # bridges it. A steel crush sleeve fills that gap so the bolt preload clamps plate-sleeve-sheet-leg
 # instead of collapsing the corrugation. Cut each sleeve to the MEASURED depth on install.
@@ -1635,13 +1639,15 @@ IBC_FRONT_RAIL_H   = 35    # FRONT bottom Yd-rail height (mm, < the full RHS 50.
                            # plates but trimmed so its top (12+35=47) clears the lowest corridor pipe (blue at Z50)
 IBC_FRONT_RAIL_W   = 20    # FRONT bottom Yd-rail WIDTH in X (mm, < the full RHS 50.8) — narrowed + flush with the
                            # front uprights' +X face so it runs BETWEEN the front foot's two bolts (heads clear)
-# Weld-on lashing-ring Yd stations (the lower front bar of each tier: 2 per bar, 4 per tier, 8 in all) — mirror of
-# generate_corridor_water_panel.tote_restraint(), policed by ibc_frame_cutlist.check_against_model(). Clear of the
-# corridor-end L-cleats (near leg Yd956–1046, far Yd1316–1406); symmetric about the container CL.
+# Weld-on lashing rings — the strap front ends, on the TOP tier's lower front bar only (2 per bar, 4 in all; the bottom
+# tier carries no strap, so no ring — 2026-12-19). Yd stations mirror generate_corridor_water_panel.tote_restraint(),
+# policed by ibc_frame_cutlist.check_against_model(). Clear of the corridor-end L-cleats (near leg Yd956–1046, far
+# Yd1316–1406); symmetric about the container CL.
 IBC_LASH_RING_YD_OUT = 520     # outer ring, from each side wall (mm)
 IBC_LASH_RING_YD_IN  = 800     # inner ring, from each side wall (mm) — far enough from the corridor edge that its strap
                                # crosses the top to the side edge PAST the deep-box rear frame (X5123), above its top
 IBC_LASH_RING_YDS    = (IBC_LASH_RING_YD_OUT, IBC_LASH_RING_YD_IN, C_WID - IBC_LASH_RING_YD_IN, C_WID - IBC_LASH_RING_YD_OUT)
+IBC_LASH_RING_BAR_Z  = IBC_BAR_ZS[2]   # the ring bar's bottom Z — the top tier's lower front bar
 # Tote straps (ibc-stacking §4.2, decided 2026-12-19): each runs from a top-tier front-bar lash ring, up the tote front,
 # over the top tote to a side edge, and down that side to a weld-on D-ring (McMaster 3028T31, the lash-ring part) on the
 # sealed END WALL, beside the back corner — 2 per stack, one each side. The ring's 2in clip stands vertical in the 46mm
@@ -1669,10 +1675,10 @@ def ibc_strap_path(front_yd, ring_yd):
     top = IBC_H_STK_1000
     edge_yd = min((BLUE_IBC_Y, BLUE_IBC_Y + IBC_D, IBC_FAR_Y, IBC_FAR_Y + IBC_D), key=lambda e: abs(e - ring_yd))
     out_s = 1 if ring_yd > edge_yd else -1                     # outward (off the tote) direction in Yd
-    A = (fx - 6, front_yd, IBC_BAR_ZS[2] + IBC_FRONT_BAR_W / 2)
+    A = (fx - 6, front_yd, IBC_LASH_RING_BAR_Z + IBC_FRONT_BAR_W / 2)
     B = (fx - t / 2, front_yd, IBC_BAR_ZS[3] + IBC_FRONT_BAR_W + t / 2)
     C = (IBC_COL_X + IBC_CAGE_INSET - IBC_CAGE_RAIL_W / 2, front_yd, top + t / 2)
-    E = (C_LEN - LT_STAY_RING_BASE_H / 2 - (LT_STAY_RING_H - LT_STAY_RING_ROD), ring_yd, IBC_ENDWALL_DRING_Z)
+    E = (ibc_endwall_ring_x(ring_yd) - LT_STAY_RING_BASE_H / 2 - (LT_STAY_RING_H - LT_STAY_RING_ROD), ring_yd, IBC_ENDWALL_DRING_Z)
     w_c, w_e = abs(front_yd - edge_yd), -(top - IBC_ENDWALL_DRING_Z)
     xd = C[0] + (E[0] - C[0]) * w_c / (w_c - w_e)
     D = (xd, edge_yd + out_s * t / 2, top + t / 2)
@@ -2053,14 +2059,24 @@ WALKWAY_BRACKET_ARM_Z0     = WALKWAY_H - WALKWAY_GRATE_T - WALKWAY_BRACKET_ARM_H
 # plate + sheet 7 bolt pattern) dimension the same part (Phase 1.2, 2026-08-18; these
 # were duplicated 100/180/6 + gusset-70 literals in both files before promotion).
 M12_CLR_D = 13.5        # M12 clearance hole Ø (mm) — ISO 273 medium; every walkway/steelwork M12 plate hole (2026-12-14)
-WALKWAY_REINF_W = 100    # exterior reinforcing-plate width  (mm) — covers the triangular bolt pattern, standard bracket
-WALKWAY_REINF_H = WALKWAY_BRACKET_H   # 200 — exterior reinforcing-plate height (mm), standard bracket = the std leg so the interior mounting plate + exterior reinforcing plate share one footprint
+WALKWAY_BRACKET_PLATE_W = 100       # interior mounting plate (bracket vertical leg) width (mm), standard bracket — the triangular bolt pattern
+WALKWAY_BRACKET_PLATE_W_WIDE = 120  # widened-bracket mounting plate width (mm) — the 4-bolt rectangular pattern
+# Exterior reinforcing plate (WW4, 2026-12-19): each bracket's bolt group sits on an outer-corrugation VALLEY (the inner
+# flat its crush sleeves bear on), so a plate centered there that is one pitch + one crest wide spans BOTH neighboring
+# outer crest flats in full — wherever the station falls on the wall — and the WW4 stitches (2 per crest, top + bottom
+# edge) each get a whole crest flat. Same blank for the standard and widened brackets (both bolt groups sit in one valley).
+WALKWAY_WW4_STITCH_L = 50       # WW4 stitch-weld length (mm)
+WALKWAY_WW4_STITCHES = 2        # stitches per crest (top + bottom plate edge)
+WALKWAY_WW4_CRESTS = 2          # crests each plate is welded to
+WALKWAY_REINF_W = CONTAINER_CORR_PITCH + CONTAINER_CORR_CREST   # 350 — exterior reinforcing-plate width (mm)
+WALKWAY_REINF_H = WALKWAY_BRACKET_H   # 200 — exterior reinforcing-plate height (mm) = the bracket leg
 WALKWAY_REINF_T = 6      # exterior reinforcing-plate thickness (mm)
-WALKWAY_REINF_W_WIDE = 120   # widened-bracket reinforcing-plate width  (mm) — larger blank for the 4-bolt rectangular pattern
-WALKWAY_REINF_H_WIDE = 200   # widened-bracket reinforcing-plate height (mm) — = the widened vertical leg (WALKWAY_WIDE_BRACKET_H) so the interior mounting plate + exterior reinforcing plate are the SAME footprint (2026-08-19); covers the raised upper bolt Z175 with 25mm edge
+WALKWAY_REINF_W_WIDE = WALKWAY_REINF_W   # widened bracket — same blank
+WALKWAY_REINF_H_WIDE = 200   # widened-bracket reinforcing-plate height (mm) — = the widened vertical leg (WALKWAY_WIDE_BRACKET_H); covers the raised upper bolt Z175 with 25mm edge
+assert CONTAINER_CORR_CREST >= WALKWAY_WW4_STITCH_L, "a WW4 stitch no longer fits on one crest flat"
 WALKWAY_GUSSET_REACH = 70    # gusset triangle reach from the wall face (mm) — < the 80mm tray-rim standoff so the gusset clears the rim
-WALKWAY_BRACKET_BOLT_DX = 27        # STANDARD-bracket wall-bolt X offset from CL (mm) — flanks the 8mm gusset; ±27 keeps 23mm edge to the 100mm reinforcing-plate edge (vs only 18mm = 1.5·D at ±32). Drawn on Sheet 11.
-WALKWAY_BRACKET_BOLT_DX_WIDE = 32   # WIDENED-bracket wall-bolt X offset from CL (mm) — the wider 120mm reinforcing plate carries ±32 at 28mm edge. Drawn on Sheet 11.
+WALKWAY_BRACKET_BOLT_DX = 27        # STANDARD-bracket wall-bolt X offset from CL (mm) — flanks the 8mm gusset; ±27 keeps 23mm edge to the 100mm mounting-plate edge (vs only 18mm = 1.5·D at ±32). Drawn on Sheet 11.
+WALKWAY_BRACKET_BOLT_DX_WIDE = 32   # WIDENED-bracket wall-bolt X offset from CL (mm) — the wider 120mm mounting plate carries ±32 at 28mm edge. Drawn on Sheet 11.
 WALKWAY_BRACKET_BOLT_Z_LO = 42       # standard bracket: lower-pair bolt Z (mm) — the 2 bolts flanking the gusset
 WALKWAY_BRACKET_BOLT_Z_LO_WIDE = 35  # widened bracket:  lower-pair bolt Z (mm)
 # rev10: the panel + drum SWING ~56° about the pivot for transport and the swinging cage
@@ -2335,6 +2351,32 @@ LT_STAY_RING_ROD    = 9.525    # 3/8in rod
 LT_STAY_RING_W      = 84.1     # 3-5/16in ring width overall
 LT_STAY_RING_H      = 68.3     # 2-11/16in ring height overall (base → far rod)
 LT_STAY_RING_BASE_H = 19       # weld-on clip height off the mounting face (~3/4in, scaled from the McMaster drawing — confirm at receipt)
+# End-wall D-ring mount (2026-12-19, option B): the ring's clip is shop-welded (W4) to an INSIDE plate that is
+# through-bolted across the corrugated end wall to an EXTERIOR backing plate — the wall-hanger (WH) joint: 2× M12, hex
+# heads outside, a crush sleeve on each bolt filling the corrugation hollow, sealant on the skin. The 2 bolts sit on the
+# ring CL above + below the clip, each nut (washer) clear of the ring's rods. The plate is narrow enough for the 46mm
+# side gap, so it bends between the bolts under the strap pull: 5/8in bar (ibc_frame_load.endwall_plate_check).
+# Fitted where both plates clear everything inside AND outside the wall: the two SIDE-GAP rings. The two corridor
+# rings sit in the 95mm between the X-port recess box and the Fan A bracket, and outside the wall the X-port box
+# flange and the Fan A louvre-box flange leave only 5mm between them — no room for either plate there.
+CONTAINER_END_CORRUGATION_DEPTH = 36   # end-wall trapezium depth (mm) — MEASURE the real container
+CONTAINER_END_WALL_SHEET_T = 2.0       # end-wall sheet (mm)
+IBC_ENDWALL_PLATE_W = 38.1     # inside plate width in Yd (mm) — 1-1/2in flat bar, fits the 46mm side gap
+IBC_ENDWALL_PLATE_T = 15.88    # inside plate thickness (mm) — 5/8in; the ring stands this far off the wall
+IBC_ENDWALL_BOLT_DZ = math.ceil(LT_STAY_RING_W / 2 + M12_WASHER_OD / 2 + 2)   # 57 — bolt above/below the clip center
+IBC_ENDWALL_PLATE_EDGE = 20    # hole center to plate end (mm)
+IBC_ENDWALL_PLATE_H = 2 * (IBC_ENDWALL_BOLT_DZ + IBC_ENDWALL_PLATE_EDGE)   # 154
+IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T = 60, 8   # exterior backing plate — the WH backing-plate stock
+IBC_ENDWALL_SLEEVE_L = CONTAINER_END_CORRUGATION_DEPTH - CONTAINER_END_WALL_SHEET_T   # 34 — crush sleeve, cut to the measured hollow
+IBC_ENDWALL_BOLT_L = 90        # M12×90 (91280A737): grip 5/8in + 36 + 8 ≈ 60mm + 2 flat washers + split + nut + 2 pitches
+IBC_ENDWALL_PLATED_YDS = (IBC_ENDWALL_DRING_YDS[0], IBC_ENDWALL_DRING_YDS[3])   # the side-gap rings
+assert IBC_ENDWALL_PLATE_W < BLUE_IBC_Y and IBC_ENDWALL_PLATE_W / 2 >= 1.5 * IBC_FOOT_BOLT_D
+assert IBC_ENDWALL_PLATE_T + CONTAINER_END_CORRUGATION_DEPTH + IBC_ENDWALL_BACKING_T + 2 * 2.5 + 2.5 + 10.8 + 2 * 1.75 <= IBC_ENDWALL_BOLT_L
+
+
+def ibc_endwall_ring_x(ring_yd):
+    """X of the end-wall D-ring's mounting face: the inside plate's face where it is plated, else the wall."""
+    return C_LEN - (IBC_ENDWALL_PLATE_T if ring_yd in IBC_ENDWALL_PLATED_YDS else 0)
 LT_STAY_RING_CORNER_R = 5      # D-ring rod-centerline radius at the two straight-leg corners (scaled from the McMaster drawing)
 LT_STAY_RING_WLL_KN = 29.4     # 6,600 lb working load limit
 LT_STAY_Z = (PANEL_FLOOR_GAP_SIDE + LT_FRAME_RHS / 2, LT_CAGE_TOP - LT_FRAME_RHS / 2)   # (307.4, 2208.6) — the near bay bottom / top beam centers (half the 2in tube); drawings print them rounded — the ring is centered on the tube by eye
@@ -2479,10 +2521,6 @@ assert (WALKWAY_GRATE_T + WALKWAY_CLIP_CROWN_T - WALKWAY_CLIP_SCREW_L
         > -(WALKWAY_BRACKET_ARM_H - WALKWAY_BRACKET_ARM_T)), "clip screw bottoms out in the 1in support tube"
 assert WALKWAY_GRATE_T + WALKWAY_CLIP_CROWN_T - WALKWAY_CLIP_SCREW_L < -(WALKWAY_CLIP_RIVNUT_L - WALKWAY_CLIP_RIVNUT_FLANGE_T), \
     "clip screw doesn't reach through the rivet nut"
-# Container side-wall corrugation profile (ISO 20ft trapezoid, as electrical Sheet 9 draws it) — the crests the
-# exterior reinforcing plates may be stitch-welded to. CONFIRM ON THE REAL WALL before cutting plates.
-CONTAINER_CORR_CREST, CONTAINER_CORR_WEB, CONTAINER_CORR_VALLEY = 72, 68, 70
-CONTAINER_CORR_PITCH = CONTAINER_CORR_CREST + 2 * CONTAINER_CORR_WEB + CONTAINER_CORR_VALLEY   # 278 — crest to crest
 # CJ BEARING-TYPE end-plate.  BOTH M12 sit ABOVE the arm weld toe (Z120) as a tension bolt group; the taller
 # plate bears compression at the bottom against the upright.  This clears the 3-way corner congestion — the
 # corridor bottom frame X-rail (Z12–63) runs below with NO bolt near it, and neither bolt fouls the welded

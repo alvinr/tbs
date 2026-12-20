@@ -33,7 +33,8 @@ from tbs_constants import (DIAGRAM_DPI, C_STEEL, IBC_FRAME_RHS, IBC_FRAME_T, IBC
                            IBC_FRONT_BAR_N_PER_TIER, IBC_WELD_LEG, IBC_BC_SCREW_N,
                            RWK_ARM_W, RWK_AH, RWK_X_UP, RWK_X_L, RWK_BEARER_W,
                            RWK_BEARER_XS, RWK_UP_YDS, RWK_ARM_BOT, RWK_ARM_TOP, RWK_HL_TIP, RWK_HL_POST,
-                           RWK_J6_BOLT_ZS, C_WID)
+                           RWK_J6_BOLT_ZS, C_WID, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BOLT_DZ,
+                           LT_STAY_RING_BASE_L)
 try:
     from tbs_drawing import fmt_mm, fmt_num, fmt_tube  # noqa: E402
 except ImportError:                          # dependency-free gate path (ImportError, not ModuleNotFoundError)
@@ -213,6 +214,24 @@ P_PERSON_N   = 1000.0  # one-person point live load (worst case on one arm)
 ARM_REACH_M  = (RWK_X_UP - RWK_X_L) / 1000.0   # front-upright face -> deck left edge (the arm's full reach)
 # Bearing-type end-plate lever: the tension-bolt group centroid down to the compression at the arm underside.
 ARM_LEVER_M  = (sum(RWK_J6_BOLT_ZS) / len(RWK_J6_BOLT_ZS) - RWK_ARM_BOT) / 1000.0
+
+
+FY_A36 = 250.0   # MPa
+
+
+def endwall_plate_check():
+    """End-wall D-ring inside plate: one strap's WLL pulls the ring straight off the wall; the plate bends as a beam
+    between its two bolts, the welded clip stiffening its middle, so the moment peaks at the clip ends. Each bolt
+    takes half the pull in tension."""
+    half = STRAP_WLL_N / 2
+    m = half * (IBC_ENDWALL_BOLT_DZ - LT_STAY_RING_BASE_L / 2)                  # N·mm at the clip end
+    z = IBC_ENDWALL_PLATE_W * IBC_ENDWALL_PLATE_T ** 2 / 6
+    sig = m / z
+    t_cap = 0.9 * FUB_88 * AS_M12
+    return ("\n########## END-WALL D-RING INSIDE PLATE (strap WLL straight off the wall) ##########\n"
+            f"  plate {IBC_ENDWALL_PLATE_W:g} x {IBC_ENDWALL_PLATE_T:g} mm, bolts +/-{IBC_ENDWALL_BOLT_DZ} mm: M {m / 1e3:.0f} N·m at the clip end, "
+            f"{sig:.0f} MPa -> SF {FY_A36 / sig:.2f} on A36 yield\n"
+            f"  each M12 8.8 bolt {half:.0f} N tension vs {t_cap:.0f} N -> SF {t_cap / half:.1f}")
 
 
 def service_results():
@@ -647,6 +666,7 @@ def main():
     print(arm_notch_check())
     print(outer_beam_frame_check())
     print(weld_schedule())
+    print(endwall_plate_check())
 
 
 if __name__ == "__main__":

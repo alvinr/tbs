@@ -53,15 +53,15 @@ water 1,000 kg/m³.
 | Hinged panel (incl. Ø800 housing + punch-out bay) | <!-- BEGIN weight:wt-c-hinged-panel -->139<!-- END weight:wt-c-hinged-panel --> | 0–80 (deployed); swung ~56° about the pivot (transport) | 0–2,362 | Framed panel: 1/8" HDPE plastic skins + 18mm-ply Fan-B mount band + HDPE-skinned 6061 Al stiffener-grid (1×1×1/8in) corner cores + 2×2×0.120in steel SHS center + bolted 5mm (3/16in) HDPE Ø800 housing + 1/8"-HDPE punch-out bay (first-principles). The Ø89 pivot post + bearings + cage are counted under "Swing pivot + cage hardware". See [Hinged Panel Report §2.4–2.5](hinged-panel-report.md) for the full movable-assembly breakdown |
 | Light-trap drum (rotating) | <!-- BEGIN weight:wt-c-light-trap-drum -->55<!-- END weight:wt-c-light-trap-drum --> | 0–40 (deployed); swung ~56° about the pivot (transport) | 653–1,709 | Ø<!-- BEGIN fact:lt_drum_od_mm -->758<!-- END fact:lt_drum_od_mm --> C-shell, 1/8" HDPE plastic skin, no fins (suspended with panel) + 2× 8mm 6061-T6 Al end caps + rolled rim-angles + steel Ø75 stub shafts + 2× SKF 6215 bearings + the interior 40×40×5 SS pull-handle stile (bolts to the caps → rotates with the drum) + plugs + pull handle |
 | Processing tray | <!-- BEGIN weight:wt-c-processing-tray -->114<!-- END weight:wt-c-processing-tray --> | 280–4,629 | 80–2,280 | 304 SS 1.5mm, 2 panels × 57 kg ([Processing Tray Report](processing-tray-and-spray-bar.md)) |
-| Near walkway | <!-- BEGIN weight:wt-c-near-walkway -->37<!-- END weight:wt-c-near-walkway --> | 580–4,629 | 0–300 | 10 brackets @ ~2.7 kg + 12.7 kg/m² GRP grating |
-| Far walkway | <!-- BEGIN weight:wt-c-far-walkway -->37<!-- END weight:wt-c-far-walkway --> | 580–4,629 | 2,062–2,362 | Same as near walkway |
+| Near walkway | <!-- BEGIN weight:wt-c-near-walkway -->66<!-- END weight:wt-c-near-walkway --> | 580–4,629 | 0–300 | 10 brackets @ ~2.7 kg + 12.7 kg/m² GRP grating |
+| Far walkway | <!-- BEGIN weight:wt-c-far-walkway -->66<!-- END weight:wt-c-far-walkway --> | 580–4,629 | 2,062–2,362 | Same as near walkway |
 | Right walkway | <!-- BEGIN weight:wt-c-right-walkway -->44<!-- END weight:wt-c-right-walkway --> | 4,329–4,629 | 0–2,362 | Cantilever-rectangle: closed frame (2 long + 2 end beams) + 2 center cantilever arms off the IBC uprights (2×1×0.120in steel) + wall cleats + combined corner plates (shared with the BR film rail) + GRP grating |
 | Left walkway | <!-- BEGIN weight:wt-c-left-walkway -->27<!-- END weight:wt-c-left-walkway --> | 280–580 | 0–2,362 | Removable lift-out: GRP grating + 5 floor-leg cantilever brackets (2×2 post + arm on bare floor outside the tray) + drum-exit punch-out (deeper grating) |
 | Swing pivot + cage hardware | <!-- BEGIN weight:wt-c-swing-pivot-cage-hardware -->109<!-- END weight:wt-c-swing-pivot-cage-hardware --> | 0–400 | 700–2,287 | Rotation transport hardware: pivot bearings + collar + wall stays + rail saddles (estimates) + the welded 2×2×0.120in RHS drum support cage, taken member by member from the [Hinged Panel Report §2.4](hinged-panel-report.md#24-movable-panel-weight-breakdown) breakdown |
 | Container mods | <!-- BEGIN weight:wt-c-container-mods -->65<!-- END weight:wt-c-container-mods --> | Distributed | Distributed | Light seal foam + reinforcement plates (estimate) |
 | Film depth rails | <!-- BEGIN weight:wt-c-film-depth-rails -->18<!-- END weight:wt-c-film-depth-rails --> | 260–4,649 | 0–2,362 | 4× 6061-T6 Al U-channel 76×38×5mm (Grainger 795M51), fixed film-plane depth rails running wall to wall along the optical axis ([Film Plane Mechanism Report](film-plane-mechanism-report.md)) |
 | Chem-prep shelf (fold-down, stowed) | <!-- BEGIN weight:wt-c-chem-prep-shelf-stowed -->6<!-- END weight:wt-c-chem-prep-shelf-stowed --> | 1,180–1,780 | 0–22 | Wall-hinged fold-down: 18mm UV-coated white ply (ply-primary, no steel/Al frame) + HDPE spill lip + continuous piano hinge + 2 stays ≈ 7 kg. Modeled **stowed** (folded up vs the pinhole wall) in all states; the ~25 kg deployed mixing load is a transient prep case (film plane parked) — see [Chemistry Prep Shelves §3](chemistry-prep-shelves.md) |
-| **Structure subtotal** | **<!-- BEGIN weight:wt-cat-structure -->651<!-- END weight:wt-cat-structure -->** | | | |
+| **Structure subtotal** | **<!-- BEGIN weight:wt-cat-structure -->709<!-- END weight:wt-cat-structure -->** | | | |
 
 ### 3.3 Equipment
 
@@ -80,17 +80,17 @@ water 1,000 kg/m³.
 | Blue IBC-2 (tote) | <!-- BEGIN weight:wt-c-blue-ibc-2-tote -->65<!-- END weight:wt-c-blue-ibc-2-tote --> | 4,693–5,893 | 1,316–2,316 | 1,000L caged composite tare (top tier, far) |
 | Brown IBC-3 (tote) | <!-- BEGIN weight:wt-c-brown-ibc-3-tote -->65<!-- END weight:wt-c-brown-ibc-3-tote --> | 4,693–5,893 | 46–1,046 | 1,000L caged composite tare (bottom tier, near) |
 | Waste IBC-4 (tote) | <!-- BEGIN weight:wt-c-waste-ibc-4-tote -->65<!-- END weight:wt-c-waste-ibc-4-tote --> | 4,693–5,893 | 1,316–2,316 | 1,000L caged composite tare (bottom tier, far) |
-| IBC restraint frame | <!-- BEGIN weight:wt-c-ibc-restraint-frame -->129<!-- END weight:wt-c-ibc-restraint-frame --> | 4,673–5,123 | 1,046–1,316 | 2×2×0.120in steel restraint-only deep 4-leg box (totes direct-stack cage-on-cage): 4 full-height uprights (front pair X4673 + back pair X5123) + top/bottom rings + 4 floor flange feet + **8 front retaining bars (2/tote face — doubled for the loaded-transport case)** + **8 identical 2-bolt wall joist hangers (through-bolted to 8 exterior backing plates, 16 penetrations)** + rear-panel brackets + **24 ¼in SBR friction pads** ([IBC Stacking Report](ibc-stacking-report.md)) |
-| **Equipment subtotal** | **<!-- BEGIN weight:wt-cat-equipment -->547<!-- END weight:wt-cat-equipment -->** | | | |
+| IBC restraint frame | <!-- BEGIN weight:wt-c-ibc-restraint-frame -->132<!-- END weight:wt-c-ibc-restraint-frame --> | 4,673–5,123 | 1,046–1,316 | 2×2×0.120in steel restraint-only deep 4-leg box (totes direct-stack cage-on-cage): 4 full-height uprights (front pair X4673 + back pair X5123) + top/bottom rings + 4 floor flange feet + **8 front retaining bars (2/tote face — doubled for the loaded-transport case)** + **8 identical 2-bolt wall joist hangers (through-bolted to 8 exterior backing plates, 16 penetrations)** + rear-panel brackets + **24 ¼in SBR friction pads** ([IBC Stacking Report](ibc-stacking-report.md)) |
+| **Equipment subtotal** | **<!-- BEGIN weight:wt-cat-equipment -->550<!-- END weight:wt-cat-equipment -->** | | | |
 
 ### 3.4 Dry Weight Summary
 
 | Category | Weight (kg) | % of Dry Total |
 |----------|------------|---------------|
-| Container (shell + doors) | <!-- BEGIN weight:wt-cat-container -->2,350<!-- END weight:wt-cat-container --> | <!-- BEGIN weight:wt-pct-container -->66.2<!-- END weight:wt-pct-container -->% |
-| Structure | <!-- BEGIN weight:wt-cat-structure -->651<!-- END weight:wt-cat-structure --> | <!-- BEGIN weight:wt-pct-structure -->18.3<!-- END weight:wt-pct-structure -->% |
-| Equipment | <!-- BEGIN weight:wt-cat-equipment -->547<!-- END weight:wt-cat-equipment --> | <!-- BEGIN weight:wt-pct-equipment -->15.4<!-- END weight:wt-pct-equipment -->% |
-| **Total dry** | **<!-- BEGIN weight:wt-total-dry -->3,548<!-- END weight:wt-total-dry -->** | **100%** |
+| Container (shell + doors) | <!-- BEGIN weight:wt-cat-container -->2,350<!-- END weight:wt-cat-container --> | <!-- BEGIN weight:wt-pct-container -->65.1<!-- END weight:wt-pct-container -->% |
+| Structure | <!-- BEGIN weight:wt-cat-structure -->709<!-- END weight:wt-cat-structure --> | <!-- BEGIN weight:wt-pct-structure -->19.6<!-- END weight:wt-pct-structure -->% |
+| Equipment | <!-- BEGIN weight:wt-cat-equipment -->550<!-- END weight:wt-cat-equipment --> | <!-- BEGIN weight:wt-pct-equipment -->15.2<!-- END weight:wt-pct-equipment -->% |
+| **Total dry** | **<!-- BEGIN weight:wt-total-dry -->3,609<!-- END weight:wt-total-dry -->** | **100%** |
 
 **Grating weight assumption:** 1" (25mm) molded GRP (fiberglass) grating, vinyl-ester resin with
 a grit top, weighs ≈12.7 kg/m² (McNichols MS-S-100, 2.60 lb/sf) over the 4.14 m² of deck. GRP is
@@ -113,7 +113,7 @@ during processing, not pre-loaded).
 | Blue IBC-2 water | 900 | 900 | X=4,693–5,893, Yd=1,316–2,316 | Top (Z=1,310–2,113) |
 | **Total liquid** | **1,800** | **1,800** | | |
 
-**Total loaded weight: <!-- BEGIN weight:wt-total-loaded -->5,348<!-- END weight:wt-total-loaded --> kg** (<!-- BEGIN weight:wt-total-dry -->3,548<!-- END weight:wt-total-dry --> dry + 1,800 liquid)
+**Total loaded weight: <!-- BEGIN weight:wt-total-loaded -->5,409<!-- END weight:wt-total-loaded --> kg** (<!-- BEGIN weight:wt-total-dry -->3,609<!-- END weight:wt-total-dry --> dry + 1,800 liquid)
 
 ### 4.2 Materials Exhausted (Ready for Resupply)
 
@@ -130,26 +130,26 @@ unrecovered residual — see [water-system report §3](water-system-report.md)).
 | Processing tray | — | 0 | Drained | — |
 | **Total liquid** | **1,260** | **1,260** | | |
 
-**Total exhausted weight: <!-- BEGIN weight:wt-total-exhausted -->4,808<!-- END weight:wt-total-exhausted --> kg** (<!-- BEGIN weight:wt-total-dry -->3,548<!-- END weight:wt-total-dry --> dry + 1,260 liquid)
+**Total exhausted weight: <!-- BEGIN weight:wt-total-exhausted -->4,869<!-- END weight:wt-total-exhausted --> kg** (<!-- BEGIN weight:wt-total-dry -->3,609<!-- END weight:wt-total-dry --> dry + 1,260 liquid)
 
 ### 4.3 State Comparison
 
 | State | Total (kg) | X_cg (mm) | Yd_cg (mm) | Z_cg (mm) | Front/Rear | Near/Far |
 |-------|-----------|-----------|------------|-----------|------------|----------|
-| Dry (Transport) | <!-- BEGIN weight:wt-dry-total -->3,548<!-- END weight:wt-dry-total --> | <!-- BEGIN weight:wt-dry-x -->2,748<!-- END weight:wt-dry-x --> | <!-- BEGIN weight:wt-dry-yd -->1,213<!-- END weight:wt-dry-yd --> | <!-- BEGIN weight:wt-dry-z -->1,116<!-- END weight:wt-dry-z --> | <!-- BEGIN weight:wt-dry-fr -->52.9<!-- END weight:wt-dry-fr -->/<!-- BEGIN weight:wt-dry-rr -->47.1<!-- END weight:wt-dry-rr -->% | <!-- BEGIN weight:wt-dry-nr -->48.2<!-- END weight:wt-dry-nr -->/<!-- BEGIN weight:wt-dry-fa -->51.8<!-- END weight:wt-dry-fa -->% |
-| Loaded Transport (Blue full) | <!-- BEGIN weight:wt-loadedtx-total -->5,348<!-- END weight:wt-loadedtx-total --> | <!-- BEGIN weight:wt-loadedtx-x -->3,605<!-- END weight:wt-loadedtx-x --> | <!-- BEGIN weight:wt-loadedtx-yd -->1,202<!-- END weight:wt-loadedtx-yd --> | <!-- BEGIN weight:wt-loadedtx-z -->1,333<!-- END weight:wt-loadedtx-z --> | <!-- BEGIN weight:wt-loadedtx-fr -->35.1<!-- END weight:wt-loadedtx-fr -->/<!-- BEGIN weight:wt-loadedtx-rr -->64.9<!-- END weight:wt-loadedtx-rr -->% | <!-- BEGIN weight:wt-loadedtx-nr -->48.8<!-- END weight:wt-loadedtx-nr -->/<!-- BEGIN weight:wt-loadedtx-fa -->51.2<!-- END weight:wt-loadedtx-fa -->% |
-| Camera Ready (Deployed) | <!-- BEGIN weight:wt-ready-total -->5,348<!-- END weight:wt-ready-total --> | <!-- BEGIN weight:wt-ready-x -->3,605<!-- END weight:wt-ready-x --> | <!-- BEGIN weight:wt-ready-yd -->1,189<!-- END weight:wt-ready-yd --> | <!-- BEGIN weight:wt-ready-z -->1,331<!-- END weight:wt-ready-z --> | <!-- BEGIN weight:wt-ready-fr -->35.1<!-- END weight:wt-ready-fr -->/<!-- BEGIN weight:wt-ready-rr -->64.9<!-- END weight:wt-ready-rr -->% | <!-- BEGIN weight:wt-ready-nr -->50.0<!-- END weight:wt-ready-nr -->/<!-- BEGIN weight:wt-ready-fa -->50.0<!-- END weight:wt-ready-fa -->% |
-| Materials Exhausted (Transport) | <!-- BEGIN weight:wt-exhausted-total -->4,808<!-- END weight:wt-exhausted-total --> | <!-- BEGIN weight:wt-exhausted-x -->3,415<!-- END weight:wt-exhausted-x --> | <!-- BEGIN weight:wt-exhausted-yd -->1,205<!-- END weight:wt-exhausted-yd --> | <!-- BEGIN weight:wt-exhausted-z -->945<!-- END weight:wt-exhausted-z --> | <!-- BEGIN weight:wt-exhausted-fr -->39.0<!-- END weight:wt-exhausted-fr -->/<!-- BEGIN weight:wt-exhausted-rr -->61.0<!-- END weight:wt-exhausted-rr -->% | <!-- BEGIN weight:wt-exhausted-nr -->48.7<!-- END weight:wt-exhausted-nr -->/<!-- BEGIN weight:wt-exhausted-fa -->51.3<!-- END weight:wt-exhausted-fa -->% |
+| Dry (Transport) | <!-- BEGIN weight:wt-dry-total -->3,609<!-- END weight:wt-dry-total --> | <!-- BEGIN weight:wt-dry-x -->2,747<!-- END weight:wt-dry-x --> | <!-- BEGIN weight:wt-dry-yd -->1,212<!-- END weight:wt-dry-yd --> | <!-- BEGIN weight:wt-dry-z -->1,098<!-- END weight:wt-dry-z --> | <!-- BEGIN weight:wt-dry-fr -->52.9<!-- END weight:wt-dry-fr -->/<!-- BEGIN weight:wt-dry-rr -->47.1<!-- END weight:wt-dry-rr -->% | <!-- BEGIN weight:wt-dry-nr -->48.2<!-- END weight:wt-dry-nr -->/<!-- BEGIN weight:wt-dry-fa -->51.8<!-- END weight:wt-dry-fa -->% |
+| Loaded Transport (Blue full) | <!-- BEGIN weight:wt-loadedtx-total -->5,409<!-- END weight:wt-loadedtx-total --> | <!-- BEGIN weight:wt-loadedtx-x -->3,594<!-- END weight:wt-loadedtx-x --> | <!-- BEGIN weight:wt-loadedtx-yd -->1,202<!-- END weight:wt-loadedtx-yd --> | <!-- BEGIN weight:wt-loadedtx-z -->1,319<!-- END weight:wt-loadedtx-z --> | <!-- BEGIN weight:wt-loadedtx-fr -->35.3<!-- END weight:wt-loadedtx-fr -->/<!-- BEGIN weight:wt-loadedtx-rr -->64.7<!-- END weight:wt-loadedtx-rr -->% | <!-- BEGIN weight:wt-loadedtx-nr -->48.8<!-- END weight:wt-loadedtx-nr -->/<!-- BEGIN weight:wt-loadedtx-fa -->51.2<!-- END weight:wt-loadedtx-fa -->% |
+| Camera Ready (Deployed) | <!-- BEGIN weight:wt-ready-total -->5,409<!-- END weight:wt-ready-total --> | <!-- BEGIN weight:wt-ready-x -->3,595<!-- END weight:wt-ready-x --> | <!-- BEGIN weight:wt-ready-yd -->1,189<!-- END weight:wt-ready-yd --> | <!-- BEGIN weight:wt-ready-z -->1,317<!-- END weight:wt-ready-z --> | <!-- BEGIN weight:wt-ready-fr -->35.3<!-- END weight:wt-ready-fr -->/<!-- BEGIN weight:wt-ready-rr -->64.7<!-- END weight:wt-ready-rr -->% | <!-- BEGIN weight:wt-ready-nr -->50.0<!-- END weight:wt-ready-nr -->/<!-- BEGIN weight:wt-ready-fa -->50.0<!-- END weight:wt-ready-fa -->% |
+| Materials Exhausted (Transport) | <!-- BEGIN weight:wt-exhausted-total -->4,869<!-- END weight:wt-exhausted-total --> | <!-- BEGIN weight:wt-exhausted-x -->3,406<!-- END weight:wt-exhausted-x --> | <!-- BEGIN weight:wt-exhausted-yd -->1,204<!-- END weight:wt-exhausted-yd --> | <!-- BEGIN weight:wt-exhausted-z -->934<!-- END weight:wt-exhausted-z --> | <!-- BEGIN weight:wt-exhausted-fr -->39.2<!-- END weight:wt-exhausted-fr -->/<!-- BEGIN weight:wt-exhausted-rr -->60.8<!-- END weight:wt-exhausted-rr -->% | <!-- BEGIN weight:wt-exhausted-nr -->48.7<!-- END weight:wt-exhausted-nr -->/<!-- BEGIN weight:wt-exhausted-fa -->51.3<!-- END weight:wt-exhausted-fa -->% |
 
 **Loaded Transport** is the camera-ready water load (full top-tier Blue IBCs,
 1,800 kg) carried in the *transport* configuration — panel swung in, cargo doors
-closed. The water sits in the **top** tier, so its vertical CG is **Z=<!-- BEGIN weight:wt-loadedtx-z -->1,333<!-- END weight:wt-loadedtx-z -->mm —
-<!-- BEGIN weight:wt-mig-dz -->388<!-- END weight:wt-mig-dz -->mm higher** than the exhausted state (<!-- BEGIN weight:wt-exhausted-z -->945<!-- END weight:wt-exhausted-z -->mm), making it the **highest-CG
+closed. The water sits in the **top** tier, so its vertical CG is **Z=<!-- BEGIN weight:wt-loadedtx-z -->1,319<!-- END weight:wt-loadedtx-z -->mm —
+<!-- BEGIN weight:wt-mig-dz -->385<!-- END weight:wt-mig-dz -->mm higher** than the exhausted state (<!-- BEGIN weight:wt-exhausted-z -->934<!-- END weight:wt-exhausted-z -->mm), making it the **highest-CG
 transport case** that governs road-transport stability (tie-down and cornering).
-The exhausted (return) state is both lighter — **<!-- BEGIN weight:wt-total-exhausted -->4,808<!-- END weight:wt-total-exhausted --> kg**, since ~<!-- BEGIN fact:lost_l -->465<!-- END fact:lost_l --> kg of the
+The exhausted (return) state is both lighter — **<!-- BEGIN weight:wt-total-exhausted -->4,869<!-- END weight:wt-total-exhausted --> kg**, since ~<!-- BEGIN fact:lost_l -->465<!-- END fact:lost_l --> kg of the
 processed water is lost to the open process rather than recovered — and lower-CG,
 so it is never the governing case. Even at the loaded worst case the static sideways
-tip threshold is **~41°** (½-width 1,181mm ÷ Z_cg <!-- BEGIN weight:wt-loadedtx-z -->1,333<!-- END weight:wt-loadedtx-z -->mm), so the deliberate
+tip threshold is **~41°** (½-width 1,181mm ÷ Z_cg <!-- BEGIN weight:wt-loadedtx-z -->1,319<!-- END weight:wt-loadedtx-z -->mm), so the deliberate
 Blue-on-top layout stays comfortably stable.
 
 ### 4.4 Optional Max-Blue-Fill Transport Case
@@ -161,11 +161,11 @@ that heavier load stays well within transport limits:
 
 | Loaded Transport | Gross mass | Z_cg | Static tip threshold |
 |------------------|-----------:|-----:|---------------------:|
-| Standard Blue fill (1,800L) | <!-- BEGIN weight:wt-fill-std-total -->5,348<!-- END weight:wt-fill-std-total --> kg | <!-- BEGIN weight:wt-fill-std-z -->1,333<!-- END weight:wt-fill-std-z -->mm | <!-- BEGIN weight:wt-fill-std-tip -->41.6<!-- END weight:wt-fill-std-tip -->° |
-| **Max Blue fill (1,900L)** | **<!-- BEGIN weight:wt-fill-max-total -->5,448<!-- END weight:wt-fill-max-total --> kg** | **<!-- BEGIN weight:wt-fill-max-z -->1,349<!-- END weight:wt-fill-max-z -->mm** | **<!-- BEGIN weight:wt-fill-max-tip -->41.2<!-- END weight:wt-fill-max-tip -->°** |
+| Standard Blue fill (1,800L) | <!-- BEGIN weight:wt-fill-std-total -->5,409<!-- END weight:wt-fill-std-total --> kg | <!-- BEGIN weight:wt-fill-std-z -->1,319<!-- END weight:wt-fill-std-z -->mm | <!-- BEGIN weight:wt-fill-std-tip -->41.9<!-- END weight:wt-fill-std-tip -->° |
+| **Max Blue fill (1,900L)** | **<!-- BEGIN weight:wt-fill-max-total -->5,509<!-- END weight:wt-fill-max-total --> kg** | **<!-- BEGIN weight:wt-fill-max-z -->1,335<!-- END weight:wt-fill-max-z -->mm** | **<!-- BEGIN weight:wt-fill-max-tip -->41.5<!-- END weight:wt-fill-max-tip -->°** |
 
 The extra ~100 kg sits in the top tier, raising the worst-case vertical CG only <!-- BEGIN weight:wt-fill-dz -->16<!-- END weight:wt-fill-dz -->mm and lowering
-the static sideways tip threshold to <!-- BEGIN weight:wt-fill-max-tip -->41.2<!-- END weight:wt-fill-max-tip -->° — still far above any rollover concern. Gross
+the static sideways tip threshold to <!-- BEGIN weight:wt-fill-max-tip -->41.5<!-- END weight:wt-fill-max-tip -->° — still far above any rollover concern. Gross
 weight stays far inside the <!-- BEGIN weight:wt-gross-kg -->30,480<!-- END weight:wt-gross-kg --> kg maximum gross. The
 optional max-Blue-fill top-up is therefore transport-validated.
 
@@ -176,7 +176,7 @@ optional max-Blue-fill top-up is therefore transport-validated.
 ### 5.1 Summary Comparison
 
 Side-by-side comparison of the states with CG positions and a summary table.
-The dry state is nearly balanced; the camera-ready/loaded states shift the CG rearward by ~<!-- BEGIN weight:wt-cg-shift -->855<!-- END weight:wt-cg-shift -->mm (the lighter exhausted return state by ~<!-- BEGIN weight:wt-cg-shift-ex -->665<!-- END weight:wt-cg-shift-ex -->mm).
+The dry state is nearly balanced; the camera-ready/loaded states shift the CG rearward by ~<!-- BEGIN weight:wt-cg-shift -->845<!-- END weight:wt-cg-shift -->mm (the lighter exhausted return state by ~<!-- BEGIN weight:wt-cg-shift-ex -->660<!-- END weight:wt-cg-shift-ex -->mm).
 
 ![TBS-001 — Weight Analysis: Summary Comparison](assets/weight-analysis-sheet1.png)
 
@@ -193,7 +193,7 @@ is the densest zone.
 
 Weight distribution with full Blue IBCs (top tier) and hinged panel
 deployed to its operational position at the cargo door end.
-CG marker shows the loaded center of gravity at X=<!-- BEGIN weight:wt-ready-x -->3,605<!-- END weight:wt-ready-x -->, Yd=<!-- BEGIN weight:wt-ready-yd -->1,189<!-- END weight:wt-ready-yd -->.
+CG marker shows the loaded center of gravity at X=<!-- BEGIN weight:wt-ready-x -->3,595<!-- END weight:wt-ready-x -->, Yd=<!-- BEGIN weight:wt-ready-yd -->1,189<!-- END weight:wt-ready-yd -->.
 Quadrant weights show the rear-heavy bias from the IBC stack.
 
 ![TBS-001 — Weight Analysis: Camera Ready](assets/weight-analysis-sheet3.png)
@@ -203,8 +203,8 @@ Quadrant weights show the rear-heavy bias from the IBC stack.
 Water has migrated from top-tier Blue IBCs to bottom-tier Brown/Waste IBCs, and ~<!-- BEGIN fact:lost_l -->465<!-- END fact:lost_l --> kg of it has
 been lost to the open process (evaporation, wet-print carryout, unrecovered residual — see
 [water-system report §3](water-system-report.md)), so only ~<!-- BEGIN fact:recovered_l -->1,245<!-- END fact:recovered_l --> kg is recovered. The hinged panel
-is swung ~56° about the pivot to its transport position. Total mass therefore drops to **<!-- BEGIN weight:wt-total-exhausted -->4,808<!-- END weight:wt-total-exhausted --> kg**
-(~<!-- BEGIN weight:wt-mass-drop -->540<!-- END weight:wt-mass-drop --> kg below the loaded state), and the vertical CG drops by <!-- BEGIN weight:wt-mig-dz -->388<!-- END weight:wt-mig-dz -->mm (Z: <!-- BEGIN weight:wt-loadedtx-z -->1,333<!-- END weight:wt-loadedtx-z --> → <!-- BEGIN weight:wt-exhausted-z -->945<!-- END weight:wt-exhausted-z -->mm) as the
+is swung ~56° about the pivot to its transport position. Total mass therefore drops to **<!-- BEGIN weight:wt-total-exhausted -->4,869<!-- END weight:wt-total-exhausted --> kg**
+(~<!-- BEGIN weight:wt-mass-drop -->540<!-- END weight:wt-mass-drop --> kg below the loaded state), and the vertical CG drops by <!-- BEGIN weight:wt-mig-dz -->385<!-- END weight:wt-mig-dz -->mm (Z: <!-- BEGIN weight:wt-loadedtx-z -->1,319<!-- END weight:wt-loadedtx-z --> → <!-- BEGIN weight:wt-exhausted-z -->934<!-- END weight:wt-exhausted-z -->mm) as the
 remaining water settles in the bottom tier. This is the lightest, lowest-CG transport state — never
 the governing case.
 
@@ -214,8 +214,8 @@ the governing case.
 
 The camera-ready water load (1,800 kg in the top-tier Blue IBCs) carried in
 transport configuration — panel swung in, cargo doors closed. The water is in
-the **top** tier, raising the vertical CG to **Z=<!-- BEGIN weight:wt-loadedtx-z -->1,333<!-- END weight:wt-loadedtx-z -->mm** (+<!-- BEGIN weight:wt-mig-dz -->388<!-- END weight:wt-mig-dz -->mm vs the lighter
-exhausted state at <!-- BEGIN weight:wt-exhausted-z -->945<!-- END weight:wt-exhausted-z -->mm). This is the worst-case transport vertical CG.
+the **top** tier, raising the vertical CG to **Z=<!-- BEGIN weight:wt-loadedtx-z -->1,319<!-- END weight:wt-loadedtx-z -->mm** (+<!-- BEGIN weight:wt-mig-dz -->385<!-- END weight:wt-mig-dz -->mm vs the lighter
+exhausted state at <!-- BEGIN weight:wt-exhausted-z -->934<!-- END weight:wt-exhausted-z -->mm). This is the worst-case transport vertical CG.
 
 ![TBS-001 — Weight Analysis: Loaded Transport](assets/weight-analysis-sheet5.png)
 
@@ -229,10 +229,10 @@ All four states are well within the <!-- BEGIN weight:wt-gross-kg -->30,480<!-- 
 
 | State | Total (kg) | Margin (kg) | Utilization |
 |-------|-----------|------------|-------------|
-| Dry | <!-- BEGIN weight:wt-dry-total -->3,548<!-- END weight:wt-dry-total --> | <!-- BEGIN weight:wt-iso-dry-margin -->26,932<!-- END weight:wt-iso-dry-margin --> | <!-- BEGIN weight:wt-iso-dry-util -->11.6<!-- END weight:wt-iso-dry-util -->% |
-| Camera Ready | <!-- BEGIN weight:wt-ready-total -->5,348<!-- END weight:wt-ready-total --> | <!-- BEGIN weight:wt-iso-ready-margin -->25,132<!-- END weight:wt-iso-ready-margin --> | <!-- BEGIN weight:wt-iso-ready-util -->17.5<!-- END weight:wt-iso-ready-util -->% |
-| Materials Exhausted | <!-- BEGIN weight:wt-exhausted-total -->4,808<!-- END weight:wt-exhausted-total --> | <!-- BEGIN weight:wt-iso-exhausted-margin -->25,672<!-- END weight:wt-iso-exhausted-margin --> | <!-- BEGIN weight:wt-iso-exhausted-util -->15.8<!-- END weight:wt-iso-exhausted-util -->% |
-| Loaded Transport | <!-- BEGIN weight:wt-loadedtx-total -->5,348<!-- END weight:wt-loadedtx-total --> | <!-- BEGIN weight:wt-iso-loadedtx-margin -->25,132<!-- END weight:wt-iso-loadedtx-margin --> | <!-- BEGIN weight:wt-iso-loadedtx-util -->17.5<!-- END weight:wt-iso-loadedtx-util -->% |
+| Dry | <!-- BEGIN weight:wt-dry-total -->3,609<!-- END weight:wt-dry-total --> | <!-- BEGIN weight:wt-iso-dry-margin -->26,871<!-- END weight:wt-iso-dry-margin --> | <!-- BEGIN weight:wt-iso-dry-util -->11.8<!-- END weight:wt-iso-dry-util -->% |
+| Camera Ready | <!-- BEGIN weight:wt-ready-total -->5,409<!-- END weight:wt-ready-total --> | <!-- BEGIN weight:wt-iso-ready-margin -->25,071<!-- END weight:wt-iso-ready-margin --> | <!-- BEGIN weight:wt-iso-ready-util -->17.7<!-- END weight:wt-iso-ready-util -->% |
+| Materials Exhausted | <!-- BEGIN weight:wt-exhausted-total -->4,869<!-- END weight:wt-exhausted-total --> | <!-- BEGIN weight:wt-iso-exhausted-margin -->25,611<!-- END weight:wt-iso-exhausted-margin --> | <!-- BEGIN weight:wt-iso-exhausted-util -->16.0<!-- END weight:wt-iso-exhausted-util -->% |
+| Loaded Transport | <!-- BEGIN weight:wt-loadedtx-total -->5,409<!-- END weight:wt-loadedtx-total --> | <!-- BEGIN weight:wt-iso-loadedtx-margin -->25,071<!-- END weight:wt-iso-loadedtx-margin --> | <!-- BEGIN weight:wt-iso-loadedtx-util -->17.7<!-- END weight:wt-iso-loadedtx-util -->% |
 
 The container never reaches a fifth of its rated gross in any state.
 There is no structural concern from a gross weight perspective.
@@ -253,20 +253,20 @@ plumbing rather than a near-side counterweight board.
 ### 6.3 Front-Rear Balance
 
 The dry/transport state has a front-biased split (<!-- BEGIN weight:wt-dry-fr -->52.9<!-- END weight:wt-dry-fr -->/<!-- BEGIN weight:wt-dry-rr -->47.1<!-- END weight:wt-dry-rr -->%), with CG at
-X=<!-- BEGIN weight:wt-dry-x -->2,748<!-- END weight:wt-dry-x -->mm. This front bias comes from the cargo doors (<!-- BEGIN weight:wt-doors-total -->280<!-- END weight:wt-doors-total --> kg total) being
+X=<!-- BEGIN weight:wt-dry-x -->2,747<!-- END weight:wt-dry-x -->mm. This front bias comes from the cargo doors (<!-- BEGIN weight:wt-doors-total -->280<!-- END weight:wt-doors-total --> kg total) being
 in their closed position at X≈−70mm, pulling the CG toward the cargo door
 end. The hinged panel is also swung ~56° about the pivot, keeping its mass
 in the front (door-end) half.
 
 When liquids are added and the panel and doors are deployed (camera ready),
-the CG shifts rearward to X=<!-- BEGIN weight:wt-ready-x -->3,605<!-- END weight:wt-ready-x -->mm (~<!-- BEGIN weight:wt-cg-shift -->855<!-- END weight:wt-cg-shift -->mm past the dry CG). The doors
+the CG shifts rearward to X=<!-- BEGIN weight:wt-ready-x -->3,595<!-- END weight:wt-ready-x -->mm (~<!-- BEGIN weight:wt-cg-shift -->845<!-- END weight:wt-cg-shift -->mm past the dry CG). The doors
 swing open flat against the side walls (X=0–1,221mm), redistributing
 <!-- BEGIN weight:wt-doors-total -->280<!-- END weight:wt-doors-total --> kg from X≈−70 to X≈610, while 1,800 kg of water loads in the IBC stack
-zone (X=4,693–5,893mm). This creates a <!-- BEGIN weight:wt-ready-fr -->35.1<!-- END weight:wt-ready-fr -->/<!-- BEGIN weight:wt-ready-rr -->64.9<!-- END weight:wt-ready-rr -->% front/rear split — the heavy
+zone (X=4,693–5,893mm). This creates a <!-- BEGIN weight:wt-ready-fr -->35.3<!-- END weight:wt-ready-fr -->/<!-- BEGIN weight:wt-ready-rr -->64.7<!-- END weight:wt-ready-rr -->% front/rear split — the heavy
 1,000L totes sit at the sealed end.
 
 **Transport implication:** When loaded for transport (materials exhausted,
-doors closed), the container's CG is at <!-- BEGIN weight:wt-cg-lengthpct -->57.9<!-- END weight:wt-cg-lengthpct -->% of the length from the cargo
+doors closed), the container's CG is at <!-- BEGIN weight:wt-cg-lengthpct -->57.8<!-- END weight:wt-cg-lengthpct -->% of the length from the cargo
 door end, so the load balances on a trailer with the rear (sealed) end over or
 near the trailer axle(s).
 
@@ -274,20 +274,20 @@ near the trailer axle(s).
 
 The most significant finding is the **vertical CG migration** between states:
 
-- **Loaded (top-tier water):** Z_cg = <!-- BEGIN weight:wt-loadedtx-z -->1,333<!-- END weight:wt-loadedtx-z -->mm (1,800 kg of water in top-tier IBCs)
-- **Materials Exhausted:** Z_cg = <!-- BEGIN weight:wt-exhausted-z -->945<!-- END weight:wt-exhausted-z -->mm (<!-- BEGIN fact:recovered_l -->1,245<!-- END fact:recovered_l --> kg of recovered water in bottom-tier IBCs)
-- **ΔZ = −<!-- BEGIN weight:wt-mig-dz -->388<!-- END weight:wt-mig-dz -->mm** (CG drops ~<!-- BEGIN weight:wt-mig-dz -->388<!-- END weight:wt-mig-dz -->mm during a session)
+- **Loaded (top-tier water):** Z_cg = <!-- BEGIN weight:wt-loadedtx-z -->1,319<!-- END weight:wt-loadedtx-z -->mm (1,800 kg of water in top-tier IBCs)
+- **Materials Exhausted:** Z_cg = <!-- BEGIN weight:wt-exhausted-z -->934<!-- END weight:wt-exhausted-z -->mm (<!-- BEGIN fact:recovered_l -->1,245<!-- END fact:recovered_l --> kg of recovered water in bottom-tier IBCs)
+- **ΔZ = −<!-- BEGIN weight:wt-mig-dz -->385<!-- END weight:wt-mig-dz -->mm** (CG drops ~<!-- BEGIN weight:wt-mig-dz -->385<!-- END weight:wt-mig-dz -->mm during a session)
 
 This is an inherent self-stabilizing feature of the 2×2 IBC stack design.
 1,800 kg of clean water is loaded into the top-tier Blue IBCs and processed during a
 session; ~<!-- BEGIN fact:recovered_l -->1,245<!-- END fact:recovered_l --> kg is recovered into the bottom-tier Brown/Waste IBCs and ~<!-- BEGIN fact:lost_l -->465<!-- END fact:lost_l --> kg is
-lost to the open process, so total mass drops from <!-- BEGIN weight:wt-total-loaded -->5,348<!-- END weight:wt-total-loaded --> to **<!-- BEGIN weight:wt-total-exhausted -->4,808<!-- END weight:wt-total-exhausted --> kg**. The water that
+lost to the open process, so total mass drops from <!-- BEGIN weight:wt-total-loaded -->5,409<!-- END weight:wt-total-loaded --> to **<!-- BEGIN weight:wt-total-exhausted -->4,869<!-- END weight:wt-total-exhausted --> kg**. The water that
 remains migrates from the top tier to the bottom tier, dropping the center of gravity by
-<!-- BEGIN weight:wt-mig-dz -->388<!-- END weight:wt-mig-dz -->mm and improving stability through the session.
+<!-- BEGIN weight:wt-mig-dz -->385<!-- END weight:wt-mig-dz -->mm and improving stability through the session.
 
 ### 6.5 Walkway Weight Sensitivity
 
-The walkway system contributes <!-- BEGIN weight:wt-walkway-total -->145<!-- END weight:wt-walkway-total --> kg (<!-- BEGIN weight:wt-walkway-pct -->4.1<!-- END weight:wt-walkway-pct -->% of dry weight), making it the
+The walkway system contributes <!-- BEGIN weight:wt-walkway-total -->203<!-- END weight:wt-walkway-total --> kg (<!-- BEGIN weight:wt-walkway-pct -->5.6<!-- END weight:wt-walkway-pct -->% of dry weight), making it the
 largest structural subsystem. The deck grating —
 1" (25mm) molded GRP (fiberglass) at ≈12.7 kg/m² — is the largest single line in the
 walkway; GRP is specified for corrosion immunity in the wet photo-chemistry

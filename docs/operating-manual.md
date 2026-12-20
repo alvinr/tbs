@@ -748,7 +748,7 @@ For deep cleaning or nozzle service, lift out the right walkway grate and extrac
 | Every use | Visually inspect ratchet strap tension before transport |
 | Every 10 prints | Inspect the tote top caps and outlet shutoffs for drips; tighten or replace the gasket |
 | Every 10 prints | Check external camlock fittings for cross-threading; clean dust caps |
-| Every 6 months | Inspect lashing-ring and end-wall D-ring welds for cracking; load-test straps |
+| Every 6 months | Inspect the front lash-ring and end-wall D-ring welds for cracking; check the side-gap D-ring plate bolts are tight (~90 N·m) and their exterior sealant intact; load-test straps |
 | Every 6 months | Inspect lashing rings + ratchet straps for wear; re-tension straps |
 | Annually | Inspect frame welds (all joints) for fatigue cracking |
 | Annually | Touch up paint on frame where chipped or rusted |

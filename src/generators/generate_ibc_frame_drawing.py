@@ -48,7 +48,7 @@ from tbs_constants import WALL_SLEEVE_OD, IBC_CJ_SLEEVE_OD, IBC_CJ_SLEEVE_ID, IB
 from tbs_constants import C_WID, C_HGT, IBC_COL_X, IBC_W, IBC_D, IBC_H_1000, IBC_H_STK_1000, BLUE_IBC_Y, IBC_FAR_Y, IBC_PALLET_H, IBC_CAGE_TUBE_D, IBC_CAGE_RAIL_W, IBC_CAGE_INSET, IBC_BOTTLE_INSET_X, IBC_BOTTLE_INSET_Y, IBC_VALVE_Z, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T, IBC_FOOT_PLATE_D, IBC_FOOT_BOLT_EDGE, FLOOR_PLATE_T, IBC_FOOT_BOLT_D, IBC_FOOT_BOLT_PCD, IBC_FOOT_BOLT_N, IBC_FRONT_FOOT_DX, IBC_FRONT_BAR_W, IBC_FRONT_BAR_D, PANEL_FRAME_TOP_Z, WALKWAY_H, WALKWAY_GRATE_T, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, DIAGRAMS_DIR
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_shape, fmt_tube, wood_screw_shank
-from tbs_constants import (WALL_T, IBC_FRAME_T, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, IBC_LASH_RING_YDS, IBC_CJ_PLATE_T, IBC_CJ_PLATE_W,
+from tbs_constants import (WALL_T, IBC_FRAME_T, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL_W, IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, IBC_CJ_PLATE_T, IBC_CJ_PLATE_W,
                            IBC_CJ_PLATE_DROP, IBC_WH_BOLT_L, IBC_CJ_BOLT_L, IBC_WELD_LEG, M12_CLR_D, M12_D,
                            M12_HEAD_AF, M12_HEAD_H, M12_WASHER_OD, M12_WASHER_T, M12_SPLIT_OD, M12_SPLIT_T, M12_NUT_AF, M12_NUT_H,
                            M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H, WALL_SLEEVE_L, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T)
@@ -115,7 +115,7 @@ RING_WLL_LB = 6600
 RING_BASE_W, RING_BASE_T = 21, 10   # integral weld base, as drawn (schematic — no McMaster base drawing on file)
 C_SEAL     = "#2E6B3A"     # exterior wall-bolt sealant bead
 SEAL_LEG   = 3             # sealant fillet, drawn
-LASH_RING_YDS = IBC_LASH_RING_YDS   # ring Yd stations on the lower bar of each tier (2 per bar, 4 per tier)
+LASH_RING_YDS = IBC_LASH_RING_YDS   # ring Yd stations on the top tier's lower bar (2 per bar)
 N_LASH_RINGS  = ibc_frame_cutlist.N_LASH_RINGS
 
 # Access gate
@@ -536,10 +536,9 @@ def sheet1():
     for bz in IBC_BAR_ZS:
         _wall_hanger(0, +1, bz)
         _wall_hanger(C_WID, -1, bz)
-    for ydh in LASH_RING_YDS:    # weld-on lashing rings on the lower bar of each tier (2 per bar, 4 per tier) — matches 3D
-        for bz in IBC_BAR_ZS[::2]:
-            ax.add_patch(Circle(((ydh), (bz + IBC_FRONT_BAR_W / 2)), (RING_ID + RING_T) / 2,
-                                fc="none", ec=C_STEEL, lw=2.0, zorder=11))
+    for ydh in LASH_RING_YDS:    # weld-on lashing rings on the top tier's lower bar (2 per bar) — matches 3D
+        ax.add_patch(Circle(((ydh), (IBC_LASH_RING_BAR_Z + IBC_FRONT_BAR_W / 2)), (RING_ID + RING_T) / 2,
+                            fc="none", ec=C_STEEL, lw=2.0, zorder=11))
 
     # ── Each bar's CORRIDOR-END connection (BC-C): the L-cleat's front plate runs on across the upright's front face and
     #    is welded there along its top + bottom edges (W3); 2 self-drillers fix it to the bar.  (Details on Sheet 4.)
@@ -633,7 +632,7 @@ def sheet1():
 
     leader(ax, (NEAR_COL_R - 60), (IBC_BAR_ZS[-1] + FRAME_RHS / 2),
            (NEAR_COL_R - 70), (1800),
-           f"FRONT RETAINING BARS (×{N_BAR}, 2/tier)\n{BAR_STOCK} RHS at IBC front\n({fmt_mm(TOTE_X_L)} gap), Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]} — slide-stop\n+ weld-on ring lash points",
+           f"FRONT RETAINING BARS (×{N_BAR}, 2/tier)\n{BAR_STOCK} RHS at IBC front\n({fmt_mm(TOTE_X_L)} gap), Z{IBC_BAR_ZS[0]}/{IBC_BAR_ZS[1]} + Z{IBC_BAR_ZS[2]}/{IBC_BAR_ZS[3]} — slide-stop\n+ weld-on ring lash points (top tier)",
            color=C_OUT, fs=5.5, ha="left", va="bottom",
            arrow_style="-|>", font=FONT)
 
@@ -1222,9 +1221,9 @@ def sheet4():
     draw_dim_h(ax, PF(CLEAT_LEN_C, 0)[0], PF(CLEAT_FP_LEN_C, 0)[0], zbot - 10, fmt_mm(FRAME_RHS), fs=5, font=FONT, above=False)
     draw_dim_h(ax, PF(0, 0)[0], PF(CLEAT_FP_LEN_C, 0)[0], zbot - 30, f"{fmt_mm(CLEAT_FP_LEN_C)} FRONT PLATE", fs=5, font=FONT, above=False)
 
-    # ── DETAIL C — FRONT-BAR LASH RINGS: base on the bar's FRONT face at mid-height (as the 3D); 2 per bar, 4 per tier ──
+    # ── DETAIL C — FRONT-BAR LASH RINGS: base on the bar's FRONT face at mid-height (as the 3D); 2 per bar, top tier only ──
     lx0, ly0 = 940, 470
-    _dcell(ax, lx0, ly0, 400, 380, f"DETAIL C — LASH RINGS (2/bar, 4/tier, ×{N_LASH_RINGS}, W4)")
+    _dcell(ax, lx0, ly0, 400, 380, f"DETAIL C — LASH RINGS (2/bar, top tier, ×{N_LASH_RINGS}, W4)")
     KC = 1.8
     sx0, sz0 = lx0 + 75, ly0 + 175                                 # END SECTION: bar front face (X) / bar bottom (Z)
     BW, BD = IBC_FRONT_BAR_W, IBC_FRONT_BAR_D
@@ -1259,7 +1258,7 @@ def sheet4():
     draw_dim_h(ax, fx(LASH_RING_YDS[1]), fx1_, zd, fmt_mm(NEAR_COL_R - LASH_RING_YDS[1]), fs=5.2, font=FONT, above=False)
     ax.text(fx0_, fz0 + BW * KE + 8, "inside plate", fontsize=4.8, ha="left", color=C_DIM, **FONT)
     ax.text(fx1_, fz0 + BW * KE + 8, "upright face", fontsize=4.8, ha="right", color=C_DIM, **FONT)
-    ax.text((fx0_ + fx1_) / 2, ly0 + 40, "on the LOWER bar of each tier;\nfar bar = mirror; Yd not to scale",
+    ax.text((fx0_ + fx1_) / 2, ly0 + 40, "on the top tier's LOWER bar only;\nfar bar = mirror; Yd not to scale",
             fontsize=5, ha="center", va="top", color=C_DIM, **FONT)
 
     # ── DETAIL D — REAR-PANEL BRACKET, PLAN SECTION at a bracket height: ONE piece of angle, its leg on the back
@@ -1611,9 +1610,9 @@ def sheet6():
         ax.add_patch(Rectangle((xRo, bz), wallR - xRo, 24, fc=C_STEEL, ec=C_OUT, lw=1.2, zorder=6))     # FAR bar
         ax.add_patch(Rectangle((xLo - 24, bz - 11), 24, 11, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=7))    # near cleat leg (outside edge)
         ax.add_patch(Rectangle((xRo, bz - 11), 24, 11, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=7))         # far cleat leg (outside edge)
-    for bz in (210, 480):                              # lashing rings — 4 per tier (2 near bar + 2 far bar) × 2 tiers = 8
-        for rx in (310, 450, 824, 1000):
-            ax.add_patch(Circle((rx, bz + 12), 13, fc="none", ec=C_OUT, lw=1.8, zorder=8))
+    ring_bz6 = bar_zs[2]                               # lashing rings — 4 on the top tier's lower bars (2 near + 2 far)
+    for rx in (310, 450, 824, 1000):
+        ax.add_patch(Circle((rx, ring_bz6 + 12), 13, fc="none", ec=C_OUT, lw=1.8, zorder=8))
     ax.text((xLi + xRi) / 2 + 20, zb + (zt - zb) / 2, "CORRIDOR\n(rings tie\nthe uprights)", fontsize=5.0, ha="center", va="center", color=C_DIM, **FONT)
     leader(ax, xL, zt, xL - 20, zt + 80, "NEAR\nUPRIGHT", fs=5.3, font=FONT, ha="center", va="bottom", color=C_DIM)
     leader(ax, xR, zt, xR + 10, zt + 80, "FAR\nUPRIGHT", fs=5.3, font=FONT, ha="center", va="bottom", color=C_DIM)
@@ -1644,10 +1643,9 @@ def sheet6():
             ax.add_patch(Rectangle((px0, bz - leg_h6), upw, bar_h6 + leg_h6, fc=C_STEEL, ec=C_OUT, lw=0.9, alpha=0.55, zorder=7.5))   # front plate on the upright
             _weld_tick(ax, px0 + upw / 2, bz + bar_h6, side='up', size=4)
             _weld_tick(ax, px0 + upw / 2, bz - leg_h6, side='down', size=4)
-    # W4 — lashing ring↔bar: ALL 8 (4 per tier × 2 tiers)
-    for bz in (210, 480):
-        for rx in (310, 450, 824, 1000):
-            _weld_tick(ax, rx, bz + 12, side='up', size=4)
+    # W4 — lashing ring↔bar: ALL 4 (top tier)
+    for rx in (310, 450, 824, 1000):
+        _weld_tick(ax, rx, ring_bz6 + 12, side='up', size=4)
     # W7 — rear-panel bracket leg↔BACK upright inboard face (ghost pair): 3 per upright at the shirt spacer-block heights
     zs7 = lambda Z: zb + (Z / cwp.TOP_Z) * (zt - zb)
     for ux, side, zs in ((xLi + bxo, 'right', cwp.SHIRT_CLEAT_Z), (xRi + bxo, 'left', cwp.SHIRT_CLEAT_Z_FAR)):
@@ -1658,7 +1656,7 @@ def sheet6():
     leader(ax, xRi, zb + rail_h / 2, xR + 140, zb - 40, f"W9 (×{N_W9} front bottom\nrail ends)", fs=6.6, font=FONT, ha="left", va="top")
     leader(ax, xLo, zb, xLo - 130, zb - 30, "W2 (×4 feet)", fs=6.6, font=FONT, ha="right")
     leader(ax, xRo - upw / 2, bar_zs[2] + bar_h6 + 4, xRo + 130, 430, f"W3 (×{N_BAR} cleats,\ntop + bottom edges)", fs=6.6, font=FONT, ha="left")
-    leader(ax, 310, 210 + 12, 230, 120, f"W4 (×{N_LASH_RINGS} rings)", fs=6.6, font=FONT, ha="right")
+    leader(ax, 310, ring_bz6 + 12, 230, 400, f"W4 (×{N_LASH_RINGS} rings,\ntop tier)", fs=6.6, font=FONT, ha="right")
     leader(ax, xRi + bxo, zs7(cwp.SHIRT_CLEAT_Z_FAR[-1] + cwp.SHIRT_CLEAT_H / 2) + bzo, xR + bxo + 60, zt - 40,
            "W7 (×6 rear-panel brackets,\nback pair inboard faces)", fs=6.6, font=FONT, ha="left")
     ax.text(670, -18, "W5 — wall-hanger L-cleat↔inside plate (off-frame; see Plate Schedule, Plate 3)   ·   "
@@ -1815,7 +1813,7 @@ def sheet7():
         f"2. Floor feet (×4): {FOOT_PLATE}×{fmt_num(FOOT_PLATE_D)}×{FOOT_PLATE_T}mm plate welded to each leg base, flush with its tote-side face; each bolts ({FOOT_BOLT_N}× M12 in the corridor-side tab, FA2) to the corridor-only floor-anchor sub-plate (FA1 → cross-members; §3.6). Front feet shift +{fmt_mm(IBC_FRONT_FOOT_DX)} clear of the tray.",
         f"3. Front retaining bars (×{N_BAR}, {BAR_STOCK} RHS, 2/tote face, front face flush with the uprights' front face): each end drops into a {BC_PLATE} plate L-cleat and is held by {IBC_BC_SCREW_N}× #12-14 × {fmt_in(IBC_BC_SCREW_L)} self-drillers through Ø{SCREW_CLR:g} holes in its front plate into the bar's front wall — corridor end BC-C (front plate laps the upright, welded W3), wall end BC-W (L welded to the {HANGER_T}mm inside wall plate, W5). Nothing passes through the bar or past the tote face.",
         f"4. Wall hangers (×{N_BAR}): the inside plate + a {WH_PLATE}×{ibc_frame_cutlist.EXT_PLATE_T}mm EXTERIOR backing plate clamp the container wall with 2× M12×{IBC_WH_BOLT_L} (WH, hex heads outside, {fmt_mm(BACK_BOLT_PITCH)} pitch); a steel crush sleeve on each bolt fills the corrugation hollow so the preload cannot collapse it.",
-        f"5. Weld-on lashing rings (×{N_LASH_RINGS}, 2 per bar) on the lower front bar of each tier (Detail B); 2× 2\" ratchet straps over each stack, {STRAP_ASSY_WLL_KG:,} kg assembly WLL.",
+        f"5. Weld-on lashing rings (×{N_LASH_RINGS}, 2 per bar) on the top tier's lower front bar only (Detail B) — the strap front ends; the bottom tier carries none. 2× 2\" ratchet straps over each stack, {STRAP_ASSY_WLL_KG:,} kg assembly WLL; their wall ends hook the end-wall D-rings (stacking Sheet 2).",
         "6. Grind zinc back at every weld zone. Deburr all holes; break sharp edges. Finish after welding: Rust-Oleum Stops Rust primer + enamel (§3.8).",
         f"7. Total frame weight: ~{int(ibc_frame_cutlist.frame_weight_kg() + 0.5)} kg — every frame member in the table above (section × length × {ibc_frame_cutlist.RHO_STEEL:,} kg/m³) + M12 + BC self-driller hardware + 8% weld/primer + the {IBC_MAT_N_STRIPS} friction-mat strips; the walkway arm weldments are carried in the walkway weight.",
     ], 30, r2 - 400, spacing=24, fs=6.6, font=FONT, width=1300, wrap=200)

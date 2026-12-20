@@ -25,6 +25,9 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Polygon, Rectangle, Circle
 
 from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, SP2_CLEAR_D, SP2_SCREW_HEAD_D
+from tbs_constants import (IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_EDGE, IBC_ENDWALL_BOLT_DZ,
+                           IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_L, IBC_ENDWALL_DRING_OFF,
+                           LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W)
 from tbs_constants import (M12_D, M12_HEAD_AF, M12_HEAD_H, M12_WASHER_OD, M12_WASHER_T, M12_NYLOC_SS_AF, M12_NYLOC_SS_H,
                            IBC_BC_SCREW_D, IBC_BC_SCREW_L, IBC_BC_SCREW_HEAD_D, IBC_BC_SCREW_HEAD_H, IBC_BC_SCREW_N,
                            IBC_FRONT_BAR_T, IBC_WELD_LEG, FLOOR_BOLT_L, FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH, FLOOR_PLATE_T,
@@ -401,7 +404,7 @@ def sheet3():
     fig, ax = plt.subplots(figsize=(16.5, 11.6))
     fig.patch.set_facecolor(BG); ax.set_facecolor(BG)
     ax.set_xlim(-20, 1360); ax.set_ylim(-170, 800); ax.set_aspect("equal"); ax.axis("off")
-    ax.text(670, 778, "PLATE FABRICATION SCHEDULE — WALL L-CLEAT, SUB-PLATE, RIBBON BEAM", fontsize=12,
+    ax.text(670, 778, "PLATE FABRICATION SCHEDULE — WALL L-CLEAT, SUB-PLATE, RIBBON BEAM, END-WALL D-RING", fontsize=12,
             fontweight="bold", ha="center", **FONT)
     lh, lv = _G["cleat_legs"]                                  # L legs: horizontal (incl. front plate) × front-plate height
     hole_z = CLEAT_T + SCREW_Z                                 # BC-W screw holes up from the L underside (bar mid-height)
@@ -510,17 +513,46 @@ def sheet3():
     ax.text(px + spL / 2, py + spW + 12, "FAR-COLUMN EDGE", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
     ax.text(px + spL / 2, py + 10, "NEAR-COLUMN EDGE (datum)", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
 
-    _scale_bar(ax, 1080, 20)
+    # ── PLATE 10 — END-WALL D-RING INSIDE PLATE + EXTERIOR BACKING PLATE (drawn lying along X; vertical in service) ──
+    p10x, p10y, p10w, p10h = 920, -165, 420, 240
+    _panel(ax, p10x, p10y, p10w, p10h, "PLATE 10 — END-WALL D-RING PLATES",
+           f"inside A36 {fmt_in(IBC_ENDWALL_PLATE_W)} × {fmt_in(IBC_ENDWALL_PLATE_T)} bar · backing {IBC_ENDWALL_BACKING_T}mm · ×{_QTY['End-wall D-ring inside plate']} each")
+    L10, e10, dz10 = IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_EDGE, IBC_ENDWALL_BOLT_DZ
+    ix, iy = p10x + 60, p10y + 132                                   # inside plate face (length along X)
+    iw = IBC_ENDWALL_PLATE_W
+    ax.add_patch(Rectangle((ix, iy), L10, iw, **_MONO))
+    ax.add_patch(Rectangle((ix + L10 / 2 - LT_STAY_RING_BASE_L / 2, iy + iw / 2 - LT_STAY_RING_BASE_W / 2), LT_STAY_RING_BASE_L,
+                           LT_STAY_RING_BASE_W, fc="none", ec=C_OUT, lw=0.9, ls="--", zorder=6))   # 3028T31 clip, welded W4
+    for hx_ in (e10, L10 - e10):
+        _mono_hole(ax, ix + hx_, iy + iw / 2, HOLE_CLR, cl=9)
+    draw_dim_h(ax, ix, ix + e10, iy - 14, fmt_mm(e10), fs=5.2, font=FONT, above=False)
+    draw_dim_h(ax, ix + e10, ix + L10 - e10, iy - 14, fmt_mm(2 * dz10), fs=5.2, font=FONT, above=False)
+    draw_dim_h(ax, ix, ix + L10, iy + iw + 12, fmt_mm(L10), fs=5.5, font=FONT)
+    draw_dim_v(ax, ix - 14, iy, iy + iw, fmt_in(iw), fs=5.2, font=FONT)
+    leader(ax, ix + L10 / 2 + LT_STAY_RING_BASE_L / 2, iy + iw / 2, ix + L10 + 22, iy + iw / 2,
+           "3028T31 clip, W4\n(2in side along\nthe plate)", fs=5, font=FONT)
+    ax.text(ix + L10 / 2, iy - 34, "INSIDE PLATE — 2 holes on the CL", fontsize=5.2, ha="center", **FONT, zorder=6)
+    bxx, byy = ix, p10y + 12                                         # exterior backing plate
+    bw10 = IBC_ENDWALL_BACKING_W
+    hole_e = IBC_ENDWALL_DRING_OFF                                   # hole line off the corner-side edge (= the ring CL off the side wall)
+    ax.add_patch(Rectangle((bxx, byy), L10, bw10, **_MONO))
+    for hx_ in (e10, L10 - e10):
+        _mono_hole(ax, bxx + hx_, byy + hole_e, HOLE_CLR, cl=9)
+    draw_dim_v(ax, bxx - 14, byy, byy + hole_e, fmt_mm(hole_e), fs=5.2, font=FONT)
+    draw_dim_v(ax, bxx + L10 + 14, byy, byy + bw10, fmt_mm(bw10), fs=5.2, font=FONT, right=True)
+    ax.text(bxx + L10 / 2, byy + bw10 + 6, "BACKING PLATE — corner-side edge at the bottom", fontsize=5.2, ha="center", **FONT, zorder=6)
+    _scale_bar(ax, 60, -140)
     draw_notes(ax, [
         "NOTES:",
         f"1. Plate 7 holes Ø{cl.SCREW_CLR:g} = #12 clearance; Plate 8 holes are TAPPED M12×1.75 for the foot bolts (FA2), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply first. Deburr; break sharp edges. A36.",
         "2. Plate 8: hole positions from the FRONT edge and the NEAR-COLUMN edge, ±0.5mm on each foot's 2-hole pitch (§3.7). The FA1 TEK clearance holes are drilled on site to the surveyed cross-members — not located here (§3.6).",
         "3. Plate 7 is the Plate 4 L section, cut shorter (no upright lap); its holes are located from the plate (welded) end.",
         "4. Plate 9 ends weld to the long beams (W6); no holes.",
+        f"5. Plate 10: 2× {fmt_dia(HOLE_CLR)} (M12×{IBC_ENDWALL_BOLT_L}), same spacing on both plates; the backing plate's holes sit {fmt_mm(IBC_ENDWALL_DRING_OFF)} off its corner-side edge.",
     ], 930, 380, spacing=17, fs=6.2, font=FONT, width=400, wrap=62)
 
     title_block(ax, f"PLATE SHEET 3 OF {TOTAL_SHEETS}", drawing_title="IBC SUPPORT FRAME",
-                subtitle="PLATE FABRICATION SCHEDULE — WALL L-CLEAT, SUB-PLATE, RIBBON BEAM",
+                subtitle="PLATE FABRICATION SCHEDULE — WALL L-CLEAT, SUB-PLATE, RIBBON BEAM, END-WALL D-RING PLATES",
                 scale_note="1:1 — verify vs the 100 mm scale bar; dims in mm", height=0.04)
     fig.savefig(os.path.join(DIAGRAMS_DIR, "ibc-plate-schedule-sheet3.png"), dpi=DIAGRAM_DPI,
                 bbox_inches="tight", facecolor=BG)

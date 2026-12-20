@@ -26,6 +26,7 @@ is no separate publish step to run afterward.
 
 ## [Unreleased]
 
+- **Tray gutter in 3D; lash rings trimmed; wall plates firmed up.** The 3D processing tray gains the 100mm near-rim gutter falling 1:200 to the center pickup well (matching the 2D sheets). The bottom-tier front lash rings are removed (no strap uses them; 8 D-rings remain). Walkway exterior reinforcing plates widen to 350×200×6mm so each spans two corrugation crests and takes its WW4 stitch welds. The two side-gap end-wall strap D-rings are welded to 5/8in inside plates through-bolted (2× M12×90, crush sleeves, sealant) to exterior backing plates — the wall-hanger joint (stacking Sheet 2 Detail A, plate schedule Plate 10).
 - **Pivot floor plate bolts into weld nuts.** M12×45 through the floor-anchor sub-plate into DIN 929 weld nuts welded under it, each in a Ø24 × 18mm floor-ply counterbore clear of the cross-member (hinged-panel Sheet 18 Detail E, floor-anchor map).
 - **Tote straps reach the end wall.** Each of the 4 straps runs from a top-tier front lash ring over the top tote to a weld-on D-ring (3028T31) on the sealed end wall beside the stack's back corner; inner lash rings move to Yd 800 so the corridor strap clears the deep-box frame. Stacking Sheet 2 adds a side elevation and the D-ring detail; the operating manual checks each strap is hooked at both ends.
 - **IBC small fixes.** CJ crush sleeve specified (1in × 0.188in DOM, 44.8mm, from the wall-sleeve stock); 18-8 M12 nyloc drawn at DIN 985 height (12mm); stale frame comments and dead stacking constants removed.

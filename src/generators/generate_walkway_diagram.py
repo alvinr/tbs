@@ -40,7 +40,9 @@ from tbs_constants import FP_BR_PLATE_W, FP_CORNER_SEAT_PLATE_W, FP_BR_CLEAT_UP_
 from tbs_constants import tray_floor_z, SPRAY_BAR_BEAM_BOT_RISE
 from tbs_constants import (WALKWAY_CLIP_SCREW_D, WALKWAY_CLIP_SCREW_L, WALKWAY_CLIP_CROWN_T, WALKWAY_CLIP_RIVNUT_FLANGE_D,
                            WALKWAY_CLIP_RIVNUT_FLANGE_T, WALKWAY_CLIP_RIVNUT_BODY_D, WALKWAY_CLIP_RIVNUT_L, WALKWAY_CLIP_RIVNUT_DRILL,
-                           CONTAINER_CORR_CREST, CONTAINER_CORR_PITCH, PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_Z_CENTER,
+                           CONTAINER_CORR_CREST, CONTAINER_CORR_PITCH,
+                           WALKWAY_WW4_STITCH_L, WALKWAY_WW4_STITCHES, WALKWAY_BRACKET_PLATE_W, WALKWAY_BRACKET_PLATE_W_WIDE,
+                           PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_Z_CENTER,
                            PROC_TRAY_GUTTER_Z_END, PROC_TRAY_DRAIN_X, tray_gutter_floor_z, spray_beam_bot_z,
                            RWK_CRANK_DEG, RWK_CRANK_MITER_DEG, rwk_crank_corners, WALKWAY_BRACKET_ARM_T,
                            PROC_TRAY_FLOOR_Z_LOW, SPRAY_BAR_BEAM_H)
@@ -54,8 +56,10 @@ _SOFFIT_BEAM_LEG = LEFT_WK_CANT_ARM_Z0 - spray_beam_top_z(0, _LEG_WORST_YD)
 _SOFFIT_RIM_LEG = LEFT_WK_CANT_ARM_Z0 - tray_rim_top_z(0, _LEG_WORST_YD)
 
 _WW = {mark: leg for mark, _joint, leg, _basis in weld_rows()}   # weld mark → leg size (walkway-report §10.2)
-_CREST_NOTE = (f"OPTION (shell welding is acceptable): stitch-weld it (WW4) where it bears on an outer crest flat"
-               f" — {fmt_mm(CONTAINER_CORR_CREST)} flats, {fmt_mm(CONTAINER_CORR_PITCH)} pitch; CONFIRM ON THE REAL WALL.")
+_WW4_NOTE = (f"Centered on the bolt valley, the {fmt_mm(WALKWAY_REINF_W)} plate ({fmt_mm(CONTAINER_CORR_PITCH)} pitch +"
+             f" {fmt_mm(CONTAINER_CORR_CREST)} crest) spans both neighboring outer crest flats in full; stitch-weld it to each"
+             f" (WW4, {WALKWAY_WW4_STITCHES} × {fmt_mm(WALKWAY_WW4_STITCH_L)}, top + bottom edge). Where two neighboring brackets"
+             f" land one pitch apart, cut their plates as one. CONFIRM THE PROFILE ON THE REAL WALL.")
 _CLIP_NOTE = (f"Clips (WF5): Type M saddle clip, A4 M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} into an"
               f" M{WALKWAY_CLIP_SCREW_D} rivet nut (Ø{WALKWAY_CLIP_RIVNUT_DRILL} drill) in the arm top wall.")
 
@@ -93,6 +97,7 @@ C_GRATE = "#A0A0A8"
 C_FRAME = "#808890"
 C_TRAY  = "#A0B0A0"
 C_FLOOR = "#E0DDD8"
+C_REINF = "#C08040"   # exterior reinforcing plate (as the Sheet 2 / 7 sections draw it)
 C_BRKT  = C_STEEL     # bracket fill — unified to the project-standard steel tone (lighter, matches sheet6 + the IBC/film-plane/hingepanel sheets; the darker #707888 was a readability outlier, 2026-08-18)
 
 bbox = dict(boxstyle="round,pad=0.3", fc="white", ec="none", pad=1.5, alpha=0.85)
@@ -709,11 +714,11 @@ def sheet2():
     reinf_yd = -CORR_DEPTH - REINF_T
     ax.add_patch(Rectangle(((reinf_yd), (0)),
                             (REINF_T), (REINF_H),
-                            fc="#C08040", ec=C_OUT, lw=1.0, zorder=4))
+                            fc=C_REINF, ec=C_OUT, lw=1.0, zorder=4))
     leader(ax, (reinf_yd - 1), (REINF_H * 0.62),
            (reinf_yd - 25), (REINF_H * 0.55),
            f"REINFORCING\nPLATE\n{REINF_W}\u00d7{REINF_H}\n\u00d7{fmt_mm(REINF_T)}\n(EXTERIOR)\nWW4 {_WW['WW4'].split(',')[0]}",
-           color="#C08040", fs=5.5,
+           color=C_REINF, fs=5.5,
            ha="center", va="center", arrow_style="-|>", font=FONT)
 
     # ── Processing tray ──────────────────────────────────────────────────────
@@ -966,7 +971,7 @@ def sheet2():
         f"3. Wall is ONE {fmt_mm(CONTAINER_WALL_SHEET_T)} corrugated sheet. Path: head \u2192 flat washer \u2192 reinf plate \u2192 crush sleeve ({fmt_stock(WALL_SLEEVE_OD)} OD/"
         f"{fmt_dia(WALL_SLEEVE_ID)} \u00d7 \u2248{fmt_mm(round(WALL_SLEEVE_L))}, cut to measured depth) \u2192 wall sheet \u2192 bracket \u2192 flat washer \u2192 split lock \u2192 nut."
         f" M12\u00d7{M12_BOLT_L} Gr 8.8; 1\u20132 extra flat washers pad the grip if the corrugation is shallower.",
-        f"4. Reinforcing plate = the bolt-head bearing. {_CREST_NOTE}",
+        f"4. Reinforcing plate = the bolt-head bearing. {_WW4_NOTE}",
         f"5. Gusset reach stops before tray rim at {fmt_mm(PROC_TRAY_YD_NEAR)}.",
         "6. NO legs, NO beam — entire tray floor clear for film loading. Zero tray contact.",
         f"7. {_CLIP_NOTE}",
@@ -1783,8 +1788,8 @@ def sheet7():
     W_ARM_DEPTH = WALKWAY_BRACKET_ARM_H         # 25.4 — arm is a 3×1×0.120 tube
     w_arm_bot   = BRKT_ARM_H - W_ARM_DEPTH       # Z89.6
     W_GUSSET    = WALKWAY_GUSSET_REACH
-    W_REINF_W   = WALKWAY_REINF_W_WIDE   # 120
-    W_REINF_H   = WALKWAY_REINF_H_WIDE   # 200 — = the widened vertical leg (interior + exterior plates same footprint)
+    W_REINF_W   = WALKWAY_REINF_W_WIDE
+    W_REINF_H   = WALKWAY_REINF_H_WIDE   # = the widened vertical leg
 
     # ── Figure ───────────────────────────────────────────────────────────────
     YD_LO = -120
@@ -1832,11 +1837,11 @@ def sheet7():
     reinf_yd = -CORR_DEPTH - REINF_T
     ax.add_patch(Rectangle(((reinf_yd), (0)),
                             (REINF_T), (W_REINF_H),
-                            fc="#C08040", ec=C_OUT, lw=1.0, zorder=4))
+                            fc=C_REINF, ec=C_OUT, lw=1.0, zorder=4))
     leader(ax, (reinf_yd - 1), (W_REINF_H * 0.6),
            (reinf_yd - 8), (W_REINF_H * 0.54),
            f"REINF. PLATE\n{W_REINF_W}×{W_REINF_H}×{fmt_mm(REINF_T)}\n(EXTERIOR)\nWW4 {_WW['WW4'].split(',')[0]}",
-           color="#C08040", fs=5.5,
+           color=C_REINF, fs=5.5,
            ha="right", va="center", arrow_style="-|>", font=FONT)
 
     # ── Processing tray (raised pan, falls 1:200 toward the near rim) ────────
@@ -2036,7 +2041,7 @@ def sheet7():
         f"3. {fmt_mm(W_ARM_W)} arm reach to the grate inner edge.",
         f"4. Gusset same {fmt_mm(W_GUSSET)} reach (tray rim limit).",
         f"5. 4× M12×{M12_BOLT_L} rectangular pattern (2+2) vs 3× triangular on standard bracket; same stack as Sheet 2 (flat washer under the head, flat + split lock under the nut).",
-        f"6. {W_REINF_W}×{W_REINF_H}×{fmt_mm(REINF_T)} reinforcing plate; OPTION: stitch-weld to the outer crests (WW4) — Sheet 2 note 4.",
+        f"6. {W_REINF_W}×{W_REINF_H}×{fmt_mm(REINF_T)} reinforcing plate, stitch-welded to 2 outer crests (WW4) — Sheet 2 note 4.",
         f"7. {n_wide} brackets, one per rib across the widened section; the 2 end ones carry the transition plate (Sheet 8).",
         "8. All other near/far brackets are standard (Sheet 2). Plate face: Sheet 11.",
         "9. Hold-down clips (WF5) into rivet nuts in the arm top wall — Sheet 2 note 7.",
@@ -2681,8 +2686,8 @@ def sheet11():
     # at one scale. Row 1: the two wall-bracket plates + the foot plate. Row 2: the gusset blanks + the
     # right-walkway wall cleat (section + face).
     Z_LO, Z_HI = -165, 265
-    SPANS = [(-WALKWAY_REINF_W / 2 - 60, WALKWAY_REINF_W / 2 + 70),
-             (-WALKWAY_REINF_W_WIDE / 2 - 60, WALKWAY_REINF_W_WIDE / 2 + 80),
+    SPANS = [(-WALKWAY_REINF_W / 2 - 50, WALKWAY_REINF_W / 2 + 70),
+             (-WALKWAY_REINF_W_WIDE / 2 - 50, WALKWAY_REINF_W_WIDE / 2 + 70),
              (-LEFT_WK_CANT_FOOT[0] / 2 - 45, LEFT_WK_CANT_FOOT[0] / 2 + 45)]
     SPANS2 = [(-75, 175), (-135, 165), (-RWK_CLEAT_W / 2 - 75, RWK_CLEAT_W / 2 + 85)]
     from matplotlib.gridspec import GridSpec
@@ -2705,11 +2710,27 @@ def sheet11():
             ax.plot([bx - ch, bx + ch], [bz, bz], color=C_BOLT, lw=0.6, zorder=9)
             ax.plot([bx, bx], [bz - ch, bz + ch], color=C_BOLT, lw=0.6, zorder=9)
 
-    def wall_plate(ax, title, plate_w, vert, t, arm_bot, arm_depth, arm_w, arm_ww, bolts, outline, bolt_z_lo,
+    def wall_plate(ax, title, plate_w, ext_w, vert, t, arm_bot, arm_depth, arm_w, arm_ww, bolts, outline, bolt_z_lo,
                    bolt_x_off, lbls, notes_b):
         pl2, pr2 = -plate_w / 2, plate_w / 2
+        pe2 = ext_w / 2
         ax.text(0, Z_HI - 5, title, ha="center", va="top", fontsize=8, color=C_OUT,
                 fontweight="bold", **FONT, zorder=15)
+        # the EXTERIOR reinforcing plate behind the wall, centered on the bolt valley: its two outer crest flats + WW4 stitches
+        crest_c = CONTAINER_CORR_PITCH / 2
+        for sx_ in (-1, 1):
+            ax.add_patch(Rectangle((sx_ * crest_c - CONTAINER_CORR_CREST / 2, 0), CONTAINER_CORR_CREST, vert,
+                                   fc="#EFE6D8", ec="none", zorder=1))
+            for zz in (0, vert):
+                ax.plot([sx_ * crest_c - WALKWAY_WW4_STITCH_L / 2, sx_ * crest_c + WALKWAY_WW4_STITCH_L / 2], [zz, zz],
+                        color=C_OUT, lw=3.2, solid_capstyle="butt", zorder=7)
+        ax.add_patch(Rectangle((-pe2, 0), ext_w, vert, fc="none", ec=C_REINF, lw=1.3, ls="-.", zorder=2))
+        ax.text(-crest_c, vert / 2, "OUTER CREST", rotation=90, ha="center", va="center", fontsize=5, color=C_DIM, **FONT, zorder=3)
+        draw_dim_h(ax, crest_c - CONTAINER_CORR_CREST / 2, crest_c + CONTAINER_CORR_CREST / 2, vert + 8,
+                   f"{fmt_mm(CONTAINER_CORR_CREST)} CREST", fs=5.5, above=True, font=FONT)
+        leader(ax, crest_c + WALKWAY_WW4_STITCH_L / 2, vert, pe2 + 4, vert + 28,
+               f"WW4 · {_WW['WW4'].split(',')[0]}\n{WALKWAY_WW4_STITCHES} × {fmt_mm(WALKWAY_WW4_STITCH_L)} per crest\n(top + bottom edge)", color=C_OUT, fs=5.2, ha="left", va="bottom",
+               arrow_style="-|>", font=FONT)
         ax.add_patch(Rectangle((pl2, 0), plate_w, vert, fc=C_BRKT, ec=C_OUT, lw=2.0, zorder=5, alpha=0.85))
         # gusset + arm footprints welded on the interior face (hidden from the −Yd view)
         ax.add_patch(Rectangle((-t / 2, 0), t, arm_bot, fc="#606870", ec=C_OUT, lw=1.0, ls="--",
@@ -2720,10 +2741,10 @@ def sheet11():
         ax.add_patch(Rectangle((-arm_w / 2, arm_bot), arm_w, arm_depth, fc="none", ec=C_OUT, lw=1.2, ls="--", zorder=6))
         ax.text(pr2 + 4, (arm_bot + brkt_arm_z) / 2,
                 f"ARM {fmt_in(arm_w)[:-2]}×{fmt_in(arm_depth)} TUBE\n{arm_ww} · {_WW[arm_ww]}\ntop Z={fmt_num(brkt_arm_z)}",
-                ha="left", va="center", fontsize=5, color=C_DIM, **FONT, zorder=15)
+                ha="left", va="center", fontsize=5, color=C_DIM, **FONT, zorder=15, bbox=LBL_BG)
         for z in [grate_bot, grate_top]:
-            ax.plot([pl2 - 10, pr2 + 10], [z, z], color=C_GHOST, lw=0.8, ls=(0, (6, 4)), zorder=3, alpha=0.6)
-        ax.text(pr2 + 4, (grate_bot + grate_top) / 2, f"GRATE\n{fmt_mm(WALKWAY_GRATE_T)}",
+            ax.plot([-pe2 - 10, pe2 + 10], [z, z], color=C_GHOST, lw=0.8, ls=(0, (6, 4)), zorder=3, alpha=0.6)
+        ax.text(pe2 + 4, (grate_bot + grate_top) / 2, f"GRATE\n{fmt_mm(WALKWAY_GRATE_T)}",
                 ha="left", va="center", fontsize=5, color=C_GHOST, **FONT, zorder=15)
         holes(ax, bolts)
         ax.plot(*zip(*outline), color=C_BOLT, lw=0.6, ls=(0, (3, 3)), zorder=7, alpha=0.5)
@@ -2731,8 +2752,8 @@ def sheet11():
             sgn = 1 if bx >= 0 else -1
             tip = (bx + sgn * (HOLE_R_B + 1), bz) if bx != 0 else (0, bz + HOLE_R_B + 1)
             leader(ax, tip[0], tip[1], tx, tz, txt, color=C_BOLT, fs=5.5, ha=ha, va=va,
-                   arrow_style="-|>", font=FONT)
-        dim_x2 = pl2 - 40
+                   arrow_style="-|>", font=FONT, lbl_bg=True)
+        dim_x2 = -pe2 - 22
         draw_dim_v(ax, dim_x2, 0, bolt_z_lo, f"{fmt_mm(bolt_z_lo)}", fs=6.5, right=True, font=FONT)
         draw_dim_v(ax, dim_x2, bolt_z_lo, bolt_z_hi, f"{fmt_mm(bolt_z_hi - bolt_z_lo)}", fs=6.5,
                    right=True, font=FONT)
@@ -2742,20 +2763,21 @@ def sheet11():
                    above=False, lbl_bg=True, font=FONT)
         draw_dim_h(ax, -bolt_x_off, bolt_x_off, bolt_z_lo - 22, f"{fmt_mm(bolt_x_off * 2)}", fs=6.5,
                    above=False, lbl_bg=True, font=FONT)
-        draw_dim_h(ax, pl2, pr2, -16, f"{fmt_mm(plate_w)} PLATE", fs=6, above=False, font=FONT)
+        draw_dim_h(ax, pl2, pr2, -14, f"{fmt_mm(plate_w)} PLATE", fs=6, above=False, font=FONT)
+        draw_dim_h(ax, -pe2, pe2, -32, f"{fmt_mm(ext_w)} EXTERIOR REINFORCING PLATE (behind the wall)", fs=6, above=False, font=FONT)
         ax.text(0, vert + 20, f"MOUNTING PLATE\n{fmt_mm(t)} STEEL · {plate_w}×{fmt_mm(vert)}",
                 ha="center", va="bottom", fontsize=6.5, color=C_OUT, fontweight="bold", **FONT, zorder=15)
         a, b = ax.get_xlim()
-        draw_notes(ax, notes_b, a + 5, -50, spacing=7, fs=5.5, title_fs=6, color=C_DIM,
+        draw_notes(ax, notes_b, a + 5, -58, spacing=7, fs=5.5, title_fs=6, color=C_DIM,
                    title_color=C_OUT, font=FONT, wrap=52, width=b - a - 10)
 
     # ── PANEL 1 — standard bracket plate (Sheet 2) ──────────────────────────
-    BRKT_T, BRKT_VERT, REINF_W = WALKWAY_BRACKET_T, WALKWAY_BRACKET_H, WALKWAY_REINF_W
+    BRKT_T, BRKT_VERT, PLATE_W = WALKWAY_BRACKET_T, WALKWAY_BRACKET_H, WALKWAY_BRACKET_PLATE_W
     BOLT_X_OFF = WALKWAY_BRACKET_BOLT_DX
     bolt_z_lo = WALKWAY_BRACKET_BOLT_Z_LO
     arm_bot = brkt_arm_z - WALKWAY_BRACKET_ARM_H
-    pl2, pr2 = -REINF_W / 2, REINF_W / 2
-    wall_plate(axs[0], "STANDARD BRACKET PLATE — FACE (−Yd)", REINF_W, BRKT_VERT, BRKT_T,
+    pl2, pr2 = -PLATE_W / 2, PLATE_W / 2
+    wall_plate(axs[0], "STANDARD BRACKET PLATE — FACE (−Yd)", PLATE_W, WALKWAY_REINF_W, BRKT_VERT, BRKT_T,
                arm_bot, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_W, "WW1",
                [(-BOLT_X_OFF, bolt_z_lo), (BOLT_X_OFF, bolt_z_lo), (0, bolt_z_hi)],
                [(-BOLT_X_OFF, bolt_z_lo), (BOLT_X_OFF, bolt_z_lo), (0, bolt_z_hi), (-BOLT_X_OFF, bolt_z_lo)],
@@ -2768,20 +2790,20 @@ def sheet11():
                 f"2. Lower pair at Z={fmt_mm(bolt_z_lo)}, X=±{fmt_mm(BOLT_X_OFF)} from CL — centered between plate edge and {fmt_mm(BRKT_T)} gusset.",
                 f"3. Upper bolt at Z={fmt_mm(bolt_z_hi)} (above grating deck Z={fmt_mm(WALKWAY_H)}), centered on gusset CL.",
                 f"4. All holes {fmt_mm(HOLE_D)} clearance for M12 (WF1).",
-                f"5. Exterior reinforcing plate {WALKWAY_REINF_W}×{WALKWAY_REINF_H}×{fmt_mm(WALKWAY_REINF_T)}, same pattern: head outside, nut on the bracket face;"
-                f" OPTION: stitch-weld it (WW4) where it bears on an outer crest flat ({fmt_mm(CONTAINER_CORR_CREST)} on a {fmt_mm(CONTAINER_CORR_PITCH)} pitch — CONFIRM ON THE REAL WALL).",
+                f"5. Exterior reinforcing plate {WALKWAY_REINF_W}×{WALKWAY_REINF_H}×{fmt_mm(WALKWAY_REINF_T)} (dash-dot), the same holes on its CL: head outside, nut on the bracket face."
+                f" Centered on the bolt valley it covers both neighboring outer crest flats; WW4 stitches each, {WALKWAY_WW4_STITCHES} × {fmt_mm(WALKWAY_WW4_STITCH_L)} (Sheet 2 note 4).",
                 "6. Qty 11. Section: Sheet 2.",
                 ])
 
     # ── PANEL 2 — widened bracket plate (Sheet 7) ───────────────────────────
-    W_BRKT_T, W_BRKT_VERT, W_REINF_W = WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_REINF_W_WIDE
+    W_BRKT_T, W_BRKT_VERT, W_PLATE_W = WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_BRACKET_PLATE_W_WIDE
     BOLT_X_OFF_W = WALKWAY_BRACKET_BOLT_DX_WIDE
     bolt_z_lo_w = WALKWAY_BRACKET_BOLT_Z_LO_WIDE
-    pl2, pr2 = -W_REINF_W / 2, W_REINF_W / 2
+    pl2, pr2 = -W_PLATE_W / 2, W_PLATE_W / 2
     n_wide = len([s for s in np.arange(WALKWAY_LEFT_X + WALKWAY_W + WALKWAY_BRACKET_SPACING // 2,
                                        WALKWAY_RIGHT_X, WALKWAY_BRACKET_SPACING)
                   if WALKWAY_NEAR_WIDE_X_L <= s <= WALKWAY_NEAR_WIDE_X_R])
-    wall_plate(axs[1], "WIDENED BRACKET PLATE — FACE (−Yd)", W_REINF_W, W_BRKT_VERT, W_BRKT_T,
+    wall_plate(axs[1], "WIDENED BRACKET PLATE — FACE (−Yd)", W_PLATE_W, WALKWAY_REINF_W_WIDE, W_BRKT_VERT, W_BRKT_T,
                arm_bot, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_W_WIDE, "WW2",
                [(-BOLT_X_OFF_W, bolt_z_lo_w), (BOLT_X_OFF_W, bolt_z_lo_w),
                 (-BOLT_X_OFF_W, bolt_z_hi), (BOLT_X_OFF_W, bolt_z_hi)],
@@ -2797,8 +2819,8 @@ def sheet11():
                 f"2. Lower pair at Z={fmt_mm(bolt_z_lo_w)}, X=±{fmt_mm(BOLT_X_OFF_W)} from CL — centered between plate edge and {fmt_mm(W_BRKT_T)} gusset.",
                 f"3. Upper pair at Z={fmt_mm(bolt_z_hi)} (above grating deck Z={fmt_mm(WALKWAY_H)}), same X offset as the lower pair.",
                 f"4. All holes {fmt_mm(HOLE_D)} clearance for M12 (WF2).",
-                f"5. Exterior reinforcing plate {WALKWAY_REINF_W_WIDE}×{WALKWAY_REINF_H_WIDE}×{fmt_mm(WALKWAY_REINF_T)}, same pattern: head outside, nut on the bracket face;"
-                f" OPTION: stitch-weld it (WW4) where it bears on an outer crest flat ({fmt_mm(CONTAINER_CORR_CREST)} on a {fmt_mm(CONTAINER_CORR_PITCH)} pitch — CONFIRM ON THE REAL WALL).",
+                f"5. Exterior reinforcing plate {WALKWAY_REINF_W_WIDE}×{WALKWAY_REINF_H_WIDE}×{fmt_mm(WALKWAY_REINF_T)} (dash-dot), the same holes on its CL: head outside, nut on the bracket face."
+                f" Same blank as the standard bracket; WW4 stitches each crest, {WALKWAY_WW4_STITCHES} × {fmt_mm(WALKWAY_WW4_STITCH_L)} (Sheet 2 note 4).",
                 f"6. Qty {n_wide}. Section: Sheet 7.",
                 ])
 

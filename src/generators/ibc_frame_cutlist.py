@@ -65,7 +65,7 @@ SUBPLATE_TAIL = 30       # sub-plate run past the back feet' +X edge
 REAR_BRK_H = 60          # rear-panel bracket height (angle length)
 SIDE_BRK_H = 50          # side-panel L-bracket height (angle length)
 RIBBON_BAR = cp.RIBBON_SUP_BAR   # ribbon cross-beam flat bar width × thickness
-N_LASH_RINGS = 8         # weld-on lashing rings (4 Yd stations × 2 tiers)
+N_LASH_RINGS = len(k.IBC_LASH_RING_YDS)   # weld-on lashing rings — the strap front ends, top tier only
 RHO_STEEL = 7850         # kg/m³
 
 
@@ -198,12 +198,28 @@ def members():
                ((f"Ribbon support cross-beam (welded {rw}x{rt} flat bar)", (g["ribbon_L"], rw, rt), g["n_ribbon"]),),
                _kg(rw * rt, g["ribbon_L"]), False),
         Member("Weld-on lashing ring", "forged ring + base", "—", "purchased", N_LASH_RINGS,
-               "not a cut member — on the lower front bar of each tier, W4",
+               "not a cut member — on the top tier's lower front bar (the strap front ends), W4",
                (("D-Ring Holder", None, N_LASH_RINGS),), None, False),
         Member("End-wall D-ring (3028T31)", "forged ring + clip", "—", "purchased", len(k.IBC_ENDWALL_DRING_YDS),
-               f"not a cut member — welded to the sealed END WALL beside each stack's back corner, clip vertical, Z{k.IBC_ENDWALL_DRING_Z}; "
-               "the tote strap's wall end (ibc-stacking Sheet 2)",
+               f"not a cut member — beside each stack's back corner on the sealed END WALL, clip vertical, Z{k.IBC_ENDWALL_DRING_Z}; "
+               f"the {len(k.IBC_ENDWALL_PLATED_YDS)} side-gap rings welded (W4) to their inside plates, the corridor pair to the "
+               "end wall; the tote strap's wall end (ibc-stacking Sheet 2)",
                (("End-wall D-ring 3028T31 clip", None, len(k.IBC_ENDWALL_DRING_YDS)),), None, False),
+        Member("End-wall D-ring inside plate", f"{fmt_in(k.IBC_ENDWALL_PLATE_W)} × {fmt_in(k.IBC_ENDWALL_PLATE_T)} flat bar", A36,
+               f"{fmt_num(k.IBC_ENDWALL_PLATE_H)} mm long", len(k.IBC_ENDWALL_PLATED_YDS),
+               f"in the side gap on the end wall; the D-ring clip welded (W4) at mid-length; 2× Ø{HOLE_CLR} on the CL, "
+               f"{fmt_num(2 * k.IBC_ENDWALL_BOLT_DZ)} mm apart, {k.IBC_ENDWALL_PLATE_EDGE} mm from each end",
+               (("End-wall D-ring inside plate", (k.IBC_ENDWALL_PLATE_T, k.IBC_ENDWALL_PLATE_W, k.IBC_ENDWALL_PLATE_H),
+                 len(k.IBC_ENDWALL_PLATED_YDS)),), _kg(k.IBC_ENDWALL_PLATE_W * k.IBC_ENDWALL_PLATE_T, k.IBC_ENDWALL_PLATE_H)),
+        Member("End-wall D-ring backing plate", f"{k.IBC_ENDWALL_BACKING_T} mm plate", A36,
+               f"{k.IBC_ENDWALL_BACKING_W}×{fmt_num(k.IBC_ENDWALL_PLATE_H)}×{k.IBC_ENDWALL_BACKING_T} mm", len(k.IBC_ENDWALL_PLATED_YDS),
+               f"outside the end wall behind each inside plate (WH backing stock), 2× Ø{HOLE_CLR}; M12×{k.IBC_ENDWALL_BOLT_L} heads outside",
+               (("End-wall D-ring backing plate (ext)", (k.IBC_ENDWALL_BACKING_T, k.IBC_ENDWALL_BACKING_W, k.IBC_ENDWALL_PLATE_H),
+                 len(k.IBC_ENDWALL_PLATED_YDS)),), _kg(k.IBC_ENDWALL_BACKING_W * k.IBC_ENDWALL_PLATE_H, k.IBC_ENDWALL_BACKING_T)),
+        Member("End-wall bolt crush sleeve", f"{fmt_in(k.WALL_SLEEVE_OD)} OD DOM tube", "steel",
+               f"{fmt_num(k.IBC_ENDWALL_SLEEVE_L)} mm", 2 * len(k.IBC_ENDWALL_PLATED_YDS),
+               "one per end-wall D-ring bolt, across the end-wall corrugation hollow; cut each to the MEASURED depth (ibc-wall-sleeve)",
+               (), _kg(_ring(k.WALL_SLEEVE_OD, k.WALL_SLEEVE_ID), k.IBC_ENDWALL_SLEEVE_L), False),
         Member("WH wall-bolt crush sleeve", f"{fmt_in(k.WALL_SLEEVE_OD)} OD DOM tube", "steel",
                f"{fmt_num(k.WALL_SLEEVE_L)} mm", 2 * g["n_bars"],
                f"{fmt_dia(k.WALL_SLEEVE_OD)}/{fmt_dia(k.WALL_SLEEVE_ID)} (1in × 0.188in wall); one per WH through-bolt, across the corrugation "
@@ -241,11 +257,11 @@ def frame_steel_kg():
 
 
 def frame_weight_kg():
-    """IBC restraint-frame weight: the cut-list steel + its hardware (FA2 foot + WH wall M12s, BC-C + BC-W bar
+    """IBC restraint-frame weight: the cut-list steel + its hardware (FA2 foot + WH wall + end-wall D-ring M12s, BC-C + BC-W bar
     self-drillers), plus the weld/primer allowance, plus the friction mats. The weight analysis and frame Sheet 7 both
     read this."""
     g = geometry()
-    n_m12 = len(g["foot_bolts"]) + 2 * g["n_bars"]
+    n_m12 = len(g["foot_bolts"]) + 2 * g["n_bars"] + 2 * len(k.IBC_ENDWALL_PLATED_YDS)
     n_scr = 2 * g["n_bars"] * k.IBC_BC_SCREW_N
     return (frame_steel_kg() + n_m12 * M12_KG + n_scr * BC_SCREW_KG) * WELD_ALLOW + mat_kg()
 

@@ -100,8 +100,8 @@ the Pinhole Wall filter skid, §2.1). The accumulator ACC-01 sits at the column 
 
 All pumps are identical Shurflo 2088-554-144 units: 12VDC, 3.5 GPM, 45 PSI,
 self-priming diaphragm. Vertical mount, ports at the head, 127mm body width ×
-216mm body height × ~114mm protrusion. Each mounts on a stainless 4-bolt bracket
-through the plywood. They sit in a single vertical column in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor;
+216mm body height × ~114mm protrusion. Each screws to the pump shirt through the
+four Ø5 holes in its built-in rubber feet. They sit in a single vertical column in the <!-- BEGIN fact:corridor_width_mm -->270<!-- END fact:corridor_width_mm -->mm corridor;
 P-01 draws both top-tier Blue totes through dip tubes in their top caps, P-02 and P-05 share IBC-3's dip-tube draw (near
 column), and P-03 draws IBC-4's dip tube (far column).
 
@@ -564,8 +564,8 @@ space the housing off the ply so the sump bowl hangs free and clears for cartrid
 
 ### 6.2 Pump Mounting
 
-Each Shurflo 2088 mounts on a stainless steel 4-bolt bracket (Shurflo OEM
-accessory) screwed to the pump shirt. Pump body orientation
+Each Shurflo 2088 screws to the pump shirt through the four 0.188in (Ø5) holes
+in its built-in rubber mounting feet ([Shurflo 2088-554-144 drawing](https://www.pumpagents.com/pdf/ShurfloPumps/2088-554-144.pdf)) — no separate bracket. Pump body orientation
 is vertical with ports at the head (top), facing left and
 right. This orientation keeps the column inside the <!-- BEGIN fact:corridor_panel_w_mm -->165<!-- END fact:corridor_panel_w_mm -->mm-wide
 shirt and allows gravity to assist with priming.

@@ -547,7 +547,7 @@ def draw_corridor_panel():
         "10. Side support boards (edge-on here) carry the suction/discharge risers and the S-05 / S-03 drain-pump switch boxes.",
         "11. PIPE: 1/2\" PVC Sch-40 pump runs (solvent-weld) + threaded transitions at components; a braided flex"
         " jumper (gold; dashed where hidden behind the pump) on the first straight leg after each port turn."
-        " Pumps + ACC mount to the shirt on 4-bolt brackets.",
+        " Pumps screw to the shirt through their built-in rubber feet (4 × Ø5).",
         f"12. Pump-base Z (AFF): ACC-01 {cwp.ACC_Z0} · P-01 {cwp.PSTACK['P-01']} · P-02 {cwp.PSTACK['P-04']}"
         f" · P-05 {cwp.PSTACK['P-05']} · P-03 {cwp.PSTACK['P-03']}.",
     ]
@@ -1121,7 +1121,7 @@ def spine_view(side):
     _rect(SHIRTX0, SHIRT_ZB, SHIRTX1 - SHIRTX0, SHIRT_ZT - SHIRT_ZB,
           C_PLYB, lw=1.2, z0=6, alpha=0.85)
     leader(axb, (SHIRTX0 + SHIRTX1) / 2, 480, 4200, 650,
-           f"{fmt_mm(SHIRTX1 - SHIRTX0)} PUMP-MOUNT SHIRT",   # dims + cam-clamp detail live in Note 1
+           f"{fmt_mm(SHIRTX1 - SHIRTX0)} PUMP-MOUNT SHIRT",   # dims + mounting detail live in Note 1
            color="#7A6A40", fs=5.5, ha=_ha("left"), va="center", arrow_style="-|>", font=FB)
     # ~34mm chase gap (shirt back ≈5070 → panel front 5104) + 6 spacer blocks
     for bz in (320, 920, 1560):
@@ -1408,7 +1408,7 @@ def spine_view(side):
     draw_notes(axb, [
         "CORRIDOR PLUMBING PANEL — SPINE SIDE SECTION (looking along Yd):",
         cross_note,
-        f"1. Pumps + ACC-01 mount on the FRONT (−X) of the rear panel, cam-clamped to a {fmt_mm(SHIRTX1 - SHIRTX0)} pump-mount shirt that backs the bodies (X={fmt_num(SHIRTX0)}–{fmt_num(SHIRTX1)}, Z={fmt_num(SHIRT_ZB)}–{fmt_num(SHIRT_ZT)}).",
+        f"1. Pumps + ACC-01 mount on the FRONT (−X) of the rear panel, screwed through their built-in rubber feet (4 × Ø5) to a {fmt_mm(SHIRTX1 - SHIRTX0)} pump-mount shirt that backs the bodies (X={fmt_num(SHIRTX0)}–{fmt_num(SHIRTX1)}, Z={fmt_num(SHIRT_ZB)}–{fmt_num(SHIRT_ZT)}).",
         f"2. A ~{round(PANX - SHIRTX1)}mm chase gap separates the shirt back (X={fmt_num(SHIRTX1)}) and the rear-panel front (X={fmt_num(PANX)}); six ply spacer blocks bridge it.",
         f"3. Rear panel: 18mm ply, X={fmt_num(PANX)}–{fmt_num(PANX1)}, Z={fmt_num(PAN_ZB)}–{fmt_num(PAN_ZT)}. The drain-riser spine is two 18mm ply pieces behind it in the rear corridor: the upper fin teed perpendicular off it (X={fmt_num(PANX)}–{fmt_num(SPX1)}, Z={fmt_num(SPINE_ZB)}–{fmt_num(SPINE_ZT)}) for the X3 / X4 lines and the X1 run, and the lower board on the near side of the risers (X={fmt_num(cwp.LOW_SPINE_X[0])}–{fmt_num(cwp.LOW_SPINE_X[1])}, Z={fmt_num(cwp.LOW_SPINE_Z[0])}–{fmt_num(cwp.LOW_SPINE_Z[1])}).",
         "4. View A (−Yd intake face): the four pump suctions (BV-01/03/02/06), the IBC-4 draw riser up the spine (BV-15 on its wrap), DV-01 + DV-02 waste → IBC-4 merge, the IBC-1 fill and the Blue supply trunk.",

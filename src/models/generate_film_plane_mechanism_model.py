@@ -580,7 +580,7 @@ def corner(tag, cx, fz, zc, cin, side, keep="all"):
         P.append(draw.ruby_box(f"FP far-left EXT plate {tag}", cx - 60, ov.C_WID + ov.WALL_T, botf - 14, 120, _fp_t, sec_h + 24, color=C_STEEL))
         for _bx in (cx - 38, cx + 38):
             for _bz in (botf + 8, botf + sec_h - 8):
-                P.append(draw.ruby_bolt(f"FP far-left bolt M12 {tag} X{int(_bx)} Z{int(_bz)}", _bx, ov.C_WID - FP_RAIL_END_FLANGE_T, _bz, ov.WALL_T + _fp_t + FP_RAIL_END_FLANGE_T, radius=6, axis="y", color=C_STEEL, head="far", nut="base"))   # hex head OUTSIDE (far wall), nut inside
+                P.append(draw.ruby_bolt(f"FP far-left bolt M12 {tag} X{int(_bx)} Z{int(_bz)}", _bx, ov.C_WID - FP_RAIL_END_FLANGE_T, _bz, ov.WALL_T + _fp_t + FP_RAIL_END_FLANGE_T, radius=6, axis="y", color=C_STEEL, head="base", nut="far"))   # hex head INSIDE (clears the carriage plate at FP_Y), nut outside (far wall), nut inside
         # WALL-SEAT SADDLES restored at BOTH left ends (items 330/336): the budgeted ICP-11 saddle
         # (back + exterior plate + seat + gusset + 4× M12 + M8 thumb-screw) the fpm redesign had dropped,
         # leaving a bare gusset/seat block with no wall fixing. Single-sourced from film_plane_saddles

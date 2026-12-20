@@ -1365,10 +1365,10 @@ PARTS: list[Part] = [
               f"— one 8 ft (2,438mm) stick per rail. Load roller face → lip {SKATE_LIP_CLR:.2f}mm. 6061-T6511 square bar ¼in, ±0.010in, 8 ft (McMaster 'Multipurpose 6061 Aluminum' square bar — SKU TO CONFIRM, "
               "8ft ships oversize; Metal Supermarkets / Online Metals cut-to-length the alternates). Est. until quoted."),
     Part("fp-rail-lip-screw", f"M3×0.5 × {FP_LIP_SCREW_L} flat-head (90° countersunk) hex-drive screw, 18-8 SS — rail lip → bottom flange, 100-pack", "fasteners-hardware",
-         "film", 1, "pk", 5, 9, "McMaster-Carr", "Bolt Depot",
+         "film", 1, "pk", 8.77, 8.77, "McMaster-Carr", "Bolt Depot", part_no="92125A130", url="https://www.mcmaster.com/92125A130/",
          spec=f"{2 * sum(len(lip_screw_yds(a, b)) for left in (False, True) for a, b in lip_pieces(left))} of 100 (top + bottom rail each side): "
               f"up through the bottom flange (Ø3.4, 90° csk Ø6.5 on the underside, head flush) into the lip bar tapped M3 thru; {FP_LIP_SCREW_END}mm from each piece end, ≤{FP_LIP_SCREW_PITCH}mm apart. "
-              f"{FP_LIP_SCREW_L - FP_RAIL_WALL_T:.1f}mm of thread in the bar. Loctite 222. SKU TO CONFIRM (McMaster 92125A-series M3×0.5×10); est. until quoted."),
+              f"{FP_LIP_SCREW_L - FP_RAIL_WALL_T:.1f}mm of thread in the bar. Loctite 222. McMaster 92125A130 $8.77/100 (checked 2026-12-20)."),
     Part("fp-rail-lip-fab", "Rail lips — cut 6, drill + countersink the flanges, match-drill + tap the bars (Sheet F2 Detail L)", "fabrication-labor",
          "film", 6, "ea", 8, 15, "Local fab",
          spec="Fab, est. — or by owner. Cut the 6 pieces, clamp each on its flange at the toe, drill Ø2.5 through flange + bar together, open the flange to Ø3.4 + csk Ø6.5 from below, tap the bar M3 thru, deburr, screw on."),
@@ -1408,7 +1408,7 @@ PARTS: list[Part] = [
     Part("bolt-m12x75", "M12×75 hex through-bolt, Grade 8.8 zinc, fully threaded", "fasteners-hardware",
          "film", 8, "ea", 22.8 / 8, 22.8 / 8, "McMaster-Carr", part_no="91280A010",
          url="https://www.mcmaster.com/91280A010/",
-         spec="Far-left flange bracket → far wall (4/bracket ×2). Grip 12mm flange + 30mm corrugation + 8mm exterior plate = 50mm, too long for the M12×70 (only ~1.7mm past the nut) → M12×75: ~6.7mm protruding with a flat washer each end, split-lock and nut. Spec: M12×1.75 coarse, 75mm, fully threaded (catalog table 2026-12-19), Class 8.8, zinc-plated, hex head 19mm A/F — same family as 91280A732. McMaster 91280A010, $11.40/pack of 5 (2026-11-22) → 2 packs for 8. Whole pack costed: 2× 5-pack = $22.80 (2026-12-11 pack audit).",
+         spec="Far-left flange bracket → far wall (4/bracket ×2), fitted from INSIDE: hex head + washer on the flange (clears the carriage plate at FP_Y and the Ø112 hub), washer + split + nut on the exterior plate. Grip 12mm flange + 30mm corrugation + 8mm exterior plate = 50mm, too long for the M12×70 (only ~1.7mm past the nut) → M12×75: ~6.7mm protruding with a flat washer each end, split-lock and nut. Spec: M12×1.75 coarse, 75mm, fully threaded (catalog table 2026-12-19), Class 8.8, zinc-plated, hex head 19mm A/F — same family as 91280A732. McMaster 91280A010, $11.40/pack of 5 (2026-11-22) → 2 packs for 8. Whole pack costed: 2× 5-pack = $22.80 (2026-12-11 pack audit).",
          datasheet="eng-specs/91280A010_Medium-Strength Class 8.8 Steel Hex Head Screw.pdf"),
     Part("wall-bolt-sealant", "Exterior wall-bolt sealant — one-part polyurethane, 10.1 fl oz cartridge (2 cartridges, shared)", "adhesives-finishes",
          "film", 24, "bolt", 2 * 10.0 / 121, 2 * 15.0 / 121, "McMaster-Carr", "Home Depot",

@@ -436,9 +436,9 @@ def spine_profile():
 
 def rear_panel(part="all"):
     """The 18mm exterior-ply REAR panel (recessed into the back-wall opening, flush with the back
-    posts' −X inside face) PLUS the 18mm ply 'shirt' the pumps/ACC clamp to — a backing hard
+    posts' −X inside face) PLUS the 18mm ply 'shirt' the pumps/ACC screw to — a backing hard
     behind the bodies (deepest = the ACC), tied back to the rear-frame ring across the chase.
-    The pumps' integral cam-clamps grip onto it; only short port→riser connectors penetrate it.
+    The pumps screw to it through the 4 Ø5 holes in their built-in rubber feet; only short port→riser connectors penetrate it.
     part="boards" / "clips" split the ply from the spine P-clips (the construction model fits the clips with their pipes)."""
     boards, clips = part in ("all", "boards"), part in ("all", "clips")
     pz0 = S                                      # board bottom = opening edge; board cut to YW_CUT × PH_CUT (shrinks into the opening)

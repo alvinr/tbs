@@ -1604,7 +1604,7 @@ def transport_elev(ax):
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     leader(ax, PIVOT_YD, 30, PIVOT_YD - 150, -50, f"swing PIVOT POST (Ø{PIVOT_POST_OD} CHS)\nanchors the stub — no floor post at the cut",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
-    leader(ax, C_WID + 20, rz0 + 6, C_WID * 0.65, -50, "far-wall FLANGE BRACKET — flange + EXTERIOR plate\n+ 4× M12 (hex heads OUTSIDE); post carries the weight",
+    leader(ax, C_WID + 20, rz0 + 6, C_WID * 0.65, -50, "far-wall FLANGE BRACKET — flange + EXTERIOR plate\n+ 4× M12 (hex heads INSIDE); post carries the weight",
            ha="left", fs=5.8, color=OUT, font=FONT, bbox=LBL_BG)
     ax.text(-320, 252, "LEFT RAIL — TRANSPORT DROP-IN  (bottom rail shown, seen from the cargo-door side; the top rail splits the same way)",
             fontsize=8.5, fontweight="bold", color=OUT, ha="left", va="top", **FONT)
@@ -2017,15 +2017,12 @@ def sheet_e7():
 # ═══════════════════════════════════════════════════════════════════════════════
 def _farleft_stack_clear():
     """Outboard (X = rail − gauge/2) far-left M12 stack vs the Ø post and the Ø hub, in plan: the bolt runs in Yd, the post and hub
-    are vertical, so the plan distance is the true one. Inside the flange: washer → split → nut → bolt tip (the grip uses the
-    corrugation depth, the conservative max). Returns (X overlap of shank vs post, {part: (to post, to hub)})."""
-    from tbs_constants import (FP_FARLEFT_BOLT_L, M12_D, M12_WASHER_OD, M12_WASHER_T, M12_SPLIT_T, M12_NUT_AF, M12_NUT_H,
-                               CONTAINER_CORRUGATION_DEPTH, PIVOT_HUB_OD, FP_CORNER_SEAT_PLATE_T as ext_t)
+    are vertical, so the plan distance is the true one. The bolts go in from INSIDE: only washer → hex head stand proud of the
+    flange (the nut, split washer and bolt tip are outside the wall). Returns (X overlap of shank vs post, {part: (to post, to hub)})."""
+    from tbs_constants import M12_D, M12_WASHER_OD, M12_WASHER_T, M12_HEAD_AF, M12_HEAD_H, PIVOT_HUB_OD
     f = C_WID - FP_RAIL_END_FLANGE_T
-    proud = FP_FARLEFT_BOLT_L - (M12_WASHER_T + ext_t + CONTAINER_CORRUGATION_DEPTH + FP_RAIL_END_FLANGE_T)
-    nut0 = f - M12_WASHER_T - M12_SPLIT_T - M12_NUT_H
     bx = RAIL_X_L - FP_RAIL_WEB / 2
-    parts = {"washer": (f - M12_WASHER_T, M12_WASHER_OD / 2), "nut": (nut0, M12_NUT_AF / math.sqrt(3)), "bolt tip": (f - proud, M12_D / 2)}
+    parts = {"washer": (f - M12_WASHER_T, M12_WASHER_OD / 2), "head": (f - M12_WASHER_T - M12_HEAD_H, M12_HEAD_AF / math.sqrt(3))}
     out = {}
     for k, (y, hw) in parts.items():
         d = math.hypot(max(PIVOT_X - (bx + hw), 0, (bx - hw) - PIVOT_X), max(y - PIVOT_YD, 0))
@@ -2059,14 +2056,14 @@ def sheet_e8():
         axA.add_patch(Rectangle((bx - WALL_SLEEVE_OD / 2, C_WID + CONTAINER_WALL_SHEET_T), WALL_SLEEVE_OD, WALL_T - CONTAINER_WALL_SHEET_T,
                                 fc="#D0D0D8", ec=OUT, lw=0.6, zorder=4.5))                                                        # crush sleeve
         axA.add_patch(Rectangle((bx - 2.5, C_WID - fl_t - 6), 5, WALL_T + fl_t + ext_t + 12, fc=C_BOLT, ec="none", zorder=5))  # shank
-        axA.add_patch(Rectangle((bx - 5.5, C_WID + WALL_T + ext_t), 11, 5.5, fc=C_BOLT, ec=OUT, lw=0.5, zorder=6))            # HEX HEAD — OUTSIDE
-        axA.add_patch(Rectangle((bx - 5, C_WID - fl_t - 5.5), 10, 5.5, fc="#6A6A72", ec=OUT, lw=0.6, zorder=6))               # NUT — INSIDE
-    leader(axA, cx + 38, C_WID - fl_t - 5.5, cx + 78, C_WID - fl_t - 20, "M12 NUTS inside (container)", ha="left", fs=5.0, color=OUT, font=FONT)
+        axA.add_patch(Rectangle((bx - 5, C_WID + WALL_T + ext_t), 10, 5.5, fc="#6A6A72", ec=OUT, lw=0.6, zorder=6))            # NUT — OUTSIDE
+        axA.add_patch(Rectangle((bx - 5.5, C_WID - fl_t - 5.5), 11, 5.5, fc=C_BOLT, ec=OUT, lw=0.5, zorder=6))               # HEX HEAD — INSIDE
+    leader(axA, cx + 38, C_WID - fl_t - 5.5, cx + 78, C_WID - fl_t - 20, "M12 HEX HEADS inside (container)", ha="left", fs=5.0, color=OUT, font=FONT)
     leader(axA, cx - 38 - WALL_SLEEVE_OD / 2, C_WID + WALL_T / 2, 150, C_WID + WALL_T / 2, f"M12×75 · CRUSH SLEEVE\nØ{WALL_SLEEVE_OD}/Ø{WALL_SLEEVE_ID}, cut to depth", ha="center", fs=5.0, color=OUT, font=FONT)
     draw_dim_h(axA, cx - bw / 2, cx + bw / 2, C_WID + fl_t + 44, f"{bw}mm", fs=5.5, font=FONT, above=False)
     draw_dim_h(axA, cx - 38, cx + 38, 2250, f"{FP_RAIL_WEB}mm gauge", fs=5, font=FONT)
     leader(axA, cx + 18, C_WID - fl_t, cx + 82, C_WID - fl_t - 50, "rail END butts the flange INNER face", ha="left", fs=5.2, color=OUT, font=FONT)
-    leader(axA, cx + bw / 2, C_WID + WALL_T + ext_t, cx + 78, C_WID + WALL_T + 15, "exterior plate — hex heads OUTSIDE", ha="left", fs=5.2, color=OUT, font=FONT)
+    leader(axA, cx + bw / 2, C_WID + WALL_T + ext_t, cx + 78, C_WID + WALL_T + 15, "exterior plate — nuts + split washers OUTSIDE", ha="left", fs=5.2, color=OUT, font=FONT)
     leader(axA, cx - 38, C_WID - fl_t + 2, PIVOT_X + PIVOT_POST_OD / 2 + 4, 2316, f"M12 bolts CLEAR\nthe Ø{PIVOT_POST_OD} post", ha="left", fs=5, color=OUT, font=FONT)
     axA.text(230, 2426, "VIEW A — PLAN (looking down, rear-left corner)", fontsize=7, ha="center", fontweight="bold", color=ANNO, **FONT)
 
@@ -2132,8 +2129,8 @@ def sheet_e8():
              fontsize=6.6, ha="left", fontweight="bold", color=ANNO, **FONT)
     axC.text(114, rz1, f"Bolts clear the rail channel by\n{fmt_mm(FP_RAIL_WEB / 2 - M12_D / 2 - FP_RAIL_FLANGE / 2)} each side. The {fmt_dia(round(PIVOT_POST_OD))} post overlaps\n"
              f"the X{fmt_num(RAIL_X_L - FP_RAIL_WEB / 2)} bolts in X but sits at another Yd.\n"
-             f"True clearance (plan, washer + split +\nnut + bolt tip inside the flange):\n"
-             f"  bolt tip → post {fmt_mm(clr['bolt tip'][0])}\n  bolt tip → {fmt_dia(PIVOT_HUB_OD)} hub {fmt_mm(clr['bolt tip'][1])}\n  nut → hub {fmt_mm(clr['nut'][1])}\n"
+             f"True clearance (plan; heads inside,\nwasher + hex head proud of the flange):\n"
+             f"  head → post {fmt_mm(clr['head'][0])}\n  head → {fmt_dia(PIVOT_HUB_OD)} hub {fmt_mm(clr['head'][1])}\n"
              f"(BL; the TL bolts are above the hub)\nFlange + plate fabrication: Sheet F10",
              fontsize=5.4, ha="right", va="top", color=DIM, **FONT)
 
@@ -2145,7 +2142,7 @@ def sheet_e8():
         f"floor-to-ceiling and CARRIES the rail's vertical weight (the ~{fmt_mm((C_WID - FP_RAIL_END_FLANGE_T) - LEFT_CUT_YD)} stub is anchored to it). So the bracket "
         "here is a LATERAL WALL TIE, not a load-bearing seat — no seat/gusset (unlike the pinhole-wall saddles).",
         f"ATTACHMENT:  the rail END butts the INNER face of a {FP_RAIL_END_FLANGE_T}mm flange plate; the flange + an {FP_CORNER_SEAT_PLATE_T}mm EXTERIOR backing "
-        "plate sandwich the corrugated far wall, drawn up by 4× M12×75 through-bolts (hex heads outside; the 50mm grip "
+        "plate sandwich the corrugated far wall, drawn up by 4× M12×75 through-bolts (hex heads INSIDE so only washer + head stand proud of the flange — the carriage plate meets the rack stop first; nut + split washer outside; the 50mm grip "
         "is too long for the M12×70), each with a steel crush sleeve in the corrugation hollow. The bolt "
         f"gauge is narrowed to 76mm (X222 / X298) so the bolts CLEAR the {fmt_dia(round(PIVOT_POST_OD))} post (X{fmt_num(round(PIVOT_X - PIVOT_POST_OD / 2))}–{fmt_num(round(PIVOT_X + PIVOT_POST_OD / 2))}).",
         f"CLEARANCES:  the TL (top) bracket sits just BELOW the Z{fmt_num(round(C_HGT - PIVOT_PLATE_T))} roof-mount plate; the BL (bottom) bracket sits "
@@ -3487,7 +3484,7 @@ def sheet_f10():
         f"line up before you start it) into an M6×1 tap in the removable's {fmt_mm(FP_RAIL_WALL_T)} bottom flange (F2 Detail F); its tip stops {fmt_mm(FP_RAIL_WALL_T - (FP_LIFT_THUMB_L - FP_LIFT_L_T))} under the roller "
         "track. It is the only far fixing. The near end uses the same screw through the seat's side gusset (F9 View D). Hand-tight — no tools.",
         f"4. FAR FLANGE (A36, {fl_t}mm) + EXTERIOR PLATE (A36, {ext_t}mm): same outline + 4× M12 pattern, through-bolted across the far wall "
-        "(hex heads outside, nuts on the flange). Weld per AWS D1.1, 6mm fillet; zinc-rich prime. L bracket: 304, break edges, no finish.",
+        "(hex heads on the flange, nuts outside). Weld per AWS D1.1, 6mm fillet; zinc-rich prime. L bracket: 304, break edges, no finish.",
     ]
     _fab_sheet("F10", "film-plane-f10.png", "Left-rail lift-out hardware + far-left fixing — 304 L bracket (thumb screw), far flange + exterior plate",
                [([0.03, 0.62, 0.42, 0.31], (LL + 60, -50), (-52, hw + 40), "A — L BRACKET, horizontal leg (plan)", lplan),

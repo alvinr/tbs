@@ -153,7 +153,7 @@ they can't drift.
 - [x] **Fastener schedule WF1…WFn** (size/grade/torque/washer/locker, cited): std bracket wall bolt
   (M12×70 91280A732); widened bracket wall bolt (M12×70); right cleat / combined-corner bolt (M12×70
   91280A732); floor-anchor sub-plate → sill/cross-members (winged #14×3¼ 410 SS, WF4a) + floor-leg foot → sub-plate boss (M12×30, WF4b); grating clips. (The center-arm end-plate
-  bolt M12×100 + the half-lap hold-down screws that fix the two arms belong to the **IBC-frame** CJ
+  bolt M12×90 + the half-lap hold-down screws that fix the two arms belong to the **IBC-frame** CJ
   schedule — cross-ref, not scheduled here.)
 - [x] **Weld schedule W1…Wn** (leg/symbol/extent): bracket gusset↔leg↔arm fillets; reinforcing-plate;
   rectangle long↔end beam corners; cranked-beam ramps; floor-leg post↔foot + post↔arm; wall-cleat welds;

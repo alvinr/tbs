@@ -113,7 +113,7 @@ Design load **25 kg** (bottles, cylinders, roller tray, scale), carried by the *
 | Front-corner tee-nut pull-out (M8 4-prong, 18mm ply) | 65 N | 1,300 N (assumed) | **20** |
 <!-- END chem-shelf-load -->
 
-Every element clears with a large margin; the front-corner eyebolts (SF 7) are the governing element.
+Every element clears with a large margin; the front-corner eyebolts are the governing element.
 The chain and eyebolt capacities are McMaster ratings. The plywood bending allowance (10 MPa) and the
 tee-nut pull-out (1,300 N) are conservative assumptions: the shelf carries only a mixing load, and at
 margins of 44 and 20 a capacity several times lower would still clear.

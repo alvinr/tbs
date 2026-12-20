@@ -62,12 +62,12 @@ load case). Follows [`fp-corner-blueprint-spec.md`](fp-corner-blueprint-spec.md)
 
 | Element | Spec |
 |---|---|
-| Frame | 2×2×0.120in (50.8×50.8×3.05) **A500 Gr.B RHS** — deep 4-leg box, front pair X4654 + back pair X5104, butt-jointed top + bottom rings; **restraint-only** (no vertical service load) |
+| Frame | 2×2×0.120in (50.8×50.8×3.05) **A500 Gr.B RHS** — deep 4-leg box, front pair X4673 + back pair X5123, butt-jointed top + bottom rings; **restraint-only** (no vertical service load) |
 | Floor feet | 4 × **150×100×12** steel plate (upright flush with the tote-side edge, corridor-side tab with the bolt row 25 mm in from its edge), **2× M12** each through the tab into a shared corridor-only floor-anchor **sub-plate** (self-tapped to the cross-members; §3.4a); front feet shift +X clear of the tray |
-| Front retaining bars | **8 × 50×20×3 RHS — 2 per tote face** (R5), wall→upright per column, span ~1,046 mm |
-| Anti-slip matting | 4 × certified anti-slip mat (**μ ≥ 0.6**) under the tote interfaces |
-| Front-bar → upright L-cleats | **M12×65** 18-8 SS (92800A481), **1 horizontal bolt per cleat** through the L's vertical leg + the bar's 50 mm web — corridor end (BC-C) + wall end (BC-W), 8 + 8 = 16 |
-| Wall joist hangers | 8 × Simpson-style **4 mm folded U-pocket** (one per bar), each **through-bolted 2× M12×70 Gr.8.8** (91280A732) to an exterior backing plate (16 wall penetrations) |
+| Front retaining bars | **8 × 2 × ¾ × 0.120in RHS (50.8 × 19.1 × 3.05) — 2 per tote face** (R5), wall→upright per column, span ~1,046 mm |
+| Friction pads | 24 × ¼in SBR pads, 3 × 12in (McMaster 8634K14), 3 under each long pallet runner at the 4 tote interfaces — unrated, credited at 50% of the weight on them ([49 CFR 393.108(g)](https://www.law.cornell.edu/cfr/text/49/393.108)) |
+| Front-bar → upright L-cleats | 5/16in L-cleat whose front plate laps the bar's front face, **2 × #12-14 × ¾in self-drilling screws per cleat** (ibcf-bc-screws) into the bar's front wall — corridor end (BC-C, front plate welded across the upright, W3 2 × 50.8 mm) + wall end (BC-W, welded to the hanger inside plate, W5), 8 + 8 = 16 cleats, 32 screws |
+| Wall joist hangers | 8 × welded hanger (one per bar): an **L-cleat** welded to an inside wall plate (W5) — the bar sits on the L's leg and its front plate is screwed to the bar (BC-W) — the inside plate **through-bolted 2× M12×70 Gr.8.8** (91280A732) to a 60×205×8mm exterior backing plate (16 wall penetrations) |
 | Exterior backing plates | 8 × **60×205×8** steel, OUTSIDE the corrugated side wall (hex heads out), 2× M12 holes each — spreads tote thrust so bolts can't pull through the thin wall |
 | Weld-on lashing rings | 8 × 1½" weld-on (3028T31), 6,600 lb ring WLL; on the front bars (4/tier × 2 tiers) |
 | Ratchet straps | 4 × 2" (50 mm), 3,333 lb (~<!-- BEGIN fact:strap_assembly_wll_kg -->1,512<!-- END fact:strap_assembly_wll_kg --> kg) assembly WLL |

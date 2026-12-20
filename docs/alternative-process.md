@@ -425,7 +425,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] A0.5.2 — Check the image plane is free of condensation.
 - [ ] A0.5.3 — Check the door perimeter seals are intact.
 - [ ] A0.5.4 — Check the film plane moves freely at all four corners.
-- [ ] A0.5.5 — Fit the near, far and right walkway gratings onto their bracket arms.
+- [ ] A0.5.5 — Fit the near, far and right walkway gratings onto their bracket arms, each wall edge standing 10mm off the wall ([Walkway Report §2](walkway-report.md#2-system-specifications)).
 - [ ] A0.5.6 — Secure each **grating** with its clips.
 - [ ] A0.5.7 — Fit the **left walkway lift-out** onto its 5 floor-leg brackets.
 - [ ] A0.5.8 — Lay fresh 6-mil black **LDPE liner** over the tray, lapping 50mm over the rims.
@@ -771,11 +771,13 @@ Spent wash water leaves only through the X3/X4 ports (ATU.11). Never discharge a
 - [ ] A5.5.43 — Tighten both **jam nuts** on the bottom turnbuckle.
 - [ ] A5.5.44 — Close and latch the **cargo doors**.
 - [ ] A5.5.45 — Switch off all circuits except the safelight standby.
-- [ ] A5.5.46 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
-- [ ] A5.5.47 — Re-check their tension after the first 50 km.
-- [ ] A5.5.48 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
-- [ ] A5.5.49 — Check **BV-02** and **BV-07** are closed.
-- [ ] A5.5.50 — Check **S-05** and **S-03** are OFF.
+- [ ] A5.5.46 — Check each tote sits square on its **friction pads**, 3 under each pallet runner ([IBC Stacking Report §4.4](ibc-stacking-report.md#44-friction-matting)).
+- [ ] A5.5.47 — Check both **self-drilling screws** in each front-bar cleat are seated, 16 cleats ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
+- [ ] A5.5.48 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
+- [ ] A5.5.49 — Re-check their tension after the first 50 km.
+- [ ] A5.5.50 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
+- [ ] A5.5.51 — Check **BV-02** and **BV-07** are closed.
+- [ ] A5.5.52 — Check **S-05** and **S-03** are OFF.
 
 #### A5.6 Operational Mode Conversion (Setting Up)
 Follow [Operating Manual §1.3](operating-manual.md#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (Operating Manual §1.7.3) and do the dark-adaptation check (Operating Manual §1.4.5).

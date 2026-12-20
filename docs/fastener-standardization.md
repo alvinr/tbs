@@ -39,6 +39,9 @@ separately — the split is duty-based (18-8 SS wet-corridor BC-C/BC-W vs Gr.8.8
 NOT merged. The **BC-C/BC-W cleat stays M12×65 18-8 SS** — a different member (cleat-leg grip ~36–58 mm), material,
 and thread line from the wall-through bolts; the crush-through of the horizontal bolt through the hollow bar is
 a fab-review item (TODO.md), not a length change. Free (Lever A), no geometry, no 3D re-send. *(−1 zinc SKU.)*
+**Update (2026-12-19):** the CJ arm joint is **M12×90** (`91280A737`; the ×80 is short, the ×100 overlong), and the
+BC-C/BC-W M12×65 18-8 bolts are gone — each cleat's front plate is screwed to the bar with 2 × #12-14 × ¾in
+self-drillers, so the 18-8 M12 family, its nylocs and the anti-seize leave the IBC frame.
 
 ### M10 — KEEP as a justified single-CSK family (2026-09-07 host check reversed the earlier "eliminate → M12")
 The earlier plan was to bump every M10 → M12. A host-by-host countersink-depth check (2026-09-07) reversed it:

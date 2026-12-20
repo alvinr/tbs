@@ -158,7 +158,7 @@ Everything below is in the [Master Shopping List](master-shopping-list.md?system
 - [ ] 0.5.2 — Check the image plane is free of condensation.
 - [ ] 0.5.3 — Check the door perimeter seals are intact.
 - [ ] 0.5.4 — Check the film plane moves freely at all four corners.
-- [ ] 0.5.5 — Fit the near, far and right walkway gratings onto their bracket arms.
+- [ ] 0.5.5 — Fit the near, far and right walkway gratings onto their bracket arms, each wall edge standing 10mm off the wall ([Walkway Report §2](walkway-report.md#2-system-specifications)).
 - [ ] 0.5.6 — Secure each **grating** with its clips.
 - [ ] 0.5.7 — Fit the **left walkway lift-out** onto its 5 floor-leg brackets.
 - [ ] 0.5.8 — Lay fresh 6-mil black **LDPE liner** over the tray, lapping 50mm over the rims.
@@ -675,11 +675,13 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.43 — Tighten both **jam nuts** on the bottom turnbuckle.
 - [ ] 5.5.44 — Close and latch the **cargo doors**.
 - [ ] 5.5.45 — Switch off all circuits except the safelight standby.
-- [ ] 5.5.46 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
-- [ ] 5.5.47 — Re-check their tension after the first 50 km.
-- [ ] 5.5.48 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
-- [ ] 5.5.49 — Check **BV-02** and **BV-07** are closed.
-- [ ] 5.5.50 — Check **S-05** and **S-03** are OFF.
+- [ ] 5.5.46 — Check each tote sits square on its **friction pads**, 3 under each pallet runner ([IBC Stacking Report §4.4](ibc-stacking-report.md#44-friction-matting)).
+- [ ] 5.5.47 — Check both **self-drilling screws** in each front-bar cleat are seated, 16 cleats ([IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication)).
+- [ ] 5.5.48 — Tighten all **IBC tote ratchet straps** ([IBC Stacking Report §4.2](ibc-stacking-report.md)).
+- [ ] 5.5.49 — Re-check their tension after the first 50 km.
+- [ ] 5.5.50 — Check **dust caps** are on X1, X3 and X4, cam levers vertical, inside the recess box.
+- [ ] 5.5.51 — Check **BV-02** and **BV-07** are closed.
+- [ ] 5.5.52 — Check **S-05** and **S-03** are OFF.
 
 ### 5.6 Operational Mode Conversion (Setting Up)
 Follow [§1.3](#13-mode-conversion-transport-to-operational), then re-deploy the chemistry prep shelf (§1.7.3) and do the dark-adaptation check (§1.4.5).
@@ -749,7 +751,9 @@ For deep cleaning or nozzle service, lift out the right walkway grate and extrac
 | Every 6 months | Inspect lashing rings + ratchet straps for wear; re-tension straps |
 | Annually | Inspect frame welds (all joints) for fatigue cracking |
 | Annually | Touch up paint on frame where chipped or rusted |
-| Annually | Inspect front-bar/wall-hanger bolts and upright floor-anchor bolts for loosening; re-torque to spec |
+| Every 6 months | Inspect the friction pads (3 under each tote pallet runner) for tears, or pads crept out from under the runner |
+| Annually | Check the 2 self-drilling screws in each front-bar cleat are seated and tight |
+| Annually | Inspect the wall-hanger bolts and the upright floor-anchor bolts for loosening; re-torque to the [IBC Stacking Report §3.5](ibc-stacking-report.md#35-fastener-weld-schedule-fabrication) schedule |
 | Annually | Flush all internal pipes with clean water; inspect for biofilm |
 | As needed | Replace camlock gaskets if leaking |
 | As needed | Clean IBC interiors between circuit changes: flush with clean water first, then bleach rinse + water flush. Never put bleach into a tote that still holds wash-water residue |
@@ -758,7 +762,7 @@ For deep cleaning or nozzle service, lift out the right walkway grate and extrac
 
 | Interval | Task |
 |----------|------|
-| Monthly | Inspect the hinge, chain stays and quick-links, and the wall-plate bolts for corrosion and tightness |
+| Monthly | Inspect the hinge, chain stays, quick-links, the four M8 eye bolts (two at the wall anchors, two in the board's front-corner tee-nuts) and the wall-plate bolts for corrosion and tightness |
 
 Deployment and stowing are in §1.7.3 and §5.5.7.
 
@@ -837,7 +841,7 @@ Use insulated tools at the busbar.
 | Before each session | Inspect all grating clips are seated; test left walkway lift-out for freedom of movement |
 | Before each session | Check the 5 floor-leg foot-plate anchors are tight; posts standing square |
 | Monthly | Inspect cantilever bracket bolts for tightness (3× M12 std, 4× M12 widened) |
-| Monthly | Check the right-walkway cantilever-arm CJ end-plate bolts (M12×100) to the IBC uprights and the combined-plate bolts for tightness |
+| Monthly | Check the right-walkway cantilever-arm CJ end-plate bolts (M12×90) to the IBC uprights and the combined-plate bolts for tightness |
 | Monthly | Inspect GRP grating panels for cracks, delamination, or a worn grit top |
 | Quarterly | Inspect reinforcing plates (exterior) for corrosion — touch up paint if needed |
 | Quarterly | Inspect the right walkway cantilever-rectangle welds + wall cleats for corrosion and bolt tightness |

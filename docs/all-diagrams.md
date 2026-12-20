@@ -298,7 +298,7 @@
 
 ![TBS-001 IBC Frame — Plate Schedule Sheet 2: Angle Brackets](assets/ibc-plate-schedule-sheet2.png)
 
-![TBS-001 IBC Frame — Plate Schedule Sheet 3: Wall-End L-Cleat, Floor Sub-Plate, Ribbon Cross-Beam, Nut Backing Plate](assets/ibc-plate-schedule-sheet3.png)
+![TBS-001 IBC Frame — Plate Schedule Sheet 3: Wall-End L-Cleat, Floor Sub-Plate + Ribbon Cross-Beam](assets/ibc-plate-schedule-sheet3.png)
 
 ![TBS-001 IBC Frame — Load Case (49 CFR 393.102)](assets/ibc-frame-load-case.png)
 

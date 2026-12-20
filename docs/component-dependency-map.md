@@ -267,7 +267,7 @@ Mounted on 18mm exterior ply plumbing panel (near IBC column face), in the IBC p
 *Components: **4× 1,000L caged IBC totes** (Basco reference, 1,200×1,000×1,160), **direct-stacked**
 cage-on-cage in two columns (near: Brown developer + Blue #1; far: Waste + Blue #2) — Blue-on-top layout
 kept. Held by a **restraint DEEP 4-LEG BOX** at the corridor mouth (2×2×0.120in steel SHS front + back upright pairs
-450mm apart tied by rings + 50×20×3 front retaining bars in the 25mm tote↔film-rail gap + Simpson wall
+450mm apart tied by rings + 2×¾×0.120in front retaining bars in the 20mm tote↔upright gap, screwed into L-cleats + wall
 joist-hangers + D-ring lashing + 4 floor feet) —
 NOT a load-bearing platform; the totes carry their own stack load. 1/2" PVC Sch-40 blue supply pipe, spray bar
 (¾" PVC), Blue fill = pressurized supply through each tote's **top cap** (X1, shared T), Brown/Waste drains pumped (X3/X4).

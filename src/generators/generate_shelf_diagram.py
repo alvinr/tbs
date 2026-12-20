@@ -254,7 +254,8 @@ TNUT_HINGE_PITCH = (SHELF_W - 2 * TNUT_MARGIN_X) / (TNUT_HINGE_N - 1)   # = 150m
 TNUT_HINGE_YD = 25                                 # hinge tee-nut row inset — 25mm ply edge distance (tee-nut flange fully on-board); mid-leaf of the 38.1mm extra-clearance hinge leaf (14835A33)
 TNUT_EYE_X    = 30                                 # front-corner eye-bolt tee-nut inset from each side
 TNUT_EYE_YD   = SHELF_DEPTH - 20                   # eye-bolt tee-nut inset from the front edge
-TNUT_HOLE_D   = 8                                  # M6 pronged tee-nut barrel hole — Ø8
+TNUT_HOLE_D   = 8                                  # M6 pronged tee-nut barrel hole — Ø8 (98965A320 drill 7.9)
+EYE_TNUT_HOLE_D = 10                               # M8 pronged tee-nut barrel hole (front-corner eye bolts) — confirm vs the M8 tee-nut SKU
 LIP_W         = 15                                 # spill-lip width (4 edges — closed tray)
 HINGE_XS      = [TNUT_MARGIN_X + i * TNUT_HINGE_PITCH for i in range(TNUT_HINGE_N)]
 EYE_XS        = [TNUT_EYE_X, SHELF_W - TNUT_EYE_X]
@@ -275,7 +276,7 @@ _TOL_ROWS = [
     "GENERAL TOLERANCES + DATUMS (unless noted)",
     "Linear: ply cut ±0.5mm · steel plate cut ±0.3mm · Angular ±0.5°",
     "Hole positions ±0.2mm · tee-nut pitch 150mm / gauge 25mm (±0.2mm)",
-    "Tee-nut Ø8 +0.2/0 · hinge Ø6.6 clr ±0.2mm · M8 backing Ø9 clr ±0.2mm",
+    "Tee-nut Ø8 (M6) / Ø10 (M8) +0.2/0 · hinge Ø6.6 clr ±0.2mm · M8 backing Ø9 clr ±0.2mm",
     "Datum A = board back (hinge) edge · B = left edge · plates: wall face",
     "Deployed level ±1mm / 225mm depth (chain-set) · break edges 0.5mm",
 ]
@@ -318,7 +319,7 @@ def sheet4():
     for x in HINGE_XS:
         ax.add_patch(Circle((x, TNUT_HINGE_YD), TNUT_HOLE_D / 2, fc="white", ec=C_OUT, lw=1.0, zorder=5))
     for x in EYE_XS:
-        ax.add_patch(Circle((x, TNUT_EYE_YD), TNUT_HOLE_D / 2, fc="white", ec=C_OUT, lw=1.2, zorder=5))
+        ax.add_patch(Circle((x, TNUT_EYE_YD), EYE_TNUT_HOLE_D / 2, fc="white", ec=C_OUT, lw=1.2, zorder=5))
 
     # dimensions — overall + per-hole (chained X for the hinge row, X-from-each-side for eyes; row Y)
     draw_dim_h(ax, 0, SHELF_W, -106, f"{fmt_mm(SHELF_W)}", fs=6, font=FONT, above=False)
@@ -337,7 +338,7 @@ def sheet4():
 
     # callouts (right side — front-corner eye tee-nut + lip; hinge row is dimensioned + noted)
     leader(ax, EYE_XS[1], TNUT_EYE_YD, SHELF_W + 44, TNUT_EYE_YD,
-           "2× Ø8 tee-nut — front corner\n(M6 shoulder eye bolt → chain)", fs=6, font=FONT, ha="left")
+           f"2× {fmt_dia(EYE_TNUT_HOLE_D)} M8 tee-nut — front corner\n(M8 eye bolt 4843T13 → chain)", fs=6, font=FONT, ha="left")
     leader(ax, SHELF_W - LIP_W, 110, SHELF_W + 44, 150,
            f"{fmt_mm(LIP_W)} HDPE spill lip\n(4 edges — closed tray)", fs=6, font=FONT, ha="left")
     leader(ax, SHELF_W - LIP_W, LIP_BACK + LIP_W / 2, SHELF_W + 44, LIP_BACK - 40,
@@ -356,8 +357,8 @@ def sheet4():
         "25mm off the back edge (full ply edge distance; the tee-nut flange seats clear of the edge); drill "
         f"both leaves to this pitch. M6 × {fmt_mm(HINGE_SCREW_SHELF_L)} pan-head screws into the tee-nuts.",
         "SPILL LIP — 15mm HDPE on all 4 edges (closed tray; inert in the splash zone). The back lip butts "
-        "the hinge leaf (Yd 38mm); the outer 38mm strip is the hinge-leaf zone. Front corners: 2× Ø8 tee-nut "
-        "for the chain eye bolts.",
+        "the hinge leaf (Yd 38mm); the outer 38mm strip is the hinge-leaf zone. Front corners: 2× "
+        f"{fmt_dia(EYE_TNUT_HOLE_D)} M8 pronged tee-nut for the M8 chain eye bolts (4843T13; 18mm thread = the ply).",
     ], 0, SHELF_DEPTH + 300, spacing=18, fs=6, width=750, wrap=100, font=FONT)
 
     _tol_block(ax, SHELF_W + 220, SHELF_DEPTH + 300, width=430)

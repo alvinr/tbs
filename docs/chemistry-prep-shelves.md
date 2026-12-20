@@ -89,8 +89,8 @@ corrugated, so the cleat and both chain anchors bolt (M8×25) into **flat 8 mm s
 welded to the wall crests and tapped M8**, giving flat anchors with nothing loose behind the wall.
 The board swings between horizontal (deployed) and vertical (stowed); the chains slacken as it folds up.
 
-**Stays:** two **304 SS chains** run from M8 eye bolts above the hinge to an **M6 forged steel shoulder eye
-bolt** in each front corner. Deployed, they carry the front edge in tension; quick-links at the ends
+**Stays:** two **304 SS chains** run from M8 eye bolts above the hinge to an **M8 eye
+bolt** (4843T13, into an M8 tee-nut) in each front corner. Deployed, they carry the front edge in tension; quick-links at the ends
 set the length, and with it the level.
 
 **Transport latch:** a **cam latch** at the top holds the folded board against the wall.
@@ -109,8 +109,8 @@ Design load **25 kg** (bottles, cylinders, roller tray, scale), carried by the *
 | Board bending (18mm ply, 600 wide, 225mm span, 25kg UDL) | 7.3 N·m | 324 N·m (assumed 10 MPa) | **44** |
 | Board midspan deflection | 0.02 mm (L/11930) | — | — |
 | Chain stay tension (per chain, 46° from horizontal) | 91 N | 5,338 N (WLL) | **59** |
-| Front-corner eyebolt (M6 shoulder, ~45° off-axis, 30% of in-line rating) | 91 N | 667 N | **7** |
-| Front-corner tee-nut pull-out (M6 4-prong, 18mm ply) | 65 N | 1,300 N (assumed) | **20** |
+| Front-corner eyebolt (M8 collar 4843T13, ~45° off-axis, 30% of in-line rating) | 91 N | 412 N | **5** |
+| Front-corner tee-nut pull-out (M8 4-prong, 18mm ply) | 65 N | 1,300 N (assumed) | **20** |
 <!-- END chem-shelf-load -->
 
 Every element clears with a large margin; the front-corner eyebolts (SF 7) are the governing element.
@@ -158,7 +158,7 @@ acceptable because the shelf is down only while mixing.
 2. Set the pronged tee-nuts into the ply underside — the hinge screw row along the back edge + one at each front corner.
 3. Weld the 8 mm backing plates to the pinhole-wall crests (behind the hinge cleat + one per chain anchor); tap them M8; bolt the 6 mm hinge cleat on (M8×25 into the tapped plate).
 4. Bolt on the piano hinge: wall leaf to the cleat, shelf leaf into the back-edge tee-nut row (M6 × 20 zinc-plated pan heads).
-5. Thread an M6 forged steel shoulder eye bolt into each front-corner tee-nut; cap/grind the ~7 mm protruding tip.
+5. Thread an M8 eye bolt (4843T13) into each front-corner M8 tee-nut; its 18 mm thread finishes flush with the ply underside.
 6. Fit an M8 eye bolt into each chain wall anchor ~230 mm above the hinge; hang a chain (quick-links) from each wall eye to the shelf eye.
 7. Deploy; choose the chain link each quick-link engages so the board sits level on a spirit level, then close the quick-links.
 8. Fit the cam latch (1619A74) + keeper; verify the board folds up flat and latches clear of the wall equipment.

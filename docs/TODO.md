@@ -44,6 +44,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] Resolved 2026-12-19 (2a74a736f): ceiling clash → ¼in SBR friction pads 8634K14 (55.3mm headroom); CJ bolt M12×90 91280A737; grating 10mm off the walls (near/far shifted full depth, left/right 2342, arms 310/510, notch Yd1902–2052); inch machine-screw joints → M6; spray cheek angle + crush tube sourced.
 
 - [ ] hingepanel-sheet2.png needs regenerating after the draw_legend fix (rides the next hingepanel regen).
+- [ ] On the next overview re-send: drop the unused WALKWAY_FAR_YD import in generate_sketchup_model.py (the routing-source gate needs a live interference report).
 
 - [ ] Confirm the real container's corner post doesn't occupy Yd 0–46 at the end wall (the end-wall D-ring plates sit there). (3028T31 off-axis pull — corridor 60°, side-gap 37° — accepted 2026-12-20: even at half the 2,000 lb rating the tie-down SF stays ≈1.9.)
 - [ ] Confirm pack + price for sp-pivot-floor-bolts (91280A722) and source sp-pivot-weld-nut (DIN 929 M12); file the 93625A400 (18-8 M12 nyloc) drawing to confirm the 12mm DIN 985 height.

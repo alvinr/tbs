@@ -28,7 +28,7 @@ from tbs_constants import (
 )
 from tbs_drawing import draw_dim_h, draw_dim_v, draw_rect, leader, draw_notes, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, wood_screw_shank
 from tbs_title_block import title_block
-from tbs_constants import FAN_A_H, DIAGRAM_DPI, RAIL_X_L, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, FAN_DRAW_W, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
+from tbs_constants import C_WOOD, FAN_A_H, DIAGRAM_DPI, RAIL_X_L, FAN_HOLE_SP, FAN_HOLE_SP_V, FAN_FLANGE_T, FAN_DRAW_W, FAN_BODY_D, FAN_FRAME_W, FAN_FRAME_H, FAN_VENTURI_D
 
 # ── Local palette (not in tbs_constants — specific to this diagram) ──────────
 C_SOLAR = "#D4EDDA"   # evap cooler fill
@@ -695,7 +695,6 @@ def draw_sheet2():
 # ─────────────────────────────────────────────────────────────────────────────
 
 def draw_sheet3():
-    C_WOOD = "#C9A66B"
 
     DD    = DUCT_DEPTH               # 300 baffle duct
     DH    = DUCT_HEIGHT             # 200

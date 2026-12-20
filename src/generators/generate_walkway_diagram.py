@@ -23,7 +23,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Polygon
-import math
 import os
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, LBL_BG
@@ -36,7 +35,7 @@ from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
 from tbs_constants import tray_rim_top_z, spray_beam_top_z, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T, WALL_SLEEVE_OD, WALL_SLEEVE_ID, WALL_SLEEVE_L
 from tbs_constants import RWK_CRANK_DX, SWING_LOCK_DEG, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_H, WALKWAY_GRATE_T
 from tbs_constants import RWK_CRANK_N0, RWK_CRANK_N1, RWK_CRANK_Y1, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS
-from tbs_constants import FP_BR_PLATE_W, FP_CORNER_SEAT_PLATE_W, FP_BR_CLEAT_UP_H, FP_RAIL_ZC_BOT, FP_RAIL_WEB, WALKWAY_BRACKET_ARM_W, WALKWAY_BRACKET_ARM_W_WIDE
+from tbs_constants import FP_BR_PLATE_W, FP_CORNER_SEAT_PLATE_W, WALKWAY_BRACKET_ARM_W, WALKWAY_BRACKET_ARM_W_WIDE
 from tbs_constants import tray_floor_z, SPRAY_BAR_BEAM_BOT_RISE
 from tbs_constants import (WALKWAY_CLIP_SCREW_D, WALKWAY_CLIP_SCREW_L, WALKWAY_CLIP_CROWN_T, WALKWAY_CLIP_RIVNUT_FLANGE_D,
                            WALKWAY_CLIP_RIVNUT_FLANGE_T, WALKWAY_CLIP_RIVNUT_BODY_D, WALKWAY_CLIP_RIVNUT_L, WALKWAY_CLIP_RIVNUT_DRILL,

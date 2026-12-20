@@ -1231,8 +1231,13 @@ PARTS: list[Part] = [
          "film", 1, "2 ft tube", 8.76, 8.76, "McMaster-Carr", part_no="1808T192", url="https://www.mcmaster.com/1808T192/",
          spec=f"Wear-resistant acetal (POM-C). 8× load (20mm) + 8× keeper (24mm). Bore to Ø10.1 (slip on the axle) and turn the OD to Ø14 — it then clears the rail-lip bar by {FP_LIP_SPACER_CLR:.1f}mm (at the full 5/8in only {FP_LIP_SPACER_CLR - 0.9375:.1f}mm). 5/8in OD × 3/8in ID × 1/8in wall, 2 ft (datasheet). $8.76 per 2 ft (checked 2026-12-19).",
          datasheet="eng-specs/1808T192_Wear-Resistant Easy-to-Machine Acetal Tube.pdf"),
-    Part("fp-carriage-plate", "Skate carriage plate (×4) — fab", "steel-structural",
-         "film", 4, "ea", 34, 59, "Local fab",
+    Part("fp-carriage-plate-bar", "6061 aluminum bar ¼ × 3½in, 3 ft — skate carriage plates (×4)", "aluminum",
+         "film", 1, "3 ft bar", 39.09, 39.09, "McMaster-Carr", "Metal Supermarkets", part_no="8975K612", url="https://www.mcmaster.com/8975K612/",
+         datasheet="eng-specs/8975K839_Multipurpose 6061 Aluminum Bar.pdf",
+         spec=f"Stock for the 4 carriage plates (fp-carriage-plate): {CARRIAGE_PLATE_H}mm lengths cut across the bar ({4 * CARRIAGE_PLATE_H}mm + kerfs of the 914mm), each ripped from 3½in to {CARRIAGE_PLATE_W}mm. "
+              "0.250 ±0.012in × 3.500 ±0.034in × 36 +1/−0in, flatness 0.004in/in (datasheet). $39.09 (checked 2026-12-20)."),
+    Part("fp-carriage-plate", "Skate carriage plate (×4) — fab (cut, rip, drill)", "steel-structural",
+         "film", 4, "ea", 24, 49, "Local fab",
          spec=f"One carriage plate per corner — carries the 4 rollers on their axles; the cross-slide stack bolts to it (J1). The only fab piece of the skate. FIRM DESIGN (Sheet F3 View B): {CARRIAGE_PLATE_W}×{CARRIAGE_PLATE_H}mm cut from ¼in ({CARRIAGE_PLATE_T}mm) 6061-T6 (min 171 tall for the keeper-axle edge distance; 173 so its bottom clears the left walkway grating over the whole focus travel, the lowest J1 M8 keeping a 12mm edge). Hole pattern: 4× Ø6.6 axle-screw holes (csk outer face) on a 40(Yd)×38(Z) grid + 3× Ø9 J1 (one column, csk rail-side face) + the M4 seat-screw taps; all holes ≥2×Ø from the edges. STOCK (imperial, 2026-12-20; was a 6mm metric plate, never sourced): 6061-T6511 rectangular bar ¼ × 3½in (6.35 × 88.9mm), 3 ft — 4 × {CARRIAGE_PLATE_H}mm + kerf ≈ 700 of 914mm; trim the width to {CARRIAGE_PLATE_W}mm. McMaster 'Multipurpose 6061 Aluminum' rectangular bar, ¼in thick × 3½in wide × 3 ft, ±0.010in thickness, T6511 — SKU TO CONFIRM (8975K-series; not queryable here); alternates Metal Supermarkets / Online Metals cut-to-size. ~$25–40 of bar inside this line's band. Est. cost — firm at fab quote."),
     Part("fp-cross-slide", "304 flat-bar Z (tilt) + X (swing) cross-slides + UHMW pad + gib", "steel-structural",
          "film", 4, "set", 79, 129, "Metal Supermarkets", "McMaster-Carr",
@@ -1354,18 +1359,20 @@ PARTS: list[Part] = [
          datasheet="eng-specs/92125A280_18-8 Stainless Steel Hex-Drive Flat Head Screw.pdf",
          spec="8 rail→seat (2 per seated rail end: BR + TR both ends — the left removables now drop onto dowels; through the bottom flange, head flush, into the tapped seat — 12mm keeps the thread inside the 10mm saddle seat). Head Ø16 × 4.4mm, 5mm hex. $16.99/25 → 1 pack (the J1 screws moved to the longer fp-j1-screw, 2026-12-20)."),
     Part("fp-j1-screw", f"M8×1.25 × {FP_J1_SCREW_L} flat-head (90° countersunk) hex-drive screw, 18-8 SS — J1 carriage plate → J1 spacer, 25-pack", "fasteners-hardware",
-         "film", 1, "pk", 15, 22, "McMaster-Carr", "Bolt Depot",
+         "film", 1, "pk", 19.42, 19.42, "McMaster-Carr", "Bolt Depot", part_no="92125A284", url="https://www.mcmaster.com/92125A284/",
+         datasheet="eng-specs/92125A284_18-8 Stainless Steel Hex-Drive Flat Head Screw.pdf",
          spec=f"12 of 25 (3 per corner): from the carriage plate's rail side, head flush in its 90° csk, into the 6061 J1 spacer tapped M8 {FP_J1_TAP_DEPTH}mm deep. "
               f"{FP_J1_SCREW_L}mm (was 12) gives {FP_J1_SCREW_ENGAGE:g}mm of thread in the aluminum (≥1.5d) through the ¼in plate; the 12mm left only ~0.7d. "
-              "ISO 10642 / same family as 92125A280 (head Ø16 × 4.4mm, 5mm hex). SKU TO CONFIRM (McMaster 92125A-series M8×1.25×20, not queryable here); est. until quoted."),
+              "McMaster 92125A284: head Ø16 × 4.4mm, 5mm hex (datasheet). $19.42/25 (checked 2026-12-20)."),
     Part("fp-rail-lip-bar", "6061-T6 aluminum square bar ¼ × ¼in, 8 ft — rail lips (one stick per rail)", "aluminum",
-         "film", 4, "8 ft bar", 14, 24, "McMaster-Carr", "Metal Supermarkets",
+         "film", 4, "8 ft bar", 12.12, 12.12, "McMaster-Carr", "Metal Supermarkets", part_no="9008K76", url="https://www.mcmaster.com/9008K76/",
+         datasheet="eng-specs/9008K101_Multipurpose 6061 Aluminum Bar.pdf",
          spec=f"The plain 795M51 channel has no lip, so nothing inside it faces back toward the web: a ¼in square bar screwed along each rail's bottom flange at the toe is the skate's inboard (X) stop "
               f"(F2 Detail L, E5 Section A-A). Pieces: BR, TR {FP_LIP_YD1 - FP_LIP_YD0}mm each; BL, TL removable {lip_pieces(True)[0][1] - lip_pieces(True)[0][0]}mm + stub {lip_pieces(True)[1][1] - lip_pieces(True)[1][0]}mm "
-              f"— one 8 ft (2,438mm) stick per rail. Load roller face → lip {SKATE_LIP_CLR:.2f}mm. 6061-T6511 square bar ¼in, ±0.010in, 8 ft (McMaster 'Multipurpose 6061 Aluminum' square bar — SKU TO CONFIRM, "
-              "8ft ships oversize; Metal Supermarkets / Online Metals cut-to-length the alternates). Est. until quoted."),
+              f"— one 8 ft (2,438mm) stick per rail. Load roller face → lip {SKATE_LIP_CLR:.2f}mm. McMaster 9008K76 multipurpose 6061 square bar ¼in (+0.012/−0.008in), 96in +0.125/−0 (datasheet). $12.12 per 8 ft (checked 2026-12-20)."),
     Part("fp-rail-lip-screw", f"M3×0.5 × {FP_LIP_SCREW_L} flat-head (90° countersunk) hex-drive screw, 18-8 SS — rail lip → bottom flange, 100-pack", "fasteners-hardware",
          "film", 1, "pk", 8.77, 8.77, "McMaster-Carr", "Bolt Depot", part_no="92125A130", url="https://www.mcmaster.com/92125A130/",
+         datasheet="eng-specs/92125A130_18-8 Stainless Steel Hex-Drive Flat Head Screw.pdf",
          spec=f"{2 * sum(len(lip_screw_yds(a, b)) for left in (False, True) for a, b in lip_pieces(left))} of 100 (top + bottom rail each side): "
               f"up through the bottom flange (Ø3.4, 90° csk Ø6.5 on the underside, head flush) into the lip bar tapped M3 thru; {FP_LIP_SCREW_END}mm from each piece end, ≤{FP_LIP_SCREW_PITCH}mm apart. "
               f"{FP_LIP_SCREW_L - FP_RAIL_WALL_T:.1f}mm of thread in the bar. Loctite 222. McMaster 92125A130 $8.77/100 (checked 2026-12-20)."),

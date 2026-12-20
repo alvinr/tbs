@@ -109,7 +109,7 @@ Design load **25 kg** (bottles, cylinders, roller tray, scale), carried by the *
 | Board bending (18mm ply, 600 wide, 225mm span, 25kg UDL) | 7.3 N·m | 324 N·m (assumed 10 MPa) | **44** |
 | Board midspan deflection | 0.02 mm (L/11930) | — | — |
 | Chain stay tension (per chain, 46° from horizontal) | 91 N | 5,338 N (WLL) | **59** |
-| Front-corner eyebolt (M8 collar 4843T13, ~45° off-axis, 30% of in-line rating) | 91 N | 412 N | **5** |
+| Front-corner eyebolt (M8 collar 4843T13, ~45° off-axis, 30% of in-line rating) | 91 N | 1201 N | **13** |
 | Front-corner tee-nut pull-out (M8 4-prong, 18mm ply) | 65 N | 1,300 N (assumed) | **20** |
 <!-- END chem-shelf-load -->
 

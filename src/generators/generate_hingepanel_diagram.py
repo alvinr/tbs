@@ -2707,7 +2707,7 @@ def sheet14():
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet15():
     from tbs_constants import (PANEL_FLOOR_GAP as P_CTR, PANEL_FLOOR_GAP_SIDE as P_SIDE,
-                               PANEL_CORNER_YD_L as jL, PANEL_CORNER_YD_R as jR, WALKWAY_W,
+                               PANEL_CORNER_YD_L as jL, PANEL_CORNER_YD_R as jR, WALKWAY_ARM_REACH,
                                WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_BRACKET_H as WALL_LEG,
                                WALKWAY_WIDE_BRACKET_H as WALL_LEG_W, WALKWAY_BRACKET_ARM_Z0 as ARM_BOT,
                                PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM,
@@ -2754,8 +2754,8 @@ def sheet15():
         ax.add_patch(Rectangle((x0, 0), legw, WALL_LEG, fc=C_STEEL, ec=C_OUT, lw=1.2, hatch="///", zorder=4))
         ax.add_patch(Rectangle((x0, WALL_LEG), legw, WALL_LEG_W - WALL_LEG, fc="none", ec=C_STEEL,
                                lw=1.0, ls=(0, (4, 2)), zorder=4))       # widened-leg extension to Z200 (dashed)
-        arm_x = x_wall if sign > 0 else x_wall - WALKWAY_W
-        ax.add_patch(Rectangle((arm_x, ARM_BOT), WALKWAY_W, ARM_TOP - ARM_BOT, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=4))
+        arm_x = x_wall if sign > 0 else x_wall - WALKWAY_ARM_REACH
+        ax.add_patch(Rectangle((arm_x, ARM_BOT), WALKWAY_ARM_REACH, ARM_TOP - ARM_BOT, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=4))
     wall_bracket(0, +1)
     wall_bracket(WID, -1)
     _leader(ax, 22, WALL_LEG, 230, 400,

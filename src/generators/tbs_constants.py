@@ -1957,7 +1957,7 @@ PRINTS_LQG_MONTH_W1      = math.ceil(1000 / WASH1_TO_WASTE_L)                   
 #       span (Yd 800–1560) widens to 880 on 4×1 arms. Near/far ends butt-joint to the
 #       near/far walkways. Zero processing tray contact — all supports outside or above the tray.
 #       Right corners use standard 45° miters (no panel conflict).
-WALKWAY_W       = 300    # walkway width (mm) — bracket arm cantilever distance
+WALKWAY_W       = 300    # walkway width (mm) — near/far grate depth (the wall arms reach WALKWAY_ARM_REACH = this + the wall gap)
 WALKWAY_H       = 140    # deck height above floor (mm) = grate-underside Z115 + 25mm grate.
 #       The 25mm MS-S-100 grate sits on the SAME Z115 arm (grate bottom Z115, deck top Z140).
 #       The floor-leg cantilever arm (Z89.6–115, 1in deep) clears the 50mm tray rim AND the
@@ -1994,11 +1994,11 @@ PANEL_BOTTOM_STEP    = PANEL_FLOOR_GAP_SIDE - PANEL_FLOOR_GAP                   
 # HP_CORNER_BAYS) and a FIXED plywood side part (stays on the pinhole side, floor-gap line → band top).
 # Cantilever bracket ARM section — REDESIGNED to the US IBC/OSHA basis (60 psf + 300 lbf concentrated,
 # IBC Table 1607.1; walkway_load.py). The as-drawn 8mm×10mm plate arm yielded at ~25 lbf; the governing
-# case is the 300 lbf tip point load (M = 400 N·m std / 667 N·m widened). Arm DEPTH is capped at 25.4mm
+# case is the 300 lbf tip point load (M = 414 N·m std / 681 N·m widened). Arm DEPTH is capped at 25.4mm
 # by the traveling spray bar (top Z67; arm underside Z89.6 clears it 22mm), so the widened bracket takes
 # a WIDER section, not a deeper one (2026-08-19).
-WALKWAY_BRACKET_ARM_W      = 50.8   # standard arm width in X (mm) — 2×1×0.120in steel tube (2in face); SF 2.10 on the 300mm cantilever. Same stock as the left floor-leg + right RWK arms.
-WALKWAY_BRACKET_ARM_W_WIDE = 76.2   # widened arm width in X (mm) — 3×1×0.120in tube (3in face); the 500mm cantilever is deflection-governed (SF 1.83 strength, tip L/112 under the 300 lbf point).
+WALKWAY_BRACKET_ARM_W      = 50.8   # standard arm width in X (mm) — 2×1×0.120in steel tube (2in face); SF 2.03 on the 310mm cantilever (WALKWAY_ARM_REACH). Same stock as the left floor-leg + right RWK arms.
+WALKWAY_BRACKET_ARM_W_WIDE = 76.2   # widened arm width in X (mm) — 3×1×0.120in tube (3in face); the 510mm cantilever (WALKWAY_ARM_REACH_WIDE) is deflection-governed (SF 1.80 strength, tip L/107 under the 300 lbf point).
 WALKWAY_BRACKET_ARM_H      = 25.4   # arm depth in Z (mm) — 1in; spray-bar-capped (can't go deeper over the tray).
 WALKWAY_BRACKET_ARM_T      = 3.05   # arm wall thickness (mm) — 0.120in
 WALKWAY_BRACKET_ARM_Z0     = WALKWAY_H - WALKWAY_GRATE_T - WALKWAY_BRACKET_ARM_H  # 89.6 — arm underside (grate bottom Z115 − 25.4); clears the spray-bar top (Z67)
@@ -2349,18 +2349,22 @@ WALKWAY_TRANSITION_PLATE_T = 5      # its thickness — the transition arm is se
 WALKWAY_WIDE_BRACKET_T = 10             # widened bracket plate thickness (mm) — heavier than std 8mm
 WALKWAY_WIDE_BRACKET_H = 200            # widened bracket vertical leg height (mm) — taller for 4-bolt pattern
 # Every grate WALL edge stands off the wall by the widest wall plate (widened bracket / combined corner plate) so it
-# clears the 8–10mm bracket plates. The near/far decks keep their full nominal depth and shift inboard by the gap
-# (their inner edge sits the gap past the arm tips); the left/right decks run wall to wall in Yd and are trimmed.
+# clears the 8–10mm bracket plates. The near/far decks keep their full nominal depth and shift inboard by the gap,
+# and the wall arms reach the gap further so the grate inner edge stays supported; the left/right decks run wall to
+# wall in Yd and are trimmed.
 WALKWAY_GRATE_WALL_GAP = WALKWAY_WIDE_BRACKET_T                  # 10
 WALKWAY_LR_GRATE_L     = C_WID - 2 * WALKWAY_GRATE_WALL_GAP      # 2342 — left/right deck length (Yd) between the plates
+WALKWAY_ARM_REACH      = WALKWAY_GRATE_WALL_GAP + WALKWAY_W            # 310 — standard near/far wall-arm reach from the wall face (tip = grate inner edge)
+WALKWAY_ARM_REACH_WIDE = WALKWAY_GRATE_WALL_GAP + WALKWAY_NEAR_WIDE_W  # 510 — widened (EP/battery) wall-arm reach
+WALKWAY_FAR_INNER_YD   = C_WID - WALKWAY_ARM_REACH                     # 2052 — far deck inner (tray-facing) edge = far arm tips
 # ── Muslin-drop notches (rev 2026-07-23) ──
 # A grate notch bitten out of the INBOARD (open-tray-facing) edge of the LEFT and RIGHT walkways,
 # at the far end (near the image plane), so the exposed muslin can be slid off the image plane
 # (far wall) and dropped into the open wash tray. GRATE-ONLY — brackets, beams, and the shared
 # film-rail corner plate are untouched.
 WALKWAY_MUSLIN_NOTCH_DX = 100   # depth into the walkway from the tray-facing (inboard) edge (X, mm)
-WALKWAY_MUSLIN_NOTCH_DY = 150   # width along the tray-facing edge (Yd, mm)
-WALKWAY_MUSLIN_NOTCH_YD0 = WALKWAY_FAR_YD - WALKWAY_MUSLIN_NOTCH_DY                 # 1912 — notch Yd start (far end of the open zone, just inboard of the far walkway)
+WALKWAY_MUSLIN_NOTCH_DY = 150   # width along the tray-facing edge (Yd, mm) = the open drop band in front of the far deck
+WALKWAY_MUSLIN_NOTCH_YD0 = WALKWAY_FAR_INNER_YD - WALKWAY_MUSLIN_NOTCH_DY           # 1902 — notch Yd start; the notch ends at the far deck inner edge (YD0 + DY = 2052)
 WALKWAY_MUSLIN_NOTCH_L_X1 = WALKWAY_LEFT_X + WALKWAY_W                              # 580 — left walkway INBOARD (tray) edge
 WALKWAY_MUSLIN_NOTCH_L_X0 = WALKWAY_MUSLIN_NOTCH_L_X1 - WALKWAY_MUSLIN_NOTCH_DX     # 480 — left notch cut in from X580
 WALKWAY_MUSLIN_NOTCH_R_X0 = WALKWAY_RIGHT_X                                        # 4329 — right walkway INBOARD (tray) edge
@@ -2441,12 +2445,12 @@ NEAR_GRATE_HOLES   = [(PROC_TRAY_DRAIN_X, 104, 16),          # tray-sump → P-0
 # vacating the entire notch footprint for the rod while the beam stays ONE continuous (uncut) member.
 # Right walkway only — the left notch falls between floor-leg brackets, no beam under it. Tied to the
 # muslin-notch constants so the crank can't drift from the notch it clears.
-RWK_CRANK_N0   = WALKWAY_MUSLIN_NOTCH_YD0                              # 1912 — notch Yd start
-RWK_CRANK_N1   = WALKWAY_MUSLIN_NOTCH_YD0 + WALKWAY_MUSLIN_NOTCH_DY    # 2062 — notch Yd end
+RWK_CRANK_N0   = WALKWAY_MUSLIN_NOTCH_YD0                              # 1902 — notch Yd start
+RWK_CRANK_N1   = WALKWAY_MUSLIN_NOTCH_YD0 + WALKWAY_MUSLIN_NOTCH_DY    # 2052 — notch Yd end
 RWK_CRANK_DX   = WALKWAY_MUSLIN_NOTCH_R_X1 - WALKWAY_MUSLIN_NOTCH_R_X0 # 100 — jog = notch depth (clears the full notch)
 RWK_CRANK_RAMP = 100                                                  # angled ramp Yd length each side
-RWK_CRANK_Y0   = RWK_CRANK_N0 - RWK_CRANK_RAMP                        # 1812 — ramp-out start
-RWK_CRANK_Y1   = RWK_CRANK_N1 + RWK_CRANK_RAMP                        # 2162 — ramp-in end
+RWK_CRANK_Y0   = RWK_CRANK_N0 - RWK_CRANK_RAMP                        # 1802 — ramp-out start
+RWK_CRANK_Y1   = RWK_CRANK_N1 + RWK_CRANK_RAMP                        # 2152 — ramp-in end
 
 # Open processing area (center, clear of walkways):
 PROC_OPEN_X_L  = WALKWAY_LEFT_X + WALKWAY_W   # = 580mm

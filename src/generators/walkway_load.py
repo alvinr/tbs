@@ -109,17 +109,17 @@ def grate_check():
 
 # ── 2-3. Wall-cantilever bracket ARMS (redesigned to IBC/OSHA) ───────────────
 def wall_bracket_check():
-    ms, mcs, sfs, ds, ls = _cant_arm(k.WALKWAY_W, k.WALKWAY_BRACKET_ARM_W,
+    ms, mcs, sfs, ds, ls = _cant_arm(k.WALKWAY_ARM_REACH, k.WALKWAY_BRACKET_ARM_W,
                                      k.WALKWAY_BRACKET_ARM_H, k.WALKWAY_BRACKET_ARM_T, "STD arm")
-    mw, mcw, sfw, dw, lw = _cant_arm(k.WALKWAY_NEAR_WIDE_W, k.WALKWAY_BRACKET_ARM_W_WIDE,
+    mw, mcw, sfw, dw, lw = _cant_arm(k.WALKWAY_ARM_REACH_WIDE, k.WALKWAY_BRACKET_ARM_W_WIDE,
                                      k.WALKWAY_BRACKET_ARM_H, k.WALKWAY_BRACKET_ARM_T, "WIDE arm")
     _row("Wall bracket STD arm", f"{ms:.0f} N·m", f"{mcs:.0f} N·m", f"{sfs:.2f}",
-         f"2×1×0.120 tube, {k.WALKWAY_W} mm; tip defl {ds:.1f} mm (L/{k.WALKWAY_W/ds:.0f})")
+         f"2×1×0.120 tube, {k.WALKWAY_ARM_REACH} mm; tip defl {ds:.1f} mm (L/{k.WALKWAY_ARM_REACH/ds:.0f})")
     _row("Wall bracket WIDE arm", f"{mw:.0f} N·m", f"{mcw:.0f} N·m", f"{sfw:.2f}",
-         f"3×1×0.120 tube, {k.WALKWAY_NEAR_WIDE_W} mm; deflection-governed, tip L/{k.WALKWAY_NEAR_WIDE_W/dw:.0f}")
+         f"3×1×0.120 tube, {k.WALKWAY_ARM_REACH_WIDE} mm; deflection-governed, tip L/{k.WALKWAY_ARM_REACH_WIDE/dw:.0f}")
     return ("\n## 2-3. WALL-CANTILEVER BRACKET ARMS (arm depth spray-bar-capped at 25.4 mm) ##\n"
-            f"  {ls}: 300 lbf tip -> M {ms:.0f} N·m  cap {mcs:.0f} N·m  SF {sfs:.2f}  |  tip defl {ds:.1f} mm (L/{k.WALKWAY_W/ds:.0f})\n"
-            f"  {lw}: 300 lbf tip -> M {mw:.0f} N·m  cap {mcw:.0f} N·m  SF {sfw:.2f}  |  tip defl {dw:.1f} mm (L/{k.WALKWAY_NEAR_WIDE_W/dw:.0f} — governs the widened bracket)")
+            f"  {ls}: 300 lbf tip -> M {ms:.0f} N·m  cap {mcs:.0f} N·m  SF {sfs:.2f}  |  tip defl {ds:.1f} mm (L/{k.WALKWAY_ARM_REACH/ds:.0f})\n"
+            f"  {lw}: 300 lbf tip -> M {mw:.0f} N·m  cap {mcw:.0f} N·m  SF {sfw:.2f}  |  tip defl {dw:.1f} mm (L/{k.WALKWAY_ARM_REACH_WIDE/dw:.0f} — governs the widened bracket)")
 
 
 # ── 4-5. Wall bolt group + corrugated-wall pull-through ──────────────────────
@@ -127,7 +127,7 @@ def wall_bolt_check():
     # Root moment (concentrated, standard bracket) reacted as a tension-compression couple on the
     # wall bolts: upper bolt(s) tension at Z175, lower bear/compress at Z42 -> lever ~133 mm.
     lever = k.WALKWAY_BRACKET_UPPER_BOLT_Z - k.WALKWAY_BRACKET_BOLT_Z_LO   # 113
-    m_std = P_CONC * k.WALKWAY_W / 1e3
+    m_std = P_CONC * k.WALKWAY_ARM_REACH / 1e3
     t_up = m_std * 1e3 / lever                       # 1 upper bolt (std triangular pattern)
     t_cap = 0.9 * FUB_88 * AS_M12                     # M12 8.8 tensile (proof) capacity, N
     sf_bolt = t_cap / t_up
@@ -323,9 +323,9 @@ def _moment_weld(m_nm, depth_mm, weld_len_mm, leg):
 def weld_rows():
     """(mark, joint, leg, note-with-SF). Governing throats load-checked; the rest AWS D1.1 minimums."""
     # WW1 std bracket ARM(2×1)→leg: root moment 400 N·m over the tube depth 25.4, top weld 50.8 long.
-    d1, c1, sf1 = _moment_weld(P_CONC * k.WALKWAY_W / 1e3, k.WALKWAY_BRACKET_ARM_H, k.WALKWAY_BRACKET_ARM_W, 5)
+    d1, c1, sf1 = _moment_weld(P_CONC * k.WALKWAY_ARM_REACH / 1e3, k.WALKWAY_BRACKET_ARM_H, k.WALKWAY_BRACKET_ARM_W, 5)
     # WW2 widened ARM(3×1)→leg: 667 N·m, top weld 76.2 long.
-    d2, c2, sf2 = _moment_weld(P_CONC * k.WALKWAY_NEAR_WIDE_W / 1e3, k.WALKWAY_BRACKET_ARM_H, k.WALKWAY_BRACKET_ARM_W_WIDE, 5)
+    d2, c2, sf2 = _moment_weld(P_CONC * k.WALKWAY_ARM_REACH_WIDE / 1e3, k.WALKWAY_BRACKET_ARM_H, k.WALKWAY_BRACKET_ARM_W_WIDE, 5)
     # WW6 floor-leg punch-out ARM(4×1)→post: 807 N·m, top weld 101.6 long.
     arm_x0 = k.LEFT_WK_CANT_LEG_X + k.LEFT_WK_CANT_POST / 2
     m_fl = P_CONC * (k.LEFT_WK_CANT_WIDE_REACH - arm_x0) / 1e3
@@ -334,9 +334,9 @@ def weld_rows():
     d7, c7, sf7 = _moment_weld(m_fl, k.LEFT_WK_CANT_POST, k.LEFT_WK_CANT_POST, 5)
     return [
         ("WW1", "Std bracket 2×1 arm → 8mm leg (GOVERNING)", "5mm all-round",
-         f"root M {P_CONC*k.WALKWAY_W/1e3:.0f} N·m → {d1:.0f} N/mm vs {c1:.0f} N/mm, SF {sf1:.1f}"),
+         f"root M {P_CONC*k.WALKWAY_ARM_REACH/1e3:.0f} N·m → {d1:.0f} N/mm vs {c1:.0f} N/mm, SF {sf1:.1f}"),
         ("WW2", "Widened 3×1 arm → 10mm leg (GOVERNING)", "5mm all-round",
-         f"root M {P_CONC*k.WALKWAY_NEAR_WIDE_W/1e3:.0f} N·m → SF {sf2:.1f}"),
+         f"root M {P_CONC*k.WALKWAY_ARM_REACH_WIDE/1e3:.0f} N·m → SF {sf2:.1f}"),
         ("WW3", "Gusset → leg + gusset → arm", "5mm", "braces the arm root; AWS D1.1 min for 8/10mm plate"),
         ("WW4", "Reinforcing plate → outer corrugation crests", "5mm stitched, 2 × 50mm per crest", "carries the wall-bolt tension into the wall (§9)"),
         ("WW5", "Rectangle long ↔ end-beam corners (right walkway)", "5mm", "closed-frame corners; AWS D1.1 min (tube ≤6mm)"),
@@ -399,8 +399,8 @@ def cut_list_md():
     outer_far = (k.C_WID - 10) - k.RWK_UP_YDS[1]                        # far arm → combined plate
     # (member, stock section, length mm, qty)
     members = [
-        ("Near/far bracket arm — standard", "2×1×0.120in tube", k.WALKWAY_W, 11),
-        ("Near/far bracket arm — widened", "3×1×0.120in tube", k.WALKWAY_NEAR_WIDE_W, 5),
+        ("Near/far bracket arm — standard", "2×1×0.120in tube", k.WALKWAY_ARM_REACH, 11),
+        ("Near/far bracket arm — widened", "3×1×0.120in tube", k.WALKWAY_ARM_REACH_WIDE, 5),
         ("Right-rectangle inner long beam (cranked: mitred + welded at the 4 bends)", "2×1×0.120in tube", inner_len, 1),
         ("Right-rectangle outer long beam — near run", "2×1×0.120in tube", outer_near, 1),
         ("Right-rectangle outer long beam — far run", "2×1×0.120in tube", outer_far, 1),
@@ -413,8 +413,8 @@ def cut_list_md():
     for name, stock, ln, qty in members:
         lines.append(f"| {name} | {stock} | {ln:.0f} | {qty} |")
     # stock linear-feet (net; add cut/kerf waste at the shop)
-    tube_2x1 = 11 * k.WALKWAY_W + 2 * fl_std + inner_len + outer_near + outer_far + 2 * end_beam
-    tube_3x1 = 5 * k.WALKWAY_NEAR_WIDE_W
+    tube_2x1 = 11 * k.WALKWAY_ARM_REACH + 2 * fl_std + inner_len + outer_near + outer_far + 2 * end_beam
+    tube_3x1 = 5 * k.WALKWAY_ARM_REACH_WIDE
     tube_4x1 = 3 * fl_wide
     shs_2x2 = 5 * post_h
     lines += [

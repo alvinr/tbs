@@ -73,7 +73,7 @@ The whole **ply-side and wall-side** collapses onto hardware already in the regi
 tee-nut decision. Only the chain stays + the bolt-on hinge variant are genuinely new.
 
 **Reuse (no new SKU — bump qty / material-exception only):**
-- **Tee-nuts** → `shelf-tnut`, M6 pronged, 6 off (hinge row + 2 spare) + `shelf-tnut-m8`, M8 pronged, 2 off (front-corner eye bolts, Ø10 hole).
+- **Tee-nuts** → `shelf-tnut`, M6 pronged, 6 off (hinge row + 2 spare) + `shelf-tnut-m8`, M8 pronged 98965A106, 2 off (front-corner eye bolts, Ø9.5 hole).
 - **Ply-attach machine screws** → the M6 ply-mount screw pattern (`shelf-hinge-screws`, M6 × 20 pan head), **~3/4″,
   in SS** for the splash zone (wet-zone exception) — hinge leaf screws.
 - **Wall side** → the M8 group: M8×25 (91280A534) + nut (90591A161) + washer (91166A270) into the 8 mm backing

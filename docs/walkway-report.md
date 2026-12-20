@@ -60,7 +60,7 @@ an [OSHA interpretation](https://www.osha.gov/laws-regs/standardinterpretations/
 18in (457mm) for a walkway used for maintenance and equipment access, and stair-served walkways
 follow the 22in [stair width](https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.25).
 The 300mm width is kept for now. Widening to 457mm would cover more of the open tray and lengthen
-every wall-bracket arm (the 500mm widened arm already needs the 3×1 tube at SF 1.83), so it would
+every wall-bracket arm (the 510mm widened arm already needs the 3×1 tube at SF 1.80), so it would
 mean re-sizing the brackets and re-checking tray access.
 
 The grating is cut as ten pieces from two molded GRP stock panels (2× 36″×120″): the left walkway is one piece, the near deck four panels and the right deck three sections. The far deck, the only run longer than a 10 ft panel, splices at a single seam over a wall bracket. Every grate edge at a wall stands 10mm off it, clear of the 8–10mm bracket plates: the near and far decks keep their full 300mm depth and sit 10mm inboard (their inner edge 10mm past the arm tips), and the left and right decks, which run wall to wall, are cut to 2,342mm. The cut plan and the nesting are in [Appendix A](#appendix-a-fabrication-drawings).
@@ -82,7 +82,7 @@ Each bracket is a welded assembly — an 8mm steel plate (vertical mounting leg 
 | Component | Dimensions | Function |
 |-----------|-----------|----------|
 | Vertical mounting plate | 8×200mm (height), flat against wall rib | Bolted to container corrugation rib interior face |
-| Horizontal arm | **2×1×0.120in steel tube** (50.8×25.4), 300mm cantilever (**3×1** in the widened zone) | Supports grating; sized to IBC/OSHA (§9) |
+| Horizontal arm | **2×1×0.120in steel tube** (50.8×25.4), 310mm cantilever (**3×1** in the widened zone) | Supports grating; sized to IBC/OSHA (§9) |
 | Triangular gusset | Right triangle, 70mm reach from wall | Braces the arm root; reach stops before tray rim |
 
 ![TBS-001 Walkway — Sheet 2: Cross-Section with Bracket Detail](assets/walkway-sheet2.png)
@@ -108,9 +108,9 @@ next rib. It gives the operator full-width standing room in front of the electri
 panel, battery bank, and spray-bar slit — wall-mounted equipment that needs front
 access for operation and maintenance.
 
-Five heavier brackets carry the 500mm arm. The widened section is its own grate panel, spanning
+Five heavier brackets carry the 510mm arm. The widened section is its own grate panel, spanning
 from the first widened bracket to the fifth, so each width change lands on a bracket — no
-unsupported overhang at the step. The zone runs past the slit so a 500mm-arm bracket supports the
+unsupported overhang at the step. The zone runs past the slit so a 510mm-arm bracket supports the
 grating on both sides of it.
 
 **Sheet 9 — Detail F: Near-Walkway Bump-Out (pinhole wall, plan).** The 500mm-deep standing
@@ -126,8 +126,8 @@ pinhole-side counterpart to the left drum-exit punch-out (Sheet 5).
 |-----------|-----------------|-----------------|
 | Plate thickness (leg + gusset) | 8mm | 10mm |
 | Vertical leg height | 200mm | 200mm |
-| Arm section | 2×1×0.120in tube (SF 2.1) | 3×1×0.120in tube (SF 1.83, defl-governed) |
-| Arm reach | 300mm | 500mm |
+| Arm section | 2×1×0.120in tube (SF 2.03) | 3×1×0.120in tube (SF 1.80, defl-governed) |
+| Arm reach | 310mm (10mm wall stand-off + 300mm grate) | 510mm |
 | Gusset reach | 70mm | 70mm (tray rim constrained) |
 | Bolt pattern | 3x M12 triangular (2+1) | 4x M12 rectangular (2+2) |
 | Reinforcing plate | 100x200x6mm | 120x200x6mm |
@@ -437,10 +437,10 @@ so they cannot drift from the geometry.
 |---------|---------------|----------|----|-------|
 | Grate — uniform | 60 psf | 2360 psf max-rec | 39 | Fibergrate 1" 1×4 molded FRP; span ≤ 12" tabulated min |
 | Grate — concentrated | 300 lbf | 0.8 mm defl | — | 0.03" @ 18" span (Fibergrate); less at our shorter span |
-| Wall bracket STD arm | 400 N·m | 838 N·m | 2.09 | 2×1×0.120 tube, 300 mm; tip defl 1.4 mm (L/213) |
-| Wall bracket WIDE arm | 667 N·m | 1222 N·m | 1.83 | 3×1×0.120 tube, 500 mm; deflection-governed, tip L/112 |
-| Wall bolt tension (M12 8.8) | 3010 N | 60696 N | 20 | root-moment couple, 133 mm lever |
-| Reinforcing plate → outer crests (WW4) | 3010 N | 203616 N | 68 | 5 mm stitch welds, 200 mm (2 × 50 mm on each bridged crest) |
+| Wall bracket STD arm | 414 N·m | 838 N·m | 2.03 | 2×1×0.120 tube, 310 mm; tip defl 1.6 mm (L/199) |
+| Wall bracket WIDE arm | 681 N·m | 1222 N·m | 1.80 | 3×1×0.120 tube, 510 mm; deflection-governed, tip L/107 |
+| Wall bolt tension (M12 8.8) | 3110 N | 60696 N | 20 | root-moment couple, 133 mm lever |
+| Reinforcing plate → outer crests (WW4) | 3110 N | 203616 N | 65 | 5 mm stitch welds, 200 mm (2 × 50 mm on each bridged crest) |
 | Crush sleeve under preload | 122 MPa | 250 MPa | 2.05 | Ø25.4/Ø15.9 tube, 37.5 kN at 90 N·m; bears on the 1.6 mm sheet at SF 2.83 (Corten 345 MPa) |
 | Wall-bolt length (M12×70) | needs 68 mm | 70 mm | — | grip 44 mm std / 46 mm widened = 6 plate + 30 corrugation (one 1.6 mm sheet) + 8/10 leg; protrudes 5.7–7.7 mm past the nut |
 | Floor-leg STD arm | 406 N·m | 838 N·m | 2.06 | 2×1×0.120, 305 mm cant. |
@@ -457,8 +457,8 @@ so they cannot drift from the geometry.
 
 **Reading the table.** The grate is far over-capacity (SF ≈ 39 on the 245–300mm span — well below the
 manufacturer's shortest tabulated 12" span). The wall-cantilever bracket arms are a **2×1×0.120in tube**
-(standard, SF 2.1) and a **3×1×0.120in tube** (widened, SF 1.83). The widened bracket is **deflection-governed** — at the
-25.4mm depth the spray bar allows, its 500mm reach gives L/112 tip deflection under the worst-case corner point
+(standard, SF 2.03) and a **3×1×0.120in tube** (widened, SF 1.80). The widened bracket is **deflection-governed** — at the
+25.4mm depth the spray bar allows, its 510mm reach gives L/107 tip deflection under the worst-case corner point
 load (a rare position; distributed standing deflects far less). The **left-walkway floor-leg** punch-out arm
 is a **4×1×0.120in tube** (SF 1.99) for its 605mm reach. The wall-bolt tension
 does not punch the 1.6mm sheet: the exterior plate carries it into the outer crests through its WW4 stitch welds
@@ -505,8 +505,8 @@ practical fillets for the plate thickness.
 <!-- BEGIN load:welds -->
 | Mark | Weld | Leg | Basis / check |
 |------|------|-----|---------------|
-| WW1 | Std bracket 2×1 arm → 8mm leg (GOVERNING) | 5mm all-round | root M 400 N·m → 310 N/mm vs 1018 N/mm, SF 3.3 |
-| WW2 | Widened 3×1 arm → 10mm leg (GOVERNING) | 5mm all-round | root M 667 N·m → SF 3.0 |
+| WW1 | Std bracket 2×1 arm → 8mm leg (GOVERNING) | 5mm all-round | root M 414 N·m → 321 N/mm vs 1018 N/mm, SF 3.2 |
+| WW2 | Widened 3×1 arm → 10mm leg (GOVERNING) | 5mm all-round | root M 681 N·m → SF 2.9 |
 | WW3 | Gusset → leg + gusset → arm | 5mm | braces the arm root; AWS D1.1 min for 8/10mm plate |
 | WW4 | Reinforcing plate → outer corrugation crests | 5mm stitched, 2 × 50mm per crest | carries the wall-bolt tension into the wall (§9) |
 | WW5 | Rectangle long ↔ end-beam corners (right walkway) | 5mm | closed-frame corners; AWS D1.1 min (tube ≤6mm) |
@@ -577,8 +577,8 @@ are in the **IBC-frame** cut list, not here.
 <!-- BEGIN load:cutlist -->
 | Member | Stock | Length (mm) | Qty |
 |--------|-------|-------------|-----|
-| Near/far bracket arm — standard | 2×1×0.120in tube | 300 | 11 |
-| Near/far bracket arm — widened | 3×1×0.120in tube | 500 | 5 |
+| Near/far bracket arm — standard | 2×1×0.120in tube | 310 | 11 |
+| Near/far bracket arm — widened | 3×1×0.120in tube | 510 | 5 |
 | Right-rectangle inner long beam (cranked: mitred + welded at the 4 bends) | 2×1×0.120in tube | 2429 | 1 |
 | Right-rectangle outer long beam — near run | 2×1×0.120in tube | 1087 | 1 |
 | Right-rectangle outer long beam — far run | 2×1×0.120in tube | 1087 | 1 |
@@ -587,8 +587,8 @@ are in the **IBC-frame** cut list, not here.
 | Floor-leg arm — standard | 2×1×0.120in tube | 305 | 2 |
 | Floor-leg arm — drum-exit punch-out | 4×1×0.120in tube | 605 | 3 |
 | **Stock summary (net, add kerf/waste)** | | | |
-| 2×1×0.120in tube | — | 8798 = 28.9 ft | — |
-| 3×1×0.120in tube | — | 2500 = 8.2 ft | — |
+| 2×1×0.120in tube | — | 8908 = 29.2 ft | — |
+| 3×1×0.120in tube | — | 2550 = 8.4 ft | — |
 | 4×1×0.120in tube | — | 1815 = 6.0 ft | — |
 | 2×2×0.120in SHS | — | 495 = 1.6 ft | — |
 | *IBC-post center arms (×2, solid 2×1 bar)* | | | *IBC-frame cut list* |

@@ -27,7 +27,7 @@ import math
 import os
 from tbs_title_block import title_block
 from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, LBL_BG
-from tbs_constants import RWK_CLEAT_WALL_BOLTS, FP_BR_PLATE_WALL_BOLTS, M12_CLR_D, BA_D, C_LEN, C_WID, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_GRP_PANEL_L, WALKWAY_GRATE_CLIP_N, WALKWAY_BRACKET_H, WALKWAY_BRACKET_UPPER_BOLT_Z, WALKWAY_BRACKET_T, WALKWAY_BRACKET_SPACING, WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T, WALKWAY_REINF_W_WIDE, WALKWAY_REINF_H_WIDE, WALKWAY_GUSSET_REACH, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_DX_WIDE, WALKWAY_BRACKET_BOLT_Z_LO, WALKWAY_BRACKET_ARM_H, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, IBC_COL_X, IBC_W, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, RAIL_X_L, RAIL_X_R, SPRAY_BAR_SLIT_X, WALKWAY_BRACKET_ARM_Z0, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, NEAR_GRATE_HOLES, PROC_OPEN_X_L, PROC_OPEN_X_R, PROC_OPEN_YD_N, PROC_OPEN_YD_F, PROC_OPEN_AREA, PANEL_FLOOR_GAP, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_W, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_X0, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_FOOT_BOLT_DX, LEFT_WK_CANT_FOOT_BOLT_DY, FLOOR_PLATE_T, LEFT_WK_CANT_ARM_Z0, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, SPRAY_BAR_Z_BOT, SPRAY_BAR_Z_TOP, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_GRATE_WALL_GAP, WALKWAY_LR_GRATE_L, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X0, SPRAY_BAR_SLIT_W, EP_X, EP_W, BA_X, BA_W, EVAP_W, EVAP_D, EVAP_STOW_X, EVAP_STOW_YD, DIAGRAMS_DIR
+from tbs_constants import RWK_CLEAT_WALL_BOLTS, FP_BR_PLATE_WALL_BOLTS, M12_CLR_D, BA_D, C_LEN, C_WID, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_GRP_PANEL_L, WALKWAY_GRATE_CLIP_N, WALKWAY_BRACKET_H, WALKWAY_BRACKET_UPPER_BOLT_Z, WALKWAY_BRACKET_T, WALKWAY_BRACKET_SPACING, WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T, WALKWAY_REINF_W_WIDE, WALKWAY_REINF_H_WIDE, WALKWAY_GUSSET_REACH, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_DX_WIDE, WALKWAY_BRACKET_BOLT_Z_LO, WALKWAY_BRACKET_ARM_H, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, IBC_COL_X, IBC_W, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, RAIL_X_L, RAIL_X_R, SPRAY_BAR_SLIT_X, WALKWAY_BRACKET_ARM_Z0, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, NEAR_GRATE_HOLES, PROC_OPEN_X_L, PROC_OPEN_X_R, PROC_OPEN_YD_N, PROC_OPEN_YD_F, PROC_OPEN_AREA, PANEL_FLOOR_GAP, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_W, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_X0, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_FOOT_BOLT_DX, LEFT_WK_CANT_FOOT_BOLT_DY, FLOOR_PLATE_T, LEFT_WK_CANT_ARM_Z0, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, SPRAY_BAR_Z_BOT, SPRAY_BAR_Z_TOP, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_GRATE_WALL_GAP, WALKWAY_LR_GRATE_L, WALKWAY_ARM_REACH, WALKWAY_ARM_REACH_WIDE, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X0, SPRAY_BAR_SLIT_W, EP_X, EP_W, BA_X, BA_W, EVAP_W, EVAP_D, EVAP_STOW_X, EVAP_STOW_YD, DIAGRAMS_DIR
 from tbs_constants import SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_W, SOLAR_PANEL_T, SOLAR_STOW_X0, SOLAR_STOW_FOAM, SOLAR_REST_FACE_YD, SOLAR_REST_RAIL_T, SOLAR_REST_RAIL_OVER, SOLAR_REST_LOW_X0, EVAP_WEIGHT_KG
 from tbs_constants import WALKWAY_TRANSITION_PLATE_W, WALKWAY_TRANSITION_PLATE_T, SPRAY_BAR_BEAM_W
 from tbs_constants import CONTAINER_FLOOR_PLY_T, FLOOR_RELIEF_D, FLOOR_RELIEF_DEPTH, FLOOR_BOLT_L, M12_D
@@ -536,7 +536,7 @@ def sheet1():
         (C_REMOVABLE,  0.6,      None,  "Transport lift-out — left + near door-end band (dashed)"),
         ("#E8F0FF",    0.3,      None,  "Processing tray"),
         (C_BRKT,     1.0,      None,  f"Wall bracket ({fmt_mm(WALKWAY_BRACKET_T)} std)"),
-        ("#CC6644",  1.0,      None,  f"Widened bracket ({fmt_mm(WALKWAY_WIDE_BRACKET_T)}, {fmt_mm(WALKWAY_NEAR_WIDE_W)} arm)"),
+        ("#CC6644",  1.0,      None,  f"Widened bracket ({fmt_mm(WALKWAY_WIDE_BRACKET_T)}, {fmt_mm(WALKWAY_ARM_REACH_WIDE)} arm)"),
         (C_SUPPORT,  0.8,      None,  f"Floor-leg cantilever bracket (x5, removable grate)"),
         ("#3DAA96",  0.35,     None,  f"Evap cooler transport stowage ({EVAP_W}×{fmt_mm(EVAP_D)})"),
         ("#FF4444",  0.6,      None,  f"Spray bar slit ({fmt_mm(SPRAY_BAR_SLIT_W)}, near + far)"),
@@ -565,7 +565,7 @@ def sheet1():
         f"8. SPRAY BAR SLIT: {fmt_mm(SPRAY_BAR_SLIT_W)} slot at X={fmt_num((PROC_OPEN_X_L + PROC_OPEN_X_R) // 2)} in near + far grating, inner edge to the tray lip.",
         f"9. TRANSPORT STOW: evap cooler on the near walkway (X={EVAP_STOW_X}\u2013{fmt_mm(EVAP_STOW_X + EVAP_W)}, ~{EVAP_WEIGHT_KG} kg) on a ply base plate,"
         f" 2\u00d7 ratchet straps to the bracket arms; {SOLAR_N}\u00d7 solar panels on edge at X={SOLAR_STOW_X0}\u2013{fmt_mm(SOLAR_STOW_X0 + SOLAR_PANEL_L)} against the rest rails.",
-        f"10. WIDENED BRACKETS ({len(_wide_brkt)}): {fmt_mm(WALKWAY_WIDE_BRACKET_T)} plate, {fmt_mm(WALKWAY_WIDE_BRACKET_H)} leg, 4\u00d7 M12, {fmt_mm(WALKWAY_NEAR_WIDE_W)} arm. Sheet 7; plates Sheet 11.",
+        f"10. WIDENED BRACKETS ({len(_wide_brkt)}): {fmt_mm(WALKWAY_WIDE_BRACKET_T)} plate, {fmt_mm(WALKWAY_WIDE_BRACKET_H)} leg, 4\u00d7 M12, {fmt_mm(WALKWAY_ARM_REACH_WIDE)} arm. Sheet 7; plates Sheet 11.",
         f"11. DECK: top Z={fmt_mm(WALKWAY_H)}; {fmt_mm(WALKWAY_GRATE_T)} grate on the Z={WALKWAY_H - WALKWAY_GRATE_T} arm tops; arm soffit Z{fmt_num(WALKWAY_BRACKET_ARM_Z0)} clears the tray rim by"
         f" >={fmt_mm(_SOFFIT_RIM_MIN)} and the spray beam by >={fmt_mm(_SOFFIT_BEAM_MIN)}; the film-plane bottom edge clears the deck by {fmt_mm(RAIL_OFF_BOT - WALKWAY_H)}.",
         f"12. TRANSPORT: lift out the left walkway + near door-end band before the panel + drum swing ~{SWING_LOCK_DEG}\u00b0 (Sheet 4). The floor-leg"
@@ -603,7 +603,7 @@ def sheet1():
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 2 — Standard Bracket Cross-Section
 #
-#   Standard bracket cross-section (300mm arm, 8mm plate).
+#   Standard bracket cross-section (310mm arm, 8mm plate).
 #     Horizontal = Yd (0 = pinhole wall, positive toward far wall)
 #     Vertical   = Z  (0 = floor, positive up)
 #   The drilled plate face is on Sheet 11.
@@ -707,7 +707,7 @@ def sheet2():
     #   1. Vertical mounting plate: flat against wall, Z=0 to BRKT_VERT (150mm)
     #      — bolted to wall rib, does NOT project into tray zone
     #   2. Horizontal arm: welded to vertical plate at Z=BRKT_ARM_H (65mm),
-    #      projects inward 300mm — ABOVE the 50mm tray rim
+    #      projects inward to the grate inner edge (WALKWAY_ARM_REACH) — ABOVE the 50mm tray rim
     #   3. Gusset underneath the arm: right triangle bracing the arm from below,
     #      extends 70mm from wall (stops before tray rim at Yd=80mm).
     #      Vertices: wall/floor (0,0), wall/arm-bottom (0, arm_bot), (70, arm_bot).
@@ -722,12 +722,13 @@ def sheet2():
                             (BRKT_T), (BRKT_VERT),
                             fc=C_BRKT, ec=C_OUT, lw=1.2, zorder=6, alpha=0.85))
 
-    # 2. Horizontal arm (projects inward at Z=brkt_arm_z)
-    ax.add_patch(Rectangle(((0), (arm_bot)),
-                            (WALKWAY_W), (ARM_DEPTH),
+    # 2. Horizontal arm (projects inward at Z=brkt_arm_z) — butts the plate face, tip under the grate inner edge
+    ARM_REACH = WALKWAY_ARM_REACH
+    ax.add_patch(Rectangle(((BRKT_T), (arm_bot)),
+                            (ARM_REACH - BRKT_T), (ARM_DEPTH),
                             fc=C_BRKT, ec=C_OUT, lw=1.2, zorder=6, alpha=0.85))
     # Arm top surface (where grate sits) — emphasize
-    ax.plot([(0), (WALKWAY_W)], [(brkt_arm_z), (brkt_arm_z)],
+    ax.plot([(BRKT_T), (ARM_REACH)], [(brkt_arm_z), (brkt_arm_z)],
             color=C_OUT, lw=2.0, zorder=7)
 
     # 3. Gusset UNDERNEATH the arm — right triangle bracing from below
@@ -848,8 +849,8 @@ def sheet2():
     # Grate width (full depth, wall edge stood off the plate) + the arm reach it bears on
     draw_dim_h(ax, (g0), (g1), (grate_top + 55),
                f"{fmt_mm(WALKWAY_W)} GRATE ({fmt_mm(g0)} OFF WALL)", fs=7, font=FONT)
-    draw_dim_h(ax, (0), (WALKWAY_W), (grate_top + 85),
-               f"{fmt_mm(WALKWAY_W)} ARM REACH", fs=6.5, font=FONT)
+    draw_dim_h(ax, (0), (ARM_REACH), (grate_top + 85),
+               f"{fmt_mm(ARM_REACH)} ARM REACH ({fmt_mm(ARM_REACH - BRKT_T)} TUBE)", fs=6.5, font=FONT)
 
     # Deck height (floor to grate top)
     draw_dim_v(ax, (g1 + 22), (0), (grate_top),
@@ -864,7 +865,7 @@ def sheet2():
                f"{fmt_mm(BRKT_VERT)} VERT LEG", fs=6.5, right=False, font=FONT)
 
     # Bracket arm height
-    draw_dim_v(ax, (WALKWAY_W + 5), (0), (brkt_arm_z),
+    draw_dim_v(ax, (ARM_REACH + 5), (0), (brkt_arm_z),
                f"{fmt_mm(brkt_arm_z)} ARM TOP", fs=6.5, right=True, font=FONT)
 
     # Tray rim height (the rim rides the raised pan floor)
@@ -1688,10 +1689,10 @@ def sheet6():
 # ═══════════════════════════════════════════════════════════════════════════════
 # SHEET 7 — Widened Bracket Cross-Section (EP/Battery Zone)
 #
-# Single-panel cross-section of the 500mm cantilever bracket at every rib of
+# Single-panel cross-section of the 510mm cantilever bracket at every rib of
 # the near-walkway widened section (EP/battery zone). 10mm plate, 200mm vertical
 # leg, 4× M12 rectangular bolt pattern (plate face on Sheet 11). Same view
-# orientation as Sheet 2 (looking along X axis), wider viewport for the 500mm arm.
+# orientation as Sheet 2 (looking along X axis), wider viewport for the 510mm arm.
 # ═══════════════════════════════════════════════════════════════════════════════
 def sheet7():
 
@@ -1708,7 +1709,7 @@ def sheet7():
 
     W_BRKT_T    = WALKWAY_WIDE_BRACKET_T        # 10mm plate
     W_BRKT_VERT = WALKWAY_WIDE_BRACKET_H        # 200mm vertical leg
-    W_ARM_W     = WALKWAY_NEAR_WIDE_W           # 500mm arm reach
+    W_ARM_W     = WALKWAY_ARM_REACH_WIDE        # 510mm arm reach (grate inner edge)
     W_ARM_DEPTH = WALKWAY_BRACKET_ARM_H         # 25.4 — arm is a 3×1×0.120 tube
     w_arm_bot   = BRKT_ARM_H - W_ARM_DEPTH       # Z89.6
     W_GUSSET    = WALKWAY_GUSSET_REACH
@@ -1790,11 +1791,11 @@ def sheet7():
                             (W_BRKT_T), (W_BRKT_VERT),
                             fc=C_BRKT, ec=C_OUT, lw=1.2, zorder=6, alpha=0.85))
 
-    # 2. Horizontal arm (500mm reach)
-    ax.add_patch(Rectangle(((0), (w_arm_bot)),
-                            (W_ARM_W), (W_ARM_DEPTH),
+    # 2. Horizontal arm — butts the plate face, tip under the grate inner edge
+    ax.add_patch(Rectangle(((W_BRKT_T), (w_arm_bot)),
+                            (W_ARM_W - W_BRKT_T), (W_ARM_DEPTH),
                             fc=C_BRKT, ec=C_OUT, lw=1.2, zorder=6, alpha=0.85))
-    ax.plot([(0), (W_ARM_W)], [(brkt_arm_z), (brkt_arm_z)],
+    ax.plot([(W_BRKT_T), (W_ARM_W)], [(brkt_arm_z), (brkt_arm_z)],
             color=C_OUT, lw=2.0, zorder=7)
 
     # 3. Gusset underneath arm — back edge ON the plate inner face (Yd=W_BRKT_T), not through the plate
@@ -1859,15 +1860,16 @@ def sheet7():
     # ── Grated deck (500mm wide) ─────────────────────────────────────────────
     grate_bot = brkt_arm_z
     grate_top = grate_bot + WALKWAY_GRATE_T
-    ax.add_patch(Rectangle(((W_BRKT_T), (grate_bot)),
-                            (W_ARM_W - W_BRKT_T), (WALKWAY_GRATE_T),
+    w_g0 = WALKWAY_GRATE_WALL_GAP                  # grate wall edge stands off the wall plates
+    ax.add_patch(Rectangle(((w_g0), (grate_bot)),
+                            (WALKWAY_NEAR_WIDE_W), (WALKWAY_GRATE_T),
                             fc=C_GRATE, ec=C_OUT, lw=1.2, zorder=7))
-    for yd in np.arange(W_BRKT_T + 3, W_ARM_W - 3, 34.2):
+    for yd in np.arange(w_g0 + 3, w_g0 + WALKWAY_NEAR_WIDE_W - 3, 34.2):
         ax.add_patch(Rectangle(((yd), (grate_bot)),
                                 (3), (WALKWAY_GRATE_T),
                                 fc="#909098", ec=C_OUT, lw=0.3, zorder=8))
     cross_h = 3
-    for yd in np.arange(W_BRKT_T + 34.2 / 2, W_ARM_W, 34.2):
+    for yd in np.arange(w_g0 + 34.2 / 2, w_g0 + WALKWAY_NEAR_WIDE_W, 34.2):
         ax.add_patch(Rectangle(((yd - 1), (grate_bot + WALKWAY_GRATE_T / 2 - cross_h / 2)),
                                 (2), (cross_h),
                                 fc="#808088", ec="none", zorder=9, alpha=0.7))
@@ -1920,9 +1922,9 @@ def sheet7():
 
     # ── Dimensions ───────────────────────────────────────────────────────────
     draw_dim_h(ax, (0), (W_ARM_W), (grate_top + 75),
-               f"{fmt_mm(W_ARM_W)} WIDENED ARM", fs=7, font=FONT)
-    draw_dim_h(ax, (0), (WALKWAY_W), (grate_top + 55),
-               f"{fmt_mm(WALKWAY_W)} STD (REF)", fs=5.5,
+               f"{fmt_mm(W_ARM_W)} WIDENED ARM REACH ({fmt_mm(W_ARM_W - W_BRKT_T)} TUBE)", fs=7, font=FONT)
+    draw_dim_h(ax, (0), (WALKWAY_ARM_REACH), (grate_top + 55),
+               f"{fmt_mm(WALKWAY_ARM_REACH)} STD (REF)", fs=5.5,
                color="#808080", font=FONT)
     draw_dim_v(ax, (W_ARM_W + 20), (0), (grate_top),
                f"{fmt_mm(WALKWAY_H)}\nDECK TOP", fs=7, right=True, font=FONT)
@@ -1959,7 +1961,7 @@ def sheet7():
         "WIDENED BRACKET NOTES:",
         f"1. {fmt_mm(W_BRKT_T)} plate (vs {fmt_mm(BRKT_T)} standard).",
         f"2. {fmt_mm(W_BRKT_VERT)} vertical leg (standard: {fmt_mm(BRKT_VERT)}).",
-        f"3. {fmt_mm(W_ARM_W)} arm reach for EP + battery bank access.",
+        f"3. {fmt_mm(W_ARM_W)} arm reach to the grate inner edge.",
         f"4. Gusset same {fmt_mm(W_GUSSET)} reach (tray rim limit).",
         f"5. 4× M12×{M12_BOLT_L} rectangular pattern (2+2) vs 3× triangular on standard bracket; same stack as Sheet 2 (flat washer under the head, flat + split lock under the nut).",
         f"6. {W_REINF_W}×{W_REINF_H}×{fmt_mm(REINF_T)} reinforcing plate.",
@@ -1999,7 +2001,7 @@ def sheet8():
     W_STD    = WALKWAY_W              # 300mm standard width
     W_WIDE   = WALKWAY_NEAR_WIDE_W    # 500mm widened width
     BRKT_T   = WALKWAY_WIDE_BRACKET_T # 10mm bracket arm plate thickness
-    ARM_LEN  = W_WIDE                 # 500mm arm (widened bracket)
+    ARM_LEN  = WALKWAY_ARM_REACH_WIDE # 510mm arm reach from the wall (widened bracket)
     GUSSET_R = 70                     # gusset reach from wall
     BAR_W    = 3                      # bearing bar width
     BAR_H    = 30                     # bearing bar depth (height of grating)
@@ -2010,7 +2012,7 @@ def sheet8():
     CLIP_L   = 2 * BAR_PITCH + BAR_W  # clip spans 2 bearing bars
     BEARING_PLATE_W = WALKWAY_TRANSITION_PLATE_W   # bearing plate width in X
     BEARING_PLATE_T = WALKWAY_TRANSITION_PLATE_T
-    BEARING_PLATE_L = ARM_LEN         # bearing plate length in Yd (= arm)
+    BEARING_PLATE_L = ARM_LEN - BRKT_T   # bearing plate length in Yd (= the arm tube, plate face → tip)
     TRAY_LIP = PROC_TRAY_YD_NEAR     # 80mm
     G0 = WALKWAY_GRATE_WALL_GAP      # grate wall edge stands off the wall (clears the bracket plate)
 
@@ -2060,7 +2062,7 @@ def sheet8():
                  (ARM_LEN), (BRKT_T),
                  fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))
     ax.text((ARM_LEN / 2), (-BRKT_T / 2 - 5),
-            f"BRACKET ARM (3×1×0.120in TUBE × {fmt_mm(ARM_LEN)})",
+            f"BRACKET ARM (3×1×0.120in TUBE × {fmt_mm(ARM_LEN - BRKT_T)}, {fmt_mm(ARM_LEN)} REACH)",
             ha="center", va="top", fontsize=5.5, color=C_DIM,
             **FONT, zorder=20)
 
@@ -2073,14 +2075,14 @@ def sheet8():
     ax.add_patch(Polygon(gusset_verts, closed=True,
                          fc=C_GUSSET, ec=C_OUT, lw=1.0, zorder=4))
 
-    # ── Bearing plate (40mm × 500mm, centered on arm) ────────────────────────
+    # ── Bearing plate (40mm × arm-tube length, centered on arm) ──────────────
     bp_x0 = -BEARING_PLATE_W / 2
-    ax.add_patch(Rectangle(((0), (bp_x0)),
+    ax.add_patch(Rectangle(((BRKT_T), (bp_x0)),
                  (BEARING_PLATE_L), (BEARING_PLATE_W),
                  fc=C_PLATE, ec=C_OUT, lw=1.2, ls="--", alpha=0.7,
                  zorder=6))
-    leader(ax, (BEARING_PLATE_L + 5), (bp_x0 + BEARING_PLATE_W / 2),
-           (BEARING_PLATE_L + 20), (bp_x0 + BEARING_PLATE_W / 2 + 60),
+    leader(ax, (ARM_LEN + 5), (bp_x0 + BEARING_PLATE_W / 2),
+           (ARM_LEN + 20), (bp_x0 + BEARING_PLATE_W / 2 + 60),
            f"BEARING PLATE\n{fmt_mm(BEARING_PLATE_W)} × {fmt_mm(BEARING_PLATE_L)} × {fmt_mm(BEARING_PLATE_T)}\n(WELDED TO ARM)",
            color=C_DIM, fs=5.5, ha="left", va="bottom",
            arrow_style="-|>", font=FONT)
@@ -2251,7 +2253,7 @@ def sheet9():
     The near walkway widens from WALKWAY_W to WALKWAY_NEAR_WIDE_W over
     X=WALKWAY_NEAR_WIDE_X_L..X_R, giving the operator standing room at the wall-mounted EP
     panel + battery bank and a full bay past the spray-bar pole slit. Carried by 5 WIDENED
-    wall-cantilever brackets (500mm arm) at the ribs; standard 300mm-arm brackets flank it.
+    wall-cantilever brackets (510mm arm) at the ribs; standard 310mm-arm brackets flank it.
     """
     C_STD = "#707888"; C_WIDE = "#CC6644"; C_WK = "#D0C8B8"
     nxl = WALKWAY_LEFT_X + WALKWAY_W                 # 470 — near deck start
@@ -2295,10 +2297,10 @@ def sheet9():
            f"{fmt_mm(W)}\nstd deck", color="#206020", fs=5.5, ha="center", va="bottom",
            arrow_style="-|>", font=FONT)
 
-    # Wall-cantilever brackets: standard (300mm arm) + widened (500mm arm, heavier)
+    # Wall-cantilever brackets: standard + widened (heavier); each arm reaches the grate inner edge
     for s in stations:
         wide = s in wide_st
-        reach = WW if wide else W
+        reach = WALKWAY_ARM_REACH_WIDE if wide else WALKWAY_ARM_REACH
         bw = 46 if wide else 30
         ax.add_patch(Rectangle((s - bw / 2, 0), bw, reach,
                                fc=(C_WIDE if wide else C_STD), ec=C_OUT,
@@ -2326,12 +2328,12 @@ def sheet9():
     # Full bracket specs live in the notes + Sheet 7, so keep these short.
     wcx = wide_st[-1]
     leader(ax, wcx, WW - 30, wcx + 150, WW + 175,
-           f"WIDENED (×{len(wide_st)})\n{fmt_mm(WW)} arm, 4× M12",
+           f"WIDENED (×{len(wide_st)})\n{fmt_mm(WALKWAY_ARM_REACH_WIDE)} arm, 4× M12",
            color=C_WIDE, fs=6, ha="center", va="bottom", arrow_style="-|>", font=FONT)
     std_right = [s for s in stations if s > WXR and s < x1]
     if std_right:
         leader(ax, std_right[0], W - 20, std_right[0] - 90, W + 50,
-               f"STANDARD\n{fmt_mm(WALKWAY_W)} arm, 3× M12",
+               f"STANDARD\n{fmt_mm(WALKWAY_ARM_REACH)} arm, 3× M12",
                color=C_STD, fs=6, ha="center", va="bottom", arrow_style="-|>", font=FONT)
 
     # Toward-IBC arrow (the extension direction)
@@ -2352,12 +2354,12 @@ def sheet9():
         "NEAR-WALKWAY BUMP-OUT (PINHOLE WALL):",
         f"1. Widens {W}->{fmt_mm(WW)} over X{WXL}-{WXR} ({fmt_mm(round(WXR - WXL))}) — standing room at the"
         " wall-mounted EP panel + battery bank and full room for spray-bar work.",
-        f"2. Carried by {len(wide_st)} WIDENED wall-cantilever brackets ({fmt_mm(WALKWAY_WIDE_BRACKET_T)} plate, {fmt_mm(WW)} arm,"
+        f"2. Carried by {len(wide_st)} WIDENED wall-cantilever brackets ({fmt_mm(WALKWAY_WIDE_BRACKET_T)} plate, {fmt_mm(WALKWAY_ARM_REACH_WIDE)} arm,"
         f" 4× M12) at {fmt_mm(round(WALKWAY_BRACKET_SPACING))} ribs; the end two are the TRANSITION brackets"
         f" (Sheet 8): the widened panel butts the standard panels on a {fmt_mm(WALKWAY_TRANSITION_PLATE_W)} bearing plate.",
         f"3. Extended a 2nd rib toward the IBC so the operator has a full bay PAST the"
         f" spray-bar pole slit (X{slit_cx}).",
-        "4. Standard 300mm-arm brackets flank it. Widened-bracket section on Sheet 7;"
+        f"4. Standard {fmt_mm(WALKWAY_ARM_REACH)}-arm brackets flank it. Widened-bracket section on Sheet 7;"
         " the left drum-exit punch-out counterpart is on Sheet 5.",
         f"5. Grate wall edge {fmt_mm(G)} off the wall (clears the bracket plates); full-depth panels shifted inboard.",
     ]
@@ -2407,7 +2409,7 @@ def sheet10():
             ax.plot([fx], [y - 20], marker="^", ms=7, color="#208020", zorder=9)   # ▲ bears on a bracket
     lw_l, lw_r = WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R             # punch-out 800-1560
     lw_w = WALKWAY_LEFT_WIDE_W                      # 600
-    mn0, mnd, mnw = WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY  # 1912/100/150
+    mn0, mnd, mnw = WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY  # 1902/100/150
     nw_l, nw_r = WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R               # 1165-3193
 
     fig, ax = plt.subplots(figsize=(18, 11))

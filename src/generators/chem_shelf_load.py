@@ -33,8 +33,7 @@ PLY_FB       = 10.0                 # plywood allowable bending stress (MPa) —
 PLY_E        = 7000.0              # plywood modulus of elasticity (MPa) — conservative
 LBF_N        = 4.44822
 CHAIN_WLL_N  = 1200 * LBF_N        # McMaster 3392T51, 3/16in (5mm) trade size: 1,200 lb WLL
-EYEBOLT_CAP_N = 140 * 9.80665      # M8 collar lifting eyebolt 4843T13: in-line floor = the DIN 580 M8 WLL (140 kg); the datasheet gives no rating
-                                   # — raise to the product-page rating once confirmed
+EYEBOLT_CAP_N = 900 * LBF_N        # M8 eyebolt 4843T13: 900 lb vertical capacity (McMaster product page)
 # The stay pulls ~45° off the eyebolt axis; a collar eyebolt keeps 30% of its in-line rating at 45°.
 EYEBOLT_ANGLE_FACTOR = 0.30
 # 4-prong tee-nut pull-out in 18mm plywood (M6 hinge row; M8 front corners) — conservative published/testable floor.

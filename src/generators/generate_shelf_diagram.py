@@ -255,7 +255,7 @@ TNUT_HINGE_YD = 25                                 # hinge tee-nut row inset —
 TNUT_EYE_X    = 30                                 # front-corner eye-bolt tee-nut inset from each side
 TNUT_EYE_YD   = SHELF_DEPTH - 20                   # eye-bolt tee-nut inset from the front edge
 TNUT_HOLE_D   = 8                                  # M6 pronged tee-nut barrel hole — Ø8 (98965A320 drill 7.9)
-EYE_TNUT_HOLE_D = 10                               # M8 pronged tee-nut barrel hole (front-corner eye bolts) — confirm vs the M8 tee-nut SKU
+EYE_TNUT_HOLE_D = 9.5                              # M8 pronged tee-nut barrel hole (front-corner eye bolts) — 98965A106 drill 9.5
 LIP_W         = 15                                 # spill-lip width (4 edges — closed tray)
 HINGE_XS      = [TNUT_MARGIN_X + i * TNUT_HINGE_PITCH for i in range(TNUT_HINGE_N)]
 EYE_XS        = [TNUT_EYE_X, SHELF_W - TNUT_EYE_X]
@@ -276,7 +276,7 @@ _TOL_ROWS = [
     "GENERAL TOLERANCES + DATUMS (unless noted)",
     "Linear: ply cut ±0.5mm · steel plate cut ±0.3mm · Angular ±0.5°",
     "Hole positions ±0.2mm · tee-nut pitch 150mm / gauge 25mm (±0.2mm)",
-    "Tee-nut Ø8 (M6) / Ø10 (M8) +0.2/0 · hinge Ø6.6 clr ±0.2mm · M8 backing Ø9 clr ±0.2mm",
+    "Tee-nut Ø8 (M6) / Ø9.5 (M8) +0.2/0 · hinge Ø6.6 clr ±0.2mm · M8 backing Ø9 clr ±0.2mm",
     "Datum A = board back (hinge) edge · B = left edge · plates: wall face",
     "Deployed level ±1mm / 225mm depth (chain-set) · break edges 0.5mm",
 ]

@@ -33,7 +33,6 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [x] 40 jets at 104mm pitch (end jets 60mm in, 19mm clear of the fold-back tails; footprints reach 1mm / 25mm past the muslin edges)
 - [ ] Jet wet footprint: coverage counts one pitch per jet, but a 90° cone from the 18mm orifice wets only ~36mm — confirm the 110B's real pattern at the bench (stripes between jets?)
 - [x] Carriage option 2 (two-piece): 304 angle cheeks through-bolted across the beam over crush tubes, wings bolted to the cheeks; clamp plates + spacers retired; beam raised 6.35mm (top = the old carriage top) → beam 15.35mm, carriage underside (saddle hump) 6.82mm, jets 24.4mm above the floor; Sheet 12 redrawn
-- [ ] Source: spray cheek angle (304 1×1×⅛in, 1 ft), crush tube (304 5/16in × 0.035in, 1 ft), M5×55 + M5×16 hex + nylocs + washers (18-8)
 - [ ] Ball-joint flange screws drawn as #10 rounded Phillips heads in 3D (90415A129 head) — rides the cascade with the spray 3D flip
 
 **Open — system 2 pile-1 follow-ups (2026-12-19, from the drawing pass)**
@@ -49,10 +48,9 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Welding to the container shell is acceptable (decided 2026-12-19) — the walkway exterior reinforcing plates can be stitch-welded across the corrugation crests; confirm the crest spacing on the real wall.
 - [ ] Tote straps: the specified scheme (both ends on front-bar rings, 'over the top') only wraps the top front edge, can't pass between the stacked totes, and has 68mm (→ ~30 with mats) of headroom — problem diagram sent 2026-12-19; needs a redesign (e.g. a rear anchor at the sealed end, or straps around the cage sides).
 - [x] Approved 2026-12-19, DONE in source (models not yet re-sent): BC front plate laps the upright + 2 self-drillers into the bar (bolts/backing plates/nylocs/anti-seize removed; W3 = 2 × 50.8mm, SF 43.7); front bar 2×¾×0.120 (SF 1.42 / 3.80 with mat); FA2/WF4b relief holes; friction mats modeled (19.05mm, ~50 kg; stack top 2,358mm, headroom 29.9mm).
-- [ ] DECIDE: top-tote cap pipes now hit the ceiling with the mats (X1_HI_Z pipe top Z2394 vs ceiling 2388) — (a) rail clearance 15 → ~5mm, or (b) a ¼in mat between the tiers (42.6mm headroom). Hold the re-send (overview, ibc-stack, construction, film-plane-mechanism, water) until decided.
-- [ ] DECIDE: CJ bolt — M12×80 (91280A735) is 7mm short for the stack (needs ≥87.3mm) → M12×90 (part number needed); the 3D CJ bolt should start at the head-washer face with IBC_CJ_BOLT_L.
-- [ ] DECIDE: walkway grating at full nominal size clashes 8–10mm with ~20 wall plates (the decks run wall to wall: 2,362 needed vs 2,342 between the 10mm plates) — (a) cut plan → the 3D's inset sizes, (b) full-size pieces notched ~10 × 100–120mm at each bracket plate, (c) shift the near/far decks 10mm inboard (left/right unsolved). grp-cutplan.png (from the 3D) and walkway Sheet 10 (nominal) already disagree.
 - [ ] DECIDED 2026-12-19, to implement with the re-send batch: pivot floor plate option C (an M12 weld nut under each of the 4 sub-plate holes, in a Ø24 ply counterbore — parts + floor-anchor map + hingepanel Sheet 10/18 + report); tote straps option A (front-bar ring → over the top tote lengthwise → a weld-on D-ring on the end wall in the 46mm side gap at each back corner, 2 per stack — 3D, stacking Sheet 2, report §4.2, parts).
+
+- [x] Resolved 2026-12-19 (2a74a736f): ceiling clash → ¼in SBR friction pads 8634K14 (55.3mm headroom); CJ bolt M12×90 91280A737; grating 10mm off the walls (near/far shifted full depth, left/right 2342, arms 310/510, notch Yd1902–2052); inch machine-screw joints → M6; spray cheek angle + crush tube sourced.
 
 **Open — sourcing follow-ups**
 

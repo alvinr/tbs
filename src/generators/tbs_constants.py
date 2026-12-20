@@ -2458,7 +2458,7 @@ PROC_OPEN_X_R  = WALKWAY_RIGHT_X              # = 4329mm
 PROC_OPEN_YD_N = WALKWAY_GRATE_WALL_GAP + WALKWAY_W   # = 310mm — near deck inner edge
 PROC_OPEN_YD_F = WALKWAY_FAR_INNER_YD         # = 2052mm — far deck inner edge
 PROC_OPEN_AREA = (PROC_OPEN_X_R - PROC_OPEN_X_L) * (PROC_OPEN_YD_F - PROC_OPEN_YD_N) / 1e6
-                                               # = 6.57 m² open processing area
+                                               # = 6.53 m² open processing area
 
 # ── Spray bar — gantry design: full-width 1½in-square beam (rev 11) ─────────
 # The beam runs the FULL tray width (SPRAY_BEAM_X_L..X_R, 4,288mm) so its 90°

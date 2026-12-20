@@ -53,7 +53,7 @@ from tbs_constants import (WALL_T, IBC_FRAME_T, IBC_FRONT_RAIL_H, IBC_FRONT_RAIL
                            M12_HEAD_AF, M12_HEAD_H, M12_WASHER_OD, M12_WASHER_T, M12_SPLIT_OD, M12_SPLIT_T, M12_NUT_AF, M12_NUT_H,
                            M12_NYLOC_ZN_AF, M12_NYLOC_ZN_H, WALL_SLEEVE_L, CONTAINER_CORRUGATION_DEPTH, CONTAINER_WALL_SHEET_T)
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL
-from tbs_constants import STEEL_ANGLE_LEG, STEEL_ANGLE_T, STRAP_ASSY_WLL_KG, STRAP_ASSY_WLL_LB, IBC_CEILING_CLEARANCE_MM
+from tbs_constants import DRING_3028T31_WLL_LB, STEEL_ANGLE_LEG, STEEL_ANGLE_T, STRAP_ASSY_WLL_KG, STRAP_ASSY_WLL_LB, IBC_CEILING_CLEARANCE_MM
 from tbs_constants import (IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_MAT_STRIP_L, IBC_MAT_PAD_XS, IBC_BC_SCREW_D,
                            IBC_BC_SCREW_L, IBC_BC_SCREW_HEAD_D, IBC_BC_SCREW_HEAD_H, IBC_BC_SCREW_N, IBC_MAT_N_STRIPS)
 from tbs_constants import (RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_XS, RWK_BEARER_W, RWK_ARM_BOT, RWK_ARM_TOP, RWK_ARM_W,
@@ -111,7 +111,7 @@ LIP_T = 5     # thickness (steel plate)
 # Weld-on lashing ring (McMaster 3028T31): 1½in ID × ½in thick, integral weld base
 RING_ID    = 38.1
 RING_T     = 12.7
-RING_WLL_LB = 6600
+RING_WLL_LB = DRING_3028T31_WLL_LB
 RING_BASE_W, RING_BASE_T = 21, 10   # integral weld base, as drawn (schematic — no McMaster base drawing on file)
 C_SEAL     = "#2E6B3A"     # exterior wall-bolt sealant bead
 SEAL_LEG   = 3             # sealant fillet, drawn
@@ -1803,7 +1803,7 @@ def sheet7():
            f"W4 — {IBC_WELD_LEG['W4']}mm\nFILLET, ALL-\nAROUND THE\nBASE (×{N_LASH_RINGS})", fs=5.8, font=FONT, ha="left", va="top")
     ax.text(1170, r2 - 350, f"McMaster 3028T31 · ring {RING_WLL_LB:,} lb WLL · assembly",
             fontsize=5.4, ha="center", color=C_DIM, **FONT)
-    ax.text(1170, r2 - 366, f"{STRAP_ASSY_WLL_LB:,} lb (~{STRAP_ASSY_WLL_KG:,} kg), strap-limited · grind zinc first",
+    ax.text(1170, r2 - 366, f"{STRAP_ASSY_WLL_LB:,} lb (~{STRAP_ASSY_WLL_KG:,} kg), ring-limited · grind zinc first",
             fontsize=5.4, ha="center", color=C_DIM, **FONT)
 
     # ── FABRICATION NOTES ──

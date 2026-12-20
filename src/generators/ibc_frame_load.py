@@ -28,7 +28,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(__file__))
-from tbs_constants import (DIAGRAM_DPI, C_STEEL, IBC_FRAME_RHS, IBC_FRAME_T, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T,  # noqa: E402
+from tbs_constants import (STRAP_WLL_LB, STRAP_ASSY_WLL_LB, DIAGRAM_DPI, C_STEEL, IBC_FRAME_RHS, IBC_FRAME_T, IBC_FOOT_PLATE, IBC_FOOT_PLATE_T,  # noqa: E402
                            CONTAINER_CORRUGATION_DEPTH,
                            IBC_FRONT_BAR_D, IBC_FRONT_BAR_W, IBC_FRONT_BAR_T,
                            IBC_FRONT_BAR_N_PER_TIER, IBC_WELD_LEG, IBC_BC_SCREW_N,
@@ -80,8 +80,8 @@ W3_LEN = 2 * IBC_FRAME_RHS   # mm of W3 fillet per joint
 FUB_88   = 800.0      # Gr.8.8 ultimate (MPa)
 
 # Lashing (per stack)
-STRAP_WLL_N = 3333 * 4.4482   # 2" ratchet strap assembly WLL (lb -> N) = 14,826 N
-RING_WLL_N  = 6600 * 4.4482   # weld-on lashing ring WLL
+STRAP_WLL_N = STRAP_WLL_LB * 4.4482        # 2" ratchet strap WLL (lb -> N) = 14,826 N — the weld/plate design pull (conservative: above the ring)
+ASSY_WLL_N  = STRAP_ASSY_WLL_LB * 4.4482   # tie-down assembly WLL = the 2,000 lb D-ring (8,896 N) — the restraint capacity
 
 
 def z_rhs(h_load, w, t):
@@ -133,7 +133,7 @@ def compute(m, label, mu=MU, bar=(BAR_H_LOAD, BAR_W, BAR_T), n_bars_per_tote=1, 
     sf_cleat = cleat_cap / r_upr if r_upr else float("inf")
 
     # 4. Tiedown straps over the stack, side to side: aggregate WLL vs 1/2 the tote weight (393.106(d))
-    sf_strap = (n_straps * STRAP_WLL_N) / (TIEDOWN_FRAC * m * G)
+    sf_strap = (n_straps * ASSY_WLL_N) / (TIEDOWN_FRAC * m * G)
 
     return {
         "label": label, "m": m, "cx": cx, "bc_fwd": bc_fwd, "bc_lat": bc_lat, "mu": mu, "bar_sec": bar,
@@ -141,7 +141,7 @@ def compute(m, label, mu=MU, bar=(BAR_H_LOAD, BAR_W, BAR_T), n_bars_per_tote=1, 
         "hanger_bolt": (r_wall, bolt_shear_cap(FUB_88, N_HANGER_BOLTS), sf_hanger_bolt),
         "wall_bear": (r_wall, bear_cap, sf_wall_bear),
         "cleat": (r_upr, cleat_cap, sf_cleat),
-        "strap": (TIEDOWN_FRAC * m * G, n_straps * STRAP_WLL_N, sf_strap),
+        "strap": (TIEDOWN_FRAC * m * G, n_straps * ASSY_WLL_N, sf_strap),
     }
 
 

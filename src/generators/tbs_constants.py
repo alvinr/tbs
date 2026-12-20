@@ -1450,7 +1450,9 @@ IBC_D       = 1000   # IBC overall depth along Yd (mm) — Basco 39.37in, includ
 IBC_COL_X   = C_LEN - IBC_W   # = 4693mm — flush to the sealed end wall
 IBC_H_600   = 1010   # 640L IBC overall height (mm) — includes pallet base + cage + bottle
 IBC_H_STK   = 2020   # 2× stacked height (mm)
-STRAP_ASSY_WLL_LB = 3333                                   # 2" ratchet-strap assembly working load limit (lb) — strap-limited (the 6,600 lb ring is not the governing limit)
+DRING_3028T31_WLL_LB = 2000                                # McMaster 3028T31 weld-on D-ring 'weight capacity' (product page, checked 2026-12-20; the drawing gives none)
+STRAP_WLL_LB = 3333                                        # 2" ratchet strap working load limit (Keeper 82827, lb)
+STRAP_ASSY_WLL_LB = min(STRAP_WLL_LB, DRING_3028T31_WLL_LB)   # tie-down assembly WLL — the 2,000 lb D-ring governs (lb)
 STRAP_ASSY_WLL_KG = round(STRAP_ASSY_WLL_LB * 0.45359237)  # = 1512 kg
 # ibc-reconfig-v2 (2026-06): all four positions standardize on the 275-gal (≈1000 L)
 # caged composite; a compatible 600 L tote does NOT exist, so "600 L"/"1000 L" are
@@ -2397,7 +2399,7 @@ def ibc_endwall_ring_x(ring_yd):
     """X of the end-wall D-ring's mounting face: the inside plate's face where it is plated, else the wall."""
     return C_LEN - (IBC_ENDWALL_PLATE_T if ring_yd in IBC_ENDWALL_PLATED_YDS else 0)
 LT_STAY_RING_CORNER_R = 5      # D-ring rod-centerline radius at the two straight-leg corners (scaled from the McMaster drawing)
-LT_STAY_RING_WLL_KN = 29.4     # 6,600 lb working load limit
+LT_STAY_RING_WLL_KN = round(DRING_3028T31_WLL_LB * 4.44822 / 1000, 1)   # 8.9 kN — McMaster 3028T31 weight capacity
 LT_STAY_Z = (PANEL_FLOOR_GAP_SIDE + LT_FRAME_RHS / 2, LT_CAGE_TOP - LT_FRAME_RHS / 2)   # (307.4, 2208.6) — the near bay bottom / top beam centers (half the 2in tube); drawings print them rounded — the ring is centered on the tube by eye
 assert LT_STAY_RING_YD - LT_STAY_RING_W / 2 > HP_FIXED_BOX_YD1 + 50   # the folded ring clears the fixed left box with margin
 LT_BAY_EDGE_L_LEG   = 40     # bay side-wall edge L-angle leg (Al)

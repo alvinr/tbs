@@ -334,7 +334,7 @@
 
 ![TBS-001 — Spray Bar Detail B: Center Feed Connection](assets/spray-bar-sheet7.png)
 
-![TBS-001 — Processing Tray Detail C: Center-Seam Shingle-Lap Joint](assets/spray-bar-sheet8.png)
+![TBS-001 — Processing Tray Detail C: Seam Shingle-Lap Joint](assets/spray-bar-sheet8.png)
 
 ![TBS-001 — Spray Beam + Manifold Layout (Sheet 9)](assets/spray-bar-sheet9.png)
 

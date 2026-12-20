@@ -33,7 +33,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
                                 "..", "models"))
 import generate_corridor_water_panel as cp   # ribbon geometry (single source)
 import generate_pinhole_water_panel as pw    # P-02/DV-01/SV-01 + ribbon corridor ends (water.skp build)
-from tbs_constants import IBC_COL_X, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, PROC_TRAY_X_R, PROC_TRAY_X_L, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_D, PROC_TRAY_SUMP_Z, PROC_TRAY_SUMP_W, PROC_TRAY_DRAIN_X, PROC_TRAY_FLOOR_Z_LOW, tray_floor_z, tray_rim_top_z, spray_beam_top_z, DIAGRAMS_DIR
+from tbs_constants import IBC_COL_X, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, WALKWAY_LEFT_X, WALKWAY_W, RWK_BEARER_W, RWK_BEARER_XS, RWK_BEARER_Z0, PROC_TRAY_X_R, PROC_TRAY_X_L, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_SUMP_D, PROC_TRAY_DRAIN_X, PROC_TRAY_FLOOR_Z_LOW, PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_SLOPE, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SHEET_T, PROC_TRAY_SLOPE, tray_floor_z, tray_sheet_z, tray_rim_top_z, spray_beam_top_z, DIAGRAMS_DIR
 from tbs_constants import IBC_FRONT_BAR_D, IBC_Z0_BOT
 from tbs_constants import RWK_X_UP, RWK_ARM_BOT, RWK_ARM_TOP, IBC_BAR_ZS, IBC_FRONT_BAR_W, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_BEAM_W, SPRAY_BAR_BEAM_H
 from tbs_constants import SPRAY_BAR_TRAY_FLOOR, RWK_AH, IBC_FRAME_RHS, WALKWAY_BRACKET_ARM_T
@@ -787,7 +787,7 @@ def sheet5():
 
 
 def sheet6():
-    """SECTION G-G / H-H — tray drainage slope, welded-pan support, and the
+    """SECTION G-G / H-H — tray drainage slope, pan support, and the
     spray-carriage clearance under the walkway on the raised/sloped floor."""
     EXAG = 6.0                                    # vertical exaggeration (slopes ~1:200)
     def zx(z): return z * EXAG
@@ -795,36 +795,37 @@ def sheet6():
     fig = plt.figure(figsize=(13.5, 12.0))
     fig.patch.set_facecolor(BG)
 
-    # ── Panel A — LONGITUDINAL Yd–Z along the sump column (slope + support) ──
+    # ── Panel A — LONGITUDINAL Yd–Z through the pickup well (slope + support) ──
     axA = fig.add_axes([0.07, 0.55, 0.90, 0.40]); axA.set_facecolor(BG); axA.axis("off")
     YL, YH = -80, 2380
     axA.set_xlim(YL, YH); axA.set_ylim(zx(-30), zx(122))
     Xd = PROC_TRAY_DRAIN_X
-    axA.text((YL + YH) / 2, zx(120), "SECTION G-G · TRAY DRAINAGE SLOPE & WELDED-PAN SUPPORT",
+    axA.text((YL + YH) / 2, zx(120), "SECTION G-G · TRAY DRAINAGE SLOPE & PAN SUPPORT",
              ha="center", va="top", fontsize=10.5, fontweight="bold", color=C_OUT, **FONT)
     axA.text((YL + YH) / 2, zx(110),
-             f"longitudinal Yd–Z at the sump column (X≈{Xd}) · vertical exaggeration {fmt_num(EXAG)}× · dual-axis 1:200 fall",
+             f"longitudinal Yd–Z through the pickup well (X≈{Xd}) · vertical exaggeration {fmt_num(EXAG)}× · floor 1:{round(1 / PROC_TRAY_SLOPE)} in Yd, gutter 1:{round(1 / PROC_TRAY_GUTTER_SLOPE)} in X",
              ha="center", va="top", fontsize=7, color=C_DIM, **FONT)
     axA.add_patch(Rectangle((YL, zx(-25)), YH - YL, zx(25), fc=C_FLOOR, ec=C_OUT, lw=1.0, hatch="////", zorder=2))
     axA.text(YL + 20, zx(-14), "container floor", fontsize=6, ha="left", va="center", color=C_DIM, bbox=LBL_BG, **FONT)
-    yds = [PROC_TRAY_YD_NEAR + i * PROC_TRAY_D / 40 for i in range(41)]
-    ptop = [tray_floor_z(Xd, y) for y in yds]
-    pbot = [t - 2 for t in ptop]
+    YG = PROC_TRAY_YD_NEAR + PROC_TRAY_GUTTER_W
+    yds = sorted({PROC_TRAY_YD_NEAR, YG, YG + 1e-6} | {YG + i * (PROC_TRAY_YD_FAR - YG) / 60 for i in range(1, 61)})
+    ptop = [tray_sheet_z(Xd, y) for y in yds]
+    pbot = [t - PROC_TRAY_SHEET_T for t in ptop]
     axA.fill_between(yds, [zx(0)] * len(yds), [zx(b) for b in pbot], fc="#E6E0D2", ec=C_OUT, lw=0.4, hatch="xx", zorder=3)
     axA.fill_between(yds, [zx(b) for b in pbot], [zx(t) for t in ptop], fc=C_TRAY, ec=C_OUT, lw=0.6, zorder=4)
     axA.fill_between(yds, [zx(t) for t in ptop], [zx(t + 4) for t in ptop], fc="#BFD8EA", ec="none", alpha=0.6, zorder=4.1)
-    axA.add_patch(Rectangle((PROC_TRAY_YD_NEAR - 6, zx(ptop[0])), 6, zx(PROC_TRAY_RIM), fc=C_TRAY, ec=C_OUT, lw=1.0, zorder=5))
+    axA.add_patch(Rectangle((PROC_TRAY_YD_NEAR - 6, zx(pbot[0])), 6, zx(tray_rim_top_z(Xd, PROC_TRAY_YD_NEAR) - pbot[0]), fc=C_TRAY, ec=C_OUT, lw=1.0, zorder=5))
     axA.add_patch(Rectangle((PROC_TRAY_YD_FAR, zx(ptop[-1])), 6, zx(PROC_TRAY_RIM), fc=C_TRAY, ec=C_OUT, lw=1.0, zorder=5))
-    axA.add_patch(Rectangle((PROC_TRAY_YD_NEAR, zx(0)), PROC_TRAY_SUMP_W, zx(PROC_TRAY_SUMP_Z),
+    axA.add_patch(Rectangle((PROC_TRAY_YD_NEAR, zx(PROC_TRAY_SHEET_T)), PROC_TRAY_SUMP_D, zx(PROC_TRAY_WELL_DEPTH),
                             fc="#BFD8EA", ec=C_OUT, lw=1.0, zorder=6))
-    leader(axA, PROC_TRAY_YD_NEAR + PROC_TRAY_SUMP_W / 2, zx(4), PROC_TRAY_YD_NEAR + 20, zx(46),
-           f"corner SUMP (low point) — well {fmt_mm(PROC_TRAY_SUMP_Z)} deep,\nbottom rests ON the container floor (Z0)",
+    leader(axA, PROC_TRAY_YD_NEAR + PROC_TRAY_SUMP_D / 2, zx(PROC_TRAY_SHEET_T + PROC_TRAY_WELL_DEPTH / 2), PROC_TRAY_YD_NEAR + 20, zx(46),
+           f"pickup WELL at the gutter low point — pressed {fmt_mm(PROC_TRAY_WELL_DEPTH)} below the gutter,\nbottom rests ON the container floor (Z0)",
            color="#2A6", fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
-    leader(axA, 1500, zx(ptop[26] - 1), 1500, zx(ptop[26] + 22),
-           "tapered HDPE shim ramp\n(carries the welded pan)", color=C_DIM, fs=6, ha="center", va="top",
+    leader(axA, 1500, zx(tray_sheet_z(Xd, 1500) - 1), 1500, zx(tray_sheet_z(Xd, 1500) + 22),
+           "tapered HDPE shim ramp\n(carries the pan)", color=C_DIM, fs=6, ha="center", va="top",
            arrow_style="-|>", font=FONT)
-    leader(axA, 1900, zx(ptop[33] + 2), 1900, zx(ptop[33] + 34),
-           f"welded 304-SS pan floor rises\nZ{fmt_num(PROC_TRAY_FLOOR_Z_LOW)} (near) → Z{fmt_num(tray_floor_z(Xd, PROC_TRAY_YD_FAR))} (far)",
+    leader(axA, 1900, zx(tray_sheet_z(Xd, 1900) + 2), 1900, zx(tray_sheet_z(Xd, 1900) + 34),
+           f"304-SS pan floor plane rises\nZ{fmt_num(PROC_TRAY_FLOOR_Z_LOW)} (near rim) → Z{fmt_num(tray_floor_z(Xd, PROC_TRAY_YD_FAR))} (far)",
            color="#3C5A6E", fs=6, ha="center", va="bottom", arrow_style="-|>", font=FONT)
 
     # ── Panel B — CROSS X–Z at the FAR rim: worst spray-carriage clearance ──
@@ -835,7 +836,7 @@ def sheet6():
     axB.text((XL + XH) / 2, zx(153), "SECTION H-H · SPRAY-CARRIAGE CLEARANCE AT THE FAR RIM (X–Z)",
              ha="center", va="top", fontsize=10.5, fontweight="bold", color=C_OUT, **FONT)
     axB.text((XL + XH) / 2, zx(143),
-             f"far rim (Yd{ydc}) — the high corner of the dual slope · vertical exaggeration {fmt_num(EXAG)}×",
+             f"far rim (Yd{ydc}) — the high rim of the Yd slope · vertical exaggeration {fmt_num(EXAG)}×",
              ha="center", va="top", fontsize=7, color=C_DIM, **FONT)
     axB.add_patch(Rectangle((XL, zx(-25)), XH - XL, zx(25), fc=C_FLOOR, ec=C_OUT, lw=1.0, hatch="////", zorder=2))
     xs = [PROC_TRAY_X_L + i * (PROC_TRAY_X_R - PROC_TRAY_X_L) / 60 for i in range(61)]

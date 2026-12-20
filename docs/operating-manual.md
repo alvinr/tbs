@@ -585,7 +585,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] 5.1.3 — Pour leftover working sensitizer into the tray.
 - [ ] 5.1.4 — Run **P-04** to drain it.
 - [ ] 5.1.5 — Rinse the **roller trays**, rollers and brushes in the tray right away.
-- [ ] 5.1.6 — Park the **spray bar** at either end of its travel.
+- [ ] 5.1.6 — Park the **spray bar** at the **near (pinhole-wall) end** of its travel — empty, the beam's arch stands highest, and the near end has the most room under the walkway arms ([Processing Tray & Spray Bar §3.4](processing-tray-and-spray-bar.md)).
 - [ ] 5.1.7 — Detach the **telescoping pole** and stow it.
 - [ ] 5.1.8 — Check **fans A and B** are running (circuits A and B).
 - [ ] 5.1.9 — Ventilate at least **30 minutes** after development (longer when hot).

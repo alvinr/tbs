@@ -424,6 +424,66 @@ spray_beam_camber_tol_mm:
   unit: mm
   owner: processing-tray-and-spray-bar.md
 
+spray_beam_bench_rise_mm:
+  constant: SPRAY_BEAM_BENCH_RISE
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_sag_beam_mm:
+  constant: SPRAY_BEAM_SAG_BEAM
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_sag_dry_mm:
+  constant: SPRAY_BEAM_SAG_DRY
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_sag_wet_mm:
+  constant: SPRAY_BEAM_SAG_WET
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+spray_beam_i_mm4:
+  constant: SPRAY_BEAM_I
+  unit: mm4
+  owner: processing-tray-and-spray-bar.md
+
+tray_panel_w_mm:
+  constant: PROC_TRAY_PANEL_W
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+tray_seam_lap_mm:
+  constant: PROC_TRAY_SEAM_LAP
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+tray_gutter_offset_mm:
+  constant: PROC_TRAY_GUTTER_OFFSET
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+tray_gutter_fall_ratio:
+  constant: PROC_TRAY_GUTTER_FALL
+  unit: ratio
+  owner: processing-tray-and-spray-bar.md
+
+tray_well_depth_mm:
+  constant: PROC_TRAY_WELL_DEPTH
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+tray_gutter_z_end_mm:
+  constant: PROC_TRAY_GUTTER_Z_END
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
+tray_gutter_z_center_mm:
+  constant: PROC_TRAY_GUTTER_Z_CENTER
+  unit: mm
+  owner: processing-tray-and-spray-bar.md
+
 spray_beam_clr_mm:
   constant: SPRAY_BAR_BEAM_BOT_RISE
   unit: mm

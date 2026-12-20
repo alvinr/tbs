@@ -23,7 +23,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
 from matplotlib.gridspec import GridSpec
-from tbs_constants import C_PIPE_FITTING, C_LEN, C_WID, WALL_T, CORRIDOR_YD_NEAR, CORRIDOR_W, EQPANEL_T, BB_OD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_YD, TAP_X, SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_X_R, SPRAY_BEAM_TUBE_L, PROC_TRAY_YD_FAR, C_HGT, IBC_COL_X, IBC_W, IBC_D, ZONE_L_END, ZONE_R_START, BLUE_IBC_Y, IBC_FAR_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_RIM, PROC_TRAY_PITCH, PROC_TRAY_DRAIN_X, PROC_TRAY_DRAIN_YD, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, PROC_TRAY_SUMP_Z, PROC_TRAY_SHIM_H, PROC_TRAY_SHIM_W, WALKWAY_W, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_PUMP, DIAGRAMS_DIR
+from tbs_constants import C_PIPE_FITTING, C_LEN, C_WID, WALL_T, CORRIDOR_YD_NEAR, CORRIDOR_W, EQPANEL_T, BB_OD, PWP_PANEL_X0, PWP_PANEL_X1, PWP_FILTER_X1, PWP_FILTER_X2, PWP_FILTER_X3, PWP_FILTER_YD, TAP_X, SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_X_R, SPRAY_BEAM_TUBE_L, PROC_TRAY_YD_FAR, C_HGT, IBC_COL_X, IBC_W, IBC_D, ZONE_L_END, ZONE_R_START, BLUE_IBC_Y, IBC_FAR_Y, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_RIM, PROC_TRAY_PITCH, PROC_TRAY_DRAIN_X, PROC_TRAY_DRAIN_YD, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, PROC_TRAY_SUMP_Z, PROC_TRAY_SHIM_W, PROC_TRAY_WELL_DEPTH, PROC_TRAY_SHEET_T, PROC_TRAY_SLOPE, PROC_TRAY_GUTTER_SLOPE, PROC_TRAY_GUTTER_Z_END, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_GUTTER_W, PROC_TRAY_FLOOR_Z_HIGH, PROC_TRAY_PANEL_N, PROC_TRAY_PANEL_W, PROC_TRAY_SEAM_LAP, PROC_TRAY_SEAMS_X, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, tray_floor_z, tray_sheet_z, tray_gutter_floor_z, WALKWAY_W, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, C_BLUE_IBC, C_BROWN_IBC, C_WASTE_IBC, C_PUMP, DIAGRAMS_DIR
 import os
 from tbs_title_block import title_block
 import sys as _sys
@@ -687,19 +687,20 @@ def draw_sheet2():
            "CORRIDOR PLUMBING PANEL\nP-01/P-02/P-03/P-05 · ACC-01 (one column)\nBV-01/02/03/06",
            fs=6, color="#E65100", ha="center")
 
-    # ── Processing tray (304 SS, two panels, 50mm rim) ───────────────────────────
+    # ── Processing tray (304 SS, three panels at two shingle seam laps, 50mm rim) ─
     ax2.add_patch(plt.Rectangle((PROC_TRAY_X_L, PROC_TRAY_YD_NEAR), PROC_TRAY_W, PROC_TRAY_D,
                                 fc=C_PROC, ec="#388E3C", lw=2, zorder=1, alpha=0.5))
     tray_mid_x = (PROC_TRAY_X_L + PROC_TRAY_X_R) / 2
     tray_mid_y = PROC_TRAY_YD_NEAR + PROC_TRAY_D / 2
-    ax2.plot([tray_mid_x, tray_mid_x], [PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR],
-             color="#388E3C", lw=1.2, ls="--", zorder=2)
+    for a, b in PROC_TRAY_SEAMS_X:
+        ax2.add_patch(plt.Rectangle((a, PROC_TRAY_YD_NEAR), b - a, PROC_TRAY_D,
+                                    fc="#388E3C", ec="#388E3C", lw=0.6, alpha=0.35, hatch="////", zorder=2))
     ax2.text(tray_mid_x - PROC_TRAY_W / 4, PROC_TRAY_YD_FAR - 90,
-             f"PROCESSING TRAY (304 SS, {fmt_mm(PROC_TRAY_RIM)} RIM, 2 PANELS)",
+             f"PROCESSING TRAY (304 SS, {fmt_mm(PROC_TRAY_RIM)} RIM, {PROC_TRAY_PANEL_N} PANELS, SEAM LAPS END OVER MIDDLE)",
              ha="center", va="top", fontsize=7, color="#2E7D32")
-    for sgn, nm in ((-1, "A"), (1, "B")):
-        ax2.text(tray_mid_x + sgn * PROC_TRAY_W / 4, tray_mid_y,
-                 f"PANEL {nm}\n{fmt_num(PROC_TRAY_W / 2)} (REF) × {fmt_mm(PROC_TRAY_D)}", ha="center", va="center",
+    for k, nm in enumerate("ABC"[:PROC_TRAY_PANEL_N]):
+        ax2.text(PROC_TRAY_X_L + k * (PROC_TRAY_PANEL_W - PROC_TRAY_SEAM_LAP) + PROC_TRAY_PANEL_W / 2, tray_mid_y - 300,
+                 f"PANEL {nm}\n{fmt_num(PROC_TRAY_PANEL_W)} (REF) × {fmt_mm(PROC_TRAY_D)}", ha="center", va="center",
                  fontsize=6, color="#388E3C")
 
     # Spray bar — a full-width beam that slides in Yd over the tray depth (single center feed)
@@ -722,7 +723,7 @@ def draw_sheet2():
     ax2.plot([_sx0, _sx0 + PROC_TRAY_SUMP_W], [_sy, _sy], color="#388E3C", lw=1.2, zorder=5)
     ax2.plot([PROC_TRAY_DRAIN_X, PROC_TRAY_DRAIN_X], [_sy0, _sy0 + PROC_TRAY_SUMP_D], color="#388E3C", lw=1.2, zorder=5)
     leader(ax2, PROC_TRAY_DRAIN_X, _sy0 + PROC_TRAY_SUMP_D, PROC_TRAY_DRAIN_X - 330, _sy + 560,
-           "SUMP WELL\nP-04 PICKUP", fs=6, color="#388E3C", ha="center")
+           "PICKUP WELL\nP-04", fs=6, color="#388E3C", ha="center")
 
     # ── Pinhole-wall filter skid (on the wall above the tray: F1→F3, P-04, DV-02, ACC-02) ──
     ax2.add_patch(plt.Rectangle((PWP_PANEL_X0, 0), PWP_PANEL_X1 - PWP_PANEL_X0, EQPANEL_T,
@@ -798,8 +799,20 @@ def draw_sheet3():
                   (PROC_TRAY_D - 2*PROC_TRAY_RIM),
                   fc="#C8E6C9", ec="none", zorder=1, alpha=0.5))
 
+    for a, b in PROC_TRAY_SEAMS_X:
+        ax3.add_patch(plt.Rectangle((a - PROC_TRAY_X_L, 0), b - a, PROC_TRAY_D,
+                      fc="#388E3C", ec="#2E7D32", lw=0.6, alpha=0.35, hatch="////", zorder=2))
+        ax3.text(b - PROC_TRAY_X_L + 40, PROC_TRAY_D * 0.8, "SEAM LAP\n(end panel over middle)",
+                 ha="left", va="center", fontsize=6.5, color="#2E7D32", bbox=dict(fc="white", ec="none", pad=1, alpha=0.85), zorder=8)
+    for wx in (SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R):
+        ax3.add_patch(plt.Rectangle((wx - PROC_TRAY_X_L - PROC_TRAY_BRIDGE_W / 2, 0), PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L,
+                      fc="#B0B0B8", ec="#333333", lw=0.8, zorder=6))
+    leader(ax3, SPRAY_WHEEL_X_R - PROC_TRAY_X_L + PROC_TRAY_BRIDGE_W / 2, PROC_TRAY_BRIDGE_L,
+           (PROC_TRAY_W + 50), (330),
+           "GUTTER WHEEL BRIDGE\n(×2, loose 16 ga 304)", fs=6, color="#333333", ha="left")
+
     # Yd-only slope: FAR rim HIGH → NEAR rim LOW; the surface is LEVEL across X. The near-rim gutter
-    # then falls 1:200 in X inward to the single CENTER pickup well at X=PROC_TRAY_DRAIN_X (2399).
+    # then falls inward in X (PROC_TRAY_GUTTER_SLOPE) to the single CENTER pickup well at X=PROC_TRAY_DRAIN_X.
     drain_local_x_s3 = PROC_TRAY_DRAIN_X - PROC_TRAY_X_L
     ax3.text((drain_local_x_s3), (-380), "CENTER PICKUP\n(SUMP WELL — LOW POINT)",
              ha="center", fontsize=7.5, fontweight="bold", color="#D32F2F")
@@ -871,27 +884,29 @@ def draw_sheet3():
     # Drain label — single leader to the right (clear side)
     leader(ax3, (drain_local_x), (drain_local_yd + DRAIN_R),
            (drain_local_x + 250), (drain_local_yd + 450),
-           f"SUMP WELL (P-04 PICKUP)\n"
+           f"PICKUP WELL (P-04)\n"
            f"X={PROC_TRAY_DRAIN_X}  Yd={PROC_TRAY_DRAIN_YD}\n"
-           f"{PROC_TRAY_SUMP_W}x{PROC_TRAY_SUMP_D}x{fmt_mm(PROC_TRAY_SUMP_Z)}",
-           fs=7, color="#D32F2F", ha="left")
+           f"{PROC_TRAY_SUMP_W}x{fmt_mm(PROC_TRAY_SUMP_D)}, {fmt_mm(PROC_TRAY_WELL_DEPTH)} BELOW THE GUTTER",
+           fs=7, color="#D32F2F", ha="left", lbl_bg=True)
 
     # ── Slope annotations ────────────────────────────────────────────────────────
-    # Yd-only fall 1:200 (far → near rim), LEVEL across X; the near-rim gutter falls 1:200 in X to the
+    # Yd-only fall (far → near rim), LEVEL across X; the near-rim gutter falls inward in X to the
     # single center pickup.
-    yd_fall = PROC_TRAY_D / 200            # far-to-near fall over the tray depth
-    gutter_fall = (PROC_TRAY_W / 2) / 200  # near-rim gutter fall from an X-edge in to the center pickup
+    yd_fall = PROC_TRAY_FLOOR_Z_HIGH - tray_floor_z(PROC_TRAY_DRAIN_X, PROC_TRAY_YD_NEAR)
+    gutter_fall = PROC_TRAY_GUTTER_Z_END - PROC_TRAY_GUTTER_Z_CENTER
+    gutter_run = max(PROC_TRAY_DRAIN_X - PROC_TRAY_X_L, PROC_TRAY_X_R - PROC_TRAY_DRAIN_X)
+    yd_ratio, gut_ratio = round(1 / PROC_TRAY_SLOPE), round(1 / PROC_TRAY_GUTTER_SLOPE)
 
     # Main-surface Yd-slope annotation
     ax3.text((PROC_TRAY_W * 0.5), (PROC_TRAY_D * 0.55),
-             f"Yd-SLOPE 1:200 (far → near rim)\n({fmt_mm(yd_fall)} fall over {fmt_mm(PROC_TRAY_D)}) — LEVEL across X",
+             f"Yd-SLOPE 1:{yd_ratio} (far → near rim)\n({fmt_mm(yd_fall)} fall over {fmt_mm(PROC_TRAY_D)}) — LEVEL across X",
              ha="center", va="center", fontsize=7, color="#0D47A1",
              bbox=dict(fc="white", ec="#0D47A1", lw=0.8, pad=3, alpha=0.9),
              zorder=8)
 
     # Near-rim gutter X-slope annotation
-    ax3.text((PROC_TRAY_W * 0.5), (PROC_TRAY_D * 0.10),
-             f"NEAR-RIM GUTTER 1:200 → center pickup\n(~{round(gutter_fall)}mm fall over {fmt_mm(PROC_TRAY_W/2)} REF each side)",
+    ax3.text((PROC_TRAY_W * 0.27), (PROC_TRAY_D * 0.10),
+             f"NEAR-RIM GUTTER ({fmt_mm(PROC_TRAY_GUTTER_OFFSET)} OFFSET) 1:{gut_ratio} → center pickup\n({fmt_mm(gutter_fall)} fall over the longer {fmt_mm(gutter_run)} side)",
              ha="center", va="center", fontsize=6.5, color="#0D47A1",
              bbox=dict(fc="white", ec="#0D47A1", lw=0.8, pad=2, alpha=0.9),
              zorder=8)
@@ -955,16 +970,17 @@ def draw_sheet3():
     leader(ax3, (drain_local_x), (drain_local_yd + DRAIN_R),
            (drain_local_x + 250), (drain_local_yd + 780),
            "P-04 SUCTION — VERTICAL RISER\n(pops UP through the walkway →\nP-04 on the pinhole-wall filter skid)",
-           fs=6.5, color=C_BROWN, ha="left")
+           fs=6.5, color=C_BROWN, ha="left", lbl_bg=True)
 
     # ── Notes ────────────────────────────────────────────────────────────────────
     notes = [
         "NOTES:",
-        f"1. Yd-only pitch 1:200 (far → near rim, LEVEL across X); the near-rim gutter falls 1:200 in X to the center pickup at X={PROC_TRAY_DRAIN_X}, Yd={PROC_TRAY_DRAIN_YD}.",
-        f"2. Maximum fall: {fmt_mm(PROC_TRAY_PITCH)} (Yd axis, far → near rim) + ~{round(gutter_fall)}mm (near-rim gutter, X edge → center pickup).",
-        f"3. Sump well ({PROC_TRAY_SUMP_W}x{PROC_TRAY_SUMP_D}x{fmt_mm(PROC_TRAY_SUMP_Z)}) at the gutter low point — the P-04 suction pops UP through the walkway to P-04 on the filter skid.",
-        f"4. Tray: 304 SS, {fmt_mm(PROC_TRAY_RIM)} rim, on tapered HDPE shim strips. No tray floor penetration.",
-        f"5. Wall-cantilevered walkway — no legs or structure on tray floor near sump.",
+        f"1. Yd-only pitch 1:{yd_ratio} (far → near rim, LEVEL across X); the near-rim gutter ({fmt_mm(PROC_TRAY_GUTTER_OFFSET)} press-brake offset) falls 1:{gut_ratio} in X to the center pickup at X={PROC_TRAY_DRAIN_X}, Yd={PROC_TRAY_DRAIN_YD}.",
+        f"2. Maximum fall: {fmt_mm(yd_fall)} (Yd axis, far → near rim) + {fmt_mm(gutter_fall)} (near-rim gutter, X end → center pickup).",
+        f"3. Pickup well ({PROC_TRAY_SUMP_W}x{fmt_mm(PROC_TRAY_SUMP_D)}) pressed {fmt_mm(PROC_TRAY_WELL_DEPTH)} below the gutter low point, bottom on the container floor — the P-04 suction pops UP through the walkway to P-04 on the filter skid.",
+        f"4. Tray: 304 SS, {fmt_mm(PROC_TRAY_RIM)} rim, {PROC_TRAY_PANEL_N} panels bolted at {PROC_TRAY_PANEL_N - 1} shingle seam laps (end panel over middle), on tapered HDPE shim strips. No tray floor penetration.",
+        f"5. Loose {fmt_mm(PROC_TRAY_BRIDGE_W)} wide 16 ga 304 bridges carry the spray-carriage wheels across the gutter at each wheel track.",
+        f"6. Wall-cantilevered walkway — no legs or structure on tray floor near the pickup.",
     ]
     draw_notes(ax3, notes, (-410), (-890), spacing=(70), fs=7,
                width=(3780), color=C_TEXT, title_color=C_TEXT,
@@ -1058,83 +1074,51 @@ def draw_sheet4():
                   fc="#B0B0B8", ec=C_FRAME, lw=1.8, zorder=2, hatch=".."))
 
     # ── HDPE shim strips under tray ─────────────────────────────────────────────
-    # CORRECT GEOMETRY: sump bottom sits ON container floor (Z=0).
-    # Tray floor is therefore RAISED by sump depth: Z = PROC_TRAY_SUMP_Z (20mm).
-    # Shim strips start at 20mm (near end) and taper to 20+PITCH=30mm (far end)
-    # to provide the 1:220 drainage slope toward the sump.
-    TRAY_T = 1.5  # 16-gauge SS
-    tray_yd_near = PROC_TRAY_YD_NEAR   # 80mm
+    # The pickup well bottom sits ON the container floor (Z=0). The floor plane is PROC_TRAY_SUMP_Z above the
+    # container floor at the near rim and rises 1:200 to the far rim; in this cut through the pickup the floor edge
+    # dips with the gutter (tray_sheet_z), so it is drawn at TRUE scale from the shared surface function.
+    TRAY_T = PROC_TRAY_SHEET_T
+    tray_yd_near = PROC_TRAY_YD_NEAR
     tray_yd_far_view = 400  # visible range in detail
+    TRAY_BASE_Z = PROC_TRAY_SUMP_Z  # floor plane at the near rim (Section A-A panel)
+    slope_per_mm = PROC_TRAY_PITCH / PROC_TRAY_D
 
-    # Tray floor base height (raised by sump depth)
-    TRAY_BASE_Z = PROC_TRAY_SUMP_Z  # 20mm — tray floor at near end
+    sump_yd_start = PROC_TRAY_DRAIN_YD
+    sump_yd_end = sump_yd_start + PROC_TRAY_SUMP_D
+    sump_z_floor = 0.0
+    edge_z = tray_sheet_z(PROC_TRAY_DRAIN_X, sump_yd_end + 1e-6)               # floor edge beside the well (dipped)
+    gutter_z = tray_gutter_floor_z(PROC_TRAY_DRAIN_X + PROC_TRAY_SUMP_W / 2)   # gutter floor just past the well in X
+    floor_yds = [sump_yd_end] + list(range(int(sump_yd_end) + 10, tray_yd_far_view + 1, 10))
+    floor_top = [tray_sheet_z(PROC_TRAY_DRAIN_X, y + 1e-6) for y in floor_yds]
 
-    # True slope per mm
-    slope_per_mm = PROC_TRAY_PITCH / PROC_TRAY_D  # 10/2200 = 0.00455
-
-    # Shim profile: height at any Yd = TRAY_BASE_Z + (Yd - tray_yd_near) * slope_per_mm
-    # At Yd=80 (near edge): shim height = 20mm (matches sump depth)
-    # At Yd=2280 (far edge): shim height = 30mm (20 + 10mm pitch)
-    # Exaggerate the SLOPE for visibility (base height shown proportionally)
-    SLOPE_EXAG_A = 5.0
-
-    # Draw representative shim strips as rectangles
     shim_color = "#E8DCC0"  # HDPE tan
-    for shim_yd in [130, 250, 370]:
-        if shim_yd > tray_yd_far_view:
-            continue
-        # Shim height = base (20mm) + slope component
-        shim_h_base = TRAY_BASE_Z
-        shim_h_slope = (shim_yd - tray_yd_near) * slope_per_mm * SLOPE_EXAG_A
-        shim_h_here = shim_h_base + shim_h_slope
+    for shim_yd in [250, 370]:
+        shim_h_here = tray_sheet_z(PROC_TRAY_DRAIN_X, shim_yd) - TRAY_T
         shim_vis_w = 15  # visible width in cross-section (strip runs along X, we see its edge)
         ax4a.add_patch(plt.Rectangle(((shim_yd - shim_vis_w/2), (0)),
                       shim_vis_w / SC_A, shim_h_here / SC_A,
                       fc=shim_color, ec="#A09070", lw=0.8, zorder=3))
 
-    # ── Tray floor (sloped, sitting on shims) ────────────────────────────────────
-    # Tray bottom surface at near end = TRAY_BASE_Z (20mm), rises with slope
-    tray_z_at_near = TRAY_BASE_Z  # 20mm — sits at sump depth level
-    tray_z_at_far = TRAY_BASE_Z + (tray_yd_far_view - tray_yd_near) * slope_per_mm * SLOPE_EXAG_A
+    # ── Tray floor (sheet on the shims) ─────────────────────────────────────────
+    ax4a.fill(floor_yds + floor_yds[::-1], floor_top + [t - TRAY_T for t in floor_top][::-1],
+              fc="#C8D8E8", ec=C_FRAME, lw=1.5, zorder=4)
 
-    # Tray floor polygon
-    tray_pts_x = [(tray_yd_near), (tray_yd_far_view),
-                  (tray_yd_far_view), (tray_yd_near)]
-    tray_pts_y = [(tray_z_at_near), (tray_z_at_far),
-                  (tray_z_at_far + TRAY_T), (tray_z_at_near + TRAY_T)]
-    ax4a.fill(tray_pts_x, tray_pts_y, fc="#C8D8E8", ec=C_FRAME, lw=1.5, zorder=4)
-
-    # Near rim — extends from tray floor (Z=20mm) up by rim height (50mm)
-    rim_h = PROC_TRAY_RIM  # 50mm
-    RIM_TOP = TRAY_BASE_Z + rim_h  # 20 + 50 = 70mm above container floor
-    ax4a.add_patch(plt.Rectangle(((tray_yd_near - TRAY_T), (TRAY_BASE_Z)),
-                  TRAY_T / SC_A, rim_h / SC_A,
+    # Near rim — the sheet folds up from the well bottom to the rim top
+    rim_h = PROC_TRAY_RIM
+    RIM_TOP = TRAY_BASE_Z + rim_h
+    ax4a.add_patch(plt.Rectangle(((tray_yd_near - TRAY_T), (sump_z_floor)),
+                  TRAY_T / SC_A, RIM_TOP / SC_A,
                   fc="#C8D8E8", ec=C_FRAME, lw=1.5, zorder=4))
 
-    # ── Sump well ────────────────────────────────────────────────────────────────
-    # Pressed into tray floor at low point: 150mm (X) x 100mm (Yd) x 20mm deep
-    # CORRECT: sump bottom is AT container floor (Z=0), tray floor is at Z=20mm
-    # In this cross-section (cut along X), we see the Yd extent (100mm) and depth (20mm)
-    sump_yd_start = PROC_TRAY_DRAIN_YD  # 80mm (starts at near rim)
-    sump_yd_end = sump_yd_start + PROC_TRAY_SUMP_D  # 180mm
-    sump_z_floor = 0.0  # sump bottom sits ON container floor
-
-    # Sump well cavity — U-shaped depression from tray floor (Z=20) down to Z=0
-    sump_pts_x = [(sump_yd_start + 3), (sump_yd_end - 3),
-                  (sump_yd_end - 3), (sump_yd_end),
-                  (sump_yd_end), (sump_yd_start),
-                  (sump_yd_start), (sump_yd_start + 3)]
-    sump_pts_z = [(sump_z_floor + TRAY_T), (sump_z_floor + TRAY_T),
-                  (sump_z_floor), (sump_z_floor),
-                  (tray_z_at_near), (tray_z_at_near),
-                  (sump_z_floor), (sump_z_floor)]
+    # ── Pickup well — pressed below the gutter low point, bottom on Z0 ───────────
+    sump_pts_x = [sump_yd_start, sump_yd_end, sump_yd_end, sump_yd_end - TRAY_T, sump_yd_end - TRAY_T, sump_yd_start]
+    sump_pts_z = [sump_z_floor, sump_z_floor, edge_z, edge_z, sump_z_floor + TRAY_T, sump_z_floor + TRAY_T]
     ax4a.fill(sump_pts_x, sump_pts_z, fc="#C8D8E8", ec=C_FRAME, lw=1.5, zorder=4)
+    ax4a.plot([sump_yd_start, sump_yd_end - TRAY_T], [gutter_z, gutter_z], color=C_FRAME, lw=0.8, ls="--", zorder=5)
 
-    # Water pooled in sump (blue fill) — water collects from Z=0 up to near tray floor
-    ax4a.fill([(sump_yd_start + 4), (sump_yd_end - 4),
-               (sump_yd_end - 4), (sump_yd_start + 4)],
-              [(TRAY_BASE_Z - 4), (TRAY_BASE_Z - 4),
-               (sump_z_floor + TRAY_T), (sump_z_floor + TRAY_T)],
+    # Water pooled in the well — up to the gutter floor
+    ax4a.fill([sump_yd_start, sump_yd_end - TRAY_T, sump_yd_end - TRAY_T, sump_yd_start],
+              [gutter_z, gutter_z, sump_z_floor + TRAY_T, sump_z_floor + TRAY_T],
               fc="#B3D9F2", ec="none", alpha=0.5, zorder=5)
 
     # ── Walkway & hose pass-through constants ────────────────────────────────────
@@ -1181,18 +1165,12 @@ def draw_sheet4():
                    HOSE_OD, HOSE_WALL,
                    fc=C_BROWN, ec="#5A3020", zorder=8)
 
-    # ── Water surface in tray (away from sump) ───────────────────────────────────
+    # ── Water surface in tray (away from the well) ───────────────────────────────
     FLOOD_DEPTH = 6
-    water_z_left = tray_z_at_near + TRAY_T + FLOOD_DEPTH
-    water_z_right = tray_z_at_far + TRAY_T + FLOOD_DEPTH
-    ax4a.fill([(sump_yd_end + 5), (tray_yd_far_view),
-               (tray_yd_far_view), (sump_yd_end + 5)],
-              [(water_z_left + 1), (water_z_right),
-               (tray_z_at_far + TRAY_T), (tray_z_at_near + TRAY_T + 1)],
+    water_top = [t + FLOOD_DEPTH for t in floor_top]
+    ax4a.fill(floor_yds + floor_yds[::-1], water_top + floor_top[::-1],
               fc="#B3D9F2", ec="none", alpha=0.3, zorder=3)
-    ax4a.plot([(sump_yd_end + 5), (tray_yd_far_view)],
-             [(water_z_left + 1), (water_z_right)],
-             color=C_BLUE, lw=1.0, ls="--", zorder=5)
+    ax4a.plot(floor_yds, water_top, color=C_BLUE, lw=1.0, ls="--", zorder=5)
 
     # ── Walkway grate ───────────────────────────────────────────────────────────
     ax4a.add_patch(plt.Rectangle(((0), (WK_DECK_H - WK_GRATE_T)),
@@ -1211,15 +1189,10 @@ def draw_sheet4():
     draw_dim_v(ax4a, (tray_yd_near - 45), (0), (RIM_TOP),
                f"{fmt_mm(RIM_TOP)}\nRIM TOP AFF", fs=7, right=False)
 
-    # Tray floor height (20mm — too short for dim_v label, use leader)
-    leader(ax4a, (sump_yd_end + 20), (TRAY_BASE_Z),
-           (sump_yd_end + 40), (TRAY_BASE_Z + 30),
-           f"{fmt_mm(PROC_TRAY_SUMP_Z)} TRAY FLOOR AFF", fs=6.5, color=C_DIM)
-
-    # Sump depth (20mm — too short for dim_v label, use leader)
-    leader(ax4a, (sump_yd_end + 5), (sump_z_floor + TRAY_BASE_Z / 2),
-           (sump_yd_end + 100), (-15),
-           f"{fmt_mm(PROC_TRAY_SUMP_Z)} SUMP DEPTH", fs=6.5, color=C_DIM)
+    # Floor edge beside the well (short — leader, not a dim)
+    leader(ax4a, (sump_yd_end + 20), tray_sheet_z(PROC_TRAY_DRAIN_X, sump_yd_end + 20),
+           (320), (90),
+           f"FLOOR EDGE Z{fmt_num(edge_z)} AFF\n(DIPS WITH THE GUTTER;\nZ{fmt_num(PROC_TRAY_SUMP_Z)} AT THE NEAR RIM)", fs=6.5, color=C_DIM)
 
     # Sump width (Yd extent)
     draw_dim_h(ax4a, (sump_yd_start), (sump_yd_end),
@@ -1239,9 +1212,9 @@ def draw_sheet4():
                f"{fmt_mm(WK_DECK_H)} DECK", fs=6.5, right=True)
 
     # ── Detail leaders ───────────────────────────────────────────────────────────
-    leader(ax4a, (tube_yd), (tube_z_bot + foot_valve_h/2),
-           (tube_yd + 80), (-25),
-           "1\" SS FOOT VALVE\nW/ STRAINER SCREEN", fs=7, color=C_FRAME)
+    leader(ax4a, (tube_yd - foot_valve_w/2), (tube_z_bot + foot_valve_h/2),
+           (75), (-38),
+           "1\" SS FOOT VALVE\nW/ STRAINER SCREEN", fs=7, color=C_FRAME, ha="right")
 
     leader(ax4a, (tube_yd), (tube_z_top - 5),
            (tube_yd + 90), (140),
@@ -1251,26 +1224,26 @@ def draw_sheet4():
            (tube_yd + 95), (RISER_Z_TOP_A + 8),
            "1\" REINFORCED SUCTION\nRISES UP THROUGH WALKWAY,\nthen +X TO P-04 (INTO PAGE)", fs=6, color=C_BROWN)
 
-    leader(ax4a, (sump_yd_start + PROC_TRAY_SUMP_D/4), (TRAY_BASE_Z / 2),
-           (150), (-30),
-           f"SUMP WELL\n({PROC_TRAY_SUMP_W}x{PROC_TRAY_SUMP_D}x{fmt_mm(PROC_TRAY_SUMP_Z)})\nBOTTOM ON CONTAINER FLOOR", fs=6.5, color="#0D47A1")
+    leader(ax4a, (sump_yd_end - PROC_TRAY_SUMP_D / 8), ((sump_z_floor + TRAY_T + gutter_z) / 2),
+           (300), (-42),
+           f"PICKUP WELL {PROC_TRAY_SUMP_W}x{fmt_mm(PROC_TRAY_SUMP_D)},\n{fmt_mm(PROC_TRAY_WELL_DEPTH)} BELOW THE GUTTER FLOOR,\nBOTTOM ON CONTAINER FLOOR", fs=6.5, color="#0D47A1")
 
-    leader(ax4a, (250), (water_z_left),
-           (350), (TRAY_BASE_Z + rim_h + 10),
+    leader(ax4a, (250), tray_sheet_z(PROC_TRAY_DRAIN_X, 250) + FLOOD_DEPTH,
+           (320), (58),
            "WATER LEVEL\n(6mm FLOOD)", fs=6.5, color=C_BLUE)
 
     leader(ax4a, (150), (WK_DECK_H - WK_GRATE_T/2),
            (330), (155),
            "WALKWAY GRATING\n(WALL-CANTILEVERED)", fs=6, color="#8D6E63")
 
-    leader(ax4a, (250), (TRAY_BASE_Z / 2),
-           (350), (TRAY_BASE_Z + rim_h /2 + 10),
-           f"HDPE SHIM STRIP\n({fmt_mm(PROC_TRAY_SHIM_W)} WIDE,\n{PROC_TRAY_SUMP_Z}-{fmt_mm(PROC_TRAY_SUMP_Z + PROC_TRAY_SHIM_H)})", fs=6, color="#A09070")
+    leader(ax4a, (250), ((tray_sheet_z(PROC_TRAY_DRAIN_X, 250) - TRAY_T) / 2),
+           (320), (36),
+           f"HDPE SHIM STRIP\n({fmt_mm(PROC_TRAY_SHIM_W)} WIDE,\nTAPERED TO FLOOR)", fs=6, color="#A09070")
 
     # Slope note
-    ax4a.text((360), (-40),
-              f"FALL: {fmt_mm(PROC_TRAY_PITCH)} / {fmt_mm(PROC_TRAY_D)} (1:220)\n"
-              f"SLOPE EXAGGERATED {SLOPE_EXAG_A:.0f}x",
+    ax4a.text((370), (115),
+              f"FLOOR FALL 1:{round(1 / PROC_TRAY_SLOPE)} (Yd) — TRUE SCALE\n"
+              f"FLOOR EDGE DIPS {fmt_mm(tray_floor_z(PROC_TRAY_DRAIN_X, sump_yd_end) - edge_z)} BESIDE THE WELL",
               ha="center", va="center", fontsize=6, color="#0D47A1",
               bbox=dict(fc="white", ec="#0D47A1", lw=0.5, pad=2, alpha=0.9),
               zorder=8)
@@ -1310,11 +1283,13 @@ def draw_sheet4():
                       fc="#E8DCC0", ec="#A09070", lw=0.6, zorder=3))
 
     # ── Tray ─────────────────────────────────────────────────────────────────────
-    tray_z_near_b = TRAY_BASE_Z  # 20mm — raised by sump depth
+    tray_z_near_b = TRAY_BASE_Z  # floor plane at the near rim
     tray_z_far_b = TRAY_BASE_Z + (550 - tray_yd_near) * slope_per_mm * SLOPE_EXAG_B
 
-    # Tray floor
-    ax4b.fill([(tray_yd_near), (550), (550), (tray_yd_near)],
+    # Tray floor (from the gutter edge; the well spans the gutter at this X)
+    yg_b = tray_yd_near + PROC_TRAY_GUTTER_W
+    tray_z_near_b += (yg_b - tray_yd_near) * slope_per_mm * SLOPE_EXAG_B
+    ax4b.fill([(yg_b), (550), (550), (yg_b)],
               [(tray_z_near_b), (tray_z_far_b),
                (tray_z_far_b + TRAY_T * 5), (tray_z_near_b + TRAY_T * 5)],
               fc="#C8D8E8", ec=C_FRAME, lw=1.2, zorder=4)
@@ -1324,11 +1299,10 @@ def draw_sheet4():
                   6 / SC_B, rim_h / SC_B,
                   fc="#C8D8E8", ec=C_FRAME, lw=1.2, zorder=4))
 
-    # ── Sump well (simplified at this scale) ────────────────────────────────────
-    # Sump bottom at Z=0, tray floor at Z=TRAY_BASE_Z (20mm)
+    # ── Pickup well (simplified at this scale): bottom on Z0, full to the gutter floor at the pickup ──
     sump_yd_b = PROC_TRAY_DRAIN_YD
     ax4b.add_patch(plt.Rectangle(((sump_yd_b), (0)),
-                  PROC_TRAY_SUMP_D / SC_B, PROC_TRAY_SUMP_Z / SC_B,
+                  PROC_TRAY_SUMP_D / SC_B, PROC_TRAY_GUTTER_Z_CENTER / SC_B,
                   fc="#B3D9F2", ec=C_FRAME, lw=1.2, alpha=0.6, zorder=5))
 
     # Pickup tube (simplified) — from sump floor+5 to above rim
@@ -1489,13 +1463,13 @@ def draw_sheet4():
 
     notes4 = [
         "NOTES:",
-        "1. Sump bottom sits ON container floor (Z=0).",
-        "2. Tray floor raised to Z=20mm (sump depth).",
-        "3. Shims taper 20-30mm (base + slope).",
+        f"1. Pickup well bottom sits ON the container floor (Z=0), pressed {fmt_mm(PROC_TRAY_WELL_DEPTH)} below the gutter.",
+        f"2. Tray floor plane Z={fmt_mm(PROC_TRAY_SUMP_Z)} at the near rim; floor edge dips with the gutter at the pickup.",
+        "3. Shims taper with the floor; a tapered gutter shim sets the gutter fall.",
         "4. Pickup tube lifts out for cleaning (no tools).",
         "5. P-04: Shurflo 2088, 12V DC, self-priming, on the pinhole-wall filter skid.",
         "6. Suction rises vertically through the walkway, then runs above it to P-04.",
-        "7. Tray slope exaggerated for clarity in elevation panels.",
+        "7. Tray slope exaggerated in Section A-A (Detail A at true scale).",
     ]
     draw_notes(ax4_notes, notes4, 38, 9.25, spacing=1.1,
                fs=7, width=26, color=C_TEXT, title_color=C_TEXT,
@@ -1503,7 +1477,7 @@ def draw_sheet4():
 
     flow_notes = [
         "FLOW PATH:",
-        "1. Water drains by gravity to the center sump well (Yd=80mm)",
+        f"1. Water drains by gravity to the center pickup well (Yd={fmt_mm(PROC_TRAY_DRAIN_YD)})",
         "2. Pickup + foot valve; suction rises through the walkway",
         "3. Runs +X above the walkway to P-04 on the filter skid",
         "4. P-04 -> SV-02 sample tap -> 3W-DV-02 diverter",

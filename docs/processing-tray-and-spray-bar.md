@@ -39,14 +39,14 @@ The body of the report covers what the tray and spray bar are and why; the shop 
 
 | Parameter | Value | Rationale |
 |-----------|-------|-----------|
-| Material | 16-gauge (1.5mm) 304 stainless steel, 2B mill finish | Chemically inert to ferricyanide wash water; resists pitting from citric acid pH adjustment. 2B (not #4 brushed) — the brush is a cosmetic upcharge unneeded for a drain pan ([tray research](tray-research.md)) |
-| Overall footprint | 4,349 × 2,200mm (2 panels, field-bolted) | Fits inside film plane rails (X=<!-- BEGIN fact:film_plane_left_x_mm -->260<!-- END fact:film_plane_left_x_mm -->–<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm -->) with 20mm clearance per side |
-| Panel size (each) | 2,195 × 2,200mm | Two equal panels (4,349mm tray + a 41mm lap, halved to whole mm), joined at the midpoint by a 41mm shingle-oriented lap (silicone-sealed, 12× M6×16). Each panel fits through the cargo door opening (2,340 × 2,280mm) |
+| Material | 16 ga (0.0598in, 1.5mm) 304 stainless steel, 2B mill finish, from 72 × 120in sheets | Chemically inert to ferricyanide wash water; resists pitting from citric acid pH adjustment. 2B (not #4 brushed) — the brush is a cosmetic upcharge unneeded for a drain pan ([tray research](tray-research.md)) |
+| Overall footprint | 4,349 × 2,200mm (3 panels, field-bolted) | Fits inside film plane rails (X=<!-- BEGIN fact:film_plane_left_x_mm -->260<!-- END fact:film_plane_left_x_mm -->–<!-- BEGIN fact:film_plane_right_x_mm -->4,649<!-- END fact:film_plane_right_x_mm -->) with 20mm clearance per side |
+| Panel size (each) | <!-- BEGIN fact:tray_panel_w_mm -->1477<!-- END fact:tray_panel_w_mm --> × 2,200mm | Three equal panels, each from one 72 × 120in sheet (the 120in length runs across the near and far rims); no stock sheet is wide enough for a two-panel pan. Two <!-- BEGIN fact:tray_seam_lap_mm -->41<!-- END fact:tray_seam_lap_mm -->mm shingle laps (silicone-bedded, 12× M6×16 each), both clear of the pickup well. In the gutter the water runs toward the well, so each end panel laps over the middle one; on the floor the fall runs along the seams, so the lap edge is no dam. Each panel fits through the cargo door opening (2,340 × 2,280mm) |
 | Rim height | 50mm (all four sides) | Contains 6mm flood depth with margin; constrained to ≤75mm by film plane carriage clearance |
 | Floor-to-rim height | 50mm | Tray sits on tapered HDPE shim strips on the container floor |
 | Fall | 1:200 **Yd-only** (10mm over 2,200mm, far rim → near rim); level across X | Level-across-X keeps the full-width spray beam level so it clears the walkway arms; lateral drainage is off the surface via the near-rim gutter |
-| Near-rim gutter + center pickup | 100mm gutter recessed along the near rim, falling 1:200 from each tray end to a 180 × 100mm center pickup well (X=2,386) — modeled in the 3D tray | Self-draining to one pickup; well bottom rests on the container floor (Z0) |
-| Weight (empty) | ~114 kg (2 panels × ~57 kg) | 304 SS, 1.5mm × 4.78 m² per panel × 7.93 kg/m² per mm |
+| Near-rim gutter + center pickup | 100mm gutter along the near rim: a <!-- BEGIN fact:tray_gutter_offset_mm -->7<!-- END fact:tray_gutter_offset_mm -->mm press-brake offset in each panel, falling 1:<!-- BEGIN fact:tray_gutter_fall_ratio -->400<!-- END fact:tray_gutter_fall_ratio --> on a tapered HDPE gutter shim from each tray end (Z<!-- BEGIN fact:tray_gutter_z_end_mm -->13.5<!-- END fact:tray_gutter_z_end_mm -->) to the pickup (Z<!-- BEGIN fact:tray_gutter_z_center_mm -->7.89<!-- END fact:tray_gutter_z_center_mm -->, X=2,386), where a 180 × 100mm well is pressed <!-- BEGIN fact:tray_well_depth_mm -->6.4<!-- END fact:tray_well_depth_mm -->mm deeper | Self-draining to one pickup; well bottom rests on the container floor (Z0). The sheet follows the gutter, so the floor edge beside it dips toward the pickup and blends back to the Yd slope within 500mm |
+| Weight (empty) | ~114 kg (3 panels × ~38 kg) | 304 SS, 1.5mm × ~3.2 m² per panel × 7.93 kg/m² per mm |
 | Weight (operating, 6mm flood) | ~171 kg | Tray + ~57 kg water (6mm over the 4,349 × 2,200mm tray ≈ 57 L) |
 
 The pan fabrication drawing is Sheet 11 in [Appendix A](#appendix-a-fabrication-drawings).
@@ -65,15 +65,16 @@ the single center pickup.
 | Material | HDPE flat bar, 50mm wide |
 | Quantity | 5 strips running full tray depth |
 | Spacing | ~1,000mm apart across tray width (X direction) |
-| Profile | Tapered: ~20mm at near rim (drain end — raised so the 20mm sump well bottom rests on the container floor) → ~30mm at far rim |
+| Profile | Tapered: ~20mm at near rim (drain end — the floor's near edge sits 20mm above the container floor so the gutter and its pressed well fit below it) → ~30mm at far rim; the near ends of the strips are cut down to follow the floor edge's dip beside the gutter |
 | Construction | 3/4" + 1/2" HDPE strips laminated with 3M DP8010 structural acrylic (an HDPE-rated adhesive — construction adhesive does not bond HDPE to HDPE), then taper-cut |
 | Attachment | Bonded to the container floor with the same 3M DP8010 (abraded HDPE + cleaned floor, weighted flat to cure) — one adhesive for the lamination and the floor bond |
 | Function | Creates the Yd-axis slope; the surface is **level across X** (no crown) — lateral drainage is via the near-rim gutter to the center pickup |
+| Gutter shims | Four 100mm strips of ½in HDPE under the gutter, planed from 12mm at the tray ends to the pickup so the gutter falls 1:<!-- BEGIN fact:tray_gutter_fall_ratio -->400<!-- END fact:tray_gutter_fall_ratio -->; bonded with the same DP8010 |
 
 ### 2.3 Sump Well and Pickup
 
 Instead of a through-floor drain fitting, the near-rim gutter drains to a shallow pickup well
-pressed into the floor at the **center** low point. P-04 draws from the well via a suction pickup
+pressed into the middle panel at the gutter's **center** low point. P-04 draws from the well via a suction pickup
 that rises through the walkway grate, turns to the pinhole wall at deck level, rises up the wall
 clear of the walkway cantilever brackets, and runs along the pinhole wall to P-04 on the filter
 skid — no penetration of the tray or container floor.
@@ -82,9 +83,9 @@ skid — no penetration of the tray or container floor.
 
 | Parameter | Value |
 |-----------|-------|
-| Sump dimensions | 180mm (X) × 100mm (Yd) × 20mm deep |
+| Well dimensions | 180mm (X) × 100mm (Yd), pressed <!-- BEGIN fact:tray_well_depth_mm -->6.4<!-- END fact:tray_well_depth_mm -->mm below the gutter floor, bottom on the container floor |
 | Pickup location | near-rim gutter low point, **X=2,386 (center)** |
-| Forming | Pressed/stamped into tray panel during fabrication |
+| Forming | Pressed into the middle panel during fabrication |
 | Pickup | Boshart 17FVSS-050 ½" 304 stainless foot valve with strainer screen, standing upright in the well on a ½" male adapter ([datasheet](https://www.usplastic.com/catalog/item.aspx?itemid=144696)) |
 | Pickup height | Screen end 3mm above the sump floor |
 | Suction line | ½" PVC Sch-40 — rises through the walkway grate, turns to the pinhole wall, up the wall clear of the cantilever brackets, then along the wall → a braided ½" flex jumper → P-04 on the filter skid |
@@ -95,7 +96,7 @@ skid — no penetration of the tray or container floor.
 
 1. **No penetration** — eliminates leak risk from a bulkhead fitting seal
 2. **No under-tray clearance needed** — tray sits flat on shim strips
-3. **Simpler fabrication** — pressed sump is cheaper and more reliable than a welded bulkhead union
+3. **Simpler fabrication** — a pressed well is cheaper and more reliable than a welded bulkhead union
 4. **Easier to protect** — no exposed plumbing beneath the tray during transport
 5. **Field-serviceable** — pickup tube lifts out for cleaning; no tools required
 
@@ -118,15 +119,19 @@ folded around the sump pickup tube ([Operating Manual §0.5](operating-manual.md
 
 ### 2.6 Permanent Installation
 
-The processing tray is permanently installed. The two panels are positioned between the film plane
-rails and joined at the center seam by a **41mm lap** (bolt row 20mm in from the over-panel edge) — the uphill panel laps *over* the
-downhill one (shingle-oriented) so water sheets down over the step without damming on the
-sloped floor — bedded in silicone and bolted with 12× M6×16 + serrated flange nuts on the
-underside, with a silicone bead along the top lap edge. The P-04 suction pickup sits in the
+The processing tray is permanently installed. The three panels are positioned between the film plane
+rails, the middle panel first, and each end panel laps **<!-- BEGIN fact:tray_seam_lap_mm -->41<!-- END fact:tray_seam_lap_mm -->mm** over it (bolt row 20mm in from the over-panel edge) —
+in the gutter the water runs toward the pickup well and sheets down over each lap step; on the floor the fall runs along
+the seams. Each lap is bedded in silicone and bolted with 12× M6×16 (head up) + serrated flange nuts on the underside — one
+bolt in the gutter floor, eleven along the floor — with a silicone bead along the top lap edge. The over-panel's rim is
+notched over each lap so the under-panel's rim runs through; the corners are folded dog-ears, so the pan has no weld.
+A loose 16 ga 304 **gutter wheel bridge** sits over the gutter at each tray end, on the carriage wheel track: its top
+laps onto the floor past the gutter offset and its one leg stands in the gutter against the near rim, so the spray-bar
+wheels cross the gutter level and the gutter water runs underneath. The P-04 suction pickup sits in the
 center pickup well permanently. The 50mm rim height is below all transport-mode clearance
 envelopes, so no removal is required for mode conversion.
 
-![Processing Tray — Sheet 8: Center-seam shingle-lap joint detail](assets/spray-bar-sheet8.png)
+![Processing Tray — Sheet 8: Seam shingle-lap joint detail](assets/spray-bar-sheet8.png)
 
 ### 2.7 Why This Slope + Drainage Design
 
@@ -141,9 +146,11 @@ The drainage geometry is set by one requirement chain:
    beam's far end rides up ~24mm into the *level* walkway support arms. So the surface **falls in Yd
    only** and is **level across X** — the beam stays level and clears the arms.
 3. **Lateral drainage is handled off the surface.** A Yd-only surface would strand water along the
-   near rim, so a **near-rim gutter** collects it and **falls 1:200 inward to a single center
+   near rim, so a **near-rim gutter** collects it and **falls 1:<!-- BEGIN fact:tray_gutter_fall_ratio -->400<!-- END fact:tray_gutter_fall_ratio --> inward to a single center
    pickup** — self-draining (no squeegee), with gravity running toward the operator on the wash
-   sweep, within the same 20mm vertical budget as the sump well.
+   sweep, within the 20mm the floor's near edge stands above the container floor. The gutter is a constant
+   press-brake offset; its fall comes from a tapered shim, and the gentler 1:400 leaves room for a pressed well under
+   the low point.
 
 The result is edge-to-edge direct spray, effortless single-pickup drainage, and a walkway whose
 support arms the beam clears — see the sections below.
@@ -194,7 +201,7 @@ manifold and spray straight down, at <!-- BEGIN fact:spray_bar_nozzle_pitch_mm -
 
 | Component | Specification | Qty | Purpose |
 |-----------|--------------|-----|---------|
-| Beam | 304 SS 1½×1½×0.062in square tube, <!-- BEGIN fact:spray_beam_tube_mm -->4,323<!-- END fact:spray_beam_tube_mm -->mm long (single 17ft4in length, no weld), open at both ends; <!-- BEGIN fact:spray_beam_camber_mm -->12<!-- END fact:spray_beam_camber_mm -->mm pre-camber | 1 | Full-width structural beam; carries the side manifold |
+| Beam | 304 SS 1½×1½×0.062in square tube, <!-- BEGIN fact:spray_beam_tube_mm -->4,323<!-- END fact:spray_beam_tube_mm -->mm long (single 17ft4in length, no weld), open at both ends; <!-- BEGIN fact:spray_beam_camber_mm -->10<!-- END fact:spray_beam_camber_mm -->mm pre-camber | 1 | Full-width structural beam; carries the side manifold |
 | Side spray manifold | 3/4" LDPE irrigation poly pipe, DripDepot 3552 (OD <!-- BEGIN fact:spray_manifold_od_mm -->23.9<!-- END fact:spray_manifold_od_mm -->mm, ID <!-- BEGIN fact:spray_manifold_id_mm -->20.8<!-- END fact:spray_manifold_id_mm -->mm), cut <!-- BEGIN fact:spray_manifold_cut_mm -->4,246<!-- END fact:spray_manifold_cut_mm -->mm | 1 | Water distribution; tied to the beam's inboard side face, ending <!-- BEGIN fact:spray_manifold_end_in_mm -->73.5<!-- END fact:spray_manifold_end_in_mm -->mm in from each beam end |
 | 90° down-jets | DIG 110B barbed jet: barb into the manifold's outboard side at 3 o'clock, body projecting sideways, orifice pointing straight down (90° cone) | <!-- BEGIN fact:spray_bar_nozzle_count -->40<!-- END fact:spray_bar_nozzle_count --> | Side-tapped into the manifold, spray straight down (<!-- BEGIN fact:spray_bar_nozzle_pitch_mm -->104<!-- END fact:spray_bar_nozzle_pitch_mm -->mm pitch) |
 | Jet hole punch | DIG Deluxe Hole Punch 16-035R (Home Depot) — for 1/4in barbed drip fittings | 1 | Sets the jet holes in the manifold — no nozzle drawing exists, so the hole is the tool's (Sheets 7, 9) |
@@ -234,12 +241,12 @@ carriages' outboard edges, 10.5mm and 11.5mm off the tray rims.
 | Section | 1½×1½×0.062in (38×38×1.6mm) square tube |
 | Internal bore | ~35×35mm |
 | Length | <!-- BEGIN fact:spray_beam_tube_mm -->4,323<!-- END fact:spray_beam_tube_mm -->mm (X=292.5 to X=4,615.5, the full tray width; ends flush with the carriages) |
-| Second moment of area (I) | 51,300mm⁴ |
-| Cross-sectional area | 241mm² |
-| Linear mass (beam only) | 1.93 kg/m |
-| Beam mass (<!-- BEGIN fact:spray_beam_tube_mm -->4,323<!-- END fact:spray_beam_tube_mm -->mm) | 8.3 kg |
+| Second moment of area (I) | <!-- BEGIN fact:spray_beam_i_mm4 -->51259<!-- END fact:spray_beam_i_mm4 -->mm⁴ |
+| Cross-sectional area | 230mm² |
+| Linear mass (beam only) | 1.83 kg/m |
+| Beam mass (<!-- BEGIN fact:spray_beam_tube_mm -->4,323<!-- END fact:spray_beam_tube_mm -->mm) | 7.9 kg |
 | Bending stiffness (EI) | 9.9×10⁹ N·mm² |
-| Pre-camber | <!-- BEGIN fact:spray_beam_camber_mm -->12<!-- END fact:spray_beam_camber_mm -->mm ±<!-- BEGIN fact:spray_beam_camber_tol_mm -->2<!-- END fact:spray_beam_camber_tol_mm -->mm up at mid-span, parabolic (offsets the wet self-weight sag, L/384, so the beam runs flat under load; Sheet 9) |
+| Pre-camber | cold-set <!-- BEGIN fact:spray_beam_camber_mm -->10<!-- END fact:spray_beam_camber_mm -->mm up at mid-span, parabolic — accepted by BENCH measurement: on its two carriage stations, dry, manifold fitted, <!-- BEGIN fact:spray_beam_bench_rise_mm -->1.5<!-- END fact:spray_beam_bench_rise_mm -->mm ±<!-- BEGIN fact:spray_beam_camber_tol_mm -->1<!-- END fact:spray_beam_camber_tol_mm -->mm rise to a string line, so the water takes it flat (Sheet 9) |
 
 **Sourcing:** A **single 17 ft 4 in (5,283mm)** length of 304-SS 1½×1½×0.062in square tube (Metals Depot) spans the full-width <!-- BEGIN fact:spray_beam_tube_mm -->4,323<!-- END fact:spray_beam_tube_mm -->mm beam with margin — **no butt weld, no splice** (§3.8).
 
@@ -334,7 +341,14 @@ wheels spaced 200mm apart in the Yd direction for stability against tipping.
 | Beam bottom → tray floor | <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm | Pre-camber offsets the self-weight sag so the beam runs flat under load (§3.3) |
 | Carriage underside (axle-saddle hump) → tray floor | <!-- BEGIN fact:spray_carriage_bottom_clr_mm -->6.82<!-- END fact:spray_carriage_bottom_clr_mm -->mm | Nothing of the carriage sits under the beam |
 | Jet orifice → tray floor | <!-- BEGIN fact:spray_jet_tip_rise_mm -->24.4<!-- END fact:spray_jet_tip_rise_mm -->mm | Side-tap jets, orifice down (Sheet 7) |
-| Carriage top (beam top) → walkway arm / right long-beam underside | 16mm at the near rim, 5mm at the far rim | The floor rises 11mm toward the far rim; the cheeks stop below the beam top. See §2.5 and [Walkway Routing Sections](walkway-routing-sections.md) §H-H |
+| Beam + manifold top → walkway arms / right long beams, in service (full manifold, mid-span <!-- BEGIN sweep:wet_rise_mm -->+1.0<!-- END sweep:wet_rise_mm -->mm at the bench limit) | <!-- BEGIN sweep:wet_min_mm -->3.5<!-- END sweep:wet_min_mm -->mm minimum | At the far end of travel, where the floor is highest: the <!-- BEGIN sweep:wet_min_what -->manifold tie under the cantilever far 3 arm<!-- END sweep:wet_min_what -->. See §2.5 and [Walkway Routing Sections](walkway-routing-sections.md) §H-H |
+| The same, empty, parked at the near (pinhole) end (mid-span <!-- BEGIN sweep:dry_park_rise_mm -->+2.5<!-- END sweep:dry_park_rise_mm -->mm) | <!-- BEGIN sweep:dry_park_min_mm -->7.0<!-- END sweep:dry_park_min_mm -->mm minimum | The <!-- BEGIN sweep:dry_park_min_what -->spray beam under the cantilever near 6 (transition) arm<!-- END sweep:dry_park_min_what -->; run empty to the far end it would still clear by <!-- BEGIN sweep:dry_full_min_mm -->2.2<!-- END sweep:dry_full_min_mm -->mm |
+| Carriage → near / far rim at the end of travel | <!-- BEGIN sweep:rim_mm -->0.9<!-- END sweep:rim_mm -->mm | The rims are the travel stops: <!-- BEGIN sweep:travel_mm -->1,944<!-- END sweep:travel_mm -->mm of stroke |
+
+The walkway clearances come from `src/models/check_spray_sweep.py`, which rolls the spray bar on its wheels through the
+whole travel (the 1:200 floor, the gutter bridges, the seam laps) with the beam's arch at the bench limit, and checks
+every leaf part against the walkway, rims and plumbing. Re-run it after any change to the tray floor, the walkway soffit
+or the beam.
 
 **Axle retention:** Each wheel axle (10mm SS axle pin) runs under its wing and bears on the wing's
 underside, so the wheel load goes straight into the wing. Two saddles, one each side of the wheel, hold
@@ -457,25 +471,25 @@ Water volume in the manifold: the <!-- BEGIN fact:spray_manifold_bore_mm2 -->339
 in the LDPE manifold, not the beam. The deflection below conservatively spreads the manifold and its water over the
 full beam span.
 
-**Deflection — δ = 5wL⁴ / 384EI, E = 193,000 MPa (304 SS), I = 51,300mm⁴:**
+**Deflection — δ = 5wL⁴ / 384EI over the 4,288mm station span, E = 193,000 MPa (304 SS), I = <!-- BEGIN fact:spray_beam_i_mm4 -->51259<!-- END fact:spray_beam_i_mm4 -->mm⁴:**
 
-| Condition | w (N/m) | δ center (mm) | Span ratio |
-|-----------|---------|---------------|------------|
-| Dry (beam only) | 18.93 | 9.3 | L/471 |
-| Dry (beam + manifold) | 19.91 | 9.8 | L/447 |
-| Wet (beam + manifold + water) | 23.25 | 11.4 | L/384 |
+| Condition | δ center (mm) |
+|-----------|---------------|
+| Dry (beam only) | <!-- BEGIN fact:spray_beam_sag_beam_mm -->8<!-- END fact:spray_beam_sag_beam_mm --> |
+| Dry (beam + manifold) | <!-- BEGIN fact:spray_beam_sag_dry_mm -->8.4<!-- END fact:spray_beam_sag_dry_mm --> |
+| Wet (beam + manifold + water) | <!-- BEGIN fact:spray_beam_sag_wet_mm -->9.9<!-- END fact:spray_beam_sag_wet_mm --> |
 
-The 1½in-square SS section has a bending stiffness of EI ≈ 9.9×10⁹ N·mm²; its raw wet
-deflection is ~11mm (L/384).
-This is a beam-flatness matter only — it does not affect the **carriage-to-grate
-clearance** (deflection is zero at the supports, where that clearance is measured),
-and the sagged midspan beam bottom still clears the thin wash film.
+The loads are the tube section at 7,930 kg/m³, the LDPE manifold at 920 kg/m³ and the water in its bore, all spread over
+the full span (conservative); the jets, ties and feed tee are left out.
+This is a beam-flatness matter at the supports — deflection is zero there — but at mid-span the arch sets how close the
+beam comes to the walkway arms (§3.4, clearances).
 
-**Pre-camber (required):** Fabricate the beam with **<!-- BEGIN fact:spray_beam_camber_mm -->12<!-- END fact:spray_beam_camber_mm -->mm ±<!-- BEGIN fact:spray_beam_camber_tol_mm -->2<!-- END fact:spray_beam_camber_tol_mm -->mm upward pre-camber**, parabolic, at midspan
-so it deflects to flat under full water load. Method: cold-set the single length over its full span in the
-fabrication jig, ends supported and midspan raised, top face up, until it holds the <!-- BEGIN fact:spray_beam_camber_mm -->12<!-- END fact:spray_beam_camber_mm -->mm rise, measured at the bottom
-face to a string line end to end (Sheet 9, pre-camber detail). With <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm beam-to-floor
-clearance at the supports and the camber applied, the beam runs level under load.
+**Pre-camber (required):** cold-set the single length with a <!-- BEGIN fact:spray_beam_camber_mm -->10<!-- END fact:spray_beam_camber_mm -->mm upward arch, parabolic, at mid-span (the
+wet sag), in the fabrication jig with the ends supported and mid-span raised, top face up. **Accept it on the bench:**
+rest the beam on its two carriage stations, dry, with the manifold fitted, and measure the mid-span rise at the bottom
+face to a string line end to end: <!-- BEGIN fact:spray_beam_bench_rise_mm -->1.5<!-- END fact:spray_beam_bench_rise_mm -->mm ±<!-- BEGIN fact:spray_beam_camber_tol_mm -->1<!-- END fact:spray_beam_camber_tol_mm -->mm (what is left of the set after the dry sag). Filled, the
+manifold water takes it to flat. Empty, the beam parks at the near (pinhole) end of the tray, where the floor is lowest.
+With <!-- BEGIN fact:spray_beam_clr_mm -->15.35<!-- END fact:spray_beam_clr_mm -->mm beam-to-floor clearance at the supports, the beam runs level under load.
 
 **Weight summary:**
 
@@ -498,7 +512,7 @@ The assembly mass is carried into the walkway/CG budget in [Weight Distribution]
 
 The beam is a **single 17 ft 4 in (5,283mm) length** of 1½×1½×0.062in 304-SS square tube — it
 spans the full 4,288mm width with margin, so there is **no butt weld and no splice**. A joint at
-mid-span would sit at the point of maximum bending moment. The **~12mm pre-camber**
+mid-span would sit at the point of maximum bending moment. The **<!-- BEGIN fact:spray_beam_camber_mm -->10<!-- END fact:spray_beam_camber_mm -->mm pre-camber**
 is set over the full length in the fabrication jig.
 
 ---
@@ -592,9 +606,9 @@ See the **[Master Shopping List, filtered to this report's systems](master-shopp
 
 | Subsystem | Cost Range |
 |-----------|-----------|
-| Processing tray | <!-- BEGIN costing:tray-low -->$1,920<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$2,603<!-- END costing:tray-high --> |
+| Processing tray | <!-- BEGIN costing:tray-low -->$2,774<!-- END costing:tray-low -->–<!-- BEGIN costing:tray-high -->$3,645<!-- END costing:tray-high --> |
 | Spray bar assembly | <!-- BEGIN costing:spray-low -->$642<!-- END costing:spray-low -->–<!-- BEGIN costing:spray-high -->$667<!-- END costing:spray-high --> |
-| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$2,562<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$3,270<!-- END costing:tray-spray-total-high -->** |
+| **Total** | **<!-- BEGIN costing:tray-spray-total-low -->$3,416<!-- END costing:tray-spray-total-low -->–<!-- BEGIN costing:tray-spray-total-high -->$4,312<!-- END costing:tray-spray-total-high -->** |
 
 ---
 
@@ -627,7 +641,7 @@ Shop drawings for the fabricated parts: cut lengths, station layouts, profiles a
 |-------|------|------------------------|
 | 9 | Spray beam + manifold | Beam and manifold cut lengths, manifold ends, nozzle and tie stations, feed tee, carriage-clamp and ball-joint stations, datums and tolerances |
 | 10 | Wheel-carriage wing (4 req) | 3/16in 6061-T6 sheet: wheel slot and the 6-hole drilling (axle saddles + beam clamp) |
-| 11 | Processing-tray pan | 304 SS 1.5mm, 2 panels: rim fold, pressed sump well, center-seam bolt pattern |
+| 11 | Processing-tray pan | 16 ga 304 SS, 3 panels from 72 × 120in sheets: blanks, gutter offset, rim folds + dog-ear corners, pressed well, seam bolt patterns, gutter wheel bridges |
 | 12 | Carriage cheeks (4 req) + crush tubes (4 req) | 304 SS angle 1 × 1 × 1/8in cut to the wing width, 2 through-bolt + 2 wing-bolt holes; 304 tube 5/16in, 34.8mm |
 | 13 | Carriage small parts | Axle saddle (8 req): formed section + flat blank with bend lines and holes; acetal wheel (4 req): turning; axle pin + cotter: the cotter-hole limit |
 | 14 | Spray arm | Arm tube: OD, slit, cut length (open); turned arm adapter: body, spigot, M10 thread; assembly on the ball stud |

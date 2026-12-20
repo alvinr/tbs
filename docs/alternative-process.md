@@ -687,7 +687,7 @@ Use this for stays longer than one Blue fill (~<!-- BEGIN fact:prints_per_resupp
 - [ ] A5.1.6 — Wet-wipe the roller trays, shelf and spray-bar handle. ◆
 - [ ] A5.1.7 — Seal the wipes, gloves and any spent liner in a waste bag (§6.6). ◆
 - [ ] A5.1.8 — Wash hands and face (§6.2). ◆
-- [ ] A5.1.9 — Park the **spray bar** at either end of its travel.
+- [ ] A5.1.9 — Park the **spray bar** at the **near (pinhole-wall) end** of its travel — empty, the beam's arch stands highest, and the near end has the most room under the walkway arms ([Processing Tray & Spray Bar §3.4](processing-tray-and-spray-bar.md)).
 - [ ] A5.1.10 — Detach the **telescoping pole** and stow it.
 - [ ] A5.1.11 — Check **fans A and B** are running (circuits A and B).
 - [ ] A5.1.12 — Ventilate at least **30 minutes** after development (longer when hot).

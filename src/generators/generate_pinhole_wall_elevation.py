@@ -226,11 +226,11 @@ while bx <= WK_X_R:
 # ═══════════════════════════════════════════════════════════════════════════
 # 3a. PROCESSING TRAY — edge-on in elevation (below walkway deck)
 # ═══════════════════════════════════════════════════════════════════════════
-# The tray sits on shim strips at Z=PROC_TRAY_SUMP_Z (20mm), spanning from
-# PROC_TRAY_X_L (170mm) to PROC_TRAY_X_R (4629mm).  Near rim at Yd=80 rises
-# 50mm above tray floor.  Sump well at X=2399 dips from Z=20 down to Z=0.
+# The tray floor plane sits on shim strips at Z=PROC_TRAY_SUMP_Z at the near rim, spanning
+# PROC_TRAY_X_L to PROC_TRAY_X_R.  Near rim at Yd=80 rises 50mm above the floor.  At the
+# pickup (X=PROC_TRAY_DRAIN_X) the gutter + the well pressed below it drop to the container floor (Z0).
 
-TRAY_FLOOR_Z = PROC_TRAY_SUMP_Z   # 20mm — tray floor raised by sump depth
+TRAY_FLOOR_Z = PROC_TRAY_SUMP_Z   # floor plane height at the near rim
 TRAY_RIM_TOP = TRAY_FLOOR_Z + PROC_TRAY_RIM  # 70mm
 C_TRAY = "#C8D8E8"    # 304 SS tray fill (light blue-gray)
 C_TRAY_EC = "#5A8AAF"  # tray edge color
@@ -240,7 +240,7 @@ C_TRAY_EC = "#5A8AAF"  # tray edge color
 equip_block(PROC_TRAY_X_L, 0, PROC_TRAY_X_R - PROC_TRAY_X_L, TRAY_RIM_TOP,
             "", C_TRAY, ec=C_TRAY_EC, lw=0.6, zorder=2.5, alpha=0.35)
 
-# Tray floor line at Z=20mm (where the flat bottom of the tray sits)
+# Tray floor line at the near-rim floor height
 ax.plot([sx(PROC_TRAY_X_L), sx(PROC_TRAY_X_R)],
         [sz(TRAY_FLOOR_Z), sz(TRAY_FLOOR_Z)],
         color=C_TRAY_EC, lw=0.6, zorder=2.8)
@@ -262,7 +262,7 @@ ax.plot([sx(PROC_TRAY_X_R), sx(PROC_TRAY_X_R)],
 SUMP_X_L = PROC_TRAY_DRAIN_X - PROC_TRAY_SUMP_W / 2
 SUMP_X_R = PROC_TRAY_DRAIN_X + PROC_TRAY_SUMP_W / 2
 
-# Sump cavity — darker fill from tray floor down to Z=0
+# Gutter + pickup well — darker fill from the floor plane down to Z=0
 sump_pts_x = [sx(SUMP_X_L), sx(SUMP_X_L), sx(SUMP_X_R), sx(SUMP_X_R)]
 sump_pts_z = [sz(TRAY_FLOOR_Z), sz(0), sz(0), sz(TRAY_FLOOR_Z)]
 ax.fill(sump_pts_x, sump_pts_z, fc="#8BB8D8", ec=C_TRAY_EC, lw=0.8,

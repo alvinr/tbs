@@ -29,7 +29,7 @@ import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
 from matplotlib.patches import Rectangle, Circle, Wedge, Polygon
 
-from tbs_constants import C_OUT, C_CL, C_DIM, C_LEN, C_WID, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_FAR_YD, PROC_OPEN_X_L, PROC_OPEN_X_R, PROC_TRAY_FLOOR_Z_LOW, SPRAY_BAR_BEAM, SPRAY_BAR_BEAM_W, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_T, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_WHEEL_W, SPRAY_BAR_WHEELS_PER_SIDE, SPRAY_BAR_WHEEL_SP, SPRAY_BAR_TRAY_FLOOR, SPRAY_BAR_AXLE_RISE, SPRAY_BAR_BRACKET_DROP, SPRAY_BAR_BEAM_BOT_RISE, SPRAY_BAR_BEAM_TOP_RISE, SPRAY_BAR_POLY_OD, SPRAY_BAR_POLY_ID, SPRAY_BAR_TRAVEL, SPRAY_BAR_N_NOZZLES, SPRAY_BEAM_SPAN, SPRAY_BEAM_X_L, SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_X_R, SPRAY_BEAM_TUBE_L, SPRAY_MANIFOLD_END_IN_TUBE, BV05_X, BV06_Z, SPRAY_BAR_SLIT_W, SPRAY_BAR_NOZZLE_PITCH, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, PROC_TRAY_SUMP_Z, PROC_TRAY_GUTTER_W, PROC_TRAY_SHIM_N, DIAGRAMS_DIR
+from tbs_constants import C_OUT, C_CL, C_DIM, C_LEN, C_WID, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_RIM, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_FAR_YD, PROC_OPEN_X_L, PROC_OPEN_X_R, PROC_TRAY_FLOOR_Z_LOW, SPRAY_BAR_BEAM, SPRAY_BAR_BEAM_W, SPRAY_BAR_BEAM_H, SPRAY_BAR_BEAM_T, SPRAY_BAR_WHEEL_DIA, SPRAY_BAR_WHEEL_W, SPRAY_BAR_WHEELS_PER_SIDE, SPRAY_BAR_WHEEL_SP, SPRAY_BAR_TRAY_FLOOR, SPRAY_BAR_AXLE_RISE, SPRAY_BAR_BRACKET_DROP, SPRAY_BAR_BEAM_BOT_RISE, SPRAY_BAR_BEAM_TOP_RISE, SPRAY_BAR_POLY_OD, SPRAY_BAR_POLY_ID, SPRAY_BAR_TRAVEL, SPRAY_BAR_N_NOZZLES, SPRAY_BEAM_SPAN, SPRAY_BEAM_X_L, SPRAY_BEAM_TUBE_X_L, SPRAY_BEAM_TUBE_X_R, SPRAY_BEAM_TUBE_L, SPRAY_MANIFOLD_END_IN_TUBE, BV05_X, BV06_Z, SPRAY_BAR_SLIT_W, SPRAY_BAR_NOZZLE_PITCH, PROC_TRAY_DRAIN_X, PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, PROC_TRAY_GUTTER_W, PROC_TRAY_SHIM_N, DIAGRAMS_DIR
 from tbs_title_block import title_block
 from tbs_drawing import draw_pipe_path, draw_dim_h, draw_dim_v, leader, draw_notes, draw_notes_panel, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock
 from tbs_constants import DIAGRAM_DPI, FONT, C_WALL
@@ -65,6 +65,13 @@ from tbs_constants import (SPRAY_BAR_POLY_WALL, SPRAY_BEAM_CAMBER, SPRAY_BEAM_CA
                            SPRAY_ARM_STUD_ENGAGE, SPRAY_ARM_TAP_DRILL_D, SPRAY_ARM_TAP_L, SPRAY_ARM_ADAPTER_BODY_D,
                            SPRAY_ARM_ADAPTER_BODY_L, SPRAY_ARM_ADAPTER_SPIGOT_D, SPRAY_ARM_ADAPTER_SPIGOT_L,
                            SPRAY_ARM_ADAPTER_CHAMFER, SPRAY_JOINT_THREAD_L, SPRAY_JOINT_STUD_D)
+from tbs_constants import (PROC_TRAY_PANEL_N, PROC_TRAY_PANEL_W, PROC_TRAY_SEAM_LAP, PROC_TRAY_SEAMS_X, PROC_TRAY_SHEET_STOCK,
+                           PROC_TRAY_BLANK_D, PROC_TRAY_BLANK_W_END, PROC_TRAY_SEAM_BOLT_YDS, PROC_TRAY_SEAM_BOLT_N,
+                           PROC_TRAY_SEAM_BOLT_EDGE, PROC_TRAY_GUTTER_OFFSET, PROC_TRAY_GUTTER_SLOPE,
+                           PROC_TRAY_GUTTER_Z_END, PROC_TRAY_GUTTER_Z_CENTER, PROC_TRAY_SHEET_T, PROC_TRAY_WELL_DEPTH,
+                           PROC_TRAY_DIP_BLEND, PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L, PROC_TRAY_BRIDGE_LAP,
+                           PROC_TRAY_SLOPE, SPRAY_WHEEL_X_L, SPRAY_WHEEL_X_R, SPRAY_BEAM_SAG_DRY, SPRAY_BEAM_SAG_WET,
+                           SPRAY_BEAM_BENCH_RISE, tray_gutter_floor_z, tray_sheet_z, tray_rim_top_z)
 
 # ── Palette ──────────────────────────────────────────────────────────────────
 C_BG     = "white"
@@ -82,7 +89,7 @@ C_OPER   = "#555555"
 LBL_BG   = dict(facecolor="white", edgecolor="none", alpha=0.85, pad=1.0)
 
 # ── Gantry carriage geometry (rev11 — Ø32 wheels, 1½in-square SS beam) ──
-# The carriage rides the RAISED, dual-axis-sloped tray floor.  The detail/section
+# The carriage rides the RAISED, Yd-sloped tray floor.  The detail/section
 # sheets are cut at the near/low rim, so the LOCAL floor top sits at the low-corner
 # height (PROC_TRAY_FLOOR_Z_LOW = 20mm on the shims); the wheel/axle/beam Z's are
 # that floor + the floor-relative rises from tbs_constants.
@@ -148,14 +155,6 @@ WG_SADDLE = [(WG_WHY + k * SPRAY_CARRIAGE_SADDLE_DY, WG_WHX + j * SPRAY_CARRIAGE
              for k in (-1, 1) for j in (-1, 1)]             # (Yd, X) — 4 saddle-bolt holes
 WG_CLAMP = [(SPRAY_CHEEK_WING_Y - SPRAY_CARRIAGE_WING_Y0, SPRAY_CHEEK_BOLT_EDGE + k * SPRAY_CHEEK_BOLT_XP)
             for k in (0, 1)]                                # (Yd, X) — 2 cheek-bolt holes
-
-# Sheet 11 — tray-pan seam-bolt pattern (12 bolts, 110mm end margin, 180mm pitch
-# over the 2200mm center seam: 110 + 11×180 = 2090, far margin 2200−2090 = 110)
-SEAM_N_BOLTS = 12
-SEAM_BOLT_MARGIN, SEAM_BOLT_PITCH = 110, 180
-PANEL_W = (PROC_TRAY_W + 40 + 1) // 2           # 2195 — two equal whole-mm panels with a ≥40mm lap
-SEAM_LAP = 2 * PANEL_W - PROC_TRAY_W            # 41 — the lap the whole-mm panels leave over the 4349 tray
-SEAM_BOLT_EDGE = 20                             # seam-bolt row in from the over (left) panel's cut edge
 
 
 # ═════════════════════════════════════════════════════════════════════════════
@@ -569,32 +568,26 @@ def draw_sheet2():
     ax2.add_patch(Rectangle((C_YD_LO, -20), C_YD_HI - C_YD_LO, 20,
                   fc="#E0E0D8", ec=C_OUT, lw=0.8, hatch="...", zorder=1))
 
-    # ── Processing tray — WELDED 304-SS PAN, lifted whole on a tapered shim ramp ──
-    #   The tray is fabricated as a complete rigid pan (2mm base + lip fully welded),
-    #   then the WHOLE pan is lifted and tilted on the HDPE shim ramp so the corner
-    #   sump bottom rests on the container floor.  The drainage slope IS the pan tilt
-    #   (rim tilts with it) — it is NOT an internal fall built up inside the tray.
+    # ── Processing tray — formed 304-SS pan (3 bolted panels, rims up-bent), on a tapered shim ramp ──
+    #   The drainage slope IS the pan tilt (rim tilts with it) — it is NOT an internal fall built up inside the tray.
     tray_yd_start = PROC_TRAY_YD_NEAR
     shim_top = FLOOR_LOCAL - TRAY_FLOOR_Z                # 18 — shim stack top (pan base sits on it)
     ax2.add_patch(Rectangle((tray_yd_start, 0),
                   C_YD_HI - tray_yd_start, shim_top,
                   fc="#E6E0D2", ec=C_OUT, lw=0.6, hatch="xxx", zorder=3))
-    # welded pan: base sheet + up-turned lip (one rigid unit) sitting ON the shim ramp
+    # pan: base sheet + up-bent rim sitting ON the shim ramp
     ax2.add_patch(Rectangle((tray_yd_start, shim_top),
                   C_YD_HI - tray_yd_start, TRAY_FLOOR_Z,
                   fc=C_TRAY, ec=C_OUT, lw=1.0, zorder=4))
     ax2.add_patch(Rectangle((tray_yd_start - 3, shim_top), 6, FLOOR_LOCAL + PROC_TRAY_RIM - shim_top,
                   fc=C_TRAY, ec=C_OUT, lw=1.2, zorder=5))
-    # weld tick at the base↔lip junction
-    ax2.add_patch(Circle((tray_yd_start, shim_top + TRAY_FLOOR_Z), 2.6,
-                  fc="none", ec="#B03030", lw=1.0, zorder=6))
     ax2.text(366, FLOOR_LOCAL + PROC_TRAY_RIM + 4,
-             "WELDED 304-SS PAN (base + lip welded)\n— lifted whole on the shim ramp",
+             "FORMED 304-SS PAN (rims up-bent, dog-ear corners)\n— set on the tapered shim ramp",
              ha="center", va="bottom",
              fontsize=6, color=C_DIM, style="italic", **FONT, zorder=10)
     leader(ax2, (tray_yd_start + C_YD_HI) / 2, shim_top / 2,
            (tray_yd_start + C_YD_HI) / 2 + 20, shim_top / 2 - 22,
-           "TAPERED HDPE SHIM RAMP\n(tilts the whole pan · dual-axis 1:200)",
+           f"TAPERED HDPE SHIM RAMP\n(tilts the whole pan · Yd-only 1:{round(1 / PROC_TRAY_SLOPE)})",
            fs=5.2, color=C_DIM, font=FONT, zorder=15, bbox=LBL_BG)
 
     # ── Near walkway grating (Yd=0-300) ──────────────────────────────────
@@ -1012,7 +1005,7 @@ def draw_sheet2():
         "2. A 304 angle cheek per wing: vertical leg through-bolted across the beam (crush tube inside), horizontal leg bolted down onto the wing. Nothing under the beam.",
         "3. Ball joint on the beam top → arm → pole through walkway slit.",
         "4. Water: SIDE poly manifold → side-tap barb → 90° down-jet → spray down-and-in.",
-        "5. Tray = welded 304-SS pan, lifted whole on the tapered shim ramp (slope = pan tilt).",
+        "5. Tray = formed 304-SS pan (3 bolted panels — Sheet 11) on the tapered shim ramp (slope = pan tilt).",
     ]
     draw_notes(ax2, cs_notes, C_YD_LO + 100, C_Z_HI - 255, spacing=5,
                fs=7, font=FONT, width=215)
@@ -2021,7 +2014,7 @@ def draw_sheet7():
 
 
 # ═════════════════════════════════════════════════════════════════════════════
-# SHEET 8 — Detail C: Tray center-seam lap joint
+# SHEET 8 — Detail C: Tray seam shingle-lap joint (×2 seams)
 # ═════════════════════════════════════════════════════════════════════════════
 def draw_sheet8():
     fig = plt.figure(figsize=(14, 9))
@@ -2032,72 +2025,90 @@ def draw_sheet8():
     C_SS = "#B8C0C8"; C_SIL = "#C88070"; C_BOLT_L = "#505058"
     T = 5             # exaggerated panel thickness (real 1.5mm / 16 ga)
     SIL = 1.6         # exaggerated silicone bed
-    LAP = SEAM_LAP    # real lap overlap (mm)
-    seam = 0
-    z_r = 0.0         # downhill (right) panel top-surface Z
-    z_l = z_r + SIL   # uphill (left) panel bottom — sits on the silicone bed
+    LAP = PROC_TRAY_SEAM_LAP    # real lap overlap (mm)
+    EXT = 85          # drawn panel run either side of the lap
+    seam = 0          # the middle (under) panel's cut edge = start of the lap
+    z_r = 0.0         # middle (under) panel top-surface Z
+    z_l = z_r + SIL   # end (over) panel bottom — sits on the silicone bed
+    yds = PROC_TRAY_SEAM_BOLT_YDS
+    (s1a, s1b), (s2a, s2b) = PROC_TRAY_SEAMS_X
 
     ax.set_xlim(seam - 92, seam + 92)
     ax.set_ylim(-42, 46)
 
-    # Downhill (right) panel
-    ax.add_patch(Rectangle((seam - 10, z_r - T), 95, T, fc=C_SS, ec=C_FRAME, lw=1.3, zorder=4))
+    # Middle (under) panel — laid first, its cut edge at the start of the lap
+    ax.add_patch(Rectangle((seam, z_r - T), LAP + EXT / 2, T, fc=C_SS, ec=C_FRAME, lw=1.3, zorder=4))
     # Silicone bed in the overlap
     ax.add_patch(Rectangle((seam, z_r), LAP, SIL, fc=C_SIL, ec="none", zorder=5))
-    # Uphill (left) panel — laps OVER to seam+LAP, on the silicone bed
-    ax.add_patch(Rectangle((seam - 85, z_l), 85 + LAP, T, fc=C_SS, ec=C_FRAME, lw=1.3, zorder=6))
+    # End (over) panel — laps OVER to seam+LAP, on the silicone bed
+    ax.add_patch(Rectangle((seam - EXT, z_l), EXT + LAP, T, fc=C_SS, ec=C_FRAME, lw=1.3, zorder=6))
     # Top silicone bead sealing the lap-edge step
     ax.add_patch(Polygon([(seam + LAP, z_l + T), (seam + LAP + 7, z_r), (seam + LAP, z_r)],
                  closed=True, fc=C_SIL, ec="none", zorder=6.5))
 
-    # M6×16 bolt SEAM_BOLT_EDGE in from the over-panel edge + serrated flange nut underneath
-    bx = seam + LAP - SEAM_BOLT_EDGE
+    # M6×16 bolt PROC_TRAY_SEAM_BOLT_EDGE in from the over-panel edge, head UP + serrated flange nut underneath
+    bx = seam + LAP - PROC_TRAY_SEAM_BOLT_EDGE
     ax.add_patch(Rectangle((bx - 1.6, z_r - T - 6), 3.2, (z_l + T) - (z_r - T - 6),
                  fc=C_BOLT_L, ec=C_FRAME, lw=0.5, zorder=7))            # shaft
     ax.add_patch(Rectangle((bx - 4, z_l + T), 8, 4, fc=C_BOLT_L, ec=C_FRAME, lw=0.8, zorder=8))   # head
     ax.add_patch(Rectangle((bx - 6, z_r - T - 6), 12, 6, fc="#707078", ec=C_FRAME, lw=0.8, zorder=8))  # flange nut
 
-    # Water / slope arrow (uphill left → downhill right)
-    ax.annotate("", xy=(seam + 52, z_l + T + 15), xytext=(seam - 52, z_l + T + 21),
-                arrowprops=dict(arrowstyle="-|>", color=C_BLUE, lw=1.6), zorder=9)
-    ax.text(seam - 50, z_l + T + 23, "WATER — 1:200 downhill → sheets off the lap step (no dam)",
+    # Gutter water: runs toward the center pickup and steps DOWN off the lap edge
+    zw = z_l + T + 18
+    ax.plot([seam - 60, seam + LAP + 3], [zw, zw], color=C_BLUE, lw=1.6, zorder=9)
+    ax.annotate("", xy=(seam + LAP + EXT / 2 - 5, z_r + 4), xytext=(seam + LAP + 3, zw),
+                arrowprops=dict(arrowstyle="-|>", color=C_BLUE, lw=1.6, shrinkA=0), zorder=9)
+    ax.text(seam - 60, zw + 3,
+            f"GUTTER WATER → toward the center pickup (1:{round(1 / PROC_TRAY_GUTTER_SLOPE)}) — "
+            "steps DOWN off the lap edge (no dam)",
             ha="left", va="bottom", fontsize=6.5, color=C_BLUE, **FONT)
 
     # Labels
     leader(ax, seam - 45, z_l + T, seam - 72, z_l + T + 8,
-           "UPHILL PANEL\n(laps OVER — shingle)", fs=6.5, color=C_FRAME, font=FONT)
-    leader(ax, seam + 55, z_r - T, seam + 60, z_r - T - 13, "DOWNHILL PANEL", fs=6.5, color=C_FRAME, font=FONT)
+           "END PANEL (outer)\nlaps OVER — shingle", fs=6.5, color=C_FRAME, font=FONT)
+    leader(ax, seam + 55, z_r - T, seam + 60, z_r - T - 13, "MIDDLE PANEL\n(laid first)", fs=6.5, color=C_FRAME, font=FONT)
     leader(ax, seam + LAP * 0.8, z_r + SIL / 2, seam + 34, z_r - 22,
            "SILICONE BED (lap)\n+ top bead (step)", fs=6.5, color="#a04030", font=FONT)
     leader(ax, bx - 3, z_r - T - 6, bx - 34, z_r - T - 16,
-           f"M6×16 316-SS + serrated\nflange nut, ×{SEAM_N_BOLTS} along the seam", fs=6.5, color=C_BOLT_L, font=FONT)
+           f"M6×16 316 SS, head UP + serrated\nflange nut under — {len(yds)} per seam", fs=6.5, color=C_BOLT_L, font=FONT)
 
     # Dims
     draw_dim_h(ax, seam, seam + LAP, z_l + T + 7, f"{fmt_mm(LAP)} LAP", fs=6, font=FONT)
     draw_dim_v(ax, seam - 82, z_l, z_l + T, "", fs=5.5, font=FONT)
     ax.text(seam - 87, z_l + T / 2, fmt_mm(TRAY_FLOOR_Z), ha="right", va="center", fontsize=5.5, color=C_DIM, **FONT)
 
-    ax.text(seam, 42, "TRAY CENTER-SEAM LAP JOINT — SECTION ACROSS THE SEAM",
+    ax.text(seam, 42, "TRAY SEAM LAP JOINT (×2 SEAMS) — SECTION ACROSS SEAM 1 IN THE GUTTER",
             ha="center", va="top", fontsize=8, color=C_FRAME, fontweight="bold", **FONT)
-    ax.text(seam, 37, "(section in the X / slope plane · panel thickness exaggerated ~3× for clarity)",
+    ax.text(seam, 37, f"(X / gutter plane at Yd {fmt_mm(yds[0])}, through the gutter bolt · looking from the near rim · "
+            "panel thickness exaggerated ~3×, gutter fall not drawn · SEAM 2 mirrors it)",
             ha="center", va="top", fontsize=5.5, color=C_DIM, **FONT)
 
     # Notes
-    ax_n = fig.add_axes([0.05, 0.12, 0.90, 0.18]); ax_n.axis("off")
+    ax_n = fig.add_axes([0.05, 0.10, 0.90, 0.20]); ax_n.axis("off")
     ax_n.set_xlim(0, 100); ax_n.set_ylim(0, 100)
+    pitch = yds[2] - yds[1]
     draw_notes(ax_n, [
-        "TRAY CENTER-SEAM NOTES:",
-        f"1. The tray ships as 2 equal 16 ga ({fmt_mm(TRAY_FLOOR_Z)}) 304-SS panels (each fits the cargo door); joined in the field at the midpoint.",
-        f"2. LAP joint, shingle-oriented: the UPHILL panel laps {fmt_mm(LAP)} OVER the downhill panel so wash water sheets off the step (no dam on the 1:200 sloped floor).",
-        "3. Silicone bed through the full lap + a top bead at the lap edge = the seam seal.",
-        f"4. {SEAM_N_BOLTS}× M6×16 (316 SS) + serrated flange nuts underneath, evenly along the {PROC_TRAY_D:,}mm seam. Grip ≈ 4mm (2× {TRAY_FLOOR_Z} panels + bed).",
-    ], 2, 96, spacing=15, fs=7, title_fs=7.5, color=C_DIM, title_color=C_FRAME, font=FONT, width=72, pad_x=1.5, pad_y=4)
+        "TRAY SEAM NOTES:",
+        f"1. The pan is 3 × 16 ga (0.060in) 304 SS panels, each from one 72 × 120in sheet, joined in the field at 2 laps of "
+        f"{fmt_mm(LAP)}: SEAM 1 at container X{fmt_num(s1a)}–{fmt_num(s1b)}, SEAM 2 at X{fmt_num(s2a)}–{fmt_num(s2b)}.",
+        "2. Shingle lay-up: the MIDDLE panel goes down first and each END panel laps OVER it — in the gutter the water runs "
+        "toward the center pickup and steps down off each lap edge. SEAM 2 mirrors SEAM 1 (right end panel over, water "
+        "running right → left).",
+        f"3. On the main floor the 1:{round(1 / PROC_TRAY_SLOPE)} fall runs ALONG the seams (Yd, toward the "
+        "near rim), so the lap edge is not a dam.",
+        "4. Silicone bed through the full lap + a top bead along the lap edge = the seam seal; the over-panel's rim notch at "
+        "each seam end is silicone-filled.",
+        f"5. {len(yds)}× M6×16 316 SS per seam ({PROC_TRAY_SEAM_BOLT_N} total), head UP, serrated flange nut underneath; "
+        f"Ø6.6 holes in a row {fmt_mm(PROC_TRAY_SEAM_BOLT_EDGE)} in from the over-panel's cut edge at Yd "
+        f"{fmt_num(yds[0])} (gutter floor), {fmt_num(yds[1])}, {fmt_num(yds[2])} … {fmt_mm(yds[-1])} from the near rim "
+        f"({fmt_mm(pitch)} pitch). Grip ≈ 4mm (2 × {fmt_mm(TRAY_FLOOR_Z)} sheet + bed).",
+    ], 2, 96, spacing=15, fs=7, title_fs=7.5, color=C_DIM, title_color=C_FRAME, font=FONT, width=92, pad_x=1.5, pad_y=4)
 
     ax_tb = fig.add_axes([0.04, 0.005, 0.92, 0.06])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 8 OF {TOTAL_SHEETS}",
                 drawing_title="PROCESSING TRAY",
-                subtitle="CENTER-SEAM SHINGLE-LAP JOINT",
+                subtitle=f"SEAM SHINGLE-LAP JOINT (×{PROC_TRAY_PANEL_N - 1} SEAMS)",
                 scale_note="SECTION · AXES IN mm · THICKNESS EXAGGERATED",
                 height=0.7)
     _save(fig, "spray-bar-sheet8")
@@ -2277,18 +2288,19 @@ def draw_sheet9():
     for x in (0, SPAN):
         axc.add_patch(Polygon([(x, 0), (x - sup_hw, -sup_h), (x + sup_hw, -sup_h)], closed=True, fill=False,
                               ec=C_FRAME, lw=1.0))
-    for frac, lbl in ((0.5, f"{fmt_mm(SPRAY_BEAM_CAMBER)}\n±{fmt_mm(SPRAY_BEAM_CAMBER_TOL)}"),
+    for frac, lbl in ((0.5, f"{fmt_mm(SPRAY_BEAM_CAMBER)}"),
                       (0.25, f"{fmt_mm(rise(SPAN / 4))}"), (0.75, f"{fmt_mm(rise(3 * SPAN / 4))}")):
         draw_dim_v(axc, frac * SPAN, 0, rise(frac * SPAN) * CAMBER_EXAG, lbl, fs=5.6, font=FONT,
                    right=frac != 0.25)
     draw_dim_h(axc, 0, SPAN, -330, f"{fmt_mm(SPAN)} — ENDS ON BLOCKS", fs=5.6, font=FONT, above=False)
     axc.text(SPAN / 2, SPRAY_BEAM_CAMBER * CAMBER_EXAG + 560,
-             f"PRE-CAMBER — BOTTOM FACE vs STRING LINE\n(X true · rise ×{CAMBER_EXAG})",
+             f"PRE-CAMBER — COLD-SET ARCH (stress-free, = wet sag)\nBOTTOM FACE vs STRING LINE (X true · rise ×{CAMBER_EXAG})",
              ha="center", va="top", fontsize=6.4, fontweight="bold", color=C_FRAME, **FONT)
     axc.text(SPAN / 2, -470,
-             "parabolic: rise = camber × (1 − (2x/L − 1)²) · cold-set unloaded in the jig,\n"
-             "top face (ball-joint flange) UP; measure at the bottom face to a taut string\n"
-             "end to end; recheck after the clamp stations are fitted",
+             "rise = camber × (1 − (2x/L − 1)²) · cold-set in the jig, top face UP\n"
+             f"BENCH ACCEPTANCE: beam on its 2 carriage stations, dry, manifold fitted — mid-span rise to a\n"
+             f"string line {fmt_mm(SPRAY_BEAM_BENCH_RISE)} ±{fmt_mm(SPRAY_BEAM_CAMBER_TOL)} "
+             f"(sag: dry {fmt_mm(SPRAY_BEAM_SAG_DRY)}, wet {fmt_mm(SPRAY_BEAM_SAG_WET)} over {fmt_mm(SPRAY_BEAM_SPAN)})",
              ha="center", va="top", fontsize=5.2, color=C_FRAME, **FONT)
 
     # ── datums & tolerances note block ────────────────────────────────────────
@@ -2302,7 +2314,8 @@ def draw_sheet9():
         f"6. manifold: 3/4\" LDPE ({fmt_dia(POLY)}/{fmt_dia(SPRAY_BAR_POLY_ID)}), cut {fmt_mm(SPRAY_MANIFOLD_CUT_L)} — fold-back ends, figure-8 clamps",
         f"7. manifold held to the beam by {SPRAY_MANIFOLD_TIES} nylon ties ({fmt_in(SPRAY_MANIFOLD_TIE_L)}), head on the outboard face",
         "8. NO beam-wall drilling — the jets side-tap the EXTERNAL manifold; jet holes: punch with the 1/4in barb hole punch (spray-hole-punch)",
-        f"9. pre-camber {fmt_mm(SPRAY_BEAM_CAMBER)} ±{fmt_mm(SPRAY_BEAM_CAMBER_TOL)} UP at mid-span — see PRE-CAMBER detail",
+        f"9. pre-camber: cold-set {fmt_mm(SPRAY_BEAM_CAMBER)} UP at mid-span · BENCH ACCEPT "
+        f"{fmt_mm(SPRAY_BEAM_BENCH_RISE)} ±{fmt_mm(SPRAY_BEAM_CAMBER_TOL)} rise — PRE-CAMBER detail",
     ]
     axn = fig.add_axes([0.045, 0.045, 0.52, 0.20])
     axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
@@ -2425,162 +2438,376 @@ def draw_sheet10():
 
 
 def draw_sheet11():
-    W, D = PROC_TRAY_W, PROC_TRAY_D          # 4349 × 2200 (local pan coords)
-    seam_l, seam_r = W - PANEL_W, PANEL_W     # lap band: right panel's left edge → left panel's right edge
-    cx = seam_r - SEAM_BOLT_EDGE              # seam-bolt row X (local)
-    sump_x = PROC_TRAY_DRAIN_X - PROC_TRAY_X_L   # sump CL, local from pan left edge
-    rim = PROC_TRAY_RIM                       # 50
+    # Local pan coords: x from the datum (left rim bend line) along X, yd from the near rim bend line toward the far rim.
+    W, D, R, T = PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_RIM, PROC_TRAY_SHEET_T
+    GW, PW, LAP = PROC_TRAY_GUTTER_W, PROC_TRAY_PANEL_W, PROC_TRAY_SEAM_LAP
+    XL, YN = PROC_TRAY_X_L, PROC_TRAY_YD_NEAR
+    (s1a, s1b), (s2a, s2b) = [(a - XL, b - XL) for a, b in PROC_TRAY_SEAMS_X]
+    bolt_x = (s1b - PROC_TRAY_SEAM_BOLT_EDGE, s2a + PROC_TRAY_SEAM_BOLT_EDGE)   # 20mm in from each over-panel's edge
+    yds = PROC_TRAY_SEAM_BOLT_YDS
+    well_x = PROC_TRAY_DRAIN_X - XL
+    w0, w1 = well_x - PROC_TRAY_SUMP_W / 2, well_x + PROC_TRAY_SUMP_W / 2
+    br_l, br_r = SPRAY_WHEEL_X_L - XL, SPRAY_WHEEL_X_R - XL                    # bridge CLs (wheel tracks)
+    stock = " × ".join(f"{v / 25.4:.0f}" for v in PROC_TRAY_SHEET_STOCK) + "in"
+    gz = lambda x: tray_gutter_floor_z(x + XL)                                  # gutter floor top (local x)
+    sz_ = lambda x, yd: tray_sheet_z(x + XL, YN + yd)                           # sheet top (local x, yd)
+    edge = lambda x: sz_(x, GW + 0.01)                                          # floor top at the gutter's inboard edge
+    BEND = dict(color=C_FRAME, lw=0.8, ls=(0, (6, 2, 1, 2)), zorder=6)
+    C_SHIM = "#E6E0D2"
 
-    fig = plt.figure(figsize=(17, 12))
+    fig = plt.figure(figsize=(17, 16))
     fig.patch.set_facecolor(C_BG)
 
-    # ══ PLAN (looking down Z; X right, Yd up — near rim at the BOTTOM) ═════════
-    ax = fig.add_axes([0.05, 0.42, 0.90, 0.54])
+    # ══ PLAN — flat pattern, panels laid up (looking down Z; X right, Yd up — near rim at the BOTTOM) ═══════════════
+    ax = fig.add_axes([0.04, 0.48, 0.92, 0.50])
     ax.set_facecolor(C_BG); ax.axis("off"); ax.set_aspect("equal")
-    # plot y = D - Yd on an INVERTED y axis → Yd runs UP the page (near rim Yd0 at the bottom), so with X to the
-    # right the plan is seen from above
-    def py(yd): return D - yd
-    M = 520
-    ax.set_xlim(-M, W + M); ax.set_ylim(D + M, -M - 60)
+    ROW, M = 115, 650                      # page layout: dimension-row pitch, side margin
+    ax.set_xlim(-M, W + M); ax.set_ylim(-R - 4.3 * ROW, D + R + 5.6 * ROW)
 
-    # pan outline
-    ax.add_patch(Rectangle((0, 0), W, D, fill=False, ec=C_FRAME, lw=1.6, zorder=6))
-    # rim fold lines (dashed, 50mm in from each edge)
-    ax.add_patch(Rectangle((rim, rim), W - 2 * rim, D - 2 * rim, fill=False,
-                           ec=C_FRAME, lw=0.9, ls=(0, (6, 3)), zorder=5))
-    # center seam: the two panel edges (lap band straddles the center)
-    ax.plot([seam_l, seam_l], [0, D], color=C_FRAME, lw=1.0, zorder=6)   # downhill panel edge (under)
-    ax.plot([seam_r, seam_r], [0, D], color=C_FRAME, lw=1.0, zorder=6)   # uphill panel edge (over)
-    # seam bolts (tick loop ok; the PITCH dim is one explicit call below)
-    for i in range(SEAM_N_BOLTS):
-        yd = SEAM_BOLT_MARGIN + i * SEAM_BOLT_PITCH
-        ax.add_patch(plt.Circle((cx, py(yd)), 14, fill=False, ec=C_FRAME, lw=0.9, zorder=8))
-        ax.plot([cx - 20, cx + 20], [py(yd), py(yd)], color=C_FRAME, lw=0.5, zorder=8)
-        ax.plot([cx, cx], [py(yd) - 20, py(yd) + 20], color=C_FRAME, lw=0.5, zorder=8)
+    # end panels (over): blank outlines with the rims folded flat; each rim flange is notched over its seam lap
+    left_blank = [(-R, -R), (s1a, -R), (s1a, 0), (s1b, 0), (s1b, D), (s1a, D), (s1a, D + R), (-R, D + R)]
+    right_blank = [(s2a, 0), (s2b, 0), (s2b, -R), (W + R, -R), (W + R, D + R), (s2b, D + R), (s2b, D), (s2a, D)]
+    for pts in (left_blank, right_blank):
+        ax.add_patch(Polygon(pts, closed=True, fill=False, ec=C_FRAME, lw=1.5, zorder=7))
+    # middle panel (under): its rim flanges run through the laps; its side edges are hidden under the end panels
+    for yy in (-R, D + R):
+        ax.plot([s1a, s2b], [yy, yy], color=C_FRAME, lw=1.5, zorder=7)
+    for x in (s1a, s2b):
+        ax.plot([x, x], [-R, 0], color=C_FRAME, lw=1.5, zorder=7)
+        ax.plot([x, x], [D, D + R], color=C_FRAME, lw=1.5, zorder=7)
+        ax.plot([x, x], [0, D], color=C_FRAME, lw=0.8, ls=(0, (4, 2)), zorder=7)
+    # seam laps
+    for a, b in ((s1a, s1b), (s2a, s2b)):
+        ax.add_patch(Rectangle((a, 0), b - a, D, fc="#E4E4EC", ec="none", hatch="////", zorder=3))
+    # gutter band + its offset bend line; rim bend lines; dog-ear (pinch) corner folds
+    ax.add_patch(Rectangle((0, 0), W, GW, fc=C_WATER, ec="none", alpha=0.25, zorder=2))
+    ax.plot([0, W], [GW, GW], **BEND)
+    ax.plot([0, W, W, 0, 0], [0, 0, D, D, 0], **BEND)
+    for cx_, cy_, ux, uy in ((0, 0, -1, -1), (W, 0, 1, -1), (W, D, 1, 1), (0, D, -1, 1)):
+        ax.plot([cx_, cx_ + ux * R], [cy_, cy_ + uy * R], color=C_FRAME, lw=0.7, ls=(0, (2, 2)), zorder=6)
+    # gutter fall arrows (each end → the well)
+    for xa, xb in ((W * 0.10, w0 - W * 0.05), (W * 0.90, w1 + W * 0.05)):
+        ax.annotate("", xy=(xb, GW * 0.75), xytext=(xa, GW * 0.75),
+                    arrowprops=dict(arrowstyle="-|>", color=C_BLUE, lw=1.1), zorder=9)
+    # pressed pickup well (middle panel)
+    ax.add_patch(Rectangle((w0, 0), PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D, fc="#9FC8E0", ec=C_FRAME, lw=1.3, zorder=8))
+    # seam bolts
+    BR = 14                                   # bolt symbol radius (page)
+    for bx in bolt_x:
+        for yd in yds:
+            ax.add_patch(Circle((bx, yd), BR, fill=False, ec=C_FRAME, lw=0.9, zorder=9))
+            ax.plot([bx - BR - 6, bx + BR + 6], [yd, yd], color=C_FRAME, lw=0.5, zorder=9)
+            ax.plot([bx, bx], [yd - BR - 6, yd + BR + 6], color=C_FRAME, lw=0.5, zorder=9)
+    # gutter wheel bridges (loose) — top from the near rim's inside face, on each wheel track
+    for bc in (br_l, br_r):
+        ax.add_patch(Rectangle((bc - PROC_TRAY_BRIDGE_W / 2, T), PROC_TRAY_BRIDGE_W, PROC_TRAY_BRIDGE_L,
+                               fc=C_SS, ec=C_FRAME, lw=1.0, zorder=10))
+    ax.add_patch(Circle((br_r, GW / 2), 1.2 * ROW, fill=False, ec=C_FRAME, lw=0.8, ls=(0, (4, 2)), zorder=10))
+    ax.text(br_r + 0.9 * ROW, GW / 2 + 1.0 * ROW, "B", fontsize=8, fontweight="bold", color=C_FRAME, **FONT, zorder=15)
+    # section markers: A-A through the well (Yd), C-C along the gutter-bolt line (X)
+    for yy, va in ((D + R + 0.15 * ROW, "bottom"), (-R - 3.6 * ROW, "top")):
+        ax.text(well_x + 0.3 * ROW, yy, "A", fontsize=8, fontweight="bold", color=C_FRAME, ha="left", va=va, **FONT)
+    ax.plot([well_x, well_x], [D + R, D + R + 0.7 * ROW], color=C_FRAME, lw=1.6, zorder=8)
+    for xx, ha in ((-R - 0.3 * ROW, "right"), (W + R + 0.6 * ROW, "left")):
+        ax.text(xx, yds[0], "C", fontsize=8, fontweight="bold", color=C_FRAME, ha=ha, va="center", **FONT)
 
-    # near-rim gutter band (100mm in from the near rim)
-    gy = PROC_TRAY_GUTTER_W
-    ax.plot([rim, W - rim], [py(gy), py(gy)], color=C_FRAME, lw=0.7, ls=(0, (2, 2)), zorder=5)
+    # DATUM — near-rim LEFT corner (rim bend lines)
+    ax.plot([0], [0], marker="s", ms=7, mfc="white", mec=C_FRAME, mew=1.2, zorder=12)
+    leader(ax, 0, 0, -M + 20, -R - 3.4 * ROW,
+           f"DATUM: near-rim LEFT\ncorner (rim bend lines)\ncontainer X{XL} / Yd{YN}", ha="left", fs=6.0,
+           color=C_FRAME, font=FONT)
 
-    # sump pressed well (180 X × 100 Yd), at the near rim, CL at sump_x
-    sx0, sx1 = sump_x - PROC_TRAY_SUMP_W / 2, sump_x + PROC_TRAY_SUMP_W / 2
-    sy0, sy1 = 0, PROC_TRAY_SUMP_D
-    ax.add_patch(Rectangle((sx0, py(sy1)), PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D,
-                           fill=False, ec=C_FRAME, lw=1.3, zorder=9))
-    ax.plot([sx0, sx1], [py(sy1) + PROC_TRAY_SUMP_D, py(sy0)], color="#AEAEAE", lw=0.0)  # noop keep bounds
-
-    # DATUM marker at near-rim left corner (local 0,0 → page bottom-left)
-    dx, dyv = 0, py(0)
-    ax.plot([dx], [dyv], marker="s", ms=7, mfc="white", mec=C_FRAME, mew=1.2, zorder=12)
-    leader(ax, dx, dyv, -M + 60, dyv + 230,
-           f"DATUM\n(pan near-rim LEFT corner;\ncontainer X{PROC_TRAY_X_L} / Yd{PROC_TRAY_YD_NEAR})",
-           ha="left", fs=6.0, color=C_FRAME, font=FONT)
-
-    # ── dimensions ──
-    draw_dim_h(ax, 0, W, -M + 180, f"{fmt_mm(W)} — OVERALL (2 panels, field-bolted)",
-               fs=7.5, font=FONT, above=True)
-    draw_dim_h(ax, 0, seam_r, -M + 360, f"PANEL (each) {fmt_mm(PANEL_W)} (cut)", fs=6.5, font=FONT, above=True)
-    draw_dim_v(ax, -M + 200, 0, D, f"{fmt_mm(D)}", fs=7.5, font=FONT, right=False)
-    # rim fold inset (near-rim, bottom-right corner — clear of the sump)
-    draw_dim_v(ax, W + 120, py(0), py(0) - rim, f"{fmt_mm(rim)}", fs=6.0, font=FONT, right=True)
-    leader(ax, W - rim, py(rim), W - (W * 0.10), py(rim) + 160,
-           f"RIM FOLD LINE — up-bend {fmt_mm(rim)} (all 4 sides)", ha="left", fs=6.0, color=C_FRAME, font=FONT)
-
-    # ── center seam: lap note (into the upper-right interior) + bolt pitch (mid, right of seam) ──
-    leader(ax, cx, py(1500), cx + 560, py(1700),
-           f"CENTER SEAM — {fmt_mm(SEAM_LAP)} shingle LAP (uphill over\ndownhill), bolt row {fmt_mm(SEAM_BOLT_EDGE)} in from the over-panel\nedge; silicone-bedded + {SEAM_N_BOLTS}× M6×16 serrated\nflange nut (underside)",
-           ha="left", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG)
-    # pitch dim between two MIDDLE bolts (clear of the near-rim sump zone)
-    bx = cx + 170
-    ya, yb = SEAM_BOLT_MARGIN + 5 * SEAM_BOLT_PITCH, SEAM_BOLT_MARGIN + 6 * SEAM_BOLT_PITCH
-    ax.plot([cx, bx], [py(ya), py(ya)], **WIT); ax.plot([cx, bx], [py(yb), py(yb)], **WIT)
-    draw_dim_v(ax, bx, py(ya), py(yb), f"{fmt_mm(SEAM_BOLT_PITCH)} PITCH", fs=6.0, font=FONT, right=True)
-    # end margin dim at the FAR rim (empty top), last bolt → far rim
-    ylast = SEAM_BOLT_MARGIN + (SEAM_N_BOLTS - 1) * SEAM_BOLT_PITCH
-    ax.plot([cx, bx], [py(ylast), py(ylast)], **WIT); ax.plot([0, bx], [py(D), py(D)], **WIT)
-    draw_dim_v(ax, bx, py(ylast), py(D), "", fs=5.5, font=FONT, right=True)
-    ax.text(bx + 30, py(D) - 70, f"{fmt_mm(SEAM_BOLT_MARGIN)} END", ha="left", va="center", fontsize=5.5, color=C_DIM,
-            **FONT, zorder=15)
-
-    # ── sump: CL dim (high, clear of datum) + size dims + label into interior ──
-    ax.plot([sump_x, sump_x], [py(0), py(0) + 400], **WIT)
-    draw_dim_h(ax, 0, sump_x, py(0) + 350, f"SUMP CL  {fmt_mm(sump_x)} (from left edge)",
+    # ── dimensions: panels + blanks (top), seams + well (bottom), heights (sides) ──
+    yt = D + R
+    for x in (s1b, s2a):
+        ax.plot([x, x], [D, yt + 1.05 * ROW], **WIT)
+    for x in (s1a, s2b):
+        ax.plot([x, x], [yt, yt + 2.05 * ROW], **WIT)
+    for x in (-R, W + R):
+        ax.plot([x, x], [yt, yt + 3.05 * ROW], **WIT)
+    draw_dim_h(ax, 0, s1b, yt + ROW, f"END PANEL {fmt_mm(PW)}", fs=6.0, font=FONT, above=True)
+    draw_dim_h(ax, s2a, W, yt + ROW, f"END PANEL {fmt_mm(PW)}", fs=6.0, font=FONT, above=True)
+    draw_dim_h(ax, s1a, s2b, yt + 2 * ROW,
+               f"MIDDLE PANEL {fmt_mm(PW)} = BLANK {fmt_num(PW)} × {fmt_mm(PROC_TRAY_BLANK_D)}", fs=6.0, font=FONT,
+               above=True)
+    for a, b in ((-R, s1b), (s2a, W + R)):
+        draw_dim_h(ax, a, b, yt + 3 * ROW, f"END BLANK {fmt_num(PROC_TRAY_BLANK_W_END)} × {fmt_mm(PROC_TRAY_BLANK_D)}",
+                   fs=6.0, font=FONT, above=True)
+    draw_dim_h(ax, 0, W, yt + 4 * ROW,
+               f"{fmt_mm(W)} OVERALL (bend line to bend line) · {PROC_TRAY_PANEL_N} PANELS, "
+               f"{PROC_TRAY_PANEL_N - 1} BOLTED LAPS · each blank from one {stock} sheet",
+               fs=7.0, font=FONT, above=True)
+    draw_dim_v(ax, -R - 1.3 * ROW, 0, D, f"{fmt_mm(D)} (bend lines)", fs=6.5, font=FONT, right=False)
+    draw_dim_v(ax, -R - 2.6 * ROW, -R, D + R, f"{fmt_mm(PROC_TRAY_BLANK_D)} BLANK", fs=6.5, font=FONT, right=False)
+    xr_dim = W + R + 1.4 * ROW
+    ax.plot([W, xr_dim], [GW, GW], **WIT)
+    draw_dim_v(ax, xr_dim, 0, GW, f"{fmt_mm(GW)} GUTTER", fs=5.5, font=FONT, right=True)
+    draw_dim_v(ax, xr_dim, D, D + R, f"{fmt_mm(R)} RIM", fs=5.5, font=FONT, right=True)
+    yb = -R
+    ax.plot([s1a, s1a], [-R, yb - 1.05 * ROW], **WIT)
+    ax.plot([s2a, s2a], [0, yb - 2.05 * ROW], **WIT)
+    ax.plot([well_x, well_x], [0, yb - 3.05 * ROW], **WIT)
+    draw_dim_h(ax, 0, s1a, yb - ROW,
+               f"SEAM 1 LAP {fmt_mm(s1a)} (container X{fmt_num(s1a + XL)}–{fmt_num(s1b + XL)})",
                fs=6.0, font=FONT, above=False)
-    draw_dim_h(ax, sx0, sx1, py(sy1) - 60, f"{fmt_mm(PROC_TRAY_SUMP_W)}", fs=5.5, font=FONT, above=True, lbl_bg=True)
-    draw_dim_v(ax, sx0 - 70, py(0), py(PROC_TRAY_SUMP_D), "", fs=5.5, font=FONT, right=False)
-    ax.text(sx0 - 70, py(0) + 70, f"{fmt_mm(PROC_TRAY_SUMP_D)}", ha="center", va="top", fontsize=5.5, color=C_DIM,
-            **FONT, zorder=15)
-    leader(ax, sump_x, py(PROC_TRAY_SUMP_D), sump_x + 250, py(460),
-           f"PRESSED SUMP WELL {fmt_num(PROC_TRAY_SUMP_W)}×{fmt_mm(PROC_TRAY_SUMP_D)} × {fmt_mm(PROC_TRAY_SUMP_Z)} DEEP\n(stamped during forming — see SECTION)",
-           ha="left", fs=6.0, color=C_FRAME, font=FONT)
-    # gutter width — leader into interior
-    leader(ax, rim + 250, py(gy), 450, py(460),
-           f"NEAR-RIM GUTTER {fmt_mm(PROC_TRAY_GUTTER_W)} — falls 1:200 inward to the sump",
-           ha="left", fs=6.0, color=C_FRAME, font=FONT)
-    gut_dim_x = -rim - 70                      # gutter dim outside the pan's left edge
-    ax.plot([gut_dim_x - 30, rim * 3], [py(gy), py(gy)], **WIT)
-    draw_dim_v(ax, gut_dim_x, py(0), py(gy), f"{fmt_mm(PROC_TRAY_GUTTER_W)}", fs=5.5, font=FONT, right=False)
+    draw_dim_h(ax, 0, s2a, yb - 2 * ROW,
+               f"SEAM 2 LAP {fmt_mm(s2a)} (container X{fmt_num(s2a + XL)}–{fmt_num(s2b + XL)})",
+               fs=6.0, font=FONT, above=False)
+    draw_dim_h(ax, 0, well_x, yb - 3 * ROW, f"WELL CL {fmt_mm(well_x)} (container X{PROC_TRAY_DRAIN_X})",
+               fs=6.0, font=FONT, above=False)
+    draw_dim_h(ax, w0, w1, GW + 0.5 * ROW, fmt_mm(PROC_TRAY_SUMP_W), fs=5.5, font=FONT, above=True, lbl_bg=True)
+    for x in (w0, w1):
+        ax.plot([x, x], [PROC_TRAY_SUMP_D, GW + 0.55 * ROW], **WIT)
 
-    ax.text(W / 2, -M - 20, "PLAN — PAN (looking down · X across · Yd up · near rim at the bottom)",
+    # seam-bolt stations (on seam 2; seam 1 identical)
+    bx2 = bolt_x[1]
+    xd1, xd2 = bx2 + 1.3 * ROW, bx2 + 2.6 * ROW
+    for yd in (yds[0], yds[2], yds[-1]):
+        ax.plot([bx2, xd1], [yd, yd], **WIT)
+    ax.plot([bx2, xd2], [yds[1], yds[1]], **WIT)
+    ax.plot([s2a, xd2], [0, 0], **WIT)
+    ax.plot([s2a, xd1], [D, D], **WIT)
+    draw_dim_v(ax, xd1, 0, yds[0], fmt_mm(yds[0]), fs=5.5, font=FONT, right=True, perpendicular=True)
+    draw_dim_v(ax, xd2, 0, yds[1], fmt_mm(yds[1]), fs=5.5, font=FONT, right=True, perpendicular=True)
+    draw_dim_v(ax, xd1, yds[1], yds[2], f"{fmt_mm(yds[2] - yds[1])} PITCH (TYP ×{len(yds) - 2})", fs=5.5, font=FONT,
+               right=True, perpendicular=True)
+    draw_dim_v(ax, xd1, yds[-1], D, fmt_mm(D - yds[-1]), fs=5.5, font=FONT, right=True, perpendicular=True)
+
+    # ── callouts ──
+    leader(ax, (s1a + s1b) / 2, D * 0.62, s1a - 0.6 * ROW, D * 0.62,
+           f"SEAM 1 — {fmt_mm(LAP)} SHINGLE LAP: LEFT END panel\nOVER the middle · silicone bed + top bead\n"
+           f"{len(yds)}× M6×16 316 SS, head UP, serrated\nflange nut under — SHEET 8",
+           ha="right", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG)
+    leader(ax, (s2a + s2b) / 2, D * 0.62, s2b + 3.6 * ROW, D * 0.62,
+           f"SEAM 2 — {fmt_mm(LAP)} SHINGLE LAP: RIGHT END\npanel OVER the middle · same seal + bolts\n"
+           "(the middle panel goes down FIRST)",
+           ha="left", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG)
+    leader(ax, bx2, yds[-1], s2b + 3.6 * ROW, D - 1.3 * ROW,
+           f"Ø6.6 seam holes, {len(yds)} per seam ({PROC_TRAY_SEAM_BOLT_N} total), row\n"
+           f"{fmt_mm(PROC_TRAY_SEAM_BOLT_EDGE)} in from the over-panel's cut edge (both seams)",
+           ha="left", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG)
+    leader(ax, (s1a + s1b) / 2, D + R / 2, s1a - 0.6 * ROW, D - 1.9 * ROW,
+           f"RIM NOTCH {fmt_num(LAP)} × {fmt_mm(R)} at each seam end (×4): the end\npanel's rim stops at the lap, the "
+           "middle panel's\nrim runs through · silicone-filled",
+           ha="right", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG)
+    leader(ax, s1a - 0.5 * ROW, GW * 0.6, 2 * ROW, GW + 5.6 * ROW,
+           f"NEAR-RIM GUTTER {fmt_mm(GW)} — {fmt_mm(PROC_TRAY_GUTTER_OFFSET)} OFFSET\n(press brake, every panel) · "
+           f"falls 1:{round(1 / PROC_TRAY_GUTTER_SLOPE)}\nto the well on a tapered HDPE shim — SECTION C-C",
+           ha="left", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG, relpos=(0.85, 0))
+    leader(ax, w0 + 0.2 * PROC_TRAY_SUMP_W, PROC_TRAY_SUMP_D * 0.6, s1b + 0.7 * ROW, GW + 3.6 * ROW,
+           f"PRESSED PICKUP WELL {fmt_num(PROC_TRAY_SUMP_W)} × {fmt_mm(PROC_TRAY_SUMP_D)} — MIDDLE PANEL\n"
+           f"{fmt_mm(PROC_TRAY_WELL_DEPTH)} DEEP below the gutter floor, bottom on Z0\n"
+           f"CL {fmt_mm(well_x)} from the datum · Yd 0–{fmt_mm(PROC_TRAY_SUMP_D)} — SECTION A-A",
+           ha="left", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG, relpos=(0.1, 0))
+    leader(ax, br_l, GW * 0.6, 2 * ROW, GW + 2.6 * ROW,
+           f"GUTTER WHEEL BRIDGE ×2 (LOOSE)\n{fmt_num(PROC_TRAY_BRIDGE_W)} × {fmt_mm(PROC_TRAY_BRIDGE_L)} top, one per "
+           f"wheel track\nLEFT CL {fmt_mm(br_l)} from the datum\n(container X{fmt_num(SPRAY_WHEEL_X_L)}) — DETAIL B",
+           ha="left", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG)
+    leader(ax, br_r, GW * 0.6, W - 1.6 * ROW, GW + 3.2 * ROW,
+           f"RIGHT BRIDGE CL {fmt_mm(W - br_r)} in from the right\nbend line (container X{fmt_num(SPRAY_WHEEL_X_R)}) — DETAIL B",
+           ha="right", fs=6.0, color=C_FRAME, font=FONT, bbox=LBL_BG)
+    leader(ax, W + R / 2, -R / 2, s2b + 2.2 * ROW, yb - 1.4 * ROW,
+           "DOG-EAR (pinch) CORNER ×4 — the corner square\nfolds flat against the rim; no cut, no weld",
+           ha="left", fs=6.0, color=C_FRAME, font=FONT)
+    leader(ax, W * 0.72, 0, s2b + 2.2 * ROW, yb - 3 * ROW,
+           f"RIM BEND LINES (dash-dot) — {fmt_mm(R)} up-bend, all 4 sides;\nrims shown FOLDED FLAT · hidden "
+           "(dashed) = the middle panel's edges",
+           ha="left", fs=6.0, color=C_FRAME, font=FONT, relpos=(0.05, 1))
+
+    ax.text(W / 2, yt + 5.5 * ROW,
+            "PLAN — FLAT PATTERN, PANELS LAID UP (looking down · X across · Yd up · near rim at the bottom)",
             ha="center", va="top", fontsize=8.5, fontweight="bold", color=C_FRAME, **FONT)
 
-    # ══ SECTION (Yd × Z; vertical scale exaggerated) ══════════════════════════
-    axs = fig.add_axes([0.07, 0.12, 0.86, 0.22])
-    axs.set_facecolor(C_BG); axs.axis("off")
-    axs.set_xlim(-170, D + 420); axs.set_ylim(-18, 120)
-    shim_near, shim_far = 20, 30
-    def floor_top(yd): return shim_near + (shim_far - shim_near) * (yd / D)  # pan floor top (on shims)
-    # container floor
-    axs.plot([-120, D + 120], [0, 0], color=C_FRAME, lw=1.4, zorder=4)
-    axs.text(D + 130, 0, "CONTAINER FLOOR Z0", ha="left", va="center", fontsize=5.5, color=C_FRAME, **FONT)
-    # shim wedge (under pan)
-    axs.add_patch(plt.Polygon([(0, 0), (D, 0), (D, shim_far), (0, shim_near)],
-                              closed=True, fill=False, ec=C_FRAME, lw=0.8, ls=(0, (4, 2)), zorder=3))
-    # pan sheet profile: near rim up, sump drop near the near rim, slope to far rim up
-    t = 3.0   # drawn sheet thickness (exaggerated from 1.5)
-    znear, zfar = floor_top(0), floor_top(D)
-    sump_yd0, sump_yd1 = 0, PROC_TRAY_SUMP_D
-    prof = [
-        (0, znear + rim),                 # near rim top
-        (0, znear),                       # near rim base (inner)
-        (sump_yd0, znear),                # to sump near edge (at near rim)
-        (sump_yd0, 0), (sump_yd1, 0),     # sump floor on container floor (20 below pan floor)
-        (sump_yd1, floor_top(sump_yd1)),  # back up to pan floor
-        (D, zfar),                        # slope to far rim base
-        (D, zfar + rim),                  # far rim top
-    ]
-    xs = [p[0] for p in prof]; zs = [p[1] for p in prof]
-    axs.plot(xs, zs, color=C_FRAME, lw=1.6, zorder=6)
-    # section dims
-    draw_dim_v(axs, -90, znear, znear + rim, f"{fmt_mm(rim)}", fs=6.0, font=FONT, right=False)
-    draw_dim_v(axs, D + 150, zfar, zfar + rim, f"{fmt_mm(rim)} RIM", fs=6.0, font=FONT, right=True)
-    draw_dim_v(axs, sump_yd1 + 60, 0, floor_top(sump_yd1), f"{fmt_mm(PROC_TRAY_SUMP_Z)}", fs=5.5, font=FONT, right=True)
-    leader(axs, sump_yd1 / 2, 0, 160, -12, f"PRESSED SUMP — {fmt_mm(PROC_TRAY_SUMP_Z)} below pan floor, bottom on Z0",
-           ha="left", fs=5.5, color=C_FRAME, font=FONT)
-    leader(axs, D * 0.6, floor_top(D * 0.6), D * 0.6 + 60, floor_top(D * 0.6) + 40,
-           f"PAN SHEET 304 SS {fmt_mm(TRAY_FLOOR_Z)} (flat)", ha="left", fs=5.5, color=C_FRAME, font=FONT)
-    leader(axs, D * 0.35, shim_near + (shim_far - shim_near) * 0.35 - 1, D * 0.35, 44,
-           f"TAPERED HDPE SHIM STRIPS (×{PROC_TRAY_SHIM_N}) — set the 1:200 Yd fall (far→near)",
-           ha="left", fs=5.5, color=C_FRAME, font=FONT)
-    axs.text(D / 2, 112, "SECTION — Yd × Z  (VERTICAL SCALE EXAGGERATED — slope + thickness not to scale)",
+    # ══ SECTION A-A — Yd × Z at the pickup (Z exaggerated) ════════════════════════════════════════════════════════
+    ZA = 10                                   # vertical exaggeration
+    def za(z): return z * ZA
+    axa = fig.add_axes([0.04, 0.24, 0.58, 0.23])
+    axa.set_facecolor(C_BG); axa.axis("off"); axa.set_aspect("equal")
+    axa.set_xlim(-0.13 * D, 1.13 * D); axa.set_ylim(za(-15), za(102))
+    xa = well_x
+    rim_near = tray_rim_top_z(PROC_TRAY_DRAIN_X, YN)
+    far_floor = sz_(xa, D)
+    blend = [GW + 0.01] + list(np.linspace(GW, GW + PROC_TRAY_DIP_BLEND, 11)[1:]) + [D]
+    top = ([(0, rim_near), (0, T), (PROC_TRAY_SUMP_D, T)] + [(y, sz_(xa, y)) for y in blend]
+           + [(D, tray_rim_top_z(PROC_TRAY_DRAIN_X, PROC_TRAY_YD_FAR))])
+    axa.plot([-0.08 * D, 1.08 * D], [0, 0], color=C_FRAME, lw=1.4, zorder=4)
+    axa.text(1.085 * D, 0, "CONTAINER\nFLOOR Z0", ha="left", va="center", fontsize=5.5, color=C_FRAME, **FONT)
+    # slope shims under the floor; the gutter shim beyond the well (dashed)
+    axa.add_patch(Polygon([(GW, 0)] + [(y, za(sz_(xa, y) - T)) for y in blend] + [(D, 0)], closed=True,
+                          fc=C_SHIM, ec=C_OUT, lw=0.6, hatch="xxx", zorder=3))
+    g_beyond = gz(w1)
+    axa.add_patch(Rectangle((T, 0), GW - T, za(g_beyond - T), fill=False, ec=C_FRAME, lw=0.7, ls=(0, (3, 2)), zorder=3))
+    axa.plot([T, GW], [za(g_beyond), za(g_beyond)], color=C_FRAME, lw=0.9, ls=(0, (3, 2)), zorder=5)
+    # pan sheet (top surface + 1.5mm thickness)
+    band = [(y, za(z)) for y, z in top] + [(y, za(z - T)) for y, z in reversed(top)]
+    axa.add_patch(Polygon(band, closed=True, fc=C_SS, ec=C_FRAME, lw=1.0, zorder=6))
+    # dims
+    g_low, e_a = gz(xa), edge(xa)
+    axa.plot([-0.06 * D, PROC_TRAY_SUMP_D], [za(g_low), za(g_low)], **WIT)
+    axa.plot([-0.06 * D, 0], [za(T), za(T)], **WIT)
+    draw_dim_v(axa, -0.05 * D, za(T), za(g_low), f"{fmt_mm(PROC_TRAY_WELL_DEPTH)} WELL", fs=5.5, font=FONT, right=False,
+               perpendicular=True)
+    axa.plot([PROC_TRAY_SUMP_D, GW + 0.05 * D], [za(g_low), za(g_low)], **WIT)
+    draw_dim_v(axa, GW + 0.04 * D, za(g_low), za(e_a), f"{fmt_mm(e_a - g_low)} OFFSET", fs=5.5, font=FONT, right=True,
+               lbl_bg=True, perpendicular=True)
+    z_bl = sz_(xa, GW + PROC_TRAY_DIP_BLEND)
+    axa.plot([GW + PROC_TRAY_DIP_BLEND, GW + PROC_TRAY_DIP_BLEND], [za(z_bl), za(z_bl + 12)], **WIT)
+    draw_dim_h(axa, GW, GW + PROC_TRAY_DIP_BLEND, za(z_bl + 11), f"{fmt_mm(PROC_TRAY_DIP_BLEND)} BLEND", fs=5.5,
+               font=FONT, above=True)
+    draw_dim_v(axa, 1.04 * D, za(far_floor), za(far_floor + R), f"{fmt_mm(R)} RIM", fs=5.5, font=FONT, right=True)
+    # callouts
+    leader(axa, 0, za(rim_near), 0.05 * D, za(rim_near + 12),
+           f"NEAR RIM — top Z{fmt_num(rim_near)} ({fmt_mm(R)} above the floor line)", fs=5.5, color=C_FRAME, font=FONT)
+    leader(axa, PROC_TRAY_SUMP_D / 2, za(T), 0.02 * D, za(-9),
+           f"PRESSED WELL, bottom on Z0 · gutter floor Z{fmt_num(g_low)}\n(dashed = the gutter beyond the well)",
+           fs=5.5, color=C_FRAME, font=FONT)
+    leader(axa, GW + PROC_TRAY_DIP_BLEND * 0.4, za(sz_(xa, GW + PROC_TRAY_DIP_BLEND * 0.4)), 0.3 * D, za(44),
+           f"FLOOR EDGE dips with the gutter (Z{fmt_num(e_a)} here) and blends back to the 1:"
+           f"{round(1 / PROC_TRAY_SLOPE)} floor", fs=5.5, color=C_FRAME, font=FONT)
+    leader(axa, 0.9 * D, za(sz_(xa, 0.9 * D)), 0.36 * D, za(60),
+           f"PAN FLOOR — 1:{round(1 / PROC_TRAY_SLOPE)} Yd fall toward the near rim, level across X "
+           f"(Z{fmt_num(far_floor)} at the far rim)", fs=5.5, color=C_FRAME, font=FONT, relpos=(0.9, 0))
+    leader(axa, 0.75 * D, za(sz_(xa, 0.75 * D) - T) / 2, 0.6 * D, za(-9),
+           f"TAPERED HDPE SLOPE SHIMS (×{PROC_TRAY_SHIM_N}) — set the floor fall", fs=5.5, color=C_FRAME, font=FONT)
+    axa.text(D / 2, za(101), f"SECTION A-A — Yd × Z AT THE PICKUP (container X{PROC_TRAY_DRAIN_X}) · Yd true, Z ×{ZA}",
              ha="center", va="top", fontsize=7.5, fontweight="bold", color=C_FRAME, **FONT)
 
-    # ══ notes ═════════════════════════════════════════════════════════════════
-    axn = fig.add_axes([0.05, 0.065, 0.90, 0.05]); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
-    draw_notes(axn, [
-        "DATUMS & TOLERANCES:",
-        f"1. Datum: pan near-rim LEFT corner (container X{PROC_TRAY_X_L} / Yd{PROC_TRAY_YD_NEAR}).  Material: 304 SS {fmt_mm(TRAY_FLOOR_Z)} sheet.",
-        f"2. General linear ±1.0mm; seam-bolt + sump pattern ±0.5mm.  Forming: press-formed {fmt_mm(PROC_TRAY_RIM)} rim up-bend (all 4 sides) + pressed sump well.",
-        "3. 2 equal panels, field-bolted at the center shingle lap (uphill over downhill), silicone-bedded.  Pan is FLAT — the 1:200 fall is set by the tapered HDPE shims beneath.",
-    ], 2, 92, spacing=22, fs=6, font=FONT, width=64, pad_x=1.5)
+    # ══ DETAIL B — near rim at the right wheel track: gutter offset + wheel bridge (true scale) ═══════════════════
+    axb = fig.add_axes([0.64, 0.235, 0.34, 0.235])
+    axb.set_facecolor(C_BG); axb.axis("off"); axb.set_aspect("equal")
+    YB = 2.3 * GW                              # detail run in Yd
+    axb.set_xlim(-0.75 * GW, YB + 0.1 * GW); axb.set_ylim(-0.5 * GW, 1.4 * GW)
+    xb_ = br_r
+    g_b, e_b = gz(xb_), edge(xb_)
+    rim_b = tray_rim_top_z(SPRAY_WHEEL_X_R, YN)
+    fl = [GW] + list(np.linspace(GW, YB, 6)[1:])
+    axb.plot([-0.1 * GW, YB], [0, 0], color=C_FRAME, lw=1.4, zorder=4)
+    axb.add_patch(Rectangle((T, 0), GW - T, g_b - T, fc=C_SHIM, ec=C_OUT, lw=0.6, hatch="xxx", zorder=3))
+    axb.add_patch(Polygon([(GW, 0)] + [(y, sz_(xb_, y) - T) for y in fl] + [(YB, 0)], closed=True,
+                          fc=C_SHIM, ec=C_OUT, lw=0.6, hatch="xxx", zorder=3))
+    axb.add_patch(Rectangle((0, g_b - T), T, rim_b - g_b + T, fc=C_SS, ec=C_FRAME, lw=0.8, zorder=6))     # near rim
+    axb.add_patch(Rectangle((T, g_b - T), GW - T, T, fc=C_SS, ec=C_FRAME, lw=0.8, zorder=6))             # gutter floor
+    axb.add_patch(Rectangle((GW - T, g_b - T), T, e_b - g_b + T, fc=C_SS, ec=C_FRAME, lw=0.8, zorder=6))  # offset step
+    axb.add_patch(Polygon([(y, sz_(xb_, y)) for y in fl] + [(y, sz_(xb_, y) - T) for y in reversed(fl)], closed=True,
+                          fc=C_SS, ec=C_FRAME, lw=0.8, zorder=6))                                        # floor
+    axb.add_patch(Rectangle((2 * T, g_b), GW - 3 * T, PROC_TRAY_GUTTER_OFFSET * 0.45, fc=C_WATER, ec="none",
+                            alpha=0.6, zorder=5))                                                         # gutter water
+    # bridge: top lies on the floor past the offset, one leg down to the gutter floor against the rim
+    y_end = T + PROC_TRAY_BRIDGE_L
+    axb.add_patch(Polygon([(T, e_b), (y_end - 2 * T, e_b), (y_end, e_b), (y_end - 4 * T, e_b + T), (T, e_b + T)],
+                          closed=True, fc="#8890A0", ec=C_FRAME, lw=0.8, zorder=7))
+    axb.add_patch(Rectangle((T, g_b), T, e_b - g_b, fc="#8890A0", ec=C_FRAME, lw=0.8, zorder=7))
+    # wheel on the floor, about to climb onto the bridge
+    yw = y_end + 0.35 * GW
+    axb.add_patch(Circle((yw, sz_(xb_, yw) + WHEEL_DIA / 2), WHEEL_DIA / 2, fill=False, ec=C_FRAME, lw=0.8,
+                         ls=(0, (3, 2)), zorder=8))
+    # dims
+    axb.plot([-0.45 * GW, T], [g_b, g_b], **WIT); axb.plot([-0.45 * GW, GW], [e_b, e_b], **WIT)
+    draw_dim_v(axb, -0.4 * GW, g_b, e_b, f"{fmt_mm(e_b - g_b)} OFFSET", fs=5.2, font=FONT, right=False)
+    draw_dim_h(axb, 0, GW, -0.12 * GW, f"{fmt_mm(GW)} GUTTER", fs=5.2, font=FONT, above=False)
+    axb.plot([0, 0], [0, -0.14 * GW], **WIT); axb.plot([GW, GW], [0, -0.14 * GW], **WIT)
+    axb.plot([y_end, y_end], [-0.25 * GW, e_b + 0.17 * GW], **WIT); axb.plot([T, T], [-0.25 * GW, 0], **WIT)
+    draw_dim_h(axb, T, y_end, -0.23 * GW, f"{fmt_mm(PROC_TRAY_BRIDGE_L)} BRIDGE TOP", fs=5.2, font=FONT, above=False)
+    axb.plot([GW, GW], [e_b + T, e_b + 0.17 * GW], **WIT)
+    draw_dim_h(axb, GW, y_end, e_b + 0.15 * GW, f"{fmt_mm(PROC_TRAY_BRIDGE_LAP)} LAP", fs=5.2, font=FONT, above=True)
+    # callouts
+    leader(axb, T / 2, rim_b - 0.1 * GW, -0.7 * GW, rim_b + 0.15 * GW,
+           f"NEAR RIM, top Z{fmt_num(rim_b)}\n16 ga (0.060in) 304 SS, {fmt_mm(T)}", fs=5.2, color=C_FRAME, font=FONT)
+    leader(axb, 0.6 * GW, e_b + T, 0.1 * GW, e_b + 0.85 * GW,
+           f"WHEEL BRIDGE (loose, ×2) — 16 ga 304 formed, {fmt_mm(PROC_TRAY_BRIDGE_W)} wide (X) on the wheel track;\n"
+           f"ONE leg against the near rim: {fmt_mm(e_b - g_b)} clear under the top (= the offset), "
+           f"{fmt_mm(e_b - g_b + T)} overall;\nfeather the floor-side lead edge",
+           fs=5.2, color=C_FRAME, font=FONT, relpos=(0.3, 0))
+    leader(axb, GW * 0.5, g_b + PROC_TRAY_GUTTER_OFFSET * 0.2, 1.05 * GW, -0.1 * GW,
+           "gutter water flows UNDER the bridge (into the page → pickup)", fs=5.2, color=C_BLUE, font=FONT)
+    leader(axb, GW * 0.3, (g_b - T) / 2, -0.7 * GW, -0.42 * GW,
+           f"TAPERED HDPE GUTTER SHIM (1:{round(1 / PROC_TRAY_GUTTER_SLOPE)} in X)", ha="left", fs=5.2,
+           color=C_FRAME, font=FONT)
+    leader(axb, yw, sz_(xb_, yw) + WHEEL_DIA / 2, yw + 0.1 * GW, e_b + 0.5 * GW,
+           f"{fmt_dia(WHEEL_DIA)} WHEEL climbs\nonly the {fmt_mm(T)} sheet", fs=5.2, color=C_FRAME, font=FONT)
+    axb.text(YB / 2 - 0.3 * GW, 1.38 * GW,
+             f"DETAIL B — WHEEL BRIDGE at the right track (container X{fmt_num(SPRAY_WHEEL_X_R)})\n"
+             "Yd × Z, TRUE SCALE · left bridge identical",
+             ha="center", va="top", fontsize=7.0, fontweight="bold", color=C_FRAME, **FONT)
 
-    # ══ title block ═══════════════════════════════════════════════════════════
-    ax_tb = fig.add_axes([0.04, 0.005, 0.92, 0.06])
+    # ══ SECTION C-C — along the gutter (X × Z at the gutter-bolt line, Z exaggerated) ═════════════════════════════
+    ZC = 15
+    def zc(z): return z * ZC
+    axc = fig.add_axes([0.04, 0.14, 0.92, 0.09])
+    axc.set_facecolor(C_BG); axc.axis("off"); axc.set_aspect("equal")
+    axc.set_xlim(-0.05 * W, 1.08 * W); axc.set_ylim(zc(-7), zc(31))
+    ztop = edge(W) + PROC_TRAY_GUTTER_OFFSET / 2        # break height of the side rims on this view
+    gtop = [(0, gz(0)), (w0, gz(w0)), (w0, T), (w1, T), (w1, gz(w1)), (W, gz(W))]
+    axc.plot([-0.02 * W, 1.02 * W], [0, 0], color=C_FRAME, lw=1.4, zorder=4)
+    for pts in ([(0, 0), (w0 - T, 0), (w0 - T, zc(gz(w0 - T) - T)), (0, zc(gz(0) - T))],
+                [(w1 + T, 0), (W, 0), (W, zc(gz(W) - T)), (w1 + T, zc(gz(w1 + T) - T))]):
+        axc.add_patch(Polygon(pts, closed=True, fc=C_SHIM, ec=C_OUT, lw=0.6, hatch="xxx", zorder=3))
+    axc.add_patch(Polygon([(x, zc(z)) for x, z in gtop] + [(x, zc(z - T)) for x, z in reversed(gtop)], closed=True,
+                          fc=C_SS, ec=C_FRAME, lw=0.9, zorder=6))
+    for x in (0, W):                                                     # side rims (broken)
+        axc.plot([x, x], [zc(gz(x) - T), zc(ztop)], color=C_FRAME, lw=1.4, zorder=6)
+    for (a, b), bx in zip(((s1a, s1b), (s2a, s2b)), bolt_x):           # over-panel lap + gutter bolt
+        axc.add_patch(Rectangle((a, zc(gz(a))), b - a, zc(T), fc="#9098A8", ec=C_FRAME, lw=0.7, zorder=7))
+        axc.add_patch(Rectangle((bx - 0.25 * LAP, zc(gz(bx) + T)), 0.5 * LAP, zc(T * 1.5), fc=C_BOLT, ec=C_FRAME,
+                                lw=0.5, zorder=8))
+    for bc in (br_l, br_r):                                              # bridge tops (cut)
+        axc.add_patch(Rectangle((bc - PROC_TRAY_BRIDGE_W / 2, zc(edge(bc))), PROC_TRAY_BRIDGE_W, zc(T), fc="#8890A0",
+                                ec=C_FRAME, lw=0.7, zorder=7))
+    for xa_, xb_2 in ((0.08 * W, w0 - 0.04 * W), (0.92 * W, w1 + 0.04 * W)):
+        axc.annotate("", xy=(xb_2, zc(gz(xb_2) + 3)), xytext=(xa_, zc(gz(xa_) + 3)),
+                     arrowprops=dict(arrowstyle="-|>", color=C_BLUE, lw=1.1), zorder=9)
+    # dims
+    axc.plot([W, W + 0.03 * W], [zc(gz(W)), zc(gz(W))], **WIT)
+    draw_dim_v(axc, W + 0.025 * W, 0, zc(gz(W)), f"Z{fmt_num(PROC_TRAY_GUTTER_Z_END)}", fs=5.2, font=FONT, right=True)
+    axc.plot([-0.03 * W, 0], [zc(gz(0)), zc(gz(0))], **WIT)
+    draw_dim_v(axc, -0.025 * W, 0, zc(gz(0)), f"Z{fmt_num(gz(0))}", fs=5.2, font=FONT, right=False)
+    draw_dim_v(axc, well_x, zc(T), zc(PROC_TRAY_GUTTER_Z_CENTER), f"{fmt_mm(PROC_TRAY_WELL_DEPTH)} WELL", fs=5.2,
+               font=FONT, right=True, perpendicular=True, lbl_bg=True)
+    # callouts
+    leader(axc, 0.3 * W, zc(gz(0.3 * W) + 3), 0.1 * W, zc(25),
+           f"GUTTER FLOOR falls 1:{round(1 / PROC_TRAY_GUTTER_SLOPE)} from each end to the well "
+           f"(Z{fmt_num(PROC_TRAY_GUTTER_Z_CENTER)} at the pickup)", fs=5.2, color=C_BLUE, font=FONT)
+    leader(axc, (s1a + s1b) / 2, zc(gz(s1a) + T), s1a - 0.03 * W, zc(-5),
+           "SEAM 1 lap + gutter bolt — water steps DOWN off the end panel", ha="right", fs=5.2, color=C_FRAME, font=FONT)
+    leader(axc, (s2a + s2b) / 2, zc(gz(s2a) + T), s2b + 0.03 * W, zc(-5),
+           "SEAM 2 lap + gutter bolt", ha="left", fs=5.2, color=C_FRAME, font=FONT)
+    leader(axc, 0.75 * W, zc(gz(0.75 * W) - T) / 2, 0.62 * W, zc(25),
+           "TAPERED HDPE GUTTER SHIM (each side of the well)", fs=5.2, color=C_FRAME, font=FONT)
+    leader(axc, br_l, zc(edge(br_l) + T), -0.04 * W, zc(25), "BRIDGE (top, cut)", fs=5.2, color=C_FRAME, font=FONT)
+    axc.text(W / 2, zc(31), f"SECTION C-C — ALONG THE GUTTER (X × Z at Yd {fmt_mm(yds[0])}) · X true, Z ×{ZC} · "
+             "side rims broken",
+             ha="center", va="top", fontsize=7.5, fontweight="bold", color=C_FRAME, **FONT)
+
+    # ══ notes ═════════════════════════════════════════════════════════════════════════════════════════════════════
+    axn = fig.add_axes([0.04, 0.045, 0.92, 0.085]); axn.set_xlim(0, 100); axn.set_ylim(0, 100); axn.axis("off")
+    draw_notes(axn, [
+        "DATUMS, TOLERANCES & FABRICATION:",
+        f"1. Datum: near-rim LEFT corner = the near + left rim bend lines (container X{XL} / Yd{YN}); X along the near "
+        "rim, Yd toward the far rim.",
+        f"2. Material: 16 ga (0.060in) 304 SS 2B, {fmt_mm(T)} — 3 blanks, each from one {stock} sheet (the 120in in Yd): "
+        f"2 END {fmt_num(PROC_TRAY_BLANK_W_END)} × {fmt_mm(PROC_TRAY_BLANK_D)}, 1 MIDDLE {fmt_num(PW)} × "
+        f"{fmt_mm(PROC_TRAY_BLANK_D)}.",
+        "3. General linear ±1.0mm; bend lines, seam holes and well location ±0.5mm.",
+        f"4. Forming, each panel, in this order: press the well in the MIDDLE panel while the blank is flat; punch the "
+        f"seam holes; notch the END panels' rims {fmt_num(LAP)} × {fmt_mm(R)} at the seam ends; brake the "
+        f"{fmt_mm(PROC_TRAY_GUTTER_OFFSET)} gutter offset {fmt_mm(GW)} in from the near edge; then the {fmt_mm(R)} rims "
+        f"with dog-ear (pinch) corners — no cut, no weld.",
+        f"5. Lay-up: MIDDLE panel first, both END panels lap {fmt_mm(LAP)} OVER it; silicone bed + top bead, "
+        f"{PROC_TRAY_SEAM_BOLT_N}× M6×16 316 SS head UP + serrated flange nut under — SHEET 8.",
+        f"6. Set on tapered HDPE shims: slope shims give the 1:{round(1 / PROC_TRAY_SLOPE)} Yd floor fall; the gutter "
+        f"shim gives the 1:{round(1 / PROC_TRAY_GUTTER_SLOPE)} gutter fall (Z{fmt_num(PROC_TRAY_GUTTER_Z_END)} → "
+        f"Z{fmt_num(PROC_TRAY_GUTTER_Z_CENTER)}); the sheet flexes to follow; the well bottom rests on Z0.",
+        f"7. Gutter wheel bridges ×2, LOOSE — one per wheel track (container X{fmt_num(SPRAY_WHEEL_X_L)} / "
+        f"X{fmt_num(SPRAY_WHEEL_X_R)}), DETAIL B.",
+    ], 1, 98, spacing=12, fs=6, font=FONT, width=98, pad_x=1.0)
+
+    # ══ title block ═══════════════════════════════════════════════════════════════════════════════════════════════
+    ax_tb = fig.add_axes([0.04, 0.003, 0.92, 0.04])
     ax_tb.set_xlim(0, 1); ax_tb.set_ylim(0, 1); ax_tb.axis("off")
     title_block(ax_tb, f"SHEET 11 OF {TOTAL_SHEETS}",
                 drawing_title="PROCESSING-TRAY PAN",
-                subtitle=f"FABRICATION — 304 SS {fmt_mm(TRAY_FLOOR_Z)}, 2-PANEL",
-                scale_note="PLAN 1:25 · SECTION Yd×Z EXAGGERATED — ALL DIMS IN mm",
+                subtitle=f"FABRICATION — 16 ga 304 SS, {PROC_TRAY_PANEL_N}-PANEL ({PROC_TRAY_PANEL_N - 1} BOLTED LAPS)",
+                scale_note="PLAN = FLAT PATTERN · SECTIONS Z EXAGGERATED · DETAIL B TRUE SCALE — ALL DIMS IN mm",
                 height=0.7)
     _save(fig, "spray-bar-sheet11")
 

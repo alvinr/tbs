@@ -1788,7 +1788,7 @@ PROC_TRAY_D    = 2200            # depth in Y direction (mm)
 PROC_TRAY_YD_NEAR = 80           # tray near edge Yd (mm) — clearance from pinhole wall
 PROC_TRAY_YD_FAR  = PROC_TRAY_YD_NEAR + PROC_TRAY_D  # = 2280mm
 PROC_TRAY_RIM  = 50              # rim height (mm)
-PROC_TRAY_PITCH = 10             # fall over tray depth for drainage (mm), 1:200
+PROC_TRAY_PITCH = round(PROC_TRAY_D / 200)   # = 11mm — floor fall over the tray depth at 1:200 (= PROC_TRAY_FLOOR_Z_HIGH − LOW)
 # The two FRONT corridor floor feet (under the film-plane-side uprights, FRONT_X) sit at the tray's
 # right edge; the standard 150×150 plate + inboard anchors reach UNDER the basin (X4604) and foul it.
 # Shift ONLY the front feet OUTBOARD so the plate + anchors clear the tray rim by IBC_FOOT_TRAY_GAP —
@@ -1801,11 +1801,11 @@ IBC_FRONT_FOOT_DX    = math.ceil(max(0.0, (PROC_TRAY_X_R + IBC_FOOT_TRAY_GAP) - 
 # rim) and is LEVEL across X.  Level-across-X keeps the full-width spray beam (which rides the
 # floor) level so it clears the level walkway support arms — a dual-axis (to-a-corner) fall tilted
 # the beam's left end ~24mm into them.  Lateral drainage is not lost: a near-rim GUTTER collects the
-# Yd fall and falls 1:200 INWARD to a single center pickup (self-draining, gravity toward the
+# Yd fall and falls INWARD (PROC_TRAY_GUTTER_FALL) to a single center pickup (self-draining, gravity toward the
 # operator on the sweep — see the gutter block by PROC_TRAY_GUTTER_*).  The pan sits on tapered HDPE
-# shim strips; the near rim is RAISED to Z=PROC_TRAY_SUMP_Z so the pickup well bottom rests on the
-# container floor (Z0).  See PROC_TRAY_FLOOR_Z_LOW / tray_floor_z() below (single source).
-PROC_TRAY_SHIM_H   = 10         # shim strip max height at far rim (mm) = PITCH
+# shim strips; the floor's near edge is RAISED to Z=PROC_TRAY_SUMP_Z so the gutter and its pressed well fit below it,
+# the well bottom on the container floor (Z0).  See PROC_TRAY_FLOOR_Z_LOW / tray_floor_z() below (single source).
+PROC_TRAY_SHIM_H   = PROC_TRAY_PITCH   # shim strip rise near → far rim (mm)
 PROC_TRAY_SHIM_W   = 50         # shim strip width (mm) — HDPE flat bar
 PROC_TRAY_SHIM_N   = 5          # number of shim strips across tray depth
 # Low LINE: the near-rim gutter (full width) collects the Yd-only fall and drains inward to a
@@ -1833,8 +1833,8 @@ BV05_Z             = 700         # BV-05 spray selector (Blue/Brown) height on t
 BV06_Z             = 900         # BV-06 spray on/off height (mm AFF), directly above BV-05 on the same riser — waist height from the walkway deck
 PROC_TRAY_SUMP_W   = 180        # center pickup well width in X (mm) — a local well at the gutter low point
 #   (X=PROC_TRAY_DRAIN_X); hosts the brown P-04 suction strainer, well bottom on the container floor (Z0).
-PROC_TRAY_SUMP_D   = 100        # sump well depth in Yd (mm)
-PROC_TRAY_SUMP_Z   = 20         # sump well depth below tray floor (mm)
+PROC_TRAY_SUMP_D   = 100        # pickup well extent in Yd (mm)
+PROC_TRAY_SUMP_Z   = 20         # floor height above the container floor at the near rim (mm) — the gutter + pressed well fit below it
 SUMP_SUCTION_WALL_RUN_Z = 230   # P-04 suction along-wall horizontal height (mm) — ABOVE the near-walkway
                                 # cantilever wall-plates (top Z200); the suction rises to this up the wall
                                 # before running +X to P-04. SHARED by the 3D routing + the pinhole-wall
@@ -1868,11 +1868,11 @@ MAG_N_SHORT  = MUSLIN_CUT_H // MAG_SPACING + 1 - 2   # per side, corners counted
 MAG_N_TOTAL  = 2 * MAG_N_LONG + 2 * MAG_N_SHORT
 MAG_TAPE_LEN = 2 * (MUSLIN_CUT_W + MUSLIN_CUT_H)     # the four edges
 
-# ── Tray floor surface — SINGLE SOURCE for the raised, dual-axis-sloped basin ────────
-# The basin floor is NOT flat at Z0.  Its low corner is RAISED to Z=PROC_TRAY_SUMP_Z so the
-# sump well bottom rests on the container floor, and from there it rises 1:200 in BOTH X and
-# Yd toward the far-left corner.  Every clearance (walkway deck, spray-bar carriage, corridor
-# frame foot, hinged panel) must be measured against tray_floor_z(x, yd) — NOT a flat Z0.
+# ── Tray floor surface — SINGLE SOURCE for the raised, Yd-sloped basin ────────
+# The basin floor is NOT flat at Z0.  Its near edge is RAISED to Z=PROC_TRAY_SUMP_Z (the gutter and its
+# pressed well fit below it), and from there it rises 1:200 in Yd only toward the far rim.  Every clearance
+# (walkway deck, spray-bar carriage, corridor frame foot, hinged panel) is measured against tray_floor_z(x, yd)
+# — the wheel track — or tray_sheet_z(x, yd) for the actual sheet near the gutter, NOT a flat Z0.
 PROC_TRAY_FLOOR_Z_LOW = PROC_TRAY_SUMP_Z          # = 20mm — floor top at the low (sump) corner
 PROC_TRAY_SLOPE       = 1.0 / 200                  # fall per mm of plan run, EACH axis (1:200)
 
@@ -1881,7 +1881,7 @@ def tray_floor_z(x, yd):
     The surface is LEVEL across X and falls from the far rim (high) to the NEAR rim (low,
     Z=PROC_TRAY_FLOOR_Z_LOW).  Level-across-X keeps the rigid spray beam (which rides the
     floor) level so it clears the level walkway arms.  Lateral drainage is handled OFF the
-    surface by the near-rim gutter, which falls 1:200 inward to a single center pickup — see
+    surface by the near-rim gutter, which falls inward to a single center pickup — see
     the gutter block below and tray_gutter_floor_z().  The pan is rigid, so the rim top tilts
     with it: use tray_rim_top_z(x, yd)."""
     dyd = yd - PROC_TRAY_YD_NEAR          # 0 at the near/low rim, +D toward the far rim
@@ -1895,20 +1895,70 @@ def tray_rim_top_z(x, yd):
 PROC_TRAY_FLOOR_Z_HIGH = PROC_TRAY_FLOOR_Z_LOW + PROC_TRAY_D * PROC_TRAY_SLOPE  # far rim ≈ 31mm (Yd-only fall)
 
 # ── Near-rim collection gutter — self-draining to a SINGLE center pickup ──────────
-# The Yd-only surface sheets to the near rim; a gutter recessed into the near rim collects it
-# and falls 1:200 INWARD (from both ends) to one center pickup at X=PROC_TRAY_DRAIN_X.  Fits the
-# same 20mm sump budget (floor Z=PROC_TRAY_FLOOR_Z_LOW → container floor Z0).  Gravity runs
-# toward the operator on the spray sweep.  See generate_tray_slope_diagram.py.
-PROC_TRAY_GUTTER_W        = 100     # gutter width in Yd (mm) — recessed band along the near rim
-PROC_TRAY_GUTTER_SLOPE    = 1.0 / 200                                       # inward fall (each side → center)
-PROC_TRAY_GUTTER_Z_CENTER = 2       # gutter floor Z at the center pickup (mm) — well drops to Z0 below
-_GUTTER_HALF_W            = (PROC_TRAY_X_R - PROC_TRAY_X_L) / 2             # 2174.5mm end→center run (slope arithmetic; drawn as REF)
-PROC_TRAY_GUTTER_Z_END    = PROC_TRAY_GUTTER_Z_CENTER + _GUTTER_HALF_W * PROC_TRAY_GUTTER_SLOPE  # ≈ 12.9mm
+# The Yd-only surface sheets to the near rim; a gutter along the near rim collects it and falls
+# INWARD (from both ends) to one center pickup at X=PROC_TRAY_DRAIN_X.  The gutter is a press-brake
+# OFFSET (joggle) of constant depth PROC_TRAY_GUTTER_OFFSET in each pan panel; its fall comes from a
+# tapered HDPE gutter shim beneath it, and the 16 ga sheet flexes to follow, so the floor edge beside
+# the gutter dips with it toward the center and blends back to the Yd slope over PROC_TRAY_DIP_BLEND
+# (tray_sheet_z).  At the tray ends the floor edge is the level Yd slope (where the carriage wheels run,
+# on the gutter bridges).  A shallow well is PRESSED below the gutter low point, its bottom on the
+# container floor (Z0).  See generate_tray_slope_diagram.py.
+PROC_TRAY_GUTTER_W        = 100     # gutter width in Yd (mm) — the offset band along the near rim
+PROC_TRAY_GUTTER_OFFSET   = 7       # brake offset depth (mm), constant along each panel — gutter floor below the floor edge
+PROC_TRAY_GUTTER_FALL     = 400     # the gutter falls 1:PROC_TRAY_GUTTER_FALL inward (each side → center); 1:400 leaves depth for the pressed well
+PROC_TRAY_GUTTER_SLOPE    = 1.0 / PROC_TRAY_GUTTER_FALL
+_GUTTER_RUN_MAX           = max(PROC_TRAY_DRAIN_X - PROC_TRAY_X_L, PROC_TRAY_X_R - PROC_TRAY_DRAIN_X)   # 2243mm — the longer end→pickup run
+PROC_TRAY_GUTTER_Z_END    = round(tray_floor_z(PROC_TRAY_X_R, PROC_TRAY_YD_NEAR + PROC_TRAY_GUTTER_W) - PROC_TRAY_GUTTER_OFFSET, 2)   # 13.5 — gutter floor at the (right) tray end
+PROC_TRAY_GUTTER_Z_CENTER = round(PROC_TRAY_GUTTER_Z_END - _GUTTER_RUN_MAX * PROC_TRAY_GUTTER_SLOPE, 2)                               # ≈ 7.9 — at the pickup
+PROC_TRAY_SHEET_T         = 1.5     # pan sheet: 16 ga (0.0598in) 304 SS (parts tray-ss-sheet)
+PROC_TRAY_WELL_DEPTH      = round(PROC_TRAY_GUTTER_Z_CENTER - PROC_TRAY_SHEET_T, 1)   # ≈ 6.4 — pressed well below the gutter low point, bottom on Z0
+PROC_TRAY_DIP_BLEND       = 500     # Yd run (mm) over which the floor edge's dip beside the gutter blends back to the level Yd slope
 
 def tray_gutter_floor_z(x):
-    """Gutter floor Z (mm) along the near rim — falls 1:200 inward from each end to the center pickup."""
+    """Gutter floor Z (mm) along the near rim — falls inward (PROC_TRAY_GUTTER_SLOPE) from each end to the center pickup."""
     cx = PROC_TRAY_DRAIN_X
     return PROC_TRAY_GUTTER_Z_CENTER + abs(x - cx) * PROC_TRAY_GUTTER_SLOPE
+
+
+def tray_sheet_z(x, yd):
+    """Top of the pan SHEET (mm) at (x, yd): the gutter (+ pressed well) along the near rim, and the floor whose
+    edge follows the gutter offset down toward the pickup, blending back to tray_floor_z over PROC_TRAY_DIP_BLEND.
+    tray_floor_z stays the level-across-X wheel track (the rigid spray beam rides it at the tray ends)."""
+    yg = PROC_TRAY_YD_NEAR + PROC_TRAY_GUTTER_W
+    if yd <= yg:
+        if abs(x - PROC_TRAY_DRAIN_X) <= PROC_TRAY_SUMP_W / 2 and yd <= PROC_TRAY_YD_NEAR + PROC_TRAY_SUMP_D:
+            return PROC_TRAY_SHEET_T
+        return tray_gutter_floor_z(x)
+    dip = tray_floor_z(x, yg) - (tray_gutter_floor_z(x) + PROC_TRAY_GUTTER_OFFSET)
+    return tray_floor_z(x, yd) - max(0.0, dip) * max(0.0, 1 - (yd - yg) / PROC_TRAY_DIP_BLEND)
+
+# ── Pan panels — 3 sheets, field-bolted at 2 shingle laps (2026-12-20) ──────────
+# Each panel is one 72 × 120in 304 sheet blank (the 120in length runs in Yd across the near/far rims); 2 laps keep
+# both seams clear of the pickup well. In the gutter the water runs toward the well, so each END panel laps OVER the
+# middle one (the middle panel goes down first). On the floor the fall runs ALONG the seams, so the lap edge is no dam.
+PROC_TRAY_PANEL_N       = 3
+PROC_TRAY_SEAM_LAP_MIN  = 40
+PROC_TRAY_PANEL_W       = math.ceil((PROC_TRAY_W + (PROC_TRAY_PANEL_N - 1) * PROC_TRAY_SEAM_LAP_MIN) / PROC_TRAY_PANEL_N)   # 1477
+PROC_TRAY_SEAM_LAP      = (PROC_TRAY_PANEL_N * PROC_TRAY_PANEL_W - PROC_TRAY_W) / (PROC_TRAY_PANEL_N - 1)                # 41
+PROC_TRAY_SEAMS_X       = tuple((PROC_TRAY_X_L + k * (PROC_TRAY_PANEL_W - PROC_TRAY_SEAM_LAP),
+                                 PROC_TRAY_X_L + k * (PROC_TRAY_PANEL_W - PROC_TRAY_SEAM_LAP) + PROC_TRAY_SEAM_LAP)
+                                for k in range(1, PROC_TRAY_PANEL_N))     # each lap's X extent (container X)
+PROC_TRAY_SHEET_STOCK   = (72 * 25.4, 120 * 25.4)   # 304 sheet as purchased, W × L (mm)
+PROC_TRAY_BLANK_D       = PROC_TRAY_D + 2 * PROC_TRAY_RIM   # 2300 — flat blank in Yd (near + far rims folded up)
+PROC_TRAY_BLANK_W_END   = PROC_TRAY_PANEL_W + PROC_TRAY_RIM # 1527 — an end panel also folds its side rim
+assert PROC_TRAY_BLANK_W_END <= PROC_TRAY_SHEET_STOCK[0] and PROC_TRAY_BLANK_D <= PROC_TRAY_SHEET_STOCK[1]
+assert all(b < PROC_TRAY_DRAIN_X - PROC_TRAY_SUMP_W / 2 or a > PROC_TRAY_DRAIN_X + PROC_TRAY_SUMP_W / 2 for a, b in PROC_TRAY_SEAMS_X), "a seam lap runs through the pickup well"
+# Seam bolts (M6×16 316, head up, serrated flange nut under): one in the gutter floor, the rest in a row from clear of the
+# gutter offset to the far rim. Yd measured from the near rim.
+PROC_TRAY_SEAM_BOLT_GUTTER = PROC_TRAY_GUTTER_W // 2   # 50 — the gutter bolt (clamps the gutter lap where the water runs)
+PROC_TRAY_SEAM_BOLT_Y0     = 140                       # first floor bolt, clear of the offset bend
+PROC_TRAY_SEAM_BOLT_Y1     = PROC_TRAY_D - 110         # 2090 — last, 110 off the far rim
+PROC_TRAY_SEAM_BOLT_N_FLOOR = 11
+PROC_TRAY_SEAM_BOLT_YDS = (PROC_TRAY_SEAM_BOLT_GUTTER,) + tuple(
+    PROC_TRAY_SEAM_BOLT_Y0 + i * (PROC_TRAY_SEAM_BOLT_Y1 - PROC_TRAY_SEAM_BOLT_Y0) / (PROC_TRAY_SEAM_BOLT_N_FLOOR - 1)
+    for i in range(PROC_TRAY_SEAM_BOLT_N_FLOOR))       # 12 per seam: 50, 140, 335 … 2090 (195 pitch)
+PROC_TRAY_SEAM_BOLT_N   = len(PROC_TRAY_SEAM_BOLT_YDS) * (PROC_TRAY_PANEL_N - 1)   # 24
+PROC_TRAY_SEAM_BOLT_EDGE = 20                          # bolt row in from the over-panel's cut edge
 
 # ── Water throughput — prints per resupply (COMPUTED, never transcribed) ──────
 # "~15 prints per resupply" (and the ~30 gal/print, ~114 L/print figures derived from it)
@@ -2639,13 +2689,30 @@ SPRAY_BAR_POLY_OD    = 23.9        # 3/4" LDPE irrigation poly pipe OD (mm) — 
 SPRAY_BAR_POLY_ID    = 20.8        # poly pipe ID (mm) — DripDepot 3552, 0.820in
 SPRAY_BAR_POLY_WALL  = round((SPRAY_BAR_POLY_OD - SPRAY_BAR_POLY_ID) / 2, 2)   # = 1.55mm — the wall the jet barbs grip
 SPRAY_BAR_POLY_BORE_MM2 = round(math.pi / 4 * SPRAY_BAR_POLY_ID ** 2, 1)    # = 339.8mm² — manifold bore area (flow)
-SPRAY_BEAM_CAMBER     = 12         # beam pre-camber UP at mid-span (mm): cancels the ~11mm wet sag (processing-tray §3.7)
-SPRAY_BEAM_CAMBER_TOL = 2          # ± on the mid-span rise (mm)
+# Beam self-weight sag, δ = 5wL⁴/384EI over the station span (processing-tray §3.7). w from the sections: 304 tube
+# (7,930 kg/m³), LDPE manifold (920 kg/m³), and the water in its bore — spread over the full span (conservative).
+SPRAY_BEAM_E   = 193000                                                        # 304 SS (MPa)
+SPRAY_BEAM_I   = round((SPRAY_BAR_BEAM_W ** 4 - (SPRAY_BAR_BEAM_W - 2 * SPRAY_BAR_BEAM_T) ** 4) / 12)   # ≈ 51,250 mm⁴
+_BEAM_A        = SPRAY_BAR_BEAM_W ** 2 - (SPRAY_BAR_BEAM_W - 2 * SPRAY_BAR_BEAM_T) ** 2
+_POLY_A        = math.pi / 4 * (SPRAY_BAR_POLY_OD ** 2 - SPRAY_BAR_POLY_ID ** 2)
+SPRAY_BEAM_W_BEAM = round(_BEAM_A * 7.93e-6 * 9.81 * 1000, 2)                       # N/m (≡ N/mm × 1000)
+SPRAY_BEAM_W_DRY  = round(SPRAY_BEAM_W_BEAM + _POLY_A * 0.92e-6 * 9.81 * 1000, 2)    # beam + manifold
+SPRAY_BEAM_W_WET  = round(SPRAY_BEAM_W_DRY + SPRAY_BAR_POLY_BORE_MM2 * 1.0e-6 * 9.81 * 1000, 2)
+def _sag(w): return 5 * (w / 1000) * SPRAY_BEAM_SPAN ** 4 / (384 * SPRAY_BEAM_E * SPRAY_BEAM_I)
+SPRAY_BEAM_SAG_BEAM = round(_sag(SPRAY_BEAM_W_BEAM), 1)
+SPRAY_BEAM_SAG_DRY  = round(_sag(SPRAY_BEAM_W_DRY), 1)
+SPRAY_BEAM_SAG_WET  = round(_sag(SPRAY_BEAM_W_WET), 1)
+# Pre-camber: cold-set so the beam runs flat when full. It is specified by BENCH measurement — the beam resting on its two
+# carriage stations, dry, manifold fitted, rise at mid-span to a string line: what is left of the set after the dry sag.
+# Wet, the manifold water takes it to flat. Empty, the beam parks at the near (pinhole) end, the lowest floor.
+SPRAY_BEAM_CAMBER       = round(SPRAY_BEAM_SAG_WET)                            # stress-free set at mid-span (mm)
+SPRAY_BEAM_BENCH_RISE   = round(SPRAY_BEAM_SAG_WET - SPRAY_BEAM_SAG_DRY, 1)    # the bench target (mm)
+SPRAY_BEAM_CAMBER_TOL   = 1                                                    # ± on the bench rise (mm)
 SPRAY_BAR_WHEEL_DIA  = 32          # acetal wheel diameter (mm) — shrunk from 50 for grate clearance on the raised tray
 SPRAY_BAR_WHEEL_W    = 20          # wheel width (mm)
 SPRAY_BAR_WHEELS_PER_SIDE = 2      # wheels per carriage (spaced in Yd direction) — reserved (spec; 2D/3D draw wheels via WHEEL_SP)
 SPRAY_BAR_WHEEL_SP   = 200         # wheel center-to-center spacing in Yd (mm)
-SPRAY_BAR_TRAY_FLOOR = 1.5         # tray sheet metal thickness (mm) — 16-ga (0.0598in ≈ 1.5mm) 304 SS pan, per parts tray-ss-sheet
+SPRAY_BAR_TRAY_FLOOR = PROC_TRAY_SHEET_T   # tray sheet thickness (mm) — alias of the pan sheet
 # Carriage vertical stack is now FLOOR-RELATIVE: the wheels ride the LOCAL (sloped) floor,
 # so absolute Z = tray_floor_z(x, yd) + rise.  Use spray_beam_bot_z / spray_beam_top_z.
 SPRAY_BAR_AXLE_RISE    = SPRAY_BAR_WHEEL_DIA // 2                        # = 16mm — axle CL above the local floor
@@ -2727,6 +2794,14 @@ assert SPRAY_CHEEK_BOLT_RISE + SPRAY_CHEEK_HOLE_D / 2 < SPRAY_CHEEK_TOP - SPRAY_
 assert SPRAY_BAR_BEAM_BOT_RISE < SPRAY_CHEEK_Z0, "the cheek's vertical leg must sit on the beam face"
 # Carriage geometry (Sheets 2, 5, 6, 10; generate_spraybar_model._carriage). X from the beam end, Yd from the beam CL.
 SPRAY_CARRIAGE_X_C        = round(SPRAY_CARRIAGE_X0 + SPRAY_CARRIAGE_FOOT_W / 2, 3)   # = 14.25mm — the one X station: wheel + axle CL (the wing's centerline)
+# Gutter wheel BRIDGES (2026-12-20): the carriage wheels run along X stations at the tray ends, over the gutter's 7mm
+# offset. A loose 16 ga 304 bridge at each end carries both wheels of its carriage across: its top laps onto the floor
+# past the offset, its one leg stands in the gutter against the near rim, and the gutter water runs under it.
+SPRAY_WHEEL_X_L = SPRAY_BEAM_X_L + SPRAY_CARRIAGE_X_C          # 324.25 — left wheel track CL
+SPRAY_WHEEL_X_R = SPRAY_BEAM_X_R - SPRAY_CARRIAGE_X_C          # 4583.75 — right wheel track CL
+PROC_TRAY_BRIDGE_W   = 60                                       # X (the 20mm wheel ± 20)
+PROC_TRAY_BRIDGE_LAP = 25                                       # top laps onto the floor past the offset (Yd)
+PROC_TRAY_BRIDGE_L   = PROC_TRAY_GUTTER_W - PROC_TRAY_SHEET_T + PROC_TRAY_BRIDGE_LAP   # 123.5 — top length in Yd (near rim inside face → past the offset)
 SPRAY_CARRIAGE_SLOT_CLR   = 2                                        # wheel → slot edge, all round
 SPRAY_CARRIAGE_SLOT_W     = SPRAY_BAR_WHEEL_W + 2 * SPRAY_CARRIAGE_SLOT_CLR     # = 24mm (X)
 SPRAY_CARRIAGE_SLOT_L     = SPRAY_BAR_WHEEL_DIA + 2 * SPRAY_CARRIAGE_SLOT_CLR   # = 36mm (Yd)

@@ -360,15 +360,19 @@ plates.*
 | Tray near edge Yd | <!-- BEGIN cdm:PROC_TRAY_YD_NEAR -->80<!-- END cdm:PROC_TRAY_YD_NEAR -->mm | `PROC_TRAY_YD_NEAR` |
 | Tray far edge Yd | <!-- BEGIN cdm:PROC_TRAY_YD_FAR -->2,280<!-- END cdm:PROC_TRAY_YD_FAR -->mm | `PROC_TRAY_YD_FAR` |
 | Rim height | <!-- BEGIN cdm:PROC_TRAY_RIM -->50<!-- END cdm:PROC_TRAY_RIM -->mm | `PROC_TRAY_RIM` |
-| Dual-axis pitch | 1:200 (<!-- BEGIN cdm:PROC_TRAY_PITCH -->10<!-- END cdm:PROC_TRAY_PITCH -->mm fall) | `PROC_TRAY_PITCH` |
+| Floor fall (Yd only) | 1:200 (<!-- BEGIN cdm:PROC_TRAY_PITCH -->11<!-- END cdm:PROC_TRAY_PITCH -->mm fall) | `PROC_TRAY_PITCH` |
 | Sump X | <!-- BEGIN cdm:PROC_TRAY_DRAIN_X -->2,386<!-- END cdm:PROC_TRAY_DRAIN_X -->mm | `PROC_TRAY_DRAIN_X` |
 | Sump Yd | <!-- BEGIN cdm:PROC_TRAY_DRAIN_YD -->80<!-- END cdm:PROC_TRAY_DRAIN_YD -->mm | `PROC_TRAY_DRAIN_YD` |
-| Sump dimensions | 150 x 100 x 20mm | `PROC_TRAY_SUMP_W/D/Z` |
+| Pickup well (X × Yd) | <!-- BEGIN cdm:PROC_TRAY_SUMP_W -->180<!-- END cdm:PROC_TRAY_SUMP_W --> × <!-- BEGIN cdm:PROC_TRAY_SUMP_D -->100<!-- END cdm:PROC_TRAY_SUMP_D -->mm | `PROC_TRAY_SUMP_W/D` |
+| Pressed well depth below the gutter | <!-- BEGIN cdm:PROC_TRAY_WELL_DEPTH -->6.4<!-- END cdm:PROC_TRAY_WELL_DEPTH -->mm | `PROC_TRAY_WELL_DEPTH` |
+| Gutter offset (brake) | <!-- BEGIN cdm:PROC_TRAY_GUTTER_OFFSET -->7<!-- END cdm:PROC_TRAY_GUTTER_OFFSET -->mm | `PROC_TRAY_GUTTER_OFFSET` |
+| Gutter fall | 1:<!-- BEGIN cdm:PROC_TRAY_GUTTER_FALL -->400<!-- END cdm:PROC_TRAY_GUTTER_FALL --> | `PROC_TRAY_GUTTER_FALL` |
+| Pan panels | <!-- BEGIN cdm:PROC_TRAY_PANEL_N -->3<!-- END cdm:PROC_TRAY_PANEL_N --> × <!-- BEGIN cdm:PROC_TRAY_PANEL_W -->1,477<!-- END cdm:PROC_TRAY_PANEL_W -->mm, <!-- BEGIN cdm:PROC_TRAY_SEAM_LAP -->41<!-- END cdm:PROC_TRAY_SEAM_LAP -->mm laps | `PROC_TRAY_PANEL_N/W`, `PROC_TRAY_SEAM_LAP` |
 
-*Components: 304 SS sheet (16-ga, 1.5mm), 2 panels field-bolted at center flange,
-pressed sump well (150x100x20mm), 5x tapered HDPE shim strips (50mm wide, 0-10mm),
-½" SS foot valve w/ strainer on ½" Sch-40 suction pipe, silicone seam sealant,
-M6x16 SS fasteners. No penetration of tray or container floor.
+*Components: 16 ga 304 SS sheet, 3 panels from 72 × 120in sheets field-bolted at 2 shingle laps,
+a brake-offset near-rim gutter on tapered HDPE gutter shims, a pressed pickup well in the middle panel, 5× tapered HDPE
+slope shim strips, 2 loose gutter wheel bridges for the spray-bar carriages, ½" SS foot valve w/ strainer on ½" Sch-40
+suction pipe, silicone seam sealant, M6×16 SS fasteners. No penetration of tray or container floor.
 Permanently installed — no removal for transport mode conversion.*
 
 *Reports: [Processing Tray & Spray Bar](processing-tray-and-spray-bar.md) §2/§5 (tray specification, HDPE shim slope, sump well, permanent installation, parts); [Processing System](water-system-report.md) §4.4 (processing tray & spray bar).*

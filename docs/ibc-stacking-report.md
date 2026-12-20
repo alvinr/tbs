@@ -191,7 +191,7 @@ are the standard values for the grade.
 | WH | Wall hanger → side wall → exterior backing plate | M12×70 through-bolt (91280A732) | Gr.8.8 zinc | 16 | **~90 N·m** (85–95 band) | flat (head, outside) + flat + split-lock (nut, inside) | plain nut + split-lock washer; exterior hole + head bedded in polyurethane sealant |
 | RP1 | Rear panel → L-bracket upstand (off the back upright) — driven from the sealed-end side through the upstand into the rear panel | #10 × 3/4in exterior wood screw through a Ø5.5 hole in the upstand | coated exterior | 1 per bracket × 6 = 6 | driven to seat (light static load) | — | — |
 | RP3 | Pump-mount shirt → 2-ply spacer block → rear panel — driven from the corridor side at each block | #10 × 2-1/2in exterior wood screw (18 + 36mm, ~9mm into the rear panel) | coated exterior | 2 per block × 6 = 12 | driven to seat | — | — |
-| SP1 | Side-panel pipe-run boards → L-brackets | ¼-20 CSK machine screw into captive pronged tee-nut (rear-panel method) | zinc | 16 brackets | snug | — | pronged tee-nut (self-locking in ply) |
+| SP1 | Side-panel pipe-run boards → L-brackets | M6 × 25 ISO 10642 flat-head (90° countersunk in the leg) into a captive M6 pronged tee-nut | zinc | 16 brackets | snug | — | pronged tee-nut (self-locking in ply) |
 | CJ | Walkway cantilever arm → front upright (arm end-plate → **rear backing plate**, bolted through the upright; **bearing-type — both bolts above the arm**, clear of the corridor bottom rail + the welded arm; internal crush sleeve per bolt) | M12×100 hex through-bolt | Gr.8.8 zinc | 2 arms × 2 bolts = 4 | **~90 N·m** (85–95 band) | flat both ends | nyloc nut (zinc, class 10) |
 | HL | Walkway long beam → cantilever arm at each half-lap (holds the beam down on its seat) — driven DOWN through the beam's top wall into a tapped hole in the solid arm | M5×25 ISO 10642 flat head, 18-8 (walkway-arm-holddown) | A2 | 1 per half-lap × 4 = 4 | snug (~4 N·m) | — (countersunk flush so the grating lies flat) | — |
 | BC-W | Front-bar wall end → wall-hanger **L-cleat** — the SAME joint as the post end: the bar drops into the L, **1 HORIZONTAL** M12×65 through the vertical leg + the bar's 50mm web (nut on a far-web backing plate). The L is welded to the inside wall plate; the inside + outside plates clamp the container wall via WH | M12×65 hex (92800A481, 18-8 SS) | A2-70 (18-8 SS) | 1 per bar × 8 = 8 | **~50 N·m** with anti-seize | 18-8 flat both ends | 18-8 nyloc nut |
@@ -460,9 +460,9 @@ the stacking structure and the totes it restrains.
 
 | Assembly | Low estimate | High estimate |
 |----------|------------|--------------|
-| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,435<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$2,016<!-- END costing:ibc-frame-high --> |
+| Stacking frame (restraint deep 4-leg box) | <!-- BEGIN costing:ibc-frame-low -->$1,438<!-- END costing:ibc-frame-low --> | <!-- BEGIN costing:ibc-frame-high -->$2,013<!-- END costing:ibc-frame-high --> |
 | IBC totes (4×) | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> | <!-- BEGIN costing:ibc-totes -->$600<!-- END costing:ibc-totes --> |
-| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,035<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,616<!-- END costing:ibc-total-high -->** |
+| **Total** | **<!-- BEGIN costing:ibc-total-low -->$2,038<!-- END costing:ibc-total-low -->** | **<!-- BEGIN costing:ibc-total-high -->$2,613<!-- END costing:ibc-total-high -->** |
 
 ---
 

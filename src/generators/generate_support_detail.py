@@ -303,7 +303,7 @@ def draw_flush_section(ax):
     ax.add_patch(Polygon([(px1 + LT, sy - SP2_SCREW_HEAD_D / 2), (px1 + LT, sy + SP2_SCREW_HEAD_D / 2),
                           (px1 + LT - SP2_SCREW_HEAD_H, sy + SP2_SCREW_D / 2), (px1 + LT - SP2_SCREW_HEAD_H, sy - SP2_SCREW_D / 2)],
                          closed=True, facecolor=C_CUSH, edgecolor=C_OUT, lw=0.6, zorder=10))
-    # fastener (our conventional #30 ply-mount joint, SP1): 1/4-20 FLAT-HEAD machine screw from the
+    # fastener (our conventional #30 ply-mount joint, SP1): M6 FLAT-HEAD (ISO 10642) machine screw from the
     # landing-leg side → captive pronged TEE-NUT in the ply corridor face.  Screw clamps leg→ply.
     bx = px1 + LT + (LL - LT) / 2                  # mid of the landing leg's free length, clear of the screw leg
     # shank through the landing leg + into the ply to the tee-nut barrel
@@ -326,7 +326,7 @@ def draw_flush_section(ax):
     leader(ax, px1 + LL - 4, yd_back - LT + 3, X0 + 120, yd_back - 40,
            f"landing leg {fmt_in(LL)}\n(ply bolts here, SP1)", fs=6.0, color=C_OUT, ha="left", va="top", font=FONT, bbox=LBL_BG)
     leader(ax, bx, yd_back - LT + 1, px0 - 10, yd_back - 34,
-           "1/4-20 flat-head screw\n(countersunk in leg, SP1)", fs=6.0, color=C_CUSH, ha="right", va="center", font=FONT, bbox=LBL_BG)
+           "M6 × 25 flat-head screw\n(countersunk in leg, SP1)", fs=6.0, color=C_CUSH, ha="right", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, bx + 9, yd_face + 1.3, X0 + 132, yd_face + 30,
            "pronged tee-nut\n(captive in ply)", fs=6.0, color=C_STEEL_D, ha="left", va="center", font=FONT, bbox=LBL_BG)
     leader(ax, X0, yd_back, px0 - 10, yd_post_far + 20,
@@ -421,7 +421,7 @@ def draw_sheet2():
     rows += [
         ("L-bracket", f"{n_brk}", f"{fmt_in(LL).removesuffix('in')}×{fmt_in(LL).removesuffix('in')}×{fmt_in(LT)} steel angle, {fmt_mm(LH)} long"),
         ("Bracket screw", f"{TEK_PER_BRACKET * n_brk}", f"1/4in × 3/4in 82° flat-head thread-cutting (Type F, McMaster 92485A705), {TEK_PER_BRACKET} per bracket (SP2)"),
-        ("Board mount screw", "—", "1/4-20 CSK machine screw + captive pronged tee-nut (SP1, board->bracket)"),
+        ("Board mount screw", "—", "M6 × 25 ISO 10642 flat-head + captive M6 pronged tee-nut (SP1, board->bracket)"),
         ("P-clip (cushioned)", f"{n_clips}", '1/2" loop clamp, EPDM-lined (McMaster 3225T27)'),
         ("P-clip screw", f"{n_clips}", "#12 × 3/4in 18-8 pan-head wood screw + #12 flat washer, one per clip (the washer bridges the 3225T27 0.266in tab hole; pipe restraint only — no tee-nut; 3/4in stays inside the 18mm board)"),
     ]

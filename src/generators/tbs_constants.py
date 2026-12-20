@@ -1641,7 +1641,7 @@ IBC_CJ_PLATE_W    = 65     # plate width (Yd, mm) — the 2in arm + weld toe eac
 IBC_CJ_PLATE_DROP = 78     # end-plate bottom below the arm top RWK_ARM_TOP (mm)
 # Bolt lengths (parts.py: bolt-m12x70 WH wall, bolt-m12x100 CJ)
 IBC_WH_BOLT_L = 70
-IBC_CJ_BOLT_L = 100
+IBC_CJ_BOLT_L = 90
 # Bar-end L-cleats (BC-C at the corridor upright, BC-W at the wall hanger): a horizontal leg the bar sits on + a
 # FRONT PLATE on the bar's −X face. At the corridor end the front plate runs on past the bar end across the
 # upright's full front face (IBC_FRAME_RHS) and is fillet-welded there along its top + bottom edges (W3); at the

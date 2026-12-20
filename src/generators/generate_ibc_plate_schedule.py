@@ -82,9 +82,9 @@ TAB_LEG, TAB_T, TAB_H = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.REAR_BRK_H   # 1×1×
 TAB_HOLE_D            = 5.5       # Ø5.5 clearance for a #10 wood screw
 TAB_HOLE_TOP          = 25        # hole center down from the tab top
 
-# Side-panel L-bracket (1×1×3/16 angle, bracket-angle-stock; SP1: 1× ¼-20 flat-head into a captive tee-nut).
+# Side-panel L-bracket (1×1×3/16 angle, bracket-angle-stock; SP1: 1× M6 flat-head into a captive M6 tee-nut).
 PRUN_LEG, PRUN_T, PRUN_LEN = STEEL_ANGLE_LEG, STEEL_ANGLE_T, cl.SIDE_BRK_H
-PRUN_HOLE_D                = 7    # Ø7 clearance for ¼-20
+PRUN_HOLE_D                = 6.6  # Ø6.6 clearance for M6 (ISO 273 medium)
 SP2_HOLE_END = PRUN_LEN / 4                  # SP2 screw holes (screw leg): quarter points along the length …
 SP2_HOLE_Y   = (PRUN_T + PRUN_LEG) / 2        # … on the leg flat's CL, measured from the heel
 
@@ -365,7 +365,7 @@ def sheet2():
            f"2× {fmt_dia(SP2_CLEAR_D)} (F) + 82° csk to {fmt_dia(SP2_SCREW_HEAD_D)} (SP2),\n{fmt_mm(SP2_HOLE_END)} from each end, {fmt_mm(SP2_HOLE_Y)} from the heel;\n#1 pilot on through the post wall — drilled in place",
            fs=4.6, font=FONT, ha="left", va="top")
     ax.text(fx4 + PRUN_LEN / 2, fy4 + PRUN_LEG + 36, "screw leg — face", fontsize=5, ha="center", color=C_DIM, **FONT, zorder=6)
-    _specbox(ax, 1000, 320, [f"1× {fmt_dia(PRUN_HOLE_D)} + 82° csk (¼-20 flat-head) — SP1 board fixing,",
+    _specbox(ax, 1000, 320, [f"1× {fmt_dia(PRUN_HOLE_D)} + 90° csk (M6 flat-head) — SP1 board fixing,",
                              "mid-length, centered on the leg; 1×1×3/16 angle stock"])
 
     _scale_bar(ax, 60, -70)

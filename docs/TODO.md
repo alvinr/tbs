@@ -45,7 +45,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 
 - [ ] hingepanel-sheet2.png needs regenerating after the draw_legend fix (rides the next hingepanel regen).
 
-- [ ] DECIDE: corridor-side end-wall strap D-rings (Yd 1069 / 1293) — option B (through-bolted plates) is built for the 2 side-gap rings, but at Z1976 the corridor pair has no room inside (95mm between the X-port box top Z1928 and the Fan A bracket Z2023; plate needs 154mm) or outside (X-port + Fan A louvre flanges leave 5mm). Options: drop both to ~Z1280 (below the X-port flange) with plates, or keep them welded direct to the 2mm end panel. Also confirm the real container's corner post doesn't occupy Yd 0–46 at the end wall.
+- [ ] Confirm the 3028T31 D-ring's 6,600 lb rating holds for an off-axis pull — the corridor straps pull 60° above the ring axis (side-gap 37°), riding into the ring's upper corner. Also confirm the real container's corner post doesn't occupy Yd 0–46 at the end wall.
 - [ ] Confirm pack + price for sp-pivot-floor-bolts (91280A722) and source sp-pivot-weld-nut (DIN 929 M12); file the 93625A400 (18-8 M12 nyloc) drawing to confirm the 12mm DIN 985 height.
 
 **Open — sourcing follow-ups**

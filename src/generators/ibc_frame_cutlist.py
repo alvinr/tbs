@@ -201,13 +201,13 @@ def members():
                "not a cut member — on the top tier's lower front bar (the strap front ends), W4",
                (("D-Ring Holder", None, N_LASH_RINGS),), None, False),
         Member("End-wall D-ring (3028T31)", "forged ring + clip", "—", "purchased", len(k.IBC_ENDWALL_DRING_YDS),
-               f"not a cut member — beside each stack's back corner on the sealed END WALL, clip vertical, Z{k.IBC_ENDWALL_DRING_Z}; "
-               f"the {len(k.IBC_ENDWALL_PLATED_YDS)} side-gap rings welded (W4) to their inside plates, the corridor pair to the "
-               "end wall; the tote strap's wall end (ibc-stacking Sheet 2)",
+               f"not a cut member — beside each stack's back corner on the sealed END WALL, clip vertical (side gaps "
+               f"Z{k.IBC_ENDWALL_DRING_Z}, corridor pair Z{k.IBC_ENDWALL_DRING_Z_CORR}), each welded (W4) to its inside plate; "
+               "the tote strap's wall end (ibc-stacking Sheet 2)",
                (("End-wall D-ring 3028T31 clip", None, len(k.IBC_ENDWALL_DRING_YDS)),), None, False),
         Member("End-wall D-ring inside plate", f"{fmt_in(k.IBC_ENDWALL_PLATE_W)} × {fmt_in(k.IBC_ENDWALL_PLATE_T)} flat bar", A36,
                f"{fmt_num(k.IBC_ENDWALL_PLATE_H)} mm long", len(k.IBC_ENDWALL_PLATED_YDS),
-               f"in the side gap on the end wall; the D-ring clip welded (W4) at mid-length; 2× Ø{HOLE_CLR} on the CL, "
+               f"on the end wall beside each stack's back corner; the D-ring clip welded (W4) at mid-length; 2× Ø{HOLE_CLR} on the CL, "
                f"{fmt_num(2 * k.IBC_ENDWALL_BOLT_DZ)} mm apart, {k.IBC_ENDWALL_PLATE_EDGE} mm from each end",
                (("End-wall D-ring inside plate", (k.IBC_ENDWALL_PLATE_T, k.IBC_ENDWALL_PLATE_W, k.IBC_ENDWALL_PLATE_H),
                  len(k.IBC_ENDWALL_PLATED_YDS)),), _kg(k.IBC_ENDWALL_PLATE_W * k.IBC_ENDWALL_PLATE_T, k.IBC_ENDWALL_PLATE_H)),

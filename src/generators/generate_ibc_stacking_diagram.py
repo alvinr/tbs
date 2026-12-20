@@ -44,7 +44,7 @@ from tbs_constants import (IBC_FRONT_BAR_W, IBC_FRONT_RAIL_H, IBC_LASH_RING_YDS,
 import ibc_frame_cutlist as cl              # frame weight + wall-hanger/cleat sizes (mirrors of the 3D tote_restraint)
 import ibc_frame_load as fl                 # tote tare
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL, C_WALL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
-from tbs_constants import (IBC_STRAP_PAIRS, IBC_ENDWALL_DRING_Z, IBC_ENDWALL_DRING_YDS, IBC_ENDWALL_DRING_OFF,
+from tbs_constants import (IBC_STRAP_PAIRS, IBC_ENDWALL_DRING_Z, IBC_ENDWALL_DRING_Z_CORR, ibc_endwall_ring_z, ibc_strap_pull_deg, IBC_ENDWALL_DRING_YDS, IBC_ENDWALL_DRING_OFF,
                            ibc_strap_path, LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD,
                            LT_STAY_RING_W, LT_STAY_RING_H, IBC_MAT_PAD_XS, IBC_FRONT_BAR_D, IBC_CAGE_INSET, IBC_CAGE_TUBE_D,
                            FAN_A_H, DUCT_DEPTH, DUCT_HEIGHT)
@@ -53,7 +53,6 @@ from tbs_constants import (IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_T, IBC_ENDWALL
                            IBC_ENDWALL_PLATED_YDS, ibc_endwall_ring_x, CONTAINER_END_CORRUGATION_DEPTH,
                            CONTAINER_END_WALL_SHEET_T as END_SHEET_T, WALL_SLEEVE_OD, M12_HEAD_AF, M12_HEAD_H,
                            M12_NUT_AF, M12_NUT_H, M12_WASHER_T)
-import math
 
 # ── Palette ───────────────────────────────────────────────────────────────────
 C_FRAME = "#606068"
@@ -364,7 +363,7 @@ def sheet2():
     ax.set_xlim(-260, 5800); ax.set_ylim(-820, 2760); ax.set_aspect("equal"); ax.axis("off")
     C_STRAP = "#C08020"
     bh, bl, bw, rod = LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W, LT_STAY_RING_ROD
-    rz = IBC_ENDWALL_DRING_Z
+    rz, rzc = IBC_ENDWALL_DRING_Z, IBC_ENDWALL_DRING_Z_CORR      # side-gap / corridor ring clip centers
     paths = [ibc_strap_path(f, r) for f, r in IBC_STRAP_PAIRS]
 
     bar_zs   = IBC_BAR_ZS          # 8 front retaining bars (2/tote face)
@@ -395,17 +394,18 @@ def sheet2():
     for yd in ring_yds:
         ax.add_patch(Circle((yd, ring_z), 22, fc="none", ec=C_STRAP, lw=3.2, zorder=8))
     for (fyd, ryd), P in zip(IBC_STRAP_PAIRS, paths):      # front run up the tote face, top run edge-on, side run down to the ring
-        ax.plot([fyd, fyd, P[3][1], P[4][1], ryd], [P[0][2], P[2][2], P[3][2], P[4][2], rz], color=C_STRAP, lw=2.6, zorder=7)
+        rzr = ibc_endwall_ring_z(ryd)
+        ax.plot([fyd, fyd] + [p[1] for p in P[3:]], [P[0][2], P[2][2]] + [p[2] for p in P[3:]], color=C_STRAP, lw=2.6, zorder=7)
         if ryd in IBC_ENDWALL_PLATED_YDS:                                                                        # inside plate behind the clip
-            ax.add_patch(Rectangle((ryd - IBC_ENDWALL_PLATE_W / 2, rz - IBC_ENDWALL_PLATE_H / 2), IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_H,
+            ax.add_patch(Rectangle((ryd - IBC_ENDWALL_PLATE_W / 2, rzr - IBC_ENDWALL_PLATE_H / 2), IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_H,
                                    fc="#C8C8D0", ec=C_OUT, lw=0.8, zorder=8.5))
-        ax.add_patch(Rectangle((ryd - bw / 2, rz - bl / 2), bw, bl, fc="#B0B0B8", ec=C_OUT, lw=0.9, zorder=9))           # clip
-        ax.add_patch(Rectangle((ryd - rod / 2, rz - LT_STAY_RING_W / 2), rod, LT_STAY_RING_W, fc="#9AA0A8", ec=C_OUT, lw=0.8, zorder=10))   # ring, end-on
+        ax.add_patch(Rectangle((ryd - bw / 2, rzr - bl / 2), bw, bl, fc="#B0B0B8", ec=C_OUT, lw=0.9, zorder=9))           # clip
+        ax.add_patch(Rectangle((ryd - rod / 2, rzr - LT_STAY_RING_W / 2), rod, LT_STAY_RING_W, fc="#9AA0A8", ec=C_OUT, lw=0.8, zorder=10))   # ring, end-on
     leader(ax, ring_yds[2], IBC_H_STK_1000, 2470, 2250,
            f"2× 2\" ratchet strap / stack: top-tier\nfront ring → up the face → over the top\n→ down the side to an end-wall D-ring\n({STRAP_ASSY_WLL_KG:,} kg WLL each)",
            color=C_STRAP, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, IBC_ENDWALL_DRING_YDS[3] + bw / 2, rz, 2470, 1800,
-           f"4 END-WALL D-RINGS (3028T31), Z{rz},\nbeside each back corner —\nSide elevation + Detail A",
+           f"4 END-WALL D-RINGS (3028T31), beside each back\ncorner: side gaps Z{rz}, corridor pair Z{rzc}\n(under the X-port box) — Side elevation + Detail A",
            color=C_STRAP, fs=6.5, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, ring_yds[0], ring_z, BLUE_IBC_Y + 60, ring_z + 200,
            f"{cl.N_LASH_RINGS} lash rings\n(top tier — the\nstrap front ends)", color=C_STRAP, fs=6.5, ha="left",
@@ -441,23 +441,26 @@ def sheet2():
     ax.add_patch(Rectangle((sx(C_LEN - FAN_A_BRKT_T), fan_z0), FAN_A_BRKT_T, fan_z1 - fan_z0, fc=C_DIM, ec=C_DIM, lw=0.8, zorder=3))
     for P, ls, lw in ((paths[0], "-", 2.6), (paths[1], (0, (6, 3)), 2.0)):
         ax.plot([sx(p[0]) for p in P], [p[2] for p in P], color=C_STRAP, lw=lw, ls=ls, zorder=7)
-    xm0 = ibc_endwall_ring_x(paths[0][5][1])
+    xm0 = ibc_endwall_ring_x(paths[0][-1][1])
     x_leg = xm0 - bh / 2
-    _endwall_ring_face(ax, lambda u, v: (sx(x_leg - v), rz + u))
     ph = IBC_ENDWALL_PLATE_H
+    _endwall_ring_face(ax, lambda u, v: (sx(x_leg - v), rzc + u), zorder=4)                                        # corridor ring (hidden)
+    ax.add_patch(Rectangle((sx(xm0), rzc - ph / 2), C_LEN - xm0, ph, **hid))
+    ax.add_patch(Rectangle((sx(C_LEN) + SHELL_T, rzc - ph / 2), IBC_ENDWALL_BACKING_T, ph, **hid))
+    _endwall_ring_face(ax, lambda u, v: (sx(x_leg - v), rz + u))
     ax.add_patch(Rectangle((sx(xm0), rz - ph / 2), C_LEN - xm0, ph, fc="#B0B0B8", ec=C_OUT, lw=0.9, zorder=8))          # inside plate
     ax.add_patch(Rectangle((sx(C_LEN) + SHELL_T, rz - ph / 2), IBC_ENDWALL_BACKING_T, ph, fc="#B0B0B8", ec=C_OUT, lw=0.9, zorder=8))   # backing plate
-    pull = math.degrees(math.atan2(paths[0][4][2] - rz, paths[0][5][0] - paths[0][4][0]))
-    pull_c = math.degrees(math.atan2(paths[1][4][2] - rz, paths[1][5][0] - paths[1][4][0]))
+    pull, pull_c = ibc_strap_pull_deg(paths[0]), ibc_strap_pull_deg(paths[1])
+    Wc, Fc = paths[1][-3], paths[1][-2]                                            # corridor strap: frame-corner wrap → jog point
     LXS = sx(C_LEN) + SHELL_T + 230                                               # side-view label column, right of the end wall
-    leader(ax, sx(paths[0][4][0] - 60), paths[0][4][2] + 60, LXS, 2250,
+    leader(ax, sx(paths[0][-2][0] - 60), paths[0][-2][2] + 60, LXS, 2250,
            f"OUTER STRAP — down the tote side in the\n{fmt_mm(SIDE_GAP)} wall gap (pulls {pull:.0f}° above\nthe ring's axis)",
            color=C_STRAP, fs=6.3, ha="left", arrow_style="-|>", font=FONT)
-    leader(ax, sx(paths[1][4][0] - 120), paths[1][4][2] + 55, LXS, 1990,
-           f"CORRIDOR-SIDE STRAP (hidden) — leaves the\ntop past the deep-box frame, hugs the tote\nface inside the Fan A flange ({pull_c:.0f}°)",
+    leader(ax, sx((Wc[0] + Fc[0]) / 2), (Wc[2] + Fc[2]) / 2, LXS, 1990,
+           f"CORRIDOR-SIDE STRAP (hidden) — wraps the deep-box\nframe's top-back corner, then down the tote face\nbelow Fan A to the low ring ({pull_c:.0f}°)",
            color=C_STRAP, fs=6.3, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, sx(x_leg - LT_STAY_RING_H / 2), rz - LT_STAY_RING_W / 2, LXS, 1700,
-           f"END-WALL D-RING 3028T31 (clip vertical), Z{rz}, on its\nthrough-bolted inside plate (Detail A); the corridor\nrings sit between the X-port box top (Z{xbz1:.0f})\nand the Fan A bracket (Z{fan_z0:.0f})",
+           f"END-WALL D-RING 3028T31 (clip vertical) on its\nthrough-bolted inside plate (Detail A): side gaps\nZ{rz}; corridor pair Z{rzc} (hidden), under the\nX-port box (Z{xbz0:.0f}) and its outside flange",
            color=C_OUT, fs=6.3, ha="left", arrow_style="-|>", font=FONT)
     leader(ax, sx(cp.XPORT_BACK_X), xbz0 + 60, LXS, 1300, "X-port recess box (corridor, hidden)",
            color=C_DIM, fs=6, ha="left", arrow_style="-|>", font=FONT)
@@ -466,6 +469,7 @@ def sheet2():
     leader(ax, sx(cp.FRONT_X - 6) - 16, ring_z, sx(X0) + 20, 900,
            "top-tier front\nlash ring", color=C_STRAP, fs=6, ha="center", arrow_style="-|>", font=FONT)
     draw_dim_v(ax, sx(C_LEN) + SHELL_T + 70, 0, rz, f"{rz}mm", fs=6.5, font=FONT, right=True)
+    draw_dim_v(ax, sx(C_LEN) + SHELL_T + 130, 0, rzc, f"{rzc}mm", fs=6.5, font=FONT, right=True)
     leader(ax, sx(IBC_COL_X + 900), IBC_H_STK_1000 + IBC_CEILING_CLEARANCE_MM / 2, LXS, 2480,
            f"{CEIL_CLEAR}mm headroom over the\nstrap's top run", color=C_DIM, fs=6, ha="left", arrow_style="-|>", font=FONT)
 
@@ -479,7 +483,7 @@ def sheet2():
 
     def drect(x0, y0, w, h, **kw):
         ax.add_patch(Rectangle(dp(x0, y0), w * K, h * K, **kw))
-    ax.text(DX0 + 450, -170, "DETAIL A — END-WALL D-RING MOUNT IN THE WALL GAP (plan at the upper bolt, ×3)", ha="center",
+    ax.text(DX0 + 450, -170, "DETAIL A — END-WALL D-RING MOUNT, TYPICAL ×4 (side gap shown; plan at the upper bolt, ×3)", ha="center",
             fontsize=8.5, fontweight="bold", **FONT)
     drect(XA, -SHELL_T / 3, C_LEN - XA, SHELL_T / 3, fc=C_STEEL, ec=C_OUT, lw=0.9, hatch="///", alpha=0.5, zorder=2)
     drect(C_LEN, -SHELL_T / 3, END_SHEET_T, 140 + SHELL_T / 3, fc=C_STEEL, ec=C_OUT, lw=0.9, zorder=2)               # end-wall sheet (valley)
@@ -498,8 +502,8 @@ def sheet2():
     x_leg = xm - bh / 2
     drect(x_leg - (LT_STAY_RING_H - rod / 2), ryd - rod / 2, LT_STAY_RING_H, rod, fc="#9AA0A8", ec=C_OUT, lw=0.9, zorder=5)
     P = paths[0]
-    ax.plot([dp(XA, P[4][1])[0], dp(P[4][0], P[4][1])[0], dp(P[5][0], P[5][1])[0]],
-            [dp(XA, P[4][1])[1], dp(P[4][0], P[4][1])[1], dp(P[5][0], P[5][1])[1]], color=C_STRAP, lw=2.5, zorder=7)
+    ax.plot([dp(XA, P[-2][1])[0], dp(P[-2][0], P[-2][1])[0], dp(P[-1][0], P[-1][1])[0]],
+            [dp(XA, P[-2][1])[1], dp(P[-2][0], P[-2][1])[1], dp(P[-1][0], P[-1][1])[1]], color=C_STRAP, lw=2.5, zorder=7)
     lx = dp(C_LEN + cd + et + 75, 0)[0]
     leader(ax, *dp(xm + pt / 2, ryd + pw / 2), lx, dp(0, 128)[1],
            f"INSIDE PLATE {fmt_in(pw)} × {fmt_in(pt)} × {fmt_mm(IBC_ENDWALL_PLATE_H)} A36;\n3028T31 clip (2in side VERTICAL) welded W4", color=C_OUT, fs=6,
@@ -513,8 +517,8 @@ def sheet2():
     leader(ax, *dp(C_LEN + cd + et + M12_HEAD_H, ryd), lx, dp(0, 2)[1],
            f"2× M12×{IBC_ENDWALL_BOLT_L} Gr 8.8, {fmt_mm(2 * IBC_ENDWALL_BOLT_DZ)} apart above + below the clip:\nhead outside, flat washer + split lock + nut inside", color=C_OUT, fs=6,
            ha="left", va="center", arrow_style="-|>", font=FONT, relpos=(0, 0.5))
-    leader(ax, *dp(P[5][0] - 20, ryd - rod / 2), *dp(XA + 200, -70), "ring pulled out −X, swings in plan", color=C_OUT, fs=6, ha="center", arrow_style="-|>", font=FONT)
-    leader(ax, *dp(XA + 30, P[4][1] + 2), *dp(XA - 15, 100), "strap on the tote side\n→ hook on the ring", color=C_STRAP, fs=6, ha="right", arrow_style="-|>", font=FONT)
+    leader(ax, *dp(P[-1][0] - 20, ryd - rod / 2), *dp(XA + 200, -70), "ring pulled out −X, swings in plan", color=C_OUT, fs=6, ha="center", arrow_style="-|>", font=FONT)
+    leader(ax, *dp(XA + 30, P[-2][1] + 2), *dp(XA - 15, 100), "strap on the tote side\n→ hook on the ring", color=C_STRAP, fs=6, ha="right", arrow_style="-|>", font=FONT)
     ax.text(*dp(XA + 10, -20), "SIDE WALL", fontsize=6, color=C_DIM, ha="left", va="center", **FONT)
     ax.text(*dp(XA + 150, 100), "TOTE (cage)", fontsize=6, color=C_DIM, ha="center", va="center", **FONT)
     draw_dim_v(ax, dp(XA, 0)[0] - 30, dp(XA, 0)[1], dp(XA, BLUE_IBC_Y)[1], fmt_mm(SIDE_GAP), fs=6, font=FONT, right=False)
@@ -525,8 +529,8 @@ def sheet2():
         "SECURING NOTES:",
         "1. Fastening + weld CONSTRUCTION details (cleat, wall hanger, lash-ring weld, brackets) → see IBC SUPPORT FRAME fabrication set, Sheets 4 + 7.",
         f"2. The {cl.N_LASH_RINGS} weld-on lash rings sit on the top tier's lower retaining bar (2 per bar, Yd {', '.join(fmt_num(y) for y in ring_yds)}) — one per strap; the bottom tier carries no ring.",
-        f"3. Each strap: ratchet on its front ring, up the tote face, over the top tote to a side edge, down that side to a 3028T31 D-ring on the END WALL beside the back corner (Z{rz}, clip CL {fmt_mm(IBC_ENDWALL_DRING_OFF)} off the tote side); 2 per stack, one each side. Hook the wall end before the top tote goes in; tension only at the front ratchet; re-check after 50 km.",
-        f"4. The 2 side-gap D-rings: clip welded (W4) to an inside plate through-bolted across the end wall to an exterior backing plate (2× M12×{IBC_ENDWALL_BOLT_L}, crush sleeves, sealant — Detail A); fit them before the totes go in. The 2 corridor D-rings weld direct to the end wall: between the X-port box and the Fan A bracket there is no room for the plates inside or outside the wall.",
+        f"3. Each strap: ratchet on its front ring, up the tote face, over the top tote to a side edge, down that side to a 3028T31 D-ring on the END WALL beside the back corner (side gaps Z{rz}, corridor pair Z{rzc}; clip CL {fmt_mm(IBC_ENDWALL_DRING_OFF)} off the tote side) — the corridor straps wrap the deep-box frame's top-back corner; 2 per stack, one each side. Hook the wall end before the top tote goes in; tension only at the front ratchet; re-check after 50 km.",
+        f"4. All 4 end-wall D-rings: clip welded (W4) to an inside plate through-bolted across the end wall to an exterior backing plate (2× M12×{IBC_ENDWALL_BOLT_L}, crush sleeves, sealant — Detail A); fit them before the totes go in. The corridor pair sits at Z{rzc}, its backing plates clear under the X-port box flange outside the wall.",
         f"5. The totes are otherwise trapped by the side walls ({fmt_mm(SIDE_GAP)} gap each side) + the sealed end wall; friction pads under each tote.",
     ], -240, -150, spacing=66, fs=7, font=FONT, width=3000, wrap=120)
 
@@ -597,6 +601,19 @@ def sheet3():
             "SEALED END WALL — EXTERIOR VIEW",
             ha="center", va="bottom", fontsize=9, color=C_OUT,
             fontweight="bold", **FONT, zorder=15)
+
+    # ── End-wall D-ring exterior backing plates (bolt heads outside; inside plates + rings: Sheet 2 Detail A) ──
+    ew, ph = IBC_ENDWALL_BACKING_W, IBC_ENDWALL_PLATE_H
+    for ryd in IBC_ENDWALL_PLATED_YDS:
+        rzr = ibc_endwall_ring_z(ryd)
+        ey0 = min(max(ryd - ew / 2, 0), C_WID - ew)
+        ax.add_patch(Rectangle((C_WID - ey0 - ew, rzr - ph / 2), ew, ph, fc=C_STEEL, ec=C_OUT, lw=1.0, zorder=6))
+        for dz in (-IBC_ENDWALL_BOLT_DZ, IBC_ENDWALL_BOLT_DZ):
+            ax.add_patch(Circle((C_WID - ryd, rzr + dz), M12_HEAD_AF / 2, fc="#606068", ec=C_OUT, lw=0.6, zorder=7))
+    cyd = IBC_ENDWALL_DRING_YDS[2]
+    leader(ax, C_WID - cyd, IBC_ENDWALL_DRING_Z_CORR - ph / 2, C_WID - cyd + 260, IBC_ENDWALL_DRING_Z_CORR - 260,
+           f"4 D-RING BACKING PLATES {ew}×{fmt_mm(ph)}×{fmt_mm(IBC_ENDWALL_BACKING_T)},\n2× M12×{IBC_ENDWALL_BOLT_L} heads each (Sheet 2 Detail A)",
+           color=C_OUT, fs=6, ha="left", arrow_style="-|>", font=FONT, lbl_bg=True)
 
     # ── Centerline ───────────────────────────────────────────────────────────
     cl_yd = C_WID / 2  # = 1181mm

@@ -1478,6 +1478,7 @@ IBC_Z0_TOP     = IBC_Z0_BOT + IBC_H_1000 + IBC_MAT_T    # 1172.7 — top-tote ba
 IBC_H_STK_1000 = IBC_Z0_TOP + IBC_H_1000                # 2332.7 — stack top: 2 totes + 2 pad layers
 IBC_CEILING_CLEARANCE_MM = C_HGT - IBC_H_STK_1000   # = 55.3mm — direct-stack ceiling headroom (injected via facts.yml ibc_ceiling_clearance_mm)
 IBC_FRAME_TOP_Z = 2 * IBC_H_1000 - 40                   # 2280 — restraint-frame top (upright top); frame-bound, it stays put under the mats
+IBC_BOX_DEPTH = 450                                     # deep-box frame depth in X, front-upright face → rear-panel plane (≈⅓ tote depth)
 
 # IBC cage/pallet anatomy (Basco 275-gal reference tote; sub-dimensions PLACEHOLDERS until a purchased tote is measured)
 # Three parts: steel/plastic pallet base, HDPE blow-molded bottle, galvanized wire cage.
@@ -1652,14 +1653,15 @@ IBC_LASH_RING_BAR_Z  = IBC_BAR_ZS[2]   # the ring bar's bottom Z — the top tie
 # over the top tote to a side edge, and down that side to a weld-on D-ring (McMaster 3028T31, the lash-ring part) on the
 # sealed END WALL, beside the back corner — 2 per stack, one each side. The ring's 2in clip stands vertical in the 46mm
 # gap (its 84mm-wide ring cannot lie across it), so the ring swings in plan and the strap pulls in the ring's plane.
-# Clip center Z: the far corridor ring sits between the X-port recess box top and the Fan A interior bracket (the
-# tightest corner); all four share it. Its clip CL is centered in the 46mm wall gap, mirrored on the corridor side.
+# Clip center Z: the two side-gap rings at IBC_ENDWALL_DRING_Z; the two corridor rings lower, below the X-port recess box
+# (IBC_ENDWALL_DRING_Z_CORR, ibc_endwall_ring_z). Clip CL centered in the 46mm wall gap, mirrored on the corridor side.
 IBC_STRAP_W          = 50.8    # 2in webbing (Keeper 82827)
 IBC_STRAP_T          = 2       # webbing thickness as drawn (mm)
-IBC_ENDWALL_DRING_Z  = 1976    # clip center Z (ring legs Z1934–2018)
+IBC_ENDWALL_DRING_Z  = 1976    # side-gap rings: clip center Z (ring legs Z1934–2018)
 IBC_ENDWALL_DRING_OFF = BLUE_IBC_Y / 2    # 23 — clip CL off the tote's side face
 IBC_ENDWALL_DRING_YDS = (BLUE_IBC_Y - IBC_ENDWALL_DRING_OFF, BLUE_IBC_Y + IBC_D + IBC_ENDWALL_DRING_OFF,
                          IBC_FAR_Y - IBC_ENDWALL_DRING_OFF, IBC_FAR_Y + IBC_D + IBC_ENDWALL_DRING_OFF)   # 23, 1069, 1293, 2339
+IBC_STRAP_FRAME_CLR  = 5       # strap clear of the deep-box frame's top-back corner it wraps (corridor straps)
 IBC_STRAP_JOG_L      = 150     # the strap hugs the stack side to this far short of the ring, so on the corridor side it
                                # passes inside the Fan A mouth flange (3mm off it) before jogging out to the ring
 IBC_STRAP_PAIRS = tuple(zip(IBC_LASH_RING_YDS, IBC_ENDWALL_DRING_YDS))   # (front ring Yd, end-wall ring Yd), one per strap
@@ -1678,13 +1680,30 @@ def ibc_strap_path(front_yd, ring_yd):
     A = (fx - 6, front_yd, IBC_LASH_RING_BAR_Z + IBC_FRONT_BAR_W / 2)
     B = (fx - t / 2, front_yd, IBC_BAR_ZS[3] + IBC_FRONT_BAR_W + t / 2)
     C = (IBC_COL_X + IBC_CAGE_INSET - IBC_CAGE_RAIL_W / 2, front_yd, top + t / 2)
-    E = (ibc_endwall_ring_x(ring_yd) - LT_STAY_RING_BASE_H / 2 - (LT_STAY_RING_H - LT_STAY_RING_ROD), ring_yd, IBC_ENDWALL_DRING_Z)
-    w_c, w_e = abs(front_yd - edge_yd), -(top - IBC_ENDWALL_DRING_Z)
+    rz = ibc_endwall_ring_z(ring_yd)
+    E = (ibc_endwall_ring_x(ring_yd) - LT_STAY_RING_BASE_H / 2 - (LT_STAY_RING_H - LT_STAY_RING_ROD), ring_yd, rz)
+    w_c, w_e = abs(front_yd - edge_yd), -(top - rz)
     xd = C[0] + (E[0] - C[0]) * w_c / (w_c - w_e)
-    D = (xd, edge_yd + out_s * t / 2, top + t / 2)
+    sy = edge_yd + out_s * t / 2
+    side = [(xd, sy, top + t / 2)]
+    # On a corridor face the deep-box frame's upright stands against the tote: if the straight run would pass under the
+    # frame's top-back corner, the taut strap wraps that corner instead (W), and the top run aims at it.
+    wo = IBC_STRAP_FRAME_CLR + IBC_STRAP_W / 2                  # the band's edge, not its centerline, clears the corner
+    wx, wz = IBC_COL_X - 20 + IBC_BOX_DEPTH + IBC_FRAME_RHS + wo, IBC_FRAME_TOP_Z + wo
+    if edge_yd in (BLUE_IBC_Y + IBC_D, IBC_FAR_Y) and xd < wx and top + (rz - top) * (wx - xd) / (E[0] - xd) < wz:
+        w_w = -(top - wz)
+        xd = C[0] + (wx - C[0]) * w_c / (w_c - w_w)
+        side = [(xd, sy, top + t / 2), (wx, sy, wz)]
+    P = side[-1]
     xf = E[0] - IBC_STRAP_JOG_L                                # leaves the side face here and twists into the ring
-    F = (xf, D[1], D[2] + (E[2] - D[2]) * (xf - xd) / (E[0] - xd))
-    return [A, B, C, D, F, E]
+    F = (xf, sy, P[2] + (E[2] - P[2]) * (xf - P[0]) / (E[0] - P[0]))
+    return [A, B, C] + side + [F, E]
+
+
+def ibc_strap_pull_deg(path):
+    """Angle (deg) of the strap's pull on its end-wall D-ring above the ring's axis (−X, straight off the wall)."""
+    F, E = path[-2], path[-1]
+    return math.degrees(math.atan2(math.hypot(F[1] - E[1], F[2] - E[2]), E[0] - F[0]))
 # Walkway-arm CJ end-plate + rear backing plate — mirror of generate_walkway_model.ibc_cantilever_arms() (ep_t, ep_w,
 # ep_bz = arm top − drop), policed by ibc_frame_cutlist.check_against_model().
 IBC_CJ_PLATE_T    = 8      # end-plate + rear backing-plate thickness (X, mm)
@@ -2355,21 +2374,21 @@ LT_STAY_RING_BASE_H = 19       # weld-on clip height off the mounting face (~3/4
 # through-bolted across the corrugated end wall to an EXTERIOR backing plate — the wall-hanger (WH) joint: 2× M12, hex
 # heads outside, a crush sleeve on each bolt filling the corrugation hollow, sealant on the skin. The 2 bolts sit on the
 # ring CL above + below the clip, each nut (washer) clear of the ring's rods. The plate is narrow enough for the 46mm
-# side gap, so it bends between the bolts under the strap pull: 5/8in bar (ibc_frame_load.endwall_plate_check).
-# Fitted where both plates clear everything inside AND outside the wall: the two SIDE-GAP rings. The two corridor
-# rings sit in the 95mm between the X-port recess box and the Fan A bracket, and outside the wall the X-port box
-# flange and the Fan A louvre-box flange leave only 5mm between them — no room for either plate there.
+# side gap, so it bends between the bolts under the strap pull: 7/8in bar (ibc_frame_load.endwall_plate_check).
+# All four rings take it. The corridor pair sits LOW (IBC_ENDWALL_DRING_Z_CORR): at the side-gap height the inside plate
+# would fall in the 95mm between the X-port recess box and the Fan A bracket, and outside the wall the X-port box flange
+# and the Fan A louvre-box flange leave only 5mm — so the corridor plates go below the X-port box flange (2026-12-19).
 CONTAINER_END_CORRUGATION_DEPTH = 36   # end-wall trapezium depth (mm) — MEASURE the real container
 CONTAINER_END_WALL_SHEET_T = 2.0       # end-wall sheet (mm)
 IBC_ENDWALL_PLATE_W = 38.1     # inside plate width in Yd (mm) — 1-1/2in flat bar, fits the 46mm side gap
-IBC_ENDWALL_PLATE_T = 15.88    # inside plate thickness (mm) — 5/8in; the ring stands this far off the wall
+IBC_ENDWALL_PLATE_T = 22.23    # inside plate thickness (mm) — 7/8in (bending under the off-axis strap pull, ibc_frame_load); the ring stands this far off the wall
 IBC_ENDWALL_BOLT_DZ = math.ceil(LT_STAY_RING_W / 2 + M12_WASHER_OD / 2 + 2)   # 57 — bolt above/below the clip center
 IBC_ENDWALL_PLATE_EDGE = 20    # hole center to plate end (mm)
 IBC_ENDWALL_PLATE_H = 2 * (IBC_ENDWALL_BOLT_DZ + IBC_ENDWALL_PLATE_EDGE)   # 154
 IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T = 60, 8   # exterior backing plate — the WH backing-plate stock
 IBC_ENDWALL_SLEEVE_L = CONTAINER_END_CORRUGATION_DEPTH - CONTAINER_END_WALL_SHEET_T   # 34 — crush sleeve, cut to the measured hollow
-IBC_ENDWALL_BOLT_L = 90        # M12×90 (91280A737): grip 5/8in + 36 + 8 ≈ 60mm + 2 flat washers + split + nut + 2 pitches
-IBC_ENDWALL_PLATED_YDS = (IBC_ENDWALL_DRING_YDS[0], IBC_ENDWALL_DRING_YDS[3])   # the side-gap rings
+IBC_ENDWALL_BOLT_L = 90        # M12×90 (91280A737): grip 7/8in + 36 + 8 ≈ 66mm + 2 flat washers + split + nut + 2 pitches
+IBC_ENDWALL_PLATED_YDS = IBC_ENDWALL_DRING_YDS   # all four rings
 assert IBC_ENDWALL_PLATE_W < BLUE_IBC_Y and IBC_ENDWALL_PLATE_W / 2 >= 1.5 * IBC_FOOT_BOLT_D
 assert IBC_ENDWALL_PLATE_T + CONTAINER_END_CORRUGATION_DEPTH + IBC_ENDWALL_BACKING_T + 2 * 2.5 + 2.5 + 10.8 + 2 * 1.75 <= IBC_ENDWALL_BOLT_L
 
@@ -2918,6 +2937,17 @@ EXT_DRAIN_4_H = EXT_DRAIN_3_H + XPORT_PITCH   # 1662 — X4: Waste drain port; t
 EXT_FILL_1_H = EXT_DRAIN_4_H + XPORT_PITCH    # 1822 — X1: Blue fill port (top); X1 camlock → CV-1 → IBC-2's top cap, the run passing under Fan A
 XPORT_BOX_Z0 = EXT_DRAIN_3_H - XPORT_CAP_LEVER_SPAN / 2 - XPORT_BOX_CLR   # box inner bottom: X3's lower lever tip + clearance
 XPORT_BOX_Z1 = EXT_FILL_1_H + XPORT_CAP_LEVER_SPAN / 2 + XPORT_BOX_CLR    # box inner top: X1's upper lever tip + clearance
+# Corridor end-wall D-rings (the two beside the corridor faces of the stacks): their backing plate (outside) clears the
+# X-port box flange's bottom edge by IBC_ENDWALL_CORR_CLR at least, rounded down to 5mm; the inside plate then clears the
+# box's bottom wall by more (the flange laps the box by its width).
+IBC_ENDWALL_CORR_CLR = 5
+IBC_ENDWALL_DRING_Z_CORR = 5 * math.floor((XPORT_BOX_Z0 - XPORT_BOX_T - XPORT_BOX_FLANGE - IBC_ENDWALL_CORR_CLR
+                                            - IBC_ENDWALL_PLATE_H / 2) / 5)   # 1280 (backing top Z1357, 8.75mm under the flange)
+
+
+def ibc_endwall_ring_z(ring_yd):
+    """Clip center Z of an end-wall D-ring: the corridor pair low, under the X-port box; the side-gap pair higher."""
+    return IBC_ENDWALL_DRING_Z_CORR if ring_yd in IBC_ENDWALL_DRING_YDS[1:3] else IBC_ENDWALL_DRING_Z
 # Legacy aliases for downstream code
 EXT_FILL_H   = EXT_FILL_1_H
 EXT_FILL_YD  = EXT_PANEL_YD

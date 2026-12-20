@@ -23,6 +23,7 @@ Run:  python3 src/generators/ibc_frame_load.py                 # print the valid
       python3 src/generators/ibc_frame_load.py --inject        # fill the ibcload blocks in ibc-stacking-report.md
       python3 src/generators/ibc_frame_load.py --check-blocks  # exit 1 if any ibcload block is stale/missing
 """
+import math
 import os
 import sys
 
@@ -219,19 +220,42 @@ ARM_LEVER_M  = (sum(RWK_J6_BOLT_ZS) / len(RWK_J6_BOLT_ZS) - RWK_ARM_BOT) / 1000.
 FY_A36 = 250.0   # MPa
 
 
+def endwall_plate_results():
+    """End-wall D-ring joint under one strap's WLL, per ring height (side-gap / corridor), along the strap's actual pull
+    (ibc_strap_path): the off-wall part Fn loads the bolts in tension, the along-wall part Fp in shear AND, acting at the
+    ring's far rod (offset e off the plate face), as a couple the bolt pair reacts. Above 45° the strap rides to the
+    ring's upper corner, so Fn acts zc above the clip center. The upper bolt is the worst; the plate bends between it
+    and the end of the welded clip. Returns {label: dict}."""
+    from tbs_constants import (IBC_STRAP_PAIRS, ibc_strap_path, ibc_strap_pull_deg, ibc_endwall_ring_z,
+                               LT_STAY_RING_BASE_H, LT_STAY_RING_H, LT_STAY_RING_ROD, LT_STAY_RING_W)
+    dz, bl = IBC_ENDWALL_BOLT_DZ, LT_STAY_RING_BASE_L
+    e = LT_STAY_RING_BASE_H + LT_STAY_RING_H - LT_STAY_RING_ROD / 2        # far rod off the plate face
+    z_pl = IBC_ENDWALL_PLATE_W * IBC_ENDWALL_PLATE_T ** 2 / 6
+    t_cap, v_cap = 0.9 * FUB_88 * AS_M12, bolt_shear_cap(FUB_88, 1)
+    out = {}
+    for fyd, ryd in IBC_STRAP_PAIRS:
+        lab = f"Z{ibc_endwall_ring_z(ryd):.0f}"
+        if lab in out:
+            continue
+        th = ibc_strap_pull_deg(ibc_strap_path(fyd, ryd))
+        fn, fp = STRAP_WLL_N * math.cos(math.radians(th)), STRAP_WLL_N * math.sin(math.radians(th))
+        zc = (LT_STAY_RING_W - LT_STAY_RING_ROD) / 2 if th > 45 else 0.0
+        t_up = fn * (dz + zc) / (2 * dz) + fp * e / (2 * dz)
+        v = fp / 2
+        sig = t_up * (dz - bl / 2) / z_pl
+        inter = (t_up / t_cap) ** 2 + (v / v_cap) ** 2
+        out[lab] = dict(angle=th, fn=fn, fp=fp, t=t_up, v=v, sig=sig, sf_plate=FY_A36 / sig, sf_bolt=1 / math.sqrt(inter))
+    return out
+
+
 def endwall_plate_check():
-    """End-wall D-ring inside plate: one strap's WLL pulls the ring straight off the wall; the plate bends as a beam
-    between its two bolts, the welded clip stiffening its middle, so the moment peaks at the clip ends. Each bolt
-    takes half the pull in tension."""
-    half = STRAP_WLL_N / 2
-    m = half * (IBC_ENDWALL_BOLT_DZ - LT_STAY_RING_BASE_L / 2)                  # N·mm at the clip end
-    z = IBC_ENDWALL_PLATE_W * IBC_ENDWALL_PLATE_T ** 2 / 6
-    sig = m / z
-    t_cap = 0.9 * FUB_88 * AS_M12
-    return ("\n########## END-WALL D-RING INSIDE PLATE (strap WLL straight off the wall) ##########\n"
-            f"  plate {IBC_ENDWALL_PLATE_W:g} x {IBC_ENDWALL_PLATE_T:g} mm, bolts +/-{IBC_ENDWALL_BOLT_DZ} mm: M {m / 1e3:.0f} N·m at the clip end, "
-            f"{sig:.0f} MPa -> SF {FY_A36 / sig:.2f} on A36 yield\n"
-            f"  each M12 8.8 bolt {half:.0f} N tension vs {t_cap:.0f} N -> SF {t_cap / half:.1f}")
+    lines = ["\n########## END-WALL D-RING JOINT (one strap WLL along its pull) ##########",
+             f"  inside plate {IBC_ENDWALL_PLATE_W:g} x {IBC_ENDWALL_PLATE_T:g} mm, 2x M12 8.8 at +/-{IBC_ENDWALL_BOLT_DZ} mm"]
+    for lab, r in endwall_plate_results().items():
+        lines.append(f"  ring {lab}: pull {r['angle']:.1f} deg off the wall normal -> Fn {r['fn']:.0f} N, Fp {r['fp']:.0f} N; "
+                     f"upper bolt T {r['t']:.0f} N + V {r['v']:.0f} N -> SF {r['sf_bolt']:.1f}; "
+                     f"plate {r['sig']:.0f} MPa -> SF {r['sf_plate']:.2f} on A36 yield")
+    return "\n".join(lines)
 
 
 def service_results():

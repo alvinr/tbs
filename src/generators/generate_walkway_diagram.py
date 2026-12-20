@@ -25,7 +25,7 @@ import matplotlib.pyplot as plt
 from matplotlib.patches import Rectangle, Circle, Polygon
 import os
 from tbs_title_block import title_block
-from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, LBL_BG
+from tbs_drawing import draw_dim_h, draw_dim_v, leader, draw_notes, draw_legend, fmt_mm, fmt_num, fmt_dia, fmt_in, fmt_stock, fmt_tube, LBL_BG
 from tbs_constants import RWK_CLEAT_WALL_BOLTS, FP_BR_PLATE_WALL_BOLTS, M12_CLR_D, BA_D, C_LEN, C_WID, PROC_TRAY_X_L, PROC_TRAY_X_R, PROC_TRAY_W, PROC_TRAY_D, PROC_TRAY_YD_NEAR, PROC_TRAY_YD_FAR, PROC_TRAY_RIM, WALKWAY_W, WALKWAY_H, WALKWAY_GRATE_T, WALKWAY_GRP_PANEL_L, WALKWAY_GRATE_CLIP_N, WALKWAY_BRACKET_H, WALKWAY_BRACKET_UPPER_BOLT_Z, WALKWAY_BRACKET_T, WALKWAY_BRACKET_SPACING, WALKWAY_REINF_W, WALKWAY_REINF_H, WALKWAY_REINF_T, WALKWAY_REINF_W_WIDE, WALKWAY_REINF_H_WIDE, WALKWAY_GUSSET_REACH, WALKWAY_BRACKET_BOLT_DX, WALKWAY_BRACKET_BOLT_DX_WIDE, WALKWAY_BRACKET_BOLT_Z_LO, WALKWAY_BRACKET_ARM_H, PIVOT_X, PIVOT_YD, SWING_LOCK_DEG, PANEL_CUT_YD, IBC_COL_X, IBC_W, CORRIDOR_YD_NEAR, CORRIDOR_YD_FAR, IBC_FRAME_RHS, RAIL_X_L, RAIL_X_R, SPRAY_BAR_SLIT_X, WALKWAY_BRACKET_ARM_Z0, WALKWAY_NEAR_YD, WALKWAY_FAR_YD, WALKWAY_LEFT_X, WALKWAY_RIGHT_X, WALKWAY_RIGHT_W, RWK_X_L, RWK_X_R, RWK_X_UP, RWK_BEARER_W, RWK_GRATE_SLOT_X, RWK_GRATE_SLOT_YDS, NEAR_GRATE_HOLES, PROC_OPEN_X_L, PROC_OPEN_X_R, PROC_OPEN_YD_N, PROC_OPEN_YD_F, PROC_OPEN_AREA, PANEL_FLOOR_GAP, LEFT_WK_CANT_LEG_X, LEFT_WK_CANT_LEG_YDS, LEFT_WK_CANT_POST, LEFT_WK_CANT_POST_W, LEFT_WK_CANT_FOOT, LEFT_WK_CANT_FOOT_X0, LEFT_WK_CANT_FOOT_BOLT_N, LEFT_WK_CANT_FOOT_BOLT_DX, LEFT_WK_CANT_FOOT_BOLT_DY, FLOOR_PLATE_T, LEFT_WK_CANT_ARM_Z0, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE, LEFT_WK_CANT_STD_REACH, LEFT_WK_CANT_WIDE_REACH, WALKWAY_NEAR_WIDE_W, WALKWAY_NEAR_WIDE_X_L, WALKWAY_NEAR_WIDE_X_R, WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, WALKWAY_WIDE_BRACKET_T, WALKWAY_WIDE_BRACKET_H, WALKWAY_GRATE_WALL_GAP, WALKWAY_LR_GRATE_L, WALKWAY_ARM_REACH, WALKWAY_ARM_REACH_WIDE, WALKWAY_MUSLIN_NOTCH_DX, WALKWAY_MUSLIN_NOTCH_DY, WALKWAY_MUSLIN_NOTCH_YD0, WALKWAY_MUSLIN_NOTCH_L_X0, WALKWAY_MUSLIN_NOTCH_R_X0, SPRAY_BAR_SLIT_W, EP_X, EP_W, BA_X, BA_W, EVAP_W, EVAP_D, EVAP_STOW_X, EVAP_STOW_YD, DIAGRAMS_DIR
 from tbs_constants import SOLAR_N, SOLAR_PANEL_L, SOLAR_PANEL_W, SOLAR_PANEL_T, SOLAR_STOW_X0, SOLAR_STOW_FOAM, SOLAR_REST_FACE_YD, SOLAR_REST_RAIL_T, SOLAR_REST_RAIL_OVER, SOLAR_REST_LOW_X0, EVAP_WEIGHT_KG
 from tbs_constants import WALKWAY_TRANSITION_PLATE_W, WALKWAY_TRANSITION_PLATE_T, SPRAY_BAR_BEAM_W
@@ -45,7 +45,18 @@ from tbs_constants import (WALKWAY_CLIP_SCREW_D, WALKWAY_CLIP_SCREW_L, WALKWAY_C
                            PROC_TRAY_GUTTER_Z_END, PROC_TRAY_DRAIN_X, tray_gutter_floor_z, spray_beam_bot_z,
                            RWK_CRANK_DEG, RWK_CRANK_MITER_DEG, rwk_crank_corners, WALKWAY_BRACKET_ARM_T,
                            PROC_TRAY_FLOOR_Z_LOW, SPRAY_BAR_BEAM_H)
-from walkway_load import weld_rows, crank_pieces
+from walkway_load import weld_rows, crank_pieces, arm_sfs
+from tbs_constants import (PIVOT_POST_OD, SPRAY_BAR_TRAY_FLOOR, PROC_TRAY_X_L, WALKWAY_W, WALKWAY_NEAR_WIDE_W, WALKWAY_GRATE_T,
+                           WALKWAY_LEFT_WIDE_W, WALKWAY_LEFT_WIDE_YD_L, WALKWAY_LEFT_WIDE_YD_R, LEFT_WK_CANT_ARM_W, LEFT_WK_CANT_ARM_W_WIDE,
+                           WALKWAY_BRACKET_ARM_W, WALKWAY_BRACKET_ARM_W_WIDE, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_T,
+                           RWK_BEARER_W, RWK_ARM_W, RWK_AH, RWK_GRATE_Z)
+ARM_SF = arm_sfs()
+ARM_TUBE = fmt_tube(WALKWAY_BRACKET_ARM_W, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_T, mm=False)            # 2×1×0.120in
+ARM_TUBE_WIDE = fmt_tube(WALKWAY_BRACKET_ARM_W_WIDE, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_T, mm=False)  # 3×1×0.120in
+LEG_TUBE = fmt_tube(LEFT_WK_CANT_ARM_W, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_T, mm=False)
+LEG_TUBE_WIDE = fmt_tube(LEFT_WK_CANT_ARM_W_WIDE, WALKWAY_BRACKET_ARM_H, WALKWAY_BRACKET_ARM_T, mm=False)    # 4×1×0.120in
+RWK_TUBE = fmt_tube(RWK_BEARER_W, RWK_AH, WALKWAY_BRACKET_ARM_T, mm=False)
+RWK_BAR = f"{fmt_in(RWK_ARM_W)[:-2]}×{fmt_in(RWK_AH)}"
 
 _SOFFIT_RIM_MIN = WALKWAY_BRACKET_ARM_Z0 - tray_rim_top_z(0, PROC_TRAY_YD_FAR)
 _SOFFIT_BEAM_MIN = WALKWAY_BRACKET_ARM_Z0 - spray_beam_top_z(0, PROC_TRAY_YD_FAR)
@@ -64,13 +75,8 @@ _CLIP_NOTE = (f"Clips (WF5): Type M saddle clip, A4 M{WALKWAY_CLIP_SCREW_D}×{WA
 
 # WF1/WF2/WF3 M12 wall-bolt stack, from the purchased parts' datasheets (eng-specs/):
 M12_BOLT_L = 70          # 91280A732 M12×70 Gr 8.8 — length under the head
-M12_HEAD_K = 7.5         # 91280A732 hex head height
-M12_HEX_AF = 19          # 91280A732 head / 90591A181 nut across flats
-M12_NUT_M = 10           # 90591A181 plain hex nut height
-M12_WASHER_OD = 24       # 91166A290 flat washer OD
-M12_WASHER_T = 2.5       # 91166A290 flat washer thickness (2.3–2.7)
-M12_SPLIT_OD = 21.1      # 91202A246 split lock washer OD
-M12_SPLIT_T = 2.5        # 91202A246 split lock washer section (2.3–2.7)
+from tbs_constants import (M12_HEAD_H as M12_HEAD_K, M12_HEAD_AF as M12_HEX_AF, M12_NUT_H as M12_NUT_M,
+                           M12_WASHER_OD, M12_WASHER_T, M12_SPLIT_OD, M12_SPLIT_T)
 
 # Right-walkway corner hardware thicknesses, as generate_walkway_model builds them.
 RWK_CLEAT_T = WALKWAY_BRACKET_T          # wall-cleat back/ext plate (the 3D's bt = 8)
@@ -517,7 +523,7 @@ def sheet1():
             color="#CC0000", lw=1.2, ls=(0, (4, 3)), zorder=5)
     ax.add_patch(Circle((PIVOT_X, PIVOT_YD), 48, fc="#CC0000", ec=C_OUT,
                         lw=1.0, zorder=6))
-    ax.text(PIVOT_X + 90, PIVOT_YD, "\u00d889 PIVOT", ha="left", va="center",
+    ax.text(PIVOT_X + 90, PIVOT_YD, fmt_stock(PIVOT_POST_OD) + " PIVOT", ha="left", va="center",
             fontsize=5.5, color="#CC0000", **FONT, bbox=bbox, zorder=8)
     _mid = sweep_arc[int(len(sweep_arc) * 0.55)]
     ax.text(_mid[0] + 750, _mid[1] + 350,
@@ -597,7 +603,7 @@ def sheet1():
         f"2. Near walkway WIDENED to {fmt_mm(WALKWAY_NEAR_WIDE_W)} at X={WXL}\u2013{WXR} (EP + battery bank): its own panel on {len(_wide_brkt)} widened brackets.",
         f"3. Near/far: wall-cantilevered brackets ({fmt_mm(WALKWAY_BRACKET_T)} plate) at {fmt_mm(WALKWAY_BRACKET_SPACING)} centers from the X={LXR} butt joint;"
         f" the near door-end band lifts out with the left walkway for the panel swing.",
-        f"4. Right: CANTILEVER RECTANGLE \u2014 closed 2\u00d71in-tube frame on 2 arms off the IBC uprights + combined corner plates.",
+        f"4. Right: CANTILEVER RECTANGLE \u2014 closed {RWK_TUBE} tube frame on 2 arms off the IBC uprights + combined corner plates.",
         f"5. Left: LIFT-OUT GRATE on 5 FIXED FLOOR-LEG CANTILEVER brackets bolted to the floor (X{LEFT_WK_CANT_LEG_X}, outside tray),"
         f" arms reach the grate inner edge (X={LXR}); 3 extend to X{LEFT_WK_CANT_WIDE_REACH} on the drum-exit punch-out. See sheets 5/6.",
         f"6. ZERO tray contact \u2014 all supports outside or above tray. Open area: {PROC_OPEN_AREA:.1f} m\u00b2.",
@@ -727,7 +733,7 @@ def sheet2():
                                  lambda yd: tray_floor_z(0, yd), TRAY_WALL, TRAY_FLOOR,
                                  gutter=(PROC_TRAY_GUTTER_W, PROC_TRAY_GUTTER_Z_END))
     leader(ax, TRAY_RIM_YD, rim_top - 4, TRAY_RIM_YD + 38, rim_top - 15,
-           f"TRAY RIM {fmt_mm(PROC_TRAY_RIM)}\n(304 SS, 3mm)", color=C_TRAY, fs=6,
+           f"TRAY RIM {fmt_mm(PROC_TRAY_RIM)}\n(304 SS, {fmt_mm(SPRAY_BAR_TRAY_FLOOR)})", color=C_TRAY, fs=6,
            ha="left", va="center", arrow_style="-|>", font=FONT)
     leader(ax, TRAY_RIM_YD + PROC_TRAY_GUTTER_W * 0.6, PROC_TRAY_GUTTER_Z_END, TRAY_RIM_YD + PROC_TRAY_GUTTER_W * 0.7, -32,
            f"NEAR-RIM GUTTER {fmt_mm(PROC_TRAY_GUTTER_W)} WIDE\nfloor Z{fmt_num(PROC_TRAY_GUTTER_Z_END)} at the tray ends →\n"
@@ -813,7 +819,7 @@ def sheet2():
     # Bracket label — point at the arm
     leader(ax, (WALKWAY_W * 0.4), (brkt_arm_z - 15),
            (WALKWAY_W * 0.4 + 50), (brkt_arm_z - 40),
-           f"CANTILEVER BRACKET\n{fmt_mm(BRKT_T)} PLATE (vert leg + gusset)\n+ 2×1×0.120in TUBE ARM\n(welded on, top Z{WALKWAY_H - WALKWAY_GRATE_T})",
+           f"CANTILEVER BRACKET\n{fmt_mm(BRKT_T)} PLATE (vert leg + gusset)\n+ {ARM_TUBE} TUBE ARM\n(welded on, top Z{WALKWAY_H - WALKWAY_GRATE_T})",
            color=C_BRKT, fs=6,
            ha="center", va="center", arrow_style="-|>", font=FONT)
 
@@ -966,7 +972,7 @@ def sheet2():
     notes = [
         "CONSTRUCTION NOTES:",
         f"1. Grating: {fmt_mm(WALKWAY_GRATE_T)} molded GRP (fiberglass), vinyl-ester resin, grit top. Corrosion-proof in the wet chemistry zone.",
-        f"2. Cantilever brackets: {fmt_mm(BRKT_T)} plate (vert leg + gusset) + 2×1×0.120in tube arm, bolted to wall ribs at {fmt_mm(WALKWAY_BRACKET_SPACING)} centers.",
+        f"2. Cantilever brackets: {fmt_mm(BRKT_T)} plate (vert leg + gusset) + {ARM_TUBE} tube arm, bolted to wall ribs at {fmt_mm(WALKWAY_BRACKET_SPACING)} centers.",
         f"3. Wall is ONE {fmt_mm(CONTAINER_WALL_SHEET_T)} corrugated sheet. Path: head \u2192 flat washer \u2192 reinf plate \u2192 crush sleeve ({fmt_stock(WALL_SLEEVE_OD)} OD/"
         f"{fmt_dia(WALL_SLEEVE_ID)} \u00d7 \u2248{fmt_mm(round(WALL_SLEEVE_L))}, cut to measured depth) \u2192 wall sheet \u2192 bracket \u2192 flat washer \u2192 split lock \u2192 nut."
         f" M12\u00d7{M12_BOLT_L} Gr 8.8; 1\u20132 extra flat washers pad the grip if the corrugation is shallower.",
@@ -1171,7 +1177,7 @@ def sheet3():
 
     leader(ax, (WK_L_X + SHS / 2), ((RWK_CRANK_Y1 + RWK_INNER_YD[1]) / 2),
            (GUT_X - 150), (C_WID * 0.84),
-           f"LONG BEAM\n2×1×0.120in tube\n(inner cranked at the rod\nslot, 5 pieces; outer in\n2 runs, X={WK_L_X}/{WK_R_X})",
+           f"LONG BEAM\n{RWK_TUBE} tube\n(inner cranked at the rod\nslot, 5 pieces; outer in\n2 runs, X={WK_L_X}/{WK_R_X})",
            color=C_STEEL, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
     leader(ax, ((WK_L_X + WK_R_X) / 2), (RWK_END_BEAM_YDS[1] + SHS / 2),
            ((WK_L_X + WK_R_X) / 2), (C_WID + 120),
@@ -1189,7 +1195,7 @@ def sheet3():
                                     fc="none", ec=C_OUT, lw=0.9, ls=(0, (2, 1.5)), zorder=9))
     leader(ax, (WK_L_X + SHS / 2), (ARM_YDS[0]),
            (GUT_X - 150), (C_WID * 0.52),
-           "CENTER CANTILEVER ARM (×2)\n2×1in solid flat bar off the IBC\ncorridor uprights",
+           f"CENTER CANTILEVER ARM (×2)\n{RWK_BAR} solid flat bar off the IBC\ncorridor uprights",
            color=C_STEEL, fs=6, ha="left", va="center", arrow_style="-|>", font=FONT)
     leader(ax, (WK_R_X + SHS / 2), (ARM_YDS[1] + SHS / 2),
            (WK_R_X + 330), (ARM_YDS[1] + 180),
@@ -1256,7 +1262,7 @@ def sheet3():
     # ── Notes ────────────────────────────────────────────────────────────────
     notes = [
         "RIGHT WALKWAY — CANTILEVER FRAME:",
-        f"1. 2×1in-tube frame: an inner long beam (X={WK_L_X}, Yd {fmt_num(iy0)}–{fmt_num(iy1)}, butting the {fmt_mm(RWK_CLEAT_T)} cleat plates; cranked round the rod slot as 5 pieces mitered + welded, WW10 — DETAIL G),"
+        f"1. {RWK_TUBE} tube frame: an inner long beam (X={WK_L_X}, Yd {fmt_num(iy0)}–{fmt_num(iy1)}, butting the {fmt_mm(RWK_CLEAT_T)} cleat plates; cranked round the rod slot as 5 pieces mitered + welded, WW10 — DETAIL G),"
         f" an outer long beam in 2 runs (X={WK_R_X}, from the {fmt_mm(FP_COMBINED_PLATE_T)} combined plates to the arms) + 2 end beams.",
         f"2. The outer beam is OMITTED over the IBC-corridor bay (~{fmt_mm(round(bay1 - bay0))} between the arms) so the ribbon pipes cross clear.",
         f"3. Picked up at mid-span by 2 arms cantilevering off the IBC corridor uprights (Yd {CORRIDOR_YD_NEAR}–{CORRIDOR_YD_FAR}); half-lapped where the long beams cross them.",
@@ -1396,7 +1402,7 @@ def sheet4():
     ax.plot([(0), (PANEL_INNER)], [(PANEL_FLOOR_GAP), (PANEL_FLOOR_GAP)],
             color="#CC4422", lw=2.0, ls="--", alpha=0.6, zorder=8)
     ax.text((PANEL_INNER / 2), (PANEL_Z_TOP - 10),
-            f"PANEL SWING SWEEP\n(rides Z={fmt_mm(PANEL_FLOOR_GAP)} over the Z115 brackets)",
+            f"PANEL SWING SWEEP\n(rides Z={fmt_mm(PANEL_FLOOR_GAP)} over the Z{fmt_num(RWK_GRATE_Z)} brackets)",
             ha="center", va="top", fontsize=6, color="#CC4422",
             fontweight="bold", **FONT, alpha=0.7, zorder=15)
 
@@ -1499,7 +1505,7 @@ def sheet4():
         f"2. Inner edge (X={LEFT_WK_R}): carried by FLOOR-LEG CANTILEVER arms (5 brackets; 3 extend to X{LEFT_WK_CANT_WIDE_REACH} on the punch-out). See sheets 5/6.",
         f"3. Brackets bolted to BARE FLOOR outboard of the tray (X<{LEFT_WK_L}) \u2014 zero tray/wall contact.",
         f"4. The arm soffit (Z{fmt_num(LEFT_WK_CANT_ARM_Z0)}) clears the spray beam by >={fmt_mm(_SOFFIT_BEAM_MIN)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_MIN)} over the sloped tray.",
-        f"5. Panel + drum swing {SWING_LOCK_DEG}\u00b0 about the pivot; the cage sweeps ~{fmt_mm(SWEEP_OVER)} past the X={LEFT_WK_R} butt joint (rides Z{PANEL_FLOOR_GAP}, clears the Z115 brackets).",
+        f"5. Panel + drum swing {SWING_LOCK_DEG}\u00b0 about the pivot; the cage sweeps ~{fmt_mm(SWEEP_OVER)} past the X={LEFT_WK_R} butt joint (rides Z{PANEL_FLOOR_GAP}, clears the Z{fmt_num(RWK_GRATE_Z)} brackets).",
         f"6. The grate lifts out before the swing; the floor brackets stay bolted (permanent). No kerb.",
         f"7. Section at Yd{fmt_num(SEC_YD)} (inboard of the near-rim gutter). Near-deck hold-down clips (WF5): Sheet 2 note 7.",
     ]
@@ -1564,13 +1570,13 @@ def sheet5():
             ha="center", va="center", fontsize=6, color="#3A7AB0", style="italic", zorder=2)
     # Tray rim line at X=280
     ax.plot([0, C_WID], [tray_x, tray_x], color=C_TRAY, lw=1.6, zorder=3)
-    ax.text(C_WID + 85, legx - 8, "TRAY RIM (X280)\ntray + spray bar STAY at floor level",
+    ax.text(C_WID + 85, legx - 8, f"TRAY RIM (X{fmt_num(PROC_TRAY_X_L)})\ntray + spray bar STAY at floor level",
             ha="left", va="top", fontsize=5.5, color=C_TRAY, zorder=3)
 
     # Grate footprint + drum-exit punch-out
     ax.add_patch(Rectangle((0, lwx), C_WID, std - lwx, fc=C_LEFT_WK, ec=C_OUT, lw=1.0, alpha=0.5, zorder=2))
     ax.add_patch(Rectangle((wyl, std), wyr - wyl, wide - std, fc=C_LEFT_WK, ec=C_OUT, lw=1.0, alpha=0.62, zorder=2))
-    ax.text(450, (lwx + std) / 2, "LEFT WALKWAY GRATE\n(300mm, removable lift-out)",
+    ax.text(450, (lwx + std) / 2, f"LEFT WALKWAY GRATE\n({fmt_mm(WALKWAY_W)}, removable lift-out)",
             ha="center", va="center", fontsize=7, color="#206020", fontweight="bold", zorder=5)
     ax.text(990, (std + wide) / 2, f"DRUM-EXIT\nPUNCH-OUT\n{WALKWAY_LEFT_WIDE_W}×{fmt_mm(WALKWAY_LEFT_WIDE_YD_R - WALKWAY_LEFT_WIDE_YD_L)}\n(lift-out landing\nat the light-lock\nexit)",
             ha="center", va="center", fontsize=6, color="#206020", fontweight="bold", zorder=5)
@@ -1589,7 +1595,7 @@ def sheet5():
            f"FLOOR-LEG CANTILEVER\nBRACKET (x5) - 2×2 post\non bare floor + 2×1 arm to X{fmt_num(std)}",
            color=C_SUPPORT, fs=6, ha="center", va="top", arrow_style="-|>", font=FONT)
     leader(ax, 1180, (std + wide) / 2, 1000, arm_x0 - 130,
-           f"4×1 arm (punch-out)\nSF 1.99",
+           f"{fmt_in(LEFT_WK_CANT_ARM_W_WIDE)[:-2]}×{fmt_in(WALKWAY_BRACKET_ARM_H)[:-2]} arm (punch-out)\nSF {ARM_SF['leg_wide']:.2f}",
            color=C_SUPPORT, fs=6, ha="center", va="top", arrow_style="-|>", font=FONT)
 
     # Bracket Yd spacing chain (along the bottom)
@@ -1610,9 +1616,9 @@ def sheet5():
         "FLOOR-LEG CANTILEVER SUPPORT:",
         f"1. {len(LEFT_WK_CANT_LEG_YDS)} brackets bolted to BARE FLOOR (leg X{LEFT_WK_CANT_LEG_X}) - zero tray/wall contact.",
         f"2. foot plate + 2×2×0.120 post + 2×1×0.120 arm (top Z{WALKWAY_H - WALKWAY_GRATE_T}) to grate edge X{fmt_num(std)}.",
-        f"3. 3 punch-out brackets EXTEND to X{fmt_num(wide)} on 4×1×0.120 arms (IBC/OSHA SF 1.99).",
+        f"3. 3 punch-out brackets EXTEND to X{fmt_num(wide)} on {LEG_TUBE_WIDE} arms (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}).",
         f"4. arms clear the traveling spray beam by >={fmt_mm(_SOFFIT_BEAM_MIN)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_MIN)}; zero tray contact.",
-        f"5. DRUM-EXIT PUNCH-OUT: deck deepened to 600mm over Yd800-1560 — landing at the"
+        f"5. DRUM-EXIT PUNCH-OUT: deck deepened to {fmt_mm(WALKWAY_LEFT_WIDE_W)} over Yd{WALKWAY_LEFT_WIDE_YD_L}–{WALKWAY_LEFT_WIDE_YD_R} — landing at the"
         f" light-lock exit, on the 3 extended (X{fmt_num(wide)}) brackets.",
         "6. grate + punch-out lift out together before panel transport; brackets stay floor-bolted."
         " No kerb. Bracket section on Sheet 6.",
@@ -1694,7 +1700,7 @@ def sheet6():
     axA.add_patch(Rectangle((arm_x0, arm_z0), std_reach - arm_x0, grate_bot - arm_z0,
                             fc=C_STEEL, ec=C_OUT, lw=1.4, zorder=7))
     leader(axA, 245, arm_z0 + 20, 220, arm_z0 + 75,
-           f"CANTILEVER ARM 2×1×0.120in\n(top Z{fmt_num(grate_bot)}, 1in deep); punch-out arms\nEXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a 4×1\nWW6 arm→post · {_WW['WW6']}",
+           f"CANTILEVER ARM {LEG_TUBE}\n(top Z{fmt_num(grate_bot)}, {fmt_in(WALKWAY_BRACKET_ARM_H)} deep); punch-out arms\nEXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a {fmt_in(LEFT_WK_CANT_ARM_W_WIDE)[:-2]}×{fmt_in(WALKWAY_BRACKET_ARM_H)[:-2]}\nWW6 arm→post · {_WW['WW6']}",
            color=C_OUT, fs=5.5, ha="center", va="bottom", arrow_style="-|>", font=FONT)
     # Grate (sits on the arm/post tops)
     axA.add_patch(Rectangle((TX, grate_bot), std_reach - TX, grate_top - grate_bot,
@@ -1742,7 +1748,7 @@ def sheet6():
         f"FLOOR-LEG CANTILEVER BRACKET (x{len(LEFT_WK_CANT_LEG_YDS)}, at Yd {'/'.join(str(y) for y in LEFT_WK_CANT_LEG_YDS)}):",
         f"1. Bolted to the floor outside the tray (X<{PROC_TRAY_X_L}) — ZERO tray contact, ZERO wall fixings.",
         f"2. 2×2×0.120 steel SHS post, {fmt_mm(grate_bot - post_z0)} (foot top Z{fmt_num(post_z0)} to grate bottom Z{grate_bot}) + {nb}x M12×{FLOOR_BOLT_L} per foot into the floor-anchor SUB-PLATE's tapped holes (WF4b), each over a {fmt_dia(FLOOR_RELIEF_D)} × {fmt_mm(FLOOR_RELIEF_DEPTH)} relief drilled in the floor ply before the plate is laid; the plate self-taps to the cross-members (WF4a; §5.2). Foot plate: Sheet 11.",
-        f"3. Arm top Z{fmt_num(grate_bot)} (2×1×0.120in, 1in deep) carries the grate inner edge (X{fmt_num(LEFT_WK_CANT_STD_REACH)}); the 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a 4×1×0.120 arm (IBC/OSHA SF 1.99).",
+        f"3. Arm top Z{fmt_num(grate_bot)} ({LEG_TUBE}, {fmt_in(WALKWAY_BRACKET_ARM_H)} deep) carries the grate inner edge (X{fmt_num(LEFT_WK_CANT_STD_REACH)}); the 3 punch-out brackets EXTEND to X{fmt_num(LEFT_WK_CANT_WIDE_REACH)} on a {LEG_TUBE_WIDE} arm (IBC/OSHA SF {ARM_SF['leg_wide']:.2f}).",
         f"4. The arm soffit (Z{fmt_num(arm_z0)}) clears the traveling spray beam by >={fmt_mm(_SOFFIT_BEAM_LEG)} and the tray rim by >={fmt_mm(_SOFFIT_RIM_LEG)}"
         f" — worst at the Yd{yd_s} bracket, where the 1:200 pan floor is highest (drawn).",
         "5. The grate lifts out for transport; the brackets stay bolted (permanent).",
@@ -1914,7 +1920,7 @@ def sheet7():
     # Bracket label
     leader(ax, (W_ARM_W * 0.4), (w_arm_bot),
            (W_ARM_W * 0.4 + 50), (brkt_arm_z - 62),
-           f"WIDENED BRACKET\n{fmt_mm(W_BRKT_T)} PLATE (vert leg + gusset)\n+ 3×1×0.120in TUBE ARM\n(welded on, top Z{WALKWAY_H - WALKWAY_GRATE_T})",
+           f"WIDENED BRACKET\n{fmt_mm(W_BRKT_T)} PLATE (vert leg + gusset)\n+ {ARM_TUBE_WIDE} TUBE ARM\n(welded on, top Z{WALKWAY_H - WALKWAY_GRATE_T})",
            color=C_DIM, fs=6,
            ha="center", va="center", arrow_style="-|>", font=FONT)
 
@@ -2139,7 +2145,7 @@ def sheet8():
                  (ARM_LEN), (BRKT_T),
                  fc=C_STEEL, ec=C_OUT, lw=1.5, zorder=5))
     ax.text((ARM_LEN / 2), (-BRKT_T / 2 - 5),
-            f"BRACKET ARM (3×1×0.120in TUBE × {fmt_mm(ARM_LEN - BRKT_T)}, {fmt_mm(ARM_LEN)} REACH)",
+            f"BRACKET ARM ({ARM_TUBE_WIDE} TUBE × {fmt_mm(ARM_LEN - BRKT_T)}, {fmt_mm(ARM_LEN)} REACH)",
             ha="center", va="top", fontsize=5.5, color=C_DIM,
             **FONT, zorder=20)
 
@@ -2173,7 +2179,7 @@ def sheet8():
                  fc=C_WIDE_GRATE, ec=C_OUT, lw=0.6, alpha=0.15,
                  hatch="xx", zorder=3))
     ax.text((G0 + W_WIDE / 2), (gw_x0 + (gw_x1 - gw_x0) / 2 - 30),
-            f"WIDENED GRATING\n(500mm)",
+            f"WIDENED GRATING\n({fmt_mm(WALKWAY_NEAR_WIDE_W)})",
             ha="center", va="center", fontsize=7, color=C_OUT, backgroundcolor="#FFFFFF",
             **FONT, zorder=20, alpha=0.8)
 
@@ -2185,7 +2191,7 @@ def sheet8():
                  fc=C_STD_GRATE, ec=C_OUT, lw=0.6, alpha=0.15,
                  hatch="xx", zorder=3))
     ax.text((G0 + W_STD / 2), (gs_x0 + (gs_x1 - gs_x0) / 2 + 30),
-            f"STANDARD GRATING\n(300mm)",
+            f"STANDARD GRATING\n({fmt_mm(WALKWAY_W)})",
             ha="center", va="center", fontsize=7, color=C_OUT, backgroundcolor="#FFFFFF",
             **FONT, zorder=20, alpha=0.8)
 
@@ -2300,7 +2306,7 @@ def sheet8():
         "NOTES:",
         f"1. TRANSITION BRACKET: WIDENED BRACKET, 3×1 TUBE ARM, {fmt_mm(ARM_LEN)} REACH, ARM SET DOWN {fmt_mm(BEARING_PLATE_T)}",
         f"2. BEARING PLATE: {fmt_mm(BEARING_PLATE_W)} × {fmt_mm(BEARING_PLATE_L)} × {fmt_mm(BEARING_PLATE_T)} FLAT BAR WELDED TO ARM TOP (TOP = DECK SEAT LEVEL)",
-        f"3. WIDENED GRATING (500mm) ENDS AT BRACKET — STANDARD (300mm) BEGINS",
+        f"3. WIDENED GRATING ({fmt_mm(WALKWAY_NEAR_WIDE_W)}) ENDS AT BRACKET — STANDARD ({fmt_mm(WALKWAY_W)}) BEGINS",
         f"4. 316 SS SADDLE CLIPS (WF5) CLAMP THE GRP PANEL: A4 M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} SCREW, TAPPED M{WALKWAY_CLIP_SCREW_D} THROUGH THE BEARING PLATE + ARM TOP WALL ({fmt_mm(round(BEARING_PLATE_T + WALKWAY_BRACKET_ARM_T, 1))} OF THREAD); OFF THE PLATES AN M{WALKWAY_CLIP_SCREW_D} RIVET NUT (SHEET 2)",
         f"5. GRATING SECTIONS BUTT AT BEARING PLATE — NO OVERLAP",
         f"6. OUTER {fmt_mm(ARM_LEN - (G0 + W_STD))} OF BRACKET ARM EXPOSED ON STANDARD SIDE",
@@ -2376,7 +2382,7 @@ def sheet9():
     leader(ax, (nxl + lift_x) / 2, G + W * 0.75, (nxl + lift_x) / 2, G + W + 60,
            f"DOOR-END LIFT-OUT BAND\nX{nxl}–{lift_x} (out for transport)", color="#A06010", fs=5.5,
            ha="center", va="bottom", arrow_style="-|>", font=FONT)
-    ax.text((wide_st[1] + wide_st[2]) / 2, G + (W + WW) / 2, "NEAR-WALKWAY BUMP-OUT\n500mm-deep standing band",
+    ax.text((wide_st[1] + wide_st[2]) / 2, G + (W + WW) / 2, f"NEAR-WALKWAY BUMP-OUT\n{fmt_mm(WALKWAY_NEAR_WIDE_W)}-deep standing band",
             ha="center", va="center", fontsize=7, color="#1D5A1D", fontweight="bold", **FONT, zorder=12, bbox=bbox)
     leader(ax, (lift_x + WXL) / 2, W / 2, (lift_x + WXL) / 2, W + 40,
            f"{fmt_mm(W)}\nstd panel", color="#206020", fs=5.5, ha="center", va="bottom",
@@ -2639,7 +2645,7 @@ def sheet10():
     # ── Notes / legend ──
     notes = [
         "GRATE CUT-PLAN NOTES:",
-        "1. Material: 1\" (25mm) molded GRP, vinyl-ester, grit top (McNichols MS-S-100); ships 3'×10' (914×3048mm).",
+        f"1. Material: {fmt_stock(WALKWAY_GRATE_T)} molded GRP, vinyl-ester, grit top (McNichols MS-S-100); ships 3'×10' (914×3048mm).",
         f"2. Only the far run ({fmt_mm(nf_len)}) exceeds the 3,048 panel: ONE seam, landed on a bracket. Near = 4 panels, right = 3; every joint on a support.",
         f"3. HOLD-DOWN CLIPS (WF5): 316 SS Type M saddle clips, ONE AT EACH CORNER of every clipped piece (■) — no intermediates, none shared across a joint: {WALKWAY_GRATE_CLIP_N} in all ({WALKWAY_GRATE_CLIP_N // 4} pieces × 4)."
         f" Each takes an A4 M{WALKWAY_CLIP_SCREW_D}×{WALKWAY_CLIP_SCREW_L} screw into an M{WALKWAY_CLIP_SCREW_D} rivet nut in the support tube's top wall (tapped M{WALKWAY_CLIP_SCREW_D} where the support is solid or carries a bearing plate) — Sheet 2.",

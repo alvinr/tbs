@@ -186,6 +186,16 @@ def wall_bolt_grip_check():
         f"\n  WF3 corner plate: grip {out_corner[0]:.0f} mm -> needs {out_corner[1]:.1f} mm of M12×{WF3_CORNER_BOLT_L}; protrusion {out_corner[2]:.1f} mm")
 
 
+def arm_sfs():
+    """SF on yield of every cantilever arm under the 300 lbf tip load — the drawing labels read these."""
+    arm_x0 = k.LEFT_WK_CANT_LEG_X + k.LEFT_WK_CANT_POST / 2
+    h, t = k.WALKWAY_BRACKET_ARM_H, k.WALKWAY_BRACKET_ARM_T
+    return {"wall_std": _cant_arm(k.WALKWAY_ARM_REACH, k.WALKWAY_BRACKET_ARM_W, h, t, "")[2],
+            "wall_wide": _cant_arm(k.WALKWAY_ARM_REACH_WIDE, k.WALKWAY_BRACKET_ARM_W_WIDE, h, t, "")[2],
+            "leg_std": _cant_arm(k.LEFT_WK_CANT_STD_REACH - arm_x0, k.LEFT_WK_CANT_ARM_W, h, t, "")[2],
+            "leg_wide": _cant_arm(k.LEFT_WK_CANT_WIDE_REACH - arm_x0, k.LEFT_WK_CANT_ARM_W_WIDE, h, t, "")[2]}
+
+
 # ── 6-9. Left-walkway FLOOR-LEG cantilever (arm + post + foot anchors) ────────
 def floor_leg_check():
     arm_x0 = k.LEFT_WK_CANT_LEG_X + k.LEFT_WK_CANT_POST / 2

@@ -35,7 +35,7 @@ from the pinhole wall across to the plumbing corridor. (Sections
 ![TBS-001 — Walkway Routing Section B-B: near-end ribbon under the right walkway](assets/walkway-sections-sheet1.png)
 
 Cut near the **pinhole‑wall end of the ribbon (Yd ≈ 62)**. The four lanes run side‑by‑side on
-a 26 mm pitch at **Z104.5 — flush**, their crowns at the grate underside, in the clear
+a 34mm pitch at **Z104.5 — flush**, their crowns at the grate underside, in the clear
 channel between the two 2×1×0.120in (50.8 × 25.4mm) long beams, sitting **above the tray rim**.
 A welded 25 × 3mm flat-bar cross‑brace between the beams carries the ribbon at each support station.
 Off‑section each lane turns up the pinhole wall to its skid connection — the brown P‑02 line to

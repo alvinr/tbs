@@ -72,7 +72,7 @@ DRUM_CX, DRUM_CY, DRUM_R, DRUM_H = ov.DRUM_CX, ov.DRUM_CY, ov.DRUM_R, ov.DRUM_H_
 PANEL_CENTER_T = ov.PANEL_CENTER_T            # 120 — center-zone thickness (X)
 PANEL_CORNER_T = ov.PANEL_CORNER_T            # corner-zone thickness (report §2.1)
 PANEL_FLOOR_GAP = ov.PANEL_FLOOR_GAP          # 217 — center-zone leaf-bottom (= tbs_constants, via ov)
-from tbs_constants import PANEL_FLOOR_GAP_SIDE, FLOOR_PLATE_T
+from tbs_constants import PANEL_FLOOR_GAP_SIDE, FLOOR_PLATE_T, WALKWAY_GRATE_WALL_GAP, WALKWAY_FAR_INNER_YD
 from tbs_constants import (LT_SILL_H, LT_HEADER_H, LT_BEAM_NOTCH_DEG, LT_BRG_BORE, LT_BRG_W, LT_STUB_FLANGE_OD,
                            LT_STUB_FLANGE_T, LT_RETAINER_OD, LT_RETAINER_T, LT_DRUM_Z_BOT, LT_TBEAM_Z0,
                            LT_UBRG_ZC, LT_TOPRING_Z0, LT_TOPRING_H, LT_COLLAR_Z0, LT_COLLAR_H,
@@ -1112,9 +1112,9 @@ def walkways_partial():
     return '\n'.join([
         # (the door-end lift-out band moved to liftout_walkways() — a Panel Swing DC child
         #  that hides on swing; only the FIXED partial decks stay here)
-        ruby_box("Walkway Near (partial)", liftout_x, 0, full_z,
+        ruby_box("Walkway Near (partial)", liftout_x, WALKWAY_GRATE_WALL_GAP, full_z,
                  PARTIAL_X - liftout_x, ov.WALKWAY_W, t, color=draw.C_WALKWAY),
-        ruby_box("Walkway Far (partial)", x0, ov.WALKWAY_FAR_YD, full_z,
+        ruby_box("Walkway Far (partial)", x0, WALKWAY_FAR_INNER_YD, full_z,
                  w, ov.WALKWAY_W, t, color=draw.C_WALKWAY),
     ])
 

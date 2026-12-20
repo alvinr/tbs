@@ -55,7 +55,7 @@ component = draw.component
 C_WID, C_HGT, C_LEN, WALL_T = ov.C_WID, ov.C_HGT, ov.C_LEN, ov.WALL_T
 RIB = ov.CONTAINER_RIB_SPACING
 WK_W, WK_H, GRATE_T = ov.WALKWAY_W, ov.WALKWAY_H, ov.WALKWAY_GRATE_T
-WK_LEFT_X, WK_RIGHT_X, WK_FAR_YD = ov.WALKWAY_LEFT_X, ov.WALKWAY_RIGHT_X, ov.WALKWAY_FAR_YD
+WK_LEFT_X, WK_RIGHT_X = ov.WALKWAY_LEFT_X, ov.WALKWAY_RIGHT_X
 WK_NEAR_WIDE_XL, WK_NEAR_WIDE_XR = ov.WALKWAY_NEAR_WIDE_X_L, ov.WALKWAY_NEAR_WIDE_X_R
 WK_NEAR_WIDE_W = ov.WALKWAY_NEAR_WIDE_W
 WK_LEFT_WIDE_W, WK_LEFT_WIDE_YL, WK_LEFT_WIDE_YR = (
@@ -140,7 +140,7 @@ def walkway_labels():
     for x, y, z, text, dx, dy, dz in WALKWAY_POINT_LABELS + [
             (near4, 30, k.WALKWAY_H - k.WALKWAY_GRATE_T, "NEAR/FAR CANTILEVERS", -300, -1000, 450),
             (WK_NEAR_WIDE_XL - k.WALKWAY_TRANSITION_PLATE_W / 4, (WK_W + WK_NEAR_WIDE_W) / 2, k.WALKWAY_H - k.WALKWAY_GRATE_T,
-             f"TRANSITION PLATE ×2 ({k.WALKWAY_TRANSITION_PLATE_W}×{WK_NEAR_WIDE_W}×{k.WALKWAY_TRANSITION_PLATE_T}mm)\\ngrate panels butt on it (X{WK_NEAR_WIDE_XL} / X{WK_NEAR_WIDE_XR})",
+             f"TRANSITION PLATE ×2 ({k.WALKWAY_TRANSITION_PLATE_W}×{k.WALKWAY_ARM_REACH_WIDE - k.WALKWAY_WIDE_BRACKET_T}×{k.WALKWAY_TRANSITION_PLATE_T}mm)\\ngrate panels butt on it (X{WK_NEAR_WIDE_XL} / X{WK_NEAR_WIDE_XR})",
              -350, 600, 500)]:
         rows.append(
             f'anc = Geom::Point3d.new({draw.mm(x)}, {draw.mm(y)}, {draw.mm(z)})\n'
@@ -263,7 +263,7 @@ def _cantilever_parts(nm, x, wall_yd, sign, reach, wide, transition=False):
     arm_bot = k.WALKWAY_BRACKET_ARM_Z0             # 89.6 (grate bottom − arm depth)
     if transition:                                   # set down so plate top = the other arms' tops (deck level)
         arm_bot -= k.WALKWAY_TRANSITION_PLATE_T
-    rch = WK_NEAR_WIDE_W if wide else reach         # arm reach (500mm widened deck)
+    rch = k.WALKWAY_ARM_REACH_WIDE if wide else reach   # arm reach from the wall face (tip = the grate inner edge)
     rw  = k.WALKWAY_REINF_W_WIDE if wide else REINF_W   # exterior reinf plate W
     rh  = k.WALKWAY_REINF_H_WIDE if wide else REINF_H   #                       H
     bolt_pat = bolt_pat_wide if wide else bolt_pat_std
@@ -334,16 +334,16 @@ def near_cantilever_plates():
 def cantilevers(which="both"):
     """Near + far wall-cantilevered gusset brackets IN SITU, each shown with its
     full through-wall detail through the ghosted side walls. STANDARD brackets are
-    8mm plate / 170mm leg / 300mm arm with 3× M12 (triangular); the four WIDENED
+    8mm plate / 170mm leg / 310mm arm (WALKWAY_ARM_REACH) with 3× M12 (triangular); the four WIDENED
     brackets in the near EP/battery zone (X 1155–2629) are 10mm plate / 200mm leg /
-    500mm arm with 4× M12 (rectangular, matching walkway Sheet 7). `which` = "both"
+    510mm arm (WALKWAY_ARM_REACH_WIDE) with 4× M12 (rectangular, matching walkway Sheet 7). `which` = "both"
     (default) / "near" / "far" — this is the SINGLE bracket builder (the overview's
     `walkway_brackets()` delegates here so the two can't diverge)."""
     stations = cantilever_stations()
 
     # (label, wall Yd, inward sign, arm reach under that side's grate)
-    sides = [("Near", 0, +1, WK_W),
-             ("Far", C_WID, -1, C_WID - WK_FAR_YD)]
+    sides = [("Near", 0, +1, k.WALKWAY_ARM_REACH),
+             ("Far", C_WID, -1, k.WALKWAY_ARM_REACH)]
     if which == "near":
         sides = [sides[0]]
     elif which == "far":
@@ -429,8 +429,8 @@ def cantilever_types():
     parts = []
     parts += _floor_cant_type_parts(CT_SEAT_X, LC_STD - arm_x0, "short", int(LC_STD), LC_ARM_W)
     parts += _floor_cant_type_parts(CT_SEAT_LONG_X, LC_WIDE - arm_x0, "long", int(LC_WIDE), LC_ARM_WW)
-    parts += _cantilever_parts("Type Standard", CT_STD_X, 0, +1, WK_W, False)
-    parts += _cantilever_parts("Type Widened", CT_WIDE_X, 0, +1, WK_NEAR_WIDE_W, True)
+    parts += _cantilever_parts("Type Standard", CT_STD_X, 0, +1, k.WALKWAY_ARM_REACH, False)
+    parts += _cantilever_parts("Type Widened", CT_WIDE_X, 0, +1, k.WALKWAY_ARM_REACH_WIDE, True)
     # rev12 right-walkway support brackets (reuse the single-sourced overview builders):
     parts += _rwk_wall_cleat("Type RWk Cleat", CT_RWK_CLEAT_X, 0, 1)
     parts += fp_combined_corner_plate(0, 1, cx=CT_RWK_PLATE_X)
@@ -927,9 +927,9 @@ def walkway_brackets(which="both"):
 
     Triangular-gusset steel brackets bolted to the long side-wall ribs at
     CONTAINER_RIB_SPACING (457mm / 18") centers — the cantilevers the decks rest
-    on. STANDARD brackets are 8mm plate / 170mm leg / 300mm arm with 3× M12
+    on. STANDARD brackets are 8mm plate / 170mm leg / 310mm arm with 3× M12
     (triangular: 2 lower + 1 upper); the four WIDENED brackets in the near
-    EP/battery zone (X 1155–2629) are 10mm plate / 200mm leg / 500mm arm with
+    EP/battery zone (X 1155–2629) are 10mm plate / 200mm leg / 510mm arm with
     4× M12 (2×2 rectangular), per walkway Sheet 7. The RIGHT walkway is a
     cantilever-rectangle and the LEFT walkway is a removable lift-out, so neither is
     wall-cantilevered — they get no brackets here.

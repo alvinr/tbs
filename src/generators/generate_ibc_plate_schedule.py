@@ -530,7 +530,7 @@ def sheet3():
     draw_dim_h(ax, ix, ix + L10, iy + iw + 12, fmt_mm(L10), fs=5.5, font=FONT)
     draw_dim_v(ax, ix - 14, iy, iy + iw, fmt_in(iw), fs=5.2, font=FONT)
     leader(ax, ix + L10 / 2 + LT_STAY_RING_BASE_L / 2, iy + iw / 2, ix + L10 + 22, iy + iw / 2,
-           "3028T31 clip, W4\n(2in side along\nthe plate)", fs=5, font=FONT)
+           f"3028T31 clip, W4\n({fmt_in(LT_STAY_RING_BASE_L)} side along\nthe plate)", fs=5, font=FONT)
     ax.text(ix + L10 / 2, iy - 34, "INSIDE PLATE — 2 holes on the CL", fontsize=5.2, ha="center", **FONT, zorder=6)
     bxx, byy = ix, p10y + 12                                         # exterior backing plate
     bw10 = IBC_ENDWALL_BACKING_W

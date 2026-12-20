@@ -33,15 +33,17 @@ import generate_ibc_model as ib              # tote cap-port positions (single s
 from water_3d import water_3d                # live water.skp pipe routes (sheets 4–5 are projected from it)
 
 from tbs_title_block import title_block
-from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_in, LBL_BG,
+from tbs_drawing import (draw_dim_h, draw_dim_v, leader, draw_notes, fmt_mm, fmt_num, fmt_in, fmt_tube, LBL_BG,
                          valve_ball, valve_check,
                          draw_pipe_path as _tbs_pipe_path,
                          draw_pipe_end as _tbs_pipe_end)
+from tbs_constants import IBC_FRAME_RHS, IBC_FRAME_T, LT_STAY_RING_BASE_L
 from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z, IBC_MAT_T, IBC_MAT_STRIP_W, IBC_MAT_STRIP_L, IBC_MAT_N_STRIPS, IBC_CEILING_CLEARANCE_MM
 from tbs_constants import IBC_BAR_ZS, PUMP_PIPE_OD, PUMP_PIPE_WALL, IBC_CAP_D, STRAP_ASSY_WLL_KG, BLUE_SUPPLY_L
 from tbs_constants import (IBC_FRONT_BAR_W, IBC_FRONT_RAIL_H, IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, FLOOR_PLATE_T, CONTAINER_CORRUGATION_DEPTH,
                            EQPANEL_T as PLY_T)
 import ibc_frame_cutlist as cl              # frame weight + wall-hanger/cleat sizes (mirrors of the 3D tote_restraint)
+RHS_IN = fmt_tube(IBC_FRAME_RHS, IBC_FRAME_RHS, IBC_FRAME_T, mm=False)
 import ibc_frame_load as fl                 # tote tare
 from tbs_constants import DIAGRAM_DPI, FONT, BG, C_OUT, C_CL, C_DIM, C_STEEL, C_WALL, C_PIPE_FRESH, C_PIPE_RECYCLE, C_PIPE_WASTE
 from tbs_constants import (IBC_STRAP_PAIRS, IBC_ENDWALL_DRING_Z, IBC_ENDWALL_DRING_Z_CORR, ibc_endwall_ring_z, ibc_strap_pull_deg, IBC_ENDWALL_DRING_YDS, IBC_ENDWALL_DRING_OFF,
@@ -218,7 +220,7 @@ def sheet1():
                                fc=C_FRAME, ec=C_OUT, lw=1.2, zorder=7, alpha=al))
     leader(ax, ((ring_y0 + far_col_l - FRAME_RHS) / 2), (top_z - FRAME_RHS / 2),
            (far_col_l + 170), (top_z - 236),
-           "TOP + BOTTOM RINGS\n2×2×0.120in SHS — tie the near +\nfar uprights (back pair too)",
+           f"TOP + BOTTOM RINGS\n{RHS_IN} SHS — tie the near +\nfar uprights (back pair too)",
            color=C_FRAME, fs=6, ha="right", va="bottom", arrow_style="-|>", font=FONT)
 
     # Floor-anchor sub-plate (corridor only, between the uprights' outer faces) + the floor feet on it: each foot runs
@@ -262,7 +264,7 @@ def sheet1():
             ha="center", va="center", fontsize=6.5, color=C_CL, fontweight="bold", **FONT, zorder=15)
     leader(ax, (near_col_r + FRAME_RHS / 2), (top_z * 0.72),
            (near_col_r - 90), (top_z * 0.72 + 90),
-           f"DEEP-BOX FRONT UPRIGHTS\n2×2×0.120in SHS (x2, full height)\non flange feet (back pair {fmt_mm(cp.DEPTH)} behind)",
+           f"DEEP-BOX FRONT UPRIGHTS\n{RHS_IN} SHS (x2, full height)\non flange feet (back pair {fmt_mm(cp.DEPTH)} behind)",
            color=C_FRAME, fs=6, ha="left", va="bottom", arrow_style="-|>", font=FONT)
     leader(ax, (near_col_r - 60), (IBC_BAR_ZS[2] + FRAME_RHS),
            (near_col_r - 90), (1580),
@@ -506,7 +508,7 @@ def sheet2():
             [dp(XA, P[-2][1])[1], dp(P[-2][0], P[-2][1])[1], dp(P[-1][0], P[-1][1])[1]], color=C_STRAP, lw=2.5, zorder=7)
     lx = dp(C_LEN + cd + et + 75, 0)[0]
     leader(ax, *dp(xm + pt / 2, ryd + pw / 2), lx, dp(0, 128)[1],
-           f"INSIDE PLATE {fmt_in(pw)} × {fmt_in(pt)} × {fmt_mm(IBC_ENDWALL_PLATE_H)} A36;\n3028T31 clip (2in side VERTICAL) welded W4", color=C_OUT, fs=6,
+           f"INSIDE PLATE {fmt_in(pw)} × {fmt_in(pt)} × {fmt_mm(IBC_ENDWALL_PLATE_H)} A36;\n3028T31 clip ({fmt_in(LT_STAY_RING_BASE_L)} side VERTICAL) welded W4", color=C_OUT, fs=6,
            ha="left", va="center", arrow_style="-|>", font=FONT, relpos=(0, 0.5))
     leader(ax, *dp(C_LEN + cd / 2, ryd + WALL_SLEEVE_OD / 2), lx, dp(0, 86)[1],
            f"CRUSH SLEEVE {fmt_in(WALL_SLEEVE_OD)} OD DOM × ≈{fmt_mm(IBC_ENDWALL_SLEEVE_L)},\ncut to the measured end-wall hollow", color=C_OUT, fs=6,
@@ -957,7 +959,7 @@ def sheet4():
                                     fc=C_FRAME, ec=C_OUT, lw=1.3, zorder=7, alpha=0.9))
     leader(ax, (box_front_x + FRAME_RHS / 2), (far_col_l - FRAME_RHS),
            (box_front_x - 60), (far_col_l + 300),
-           f"DEEP 4-LEG BOX FRAME\n2×2×0.120in SHS — 4 uprights +\ntop/bottom rings (front X{box_front_x}\n+ back X{box_back_x}, {cp.DEPTH}mm deep)",
+           f"DEEP 4-LEG BOX FRAME\n{RHS_IN} SHS — 4 uprights +\ntop/bottom rings (front X{box_front_x}\n+ back X{box_back_x}, {cp.DEPTH}mm deep)",
            color=C_FRAME, fs=5.5, ha="right", va="bottom", arrow_style="-|>", font=FONT)
 
     # ── D-ring lashing points (on the FRONT retaining bars, at the box front) ──

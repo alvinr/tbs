@@ -113,7 +113,7 @@ text), authoritative voice, each capacity/coefficient cited.
 ## Phase B — Fastener + weld schedule — DONE 2026-08-14
 
 - [x] **Fastener schedule FA–WH** (report §3.4a/§3.5): FA1 floor-anchor sub-plate → cross-members, winged #14×3¼″ 410 SS self-driller (container-dependent count, driven from above) + FA2 foot-plate → sub-plate tapped boss, M12×30 ×16 (4/foot, snug + thread-locker); BC-C/BC-W bar→upright L-cleat → M12×65 18-8 SS ×16 (8 corridor-end BC-C + 8 wall-end BC-W, 1 horizontal bolt per cleat through the L leg + the bar's 50 mm web, ~50 N·m + anti-seize, nyloc); WH wall-hanger through-bolt → M12×70 Gr.8.8 ×16 (~90 N·m, plain nut + split-lock). Torques cited (Fastenal/Bossard/ITW-Buildex).
-- [x] **Weld schedule W1–W5** (report §3.5, sized in `ibc_frame_load.py`): W4 lashing-ring→bar 6 mm fillet (SF 9.1 vs strap WLL) + W3 cleat→upright 4 mm (SF 37) are load-checked; W1 upright↔ring 5 mm, W2 foot↔upright 6 mm, W5 hanger-seat↔pocket 4 mm are AWS D1.1 minimum practical fillets (frame load << capacity). Hangers are folded (not welded); backing plates loose (bolted).
+- [x] **Weld schedule W1–W5** (report §3.5, sized in `ibc_frame_load.py`): W4 lashing-ring→bar + W3 cleat→upright are load-checked; W1 upright↔ring, W2 foot↔upright (3mm, the wall thickness), W5 hanger-seat↔pocket 4 mm are AWS D1.1 minimum practical fillets (frame load << capacity). Hangers are folded (not welded); backing plates loose (bolted).
 - [x] Added as tables in `ibc-stacking-report.md` §3.5. (A dedicated fastening/weld detail SHEET is deferred to Phase D.)
 
 ## Phase C — Datum + tolerance scheme — DONE 2026-08-14

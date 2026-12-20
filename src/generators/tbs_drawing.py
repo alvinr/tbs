@@ -79,9 +79,12 @@ def fmt_in(mm: float) -> str:
     return f"{whole}{frac}in" if whole else f"{frac}in"
 
 
-def fmt_tube(w: float, h: float, t: float) -> str:
+def fmt_tube(w: float, h: float, t: float, mm: bool = True) -> str:
     """A tube/RHS stock section in inches with the mm in brackets: 2 × 1½ × 0.120in (50.8 × 38.1 × 3.05mm).
-    The wall is a gauge, so it prints in decimal inches, not as a fraction."""
+    The wall is a gauge, so it prints in decimal inches, not as a fraction. mm=False gives the compact label form
+    for a crowded leader: 2×1½×0.120in."""
+    if not mm:
+        return f"{fmt_in(w)[:-2]}×{fmt_in(h)[:-2]}×{t / 25.4:.3f}in"
     return (f"{fmt_in(w)[:-2]} × {fmt_in(h)[:-2]} × {t / 25.4:.3f}in "
             f"({fmt_num(w)} × {fmt_num(h)} × {fmt_num(t)}mm)")
 

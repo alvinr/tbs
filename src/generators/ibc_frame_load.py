@@ -197,8 +197,9 @@ def weld_schedule():
     cleat_dem, cleat_cap = w["W3"]
     lines.append(f"  {f'W3 front plate->upright (2x{fmt_num(IBC_FRAME_RHS)}mm)':<40}{f'{w3}mm':>6}{cleat_dem:>9.0f}{cleat_cap:>9.0f}{cleat_cap/cleat_dem:>7.1f}")
     lines.append(f"  BC-C/BC-W: {IBC_BC_SCREW_N}x #12-14 self-drillers per joint hold the bar in the L (no thrust path).")
-    lines.append("  W1 upright<->ring (5mm all-around), W2 foot-plate<->upright (6mm all-around),")
-    lines.append("  W5 hanger seat<->pocket (4mm) — minimum practical fillets; restraint load << capacity.")
+    L = IBC_WELD_LEG
+    lines.append(f"  W1 upright<->ring ({L['W1']}mm all-around), W2 foot-plate<->upright ({L['W2']}mm all-around),")
+    lines.append(f"  W5 hanger seat<->pocket ({L['W5']}mm) — minimum practical fillets; restraint load << capacity.")
     return "\n".join(lines)
 
 
@@ -620,6 +621,7 @@ def report_values():
         "w3_sf": f"{w['W3'][1] / w['W3'][0]:.0f}",
         "w4_demand_kn": f"{w['W4'][0] / 1000:.1f}",
         "w4_sf": f"{w['W4'][1] / w['W4'][0]:.1f}",
+        **{f"{k.lower()}_leg": f"{leg} mm" for k, leg in IBC_WELD_LEG.items()},
     }
 
 

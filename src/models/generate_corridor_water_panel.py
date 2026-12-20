@@ -19,6 +19,9 @@ import generate_sketchup_model as ov
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)
 import tbs_draw as draw                          # shared drawing/material primitives
 from tbs_constants import IBC_Z0_BOT, IBC_Z0_TOP, IBC_FRAME_TOP_Z
+from tbs_constants import IBC_BOX_DEPTH, ibc_endwall_ring_z
+from tbs_constants import IBC_ENDWALL_PLATED_YDS, IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_H, IBC_ENDWALL_PLATE_T, IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T, IBC_ENDWALL_BOLT_DZ, ibc_endwall_ring_x
+from tbs_constants import IBC_LASH_RING_YDS, IBC_LASH_RING_BAR_Z, IBC_STRAP_W, IBC_STRAP_T, IBC_STRAP_PAIRS, ibc_strap_path, LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W
 from tbs_constants import IBC_BC_CLEAT_T, IBC_BC_CLEAT_LEN, IBC_BC_SCREW_D, IBC_BC_SCREW_L, IBC_BC_SCREW_PITCH
 from tbs_constants import IBC_FRONT_BAR_W, IBC_FOOT_BOLT_EDGE, BUSH_4596K437, WASTE_IBC_Y, BLUE_IBC_Y, IBC_FAR_Y, IBC_D, IBC_H_STK_1000, IBC_CAP_D, IBC_CAP_TOP_Z, IBC_BOTTLE_TOP_Z, IBC_CAGE_RAIL_W, IBC_H_1000, IBC_STACK_CAP_CLEAR, IBC_VALVE_Z, IBC_DOSE_HOLE_D, IBC_DOSE_PLUG_D_TOP, IBC_DOSE_PLUG_L, BV_SMC250, BV_367G78, DV_SMC639, CV_SMC685, SV_3525N13, FA_4880K81, NIP_9173K31, PVC40_OD, TEE40_1IN, TEE40_HALF, PVC40_EL90_G, PVC40_EL90_H, MA_4880K61, FV_17FVSS050, LC_3225T27, WASHER_90295A218, LC_3225T251, LC_3225T34, C_PIPE_FITTING, PUMP_YD_SPAN, EXT_FILL_1_H, EXT_DRAIN_3_H, EXT_DRAIN_4_H, STEEL_ANGLE_LEG, STEEL_ANGLE_T, IBC_BAR_ZS, XPORT_BULK_FLANGE_D, XPORT_BULK_FLANGE_T, XPORT_BULK_L, XPORT_BULK_NUT_T, XPORT_ADAPTER_L, XPORT_ADAPTER_D, XPORT_NPT_ENGAGE, XPORT_CAP_D, XPORT_CAP_L, XPORT_BOX_T, XPORT_BOX_FLANGE, XPORT_BOX_CLR, XPORT_BOX_Z0, XPORT_BOX_Z1
 
@@ -30,9 +33,9 @@ TOP_Z   = IBC_FRAME_TOP_Z                # 2280 — frame top (frame-bound: it d
 # the fan so it can't drift (was DV_Z+DVB=2191, a stale Phase-1 tie to the now-relocated DV-02).
 PANEL_TOP_Z = 1900   # rear panel top: clear under Fan A's baffle duct and the ceiling cable lanes
 YD_NEAR, YD_FAR = 1046, 1316             # plumbing-corridor edges
-FRONT_X = ov.IBC_COL_X - 20              # 4654 — front uprights on the wall-bar line
-DEPTH   = 450                            # deep box (≈⅓ tote depth)
-BACK_X  = FRONT_X + DEPTH                 # 5104 — the REAR panel plane (pumps mount here, face -X)
+FRONT_X = ov.IBC_COL_X - 20              # 4673 — front uprights on the wall-bar line
+DEPTH   = IBC_BOX_DEPTH                  # deep box (≈⅓ tote depth)
+BACK_X  = FRONT_X + DEPTH                 # 5123 — the REAR panel plane (pumps mount here, face -X)
 EQT     = ov.EQPANEL_T                    # 18mm ply
 
 # Frame base + FRONT bottom Yd-rail X-center, hoisted to module scope so the 2D corridor
@@ -49,6 +52,7 @@ RAIL_YD_Y0 = YD_NEAR + S + ((YD_FAR - S) - (YD_NEAR + S) - RAIL_YD_L) / 2
 RAIL_X_X0  = FRONT_X + S + (BACK_X - (FRONT_X + S) - RAIL_X_L) / 2
 C_BOLT  = "#3A3A42"
 C_HANDLE = "#C0202A"                      # red diverter handle
+C_STRAP = "#C08020"                       # tote transport strap (2in webbing)
 C_SPOUT = "#3C3F44"                       # dark-gray Sch80 PVC sample spout
 
 # ── Under-walkway pipe RIBBON (rev11) ────────────────────────────────────────
@@ -85,7 +89,7 @@ RIBBON_SUP_TOP_Z = round(RIBBON_Z - ov.PUMP_PIPE_OD / 2, 2)  # bar top = the flu
 # which ends at X4599) into the corridor.  A flush under-beam crossing is impossible — the carriage crown (Z66)
 # to beam soffit (Z80) gap is 14mm < the 21mm pipe — so the beam is notched rather than the pipe dipped.
 RIBBON_BEAM_X  = (ov.RWK_X_R - 40, ov.RWK_X_R)  # 4589-4629 — outer long beam span (the notched member)
-RIBBON_SLOT_X  = ov.PROC_TRAY_X_R + 12          # 4641 — drop lane in the tray-edge↔upright gap (X4629-4654,
+RIBBON_SLOT_X  = ov.PROC_TRAY_X_R + 12          # 4641 — drop lane in the tray-edge↔upright gap (X4629-4673,
 #   clear Z16-150), PAST the carriage travel (X≤4599); each corridor exit drops here, never over the tray.
 BLUE_TRUNK_HANDOFF_X = RIBBON_SLOT_X + 50        # 4691 — 50mm +X of the slot so the drop clears the X4 pickup (X4637); PAST the tray
 BLUE_TRUNK_HANDOFF_Z = RIBBON_Z + 50            # the corridor trunk hands off 50mm above the ribbon; the ribbon run carries the elbow
@@ -294,7 +298,6 @@ def tote_restraint():
     # loaded case: 1/tier fails SF 0.75, 2/tier gives SF 1.49 bar-alone / 3.97 with the friction mat).
     bar_zs = IBC_BAR_ZS                    # bottom tier pair + top tier pair; each bar has its
     #   OWN hanger, so the pair is spread ~450mm to give each hanger's straddling bolts wrench clearance
-    tier_zs = IBC_BAR_ZS[::2]              # lower bar of each tier — D-ring reference
     hp_t = 4                               # wall-hanger back-plate thickness (Yd) — bars butt it, not the wall
     # Bars BUTT the corridor uprights (corridor end) AND the wall-hanger back plates (wall end) — each bar
     # ends at its mating face, not overlapping through, so both the cleated + hung joints read as joined.
@@ -313,14 +316,12 @@ def tote_restraint():
             p.append(draw.ruby_box("Bar cleat leg (BC-C)", front_x, leg_y0, bz - lt, bar_d, llen, lt, color=draw.C_STEEL))          # horizontal leg UNDER the bar
             p.append(draw.ruby_box("Bar cleat front plate (BC-C/W3)", front_x - lt, fp_y0, bz - lt, lt, llen + S, bar_h + lt, color=draw.C_STEEL))  # on the bar + upright FRONT (−X) faces, welded to the upright
             p += front_plate_screws("BC-C", cor_yd + wdir * llen / 2, bz)
-    # D-ring lashing holders — 4 per tier × 2 tiers = 8 (matches ibc-frame drawing §4.1); on the LOWER
-    # bar of each tier (one per tier) so the ring count stays 8 despite the doubled bars.
+    # D-ring lashing holders — the 4 strap front ends, on the top tier's lower bar (the bottom tier carries no strap).
     # Yd positions clear of the corridor-end cleat legs (near leg 956–1046, far leg 1316–1406) so the
-    # D-ring holders don't intersect them (was 520/940/1422/1842 — the 940 + 1422 rings touched the cleats).
-    for ydh in (520, 900, 1462, ov.C_WID - 520):
-        for bz in tier_zs:
-            p.append(draw.ruby_cylinder("D-Ring Holder", front_x - 6, ydh, bz + bar_h / 2, 16, 10,
-                                      color=draw.C_STEEL, axis="x"))
+    # D-ring holders don't intersect them; the inner pair also sets where its strap crosses the top (IBC_LASH_RING_YD_IN).
+    for ydh in IBC_LASH_RING_YDS:
+        p.append(draw.ruby_cylinder("D-Ring Holder", front_x - 6, ydh, IBC_LASH_RING_BAR_Z + bar_h / 2, 16, 10,
+                                  color=draw.C_STEEL, axis="x"))
     # Wall joist hangers — ONE identical 2-bolt hanger per bar (symmetric pair, fab-identical), each
     # through-bolted (2× M12×70) to its own exterior backing plate. 8 hangers × 2 bolts = 16 wall
     # penetrations (same as the old 4 hangers × 4 bolts); each bar-end carries only ¼ of the tote
@@ -357,7 +358,56 @@ def tote_restraint():
             for bolt_z in (bolt_lo, bolt_hi):   # 2 through-bolts, ≥50mm clear of the bar + seat
                 p.append(draw.ruby_bolt("IBC Wall Through-Bolt M12", ecx, bolt_cy, bolt_z, 58, radius=7,
                                       axis="y", color=C_BOLT, head="far", nut="base"))  # head outside, nut inside
+    p += tote_straps()
     return "\n".join(p)
+
+
+def endwall_dring(yd):
+    """Weld-on D-ring (McMaster 3028T31) on the sealed end wall beside a stack's back corner: clip vertical in the gap,
+    ring pulled out −X along the gap by its strap (it swings in plan about the vertical straight leg). Where plated
+    (IBC_ENDWALL_PLATED_YDS — all four) the clip is welded to an inside plate through-bolted (2× M12, heads outside,
+    nuts inside) to an exterior backing plate across the end wall — the wall-hanger joint. The corridor pair sits low,
+    under the X-port box (ibc_endwall_ring_z)."""
+    bh, bl, bw = LT_STAY_RING_BASE_H, LT_STAY_RING_BASE_L, LT_STAY_RING_BASE_W
+    z, xm = ibc_endwall_ring_z(yd), ibc_endwall_ring_x(yd)
+    x_leg = xm - bh / 2
+    p = [draw.ruby_box("End-wall D-ring 3028T31 clip", xm - bh, yd - bw / 2, z - bl / 2, bh, bw, bl, color=draw.C_STEEL),
+         draw.ruby_d_ring_3028t31("End-wall D-ring 3028T31", lambda u, v: (x_leg - v, yd, z + u))]
+    if yd in IBC_ENDWALL_PLATED_YDS:
+        pw, ph = IBC_ENDWALL_PLATE_W, IBC_ENDWALL_PLATE_H
+        p.append(draw.ruby_box("End-wall D-ring inside plate", xm, yd - pw / 2, z - ph / 2, IBC_ENDWALL_PLATE_T, pw, ph,
+                               color=draw.C_STEEL))
+        ew, et = IBC_ENDWALL_BACKING_W, IBC_ENDWALL_BACKING_T
+        ey0 = min(max(yd - ew / 2, 0), ov.C_WID - ew)                  # kept on the end wall, clear of the corner
+        xo = ov.C_LEN + ov.WALL_T
+        p.append(draw.ruby_box("End-wall D-ring backing plate (ext)", xo, ey0, z - ph / 2, et, ew, ph, color=draw.C_STEEL))
+        for bz in (z - IBC_ENDWALL_BOLT_DZ, z + IBC_ENDWALL_BOLT_DZ):
+            p.append(draw.ruby_bolt("End-wall D-ring through-bolt M12", xm, yd, bz, IBC_ENDWALL_PLATE_T + ov.WALL_T + et,
+                                    radius=6, axis="x", color=C_BOLT, head="far", nut="base"))   # nut inside, head outside
+    return p
+
+
+def tote_straps():
+    """The 4 transport straps (2 per stack) + their end-wall D-rings, on the shared ibc_strap_path(). Each strap is drawn
+    as a flat 2in band, one quad per run, lying on the face it crosses (front face, cage top, stack side)."""
+    p = []
+    w, t = IBC_STRAP_W, IBC_STRAP_T
+    for i, (fyd, ryd) in enumerate(IBC_STRAP_PAIRS):
+        p += endwall_dring(ryd)
+        pts = ibc_strap_path(fyd, ryd)
+        out_s = 1 if ryd > pts[3][1] else -1
+        normals = [(-1, 0, 0), (-1, 0, 0), (0, 0, 1)] + [(0, out_s, 0)] * (len(pts) - 4)
+        for j, (a, b, n) in enumerate(zip(pts, pts[1:], normals)):
+            d = [b[k] - a[k] for k in range(3)]
+            c = (n[1] * d[2] - n[2] * d[1], n[2] * d[0] - n[0] * d[2], n[0] * d[1] - n[1] * d[0])
+            cl = math.sqrt(sum(v * v for v in c))
+            h = [v / cl * w / 2 for v in c]
+            a0, a1 = tuple(a[k] - h[k] for k in range(3)), tuple(a[k] + h[k] for k in range(3))
+            b0, b1 = tuple(b[k] - h[k] for k in range(3)), tuple(b[k] + h[k] for k in range(3))
+            nm = f"IBC tote strap {i + 1} run {j + 1}"
+            p.append(draw.ruby_tri(f"{nm}a", a0, a1, b1, t, color=C_STRAP))
+            p.append(draw.ruby_tri(f"{nm}b", a0, b1, b0, t, color=C_STRAP))
+    return p
 
 
 # Cut-defining Z/X bounds of the ply shirt + drain-riser spine — named so the Plywood Cut Sheets
@@ -436,7 +486,7 @@ def rear_panel(part="all"):
 
 
 # ── corridor-panel equipment placement (equipment hangs −X off the rear panel) ──
-FACE_X = BACK_X                          # 5104 — rear-panel plane; equipment hangs −X toward the mouth
+FACE_X = BACK_X                          # 5123 — rear-panel plane; equipment hangs −X toward the mouth
 COL_L  = YD_NEAR + 63                    # 1109 — left (Brown-side) pump column
 COL_R  = 1241                            # far-face X-port lane (P-05→X3 Brown + P-03→X4 waste) = PORT_TURN_YD_OUT − 2 elbows, so the
 #   port-turn → lane jog gets two full elbow tangents; 6.5mm block off the spine +Yd face (deferred: <18mm, spine review)
@@ -506,7 +556,7 @@ MOUTH_RECYCLE_Z = 160  # P-02→ACC-02 crossing of the corridor mouth: over the 
                                           # riser + DV-02 drop both clamp to the spine and only the tote-entry
                                           # stub leaves it.  DV-01 (wall) + DV-02 join here → one entry.
 GAPX  = ov.PROC_TRAY_X_R + 12             # 4641 — in the gap between the tray right edge (4629) and the
-                                          # frame upright (4654): the ONLY place to cross between the
+                                          # frame upright (4673): the ONLY place to cross between the
                                           # outside-rim strip (Yd<80) and the corridor (Rule 5a, around the
                                           # tray).  Cross HORIZONTALLY here at a z clear of the FP rail (z510).
 TRAY_STRIP_Y = 60                         # outside the tray near rim (Yd80): the around-the-rim run lane
@@ -974,7 +1024,7 @@ X1_TAB_Z1 = X1_CROSS_Z - RP - 10    # upper spine's riser tab top: just under th
 # Shared SURFACE perimeter lane for the two pipes that can't pass under the IBC tote / walkway grate
 # (the tray-sump→P-04 suction and the DV-01 blue recycle): both run ON the walkway surface along the
 # IBC −X face, STACKED in Z.  The lane sits above the FP bottom rail (z190) and just clear of the
-# corridor-frame front upright (x4654).
+# corridor-frame front upright (x4673).
 SUCT_SURF_Z = ov.WALKWAY_H + 75            # 205 — brown suction height; blue recycle stacks +30 above
 SUCT_XLANE  = ov.RAIL_X_R - 14             # 4635 — tray–IBC gap lane (−X clear of the blue supply-trunk drop at X4670)
 # ── BACK-OF-PANEL routing: LONG vertical risers run BEHIND the rear panel (no pump ports there),

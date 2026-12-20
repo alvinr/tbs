@@ -696,7 +696,8 @@ def axle():
     bolted at both ends + a thrust collar the assembly rests on. Carries the swing
     cantilever (σ≈113 MPa, SF≈3.1 on a 355 MPa yield)."""
     from tbs_constants import (PIVOT_PLATE_W as PW, PIVOT_PLATE_D as PD, PIVOT_PLATE_T as PT,
-                               PIVOT_PLATE_BOLT_DX as BDX, PIVOT_PLATE_BOLT_DY as BDY, FLOOR_PLATE_T)
+                               PIVOT_PLATE_BOLT_DX as BDX, PIVOT_PLATE_BOLT_DY as BDY, FLOOR_PLATE_T,
+                               M12_SPLIT_T, PIVOT_FLOOR_BOLT_L, PIVOT_WELD_NUT_H, PIVOT_WELD_NUT_AF)
     c = C_STEEL
     r = ov.PIVOT_POST_OD / 2.0                       # 44.5
     z0 = FLOOR_PLATE_T                               # post + floor plate stand ON the left floor-anchor sub-plate
@@ -707,10 +708,14 @@ def axle():
         ruby_box("Pivot roof mount plate", x0, y0, C_HGT - PT, PW, PD, PT, color=c),
         ruby_cylinder("Pivot thrust collar", PIVOT_X, PIVOT_YD, PIVOT_COLLAR_Z0, PIVOT_COLLAR_OD // 2, PIVOT_COLLAR_H, color=c, axis="z"),
     ]
-    for dx in (-BDX, BDX):                           # 4× M12 through the mount plate, threaded into the tapped sub-plate
+    for dx in (-BDX, BDX):                           # 4× M12×45 through the mount plate + sub-plate into a weld nut under it
         for dy in (-BDY, BDY):
-            p.append(draw.ruby_bolt("Pivot plate → sub-plate bolt M12", PIVOT_X + dx, PIVOT_YD + dy, 0, z0 + PT,
-                                    radius=PIVOT_PLATE_BOLT_D // 2, axis="z", color="#3A3A42", head="far", nut=None))
+            bx, by = PIVOT_X + dx, PIVOT_YD + dy
+            p.append(draw.ruby_bolt("Pivot plate → sub-plate bolt M12", bx, by, z0 + PT + M12_SPLIT_T - PIVOT_FLOOR_BOLT_L,
+                                    PIVOT_FLOOR_BOLT_L - M12_SPLIT_T, radius=PIVOT_PLATE_BOLT_D // 2, axis="z", color="#3A3A42",
+                                    head="far", nut=None))
+            p.append(draw.ruby_hex_nut("Pivot floor weld nut M12 (DIN 929)", bx, by, -PIVOT_WELD_NUT_H,
+                                       PIVOT_WELD_NUT_AF, PIVOT_WELD_NUT_H, axis="z", color="#3A3A42"))
     return '\n'.join(p)
 
 

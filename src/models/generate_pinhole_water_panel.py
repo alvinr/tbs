@@ -23,6 +23,7 @@ import tbs_draw as draw                          # shared drawing/material primi
 import generate_corridor_water_panel as cp
 import generate_spraybar_model as sb        # owns spray_bar() (Phase 1)
 from tbs_constants import IBC_H_STK_1000
+from tbs_constants import PROC_TRAY_GUTTER_W, PROC_TRAY_SUMP_W, tray_gutter_floor_z, tray_rim_top_z
 from tbs_constants import PRINTS_NO_RECYCLE, PRINTS_PER_RESUPPLY, RECYCLE_SUPPLY_GAIN_PCT, PWP_SV02_Z, STEEL_ANGLE_LEG, STEEL_ANGLE_T
 import generate_ibc_model as ib                 # owns ibc_stack() (Phase 1)        # the new corridor plumbing panel (same connected system)
 
@@ -147,50 +148,66 @@ def other_equipment():
 
 
 def processing_tray(alpha=None):
-    """Processing tray — RAISED, dual-axis-sloped 304 SS welded pan (tilted floor + rim)
-    on a tapered HDPE shim base, holding a translucent chemistry bath.  The low corner
-    (near-right / IBC side = the sump) sits at Z=ov.PROC_TRAY_FLOOR_Z_LOW so the sump bottom
-    rests on the container floor; the pan rises 1:200 in BOTH axes to the far-left corner
-    (see ov.tray_floor_z / tray_rim_top_z).
+    """Processing tray — RAISED 304 SS welded pan on a tapered HDPE shim base, holding a translucent chemistry bath.
+    The floor falls 1:200 in Yd only (far rim high → near rim low, level across X; ov.tray_floor_z). A near-rim GUTTER
+    (PROC_TRAY_GUTTER_W wide, recessed below the floor) collects that fall and falls 1:200 inward from each end
+    (tray_gutter_floor_z) to the center pickup well at X=PROC_TRAY_DRAIN_X, whose bottom rests on the container floor (Z0).
+    The rims ride the sloped pan (tray_rim_top_z); the near rim and the side rims drop to the gutter floor.
 
     SINGLE OWNER of the tray geometry — the spray-bar model calls this with `alpha` set to draw
-    the SAME sloped pan as a faint CONTEXT ghost (so the gantry reads inside the real tray).
-    `alpha=None` (default) = solid detail — byte-identical to the original overview output."""
+    the SAME pan as a faint CONTEXT ghost (so the gantry reads inside the real tray)."""
     xl, xr = ov.PROC_TRAY_X_L, ov.PROC_TRAY_X_R
     yn, yf = ov.PROC_TRAY_YD_NEAR, ov.PROC_TRAY_YD_FAR
     tray_w, tray_d = xr - xl, yf - yn
-    sheet_t, rim_t = ov.SPRAY_BAR_TRAY_FLOOR, 2
-    zc = ov.PROC_TRAY_FLOOR_Z_LOW                       # low-corner floor top = shim base top
+    t, rim_t = ov.SPRAY_BAR_TRAY_FLOOR, 2
+    zc = ov.PROC_TRAY_FLOOR_Z_LOW
+    yg = yn + PROC_TRAY_GUTTER_W                       # gutter inboard edge — the sloped floor starts here
+    zfg = ov.tray_floor_z(xl, yg)                      # floor top along the gutter edge (level across X)
+    w0, w1 = ov.PROC_TRAY_DRAIN_X - PROC_TRAY_SUMP_W / 2, ov.PROC_TRAY_DRAIN_X + PROC_TRAY_SUMP_W / 2
+    gz = tray_gutter_floor_z
     a_shim = 0.9 if alpha is None else alpha         # ghost mode fades every part uniformly
     a_bath = 0.45 if alpha is None else alpha
+    # gutter sheet along X (x, z): its top falls to the well, the well floor sits on Z0; `under` = its underside
+    top = [(xl, gz(xl)), (w0, gz(w0)), (w0, t), (w1, t), (w1, gz(w1)), (xr, gz(xr))]
+    under = [(xr, gz(xr) - t), (w1 + t, gz(w1 + t) - t), (w1 + t, 0), (w0 - t, 0), (w0 - t, gz(w0 - t) - t), (xl, gz(xl) - t)]
 
     parts = []
-    # Tapered HDPE shim base — raises the pan so the 20mm sump well bottom rests on Z0
-    parts.append(draw.ruby_box("Tray Shim Base",
-                          xl, yn, 0, tray_w, tray_d, zc - sheet_t,
-                          color="#D8CFBC", alpha=a_shim))
-    # Welded pan FLOOR — dual-axis-tilted plane (two triangles at the true corner Z's)
-    c_nl = [xl, yn, ov.tray_floor_z(xl, yn)]
-    c_nr = [xr, yn, ov.tray_floor_z(xr, yn)]
+    # Tapered HDPE shim base — under the sloped floor, and two wedges under the gutter either side of the well
+    parts.append(draw.ruby_box("Tray Shim Base", xl, yg, 0, tray_w, yf - yg, zc - t, color="#D8CFBC", alpha=a_shim))
+    parts.append(draw.ruby_prism("Tray Shim Base (gutter, left)", [(xl, 0), (w0 - t, 0), under[4], under[5]], yn,
+                                 PROC_TRAY_GUTTER_W, color="#D8CFBC", alpha=a_shim, axis="y"))
+    parts.append(draw.ruby_prism("Tray Shim Base (gutter, right)", [(w1 + t, 0), (xr, 0), under[0], under[1]], yn,
+                                 PROC_TRAY_GUTTER_W, color="#D8CFBC", alpha=a_shim, axis="y"))
+    # Welded pan FLOOR — the Yd-sloped plane from the gutter edge to the far rim (two triangles at the true corner Z's)
+    c_nl = [xl, yg, zfg]
+    c_nr = [xr, yg, zfg]
     c_fr = [xr, yf, ov.tray_floor_z(xr, yf)]
     c_fl = [xl, yf, ov.tray_floor_z(xl, yf)]
-    parts.append(draw.ruby_tri("Processing Tray Floor A", c_nl, c_nr, c_fr, -sheet_t, color=draw.C_TRAY, alpha=alpha))
-    parts.append(draw.ruby_tri("Processing Tray Floor B", c_nl, c_fr, c_fl, -sheet_t, color=draw.C_TRAY, alpha=alpha))
-    # Rims — walls on the raised, tilted pan (each placed at the local floor Z for its edge)
-    znr = ov.tray_floor_z((xl + xr) / 2, yn); zfr = ov.tray_floor_z((xl + xr) / 2, yf)
-    zlr = ov.tray_floor_z(xl, (yn + yf) / 2); zrr = ov.tray_floor_z(xr, (yn + yf) / 2)
-    parts.append(draw.ruby_box("Tray Rim Near", xl, yn, znr, tray_w, rim_t, ov.PROC_TRAY_RIM, color=draw.C_TRAY, alpha=alpha))
-    parts.append(draw.ruby_box("Tray Rim Far",  xl, yf - rim_t, zfr, tray_w, rim_t, ov.PROC_TRAY_RIM, color=draw.C_TRAY, alpha=alpha))
-    parts.append(draw.ruby_box("Tray Rim Left", xl, yn, zlr, rim_t, tray_d, ov.PROC_TRAY_RIM, color=draw.C_TRAY, alpha=alpha))
-    parts.append(draw.ruby_box("Tray Rim Right", xr - rim_t, yn, zrr, rim_t, tray_d, ov.PROC_TRAY_RIM, color=draw.C_TRAY, alpha=alpha))
+    parts.append(draw.ruby_tri("Processing Tray Floor A", c_nl, c_nr, c_fr, -t, color=draw.C_TRAY, alpha=alpha))
+    parts.append(draw.ruby_tri("Processing Tray Floor B", c_nl, c_fr, c_fl, -t, color=draw.C_TRAY, alpha=alpha))
+    # Near-rim gutter: its floor + the center pickup well (one folded sheet), and the step up to the sloped floor
+    parts.append(draw.ruby_prism("Processing Tray Gutter", top + under, yn + rim_t, PROC_TRAY_GUTTER_W - rim_t - t,
+                                 color=draw.C_TRAY, alpha=alpha, axis="y"))
+    parts.append(draw.ruby_prism("Processing Tray Gutter Step", [(xl, zfg), (xr, zfg)] + under, yg - t, t,
+                                 color=draw.C_TRAY, alpha=alpha, axis="y"))
+    # Rims — walls on the raised pan, riding the sloped floor; the near + side rims drop to the gutter floor
+    rim_top = tray_rim_top_z
+    parts.append(draw.ruby_prism("Tray Rim Near", [(xl, rim_top(xl, yn)), (xr, rim_top(xr, yn))] + under, yn, rim_t,
+                                 color=draw.C_TRAY, alpha=alpha, axis="y"))
+    zfr = ov.tray_floor_z((xl + xr) / 2, yf)
+    parts.append(draw.ruby_box("Tray Rim Far", xl, yf - rim_t, zfr, tray_w, rim_t, ov.PROC_TRAY_RIM, color=draw.C_TRAY, alpha=alpha))
+    for nm, rx in (("Left", xl), ("Right", xr - rim_t)):
+        ze = gz(rx) - t
+        parts.append(draw.ruby_prism(f"Tray Rim {nm}", [(yn, ze), (yg, ze), (yg, zfg - t), (yf, ov.tray_floor_z(rx, yf) - t),
+                                                        (yf, rim_top(rx, yf)), (yn, rim_top(rx, yn))], rx, rim_t,
+                                     color=draw.C_TRAY, alpha=alpha, axis="x"))
     # Translucent chemistry bath inside the rims (at the raised level)
     zb = ov.tray_floor_z((xl + xr) / 2, (yn + yf) / 2)
     parts.append(draw.ruby_box("Chemistry Bath",
                           xl + rim_t, yn + rim_t, zb,
                           tray_w - 2 * rim_t, tray_d - 2 * rim_t,
-                          ov.PROC_TRAY_RIM - sheet_t - 8, color=draw.C_BATH, alpha=a_bath))
+                          ov.PROC_TRAY_RIM - t - 8, color=draw.C_BATH, alpha=a_bath))
     return '\n'.join(parts)
-
 
 
 # Flat-T red-handle 3-way diverter — shared with the corridor module (DV-01 on the wall,

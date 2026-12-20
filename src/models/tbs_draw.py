@@ -1054,3 +1054,15 @@ def model_uid(name):
     if not uid:
         raise SystemExit(f"model_uid: no uid for model '{name}' in dependencies.yml")
     return uid
+
+
+def ruby_d_ring_3028t31(name, to_world, color=C_STEEL):
+    """McMaster 3028T31 weld-on D-ring: its rod as pipe segments along the bought ring's centerline. to_world(u, v)
+    maps the ring's local frame (u along the straight leg, v away from it toward the D) to world (x, y, z). The clip
+    is drawn by the caller (it sits on whatever face the ring is welded to)."""
+    from tbs_drawing import d_ring_path
+    from tbs_constants import LT_STAY_RING_ROD
+    pts = [to_world(u, v) for u, v in d_ring_path(0.0, n_arc=12)]
+    out = [ruby_pipe(f"{name} rod", a, b, LT_STAY_RING_ROD / 2, color=color, n=10) for a, b in zip(pts, pts[1:])]
+    out.append(ruby_pipe(f"{name} straight leg", pts[-1], pts[0], LT_STAY_RING_ROD / 2, color=color, n=10))
+    return "\n".join(out)

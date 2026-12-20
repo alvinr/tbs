@@ -1,5 +1,5 @@
-routing-sources-sha: 48bc48a3b216
-model=construction  pipes=2474 solids=1373  interferences=0
+routing-sources-sha: 6546b278f4ca
+model=construction  pipes=2474 solids=1695  interferences=0
 pipe-on-pipe crossings=12
   PIPE  J1 screw M8 flat-head (plate → spacer, flush
     x  PIPE  Z-bar spacer J1 (carriage plate → green bar)  cross (4583,2265,184)  centerline 10mm < 16mm

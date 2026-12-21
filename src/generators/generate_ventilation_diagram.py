@@ -23,7 +23,9 @@ from tbs_constants import (
     FAN_DIAM, DUCT_DEPTH, DUCT_HEIGHT,
     EVAP_DUCT_Z, EVAP_DUCT_X, EVAP_DUCT_D, C_HGT, C_LEN, WALL_T,
     EVAP_BOX_X0, EVAP_BOX_X1, EVAP_BOX_Z0, EVAP_BOX_Z1, EVAP_BOX_D, EVAP_BOX_T, EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP,
-    EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_COUPLING_IN,
+    EVAP_SEAT_L, EVAP_COUPLING_L, EVAP_BOX_YD0, EVAP_BOX_FRONT_YD, EVAP_BOX_FLANGE, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W,
+    EVAP_WALL_BAR_L, EVAP_WALL_BOLT_DX, EVAP_WALL_BOLT_D, EVAP_WALL_BOLT_L, EVAP_WALL_WASHER_T, EVAP_WALL_BOLT_TAIL,
+    EVAP_STUB_OD, EVAP_STUB_RECESS, EVAP_STUB_L, EVAP_PLATE_HOLE_D, EVAP_WALL_HOLE_D, CONTAINER_CORRUGATION_DEPTH,
     DIAGRAMS_DIR,
     SWUNG_DOOR_CLEARANCE_MM,
 )
@@ -939,71 +941,116 @@ def draw_sheet4():
 # SHEET 5 — Cooler-inlet light-trap baffle box (fab blueprint · monochrome)
 # ─────────────────────────────────────────────────────────────────────────────
 def draw_sheet5():
-    # MILLIMETRES, aspect-equal. SECTION A-A: Yd across (wall at 0, room to the right), Z up from the box floor.
+    # MILLIMETRES, aspect-equal. SECTION A-A: Yd across (wall inner flats at 0, room to the right), Z up from the box floor.
     # FRONT VIEW: X across from the box's left edge, Z up from the box floor. Both 1:1.
     C = "#1A1A1A"; CL = "#2060A0"
     W, H, D, T = EVAP_BOX_X1 - EVAP_BOX_X0, EVAP_BOX_Z1 - EVAP_BOX_Z0, EVAP_BOX_D, EVAP_BOX_T
     BY, GAP, R = EVAP_BAFFLE_YD, EVAP_BAFFLE_GAP, EVAP_DUCT_D / 2
     IZ, IX = EVAP_DUCT_Z - EVAP_BOX_Z0, EVAP_DUCT_X - EVAP_BOX_X0
+    Y0, FL, BT, BW, BL = EVAP_BOX_YD0, EVAP_BOX_FLANGE, EVAP_WALL_BAR_T, EVAP_WALL_BAR_W, EVAP_WALL_BAR_L
+    WD, RS, RH = CONTAINER_CORRUGATION_DEPTH, EVAP_STUB_OD / 2, EVAP_WALL_HOLE_D / 2
+    SY0, SY1 = -(WD - EVAP_STUB_RECESS), Y0 + T + EVAP_SEAT_L          # stub ends (Yd)
+    ZB, ZT = -FL / 2, H + FL / 2                                         # flange / bar / bolt centers (Z from the box floor)
     TT = 4                                       # sheet drawn 4mm thick so it reads (real T in the notes)
-    FX = 470                                     # front view origin (plot x)
+    FX = 600                                     # front view origin (plot x)
     fig, ax = plt.subplots(figsize=(22, 14), dpi=DIAGRAM_DPI)
     fig.patch.set_facecolor("white"); ax.set_facecolor("white")
     ax.set_aspect("equal"); ax.axis("off")
-    ax.set_xlim(-260, 1180); ax.set_ylim(-470, 780)
+    ax.set_xlim(-340, 1340); ax.set_ylim(-560, 800)
     # ── SECTION A-A ──────────────────────────────────────────────────────────
-    ax.text(D / 2 - 40, H + 120, "SECTION A-A — AT THE INLET CENTER", ha="center", fontsize=12, fontweight="bold", color=C)
-    ax.add_patch(mpatches.Rectangle((-WALL_T, -60), WALL_T, H + 140, fc="#D8D8D8", ec=C, lw=0.8, hatch="xx"))
-    ax.text(-WALL_T / 2, -75, "CONTAINER\nWALL", ha="center", va="top", fontsize=7, color=C)
-    for x, y, w, h in ((0, 0, TT, H), (D - TT, 0, TT, H), (0, 0, D, TT), (0, H - TT, BY + TT, TT), (BY, GAP, TT, H - GAP)):
+    ax.text(Y0 + D / 2 - 40, H + 140, "SECTION A-A — AT THE INLET CENTER", ha="center", fontsize=12, fontweight="bold", color=C)
+    for z0, z1 in ((-80, IZ - RH), (IZ + RH, H + 80)):                  # wall band, cut by the Ø hole
+        ax.add_patch(mpatches.Rectangle((-WD, z0), WD, z1 - z0, fc="#D8D8D8", ec=C, lw=0.8, hatch="xx"))
+    ax.text(-WD - 5, -95, f"CONTAINER WALL\n(corrugated, {fmt_mm(WD)})", ha="right", va="top", fontsize=7, color=C)
+    for x, y, w, h in ((Y0, -FL, TT, H + 2 * FL), (Y0 + D - TT, 0, TT, H), (Y0, 0, D, TT), (Y0, H - TT, BY + TT, TT),
+                       (Y0 + BY, GAP, TT, H - GAP)):
         ax.add_patch(mpatches.Rectangle((x, y), w, h, fc=C, ec=C))
-    ax.add_patch(mpatches.Rectangle((0, IZ - R - 6), EVAP_SEAT_L, 2 * R + 12, fc="none", ec=C, lw=1.2, hatch="////"))
-    ax.add_patch(mpatches.Rectangle((-WALL_T - (EVAP_COUPLING_L - EVAP_COUPLING_IN), IZ - R + 1), EVAP_COUPLING_L, 2 * R - 2,
+    for zc in (ZB, ZT):                                                  # wall bars + flange bolts
+        ax.add_patch(mpatches.Rectangle((0, zc - BW / 2), BT, BW, fc="#B0B0B8", ec=C, lw=0.8, hatch="////"))
+        ax.add_patch(mpatches.Rectangle((-EVAP_WALL_BOLT_TAIL, zc - EVAP_WALL_BOLT_D / 2), EVAP_WALL_BOLT_L, EVAP_WALL_BOLT_D,
+                                        fc="white", ec=C, lw=0.8))
+        ax.add_patch(mpatches.Rectangle((Y0 + TT + EVAP_WALL_WASHER_T, zc - 6.5), 5.3, 13, fc="#404040", ec=C, lw=0.6))
+    for zc in (IZ - RS, IZ + RS - 2):                                    # Ø8in stub walls (drawn 2mm)
+        ax.add_patch(mpatches.Rectangle((SY0, zc), SY1 - SY0, 2, fc=C, ec=C))
+    for zs in (-1, 1):                                                   # Sikaflex bead, stub → hole, from outside
+        z_in, z_out = IZ + zs * RS, IZ + zs * RH
+        ax.add_patch(mpatches.Polygon([(-WD, z_in), (-WD, z_out + zs * 4), (-WD - 10, z_out + zs * 6)], closed=True, fc="#5A3020", ec="#5A3020"))
+    ax.add_patch(mpatches.Rectangle((SY1 - EVAP_COUPLING_L, IZ - RS + 4), EVAP_COUPLING_L, 2 * RS - 8,
                                     fc="none", ec=C, lw=1.0, ls=(0, (6, 3))))
-    ax.text(-WALL_T - 5, IZ + R + 12, "push-in coupling\n(on the duct, removable)", ha="right", va="bottom", fontsize=7, color=C)
-    for (x0, y0), (x1, y1) in (((8, IZ), (BY - 12, IZ)), ((BY / 2, IZ - R - 20), (BY / 2, GAP / 2 + 10)), ((BY / 2 + 8, GAP / 2), (BY + 30, GAP / 2)),
-                               ((BY + 52, GAP + 20), (BY + 52, H + 20))):
+    ax.text(SY1 - EVAP_COUPLING_L - 5, IZ + RS + 12, "push-in coupling\n(on the duct, removable)", ha="right", va="bottom", fontsize=7, color=C)
+    for (x0, y0), (x1, y1) in (((Y0 + 12, IZ), (Y0 + BY - 12, IZ)), ((Y0 + BY / 2, IZ - RS - 20), (Y0 + BY / 2, GAP / 2 + 10)),
+                               ((Y0 + BY / 2 + 8, GAP / 2), (Y0 + BY + 30, GAP / 2)), ((Y0 + BY + 52, GAP + 20), (Y0 + BY + 52, H + 20))):
         ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=CL, lw=1.4))
-    ax.text(BY + 60, H + 76, "AIR OUT (top slot)", fontsize=8, color=CL)
-    draw_dim_h(ax, 0, D, -40, f"{fmt_mm(D)}", fs=8, above=False)
-    draw_dim_h(ax, 0, BY, H + 34, f"{fmt_mm(BY)}", fs=8)
-    draw_dim_h(ax, BY + TT, D, H + 34, f"{fmt_mm(D - BY - TT)} SLOT", fs=8)
-    draw_dim_v(ax, D + 26, 0, H, f"{fmt_mm(H)}", fs=8, right=True)
-    draw_dim_v(ax, BY + 30, 0, GAP, f"{fmt_mm(GAP)}", fs=8, right=True)
-    draw_dim_v(ax, -WALL_T - 120, 0, IZ, f"{fmt_mm(IZ)}", fs=8)
-    leader(ax, BY + TT, H * 0.55, D + 70, H * 0.62, "BAFFLE — hung from the lid,\nstops above the floor", fs=7.5, color=C, arrow_style="->", ha="left")
-    leader(ax, EVAP_SEAT_L / 2, IZ - R - 3, D + 70, IZ - R - 40, f"Ø8in GASKET SEAT, {fmt_mm(EVAP_SEAT_L)}\n(EPDM lip — the coupling\nseals here)", fs=7.5, color=C, arrow_style="->", ha="left")
-    ax.text(D / 2 + 40, -150, "TWO 180° TURNS: in at the back → DOWN the back channel →\nunder the baffle → UP the front channel → out the top.\nNo straight line from the inlet to the slot.",
+    ax.text(Y0 + BY + 60, H + 92, "AIR OUT (top slot)", fontsize=8, color=CL)
+    draw_dim_h(ax, Y0, Y0 + D, -55, f"{fmt_mm(D)}", fs=8, above=False)
+    draw_dim_h(ax, 0, EVAP_BOX_FRONT_YD, -105, f"{fmt_mm(EVAP_BOX_FRONT_YD)} WALL → FRONT", fs=8, above=False)
+    draw_dim_h(ax, Y0, Y0 + BY, H + 50, f"{fmt_mm(BY)}", fs=8)
+    draw_dim_h(ax, Y0 + BY + TT, Y0 + D, H + 50, f"{fmt_mm(D - BY - TT)} SLOT", fs=8)
+    draw_dim_h(ax, SY0, SY1, IZ + RS + 30, f"STUB {fmt_mm(EVAP_STUB_L)}", fs=8, lbl_bg=True)
+    draw_dim_v(ax, Y0 + D + 26, 0, H, f"{fmt_mm(H)}", fs=8, right=True)
+    draw_dim_v(ax, Y0 + BY + 30, 0, GAP, f"{fmt_mm(GAP)}", fs=8, right=True)
+    draw_dim_v(ax, -WD - 280, 0, IZ, f"{fmt_mm(IZ)}", fs=8)
+    leader(ax, Y0 + BY + TT, H * 0.55, Y0 + D + 130, H * 0.62, "BAFFLE — hung from the lid,\nstops above the floor", fs=7.5, color=C, arrow_style="->", ha="left")
+    leader(ax, SY1 - 4, IZ - RS + 1, Y0 + D + 130, IZ - RS - 10,
+           f"Ø{fmt_in(EVAP_STUB_OD)} GALV. DUCT STUB,\nseam-sealed into the back plate; its last\n{fmt_mm(EVAP_SEAT_L)} is the coupling's gasket seat",
+           fs=7.5, color=C, arrow_style="->", ha="left")
+    leader(ax, -WD - 3, IZ - RS - 3, -WD - 40, IZ - RS - 90,
+           f"SIKAFLEX-1a BEAD, FROM OUTSIDE\nstub → {fmt_dia(EVAP_WALL_HOLE_D)} wall hole\n(the light seal)", fs=7.5, color=C, arrow_style="->", ha="right")
+    leader(ax, BT / 2, ZT + BW / 2, -WD - 40, H + 95,
+           f"{fmt_in(BT)} × {fmt_in(BW)} A36 BAR, welded\nto the inner flats, tapped M8", fs=7.5, color=C, arrow_style="->", ha="right")
+    leader(ax, Y0 + TT + 8, ZB - 5, Y0 + D + 130, -40,
+           f"M{EVAP_WALL_BOLT_D}×{EVAP_WALL_BOLT_L} 8.8 + WASHER; tail\n{fmt_mm(EVAP_WALL_BOLT_TAIL)} into a recess", fs=7.5, color=C, arrow_style="->", ha="left")
+    ax.text(Y0 + D / 2 + 40, -175, "TWO 180° TURNS: in at the back → DOWN the back channel →\nunder the baffle → UP the front channel → out the top.\nNo straight line from the inlet to the slot.",
             ha="center", va="top", fontsize=8, color=C)
     # ── FRONT VIEW ───────────────────────────────────────────────────────────
-    ax.text(FX + W / 2, H + 120, "FRONT VIEW — FROM THE ROOM", ha="center", fontsize=12, fontweight="bold", color=C)
+    BX0 = FX + W / 2 - BL / 2
+    ax.text(FX + W / 2, H + 140, "FRONT VIEW — FROM THE ROOM", ha="center", fontsize=12, fontweight="bold", color=C)
+    for zc in (ZB, ZT):
+        ax.add_patch(mpatches.Rectangle((BX0, zc - BW / 2), BL, BW, fc="#E4E4E8", ec=C, lw=0.8, ls=(0, (4, 2)), zorder=1))
+    draw_rect(ax, FX, -FL, W, H + 2 * FL, fc="white", color=C, lw=1.0)
     draw_rect(ax, FX, 0, W, H, fc="none", color=C, lw=2.0)
-    ax.add_patch(mpatches.Rectangle((FX + TT, H - TT), W - 2 * TT, TT, fc="none", ec=CL, lw=1.0, hatch="...."))
-    ax.add_patch(mpatches.Circle((FX + IX, IZ), R, fc="none", ec=C, lw=1.0, ls=(0, (6, 3))))
-    ax.plot([FX + IX - R - 15, FX + IX + R + 15], [IZ, IZ], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)))
-    ax.plot([FX + IX, FX + IX], [IZ - R - 15, IZ + R + 15], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)))
-    ax.text(FX + IX, IZ, "INLET Ø8in\n(behind)", ha="center", va="center", fontsize=8, color=C, bbox=LBL_BG)
-    for sy in (-112, H + 60):
+    for zc in (ZB, ZT):
+        for sx in (-1, 1):
+            ax.add_patch(mpatches.Circle((FX + W / 2 + sx * EVAP_WALL_BOLT_DX, zc), EVAP_WALL_BOLT_D / 2 + 3, fc="#404040", ec=C, lw=0.6, zorder=5))
+    ax.add_patch(mpatches.Rectangle((FX + TT, H - TT), W - 2 * TT, TT, fc="none", ec=CL, lw=1.0, hatch="....", zorder=5))
+    ax.add_patch(mpatches.Circle((FX + IX, IZ), RS, fc="none", ec=C, lw=1.0, ls=(0, (6, 3)), zorder=5))
+    ax.plot([FX + IX - RS - 15, FX + IX + RS + 15], [IZ, IZ], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)), zorder=5)
+    ax.plot([FX + IX, FX + IX], [IZ - RS - 15, IZ + RS + 15], color=CL, lw=0.7, ls=(0, (10, 3, 2, 3)), zorder=5)
+    ax.text(FX + IX, IZ, "INLET STUB Ø8in\n(behind)", ha="center", va="center", fontsize=8, color=C, bbox=LBL_BG, zorder=6)
+    for sy in (-200, H + 75):
         ax.plot([FX + IX, FX + IX], [sy, sy + 22], color=C, lw=1.6)
         ax.text(FX + IX - 8, sy + 11, "A", ha="right", va="center", fontsize=10, fontweight="bold", color=C)
-    draw_dim_h(ax, FX, FX + W, -40, f"{fmt_mm(W)}", fs=8, above=False)
-    draw_dim_h(ax, FX, FX + IX, -80, f"{fmt_mm(IX)}", fs=8, above=False)
+    draw_dim_h(ax, FX, FX + W, -FL - 30, f"{fmt_mm(W)}", fs=8, above=False)
+    draw_dim_h(ax, FX, FX + IX, -FL - 70, f"{fmt_mm(IX)}", fs=8, above=False)
+    draw_dim_h(ax, BX0, BX0 + BL, -FL - 110, f"{fmt_mm(BL)} WALL BAR", fs=8, above=False)
+    draw_dim_h(ax, FX + W / 2 - EVAP_WALL_BOLT_DX, FX + W / 2 + EVAP_WALL_BOLT_DX, H + FL + 18, f"{fmt_mm(2 * EVAP_WALL_BOLT_DX)}", fs=8)
     draw_dim_v(ax, FX + W + 26, 0, IZ, f"{fmt_mm(IZ)}", fs=8, right=True)
-    ax.text(FX + W / 2, H + 30, f"TOP SLOT {fmt_num(W - 2 * TT)} × {fmt_mm(D - BY - TT)} (front half of the top)", ha="center", fontsize=8, color=CL)
-    ax.text(FX + W + 60, H * 0.35, f"Wall position (container):\nX{EVAP_BOX_X0}–{EVAP_BOX_X1}, Z{EVAP_BOX_Z0}–{EVAP_BOX_Z1}\ninlet center X{EVAP_DUCT_X}, Z{EVAP_DUCT_Z}",
+    draw_dim_v(ax, BX0 + BL + 20, H, H + FL, f"{fmt_mm(FL)} FLANGE", fs=8, right=True)
+    draw_dim_v(ax, BX0 + BL + 20, -FL, ZB, f"{fmt_mm(FL / 2)}", fs=8, right=True)
+    ax.text(FX + W / 2, H - 50, f"TOP SLOT {fmt_num(W - 2 * TT)} × {fmt_mm(D - BY - TT)} (front half of the top)", ha="center", fontsize=8, color=CL, zorder=6)
+    draw_dim_v(ax, FX + W + 110, -FL, H + FL, f"{fmt_mm(H + 2 * FL)} BACK PLATE", fs=8, right=True)
+    ax.text(FX + W + 170, H * 0.42, f"Wall position (container):\nX{EVAP_BOX_X0}–{EVAP_BOX_X1}, Z{EVAP_BOX_Z0}–{EVAP_BOX_Z1}\n"
+            f"(back plate Z{EVAP_BOX_Z0 - FL}–{EVAP_BOX_Z1 + FL})\ninlet center X{EVAP_DUCT_X}, Z{EVAP_DUCT_Z}\n"
+            f"bars X{fmt_num(EVAP_BOX_X0 + W / 2 - BL / 2)}–{fmt_num(EVAP_BOX_X0 + W / 2 + BL / 2)}",
             fontsize=8, color=C, va="top")
+    ax.text(FX + W + 170, H * 0.42 - 170, "Bars dashed: behind the flanges.\nBolts drawn at ±40mm;\nset over a recess on site.",
+            fontsize=7.5, color=C, va="top")
     # ── CUT LIST + NOTES ─────────────────────────────────────────────────────
     draw_notes(ax, [
         f"CUT LIST — {fmt_mm(T)} (20 ga) galvanized sheet, matte black inside:",
-        f"  1  Back plate (wall flange)  {W} × {H}, {fmt_dia(EVAP_DUCT_D + 4)} hole at X{IX} / Z{IZ}       2  Sides ×2  {fmt_num(D - T)} × {H}",
-        f"  3  Floor  {fmt_num(W - 2 * T)} × {fmt_num(D - 2 * T)}      4  Front  {fmt_num(W - 2 * T)} × {H}      5  Lid (over the back channel only)  {fmt_num(W - 2 * T)} × {BY}",
-        f"  6  Baffle  {fmt_num(W - 2 * T)} × {fmt_num(H - GAP)} (hangs from the lid, {fmt_mm(GAP)} above the floor)      7  Ø8in seat ring, {fmt_mm(EVAP_SEAT_L)} + EPDM lip gasket",
-        "Mount: back plate screwed to the pinhole wall through the corrugation crests, sealant bead all round — light-tight.",
-        f"Fits the {SWING_LOCK_DEG}° transport swing of the hinged panel (≥30mm at Z1800–2000; check_swing_sweep.py). Air path ≥ ~{BY * W / 32400:.0%} of the Ø8in duct area.",
-    ], -250, -250, 24, fs=8.5, color=C)
+        f"  1  Back plate  {W} × {fmt_num(H + 2 * FL)} ({fmt_mm(FL)} flange above the lid + below the floor), {fmt_dia(EVAP_PLATE_HOLE_D)} hole at X{IX} / Z{fmt_num(IZ + FL)}; 4× Ø9 match-drilled to the bar taps"
+        f"      2  Sides ×2  {fmt_num(D - T)} × {H}",
+        f"  3  Floor  {fmt_num(W - 2 * T)} × {fmt_num(D - 2 * T)}      4  Front  {fmt_num(W - 2 * T)} × {H}      5  Lid (over the back channel only)  {fmt_num(W - 2 * T)} × {BY}"
+        f"      6  Baffle  {fmt_num(W - 2 * T)} × {fmt_num(H - GAP)} (hangs from the lid, {fmt_mm(GAP)} above the floor)",
+        f"  7  Inlet stub  Ø8in galvanized duct × {fmt_mm(EVAP_STUB_L)}: spot-welded into the back-plate hole, seam-sealed all round; {fmt_mm(EVAP_SEAT_L)} inside the box, outer end {fmt_mm(EVAP_STUB_RECESS)} inside the outer crests",
+        f"  8  Wall bars ×2  {fmt_in(BT)} × {fmt_in(BW)} A36 flat bar × {fmt_mm(BL)} (≥ one corrugation pitch + one inner flat, so each spans a whole inner flat)",
+        f"Mount: weld the bars level, centered on the hole, {fmt_mm(H + FL)} apart (centers), stitch-welded to every inner flat they cross. Tap each bar M8 twice, ≥40mm apart, where it bridges a recess;",
+        f"  hang the box on 4× M{EVAP_WALL_BOLT_D}×{EVAP_WALL_BOLT_L} class 8.8 zinc + washer (tail {fmt_mm(EVAP_WALL_BOLT_TAIL)} into the recess). Seal the stub to the {fmt_dia(EVAP_WALL_HOLE_D)} wall hole from OUTSIDE with Sikaflex-1a — light-tight.",
+        f"Fits the {SWING_LOCK_DEG}° transport swing of the hinged panel (front at Yd{EVAP_BOX_FRONT_YD}, ≥20mm; check_swing_sweep.py). Air path ≥ ~{BY * W / 32400:.0%} of the Ø8in duct area.",
+    ], -290, -270, 24, fs=8.5, color=C)
     title_block(ax, "SHEET 5 OF 5",
                 drawing_title="COOLER-INLET LIGHT-TRAP BAFFLE BOX",
-                subtitle=f"Galvanized {fmt_mm(T)} · {W}×{H}×{fmt_mm(D)} · Ø8in gasket seat · two 180° turns · top outlet · monochrome",
+                subtitle=f"Galvanized {fmt_mm(T)} · {W}×{H}×{fmt_mm(D)} · flanged back plate on 2 welded wall bars · Ø8in stub · two 180° turns · monochrome",
                 scale_note="SECTION + FRONT VIEW 1:1 (sheet thickness drawn 4mm) · mm",
                 doc_id="TBS-LT · Light Trap & Ventilation")
     plt.savefig(os.path.join(DIAGRAMS_DIR, "ventilation-sheet5.png"), dpi=DIAGRAM_DPI, bbox_inches="tight",

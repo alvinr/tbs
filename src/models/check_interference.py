@@ -535,7 +535,7 @@ _SANCTIONED_SOLID = [
     ("cam latch 1619a74", "cam latch handle", "one 1619A74 lift-and-turn latch — head + handle arm are one part"),
     ("acetal roller", "wheel axle", "the acetal roller turns on its Ø10 axle — bearing bore fit"),
     ("locating pin", "welded bridge", "the locating pin sits in its drilled hole through the welded bridge — pin fit"),
-    ("stay lug", "stay clevis", "the stay clevis hook engages the stay lug — a clevis/pin fit, intended contact"),
+    ("stay eye", "stay clevis", "the stay's jaw is pinned to its eye — a clevis/pin fit, intended contact"),
 ]
 
 
@@ -810,8 +810,10 @@ _SANCTIONED_BOLT = [
      "short vertical anchor bolt — AABB axis/edge artifact; nominal edge = 25mm ≥ 1.5·D both ways ((IBC_FOOT_PLATE−PCD)/2 in X, IBC_FOOT_BOLT_EDGE in Yd)"),
     ("mount bolt", "Disc-holder retaining ring", "EDGE",
      "AABB artifact — the Ø150 mount bolts sit at r75, outside the Ø120 retaining ring (r60); the ring's square bounding box corners onto the bolt circle"),
-    ("Door Frame stile anchor M10", None, "EDGE",
-     "centered on the 1in side of the 2×1 RHS stile (12.7mm each way) — a closed tube, no free edge to tear; only the cam-latch pull comes on it"),
+    ("Door Frame sill screw #14", None, "PROJECT",
+     "drives into the container's own door sill, which is assumed and not modeled — the tip runs ~33mm below the sill plate into open space"),
+    ("Door Frame sill screw #14", None, "EDGE",
+     "AABB artifact — the ghosted cargo-door leaf is built at its local origin; placed, its inner face is 24mm outboard of the screws"),
     ("IBC Wall Through-Bolt M12", "Wall Hanger Plate", "EDGE",
      "drawn-D14 conservative; at nominal M12 the 18mm edge = 1.5·D exactly — OK"),
     ("fan screw M4", "fan frame", "EDGE",

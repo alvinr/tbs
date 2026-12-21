@@ -39,7 +39,7 @@ os.makedirs(DIAGRAMS_DIR, exist_ok=True)
 from tbs_constants import RAIL_OFF   # floor offset for all floor-standing equipment (mm)
 from tbs_constants import PH_F, LT_DRUM_HEIGHT, LT_DRUM_Z_BOT  # noqa: E402
 from tbs_constants import DIAGRAM_DPI, BG
-from tbs_constants import WALL_T, CARGO_DOOR_LEAF_T, HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_FACE_X, HP_FAR_BOX_YD0, HP_FAR_BOX_D
+from tbs_constants import WALL_T, CARGO_DOOR_LEAF_T, CARGO_DOOR_INNER_X, HP_LATCH_YD, HP_LATCH_ZS, HP_LATCH_FACE_X, HP_FAR_BOX_YD0, HP_FAR_BOX_D
 DRUM_Z0    = LT_DRUM_Z_BOT    # drum bottom-cap underside (sill); its top-cap top is DRUM_H_LT
 DRUM_H_ELV = LT_DRUM_HEIGHT   # drum overall height in elevation (DRUM_H_LT − LT_DRUM_Z_BOT)
 
@@ -898,12 +898,12 @@ def draw_container_doors(ax, closed=True):
     if closed:
         # Doors closed — two leaves spanning the full width
         ax.add_patch(mpatches.Rectangle(
-            (0, -CONT_WALL - DOOR_T), C_WID / 2, DOOR_T,
+            (0, CARGO_DOOR_INNER_X - DOOR_T), C_WID / 2, DOOR_T,
             facecolor=C_CONT_DR, edgecolor=C_OUT, linewidth=1.0, zorder=4))
         ax.add_patch(mpatches.Rectangle(
-            (C_WID / 2, -CONT_WALL - DOOR_T), C_WID / 2, DOOR_T,
+            (C_WID / 2, CARGO_DOOR_INNER_X - DOOR_T), C_WID / 2, DOOR_T,
             facecolor=C_CONT_DR, edgecolor=C_OUT, linewidth=1.0, zorder=4))
-        ax.text(C_WID / 2, -CONT_WALL - DOOR_T - DOOR_LBL_GAP,
+        ax.text(C_WID / 2, CARGO_DOOR_INNER_X - DOOR_T - DOOR_LBL_GAP,
                 "ISO CONTAINER DOORS (CLOSED)",
                 ha="center", va="top", fontsize=FS_SM - 0.5, color=C_OUT,
                 fontweight="bold", zorder=5)

@@ -25,8 +25,7 @@ import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = subprocess.run(["git", "rev-parse", "--show-toplevel"],
-                      capture_output=True, text=True, cwd=HERE).stdout.strip() or os.path.join(HERE, "..", "..")
+ROOT = os.path.dirname(os.path.dirname(HERE))   # not `git rev-parse --show-toplevel`: a hook run from a linked worktree gets GIT_DIR and it returns HERE
 
 
 # ── published report docs (same set lint.py's editorial-list check uses) ──────

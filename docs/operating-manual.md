@@ -204,9 +204,9 @@ The container arrives in transport mode: panel swung in and held by the two wall
 ![Cargo-door end — Transport vs Operational (56° panel swing)](assets/assembly-overview-plan.png)
 
 - [ ] 1.3.1 — Open and secure the **cargo doors**.
-- [ ] 1.3.2 — Slack the bottom **wall-stay turnbuckle**.
+- [ ] 1.3.2 — Back off both **jam nuts**, then slack the bottom **wall-stay turnbuckle**.
 - [ ] 1.3.3 — Pull the **cotter** and clevis pin at the bottom wall-anchor eye.
-- [ ] 1.3.4 — Unhook the bottom **stay** from its panel D-ring and swing it clear (or stow it).
+- [ ] 1.3.4 — Pull the **cotter** and clevis pin at the bottom panel eye and stow the **stay**.
 - [ ] 1.3.5 — Release the 2 **ratchet straps** on the evaporative cooler (near-walkway stowage).
 - [ ] 1.3.6 — Carry the **cooler** out through the door opening (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb, one person).
 - [ ] 1.3.7 — Set the **cooler** on the ground beside the pinhole wall, below the Ø200mm cooler inlet.
@@ -216,11 +216,11 @@ The container arrives in transport mode: panel swung in and held by the two wall
 - [ ] 1.3.11 — Fill the **cooler reservoir** (~18 L) from TAP-01 (open **BV-04**, then close it).
 - [ ] 1.3.12 — Carry the three **solar panels** out through the door opening.
 - [ ] 1.3.13 — Carry in all the equipment from the §0.4 checklist.
-- [ ] 1.3.14 — Slack the top **wall-stay turnbuckle**.
-- [ ] 1.3.15 — Pull the **cotter** and clevis pin at the top wall-anchor eye.
-- [ ] 1.3.16 — Unhook the top **stay** from its panel D-ring and swing it clear (or stow it).
+- [ ] 1.3.14 — Back off both **jam nuts**, then slack the top **wall-stay turnbuckle**.
+- [ ] 1.3.15 — Pull the **cotter** and clevis pin at the top wall-anchor eye, with a hand on the **panel**: nothing else holds it now.
+- [ ] 1.3.16 — Pull the **cotter** and clevis pin at the top panel eye and stow the **stay**.
 - [ ] 1.3.17 — Swing the **panel** back ~56° to the door plane, assisted.
-- [ ] 1.3.18 — Control its momentum at the stop.
+- [ ] 1.3.18 — Slow the **panel** by hand over the last few degrees and ease it onto the door-frame seal.
 - [ ] 1.3.19 — Lift and turn both **1619A74 cam latches** to latch the panel to the door frame.
 - [ ] 1.3.20 — Set each **apron strip** (near + far) onto its 45° base chamfer.
 - [ ] 1.3.21 — Butt each **strip** up to the leaf lip.
@@ -536,10 +536,10 @@ The baseline is for the film flat and racked fully back. With the film plane mov
 - [ ] 4.3.13 — Tug the **drum** both ways: it must not move.
 - [ ] 4.3.14 — Release both **1619A74 cam latches** on the panel.
 - [ ] 4.3.15 — Swing the **panel** ~56° inboard, assisted.
-- [ ] 4.3.16 — Control its momentum at the stop.
-- [ ] 4.3.17 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
-- [ ] 4.3.18 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
-- [ ] 4.3.19 — Tension the top **turnbuckle**.
+- [ ] 4.3.16 — Slow the **panel** by hand and hold it where the top stay reaches: nothing stops the swing but you.
+- [ ] 4.3.17 — Pin the top **stay** to the top wall-anchor eye: a spacer washer each side of the eye, cotter in.
+- [ ] 4.3.18 — Turn the **turnbuckle** until the other jaw lines up with the top panel eye, then pin it: spacer washers, cotter in.
+- [ ] 4.3.19 — Turn the top **turnbuckle** until the slack is out of both pins.
 - [ ] 4.3.20 — Carry the muslin out through the door opening.
 - [ ] 4.3.21 — Hang it to dry, horizontal if possible (poles or a rope line).
 - [ ] 4.3.22 — Allow 20–60 minutes to dry.
@@ -659,10 +659,10 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.25 — Stow both **strips** strapped inside.
 - [ ] 5.5.26 — Release both **1619A74 cam latches** on the panel.
 - [ ] 5.5.27 — Swing the **panel** ~56° inboard, assisted.
-- [ ] 5.5.28 — Control its momentum at the stop.
-- [ ] 5.5.29 — Hook the top **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
-- [ ] 5.5.30 — Pin the jaw end to the top wall-anchor eye (spacer washers, cotter in).
-- [ ] 5.5.31 — Tension the top **turnbuckle**.
+- [ ] 5.5.28 — Slow the **panel** by hand and hold it where the top stay reaches: nothing stops the swing but you.
+- [ ] 5.5.29 — Pin the top **stay** to the top wall-anchor eye: a spacer washer each side of the eye, cotter in.
+- [ ] 5.5.30 — Turn the **turnbuckle** until the other jaw lines up with the top panel eye, then pin it: spacer washers, cotter in.
+- [ ] 5.5.31 — Turn the top **turnbuckle** until the slack is out of both pins.
 - [ ] 5.5.32 — Tighten both **jam nuts** on the top turnbuckle.
 - [ ] 5.5.33 — Carry the **cooler** in (~<!-- BEGIN fact:cooler_weight_kg -->7<!-- END fact:cooler_weight_kg --> kg / <!-- BEGIN fact:cooler_weight_lb -->16<!-- END fact:cooler_weight_lb --> lb).
 - [ ] 5.5.34 — Set it on its ply base on the near-walkway wide section.
@@ -673,9 +673,9 @@ Spent wash water leaves only through the X3/X4 ports (TU.11). Never discharge a 
 - [ ] 5.5.39 — Set the two **end chocks** on the deck at each end of the stack.
 - [ ] 5.5.40 — Strap the stack to the **rest rails** (2 straps) and down through the grating to the **cantilever arms** (2 straps).
 - [ ] 5.5.41 — Take down the **shade canopy** and carry it in.
-- [ ] 5.5.42 — Hook the bottom **turnbuckle hook** onto its panel **D-ring** (the ring folds out to the stay line).
-- [ ] 5.5.43 — Pin the jaw end to the bottom wall-anchor eye (spacer washers, cotter in).
-- [ ] 5.5.44 — Tension the bottom **turnbuckle**.
+- [ ] 5.5.42 — Pin the bottom **stay** to the bottom wall-anchor eye: a spacer washer each side of the eye, cotter in.
+- [ ] 5.5.43 — Turn the **turnbuckle** until the other jaw lines up with the bottom panel eye, then pin it: spacer washers, cotter in.
+- [ ] 5.5.44 — Turn the bottom **turnbuckle** until the slack is out of both pins.
 - [ ] 5.5.45 — Tighten both **jam nuts** on the bottom turnbuckle.
 - [ ] 5.5.46 — Close and latch the **cargo doors**.
 - [ ] 5.5.47 — Switch off all circuits except the safelight standby.
@@ -779,7 +779,7 @@ Deployment and stowing are in §1.7.3 and §5.5.7.
 | Every 20 mode conversions | Inspect the EPDM cut seals at the swing boundaries (Yd180/2287) for wear |
 | Every 6 months | Inspect EPDM perimeter gasket compression; replace if permanently deformed |
 | Every 6 months | Inspect the drum foam end seals (top/bottom) for wear and adhesion, and the four strip brushes for flattened or missing bristles |
-| Annually | Inspect the wall-stay turnbuckles, jaw pins, cotters and anchor eyes; verify tension and jam nuts at the locked angle |
+| Annually | Inspect the wall-stay turnbuckles, jaw pins, cotters and the four stay eyes (wall and panel); check there is no slack and the jam nuts are tight at the locked angle |
 | Annually | Grease the 51118 pivot thrust bearing; the iglide journal bushings run dry — do **not** oil/grease them — wipe the post journal bands clean and check for free, smooth rotation |
 | Annually | Check SKF 6215 bearings for roughness — sealed for life, replace only if failed |
 | Annually | Check the left film rails seat square to datum on their near-end dowels and far L brackets, and all four thumb screws hold firm |

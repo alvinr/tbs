@@ -1139,11 +1139,9 @@ def pull_handle_1871a65(ax, xy, *, view="side", behind=0.0, zorder=8, fc="#4A4A4
             w + HP_RIVNUT_BODY_D / 2, fc="#A87A3A", ec=C_OUT, lw=0.5, zorder=zorder)           # barrel through the wall into the hollow
 
 
-# ── McMaster 3028T31 weld-on D-ring (the transport-stay ring on the near bay beams) ──────────────────────────────
+# ── McMaster 3028T31 weld-on D-ring (the IBC tote-strap rings) ──────────────────────────────
 # A 3/8in rod bent into a D: a straight leg held in a 2 × 15/16in weld-on clip, two straight sides and a semicircular
-# top; 3-5/16in wide and 2-11/16in tall overall (straight-leg outer edge → arc outer). `xy(u, v)` maps local mm — u
-# along the straight leg from its center, v away from the leg CL toward the arc (face view), or u out from the
-# mounting face / v across (edge view) — to axes coords.
+# top; 3-5/16in wide and 2-11/16in tall overall (straight-leg outer edge → arc outer).
 def d_ring_path(off=0.0, n_arc=24):
     """The D-ring rod centerline offset by `off` (+ outward) in local (u, v): right corner → semicircle → left corner;
     the straight leg (v = 0 on the centerline) closes it. off = 0 → the centerline (the 3D model sweeps the rod on it)."""
@@ -1169,28 +1167,3 @@ def d_ring_outline(n_arc=24):
     """(outer, inner) rod outlines of the D in local (u, v), straight-leg CL on v = 0, the D toward +v."""
     from tbs_constants import LT_STAY_RING_ROD as R
     return d_ring_path(R / 2, n_arc), d_ring_path(-R / 2, n_arc)
-
-
-def d_ring_3028t31(ax, xy, *, view="face", zorder=6, fc="#9AA0A8"):
-    """Draw the D-ring. view="face": the ring lying flat in the drawing plane (folded down against the beam face),
-    with its clip over the straight leg. view="edge": seen edge-on, standing out from the face (pulled out along the
-    stay) — the clip (height off the face) and the ring as a rod-thick bar."""
-    from matplotlib.path import Path
-    from tbs_constants import (LT_STAY_RING_H as H, LT_STAY_RING_ROD as R, LT_STAY_RING_BASE_L as BL,
-                               LT_STAY_RING_BASE_W as BW, LT_STAY_RING_BASE_H as BH)
-
-    def box(u0, u1, v0, v1, **kw):
-        ax.add_patch(mpatches.Polygon([xy(u0, v0), xy(u1, v0), xy(u1, v1), xy(u0, v1)], closed=True, **kw))
-
-    if view == "edge":
-        box(BH / 2, BH / 2 + H - R / 2, -R / 2, R / 2, fc=fc, ec=C_OUT, lw=0.9, zorder=zorder)       # ring, edge-on
-        box(0, BH, -BW / 2, BW / 2, fc="#B0B0B8", ec=C_OUT, lw=1.1, zorder=zorder + 1)              # weld-on clip
-        return
-    outer, inner = d_ring_outline()                    # two closed loops (the straight leg closes each one) → a ring
-    o = [xy(u, v) for u, v in outer]
-    i = [xy(u, v) for u, v in reversed(inner)]
-    verts = o + [o[0]] + i + [i[0]]
-    codes = ([Path.MOVETO] + [Path.LINETO] * (len(o) - 1) + [Path.CLOSEPOLY] +
-             [Path.MOVETO] + [Path.LINETO] * (len(i) - 1) + [Path.CLOSEPOLY])
-    ax.add_patch(mpatches.PathPatch(Path(verts, codes), fc=fc, ec=C_OUT, lw=0.9, zorder=zorder))
-    box(-BL / 2, BL / 2, -BW / 2, BW / 2, fc="#B0B0B8", ec=C_OUT, lw=1.1, zorder=zorder + 1)         # clip over the straight leg

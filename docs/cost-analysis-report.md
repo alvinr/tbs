@@ -11,7 +11,7 @@ capital from recurring/consumable spend, and ranks the realistic savings levers.
 
 All figures are the **mid-column** estimates from the
 [Cost Breakdown](project-cost-breakdown.md) (the itemized source of truth); the build
-mid-total is **~<!-- BEGIN costing:ca-mid-total -->$43,741<!-- END costing:ca-mid-total -->**.
+mid-total is **~<!-- BEGIN costing:ca-mid-total -->$43,723<!-- END costing:ca-mid-total -->**.
 
 ---
 
@@ -24,13 +24,13 @@ recurs or is consumed — savings strategy is different for each.
 <!-- BEGIN costing:ca-buckets -->
 | Bucket | Mid | What it is |
 |---|--:|---|
-| **Capital build** (one-time hardware) | **$41,211** | The systems you build once — this is where build-savings live |
+| **Capital build** (one-time hardware) | **$41,193** | The systems you build once — this is where build-savings live |
 | Consumable (per 50-print batch) | $1,480 | Cyanotype chemistry + substrate (Standard ½-Ware) — recurs every batch |
 | Recurring (per deployment) | $750 | Commercial-hire transport |
 | Soft / regulatory | $300 | Licenses & permits |
 <!-- END costing:ca-buckets -->
 
-Build-savings work on the **<!-- BEGIN costing:ca-capital -->$41,211<!-- END costing:ca-capital --> capital**. The <!-- BEGIN costing:ca-consumable -->$1,480<!-- END costing:ca-consumable --> consumable is attacked
+Build-savings work on the **<!-- BEGIN costing:ca-capital -->$41,193<!-- END costing:ca-capital --> capital**. The <!-- BEGIN costing:ca-consumable -->$1,480<!-- END costing:ca-consumable --> consumable is attacked
 separately (bulk chemistry, cheaper substrate) because it repeats every batch and
 quickly dominates lifetime cost.
 
@@ -43,12 +43,12 @@ Capital systems ranked by mid cost:
 <!-- BEGIN costing:ca-ranking -->
 | System | Mid | % of capital | Notes |
 |---|--:|--:|---|
-| **Processing water system** | $10,241 | 25% | Tray (304 SS) + IBC frame dominate |
+| **Processing water system** | $10,242 | 25% | Tray (304 SS) + IBC frame dominate |
 | **Film-plane mechanism** | $5,489 | 13% | Carriages, Option-A 304 cross-slides, muslin spring clips, wall-seat saddles |
 | **Light lock** | $5,184 | 13% | Plastic-skin custom fabrication |
 | **Power & electrical** | $4,389 | 11% | Battery + solar + distribution + protection |
-| **Swing pivot** | $4,290 | 10% | Pivot post + bearings + cage + fixed RHS door frame |
-| **Perimeter walkway** | $3,331 | 8% | GRP grating + steel cantilevers |
+| **Swing pivot** | $4,276 | 10% | Pivot post + bearings + cage + fixed RHS door frame |
+| **Perimeter walkway** | $3,326 | 8% | GRP grating + steel cantilevers |
 | **Container + delivery** | $3,300 | 8% | Grade-dependent (CW vs WWT) |
 | **Hinged panel structure** | $3,141 | 8% | Stepped frame + HDPE skins + Al core + EPDM + latches + B2 bay |
 | **Ventilation & cooling** | $1,229 | 3% | Fans + cooler + inverter + baffle-duct fab + canopy |
@@ -73,7 +73,7 @@ Ranked by dollar potential and ease.
 | 3 | **Valves / fittings value-engineering** | Water | ~<!-- BEGIN costing:ca-lever-valves-low -->$100<!-- END costing:ca-lever-valves-low -->–<!-- BEGIN costing:ca-lever-valves-high -->$200<!-- END costing:ca-lever-valves-high --> | Medium | Available |
 | 4 | **Processing tray: 304 SS → poly** | Water | ~<!-- BEGIN costing:ca-lever-tray-low -->$600<!-- END costing:ca-lever-tray-low -->–<!-- BEGIN costing:ca-lever-tray-high -->$1,000<!-- END costing:ca-lever-tray-high --> | Medium | **Not taken** — 304 SS is kept (§5) |
 
-Levers 1 and 2 together save **~<!-- BEGIN costing:ca-savings-low -->$1,500<!-- END costing:ca-savings-low -->** off the <!-- BEGIN costing:ca-capital -->$41,211<!-- END costing:ca-capital --> capital build (**~<!-- BEGIN costing:ca-savings-pct-low -->4<!-- END costing:ca-savings-pct-low -->%**), plus ~<!-- BEGIN costing:ca-lever-valves-low -->$100<!-- END costing:ca-lever-valves-low -->–<!-- BEGIN costing:ca-lever-valves-high -->$200<!-- END costing:ca-lever-valves-high --> from lever 3.
+Levers 1 and 2 together save **~<!-- BEGIN costing:ca-savings-low -->$1,500<!-- END costing:ca-savings-low -->** off the <!-- BEGIN costing:ca-capital -->$41,193<!-- END costing:ca-capital --> capital build (**~<!-- BEGIN costing:ca-savings-pct-low -->4<!-- END costing:ca-savings-pct-low -->%**), plus ~<!-- BEGIN costing:ca-lever-valves-low -->$100<!-- END costing:ca-lever-valves-low -->–<!-- BEGIN costing:ca-lever-valves-high -->$200<!-- END costing:ca-lever-valves-high --> from lever 3.
 The battery is not a lever: the standard is already one 100 Ah pack, which suffices because a deployment
 is limited by clean water, not power ([Electrical Report §3](electrical-report.md)); a second pack is a +<!-- BEGIN costing:ca-lever-battery -->$375<!-- END costing:ca-lever-battery --> upgrade.
 

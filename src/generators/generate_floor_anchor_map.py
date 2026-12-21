@@ -247,7 +247,7 @@ def sheet(fig):
     ax.add_patch(Rectangle((pv_x-k.PIVOT_PLATE_BOLT_D/2, pv_tip), k.PIVOT_PLATE_BOLT_D, pv_top-pv_tip, fc="#6E6E78", ec=C_OUT, lw=1.0, zorder=6))
     ax.add_patch(Rectangle((pv_x-8, pv_top), 16, 4, fc=C_BOLT, ec=C_OUT, lw=0.8, zorder=6))                                # hex head
     leader(ax, pv_x-25, pv_top-MPT/2, 12, pv_top+22,
-           f"PIVOT PLATE  M12×{k.PIVOT_FLOOR_BOLT_L} through the plate's\nCLEARANCE hole into a DIN 929 weld nut\nwelded under it, in a {fmt_dia(CBD)} × {fmt_mm(CBH)}\nCOUNTERBORE in the ply",
+           f"PIVOT PLATE  M12×{k.PIVOT_FLOOR_BOLT_L} through the plate's\nCLEARANCE hole into an M12 hex weld nut (93337A700)\nwelded under it, in a {fmt_dia(CBD)} × {fmt_mm(CBH)}\nCOUNTERBORE in the ply",
            fs=6, color=C_OUT, font=FONT, ha="left")
 
     ax.text(155, 140, "SECTION — anchor stack (thickness exaggerated for clarity)",

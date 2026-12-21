@@ -22,7 +22,7 @@ Close an item here when it lands (commit hash), and move the next queued thread 
 - [ ] Overview label-tip check (NEAR WALKWAY / NEAR LIFT-OUT / FAR WALKWAY): a checker false positive — the decks are named groups built from unnamed pieces with no faces of their own; check_interference's label collector now bounds such parts (code done 2026-12-20). Confirm 0 at the next overview re-send.
 
 - [ ] Confirm the real container's corner post doesn't occupy Yd 0–46 at the end wall (the end-wall D-ring plates sit there). (3028T31 off-axis pull — corridor 60°, side-gap 37° — accepted 2026-12-20: even at half the 2,000 lb rating the tie-down SF stays ≈1.9.)
-- [ ] Confirm pack + price for sp-pivot-floor-bolts (91280A722) and source sp-pivot-weld-nut (DIN 929 M12); file the 93625A400 (18-8 M12 nyloc) drawing to confirm the 12mm DIN 985 height.
+- [ ] File the 93625A400 (18-8 M12 nyloc) drawing to confirm the 12mm DIN 985 height. (Pivot floor bolts 91280A722 + weld nut 93337A700 sourced 2026-12-20; the weld nut's 1.4mm pilot needs the sub-plate holes drilled Ø14.8.)
 
 - [ ] Film-plane J5 (corner gusset → 6061 frame, 16× M6, 4 per corner) has no parts line and no nuts — choose length + grade.
 

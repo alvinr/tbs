@@ -55,7 +55,7 @@ from tbs_constants import (HP_JAMB_YD_L, HP_JAMB_YD_R, HP_TOP_RAIL_Z0, HP_HEADER
     HP_TOP_LANDING_H, HP_TOP_LANDING_Z0, HP_TOP_LANDING_L, HP_TOP_WELD, HP_FRAME_WELD, HP_JAMB_STITCH_L, HP_JAMB_STITCH_P,
     HP_STILE_YD0, HP_FIXED_BOX_YD1, HP_CUT_GAP, HP_CUT_DIP, HP_FAR_BOX_YD0, HP_FAR_BOX_D)
 from tbs_constants import DOOR_FRAME_T
-from tbs_constants import (PIVOT_WELD_NUT_AF, PIVOT_WELD_NUT_H, PIVOT_CBORE_D, PIVOT_CBORE_DEPTH, PIVOT_FLOOR_BOLT_L,
+from tbs_constants import (PIVOT_WELD_NUT_AF, PIVOT_WELD_NUT_H, PIVOT_SUBPLATE_HOLE_D, PIVOT_CBORE_D, PIVOT_CBORE_DEPTH, PIVOT_FLOOR_BOLT_L,
     PIVOT_FLOOR_BOLT_PAST, M12_SPLIT_T, M12_SPLIT_OD, M12_HEAD_AF, M12_HEAD_H, CONTAINER_FLOOR_PLY_T)
 from tbs_constants import (DIAGRAM_DPI, FONT, BG,
     C_OUT, C_CL, C_DIM, C_ALUM, C_STEEL, C_GASKT, C_WOOD, C_PLASTIC)
@@ -3465,9 +3465,9 @@ def sheet18():
     _leader(ax, ebx + M12_HEAD_AF / 2, e_top + M12_SPLIT_T + M12_HEAD_H / 2, 870, -150,
             f"M12×{PIVOT_FLOOR_BOLT_L} Gr.8.8 (91280A722) + split lock", color=C_OUT, fs=6.0, ha="left")
     _leader(ax, sub_x1, ey0 + ST18 + PT / 2, 870, -164, f"{fmt_stock(PT)} FLOOR MOUNT PLATE, {fmt_dia(PIVOT_PLATE_HOLE_D)} hole", color=C_OUT, fs=6.0, ha="left")
-    _leader(ax, sub_x1, ey0 + ST18 / 2, 870, -178, f"{fmt_mm(ST18)} SUB-PLATE, {fmt_dia(PIVOT_PLATE_HOLE_D)} clearance (not tapped)", color=C_OUT, fs=6.0, ha="left")
+    _leader(ax, sub_x1, ey0 + ST18 / 2, 870, -178, f"{fmt_mm(ST18)} SUB-PLATE, {fmt_dia(PIVOT_SUBPLATE_HOLE_D)} for the nut pilot (not tapped)", color=C_OUT, fs=6.0, ha="left")
     _leader(ax, ebx + PIVOT_WELD_NUT_AF / 2, ey0 - PIVOT_WELD_NUT_H / 2, 870, -196,
-            f"DIN 929 M12 HEX WELD NUT ({PIVOT_WELD_NUT_AF}mm A/F × {fmt_mm(PIVOT_WELD_NUT_H)}),\n3mm fillet on 3 flats, CL on the hole", color=C_OUT, fs=6.0, ha="left")
+            f"M12 HEX WELD NUT 93337A700 ({PIVOT_WELD_NUT_AF}mm A/F × {fmt_mm(PIVOT_WELD_NUT_H)}, pilot in the hole),\n3mm fillet on 3 flats", color=C_OUT, fs=6.0, ha="left")
     _leader(ax, ebx + PIVOT_CBORE_D / 2, ey0 - PIVOT_CBORE_DEPTH + 3, 870, -220,
             f"{fmt_dia(PIVOT_CBORE_D)} × {fmt_mm(PIVOT_CBORE_DEPTH)} COUNTERBORE in the\n{fmt_mm(CONTAINER_FLOOR_PLY_T)} floor ply, before the plate is laid", color=C_OUT, fs=6.0, ha="left")
     draw_dim_v(ax, ebx - PIVOT_CBORE_D / 2 - 24, ey0 - PIVOT_CBORE_DEPTH, ey0, fmt_mm(PIVOT_CBORE_DEPTH), fs=5.6, font=FONT, right=False)

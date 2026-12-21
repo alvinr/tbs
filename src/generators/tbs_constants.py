@@ -2384,10 +2384,11 @@ assert PIVOT_X + PIVOT_PLATE_W / 2 <= PROC_TRAY_X_L
 PIVOT_PLATE_BOLT_D  = 12     # M12 — pivot floor/roof plate → sub-plate bolts
 PIVOT_PLATE_HOLE_D  = 14     # clearance hole for the M12 (floor mount plate, Sheet 18)
 # Floor plate → sub-plate: an 8mm plate holds only 8mm of M12 thread, so each of the 4 sub-plate holes is drilled to
-# clearance and an M12 HEX weld nut (DIN 929) is fillet-welded under it; the nut sits in a counterbore in the floor ply.
+# the weld nut's pilot diameter (Ø14.8) and an M12 HEX weld nut is fillet-welded under it, pilot up in the hole; the nut sits in a counterbore in the floor ply.
 # Hex, not the DIN 928 square nut: the square's 25.5mm diagonal will not turn in a Ø24 counterbore; the hex's 21.9 does.
-PIVOT_WELD_NUT_AF   = 19     # DIN 929 M12: s = 19mm across flats (ISO 21670, its successor, is 18 — either fits)
-PIVOT_WELD_NUT_H    = 10     # DIN 929 M12: m = 10mm (weld projections collapse into the weld)
+PIVOT_WELD_NUT_AF   = 19     # McMaster 93337A700 M12 hex weld nut: 19mm across flats (datasheet)
+PIVOT_WELD_NUT_H    = 8.6    # 93337A700 body height under the sub-plate (datasheet)
+PIVOT_WELD_NUT_PILOT_H, PIVOT_SUBPLATE_HOLE_D = 1.4, 14.8   # 93337A700 pilot up into the sub-plate hole, drilled to the nut's Ø14.8 (datasheet)
 PIVOT_CBORE_D       = 24     # Ø24 counterbore in the floor ply under each sub-plate hole (hex across corners 21.9)
 PIVOT_FLOOR_BOLT_L  = 45     # M12×45 (McMaster 91280A722): washer + plate + sub-plate + the full nut + ~3 pitches past it
 PIVOT_FLOOR_BOLT_PAST = PIVOT_FLOOR_BOLT_L - (M12_SPLIT_T + PIVOT_PLATE_T + FLOOR_PLATE_T + PIVOT_WELD_NUT_H)   # 5.45 — tip past the nut

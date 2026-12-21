@@ -1288,6 +1288,7 @@ PWR_PANEL_FACE_Y   = -WALL_T + PWR_PANEL_PROUD + PWR_PANEL_SKIN_CLR   # 7 — fa
 PWR_PANEL_SHROUD_T = 3     # pan wall thickness (mm), welded round the face plate's edge
 PWR_PANEL_BOX_D    = PWR_PANEL_FACE_Y + WALL_T     # 47 — pan wall depth: face plate → wall skin
 PWR_PANEL_FLANGE   = 30    # exterior flange round the pan mouth, lapping the corrugation crests
+PWR_PANEL_CLOSURE_T = 3    # steel valley closures welded into each valley the flange bridges, at its outer edge (cut to the measured profile)
 PWR_PANEL_CUTOUT_W = PWR_PANEL_W + 2 * PWR_PANEL_SHROUD_T   # 346 — wall cutout (the pan's outside)
 PWR_PANEL_CUTOUT_H = PWR_PANEL_H + 2 * PWR_PANEL_SHROUD_T   # 246
 PWR_PANEL_COVER_D  = 90    # interior cover hood depth behind the face plate (encloses the device bodies + terminals)
@@ -1393,6 +1394,11 @@ IP65_ENCL_W, IP65_ENCL_H, IP65_ENCL_D = 290, 190, 140   # Gratury stainless IP65
 IP65_ENCL_X = 6                  # left edge, from EP_X — just inside the 18mm plywood side lip (lip interior = EP_X+6 .. EP_X+334)
 IP65_ENCL_Z0 = EP_H_LO + 15      # 1165 — bottom; clears the disconnect row (tops ≤ Z1129) and holds the fuse block / busbars / charge fuse (Z1190–1350)
 IP65_ENCL_YD = 12                # back face off the wall (on the EP plywood)
+# The box's removable internal back plate carries the fuse block, both busbars and the charge fuse; nothing is screwed
+# through the box wall. Plate size, thickness and standoff are ASSUMED (measure on arrival).
+IP65_PLATE_YD = 25               # plate front face (Yd): the 5026, the 5005 and both busbars seat on it
+IP65_PLATE_T = 2                 # plate thickness
+IP65_PLATE_INSET = 5             # plate edge inset from the box's outer faces (X and Z)
 # Ceiling-circuit wall riser: the circuits leave the 5026 as a ribbon behind the battery − cable, out through glands in
 # the IP65 box top, back across the box top under the MPPT cross-member, and up a vertical 40×25 PVC trunk ON THE
 # WALL (behind the MPPT) into the ceiling trunk — never a free span in the air.
@@ -1416,7 +1422,25 @@ FUSEBLK_NEG_STUD = (14.5, FUSEBLK_H / 2)                   # negative stud
 FUSEBLK_POS_STUD_X, FUSEBLK_POS_STUD_Z = 155.0, (21.0, 63.2)   # the two + studs
 FUSEBLK_SLOT = {"A": 5, "B": 7, "D": 9, "F": 11, "C1": 6, "C2": 8, "SC": 10}   # up circuits on the top edge, down circuits on the bottom; C1/C2 side by side so both drop straight onto the master switch; SC = the shore-charger INPUT, its 20A fuse protecting the factory lead. Cct E (40A) is NOT on the 5026 (30A/circuit max): its own 5005 ANL + 6006 branch off the (+) busbar
 BUSBAR_L, BUSBAR_W, BUSBAR_H    = 155, 20, 31.75    # + / − distribution busbars — Blue Sea 2301 / 2307 base 154.94 × 31.75mm (eng-specs/2301.jpg, 2307.jpg)
-BUSBAR_NEG_DZ, BUSBAR_POS_DZ   = 138.5, 172.5      # (−) / (+) busbar bottom above EP_H_LO: the ceiling ribbon jogs +X under the (−) bar (Z ≤ 1285), the (+) top ends 1mm inside the IP65 lid
+BUSBAR_NEG_DZ, BUSBAR_POS_DZ   = 138.5, 172.5      # (−) / (+) busbar bottom above EP_H_LO: the ceiling ribbon jogs +X under the (−) bar (Z ≤ 1285), the (+) top 0.75mm under the box's outer top
+BUSBAR_DX = 15                                     # both bars' −X end, from EP_X
+BUSBAR_HOLE_PITCH = 133.35                         # the 2 mounting holes ("for #10 screws") c/c, both bars (eng-specs/2301.jpg, 2307.jpg)
+BUSBAR_HOLE_INSET = (BUSBAR_L - BUSBAR_HOLE_PITCH) / 2   # 10.8 — hole center from each end
+# Stud positions are scaled off the plan views (not dimensioned): 2301 at 2.39 px/mm puts both 1/4in studs 26mm in from the
+# ends; the 2307 view is not to scale between its outline and its holes, so its 4 studs are scaled off the outline
+# (24.8 / 59.2 / 93.5 / 129.7mm) → 35mm pitch, centered on the bar.
+BUSBAR_POS_STUD_INSET = 26                         # (+) 2301: each 1/4in stud from its end
+BUSBAR_NEG_STUD_PITCH = 35                         # (−) 2303: 4 × 1/4in studs, centered
+BUSBAR_NEG_STUDS = tuple(BUSBAR_L / 2 + (k - 1.5) * BUSBAR_NEG_STUD_PITCH for k in range(4))   # 25, 60, 95, 130 from the −X end
+# Mounting flange thickness and hole Ø are not dimensioned; the 2301 view scales Ø5.6 (#10 clearance). Flange ASSUMED.
+BUSBAR_FLANGE_T = 6.4
+BUSBAR_BODY_INSET = 18                             # raised stud body ends this far in from each end (scaled off 2301.jpg; the 2303 taken the same)
+# Fixing: M5×0.8 pan head (ISO 7045, zinc) from the front through the flange + back plate, M5 washer + nylon-insert nut behind.
+M5_PAN_HEAD_D, M5_PAN_HEAD_H = 9.5, 3.5
+M5_WASHER_OD, M5_WASHER_T = 10, 1
+M5_NYLOC_AF, M5_NYLOC_H = 8, 5
+BUSBAR_SCREW_L = 16             # flange 6.4 + plate 2 + washer 1 + nyloc 5 = 14.4 → 2 threads past the nut. A ×20 would stand 5.6mm past it
+                                # and reach the box back (the plate sits ~10mm off it); use ×20 only if the flange measures over 6.5mm
 # Blue Sea 6006 m-Series ON/OFF switch (main + PV disconnects), eng-specs/M_Switch_Knob.pdf + 6006_web_version.pdf:
 M6006_FACE, M6006_BODY_D, M6006_KNOB_L = 74.93, 45.58, 38.76   # square face · body depth · knob proud of the body
 # EP fascia switch row (2026-12-11), one row in START-UP order read left → right facing the board (= −X): 1 main disconnect,
@@ -1518,9 +1542,24 @@ PULL_SW_YD = 65           # cord Yd − 20: each switch box is centered on its c
 # D + F lighting are RELAY-switched: each pull switch (McMaster 6969N11) only carries a relay coil (~0.155A), the relay
 # carries the circuit. Each switch sits in its own McMaster 6515N11 box (the master switch's enclosure, MSW_BOX_*)
 # screwed to the ceiling, cover down, the chain through a hole drilled in the cover. The 2 relays (McMaster 9672K112,
-# 40A SPST-NO, tab mount, on 8228K14 wire-lead sockets — eng-specs/) stand on the floor of the EP IP65 enclosure.
+# 40A SPST-NO, tab mount, on 8228K14 wire-lead sockets — eng-specs/) are screwed to the MPPT cross-member's front face
+# beside the MPPT, sockets down, each by its one tab.
 CORD_GRIP_D, CORD_GRIP_L = 19, 21.1                     # McMaster 69915K47 PG-7 cord grip: hex across corners · length proud of the wall (eng-specs/)
 RELAY_MOD_W, RELAY_MOD_D, RELAY_MOD_H = 77, 36, 49      # 2× 9672K112 in 8228K14 sockets side by side (socket 1.41×1.30in, relay+socket ~1.93in tall)
+# 9672K112 mounting tab (datasheet): 0.47in wide, Ø0.23in hole, 0.79in past the body end opposite the pins, flush with one
+# side face. The 8228K14 socket (1.30 × 1.41in) is larger than the 1.02in body, so with the socket on the board the tab
+# face stands ~(1.41 − 1.02)/2in = 5mm off it: a packer of M5 washers fills that gap (measure the real offset).
+RELAY_TAB_W, RELAY_TAB_HOLE_D, RELAY_TAB_L = 11.9, 5.8, 20.1
+RELAY_TAB_HOLE_IN = 6.6                                 # hole center from the tab tip (scaled off the datasheet front view)
+RELAY_TAB_T = 1                                         # ASSUMED (not dimensioned)
+RELAY_PACKER_N = 5                                      # M5 washers under each tab (M5_WASHER_T each)
+RELAY_CX = (19, 57)                                     # F, D relay centers from the block's −X end (their 30/87 pins straddle these)
+RELAY_SCREW_L = 0.625 * 25.4                            # #6 × 5/8in rounded-head plywood screw
+RELAY_SCREW_HEAD_D, RELAY_SCREW_HEAD_H = 0.270 * 25.4, 0.090 * 25.4   # 91070A252 datasheet
+RELAY_SCREW_BITE = RELAY_SCREW_L - (1 + RELAY_PACKER_N) * M5_WASHER_T - RELAY_TAB_T   # 8.9 — into the 18mm cross-member
+assert 8 <= RELAY_SCREW_BITE < 18, "relay tab screw: too little bite, or through the cross-member"
+assert round(BUSBAR_SCREW_L - BUSBAR_FLANGE_T - IP65_PLATE_T - M5_WASHER_T - M5_NYLOC_H, 2) >= 2 * 0.8, "busbar screw: under 2 threads past the nyloc"
+assert IP65_PLATE_YD + BUSBAR_FLANGE_T - BUSBAR_SCREW_L > IP65_ENCL_YD + 1, "busbar screw tail reaches the IP65 box back"
 # 8002K-series IP68 toggles (drain S-05/S-03 = 8002K71/K43 SPST, master = 8002K77/K53 DPST — one envelope, McMaster drawing
 # eng-specs/8002K43_Wet-Location Toggle Switch.pdf): body 0.62 × 1.12in, 1.16in behind the panel (screw terminals), 15/32in-32
 # bushing 0.47in long (~0.35in proud of a 0.13in panel), toggle 0.68in × Ø0.24in. Max panel 0.13in (3.3mm).

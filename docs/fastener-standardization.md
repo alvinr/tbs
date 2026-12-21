@@ -34,8 +34,8 @@ The shared SKUs that now carry several systems (one key per physical part, each 
 | M10 hex | M10×50 Gr.8.8 zinc 91280A642 | door-frame header plate 8 + tie bolt 1 + pivot roof bracket 3 |
 | M10 CSK | M10×50 91294A337 | light-trap F2 + F4 (stile plug 40 → 50mm, blind tap 45) |
 | M8 CSK | M8×20 18-8 FH 92125A284 | film J1 + light-trap F1 |
-| M8 hex | M8×20 Gr.8.8 zinc 91280A083 | mullion L-clips, shelf hinge cleat, Fan-B band |
-| M8 washer | zinc 16 OD 91166A270 | mullions, door box bolts, shelf, Fan-B |
+| M8 hex | M8×20 Gr.8.8 zinc 91280A083 | mullion L-clips, shelf hinge cleat, Fan-B band, cooler box flanges |
+| M8 washer | zinc 16 OD 91166A270 | mullions, door box bolts, shelf, Fan-B, cooler box |
 | M6 hex | M6×20 18-8 91287A137 (38 of 50) | spray saddles 16, shelf hinge both leaves 8, power panel 4, pull handles 8, right beam locks 2 |
 | M6 hex | M6×40 Gr.8.8 zinc 91280A342 (38 of 50) | grating clips 36, left beam locks 2 |
 | M6 pan | M6×25 zinc 92005A430 (16 of 50) | ply-mount joints 12, pinhole-plate mount 4 |

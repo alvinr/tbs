@@ -1229,14 +1229,38 @@ EVAP_DUCT_D  = 200     # duct outer diameter (mm)
 # panel's 56° transport swing (check_swing_sweep.py): its tightest bands are Z1800–2000 and Z2200 up.
 EVAP_BOX_X0, EVAP_BOX_X1 = 850, 1140    # box width (X) — right of it the pull cords (X1170) + power panel (X1250)
 EVAP_BOX_Z0, EVAP_BOX_Z1 = 1550, 2150   # box height (Z) — top 50mm under the Z2200 swing band
-EVAP_BOX_D        = 180     # depth off the wall (Yd)
 EVAP_BOX_T        = 1.0     # galvanized sheet (20 ga), matte black inside
-EVAP_BAFFLE_YD    = 75      # baffle plane off the wall: back channel 0–75 (down), front channel 75–180 (up)
+# Box → wall fixing (2026-12-21): the back plate runs EVAP_BOX_FLANGE past the lid and the floor as two bolting flanges, each
+# over a horizontal 5/16 × 1in A36 flat bar stitch-welded to the wall's inner flats. A bar one pitch + one inner flat long always
+# spans a whole inner flat, wherever the corrugation phase falls; it is tapped M8 where it bridges a recess, so the bolt tail
+# stands in the recess. The box stands off the wall by the bar thickness; its front stays at EVAP_BOX_FRONT_YD.
+EVAP_BOX_FLANGE   = 25      # back-plate flange past the lid and the floor (Z)
+EVAP_WALL_BAR_T   = 5 / 16 * 25.4   # 7.94 — wall bar thickness (Yd) = the box's standoff
+EVAP_WALL_BAR_W   = 25.4    # wall bar width (Z), 1in
+EVAP_WALL_BAR_L   = 350     # wall bar length (X), centered on the box
+assert EVAP_WALL_BAR_L >= CONTAINER_CORR_PITCH + CONTAINER_CORR_VALLEY, "a cooler wall bar may miss a whole inner flat"
+EVAP_WALL_BOLT_DX = 40      # M8 flange bolts drawn at box center ± this (taps located over a recess on site, ≥40mm apart)
+EVAP_WALL_BOLT_D, EVAP_WALL_BOLT_L, EVAP_WALL_WASHER_T = 8, 20, 1.6   # M8×20 class 8.8 zinc + 16mm OD flat washer (91280A083 / 91166A270)
+EVAP_WALL_BOLT_TAIL = EVAP_WALL_BOLT_L - EVAP_WALL_WASHER_T - EVAP_BOX_T - EVAP_WALL_BAR_T   # 9.46 — tail past the bar, into the recess
+assert EVAP_WALL_BOLT_TAIL < CONTAINER_CORRUGATION_DEPTH - CONTAINER_WALL_SHEET_T, "cooler flange bolt tail hits the outer crest"
+assert EVAP_BOX_FLANGE / 2 >= 1.5 * EVAP_WALL_BOLT_D, "cooler flange bolt under 1.5·D from the flange edge"
+EVAP_BOX_YD0      = EVAP_WALL_BAR_T                        # back plate's wall face (Yd)
+EVAP_BOX_FRONT_YD = 180                                    # box front face off the wall (Yd) — the swing-sweep clearance is set here
+EVAP_BOX_D        = round(EVAP_BOX_FRONT_YD - EVAP_BOX_YD0)   # 172 — box depth (Yd), back plate to front
+EVAP_BAFFLE_YD    = 75      # baffle plane off the back plate: back channel 0–75 (down), front channel 75–EVAP_BOX_D (up)
 EVAP_BAFFLE_GAP   = 80      # baffle stops this far above the box floor (the turn under it)
-EVAP_SEAT_L       = 20      # Ø8in gasket seat in the back plate, projecting into the back channel
-EVAP_WALL_HOLE_D  = 210     # hole through the wall for the coupling
+EVAP_SEAT_L       = 20      # the stub's run inside the box past the back plate — the coupling's gasket seats here
+# Wall sleeve: a Ø8in galvanized duct stub seam-sealed into the back plate, through the wall hole to just inside the outer
+# crests. The light seal is at the hole: the stub → hole gap is sealed from outside (Sikaflex-1a), so no outside light runs
+# along the corrugation recesses behind the back plate.
+EVAP_STUB_OD      = 8 * 25.4   # 203.2 — 8in galvanized duct
+EVAP_STUB_RECESS  = 2          # stub's outer end, inside the outer crest plane
+EVAP_PLATE_HOLE_D = round(EVAP_STUB_OD) + 3   # 206 — back-plate hole the stub passes, fitted to the stub at fab
+EVAP_STUB_L       = round(EVAP_SEAT_L + EVAP_BOX_T + EVAP_BOX_YD0 + CONTAINER_CORRUGATION_DEPTH - EVAP_STUB_RECESS)   # 57
+EVAP_WALL_HOLE_D  = 210     # hole through the wall for the stub — confirm against the coupling on arrival (docs/TODO.md)
+assert EVAP_WALL_HOLE_D > EVAP_STUB_OD, "cooler wall hole does not pass the stub"
 EVAP_COUPLING_L     = 108   # gasketed 8in push-in coupling on the flex end (spiral coupling, 4-1/4in long)
-EVAP_COUPLING_IN    = WALL_T + EVAP_SEAT_L   # 60 — pushes in past the wall's outer skin, through the wall into the box's seat
+EVAP_COUPLING_IN    = EVAP_STUB_L + EVAP_STUB_RECESS   # 59 — pushes in from the outer crest plane to the stub's inner end
 # Physical dimensions (used for transport stowage sizing) — real Hessaire MC18M
 EVAP_W     = 508     # cooler width along X (mm)  — 20 in
 EVAP_D     = 254     # cooler depth along Yd (mm) — 10 in
